@@ -1,0 +1,42 @@
+# Changelog
+
+본 저장소의 주요 변경 이력. 최신이 위(규칙 [12]). 버전은 [SemVer](https://semver.org/lang/ko/)를 따른다.
+
+## [Unreleased]
+### Changed (외부 검토 반영 — 설계 §11, rev.4)
+- 2.3 Junction 백업을 타임스탬프(`_backup_yyyyMMdd_HHmmss`)로 변경(다회 실행 시 백업 보존).
+- 2.4 transform 자동커밋 폐기 → `generate_only`(생성만, CI diff-check). 규칙 [3.11] 정합.
+- 2.5 transform 파생물 DO-NOT-EDIT 경고 헤더 강제(핸들러 계약).
+- 2.7 install.ps1 `copy` 모드 + `skill_fm.strip` 추가(Codex fallback).
+### Added
+- 2.6 `local.config.yaml`(gitignored) 장치별 오버라이드 + `local.config.example.yaml` 템플릿.
+- gemini `local-skills` 플러그인 등록용 `packaging/gemini/plugin.json` + install.ps1 `copy-file` 모드.
+- transform 핸들러 `adapters/agent_md_to_codex_yaml/handler.ps1`(agent.md → Codex 스킬, DO-NOT-EDIT 헤더).
+- 파일럿 에이전트 `agents/pilot-reviewer.md`.
+
+### Deployed
+- 실제 배포 1회 수행: gemini `local-skills/plugin.json` + `skills/pilot-hello` junction + `GEMINI.md`/`CLAUDE.md` merge-block. (codex는 enabled:false로 제외)
+
+## [0.1.0] - 2026-06-13
+### Added
+- 초기 저장소 스캐폴딩 (설계 문서 `typed_manifest_design.md` rev.2 기반).
+- 디렉터리 골격: `skills/`, `agents/`, `commands/`, `memory/`, `adapters/`, `overrides/`, `install/`.
+- 타입형 `manifest.yaml` (clis 정의 + junction/merge-block/transform 규칙).
+- Claude 플러그인 패키징: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`.
+- 배포기 골격: `install/install.ps1`(Windows, Junction), `install/install.sh`(POSIX, symlink).
+- `memory/` 공통 코어 + CLI별 partial 조각.
+- `.gitignore`(자격증명 제외), `README.md`(부트스트랩 안내).
+
+### Verified (파일럿 검증 — 설계 §10.3)
+- Junction 무권한 생성 OK. Codex는 폴더 존재로 스킬 인식(설치기 불필요).
+- per-item junction 채택(Codex `.system` 보존). claude는 junction 전면 제외(플러그인이 skills/agents/commands 번들).
+- 메모리 경로 정정: `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, `~/.codex/AGENTS.md`.
+- install.ps1 `-Validate` StrictMode 크래시 수정, pilot 스크립트 ASCII 정정.
+
+### Added (pilot)
+- `skills/pilot-hello/` (검증용 최소 스킬, frontmatter name/description/version).
+
+### Pending (사용자 환경 CLI 실구동 — 설계 §10.4)
+- Antigravity `local-skills` 플러그인 등록(plugin.json) 필요 여부.
+- Codex `enabled:true` 배포 후 재시작 → live load + `version` 거부 여부.
+- Claude `/plugin marketplace add` 로컬 설치가 clone(스냅샷) vs 라이브 참조인지.

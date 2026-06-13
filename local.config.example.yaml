@@ -1,0 +1,16 @@
+# 로컬 전용 오버라이드 예시 (개선 2.6)
+# 사용법: 이 파일을 'local.config.yaml' 로 복사해 장치별 값을 적는다.
+#   cp local.config.example.yaml local.config.yaml
+# local.config.yaml 은 .gitignore 로 git 미추적 → 장치별 차이(enabled/root)가 공유 manifest 를 오염시키지 않음.
+# install.ps1 이 manifest.yaml 로드 후 clis.<name>.<key> 를 이 값으로 덮어쓴다.
+
+clis:
+  codex:
+    enabled: true                 # 이 장치에서만 Codex 사용
+    # Fallback 이 필요하면(개선 2.7):
+    # skill_fm: { strip: [version, allowed-tools, user-invocable] }
+
+  gemini:
+    # 장치마다 플러그인 경로가 다르면 root override:
+    # root: "~/.gemini/config/plugins/local-skills"
+    enabled: true

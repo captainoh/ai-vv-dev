@@ -1,0 +1,117 @@
+# 레퍼런스: Claude Code의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식
+
+- **작성일**: 2026-06-13
+- **작성자**: Claude Code (Opus 4.8)
+- **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙
+- **관련**: `antigravity_structure.md`(동일 분석의 Antigravity 편), `../unified_skill_git_project/typed_manifest_design.md`
+
+> 아래는 실제 디스크로 확인한 사실과, 그에 대한 Claude Code의 표준 로드/적용 규칙이다.
+
+---
+
+## 1. 전체 디렉터리 맵 (실측)
+
+```
+[사용자 레벨]  C:\Users\<user>\.claude\
+├── settings.json            # 사용자 설정 (현재 {"theme":...} 만)
+├── CLAUDE.md                # 사용자 전역 메모리 (1003B)
+├── .credentials.json        # 인증 토큰 (민감)
+├── plugins\
+│   ├── known_marketplaces.json     # 등록된 마켓플레이스 목록
+│   └── marketplaces\claude-plugins-official\   # clone된 마켓플레이스
+│       ├── .claude-plugin\marketplace.json
+│       └── plugins\<plugin>\
+│           ├── .claude-plugin\plugin.json   # 패키지 메타(name/description[/version])
+│           ├── agents\*.md                  # 서브에이전트
+│           ├── skills\<name>\SKILL.md       # 스킬
+│           └── commands\*.md                # 슬래시 커맨드
+├── projects\ sessions\ history.jsonl ...    # 실행 상태(설정 아님)
+└── (agents\ skills\ commands\ output-styles\ → 현재 없음: 개인 자산 미생성)
+
+[상위 전역]   C:\Users\<user>\.claude.json
+└── projects, oauthAccount, enabledPlugins(=현재 None) 등 런타임/계정 설정
+
+[프로젝트 레벨]  <project>\
+├── CLAUDE.md                       # 프로젝트 메모리
+└── .claude\settings.local.json     # 프로젝트 개인 설정(git 미공유)
+```
+
+**확인된 핵심 사실**
+- 개인(user) `agents/skills/commands/output-styles` 폴더는 **현재 없음** — 만들면 인식되는 관례 경로이며, 지금은 모든 스킬/에이전트가 **플러그인 경유**로만 존재.
+- 마켓플레이스는 등록되어 있으나 **`enabledPlugins`가 None** → "마켓 clone됨 ≠ 플러그인 활성화됨".
+
+---
+
+## 2. 컴포넌트별 — 위치 · 포맷 · 찾는 법 · 적용 법
+
+### ① Skill (모델이 자율 호출)
+| | 내용 |
+|---|---|
+| 위치 | 개인 `~/.claude/skills/<name>/SKILL.md` · 프로젝트 `.claude/skills/...` · 플러그인 `<plugin>/skills/<name>/SKILL.md` |
+| 포맷(실측) | YAML frontmatter `name`, `description` (+선택 `version`, `allowed-tools`, `user-invocable`) + 마크다운 본문, 선택 `scripts/`·`references/` |
+| 찾는 법 | 시작 시 위 경로 스캔. **frontmatter의 `name`+`description`만 항상 컨텍스트 로드**(본문 미로드) |
+| 적용 법 | Claude가 작업 맥락이 `description`과 맞으면 **자율적으로** 스킬을 열어 본문/스크립트 사용 (model-invoked) |
+
+### ② Agent / 서브에이전트 (Claude가 생성)
+| | 내용 |
+|---|---|
+| 위치 | 개인 `~/.claude/agents/<name>.md` · 프로젝트 `.claude/agents/` · 플러그인 `<plugin>/agents/*.md` |
+| 포맷(실측) | frontmatter `name`, `description`, `tools` + 본문(= 그 에이전트의 시스템 프롬프트/페르소나). **버전 필드 없음** |
+| 찾는 법 | 경로 스캔 → 에이전트 레지스트리 등록 |
+| 적용 법 | 메인 Claude가 위임 시 `description` 매칭으로 **별도 컨텍스트 spawn**, 본문을 시스템 프롬프트로 사용 |
+
+### ③ Command (사용자가 호출)
+| | 내용 |
+|---|---|
+| 위치 | 개인 `~/.claude/commands/<name>.md` · 프로젝트 `.claude/commands/` · 플러그인 `<plugin>/commands/*.md` |
+| 포맷 | frontmatter(선택: `description`, `argument-hint`, `allowed-tools`) + 프롬프트 본문(`$ARGUMENTS`, `$1` 치환) |
+| 찾는 법/적용 | 사용자가 `/<name>`(플러그인은 `/plugin:name`) 입력 시 본문을 프롬프트로 전개·실행 (user-invoked) |
+
+### ④ Settings (동작 설정)
+| | 내용 |
+|---|---|
+| 위치(우선순위 ↑→↓) | 1) 엔터프라이즈 정책 → 2) CLI 플래그 → 3) 프로젝트 `.claude/settings.local.json` → 4) 프로젝트 `.claude/settings.json` → 5) 사용자 `~/.claude/settings.json` |
+| 내용(실측 키) | `theme`. 그 외 `permissions`, `hooks`, `env`, `model`, `outputStyle`, `enabledPlugins`, `statusLine` 등 |
+| 적용 | 병합되며 상위 우선순위가 덮어씀. **시스템 프롬프트는 여기 없음** |
+
+### ⑤ CLAUDE.md (메모리 = 컨텍스트 주입)
+| | 내용 |
+|---|---|
+| 계층(누적) | 엔터프라이즈 → 사용자 `~/.claude/CLAUDE.md` → 프로젝트 `./CLAUDE.md` → 하위 디렉터리 CLAUDE.md |
+| 적용 | 세션 시작 시 **항상 컨텍스트 선두에 주입**. `@경로`로 import 가능 |
+
+### ⑥ System Prompt
+| 계층 | 파일? | 설명 |
+|---|---|---|
+| 코어 시스템 프롬프트 | ❌ 파일 아님 | Claude Code 내장(편집 불가) |
+| Output Style | `~/.claude/output-styles/<name>.md` | `/output-style` 선택 시 **코어 시스템 프롬프트 일부 교체/수정** |
+| Memory(CLAUDE.md) | ✅ ⑤ | 시스템 프롬프트는 아니나 동급 상시 주입 |
+| `--append-system-prompt` | 플래그/SDK | 실행 시 시스템 프롬프트에 덧붙임 |
+
+### ⑦ Plugin (①②③ + hooks/MCP의 배포 단위)
+| | 내용 |
+|---|---|
+| 구조(실측) | `<plugin>/.claude-plugin/plugin.json` + 형제 `agents/` `skills/` `commands/`(+ `hooks/`, `.mcp.json`) |
+| 마켓 등록 | `~/.claude/plugins/known_marketplaces.json`(실측: github `anthropics/claude-plugins-official`) |
+| 버전 핀 | `marketplace.json`의 `source`에 git `ref`+`sha` |
+| 찾는 법/적용 | `/plugin marketplace add` → clone, `/plugin install` → 활성화 시 그 plugin의 skills/agents/commands 일괄 등록 |
+
+---
+
+## 3. "찾기 → 적용" 흐름 요약
+
+```
+[시작 시 스캔]
+ settings  : 엔터프라이즈 > CLI > 프로젝트(local>shared) > 사용자  (병합, 상위 우선)
+ memory    : 엔터프라이즈 + 사용자 CLAUDE.md + 프로젝트 CLAUDE.md  (누적, 항상 주입)
+ skills    : 개인/프로젝트/활성플러그인의 SKILL.md → name+description만 로드
+ agents    : 개인/프로젝트/활성플러그인의 agents/*.md → 레지스트리 등록
+ commands  : 개인/프로젝트/활성플러그인의 commands/*.md → /이름 으로 노출
+ output-style: 선택 스타일이 코어 시스템 프롬프트를 수정
+
+[적용 시점]
+ CLAUDE.md → 상시(모든 턴 선두) · Skill → 자율 발동(model) · Agent → 위임 spawn(Claude)
+ Command → /이름(user) · Settings → 권한·훅·모델·env 상시
+```
+
+**우선순위 원칙**: 같은 종류가 여러 레벨에 있으면 일반적으로 **프로젝트 > 사용자 > 플러그인** 순(settings는 enterprise/CLI가 그 위).

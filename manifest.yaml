@@ -1,0 +1,83 @@
+# ai_agent_skills — 타입형 배포 매니페스트 (Single Declaration Point)
+# 설계: documents/unified_skill_git_project/typed_manifest_design.md (rev.2)
+# "무엇을(src) → 어디로(map) → 어떻게(mode/handler)" 를 선언한다. 설치기(install.ps1)가 이를 읽어 멱등 배포.
+version: 1
+
+# ── 1) CLI 정의 ───────────────────────────────────────────────
+# root: 글로벌 경로(~ 는 설치기가 $USERPROFILE로 해석). enabled: 미사용 CLI 제외(설치기가 감지로 override).
+clis:
+  claude:
+    root: "~/.claude"
+    enabled: true
+    skill_fm: passthrough          # Claude 전용 frontmatter 필드(allowed-tools 등) 보존
+    skills_deploy: plugin          # rev.2: 스킬은 .claude-plugin 패키징으로 로드(네이티브 버전 UX)
+                                   #        → 개인경로(~/.claude/skills) junction과 병용 금지(중복로드 방지, §10.3-3)
+                                   #        agents/commands 는 종전대로 junction
+  gemini:
+    root: "~/.gemini/config/plugins/local-skills"   # CLI 기본관리 폴더(science 등)와 분리된 로컬 전용 폴더
+    enabled: true
+    skill_fm: passthrough          # 엄격검증으로 판명되면 { strip: [allowed-tools, user-invocable] } 로 변경
+  codex:
+    root: "~/.codex"
+    enabled: false                 # 사용 시 true. local.config.yaml 로 장치별 override 가능(개선 2.6)
+    skill_fm: passthrough          # 파일럿: 공식 허용은 name/description. version 거부 시 아래 Fallback 적용
+    # ── Fallback(개선 2.7): raw junction 인식 실패 또는 frontmatter 거부 시 ──
+    #   1) 아래 skills 규칙의 codex 배포를 mode: junction → copy 로 전환(독립 복사 배포)
+    #   2) 본 skill_fm 를 strip 으로 교체해 비표준 키 제거:
+    #        skill_fm: { strip: [version, allowed-tools, user-invocable] }
+    #   → install.ps1 의 copy 모드가 복사 후 각 SKILL.md frontmatter 에서 해당 키를 제거한다.
+
+# ── 2) 배포 규칙 ──────────────────────────────────────────────
+rules:
+  # Antigravity는 plugins/<name>/plugin.json 폴더 스캔으로 플러그인을 인식한다(중앙 레지스트리 없음 — 실측).
+  # local-skills 를 플러그인으로 등록하기 위해 plugin.json 을 배치한다.
+  - id: gemini-plugin-manifest
+    src: packaging/gemini/plugin.json
+    map: { gemini: "plugin.json" }      # → ~/.gemini/config/plugins/local-skills/plugin.json
+    mode: copy-file
+
+  # [동일 포맷] 순수 경로 매핑 → 변환 불필요.
+  # claude 는 .claude-plugin 패키징으로 skills/agents/commands 를 모두 로드 → junction 전면 제외(중복로드 방지).
+  # granularity per-item: 스킬을 '폴더별'로 junction. 전체-디렉터리 junction 시 Codex ~/.codex/skills/.system(선설치)
+  #                       이 가려지는 문제를 회피(파일럿 TEST2 검증).
+  - id: skills
+    src: skills/
+    map: { gemini: skills, codex: skills }
+    mode: junction
+    granularity: per-item
+
+  # claude commands 는 플러그인이 제공 → 제외. codex 만 prompts 로 junction.
+  - id: commands
+    src: commands/
+    map: { codex: prompts }
+    mode: junction
+
+  # [Claude 전용 자산] 서브에이전트 → claude 는 플러그인이 제공하므로 junction 불필요.
+  #   gemini 는 개별 에이전트 개념 없음. codex 는 아래 transform 으로 변환.
+
+  # [포맷 상이] Claude agent(md) → Codex agent(YAML). manifest는 핸들러만 선언, 변환은 adapters/에 위임.
+  - id: agents-as-codex-yaml
+    src: agents/
+    map: { codex: skills }                 # Codex는 skill 내 agents/*.yaml 형태로 수용
+    mode: transform
+    handler: adapters/agent_md_to_codex_yaml
+    output_format: yaml                     # 실측: ~/.codex/skills/.system/imagegen/agents/openai.yaml
+    direction: one-way                      # SoT(agents/) → 파생물. 역방향 금지
+    generate_only: true                     # 개선 2.4: 산출물 '생성만'(자동 git 커밋 없음). 사용자 리뷰 후 커밋, CI가 diff-check
+    warn_header: true                       # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제(핸들러 계약)
+
+  # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존.
+  - id: memory
+    src: memory/common.md
+    map:
+      claude: "CLAUDE.md"                   # ~/.claude/CLAUDE.md  (파일럿 정정: 사용자 글로벌 메모리)
+      gemini: "../../../GEMINI.md"          # ~/.gemini/GEMINI.md  (파일럿 검증: 실존 4323B)
+      codex:  "AGENTS.md"                   # ~/.codex/AGENTS.md   (파일럿 정정: CODEX_HOME 글로벌 지침)
+    mode: merge-block
+    markers:
+      begin: "# >>> ai_agent_skills >>>"
+      end:   "# <<< ai_agent_skills <<<"
+    overlay:
+      claude: memory/claude.partial.md
+      gemini: memory/gemini.partial.md
+      codex:  memory/codex.partial.md

@@ -1,0 +1,31 @@
+# === 자격증명 / 비밀정보 (영구 제외 — 설계 §9) ===
+auth.json
+oauth_creds.json
+google_accounts.json
+google_account_id
+*.key
+*.pem
+.env
+.env.*
+
+# === CLI 로컬 상태 / DB ===
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+history.jsonl
+
+# === 로컬 전용 오버라이드 (장치별, git 미추적) — 개선 2.6 ===
+local.config.yaml
+
+# === 배포 시 글로벌에 생성되는 백업 (repo 안엔 들어올 일 없으나 방어) ===
+*_backup_*
+*.bak-pre-aiskills
+
+# === OS / 에디터 ===
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# NOTE: transform 산출물(commit_output: true)은 의도적으로 추적한다 → ignore 하지 않음.

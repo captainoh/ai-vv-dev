@@ -55,13 +55,14 @@ rules:
   # [Claude 전용 자산] 서브에이전트 → claude 는 플러그인이 제공하므로 junction 불필요.
   #   gemini 는 개별 에이전트 개념 없음. codex 는 아래 transform 으로 변환.
 
-  # [포맷 상이] Claude agent(md) → Codex agent(YAML). manifest는 핸들러만 선언, 변환은 adapters/에 위임.
-  - id: agents-as-codex-yaml
+  # [포맷 상이] Claude agent(md) → Codex 커스텀 에이전트(TOML). (구조조사 rev.5 정정: skill/yaml → agents/toml)
+  #   근거: Codex 커스텀 에이전트 = ~/.codex/agents/<name>.toml, 필드 name/description/developer_instructions.
+  - id: agents-as-codex-toml
     src: agents/
-    map: { codex: skills }                 # Codex는 skill 내 agents/*.yaml 형태로 수용
+    map: { codex: agents }                 # → ~/.codex/agents/<name>.toml
     mode: transform
-    handler: adapters/agent_md_to_codex_yaml
-    output_format: yaml                     # 실측: ~/.codex/skills/.system/imagegen/agents/openai.yaml
+    handler: adapters/agent_md_to_codex_toml
+    output_format: toml
     direction: one-way                      # SoT(agents/) → 파생물. 역방향 금지
     generate_only: true                     # 개선 2.4: 산출물 '생성만'(자동 git 커밋 없음). 사용자 리뷰 후 커밋, CI가 diff-check
     warn_header: true                       # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제(핸들러 계약)

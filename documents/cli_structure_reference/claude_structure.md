@@ -2,8 +2,8 @@
 
 - **작성일**: 2026-06-13
 - **작성자**: Claude Code (Opus 4.8)
-- **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙
-- **관련**: `antigravity_structure.md`(동일 분석의 Antigravity 편), `../unified_skill_git_project/typed_manifest_design.md`
+- **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
+- **관련**: `antigravity_structure.md`, `codex_structure.md`, `../unified_skill_git_project/typed_manifest_design.md`
 
 > 아래는 실제 디스크로 확인한 사실과, 그에 대한 Claude Code의 표준 로드/적용 규칙이다.
 
@@ -115,3 +115,22 @@
 ```
 
 **우선순위 원칙**: 같은 종류가 여러 레벨에 있으면 일반적으로 **프로젝트 > 사용자 > 플러그인** 순(settings는 enterprise/CLI가 그 위).
+
+---
+
+## 4. 인터넷 자료 보강 (공식 문서 + 커뮤니티)
+- **Agent Skills 오픈 표준**: Claude 스킬은 *여러 AI 툴에 공통*인 Agent Skills 개방 표준을 따름 → Codex·Antigravity와 SKILL.md 호환의 근거.
+- **Skill = 온디맨드 로드**: 스킬은 호출 시점에만 본문이 로드되며(사전 로드 X), frontmatter로 "사용자/Claude 중 누가 호출하는지" 제어. **이제 구 Command가 Skill에 통합**됨.
+- **Subagent**: `.claude/agents/`(프로젝트) 또는 `~/.claude/agents/`(개인)의 **마크다운(frontmatter+시스템 지침)**. 메인 세션 컨텍스트를 보호하는 격리 워커.
+- **에이전트 메모리**: 서브에이전트는 `.claude/agent-memory/`에 대화 간 지식을 누적(신규 개념).
+- **7개 기능 범주**: CLAUDE.md / Skills(구 Commands 포함) / Subagents / **Agent Teams** / Plugins / Hooks / MCP Servers.
+- 공식 문서: code.claude.com/docs.
+
+> 디스크 실측(§1~3)과 모순 없음. 보강점: ① Skill에 Command 통합, ② Agent Teams 범주, ③ `.claude/agent-memory/` 누적 메모리, ④ Agent Skills가 *크로스 CLI 개방 표준*이라는 점(우리 통합 설계의 핵심 근거).
+
+## 5. 출처 (인터넷)
+- Claude Code Docs — *Extend Claude with skills*: https://code.claude.com/docs/en/skills
+- Claude API Docs — *Subagents in the SDK*: https://platform.claude.com/docs/en/agent-sdk/subagents
+- alexop.dev — *Claude Code Customization: CLAUDE.md, Slash Commands, Skills, Subagents*: https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/
+- boringbot — *Skills, Subagents, Hooks, Plugins, Harnesses*: https://boringbot.substack.com/p/claude-code-skills-subagents-hooks
+- Level Up Coding — *A Mental Model for Claude Code: Skills, Subagents, Plugins*: https://levelup.gitconnected.com/a-mental-model-for-claude-code-skills-subagents-and-plugins-3dea9924bf05

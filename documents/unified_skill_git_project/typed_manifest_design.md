@@ -6,6 +6,7 @@
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-06-13 (rev.5, Claude Code Opus 4.8)**: 3개 CLI 구조 재조사(디스크+인터넷, `../cli_structure_reference/`) 반영(**§12 신설**) — (a) **[정정]** Codex 에이전트는 `~/.codex/agents/<name>.toml`(name/description/developer_instructions) → `agents-as-codex-yaml`(skill/yaml) 규칙을 **`agents-as-codex-toml`**(TOML)로 교체, 핸들러 신규 구현, (b) Codex 스킬 **심링크 공식 지원** 확인(junction 정당), (c) `.agents/skills`·`~/.agents/skills`가 **Antigravity·Codex 공통 경로**(통합 후보), (d) Antigravity subagent는 동적(정적 파일 폐기) 재확인.
 - **2026-06-13 (rev.4, Claude Code Opus 4.8)**: 외부 검토(`manifest_design_improvements.md`) 반영(**§11 신설**) — 2.3 Junction 백업 타임스탬프화, 2.4 transform 자동커밋 폐기(생성만+CI diff-check, 규칙 [3.11] 정합), 2.5 파생물 DO-NOT-EDIT 헤더 강제, 2.6 gitignored `local.config.yaml` 장치별 오버라이드, 2.7 Codex `copy`+`skill_fm.strip` fallback 명문화 및 install.ps1 `copy` 모드 추가. (2.1·2.2는 rev.3에서 기해소)
 - **2026-06-13 (rev.3, Claude Code Opus 4.8)**: **파일럿 검증 수행**(§10.3 재작성). 검증 결과로 설계/구현 정정 — (a) Codex 스킬은 폴더 존재로 인식(설치기는 다운로더일 뿐) → raw junction OK, 단 `~/.codex/skills/.system` 보존 위해 **per-item junction** 채택, (b) Codex frontmatter는 `name`/`description`만 허용(skill-creator 규격) → `version`/`allowed-tools` 위험 플래그, (c) Claude 플러그인은 skills뿐 아니라 **agents/commands까지 번들** → Claude는 junction **전면 제외**, (d) 메모리 경로 정정(`~/.claude/CLAUDE.md`·`~/.codex/AGENTS.md`), (e) Junction 무권한 생성 확인.
 - **2026-06-13 (rev.2, Claude Code Opus 4.8)**: CLI별 버전관리 포맷 호환성 조사 결과 반영(**§10 신설**). **Claude 플러그인 패키징 채택**(§2.7·§3·§6) — repo를 Claude 플러그인/마켓플레이스 구조로도 구성해 네이티브 버전관리 UX 확보. 에이전트 transform 출력 포맷을 Codex용 **YAML**로 보정.
@@ -333,7 +334,7 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 | 자산 | Claude | Antigravity(gemini) | Codex |
 |---|---|---|---|
 | skills | **플러그인**(.claude-plugin) | per-item junction | per-item junction(.system 보존) |
-| agents | 플러그인 | — (개별 에이전트 없음) | transform → YAML |
+| agents | 플러그인 | — (subagent 동적, 정적 파일 없음) | **transform → TOML** (`~/.codex/agents/<name>.toml`) |
 | commands | 플러그인 | — | junction → `prompts/` |
 | memory | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |
 
@@ -365,3 +366,41 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 
 ### 11.2 갱신된 버전관리 정책 (2.4 반영)
 transform 산출물은 **자동 커밋하지 않는다.** 워크플로: 빌드(생성) → `git diff` 리뷰 → 사용자 커밋(규칙 [3.11]) → CI가 "SoT로 재생성한 결과와 커밋된 산출물의 diff"를 검사해 불일치 시 실패.
+
+---
+
+## 12. CLI 구조 재조사 반영 (rev.5) — `../cli_structure_reference/`
+
+3개 CLI(Claude/Antigravity/Codex)를 디스크 실측 + 인터넷 공식문서로 재조사한 결과를 반영.
+
+### 12.1 [정정] Codex 에이전트 = TOML
+- **발견(공식)**: Codex 커스텀 서브에이전트는 `~/.codex/agents/<name>.toml`(개인)·`.codex/agents/`(프로젝트), 필수 `name`/`description`/`developer_instructions`.
+- **조치**: manifest `agents-as-codex-yaml`(→skill/openai.yaml) **오류 → `agents-as-codex-toml`로 교체**. map `{ codex: agents }`, output `toml`. 신규 핸들러 `adapters/agent_md_to_codex_toml/handler.ps1`(결정적·생성만·DO-NOT-EDIT 헤더). 구 yaml 어댑터 삭제.
+
+### 12.2 Codex 스킬 심링크 공식 지원
+- 공식 문서가 **symlinked skill 폴더 지원** 명시 + `~/.codex/skills`/`~/.agents/skills`/`.agents/skills` 스캔, frontmatter **name/description만(version 없음)**. → 우리 per-item junction + (엄격 시) `skill_fm.strip` fallback이 정당함을 재확인.
+
+### 12.3 `.agents/skills` — Antigravity·Codex 공통 경로(통합 후보)
+- **발견**: `~/.agents/skills`(개인)·`.agents/skills`(워크스페이스)를 **Antigravity와 Codex가 공유**.
+- **시사점**: 두 CLI를 **단일 `~/.agents/skills` junction**으로 동시 커버할 잠재력 → manifest를 향후 다음과 같이 단순화 검토(현재는 검증된 개별 경로 유지):
+  ```yaml
+  # (후보) 통합 경로 — 한 번의 per-item junction으로 gemini+codex 동시
+  #   clis.shared_agents: { root: "~/.agents/skills" }
+  #   skills rule map: { shared_agents: "" }  (junction, per-item)
+  ```
+  단, 이 장치엔 `~/.agents/`가 아직 없어 **실로드 검증 후 전환**(§10.4에 추가).
+
+### 12.4 Antigravity subagent 동적 — 비대상 재확인
+- Antigravity는 정적 에이전트 파일을 폐기(런타임 동적 오케스트레이션) → 우리 `agents/`를 Antigravity 대상에서 제외한 설계가 정확.
+
+### 12.5 갱신된 배포 매트릭스(요약)
+| 자산 | Claude | Antigravity | Codex |
+|---|---|---|---|
+| skills | 플러그인 | per-item junction (plugins/local-skills 또는 ~/.agents/skills 후보) | per-item junction(`~/.codex/skills`, 심링크 공식 지원) |
+| agents | 플러그인 | — (동적) | **transform → `~/.codex/agents/<name>.toml`** |
+| commands/prompts | 플러그인 | — | junction → `~/.codex/prompts` |
+| memory | `~/.claude/CLAUDE.md` | `~/.gemini/GEMINI.md` (+워크스페이스 `AGENTS.md` 검토) | `~/.codex/AGENTS.md` |
+
+### 12.6 잔여(실구동) 추가
+- `~/.agents/skills` 단일 경로의 Antigravity+Codex 동시 인식 검증 → 성공 시 manifest 통합.
+- Codex `agents/*.toml` 실로드 + Antigravity 워크스페이스 `AGENTS.md` 적용 검증.

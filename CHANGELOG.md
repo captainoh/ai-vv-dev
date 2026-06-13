@@ -3,6 +3,11 @@
 본 저장소의 주요 변경 이력. 최신이 위(규칙 [12]). 버전은 [SemVer](https://semver.org/lang/ko/)를 따른다.
 
 ## [Unreleased]
+### Changed (CLI 구조 재조사 반영 — 설계 §12, rev.5)
+- **[정정] Codex 에이전트 = TOML**: `agents-as-codex-yaml`(skill/openai.yaml) → **`agents-as-codex-toml`**(`~/.codex/agents/<name>.toml`). 신규 핸들러 `adapters/agent_md_to_codex_toml/handler.ps1`. 구 yaml 어댑터 삭제.
+- 문서: `documents/cli_structure_reference/{claude,antigravity,codex}_structure.md` 작성(디스크 실측 + 인터넷 출처).
+- 발견: `.agents/skills`가 Antigravity·Codex 공통 경로(통합 후보, §12.3). Codex 스킬 심링크 공식 지원 확인.
+
 ### Changed (외부 검토 반영 — 설계 §11, rev.4)
 - 2.3 Junction 백업을 타임스탬프(`_backup_yyyyMMdd_HHmmss`)로 변경(다회 실행 시 백업 보존).
 - 2.4 transform 자동커밋 폐기 → `generate_only`(생성만, CI diff-check). 규칙 [3.11] 정합.
@@ -10,6 +15,7 @@
 - 2.7 install.ps1 `copy` 모드 + `skill_fm.strip` 추가(Codex fallback).
 ### Added
 - 2.6 `local.config.yaml`(gitignored) 장치별 오버라이드 + `local.config.example.yaml` 템플릿.
+- **스킬 이관**: `pandoc-slide-optimizer`(Version 8) — Antigravity `science/skills/pandoc_slide_optimizer`에서 repo로 이관. 스크립트 무변경(이식성 OK), SKILL.md의 **하드코딩 절대경로 제거**(스킬경로→상대, 데이터경로→`<input>`/`<output>` 플레이스홀더), `version: 8.0.0` 추가, 의존성 정정(pandoc/python-pptx optional).
 - gemini `local-skills` 플러그인 등록용 `packaging/gemini/plugin.json` + install.ps1 `copy-file` 모드.
 - transform 핸들러 `adapters/agent_md_to_codex_yaml/handler.ps1`(agent.md → Codex 스킬, DO-NOT-EDIT 헤더).
 - 파일럿 에이전트 `agents/pilot-reviewer.md`.

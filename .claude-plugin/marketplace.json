@@ -13,11 +13,7 @@
         "name": "captainoh"
       },
       "category": "productivity",
-      "source": {
-        "source": "git",
-        "url": "https://github.com/captainoh/ai_agent_skills.git",
-        "ref": "main"
-      },
+      "source": "./",
       "homepage": "https://github.com/captainoh/ai_agent_skills"
     }
   ]

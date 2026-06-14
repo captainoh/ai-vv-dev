@@ -140,7 +140,10 @@
 ---
 
 ## 5. 우리 `ai_agent_skills` 프로젝트에의 시사점
-1. **gemini 스킬 배포 경로 재검토**: 현재 우리는 `plugins/local-skills/skills/`(Extension 방식, 실측 안착 확인). 다만 문서상 **`~/.gemini/skills/<name>/`가 "모든 Antigravity 공용"** 으로 더 단순할 수 있음 → manifest에 대안 경로로 검토 가치(파일럿서 실로드 비교 필요).
+> **[실구동 검증 반영 2026-06-14]** (상세: `../unified_skill_git_project/pilot_verification_report.md` §0)
+> - **gemini 스킬은 `copy`(실폴더)로 배포해야 함**: Antigravity(Go) 스캐너가 **symlink/junction 디렉터리를 미추적** → junction이면 미인식. manifest `skills-gemini` 규칙을 `mode: copy`로 확정(즉시 반영 불가 → `install.ps1` 재배포 필요).
+> - **`~/.agents/skills` 통합 기각**: `pilot-agent` 격리 검증서 **Antigravity 미스캔**(Codex만 스캔) → 단일 경로 통합 불가. `plugins/local-skills` 경로 유지.
+1. **gemini 스킬 배포 경로**: `plugins/local-skills/skills/`(Extension 방식, 실로드 PASS) 확정. ~~`~/.gemini/skills` 공용 대안·`.agents/skills` 통합~~ → 위 검증으로 정리(local-skills 유지).
 2. **Subagent**: Antigravity는 정적 에이전트 파일을 안 쓰므로, 우리 `agents/` 자산은 **Antigravity 대상에서 제외**가 맞음(설계와 일치).
 3. **AGENTS.md**: Antigravity의 신 프로젝트 지침 규약 → 우리 memory merge 타깃에 **워크스페이스 `AGENTS.md`** 추가 고려(현재 codex만 AGENTS.md, 그러나 Antigravity도 사용).
 4. **GEMINI.md 충돌(#16058)**: 우리 **merge-block 마커** 방식이 Gemini CLI/Antigravity 공존 충돌을 줄이는 데 유리.

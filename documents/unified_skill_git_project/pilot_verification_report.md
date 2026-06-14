@@ -1,9 +1,72 @@
 # 파일럿 검증 보고서: ai_agent_skills 저장소 스캐폴딩 & 배포 파이프라인
 
-- **작성일**: 2026-06-13
+- **작성일**: 2026-06-13 / **갱신일**: 2026-06-14
 - **작성자**: Claude Code (Opus 4.8)
-- **대상**: `typed_manifest_design.md` (rev.3) 기반 구현 및 파일럿 검증
+- **대상**: `typed_manifest_design.md` (rev.9) 기반 구현 및 실구동 검증
 - **관련**: `manifest_design_improvements.md`(외부 검토), `corrected_structure_and_maintainability.md`
+- **구성**: **§0 = 실구동 검증 최종 결과(2026-06-14, 최신)**. §1~4는 초기 파일럿(rev.3, 2026-06-13) 기록으로 보존.
+
+---
+
+## 0. 실구동 검증 최종 결과 (2026-06-14, rev.7~9)
+
+> **결론: 3개 CLI(Claude·Antigravity·Codex) 실구동 검증 전부 PASS.** `~/.agents/skills` 단일 경로 통합 후보만 **기각**(Antigravity 미스캔). 파일시스템 계층(§10.3)에 더해 **런타임 로더 인식까지 확정**.
+
+### 0.1 CLI별 최종 검증 결과
+| CLI | skills 배포 방식 | 런타임 인식 | 즉시반영 | 판정 | 근거(설계) |
+|---|---|---|---|---|---|
+| **Codex** | per-item **junction** (`~/.codex/skills`) | ✅ 인식 + 인사메시지 + `version` 키 수용 | ✅ | **PASS** | §10.4.1 |
+| **Antigravity** | per-item **copy** (`local-skills/skills`) | ✅ 스킬 2개 인식 | ✗(재배포 필요) | **PASS** | §10.4.2 |
+| **Claude** | **플러그인**(.claude-plugin) | ✅ 설치+`pilot-hello` 실행 | ✗(스냅샷) | **PASS** | §10.4.3 |
+
+### 0.2 항목별 상세
+
+**① Codex live load (§10.4.1) — PASS**
+- 재시작 후 `pilot-hello`·`pandoc-slide-optimizer` 인식, `scripts/hello.py` 인사메시지 출력.
+- **`version` frontmatter 수용**(거부 없음) → `skill_fm: passthrough` 유지, `strip` fallback 불필요.
+- 파일시스템 사전검증(§10.4.0): junction·`.system` 보존·transform TOML 결정성(재생성 IDENTICAL)·merge-block 멱등 전부 정상.
+
+**② Antigravity 스킬 인식 (§10.4.2) — 원인분석 → 조치 → PASS**
+- 1차 미인식. 정상 플러그인(science·android-cli)과 비교 → **원인=Antigravity(Go) 스캐너가 symlink 디렉터리 미추적**(Codex의 symlink 공식지원과 대비).
+- 조치: manifest `skills` 규칙을 `skills-codex`(junction)/`skills-gemini`(**copy**)로 분리 → gemini만 실폴더 복사.
+- 재시작 후 2개 스킬 인식 PASS → **원인 확정**(`installed_version.json` 불필요).
+- trade-off: copy라 즉시반영 안 됨 → repo 편집 후 `install.ps1` 재실행 필요.
+
+**③ Claude 플러그인 설치 (§10.4.3) — 원인분석 → 정정 → PASS**
+- 1차 설치 실패: `marketplace.json` 플러그인 `source` 타입 **무효(`"git"`)**. 지원 타입은 상대경로/`github`/`url`/`git-subdir`/`npm`.
+- 정정: repo 루트=플러그인 루트이므로 **`source: "./"`**(자기참조). 재설치 성공, `pilot-hello` 실행 확인.
+- **설치 모델 확정**: 로컬 마켓플레이스 추가 = `~/.claude/plugins/cache/<ver>/`로 **스냅샷 복사**(라이브 아님) → 편집 반영은 `/plugin marketplace update`+reinstall. §6 "릴리스 단위" 모델과 정합.
+
+**④ `~/.agents/skills` 통합 후보 (§12.3.1) — 검증 → 기각**
+- `pilot-agent`를 `~/.agents/skills`에만 격리 배치(실폴더 copy) 후 실구동:
+  | CLI | `.agents`에서 인식 | 판정 |
+  |---|---|---|
+  | Codex | ✅ | PASS — `~/.agents/skills` 스캔 |
+  | Antigravity | ❌ (local-skills 복사 후에야 인식) | FAIL — `.agents` 미스캔 |
+- **결론**: 두 CLI 공유 전제 불성립 → **단일 경로 통합 기각**, 개별 경로(codex junction + gemini copy) 확정 유지.
+- 정리: pilot-agent를 4개 위치(repo SoT/`.agents`/codex junction/local-skills) **전부 제거**(codex junction은 링크만 제거해 SoT 보존), 잔존 스킬 무손상·검증 통과.
+
+### 0.3 검증 과정에서 수정한 실코드
+| 파일 | 수정 | 사유 |
+|---|---|---|
+| `manifest.yaml` | `skills` → `skills-codex`(junction)/`skills-gemini`(copy) 분리 | Antigravity symlink 미추적(②) |
+| `install.ps1` | copy 시 기존 reparse point(junction) **링크만 제거 후 복사** | SoT 역유입 방지(copy 첫 실행서 발견) |
+| `install.ps1` | copy 모드 `$stripKeys.Count` **`$null` 가드**(`@()` 래핑+`-and`) | 빈 배열 함수반환 시 StrictMode 크래시 |
+| `.claude-plugin/marketplace.json` | plugin `source` `"git"`(무효) → **`"./"`** | Claude 미지원 타입(③) |
+| `install.ps1` | **`-Prune` 옵션 추가**(stale 배포물 정리) | 삭제·개명 미정리 이슈(`subagent_review_stale_cleanup_issue.md`) 대응 |
+
+### 0.4 최종 배포 매트릭스 (실구동 확정)
+| 자산 | Claude | Antigravity(gemini) | Codex |
+|---|---|---|---|
+| skills | 플러그인(.claude-plugin) | **per-item copy**(symlink 미추적) | per-item junction(`~/.codex/skills`, `.system` 보존) |
+| agents | 플러그인 | — (subagent 동적) | **transform → TOML** `~/.codex/agents/<name>.toml` |
+| commands | 플러그인 | — | junction → `~/.codex/prompts` |
+| memory | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |
+
+### 0.5 잔여 과제
+- [~] **Codex `agents/*.toml` 실로드**(§10.4.4-목적 A) — **부분 2026-06-14**: 변환·배포는 완료(TOML 파싱·필수3필드·멀티라인 보존·재생성 IDENTICAL, `~/.codex/agents/pilot-reviewer.toml` 디스크 배치 확인). **단 Codex `/subagents` 명령엔 미표시** → 현재는 `Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml"`로만 확인. `/subagents` 노출 원인은 미진단(트랙2 보류, 설계 §10.4.5).
+- [ ] **Antigravity 워크스페이스 `AGENTS.md`** 적용 검증(§12.5 비고).
+- [ ] **CI(GitHub Actions)**: frontmatter 스키마 + 스크립트 lint + `install.ps1 -DryRun` + transform diff-check.
 
 ---
 
@@ -66,10 +129,10 @@ rule 'memory'  : .claude/CLAUDE.md / .codex/AGENTS.md / .gemini/GEMINI.md (merge
 
 ## 3. 앞으로 해야 할 일
 
-### 3.1 CLI 실구동 검증 (사용자 환경 필요 — 설계 §10.4)
-- [ ] **Antigravity**: `plugins/local-skills/`가 `plugin.json` 없이 로드되는지. 안 되면 install이 `local-skills/plugin.json` 생성하도록 보강.
-- [ ] **Codex**: `enabled:true` 배포 → 재시작 → `pilot-hello` 인식 및 `version` frontmatter 거부 여부.
-- [ ] **Claude**: `/plugin marketplace add <로컬경로>` 설치가 clone(스냅샷) vs 라이브 참조인지.
+### 3.1 CLI 실구동 검증 (사용자 환경 필요 — 설계 §10.4) → **전부 완료, §0 참조**
+- [x] **Antigravity**: 미인식 원인=symlink 미추적 → copy 전환 후 **PASS**(§0.2-②).
+- [x] **Codex**: 재시작 → `pilot-hello` 인식 + `version` 키 **수용**(거부 없음) **PASS**(§0.2-①).
+- [x] **Claude**: `source` 정정 후 설치·실행 **PASS**, 로컬 추가=스냅샷 모델 확정(§0.2-③).
 
 ### 3.2 구현 잔여 (옵션)
 - [x] gemini `local-skills/plugin.json` 패키징(`packaging/gemini/plugin.json` + copy-file 모드). **배포 검증 완료.**
@@ -87,7 +150,8 @@ rule 'memory'  : .claude/CLAUDE.md / .codex/AGENTS.md / .gemini/GEMINI.md (merge
 
 ---
 
-## 4. 알려진 리스크
-- Codex `version` frontmatter 거부 가능성(미검증) → 거부 시 §3.3-2.7 fallback 적용.
-- Antigravity local-skills 로드는 plugin.json 의존 가능성(미검증).
-- Claude 플러그인 설치 방식(스냅샷 vs 라이브)에 따라 편집 즉시성 차이.
+## 4. 알려진 리스크 → **대부분 해소(§0)**
+- ~~Codex `version` frontmatter 거부 가능성~~ → **해소**: 실구동서 수용 확인(§0.2-①).
+- ~~Antigravity local-skills 로드 plugin.json 의존~~ → **재정의**: plugin.json은 배치하되, 핵심 이슈는 **symlink 미추적**이었고 copy로 해결(§0.2-②).
+- Claude 플러그인 설치 = **스냅샷** 확정(§0.2-③) → 편집 즉시성 없음(재배포 필요). 운영 시 인지 필요.
+- (잔여) Codex `agents/*.toml` 실로드·Antigravity 워크스페이스 `AGENTS.md`는 미검증(§0.5).

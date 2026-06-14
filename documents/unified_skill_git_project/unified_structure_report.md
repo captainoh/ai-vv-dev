@@ -3,6 +3,8 @@
 - **작성일**: 2026-06-13
 - **작성자**: Antigravity (AI Coding Assistant)
 
+> ⚠️ **[폐기 2026-06-14] 이 문서는 최초 개념 초안(rev.1)이며 현행 구현과 다릅니다.** 실구동 검증으로 다수가 바뀌었습니다(symlink→CLI별 상이, bootstrap.ps1→install.ps1 등). 특히 **배포 방식은 Codex=junction(즉시 반영, 기존 내용 편집만) / Antigravity=copy(재배포 필요) / Claude=플러그인 스냅샷**이며, "심볼릭 링크로 즉시 반영"이라는 본문 서술은 더 이상 유효하지 않습니다. **권위 문서: `typed_manifest_design.md`(최신 rev) 및 `pilot_verification_report.md`.** 본 문서는 이력 보존용으로만 둡니다.
+
 ---
 
 ## 1. 개요 및 설계 목표

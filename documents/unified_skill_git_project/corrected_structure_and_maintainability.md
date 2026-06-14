@@ -53,13 +53,19 @@ ai-agent-skills/                          # Git repo (동기화 폴더 밖, 예:
 
 ## 3. 장치 간 동기화 전략 (정정·보강)
 
-**Single Source of Truth = repo.** 글로벌 폴더는 절대 직접 편집하지 않는다(드리프트 방지). 대상별 두 가지 배포 모드:
+> ⚠️ **[정정 2026-06-14]** 아래 "Junction(Claude/Antigravity) 즉시 반영"은 실구동 검증으로 **CLI별로 갈라졌습니다.** 최신·권위 기술은 `typed_manifest_design.md` §5.2/§10.3 및 `pilot_verification_report.md` §0 참조.
+> - **Codex** = per-item junction → **기존 스킬 *내용* 편집만 즉시 반영**(신규 스킬은 install 필요).
+> - **Antigravity(gemini)** = **copy**(Go 스캐너가 symlink 디렉터리 미추적) → 항상 `install.ps1` 재배포 필요.
+> - **Claude** = **플러그인 패키징(스냅샷)** → `/plugin marketplace update` + 재설치 필요. `~/.claude/skills` junction은 사용 안 함.
 
-- **Junction/Symlink** (Claude `skills/`, Antigravity `plugins/.../skills/`) → 편집 즉시 반영, 복사 불필요.
-  - Windows는 **Junction**(`mklink /J` / `New-Item -ItemType Junction`) 권장 — 디렉터리 대상이면 **관리자 권한 불필요**. 기존 보고서의 SymbolicLink는 관리자 권한이 필요해 열위.
-- **변환 생성(copy/transform)** (Codex prompt, `CLAUDE.md`/`GEMINI.md`/`AGENTS.md` 병합) → 포맷 변환이 필요한 경우만.
+**Single Source of Truth = repo.** 글로벌 폴더는 절대 직접 편집하지 않는다(드리프트 방지). 배포 모드:
 
-신규 장치 절차: `git clone` → `install.ps1` 실행 → 스크립트가 `$env:USERPROFILE`를 감지해 Junction 생성. **`SKILL.md` 내부를 수정할 필요 없음**(경로는 entry-point 또는 상대경로로 이미 격리).
+- **junction** (Codex `~/.codex/skills`·`prompts`) → 기존 내용 편집 즉시 반영. 디렉터리 Junction은 **관리자 권한 불필요**(SymbolicLink는 관리자 필요로 열위).
+- **copy** (Antigravity `plugins/local-skills/skills`) → 실폴더 복사. 편집 반영은 재배포 필요.
+- **플러그인** (Claude, `.claude-plugin`) → 마켓플레이스 설치(스냅샷).
+- **merge-block / transform** (`CLAUDE.md`/`GEMINI.md`/`AGENTS.md` 병합, agent→Codex TOML) → 단일파일 공존·포맷 변환.
+
+신규 장치 절차: `git clone` → `install.ps1` 실행 → `$env:USERPROFILE` 감지해 junction/copy/merge/transform 배포. **`SKILL.md` 내부를 수정할 필요 없음**(경로는 entry-point 또는 상대경로로 이미 격리).
 
 ⚠️ 주의: Junction은 OneDrive 등 클라우드 동기화 폴더와 충돌하므로 **repo는 동기화 폴더 밖**(예: `C:\dev\ai-agent-skills`)에 두고 Git remote로만 동기화한다.
 

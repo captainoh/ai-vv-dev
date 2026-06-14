@@ -120,10 +120,11 @@
 ---
 
 ## 5. 우리 `ai_agent_skills` 프로젝트에의 시사점
+> **[실구동 검증 반영 2026-06-14]** 아래 3·4번이 검증으로 확정/정정됨(상세: `../unified_skill_git_project/pilot_verification_report.md` §0).
 1. **[중요] Codex 에이전트 변환 정정**: Claude agent(md) → Codex **`~/.codex/agents/<name>.toml`**(name/description/developer_instructions). 기존 "agents→codex skill(yaml)" 매핑은 오류 → TOML 핸들러로 교체.
 2. **Codex 스킬 junction 유효**: 공식 문서가 **심링크 지원**을 명시 → 우리 per-item junction 방식 정당.
-3. **frontmatter version**: Codex는 name/description만 → 공유 SKILL.md의 `version`은 Codex 배포 시 strip(우리 fallback과 일치). 단 Codex는 추가 키를 대체로 무시하므로 junction 유지 가능, 엄격 시 copy+strip.
-4. **`.agents/skills` 공통 경로**: Antigravity+Codex 공용 `~/.agents/skills` 단일 junction으로 통합 가능성 → manifest 대안 경로로 검토.
+3. **frontmatter version** — **[정정]**: 실구동서 Codex가 `version` 키를 **수용**(거부 없음) 확인 → **strip 불필요**, `skill_fm: passthrough` 유지. (엄격 거부가 나중에 확인되면 그때만 copy+strip fallback)
+4. **`.agents/skills` 공통 경로** — **[기각]**: 실로드 검증 결과 **Codex만 스캔, Antigravity는 미스캔** → 단일 경로 통합 불가. 현 개별 경로(Codex junction + Antigravity copy@local-skills) 유지.
 
 ---
 

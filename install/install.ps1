@@ -13,16 +13,23 @@
   frontmatter 스키마 / 중복 name / 댕글링 junction 점검.
 .PARAMETER ManifestPath
   manifest.yaml 경로(기본: repo 루트).
+.PARAMETER Prune
+  source에서 삭제·개명되어 사라진 stale 배포물을 target에서 제거(명시 옵션, 기본 비활성).
+  안전장치: junction=링크만 제거(실폴더 보존) · copy=managed 전용경로 실폴더 제거 · transform=DO-NOT-EDIT 헤더의 SoT가 사라진 산출물만 제거.
+  -DryRun 과 함께 쓰면 삭제 후보만 출력.
 .EXAMPLE
   pwsh install/install.ps1 -DryRun
   pwsh install/install.ps1
   pwsh install/install.ps1 -Validate
+  pwsh install/install.ps1 -Prune -DryRun   # 삭제 후보 미리보기
+  pwsh install/install.ps1 -Prune           # 배포 + stale 정리
 #>
 [CmdletBinding()]
 param(
   [switch]$DryRun,
   [switch]$Validate,
-  [string]$ManifestPath
+  [string]$ManifestPath,
+  [switch]$Prune
 )
 
 Set-StrictMode -Version Latest
@@ -169,11 +176,62 @@ function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripK
   if (-not (Test-Path $srcDir)) { Write-Plan "copy src 없음(스킵): $srcDir"; return }
   Write-Plan "copy: $srcDir -> $destDir (strip: $($stripKeys -join ','))"
   if ($DryRun) { return }
+  # 기존 dest 가 junction/symlink(reparse point)이면 링크만 제거(타깃=SoT 보존). 안 하면 복사가 SoT로 역유입됨.
+  if (Test-Path $destDir) {
+    $di = Get-Item $destDir -Force
+    if ($di.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+      Write-Plan "기존 링크 제거(복사 전, 타깃 보존): $destDir"
+      [System.IO.Directory]::Delete($destDir, $false)
+    }
+  }
   if (-not (Test-Path $destDir)) { New-Item -ItemType Directory -Force -Path $destDir | Out-Null }
   Copy-Item -Path (Join-Path $srcDir '*') -Destination $destDir -Recurse -Force
-  if ($stripKeys.Count -gt 0) {
+  if ($stripKeys -and $stripKeys.Count -gt 0) {   # $null 가드: 빈 배열이 함수 반환서 $null 로 언롤되는 StrictMode 크래시 방지
     Get-ChildItem -Path $destDir -Recurse -Filter 'SKILL.md' | ForEach-Object {
       Set-Content -Path $_.FullName -Value (Remove-FrontmatterKeys (Get-Content -Raw -Path $_.FullName) $stripKeys) -Encoding UTF8
+    }
+  }
+}
+
+# --- helper: prune (stale target 제거) — -Prune 일 때만 호출. $DryRun 시 후보만 출력 ---
+function Get-ExpectedDirNames([string]$srcDir) {
+  if (-not (Test-Path $srcDir)) { return @() }
+  return @(Get-ChildItem -Path $srcDir -Directory | ForEach-Object { $_.Name })
+}
+function Invoke-PrunePerItem([string]$srcDir, [string]$destDir, [string]$mode) {
+  if (-not (Test-Path $destDir)) { return }
+  $expected = Get-ExpectedDirNames $srcDir
+  foreach ($item in @(Get-ChildItem -Path $destDir -Directory -Force)) {
+    if ($expected -contains $item.Name) { continue }
+    $isLink = ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0
+    if ($mode -eq 'junction') {
+      # junction: source에 없는 '링크'만 제거. 실폴더(.system 등)는 사용자/시스템 데이터로 보고 보존.
+      if ($isLink) {
+        Write-Plan "prune(junction 링크 제거): $($item.FullName)"
+        if (-not $DryRun) { [System.IO.Directory]::Delete($item.FullName, $false) }
+      }
+    } elseif ($mode -eq 'copy') {
+      # copy: managed 전용경로(local-skills/skills)의 stale 항목 제거. 링크면 링크만, 실폴더면 재귀 삭제.
+      if ($isLink) {
+        Write-Plan "prune(copy 링크 제거): $($item.FullName)"
+        if (-not $DryRun) { [System.IO.Directory]::Delete($item.FullName, $false) }
+      } else {
+        Write-Plan "prune(copy stale 실폴더 제거): $($item.FullName)"
+        if (-not $DryRun) { [System.IO.Directory]::Delete($item.FullName, $true) }
+      }
+    }
+  }
+}
+function Invoke-PruneTransform([string]$destDir, [string]$repoRoot) {
+  if (-not (Test-Path $destDir)) { return }
+  foreach ($f in @(Get-ChildItem -Path $destDir -Filter '*.toml' -File)) {
+    $content = Get-Content -Raw -Path $f.FullName
+    $m = [regex]::Match($content, '(?m)^#\s*Auto-generated from Source of Truth:\s*(.+?)\s*$')
+    if (-not $m.Success) { continue }            # 헤더 없음 = 사용자 수기 파일 → 보호(스킵)
+    $sotAbs = Join-Path $repoRoot ($m.Groups[1].Value.Trim())
+    if (-not (Test-Path $sotAbs)) {
+      Write-Plan "prune(transform stale 산출물 제거): $($f.FullName)"
+      if (-not $DryRun) { Remove-Item -LiteralPath $f.FullName -Force }
     }
   }
 }
@@ -225,7 +283,7 @@ if (-not $Validate) {
           } else { Write-Plan "copy-file src 없음(스킵): $src" }
         }
         'copy'        {
-          $stripKeys = Get-StripKeys $activeClis[$cliName].cli
+          $stripKeys = @(Get-StripKeys $activeClis[$cliName].cli)   # @() 로 래핑해 항상 배열 보장
           if ([string]$rule['granularity'] -eq 'per-item') {
             if (Test-Path $src) {
               Get-ChildItem -Path $src -Directory | ForEach-Object { Invoke-CopyItemDir $_.FullName (Join-Path $dest $_.Name) $stripKeys }
@@ -234,8 +292,18 @@ if (-not $Validate) {
         }
         default       { Write-Warning "알 수 없는 mode: $mode (rule $($rule.id))" }
       }
+
+      # --- stale 정리(-Prune): source에서 사라진 배포물 제거 ---
+      if ($Prune) {
+        if ($mode -eq 'transform') {
+          Invoke-PruneTransform $dest $RepoRoot
+        } elseif (($mode -eq 'junction' -or $mode -eq 'copy') -and [string]$rule['granularity'] -eq 'per-item') {
+          Invoke-PrunePerItem $src $dest $mode
+        }
+      }
     }
   }
+  if ($Prune) { Write-Step "stale 정리(-Prune) 포함 완료." }
   Write-Step "완료. Claude 스킬은 '/plugin install ai-agent-skills' 로 별도 설치하세요 (README 참조)."
 }
 

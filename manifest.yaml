@@ -40,10 +40,19 @@ rules:
   # claude 는 .claude-plugin 패키징으로 skills/agents/commands 를 모두 로드 → junction 전면 제외(중복로드 방지).
   # granularity per-item: 스킬을 '폴더별'로 junction. 전체-디렉터리 junction 시 Codex ~/.codex/skills/.system(선설치)
   #                       이 가려지는 문제를 회피(파일럿 TEST2 검증).
-  - id: skills
+  # Codex: 심링크 공식 지원(§12.2) → per-item junction(즉시 반영).
+  - id: skills-codex
     src: skills/
-    map: { gemini: skills, codex: skills }
+    map: { codex: skills }
     mode: junction
+    granularity: per-item
+
+  # Antigravity(gemini): Go 스캐너가 symlink 디렉터리 미추적(§10.4.2 원인분석) → 실제 디렉터리 copy 필요.
+  #   trade-off: 즉시 반영 불가 → repo 편집 후 install 재실행으로 재배포. skill_fm: passthrough 라 strip 없음.
+  - id: skills-gemini
+    src: skills/
+    map: { gemini: skills }
+    mode: copy
     granularity: per-item
 
   # claude commands 는 플러그인이 제공 → 제외. codex 만 prompts 로 junction.

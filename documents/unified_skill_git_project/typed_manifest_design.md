@@ -297,11 +297,14 @@ Claude는 skills·agents·commands를 모두 **플러그인으로** 로드하므
 /plugin details ai-agent-skills      # 번들된 skills/agents/commands 노출 확인
 /ai-agent-skills:pilot-hello         # 플러그인 스킬은 namespace 붙여 직접 호출
 ```
-> **주의(2026-06-15 정정)**: 플러그인 번들 스킬은 **`/skills` 목록에는 나타나지 않는다**(정상). `/skills` 메뉴는 standalone(프로젝트·개인) 스킬의 *가시성 override*(`skillOverrides`) 관리용이고, 플러그인 스킬은 `/plugin` 소관 + **`<플러그인명>:<스킬명>` namespace**(예: `ai-agent-skills:pilot-hello`)로만 노출/호출된다.
+>**주의(2026-06-15 재정정)**: ~~플러그인 번들 스킬은 **`/skills` 목록에는 나타나지 않는다**(정상).~~ (실제로는 `/reload-plugins` 후 `/skills` 목록에 노출됨 — 아래 참조) `/skills` 메뉴는 standalone(프로젝트·개인) 스킬의 *가시성 override*(`skillOverrides`) 관리용이고, 플러그인 스킬은 `/plugin` 소관 + **`<플러그인명>:<스킬명>` namespace**(예: `ai-agent-skills:pilot-hello`)로만 노출/호출된다. 
+- /reload-plugins 후 /skills 보면 skill 목록이 보임.
 - 설치 모델 = **스냅샷 복사**(`~/.claude/plugins/cache/`), 라이브 참조 아님(§10.4.3). → repo 편집이 즉시 반영되지 않으므로, 변경 반영 시 마켓플레이스 update + 재설치한다.
 ```
 /plugin marketplace update ai-agent-skills
 /plugin install ai-agent-skills        # 필요 시 재설치(스냅샷 갱신)
+/reload-plugins
+/skills     # skill 목록이 보임
 ```
 
 **(B) Codex — 재시작으로 스킬/프롬프트 등록**

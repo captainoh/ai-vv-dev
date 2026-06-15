@@ -6,6 +6,7 @@
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-06-15 (rev.15, Claude Code Opus 4.8)**: **Codex `/skills` 미표시 관찰 반영 — §5.1.1(B)·§10.4.1 정정**. 사용자 실측: Codex `/skills` 목록에 ai-agent-skills 스킬(pilot-hello·pandoc-slide-optimizer)이 **표시되지 않음**. 옛 라인 "`/skills` … 노출 확인 → 호출로 엔드투엔드 점검"은 목록 노출을 전제해 사실과 불일치 → **인식 검증을 '직접 호출(인사 출력)'로 갈음**(rev.7 PASS 근거가 본래 인사메시지였음), '배포' 검증은 PowerShell 파일시스템 확인으로 분리 명시. §10.4.1 절차 2단계의 `/skills` 목록 조회 가정도 동일 정정. (Claude·Codex 공통으로 **관리 대상 스킬은 `/skills` 목록 비대상** 패턴 재확인.)
 - **2026-06-15 (rev.14, Claude Code Opus 4.8)**: **§5.1 부트스트랩에 CLI별 install.ps1 후속 작업 신설(§5.1.1)**. install.ps1은 파일시스템 배포까지만이고 런타임 로더 인식은 CLI별 추가 작업이 필요함을 명문화 — **Claude**(`/plugin marketplace add`+`/plugin install`·스냅샷 모델·update 후 재설치), **Codex**(`codex.enabled` 선행·완전 재시작=등록 트리거·`/skills` 확인·`/subagents` 미표시 대비 `Get-ChildItem agents *.toml` 파일시스템 확인), **Antigravity**(실폴더 copy·`reparse=False` 확인·재시작 스캔·즉시반영 불가) 별 **실행 예** 추가. 근거=§10.4·§12.5(신규 사실 없음, 분산 내용 통합). **[같은 날 정정]** (A) Claude 검증 명령 `/skills`→**`/plugin details` + namespace 직접 호출(`ai-agent-skills:<skill>`)**로 교체 — 실측(`/plugin list --enabled` PASS이나 `/skills` 목록 미표시)으로 **플러그인 스킬은 `/skills` 비대상(정상), `/plugin` 소관 + namespace 노출**임이 확인됨(claude-code-guide 검증).
 - **2026-06-14 (rev.13, Claude Code Opus 4.8)**: **Codex `/subagents` 미표시 관찰 반영(§10.4.4-목적 A 판정 보정)**. rev.11의 "에이전트 목록 노출=PASS"는 실은 **파일시스템 목록(`Get-ChildItem`)** 확인이었고, Codex **`/subagents` 명령에는 미표시**임이 드러남 → 목적 A를 "배포·변환 검증 완료 / 런타임 `/subagents` 등록 미확정"으로 보정. **§10.4.5 신설**(관찰·워크어라운드 `Get-ChildItem … -Filter *.toml`·원인 후보·다음 진단), §8 한계표에 행 추가. 변환 파이프라인 자체는 정상(영향 밖).
 - **2026-06-14 (rev.12, Claude Code Opus 4.8)**: **stale 배포물 정리 대응**(외부 리뷰 `subagent_review_stale_cleanup_issue.md`). (A안) §5.1·§5.2·§5.5 문구 정정 — install 재실행은 신규추가·내용변경 반영이고 **삭제·개명은 자동 정리 안 됨 → `install.ps1 -Prune`** 명시. (B안) `install.ps1`에 **`-Prune` 구현**(junction=링크만·copy=managed 실폴더·transform=DO-NOT-EDIT 헤더 SoT 소멸분만 제거, 사용자 수기 파일 보존, `-DryRun` 병용 시 후보만 출력). stale 3종 주입 테스트로 선택적 제거·사용자 파일 보존·`-Validate` 통과 확인.
@@ -252,8 +253,9 @@ Get-ChildItem "$env:USERPROFILE\.codex\skills"          # .system 가려지지 �
 ```
 ```
 # 2) Codex 완전 종료 후 재시작 ("Restart Codex to pick up")
-# 3) Codex 세션 안에서
-/skills            # pilot-hello · pandoc-slide-optimizer 노출 확인 → 호출로 엔드투엔드 점검
+# 3) Codex 세션에서 스킬을 직접 호출해 엔드투엔드 확인(인사 문자열 출력) — §10.4.1 PASS 방식
+#    ※ Codex `/skills` 목록에는 ai-agent-skills 스킬(pilot-hello·pandoc-slide-optimizer)이
+#      표시되지 않음(2026-06-15 관찰). → '인식' 검증은 호출(동작)로, '배포' 검증은 위 1) PowerShell로.
 ```
 - 커스텀 에이전트(transform 산출 TOML)는 현재 `/subagents` UI에 **미표시**(§10.4.5). 배포 확인은 파일시스템으로 한다.
 ```powershell
@@ -272,6 +274,7 @@ Get-ChildItem "$g\skills"                               # 복사된 스킬 폴�
 ```
 # 2) Antigravity 완전 종료 후 재시작
 # 3) 스킬/플러그인 목록에서 local-skills 와 그 하위 스킬(pilot-hello 등) 노출 확인
+# 4) /skills 로 skill 노출확인 가능
 ```
 - copy 모델이라 **즉시 반영 안 됨** — repo 편집 후에는 항상 `install.ps1` 재실행 + 재시작이 필요하다(§5.2).
 
@@ -458,8 +461,8 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 - **사전조건**: `local.config.yaml`에 `codex.enabled: true`(현 장치 기적용) → `pwsh install/install.ps1` 1회 실행으로 `~/.codex/skills/pilot-hello` junction 존재(10.4.0에서 확인).
 - **절차**:
   1. Codex를 **완전 종료 후 재시작**(데몬/CLI 모두 — "Restart Codex to pick up" 메시지가 등록 트리거, §10.3-2).
-  2. 스킬 목록을 조회한다(예: Codex 세션에서 `/skills` 또는 스킬 인덱스 명령). `pilot-hello`·`pandoc-slide-optimizer`가 목록에 나타나는지 확인.
-  3. `pilot-hello`를 호출해 `scripts/hello.py`가 인사 문자열을 출력하는지 확인(엔드투엔드).
+  2. **[2026-06-15 정정]** Codex `/skills` 목록에는 ai-agent-skills 스킬이 **표시되지 않음(사용자 실측)** → 목록 조회로는 검증 불가. 인식 검증은 3단계(직접 호출)로 갈음한다. (Claude도 플러그인 스킬은 `/skills` 비대상 — 동일 패턴.)
+  3. `pilot-hello`를 호출해 `scripts/hello.py`가 인사 문자열을 출력하는지 확인(엔드투엔드 — **본 PASS 근거**, rev.7).
   4. **frontmatter 수용 판정**: 시작 로그/경고에 `version` 키 관련 경고·파싱 에러가 있는지 점검.
 - **기대결과**: 스킬 2개 인식 + 호출 성공 + `version` 경고 없음.
 - **판정**:

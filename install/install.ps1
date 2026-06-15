@@ -304,7 +304,10 @@ if (-not $Validate) {
     }
   }
   if ($Prune) { Write-Step "stale 정리(-Prune) 포함 완료." }
-  Write-Step "완료. Claude 스킬은 '/plugin install ai-agent-skills' 로 별도 설치하세요 (README 참조)."
+  Write-Step "완료. Claude 스킬은 아래 2단계를 Claude Code 세션에서 실행하세요(install.ps1로는 등록 불가):"
+  Write-Step "  1) /plugin marketplace add $RepoRoot"
+  Write-Step "  2) /plugin install ai-agent-skills"
+  Write-Step "  [!] 1단계(marketplace add)를 건너뛰면 'not found in any marketplace' 오류가 납니다."
 }
 
 # --- 4. 검증 ---

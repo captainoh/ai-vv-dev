@@ -6,6 +6,7 @@
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-06-15 (rev.14, Claude Code Opus 4.8)**: **§5.1 부트스트랩에 CLI별 install.ps1 후속 작업 신설(§5.1.1)**. install.ps1은 파일시스템 배포까지만이고 런타임 로더 인식은 CLI별 추가 작업이 필요함을 명문화 — **Claude**(`/plugin marketplace add`+`/plugin install`·스냅샷 모델·update 후 재설치), **Codex**(`codex.enabled` 선행·완전 재시작=등록 트리거·`/skills` 확인·`/subagents` 미표시 대비 `Get-ChildItem agents *.toml` 파일시스템 확인), **Antigravity**(실폴더 copy·`reparse=False` 확인·재시작 스캔·즉시반영 불가) 별 **실행 예** 추가. 근거=§10.4·§12.5(신규 사실 없음, 분산 내용 통합). **[같은 날 정정]** (A) Claude 검증 명령 `/skills`→**`/plugin details` + namespace 직접 호출(`ai-agent-skills:<skill>`)**로 교체 — 실측(`/plugin list --enabled` PASS이나 `/skills` 목록 미표시)으로 **플러그인 스킬은 `/skills` 비대상(정상), `/plugin` 소관 + namespace 노출**임이 확인됨(claude-code-guide 검증).
 - **2026-06-14 (rev.13, Claude Code Opus 4.8)**: **Codex `/subagents` 미표시 관찰 반영(§10.4.4-목적 A 판정 보정)**. rev.11의 "에이전트 목록 노출=PASS"는 실은 **파일시스템 목록(`Get-ChildItem`)** 확인이었고, Codex **`/subagents` 명령에는 미표시**임이 드러남 → 목적 A를 "배포·변환 검증 완료 / 런타임 `/subagents` 등록 미확정"으로 보정. **§10.4.5 신설**(관찰·워크어라운드 `Get-ChildItem … -Filter *.toml`·원인 후보·다음 진단), §8 한계표에 행 추가. 변환 파이프라인 자체는 정상(영향 밖).
 - **2026-06-14 (rev.12, Claude Code Opus 4.8)**: **stale 배포물 정리 대응**(외부 리뷰 `subagent_review_stale_cleanup_issue.md`). (A안) §5.1·§5.2·§5.5 문구 정정 — install 재실행은 신규추가·내용변경 반영이고 **삭제·개명은 자동 정리 안 됨 → `install.ps1 -Prune`** 명시. (B안) `install.ps1`에 **`-Prune` 구현**(junction=링크만·copy=managed 실폴더·transform=DO-NOT-EDIT 헤더 SoT 소멸분만 제거, 사용자 수기 파일 보존, `-DryRun` 병용 시 후보만 출력). stale 3종 주입 테스트로 선택적 제거·사용자 파일 보존·`-Validate` 통과 확인.
 - **2026-06-14 (rev.11, Claude Code Opus 4.8)**: **Codex 에이전트 TOML 실로드 검증 PASS**(§10.4.4-목적 A). `~/.codex/agents/pilot-reviewer.toml`이 Codex 커스텀 에이전트 목록에 노출 확인 + TOML 파싱·필수3필드·멀티라인 보존·재생성 IDENTICAL 사전검증 통과 → agent(md)→Codex TOML 파이프라인 엔드투엔드 완료. §10.4.4·`pilot_verification_report.md` §0.5 갱신.
@@ -210,6 +211,7 @@ rules:
 ```
 git clone github.com/captainoh/ai_agent_skills
 cd ai_agent_skills
+copy .\local.config.example.yaml .\local.config.yaml
 pwsh install/install.ps1            # (Win)  /  bash install/install.sh (mac·linux)
    → $USERPROFILE 감지 → manifest의 ~ 해석
    → .claude/.gemini/.codex 설치 여부 자동 감지(enabled override)
@@ -218,6 +220,60 @@ pwsh install/install.ps1            # (Win)  /  bash install/install.sh (mac·li
    → -DryRun:   변경 없이 계획만 출력
    → -Prune:    source에서 삭제·개명된 stale 배포물 제거(안전장치 적용; -DryRun 병용 시 후보만 출력)
 ```
+
+#### 5.1.1 install.ps1 이후 CLI별 추가 작업 (런타임 로더 인식)
+> `install.ps1`은 **파일시스템 배포**(junction/copy/merge-block/transform)까지만 수행한다. 각 CLI의 **런타임 로더가 배포물을 인식**하려면 아래 CLI별 후속 작업이 추가로 필요하다(배포 매트릭스 §12.5, 검증 근거 §10.4).
+> **공통 전제**: 각 CLI를 **완전 종료 후 재시작**해야 기동 시 스킬 인덱스를 다시 스캔한다. 아래 경로의 `<workspace>\ai_agent_skills`는 본 장치의 repo 위치(§0)이며, 장치마다 clone 경로로 치환한다.
+
+**(A) Claude Code — 플러그인 등록 (junction 미사용)**
+Claude는 skills·agents·commands를 모두 **플러그인으로** 로드하므로 install.ps1의 junction을 사용하지 않는다(§10.3-5). 최초 1회 마켓플레이스 등록 + 설치가 필요하다.
+```
+# Claude Code 세션 안에서 (slash command)
+/plugin marketplace add <workspace>\ai_agent_skills
+/plugin install ai-agent-skills
+# 확인
+/plugin                              # ai-agent-skills 가 enabled(✔) 인지
+/plugin details ai-agent-skills      # 번들된 skills/agents/commands 노출 확인
+/ai-agent-skills:pilot-hello         # 플러그인 스킬은 namespace 붙여 직접 호출
+```
+> **주의(2026-06-15 정정)**: 플러그인 번들 스킬은 **`/skills` 목록에는 나타나지 않는다**(정상). `/skills` 메뉴는 standalone(프로젝트·개인) 스킬의 *가시성 override*(`skillOverrides`) 관리용이고, 플러그인 스킬은 `/plugin` 소관 + **`<플러그인명>:<스킬명>` namespace**(예: `ai-agent-skills:pilot-hello`)로만 노출/호출된다.
+- 설치 모델 = **스냅샷 복사**(`~/.claude/plugins/cache/`), 라이브 참조 아님(§10.4.3). → repo 편집이 즉시 반영되지 않으므로, 변경 반영 시 마켓플레이스 update + 재설치한다.
+```
+/plugin marketplace update ai-agent-skills
+/plugin install ai-agent-skills        # 필요 시 재설치(스냅샷 갱신)
+```
+
+**(B) Codex — 재시작으로 스킬/프롬프트 등록**
+Codex는 junction된 `~/.codex/skills/<name>` 폴더 **존재만으로 인식**하나(§10.3-2), 등록 트리거는 재시작이다. 선행조건으로 `local.config.yaml`에 `codex.enabled: true`가 있어야 install.ps1이 codex 배포를 수행한다.
+```powershell
+# 1) (PowerShell) 배포 확인 — 링크 타입/타깃, .system 공존
+Get-Item "$env:USERPROFILE\.codex\skills\pilot-hello" | Select-Object Name, LinkType, Target
+Get-ChildItem "$env:USERPROFILE\.codex\skills"          # .system 가려지지 않고 공존하는지
+```
+```
+# 2) Codex 완전 종료 후 재시작 ("Restart Codex to pick up")
+# 3) Codex 세션 안에서
+/skills            # pilot-hello · pandoc-slide-optimizer 노출 확인 → 호출로 엔드투엔드 점검
+```
+- 커스텀 에이전트(transform 산출 TOML)는 현재 `/subagents` UI에 **미표시**(§10.4.5). 배포 확인은 파일시스템으로 한다.
+```powershell
+Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml" | Select-Object Name
+```
+
+**(C) Antigravity (gemini) — 재시작으로 local-skills 스캔**
+Antigravity(Go 스캐너)는 symlink를 미추적하므로 install.ps1이 **실폴더 copy**로 배포한다(§10.4.2). 재시작 시 `local-skills` 플러그인을 스캔한다.
+```powershell
+# 1) (PowerShell) 배포 확인 — plugin.json + 실폴더(reparse=False) 여야 함
+$g = "$env:USERPROFILE\.gemini\config\plugins\local-skills"
+Test-Path "$g\plugin.json"                              # True
+Get-ChildItem "$g\skills"                               # 복사된 스킬 폴더 목록
+[bool]((Get-Item "$g\skills\pilot-hello" -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)  # False(실폴더)
+```
+```
+# 2) Antigravity 완전 종료 후 재시작
+# 3) 스킬/플러그인 목록에서 local-skills 와 그 하위 스킬(pilot-hello 등) 노출 확인
+```
+- copy 모델이라 **즉시 반영 안 됨** — repo 편집 후에는 항상 `install.ps1` 재실행 + 재시작이 필요하다(§5.2).
 
 ### 5.2 일상 편집 → 동기화
 > **즉시 반영은 "Codex(junction) + 기존 스킬 *내용* 편집" 조합에만 성립.** Antigravity(copy)·Claude(plugin 스냅샷)는 항상 재배포가 필요하고, 신규/삭제·manifest·memory·agents 변경은 Codex조차 install 재실행이 필요하다(rev.10 정정).

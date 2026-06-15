@@ -42,9 +42,11 @@ pwsh install/install.ps1 -Validate
 macOS / Linux: `bash install/install.sh` (symlink 사용).
 
 ### Claude (플러그인 패키징)
-Claude Code에서는 스킬을 **플러그인으로 설치**해 네이티브 버전관리(업데이트 알림)를 받습니다:
+Claude Code에서는 스킬을 **플러그인으로 설치**해 네이티브 버전관리(업데이트 알림)를 받습니다.
+**반드시 1)marketplace add → 2)install 순서**로 실행합니다. 1단계를 건너뛰면 `'ai-agent-skills' not found in any marketplace` 오류가 납니다.
+`<repo-경로>`는 clone한 실제 경로로 바꾸세요(예: `D:\AI_WorkSpace\ai_agent_skills`):
 ```
-/plugin marketplace add <workspace>\ai_agent_skills
+/plugin marketplace add <repo-경로>
 /plugin install ai-agent-skills
 ```
 > Claude의 스킬은 플러그인으로 로드되므로 `~/.claude/skills`에 junction을 **중복 생성하지 않습니다**(중복로드 방지).

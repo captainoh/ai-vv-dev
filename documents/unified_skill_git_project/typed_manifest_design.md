@@ -6,6 +6,7 @@
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-06-15 (rev.16, Claude Code Opus 4.8)**: **§5.0 사전 설치 패키지(Prerequisites) 신설**. repo 실측 의존성 기반으로 정리 — 필수(Git / PowerShell 5.1+·pwsh / **powershell-yaml**[install.ps1 필수] / Python 3 / mac·linux는 bash+**yq**[install.sh 필수]), 대상 AI CLI 최소 1개(local.config `enabled` 기준), 선택(pandoc·python-pptx = pandoc-slide-optimizer 전용, 미설치 시 graceful). winget/Homebrew **설치 예 + 확인 명령** 포함(§5.0.1~5.0.3 **Windows·macOS 양쪽** 예시 — Node.js winget/brew, pandoc winget/brew 등). 근거=`install.ps1`(`#requires 5.1`·powershell-yaml 가드)·`install.sh`(yq)·각 스킬 `SKILL.md`/스크립트.
 - **2026-06-15 (rev.15, Claude Code Opus 4.8)**: **Codex `/skills` 미표시 관찰 반영 — §5.1.1(B)·§10.4.1 정정**. 사용자 실측: Codex `/skills` 목록에 ai-agent-skills 스킬(pilot-hello·pandoc-slide-optimizer)이 **표시되지 않음**. 옛 라인 "`/skills` … 노출 확인 → 호출로 엔드투엔드 점검"은 목록 노출을 전제해 사실과 불일치 → **인식 검증을 '직접 호출(인사 출력)'로 갈음**(rev.7 PASS 근거가 본래 인사메시지였음), '배포' 검증은 PowerShell 파일시스템 확인으로 분리 명시. §10.4.1 절차 2단계의 `/skills` 목록 조회 가정도 동일 정정. (Claude·Codex 공통으로 **관리 대상 스킬은 `/skills` 목록 비대상** 패턴 재확인.)
 - **2026-06-15 (rev.14, Claude Code Opus 4.8)**: **§5.1 부트스트랩에 CLI별 install.ps1 후속 작업 신설(§5.1.1)**. install.ps1은 파일시스템 배포까지만이고 런타임 로더 인식은 CLI별 추가 작업이 필요함을 명문화 — **Claude**(`/plugin marketplace add`+`/plugin install`·스냅샷 모델·update 후 재설치), **Codex**(`codex.enabled` 선행·완전 재시작=등록 트리거·`/skills` 확인·`/subagents` 미표시 대비 `Get-ChildItem agents *.toml` 파일시스템 확인), **Antigravity**(실폴더 copy·`reparse=False` 확인·재시작 스캔·즉시반영 불가) 별 **실행 예** 추가. 근거=§10.4·§12.5(신규 사실 없음, 분산 내용 통합). **[같은 날 정정]** (A) Claude 검증 명령 `/skills`→**`/plugin details` + namespace 직접 호출(`ai-agent-skills:<skill>`)**로 교체 — 실측(`/plugin list --enabled` PASS이나 `/skills` 목록 미표시)으로 **플러그인 스킬은 `/skills` 비대상(정상), `/plugin` 소관 + namespace 노출**임이 확인됨(claude-code-guide 검증).
 - **2026-06-14 (rev.13, Claude Code Opus 4.8)**: **Codex `/subagents` 미표시 관찰 반영(§10.4.4-목적 A 판정 보정)**. rev.11의 "에이전트 목록 노출=PASS"는 실은 **파일시스템 목록(`Get-ChildItem`)** 확인이었고, Codex **`/subagents` 명령에는 미표시**임이 드러남 → 목적 A를 "배포·변환 검증 완료 / 런타임 `/subagents` 등록 미확정"으로 보정. **§10.4.5 신설**(관찰·워크어라운드 `Get-ChildItem … -Filter *.toml`·원인 후보·다음 진단), §8 한계표에 행 추가. 변환 파이프라인 자체는 정상(영향 밖).
@@ -207,6 +208,65 @@ rules:
 ---
 
 ## 5. Workflow
+
+### 5.0 사전 설치 패키지 (Prerequisites)
+> `install.ps1`/`install.sh` 실행과 스킬 스크립트 구동에 필요한 패키지. **필수**는 배포 자체에, **선택**은 특정 스킬에만 필요하다. 각 항목의 *확인 명령*으로 설치 여부를 점검한 뒤 §5.1로 진행한다.
+
+#### 5.0.1 필수 (배포 공통)
+| 패키지 | 용도 | 근거(repo) |
+|---|---|---|
+| **Git** | repo clone/pull | §5.1 부트스트랩 |
+| **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 | `install.ps1` 헤더 `#requires -Version 5.1`. 본 문서 예제는 `pwsh` 사용 |
+| **powershell-yaml** 모듈 | `manifest.yaml`/`local.config.yaml` 파싱 | `install.ps1`: 모듈 없으면 **즉시 에러** 후 중단 |
+| **Python 3.x** | 스킬 `scripts/` 실행(코어 스킬은 표준 라이브러리만) | `pilot-hello/hello.py`·`pandoc-slide-optimizer/optimize_slides.py` |
+| *(mac/linux)* **bash + yq** | `install.sh` 실행 + YAML 파싱 | `install.sh`: `command -v yq … "brew install yq / snap install yq"` |
+
+**설치 예 — Windows (winget + PowerShell)**
+```powershell
+winget install --id Git.Git -e                       # Git
+winget install --id Microsoft.PowerShell -e          # PowerShell 7 (pwsh)
+winget install --id Python.Python.3.12 -e            # Python 3
+Install-Module powershell-yaml -Scope CurrentUser    # YAML 파서 (install.ps1 필수, 관리자 불필요)
+# 확인
+git --version; pwsh --version; python --version
+Get-Module -ListAvailable powershell-yaml | Select-Object Name, Version
+```
+**설치 예 — macOS (Homebrew)**
+```bash
+brew install git python yq          # yq = install.sh 의 YAML 파서
+git --version && python3 --version && yq --version
+```
+
+#### 5.0.2 대상 AI CLI (최소 1개 — 배포 대상)
+배포는 `local.config.yaml`의 `enabled: true`인 CLI에만 수행된다(§2.6). 사용하는 CLI를 먼저 설치한다.
+
+| CLI | 배포 방식(§12.5) | 설치 / 확인 |
+|---|---|---|
+| **Claude Code** | 플러그인 | `npm install -g @anthropic-ai/claude-code` *(Win/macOS 공통, Node.js 18+ 필요)* → `claude --version` |
+| **Codex** | junction | 공식 설치 안내 따름 → `codex --version` |
+| **Antigravity** | copy | 공식 설치 안내 따름 |
+
+> CLI 설치 채널·명령은 버전에 따라 바뀌므로 **각 공식 문서 기준**으로 설치한다. 본 저장소는 *이미 설치된* CLI의 글로벌 경로에 자산을 배포만 한다(설치 자체는 범위 밖).
+> Node.js 선행 설치 — **Windows**: `winget install --id OpenJS.NodeJS.LTS -e` / **macOS**: `brew install node`.
+
+#### 5.0.3 선택 (특정 스킬 전용)
+| 패키지 | 필요 스킬 | 없을 때 | 근거 |
+|---|---|---|---|
+| **Pandoc** *(PATH 등록)* | `pandoc-slide-optimizer` | PPTX 미생성(마크다운 최적화는 동작) | `SKILL.md`: "PPTX generation (optional): `pandoc` on PATH" |
+| **python-pptx** | `pandoc-slide-optimizer` | 간격 후처리만 **graceful skip** | `optimize_slides.py`: "`python-pptx` is not installed. Skipping…" |
+
+**설치 예 — Windows (winget + pip)**
+```powershell
+winget install --id JohnMacFarlane.Pandoc -e    # pandoc (PPTX 생성)
+pip install python-pptx                          # PPTX 간격 후처리(선택)
+pandoc --version
+```
+**설치 예 — macOS (Homebrew + pip)**
+```bash
+brew install pandoc            # pandoc (PPTX 생성)
+pip3 install python-pptx       # PPTX 간격 후처리(선택)
+pandoc --version
+```
 
 ### 5.1 신규 장치 부트스트랩
 ```

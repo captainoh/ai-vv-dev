@@ -3,6 +3,11 @@
 본 저장소의 주요 변경 이력. 최신이 위(규칙 [12]). 버전은 [SemVer](https://semver.org/lang/ko/)를 따른다.
 
 ## [Unreleased]
+### Added (3개 CLI 동시 사용 충돌 완화책)
+- **원클릭 동기화 래퍼 `install/sync_all.ps1`**: install.ps1 배포 → `-Validate` → Claude 후속안내를 한 사이클로 묶음(§1 런타임 버전 스큐 완화). `-Prune` 시 실삭제 전 `-DryRun` 미리보기 자동(§4), 시작 시 CLI 종료 권고 출력(§3 race 완화). `-DryRun`/`-SkipValidate` 지원.
+- **메모리 지침 보강**: `memory/codex.partial.md`에 junction(라이브 링크)의 SoT 역오염 경고 + 원본 편집은 repo에서만 + 작업 후 `git status` 확인 규칙 추가(§2). `memory/common.md`에 "다중 CLI 동시 사용" 절 추가 — repo에서만 편집·`sync_all.ps1` 재배포·merge-block 마커 보호·동일 파일 단일 CLI 편집(§5·§6).
+- 문서: `README.md` 일상 워크플로에 `sync_all.ps1` 원클릭 동기화 권장 안내 추가.
+
 ### Changed (CLI 구조 재조사 반영 — 설계 §12, rev.5)
 - **[정정] Codex 에이전트 = TOML**: `agents-as-codex-yaml`(skill/openai.yaml) → **`agents-as-codex-toml`**(`~/.codex/agents/<name>.toml`). 신규 핸들러 `adapters/agent_md_to_codex_toml/handler.ps1`. 구 yaml 어댑터 삭제.
 - 문서: `documents/cli_structure_reference/{claude,antigravity,codex}_structure.md` 작성(디스크 실측 + 인터넷 출처).

@@ -10,3 +10,10 @@
 - 코드 수정 전 최신 파일을 먼저 읽고, 연관 코드 영향 범위를 점검한다.
 - 절대경로 하드코딩 금지. 데이터 경로는 런타임 인자(`--input`/`--output`)로 받는다.
 - 커밋·푸시 등 Git 작업은 사용자가 직접 수행한다.
+
+## 다중 CLI 동시 사용 시 (Claude · Antigravity · Codex)
+
+- 스킬/메모리 원본은 **ai_agent_skills repo 에서만 편집**한다. 글로벌 배포 경로(junction·copy·plugin 캐시)는 직접 고치지 않는다.
+- 편집 후에는 `install/sync_all.ps1` 로 3개 CLI를 한 번에 재배포한다(Codex만 즉시 반영되고 Antigravity·Claude는 스냅샷이라 그대로 두면 버전이 어긋남).
+- merge-block 마커(`# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<`)는 수정·삭제하지 않는다(중복 주입 방지).
+- 같은 파일은 한 번에 한 CLI만 편집한다(여러 CLI 동시 편집 시 덮어쓰기 충돌).

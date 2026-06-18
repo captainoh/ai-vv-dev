@@ -1,0 +1,75 @@
+#requires -Version 5.1
+<#
+.SYNOPSIS
+  3개 CLI(Claude·Antigravity·Codex) 동기화 래퍼. install.ps1 배포 + 검증 + Claude 후속안내를 한 사이클로 묶는다.
+.DESCRIPTION
+  설계 §완화책 적용(typed_manifest_design 동시사용 충돌분석):
+   - §1 런타임 버전 스큐: 편집 후 '단일 명령'으로 3-CLI 재배포해 Codex만 앞서가는 불일치를 줄인다.
+   - §3 실행 중 재배포 race: 시작 시 CLI 종료 권고를 출력한다.
+   - §4 stale·이중로드: -Prune 실삭제 전 자동으로 -DryRun 미리보기를 먼저 보여주고, 배포 후 -Validate 까지 수행한다.
+  ※ 이 스크립트는 '파일시스템 배포'까지만 자동화한다. Claude(plugin 캐시 스냅샷)는 세션 내 수동 갱신이
+    필요하므로 마지막에 실행할 slash command 를 출력한다(자동 실행 불가).
+.PARAMETER DryRun
+  실제 변경 없이 계획만 출력(배포 미리보기). 이 경우 검증·prune 실삭제는 수행하지 않는다.
+.PARAMETER Prune
+  source 에서 삭제·개명되어 사라진 stale 배포물을 정리한다. 실삭제 전 자동으로 -DryRun 미리보기를 먼저 출력한다.
+.PARAMETER SkipValidate
+  배포 후 -Validate(중복 name·댕글링 junction 점검)를 생략한다.
+.EXAMPLE
+  pwsh install/sync_all.ps1            # 배포 + 검증 + Claude 안내
+  pwsh install/sync_all.ps1 -DryRun    # 변경 없이 전체 계획 미리보기
+  pwsh install/sync_all.ps1 -Prune     # 삭제 후보 미리보기 → 배포 + stale 정리 + 검증
+#>
+[CmdletBinding()]
+param(
+  [switch]$DryRun,
+  [switch]$Prune,
+  [switch]$SkipValidate
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$InstallScript = Join-Path $PSScriptRoot 'install.ps1'
+$RepoRoot      = Split-Path -Parent $PSScriptRoot
+if (-not (Test-Path $InstallScript)) { Write-Error "install.ps1 없음: $InstallScript" }
+
+function Write-Head($m) { Write-Host "`n=== $m ===" -ForegroundColor Magenta }
+
+# --- 0) 경쟁 상태 경고 (§3) ---
+Write-Head "[0/4] 사전 경고"
+Write-Host "  실행 중인 CLI가 있으면 copy/junction 재배포·스캔이 충돌(race)할 수 있습니다." -ForegroundColor Yellow
+Write-Host "  가능하면 Claude · Antigravity · Codex 를 모두 종료한 뒤 진행하세요." -ForegroundColor Yellow
+
+# --- 1) prune 미리보기 (§4) — 실삭제 전 항상 후보 먼저 ---
+if ($Prune -and -not $DryRun) {
+  Write-Head "[1/4] -Prune 삭제 후보 미리보기 (-DryRun, 실삭제 아님)"
+  & $InstallScript -Prune -DryRun
+} else {
+  Write-Head "[1/4] prune 미리보기 (해당 없음)"
+}
+
+# --- 2) 배포 (§1: install.ps1 단일 호출로 codex junction / gemini copy / memory merge-block / transform) ---
+Write-Head "[2/4] 배포 (install.ps1)"
+$deployArgs = @{}
+if ($DryRun) { $deployArgs['DryRun'] = $true }
+if ($Prune)  { $deployArgs['Prune']  = $true }
+& $InstallScript @deployArgs
+
+# --- 3) 검증 (§4: 중복 name / 댕글링 junction) ---
+if ($SkipValidate -or $DryRun) {
+  Write-Head "[3/4] 검증 (건너뜀)"
+} else {
+  Write-Head "[3/4] 검증 (install.ps1 -Validate)"
+  & $InstallScript -Validate
+}
+
+# --- 4) Claude 후속 작업 안내 (§1: plugin 스냅샷이라 위 배포가 자동 반영되지 않음) ---
+Write-Head "[4/4] Claude Code 후속 작업 (세션 내 수동 — 자동 불가)"
+Write-Host "  Claude 는 plugin 캐시 스냅샷이라 위 배포가 즉시 반영되지 않습니다. Claude Code 세션에서 실행:" -ForegroundColor Cyan
+Write-Host "    /plugin marketplace update ai-agent-skills"
+Write-Host "    /plugin install ai-agent-skills        # 스냅샷 갱신"
+Write-Host "    /reload-plugins"
+Write-Host "  (최초 1회만: /plugin marketplace add $RepoRoot  →  /plugin install ai-agent-skills)" -ForegroundColor DarkGray
+
+Write-Host "`n동기화 사이클 완료. (커밋·푸시는 사용자가 직접 수행)" -ForegroundColor Green

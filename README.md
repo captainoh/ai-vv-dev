@@ -55,6 +55,8 @@ Claude Code에서는 스킬을 **플러그인으로 설치**해 네이티브 버
 ## 일상 워크플로
 > **즉시 반영은 "Codex(junction) + 기존 스킬 *내용* 편집" 조합에만 성립합니다.** Antigravity(copy)·Claude(plugin 스냅샷)는 항상 재배포가 필요하고, 신규 스킬 추가는 Codex조차 install이 필요합니다.
 
+> **권장(원클릭 동기화)**: 편집 후 `pwsh install/sync_all.ps1` 한 번이면 ① 배포(install.ps1) → ② `-Validate` 검증 → ③ Claude 후속 안내까지 한 사이클로 처리한다. 삭제·개명 정리는 `pwsh install/sync_all.ps1 -Prune`(실삭제 전 후보 미리보기 자동). 미리보기만 보려면 `-DryRun`. 아래는 그 내부에서 일어나는 단계 설명이다.
+
 1. repo에서 직접 편집.
    - **Codex**(junction): 기존 스킬의 *내용* 편집만 즉시 반영.
    - **Antigravity**(copy)·**Claude**(plugin): 즉시 반영 안 됨 → 아래 재배포 필요.

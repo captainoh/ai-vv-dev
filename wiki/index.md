@@ -30,5 +30,6 @@ Claude Code·Antigravity·Codex **3개 AI CLI의 Skill/Agent/Command/Memory를 �
 - [[decisions/mcp-integration]] — MCP 서버 편입(조건부)
 
 ## Reference
+- [[reference/skills-catalog]] — 보유 스킬 목록(wiki-compile·pandoc-slide-optimizer·pilot-hello)
 - [[reference/cli-structure]] — Claude/Antigravity/Codex 경로·포맷
 - [[reference/manifest-and-cli-commands]] — 배포·검증 명령

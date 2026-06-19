@@ -18,6 +18,7 @@ Claude Code·Antigravity·Codex **3개 AI CLI의 Skill/Agent/Command/Memory를 �
 - [[concepts/deployment-modes]] — junction·copy·plugin·merge-block·transform
 - [[concepts/multi-cli-mapping]] — CLI별 경로·frontmatter·에이전트 포맷 차이
 - [[concepts/skill-portability]] — 절대경로 제거·entry point
+- [[concepts/memory-sharing-isolation]] — 팀 공유 시 메모리·휘발성 context 격리·오염 분석
 
 ## Guides
 - [[guides/install-and-sync]] — install.ps1(DryRun/Validate/Prune)·sync_all·CLI별 후속

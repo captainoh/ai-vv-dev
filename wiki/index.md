@@ -2,7 +2,7 @@
 title: ai_agent_skills 위키
 project: ai_agent_skills
 type: moc
-updated: 2026-06-19
+updated: 2026-06-22
 status: draft
 ---
 
@@ -10,7 +10,7 @@ status: draft
 
 Claude Code·Antigravity·Codex **3개 AI CLI의 Skill/Agent/Command/Memory를 단일 Git repo에서 버전관리·동기화**하는 통합 플러그인. 타입형 `manifest.yaml` + `install.ps1` 멱등 배포가 핵심.
 
-> `documents/`·`manifest.yaml`·`install/`을 근거로 컴파일된 Pass A 산출물. **권위 문서는 `typed_manifest_design.md`(rev.16)** — `unified_structure_report.md`(rev.1)는 폐기됨.
+> `documents/`·`manifest.yaml`·`install/`을 근거로 컴파일된 Pass A 산출물. **권위 문서는 `typed_manifest_design.md`(rev.17)** — `unified_structure_report.md`(rev.1)는 폐기됨.
 
 ## Concepts
 - [[concepts/unified-architecture]] — 단일 SoT, 다중 CLI 구조

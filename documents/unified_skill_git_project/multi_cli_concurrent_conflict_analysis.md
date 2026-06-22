@@ -1,7 +1,8 @@
 # 분석: Antigravity · Claude Code · Codex 동시 사용 시 충돌 지점
 
-- **작성일**: 2026-06-18
+- **작성일**: 2026-06-18 / **갱신일**: 2026-06-22
 - **작성자**: Claude Code (Opus 4.8)
+- **[갱신 2026-06-22]** §1·§2의 Claude "plugin 캐시 스냅샷 → marketplace update+재설치" 기술을 **"directory 소스 라이브 로딩 → `/reload-plugins`(재설치 불필요)"**로 정정(근거: `typed_manifest_design.md` §10.4.3 rev.17). 버전 스큐 분석의 골자(편집 후 각 CLI가 갱신 전까지 옛 상태 실행)는 유지되나, Claude의 갱신 비용이 "재설치"→"reload"로 낮아짐.
 - **대상**: `ai_agent_skills` repo (`manifest.yaml`, `install/install.ps1`, `documents/unified_skill_git_project/typed_manifest_design.md`, `README.md`, `local.config.yaml`)
 - **질문**: 세 AI CLI를 동시에 함께 운영할 때 충돌이 발생할 수 있는 부분이 있는가?
 - **연계**: 본 분석의 완화책 구현은 §7과 `CHANGELOG.md [Unreleased]` 참조.
@@ -19,7 +20,7 @@
 | 자원 | Claude | Antigravity | Codex | 충돌? |
 |---|---|---|---|---|
 | 글로벌 루트 | `~/.claude` | `~/.gemini/.../local-skills` | `~/.codex` | 분리됨 ✅ |
-| 스킬 배포 | plugin 스냅샷 | 실폴더 copy | per-item junction | 경로 분리 ✅ |
+| 스킬 배포 | plugin (directory 소스 라이브) | 실폴더 copy | per-item junction | 경로 분리 ✅ |
 | 메모리 파일 | `CLAUDE.md` | `GEMINI.md` | `AGENTS.md` | 파일 분리 ✅ |
 | 외부 science 스킬 | — | `science/`(별도 폴더) | — | local-skills와 격리 ✅ |
 
@@ -37,13 +38,13 @@
 
 | CLI | 모델 | 편집 즉시 반영? |
 |---|---|---|
-| Codex | junction = **라이브 참조(SoT 직결)** | ✅ 즉시 |
+| Codex | junction = **라이브 참조(SoT 직결)** | ✅ 즉시(세션 중) |
 | Antigravity | 실폴더 **copy 스냅샷** | ❌ install 재실행 필요 |
-| Claude | plugin **캐시 스냅샷** | ❌ marketplace update + 재설치 필요 |
+| Claude | plugin **directory 소스 라이브** ([정정 06-22]) | △ `/reload-plugins`(또는 새 세션) 필요 — 재설치 불필요 |
 
-**충돌 양상**: repo에서 스킬 하나를 수정하면 그 순간 **Codex는 새 버전, Claude·Antigravity는 옛 버전**을 동시에 실행한다. 세 CLI 병행 작업에서 "같은 스킬인데 결과가 다른" 비결정성이 발생한다. 설계 §5.2도 "즉시 반영은 Codex 한정"으로 인정하나, **동시 사용 관점에서 가장 빈번한 실질 충돌**이다.
+**충돌 양상**: repo에서 스킬 하나를 수정하면 그 순간 **Codex는 새 버전, Claude·Antigravity는 (각자 reload/install 전까지) 옛 버전**을 동시에 실행한다. 세 CLI 병행 작업에서 "같은 스킬인데 결과가 다른" 비결정성이 발생한다. 설계 §5.2도 "재시작/reload 없는 즉시 반영은 Codex 한정"으로 인정하나, **동시 사용 관점에서 가장 빈번한 실질 충돌**이다. (단 Claude의 갱신 비용은 "재설치"가 아니라 `/reload-plugins` 한 번이다.)
 
-- **완화**: 스킬 편집 후 항상 재배포 + Claude `/plugin marketplace update`까지 한 사이클로 묶기. `SKILL.md`의 `version:`을 올려 어느 CLI가 구버전인지 가시화. → §7-(1) `sync_all.ps1`.
+- **완화**: 스킬 편집 후 Antigravity는 install 재배포, Claude는 `/reload-plugins`(재설치 불필요)로 한 사이클에 묶기. `SKILL.md`의 `version:`을 올려 어느 CLI가 구버전인지 가시화. → §7-(1) `sync_all.ps1`.
 
 ---
 
@@ -51,7 +52,7 @@
 
 junction은 읽기전용이 아니라 **읽기/쓰기 링크**다. Codex 세션에서 "이 스킬 개선해줘"라고 하면, Codex는 `~/.codex/skills/<name>`을 고치는 것처럼 보이지만 **실제로는 repo의 SoT 원본을 직접 수정**한다.
 
-- 결과: ① 설계 원칙 "글로벌 폴더 직접 편집 금지·repo가 유일 실체"가 Codex에서는 우회됨, ② Codex가 SoT를 바꾸는 순간 Claude·Antigravity 스냅샷과 즉시 어긋남, ③ "커밋은 사용자가 직접" 원칙을 벗어나 미커밋 변경이 조용히 쌓임.
+- 결과: ① 설계 원칙 "글로벌 폴더 직접 편집 금지·repo가 유일 실체"가 Codex에서는 우회됨, ② Codex가 SoT를 바꾸는 순간 Claude·Antigravity의 (reload/install 전) 옛 상태와 즉시 어긋남, ③ "커밋은 사용자가 직접" 원칙을 벗어나 미커밋 변경이 조용히 쌓임.
 - **완화**: Codex 세션에서 "스킬 원본 수정은 repo에서, junction 경유 편집 금지" 규칙을 `codex.partial.md`에 명시. 작업 후 `git status`로 의도치 않은 SoT 변경 점검. → §7-(2).
 
 ---
@@ -105,8 +106,8 @@ pwsh install/sync_all.ps1 -Prune
 # 변경 없이 전체 계획만 미리보기
 pwsh install/sync_all.ps1 -DryRun
 
-# Claude 세션 내 수동(스냅샷 갱신)
-# /plugin marketplace update ai-agent-skills → /plugin install ai-agent-skills → /reload-plugins
+# Claude 세션 내 변경 반영(directory 소스 라이브 — 재설치 불필요, [정정 06-22])
+# /reload-plugins   (편집·신규 모두 반영. 최초 1회만 /plugin marketplace add + /plugin install)
 ```
 
 ---

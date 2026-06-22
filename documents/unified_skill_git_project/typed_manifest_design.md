@@ -6,6 +6,7 @@
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-06-22 (rev.17, Claude Code Opus 4.8)**: **Claude 플러그인 로딩 모델 정정 — "스냅샷"→"directory 소스 라이브 로딩"**. 재검증(2026-06-22) 결과 rev.7~16의 "로컬 마켓플레이스=스냅샷 복사, 편집 시 `marketplace update`+재설치 필요" 결론이 **사실 오류**로 확정. 근거: `~/.claude/settings.json`의 `extraKnownMarketplaces.ai-agent-skills` 소스 타입이 **`directory`**(repo 절대경로) → Claude가 **라이브 repo 폴더를 직접 스캔**. 실측: 6/20 추가된 `wiki-consult`(version 0.2.0)가 6/22 세션에 description 본문까지 로딩됨에도 6/14 설치 캐시(`plugins/cache/.../0.1.0/skills/`)에는 폴더 자체가 부재 → 로딩이 캐시가 아닌 라이브 디렉터리에서 이뤄짐을 증명(콘텐츠·버전 모두 라이브 우선). **정정 결론**: 신규 스킬·기존 스킬 내용 편집 모두 **`/reload-plugins`(또는 새 세션)만으로 반영**되며 `marketplace update`·재설치·install.ps1 불필요. 단 **새 머신 최초 1회** `/plugin marketplace add`+`/plugin install`은 여전히 필요(settings.json은 repo 밖이라 git 미동기화). §5.1.1(A)·§5.2(통합 case 표 신설)·§5.5·§10.4.3 정정.
 - **2026-06-15 (rev.16, Claude Code Opus 4.8)**: **§5.0 사전 설치 패키지(Prerequisites) 신설**. repo 실측 의존성 기반으로 정리 — 필수(Git / PowerShell 5.1+·pwsh / **powershell-yaml**[install.ps1 필수] / Python 3 / mac·linux는 bash+**yq**[install.sh 필수]), 대상 AI CLI 최소 1개(local.config `enabled` 기준), 선택(pandoc·python-pptx = pandoc-slide-optimizer 전용, 미설치 시 graceful). winget/Homebrew **설치 예 + 확인 명령** 포함(§5.0.1~5.0.3 **Windows·macOS 양쪽** 예시 — Node.js winget/brew, pandoc winget/brew 등). 근거=`install.ps1`(`#requires 5.1`·powershell-yaml 가드)·`install.sh`(yq)·각 스킬 `SKILL.md`/스크립트.
 - **2026-06-15 (rev.15, Claude Code Opus 4.8)**: **Codex `/skills` 미표시 관찰 반영 — §5.1.1(B)·§10.4.1 정정**. 사용자 실측: Codex `/skills` 목록에 ai-agent-skills 스킬(pilot-hello·pandoc-slide-optimizer)이 **표시되지 않음**. 옛 라인 "`/skills` … 노출 확인 → 호출로 엔드투엔드 점검"은 목록 노출을 전제해 사실과 불일치 → **인식 검증을 '직접 호출(인사 출력)'로 갈음**(rev.7 PASS 근거가 본래 인사메시지였음), '배포' 검증은 PowerShell 파일시스템 확인으로 분리 명시. §10.4.1 절차 2단계의 `/skills` 목록 조회 가정도 동일 정정. (Claude·Codex 공통으로 **관리 대상 스킬은 `/skills` 목록 비대상** 패턴 재확인.)
 - **2026-06-15 (rev.14, Claude Code Opus 4.8)**: **§5.1 부트스트랩에 CLI별 install.ps1 후속 작업 신설(§5.1.1)**. install.ps1은 파일시스템 배포까지만이고 런타임 로더 인식은 CLI별 추가 작업이 필요함을 명문화 — **Claude**(`/plugin marketplace add`+`/plugin install`·스냅샷 모델·update 후 재설치), **Codex**(`codex.enabled` 선행·완전 재시작=등록 트리거·`/skills` 확인·`/subagents` 미표시 대비 `Get-ChildItem agents *.toml` 파일시스템 확인), **Antigravity**(실폴더 copy·`reparse=False` 확인·재시작 스캔·즉시반영 불가) 별 **실행 예** 추가. 근거=§10.4·§12.5(신규 사실 없음, 분산 내용 통합). **[같은 날 정정]** (A) Claude 검증 명령 `/skills`→**`/plugin details` + namespace 직접 호출(`ai-agent-skills:<skill>`)**로 교체 — 실측(`/plugin list --enabled` PASS이나 `/skills` 목록 미표시)으로 **플러그인 스킬은 `/skills` 비대상(정상), `/plugin` 소관 + namespace 노출**임이 확인됨(claude-code-guide 검증).
@@ -299,12 +300,10 @@ Claude는 skills·agents·commands를 모두 **플러그인으로** 로드하므
 ```
 >**주의(2026-06-15 재정정)**: ~~플러그인 번들 스킬은 **`/skills` 목록에는 나타나지 않는다**(정상).~~ (실제로는 `/reload-plugins` 후 `/skills` 목록에 노출됨 — 아래 참조) `/skills` 메뉴는 standalone(프로젝트·개인) 스킬의 *가시성 override*(`skillOverrides`) 관리용이고, 플러그인 스킬은 `/plugin` 소관 + **`<플러그인명>:<스킬명>` namespace**(예: `ai-agent-skills:pilot-hello`)로만 노출/호출된다. 
 - /reload-plugins 후 /skills 보면 skill 목록이 보임.
-- 설치 모델 = **스냅샷 복사**(`~/.claude/plugins/cache/`), 라이브 참조 아님(§10.4.3). → repo 편집이 즉시 반영되지 않으므로, 변경 반영 시 마켓플레이스 update + 재설치한다.
+- **로딩 모델 = directory 소스 라이브 로딩**(§10.4.3, 2026-06-22 재검증 정정). `~/.claude/settings.json`의 `extraKnownMarketplaces.ai-agent-skills` 소스 타입이 **`directory`**(repo 절대경로)라 Claude가 **라이브 repo 폴더를 직접 스캔**한다. → repo 편집(신규 스킬·기존 내용 모두)은 **`/reload-plugins`(또는 새 세션)만으로 반영**되며 `marketplace update`·재설치는 불필요(과거 "스냅샷" 결론은 오류 — `~/.claude/plugins/cache/`의 1회 복사본은 로딩에 미사용).
 ```
-/plugin marketplace update ai-agent-skills
-/plugin install ai-agent-skills        # 필요 시 재설치(스냅샷 갱신)
 /reload-plugins
-/skills     # skill 목록이 보임
+/skills     # 변경(신규/편집) 반영된 skill 목록 확인 — 재설치 불필요
 ```
 
 **(B) Codex — 재시작으로 스킬/프롬프트 등록**
@@ -342,11 +341,22 @@ Get-ChildItem "$g\skills"                               # 복사된 스킬 폴�
 - copy 모델이라 **즉시 반영 안 됨** — repo 편집 후에는 항상 `install.ps1` 재실행 + 재시작이 필요하다(§5.2).
 
 ### 5.2 일상 편집 → 동기화
-> **즉시 반영은 "Codex(junction) + 기존 스킬 *내용* 편집" 조합에만 성립.** Antigravity(copy)·Claude(plugin 스냅샷)는 항상 재배포가 필요하고, 신규/삭제·manifest·memory·agents 변경은 Codex조차 install 재실행이 필요하다(rev.10 정정).
+> **[rev.17 정정 2026-06-22]** 옛 문구 "Claude(plugin 스냅샷)는 항상 재배포 필요"는 **오류**다. Claude는 directory 소스 라이브 로딩이라 **`/reload-plugins`만으로 신규/편집 반영**(재설치·install.ps1 불필요). 변경 유형별 반영 방법을 CLI별로 정리하면:
+>
+> | 변경 유형 | Codex (junction) | Antigravity (copy) | Claude (plugin·directory 소스) |
+> |---|---|---|---|
+> | 기존 스킬 *내용* 편집 | 재시작 → 반영 (install 불필요) | install.ps1 재실행 + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 |
+> | 신규 스킬 추가 | install.ps1(per-item junction) + 재시작 | install.ps1 + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 |
+> | 스킬 삭제·개명 | install.ps1 **-Prune** + 재시작 | install.ps1 **-Prune** + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 (라이브 폴더 직독) |
+> | **최초 1회(새 머신 부트스트랩)** | `local.config` enabled + install.ps1 | install.ps1 | `/plugin marketplace add`+`/plugin install` (settings.json은 repo 밖이라 git 미동기화 — install.ps1로는 등록 불가) |
+>
+> ※ **Claude 행은 install.ps1과 무관**하다 — install.ps1은 Claude엔 `CLAUDE.md` merge-block만 수행하고 skills/agents/commands는 플러그인(라이브 directory)이 담당. memory/agents 등 비-스킬 자산의 동기화는 종전대로(아래).
+> ※ 즉시 반영(재시작/reload 없이)은 **"Codex(junction) + 기존 스킬 *내용* 편집"** 조합에만 성립. 그 외는 각 CLI의 재시작/reload 또는 install 재실행이 필요.
 ```
 [편집]   repo의 skills/<name>/ 직접 수정
             └─ Codex(junction): 기존 스킬 '내용' 편집만 즉시 반영(재배포 불필요)
-            └─ Antigravity(copy)·Claude(plugin): 즉시 반영 안 됨 → 아래 재배포 필요
+            └─ Claude(plugin·directory 소스): /reload-plugins(또는 새 세션)만으로 반영 — install/재설치 불필요
+            └─ Antigravity(copy): 즉시 반영 안 됨 → 아래 install.ps1 재배포 필요
 
 [재배포]  install.ps1 재실행이 필요한 경우(아래 중 하나라도):
             • 스킬/커맨드/에이전트 신규 추가  ← Codex도 신규 per-item junction 생성 위해 필요
@@ -354,7 +364,7 @@ Get-ChildItem "$g\skills"                               # 복사된 스킬 폴�
             • manifest.yaml 변경
             • memory/*.md 변경(merge-block 재주입)
             • agents/*.md 변경(transform TOML 재생성)
-          + Claude 는 추가로:  /plugin marketplace update ai-agent-skills → 재설치(스냅샷 갱신)
+          ※ Claude 는 위 install.ps1 재배포 대상 아님 — directory 소스 라이브라 /reload-plugins(또는 새 세션)만으로 반영(최초 1회 marketplace add+install 제외)
 
 [삭제·개명]  일반 install 은 stale target 을 자동 제거하지 않음(source 순회 생성만).
             → install.ps1 -Prune 사용(먼저 -Prune -DryRun 으로 후보 확인).
@@ -365,8 +375,9 @@ Get-ChildItem "$g\skills"                               # 복사된 스킬 폴�
 
 [타 장치] git pull → install.ps1 재실행 (삭제·개명 pull 시 -Prune 동반)
             └─ Codex junction이 가리키는 '기존' 스킬 내용은 pull 즉시 반영되나,
-               신규 스킬·copy(gemini)·plugin(claude)·merge-block·transform 은 install/plugin update,
-               삭제·개명 반영은 -Prune 이 필요
+               신규 스킬·copy(gemini)·merge-block·transform 은 install 재실행,
+               Claude(plugin·directory 소스)는 /reload-plugins(또는 새 세션)로 반영(재설치 불필요),
+               삭제·개명 반영은 -Prune 이 필요(Claude는 reload 로 반영)
 ```
 
 ### 5.3 포맷이 다른 자산(transform) 빌드 — 단방향·온디맨드
@@ -392,8 +403,8 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
    → install.ps1 재실행 필요(즉시 반영 아님 — 신규 폴더라 배포 산출물이 없음):
        • Codex   : 신규 폴더의 per-item junction 생성  (부모 ~/.codex/skills 는 실폴더라 폴더별 junction 필요)
        • gemini  : 신규 폴더 copy
-       • Claude  : /plugin marketplace update + 재설치
-   ※ '즉시 반영'은 기존 스킬의 '내용'을 고칠 때 + Codex 에 한함(§5.2).
+       • Claude  : install.ps1 무관 — /reload-plugins(또는 새 세션)만으로 반영(directory 소스 라이브)
+   ※ '즉시 반영'은 기존 스킬의 '내용'을 고칠 때 + Codex 에 한함(§5.2). Claude는 신규 스킬도 /reload-plugins 만으로 반영(install.ps1 비대상).
    ※ 반대로 스킬을 '삭제·개명'하면 install.ps1 -Prune 으로 stale 배포물을 정리한다(§5.2).
 ```
 
@@ -402,7 +413,7 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 ## 6. 버전 관리 전략
 
 - **저장소 레벨**: semver Git 태그(`v1.3.0`) + `CHANGELOG.md`(최신이 위, 규칙 [12]).
-- **Claude 네이티브 레벨 (rev.2, rev.7 정정)**: `.claude-plugin/plugin.json`의 semver `version` + `marketplace.json`의 plugin `source: "./"`(자기참조). 버전 핀은 **마켓플레이스를 git URL로 추가하는 단계의 `ref`/`sha`**로 수행(플러그인 source 자체는 상대경로). 로컬 경로 추가 시엔 `~/.claude/plugins/cache/<ver>/`로 스냅샷 복사되어 "릴리스 단위" 모델(§10.4.3). **repo 태그 push 시 `plugin.json.version`도 함께 올린다**(단일 버전 정책).
+- **Claude 네이티브 레벨 (rev.2, rev.7, rev.17 정정)**: `.claude-plugin/plugin.json`의 semver `version` + `marketplace.json`의 plugin `source: "./"`(자기참조). 버전 핀은 **마켓플레이스를 git URL로 추가하는 단계의 `ref`/`sha`**로 수행(플러그인 source 자체는 상대경로). **로컬 경로(`directory`) 추가 시엔 라이브 로딩**이라 편집/신규가 `/reload-plugins`로 반영된다(§10.4.3 rev.17 — 과거 "cache 스냅샷·릴리스 단위" 기술은 오류). 원격 git URL 추가 시에만 `ref`/`sha` 핀 기반의 "릴리스 단위" 스냅샷 모델이 적용된다. **repo 태그 push 시 `plugin.json.version`도 함께 올린다**(단일 버전 정책).
 - **스킬 레벨**: 각 `SKILL.md` frontmatter `version:` 필드로 개별 추적(Claude 인식, 타 CLI 무시 → 안전).
 - **이식성 1순위 규칙**: 스크립트에 절대경로(`C:/Users/...`, `<data>/...`) 금지. 데이터 경로는 `--input`/`--output` 런타임 인자로만 받는다. (과거 `SKILL_v8`의 이중 하드코딩이 동기화 최대 걸림돌이었음)
 - **CI(후속, GitHub Actions)**: frontmatter 스키마 검사 + 스크립트 lint + `install.ps1 -DryRun` 검증.
@@ -554,8 +565,9 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 - **기대결과**: `local-skills` 플러그인 등록 + 스킬 2개 노출.
 - **판정/실패 시 조치**: 미인식이면 `packaging/gemini/plugin.json`의 스키마(이름·skills 경로 키)를 동작 플러그인 기준으로 정정하거나, 요구 위치(`local-skills/.gemini-plugin/plugin.json` 등)로 `map` 대상을 변경하고 재배포 후 재검.
 
-#### 10.4.3 Claude 플러그인 설치 방식 (clone vs 라이브 참조)
-> **[부분 검증 2026-06-14]** `/plugin install` 1차 실패 → 원인=`marketplace.json` 플러그인 `source` 타입 무효. Claude 지원 타입은 **상대경로 문자열 / `github` / `url` / `git-subdir` / `npm`** 5종이며 `"git"`은 무효(원격은 `"url"`). repo 루트=플러그인 루트이므로 **`"source": "./"`(자기참조 상대경로)** 로 정정함(로컬·git URL 추가 양쪽 호환). **설치 모델 확정**: 로컬 경로로 추가한 마켓플레이스는 플러그인을 `~/.claude/plugins/cache/`로 **스냅샷 복사**(라이브 참조 아님) → repo 편집은 `/plugin marketplace update` 재실행 시 반영. 즉 Claude는 §6의 "릴리스 단위" 버전관리 모델과 정합(편집 즉시성은 junction 대비 열위). 잔여: `"./"` 정정본으로 재설치 성공 확인.
+#### 10.4.3 Claude 플러그인 설치 방식 (clone vs 라이브 참조) — **[라이브 확정 2026-06-22]**
+> **[설치 성공 2026-06-14]** `/plugin install` 1차 실패 → 원인=`marketplace.json` 플러그인 `source` 타입 무효. Claude 지원 타입은 **상대경로 문자열 / `github` / `url` / `git-subdir` / `npm`** 5종이며 `"git"`은 무효(원격은 `"url"`). repo 루트=플러그인 루트이므로 **`"source": "./"`(자기참조 상대경로)** 로 정정함(로컬·git URL 추가 양쪽 호환). `"./"` 정정본으로 재설치 성공 확인.
+> **[로딩 모델 정정 2026-06-22]** rev.7~16의 "스냅샷 복사(라이브 아님)" 결론은 **오류**였다. 로컬 경로로 추가한 마켓플레이스는 `~/.claude/settings.json`에 **`extraKnownMarketplaces … source: "directory"`** 로 등록되어 Claude가 **라이브 repo 폴더를 직접 스캔**한다(`plugins/cache/`의 1회 복사본은 로딩에 미사용). **증거**: 6/20 추가된 `wiki-consult`(version 0.2.0)가 6/22 세션에 description 본문까지 로딩됨에도 6/14 캐시(`cache/.../0.1.0/skills/`)에는 폴더 부재 → 캐시가 아닌 라이브에서 로딩, 버전도 라이브 0.2.0이 캐시 0.1.0을 이김. **결론**: 편집/신규 반영은 `/reload-plugins`(또는 새 세션)만으로 충분, `marketplace update`+재설치 불필요. (과거 "스냅샷" 추정은 `github`/`url` 등 원격 소스의 clone 동작을 `directory` 소스에 잘못 일반화한 것.)
 
 - **목적**: `/plugin marketplace add <repo 로컬경로>` 설치가 **git clone(스냅샷)**인지 **로컬 디렉터리 라이브 참조**인지 확정. 이는 편집 즉시성(라이브) ↔ 릴리스 단위 버전관리(clone)의 운영 모델을 가른다.
 - **사전조건**: repo에 `.claude-plugin/plugin.json`·`marketplace.json` 존재(생성됨). Claude는 junction 전면 제외(§10.3-5)이므로 플러그인 경로만 사용.
@@ -563,10 +575,10 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
   1. Claude Code에서 `/plugin marketplace add <workspace>\ai_agent_skills` 후 `/plugin install ai-agent-skills`.
   2. `skills/pilot-hello/SKILL.md`의 description 한 줄을 repo에서 수정·저장.
   3. Claude 세션에서 변경이 **재설치 없이 즉시 반영**되는지 확인.
-- **기대결과 / 판정**:
-  - **라이브 참조**: 2단계 편집이 즉시 반영 → 편집 즉시성 확보. 버전관리는 git 태그로 별도 수행.
-  - **clone(스냅샷)**: 즉시 반영 안 됨 → "릴리스 단위" 모델. 변경 반영은 `git pull` + 플러그인 update/reinstall 필요. §6 버전 정책(`plugin.json.version` 동반 상향)과 정합.
-- **실패 시 조치**: 의도와 다르면 README 운영 절차에 "Claude 편집 반영 = reinstall 필요" 또는 "라이브"임을 명시.
+- **기대결과 / 판정** → **[확정 2026-06-22] 라이브 참조**:
+  - **라이브 참조(확정)**: `directory` 소스라 신규 스킬·기존 내용 편집이 `/reload-plugins`(또는 새 세션)로 반영. 버전관리는 git 태그로 별도 수행. (위 wiki-consult 증거)
+  - ~~**clone(스냅샷)**: 즉시 반영 안 됨 → "릴리스 단위" 모델, update/reinstall 필요~~ → **기각**(이는 `github`/`url` 등 원격 소스에 해당).
+- **운영 명시**: §5.1.1(A)·§5.2에 "Claude = directory 소스 라이브, 편집 반영 = `/reload-plugins`(재설치 불필요), 최초 1회만 `marketplace add`+install" 로 기재 완료.
 
 #### 10.4.4 (§12.6 흡수) Codex `agents/*.toml` 실로드 + `~/.agents/skills` 통합 후보
 - **목적 A (TOML 에이전트 실로드)** — **[배포·변환 검증 완료 / `/subagents` 미표시 2026-06-14]**:

@@ -7,8 +7,9 @@
    - §1 런타임 버전 스큐: 편집 후 '단일 명령'으로 3-CLI 재배포해 Codex만 앞서가는 불일치를 줄인다.
    - §3 실행 중 재배포 race: 시작 시 CLI 종료 권고를 출력한다.
    - §4 stale·이중로드: -Prune 실삭제 전 자동으로 -DryRun 미리보기를 먼저 보여주고, 배포 후 -Validate 까지 수행한다.
-  ※ 이 스크립트는 '파일시스템 배포'까지만 자동화한다. Claude(plugin 캐시 스냅샷)는 세션 내 수동 갱신이
-    필요하므로 마지막에 실행할 slash command 를 출력한다(자동 실행 불가).
+  ※ 이 스크립트는 '파일시스템 배포'까지만 자동화한다. Claude 는 plugin(directory 소스 라이브 로딩)이라
+    install.ps1 배포 대상이 아니며, 세션에서 /reload-plugins 만 실행하면 편집/신규가 반영된다(자동 실행 불가).
+    [정정 2026-06-22] 과거 'plugin 캐시 스냅샷 → marketplace update+재설치' 안내는 오류였음(typed_manifest_design §10.4.3 rev.17).
 .PARAMETER DryRun
   실제 변경 없이 계획만 출력(배포 미리보기). 이 경우 검증·prune 실삭제는 수행하지 않는다.
 .PARAMETER Prune
@@ -64,11 +65,10 @@ if ($SkipValidate -or $DryRun) {
   & $InstallScript -Validate
 }
 
-# --- 4) Claude 후속 작업 안내 (§1: plugin 스냅샷이라 위 배포가 자동 반영되지 않음) ---
+# --- 4) Claude 후속 작업 안내 (directory 소스 라이브 — install.ps1 비대상, reload 만 필요) ---
 Write-Head "[4/4] Claude Code 후속 작업 (세션 내 수동 — 자동 불가)"
-Write-Host "  Claude 는 plugin 캐시 스냅샷이라 위 배포가 즉시 반영되지 않습니다. Claude Code 세션에서 실행:" -ForegroundColor Cyan
-Write-Host "    /plugin marketplace update ai-agent-skills"
-Write-Host "    /plugin install ai-agent-skills        # 스냅샷 갱신"
+Write-Host "  Claude 는 plugin(directory 소스 라이브 로딩)이라 위 install.ps1 배포 대상이 아닙니다." -ForegroundColor Cyan
+Write-Host "  편집/신규 스킬 반영은 Claude Code 세션에서 reload 만 하면 됩니다(재설치 불필요):" -ForegroundColor Cyan
 Write-Host "    /reload-plugins"
 Write-Host "  (최초 1회만: /plugin marketplace add $RepoRoot  →  /plugin install ai-agent-skills)" -ForegroundColor DarkGray
 

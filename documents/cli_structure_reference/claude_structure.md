@@ -1,7 +1,8 @@
 # 레퍼런스: Claude Code의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식
 
-- **작성일**: 2026-06-13
+- **작성일**: 2026-06-13 / **갱신일**: 2026-06-22
 - **작성자**: Claude Code (Opus 4.8)
+- **[갱신 2026-06-22]** §1·§2⑦의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
 - **관련**: `antigravity_structure.md`, `codex_structure.md`, `../unified_skill_git_project/typed_manifest_design.md`
 
@@ -13,7 +14,7 @@
 
 ```
 [사용자 레벨]  C:\Users\<user>\.claude\
-├── settings.json            # 사용자 설정 (현재 {"theme":...} 만)
+├── settings.json            # 사용자 설정 (theme + extraKnownMarketplaces.ai-agent-skills[source:directory] — [갱신 06-22])
 ├── CLAUDE.md                # 사용자 전역 메모리 (1003B)
 ├── .credentials.json        # 인증 토큰 (민감)
 ├── plugins\
@@ -29,7 +30,7 @@
 └── (agents\ skills\ commands\ output-styles\ → 현재 없음: 개인 자산 미생성)
 
 [상위 전역]   C:\Users\<user>\.claude.json
-└── projects, oauthAccount, enabledPlugins(=현재 None) 등 런타임/계정 설정
+└── projects, oauthAccount, enabledPlugins 등 런타임/계정 설정 (※ ai-agent-skills 활성화는 프로젝트 `.claude/settings.json`의 enabledPlugins=true — [갱신 06-22])
 
 [프로젝트 레벨]  <project>\
 ├── CLAUDE.md                       # 프로젝트 메모리
@@ -38,7 +39,7 @@
 
 **확인된 핵심 사실**
 - 개인(user) `agents/skills/commands/output-styles` 폴더는 **현재 없음** — 만들면 인식되는 관례 경로이며, 지금은 모든 스킬/에이전트가 **플러그인 경유**로만 존재.
-- 마켓플레이스는 등록되어 있으나 **`enabledPlugins`가 None** → "마켓 clone됨 ≠ 플러그인 활성화됨".
+- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요(`../unified_skill_git_project/typed_manifest_design.md` §10.4.3 rev.17).
 
 ---
 
@@ -94,7 +95,7 @@
 | 구조(실측) | `<plugin>/.claude-plugin/plugin.json` + 형제 `agents/` `skills/` `commands/`(+ `hooks/`, `.mcp.json`) |
 | 마켓 등록 | `~/.claude/plugins/known_marketplaces.json`(실측: github `anthropics/claude-plugins-official`) |
 | 버전 핀 | `marketplace.json`의 `source`에 git `ref`+`sha` |
-| 찾는 법/적용 | `/plugin marketplace add` → clone, `/plugin install` → 활성화 시 그 plugin의 skills/agents/commands 일괄 등록 |
+| 찾는 법/적용 | `/plugin marketplace add` → 등록(원격 `github`/`url`=clone-스냅샷, **로컬 `directory`=라이브 직독**), `/plugin install` → 활성화 시 그 plugin의 skills/agents/commands 일괄 등록. directory 소스는 이후 편집/신규가 `/reload-plugins`로 반영(재설치 불필요 — [갱신 2026-06-22]) |
 
 ---
 

@@ -6,5 +6,5 @@
 
 ### 다중 CLI 공존 — junction 주의 (동시사용 충돌분석 §2)
 - Codex의 스킬·프롬프트는 ai_agent_skills repo로의 **junction(라이브 링크)** 이다. `~/.codex/skills/...`·`~/.codex/prompts/...` 또는 그 경유 파일을 고치면 **repo 원본(SoT)이 직접 수정**된다.
-- 스킬·커맨드 원본 편집은 **반드시 ai_agent_skills repo 안에서** 한다. junction 경로를 통한 우회 편집 금지(다른 CLI 스냅샷과 즉시 어긋나고 미커밋 변경이 조용히 누적됨).
+- 스킬·커맨드 원본 편집은 **반드시 ai_agent_skills repo 안에서** 한다. junction 경로를 통한 우회 편집 금지(다른 CLI의 배포본과 즉시 어긋나고 미커밋 변경이 조용히 누적됨).
 - 스킬/커맨드 관련 작업 후에는 `git status` 로 의도치 않은 SoT 변경이 없는지 확인한다(커밋·푸시는 사용자가 직접).

@@ -1,8 +1,9 @@
 # 분석 보고서: AI CLI 통합 Skill/Agent Git 저장소 구조 및 유지보수성 (정정·보강판)
 
-- **작성일**: 2026-06-13
+- **작성일**: 2026-06-13 / **갱신일**: 2026-06-22
 - **작성자**: Claude Code (Opus 4.8)
 - **비고**: 동일 디렉터리의 `unified_structure_report.md`(Antigravity 작성)의 사실관계 오류를 디스크 실측으로 정정·보강한 문서입니다. 최신본이 본 문서이며, 기존 보고서는 참조용으로 유지합니다.
+- **[갱신 2026-06-22]** §3의 Claude 동기화 모델을 "스냅샷"→"directory 소스 라이브 로딩"으로 정정(재검증 근거: `typed_manifest_design.md` §10.4.3 rev.17).
 
 ---
 
@@ -56,13 +57,13 @@ ai-agent-skills/                          # Git repo (동기화 폴더 밖, 예:
 > ⚠️ **[정정 2026-06-14]** 아래 "Junction(Claude/Antigravity) 즉시 반영"은 실구동 검증으로 **CLI별로 갈라졌습니다.** 최신·권위 기술은 `typed_manifest_design.md` §5.2/§10.3 및 `pilot_verification_report.md` §0 참조.
 > - **Codex** = per-item junction → **기존 스킬 *내용* 편집만 즉시 반영**(신규 스킬은 install 필요).
 > - **Antigravity(gemini)** = **copy**(Go 스캐너가 symlink 디렉터리 미추적) → 항상 `install.ps1` 재배포 필요.
-> - **Claude** = **플러그인 패키징(스냅샷)** → `/plugin marketplace update` + 재설치 필요. `~/.claude/skills` junction은 사용 안 함.
+> - **Claude** = **플러그인 패키징(directory 소스 라이브 로딩 — [재정정 2026-06-22])** → 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요. ~~스냅샷~~은 오류였음. `~/.claude/skills` junction은 사용 안 함. 최초 1회만 `/plugin marketplace add`+install.
 
 **Single Source of Truth = repo.** 글로벌 폴더는 절대 직접 편집하지 않는다(드리프트 방지). 배포 모드:
 
 - **junction** (Codex `~/.codex/skills`·`prompts`) → 기존 내용 편집 즉시 반영. 디렉터리 Junction은 **관리자 권한 불필요**(SymbolicLink는 관리자 필요로 열위).
 - **copy** (Antigravity `plugins/local-skills/skills`) → 실폴더 복사. 편집 반영은 재배포 필요.
-- **플러그인** (Claude, `.claude-plugin`) → 마켓플레이스 설치(스냅샷).
+- **플러그인** (Claude, `.claude-plugin`) → 마켓플레이스 설치(**directory 소스 = 라이브 로딩**; `/reload-plugins`로 편집/신규 반영, 재설치 불필요 — [정정 2026-06-22]).
 - **merge-block / transform** (`CLAUDE.md`/`GEMINI.md`/`AGENTS.md` 병합, agent→Codex TOML) → 단일파일 공존·포맷 변환.
 
 신규 장치 절차: `git clone` → `install.ps1` 실행 → `$env:USERPROFILE` 감지해 junction/copy/merge/transform 배포. **`SKILL.md` 내부를 수정할 필요 없음**(경로는 entry-point 또는 상대경로로 이미 격리).

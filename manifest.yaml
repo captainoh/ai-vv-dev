@@ -12,7 +12,8 @@ clis:
     skill_fm: passthrough          # Claude 전용 frontmatter 필드(allowed-tools 등) 보존
     skills_deploy: plugin          # rev.2: 스킬은 .claude-plugin 패키징으로 로드(네이티브 버전 UX)
                                    #        → 개인경로(~/.claude/skills) junction과 병용 금지(중복로드 방지, §10.3-3)
-                                   #        agents/commands 는 종전대로 junction
+                                   #        [정정 rev.3+] skills뿐 아니라 agents/commands 도 플러그인 번들로 로드 → claude junction 전면 제외(L40·install.ps1 L247)
+                                   #        [정정 2026-06-22] 마켓플레이스는 settings.json에 source:directory 로 등록되어 라이브 로딩 → 편집/신규는 /reload-plugins 로 반영(재설치 불필요, 설계 §10.4.3 rev.17)
   gemini:
     root: "~/.gemini/config/plugins/local-skills"   # CLI 기본관리 폴더(science 등)와 분리된 로컬 전용 폴더
     enabled: true

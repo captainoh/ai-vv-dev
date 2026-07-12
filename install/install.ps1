@@ -114,9 +114,19 @@ function Invoke-MergeBlock([string]$srcFile, [string]$destFile, [string]$begin, 
   if ($overlayFile -and (Test-Path $overlayFile)) { $block += "`n`n" + (Get-Content -Raw -Path $overlayFile) }
   $wrapped  = "$begin`n$block`n$end"
   $existing = if (Test-Path $destFile) { Get-Content -Raw -Path $destFile } else { '' }
-  $sIdx = $existing.IndexOf($begin); $eIdx = $existing.IndexOf($end)
-  if ($sIdx -ge 0 -and $eIdx -gt $sIdx) {
-    $result = $existing.Substring(0, $sIdx) + $wrapped + $existing.Substring($eIdx + $end.Length)
+
+  # 마커는 '줄 전체가 마커인 줄'로만 인식한다.
+  # 단순 IndexOf 는 본문 안에 인용된 마커 문자열(예: "마커는 수정하지 않는다" 규칙 문장)을
+  # 진짜 마커로 오인해, 그 지점에서 잘라 쓰는 바람에 블록 뒷부분이 중복 잔존한다(실제 발생).
+  $reBegin = [regex]"(?m)^\s*$([regex]::Escape($begin))\s*$"
+  $reEnd   = [regex]"(?m)^\s*$([regex]::Escape($end))\s*$"
+  $mB = $reBegin.Match($existing)
+  $mE = if ($mB.Success) { $reEnd.Match($existing, $mB.Index + $mB.Length) } else { [regex]::Match('', 'x') }
+
+  if ($mB.Success -and $mE.Success) {
+    $sIdx = $mB.Index
+    $eEnd = $mE.Index + $mE.Length
+    $result = $existing.Substring(0, $sIdx) + $wrapped + $existing.Substring($eEnd)
     Write-Plan "merge-block 갱신: $destFile"
   } else {
     $sep = if ($existing.Trim().Length -gt 0) { "`n`n" } else { '' }

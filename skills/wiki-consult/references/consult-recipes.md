@@ -23,6 +23,10 @@
 | 매치메이킹(교차) | `matchmaking` | `_moc/matchmaking` |
 | 결정 근거 | `why <기술>` | `decisions/*` |
 | 명령/환경 | `<proj> command env` | `reference/commands`·`reference/env-variables` |
+| 영상 파이프라인 | `md_to_video pipeline agent` | `projects/md_to_video/concepts/pipeline-architecture` |
+| 자막이 안 먹음 | `md_to_video subtitle caption` | `concepts/subtitle-two-consumers`(자동 자막 ↔ 씬 자막 **비상속**) |
+| 설정이 반영 안 됨 | `md_to_video config cascade` | `concepts/config-cascade` → `reference/config-keys` |
+| 캐시가 갱신 안 됨 | `md_to_video cache render` | `concepts/incremental-cache`(새 렌더 인자는 **스텝 인자**에 넣어야 무효화) |
 
 ## 교차 주제(_moc) 우선
 풀스택/여러 프로젝트가 얽히면 개별 프로젝트보다 `_moc/{auth,deploy,matchmaking,tech-stack}`를 먼저 읽어 전체 흐름을 잡고, 거기서 `[[projects/<name>/...]]`로 내려간다.
@@ -32,4 +36,8 @@
 - 불일치/`status: stale` 발견 시: 그대로 쓰지 말고 보고 → `wiki-compile`로 갱신 권유.
 
 ## 미연결(MCP 없음) fallback
-- `Dev_Wiki/wiki/index.md`부터 파일로 따라 읽기, 또는 단일 프로젝트면 `<project>/wiki/index.md`.
+- `Dev_Wiki/wiki/index.md` 부터 파일로 따라 읽는다 → `projects/<name>/index.md` → 카테고리 노트.
+
+> ⚠️ **`<project>/wiki/` 를 조회 대상으로 쓰지 마라(레이아웃 B).**
+> 프로젝트의 `wiki/` 는 gitignore 된 **작업 사본**이라 클론 직후 비어 있다.
+> 거기가 비었다고 "위키가 없다"고 판단하면 안 된다 — 조회는 **항상 커밋된 금고 `Dev_Wiki/wiki/`** 에서.

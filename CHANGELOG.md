@@ -3,6 +3,21 @@
 본 저장소의 주요 변경 이력. 최신이 위(규칙 [12]). 버전은 [SemVer](https://semver.org/lang/ko/)를 따른다.
 
 ## [Unreleased]
+### Added (change-contract 스킬 — 2026-07-19)
+- **`skills/change-contract`**: "여기를 고치면 저기도 고쳐야 한다"를 **바꾼 파일에 맞춰** 알려주는 장치.
+  `git diff` 로 걸린 규칙만 띄우고 **이미 함께 고친 곳은 접는다**(전부 나열하면 노이즈가 되어 아무도 안 본다).
+  - 구성: `SKILL.md`(설치·운영·규칙 작성법) · `scripts/check_change_contract.py`(엔진) · `templates/change_contract.yaml`(빈 템플릿).
+  - **엔진에 프로젝트 지식이 없다** — 규칙 파일만 프로젝트에 두면 그대로 이식된다(`--root`·`--contract`). 의존성은 PyYAML + 표준 라이브러리 + git.
+  - 심볼 판정은 `git diff -U0` 의 **hunk 헤더**를 함께 읽는다. 함수 *안*의 한 줄만 고쳐도 잡힌다(설정 키 추가가 정확히 그 형태).
+  - gitignore 대상 경로(예: layout B 의 `wiki/`)는 git 으로 알 수 없어 **수정 시각으로 추정**하고, 추정임을 출력에 표시한다.
+  - 각 항목의 `guard:` 필드 = **가드 승격 대기열**. 비어 있는 항목이 다음에 자동화할 후보(`--all` 로 목록).
+  - 배경: md_to_video 에서 "설정 기본값을 엉뚱한 모듈에 두어 GUI 카탈로그가 존재를 모름"이 **두 번** 발생.
+    `CLAUDE.md` 에 체크리스트가 있었으나 **읽고도 적용 범위를 오판**했다 → 글이 아니라 도구로 옮김.
+  - 최초 도입처: `md_to_video`(엔진 사본 + `documents/change_contract.yaml` + `tests/test_change_contract.py`).
+    사본은 원본과 **바이트 동일**이어야 하며 그 저장소의 테스트가 이를 강제한다.
+  - 설계 문서: `documents/change_contract/design_and_usage.md` — 도입 배경이 된 실제 사고 3건,
+    강제력 3단계(파생 > 가드 > 계약), 내부 동작(hunk 헤더 심볼 판정 · 완료 판정 4상태 · 출력 접기), 한계와 오탐.
+
 ### Fixed (Claude 플러그인 로딩 모델 정정 — 2026-06-22, 설계 §10.4.3 rev.17)
 - **"스냅샷"→"directory 소스 라이브 로딩" 정정**: `/plugin marketplace add <로컬경로>`는 `~/.claude/settings.json`에 `source: "directory"`로 등록되어 Claude가 **라이브 repo 폴더를 직접 스캔**한다(재검증 근거: 6/20 추가된 `wiki-consult`가 6/14 설치 캐시에 부재함에도 6/22 세션에 로딩). 편집·신규 스킬 반영은 **`/reload-plugins`(또는 새 세션)만으로 충분**하며 `marketplace update`+재설치는 불필요. 새 머신 최초 1회만 `marketplace add`+install 필요(settings.json은 repo 밖이라 git 미동기화).
 - **[정정] Claude는 install.ps1 비대상**: skills·agents·commands 모두 플러그인 번들로 로드(junction 미사용). install.ps1은 Claude에 `CLAUDE.md` merge-block만 수행. (README "agents/commands는 install.ps1이 junction 배포" 기술 오류 정정.)

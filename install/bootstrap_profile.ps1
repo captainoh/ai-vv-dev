@@ -1,0 +1,411 @@
+#requires -Version 7.0
+<#
+.SYNOPSIS
+  작업방식 프로필(profiles/) 적용기. 새 장치에 규약·설정·MCP 를 재현한다.
+.DESCRIPTION
+  설계: documents/portability_analysis/workspace_profile_portability/implementation_plan.md
+
+  install.ps1 이 '파일시스템 배포기'인 것과 달리, 이 스크립트는 '적용기'다.
+  profiles/ 의 자산은 파일을 놓는다고 적용되지 않기 때문이다 —
+    - settings.patch.json → 기존 설정과 '병합'해야 한다(덮어쓰면 사용자 설정이 사라진다)
+    - mcp/servers.yaml    → `claude mcp add` '명령을 실행'해야 한다
+    - CLAUDE.template.md  → 작업공간 루트라는 '가변 경로'에 놓여야 한다
+
+  ※ ~/.claude.json 을 직접 편집하지 않는다. machineID·userID·oauthAccount 등
+    장치·계정 고유 값이 같은 파일에 있어 직접 쓰면 오염 위험이 있다.
+
+  ※ PowerShell 7 이 필요한 이유: JSON 병합에 ConvertFrom-Json -AsHashtable(6.0+)을 쓴다.
+    5.1 에서 PSCustomObject 를 재귀 병합하는 코드는 길고 깨지기 쉬워, 버전을 명시적으로
+    요구해 실패를 이른 시점에 분명하게 만든다.
+.PARAMETER WorkspaceRoot
+  작업공간 루트(필수). ${WORKSPACE_ROOT} 치환값이자 CLAUDE.md·.claude/ 의 배치 기준.
+.PARAMETER DryRun
+  실제 변경 없이 수행할 작업만 출력.
+.PARAMETER SkipMcp
+  MCP 등록 단계를 건너뛴다.
+.PARAMETER Validate
+  적용 결과 점검(설정 키 존재·CLAUDE.md 배치·MCP 연결).
+.EXAMPLE
+  pwsh install/bootstrap_profile.ps1 -WorkspaceRoot D:\AI_WorkSpace -DryRun
+  pwsh install/bootstrap_profile.ps1 -WorkspaceRoot D:\AI_WorkSpace
+  pwsh install/bootstrap_profile.ps1 -WorkspaceRoot D:\AI_WorkSpace -Validate
+#>
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory = $true)]
+  [string]$WorkspaceRoot,
+  [switch]$DryRun,
+  [switch]$SkipMcp,
+  [switch]$Validate
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$RepoRoot    = Split-Path -Parent $PSScriptRoot     # install/ 의 상위 = repo root
+$ProfilesDir = Join-Path $RepoRoot 'profiles'
+
+function Write-Step($m) { Write-Host "[profile] $m" -ForegroundColor Green }
+function Write-Plan($m) { Write-Host "    - $m"     -ForegroundColor Cyan }
+function Write-Skip($m) { Write-Host "    (skip) $m" -ForegroundColor DarkGray }
+function Write-Warn($m) { Write-Host "    (!) $m"    -ForegroundColor Yellow }
+
+function Resolve-Abs([string]$p) { return [System.IO.Path]::GetFullPath($p) }
+
+# 텍스트를 '있는 그대로' 쓴다(UTF-8, BOM 없음).
+#   ※ Set-Content 를 쓰면 안 된다 — 값 끝에 개행을 자동으로 덧붙이기 때문에,
+#     쓴 직후 다시 읽어 원본과 비교하면 한 글자가 달라 매번 '변경됨'이 되어 멱등이 깨진다(실제 발생).
+#     JSON 쪽은 파싱→재직렬화 결과끼리 비교하므로 이 문제가 드러나지 않는다.
+function Write-TextExact([string]$path, [string]$content) {
+  [System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+# --- 0. 사전 점검 ---
+if (-not (Test-Path $ProfilesDir)) { Write-Error "profiles/ 없음: $ProfilesDir" }
+$WorkspaceRoot = Resolve-Abs $WorkspaceRoot
+if (-not (Test-Path $WorkspaceRoot)) {
+  if ($DryRun) { Write-Warn "WorkspaceRoot 없음(DryRun 이라 계속): $WorkspaceRoot" }
+  else { Write-Error "WorkspaceRoot 없음: $WorkspaceRoot" }
+}
+
+Write-Step "repo   = $RepoRoot"
+Write-Step "workspace = $WorkspaceRoot"
+if ($DryRun) { Write-Step "*** DryRun — 실제 변경 없음 ***" }
+
+# ─────────────────────────────────────────────────────────────
+# helper: 플레이스홀더 치환
+#   profiles/ 안에는 절대경로를 절대 적지 않는다. 적는 순간 그 장치 전용 프로필이 된다.
+# ─────────────────────────────────────────────────────────────
+function Expand-Placeholder([string]$text) {
+  $out = $text -replace [regex]::Escape('${REPO_ROOT}'),      ($RepoRoot      -replace '\\', '\\')
+  $out = $out  -replace [regex]::Escape('${WORKSPACE_ROOT}'), ($WorkspaceRoot -replace '\\', '\\')
+  return $out
+}
+
+# 문자열(비 JSON) 용 — 이스케이프 없이 그대로
+function Expand-PlaceholderRaw([string]$text) {
+  $out = $text -replace [regex]::Escape('${REPO_ROOT}'),      $RepoRoot
+  $out = $out  -replace [regex]::Escape('${WORKSPACE_ROOT}'), $WorkspaceRoot
+  return $out
+}
+
+# 파싱된 자료구조를 순회하며 문자열 값에만 치환한다.
+#
+#   ※ YAML 은 반드시 '파싱한 뒤에' 치환해야 한다.
+#     텍스트 단계에서 Windows 경로를 끼워 넣으면 그 값이 YAML 문법으로 해석된다 —
+#     큰따옴표 스칼라 안의 "C:\Users\..." 에서 \U 가 8자리 유니코드 이스케이프로 읽혀
+#     "did not find expected hexadecimal number" 로 파싱이 깨진다(실제 발생).
+#     JSON 쪽은 Expand-Placeholder 가 백슬래시를 \\ 로 이스케이프해 같은 함정을 피한다.
+function Expand-PlaceholderDeep($node) {
+  if ($node -is [string]) { return Expand-PlaceholderRaw $node }
+  if ($node -is [hashtable]) {
+    foreach ($k in @($node.Keys)) { $node[$k] = Expand-PlaceholderDeep $node[$k] }
+    return $node
+  }
+  if ($node -is [System.Collections.IList]) {
+    for ($i = 0; $i -lt $node.Count; $i++) { $node[$i] = Expand-PlaceholderDeep $node[$i] }
+    return $node
+  }
+  return $node
+}
+
+# ─────────────────────────────────────────────────────────────
+# helper: 해시테이블 재귀 병합 (patch 가 base 를 덮어쓰되, base 의 다른 키는 보존)
+#   '$' 로 시작하는 키($comment 등)는 주석이므로 병합 대상에서 제외한다.
+# ─────────────────────────────────────────────────────────────
+function Merge-Hashtable($base, $patch) {
+  if ($null -eq $base) { $base = @{} }
+  foreach ($k in $patch.Keys) {
+    if ($k.StartsWith('$')) { continue }
+    if ($base.ContainsKey($k) -and ($base[$k] -is [hashtable]) -and ($patch[$k] -is [hashtable])) {
+      $base[$k] = Merge-Hashtable $base[$k] $patch[$k]
+    } else {
+      $base[$k] = $patch[$k]
+    }
+  }
+  return $base
+}
+
+# ─────────────────────────────────────────────────────────────
+# helper: JSON 설정 파일에 patch 병합 (멱등)
+# ─────────────────────────────────────────────────────────────
+function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
+  if (-not (Test-Path $patchFile)) { Write-Skip "patch 없음: $patchFile"; return }
+
+  $patchRaw  = Expand-Placeholder (Get-Content -Raw -Path $patchFile)
+  $patch     = $patchRaw | ConvertFrom-Json -AsHashtable
+
+  $existing  = @{}
+  $before    = ''
+  if (Test-Path $destFile) {
+    $before   = Get-Content -Raw -Path $destFile
+    $existing = $before | ConvertFrom-Json -AsHashtable
+  }
+
+  $merged = Merge-Hashtable $existing $patch
+  $after  = ($merged | ConvertTo-Json -Depth 20)
+
+  # 멱등 판정: 의미가 같은지 보려면 기존 내용도 같은 방식으로 다시 직렬화해 비교한다
+  #   (들여쓰기·키 순서 차이로 매번 '변경됨'이 나오는 것을 막는다)
+  $beforeNorm = if ($before) { ($before | ConvertFrom-Json -AsHashtable | ConvertTo-Json -Depth 20) } else { '' }
+  if ($beforeNorm -eq $after) { Write-Skip "이미 적용됨: $destFile"; return }
+
+  Write-Plan "설정 병합: $destFile"
+  foreach ($k in $patch.Keys) { if (-not $k.StartsWith('$')) { Write-Plan "    · $k" } }
+
+  if (-not $DryRun) {
+    $parent = Split-Path -Parent $destFile
+    if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+    if (Test-Path $destFile) {
+      # install.ps1 의 관례를 따라 타임스탬프 백업(다회 실행 시 백업 덮어쓰기 방지)
+      $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss')
+      Copy-Item -LiteralPath $destFile -Destination "${destFile}.bak-pre-aiskills_$stamp"
+    }
+    Set-Content -LiteralPath $destFile -Value $after -Encoding utf8NoBOM
+  }
+}
+
+# ─────────────────────────────────────────────────────────────
+# 1. Claude 전역 설정 (model · theme · marketplace 등록)
+# ─────────────────────────────────────────────────────────────
+Write-Step "[1/4] Claude 전역 설정"
+if (-not $Validate) {
+  Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.patch.json') `
+                   (Join-Path $env:USERPROFILE '.claude/settings.json')
+}
+
+# ─────────────────────────────────────────────────────────────
+# 2. 작업공간 설정 (outputStyle)
+# ─────────────────────────────────────────────────────────────
+Write-Step "[2/4] 작업공간 설정"
+if (-not $Validate) {
+  Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.local.patch.json') `
+                   (Join-Path $WorkspaceRoot '.claude/settings.local.json')
+}
+
+# ─────────────────────────────────────────────────────────────
+# 3. 작업 원칙 배치 (CLAUDE.md)
+#   기존 파일을 덮어쓰지 않는다 — 부록 A 에 사용자가 쓴 내용이 있을 수 있다.
+#   같으면 skip, 다르면 .new 로 저장하고 사용자에게 비교를 맡긴다.
+# ─────────────────────────────────────────────────────────────
+Write-Step "[3/4] 작업 원칙 배치 (CLAUDE.md · GEMINI.md)"
+
+# 마커는 전역 메모리의 '# >>> ai_agent_skills >>>' 와 일부러 다르게 둔다.
+#   두 파일이 서로 다른 것을 관리하므로 마커가 같으면 혼동되고,
+#   HTML 주석은 마크다운으로 읽을 때 화면에 보이지 않는다.
+$MarkerBegin = '<!-- >>> ai_agent_skills profile >>> -->'
+$MarkerEnd   = '<!-- <<< ai_agent_skills profile <<< -->'
+
+# 최초 배치 때만 만드는 '사용자 소유' 뼈대. 이후 실행은 마커 구간만 건드리므로 여기는 그대로 남는다.
+$Skeleton = @'
+
+## 변경이력
+
+> 새 항목이 위, 기존 항목이 아래에 오도록 쓰고 항목 사이를 빈 줄로 구분한다([12]·[18]).
+> 과거 항목의 수치는 그때의 사실이므로 고치지 않는다([21]).
+
+- (날짜) — 부트스트랩으로 작업 원칙 최초 배치.
+
+---
+
+## 부록 A — 이 작업공간 고유 규약
+
+> **여기부터가 각자의 것이다.** 부트스트랩은 마커 밖을 손대지 않는다.
+> 위 원칙과 충돌하면 **부록이 우선**한다(더 좁은 범위가 이긴다).
+
+### A-1. 언어·프레임워크별 도구
+
+- (예: Flutter → `[3.4]` 는 `dart run build_runner build --delete-conflicting-outputs`, `[16]` 은 `dart analyze <file>`)
+- (예: Python → `[16]` 은 `ruff check <file>`)
+
+### A-2. CLI 고유 절차
+
+- (예: Antigravity 아티팩트는 기본 저장 방식을 따르되 `documents` 하위 사본을 함께 만든다 — `[3.6]`)
+
+### A-3. 이 작업공간만의 관행
+
+- (예: 특정 repo 의 스키마는 마이그레이션 파일로만 변경한다)
+'@
+
+# 배치 대상 — CLI 마다 읽는 파일이 다르므로 같은 원칙을 여러 파일에 주입한다.
+#   수동 동기화는 반드시 실패한다: 실제로 CLAUDE.md 에 2026-07-24 추가된 [21] 스냅샷 예외가
+#   GEMINI.md 에는 반영되지 않은 채 한 달 가까이 갈라져 있었다.
+#   각 파일의 마커 밖(CLI 고유 메모·부록)은 그대로 보존되므로 CLI 특성은 유지된다.
+$WorkspaceDocs = @('CLAUDE.md', 'GEMINI.md')
+
+if (-not $Validate) {
+  $tpl = Join-Path $ProfilesDir 'workspace/CLAUDE.template.md'
+
+  if (-not (Test-Path $tpl)) {
+    Write-Skip "템플릿 없음: $tpl"
+  } else {
+   foreach ($docName in $WorkspaceDocs) {
+    $dest     = Join-Path $WorkspaceRoot $docName
+    $block    = Expand-PlaceholderRaw (Get-Content -Raw -Path $tpl)
+    $wrapped  = "$MarkerBegin`n$block`n$MarkerEnd"
+    $existing = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
+
+    # 마커는 '줄 전체가 마커인 줄'로만 인식한다.
+    #   단순 IndexOf 는 본문에 인용된 마커 문자열을 진짜 마커로 오인해 그 지점에서 잘라 쓰는 바람에
+    #   블록 뒷부분이 중복 잔존한다(install.ps1 에서 실제 발생한 사고 — 같은 방식으로 막는다).
+    #   ※ \s 가 아니라 [ \t] 를 쓴다. \s 는 개행을 포함하므로 끝 마커 매치가 뒤따르는 개행까지
+    #     삼켜버리고, 그 뒤를 잘라 붙이면 개행이 하나 사라져 결과가 원본과 달라진다
+    #     → 매번 '갱신'으로 판정돼 멱등이 깨진다(실제 발생).
+    $reBegin = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerBegin))[ \t]*$"
+    $reEnd   = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerEnd))[ \t]*$"
+    $mB = $reBegin.Match($existing)
+    $mE = if ($mB.Success) { $reEnd.Match($existing, $mB.Index + $mB.Length) } else { [regex]::Match('', 'x') }
+
+    $result = $null
+    if ($mB.Success -and $mE.Success) {
+      $result = $existing.Substring(0, $mB.Index) + $wrapped + $existing.Substring($mE.Index + $mE.Length)
+      if ($result -eq $existing) { Write-Skip "이미 최신: $dest"; $result = $null }
+      else { Write-Plan "원칙 갱신(마커 구간만 교체): $dest" }
+    } elseif ($existing.Trim().Length -gt 0) {
+      # 마커가 없는 기존 파일 — 사용자 내용을 절대 버리지 않는다. 마커 블록을 위에 얹고 기존은 아래로 보낸다.
+      Write-Plan "마커 없는 기존 $docName → 마커 블록 추가, 기존 내용은 아래에 보존: $dest"
+      Write-Warn "기존 내용 중 원칙과 겹치는 부분은 직접 정리할 것 — 고유 규약을 부록 A 로 옮기면 이후 자동 유지된다"
+      $result = $wrapped + "`n`n" + $existing
+    } else {
+      Write-Plan "최초 배치(마커 블록 + 변경이력·부록 A 뼈대): $dest"
+      $result = $wrapped + "`n" + $Skeleton
+    }
+
+    if ($result -and -not $DryRun) {
+      if (Test-Path $dest) {
+        $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss')
+        Copy-Item -LiteralPath $dest -Destination "${dest}.bak-pre-aiskills_$stamp"
+      }
+      Write-TextExact $dest $result
+    }
+   }
+  }
+}
+
+# ─────────────────────────────────────────────────────────────
+# 4. MCP 서버 등록
+#   반드시 `claude mcp add` 를 경유한다(~/.claude.json 직접 편집 금지).
+# ─────────────────────────────────────────────────────────────
+Write-Step "[4/4] MCP 서버 등록"
+$manualCmds = @()
+
+if ($SkipMcp) {
+  Write-Skip "-SkipMcp 지정됨"
+} elseif ($Validate) {
+  # Validate 절에서 따로 확인
+} else {
+  $mcpFile = Join-Path $ProfilesDir 'mcp/servers.yaml'
+  if (-not (Test-Path $mcpFile)) {
+    Write-Skip "servers.yaml 없음"
+  } elseif (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+    Write-Warn "claude CLI 를 찾을 수 없어 MCP 등록을 건너뛴다"
+  } else {
+    if (-not (Get-Module -ListAvailable -Name 'powershell-yaml')) {
+      Write-Error "powershell-yaml 모듈 필요. 설치: Install-Module powershell-yaml -Scope CurrentUser"
+    }
+    Import-Module powershell-yaml -ErrorAction Stop
+    $mcp = Expand-PlaceholderDeep (ConvertFrom-Yaml (Get-Content -Raw -Path $mcpFile))
+
+    Push-Location $WorkspaceRoot      # scope=local 은 현재 디렉토리 기준으로 기록된다
+    try {
+      foreach ($s in $mcp.servers) {
+        $name = [string]$s.name
+
+        # 기본 비활성(프로젝트 소스 종속 등)
+        if ($s.ContainsKey('enabled') -and -not [bool]$s.enabled) {
+          Write-Skip "$name (enabled=false)"
+          continue
+        }
+        # 필요한 경로가 없으면 건너뛴다 — 소스를 안 옮긴 장치에서는 이것이 정상이다
+        if ($s.ContainsKey('requires_path') -and -not (Test-Path ([string]$s.requires_path))) {
+          Write-Skip "$name (경로 없음: $($s.requires_path))"
+          continue
+        }
+        if ($s.ContainsKey('requires_command') -and
+            -not (Get-Command ([string]$s.requires_command) -ErrorAction SilentlyContinue)) {
+          Write-Warn "$name 건너뜀 — 명령 '$($s.requires_command)' 없음"
+          continue
+        }
+
+        # 멱등: 이미 등록돼 있으면 건드리지 않는다
+        $null = & claude mcp get $name 2>&1
+        if ($LASTEXITCODE -eq 0) { Write-Skip "MCP 이미 등록됨: $name"; continue }
+
+        $cmdArgs = @('mcp', 'add', $name, '-s', [string]$s.scope)
+        if ($s.ContainsKey('env')) {
+          foreach ($k in $s.env.Keys) { $cmdArgs += @('-e', "$k=$($s.env[$k])") }
+        }
+        $cmdArgs += '--'
+        $cmdArgs += [string]$s.command
+        foreach ($a in $s.args) { $cmdArgs += [string]$a }
+
+        Write-Plan "MCP 등록: $name (scope=$($s.scope))"
+        if (-not $DryRun) {
+          $out = & claude @cmdArgs 2>&1
+          if ($LASTEXITCODE -ne 0) {
+            Write-Warn "$name 등록 실패 — 아래 명령을 직접 실행할 것"
+            Write-Warn "$out"
+            $manualCmds += ("claude " + ($cmdArgs -join ' '))
+          }
+        }
+      }
+    } finally { Pop-Location }
+  }
+}
+
+# ─────────────────────────────────────────────────────────────
+# Validate
+# ─────────────────────────────────────────────────────────────
+if ($Validate) {
+  Write-Step "검증"
+  $ok = $true
+
+  $gs = Join-Path $env:USERPROFILE '.claude/settings.json'
+  if (Test-Path $gs) {
+    $g = Get-Content -Raw $gs | ConvertFrom-Json -AsHashtable
+    if ($g.ContainsKey('extraKnownMarketplaces')) { Write-Plan "marketplace 등록 OK" }
+    else { Write-Warn "extraKnownMarketplaces 없음"; $ok = $false }
+  } else { Write-Warn "전역 settings.json 없음"; $ok = $false }
+
+  foreach ($docName in @('CLAUDE.md', 'GEMINI.md')) {
+    $wc = Join-Path $WorkspaceRoot $docName
+    if ((Test-Path $wc) -and (Select-String -Path $wc -Pattern ([regex]::Escape($MarkerBegin)) -Quiet)) {
+      Write-Plan "$docName 배치 OK (마커 있음)"
+    } elseif (Test-Path $wc) {
+      Write-Warn "$docName 은 있으나 마커가 없다 — 부트스트랩이 관리하지 않는 상태"; $ok = $false
+    } else {
+      Write-Warn "$docName 없음"; $ok = $false
+    }
+  }
+
+  $ls = Join-Path $WorkspaceRoot '.claude/settings.local.json'
+  if (Test-Path $ls) {
+    $l = Get-Content -Raw $ls | ConvertFrom-Json -AsHashtable
+    if ($l.ContainsKey('outputStyle')) { Write-Plan "outputStyle = $($l.outputStyle)" }
+    else { Write-Warn "outputStyle 없음"; $ok = $false }
+  } else { Write-Warn "settings.local.json 없음"; $ok = $false }
+
+  if (Get-Command claude -ErrorAction SilentlyContinue) {
+    Write-Plan "MCP 목록:"
+    & claude mcp list 2>&1 | ForEach-Object { Write-Host "        $_" -ForegroundColor DarkGray }
+  }
+
+  if ($ok) { Write-Host "`n검증 통과." -ForegroundColor Green }
+  else     { Write-Host "`n검증 실패 항목이 있다 — 위 (!) 표시를 확인할 것." -ForegroundColor Yellow }
+  return
+}
+
+# ─────────────────────────────────────────────────────────────
+# 마무리 안내 — 슬래시 명령은 스크립트에서 실행할 수 없다
+# ─────────────────────────────────────────────────────────────
+Write-Step "남은 작업 (Claude Code 세션 안에서 수동 — 자동 불가)"
+Write-Host "    1) /plugin marketplace add $RepoRoot"
+Write-Host "    2) /plugin install ai-agent-skills"
+Write-Host "    (스킬 편집·신규 반영은 이후 /reload-plugins 만으로 된다)" -ForegroundColor DarkGray
+
+if ($manualCmds.Count -gt 0) {
+  Write-Host "`n[!] 아래 MCP 등록은 실패했다. 직접 실행할 것:" -ForegroundColor Yellow
+  $manualCmds | ForEach-Object { Write-Host "    $_" }
+}
+
+Write-Host "`n프로필 적용 완료. (커밋·푸시는 사용자가 직접 수행)" -ForegroundColor Green

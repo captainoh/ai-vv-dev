@@ -1,0 +1,66 @@
+# MCP 서버 구성 선언 (bootstrap_profile.ps1 입력)
+#
+# 이 파일은 '어떤 MCP 서버를 어떤 명령으로 등록하는가'만 선언한다.
+# 실제 등록은 부트스트랩이 `claude mcp add` 를 호출해 수행한다.
+#
+# ※ ~/.claude.json 을 직접 편집하지 않는다.
+#    그 파일에는 machineID·userID·oauthAccount 등 장치·계정 고유 값이 같이 들어 있어
+#    직접 쓰면 오염 위험이 있다. 반드시 CLI 명령을 경유한다.
+#
+# 변수는 ${WORKSPACE_ROOT} 하나뿐이며, bootstrap_profile.ps1 이 -WorkspaceRoot 값으로 치환한다.
+#   ※ 여기에 vars: 같은 간접층을 두지 않는다.
+#     한때 vars 에 짧은 별칭(workspace)을 정의하고 본문에서 그 별칭을 참조하게 했는데,
+#     부트스트랩은 WORKSPACE_ROOT 만 치환하므로 별칭을 읽는 주체가 아무도 없었다.
+#     그 결과 치환되지 않은 리터럴이 그대로 경로로 쓰일 뻔했다(requires_path 검사 덕에 사고는 면함).
+#     변수의 정의는 부트스트랩 한 곳에만 둔다.
+version: 1
+
+#
+# 부트스트랩이 실제로 읽는 필드는 아래 8개뿐이다.
+#   name · scope · command · args · env · enabled · requires_path · requires_command
+# 그 밖의 키를 적으면 조용히 무시되므로, 설명은 반드시 '주석'으로 쓴다.
+#   (한때 optional: true 를 선언해 두었으나 코드가 읽지 않아
+#    "false 로 바꾸면 필수가 되겠구나" 하는 오해만 만들었다 — 제거했다.
+#    선택적 등록의 실제 스위치는 requires_path / requires_command 다.)
+servers:
+  # ── Dev_Wiki(LLM wiki) 연동 ─────────────────────────────
+  # wiki-consult / wiki-compile 스킬이 Obsidian MCP 를 선택적으로 쓴다.
+  # 없어도 스킬은 동작한다(스킬 자체가 Read/Grep 대체 경로를 갖는다).
+  # → vault 경로가 없으면 건너뛴다.
+  - name: obsidian
+    scope: user
+    requires_path: "${WORKSPACE_ROOT}/Dev_Wiki/wiki"
+    command: npx
+    args: ["-y", "obsidian-mcp", "${WORKSPACE_ROOT}/Dev_Wiki/wiki"]
+
+  # ── 영상 편집 도구 ──────────────────────────────────────
+  # uvx(uv) 와 ffmpeg 가 있어야 한다. 없으면 등록만 되고 연결에 실패하므로
+  # 부트스트랩은 uvx 존재를 먼저 확인한다.
+  - name: mcp-video
+    scope: local
+    requires_command: uvx
+    command: uvx
+    args: ["--from", "mcp-video", "mcp-video"]
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+
+  # ── 아래는 프로젝트 소스에 종속되므로 기본 비활성 ──────
+  # 이번 이식 목적(방식만 전달)에서는 대상 프로젝트가 없는 것이 정상이다.
+  # 해당 프로젝트를 함께 옮긴 장치에서만 enabled: true 로 바꾼다.
+  - name: filesystem
+    scope: local
+    enabled: false
+    requires_path: "${WORKSPACE_ROOT}/md_to_video"
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "${WORKSPACE_ROOT}/md_to_video"]
+
+  # conda 환경(mdvideo311) 의 python.exe 절대경로가 필요하다.
+  # 경로가 장치마다 달라 선언으로 표현할 수 없으므로 부트스트랩이 자동 등록하지 않는다.
+  # md_to_video 프로젝트 문서의 안내에 따라 사용자가 직접 등록할 것.
+  - name: md_to_video
+    scope: local
+    enabled: false
+    command: python
+    args: ["-m", "app.mcp_server.server"]
+

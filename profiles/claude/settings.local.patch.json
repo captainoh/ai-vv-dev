@@ -1,0 +1,10 @@
+{
+  "$comment": [
+    "bootstrap_profile.ps1 이 <WORKSPACE_ROOT>/.claude/settings.local.json 에 '병합'하는 패치다.",
+    "outputStyle Explanatory: 답변에 교육적 설명(★ Insight)을 함께 내도록 하는 출력 스타일.",
+    "  작업 원칙 [20](쉬운 언어)·[17](용어 요약표)와 짝을 이룬다 — 규약만 넘기고 스타일을 빼면",
+    "  '왜 그렇게 했는지'가 답변에서 사라진다.",
+    "permissions 는 의도적으로 제외한다. 빈 목록에서 시작해 /fewer-permission-prompts 로 각자 축적할 것."
+  ],
+  "outputStyle": "Explanatory"
+}

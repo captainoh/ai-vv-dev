@@ -1,14 +1,32 @@
 ---
 name: wiki-consult
 description: >-
-  Before doing development work (implement/change/debug/answer) on a project covered by the Dev_Wiki LLM wiki, consult the wiki first with a fast fan-out RAG: one search to find candidate notes, then read the few relevant notes (and only the sources you will act on) IN PARALLEL, verify against current code, and ground the work in that evidence. Prefers bulk file reads (Read/Grep over the vault); Obsidian MCP optional. ALWAYS read from the committed vault at Dev_Wiki/wiki/ — this workspace uses layout B, so a project's own wiki/ is gitignored and may be EMPTY (an empty project wiki does NOT mean the project has no wiki). Read-only consumption; the producer counterpart is wiki-compile.
-version: 0.3.0
+  Consult the Dev_Wiki archive as a SECONDARY reference. IMPORTANT — project notes (Pass A, Dev_Wiki/wiki/projects/*) were FROZEN on 2026-07-27 and are no longer updated; treat them as a dated snapshot, never as current fact. For current fact, read the project's own documents/ and code FIRST. This skill is still useful for two things: (a) getting a rough map of where things live when you have no idea where to start, and (b) cross-project comparison via Dev_Wiki/wiki/_moc/* (tech stack, deploy, auth), which IS still maintained. Anything you take from a frozen note must be re-verified against code before you act on it. Read-only; the producer counterpart is wiki-compile.
+version: 0.4.0
 user-invocable: true
 ---
 
 # wiki-consult
 
-개발 작업(구현·수정·디버깅·질의응답) **전에** 컴파일된 위키를 **먼저 조회**해 근거 위에서 작업하게 만드는 소비 스킬. (생산 측은 `wiki-compile`.) 12_AI_Wiki_활용 §2(C)·§6·§7의 결정적 RAG를 구현하되, **왕복(round-trip)을 최소화하는 fan-out 형태**다.
+> [!WARNING]
+> ## 2026-07-27 — 프로젝트 노트(Pass A) 동결
+>
+> `Dev_Wiki/wiki/projects/*` 는 **더 이상 갱신되지 않는다.** 이 스킬의 역할이 바뀌었다.
+>
+> | | 이전 | **지금** |
+> |---|---|---|
+> | 순서 | 위키를 **먼저** | **`documents/` 를 먼저**, 위키는 보조 |
+> | 신뢰도 | 최신 요약 | **동결 시점 스냅샷** — 쓰기 전 코드로 재확인 필수 |
+> | `_moc/*` | 횡단 색인 | **유지** — 여전히 유효 |
+>
+> **여전히 쓸모 있는 두 경우**
+> ① 어디서 시작할지 감이 없을 때 대략의 지도를 얻는 용도
+> ② `_moc/*` 로 여러 프로젝트를 비교할 때
+>
+> 경위: `ai_agent_skills/documents/documentation_system_v5.md` §9
+
+개발 작업(구현·수정·디버깅·질의응답) 시 **동결된 위키 아카이브를 보조로 조회**하는 소비 스킬. (생산 측은 `wiki-compile`.)
+**왕복(round-trip)을 최소화하는 fan-out 형태**로 읽는다.
 
 > **속도 원칙(중요)**: 지연은 위키·MCP 데이터가 아니라 **직렬 다왕복**에서 온다. 한 단계씩 순차로 십수 번 호출하지 말고, **① 1회 검색 → ② 후보 노트를 한 턴에 병렬 읽기 → ③ 손댈 노트의 source만 병렬 검증 → ④ 1회 종합**으로 압축한다. 독립적인 읽기는 **반드시 한 메시지에서 병렬 호출**.
 

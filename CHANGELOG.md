@@ -3,6 +3,32 @@
 본 저장소의 주요 변경 이력. 최신이 위(규칙 [12]). 버전은 [SemVer](https://semver.org/lang/ko/)를 따른다.
 
 ## [Unreleased]
+### Added (작업방식 프로필 이식 — 2026-07-27)
+- **`profiles/`**: 스킬이 아니라 **작업하는 방식** 자체를 새 장치로 옮기기 위한 자산. 배포(junction/copy)가 아니라 **적용**(병합·명령 실행) 대상이라 별도 디렉토리로 분리했다.
+  - `workspace/CLAUDE.template.md` — 작업 원칙 27개의 **SSOT**. 그동안 작업공간 루트 `CLAUDE.md` 에만 있었고 **어느 repo 에도 없어** clone 으로는 따라오지 않았다.
+  - `claude/settings.patch.json` · `settings.local.patch.json` — 모델·테마·marketplace·출력 스타일. 전체를 덮어쓰지 않고 **바꿀 키만** 병합한다.
+  - `mcp/servers.yaml` — MCP 선언. `decisions/mcp-integration` ADR(2026-06-19, draft)의 조건부 채택 조건을 충족한다: 선언만 SoT, 장치 종속 값은 `${WORKSPACE_ROOT}` 플레이스홀더, 비밀 비커밋.
+  - `memory_policy.md` — 자동 메모리 운영 **규칙**(내용은 이식하지 않는다).
+- **`install/bootstrap_profile.ps1`**: 프로필 적용기. `-WorkspaceRoot`(필수)·`-DryRun`·`-SkipMcp`·`-Validate`. 멱등이며 `install.ps1` 의 관례(DryRun 가드·타임스탬프 백업)를 따른다.
+  - **`~/.claude.json` 을 직접 편집하지 않는다** — `machineID`·`oauthAccount` 등이 섞여 있어 반드시 `claude mcp add` 를 경유한다.
+  - `CLAUDE.md`·`GEMINI.md` 를 **merge-block** 으로 주입한다. 두 파일을 한 템플릿에 묶은 이유는 수동 동기화가 실제로 실패했기 때문이다 — 2026-07-24 에 `CLAUDE.md` 에 추가된 [21] 스냅샷 예외가 `GEMINI.md` 에는 반영되지 않은 채 갈라져 있었다.
+- **`manifest.yaml` 에 `profiles` 규칙**(`map: {}` + `mode: none`): `install.ps1` 이 안전하게 무시한다. 빈 map 이면 `foreach ($cliName in $rule.map.Keys)` 가 0회 돌아 `switch ($mode)` 에 도달하지 않는다. 단 `Set-StrictMode -Version Latest` 때문에 두 키를 **생략하면 크래시**하므로 빈 해시를 명시해야 한다.
+- 원칙 6건 **중립화**(다른 장치·언어에서도 통하도록): `[3.4]` build_runner → 코드 생성 도구 일반, `[16]` dart analyze → 언어별 정적 분석기, `[3.6]` Antigravity 절차 → 부록 A, `[3.8]`·`[13]`·`[14]` 의 도구명(replace·old_string·grep_search) → 예시로 강등.
+- 설계·검증 문서: `documents/portability_analysis/workspace_profile_portability/`(implementation_plan · task · walkthrough).
+
+- **`HANDOVER.md`**(repo 루트): 새 장치 인수자용 안내. 무엇을 받는지/못 받는지 · 사전 준비 체크리스트 · 검증(음성 검증 포함) · 문제 해결 7건 · 이식 후 운영 5규칙.
+  설치 **절차는 `README.md` 링크만** 건다(두 곳에 적으면 어긋난다).
+  신설 근거: **layout B 라서 clone 직후 `wiki/` 가 비어 있어 인수자는 위키를 볼 수 없다** — repo 에 커밋된 문서만이 진입점이다.
+
+### Changed
+- **`README.md` 「범위 밖」 갱신**: "설정 파일 동기화 제외"가 사실과 어긋나게 되어 편입분과 잔여분의 경계를 다시 그었다. 첫 문단에 `HANDOVER.md` 안내 추가.
+- **`profiles/mcp/servers.yaml` 정리**: 코드가 읽지 않는 `optional:`·`note:` 를 제거하고, **부트스트랩이 실제로 읽는 필드 8개**(name·scope·command·args·env·enabled·requires_path·requires_command)를 파일 상단에 명시했다.
+  읽히지 않는 선언은 "false 로 바꾸면 필수가 되겠구나" 같은 오해를 만든다 — `vars:` 간접층에서 같은 실수를 한 적이 있다.
+- **`wiki/guides/install-and-sync` §2-1** 을 정본 링크로 축소(절차 중복 제거).
+
+### Fixed
+- `bootstrap_profile.ps1`: 마커 없는 파일 처리 메시지와 단계 제목에 `CLAUDE.md` 가 하드코딩돼 `GEMINI.md` 처리 시 잘못된 파일명이 출력되던 문제.
+
 ### Added (change-contract 스킬 — 2026-07-19)
 - **`skills/change-contract`**: "여기를 고치면 저기도 고쳐야 한다"를 **바꾼 파일에 맞춰** 알려주는 장치.
   `git diff` 로 걸린 규칙만 띄우고 **이미 함께 고친 곳은 접는다**(전부 나열하면 노이즈가 되어 아무도 안 본다).

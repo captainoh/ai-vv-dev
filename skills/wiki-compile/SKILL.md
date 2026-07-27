@@ -1,14 +1,31 @@
 ---
 name: wiki-compile
 description: >-
-  Compile and maintain the 2-layer Dev_Wiki LLM wiki. Use when creating a project wiki, updating it after code/doc changes, onboarding a project, or adding/removing a project from the integrated vault. Orchestrates Dev_Wiki's scripts (restore_wiki, scaffold_wiki, sync_wiki, provenance, check_wiki_staleness, recompile_stale, build_dhf) and applies the Diátaxis + source-provenance compile rules for Pass A (project notes) and Pass B (top-level index + cross-topic MOCs). IMPORTANT — this workspace uses layout B (Dev_Wiki/wiki is the committed source of truth; project wiki/ is gitignored), so ALWAYS run restore_wiki.py before any edit or sync, otherwise an empty project wiki will wipe committed notes.
-version: 0.2.0
+  Maintain the top-level Dev_Wiki cross-project layer (Pass B — index.md and _moc/*). IMPORTANT — Pass A (per-project note compilation into Dev_Wiki/wiki/projects/*) was HALTED on 2026-07-27; do NOT compile, sync, or rebaseline project notes anymore. Project documents/ is now the source of current fact. Use this skill only to edit the cross-project comparison notes (tech stack, deploy, auth) directly in Dev_Wiki/wiki/, or to restart Pass A if that decision is ever reversed — the scripts (restore_wiki, sync_wiki, provenance, recompile_stale) are kept intact for that case. If reversing, remember layout B: ALWAYS run restore_wiki.py first, otherwise an empty project wiki will wipe committed notes.
+version: 0.3.0
 user-invocable: true
 ---
 
 # wiki-compile
 
-Dev_Wiki LLM Wiki(2계층) 컴파일·운영을 일관된 규칙으로 수행하는 스킬. 결정적 작업은 Dev_Wiki의 스크립트가, 노트 작성·합성(Pass A/B)은 LLM이, **커밋은 사람이** 한다.
+> [!WARNING]
+> ## 2026-07-27 — Pass A 중단
+>
+> **프로젝트 노트 컴파일(`Dev_Wiki/wiki/projects/*`)을 더 이상 하지 않는다.**
+> `sync_wiki` · `restore_wiki` · `recompile_stale` · `provenance` 를 **실행하지 않는다.**
+>
+> | 층 | 상태 |
+> |---|---|
+> | **Pass A** — 프로젝트별 노트 | **중단(동결)** — 노트 131개는 그 시점 스냅샷으로 보존 |
+> | **Pass B** — `index.md` · `_moc/*` | **유지** — `Dev_Wiki/wiki/` 에서 **직접 편집**한다 |
+>
+> **왜** — ① 압축 효과가 실측으로 부정됨(2026-07-20) ② 노트의 42% 가 낡음
+> ③ 새 문서 체계에서 `documents/` 자체가 현재 상태를 유지하게 됨.
+> 경위: `ai_agent_skills/documents/documentation_system_v5.md` §9
+>
+> **되돌리려면** — 스크립트를 그대로 남겨 두었다. 재개 시 layout B 규칙(`restore_wiki.py` 를 **반드시 먼저**)을 지킬 것.
+
+Dev_Wiki 최상위 횡단 층(Pass B)을 운영하는 스킬. 노트 작성·합성은 LLM이, **커밋은 사람이** 한다.
 
 > 설계 단일 출처(SoT): `Dev_Wiki/documents/architecture_design/`의 03(구현)·04(작성규칙)·10(staleness)·11(워크플로). 본 스킬은 그 절차를 실행 가능 형태로 압축한다. **규칙이 충돌하면 그 문서가 우선.**
 

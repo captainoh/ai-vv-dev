@@ -1,24 +1,44 @@
-# 문서 관리 체계 (Documentation System) — v5
+# 문서 관리 체계 (Documentation System) — v6 · **아카이브**
+
+> [!WARNING]
+> ## 이 문서는 현행 규칙서가 아니다
+>
+> **현행 정본은 [`documentation_system.md`](documentation_system.md)** 다 (2026-07-28 확정).
+> 이 파일은 **rev.1~6 의 결정 과정 기록**으로만 남긴다 — *"왜 그렇게 정했나"*, 특히
+> **rev.5 의 결론이 rev.6 에서 뒤집힌 경위**(§1.2·§8.3 #13)를 보려면 여기를 본다.
+>
+> **규칙을 따를 때는 이 문서를 근거로 삼지 마라.** 정본과 어긋나는 곳이 있다.
+> 중간 판(rev.2~5)은 삭제했다 — 내용은 아래 변경이력과 git 이력에 있다.
 
 > [!NOTE]
-> **작성일**: 2026-07-27 · **작성자**: Claude (Opus 5, 1M context)
+> **작성일**: 2026-07-28 · **작성자**: Claude (Opus 5, 1M context)
 > **원 초안**: 사용자 작성 `documents_system.png`
-> **이전 판**: [rev.1](documentation_system.md) → [rev.2](documentation_system_v2.md) → [rev.3](documentation_system_v3.md) → [rev.4](documentation_system_v4.md)
-> **상태**: **rev.5 — 쟁점 4건 확정 반영 + 수명주기 3분류 단순화**
-> **다음 단계**: 이 문서 확정 → **wiki 구조 결정** → **마이그레이션**(이 순서를 지킬 것, §10.1)
 
 | 항목 | 내용 |
 |------|------|
 | **목적** | 프로젝트 문서를 **개발 생애주기 축**으로 정리하고, 위치·형식·수명주기·작성 예시를 고정한다 |
 | **분류 근간** | V-model(MRS → OCD → SDD → Unit 구현 → Integration Test) + 상시 문서 + 비기능 작업(`Works/`) |
-| **적용 범위** | **제품형** 전면 / **도구형** 부분 — §1.1 |
-| **핵심 원칙** | ① 문서 위치 = 생애주기 단계 ② 한 사실은 한 곳(SSOT) ③ **고칠 수 있는 범위를 문서마다 정한다**(§5) |
-| **rev.5 변경** | 수명주기 **6분류 → 3분류**(§5) · `Implementation` 계획서 **박제 해제**(§3.4) · `SDD_Top`/`SDD_sub`(§3.3) · `supabase2` 배치(§1.2) · 마이그레이션 **순서·절차**(§10) |
+| **적용 범위** | **제품형** 전면 / **Unit형** 부분(§1.3) / **도구형** 부분 — §1.1 |
+| **핵심 원칙** | ① 문서 위치 = 생애주기 단계 ② 한 사실은 한 곳(SSOT) ③ **고칠 수 있는 범위를 문서마다 정한다**(§5) ④ **추적성은 링크로 표현한다**(§4.9) |
+| **rev.6 변경** | **§1.2 결론 반전** — sub project 문서는 **sub project 아래** · **`Unit형` 신설**(§1.3) · **추적성 링크**(§4.9) · **이동 stub 규칙**(§4.10) · 마이그레이션 **선행 단계에 흡수 추가**(§10.1) |
 | **남은 쟁점** | 0건 — 모두 확정 |
 
 ---
 
 ## 변경이력
+
+- **2026-07-28 (rev.6)** — **저장소 흡수를 확정**하고, 그 결과 rev.5 의 결론 하나를 **뒤집었다**.
+  ① `firebase_proj`·`supabase2` 를 `git subtree` 로 `triangle_game` 에 **흡수**하기로 정했다(§1.2).
+  ② **§1.2 의 결론이 반대가 되었다** — rev.5 는 *"문서는 `triangle_game` 에 둔다"* 였으나,
+  rev.6 은 **"sub project 문서는 sub project 아래에 둔다"** 이다.
+  이유는 취향이 아니라 기계적이다 — `git subtree split` 은 **prefix 밖을 가져가지 않고**,
+  prefix 안에서 밖으로 옮긴 것은 **삭제로 기록되어 push-back 시 sub repo 에서 지워진다**.
+  rev.5 의 배치대로라면 되돌려 보낼 때 sub repo 의 문서 79개가 사라진다.
+  ③ **`Unit형` 적용 범위를 신설**했다(§1.3) — 제품형의 하위 Unit 이면서 **별도 저장소로 push-back 되는** 경우.
+  rev.5 의 제품형/도구형 둘로는 담기지 않아 `MRS/`·`OCD/` 같은 **빈 폴더**가 생긴다.
+  ④ **문서 이동 시 원위치에 stub 을 남기는 규칙**을 넣었다(§4.10). 승격/강등의 비대칭도 함께 규정했다.
+  ⑤ **추적성 링크**를 규정했다(§4.9) — 폴더는 *단계*를 표현하지만 *어느 요구를 만족시키는가*는 표현하지 못한다.
+  방향은 **상향 단일**이다(하향은 Obsidian backlink 로 얻는다). stub 규칙은 §4.10.
 
 - **2026-07-27 (rev.5.1)** — **wiki 구조 결정 완료**를 반영했다(§9).
   Pass A(프로젝트 노트 131개) **동결** · Pass B(`index`·`_moc`) **유지**로 정하고 조치 7건을 수행했다.
@@ -64,7 +84,8 @@
 
 | 구분 | 정의 | 해당 | 적용 |
 |------|------|------|:---:|
-| **제품형** | 최종 사용자를 위한 기능을 만들고 요구→설계→구현→검증 사이클이 도는 프로젝트 | `triangle_game`(+`supabase2`·`firebase_proj`)·`md_to_video` | **전면** |
+| **제품형** | 최종 사용자를 위한 기능을 만들고 요구→설계→구현→검증 사이클이 도는 프로젝트 | `triangle_game`·`md_to_video` | **전면** |
+| **Unit형** 🆕 | 제품형의 **하위 Unit** 이면서, 별도 저장소로 **push-back 되는** 것 | `backend`(←`supabase2`) · `hosting`(←`firebase_proj`) | **부분** — §1.3 |
 | **도구형** | 개발자 자신이 쓰는 도구·설정·규약 | `ai_agent_skills`·`Dev_Wiki`·`python` | **부분** |
 
 **판별 기준** — *"이 프로젝트의 MRS 에 무엇을 적을 수 있는가?"*
@@ -74,30 +95,73 @@
 **도구형 채택**: `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/`·상시 문서·**공통 형식 전부**(§4).
 **도구형 제외**: `MRS/`·`OCD/`·`System_Design/`·`Implementation/`·`Integration_Test/`.
 
+> **Unit형과 도구형을 혼동하지 말 것.** 도구형은 *"제품이 아니라서"* MRS 가 없고,
+> Unit형은 *"제품이 하나뿐이고 그것이 상위에 있어서"* MRS 가 없다.
+> 그래서 Unit형은 `Implementation/`·`SDD_sub` 를 **갖고**, 도구형은 갖지 않는다. 상세는 §1.3.
+
 > `Dev_Wiki` 는 **자기 `documents/` 만** 도구형 적용 대상이다.
 > `Dev_Wiki/wiki/`(다른 프로젝트의 파생 문서 금고)는 이 체계의 대상이 아니다.
 
-### 1.2 🔴 저장소가 갈린 제품형 — `supabase2` · `firebase_proj`
+### 1.2 🟢 흡수된 하위 프로젝트 — `backend` · `hosting`
 
-`supabase2`(백엔드)와 `firebase_proj`(호스팅)는 `triangle_game` 제품의 일부지만 **별도 git 저장소**다.
-그런데 이 체계는 링크를 **상대경로**로 쓴다(§4.3).
+> **rev.6 에서 rev.5 의 결론이 뒤집혔다.** rev.5 는 *"문서는 `triangle_game` 에 둔다"* 였다.
+> 아래가 현재 결정이다. rev.5 의 판단 근거였던 "상대경로가 저장소 경계를 못 넘는다"는
+> **저장소를 합침으로써** 해소되었고, 대신 **다른 제약**이 배치를 정한다.
 
-`supabase2/documents/.../plan.md` 에서 `../../../triangle_game/documents/MRS/MRS.md` 를 가리키면
-**두 저장소가 나란히 클론된 경우에만** 열리고, GitHub 웹에서는 아예 열리지 않는다.
-
-**→ 문서는 `triangle_game` 에 둔다.**
+**결정 1 — 저장소를 흡수한다.** `firebase_proj`·`supabase2` 를 `git subtree` 로 `triangle_game` 에 들인다.
 
 ```text
-triangle_game/documents/Implementation/
-├─ <앱 Unit 들>/            Game · Auth · Ad · Match …
-├─ Backend/                 ← supabase2      (스키마·RLS·RPC·Edge Function)
-└─ Hosting/                 ← firebase_proj  (app-ads.txt·OAuth 동의화면 호스팅)
-
-supabase2/     README.md    ← "문서는 triangle_game/…/Backend/" 포인터 한 줄
-firebase_proj/ README.md    ← "문서는 triangle_game/…/Hosting/" 포인터 한 줄
+triangle_game/
+├─ documents/          제품 단위 문서
+├─ lib/                앱 코드
+├─ backend/            ← supabase2      (subtree · push-back 대상)
+└─ hosting/            ← firebase_proj  (subtree · push-back 대상)
 ```
 
-`SDD_Top` 의 Unit 목록에 **Backend·Hosting** 을 앱 Unit 과 나란히 올린다. 세 저장소의 코드는 그대로 둔다.
+**결정 2 — sub project 문서는 sub project 아래에 둔다.**
+
+```text
+backend/
+├─ supabase/           코드
+└─ documents/          이 Unit 의 문서 (§1.3)
+```
+
+#### 왜 이 배치여야 하는가 — 기계적 이유
+
+`git subtree push` 는 내부적으로 `git subtree split --prefix=<dir>` 을 쓴다.
+이것은 **`<dir>` 아래만 남겨 그것을 root 로 하는 새 이력**을 만든다. 밖의 것은 결과에 **존재하지 않는다**.
+
+여기서 rev.5 배치의 치명적 성질이 나온다.
+
+| 배치 | push-back 시 sub repo 에서 벌어지는 일 |
+|------|------------------------------------------|
+| 문서를 `triangle_game/documents/` 로 **옮긴다**(rev.5) | 🔴 git 이 그 이동을 `backend/` 안의 **삭제**로 기록한다 → **문서 79개가 지워진다** |
+| 문서를 `backend/documents/` 에 **둔다**(rev.6) | 🟢 코드와 함께 그대로 따라간다 |
+
+즉 rev.5 배치는 "문서를 못 가져가는" 정도가 아니라 **되돌려 보낼 때 sub repo 의 문서를 지운다.**
+선택지가 아니라 배제다.
+
+부수적으로, 이 배치는 **코드와 문서가 같은 root 아래 있으므로 한 commit 에 담긴다**(`[27]` 작업 절차의 전제).
+
+#### 경계 규칙 — 무엇을 어디에 두나
+
+**판단 기준: "이 문서가 sub repo 에 혼자 있어도 말이 되는가."**
+
+| 문서 | 위치 |
+|------|------|
+| `MRS/` · `OCD/` · `System_Design/SDD_Top.md` · `Integration_Test/` | **top** — 제품 단위 |
+| `System_Design/sub/SDD_<Unit>.md` · `Implementation/<Feature>/` | **sub** — 그 Unit 의 것 |
+| `Works/` · `Decisions/` · `Analysis/` · `Reference/` · `Guide/` | **닫히면 sub, 걸치면 top** |
+
+**🔴 애매하면 top 에 둔다.** 이동의 결과가 비대칭이기 때문이다 — 상세는 §4.5.
+
+#### 감수하는 것
+
+push-back 된 sub repo 에서는 **위로 향하는 링크가 깨진다**(상위 문서가 그 저장소에 없다).
+sub repo 의 `README.md` 에 *"이 저장소는 `triangle_game` 제품의 `<Unit>` 이며, 상위 문서(MRS·OCD·SDD_Top)는 제품 저장소에 있다"* 를 명시하고, 상위 참조는 **링크 대신 이름으로** 적는다.
+sub repo 는 **작업처가 아니라 버전 보관용 사본(published copy)** 이라는 전제에서 감수할 만하다.
+
+> **운영 규칙**: 흡수 후 **sub repo 에 직접 commit 하지 않는다.** 직접 commit 하면 이력이 갈라져 push-back 이 어긋난다.
 
 **`firebase_proj` 도 같은 관계인 근거** — Dev_Wiki 의 횡단 노트가 스스로 그렇게 서술한다.
 
@@ -107,7 +171,53 @@ firebase_proj/ README.md    ← "문서는 triangle_game/…/Hosting/" 포인터
 > *"광고 인증 체인: triangle_game(앱 SDK) → firebase_proj(`app-ads.txt` 호스팅) → AdMob 크롤러"* — `_moc/deploy.md`
 
 **원칙**: **추적성 사슬은 한 저장소 안에서 닫혀야 한다.**
-요구에서 유래하는 설계·계획은 요구가 있는 저장소에 둔다.
+흡수로 세 저장소가 하나가 되었으므로 이 원칙이 비로소 성립한다 —
+`backend/documents/` 와 `documents/` 는 **같은 저장소 안**이라 상대경로 링크가 열린다.
+
+### 1.3 🆕 `Unit형` 프로파일 — 무엇을 채택하고 무엇을 뺄까
+
+v6 의 나무(§2)는 **제품 단위**로 설계되었다. 그대로 Unit 에 적용하면 `backend/documents/MRS/` 같은
+**빈 폴더**가 생긴다. 백엔드에는 시장 요구가 없다. §1.1 의 판별 기준이 그대로 적용된다.
+
+| 문서 | Unit 채택 | 근거 |
+|------|:---:|------|
+| `README.md` | ✅ **필수** | push-back 된 sub repo 의 진입점. 상위 문서 위치를 여기서 안내한다(§1.2) |
+| `Task.md` | ❌ | task 는 **3층**으로 정해져 있다(§3.13). Unit 층을 더하면 4층이 된다 |
+| `metrics.md` | ❌ | **수치 SSOT** — 둘로 나누면 갈라진다. top 의 생성기가 sub 을 훑는다 |
+| `glossary.md` | ❌ | **용어 정본은 하나** — 나누면 같은 말이 두 뜻을 갖는다 |
+| `session_handoff.md` | ❌ | 세션은 작업공간 단위 |
+| `MRS/` · `OCD/` | ❌ | 제품 단위 |
+| `System_Design/SDD_Top.md` | ❌ | 제품 전체 구조 |
+| **`System_Design/sub/SDD_<Unit>.md`** | ✅ | 그 Unit 의 내부 설계 — **1개** |
+| **`Implementation/<Feature>/`** | ✅ | 그 Unit 의 Feature 들 |
+| `Integration_Test/` | ❌ | 제품 단위. Unit 자체 검증은 `Implementation` 또는 `Works` 로 |
+| `Works/<issue>/` | ✅ | 범위가 Unit 안에 닫히는 작업 |
+| `Decisions/` · `Analysis/` · `Reference/` · `Guide/` | ✅ | 닫히면 sub, 걸치면 top |
+
+> **🔴 제외 이유가 두 종류라는 점이 중요하다.**
+> `MRS`·`OCD`·`SDD_Top`·`Integration_Test` 는 **대상이 제품이라서** 없다 — *범위*의 문제다.
+> `glossary`·`metrics`·`Task` 는 **하나여야 해서** 없다 — ***SSOT*** 의 문제다.
+> 뒤의 것을 앞의 것으로 착각해 sub 에 만들면 **조용히 갈라진다.**
+
+**결과 배치**
+
+```text
+backend/
+├─ supabase/                                코드
+└─ documents/
+    ├─ README.md                            [갱신] 진입점 + 상위 문서 안내
+    ├─ System_Design/sub/SDD_Backend.md     [갱신] Unit 내부 설계
+    ├─ Implementation/<Feature>/
+    │   ├─ implementation_plan.md           [갱신]
+    │   └─ task.md                          [누적]
+    ├─ Works/<issue>/
+    └─ Decisions/ · Analysis/ · Reference/ · Guide/
+```
+
+> `SDD_Top` 의 Unit 목록에 **Backend·Hosting** 을 앱 Unit 과 나란히 올리고,
+> 각 Unit 의 `SDD_sub` **위치를 함께 적는다** — 앱 Unit 은 `documents/System_Design/sub/`,
+> 흡수 Unit 은 `<unit>/documents/System_Design/sub/` 로 갈리기 때문이다.
+> 이 갈림의 근거는 과거 이력이 아니라 **"이 디렉토리는 통째로 다른 저장소로 나간다"** 는 현행 제약이다.
 
 ---
 
@@ -898,6 +1008,8 @@ Part 3~. 본문
 
 > **정당한 중복은 허용한다** — 용어 요약표, 관점이 다른 같은 다이어그램, 한 줄 요약과 포인터.
 
+> 링크의 **두 가지 추가 규칙**은 뒤에 있다 — **추적성 링크 §4.9** · **문서 이동 시 stub §4.10**.
+
 ### 4.4 신선도(staleness) 추적
 
 ```powershell
@@ -983,6 +1095,75 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 
 의미 단위 줄바꿈은 작업 원칙 `[22]` 를 따른다. 여기 옮겨 적지 않는다(SSOT).
 
+### 4.9 🆕 추적성 링크 — 생애주기 사슬을 링크로 잇는다
+
+**폴더는 "어느 단계인가"를 표현하지만, "이 구현이 어느 요구를 만족시키는가"는 표현하지 못한다.**
+그것은 링크만 할 수 있다. V-model 의 존재 이유가 추적성이므로, 이 링크가 체계의 일부다.
+
+#### 규칙
+
+| # | 규칙 | 이유 |
+|---|------|------|
+| **①** | **상향 단일 방향**으로만 적는다 — `Implementation` → `SDD_sub` → `SDD_Top` → `OCD` → `MRS` | 양방향으로 적으면 같은 사실이 두 곳에 생겨 **SSOT 가 깨진다**(§4.3). 하향은 Obsidian **backlink 로 공짜로 얻는다** |
+| **②** | 위치는 **본문 머리글 표에 한 줄**(`상위`) — frontmatter 가 아니다 | 머리글 표는 이미 규정돼 있고(`[19]`), 본문 마크다운 링크가 도구 인식이 가장 확실하다 |
+| **③** | **사슬 안에서만** 적는다. `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/` 는 **강제하지 않는다** | 이들은 생애주기가 아니라 **성격별** 분류다. 억지로 이으면 그래프가 뭉개진다 |
+| **④** | **문서를 만들 때 한 번 쓴다.** 나중에 몰아서 걸지 않는다 | 유지 부담을 생성 시점 1회로 고정한다 |
+
+**표기 예** — `backend/documents/Implementation/Auth/implementation_plan.md` 의 머리글 표에:
+
+```markdown
+| 상위 | [SDD_Backend](../../System_Design/sub/SDD_Backend.md) → [OCD](../../../../documents/OCD/OCD.md) |
+```
+
+#### 부산물 — 그래프를 **빠진 곳 탐지기**로 쓴다
+
+링크를 걸면 Obsidian 그래프가 사슬을 그린다. 그래프는 목적이 아니라 **검증 도구**다.
+
+| 그래프에서 보이는 것 | 뜻하는 것 |
+|---|---|
+| 상위 링크가 **없는** `Implementation` 문서 | 요구 근거 없이 만들어진 구현 |
+| backlink 가 **없는** `MRS` 항목 | 구현되지 않은(또는 추적이 끊긴) 요구 |
+| 사슬 중간이 **끊긴** 지점 | 설계 문서가 빠졌다 |
+
+**전제 — vault 를 repo root 로 연다.** `documents/` 를 vault 로 열면 `backend/documents/` 가
+**vault 밖**이 되어 그래프에 뜨지 않는다(§1.2 의 배치 때문). vault 는 `triangle_game/` 이어야 한다.
+코드 디렉토리의 `README` 등이 함께 잡히므로 Obsidian 의 제외 설정을 함께 둔다.
+
+> **⚠️ 유지되지 않으면 그래프가 거짓말을 한다.** 상대경로는 Obsidian 이 자동 갱신해 주지 않는다
+> (`[[wikilink]]` 는 해 주지만 GitHub 에서 열리지 않아 §4.3 이 상대경로를 택했다).
+> 그래서 ①④ 로 부담을 최소화하고, 이동 시에는 §4.10 의 stub 으로 끊김을 메운다.
+
+### 4.10 🆕 문서 이동 — 원위치에 stub 을 남긴다
+
+문서가 **top ↔ sub 사이를 이동**하면, **원래 위치에 이동한 곳을 가리키는 상대경로 링크**를 남긴다.
+
+```markdown
+---
+type: stub
+updated: 2026-07-28
+---
+
+# (이동됨) 매치 결과 반영 설계
+
+이 문서는 **[backend/documents/System_Design/sub/SDD_Backend.md](../../../backend/documents/System_Design/sub/SDD_Backend.md)** 로 옮겼다.
+```
+
+#### 왜 필요한가 — 이동의 결과가 **비대칭**이기 때문이다
+
+| 이동 | 통합 저장소에서 | push-back 시 sub repo 에서 |
+|------|----------------|---------------------------|
+| **승격** `<unit>/documents/` → `documents/` | 단순 rename | 🔴 **문서가 삭제된다** |
+| **강등** `documents/` → `<unit>/documents/` | 단순 rename | 🟢 문서가 추가된다 (무해) |
+
+승격은 `git subtree split` 에서 **prefix 안의 삭제**로 기록되므로(§1.2), sub repo 에서 문서가 사라진다.
+**원위치에 stub 을 남기면 삭제가 아니라 이동으로 보인다** — sub repo 는 포인터를 갖게 된다.
+
+**따라서 기본값은 "애매하면 top 에 둔다"** 이다. 나중에 내리는 것(강등)은 무해하고,
+올리는 것(승격)만 손이 가기 때문이다.
+
+> **stub 은 이력이 아니라 링크 보수용이다.** 가리키는 참조가 모두 갱신되면 지워도 된다.
+> 다만 크기가 작으므로 굳이 청소하지 않아도 된다. 마이그레이션 때 일괄 정리한다.
+
 ---
 
 ## 5. 🔴 수명주기 — 3분류로 단순화
@@ -1031,7 +1212,12 @@ MRS-003 (요구)
    ↓ Integration_Test/results/*  (verifies: [MRS-003], verdict: partial)
 ```
 
+**이 사슬을 실제 문서에 어떻게 적는가는 §4.9(추적성 링크)** 가 정한다 —
+방향은 **상향 단일**, 위치는 **본문 머리글 표**, 대상은 **사슬 안**뿐이다.
+위 그림은 *논리적* 사슬이고, §4.9 는 그것을 *파일에 적는 방법*이다.
+
 검사 자동화는 **나중에** — 체계가 자리 잡기 전 도구를 만들면 경보만 쌓인다.
+다만 **Obsidian 그래프를 눈으로 보는 것**은 지금도 된다(§4.9 "빠진 곳 탐지기").
 
 ---
 
@@ -1066,7 +1252,7 @@ MRS-003 (요구)
 | 2 | `documentation_guide.md` | 병합 + 원 위치 복귀 |
 | 3 | 시험 계획·결과 | 분리 |
 | 4 | 링크 표기 | 상대경로 |
-| 5 | 적용 범위 | 제품형 전면 / 도구형 부분 |
+| 5 | 적용 범위 | 제품형 전면 / 도구형 부분 — **rev.6 #20 이 `Unit형` 을 더해 3분류로 확장** |
 | 6 | "스냅샷" 용어 | 박제 의미로 통일 |
 | 7 | 폴더명 | 약어 대문자 + 첫 글자 대문자 |
 | 8 | 추적성 자동화 | 나중에 |
@@ -1084,11 +1270,24 @@ MRS-003 (요구)
 
 | # | 쟁점 | 확정 | 근거 |
 |---|------|------|------|
-| 13 | `supabase2`·`Dev_Wiki` 분류 | `supabase2`=제품형(문서는 `triangle_game` 에), `Dev_Wiki`=도구형 | 상대경로 링크가 저장소 경계를 못 넘는다 |
+| 13 | `supabase2`·`Dev_Wiki` 분류 | ~~`supabase2`=제품형(문서는 `triangle_game` 에)~~, `Dev_Wiki`=도구형 | 상대경로 링크가 저장소 경계를 못 넘는다 |
+
+> **#13 의 앞부분은 rev.6 의 #18 로 대체되었다**(아래 §8.4). 기록은 **그때의 판단**이므로 지우지 않는다(`[21]`).
+> 당시 전제였던 *"저장소가 갈려 있다"* 가 **흡수로 사라졌고**, 대신 `subtree split` 의 성질이 배치를 정한다.
 | 14 | 성능 개선의 위치 | **`Implementation` 에서 계속 갱신** | `Works` 에 새로 만들면 "이 기능은 지금 어떻게 동작하나"의 답이 갈라진다 |
 | 15 | 마이그레이션 방식 | **프로젝트별 일괄 + 백업 후 재작성**, 단 **wiki 결정 이후** | 점진은 두 체계 공존. 순서를 바꾸면 provenance 를 두 번 고친다 |
 | 16 | Unit 증가 시 SDD | **`SDD_Top` / `sub/SDD_<Unit>`** | 분량 기준 분리 |
 | 17 | 수명주기 분류 | **6분류 → 3분류**(갱신·누적·박제) | 덮어쓰기·안정은 갱신과 결과가 같고, 자동생성은 작성 주체 속성이다 |
+
+### 8.4 🆕 rev.6 확정 5건
+
+| # | 쟁점 | 확정 | 근거 |
+|---|------|------|------|
+| 18 | 하위 프로젝트 문서 위치 | **sub project 아래에 둔다** — #13 앞부분을 **대체** | `subtree split` 은 prefix 밖을 안 가져가고, 밖으로 옮긴 것은 **삭제로 기록되어 push-back 시 sub repo 에서 지워진다** |
+| 19 | 저장소 topology | `firebase_proj`·`supabase2` 를 **`git subtree` 로 흡수** | 앱↔백엔드 접점 3곳이 함께 바뀐다. 흡수하면 교차 변경이 한 commit 이 된다 |
+| 20 | 적용 범위 | **`Unit형` 신설** — #5(제품형/도구형 2분류)를 **3분류로 확장** | 하위 Unit 은 제품형도 도구형도 아니다. 그대로 두면 `MRS/` 같은 빈 폴더가 생긴다 |
+| 21 | 추적성 표현 | **상향 단일 방향 링크**, 사슬 안에서만 | 양방향은 SSOT 를 깬다. 하향은 Obsidian backlink 로 얻는다 |
+| 22 | 문서 이동 | **원위치에 stub**, 기본값은 **"애매하면 top"** | 승격은 sub repo 에서 **삭제**로, 강등은 **추가**로 나타난다 — 비대칭 |
 
 ---
 
@@ -1157,12 +1356,22 @@ v5 에서 박제는 **시험 결과·`Analysis` 본문·ADR·`walkthrough`** 로
 ### 10.1 순서
 
 ```text
-① 이 문서 확정  →  ② wiki 구조 결정 ✅ 2026-07-27 완료  →  ③ 마이그레이션
+① 이 문서 확정  →  ② wiki 구조 결정 ✅ 2026-07-27 완료
+                 →  ③ 저장소 흡수 (subtree)        🆕 rev.6
+                 →  ④ 마이그레이션
 ```
 
 ②를 먼저 한 이유 — wiki 노트는 `source: documents/...` 로 원천을 걸므로,
 문서를 재배치·재작성하면 **모든 노트의 `source:` 를 다시 걸어야** 했다.
-**Pass A 동결로 그 작업이 사라졌다**(§9). 이제 ③만 남았다.
+**Pass A 동결로 그 작업이 사라졌다**(§9).
+
+**③을 ④보다 먼저 하는 이유** — 순서가 뒤집히면 **문서를 두 번 옮기게 된다.**
+마이그레이션은 단순 이동이 아니라 **재작성**이므로(§10.2), 흡수 전에 하면
+`supabase2`·`firebase_proj` 문서를 한 배치로 재작성한 뒤 흡수 후 다시 재배치해야 한다.
+**저장소 topology 를 먼저 확정하고 그 위에서 재작성한다.**
+
+③의 세부 순서 — `firebase_proj`(28파일·정체) 를 **시험 대상**으로 먼저 흡수하고,
+`subtree push` **왕복을 실검증**한 뒤 `supabase2` 를 흡수한다.
 
 ### 10.2 절차 (프로젝트별 일괄)
 
@@ -1241,3 +1450,14 @@ v5 에서 박제는 **시험 결과·`Analysis` 본문·ADR·`walkthrough`** 로
 | 저장소 경계 | 서로 다른 git repo 사이의 선. 상대경로 링크는 이 선을 못 넘는다 |
 | SSOT | 한 사실의 유일한 원본. 나머지는 링크만 건다 |
 | 제품형 / 도구형 | 최종 사용자용 기능을 만드는 프로젝트 / 개발자 자신이 쓰는 도구·규약 프로젝트 |
+| **Unit형** | 제품의 하위 Unit 이면서 **별도 저장소로 push-back 되는** 것. rev.6 신설(§1.3) |
+| `git subtree` | 다른 저장소를 **이력을 보존한 채** 하위 디렉토리로 흡수하는 명령 |
+| `subtree split` | 특정 디렉토리 아래만 남겨 **그것을 root 로 하는 새 이력**을 만드는 것. **prefix 밖은 결과에 없다** |
+| prefix | subtree 가 다루는 디렉토리 경로. 배치 규칙(§1.2)의 근거가 되는 개념 |
+| push-back | 통합 저장소의 하위 디렉토리를 **원래 저장소로 되돌려 보내는** 것 |
+| published copy | 작업처가 아니라 **결과를 내보내 보관하는** 사본. sub repo 가 이 역할이다 |
+| 승격 / 강등 | 문서를 sub → top 으로 올리기 / top → sub 으로 내리기. **결과가 비대칭**이다(§4.10) |
+| stub | 내용 없이 **"진짜는 여기 있다"만 적어 둔** 자리표시 문서 |
+| backlink | 나를 가리키는 문서 목록을 Obsidian 이 **자동으로** 보여주는 기능. 하향 링크를 대신한다 |
+| vault | Obsidian 이 하나의 묶음으로 다루는 폴더. **밖의 파일은 그래프에 뜨지 않는다** |
+| 상향 단일 방향 | 하위 문서만 상위를 가리키게 하는 규칙. 양방향은 SSOT 를 깬다 |

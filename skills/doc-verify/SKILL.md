@@ -23,6 +23,15 @@ python <ai_agent_skills>/scripts/check_docs.py --root . --strict    # 경고도 
 python <ai_agent_skills>/scripts/check_docs.py --root . --docs docs # 폴더 이름이 다를 때
 ```
 
+> 🔴 **`session_handoff/` 는 검사 사각지대다.** 어떤 프로젝트의 `documents/` 도 아니라
+> 기본 실행에 안 걸린다. **따로 돌린다.**
+>
+> ```bash
+> python <ai_agent_skills>/scripts/check_docs.py --root <작업공간> --docs session_handoff
+> ```
+>
+> 언제 — 런북을 쓴 뒤, 그리고 **세션 시작 시 완료 판정을 할 때**(체계 §1.4).
+
 | 종료 코드 | 뜻 |
 |---|---|
 | 0 | 오류 없음 (경고는 있을 수 있다) |

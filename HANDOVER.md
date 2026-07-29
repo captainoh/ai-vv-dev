@@ -227,8 +227,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 | **왜** 프로필은 배포가 아니라 적용인가 | `profiles/README.md` |
 | 작업 원칙 전문 | `profiles/workspace/CLAUDE.template.md` |
 | 자동 메모리 운영 규칙 | `profiles/memory_policy.md` |
-| 배포 구조 설계 | `documents/unified_skill_git_project/typed_manifest_design.md` |
-| 프로필 층 설계 근거 | `documents/portability_analysis/workspace_profile_portability/` |
+| 배포 구조 설계 | `documents/System_Design/typed_manifest_design.md` |
+| 프로필 층 설계 근거 | `documents/Works/workspace_profile_portability/` |
 
 > ⚠️ `documents/` 의 계획서·진척서·보고서는 **개발 기록**이다.
 > 폐기된 대안과 그 시점의 사실이 의도적으로 남아 있으므로(작업 원칙 `[21]`),

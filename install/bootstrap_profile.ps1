@@ -3,7 +3,7 @@
 .SYNOPSIS
   작업방식 프로필(profiles/) 적용기. 새 장치에 규약·설정·MCP 를 재현한다.
 .DESCRIPTION
-  설계: documents/portability_analysis/workspace_profile_portability/implementation_plan.md
+  설계: documents/Works/workspace_profile_portability/implementation_plan.md
 
   install.ps1 이 '파일시스템 배포기'인 것과 달리, 이 스크립트는 '적용기'다.
   profiles/ 의 자산은 파일을 놓는다고 적용되지 않기 때문이다 —

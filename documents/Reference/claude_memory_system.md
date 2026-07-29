@@ -6,7 +6,7 @@ lifecycle: living
 source:
   - ~/.claude/projects/C--MyData-0-main-workspace/memory/ (2026-07-29 실측)
   - ai_agent_skills/manifest.yaml
-  - documents/memory_sharing_isolation/analysis.md
+  - documents/Analysis/memory_sharing_isolation.md
 ---
 
 # Claude 자동 메모리 — 배치·종류·동작 (조회용)
@@ -21,7 +21,7 @@ source:
 | **목적** | Claude 의 자동 메모리가 **어디에 · 어떤 종류로 · 어떻게** 동작하는지 조회용으로 고정한다 |
 | **한 줄 답** | `MEMORY.md` 는 **색인**이다. 사실 본문은 **별도 파일**에 있고 색인에는 한 줄 포인터만 넣는다 |
 | **가장 자주 틀리는 곳** | `ai_agent_skills/memory/` 와 **이름이 같지만 완전히 다른 것**이다 — §6 |
-| **범위 밖** | 팀 공유 시 오염 위험 → [메모리 공유·격리 분석](../memory_sharing_isolation/analysis.md) 이 정본. §9 참조 |
+| **범위 밖** | 팀 공유 시 오염 위험 → [메모리 공유·격리 분석](../Analysis/memory_sharing_isolation.md) 이 정본. §9 참조 |
 | **실측일** | 2026-07-29 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -251,7 +251,7 @@ metadata:
 | 질문 | 정본 |
 |---|---|
 | **어디에 있고 어떻게 동작하나** (배치·유형·로딩·형식) | **이 문서** |
-| **팀이 공유할 때 오염되는가** (격리·누출 경로·commit 위생) | [메모리 공유·격리 분석](../memory_sharing_isolation/analysis.md) |
+| **팀이 공유할 때 오염되는가** (격리·누출 경로·commit 위생) | [메모리 공유·격리 분석](../Analysis/memory_sharing_isolation.md) |
 
 두 문서가 **겹치는 사실은 한 줄뿐**이다 —
 *"Claude 자동메모리는 `~/.claude/projects/<path>/memory/` 이며 per-user 이고 repo 밖이다."*
@@ -307,7 +307,7 @@ cat ~/.claude/projects/<작업공간키>/memory/MEMORY.md
 
 - **2026-07-29** — 최초 작성. 2026-07-29 세션의 질문과 답변-003 을 조회용 문서로 옮겼다.
   실측으로 확인한 것: 작업공간 키 치환 규칙 · **전역 메모리 부재** · 2단 로딩 · 나이 경고 구역.
-  기존 [메모리 공유·격리 분석](../memory_sharing_isolation/analysis.md)(2026-06-19)과의 **경계를 §9 에 명시**했다.
+  기존 [메모리 공유·격리 분석](../Analysis/memory_sharing_isolation.md)(2026-06-19)과의 **경계를 §9 에 명시**했다.
 
 ---
 

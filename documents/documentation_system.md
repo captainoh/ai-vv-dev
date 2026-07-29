@@ -1,3 +1,9 @@
+---
+type: guide
+updated: 2026-07-29
+status: reviewed
+---
+
 # 문서 관리 체계 (Documentation System) — 일반 가이드
 
 > [!NOTE]

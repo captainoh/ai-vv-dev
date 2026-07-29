@@ -1,0 +1,86 @@
+---
+type: reference
+updated: 2026-07-29
+status: reviewed
+---
+
+# 용어집 — `ai_agent_skills`
+
+| 항목 | 내용 |
+|------|------|
+| **수명주기** | **[누적]** — 🔴 **항목을 지우지 않는다.** 생성기가 이 파일을 쓰지 않는다(체계 §3.11.1) |
+| **범위** | **이 프로젝트 고유 용어**만. 문서 체계 일반 용어는 [체계 용어표](documentation_system.md#-용어-요약표-17)가 정본이다 — **여기 다시 정의하지 않는다** |
+| **후보** | 수확기를 만들면 `glossary_candidates.md`(갱신형)에 쌓고, **사람이 골라** 이 파일로 옮긴다 |
+
+---
+
+## 1. 배포 구조
+
+| 용어 | 쉬운 설명 | 처음 등장 |
+|------|-----------|-----------|
+| **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](System_Design/typed_manifest_design.md) |
+| **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](System_Design/typed_manifest_design.md) |
+| **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SyRS SR-02](SyRS/SyRS.md) |
+| **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md) |
+| **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md) |
+| **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md) |
+| **merge-block** | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 | [SyRS SR-03](SyRS/SyRS.md) |
+| **마커** | merge-block 의 경계 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/memory_sharing_isolation.md) |
+| **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](System_Design/typed_manifest_design.md) |
+| **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md) |
+| **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md) |
+| **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT-05](Integration_Test/Integration_Test.md) |
+
+## 2. 다중 CLI 운용
+
+| 용어 | 쉬운 설명 | 처음 등장 |
+|------|-----------|-----------|
+| **버전 스큐(skew)** | 편집 후 CLI 마다 갱신 시점이 달라 **서로 다른 판을 실행**하는 상태 | [분석](Analysis/multi_cli_concurrent_conflict.md) |
+| **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md) |
+| **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/memory_sharing_isolation.md) |
+| **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/memory_sharing_isolation.md) |
+| **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/memory_sharing_isolation.md) |
+
+## 3. 프로필·이식
+
+| 용어 | 쉬운 설명 | 처음 등장 |
+|------|-----------|-----------|
+| **프로필(profile)** | 새 장치에 **규약·설정·MCP 를 재현**하기 위한 자산 묶음(`profiles/`) | [walkthrough](Works/workspace_profile_portability/walkthrough.md) |
+| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기) | [walkthrough](Works/workspace_profile_portability/walkthrough.md) |
+| **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}` 등) | [SyRS SR-24](SyRS/SyRS.md) |
+| **이식성(portability)** | 다른 장치·프로젝트로 옮겨도 **경로를 고치지 않고** 동작하는 성질 | [분석](Analysis/skill_path_portability.md) |
+
+## 4. 변경 계약
+
+| 용어 | 쉬운 설명 | 처음 등장 |
+|------|-----------|-----------|
+| **변경 계약** | *"여기를 고치면 저기도 고쳐야 한다"* 를 적어 둔 규칙 파일 | [ADR-0001](Decisions/0001_change_contract_design.md) |
+| **파생(derive)** | 원본 하나에서 자동 생성. 손으로 복사하지 않으므로 **어긋날 수 없다** | [ADR-0001](Decisions/0001_change_contract_design.md) |
+| **가드(guard)** | 빠뜨리면 **테스트가 실패해** 진행이 막히는 장치 | [ADR-0001](Decisions/0001_change_contract_design.md) |
+| **가드 승격 대기열** | 아직 자동화 못 한 항목을 모아 차례로 가드로 바꾸는 목록 | [ADR-0001](Decisions/0001_change_contract_design.md) |
+| **hunk 헤더** | `git diff` 의 `@@ … @@` 줄. 변경을 **감싸는 함수 이름**이 들어 있다 | [Reference](Reference/change_contract_internals.md) |
+| **노이즈** | 경고가 너무 많아 **아무도 안 보게 된** 상태. 경보는 일정 수를 넘으면 죽는다 | [ADR-0001](Decisions/0001_change_contract_design.md) |
+
+## 5. 이 프로젝트의 판단 어휘
+
+| 용어 | 쉬운 설명 | 처음 등장 |
+|------|-----------|-----------|
+| **경계(범위 밖)** | *"이것은 하지 않는다"* 는 진술. 없으면 범위가 계속 넓어진다 | [SyRS §3](SyRS/SyRS.md) |
+| **접점(interface)** | 두 부분이 맞물리는 자리. **문자열·경로로 맞물리면 컴파일러가 못 잡는다** | [IT 계획](Integration_Test/Integration_Test.md) |
+| **되풀이되는 시험** | 배포·변경마다 다시 도는 시험 → `Integration_Test/` | [IT 계획](Integration_Test/Integration_Test.md) |
+| **관행 추출** | 규칙을 발명하지 않고 **기존 이력에서 실제 쓰이는 방식을 뽑아내는** 접근 | 작업 원칙 `[3.11]` |
+
+---
+
+## 변경이력
+
+- **2026-07-29** — 최초 작성. 문서 체계 v7.9 마이그레이션에서 신설했다.
+  **정의를 지어내지 않았다** — 각 문서에서 이미 설명된 것만 옮기고, 출처를 「처음 등장」에 링크했다.
+  체계 일반 용어(SSOT·박제·드리프트 등)는 **여기 두지 않는다** — 체계 문서가 정본이다(SSOT).
+
+---
+
+## 용어 요약표 (`[17]`)
+
+> 이 문서 자체가 용어집이므로 별도 요약표를 두지 않는다.
+> 문서 체계 일반 용어는 [체계 용어표](documentation_system.md)가 정본이다.

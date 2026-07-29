@@ -23,7 +23,7 @@ source:
 | **가장 중요한 발견** | 효과가 내용 유형별로 **-52% ~ -1%** 로 갈린다. **평균값 하나로 말할 수 없다** |
 | **작성자** | Claude (Opus 5, 1M context) |
 | **측정일** | **2026-07-29 스냅샷** |
-| **관련 문서** | [문서 관리 체계](../documentation_system.md) · [skill 화 계획](../skillization_plan.md) |
+| **관련 문서** | [문서 관리 체계](../documentation_system.md) · [skill 화 계획](../Works/skillization/implementation_plan.md) |
 
 ---
 

@@ -4,7 +4,7 @@
   transform 핸들러: Claude 서브에이전트(agents/<name>.md) → Codex 커스텀 에이전트(<name>.toml).
 .DESCRIPTION
   근거(공식): Codex 커스텀 에이전트는 ~/.codex/agents/<name>.toml (1파일=1에이전트),
-  필수 필드 name / description / developer_instructions. (documents/cli_structure_reference/codex_structure.md §2②)
+  필수 필드 name / description / developer_instructions. (documents/Reference/codex_structure.md §2②)
   계약: 결정적 변환 · 생성만(자동 커밋 없음, 개선 2.4) · DO-NOT-EDIT 헤더(개선 2.5).
 .PARAMETER Src   agents/ 디렉터리 (SoT)
 .PARAMETER Dest  출력 루트 (예: ~/.codex/agents)

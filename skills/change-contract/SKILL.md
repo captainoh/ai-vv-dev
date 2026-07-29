@@ -9,7 +9,7 @@ version: 0.1.0
 **한 곳을 고치면 함께 고쳐야 하는 곳을, 바꾼 파일에 맞춰 골라 알려준다.**
 
 > 이 문서는 **운영 매뉴얼**(설치·명령·규칙 작성법)이다.
-> **왜 이렇게 만들었는지와 내부 동작**은 `documents/change_contract/design_and_usage.md` 에 있다
+> **왜 이렇게 만들었는지와 내부 동작**은 `documents/Decisions/0001_change_contract_design.md` 에 있다
 > — hunk 헤더로 심볼을 판정하는 이유, 완료 판정 4상태, 오탐의 성격, 도입 배경이 된 실제 사고 3건.
 
 ## 왜 필요한가

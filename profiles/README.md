@@ -69,4 +69,4 @@ CLI 고유 사항은 템플릿이 아니라 각 파일의 **마커 밖 부록**�
 
 ## 관련 문서
 
-- 설계·근거: `documents/portability_analysis/workspace_profile_portability/implementation_plan.md`
+- 설계·근거: `documents/Works/workspace_profile_portability/implementation_plan.md`

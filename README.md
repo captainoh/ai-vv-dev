@@ -12,8 +12,8 @@
 > 단일 소스(Single Source of Truth) = 이 repo. 글로벌 폴더는 직접 편집하지 않고, CLI별 방식으로 연동합니다 — **Codex=Junction**(즉시 반영), **Antigravity=copy**(재배포 필요), **Claude=플러그인 패키징**(directory 소스 라이브 — `/reload-plugins`로 반영).
 
 ## 설계 문서
-- `documents/unified_skill_git_project/typed_manifest_design.md` — **최신 설계**. 결정 근거·워크플로·호환성 포함.
-- `documents/unified_skill_git_project/pilot_verification_report.md` — 실구동 검증 결과(3개 CLI PASS).
+- `documents/System_Design/typed_manifest_design.md` — **최신 설계**. 결정 근거·워크플로·호환성 포함.
+- `documents/Integration_Test/results/2026-06-14.md` — 실구동 검증 결과(3개 CLI PASS).
 
 ## 디렉터리 구조
 ```

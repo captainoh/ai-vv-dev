@@ -2,7 +2,7 @@
 
 Claude 서브에이전트(`agents/<name>.md`) → Codex 커스텀 에이전트(`<name>.toml`) 변환 핸들러.
 
-## 배경 (실측+공식, `documents/cli_structure_reference/codex_structure.md`)
+## 배경 (실측+공식, `documents/Reference/codex_structure.md`)
 - Codex 커스텀 에이전트는 **`~/.codex/agents/<name>.toml`**(개인) / `.codex/agents/`(프로젝트), **1파일=1에이전트**.
 - 필수 필드: `name`, `description`, **`developer_instructions`**. 선택: `model`, `model_reasoning_effort`, `sandbox_mode`, `mcp_servers`, `skills.config`, `nickname_candidates`.
 - ⚠️ 이전 설계의 "agents → Codex skill(openai.yaml)" 매핑은 **오류**였고, 본 TOML 매핑이 정정본이다.

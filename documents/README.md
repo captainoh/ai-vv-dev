@@ -1,0 +1,108 @@
+---
+type: moc
+updated: 2026-07-29
+status: reviewed
+---
+
+# 문서 지도 — `ai_agent_skills`
+
+| 항목 | 내용 |
+|------|------|
+| **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system.md) §1.1) |
+| **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
+| **제외** | `MRS/`·`OCD/`(시장이 없다) · `Implementation/`(그 자리는 `Works/` 가 맡는다) |
+| **적용 체계** | **v7.9** |
+
+> **찾지 말고 아래 경로를 직접 연다.** 문서는 지도이고 **코드가 영토**다 —
+> 함수명·설정값·명령은 반드시 코드에서 재확인한다.
+
+---
+
+## 1. 무엇을 찾으시나요
+
+| 알고 싶은 것 | 볼 곳 |
+|-------------|-------|
+| **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md) |
+| **어떤 구조인가** | [typed_manifest_design](System_Design/typed_manifest_design.md) |
+| **왜 그렇게 정했나** (박제 — 현재 코드와 다를 수 있다) | [Decisions/](Decisions/) |
+| **접점이 맞는지 어떻게 확인하나** | [Integration_Test](Integration_Test/Integration_Test.md) |
+| **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)** |
+| 재 보니 어떻더라 (박제) | [Analysis/](Analysis/) |
+| 값·구조 조회 | [Reference/](Reference/) |
+| 비기능 작업의 산물 | [Works/](Works/) |
+| 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md) |
+
+## 2. 정본(SSOT) 표
+
+| 정보 | 정본 |
+|------|------|
+| 시스템 요구·경계 | `SyRS/SyRS.md` |
+| 현재 아키텍처 | `System_Design/typed_manifest_design.md` |
+| 배포 시험 항목 | `Integration_Test/Integration_Test.md` |
+| 완료 이력·예정 | `Project_Task.md` |
+| 용어 | `glossary.md` |
+| **명령어 사용법** | 🔴 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
+| **설치·동기화 절차** | 🔴 저장소 루트 **`README.md`** — 여기 복사하지 않는다 |
+
+---
+
+## 3. 🔴 이 프로젝트의 예외 두 가지
+
+| 예외 | 내용 |
+|---|---|
+| **`documentation_system.md` 가 루트에 있다** | 체계 §2 의 문서 지도에 없는 파일이다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조한다 |
+| **`Guide/` 가 없다** | 절차서의 정본이 **저장소 루트 `README.md`** 와 **각 `SKILL.md`** 에 이미 있다. 옮기면 두 벌이 된다(SSOT) |
+
+> `documents_system.png` 도 루트에 남는다 — `documentation_system.md` 가 **원 초안**으로 참조한다.
+
+---
+
+## 4. 폴더 배치
+
+```text
+documents/
+├─ README.md                     [갱신] 이 문서
+├─ Project_Task.md               [누적] 이력·예정
+├─ glossary.md                   [누적] 용어 정본
+├─ documentation_system.md       [갱신] 🔴 작업공간 규칙서 (예외 — §3)
+│
+├─ SyRS/SyRS.md                  [갱신] 시스템 요구 — 사슬의 꼭대기
+├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
+├─ Integration_Test/             계획[갱신] + results/<날짜>[박제]
+│
+├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]
+├─ Decisions/NNNN_<slug>.md      [박제] ADR
+├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
+└─ Reference/                    [갱신] 조회용
+```
+
+**추적성 사슬** (도구형 — `SyRS` 가 꼭대기):
+
+```text
+Works/<issue>/implementation_plan.md
+   ▲ 상위 링크
+System_Design/typed_manifest_design.md
+   ▲
+SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
+```
+
+---
+
+## 변경이력
+
+- **2026-07-29** — 최초 작성. 문서 체계 **v7.9** 마이그레이션으로 `documents/` 를 **도구형 부분 적용**으로 재작성하며 신설했다.
+  이전에는 진입점이 없어 **어디에 무엇이 있는지 알려면 폴더를 뒤져야 했다.**
+  경위: [Works/doc_system_migration/](Works/doc_system_migration/implementation_plan.md)
+
+---
+
+## 용어 요약표 (`[17]`)
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 도구형 | 개발자 자신이 쓰는 도구·규약 프로젝트. 시장 요구(MRS)가 없다 |
+| SyRS | 시스템이 **무엇을 만족해야 하나**. 도구형에서는 **사슬의 꼭대기** |
+| SSOT | 한 사실의 유일한 원본. 나머지는 링크만 건다 |
+| 수명주기 | 갱신(고쳐도 됨) · 누적(새 항목만) · 박제(못 고침) |
+| 추적성 사슬 | 요구 → 설계 → 구현이 **상향 링크**로 이어진 연결 |
+| MoC | Map of Content — 문서 지도. 이 문서의 `type` |

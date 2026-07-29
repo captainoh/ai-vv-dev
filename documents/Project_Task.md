@@ -20,9 +20,13 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 문서 체계 마이그레이션 | **재작성 완료 → 검증·참조 갱신 중** | [계획](Works/doc_system_migration/implementation_plan.md) |
+| — | 없음 | |
 
 ## 2. 완료
+
+- **2026-07-29** 문서 체계 절차 **skill 화** — 검사기 1 + skill 4(`doc-work`·`doc-place`·`subtree-absorb`·`doc-verify`) → [walkthrough](Works/skillization/walkthrough.md)
+- **2026-07-29** 문서 체계 **마이그레이션** — 도구형 부분 적용으로 재작성(이동 23 · 분해 1 · 신규 6) → [walkthrough 대신 계획서 §11](Works/doc_system_migration/implementation_plan.md)
+- **2026-07-29** 문서 체계 **v7.10** — `Works` 상향 링크 규칙을 *"이행하는 작업이면"* 으로 좁혔다
 
 - **2026-07-29** 문서 체계 **v7.9** — 전체 감사 후 일괄 정정(규격 충돌 2 · 파급 누락 9 · 서식 3 · 외부 감사 4 · 보강 3) → [체계 변경이력](documentation_system.md) · [감사 보고](Analysis/documentation_system_analysis.md)
 - **2026-07-29** 문서 체계 **v7.8** — `Integration_Test/` 를 도구형·Unit형에 조건부 개방, `Works/` 와 가르는 판정 순서 신설
@@ -46,12 +50,13 @@ status: reviewed
 
 | 우선 | 항목 | 차단 요소 |
 |:---:|------|-----------|
-| **1** | **문서 체계 skill 화** — `check_docs.py` → `doc-work` → `doc-place` → `subtree-absorb` | [계획서](Works/skillization/implementation_plan.md) **검토 대기** |
-| 2 | `metrics.md` + 생성기 `update_metrics.py` | **범위 밖으로 미뤘다** — 손으로 적은 metrics 는 체계 §4.5 가 금지한다 |
-| 3 | MCP 서버 관리 편입 여부 | [검토안](Works/mcp_integration/implementation_plan.md) — **의사결정 대기** |
-| 4 | `SyRS` 미작성 요구 채우기 | **사건 트리거** — manifest 스키마·새 CLI·IT 항목을 고칠 때 함께([SyRS §4](SyRS/SyRS.md)) |
-| 5 | `Integration_Test` IT-02·IT-06 자동화 | 없음 — 먼저 손으로 돌려 오탐률 확인(체계 §4.5.4) |
-| 6 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
+| **1** | `metrics.md` + 생성기 `update_metrics.py` | **범위 밖으로 미뤘다** — 손으로 적은 metrics 는 체계 §4.5 가 금지한다 |
+| 2 | MCP 서버 관리 편입 여부 | [검토안](Works/mcp_integration/implementation_plan.md) — **의사결정 대기** |
+| 3 | `SyRS` 미작성 요구 채우기 | **사건 트리거** — manifest 스키마·새 CLI·IT 항목을 고칠 때 함께([SyRS §4](SyRS/SyRS.md)) |
+| 4 | `Integration_Test` IT-02·IT-06 자동화 | 없음 — 먼저 손으로 돌려 오탐률 확인(체계 §4.5.4) |
+| 5 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
+| 6 | **W2 모호 폭 문자 48건** | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다 |
+| 7 | `check_docs.py` 를 **다른 프로젝트**에 적용 | 미검증 — `--root ../triangle_game` |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).

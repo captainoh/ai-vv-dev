@@ -19,7 +19,8 @@ source:
 | **적용 프로파일** | **도구형** — 채택: `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/`·상시 문서·공통 형식 전부 / 제외: `MRS/`·`OCD/`·`System_Design/`·`Implementation/`·`Integration_Test/` |
 | **대상 규모 (2026-07-29 스냅샷)** | md **27개** (배치 완료 2 · 루트 2 · issue 디렉토리 **23**) + png 1 |
 | **핵심 발견** | issue 디렉토리 23개 중 `Works/` 행은 **11개뿐**. 나머지는 `Analysis/`·`Reference/` 로 흩어진다 |
-| **가장 큰 덩어리** | `unified_skill_git_project/` **8개 → 4개 목적지로 분해** |
+| **가장 큰 덩어리** | `unified_skill_git_project/` **8개 → 5개 목적지로 분해**(v7.8 반영) |
+| **적용 체계 판** | **v7.8** — `SyRS/`(v7.7) · `System_Design/`(v7.6) · `Integration_Test/`(v7.8) 조건부 채택 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 ---
@@ -93,23 +94,75 @@ Pass A 가 살아 있었다면 노트 전부의 `source:` 를 다시 걸어야 �
 | 〃 `walkthrough.md` | 〃 `walkthrough.md` | |
 | `update_manual/implementation_plan.md` | `Works/update_manual/implementation_plan.md` | |
 | 〃 `task.md` | 〃 **`Work_Task.md`** | 🔴 개명 |
-| `pilot_agent_verification/walkthrough.md` | `Works/pilot_agent_verification/walkthrough.md` | 계획서 없음(규모 중) |
-| `unified_skill_git_project/pilot_verification_report.md` | `Works/unified_skill_scaffolding/walkthrough.md` | 구현 실구동 검증 |
+| `pilot_agent_verification/walkthrough.md` | `Works/pilot_agent_verification/walkthrough.md` | 계획서 없음(규모 중). **일회성 파일럿** — §3.4-A |
 | `unified_skill_git_project/subagent_review_stale_cleanup_issue.md` | `Works/stale_cleanup/walkthrough.md` | 리뷰 + 대응 완료 |
 | `skillization_plan.md` | `Works/skillization/implementation_plan.md` | 착수 전 계획서 |
 
 > **`portability_analysis/` 가 둘로 갈린다.** 상위 파일은 분석(`Analysis/`), 하위 폴더는 작업 전 과정(`Works/`)이다.
 > 폴더 이름만 보고 통째로 옮겼다면 틀렸을 자리다.
 
-### 3.4 `System_Design/` 로 (자체 아키텍처 설계) — 1건
+### 3.4 `SyRS/` + `System_Design/` 로 (요구와 설계 — **짝**) — 1건 이동 + 1건 신규
 
-| 현재 | 새 위치 |
-|---|---|
-| `unified_skill_git_project/typed_manifest_design.md` | `System_Design/typed_manifest_design.md` |
+| 현재 | 새 위치 | 비고 |
+|---|---|---|
+| `unified_skill_git_project/typed_manifest_design.md` | `System_Design/typed_manifest_design.md` | 이동 |
+| **(신규)** | **`SyRS/SyRS.md`** | 🔴 **최소 실물로 작성** — 골격 아님 |
 
-- **근거**: 체계 **v7.6** 이 도구형에 `System_Design/` 을 **조건부로 열었다**(§7 결정 2의 결과).
-- **조건 확인**: (1) 설계 문서가 **실재한다**(rev.17까지 개정된 정본) (2) **단층으로 둔다** — `SDD_Top`/`sub` 로 나누지 않는다.
+- **근거**: 체계 **v7.6 → v7.7**. 도구형에 `System_Design/` 을 열되 **`SyRS/` 와 짝으로** 만든다(§7 결정 2·5).
+- **조건 확인**: (1) 설계 문서가 **실재한다**(rev.17 정본) (2) **단층** (3) **짝으로 만든다**.
 - **`Implementation/` 은 만들지 않는다** — 그 자리는 `Works/<issue>/` 가 맡는다.
+- **도구형 사슬**: `Works/` → `System_Design/` → `SyRS/`(꼭대기, 상위 링크 없음).
+
+#### 🔴 `SyRS.md` 는 골격이 아니라 **최소 실물**로 쓴다
+
+- **근거**: 원천이 **이미 확인됐다**. 없는 것을 지어내는 것이 아니라 **모아 옮기는 일**이다.
+
+| 원천 | 담긴 요구 성격 |
+|---|---|
+| `README.md` §**범위 밖** | **경계 조건** — *"설정 파일 동기화는 하지 않는다"* 등 |
+| `typed_manifest_design.md` §1 배경 | 문제 정의 (디스크 실측 현황) |
+| 〃 §2 설계 결정과 근거 (2.1~2.7) | 결정 근거 **안에 녹아 있는 요구** 7건 |
+
+- **체계 §4.6.1 이 요구하는 것**: *"원천이 있으면 골격을 쓰지 않는다."*
+- **확신도**: 원천 존재는 **확인된 사실**(직접 열어 봤다). 추출 분량은 **미확인** — 작성해 봐야 안다.
+- **`README.md` §범위 밖 처리**: 요구를 `SyRS.md` 로 **옮기고**, README 는 **링크만** 남긴다(SSOT).
+
+### 3.4-A `Integration_Test/` 로 (되풀이되는 접점 시험) — 1건 이동 + 1건 신규
+
+| 현재 | 새 위치 | 비고 |
+|---|---|---|
+| `unified_skill_git_project/pilot_verification_report.md` | **`Integration_Test/results/2026-06-14.md`** | 회차 결과 |
+| **(신규)** | **`Integration_Test/Integration_Test.md`** | 시험 계획 — **최소 실물** |
+
+- **근거**: 체계 **v7.8** 이 도구형에 `Integration_Test/` 를 조건부로 열었다. 판정은 §3.6.1.
+- **판정 (1) 되풀이되는가**: ✅ **예.** 아래가 **배포할 때마다 돈다.**
+
+| 이미 도는 검사 | 점검 항목 |
+|---|---|
+| `install.ps1 -Validate` | frontmatter 스키마 · **중복 name** · **댕글링 junction** |
+| `bootstrap_profile.ps1 -Validate` | 설정 키 · `CLAUDE.md`·`GEMINI.md` 배치 · MCP 연결 |
+| `sync_all.ps1` | 배포 → 검증 → 안내 **한 사이클** |
+
+- **판정 (2) 접점이 무엇을 가로지르나**: **도구의 여러 부분** → `<tool>/documents/Integration_Test/`.
+
+```text
+manifest.yaml ──(스키마 계약)──▶ install.ps1 ──(handler 규약)──▶ adapters/*/handler.ps1
+sync_all.ps1  ──(인자 전달)────▶ install.ps1
+bootstrap.ps1 ──(치환·병합)────▶ profiles/*.json · CLAUDE.template.md
+배포 결과     ──(로드 규약)────▶ Claude · Codex · Gemini      ← 외부 접점
+```
+
+- **`pilot_verification_report.md` 가 회차 결과인 근거**: §0.4 *"최종 배포 매트릭스(실구동 확정)"* ·
+  §2.1 *"검증 항목별 결과"* · §0.1 *"CLI별 최종 검증 결과"* 를 담고 있다. **형식상 이미 시험 결과 문서다.**
+- **계획 문서는 최소 실물로 쓴다**: 항목의 원천이 위 검사 명령과 **배포 매트릭스**(rule 7 × mode 6)에 이미 있다.
+  🔴 **없는 것을 새로 만들지 않는다** — 이미 돌고 있는 검사를 적는 것부터 시작한다(체계 §3.6.1·§4.6.1).
+- **확신도**: 되풀이 판정은 **확인된 사실**(명령과 README 절차를 직접 확인). 계획 문서 분량은 **미확인**.
+
+#### 🔴 `pilot_agent_verification/walkthrough.md` 는 `Works/` 에 남긴다
+
+- **근거**: 그 문서 자체는 *"그때 확인했다"* 는 **일회성 보고**다(§3.6.1 판정 (1) = 아니오).
+- **다만**: 그 안의 **되풀이되는 항목**(스킬이 각 CLI 에서 실제로 호출되는가)은
+  새 `Integration_Test.md` 에 **시험 항목으로 흡수**한다. 문서를 옮기는 것이 아니라 **항목을 옮긴다.**
 
 ### 3.5 `Decisions/` 로 (왜 그렇게 정했나 — 박제) — 1건
 
@@ -324,6 +377,20 @@ wiki/concepts/… (4건)
 | 4 | frontmatter 가 모두 붙었는가 | `type`·`updated`·`status` 누락 검사 |
 | 5 | 빈 폴더가 없는가 | 체계 §1.1 이 금지 |
 | 6 | W2 모호 폭 문자 | 갱신형 문서만. **박제·변경이력 구역은 그대로** |
+| 7 | 🆕 **W3 골격 문서** | `status: skeleton` 문서를 **전부 보고**. `ai_agent_skills` 는 **0건이어야 한다**(최소 실물로 쓰므로) |
+| 8 | 🆕 **`SyRS/` 와 `System_Design/` 이 짝인가** | 하나만 있으면 체계 v7.7 조건 3 위반 |
+
+### 9.1 `check_docs.py` 에 넘길 요구사항 (누적)
+
+이 마이그레이션에서 **실제로 밟은 것**만 적는다. 추측으로 늘리지 않는다.
+
+| # | 요구 | 근거 (언제 드러났나) |
+|---|---|---|
+| 1 | **E3 는 코드 펜스 안을 건너뛴다** | 2026-07-29 `claude_memory_system.md` 에서 **오탐 1건** 발생 |
+| 2 | **W2 는 경로·구역으로 거른다** | 박제 문서·변경이력 구역에는 정당하게 남는다 |
+| 3 | 🆕 **W3 — `status: skeleton` 을 매번 보고** | 골격이 §4.9 탐지기를 통과시키는 것을 막는다(체계 §4.6.1) |
+| 4 | 🆕 **마커 검사는 줄 앵커(`^`)로** | 2026-07-29 merge-block 확인에서 **본문 인용을 마커로 오인**(오탐) |
+| 5 | **frontmatter 누락 · 빈 폴더** | 체계 §1.1·§4 |
 
 ---
 

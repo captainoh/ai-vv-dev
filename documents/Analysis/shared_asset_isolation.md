@@ -4,7 +4,16 @@ updated: 2026-06-19
 status: reviewed
 ---
 
-> 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/` 는 **`directives/`** 로 개명됐다.
+> 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**
+>
+> | 본문의 표기 | 지금 | |
+> |---|---|:---:|
+> | `repo/memory/common.md` · `memory/*.md` · `memory/*.partial.md` | **`directives/`** 로 개명 | 🟢 |
+> | **`~/.claude/projects/<path>/memory/`** (자동메모리 행) | 🔴 **그대로다.** Claude 하네스 경로이며 **우리 자산이 아니다** | ✅ |
+> | Codex `~/.codex/skills\|prompts\|memory` | 🔴 **그대로다.** Codex 쪽 경로 표기다 | ✅ |
+>
+> 🔴 **이 문서는 그 두 «memory» 를 «가르는» 것이 주제다.**
+> 배너가 둘을 뭉치면 문서의 요지가 무너진다 — 개명된 것은 **repo 안 자산**뿐이다.
 > 본문·제목은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)).
 > **파일명만** `shared_asset_isolation.md` 로 바꿨다 — 파일명은 사실이 아니라 **포인터**다(§5.3 예외).
 > 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)

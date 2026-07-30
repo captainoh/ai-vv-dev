@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-07-30** **노후 배너 범위 한정** — 체계 **v7.18** · 🔴 **§5.3 (b) 에 형식 규격이 없었다**((c)는 4단계 규격 보유) · 배너가 `memory` **네 갈래를 통칭**해 개명 안 된 3갈래(하네스 경로·`memory_policy.md`·동결 위키 노트)까지 바뀐 것으로 읽혔다 · 배너 5개를 **대조표로 전환** · `doc-verify` 에 「붙일 때」 절 → [계획·결과](Works/stale_banner_scope/implementation_plan.md)
+
 - **2026-07-30** **문서 정합성 감사 A·B·C 완료** — 체계 **v7.17** · 🔴 **`runbook` 이 규격 3곳에서 누락**(§4.2.2·§4.2.1·검사기) · `session` 필드 미등재 · §4.6 표 **10 → 14종**(«전수» 명시) · 🆕 **검사 F4**(`type` 값) 신설·실측 2/2 · `verifies` **7 → 11개**(SR-05 누락) · **IT-12·IT-13** 신설 → [계획·결과](Works/doc_consistency_audit/implementation_plan.md)
 
 - **2026-07-30** **프로필 적용 층을 상위 문서에 역반영** — 🔴 `SDD` 에 `profiles`·`bootstrap_profile` 이 **0건**이었다 · **SDD §13 신설**(적용기 아키텍처) · `SyRS` **SR-08·09·14~16 신설** + SR-13 확장 · §3 누락 **8항목** · §4 **`none` 모드** · 중복 **7번째** 발견 · glossary 출처 **3건 정정** → [계획·결과](Works/profile_layer_upstream/implementation_plan.md)

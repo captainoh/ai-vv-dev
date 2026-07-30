@@ -4,9 +4,19 @@ updated: 2026-07-27
 status: closed
 ---
 
-> 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/` 는 **`directives/`** 로 개명됐다.
-> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)).
-> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+> 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**
+> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)). 아래 대조표로 읽는다.
+>
+> | 본문의 표기 | 지금 | |
+> |---|---|:---:|
+> | `memory/common.md` · `memory/*.partial.md` · `ai_agent_skills/memory/` · manifest `memory` 규칙 | **`directives/`** 로 개명 | 🟢 |
+> | `memory/doc_conventions.md`(§4.2) | 애초에 **만들지 않았다** — 그 자리는 `profiles/README.md` | ⛔ |
+> | **`profiles/memory_policy.md`**(§4.2 ⑥ · Phase 1) | 🔴 **그대로다.** 실재하는 파일 이름이다 | ✅ |
+> | **자동 메모리** `memory/` 디렉토리 · `MEMORY.md` 인덱스(§2.1 H행) | 🔴 **그대로다.** Claude 하네스 경로이며 **우리 자산이 아니다** | ✅ |
+>
+> 🔴 **개명된 것은 «자산» 하나뿐이다.** `ADR-0002` 가 개명한 이유가 바로
+> **한 이름이 두 가지를 가리켜서**였으므로, 여기서 다시 뭉치면 그 목적이 무너진다.
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md) · 두 뜻의 구별: [claude_memory_system](../../Reference/claude_memory_system.md)
 
 # 개발 계획서 — 작업방식 프로필(cross-harness agent profile) 이식 체계 구축
 

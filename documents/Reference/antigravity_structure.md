@@ -26,7 +26,7 @@ status: reviewed
 
 ```
 [사용자/글로벌]  C:\Users\<user>\.gemini\
-├── GEMINI.md                  # [실측] 글로벌 메모리/룰 (5243B; 우리 merge 포함)
+├── GEMINI.md                  # [실측] 글로벌 룰·지침 (5243B; 우리 `directives` merge 포함)
 ├── settings.json              # [실측] Gemini 일반 설정(ide, general, security.auth, ui.theme)
 ├── settings.json.orig
 ├── config\

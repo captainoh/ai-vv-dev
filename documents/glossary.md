@@ -18,6 +18,7 @@ status: reviewed
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
+| 🆕 **SoT** (Source of Truth) | 🔴 **자산의 원본.** 산출물을 직접 고치지 않고 **항상 여기서 재생성**한다.<br>🔴 **체계 용어 `SSOT` 와 다르다** — `SoT` 는 **파일**(무엇이 원본인가), `SSOT` 는 **서술**(같은 말을 두 곳에 적지 마라).<br>이 저장소는 둘을 **다른 뜻으로 쓴다**(2026-07-30 분리) | [Guide/workflow](Guide/workflow.md) |
 | **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](System_Design/typed_manifest_design.md) |
 | **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](System_Design/typed_manifest_design.md) |
 | **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SyRS SR-02](SyRS/SyRS.md) |

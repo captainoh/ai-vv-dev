@@ -21,6 +21,7 @@ status: reviewed
 | **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](System_Design/typed_manifest_design.md) |
 | **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](System_Design/typed_manifest_design.md) |
 | **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SyRS SR-02](SyRS/SyRS.md) |
+| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>🔴 아래 **자동 메모리**와 **다른 것** · 🔴 **`directives` 로 개명이 결정됐다** | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
 | **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md) |
 | **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md) |
 | **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md) |
@@ -37,6 +38,8 @@ status: reviewed
 |------|-----------|-----------|
 | **버전 스큐(skew)** | 편집 후 CLI 마다 갱신 시점이 달라 **서로 다른 판을 실행**하는 상태 | [분석](Analysis/multi_cli_concurrent_conflict.md) |
 | **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md) |
+| **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md) |
+| **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>🔴 위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md) |
 | **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/memory_sharing_isolation.md) |
 | **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/memory_sharing_isolation.md) |
 | **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/memory_sharing_isolation.md) |
@@ -73,6 +76,12 @@ status: reviewed
 ---
 
 ## 변경이력
+
+- **2026-07-30** — §2 에 **2단 로딩** 1건을 등재했다.
+  같은 세션에 나온 **정정 배너·짝 문서·구역(zone)·수명주기 유도**는 **여기 넣지 않았다** —
+  머리글 표의 범위 규칙대로 **체계 일반 용어는 체계 문서 용어표가 정본**이다(SSOT).
+  2단 로딩만 받은 이유는 그것이 **Claude Code 라는 외부 도구의 동작**이어서
+  §2「다중 CLI 운용」의 «라이브 로딩» 과 같은 부류이기 때문이다.
 
 - **2026-07-29** — 최초 작성. 문서 체계 v7.9 마이그레이션에서 신설했다.
   **정의를 지어내지 않았다** — 각 문서에서 이미 설명된 것만 옮기고, 출처를 「처음 등장」에 링크했다.

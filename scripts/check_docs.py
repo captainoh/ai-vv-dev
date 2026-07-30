@@ -3,7 +3,7 @@
 """문서 서식·정합성 검사기 (공용).
 
 명세: ai_agent_skills/documents/Works/skillization/implementation_plan.md §4
-규칙: ai_agent_skills/documents/documentation_system.md §4.6 · §4.2.1 · §4.6.1
+규칙: ai_agent_skills/documents/documentation_system.md §4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3
 
   E1  고아 표 행          표가 끊겨 파이프가 글자 그대로 찍힌다
   E2  안 닫힌 코드블록     뒷부분이 통째로 코드로 렌더된다
@@ -11,9 +11,20 @@
   W1  표 칸 수 불일치      내용이 한 칸씩 밀린다
   W2  모호 폭 문자         뷰어마다 폭이 갈린다 (§0.1)
   W3  골격 문서            사슬은 이어졌으나 내용이 비었다 (§4.6.1)
+  W4  closed 누락          종료된 issue 인데 status 가 closed 가 아니다 (§4.2.1)
+  L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
+  L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
   F1  frontmatter 누락     type·updated·status
   F2  status 규격 밖       §4.2.1 목록 밖의 값
   D1  빈 폴더              체계 §1.1 이 금지
+
+수명주기 판정 (v7.12 · 체계 §4.2.2):
+  경로 문자열이 아니라 **type + status** 로 판정한다.
+  경로에는 종료 여부가 적혀 있지 않아, 종료된 Works/ 계획서를 갱신형으로 오판했다.
+  2026-07-30 실측 — W2 48건 중 17건(35%)이 그 오탐이었다.
+
+  한계 — 구역 단위(체계 §5.2)는 아직 문서 단위로 근사한다.
+  누적형 문서의 '머리글 표'(갱신 구역)는 검사에서 빠진다. 작은 구역이라 감수한다.
 
 설계 원칙 (계획서 §4.2):
   오탐이 이 스크립트의 최대 적이다. 과잉 보고는 경고를 죽이고,
@@ -37,17 +48,48 @@ from pathlib import Path
 VALID_STATUS = {
     "draft", "reviewed", "stale", "skeleton",
     "accepted", "proposed", "superseded",
-    "withdrawn", "closed",
+    "withdrawn", "closed", "corrected",
 }
 REQUIRED_FM = ("type", "updated", "status")
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
 AMBIGUOUS = re.compile(r"[\u2460-\u2473\u2776-\u277F\u278A-\u2793\u24F5-\u24FE]")
 
-# 박제 문서 — W2 가 정당하게 남는 곳 (명세 2)
-IMMUTABLE_HINTS = ("Decisions", "Analysis", "walkthrough", "results")
+# ── 수명주기 유도 — type 이 정본이다 (체계 §4.2.2) ──────────────
+#   v7.11 까지는 경로 문자열로 박제를 판정했다. 경로에는 종료 여부가 없어
+#   종료된 Works/ 계획서를 갱신형으로 오판했다 (2026-07-30 실측: W2 48건 중 17건 오탐).
+UPDATE, APPEND, FROZEN = "갱신", "누적", "박제"
 
-# 변경이력 구역 — 어느 문서든 이 구역은 박제다 (체계 §5.2)
+TYPE_LIFECYCLE = {
+    "mrs": UPDATE, "ocd": UPDATE, "syrs": UPDATE, "sdd": UPDATE,
+    "test": UPDATE, "reference": UPDATE, "guide": UPDATE, "moc": UPDATE,
+    "stub": UPDATE,
+    "log": APPEND,
+    "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN, "report": FROZEN,
+    # "plan" 은 문맥 의존 — status: closed 로 가른다
+}
+
+# 파일명 예외 — type 으로 유도되지 않는 것 (체계 §4.2.2)
+NAME_LIFECYCLE = {"glossary.md": APPEND}
+
+# 폴더 → 허용 type (L1). 'stub' 은 어디에나 놓일 수 있다 (체계 §4.10)
+FOLDER_TYPES = {
+    "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
+    "System_Design": {"sdd"},
+    "Implementation": {"plan", "log"},
+    "Integration_Test": {"test", "test_result"},
+    "Works": {"plan", "log", "report"},
+    "Decisions": {"decision"},
+    "Analysis": {"analysis"},
+    "Reference": {"reference"},
+    "Guide": {"guide"},
+}
+ROOT_TYPES = {"moc", "log", "reference", "guide"}
+
+# 정정 배너 — status: corrected 는 배너를 함께 가져야 한다 (체계 §5.3 · L3)
+CORRECTION_BANNER = re.compile(r"^\s*>.*정정")
+
+# 변경이력 구역 — 어느 문서든 이 구역은 누적이다 (체계 §4.1 · §5.2)
 CHANGELOG_HEADING = re.compile(r"^(#{1,6})\s*(변경\s*이력|변경이력|개정\s*이력|Change\s*log|Changelog)", re.I)
 ANY_HEADING = re.compile(r"^(#{1,6})\s")
 
@@ -79,9 +121,28 @@ class Doc:
     fm_end: int = 0
 
     @property
-    def immutable(self) -> bool:
-        """박제 문서인가 — W2 를 보고하지 않는다."""
-        return any(h in self.rel for h in IMMUTABLE_HINTS)
+    def name(self) -> str:
+        return self.rel.rsplit("/", 1)[-1]
+
+    @property
+    def lifecycle(self) -> str:
+        """수명주기를 type + status 에서 유도한다 (체계 §4.2.2)."""
+        if self.name in NAME_LIFECYCLE:
+            return NAME_LIFECYCLE[self.name]
+        t = self.frontmatter.get("type", "")
+        if t == "plan":
+            # Works/ 는 종료 시 박제, Implementation/ 은 Feature 생애 동안 갱신 (§3.4·§3.7.1)
+            return FROZEN if self.frontmatter.get("status") == "closed" else UPDATE
+        return TYPE_LIFECYCLE.get(t, UPDATE)
+
+    @property
+    def frozen_lines(self) -> bool:
+        """이미 쓴 줄을 고치지 않는 문서인가 — W2 를 보고하지 않는다.
+
+        박제와 누적 모두 '기존 줄 불변'이다 (체계 §5).
+        누적형의 '머리글 표'(갱신 구역)는 이 근사에서 빠진다 — 모듈 docstring 의 한계 참조.
+        """
+        return self.lifecycle in (FROZEN, APPEND)
 
 
 def load(path: Path, root: Path) -> Doc:
@@ -221,8 +282,8 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
 
 
 def check_ambiguous(doc: Doc) -> list[Finding]:
-    """W2 모호 폭 문자. 박제 문서·변경이력 구역·설명용 예시는 제외 (명세 2)."""
-    if doc.immutable:
+    """W2 모호 폭 문자. 박제·누적 문서·변경이력 구역·설명용 예시는 제외 (명세 2 · 체계 §5)."""
+    if doc.frozen_lines:
         return []
     out: list[Finding] = []
     for i, line in enumerate(doc.lines, 1):
@@ -255,6 +316,77 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
     if status == "skeleton":
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
                            "고치라는 뜻이 아니다. Project_Task 예정에 사건 트리거로 등록됐는지 확인"))
+    # L3 — 정정은 배너와 함께여야 한다. 없으면 틀린 본문이 먼저 읽힌다 (체계 §5.3)
+    if status == "corrected":
+        head = doc.lines[doc.fm_end + 1:doc.fm_end + 26]
+        if not any(CORRECTION_BANNER.match(l) for l in head):
+            out.append(Finding("L3", doc.rel, doc.fm_end + 1,
+                               "status: corrected 인데 정정 배너가 없다",
+                               "본문 앞 25행 안에 '> … 정정 …' 배너를 둔다 — 체계 §5.3"))
+    return out
+
+
+def check_placement(doc: Doc) -> list[Finding]:
+    """L1 type ↔ 폴더 불일치 (체계 §4.2.2).
+
+    수명주기를 type 에서 유도하므로, type 이 틀리면 박제와 갱신이 뒤바뀐다.
+    """
+    t = doc.frontmatter.get("type", "")
+    if not t or t == "stub":            # stub 은 어디에나 놓인다 (체계 §4.10)
+        return []
+    parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
+    if len(parts) < 3:
+        allowed, where = ROOT_TYPES, "문서 루트"
+    else:
+        folder = parts[1]
+        if folder not in FOLDER_TYPES:
+            return []                   # 모르는 폴더는 판정하지 않는다 (오탐 방지 — 명세 §4.2)
+        allowed, where = FOLDER_TYPES[folder], f"{folder}/"
+    if t in allowed:
+        return []
+    return [Finding("L1", doc.rel, 1, f"type '{t}' 는 {where} 에 맞지 않는다",
+                    f"허용: {', '.join(sorted(allowed))} — 체계 §4.2.2")]
+
+
+COMPLETED_SECTION = re.compile(r"^#{2,3}\s*\d*\.?\s*완료")
+
+
+def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
+    """W4 종료된 issue 인데 status 가 closed 가 아니다 (체계 §4.2.1).
+
+    종료 판정의 정본은 Project_Task.md 의 '완료' 구역이다 (체계 §3.13).
+    폴더 구조로는 종료를 알 수 없다 — 그것이 v7.11 오탐의 원인이었다.
+    """
+    task = docs_dir / "Project_Task.md"
+    if not task.is_file():
+        return []
+    done, level, issues = False, 0, set()
+    for line in task.read_text(encoding="utf-8").splitlines():
+        h = ANY_HEADING.match(line)
+        if h:
+            if COMPLETED_SECTION.match(line):
+                done, level = True, len(h.group(1))
+                continue
+            if done and len(h.group(1)) <= level:
+                done = False
+        if not done:
+            continue
+        for target in LINK.findall(line):
+            m = re.search(r"Works/([^/)]+)/", target)
+            if m:
+                issues.add(m.group(1))
+
+    out: list[Finding] = []
+    for issue in sorted(issues):
+        for path in sorted((docs_dir / "Works" / issue).glob("*.md")):
+            fm = load(path, root).frontmatter
+            # report·decision 등은 type 만으로 박제가 확정된다 — closed 가 필요 없다 (§4.2.2)
+            if fm.get("type") not in ("plan", "log"):
+                continue
+            if fm.get("status") != "closed":
+                out.append(Finding("W4", str(path.relative_to(root)).replace("\\", "/"), 1,
+                                   f"종료된 issue 인데 status='{fm.get('status')}'",
+                                   "Project_Task 완료 구역에 등재됐다 — closed 로 바꾼다"))
     return out
 
 
@@ -283,15 +415,19 @@ def run(root: Path, docs: str) -> list[Finding]:
         findings += check_links(doc, root)
         findings += check_ambiguous(doc)
         findings += check_frontmatter(doc)
+        findings += check_placement(doc)
+    findings += check_closed_issues(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "W1", "W2", "W3", "D1"]
+CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "W1", "W2", "W3", "W4", "L1", "L3", "D1"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖",
-    "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서", "D1": "빈 폴더",
+    "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
+    "W4": "closed 누락", "L1": "type ↔ 폴더 불일치", "L3": "정정 배너 누락",
+    "D1": "빈 폴더",
 }
 
 
@@ -322,7 +458,7 @@ def main() -> int:
     ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
     ap.add_argument("--docs", default="documents", help="문서 디렉토리 이름")
     ap.add_argument("--json", action="store_true", help="기계용 출력")
-    ap.add_argument("--strict", action="store_true", help="경고(W·F2·D1)도 실패로 본다")
+    ap.add_argument("--strict", action="store_true", help="경고(W·L·F2·D1)도 실패로 본다")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()

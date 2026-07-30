@@ -1,7 +1,7 @@
 ---
 type: log
 updated: 2026-06-13
-status: reviewed
+status: closed
 ---
 
 # 태스크 목록: Antigravity 스킬 등록

@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-06-13
-status: reviewed
+status: closed
 ---
 
 # 구현 계획서: Antigravity 스킬 등록 (Pandoc Slide Optimizer)

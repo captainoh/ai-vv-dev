@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-07-27
-status: reviewed
+status: closed
 ---
 
 # 개발 계획서 — 작업방식 프로필(cross-harness agent profile) 이식 체계 구축

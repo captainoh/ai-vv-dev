@@ -11,7 +11,7 @@ status: reviewed
 | **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system.md) §1.1) |
 | **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
 | **제외** | `MRS/`·`OCD/`(시장이 없다) · `Implementation/`(그 자리는 `Works/` 가 맡는다) |
-| **적용 체계** | **v7.9** |
+| **적용 체계** | **v7.12** |
 
 > **찾지 말고 아래 경로를 직접 연다.** 문서는 지도이고 **코드가 영토**다 —
 > 함수명·설정값·명령은 반드시 코드에서 재확인한다.
@@ -46,11 +46,12 @@ status: reviewed
 
 ---
 
-## 3. 🔴 이 프로젝트의 예외 두 가지
+## 3. 🔴 이 프로젝트의 예외 세 가지
 
 | 예외 | 내용 |
 |---|---|
 | **`documentation_system.md` 가 루트에 있다** | 체계 §2 의 문서 지도에 없는 파일이다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조한다 |
+| 🆕 **`documentation_templates.md` 도 루트에 있다** | 위 규칙서의 **짝 문서**다(v7.12 분리 — 규칙과 작성예시의 변경 빈도가 다르다). **같은 층에 두어 짝임을 위치로 드러낸다** — `Guide/` 에 넣으면 규칙서와 떨어져 관계가 보이지 않는다 |
 | **`Guide/` 가 없다** | 절차서의 정본이 **저장소 루트 `README.md`** 와 **각 `SKILL.md`** 에 이미 있다. 옮기면 두 벌이 된다(SSOT) |
 
 > `documents_system.png` 도 루트에 남는다 — `documentation_system.md` 가 **원 초안**으로 참조한다.
@@ -65,6 +66,7 @@ documents/
 ├─ Project_Task.md               [누적] 이력·예정
 ├─ glossary.md                   [누적] 용어 정본
 ├─ documentation_system.md       [갱신] 🔴 작업공간 규칙서 (예외 — §3)
+├─ documentation_templates.md    [갱신] 🔴 위 규칙서의 짝 — 작성예시 (예외 — §3)
 │
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구 — 사슬의 꼭대기
 ├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
@@ -89,6 +91,11 @@ SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
 ---
 
 ## 변경이력
+
+- **2026-07-30** — 적용 체계를 **v7.12** 로 올리고, 루트 예외를 **2건 → 3건**으로 늘렸다.
+  체계 §3 의 작성예시 16개(441행)가 **`documentation_templates.md`** 로 분리되어 루트에 파일이 하나 늘었다.
+  `Guide/` 가 아니라 루트에 둔 이유는 **규칙서와 같은 층에 있어야 짝임이 위치로 드러나기** 때문이다.
+  경위: [Works/doc_system_refactor/](Works/doc_system_refactor/implementation_plan.md)
 
 - **2026-07-29** — 최초 작성. 문서 체계 **v7.9** 마이그레이션으로 `documents/` 를 **도구형 부분 적용**으로 재작성하며 신설했다.
   이전에는 진입점이 없어 **어디에 무엇이 있는지 알려면 폴더를 뒤져야 했다.**

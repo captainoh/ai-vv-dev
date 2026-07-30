@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-06-13
-status: reviewed
+status: closed
 ---
 
 # 구현 계획서: manual.md 문서 내 코드 불일치 수정

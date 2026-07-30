@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-07-29
-status: reviewed
+status: closed
 source:
   - documents/documentation_system.md
   - documents/Works/doc_system_migration/implementation_plan.md

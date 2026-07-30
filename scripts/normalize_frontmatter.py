@@ -31,6 +31,7 @@
 import argparse
 import pathlib
 import re
+import subprocess
 import sys
 
 # ── 체계 §4.2 규격 필드 — 이 순서로 출력한다 ──────────────────
@@ -65,7 +66,61 @@ CHANGELOG_KEY = "갱신"
 STATUS_KO = "상태"
 
 DATE_RE = re.compile(r"20\d{2}-\d{2}-\d{2}")
-ROOT = None  # main() 이 채운다 — type 유도가 상대경로를 쓴다
+ROOT = None      # main() 이 채운다 — type 유도가 상대경로를 쓴다
+GIT_ROOT = None    # --git-root 또는 자동 탐지. git 최초 커밋일 폴백에 쓴다
+GIT_PREFIX = ""    # 저장소 안에서 documents 가 놓인 위치 (사본에서 돌릴 때 필요)
+_GIT_CACHE = {}
+
+
+def git_created(path):
+    """git 최초 커밋일(YYYY-MM-DD). 못 구하면 None.
+
+    🔴 본문에 날짜가 없을 때의 유일한 «사실» 근거다 — 오늘 날짜를 찍으면 거짓이 된다
+       (실측: triangle_game 279문서 중 89건이 본문에 날짜가 없었다).
+    `--follow` 를 쓰는 이유 — 마이그레이션으로 파일이 옮겨졌으므로 개명 전까지 따라가야
+    «최초» 가 나온다. 없으면 이동 시점이 최초로 잡혀 거짓이 된다.
+    """
+    if GIT_ROOT is None:
+        return None
+    try:
+        # 제자리에서 돌리는 경우 — 그대로 상대화된다
+        rel = path.resolve().relative_to(GIT_ROOT).as_posix()
+    except ValueError:
+        # 🔴 사본에서 돌리는 경우 — 사본 경로는 저장소 밖이다.
+        #    ROOT 기준 상대경로에 «저장소 안에서의 documents 위치» 를 붙인다.
+        try:
+            inner = path.resolve().relative_to(pathlib.Path(ROOT).resolve()).as_posix()
+        except ValueError:
+            return None
+        rel = f"{GIT_PREFIX}/{inner}" if GIT_PREFIX else inner
+    if rel in _GIT_CACHE:
+        return _GIT_CACHE[rel]
+    out = None
+    # 🔴 2단 폴백이다. `--diff-filter=A` 가 비는 경우가 실제로 있다 —
+    #    그 커밋이 rename 으로 잡히면 «추가» 로 기록되지 않는다(실측 3건).
+    #    그때는 follow 사슬의 가장 오래된 커밋이 최초일이다.
+    for extra in (["--diff-filter=A"], []):
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(GIT_ROOT), "log", "--follow", *extra,
+                 "--format=%ad", "--date=short", "--", rel],
+                capture_output=True, text=True, timeout=20)
+            lines = [x.strip() for x in r.stdout.split("\n") if x.strip()]
+            if lines:
+                out = lines[-1]      # 가장 오래된 것
+                break
+        except (OSError, subprocess.SubprocessError):
+            break
+    _GIT_CACHE[rel] = out
+    return out
+
+
+def find_git_root(start):
+    p = pathlib.Path(start).resolve()
+    for cand in [p, *p.parents]:
+        if (cand / ".git").exists():
+            return cand
+    return None
 
 
 def type_from_path(rel):
@@ -204,8 +259,11 @@ def process(path, apply):
         fmap.pop("type", None)
         changes.append(f"[!] type '{raw_type}' 이 §4.2 목록 밖 → 폴더에서 재유도")
 
+    # 🔴 `status` 가 «있는지» 와 «맞는지» 를 함께 본다.
+    #    기본값으로 메우면 키가 없는 문서를 통과시킨다(실측 2건 — metrics.md 계열).
     already_ok = (fm_lines is not None and not ko_keys and "type" in fmap
-                  and clean_scalar(fmap.get("status", ["draft"])) in VALID_STATUS)
+                  and "status" in fmap
+                  and clean_scalar(fmap["status"]) in VALID_STATUS)
     if already_ok:
         if "updated" not in fmap:
             d = latest_date([body])
@@ -252,10 +310,14 @@ def process(path, apply):
 
     if "updated" not in new:
         d = ko_updated or latest_date(changelog) or latest_date([body]) or created
+        why = "본문"
         if not d:
-            return ["[손으로] updated 근거 없음 — 본문·git 최초 커밋일을 확인하라"]
+            d = git_created(path)
+            why = "git 최초 커밋일"
+        if not d:
+            return ["[손으로] updated 근거 없음 — 본문에 날짜가 없고 git 에서도 못 구했다"]
         new["updated"] = [d]
-        changes.append(f"updated <- {d}")
+        changes.append(f"updated <- {d} ({why})")
 
     if "type" not in new:
         t = type_from_path(str(path.relative_to(ROOT)))
@@ -354,13 +416,37 @@ def main():
     ap.add_argument("--root", required=True, help="프로젝트의 documents 디렉토리")
     ap.add_argument("--apply", action="store_true",
                     help="실제로 고친다. 없으면 DRY-RUN")
+    ap.add_argument("--git-root", default=None,
+                    help="본문에 날짜가 없을 때 git 최초 커밋일을 구할 저장소. "
+                         "생략하면 --root 에서 위로 올라가며 .git 을 찾는다")
+    ap.add_argument("--git-prefix", default=None,
+                    help="저장소 안에서 documents 가 놓인 위치(기본 'documents'). "
+                         "🔴 사본에서 돌릴 때만 필요하다")
+    ap.add_argument("--no-git", action="store_true",
+                    help="git 폴백을 끈다")
     a = ap.parse_args()
 
-    global ROOT
+    global ROOT, GIT_ROOT, GIT_PREFIX
     root = ROOT = pathlib.Path(a.root)
     if not root.is_dir():
         print(f"[오류] 디렉토리가 아니다: {root}")
         return 2
+    if not a.no_git:
+        GIT_ROOT = (pathlib.Path(a.git_root).resolve() if a.git_root
+                    else find_git_root(root))
+        if GIT_ROOT:
+            if a.git_prefix is not None:
+                GIT_PREFIX = a.git_prefix.strip("/")
+            else:
+                try:
+                    GIT_PREFIX = root.resolve().relative_to(GIT_ROOT).as_posix()
+                except ValueError:
+                    GIT_PREFIX = "documents"
+            print(f"[git 폴백] {GIT_ROOT} (prefix='{GIT_PREFIX}')"
+                  "  — 본문에 날짜가 없으면 최초 커밋일을 쓴다")
+        else:
+            print("[git 폴백] 없음 — .git 을 찾지 못했다. "
+                  "사본에서 돌린다면 --git-root 로 원본을 가리켜라")
 
     total, touched, manual = 0, 0, 0
     for p in sorted(root.rglob("*.md")):

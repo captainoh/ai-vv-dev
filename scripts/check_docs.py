@@ -100,7 +100,10 @@ FOLDER_TYPES = {
     "System_Design": {"sdd"},
     "Implementation": {"plan", "log"},
     "Integration_Test": {"test", "test_result"},
-    "Works": {"plan", "log", "report"},
+    # 🆕 `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
+    #    수명주기가 `plan` 과 같은 «갱신» 이라 박제/갱신이 뒤바뀔 위험이 없다.
+    #    실측(2026-07-30 triangle_game): 마이그레이션 issue 의 `분류표.md`.
+    "Works": {"plan", "log", "report", "reference"},
     "Decisions": {"decision"},
     "Analysis": {"analysis"},
     "Reference": {"reference"},
@@ -368,6 +371,16 @@ def check_placement(doc: Doc) -> list[Finding]:
     """
     t = doc.frontmatter.get("type", "")
     if not t or t == "stub":            # stub 은 어디에나 놓인다 (체계 §4.10)
+        return []
+    # 🆕 README.md 는 «어느 폴더에 있어도» 그 폴더의 문서 지도다 → moc 을 허용한다.
+    #    실측(2026-07-30 triangle_game): Implementation/<Unit>/README.md 8건이
+    #    Unit 색인 역할인데 L1 이 걸렸다. 폴더 규칙보다 «파일의 역할» 이 우선한다.
+    name = doc.rel.split("/")[-1]
+    if name == "README.md" and t == "moc":
+        return []
+    # 🆕 glossary 는 체계 §4.2.2 가 «명시한 예외» 다 — `type: reference` 인데 누적이다.
+    #    Unit 단위 용어집(`Implementation/<Unit>/glossary.md`)도 같은 것이므로 면제한다.
+    if name.startswith("glossary") and t == "reference":
         return []
     parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
     if len(parts) < 3:

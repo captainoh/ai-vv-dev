@@ -24,6 +24,10 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-07-30** **`triangle_game` 계열 3저장소 frontmatter 전수 정규화** — `triangle_game` 270 + `backend` 79 + `hosting` 10 문서 · `F1` **244→0** · `F4` **26→0** · `F2` **2→0** · `L1` **28→0** · 🔴 **`documents_backup/` 306파일 삭제**(§10.2 6단계 — md 는 본문 문장 탐침, 비-md 57건은 **md5 해시** 대조, 미발견 0건 확인 후. git 추적 0건이라 유일한 사본이었다) · `documents/supabase/` 정리(**5건이 이미 backend 에 있었다** — 낡은 사본 6 삭제, 4건 이동) · `0. command.txt` → `Reference/dev_commands.md` · 🔴 **`W4` 2건은 의도적으로 남겼다** — 같은 issue 가 진행 중·완료 두 구역에 있고 `closed` 로 바꾸면 남은 2단계가 종료된 것으로 읽힌다 → 경위: `triangle_game/documents/Works/doc_system_migration/Work_Task.md` §10
+
+- **2026-07-30** **마이그레이션 도구 개선 — 실적용이 빈칸 7개를 드러냈다** — 🔴 **`updated` 근거 없음 89건**(본문에 날짜가 없다) → `normalize_frontmatter.py` 에 **git 최초 커밋일 폴백** 신설(89→0) · **`--follow` 필수**(이동 시점이 「최초」로 잡히면 날짜가 거짓) · **2단 폴백**(`--diff-filter=A` 가 rename 때 빈 값이 되는 경우 3건) · `--git-root`·`--git-prefix`(사본 경로는 저장소 밖이다) · 🔴 **`status` 를 기본값으로 메워 키 없는 문서를 통과시킴 2건**(또 「있는지」를 안 봤다) · `check_docs.py` 3건 — **`README.md`=`moc`** · **`glossary*`=`reference`**(체계 §4.2.2 명시 예외) · **`Works/` 에 `reference` 허용** · **5개 저장소에서 `L1` 0건 역확인**
+
 - **2026-07-30** **마이그레이션 도구 2종 승격 + `Guide/doc_migration.md` 신설** — `md_to_video` 75문서 이행에서 쓴 스크립트를 `scripts/` 로 올렸다(`normalize_frontmatter.py`·`relink_docs.py`) · 🔴 **그대로 옮기지 않았다** — 대응표를 코드에서 **`--map` 외부 파일로 분리**(공유 도구를 프로젝트마다 편집하면 앞 프로젝트의 표가 지워진다) · 이행 중 찾은 결함 3건 반영(`- ` 누출 · `source:` 스칼라 형태 · 🔴 **기계가 읽는 경로는 루트 기준**) · **`--map` 파일 자기 오염 방지** 추가 · 검증: 멱등성(이미 정규화된 74문서 **변경 0**) + 합성 시험(링크·폴더·백틱·루트/파일 기준·`--exclude`) · 🔴 **함정 5건을 절차서에 박제** — 도구만 두면 다음 사람이 같은 곳에서 넘어진다 → [Guide/doc_migration.md](Guide/doc_migration.md)
 
 - **2026-07-30** **`check_docs.py` 를 다른 프로젝트에 실적용**(예정 7번 해소) — `md_to_video` 74문서에서 **E3 32건·L1 3건·W1 1건**을 잡았다 · 🔴 **F4 가 3개월 묵은 결함을 드러냈다**(`type: concept`·`design` 5건 · `status: 구현 완료` 한글 3건 — 그 프로젝트의 옛 검사기는 **값을 보지 않았다**) · 그 프로젝트의 `check_md_format.py`(4코드)를 **대체·삭제**(체계 §7.1 — 축이 같으면 하나만) · 경위: `md_to_video/documents/Works/doc_system_migration/`
@@ -90,7 +94,7 @@ status: reviewed
 | 4 | `Integration_Test` IT-02·IT-06 자동화 | 없음 — 먼저 손으로 돌려 오탐률 확인(체계 §4.5.4) |
 | 5 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
 | 6 | **W2 모호 폭 문자** — 🔴 **28건**(2026-07-30 3차 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>추이: «48건» → **31건**(v7.12 검사기 개정으로 구조적 오탐 17건 소멸) → **28건**(SDD 분해로 §2.4 의 `④⑤⑥` 3개 소멸).<br>🔴 **«손댈 때 함께» 가 실제로 작동한다** — 두 번의 정리 작업이 각각 줄였다 → [경위](Works/sdd_decomposition/walkthrough.md) |
-| 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | 🟢 **검사기는 실검증 완료**(`md_to_video` 74문서 — 예정 7번 해소).<br>남은 대상: `triangle_game`(제품형 전면) · `Dev_Wiki`(도구형 부분) · `backend`·`hosting`(Unit형) — 체계 부록 A-4.<br>도구·절차는 [Guide/doc_migration.md](Guide/doc_migration.md) 가 갖는다 — **사용자가 시점을 지시**한다(체계 §10.2) |
+| 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | 🟢 **검사기는 실검증 완료**(`md_to_video` 74문서 — 예정 7번 해소).<br>🟢 **`md_to_video`·`triangle_game`·`backend`·`hosting` 1단계 완료**(2026-07-30).<br>남은 대상: **`Dev_Wiki`**(도구형 부분) — 체계 부록 A-4.<br>🔴 **각 프로젝트의 2단계**(사슬 문서 내용 작성)는 그 프로젝트의 `Works/doc_system_migration/` 가 갖는다.<br>도구·절차: [Guide/doc_migration.md](Guide/doc_migration.md) — **사용자가 시점을 지시**한다(체계 §10.2) |
 | 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다 |
 | 12 | 🆕 **Codex `/subagents` 커스텀 에이전트 미표시** — 진단 | **사건 트리거**: Codex 버전이 올라갈 때 재확인.<br>TOML 은 디스크에 정상·스키마 유효인데 목록에 안 나온다. 워크어라운드는 파일시스템 확인.<br>**원인 후보 3** · **다음 진단 절차**는 [ADR-0005 「결과」](Decisions/0005_codex_agent_toml.md) 와 [진척 §0.1](Works/sdd_decomposition/Work_Task.md) 이 갖는다.<br>🔴 **배포 책임 밖** — Codex 런타임 의존 |
 | 13 | 🆕 **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |

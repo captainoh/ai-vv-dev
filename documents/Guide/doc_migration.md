@@ -126,10 +126,32 @@ python <ai_agent_skills>\scripts\normalize_frontmatter.py --root documents --app
 |---|---|
 | `[!] type 'concept' 이 §4.2 목록 밖` | 🔴 **규격 «키» 에 규격 밖 «값»** — 폴더에서 재유도했다 |
 | `[!] status 값 '구현 완료' 이 …` | 〃 · 한글 문장은 본문 NOTE 로 보존된다 |
-| `[손으로] updated 근거 없음` | **본문에 날짜가 없다** → git 최초 커밋일을 쓴다(아래) |
+| `updated <- … (git 최초 커밋일)` | 🆕 본문에 날짜가 없어 **git 에서 구했다**. 정상이다 |
+| `[손으로] updated 근거 없음` | 본문에도 git 에도 없다 → **옛 경로**로 직접 조회(아래) |
+
+### 🆕 git 최초 커밋일 폴백 — 89건이 자동 해결된다
+
+본문에 날짜가 없는 문서가 **매우 많다**(실측: `triangle_game` 279문서 중 **89건**).
+도구가 `git log --follow` 로 **최초 커밋일**을 구한다.
 
 ```powershell
-git log --diff-filter=A --format=%ad --date=short -1 -- <옛 경로>
+# 제자리에서 — .git 을 자동으로 찾는다
+python …\normalize_frontmatter.py --root documents --apply
+
+# 🔴 사본에서 돌릴 때는 저장소와 위치를 알려 줘야 한다 (사본 경로는 저장소 밖이다)
+python …\normalize_frontmatter.py --root /tmp/copy `
+       --git-root <프로젝트> --git-prefix documents
+```
+
+| 왜 이렇게 하나 | |
+|---|---|
+| **`--follow`** | 마이그레이션으로 파일이 옮겨졌다. 따라가지 않으면 **이동 시점이 「최초」로 잡혀 날짜가 거짓**이 된다 |
+| **2단 폴백** | `--diff-filter=A` 가 **빈 값인 경우가 있다**(실측 3건) — 그 커밋이 rename 으로 잡히면 「추가」로 기록되지 않는다. 그때는 follow 사슬의 가장 오래된 커밋을 쓴다 |
+
+**그래도 안 나오면** 옛 경로로 직접 조회한다 — 개명·이동 전 이름을 알아야 한다.
+
+```powershell
+git log --follow --format=%ad --date=short -- <옛 경로> | Select-Object -Last 1
 ```
 
 > 🔴 **`updated` 에 오늘 날짜를 찍지 않는다.** 문서를 검토한 것이 아니므로 거짓이 된다.
@@ -229,6 +251,12 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 ---
 
 ## 변경이력
+
+- **2026-07-30 (2차)** — `triangle_game` 279문서 + `backend` 79 + `hosting` 10 적용에서 배운 것을 반영했다.
+  🔴 **`updated` 근거가 없는 문서가 89건**이었다(`md_to_video` 는 1건) — 손으로 할 규모가 아니라
+  **git 최초 커밋일 폴백**을 도구에 넣었다(89 → 0). `--follow` 와 **2단 폴백**이 필수인 이유를 §4 에 적었다.
+  검사기도 셋을 고쳤다 — **`README.md`=`moc` 면제** · **`glossary*`=`reference` 면제**(체계 §4.2.2 의 명시 예외) ·
+  **`Works/` 에 `reference` 허용**(issue 가 조회용 산출물을 낸다). 5개 저장소에서 `L1` 0건을 역확인했다.
 
 - **2026-07-30** — 최초 작성. `md_to_video` 75문서 마이그레이션(1단계) 실검증을 근거로 한다.
   🔴 **함정을 절차에 넣은 것이 이 문서의 요점이다** — 도구만 두면 다음 사람이 같은 곳에서 넘어진다.

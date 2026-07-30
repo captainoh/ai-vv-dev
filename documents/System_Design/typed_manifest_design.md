@@ -12,6 +12,7 @@ status: reviewed
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-07-30 (rev.19, Claude Opus 5)**: **§5 Workflow 를 `Guide/` 로 넘기고 설계 관점만 남겼다** (`guide_extraction` 3단계). **199행 → 67행**(문서 736 → 604행 · 73 KB → 62 KB). 🔴 **이 절은 SDD 가 담을 것이 아니었다** — 절차이며, 그 목록 중 **재배포 트리거 5항목은 저장소 루트 `README.md` 와 문자 그대로 중복**되어 `ADR-0002` 개명에서 **양쪽을 다 고쳐야 했다**. 남긴 것은 넷이다 — (1) **필수 패키지의 근거**(코드 추적용. 설치 명령은 Guide) (2) **`install.ps1` 내부 동작·스위치**(배포기가 무엇을 하는가) (3) **transform 단방향 원칙** (4) **신규 CLI 추가의 설계상 고려사항** — 🔴 *"스키마를 고치지 않아도 되는가"* 는 §2.4 타입형 manifest 채택의 **검증 기준**이므로 설계에 남는다. 정본: [Guide/install.md](../Guide/install.md) · [workflow.md](../Guide/workflow.md) · [verify.md](../Guide/verify.md). 옮기다 흘린 `local.config.yaml` 생성 단계는 Guide 에 보충했다.
 - **2026-07-30 (rev.18, Claude Opus 5)**: **자산 `memory` → `directives` 개명 반영**. manifest 자산 `id`·`src`·`overlay` 와 디렉터리 트리(§구조)·배포 모드 표(`merge-block` 사용 자산)·재배포 트리거 목록·Claude 행 각주 총 **6곳**을 새 이름으로 고쳤다. 개명 근거는 충돌이 아니라 **이름-내용 불일치** — 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다([ADR-0002](../Decisions/0002_memory_asset_rename.md)). **설계 자체는 바뀌지 않았다**(자산 종류·mode·배포 대상 동일) — 바뀐 것은 이름뿐이다. 검증: `install.ps1 -DryRun` 이 `rule 'directives' (mode=merge-block)` 로 **같은 3 CLI 대상**(AGENTS.md·GEMINI.md·CLAUDE.md)을 잡고 `-Validate` 통과.
 - **2026-06-22 (rev.17, Claude Code Opus 4.8)**: **Claude 플러그인 로딩 모델 정정 — "스냅샷"→"directory 소스 라이브 로딩"**. 재검증(2026-06-22) 결과 rev.7~16의 "로컬 마켓플레이스=스냅샷 복사, 편집 시 `marketplace update`+재설치 필요" 결론이 **사실 오류**로 확정. 근거: `~/.claude/settings.json`의 `extraKnownMarketplaces.ai-agent-skills` 소스 타입이 **`directory`**(repo 절대경로) → Claude가 **라이브 repo 폴더를 직접 스캔**. 실측: 6/20 추가된 `wiki-consult`(version 0.2.0)가 6/22 세션에 description 본문까지 로딩됨에도 6/14 설치 캐시(`plugins/cache/.../0.1.0/skills/`)에는 폴더 자체가 부재 → 로딩이 캐시가 아닌 라이브 디렉터리에서 이뤄짐을 증명(콘텐츠·버전 모두 라이브 우선). **정정 결론**: 신규 스킬·기존 스킬 내용 편집 모두 **`/reload-plugins`(또는 새 세션)만으로 반영**되며 `marketplace update`·재설치·install.ps1 불필요. 단 **새 머신 최초 1회** `/plugin marketplace add`+`/plugin install`은 여전히 필요(settings.json은 repo 밖이라 git 미동기화). §5.1.1(A)·§5.2(통합 case 표 신설)·§5.5·§10.4.3 정정.
 - **2026-06-15 (rev.16, Claude Code Opus 4.8)**: **§5.0 사전 설치 패키지(Prerequisites) 신설**. repo 실측 의존성 기반으로 정리 — 필수(Git / PowerShell 5.1+·pwsh / **powershell-yaml**[install.ps1 필수] / Python 3 / mac·linux는 bash+**yq**[install.sh 필수]), 대상 AI CLI 최소 1개(local.config `enabled` 기준), 선택(pandoc·python-pptx = pandoc-slide-optimizer 전용, 미설치 시 graceful). winget/Homebrew **설치 예 + 확인 명령** 포함(§5.0.1~5.0.3 **Windows·macOS 양쪽** 예시 — Node.js winget/brew, pandoc winget/brew 등). 근거=`install.ps1`(`#requires 5.1`·powershell-yaml 가드)·`install.sh`(yq)·각 스킬 `SKILL.md`/스크립트.
@@ -215,205 +216,73 @@ rules:
 
 ---
 
-## 5. Workflow
+## 5. Workflow — 🔴 절차는 `Guide/` 가 정본이다
 
-### 5.0 사전 설치 패키지 (Prerequisites)
-> `install.ps1`/`install.sh` 실행과 스킬 스크립트 구동에 필요한 패키지. **필수**는 배포 자체에, **선택**은 특정 스킬에만 필요하다. 각 항목의 *확인 명령*으로 설치 여부를 점검한 뒤 §5.1로 진행한다.
+**v7.13 이후 절차의 정본은 [`documents/Guide/`](../Guide/install.md) 다.**
+이 절에는 **설계 관점에서만 의미가 있는 것**을 남긴다 — 절차를 여기 다시 적으면 두 벌이 된다(체계 §4.3).
 
-#### 5.0.1 필수 (배포 공통)
-| 패키지 | 용도 | 근거(repo) |
-|---|---|---|
-| **Git** | repo clone/pull | §5.1 부트스트랩 |
-| **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 | `install.ps1` 헤더 `#requires -Version 5.1`. 본 문서 예제는 `pwsh` 사용 |
-| **powershell-yaml** 모듈 | `manifest.yaml`/`local.config.yaml` 파싱 | `install.ps1`: 모듈 없으면 **즉시 에러** 후 중단 |
-| **Python 3.x** | 스킬 `scripts/` 실행(코어 스킬은 표준 라이브러리만) | `pilot-hello/hello.py`·`pandoc-slide-optimizer/optimize_slides.py` |
-| *(mac/linux)* **bash + yq** | `install.sh` 실행 + YAML 파싱 | `install.sh`: `command -v yq … "brew install yq / snap install yq"` |
+| 하고 싶은 것 | 정본 |
+|---|---|
+| 사전 준비 · 새 장치 부트스트랩 · 프로필 적용 · Claude 플러그인 등록 | [Guide/install.md](../Guide/install.md) |
+| 일상 편집 → 동기화 · **재배포 트리거** · 신규 스킬/CLI · transform 빌드 | [Guide/workflow.md](../Guide/workflow.md) |
+| 설치 후 확인 · 문제 해결 | [Guide/verify.md](../Guide/verify.md) |
 
-**설치 예 — Windows (winget + PowerShell)**
-```powershell
-winget install --id Git.Git -e                       # Git
-winget install --id Microsoft.PowerShell -e          # PowerShell 7 (pwsh)
-winget install --id Python.Python.3.12 -e            # Python 3
-Install-Module powershell-yaml -Scope CurrentUser    # YAML 파서 (install.ps1 필수, 관리자 불필요)
-# 확인
-git --version; pwsh --version; python --version
-Get-Module -ListAvailable powershell-yaml | Select-Object Name, Version
-```
-**설치 예 — macOS (Homebrew)**
-```bash
-brew install git python yq          # yq = install.sh 의 YAML 파서
-git --version && python3 --version && yq --version
-```
+### 5.1 필수 패키지의 근거 — 왜 그것이 필요한가
 
-#### 5.0.2 대상 AI CLI (최소 1개 — 배포 대상)
-배포는 `local.config.yaml`의 `enabled: true`인 CLI에만 수행된다(§2.6). 사용하는 CLI를 먼저 설치한다.
+설치 명령·확인 방법은 [Guide/install.md](../Guide/install.md) §1 이 갖는다.
+여기 남기는 것은 **각 패키지가 왜 필수인지의 근거**다(코드 추적용).
 
-| CLI | 배포 방식(§12.5) | 설치 / 확인 |
-|---|---|---|
-| **Claude Code** | 플러그인 | `npm install -g @anthropic-ai/claude-code` *(Win/macOS 공통, Node.js 18+ 필요)* → `claude --version` |
-| **Codex** | junction | 공식 설치 안내 따름 → `codex --version` |
-| **Antigravity** | copy | 공식 설치 안내 따름 |
+| 패키지 | 근거(repo) |
+|---|---|
+| **Git** | repo clone/pull |
+| **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 헤더 `#requires -Version 5.1` |
+| **powershell-yaml** 모듈 | `install.ps1`: 모듈 없으면 **즉시 에러** 후 중단 |
+| **Python 3.x** | `pilot-hello/hello.py` · `pandoc-slide-optimizer/optimize_slides.py` |
+| *(mac/linux)* **bash + yq** | `install.sh`: `command -v yq` |
+| **Pandoc** · **python-pptx** *(선택)* | `pandoc-slide-optimizer/SKILL.md` · `optimize_slides.py` 의 graceful skip |
 
-> CLI 설치 채널·명령은 버전에 따라 바뀌므로 **각 공식 문서 기준**으로 설치한다. 본 저장소는 *이미 설치된* CLI의 글로벌 경로에 자산을 배포만 한다(설치 자체는 범위 밖).
-> Node.js 선행 설치 — **Windows**: `winget install --id OpenJS.NodeJS.LTS -e` / **macOS**: `brew install node`.
+> **CLI 자체의 설치는 범위 밖이다** → [SR-25 계열](../SyRS/SyRS.md).
+> 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 배포만 한다.
 
-#### 5.0.3 선택 (특정 스킬 전용)
-| 패키지 | 필요 스킬 | 없을 때 | 근거 |
-|---|---|---|---|
-| **Pandoc** *(PATH 등록)* | `pandoc-slide-optimizer` | PPTX 미생성(마크다운 최적화는 동작) | `SKILL.md`: "PPTX generation (optional): `pandoc` on PATH" |
-| **python-pptx** | `pandoc-slide-optimizer` | 간격 후처리만 **graceful skip** | `optimize_slides.py`: "`python-pptx` is not installed. Skipping…" |
+### 5.2 `install.ps1` 의 내부 동작 — 설계
 
-**설치 예 — Windows (winget + pip)**
-```powershell
-winget install --id JohnMacFarlane.Pandoc -e    # pandoc (PPTX 생성)
-pip install python-pptx                          # PPTX 간격 후처리(선택)
-pandoc --version
-```
-**설치 예 — macOS (Homebrew + pip)**
-```bash
-brew install pandoc            # pandoc (PPTX 생성)
-pip3 install python-pptx       # PPTX 간격 후처리(선택)
-pandoc --version
-```
+절차가 아니라 **배포기가 무엇을 하는가**다.
 
-### 5.1 신규 장치 부트스트랩
-```
-git clone github.com/captainoh/ai_agent_skills
-cd ai_agent_skills
-copy .\local.config.example.yaml .\local.config.yaml
-pwsh install/install.ps1            # (Win)  /  bash install/install.sh (mac·linux)
-   → $USERPROFILE 감지 → manifest의 ~ 해석
+```text
+pwsh install/install.ps1
+   → $USERPROFILE 감지 → manifest 의 ~ 해석
    → .claude/.gemini/.codex 설치 여부 자동 감지(enabled override)
    → junction 생성 / merge-block 갱신 / transform 핸들러 실행
-   → -Validate: frontmatter 스키마·중복 name·댕글링 링크 점검
-   → -DryRun:   변경 없이 계획만 출력
-   → -Prune:    source에서 삭제·개명된 stale 배포물 제거(안전장치 적용; -DryRun 병용 시 후보만 출력)
 ```
 
-#### 5.1.1 install.ps1 이후 CLI별 추가 작업 (런타임 로더 인식)
-> `install.ps1`은 **파일시스템 배포**(junction/copy/merge-block/transform)까지만 수행한다. 각 CLI의 **런타임 로더가 배포물을 인식**하려면 아래 CLI별 후속 작업이 추가로 필요하다(배포 매트릭스 §12.5, 검증 근거 §10.4).
-> **공통 전제**: 각 CLI를 **완전 종료 후 재시작**해야 기동 시 스킬 인덱스를 다시 스캔한다. 아래 경로의 `<workspace>\ai_agent_skills`는 본 장치의 repo 위치(§0)이며, 장치마다 clone 경로로 치환한다.
+| 스위치 | 무엇을 하나 |
+|---|---|
+| `-Validate` | frontmatter 스키마 · 중복 name · 댕글링 링크 점검 |
+| `-DryRun` | 변경 없이 계획만 출력 |
+| `-Prune` | source 에서 삭제·개명된 stale 배포물 제거(안전장치 적용) |
 
-**(A) Claude Code — 플러그인 등록 (junction 미사용)**
-Claude는 skills·agents·commands를 모두 **플러그인으로** 로드하므로 install.ps1의 junction을 사용하지 않는다(§10.3-5). 최초 1회 마켓플레이스 등록 + 설치가 필요하다.
-```
-# Claude Code 세션 안에서 (slash command)
-/plugin marketplace add <workspace>\ai_agent_skills
-/plugin install ai-agent-skills
-# 확인
-/plugin                              # ai-agent-skills 가 enabled(✔) 인지
-/plugin details ai-agent-skills      # 번들된 skills/agents/commands 노출 확인
-/ai-agent-skills:pilot-hello         # 플러그인 스킬은 namespace 붙여 직접 호출
-```
->**주의(2026-06-15 재정정)**: ~~플러그인 번들 스킬은 **`/skills` 목록에는 나타나지 않는다**(정상).~~ (실제로는 `/reload-plugins` 후 `/skills` 목록에 노출됨 — 아래 참조) `/skills` 메뉴는 standalone(프로젝트·개인) 스킬의 *가시성 override*(`skillOverrides`) 관리용이고, 플러그인 스킬은 `/plugin` 소관 + **`<플러그인명>:<스킬명>` namespace**(예: `ai-agent-skills:pilot-hello`)로만 노출/호출된다. 
-- /reload-plugins 후 /skills 보면 skill 목록이 보임.
-- **로딩 모델 = directory 소스 라이브 로딩**(§10.4.3, 2026-06-22 재검증 정정). `~/.claude/settings.json`의 `extraKnownMarketplaces.ai-agent-skills` 소스 타입이 **`directory`**(repo 절대경로)라 Claude가 **라이브 repo 폴더를 직접 스캔**한다. → repo 편집(신규 스킬·기존 내용 모두)은 **`/reload-plugins`(또는 새 세션)만으로 반영**되며 `marketplace update`·재설치는 불필요(과거 "스냅샷" 결론은 오류 — `~/.claude/plugins/cache/`의 1회 복사본은 로딩에 미사용).
-```
-/reload-plugins
-/skills     # 변경(신규/편집) 반영된 skill 목록 확인 — 재설치 불필요
-```
+> **최초 1회 `local.config.yaml` 생성**이 필요하다(`local.config.example.yaml` 복사).
+> 절차는 [Guide/install.md](../Guide/install.md) §2 가 갖는다.
 
-**(B) Codex — 재시작으로 스킬/프롬프트 등록**
-Codex는 junction된 `~/.codex/skills/<name>` 폴더 **존재만으로 인식**하나(§10.3-2), 등록 트리거는 재시작이다. 선행조건으로 `local.config.yaml`에 `codex.enabled: true`가 있어야 install.ps1이 codex 배포를 수행한다.
-```powershell
-# 1) (PowerShell) 배포 확인 — 링크 타입/타깃, .system 공존
-Get-Item "$env:USERPROFILE\.codex\skills\pilot-hello" | Select-Object Name, LinkType, Target
-Get-ChildItem "$env:USERPROFILE\.codex\skills"          # .system 가려지지 않고 공존하는지
-```
-```
-# 2) Codex 완전 종료 후 재시작 ("Restart Codex to pick up")
-# 3) Codex 세션에서 스킬을 직접 호출해 엔드투엔드 확인(인사 문자열 출력) — §10.4.1 PASS 방식
-#    ※ Codex `/skills` 목록에는 ai-agent-skills 스킬(pilot-hello·pandoc-slide-optimizer)이
-#      표시되지 않음(2026-06-15 관찰). → '인식' 검증은 호출(동작)로, '배포' 검증은 위 1) PowerShell로.
-```
-- 커스텀 에이전트(transform 산출 TOML)는 현재 `/subagents` UI에 **미표시**(§10.4.5). 배포 확인은 파일시스템으로 한다.
-```powershell
-Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml" | Select-Object Name
-```
+### 5.3 transform 은 단방향·온디맨드다 — 설계 원칙
 
-**(C) Antigravity (gemini) — 재시작으로 local-skills 스캔**
-Antigravity(Go 스캐너)는 symlink를 미추적하므로 install.ps1이 **실폴더 copy**로 배포한다(§10.4.2). 재시작 시 `local-skills` 플러그인을 스캔한다.
-```powershell
-# 1) (PowerShell) 배포 확인 — plugin.json + 실폴더(reparse=False) 여야 함
-$g = "$env:USERPROFILE\.gemini\config\plugins\local-skills"
-Test-Path "$g\plugin.json"                              # True
-Get-ChildItem "$g\skills"                               # 복사된 스킬 폴더 목록
-[bool]((Get-Item "$g\skills\pilot-hello" -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)  # False(실폴더)
-```
-```
-# 2) Antigravity 완전 종료 후 재시작
-# 3) 스킬/플러그인 목록에서 local-skills 와 그 하위 스킬(pilot-hello 등) 노출 확인
-# 4) /skills 로 skill 노출확인 가능
-```
-- copy 모델이라 **즉시 반영 안 됨** — repo 편집 후에는 항상 `install.ps1` 재실행 + 재시작이 필요하다(§5.2).
+**원칙**: 주기 폴링 ✗ / 양방향 ✗ / **산출물 직접 편집 ✗** — 항상 SoT 에서 재생성한다.
+비결정적 생성을 **결정적 아티팩트로 고정**하려고 `git diff` 리뷰 후 커밋한다.
 
-### 5.2 일상 편집 → 동기화
-> **[rev.17 정정 2026-06-22]** 옛 문구 "Claude(plugin 스냅샷)는 항상 재배포 필요"는 **오류**다. Claude는 directory 소스 라이브 로딩이라 **`/reload-plugins`만으로 신규/편집 반영**(재설치·install.ps1 불필요). 변경 유형별 반영 방법을 CLI별로 정리하면:
->
-> | 변경 유형 | Codex (junction) | Antigravity (copy) | Claude (plugin·directory 소스) |
-> |---|---|---|---|
-> | 기존 스킬 *내용* 편집 | 재시작 → 반영 (install 불필요) | install.ps1 재실행 + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 |
-> | 신규 스킬 추가 | install.ps1(per-item junction) + 재시작 | install.ps1 + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 |
-> | 스킬 삭제·개명 | install.ps1 **-Prune** + 재시작 | install.ps1 **-Prune** + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 (라이브 폴더 직독) |
-> | **최초 1회(새 머신 부트스트랩)** | `local.config` enabled + install.ps1 | install.ps1 | `/plugin marketplace add`+`/plugin install` (settings.json은 repo 밖이라 git 미동기화 — install.ps1로는 등록 불가) |
->
-> ※ **Claude 행은 install.ps1과 무관**하다 — install.ps1은 Claude엔 `CLAUDE.md` merge-block만 수행하고 skills/agents/commands는 플러그인(라이브 directory)이 담당. directives/agents 등 비-스킬 자산의 동기화는 종전대로(아래).
-> ※ 즉시 반영(재시작/reload 없이)은 **"Codex(junction) + 기존 스킬 *내용* 편집"** 조합에만 성립. 그 외는 각 CLI의 재시작/reload 또는 install 재실행이 필요.
-```
-[편집]   repo의 skills/<name>/ 직접 수정
-            └─ Codex(junction): 기존 스킬 '내용' 편집만 즉시 반영(재배포 불필요)
-            └─ Claude(plugin·directory 소스): /reload-plugins(또는 새 세션)만으로 반영 — install/재설치 불필요
-            └─ Antigravity(copy): 즉시 반영 안 됨 → 아래 install.ps1 재배포 필요
+절차는 [Guide/workflow.md](../Guide/workflow.md) §5.2 가 갖는다.
 
-[재배포]  install.ps1 재실행이 필요한 경우(아래 중 하나라도):
-            • 스킬/커맨드/에이전트 신규 추가  ← Codex도 신규 per-item junction 생성 위해 필요
-            • Antigravity 스킬 '내용' 편집 반영(copy 재복사)
-            • manifest.yaml 변경
-            • directives/*.md 변경(merge-block 재주입)
-            • agents/*.md 변경(transform TOML 재생성)
-          ※ Claude 는 위 install.ps1 재배포 대상 아님 — directory 소스 라이브라 /reload-plugins(또는 새 세션)만으로 반영(최초 1회 marketplace add+install 제외)
+### 5.4 신규 CLI 추가 — 설계상 고려사항
 
-[삭제·개명]  일반 install 은 stale target 을 자동 제거하지 않음(source 순회 생성만).
-            → install.ps1 -Prune 사용(먼저 -Prune -DryRun 으로 후보 확인).
-              안전장치: junction=링크만 제거(실폴더 보존) · copy=managed 전용경로 실폴더 제거
-                       · transform=DO-NOT-EDIT 헤더의 SoT 가 사라진 산출물만 제거(사용자 수기 파일 보존)
+절차는 [Guide/workflow.md](../Guide/workflow.md) §5.3 이 갖는다.
+여기서는 **설계가 무엇을 허용하는가**만 적는다.
 
-[저장]   git add / commit / push        ← 커밋·푸시는 사용자가 직접 수행 (규칙 [3.11])
+| 새 CLI 가 | 설계상 필요한 것 |
+|---|---|
+| `SKILL.md` 표준을 따른다 | 기존 rule 의 `map` 에 **한 줄 추가로 끝난다** |
+| 포맷이 다르다 | `adapters/<handler>` + `transform` rule 1개 — **스키마는 바뀌지 않는다** |
 
-[타 장치] git pull → install.ps1 재실행 (삭제·개명 pull 시 -Prune 동반)
-            └─ Codex junction이 가리키는 '기존' 스킬 내용은 pull 즉시 반영되나,
-               신규 스킬·copy(gemini)·merge-block·transform 은 install 재실행,
-               Claude(plugin·directory 소스)는 /reload-plugins(또는 새 세션)로 반영(재설치 불필요),
-               삭제·개명 반영은 -Prune 이 필요(Claude는 reload 로 반영)
-```
-
-### 5.3 포맷이 다른 자산(transform) 빌드 — 단방향·온디맨드
-```
-SoT(예: agents/foo.md) 수정
-   → install 또는 별도 `build` 시 handler(agents-as-codex-prompt) 1회 실행
-   → codex/prompts/foo.md 산출
-   → git diff로 리뷰 후 커밋(비결정성을 결정적 아티팩트로 고정)
-[원칙] 주기 폴링 ✗ / 양방향 ✗ / 산출물 직접편집 ✗ (항상 SoT에서 재생성)
-```
-
-### 5.4 신규 CLI 추가
-```
-1. clis: 에 <new_cli> 항목 추가(root, skill_fm)
-2. 해당 CLI가 SKILL.md 표준이면 → 기존 rule의 map에 한 줄 추가로 끝
-3. 포맷이 다르면 → adapters/<handler> 추가 + transform rule 1개 추가
-```
-
-### 5.5 신규 스킬 추가
-```
-skills/<new_skill>/{SKILL.md, scripts/} 생성
-   → frontmatter에 name·description·version 기재, 절대경로 금지
-   → install.ps1 재실행 필요(즉시 반영 아님 — 신규 폴더라 배포 산출물이 없음):
-       • Codex   : 신규 폴더의 per-item junction 생성  (부모 ~/.codex/skills 는 실폴더라 폴더별 junction 필요)
-       • gemini  : 신규 폴더 copy
-       • Claude  : install.ps1 무관 — /reload-plugins(또는 새 세션)만으로 반영(directory 소스 라이브)
-   ※ '즉시 반영'은 기존 스킬의 '내용'을 고칠 때 + Codex 에 한함(§5.2). Claude는 신규 스킬도 /reload-plugins 만으로 반영(install.ps1 비대상).
-   ※ 반대로 스킬을 '삭제·개명'하면 install.ps1 -Prune 으로 stale 배포물을 정리한다(§5.2).
-```
+> 🔴 **이것이 타입형 manifest 의 검증 기준이다.** 새 CLI 를 붙일 때
+> **manifest 스키마를 고치지 않아도 되는가** — §2.4 에서 기각한 평면 경로표는 매번 고쳐야 했다.
 
 ---
 

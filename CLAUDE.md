@@ -102,10 +102,17 @@ python sync_wiki.py --config ./wiki.config.yaml --only ai_agent_skills --check-d
    → 갱신을 빠뜨리면 **CLI 간 버전이 어긋난다.**
 3. **merge-block 마커를 수정·삭제하지 않는다** — `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<`
    (중복 주입 방지 장치다).
+   - 🆕 **마커 «안 내용»도 로컬에서 고치지 않는다** — 다음 배포에 **덮여 유실된다.**
+     고칠 곳은 `profiles/workspace/CLAUDE.template.md`(SSOT)이고,
+     이 장치에만 해당하는 것은 **마커 밖 부록 A** 에 적는다(배포기가 손대지 않는다).
 4. **같은 파일은 한 번에 한 CLI 만 편집한다.** 여러 CLI 가 동시에 고치면 덮어쓰기 충돌이 난다
    (→ `wiki/decisions/multi-cli-concurrent-conflict`).
-5. **절차를 여러 곳에 복사하지 않는다.** 스킬 본문이 정본이고 다른 문서는 **링크만** 건다
-   (복사하면 반드시 어긋난다 — SSOT).
+5. **절차를 여러 곳에 복사하지 않는다.** 다른 문서는 **링크만** 건다
+   (복사하면 반드시 어긋난다 — SSOT). 정본은 대상에 따라 갈린다.
+   - **명령어 사용법** → 각 **스킬의 `SKILL.md`**
+   - 🆕 **설치·동기화·검증 절차** → **`documents/Guide/`**
+     ([install](documents/Guide/install.md) · [workflow](documents/Guide/workflow.md) · [verify](documents/Guide/verify.md))
+   - 🆕 **경계**(*"무엇은 하지 않는다"*) → [`documents/SyRS/SyRS.md`](documents/SyRS/SyRS.md) §3
 
 ---
 

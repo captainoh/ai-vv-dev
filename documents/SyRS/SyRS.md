@@ -1,8 +1,8 @@
 ---
 type: syrs
-updated: 2026-07-29
+updated: 2026-07-30
 status: draft
-source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
+source: [README.md, HANDOVER.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
 
 # SyRS — 시스템 요구 명세
@@ -28,6 +28,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 원천 | 담겨 있던 것 |
 |---|---|
 | `README.md` §**범위 밖** | **경계 조건** — 무엇을 하지 않는가 (SR-20 계열) |
+| 🆕 `HANDOVER.md` §2 **「못 받는 것」** | **경계 조건** — 같은 성질이나 **최초 작성 때 원천 목록에서 빠졌다**(SR-26 이 그 결과) |
 | `manifest.yaml` · `install/install.ps1` | 배포 대상·모드 (SR-01~04) |
 | `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05) |
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구 |
@@ -55,18 +56,19 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-12** | 실패는 **이른 시점에 분명하게** 드러난다 | 필요 런타임 버전을 명시적으로 요구(`#requires`) |
 | **SR-13** | 배포 결과를 **기계가 점검**할 수 있다 | `-Validate` — 중복 name · 댕글링 junction · frontmatter 스키마 |
 
-## 3. 🔴 경계 — 하지 않는 것 (원천: `README.md` §범위 밖)
+## 3. 🔴 경계 — 하지 않는 것 (원천: `README.md` §범위 밖 · 🆕 `HANDOVER.md` §2)
 
 **무엇을 안 하는지가 무엇을 하는지만큼 중요하다.** 경계가 없으면 범위가 계속 넓어진다.
 
 | ID | 하지 않는 것 | 왜 |
 |---|---|---|
-| **SR-20** | **CLI 설정 파일 전체 동기화** | 장치·계정 고유 값(`machineID`·`userID`·`oauthAccount`)이 섞여 있어 **복사하면 오염된다**. 바꿔야 할 키만 patch 로 병합한다 |
+| **SR-20** | **CLI 설정 파일 전체 동기화** | 장치·계정 고유 값(`machineID`·`userID`·`oauthAccount`·🆕 **`installLocation`**)이 섞여 있어 **복사하면 오염된다**. 바꿔야 할 키만 patch 로 병합한다 |
 | **SR-21** | **권한 목록(`permissions.allow`) 이식** | 일회성 실험 명령이 섞이면 **새 장치에서 확인 없이 실행된다** |
 | **SR-22** | **자격증명 이식**(`auth.json`·`*.key`·`.env*`) | `.gitignore` 로 제외한다 |
 | **SR-23** | **개인 대화 이력·자동 메모리 내용 이식** | 운영 **규칙**만 `profiles/memory_policy.md` 로 옮긴다 |
 | **SR-24** | **MCP 의 장치 종속 값 이식**(conda python 절대경로 등) | 선언에 `enabled: false` 로 두고 **사용자가 직접 등록**한다 |
 | **SR-25** | **외부 배포 플러그인 관리** | 각 업스트림 업데이터에 위임한다 |
+| 🆕 **SR-26** | **프로젝트 소스 코드 이식** | 🔴 이 저장소는 **«방식»만 담는다** — 스킬·규약·배포기다. 소스를 담으면 저장소의 성격이 바뀐다 |
 
 > **부분 편입 (2026-07-27)**: 과거에는 *"설정 파일 동기화"* 가 통째로 범위 밖이었으나,
 > `profiles/` + `bootstrap_profile.ps1` 로 **선언만 SoT · 장치 종속 값은 플레이스홀더 · 비밀 비커밋** 조건으로 일부 편입됐다.
@@ -86,6 +88,17 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-07-30** — **경계 누락 2건을 메웠다**(`guide_extraction` 0단계).
+  경계 진술을 이 문서로 옮길 때 **두 층에서 각각 하나씩 빠졌다.**
+  (1) **SR-20 에 `installLocation` 추가** — 원천(`README.md` §범위 밖)은 4개 값을 적었으나 **3개만 옮겨졌다.**
+  한 셀 안의 열거를 옮기다 흘린 것이다.
+  (2) 🆕 **SR-26 신설**(프로젝트 소스 코드) — 🔴 **원천 목록 자체가 빠져 있었다.**
+  `HANDOVER.md` §2「못 받는 것」이 같은 성질의 경계를 담고 있었는데
+  최초 작성 때 §0 원천 표에 넣지 않았다 → 그 항목이 아예 옮겨지지 않았다.
+  그래서 **§0 원천 표와 §3 제목에 `HANDOVER.md` §2 를 추가**했다 — 원인을 함께 없앤다.
+  🔴 **두 실패가 다른 층에서 왔다** — 하나는 **옮기는 과정의 흘림**, 하나는 **원천 목록 누락**이다.
+  전자는 대조로, 후자는 **원천 목록을 먼저 확정하는 것**으로 막는다.
 
 - **2026-07-29** — 최초 작성. 체계 **v7.7** 의 `SyRS` 층 도입에 따라 신설했다.
   🔴 **골격이 아니다** — `README.md` §범위 밖과 배포기 소스에 **이미 있던 것**을 모아 ID 를 붙였다.

@@ -82,7 +82,7 @@ git --version && python3 --version && yq --version
 | **Codex** | junction | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
-> **CLI 자체의 설치는 범위 밖이다** → [SR-25 계열](../SyRS/SyRS.md#3--경계--하지-않는-것-원천-readmemd-범위-밖--handovermd-2).
+> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 경계](../SyRS/SyRS.md) (SR-25 계열).
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
 > Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
 

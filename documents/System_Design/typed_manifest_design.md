@@ -101,7 +101,7 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 │   └── <agent_name>.md
 ├── commands/                          # slash command 원본 (Claude commands ↔ Codex prompts)
 │   └── <cmd_name>.md
-├── directives/                        # 룰/페르소나 (v7.12 개명 — 옛 이름 `memory/`)
+├── directives/                        # 룰/페르소나 (옛 이름 `memory/` — ADR-0002)
 │   ├── common.md                      # 3개 CLI 공통 코어
 │   ├── claude.partial.md              # CLI별 차이 조각
 │   ├── gemini.partial.md

@@ -46,6 +46,22 @@ claude mcp list                                               # 등록된 서버
 | `/plugin` | `ai-agent-skills` 가 **enabled** |
 | `/context` | 작업공간 `CLAUDE.md` 가 **로드됨** |
 | 아무 질문이나 하기 | 답변이 **`[제목: 답변-1]`** 로 시작하고 **말미에 용어 요약표**가 붙는다 |
+| 🆕 **스킬이 인식되나** | 🔴 **`/skills` 목록으로 확인하지 않는다** — 아래 |
+
+### 🆕 2-1. 스킬 인식은 «목록» 이 아니라 «호출» 로 확인한다
+
+🔴 **관리 대상 스킬은 `/skills` 목록에 나오지 않는 것이 정상이다.**
+
+| CLI | 확인 방법 |
+|---|---|
+| **Claude** | `/plugin` 에서 enabled 확인 → **namespace 로 직접 호출**(`ai-agent-skills:pilot-hello`) |
+| **Codex** | 목록에 없어도 **직접 호출**해 인사 문자열이 나오면 통과.<br>배포 자체는 `Get-ChildItem "$env:USERPROFILE\.codex\skills"` 로 별도 확인 |
+| **Antigravity** | 재시작 후 호출. 🔴 **copy 배포라 편집 후 `install.ps1` 재실행이 먼저다** |
+
+> 🔴 **«배포됐나» 와 «인식하나» 는 다른 질문이다.**
+> 파일이 그 자리에 있는 것은 PowerShell 로 확인하고, 로더가 읽는지는 **호출로만** 알 수 있다.
+> 실측(2026-06-15): `/plugin list --enabled` 는 PASS 인데 `/skills` 목록에는 **미표시**였다 —
+> 플러그인 스킬은 `/skills` 소관이 아니다.
 
 ---
 

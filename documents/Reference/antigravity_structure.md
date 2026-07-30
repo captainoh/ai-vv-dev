@@ -98,6 +98,7 @@ status: reviewed
 |---|---|
 | 위치 | **[실측]** `~/.gemini/config/plugins/<plugin>/` (+`plugin.json`, `skills/` 등) |
 | 인식 | **[실측]** 중앙 레지스트리 없이 **폴더+plugin.json 스캔**(science 등) → 우리 `local-skills/plugin.json` 배치로 등록 |
+| 🆕 버전 추적 | **[실측]** `plugin.json.version`(업스트림) ↔ **`installed_version.json`**(설치본)을 **분리 추적**해 업데이트를 감지한다. 개별 스킬 `SKILL.md` 는 `name`/`description` 만(버전 미사용) |
 
 ### ⑦ MCP
 | | 내용 |

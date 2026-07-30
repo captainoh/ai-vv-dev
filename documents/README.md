@@ -45,6 +45,8 @@ status: reviewed
 | **명령어 사용법** | 🔴 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
 | **설치·동기화·검증 절차** | 🔴 **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다(체계 §3.11.2) |
 | **경계**(*"무엇은 하지 않는다"*) | 🔴 **`SyRS/SyRS.md` §3** (SR-20~26) — 루트 README·Guide 는 링크만 |
+| 🆕 **배포 매트릭스** | 🔴 **`System_Design/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
+| 🆕 **설계 결정·버린 대안** | 🔴 **`Decisions/`** — SDD 에 쓰지 않는다(체계 §3.3) |
 
 ---
 

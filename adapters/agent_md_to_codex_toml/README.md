@@ -23,4 +23,6 @@ Claude 서브에이전트(`agents/<name>.md`) → Codex 커스텀 에이전트(`
 ## 상태
 - [x] `handler.ps1` 구현 (결정적, 헤더 삽입, 이스케이프).
 - [ ] `handler.sh`(POSIX) 미구현 — install.sh는 부재 시 안전 스킵.
-- [ ] Codex 실구동에서 생성된 TOML 인식 검증(§10.4).
+- [ ] Codex 실구동에서 생성된 TOML 인식 검증 — 🔴 **미결**: `/subagents` 목록에 표시되지 않는다.
+      결정·검증 상태는 [ADR-0005](../../documents/Decisions/0005_codex_agent_toml.md) 「결과」,
+      진행은 `documents/Project_Task.md` 예정 항목이 갖는다.

@@ -101,7 +101,50 @@ rmdir a b c    # a 가 비어 있지 않아 실패해도 b·c 는 지워진다 (
 
 exit 1 을 보고 「전부 실패」로 판단하면 **같은 작업을 두 번** 한다. 무엇이 남았는지 `ls` 로 확인하라.
 
-### 3-3. 옮기기 전에 «흘림» 을 대조한다
+### 🆕 3-3. 🔴 개명과 «대규모 내용 변경» 을 한 커밋에 섞지 마라
+
+git 은 rename 을 **내용 유사도**로 알아본다. 개명하면서 내용을 크게 바꾸면 **이동으로 인식되지 않고
+「삭제 + 추가」로 기록**되어 `git log --follow` 가 옛 이력에 닿지 못한다.
+
+| 실측 (2026-07-30) | 결과 |
+|---|---|
+| `md_to_video` — 개명 + **frontmatter 641행을 본문으로 이동**을 한 커밋에 | 🔴 **끊김 1건**(`task.md` → `Project_Task.md`). `--find-renames=20%` 로도 안 잡힌다 |
+| 같은 커밋의 나머지 74건 | 🟢 rename 인식 — 본문 비중이 커서 유사도가 유지됐다 |
+| `triangle_game` — **`git mv` 로 개명만** 따로 | 🟢 **270문서 중 끊김 0건** |
+
+**순서를 나눈다.**
+
+```powershell
+git mv <옛 이름> <새 이름>          # (1) 개명만 — 커밋
+# 커밋
+python …\normalize_frontmatter.py --root documents --apply   # (2) 내용 정비 — 별 커밋
+```
+
+**이미 섞어 커밋했다면** — 이력을 재작성하지 말고 **안내 한 줄을 남긴다.**
+`git filter-repo` 는 커밋 해시를 전부 바꾸는데 **얻는 것이 안내와 같다.**
+
+```markdown
+> 🔴 **2026-07-30 이전 이력은 이 경로로 이어지지 않는다.**
+> `git log --oneline -- documents/task.md`  (61커밋)
+```
+
+#### 🔴 끊김을 «세는» 방법 — 한글 파일명에 함정이 있다
+
+```bash
+# ❌ git ls-files 는 한글 경로를 8진 이스케이프로 인용해 출력한다 → git log 가 못 찾는다
+git ls-files 'documents/**/*.md' | while read f; do git log --follow -- "$f"; done
+
+# ✅ quotepath 를 끈다
+git -c core.quotepath=false ls-files 'documents/**/*.md' | while IFS= read -r f; do
+  n=$(git log --follow --oneline -- "$f" | wc -l); [ "$n" -le 1 ] && echo "$f"
+done
+```
+
+실측: 잘못 세면 **86건**, 바르게 세면 **4건**(그마저 전부 신규 문서)이었다.
+🔴 **1커밋이라고 다 끊긴 것이 아니다** — 마이그레이션 중 **새로 쓴 문서**는 1커밋이 정상이다.
+반드시 **옛 경로에 이력이 있는지** 함께 확인하라.
+
+### 3-4. 옮기기 전에 «흘림» 을 대조한다
 
 🔴 **버리거나 밖으로 내보내는 문서는, 그 안에만 있는 내용이 없는지 먼저 확인한다.**
 
@@ -251,6 +294,12 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 ---
 
 ## 변경이력
+
+- **2026-07-30 (3차)** — **§3-3 신설** — 🔴 **개명과 대규모 내용 변경을 한 커밋에 섞으면 rename 검출이 깨진다.**
+  실측 대조: `md_to_video`(섞음) **끊김 1건** ↔ `triangle_game`(`git mv` 분리) **끊김 0건**.
+  이미 섞었으면 이력을 재작성하지 말고 **안내 한 줄**을 남긴다(`filter-repo` 는 해시를 전부 바꾸고 얻는 것이 같다).
+  🔴 **끊김을 세는 방법에도 함정이 있다** — `git ls-files` 가 한글 경로를 8진 이스케이프로 인용해
+  잘못 세면 **86건**, `core.quotepath=false` 로 바르게 세면 **4건**(전부 신규 문서)이었다.
 
 - **2026-07-30 (2차)** — `triangle_game` 279문서 + `backend` 79 + `hosting` 10 적용에서 배운 것을 반영했다.
   🔴 **`updated` 근거가 없는 문서가 89건**이었다(`md_to_video` 는 1건) — 손으로 할 규모가 아니라

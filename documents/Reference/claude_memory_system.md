@@ -298,7 +298,7 @@ cat ~/.claude/projects/<작업공간키>/memory/MEMORY.md
 
 | 후보 | 판정 |
 |---|---|
-| `memory_sharing_isolation/` 아래 두 번째 파일 | 답하는 질문이 다르다. 그 폴더는 **재분류 대상**이기도 하다 |
+| `memory_sharing_isolation/` 아래 두 번째 파일 | 답하는 질문이 다르다. 그 폴더는 **재분류 대상**이기도 하다.<br>🟢 **실제로 재분류됐다** — 지금은 [`Analysis/shared_asset_isolation.md`](../Analysis/shared_asset_isolation.md) 다(2026-07-30) |
 | `Analysis/` | **아니다.** 이것은 *"재 보니 어떻더라"* 가 아니라 **조회용 사실**이다 |
 | **`Reference/`** | **채택.** Claude Code 가 바뀌면 **고쳐야 하는** 문서다 → 갱신형 |
 

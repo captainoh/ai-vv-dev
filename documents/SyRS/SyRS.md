@@ -33,7 +33,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05 · 🆕 SR-08·09·13·15·16) |
 | 🆕 `profiles/` (6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14) |
 | 🆕 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14) · 수동 잔여 안내(SR-16) |
-| [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구 |
+| [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>🆕 **그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
 
 ---
 

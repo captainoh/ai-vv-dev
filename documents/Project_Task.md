@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-07-30** **`wiki/` 폴더 삭제 · `CLAUDE.md` §0 을 `documents/` 기준으로 재작성** — 동결(2026-07-27)된 Pass A 작업 사본이 정본보다 **낡아 있었다**(로컬 `index.md` 에 동결 배너 없음) · 추적 파일 6개(`index.md`+`.gitkeep` 5) 제거 · `.gitignore` `/wiki/` 정리 · wiki 노트 링크 **4곳**을 `documents/` 대응으로 · 🔴 **삭제 전 흘림 1건 보충** — 「인식 확인은 `/skills` 목록이 아니라 직접 호출」→ [Guide/verify.md](Guide/verify.md) §2-1 신설 · 정본은 `Dev_Wiki` 에 커밋 유지
+
 - **2026-07-30** **노후 배너 범위 한정** — 체계 **v7.18** · 🔴 **§5.3 (b) 에 형식 규격이 없었다**((c)는 4단계 규격 보유) · 배너가 `memory` **네 갈래를 통칭**해 개명 안 된 3갈래(하네스 경로·`memory_policy.md`·동결 위키 노트)까지 바뀐 것으로 읽혔다 · 배너 5개를 **대조표로 전환** · `doc-verify` 에 「붙일 때」 절 → [계획·결과](Works/stale_banner_scope/implementation_plan.md)
 
 - **2026-07-30** **문서 정합성 감사 A·B·C 완료** — 체계 **v7.17** · 🔴 **`runbook` 이 규격 3곳에서 누락**(§4.2.2·§4.2.1·검사기) · `session` 필드 미등재 · §4.6 표 **10 → 14종**(«전수» 명시) · 🆕 **검사 F4**(`type` 값) 신설·실측 2/2 · `verifies` **7 → 11개**(SR-05 누락) · **IT-12·IT-13** 신설 → [계획·결과](Works/doc_consistency_audit/implementation_plan.md)

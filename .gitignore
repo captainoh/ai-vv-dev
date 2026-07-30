@@ -30,6 +30,4 @@ Thumbs.db
 
 # NOTE: transform 산출물(commit_output: true)은 의도적으로 추적한다 → ignore 하지 않음.
 
-# Wiki related
-/wiki/
 __pycache__/ 

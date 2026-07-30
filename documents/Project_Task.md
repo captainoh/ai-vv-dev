@@ -24,6 +24,10 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-07-30** **마이그레이션 도구 2종 승격 + `Guide/doc_migration.md` 신설** — `md_to_video` 75문서 이행에서 쓴 스크립트를 `scripts/` 로 올렸다(`normalize_frontmatter.py`·`relink_docs.py`) · 🔴 **그대로 옮기지 않았다** — 대응표를 코드에서 **`--map` 외부 파일로 분리**(공유 도구를 프로젝트마다 편집하면 앞 프로젝트의 표가 지워진다) · 이행 중 찾은 결함 3건 반영(`- ` 누출 · `source:` 스칼라 형태 · 🔴 **기계가 읽는 경로는 루트 기준**) · **`--map` 파일 자기 오염 방지** 추가 · 검증: 멱등성(이미 정규화된 74문서 **변경 0**) + 합성 시험(링크·폴더·백틱·루트/파일 기준·`--exclude`) · 🔴 **함정 5건을 절차서에 박제** — 도구만 두면 다음 사람이 같은 곳에서 넘어진다 → [Guide/doc_migration.md](Guide/doc_migration.md)
+
+- **2026-07-30** **`check_docs.py` 를 다른 프로젝트에 실적용**(예정 7번 해소) — `md_to_video` 74문서에서 **E3 32건·L1 3건·W1 1건**을 잡았다 · 🔴 **F4 가 3개월 묵은 결함을 드러냈다**(`type: concept`·`design` 5건 · `status: 구현 완료` 한글 3건 — 그 프로젝트의 옛 검사기는 **값을 보지 않았다**) · 그 프로젝트의 `check_md_format.py`(4코드)를 **대체·삭제**(체계 §7.1 — 축이 같으면 하나만) · 경위: `md_to_video/documents/Works/doc_system_migration/`
+
 - **2026-07-30** **`wiki/` 폴더 삭제 · `CLAUDE.md` §0 을 `documents/` 기준으로 재작성** — 동결(2026-07-27)된 Pass A 작업 사본이 정본보다 **낡아 있었다**(로컬 `index.md` 에 동결 배너 없음) · 추적 파일 6개(`index.md`+`.gitkeep` 5) 제거 · `.gitignore` `/wiki/` 정리 · wiki 노트 링크 **4곳**을 `documents/` 대응으로 · 🔴 **삭제 전 흘림 1건 보충** — 「인식 확인은 `/skills` 목록이 아니라 직접 호출」→ [Guide/verify.md](Guide/verify.md) §2-1 신설 · 정본은 `Dev_Wiki` 에 커밋 유지
 
 - **2026-07-30** **노후 배너 범위 한정** — 체계 **v7.18** · 🔴 **§5.3 (b) 에 형식 규격이 없었다**((c)는 4단계 규격 보유) · 배너가 `memory` **네 갈래를 통칭**해 개명 안 된 3갈래(하네스 경로·`memory_policy.md`·동결 위키 노트)까지 바뀐 것으로 읽혔다 · 배너 5개를 **대조표로 전환** · `doc-verify` 에 「붙일 때」 절 → [계획·결과](Works/stale_banner_scope/implementation_plan.md)
@@ -86,7 +90,7 @@ status: reviewed
 | 4 | `Integration_Test` IT-02·IT-06 자동화 | 없음 — 먼저 손으로 돌려 오탐률 확인(체계 §4.5.4) |
 | 5 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
 | 6 | **W2 모호 폭 문자** — 🔴 **28건**(2026-07-30 3차 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>추이: «48건» → **31건**(v7.12 검사기 개정으로 구조적 오탐 17건 소멸) → **28건**(SDD 분해로 §2.4 의 `④⑤⑥` 3개 소멸).<br>🔴 **«손댈 때 함께» 가 실제로 작동한다** — 두 번의 정리 작업이 각각 줄였다 → [경위](Works/sdd_decomposition/walkthrough.md) |
-| 7 | `check_docs.py` 를 **다른 프로젝트**에 적용 | 미검증 — `--root ../triangle_game` |
+| 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | 🟢 **검사기는 실검증 완료**(`md_to_video` 74문서 — 예정 7번 해소).<br>남은 대상: `triangle_game`(제품형 전면) · `Dev_Wiki`(도구형 부분) · `backend`·`hosting`(Unit형) — 체계 부록 A-4.<br>도구·절차는 [Guide/doc_migration.md](Guide/doc_migration.md) 가 갖는다 — **사용자가 시점을 지시**한다(체계 §10.2) |
 | 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다 |
 | 12 | 🆕 **Codex `/subagents` 커스텀 에이전트 미표시** — 진단 | **사건 트리거**: Codex 버전이 올라갈 때 재확인.<br>TOML 은 디스크에 정상·스키마 유효인데 목록에 안 나온다. 워크어라운드는 파일시스템 확인.<br>**원인 후보 3** · **다음 진단 절차**는 [ADR-0005 「결과」](Decisions/0005_codex_agent_toml.md) 와 [진척 §0.1](Works/sdd_decomposition/Work_Task.md) 이 갖는다.<br>🔴 **배포 책임 밖** — Codex 런타임 의존 |
 | 13 | 🆕 **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |

@@ -49,6 +49,8 @@ status: reviewed
 | 🆕 **적용기 구조**(4단계·규약 3층·마커 2종) | 🔴 **`System_Design/typed_manifest_design.md` §13** |
 | 🆕 **왜** 프로필은 배포가 아니라 «적용» 인가 | 🔴 **저장소 `profiles/README.md`** — 설계 문서는 **링크만** 건다 |
 | 🆕 **설계 결정·버린 대안** | 🔴 **`Decisions/`** — SDD 에 쓰지 않는다(체계 §3.3) |
+| 🆕 **마이그레이션 절차**(도구 3종을 어떤 순서로) | 🔴 **`Guide/doc_migration.md`** — 규칙은 체계 §10, **어느 문서를 어디로**는 그 프로젝트의 계획서(§10.5) |
+| 🆕 **`relink_docs.py` 대응표 형식** | 🔴 **`scripts/relink_docs.py` 의 docstring** — 문서에 옮겨 적지 않는다(스키마는 코드가 정본) |
 
 ---
 
@@ -81,9 +83,19 @@ documents/
 ├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]
 ├─ Decisions/NNNN_<slug>.md      [박제] ADR
 ├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
-├─ Guide/                        [갱신] 🆕 절차 정본 — install · workflow · verify
+├─ Guide/                        [갱신] 🆕 절차 정본 — install · workflow · verify · 🆕 doc_migration
 └─ Reference/                    [갱신] 조회용
 ```
+
+**저장소의 `scripts/`** — 문서가 아니라 도구다. 문서 지도에는 없지만 여기서 가리킨다.
+
+| 스크립트 | 하는 일 | 언제 |
+|---|---|---|
+| `check_docs.py` | 문서 서식·규격 검사 (14개 코드) | 문서를 고친 뒤 **항상** |
+| 🆕 `normalize_frontmatter.py` | 옛 frontmatter → 체계 규격 | **마이그레이션 때만** |
+| 🆕 `relink_docs.py` | 옮긴 뒤 저장소 전체 경로 갱신 | 〃 |
+
+> 🔴 뒤의 둘은 **일회성 도구**다. 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
 
 **추적성 사슬** (도구형 — `SyRS` 가 꼭대기):
 

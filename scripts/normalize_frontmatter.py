@@ -1,0 +1,386 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""frontmatter 정규화기 (마이그레이션 전용 · 공용).
+
+규칙: ai_agent_skills/documents/documentation_system.md §4.1 · §4.2 · §4.2.1 · §4.2.2 · §10
+절차: ai_agent_skills/documents/Guide/doc_migration.md
+
+무엇을 하나 — 옛 문서를 체계 규격으로 옮긴다. 🔴 **버리는 것이 없다.**
+
+  1. 규격 밖(한글) 필드를 frontmatter 에서 **본문으로 옮긴다**
+  2. `갱신:` YAML 목록 → 본문 `## 변경이력` 절 (§4.1 **Part 2** — 본문 «앞»)
+  3. `문서:` → 본문 H1 이 없으면 **H1 으로 승격** (있으면 버린다)
+  4. `상태:`(문장) → `status_impl`(enum) + 문장은 본문 NOTE 로 보존
+  5. `대상 파일:` → `source:` 로 병합
+  6. `type` 이 없으면 **폴더에서 유도**한다 (§2 문서 지도)
+
+🔴 왜 «폴더에서 유도» 인가 — `Reference/`→`reference` · `Decisions/`→`decision` 처럼
+   폴더가 곧 종류다. 그래서 **파일을 먼저 옮기고 이 스크립트를 나중에 돌린다.**
+   순서를 뒤집으면 `type` 을 정할 근거가 없다(2026-07-30 md_to_video 실측).
+
+🔴 «있는지» 와 «맞는지» 는 다른 질문이다 — `type: concept` · `status: 구현 완료` 처럼
+   규격 «키» 에 규격 밖 «값» 이 든 경우가 실제로 8건 있었고, 키만 보는 검사는 통과시켰다.
+
+쓰는 법
+  python normalize_frontmatter.py --root <프로젝트>/documents            # DRY-RUN
+  python normalize_frontmatter.py --root <프로젝트>/documents --apply    # 적용
+
+  🔴 **먼저 사본에 돌려 눈으로 확인한다.** 74문서를 한 번에 고치는 도구다.
+     cp -r documents /tmp/copy && python normalize_frontmatter.py --root /tmp/copy --apply
+"""
+import argparse
+import pathlib
+import re
+import sys
+
+# ── 체계 §4.2 규격 필드 — 이 순서로 출력한다 ──────────────────
+SPEC_ORDER = [
+    "type", "id", "updated", "status", "status_impl", "verdict",
+    "source", "implements", "verifies", "supersedes", "relates",
+    "session", "generated_by",
+]
+SPEC = set(SPEC_ORDER)
+
+# ── 체계 §4.2.1 status 값의 전체 목록 ────────────────────────
+VALID_STATUS = {
+    "draft", "reviewed", "stale", "skeleton",
+    "accepted", "proposed", "superseded",
+    "withdrawn", "closed", "corrected",
+}
+
+# ── 체계 §4.2 type 값의 전체 목록 — `concept`·`design` 은 없다(F4) ──
+VALID_TYPE = {
+    "mrs", "ocd", "syrs", "sdd", "plan", "test", "test_result",
+    "decision", "analysis", "reference", "guide", "log", "report",
+    "runbook", "moc", "stub",
+}
+
+# ── 한글 키 → 처리 방식 (이 작업공간의 옛 관행) ────────────────
+TITLE_KEY = "문서"
+RELATED_KEYS = ["연관 문서", "연관", "후속", "원본", "프로토타입", "기준 문서"]
+NOTE_KEYS = ["작성자", "대상 독자", "대상 OS", "버전", "대상 파일"]
+DATE_CREATED = "작성일"
+DATE_UPDATED = "갱신일"
+CHANGELOG_KEY = "갱신"
+STATUS_KO = "상태"
+
+DATE_RE = re.compile(r"20\d{2}-\d{2}-\d{2}")
+ROOT = None  # main() 이 채운다 — type 유도가 상대경로를 쓴다
+
+
+def type_from_path(rel):
+    """🔴 type 은 «옮겨 간 폴더» 가 정한다 — 추측하지 않는다(체계 §2)."""
+    parts = rel.replace("\\", "/").split("/")
+    name = parts[-1]
+    top = parts[0] if len(parts) > 1 else ""
+    if name == "Project_Task.md":
+        return "log"
+    if name == "README.md":
+        return "moc"
+    if name in ("glossary.md", "metrics.md"):
+        return "reference"
+    if name == "Work_Task.md":
+        return "log"
+    if name == "walkthrough.md":
+        # 🔴 Works/ 만이다. Implementation/ 은 log·plan 만 허용한다(검사 L1)
+        return "report" if top == "Works" else "plan"
+    if top == "Decisions":
+        return "decision"
+    if top == "Analysis":
+        return "analysis"
+    if top == "Reference":
+        return "reference"
+    if top == "Guide":
+        return "guide"
+    if top == "System_Design":
+        return "sdd"
+    if top in ("Implementation", "Works"):
+        return "plan"
+    if top == "Integration_Test":
+        return "test_result" if "results" in parts else "test"
+    if top in ("MRS", "OCD", "SyRS"):
+        return top.lower()
+    return None
+
+
+def split_frontmatter(text):
+    """(frontmatter 원문 줄 목록, 본문). frontmatter 가 없으면 (None, text)."""
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "---":
+        return None, text
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            return lines[1:i], "\n".join(lines[i + 1:])
+    return None, text
+
+
+def parse_fields(fm_lines):
+    """frontmatter 줄 목록 → [(key, [value 줄들])]. 순서 보존 · 여러 줄 값 유지."""
+    out = []
+    for line in fm_lines:
+        m = re.match(r"^([^\s#][^:]*):\s?(.*)$", line)
+        if m and not line.startswith((" ", "\t", "-")):
+            out.append((m.group(1).strip(), [m.group(2)] if m.group(2) else []))
+        elif out:
+            out[-1][1].append(line)
+    return out
+
+
+def clean_scalar(vals):
+    return " ".join(v.strip() for v in vals if v.strip()).strip()
+
+
+def list_items(vals):
+    """YAML 목록 값 → 항목 목록.
+
+    🔴 스칼라 한 줄 형태(`source: - x.py`)도 목록으로 받는다 —
+       2026-07-30 실측에서 이 형태가 `- ` 를 값 안에 넣은 채 통과했다.
+    """
+    items, cur = [], None
+    for v in vals:
+        s = v.rstrip()
+        if not s.strip():
+            if cur is not None:
+                cur.append("")
+            continue
+        stripped = s.lstrip()
+        if stripped.startswith("- "):
+            if cur:
+                items.append(cur)
+            cur = [stripped[2:]]
+        elif cur is not None:
+            cur.append(stripped)
+    if cur:
+        items.append(cur)
+    return ["\n  ".join(x for x in it if x != "") for it in items]
+
+
+def as_items(vals):
+    """값이 목록이든 스칼라든 «항목 목록» 으로 만든다. `- ` 접두는 벗긴다."""
+    got = list_items(vals)
+    if not got:
+        sc = clean_scalar(vals)
+        got = [sc] if sc else []
+    # 🔴 `- ` 누출 방지 — 스칼라 `source: - x.py` 가 값에 `- ` 를 남겼다
+    return [re.sub(r"^-\s+", "", g).strip() for g in got if g.strip()]
+
+
+def derive_status_impl(sentence, doctype):
+    """한글 상태 문장 → status_impl enum. `plan` 계열만 붙인다."""
+    if doctype != "plan":
+        return None
+    s = sentence
+    if "구현 완료" in s or ("완료" in s and "미완" not in s):
+        return "done_verified"
+    if "구현 착수" in s or "진행 중" in s or "구현 진행" in s:
+        return "in_progress"
+    if "착수 전" in s or "초안" in s or "승인 대기" in s or "계획 수립" in s:
+        return "not_started"
+    return None
+
+
+def latest_date(items):
+    ds = []
+    for it in items:
+        ds += DATE_RE.findall(it)
+    return max(ds) if ds else None
+
+
+def process(path, apply):
+    text = path.read_text(encoding="utf-8")
+    fm_lines, body = split_frontmatter(text)
+    changes = []
+
+    fields = parse_fields(fm_lines) if fm_lines is not None else []
+    fmap = {k: v for k, v in fields}
+
+    ko_keys = [k for k, _ in fields if k not in SPEC]
+    has_h1 = bool(re.search(r"^# ", body, re.M))
+
+    # 규격 밖 type 값은 버린다 — 폴더에서 다시 유도한다
+    raw_type = clean_scalar(fmap.get("type", []))
+    if raw_type and raw_type not in VALID_TYPE:
+        fields = [(k, v) for k, v in fields if k != "type"]
+        fmap.pop("type", None)
+        changes.append(f"[!] type '{raw_type}' 이 §4.2 목록 밖 → 폴더에서 재유도")
+
+    already_ok = (fm_lines is not None and not ko_keys and "type" in fmap
+                  and clean_scalar(fmap.get("status", ["draft"])) in VALID_STATUS)
+    if already_ok:
+        if "updated" not in fmap:
+            d = latest_date([body])
+            if not d:
+                return ["[손으로] updated 를 정할 근거가 본문에 없다"]
+            changes.append(f"updated 신설 <- 본문 최신 날짜 {d}")
+            fields.append(("updated", [d]))
+        else:
+            return []
+    if fm_lines is None:
+        changes.append("frontmatter 전무 -> 신설")
+
+    # ── 값 추출 ──────────────────────────────────────────
+    title = clean_scalar(fmap.get(TITLE_KEY, []))
+    created = clean_scalar(fmap.get(DATE_CREATED, []))
+    ko_updated = clean_scalar(fmap.get(DATE_UPDATED, []))
+    ko_status = clean_scalar(fmap.get(STATUS_KO, []))
+
+    # 규격 «키» 에 규격 밖 «값» — status: 구현 완료
+    raw_status = clean_scalar(fmap.get("status", []))
+    if raw_status and raw_status not in VALID_STATUS:
+        ko_status = (ko_status + " / " + raw_status).strip(" /")
+        fields = [(k, v) for k, v in fields if k != "status"]
+        fmap.pop("status", None)
+        changes.append(f"[!] status 값 '{raw_status[:26]}' 이 §4.2.1 목록 밖 → 본문으로")
+
+    changelog = list_items(fmap.get(CHANGELOG_KEY, []))
+    related = []
+    for k in RELATED_KEYS:
+        if k not in fmap:
+            continue
+        items = list_items(fmap[k])
+        if items:
+            related += [(k, i) for i in items]
+        else:
+            sc = clean_scalar(fmap[k])
+            if sc:
+                related += [(k, x.strip()) for x in sc.split(",") if x.strip()]
+    notes = [(k, clean_scalar(fmap[k])) for k in NOTE_KEYS
+             if k in fmap and clean_scalar(fmap[k])]
+
+    # ── 새 frontmatter 구성 ───────────────────────────────
+    new = {k: v for k, v in fields if k in SPEC}
+
+    if "updated" not in new:
+        d = ko_updated or latest_date(changelog) or latest_date([body]) or created
+        if not d:
+            return ["[손으로] updated 근거 없음 — 본문·git 최초 커밋일을 확인하라"]
+        new["updated"] = [d]
+        changes.append(f"updated <- {d}")
+
+    if "type" not in new:
+        t = type_from_path(str(path.relative_to(ROOT)))
+        if not t:
+            return ["[손으로] type 을 폴더에서 유도할 수 없다"]
+        new["type"] = [t]
+        changes.append(f"type <- {t} (폴더에서 유도)")
+
+    if "status" not in new:
+        # 🔴 기본은 reviewed 다 — 이 문서들은 «작성 중» 이 아니라 «쓰이는 중» 이다
+        draft_signals = ("초안", "대기", "미완", "착수 전", "계획 수립")
+        is_draft = any(s in ko_status for s in draft_signals)
+        new["status"] = ["draft" if is_draft else "reviewed"]
+        why = f"한글 상태 '{ko_status[:22]}'" if ko_status else "신호 없음 -> 쓰이는 중으로 본다"
+        changes.append(f"status <- {new['status'][0]} ({why})")
+
+    doctype = clean_scalar(new.get("type", [])) or None
+    if doctype and ko_status:
+        si = derive_status_impl(ko_status, doctype)
+        if si and "status_impl" not in new:
+            new["status_impl"] = [si]
+            changes.append(f"status_impl <- {si}")
+
+    # source 정규화 + `대상 파일:` 병합
+    #   🔴 source 경로는 «저장소 루트 기준» 이다 — 신선도 검사기가 그렇게 읽는다
+    srcitems = as_items(new.get("source", []))
+    for k, v in notes:
+        if k == "대상 파일" and v not in srcitems:
+            srcitems.append(v)
+            changes.append("대상 파일 -> source 병합")
+    notes = [(k, v) for k, v in notes if k != "대상 파일"]
+    if srcitems:
+        new["source"] = [""] + [f"  - {s}" for s in srcitems]
+
+    fm_out = ["---"]
+    for k in SPEC_ORDER:
+        if k not in new:
+            continue
+        v = new[k]
+        if len(v) == 1 and v[0].strip():
+            fm_out.append(f"{k}: {v[0].strip()}")
+        else:
+            fm_out.append(f"{k}:")
+            fm_out += [x for x in v if x.strip()]
+    fm_out.append("---")
+
+    # ── 본문 구성 ─────────────────────────────────────────
+    body = body.lstrip("\n")
+    head = []
+    if not has_h1 and title:
+        head += [f"# {title}", ""]
+        changes.append(f"문서: -> H1 승격 [{title[:34]}]")
+    elif title:
+        changes.append("문서: 삭제 (본문 H1 이 이미 있다)")
+
+    note_lines = []
+    if ko_status:
+        note_lines.append(f"> **상태**: {ko_status}")
+    note_lines += [f"> **{k}**: {v}" for k, v in notes]
+    if note_lines:
+        head += ["> [!NOTE]"] + note_lines + [""]
+        changes.append(f"한글 스칼라 {len(note_lines)}건 -> 본문 NOTE 보존")
+
+    if related:
+        head += ["**관련 문서**", ""]
+        for k, v in related:
+            label = "" if k == "연관 문서" else f"({k}) "
+            head.append(f"- {label}{v}")
+        head.append("")
+        changes.append(f"{len(related)}건 관련 문서 -> 본문")
+
+    # 🔴 변경이력은 «Part 2» — 본문 «앞» 이다(체계 §4.1). 말미가 아니다.
+    tail = []
+    if changelog or created:
+        tail += ["## 변경이력", ""]
+        for it in changelog:
+            tail += [f"- {it}", ""]
+        if created and not any(created in it for it in changelog):
+            author = next((v for k, v in notes if k == "작성자"), "")
+            suffix = f" 작성자: {author}." if author else ""
+            tail += [f"- {created} 최초 작성.{suffix}", ""]
+        changes.append(f"갱신: {len(changelog)}건 -> 본문 ## 변경이력")
+        tail += ["---", ""]
+
+    out = "\n".join(fm_out) + "\n\n" + "\n".join(head + tail + [body]).strip("\n") + "\n"
+    out = re.sub(r"\n{4,}", "\n\n\n", out)
+
+    if apply:
+        path.write_text(out, encoding="utf-8")
+    return changes
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description="옛 문서의 frontmatter 를 문서 관리 체계 규격으로 정규화한다")
+    ap.add_argument("--root", required=True, help="프로젝트의 documents 디렉토리")
+    ap.add_argument("--apply", action="store_true",
+                    help="실제로 고친다. 없으면 DRY-RUN")
+    a = ap.parse_args()
+
+    global ROOT
+    root = ROOT = pathlib.Path(a.root)
+    if not root.is_dir():
+        print(f"[오류] 디렉토리가 아니다: {root}")
+        return 2
+
+    total, touched, manual = 0, 0, 0
+    for p in sorted(root.rglob("*.md")):
+        total += 1
+        ch = process(p, a.apply)
+        if not ch:
+            continue
+        touched += 1
+        if any(c.startswith("[손으로]") for c in ch):
+            manual += 1
+        print(f"\n{p.relative_to(root)}")
+        for c in ch:
+            print(f"    {c}")
+
+    print(f"\n=== 문서 {total} · 변경 {touched} · "
+          f"{'적용' if a.apply else 'DRY-RUN'} ===")
+    if manual:
+        print(f"[손으로] {manual}건 — 위 목록에서 '[손으로]' 를 찾아 직접 처리하라")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

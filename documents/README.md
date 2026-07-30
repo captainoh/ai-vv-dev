@@ -11,7 +11,7 @@ status: reviewed
 | **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system.md) §1.1) |
 | **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
 | **제외** | `MRS/`·`OCD/`(시장이 없다) · `Implementation/`(그 자리는 `Works/` 가 맡는다) |
-| **적용 체계** | **v7.15** |
+| **적용 체계** | **v7.16** |
 
 > **찾지 말고 아래 경로를 직접 연다.** 문서는 지도이고 **코드가 영토**다 —
 > 함수명·설정값·명령은 반드시 코드에서 재확인한다.

@@ -2,7 +2,6 @@
 type: reference
 updated: 2026-07-29
 status: reviewed
-lifecycle: living
 source:
   - ~/.claude/projects/C--MyData-0-main-workspace/memory/ (2026-07-29 실측)
   - ai_agent_skills/manifest.yaml

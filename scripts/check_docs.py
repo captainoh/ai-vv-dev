@@ -16,6 +16,7 @@
   L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
   F1  frontmatter 누락     type·updated·status
   F2  status 규격 밖       §4.2.1 목록 밖의 값
+  F3  frontmatter 필드 규격 밖  §4.2 목록 밖의 «키» (F2 는 값만 본다)
   D1  빈 폴더              체계 §1.1 이 금지
 
 수명주기 판정 (v7.12 · 체계 §4.2.2):
@@ -51,6 +52,15 @@ VALID_STATUS = {
     "withdrawn", "closed", "corrected",
 }
 REQUIRED_FM = ("type", "updated", "status")
+
+# ── 체계 §4.2 frontmatter 필드 전체 목록 (F3) ──────────────────
+#   F2 는 status 의 '값'만 본다. 키를 안 보면 규격 밖 필드가 조용히 늘어난다.
+#   2026-07-30 실측: lifecycle(중복 2건) · relates(미등재 6건) 이 그렇게 쌓여 있었다.
+VALID_FIELDS = {
+    "type", "updated", "status", "source", "id",
+    "implements", "verifies", "status_impl", "verdict",
+    "supersedes", "relates", "generated_by",
+}
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
 AMBIGUOUS = re.compile(r"[\u2460-\u2473\u2776-\u277F\u278A-\u2793\u24F5-\u24FE]")
@@ -307,6 +317,12 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
     for key in REQUIRED_FM:
         if key not in doc.frontmatter:
             out.append(Finding("F1", doc.rel, 1, f"frontmatter 에 {key} 없음"))
+    # F3 — 규격 밖 «키». F2 는 status 의 값만 본다 (체계 §4.2)
+    for key in doc.frontmatter:
+        if key not in VALID_FIELDS:
+            out.append(Finding("F3", doc.rel, 1,
+                               f"frontmatter 필드 '{key}' 는 체계 §4.2 목록 밖",
+                               "새 필드가 필요하면 체계를 먼저 고친다. 중복이면 지운다"))
     status = doc.frontmatter.get("status", "")
     if status and status not in VALID_STATUS:
         out.append(Finding("F2", doc.rel, 1,
@@ -421,10 +437,10 @@ def run(root: Path, docs: str) -> list[Finding]:
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "W1", "W2", "W3", "W4", "L1", "L3", "D1"]
+CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "W1", "W2", "W3", "W4", "L1", "L3", "D1"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
-    "F1": "frontmatter 누락", "F2": "status 규격 밖",
+    "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
     "W4": "closed 누락", "L1": "type ↔ 폴더 불일치", "L3": "정정 배너 누락",
     "D1": "빈 폴더",

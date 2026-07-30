@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계 변경이력](documentation_system.md)
+
 - **2026-07-30** **SDD 분해 완료** — 5종을 가름 · **ADR-0003~0006 신설** · `typed_manifest_design.md` **605 → 386행**(-36%) · 🔴 층 분리는 **불필요 판정** → [walkthrough](Works/sdd_decomposition/walkthrough.md)
 
 - **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · 🔴 **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계 변경이력](documentation_system.md)
@@ -75,7 +77,6 @@ status: reviewed
 | 7 | `check_docs.py` 를 **다른 프로젝트**에 적용 | 미검증 — `--root ../triangle_game` |
 | 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다 |
 | 9 | §4.9 v7.10 **상위 링크 판정 보강** — *"설계 변경"* 제3의 경우 | **사건 트리거**: 사례 **3/3 도달**(v7.12 · ADR-0002 · memory_rename 이행). **착수 가능** |
-| 10 | 🆕 규격 밖 frontmatter 필드 **`lifecycle:` 정리** — **2개 파일** | 없음 — 착수 가능. `Analysis/output_format_token_cost.md`(`immutable`) · `Reference/claude_memory_system.md`(`living`).<br>§4.2 목록 밖이고 §4.2.2 의 `type` 유도와 **중복**이다. 검사기 `F2` 는 `status` 만 보므로 잡지 못한다 → [경위](Works/memory_rename/implementation_plan.md) |
 | 12 | 🆕 **Codex `/subagents` 커스텀 에이전트 미표시** — 진단 | **사건 트리거**: Codex 버전이 올라갈 때 재확인.<br>TOML 은 디스크에 정상·스키마 유효인데 목록에 안 나온다. 워크어라운드는 파일시스템 확인.<br>**원인 후보 3** · **다음 진단 절차**는 [ADR-0005 「결과」](Decisions/0005_codex_agent_toml.md) 와 [진척 §0.1](Works/sdd_decomposition/Work_Task.md) 이 갖는다.<br>🔴 **배포 책임 밖** — Codex 런타임 의존 |
 | 13 | 🆕 **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |
 
@@ -85,6 +86,14 @@ status: reviewed
 ---
 
 ## 변경이력
+
+- **2026-07-30 (9차)** — 예정 10번(**`lifecycle` 정리**)을 완료해 §2 로 옮겼다 — 체계 **v7.15**.
+  🔴 **2개 파일을 지우는 것으로 끝나지 않았다.** 전수 조사에서 규격 밖 필드가 **2종**이었고
+  처리가 **정반대**였다 — `lifecycle`(중복) **제거** / `relates`(정당) **§4.2 등재**.
+  🔴 **`relates` 는 체계 §3.9 작성예시가 권하는데 규격 표에 없었다** — 규격이 예시를 따라가지 못했고
+  ADR 6건이 이미 쓰고 있었다. **`F2` 가 `status` 값만 보고 키를 보지 않아** 아무도 몰랐다.
+  그래서 **검사 F3 을 신설**했다 — 제거만 하면 같은 문제가 다시 생긴다.
+  사본에 `lifecycle` 을 되살려 **F3 이 잡는 것을 검증**했다(고친 뒤 0건이라 그대로면 미검증이었다).
 
 - **2026-07-30 (8차)** — 예정 11번(**SDD 분해**)을 **7/7 완료**해 §2 로 옮겼다.
   🔴 **착수 전·중 조사에서 목적지 판정이 4번 뒤집혔다** —

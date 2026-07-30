@@ -2,7 +2,6 @@
 type: analysis
 updated: 2026-07-29
 status: reviewed
-lifecycle: immutable
 source:
   - 답변-001 (2026-07-29 세션 · 문서 체계 다음 작업 정리)
   - documents/documentation_system.md

@@ -114,6 +114,7 @@ pip3 install python-pptx
 git clone https://github.com/captainoh/ai_agent_skills.git
 cd ai_agent_skills
 
+Copy-Item .\local.config.example.yaml .\local.config.yaml   # 🔴 최초 1회 — 장치별 설정
 pwsh install/install.ps1 -DryRun     # 변경 없이 계획만
 pwsh install/install.ps1             # 실제 배포 (junction/copy/merge-block/transform)
 pwsh install/install.ps1 -Validate   # 무결성 점검

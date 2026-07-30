@@ -13,6 +13,10 @@ source:
 > **`Analysis/shared_asset_isolation.md`** 로 개명됐다.
 > 본문은 **그때의 이동 기록이므로 고치지 않는다**(체계 §5.3 (b)).
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+>
+> 🔴 **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 언급하는 그 파일은 없다.
+> 내용은 루트 `README.md` · [`Guide/`](../../Guide/install.md) · [`SyRS`](../../SyRS/SyRS.md) 로 분산됐다.
+> 경위: [guide_extraction](../guide_extraction/implementation_plan.md)
 
 > [!IMPORTANT]
 > **수명주기: 박제** · **상태: 완료 (2026-07-29)** — 아래 §11 결과.

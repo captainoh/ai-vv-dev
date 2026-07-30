@@ -7,6 +7,10 @@ status: closed
 > 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/` 는 **`directives/`** 로 개명됐다.
 > 이 문서는 **누적형이라 기존 줄을 고치지 않는다**(체계 §5.2).
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+>
+> 🔴 **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 **신설했다고 기록한** 그 파일은 없다.
+> §3 체크리스트는 [`Guide/install.md`](../../Guide/install.md) §1 이 이어받았다.
+> 경위: [guide_extraction](../guide_extraction/implementation_plan.md)
 
 # 진척서 — 작업방식 프로필 이식 체계 구축
 

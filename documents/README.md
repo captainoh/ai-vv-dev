@@ -29,6 +29,7 @@ status: reviewed
 | **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)** |
 | 재 보니 어떻더라 (박제) | [Analysis/](Analysis/) |
 | 값·구조 조회 | [Reference/](Reference/) |
+| **어떻게 설치·동기화하나** | 🆕 [Guide/](Guide/install.md) |
 | 비기능 작업의 산물 | [Works/](Works/) |
 | 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md) |
 
@@ -42,17 +43,18 @@ status: reviewed
 | 완료 이력·예정 | `Project_Task.md` |
 | 용어 | `glossary.md` |
 | **명령어 사용법** | 🔴 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
-| **설치·동기화 절차** | 🔴 저장소 루트 **`README.md`** — 여기 복사하지 않는다 |
+| **설치·동기화·검증 절차** | 🔴 **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다(체계 §3.11.2) |
+| **경계**(*"무엇은 하지 않는다"*) | 🔴 **`SyRS/SyRS.md` §3** (SR-20~26) — 루트 README·Guide 는 링크만 |
 
 ---
 
-## 3. 🔴 이 프로젝트의 예외 세 가지
+## 3. 🔴 이 프로젝트의 예외 두 가지
 
 | 예외 | 내용 |
 |---|---|
 | **`documentation_system.md` 가 루트에 있다** | 체계 §2 의 문서 지도에 없는 파일이다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조한다 |
 | 🆕 **`documentation_templates.md` 도 루트에 있다** | 위 규칙서의 **짝 문서**다(v7.12 분리 — 규칙과 작성예시의 변경 빈도가 다르다). **같은 층에 두어 짝임을 위치로 드러낸다** — `Guide/` 에 넣으면 규칙서와 떨어져 관계가 보이지 않는다 |
-| **`Guide/` 가 아직 없다** — 🔴 **예외가 아니라 미이행이다**(2026-07-30 판정) | ~~절차서의 정본이 저장소 루트 `README.md` 와 각 `SKILL.md` 에 이미 있다. 옮기면 두 벌이 된다(SSOT)~~<br>🔴 **이 근거는 반증됐다** — 옮기지 **않아서** 두 벌이 됐다. 실측 중복 4건(재배포 트리거·경계·사전 준비·불변식).<br>체계 §1.1 은 도구형에 `Guide/` 를 **채택 목록**에 넣었고 다른 3개 프로젝트에는 **이미 있다**. 신설 예정 → [경위](Works/doc_system_refactor/walkthrough.md) |
+| ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/implementation_plan.md) |
 
 > `documents_system.png` 도 루트에 남는다 — `documentation_system.md` 가 **원 초안**으로 참조한다.
 
@@ -75,6 +77,7 @@ documents/
 ├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]
 ├─ Decisions/NNNN_<slug>.md      [박제] ADR
 ├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
+├─ Guide/                        [갱신] 🆕 절차 정본 — install · workflow · verify
 └─ Reference/                    [갱신] 조회용
 ```
 
@@ -91,6 +94,11 @@ SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
 ---
 
 ## 변경이력
+
+- **2026-07-30 (3차)** — 🟢 **`Guide/` 신설로 루트 예외가 3건 → 2건이 됐다**(`guide_extraction`).
+  §2 정본 표에서 **설치·동기화 절차의 정본을 `Guide/` 로** 옮기고 **경계(`SyRS §3`)** 행을 추가했다.
+  §1「무엇을 찾으시나요」·§4 폴더 배치에도 `Guide/` 를 넣었다.
+  🔴 **`HANDOVER.md`(저장소 루트)가 삭제됐다** — 내용은 루트 `README`·`Guide/`·`SyRS`·`CLAUDE.md §1` 로 분산됐다.
 
 - **2026-07-30 (2차)** — 적용 체계를 **v7.13** 으로 올렸다.
   §3 의 **`Guide/` 예외 근거를 취소선으로 정정**했다 — *"옮기면 두 벌이 된다"* 는 판단이 **반증됐다.**

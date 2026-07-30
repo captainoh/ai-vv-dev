@@ -20,9 +20,11 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **`Guide/` 추출** — 절차 통합 · 루트 README 축약 | in_progress (1/8) | [진척](Works/guide_extraction/Work_Task.md) |
+| — | 없음 | |
 
 ## 2. 완료
+
+- **2026-07-30** **`Guide/` 추출 완료** — 절차를 `Guide/` 3문서로 통합 · 중복 4건 소멸 · 루트 README 137→93행 · `HANDOVER.md` 삭제 → [walkthrough](Works/guide_extraction/walkthrough.md)
 
 - **2026-07-30** **`memory` → `directives` 개명 이행 완료** — manifest·디렉터리·문서 15곳 · 박제 배너 7개 · 배포 검증 통과 → [계획·결과](Works/memory_rename/implementation_plan.md)
 

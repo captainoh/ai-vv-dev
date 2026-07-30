@@ -2,7 +2,7 @@
 type: syrs
 updated: 2026-07-30
 status: draft
-source: [README.md, HANDOVER.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
+source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
 
 # SyRS — 시스템 요구 명세
@@ -28,7 +28,7 @@ source: [README.md, HANDOVER.md, manifest.yaml, install/install.ps1, install/boo
 | 원천 | 담겨 있던 것 |
 |---|---|
 | `README.md` §**범위 밖** | **경계 조건** — 무엇을 하지 않는가 (SR-20 계열) |
-| 🆕 `HANDOVER.md` §2 **「못 받는 것」** | **경계 조건** — 같은 성질이나 **최초 작성 때 원천 목록에서 빠졌다**(SR-26 이 그 결과) |
+| ~~`HANDOVER.md` §2 「못 받는 것」~~ | **경계 조건** — 같은 성질이나 **최초 작성 때 원천 목록에서 빠졌다**(SR-26 이 그 결과).<br>🔴 **그 파일은 2026-07-30 삭제됐다** — 내용은 루트 `README`·`Guide/`·이 문서로 분산됐다. `source:` 에서도 제외했다 |
 | `manifest.yaml` · `install/install.ps1` | 배포 대상·모드 (SR-01~04) |
 | `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05) |
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구 |

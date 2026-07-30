@@ -59,7 +59,17 @@ REQUIRED_FM = ("type", "updated", "status")
 VALID_FIELDS = {
     "type", "updated", "status", "source", "id",
     "implements", "verifies", "status_impl", "verdict",
-    "supersedes", "relates", "generated_by",
+    "supersedes", "relates", "session", "generated_by",
+}
+
+# ── 체계 §4.2 type 전체 목록 (F4) ──────────────────────────────
+#   F2 는 status 의 '값', F3 는 '키' 를 본다. type 의 '값' 은 아무도 안 봤다.
+#   2026-07-30 감사: 규격 밖 type 을 써도 조용히 통과했고,
+#   TYPE_LIFECYCLE 에 없는 값은 .get(t, UPDATE) 로 갱신형이 되어 박제 판정이 뒤집힌다.
+VALID_TYPE = {
+    "mrs", "ocd", "syrs", "sdd", "plan", "test", "test_result",
+    "decision", "analysis", "reference", "guide", "log", "report",
+    "runbook", "moc", "stub",
 }
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
@@ -76,7 +86,9 @@ TYPE_LIFECYCLE = {
     "stub": UPDATE,
     "log": APPEND,
     "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN, "report": FROZEN,
-    # "plan" 은 문맥 의존 — status: closed 로 가른다
+    # "plan"·"runbook" 은 문맥 의존 — status: closed 로 가른다 (아래 lifecycle)
+    #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로
+    #   갱신형이 됐다 — 닫힌 세션 handoff 가 박제로 판정되지 않았다 (2026-07-30 감사).
 }
 
 # 파일명 예외 — type 으로 유도되지 않는 것 (체계 §4.2.2)
@@ -140,8 +152,9 @@ class Doc:
         if self.name in NAME_LIFECYCLE:
             return NAME_LIFECYCLE[self.name]
         t = self.frontmatter.get("type", "")
-        if t == "plan":
-            # Works/ 는 종료 시 박제, Implementation/ 은 Feature 생애 동안 갱신 (§3.4·§3.7.1)
+        if t in ("plan", "runbook"):
+            # plan   — Works/ 는 종료 시 박제, Implementation/ 은 Feature 생애 동안 갱신 (§3.4·§3.7.1)
+            # runbook — 세션 handoff 는 살아 있는 동안 갱신, 닫히면 박제 (§1.4)
             return FROZEN if self.frontmatter.get("status") == "closed" else UPDATE
         return TYPE_LIFECYCLE.get(t, UPDATE)
 
@@ -328,6 +341,12 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
         out.append(Finding("F2", doc.rel, 1,
                            f"status '{status}' 는 체계 §4.2.1 목록 밖",
                            "새 값이 필요하면 체계를 먼저 고친다"))
+    # F4 — 규격 밖 «type 값». 수명주기를 여기서 유도하므로(§4.2.2) 틀리면 박제 판정이 뒤집힌다
+    doctype = doc.frontmatter.get("type", "")
+    if doctype and doctype not in VALID_TYPE:
+        out.append(Finding("F4", doc.rel, 1,
+                           f"type '{doctype}' 는 체계 §4.2 목록 밖",
+                           "새 종류가 필요하면 §4.2 목록·§4.2.2 유도 표·이 검사기를 함께 고친다"))
     # W3 — frontmatter 만 본다. 본문에서 규칙을 설명하는 줄은 골격이 아니다 (명세 6)
     if status == "skeleton":
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
@@ -437,10 +456,11 @@ def run(root: Path, docs: str) -> list[Finding]:
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "W1", "W2", "W3", "W4", "L1", "L3", "D1"]
+CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "W1", "W2", "W3", "W4", "L1", "L3", "D1"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
+    "F4": "type 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
     "W4": "closed 누락", "L1": "type ↔ 폴더 불일치", "L3": "정정 배너 누락",
     "D1": "빈 폴더",

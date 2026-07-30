@@ -32,3 +32,4 @@ Thumbs.db
 
 # Wiki related
 /wiki/
+__pycache__/ 

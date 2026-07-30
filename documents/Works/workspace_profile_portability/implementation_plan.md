@@ -4,6 +4,10 @@ updated: 2026-07-27
 status: closed
 ---
 
+> 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/` 는 **`directives/`** 로 개명됐다.
+> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)).
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+
 # 개발 계획서 — 작업방식 프로필(cross-harness agent profile) 이식 체계 구축
 
 > [!NOTE]

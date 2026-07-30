@@ -78,8 +78,8 @@ rules:
     warn_header: true                       # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제(핸들러 계약)
 
   # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존.
-  - id: memory
-    src: memory/common.md
+  - id: directives
+    src: directives/common.md
     map:
       claude: "CLAUDE.md"                   # ~/.claude/CLAUDE.md  (파일럿 정정: 사용자 글로벌 메모리)
       gemini: "../../../GEMINI.md"          # ~/.gemini/GEMINI.md  (파일럿 검증: 실존 4323B)
@@ -89,9 +89,9 @@ rules:
       begin: "# >>> ai_agent_skills >>>"
       end:   "# <<< ai_agent_skills <<<"
     overlay:
-      claude: memory/claude.partial.md
-      gemini: memory/gemini.partial.md
-      codex:  memory/codex.partial.md
+      claude: directives/claude.partial.md
+      gemini: directives/gemini.partial.md
+      codex:  directives/codex.partial.md
 
   # [부트스트랩 입력] 배포하지 않는다. install.ps1 은 이 규칙을 만나 아무 일도 하지 않고 지나간다.
   #   근거: install.ps1 의 `foreach ($cliName in $rule.map.Keys)` 가 빈 map 에서 0회 돌아

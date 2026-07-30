@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-06-13
+updated: 2026-07-30
 status: reviewed
 ---
 
@@ -12,6 +12,7 @@ status: reviewed
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-07-30 (rev.18, Claude Opus 5)**: **자산 `memory` → `directives` 개명 반영**. manifest 자산 `id`·`src`·`overlay` 와 디렉터리 트리(§구조)·배포 모드 표(`merge-block` 사용 자산)·재배포 트리거 목록·Claude 행 각주 총 **6곳**을 새 이름으로 고쳤다. 개명 근거는 충돌이 아니라 **이름-내용 불일치** — 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다([ADR-0002](../Decisions/0002_memory_asset_rename.md)). **설계 자체는 바뀌지 않았다**(자산 종류·mode·배포 대상 동일) — 바뀐 것은 이름뿐이다. 검증: `install.ps1 -DryRun` 이 `rule 'directives' (mode=merge-block)` 로 **같은 3 CLI 대상**(AGENTS.md·GEMINI.md·CLAUDE.md)을 잡고 `-Validate` 통과.
 - **2026-06-22 (rev.17, Claude Code Opus 4.8)**: **Claude 플러그인 로딩 모델 정정 — "스냅샷"→"directory 소스 라이브 로딩"**. 재검증(2026-06-22) 결과 rev.7~16의 "로컬 마켓플레이스=스냅샷 복사, 편집 시 `marketplace update`+재설치 필요" 결론이 **사실 오류**로 확정. 근거: `~/.claude/settings.json`의 `extraKnownMarketplaces.ai-agent-skills` 소스 타입이 **`directory`**(repo 절대경로) → Claude가 **라이브 repo 폴더를 직접 스캔**. 실측: 6/20 추가된 `wiki-consult`(version 0.2.0)가 6/22 세션에 description 본문까지 로딩됨에도 6/14 설치 캐시(`plugins/cache/.../0.1.0/skills/`)에는 폴더 자체가 부재 → 로딩이 캐시가 아닌 라이브 디렉터리에서 이뤄짐을 증명(콘텐츠·버전 모두 라이브 우선). **정정 결론**: 신규 스킬·기존 스킬 내용 편집 모두 **`/reload-plugins`(또는 새 세션)만으로 반영**되며 `marketplace update`·재설치·install.ps1 불필요. 단 **새 머신 최초 1회** `/plugin marketplace add`+`/plugin install`은 여전히 필요(settings.json은 repo 밖이라 git 미동기화). §5.1.1(A)·§5.2(통합 case 표 신설)·§5.5·§10.4.3 정정.
 - **2026-06-15 (rev.16, Claude Code Opus 4.8)**: **§5.0 사전 설치 패키지(Prerequisites) 신설**. repo 실측 의존성 기반으로 정리 — 필수(Git / PowerShell 5.1+·pwsh / **powershell-yaml**[install.ps1 필수] / Python 3 / mac·linux는 bash+**yq**[install.sh 필수]), 대상 AI CLI 최소 1개(local.config `enabled` 기준), 선택(pandoc·python-pptx = pandoc-slide-optimizer 전용, 미설치 시 graceful). winget/Homebrew **설치 예 + 확인 명령** 포함(§5.0.1~5.0.3 **Windows·macOS 양쪽** 예시 — Node.js winget/brew, pandoc winget/brew 등). 근거=`install.ps1`(`#requires 5.1`·powershell-yaml 가드)·`install.sh`(yq)·각 스킬 `SKILL.md`/스크립트.
 - **2026-06-15 (rev.15, Claude Code Opus 4.8)**: **Codex `/skills` 미표시 관찰 반영 — §5.1.1(B)·§10.4.1 정정**. 사용자 실측: Codex `/skills` 목록에 ai-agent-skills 스킬(pilot-hello·pandoc-slide-optimizer)이 **표시되지 않음**. 옛 라인 "`/skills` … 노출 확인 → 호출로 엔드투엔드 점검"은 목록 노출을 전제해 사실과 불일치 → **인식 검증을 '직접 호출(인사 출력)'로 갈음**(rev.7 PASS 근거가 본래 인사메시지였음), '배포' 검증은 PowerShell 파일시스템 확인으로 분리 명시. §10.4.1 절차 2단계의 `/skills` 목록 조회 가정도 동일 정정. (Claude·Codex 공통으로 **관리 대상 스킬은 `/skills` 목록 비대상** 패턴 재확인.)
@@ -106,7 +107,7 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 │   └── <agent_name>.md
 ├── commands/                          # slash command 원본 (Claude commands ↔ Codex prompts)
 │   └── <cmd_name>.md
-├── memory/                            # 룰/페르소나
+├── directives/                        # 룰/페르소나 (v7.12 개명 — 옛 이름 `memory/`)
 │   ├── common.md                      # 3개 CLI 공통 코어
 │   ├── claude.partial.md              # CLI별 차이 조각
 │   ├── gemini.partial.md
@@ -192,15 +193,15 @@ rules:
     warn_header: true                # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제
 
   # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존
-  - id: memory
-    src: memory/common.md
+  - id: directives
+    src: directives/common.md
     map:
       claude: "CLAUDE.md"            # ~/.claude/CLAUDE.md
       gemini: "../../../GEMINI.md"   # ~/.gemini/GEMINI.md
       codex:  "AGENTS.md"            # ~/.codex/AGENTS.md
     mode: merge-block
     markers: { begin: "# >>> ai_agent_skills >>>", end: "# <<< ai_agent_skills <<<" }
-    overlay: { claude: memory/claude.partial.md, gemini: memory/gemini.partial.md, codex: memory/codex.partial.md }
+    overlay: { claude: directives/claude.partial.md, gemini: directives/gemini.partial.md, codex: directives/codex.partial.md }
 ```
 
 ### 배포 모드 정의
@@ -209,7 +210,7 @@ rules:
 | `junction` | repo→글로벌 디렉터리 링크(즉시 반영) | codex skills/commands | 불필요 |
 | `copy` | per-item 실폴더 복사(+옵션 `skill_fm.strip`) | gemini skills(symlink 미추적 회피) | 불필요 |
 | `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
-| `merge-block` | 마커 사이 블록만 갱신(복사·공존) | memory/룰 파일 | 불필요 |
+| `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
 | `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
 
 ---
@@ -356,7 +357,7 @@ Get-ChildItem "$g\skills"                               # 복사된 스킬 폴�
 > | 스킬 삭제·개명 | install.ps1 **-Prune** + 재시작 | install.ps1 **-Prune** + 재시작 | `/reload-plugins`(또는 새 세션) → 반영 (라이브 폴더 직독) |
 > | **최초 1회(새 머신 부트스트랩)** | `local.config` enabled + install.ps1 | install.ps1 | `/plugin marketplace add`+`/plugin install` (settings.json은 repo 밖이라 git 미동기화 — install.ps1로는 등록 불가) |
 >
-> ※ **Claude 행은 install.ps1과 무관**하다 — install.ps1은 Claude엔 `CLAUDE.md` merge-block만 수행하고 skills/agents/commands는 플러그인(라이브 directory)이 담당. memory/agents 등 비-스킬 자산의 동기화는 종전대로(아래).
+> ※ **Claude 행은 install.ps1과 무관**하다 — install.ps1은 Claude엔 `CLAUDE.md` merge-block만 수행하고 skills/agents/commands는 플러그인(라이브 directory)이 담당. directives/agents 등 비-스킬 자산의 동기화는 종전대로(아래).
 > ※ 즉시 반영(재시작/reload 없이)은 **"Codex(junction) + 기존 스킬 *내용* 편집"** 조합에만 성립. 그 외는 각 CLI의 재시작/reload 또는 install 재실행이 필요.
 ```
 [편집]   repo의 skills/<name>/ 직접 수정
@@ -368,7 +369,7 @@ Get-ChildItem "$g\skills"                               # 복사된 스킬 폴�
             • 스킬/커맨드/에이전트 신규 추가  ← Codex도 신규 per-item junction 생성 위해 필요
             • Antigravity 스킬 '내용' 편집 반영(copy 재복사)
             • manifest.yaml 변경
-            • memory/*.md 변경(merge-block 재주입)
+            • directives/*.md 변경(merge-block 재주입)
             • agents/*.md 변경(transform TOML 재생성)
           ※ Claude 는 위 install.ps1 재배포 대상 아님 — directory 소스 라이브라 /reload-plugins(또는 새 세션)만으로 반영(최초 1회 marketplace add+install 제외)
 

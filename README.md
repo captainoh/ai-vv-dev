@@ -20,7 +20,7 @@
 skills/        공통 SKILL.md 원본 (3개 CLI 공용)
 agents/        Claude 서브에이전트 (.md)
 commands/      slash command 원본
-memory/        룰/페르소나 (common + CLI별 partial)
+directives/    룰/페르소나 (common + CLI별 partial) — 옛 이름 `memory/`
 adapters/      포맷 변환 핸들러 (agent md → codex TOML: agent_md_to_codex_toml)
 overrides/     특정 스킬이 특정 CLI에서만 달라야 할 때(예외)
 install/       배포기 (install.ps1 / install.sh) + 프로필 적용기 (bootstrap_profile.ps1)
@@ -105,7 +105,7 @@ Claude Code에서는 스킬을 **플러그인으로 설치**해 네이티브 버
    - 스킬/커맨드/에이전트 **신규 추가** ← Codex도 신규 per-item junction 생성 위해 필요
    - **Antigravity 스킬 내용** 편집 반영(copy 재복사)
    - `manifest.yaml` 변경
-   - `memory/*.md` 변경(merge-block 재주입)
+   - `directives/*.md` 변경(merge-block 재주입)
    - `agents/*.md` 변경(transform TOML 재생성)
    - **Claude**는 install.ps1 대상이 아님 — `/reload-plugins`(또는 새 세션)만으로 반영(directory 소스 라이브, 재설치 불필요).
    - ⚠️ **스킬/에이전트 삭제·개명은 일반 install로 자동 정리되지 않습니다.** stale 배포물(gemini copied 실폴더·codex junction·transform TOML)이 남아 계속 로드될 수 있으므로 **`install.ps1 -Prune`** 을 사용하세요(`-Prune -DryRun`으로 삭제 후보 먼저 확인). 안전장치: junction은 링크만, transform은 DO-NOT-EDIT 헤더의 SoT가 사라진 산출물만 제거하며 사용자 수기 파일은 보존.

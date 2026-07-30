@@ -6,7 +6,7 @@ lifecycle: living
 source:
   - ~/.claude/projects/C--MyData-0-main-workspace/memory/ (2026-07-29 실측)
   - ai_agent_skills/manifest.yaml
-  - documents/Analysis/memory_sharing_isolation.md
+  - documents/Analysis/shared_asset_isolation.md
 ---
 
 # Claude 자동 메모리 — 배치·종류·동작 (조회용)
@@ -20,8 +20,8 @@ source:
 |------|------|
 | **목적** | Claude 의 자동 메모리가 **어디에 · 어떤 종류로 · 어떻게** 동작하는지 조회용으로 고정한다 |
 | **한 줄 답** | `MEMORY.md` 는 **색인**이다. 사실 본문은 **별도 파일**에 있고 색인에는 한 줄 포인터만 넣는다 |
-| **가장 자주 틀리는 곳** | `ai_agent_skills/memory/` 와 **이름이 같지만 완전히 다른 것**이다 — §6 |
-| **범위 밖** | 팀 공유 시 오염 위험 → [메모리 공유·격리 분석](../Analysis/memory_sharing_isolation.md) 이 정본. §9 참조 |
+| **가장 자주 틀리던 곳** | 옛 `ai_agent_skills/memory/` 와 이름이 같았다. 🟢 **2026-07-30 `directives/` 로 개명해 해소** — §6 |
+| **범위 밖** | 팀 공유 시 오염 위험 → [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md) 이 정본. §9 참조 |
 | **실측일** | 2026-07-29 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -178,14 +178,19 @@ metadata:
 
 ---
 
-## 6. 이름이 겹치는 함정 — `ai_agent_skills/memory/` 는 이것이 아니다
+## 6. 이름이 겹쳤던 함정 — 2026-07-30 개명으로 **해소됨**
 
-이 작업공간에는 **"memory" 라는 이름의 것이 두 개**이고 성질이 완전히 다르다.
+> 🟢 **해소.** `ai_agent_skills/memory/` 는 **`ai_agent_skills/directives/`** 로 개명됐다
+> (근거: [ADR-0002](../Decisions/0002_memory_asset_rename.md) · 이행 2026-07-30).
+> **이 절을 지우지 않는 이유**: 옛 이름을 기억하는 사람과 옛 문서가 여전히 `memory/` 로 찾는다.
+> 아래 표는 **무엇과 무엇이 달랐는지**를 남긴다.
 
-| | `ai_agent_skills/memory/` | `~/.claude/projects/…/memory/` |
+2026-07-30 전까지 이 작업공간에는 **"memory" 라는 이름의 것이 두 개**였고 성질이 완전히 달랐다.
+
+| | `ai_agent_skills/directives/`<br>(옛 이름 `memory/`) | `~/.claude/projects/…/memory/` |
 |---|---|---|
 | 실체 | `common.md` + CLI별 partial | 색인 + 메모리 파일 |
-| **배포 대상** | **`~/.claude/CLAUDE.md`** (`manifest.yaml` id: `memory`) | 배포되지 않는다 |
+| **배포 대상** | **`~/.claude/CLAUDE.md`** (`manifest.yaml` id: `directives`) | 배포되지 않는다 |
 | 정체 | **자동 로드 지침**(instruction) | **회상되는 사실**(fact) |
 | 쓰는 주체 | **사람**이 repo 에서 편집 | **AI** 가 쓴다 |
 | 다중 CLI | Codex·Antigravity 에도 배포 | **Claude 전용** |
@@ -193,21 +198,19 @@ metadata:
 
 ```yaml
 # ai_agent_skills/manifest.yaml
-- id: memory
-  src: memory/common.md
+- id: directives
+  src: directives/common.md
   map:
     claude: "CLAUDE.md"    # ~/.claude/CLAUDE.md (파일럿 정정: 사용자 글로벌 메모리)
 ```
 
-> 🆕 **2026-07-30 — 이 충돌은 개명으로 해소하기로 결정됐다.**
-> `memory` 자산·디렉터리를 **`directives`** 로 바꾼다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md).
-> 판단 근거는 충돌이 아니라 **이름이 내용과 어긋난다**는 것이었다 —
-> 아래 표의 *"정체: 자동 로드 지침(instruction)"* 이 그 증거다.
-> **이행은 아직 안 됐다**(`Project_Task.md` 예정 9번). 그때까지 이 절의 경로 표기는 유효하다.
+> **개명 판단의 근거는 충돌이 아니었다** — **이름이 내용과 어긋난다**는 것이었다.
+> 위 표의 *"정체: **자동 로드 지침**(instruction)"* 이 그 증거다.
+> 그 폴더는 기억이 아니라 지침을 담으므로, 충돌을 규약으로 덮어도 혼동이 돌아온다.
 
-> **주석의 *"사용자 글로벌 메모리"* 라는 표현이 혼동의 근원이다.**
+> **주석의 *"사용자 글로벌 메모리"* 라는 표현이 혼동의 근원이었다.**
 > 실제로는 **글로벌 지침 파일**이며 이 문서가 다루는 메모리 장치와 다른 것이다.
-> `ai_agent_skills/memory/` 를 고쳐도 `MEMORY.md` 에는 아무 일도 일어나지 않는다.
+> `ai_agent_skills/directives/` 를 고쳐도 `MEMORY.md` 에는 아무 일도 일어나지 않는다.
 
 ---
 
@@ -226,7 +229,7 @@ metadata:
 
 | 성격 | 자리 |
 |---|---|
-| **형식·절차 규칙** (*"이렇게 답해라"*) | `CLAUDE.md` 또는 `ai_agent_skills/memory/common.md` |
+| **형식·절차 규칙** (*"이렇게 답해라"*) | `CLAUDE.md` 또는 `ai_agent_skills/directives/common.md` |
 | **그때의 사실** (*"이 프로젝트는 이런 상태였다"*) | 메모리 |
 
 > **규칙을 메모리에 넣으면 백업도 없고 다른 CLI 도 못 본다.**
@@ -257,7 +260,7 @@ metadata:
 | 질문 | 정본 |
 |---|---|
 | **어디에 있고 어떻게 동작하나** (배치·유형·로딩·형식) | **이 문서** |
-| **팀이 공유할 때 오염되는가** (격리·누출 경로·commit 위생) | [메모리 공유·격리 분석](../Analysis/memory_sharing_isolation.md) |
+| **팀이 공유할 때 오염되는가** (격리·누출 경로·commit 위생) | [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md) |
 
 두 문서가 **겹치는 사실은 한 줄뿐**이다 —
 *"Claude 자동메모리는 `~/.claude/projects/<path>/memory/` 이며 per-user 이고 repo 밖이다."*
@@ -311,14 +314,18 @@ cat ~/.claude/projects/<작업공간키>/memory/MEMORY.md
 
 > 새 항목이 위, 기존 항목이 아래에 오도록 쓰고 항목 사이를 빈 줄로 구분한다(`[12]`·`[18]`).
 
+- **2026-07-30 (2차)** — 개명이 **이행되어** §6 을 다시 썼다.
+  제목을 *"이름이 **겹쳤던** 함정 — 해소됨"* 으로 바꾸고 경로를 `directives/` 로 고쳤다(옛 이름 병기).
+  **절을 지우지 않은 이유**: 옛 이름을 기억하는 사람과 옛 문서가 여전히 `memory/` 로 찾는다.
+  머리글 표의 *"가장 자주 틀리는 곳"* 도 과거형으로 바꿨다.
+
 - **2026-07-30** — §6(이름이 겹치는 함정)에 **결정 포인터**를 붙였다.
   `memory` 자산을 `directives` 로 개명하기로 결정됐다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md).
-  §6 의 비교표는 **고치지 않았다** — 이 문서가 그 비교의 정본이고(§4.3), 개명 이행 전까지 경로 표기가 유효하다.
   이 문서가 적어 둔 *"정체: 자동 로드 지침(instruction)"* 이 **개명 판단의 결정적 근거**가 되었다.
 
 - **2026-07-29** — 최초 작성. 2026-07-29 세션의 질문과 답변-003 을 조회용 문서로 옮겼다.
   실측으로 확인한 것: 작업공간 키 치환 규칙 · **전역 메모리 부재** · 2단 로딩 · 나이 경고 구역.
-  기존 [메모리 공유·격리 분석](../Analysis/memory_sharing_isolation.md)(2026-06-19)과의 **경계를 §9 에 명시**했다.
+  기존 [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md)(2026-06-19)과의 **경계를 §9 에 명시**했다.
 
 ---
 

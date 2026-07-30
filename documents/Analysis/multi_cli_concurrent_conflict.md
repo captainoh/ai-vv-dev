@@ -4,6 +4,10 @@ updated: 2026-06-22
 status: reviewed
 ---
 
+> 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/` 는 **`directives/`** 로 개명됐다.
+> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)).
+> 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)
+
 # 분석: Antigravity · Claude Code · Codex 동시 사용 시 충돌 지점
 
 - **작성일**: 2026-06-18 / **갱신일**: 2026-06-22

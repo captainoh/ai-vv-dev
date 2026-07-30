@@ -2,7 +2,7 @@
 type: reference
 updated: 2026-07-30
 status: reviewed
-source: [profiles/workspace/CLAUDE.template.md, memory/common.md, manifest.yaml]
+source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.yaml]
 ---
 
 # 레퍼런스: Claude Code 세션이 시작할 때 무엇을 읽는가 (조회용)
@@ -54,7 +54,7 @@ ai_agent_skills/profiles/workspace/CLAUDE.template.md   ← SSOT
    ├──▶ <작업공간>/CLAUDE.md   마커 구간         (계층 2 · 전문)
    └──▶ <작업공간>/GEMINI.md   마커 구간
 
-ai_agent_skills/memory/common.md + <cli>.partial.md     ← SSOT
+ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
    │  install/sync_all.ps1  (merge-block 주입)
    ├──▶ ~/.claude/CLAUDE.md    마커 구간         (계층 1 · 요약)
    ├──▶ ~/.gemini/GEMINI.md

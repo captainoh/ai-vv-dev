@@ -22,11 +22,12 @@ status: reviewed
 | **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](System_Design/typed_manifest_design.md) |
 | **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SyRS SR-02](SyRS/SyRS.md) |
 | **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>🔴 아래 **자동 메모리**와 **다른 것** · 🔴 **`directives` 로 개명이 결정됐다** | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
+| **directives 자산** | 🟢 **현행 이름** — 위 «memory 자산» 의 개명 결과(2026-07-30 이행). 실체·배포 방식은 **그대로**이고 이름만 바뀌었다.<br>개명 근거: 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
 | **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md) |
 | **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md) |
 | **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md) |
 | **merge-block** | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 | [SyRS SR-03](SyRS/SyRS.md) |
-| **마커** | merge-block 의 경계 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/memory_sharing_isolation.md) |
+| **마커** | merge-block 의 경계 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md) |
 | **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](System_Design/typed_manifest_design.md) |
 | **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md) |
 | **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md) |
@@ -40,9 +41,9 @@ status: reviewed
 | **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md) |
 | **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md) |
 | **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>🔴 위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md) |
-| **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/memory_sharing_isolation.md) |
-| **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/memory_sharing_isolation.md) |
-| **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/memory_sharing_isolation.md) |
+| **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/shared_asset_isolation.md) |
+| **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/shared_asset_isolation.md) |
+| **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/shared_asset_isolation.md) |
 
 ## 3. 프로필·이식
 
@@ -76,6 +77,11 @@ status: reviewed
 ---
 
 ## 변경이력
+
+- **2026-07-30 (3차)** — 개명 이행으로 §1 에 **`directives 자산`** 을 추가했다.
+  🔴 **옛 «memory 자산» 항목은 지우지 않았다** — 이 문서는 **누적형**이라 기존 항목이 불변이다(체계 §5.2).
+  대신 새 항목에 *"위 «memory 자산» 의 개명 결과"* 를 명시해 둘을 잇는다.
+  옛 이름으로 찾는 사람이 여전히 있으므로 **두 항목이 함께 있는 것이 맞다.**
 
 - **2026-07-30 (2차)** — `memory` 용어를 **두 항목으로 갈라 등재**했다.
   §1 에 **memory 자산**(사람이 쓰는 지침 · manifest 자산), §2 에 **자동 메모리**(AI 가 쓰는 파일 기억).

@@ -9,6 +9,11 @@ source:
 
 # `ai_agent_skills/documents` 문서 체계 마이그레이션 — 계획서
 
+> 🔴 **파일명 노후 (2026-07-30)** — 본문 표의 `Analysis/memory_sharing_isolation.md` 는
+> **`Analysis/shared_asset_isolation.md`** 로 개명됐다.
+> 본문은 **그때의 이동 기록이므로 고치지 않는다**(체계 §5.3 (b)).
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+
 > [!IMPORTANT]
 > **수명주기: 박제** · **상태: 완료 (2026-07-29)** — 아래 §11 결과.
 > 계획과 결과가 달라진 부분은 §11 에 적었다. **계획 본문은 그때의 판단이므로 고치지 않는다**(`[21]`·`[27]`).

@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-07-30** **`memory` → `directives` 개명 이행 완료** — manifest·디렉터리·문서 15곳 · 박제 배너 7개 · 배포 검증 통과 → [계획·결과](Works/memory_rename/implementation_plan.md)
+
 - **2026-07-30** `memory` 용어 충돌 **판정 완료** — `directives` 로 개명 결정(이행은 예정 9번) → [ADR-0002](Decisions/0002_memory_asset_rename.md)
 
 - **2026-07-30** 문서 체계 **v7.12** — 수명주기 **구역 규격화** · **박제 정정 절차(§5.3)** 신설 · `type`→수명주기 유도(§4.2.2) · 검사 W4·L1·L3 · **작성예시 441행 분리** → [walkthrough](Works/doc_system_refactor/walkthrough.md)
@@ -43,7 +45,7 @@ status: reviewed
 - **2026-07-28** 문서 체계 **v7~v7.4** 확정 (일반 가이드화 · glossary/metrics 생성 규정 · task 3층 · 작업공간 단위 문서)
 - **2026-07-27** 작업방식 프로필 이식 체계 구축 → [walkthrough](Works/workspace_profile_portability/walkthrough.md)
 - **2026-07-19** `change-contract` 스킬 설계·구현 → [ADR-0001](Decisions/0001_change_contract_design.md)
-- **2026-06-19** 메모리 공유·격리 분석 → [분석](Analysis/memory_sharing_isolation.md)
+- **2026-06-19** 메모리 공유·격리 분석 → [분석](Analysis/shared_asset_isolation.md)
 - **2026-06-14** 배포 파이프라인 3개 CLI 실구동 검증 → [시험 결과](Integration_Test/results/2026-06-14.md)
 - **2026-06-14** stale 배포물 정리 이슈 대응 → [walkthrough](Works/stale_cleanup/walkthrough.md)
 - **2026-06-13** Antigravity 스킬 등록 → [walkthrough](Works/register_antigravity_skill/walkthrough.md)
@@ -64,8 +66,8 @@ status: reviewed
 | 6 | **W2 모호 폭 문자** — 🔴 **31건**(2026-07-30 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>이전 «48건» 중 **17건은 구조적 오탐**이었고 v7.12 검사기 개정으로 사라졌다 → [경위](Works/doc_system_refactor/walkthrough.md) |
 | 7 | `check_docs.py` 를 **다른 프로젝트**에 적용 | 미검증 — `--root ../triangle_game` |
 | 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다 |
-| **9** | 🔴 **ADR-0002 이행** — `memory` 자산·디렉터리를 **`directives`** 로 개명 | 없음 — 착수 가능. [ADR-0002](Decisions/0002_memory_asset_rename.md) 가 **결정·파급·이행 6단계**를 갖는다.<br>🔴 **박제 문서 8개 파일에 노후 배너**(체계 §5.3 (b))를 빠뜨리면 없는 경로를 가리킨다 |
-| 10 | §4.9 v7.10 **상위 링크 판정 보강** — *"설계 변경"* 제3의 경우 | **사건 트리거**: 사례 **2/3**(2026-07-30 v7.12 · ADR-0002).<br>1건 더 나오면 착수한다 |
+| 9 | §4.9 v7.10 **상위 링크 판정 보강** — *"설계 변경"* 제3의 경우 | **사건 트리거**: 사례 **3/3 도달**(v7.12 · ADR-0002 · memory_rename 이행). **착수 가능** |
+| 10 | 🆕 규격 밖 frontmatter 필드 **`lifecycle:` 정리** — **2개 파일** | 없음 — 착수 가능. `Analysis/output_format_token_cost.md`(`immutable`) · `Reference/claude_memory_system.md`(`living`).<br>§4.2 목록 밖이고 §4.2.2 의 `type` 유도와 **중복**이다. 검사기 `F2` 는 `status` 만 보므로 잡지 못한다 → [경위](Works/memory_rename/implementation_plan.md) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).
@@ -73,6 +75,11 @@ status: reviewed
 ---
 
 ## 변경이력
+
+- **2026-07-30 (4차)** — 예정 9번(개명 이행)을 **같은 날 완료**해 §2 로 옮겼다.
+  §4.9 판정 보강이 **사건 트리거 3/3 에 도달**해 예정 9번으로 올라왔다(사례: v7.12 · ADR-0002 · 이행).
+  이행 중 발견한 **규격 밖 frontmatter 필드 `lifecycle:`** 를 예정 10번으로 새로 등록했다 —
+  §4.2 목록 밖이고 §4.2.2 의 `type` 유도와 중복인데 **검사기가 잡지 못한다**(`F2` 는 `status` 만 본다).
 
 - **2026-07-30 (3차)** — 예정 9번의 **분석을 완료**해 §2 로 옮기고, 그 자리를 **이행 항목**으로 바꿨다.
   결론은 **개명한다**(`memory` → `directives`)이고 정본은 [ADR-0002](Decisions/0002_memory_asset_rename.md) 다.

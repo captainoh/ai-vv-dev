@@ -50,7 +50,7 @@ if ($Prune -and -not $DryRun) {
   Write-Head "[1/4] prune 미리보기 (해당 없음)"
 }
 
-# --- 2) 배포 (§1: install.ps1 단일 호출로 codex junction / gemini copy / memory merge-block / transform) ---
+# --- 2) 배포 (§1: install.ps1 단일 호출로 codex junction / gemini copy / directives merge-block / transform) ---
 Write-Head "[2/4] 배포 (install.ps1)"
 $deployArgs = @{}
 if ($DryRun) { $deployArgs['DryRun'] = $true }

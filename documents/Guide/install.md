@@ -1,0 +1,205 @@
+---
+type: guide
+updated: 2026-07-30
+status: reviewed
+source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
+---
+
+# 설치 — 사전 준비부터 새 장치 부트스트랩까지
+
+| 항목 | 내용 |
+|------|------|
+| **이 문서가 답하는 것** | *"새 장치에서 어떻게 설치하나"* |
+| **답하지 않는 것** | 🔴 **왜 그렇게 하는가** — `SyRS`·`Decisions` 가 정본이다(체계 §3.8) |
+| **다음 문서** | 설치 후 확인은 [verify.md](verify.md) · 일상 운용은 [workflow.md](workflow.md) |
+| **수명주기** | **갱신** — 명령·버전이 바뀌면 고친다 |
+
+> **처음 이 저장소를 받았다면** 이 문서를 **위에서 아래로** 한 번 따라가면 된다.
+> 각 단계는 **`-DryRun` 을 먼저** 돌려 계획을 보고 실행하기를 권한다.
+
+---
+
+## 1. 사전 준비 — 하나라도 없으면 멈춘다
+
+### 1.1 확인 명령
+
+```powershell
+git --version                               # 필수
+pwsh -v                                     # 필수 — 7.0 이상 (§1.3 주의)
+claude --version                            # 필수 — Claude Code CLI
+node -v                                     # 필수 — MCP 서버가 npx 로 실행된다
+python --version                            # 필수 — 배포기의 변환 핸들러가 사용
+Get-Module -ListAvailable powershell-yaml   # 필수 — 없으면 아래 설치
+```
+
+부족한 것 설치:
+
+```powershell
+Install-Module powershell-yaml -Scope CurrentUser
+winget install --id=astral-sh.uv -e         # 선택 — mcp-video 를 쓸 때만
+```
+
+### 1.2 필수 패키지 — 무엇에 쓰이나
+
+| 패키지 | 쓰이는 곳 |
+|---|---|
+| **Git** | repo clone / pull |
+| **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 |
+| **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — **없으면 즉시 에러** |
+| **Python 3.x** | 스킬 `scripts/` 실행 |
+| *(mac/linux)* **bash + yq** | `install.sh` 실행 + YAML 파싱 |
+
+**설치 예**
+
+```powershell
+# Windows
+winget install --id Git.Git -e
+winget install --id Microsoft.PowerShell -e
+winget install --id Python.Python.3.12 -e
+Install-Module powershell-yaml -Scope CurrentUser
+git --version; pwsh --version; python --version
+```
+
+```bash
+# macOS
+brew install git python yq
+git --version && python3 --version && yq --version
+```
+
+### 1.3 🔴 PowerShell 버전 주의
+
+- `install.ps1` 은 **5.1 에서도** 돈다.
+- `bootstrap_profile.ps1` 은 **7.0 이상**이 필요하다 — 설정 병합에 `ConvertFrom-Json -AsHashtable`(6.0+ 전용)을 쓴다.
+- Windows 기본 `powershell.exe` 는 5.1 이므로 **반드시 `pwsh`** 로 실행한다.
+
+### 1.4 대상 AI CLI — 최소 1개
+
+배포는 `local.config.yaml` 의 `enabled: true` 인 CLI 에만 수행된다.
+
+| CLI | 배포 방식 | 설치 / 확인 |
+|---|---|---|
+| **Claude Code** | 플러그인 | `npm install -g @anthropic-ai/claude-code` → `claude --version` |
+| **Codex** | junction | 공식 안내 → `codex --version` |
+| **Antigravity** | copy | 공식 안내 |
+
+> **CLI 자체의 설치는 범위 밖이다** → [SR-25 계열](../SyRS/SyRS.md#3--경계--하지-않는-것-원천-readmemd-범위-밖--handovermd-2).
+> 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
+> Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
+
+### 1.5 선택 — 특정 스킬 전용
+
+| 패키지 | 필요 스킬 | 없을 때 |
+|---|---|---|
+| **Pandoc** *(PATH)* | `pandoc-slide-optimizer` | PPTX 미생성(마크다운 최적화는 동작) |
+| **python-pptx** | `pandoc-slide-optimizer` | 간격 후처리만 **graceful skip** |
+
+```powershell
+winget install --id JohnMacFarlane.Pandoc -e    # Windows
+pip install python-pptx
+```
+
+```bash
+brew install pandoc                             # macOS
+pip3 install python-pptx
+```
+
+> **작업공간 경로는 자유다.** `${WORKSPACE_ROOT}` 로 치환되므로 어디에 두어도 된다.
+> 다만 경로에 공백이 있으면 명령에서 따옴표로 감싼다.
+
+---
+
+## 2. 스킬·에이전트·명령 배포
+
+```powershell
+git clone https://github.com/captainoh/ai_agent_skills.git
+cd ai_agent_skills
+
+pwsh install/install.ps1 -DryRun     # 변경 없이 계획만
+pwsh install/install.ps1             # 실제 배포 (junction/copy/merge-block/transform)
+pwsh install/install.ps1 -Validate   # 무결성 점검
+```
+
+- macOS / Linux: `bash install/install.sh` (symlink 사용)
+- 배포 모드별 동작은 [설계 문서](../System_Design/typed_manifest_design.md) §배포 모드 정의가 정본이다
+
+---
+
+## 3. Claude — 플러그인 등록 (최초 1회)
+
+🔴 **반드시 `marketplace add` → `install` 순서**다. 1단계를 건너뛰면
+`'ai-agent-skills' not found in any marketplace` 오류가 난다.
+
+```text
+/plugin marketplace add <repo-경로>
+/plugin install ai-agent-skills
+```
+
+- `<repo-경로>` 는 clone 한 실제 경로로 바꾼다(예: `D:\AI_WorkSpace\ai_agent_skills`)
+- Claude 의 skills·agents·commands 는 **플러그인 번들로 로드**되므로 `~/.claude/` 에 junction 을 만들지 않는다(중복 로드 방지)
+- `install.ps1` 은 Claude 에 대해 **`CLAUDE.md` merge-block 만** 수행한다
+- 이후 편집·신규 추가는 **`/reload-plugins`** 만으로 반영된다 → [workflow.md](workflow.md)
+
+---
+
+## 4. 작업방식 프로필 적용 (선택)
+
+위 `install.ps1` 은 **스킬·에이전트·명령어**를 배포한다.
+작업 원칙·출력 스타일·모델·MCP 구성까지 재현하려면 이어서 실행한다.
+
+```powershell
+pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -DryRun
+pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로>
+pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validate
+```
+
+| 옵션 | 뜻 |
+|------|-----|
+| `-WorkspaceRoot` | **필수**. 작업공간 루트. `${WORKSPACE_ROOT}` 치환값 |
+| `-DryRun` | 변경 없이 계획만 출력 |
+| `-SkipMcp` | MCP 등록 건너뜀 |
+| `-Validate` | 적용 결과 점검 |
+
+### 4.1 알아 둘 동작
+
+- **멱등이다.** 여러 번 돌려도 안전하고 바뀐 것이 없으면 `skip` 만 출력한다.
+- `CLAUDE.md`·`GEMINI.md` 는 **merge-block** 으로 주입한다 — 마커 **안**(작업 원칙)만 교체하고
+  마커 **밖**(변경이력·부록 A·CLI 고유 메모)은 손대지 않는다.
+  원칙을 고치려면 `profiles/workspace/CLAUDE.template.md`(SSOT)를 고치고 다시 실행한다.
+- **권한 목록(`permissions.allow`)은 이식하지 않는다** → [SR-21](../SyRS/SyRS.md)
+- **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/SyRS.md).
+  프로젝트 소스를 함께 옮기지 않은 장치에서는 그것이 **정상이다**.
+
+---
+
+## 5. 다음 단계
+
+| 하고 싶은 것 | 볼 곳 |
+|---|---|
+| **제대로 됐는지 확인** | [verify.md](verify.md) |
+| 안 될 때 | [verify.md](verify.md) §문제 해결 |
+| 일상 편집 → 동기화 | [workflow.md](workflow.md) |
+| 무엇을 안 받는지 | [SyRS §3 경계](../SyRS/SyRS.md) |
+
+---
+
+## 변경이력
+
+- **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
+  원천은 **`HANDOVER.md` §3·§4 · 저장소 루트 `README.md` §부트스트랩·§프로필 적용·§Claude ·
+  설계 문서 §5.0·§5.1** 이다.
+  🔴 **근거는 옮기지 않고 `SyRS` 링크로 바꿨다**(체계 §3.8: *"`Guide` 에는 «왜» 를 쓰지 않는다"*) —
+  권한 목록·MCP 건너뛰기의 이유가 그것이다.
+
+---
+
+## 용어 요약표 (`[17]`)
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 부트스트랩 | 새 장치에서 처음부터 환경을 세우는 일 |
+| 멱등(idempotent) | 여러 번 실행해도 결과가 같은 성질 |
+| merge-block | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 |
+| junction | Windows 폴더 링크. 원본을 고치면 즉시 반영된다 |
+| `-DryRun` | 실제로 바꾸지 않고 **무엇을 할지만** 출력하는 모드 |
+| graceful skip | 선택 패키지가 없을 때 **오류 없이 그 단계만 건너뛰는** 동작 |
+| SR-NN | `SyRS` 의 요구 식별자. 이 문서의 *"왜"* 는 거기 있다 |

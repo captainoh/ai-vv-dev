@@ -12,6 +12,7 @@ status: reviewed
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
+- **2026-07-30 (rev.21, Claude Opus 5)**: 🔴 **이 설계도는 절반이었다 — «적용기»가 한 번도 나오지 않았다**(`profile_layer_upstream`). `profiles`·`bootstrap_profile` grep 결과 **0건**. §1~§12 는 전부 배포기(`install.ps1`) 이야기이고, 실행 경로가 둘이라는 사실이 설계도에 없었다. **§13 신설** — 배포기↔적용기 구조 대비 · 적용 4단계와 각 단계의 설계 제약 · **규약 3층** · **마커 2종**의 근거 · **치환 순서 제약**(YAML 은 파싱 «후») · 멱등 장치 2개 · 검증 상태(V8·V9 미완). **담지 않은 것** — *"왜 배포가 아닌가"*(→ [`profiles/README.md`](../../profiles/README.md)) · 절차(→ [`Guide/install.md`](../Guide/install.md)) · 이식 제외(→ [`SyRS §3`](../SyRS/SyRS.md)). 🔴 **§3 디렉터리 구조에서 실재하는 항목 6개가 빠져 있었다** — `profiles/`·`scripts/`·`packaging/`·`documents/`·`CLAUDE.md`·`local.config.example.yaml`, 그리고 `install/` 은 **4파일 중 2개만** 적혀 있었다(`bootstrap_profile.ps1`·`sync_all.ps1` 누락). §4 는 **배포 모드가 6종인데 5종만** 있었다 — **`none` 행과 `profiles` 규칙을 추가**했다. 🔴 **`none` 누락이 `profiles/` 누락의 원인이다** — *"배포되지 않는 자산"* 이라는 범주가 표에 없어 그것을 적을 자리도 없었다. **§0 요약의 `Memory` 를 `Directives` 로 정정**(rev.18 이 6곳을 고칠 때 놓친 7번째). 요구 쪽 반영은 [`SyRS`](../SyRS/SyRS.md) SR-08·09·14~16.
 - **2026-07-30 (rev.20, Claude Opus 5)**: **§2·§9·§10·§11·§12 에서 «설계가 아닌 것»을 각자의 정본으로 보냈다** (`sdd_decomposition` 3단계). **605행 → 385행**(-36% · 63 KB → 35 KB). 🔴 **이 문서에 5종이 섞여 있었다** — ADR(§2·§11·§12.1·§12.3) · 경계(§9) · Reference(§10.1) · 시험 결과(§10.3·§12.3.1) · 절차(§10.4). 보낸 곳: **ADR-0003~0006** 신설 · 경계 → [`SyRS §3`](../SyRS/SyRS.md) · 실측 자료 → [`Reference/`](../Reference/codex_structure.md) · 검증 결과 → [`results/2026-06-14.md`](../Integration_Test/results/2026-06-14.md). **삭제한 것** — §10.1 은 `Reference/` 와 중복이며 그 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../Decisions/0005_codex_agent_toml.md) 가 TOML 로 정정한 낡은 정보**였다. §10.3·§10.4 는 `results` 가 이미 대체했다(그쪽 §3.1 이 *"§10.4 전부 완료"*). §12.2 는 `codex_structure.md` 와 중복. **남긴 것** — 구조(§3)·스키마(§4)·Workflow 설계 관점(§5)·버전관리(§6)·마이그레이션(§7)·한계(§8)·**호환성 판정(§10.1)**·`copy` 모드와 transform 정책(§11)·**배포 매트릭스(§12.5→§12)**. 🔴 **§12 매트릭스의 자산명을 `memory` → `directives` 로 정정**했다([ADR-0002](../Decisions/0002_memory_asset_rename.md) 미반영분). 원문자 `④⑤⑥` 는 ADR 로 옮길 때 `(4)(5)(6)` 으로 고쳤다(§0.1).
 - **2026-07-30 (rev.19, Claude Opus 5)**: **§5 Workflow 를 `Guide/` 로 넘기고 설계 관점만 남겼다** (`guide_extraction` 3단계). **199행 → 67행**(문서 736 → 604행 · 73 KB → 62 KB). 🔴 **이 절은 SDD 가 담을 것이 아니었다** — 절차이며, 그 목록 중 **재배포 트리거 5항목은 저장소 루트 `README.md` 와 문자 그대로 중복**되어 `ADR-0002` 개명에서 **양쪽을 다 고쳐야 했다**. 남긴 것은 넷이다 — (1) **필수 패키지의 근거**(코드 추적용. 설치 명령은 Guide) (2) **`install.ps1` 내부 동작·스위치**(배포기가 무엇을 하는가) (3) **transform 단방향 원칙** (4) **신규 CLI 추가의 설계상 고려사항** — 🔴 *"스키마를 고치지 않아도 되는가"* 는 §2.4 타입형 manifest 채택의 **검증 기준**이므로 설계에 남는다. 정본: [Guide/install.md](../Guide/install.md) · [workflow.md](../Guide/workflow.md) · [verify.md](../Guide/verify.md). 옮기다 흘린 `local.config.yaml` 생성 단계는 Guide 에 보충했다.
 - **2026-07-30 (rev.18, Claude Opus 5)**: **자산 `memory` → `directives` 개명 반영**. manifest 자산 `id`·`src`·`overlay` 와 디렉터리 트리(§구조)·배포 모드 표(`merge-block` 사용 자산)·재배포 트리거 목록·Claude 행 각주 총 **6곳**을 새 이름으로 고쳤다. 개명 근거는 충돌이 아니라 **이름-내용 불일치** — 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다([ADR-0002](../Decisions/0002_memory_asset_rename.md)). **설계 자체는 바뀌지 않았다**(자산 종류·mode·배포 대상 동일) — 바뀐 것은 이름뿐이다. 검증: `install.ps1 -DryRun` 이 `rule 'directives' (mode=merge-block)` 로 **같은 3 CLI 대상**(AGENTS.md·GEMINI.md·CLAUDE.md)을 잡고 `-Validate` 통과.
@@ -37,7 +38,8 @@ status: reviewed
 
 ## 0. 한눈에 보기 (요약)
 
-- **목표**: Claude Code · Antigravity · Codex 3개 AI CLI의 **본인 소유** Skill/Agent/Command/Memory를 단일 Git 저장소에서 버전관리하고 장치 간 동기화한다.
+- **목표**: Claude Code · Antigravity · Codex 3개 AI CLI의 **본인 소유** Skill/Agent/Command/**Directives**(옛 `Memory` — [ADR-0002](../Decisions/0002_memory_asset_rename.md))를 단일 Git 저장소에서 버전관리하고 장치 간 동기화한다.
+- 🆕 **실행 경로가 둘이다**: **배포기**(`install.ps1` — 파일을 놓는다) · **적용기**(`bootstrap_profile.ps1` — 병합·치환·명령 실행). 놓기만 해선 반영되지 않는 자산(설정 patch·MCP 선언·작업 원칙)이 있어 나뉜다 → **§13**
 - **채택 구조**: **방식2(공통 디렉터리 / 단일 소스) + 타입형 manifest**. CLI별 복제(방식1)는 드리프트·멀티마스터 문제로 기각.
 - **배포**: 동일 포맷 자산은 **Junction**(즉시 반영, 관리자 권한 불필요), 단일파일 룰은 **merge-block**, 포맷이 다른 자산만 **transform 핸들러**(단방향·온디맨드·git 커밋).
 - **manifest**: 평면 경로표가 아닌 **`경로 + mode + handler + 조건 + 필드정책`** 타입형 선언. 차이의 약 80%를 선언만으로 흡수, 나머지는 핸들러 위임.
@@ -108,11 +110,25 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 │   └── agent_md_to_codex_toml/        # Claude agent(md) → Codex 커스텀 에이전트(TOML) 변환기 (handler.ps1)
 ├── overrides/                         # 특정 스킬이 특정 CLI에서만 달라야 할 때(예외적)
 │   └── <cli>/<skill_name>/SKILL.md
+├── profiles/                          # ★ 작업방식 프로필 — 🔴 배포 대상이 아니다(mode: none)
+│   ├── workspace/CLAUDE.template.md   # 작업 원칙 전문 (SSOT) — 작업공간 루트에 merge-block 주입
+│   ├── claude/settings.patch.json     # 전역 설정 patch (병합용 — 전체 복사 아님)
+│   ├── claude/settings.local.patch.json # 작업공간 설정 patch (출력 스타일)
+│   ├── mcp/servers.yaml               # MCP 선언 — `${WORKSPACE_ROOT}` 플레이스홀더
+│   └── memory_policy.md               # 자동 메모리 운영 규칙(읽기 전용 규약)
 ├── install/
 │   ├── install.ps1                    # Windows 배포기 (Junction/merge/transform, 멱등)
 │   ├── install.sh                     # macOS/Linux 배포기 (symlink)
+│   ├── bootstrap_profile.ps1          # ★ 프로필 «적용기» — 배포기와 다른 실행 경로 (§13)
+│   ├── sync_all.ps1                   # 배포 + 검증 원클릭
 │   └── lib/                           # 타깃 해석·검증 공통 함수
+├── scripts/
+│   └── check_docs.py                  # 문서 무결성 검사기 (배포 대상 아님 — 저장소 자체 도구)
+├── packaging/gemini/plugin.json       # Antigravity 플러그인 등록 메타 (copy-file 대상)
+├── documents/                         # 요구·설계·결정·절차 — 문서 지도는 documents/README.md
 ├── manifest.yaml                      # ★ 타입형 선언 (무엇을→어디로→어떻게)
+├── local.config.example.yaml          # 장치별 override 예시 → local.config.yaml (gitignored)
+├── CLAUDE.md                          # 이 저장소 작업 지침 + §1 불변식
 ├── .claude-plugin/                    # ★ Claude 플러그인 패키징 (rev.2)
 │   ├── plugin.json                    # name·description·semver version (Claude 네이티브)
 │   └── marketplace.json               # git source(ref+sha)로 자기 자신을 플러그인으로 등록
@@ -194,6 +210,14 @@ rules:
     mode: merge-block
     markers: { begin: "# >>> ai_agent_skills >>>", end: "# <<< ai_agent_skills <<<" }
     overlay: { claude: directives/claude.partial.md, gemini: directives/gemini.partial.md, codex: directives/codex.partial.md }
+
+  # 🆕 [적용 대상] 배포기가 «의도적으로» 지나친다. 파일을 놓는 것만으로 반영되지 않는 자산이다.
+  #   경계와 이유는 §13 · profiles/README.md 가 갖는다.
+  - id: profiles
+    src: profiles/
+    map: {}                            # 배포 대상 없음
+    mode: none
+    note: "install.ps1 비대상. install/bootstrap_profile.ps1 의 입력."
 ```
 
 ### 배포 모드 정의
@@ -204,6 +228,12 @@ rules:
 | `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
 | `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
 | `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
+| 🆕 **`none`** | 🔴 **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **§13**) | 불필요 |
+
+> 🔴 **`none` 은 «선언하지 않은 것» 과 다르다.**
+> 선언에서 빼면 *"등록을 잊었나"* 와 구별되지 않는다.
+> `mode: none` 은 **«배포하지 않기로 결정했다»** 를 기계가 읽을 수 있게 남긴 것이다 —
+> `-Validate` 가 미등록 자산을 찾을 때 이 항목을 **누락으로 오탐하지 않는** 근거가 된다.
 
 ---
 
@@ -384,3 +414,99 @@ pwsh install/install.ps1
 - **Antigravity 의 `agents` 가 «—» 인 이유**: 정적 에이전트 파일을 폐기하고 **런타임 동적 오케스트레이션**으로 갔다.
   우리 `agents/` 를 Antigravity 대상에서 제외한 설계가 정확하다.
 - **자산명 `directives`**: 옛 이름은 `memory` 였다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md)
+
+---
+
+## 13. 🆕 프로필 «적용기» 아키텍처 — 두 번째 실행 경로
+
+> **이 절이 없어서 설계도가 절반이었다.** §1~§12 는 전부 **배포기**(`install.ps1`) 이야기다.
+> 이 저장소에는 실행 경로가 **둘** 있다.
+>
+> | 무엇 | 정본 |
+> |---|---|
+> | **왜** 배포가 아니라 적용인가 | [`profiles/README.md`](../../profiles/README.md) — 여기 옮겨 적지 않는다 |
+> | **무엇을** 만족해야 하나 | [`SyRS`](../SyRS/SyRS.md) SR-08·09·13~16 |
+> | 실행 **절차·명령** | [`Guide/install.md`](../Guide/install.md) |
+>
+> 이 절이 갖는 것은 **구조**다 — 무엇이 무엇을 입력으로 받고, 어떤 제약이 설계에 박혀 있는가.
+
+### 13.1 배포기 ↔ 적용기 구조 대비
+
+| | **배포기** `install.ps1` | **적용기** `bootstrap_profile.ps1` |
+|---|---|---|
+| 입력 | `manifest.yaml` + 자산 폴더 | `profiles/` (manifest 는 `mode: none` 으로 지나침) |
+| 대상 경로 | CLI 글로벌 루트 (**고정**) | 작업공간 루트 (**가변** — 인자로 받는다) |
+| 하는 일 | 파일을 **놓는다** | 병합 · 치환 · **명령 실행** |
+| 결과 확인 | 파일이 그 자리에 있나 | 설정 **키**가 있나 · MCP 가 **연결되나** |
+| 왜 나뉘나 | — | 놓기만 해선 반영되지 않는 자산이 있다 (SR-08) |
+
+🔴 **한쪽으로 합치지 않은 이유**: 적용기는 **되돌리기 어려운 일**(남의 설정 파일 병합, 외부 명령 실행)을 한다.
+배포기는 자산을 지우고 다시 깔면 복구된다. **위험 등급이 다른 것을 한 명령에 묶으면 `-DryRun` 의 뜻이 흐려진다.**
+
+### 13.2 적용 4단계와 각 단계의 설계 제약
+
+`0` 은 사전 점검이므로 번호 밖이다.
+
+| 단계 | 무엇 | 🔴 설계 제약 |
+|---|---|---|
+| **0** | 사전 점검 | PowerShell 7 을 **명시 요구**(`#requires`) — JSON 병합에 `-AsHashtable`(6.0+)이 필요하다. 5.1 에서 `PSCustomObject` 를 재귀 병합하는 코드는 길고 깨지기 쉬워 **실패를 이른 시점으로 당긴다**(SR-12) |
+| **1** | 전역 설정 | `~/.claude/settings.json` 에 **patch 병합**. 🔴 `~/.claude.json` 은 **직접 쓰지 않는다** — `machineID`·`userID`·`oauthAccount` 가 같은 파일에 있어 오염 위험(SR-20) |
+| **2** | 작업공간 설정 | `<workspace>/.claude/settings.local.json` — **작업공간 단위** 값(출력 스타일)이라 전역과 섞지 않는다 |
+| **3** | 작업 원칙 | **merge-block 주입**, 대상 **2개 파일**(`CLAUDE.md`·`GEMINI.md`) — SR-09. 최초 실행에만 **사용자 소유 뼈대**(변경이력·부록 A)를 만들고 이후엔 마커 구간만 교체 |
+| **4** | MCP | 🔴 반드시 `claude mcp add` **명령을 경유**한다. `enabled: false` 인 선언은 **건너뛴다** — 장치 종속 값이 필요한 서버는 사용자가 직접 등록(SR-24) |
+| 끝 | 잔여 안내 | 슬래시 명령은 CLI 세션 안에서만 동작해 **스크립트가 실행할 수 없다** → 목록으로 알린다(SR-16) |
+
+**옵션**: `-WorkspaceRoot`(필수) · `-DryRun` · `-SkipMcp`(SR-15) · `-Validate`(SR-13).
+
+### 13.3 규약 3층 — 같은 원칙을 왜 세 곳에 두나
+
+**중복이 아니다. 로드 시점과 분량이 다르다.**
+
+| 층 | 무엇 | 언제 읽히나 | 분량 |
+|---|---|---|---|
+| **전역** `directives/common.md` | 요약 | **모든 세션** | 짧게 — 매 세션 토큰을 쓴다 |
+| **작업공간** `profiles/workspace/CLAUDE.template.md` | 전문 | 이 작업공간 세션 | 길어도 된다 |
+| **repo** 각 프로젝트 `CLAUDE.md` | 프로젝트 고유 | 그 저장소 작업 | 그 프로젝트 것만 |
+
+🔴 **전문을 전역에 두면 모든 세션이 그 비용을 낸다.**
+반대로 전역에 아무것도 없으면 작업공간 밖에서 규약이 사라진다.
+그래서 **전역은 «있다는 것을 알리는» 요약**이고, 전문은 작업공간 층이 갖는다.
+
+- 배포 방식도 층마다 다르다 — 전역은 **배포**(`merge-block`, 3개 CLI), 작업공간은 **적용**(가변 경로)
+
+### 13.4 마커가 2종인 이유
+
+| 마커 | 관리 대상 | 형식 |
+|---|---|---|
+| `# >>> ai_agent_skills >>>` | **전역** 규약 (`directives`) | 주석 기호 — 대상 파일이 여러 형식 |
+| `<!-- >>> ai_agent_skills profile >>> -->` | **작업공간** 작업 원칙 | HTML 주석 — 마크다운에서 **화면에 보이지 않는다** |
+
+🔴 **일부러 다르게 뒀다.** 같으면 두 배포 경로가 **서로의 구간을 자기 것으로 오인해 덮어쓴다.**
+
+### 13.5 치환 순서 제약 — 형식마다 다르다
+
+**§5.3(transform 은 단방향)과 같은 층의 설계 원칙이다.** 코드 주석에만 두면 다음 형식을 추가할 때 다시 밟는다.
+
+| 대상 | 치환 시점 | 왜 |
+|---|---|---|
+| **YAML** | 🔴 **파싱한 «뒤»** — 자료구조 순회 | 텍스트 단계에서 Windows 경로를 끼우면 그 값이 **YAML 문법으로 해석된다.** `"C:\Users\..."` 의 `\U` 가 8자리 유니코드 이스케이프로 읽혀 파싱이 깨진다(실제 발생) |
+| **JSON** | 텍스트 단계에서 가능 | 치환 함수가 백슬래시를 `\\` 로 이스케이프해 같은 함정을 피한다 |
+| **마크다운** | 텍스트 단계 | 문법 해석이 없다 |
+
+**멱등을 지키는 장치 2개** (SR-04):
+
+- **파일 쓰기는 «있는 그대로»** — `Set-Content` 는 값 끝에 개행을 **자동으로 덧붙인다.**
+  쓴 직후 다시 읽어 원본과 비교하면 한 글자가 달라 **매번 «변경됨»** 이 되어 멱등이 깨진다(실제 발생).
+  JSON 쪽은 파싱→재직렬화 결과끼리 비교하므로 이 문제가 드러나지 않는다.
+- **patch 병합은 재귀** — `patch` 가 `base` 를 덮되 `base` 의 다른 키는 보존한다.
+  `$` 로 시작하는 키(`$comment`)는 **주석이므로 병합 대상에서 뺀다** — 선언 파일에 설명을 달 수 있게 하는 장치다.
+
+### 13.6 검증 상태
+
+| | 무엇 | 상태 |
+|---|---|---|
+| V1~V7 | 병합·주입·치환·멱등 | 🟢 통과 |
+| **V8** | **음성 검증** — 이식하지 않기로 한 것이 넘어가지 않는가 | 🔴 **미완 — 새 장치가 필요하다** |
+| **V9** | 새 장치에서 규약이 실제로 로드되는가 | 🔴 **미완 — 새 장치가 필요하다** |
+
+세부는 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) 가 갖는다.

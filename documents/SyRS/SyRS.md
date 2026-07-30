@@ -30,7 +30,9 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | `README.md` §**범위 밖** | **경계 조건** — 무엇을 하지 않는가 (SR-20 계열) |
 | ~~`HANDOVER.md` §2 「못 받는 것」~~ | **경계 조건** — 같은 성질이나 **최초 작성 때 원천 목록에서 빠졌다**(SR-26 이 그 결과).<br>🔴 **그 파일은 2026-07-30 삭제됐다** — 내용은 루트 `README`·`Guide/`·이 문서로 분산됐다. `source:` 에서도 제외했다 |
 | `manifest.yaml` · `install/install.ps1` | 배포 대상·모드 (SR-01~04) |
-| `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05) |
+| `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05 · 🆕 SR-08·09·13·15·16) |
+| 🆕 `profiles/` (6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14) |
+| 🆕 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14) · 수동 잔여 안내(SR-16) |
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구 |
 
 ---
@@ -46,6 +48,13 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-05** | **새 장치에서 규약·설정·MCP 를 재현**할 수 있다 | `bootstrap_profile.ps1 -Validate` 통과 |
 | **SR-06** | 원본에서 **사라진 배포물을 정리**할 수 있다(stale) | `-Prune` 이 삭제 후보를 먼저 보여주고 지운다 |
 | **SR-07** | **실제로 바꾸기 전에 계획을 보여줄 수 있다** | `-DryRun` 출력과 실행 결과가 일치 |
+| 🆕 **SR-08** | **일부 자산은 «배포» 가 아니라 «적용» 이다.** 파일을 놓는 것만으로 반영되지 않는 것(설정 병합·명령 실행·가변 경로)은 **별도 경로**로 처리한다 | `bootstrap_profile.ps1` 이 4단계를 모두 수행 — [SDD §13](../System_Design/typed_manifest_design.md) |
+| 🆕 **SR-09** | **같은 작업 원칙을 여러 CLI 의 로드 파일에 동시 주입**한다 | `CLAUDE.md`·`GEMINI.md` 의 마커 구간 내용이 **서로 같은가** |
+
+> **SR-09 가 왜 별도 요구인가** — 수동 동기화가 **실제로 실패한 이력**이 있다.
+> 2026-07-24 에 `CLAUDE.md` 에 추가한 `[21]` 스냅샷 예외가 `GEMINI.md` 에는 반영되지 않은 채
+> 한 달 가까이 갈라져 있었다. **"두 파일을 잘 맞추자"는 규율로는 지켜지지 않는다** —
+> 하나의 템플릿에서 **동시에 주입**해야 한다.
 
 ## 2. 품질 요구 — 어떻게 해야 하나
 
@@ -54,7 +63,22 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-10** | 🔴 **절대경로를 스크립트에 하드코딩하지 않는다.** 장치마다 경로가 다르다 | 소스에 사용자 홈 경로 문자열이 없는가 |
 | **SR-11** | **파괴적 동작 전에는 미리보기를 강제**한다 | `-Prune` 이 `-DryRun` 을 자동 선행 |
 | **SR-12** | 실패는 **이른 시점에 분명하게** 드러난다 | 필요 런타임 버전을 명시적으로 요구(`#requires`) |
-| **SR-13** | 배포 결과를 **기계가 점검**할 수 있다 | `-Validate` — 중복 name · 댕글링 junction · frontmatter 스키마 |
+| **SR-13** | 배포·적용 결과를 **기계가 점검**할 수 있다 | **배포기** `-Validate`(중복 name · 댕글링 junction · frontmatter) ·<br>🆕 **적용기** `-Validate`(설정 키 존재 · 로드 파일 배치 · MCP 연결) |
+| 🆕 **SR-14** | 🔴 **선언 파일에도 장치 종속 값을 적지 않는다.** 플레이스홀더로 비우고 적용 시점에 치환한다 | `profiles/` 에 홈 경로 문자열이 없는가 **+ 치환 후 잔존 플레이스홀더 0건** |
+| 🆕 **SR-15** | **적용 단계를 선택적으로 건너뛸 수 있다** | `-SkipMcp` 로 MCP 단계만 제외해도 나머지가 완료 |
+| 🆕 **SR-16** | **자동화할 수 없는 잔여 작업을 사용자에게 알린다** | 종료 시 수동 단계 목록 출력 |
+
+> **SR-14 는 SR-10 과 다르다.** SR-10 은 **스크립트** 하드코딩을 막고,
+> SR-14 는 **선언 파일**(`profiles/`)을 막는다. 선언에 절대경로를 적는 순간
+> 그것은 **그 장치 전용 프로필**이 되어 이식이라는 목적 자체가 사라진다.
+>
+> 🔴 **검증에 «잔존 플레이스홀더 0건» 을 넣은 것은 실사고 때문이다.**
+> 치환되지 않은 `${workspace}` 리터럴이 산출물에 남았는데도 **아무 오류가 나지 않았다** —
+> 그 값을 읽는 주체가 중간층에 없어서다. **간접층은 실패를 조용히 통과시킨다.**
+> 경위: [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) §결함
+>
+> **SR-16 이 필요한 이유**: 슬래시 명령(`/reload-plugins` 등)은 CLI 세션 안에서만 동작해
+> 스크립트가 실행할 수 없다. **자동화 못 하는 것을 «없는 것» 처럼 두면 절차가 끊긴다.**
 
 ## 3. 🔴 경계 — 하지 않는 것 (원천: `README.md` §범위 밖 · 🆕 `HANDOVER.md` §2)
 
@@ -72,6 +96,10 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 > **부분 편입 (2026-07-27)**: 과거에는 *"설정 파일 동기화"* 가 통째로 범위 밖이었으나,
 > `profiles/` + `bootstrap_profile.ps1` 로 **선언만 SoT · 장치 종속 값은 플레이스홀더 · 비밀 비커밋** 조건으로 일부 편입됐다.
+> 🆕 편입된 쪽의 요구는 **SR-08·09**(기능) · **SR-14~16**(품질)이 갖는다.
+
+> 🆕 **이 절이 경계의 정본이다.** `profiles/README.md` §이식하지 않는 것은
+> SR-21·22·23 과 **3/3 이 겹쳐** 2026-07-30 에 링크로 축약했다(`CLAUDE.md` §1 불변식 5).
 
 ---
 
@@ -88,6 +116,17 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-07-30 (2차)** — 🔴 **프로필 적용 층의 요구가 SR-05 한 줄뿐이었다.**
+  이 저장소의 기능은 둘(**배포**·**적용**)인데 요구 문서는 배포만 상세했다 —
+  SR-01~07 이 전부 배포기 이야기이고, 적용기는 *"새 장치에서 규약·설정·MCP 를 재현한다"* 로 뭉쳐 있었다.
+  **기능 2건**(SR-08 적용 경로 · SR-09 동시 주입)과 **품질 3건**(SR-14 선언 플레이스홀더 · SR-15 단계 건너뛰기 · SR-16 잔여 안내)을 신설하고,
+  **SR-13 을 적용기 `-Validate` 까지 확장**했다.
+  🔴 **기존 ID 를 재사용하지 않았다** — SR-05 는 총괄 진술로 남기고 뒤에 이어 붙였다.
+  ID 를 갈아 끼우면 그 ID 를 인용한 다른 문서가 **말없이 다른 뜻이 된다.**
+  **SR-14·16 은 지어낸 것이 아니라 결함에서 나왔다** — 잔존 플레이스홀더가 조용히 통과한 실사고,
+  그리고 슬래시 명령을 스크립트로 실행할 수 없다는 제약이다.
+  경위: [profile_layer_upstream](../Works/profile_layer_upstream/implementation_plan.md)
 
 - **2026-07-30** — **경계 누락 2건을 메웠다**(`guide_extraction` 0단계).
   경계 진술을 이 문서로 옮길 때 **두 층에서 각각 하나씩 빠졌다.**

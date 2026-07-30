@@ -13,10 +13,15 @@ AI CLI 를 두 개 이상 쓰면 스킬·규약이 **CLI 마다 따로 쌓이고
 | 한눈에 | |
 |---|---|
 | **대상 CLI** | Claude Code · Antigravity · Codex |
-| **옮기는 것** | 스킬·에이전트·명령어 + **작업 원칙 · 출력 스타일 · 모델 · MCP 연결** |
+| **두 가지 기능** | **(1) 배포** — 스킬·에이전트·명령어를 3개 CLI 로 내보냅니다<br>**(2) 적용** — 작업 원칙·출력 스타일·모델·MCP 연결을 새 장치에 되살립니다 |
 | **옮기지 않는 것** | 자격증명 · 권한 목록 · 장치 종속 값 · 프로젝트 소스 코드 |
-| **핵심 장치** | [`manifest.yaml`](manifest.yaml) 이 **선언**하고 [`install/`](install/) 이 **실행**합니다 |
-| **검증 상태** | 🟢 **3개 CLI 실구동 PASS** (2026-06-14) |
+| **핵심 장치** | [`manifest.yaml`](manifest.yaml) 이 **선언**하고 [`install/`](install/) 의 **두 스크립트**가 실행합니다 |
+| **검증 상태** | 🟢 **3개 CLI 실구동 PASS** (2026-06-14) · 프로필 적용은 **새 장치 검증이 남아 있습니다** |
+
+> 🔴 **왜 «배포» 와 «적용» 이 나뉘나** — 스킬은 파일을 그 자리에 두면 CLI 가 알아서 읽습니다.
+> 반면 설정은 **병합**해야 하고, MCP 는 **명령을 실행**해야 하며, 작업 원칙은 **작업공간 루트라는 가변 경로**에 놓여야 합니다.
+> 놓기만 해선 반영되지 않는 것이 있어 실행 경로가 둘입니다 →
+> [이유](profiles/README.md) · [구조](documents/System_Design/typed_manifest_design.md) §13
 
 ### 이 저장소가 푸는 문제
 
@@ -39,24 +44,37 @@ AI CLI 를 두 개 이상 쓰면 같은 것이 **CLI 마다 따로 쌓입니다.
 
 - **한 번 편집 → 3개 CLI 반영.** 스킬 하나를 고치면 배포기가 각 CLI 방식으로 내보냅니다
 - **새 장치 재현.** clone 후 명령 두 개로 스킬·작업 원칙·출력 스타일·MCP 를 되살립니다
+- **작업 원칙이 갈라지지 않는다.** 한 템플릿에서 여러 CLI 의 로드 파일에 **동시 주입**합니다 —
+  손으로 맞추던 시절에 실제로 한 달 가까이 어긋난 적이 있습니다
 - **경계가 지켜진다.** 자격증명·권한 목록·장치 종속 값은 **일부러 옮기지 않습니다**
 
 ### 어떻게 동작하나
 
+**실행 경로가 둘입니다.** 자산의 성질이 달라서입니다.
+
 ```text
 [편집]   이 저장소  ← 실체는 여기 하나뿐 (SSOT)
               │
-              │   manifest.yaml — 무엇을 → 어디로 → 어떻게
-              ▼
-[배포]   install/install.ps1
-         ┌────────┼─────────────┐
-      Codex    Antigravity     Claude
-    junction      copy        플러그인
-    (즉시 반영)  (재배포 필요) (/reload-plugins)
+      ┌───────┴────────────────────────┐
+      │ skills/ agents/ commands/      │ profiles/
+      │ directives/                    │ (설정·MCP·작업 원칙)
+      ▼                                ▼
+[배포] install/install.ps1      [적용] install/bootstrap_profile.ps1
+      manifest.yaml 선언대로            -WorkspaceRoot <작업공간>
+      파일을 «놓는다»                   병합 · 치환 · 명령 실행
+      ┌──────┼─────────┐                  │
+   Codex  Antigravity Claude               ├─ 설정 patch 병합
+  junction   copy    플러그인              ├─ 작업 원칙 merge-block 주입
+ (즉시반영)(재배포필요)(/reload-plugins)    └─ claude mcp add 실행
 ```
 
 - **`manifest.yaml` 이 선언**하고 **배포기가 실행**합니다. 배포 방식이 6종(`junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none`)이라 **CLI 별 차이를 선언으로 흡수**합니다
+- `profiles/` 는 그 선언에서 **`mode: none`** 입니다 — *"등록을 잊은 것"* 이 아니라
+  **«배포하지 않기로 결정했다»** 를 기계가 읽을 수 있게 남긴 것입니다
+- **적용기는 되돌리기 어려운 일**(남의 설정 병합·외부 명령 실행)을 하므로 배포기와 분리돼 있습니다.
+  실제 변경 전에 `-DryRun` 으로 계획만 볼 수 있습니다
 - 전체 배포 매트릭스는 [설계 문서](documents/System_Design/typed_manifest_design.md) §12 ·
+  **적용기 구조**는 같은 문서 [§13](documents/System_Design/typed_manifest_design.md) ·
   CLI 별 파일 구조는 [`documents/Reference/`](documents/Reference/) 가 갖습니다
 
 ### 무엇이 아닌가
@@ -75,6 +93,9 @@ AI CLI 를 두 개 이상 쓰면 같은 것이 **CLI 마다 따로 쌓입니다.
 
 - **3개 CLI 실구동 검증 전부 PASS** (2026-06-14) → [검증 결과](documents/Integration_Test/results/2026-06-14.md)
 - 배포되는 스킬은 [`skills/`](skills/) 에 있고, 무결성은 `install/install.ps1 -Validate` 가 점검합니다
+- 🔴 **프로필 적용은 이 장치에서만 검증됐습니다.** 「이식하지 않기로 한 것이 정말 안 넘어가는가」와
+  「새 장치에서 규약이 실제로 로드되는가」는 **다른 장치가 있어야 확인됩니다** →
+  [설계 문서 §13.6](documents/System_Design/typed_manifest_design.md)
 - 진행·예정은 [`documents/Project_Task.md`](documents/Project_Task.md) 가 정본입니다
 
 ---
@@ -132,6 +153,7 @@ pwsh install/install.ps1 -DryRun     # 계획만 확인 → 실제 배포는 -Dr
 | **문서 지도** — 어디에 무엇이 있나 | [documents/README.md](documents/README.md) |
 | 무엇을 만족해야 하나 · 무엇은 안 하나 | [documents/SyRS/SyRS.md](documents/SyRS/SyRS.md) |
 | 배포 구조가 왜 이런가 | [documents/System_Design/typed_manifest_design.md](documents/System_Design/typed_manifest_design.md) |
+| **적용기는 어떤 구조인가** — 4단계·규약 3층·마커 2종 | [같은 문서 §13](documents/System_Design/typed_manifest_design.md) |
 | **왜 그렇게 정했나** (버린 대안 포함) | [documents/Decisions/](documents/Decisions/) |
 | CLI별 파일 구조·경로 조회 | [documents/Reference/](documents/Reference/) |
 | 되풀이되는 배포 시험 | [documents/Integration_Test/](documents/Integration_Test/Integration_Test.md) |

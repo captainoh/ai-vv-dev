@@ -63,10 +63,16 @@ CLI 고유 사항은 템플릿이 아니라 각 파일의 **마커 밖 부록**�
 
 ## 이식하지 않는 것
 
-- **권한 목록(`permissions.allow`)** — 실험 과정에서 쌓인 일회성 명령이 섞여 있어, 넘기면 상대 장치에서 확인 없이 실행된다. 각자 `/fewer-permission-prompts` 로 축적한다.
-- **자격증명·계정·장치 고유 값** — `.credentials.json`, `machineID`, `userID`, `oauthAccount`.
-- **개인 대화 이력과 자동 메모리 *내용*** — 운영 **규칙**만 `memory_policy.md` 로 넘긴다.
+**정본은 `documents/SyRS/SyRS.md` §3 (SR-20~26) 이다.** 여기 옮겨 적지 않는다 — 두 벌이 되면 어긋난다.
+
+요약하면 **권한 목록**(SR-21) · **자격증명·장치 고유 값**(SR-22 · SR-20) · **개인 대화 이력과 자동 메모리 *내용***(SR-23) 이다.
+자동 메모리는 *내용*만 제외하고 운영 **규칙**은 `memory_policy.md` 로 넘긴다.
 
 ## 관련 문서
 
-- 설계·근거: `documents/Works/workspace_profile_portability/implementation_plan.md`
+| 알고 싶은 것 | 어디 |
+|---|---|
+| **구조** — 적용 4단계 · 규약 3층 · 마커 2종 · 치환 순서 | `documents/System_Design/typed_manifest_design.md` **§13** |
+| **요구** — 무엇을 만족해야 하나 · 무엇은 안 하나 | `documents/SyRS/SyRS.md` (SR-08·09·13~16 · §3) |
+| **절차** — 어떻게 실행하나 | `documents/Guide/install.md` |
+| **경위** — 왜 그렇게 정했나 · 무엇이 틀렸었나 | `documents/Works/workspace_profile_portability/` |

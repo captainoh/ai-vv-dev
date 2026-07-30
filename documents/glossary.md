@@ -21,7 +21,7 @@ status: reviewed
 | **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](System_Design/typed_manifest_design.md) |
 | **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](System_Design/typed_manifest_design.md) |
 | **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SyRS SR-02](SyRS/SyRS.md) |
-| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>🔴 아래 **자동 메모리**와 **다른 것** · 🔴 **`directives` 로 개명이 결정됐다** | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
+| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>🔴 아래 **자동 메모리**와 **다른 것** · 🟢 **`directives` 로 개명 이행 완료**(2026-07-30) — 아래 행이 현행 이름이다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
 | **directives 자산** | 🟢 **현행 이름** — 위 «memory 자산» 의 개명 결과(2026-07-30 이행). 실체·배포 방식은 **그대로**이고 이름만 바뀌었다.<br>개명 근거: 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
 | **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md) |
 | **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md) |
@@ -50,8 +50,10 @@ status: reviewed
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
 | **프로필(profile)** | 새 장치에 **규약·설정·MCP 를 재현**하기 위한 자산 묶음(`profiles/`) | [walkthrough](Works/workspace_profile_portability/walkthrough.md) |
-| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기) | [walkthrough](Works/workspace_profile_portability/walkthrough.md) |
-| **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}` 등) | [SyRS SR-24](SyRS/SyRS.md) |
+| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기).<br>🆕 **구조의 정본은 [설계 §13](System_Design/typed_manifest_design.md)** 이다 | [SyRS SR-08](SyRS/SyRS.md) |
+| **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}`·`${WORKSPACE_ROOT}`).<br>🔴 **출처를 정정했다** — SR-24 는 MCP «경계» 이고, 플레이스홀더 요구는 **SR-14** 다(2026-07-30) | [SyRS SR-14](SyRS/SyRS.md) |
+| 🆕 **규약 3층** | 작업 원칙이 **전역**(요약·모든 세션) · **작업공간**(전문) · **repo**(프로젝트 고유) 로 나뉘어 로드되는 구조.<br>중복이 아니다 — **로드 시점과 분량이 다르다** | [설계 §13.3](System_Design/typed_manifest_design.md) |
+| 🆕 **간접층** | 값이 최종 소비자에게 닿기 전에 거치는 중간 파일·변환.<br>🔴 **읽는 주체가 없으면 오류가 조용히 통과한다** — 치환 안 된 플레이스홀더가 그렇게 살아남았다 | [SyRS SR-14](SyRS/SyRS.md) |
 | **이식성(portability)** | 다른 장치·프로젝트로 옮겨도 **경로를 고치지 않고** 동작하는 성질 | [분석](Analysis/skill_path_portability.md) |
 
 ## 4. 변경 계약
@@ -88,6 +90,13 @@ status: reviewed
   서로를 *"다른 것"* 으로 교차 표시했다 — 한쪽만 보면 다시 혼동한다.
   근거: [ADR-0002](Decisions/0002_memory_asset_rename.md). 개명(`directives`)이 결정됐으나 **이행 전**이라
   현재 이름으로 등재하고 개명 예정을 함께 적었다.
+
+- **2026-07-30 (2차)** — §3 에 **규약 3층**·**간접층** 2건을 등재하고 **출처 3건을 정정**했다(`profile_layer_upstream`).
+  🔴 **「플레이스홀더」의 출처가 틀린 요구를 가리키고 있었다** — `SR-24`(MCP 장치 종속 값 **경계**)로 적혀 있었으나
+  그것은 *"하지 않는 것"* 이고 플레이스홀더는 *"해야 하는 것"* 이다. 같은 날 신설한 **SR-14** 로 옮겼다.
+  「적용기 vs 배포기」의 출처도 **박제 문서(walkthrough) → 갱신형 정본(`SyRS`·설계 §13)** 으로 올렸다 —
+  박제를 출처로 두면 구조가 바뀌어도 그 링크는 **그때의 사실에 머문다.**
+  「memory 자산」의 *"개명이 결정됐다"* 는 **이행이 끝났으므로** *"이행 완료"* 로 고쳤다(`[21]`).
 
 - **2026-07-30** — §2 에 **2단 로딩** 1건을 등재했다.
   같은 세션에 나온 **정정 배너·짝 문서·구역(zone)·수명주기 유도**는 **여기 넣지 않았다** —

@@ -46,6 +46,8 @@ status: reviewed
 | **설치·동기화·검증 절차** | 🔴 **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다(체계 §3.11.2) |
 | **경계**(*"무엇은 하지 않는다"*) | 🔴 **`SyRS/SyRS.md` §3** (SR-20~26) — 루트 README·Guide 는 링크만 |
 | 🆕 **배포 매트릭스** | 🔴 **`System_Design/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
+| 🆕 **적용기 구조**(4단계·규약 3층·마커 2종) | 🔴 **`System_Design/typed_manifest_design.md` §13** |
+| 🆕 **왜** 프로필은 배포가 아니라 «적용» 인가 | 🔴 **저장소 `profiles/README.md`** — 설계 문서는 **링크만** 건다 |
 | 🆕 **설계 결정·버린 대안** | 🔴 **`Decisions/`** — SDD 에 쓰지 않는다(체계 §3.3) |
 
 ---
@@ -96,6 +98,11 @@ SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
 ---
 
 ## 변경이력
+
+- **2026-07-30 (6차)** — 정본 표에 **적용기 구조**와 **«왜 적용인가»** 2행을 추가했다(`profile_layer_upstream`).
+  🔴 **`System_Design` 에 적용기가 한 번도 나오지 않았다** — 이 저장소의 기능은 둘인데 설계도는 배포기만 담고 있었다.
+  구조는 **설계 §13**(신설)이 갖고, **이유**는 저장소 `profiles/README.md` 가 이미 정본이므로
+  설계 문서에 옮겨 적지 않고 **링크만** 걸었다 — 그것이 8번째 중복이 될 뻔했다.
 
 - **2026-07-30 (5차)** — 적용 체계를 **v7.16** 으로 올렸다(v7.15 필드 규격·F3 · v7.16 §4.9 «설계 변경»).
   같은 날 **저장소 루트 `README.md` 에 `## Overview` 절을 세웠다** —

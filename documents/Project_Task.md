@@ -20,7 +20,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| — | 없음 | |
+| **SDD 분해** — 605행에 섞인 5종을 가른다 | in_progress (1/7) | [진척](Works/sdd_decomposition/Work_Task.md) |
 
 ## 2. 완료
 
@@ -74,7 +74,7 @@ status: reviewed
 | 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다 |
 | 9 | §4.9 v7.10 **상위 링크 판정 보강** — *"설계 변경"* 제3의 경우 | **사건 트리거**: 사례 **3/3 도달**(v7.12 · ADR-0002 · memory_rename 이행). **착수 가능** |
 | 10 | 🆕 규격 밖 frontmatter 필드 **`lifecycle:` 정리** — **2개 파일** | 없음 — 착수 가능. `Analysis/output_format_token_cost.md`(`immutable`) · `Reference/claude_memory_system.md`(`living`).<br>§4.2 목록 밖이고 §4.2.2 의 `type` 유도와 **중복**이다. 검사기 `F2` 는 `status` 만 보므로 잡지 못한다 → [경위](Works/memory_rename/implementation_plan.md) |
-| **11** | 🆕 **SDD 분해** — `typed_manifest_design.md`(605행)에 **5종이 섞여 있다** | 없음 — 착수 가능. **규모 대**.<br>🔴 **v7.14 순서를 지킨다** — **성격 분해 먼저**, 그 뒤에도 §3.3.1 기준을 넘으면 층 분리(§1.1 조건 2).<br>🔴 **§9「범위 밖」3항목이 `SyRS §3`(SR-20·22·25)과 전부 중복** — 오늘 찾은 5번째 중복이다.<br>분해 대상: §2 결정 근거 → `Decisions/` · §9 → **삭제 + 링크** · §10 호환성 → `Reference/`·`Integration_Test/` · §11 외부 검토 → `Analysis/` · §12 재조사 → `Reference/`<br>⚠️ **§11·§12 는 `Analysis/manifest_design_review.md`·`Reference/*_structure.md` 와 겹칠 가능성** — 착수 전 대조 필요 |
+| **11** | ~~SDD 분해~~ → 🟢 **착수했다**(2026-07-30) | **§1 진행 중**으로 옮겼다 → [진척](Works/sdd_decomposition/Work_Task.md).<br>착수 전 조사에서 **목적지 판정 3건이 뒤집혔다** — 경위는 [계획서 §1](Works/sdd_decomposition/implementation_plan.md) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).

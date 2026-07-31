@@ -117,6 +117,11 @@ FOLDER_TYPES = {
 }
 ROOT_TYPES = {"moc", "log", "reference", "guide"}
 
+# 작업공간 단위 문서 (체계 §1.4) — 프로젝트의 documents/ 밖에 있다.
+#   `python check_docs.py --root <작업공간> --docs session_handoff` 로 따로 돌린다.
+WORKSPACE_DOC_DIR = "session_handoff"
+WORKSPACE_DOC_TYPES = {"runbook"}
+
 # 정정 배너 — status: corrected 는 배너를 함께 가져야 한다 (체계 §5.3 · L3)
 CORRECTION_BANNER = re.compile(r"^\s*>.*정정")
 
@@ -389,7 +394,12 @@ def check_placement(doc: Doc) -> list[Finding]:
     if name.startswith("glossary") and t == "reference":
         return []
     parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
-    if len(parts) < 3:
+    # 🆕 작업공간 단위 문서 — `session_handoff/` 는 어느 프로젝트의 documents/ 도 아니다(체계 §1.4).
+    #    그 폴더의 문서는 `type: runbook` 이 규격인데, 검사기가 그 폴더를 몰라
+    #    문서 루트 규칙(ROOT_TYPES)으로 떨어져 L1 오탐이 났다(2026-07-31 실측 3건).
+    if parts[0] == WORKSPACE_DOC_DIR:
+        allowed, where = WORKSPACE_DOC_TYPES, f"{WORKSPACE_DOC_DIR}/"
+    elif len(parts) < 3:
         allowed, where = ROOT_TYPES, "문서 루트"
     else:
         folder = parts[1]

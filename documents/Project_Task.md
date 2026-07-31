@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-07-29
+updated: 2026-07-31
 status: reviewed
 ---
 
@@ -20,7 +20,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| — | 없음 | |
+| **문서 규칙 준수 감시 (hook·subagent)** | 계획 등록 · 1단계 착수 대기 | [진척](Works/doc_rule_monitoring/Work_Task.md) · [계획](Works/doc_rule_monitoring/implementation_plan.md) |
 
 ## 2. 완료
 
@@ -95,7 +95,7 @@ status: reviewed
 | 5 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
 | 6 | **W2 모호 폭 문자** — 🔴 **28건**(2026-07-30 3차 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>추이: «48건» → **31건**(v7.12 검사기 개정으로 구조적 오탐 17건 소멸) → **28건**(SDD 분해로 §2.4 의 `④⑤⑥` 3개 소멸).<br>🔴 **«손댈 때 함께» 가 실제로 작동한다** — 두 번의 정리 작업이 각각 줄였다 → [경위](Works/sdd_decomposition/walkthrough.md) |
 | 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | 🟢 **검사기는 실검증 완료**(`md_to_video` 74문서 — 예정 7번 해소).<br>🟢 **`md_to_video`·`triangle_game`·`backend`·`hosting` 1단계 완료**(2026-07-30).<br>남은 대상: **`Dev_Wiki`**(도구형 부분) — 체계 부록 A-4.<br>🔴 **각 프로젝트의 2단계**(사슬 문서 내용 작성)는 그 프로젝트의 `Works/doc_system_migration/` 가 갖는다.<br>도구·절차: [Guide/doc_migration.md](Guide/doc_migration.md) — **사용자가 시점을 지시**한다(체계 §10.2) |
-| 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다 |
+| 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다.<br>🆕 **같은 문제를 [doc_rule_monitoring](Works/doc_rule_monitoring/implementation_plan.md) 이 hook 으로 다룬다**(H1) — 접근이 다르다(skill = 떠오르게 / hook = 강제 주입). **H1 이 통하면 이 트리거는 영영 안 모일 수 있고, 그것이 곧 만들지 않아도 된다는 증거다** |
 | 12 | 🆕 **Codex `/subagents` 커스텀 에이전트 미표시** — 진단 | **사건 트리거**: Codex 버전이 올라갈 때 재확인.<br>TOML 은 디스크에 정상·스키마 유효인데 목록에 안 나온다. 워크어라운드는 파일시스템 확인.<br>**원인 후보 3** · **다음 진단 절차**는 [ADR-0005 「결과」](Decisions/0005_codex_agent_toml.md) 와 [진척 §0.1](Works/sdd_decomposition/Work_Task.md) 이 갖는다.<br>🔴 **배포 책임 밖** — Codex 런타임 의존 |
 | 13 | 🆕 **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |
 

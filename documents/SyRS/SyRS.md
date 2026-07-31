@@ -10,7 +10,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 항목 | 내용 |
 |------|------|
 | **상위** | **없다 — 사슬의 꼭대기다.** 도구형이므로 `MRS`·`OCD` 가 없다(체계 §1.1) |
-| **하위** | [System_Design/typed_manifest_design.md](../System_Design/typed_manifest_design.md) |
+| **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>🆕 감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
 | **수명주기** | **[갱신]** |
 | **성격** | 🔴 **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1) |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -34,7 +34,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 🆕 `profiles/` (6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14) |
 | 🆕 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14) · 수동 잔여 안내(SR-16) |
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>🆕 **그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
-| 🆕 [doc_rule_monitoring](../Works/doc_rule_monitoring/implementation_plan.md) §1~§3 | **규칙 준수 감시**의 요구와 경계 (SR-27·28 · SR-30~32).<br>🔴 그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다 |
+| 🆕 [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) §1~§3 | **규칙 준수 감시**의 요구와 경계 (SR-27·28 · SR-30~32).<br>🔴 그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다 |
 
 ---
 
@@ -64,7 +64,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 | ID | 요구 | 검증 |
 |---|---|---|
-| 🆕 **SR-30** | **문서 사이의 연쇄 갱신 누락을 알린다.** 한 문서를 고쳤을 때 함께 고쳐야 하는 문서가 있으면 짚어 준다 | `Works/*/Work_Task.md` 만 고치고 `Project_Task.md` 를 안 고친 변경에서 경고가 나는가 |
+| 🆕 **SR-30** | **문서 사이의 연쇄 갱신 누락을 알린다.** 한 문서를 고쳤을 때 함께 고쳐야 하는 문서가 있으면 짚어 준다 | `Work_Task.md` 만 고치고 `Project_Task.md` 를 안 고친 변경에서 경고가 나는가 |
 | 🆕 **SR-31** | **절차의 «시점»을 관찰한다.** 결과물에 흔적이 남지 않는 규칙(세션 시작 판정 · 뒤 문서화)을 harness 가 대신 띄운다 | 세션 시작 시 `session_handoff/` 목록이 context 에 보이는가 · 코드만 고치고 문서가 0건인 세션에서 알리는가 |
 | 🆕 **SR-32** | **문서 규격 이탈을 기계가 검출한다.** frontmatter · 서식 · 배치 · 가독성 · 지칭어 | `check_docs.py` 가 오류 등급을 0건으로 유지 |
 
@@ -79,7 +79,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 🔴 **SR-30 은 2026-07-31 현재 미충족이다** — 실제로 그날 `Work_Task.md` 를 고치고
 > `Project_Task.md` 를 빠뜨렸는데 아무 장치도 울리지 않았다. 요구는 «만족한 것»이 아니라
 > «만족해야 하는 것»이므로 여기 적는다. 진행은
-> [doc_rule_monitoring](../Works/doc_rule_monitoring/Work_Task.md) 이 갖는다.
+> [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) 이 갖는다.
 
 ## 2. 품질 요구 — 어떻게 해야 하나
 
@@ -148,7 +148,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
   🔴 이 저장소의 기능이 둘인데 요구 문서가 하나만 다루고 있었다 —
   §0 원천이 전부 배포기(`manifest.yaml`·`install/`·`profiles/`)여서,
   같은 저장소가 내는 `check_docs.py`·hook·skill 에는 대응 요구가 한 줄도 없었다.
-  그 결과 [doc_rule_monitoring](../Works/doc_rule_monitoring/implementation_plan.md) 계획서가
+  그 결과 [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) 계획서가
   *"`SyRS` 에 대응 요구 부재"* 를 근거로 상위 링크 없이 착수했다.
   이 항목이 그 판단을 뒤집는다 — **요구가 없던 것이 아니라 적지 않았던 것**이다.
   🔴 지어내지 않았다 — 계획서 §1 의 A·B·C 범주 구분과 §3 판단 3, Phase 3 취소 근거를

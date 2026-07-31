@@ -20,9 +20,11 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · H3·H4 실발화 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · 🆕 **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · 🔴 **subagent 취소**(C 범주 위반 0) | [진척](Works/doc_rule_monitoring/Work_Task.md) · [계획](Works/doc_rule_monitoring/implementation_plan.md) |
+| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · H3·H4 실발화 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · 🆕 **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · 🔴 **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
 
 ## 2. 완료
+
+- **2026-07-31** 문서 체계 **v7.19** — 🔴 **도구형에 `Implementation/` 조건부 개방**(§1.1) · 도구형 **판별 단서** 신설(§3.7 — *"제품 기능인가"* 는 도구형에서 **답이 늘 같아** 판별하지 못한다) · 사슬을 `Implementation` → `System_Design` → `SyRS` 로(§4.9) · **`Works/` 16건 전수 판정**(이동 1 · 경계선 1 · 나머지 종료된 issue) · `rule_monitoring` 이동 + **`System_Design/rule_monitoring_design.md` 신설**(짝 조건) · 검사 **L2 를 도구형 단층까지** 확대(🔴 제품형 2단은 제외 — 켜면 69건이 한꺼번에 뜬다) → [체계 변경이력](documentation_system.md) · [경위](Implementation/rule_monitoring/Work_Task.md) Phase 11
 
 - **2026-07-30** **`triangle_game` 계열 3저장소 frontmatter 전수 정규화** — `triangle_game` 270 + `backend` 79 + `hosting` 10 문서 · `F1` **244→0** · `F4` **26→0** · `F2` **2→0** · `L1` **28→0** · 🔴 **`documents_backup/` 306파일 삭제**(§10.2 6단계 — md 는 본문 문장 탐침, 비-md 57건은 **md5 해시** 대조, 미발견 0건 확인 후. git 추적 0건이라 유일한 사본이었다) · `documents/supabase/` 정리(**5건이 이미 backend 에 있었다** — 낡은 사본 6 삭제, 4건 이동) · `0. command.txt` → `Reference/dev_commands.md` · 🔴 **`W4` 2건은 의도적으로 남겼다** — 같은 issue 가 진행 중·완료 두 구역에 있고 `closed` 로 바꾸면 남은 2단계가 종료된 것으로 읽힌다 → 경위: `triangle_game/documents/Works/doc_system_migration/Work_Task.md` §10
 
@@ -95,7 +97,7 @@ status: reviewed
 | 5 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
 | 6 | **W2 모호 폭 문자** — 🔴 **28건**(2026-07-30 3차 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>추이: «48건» → **31건**(v7.12 검사기 개정으로 구조적 오탐 17건 소멸) → **28건**(SDD 분해로 §2.4 의 `④⑤⑥` 3개 소멸).<br>🔴 **«손댈 때 함께» 가 실제로 작동한다** — 두 번의 정리 작업이 각각 줄였다 → [경위](Works/sdd_decomposition/walkthrough.md) |
 | 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | 🟢 **검사기는 실검증 완료**(`md_to_video` 74문서 — 예정 7번 해소).<br>🟢 **`md_to_video`·`triangle_game`·`backend`·`hosting` 1단계 완료**(2026-07-30).<br>남은 대상: **`Dev_Wiki`**(도구형 부분) — 체계 부록 A-4.<br>🔴 **각 프로젝트의 2단계**(사슬 문서 내용 작성)는 그 프로젝트의 `Works/doc_system_migration/` 가 갖는다.<br>도구·절차: [Guide/doc_migration.md](Guide/doc_migration.md) — **사용자가 시점을 지시**한다(체계 §10.2) |
-| 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다.<br>🆕 **같은 문제를 [doc_rule_monitoring](Works/doc_rule_monitoring/implementation_plan.md) 이 hook 으로 다룬다**(H1) — 접근이 다르다(skill = 떠오르게 / hook = 강제 주입). **H1 이 통하면 이 트리거는 영영 안 모일 수 있고, 그것이 곧 만들지 않아도 된다는 증거다** |
+| 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>🔴 함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다.<br>🆕 **같은 문제를 [rule_monitoring](Implementation/rule_monitoring/implementation_plan.md) 이 hook 으로 다룬다**(H1) — 접근이 다르다(skill = 떠오르게 / hook = 강제 주입). **H1 이 통하면 이 트리거는 영영 안 모일 수 있고, 그것이 곧 만들지 않아도 된다는 증거다** |
 | 12 | 🆕 **Codex `/subagents` 커스텀 에이전트 미표시** — 진단 | **사건 트리거**: Codex 버전이 올라갈 때 재확인.<br>TOML 은 디스크에 정상·스키마 유효인데 목록에 안 나온다. 워크어라운드는 파일시스템 확인.<br>**원인 후보 3** · **다음 진단 절차**는 [ADR-0005 「결과」](Decisions/0005_codex_agent_toml.md) 와 [진척 §0.1](Works/sdd_decomposition/Work_Task.md) 이 갖는다.<br>🔴 **배포 책임 밖** — Codex 런타임 의존 |
 | 13 | 🆕 **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |
 

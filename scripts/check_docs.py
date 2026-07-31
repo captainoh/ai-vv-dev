@@ -666,7 +666,16 @@ def check_upstream(doc: Doc) -> list[Finding]:
     if doc.frozen_lines:
         return []
     parts = doc.rel.split("/")
-    if "Works" not in parts or doc.name != "implementation_plan.md":
+    # 🆕 v7.19 — 도구형의 `Implementation/<기능>/`(단층)도 본다. 사슬을 잇는 것이 그쪽이기 때문이다.
+    #   🔴 제품형의 `Implementation/<Unit>/<Feature>/`(2단)는 «제외»한다 — 이유가 둘이다.
+    #      (1) 추적성 표현이 다르다. 체계 §3.7.1 은 그쪽에 frontmatter `implements:` 를 규정한다.
+    #      (2) 실측(2026-07-31): 켜면 triangle_game 36 + md_to_video 33 = 69건이 한꺼번에 뜬다.
+    #          L 계열은 hook H2 가 «되먹이므로», 그 저장소에서 계획서를 고칠 때마다 exit 2 가 난다.
+    #          체계 §6 — 자리 잡기 전에 켜면 경보만 쌓인다. 그쪽은 별도 판단으로 연다.
+    #   🔴 깊이로 유형을 «추정»한다 — 검사기는 프로젝트 유형을 모른다. 대리 지표임을 밝혀 둔다.
+    is_works = "Works" in parts
+    is_tool_impl = "Implementation" in parts and len(parts) == 4
+    if doc.name != "implementation_plan.md" or not (is_works or is_tool_impl):
         return []
     head = "\n".join(doc.lines[:HEADER_LINES])
     if any(UPSTREAM_LABEL.match(l) for l in doc.lines[:HEADER_LINES]):

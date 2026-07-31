@@ -20,7 +20,7 @@ source:
 | **범위** | Claude Code hook **4개**(plugin 배포) + 감사 subagent **1개** + **출력 형식 지표 3종**. §2 |
 | **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md) — 2026-07-31 측정(박제) |
 | **규모** | **대** — 도입이 4단계이고 각 단계 사이에 관찰 기간이 들어간다(§6) |
-| **상위** | 🆕 [`SyRS`](../../SyRS/SyRS.md) **SR-30~32**(감시 기능) · **SR-27·28**(경계) — **2026-07-31 신설** |
+| **상위** | [`System_Design/rule_monitoring_design`](../../System_Design/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
 | **선행 관계** | [`Project_Task.md`](../../Project_Task.md) **예정 8번**(`session-handoff` skill 신설 검토)과 **같은 문제를 다룬다** — §3 판단 4 |
 | **작성자** | Claude (Opus 5, 1M context) |
 

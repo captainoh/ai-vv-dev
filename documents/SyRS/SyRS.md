@@ -1,6 +1,6 @@
 ---
 type: syrs
-updated: 2026-07-30
+updated: 2026-07-31
 status: draft
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -34,6 +34,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 🆕 `profiles/` (6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14) |
 | 🆕 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14) · 수동 잔여 안내(SR-16) |
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>🆕 **그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
+| 🆕 [doc_rule_monitoring](../Works/doc_rule_monitoring/implementation_plan.md) §1~§3 | **규칙 준수 감시**의 요구와 경계 (SR-27·28 · SR-30~32).<br>🔴 그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다 |
 
 ---
 
@@ -55,6 +56,30 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 2026-07-24 에 `CLAUDE.md` 에 추가한 `[21]` 스냅샷 예외가 `GEMINI.md` 에는 반영되지 않은 채
 > 한 달 가까이 갈라져 있었다. **"두 파일을 잘 맞추자"는 규율로는 지켜지지 않는다** —
 > 하나의 템플릿에서 **동시에 주입**해야 한다.
+
+### 1.1 🆕 규칙 준수 감시 (2026-07-31 신설)
+
+**이 저장소의 산출물은 배포기만이 아니다.** 문서 체계를 지키게 하는 도구
+(`check_docs.py` · hook · skill)도 이 저장소가 낸다. 그 층의 요구가 지금까지 **없었다.**
+
+| ID | 요구 | 검증 |
+|---|---|---|
+| 🆕 **SR-30** | **문서 사이의 연쇄 갱신 누락을 알린다.** 한 문서를 고쳤을 때 함께 고쳐야 하는 문서가 있으면 짚어 준다 | `Works/*/Work_Task.md` 만 고치고 `Project_Task.md` 를 안 고친 변경에서 경고가 나는가 |
+| 🆕 **SR-31** | **절차의 «시점»을 관찰한다.** 결과물에 흔적이 남지 않는 규칙(세션 시작 판정 · 뒤 문서화)을 harness 가 대신 띄운다 | 세션 시작 시 `session_handoff/` 목록이 context 에 보이는가 · 코드만 고치고 문서가 0건인 세션에서 알리는가 |
+| 🆕 **SR-32** | **문서 규격 이탈을 기계가 검출한다.** frontmatter · 서식 · 배치 · 가독성 · 지칭어 | `check_docs.py` 가 오류 등급을 0건으로 유지 |
+
+> 🔴 **번호가 SR-30 부터인 것은 대역을 지키기 위해서다.**
+> 기능 **01~09** · 품질 **10~19** · 경계 **20~29** 로 쓰고 있어 기능에 이어 붙일 자리가 없었다.
+> **기존 ID 를 밀지 않는다** — 밀면 그 ID 를 인용한 다른 문서가 **말없이 다른 뜻이 된다**
+> (2026-07-30 2차 변경이력이 같은 이유로 SR-05 를 남겨 두었다).
+
+> **셋의 성격이 다르다.** SR-32 는 **파일을 읽으면 아는 것**(A 범주)이고,
+> SR-31 은 **파일에 흔적이 없는 것**(B 범주)이다. SR-30 은 그 사이에 있다 —
+> 파일로 알 수 있으나 **한 파일만 봐서는 알 수 없다.**
+> 🔴 **SR-30 은 2026-07-31 현재 미충족이다** — 실제로 그날 `Work_Task.md` 를 고치고
+> `Project_Task.md` 를 빠뜨렸는데 아무 장치도 울리지 않았다. 요구는 «만족한 것»이 아니라
+> «만족해야 하는 것»이므로 여기 적는다. 진행은
+> [doc_rule_monitoring](../Works/doc_rule_monitoring/Work_Task.md) 이 갖는다.
 
 ## 2. 품질 요구 — 어떻게 해야 하나
 
@@ -93,6 +118,8 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-24** | **MCP 의 장치 종속 값 이식**(conda python 절대경로 등) | 선언에 `enabled: false` 로 두고 **사용자가 직접 등록**한다 |
 | **SR-25** | **외부 배포 플러그인 관리** | 각 업스트림 업데이터에 위임한다 |
 | 🆕 **SR-26** | **프로젝트 소스 코드 이식** | 🔴 이 저장소는 **«방식»만 담는다** — 스킬·규약·배포기다. 소스를 담으면 저장소의 성격이 바뀐다 |
+| 🆕 **SR-27** | **규칙 위반을 «차단»하지 않는다** | 감시 도구는 **대리 지표**만 본다. 막으면 우회 동기가 생기고, 우회는 **지표만 겨우 만족시키는 최소 행동**으로 나타난다 — §4.4 「거짓 신선」과 구조가 같다.<br>알림(exit 0)과 되먹임(exit 2)까지가 경계다 |
+| 🆕 **SR-28** | **판단이 필요한 위반을 기계가 «판정»하지 않는다** | 뜻을 읽어야 아는 것(박제 본문 덮어쓰기 · 링크의 의미 · SSOT 중복)은 정규식으로 갈리지 않는다.<br>🔴 **3개 저장소 실측에서 그런 위반이 사실상 0** 이었고 풍부한 것은 표기 누락이었다 — 그래서 `doc-auditor` subagent 를 **취소**했다 |
 
 > **부분 편입 (2026-07-27)**: 과거에는 *"설정 파일 동기화"* 가 통째로 범위 밖이었으나,
 > `profiles/` + `bootstrap_profile.ps1` 로 **선언만 SoT · 장치 종속 값은 플레이스홀더 · 비밀 비커밋** 조건으로 일부 편입됐다.
@@ -116,6 +143,23 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-07-31** — 규칙 준수 감시 층의 요구를 신설했다 — 기능 §1.1 **SR-30~32** · 경계 **SR-27·28**.
+  🔴 이 저장소의 기능이 둘인데 요구 문서가 하나만 다루고 있었다 —
+  §0 원천이 전부 배포기(`manifest.yaml`·`install/`·`profiles/`)여서,
+  같은 저장소가 내는 `check_docs.py`·hook·skill 에는 대응 요구가 한 줄도 없었다.
+  그 결과 [doc_rule_monitoring](../Works/doc_rule_monitoring/implementation_plan.md) 계획서가
+  *"`SyRS` 에 대응 요구 부재"* 를 근거로 상위 링크 없이 착수했다.
+  이 항목이 그 판단을 뒤집는다 — **요구가 없던 것이 아니라 적지 않았던 것**이다.
+  🔴 지어내지 않았다 — 계획서 §1 의 A·B·C 범주 구분과 §3 판단 3, Phase 3 취소 근거를
+  ID 를 붙여 옮겼을 뿐이다(§0 원천 표에 계획서를 추가했다).
+  🔴 번호를 SR-30 부터 연 것은 대역 때문이다 — 기능 01~09 가 이미 차서 이어 붙일 자리가 없었고,
+  기존 ID 를 밀면 그것을 인용한 문서가 말없이 다른 뜻이 된다(2026-07-30 2차와 같은 이유).
+  🔴 SR-30 은 신설 시점에 미충족이다. 같은 날 `Work_Task.md` 를 고치고 `Project_Task.md` 를
+  빠뜨렸는데 아무 장치도 울리지 않은 것이 이 요구를 적게 만든 사건이다 —
+  요구는 「만족한 것」이 아니라 「만족해야 하는 것」이므로 미충족인 채로 등재한다.
+  경계 2건을 함께 넣은 것은 감시의 범위가 저절로 넓어지기 때문이다 —
+  *"이것도 막아 주지"* 가 반복되면 차단형으로 흘러가고, 그것이 우회를 부른다.
 
 - **2026-07-30 (4차)** — 🔴 **용어표가 `SoT` 와 `SSOT` 를 «같다» 고 적고 있었다.**
   한 행에 `SoT / SSOT — 한 사실의 유일한 원본` 으로 묶여 있었는데,
@@ -171,6 +215,9 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | junction | Windows 의 폴더 링크. 원본을 고치면 즉시 반영된다 |
 | stale 배포물 | 원본에서 사라졌는데 배포처에 남아 있는 것 |
 | 사건 트리거 | 채우는 시점을 **날짜가 아니라 작업에 붙이는 것** |
+| A·B·C 범주 | 규칙 위반을 **「파일로 안다 / 시점이 전부다 / 뜻을 읽어야 안다」** 로 가른 것 (SR-30~32) |
+| 대리 지표 | 진짜 보고 싶은 것 대신 보는 흔적. 파일이 바뀌었는가가 절차 준수의 대리다 (SR-27) |
+| 우회 | 지표만 겨우 만족시키는 최소 행동. **차단하면 반드시 나타난다** (SR-27) |
 | **SoT** (Source of Truth) | 🔴 **자산의 원본.** 산출물을 직접 고치지 않고 항상 여기서 재생성한다(`agents/foo.md` → Codex TOML) |
 | **SSOT** (Single SoT) | 🔴 **문서의 원칙.** 한 사실을 한 곳에만 적고 나머지는 링크만 건다(체계 §4.3) |
 

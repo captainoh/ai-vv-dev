@@ -168,7 +168,7 @@ function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
 # ─────────────────────────────────────────────────────────────
 # 1. Claude 전역 설정 (model · theme · marketplace 등록)
 # ─────────────────────────────────────────────────────────────
-Write-Step "[1/4] Claude 전역 설정"
+Write-Step "[1/5] Claude 전역 설정"
 if (-not $Validate) {
   Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.patch.json') `
                    (Join-Path $env:USERPROFILE '.claude/settings.json')
@@ -177,7 +177,7 @@ if (-not $Validate) {
 # ─────────────────────────────────────────────────────────────
 # 2. 작업공간 설정 (outputStyle)
 # ─────────────────────────────────────────────────────────────
-Write-Step "[2/4] 작업공간 설정"
+Write-Step "[2/5] 작업공간 설정"
 if (-not $Validate) {
   Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.local.patch.json') `
                    (Join-Path $WorkspaceRoot '.claude/settings.local.json')
@@ -193,7 +193,7 @@ if (-not $Validate) {
 #     한 번 미루면 두 파일이 갈라진다(실제로 CLAUDE.md ↔ GEMINI.md 가 한 달 가까이 어긋났다).
 #     설계: documents/System_Design/typed_manifest_design.md §13.2
 # ─────────────────────────────────────────────────────────────
-Write-Step "[3/4] 작업 원칙 배치 (CLAUDE.md · GEMINI.md)"
+Write-Step "[3/5] 작업 원칙 배치 (CLAUDE.md · GEMINI.md)"
 
 # 마커는 전역 메모리의 '# >>> ai_agent_skills >>>' 와 일부러 다르게 둔다.
 #   두 파일이 서로 다른 것을 관리하므로 마커가 같으면 혼동되고,
@@ -288,10 +288,50 @@ if (-not $Validate) {
 }
 
 # ─────────────────────────────────────────────────────────────
-# 4. MCP 서버 등록
+# 4. Output Style 배치 (~/.claude/output-styles/)
+#   왜 '배포'가 아니라 '적용'인가 — install.ps1 은 CLI별 자산을 다루지만
+#   output style 은 Claude 코어 시스템 프롬프트를 교체하는 자리이고,
+#   경로가 사용자 홈에 고정돼 있어 manifest 의 배포 규칙으로 표현되지 않는다(SR-08).
+#
+#   🔴 왜 CLAUDE.md 가 아니라 여기인가 — CLAUDE.md 는 세션 시작에 '한 번' 주입되지만
+#     output style 은 harness 가 '매 턴' 리마인더로 되돌려준다.
+#     실측(2026-07-31): 같은 세션에서 CLAUDE.md 의 규칙 하나는 누락됐고
+#     output style 지시는 한 번도 새지 않았다. 차이는 내용이 아니라 재주입 여부다.
+# ─────────────────────────────────────────────────────────────
+Write-Step "[4/5] Output Style 배치"
+
+if (-not $Validate) {
+  $styleSrc = Join-Path $ProfilesDir 'claude/output-styles'
+  $styleDst = Join-Path $env:USERPROFILE '.claude/output-styles'
+
+  if (-not (Test-Path $styleSrc)) {
+    Write-Skip "output-styles 없음: $styleSrc"
+  } else {
+    foreach ($f in Get-ChildItem -Path $styleSrc -Filter '*.md' -File) {
+      $dest    = Join-Path $styleDst $f.Name
+      $content = Expand-PlaceholderRaw (Get-Content -Raw -Path $f.FullName)
+      # 멱등: 내용이 같으면 건드리지 않는다(CLAUDE.md 배치와 같은 판정 방식)
+      $before  = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
+      if ($before -eq $content) { Write-Skip "이미 최신: $dest"; continue }
+
+      Write-Plan "output style 배치: $dest"
+      if (-not $DryRun) {
+        if (-not (Test-Path $styleDst)) { New-Item -ItemType Directory -Force -Path $styleDst | Out-Null }
+        if (Test-Path $dest) {
+          $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss')
+          Copy-Item -LiteralPath $dest -Destination "${dest}.bak-pre-aiskills_$stamp"
+        }
+        Write-TextExact $dest $content
+      }
+    }
+  }
+}
+
+# ─────────────────────────────────────────────────────────────
+# 5. MCP 서버 등록
 #   반드시 `claude mcp add` 를 경유한다(~/.claude.json 직접 편집 금지).
 # ─────────────────────────────────────────────────────────────
-Write-Step "[4/4] MCP 서버 등록"
+Write-Step "[5/5] MCP 서버 등록"
 $manualCmds = @()
 
 if ($SkipMcp) {
@@ -389,6 +429,16 @@ if ($Validate) {
     if ($l.ContainsKey('outputStyle')) { Write-Plan "outputStyle = $($l.outputStyle)" }
     else { Write-Warn "outputStyle 없음"; $ok = $false }
   } else { Write-Warn "settings.local.json 없음"; $ok = $false }
+
+  # output style 실물 — settings 가 이름만 가리키고 파일이 없으면 조용히 기본값으로 돌아간다
+  $styleSrc = Join-Path $ProfilesDir 'claude/output-styles'
+  if (Test-Path $styleSrc) {
+    foreach ($f in Get-ChildItem -Path $styleSrc -Filter '*.md' -File) {
+      $d = Join-Path $env:USERPROFILE ".claude/output-styles/$($f.Name)"
+      if (Test-Path $d) { Write-Plan "output style 배치 OK — $($f.Name)" }
+      else { Write-Warn "output style 미배치: $($f.Name)"; $ok = $false }
+    }
+  }
 
   if (Get-Command claude -ErrorAction SilentlyContinue) {
     Write-Plan "MCP 목록:"

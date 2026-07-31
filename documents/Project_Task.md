@@ -20,7 +20,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **문서 규칙 준수 감시 (hook·subagent)** | 계획 등록 · 1단계 착수 대기 | [진척](Works/doc_rule_monitoring/Work_Task.md) · [계획](Works/doc_rule_monitoring/implementation_plan.md) |
+| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 **Phase 5 완료**(output style 배치) · 트랙 A 1단계 대기 | [진척](Works/doc_rule_monitoring/Work_Task.md) · [계획](Works/doc_rule_monitoring/implementation_plan.md) |
 
 ## 2. 완료
 

@@ -8,9 +8,9 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 계획 등록 완료 → **1단계(H1) 착수 대기** |
-| **다음 작업** | `hooks/hooks.json` + `SessionStart` 스크립트 작성. 🔴 **먼저 `/hooks` 로 plugin hook 스키마 실물 확인**(계획서 §8 위험 5) |
-| **차단 요소** | 없음 — 착수 가능. 다만 **사용자가 시점을 지시**한다 |
+| **현재 단계** | **Phase 5 완료**(트랙 B 착수) → 트랙 A 1단계·트랙 B 6단계 대기 |
+| **다음 작업** | 트랙 B 6단계 — `check_docs.py` 에 가독성 지표 3종 추가 후 **전 문서 측정**. 임계값은 그다음에 정한다 |
+| **차단 요소** | 없음. 다만 **사용자가 시점을 지시**한다 |
 
 > **세부는 [계획서](implementation_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
@@ -46,6 +46,24 @@ status: draft
 
 - [ ] 알림형으로만 추가
 - [ ] 오탐 유형 기록 → 유지 여부 판단
+
+## Phase 5 — 커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B
+
+- [x] 목적함수 재정의 — 토큰이 아니라 **가독성**(사용자 지적)
+- [x] 가독성 실측 — 볼드 10줄당 6.5~10.7 · 폭초과 14~17% · 5열 표 다수
+- [x] 측정 박제 → [answer_format_readability](../../Analysis/answer_format_readability.md)
+- [x] `profiles/claude/output-styles/readable-explanatory.md` 신설 (SoT)
+- [x] `bootstrap_profile.ps1` **4단계 → 5단계** 확장. `-Validate` 에 실물 존재 확인 추가
+- [x] `settings.local.patch.json` → `outputStyle: "Readable Explanatory"`
+- [x] 배포·멱등·검증 통과 (2회차 「이미 최신」 · `-Validate` 통과 · 권한 39건 보존)
+- [x] SDD §13.2·§3 트리 반영
+
+## Phase 6 — 가독성 지표를 검사기에 ⬜ · 트랙 B
+
+- [ ] `check_docs.py` 에 지표 3종 추가 (볼드 밀도 · 폭 초과 · 표 열 수)
+- [ ] 🔴 **전 문서 측정 먼저.** 임계값은 분포를 보고 정한다 — 지금 근거는 표본 4건뿐이다
+- [ ] `[28]` 을 「검사 통과」 한 줄로 축소 (대책 4단의 4번)
+- [ ] `Stop` hook 으로 답변 자체를 검사할 수 있는지 확인
 
 ## 관찰 기록
 

@@ -1,10 +1,15 @@
 {
   "$comment": [
     "bootstrap_profile.ps1 이 <WORKSPACE_ROOT>/.claude/settings.local.json 에 '병합'하는 패치다.",
-    "outputStyle Explanatory: 답변에 교육적 설명(★ Insight)을 함께 내도록 하는 출력 스타일.",
+    "outputStyle 'Readable Explanatory': 교육적 설명(★ Insight)에 터미널 가독성 규율을 더한 커스텀 스타일.",
+    "  실물은 profiles/claude/output-styles/readable-explanatory.md (SoT) 이며 부트스트랩 4단계가",
+    "  ~/.claude/output-styles/ 로 배치한다. 파일이 없으면 Claude 는 조용히 기본값으로 돌아가므로",
+    "  -Validate 가 실물 존재를 함께 확인한다.",
     "  작업 원칙 [20](쉬운 언어)·[17](용어 요약표)와 짝을 이룬다 — 규약만 넘기고 스타일을 빼면",
     "  '왜 그렇게 했는지'가 답변에서 사라진다.",
+    "  2026-07-31 에 내장 'Explanatory' 에서 교체했다. 이유는 형식 규칙을 '매 턴 재주입되는 자리'로",
+    "  옮기기 위해서다 — CLAUDE.md 는 세션 시작 1회 주입이라 긴 세션에서 감쇠한다.",
     "permissions 는 의도적으로 제외한다. 빈 목록에서 시작해 /fewer-permission-prompts 로 각자 축적할 것."
   ],
-  "outputStyle": "Explanatory"
+  "outputStyle": "Readable Explanatory"
 }

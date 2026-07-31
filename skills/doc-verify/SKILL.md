@@ -21,6 +21,13 @@ python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>
 python <ai_agent_skills>/scripts/check_docs.py --root . --json      # 기계용
 python <ai_agent_skills>/scripts/check_docs.py --root . --strict    # 경고도 실패로 (훅·CI)
 python <ai_agent_skills>/scripts/check_docs.py --root . --metrics   # 가독성 분포만 (판정 없음)
+```
+
+🆕 **답변 자체를 재려면** `check_answer.py` 를 쓴다(문서가 아니라 **대화 답변**이 대상이다).
+
+```bash
+python <ai_agent_skills>/scripts/check_answer.py --root . --transcript <세션>.jsonl
+cat hook.json | python <ai_agent_skills>/scripts/check_answer.py --root .   # Stop hook 입력
 python <ai_agent_skills>/scripts/check_docs.py --root . --docs docs # 폴더 이름이 다를 때
 ```
 
@@ -157,6 +164,7 @@ E3  깨진 링크: ../../documents/OCD/OCD.md   ← root 밖 — sub repo 단독
 | **W7** 표 열 과다 🆕 | 100칸에서 5열이면 열당 **한글 10자**뿐이라 셀 안에서 다시 접힌다 | 표를 쪼개거나 목록으로 바꾼다 |
 | **R1** 표지 없는 지칭어 🆕 | `H1`·`W2`·`§4.6` 이 **무엇의 번호인지** 알 수 없다(작업 원칙 `[29]`) | `검사 W2` 꼴로 표지를 붙인다. 🔴 **오탐을 먼저 의심하라** — 아래 |
 | **L1** `type` ↔ 폴더 🆕 | 수명주기를 `type` 에서 유도하므로 **박제와 갱신이 뒤바뀐다** | 🔴 **`type` 이 틀렸나, 위치가 틀렸나**를 먼저 판단한다. 위치가 틀렸으면 `doc-place` 로 |
+| **L2** 상위 링크 표기 누락 🆕 | 탐지기가 **「근거 없는 산물」과 「정당하게 상위가 없는 것」을 구별하지 못한다** | 셋 중 하나를 머리글에 — `상위` · `변경 대상` · **없는 이유 한 줄**. 🔴 **억지로 잇지 않는다**(체계 §4.9 v7.10) |
 | **L3** 정정 배너 누락 🆕 | `status: corrected` 인데 배너가 없어 **틀린 본문이 먼저 읽힌다** | 본문 앞 25행 안에 `> … 정정 …` 배너를 둔다(체계 §5.3) |
 | **D1** 빈 폴더 | 체계가 금지 | 지운다. 채울 것이 있으면 채운다 |
 

@@ -17,6 +17,7 @@
   W7  표 열 과다           100칸에서 열이 많으면 셀 안에서 다시 접힌다 (작업 원칙 [28])
   R1  표지 없는 지칭어      번호·기호가 어느 계열인지 알 수 없다 (작업 원칙 [29])
   L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
+  L2  상위 링크 표기 누락   Works 계획서가 상위/변경 대상/없는 이유를 안 밝혔다 (§4.9)
   L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
   F1  frontmatter 누락     type·updated·status
   F2  status 규격 밖       §4.2.1 목록 밖의 값
@@ -636,6 +637,37 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
     return out
 
 
+# L2 — Works 계획서의 상위 링크 표기 (체계 §4.9 · v7.10·v7.16)
+#   세 가지 중 하나는 반드시 있어야 한다: 상위(이행) · 변경 대상(설계 변경) · 없는 이유.
+#
+#   🔴 «표기가 있는가»는 A 범주(정규식)이고 «그 링크가 진짜 이행인가»는 C 범주(판단)다.
+#      2026-07-31 조사에서 이 둘을 처음에 섞었다 — 실제로 부족한 것은 판단이 아니라 표기였다.
+#      3개 저장소 계획서 29건 중 23건이 미표기였다(ai_agent_skills 9 · triangle_game 11 · md_to_video 3).
+#
+#   🔴 머리글 구역(앞 40줄)의 «라벨»만 인정한다. 본문 낱말을 세면 오탐이 난다 —
+#      실측에서 「상위 버전 대기」·「상위 링크는 E3 예외」가 잡혔다.
+UPSTREAM_LABEL = re.compile(r"^[|>].*\*\*(상위|변경 대상)\*\*")
+UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없|불필요|해당 없)")
+HEADER_LINES = 40
+
+
+def check_upstream(doc: Doc) -> list[Finding]:
+    """L2 상위 링크 표기 누락 — `Works/<issue>/implementation_plan.md` 만 대상."""
+    if doc.frozen_lines:
+        return []
+    parts = doc.rel.split("/")
+    if "Works" not in parts or doc.name != "implementation_plan.md":
+        return []
+    head = "\n".join(doc.lines[:HEADER_LINES])
+    if any(UPSTREAM_LABEL.match(l) for l in doc.lines[:HEADER_LINES]):
+        return []
+    if UPSTREAM_NONE.search(head):
+        return []                                  # 「없다」를 밝힌 것도 규격을 지킨 것이다
+    return [Finding("L2", doc.rel, 1,
+                    "상위 링크 표기 없음 — 셋 중 하나를 머리글 표에 적는다",
+                    "`상위`(이행) · `변경 대상`(설계 변경) · 없는 이유 한 줄 (체계 §4.9)")]
+
+
 def check_references(doc: Doc) -> list[Finding]:
     """R1 표지 없는 지칭어 (작업 원칙 [29]).
 
@@ -699,6 +731,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_ambiguous(doc)
         findings += check_frontmatter(doc)
         findings += check_placement(doc)
+        findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
     findings += check_closed_issues(root, docs_dir)
@@ -707,14 +740,14 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
-              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "L1", "L3", "R1", "D1"]
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "L1", "L2", "L3", "R1", "D1"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "F4": "type 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
-    "L1": "type ↔ 폴더 불일치", "L3": "정정 배너 누락",
+    "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
     "R1": "표지 없는 지칭어",
     "D1": "빈 폴더",
 }

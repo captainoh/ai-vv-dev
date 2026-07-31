@@ -20,7 +20,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 **Phase 5·6 완료**(output style + 검사 W5·W6·W7·R1) · 트랙 A 1단계 대기 | [진척](Works/doc_rule_monitoring/Work_Task.md) · [계획](Works/doc_rule_monitoring/implementation_plan.md) |
+| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟡 hook H1 구현(**새 세션 확인 대기**) · 검사 W5~W7·R1·L2 · `check_answer.py` · 🔴 **subagent 취소**(C 범주 위반 0) | [진척](Works/doc_rule_monitoring/Work_Task.md) · [계획](Works/doc_rule_monitoring/implementation_plan.md) |
 
 ## 2. 완료
 

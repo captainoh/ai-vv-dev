@@ -12,6 +12,10 @@
   W2  모호 폭 문자         뷰어마다 폭이 갈린다 (§0.1)
   W3  골격 문서            사슬은 이어졌으나 내용이 비었다 (§4.6.1)
   W4  closed 누락          종료된 issue 인데 status 가 closed 가 아니다 (§4.2.1)
+  W5  볼드 과다            전부 강조하면 강조가 사라진다 (작업 원칙 [28])
+  W6  폭 초과              접힌 줄은 들여쓰기를 잃어 계층이 끊긴다 (작업 원칙 [28])
+  W7  표 열 과다           100칸에서 열이 많으면 셀 안에서 다시 접힌다 (작업 원칙 [28])
+  R1  표지 없는 지칭어      번호·기호가 어느 계열인지 알 수 없다 (작업 원칙 [29])
   L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
   L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
   F1  frontmatter 누락     type·updated·status
@@ -42,6 +46,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -448,13 +453,243 @@ def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+# ── 가독성 지표(W5·W6·W7)와 지칭어 표지(R1) ────────────────────
+#   근거: documents/Analysis/answer_format_readability.md (2026-07-31 박제)
+#   규칙: 작업 원칙 [28](강조 예산·폭 규율) · [29](지칭어 표지)
+#
+#   🔴 임계값은 «전 문서 분포를 재고 나서» 정했다. --metrics 로 분포만 다시 뽑을 수 있다.
+#      표본 몇 건으로 정하면 그 값에 근거가 없다.
+
+TERM_WIDTH = 100                 # 터미널 폭. 한글은 2칸 (체계 부록 A-3 와 같은 기준)
+BOLD = re.compile(r"\*\*[^*\n]+\*\*")
+
+# ── 임계값 — 🔴 «목표치»가 아니라 «지금 손댈 것을 고르는 선»이다 ──
+#
+#   측정 (2026-07-31 · 4개 저장소 갱신형 문서 · 이후 갱신하지 않는 스냅샷)
+#
+#     지표          중앙값      90분위      목표치
+#     볼드/10줄     3.9~5.7    6.1~9.1     3
+#     폭 초과 %     20~27      36~44       10
+#     표 최대 열    0~4        4~5         4
+#
+#   🔴 목표치를 그대로 임계값에 넣으면 «거의 모든 갱신형 문서»가 걸린다.
+#      그러면 체계 §6 이 경고한 "경보만 쌓이고 아무도 안 본다"가 그대로 일어난다.
+#
+#   그래서 래칫(ratchet)으로 간다 — 1차는 **90분위 근처**에 두어 가장 나쁜 10%만 잡고,
+#   문서가 나아지면 값을 조인다. 목표치는 작업 원칙 [28] 과 output style 이 갖는다.
+#   조일 때는 --metrics 로 분포를 다시 재고 나서 정한다.
+#   🔴 기본값은 «측정에서 나온 값»이다. 사용자가 조정할 수 있다 — 아래 Thresholds.
+MAX_BOLD_PER_10 = 8.0            # W5 볼드 과다   (목표 3 · 1차 래칫)
+MAX_OVERFLOW_PCT = 40.0          # W6 폭 초과     (목표 10 · 1차 래칫)
+MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
+MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
+
+CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면 기본값을 쓴다
+
+
+@dataclass
+class Thresholds:
+    """가독성 임계값. 기본값 = 2026-07-31 측정에서 나온 1차 래칫 값.
+
+    우선순위: 명령 인자 > <root>/.doccheck.json > 기본값
+    🔴 저장소마다 분포가 다르므로 «공용 검사기에 한 값을 박지 않는다».
+       조일 때는 --metrics 로 그 저장소 분포를 다시 재고 정한다.
+    """
+    bold_per10: float = MAX_BOLD_PER_10
+    overflow_pct: float = MAX_OVERFLOW_PCT
+    table_cols: int = MAX_TABLE_COLS
+    min_lines: int = MIN_LINES_FOR_METRIC
+
+    @classmethod
+    def load(cls, root: Path, cli: dict) -> "Thresholds":
+        data: dict = {}
+        cfg = root / CONFIG_NAME
+        if cfg.is_file():
+            try:
+                data = json.loads(cfg.read_text(encoding="utf-8"))
+            except Exception as e:                      # 설정이 깨졌으면 조용히 넘기지 않는다
+                print(f"[check_docs] {CONFIG_NAME} 를 읽지 못했다 — 기본값을 쓴다: {e}",
+                      file=sys.stderr)
+        data.update({k: v for k, v in cli.items() if v is not None})
+        known = {f: data[f] for f in cls.__dataclass_fields__ if f in data}
+        return cls(**known)
+
+    def describe(self) -> str:
+        return (f"볼드 {self.bold_per10:g}/10줄 · 폭초과 {self.overflow_pct:g}% · "
+                f"표 {self.table_cols}열 · {self.min_lines}줄 이상만")
+
+# 지칭어 계열 — 🔴 «자기 설명이 되는 것»(ADR-·SR-·IT-·Phase)은 넣지 않는다.
+#   작업 원칙 [29] 판정 질문 1 이 그것을 그대로 둔다고 정했다.
+#   오탐이 이 스크립트의 최대 적이므로 보수적으로 잡는다.
+REF_CLASSES = [
+    ("작업 원칙", re.compile(r"\[\d{1,2}(?:\.\d{1,2})?\](?!\()"), ("작업 원칙", "원칙"), "작업 원칙 [28]"),
+    ("검사 코드", re.compile(r"(?<![0-9A-Za-z])[EWFLDR]\d(?![0-9A-Za-z])"), ("검사", "코드"), "검사 W2"),
+    ("hook", re.compile(r"(?<![0-9A-Za-z])H[1-9](?![0-9A-Za-z])"), ("hook", "훅"), "hook H1"),
+    ("변종·표본", re.compile(r"(?<![0-9A-Za-z])[VTC]\d(?![0-9A-Za-z])"), ("변종", "표본"), "변종 V1"),
+    ("판 번호", re.compile(r"(?<![0-9A-Za-z])(?:v\d+\.\d+|rev\.\d+)(?![0-9A-Za-z])"),
+     ("체계", "설계도", "SDD"), "체계 v7.18"),
+]
+SECTION_REF = re.compile(r"§\d+(?:\.\d+)*")
+SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서")
+HEADING_NUM = re.compile(r"^#{1,6}\s+(\d+(?:\.\d+)*)")
+LOOKBACK = 16                    # 앞 16자 안에 표지가 있으면 표기된 것으로 본다
+
+
+def display_width(s: str) -> int:
+    return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
+
+
+# 자기 판 번호 — 변경이력 항목이 «(v7.18)»·«(rev.23, ...)» 로 시작하면 그 문서가 스스로 매기는 판이다.
+#   그때 본문의 v7.x·rev.x 는 자기 참조이므로 표지가 필요 없다 (자기 절 참조와 같은 논리).
+#   🔴 이 예외가 없으면 documentation_system.md 하나에서만 오탐이 수십 건 난다 (2026-07-31 실측).
+SELF_VERSION = re.compile(r"^\s*[-*]\s.*\((?:v\d+\.\d+|rev\.\d+)")
+
+
+def self_versioned(doc: Doc) -> bool:
+    return any(SELF_VERSION.match(line)
+               for i, line in enumerate(doc.lines)
+               if doc.in_changelog[i] and not doc.in_fence[i])
+
+
+def own_sections(doc: Doc) -> set[str]:
+    """이 문서가 스스로 가진 절 번호 — 자기 절 참조 판정용 (작업 원칙 [29] 질문 2)."""
+    out: set[str] = set()
+    for i, line in enumerate(doc.lines):
+        if doc.in_fence[i]:
+            continue
+        m = HEADING_NUM.match(line)
+        if m:
+            out.add(m.group(1))
+    return out
+
+
+# 표 첫 칸이나 제목에 나오는 식별자 = 이 문서가 «정의하는» 것이다.
+#   그것을 본문에서 부를 때는 자기 참조이므로 표지가 필요 없다 (작업 원칙 [29] 질문 2).
+#   🔴 이 예외가 없으면 검사 코드를 정의하는 체계 문서가 자기 코드마다 걸린다 (2026-07-31 실측).
+DEFINED_IN_CELL = re.compile(r"^\|\s*\*{0,2}`?([A-Za-z]+[\-.]?\d[\w.\-]*)`?\*{0,2}\s*\|")
+DEFINED_IN_HEAD = re.compile(r"^#{1,6}\s+.*?\b([A-Za-z]+[\-.]?\d[\w.\-]*)\b")
+
+
+def own_identifiers(doc: Doc) -> set[str]:
+    out: set[str] = set()
+    for i, line in enumerate(doc.lines):
+        if doc.in_fence[i]:
+            continue
+        s = strip_quote(line)
+        for pat in (DEFINED_IN_CELL, DEFINED_IN_HEAD):
+            m = pat.match(s)
+            if m:
+                out.add(m.group(1))
+    return out
+
+
+def _live_lines(doc: Doc):
+    """검사 대상 줄만 — 코드 펜스·변경이력·frontmatter 를 뺀다."""
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1] or doc.in_changelog[i - 1] or i <= doc.fm_end:
+            continue
+        yield i, line
+
+
+def metrics_of(doc: Doc) -> dict:
+    """가독성 대리 지표. 임계값 판정 없이 값만 낸다 (--metrics)."""
+    live = list(_live_lines(doc))
+    body = [l for _, l in live if l.strip()]
+    n = max(len(body), 1)
+    bold = sum(len(BOLD.findall(l)) for l in body)
+    over = [i for i, l in live if display_width(l) > TERM_WIDTH]
+    cols = 0
+    for _, l in live:
+        s = strip_quote(l)
+        if s.startswith("|"):
+            cols = max(cols, count_cells(s) - 1)
+    return {
+        "file": doc.rel, "lines": len(body), "frozen": doc.frozen_lines,
+        "bold_per10": bold / n * 10,
+        "overflow_pct": len(over) / n * 100,
+        "max_cols": cols,
+    }
+
+
+def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
+    """W5 볼드 과다 · W6 폭 초과 · W7 표 열 과다 (작업 원칙 [28]).
+
+    박제·누적 문서는 제외한다 — W2 와 같은 근거다(기존 줄을 고치지 않는다 · 체계 §5).
+    """
+    if doc.frozen_lines:
+        return []
+    m = metrics_of(doc)
+    out: list[Finding] = []
+    long_enough = m["lines"] >= th.min_lines
+    if long_enough and m["bold_per10"] > th.bold_per10:
+        out.append(Finding("W5", doc.rel, 1,
+                           f"볼드 밀도 {m['bold_per10']:.1f}/10줄 — 상한 {th.bold_per10:g}",
+                           "전부 강조하면 강조가 사라진다"))
+    if long_enough and m["overflow_pct"] > th.overflow_pct:
+        out.append(Finding("W6", doc.rel, 1,
+                           f"폭 {TERM_WIDTH}칸 초과 {m['overflow_pct']:.1f}% — 상한 {th.overflow_pct:g}%",
+                           "접힌 줄은 들여쓰기를 잃어 계층이 끊긴다"))
+    if m["max_cols"] > th.table_cols:
+        out.append(Finding("W7", doc.rel, 1,
+                           f"표 열 {m['max_cols']}개 — 상한 {th.table_cols}",
+                           f"{TERM_WIDTH}칸에서 열당 {TERM_WIDTH // m['max_cols']}칸뿐이다"))
+    return out
+
+
+def check_references(doc: Doc) -> list[Finding]:
+    """R1 표지 없는 지칭어 (작업 원칙 [29]).
+
+    제외 — 박제·누적 문서 · 코드 펜스 · 변경이력 · 백틱 안 · 자기 절 참조 ·
+           표에서 그 열 전체가 한 계열인 경우는 근사가 어려워 «표 행 전체»를 뺀다.
+    """
+    if doc.frozen_lines:
+        return []
+    mine = own_sections(doc)
+    own_ver = self_versioned(doc)
+    defined = own_identifiers(doc)
+    out: list[Finding] = []
+    for i, line in _live_lines(doc):
+        bare = strip_quote(line)
+        if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 [29] 예외 2)
+            continue
+        text = re.sub(r"`[^`]*`", "", line)      # 백틱 안은 지칭이 아니라 표기 예시다
+        hits: list[str] = []
+        for name, pat, marks, want in REF_CLASSES:
+            if name == "판 번호" and own_ver:     # 자기 판 번호 — 자기 절 참조와 같다
+                continue
+            for mt in pat.finditer(text):
+                tok = mt.group(0)
+                if tok.strip("[]") in defined or tok in defined:
+                    continue                      # 이 문서가 정의하는 식별자 — 자기 참조다
+                pre = text[max(0, mt.start() - LOOKBACK):mt.start()]
+                if any(k in pre for k in marks):
+                    continue
+                hits.append(f"{tok} → {want} 꼴로")
+        for mt in SECTION_REF.finditer(text):
+            num = mt.group(0)[1:]
+            if any(s == num or s.startswith(num + ".") for s in mine):
+                continue                          # 자기 절 참조 — 문맥이 종류를 정한다
+            pre = text[max(0, mt.start() - LOOKBACK):mt.start()]
+            if any(k in pre for k in SECTION_MARKS):
+                continue
+            if ".md" in pre or pre.rstrip().endswith(")"):
+                continue                          # 바로 앞 링크의 문서명이 표지 노릇을 한다
+            hits.append(f"{mt.group(0)} → 어느 문서의 절인지 밝힌다")
+        if hits:
+            out.append(Finding("R1", doc.rel, i,
+                               "표지 없는 지칭어: " + " · ".join(dict.fromkeys(hits))[:70],
+                               line.strip()[:60]))
+    return out
+
+
 # ── 실행 ───────────────────────────────────────────────────────
 
-def run(root: Path, docs: str) -> list[Finding]:
+def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     docs_dir = root / docs
     if not docs_dir.is_dir():
         print(f"[check_docs] 문서 디렉토리가 없다: {docs_dir}", file=sys.stderr)
         sys.exit(2)
+    th = th or Thresholds()
     findings: list[Finding] = []
     for path in sorted(docs_dir.rglob("*.md")):
         doc = load(path, root)
@@ -464,20 +699,54 @@ def run(root: Path, docs: str) -> list[Finding]:
         findings += check_ambiguous(doc)
         findings += check_frontmatter(doc)
         findings += check_placement(doc)
+        findings += check_readability(doc, th)
+        findings += check_references(doc)
     findings += check_closed_issues(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "W1", "W2", "W3", "W4", "L1", "L3", "D1"]
+CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "L1", "L3", "R1", "D1"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "F4": "type 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
-    "W4": "closed 누락", "L1": "type ↔ 폴더 불일치", "L3": "정정 배너 누락",
+    "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
+    "L1": "type ↔ 폴더 불일치", "L3": "정정 배너 누락",
+    "R1": "표지 없는 지칭어",
     "D1": "빈 폴더",
 }
+
+
+def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
+    """--metrics — 임계값 판정 없이 분포만 낸다. 임계값을 «분포 위에서» 정하기 위한 것이다."""
+    th = th or Thresholds()
+    rows = [metrics_of(load(p, root)) for p in sorted((root / docs).rglob("*.md"))]
+    live = [r for r in rows if not r["frozen"] and r["lines"] >= th.min_lines]
+    print(f"[metrics] {root}/{docs} — 문서 {len(rows)}개 "
+          f"(갱신형·{th.min_lines}줄 이상 {len(live)}개)")
+    print(f"          현재 임계값: {th.describe()}\n")
+    print(f"{'파일':<46}{'줄':>6}{'볼드/10':>9}{'폭초과%':>9}{'최대열':>7}")
+    print("-" * 78)
+    for r in sorted(live, key=lambda x: -x["bold_per10"]):
+        print(f"{r['file'][-45:]:<46}{r['lines']:>6}{r['bold_per10']:>9.1f}"
+              f"{r['overflow_pct']:>9.1f}{r['max_cols']:>7}")
+    if not live:
+        return
+
+    def pct(key: str, q: float) -> float:
+        vals = sorted(r[key] for r in live)
+        return vals[min(int(len(vals) * q), len(vals) - 1)]
+
+    print("\n분위수 (갱신형만)")
+    print(f"{'지표':<14}{'중앙값':>9}{'75%':>9}{'90%':>9}{'최대':>9}")
+    print("-" * 50)
+    for key, label in (("bold_per10", "볼드/10줄"), ("overflow_pct", "폭초과%"),
+                       ("max_cols", "표 최대열")):
+        print(f"{label:<14}{pct(key,0.5):>9.1f}{pct(key,0.75):>9.1f}"
+              f"{pct(key,0.9):>9.1f}{pct(key,1.0):>9.1f}")
 
 
 def report(findings: list[Finding], root: Path, docs: str) -> None:
@@ -508,10 +777,30 @@ def main() -> int:
     ap.add_argument("--docs", default="documents", help="문서 디렉토리 이름")
     ap.add_argument("--json", action="store_true", help="기계용 출력")
     ap.add_argument("--strict", action="store_true", help="경고(W·L·F2·D1)도 실패로 본다")
+    ap.add_argument("--metrics", action="store_true",
+                    help="가독성 지표 분포만 출력 (임계값 판정 없음)")
+    g = ap.add_argument_group(
+        "가독성 임계값",
+        f"기본값은 2026-07-31 측정에서 나온 값이다. 저장소마다 분포가 다르므로 "
+        f"여기서 덮어쓰거나 <root>/{CONFIG_NAME} 에 적어 둘 수 있다 "
+        f"(우선순위: 인자 > 설정파일 > 기본값). 조일 때는 --metrics 로 분포를 먼저 본다.")
+    g.add_argument("--max-bold", type=float, dest="bold_per10",
+                   help=f"W5 볼드 밀도 상한 (/10줄, 기본 {MAX_BOLD_PER_10:g})")
+    g.add_argument("--max-overflow", type=float, dest="overflow_pct",
+                   help=f"W6 폭 {TERM_WIDTH}칸 초과 비율 상한 (%%, 기본 {MAX_OVERFLOW_PCT:g})")
+    g.add_argument("--max-cols", type=int, dest="table_cols",
+                   help=f"W7 표 열 수 상한 (기본 {MAX_TABLE_COLS})")
+    g.add_argument("--min-lines", type=int, dest="min_lines",
+                   help=f"W5·W6 판정 최소 줄 수 (기본 {MIN_LINES_FOR_METRIC})")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
-    findings = run(root, args.docs)
+    th = Thresholds.load(root, {k: getattr(args, k) for k in
+                                ("bold_per10", "overflow_pct", "table_cols", "min_lines")})
+    if args.metrics:
+        report_metrics(root, args.docs, th)
+        return 0
+    findings = run(root, args.docs, th)
 
     if args.json:
         print(json.dumps([f.__dict__ for f in findings], ensure_ascii=False, indent=2))

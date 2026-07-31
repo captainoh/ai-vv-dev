@@ -21,6 +21,7 @@ python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>
 python <ai_agent_skills>/scripts/check_docs.py --root . --json      # 기계용
 python <ai_agent_skills>/scripts/check_docs.py --root . --strict    # 경고도 실패로 (훅·CI)
 python <ai_agent_skills>/scripts/check_docs.py --root . --metrics   # 가독성 분포만 (판정 없음)
+python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 파일 하나만 (W4·D1 제외)
 ```
 
 🆕 **답변 자체를 재려면** `check_answer.py` 를 쓴다(문서가 아니라 **대화 답변**이 대상이다).

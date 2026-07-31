@@ -716,6 +716,28 @@ def check_references(doc: Doc) -> list[Finding]:
 
 # ── 실행 ───────────────────────────────────────────────────────
 
+def run_one(root: Path, target: Path, th: Thresholds | None = None) -> list[Finding]:
+    """파일 하나만 검사한다 — `PostToolUse` hook 이 방금 고친 문서를 즉시 보기 위한 것.
+
+    🔴 저장소 단위 검사(W4 closed 누락 · D1 빈 폴더)는 **뺀다.**
+       한 파일만 보고는 판정할 수 없고, 억지로 넣으면 파일을 고칠 때마다
+       무관한 경고가 따라붙어 «경보 피로»가 된다.
+    """
+    th = th or Thresholds()
+    doc = load(target, root)
+    out: list[Finding] = []
+    out += check_fence(doc)
+    out += check_tables(doc)
+    out += check_links(doc, root)
+    out += check_ambiguous(doc)
+    out += check_frontmatter(doc)
+    out += check_placement(doc)
+    out += check_upstream(doc)
+    out += check_readability(doc, th)
+    out += check_references(doc)
+    return out
+
+
 def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     docs_dir = root / docs
     if not docs_dir.is_dir():
@@ -812,6 +834,7 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true", help="경고(W·L·F2·D1)도 실패로 본다")
     ap.add_argument("--metrics", action="store_true",
                     help="가독성 지표 분포만 출력 (임계값 판정 없음)")
+    ap.add_argument("--file", help="이 파일 하나만 검사 (저장소 단위 검사 W4·D1 은 제외)")
     g = ap.add_argument_group(
         "가독성 임계값",
         f"기본값은 2026-07-31 측정에서 나온 값이다. 저장소마다 분포가 다르므로 "
@@ -833,7 +856,16 @@ def main() -> int:
     if args.metrics:
         report_metrics(root, args.docs, th)
         return 0
-    findings = run(root, args.docs, th)
+    if args.file:
+        target = Path(args.file).resolve()
+        if not target.is_file() or target.suffix != ".md":
+            return 0                               # 대상이 아니면 조용히 통과한다
+        try:
+            findings = run_one(root, target, th)
+        except ValueError:                         # root 밖의 파일 — 관여하지 않는다
+            return 0
+    else:
+        findings = run(root, args.docs, th)
 
     if args.json:
         print(json.dumps([f.__dict__ for f in findings], ensure_ascii=False, indent=2))

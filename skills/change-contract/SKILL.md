@@ -29,25 +29,51 @@ version: 0.1.0
 이 스킬은 3순위를 담당하되, 각 항목에 `guard:` 를 적게 해 **1·2순위로 승격할 후보를 드러낸다.**
 `guard:` 가 비어 있는 항목이 다음에 자동화할 것이다(`--all` 로 목록을 본다).
 
-## 설치 (프로젝트당 1회)
+## 🔴 규칙은 두 층이다 (2026-07-31, 엔진 0.2.0)
+
+| 층 | 파일 | 무엇에서 나왔나 |
+|---|---|---|
+| **공통** | `<ai_agent_skills>/documents/change_contract.common.yaml` | 문서 관리 체계 |
+| **고유** | `<프로젝트>/documents/change_contract.yaml` | 그 저장소의 코드 구조 |
+
+**모든 프로젝트가 같은 문서 체계를 따르므로, 그 체계에서 나온 규칙도 공통이다.**
+반대로 콘티 문법·GUI 카탈로그처럼 한 저장소의 구조에서 나온 규칙은 고유다.
+
+엔진이 둘을 **합쳐** 돌리고, 같은 `id` 가 겹치면 **고유가 이긴다**(좁은 범위 우선).
+고유 파일은 **없어도 된다** — 그러면 공통 규칙만 적용된다.
+
+> 🔴 **공통에 넣을지 고유에 넣을지는 「어디서 유도됐나」로 가른다.**
+> `documentation_system.md` 나 작업 원칙을 인용해야 설명되면 **공통**이고,
+> 그 저장소의 파일 이름을 대야 설명되면 **고유**다.
+
+## 설치
+
+**엔진은 설치하지 않는다.** `check_docs.py` 와 같이 **하나를 공유**한다.
 
 ```
-① 엔진 복사      scripts/check_change_contract.py  ← 이 스킬의 scripts/ 에서
-② 규칙 파일 생성  documents/change_contract.yaml    ← templates/ 를 복사해 비우고 시작
-③ CLAUDE.md 편입  "코드 수정 후 python scripts/check_change_contract.py 를 돌린다"
+① (선택) 고유 규칙   <프로젝트>/documents/change_contract.yaml
+                     templates/ 를 복사해 비우고 시작. 공통으로 충분하면 만들지 않는다
+② CLAUDE.md 편입     "코드 수정 후 아래 명령을 돌린다"
 ```
 
-엔진에는 **프로젝트 지식이 없다.** 경로만 다르면 `--root`·`--contract` 로 맞춘다.
-의존성은 PyYAML + 표준 라이브러리 + git 뿐이다.
+🔴 **예전에는 엔진을 프로젝트마다 복사했다.** 2026-07-31 에 그만두었다 —
+사본은 반드시 갈라지고, 규칙이 공통인데 그릇만 프로젝트별인 것이 앞뒤가 맞지 않았다.
+
+엔진에는 **프로젝트 지식이 없다.** 의존성은 PyYAML + 표준 라이브러리 + git 뿐이다.
 
 ## 사용
 
 ```
-python scripts/check_change_contract.py              # 커밋 안 한 변경
-python scripts/check_change_contract.py --base main  # 브랜치 전체
-python scripts/check_change_contract.py --all        # 규칙 전체(가드 없는 항목 = 자동화 후보)
-python scripts/check_change_contract.py --show-done   # 이미 고친 항목도 펼쳐 본다
+python <ai_agent_skills>/scripts/check_change_contract.py --root .              # 커밋 안 한 변경
+python <ai_agent_skills>/scripts/check_change_contract.py --root . --base main  # 브랜치 전체
+python <ai_agent_skills>/scripts/check_change_contract.py --root . --all        # 규칙 전체
+python <ai_agent_skills>/scripts/check_change_contract.py --root . --show-done  # 고친 항목도 펼침
+python <ai_agent_skills>/scripts/check_change_contract.py --root . --contract <파일>
+                                                       # 이 파일«만» (공통 자동 로드 안 함)
 ```
+
+출력 첫 줄에 **어느 규칙 파일이 적용됐는지** 나온다 —
+공통이 안 걸린 것과 안 읽힌 것을 구분하기 위해서다.
 
 종료 코드 1 = 확인할 항목 있음. **경보이지 차단이 아니다** — 이미 했으면 무시해도 된다.
 
@@ -78,6 +104,7 @@ rules:
       files: ["src/config_defaults.py"]      # 이 파일이 바뀌고
       symbols: ["DEFAULTS", "merge_config"]  # 이 심볼 근처가 바뀌었을 때만(선택)
       content: ["TODO", "현재 버그"]          # 바뀐 내용에 이 말이 있을 때만(선택)
+      exclude: ["*change_contract*.yaml"]    # 걸려도 «항상 오탐»인 경로는 뺀다(선택)
     then:
       - path: ui/catalog.py
         what: 무엇을 해야 하는지 한 줄로       # 없으면 못 따른다
@@ -86,12 +113,16 @@ rules:
       추가 설명(선택)
 ```
 
-### 조건 세 가지의 쓰임
+### 조건 네 가지의 쓰임
 
 - **`files`** 만 쓰면 그 파일을 건드릴 때마다 뜬다 → 자주 고치는 파일에는 노이즈
 - **`symbols`** 를 더하면 그 함수/상수 근처를 고쳤을 때만 뜬다
   (엔진이 `git diff -U0` 의 `@@ … @@ def foo(...)` **hunk 헤더**를 함께 보므로, 함수 *안*의 한 줄만 고쳐도 잡힌다)
 - **`content`** 는 바뀐 내용에 특정 낱말이 있을 때만 (예: 문서에 "현재 버그"라고 적었을 때)
+- 🆕 **`exclude`** 는 조건에 걸리지만 **항상 오탐**인 경로를 뺀다
+  - 🔴 대표 사례가 **규칙 파일 자신**이다. `content` 에 적은 낱말이 그 파일에 그대로 있어서,
+    규칙을 고칠 때마다 자기 자신을 신고한다 — 2026-07-31 공통 규칙 **첫 실행에서 실제로 났다**
+  - 남용하지 말 것. `exclude` 로 조용해진 것은 **규칙이 부정확하다는 신호**일 때가 많다
 
 ## 동작 원리
 

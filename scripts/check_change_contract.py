@@ -7,19 +7,28 @@
 해법: git 으로 **무엇이 바뀌었는지** 보고 **해당되는 항목만** 띄운다.
       이미 함께 고친 곳은 ✅ 로 접고, **안 고친 곳만** 남긴다.
 
-규칙은 코드가 아니라 `documents/change_contract.yaml` 에 있다 —
-이 스크립트에는 프로젝트 지식이 없으므로 **다른 저장소에 그대로 복사해 쓸 수 있다**
-(규칙 파일만 그 저장소에 맞게 쓰면 된다).
+규칙은 코드가 아니라 YAML 에 있다 — 이 스크립트에는 프로젝트 지식이 없다.
 
-원본(SSOT): ai_agent_skills/skills/change-contract/scripts/check_change_contract.py
-  이 파일은 그 사본이다. **여기서 고치지 말고 원본을 고친 뒤 다시 복사**한다 —
-  안 그러면 프로젝트마다 엔진이 갈라진다(이 저장소가 늘 경계하는 드리프트).
+🔴 **규칙은 두 층이다 (2026-07-31, 엔진 0.2.0).**
+
+    공통  <ai_agent_skills>/documents/change_contract.common.yaml   문서 체계에서 유도된 것
+    고유  <프로젝트>/documents/change_contract.yaml                 그 프로젝트 코드에서 유도된 것
+
+  **모든 프로젝트가 같은 문서 관리 체계를 따르므로 그 체계에서 나온 규칙도 공통**이다.
+  반대로 콘티 문법·GUI 카탈로그처럼 한 저장소의 구조에서 나온 규칙은 고유다.
+  둘을 합쳐 돌리며, 같은 `id` 가 겹치면 **고유가 이긴다**(좁은 범위 우선).
+  고유 파일은 **없어도 된다** — 그 경우 공통 규칙만 적용된다.
+
+🔴 **이 파일은 사본이 아니다.** `check_docs.py` 와 같이 **하나를 공유**한다 —
+  예전에는 프로젝트마다 복사했으나, 복사본은 반드시 갈라진다(이 저장소가 늘 경계하는 드리프트).
 
 사용:
-    python scripts/check_change_contract.py                 # 커밋 안 한 변경(HEAD 대비)
-    python scripts/check_change_contract.py --base main     # 브랜치 전체
-    python scripts/check_change_contract.py --all           # 규칙 전체 보기(조건 무시)
-    python scripts/check_change_contract.py --json          # 기계 판독
+    python <ai_agent_skills>/scripts/check_change_contract.py --root .          # 커밋 안 한 변경
+    python <ai_agent_skills>/scripts/check_change_contract.py --root . --base main
+    python <ai_agent_skills>/scripts/check_change_contract.py --root . --all    # 규칙 전체(조건 무시)
+    python <ai_agent_skills>/scripts/check_change_contract.py --root . --json   # 기계 판독
+    python <ai_agent_skills>/scripts/check_change_contract.py --root . --contract <파일>
+                                                     # 이 파일«만» 쓴다(공통 자동 로드 안 함)
 
 종료 코드: 0 = 남은 항목 없음 / 1 = 확인할 항목 있음(경고 — 렌더·빌드를 막지는 않는다)
 """
@@ -39,8 +48,32 @@ except ImportError:  # pragma: no cover
     print("PyYAML 이 필요합니다: pip install pyyaml", file=sys.stderr)
     raise SystemExit(2)
 
-ENGINE_VERSION = "0.1.0"          # 원본과 대조용 — 원본을 고치면 올린다
+ENGINE_VERSION = "0.2.0"          # 0.2.0 — 공유 배포 + 공통/고유 2층 병합
 DEFAULT_CONTRACT = "documents/change_contract.yaml"
+
+# 공통 규칙은 «엔진 위치» 에서 유도한다 — 절대경로를 적지 않는다(SyRS SR-10·SR-14).
+#   <ai_agent_skills>/scripts/이 파일  →  <ai_agent_skills>/documents/change_contract.common.yaml
+COMMON_CONTRACT = Path(__file__).resolve().parent.parent / "documents" / "change_contract.common.yaml"
+
+
+def load_rules(paths: list[Path]) -> dict:
+    """규칙 파일 여러 개를 하나로 합친다. 같은 id 는 **뒤에 온 것**이 이긴다.
+
+    호출자가 [공통, 고유] 순으로 넘기므로 고유가 공통을 덮는다 — 좁은 범위 우선이다.
+    🔴 순서는 유지한다. 겹치지 않는 규칙까지 뒤섞이면 출력이 매번 달라져 읽기 어렵다.
+    """
+    merged: dict[str, Any] = {}
+    order: list[str] = []
+    for p in paths:
+        data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        for rule in data.get("rules") or []:
+            rid = rule.get("id")
+            if not rid:
+                continue
+            if rid not in merged:
+                order.append(rid)
+            merged[rid] = rule
+    return {"rules": [merged[r] for r in order]}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -120,6 +153,12 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
     for rule in contract.get("rules") or []:
         when = rule.get("when") or {}
         trig = _matches(when.get("files") or [], files)
+        # exclude — 조건에 걸리지만 «항상 오탐»인 경로를 뺀다.
+        # 🔴 규칙 파일 자신이 대표 사례다. 규칙에 적은 낱말("미구현"·"TODO")이 content 조건에
+        #    그대로 걸려, 규칙을 고칠 때마다 자기 자신을 신고한다(2026-07-31 실측).
+        if excl := when.get("exclude"):
+            dropped = set(_matches(excl, trig))
+            trig = [f for f in trig if f not in dropped]
         if not force_all:
             if not trig:
                 continue
@@ -157,11 +196,14 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
 # ─────────────────────────────────────────────────────────────────────────────
 # 출력
 # ─────────────────────────────────────────────────────────────────────────────
-def report(results: list[dict], files: list[str], show_done: bool) -> int:
+def report(results: list[dict], files: list[str], show_done: bool,
+           sources: list[str] | None = None) -> int:
     if not files:
         print("[변경계약] 바뀐 파일이 없습니다.")
         return 0
-    print(f"[변경계약] 바뀐 파일 {len(files)}개 · 걸린 규칙 {len(results)}개\n")
+    # 🔴 출처를 함께 낸다 — 공통 규칙이 적용됐는지 «보이지 않으면» 안 걸린 것과 구분되지 않는다.
+    src = f" · 규칙 {' + '.join(sources)}" if sources else ""
+    print(f"[변경계약] 바뀐 파일 {len(files)}개 · 걸린 규칙 {len(results)}개{src}\n")
     if not results:
         print("  해당하는 규칙이 없습니다.")
         return 0
@@ -204,20 +246,30 @@ def report(results: list[dict], files: list[str], show_done: bool) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="변경 계약 검사")
-    ap.add_argument("--root", default=None, help="저장소 루트(기본: 이 스크립트의 부모의 부모)")
-    ap.add_argument("--contract", default=None, help=f"규칙 파일(기본: {DEFAULT_CONTRACT})")
+    ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
+    ap.add_argument("--contract", action="append", default=None,
+                    help="규칙 파일. 주면 이것«만» 쓴다(공통 자동 로드 안 함). 여러 번 줄 수 있다")
     ap.add_argument("--base", default=None, help="비교 기준 브랜치/커밋(예: main). 생략 시 커밋 안 한 변경")
     ap.add_argument("--all", action="store_true", help="조건을 무시하고 규칙 전체를 본다")
     ap.add_argument("--show-done", action="store_true", help="이미 고친 항목도 펼쳐 본다")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
     a = ap.parse_args()
 
-    root = Path(a.root).resolve() if a.root else Path(__file__).resolve().parent.parent
-    cpath = Path(a.contract) if a.contract else (root / DEFAULT_CONTRACT)
-    if not cpath.exists():
-        print(f"[변경계약] 규칙 파일이 없습니다: {cpath}", file=sys.stderr)
-        return 2
-    contract = yaml.safe_load(cpath.read_text(encoding="utf-8")) or {}
+    root = Path(a.root).resolve()
+
+    if a.contract:                                  # 명시하면 그것만 — 시험·특수 용도
+        paths = [Path(p) for p in a.contract]
+        missing = [str(p) for p in paths if not p.is_file()]
+        if missing:
+            print(f"[변경계약] 규칙 파일이 없습니다: {', '.join(missing)}", file=sys.stderr)
+            return 2
+    else:                                           # 기본 — 공통 + 고유 (고유는 없어도 된다)
+        paths = [p for p in (COMMON_CONTRACT, root / DEFAULT_CONTRACT) if p.is_file()]
+        if not paths:
+            print(f"[변경계약] 규칙 파일이 하나도 없습니다 — 공통({COMMON_CONTRACT.name}) 도 "
+                  f"고유({DEFAULT_CONTRACT}) 도 찾지 못했습니다.", file=sys.stderr)
+            return 2
+    contract = load_rules(paths)
 
     files = changed_files(root, a.base) if not a.all else []
     results = evaluate(root, contract, files, a.base, force_all=a.all)
@@ -226,7 +278,7 @@ def main() -> int:
         print(json.dumps({"files": files, "rules": results}, ensure_ascii=False, indent=2))
         return 0
     if a.all:
-        print(f"[변경계약] 규칙 {len(results)}개 (조건 무시)\n")
+        print(f"[변경계약] 규칙 {len(results)}개 (조건 무시) — 출처: {' + '.join(p.name for p in paths)}\n")
         for r in results:
             print(f"  [{r['id']}] {r['title']}")
             for i in r["items"]:
@@ -234,7 +286,7 @@ def main() -> int:
                 print(f"      - {i['path']}{g}")
             print()
         return 0
-    return report(results, files, a.show_done)
+    return report(results, files, a.show_done, [p.name for p in paths])
 
 
 if __name__ == "__main__":

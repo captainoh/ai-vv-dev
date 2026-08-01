@@ -22,6 +22,8 @@ status: reviewed
 |------|------|------|
 | **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · H3·H4 실발화 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · 🆕 **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · 경계는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) 🔴 **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · 🔴 **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
 
+- **2026-08-01** 🆕 **산출물 Unit 신설** — 체계 v7.22 적용. `Implementation/Skills/`(문서 절차 묶음 · pandoc) · `Implementation/Deploy/`(프로필 부트스트랩) · 짝 조건으로 **`System_Design/skill_layer_design`** 신설 · `SyRS` **SR-36**(되풀이 절차를 skill 로) 신설. 🔴 **`Works/` 3건은 옮기지 않았다** — 전부 `closed` 박제이고 갱신형 폴더에 넣으면 수명주기가 어긋난다. **과거는 링크로 잇고 앞으로만 여기 쌓는다**
+
 ## 2. 완료
 
 - **2026-08-01** 문서 체계 **v7.22** — 🔴 **배치 판별을 「유형」에서 「산출물」로**(§3.7) · v7.19 진단 정정(*"누가 쓰는가"* ≠ *"무엇이 산출물인가"* — 도구를 **만드는** 저장소에서는 그 도구가 곧 제품) · 실측 **스킬 9·검사기 5·배포기 3 인데 `Implementation/` 은 폴더 1개** · 도구형에 **Unit·OCD 조건부 개방**(§1.1) · **helper 구획 신설**(§3.3.0 — 요구 없는 기능의 자리) · 전수 재판정 16건(이동후보 3·경계 2·제자리 11) 🔴 **소급하지 않는다** — 자리는 열되 다음에 고칠 때 입주 → [경위](Works/placement_criterion/implementation_plan.md)

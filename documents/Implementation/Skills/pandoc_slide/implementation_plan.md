@@ -1,0 +1,71 @@
+---
+type: plan
+updated: 2026-08-01
+status: draft
+source:
+  - skills/pandoc-slide-optimizer/SKILL.md
+---
+
+# Pandoc 슬라이드 최적화 스킬 — 계획
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | [`System_Design/skill_layer_design`](../../../System_Design/skill_layer_design.md) §2 |
+| **대상** | `pandoc-slide-optimizer` — **독립 도구** |
+| **수명주기** | **[갱신]** — 이 스킬이 살아 있는 동안 |
+| **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/implementation_plan.md) |
+| **작성자** | Claude (Opus 5, 1M context) |
+
+> [!NOTE]
+> 🔴 **이 폴더는 «앞으로» 를 담는다.** 등록 당시의 경위는 `Works/` 가 박제로 갖는다.
+
+---
+
+## 1. 왜 별도 묶음인가
+
+**문서 관리 체계와 무관하다.** 다른 스킬들은 체계를 가리키지만 이것은
+Pandoc 마크다운 덱의 슬라이드 분량을 맞추는 **독립 도구**다.
+
+| | 문서 절차 묶음 | 이 스킬 |
+|---|---|---|
+| 가리키는 정본 | 문서 관리 체계 | 없음 — 자기완결 |
+| 함께 바뀌는가 | 셋이 같이 | **혼자** |
+
+🔴 **함께 바뀌지 않는 것을 한 묶음에 넣으면**, 무관한 변경에도 서로를 확인하게 되어
+**확인이 형식이 된다.**
+
+---
+
+## 2. 현재 구조 (2026-08-01)
+
+```text
+skills/pandoc-slide-optimizer/SKILL.md      절차 (Version 8)
+scripts/optimize_slides.py                  구현
+```
+
+**사용법은 `SKILL.md` 가 정본이다.**
+
+---
+
+## 3. 다음에 손댈 때 함께 볼 것
+
+- CLI 인식 확인은 **직접 호출**로 한다(`/skills` 목록이 아니라 —
+  [`Guide/verify`](../../../Guide/verify.md) §2-1).
+- 스킬을 고치면 `manifest.yaml` 등록도 본다([`Guide/workflow`](../../../Guide/workflow.md) §5.1).
+
+---
+
+## 변경이력
+
+- **2026-08-01** — 최초 작성. 체계 **v7.22** 에 따라 스킬을 키우는 자리로 신설했다.
+  🔴 **`Works/register_antigravity_skill` 은 옮기지 않았다**(`closed` 박제).
+
+---
+
+## 📖 용어 요약표 (`[17]`)
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 독립 도구 | 다른 정본을 가리키지 않고 **혼자 완결되는** 스킬 |
+| 묶음 | 함께 바뀌는 스킬끼리 묶은 단위 |
+| 박제 | 종료 시 굳혀 더 고치지 않는 문서 |

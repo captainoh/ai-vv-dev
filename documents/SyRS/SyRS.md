@@ -1,6 +1,6 @@
 ---
 type: syrs
-updated: 2026-07-31
+updated: 2026-08-01
 status: draft
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -76,10 +76,14 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > **셋의 성격이 다르다.** SR-32 는 **파일을 읽으면 아는 것**(A 범주)이고,
 > SR-31 은 **파일에 흔적이 없는 것**(B 범주)이다. SR-30 은 그 사이에 있다 —
 > 파일로 알 수 있으나 **한 파일만 봐서는 알 수 없다.**
-> 🔴 **SR-30 은 2026-07-31 현재 미충족이다** — 실제로 그날 `Work_Task.md` 를 고치고
-> `Project_Task.md` 를 빠뜨렸는데 아무 장치도 울리지 않았다. 요구는 «만족한 것»이 아니라
-> «만족해야 하는 것»이므로 여기 적는다. 진행은
-> [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) 이 갖는다.
+> 🟢 **SR-30 은 충족됐다 (2026-07-31 · 변경 계약 층).**
+> 🔴 **신설 시점에는 미충족이었다** — 그날 `Work_Task.md` 를 고치고 `Project_Task.md` 를
+> 빠뜨렸는데 아무 장치도 울리지 않았고, 그 사건이 이 요구를 적게 만들었다.
+> 요구는 «만족한 것»이 아니라 «만족해야 하는 것»이므로 **미충족인 채로 등재했다.**
+> **이행물**: 엔진 `scripts/check_change_contract.py` +
+> 공통 규칙 [`change_contract.common.yaml`](../change_contract.common.yaml).
+> 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §4,
+> 진행은 [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) Phase 10 이 갖는다.
 
 ## 2. 품질 요구 — 어떻게 해야 하나
 
@@ -143,6 +147,17 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-08-01** — **SR-30 의 충족 여부 표기를 사실에 맞췄다**(§1.1 노트).
+  본문이 *"2026-07-31 현재 미충족"* 으로 남아 있었으나, **같은 날 Phase 10 에서 충족**됐다 —
+  변경 계약 층(엔진 `scripts/check_change_contract.py` + 공통 규칙)이 그 이행물이고
+  `Project_Task.md` 는 이미 *"SR-30 충족"* 으로 적고 있었다. **두 문서가 어긋나 있었다.**
+  🔴 **이 드리프트 자체가 SR-30 이 막으려던 유형이다** — 요구를 충족시킨 그 작업이
+  상위 요구 문서의 갱신을 빠뜨렸다. 공통 규칙 `work-task-updated` 는
+  `Work_Task` → `Project_Task` 한 쌍만 잇고 **`SyRS` 로 가는 연쇄가 없어** 울리지 않았다.
+  🔴 **변경이력 구역은 손대지 않았다** — 아래 2026-07-31 항목의 *"신설 시점에 미충족"* 은
+  **그때의 사실**이므로 그대로 둔다(작업 원칙 `[21]`). 고친 것은 **본문 노트뿐**이다.
+  이행물 링크와 설계 링크(`rule_monitoring_design` §4)를 함께 붙였다.
 
 - **2026-07-31** — 규칙 준수 감시 층의 요구를 신설했다 — 기능 §1.1 **SR-30~32** · 경계 **SR-27·28**.
   🔴 이 저장소의 기능이 둘인데 요구 문서가 하나만 다루고 있었다 —

@@ -82,6 +82,9 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 요구는 «만족한 것»이 아니라 «만족해야 하는 것»이므로 **미충족인 채로 등재했다.**
 > **이행물**: 엔진 `scripts/check_change_contract.py` +
 > 공통 규칙 [`change_contract.common.yaml`](../change_contract.common.yaml).
+> 🆕 **2026-08-01 — 이 문서로 오는 연쇄를 그 규칙에 넣었다**(`requirement-phase-closed`).
+> `Work_Task` 의 Phase 를 **완료로 닫으면서 요구 ID 를 적은 변경**에만 반응한다 —
+> 두 문서의 **갱신 주기가 다르기 때문**이다.
 > 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §4,
 > 진행은 [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) Phase 10 이 갖는다.
 

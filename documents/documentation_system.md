@@ -9,7 +9,7 @@ status: reviewed
 > [!NOTE]
 > **정본.** 이 파일이 이 체계의 **규칙** 정본이다.
 > **작성예시는 짝 문서**에 있다 → [documentation_templates.md](documentation_templates.md)(v7.12 분리).
-> **확정일**: 2026-08-01(**v7.20**) · **작성자**: Claude (Opus 5, 1M context)
+> **확정일**: 2026-08-01(**v7.21**) · **작성자**: Claude (Opus 5, 1M context)
 > **성격**: **여러 프로젝트에 공통으로 적용하는 규칙서**(가이드).
 > 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 **부록 A** 에 있다.
 > **원 초안**: 사용자 작성 `documents_system.png`
@@ -231,6 +231,31 @@ status: reviewed
     ├─ <코드>/
     └─ documents/
 ```
+
+#### 🆕 검사·수정 범위 — 「검사는 넓게, 수정은 좁게」 (v7.21)
+
+분산 배치는 문서 루트를 **여럿** 만든다. 여기서 두 가지를 갈라야 한다.
+
+| 대상 | 검사 | 수정 |
+|---|---|---|
+| 상위 제품 `documents/` | 🟢 한다 | 🟢 한다 |
+| 하위 Unit `<unit>/documents/` | 🟢 **한다** | 🟡 **합의된 경우만** |
+
+🔴 **수정이 곧 전달이다.** 분산 배치를 택한 이유가 *"코드와 문서가 같은 root 아래 있어
+한 commit 에 담긴다"* 이므로, 우리가 서식을 고치면 **push-back 때 함께 간다.**
+상대 저장소가 다른 문서 체계를 쓴다면 그것은 기여가 아니라 **오염**이다.
+
+- **검사는 막을 이유가 없다** — 읽기만 하고 아무 데도 전달되지 않는다.
+- **자동 수정 도구를 하위 Unit 에 돌리지 않는다.** 고칠 때는 push-back 계획과 함께 판단한다.
+- **예외**: 같은 조직의 저장소이고 문서 체계를 공유하기로 했다면 상위와 동일하게 다룬다.
+
+**검사기는 루트를 «유도» 한다** — 목록을 손으로 적지 않는다(`[21]` 과 같은 이유).
+`check_docs.py --all-roots` 가 `git ls-files` 로 범위를,
+`git log --grep=git-subtree-dir` 로 경계를 얻는다.
+🔴 **두 축은 묻는 것이 다르다** — 앞은 *"여기 문서가 있다"*, 뒤는 *"여기부터 남의 저장소다"* 이다.
+
+> **경위**: [rule_monitoring](Implementation/rule_monitoring/implementation_plan.md) §6.2 9단계 ·
+> 설계는 [rule_monitoring_design](System_Design/rule_monitoring_design.md) §2.2 가 갖는다.
 
 #### 경계 규칙 — 무엇을 어디에 두나
 
@@ -2146,6 +2171,21 @@ documents/Analysis/ · Reference/ · Guide/    분석(박제) · 조회용 · �
 
 > 이 이력은 **가이드 자신의** 이력이다.
 > 이 체계가 어느 작업공간에서 어떤 논의를 거쳐 나왔는지는 **git 이력의 `documentation_system_v6.md`** 에 남아 있다.
+
+- **2026-08-01 (v7.21)** — **§1.2 에 「검사·수정 범위」 정책을 신설**했다 — *"검사는 넓게, 수정은 좁게."*
+  🔴 **분산 배치는 문서 루트를 여럿 만드는데, 검사기가 «한 곳만» 보고 있었다.**
+  실측: `triangle_game` 은 루트가 **셋**이고 `backend`·`hosting` 의 문서 **89개**가 빠져 있었다.
+  v7.20 을 적용할 때 실제로 그것을 못 보고 지나갔다(대상 0건이라 사고는 없었으나 **운이었다**).
+  → `check_docs.py --all-roots` 신설. **루트를 «유도» 한다** — 목록을 선언하지 않는다(`[21]`).
+  🔴 **수정 범위를 함께 못 박은 것이 이 판의 핵심이다.** 분산 배치를 택한 이유가
+  *"코드와 문서가 한 commit 에 담긴다"* 이므로 **우리가 고친 서식이 push-back 으로 전달된다.**
+  상대가 다른 체계를 쓰면 기여가 아니라 **오염**이다 — 그래서 하위 Unit 은 **검사만** 한다.
+  🔴 **두 축을 쓴다** — `git ls-files` 가 «범위», `git log --grep=git-subtree-dir` 이 «경계» 를 답한다.
+  하나만 쓰면 남의 저장소를 우리 것처럼 고치거나, 흡수 방식이 달라 트레일러가 없는 것을 놓친다.
+  구현 중 **`quotepath` 함정**에 걸렸다 — git 이 한글 경로를 `"..."` 로 인용해 내보내
+  `"backend` 같은 조각이 나왔다. `-z` + `core.quotepath=false` 로 해소.
+  경위: [rule_monitoring](Implementation/rule_monitoring/implementation_plan.md) §6.2 9단계 ·
+  설계 [rule_monitoring_design](System_Design/rule_monitoring_design.md) §2.2
 
 - **2026-08-01 (v7.20)** — 🔴 **변경이력의 자리를 «Part 2(앞)» 에서 «말미» 로 옮겼다**(§4.1).
   🔴 **규격이 소수파였다** — §4.1 은 변경이력을 frontmatter 다음으로 정했는데

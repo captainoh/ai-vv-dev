@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass, field
@@ -823,6 +824,75 @@ def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
               f"{pct(key,0.9):>9.1f}{pct(key,1.0):>9.1f}")
 
 
+def find_doc_roots(root: Path, docs: str) -> list[Path]:
+    """`<docs>/` 를 가진 «부모» 경로를 유도한다. subtree 를 흡수하면 여럿이 된다(체계 §1.2).
+
+    🔴 **목록을 선언하지 않는다** — 흡수·제거할 때마다 갈라진다(작업 원칙 [21]).
+    🔴 **git 이 아는 파일만** 본다 — `node_modules`·`vendor`·`.venv` 안의 `documents` 를
+       루트로 잡으면 오탐이 쏟아진다. git 밖이면 재귀 탐색으로 물러선다.
+    """
+    out: set[Path] = set()
+    # 🔴 `-z` + quotepath=false — 한글·공백 경로를 git 이 "..." 로 인용해 내보내면
+    #    그대로 파싱했을 때 «"backend» 같은 조각이 나온다(2026-08-01 실제로 났다).
+    r = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                       cwd=str(root), capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip():
+        for line in r.stdout.split("\0"):
+            if not line:
+                continue
+            parts = line.split("/")
+            if docs in parts:
+                i = parts.index(docs)          # 중첩이면 «가장 얕은» 것을 루트로 본다
+                out.add(root.joinpath(*parts[:i]) if i else root)
+    else:
+        for d in root.rglob(docs):
+            if d.is_dir() and ".git" not in d.parts:
+                out.add(d.parent)
+    return sorted(out) or [root]
+
+
+def subtree_prefixes(root: Path) -> dict[str, str]:
+    """흡수한 하위 저장소의 prefix → remote URL. 「여기부터 남의 저장소다」를 알려 준다.
+
+    🔴 `find_doc_roots` 와 묻는 것이 다르다 — 그쪽은 «범위», 이쪽은 «경계» 다.
+       경계를 알아야 «검사는 하되 고치지는 않는다» 를 판단할 수 있다.
+    """
+    pref: dict[str, str] = {}
+    r = subprocess.run(["git", "log", "--grep=git-subtree-dir", "--pretty=%B"],
+                       cwd=str(root), capture_output=True, text=True)
+    if r.returncode != 0:
+        return pref
+    for m in re.finditer(r"git-subtree-dir:\s*(\S+)", r.stdout):
+        pref.setdefault(m.group(1).rstrip("/"), "")
+    rr = subprocess.run(["git", "remote", "-v"], cwd=str(root), capture_output=True, text=True)
+    if rr.returncode == 0:
+        for line in rr.stdout.splitlines():
+            name, _, rest = line.partition("\t")
+            if name in pref and not pref[name] and rest:
+                pref[name] = rest.split()[0]
+    return pref
+
+
+def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
+                 subtrees: dict[str, str]) -> None:
+    """루트별로 «나눠» 낸다. 🔴 합산하지 않는다 — 어느 저장소로 전달될지를 잃는다."""
+    print(f"[check_docs] {root} — 문서 루트 {len(rows)}개")
+    for n, (base, fs) in enumerate(rows):
+        rel = base.relative_to(root).as_posix() if base != root else ""
+        label = (f"{rel}/" if rel else "") + f"{docs}/"
+        ndocs = len(list((base / docs).rglob("*.md")))
+        errs = sum(1 for f in fs if f.is_error)
+        head = rel.split("/")[0] if rel else ""
+        mark = ""
+        if head in subtrees:
+            url = subtrees[head]
+            name = url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git") if url else head
+            mark = f"   (subtree → {name})"
+        tee = "└" if n == len(rows) - 1 else "├"
+        print(f"  {tee} {label:<26}{ndocs:>4}개 · 오류 {errs:>3} · 경고 {len(fs) - errs:>4}{mark}")
+    print()
+
+
 def report(findings: list[Finding], root: Path, docs: str) -> None:
     total_docs = len(list((root / docs).rglob("*.md")))
     by_code: dict[str, list[Finding]] = {}
@@ -854,6 +924,9 @@ def main() -> int:
     ap.add_argument("--metrics", action="store_true",
                     help="가독성 지표 분포만 출력 (임계값 판정 없음)")
     ap.add_argument("--file", help="이 파일 하나만 검사 (저장소 단위 검사 W4·D1 은 제외)")
+    ap.add_argument("--all-roots", action="store_true",
+                    help="문서 루트를 «전수»로 돈다 — subtree 를 흡수하면 여럿이다(체계 §1.2). "
+                         "루트마다 임계값과 상대 링크를 따로 판정하고 결과를 나눠 낸다")
     g = ap.add_argument_group(
         "가독성 임계값",
         f"기본값은 2026-07-31 측정에서 나온 값이다. 저장소마다 분포가 다르므로 "
@@ -883,6 +956,25 @@ def main() -> int:
             findings = run_one(root, target, th)
         except ValueError:                         # root 밖의 파일 — 관여하지 않는다
             return 0
+    elif args.all_roots:
+        # 🔴 루트마다 «그 루트를 root 로» 돌린다 — 상대 링크와 <root>/.doccheck.json 이
+        #    그 저장소 기준으로 판정되어야 하기 때문이다(subtree 는 남의 저장소다).
+        roots = find_doc_roots(root, args.docs)
+        subtrees = subtree_prefixes(root)
+        rows = [(base, run(base, args.docs, Thresholds.load(base, {
+            k: getattr(args, k) for k in
+            ("bold_per10", "overflow_pct", "table_cols", "min_lines")}))) for base in roots]
+        findings = [f for _, fs in rows for f in fs]
+        if args.json:
+            print(json.dumps({"roots": [
+                {"base": str(b), "findings": [f.__dict__ for f in fs]} for b, fs in rows]},
+                ensure_ascii=False, indent=2))
+        else:
+            report_roots(root, args.docs, rows, subtrees)
+            for base, fs in rows:
+                report(fs, base, args.docs)
+        errors = [f for f in findings if f.is_error]
+        return 1 if (errors or (args.strict and findings)) else 0
     else:
         findings = run(root, args.docs, th)
 

@@ -18,11 +18,20 @@ version: 0.1.0
 
 ```bash
 python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>
+python <ai_agent_skills>/scripts/check_docs.py --root . --all-roots # 🆕 문서 루트 전수 (subtree 포함)
 python <ai_agent_skills>/scripts/check_docs.py --root . --json      # 기계용
 python <ai_agent_skills>/scripts/check_docs.py --root . --strict    # 경고도 실패로 (훅·CI)
 python <ai_agent_skills>/scripts/check_docs.py --root . --metrics   # 가독성 분포만 (판정 없음)
 python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 파일 하나만 (W4·D1 제외)
 ```
+
+> 🆕 🔴 **`subtree` 를 흡수한 저장소는 `--all-roots` 로 돈다 (2026-08-01).**
+> 그런 저장소는 문서 루트가 **여럿**이고(체계 §1.2 — push-back 운용이면 **강제**),
+> 기본 실행은 `<root>/documents` **한 곳만** 본다.
+> 실측: `triangle_game` 은 루트가 **셋**이며 `backend`·`hosting` 의 문서 **89개**가 기본 실행에서 빠진다.
+>
+> 🔴 **찾았다고 고치지는 않는다** — 하위 Unit 문서는 **push-back 으로 상대 저장소에 전달**된다.
+> 「검사는 넓게, 수정은 좁게」가 규격이다(체계 §1.2).
 
 🆕 **답변 자체를 재려면** `check_answer.py` 를 쓴다(문서가 아니라 **대화 답변**이 대상이다).
 

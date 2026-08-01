@@ -268,7 +268,7 @@ status: draft
   - 🔴 **엔진에는 「상태」도 「주기」도 없다** — 상태 전이를 **diff 에 나타나는 문자열**로 대리한다
 - [x] **양방향 + 음성 대조로 검증** — 아래 「관찰 기록」
 
-## Phase 13 — 다중 문서 루트 검사 ⬜ 계획 수립 (2026-08-01) · SR-32
+## Phase 13 — 다중 문서 루트 검사 ✅ (2026-08-01) · SR-32
 
 > **사용자 지적에서 출발했다** — *"`SyRS` → `Works` 로 바로 이어졌는데
 > 중간에 `System_Design` 이 없는 것이 적절한가. `SyRS` → `System_Design` → `Implementation` 이어야 하지 않나."*
@@ -282,10 +282,15 @@ status: draft
 - [x] **발견 방식을 실측으로 확인** — `triangle_game` 에서 두 축이 정확히 작동
   - `find -type d -name documents` → 루트 **3개**(`documents`·`backend/documents`·`hosting/documents`)
   - `git log --grep=git-subtree-dir` → prefix **2개**(`backend`·`hosting`)
-- [ ] `check_docs.py --all-roots` 구현 — 재귀 발견 + 루트별 보고 · **기본 동작 유지**
-- [ ] `rule_monitoring_design` **§2·§2.1** 수정 — *"한 저장소"* 가 거짓이 된다
-- [ ] `doc-verify` SKILL · 체계 **§1.2**(검사·수정 범위 정책) 반영
-- [ ] 검증 6종 — 발견 · 경계 표시 · **회귀** · 오탐 · 임계값 · 무결성
+- [x] **`check_docs.py --all-roots` 구현** — `find_doc_roots` · `subtree_prefixes` · `report_roots`
+  - 🔴 **루트마다 «그 루트를 root 로» 돌린다** — 상대 링크와 `.doccheck.json` 이 그 저장소 기준이어야 한다
+  - 🔴 **`quotepath` 함정에 걸렸다** — git 이 한글 경로를 `"..."` 로 인용해
+    `"backend` 같은 조각이 나왔다. `-z` + `core.quotepath=false` 로 해소
+  - 🔴 **`subprocess` import 를 빠뜨려 첫 실행이 죽었다** — 이 파일은 그때까지 git 을 안 썼다
+- [x] `rule_monitoring_design` **§2·§2.1 수정 + §2.2 신설** — *"한 저장소"* → *"문서 루트 전수"*
+- [x] `doc-verify` SKILL 에 `--all-roots` + **「찾았다고 고치지는 않는다」** 경고
+- [x] 체계 **§1.2 「검사·수정 범위」 신설**(v7.21) — *"검사는 넓게, 수정은 좁게"*
+- [x] **검증 6종 통과** — 아래 「관찰 기록」
 
 🔴 **착수 계기는 실수다** — v7.20 적용에서 `triangle_game` 의 subtree 문서 **89개를 안 봤다.**
 대상이 0건이라 사고는 없었지만 **그것은 운이지 검사가 맞았던 것이 아니다.**
@@ -293,6 +298,22 @@ status: draft
 ## 관찰 기록
 
 > 각 Phase 의 관찰 결과를 여기에 **누적**한다. 기존 줄은 고치지 않는다.
+
+- **2026-08-01 (2차)** — **`--all-roots` 검증 6종 통과.**
+
+  | # | 항목 | 결과 |
+  |:-:|---|---|
+  | V1 | 발견 | `triangle_game` **3개** · `md_to_video` **1개** · `ai_agent_skills` **1개** |
+  | V2 | 경계 표시 | `backend → supabase2` · `hosting → firebase_proj` |
+  | V3 | **회귀** | 옵션 없이 돌린 결과가 **기존과 동일** |
+  | V4 | 오탐 | gitignore 대상 `documents` 가 **애초에 0건** |
+  | V5 | 임계값 | `--max-bold 1` 이 **세 루트 모두**에 전달됨(412→576 · 41→70 · 7→11) |
+  | V6 | 무결성 | 3개 저장소 **오류 0건** |
+
+  🔴 **V4 는 「방어가 작동함」이 아니라 「그런 경우가 없음」이다.** gitignore 안에 `documents` 가
+  있는 저장소를 아직 못 봤으므로, `git ls-files` 기준이 실제로 걸러 내는 장면은 **관찰하지 못했다.**
+  🔴 **드러난 숫자가 하나 있다** — `backend/documents` 79개의 경고가 **41건**이다.
+  기본 실행에서는 이 값이 아예 보이지 않았다. **고치지는 않는다**(체계 §1.2).
 
 - **2026-08-01** — **`requirement-phase-closed` 를 3단계로 검증했다**(음성 대조 포함).
 

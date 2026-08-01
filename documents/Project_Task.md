@@ -20,7 +20,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · H3·H4 실발화 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · 🆕 **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · 🔴 **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
+| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · H3·H4 실발화 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · 🆕 **Phase 13 다중 문서 루트 계획 수립**(subtree 흡수 저장소의 문서 89개가 검사에서 빠져 있었다 · 발견 두 축 실측 확인 · 🔴 **검사는 넓게 수정은 좁게** — push-back 되므로 자동 수정 안 함) · 🔴 **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
 
 ## 2. 완료
 

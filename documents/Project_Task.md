@@ -24,6 +24,10 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-01** 문서 체계 **v7.22** — 🔴 **배치 판별을 「유형」에서 「산출물」로**(§3.7) · v7.19 진단 정정(*"누가 쓰는가"* ≠ *"무엇이 산출물인가"* — 도구를 **만드는** 저장소에서는 그 도구가 곧 제품) · 실측 **스킬 9·검사기 5·배포기 3 인데 `Implementation/` 은 폴더 1개** · 도구형에 **Unit·OCD 조건부 개방**(§1.1) · **helper 구획 신설**(§3.3.0 — 요구 없는 기능의 자리) · 전수 재판정 16건(이동후보 3·경계 2·제자리 11) 🔴 **소급하지 않는다** — 자리는 열되 다음에 고칠 때 입주 → [경위](Works/placement_criterion/implementation_plan.md)
+
+- **2026-08-01** 문서 체계 **v7.21** — **§1.2 「검사·수정 범위」 정책**(*"검사는 넓게, 수정은 좁게"*) · `check_docs.py --all-roots` · subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 13
+
 - **2026-08-01** 문서 체계 **v7.20** — 🔴 **변경이력의 자리를 «앞» 에서 «말미» 로**(§4.1) · 🔴 **규격이 소수파였다**(실제 38/41 이 이미 끝) · 계기는 실측 — 체계 문서에서 `grep` 결과 **40건이 전부 변경이력 구간**이라 본문을 못 봤다 · 이동 **3건**(문자 수 보존 확인) · 🔴 **규격을 이행하던 `normalize_frontmatter.py` 도 함께 수정**(안 고쳤으면 다음 마이그레이션이 되돌렸다) · 변경 계약에 **상위→하위 연쇄 2건**(`syrs-to-design`·`design-to-implementation`) → [경위](Works/changelog_placement/implementation_plan.md)
 
 - **2026-07-31** 문서 체계 **v7.19** — 🔴 **도구형에 `Implementation/` 조건부 개방**(§1.1) · 도구형 **판별 단서** 신설(§3.7 — *"제품 기능인가"* 는 도구형에서 **답이 늘 같아** 판별하지 못한다) · 사슬을 `Implementation` → `System_Design` → `SyRS` 로(§4.9) · **`Works/` 16건 전수 판정**(이동 1 · 경계선 1 · 나머지 종료된 issue) · `rule_monitoring` 이동 + **`System_Design/rule_monitoring_design.md` 신설**(짝 조건) · 검사 **L2 를 도구형 단층까지** 확대(🔴 제품형 2단은 제외 — 켜면 69건이 한꺼번에 뜬다) → [체계 변경이력](documentation_system.md) · [경위](Implementation/rule_monitoring/Work_Task.md) Phase 11

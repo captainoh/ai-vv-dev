@@ -9,8 +9,8 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | **없다 — 사슬의 꼭대기다.** 도구형이므로 `MRS`·`OCD` 가 없다(체계 §1.1) |
-| **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>🆕 감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
+| **상위** | **지금은 없다 — 사슬의 꼭대기다.** 🆕 도구형이라 `MRS` 는 두지 않으나 `OCD` 는 **조건부로 열려 있다**(체계 **v7.22** §1.1) — *"없다"* 가 아니라 **아직 필요가 없어 만들지 않았다** |
+| **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>🆕 감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>🆕 스킬 → [skill_layer_design](../System_Design/skill_layer_design.md) |
 | **수명주기** | **[갱신]** |
 | **성격** | 🔴 **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1) |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -36,6 +36,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>🆕 **그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
 | 🆕 [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) §1~§3 | **규칙 준수 감시**의 요구와 경계 (SR-27·28 · SR-30~32).<br>🔴 그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다 |
 | 🆕 **사용자 요구 (2026-08-01 세션)** | **작업 절차 감시** — 순서(SR-33) · 관련 파일 짚기(SR-34) · 문서↔코드 정합성(SR-35).<br>🔴 **모아 옮긴 것이 아니라 새로 제시된 요구다** — 이 표의 다른 행과 성격이 다르다 |
+| 🆕 `skills/` (9개) · [`Guide/workflow`](../Guide/workflow.md) §5.1 | **되풀이 절차의 skill 화** (SR-36).<br>🔴 **실물이 9개인데 요구가 한 줄도 없었다** — 그래서 스킬을 고친 기록이 **감시 층 폴더에 얹혔다**. 체계 **v7.22** 의 배치 재검토가 그 진단이며, [skill_layer_design](../System_Design/skill_layer_design.md) 이 짝 설계다 |
 
 ---
 
@@ -175,7 +176,60 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 ---
 
+## 5. 🆕 충족 현황 — 무엇이 남았나
+
+**요구는 «만족해야 하는 것»이므로 미충족인 채로도 등재한다.**
+이 절은 *"그래서 지금 어디까지 됐나"* 에만 답한다.
+
+> 🔴 **여기에 수치를 적지 않는다.** 개수·줄 수는 바뀌는 값이므로 상태 기호와 한 줄만 둔다(작업 원칙 `[21]`).
+> 상세는 각 요구 본문과 이행물 링크가 갖는다.
+
+| 대역 | 상태 | 이행물 |
+|---|:-:|---|
+| **SR-01~09** 배포·적용 | 🟢 | `install/install.ps1` · `bootstrap_profile.ps1` |
+| **SR-10~16** 품질 | 🟢 | 두 배포기의 `-Validate` |
+| **SR-20~28** 경계 | 🟢 | *"하지 않는 것"* — 지켜지고 있다 |
+
+감시 층은 요구마다 갈린다.
+
+| ID | 상태 | 이행물 · 미충족 사유 |
+|---|:-:|---|
+| **SR-30** 문서↔문서 | 🟢 | 변경 계약 층(2026-07-31 · 아래 §1.1 노트) |
+| **SR-31** 시점 관찰 | 🟢 | hook 층 — [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
+| **SR-32** 규격 검출 | 🟢 | `scripts/check_docs.py` — 오류 등급 0건 유지 |
+| **SR-33** 작업 순서 | 🔴 | **장치가 없다.** 설계에도 자리가 없다 |
+| **SR-34** 바뀐 것 짚기 | 🔴 | 구현체가 **`md_to_video` 에만** 있다 |
+| **SR-35** 문서↔코드 | 🟡 | 변경 계약 **고유 규칙**이 일부만 — 일반 장치가 없다 |
+| **SR-36** 절차의 skill 화 | 🟢 | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md) |
+
+> 🔴 **`SR-27`(차단하지 않는다)이 「충족」인 것은 «지키고 있다» 는 뜻이다.**
+> 경계 요구는 이행물이 아니라 **없음으로 만족된다** — 만들지 않은 것이 증거다.
+> `doc-auditor` subagent 를 실측 근거로 취소한 것이 `SR-28` 의 그 증거다.
+>
+> 🔴 **`SR-33`·`SR-34` 는 설계 자리부터 없다.**
+> [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §0 대응 표가 그렇게 적고 있다 —
+> 요구만 있고 어느 절도 이행하지 않는다. `SR-35` 와 성격이 다르다 —
+> 그쪽은 하고 있으나 좁고, 이 둘은 아예 없다.
+
+---
+
 ## 변경이력
+
+- **2026-08-01 (3차)** — **누락 3건을 메우고 §5 충족 현황을 신설했다.**
+  🔴 **셋 다 «같은 날 만든 것»이 반영되지 않은 것이었다** —
+  (1) **SR-36** 이 §1.1 표에는 있는데 **§0 원천 표에 없었다**,
+  (2) 머리글 「하위」에 [skill_layer_design](../System_Design/skill_layer_design.md) 이 빠져 있었다,
+  (3) 머리글 「상위」가 *"도구형이므로 `OCD` 가 없다"* 로 낡아 있었다 —
+  체계 **v7.22** 가 `OCD` 를 **조건부 채택**으로 열었으므로 *"아직 필요가 없어 만들지 않았다"* 가 맞다.
+  🔴 **변경 계약이 셋 다 놓쳤다** — `syrs-to-design` 은 `SyRS` → `System_Design` 방향만 보고,
+  설계를 새로 만들었을 때 이 문서의 「하위」를 갱신하라는 연쇄가 없다.
+  더 근본적으로 **한 파일 «안»의 두 절이 어긋난 것**이라, 파일 사이를 보는 장치로는 잡히지 않는다.
+  🟡 **그 연쇄를 이번에 넣지 않았다** — `then.path` 가 같은 파일이면 완료 판정이 **항상 접힐** 수 있어
+  실효를 먼저 확인해야 한다. 다음에 변경 계약을 손댈 때 함께 본다(사건 트리거).
+  🆕 **§5 를 신설한 이유는 «무엇이 남았나» 를 알 수 없었기 때문**이다 —
+  충족 표기가 **SR-30 하나뿐**이라 나머지는 각 요구를 따라가 확인해야 했다.
+  🔴 **§5 에 수치를 적지 않았다** — 개수는 바뀌므로 상태 기호와 한 줄만 둔다(작업 원칙 `[21]`).
+  용어표에 `스킬`·`이행물`·`충족/미충족` 3행을 더했다.
 
 - **2026-08-01 (2차)** — **작업 절차 감시 요구 3건을 신설했다** — **SR-33**(작업 순서) ·
   **SR-34**(관련 파일 짚기) · **SR-35**(문서↔코드 정합성).
@@ -281,6 +335,9 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 거짓 신선(false fresh) | 문서를 안 고치고 기준선만 갱신해 「최신」으로 보이는 상태 (SR-34) |
 | 작업 순서 | 작업 원칙 `[27]` 의 (1)앞 문서화 → (2)코드 → (3)뒤 문서화 (SR-33) |
 | 대리 지표 | 진짜 보고 싶은 것 대신 보는 흔적. 파일이 바뀌었는가가 절차 준수의 대리다 (SR-27) |
+| 스킬(skill) | AI CLI 가 **부를 수 있는** 절차 묶음. 문서와 달리 **그 순간에** 뜬다 (SR-36) |
+| 이행물 | 그 요구를 **실제로 만족시키는** 코드·설정·문서 (§5) |
+| 충족 / 미충족 | 그 요구가 지금 만족됐는가. 🔴 **경계 요구는 «없음»으로 만족된다** (§5) |
 | 우회 | 지표만 겨우 만족시키는 최소 행동. **차단하면 반드시 나타난다** (SR-27) |
 | **SoT** (Source of Truth) | 🔴 **자산의 원본.** 산출물을 직접 고치지 않고 항상 여기서 재생성한다(`agents/foo.md` → Codex TOML) |
 | **SSOT** (Single SoT) | 🔴 **문서의 원칙.** 한 사실을 한 곳에만 적고 나머지는 링크만 건다(체계 §4.3) |

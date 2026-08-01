@@ -93,6 +93,11 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 두 문서의 **갱신 주기가 다르기 때문**이다.
 > 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §4,
 > 진행은 [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) Phase 10 이 갖는다.
+> 🆕 **2026-08-01 — 되돌아 올라가는 줄도 넣었다**(`design-header-to-syrs`).
+> 설계를 신설하면 이 문서의 **머리글이 낡기** 때문이다 — 요구 표는 고치면서 머리글은 안 보게 된다.
+> 🔴 **자기 참조로는 만들 수 없어 방향을 뒤집었다** — 대상이 트리거와 같은 파일이면
+> 엔진이 **항상 완료로 접는다**([rule_monitoring_design](../System_Design/rule_monitoring_design.md) §4.1 ·
+> 실측은 Phase 14).
 
 > 🆕 **SR-33~35 는 2026-08-01 사용자 요구로 신설했다.**
 > 🔴 **원천이 다르다** — SR-01~SR-32 는 흩어져 있던 것을 **모아 옮긴** 것이지만,
@@ -214,6 +219,16 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-08-01 (4차)** — **되돌아 올라가는 연쇄를 넣었다**(`design-header-to-syrs` · §1.1 노트).
+  🔴 **3차에서 «넣지 않았다» 고 적은 그 규칙이다** — 실효를 검증한 뒤 넣었다.
+  검증 결과 **자기 참조 방식은 무효**였다. 대상이 트리거와 같은 파일이면 엔진이 **항상 접는다**
+  (와일드카드도 같고, 괄호 표기는 뜨지만 **고친 경우와 구분하지 못한다**).
+  🔴 **그래서 방향을 뒤집었다** — 트리거를 설계 쪽에 두어 두 파일이 갈라지게 했다.
+  4시나리오 실측에서 노이즈 시나리오(설계 본문만 수정)가 **침묵**함을 확인했다.
+  설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§4.1**(신설),
+  실측은 [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) **Phase 14** 가 갖는다.
+  🔴 **3차 항목은 손대지 않았다** — *"넣지 않았다"* 는 **그때의 사실**이다(작업 원칙 `[21]`).
 
 - **2026-08-01 (3차)** — **누락 3건을 메우고 §5 충족 현황을 신설했다.**
   🔴 **셋 다 «같은 날 만든 것»이 반영되지 않은 것이었다** —

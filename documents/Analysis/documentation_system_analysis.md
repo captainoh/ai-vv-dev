@@ -13,15 +13,6 @@ source: [documents/documentation_system.md]
 | **분석 대상** | `ai_agent_skills/documents/documentation_system.md` (2026-07-29 v7.8 정본) |
 | **작성자** | AI pair programming assistant |
 | **수명주기** | **본문 박제** (`Analysis` 구역 규칙 — 본문은 2026-07-29 시점의 분석 스냅샷) |
-
----
-
-## 변경이력
-
-- **2026-07-29** — 최초 작성. `documentation_system.md` (v7.8) 정본 검토 후 논리적 부정확성 4건 및 보강 필요 지점 3건 도출.
-
----
-
 ## 1. 개요
 
 이 문서는 `documentation_system.md` (v7.8 정본)의 내용 및 구조를 검토하여, 규칙 간 논리적 충돌이나 실무 적용 시 발생할 수 있는 모순점을 식별하고 체계의 완결성을 높이기 위한 보강 방향을 제시합니다.
@@ -103,6 +94,12 @@ source: [documents/documentation_system.md]
 - **결과**: 문서 서식 및 수치 신선도 파손(staleness)이 뒤늦게 감지됩니다.
 - **대응**: `pre-commit hook` 설정 방법이나 CI 파이프라인(GitHub Actions 등) 연동 표준 스크립트 예시를 검사 절차에 추가하는 것을 권장합니다.
 - **확신도**: 중간.
+
+---
+
+## 변경이력
+
+- **2026-07-29** — 최초 작성. `documentation_system.md` (v7.8) 정본 검토 후 논리적 부정확성 4건 및 보강 필요 지점 3건 도출.
 
 ---
 

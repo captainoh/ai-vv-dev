@@ -26,7 +26,7 @@ source:
 
 | 스크립트 | 하는 일 | 프로젝트별로 다른 것 |
 |---|---|---|
-| [`normalize_frontmatter.py`](../../scripts/normalize_frontmatter.py) | 한글 키 → 규격 필드 · 변경이력 Part 2 이동 · `type` 폴더 유도 | **없다** — 체계가 정한 규격뿐 |
+| [`normalize_frontmatter.py`](../../scripts/normalize_frontmatter.py) | 한글 키 → 규격 필드 · 변경이력 **말미**로 이동 · `type` 폴더 유도 | **없다** — 체계가 정한 규격뿐 |
 | [`relink_docs.py`](../../scripts/relink_docs.py) | 저장소 전체의 경로 참조 갱신 | 🔴 **대응표**(`--map`) |
 | [`check_docs.py`](../../scripts/check_docs.py) | 검증 (14개 코드) | 없다 |
 
@@ -325,5 +325,5 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 | 거짓 신선 | 문서를 고치지 않고 기준선만 다시 찍어 경보가 침묵한 상태 |
 | 가드(guard) | 안 하면 **테스트가 빨간불**이 되게 만든 강제 장치. 글로 적은 규칙보다 강하다 |
 | `core.ignorecase` | git 이 대소문자 차이를 무시하는 설정. Windows 기본 `true` |
-| Part 2 | 체계 §4.1 이 정한 변경이력의 자리 — frontmatter 다음, **본문 앞** |
+| 변경이력의 자리 | 체계 §4.1 이 정한 위치 — **본문 뒤 · 용어 요약표 앞**.<br>🔴 **v7.20 에서 바뀌었다** — 그 전에는 `Part 2`(본문 앞)였다 |
 | 모호 폭 문자 | `①` 처럼 터미널·뷰어마다 폭이 갈리는 글자(체계 §0.1) |

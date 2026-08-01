@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-01** 문서 체계 **v7.20** — 🔴 **변경이력의 자리를 «앞» 에서 «말미» 로**(§4.1) · 🔴 **규격이 소수파였다**(실제 38/41 이 이미 끝) · 계기는 실측 — 체계 문서에서 `grep` 결과 **40건이 전부 변경이력 구간**이라 본문을 못 봤다 · 이동 **3건**(문자 수 보존 확인) · 🔴 **규격을 이행하던 `normalize_frontmatter.py` 도 함께 수정**(안 고쳤으면 다음 마이그레이션이 되돌렸다) · 변경 계약에 **상위→하위 연쇄 2건**(`syrs-to-design`·`design-to-implementation`) → [경위](Works/changelog_placement/implementation_plan.md)
+
 - **2026-07-31** 문서 체계 **v7.19** — 🔴 **도구형에 `Implementation/` 조건부 개방**(§1.1) · 도구형 **판별 단서** 신설(§3.7 — *"제품 기능인가"* 는 도구형에서 **답이 늘 같아** 판별하지 못한다) · 사슬을 `Implementation` → `System_Design` → `SyRS` 로(§4.9) · **`Works/` 16건 전수 판정**(이동 1 · 경계선 1 · 나머지 종료된 issue) · `rule_monitoring` 이동 + **`System_Design/rule_monitoring_design.md` 신설**(짝 조건) · 검사 **L2 를 도구형 단층까지** 확대(🔴 제품형 2단은 제외 — 켜면 69건이 한꺼번에 뜬다) → [체계 변경이력](documentation_system.md) · [경위](Implementation/rule_monitoring/Work_Task.md) Phase 11
 
 - **2026-07-30** **`triangle_game` 계열 3저장소 frontmatter 전수 정규화** — `triangle_game` 270 + `backend` 79 + `hosting` 10 문서 · `F1` **244→0** · `F4` **26→0** · `F2` **2→0** · `L1` **28→0** · 🔴 **`documents_backup/` 306파일 삭제**(§10.2 6단계 — md 는 본문 문장 탐침, 비-md 57건은 **md5 해시** 대조, 미발견 0건 확인 후. git 추적 0건이라 유일한 사본이었다) · `documents/supabase/` 정리(**5건이 이미 backend 에 있었다** — 낡은 사본 6 삭제, 4건 이동) · `0. command.txt` → `Reference/dev_commands.md` · 🔴 **`W4` 2건은 의도적으로 남겼다** — 같은 issue 가 진행 중·완료 두 구역에 있고 `closed` 로 바꾸면 남은 2단계가 종료된 것으로 읽힌다 → 경위: `triangle_game/documents/Works/doc_system_migration/Work_Task.md` §10

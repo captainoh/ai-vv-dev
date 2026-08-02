@@ -107,7 +107,7 @@ FOLDER_TYPES = {
     "System_Design": {"sdd"},
     "Implementation": {"plan", "log"},
     "Integration_Test": {"test", "test_result"},
-    # 🆕 `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
+    # `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
     #    수명주기가 `plan` 과 같은 «갱신» 이라 박제/갱신이 뒤바뀔 위험이 없다.
     #    실측(2026-07-30 triangle_game): 마이그레이션 issue 의 `분류표.md`.
     "Works": {"plan", "log", "report", "reference"},
@@ -363,7 +363,7 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
                            f"type '{doctype}' 는 체계 §4.2 목록 밖",
                            "새 종류가 필요하면 §4.2 목록·§4.2.2 유도 표·이 검사기를 함께 고친다"))
     # W3 — frontmatter 만 본다. 본문에서 규칙을 설명하는 줄은 골격이 아니다 (명세 6)
-    #   🆕 v7.23 — «형식 골격»은 뺀다 (체계 §4.6.1). W3 의 목적은 §4.9 상위 링크 탐지기가
+    #   v7.23 — «형식 골격»은 뺀다 (체계 §4.6.1). W3 의 목적은 §4.9 상위 링크 탐지기가
     #   빈 문서에 속는 것을 막는 일인데, Work_Task·walkthrough 는 그 사슬 밖이다.
     #   사슬은 implementation_plan 이 잇는다. 대신 «없는 것»을 D2 가 잡는다.
     if status == "skeleton" and Path(doc.rel).name not in ("Work_Task.md", "walkthrough.md"):
@@ -387,18 +387,18 @@ def check_placement(doc: Doc) -> list[Finding]:
     t = doc.frontmatter.get("type", "")
     if not t or t == "stub":            # stub 은 어디에나 놓인다 (체계 §4.10)
         return []
-    # 🆕 README.md 는 «어느 폴더에 있어도» 그 폴더의 문서 지도다 → moc 을 허용한다.
+    # README.md 는 «어느 폴더에 있어도» 그 폴더의 문서 지도다 → moc 을 허용한다.
     #    실측(2026-07-30 triangle_game): Implementation/<Unit>/README.md 8건이
     #    Unit 색인 역할인데 L1 이 걸렸다. 폴더 규칙보다 «파일의 역할» 이 우선한다.
     name = doc.rel.split("/")[-1]
     if name == "README.md" and t == "moc":
         return []
-    # 🆕 glossary 는 체계 §4.2.2 가 «명시한 예외» 다 — `type: reference` 인데 누적이다.
+    # glossary 는 체계 §4.2.2 가 «명시한 예외» 다 — `type: reference` 인데 누적이다.
     #    Unit 단위 용어집(`Implementation/<Unit>/glossary.md`)도 같은 것이므로 면제한다.
     if name.startswith("glossary") and t == "reference":
         return []
     parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
-    # 🆕 작업공간 단위 문서 — `session_handoff/` 는 어느 프로젝트의 documents/ 도 아니다(체계 §1.4).
+    # 작업공간 단위 문서 — `session_handoff/` 는 어느 프로젝트의 documents/ 도 아니다(체계 §1.4).
     #    그 폴더의 문서는 `type: runbook` 이 규격인데, 검사기가 그 폴더를 몰라
     #    문서 루트 규칙(ROOT_TYPES)으로 떨어져 L1 오탐이 났다(2026-07-31 실측 3건).
     if parts[0] == WORKSPACE_DOC_DIR:
@@ -762,7 +762,7 @@ def check_upstream(doc: Doc) -> list[Finding]:
     if doc.frozen_lines:
         return []
     parts = doc.rel.split("/")
-    # 🆕 v7.19 — 도구형의 `Implementation/<기능>/`(단층)도 본다. 사슬을 잇는 것이 그쪽이기 때문이다.
+    # v7.19 — 도구형의 `Implementation/<기능>/`(단층)도 본다. 사슬을 잇는 것이 그쪽이기 때문이다.
     #   🔴 제품형의 `Implementation/<Unit>/<Feature>/`(2단)는 «제외»한다 — 이유가 둘이다.
     #      (1) 추적성 표현이 다르다. 체계 §3.7.1 은 그쪽에 frontmatter `implements:` 를 규정한다.
     #      (2) 실측(2026-07-31): 켜면 triangle_game 36 + md_to_video 33 = 69건이 한꺼번에 뜬다.

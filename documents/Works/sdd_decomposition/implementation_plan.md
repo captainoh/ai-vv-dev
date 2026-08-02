@@ -30,7 +30,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | §10 → `Reference/`·`Integration_Test/` | **§10.3·§10.4 는 삭제** | `Integration_Test/results/2026-06-14.md` 가 **이미 대체**했다(06-13 rev.3 → 06-14 rev.7~9 최종). results §3.1 이 *"설계 §10.4 → 전부 완료"* 라고 적었다 |
 | §12 → `Reference/` | **대부분 ADR** | §12.1(포맷 정정) · §12.3(**기각**)은 결정이다. §12.5 는 현재 설계 |
 
-### 1.1 🆕 6번째 중복 — 배포 매트릭스가 3곳에 있다
+### 1.1 6번째 중복 — 배포 매트릭스가 3곳에 있다
 
 | 위치 | 상태 |
 |---|---|

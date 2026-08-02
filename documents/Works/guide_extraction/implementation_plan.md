@@ -152,7 +152,7 @@ source: [README.md, HANDOVER.md, documents/System_Design/typed_manifest_design.m
 - 🔴 **2번은 `CLAUDE.md §1` 에 보충해야 한다** — *"마커 **안 내용**을 로컬에서 고치면 다음 배포에 덮인다"*
 - **결과**: 루트 README 에는 *"지켜야 할 것 → `CLAUDE.md §1`"* **링크 한 줄**만 남는다
 
-### 3.5 🆕 새 발견 — `SyRS` 에 없는 경계가 하나 더 있다
+### 3.5 새 발견 — `SyRS` 에 없는 경계가 하나 더 있다
 
 HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 

@@ -29,7 +29,7 @@ status: reviewed
 | **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)** |
 | 재 보니 어떻더라 (박제) | [Analysis/](Analysis/) |
 | 값·구조 조회 | [Reference/](Reference/) |
-| **어떻게 설치·동기화하나** | 🆕 [Guide/](Guide/install.md) |
+| **어떻게 설치·동기화하나** | [Guide/](Guide/install.md) |
 | 비기능 작업의 산물 | [Works/](Works/) |
 | 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md) |
 
@@ -45,12 +45,12 @@ status: reviewed
 | **명령어 사용법** | 🔴 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
 | **설치·동기화·검증 절차** | 🔴 **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다(체계 §3.11.2) |
 | **경계**(*"무엇은 하지 않는다"*) | 🔴 **`SyRS/SyRS.md` §3** (SR-20~26) — 루트 README·Guide 는 링크만 |
-| 🆕 **배포 매트릭스** | 🔴 **`System_Design/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
-| 🆕 **적용기 구조**(4단계·규약 3층·마커 2종) | 🔴 **`System_Design/typed_manifest_design.md` §13** |
-| 🆕 **왜** 프로필은 배포가 아니라 «적용» 인가 | 🔴 **저장소 `profiles/README.md`** — 설계 문서는 **링크만** 건다 |
-| 🆕 **설계 결정·버린 대안** | 🔴 **`Decisions/`** — SDD 에 쓰지 않는다(체계 §3.3) |
-| 🆕 **마이그레이션 절차**(도구 3종을 어떤 순서로) | 🔴 **`Guide/doc_migration.md`** — 규칙은 체계 §10, **어느 문서를 어디로**는 그 프로젝트의 계획서(§10.5) |
-| 🆕 **`relink_docs.py` 대응표 형식** | 🔴 **`scripts/relink_docs.py` 의 docstring** — 문서에 옮겨 적지 않는다(스키마는 코드가 정본) |
+| **배포 매트릭스** | 🔴 **`System_Design/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
+| **적용기 구조**(4단계·규약 3층·마커 2종) | 🔴 **`System_Design/typed_manifest_design.md` §13** |
+| **왜** 프로필은 배포가 아니라 «적용» 인가 | 🔴 **저장소 `profiles/README.md`** — 설계 문서는 **링크만** 건다 |
+| **설계 결정·버린 대안** | 🔴 **`Decisions/`** — SDD 에 쓰지 않는다(체계 §3.3) |
+| **마이그레이션 절차**(도구 3종을 어떤 순서로) | 🔴 **`Guide/doc_migration.md`** — 규칙은 체계 §10, **어느 문서를 어디로**는 그 프로젝트의 계획서(§10.5) |
+| **`relink_docs.py` 대응표 형식** | 🔴 **`scripts/relink_docs.py` 의 docstring** — 문서에 옮겨 적지 않는다(스키마는 코드가 정본) |
 
 ---
 
@@ -59,7 +59,7 @@ status: reviewed
 | 예외 | 내용 |
 |---|---|
 | **`documentation_system.md` 가 루트에 있다** | 체계 §2 의 문서 지도에 없는 파일이다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조한다 |
-| 🆕 **`documentation_templates.md` 도 루트에 있다** | 위 규칙서의 **짝 문서**다(v7.12 분리 — 규칙과 작성예시의 변경 빈도가 다르다). **같은 층에 두어 짝임을 위치로 드러낸다** — `Guide/` 에 넣으면 규칙서와 떨어져 관계가 보이지 않는다 |
+| **`documentation_templates.md` 도 루트에 있다** | 위 규칙서의 **짝 문서**다(v7.12 분리 — 규칙과 작성예시의 변경 빈도가 다르다). **같은 층에 두어 짝임을 위치로 드러낸다** — `Guide/` 에 넣으면 규칙서와 떨어져 관계가 보이지 않는다 |
 | ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/implementation_plan.md) |
 
 > `documents_system.png` 도 루트에 남는다 — `documentation_system.md` 가 **원 초안**으로 참조한다.
@@ -83,7 +83,7 @@ documents/
 ├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]
 ├─ Decisions/NNNN_<slug>.md      [박제] ADR
 ├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
-├─ Guide/                        [갱신] 🆕 절차 정본 — install · workflow · verify · 🆕 doc_migration
+├─ Guide/                        [갱신] 절차 정본 — install · workflow · verify · doc_migration
 └─ Reference/                    [갱신] 조회용
 ```
 
@@ -92,8 +92,8 @@ documents/
 | 스크립트 | 하는 일 | 언제 |
 |---|---|---|
 | `check_docs.py` | 문서 서식·규격 검사 (14개 코드) | 문서를 고친 뒤 **항상** |
-| 🆕 `normalize_frontmatter.py` | 옛 frontmatter → 체계 규격 | **마이그레이션 때만** |
-| 🆕 `relink_docs.py` | 옮긴 뒤 저장소 전체 경로 갱신 | 〃 |
+| `normalize_frontmatter.py` | 옛 frontmatter → 체계 규격 | **마이그레이션 때만** |
+| `relink_docs.py` | 옮긴 뒤 저장소 전체 경로 갱신 | 〃 |
 
 > 🔴 뒤의 둘은 **일회성 도구**다. 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
 

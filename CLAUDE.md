@@ -16,12 +16,12 @@
 **현재 사실의 정본은 `documents/` 와 코드다.**
 
 > [!NOTE]
-> 🆕 **2026-07-30 — 이 저장소의 `wiki/` 폴더를 삭제했다.**
+> **2026-07-30 — 이 저장소의 `wiki/` 폴더를 삭제했다.**
 > 프로젝트 위키(Pass A)는 2026-07-27 에 **동결**되었고, 그 뒤로 갱신되지 않았다.
 > 낡은 사본을 남겨 두면 **없는 사실을 참조하게 되므로** 지웠다.
 > - **그때의 스냅샷이 필요하면** `Dev_Wiki/wiki/projects/ai_agent_skills/` 에 **커밋되어 있다**(git 이력).
 > - 🔴 **되돌릴 때는 `restore_wiki.py` 를 먼저** 돌린다 — 빈 `wiki/` 로 sync 하면
->   **커밋된 노트가 사라진다**(2026-07-12 실사고: 75개 유실).
+>  **커밋된 노트가 사라진다**(2026-07-12 실사고: 75개 유실).
 > - 프로젝트 횡단 비교(`Dev_Wiki/wiki/_moc/*`)는 **계속 유지된다** → `wiki-compile` 스킬.
 
 **구현·변경·디버깅·질문 답변을 시작하기 전에 `documents/` 를 먼저 본다.**
@@ -87,7 +87,7 @@ python scripts/check_docs.py --root .
    → 갱신을 빠뜨리면 **CLI 간 버전이 어긋난다.**
 3. **merge-block 마커를 수정·삭제하지 않는다** — `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<`
    (중복 주입 방지 장치다).
-   - 🆕 **마커 «안 내용»도 로컬에서 고치지 않는다** — 다음 배포에 **덮여 유실된다.**
+   - **마커 «안 내용»도 로컬에서 고치지 않는다** — 다음 배포에 **덮여 유실된다.**
      고칠 곳은 `profiles/workspace/CLAUDE.template.md`(SSOT)이고,
      이 장치에만 해당하는 것은 **마커 밖 부록 A** 에 적는다(배포기가 손대지 않는다).
 4. **같은 파일은 한 번에 한 CLI 만 편집한다.** 여러 CLI 가 동시에 고치면 덮어쓰기 충돌이 난다
@@ -95,9 +95,9 @@ python scripts/check_docs.py --root .
 5. **절차를 여러 곳에 복사하지 않는다.** 다른 문서는 **링크만** 건다
    (복사하면 반드시 어긋난다 — SSOT). 정본은 대상에 따라 갈린다.
    - **명령어 사용법** → 각 **스킬의 `SKILL.md`**
-   - 🆕 **설치·동기화·검증 절차** → **`documents/Guide/`**
+   - **설치·동기화·검증 절차** → **`documents/Guide/`**
      ([install](documents/Guide/install.md) · [workflow](documents/Guide/workflow.md) · [verify](documents/Guide/verify.md))
-   - 🆕 **경계**(*"무엇은 하지 않는다"*) → [`documents/SyRS/SyRS.md`](documents/SyRS/SyRS.md) §3
+   - **경계**(*"무엇은 하지 않는다"*) → [`documents/SyRS/SyRS.md`](documents/SyRS/SyRS.md) §3
 
 ---
 

@@ -42,7 +42,7 @@ status: reviewed
 ## 0. 한눈에 보기 (요약)
 
 - **목표**: Claude Code · Antigravity · Codex 3개 AI CLI의 **본인 소유** Skill/Agent/Command/**Directives**(옛 `Memory` — [ADR-0002](../Decisions/0002_memory_asset_rename.md))를 단일 Git 저장소에서 버전관리하고 장치 간 동기화한다.
-- 🆕 **실행 경로가 둘이다**: **배포기**(`install.ps1` — 파일을 놓는다) · **적용기**(`bootstrap_profile.ps1` — 병합·치환·명령 실행). 놓기만 해선 반영되지 않는 자산(설정 patch·MCP 선언·작업 원칙)이 있어 나뉜다 → **§13**
+- **실행 경로가 둘이다**: **배포기**(`install.ps1` — 파일을 놓는다) · **적용기**(`bootstrap_profile.ps1` — 병합·치환·명령 실행). 놓기만 해선 반영되지 않는 자산(설정 patch·MCP 선언·작업 원칙)이 있어 나뉜다 → **§13**
 - **채택 구조**: **방식2(공통 디렉터리 / 단일 소스) + 타입형 manifest**. CLI별 복제(방식1)는 드리프트·멀티마스터 문제로 기각.
 - **배포**: 동일 포맷 자산은 **Junction**(즉시 반영, 관리자 권한 불필요), 단일파일 룰은 **merge-block**, 포맷이 다른 자산만 **transform 핸들러**(단방향·온디맨드·git 커밋).
 - **manifest**: 평면 경로표가 아닌 **`경로 + mode + handler + 조건 + 필드정책`** 타입형 선언. 차이의 약 80%를 선언만으로 흡수, 나머지는 핸들러 위임.
@@ -223,7 +223,7 @@ rules:
     markers: { begin: "# >>> ai_agent_skills >>>", end: "# <<< ai_agent_skills <<<" }
     overlay: { claude: directives/claude.partial.md, gemini: directives/gemini.partial.md, codex: directives/codex.partial.md }
 
-  # 🆕 [적용 대상] 배포기가 «의도적으로» 지나친다. 파일을 놓는 것만으로 반영되지 않는 자산이다.
+  # [적용 대상] 배포기가 «의도적으로» 지나친다. 파일을 놓는 것만으로 반영되지 않는 자산이다.
   #   경계와 이유는 §13 · profiles/README.md 가 갖는다.
   - id: profiles
     src: profiles/
@@ -240,7 +240,7 @@ rules:
 | `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
 | `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
 | `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
-| 🆕 **`none`** | 🔴 **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **§13**) | 불필요 |
+| **`none`** | 🔴 **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **§13**) | 불필요 |
 
 > 🔴 **`none` 은 «선언하지 않은 것» 과 다르다.**
 > 선언에서 빼면 *"등록을 잊었나"* 와 구별되지 않는다.
@@ -429,7 +429,7 @@ pwsh install/install.ps1
 
 ---
 
-## 13. 🆕 프로필 «적용기» 아키텍처 — 두 번째 실행 경로
+## 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로
 
 > **이 절이 없어서 설계도가 절반이었다.** §1~§12 는 전부 **배포기**(`install.ps1`) 이야기다.
 > 이 저장소에는 실행 경로가 **둘** 있다.
@@ -457,7 +457,7 @@ pwsh install/install.ps1
 
 ### 13.2 적용 5단계와 각 단계의 설계 제약
 
-#### 🆕 무엇이 어느 단계로 가나 — **파일 7개 ↔ 단계 5개**
+#### 무엇이 어느 단계로 가나 — **파일 7개 ↔ 단계 5개**
 
 🔴 **개수가 맞지 않는다.** 파일 둘은 **적용 동작이 없다** — 이것을 모르면 *"7단계겠지"* 로 오해한다.
 
@@ -466,12 +466,12 @@ pwsh install/install.ps1
 | `claude/settings.patch.json` | **1** | `~/.claude/settings.json` | **patch 병합** — 전체 복사 금지 |
 | `claude/settings.local.patch.json` | **2** | `<workspace>/.claude/settings.local.json` | **작업공간 단위** 값이라 전역과 섞지 않는다 |
 | `workspace/CLAUDE.template.md` | **3** | `<workspace>/CLAUDE.md` **·** `GEMINI.md` | **마커 구간만** · **2개 파일 동시**(SR-09) |
-| 🆕 `claude/output-styles/*.md` | **4** | `~/.claude/output-styles/` | **전체 파일 교체**(마커 없음) · 🔴 **이름만 가리키고 실물이 없으면 조용히 기본값으로 돌아간다** |
+| `claude/output-styles/*.md` | **4** | `~/.claude/output-styles/` | **전체 파일 교체**(마커 없음) · 🔴 **이름만 가리키고 실물이 없으면 조용히 기본값으로 돌아간다** |
 | `mcp/servers.yaml` | **5** | `claude mcp add` **실행** | `enabled: false` 는 **건너뛴다** |
 | `memory_policy.md` | — | 🔴 **없음** | **읽기 전용 규약** — 사람이 읽는다 |
 | `README.md` | — | 🔴 **없음** | 「왜 적용인가」의 **정본**([`profiles/README.md`](../../profiles/README.md)) |
 
-> 🆕 **4단계와 2단계는 짝이다 (2026-07-31).** 2단계가 `outputStyle` 에 **이름**을 쓰고
+> **4단계와 2단계는 짝이다 (2026-07-31).** 2단계가 `outputStyle` 에 **이름**을 쓰고
 > 4단계가 그 이름의 **실물**을 놓는다. 둘 중 하나만 돌면 **아무 오류 없이 기본 스타일로 돌아간다** —
 > SR-14 가 기록한 *"간접층은 실패를 조용히 통과시킨다"* 와 같은 구조라, `-Validate` 가 **실물 존재를 함께 확인**한다.
 
@@ -489,7 +489,7 @@ pwsh install/install.ps1
 | **1** | 전역 설정 | `~/.claude/settings.json` 에 **patch 병합**. 🔴 `~/.claude.json` 은 **직접 쓰지 않는다** — `machineID`·`userID`·`oauthAccount` 가 같은 파일에 있어 오염 위험(SR-20) |
 | **2** | 작업공간 설정 | `<workspace>/.claude/settings.local.json` — **작업공간 단위** 값(출력 스타일)이라 전역과 섞지 않는다 |
 | **3** | 작업 원칙 | **merge-block 주입**, 대상 **2개 파일**(`CLAUDE.md`·`GEMINI.md`) — SR-09. 최초 실행에만 **사용자 소유 뼈대**(변경이력·부록 A)를 만들고 이후엔 마커 구간만 교체 |
-| 🆕 **4** | Output Style | 🔴 **왜 `CLAUDE.md` 가 아닌가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 되돌려준다. 형식 규칙처럼 **매번 지켜야 하는 것**은 재주입되는 자리에 두어야 감쇠하지 않는다 |
+| **4** | Output Style | 🔴 **왜 `CLAUDE.md` 가 아닌가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 되돌려준다. 형식 규칙처럼 **매번 지켜야 하는 것**은 재주입되는 자리에 두어야 감쇠하지 않는다 |
 | **5** | MCP | 🔴 반드시 `claude mcp add` **명령을 경유**한다. `enabled: false` 인 선언은 **건너뛴다** — 장치 종속 값이 필요한 서버는 사용자가 직접 등록(SR-24) |
 | 끝 | 잔여 안내 | 슬래시 명령은 CLI 세션 안에서만 동작해 **스크립트가 실행할 수 없다** → 목록으로 알린다(SR-16) |
 

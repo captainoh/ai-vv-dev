@@ -363,7 +363,10 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
                            f"type '{doctype}' 는 체계 §4.2 목록 밖",
                            "새 종류가 필요하면 §4.2 목록·§4.2.2 유도 표·이 검사기를 함께 고친다"))
     # W3 — frontmatter 만 본다. 본문에서 규칙을 설명하는 줄은 골격이 아니다 (명세 6)
-    if status == "skeleton":
+    #   🆕 v7.23 — «형식 골격»은 뺀다 (체계 §4.6.1). W3 의 목적은 §4.9 상위 링크 탐지기가
+    #   빈 문서에 속는 것을 막는 일인데, Work_Task·walkthrough 는 그 사슬 밖이다.
+    #   사슬은 implementation_plan 이 잇는다. 대신 «없는 것»을 D2 가 잡는다.
+    if status == "skeleton" and Path(doc.rel).name not in ("Work_Task.md", "walkthrough.md"):
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
                            "고치라는 뜻이 아니다. Project_Task 예정에 사건 트리거로 등록됐는지 확인"))
     # L3 — 정정은 배너와 함께여야 한다. 없으면 틀린 본문이 먼저 읽힌다 (체계 §5.3)
@@ -455,6 +458,91 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+WORK_SET = ("implementation_plan.md", "Work_Task.md", "walkthrough.md")
+
+
+def _work_folders(docs_dir: Path) -> list[Path]:
+    """작업 폴더를 찾는다 — Works/<issue>/ · Implementation/**/<Feature>/ (체계 §3.7.3).
+
+    🔴 «md 를 직접 담은 잎 폴더» 만 본다. 상위 묶음 폴더(Implementation/Skills/)는
+       그 자체가 작업이 아니므로 3종을 물으면 오탐이 된다.
+    """
+    out: list[Path] = []
+    for base in ("Works", "Implementation"):
+        top = docs_dir / base
+        if not top.is_dir():
+            continue
+        for d in sorted(p for p in top.rglob("*") if p.is_dir()):
+            if not any(d.glob("*.md")):
+                continue                      # md 가 없으면 작업 폴더가 아니다
+            if any(p.is_dir() and any(p.glob("*.md")) for p in d.iterdir()):
+                continue                      # 하위에 또 작업 폴더가 있으면 묶음 폴더다
+            out.append(d)
+    return out
+
+
+def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
+    """D2 작업 문서 3종 중 빠진 것 (체계 §3.7.3 · v7.23).
+
+    🔴 규모를 판정하지 않으므로 «없는 것이 곧 결함»이다.
+       계획서 부재는 더 무겁다 — §4.9 상위 링크 사슬을 잇는 것이 계획서다.
+    """
+    out: list[Finding] = []
+    for d in _work_folders(docs_dir):
+        missing = [n for n in WORK_SET if not (d / n).is_file()]
+        if not missing:
+            continue
+        rel = str(d.relative_to(root)).replace("\\", "/")
+        plan_gone = WORK_SET[0] in missing
+        out.append(Finding(
+            "D2", rel, 0,
+            ("🔴 계획서가 없다 — " if plan_gone else "") + f"빠진 문서: {' · '.join(missing)}",
+            "체계 §3.7.3 — 작업 폴더는 3종을 다 갖는다. 빈 것은 status: skeleton 으로 만든다"))
+    return out
+
+
+TASK_SECTION = re.compile(r"^##\s+(\d+)\.")
+DATE_ITEM = re.compile(r"^\s*[-*]\s+\*\*\d{4}-\d{2}-\d{2}")
+
+
+def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
+    """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23).
+
+    절마다 형태가 정해져 있다 — §1 표만 · §2 날짜 목록만 · §3 표만.
+    🔴 §1 에 날짜 목록이 있으면 «완료인데 진행 중에 있는» 항목이 생긴다.
+    """
+    path = docs_dir / "Project_Task.md"
+    if not path.is_file():
+        return []
+    rel = str(path.relative_to(root)).replace("\\", "/")
+    out: list[Finding] = []
+    doc = load(path, root)
+    sec = 0
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1]:
+            continue
+        m = TASK_SECTION.match(line)
+        if m:
+            sec = int(m.group(1))
+            continue
+        if sec == 1:
+            if DATE_ITEM.match(line):
+                out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
+                                   "§1 은 표만이다 — 완료 항목은 §2 로 옮긴다 (§3.12.1)"))
+            elif line.startswith("|") and "Work_Task" not in line and LINK.search(line):
+                out.append(Finding("W8", rel, i, "§1 표 행에 Work_Task 링크가 없다",
+                                   "진행 중 항목은 반드시 Work_Task.md 를 링크한다 (§3.13.1)"))
+        elif sec == 2 and DATE_ITEM.match(line):
+            if not LINK.search(line):
+                out.append(Finding("W8", rel, i, "§2 완료 항목에 링크가 없다",
+                                   "«한 줄 + 링크»가 규칙이다 (§3.13)"))
+            if len(line) > th.task_item_chars:
+                out.append(Finding("W8", rel, i,
+                                   f"항목이 {len(line)}자 — 상한 {th.task_item_chars}",
+                                   "세부는 링크한 문서가 갖는다 (§3.12.1)"))
+    return out
+
+
 def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     """D1 빈 폴더 — 체계 §1.1 이 금지한다."""
     out = []
@@ -495,6 +583,8 @@ MAX_BOLD_PER_10 = 8.0            # W5 볼드 과다   (목표 3 · 1차 래칫)
 MAX_OVERFLOW_PCT = 40.0          # W6 폭 초과     (목표 10 · 1차 래칫)
 MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
+MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.12.1 · 목표 200 · 1차 래칫)
+                                 #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
 
 CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면 기본값을 쓴다
 
@@ -511,6 +601,7 @@ class Thresholds:
     overflow_pct: float = MAX_OVERFLOW_PCT
     table_cols: int = MAX_TABLE_COLS
     min_lines: int = MIN_LINES_FOR_METRIC
+    task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.12.1)
 
     @classmethod
     def load(cls, root: Path, cli: dict) -> "Thresholds":
@@ -775,20 +866,24 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_references(doc)
     findings += check_closed_issues(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
+    findings += check_work_set(root, docs_dir)
+    findings += check_project_task(root, docs_dir, th)
     return findings
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
-              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "L1", "L2", "L3", "R1", "D1"]
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8",
+              "L1", "L2", "L3", "R1", "D1", "D2"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "F4": "type 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
+    "W8": "Project_Task 양식",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
     "R1": "표지 없는 지칭어",
-    "D1": "빈 폴더",
+    "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
 }
 
 

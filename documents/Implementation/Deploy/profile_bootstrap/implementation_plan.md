@@ -3,6 +3,7 @@ type: plan
 updated: 2026-08-01
 status: draft
 source:
+  - documents/System_Design/typed_manifest_design.md
   - install/bootstrap_profile.ps1
   - profiles/
 ---

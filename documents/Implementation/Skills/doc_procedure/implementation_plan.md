@@ -3,6 +3,7 @@ type: plan
 updated: 2026-08-01
 status: draft
 source:
+  - documents/System_Design/skill_layer_design.md
   - skills/doc-work/SKILL.md
   - skills/doc-verify/SKILL.md
   - skills/doc-place/SKILL.md

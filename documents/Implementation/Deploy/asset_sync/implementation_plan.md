@@ -3,6 +3,7 @@ type: plan
 updated: 2026-08-01
 status: draft
 source:
+  - documents/System_Design/typed_manifest_design.md
   - install/install.ps1
   - install/sync_all.ps1
   - manifest.yaml

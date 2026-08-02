@@ -1,6 +1,6 @@
 ---
 type: syrs
-updated: 2026-08-01
+updated: 2026-08-02
 status: draft
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -202,8 +202,8 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-30** 문서↔문서 | 🟢 | 변경 계약 층(2026-07-31 · 아래 §1.1 노트) |
 | **SR-31** 시점 관찰 | 🟢 | hook 층 — [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
 | **SR-32** 규격 검출 | 🟢 | `scripts/check_docs.py` — 오류 등급 0건 유지 |
-| **SR-33** 작업 순서 | 🔴 | **장치가 없다.** 설계에도 자리가 없다 |
-| **SR-34** 바뀐 것 짚기 | 🔴 | 구현체가 **`md_to_video` 에만** 있다 |
+| **SR-33** 작업 순서 | 🔴 | **장치가 없다.** 🆕 설계는 있다 — `rule_monitoring_design` §3.3 |
+| **SR-34** 바뀐 것 짚기 | 🔴 | 구현체가 **`md_to_video` 에만** 있다. 🆕 설계는 §4.2 |
 | **SR-35** 문서↔코드 | 🟡 | 변경 계약 **고유 규칙**이 일부만 — 일반 장치가 없다 |
 | **SR-36** 절차의 skill 화 | 🟢 | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md) |
 
@@ -211,10 +211,17 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 경계 요구는 이행물이 아니라 **없음으로 만족된다** — 만들지 않은 것이 증거다.
 > `doc-auditor` subagent 를 실측 근거로 취소한 것이 `SR-28` 의 그 증거다.
 >
-> 🔴 **`SR-33`·`SR-34` 는 설계 자리부터 없다.**
-> [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §0 대응 표가 그렇게 적고 있다 —
-> 요구만 있고 어느 절도 이행하지 않는다. `SR-35` 와 성격이 다르다 —
-> 그쪽은 하고 있으나 좁고, 이 둘은 아예 없다.
+> 🆕 **`SR-33`·`SR-34` 는 2026-08-02 에 설계를 얻었다** —
+> [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§3.3**(hook `H6`) ·
+> 같은 SDD §4.2 (신선도 추적).
+> 🔴 **여전히 미충족이다** — 설계는 이행물이 아니다. 셋의 성격이 이제 이렇게 갈린다:
+> `SR-33`·`SR-34` 는 **설계는 있고 구현이 없고**, `SR-35` 는 **하고 있으나 좁다.**
+>
+> 🔴 **`SR-33` 이 설계에 못 들어오던 이유는 자리가 아니라 «이름» 이었다** —
+> 설계 §1 의 범주 B 가 「행동의 **시점**」이라, 순서를 다루는 이 요구가 **분류에 들어올 수 없었다.**
+> 그 절이 「행동 **자체**」로 넓어지면서 자리가 생겼다.
+> **이름을 「행동의 순서」로 옮기지 않은 근거는 이 문서다** — §1.1 이 시점(`SR-31`)과
+> 순서(`SR-33`)를 별개 요구로 등재했으므로, 옮기면 `SR-31` 이 갈 곳을 잃는다.
 
 ---
 
@@ -245,6 +252,15 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
   충족 표기가 **SR-30 하나뿐**이라 나머지는 각 요구를 따라가 확인해야 했다.
   🔴 **§5 에 수치를 적지 않았다** — 개수는 바뀌므로 상태 기호와 한 줄만 둔다(작업 원칙 `[21]`).
   용어표에 `스킬`·`이행물`·`충족/미충족` 3행을 더했다.
+
+- **2026-08-02** — **§5 에서 `SR-33`·`SR-34` 의 «설계 없음» 표기를 지웠다.**
+  같은 날 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§3.3**·**§4.2** 가 생겼다.
+  🔴 **충족 기호는 그대로 🔴 다** — 설계는 이행물이 아니다. 바뀐 것은 **미충족 사유**뿐이다.
+  🔴 **`SR-33` 이 설계에 못 들어오던 원인이 이 문서에 있었다** — 그 설계의 범주 B 가
+  「행동의 **시점**」이라 **순서를 다루는 요구가 분류에 들어올 자리가 없었다.**
+  범주가 「행동 **자체**」로 넓어지며 해소됐고, **「행동의 순서」로 옮기지 않은 근거는 §1.1 이다** —
+  시점(`SR-31`)과 순서(`SR-33`)가 별개 요구이므로 옮기면 앞엣것이 갈 곳을 잃는다.
+  **요구가 설계를 막고 있었다는 것이 이 건의 소득이다** — 보통은 반대 방향으로 흐른다.
 
 - **2026-08-01 (2차)** — **작업 절차 감시 요구 3건을 신설했다** — **SR-33**(작업 순서) ·
   **SR-34**(관련 파일 짚기) · **SR-35**(문서↔코드 정합성).

@@ -27,7 +27,25 @@
     "   질문에만 답한 세션과 규모 「소」 작업은 문서를 안 남기는 것이 정답이다.",
     "   막으면 그 정답들이 매번 우회 대상이 되고, 우회는 「의미 없는 문서 한 줄」로 나타난다.",
     "🔴 알려진 한계 — 알림형 stdout 은 눈에 잘 띄지 않는다. 되먹임형으로 올릴지는",
-    "   관찰 뒤에 정한다(계획서 Phase 8)."
+    "   관찰 뒤에 정한다(계획서 Phase 8).",
+    "",
+    "H5 — Stop. 방금 낸 «답변» 의 가독성을 잰다(작업 원칙 [28]·[29] · 설계 §3.2).",
+    "🔴 껍데기가 없다 — check_answer.py 가 stdin 을 스스로 읽는다.",
+    "   H2 의 껍데기는 파일 경로를 뽑아 --file 로 넘기려고 있는 것이며, 여기는 그 일이 없다.",
+    "🔴 --root 를 ${CLAUDE_PROJECT_DIR} 로 준다 — hook 의 cwd 는 보장되지 않아",
+    "   .doccheck.json 을 놓치면 기본 임계값으로 조용히 떨어진다.",
+    "🔴 --quiet 를 켠다 — H3 와 발화 빈도가 정반대다.",
+    "   H3 은 거의 침묵하는데 H5 가 매 턴 「통과」를 찍으면 H3 의 한 줄이 그 속에 묻힌다.",
+    "🔴 --strict 를 «걸지 않는다»(도입 사다리 1단). exit 0 이므로 무한루프가 없다.",
+    "   코드에는 2층 분리와 stop_hook_active 방어가 이미 들어 있어, 2단으로 올릴 때는",
+    "   이 줄에 --strict 한 글자만 더하면 된다.",
+    "",
+    "🔴 H3 와 H5 는 같은 Stop 배열에 있으나 서로 다른 종류다 —",
+    "   H3 은 «행동 검사기»(세션의 편집을 본다), H5 는 «답변 검사기» 를 부른다.",
+    "   harness 가 배열을 순서대로 실행하며, 하나가 죽어도 다른 하나는 돈다.",
+    "",
+    "되돌리기 — 아래 Stop 배열에서 check_answer 항목 하나만 지운다.",
+    "   코드는 남아도 무해하다(수동 실행 도구로 계속 쓴다)."
   ],
   "hooks": {
     "SessionStart": [
@@ -58,6 +76,10 @@
           {
             "type": "command",
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/session_close_notice.py\" --mode stop"
+          },
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/check_answer.py\" --quiet --root \"${CLAUDE_PROJECT_DIR}\""
           }
         ]
       }

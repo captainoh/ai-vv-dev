@@ -158,6 +158,19 @@ relates:
 
 ## 변경이력
 
+- **2026-08-02 (2차)** — 🟢 **§4 권고를 그대로 이행했다**(같은 날). 본문은 고치지 않는다 — 박제다.
+  - `scripts/check_docs.py` — `self_versioned()`·`SELF_VERSION` 제거,
+    `REF_CLASSES` 판 번호 표지에 **「이 문서」** 추가. `check_answer.py` 는 `REF_CLASSES` 를
+    import 하므로 **자동 반영**된다.
+  - `profiles/workspace/CLAUDE.template.md` — 표지 사전에 `이 문서 v7.18` 추가 ·
+    **「인용하면 예외가 소멸한다」** 항목 신설 · 검사 오탐 예외 **넷 → 셋** · 용어표에 「인용 전이」.
+  - `profiles/claude/output-styles/readable-explanatory.md` — 같은 두 곳(답변용은 요약).
+  - `install/bootstrap_profile.ps1` 재실행 — 작업공간 `CLAUDE.md`·`GEMINI.md` 마커 구간 갱신.
+  - **실측 확인**: 검사 `R1` **19 → 40건**(+21). §2 의 예측치와 일치했다.
+    판 번호 위반은 `documentation_system.md` **18** · `typed_manifest_design.md` **5** · 그 밖 3 이다.
+  - 🔴 **§6 의 검사 `W6` 미측정 항목은 그대로 남는다** — 소급하지 않으므로
+    폭 증가는 **표지를 실제로 붙일 때** 생긴다. 「손댈 때 함께」 시점에 잰다.
+
 - **2026-08-02** — 최초 작성. 사용자 질문(*"자기 문서에서도 표지를 붙이는 것이 적절한가"*)에서
   출발했다. 🔴 **셋을 한 덩어리로 보면 답이 안 나온다는 것이 결론이다** —
   실측에서 계열별 비용이 **+10 · +21 · +113** 으로 갈렸고,

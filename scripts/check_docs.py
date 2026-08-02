@@ -538,8 +538,10 @@ REF_CLASSES = [
     ("검사 코드", re.compile(r"(?<![0-9A-Za-z])[EWFLDR]\d(?![0-9A-Za-z])"), ("검사", "코드"), "검사 W2"),
     ("hook", re.compile(r"(?<![0-9A-Za-z])H[1-9](?![0-9A-Za-z])"), ("hook", "훅"), "hook H1"),
     ("변종·표본", re.compile(r"(?<![0-9A-Za-z])[VTC]\d(?![0-9A-Za-z])"), ("변종", "표본"), "변종 V1"),
+    # 🔴 「이 문서」를 표지로 인정한다 (2026-08-02) — 자기 판 번호 면제를 없애는 대신
+    #    자기 문서 안에서 «이 문서 v7.11» 로 쓸 길을 연다. 자기를 3인칭으로 부르게 하지 않는다.
     ("판 번호", re.compile(r"(?<![0-9A-Za-z])(?:v\d+\.\d+|rev\.\d+)(?![0-9A-Za-z])"),
-     ("체계", "설계도", "SDD"), "체계 v7.18"),
+     ("체계", "설계도", "SDD", "이 문서"), "체계 v7.18"),
 ]
 SECTION_REF = re.compile(r"§\d+(?:\.\d+)*")
 SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서")
@@ -551,16 +553,14 @@ def display_width(s: str) -> int:
     return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
 
 
-# 자기 판 번호 — 변경이력 항목이 «(v7.18)»·«(rev.23, ...)» 로 시작하면 그 문서가 스스로 매기는 판이다.
-#   그때 본문의 v7.x·rev.x 는 자기 참조이므로 표지가 필요 없다 (자기 절 참조와 같은 논리).
-#   🔴 이 예외가 없으면 documentation_system.md 하나에서만 오탐이 수십 건 난다 (2026-07-31 실측).
-SELF_VERSION = re.compile(r"^\s*[-*]\s.*\((?:v\d+\.\d+|rev\.\d+)")
-
-
-def self_versioned(doc: Doc) -> bool:
-    return any(SELF_VERSION.match(line)
-               for i, line in enumerate(doc.lines)
-               if doc.in_changelog[i] and not doc.in_fence[i])
+# 🔴 자기 판 번호 면제를 2026-08-02 에 없앴다 — 근거: Analysis/self_reference_marker_policy.md
+#   면제 셋(자기 절 참조·자기 판 번호·자기 정의 식별자) 중 **판 번호만** 해제했다.
+#   가른 기준은 «인용될 때 표지가 따라오는가» 다 —
+#     절 참조는 「체계 §4.6」처럼 문서명과 함께 인용되어 표지가 자연히 붙는다.
+#     판 번호는 「(v7.11)」로 괄호 안에 홀로 인용되어 **표지가 떨어져 나간다.**
+#   실제로 2026-08-02 세션에서 그 인용 전이가 일어났다(한 답변에 6회).
+#   대신 REF_CLASSES 판 번호 표지에 「이 문서」를 열어 자기 참조를 쓸 길을 남겼다.
+#   이행 비용은 저장소 전체 +21건이다(절 참조를 함께 풀면 +113건이라 감당되지 않는다).
 
 
 def own_sections(doc: Doc) -> set[str]:
@@ -697,7 +697,6 @@ def check_references(doc: Doc) -> list[Finding]:
     if doc.frozen_lines:
         return []
     mine = own_sections(doc)
-    own_ver = self_versioned(doc)
     defined = own_identifiers(doc)
     out: list[Finding] = []
     for i, line in _live_lines(doc):
@@ -706,9 +705,7 @@ def check_references(doc: Doc) -> list[Finding]:
             continue
         text = re.sub(r"`[^`]*`", "", line)      # 백틱 안은 지칭이 아니라 표기 예시다
         hits: list[str] = []
-        for name, pat, marks, want in REF_CLASSES:
-            if name == "판 번호" and own_ver:     # 자기 판 번호 — 자기 절 참조와 같다
-                continue
+        for _name, pat, marks, want in REF_CLASSES:
             for mt in pat.finditer(text):
                 tok = mt.group(0)
                 if tok.strip("[]") in defined or tok in defined:

@@ -351,6 +351,9 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 ## 용어 요약표 (`[17]`)
 
+> **이 문서가 쓰는 기호**(체계 §0.2 — 쓰는 문서가 정의한다):
+> 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과** · 🟡 **일부만·대기** · ⬜ **아직 안 한 것**
+
 | 용어 | 쉬운 설명 |
 |------|-----------|
 | SyRS | System Requirements Spec — 시스템이 **무엇을 만족해야 하나**. 검증 가능한 진술 |

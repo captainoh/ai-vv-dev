@@ -519,6 +519,7 @@ status: reviewed
 # Task — 진행/완료 현황
 
 ## 1. 현재 진행 중
+> 🔴 **표만 둔다.** 날짜 목록은 §2 의 형태다 (체계 §3.12.1).
 > 각 `Work_Task.md` 의 `status_impl` 을 모아 만든다. 손으로 옮겨 적지 않는다.
 
 | Unit / Feature | 상태 | 링크 |
@@ -526,14 +527,22 @@ status: reviewed
 | Sync / RetryPolicy | in_progress (2/3) | [진척](Implementation/Sync/RetryPolicy/Work_Task.md) |
 
 ## 2. 완료 항목
+> 🔴 **issue 하나당 항목 하나.** 링크가 둘이면 줄도 둘이다. 항목 길이 상한 **300자**.
+
 - **2026-07-27** 배포 스크립트 멱등성 확보 → [walkthrough](Works/idempotent_deploy/walkthrough.md)
 - **2026-07-20** Sync Queue 대기열 스키마 → [계획](Implementation/Sync/RetryPolicy/implementation_plan.md)
+- **2026-07-18** 캐시 무효화 조사 → [분석](Analysis/cache_invalidation.md)
 
 ## 3. 예정 항목
-| 우선순위 | 항목 | 비고 |
+| 우선순위 | 항목 | 차단 요소 |
 |:---:|------|------|
 | 1 | IT-03 멱등 키 추가 | [시험 결과](Integration_Test/results/2026-07-27.md) 후속 |
 ````
+
+> 🆕 **세 절의 형태가 다르고 섞이지 않는다** (체계 §3.12.1 · 검사 `W8`).
+> **§1 표만 · §2 날짜 목록만 · §3 표만.**
+> 🔴 **조사만 한 것**(`Analysis/`)은 **§2 완료**에 넣는다 — 위 셋째 줄이 그 예다.
+> 조사가 끝난 시점이 완료이고, 그 조사가 권고한 이행은 **별개 항목**이 된다.
 
 ---
 

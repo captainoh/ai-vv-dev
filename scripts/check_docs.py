@@ -489,7 +489,11 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
     """
     out: list[Finding] = []
     for d in _work_folders(docs_dir):
-        missing = [n for n in WORK_SET if not (d / n).is_file()]
+        # 🔴 Implementation/ 에는 walkthrough 가 없다 (체계 §3.7.3 · v7.24).
+        #   완료 보고는 «작업 후 한 번» 쓰는데 Feature 는 종료되지 않는다(§3.7.1).
+        #   끝나지 않는 것에 만들면 영원히 비어 있는 골격이 된다.
+        expect = WORK_SET[:2] if "Implementation" in d.parts else WORK_SET
+        missing = [n for n in expect if not (d / n).is_file()]
         if not missing:
             continue
         rel = str(d.relative_to(root)).replace("\\", "/")

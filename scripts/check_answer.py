@@ -19,6 +19,13 @@
 🔴 기본은 «알린다»이지 «막는다»가 아니다.
    --strict 는 Stop hook 에서 답변을 되돌리게 만든다. 그것을 켤지는 사용자가 정한다.
    막으면 우회 동기가 생기고, 우회는 지표만 겨우 만족시키는 최소 행동으로 나타난다.
+
+🔴 --strict 여도 «전부» 되돌리지는 않는다 (설계 §3.2 등급 축).
+   가르는 기준은 «사실을 못 찾게 만드는가» 다 —
+     되먹인다: R1 표지 없는 지칭어  → 원본을 영영 찾지 못한다
+     삼킨다:   W5·W6·W7 밀도·폭·열 → 불편하지만 뜻은 전달된다
+   hook H2 의 축(«그 자리에서 고치는 비용»)을 그대로 쓸 수 없다.
+   답변은 되돌리는 비용이 파일보다 크기 때문이다.
 """
 
 from __future__ import annotations
@@ -117,20 +124,29 @@ def measure(text: str) -> dict:
     }
 
 
-def judge(m: dict, th: Thresholds) -> list[str]:
-    out = []
+def judge(m: dict, th: Thresholds) -> tuple[list[str], list[str]]:
+    """(되먹일 것, 알리기만 할 것) 두 층으로 가른다 — 설계 §3.2.
+
+    🔴 축은 «사실을 못 찾게 만드는가» 다. 문서 검사(hook H2)의 축과 다르다 —
+       저쪽은 «그 자리에서 고치는 비용이 작은가» 를 물었다.
+    🔴 1단(알림형)에서는 이 구분이 «쓰이지 않는다». 그래도 먼저 넣는 이유는
+       2단으로 올릴 때 코드와 등재를 동시에 건드리지 않기 위해서다.
+    """
+    feedback: list[str] = []                  # 되먹인다 — 원본을 찾지 못하게 만든다
+    notice: list[str] = []                    # 삼킨다 — 불편하지만 뜻은 전달된다
+
     long_enough = m["lines"] >= th.min_lines
     if long_enough and m["bold_per10"] > th.bold_per10:
-        out.append(f"[W5] 볼드 {m['bold_per10']:.1f}/10줄 — 상한 {th.bold_per10:g}")
+        notice.append(f"[W5] 볼드 {m['bold_per10']:.1f}/10줄 — 상한 {th.bold_per10:g}")
     if long_enough and m["overflow_pct"] > th.overflow_pct:
-        out.append(f"[W6] 폭 {TERM_WIDTH}칸 초과 {m['overflow_pct']:.1f}% — 상한 {th.overflow_pct:g}%")
+        notice.append(f"[W6] 폭 {TERM_WIDTH}칸 초과 {m['overflow_pct']:.1f}% — 상한 {th.overflow_pct:g}%")
     if m["max_cols"] > th.table_cols:
-        out.append(f"[W7] 표 열 {m['max_cols']}개 — 상한 {th.table_cols}")
+        notice.append(f"[W7] 표 열 {m['max_cols']}개 — 상한 {th.table_cols}")
     if m["bare_refs"]:
         head = " · ".join(m["bare_refs"][:4])
         more = f" 외 {len(m['bare_refs']) - 4}건" if len(m["bare_refs"]) > 4 else ""
-        out.append(f"[R1] 표지 없는 지칭어 {len(m['bare_refs'])}건 — {head}{more}")
-    return out
+        feedback.append(f"[R1] 표지 없는 지칭어 {len(m['bare_refs'])}건 — {head}{more}")
+    return feedback, notice
 
 
 def main() -> int:
@@ -142,12 +158,24 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
     args = ap.parse_args()
 
-    path = args.transcript
-    if not path and not sys.stdin.isatty():
+    # 🔴 --transcript 가 주어지면 stdin 을 «읽지 않는다».
+    #    읽으면 파이프가 닫힐 때까지 멈춘다 — 수동 실행에서 무한 대기가 된다(2026-08-02 실측).
+    #    stop_hook_active 는 hook 경로에서만 오므로 이 분기로 잃는 것이 없다.
+    payload: dict = {}
+    if not args.transcript and not sys.stdin.isatty():
         try:
-            path = json.loads(sys.stdin.read() or "{}").get("transcript_path")
+            payload = json.loads(sys.stdin.read() or "{}")
         except Exception:
-            path = None
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+
+    # 🔴 이미 이 hook 때문에 되돌아온 턴이면 관여하지 않는다 — 없으면 무한루프가 된다.
+    #    되돌린 답변이 또 걸리고, 그 답변이 또 걸린다. session_close_notice.py 와 같은 방어다.
+    if payload.get("stop_hook_active"):
+        return 0
+
+    path = args.transcript or payload.get("transcript_path")
     if not path:
         print("[check_answer] 대화 기록 경로가 없다 (--transcript 또는 stdin JSON)", file=sys.stderr)
         return 0                                   # 🔴 알 수 없으면 조용히 통과한다. 막지 않는다
@@ -163,19 +191,27 @@ def main() -> int:
 
     th = Thresholds.load(Path(args.root).resolve(), {})
     m = measure(text)
-    problems = judge(m, th)
+    feedback, notice = judge(m, th)
 
-    if not problems:
+    if not feedback and not notice:
         if not args.quiet:
             print(f"[check_answer] 통과 — {m['lines']}줄 · 볼드 {m['bold_per10']:.1f}/10줄 · "
                   f"폭초과 {m['overflow_pct']:.1f}% · 표 {m['max_cols']}열")
         return 0
 
-    where = sys.stderr if args.strict else sys.stdout
-    print(f"[check_answer] 답변 {m['lines']}줄 — 손볼 것 {len(problems)}건", file=where)
-    for s in problems:
+    # 🔴 --strict 여도 되먹임 등급이 «비어 있으면» 막지 않는다.
+    #    볼드 밀도 하나로 답변을 되돌리면 곧 우회 대상이 된다(설계 §3.2).
+    blocking = bool(args.strict and feedback)
+    where = sys.stderr if blocking else sys.stdout
+
+    print(f"[check_answer] 답변 {m['lines']}줄 — 손볼 것 {len(feedback) + len(notice)}건", file=where)
+    for s in feedback:
         print(f"  {s}", file=where)
-    return 2 if args.strict else 0
+    for s in notice:
+        print(f"  {s}", file=where)
+    if blocking:
+        print("  ↑ 표지를 붙여 다시 답한다 — 밀도·폭·열은 이번에 고치지 않아도 된다", file=where)
+    return 2 if blocking else 0
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ source:
 | 요구 | 이행하는 절 | 이행물 |
 |---|---|---|
 | `SR-30` 문서 사이의 연쇄 | **§4** (+ §1 끝 · §2.1) | `check_change_contract.py` · 공통 규칙 |
-| `SR-31` 절차의 시점 | **§2** hook **6개** · **§3** | `hooks/` |
+| `SR-31` 절차의 시점 | **§2** hook 여섯 · **§3** | `hooks.json` — 🔴 **등록은 5개**(`H6` 미구현) |
 | `SR-32` 문서 규격 이탈 | **§2** 검사기 · **§5** · **§3.2**(답변) | `check_docs.py` · `check_answer.py` |
 | `SR-27` 차단하지 않는다 · `SR-28` C 범주를 비운다 | **§3** · **§1** | (boundary — 만들지 않은 것) |
 | `SR-33` 작업 순서 | **§3.3** | 🔴 **설계뿐 — 구현 없음** |
@@ -120,14 +120,14 @@ source:
 ```text
   상태 검사기   문서 루트를 «전수» 로 본다            수동 · doc-verify
                 (subtree 를 흡수하면 여럿 — §2.2)     `--all-roots`
-     └ 검사 20종 (E·F·W·L·R·D)
+     └ 검사 21종 (E·F·W·L·R·D · 체계 §4.6 이 정본)
 
   hook          정해진 시점에 자동으로 돈다           harness 가 부른다
      ├ H1 SessionStart  제시기     — 세션 시작 절차를 띄운다
      ├ H2 PostToolUse   껍데기     — 상태 검사기를 부른다 (한 파일)
      ├ H3 Stop          행동 검사기 — 코드만 고치고 문서가 없으면 알린다
      ├ H4 SessionEnd    행동 검사기 — handoff 판정 조건을 제시한다
-     ├ H5 Stop          검사기 직접 — 답변 검사기가 stdin 을 읽는다 (§3.2 · 미등록)
+     ├ H5 Stop          검사기 직접 — 답변 검사기가 stdin 을 읽는다 (§3.2 · 알림형)
      └ H6 PostToolUse   행동 검사기 — 코드가 계획서보다 먼저인가 (§3.3 · 미구현)
 
   관계 검사기   «여러 파일을 함께» 봐야 아는 것을 본다     수동 · 커밋 전
@@ -208,7 +208,7 @@ source:
 
 ### 3.2 hook `H5` — 답변 검사기를 `Stop` 에 건다
 
-**`check_answer.py` 는 만들어져 있으나 `hooks.json` 에 등록되어 있지 않다**(2026-08-02 기준).
+**`check_answer.py` 가 `hooks.json` 의 `Stop` 배열에 걸려 있다 — 1단(알림형).**
 분석 정본: [answer_check_hook_integration](../Analysis/answer_check_hook_integration.md).
 
 #### 왜 `Stop` 인가

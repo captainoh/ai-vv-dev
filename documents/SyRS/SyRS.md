@@ -201,7 +201,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 |---|:-:|---|
 | **SR-30** 문서↔문서 | 🟢 | 변경 계약 층(2026-07-31 · 아래 §1.1 노트) |
 | **SR-31** 시점 관찰 | 🟢 | hook 층 — [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
-| **SR-32** 규격 검출 | 🟢 | `scripts/check_docs.py` — 오류 등급 0건 유지 |
+| **SR-32** 규격 검출 | 🟢 | `check_docs.py`(문서 · 오류 0건 유지) + `check_answer.py`(답변 · hook `H5` 1단) |
 | **SR-33** 작업 순서 | 🔴 | **장치가 없다.** 설계는 있다 — `rule_monitoring_design` §3.3 |
 | **SR-34** 바뀐 것 짚기 | 🔴 | 구현체가 **`md_to_video` 에만** 있다. 설계는 §4.2 |
 | **SR-35** 문서↔코드 | 🟡 | 변경 계약 **고유 규칙**이 일부만 — 일반 장치가 없다 |

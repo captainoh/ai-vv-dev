@@ -14,10 +14,10 @@
   🔴 `source:` 를 안 적은 문서는 이 층에 «보이지 않는다» — 침묵은 「신선함」이 아니다.
      관계는 문맥이라 기계가 유도할 수 없어 AI 가 선언한다.
 
-출처 — 🔴 이 파일은 «복사» 다 (2026-08-03).
-  원본: md_to_video/scripts/check_doc_staleness.py (그쪽 CLAUDE.md 가 이름으로 부르고 있어 지울 수 없다)
-  바꾼 것은 기본값 둘(--root · --scan)과 이 머리말뿐이고 **판정 로직은 그대로**다.
-  두 벌이 갈라지지 않게 하려면 한쪽만 고치지 말 것. 해소 계획은 SDD §4.2 「복사」 절에 있다.
+출처 — md_to_video/scripts/check_doc_staleness.py 에서 가져왔다 (2026-08-03).
+  🟢 그쪽 사본은 같은 날 «삭제» 했고 지금은 유일본이다 — 다른 저장소는 이 경로를 직접 부른다.
+  🔴 다시 복사하지 말 것. 두 벌이던 반나절 동안 «실제로» 갈라졌다(한쪽에 함수 정의가 빠져 NameError).
+     경위·교훈: documents/Works/staleness_dedup/walkthrough.md
 
 동작:
   --update : 현재 근거 해시를 기준선(<root>/documents/.doc_provenance.json)에 기록·갱신

@@ -203,9 +203,25 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-31** 시점 관찰 | 🟢 | hook 층 — [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
 | **SR-32** 규격 검출 | 🟢 | `check_docs.py`(문서 · 오류 0건 유지) + `check_answer.py`(답변 · hook `H5` 1단) |
 | **SR-33** 작업 순서 | 🔴 | **장치가 없다.** 설계는 있다 — `rule_monitoring_design` §3.3 |
-| **SR-34** 바뀐 것 짚기 | 🟡 | `scripts/check_doc_staleness.py` **1단(수동)** — 「거짓 신선」 구분은 **3단**의 몫이라 검증 3종 중 둘만 찬다 |
-| **SR-35** 문서↔코드 | 🟡 | 변경 계약 **고유 규칙**이 일부만 — 일반 장치가 없다 |
+| **SR-34** 바뀐 것 짚기 | 🟡 | `scripts/check_doc_staleness.py` **1단(수동)** + 변경 계약 `provenance-baseline-updated`(3단) — 🔴 셋째 검증은 **마찰이지 완전 검출이 아니다** |
+| **SR-35** 문서↔코드 | 🟡 | 변경 계약 **고유 규칙**이 일부만 — 일반 장치가 없다. 🔴 **비어 있는 자리가 무엇인지 2026-08-03 에 드러났다**(아래 노트) |
 | **SR-36** 절차의 skill 화 | 🟢 | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md) |
+
+> 🔴 **`SR-35` 가 비워 둔 자리는 「목록이 낡는 것」이다** (2026-08-03 실측).
+> 한 세션에서 셋이 나왔다 — 새 검사기를 만들었는데 체계 §4.4·`documents/README.md`·`CLAUDE.md` 의
+> 명령 목록이 안 늘었고, `README` 는 검사 종수를 「14개」로 적은 채였으며,
+> 공유 전환이 `md_to_video` 의 문서 목록과 테스트에 잔재를 남겼다.
+>
+> 🔴 **변경 계약으로는 못 잡는다.** 엔진의 트리거는 *"이 파일이 바뀌었나"* 인데
+> 목록은 «새것이 생겼을 때» 늘어야 한다 — 엔진에 그 이벤트가 없다.
+> `scripts/*.py` 를 트리거로 걸면 고칠 때마다 떠서 곧 무시된다.
+>
+> 🟢 **맞는 형태는 «존재 대조» 다** — *"`scripts/` 의 파일이 문서 목록에 다 있는가"* 는
+> 파일을 읽으면 아는 것이라 상태 검사기가 할 수 있다(`SDD` §1 의 A 범주).
+> 판단이 필요 없으므로 `SR-28` 의 boundary 안이다.
+>
+> 이 관찰은 요구를 바꾸지 않는다 — `SR-35` 의 문구는 그대로이고,
+> 그 요구가 *"무엇을 만들라는 것인지"* 가 구체화됐을 뿐이다.
 
 > 🔴 **`SR-27`(차단하지 않는다)이 「충족」인 것은 «지키고 있다» 는 뜻이다.**
 > 경계 요구는 이행물이 아니라 **없음으로 만족된다** — 만들지 않은 것이 증거다.
@@ -229,6 +245,14 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-08-03 (2차)** — **`SR-34` 에 3단(변경 계약 `provenance-baseline-updated`)을 더하고
+  `SR-35` 가 비워 둔 자리를 §5 노트로 적었다.**
+  🔴 **`SR-34` 는 여전히 🟡 다** — 셋째 검증(「거짓 신선」 구분)은 규칙이 마찰을 줄 뿐
+  완전 검출이 아니다. 무관한 문서를 곁들이면 접힌다(`SDD` §4.1 의 완료 판정 구조).
+  🔴 **`SR-35` 의 자리가 「목록이 낡는 것」임을 실측 셋으로 확인했다** —
+  변경 계약이 아니라 존재 대조(상태 검사)가 맞는 형태다.
+  요구 문구는 고치지 않았다 — 무엇을 만들라는 것인지가 구체화됐을 뿐이다.
 
 - **2026-08-03** — **`SR-34` 가 이행물을 얻어 §5 를 🔴 → 🟡 로 옮겼다.**
   이행물은 `scripts/check_doc_staleness.py`(1단 · 수동) · 기준선 `documents/.doc_provenance.json`.

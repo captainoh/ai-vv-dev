@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-03 (6차)** **이식의 연쇄를 반영했다**(체계 **v7.29** · `documents/README.md` · `CLAUDE.md`) — 🔴 체계 §4.4 가 **경로를 적은 유일한 자리인데 낡아 있었고**, `README` 는 검사 종수를 **「14개」로** 적고 있었다(뺐다 · 작업 원칙 `[21]`). `source:` 규격을 처음 명시 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20
+
 - **2026-08-03 (5차)** 🟢 **`SR-34` 신선도 추적 이식 — 사다리 1단**(`scripts/check_doc_staleness.py` · 기준선 문서 35·근거 103 · 검증 4종) — 🔴 **켜자마자 `MISSING` 12건**: 둘은 **진짜 결함**(`HANDOVER.md` 삭제 · 경로 이동), 열은 **`source:` 규격 부재**. `SyRS` 는 🟡 — 「거짓 신선」 구분은 3단의 몫 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20
 
 - **2026-08-03 (4차)** **체계 문서의 「경계」를 `boundary` 로 바꿨다**(**v7.28** · 작업 원칙 `[30]`) — 🔴 **26건 중 6건만**이다 · **§4.4 「경계하는」은 *vigilance* 뜻이라 유지** · 코드 블록 다이어그램은 **줄 정렬이 깨져** 제외 → [경위](documentation_system.md)

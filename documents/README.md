@@ -91,11 +91,17 @@ documents/
 
 | 스크립트 | 하는 일 | 언제 |
 |---|---|---|
-| `check_docs.py` | 문서 서식·규격 검사 (14개 코드) | 문서를 고친 뒤 **항상** |
+| `check_docs.py` | 문서 서식·규격 검사 | 문서를 고친 뒤 **항상** |
+| `check_change_contract.py` | **함께 고쳐야 할 곳**을 짚는다 | 고친 **직후** · 커밋 전 |
+| `check_doc_staleness.py` | **근거가 바뀐 문서**를 짚는다 | 커밋 전 · 🔴 고친 뒤 `--update` |
+| `check_answer.py` | 답변 가독성 (hook `H5` 가 부른다) | 자동 — 매 턴 |
 | `normalize_frontmatter.py` | 옛 frontmatter → 체계 규격 | **마이그레이션 때만** |
 | `relink_docs.py` | 옮긴 뒤 저장소 전체 경로 갱신 | 〃 |
 
-> 🔴 뒤의 둘은 **일회성 도구**다. 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
+> 🔴 **검사 종수를 여기 적지 않는다**(작업 원칙 `[21]`) — 바뀌는 값이라
+> [체계 §4.6](documentation_system.md) 이 정본이다. 예전에 「14개 코드」로 적혀 있었고 낡아 있었다.
+> 🔴 **앞의 넷은 «공유» 다** — 다른 저장소에서도 이 경로를 부른다. 복사본을 만들지 않는다.
+> 뒤의 둘은 **일회성 도구**이며 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
 
 **추적성 사슬** (도구형 — `SyRS` 가 꼭대기):
 

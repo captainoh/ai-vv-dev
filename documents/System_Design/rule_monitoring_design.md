@@ -615,20 +615,22 @@ frontmatter 도 링크 구조도 없어 **가독성 넷만 남는다.** 그래�
 🔴 **구현체가 이미 있다** — `md_to_video/scripts/check_doc_staleness.py`.
 이 저장소로 **가져오는 것**이 설계의 실체이며, 새로 짓는 것이 아니다.
 
-#### 🔴 「옮기기」가 아니라 「복사」다 — 두 벌이 생긴다
+#### 🟢 두 벌은 해소됐다 (2026-08-03)
 
-**원본을 지울 수 없다.** `md_to_video` 의 `CLAUDE.md` 가 유지보수 절차에서 이 스크립트를
-**이름으로 부르고** 있어, 옮기면 그 저장소의 문서와 절차가 함께 깨진다.
+**처음에는 「복사」였다** — `md_to_video` 의 `CLAUDE.md` 가 이 스크립트를 **이름으로 부르고** 있어
+옮기면 그 저장소의 문서와 절차가 함께 깨졌다. **같은 날 호출부를 옮기고 사본을 지웠다.**
 
 | 무엇 | 상태 |
 |---|---|
-| `ai_agent_skills/scripts/check_doc_staleness.py` | 이식본 — 이 저장소의 규약에 맞춘다 |
-| `md_to_video/scripts/check_doc_staleness.py` | 🔴 **원본이 남는다** |
+| `ai_agent_skills/scripts/check_doc_staleness.py` | 🟢 **유일본** |
+| ~~`md_to_video/scripts/check_doc_staleness.py`~~ | **삭제** — `..i_agent_skills\scripts\…` 로 부른다 |
 
-- 🔴 **두 벌은 반드시 갈라진다**(체계 §4.3). 이것은 **미해소 상태이지 설계가 아니다.**
-- **해소 조건** — `md_to_video` 의 `CLAUDE.md`·절차·`Project_Task` 를 함께 고쳐
-  이식본 하나를 부르게 만든다. 그것이 이 작업의 **짝**이며 별도 작업이다.
-- 그때까지 **원본을 고치지 않는다** — 한쪽만 고치면 갈라짐이 즉시 실체가 된다.
+- 🔴 **두 벌을 남긴 근거가 실측으로 무너졌다.** *"`--scan` 기본값이 달라 공유하면 불편해진다"* 였는데,
+  `documents` 만으로 돌려도 결과가 **글자 하나 다르지 않았다** — 그 저장소의 `tests`·`app` 에 `source:` 가 **0건**이다.
+- 🔴 **미루는 동안 실제로 한 번 갈라졌다**(같은 날 · `is_immutable` 정의 누락).
+  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../Works/staleness_dedup/Work_Task.md).
+- 🟡 **`Dev_Wiki/provenance.py` 는 남는다** — 같은 아이디어의 조상이나 **대상이 위키 노트**라
+  다른 도구이고, 위키는 **2026-07-27 동결**이다.
 
 #### 파일 배치 — 🔴 `.doccheck.json` 과 자리가 다르다
 

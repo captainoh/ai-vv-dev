@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-03 (8차)** 🟢 **신선도 검사기 두 벌 해소** — `md_to_video` 사본 삭제 · 호출부 8곳 전환 · **동작 동일**. 🔴 **미룬 근거(`--scan` 차이)가 실측 0 이었다** · 🔴 **`metrics` 재생성이 막혔다** — 2026-07-31 공유 전환이 남긴 «동기화 검사» 테스트가 회귀를 통째로 막고 있다 → [보고](Works/staleness_dedup/walkthrough.md)
+
 - **2026-08-03 (7차)** 🟢 **`source:` 규격 확정 — `MISSING` 12 → 0**(체계 **v7.30**) — **박제는 검사기가 건너뛰고**(체계 §4.2.2 그대로) **디렉토리는 하위 전체 합산**. 🔴 대표 파일로 대신하면 「거짓 신선」이 된다. 추적 대상 35 → **16**(줄어든 것이 전부 박제) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 21
 
 - **2026-08-03 (6차)** **이식의 연쇄를 반영했다**(체계 **v7.29** · `documents/README.md` · `CLAUDE.md`) — 🔴 체계 §4.4 가 **경로를 적은 유일한 자리인데 낡아 있었고**, `README` 는 검사 종수를 **「14개」로** 적고 있었다(뺐다 · 작업 원칙 `[21]`). `source:` 규격을 처음 명시 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20

@@ -1,0 +1,176 @@
+{
+  "documents/Analysis/answer_check_hook_integration.md": {
+    "scripts/check_answer.py": "2f5114898c563a59e02e46f55a0f41474b43e3d3301a0a8949303f2ea122472e",
+    "hooks/hooks.json": "57912bc3e14d98e80e1ae1071986e636362d162b53f496112325c5cd3046eb16",
+    "hooks/session_close_notice.py": "bcd4aa1a372abcebaa3217382270fc455cf007b1374ea4ea7869adce85ca08d6",
+    "documents/Implementation/rule_monitoring/Work_Task.md": "30357ef77d39e4c339e7e7282ed35667fbe17d39aeb82a1f52c7aa2a345b22d0"
+  },
+  "documents/Analysis/answer_format_readability.md": {
+    "documents/Analysis/output_format_token_cost.md": "7de5b4ba21d33907a90edf1200239262c06521f093b5708697ae97c25fd94d56",
+    "답변-002~011 (2026-07-31 세션)": null,
+    "profiles/claude/output-styles/readable-explanatory.md": "8073ef5d607d5096fa3d4ce07f64a6e21a1f6b6eb39cfa965705364cd1f4a33d"
+  },
+  "documents/Analysis/documentation_system_analysis.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+  },
+  "documents/Analysis/output_format_token_cost.md": {
+    "답변-001 (2026-07-29 세션 · 문서 체계 다음 작업 정리)": null,
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+  },
+  "documents/Analysis/self_reference_marker_policy.md": {
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "profiles/workspace/CLAUDE.template.md": "4d00e87c7f432a32f926235414b1e45f37ae533142fe7823efb857eb7cfff838"
+  },
+  "documents/Guide/doc_migration.md": {
+    "scripts/normalize_frontmatter.py": "9af97693b4e72d7eff83e89b5b604768f815fbed0fca2760be2da39927e3696b",
+    "scripts/relink_docs.py": "b7a3b9eea16df37317a95e849104476ad6a3810b02b5f754b0975e15ea1f1cb8",
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6"
+  },
+  "documents/Guide/install.md": {
+    "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
+    "install/bootstrap_profile.ps1": "5c215f1592ca46d8e8a928e0e64ec39e8b92bf4c35f507374672461c9e37470f",
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
+    "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"
+  },
+  "documents/Guide/verify.md": {
+    "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
+    "install/bootstrap_profile.ps1": "5c215f1592ca46d8e8a928e0e64ec39e8b92bf4c35f507374672461c9e37470f",
+    "profiles/workspace/CLAUDE.template.md": "4d00e87c7f432a32f926235414b1e45f37ae533142fe7823efb857eb7cfff838"
+  },
+  "documents/Guide/workflow.md": {
+    "install/sync_all.ps1": "f75cad10d25a0d4d298bafc73d9f7012c3538b1d94618d2cc8c2d46966a1f895",
+    "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
+  },
+  "documents/Implementation/Deploy/asset_sync/implementation_plan.md": {
+    "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
+    "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
+    "install/sync_all.ps1": "f75cad10d25a0d4d298bafc73d9f7012c3538b1d94618d2cc8c2d46966a1f895",
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
+  },
+  "documents/Implementation/Deploy/profile_bootstrap/implementation_plan.md": {
+    "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
+    "install/bootstrap_profile.ps1": "5c215f1592ca46d8e8a928e0e64ec39e8b92bf4c35f507374672461c9e37470f",
+    "profiles/": null
+  },
+  "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
+    "documents/System_Design/skill_layer_design.md": "0db14c1474e3b51c304b2b245e0e0f0490a0c05405b69923a11bd1c178a4ce3b",
+    "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff",
+    "skills/doc-verify/SKILL.md": "2ccacc1b45fa25b3fb02a2b004e9dad1983e9de8e3e0408f7b7e771bb5289778",
+    "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285"
+  },
+  "documents/Implementation/Skills/pandoc_slide/implementation_plan.md": {
+    "documents/System_Design/skill_layer_design.md": "0db14c1474e3b51c304b2b245e0e0f0490a0c05405b69923a11bd1c178a4ce3b",
+    "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
+  },
+  "documents/Implementation/rule_monitoring/implementation_plan.md": {
+    "documents/System_Design/rule_monitoring_design.md": "d5f0a37882a862a9a03aef217b79173693516e0d308d90f5ce85e75ced04ad4a",
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
+    "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff",
+    "skills/doc-verify/SKILL.md": "2ccacc1b45fa25b3fb02a2b004e9dad1983e9de8e3e0408f7b7e771bb5289778",
+    "skills/change-contract/SKILL.md": "ef73544ba53d696b5180899df7a3166267faa2b77ebe280dd4616f7e744e10da",
+    "documents/Reference/claude_structure.md": "c36f7605952088a2db667748f1b45bc573022b154c426bebdae17fffdee3e388"
+  },
+  "documents/Reference/change_contract_internals.md": {
+    "skills/change-contract/scripts/check_change_contract.py": null,
+    "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
+  },
+  "documents/Reference/claude_memory_system.md": {
+    "~/.claude/projects/C--MyData-0-main-workspace/memory/ (2026-07-29 실측)": null,
+    "ai_agent_skills/manifest.yaml": null,
+    "documents/Analysis/shared_asset_isolation.md": "ba8e6d4df9e05ae01522d0f536108bc15ed0521b284d69c750b090014f8acb0f"
+  },
+  "documents/Reference/claude_session_context.md": {
+    "profiles/workspace/CLAUDE.template.md": "4d00e87c7f432a32f926235414b1e45f37ae533142fe7823efb857eb7cfff838",
+    "directives/common.md": "0a24f135f22a8e9d86b4febdf52cc5f2f1b79cc5b5f322ee3d46d948a080821d",
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
+  },
+  "documents/SyRS/SyRS.md": {
+    "README.md": "2f89df9ef2b48b2f7862267f52c338688f594bf14e67f46fdac123481aed78eb",
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
+    "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
+    "install/bootstrap_profile.ps1": "5c215f1592ca46d8e8a928e0e64ec39e8b92bf4c35f507374672461c9e37470f"
+  },
+  "documents/System_Design/rule_monitoring_design.md": {
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
+    "scripts/check_answer.py": "2f5114898c563a59e02e46f55a0f41474b43e3d3301a0a8949303f2ea122472e",
+    "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
+    "scripts/check_doc_staleness.py": "2a524b059b41c10ec47da44f8af93e412b6e78ac4ad06a01ebc9aeee6623f4f9",
+    "hooks/hooks.json": "57912bc3e14d98e80e1ae1071986e636362d162b53f496112325c5cd3046eb16",
+    "documents/change_contract.common.yaml": "fe49bdac7ca187ea0c57873fff28af92383d103127aafe94f8317cb755339a9f"
+  },
+  "documents/System_Design/skill_layer_design.md": {
+    "skills/": null,
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
+    "documents/Guide/workflow.md": "6f8dfde47f3c603b5d42f3fc6ba41af7556005e6f5a00b9a62a16819d50478b8"
+  },
+  "documents/Works/changelog_placement/implementation_plan.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/change_contract.common.yaml": "fe49bdac7ca187ea0c57873fff28af92383d103127aafe94f8317cb755339a9f"
+  },
+  "documents/Works/doc_system_migration/implementation_plan.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/ (2026-07-29 실사)": null
+  },
+  "documents/Works/doc_system_refactor/implementation_plan.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6"
+  },
+  "documents/Works/document_set_fixation/Work_Task.md": {
+    "documents/Works/document_set_fixation/implementation_plan.md": "6c56cd4cddb8239f5c8406c0efc777e43ad889d01e7024dd0093c66ed87af974"
+  },
+  "documents/Works/document_set_fixation/implementation_plan.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_templates.md": "75e0afe0e20ea4bfb5a4d6f8db986f0f839b87e6da8b6affe20a4c4a7ab49b23",
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
+    "documents/Analysis/self_reference_marker_policy.md": "e7d13e0633c8d2f02552542480db9fe7e1f12a2e3b57b59da68cdcfb89e52d93"
+  },
+  "documents/Works/document_set_fixation/walkthrough.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
+    "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff"
+  },
+  "documents/Works/guide_extraction/implementation_plan.md": {
+    "README.md": "2f89df9ef2b48b2f7862267f52c338688f594bf14e67f46fdac123481aed78eb",
+    "HANDOVER.md": null,
+    "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
+    "documents/SyRS/SyRS.md": "355f99f88454457ddf59ab4f97e29722e9d79089a5fb223482221bfeae5b7f40"
+  },
+  "documents/Works/memory_rename/implementation_plan.md": {
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
+    "directives/": null,
+    "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac"
+  },
+  "documents/Works/pilot_agent_verification/implementation_plan.md": {
+    "documents/Works/pilot_agent_verification/walkthrough.md": "c4746f5d030c2d0b9e59158d44a817c4c9e54399a94602bb4ecd031f2d39c470",
+    "documents/Project_Task.md": "9401c73fd12726c54feb4f59e1efbbc5f91c5f1b07f271287045b18ab50e9653"
+  },
+  "documents/Works/placement_criterion/implementation_plan.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+  },
+  "documents/Works/sdd_decomposition/implementation_plan.md": {
+    "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
+    "documents/Analysis/manifest_design_review.md": "52ae5bf7a0d1263e8898794fb368efdf52b5d180afe99845d938cd68291202e2",
+    "documents/Integration_Test/results/2026-06-14.md": "5e5bcb124042f7dbf16bc96b8261c66cffc26268606072cf8eea31b3cce40528"
+  },
+  "documents/Works/skillization/implementation_plan.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/Works/doc_system_migration/implementation_plan.md": "d123657b6d57d5a9d770c0c8adfd22390be593c63804ebf146c27f8f37dd18d2",
+    "skills/": null,
+    "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
+  },
+  "documents/Works/stale_cleanup/implementation_plan.md": {
+    "documents/Works/stale_cleanup/walkthrough.md": "80a5174982b043d628000a27e879ac8c8bbf80b28eb11b661c3a9c067dda9511",
+    "documents/Project_Task.md": "9401c73fd12726c54feb4f59e1efbbc5f91c5f1b07f271287045b18ab50e9653"
+  },
+  "documents/Works/terminology_notation/implementation_plan.md": {
+    "session_handoff/2026-08-01_ai-agent-skills_requirement-implementation.md": null,
+    "profiles/workspace/CLAUDE.template.md": "4d00e87c7f432a32f926235414b1e45f37ae533142fe7823efb857eb7cfff838",
+    "documents/SyRS/SyRS.md": "355f99f88454457ddf59ab4f97e29722e9d79089a5fb223482221bfeae5b7f40"
+  },
+  "documents/documentation_templates.md": {
+    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+  }
+}

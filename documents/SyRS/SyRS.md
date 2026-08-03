@@ -1,6 +1,6 @@
 ---
 type: syrs
-updated: 2026-08-02
+updated: 2026-08-03
 status: draft
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -203,7 +203,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-31** 시점 관찰 | 🟢 | hook 층 — [rule_monitoring_design](../System_Design/rule_monitoring_design.md) |
 | **SR-32** 규격 검출 | 🟢 | `check_docs.py`(문서 · 오류 0건 유지) + `check_answer.py`(답변 · hook `H5` 1단) |
 | **SR-33** 작업 순서 | 🔴 | **장치가 없다.** 설계는 있다 — `rule_monitoring_design` §3.3 |
-| **SR-34** 바뀐 것 짚기 | 🔴 | 구현체가 **`md_to_video` 에만** 있다. 설계는 §4.2 |
+| **SR-34** 바뀐 것 짚기 | 🟡 | `scripts/check_doc_staleness.py` **1단(수동)** — 「거짓 신선」 구분은 **3단**의 몫이라 검증 3종 중 둘만 찬다 |
 | **SR-35** 문서↔코드 | 🟡 | 변경 계약 **고유 규칙**이 일부만 — 일반 장치가 없다 |
 | **SR-36** 절차의 skill 화 | 🟢 | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md) |
 
@@ -214,8 +214,11 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > **`SR-33`·`SR-34` 는 2026-08-02 에 설계를 얻었다** —
 > [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§3.3**(hook `H6`) ·
 > 같은 SDD §4.2 (신선도 추적).
-> 🔴 **여전히 미충족이다** — 설계는 이행물이 아니다. 셋의 성격이 이제 이렇게 갈린다:
-> `SR-33`·`SR-34` 는 **설계는 있고 구현이 없고**, `SR-35` 는 **하고 있으나 좁다.**
+> 🔴 **`SR-34` 는 2026-08-03 에 이행물을 얻었다**(1단 · 수동) — 그래도 🟢 가 아니라 🟡 다.
+> 위 §1.1 이 검증을 셋으로 정했는데 **「거짓 신선」 구분이 3단(변경 계약)의 몫**이라 1단으로는 못 찬다.
+> 🔴 **`--update` 는 문서를 고쳤든 안 고쳤든 똑같이 지운다** — 기계가 보는 자리에 그 차이가 남지 않아
+> **커밋을 보는 층**이 있어야 한다. 셋의 성격은 이제 이렇게 갈린다:
+> `SR-33` 은 **설계는 있고 구현이 없고**, `SR-34` 는 **부분 이행**, `SR-35` 는 **하고 있으나 좁다.**
 >
 > 🔴 **`SR-33` 이 설계에 못 들어오던 이유는 자리가 아니라 «이름» 이었다** —
 > 설계 §1 의 범주 B 가 「행동의 **시점**」이라, 순서를 다루는 이 요구가 **분류에 들어올 수 없었다.**
@@ -226,6 +229,17 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-08-03** — **`SR-34` 가 이행물을 얻어 §5 를 🔴 → 🟡 로 옮겼다.**
+  이행물은 `scripts/check_doc_staleness.py`(1단 · 수동) · 기준선 `documents/.doc_provenance.json`.
+  설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§4.2**,
+  경위는 [진척](../Implementation/rule_monitoring/Work_Task.md) **Phase 20** 이 갖는다.
+  🔴 **🟢 로 적지 않은 근거는 §1.1 이 정한 검증 3종이다** — 그중 **「거짓 신선」 구분**은
+  `--update` 가 문서를 고쳤든 안 고쳤든 똑같이 지우므로 **기계가 보는 자리에 차이가 남지 않는다.**
+  **커밋을 보는 층**(변경 계약 · 사다리 3단)이 있어야 채워진다.
+  🔴 **검증 기준을 스스로 지운 셈이 되지 않게 하려고 🟡 를 골랐다** —
+  🟢 로 적으면 남은 기준 하나가 **아무 기록 없이 사라진다.**
+  **§1.1 노트의 «셋의 성격» 서술도 함께 맞췄다**(`SR-34` 는 이제 **부분 이행**이다).
 
 - **2026-08-01 (4차)** — **되돌아 올라가는 연쇄를 넣었다**(`design-header-to-syrs` · §1.1 노트).
   🔴 **3차에서 «넣지 않았다» 고 적은 그 규칙이다** — 실효를 검증한 뒤 넣었다.

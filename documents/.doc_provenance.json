@@ -42,7 +42,7 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "e2947a388130aa009e6916c907fed958c455680d0a234bb551125f913408c402",
+    "documents/System_Design/rule_monitoring_design.md": "c0a3d243dc83d7aeb12c0c6aca7f1e23bbcdd35f657ba72a4131ff733eea1172",
     "documents/documentation_system.md": "dd5b2a9e573a5ca7e37cfc3e444b4c80eed696f0d5784e49fe85117907afd1ee",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",

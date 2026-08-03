@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-03 (7차)** 🟢 **`source:` 규격 확정 — `MISSING` 12 → 0**(체계 **v7.30**) — **박제는 검사기가 건너뛰고**(체계 §4.2.2 그대로) **디렉토리는 하위 전체 합산**. 🔴 대표 파일로 대신하면 「거짓 신선」이 된다. 추적 대상 35 → **16**(줄어든 것이 전부 박제) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 21
+
 - **2026-08-03 (6차)** **이식의 연쇄를 반영했다**(체계 **v7.29** · `documents/README.md` · `CLAUDE.md`) — 🔴 체계 §4.4 가 **경로를 적은 유일한 자리인데 낡아 있었고**, `README` 는 검사 종수를 **「14개」로** 적고 있었다(뺐다 · 작업 원칙 `[21]`). `source:` 규격을 처음 명시 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20
 
 - **2026-08-03 (5차)** 🟢 **`SR-34` 신선도 추적 이식 — 사다리 1단**(`scripts/check_doc_staleness.py` · 기준선 문서 35·근거 103 · 검증 4종) — 🔴 **켜자마자 `MISSING` 12건**: 둘은 **진짜 결함**(`HANDOVER.md` 삭제 · 경로 이동), 열은 **`source:` 규격 부재**. `SyRS` 는 🟡 — 「거짓 신선」 구분은 3단의 몫 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20

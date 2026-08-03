@@ -90,7 +90,53 @@ def parse_source(fm: list[str]) -> list[str]:
     return out
 
 
+def _sha256_of_dir(path: Path) -> str:
+    """디렉토리의 «하위 전체» 를 결정적으로 합산한다.
+
+    🔴 경로순 정렬이 없으면 실행마다 값이 달라진다 — 파일시스템 나열 순서는 보장되지 않는다.
+    🔴 «상대경로» 를 함께 넣는다 — 내용만 넣으면 **파일 이름 변경**을 놓친다.
+    """
+    h = hashlib.sha256()
+    skip = {"__pycache__", ".git"}
+    for f in sorted(p for p in path.rglob("*") if p.is_file()):
+        if skip & set(f.parts):
+            continue
+        h.update(f.relative_to(path).as_posix().encode("utf-8"))
+        h.update(b"\0")
+        h.update(hashlib.sha256(f.read_bytes()).digest())
+        h.update(b"\n")
+    return h.hexdigest()
+
+
+IMMUTABLE_TYPES = {"decision", "analysis", "test_result", "report"}
+
+
+def is_immutable(fm: list[str]) -> bool:
+    """박제 문서인가 — 🔴 체계 §4.2.2 의 유도 규칙을 «그대로» 쓴다.
+
+    박제는 «다시 읽고 고치지 않는» 문서다. STALE 이 떠도 할 일이 없어 «할 일 없는 경보» 가 된다.
+    🔴 여기서 다른 기준을 세우면 같은 문서가 두 층에서 달리 판정된다 — 새 기준을 만들지 않는다.
+       `plan`·`runbook` 은 문맥 의존이라 `status: closed` 로 가른다(체계가 정한 예외 그대로).
+    """
+    ty = st = ""
+    for ln in fm:
+        m = re.match(r"^type:\s*(\S+)", ln)
+        if m:
+            ty = m.group(1).strip("'\"")
+        m = re.match(r"^status:\s*(\S+)", ln)
+        if m:
+            st = m.group(1).strip("'\"")
+    return ty in IMMUTABLE_TYPES or st == "closed"
+
+
 def sha256_of(path: Path) -> str | None:
+    """파일이면 내용 해시, **디렉토리면** 하위 전체의 합산 해시.
+
+    🔴 디렉토리를 지원하는 이유 — `skills/`·`profiles/` 처럼 **폴더 전체가 근거**인 경우가 흔하다.
+       대표 파일 하나로 대신하면 **나머지가 바뀌어도 안 떠서** 「거짓 신선」과 구조가 같아진다.
+    """
+    if path.is_dir():
+        return _sha256_of_dir(path)
     if not path.is_file():
         return None
     h = hashlib.sha256()
@@ -111,6 +157,8 @@ def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]
             except (UnicodeDecodeError, OSError):
                 continue
             if not fm:
+                continue
+            if is_immutable(fm):          # 🔴 박제는 추적하지 않는다(체계 §4.2.2)
                 continue
             src = parse_source(fm)
             if not src:

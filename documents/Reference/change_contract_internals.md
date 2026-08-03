@@ -2,7 +2,7 @@
 type: reference
 updated: 2026-07-29
 status: reviewed
-source: [skills/change-contract/scripts/check_change_contract.py, skills/change-contract/templates/change_contract.yaml]
+source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
 ---
 
 # change-contract — 내부 동작과 규칙 스키마 (조회용)

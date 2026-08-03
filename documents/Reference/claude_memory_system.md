@@ -1,10 +1,9 @@
 ---
 type: reference
-updated: 2026-07-29
+updated: 2026-08-03
 status: reviewed
 source:
-  - ~/.claude/projects/C--MyData-0-main-workspace/memory/ (2026-07-29 실측)
-  - ai_agent_skills/manifest.yaml
+  - manifest.yaml
   - documents/Analysis/shared_asset_isolation.md
 ---
 

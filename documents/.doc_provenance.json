@@ -33,7 +33,7 @@
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
     "documents/System_Design/skill_layer_design.md": "0db14c1474e3b51c304b2b245e0e0f0490a0c05405b69923a11bd1c178a4ce3b",
-    "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff",
+    "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
     "skills/doc-verify/SKILL.md": "2ccacc1b45fa25b3fb02a2b004e9dad1983e9de8e3e0408f7b7e771bb5289778",
     "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285"
   },
@@ -42,10 +42,10 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "581e501b7150b77e09fcac093e48225143a9669591918ad893e81767defdb6a2",
-    "documents/documentation_system.md": "b7835a57dff0a9232879a525e56090a92dae0aed3820f93d972dce316a725291",
+    "documents/System_Design/rule_monitoring_design.md": "3da82ce46c2fb6fbf6b2da7cc2f4cbd6f60b410234e4f3deffa08872c550703b",
+    "documents/documentation_system.md": "dd5b2a9e573a5ca7e37cfc3e444b4c80eed696f0d5784e49fe85117907afd1ee",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
-    "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff",
+    "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
     "skills/doc-verify/SKILL.md": "2ccacc1b45fa25b3fb02a2b004e9dad1983e9de8e3e0408f7b7e771bb5289778",
     "skills/change-contract/SKILL.md": "ef73544ba53d696b5180899df7a3166267faa2b77ebe280dd4616f7e744e10da",
     "documents/Reference/claude_structure.md": "c36f7605952088a2db667748f1b45bc573022b154c426bebdae17fffdee3e388"
@@ -81,11 +81,11 @@
     "documents/change_contract.common.yaml": "70ea4538c6c7e83011b7d2efa25461d5bd33dcc04e7d11f243ce06ded7a1208f"
   },
   "documents/System_Design/skill_layer_design.md": {
-    "skills/": "eb5b8cee61668f1f70501d5163df862bbb31ca98043e6d84e5e00344f8c10607",
+    "skills/": "b4e40abd629e144d4710b440126e56881314fb9fb15cb2585371b2b2b1427c1e",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "6f8dfde47f3c603b5d42f3fc6ba41af7556005e6f5a00b9a62a16819d50478b8"
   },
   "documents/documentation_templates.md": {
-    "documents/documentation_system.md": "b7835a57dff0a9232879a525e56090a92dae0aed3820f93d972dce316a725291"
+    "documents/documentation_system.md": "dd5b2a9e573a5ca7e37cfc3e444b4c80eed696f0d5784e49fe85117907afd1ee"
   }
 }

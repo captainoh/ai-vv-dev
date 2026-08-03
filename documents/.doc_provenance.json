@@ -42,7 +42,7 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "f6f6f1f7797628a0ebaa027a9b089a99b99f174b2fec0749ec4bf1d0ce8fcf9d",
+    "documents/System_Design/rule_monitoring_design.md": "581e501b7150b77e09fcac093e48225143a9669591918ad893e81767defdb6a2",
     "documents/documentation_system.md": "b7835a57dff0a9232879a525e56090a92dae0aed3820f93d972dce316a725291",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff",
@@ -76,6 +76,8 @@
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
     "scripts/check_doc_staleness.py": "f0b89c7f10de1918c9f39b443dccb4da737d86cb33c8d6d73ca759aebbaa81a1",
     "hooks/hooks.json": "57912bc3e14d98e80e1ae1071986e636362d162b53f496112325c5cd3046eb16",
+    "hooks/session_close_notice.py": "8d269a60c77c8f556e9fd02c839cfa51e4c8d9a3b9bc8b137c1ecd3d87a2f40e",
+    "hooks/doc_check_notice.py": "ff22da0c8d40dd486bfba55167b54475f8c25cc8f444a59f5e41fae425c888f9",
     "documents/change_contract.common.yaml": "70ea4538c6c7e83011b7d2efa25461d5bd33dcc04e7d11f243ce06ded7a1208f"
   },
   "documents/System_Design/skill_layer_design.md": {

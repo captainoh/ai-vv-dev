@@ -7,7 +7,7 @@
 
 🔴 둘 다 «알림형»이다. 어떤 경우에도 exit 0 이며 작업을 멈추지 않는다.
    H3 은 대리 지표(파일이 바뀌었는가)만 보므로 오탐이 필연이다 —
-   질문에만 답한 세션, 규모 「소」 작업은 문서를 안 남기는 것이 «정답»이다(doc-work §1.1).
+   질문에만 답한 세션, 작은 변경은 문서를 안 남기는 것이 «정답»이다(doc-work §1.1).
    막으면 그 정답들이 매번 우회 대상이 되고, 우회는 «의미 없는 문서 한 줄»로 나타난다.
 
 🔴 알려진 한계 — 알림형 stdout 은 눈에 잘 띄지 않는다.
@@ -28,7 +28,7 @@ from pathlib import Path
 
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 MAX_BYTES = 60 * 1024 * 1024        # 지나치게 큰 기록은 건너뛴다 — 세션 종료를 늦추지 않는다
-MIN_CODE_EDITS = 3                  # 이보다 적으면 규모 「소」일 수 있어 묻지 않는다
+MIN_CODE_EDITS = 3                  # 이보다 적으면 «작은 변경» 이라 보고 묻지 않는다
 
 # 작업 산출물이 아닌 경로 — 세지 않는다
 IGNORE_PARTS = ("scratchpad", "/tmp/", "\\temp\\", "AppData/Local/Temp", ".bak-pre-aiskills")
@@ -82,10 +82,10 @@ def mode_stop(g: dict, payload: dict) -> None:
     if g["docs"] or g["handoff"]:
         return                                     # 문서를 건드렸다 — 물을 것이 없다
     if len(g["other"]) < MIN_CODE_EDITS:
-        return                                     # 규모 「소」일 수 있다. 그때는 문서가 없는 것이 정답이다
+        return                                     # 작은 변경이다. 그때는 문서가 없는 것이 정답이다
     print(f"[session] 이번 세션에 파일 {len(g['other'])}건을 고쳤는데 documents/ 변경이 0건이다.")
-    print("  작업 원칙 [27] (3) — 규모가 「중」 이상이면 뒤 문서화가 남아 있다.")
-    print("  규모 「소」(한 세션 · 설계 판단 없음)라면 문서를 안 남기는 것이 맞다. 판단만 하면 된다.")
+    print("  작업 원칙 [27] (3) — 이보다 큰 변경이면 뒤 문서화가 남아 있다.")
+    print("  작은 변경(한 세션 · 설계 판단 없음)이라면 문서를 안 남기는 것이 맞다. 판단만 하면 된다.")
 
 
 def mode_end(g: dict) -> None:

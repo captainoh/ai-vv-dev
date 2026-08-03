@@ -3,7 +3,7 @@
     "scripts/check_answer.py": "2f5114898c563a59e02e46f55a0f41474b43e3d3301a0a8949303f2ea122472e",
     "hooks/hooks.json": "57912bc3e14d98e80e1ae1071986e636362d162b53f496112325c5cd3046eb16",
     "hooks/session_close_notice.py": "bcd4aa1a372abcebaa3217382270fc455cf007b1374ea4ea7869adce85ca08d6",
-    "documents/Implementation/rule_monitoring/Work_Task.md": "30357ef77d39e4c339e7e7282ed35667fbe17d39aeb82a1f52c7aa2a345b22d0"
+    "documents/Implementation/rule_monitoring/Work_Task.md": "0eb900bbe75ae9f83c433610208adefaeda4de7dfa13d0c28eb89efa8b8ca714"
   },
   "documents/Analysis/answer_format_readability.md": {
     "documents/Analysis/output_format_token_cost.md": "7de5b4ba21d33907a90edf1200239262c06521f093b5708697ae97c25fd94d56",
@@ -11,15 +11,15 @@
     "profiles/claude/output-styles/readable-explanatory.md": "8073ef5d607d5096fa3d4ce07f64a6e21a1f6b6eb39cfa965705364cd1f4a33d"
   },
   "documents/Analysis/documentation_system_analysis.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4"
   },
   "documents/Analysis/output_format_token_cost.md": {
     "답변-001 (2026-07-29 세션 · 문서 체계 다음 작업 정리)": null,
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4"
   },
   "documents/Analysis/self_reference_marker_policy.md": {
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "profiles/workspace/CLAUDE.template.md": "4d00e87c7f432a32f926235414b1e45f37ae533142fe7823efb857eb7cfff838"
   },
   "documents/Guide/doc_migration.md": {
@@ -65,8 +65,8 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "d5f0a37882a862a9a03aef217b79173693516e0d308d90f5ce85e75ced04ad4a",
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/System_Design/rule_monitoring_design.md": "4a844b38c2e8966ad96ff9453f9280f74a30044fdfb82859f72d204c62f99790",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff",
     "skills/doc-verify/SKILL.md": "2ccacc1b45fa25b3fb02a2b004e9dad1983e9de8e3e0408f7b7e771bb5289778",
@@ -107,28 +107,28 @@
     "documents/Guide/workflow.md": "6f8dfde47f3c603b5d42f3fc6ba41af7556005e6f5a00b9a62a16819d50478b8"
   },
   "documents/Works/changelog_placement/implementation_plan.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "documents/change_contract.common.yaml": "fe49bdac7ca187ea0c57873fff28af92383d103127aafe94f8317cb755339a9f"
   },
   "documents/Works/doc_system_migration/implementation_plan.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "documents/ (2026-07-29 실사)": null
   },
   "documents/Works/doc_system_refactor/implementation_plan.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6"
   },
   "documents/Works/document_set_fixation/Work_Task.md": {
     "documents/Works/document_set_fixation/implementation_plan.md": "6c56cd4cddb8239f5c8406c0efc777e43ad889d01e7024dd0093c66ed87af974"
   },
   "documents/Works/document_set_fixation/implementation_plan.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "documents/documentation_templates.md": "75e0afe0e20ea4bfb5a4d6f8db986f0f839b87e6da8b6affe20a4c4a7ab49b23",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "documents/Analysis/self_reference_marker_policy.md": "e7d13e0633c8d2f02552542480db9fe7e1f12a2e3b57b59da68cdcfb89e52d93"
   },
   "documents/Works/document_set_fixation/walkthrough.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "skills/doc-work/SKILL.md": "34d1d1b61b336fcce5340314f701e24d8a9ab79a2df2337916e150353aae94ff"
   },
@@ -145,10 +145,10 @@
   },
   "documents/Works/pilot_agent_verification/implementation_plan.md": {
     "documents/Works/pilot_agent_verification/walkthrough.md": "c4746f5d030c2d0b9e59158d44a817c4c9e54399a94602bb4ecd031f2d39c470",
-    "documents/Project_Task.md": "9401c73fd12726c54feb4f59e1efbbc5f91c5f1b07f271287045b18ab50e9653"
+    "documents/Project_Task.md": "ccda545533144faf3d211b98850012fb82dab20cd7a0d07cb91ee66d493b1ba8"
   },
   "documents/Works/placement_criterion/implementation_plan.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4"
   },
   "documents/Works/sdd_decomposition/implementation_plan.md": {
     "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
@@ -156,14 +156,14 @@
     "documents/Integration_Test/results/2026-06-14.md": "5e5bcb124042f7dbf16bc96b8261c66cffc26268606072cf8eea31b3cce40528"
   },
   "documents/Works/skillization/implementation_plan.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873",
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4",
     "documents/Works/doc_system_migration/implementation_plan.md": "d123657b6d57d5a9d770c0c8adfd22390be593c63804ebf146c27f8f37dd18d2",
     "skills/": null,
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Works/stale_cleanup/implementation_plan.md": {
     "documents/Works/stale_cleanup/walkthrough.md": "80a5174982b043d628000a27e879ac8c8bbf80b28eb11b661c3a9c067dda9511",
-    "documents/Project_Task.md": "9401c73fd12726c54feb4f59e1efbbc5f91c5f1b07f271287045b18ab50e9653"
+    "documents/Project_Task.md": "ccda545533144faf3d211b98850012fb82dab20cd7a0d07cb91ee66d493b1ba8"
   },
   "documents/Works/terminology_notation/implementation_plan.md": {
     "session_handoff/2026-08-01_ai-agent-skills_requirement-implementation.md": null,
@@ -171,6 +171,6 @@
     "documents/SyRS/SyRS.md": "355f99f88454457ddf59ab4f97e29722e9d79089a5fb223482221bfeae5b7f40"
   },
   "documents/documentation_templates.md": {
-    "documents/documentation_system.md": "da12d84acd3a53d68375a3f6d705299191df132394e9887414a1b6e2adb08873"
+    "documents/documentation_system.md": "faf85d4a88576636f9f5177831e51b5ae5f440d18288ca2a98a05fafa869bed4"
   }
 }

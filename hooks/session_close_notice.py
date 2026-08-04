@@ -38,6 +38,10 @@ import sys
 from pathlib import Path
 
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+# 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다(SDD §3.1 사각지대 2 · §3.4).
+#    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
+#    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
+#    해석하면 판정이 되어 SR-28 을 넘는다. 그 자리는 «커밋 전 수동 검사» 가 맡는다.
 MAX_BYTES = 60 * 1024 * 1024        # 지나치게 큰 기록은 건너뛴다 — 세션 종료를 늦추지 않는다
 MIN_NONDOC_EDITS = 3                # 이보다 적으면 «작은 변경» 이라 보고 묻지 않는다
                                     # 🔴 「코드」라 부르지 않는다 — .yaml·.json 등 Source Code

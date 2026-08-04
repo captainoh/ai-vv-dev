@@ -33,6 +33,17 @@ python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 �
 > 🔴 **찾았다고 고치지는 않는다** — 하위 Unit 문서는 **push-back 으로 상대 저장소에 전달**된다.
 > 「검사는 넓게, 수정은 좁게」가 규격이다(체계 §1.2).
 
+**검사기·hook 자신을 고쳤으면** 회귀 시험을 돌린다(2026-08-04 신설 · `IT-14`~`IT-16`).
+
+```bash
+python -m unittest discover -s <ai_agent_skills>/tests -t <ai_agent_skills>/tests
+python <ai_agent_skills>/tests/mutate.py    # 시험이 «비어 있지 않은가»
+```
+
+> 🔴 **매 턴 도는 코드다.** 조용히 깨지면 그 세션 전체가 영향을 받는다 —
+> 2026-08-04 에 `H3` 가 모든 턴에 발화하는 결함이 났고, 잡은 것은 시험이 아니라
+> **hook 자신의 오작동**이었다. 안내는 `tests/README.md`.
+
 **답변 자체를 재려면** `check_answer.py` 를 쓴다(문서가 아니라 **대화 답변**이 대상이다).
 
 ```bash

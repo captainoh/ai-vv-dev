@@ -34,9 +34,9 @@
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
     "documents/System_Design/skill_layer_design.md": "887669194075d5e8a9b477c8ece8faf9ba921e8afc9d845bf9334461a78532c0",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
-    "skills/doc-verify/SKILL.md": "5a5c2082e84f814bc8d5b967cc9b8f8ee7d6744f42a9accdc83a9ff34616cd54",
+    "skills/doc-verify/SKILL.md": "dcf98ab7cecbbd6d0b2d1b192cbf3c3d325d7e16c3f0e8fa6d0ac9aa4f2035d2",
     "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285",
-    "skills/doc-trace/SKILL.md": "76c5fbc4a8279a1a8761843407fa6a7e7212bad1b299255e99195be1b0012851"
+    "skills/doc-trace/SKILL.md": "a27f7647337670f7f8c7987dffb3462006dfe6512424bcec45ccc7f314be7945"
   },
   "documents/Implementation/Skills/pandoc_slide/implementation_plan.md": {
     "documents/System_Design/skill_layer_design.md": "887669194075d5e8a9b477c8ece8faf9ba921e8afc9d845bf9334461a78532c0",
@@ -47,9 +47,12 @@
     "documents/documentation_system.md": "8b62719cf6d410c7bb2afaf9c88083b680918e360cca56f6f15a27abd56eaf8d",
     "scripts/check_docs.py": "96ef4675e0cadd707adeb2a46033ce560275f83102b44eaae2928d098f955a97",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
-    "skills/doc-verify/SKILL.md": "5a5c2082e84f814bc8d5b967cc9b8f8ee7d6744f42a9accdc83a9ff34616cd54",
+    "skills/doc-verify/SKILL.md": "dcf98ab7cecbbd6d0b2d1b192cbf3c3d325d7e16c3f0e8fa6d0ac9aa4f2035d2",
     "skills/change-contract/SKILL.md": "ef73544ba53d696b5180899df7a3166267faa2b77ebe280dd4616f7e744e10da",
     "documents/Reference/claude_structure.md": "c36f7605952088a2db667748f1b45bc573022b154c426bebdae17fffdee3e388"
+  },
+  "documents/Integration_Test/Integration_Test.md": {
+    "tests/": "9a59adc739bb5b196f79078614c62e387f513cb8cdc6ae011b4eb0b178ed59f1"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
@@ -82,7 +85,7 @@
     "documents/change_contract.common.yaml": "70ea4538c6c7e83011b7d2efa25461d5bd33dcc04e7d11f243ce06ded7a1208f"
   },
   "documents/System_Design/skill_layer_design.md": {
-    "skills/": "373097c378afd43a859276e73e9a1e4884ca331cefab6b94dbb65f2bb08fd653",
+    "skills/": "b8667c53b3536b9f62ec572da0003d291ac2d7fdb256a69c0f37227a20a50559",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "6119c8570b4c671c3b4e71bb9037f5e7c2cbff5c5fc44ca01cda231e209d59f5"
   },

@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""문서 검사기 회귀 시험 — `scripts/check_docs.py`.
+
+**검사기의 가장 큰 위험은 못 찾는 것이 아니라 오탐이다**(`doc-verify` §2).
+그래서 시험도 «잡는가» 와 «안 잡는가» 를 짝으로 둔다 —
+한쪽만 두면 검사를 넓히다가 오탐이 늘어도 초록이다.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from helpers import TempRepo, codes
+
+import check_docs as C
+
+
+class Base(unittest.TestCase):
+    def find(self, body: str, rel: str = "documents/x.md", **kw) -> list[str]:
+        with TempRepo() as r:
+            f = r.doc(rel, body, **kw)
+            return codes(C.run_one(r.root, f))
+
+
+class TestTables(Base):
+    """`E1` 고아 표 행 · `W1` 칸 수 불일치."""
+
+    def test_orphan_row_is_caught(self):
+        """구분행이 없으면 파이프가 «글자로» 찍힌다."""
+        self.assertIn("E1", self.find("| a | b |\n| c | d |\n"))
+
+    def test_blank_line_breaking_a_table(self):
+        """🔴 2026-08-04 실측 — 표 «중간» 에 인용을 끼워 표가 끊겼다.
+
+        hook `H2` 가 되먹임으로 그 자리에서 잡았다.
+        """
+        body = "| a | b |\n|---|---|\n| 1 | 2 |\n\n> 노트\n\n| 3 | 4 |\n"
+        self.assertIn("E1", self.find(body))
+
+    def test_proper_table_is_clean(self):
+        self.assertNotIn("E1", self.find("| a | b |\n|---|---|\n| 1 | 2 |\n"))
+
+    def test_escaped_pipe_is_a_character(self):
+        """🔴 표 안의 `\\|` 는 칸 구분이 아니라 «글자» 다 — 오탐이 나던 자리."""
+        body = "| a | b |\n|---|---|\n| x \\| y | 2 |\n"
+        self.assertNotIn("W1", self.find(body))
+
+    def test_cell_count_mismatch(self):
+        body = "| a | b |\n|---|---|\n| 1 | 2 | 3 |\n"
+        self.assertIn("W1", self.find(body))
+
+
+class TestFence(Base):
+    """`E2` 안 닫힌 코드블록 — 뒷부분이 통째로 코드로 렌더된다."""
+
+    def test_unclosed_fence(self):
+        self.assertIn("E2", self.find("```python\nx = 1\n"))
+
+    def test_closed_fence(self):
+        self.assertNotIn("E2", self.find("```python\nx = 1\n```\n"))
+
+
+class TestCircleEmphasis(Base):
+    """`W9` 색 원이 줄 머리에 — 2026-08-04 신설. 오탐 3건을 겪고 고친 검사다."""
+
+    def test_line_leading_circle_in_sentence(self):
+        self.assertIn("W9", self.find("🔴 **중요하다** 는 뜻이다.\n"))
+
+    def test_bullet_and_heading_and_quote(self):
+        for body in ("- 🔴 **중요**\n", "## 🔴 제목\n", "> 🔴 **주의**\n"):
+            self.assertIn("W9", self.find(body), body)
+
+    def test_inside_table_is_not_reported(self):
+        """🔴 표는 «사람이 판정한다» — 실측 43건에서 오판이 셋 나왔다(2026-08-04)."""
+        body = "| 요구 | 상태 |\n|---|---|\n| SR-01 | 🔴 |\n"
+        self.assertNotIn("W9", self.find(body))
+
+    def test_mid_sentence_mention_is_not_reported(self):
+        """*"`SR-34` 는 🟢 다"* — 지우면 문장이 뜻을 잃는다."""
+        self.assertNotIn("W9", self.find("이 요구는 🟢 다.\n"))
+
+    def test_symbol_definition_block_is_exempt(self):
+        """🔴 오탐 3건의 원인 — 기호 «정의» 는 그 문구의 «다음 줄» 에 온다."""
+        body = "이 문서가 쓰는 기호\n\n🔴 안 되고 있는 것\n🟢 되고 있는 것\n"
+        self.assertNotIn("W9", self.find(body))
+
+    def test_code_fence_is_exempt(self):
+        """트리 다이어그램은 색 원이 «열 정렬의 일부» 라 지우면 어긋난다."""
+        self.assertNotIn("W9", self.find("```text\n🔴 갈래\n```\n"))
+
+
+class TestReferences(Base):
+    """`R1` 표지 없는 지칭어 — 예외를 넣기 전 73건, 넣은 뒤 14건이었다."""
+
+    def test_bare_section_reference(self):
+        self.assertIn("R1", self.find("자세한 것은 §4.6 을 보라.\n"))
+
+    def test_labelled_reference_is_clean(self):
+        self.assertNotIn("R1", self.find("자세한 것은 체계 §4.6 을 보라.\n"))
+
+    def test_own_section_is_exempt(self):
+        """자기 절 참조 — 문맥이 종류를 정하므로 표지가 필요 없다."""
+        self.assertNotIn("R1", self.find("## 4.6 검사\n\n위 §4.6 을 보라.\n"))
+
+    def test_label_inside_backticks_is_still_reported(self):
+        """🔴 2026-08-04 관찰 — 백틱 «안» 의 표지는 검사가 못 본다.
+
+        고치지 않기로 한 판정을 여기 박제한다 — 그 결과 **표기가 한 형태로 모인다**.
+        바꾸려면 이 시험을 «먼저» 뒤집어야 한다.
+        """
+        self.assertIn("R1", self.find("근거는 `SDD` §3.4 다.\n"))
+
+
+class TestFrontmatter(Base):
+    """`F1`~`F4` — `type` 에서 수명주기를 유도하므로 값이 틀리면 판정이 뒤집힌다."""
+
+    def test_missing_frontmatter(self):
+        with TempRepo() as r:
+            f = r.root / "documents" / "x.md"
+            f.write_text("# 제목\n본문\n", encoding="utf-8")
+            self.assertIn("F1", codes(C.run_one(r.root, f)))
+
+    def test_bad_status(self):
+        self.assertIn("F2", self.find("본문\n", status="아무거나"))
+
+    def test_bad_type(self):
+        self.assertIn("F4", self.find("본문\n", type_="없는종류"))
+
+    def test_valid_frontmatter_is_clean(self):
+        got = self.find("본문\n")
+        self.assertNotIn("F1", got)
+        self.assertNotIn("F2", got)
+        self.assertNotIn("F4", got)
+
+
+class TestLinks(Base):
+    """`E3` 깨진 상대 링크 — 이동·개명 뒤에 «반드시» 난다."""
+
+    def test_broken_relative_link(self):
+        self.assertIn("E3", self.find("[없는 것](./nope.md) 참조\n"))
+
+    def test_existing_link_is_clean(self):
+        with TempRepo() as r:
+            r.doc("documents/target.md", "본문\n")
+            f = r.doc("documents/x.md", "[대상](./target.md)\n")
+            self.assertNotIn("E3", codes(C.run_one(r.root, f)))
+
+    def test_link_inside_fence_is_not_a_link(self):
+        """코드 펜스 안의 링크는 렌더되지 않는다 — 오탐 자리."""
+        self.assertNotIn("E3", self.find("```md\n[예시](./nope.md)\n```\n"))
+
+
+class TestAmbiguousWidth(Base):
+    """`W2` 모호 폭 문자 — 터미널이 반칸만 배정해 계층이 눌린다."""
+
+    def test_circled_number_is_caught(self):
+        self.assertIn("W2", self.find("### ① 첫째\n"))
+
+    def test_frozen_document_is_exempt(self):
+        """🔴 박제·누적은 «이미 쓴 줄을 고치지 않는» 문서라 보고하지 않는다."""
+        self.assertNotIn("W2", self.find("### ① 첫째\n", type_="plan", status="closed"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,198 @@
+# -*- coding: utf-8 -*-
+"""hook `H3`·`H4` 회귀 시험 — `hooks/session_close_notice.py`.
+
+🔴 여기 있는 시험은 대부분 «실제로 났던 결함» 이다. 날짜를 docstring 에 적어 둔다 —
+   무엇을 막고 있는지 모르면 나중에 «쓸데없어 보이는» 시험이 되어 지워진다.
+
+이 hook 은 «매 턴» 도는 자리라 조용히 깨지면 세션 전체가 영향을 받는다.
+2026-08-04 에 실제로 그런 결함이 났고, 잡은 것은 시험이 아니라 hook 자신의 오작동이었다.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from helpers import (TempRepo, edit_turn, tool_result_turn, user_turn,
+                     write_transcript)
+
+import session_close_notice as H
+
+
+class TestRealUserTurn(unittest.TestCase):
+    """`is_real_user_turn` — 도구 결과를 사용자 발언으로 세면 턴 경계가 무너진다."""
+
+    def test_string_content_is_user(self):
+        self.assertTrue(H.is_real_user_turn(user_turn("안녕")))
+
+    def test_tool_result_is_not_user(self):
+        """🔴 2026-07-31 실측 — `type: user` 209건 중 192건이 도구 결과였다."""
+        self.assertFalse(H.is_real_user_turn(tool_result_turn()))
+
+    def test_block_list_without_tool_result_is_user(self):
+        entry = {"type": "user", "message": {"content": [{"type": "text", "text": "hi"}]}}
+        self.assertTrue(H.is_real_user_turn(entry))
+
+
+class TestClassify(unittest.TestCase):
+    """분류 — 환기형에서는 «분류가 곧 발화 조건 전부» 다(SDD §3.4)."""
+
+    def test_md_outside_documents_is_a_doc(self):
+        """🔴 2026-08-03 결함 — `documents/` 밖의 `.md` 를 «코드» 로 세고 있었다.
+
+        과거 44세션 재생에서 발화 2건이 둘 다 이것 때문이었다
+        (`wiki/*.md` · 루트 `CLAUDE.md`).
+        """
+        g = H.classify(["/x/CLAUDE.md", "/x/wiki/note.md", "/x/documents/a.md"])
+        self.assertEqual(g["other"], [])
+        self.assertEqual(len(g["docs"]), 3)
+
+    def test_generated_assets_are_ignored(self):
+        """🔴 같은 날 결함 — 자동 생성물을 «손으로 고친 편집» 으로 셌다."""
+        g = H.classify(["/x/assets/generated/a.png", "/x/src/a.py"])
+        self.assertEqual(g["other"], ["/x/src/a.py"])
+
+    def test_provenance_baseline_is_ignored(self):
+        """기준선은 도구가 쓴다 — 사람의 편집이 아니다."""
+        g = H.classify(["/x/documents/.doc_provenance.json", "/x/src/a.py"])
+        self.assertEqual(g["other"], ["/x/src/a.py"])
+
+    def test_scratchpad_is_ignored(self):
+        g = H.classify(["/x/scratchpad/tmp.py", "/x/src/a.py"])
+        self.assertEqual(g["other"], ["/x/src/a.py"])
+
+    def test_handoff_is_its_own_bucket(self):
+        g = H.classify(["/x/session_handoff/a.md"])
+        self.assertEqual(len(g["handoff"]), 1)
+        self.assertEqual(g["docs"], [])
+
+    def test_duplicates_collapse_but_order_holds(self):
+        g = H.classify(["/x/b.py", "/x/a.py", "/x/b.py"])
+        self.assertEqual(g["other"], ["/x/b.py", "/x/a.py"])
+
+
+class TestTurnScope(unittest.TestCase):
+    """수집 범위 — 🔴 2026-08-04 (20차) 결함의 본체다."""
+
+    def test_since_last_user_keeps_only_current_turn(self):
+        """`H3` 가 «그 뒤 모든 턴에» 발화하던 결함.
+
+        `stop_hook_active` 는 같은 `Stop` 체인만 막고 **턴 경계에서 리셋**되므로,
+        기록 전체를 읽으면 두 턴 전의 편집을 다시 센다.
+        """
+        with TemporaryDirectory() as td:
+            t = write_transcript(
+                Path(td),
+                user_turn(), edit_turn("/x/a.py", "/x/b.py", "/x/c.py"),
+                user_turn(), edit_turn("/x/doc.md"),
+            )
+            self.assertEqual(H.edited_paths(t, since_last_user=True), ["/x/doc.md"])
+            self.assertEqual(len(H.edited_paths(t)), 4)
+
+    def test_tool_result_does_not_reset_the_turn(self):
+        """도구 결과가 턴을 끊으면 같은 턴의 앞 편집이 사라진다."""
+        with TemporaryDirectory() as td:
+            t = write_transcript(
+                Path(td),
+                user_turn(), edit_turn("/x/a.py"),
+                tool_result_turn(), edit_turn("/x/b.py"),
+            )
+            self.assertEqual(H.edited_paths(t, since_last_user=True),
+                             ["/x/a.py", "/x/b.py"])
+
+    def test_missing_transcript_is_silent(self):
+        self.assertEqual(H.edited_paths(Path("/does/not/exist.jsonl")), [])
+
+
+class TestPlanDoc(unittest.TestCase):
+    """계획 문서 판정 — 이름 규칙이 먼저, 없으면 frontmatter (SDD §3.3)."""
+
+    def test_by_name(self):
+        self.assertTrue(H.is_plan_doc("/x/documents/Works/a/implementation_plan.md"))
+
+    def test_by_frontmatter_type(self):
+        with TempRepo() as r:
+            f = r.doc("documents/x.md", "본문\n", type_="plan", status="draft")
+            self.assertTrue(H.is_plan_doc(str(f)))
+
+    def test_plain_doc_is_not_a_plan(self):
+        with TempRepo() as r:
+            f = r.doc("documents/x.md", "본문\n")
+            self.assertFalse(H.is_plan_doc(str(f)))
+
+    def test_non_md_is_not_a_plan(self):
+        self.assertFalse(H.is_plan_doc("/x/src/implementation_plan.py"))
+
+
+class TestOrderViolation(unittest.TestCase):
+    """작업 순서 (`SR-33`) — 범위는 «세션 전체» 다."""
+
+    def test_code_first_is_a_violation(self):
+        self.assertTrue(H.order_violation(["/x/src/a.py", "/x/documents/p/implementation_plan.md"]))
+
+    def test_plan_first_is_fine(self):
+        self.assertFalse(H.order_violation(["/x/documents/p/implementation_plan.md", "/x/src/a.py"]))
+
+    def test_docs_only_is_not_the_target(self):
+        self.assertFalse(H.order_violation(["/x/documents/a.md", "/x/documents/b.md"]))
+
+    def test_ignored_paths_do_not_trigger(self):
+        """🔴 2026-08-04 시험 fixture 결함 — `scratchpad` 를 계획서 자리로 썼다가
+        `IGNORE_PARTS` 에 걸려 «계획서 먼저» 시나리오가 거짓 실패했다."""
+        self.assertFalse(H.order_violation(["/x/scratchpad/t.py",
+                                            "/x/documents/p/implementation_plan.md"]))
+
+
+class TestModeStop(unittest.TestCase):
+    """발화 판정 — 문턱 · 재진입 · 되먹임 코드."""
+
+    def _g(self, n: int) -> dict:
+        return H.classify([f"/x/src/f{i}.py" for i in range(n)])
+
+    def _stop(self, g: dict, payload: dict, all_paths=None) -> tuple[int, str]:
+        """발화문은 stderr 로 나간다 — 시험 출력을 더럽히지 않게 받아 둔다."""
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            rc = H.mode_stop(g, payload, all_paths)
+        return rc, buf.getvalue()
+
+    def test_below_threshold_is_silent(self):
+        rc, out = self._stop(self._g(H.MIN_NONDOC_EDITS - 1), {})
+        self.assertEqual(rc, 0)
+        self.assertEqual(out, "")
+
+    def test_at_threshold_feeds_back(self):
+        """🔴 `exit 2` 여야 한다 — 도달이 `SR-31` 의 요구 «자체» 다(2026-08-04 전환)."""
+        rc, out = self._stop(self._g(H.MIN_NONDOC_EDITS), {})
+        self.assertEqual(rc, 2)
+        self.assertIn("[H3]", out)
+
+    def test_reentry_is_silent(self):
+        """`stop_hook_active` — 무한루프를 막는다."""
+        rc, out = self._stop(self._g(H.MIN_NONDOC_EDITS + 5), {"stop_hook_active": True})
+        self.assertEqual(rc, 0)
+        self.assertEqual(out, "")
+
+    def test_docs_edited_does_not_silence(self):
+        """🔴 2026-08-03 개정 — 「문서를 하나라도 고쳤으면 침묵」은 조건이 «아니다».
+
+        `SDD` 를 고쳤다고 `Guide/install.md` 검토가 끝난 것은 아니다.
+        """
+        g = H.classify([f"/x/src/f{i}.py" for i in range(H.MIN_NONDOC_EDITS)]
+                       + ["/x/documents/a.md"])
+        self.assertEqual(self._stop(g, {})[0], 2)
+
+    def test_order_line_is_added_only_when_violated(self):
+        """순서 위반 한 줄은 «세션 전체» 로 판정한다(SDD §3.3)."""
+        g = self._g(H.MIN_NONDOC_EDITS)
+        code_first = ["/x/src/a.py", "/x/documents/p/implementation_plan.md"]
+        plan_first = ["/x/documents/p/implementation_plan.md", "/x/src/a.py"]
+        self.assertIn("[27]", self._stop(g, {}, code_first)[1])
+        self.assertNotIn("[27]", self._stop(g, {}, plan_first)[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

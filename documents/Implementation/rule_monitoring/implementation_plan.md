@@ -18,7 +18,7 @@ source:
 |------|------|
 | **목적** | 규칙을 AI CLI 가 실제로 지키는지 **기계가 관찰**하게 한다. 대상은 **문서 규칙(트랙 A)** 과 **출력 형식 규칙(트랙 B)** 둘이다 |
 | **동기** | 검사기는 **결과물의 상태**만 본다. *"그때 그 절차를 밟았는가"* 와 *"그 판단이 맞는가"* 는 **아무도 보지 않는다** |
-| **범위** | Claude Code hook **5개**(plugin 배포 · `H1`~`H5`) + **검사기 3종** + **출력 형식 지표**. §2<br>🔴 **`H6` 는 2026-08-04 에 폐기** — `SR-33` 을 `H3` 발화에 흡수했다([SDD](../../System_Design/rule_monitoring_design.md) §3.3)<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건) |
+| **범위** | Claude Code hook **5개**(plugin 배포 · `H1`~`H5`) + **검사기 3종** + **출력 형식 지표**. §2<br>🔴 **`H6` 는 2026-08-04 에 폐기** — `SR-33` 을 `H3` 발화에 흡수했다([SDD](../../System_Design/rule_monitoring_design.md) §3.3)<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건)<br>🔴 **2026-08-04 에 「이 층 «자신» 의 회귀 시험」이 범위에 들어왔다**(`tests/` · Phase 41).<br>착수 때는 없던 항목이다 — **감시하는 기계가 감시받지 않는다**는 것이 드러나 넓혔다 |
 | **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md) — 2026-07-31 측정(박제) |
 | **규모** | **대** — 도입이 **10단계**로 늘었고 각 단계 사이에 관찰 기간이 들어간다(§6 · §6.1~§6.3) |
 | **상위** | [`System_Design/rule_monitoring_design`](../../System_Design/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |

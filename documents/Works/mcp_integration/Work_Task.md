@@ -1,13 +1,18 @@
 ---
 type: log
-updated: 2026-08-02
-status: skeleton
+updated: 2026-08-04
+status: closed
 ---
 
 # 진척 — 설계 검토: MCP 서버 설치/관리를 ai_agent_skills에 편입할 것인가
 
+> [!IMPORTANT]
+> **2026-08-04 — 이 검토가 닫혔다. 결론: 편입하지 않는다**(사용자 결정).
+> 결정 내용과 근거는 [계획서](implementation_plan.md) 머리의 배너가 갖는다.
+> 이행물: `SyRS` **SR-29**(`boundary`) · [`Guide/install`](../../Guide/install.md) §4.2(CLI 별 목록).
+
 > [!WARNING]
-> **형식 골격이다 — 내용이 없다.**
+> **본문은 형식 골격이다 — 내용이 없다.**
 > 이 작업은 **체계 v7.23(3종 고정) 이전에 진행**되어 진척을 따로 남기지 않았다.
 > 비어 있는 것이 **그때의 사실**이므로 소급해 지어내지 않는다(작업 원칙 `[21]`).
 >

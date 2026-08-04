@@ -352,9 +352,19 @@ pwsh install/install.ps1
 
 ## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다
 
-`boundary` 진술은 **요구 문서**가 갖는다 → [`SyRS §3`](../SyRS/SyRS.md) **SR-20 ~ SR-26**.
+`boundary` 진술은 **요구 문서**가 갖는다 → [`SyRS §3`](../SyRS/SyRS.md) **SR-20 ~ SR-26 · SR-29**.
 
 여기 다시 적지 않는다 — 2026-07-30 대조에서 이 절의 3항목이 **SR-20·22·25 와 전부 중복**임이 확인됐다.
+
+**`SR-29`(MCP 를 Claude 밖으로 넓히지 않는다)에 대응하는 설계는 «없다» — 그것이 맞다.**
+2026-08-04 에 신설된 `boundary` 이고, **만들지 않기로 한 것**이라 이행 절이 생기지 않는다.
+적용 5단계(§7)가 `claude mcp add` **하나만** 부르는 것이 그 결정의 실물이며,
+Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 `SR-20` 이 막은
+「설정 파일 동기화」로 되돌아간다.
+어느 서버를 어느 CLI 에 넣는지는 [`Guide/install`](../Guide/install.md) §4.2 가 목록으로 갖는다.
+
+> `SR-27`·`SR-28` 이 여기 없는 것도 같은 이유다 — 그 둘은 **감시 층**의 `boundary` 라
+> [rule_monitoring_design](rule_monitoring_design.md) §0 표가 갖는다.
 
 ---
 

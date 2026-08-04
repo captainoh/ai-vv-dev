@@ -170,6 +170,31 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/SyRS.md).
   프로젝트 소스를 함께 옮기지 않은 장치에서는 그것이 **정상이다**.
 
+### 4.2 MCP 서버 — **Claude 만 자동, 나머지는 직접 설치한다**
+
+**부트스트랩이 등록하는 것은 Claude 뿐이다**(`claude mcp add` 경유).
+Codex·Antigravity 는 **범위 밖**이다 → [SR-29](../SyRS/SyRS.md).
+
+| CLI | 어떻게 | 설정이 놓이는 곳 |
+|---|---|---|
+| **Claude Code** | 🟢 부트스트랩이 자동 등록 | `~/.claude.json` |
+| **Codex** | 직접 — `codex mcp add <이름> -- <명령>` | `~/.codex/config.toml` |
+| **Antigravity** | 직접 — 파일을 손으로 작성 | `~/.gemini/config/mcp_config.json` |
+
+**어떤 서버를 넣을지는 선언이 정본이다** — `profiles/mcp/servers.yaml`.
+그 파일이 서버마다 `command`·`args`·`enabled` 를 갖고 있으므로,
+**Codex·Antigravity 에 넣을 때도 그 값을 그대로 옮기면 된다.**
+
+```powershell
+# 지금 선언된 서버와 실행 명령을 한눈에 (목록만 뽑는다)
+Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:|^\s*args:|enabled:'
+```
+
+> **왜 자동화하지 않나 (2026-08-04 결정)** — 세 CLI 의 등록 방식이 서로 달라
+> 배포기가 **CLI 별 분기**를 갖게 되고, 그 분기가 곧 `SR-20` 이 막은
+> **「설정 파일 동기화」로 되돌아간다.** 검토안은 「선언 편입」을 권고했으나 채택하지 않았다
+> → [검토안](../Works/mcp_integration/implementation_plan.md).
+
 ---
 
 ## 5. 다음 단계

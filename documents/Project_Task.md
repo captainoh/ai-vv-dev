@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-04 (37차)** **예정 2번 결정 — MCP 를 «편입하지 않는다»**(사용자) — 검토안 권고를 **채택하지 않았다** · Claude 현행 유지 · **Codex·Antigravity 는 목록만**([Guide/install](Guide/install.md) §4.2) · `boundary` **SR-29** · 근거는 **CLI 별 분기가 `SR-20` 으로 되돌아간다**는 것 → [검토안](Works/mcp_integration/implementation_plan.md)
+
 - **2026-08-04 (36차)** **`check_all.py` 신설 — 문서 검사 셋을 한 명령으로** — 계기는 **변경 계약이 여러 턴 빠진 것**(둘만 도는 습관) · 그 사이 등재 3건이 밀렸고 **미커밋만 보므로 되돌아가 못 잡는다** · 곁들여 **「한 줄 양식」이 검사 `W9` 의 사각지대**임을 체계 §0.2.1 에 적었다(넓힐 수 없음을 실측) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 18·19차
 
 - **2026-08-04 (35차)** **`IT-02` 사각지대를 메웠다 — `local.config.yaml` 오버라이드** — `sync_all.ps1` 실행이 **원인을 드러냈다**(설치기가 `manifest` 의 `enabled` 를 덮는다 · `codex` 가 실제로는 배포 중) · 시험이 manifest 만 믿어 **세 CLI 중 둘만** 보고 있었다 · manifest **모양 확인** 1종 추가(68종) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 44
@@ -193,9 +195,9 @@ status: reviewed
 | 우선 | 항목 | 차단 요소 |
 |:---:|------|-----------|
 | **1** | `metrics.md` + 생성기 `update_metrics.py` | **범위 밖으로 미뤘다** — 손으로 적은 metrics 는 체계 §4.5 가 금지한다 |
-| 2 | MCP 서버 관리 편입 여부 | [검토안](Works/mcp_integration/implementation_plan.md) — **의사결정 대기** |
-| 3 | `SyRS` 미작성 요구 채우기 | **사건 트리거** — manifest 스키마·새 CLI·IT 항목을 고칠 때 함께([SyRS §4](SyRS/SyRS.md)) |
-| 4 | `Integration_Test` IT-02·IT-06 자동화 | 없음 — 먼저 손으로 돌려 오탐률 확인(체계 §4.5.4) |
+| 2 | 🟢 ~~MCP 서버 관리 편입 여부~~ → **결정됨**(2026-08-04) | **편입하지 않는다**(사용자 결정) — 검토안의 「선언 편입」 권고를 **채택하지 않았다**.<br>Claude 는 현행 유지(`profiles/mcp/servers.yaml` + 부트스트랩), **Codex·Antigravity 로 넓히지 않는다**.<br>대신 **각 CLI 에 직접 설치할 서버 목록**을 제공한다 → [Guide/install](Guide/install.md) · `boundary` [SyRS](SyRS/SyRS.md) **SR-29** |
+| 3 | `SyRS` 미작성 요구 채우기 | **사건 트리거라 닫히지 않는다** — 셋 중 「IT 항목 추가」는 2026-08-04 에 발동해 대응했다(`IT-14`~`16` · `verifies`).<br>**남은 트리거 둘**: manifest 스키마를 고칠 때 · 새 CLI 를 붙일 때([SyRS §4](SyRS/SyRS.md)) |
+| 4 | `Integration_Test` **IT-06** 자동화 | 🟢 **IT-02 는 2026-08-04 완료**(`IT-12`·`IT-13` 도 함께).<br>**IT-06 만 남았다** — 전후 비교라 **배포를 실제로 돌려야** 한다. 우회안은 `Invoke-MergeBlock` 을 임시 파일에 적용하는 PowerShell 단위 시험이며, **갈래를 열지 결정이 필요**하다 |
 | 5 | markdownlint MD060 설정 파일 | 없음. 저장소 전체가 같은 표 스타일을 쓴다 |
 | 6 | **W2 모호 폭 문자** — **28건**(2026-07-30 3차 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>추이: «48건» → **31건**(v7.12 검사기 개정으로 구조적 오탐 17건 소멸) → **28건**(SDD 분해로 §2.4 의 `④⑤⑥` 3개 소멸).<br>**«손댈 때 함께» 가 실제로 작동한다** — 두 번의 정리 작업이 각각 줄였다 → [경위](Works/sdd_decomposition/walkthrough.md) |
 | 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | 🟢 **검사기는 실검증 완료**(`md_to_video` 74문서 — 예정 7번 해소).<br>🟢 **`md_to_video`·`triangle_game`·`backend`·`hosting` 1단계 완료**(2026-07-30).<br>남은 대상: **`Dev_Wiki`**(도구형 부분) — 체계 부록 A-4.<br>**각 프로젝트의 2단계**(사슬 문서 내용 작성)는 그 프로젝트의 `Works/doc_system_migration/` 가 갖는다.<br>도구·절차: [Guide/doc_migration.md](Guide/doc_migration.md) — **사용자가 시점을 지시**한다(체계 §10.2) |

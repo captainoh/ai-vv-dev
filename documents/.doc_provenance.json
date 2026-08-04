@@ -21,13 +21,13 @@
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Implementation/Deploy/asset_sync/implementation_plan.md": {
-    "documents/System_Design/typed_manifest_design.md": "87821167bc50674e0bae5d2aa049e216d5dc33e1c0fe5ea6df16f597b68cd882",
+    "documents/System_Design/typed_manifest_design.md": "bae0d697182a1790c41489911d307306872e8fb670c6dcaac293fd1d73742d13",
     "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
     "install/sync_all.ps1": "f75cad10d25a0d4d298bafc73d9f7012c3538b1d94618d2cc8c2d46966a1f895",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Implementation/Deploy/profile_bootstrap/implementation_plan.md": {
-    "documents/System_Design/typed_manifest_design.md": "87821167bc50674e0bae5d2aa049e216d5dc33e1c0fe5ea6df16f597b68cd882",
+    "documents/System_Design/typed_manifest_design.md": "bae0d697182a1790c41489911d307306872e8fb670c6dcaac293fd1d73742d13",
     "install/bootstrap_profile.ps1": "5c215f1592ca46d8e8a928e0e64ec39e8b92bf4c35f507374672461c9e37470f",
     "profiles/": "6f4b45e14f2f28ced5c1d8d7652ff1b6a9ac424d8db97a71528f912d8d2ae887"
   },

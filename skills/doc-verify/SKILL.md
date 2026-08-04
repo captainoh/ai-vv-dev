@@ -38,8 +38,13 @@ python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 �
 ```bash
 python <ai_agent_skills>/scripts/check_answer.py --root . --transcript <세션>.jsonl
 cat hook.json | python <ai_agent_skills>/scripts/check_answer.py --root .   # Stop hook 입력
+python <ai_agent_skills>/scripts/check_answer.py --root . --log <경로>.jsonl # 발화율 측정용 누적
 python <ai_agent_skills>/scripts/check_docs.py --root . --docs docs # 폴더 이름이 다를 때
 ```
+
+> 🔴 **`--log` 를 쓰는 이유는 `H5` 의 출력이 «모델에 일부러 닿지 않기» 때문이다**(설계 §3.2).
+> 발화율을 재려면 **사람이 읽을 자리**가 있어야 하며, 그 자리가 이 파일이다.
+> 통과한 턴도 남으므로 **분모**가 생긴다. `hooks.json` 에 붙이면 매 턴 쌓인다(기본은 끔).
 
 > 🔴 **`session_handoff/` 는 검사 사각지대다.** 어떤 프로젝트의 `documents/` 도 아니라
 > 기본 실행에 안 걸린다. **따로 돌린다.**

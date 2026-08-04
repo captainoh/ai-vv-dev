@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Stop / SessionEnd hook — 이번 세션에 무엇을 고쳤는지 보고 마무리를 묻는다.
+"""Stop / SessionEnd hook — 이번 세션에 무엇을 고쳤는지 보고 다음 할 일을 짚는다.
 
-  --mode stop   H3. 코드만 고치고 문서를 안 건드렸으면 한 줄 권고 (작업 원칙 [27] (3))
+  --mode stop   H3. 문서 아닌 편집이 문턱을 넘으면 «관련 문서를 검토하라» 고 되먹인다 (SR-31)
   --mode end    H4. 세션을 닫을 때 handoff 필요 판정 조건을 제시 (체계 §1.4 (2))
 
-🔴 둘 다 «알림형»이다. 어떤 경우에도 exit 0 이며 작업을 멈추지 않는다.
-   H3 은 대리 지표(파일이 바뀌었는가)만 보므로 오탐이 필연이다 —
-   질문에만 답한 세션, 작은 변경은 문서를 안 남기는 것이 «정답»이다(doc-work §1.1).
-   막으면 그 정답들이 매번 우회 대상이 되고, 우회는 «의미 없는 문서 한 줄»로 나타난다.
+🔴 둘의 «형태»가 다르다 (2026-08-04 · SDD §3.4·§3.5).
+   H3 은 «되먹임형»이다 — exit 2 로 stderr 를 모델에게 넘긴다.
+     도달이 SR-31 의 요구 «자체»이고, exit 0 출력은 모델 맥락에 닿지 않는다(SDD §3.2).
+     Stop 의 exit 2 는 편집을 되돌리지 «않는다» — 턴을 끝내지 못하게 하고 이어서 판단하게 한다.
+     PostToolUse(H2)의 exit 2 와 뜻이 다르므로 섞지 말 것.
+   H4 는 «알림형»이다 — SessionEnd 에서 되먹여도 «이어서 할 턴이 없다».
 
-🔴 알려진 한계 — 알림형 stdout 은 눈에 잘 띄지 않는다.
-   되먹임형(exit 2)으로 올릴지는 관찰 뒤에 정한다(계획서 Phase 8).
-   지금 올리지 않는 이유는 위의 오탐 구조 때문이다.
+🔴 이 층은 «지적»이 아니라 «환기»다. 검토 결과가 「고칠 것 없음」이어도 정상이며,
+   그래서 "틀린 알림"이라는 것이 원리적으로 성립하지 않는다.
+   어느 문서인지는 기계가 고르지 않는다 — 고르는 것은 판정이라 SR-28 을 넘는다.
+
+🔴 stop_hook_active 가 반복을 막는다 — 되먹임으로 돌아온 두 번째 호출에서 침묵하므로
+   무한루프가 없고 «한 흐름에 한 번»만 말한다. 뒤늦은 편집을 놓치는 것은 남겨 둔 값이다.
+
+🔴 스스로 죽을 때는 «판정과 무관하게» exit 0 이다 (파일 끝 except).
+   판정으로서의 종료 코드와 예외 폴백은 다른 것이다.
 
 이번 세션에 무엇을 고쳤는지는 **대화 기록의 도구 호출**에서 읽는다.
 git 을 쓰지 않는 이유가 둘이다 — 작업공간 루트는 대개 git 저장소가 아니고(체계 §1.4),
@@ -28,10 +36,17 @@ from pathlib import Path
 
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 MAX_BYTES = 60 * 1024 * 1024        # 지나치게 큰 기록은 건너뛴다 — 세션 종료를 늦추지 않는다
-MIN_CODE_EDITS = 3                  # 이보다 적으면 «작은 변경» 이라 보고 묻지 않는다
+MIN_NONDOC_EDITS = 3                # 이보다 적으면 «작은 변경» 이라 보고 묻지 않는다
+                                    # 🔴 「코드」라 부르지 않는다 — .yaml·.json 등 Source Code
+                                    #    아닌 것이 섞인다(SDD §3.4 · 작업 원칙 [30])
 
 # 작업 산출물이 아닌 경로 — 세지 않는다
-IGNORE_PARTS = ("scratchpad", "/tmp/", "\\temp\\", "AppData/Local/Temp", ".bak-pre-aiskills")
+IGNORE_PARTS = (
+    "scratchpad", "/tmp/", "\\temp\\", "AppData/Local/Temp", ".bak-pre-aiskills",
+    "/assets/generated/",           # 생성물 — 손으로 고친 것이 아니다
+    "/.doc_provenance.json",        # 신선도 기준선 — 도구가 쓴다
+    "/__pycache__/",
+)
 
 
 def edited_paths(transcript: Path) -> list[str]:
@@ -67,25 +82,31 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
             continue
         if "/session_handoff/" in p:
             handoff.append(p)
-        elif "/documents/" in p and p.endswith(".md"):
-            docs.append(p)
+        elif p.endswith(".md"):
+            docs.append(p)                          # 🔴 documents/ 밖이어도 .md 는 문서다(SDD §3.4)
         else:
             other.append(p)
     uniq = lambda xs: list(dict.fromkeys(xs))       # noqa: E731 — 순서를 지키며 중복만 제거
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
 
 
-def mode_stop(g: dict, payload: dict) -> None:
-    """H3 — 코드만 고치고 문서를 안 남겼는가."""
+def mode_stop(g: dict, payload: dict) -> int:
+    """H3 — 문서 아닌 편집이 문턱을 넘었으면 «지금이 문서를 볼 때다» 라고 되먹인다.
+
+    🔴 「문서를 하나라도 고쳤으면 침묵」은 조건이 아니다(2026-08-03 개정) —
+       SDD 를 고쳤다고 Guide/install.md 검토가 끝난 것은 아니기 때문이다.
+       보는 것은 «문서 아닌 편집의 양» 하나뿐이다.
+    """
     if payload.get("stop_hook_active"):
-        return                                     # 이미 한 번 알렸다. 되풀이하지 않는다
-    if g["docs"] or g["handoff"]:
-        return                                     # 문서를 건드렸다 — 물을 것이 없다
-    if len(g["other"]) < MIN_CODE_EDITS:
-        return                                     # 작은 변경이다. 그때는 문서가 없는 것이 정답이다
-    print(f"[session] 이번 세션에 파일 {len(g['other'])}건을 고쳤는데 documents/ 변경이 0건이다.")
-    print("  작업 원칙 [27] (3) — 이보다 큰 변경이면 뒤 문서화가 남아 있다.")
-    print("  작은 변경(한 세션 · 설계 판단 없음)이라면 문서를 안 남기는 것이 맞다. 판단만 하면 된다.")
+        return 0                                   # 이미 한 번 말했다. 되풀이하지 않는다
+    n = len(g["other"])
+    if n < MIN_NONDOC_EDITS:
+        return 0                                   # 문턱 미만 — 작은 손질에는 침묵한다
+    say = lambda s: print(s, file=sys.stderr)      # noqa: E731 — exit 2 의 짝은 stderr 다
+    say(f"[H3] 이번 흐름에서 문서가 아닌 파일 {n}건을 고쳤다 — 관련 문서를 검토할 때다.")
+    say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
+    say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
+    return 2                                       # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 
 def mode_end(g: dict) -> None:
@@ -93,7 +114,7 @@ def mode_end(g: dict) -> None:
     n_doc, n_other, n_ho = len(g["docs"]), len(g["other"]), len(g["handoff"])
     if not (n_doc or n_other or n_ho):
         return                                     # 아무것도 안 고쳤다 — 물을 것이 없다
-    print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 그 밖 {n_other}건 · handoff {n_ho}건")
+    print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 문서 아닌 것 {n_other}건 · handoff {n_ho}건")
     if n_ho:
         print("  handoff 를 이미 썼다. 체계 §1.4 규격(session·status·done/)을 지켰는지만 확인하면 된다.")
         return
@@ -119,10 +140,9 @@ def main() -> int:
 
     g = classify(edited_paths(Path(tp)))
     if args.mode == "stop":
-        mode_stop(g, payload)
-    else:
-        mode_end(g)
-    return 0
+        return mode_stop(g, payload)               # 🔴 0(침묵) 또는 2(되먹임)
+    mode_end(g)
+    return 0                                       # H4 는 늘 알림형이다
 
 
 if __name__ == "__main__":

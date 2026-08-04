@@ -15,10 +15,18 @@
   python check_answer.py --transcript <경로>        마지막 턴 답변을 잰다
   cat hook.json | python check_answer.py            Stop hook 입력(stdin JSON)에서 경로를 읽는다
   python check_answer.py --transcript <경로> --strict   상한을 넘으면 exit 2
+  python check_answer.py --log <경로>               측정값을 JSONL 로 «누적»한다 (option)
 
 🔴 기본은 «알린다»이지 «막는다»가 아니다.
    --strict 는 Stop hook 에서 답변을 되돌리게 만든다. 그것을 켤지는 사용자가 정한다.
    막으면 우회 동기가 생기고, 우회는 지표만 겨우 만족시키는 최소 행동으로 나타난다.
+
+🔴 이 층의 출력은 «모델에 일부러 닿지 않는다» (설계 §3.2).
+   재는 대상이 AI 자신의 답변이라, 결과를 그 자리에서 알리면 규칙을 지키는 쪽이 아니라
+   검사를 피하는 쪽이 싸진다 — 백틱으로 감싸기·표로 옮기기는 비용이 거의 0 이다.
+   그래서 exit 0(알림형)이 이 층에서는 «결함이 아니라 선택»이다.
+   🔴 대신 사람이 볼 자리를 --log 로 연다. 자동으로 읽는 장치는 붙이지 않는다 —
+      붙이는 순간 그 경로로 다시 모델에 닿아 위에서 끊은 고리가 되살아난다.
 
 🔴 --strict 여도 «전부» 되돌리지는 않는다 (설계 §3.2 등급 축).
    가르는 기준은 «사실을 못 찾게 만드는가» 다 —
@@ -34,6 +42,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -149,6 +158,30 @@ def judge(m: dict, th: Thresholds) -> tuple[list[str], list[str]]:
     return feedback, notice
 
 
+def write_log(path: str, m: dict, feedback: list[str], notice: list[str]) -> None:
+    """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 (설계 §3.2).
+
+    🔴 통과한 턴도 남긴다. 발화율은 분모가 있어야 나오므로 걸린 것만 적으면 못 잰다.
+    🔴 실패해도 조용히 넘어간다 — 기록이 턴을 막는 일은 만들지 않는다.
+    """
+    rec = {
+        "at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "lines": m["lines"],
+        "bold_per10": round(m["bold_per10"], 2),
+        "overflow_pct": round(m["overflow_pct"], 1),
+        "max_cols": m["max_cols"],
+        "bare_refs": len(m["bare_refs"]),
+        "codes": [s[1:s.index("]")] for s in feedback + notice if "]" in s],
+    }
+    try:
+        f = Path(path).expanduser()
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 [28]·[29])")
     ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path")
@@ -156,6 +189,8 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true",
                     help="상한을 넘으면 exit 2 — 🔴 Stop hook 에서 답변을 되돌린다")
     ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
+    ap.add_argument("--log", metavar="경로",
+                    help="측정값을 JSONL 로 누적한다 (option · 기본은 남기지 않는다)")
     args = ap.parse_args()
 
     # 🔴 --transcript 가 주어지면 stdin 을 «읽지 않는다».
@@ -192,6 +227,9 @@ def main() -> int:
     th = Thresholds.load(Path(args.root).resolve(), {})
     m = measure(text)
     feedback, notice = judge(m, th)
+
+    if args.log:
+        write_log(args.log, m, feedback, notice)   # 🔴 통과·미통과를 가리지 않고 남긴다
 
     if not feedback and not notice:
         if not args.quiet:

@@ -8,7 +8,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **수명주기** | **[누적]** — 🔴 **항목을 지우지 않는다.** 생성기가 이 파일을 쓰지 않는다(체계 §3.11.1) |
+| **수명주기** | **[누적]** — **항목을 지우지 않는다.** 생성기가 이 파일을 쓰지 않는다(체계 §3.11.1) |
 | **범위** | **이 프로젝트 고유 용어**만. 문서 체계 일반 용어는 [체계 용어표](documentation_system.md#-용어-요약표-17)가 정본이다 — **여기 다시 정의하지 않는다** |
 | **후보** | 수확기를 만들면 `glossary_candidates.md`(갱신형)에 쌓고, **사람이 골라** 이 파일로 옮긴다 |
 
@@ -18,17 +18,17 @@ status: reviewed
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
-| **SoT** (Source of Truth) | 🔴 **자산의 원본.** 산출물을 직접 고치지 않고 **항상 여기서 재생성**한다.<br>🔴 **체계 용어 `SSOT` 와 다르다** — `SoT` 는 **파일**(무엇이 원본인가), `SSOT` 는 **서술**(같은 말을 두 곳에 적지 마라).<br>이 저장소는 둘을 **다른 뜻으로 쓴다**(2026-07-30 분리) | [Guide/workflow](Guide/workflow.md) |
+| **SoT** (Source of Truth) | **자산의 원본.** 산출물을 직접 고치지 않고 **항상 여기서 재생성**한다.<br>**체계 용어 `SSOT` 와 다르다** — `SoT` 는 **파일**(무엇이 원본인가), `SSOT` 는 **서술**(같은 말을 두 곳에 적지 마라).<br>이 저장소는 둘을 **다른 뜻으로 쓴다**(2026-07-30 분리) | [Guide/workflow](Guide/workflow.md) |
 | **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](System_Design/typed_manifest_design.md) |
 | **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](System_Design/typed_manifest_design.md) |
 | **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SyRS SR-02](SyRS/SyRS.md) |
-| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>🔴 아래 **자동 메모리**와 **다른 것** · 🟢 **`directives` 로 개명 이행 완료**(2026-07-30) — 아래 행이 현행 이름이다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
+| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>아래 **자동 메모리**와 **다른 것** · 🟢 **`directives` 로 개명 이행 완료**(2026-07-30) — 아래 행이 현행 이름이다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
 | **directives 자산** | 🟢 **현행 이름** — 위 «memory 자산» 의 개명 결과(2026-07-30 이행). 실체·배포 방식은 **그대로**이고 이름만 바뀌었다.<br>개명 근거: 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
 | **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md) |
 | **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md) |
 | **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md) |
 | **merge-block** | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 | [SyRS SR-03](SyRS/SyRS.md) |
-| **마커** | merge-block 의 경계 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md) |
+| **마커** | merge-block 의 `boundary` 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md) |
 | **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](System_Design/typed_manifest_design.md) |
 | **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md) |
 | **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md) |
@@ -41,7 +41,7 @@ status: reviewed
 | **버전 스큐(skew)** | 편집 후 CLI 마다 갱신 시점이 달라 **서로 다른 판을 실행**하는 상태 | [분석](Analysis/multi_cli_concurrent_conflict.md) |
 | **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md) |
 | **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md) |
-| **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>🔴 위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md) |
+| **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md) |
 | **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/shared_asset_isolation.md) |
 | **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/shared_asset_isolation.md) |
 | **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/shared_asset_isolation.md) |
@@ -52,9 +52,9 @@ status: reviewed
 |------|-----------|-----------|
 | **프로필(profile)** | 새 장치에 **규약·설정·MCP 를 재현**하기 위한 자산 묶음(`profiles/`) | [walkthrough](Works/workspace_profile_portability/walkthrough.md) |
 | **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기).<br>**구조의 정본은 [설계 §13](System_Design/typed_manifest_design.md)** 이다 | [SyRS SR-08](SyRS/SyRS.md) |
-| **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}`·`${WORKSPACE_ROOT}`).<br>🔴 **출처를 정정했다** — SR-24 는 MCP «경계» 이고, 플레이스홀더 요구는 **SR-14** 다(2026-07-30) | [SyRS SR-14](SyRS/SyRS.md) |
+| **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}`·`${WORKSPACE_ROOT}`).<br>**출처를 정정했다** — SR-24 는 MCP «경계» 이고, 플레이스홀더 요구는 **SR-14** 다(2026-07-30) | [SyRS SR-14](SyRS/SyRS.md) |
 | **규약 3층** | 작업 원칙이 **전역**(요약·모든 세션) · **작업공간**(전문) · **repo**(프로젝트 고유) 로 나뉘어 로드되는 구조.<br>중복이 아니다 — **로드 시점과 분량이 다르다** | [설계 §13.3](System_Design/typed_manifest_design.md) |
-| **간접층** | 값이 최종 소비자에게 닿기 전에 거치는 중간 파일·변환.<br>🔴 **읽는 주체가 없으면 오류가 조용히 통과한다** — 치환 안 된 플레이스홀더가 그렇게 살아남았다 | [SyRS SR-14](SyRS/SyRS.md) |
+| **간접층** | 값이 최종 소비자에게 닿기 전에 거치는 중간 파일·변환.<br>**읽는 주체가 없으면 오류가 조용히 통과한다** — 치환 안 된 플레이스홀더가 그렇게 살아남았다 | [SyRS SR-14](SyRS/SyRS.md) |
 | **이식성(portability)** | 다른 장치·프로젝트로 옮겨도 **경로를 고치지 않고** 동작하는 성질 | [분석](Analysis/skill_path_portability.md) |
 
 ## 4. 변경 계약
@@ -82,7 +82,7 @@ status: reviewed
 ## 변경이력
 
 - **2026-07-30 (3차)** — 개명 이행으로 §1 에 **`directives 자산`** 을 추가했다.
-  🔴 **옛 «memory 자산» 항목은 지우지 않았다** — 이 문서는 **누적형**이라 기존 항목이 불변이다(체계 §5.2).
+  **옛 «memory 자산» 항목은 지우지 않았다** — 이 문서는 **누적형**이라 기존 항목이 불변이다(체계 §5.2).
   대신 새 항목에 *"위 «memory 자산» 의 개명 결과"* 를 명시해 둘을 잇는다.
   옛 이름으로 찾는 사람이 여전히 있으므로 **두 항목이 함께 있는 것이 맞다.**
 
@@ -93,7 +93,7 @@ status: reviewed
   현재 이름으로 등재하고 개명 예정을 함께 적었다.
 
 - **2026-07-30 (2차)** — §3 에 **규약 3층**·**간접층** 2건을 등재하고 **출처 3건을 정정**했다(`profile_layer_upstream`).
-  🔴 **「플레이스홀더」의 출처가 틀린 요구를 가리키고 있었다** — `SR-24`(MCP 장치 종속 값 **경계**)로 적혀 있었으나
+  **「플레이스홀더」의 출처가 틀린 요구를 가리키고 있었다** — `SR-24`(MCP 장치 종속 값 **경계**)로 적혀 있었으나
   그것은 *"하지 않는 것"* 이고 플레이스홀더는 *"해야 하는 것"* 이다. 같은 날 신설한 **SR-14** 로 옮겼다.
   「적용기 vs 배포기」의 출처도 **박제 문서(walkthrough) → 갱신형 정본(`SyRS`·설계 §13)** 으로 올렸다 —
   박제를 출처로 두면 구조가 바뀌어도 그 링크는 **그때의 사실에 머문다.**

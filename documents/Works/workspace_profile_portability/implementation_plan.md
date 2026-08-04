@@ -11,10 +11,10 @@ status: closed
 > |---|---|:---:|
 > | `memory/common.md` · `memory/*.partial.md` · `ai_agent_skills/memory/` · manifest `memory` 규칙 | **`directives/`** 로 개명 | 🟢 |
 > | `memory/doc_conventions.md`(§4.2) | 애초에 **만들지 않았다** — 그 자리는 `profiles/README.md` | ⛔ |
-> | **`profiles/memory_policy.md`**(§4.2 ⑥ · Phase 1) | 🔴 **그대로다.** 실재하는 파일 이름이다 | ✅ |
-> | **자동 메모리** `memory/` 디렉토리 · `MEMORY.md` 인덱스(§2.1 H행) | 🔴 **그대로다.** Claude 하네스 경로이며 **우리 자산이 아니다** | ✅ |
+> | **`profiles/memory_policy.md`**(§4.2 ⑥ · Phase 1) | **그대로다.** 실재하는 파일 이름이다 | ✅ |
+> | **자동 메모리** `memory/` 디렉토리 · `MEMORY.md` 인덱스(§2.1 H행) | **그대로다.** Claude 하네스 경로이며 **우리 자산이 아니다** | ✅ |
 >
-> 🔴 **개명된 것은 «자산» 하나뿐이다.** `ADR-0002` 가 개명한 이유가 바로
+> **개명된 것은 «자산» 하나뿐이다.** `ADR-0002` 가 개명한 이유가 바로
 > **한 이름이 두 가지를 가리켜서**였으므로, 여기서 다시 뭉치면 그 목적이 무너진다.
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md) · 두 뜻의 구별: [claude_memory_system](../../Reference/claude_memory_system.md)
 
@@ -159,7 +159,7 @@ ai_agent_skills/
 `profiles/` 는 **배포되지 않는 유일한 디렉토리**다.
 그래서 나중에 읽는 사람이 "왜 여기만 install 대상이 아닌가"를 반드시 묻게 된다.
 
-그 답을 디렉토리 안에 둔다 — 배포와 부트스트랩의 경계, `${REPO_ROOT}`·`${WORKSPACE_ROOT}` 변수 계약,
+그 답을 디렉토리 안에 둔다 — 배포와 부트스트랩의 `boundary`, `${REPO_ROOT}`·`${WORKSPACE_ROOT}` 변수 계약,
 그리고 **이식하지 않기로 한 것**(권한 목록·자격증명·메모리 내용)과 그 이유.
 
 `common.md` 는 **키우지 않는다.**

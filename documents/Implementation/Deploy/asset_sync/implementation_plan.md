@@ -20,7 +20,7 @@ source:
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
-> 🔴 **이 폴더는 «앞으로» 를 담는다.** 각 개선의 경위는 위 `Works/` 가 **박제로** 갖는다 —
+> **이 폴더는 «앞으로» 를 담는다.** 각 개선의 경위는 위 `Works/` 가 **박제로** 갖는다 —
 > 옮기지 않았다(체계 §0.1 · v7.22 소급 금지).
 
 ---
@@ -34,7 +34,7 @@ sync_all.ps1:34   $InstallScript = Join-Path $PSScriptRoot 'install.ps1'
 sync_all.ps1:4    "install.ps1 배포 + 검증 + Claude 후속안내를 한 사이클로 묶는다"
 ```
 
-🔴 **갈라 두면 한쪽만 고치게 된다.** 배포 대상이 늘었는데 래퍼의 검증·안내가 안 따라오면
+**갈라 두면 한쪽만 고치게 된다.** 배포 대상이 늘었는데 래퍼의 검증·안내가 안 따라오면
 *"돌렸는데 반영이 안 됐다"* 가 조용히 난다.
 
 ---
@@ -67,7 +67,7 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 | Antigravity | copy | 🟢 **필요** |
 | Claude | plugin(directory 소스) | ❌ `/reload-plugins` 만 |
 
-🔴 **Claude 는 `install.ps1` 배포 대상이 아니다** — `sync_all.ps1` 이 그 사실을
+**Claude 는 `install.ps1` 배포 대상이 아니다** — `sync_all.ps1` 이 그 사실을
 후속안내로 알린다. 이 비대칭이 이 묶음의 가장 흔한 오해 지점이다.
 
 ---
@@ -90,7 +90,7 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
   ([`Guide/workflow`](../../../Guide/workflow.md) §5.1 이 정본).
 - 반영 확인은 **직접 호출**로 한다 — `/skills` 목록은 근거가 못 된다
   ([`Guide/verify`](../../../Guide/verify.md) §2-1).
-- 🔴 **`profiles/` 를 건드리면** [`profile_bootstrap`](../profile_bootstrap/implementation_plan.md) 도 본다 —
+- **`profiles/` 를 건드리면** [`profile_bootstrap`](../profile_bootstrap/implementation_plan.md) 도 본다 —
   같은 `Deploy` Unit 이고 배포 경로가 겹친다.
 
 ---
@@ -98,9 +98,9 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 ## 변경이력
 
 - **2026-08-01** — 최초 작성. 체계 **v7.22** 에 따라 **배포기를 키우는 자리**로 신설했다.
-  🔴 **`profile_bootstrap` 과 같은 Unit 의 두 번째 묶음이다** —
+  **`profile_bootstrap` 과 같은 Unit 의 두 번째 묶음이다** —
   앞은 «새 장치에서 규약을 재현», 이쪽은 «자산을 CLI 로 내보내기» 로 대상이 갈린다.
-  🔴 **관련 `Works/` 3건을 옮기지 않았다** — 전부 종료된 issue 이며,
+  **관련 `Works/` 3건을 옮기지 않았다** — 전부 종료된 issue 이며,
   박제를 갱신형 폴더에 넣으면 수명주기가 어긋난다. 과거는 링크로 잇는다.
 
 ---

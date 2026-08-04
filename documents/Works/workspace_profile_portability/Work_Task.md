@@ -11,13 +11,13 @@ status: closed
 > |---|---|:---:|
 > | `memory/doc_conventions.md`(§미실행 항목) | **만들지 않았다** — 그 자리는 `profiles/README.md` | ⛔ |
 > | «계획서 파일 수 오기(memory 2)» (§G) | 그 **오기 자체가 기록**이다 | — |
-> | **`profiles/memory_policy.md`** (§7) | 🔴 **그대로다.** 실재하는 파일 이름이다 | ✅ |
-> | 위키 노트 `concepts/memory-sharing-isolation` | 🔴 **그대로다.** 위키는 2026-07-27 **동결**됐다 | ✅ |
+> | **`profiles/memory_policy.md`** (§7) | **그대로다.** 실재하는 파일 이름이다 | ✅ |
+> | 위키 노트 `concepts/memory-sharing-isolation` | **그대로다.** 위키는 2026-07-27 **동결**됐다 | ✅ |
 >
-> 🔴 **이 문서에는 «개명된 자산» 이 사실상 없다** — `memory` 표기 4건이 전부 다른 것을 가리킨다.
+> **이 문서에는 «개명된 자산» 이 사실상 없다** — `memory` 표기 4건이 전부 다른 것을 가리킨다.
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
 >
-> 🔴 **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 **신설했다고 기록한** 그 파일은 없다.
+> **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 **신설했다고 기록한** 그 파일은 없다.
 > §3 체크리스트는 [`Guide/install.md`](../../Guide/install.md) §1 이 이어받았다.
 > 경위: [guide_extraction](../guide_extraction/implementation_plan.md)
 
@@ -138,7 +138,7 @@ V1 diff (before -> after):
 
 | # | 작업 | 상태 | 비고 |
 |---|------|:---:|------|
-| 1 | `README.md` 갱신 | ✅ | 디렉터리 구조 · 프로필 적용 절 신설 · 「범위 밖」 재작성(편입분/잔여분 경계) |
+| 1 | `README.md` 갱신 | ✅ | 디렉터리 구조 · 프로필 적용 절 신설 · 「범위 밖」 재작성(편입분/잔여분 `boundary`) |
 | 2 | `CHANGELOG.md` 항목 추가 | ✅ | `[Unreleased]` Added/Changed |
 | 3 | 위키 갱신 | ✅ | `restore_wiki` → 편집 → `rebaseline` → `sync_wiki` |
 | 4 | `walkthrough.md` 작성 | ✅ | |
@@ -150,7 +150,7 @@ V1 diff (before -> after):
 | 노트 | 변경 |
 |------|------|
 | `decisions/mcp-integration` | `draft` → `reviewed`. 조건 3가지 충족 표 · 구현 위치가 원안과 다른 근거 · 함정 2건 |
-| `concepts/deployment-modes` | `none` 모드 추가 · **"배포와 적용의 경계"** 절 신설 |
+| `concepts/deployment-modes` | `none` 모드 추가 · **"배포와 적용의 `boundary`"** 절 신설 |
 | `concepts/typed-manifest` | §4 `mode: none` 원리와 StrictMode 주의 |
 | `guides/install-and-sync` | §2-1 프로필 적용 절차 |
 | `index` | 「작업방식 프로필」 절 · mcp-integration 상태 반영 |
@@ -180,7 +180,7 @@ Phase 3 종료 후 **코드와 문서를 다시 대조**해 불일치 7건을 �
 | B | 코드 | 단계 제목이 한 파일만 지칭 | `(CLAUDE.md · GEMINI.md)` |
 | C | **선언-코드** | `optional: true` 3곳을 코드가 **읽지 않음** | 제거 + **"코드가 읽는 필드 8개"** 를 파일 상단에 명시 |
 | D | 선언-코드 | `note:` 도 읽지 않음 | YAML 주석으로 강등 |
-| E | 문서 | `profiles/README.md` 에 `GEMINI.md` 누락, "배치"→실제는 merge-block | 갱신 + 경계 그림 + 이름 유래 설명 |
+| E | 문서 | `profiles/README.md` 에 `GEMINI.md` 누락, "배치"→실제는 merge-block | 갱신 + `boundary` 그림 + 이름 유래 설명 |
 | F | 문서 | `CLAUDE.template.md` 헤더가 한 파일만 언급 | 두 파일 명시 |
 | G | 문서 | 계획서 머리글 파일 수 오기(6개 · memory 2) | 7개로 정정 |
 

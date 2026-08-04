@@ -12,9 +12,9 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 | **목적** | `documentation_system.md` 의 **수명주기 규정을 구역 단위로 정합**하고, **박제 문서의 오류 정정 절차를 신설**하며, 규칙과 작성예시를 **분리**한다 |
 | **대상 버전** | v7.11 → **v7.12**(예정) |
 | **규모** | **대**(§3.7.3) — 여러 세션. 이 계획서 · `Work_Task.md` · `walkthrough.md` 3종 |
-| **상위 문서** | 🔴 **없다.** §4.9 v7.10 판정 — 이 작업은 `System_Design`·`SyRS` 의 무엇도 이행하지 않는다. **개발 절차·문서 체계에 관한 작업**이므로 상향 링크를 적지 않는다 |
+| **상위 문서** | **없다.** §4.9 v7.10 판정 — 이 작업은 `System_Design`·`SyRS` 의 무엇도 이행하지 않는다. **개발 절차·문서 체계에 관한 작업**이므로 상향 링크를 적지 않는다 |
 | **선행 조건** | 없음 — 착수 가능. 단 **작업 F(`status: closed` 운용 시작)가 작업 D 의 선행**이다 |
-| **현재 상태** | 🔴 **종료**(`status: closed`) — 아래 **§7 결과** 참조. 이 문서는 이제 **박제**다(§5.2) |
+| **현재 상태** | **종료**(`status: closed`) — 아래 **§7 결과** 참조. 이 문서는 이제 **박제**다(§5.2) |
 
 > **왜 한 issue 로 묶었나** — 여섯 작업이 모두 **같은 뿌리**를 갖는다.
 > §5 가 *"구역 단위로 본다"* 고 선언했으나 §3·§2·검사기는 **문서 단위로 구현**되어 있다.
@@ -44,8 +44,8 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 
 | 파일 | W2 | 그 파일의 수명주기 | 판정 |
 |---|---:|---|:---:|
-| `Works/workspace_profile_portability/implementation_plan.md` | 15 | 종료된 issue → **박제** | 🔴 오탐 |
-| `Works/workspace_profile_portability/Work_Task.md` | 2 | **누적** | 🔴 오탐 |
+| `Works/workspace_profile_portability/implementation_plan.md` | 15 | 종료된 issue → **박제** | 오탐 |
+| `Works/workspace_profile_portability/Work_Task.md` | 2 | **누적** | 오탐 |
 | `Reference/antigravity_structure.md` | 11 | 갱신 | 정탐 |
 | `Reference/claude_structure.md` | 10 | 갱신 | 정탐 |
 | `Reference/codex_structure.md` | 7 | 갱신 | 정탐 |
@@ -54,11 +54,11 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 - **48건 중 17건(35%)이 오탐**이다. 체계 §5 대로면 박제·누적 구역은 손대지 않으므로 보고되면 안 된다.
 - 이 숫자가 그대로 `Project_Task.md` 예정 6번의 *"W2 모호 폭 문자 48건"* 이다.
   **실제로 고칠 것은 31건**이고, 17건은 **영원히 사라지지 않는 경고**로 남는다.
-- §4.6 이 경계한 상태 그 자체다 — *"과잉 보고는 경고를 죽이고, 더 나쁘게는 '잘못된 수정'을 부른다."*
+- §4.6 이 `boundary`한 상태 그 자체다 — *"과잉 보고는 경고를 죽이고, 더 나쁘게는 '잘못된 수정'을 부른다."*
 
 ### 1.3 근본 원인 — `closed` 가 규격에만 있고 운용이 없다
 
-문서 36개의 `status` 를 전수 조회한 결과 — 🔴 **`closed` 사용 0건.**
+문서 36개의 `status` 를 전수 조회한 결과 — **`closed` 사용 0건.**
 `Project_Task.md` §2 에 완료로 등재된 issue 7개의 계획서가 모두 `status: reviewed` 로 남아 있다.
 
 - §4.2.1 은 `closed` 를 *"종료된 작업·세션 / `Works/` 종료 시"* 로 **정의해 두었다.**
@@ -72,7 +72,7 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 |---|---|---|
 | 결정을 **번복**했다 | 새 ADR + `status: superseded` | §3.9 |
 | 시간이 지나 **낡았다** | 상단 배너 갱신 | §3.10 |
-| 🔴 **그때 기준으로도 틀렸다**(오기·계산 착오·잘못된 판정) | **없다** | — |
+| **그때 기준으로도 틀렸다**(오기·계산 착오·잘못된 판정) | **없다** | — |
 
 - §3.6 은 *"후속 조치로 해결되어도 이 결과는 고치지 않는다"* 라고만 하고 오기를 다루지 않는다.
 - §3.6.1 은 *"박제 문서 수정"* 을 체계를 깨는 행위로 못 박았을 뿐, 정당한 경로를 주지 않았다.
@@ -137,13 +137,13 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 
 | 문서 | 본문 | 특수 구역 |
 |---|:---:|---|
-| `Work_Task.md` (양쪽 모두) | 누적 | 🔴 **머리글 표**(현재 상태·다음 작업·차단 요소) = **갱신** |
-| `Works/…/plan` (종료 후) | 박제 | 🔴 **「결과」 절** = 종료 시 1회 추가 |
-| `MRS`·`SyRS` | 갱신 | 🔴 **철회 항목**(`withdrawn`) = **박제** |
-| **`Project_Task.md`** | — | 🔴 **§1 진행 중 = 갱신 · §2 완료 = 누적 · §3 예정 = 갱신** |
+| `Work_Task.md` (양쪽 모두) | 누적 | **머리글 표**(현재 상태·다음 작업·차단 요소) = **갱신** |
+| `Works/…/plan` (종료 후) | 박제 | **「결과」 절** = 종료 시 1회 추가 |
+| `MRS`·`SyRS` | 갱신 | **철회 항목**(`withdrawn`) = **박제** |
+| **`Project_Task.md`** | — | **§1 진행 중 = 갱신 · §2 완료 = 누적 · §3 예정 = 갱신** |
 | `results/YYYY-MM-DD.md` | 박제 | — |
 
-> 🔴 **`Project_Task.md` 가 가장 중요하다.** 현행 §5 는 이 문서 전체를 **누적**(*"기존 항목 불변"*)이라 하는데,
+> **`Project_Task.md` 가 가장 중요하다.** 현행 §5 는 이 문서 전체를 **누적**(*"기존 항목 불변"*)이라 하는데,
 > §3 예정 표는 **본질적으로 갱신된다** — 우선순위가 바뀌고, 차단 요소가 풀리고, 완료되면 §2 로 **옮겨진다**(= 기존 줄 삭제).
 > 실제 반례가 있다 — 예정 8번이 카운터 `1/3 · 1/2` 를 담고 있고, 이 값은 **반드시 고쳐야 한다.**
 
@@ -206,7 +206,7 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 | 안 | 형태 | 2회차가 오면 | 판정 |
 |---|---|---|:---:|
 | a | 현행 유지 | — | 교훈 누출 유지 |
-| b | `<Feature>/walkthrough.md` [박제] | 🔴 박제를 고쳐야 한다 | **기각** |
+| b | `<Feature>/walkthrough.md` [박제] | 박제를 고쳐야 한다 | **기각** |
 | c | `<Feature>/revisions/YYYY-MM-DD_<slug>.md` [박제] | 새 파일 | 가능하나 무겁다 |
 | **d** | **문서 신설 없음 — 승격 경로만 확장** | 문제 없음 | **채택** |
 
@@ -221,7 +221,7 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
   즉 **자리는 이미 있었고, 체계가 안내하지 않았을 뿐이다.**
 - **근거(실측)**: §3.7.3 — issue 폴더 8개 중 3종을 갖춘 것이 **2개(25%)** 였다. 문서 종류를 늘리면 지켜지지 않는다.
 - **c안은 조건부 보류**: 회차 교훈이 **3건 이상** 쌓여 계획서 변경이력이 감당 못 할 때 도입한다(사건 트리거).
-- 🔴 **한계**: 이 저장소는 **도구형이라 `Implementation/` 폴더가 없다.**
+- **한계**: 이 저장소는 **도구형이라 `Implementation/` 폴더가 없다.**
   실물 검증은 `triangle_game`(제품형)에서만 가능하다. 이 판단은 **체계 내적 일관성에만 근거**한다.
 
 ### 3.4 작업 D — 수명주기를 `type` 에서 **유도**한다
@@ -233,7 +233,7 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 | `mrs`·`ocd`·`syrs`·`sdd`·`test`·`reference`·`guide`·`moc`·`stub` | **갱신** | 12 |
 | `log` | **누적** | 4 |
 | `decision`·`analysis`·`test_result`·`report` | **박제** | 15 |
-| `plan` | 🔴 **문맥 의존** | 5 |
+| `plan` | **문맥 의존** | 5 |
 
 **예외 2건 — 이것만 명시가 필요하다**
 
@@ -246,12 +246,12 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 
 | 코드 | 무엇을 | 기대 |
 |---|---|---|
-| **W2 수정** | `Doc.immutable` 판정을 **경로 → `type`+`status`** 로 교체 | 🔴 **오탐 17건 제거**(48 → 31) |
+| **W2 수정** | `Doc.immutable` 판정을 **경로 → `type`+`status`** 로 교체 | **오탐 17건 제거**(48 → 31) |
 | **W4** 신설 | 종료된 issue 인데 `status != closed` — `Project_Task.md` §2 완료 링크와 대조 | 작업 F 재발 방지. 현재 **7건 예상**(추정) |
 | **L1** 신설 | `type` 이 폴더와 안 맞음(예: `Analysis/` 에 `type: plan`) | 잘못 놓인 문서 탐지 |
 | **L3** 신설 | `status: corrected` 인데 **정정 배너가 없다** | 작업 B 절차 준수 확인 |
 
-**🔴 검사기 주석 정정 — 별건이지만 함께 고친다**
+**검사기 주석 정정 — 별건이지만 함께 고친다**
 
 ```python
 # check_docs.py:50  현행 — 체계와 반대다
@@ -287,14 +287,14 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 | **판정 규칙** — §3.6.1(Works vs IT) · §3.7.1(두 계획서 차이) · §3.7.2(Work_Task vs walkthrough) · §3.7.3(규모 3단계) · §3.11.1(glossary 둘로 나눔) · §3.13(3층 구조) | 예시 바로 앞의 도입 한 줄 |
 | 문서 종류 목록과 성격 | — |
 
-> 🔴 **§3.6.1·§3.7.1~3.7.3·§3.13 은 예시가 아니라 규칙이다.** 옮기지 않는다.
+> **§3.6.1·§3.7.1~3.7.3·§3.13 은 예시가 아니라 규칙이다.** 옮기지 않는다.
 > 이것을 함께 옮기면 체계 문서가 *"무엇을 어디에 두나"* 에 답하지 못하게 된다.
 
 **분리가 만드는 위험과 대응**
 
 | 위험 | 왜 생기나 | 대응 |
 |---|---|---|
-| 🔴 **예시가 규칙을 위반하게 된다** | 규칙만 고치고 예시를 안 고친다 | **L1 검사가 예시 파일에도 돈다** · 규칙 변경 시 예시 확인을 `change-contract` 규칙으로 등록 |
+| **예시가 규칙을 위반하게 된다** | 규칙만 고치고 예시를 안 고친다 | **L1 검사가 예시 파일에도 돈다** · 규칙 변경 시 예시 확인을 `change-contract` 규칙으로 등록 |
 | 링크 깨짐 | 절 번호가 바뀐다 | **E3 검사가 잡는다**(현재 0건) |
 | 두 파일을 다 읽어야 한다 | 규칙과 예시가 갈라졌다 | 실제로는 **규칙만 읽는 경우가 다수**다 — 그것이 분리의 목적이다 |
 
@@ -335,10 +335,10 @@ E (예시 분리)                         ← 마지막. 절 번호가 확정된
 | `documents/Works/**/*.md` | 종료된 issue 7건에 `status: closed` | F |
 | `documents/glossary.md` | `type` 예외 처리 | D |
 | `documents/Project_Task.md` | 예정 6번의 **48건 → 31건** 재산정 · 이 issue 등록 · 완료 시 §2 한 줄 | D 완료 후 |
-| `documents/README.md` | 🔴 **§3 「이 프로젝트의 예외」에 항목 추가** — 신설 `documentation_templates.md` 도 루트에 놓이므로 예외가 **2건 → 3건**이 된다 · §4 폴더 배치에 한 줄 · 「적용 체계」 v7.9 → v7.12 | E |
-| **skill 4종** (`doc-work`·`doc-place`·`doc-verify`·`change-contract`) | 🔴 **절 번호를 참조하는 곳** 확인 필요 — 절 구성이 바뀐다 | A·D·E 후 |
+| `documents/README.md` | **§3 「이 프로젝트의 예외」에 항목 추가** — 신설 `documentation_templates.md` 도 루트에 놓이므로 예외가 **2건 → 3건**이 된다 · §4 폴더 배치에 한 줄 · 「적용 체계」 v7.9 → v7.12 | E |
+| **skill 4종** (`doc-work`·`doc-place`·`doc-verify`·`change-contract`) | **절 번호를 참조하는 곳** 확인 필요 — 절 구성이 바뀐다 | A·D·E 후 |
 
-> 🔴 **skill 확인을 빠뜨리면 안 된다.** skill 본문이 `체계 §3.7.3` 처럼 절 번호로 링크하고 있으면
+> **skill 확인을 빠뜨리면 안 된다.** skill 본문이 `체계 §3.7.3` 처럼 절 번호로 링크하고 있으면
 > E 가 그 링크를 끊는다. 착수 시 `Grep` 으로 전수 확인한다.
 
 ---
@@ -367,7 +367,7 @@ E (예시 분리)                         ← 마지막. 절 번호가 확정된
 | A·B·C·D(체계 문서) | `git revert` — 한 파일 안의 절 수정이다 | 낮음 |
 | D(검사기) | `git revert` | 낮음 — 읽기 전용 스크립트다(`--fix` 없음) |
 | F(`status: closed`) | 값을 `reviewed` 로 되돌린다 | 낮음 |
-| **E(예시 분리)** | 파일을 합치고 링크를 되돌린다 | 🔴 **중간** — 링크 33개 방향이 바뀐다. **E 를 마지막 커밋으로 분리**해 되돌릴 지점을 확보한다 |
+| **E(예시 분리)** | 파일을 합치고 링크를 되돌린다 | **중간** — 링크 33개 방향이 바뀐다. **E 를 마지막 커밋으로 분리**해 되돌릴 지점을 확보한다 |
 
 > **§4.10 stub 규칙은 적용되지 않는다.** 그 규칙은 `top ↔ sub` 저장소 간 **파일 이동**에 관한 것이고,
 > E 는 **한 문서 안의 절을 같은 저장소의 새 파일로** 옮기는 것이다.

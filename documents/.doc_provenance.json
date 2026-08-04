@@ -21,29 +21,29 @@
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Implementation/Deploy/asset_sync/implementation_plan.md": {
-    "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
+    "documents/System_Design/typed_manifest_design.md": "87821167bc50674e0bae5d2aa049e216d5dc33e1c0fe5ea6df16f597b68cd882",
     "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
     "install/sync_all.ps1": "f75cad10d25a0d4d298bafc73d9f7012c3538b1d94618d2cc8c2d46966a1f895",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Implementation/Deploy/profile_bootstrap/implementation_plan.md": {
-    "documents/System_Design/typed_manifest_design.md": "8eb437d3fe97821fd2466d65c83bd50663859c798eacdaed9c0122364eeb9b87",
+    "documents/System_Design/typed_manifest_design.md": "87821167bc50674e0bae5d2aa049e216d5dc33e1c0fe5ea6df16f597b68cd882",
     "install/bootstrap_profile.ps1": "5c215f1592ca46d8e8a928e0e64ec39e8b92bf4c35f507374672461c9e37470f",
     "profiles/": "fbddb3ca2361d99cb7a5124da60648162c8f92909f5c47c8b5dae4d123a30ba8"
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "0db14c1474e3b51c304b2b245e0e0f0490a0c05405b69923a11bd1c178a4ce3b",
+    "documents/System_Design/skill_layer_design.md": "b57817d891a213d58232b94a26d200a5f95a0a3ab29aa0bc1355d2c2929126d6",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
     "skills/doc-verify/SKILL.md": "5a5c2082e84f814bc8d5b967cc9b8f8ee7d6744f42a9accdc83a9ff34616cd54",
     "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285"
   },
   "documents/Implementation/Skills/pandoc_slide/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "0db14c1474e3b51c304b2b245e0e0f0490a0c05405b69923a11bd1c178a4ce3b",
+    "documents/System_Design/skill_layer_design.md": "b57817d891a213d58232b94a26d200a5f95a0a3ab29aa0bc1355d2c2929126d6",
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "51b3cd223a125ca893e028914ffb11cecb7b14afede6ddbfad543af96c78b6e3",
-    "documents/documentation_system.md": "eeea205d33b99d1485f04829de5bbad629b8be59efb0b5a976208fdb92bec260",
+    "documents/System_Design/rule_monitoring_design.md": "82d67d5e13a9fc898b6e33275d4542e971c928223b4b4f97eaad93eedd9a7b08",
+    "documents/documentation_system.md": "a6b0a9cf4264462823fceae19c67fa21e8d613074eec1f4174f282f7bd9455e6",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
     "skills/doc-verify/SKILL.md": "5a5c2082e84f814bc8d5b967cc9b8f8ee7d6744f42a9accdc83a9ff34616cd54",
@@ -57,7 +57,7 @@
   },
   "documents/Reference/claude_memory_system.md": {
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
-    "documents/Analysis/shared_asset_isolation.md": "ba8e6d4df9e05ae01522d0f536108bc15ed0521b284d69c750b090014f8acb0f"
+    "documents/Analysis/shared_asset_isolation.md": "dc4d42b1cb61a0f3df402c6f2d2121c757470a3737fdd169b935bd4ae96be1c3"
   },
   "documents/Reference/claude_session_context.md": {
     "profiles/workspace/CLAUDE.template.md": "4d00e87c7f432a32f926235414b1e45f37ae533142fe7823efb857eb7cfff838",
@@ -83,9 +83,9 @@
   "documents/System_Design/skill_layer_design.md": {
     "skills/": "af662fae987d6cb6dba55d7f80a37c2b24f7ef714d71de0d972875411c077dd4",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
-    "documents/Guide/workflow.md": "6f8dfde47f3c603b5d42f3fc6ba41af7556005e6f5a00b9a62a16819d50478b8"
+    "documents/Guide/workflow.md": "6119c8570b4c671c3b4e71bb9037f5e7c2cbff5c5fc44ca01cda231e209d59f5"
   },
   "documents/documentation_templates.md": {
-    "documents/documentation_system.md": "eeea205d33b99d1485f04829de5bbad629b8be59efb0b5a976208fdb92bec260"
+    "documents/documentation_system.md": "a6b0a9cf4264462823fceae19c67fa21e8d613074eec1f4174f282f7bd9455e6"
   }
 }

@@ -9,12 +9,12 @@ source:
 
 # `ai_agent_skills/documents` 문서 체계 마이그레이션 — 계획서
 
-> 🔴 **파일명 노후 (2026-07-30)** — 본문 표의 `Analysis/memory_sharing_isolation.md` 는
+> **파일명 노후 (2026-07-30)** — 본문 표의 `Analysis/memory_sharing_isolation.md` 는
 > **`Analysis/shared_asset_isolation.md`** 로 개명됐다.
 > 본문은 **그때의 이동 기록이므로 고치지 않는다**(체계 §5.3 (b)).
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
 >
-> 🔴 **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 언급하는 그 파일은 없다.
+> **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 언급하는 그 파일은 없다.
 > 내용은 루트 `README.md` · [`Guide/`](../../Guide/install.md) · [`SyRS`](../../SyRS/SyRS.md) 로 분산됐다.
 > 경위: [guide_extraction](../guide_extraction/implementation_plan.md)
 
@@ -41,7 +41,7 @@ source:
 | 1 | 이 체계 확정 | ✅ **v7.5** (2026-07-29) |
 | 2 | 파생 요약층 정리 | ✅ **Pass A 동결** (2026-07-27) — `wiki/` 는 더 이상 `source:` 를 걸지 않는다 |
 | 3 | 저장소 topology 확정 | ✅ **해당 없음** — `ai_agent_skills` 는 도구형이며 흡수·분리 대상이 아니다 |
-| 4 | 미커밋 정리 | 🔴 **미완 — 착수 차단 요소**. §6 참조 |
+| 4 | 미커밋 정리 | **미완 — 착수 차단 요소**. §6 참조 |
 
 **(2)가 이미 끝나 있어 이 마이그레이션이 싸졌다.**
 Pass A 가 살아 있었다면 노트 전부의 `source:` 를 다시 걸어야 했다(체계 §10.1).
@@ -55,7 +55,7 @@ Pass A 가 살아 있었다면 노트 전부의 `source:` 를 다시 걸어야 �
 | 폴더 | md | 안에 실제로 든 것 | 가야 할 곳 |
 |---|---:|---|---|
 | (루트) | 2 | 규칙서 1 · 작업 계획서 1 | **갈린다** — §3 |
-| `change_contract/` | 1 | 설계 근거 + 내부 동작 **혼재** | 🔴 **분해** — §4 |
+| `change_contract/` | 1 | 설계 근거 + 내부 동작 **혼재** | **분해** — §4 |
 | `cli_structure_reference/` | 3 | CLI별 파일 구조·경로 **나열**(조회용) | `Reference/` |
 | `memory_sharing_isolation/` | 1 | 분석 보고서 | `Analysis/` |
 | `pilot_agent_verification/` | 1 | 완료 보고**만** | `Works/`(규모 중) |
@@ -63,7 +63,7 @@ Pass A 가 살아 있었다면 노트 전부의 `source:` 를 다시 걸어야 �
 | `portability_analysis/workspace_profile_portability/` | 3 | 계획 + 진척 + 완료 보고 (**전 과정**) | `Works/` |
 | `register_antigravity_skill/` | 3 | 계획 + 진척 + 완료 보고 (**전 과정**) | `Works/` |
 | `update_manual/` | 2 | 계획 + 진척 | `Works/` |
-| `unified_skill_git_project/` | **8** | 설계 1 · 분석 3 · 검증 1 · 리뷰 1 · 미결 검토 1 · **폐기 1** | 🔴 **4곳으로 분해** — §7 |
+| `unified_skill_git_project/` | **8** | 설계 1 · 분석 3 · 검증 1 · 리뷰 1 · 미결 검토 1 · **폐기 1** | **4곳으로 분해** — §7 |
 | `Analysis/` · `Reference/` | 2 | 2026-07-29 신규 — **이미 제자리** | 손대지 않는다 |
 
 ---
@@ -96,13 +96,13 @@ Pass A 가 살아 있었다면 노트 전부의 `source:` 를 다시 걸어야 �
 | 현재 | 새 위치 | 비고 |
 |---|---|---|
 | `portability_analysis/workspace_profile_portability/implementation_plan.md` | `Works/workspace_profile_portability/implementation_plan.md` | |
-| 〃 `task.md` | 〃 **`Work_Task.md`** | 🔴 **개명**(체계 v7.4) |
+| 〃 `task.md` | 〃 **`Work_Task.md`** | **개명**(체계 v7.4) |
 | 〃 `walkthrough.md` | 〃 `walkthrough.md` | |
 | `register_antigravity_skill/implementation_plan.md` | `Works/register_antigravity_skill/implementation_plan.md` | |
-| 〃 `task.md` | 〃 **`Work_Task.md`** | 🔴 개명 |
+| 〃 `task.md` | 〃 **`Work_Task.md`** | 개명 |
 | 〃 `walkthrough.md` | 〃 `walkthrough.md` | |
 | `update_manual/implementation_plan.md` | `Works/update_manual/implementation_plan.md` | |
-| 〃 `task.md` | 〃 **`Work_Task.md`** | 🔴 개명 |
+| 〃 `task.md` | 〃 **`Work_Task.md`** | 개명 |
 | `pilot_agent_verification/walkthrough.md` | `Works/pilot_agent_verification/walkthrough.md` | 계획서 없음(규모 중). **일회성 파일럿** — §3.4-A |
 | `unified_skill_git_project/subagent_review_stale_cleanup_issue.md` | `Works/stale_cleanup/walkthrough.md` | 리뷰 + 대응 완료 |
 | `skillization_plan.md` | `Works/skillization/implementation_plan.md` | 착수 전 계획서 |
@@ -115,20 +115,20 @@ Pass A 가 살아 있었다면 노트 전부의 `source:` 를 다시 걸어야 �
 | 현재 | 새 위치 | 비고 |
 |---|---|---|
 | `unified_skill_git_project/typed_manifest_design.md` | `System_Design/typed_manifest_design.md` | 이동 |
-| **(신규)** | **`SyRS/SyRS.md`** | 🔴 **최소 실물로 작성** — 골격 아님 |
+| **(신규)** | **`SyRS/SyRS.md`** | **최소 실물로 작성** — 골격 아님 |
 
 - **근거**: 체계 **v7.6 → v7.7**. 도구형에 `System_Design/` 을 열되 **`SyRS/` 와 짝으로** 만든다(§7 결정 2·5).
 - **조건 확인**: (1) 설계 문서가 **실재한다**(rev.17 정본) (2) **단층** (3) **짝으로 만든다**.
 - **`Implementation/` 은 만들지 않는다** — 그 자리는 `Works/<issue>/` 가 맡는다.
 - **도구형 사슬**: `Works/` → `System_Design/` → `SyRS/`(꼭대기, 상위 링크 없음).
 
-#### 🔴 `SyRS.md` 는 골격이 아니라 **최소 실물**로 쓴다
+#### `SyRS.md` 는 골격이 아니라 **최소 실물**로 쓴다
 
 - **근거**: 원천이 **이미 확인됐다**. 없는 것을 지어내는 것이 아니라 **모아 옮기는 일**이다.
 
 | 원천 | 담긴 요구 성격 |
 |---|---|
-| `README.md` §**범위 밖** | **경계 조건** — *"설정 파일 동기화는 하지 않는다"* 등 |
+| `README.md` §**범위 밖** | **`boundary` 조건** — *"설정 파일 동기화는 하지 않는다"* 등 |
 | `typed_manifest_design.md` §1 배경 | 문제 정의 (디스크 실측 현황) |
 | 〃 §2 설계 결정과 근거 (2.1~2.7) | 결정 근거 **안에 녹아 있는 요구** 7건 |
 
@@ -164,10 +164,10 @@ bootstrap.ps1 ──(치환·병합)────▶ profiles/*.json · CLAUDE.te
 - **`pilot_verification_report.md` 가 회차 결과인 근거**: §0.4 *"최종 배포 매트릭스(실구동 확정)"* ·
   §2.1 *"검증 항목별 결과"* · §0.1 *"CLI별 최종 검증 결과"* 를 담고 있다. **형식상 이미 시험 결과 문서다.**
 - **계획 문서는 최소 실물로 쓴다**: 항목의 원천이 위 검사 명령과 **배포 매트릭스**(rule 7 × mode 6)에 이미 있다.
-  🔴 **없는 것을 새로 만들지 않는다** — 이미 돌고 있는 검사를 적는 것부터 시작한다(체계 §3.6.1·§4.6.1).
+  **없는 것을 새로 만들지 않는다** — 이미 돌고 있는 검사를 적는 것부터 시작한다(체계 §3.6.1·§4.6.1).
 - **확신도**: 되풀이 판정은 **확인된 사실**(명령과 README 절차를 직접 확인). 계획 문서 분량은 **미확인**.
 
-#### 🔴 `pilot_agent_verification/walkthrough.md` 는 `Works/` 에 남긴다
+#### `pilot_agent_verification/walkthrough.md` 는 `Works/` 에 남긴다
 
 - **근거**: 그 문서 자체는 *"그때 확인했다"* 는 **일회성 보고**다(§3.6.1 판정 (1) = 아니오).
 - **다만**: 그 안의 **되풀이되는 항목**(스킬이 각 CLI 에서 실제로 호출되는가)은
@@ -212,7 +212,7 @@ bootstrap.ps1 ──(치환·병합)────▶ profiles/*.json · CLAUDE.te
 
 ---
 
-## 5. 🔴 외부 참조 — 가장 큰 위험
+## 5. 외부 참조 — 가장 큰 위험
 
 `documents/` 를 가리키는 파일이 **repo 안에만 20개**다.
 
@@ -227,17 +227,17 @@ wiki/concepts/… (4건)
 
 | 참조하는 곳 | 성격 |
 |---|---|
-| 작업공간 `CLAUDE.md` · `GEMINI.md` | 🔴 **자동 로드 파일**(원칙 [28]·변경이력) |
+| 작업공간 `CLAUDE.md` · `GEMINI.md` | **자동 로드 파일**(원칙 [28]·변경이력) |
 | `triangle_game/CLAUDE.md` · `documents/README.md` · `glossary.md` | 다른 저장소 |
 | `triangle_game/documents/Works/*` (4건) | 다른 저장소 |
-| `firebase_proj/documents/README.md` · `triangle_game/hosting/documents/README.md` | 🔴 **push-back 대상 sub repo** |
+| `firebase_proj/documents/README.md` · `triangle_game/hosting/documents/README.md` | **push-back 대상 sub repo** |
 | `session_handoff/2026-07-28_doc-system.md` | 작업공간 문서(git 밖) |
 
 - **결과**: 이 문서를 옮기면 **다른 저장소 3곳의 참조를 함께 고쳐야** 하고, sub repo 는 push-back 까지 필요하다.
 
 ---
 
-## 6. 🔴 착수 차단 요소
+## 6. 착수 차단 요소
 
 | # | 차단 | 해소 방법 |
 |---|---|---|
@@ -254,7 +254,7 @@ wiki/concepts/… (4건)
 | # | 쟁점 | 결정 | 결과 |
 |---|---|---|---|
 | 1 | `documentation_system.md` 이동 | **루트 유지** | 참조 수정 0건. 예외임을 `README.md` 와 체계 부록 A 에 명시 |
-| 2 | `typed_manifest_design.md` 위치 | 🔴 **체계를 고친다** | **v7.6** — 도구형에 `System_Design/` **조건부** 허용 |
+| 2 | `typed_manifest_design.md` 위치 | **체계를 고친다** | **v7.6** — 도구형에 `System_Design/` **조건부** 허용 |
 | 3 | 폐기·미결 문서 3건 | 권고안대로 | §7.3 |
 | 4 | `metrics.md` | **범위 밖** | 생성기가 먼저다 |
 
@@ -334,7 +334,7 @@ wiki/concepts/… (4건)
 - **A 를 권하는 근거**: `Reference/` 는 **갱신형**이라 수명주기가 맞다. 위치보다 수명주기가 어긋나는 편이 더 위험하다.
 - **다만 D 가 옳을 수도 있다**: 도구형이라도 **자체 아키텍처가 있는 프로젝트**는 존재한다.
   이 프로젝트가 그 첫 사례이고, `md_to_video`·`Dev_Wiki` 도 같은 문제를 만날 수 있다.
-- **확신도**: 🔴 **낮음** — 넷 중 어느 것도 명백히 옳지 않다. **사용자 판단이 필요하다.**
+- **확신도**: **낮음** — 넷 중 어느 것도 명백히 옳지 않다. **사용자 판단이 필요하다.**
 
 ### 결정 3: 폐기·미결 문서 2건을 어떻게 할 것인가
 
@@ -364,7 +364,7 @@ wiki/concepts/… (4건)
 
 | 단계 | 작업 | 주체 |
 |---|---|---|
-| 1 | **커밋 + 태그** `pre-doc-migration-ai-skills` | 🔴 **사용자** (`[3.11]`) |
+| 1 | **커밋 + 태그** `pre-doc-migration-ai-skills` | **사용자** (`[3.11]`) |
 | 2 | `documents/` → `documents_backup/` **복사** | AI |
 | 3 | 새 체계로 **재작성** (§3·§4) | AI |
 | 4 | **검증** — §9 | AI |
@@ -449,10 +449,10 @@ wiki/concepts/… (4건)
 
 | 항목 | 계획 | 실제 | 왜 |
 |---|---|---|---|
-| **frontmatter** | 언급 없음 | 🔴 **23건 추가** | 옮겨온 문서 대부분이 원래 갖고 있지 않았다. 체계 §4.2 위반 상태였다 |
+| **frontmatter** | 언급 없음 | **23건 추가** | 옮겨온 문서 대부분이 원래 갖고 있지 않았다. 체계 §4.2 위반 상태였다 |
 | `updated` 날짜 | — | **각 문서가 밝힌 날짜**를 썼다 | 오늘로 찍으면 **거짓**이 된다. 날짜가 없는 1건은 git 최초 커밋일(2026-06-14) |
 | `Guide/` | 만들 예정 없음 | **만들지 않았다** | 절차서 정본이 루트 `README.md` 와 각 `SKILL.md` 에 있다. 옮기면 두 벌이 된다(SSOT) |
-| `SyRS.md` | 최소 실물 | ✅ **최소 실물** — `README` §범위 밖에서 **경계 요구 6건**(SR-20~25)을 그대로 옮겼다 | 골격을 쓸 이유가 없었다 |
+| `SyRS.md` | 최소 실물 | ✅ **최소 실물** — `README` §범위 밖에서 **`boundary` 요구 6건**(SR-20~25)을 그대로 옮겼다 | 골격을 쓸 이유가 없었다 |
 
 ### 11.3 검증 결과
 
@@ -468,7 +468,7 @@ wiki/concepts/… (4건)
 `workspace_profile_portability/walkthrough.md` 가 `./task.md` 를 가리키고 있었다(개명으로 깨짐).
 **둘 다 검사기가 잡았다.** 손으로는 못 찾았을 자리다.
 
-### 11.4 🔴 손대지 않은 것 — 판단 근거
+### 11.4 손대지 않은 것 — 판단 근거
 
 외부 참조 **191건 중 29건만** 고쳤다. 나머지를 남긴 이유:
 

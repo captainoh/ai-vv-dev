@@ -12,12 +12,12 @@ status: reviewed
 - **선행 문서**: 동일 디렉터리의 `corrected_structure_and_maintainability.md`(실측 정정판), `unified_structure_report.md`(초안). 본 문서가 최신본이며 위 두 문서는 참조용으로 유지한다.
 
 ### 개정 이력 (최신이 위 — 규칙 [12])
-- **2026-07-31 (rev.24, Claude Opus 5)**: **적용기에 5번째 단계 「Output Style 배치」를 넣었다.** `profiles/claude/output-styles/*.md` → `~/.claude/output-styles/`. §13.2 의 흐름표(파일 6 ↔ 단계 4 → **파일 7 ↔ 단계 5**)·단계별 제약 표·§3 트리를 함께 고쳤다. 🔴 **왜 `CLAUDE.md` 가 아니라 별도 자리인가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 리마인더로 되돌려준다. 2026-07-31 실측에서 같은 세션의 `CLAUDE.md [3.6]` 규칙은 **누락**됐고 output style 지시는 **한 번도 새지 않았다** — 차이는 규칙의 중요도가 아니라 **재주입 여부**였다. 그래서 «매번 지켜야 하는 것»(출력 형식)은 이 자리에 둔다. 🔴 **2단계와 4단계는 짝이다** — 2단계가 `outputStyle` 에 **이름**을 쓰고 4단계가 그 이름의 **실물**을 놓는다. 하나만 돌면 **아무 오류 없이 기본 스타일로 되돌아간다**(SR-14 가 기록한 *"간접층은 실패를 조용히 통과시킨다"* 와 같은 구조) → `-Validate` 에 **실물 존재 확인**을 추가했다. 근거 측정: [answer_format_readability](../Analysis/answer_format_readability.md)(박제). 경위: [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) §2.2.
-- **2026-07-30 (rev.23, Claude Opus 5)**: 🔴 **같은 것을 한 문서 안에서 두 이름으로 부르고 있었다.** §1 실측 표는 `CLAUDE.md`·`GEMINI.md`·`AGENTS.md` 를 **「메모리/룰」**, §12 배포 매트릭스는 **똑같은 세 파일**을 **「directives」** 로 불렀다. §1 행 이름을 **`directives`(룰·지침)** 로 통일하고, 🔴 **«메모리라고 부르지 않는 이유» 각주**를 달았다 — 이 세 파일은 **세션 시작에 자동 로드되는 지침**이지 «기억»이 아니며([ADR-0002](../Decisions/0002_memory_asset_rename.md) 의 개명 근거가 그것이다), Claude 하네스가 스스로 쌓는 **자동 메모리**(`~/.claude/projects/<path>/memory/`)와 **다른 것**이다. 함께 **§7 마이그레이션 4단계의 `memory 조각` → `directives 조각`** 을 고쳤다. 🔴 **여기서 «계수의 신뢰성» 문제가 드러났다** — rev.18 이 *"총 **6곳**을 새 이름으로 고쳤다"* 고 적었으나 그 뒤 **세 번에 걸쳐 누락이 나왔다**: rev.21 이 §0 요약(7번째) · rev.23 이 §1 표(8번째)와 §7(9번째). **손으로 센 «몇 곳» 은 믿을 수 없다**(작업 원칙 `[21]`). 대응: **개명 작업에서는 계수를 적지 말고 grep 전수 결과를 근거로 남긴다** — 이 교훈은 [체계 §5.3 (b)](../documentation_system.md) v7.18 의 *"쓰기 전에 갈래를 세어 본다"* 와 같은 부류다. **개정 이력의 「메모리」 표기는 고치지 않았다** — 누적형 구역이며 그때의 사실이다.
-- **2026-07-30 (rev.22, Claude Opus 5)**: 🔴 **§3 은 파일을 나열하고 §13.2 는 단계를 나열하는데 «둘이 이어지지 않았다».** §13.2 의 4단계 표에 `settings.patch.json`·`servers.yaml`·`CLAUDE.template.md` 가 **한 번도 나오지 않았다**(grep 0건) — 각 단계는 *"어디에 쓰나"*(출력)만 적고 **«무엇을 읽나»(입력)를 적지 않았다.** 제3자는 §3 에서 파일을 보고 §13.2 에서 단계를 보지만 **`settings.local.patch.json` 이 몇 번 단계에서 쓰이는지 알 수 없었다.** → **§13.2 에 「무엇이 어느 단계로 가나」 흐름표 신설**(입력 → 단계 → 출력 → 제약). 🔴 **파일 6개 ↔ 단계 4개로 개수가 맞지 않는다** — `memory_policy.md`(읽기 전용 규약)와 `README.md`(「왜 적용인가」 정본)는 **적용 동작이 없다.** 그 사실이 어디에도 없어 *"6단계겠지"* 로 오해할 여지가 있었다. 함께 **§3 트리에서 `profiles/README.md` 누락을 정정**했다(rev.21 이 6파일 중 **5개만** 적었고, 빠진 그것이 하필 **경계 설명의 정본**이었다) + 각 파일에 `[적용 N]` 단계 표시. 🔴 **「무엇을 담는가」는 넣지 않았다** — 그것은 [`profiles/README.md`](../../profiles/README.md) §구성 이 갖는다. **축이 다르다**: 그쪽은 **경로** 순으로 *"이 파일이 무엇인가"*, 이 표는 **단계** 순으로 *"입력이 어디로 가나"*. 내용을 옮기면 **8번째 중복**이 된다. 🔴 **새 절을 만들지 않고 §13.2 «안»에 넣었다** — `glossary`(§13.3)·루트 `README`(§13.6)가 하위 절을 참조하고 있어 번호를 밀면 끊어진다. 원천: [workspace_profile_portability §4.2](../Works/workspace_profile_portability/implementation_plan.md) — 다만 그 트리의 **자산 라벨 `(B)(J)(H)` 는 옮기지 않았다.** 그것은 **박제 스냅샷(§2.1)의 행 번호**이므로 갱신형 설계도로 오면 **뜻을 알기 위해 개발 기록을 읽어야** 한다.
-- **2026-07-30 (rev.21, Claude Opus 5)**: 🔴 **이 설계도는 절반이었다 — «적용기»가 한 번도 나오지 않았다**(`profile_layer_upstream`). `profiles`·`bootstrap_profile` grep 결과 **0건**. §1~§12 는 전부 배포기(`install.ps1`) 이야기이고, 실행 경로가 둘이라는 사실이 설계도에 없었다. **§13 신설** — 배포기↔적용기 구조 대비 · 적용 4단계와 각 단계의 설계 제약 · **규약 3층** · **마커 2종**의 근거 · **치환 순서 제약**(YAML 은 파싱 «후») · 멱등 장치 2개 · 검증 상태(V8·V9 미완). **담지 않은 것** — *"왜 배포가 아닌가"*(→ [`profiles/README.md`](../../profiles/README.md)) · 절차(→ [`Guide/install.md`](../Guide/install.md)) · 이식 제외(→ [`SyRS §3`](../SyRS/SyRS.md)). 🔴 **§3 디렉터리 구조에서 실재하는 항목 6개가 빠져 있었다** — `profiles/`·`scripts/`·`packaging/`·`documents/`·`CLAUDE.md`·`local.config.example.yaml`, 그리고 `install/` 은 **4파일 중 2개만** 적혀 있었다(`bootstrap_profile.ps1`·`sync_all.ps1` 누락). §4 는 **배포 모드가 6종인데 5종만** 있었다 — **`none` 행과 `profiles` 규칙을 추가**했다. 🔴 **`none` 누락이 `profiles/` 누락의 원인이다** — *"배포되지 않는 자산"* 이라는 범주가 표에 없어 그것을 적을 자리도 없었다. **§0 요약의 `Memory` 를 `Directives` 로 정정**(rev.18 이 6곳을 고칠 때 놓친 7번째). 요구 쪽 반영은 [`SyRS`](../SyRS/SyRS.md) SR-08·09·14~16.
-- **2026-07-30 (rev.20, Claude Opus 5)**: **§2·§9·§10·§11·§12 에서 «설계가 아닌 것»을 각자의 정본으로 보냈다** (`sdd_decomposition` 3단계). **605행 → 385행**(-36% · 63 KB → 35 KB). 🔴 **이 문서에 5종이 섞여 있었다** — ADR(§2·§11·§12.1·§12.3) · 경계(§9) · Reference(§10.1) · 시험 결과(§10.3·§12.3.1) · 절차(§10.4). 보낸 곳: **ADR-0003~0006** 신설 · 경계 → [`SyRS §3`](../SyRS/SyRS.md) · 실측 자료 → [`Reference/`](../Reference/codex_structure.md) · 검증 결과 → [`results/2026-06-14.md`](../Integration_Test/results/2026-06-14.md). **삭제한 것** — §10.1 은 `Reference/` 와 중복이며 그 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../Decisions/0005_codex_agent_toml.md) 가 TOML 로 정정한 낡은 정보**였다. §10.3·§10.4 는 `results` 가 이미 대체했다(그쪽 §3.1 이 *"§10.4 전부 완료"*). §12.2 는 `codex_structure.md` 와 중복. **남긴 것** — 구조(§3)·스키마(§4)·Workflow 설계 관점(§5)·버전관리(§6)·마이그레이션(§7)·한계(§8)·**호환성 판정(§10.1)**·`copy` 모드와 transform 정책(§11)·**배포 매트릭스(§12.5→§12)**. 🔴 **§12 매트릭스의 자산명을 `memory` → `directives` 로 정정**했다([ADR-0002](../Decisions/0002_memory_asset_rename.md) 미반영분). 원문자 `④⑤⑥` 는 ADR 로 옮길 때 `(4)(5)(6)` 으로 고쳤다(§0.1).
-- **2026-07-30 (rev.19, Claude Opus 5)**: **§5 Workflow 를 `Guide/` 로 넘기고 설계 관점만 남겼다** (`guide_extraction` 3단계). **199행 → 67행**(문서 736 → 604행 · 73 KB → 62 KB). 🔴 **이 절은 SDD 가 담을 것이 아니었다** — 절차이며, 그 목록 중 **재배포 트리거 5항목은 저장소 루트 `README.md` 와 문자 그대로 중복**되어 `ADR-0002` 개명에서 **양쪽을 다 고쳐야 했다**. 남긴 것은 넷이다 — (1) **필수 패키지의 근거**(코드 추적용. 설치 명령은 Guide) (2) **`install.ps1` 내부 동작·스위치**(배포기가 무엇을 하는가) (3) **transform 단방향 원칙** (4) **신규 CLI 추가의 설계상 고려사항** — 🔴 *"스키마를 고치지 않아도 되는가"* 는 §2.4 타입형 manifest 채택의 **검증 기준**이므로 설계에 남는다. 정본: [Guide/install.md](../Guide/install.md) · [workflow.md](../Guide/workflow.md) · [verify.md](../Guide/verify.md). 옮기다 흘린 `local.config.yaml` 생성 단계는 Guide 에 보충했다.
+- **2026-07-31 (rev.24, Claude Opus 5)**: **적용기에 5번째 단계 「Output Style 배치」를 넣었다.** `profiles/claude/output-styles/*.md` → `~/.claude/output-styles/`. §13.2 의 흐름표(파일 6 ↔ 단계 4 → **파일 7 ↔ 단계 5**)·단계별 제약 표·§3 트리를 함께 고쳤다. **왜 `CLAUDE.md` 가 아니라 별도 자리인가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 리마인더로 되돌려준다. 2026-07-31 실측에서 같은 세션의 `CLAUDE.md [3.6]` 규칙은 **누락**됐고 output style 지시는 **한 번도 새지 않았다** — 차이는 규칙의 중요도가 아니라 **재주입 여부**였다. 그래서 «매번 지켜야 하는 것»(출력 형식)은 이 자리에 둔다. **2단계와 4단계는 짝이다** — 2단계가 `outputStyle` 에 **이름**을 쓰고 4단계가 그 이름의 **실물**을 놓는다. 하나만 돌면 **아무 오류 없이 기본 스타일로 되돌아간다**(SR-14 가 기록한 *"간접층은 실패를 조용히 통과시킨다"* 와 같은 구조) → `-Validate` 에 **실물 존재 확인**을 추가했다. 근거 측정: [answer_format_readability](../Analysis/answer_format_readability.md)(박제). 경위: [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) §2.2.
+- **2026-07-30 (rev.23, Claude Opus 5)**: **같은 것을 한 문서 안에서 두 이름으로 부르고 있었다.** §1 실측 표는 `CLAUDE.md`·`GEMINI.md`·`AGENTS.md` 를 **「메모리/룰」**, §12 배포 매트릭스는 **똑같은 세 파일**을 **「directives」** 로 불렀다. §1 행 이름을 **`directives`(룰·지침)** 로 통일하고, **«메모리라고 부르지 않는 이유» 각주**를 달았다 — 이 세 파일은 **세션 시작에 자동 로드되는 지침**이지 «기억»이 아니며([ADR-0002](../Decisions/0002_memory_asset_rename.md) 의 개명 근거가 그것이다), Claude 하네스가 스스로 쌓는 **자동 메모리**(`~/.claude/projects/<path>/memory/`)와 **다른 것**이다. 함께 **§7 마이그레이션 4단계의 `memory 조각` → `directives 조각`** 을 고쳤다. **여기서 «계수의 신뢰성» 문제가 드러났다** — rev.18 이 *"총 **6곳**을 새 이름으로 고쳤다"* 고 적었으나 그 뒤 **세 번에 걸쳐 누락이 나왔다**: rev.21 이 §0 요약(7번째) · rev.23 이 §1 표(8번째)와 §7(9번째). **손으로 센 «몇 곳» 은 믿을 수 없다**(작업 원칙 `[21]`). 대응: **개명 작업에서는 계수를 적지 말고 grep 전수 결과를 근거로 남긴다** — 이 교훈은 [체계 §5.3 (b)](../documentation_system.md) v7.18 의 *"쓰기 전에 갈래를 세어 본다"* 와 같은 부류다. **개정 이력의 「메모리」 표기는 고치지 않았다** — 누적형 구역이며 그때의 사실이다.
+- **2026-07-30 (rev.22, Claude Opus 5)**: **§3 은 파일을 나열하고 §13.2 는 단계를 나열하는데 «둘이 이어지지 않았다».** §13.2 의 4단계 표에 `settings.patch.json`·`servers.yaml`·`CLAUDE.template.md` 가 **한 번도 나오지 않았다**(grep 0건) — 각 단계는 *"어디에 쓰나"*(출력)만 적고 **«무엇을 읽나»(입력)를 적지 않았다.** 제3자는 §3 에서 파일을 보고 §13.2 에서 단계를 보지만 **`settings.local.patch.json` 이 몇 번 단계에서 쓰이는지 알 수 없었다.** → **§13.2 에 「무엇이 어느 단계로 가나」 흐름표 신설**(입력 → 단계 → 출력 → 제약). **파일 6개 ↔ 단계 4개로 개수가 맞지 않는다** — `memory_policy.md`(읽기 전용 규약)와 `README.md`(「왜 적용인가」 정본)는 **적용 동작이 없다.** 그 사실이 어디에도 없어 *"6단계겠지"* 로 오해할 여지가 있었다. 함께 **§3 트리에서 `profiles/README.md` 누락을 정정**했다(rev.21 이 6파일 중 **5개만** 적었고, 빠진 그것이 하필 **`boundary` 설명의 정본**이었다) + 각 파일에 `[적용 N]` 단계 표시. **「무엇을 담는가」는 넣지 않았다** — 그것은 [`profiles/README.md`](../../profiles/README.md) §구성 이 갖는다. **축이 다르다**: 그쪽은 **경로** 순으로 *"이 파일이 무엇인가"*, 이 표는 **단계** 순으로 *"입력이 어디로 가나"*. 내용을 옮기면 **8번째 중복**이 된다. **새 절을 만들지 않고 §13.2 «안»에 넣었다** — `glossary`(§13.3)·루트 `README`(§13.6)가 하위 절을 참조하고 있어 번호를 밀면 끊어진다. 원천: [workspace_profile_portability §4.2](../Works/workspace_profile_portability/implementation_plan.md) — 다만 그 트리의 **자산 라벨 `(B)(J)(H)` 는 옮기지 않았다.** 그것은 **박제 스냅샷(§2.1)의 행 번호**이므로 갱신형 설계도로 오면 **뜻을 알기 위해 개발 기록을 읽어야** 한다.
+- **2026-07-30 (rev.21, Claude Opus 5)**: **이 설계도는 절반이었다 — «적용기»가 한 번도 나오지 않았다**(`profile_layer_upstream`). `profiles`·`bootstrap_profile` grep 결과 **0건**. §1~§12 는 전부 배포기(`install.ps1`) 이야기이고, 실행 경로가 둘이라는 사실이 설계도에 없었다. **§13 신설** — 배포기↔적용기 구조 대비 · 적용 4단계와 각 단계의 설계 제약 · **규약 3층** · **마커 2종**의 근거 · **치환 순서 제약**(YAML 은 파싱 «후») · 멱등 장치 2개 · 검증 상태(V8·V9 미완). **담지 않은 것** — *"왜 배포가 아닌가"*(→ [`profiles/README.md`](../../profiles/README.md)) · 절차(→ [`Guide/install.md`](../Guide/install.md)) · 이식 제외(→ [`SyRS §3`](../SyRS/SyRS.md)). **§3 디렉터리 구조에서 실재하는 항목 6개가 빠져 있었다** — `profiles/`·`scripts/`·`packaging/`·`documents/`·`CLAUDE.md`·`local.config.example.yaml`, 그리고 `install/` 은 **4파일 중 2개만** 적혀 있었다(`bootstrap_profile.ps1`·`sync_all.ps1` 누락). §4 는 **배포 모드가 6종인데 5종만** 있었다 — **`none` 행과 `profiles` 규칙을 추가**했다. **`none` 누락이 `profiles/` 누락의 원인이다** — *"배포되지 않는 자산"* 이라는 범주가 표에 없어 그것을 적을 자리도 없었다. **§0 요약의 `Memory` 를 `Directives` 로 정정**(rev.18 이 6곳을 고칠 때 놓친 7번째). 요구 쪽 반영은 [`SyRS`](../SyRS/SyRS.md) SR-08·09·14~16.
+- **2026-07-30 (rev.20, Claude Opus 5)**: **§2·§9·§10·§11·§12 에서 «설계가 아닌 것»을 각자의 정본으로 보냈다** (`sdd_decomposition` 3단계). **605행 → 385행**(-36% · 63 KB → 35 KB). **이 문서에 5종이 섞여 있었다** — ADR(§2·§11·§12.1·§12.3) · `boundary`(§9) · Reference(§10.1) · 시험 결과(§10.3·§12.3.1) · 절차(§10.4). 보낸 곳: **ADR-0003~0006** 신설 · `boundary` → [`SyRS §3`](../SyRS/SyRS.md) · 실측 자료 → [`Reference/`](../Reference/codex_structure.md) · 검증 결과 → [`results/2026-06-14.md`](../Integration_Test/results/2026-06-14.md). **삭제한 것** — §10.1 은 `Reference/` 와 중복이며 그 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../Decisions/0005_codex_agent_toml.md) 가 TOML 로 정정한 낡은 정보**였다. §10.3·§10.4 는 `results` 가 이미 대체했다(그쪽 §3.1 이 *"§10.4 전부 완료"*). §12.2 는 `codex_structure.md` 와 중복. **남긴 것** — 구조(§3)·스키마(§4)·Workflow 설계 관점(§5)·버전관리(§6)·마이그레이션(§7)·한계(§8)·**호환성 판정(§10.1)**·`copy` 모드와 transform 정책(§11)·**배포 매트릭스(§12.5→§12)**. **§12 매트릭스의 자산명을 `memory` → `directives` 로 정정**했다([ADR-0002](../Decisions/0002_memory_asset_rename.md) 미반영분). 원문자 `④⑤⑥` 는 ADR 로 옮길 때 `(4)(5)(6)` 으로 고쳤다(§0.1).
+- **2026-07-30 (rev.19, Claude Opus 5)**: **§5 Workflow 를 `Guide/` 로 넘기고 설계 관점만 남겼다** (`guide_extraction` 3단계). **199행 → 67행**(문서 736 → 604행 · 73 KB → 62 KB). **이 절은 SDD 가 담을 것이 아니었다** — 절차이며, 그 목록 중 **재배포 트리거 5항목은 저장소 루트 `README.md` 와 문자 그대로 중복**되어 `ADR-0002` 개명에서 **양쪽을 다 고쳐야 했다**. 남긴 것은 넷이다 — (1) **필수 패키지의 근거**(코드 추적용. 설치 명령은 Guide) (2) **`install.ps1` 내부 동작·스위치**(배포기가 무엇을 하는가) (3) **transform 단방향 원칙** (4) **신규 CLI 추가의 설계상 고려사항** — *"스키마를 고치지 않아도 되는가"* 는 §2.4 타입형 manifest 채택의 **검증 기준**이므로 설계에 남는다. 정본: [Guide/install.md](../Guide/install.md) · [workflow.md](../Guide/workflow.md) · [verify.md](../Guide/verify.md). 옮기다 흘린 `local.config.yaml` 생성 단계는 Guide 에 보충했다.
 - **2026-07-30 (rev.18, Claude Opus 5)**: **자산 `memory` → `directives` 개명 반영**. manifest 자산 `id`·`src`·`overlay` 와 디렉터리 트리(§구조)·배포 모드 표(`merge-block` 사용 자산)·재배포 트리거 목록·Claude 행 각주 총 **6곳**을 새 이름으로 고쳤다. 개명 근거는 충돌이 아니라 **이름-내용 불일치** — 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다([ADR-0002](../Decisions/0002_memory_asset_rename.md)). **설계 자체는 바뀌지 않았다**(자산 종류·mode·배포 대상 동일) — 바뀐 것은 이름뿐이다. 검증: `install.ps1 -DryRun` 이 `rule 'directives' (mode=merge-block)` 로 **같은 3 CLI 대상**(AGENTS.md·GEMINI.md·CLAUDE.md)을 잡고 `-Validate` 통과.
 - **2026-06-22 (rev.17, Claude Code Opus 4.8)**: **Claude 플러그인 로딩 모델 정정 — "스냅샷"→"directory 소스 라이브 로딩"**. 재검증(2026-06-22) 결과 rev.7~16의 "로컬 마켓플레이스=스냅샷 복사, 편집 시 `marketplace update`+재설치 필요" 결론이 **사실 오류**로 확정. 근거: `~/.claude/settings.json`의 `extraKnownMarketplaces.ai-agent-skills` 소스 타입이 **`directory`**(repo 절대경로) → Claude가 **라이브 repo 폴더를 직접 스캔**. 실측: 6/20 추가된 `wiki-consult`(version 0.2.0)가 6/22 세션에 description 본문까지 로딩됨에도 6/14 설치 캐시(`plugins/cache/.../0.1.0/skills/`)에는 폴더 자체가 부재 → 로딩이 캐시가 아닌 라이브 디렉터리에서 이뤄짐을 증명(콘텐츠·버전 모두 라이브 우선). **정정 결론**: 신규 스킬·기존 스킬 내용 편집 모두 **`/reload-plugins`(또는 새 세션)만으로 반영**되며 `marketplace update`·재설치·install.ps1 불필요. 단 **새 머신 최초 1회** `/plugin marketplace add`+`/plugin install`은 여전히 필요(settings.json은 repo 밖이라 git 미동기화). §5.1.1(A)·§5.2(통합 case 표 신설)·§5.5·§10.4.3 정정.
 - **2026-06-15 (rev.16, Claude Code Opus 4.8)**: **§5.0 사전 설치 패키지(Prerequisites) 신설**. repo 실측 의존성 기반으로 정리 — 필수(Git / PowerShell 5.1+·pwsh / **powershell-yaml**[install.ps1 필수] / Python 3 / mac·linux는 bash+**yq**[install.sh 필수]), 대상 AI CLI 최소 1개(local.config `enabled` 기준), 선택(pandoc·python-pptx = pandoc-slide-optimizer 전용, 미설치 시 graceful). winget/Homebrew **설치 예 + 확인 명령** 포함(§5.0.1~5.0.3 **Windows·macOS 양쪽** 예시 — Node.js winget/brew, pandoc winget/brew 등). 근거=`install.ps1`(`#requires 5.1`·powershell-yaml 가드)·`install.sh`(yq)·각 스킬 `SKILL.md`/스크립트.
@@ -62,7 +62,7 @@ status: reviewed
 | **directives**(룰·지침) | `CLAUDE.md` | `GEMINI.md` | `AGENTS.md` |
 | 설정 | `settings.json`(JSON) | gemini settings | `config.toml`(TOML) |
 
-> 🔴 **이 행을 «메모리» 라고 부르지 않는다** (2026-07-30 정정).
+> **이 행을 «메모리» 라고 부르지 않는다** (2026-07-30 정정).
 > 이 세 파일은 **세션 시작에 자동 로드되는 지침**이지 «기억»이 아니다 — [ADR-0002](../Decisions/0002_memory_asset_rename.md) 가 개명한 근거가 그것이다.
 > Claude 하네스가 스스로 쌓는 **자동 메모리**(`~/.claude/projects/<path>/memory/`)와 **다른 것**이다
 > → 두 뜻의 구별은 [`Reference/claude_memory_system.md`](../Reference/claude_memory_system.md).
@@ -76,7 +76,7 @@ status: reviewed
 
 ---
 
-## 2. 설계 결정과 근거 — 🔴 `Decisions/` 가 정본이다
+## 2. 설계 결정과 근거 — `Decisions/` 가 정본이다
 
 **결정과 버린 대안은 여기 쓰지 않는다**(체계 §3.3: SDD 는 갱신형, 결정은 박제).
 설계가 바뀌어 본문을 덮어쓰면 **옛 결정 이유가 함께 지워진다.**
@@ -93,7 +93,7 @@ status: reviewed
 | 무엇 | 정본 |
 |---|---|
 | 글로벌 폴더 직접 편집 금지 — **불변식** | `ai_agent_skills/CLAUDE.md` §1 |
-| 설정 파일 동기화 제외 · 외부 플러그인 비포함 — **경계** | [`SyRS §3`](../SyRS/SyRS.md) SR-20 · SR-25 |
+| 설정 파일 동기화 제외 · 외부 플러그인 비포함 — **`boundary`** | [`SyRS §3`](../SyRS/SyRS.md) SR-20 · SR-25 |
 
 ---
 
@@ -240,16 +240,16 @@ rules:
 | `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
 | `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
 | `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
-| **`none`** | 🔴 **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **§13**) | 불필요 |
+| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **§13**) | 불필요 |
 
-> 🔴 **`none` 은 «선언하지 않은 것» 과 다르다.**
+> **`none` 은 «선언하지 않은 것» 과 다르다.**
 > 선언에서 빼면 *"등록을 잊었나"* 와 구별되지 않는다.
 > `mode: none` 은 **«배포하지 않기로 결정했다»** 를 기계가 읽을 수 있게 남긴 것이다 —
 > `-Validate` 가 미등록 자산을 찾을 때 이 항목을 **누락으로 오탐하지 않는** 근거가 된다.
 
 ---
 
-## 5. Workflow — 🔴 절차는 `Guide/` 가 정본이다
+## 5. Workflow — 절차는 `Guide/` 가 정본이다
 
 **v7.13 이후 절차의 정본은 [`documents/Guide/`](../Guide/install.md) 다.**
 이 절에는 **설계 관점에서만 의미가 있는 것**을 남긴다 — 절차를 여기 다시 적으면 두 벌이 된다(체계 §4.3).
@@ -314,7 +314,7 @@ pwsh install/install.ps1
 | `SKILL.md` 표준을 따른다 | 기존 rule 의 `map` 에 **한 줄 추가로 끝난다** |
 | 포맷이 다르다 | `adapters/<handler>` + `transform` rule 1개 — **스키마는 바뀌지 않는다** |
 
-> 🔴 **이것이 타입형 manifest 의 검증 기준이다.** 새 CLI 를 붙일 때
+> **이것이 타입형 manifest 의 검증 기준이다.** 새 CLI 를 붙일 때
 > **manifest 스키마를 고치지 않아도 되는가** — §2.4 에서 기각한 평면 경로표는 매번 고쳐야 했다.
 
 ---
@@ -350,9 +350,9 @@ pwsh install/install.ps1
 | transform 비결정성 | LLM 핸들러 산출물 변동 | 단방향·git 커밋·diff 리뷰로 고정 |
 | Codex `/subagents` 커스텀 에이전트 미표시 | `~/.codex/agents/*.toml` 배포는 정상이나 `/subagents` UI에 미노출(원인 미진단, §10.4.5) | 현재는 `Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml"`로 확인. 진단 보류(트랙2) |
 
-## 9. 범위 밖 (Non-Goals) — 🔴 `SyRS` 가 정본이다
+## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다
 
-경계 진술은 **요구 문서**가 갖는다 → [`SyRS §3`](../SyRS/SyRS.md) **SR-20 ~ SR-26**.
+`boundary` 진술은 **요구 문서**가 갖는다 → [`SyRS §3`](../SyRS/SyRS.md) **SR-20 ~ SR-26**.
 
 여기 다시 적지 않는다 — 2026-07-30 대조에서 이 절의 3항목이 **SR-20·22·25 와 전부 중복**임이 확인됐다.
 
@@ -360,7 +360,7 @@ pwsh install/install.ps1
 
 ## 10. CLI별 호환성 판정
 
-> 🔴 **실측 자료와 검증 결과는 여기 없다** (2026-07-30 정리).
+> **실측 자료와 검증 결과는 여기 없다** (2026-07-30 정리).
 >
 > | 무엇 | 정본 |
 > |---|---|
@@ -408,7 +408,7 @@ pwsh install/install.ps1
 
 ## 12. 배포 매트릭스 — 현재 설계
 
-> 🔴 **조사 기록·기각된 대안은 여기 없다** (2026-07-30 정리).
+> **조사 기록·기각된 대안은 여기 없다** (2026-07-30 정리).
 >
 > | 무엇 | 정본 |
 > |---|---|
@@ -452,45 +452,45 @@ pwsh install/install.ps1
 | 결과 확인 | 파일이 그 자리에 있나 | 설정 **키**가 있나 · MCP 가 **연결되나** |
 | 왜 나뉘나 | — | 놓기만 해선 반영되지 않는 자산이 있다 (SR-08) |
 
-🔴 **한쪽으로 합치지 않은 이유**: 적용기는 **되돌리기 어려운 일**(남의 설정 파일 병합, 외부 명령 실행)을 한다.
+**한쪽으로 합치지 않은 이유**: 적용기는 **되돌리기 어려운 일**(남의 설정 파일 병합, 외부 명령 실행)을 한다.
 배포기는 자산을 지우고 다시 깔면 복구된다. **위험 등급이 다른 것을 한 명령에 묶으면 `-DryRun` 의 뜻이 흐려진다.**
 
 ### 13.2 적용 5단계와 각 단계의 설계 제약
 
 #### 무엇이 어느 단계로 가나 — **파일 7개 ↔ 단계 5개**
 
-🔴 **개수가 맞지 않는다.** 파일 둘은 **적용 동작이 없다** — 이것을 모르면 *"7단계겠지"* 로 오해한다.
+**개수가 맞지 않는다.** 파일 둘은 **적용 동작이 없다** — 이것을 모르면 *"7단계겠지"* 로 오해한다.
 
 | 입력 (`profiles/`) | 단계 | 출력 | 제약 |
 |---|:--:|---|---|
 | `claude/settings.patch.json` | **1** | `~/.claude/settings.json` | **patch 병합** — 전체 복사 금지 |
 | `claude/settings.local.patch.json` | **2** | `<workspace>/.claude/settings.local.json` | **작업공간 단위** 값이라 전역과 섞지 않는다 |
 | `workspace/CLAUDE.template.md` | **3** | `<workspace>/CLAUDE.md` **·** `GEMINI.md` | **마커 구간만** · **2개 파일 동시**(SR-09) |
-| `claude/output-styles/*.md` | **4** | `~/.claude/output-styles/` | **전체 파일 교체**(마커 없음) · 🔴 **이름만 가리키고 실물이 없으면 조용히 기본값으로 돌아간다** |
+| `claude/output-styles/*.md` | **4** | `~/.claude/output-styles/` | **전체 파일 교체**(마커 없음) · **이름만 가리키고 실물이 없으면 조용히 기본값으로 돌아간다** |
 | `mcp/servers.yaml` | **5** | `claude mcp add` **실행** | `enabled: false` 는 **건너뛴다** |
-| `memory_policy.md` | — | 🔴 **없음** | **읽기 전용 규약** — 사람이 읽는다 |
-| `README.md` | — | 🔴 **없음** | 「왜 적용인가」의 **정본**([`profiles/README.md`](../../profiles/README.md)) |
+| `memory_policy.md` | — | **없음** | **읽기 전용 규약** — 사람이 읽는다 |
+| `README.md` | — | **없음** | 「왜 적용인가」의 **정본**([`profiles/README.md`](../../profiles/README.md)) |
 
 > **4단계와 2단계는 짝이다 (2026-07-31).** 2단계가 `outputStyle` 에 **이름**을 쓰고
 > 4단계가 그 이름의 **실물**을 놓는다. 둘 중 하나만 돌면 **아무 오류 없이 기본 스타일로 돌아간다** —
 > SR-14 가 기록한 *"간접층은 실패를 조용히 통과시킨다"* 와 같은 구조라, `-Validate` 가 **실물 존재를 함께 확인**한다.
 
 > **각 파일이 «무엇을 담는가» 는 여기 적지 않는다** → [`profiles/README.md`](../../profiles/README.md) §구성.
-> 🔴 **축이 다르다** — 그 문서는 **경로** 순으로 *"이 파일이 무엇인가"* 에 답하고,
+> **축이 다르다** — 그 문서는 **경로** 순으로 *"이 파일이 무엇인가"* 에 답하고,
 > 이 표는 **단계** 순으로 *"입력이 어디로 가나"* 에 답한다. 내용을 여기 옮기면 두 벌이 된다.
 
 #### 단계별 설계 제약
 
 `0` 은 사전 점검이므로 번호 밖이다.
 
-| 단계 | 무엇 | 🔴 설계 제약 |
+| 단계 | 무엇 | 설계 제약 |
 |---|---|---|
 | **0** | 사전 점검 | PowerShell 7 을 **명시 요구**(`#requires`) — JSON 병합에 `-AsHashtable`(6.0+)이 필요하다. 5.1 에서 `PSCustomObject` 를 재귀 병합하는 코드는 길고 깨지기 쉬워 **실패를 이른 시점으로 당긴다**(SR-12) |
-| **1** | 전역 설정 | `~/.claude/settings.json` 에 **patch 병합**. 🔴 `~/.claude.json` 은 **직접 쓰지 않는다** — `machineID`·`userID`·`oauthAccount` 가 같은 파일에 있어 오염 위험(SR-20) |
+| **1** | 전역 설정 | `~/.claude/settings.json` 에 **patch 병합**. `~/.claude.json` 은 **직접 쓰지 않는다** — `machineID`·`userID`·`oauthAccount` 가 같은 파일에 있어 오염 위험(SR-20) |
 | **2** | 작업공간 설정 | `<workspace>/.claude/settings.local.json` — **작업공간 단위** 값(출력 스타일)이라 전역과 섞지 않는다 |
 | **3** | 작업 원칙 | **merge-block 주입**, 대상 **2개 파일**(`CLAUDE.md`·`GEMINI.md`) — SR-09. 최초 실행에만 **사용자 소유 뼈대**(변경이력·부록 A)를 만들고 이후엔 마커 구간만 교체 |
-| **4** | Output Style | 🔴 **왜 `CLAUDE.md` 가 아닌가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 되돌려준다. 형식 규칙처럼 **매번 지켜야 하는 것**은 재주입되는 자리에 두어야 감쇠하지 않는다 |
-| **5** | MCP | 🔴 반드시 `claude mcp add` **명령을 경유**한다. `enabled: false` 인 선언은 **건너뛴다** — 장치 종속 값이 필요한 서버는 사용자가 직접 등록(SR-24) |
+| **4** | Output Style | **왜 `CLAUDE.md` 가 아닌가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 되돌려준다. 형식 규칙처럼 **매번 지켜야 하는 것**은 재주입되는 자리에 두어야 감쇠하지 않는다 |
+| **5** | MCP | 반드시 `claude mcp add` **명령을 경유**한다. `enabled: false` 인 선언은 **건너뛴다** — 장치 종속 값이 필요한 서버는 사용자가 직접 등록(SR-24) |
 | 끝 | 잔여 안내 | 슬래시 명령은 CLI 세션 안에서만 동작해 **스크립트가 실행할 수 없다** → 목록으로 알린다(SR-16) |
 
 **옵션**: `-WorkspaceRoot`(필수) · `-DryRun` · `-SkipMcp`(SR-15) · `-Validate`(SR-13).
@@ -505,7 +505,7 @@ pwsh install/install.ps1
 | **작업공간** `profiles/workspace/CLAUDE.template.md` | 전문 | 이 작업공간 세션 | 길어도 된다 |
 | **repo** 각 프로젝트 `CLAUDE.md` | 프로젝트 고유 | 그 저장소 작업 | 그 프로젝트 것만 |
 
-🔴 **전문을 전역에 두면 모든 세션이 그 비용을 낸다.**
+**전문을 전역에 두면 모든 세션이 그 비용을 낸다.**
 반대로 전역에 아무것도 없으면 작업공간 밖에서 규약이 사라진다.
 그래서 **전역은 «있다는 것을 알리는» 요약**이고, 전문은 작업공간 층이 갖는다.
 
@@ -518,7 +518,7 @@ pwsh install/install.ps1
 | `# >>> ai_agent_skills >>>` | **전역** 규약 (`directives`) | 주석 기호 — 대상 파일이 여러 형식 |
 | `<!-- >>> ai_agent_skills profile >>> -->` | **작업공간** 작업 원칙 | HTML 주석 — 마크다운에서 **화면에 보이지 않는다** |
 
-🔴 **일부러 다르게 뒀다.** 같으면 두 배포 경로가 **서로의 구간을 자기 것으로 오인해 덮어쓴다.**
+**일부러 다르게 뒀다.** 같으면 두 배포 경로가 **서로의 구간을 자기 것으로 오인해 덮어쓴다.**
 
 ### 13.5 치환 순서 제약 — 형식마다 다르다
 
@@ -526,7 +526,7 @@ pwsh install/install.ps1
 
 | 대상 | 치환 시점 | 왜 |
 |---|---|---|
-| **YAML** | 🔴 **파싱한 «뒤»** — 자료구조 순회 | 텍스트 단계에서 Windows 경로를 끼우면 그 값이 **YAML 문법으로 해석된다.** `"C:\Users\..."` 의 `\U` 가 8자리 유니코드 이스케이프로 읽혀 파싱이 깨진다(실제 발생) |
+| **YAML** | **파싱한 «뒤»** — 자료구조 순회 | 텍스트 단계에서 Windows 경로를 끼우면 그 값이 **YAML 문법으로 해석된다.** `"C:\Users\..."` 의 `\U` 가 8자리 유니코드 이스케이프로 읽혀 파싱이 깨진다(실제 발생) |
 | **JSON** | 텍스트 단계에서 가능 | 치환 함수가 백슬래시를 `\\` 로 이스케이프해 같은 함정을 피한다 |
 | **마크다운** | 텍스트 단계 | 문법 해석이 없다 |
 
@@ -543,7 +543,7 @@ pwsh install/install.ps1
 | | 무엇 | 상태 |
 |---|---|---|
 | V1~V7 | 병합·주입·치환·멱등 | 🟢 통과 |
-| **V8** | **음성 검증** — 이식하지 않기로 한 것이 넘어가지 않는가 | 🔴 **미완 — 새 장치가 필요하다** |
-| **V9** | 새 장치에서 규약이 실제로 로드되는가 | 🔴 **미완 — 새 장치가 필요하다** |
+| **V8** | **음성 검증** — 이식하지 않기로 한 것이 넘어가지 않는가 | **미완 — 새 장치가 필요하다** |
+| **V9** | 새 장치에서 규약이 실제로 로드되는가 | **미완 — 새 장치가 필요하다** |
 
 세부는 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) 가 갖는다.

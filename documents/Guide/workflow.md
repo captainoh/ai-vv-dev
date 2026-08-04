@@ -10,11 +10,11 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"고친 것을 어떻게 각 CLI 에 반영하나"* |
-| **답하지 않는 것** | 🔴 **왜 CLI 마다 방식이 다른가** — [설계 문서](../System_Design/typed_manifest_design.md) 가 정본 |
+| **답하지 않는 것** | **왜 CLI 마다 방식이 다른가** — [설계 문서](../System_Design/typed_manifest_design.md) 가 정본 |
 | **앞 문서** | 최초 설치는 [install.md](install.md) · 확인은 [verify.md](verify.md) |
 | **수명주기** | **갱신** |
 
-> 🔴 **권장 — 원클릭 동기화.**
+> **권장 — 원클릭 동기화.**
 > `pwsh install/sync_all.ps1` 한 번이면 (1) 배포 → (2) `-Validate` 검증 → (3) Claude 후속 안내까지 한 사이클로 처리한다.
 > 삭제·개명 정리는 `-Prune`(실삭제 전 후보 미리보기 자동) · 미리보기만 보려면 `-DryRun`.
 > 아래는 그 내부에서 일어나는 단계 설명이다.
@@ -36,7 +36,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 
 ---
 
-## 2. 🔴 `install.ps1` 재실행이 필요한 경우
+## 2. `install.ps1` 재실행이 필요한 경우
 
 아래 중 **하나라도** 해당하면 재배포한다.
 
@@ -48,10 +48,10 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 | `directives/*.md` 변경 | merge-block 재주입 |
 | `agents/*.md` 변경 | transform TOML 재생성 |
 
-- 🔴 **Claude 는 이 목록의 대상이 아니다** — directory 소스 라이브라 `/reload-plugins` 만으로 반영된다
+- **Claude 는 이 목록의 대상이 아니다** — directory 소스 라이브라 `/reload-plugins` 만으로 반영된다
   (최초 1회 `marketplace add`+`install` 은 예외 → [install.md](install.md) §3)
 
-> 🔴 **이 표가 이 문서의 정본이다.** [설계 문서](../System_Design/typed_manifest_design.md) 는 여기를 링크한다 —
+> **이 표가 이 문서의 정본이다.** [설계 문서](../System_Design/typed_manifest_design.md) 는 여기를 링크한다 —
 > 같은 목록을 두 곳에 적으면 반드시 어긋난다(체계 §4.3).
 
 ### 2.1 ⚠️ 삭제·개명은 일반 `install` 로 정리되지 않는다
@@ -144,7 +144,7 @@ SoT(예: agents/foo.md) 수정
 
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **저장소 루트 `README.md` §일상 워크플로 · 설계 문서 §5.2~§5.5** 다.
-  🔴 **재배포 트리거 5항목의 정본을 이 문서로 정했다** —
+  **재배포 트리거 5항목의 정본을 이 문서로 정했다** —
   그 목록은 루트 README 와 설계 문서에 **문자 그대로 중복**되어 있었고,
   2026-07-30 자산 개명(`ADR-0002`)에서 **양쪽을 다 고쳐야 했다**. 그것이 이 문서가 생긴 이유다.
 

@@ -13,7 +13,7 @@ status: draft
 - **선행 맥락**: Obsidian MCP를 3개 CLI(Claude Code·Codex·Antigravity)에 **각기 다른 메커니즘으로 수동 설치**한 경험(`Dev_Wiki/documents/obsidian_mcp_install/obsidian_ai_mcp_guide.md`).
 
 > **상위**: **없다.** 이 검토는 `System_Design` 을 이행하지도 `SyRS` 요구를 만족시키지도 않는다 —
-> **범위 자체를 정하는 판단**이며, 결론이 나면 그때 `SyRS` §3(경계)이 바뀐다(체계 §4.9 · v7.10).
+> **범위 자체를 정하는 판단**이며, 결론이 나면 그때 `SyRS` §3(`boundary`)이 바뀐다(체계 §4.9 · v7.10).
 > (2026-07-31 검사 L2 로 표기 누락이 드러나 보충했다.)
 
 ---

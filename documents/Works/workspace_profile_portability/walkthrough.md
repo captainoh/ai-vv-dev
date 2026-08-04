@@ -10,10 +10,10 @@ status: reviewed
 > | 본문의 표기 | 지금 | |
 > |---|---|:---:|
 > | `memory/common.md` (§규약 3층 1층) | **`directives/common.md`** 로 개명 | 🟢 |
-> | **`memory_policy.md`** (§신설 파일 트리) | 🔴 **그대로다.** 실재하는 파일 이름이다 | ✅ |
-> | 위키 노트 `concepts/memory-sharing-isolation` | 🔴 **그대로다.** 위키는 2026-07-27 **동결**됐다 | ✅ |
+> | **`memory_policy.md`** (§신설 파일 트리) | **그대로다.** 실재하는 파일 이름이다 | ✅ |
+> | 위키 노트 `concepts/memory-sharing-isolation` | **그대로다.** 위키는 2026-07-27 **동결**됐다 | ✅ |
 >
-> 🔴 **개명된 것은 «자산» 하나뿐이다** — `ADR-0002` 가 개명한 이유가
+> **개명된 것은 «자산» 하나뿐이다** — `ADR-0002` 가 개명한 이유가
 > **한 이름이 두 가지를 가리켜서**였으므로 여기서 다시 뭉치지 않는다.
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
 
@@ -89,7 +89,7 @@ profiles/
 | MCP 선언 | `claude mcp add` **명령을 실행**해야 한다 |
 | 작업 원칙 | 작업공간 루트라는 **가변 경로**에 놓이고, 기존 파일의 사용자 영역을 보존해야 한다 |
 
-이 경계를 `concepts/deployment-modes` 노트에 "배포와 적용의 경계"로 기록했다.
+이 `boundary`를 `concepts/deployment-modes` 노트에 "배포와 적용의 `boundary`"로 기록했다.
 
 ---
 

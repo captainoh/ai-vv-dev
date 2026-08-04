@@ -10,12 +10,12 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | 항목 | 내용 |
 |------|------|
 | **목적** | SDD(605행)에서 **설계가 아닌 것**을 각자의 정본으로 보내고, SDD 를 **구조 문서**로 되돌린다 |
-| **근거 규정** | 체계 **v7.14** §1.1 조건 2 — 🔴 **성격 분해 먼저**, 그 뒤에도 크면 층 분리 |
+| **근거 규정** | 체계 **v7.14** §1.1 조건 2 — **성격 분해 먼저**, 그 뒤에도 크면 층 분리 |
 | **규모** | **대**(§3.7.3) — 계획서 · `Work_Task.md` · `walkthrough.md` |
-| **상위 문서** | 🔴 **없다.** `System_Design` 을 **이행하지 않고 고친다** — 「설계 변경」(예정 9번의 4번째 사례) |
-| **현재 상태** | 🔴 **종료**(`status: closed`) — 결과는 [walkthrough.md](walkthrough.md) 가 갖는다. 이 문서는 **박제**다(§5.2) |
+| **상위 문서** | **없다.** `System_Design` 을 **이행하지 않고 고친다** — 「설계 변경」(예정 9번의 4번째 사례) |
+| **현재 상태** | **종료**(`status: closed`) — 결과는 [walkthrough.md](walkthrough.md) 가 갖는다. 이 문서는 **박제**다(§5.2) |
 
-> 🔴 **층 분리는 이 작업의 범위가 아니다.** v7.14 순서대로 **성격 분해만** 한다.
+> **층 분리는 이 작업의 범위가 아니다.** v7.14 순서대로 **성격 분해만** 한다.
 > 그 뒤에도 §3.3.1 기준(한 화면 초과)을 넘는지는 **완료 후 판단**한다.
 
 ---
@@ -24,7 +24,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 
 `Project_Task.md` 예정 11번에 적어 둔 목적지 판정을 **원천·목적지 대조로 검증**한 결과다.
 
-| 예정 11번 판정 | 🔴 실제 | 왜 |
+| 예정 11번 판정 | 실제 | 왜 |
 |---|---|---|
 | §11 외부 검토 → `Analysis/` | **ADR** | `Analysis/manifest_design_review.md` 는 *"무엇을 지적받았나"*(제안 7건), §11 은 *"어떻게 처리했나"*(채택·기각) — **중복이 아니라 짝**이다 |
 | §10 → `Reference/`·`Integration_Test/` | **§10.3·§10.4 는 삭제** | `Integration_Test/results/2026-06-14.md` 가 **이미 대체**했다(06-13 rev.3 → 06-14 rev.7~9 최종). results §3.1 이 *"설계 §10.4 → 전부 완료"* 라고 적었다 |
@@ -34,7 +34,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 
 | 위치 | 상태 |
 |---|---|
-| SDD §10.3 *"확정된 배포 매트릭스 (파일럿 반영)"* | 🔴 **이미 틀렸다** — 자산명이 옛 `memory` 다(ADR-0002 개명 반영 안 됨) |
+| SDD §10.3 *"확정된 배포 매트릭스 (파일럿 반영)"* | **이미 틀렸다** — 자산명이 옛 `memory` 다(ADR-0002 개명 반영 안 됨) |
 | SDD §12.5 *"갱신된 배포 매트릭스(요약)"* | — |
 | `results/2026-06-14.md` §0.4 *"최종 배포 매트릭스(실구동 확정)"* · §2.2 | **최종본** |
 
@@ -75,20 +75,20 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | §10.1 실측한 각 CLI 버전관리 포맷 | `Reference/` | 조회용 나열 |
 | §11 외부 검토 7건 처리 | `Decisions/` | **ADR** |
 | §12.1 Codex 에이전트 TOML 정정 | `Decisions/` | **ADR**(설계 정정) |
-| §12.3 `.agents/skills` 통합 **기각** | `Decisions/` | 🔴 **ADR — 버린 대안이 핵심** |
+| §12.3 `.agents/skills` 통합 **기각** | `Decisions/` | **ADR — 버린 대안이 핵심** |
 | §12.3.1 검증 셋업 | `Integration_Test/results/` 또는 ADR 본문 | test_result |
 | §12.2 · §12.4 재확인 사항 | `Reference/` | 조회용 |
 
-### 2.3 🔴 **삭제하는 것** (이미 대체됨)
+### 2.3 **삭제하는 것** (이미 대체됨)
 
 | 절 | 대체한 곳 | 처리 |
 |---|---|---|
 | §9 범위 밖 (3항목) | `SyRS §3` SR-20·22·25 | **삭제 + 링크** |
 | §10.3 파일럿 검증 결과 (rev.3) | `results/2026-06-14.md` §2.1·§0.4 | **삭제 + 링크** |
-| §10.4 잔여 검증 절차 (10.4.0~10.4.5) | results §3.1 *"전부 완료"* | **삭제 + 링크** · 🔴 미결 2건은 아래 |
+| §10.4 잔여 검증 절차 (10.4.0~10.4.5) | results §3.1 *"전부 완료"* | **삭제 + 링크** · 미결 2건은 아래 |
 | §12.6 잔여 추가 | 같음 | **삭제 + 링크** |
 
-> 🔴 **§10.4 에 «미결»이 남아 있다** — 지우기 전에 **옮길 곳을 정한다.**
+> **§10.4 에 «미결»이 남아 있다** — 지우기 전에 **옮길 곳을 정한다.**
 > `10.4.5 Codex /subagents 미표시(진단 보류 — 트랙2)` 같은 항목이다.
 > **목적지**: `Project_Task.md` 예정 또는 `Integration_Test` 미결 항목 → 착수 시 판정.
 
@@ -105,7 +105,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | **0003** 단일 저장소 + 타입형 manifest 아키텍처 | §2.1 방식2 채택 · §2.3 junction 우선 · §2.4 타입형 manifest · §2.7 Claude 플러그인 패키징 | 방식1(CLI별 분리) · **평면 경로표** |
 | **0004** 외부 검토 7건 처리 | §11 전체(반영 5 · 기해소 2) | 각 제안의 미채택 사유 |
 | **0005** Codex 에이전트 포맷 정정 — YAML → TOML | §12.1 | 구 `agents-as-codex-yaml` |
-| **0006** `.agents/skills` 단일 경로 통합 **기각** | §12.3 · §12.3.1 검증 | 🔴 **통합 경로** — Antigravity 미스캔으로 기각 |
+| **0006** `.agents/skills` 단일 경로 통합 **기각** | §12.3 · §12.3.1 검증 | **통합 경로** — Antigravity 미스캔으로 기각 |
 
 **묶는 근거**
 
@@ -118,8 +118,8 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | §2 항목 | 왜 | 어디로 |
 |---|---|---|
 | §2.2 글로벌 폴더 직접 편집 금지 | **불변식**이다 | `CLAUDE.md §1` 이 이미 갖는다 → 링크 |
-| §2.5 설정 파일 동기화 제외 | **경계**다 | `SyRS` SR-20 → 링크 |
-| §2.6 외부 플러그인 비포함 | **경계**다 | `SyRS` SR-25 → 링크 |
+| §2.5 설정 파일 동기화 제외 | **`boundary`**다 | `SyRS` SR-20 → 링크 |
+| §2.6 외부 플러그인 비포함 | **`boundary`**다 | `SyRS` SR-25 → 링크 |
 
 ### 3.2 삭제 대상은 **링크로 대체**한다 — 그냥 지우지 않는다
 
@@ -142,7 +142,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | `documents/System_Design/typed_manifest_design.md` | §2·§9·§10.1·§10.3·§10.4·§11·§12 정리 · 개정 이력 rev.20 | 605행 → 약 300행 |
 | `documents/Decisions/0003~0006_*.md` | **신설 4건** | §3.1 |
 | `documents/Reference/` | §10.1 · §12.2·§12.4 수용 | 기존 `*_structure.md` 와 **대조 필요** |
-| `documents/Integration_Test/results/2026-06-14.md` | 🔴 **박제** — 고치지 않는다 | §3.1 이 SDD §10.4 를 가리키므로 **노후 배너** |
+| `documents/Integration_Test/results/2026-06-14.md` | **박제** — 고치지 않는다 | §3.1 이 SDD §10.4 를 가리키므로 **노후 배너** |
 | `documents/Project_Task.md` | §10.4 미결 항목 이관 · 완료 등재 | |
 | `documents/README.md` | 정본 표에 **배포 매트릭스 = SDD §12.5** 추가 | 6번째 중복 방지 |
 | skill | `doc-place`·`doc-work` 의 SDD 절 참조 확인 | Grep 전수 |
@@ -156,7 +156,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 | 1 | 링크 무결성 | **E3 0건** — 특히 SDD → `Decisions`·`Reference`·`results` |
 | 2 | frontmatter·배치 | **F1·F2·L1 0건** — ADR 4건이 `type: decision` |
 | 3 | ADR 규격 | 4건 모두 **`## 버린 대안`** 을 갖는다(§3.9) |
-| 4 | **중복 소멸** | 배포 매트릭스가 **SDD §12.5 1곳만** · 경계가 `SyRS` 1곳만 |
+| 4 | **중복 소멸** | 배포 매트릭스가 **SDD §12.5 1곳만** · `boundary`가 `SyRS` 1곳만 |
 | 5 | **미결 보전** | §10.4 의 미결 항목이 **빠짐없이** 새 자리로 갔다 |
 | 6 | 절 참조 보전 | *"설계 §10.4"* 같은 참조가 **링크로 도달**한다 |
 | 7 | 크기 | SDD 가 줄었다 + **층 분리 필요 여부 판정**을 walkthrough 에 남겼다 |
@@ -172,10 +172,10 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 |---|:---:|
 | ADR 4건 신설 | 낮음 — 파일 추가 |
 | `Reference` 수용 | 낮음 |
-| 🔴 **SDD 절 삭제** | **중간** — 원본을 지운다. **별 커밋으로 분리** |
+| **SDD 절 삭제** | **중간** — 원본을 지운다. **별 커밋으로 분리** |
 | 미결 이관 | 중간 — 지우기 전에 옮겼는지 확인 |
 
-> 🔴 **삭제 커밋을 신설 커밋과 분리한다.** ADR 이 살아 있는 채로 삭제만 되돌릴 수 있어야 한다.
+> **삭제 커밋을 신설 커밋과 분리한다.** ADR 이 살아 있는 채로 삭제만 되돌릴 수 있어야 한다.
 
 ---
 
@@ -191,7 +191,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 6. 검증                  §5 의 8항목 + 층 분리 판정
 ```
 
-> 🔴 **0단계가 선행이다.** §10.4 를 지우기 전에 미결을 뽑아 두지 않으면 **소실된다.**
+> **0단계가 선행이다.** §10.4 를 지우기 전에 미결을 뽑아 두지 않으면 **소실된다.**
 > `guide_extraction` 에서 같은 실패를 두 번 겪었다(`local.config.yaml` · `profiles/` 링크).
 
 ---
@@ -199,7 +199,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 ## 변경이력
 
 - **2026-07-30** — 최초 작성. 체계 **v7.14**(나누는 순서 신설)가 선행으로 끝난 뒤 착수한다.
-  🔴 **착수 전 조사에서 예정 11번의 목적지 판정 3건이 뒤집혔다** —
+  **착수 전 조사에서 예정 11번의 목적지 판정 3건이 뒤집혔다** —
   §11 은 `Analysis` 가 아니라 **ADR**, §10.3·§10.4 는 옮길 것이 아니라 **이미 대체된 낡은 기록**,
   §12 는 대부분 **ADR** 이었다.
   **6번째 중복**(배포 매트릭스 3곳)도 함께 찾았고, 그중 SDD §10.3 의 것은 **이미 틀려 있었다**

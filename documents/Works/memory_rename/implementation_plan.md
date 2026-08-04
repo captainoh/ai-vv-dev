@@ -12,7 +12,7 @@ source: [manifest.yaml, directives/, install/install.ps1]
 | **무엇** | manifest 자산 `memory` 와 디렉터리 `memory/` 를 `directives` 로 개명 |
 | **결정 근거** | [ADR-0002](../../Decisions/0002_memory_asset_rename.md) — 이 문서는 **이행**만 다룬다 |
 | **규모** | **중**(§3.7.3) — 한 세션 · 설계 판단은 ADR 이 이미 함 · 계획서 하나 + 「결과」 절 |
-| **상위 문서** | 🔴 **없다.** 이 작업은 `System_Design` 을 **이행**하지 않고 **고친다** — v7.10 이 다루지 않는 「설계 변경」이다(`Project_Task.md` 예정 10번) |
+| **상위 문서** | **없다.** 이 작업은 `System_Design` 을 **이행**하지 않고 **고친다** — v7.10 이 다루지 않는 「설계 변경」이다(`Project_Task.md` 예정 10번) |
 | **상태** | **종료**(`status: closed`) — 본문은 이제 박제다(§5.2) |
 
 ---
@@ -32,7 +32,7 @@ source: [manifest.yaml, directives/, install/install.ps1]
 | 3 | 갱신형 문서 | `System_Design` · `Reference` · repo `README` |
 | 4 | 박제 문서 배너 | §5.3 (b) |
 | 5 | 배포 검증 | `install.ps1 -DryRun` · `-Validate` |
-| 6 | `profiles/memory_policy.md` | 🔴 **손대지 않는다** — 그 파일은 (나) 자동 메모리를 다룬다 |
+| 6 | `profiles/memory_policy.md` | **손대지 않는다** — 그 파일은 (나) 자동 메모리를 다룬다 |
 
 ## 3. 설계 판단
 

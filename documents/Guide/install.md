@@ -10,7 +10,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"새 장치에서 어떻게 설치하나"* |
-| **답하지 않는 것** | 🔴 **왜 그렇게 하는가** — `SyRS`·`Decisions` 가 정본이다(체계 §3.8) |
+| **답하지 않는 것** | **왜 그렇게 하는가** — `SyRS`·`Decisions` 가 정본이다(체계 §3.8) |
 | **다음 문서** | 설치 후 확인은 [verify.md](verify.md) · 일상 운용은 [workflow.md](workflow.md) |
 | **수명주기** | **갱신** — 명령·버전이 바뀌면 고친다 |
 
@@ -66,7 +66,7 @@ brew install git python yq
 git --version && python3 --version && yq --version
 ```
 
-### 1.3 🔴 PowerShell 버전 주의
+### 1.3 PowerShell 버전 주의
 
 - `install.ps1` 은 **5.1 에서도** 돈다.
 - `bootstrap_profile.ps1` 은 **7.0 이상**이 필요하다 — 설정 병합에 `ConvertFrom-Json -AsHashtable`(6.0+ 전용)을 쓴다.
@@ -127,7 +127,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 
 ## 3. Claude — 플러그인 등록 (최초 1회)
 
-🔴 **반드시 `marketplace add` → `install` 순서**다. 1단계를 건너뛰면
+**반드시 `marketplace add` → `install` 순서**다. 1단계를 건너뛰면
 `'ai-agent-skills' not found in any marketplace` 오류가 난다.
 
 ```text
@@ -188,7 +188,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **`HANDOVER.md` §3·§4 · 저장소 루트 `README.md` §부트스트랩·§프로필 적용·§Claude ·
   설계 문서 §5.0·§5.1** 이다.
-  🔴 **근거는 옮기지 않고 `SyRS` 링크로 바꿨다**(체계 §3.8: *"`Guide` 에는 «왜» 를 쓰지 않는다"*) —
+  **근거는 옮기지 않고 `SyRS` 링크로 바꿨다**(체계 §3.8: *"`Guide` 에는 «왜» 를 쓰지 않는다"*) —
   권한 목록·MCP 건너뛰기의 이유가 그것이다.
 
 ---

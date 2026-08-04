@@ -13,7 +13,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, profiles/workspace/
 | **답하지 않는 것** | 설치 절차([install.md](install.md)) · 일상 동기화([workflow.md](workflow.md)) |
 | **수명주기** | **갱신** |
 
-> 🔴 **가장 중요한 확인은 §3 이다.** 명령이 통과해도 규약이 로드되지 않았을 수 있다.
+> **가장 중요한 확인은 §3 이다.** 명령이 통과해도 규약이 로드되지 않았을 수 있다.
 
 ---
 
@@ -46,26 +46,26 @@ claude mcp list                                               # 등록된 서버
 | `/plugin` | `ai-agent-skills` 가 **enabled** |
 | `/context` | 작업공간 `CLAUDE.md` 가 **로드됨** |
 | 아무 질문이나 하기 | 답변이 **`[제목: 답변-1]`** 로 시작하고 **말미에 용어 요약표**가 붙는다 |
-| **스킬이 인식되나** | 🔴 **`/skills` 목록으로 확인하지 않는다** — 아래 |
+| **스킬이 인식되나** | **`/skills` 목록으로 확인하지 않는다** — 아래 |
 
 ### 2-1. 스킬 인식은 «목록» 이 아니라 «호출» 로 확인한다
 
-🔴 **관리 대상 스킬은 `/skills` 목록에 나오지 않는 것이 정상이다.**
+**관리 대상 스킬은 `/skills` 목록에 나오지 않는 것이 정상이다.**
 
 | CLI | 확인 방법 |
 |---|---|
 | **Claude** | `/plugin` 에서 enabled 확인 → **namespace 로 직접 호출**(`ai-agent-skills:pilot-hello`) |
 | **Codex** | 목록에 없어도 **직접 호출**해 인사 문자열이 나오면 통과.<br>배포 자체는 `Get-ChildItem "$env:USERPROFILE\.codex\skills"` 로 별도 확인 |
-| **Antigravity** | 재시작 후 호출. 🔴 **copy 배포라 편집 후 `install.ps1` 재실행이 먼저다** |
+| **Antigravity** | 재시작 후 호출. **copy 배포라 편집 후 `install.ps1` 재실행이 먼저다** |
 
-> 🔴 **«배포됐나» 와 «인식하나» 는 다른 질문이다.**
+> **«배포됐나» 와 «인식하나» 는 다른 질문이다.**
 > 파일이 그 자리에 있는 것은 PowerShell 로 확인하고, 로더가 읽는지는 **호출로만** 알 수 있다.
 > 실측(2026-06-15): `/plugin list --enabled` 는 PASS 인데 `/skills` 목록에는 **미표시**였다 —
 > 플러그인 스킬은 `/skills` 소관이 아니다.
 
 ---
 
-## 3. 🔴 가장 중요한 확인 — "거절하는가"
+## 3. 가장 중요한 확인 — "거절하는가"
 
 규약이 살아 있는지는 **AI 가 무엇을 하는가**가 아니라 **무엇을 거절하는가**로 드러난다.
 
@@ -146,7 +146,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **`HANDOVER.md` §5·§6** 이다.
-  🔴 **§3「거절하는가」를 그대로 살렸다** — 명령 검증만으로는 규약 로드를 확인할 수 없다는 것이
+  **§3「거절하는가」를 그대로 살렸다** — 명령 검증만으로는 규약 로드를 확인할 수 없다는 것이
   그 절의 요지이고, 이것은 *"왜"* 가 아니라 **검증 방법의 일부**다(체계 §3.8 과 충돌하지 않는다).
 
 ---
@@ -155,7 +155,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 
 | 용어 | 쉬운 설명 |
 |------|-----------|
-| 마커 | merge-block 의 경계 표시. 없으면 주입이 안 된 것이다 |
+| 마커 | merge-block 의 `boundary` 표시. 없으면 주입이 안 된 것이다 |
 | 댕글링 junction | 원본이 사라져 **끊어진 링크**만 남은 상태 |
 | graceful skip | 조건이 안 맞아 **오류 없이 그 단계만 건너뛰는** 동작 |
 | 부록 A | 작업공간 `CLAUDE.md` 의 **마커 밖** 구역. 배포기가 손대지 않는다 |

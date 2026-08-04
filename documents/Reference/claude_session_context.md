@@ -11,7 +11,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 |------|------|
 | **답하는 질문** | 세션 첫 턴에 **실제로 context 에 들어오는 것**은 무엇이고, 어디서 오나 |
 | **왜 필요한가** | 지침을 고쳤는데 반영되지 않을 때, 어느 계층을 고쳐야 하는지 판정하려면 **로드 경로**를 알아야 한다 |
-| **경계** | `MEMORY.md` 자체의 동작은 [claude_memory_system.md](claude_memory_system.md) 가 정본이다. 파일이 어디 있는지는 [claude_structure.md](claude_structure.md) 가 정본이다. **이 문서는 "세션 1턴에 주입되는 목록"만** 담는다 |
+| **`boundary`** | `MEMORY.md` 자체의 동작은 [claude_memory_system.md](claude_memory_system.md) 가 정본이다. 파일이 어디 있는지는 [claude_structure.md](claude_structure.md) 가 정본이다. **이 문서는 "세션 1턴에 주입되는 목록"만** 담는다 |
 | **실측 환경** | 작업공간 `<workspace>` · Claude Code · 모델 `opus[1m]` · 2026-07-30 |
 
 > 이 문서는 **갱신형**이다(§3.8). 설정이 바뀌면 고친다.
@@ -31,7 +31,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 
 여기에 환경 정보(날짜·이메일·OS·작업 디렉토리·scratchpad·IDE 에서 열린 파일)가 더해진다.
 
-## 2. 🔴 계층 4·5 는 **목록만** 들어온다
+## 2. 계층 4·5 는 **목록만** 들어온다
 
 **이것이 가장 자주 오해되는 지점이다.**
 

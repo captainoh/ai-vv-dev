@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""문서 검사 셋을 «한 명령» 으로 돌린다 — 빠뜨릴 자리를 없앤다.
+
+  python scripts/check_all.py [--root .]
+
+**왜 묶는가** — `CLAUDE.md` §0 이 셋을 나란히 적어 두었는데
+2026-08-04 에 «둘만» 도는 습관이 굳어 `check_change_contract` 가 여러 턴 빠졌다.
+그 사이 `Work_Task` 를 4회 고치는 동안 `Project_Task` 등재 3건이 밀렸고,
+🔴 **변경 계약은 «미커밋» 변경만 보므로 커밋 뒤에는 되돌아가 잡을 수도 없다.**
+
+세 검사가 «다른 것» 을 본다. 하나를 빼면 그 축이 통째로 안 보인다.
+
+🔴 **순서에 뜻이 있다 — `doc-work` §2.7 이 정한 차례를 그대로 쓴다.**
+   1·2 는 *"더 고칠 것이 있나"* 를 묻고 3 은 *"고친 것이 규격에 맞나"* 를 묻는다.
+   **3 을 먼저 돌리면 뒤에 더 고치게 되어 두 번 돌린다.**
+
+  1) check_change_contract  파일 «사이» 의 약속        여기를 고쳤으면 저기도 봐라
+  2) check_doc_staleness    문서가 «근거로 삼은 것»    그 근거가 바뀌었나
+  3) check_docs             한 문서의 «상태»          서식 · frontmatter · 배치 · 가독성
+
+🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
+   묶으면 「거짓 신선」이 자동이 된다. 보고만 하고 갱신은 사람이 따로 부른다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 — doc-work §2.7
+    ("1) 변경 계약", "check_change_contract.py", ["--root"]),
+    ("2) 신선도", "check_doc_staleness.py", ["--root"]),
+    ("3) 서식·규격", "check_docs.py", ["--root"]),
+)
+
+
+def run_one(label: str, script: str, args: list[str], root: str) -> tuple[str, int, str]:
+    cmd = [sys.executable, str(HERE / script)] + args + [root]
+    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return label, p.returncode, (p.stdout or "") + (p.stderr or "")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="문서 검사 셋을 한 번에 돌린다")
+    ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
+    ap.add_argument("--quiet", action="store_true", help="요약만 — 각 검사의 본문을 숨긴다")
+    args = ap.parse_args()
+
+    results = []
+    for label, script, opts in CHECKS:
+        if not (HERE / script).is_file():
+            results.append((label, None, f"{script} 이 없다"))
+            continue
+        results.append(run_one(label, script, opts, args.root))
+
+    for label, rc, out in results:
+        if not args.quiet and out.strip():
+            print(f"\n{'=' * 8} {label} {'=' * 8}")
+            print(out.rstrip())
+
+    print("\n[check_all] 요약")
+    worst = 0
+    for label, rc, out in results:
+        if rc is None:
+            mark = "건너뜀"
+        elif rc == 0:
+            mark = "통과"
+        else:
+            mark = f"지적 있음 (exit {rc})"
+            worst = max(worst, rc)
+        print(f"  {label:<10} {mark}")
+
+    print("\n  🔴 신선도 기준선 갱신(--update)은 «문서를 실제로 고친 뒤에만» 따로 돌린다.")
+    print("     읽지 않고 갱신하면 «거짓 신선» 이 된다 — 검증이 아니라 우회다.")
+    return worst
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

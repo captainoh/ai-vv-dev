@@ -175,10 +175,20 @@ version: 0.1.0
 ### 2.7 검사 실행 — **셋을 이 순서로**
 
 ```bash
+python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 셋을 이 순서로 한 번에
+```
+
+**따로 부를 수도 있다** — 위 명령은 아래를 그 차례로 돌린다.
+
+```bash
 python <ai_agent_skills>/scripts/check_change_contract.py --root <루트>   # 1) 함께 고칠 곳이 남았나
 python <ai_agent_skills>/scripts/check_doc_staleness.py  --root <루트>   # 2) 근거가 바뀐 문서가 있나
 python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 서식·규격
 ```
+
+> 🔴 **묶은 이유는 «둘만 도는» 습관이 실제로 굳었기 때문이다** (2026-08-04).
+> 한 세션에서 변경 계약이 여러 턴 빠졌고 그 사이 `Project_Task` 등재 3건이 밀렸다.
+> **변경 계약은 «미커밋» 변경만 보므로 커밋 뒤에는 되돌아가 잡을 수도 없다.**
 
 🔴 **순서에 뜻이 있다** — 1·2 는 *"더 고칠 것이 있나"* 를 묻고, 3 은 *"고친 것이 규격에 맞나"* 를 묻는다.
 3 을 먼저 돌리면 **뒤에 더 고치게 되어 두 번 돌린다.**

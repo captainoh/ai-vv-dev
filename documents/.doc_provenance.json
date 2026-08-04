@@ -33,8 +33,8 @@
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
     "documents/System_Design/skill_layer_design.md": "887669194075d5e8a9b477c8ece8faf9ba921e8afc9d845bf9334461a78532c0",
-    "skills/doc-work/SKILL.md": "e7633e5ed911d12c768405240c60f70cdcdfcaa446e23951d3e14ec785f90a92",
-    "skills/doc-verify/SKILL.md": "fcf47efd674c51f4be10646cdc44243cd4ce062411dd9ef8dc23a139489732b2",
+    "skills/doc-work/SKILL.md": "d451214b5f39b5d062256149feb70c3bfcfa07fad2c784fe8abe723eca1017b4",
+    "skills/doc-verify/SKILL.md": "febd4955ec2d1b4422cc37084ea52b224e78c273ee8ba6e7a7541973e2945876",
     "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285",
     "skills/doc-trace/SKILL.md": "a27f7647337670f7f8c7987dffb3462006dfe6512424bcec45ccc7f314be7945"
   },
@@ -44,10 +44,10 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "fe3986e36fe77e973f7bf0a7c7b59f1f4b49e7fdb50eb1502144f5bd37b9f7f6",
-    "documents/documentation_system.md": "62ff4a51c35e0aa73188361da609e0d868b06510e002a56174f2b4ac99e7fe42",
+    "documents/documentation_system.md": "5ea31196e75c420e01bd7891ff48d62ff67dc20c98057811ceffe682cdc8a7aa",
     "scripts/check_docs.py": "e6b7e4f889890aedd88a8a9d7b02f27ca223aff706e2e31505c0fd4777110c5e",
-    "skills/doc-work/SKILL.md": "e7633e5ed911d12c768405240c60f70cdcdfcaa446e23951d3e14ec785f90a92",
-    "skills/doc-verify/SKILL.md": "fcf47efd674c51f4be10646cdc44243cd4ce062411dd9ef8dc23a139489732b2",
+    "skills/doc-work/SKILL.md": "d451214b5f39b5d062256149feb70c3bfcfa07fad2c784fe8abe723eca1017b4",
+    "skills/doc-verify/SKILL.md": "febd4955ec2d1b4422cc37084ea52b224e78c273ee8ba6e7a7541973e2945876",
     "skills/change-contract/SKILL.md": "ef73544ba53d696b5180899df7a3166267faa2b77ebe280dd4616f7e744e10da",
     "documents/Reference/claude_structure.md": "c36f7605952088a2db667748f1b45bc573022b154c426bebdae17fffdee3e388"
   },
@@ -85,11 +85,11 @@
     "documents/change_contract.common.yaml": "70ea4538c6c7e83011b7d2efa25461d5bd33dcc04e7d11f243ce06ded7a1208f"
   },
   "documents/System_Design/skill_layer_design.md": {
-    "skills/": "a0abece4b9812056a6d6c32e4eddf499cefd0c32aa2b2b596f18670b93e86582",
+    "skills/": "73ab64ca20f6b9b6df1b321e9f6ee3944c40324b5805d9bfbfed5a20126eea12",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "6119c8570b4c671c3b4e71bb9037f5e7c2cbff5c5fc44ca01cda231e209d59f5"
   },
   "documents/documentation_templates.md": {
-    "documents/documentation_system.md": "62ff4a51c35e0aa73188361da609e0d868b06510e002a56174f2b4ac99e7fe42"
+    "documents/documentation_system.md": "5ea31196e75c420e01bd7891ff48d62ff67dc20c98057811ceffe682cdc8a7aa"
   }
 }

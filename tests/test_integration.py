@@ -119,6 +119,10 @@ class TestDeployMatrix(unittest.TestCase):
     🔴 **`manifest.yaml` 이 정본이고 시험은 그것을 읽는다.** 목록을 여기 옮겨 적으면
        규칙이 늘 때마다 갈라진다 — 「목록이 낡는 것」(`SR-35`)을 시험에서 되풀이하지 않는다.
     🔴 `enabled: false` 인 CLI 와 root 가 없는 CLI 는 **건너뛴다.**
+    🔴 **`local.config.yaml` 을 함께 읽는다** — 설치기가 그것으로 `enabled` 를 덮기 때문이다.
+       manifest 만 믿으면 그 장치에서만 켜 둔 CLI 의 누락이 **통째로 안 보인다**
+       (2026-08-04 실측 — `codex` 가 manifest 에서 `false` 인데 실제로는 배포되고 있었다).
+       그 파일은 git 미추적이라 다른 장치엔 없다 — 없으면 manifest 만 쓴다.
     """
 
     @classmethod
@@ -128,6 +132,11 @@ class TestDeployMatrix(unittest.TestCase):
         except ImportError:
             raise unittest.SkipTest("pyyaml 이 없다 — 이 시험만 건너뛴다(표준 라이브러리 밖)")
         cls.mf = yaml.safe_load((REPO / "manifest.yaml").read_text(encoding="utf-8"))
+        local = REPO / "local.config.yaml"
+        if local.is_file():
+            ov = yaml.safe_load(local.read_text(encoding="utf-8")) or {}
+            for name, patch in (ov.get("clis") or {}).items():
+                cls.mf.setdefault("clis", {}).setdefault(name, {}).update(patch or {})
 
     def _cli_root(self, name: str) -> Path | None:
         cli = (self.mf.get("clis") or {}).get(name)
@@ -171,6 +180,23 @@ class TestDeployMatrix(unittest.TestCase):
     def test_manifest_declares_at_least_one_rule(self):
         """정본이 비면 위 시험이 «전부 통과» 로 보인다."""
         self.assertTrue(self.mf.get("rules"), "manifest.yaml 에 배포 규칙이 없다")
+
+    def test_manifest_shape_is_as_expected(self):
+        """이 시험이 «전제하는 모양» 을 확인한다 — 스키마가 바뀌면 위 시험이 조용히 빈다.
+
+        🔴 변경 계약은 «문서 사이» 만 본다. `manifest.yaml` 형식이 바뀌어도
+           `tests/` 를 함께 보라고 짚어 줄 규칙이 없다 — 그 자리를 이 시험이 메운다.
+           키가 사라지면 `.get()` 이 조용히 빈 값을 돌려주어 **「전부 통과」로 보인다.**
+        """
+        clis = self.mf.get("clis")
+        self.assertIsInstance(clis, dict, "clis 가 없다 — CLI 별 root/enabled 를 못 읽는다")
+        for name, cfg in clis.items():
+            self.assertIn("root", cfg, f"clis.{name} 에 root 가 없다")
+            self.assertIn("enabled", cfg, f"clis.{name} 에 enabled 가 없다")
+        for rule in self.mf["rules"]:
+            self.assertIn("id", rule, f"규칙에 id 가 없다: {rule}")
+            self.assertTrue(rule.get("map") or rule.get("mode") == "none",
+                            f"규칙 {rule.get('id')} 에 map 이 없다 — 어디로 가는지 알 수 없다")
 
 
 if __name__ == "__main__":

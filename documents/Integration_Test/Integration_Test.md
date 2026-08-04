@@ -143,9 +143,11 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 > **`IT-02` 는 만든 그 자리에서 누락 1건을 잡았다** — `doc-trace` 를 신설하고
 > Antigravity 에 배포하지 않은 상태였다(copy 배포라 `install.ps1` 재실행이 필요하다).
 >
-> **알려진 사각지대** — 이 시험은 `manifest.yaml` 의 `enabled` 를 그대로 믿는다.
-> 설치기는 **감지로 override** 하므로(`codex: enabled: false` 인데 실제로는 배포된다)
-> 그 CLI 의 누락은 보이지 않는다. `-DryRun` 이 그 자리를 메운다.
+> **사각지대를 같은 날 메웠다.** 처음에는 `manifest.yaml` 의 `enabled` 만 믿었는데,
+> 설치기는 `local.config.yaml` 로 그것을 덮는다. 실측에서 `codex` 가 manifest 상 `false` 인데
+> 실제로는 배포되고 있었다 — 그 CLI 의 누락이 통째로 안 보이던 자리다.
+> 지금은 두 파일을 함께 읽어 세 CLI 를 모두 본다.
+> 그 파일은 git 미추적이라 다른 장치엔 없다 — 없으면 manifest 만 쓴다.
 
 > **자동화 순서는 체계 §4.5.4 를 따른다** — 손으로 돌려 오탐률을 본 뒤 훅, 그다음 CI.
 

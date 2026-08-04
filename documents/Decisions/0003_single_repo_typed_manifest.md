@@ -91,7 +91,7 @@ relates: [SR-01, SR-02, SR-03]
   - Codex 에이전트 포맷 → [ADR-0005](0005_codex_agent_toml.md)
   - 단일 경로 통합 시도와 기각 → [ADR-0006](0006_reject_shared_agents_path.md)
 - **경계는 요구 문서가 갖는다** — SDD §2.5(설정 파일 동기화 제외)·§2.6(외부 플러그인 비포함)은
-  **경계 진술**이므로 [`SyRS §3`](../SyRS/SyRS.md) **SR-20 · SR-25** 가 정본이다
+  **`boundary` 진술**이므로 [`SyRS §3`](../SyRS/SyRS.md) **SR-20 · SR-25** 가 정본이다
 - **불변식은 자동 로드 파일이 갖는다** — SDD §2.2(글로벌 폴더 직접 편집 금지)는
   `ai_agent_skills/CLAUDE.md §1 불변식` 이 정본이다
 

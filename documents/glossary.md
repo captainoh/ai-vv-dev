@@ -72,7 +72,7 @@ status: reviewed
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
-| **경계(범위 밖)** | *"이것은 하지 않는다"* 는 진술. 없으면 범위가 계속 넓어진다 | [SyRS §3](SyRS/SyRS.md) |
+| **`boundary`(범위 밖)** | *"이것은 하지 않는다"* 는 진술. 없으면 범위가 계속 넓어진다 | [SyRS §3](SyRS/SyRS.md) |
 | **접점(interface)** | 두 부분이 맞물리는 자리. **문자열·경로로 맞물리면 컴파일러가 못 잡는다** | [IT 계획](Integration_Test/Integration_Test.md) |
 | **되풀이되는 시험** | 배포·변경마다 다시 도는 시험 → `Integration_Test/` | [IT 계획](Integration_Test/Integration_Test.md) |
 | **관행 추출** | 규칙을 발명하지 않고 **기존 이력에서 실제 쓰이는 방식을 뽑아내는** 접근 | 작업 원칙 `[3.11]` |

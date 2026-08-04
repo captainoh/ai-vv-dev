@@ -82,7 +82,7 @@ git --version && python3 --version && yq --version
 | **Codex** | junction | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
-> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 경계](../SyRS/SyRS.md) (SR-25 계열).
+> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 `boundary`](../SyRS/SyRS.md) (SR-25 계열).
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
 > Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
 
@@ -179,7 +179,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 | **제대로 됐는지 확인** | [verify.md](verify.md) |
 | 안 될 때 | [verify.md](verify.md) §문제 해결 |
 | 일상 편집 → 동기화 | [workflow.md](workflow.md) |
-| 무엇을 안 받는지 | [SyRS §3 경계](../SyRS/SyRS.md) |
+| 무엇을 안 받는지 | [SyRS §3 `boundary`](../SyRS/SyRS.md) |
 
 ---
 

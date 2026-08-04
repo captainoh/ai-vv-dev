@@ -822,6 +822,12 @@ def check_references(doc: Doc) -> list[Finding]:
 
     제외 — 박제·누적 문서 · 코드 펜스 · 변경이력 · 백틱 안 · 자기 절 참조 ·
            표에서 그 열 전체가 한 계열인 경우는 근사가 어려워 «표 행 전체»를 뺀다.
+
+    🔴 「백틱 안 제외」는 «지칭어» 에만 걸고 «표지» 에는 걸지 않는다 (2026-08-04).
+       종전에는 한 문자열로 둘을 다 처리해 `SDD` §3.4 가 걸렸다 —
+       백틱을 지울 때 표지까지 함께 지워졌기 때문이다. 오탐이 아니라 «부작용» 이었고,
+       한 세션에서 세 번 걸린 뒤 원인을 찾았다.
+       두 문자열의 «길이를 맞춰» 인덱스를 공유한다 — 하나는 내용을 비우고 하나는 백틱만 지운다.
     """
     if doc.frozen_lines:
         return []
@@ -832,14 +838,17 @@ def check_references(doc: Doc) -> list[Finding]:
         bare = strip_quote(line)
         if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 [29] 예외 2)
             continue
-        text = re.sub(r"`[^`]*`", "", line)      # 백틱 안은 지칭이 아니라 표기 예시다
+        # 지칭어를 «찾는» 대상 — 백틱 안은 표기 예시라 비운다. 길이는 유지한다(인덱스 공유)
+        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+        # 표지를 «읽는» 대상 — 백틱 문자만 지운다. `SDD` 도 표지로 인정한다
+        marked = line.replace("`", " ")
         hits: list[str] = []
         for _name, pat, marks, want in REF_CLASSES:
             for mt in pat.finditer(text):
                 tok = mt.group(0)
                 if tok.strip("[]") in defined or tok in defined:
                     continue                      # 이 문서가 정의하는 식별자 — 자기 참조다
-                pre = text[max(0, mt.start() - LOOKBACK):mt.start()]
+                pre = marked[max(0, mt.start() - LOOKBACK):mt.start()]
                 if any(k in pre for k in marks):
                     continue
                 hits.append(f"{tok} → {want} 꼴로")
@@ -847,7 +856,7 @@ def check_references(doc: Doc) -> list[Finding]:
             num = mt.group(0)[1:]
             if any(s == num or s.startswith(num + ".") for s in mine):
                 continue                          # 자기 절 참조 — 문맥이 종류를 정한다
-            pre = text[max(0, mt.start() - LOOKBACK):mt.start()]
+            pre = marked[max(0, mt.start() - LOOKBACK):mt.start()]
             if any(k in pre for k in SECTION_MARKS):
                 continue
             if ".md" in pre or pre.rstrip().endswith(")"):

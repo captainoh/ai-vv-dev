@@ -102,13 +102,24 @@ class TestReferences(Base):
         """자기 절 참조 — 문맥이 종류를 정하므로 표지가 필요 없다."""
         self.assertNotIn("R1", self.find("## 4.6 검사\n\n위 §4.6 을 보라.\n"))
 
-    def test_label_inside_backticks_is_still_reported(self):
-        """🔴 2026-08-04 관찰 — 백틱 «안» 의 표지는 검사가 못 본다.
+    def test_label_inside_backticks_counts(self):
+        """🔴 2026-08-04 — 백틱 «안» 의 표지도 표지다. 종전에는 걸렸다.
 
-        고치지 않기로 한 판정을 여기 박제한다 — 그 결과 **표기가 한 형태로 모인다**.
-        바꾸려면 이 시험을 «먼저» 뒤집어야 한다.
+        원인은 오탐이 아니라 **부작용**이었다 — 「백틱 안은 지칭이 아니다」 규칙이
+        한 문자열로 처리되어 **표지까지 함께 지웠다.** 한 세션에서 세 번 걸린 뒤 찾았다.
         """
-        self.assertIn("R1", self.find("근거는 `SDD` §3.4 다.\n"))
+        self.assertNotIn("R1", self.find("근거는 `SDD` §3.4 다.\n"))
+
+    def test_reference_inside_backticks_is_not_checked(self):
+        """반대쪽 — 백틱 «안» 의 지칭어는 여전히 검사 대상이 아니다(표기 예시다).
+
+        이 시험이 없으면 위 수정이 「백틱 제외」를 통째로 없애도 통과한다.
+        """
+        self.assertNotIn("R1", self.find("이 문서는 `§4.6` 을 예시로 든다.\n"))
+
+    def test_label_after_backtick_block_still_needed(self):
+        """백틱이 있다고 표지가 «생기지» 는 않는다 — 무관한 코드 뒤의 절 참조는 걸린다."""
+        self.assertIn("R1", self.find("`check_docs.py` 를 돌린 뒤 §4.6 을 보라.\n"))
 
 
 class TestFrontmatter(Base):

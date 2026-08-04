@@ -43,7 +43,7 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "fe3986e36fe77e973f7bf0a7c7b59f1f4b49e7fdb50eb1502144f5bd37b9f7f6",
+    "documents/System_Design/rule_monitoring_design.md": "6bad8385d9dcd87d3ad1b7ff79828d81773bac532271a08b66b3148666eb1429",
     "documents/documentation_system.md": "5ea31196e75c420e01bd7891ff48d62ff67dc20c98057811ceffe682cdc8a7aa",
     "scripts/check_docs.py": "e6b7e4f889890aedd88a8a9d7b02f27ca223aff706e2e31505c0fd4777110c5e",
     "skills/doc-work/SKILL.md": "d451214b5f39b5d062256149feb70c3bfcfa07fad2c784fe8abe723eca1017b4",
@@ -52,7 +52,7 @@
     "documents/Reference/claude_structure.md": "c36f7605952088a2db667748f1b45bc573022b154c426bebdae17fffdee3e388"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "1fb7176fb3fa17c24d180681de26d444ec85f32903f234b2ed6b5d48f16698ca"
+    "tests/": "7ab5fa13b20d00a49a24ed0949e8ba9d2c7200ae912dfbe45e72062fe54d610c"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
@@ -79,8 +79,8 @@
     "scripts/check_answer.py": "3c6330fb139644848a4ec35e9daf9a534594a0a081da4911de95e22834e16329",
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
     "scripts/check_doc_staleness.py": "22b5fe400451a3ab3fa104c6438d6db0d2c520b64056c160c51314115f742386",
-    "hooks/hooks.json": "8a2d9ddd2f474149f94dfe3fb39626de5a69bcf6642059ec912da5ce74503e4f",
-    "hooks/session_close_notice.py": "092eb88b3ea01ebc418728602871b9f4bf2d4bc953e1ae14fdaa366663675841",
+    "hooks/hooks.json": "f84952424c297423ec08c64966b71008b2585a059cb1b5ac7d3ddf1371f45810",
+    "hooks/session_close_notice.py": "c829444cd90e58e4f83d7a3162c2aafe899cf21d178ba05374279cbf8fd42876",
     "hooks/doc_check_notice.py": "ff22da0c8d40dd486bfba55167b54475f8c25cc8f444a59f5e41fae425c888f9",
     "documents/change_contract.common.yaml": "70ea4538c6c7e83011b7d2efa25461d5bd33dcc04e7d11f243ce06ded7a1208f"
   },

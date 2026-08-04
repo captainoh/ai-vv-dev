@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-04 (38차)** **`H4` 가 판정 조건의 «절반» 만 내고 있었다** — 체계 §1.4 (2)는 **두 열 표**인데 hook 은 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다 · 🔴 **«미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다** · 시험 3종 추가(71종) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 21차
+
 - **2026-08-04 (37차)** **예정 2번 결정 — MCP 를 «편입하지 않는다»**(사용자) — 검토안 권고를 **채택하지 않았다** · Claude 현행 유지 · **Codex·Antigravity 는 목록만**([Guide/install](Guide/install.md) §4.2) · `boundary` **SR-29** · 근거는 **CLI 별 분기가 `SR-20` 으로 되돌아간다**는 것 → [검토안](Works/mcp_integration/implementation_plan.md)
 
 - **2026-08-04 (36차)** **`check_all.py` 신설 — 문서 검사 셋을 한 명령으로** — 계기는 **변경 계약이 여러 턴 빠진 것**(둘만 도는 습관) · 그 사이 등재 3건이 밀렸고 **미커밋만 보므로 되돌아가 못 잡는다** · 곁들여 **「한 줄 양식」이 검사 `W9` 의 사각지대**임을 체계 §0.2.1 에 적었다(넓힐 수 없음을 실측) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 18·19차

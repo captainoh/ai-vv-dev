@@ -215,5 +215,37 @@ class TestModeStop(unittest.TestCase):
         self.assertNotIn("[27]", self._stop(g, {}, plan_first)[1])
 
 
+class TestModeEnd(unittest.TestCase):
+    """`H4` — 세션 종료 판정 조건 제시 (`SR-38` · 체계 §1.4 (2))."""
+
+    def _end(self, g: dict) -> str:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            H.mode_end(g)
+        return buf.getvalue()
+
+    def test_no_edit_is_silent(self):
+        """아무것도 안 고친 세션에는 물을 것이 없다."""
+        self.assertEqual(self._end(H.classify([])), "")
+
+    def test_shows_both_columns(self):
+        """🔴 2026-08-04 정정 — «두 열» 을 다 제시해야 한다.
+
+        종전에는 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다.
+        «미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다.
+        """
+        out = self._end(H.classify(["/x/src/a.py"]))
+        self.assertIn("[쓴다]", out)
+        self.assertIn("[안 쓴다]", out)
+        self.assertIn("Project_Task", out)          # 오른쪽 열의 핵심 예외
+        self.assertIn("오른쪽이 켜져 있으면", out)
+
+    def test_existing_handoff_short_circuits(self):
+        """이미 썼으면 규격 확인만 안내한다 — 판정 조건을 다시 늘어놓지 않는다."""
+        out = self._end(H.classify(["/x/session_handoff/a.md"]))
+        self.assertIn("이미 썼다", out)
+        self.assertNotIn("[안 쓴다]", out)
+
+
 if __name__ == "__main__":
     unittest.main()

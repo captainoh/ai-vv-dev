@@ -20,9 +20,11 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · H3·H4 실발화 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
+| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · **H3 도달 확인**(2026-08-04) · H4 대기 · 검사 W5~W7·R1·L2 · `--file` · `check_answer.py` · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
 
 ## 2. 완료
+
+- **2026-08-04 (26차)** **정합성 검토 반영 — 9건** — 기계 검사는 통과였고 **걸린 것은 전부 검사 밖**이었다 · **`SyRS` 정정 노트가 하루 만에 다시 낡았다**(뿌리는 «자리» — 표는 한 칸, 노트는 문단) · `hooks.json` 이 `SR-33` 흡수를 몰랐다 · 체계 **v7.33** 적용 범위를 `.md` 밖으로 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 39
 
 - **2026-08-04 (25차)** **색 원 규칙을 재주입 층·검사에 배치 — 검사 `W9` 신설**(21→22종) — 계기는 **규칙을 세운 당일 32건을 새로 어긴 것** · 원인은 **층 셋이 모두 비어 있던 것**(재주입·세션1회·검사) · 「기계 검사 없음」을 **「줄 머리만」으로 좁혔다**(실측 오판 0 대 3) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 38
 

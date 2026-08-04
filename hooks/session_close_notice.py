@@ -75,7 +75,7 @@ def is_real_user_turn(entry: dict) -> bool:
 def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
     """편집 도구가 건드린 경로를 순서대로 모은다.
 
-    since_last_user=True 면 **마지막 «진짜» 사용자 발언 이후**만 남긴다 — H3·H6 의 범위다.
+    since_last_user=True 면 **마지막 «진짜» 사용자 발언 이후**만 남긴다 — H3 발화의 범위다.
     🔴 이 인자가 없으면 코드를 한 번 고친 세션이 «그 뒤 모든 턴에» 발화한다.
        stop_hook_active 는 같은 Stop 체인의 재진입만 막고 턴 경계에서 리셋되기 때문이다
        (2026-08-04 실측 — 두 턴 전의 편집 3건을 다시 세고 있었다 · SDD §3.4 「반복」).

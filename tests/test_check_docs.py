@@ -172,5 +172,60 @@ class TestAmbiguousWidth(Base):
         self.assertNotIn("W2", self.find("### ① 첫째\n", type_="plan", status="closed"))
 
 
+class TestCodeRegistry(unittest.TestCase):
+    """`D3` 검사 코드 전수 목록 — 「목록이 낡는 것」을 잡는다(`SR-35` 가 비워 둔 자리)."""
+
+    def _write(self, root, rel: str, codes) -> None:
+        rows = "\n".join(f"| **{c}** 설명 | 왜 | 어떻게 |" for c in codes)
+        f = root / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("| 코드 | 왜 | 어떻게 |\n|---|---|---|\n" + rows + "\n", encoding="utf-8")
+
+    def test_all_registered_is_clean(self):
+        with TempRepo() as r:
+            for rel, _ in C.CODE_REGISTRIES:
+                self._write(r.root, rel, C.CODE_ORDER)
+            self.assertEqual(codes(C.check_code_registry(r.root)), [])
+
+    def test_missing_code_is_caught(self):
+        """🔴 2026-08-04 실사고 — `W9` 를 신설하고 두 skill 표에 넣지 않아
+        세 목록이 **22·21·20** 으로 갈렸다. 계획서가 *"되풀이하지 않는다"* 고
+        적어 둔 자리에서 났다."""
+        with TempRepo() as r:
+            for rel, _ in C.CODE_REGISTRIES:
+                self._write(r.root, rel, C.CODE_ORDER)
+            self._write(r.root, C.CODE_REGISTRIES[1][0], [c for c in C.CODE_ORDER if c != "W9"])
+            found = C.check_code_registry(r.root)
+            self.assertEqual(codes(found), ["D3"])
+            self.assertIn("W9", found[0].message)
+
+    def test_grouped_cell_counts_all(self):
+        """`| **E1·E2·E3** |` 처럼 묶인 칸도 셋 다 등재로 센다 — `doc-work` 가 그렇게 쓴다."""
+        with TempRepo() as r:
+            rest = [c for c in C.CODE_ORDER if c not in ("E1", "E2", "E3")]
+            for rel, _ in C.CODE_REGISTRIES:
+                f = r.root / rel
+                f.parent.mkdir(parents=True, exist_ok=True)
+                rows = "\n".join(f"| **{c}** | 왜 | 어떻게 |" for c in rest)
+                f.write_text("| 코드 | 왜 | 어떻게 |\n|---|---|---|\n"
+                             "| **E1·E2·E3** | 오류 | 즉시 |\n" + rows + "\n", encoding="utf-8")
+            self.assertEqual(codes(C.check_code_registry(r.root)), [])
+
+    def test_missing_file_is_skipped(self):
+        """🔴 이 검사기는 다른 저장소에도 배포된다 — 그쪽에는 skill 이 없다."""
+        with TempRepo() as r:
+            self.assertEqual(codes(C.check_code_registry(r.root)), [])
+
+    def test_body_mention_is_not_registration(self):
+        """본문에 코드가 나오는 것은 등재가 아니다 — 표의 «첫 칸» 만 본다."""
+        with TempRepo() as r:
+            for rel, _ in C.CODE_REGISTRIES:
+                self._write(r.root, rel, [c for c in C.CODE_ORDER if c != "W9"])
+                (r.root / rel).write_text(
+                    (r.root / rel).read_text(encoding="utf-8") + "\n본문에서 W9 를 언급한다.\n",
+                    encoding="utf-8")
+            self.assertEqual(len(C.check_code_registry(r.root)), len(C.CODE_REGISTRIES))
+
+
 if __name__ == "__main__":
     unittest.main()

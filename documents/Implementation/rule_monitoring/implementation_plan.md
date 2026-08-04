@@ -302,7 +302,7 @@ source:
 — v7.17 이 겪은 *"두 skill 이 서로 다른 부분집합을 가졌다"* 를 되풀이하지 않기 위해서다.
 
 **실측 근거**: 표지 없는 등장 **2,101건**(미표기율 73~100%) →
-계열별 전수는 [answer_format_readability §7.3](../../Analysis/answer_format_readability.md) 이 갖는다.
+계열별 전수는 [answer_format_readability](../../Analysis/answer_format_readability.md) §7.3 이 갖는다.
 
 > **훅부터 걸지 않는다**(체계 §4.5.5) — *"검사기가 오탐을 내는 동안 훅을 걸면 작업이 막히고 곧 우회된다."*
 > 순서는 **손으로 → 훅 → CI** 이며, 이 작업은 그 중간 단계에 해당한다.

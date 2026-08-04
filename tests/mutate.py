@@ -83,6 +83,10 @@ def main() -> int:
     mutate("E1 무력화", "check_tables", lambda doc: [],
            "test_check_docs.TestTables")
 
+    # (7) 전수 목록 검사를 죽인다 — 「목록이 낡는 것」이 다시 안 보이게 된다
+    mutate("D3 무력화", "check_code_registry", lambda root: [],
+           "test_check_docs.TestCodeRegistry")
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

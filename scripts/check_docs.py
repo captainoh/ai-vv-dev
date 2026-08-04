@@ -591,6 +591,50 @@ def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+# ── D3 검사 코드 전수 목록 ─────────────────────────────────────
+#   「목록이 낡는 것」을 잡는다 — SyRS SR-35 가 비워 둔 자리(2026-08-03 실측).
+#   🔴 변경 계약은 «새것이 생겼을 때» 를 원리적으로 못 잡는다 —
+#      검사를 하나 더한 커밋은 검사기와 정본을 «함께» 고치므로 약속이 지켜진 것처럼 보인다.
+#      실제로 2026-08-04 에 W9 를 신설하고 두 skill 표에 넣지 않아 22·21·20 으로 갈렸다.
+#      계획서가 *"v7.17 의 «부분집합» 사고를 되풀이하지 않는다"* 고 적어 둔 자리에서 났다.
+CODE_REGISTRIES = (
+    ("documents/documentation_system.md", "체계 §4.6"),
+    ("skills/doc-verify/SKILL.md", "doc-verify §3"),
+    ("skills/doc-work/SKILL.md", "doc-work §3"),
+)
+CELL_CODE = re.compile(r"[EFWLDR]\d")
+
+
+def check_code_registry(root: Path) -> list[Finding]:
+    """D3 — 이 검사기가 내는 코드가 «전수 목록» 에서 빠졌다.
+
+    🔴 파일이 없으면 조용히 건너뛴다 — 이 검사기는 다른 저장소에도 배포되고
+       그쪽에는 skill 이 없다. 없는 것을 결함으로 보고하면 곧 무시된다.
+    🔴 표의 «첫 칸» 만 본다. 본문에 코드가 나오는 것은 등재가 아니다.
+       거짓 «음성» 은 나올 수 있어도 거짓 «양성» 은 드문 방향으로 잡았다.
+    """
+    out: list[Finding] = []
+    for rel, label in CODE_REGISTRIES:
+        f = root / rel
+        if not f.is_file():
+            continue
+        try:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        found: set[str] = set()
+        for line in lines:
+            if not line.lstrip().startswith("|") or line.count("|") < 2:
+                continue
+            found |= set(CELL_CODE.findall(line.split("|")[1]))
+        missing = [c for c in CODE_ORDER if c not in found]
+        if missing:
+            out.append(Finding("D3", rel, 0,
+                               f"{label} 에 없는 검사 코드 {len(missing)}종: {' · '.join(missing)}",
+                               "검사를 신설하면 «세 목록 모두» 에 등재한다"))
+    return out
+
+
 # ── 가독성 지표(W5·W6·W7)와 지칭어 표지(R1) ────────────────────
 #   근거: documents/Analysis/answer_format_readability.md (2026-07-31 박제)
 #   규칙: 작업 원칙 [28](강조 예산·폭 규율) · [29](지칭어 표지)
@@ -917,12 +961,13 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_empty_dirs(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
+    findings += check_code_registry(root)
     return findings
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9",
-              "L1", "L2", "L3", "R1", "D1", "D2"]
+              "L1", "L2", "L3", "R1", "D1", "D2", "D3"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -934,6 +979,7 @@ CODE_DESC = {
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
     "R1": "표지 없는 지칭어",
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
+    "D3": "검사 코드가 전수 목록에서 빠졌다",
 }
 
 

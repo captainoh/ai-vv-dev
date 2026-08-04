@@ -23,7 +23,13 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, profiles/workspace/
 pwsh install/install.ps1 -Validate                            # 중복 name·댕글링 junction 0
 pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간> -Validate
 claude mcp list                                               # 등록된 서버가 connected
+python -m unittest discover -s tests -t tests                 # IT-02·IT-12·IT-13 (2026-08-04)
 ```
+
+> **마지막 줄은 `-Validate` 가 «못 보는 것» 을 본다.**
+> `-Validate` 는 *"CLAUDE.md 배치 OK(마커 있음)"* 까지만 보고 **내용이 같은지는 안 본다** —
+> 실제로 `[21]` 스냅샷 예외가 **한 달 가까이 한쪽에만** 있었다.
+> 되풀이 시험의 정본은 §5 대로 `Integration_Test` 이며, 여기서는 **부를 수 있다는 것만** 적는다.
 
 `bootstrap_profile.ps1 -Validate` 가 아래를 모두 출력하면 통과다.
 
@@ -31,7 +37,7 @@ claude mcp list                                               # 등록된 서버
 - marketplace 등록 OK
 - CLAUDE.md 배치 OK (마커 있음)
 - GEMINI.md 배치 OK (마커 있음)
-- outputStyle = Explanatory
+- outputStyle = Readable Explanatory
 검증 통과.
 ```
 
@@ -163,6 +169,14 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-08-04 (2차)** — **§1 의 출력 예시가 낡아 있었다 — `Explanatory` → `Readable Explanatory`.**
+  2026-07-31 에 출력 스타일을 커스텀으로 교체하면서 **이 가이드를 안 고쳤다.**
+  `bootstrap_profile.ps1` 이 실제로 찍는 값은 `settings.local.json` 의 것이고,
+  지금 그 값은 `Readable Explanatory` 다(확인함).
+  **검증 문서의 「통과 예시」가 낡으면 통과를 실패로 읽는다** — 검사기가 못 잡는 종류다.
+  같은 절에 **회귀 시험 한 줄**을 더했다(`IT-02`·`IT-12`·`IT-13`) —
+  `-Validate` 는 *"배치 OK"* 까지만 보고 **내용이 같은지는 안 본다.**
 
 - **2026-08-04** — **§2-1 의 「`/skills` 에 안 나오는 것이 정상」을 고치고 «신규» 항목을 더했다.**
   `doc-trace` 를 배포하며 실제로 겪은 것이 계기다.

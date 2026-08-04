@@ -337,6 +337,40 @@ def check_ambiguous(doc: Doc) -> list[Finding]:
     return out
 
 
+CIRCLE_HEAD = re.compile(
+    r"^(?:\s*(?:>\s*)?(?:[-*]\s+|\d+\.\s+|#{1,6}\s+)?)[\U0001F534\U0001F7E1\U0001F7E2⬜]\s")
+
+
+def check_circle_emphasis(doc: Doc) -> list[Finding]:
+    """W9 색 원이 줄 «머리» 에 장식으로 붙었다 (체계 §0.2.1).
+
+    🔴 «줄 머리» 만 본다. 표 안과 문장 중간은 빼는데, 그 둘은 기계로 못 가른다 —
+       표는 상태·가부 열이 흔하고(부정 값에는 색을 안 붙인다), 문장 중간은
+       기호를 «언급» 하는 자리가 섞인다. 2026-08-04 실측에서 표 판정은 오판이 셋이었고
+       줄 머리는 50건 처리에 오판이 0 이었다. **잡을 수 있는 것만 잡는다.**
+    """
+    if doc.frozen_lines:
+        return []
+    out: list[Finding] = []
+    in_code, symdef = False, 0
+    for i, line in enumerate(doc.lines, 1):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        # 🔴 기호 «정의» 는 그 문구 다음 줄에 온다 — 같은 줄만 보면 오탐이 난다(실측 3건)
+        if any(k in line for k in ("이 문서가 쓰는 기호", "표기 규칙", "기호를 쓰면")):
+            symdef = 4
+        elif symdef:
+            symdef -= 1
+        # 코드 블록은 열 정렬이 걸려 있고, 정의처는 그 기호를 설명하는 자리다
+        if in_code or symdef or doc.in_changelog[i - 1] or not CIRCLE_HEAD.match(line):
+            continue
+        out.append(Finding("W9", doc.rel, i,
+                           "색 원이 줄 머리에 있다 — 강조는 볼드가 맡는다(체계 §0.2.1)",
+                           line.strip()[:60]))
+    return out
+
+
 def check_frontmatter(doc: Doc) -> list[Finding]:
     """F1 누락 · F2 status 규격 · W3 골격 문서 (명세 3·5·6)."""
     out: list[Finding] = []
@@ -847,6 +881,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None) -> list[Find
     out += check_upstream(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
+    out += check_circle_emphasis(doc)
     return out
 
 
@@ -868,6 +903,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
+        findings += check_circle_emphasis(doc)
     findings += check_closed_issues(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
     findings += check_work_set(root, docs_dir)
@@ -876,13 +912,14 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
-              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8",
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9",
               "L1", "L2", "L3", "R1", "D1", "D2"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "F4": "type 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
+    "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
     "W8": "Project_Task 양식",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",

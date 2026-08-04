@@ -178,7 +178,7 @@ metadata:
 
 ## 6. 이름이 겹쳤던 함정 — 2026-07-30 개명으로 **해소됨**
 
-> 🟢 **해소.** `ai_agent_skills/memory/` 는 **`ai_agent_skills/directives/`** 로 개명됐다
+> **해소.** `ai_agent_skills/memory/` 는 **`ai_agent_skills/directives/`** 로 개명됐다
 > (근거: [ADR-0002](../Decisions/0002_memory_asset_rename.md) · 이행 2026-07-30).
 > **이 절을 지우지 않는 이유**: 옛 이름을 기억하는 사람과 옛 문서가 여전히 `memory/` 로 찾는다.
 > 아래 표는 **무엇과 무엇이 달랐는지**를 남긴다.

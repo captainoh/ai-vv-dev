@@ -39,8 +39,12 @@ from session_close_notice import (            # noqa: E402 — 위 경로 주입
 )
 
 
-def replay_one(transcript: Path) -> dict:
-    """한 세션을 «사용자 발언 구간» 으로 잘라 각 구간의 H3 발화를 판정한다."""
+def replay_one(transcript: Path, min_edits: int = MIN_NONDOC_EDITS) -> dict:
+    """한 세션을 «사용자 발언 구간» 으로 잘라 각 구간의 H3 발화를 판정한다.
+
+    min_edits 를 바꿔 부르면 «문턱을 달리했을 때» 의 발화율을 잴 수 있다.
+    🔴 코드의 상수를 고치지 않는다 — 재는 것과 도는 것을 섞지 않는다.
+    """
     if not transcript.is_file():
         return {"skipped": "없는 파일"}
     if transcript.stat().st_size > MAX_BYTES:
@@ -59,7 +63,7 @@ def replay_one(transcript: Path) -> dict:
         turns += 1
         n = len(classify(cur)["other"])
         peak = max(peak, n)
-        if n >= MIN_NONDOC_EDITS:
+        if n >= min_edits:
             fired += 1
 
     with transcript.open(encoding="utf-8", errors="replace") as fh:
@@ -103,11 +107,43 @@ def replay_one(transcript: Path) -> dict:
     }
 
 
+def sweep(files: list[Path], thresholds: list[int]) -> int:
+    """문턱을 바꿔 가며 발화율을 잰다 — 값을 «고르는» 근거를 만든다.
+
+    🔴 이 표가 값을 정해 주지는 않는다. *"몇 %가 견딜 만한가"* 는 사람이 정한다.
+       기계가 주는 것은 «그 값에서 얼마나 말하는가» 뿐이다.
+    """
+    print(f"\n[sweep] 세션 {len(files)}개 — 문턱별 H3 발화율\n")
+    print("  문턱   발화턴 / 전체턴   발화율   발화 세션   최악 세션")
+    print("  " + "-" * 54)
+    for th in sorted(thresholds):
+        turns = fired = sess = 0
+        worst = 0.0
+        n = 0
+        for f in files:
+            r = replay_one(f, min_edits=th)
+            if r.get("skipped"):
+                continue
+            n += 1
+            turns += r["turns"]
+            fired += r["fired"]
+            if r["fired"]:
+                sess += 1
+            if r["turns"]:
+                worst = max(worst, r["fired"] / r["turns"] * 100)
+        rate = fired / turns * 100 if turns else 0
+        print(f"  {th:>3}   {fired:>6} / {turns:<8}  {rate:>5.1f}%   {sess:>3} / {n:<4}   {worst:>5.1f}%")
+    print()
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="과거 기록으로 H3 발화율을 잰다")
     ap.add_argument("--transcripts", required=True, help="*.jsonl 이 있는 디렉터리")
     ap.add_argument("--limit", type=int, default=0, help="최근 N개만 (0=전부)")
     ap.add_argument("--verbose", action="store_true", help="세션별 한 줄씩")
+    ap.add_argument("--sweep", nargs="*", type=int, metavar="문턱",
+                    help="문턱을 바꿔 가며 발화율을 잰다 (예: --sweep 1 2 3 5)")
     args = ap.parse_args()
 
     root = Path(args.transcripts)
@@ -121,6 +157,9 @@ def main() -> int:
     if not files:
         print(f"*.jsonl 이 없다: {root}", file=sys.stderr)
         return 2
+
+    if args.sweep is not None:
+        return sweep(files, args.sweep or [1, 2, 3, 4, 5])
 
     tot_turns = tot_fired = tot_skip = 0
     sess_fired = sess_order = sess_edit = 0

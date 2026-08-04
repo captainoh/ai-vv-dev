@@ -159,13 +159,34 @@ class TestModeStop(unittest.TestCase):
             rc = H.mode_stop(g, payload, all_paths)
         return rc, buf.getvalue()
 
-    def test_below_threshold_is_silent(self):
-        rc, out = self._stop(self._g(H.MIN_NONDOC_EDITS - 1), {})
+    def test_docs_only_turn_is_silent(self):
+        """문서만 고친 턴 — 문턱 1 에서 침묵이 «실제로» 성립하는 자리다.
+
+        🔴 `MIN_NONDOC_EDITS - 1` 로 시험하면 문턱 1 에서 «편집 0건» 이 되어
+           시험이 얇아진다. 침묵 조건은 «문서만 고쳤나» 이지 «몇 건이냐» 가 아니다.
+        """
+        g = H.classify(["/x/documents/a.md", "/x/documents/b.md"])
+        rc, out = self._stop(g, {})
         self.assertEqual(rc, 0)
         self.assertEqual(out, "")
 
+    def test_no_edit_turn_is_silent(self):
+        rc, out = self._stop(H.classify([]), {})
+        self.assertEqual(rc, 0)
+        self.assertEqual(out, "")
+
+    def test_single_nondoc_edit_feeds_back(self):
+        """🔴 2026-08-04 사용자 결정 — 코드 «한 건» 이면 발화한다.
+
+        종전 값 3 에는 근거가 없었다. 43세션 실측: 문턱 1 → 20.6% · 3 → 6.7%.
+        `exit 2` 여야 한다 — 도달이 `SR-31` 의 요구 «자체» 다.
+        """
+        rc, out = self._stop(H.classify(["/x/src/a.py"]), {})
+        self.assertEqual(rc, 2)
+        self.assertIn("[H3]", out)
+
     def test_at_threshold_feeds_back(self):
-        """🔴 `exit 2` 여야 한다 — 도달이 `SR-31` 의 요구 «자체» 다(2026-08-04 전환)."""
+        """문턱 경계 — 상수를 어떤 값으로 바꿔도 그 자리에서는 발화해야 한다."""
         rc, out = self._stop(self._g(H.MIN_NONDOC_EDITS), {})
         self.assertEqual(rc, 2)
         self.assertIn("[H3]", out)

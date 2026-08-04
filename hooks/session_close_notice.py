@@ -16,8 +16,11 @@
    그래서 "틀린 알림"이라는 것이 원리적으로 성립하지 않는다.
    어느 문서인지는 기계가 고르지 않는다 — 고르는 것은 판정이라 SR-28 을 넘는다.
 
-🔴 stop_hook_active 가 반복을 막는다 — 되먹임으로 돌아온 두 번째 호출에서 침묵하므로
-   무한루프가 없고 «한 흐름에 한 번»만 말한다. 뒤늦은 편집을 놓치는 것은 남겨 둔 값이다.
+🔴 «반복»은 두 장치가 나눠 막는다. 하나로 뭉뚱그리면 틀린다.
+   stop_hook_active  — 같은 Stop 체인의 재진입. 무한루프를 막는다.
+   since_last_user   — 다음 턴에 같은 편집을 다시 세는 것. 턴마다 그 턴의 편집만 본다.
+   🔴 둘째가 없으면 첫째만으로 부족하다 — stop_hook_active 는 턴 경계에서 리셋되므로
+      코드를 한 번 고친 세션이 «그 뒤 모든 턴에» 발화한다(2026-08-04 실측).
 
 🔴 스스로 죽을 때는 «판정과 무관하게» exit 0 이다 (파일 끝 except).
    판정으로서의 종료 코드와 예외 폴백은 다른 것이다.
@@ -49,20 +52,49 @@ IGNORE_PARTS = (
 )
 
 
-def edited_paths(transcript: Path) -> list[str]:
-    """이번 세션에 편집 도구가 건드린 경로를 순서대로 모은다."""
+def is_real_user_turn(entry: dict) -> bool:
+    """진짜 사용자 발언인가 — 🔴 도구 결과도 `type: user` 로 기록된다.
+
+    🔴 판정 기준의 정본은 `scripts/check_answer.py` 의 같은 이름 함수다(SDD §3.4).
+       import 하지 않고 옮겨 적은 이유는 그쪽이 `check_docs` 를 끌고 오기 때문이며,
+       Stop hook 은 턴마다 도는 자리라 무거운 의존을 두지 않는다.
+       기준이 바뀌면 «둘 다» 본다 — 실측(2026-07-31)에서 user 항목 209건 중 192건이 도구 결과였다.
+    """
+    c = entry.get("message", {}).get("content")
+    if isinstance(c, str):
+        return True
+    if isinstance(c, list):
+        return not any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c)
+    return False
+
+
+def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
+    """편집 도구가 건드린 경로를 순서대로 모은다.
+
+    since_last_user=True 면 **마지막 «진짜» 사용자 발언 이후**만 남긴다 — H3·H6 의 범위다.
+    🔴 이 인자가 없으면 코드를 한 번 고친 세션이 «그 뒤 모든 턴에» 발화한다.
+       stop_hook_active 는 같은 Stop 체인의 재진입만 막고 턴 경계에서 리셋되기 때문이다
+       (2026-08-04 실측 — 두 턴 전의 편집 3건을 다시 세고 있었다 · SDD §3.4 「반복」).
+    H4 는 세션 전체를 봐야 하므로 기본값 False 를 쓴다.
+    """
     if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
         return []
     out: list[str] = []
     with transcript.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
-            if '"tool_use"' not in line:           # 값싼 선별 — 대부분의 줄을 파싱하지 않는다
+            # 값싼 선별 — 편집도 턴 경계도 아닌 줄은 파싱하지 않는다
+            if '"tool_use"' not in line and '"user"' not in line:
                 continue
             try:
                 d = json.loads(line)
             except Exception:
                 continue
-            if d.get("type") != "assistant":
+            t = d.get("type")
+            if t == "user":
+                if since_last_user and is_real_user_turn(d):
+                    out.clear()                    # 새 턴이 시작됐다 — 앞엣것은 이미 알렸다
+                continue
+            if t != "assistant":
                 continue
             for b in d.get("message", {}).get("content", []):
                 if not isinstance(b, dict) or b.get("type") != "tool_use":
@@ -138,7 +170,8 @@ def main() -> int:
     if not tp:
         return 0
 
-    g = classify(edited_paths(Path(tp)))
+    # 🔴 범위가 모드마다 다르다 — H3 는 «이 턴», H4 는 «이 세션»(SDD §3.4 「반복」)
+    g = classify(edited_paths(Path(tp), since_last_user=(args.mode == "stop")))
     if args.mode == "stop":
         return mode_stop(g, payload)               # 🔴 0(침묵) 또는 2(되먹임)
     mode_end(g)

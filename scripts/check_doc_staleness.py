@@ -168,6 +168,32 @@ def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]
     return result
 
 
+def who_uses(root: Path, scan_dirs: list[str], targets: list[str]) -> int:
+    """이 경로를 «근거로 선언한» 문서를 찾는다 — `source:` 의 역인덱스 (SR-36 · `doc-trace` 1단).
+
+    🔴 기준선(.doc_provenance.json)이 아니라 «살아 있는 선언» 을 읽는다 —
+       기준선은 마지막 --update 시점이라, 그 뒤에 생긴 선언이 빠진다.
+    🔴 비어도 «관련 문서가 없다» 는 뜻이 «아니다» — `source:` 는 사람이 다는 것이라 빠진다.
+       그래서 doc-trace 는 여기서 끝내지 않고 변경 계약·grep 으로 이어 간다.
+    """
+    docs = collect_source_docs(root, scan_dirs)
+    norm = [t.replace("\\", "/").lstrip("./") for t in targets]
+    total = 0
+    for t, n in zip(targets, norm):
+        hits = {d: [s for s in srcs if n in s or s in n] for d, srcs in sorted(docs.items())}
+        hits = {d: s for d, s in hits.items() if s}
+        print(f"\n[누가 쓰나] {t}")
+        if not hits:
+            print("  선언한 문서가 없다 — 🔴 «관련 문서가 없다» 는 뜻이 아니다."
+                  " source: 는 사람이 단다. 변경 계약·grep 으로 이어 간다")
+            continue
+        for d, s in hits.items():
+            print(f"  {d}\n      ← {' · '.join(s)}")
+        total += len(hits)
+    print(f"\n  선언 기준 {total}건 · 추적 대상 문서 {len(docs)}개")
+    return 0
+
+
 def load_baseline(path: Path) -> dict:
     if not path.is_file():
         return {}
@@ -235,9 +261,13 @@ def main() -> int:
     ap.add_argument("--update", action="store_true",
                     help="현재 해시를 기준선에 기록·갱신 — 🔴 문서를 «고친 뒤에만» 돌린다")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
+    ap.add_argument("--who-uses", nargs="+", metavar="경로",
+                    help="이 경로를 근거로 «선언한» 문서를 찾는다 (역인덱스 · doc-trace 1단)")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
+    if args.who_uses:
+        return who_uses(root, args.scan, args.who_uses)
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
     return run(root, args.scan, baseline_path, args.update, args.json)
 

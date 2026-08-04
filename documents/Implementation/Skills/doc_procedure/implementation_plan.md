@@ -1,12 +1,13 @@
 ---
 type: plan
-updated: 2026-08-01
+updated: 2026-08-04
 status: draft
 source:
   - documents/System_Design/skill_layer_design.md
   - skills/doc-work/SKILL.md
   - skills/doc-verify/SKILL.md
   - skills/doc-place/SKILL.md
+  - skills/doc-trace/SKILL.md
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -14,8 +15,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`System_Design/skill_layer_design`](../../../System_Design/skill_layer_design.md) §2 — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` — **함께 바뀌는 세 스킬** |
-| **수명주기** | **[갱신]** — 이 셋이 살아 있는 동안 계속 고친다 |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` — **함께 바뀌는 네 스킬** |
+| **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/implementation_plan.md) (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -26,15 +27,16 @@ source:
 
 ---
 
-## 1. 왜 세 스킬을 한 묶음으로 두나
+## 1. 왜 한 묶음으로 두나
 
-셋 다 **같은 정본**(문서 관리 체계)을 가리키고 **같이 바뀐다.**
+넷 다 **같은 정본**(문서 관리 체계)을 가리키고 **같이 바뀐다.**
 
 | 스킬 | 답하는 질문 | 언제 부르나 |
 |---|---|---|
 | `doc-work` | *"무엇을 남겨야 하나"* | 작업 **시작·종료** |
 | `doc-place` | *"이 문서를 어디에 두나"* | 새 문서를 만들 때 |
 | `doc-verify` | *"결함이 있나, 무엇이 오탐인가"* | 커밋 전·마이그레이션 후 |
+| `doc-trace` | *"고친 코드에서 «어느 문서» 를 봐야 하나"* | hook `H3` 발화 · 이름을 바꿨을 때 |
 
 **갈라 두면 한쪽만 고치게 된다.** 체계 v7.17 에서 실제로 났다 —
 `doc-verify` 는 검사 13종, `doc-work` 은 10종이었고 **빠뜨린 3종이 서로 달랐다.**
@@ -47,19 +49,24 @@ source:
 | 제약 | 내용 |
 |---|---|
 | **규칙 전문을 베끼지 않는다** | 절 번호로 가리킨다. 베끼면 네 번째 파생본이 된다 |
-| **검사 코드 목록은 전수여야 한다** | 체계 §4.6 이 정본 — 세 skill 이 부분집합을 갖지 않는다 |
+| **검사 코드 목록은 전수여야 한다** | 체계 §4.6 이 정본 — 어느 skill 도 부분집합을 갖지 않는다 |
+| **판정을 만들지 않는다** | `doc-trace` 가 후보만 내고 고르지 않는 근거 — `SyRS` `SR-28` |
 | **오탐을 믿고 고치지 않는다** | `doc-verify` 가 못 박은 원칙. 그래서 `--fix` 를 만들지 않았다 |
 
 ---
 
-## 3. 현재 구조 (2026-08-01)
+## 3. 현재 구조 (2026-08-04)
 
 ```text
 skills/
 ├─ doc-work/SKILL.md      시작·종료 절차 · 규모 3단계 판정
 ├─ doc-place/SKILL.md     내용으로 배치를 판정 (폴더 이름이 아니라)
-└─ doc-verify/SKILL.md    check_docs.py 실행 + 결과 읽기
+├─ doc-verify/SKILL.md    check_docs.py 실행 + 결과 읽기
+└─ doc-trace/SKILL.md     고친 코드 → 볼 문서 찾기 (역인덱스·변경 계약·grep)
 ```
+
+**넷의 방향이 다르다** — `doc-work` 은 **시간**(앞뒤), `doc-place` 는 **자리**,
+`doc-verify` 는 **상태**, `doc-trace` 는 **관계**(코드 → 문서)를 본다.
 
 **사용법은 각 `SKILL.md` 가 정본이다.** 여기 옮겨 적지 않는다.
 
@@ -71,6 +78,7 @@ skills/
 |---|---|---|
 | 2026-07-29 | 세 스킬 신설 | [`Works/skillization`](../../../Works/skillization/implementation_plan.md) |
 | 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`rule_monitoring`](../../rule_monitoring/Work_Task.md) Phase 13 |
+| 2026-08-04 | **`doc-trace` 신설** — `SR-36` 이 비워 둔 「찾는 절차」 | [`rule_monitoring`](../../rule_monitoring/Work_Task.md) Phase 40 |
 
 **2026-08-01 항목이 이 폴더가 생긴 이유다.** 스킬을 고쳤는데 적을 자리가 없어
 **감시 층 폴더에 얹었다.** 앞으로 같은 변경은 여기 적는다.

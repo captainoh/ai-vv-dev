@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""과거 대화 기록에 «지금의» hook 로직을 돌려 발화율을 잰다 (SDD §3.2 「래칫」).
+
+  python scripts/replay_hook.py --transcripts <대화기록_디렉터리>
+
+왜 필요한가 — SDD §3.2 가 *"발화율은 사람이 기록을 열어 재고 그 결과로 2단을 검토한다"*
+고 정했는데 «재는 길» 이 없었다. 사다리를 오르내릴 때마다 필요하므로 일회성으로 두지 않는다.
+
+무엇을 재나 — H3(--mode stop)의 «발화 여부» 다. 한 사용자 발언 구간을 Stop 1회로 본다.
+  🔴 되먹임(exit 2) 뒤의 재진입은 세지 않는다 — stop_hook_active 가 그 자리를 막으므로
+     한 구간에 한 번만 말한다. 근사가 아니라 설계와 같은 셈이다(SDD §3.4 「반복」).
+
+🔴 판정 로직을 «옮겨 적지 않는다» — hooks/session_close_notice.py 에서 import 한다.
+   베끼면 hook 을 고칠 때 이 도구가 조용히 갈라져, 재는 것이 실물과 달라진다.
+   여기 있는 것은 «턴 단위로 자르는» 루프뿐이며 그것이 재생 고유의 일이다.
+
+🔴 경로를 하드코딩하지 않는다 — --transcripts 로 받는다.
+   Claude Code 는 작업공간마다 다른 폴더에 기록을 쌓고, 그 위치는 장치마다 다르다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+
+from session_close_notice import (            # noqa: E402 — 위 경로 주입 뒤에야 보인다
+    EDIT_TOOLS,
+    IGNORE_PARTS,
+    MAX_BYTES,
+    MIN_NONDOC_EDITS,
+    classify,
+    is_real_user_turn,
+    order_violation,
+)
+
+
+def replay_one(transcript: Path) -> dict:
+    """한 세션을 «사용자 발언 구간» 으로 잘라 각 구간의 H3 발화를 판정한다."""
+    if not transcript.is_file():
+        return {"skipped": "없는 파일"}
+    if transcript.stat().st_size > MAX_BYTES:
+        return {"skipped": f"{transcript.stat().st_size / 1024 / 1024:.0f}MB — hook 도 건너뛴다"}
+
+    turns, fired, peak = 0, 0, 0
+    cur: list[str] = []                        # 이 구간의 편집
+    allp: list[str] = []                       # 세션 전체 — 순서 판정용
+    started = False                            # 첫 «진짜» 사용자 발언을 만났나
+
+    def close_turn() -> None:
+        """구간 하나를 마감한다 — Stop 이 한 번 도는 자리다."""
+        nonlocal turns, fired, peak
+        if not started:
+            return                             # 첫 발언 앞은 세션 초기화라 턴이 아니다
+        turns += 1
+        n = len(classify(cur)["other"])
+        peak = max(peak, n)
+        if n >= MIN_NONDOC_EDITS:
+            fired += 1
+
+    with transcript.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if '"tool_use"' not in line and '"user"' not in line:
+                continue
+            try:
+                d = json.loads(line)
+            except Exception:
+                continue
+            t = d.get("type")
+            if t == "user":
+                if is_real_user_turn(d):
+                    close_turn()
+                    cur = []
+                    started = True
+                continue
+            if t != "assistant":
+                continue
+            for b in d.get("message", {}).get("content", []):
+                if not isinstance(b, dict) or b.get("type") != "tool_use":
+                    continue
+                if b.get("name") not in EDIT_TOOLS:
+                    continue
+                fp = (b.get("input") or {}).get("file_path")
+                if fp:
+                    p = str(fp).replace("\\", "/")
+                    cur.append(p)
+                    allp.append(p)
+    close_turn()                               # 파일 끝 — 마지막 구간
+
+    g = classify(allp)
+    return {
+        "turns": turns,
+        "fired": fired,
+        "peak": peak,                          # 한 구간의 최대 «문서 아닌» 편집 수
+        "edits": len(g["docs"]) + len(g["other"]),
+        "nondoc": len(g["other"]),
+        "order_violation": order_violation(allp),
+        "has_edit": bool(allp),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="과거 기록으로 H3 발화율을 잰다")
+    ap.add_argument("--transcripts", required=True, help="*.jsonl 이 있는 디렉터리")
+    ap.add_argument("--limit", type=int, default=0, help="최근 N개만 (0=전부)")
+    ap.add_argument("--verbose", action="store_true", help="세션별 한 줄씩")
+    args = ap.parse_args()
+
+    root = Path(args.transcripts)
+    if not root.is_dir():
+        print(f"디렉터리가 없다: {root}", file=sys.stderr)
+        return 2
+
+    files = sorted(root.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if args.limit:
+        files = files[: args.limit]
+    if not files:
+        print(f"*.jsonl 이 없다: {root}", file=sys.stderr)
+        return 2
+
+    tot_turns = tot_fired = tot_skip = 0
+    sess_fired = sess_order = sess_edit = 0
+    rows = []
+    for f in files:
+        r = replay_one(f)
+        if r.get("skipped"):
+            tot_skip += 1
+            if args.verbose:
+                print(f"  건너뜀  {f.name[:8]}  {r['skipped']}")
+            continue
+        tot_turns += r["turns"]
+        tot_fired += r["fired"]
+        if r["fired"]:
+            sess_fired += 1
+        if r["has_edit"]:
+            sess_edit += 1
+            if r["order_violation"]:
+                sess_order += 1
+        rows.append((f, r))
+
+    if args.verbose:
+        for f, r in rows:
+            if not r["has_edit"]:
+                continue
+            mark = "순서위반" if r["order_violation"] else "        "
+            print(f"  {f.name[:8]}  턴 {r['turns']:>3}  발화 {r['fired']:>2}"
+                  f"  편집 {r['edits']:>4}(비문서 {r['nondoc']:>3})  최대 {r['peak']:>3}  {mark}")
+
+    n = len(rows)
+    print(f"\n[replay] 세션 {n}개 (건너뜀 {tot_skip}) · 문턱 MIN_NONDOC_EDITS={MIN_NONDOC_EDITS}")
+    print(f"  턴          {tot_turns:>6}")
+    print(f"  H3 발화     {tot_fired:>6}   "
+          f"발화율 {(tot_fired / tot_turns * 100 if tot_turns else 0):.1f}%")
+    print(f"  발화 세션   {sess_fired:>6} / {n}")
+    print(f"  순서 위반   {sess_order:>6} / {sess_edit}  (편집이 있는 세션 기준)")
+    print(f"\n  🔴 편집 도구를 거치지 않은 변경은 세지 않는다 — Bash 치환은 통째로 빠진다"
+          f"\n     (SDD §3.1 사각지대 (2) · IGNORE_PARTS {len(IGNORE_PARTS)}종 제외)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        sys.exit(130)

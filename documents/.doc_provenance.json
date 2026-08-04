@@ -32,17 +32,18 @@
     "profiles/": "6f4b45e14f2f28ced5c1d8d7652ff1b6a9ac424d8db97a71528f912d8d2ae887"
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "b57817d891a213d58232b94a26d200a5f95a0a3ab29aa0bc1355d2c2929126d6",
+    "documents/System_Design/skill_layer_design.md": "887669194075d5e8a9b477c8ece8faf9ba921e8afc9d845bf9334461a78532c0",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
     "skills/doc-verify/SKILL.md": "5a5c2082e84f814bc8d5b967cc9b8f8ee7d6744f42a9accdc83a9ff34616cd54",
-    "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285"
+    "skills/doc-place/SKILL.md": "e8731a630252f327ecb10e8834c498ef7b54c53f43568ea862d14a541ade5285",
+    "skills/doc-trace/SKILL.md": "76c5fbc4a8279a1a8761843407fa6a7e7212bad1b299255e99195be1b0012851"
   },
   "documents/Implementation/Skills/pandoc_slide/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "b57817d891a213d58232b94a26d200a5f95a0a3ab29aa0bc1355d2c2929126d6",
+    "documents/System_Design/skill_layer_design.md": "887669194075d5e8a9b477c8ece8faf9ba921e8afc9d845bf9334461a78532c0",
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "f799f5d93dc975e0597677742a5f47429a256966fe8e748597baedb57837bab3",
+    "documents/System_Design/rule_monitoring_design.md": "ba7e821425abf1e02e8f35f0b9e657a68a1d9323d1da5d2d8108004e06969035",
     "documents/documentation_system.md": "8b62719cf6d410c7bb2afaf9c88083b680918e360cca56f6f15a27abd56eaf8d",
     "scripts/check_docs.py": "96ef4675e0cadd707adeb2a46033ce560275f83102b44eaae2928d098f955a97",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
@@ -74,14 +75,14 @@
     "scripts/check_docs.py": "96ef4675e0cadd707adeb2a46033ce560275f83102b44eaae2928d098f955a97",
     "scripts/check_answer.py": "3c6330fb139644848a4ec35e9daf9a534594a0a081da4911de95e22834e16329",
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
-    "scripts/check_doc_staleness.py": "f0b89c7f10de1918c9f39b443dccb4da737d86cb33c8d6d73ca759aebbaa81a1",
+    "scripts/check_doc_staleness.py": "22b5fe400451a3ab3fa104c6438d6db0d2c520b64056c160c51314115f742386",
     "hooks/hooks.json": "8a2d9ddd2f474149f94dfe3fb39626de5a69bcf6642059ec912da5ce74503e4f",
     "hooks/session_close_notice.py": "67a4a91610045fc659b2b3a90f54b495c199b5b5d539b3e3a79c3140e689788c",
     "hooks/doc_check_notice.py": "ff22da0c8d40dd486bfba55167b54475f8c25cc8f444a59f5e41fae425c888f9",
     "documents/change_contract.common.yaml": "70ea4538c6c7e83011b7d2efa25461d5bd33dcc04e7d11f243ce06ded7a1208f"
   },
   "documents/System_Design/skill_layer_design.md": {
-    "skills/": "af662fae987d6cb6dba55d7f80a37c2b24f7ef714d71de0d972875411c077dd4",
+    "skills/": "373097c378afd43a859276e73e9a1e4884ca331cefab6b94dbb65f2bb08fd653",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "6119c8570b4c671c3b4e71bb9037f5e7c2cbff5c5fc44ca01cda231e209d59f5"
   },

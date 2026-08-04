@@ -17,6 +17,17 @@ version: 0.1.0
 ## 1. 실행
 
 ```bash
+python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # 🔴 셋을 한 번에 (권장)
+```
+
+> **왜 묶여 있나 (2026-08-04)** — `check_docs`·`check_change_contract`·`check_doc_staleness` 는
+> **다른 축**을 본다(한 문서의 상태 · 파일 사이의 약속 · 근거의 변화).
+> 그런데 «둘만 도는» 습관이 굳어 변경 계약이 여러 턴 빠졌고, 그 사이 등재 3건이 밀렸다.
+> 🔴 **변경 계약은 «미커밋» 변경만 본다** — 커밋 뒤에는 되돌아가 잡을 수도 없다.
+>
+> `--update`(신선도 기준선 갱신)는 **묶지 않았다.** 문서를 실제로 고친 뒤에만 따로 돌린다.
+
+```bash
 python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>
 python <ai_agent_skills>/scripts/check_docs.py --root . --all-roots # 문서 루트 전수 (subtree 포함)
 python <ai_agent_skills>/scripts/check_docs.py --root . --json      # 기계용

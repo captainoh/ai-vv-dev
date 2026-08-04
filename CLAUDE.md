@@ -71,6 +71,8 @@
 절차는 **`doc-work` 스킬**이 갖는다(종료 모드). 무결성 검사는 `doc-verify`.
 
 ```bash
+python scripts/check_all.py --root .              # 🔴 아래 셋을 한 번에 (권장)
+
 python scripts/check_docs.py --root .             # 서식·규격
 python scripts/check_change_contract.py --root .  # 함께 고쳐야 할 곳
 python scripts/check_doc_staleness.py --root .    # 신선도 — 🔴 문서를 «고친 뒤» --update

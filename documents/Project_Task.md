@@ -24,6 +24,10 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-04 (35차)** **`IT-02` 사각지대를 메웠다 — `local.config.yaml` 오버라이드** — `sync_all.ps1` 실행이 **원인을 드러냈다**(설치기가 `manifest` 의 `enabled` 를 덮는다 · `codex` 가 실제로는 배포 중) · 시험이 manifest 만 믿어 **세 CLI 중 둘만** 보고 있었다 · manifest **모양 확인** 1종 추가(68종) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 44
+
+- **2026-08-04 (34차)** **`Guide/verify.md` 의 낡은 통과 예시 정정** — `outputStyle = Explanatory` → **`Readable Explanatory`**(2026-07-31 교체 때 안 고쳤다) · 🔴 **검증 문서의 「통과 예시」가 낡으면 통과를 실패로 읽는다** · 검사기가 원리적으로 못 잡는다 · 회귀 시험 한 줄을 §1 에 더했다 → [경위](Guide/verify.md) 변경이력
+
 - **2026-08-04 (33차)** **예정 3·4번 — `IT-02`·`IT-12`·`IT-13` 자동화**(7종) — 셋 다 **읽기만** 해서 안전 · `IT-06` 은 배포 실행이 필요해 남겼다 · 🔴 **만든 자리에서 `doc-trace` 미배포를 잡았다** · 3번은 `IT-16` 이 **메타 시험이라 요구가 없다**는 판단으로 닫았다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 44
 
 - **2026-08-04 (32차)** **검사 `D3` 신설 — 검사 코드 전수 목록을 기계가 대조한다** — 사용자 지적에서 출발 · 실측 **세 목록이 22·21·20** 으로 갈려 있었다(`W9`·`D2` 누락) · 🔴 **하필 계획서가 「되풀이하지 않는다」고 적어 둔 자리** · `SR-35` 가 비워 둔 「목록이 낡는 것」 · 시험 60종 · 뮤테이션 7종 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 43

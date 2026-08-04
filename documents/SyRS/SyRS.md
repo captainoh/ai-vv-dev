@@ -202,16 +202,16 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 감시 층은 요구마다 갈린다.
 
-| ID                    | 상태  | 이행물 · 미충족 사유                                                                                                                                                           |
-| --------------------- | :-: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **SR-30** 문서↔문서       | 🟢  | 변경 계약 층(2026-07-31 · 아래 §1.1 노트)                                                                                                                                       |
-| **SR-31** 코드 변경 알림    | 🟢  | `session_close_notice.py --mode stop`(되먹임 · [SDD](../System_Design/rule_monitoring_design.md) §3.4). 🟢 **검증 둘 다 통과** — 침묵은 합성 시험 7종, **도달은 2026-08-04 실동작 확인**(아래 노트) |
-| **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) + `check_answer.py`(답변 · hook `H5` 1단)                                                                                                  |
-| **SR-33** 작업 순서       | 🔴  | **장치가 없다.** 설계는 있다 — `rule_monitoring_design` §3.3                                                                                                                     |
-| **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · 수동). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트                                                                                      |
-| **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md)                                                                                               |
-| **SR-37** 세션 시작       | 🟢  | `H1` — `hooks.json`(도달 확인)                                                                                                                                             |
-| **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`                                                                                                                                                    |
+| ID                    | 상태  | 이행물 · 미충족 사유                                                                                                                                                         |
+| --------------------- | :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SR-30** 문서↔문서       | 🟢  | 변경 계약 층(2026-07-31 · 아래 §1.1 노트)                                                                                                                                     |
+| **SR-31** 코드 변경 알림    | 🟢  | `session_close_notice.py --mode stop`(되먹임 · [SDD](../System_Design/rule_monitoring_design.md) §3.4).  **검증 둘 다 통과** — 침묵은 합성 시험 7종, **도달은 2026-08-04 실동작 확인**(아래 노트) |
+| **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) + `check_answer.py`(답변 · hook `H5` 1단)                                                                                                |
+| **SR-33** 작업 순서       | 🟢  | `session_close_notice.py` — **`H3` 발화에 흡수**(2026-08-04 · [SDD](../System_Design/rule_monitoring_design.md) §3.3)                                                     |
+| **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · 수동). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트                                                                                       |
+| **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md)                                                                                             |
+| **SR-37** 세션 시작       | 🟢  | `H1` — `hooks.json`(도달 확인)                                                                                                                                           |
+| **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`                                                                                                                                                  |
 
 > **`SR-35` 가 비워 둔 자리는 「목록이 낡는 것」이다** (2026-08-03 실측).
 > 한 세션에서 셋이 나왔다 — 새 검사기를 만들었는데 체계 §4.4·`documents/README.md`·`CLAUDE.md` 의
@@ -265,6 +265,12 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ---
 
 ## 변경이력
+
+- **2026-08-04 (10차)** — **`SR-33` 이 충족됐다 🔴 → 🟢** — 별도 hook(`H6`) 없이
+  **`H3` 발화에 흡수**했다(사용자 승인 · [SDD](../System_Design/rule_monitoring_design.md) §3.3).
+  **요구는 시점을 요구하지 않는다** — *"편집 그 순간"* 은 설계 판단이었고, 이 문서의 검증 둘
+  (*"코드가 첫 편집이고 계획 문서가 없을 때 알림"* · *"문턱 미만에서 침묵"*)은 그대로 채워진다.
+  **`SR-31` 과 문턱 조건이 같아 발화 집합이 부분집합**이라는 것이 흡수의 근거다.
 
 - **2026-08-04 (9차)** — **「경계」를 `boundary` 로 바꿨다**(작업 원칙 `[30]` · 16건). 사용자 지시.
   한글 「경계」는 *boundary*·*vigilance*·*warning* 을 모두 뜻하고,

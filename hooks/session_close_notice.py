@@ -122,7 +122,45 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
 
 
-def mode_stop(g: dict, payload: dict) -> int:
+def is_plan_doc(path: str) -> bool:
+    """계획 문서인가 — 이름 규칙이 먼저고, 아니면 frontmatter 의 type 을 본다(SDD §3.3)."""
+    if path.endswith("implementation_plan.md"):
+        return True
+    if not path.endswith(".md"):
+        return False
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            if fh.readline().strip() != "---":
+                return False
+            for _ in range(20):                    # frontmatter 는 앞쪽 몇 줄이다
+                line = fh.readline()
+                if not line or line.strip() == "---":
+                    return False
+                if line.strip().replace(" ", "") == "type:plan":
+                    return True
+    except OSError:
+        pass
+    return False
+
+
+def order_violation(paths: list[str]) -> bool:
+    """«문서 아닌» 첫 편집보다 계획 문서가 앞섰는가 — 아니면 True (SR-33).
+
+    🔴 분류 전 «원본 순서» 를 본다. classify() 는 세 리스트로 가르며 전역 순서를 버린다.
+    🔴 범위는 «세션 전체» 다 — 작업 원칙 [27] 이 묻는 것은 "이 작업에 계획서를 썼나" 이고,
+       발화 여부(문턱)를 재는 «이 턴» 범위와 다르다(SDD §3.3).
+    """
+    for p in paths:
+        if any(k.replace("\\", "/") in p for k in IGNORE_PARTS):
+            continue
+        if is_plan_doc(p):
+            return False                           # 계획서가 먼저다 — 순서를 지켰다
+        if not p.endswith(".md"):
+            return True                            # 문서 아닌 편집이 먼저다
+    return False                                   # 문서만 고쳤다 — 이 규칙의 대상이 아니다
+
+
+def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None) -> int:
     """H3 — 문서 아닌 편집이 문턱을 넘었으면 «지금이 문서를 볼 때다» 라고 되먹인다.
 
     🔴 「문서를 하나라도 고쳤으면 침묵」은 조건이 아니다(2026-08-03 개정) —
@@ -138,6 +176,9 @@ def mode_stop(g: dict, payload: dict) -> int:
     say(f"[H3] 이번 흐름에서 문서가 아닌 파일 {n}건을 고쳤다 — 관련 문서를 검토할 때다.")
     say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
     say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
+    # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다(SDD §3.3)
+    if all_paths and order_violation(all_paths):
+        say("  · 이 세션은 «앞 문서화» 없이 시작했다 — 작업 원칙 [27] (1).")
     return 2                                       # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 
@@ -170,10 +211,11 @@ def main() -> int:
     if not tp:
         return 0
 
-    # 🔴 범위가 모드마다 다르다 — H3 는 «이 턴», H4 는 «이 세션»(SDD §3.4 「반복」)
+    # 🔴 범위가 모드마다 다르다 — H3 발화는 «이 턴», H4 와 순서 판정은 «이 세션»
+    #    (SDD §3.4 「반복」 · §3.3 「보는 범위」)
     g = classify(edited_paths(Path(tp), since_last_user=(args.mode == "stop")))
     if args.mode == "stop":
-        return mode_stop(g, payload)               # 🔴 0(침묵) 또는 2(되먹임)
+        return mode_stop(g, payload, edited_paths(Path(tp)))   # 🔴 0(침묵) 또는 2(되먹임)
     mode_end(g)
     return 0                                       # H4 는 늘 알림형이다
 

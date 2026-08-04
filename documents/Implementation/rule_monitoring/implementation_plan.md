@@ -18,7 +18,7 @@ source:
 |------|------|
 | **목적** | 규칙을 AI CLI 가 실제로 지키는지 **기계가 관찰**하게 한다. 대상은 **문서 규칙(트랙 A)** 과 **출력 형식 규칙(트랙 B)** 둘이다 |
 | **동기** | 검사기는 **결과물의 상태**만 본다. *"그때 그 절차를 밟았는가"* 와 *"그 판단이 맞는가"* 는 **아무도 보지 않는다** |
-| **범위** | Claude Code hook **6개**(plugin 배포 · `H1`~`H6`) + **검사기 3종** + **출력 형식 지표**. §2<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건) |
+| **범위** | Claude Code hook **5개**(plugin 배포 · `H1`~`H5`) + **검사기 3종** + **출력 형식 지표**. §2<br>🔴 **`H6` 는 2026-08-04 에 폐기** — `SR-33` 을 `H3` 발화에 흡수했다([SDD](../../System_Design/rule_monitoring_design.md) §3.3)<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건) |
 | **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md) — 2026-07-31 측정(박제) |
 | **규모** | **대** — 도입이 **10단계**로 늘었고 각 단계 사이에 관찰 기간이 들어간다(§6 · §6.1~§6.3) |
 | **상위** | [`System_Design/rule_monitoring_design`](../../System_Design/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
@@ -81,12 +81,12 @@ source:
 
 ## 2. 범위
 
-> **착수 시점의 범위다.** 지금은 hook **6개**이고 subagent 는 **취소**됐다 —
+> **착수 시점의 범위다.** 지금은 hook **5개**이고 subagent 는 **취소**됐다 —
 > 현재 정본은 머리글 표와 [SDD](../../System_Design/rule_monitoring_design.md) §2 다.
 
 | 포함 (낡음) | 제외 |
 |------|------|
-| ~~Claude Code hook 4개~~ → **6개**(`H1`~`H6`) | **차단형 hook** — §3 판단 3 |
+| ~~Claude Code hook 4개~~ → ~~6개~~ → **5개**(`H1`~`H5`) | **차단형 hook** — §3 판단 3 |
 | ~~감사 subagent 1개(`doc-auditor`) + 규칙 카드~~ — **취소**(Phase 3) | **CI(push·PR) 연동** — 체계 §4.5.5 가 마지막 순서로 둔다 |
 | plugin `hooks/` 배포 경로 확립 | **Codex·Antigravity 대응** — hook 은 Claude 전용이다(§8 위험 4) |
 | **출력 형식 지표 3종**을 `check_docs.py` 에 추가 | |
@@ -176,6 +176,7 @@ source:
 > | *"`documents/` 변경이 0이면"* | **문서 편집은 발화를 막지 않는다** — 문턱 하나만 본다 |
 > | §4 끝 *"오탐이 난다 → 알림형으로만"* | **환기라 오탐이 성립하지 않는다** |
 > | `H5` 미도달 = 가시성 문제(§7 Phase 8) | 🟢 **의도한 설계** — 회피를 막는다([SDD §3.2](../../System_Design/rule_monitoring_design.md)) |
+> | `H6` 별도 hook | **폐기** — `SR-33` 을 `H3` 발화에 흡수(2026-08-04) |
 
 | # | 이벤트 | 무엇을 | 강도 | 대상 규칙 |
 |:-:|---|---|---|---|

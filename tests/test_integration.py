@@ -1,0 +1,177 @@
+# -*- coding: utf-8 -*-
+"""접점 시험 자동화 — `IT-02` · `IT-12` · `IT-13`.
+
+**단위 시험과 성격이 다르다.** 여기 있는 것은 합성 자료가 아니라
+**이 장치의 «실제 배포 상태»** 를 본다. 그래서 파일을 갈라 두었다.
+
+🔴 **대상이 없으면 «건너뛴다»(skip)** — 실패가 아니다.
+   이 저장소는 여러 장치·여러 CLI 로 배포되고, 어떤 장치는 그 CLI 를 안 쓴다.
+   없는 것을 실패로 보고하면 **초록이 아닌 상태가 정상이 되어** 곧 무시된다.
+
+🔴 **배포를 «실행하지» 않는다.** 셋 다 읽기만 한다.
+   `IT-06`(마커 밖 보존)은 전후 비교라 실행이 필요해 여기 없다 — `Integration_Test.md` §4 참조.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import unittest
+from pathlib import Path
+
+from helpers import REPO
+
+WORKSPACE = REPO.parent          # ai_agent_skills 의 부모가 작업공간 루트다
+PLACEHOLDER = re.compile(r"\$\{[A-Z_]+\}")
+
+MARK_BEGIN = "ai_agent_skills"   # 마커 판정 — 여는 줄에 `>>>`, 닫는 줄에 `<<<`
+
+
+def marker_block(path: Path) -> list[str] | None:
+    """merge-block 마커 «사이» 만 잘라 낸다. 마커가 없으면 None."""
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    b = e = None
+    for i, ln in enumerate(lines):
+        if MARK_BEGIN in ln and ">>>" in ln:
+            b = i
+        elif MARK_BEGIN in ln and "<<<" in ln:
+            e = i
+    if b is None or e is None or e <= b:
+        return None
+    return lines[b + 1:e]
+
+
+def need(path: Path) -> Path:
+    if not path.exists():
+        raise unittest.SkipTest(f"대상이 없다 — 이 장치에 배포되지 않았다: {path}")
+    return path
+
+
+class TestMarkerBlocks(unittest.TestCase):
+    """`IT-12` — 작업 원칙이 두 파일에서 갈라지지 않는가 (`SR-09`).
+
+    🔴 `IT-10` 은 두 파일이 «놓였는지» 만 본다. **내용이 같은지는 안 본다** —
+       실제로 `[21]` 스냅샷 예외가 **한 달 가까이 한쪽에만** 있었다(2026-07-30 신설 근거).
+    """
+
+    def test_claude_and_gemini_blocks_are_identical(self):
+        a = marker_block(need(WORKSPACE / "CLAUDE.md"))
+        g = marker_block(need(WORKSPACE / "GEMINI.md"))
+        if a is None or g is None:
+            self.skipTest("마커 구간이 없다 — 부트스트랩 전이다")
+        ha = hashlib.sha256("\n".join(a).encode()).hexdigest()
+        hg = hashlib.sha256("\n".join(g).encode()).hexdigest()
+        self.assertEqual(ha, hg,
+                         f"마커 «안» 이 다르다 — CLAUDE {len(a)}줄 / GEMINI {len(g)}줄. "
+                         "마커 밖(부록·변경이력)은 비교 대상이 아니다")
+
+    def test_marker_block_is_not_empty(self):
+        """빈 구간이 «같다» 로 통과하는 것을 막는다."""
+        a = marker_block(need(WORKSPACE / "CLAUDE.md"))
+        if a is None:
+            self.skipTest("마커 구간이 없다")
+        self.assertGreater(len(a), 50, "마커 구간이 지나치게 짧다 — 주입이 깨졌을 수 있다")
+
+
+class TestPlaceholders(unittest.TestCase):
+    """`IT-13` — 치환되지 않은 플레이스홀더가 «산출물» 에 남지 않는가 (`SR-14`).
+
+    🔴 **간접층은 실패를 조용히 통과시킨다.** 치환 안 된 `${WORKSPACE_ROOT}` 가
+       오류 없이 살아남은 실사고가 있다 — **읽는 주체가 없으면 아무도 모른다.**
+    🔴 `profiles/` **원본에는 남아 있는 것이 정상**이다. 그래서 대상에 넣지 않는다.
+    """
+
+    OUTPUTS = (
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".claude/settings.local.json",
+    )
+
+    def test_workspace_outputs_are_expanded(self):
+        checked = 0
+        for rel in self.OUTPUTS:
+            f = WORKSPACE / rel
+            if not f.exists():
+                continue
+            checked += 1
+            left = PLACEHOLDER.findall(f.read_text(encoding="utf-8", errors="replace"))
+            self.assertEqual(left, [], f"{rel} 에 치환 안 된 플레이스홀더: {left}")
+        if not checked:
+            self.skipTest("작업공간 산출물이 없다 — 부트스트랩 전이다")
+
+    def test_global_settings_is_expanded(self):
+        f = Path.home() / ".claude" / "settings.json"
+        need(f)
+        left = PLACEHOLDER.findall(f.read_text(encoding="utf-8", errors="replace"))
+        self.assertEqual(left, [], f"전역 설정에 치환 안 된 플레이스홀더: {left}")
+
+    def test_profile_sources_still_have_placeholders(self):
+        """반대쪽 — 원본에는 **있어야 한다.** 없으면 치환 대상 자체가 사라진 것이다."""
+        src = REPO / "profiles"
+        found = any(PLACEHOLDER.search(p.read_text(encoding="utf-8", errors="replace"))
+                    for p in src.rglob("*") if p.is_file())
+        self.assertTrue(found, "profiles/ 원본에 플레이스홀더가 하나도 없다 — 규약이 바뀌었나")
+
+
+class TestDeployMatrix(unittest.TestCase):
+    """`IT-02` — 선언한 대로 배치됐는가 (`SR-01`·`SR-02`).
+
+    🔴 **`manifest.yaml` 이 정본이고 시험은 그것을 읽는다.** 목록을 여기 옮겨 적으면
+       규칙이 늘 때마다 갈라진다 — 「목록이 낡는 것」(`SR-35`)을 시험에서 되풀이하지 않는다.
+    🔴 `enabled: false` 인 CLI 와 root 가 없는 CLI 는 **건너뛴다.**
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import yaml
+        except ImportError:
+            raise unittest.SkipTest("pyyaml 이 없다 — 이 시험만 건너뛴다(표준 라이브러리 밖)")
+        cls.mf = yaml.safe_load((REPO / "manifest.yaml").read_text(encoding="utf-8"))
+
+    def _cli_root(self, name: str) -> Path | None:
+        cli = (self.mf.get("clis") or {}).get(name)
+        if not cli or not cli.get("enabled"):
+            return None
+        root = str(cli.get("root", "")).replace("~", str(Path.home()), 1)
+        p = Path(root)
+        return p if p.is_dir() else None
+
+    def test_declared_targets_exist(self):
+        """선언한 대상이 실제로 배치돼 있는가 — 모드마다 «무엇이 있어야 하나» 가 다르다."""
+        missing, checked = [], 0
+        for rule in self.mf.get("rules") or []:
+            mode = rule.get("mode", "")
+            for cli, rel in (rule.get("map") or {}).items():
+                root = self._cli_root(cli)
+                if root is None:
+                    continue
+                dest = root / str(rel)
+                if mode == "copy-file":
+                    checked += 1
+                    if not dest.is_file():
+                        missing.append(f"{rule.get('id')} → {cli}:{rel} (파일 없음)")
+                elif rule.get("granularity") == "per-item":
+                    src = REPO / str(rule.get("src", "")).rstrip("/")
+                    if not src.is_dir():
+                        continue
+                    for item in sorted(p for p in src.iterdir() if p.is_dir()):
+                        checked += 1
+                        if not (dest / item.name).exists():
+                            missing.append(f"{rule.get('id')} → {cli}:{rel}/{item.name}")
+                else:
+                    checked += 1
+                    if not dest.exists():
+                        missing.append(f"{rule.get('id')} → {cli}:{rel}")
+        if not checked:
+            self.skipTest("enabled 이면서 root 가 있는 CLI 가 없다")
+        self.assertEqual(missing, [],
+                         f"선언과 배치가 어긋난다 {len(missing)}건 — install.ps1 재실행이 필요할 수 있다")
+
+    def test_manifest_declares_at_least_one_rule(self):
+        """정본이 비면 위 시험이 «전부 통과» 로 보인다."""
+        self.assertTrue(self.mf.get("rules"), "manifest.yaml 에 배포 규칙이 없다")
+
+
+if __name__ == "__main__":
+    unittest.main()

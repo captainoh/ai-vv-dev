@@ -42,8 +42,8 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "7dd99581f5f1592a93bb3f2b1234723b226aed9a0343bbfdec85541acea8b488",
-    "documents/documentation_system.md": "dd5b2a9e573a5ca7e37cfc3e444b4c80eed696f0d5784e49fe85117907afd1ee",
+    "documents/System_Design/rule_monitoring_design.md": "2679affb1acc31b729eea56ff96bf1b62c444c0d145069e94800b6bdfd0eb8aa",
+    "documents/documentation_system.md": "e9e1b824529ea30daa2ba0216f86b608a1d3da8c84cdb58d1705d82a3aec089f",
     "scripts/check_docs.py": "d257f68b5006ff89e04f2f711220d30d7a7640013ddef554313aa5b8a02f55d6",
     "skills/doc-work/SKILL.md": "bde17c32146f32647a2c100add08737b391b4be6154d75da6214092c5b1388ca",
     "skills/doc-verify/SKILL.md": "5a5c2082e84f814bc8d5b967cc9b8f8ee7d6744f42a9accdc83a9ff34616cd54",
@@ -86,6 +86,6 @@
     "documents/Guide/workflow.md": "6f8dfde47f3c603b5d42f3fc6ba41af7556005e6f5a00b9a62a16819d50478b8"
   },
   "documents/documentation_templates.md": {
-    "documents/documentation_system.md": "dd5b2a9e573a5ca7e37cfc3e444b4c80eed696f0d5784e49fe85117907afd1ee"
+    "documents/documentation_system.md": "e9e1b824529ea30daa2ba0216f86b608a1d3da8c84cdb58d1705d82a3aec089f"
   }
 }

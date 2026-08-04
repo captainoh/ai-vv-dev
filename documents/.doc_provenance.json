@@ -52,7 +52,7 @@
     "documents/Reference/claude_structure.md": "c36f7605952088a2db667748f1b45bc573022b154c426bebdae17fffdee3e388"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "73f986be993b42f390710daf839f6834014b31f6f52294ea58d330d73a27ce4f"
+    "tests/": "1fb7176fb3fa17c24d180681de26d444ec85f32903f234b2ed6b5d48f16698ca"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",

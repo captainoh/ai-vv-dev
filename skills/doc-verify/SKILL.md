@@ -9,7 +9,7 @@ version: 0.1.0
 **스크립트가 본체다. 이 문서는 결과를 읽는 법이다.**
 
 > [!IMPORTANT]
-> 검사 규칙의 정본은 `ai_agent_skills/documents/documentation_system.md` **§4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3**.
+> 검사 규칙의 정본은 `ai_agent_skills/documents/documentation_system/README.md` **§4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3**.
 > 검사기 명세는 `documents/Works/skillization/implementation_plan.md` **§4**.
 
 ---
@@ -17,7 +17,7 @@ version: 0.1.0
 ## 1. 실행
 
 ```bash
-python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # 🔴 셋을 한 번에 (권장)
+python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # 🔴 넷을 한 번에 (권장)
 ```
 
 > **왜 묶여 있나 (2026-08-04)** — `check_docs`·`check_change_contract`·`check_doc_staleness` 는
@@ -26,6 +26,10 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # �
 > 🔴 **변경 계약은 «미커밋» 변경만 본다** — 커밋 뒤에는 되돌아가 잡을 수도 없다.
 >
 > `--update`(신선도 기준선 갱신)는 **묶지 않았다.** 문서를 실제로 고친 뒤에만 따로 돌린다.
+>
+> **넷째가 붙었다 (2026-08-05)** — `gen_changelog_index.py --check` 로 **생성물이 원본과 맞는지** 본다.
+> 변경 계약이 아니라 여기 둔 이유는, 색인은 **기계가 대조할 수 있어** 알림보다 검증이 강하기 때문이다.
+> 그 저장소에 색인이 없으면 **조용히 건너뛴다.**
 
 ```bash
 python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>

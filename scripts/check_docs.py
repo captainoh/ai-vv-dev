@@ -3,7 +3,7 @@
 """문서 서식·정합성 검사기 (공용).
 
 명세: ai_agent_skills/documents/Works/skillization/implementation_plan.md §4
-규칙: ai_agent_skills/documents/documentation_system.md §4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3
+규칙: ai_agent_skills/documents/documentation_system/04_format.md §4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3
 
   E1  고아 표 행          표가 끊겨 파이프가 글자 그대로 찍힌다
   E2  안 닫힌 코드블록     뒷부분이 통째로 코드로 렌더된다
@@ -617,6 +617,15 @@ def check_code_registry(root: Path) -> list[Finding]:
     for rel, label in CODE_REGISTRIES:
         f = root / rel
         if not f.is_file():
+            # 🔴 «없음» 에는 두 가지가 섞여 있다 (2026-08-05).
+            #   (1) 다른 저장소라 애초에 그 문서가 없다 → 건너뛴다(원래 의도)
+            #   (2) 이 저장소인데 파일이 옮겨지거나 이름이 바뀌었다 → 검사가 «조용히 꺼진다»
+            #   부모 폴더의 존재로 가른다. 실사고: 04_공통형식.md → 04_format.md 개명 때
+            #   코드 23종 등재 검사가 아무 말 없이 멈춰 있었다.
+            if f.parent.is_dir():
+                out.append(Finding("D3", rel, 0,
+                                   f"{label} 파일이 그 자리에 없다 — 옮겼거나 이름이 바뀌었나?",
+                                   "CODE_REGISTRIES 의 경로를 새 위치로 고친다"))
             continue
         try:
             lines = f.read_text(encoding="utf-8").splitlines()

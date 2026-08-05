@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-01
+updated: 2026-08-05
 status: draft
 source:
   - documents/System_Design/typed_manifest_design.md
@@ -20,6 +20,18 @@ source:
 
 > [!NOTE]
 > **이 폴더는 «앞으로» 를 담는다.** 구축 당시의 경위와 결함 4건은 `Works/` 가 박제로 갖는다.
+
+## 갱신 내용
+
+- **2026-08-05** — **마커 인식이 CRLF 파일에서 실패하던 것을 고쳤다.**
+  `(?m)` 정규식의 `$` 는 개행 앞에 붙는데, CRLF 에서는 그 앞에 CR 이 남아
+  끝 문자군이 공백·탭만 허용하면 **매치가 실패**한다. 끝 문자군에 CR 을 넣었다.
+  **결과가 조용하지 않았다** — 마커가 있는데도 *"없다"* 고 판정해 블록을 통째로 덧붙여
+  **작업 원칙이 두 벌 주입**됐다(`CLAUDE.md` 371 → 597줄).
+  **구조적 위험이다** — 이 저장소는 `core.autocrlf=true` 라 **checkout 만으로 CRLF 가 된다.**
+  즉 파일을 어떻게 쓰느냐와 무관하게 재발할 수 있었다.
+  검증: 정규식 단위(CRLF·LF 양쪽 매치) + `-DryRun` 「이미 최신」.
+  경위(박제): [doc_system_relocate](../../../Works/doc_system_relocate/walkthrough.md) §1.1
 
 ---
 

@@ -9,7 +9,7 @@ version: 0.1.0
 **작업의 앞뒤에 붙는 문서 일을 순서대로 밟게 한다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system.md` 다.
+> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md` 다.
 > 이 문서는 **그 절차의 실행 순서**이며, 서식·예시는 **절 번호로 가리킨다** — 옮겨 적으면 반드시 갈라진다(SSOT).
 >
 > 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.
@@ -82,7 +82,7 @@ version: 0.1.0
 >
 > **정의가 부담이면 기호를 쓰지 말고 낱말로 적는다** — `🟢` 대신 「통과」.
 
-**작성예시는 짝 문서에 있다** — `documents/documentation_templates.md` **§3.7 Works**(계획서·`Work_Task`·`walkthrough` 세 예시)를 그대로 쓴다.
+**작성예시는 짝 문서에 있다** — `documents/documentation_system/templates.md` **§3.7 Works**(계획서·`Work_Task`·`walkthrough` 세 예시)를 그대로 쓴다.
 체계 §3.7.4~3.7.6 은 이제 그 링크만 갖는다(v7.12 분리).
 
 ### 1.4 상위 링크 판정
@@ -175,7 +175,7 @@ version: 0.1.0
 ### 2.7 검사 실행 — **셋을 이 순서로**
 
 ```bash
-python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 셋을 이 순서로 한 번에
+python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 넷을 이 순서로 한 번에
 ```
 
 **따로 부를 수도 있다** — 위 명령은 아래를 그 차례로 돌린다.
@@ -184,6 +184,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 셋을 �
 python <ai_agent_skills>/scripts/check_change_contract.py --root <루트>   # 1) 함께 고칠 곳이 남았나
 python <ai_agent_skills>/scripts/check_doc_staleness.py  --root <루트>   # 2) 근거가 바뀐 문서가 있나
 python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 서식·규격
+python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 ```
 
 > 🔴 **묶은 이유는 «둘만 도는» 습관이 실제로 굳었기 때문이다** (2026-08-04).
@@ -198,6 +199,7 @@ python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 
 | 1 | **변경 계약** | 같은 변경 안에서 **한쪽만 고친 것** | 짝이 조용히 낡는다 |
 | 2 | **신선도** | 근거가 **그 뒤에 바뀐** 문서 | 낡은 채로 「최신」이 된다 |
 | 3 | 상태 검사기 | 서식 · frontmatter · 링크 · 배치 | 렌더가 깨진다 |
+| 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
 
 > 🔴 **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,
 > 값을 하는 자리(**커밋 직전**)에 harness 이벤트가 없다. **여기서 부르는 것이 유일한 자리다.**

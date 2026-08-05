@@ -8,7 +8,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](../documentation_system.md) — 어느 절이 어디 있는지 |
+| **진입점** | [체계 문서맵](README.md) — 어느 절이 어디 있는지 |
 | **이 파일** | 체계 §3 |
 | **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
 | **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md) 에서 `§3` 로 검색한다 |
@@ -18,7 +18,7 @@ status: reviewed
 ## 3. 각 문서 상세 — 어디에 두고 무엇을 담나
 
 **이 절이 담는 것**: 각 문서의 **경로 · 수명주기 · 판정 규칙**.
-**담지 않는 것**: **작성예시** — [documentation_templates.md](../documentation_templates.md) 로 옮겼다(v7.12).
+**담지 않는 것**: **작성예시** — [documentation_system/templates.md](../documentation_system/templates.md) 로 옮겼다(v7.12).
 
 > **왜 나눴나** — 규칙과 예시의 **변경 빈도가 다르다.**
 > 규칙은 v7.5~v7.11 사이 **6번** 바뀌었고 예시는 거의 바뀌지 않았다.
@@ -66,13 +66,52 @@ status: reviewed
 각 요구에 `MRS-NNN` 고유 ID 를 준다. **ID 가 없으면 추적성이 성립하지 않는다.**
 요구를 철회할 때도 **항목을 지우지 않는다**(`status: withdrawn`) — 지우면 참조하던 하위 문서의 링크가 끊어진다.
 
-> **작성예시**: [시장 요구 — 항목 · 철회 표기](../documentation_templates.md#31-mrs)
+> **작성예시**: [시장 요구 — 항목 · 철회 표기](../documentation_system/templates.md#31-mrs)
 
 ### 3.2 OCD — Operation Concept Description
 
 **권장 구성**: 사용자 역할 · 운용 시나리오 · **시스템 `boundary`**(무엇이 시스템 **밖**인가) · 전제와 제약.
 
-> **작성예시**: [운용 개념 — 역할 · 시나리오 · 시스템 boundary](../documentation_templates.md#32-ocd)
+> **작성예시**: [운용 개념 — 역할 · 시나리오 · 시스템 boundary](templates.md#32-ocd)
+
+### 3.2.1 SyRS — System Requirement Specification (v8.3)
+
+> **번호가 §3.2 의 하위처럼 보이지만 독립 문서다.** V-model 순서(MRS → OCD → **SyRS** → SDD)대로
+> 이 자리에 두되, `§3.3` 이후를 밀어내지 않으려고 소수점 자리를 빌렸다 —
+> 절 번호를 바꾸면 저장소 안팎의 인용 **545건**이 끊어진다.
+
+| 항목 | 값 |
+|------|-----|
+| 경로 | `documents/SyRS/SyRS.md` · 수명주기 **갱신** |
+| ID | **`SR-NNN`** — 기능·품질·`boundary` 가 **한 번호 계열**을 쓴다 |
+| 자리 | **요구와 설계 사이.** 위는 `OCD`·`MRS`, 아래는 `System_Design`(체계 §4.9) |
+
+**무엇을 담나 — *"시스템이 무엇을 해야 하나"* 를 «구현 중립» 으로 적는다.**
+어떻게 만들지는 `SDD` 가 갖는다. 여기에 설계가 들어오면 요구를 바꾸지 않고는 설계를 못 바꾸게 된다.
+
+**권장 구성**
+
+| 절 | 담는 것 |
+|---|---|
+| 기능 요구 | *"무엇을 해야 하나"* — `ID · 요구 · 검증` 3열 |
+| 품질 요구 | *"어떻게 해야 하나"* — 멱등·성능·안전 |
+| **`boundary`** | 🔴 ***"하지 않는 것"*** — 아래 |
+| 미작성 · 충족 현황 | 다음에 채울 것 · 무엇이 남았나 |
+
+**`boundary` 가 이 문서의 핵심이다.** 무엇을 **안 하는지**가 무엇을 하는지만큼 중요하고,
+`boundary` 가 없으면 범위가 계속 넓어진다. `OCD` 의 시스템 `boundary`(무엇이 시스템 **밖**인가)와
+다르다 — 이쪽은 *"할 수 있지만 하지 않기로 정한 것"* 이다.
+
+**철회할 때도 항목을 지우지 않는다**(`status: withdrawn` · §3.1 과 같다).
+지우면 그 번호를 인용하던 설계·시험 문서의 링크가 끊어진다.
+
+> **도구형에서는 `SyRS` 가 사슬의 꼭대기다** — 위에 `OCD`·`MRS` 가 없으므로 **상위 링크를 갖지 않는다.**
+> 이것은 끊긴 것이 아니라 **사슬의 끝**이다(체계 §4.9). 채택 조건은 체계 §1.1 이 정한다.
+
+> **원천에서 «모아 옮기는» 것이 정상이다.** 요구는 대개 없는 것이 아니라 **흩어져 있다** —
+> 계획서·ADR·결함 보고 안에 녹아 있다. 빈 골격을 만들지 말고 그것들을 모은다(체계 §4.6.1).
+
+> **작성예시**: [시스템 요구 — 기능 · 품질 · boundary](templates.md#321-syrs)
 
 ### 3.3 SDD — System Design Description
 
@@ -145,7 +184,7 @@ System_Design/
 MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 구조) → implementation_plan → Work_Task.md → 시험 결과
 ```
 
-> **작성예시**: [전체 구조 · Unit 목록 · Unit 간 인터페이스](../documentation_templates.md#33-sdd_top)
+> **작성예시**: [전체 구조 · Unit 목록 · Unit 간 인터페이스](../documentation_system/templates.md#33-sdd_top)
 
 ### 3.4 Unit Implementation — 계획 (박제 해제)
 
@@ -172,7 +211,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 | **모듈 경계·인터페이스** 변경 | + `SDD` 갱신 + **ADR 신설**(왜 바꿨나) |
 | 새 요구에서 출발 | + `MRS` 항목 추가 |
 
-> **작성예시**: [Feature 구현 계획 — 갱신형](../documentation_templates.md#34-implementation-plan)
+> **작성예시**: [Feature 구현 계획 — 갱신형](../documentation_system/templates.md#34-implementation-plan)
 
 ### 3.5 Unit Implementation — 진척 (`Work_Task.md`)
 
@@ -183,7 +222,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 **계획서와 분리하는 이유**: 계획서는 "지금 이 기능이 어떻게 설계돼 있나"를 담고,
 진척은 "언제 무엇을 했나"를 쌓는다. 갱신과 누적이라 **한 파일에 두면 한쪽이 손상된다**(체계 §5).
 
-> **작성예시**: [Feature 진척 — 누적형](../documentation_templates.md#35-implementation-work_task)
+> **작성예시**: [Feature 진척 — 누적형](../documentation_system/templates.md#35-implementation-work_task)
 
 > `status_impl` 이 frontmatter 에 있어야 **`Project_Task.md` 가 자동 집계**할 수 있다(§3.13).
 
@@ -194,9 +233,9 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 | 계획 | `documents/Integration_Test/Integration_Test.md` — **갱신** |
 | 결과 | `documents/Integration_Test/results/YYYY-MM-DD.md` — **박제** |
 
-> **작성예시**: [시험 계획 — 갱신형](../documentation_templates.md#36-integration_test)
+> **작성예시**: [시험 계획 — 갱신형](../documentation_system/templates.md#36-integration_test)
 
-> **작성예시**: [회차 결과 — 박제](../documentation_templates.md#36-integration_test)
+> **작성예시**: [회차 결과 — 박제](../documentation_system/templates.md#36-integration_test)
 
 #### 3.6.1 어디에 두나 — `Works/` 와 `Integration_Test/` 를 가르는 법 (v7.8)
 
@@ -296,7 +335,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 |---|---|---|
 | **상위 문서** | **SDD 가 구조를 이미 정해 놓음** | **없음** |
 | 계획서가 답하는 것 | "정해진 모듈을 **어떻게 코딩할까**" | "이 문제를 **왜 풀고** 어떻게 풀까" |
-| 추적성 | `implements: [MRS-NNN]` **필수** | 없음 |
+| 추적성 | `implements: [SR-NNN]` **필수**(v8.3)<br>사슬 링크는 **머리글 표 `상위`** — 체계 §4.9 (2) | 없음 |
 | 검증 | `Integration_Test` 가 **별도로** | **자체 검증** — walkthrough 에 기록.<br>단 그 검증이 **되풀이되면** `Integration_Test` 로 간다(§3.6.1) |
 | **완료 후** | **계속 갱신** — Feature 는 계속 산다 | **박제** — issue 는 종료된다 |
 | 성격 | 설계의 **하위 실행** | **자기완결** — 미니 SDD + 계획 |
@@ -376,17 +415,17 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 #### 3.7.4 `Works/implementation_plan.md` 예시
 
-> **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_templates.md#37-works)
+> **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md#37-works)
 
 #### 3.7.5 `Works/Work_Task.md` 예시
 
-> **작성예시**: [issue 진척(`Work_Task.md`) — 누적형](../documentation_templates.md#37-works)
+> **작성예시**: [issue 진척(`Work_Task.md`) — 누적형](../documentation_system/templates.md#37-works)
 
 > 위 예시에서 **결함 4건의 내용이 없다**는 점이 핵심이다. 여기는 "했다/안 했다"만 적는다.
 
 #### 3.7.6 `Works/walkthrough.md` 예시
 
-> **작성예시**: [완료 보고(`walkthrough.md`) — 박제](../documentation_templates.md#37-works)
+> **작성예시**: [완료 보고(`walkthrough.md`) — 박제](../documentation_system/templates.md#37-works)
 
 ### 3.8 Reference / Guide
 
@@ -395,7 +434,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 | `Reference/` | 참조할 규격·외부 명세 | **갱신**(빈도 낮음) |
 | `Guide/` | Install 절차서 · workflow 절차서 · **onboarding 절차서** · 검증/문제해결 | **갱신**(빈도 낮음) |
 
-> **작성예시**: [절차서 — 사전 준비 · 설치 · 검증 · 문제 해결](../documentation_templates.md#38-reference-and-guide)
+> **작성예시**: [절차서 — 사전 준비 · 설치 · 검증 · 문제 해결](../documentation_system/templates.md#38-reference-and-guide)
 
 > **`Guide` 에는 "왜"를 쓰지 않는다.** 절차만 쓴다. 이유는 `Decisions/` 또는 `Analysis/` 로.
 
@@ -408,7 +447,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 **번복할 때도 옛 ADR 을 고치지 않는다.** 새 ADR 을 쓰고 옛 것에 `status: superseded` 한 줄만 붙인다.
 
-> **작성예시**: [결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과](../documentation_templates.md#39-decisions-adr)
+> **작성예시**: [결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과](../documentation_system/templates.md#39-decisions-adr)
 
 > **`## 버린 대안` 을 반드시 적는다.** 없으면 나중에 "왜 X 를 안 썼나"를 처음부터 다시 검토하게 된다.
 
@@ -420,7 +459,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 **ADR 과의 차이**: 분석은 *"무엇을 알아냈나"*, 결정은 *"무엇을 택했나"* 다.
 
-> **작성예시**: [분석 — 조사 질문 · 방법 · 결과 · 해석 · 한계](../documentation_templates.md#310-analysis)
+> **작성예시**: [분석 — 조사 질문 · 방법 · 결과 · 해석 · 한계](../documentation_system/templates.md#310-analysis)
 
 ### 3.11 상시 문서
 
@@ -448,12 +487,12 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 - **파일명을 바꾸지 않는 이유**: `README` 라는 이름은 **MoC 역할과 부합**하고,
   GitHub 은 **모든 디렉터리**의 `README.md` 를 자동 렌더한다 — 개명하면 그 이점을 잃는다.
 
-> **작성예시**: [용어집 — 누적형](../documentation_templates.md#311-glossary-and-readme)
+> **작성예시**: [용어집 — 누적형](../documentation_system/templates.md#311-glossary-and-readme)
 
 > **세션 재개 런북은 여기 없다.** 프로젝트 문서가 아니라 **작업공간 단위 문서**다 → **체계 §1.4**.
 > 작업공간 루트의 `session_handoff/` 에 **세션마다 하나씩** 만든다.
 
-> **작성예시**: [문서 지도(README) — 무엇을 찾나 · 정본 표](../documentation_templates.md#311-glossary-and-readme)
+> **작성예시**: [문서 지도(README) — 무엇을 찾나 · 정본 표](../documentation_system/templates.md#311-glossary-and-readme)
 
 #### 3.11.1 `glossary.md` — **수확은 자동, 정본은 수동**
 
@@ -555,7 +594,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 |------|-----|
 | 경로 | `documents/Project_Task.md` · 수명주기 **누적** |
 
-> **작성예시**: [프로젝트 이력·예정 — 한 줄 + 링크](../documentation_templates.md#312-project_task)
+> **작성예시**: [프로젝트 이력·예정 — 한 줄 + 링크](../documentation_system/templates.md#312-project_task)
 
 #### 3.12.1 양식 — 절마다 형태가 정해져 있다 (v7.23)
 

@@ -4,7 +4,7 @@ updated: 2026-08-03
 status: draft
 source:
   - documents/System_Design/rule_monitoring_design.md
-  - documents/documentation_system.md
+  - documents/documentation_system/README.md
   - scripts/check_docs.py
   - skills/doc-work/SKILL.md
   - skills/doc-verify/SKILL.md
@@ -97,7 +97,7 @@ source:
 | | **트랙 A** 문서 규칙 | **트랙 B** 출력 형식 규칙 |
 |---|---|---|
 | 대상 | `documents/` 안의 문서 | **답변 자체**와 문서의 가독성 |
-| 규칙 출처 | [문서 관리 체계](../../documentation_system.md) | 작업 원칙 `[28]`·`[29]` + [측정](../../Analysis/answer_format_readability.md) |
+| 규칙 출처 | [문서 관리 체계](../../documentation_system/README.md) | 작업 원칙 `[28]`·`[29]` + [측정](../../Analysis/answer_format_readability.md) |
 | 예 | frontmatter · 링크 · 수명주기 | 강조 예산 · 폭 규율 · 결론 선두 · **지칭어 표지** |
 | 재주입 자리 | `CLAUDE.md`(세션 1회) | 🟢 **output style**(매 턴) |
 | 검사 | `check_docs.py` + H2 | 같은 검사기에 지표 추가 |
@@ -412,7 +412,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ### 6.5 `source:` 규격 확정과 `MISSING` 12건 정리 (2026-08-03 · 착수 전)
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 `[27]` (1)).
-> 규격의 정본은 [체계 §4.4](../../documentation_system.md), 구조는
+> 규격의 정본은 [체계 §4.4](../../documentation_system/README.md), 구조는
 > [SDD](../../System_Design/rule_monitoring_design.md) §4.2 가 갖는다 — 여기는 **순서와 판단**만.
 
 **규격 두 줄** — 이것이 12건을 가른다.
@@ -560,7 +560,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ## 10. 이 계획서의 출처
 
 이 계획서는 **2026-07-31 세션의 분석 답변**을 옮긴 것이다.
-사용자가 *"documentation_system.md 의 규칙을 Claude CLI 가 잘 준수하는지
+사용자가 *"documentation_system/README.md 의 규칙을 Claude CLI 가 잘 준수하는지
 subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고, 그 답변을 계획서로 등록했다.
 
 **분석 시점에 확인한 사실**(2026-07-31 스냅샷 — 체계 `[21]`, 이후 갱신하지 않는다)
@@ -607,7 +607,7 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
     `H6` 를 더하면서 그 숫자를 안 고쳤다. 같은 파일 안이라 변경 계약이 못 잡는 자리다(설계 §4.1).
 
 - **2026-08-02 (10차)** — **`source:` 에 상위 설계를 넣었다.**
-  **그전에는 없었다** — `documentation_system.md`·`check_docs.py`·skill 셋뿐이라,
+  **그전에는 없었다** — `documentation_system/README.md`·`check_docs.py`·skill 셋뿐이라,
   **이 계획서가 이행하는 설계가 근거 목록에 빠져 있었다.**
   `SR-34`(신선도 추적)가 이식되면 **설계가 바뀔 때 이 문서가 `STALE` 로 뜬다** —
   이번처럼 「설계는 고쳤는데 계획서는 안 고친」 상태를 기계가 짚는 유일한 장치다.

@@ -56,7 +56,7 @@
 |---|---|
 | **무엇이 어디 있나** | 🔴 **[`documents/README.md`](documents/README.md)** — §1「무엇을 찾으시나요」·§2 정본 표 |
 | 지금 어디까지 왔나 | [`documents/Project_Task.md`](documents/Project_Task.md) |
-| 문서를 어떤 규칙으로 관리하나 | [`documents/documentation_system.md`](documents/documentation_system.md) |
+| 문서를 어떤 규칙으로 관리하나 | [`documents/documentation_system/README.md`](documents/documentation_system/README.md) |
 
 **믿는 정도 — "문서는 지도, 코드는 영토"**
 
@@ -71,11 +71,12 @@
 절차는 **`doc-work` 스킬**이 갖는다(종료 모드). 무결성 검사는 `doc-verify`.
 
 ```bash
-python scripts/check_all.py --root .              # 🔴 아래 셋을 한 번에 (권장)
+python scripts/check_all.py --root .              # 🔴 아래 넷을 한 번에 (권장)
 
 python scripts/check_docs.py --root .             # 서식·규격
 python scripts/check_change_contract.py --root .  # 함께 고쳐야 할 곳
 python scripts/check_doc_staleness.py --root .    # 신선도 — 🔴 문서를 «고친 뒤» --update
+python scripts/gen_changelog_index.py --root . --check   # 생성물 대조(체계 변경이력 색인)
 ```
 
 ---

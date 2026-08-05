@@ -159,7 +159,7 @@ pwsh install/install.ps1 -DryRun     # 계획만 확인 → 실제 배포는 -Dr
 | 되풀이되는 배포 시험 | [documents/Integration_Test/](documents/Integration_Test/Integration_Test.md) |
 | 지금 어디까지 왔나 | [documents/Project_Task.md](documents/Project_Task.md) |
 | 이 용어가 무슨 뜻인가 | [documents/glossary.md](documents/glossary.md) |
-| 문서를 어떤 규칙으로 관리하나 | [documents/documentation_system.md](documents/documentation_system.md) |
+| 문서를 어떤 규칙으로 관리하나 | [documents/documentation_system/README.md](documents/documentation_system/README.md) |
 | **왜** 프로필은 배포가 아니라 적용인가 | [profiles/README.md](profiles/README.md) |
 | 작업 원칙 전문 | [profiles/workspace/CLAUDE.template.md](profiles/workspace/CLAUDE.template.md) |
 | 자동 메모리 운영 규칙 | [profiles/memory_policy.md](profiles/memory_policy.md) |

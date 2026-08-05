@@ -8,7 +8,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system.md) §1.1) |
+| **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system/README.md) §1.1) |
 | **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
 | **제외** | `MRS/`·`OCD/`(시장이 없다) · `Implementation/`(그 자리는 `Works/` 가 맡는다) |
 | **적용 체계** | **v7.18** |
@@ -58,11 +58,11 @@ status: reviewed
 
 | 예외 | 내용 |
 |---|---|
-| **`documentation_system.md` 와 같은 이름의 폴더가 루트에 있다** | 체계 §2 의 문서 지도에 없다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조한다.<br>🔴 **그래서 2026-08-05 분할 때 `.md` 파일을 그 자리에 남기고 진입점으로 바꿨다** — 규칙 본문은 같은 이름의 폴더가 갖는다. 결정 근거는 **그 폴더 안 `Decisions/`** 에 있다(저장소의 `Decisions/` 와 범위가 다르다) |
-| **`documentation_templates.md` 도 루트에 있다** | 위 규칙서의 **짝 문서**다(v7.12 분리 — 규칙과 작성예시의 변경 빈도가 다르다). **같은 층에 두어 짝임을 위치로 드러낸다** — `Guide/` 에 넣으면 규칙서와 떨어져 관계가 보이지 않는다 |
+| **`documentation_system/` 폴더가 루트에 있다** | 체계 §2 의 문서 지도에 없다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조했다.<br>🟢 **2026-08-05: 규칙서 전체가 폴더 안으로 들어갔다** — 진입점은 `documentation_system/README.md`, 짝 문서는 `templates.md`, 결정 근거는 **그 폴더 안 `Decisions/`**(저장소의 `Decisions/` 와 범위가 다르다).<br>옛 경로 두 개는 `type: stub` 으로 남아 **박제 문서 66건**의 링크를 살린다(체계 §4.10) |
+| ~~**`documentation_templates.md` 도 루트에 있다**~~ → 🟢 **2026-08-05 폴더 안으로 이동** | 위 규칙서의 **짝 문서**다(v7.12 분리). 종전 근거 *"같은 층에 두어 짝임을 드러낸다"* 는 규칙서가 **폴더**가 되면서 더 잘 지켜진다 — `documentation_system/templates.md` |
 | ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/implementation_plan.md) |
 
-> `documents_system.png` 도 루트에 남는다 — `documentation_system.md` 가 **원 초안**으로 참조한다.
+> `documents_system.png` 도 루트에 남는다 — `documentation_system/README.md` 가 **원 초안**으로 참조한다.
 
 ---
 
@@ -73,8 +73,10 @@ documents/
 ├─ README.md                     [갱신] 이 문서
 ├─ Project_Task.md               [누적] 이력·예정
 ├─ glossary.md                   [누적] 용어 정본
-├─ documentation_system.md       [갱신] 🔴 작업공간 규칙서 (예외 — §3)
-├─ documentation_templates.md    [갱신] 🔴 위 규칙서의 짝 — 작성예시 (예외 — §3)
+├─ documentation_system.md       [stub] 옛 경로 — 박제 문서용 포인터
+├─ documentation_templates.md    [stub] 〃
+├─ documentation_system/         [갱신] 🔴 작업공간 규칙서 (예외 — §3)
+│    README · 규칙 9 · templates · CHANGELOG · Changelog/ · Decisions/
 │
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구 — 사슬의 꼭대기
 ├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
@@ -95,11 +97,12 @@ documents/
 | `check_change_contract.py` | **함께 고쳐야 할 곳**을 짚는다 | 고친 **직후** · 커밋 전 |
 | `check_doc_staleness.py` | **근거가 바뀐 문서**를 짚는다 | 커밋 전 · 고친 뒤 `--update` |
 | `check_answer.py` | 답변 가독성 (hook `H5` 가 부른다) | 자동 — 매 턴 |
+| `gen_changelog_index.py` | 체계 **변경이력 색인**을 로그 파일에서 생성 | 로그를 더한 **직후** |
 | `normalize_frontmatter.py` | 옛 frontmatter → 체계 규격 | **마이그레이션 때만** |
 | `relink_docs.py` | 옮긴 뒤 저장소 전체 경로 갱신 | 〃 |
 
 > **검사 종수를 여기 적지 않는다**(작업 원칙 `[21]`) — 바뀌는 값이라
-> [체계 §4.6](documentation_system.md) 이 정본이다. 예전에 「14개 코드」로 적혀 있었고 낡아 있었다.
+> [체계 §4.6](documentation_system/README.md) 이 정본이다. 예전에 「14개 코드」로 적혀 있었고 낡아 있었다.
 > **앞의 넷은 «공유» 다** — 다른 저장소에서도 이 경로를 부른다. 복사본을 만들지 않는다.
 > 뒤의 둘은 **일회성 도구**이며 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
 

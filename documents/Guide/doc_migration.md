@@ -13,7 +13,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"옛 문서 폴더를 체계로 옮길 때 무엇을 어떤 순서로 돌리나"* |
-| **답하지 않는 것** | **규칙**([documentation_system.md](../documentation_system.md) §10) · **어느 문서를 어디로**(그 프로젝트의 계획서, §10.5) |
+| **답하지 않는 것** | **규칙**([documentation_system/README.md](../documentation_system/README.md) §10) · **어느 문서를 어디로**(그 프로젝트의 계획서, §10.5) |
 | **수명주기** | **갱신** |
 | **실검증** | `md_to_video` 75문서 (2026-07-30) — 경위: `md_to_video/documents/Works/doc_system_migration/` |
 

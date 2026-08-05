@@ -18,9 +18,17 @@
   1) check_change_contract  파일 «사이» 의 약속        여기를 고쳤으면 저기도 봐라
   2) check_doc_staleness    문서가 «근거로 삼은 것»    그 근거가 바뀌었나
   3) check_docs             한 문서의 «상태»          서식 · frontmatter · 배치 · 가독성
+  4) gen_changelog_index    «생성물» 이 원본과 맞나    체계 변경이력 색인 (--check)
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
    묶으면 「거짓 신선」이 자동이 된다. 보고만 하고 갱신은 사람이 따로 부른다.
+
+**4 를 «변경 계약» 에 두지 않은 이유 (2026-08-05)**
+   변경 계약은 *"이것도 봐라"* 라고 **알릴** 뿐 어긋났는지는 모른다.
+   색인은 생성물이라 **기계가 대조할 수 있다** — 알림보다 검증이 강하고 노이즈도 0 이다.
+   `change_contract.common.yaml` 머리말이 *"규칙을 상상으로 늘리지 않는다 ·
+   노이즈가 되는 순간 이 장치는 죽는다"* 라고 못 박은 것과 같은 판단이다.
+   그 저장소에 색인이 없으면 4 는 **조용히 건너뛴다**(다른 프로젝트에는 이 파일이 없다).
 """
 
 from __future__ import annotations
@@ -36,7 +44,13 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     ("1) 변경 계약", "check_change_contract.py", ["--root"]),
     ("2) 신선도", "check_doc_staleness.py", ["--root"]),
     ("3) 서식·규격", "check_docs.py", ["--root"]),
+    ("4) 생성물 대조", "gen_changelog_index.py", ["--check", "--root"]),
 )
+
+# 4 는 «그 저장소에 색인이 있을 때만» 뜻이 있다. 없으면 조용히 건너뛴다.
+SKIP_IF_MISSING = {
+    "gen_changelog_index.py": "documents/documentation_system/CHANGELOG.md",
+}
 
 
 def run_one(label: str, script: str, args: list[str], root: str) -> tuple[str, int, str]:
@@ -55,6 +69,10 @@ def main() -> int:
     for label, script, opts in CHECKS:
         if not (HERE / script).is_file():
             results.append((label, None, f"{script} 이 없다"))
+            continue
+        need = SKIP_IF_MISSING.get(script)
+        if need and not (Path(args.root) / need).is_file():
+            results.append((label, None, f"{need} 이 없다 — 이 저장소에는 해당 없음"))
             continue
         results.append(run_one(label, script, opts, args.root))
 

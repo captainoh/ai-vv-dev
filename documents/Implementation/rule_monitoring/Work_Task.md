@@ -205,7 +205,7 @@ status: draft
 ## Phase 10 — 변경 계약을 공통화 ✅ (2026-07-31) · SR-30
 
 > **사용자 지적에서 출발했다** — *"`change-contract` 는 global 하게 쓰여야 한다.
-> 모든 프로젝트의 문서가 공통 `documentation_system.md` 를 준수하기 때문이다."*
+> 모든 프로젝트의 문서가 공통 `documentation_system/README.md` 를 준수하기 때문이다."*
 
 - [x] **엔진을 공유로 승격** — `skills/change-contract/scripts/` → `scripts/`(`git mv`, 이력 보존)
   - 같은 저장소가 두 검사기를 **다른 배포 모델**로 두고 있었다 —
@@ -686,7 +686,7 @@ status: draft
 
 ## Phase 21 — `source:` 규격 확정 · `MISSING` 12 → 0 ✅ (2026-08-03)
 
-> **앞 문서화**는 [계획서 §6.5](implementation_plan.md), 규격 정본은 [체계 §4.4](../../documentation_system.md).
+> **앞 문서화**는 [계획서 §6.5](implementation_plan.md), 규격 정본은 [체계 §4.4](../../documentation_system/README.md).
 
 - [x] **규격 둘을 세웠다**
 

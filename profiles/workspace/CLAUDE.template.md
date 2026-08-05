@@ -37,7 +37,7 @@
    - CLI 고유의 아티팩트 저장 방식이 따로 있으면 그 방식을 따르되, 위 디렉토리 사본은 반드시 함께 만든다 (→ **부록 A**).
    - **작업을 시작하거나 끝낼 때는 `doc-work` skill 을 쓴다. 문서를 어디에 둘지 모르면 `doc-place` 를 쓴다.**
      skill 은 **있는 줄 알아야 부른다** — 이 한 줄이 없으면 만들어도 쓰이지 않는다.
-     절차 전문은 skill 이 갖는다(매 세션 토큰을 쓰지 않는다). 규칙 전문은 `ai_agent_skills/documents/documentation_system.md`.
+     절차 전문은 skill 이 갖는다(매 세션 토큰을 쓰지 않는다). 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md`.
    - **세션을 시작하면 `session_handoff/`(작업공간 루트, `done/` 제외)를 먼저 본다.**
      `session:` 이 이번에 작업할 **프로젝트**인 파일이 있으면, 그 프로젝트의 `Project_Task.md`
      (없으면 링크된 `Work_Task.md`)로 **완료를 판정**한다 —

@@ -24,7 +24,11 @@ status: reviewed
 
 ## 2. 완료
 
-- **2026-08-05 (39차)** **체계 문서를 규칙·결정근거·변경이력 셋으로 갈랐다** — 한 파일 3,211줄·**108,770 토큰**이라 한 번의 `Read` 에 **19.5% 만** 들어왔다 · 진입점(`documentation_system.md`, **경로 유지**) + 규칙 파일 9개 + `Decisions/`(체계 폴더 **안** — 적용 범위가 작업공간 전체) + `CHANGELOG.md` · 🔴 **절별 이력 파일은 만들지 않았다**(항목의 **84%가 2개 이상 절에 걸친다**) — 대신 `대상:` 절 태그 36건 · 표지 **410건** · 깨진 링크 **34건** 재해석 · 내용 유실 **0** → [경위](Works/doc_system_split/walkthrough.md) · [계획](Works/doc_system_split/implementation_plan.md)
+- **2026-08-05 (41차)** **체계 §3.2.1 `SyRS` 신설 + 진입점 정리 + 도구 3건**(v8.3) — V-model 한 칸인 `SyRS` 가 **문서 상세와 작성예시 양쪽에 통째로 빠져** 있었다(기능·품질·`boundary`·미작성·충족 현황 5절 규격) · 진입점 파일 지도에 `templates.md` 등재 · 절→파일 표를 **영문 파일명**으로 · **자기 변경이력 삭제**(색인 일원화) · `bootstrap` 마커 정규식에 **CR 허용**(`core.autocrlf=true` 라 checkout 만으로 CRLF 가 된다) · 검사 `D3` 의 **조용한 건너뜀** 해소 · `gen_changelog_index.py` 신설(멱등·`--check`) · 🔴 **사고 3 — 정규화 한 줄이 파일 12개를 0바이트로** 만들어 `git checkout` + 재작성으로 복구 → [경위](Works/doc_system_relocate/walkthrough.md)
+
+- **2026-08-05 (40차)** **체계를 폴더로 완결했다** — 진입점·짝 문서를 `documentation_system/` 안으로 옮기고(`README.md`·`templates.md`), 변경이력을 **변경 하나 = 파일 하나**로 갈랐다(`Changelog/` 39개 + 색인) · 파일명 **영문화 13건**(`git mv`)과 체계 **§4.7.1·§4.7.2** 신설 · 박제 **66건**은 `type: stub` 2개로 살렸다 · 🔴 **사고 2건** — 부트스트랩이 마커를 못 찾아 작업 원칙을 **두 벌 주입**(원인: 치환 스크립트가 LF→CRLF · 180파일 재정규화로 복구) · 블라인드 치환이 **박제 구역**을 고침(되돌리고 필터 추가) · 검사 오류 **0** → [경위](Works/doc_system_relocate/walkthrough.md) · [계획](Works/doc_system_relocate/implementation_plan.md)
+
+- **2026-08-05 (39차)** **체계 문서를 규칙·결정근거·변경이력 셋으로 갈랐다** — 한 파일 3,211줄·**108,770 토큰**이라 한 번의 `Read` 에 **19.5% 만** 들어왔다 · 진입점(`documentation_system/README.md`, **경로 유지**) + 규칙 파일 9개 + `Decisions/`(체계 폴더 **안** — 적용 범위가 작업공간 전체) + `CHANGELOG.md` · 🔴 **절별 이력 파일은 만들지 않았다**(항목의 **84%가 2개 이상 절에 걸친다**) — 대신 `대상:` 절 태그 36건 · 표지 **410건** · 깨진 링크 **34건** 재해석 · 내용 유실 **0** → [경위](Works/doc_system_split/walkthrough.md) · [계획](Works/doc_system_split/implementation_plan.md)
 
 - **2026-08-04 (38차)** **`H4` 가 판정 조건의 «절반» 만 내고 있었다** — 체계 §1.4 (2)는 **두 열 표**인데 hook 은 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다 · 🔴 **«미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다** · 시험 3종 추가(71종) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 21차
 
@@ -94,7 +98,7 @@ status: reviewed
 
 - **2026-08-03 (5차)** 🟢 **`SR-34` 신선도 추적 이식 — 사다리 1단**(`scripts/check_doc_staleness.py` · 기준선 문서 35·근거 103 · 검증 4종) — **켜자마자 `MISSING` 12건**: 둘은 **진짜 결함**(`HANDOVER.md` 삭제 · 경로 이동), 열은 **`source:` 규격 부재**. `SyRS` 는 🟡 — 「거짓 신선」 구분은 3단의 몫 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20
 
-- **2026-08-03 (4차)** **체계 문서의 「경계」를 `boundary` 로 바꿨다**(**v7.28** · 작업 원칙 `[30]`) — **26건 중 6건만**이다 · **§4.4 「경계하는」은 *vigilance* 뜻이라 유지** · 코드 블록 다이어그램은 **줄 정렬이 깨져** 제외 → [경위](documentation_system.md)
+- **2026-08-03 (4차)** **체계 문서의 「경계」를 `boundary` 로 바꿨다**(**v7.28** · 작업 원칙 `[30]`) — **26건 중 6건만**이다 · **§4.4 「경계하는」은 *vigilance* 뜻이라 유지** · 코드 블록 다이어그램은 **줄 정렬이 깨져** 제외 → [경위](documentation_system/README.md)
 
 - **2026-08-03 (3차)** **hook `H5` 를 8턴으로 재측정 — 앞 판단이 뒤집혔다** — **100%**(8/8) · **「계열이 바뀌었다」는 표본 편향**이었다(초기 3턴은 문서 절을 인용할 주제가 아니었다) · **주제가 계열을 정한다** — 턴을 독립 시행으로 본 가정이 깨졌다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 19
 
@@ -106,7 +110,7 @@ status: reviewed
 
 - **2026-08-02** **hook `H5`(답변 검사기) 등재 — 1단 알림형**(`SR-32`) — 검증 7종 통과 후 `Stop` 에 걸었다. **소음 실측이 2단을 막았다** — 42턴 중 **83% 가 `R1`**, 완화해도 69% 라 **오탐이 아니라 규칙 미준수**다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 16
 
-- **2026-08-02** 문서 체계 **v7.25** — **§0.2 신설: 기호를 쓰면 그 문서 안에서 정의한다**(사용자 지시). §0 표기 표에 🟢·🟡·⬜·✅·❌·⚠ 등재. 🔴 **정의와 용법이 갈라져 있었다** — 체계는 🟢 를 *"무시해도 되는 시점 표시"* 로 적었는데 실제 **140건이 「통과」 뜻**이었고, **정의가 한 곳에만 있어** 아무도 못 봤다. **`doc-work` §1.3·§2.6 반영** — 🔴 기계가 못 잡아 절차가 유일한 장치다 → [체계](documentation_system.md) §0.2
+- **2026-08-02** 문서 체계 **v7.25** — **§0.2 신설: 기호를 쓰면 그 문서 안에서 정의한다**(사용자 지시). §0 표기 표에 🟢·🟡·⬜·✅·❌·⚠ 등재. 🔴 **정의와 용법이 갈라져 있었다** — 체계는 🟢 를 *"무시해도 되는 시점 표시"* 로 적었는데 실제 **140건이 「통과」 뜻**이었고, **정의가 한 곳에만 있어** 아무도 못 봤다. **`doc-work` §1.3·§2.6 반영** — 🔴 기계가 못 잡아 절차가 유일한 장치다 → [체계](documentation_system/README.md) §0.2
 
 - **2026-08-02** **저장소 전체에서 「🆕」를 제거했다**(**325건 / 33파일** · 문서·skill·프로필·코드 주석) — 🔴 **박제 문서도 포함**했다 — 표기는 «그때의 사실» 이 아니라 지워도 기록이 안 바뀐다. 🔴 **일괄 치환이 blockquote 를 깨뜨려 즉시 복구**했다 — **지우기와 다듬기를 한 정규식에 넣지 말 것.** 검사 `R1` **49 → 44** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 15
 
@@ -132,7 +136,7 @@ status: reviewed
 
 - **2026-08-01** 문서 체계 **v7.20** — **변경이력의 자리를 «앞» 에서 «말미» 로**(§4.1) · **규격이 소수파였다**(실제 38/41 이 이미 끝) · 계기는 실측 — 체계 문서에서 `grep` 결과 **40건이 전부 변경이력 구간**이라 본문을 못 봤다 · 이동 **3건**(문자 수 보존 확인) · **규격을 이행하던 `normalize_frontmatter.py` 도 함께 수정**(안 고쳤으면 다음 마이그레이션이 되돌렸다) · 변경 계약에 **상위→하위 연쇄 2건**(`syrs-to-design`·`design-to-implementation`) → [경위](Works/changelog_placement/implementation_plan.md)
 
-- **2026-07-31** 문서 체계 **v7.19** — **도구형에 `Implementation/` 조건부 개방**(§1.1) · 도구형 **판별 단서** 신설(§3.7 — *"제품 기능인가"* 는 도구형에서 **답이 늘 같아** 판별하지 못한다) · 사슬을 `Implementation` → `System_Design` → `SyRS` 로(§4.9) · **`Works/` 16건 전수 판정**(이동 1 · 경계선 1 · 나머지 종료된 issue) · `rule_monitoring` 이동 + **`System_Design/rule_monitoring_design.md` 신설**(짝 조건) · 검사 **L2 를 도구형 단층까지** 확대(제품형 2단은 제외 — 켜면 69건이 한꺼번에 뜬다) → [체계 변경이력](documentation_system.md) · [경위](Implementation/rule_monitoring/Work_Task.md) Phase 11
+- **2026-07-31** 문서 체계 **v7.19** — **도구형에 `Implementation/` 조건부 개방**(§1.1) · 도구형 **판별 단서** 신설(§3.7 — *"제품 기능인가"* 는 도구형에서 **답이 늘 같아** 판별하지 못한다) · 사슬을 `Implementation` → `System_Design` → `SyRS` 로(§4.9) · **`Works/` 16건 전수 판정**(이동 1 · 경계선 1 · 나머지 종료된 issue) · `rule_monitoring` 이동 + **`System_Design/rule_monitoring_design.md` 신설**(짝 조건) · 검사 **L2 를 도구형 단층까지** 확대(제품형 2단은 제외 — 켜면 69건이 한꺼번에 뜬다) → [체계 변경이력](documentation_system/README.md) · [경위](Implementation/rule_monitoring/Work_Task.md) Phase 11
 
 - **2026-07-30** **`triangle_game` 계열 3저장소 frontmatter 전수 정규화** — `triangle_game` 270 + `backend` 79 + `hosting` 10 문서 · `F1` **244→0** · `F4` **26→0** · `F2` **2→0** · `L1` **28→0** · **`documents_backup/` 306파일 삭제**(§10.2 6단계 — md 는 본문 문장 탐침, 비-md 57건은 **md5 해시** 대조, 미발견 0건 확인 후. git 추적 0건이라 유일한 사본이었다) · `documents/supabase/` 정리(**5건이 이미 backend 에 있었다** — 낡은 사본 6 삭제, 4건 이동) · `0. command.txt` → `Reference/dev_commands.md` · **`W4` 2건은 의도적으로 남겼다** — 같은 issue 가 진행 중·완료 두 구역에 있고 `closed` 로 바꾸면 남은 2단계가 종료된 것으로 읽힌다 → 경위: `triangle_game/documents/Works/doc_system_migration/Work_Task.md` §10
 
@@ -152,15 +156,15 @@ status: reviewed
 
 - **2026-07-30** 루트 `README.md` **`## Overview` 절 신설** — 요약 문단 + 「한눈에」 표 + 하위 5절(푸는 문제·할 수 있게 되는 것·동작 방식·무엇이 아닌가·현재 상태) · 디렉터리 구조 **표 전환** · 링크 **15 → 33개** · 구조 목록 누락 4건 보충
 
-- **2026-07-30** 문서 체계 **v7.16** — §4.9 상위 링크 판정에 **«설계 변경» 제3의 경우** 신설 · **`변경 대상`** 항목 · 판정 표 2행 → 3행 → [체계 변경이력](documentation_system.md)
+- **2026-07-30** 문서 체계 **v7.16** — §4.9 상위 링크 판정에 **«설계 변경» 제3의 경우** 신설 · **`변경 대상`** 항목 · 판정 표 2행 → 3행 → [체계 변경이력](documentation_system/README.md)
 
-- **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계 변경이력](documentation_system.md)
+- **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계 변경이력](documentation_system/README.md)
 
 - **2026-07-30** **SDD 분해 완료** — 5종을 가름 · **ADR-0003~0006 신설** · `typed_manifest_design.md` **605 → 386행**(-36%) · 층 분리는 **불필요 판정** → [walkthrough](Works/sdd_decomposition/walkthrough.md)
 
-- **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계 변경이력](documentation_system.md)
+- **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계 변경이력](documentation_system/README.md)
 
-- **2026-07-30** 문서 체계 **v7.13** — 두 `README` 역할 분리(§3.11 상시 문서 표 · **§3.11.2 저장소 진입점** 신설 · H1 제목 규격) · 검사 범위를 `documents/` 로 명시 → [체계 변경이력](documentation_system.md)
+- **2026-07-30** 문서 체계 **v7.13** — 두 `README` 역할 분리(§3.11 상시 문서 표 · **§3.11.2 저장소 진입점** 신설 · H1 제목 규격) · 검사 범위를 `documents/` 로 명시 → [체계 변경이력](documentation_system/README.md)
 
 - **2026-07-30** **`Guide/` 추출 완료** — 절차를 `Guide/` 3문서로 통합 · 중복 4건 소멸 · 루트 README 137→93행 · `HANDOVER.md` 삭제 → [walkthrough](Works/guide_extraction/walkthrough.md)
 
@@ -174,15 +178,15 @@ status: reviewed
 
 - **2026-07-29** 문서 체계 절차 **skill 화** — 검사기 1 + skill 4(`doc-work`·`doc-place`·`subtree-absorb`·`doc-verify`) → [walkthrough](Works/skillization/walkthrough.md)
 - **2026-07-29** 문서 체계 **마이그레이션** — 도구형 부분 적용으로 재작성(이동 23 · 분해 1 · 신규 6) → [walkthrough 대신 계획서 §11](Works/doc_system_migration/implementation_plan.md)
-- **2026-07-29** 문서 체계 **v7.10** — `Works` 상향 링크 규칙을 *"이행하는 작업이면"* 으로 좁혔다 → [체계 변경이력](documentation_system.md)
+- **2026-07-29** 문서 체계 **v7.10** — `Works` 상향 링크 규칙을 *"이행하는 작업이면"* 으로 좁혔다 → [체계 변경이력](documentation_system/README.md)
 
-- **2026-07-29** 문서 체계 **v7.9** — 전체 감사 후 일괄 정정(규격 충돌 2 · 파급 누락 9 · 서식 3 · 외부 감사 4 · 보강 3) → [체계 변경이력](documentation_system.md) · [감사 보고](Analysis/documentation_system_analysis.md)
-- **2026-07-29** 문서 체계 **v7.8** — `Integration_Test/` 를 도구형·Unit형에 조건부 개방, `Works/` 와 가르는 판정 순서 신설 → [체계 변경이력](documentation_system.md)
-- **2026-07-29** 문서 체계 **v7.7** — `SyRS`(시스템 요구) 층을 전 유형에 도입, 골격 문서 규칙 + W3 검사 → [체계 변경이력](documentation_system.md)
-- **2026-07-29** 문서 체계 **v7.6** — 도구형에 `System_Design/` 조건부 개방 → [체계 변경이력](documentation_system.md)
-- **2026-07-29** 문서 체계 **v7.5** — 단계 번호에서 원문자(`①`) 제거, W2 검사 추가 → [체계 변경이력](documentation_system.md)
+- **2026-07-29** 문서 체계 **v7.9** — 전체 감사 후 일괄 정정(규격 충돌 2 · 파급 누락 9 · 서식 3 · 외부 감사 4 · 보강 3) → [체계 변경이력](documentation_system/README.md) · [감사 보고](Analysis/documentation_system_analysis.md)
+- **2026-07-29** 문서 체계 **v7.8** — `Integration_Test/` 를 도구형·Unit형에 조건부 개방, `Works/` 와 가르는 판정 순서 신설 → [체계 변경이력](documentation_system/README.md)
+- **2026-07-29** 문서 체계 **v7.7** — `SyRS`(시스템 요구) 층을 전 유형에 도입, 골격 문서 규칙 + W3 검사 → [체계 변경이력](documentation_system/README.md)
+- **2026-07-29** 문서 체계 **v7.6** — 도구형에 `System_Design/` 조건부 개방 → [체계 변경이력](documentation_system/README.md)
+- **2026-07-29** 문서 체계 **v7.5** — 단계 번호에서 원문자(`①`) 제거, W2 검사 추가 → [체계 변경이력](documentation_system/README.md)
 - **2026-07-29** 출력 형식 규칙 확정 — 원칙 `[28]` 신설 → [측정](Analysis/output_format_token_cost.md)
-- **2026-07-28** 문서 체계 **v7~v7.4** 확정 (일반 가이드화 · glossary/metrics 생성 규정 · task 3층 · 작업공간 단위 문서) → [체계 변경이력](documentation_system.md)
+- **2026-07-28** 문서 체계 **v7~v7.4** 확정 (일반 가이드화 · glossary/metrics 생성 규정 · task 3층 · 작업공간 단위 문서) → [체계 변경이력](documentation_system/README.md)
 - **2026-07-27** 작업방식 프로필 이식 체계 구축 → [walkthrough](Works/workspace_profile_portability/walkthrough.md)
 - **2026-07-19** `change-contract` 스킬 설계·구현 → [ADR-0001](Decisions/0001_change_contract_design.md)
 - **2026-06-19** 메모리 공유·격리 분석 → [분석](Analysis/shared_asset_isolation.md)
@@ -230,7 +234,7 @@ status: reviewed
     (`SyRS` 의 *"기존 ID 를 밀지 않는다"* 와 같은 규율). 처음에 「낡았다」고 본 것을 거뒀다.
 
 - **2026-08-02** — **같은 날 §1 에 잘못 넣은 항목 3건을 §2 로 옮겼다**(사용자 지적).
-  **§1 에 넣을 수 없는 것들이었다** — 작성예시(`documentation_templates.md` §3.12)의 §1 은
+  **§1 에 넣을 수 없는 것들이었다** — 작성예시(`documentation_system/templates.md` §3.12)의 §1 은
   **표만**이고 날짜 목록은 §2 의 형식이며, §3.13.1 은 *"진행 중 항목은 반드시 `Work_Task.md` 를
   링크한다"* 고 정한다. **셋 다 `Work_Task.md` 가 없다** — 규모 「중」과 「조사만」이라
   §3.7.3 이 각각 `implementation_plan.md` 하나 · `Analysis/<topic>.md` 하나로 정한 것이다.

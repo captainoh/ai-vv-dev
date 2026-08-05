@@ -256,8 +256,13 @@ if (-not $Validate) {
     #   ※ \s 가 아니라 [ \t] 를 쓴다. \s 는 개행을 포함하므로 끝 마커 매치가 뒤따르는 개행까지
     #     삼켜버리고, 그 뒤를 잘라 붙이면 개행이 하나 사라져 결과가 원본과 달라진다
     #     → 매번 '갱신'으로 판정돼 멱등이 깨진다(실제 발생).
-    $reBegin = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerBegin))[ \t]*$"
-    $reEnd   = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerEnd))[ \t]*$"
+    #   ※ 끝 문자군에 CR 을 넣는다. (?m) 의 $ 는 개행 앞에 붙는데, CRLF 파일에서는
+    #     그 앞에 CR 이 남아 공백·탭만 허용하면 매치가 실패한다 — 마커가 있는데도
+    #     '없다'고 판정해 블록을 통째로 덧붙인다.
+    #     2026-08-05 실사고: CLAUDE.md 371 → 597줄, 작업 원칙이 두 벌로 주입됐다.
+    #     core.autocrlf=true 인 저장소에서는 checkout 만으로 CRLF 가 되므로 구조적 위험이다.
+    $reBegin = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerBegin))[ \t\r]*$"
+    $reEnd   = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerEnd))[ \t\r]*$"
     $mB = $reBegin.Match($existing)
     $mE = if ($mB.Success) { $reEnd.Match($existing, $mB.Index + $mB.Length) } else { [regex]::Match('', 'x') }
 

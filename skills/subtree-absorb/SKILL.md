@@ -9,7 +9,7 @@ version: 0.1.0
 **흡수 명령은 세 줄이다. 나머지가 이 문서다.**
 
 > [!IMPORTANT]
-> 규칙 전문은 `ai_agent_skills/documents/documentation_system.md` **§1.2 · §1.3 · §4.10** 이다.
+> 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md` **§1.2 · §1.3 · §4.10** 이다.
 > 이 문서는 **절차와 함정**이며, 규칙을 옮겨 적지 않는다(SSOT).
 
 > 🔴 **선례가 남긴 한 줄** — *"이 다섯 가지가 이 작업의 진짜 산출물이다.

@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-05 (39차)** **체계 문서를 규칙·결정근거·변경이력 셋으로 갈랐다** — 한 파일 3,211줄·**108,770 토큰**이라 한 번의 `Read` 에 **19.5% 만** 들어왔다 · 진입점(`documentation_system.md`, **경로 유지**) + 규칙 파일 9개 + `Decisions/`(체계 폴더 **안** — 적용 범위가 작업공간 전체) + `CHANGELOG.md` · 🔴 **절별 이력 파일은 만들지 않았다**(항목의 **84%가 2개 이상 절에 걸친다**) — 대신 `대상:` 절 태그 36건 · 표지 **410건** · 깨진 링크 **34건** 재해석 · 내용 유실 **0** → [경위](Works/doc_system_split/walkthrough.md) · [계획](Works/doc_system_split/implementation_plan.md)
+
 - **2026-08-04 (38차)** **`H4` 가 판정 조건의 «절반» 만 내고 있었다** — 체계 §1.4 (2)는 **두 열 표**인데 hook 은 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다 · 🔴 **«미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다** · 시험 3종 추가(71종) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 21차
 
 - **2026-08-04 (37차)** **예정 2번 결정 — MCP 를 «편입하지 않는다»**(사용자) — 검토안 권고를 **채택하지 않았다** · Claude 현행 유지 · **Codex·Antigravity 는 목록만**([Guide/install](Guide/install.md) §4.2) · `boundary` **SR-29** · 근거는 **CLI 별 분기가 `SR-20` 으로 되돌아간다**는 것 → [검토안](Works/mcp_integration/implementation_plan.md)

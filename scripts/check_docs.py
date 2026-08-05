@@ -598,7 +598,7 @@ def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
 #      실제로 2026-08-04 에 W9 를 신설하고 두 skill 표에 넣지 않아 22·21·20 으로 갈렸다.
 #      계획서가 *"v7.17 의 «부분집합» 사고를 되풀이하지 않는다"* 고 적어 둔 자리에서 났다.
 CODE_REGISTRIES = (
-    ("documents/documentation_system.md", "체계 §4.6"),
+    ("documents/documentation_system/04_공통형식.md", "체계 §4.6"),
     ("skills/doc-verify/SKILL.md", "doc-verify §3"),
     ("skills/doc-work/SKILL.md", "doc-work §3"),
 )

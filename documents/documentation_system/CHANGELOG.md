@@ -16,11 +16,15 @@ status: reviewed
 > **절별 이력 파일은 만들지 않는다.** 항목의 **84%가 2개 이상 절에 걸쳐** 복제가 생긴다.
 > 이 색인은 **생성물이다** — 손으로 고치지 말고 로그 파일을 고친 뒤 다시 만든다:
 > `python <ai_agent_skills>/scripts/gen_changelog_index.py --root <루트>` (`--check` 로 어긋남만 확인)
+>
+> 🔴 **로그의 머리글 표에서 「대상」 행을 빠뜨리지 않는다** — 생성기가 그 행에서 절 태그를 뽑는다.
+> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §4.1.1](04_format.md).
 
 ---
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-05 | `v8.9` | [「폴더가 된 문서」의 구조를 규격으로 세웠다](Changelog/change_log_2026-08-05_v8.9_foldered_doc_spec.md) | `체계 §4.1.1`(신설) · `체계 §3.9` · `체계 §5` · `체계 §1`(링크 2건) |
 | 2026-08-05 | `v8.8` | [체계 §3·§4 의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-05_v8.8_extract_rationale_sections_3_4.md) | `체계 §3.7` · `체계 §3.7.3` · `체계 §3.11.2` · `체계 §4.1` · `체계 §4.6` |
 | 2026-08-05 | `v8.7` | [정합성 감사에서 나온 4건을 고쳤다](Changelog/change_log_2026-08-05_v8.7_consistency_audit_fixes.md) | `체계 §4.1` · 진입점 · `documents/README.md` |
 | 2026-08-05 | `v8.6` | [Project_Task 의 「완료」와 「예정」이 자리를 바꿨다](Changelog/change_log_2026-08-05_v8.6_project_task_section_order.md) | `체계 §3.12.1` · `체계 §4.6`(W8) · `체계 §5.2` · 짝 문서 §3.12 |

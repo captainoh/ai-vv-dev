@@ -47,6 +47,8 @@ status: reviewed
 
 ## 3. 완료
 
+- **2026-08-05 (46차)** **「폴더가 된 문서」 구조를 규격으로 세웠다**(v8.9) — 체계 §4.1 예외는 *"해도 된다"* 까지였고 **어떻게는 관행뿐**이었다 · **체계 §4.1.1 신설**(구성·색인↔로그·근거 연결) · 🔴 **로그 「대상」 행은 빠져도 경보가 없다** · ADR 파일명 규격 충돌 해소 · 링크 12건 중 4건 → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.9_foldered_doc_spec.md)
+
 - **2026-08-05 (45차)** **체계 §3·§4 의 근거를 `Decisions/` 로 뽑았다**(v8.8) — 체계 v8.0 이 경계 판단 탓에 남긴 것 · 🔴 **인용구 297줄이 곧 근거는 아니었다**(규격 단서가 섞였다) · 기준 셋으로 **ADR 5건**(`ADR-DS-0004`~`0008`) · 순감 55줄 · **절 번호 무변경** → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.8_extract_rationale_sections_3_4.md)
 
 - **2026-08-05 (44차)** **정합성 감사 4건 정정**(v8.7) — 세 축으로 대조 · 🔴 **체계 §4.1 자기모순**(분리 금지인데 체계가 분리)을 **폴더 조건**으로 해소 · `documents/README.md` **4곳**(「제외: Implementation」·판 번호) · 진입점 판 번호·**빈 링크** · `bak-split` 삭제 → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.7_consistency_audit_fixes.md)

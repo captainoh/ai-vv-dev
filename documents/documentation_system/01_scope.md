@@ -72,13 +72,13 @@ status: reviewed
 > (1) 대상이 계속 사는가 (2) `System_Design` 짝을 함께 만든다 (3) 실재할 때만.
 > 경로는 기본이 `Implementation/<기능>/` 한 단이고, 산출물 계열이 여럿이면
 > `Implementation/<Unit>/<기능>/` 두 단을 둘 수 있다.
-> **왜 이렇게 정했는지와 버린 대안** → [ADR-DS-0002](Decisions/ADR-DS-0002_toolform_implementation.md)
+> **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0002](Decisions/ADR-DS-0002_toolform_implementation.md)
 
 > **도구형도 `SyRS/` 와 `System_Design/` 을 가질 수 있다** — 단 **조건이 셋**이다:
 > (1) 실재할 때만 (2) 기본은 단층 (3) `System_Design/` 을 만들면 `SyRS/` 도 만든다.
 > 커진 설계 문서는 **성격 분해 먼저, 그 뒤에도 크면 층 분리**다.
 > 도구형의 사슬은 `SyRS` 가 꼭대기이며 상위 링크를 갖지 않는다.
-> **왜 이렇게 정했는지와 버린 대안** → [ADR-DS-0003](Decisions/ADR-DS-0003_toolform_syrs.md)
+> **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0003](Decisions/ADR-DS-0003_toolform_syrs.md)
 
 > **Unit형과 도구형을 혼동하지 말 것.** 둘 다 MRS 가 없지만 이유가 다르다.
 > 도구형은 *"제품이 아니라서"* 없고, Unit형은 *"제품이 하나뿐이고 그것이 상위에 있어서"* 없다.

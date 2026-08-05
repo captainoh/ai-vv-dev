@@ -74,7 +74,9 @@ status: reviewed
 | `Works/…/implementation_plan.md` (**종료 후**) | 박제 | **「결과」 절 = 종료 시 1회 추가**(체계 §3.7.3) |
 | `Works/…/Work_Task.md` | 누적 | **머리글 표 = 갱신** |
 | `Works/…/walkthrough.md` | 박제 | — |
-| `Decisions/NNNN_<slug>.md` | 박제 | — |
+| `Decisions/NNNN_<slug>.md` | 박제 | 폴더가 된 문서 안에서는 `ADR-DS-NNNN_<slug>.md`(체계 §4.1.1) |
+| `<문서>/CHANGELOG.md` (색인) | 갱신(생성기) | **폴더가 된 문서만**(체계 §4.1.1). 손으로 고치지 않는다 |
+| `<문서>/Changelog/change_log_*.md` | 박제 | 변경 하나 = 파일 하나 |
 | `Analysis/<topic>.md` | 박제 | — |
 | `Reference/`·`Guide/` | 갱신 | — |
 | `README.md` | 갱신 | — |

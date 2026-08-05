@@ -1,6 +1,6 @@
 ---
 type: moc
-updated: 2026-07-29
+updated: 2026-08-05
 status: reviewed
 ---
 
@@ -54,12 +54,12 @@ status: reviewed
 
 ---
 
-## 3. 이 프로젝트의 예외 두 가지
+## 3. 이 프로젝트의 예외 — 이제 하나다
 
 | 예외 | 내용 |
 |---|---|
-| **`documentation_system/` 폴더가 루트에 있다** | 체계 §2 의 문서 지도에 없다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조했다.<br>🟢 **2026-08-05: 규칙서 전체가 폴더 안으로 들어갔다** — 진입점은 `documentation_system/README.md`, 짝 문서는 `templates.md`, 결정 근거는 **그 폴더 안 `Decisions/`**(저장소의 `Decisions/` 와 범위가 다르다).<br>옛 경로 두 개는 `type: stub` 으로 남아 **박제 문서 66건**의 링크를 살린다(체계 §4.10) |
-| ~~**`documentation_templates.md` 도 루트에 있다**~~ → 🟢 **2026-08-05 폴더 안으로 이동** | 위 규칙서의 **짝 문서**다(v7.12 분리). 종전 근거 *"같은 층에 두어 짝임을 드러낸다"* 는 규칙서가 **폴더**가 되면서 더 잘 지켜진다 — `documentation_system/templates.md` |
+| **`documentation_system/` 폴더가 루트에 있다** | 체계 §2 의 문서 지도에 없다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조했다.<br>🟢 **2026-08-05: 규칙서 전체가 폴더 안으로 들어갔다** — 진입점은 `documentation_system/README.md`, 짝 문서는 `templates.md`, 결정 근거는 **그 폴더 안 `Decisions/`**(저장소의 `Decisions/` 와 범위가 다르다).<br>🟢 **2026-08-05 (2차): 옛 경로 stub 2개도 지웠다** — 박제 문서의 링크 **13건**(저장소 3곳)을 **링크 보수 예외**로 고쳤다(사용자 결정 · 체계 §5.2.1). 루트에 남는 것은 **폴더 하나**뿐이다 |
+| ~~**`documentation_templates.md` 도 루트에 있다**~~ → 🟢 **2026-08-05 해소** | 위 규칙서의 **짝 문서**다(v7.12 분리). 종전 근거 *"같은 층에 두어 짝임을 드러낸다"* 는 규칙서가 **폴더**가 되면서 더 잘 지켜진다 — `documentation_system/templates.md` |
 | ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/implementation_plan.md) |
 
 > `documents_system.png` 도 루트에 남는다 — `documentation_system/README.md` 가 **원 초안**으로 참조한다.
@@ -73,10 +73,8 @@ documents/
 ├─ README.md                     [갱신] 이 문서
 ├─ Project_Task.md               [누적] 이력·예정
 ├─ glossary.md                   [누적] 용어 정본
-├─ documentation_system.md       [stub] 옛 경로 — 박제 문서용 포인터
-├─ documentation_templates.md    [stub] 〃
 ├─ documentation_system/         [갱신] 🔴 작업공간 규칙서 (예외 — §3)
-│    README · 규칙 9 · templates · CHANGELOG · Changelog/ · Decisions/
+│    README(진입점) · 규칙 9 · templates · 98_glossary · CHANGELOG + Changelog/ · Decisions/
 │
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구 — 사슬의 꼭대기
 ├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
@@ -119,6 +117,13 @@ SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
 ---
 
 ## 변경이력
+
+- **2026-08-05** — 🟢 **루트 예외가 3건 → 1건이 됐다.** 작업공간 규칙서가 통째로
+  `documentation_system/` 폴더로 들어갔고(진입점 `README.md` · 짝 문서 `templates.md`),
+  옛 경로 stub 2개도 지웠다. 박제 문서의 **링크 13건**(저장소 3곳)을 **링크 보수**로 고쳤다 —
+  평문 서술 59건은 **그때의 사실**이라 그대로 두었다(체계 §5.2.1 신설).
+  §2 정본 표·§4 폴더 배치·스크립트 표(`gen_changelog_index.py` 등재)를 함께 맞췄다.
+  경위: [doc_system_relocate](Works/doc_system_relocate/walkthrough.md)
 
 - **2026-07-30 (8차)** — 적용 체계를 **v7.18** 로 올렸다(**§5.3 (b) 노후 배너 규격** 신설).
   이 프로젝트에 대한 영향은 **박제 문서 5개의 배너가 대조표로 바뀐 것**이다 —

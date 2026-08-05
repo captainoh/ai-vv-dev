@@ -45,7 +45,7 @@ status: reviewed
 | **B** | **§5.3 신설** — 박제 정정 절차(판정 순서 + 4단계 + 예외 2건) |
 | **C** | §1.4 승격 표에 `Implementation/` 교훈 경로 한 줄 |
 | **D** | **§4.2.2 신설**(`type`→수명주기 유도) · `status: corrected` 추가 · 검사 **W4·L1·L3** 신설 · 박제 판정을 경로 → `type`+`status` 로 교체 |
-| **E** | §3 작성예시 **16개·441행**을 [documentation_templates.md](../../documentation_templates.md) 로 분리 |
+| **E** | §3 작성예시 **16개·441행**을 [documentation_templates.md](../../documentation_system/templates.md) 로 분리 |
 
 **파급 처리** — `README.md`(예외 2→3건 · v7.12) · `doc-work/SKILL.md` 2곳 · `doc-verify/SKILL.md` 2곳 ·
 `glossary.md` 1건 · `Project_Task.md` 예정 6번 재산정.

@@ -24,7 +24,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **목적** | `documents/` 를 [문서 관리 체계](../../documentation_system.md)의 **도구형 부분 적용**(§1.1)으로 재작성한다 |
+| **목적** | `documents/` 를 [문서 관리 체계](../../documentation_system/README.md)의 **도구형 부분 적용**(§1.1)으로 재작성한다 |
 | **적용 프로파일** | **도구형** — 채택: `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/`·상시 문서·공통 형식 전부 / 제외: `MRS/`·`OCD/`·`System_Design/`·`Implementation/`·`Integration_Test/` |
 | **대상 규모 (2026-07-29 스냅샷)** | md **27개** (배치 완료 2 · 루트 2 · issue 디렉토리 **23**) + png 1 |
 | **핵심 발견** | issue 디렉토리 23개 중 `Works/` 행은 **11개뿐**. 나머지는 `Analysis/`·`Reference/` 로 흩어진다 |

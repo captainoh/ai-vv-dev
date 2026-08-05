@@ -24,6 +24,8 @@ status: reviewed
 
 ## 2. 완료
 
+- **2026-08-05 (42차)** **옛 경로 stub 2개를 지우고 「링크 보수」를 규격으로 세웠다**(v8.5) — 사용자 결정으로 **박제 문서의 링크를 고치는 예외**를 적용했다 · 링크 **13건 / 저장소 3곳**(`ai_agent_skills` 10 · `triangle_game` 2 · `md_to_video` 1) · 🔴 **평문 서술 59건은 그대로 두었다** — *"규칙 전문은 옛경로 다"* 는 **그때의 사실**이라 고치면 이력이 거짓이 된다 · **체계 §5.2.1 신설**(stub 이냐 링크 보수냐는 *"옛 경로를 없앨 것인가"* 가 정한다 · **정정 배너는 달지 않는다** — 틀린 것은 내용이 아니라 경로다) · 🟢 **루트 예외 3건 → 1건** · 실측: stub 을 잠시 치워 13건이 깨지는 것을 확인한 뒤 진행 → [경위](Works/doc_system_relocate/walkthrough.md)
+
 - **2026-08-05 (41차)** **체계 §3.2.1 `SyRS` 신설 + 진입점 정리 + 도구 3건**(v8.3) — V-model 한 칸인 `SyRS` 가 **문서 상세와 작성예시 양쪽에 통째로 빠져** 있었다(기능·품질·`boundary`·미작성·충족 현황 5절 규격) · 진입점 파일 지도에 `templates.md` 등재 · 절→파일 표를 **영문 파일명**으로 · **자기 변경이력 삭제**(색인 일원화) · `bootstrap` 마커 정규식에 **CR 허용**(`core.autocrlf=true` 라 checkout 만으로 CRLF 가 된다) · 검사 `D3` 의 **조용한 건너뜀** 해소 · `gen_changelog_index.py` 신설(멱등·`--check`) · 🔴 **사고 3 — 정규화 한 줄이 파일 12개를 0바이트로** 만들어 `git checkout` + 재작성으로 복구 → [경위](Works/doc_system_relocate/walkthrough.md)
 
 - **2026-08-05 (40차)** **체계를 폴더로 완결했다** — 진입점·짝 문서를 `documentation_system/` 안으로 옮기고(`README.md`·`templates.md`), 변경이력을 **변경 하나 = 파일 하나**로 갈랐다(`Changelog/` 39개 + 색인) · 파일명 **영문화 13건**(`git mv`)과 체계 **§4.7.1·§4.7.2** 신설 · 박제 **66건**은 `type: stub` 2개로 살렸다 · 🔴 **사고 2건** — 부트스트랩이 마커를 못 찾아 작업 원칙을 **두 벌 주입**(원인: 치환 스크립트가 LF→CRLF · 180파일 재정규화로 복구) · 블라인드 치환이 **박제 구역**을 고침(되돌리고 필터 추가) · 검사 오류 **0** → [경위](Works/doc_system_relocate/walkthrough.md) · [계획](Works/doc_system_relocate/implementation_plan.md)

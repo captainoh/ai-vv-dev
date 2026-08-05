@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계](../../documentation_system.md) §5.3 (b) · 노후 배너 **5개 문서** |
+| **변경 대상** | [체계](../../documentation_system/README.md) §5.3 (b) · 노후 배너 **5개 문서** |
 | **선행 작업** | [doc_consistency_audit](../doc_consistency_audit/implementation_plan.md) — 그 감사에서 배너 40곳을 «정상» 으로 판정했으나, **배너 문구 자체는 보지 않았다** |
 | **규모** | **중** — 배너 규격을 신설하므로 설계 판단이 있다 |
 | **작성자** | Claude (Opus 5, 1M context) |

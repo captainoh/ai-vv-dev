@@ -36,6 +36,6 @@ status: closed
   Feature 단위 `walkthrough.md` 를 만들지 **않은** 이유는 체계 §3.6.1 이 이미 진단한 문제와 같다 —
   Feature 개선은 되풀이되므로 **단일 박제 파일은 2회차에서 깨진다.**
   자리는 이미 있었다 — **계획서의 변경이력 구역은 누적이라 덮이지 않는다.**
-  (6) **체계 §3 작성예시 16개·441행을 [documentation_templates.md](../../documentation_templates.md) 로 분리**했다.
+  (6) **체계 §3 작성예시 16개·441행을 [documentation_templates.md](../../documentation_system/templates.md) 로 분리**했다.
   기준은 크기가 아니라 **변경 빈도**다. 체계 §3.6.1·체계 §3.7.1~3.7.3·체계 §3.13 은 **예시가 아니라 규칙**이라 남겼다.
   머리글의 «확정일 v7.9» 는 v7.11 시점에 이미 낡아 있었다 — 함께 바로잡았다.

@@ -11,7 +11,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계](../../documentation_system.md) **§4.1 문서 구조** · 배치가 어긋난 문서 **3개** · [`change_contract.common.yaml`](../../change_contract.common.yaml) |
+| **변경 대상** | [체계](../../documentation_system/README.md) **§4.1 문서 구조** · 배치가 어긋난 문서 **3개** · [`change_contract.common.yaml`](../../change_contract.common.yaml) |
 | **왜** | **규격이 소수파였다** — §4.1 은 변경이력을 **Part 2(앞)** 로 정했는데 실제 문서 **38/41 이 뒤에** 두고 있다 |
 | **계기** | 부분 읽기에서 **변경이력이 `grep` 결과를 선점**해 본문이 안 보이는 일이 실제로 났다(§1.1) |
 | **규모** | **중** — 한 세션 · 설계 판단 있음 → 계획서 하나 + 「결과」 절 |

@@ -27,7 +27,7 @@ source: [documents/documentation_system/README.md]
 > | **머리글 표 `상위`** | **사슬 링크** — 바로 위 «문서» | `SDD_Top` → `SyRS` |
 > | frontmatter **`implements`** | **요구 ID** — 가장 가까운 요구층 | `SDD_Top` → `[SR-NNN]` |
 >
-> 🔴 **설계·구현·시험은 `SR` 을 가리킨다. `MRS` 가 아니다** — 사이에 `SyRS` 가 있다.
+> **설계·구현·시험은 `SR` 을 가리킨다. `MRS` 가 아니다** — 사이에 `SyRS` 가 있다.
 > 2026-08-05 이전 예시는 `SyRS` 가 없던 시절의 것이라 `MRS` 직결로 적혀 있었다.
 > **`MRS` 를 그대로 쓰면 사슬이 한 칸 건너뛴다.**
 
@@ -611,22 +611,23 @@ status: reviewed
 |----------------|:---:|------|
 | Sync / RetryPolicy | in_progress (2/3) | [진척](Implementation/Sync/RetryPolicy/Work_Task.md) |
 
-## 2. 완료 항목
+## 2. 예정 항목
+| 우선순위 | 항목 | 차단 요소 |
+|:---:|------|------|
+| 1 | IT-03 멱등 키 추가 | [시험 결과](Integration_Test/results/2026-07-27.md) 후속 |
+
+## 3. 완료 항목
 > **issue 하나당 항목 하나.** 링크가 둘이면 줄도 둘이다. 항목 길이 상한 **300자**.
+> **맨 아래에 둔다** — 누적이라 계속 자라기 때문이다(체계 §3.12.1).
 
 - **2026-07-27** 배포 스크립트 멱등성 확보 → [walkthrough](Works/idempotent_deploy/walkthrough.md)
 - **2026-07-20** Sync Queue 대기열 스키마 → [계획](Implementation/Sync/RetryPolicy/implementation_plan.md)
 - **2026-07-18** 캐시 무효화 조사 → [분석](Analysis/cache_invalidation.md)
-
-## 3. 예정 항목
-| 우선순위 | 항목 | 차단 요소 |
-|:---:|------|------|
-| 1 | IT-03 멱등 키 추가 | [시험 결과](Integration_Test/results/2026-07-27.md) 후속 |
 ````
 
 > **세 절의 형태가 다르고 섞이지 않는다** (체계 §3.12.1 · 검사 `W8`).
-> **§1 표만 · §2 날짜 목록만 · §3 표만.**
-> **조사만 한 것**(`Analysis/`)은 **§2 완료**에 넣는다 — 위 셋째 줄이 그 예다.
+> **§1 표만 · §2 표만 · §3 날짜 목록만.**
+> **조사만 한 것**(`Analysis/`)은 **§3 완료**에 넣는다 — 위 셋째 줄이 그 예다.
 > 조사가 끝난 시점이 완료이고, 그 조사가 권고한 이행은 **별개 항목**이 된다.
 
 ---
@@ -638,7 +639,7 @@ status: reviewed
   **아무도 `SyRS` 를 이행하지 않는 상태**가 됐다 — 사용자 지적으로 발견했다.
   `SDD_Top`·`Implementation`·`Work_Task` 의 `implements` 를 **`SR`** 로,
   `Integration_Test` 의 `verifies` 와 시험 항목 표도 **`SR`** 로 고쳤다.
-  🔴 **함께 머리글 표에 `상위` 행을 넣었다** — 체계 §4.9 (2) 가
+  **함께 머리글 표에 `상위` 행을 넣었다** — 체계 §4.9 (2) 가
   *"사슬은 머리글 표에 · frontmatter 가 아니다"* 로 정하는데 예시에는 그 자리가 없었다.
   실제 저장소의 `SDD` 2건은 `implements` 를 아예 쓰지 않고 `상위` 만 쓴다.
 

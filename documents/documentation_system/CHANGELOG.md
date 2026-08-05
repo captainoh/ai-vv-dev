@@ -21,6 +21,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-05 | `v8.6` | [Project_Task 의 「완료」와 「예정」이 자리를 바꿨다](Changelog/change_log_2026-08-05_v8.6_project_task_section_order.md) | `체계 §3.12.1` · `체계 §4.6`(W8) · `체계 §5.2` · 짝 문서 §3.12 |
 | 2026-08-05 | `v8.5` | [stub 2개를 지우고 「링크 보수」를 규격으로 세웠다](Changelog/change_log_2026-08-05_v8.5_drop_stubs_link_repair.md) | `체계 §5.2.1`(신설) · `체계 §4.10` · 루트 배치 |
 | 2026-08-05 | `v8.4` | [사슬 ID 를 SR 로 바로잡고, 색인 대조를 검사에 넣었다](Changelog/change_log_2026-08-05_v8.4_chain_id_and_link_checks.md) | `체계 §3.7.1` · `체계 §4.2` · 짝 문서 §3.2.1~§3.6 |
 | 2026-08-05 | `v8.3` | [SyRS 절을 신설하고 변경이력 색인 생성기를 붙였다](Changelog/change_log_2026-08-05_v8.3_syrs_section_and_index_generator.md) | `체계 §3.2.1` · `체계 §4.6`(D3) · 진입점 |

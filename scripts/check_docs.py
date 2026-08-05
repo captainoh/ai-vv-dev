@@ -546,8 +546,12 @@ DATE_ITEM = re.compile(r"^\s*[-*]\s+\*\*\d{4}-\d{2}-\d{2}")
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
     """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23).
 
-    절마다 형태가 정해져 있다 — §1 표만 · §2 날짜 목록만 · §3 표만.
+    절마다 형태가 정해져 있다 — §1 표만 · §2 표만 · §3 날짜 목록만.
     🔴 §1 에 날짜 목록이 있으면 «완료인데 진행 중에 있는» 항목이 생긴다.
+
+    🔴 v8.6 에서 §2 와 §3 이 «자리를 바꿨다» — 예정이 위, 완료가 아래다.
+       완료는 누적이라 계속 자라 «진행 중» 과 «예정» 사이를 벌린다.
+       체계 §4.1 이 변경이력을 끝으로 옮긴 것과 같은 이유다(누적 구역은 끝에).
     """
     path = docs_dir / "Project_Task.md"
     if not path.is_file():
@@ -563,16 +567,26 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
         if m:
             sec = int(m.group(1))
             continue
+        if line.startswith("## "):
+            # 🔴 번호 없는 `##`(변경이력·용어 요약표)에서 구역을 «닫는다».
+            #    닫지 않으면 마지막 번호가 그대로 이어져 변경이력 항목이
+            #    «완료 항목» 으로 검사된다(2026-08-05 v8.6 에서 드러났다 —
+            #    종전에는 §3 에 규칙이 없어 무해했을 뿐 같은 결함이 있었다).
+            sec = 0
+            continue
         if sec == 1:
             if DATE_ITEM.match(line):
                 out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
-                                   "§1 은 표만이다 — 완료 항목은 §2 로 옮긴다 (§3.12.1)"))
+                                   "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.12.1)"))
             elif line.startswith("|") and "Work_Task" not in line and LINK.search(line):
                 out.append(Finding("W8", rel, i, "§1 표 행에 Work_Task 링크가 없다",
                                    "진행 중 항목은 반드시 Work_Task.md 를 링크한다 (§3.13.1)"))
         elif sec == 2 and DATE_ITEM.match(line):
+            out.append(Finding("W8", rel, i, "§2 예정에 날짜 목록이 있다",
+                               "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.12.1)"))
+        elif sec == 3 and DATE_ITEM.match(line):
             if not LINK.search(line):
-                out.append(Finding("W8", rel, i, "§2 완료 항목에 링크가 없다",
+                out.append(Finding("W8", rel, i, "§3 완료 항목에 링크가 없다",
                                    "«한 줄 + 링크»가 규칙이다 (§3.13)"))
             if len(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,

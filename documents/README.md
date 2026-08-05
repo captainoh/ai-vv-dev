@@ -9,9 +9,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system/README.md) §1.1) |
-| **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
-| **제외** | `MRS/`·`OCD/`(시장이 없다) · `Implementation/`(그 자리는 `Works/` 가 맡는다) |
-| **적용 체계** | **v7.18** |
+| **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + **`Implementation/`**(v7.19 조건부 개방 — 산출물 Unit `Skills`·`Deploy` · v7.22) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
+| **제외** | `MRS/`(시장이 없다) · `OCD/`(**조건부** — 아직 필요가 없어 안 만들었다 · 체계 v7.22)<br>~~`Implementation/`~~ → 🟢 **2026-08-01 채택** — 종전 근거 *"그 자리는 `Works/` 가 맡는다"* 는 **반증됐다**(감시 장치는 종료되지 않고 계속 고쳐진다 · 체계 v7.19) |
+| **적용 체계** | **v8.7** |
 
 > **찾지 말고 아래 경로를 직접 연다.** 문서는 지도이고 **코드가 영토**다 —
 > 함수명·설정값·명령은 반드시 코드에서 재확인한다.
@@ -78,6 +78,7 @@ documents/
 │
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구 — 사슬의 꼭대기
 ├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
+├─ Implementation/<Unit>/<기능>/  계획[갱신] · Work_Task[누적] — Skills · Deploy · rule_monitoring
 ├─ Integration_Test/             계획[갱신] + results/<날짜>[박제]
 │
 ├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]

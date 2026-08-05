@@ -10,7 +10,7 @@ status: reviewed
 > **정본이다.** 이 체계의 **규칙** 정본은 [`documentation_system/`](documentation_system/) 폴더가 갖는다.
 > 이 파일은 **진입점**이다 — 어느 규칙이 어느 파일에 있는지 알려 준다.
 > **작성예시는 짝 문서**에 있다 → [documentation_templates.md](documentation_templates.md)(v7.12 분리).
-> **확정일**: 2026-08-05(**이 문서 v8.0**) · **작성자**: Claude (Opus 5, 1M context)
+> **확정일**: 2026-08-05(**이 문서 v8.1**) · **작성자**: Claude (Opus 5, 1M context)
 > **성격**: **여러 프로젝트에 공통으로 적용하는 규칙서**(가이드).
 > 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 **부록 A** 에 있다.
 > **원 초안**: 사용자 작성 `documents_system.png`
@@ -33,8 +33,8 @@ status: reviewed
 
 | 하려는 것 | 열 파일 |
 |---|---|
-| 문서를 **찾는다** | [`10_도입과발췌.md`](documentation_system/10_도입과발췌.md) 의 발췌만 |
-| 문서를 **쓴다·고친다** | 해당 규칙 파일 + [`04_공통형식.md`](documentation_system/04_공통형식.md) |
+| 문서를 **찾는다** | [`10_adoption.md`](documentation_system/10_adoption.md) 의 발췌만 |
+| 문서를 **쓴다·고친다** | 해당 규칙 파일 + [`04_format.md`](documentation_system/04_format.md) |
 | **왜 이 규칙인가**를 안다 | [`Decisions/`](documentation_system/Decisions/) |
 | **언제 무엇이 바뀌었나** | [`CHANGELOG.md`](documentation_system/CHANGELOG.md) |
 | **이 체계를 고친다** | 규칙 파일 **전부**(아래) |
@@ -55,16 +55,16 @@ status: reviewed
 documents/
 ├─ documentation_system.md          ← 이 파일. 진입점 · 문서맵
 └─ documentation_system/
-    ├─ 00_표기규칙.md          체계 §0
-    ├─ 01_적용범위.md          체계 §1
-    ├─ 02_문서지도.md          체계 §2
-    ├─ 03_문서별상세.md        체계 §3
-    ├─ 04_공통형식.md          체계 §4
-    ├─ 05_수명주기.md          체계 §5
-    ├─ 06_추적성과공존.md      체계 §6 · §7
-    ├─ 10_도입과발췌.md        체계 §10 · §11
-    ├─ 98_용어요약표.md        용어 정본
-    ├─ 99_부록A.md             부록 A — 이 작업공간 적용 사례
+    ├─ 00_notation.md        체계 §0   표기 규칙 · 기호 · 색 원
+    ├─ 01_scope.md           체계 §1   적용 범위 · 하위 Unit 배치
+    ├─ 02_map.md             체계 §2   문서 지도
+    ├─ 03_documents.md       체계 §3   문서별 상세
+    ├─ 04_format.md          체계 §4   공통 형식 · 검사 코드
+    ├─ 05_lifecycle.md       체계 §5   수명주기
+    ├─ 06_traceability.md    체계 §6·§7 추적성 · 공존
+    ├─ 10_adoption.md        체계 §10·§11 도입 · 발췌
+    ├─ 98_glossary.md        용어 요약표 (정본)
+    ├─ 99_appendix_a.md      부록 A — 이 작업공간 적용 사례
     ├─ CHANGELOG.md            변경이력 — 최근분 (누적)
     ├─ CHANGELOG_archive.md    변경이력 — 이전분 (박제)
     └─ Decisions/              결정 근거 (박제) — 왜 그렇게 정했나
@@ -79,17 +79,17 @@ documents/
 
 | 절 | 무엇을 정하나 | 파일 |
 |---|---|---|
-| §0 | 표기 규칙 · 기호 · 색 원 | [00_표기규칙](documentation_system/00_표기규칙.md) |
-| §1 | 적용 범위 · 하위 Unit 배치 · 작업공간 문서 | [01_적용범위](documentation_system/01_적용범위.md) |
-| §2 | 문서 지도(폴더 나무) | [02_문서지도](documentation_system/02_문서지도.md) |
-| §3 | 각 문서를 어디에 두고 무엇을 담나 | [03_문서별상세](documentation_system/03_문서별상세.md) |
-| §4 | frontmatter · 서식 · 링크 · 검사 코드 | [04_공통형식](documentation_system/04_공통형식.md) |
-| §5 | 수명주기(갱신·누적·박제) | [05_수명주기](documentation_system/05_수명주기.md) |
-| §6 · §7 | 추적성 · 기존 규칙과의 공존 | [06_추적성과공존](documentation_system/06_추적성과공존.md) |
+| §0 | 표기 규칙 · 기호 · 색 원 | [표기 규칙](documentation_system/00_notation.md) |
+| §1 | 적용 범위 · 하위 Unit 배치 · 작업공간 문서 | [적용 범위](documentation_system/01_scope.md) |
+| §2 | 문서 지도(폴더 나무) | [문서 지도](documentation_system/02_map.md) |
+| §3 | 각 문서를 어디에 두고 무엇을 담나 | [문서별 상세](documentation_system/03_documents.md) |
+| §4 | frontmatter · 서식 · 링크 · 검사 코드 | [공통 형식](documentation_system/04_format.md) |
+| §5 | 수명주기(갱신·누적·박제) | [수명주기](documentation_system/05_lifecycle.md) |
+| §6 · §7 | 추적성 · 기존 규칙과의 공존 | [추적성·공존](documentation_system/06_traceability.md) |
 | §8 | 설계 근거 표 | [Decisions/README](documentation_system/Decisions/README.md) |
-| §9 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](documentation_system/Decisions/ADR-DS-0001_파생요약층_기각.md) |
-| §10 · §11 | 도입 절차 · 자동 로드 발췌 | [10_도입과발췌](documentation_system/10_도입과발췌.md) |
-| 부록 A | 이 작업공간 적용 사례 | [99_부록A](documentation_system/99_부록A.md) |
+| §9 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) |
+| §10 · §11 | 도입 절차 · 자동 로드 발췌 | [도입·발췌](documentation_system/10_adoption.md) |
+| 부록 A | 이 작업공간 적용 사례 | [부록 A](documentation_system/99_appendix_a.md) |
 
 ---
 
@@ -116,6 +116,13 @@ documents/
 
 ## 변경이력
 
+- **2026-08-05 (v8.1)** — **규칙 파일 13개를 영문 이름으로 바꾸고 체계 §4.7 을 고쳤다.**
+  한글 파일명이 이 저장소의 **유일한 예외**였다(문서 127개 중 114개가 영문).
+  `git` 이 한글 경로를 **8진 이스케이프**로 내보내 `status`·`log --stat` 에서 읽을 수 없었다.
+  `git mv` 로 이력을 보존하고 참조 **63줄 / 16개 파일**을 갱신했다 —
+  **경로는 영문, 링크 표시 텍스트는 한글**이라 한국어 검색이 그대로 된다.
+  체계 **§4.7.1 · §4.7.2** 를 신설해 영문 파일명과 번호 접두 예외를 규격화했다.
+
 - **2026-08-05 (v8.0)** — **한 파일을 진입점 + 규칙 파일 9개 + `Decisions/` + `CHANGELOG` 로 갈랐다.**
   종전 3,211줄·108,770 토큰이라 한 번의 `Read` 에 **19.5% 만** 들어왔고,
   끊긴 자리가 체계 §1.4 의 **표 머리 행**이라 두 열이 있다는 것만 보였다.
@@ -131,7 +138,7 @@ documents/
 
 ## 용어 요약표 (`[17]`)
 
-> 체계 전체의 용어 정본은 [98_용어요약표](documentation_system/98_용어요약표.md) 다.
+> 체계 전체의 용어 정본은 [용어 요약표](documentation_system/98_glossary.md) 다.
 > 아래는 **이 파일에만** 나오는 말이다.
 
 | 용어 | 쉬운 설명 |

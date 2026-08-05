@@ -83,15 +83,15 @@ source:
 documents/
 ├─ documentation_system.md              ← 진입점 · 문서맵 (경로 유지)
 └─ documentation_system/
-    ├─ 00_표기규칙.md              체계 §0
-    ├─ 01_적용범위.md              체계 §1
-    ├─ 02_문서지도.md              체계 §2
-    ├─ 03_문서별상세.md            체계 §3
-    ├─ 04_공통형식.md              체계 §4
-    ├─ 05_수명주기.md              체계 §5
-    ├─ 06_추적성과공존.md          체계 §6 + §7
-    ├─ 10_도입과발췌.md            체계 §10 + §11 + 「문서를 찾는 규칙」
-    ├─ 99_부록A.md                 부록 A
+    ├─ 00_notation.md              체계 §0
+    ├─ 01_scope.md              체계 §1
+    ├─ 02_map.md              체계 §2
+    ├─ 03_documents.md            체계 §3
+    ├─ 04_format.md              체계 §4
+    ├─ 05_lifecycle.md              체계 §5
+    ├─ 06_traceability.md          체계 §6 + §7
+    ├─ 10_adoption.md            체계 §10 + §11 + 「문서를 찾는 규칙」
+    ├─ 99_appendix_a.md                 부록 A
     ├─ CHANGELOG.md                변경이력 (누적)
     └─ Decisions/                  결정 근거 (박제)
         ├─ README.md

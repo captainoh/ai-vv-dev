@@ -19,9 +19,9 @@ status: accepted
 
 | ID | 결정 | 원래 자리 |
 |---|---|---|
-| [ADR-DS-0001](ADR-DS-0001_파생요약층_기각.md) | 파생 요약층(wiki)을 두지 않는다 — 기각 | 체계 §9 |
-| [ADR-DS-0002](ADR-DS-0002_도구형_Implementation_개방.md) | 도구형에도 `Implementation/` 을 연다 | 체계 §1.1 |
-| [ADR-DS-0003](ADR-DS-0003_도구형_SyRS_개방.md) | 도구형에도 `SyRS/`·`System_Design/` 을 연다 | 체계 §1.1 |
+| [ADR-DS-0001](ADR-DS-0001_reject_summary_layer.md) | 파생 요약층(wiki)을 두지 않는다 — 기각 | 체계 §9 |
+| [ADR-DS-0002](ADR-DS-0002_toolform_implementation.md) | 도구형에도 `Implementation/` 을 연다 | 체계 §1.1 |
+| [ADR-DS-0003](ADR-DS-0003_toolform_syrs.md) | 도구형에도 `SyRS/`·`System_Design/` 을 연다 | 체계 §1.1 |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.
@@ -68,7 +68,7 @@ status: accepted
 
 ## 용어 요약표 (`[17]`)
 
-> 체계 공통 용어는 [용어 요약표](../98_용어요약표.md) 가 정본이다.
+> 체계 공통 용어는 [용어 요약표](../98_glossary.md) 가 정본이다.
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

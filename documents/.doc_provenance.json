@@ -44,7 +44,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "641323f13ee18488dd96d27142bb07a8bcd816144927fd94269d257128af3d63",
-    "documents/documentation_system/README.md": "c9588aaaff3318f96444f0db508a9460f5c0261cab3a1452f5dd59621a78bab3",
+    "documents/documentation_system/README.md": "deec19ef41f670a62ea92ec66a803383aaf1373d160910eb6893f934fea19f9e",
     "scripts/check_docs.py": "ecebbcde5ae296a1453346ec76f977545804b5373948830d975643cf94932b2a",
     "skills/doc-work/SKILL.md": "8643fab60e1af996db9ba4b341b7821c14130d6177f98960c39811f3405227cc",
     "skills/doc-verify/SKILL.md": "9e3697a6b2abe7ae1f7ec51226175dc6348e04a41044c2da75e02cd8a3a495c1",
@@ -89,11 +89,16 @@
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "25205f8ebe71f3d7a815130e8c5377a87006ce5dcec6f394aa99a3ff88180862"
   },
+  "documents/Works/foldered_doc_spec_relocate/implementation_plan.md": {
+    "documents/documentation_system/03_documents.md": "9c115b755d8f63669ba4ff885123ca18672a7290d6ba9ac9bdcce42673f42abc",
+    "documents/documentation_system/04_format.md": "21437cf7bf40e46c7d6c017fcbf9726475f262629d6df52f49a7d3ac0413f266",
+    "documents/documentation_system/templates.md": "d085349702f55a3d29ef87aad9a8496538742e41b46ee53fabc748615abd545a"
+  },
   "documents/Works/sdd_rule_monitoring_split/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "641323f13ee18488dd96d27142bb07a8bcd816144927fd94269d257128af3d63",
     "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/README.md": "c9588aaaff3318f96444f0db508a9460f5c0261cab3a1452f5dd59621a78bab3"
+    "documents/documentation_system/README.md": "deec19ef41f670a62ea92ec66a803383aaf1373d160910eb6893f934fea19f9e"
   }
 }

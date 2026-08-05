@@ -155,8 +155,8 @@ status: reviewed
 `git log --grep=git-subtree-dir` 로 `boundary`를 얻는다.
 **두 축은 묻는 것이 다르다** — 앞은 *"여기 문서가 있다"*, 뒤는 *"여기부터 남의 저장소다"* 이다.
 
-> **경위**: [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) 체계 §6.2 9단계 ·
-> 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) 체계 §2.2 가 갖는다.
+> **경위**: [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) §6.2 9단계 ·
+> 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §2.2 가 갖는다.
 
 #### `boundary` 규칙 — 무엇을 어디에 두나
 

@@ -16,6 +16,7 @@
   W6  폭 초과              접힌 줄은 들여쓰기를 잃어 계층이 끊긴다 (작업 원칙 [28])
   W7  표 열 과다           100칸에서 열이 많으면 셀 안에서 다시 접힌다 (작업 원칙 [28])
   R1  표지 없는 지칭어      번호·기호가 어느 계열인지 알 수 없다 (작업 원칙 [29])
+  R2  가리키는 절이 없다    표지는 맞는데 그 문서에 그 절이 없다 (§4.3.1) — E3 는 파일까지만 본다
   L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
   L2  상위 링크 표기 누락   Works 계획서가 상위/변경 대상/없는 이유를 안 밝혔다 (§4.9)
   L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
@@ -50,6 +51,7 @@ import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 # ── 체계 §4.2.1 status 전체 목록 ───────────────────────────────
@@ -936,6 +938,133 @@ def check_references(doc: Doc) -> list[Finding]:
     return out
 
 
+# ── R2: 가리키는 절이 실재하는가 ────────────────────────────────
+#
+# 🔴 E3 는 «그 경로에 파일이 있나» 까지만 본다. 절이 옮겨지면 링크는 살아 있는 채로
+#    엉뚱한 곳을 가리키고, 클릭하면 파일은 열리는데 그 절이 없다.
+#    2026-08-06 실측: 절 하나를 옮기자 «잔여 참조» 5건이 그렇게 남았고 검사 4종이 전부 통과했다.
+#
+# 🔴 R1 과 묻는 것이 다르다 — R1 은 «표지가 있나», R2 는 «그 표지가 맞나» 다.
+#    같은 줄을 보면서 질문이 한 단계 깊다.
+
+SEC_ONLY = re.compile(r"^\s*§[\d.]+(?:\s*·\s*§[\d.]+)*\s*$")
+LINK_URL = re.compile(r"\]\(([^)#]+)")
+REF_SEC = re.compile(r"(체계|짝 문서|SyRS|이 문서)\s*§(\d+(?:\.\d+)*)")
+
+
+@lru_cache(maxsize=None)
+def _section_index(path_str: str) -> frozenset[str] | None:
+    """그 파일이 «번호 붙은 제목» 으로 갖는 절 번호. 파일이 없으면 None."""
+    p = Path(path_str)
+    if not p.is_file():
+        return None
+    out: set[str] = set()
+    in_fence = False
+    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = HEADING_NUM.match(line)
+        if m:
+            out.add(m.group(1))
+    return frozenset(out)
+
+
+@lru_cache(maxsize=None)
+def _ref_targets(root_str: str, docs: str) -> dict:
+    """표지 → 대상 파일.
+
+    🔴 대응표를 «하드코딩하지 않는다» — 진입점의 「절 → 파일 대응」 표에서 읽는다.
+       체계가 파일을 다시 가르면 그 표만 고치면 되고 검사기는 그대로다.
+       박아 두면 D3 가 겪은 «조용히 꺼짐» 이 여기서 되풀이된다.
+    """
+    root = Path(root_str)
+    entry = root / docs / "documentation_system" / "README.md"
+    sysmap: dict[str, str] = {}
+    pair: str | None = None
+    if entry.is_file():
+        for line in entry.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) < 3:
+                continue
+            url = LINK_URL.search(cells[-1])
+            if not url:
+                continue
+            tgt = str((entry.parent / url.group(1)).resolve())
+            if SEC_ONLY.match(cells[0]):
+                for num in re.findall(r"§([\d.]+)", cells[0]):
+                    sysmap.setdefault(num, tgt)     # 「§3 짝」 은 위 정규식에서 걸러진다
+            elif "짝" in cells[0]:
+                pair = tgt
+    syrs = sorted((root / docs).glob("SyRS/SyRS*.md"))
+    return {"체계": sysmap, "짝 문서": pair,
+            "SyRS": str(syrs[0]) if len(syrs) == 1 else None}
+
+
+def _completed_zone(doc: Doc) -> list[bool]:
+    """`Project_Task.md` 의 «완료» 구역 — 누적이라 그때의 절 번호가 그대로 남는다(체계 §5.2)."""
+    flags = [False] * len(doc.lines)
+    if doc.name != "Project_Task.md":
+        return flags
+    on = False
+    for i, line in enumerate(doc.lines):
+        if line.startswith("## "):
+            on = "완료" in line
+        flags[i] = on
+    return flags
+
+
+def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
+    """R2 가리키는 절이 그 문서에 없다 (체계 §4.3.1).
+
+    제외 — 박제 문서 · 변경이력 구역 · 코드 펜스 · 백틱 안 ·
+           변경이력 «색인»(생성물이자 로그의 사본) · `Project_Task` 완료 구역.
+
+    🔴 «대상을 못 찾으면 판정하지 않는다.» 체계 문서가 없는 저장소에서 전량 경고를 내면
+       체계 §6 이 경고한 «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
+    """
+    if doc.frozen_lines or doc.name == "CHANGELOG.md":
+        return []
+    tgts = _ref_targets(str(root), docs)
+    done = _completed_zone(doc)
+    out: list[Finding] = []
+    for i, line in _live_lines(doc):
+        if done[i - 1]:
+            continue
+        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+        bad: list[str] = []
+        for mt in REF_SEC.finditer(text):
+            lab, num = mt.group(1), mt.group(2)
+            if lab == "이 문서":
+                idx = _section_index(str(doc.path))
+            elif lab == "체계":
+                head = num.split(".")[0]
+                t = tgts["체계"].get(head)
+                if not t or num == head:
+                    # 🔴 「§N = 그 파일 전체」 — 진입점 표가 그렇게 정한다.
+                    #    체계 §8·§9 처럼 «번호 없는 제목» 을 쓰는 목적지가 있어
+                    #    최상위 번호까지 제목으로 요구하면 오탐이 된다(2026-08-06 실측 1건).
+                    continue
+                idx = _section_index(t)
+            else:
+                t = tgts.get(lab)
+                idx = _section_index(t) if t else None
+            if not idx:
+                continue        # 대상 부재 · «번호 없는 목적지»(Decisions 등) — 판정하지 않는다
+            if any(s == num or s.startswith(num + ".") for s in idx):
+                continue
+            bad.append(f"{lab} §{num}")
+        if bad:
+            out.append(Finding("R2", doc.rel, i,
+                               "가리키는 절이 없다: " + " · ".join(dict.fromkeys(bad))[:60],
+                               line.strip()[:60]))
+    return out
+
+
 # ── 실행 ───────────────────────────────────────────────────────
 
 def run_one(root: Path, target: Path, th: Thresholds | None = None) -> list[Finding]:
@@ -957,6 +1086,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None) -> list[Find
     out += check_upstream(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
+    out += check_section_refs(doc, root)
     out += check_circle_emphasis(doc)
     return out
 
@@ -979,6 +1109,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
+        findings += check_section_refs(doc, root, docs)
         findings += check_circle_emphasis(doc)
     findings += check_closed_issues(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
@@ -990,7 +1121,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9",
-              "L1", "L2", "L3", "R1", "D1", "D2", "D3"]
+              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1000,7 +1131,7 @@ CODE_DESC = {
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
-    "R1": "표지 없는 지칭어",
+    "R1": "표지 없는 지칭어", "R2": "가리키는 절이 그 문서에 없다",
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
     "D3": "검사 코드가 전수 목록에서 빠졌다",
 }

@@ -122,6 +122,57 @@ class TestReferences(Base):
         self.assertIn("R1", self.find("`check_docs.py` 를 돌린 뒤 §4.6 을 보라.\n"))
 
 
+class TestSectionRefs(Base):
+    """`R2` 가리키는 절이 그 문서에 없다.
+
+    🔴 `E3` 는 «그 경로에 파일이 있나» 까지만 본다 — 절이 옮겨지면 링크는 살아 있는 채로
+       엉뚱한 곳을 가리킨다. 2026-08-06 에 잔여 참조 5건이 그렇게 남았고 검사 4종이 전부 통과했다.
+    """
+
+    ENTRY = (
+        "| 절 | 무엇을 정하나 | 파일 |\n"
+        "|---|---|---|\n"
+        "| §4 | 공통 형식 | [`04_format.md`](04_format.md) |\n"
+        "| §8 | 설계 근거 | [`Decisions/README.md`](Decisions/README.md) |\n"
+    )
+
+    def probe(self, body: str) -> list[str]:
+        with TempRepo() as r:
+            ds = "documents/documentation_system/"
+            r.doc(ds + "README.md", self.ENTRY)
+            r.doc(ds + "04_format.md", "## 4. 공통 형식\n\n### 4.6 서식 검사\n")
+            r.doc(ds + "Decisions/README.md", "## 1. ADR 목록\n")
+            return codes(C.run_one(r.root, r.doc("documents/x.md", body)))
+
+    def test_dead_section_is_caught(self):
+        """옮겨진 절을 «옛 번호» 로 가리키면 잡는다 — 이 검사의 존재 이유다."""
+        self.assertIn("R2", self.probe("규격은 체계 §4.1.1 이 갖는다.\n"))
+
+    def test_live_section_is_clean(self):
+        """살아 있는 절은 잡지 않는다 — 한쪽만 두면 넓히다가 오탐이 늘어도 초록이다."""
+        self.assertNotIn("R2", self.probe("규격은 체계 §4.6 이 갖는다.\n"))
+
+    def test_top_level_number_is_not_judged(self):
+        """🔴 「§N = 그 파일 전체」는 «지도» 가 정한다 — 제목 번호를 요구하면 오탐이다.
+
+        체계 §8 은 `Decisions/README.md` 전체를 뜻하고 그 파일은 번호 없는 제목을 쓴다.
+        첫 실행에서 실제로 이 오탐이 났다(2026-08-06).
+        """
+        self.assertNotIn("R2", self.probe("근거는 체계 §8 이 갖는다.\n"))
+
+    def test_backtick_is_not_checked(self):
+        """백틱 안은 «옛 번호를 밝히는» 표기다 — 판정하지 않는다."""
+        self.assertNotIn("R2", self.probe("v8.10 이전에는 `체계 §4.1.1` 이었다.\n"))
+
+    def test_unmapped_number_is_not_judged(self):
+        """지도에 없는 최상위 번호는 판정하지 않는다.
+
+        체계 문서가 없는 저장소에서 전량 경고를 내면 체계 §6 이 경고한
+        «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
+        """
+        self.assertNotIn("R2", self.probe("체계 §99.1 을 보라.\n"))
+
+
 class TestFrontmatter(Base):
     """`F1`~`F4` — `type` 에서 수명주기를 유도하므로 값이 틀리면 판정이 뒤집힌다."""
 

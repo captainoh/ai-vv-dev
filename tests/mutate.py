@@ -80,6 +80,8 @@ def main() -> int:
            "test_check_docs.TestCircleEmphasis")
     mutate("R1 무력화", "check_references", lambda doc: [],
            "test_check_docs.TestReferences")
+    mutate("R2 무력화", "check_section_refs", lambda doc, root, docs="documents": [],
+           "test_check_docs.TestSectionRefs")
     mutate("E1 무력화", "check_tables", lambda doc: [],
            "test_check_docs.TestTables")
 

@@ -21,6 +21,7 @@ status: reviewed
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · **H3 도달 확인**(2026-08-04) · H4 대기 · 검사 W5~W9·R1·L2·D2 · `--file` · `check_answer.py`(`H5`) · **회귀 시험 `tests/`**(`IT-14`~`16`) · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
+| **감시 층 SDD 정리·분할** — 2,022줄 · cap 초과 | 🟢 **1단계 내용 정리 완료**(2026-08-05) — 알림형·되먹임형 축을 SDD §3 → **§2** 로(정의가 사용처보다 뒤였다) · SDD §3 제목을 **「hook — 정해진 시점에 자동으로 돈다」** 로 · SDD §2.1↔§2.3 중복 1건 · `check_answer.py` 표지 5건.<br>⬜ **2단계 파일 분할 미착수** — 경계는 **SDD §2 상태 검사기 / §3 hook / §4 관계 검사기** 로 정해졌다 | [진척](Works/sdd_rule_monitoring_split/Work_Task.md) · [계획](Works/sdd_rule_monitoring_split/implementation_plan.md) |
 
 ## 2. 예정
 

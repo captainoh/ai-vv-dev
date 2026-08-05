@@ -21,6 +21,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-05 | `v8.8` | [체계 §3·§4 의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-05_v8.8_extract_rationale_sections_3_4.md) | `체계 §3.7` · `체계 §3.7.3` · `체계 §3.11.2` · `체계 §4.1` · `체계 §4.6` |
 | 2026-08-05 | `v8.7` | [정합성 감사에서 나온 4건을 고쳤다](Changelog/change_log_2026-08-05_v8.7_consistency_audit_fixes.md) | `체계 §4.1` · 진입점 · `documents/README.md` |
 | 2026-08-05 | `v8.6` | [Project_Task 의 「완료」와 「예정」이 자리를 바꿨다](Changelog/change_log_2026-08-05_v8.6_project_task_section_order.md) | `체계 §3.12.1` · `체계 §4.6`(W8) · `체계 §5.2` · 짝 문서 §3.12 |
 | 2026-08-05 | `v8.5` | [stub 2개를 지우고 「링크 보수」를 규격으로 세웠다](Changelog/change_log_2026-08-05_v8.5_drop_stubs_link_repair.md) | `체계 §5.2.1`(신설) · `체계 §4.10` · 루트 배치 |

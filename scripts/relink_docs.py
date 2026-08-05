@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """문서 경로 일괄 갱신기 (마이그레이션 전용 · 공용).
 
-규칙: ai_agent_skills/documents/documentation_system.md §4.10 · §10.2 · §10.4
+규칙: ai_agent_skills/documents/documentation_system/04_format.md (체계 §4.10)
+      ai_agent_skills/documents/documentation_system/10_adoption.md (체계 §10.2 · §10.4)
 절차: ai_agent_skills/documents/Guide/doc_migration.md
 
 무엇을 하나 — 문서를 옮긴 뒤 **저장소 전체의 참조를 갱신**한다.

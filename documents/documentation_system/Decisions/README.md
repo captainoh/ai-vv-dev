@@ -22,6 +22,11 @@ status: accepted
 | [ADR-DS-0001](ADR-DS-0001_reject_summary_layer.md) | 파생 요약층(wiki)을 두지 않는다 — 기각 | 체계 §9 |
 | [ADR-DS-0002](ADR-DS-0002_toolform_implementation.md) | 도구형에도 `Implementation/` 을 연다 | 체계 §1.1 |
 | [ADR-DS-0003](ADR-DS-0003_toolform_syrs.md) | 도구형에도 `SyRS/`·`System_Design/` 을 연다 | 체계 §1.1 |
+| [ADR-DS-0004](ADR-DS-0004_placement_by_artifact.md) | 배치 판별을 «유형» 이 아니라 «산출물» 로 가른다 | 체계 §3.7 |
+| [ADR-DS-0005](ADR-DS-0005_work_docs_no_sizing.md) | 작업 문서는 규모를 판정하지 않고 3종 고정 | 체계 §3.7.3 |
+| [ADR-DS-0006](ADR-DS-0006_root_readme_links_only.md) | 저장소 루트 `README.md` 는 링크만 담는다 | 체계 §3.11.2 |
+| [ADR-DS-0007](ADR-DS-0007_changelog_placement.md) | 변경이력은 끝에 두고, 폴더가 된 문서만 갈라낸다 | 체계 §4.1 |
+| [ADR-DS-0008](ADR-DS-0008_check_spec_from_false_positives.md) | 검사 규격은 오탐 실측이 정했다 | 체계 §4.6 |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.
@@ -61,6 +66,11 @@ status: accepted
 ---
 
 ## 변경이력
+
+- **2026-08-05 (2차)** — 체계 §3·§4 에서 근거를 뽑아 **ADR 5건**(`ADR-DS-0004`~`0008`)을 더했다.
+  v8.0 분할 때 **블록 경계 판단이 필요해 남긴 것**이며, 이동 기준 셋을 세워 갈랐다 —
+  규칙이 아닐 것 · 날짜가 박힌 과거일 것 · 한 주제로 12줄 이상일 것.
+  경위: [`Works/doc_system_rationale_extract/`](../../Works/doc_system_rationale_extract/implementation_plan.md)
 
 - **2026-08-05** — 신설. 체계 §8(설계 근거 표)을 여기로 옮기고 ADR 3건을 분리했다.
 

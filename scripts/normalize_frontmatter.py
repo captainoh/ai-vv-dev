@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """frontmatter 정규화기 (마이그레이션 전용 · 공용).
 
-규칙: ai_agent_skills/documents/documentation_system.md §4.1 · §4.2 · §4.2.1 · §4.2.2 · §10
+규칙: ai_agent_skills/documents/documentation_system/04_format.md (체계 §4.1 · §4.2 · §4.2.1 · §4.2.2)
+      ai_agent_skills/documents/documentation_system/10_adoption.md (체계 §10)
 절차: ai_agent_skills/documents/Guide/doc_migration.md
 
 무엇을 하나 — 옛 문서를 체계 규격으로 옮긴다. 🔴 **버리는 것이 없다.**

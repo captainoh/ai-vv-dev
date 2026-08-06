@@ -43,17 +43,17 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/answer_checker/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49"
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3"
   },
   "documents/Implementation/rule_monitoring/doc_checker/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49"
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3"
   },
   "documents/Implementation/rule_monitoring/hooks/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49"
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49",
-    "documents/documentation_system/README.md": "2b462325a74ad4ad6108f780080589890b5ba4b06deae16dd0ba2c2b65815359",
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3",
+    "documents/documentation_system/README.md": "4341f72ff2b4e208886fa8a6ebdab33078a8ee75b3a09e8d2ee75ca8fd6d3bc7",
     "scripts/check_docs.py": "72dce63a192bbc2d5a3f27de0883283802964bbb53d50752debabe22598a9b0c",
     "skills/doc-work/SKILL.md": "4ca1b2050cafe807aea905ff902643e3a80400589b768432e4302dacfbd6a755",
     "skills/doc-verify/SKILL.md": "639b30be7b549503f1da6aca11124248fb372771089801ef61ed118a464afb1e",
@@ -61,13 +61,13 @@
     "documents/Reference/claude_structure.md": "be8015fec2bcbc750782bfa47c0f58e62f278841890dff42ba518da32d5f4b0d"
   },
   "documents/Implementation/rule_monitoring/regression_tests/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49"
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49"
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3"
   },
   "documents/Implementation/rule_monitoring/spec_layer/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49"
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3"
   },
   "documents/Integration_Test/Integration_Test.md": {
     "tests/": "20feb47e5292e2df51b6441aed97d06ad08058c7c6bab5e4bd9bf2fac8f9d109"
@@ -108,10 +108,10 @@
     "documents/Guide/workflow.md": "25205f8ebe71f3d7a815130e8c5377a87006ce5dcec6f394aa99a3ff88180862"
   },
   "documents/Works/sdd_rule_monitoring_split/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5eff36b5395e4ec29e52b0676a39b58f45092fb592c44709e87dad0121c0cf49",
+    "documents/System_Design/rule_monitoring_design.md": "0289e191d7152383af3e775dcb38b154bcfc1b66288048ac843e2bdfab7f0fe3",
     "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "4119ad545e60296f478dfc217dafd18c9f785dffad94a8ea5dd1087270f5c410"
+    "documents/documentation_system/03_documents.md": "88690ad81c615ed85e1b775438c45730f4f14d59de8dcd1e92f0bd7c1b339e9e"
   }
 }

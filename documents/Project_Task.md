@@ -47,6 +47,8 @@ status: reviewed
 
 ## 3. 완료
 
+- **2026-08-06 (62차)** **체계 전수 정합성 점검 — 결함 9건 수정**(v8.23) — 🔴 가장 위험한 것은 **용어 요약표가 규칙이 명시적으로 부정한 정의**(박제=「아무것도 못 고침」)를 갖고 있던 것 · 색 원 규칙을 **정의하는 문장 자체**가 985건 일괄 치환의 흘림으로 깨져 있었다 → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.23_consistency_audit_fixes.md)
+
 - **2026-08-06 (61차)** **경고 기준선 — 「늘어난 것만」 본다** — 경고가 요약에서 「통과」로 접혀 **«늘 있던 것» 과 «방금 늘린 것» 이 같아 보였다** · **설정**(`.doccheck.json`)과 **생성물**(`.doc_warnings.json`)은 자리를 가른다 → [`SDD`](System_Design/rule_monitoring_design.md) §5.2 · [Phase 50](Implementation/rule_monitoring/hooks/Work_Task.md)
 
 - **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 `ADR-0008` 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](System_Design/rule_monitoring_design.md) §2.3 · [Phase 49](Implementation/rule_monitoring/hooks/Work_Task.md)

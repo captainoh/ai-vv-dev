@@ -24,6 +24,8 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-06 | `v8.21` | [계획서 본문에 과거를 남기지 않는다 · v8.20 을 **좁혔다**](Changelog/change_log_2026-08-06_v8.21_no_past_in_plan_body.md) | `체계 §3.4`(신설) · `체계 §5.2`(v8.20 을 좁힘) · `rule_monitoring` 계획서 §4 |
+| 2026-08-06 | `v8.20` | [계획서의 **「착수 시점」 구역**을 박제로 등재했다](Changelog/change_log_2026-08-06_v8.20_plan_frozen_region.md) | `체계 §5.2`(수명주기 표 · 계획서 행) |
 | 2026-08-06 | `v8.19` | [`SDD` ↔ 계획서 경계를 **시간축**으로 다시 그었다](Changelog/change_log_2026-08-06_v8.19_sdd_plan_boundary.md) | `체계 §3.0` · `체계 §3.3` · `체계 §3.3.1` · `체계 §3.13` |
 | 2026-08-06 | `v8.18` | [`type: index` 신설 · 색인을 `log` 에서 떼어냈다](Changelog/change_log_2026-08-06_v8.18_index_doc_type.md) | `체계 §4.2` · `체계 §4.2.2` · `체계 §5.2` · `체계 §3.14` · `scripts/check_docs.py` |
 | 2026-08-06 | `v8.17` | [`STALE` 이 「`source:` 도 보라」고 함께 말한다](Changelog/change_log_2026-08-06_v8.17_stale_asks_about_source.md) | `체계 §4.4` · `SDD` §4.2 · `scripts/check_doc_staleness.py` |

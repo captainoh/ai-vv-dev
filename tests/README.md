@@ -30,6 +30,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | 파일 | 대상 | 요구 |
 |---|---|---|
 | `test_hook_h3.py` | `hooks/session_close_notice.py` | `SR-31` · `SR-33` |
+| `test_hook_h2_new_doc.py` | `hooks/doc_check_notice.py` — **신설 환기** | `SR-40` |
 | `test_check_docs.py` | `scripts/check_docs.py` | `SR-32` |
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
 | `mutate.py` | **시험 자신** | — |
@@ -39,7 +40,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 
 | 갈래 | 무엇을 보나 | 없으면 |
 |---|---|---|
-| **단위**(`test_hook_h3`·`test_check_docs`) | **합성 자료** — 임시 저장소를 만들어 쓴다 | 해당 없음 |
+| **단위**(`test_hook_h3`·`test_hook_h2_new_doc`·`test_check_docs`) | **합성 자료** — 임시 저장소를 만들어 쓴다 | 해당 없음 |
 | **접점**(`test_integration`) | **실제 배포 상태** — 작업공간·글로벌 경로 | **건너뛴다**(skip) |
 
 접점 시험이 「없음」을 실패로 보고하면 **빨간 상태가 정상이 되어** 곧 무시된다.

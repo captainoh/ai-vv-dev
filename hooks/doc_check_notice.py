@@ -19,17 +19,25 @@
 
 파일을 되돌리지 않는다 — PostToolUse 는 도구가 «이미 실행된 뒤»에 돈다.
 exit 2 는 차단이 아니라 **고쳐 달라는 되먹임**이다.
+
+🔴 두 번째 일이 있다 — 문서가 «새로» 생기면 배치·양식을 환기한다(SR-40 · SDD §3.7).
+  위의 검사와 성질이 다르다 — 저쪽은 «결함» 을 말하고 이쪽은 «볼 것» 을 말한다.
+  그래서 결함이 «없어도» 뜬다.
+  🔴 적합 여부를 판정하지 «않는다» — 「내용 ↔ 폴더」는 본문을 읽어야 갈리고(SR-28),
+     그 절차는 skill 이 갖는다(SR-36). 여기는 «부르게» 할 뿐이다.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
+sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한다(SR-40)
 
 try:
     from check_docs import Thresholds, load, run_one          # noqa: E402
@@ -43,6 +51,8 @@ DOCS_DIR = "documents"
 # 되먹일 코드 — 위 docstring 의 판단을 여기 한 곳에 둔다
 FEEDBACK_PREFIX = ("E", "F", "L")
 
+GIT_TIMEOUT = 5          # git 이 느려도 편집을 붙잡지 않는다
+
 
 def find_root(target: Path) -> Path | None:
     """`documents/` 를 품은 가장 가까운 상위 디렉터리 = 그 프로젝트 루트."""
@@ -50,6 +60,77 @@ def find_root(target: Path) -> Path | None:
         if d.name == DOCS_DIR and (d.parent / DOCS_DIR).is_dir():
             return d.parent
     return None
+
+
+# ── SR-40 — 문서 신설 환기 (SDD §3.7) ────────────────────────────────────────
+
+def is_tracked(root: Path, target: Path) -> bool | None:
+    """git 이 이 파일을 추적하나. 🔴 «판정할 수 없음» 은 False 가 아니라 None 이다.
+
+    `tool_name` 으로는 갈리지 않는다 — PostToolUse 는 도구 실행 «뒤» 에 돌아
+    그 시점엔 파일이 이미 있고, Write 는 덮어쓰기에도 쓰인다.
+    """
+    try:
+        r = subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(target)],
+                           cwd=str(root), capture_output=True, timeout=GIT_TIMEOUT)
+    except Exception:
+        return None                                # git 이 없거나 멈췄다 — 관여하지 않는다
+    if r.returncode == 0:
+        return True
+    if r.returncode == 1:
+        return False                               # 추적되지 않는다 = 신규
+    return None                                    # 128(저장소가 아니다) 등
+
+
+def already_touched(payload: dict, target: Path) -> bool:
+    """이 세션에서 «이미» 이 파일을 건드렸나 — 두 번째부터는 침묵한다.
+
+    🔴 없으면 커밋 전 문서를 고칠 때마다 환기가 되풀이된다.
+       git 은 «추적되지 않는다» 만 알 뿐 «방금 만들었다» 를 모르기 때문이다.
+    transcript 를 못 읽으면 False 를 준다 — 한 번 더 말하는 쪽이 안전하다.
+    """
+    tp = payload.get("transcript_path")
+    if not tp:
+        return False
+    try:
+        from session_close_notice import edited_paths     # 같은 폴더 · 세는 방식을 공유한다
+    except Exception:
+        return False
+    base = Path(payload.get("cwd") or os.getcwd())
+    key = os.path.normcase(str(target))
+    seen = 0
+    for p in edited_paths(Path(tp)):
+        q = Path(p)
+        if not q.is_absolute():
+            q = base / q
+        if os.path.normcase(os.path.normpath(str(q))) == key:
+            seen += 1
+            if seen > 1:                           # 방금 이 편집이 1건으로 들어 있다
+                return True
+    return False
+
+
+def is_new_dir(target: Path) -> bool:
+    """그 폴더의 `.md` 가 이 파일뿐이면 폴더도 방금 생긴 것으로 본다(SDD §3.7).
+
+    디렉터리 전용 도구가 없어 직접 잡을 수 없다. 빈 폴더는 체계 §1.1 이 금지하므로
+    「첫 `.md`」가 「폴더 신설」과 사실상 같은 사건이다.
+    """
+    try:
+        return sum(1 for _ in target.parent.glob("*.md")) <= 1
+    except Exception:
+        return False
+
+
+def new_doc_notice(rel: str, target: Path) -> list[str]:
+    """환기 문구. 🔴 적합 «여부» 를 말하지 않는다 — 볼 곳과 부를 것만 말한다."""
+    out = [f"[doc_check] {rel} — 새 문서다. **배치와 양식을 확인하라.**",
+           "  · 어디에 둘까 — `doc-place`  «내용» 이 위치를 정한다(폴더 이름이 아니라)",
+           "  · 양식이 맞나 — `doc-verify`  frontmatter · 수명주기 · 상위 링크"]
+    if is_new_dir(target):
+        out.append("  🔴 이 폴더의 첫 문서다 — 폴더 자체가 체계에 있는 것인지 함께 본다(체계 §1.1)")
+    out.append("  (제자리라고 판단되면 그대로 두면 된다 — 이것은 «지적» 이 아니라 «환기» 다)")
+    return out
 
 
 def main() -> int:
@@ -80,20 +161,26 @@ def main() -> int:
         findings = run_one(root, target, Thresholds.load(root, {}))
     except Exception as e:
         print(f"[doc_check] 검사가 실패했으나 넘어간다: {e}", file=sys.stderr)
-        return 0
+        findings = []                              # 🔴 환기는 검사와 «따로» 선다(SR-40)
 
     hits = [f for f in findings if f.code.startswith(FEEDBACK_PREFIX)]
-    if not hits:
+    # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
+    is_new = is_tracked(root, target) is False and not already_touched(payload, target)
+    if not hits and not is_new:
         return 0
 
     rel = target.relative_to(root).as_posix()
-    print(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건", file=sys.stderr)
-    for f in hits:
-        loc = f":{f.line}" if f.line else ""
-        print(f"  [{f.code}] {rel}{loc} — {f.message}", file=sys.stderr)
-        if f.note:
-            print(f"           {f.note}", file=sys.stderr)
-    print("  (밀도·폭·지칭어 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)", file=sys.stderr)
+    if is_new:
+        for line in new_doc_notice(rel, target):
+            print(line, file=sys.stderr)
+    if hits:
+        print(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건", file=sys.stderr)
+        for f in hits:
+            loc = f":{f.line}" if f.line else ""
+            print(f"  [{f.code}] {rel}{loc} — {f.message}", file=sys.stderr)
+            if f.note:
+                print(f"           {f.note}", file=sys.stderr)
+        print("  (밀도·폭·지칭어 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)", file=sys.stderr)
     return 2                                       # stderr 를 모델에게 되먹인다. 파일은 그대로다
 
 

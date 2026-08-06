@@ -1,9 +1,9 @@
 ---
 type: test
-updated: 2026-08-04
+updated: 2026-08-06
 status: draft
 verifies: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-13, SR-14,
-           SR-31, SR-32, SR-33]
+           SR-31, SR-32, SR-33, SR-40]
 source: [tests/]
 ---
 
@@ -52,6 +52,7 @@ bootstrap.ps1  ──(치환·병합)────▶ profiles/*.json · CLAUDE.t
 | **IT-14** | **hook 판정 로직** — 분류 · 턴 범위 · 문턱 · 순서 | SR-31·SR-33 | `python -m unittest discover -s tests -t tests` | 실패 0건 |
 | **IT-15** | **문서 검사기** — 코드별 「잡는가 / 안 잡는가」 | SR-32 | 〃 (같은 명령이 함께 돈다) | 실패 0건 |
 | **IT-16** | **시험이 비어 있지 않은가** | — | `python tests/mutate.py` | 뮤테이션 **전부** 잡힌다 |
+| **IT-17** | **신설 환기** — 뜨는가 · **침묵하는가** | SR-40 | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **침묵 쪽이 더 중요하다** — 결함이 없어도 뜨는 유일한 발화라 헐거우면 곧 무시된다 |
 
 > **IT-11 의 출처** — `Works/pilot_agent_verification/walkthrough.md` 는 *"그때 확인했다"* 는 일회성 보고로 남기고,
 > **되풀이되는 항목만** 여기로 옮겼다(체계 §3.6.1).
@@ -154,6 +155,12 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 ---
 
 ## 변경이력
+
+- **2026-08-06** — **`IT-17`(신설 환기)을 더했다** — `SR-40` 을 검증한다. `verifies` 에도 함께 넣었다.
+  **`IT-14` 에 얹지 않았다** — 그쪽은 `session_close_notice.py` 의 분류·턴 범위·문턱이고
+  이것은 `doc_check_notice.py` 의 신설 판정이라 **대상이 다르다.**
+  🔴 **기대 결과에 «침묵 쪽이 더 중요하다» 를 적었다** — 이 발화만 결함이 없어도 뜨므로,
+  조건이 헐거우면 매 편집마다 울려 곧 무시된다(체계 §6).
 
 - **2026-07-30** — **`verifies` 가 본문과 어긋나 있었다**(`doc_consistency_audit` C).
   본문 **IT-10 이 SR-05 를 검증**하는데 frontmatter 목록에는 **없었다** —

@@ -86,6 +86,17 @@ class TestCircleEmphasis(Base):
         body = "이 문서가 쓰는 기호\n\n🔴 안 되고 있는 것\n🟢 되고 있는 것\n"
         self.assertNotIn("W9", self.find(body))
 
+    def test_symbol_definition_exemption_ignores_the_subject(self):
+        """🔴 2026-08-06 실사고 — 예외가 «주어» 에 결합돼 있었다.
+
+        키가 `"이 문서가 쓰는 기호"` 여서, SDD 분할 때 한 파일이 스스로를
+        「이 설계」라 부르도록 고치자 **예외가 조용히 깨졌다**(`W9` +1).
+        같은 자리인데 주어만 다른 것이므로 셋 다 면제여야 한다.
+        """
+        for subject in ("이 문서가", "이 설계가", "이 파일이"):
+            body = f"{subject} 쓰는 기호\n\n🔴 안 되고 있는 것\n🟢 되고 있는 것\n"
+            self.assertNotIn("W9", self.find(body), subject)
+
     def test_code_fence_is_exempt(self):
         """트리 다이어그램은 색 원이 «열 정렬의 일부» 라 지우면 어긋난다."""
         self.assertNotIn("W9", self.find("```text\n🔴 갈래\n```\n"))

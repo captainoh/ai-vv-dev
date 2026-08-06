@@ -47,6 +47,8 @@ status: reviewed
 
 ## 3. 완료
 
+- **2026-08-06 (51차)** **Unit 계획서를 좁혔다** — §6 도입 순서 **260줄**을 Feature 계획서 셋으로 · **55.6KB → 41.6KB(cap 80%)** · 목표 75% 는 **미달**(변경이력 148줄은 체계 §4.1 이 분리를 금지) · 🔴 **`grep` 전수 조사가 Feature 진척 7건이 「틀리게」 가리키던 것을 드러냈고 이관이 그것을 고쳤다** → [경위](Works/rule_monitoring_plan_narrowing/walkthrough.md)
+
 - **2026-08-06 (50차)** **감시 층을 `<Unit>/<Feature>` 두 단으로 갈랐다** — `Work_Task.md` **129.3KB(cap 2.5배)** → Feature 6개 · **전부 cap 안**(최대 68%) · 구조 대조 6항목 전부 일치 · **옛 `Phase NN` 번호를 그대로 두고** Unit 층 대응표가 잇는다 · 🔴 **약 3분의 1이 `Works/` 성격이었으나 소급하지 않았다**(`spec_layer`) → [경위](Works/rule_monitoring_feature_split/walkthrough.md)
 
 - **2026-08-06 (49차)** **`type: index` 신설 — 색인을 `log` 에서 떼어냈다**(v8.18) — 🔴 **`type: log` 91건이 네 갈래**였고 유도로 맞는 것은 진척 33건뿐 · 색인은 생성기가 **덮어쓰는데 「누적」으로 판정**돼 `W2` 같은 기존 줄 검사를 건너뛰었다 · 개별 로그는 `frozen_lines` 가 박제와 누적을 같게 묶어 **영향 없음** · 시험 78건 → [경위](Works/index_doc_type/walkthrough.md)

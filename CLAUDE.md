@@ -73,7 +73,8 @@
 ```bash
 python scripts/check_all.py --root .              # 🔴 아래 넷을 한 번에 (권장)
 
-python scripts/check_docs.py --root .             # 서식·규격
+python scripts/check_docs.py --root .             # 서식·규격 + 경고가 «늘었나»
+                                                  #   🔴 문서를 «고친 뒤» --update-baseline
 python scripts/check_change_contract.py --root .  # 함께 고쳐야 할 곳
 python scripts/check_doc_staleness.py --root .    # 신선도 — 🔴 문서를 «고친 뒤» --update
 python scripts/gen_changelog_index.py --root . --check   # 생성물 대조(체계 변경이력 색인)

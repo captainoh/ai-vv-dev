@@ -194,6 +194,20 @@ class TestFrontmatter(Base):
         self.assertNotIn("F2", got)
         self.assertNotIn("F4", got)
 
+    def test_index_type_is_valid(self):
+        """`index` — 색인 문서의 type (v8.18 신설)."""
+        self.assertNotIn("F4", self.find("본문\n", type_="index"))
+
+    def test_index_is_not_exempt_from_frozen_line_checks(self):
+        """색인은 «갱신» 이라 기존 줄 검사를 받는다 — `log` 였을 때는 면제였다.
+
+        누적·박제는 «기존 줄 불변» 이라 `W2` 를 보고하지 않는다(frozen_lines).
+        색인은 생성물이라 **매번 통째로 덮어써지므로** 그 면제가 성립하지 않는다.
+        이 짝이 v8.18 이 실제로 바꾼 동작이다.
+        """
+        self.assertIn("W2", self.find("① 단계\n", type_="index"))
+        self.assertNotIn("W2", self.find("① 단계\n", type_="log"))
+
 
 class TestLinks(Base):
     """`E3` 깨진 상대 링크 — 이동·개명 뒤에 «반드시» 난다."""

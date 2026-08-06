@@ -75,7 +75,7 @@ status: reviewed
 | `Works/…/Work_Task.md` | 누적 | **머리글 표 = 갱신** |
 | `Works/…/walkthrough.md` | 박제 | — |
 | `Decisions/NNNN_<slug>.md` | 박제 | 폴더가 된 문서 안에서는 `ADR-DS-NNNN_<slug>.md`(체계 §3.14) |
-| `<문서>/CHANGELOG.md` (색인) | 갱신(생성기) | **폴더가 된 문서만**(체계 §3.14). 손으로 고치지 않는다 |
+| `<문서>/CHANGELOG.md` (색인) | 갱신(생성기) | **`type: index`**(v8.18) · **폴더가 된 문서만**(체계 §3.14). 손으로 고치지 않는다 |
 | `<문서>/Changelog/change_log_*.md` | 박제 | 변경 하나 = 파일 하나 |
 | `Analysis/<topic>.md` | 박제 | — |
 | `Reference/`·`Guide/` | 갱신 | — |

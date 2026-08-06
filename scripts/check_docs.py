@@ -78,7 +78,7 @@ VALID_FIELDS = {
 VALID_TYPE = {
     "mrs", "ocd", "syrs", "sdd", "plan", "test", "test_result",
     "decision", "analysis", "reference", "guide", "log", "report",
-    "runbook", "moc", "stub",
+    "runbook", "moc", "stub", "index",
 }
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
@@ -94,6 +94,10 @@ TYPE_LIFECYCLE = {
     "test": UPDATE, "reference": UPDATE, "guide": UPDATE, "moc": UPDATE,
     "stub": UPDATE,
     "log": APPEND,
+    # index — 색인은 «생성물» 이라 매번 통째로 덮어써진다. 누적(기존 항목 불변)과 정반대다.
+    #   v8.18 이전에는 색인도 log 였고, 그러면 frozen_lines 가 True 가 되어
+    #   W2 같은 «기존 줄» 검사를 건너뛴다 — 매번 새로 쓰이는 파일인데도.
+    "index": UPDATE,
     "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN, "report": FROZEN,
     # "plan"·"runbook" 은 문맥 의존 — status: closed 로 가른다 (아래 lifecycle)
     #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로

@@ -1,6 +1,6 @@
 ---
-type: log
-updated: 2026-08-05
+type: index
+updated: 2026-08-06
 status: reviewed
 ---
 
@@ -10,7 +10,7 @@ status: reviewed
 |------|------|
 | **진입점** | [체계 문서맵](README.md) |
 | **본문** | 각 변경은 [`Changelog/`](Changelog/) 안에 **한 파일**이다 |
-| **성격** | 색인은 **누적**, 각 로그는 **박제** |
+| **성격** | 색인은 **`type: index`**(갱신 · 생성물 · v8.18), 각 로그는 **박제** |
 | **절별 이력** | `grep '체계 §4' Changelog/` — 히트 하나가 변경 하나다 |
 
 > **절별 이력 파일은 만들지 않는다.** 항목의 **84%가 2개 이상 절에 걸쳐** 복제가 생긴다.
@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-06 | `v8.18` | [`type: index` 신설 · 색인을 `log` 에서 떼어냈다](Changelog/change_log_2026-08-06_v8.18_index_doc_type.md) | `체계 §4.2` · `체계 §4.2.2` · `체계 §5.2` · `체계 §3.14` · `scripts/check_docs.py` |
 | 2026-08-06 | `v8.17` | [`STALE` 이 「`source:` 도 보라」고 함께 말한다](Changelog/change_log_2026-08-06_v8.17_stale_asks_about_source.md) | `체계 §4.4` · `SDD` §4.2 · `scripts/check_doc_staleness.py` |
 | 2026-08-06 | `v8.16` | [짝 문서의 낡은 포인터 둘을 고치고 변경이력을 색인으로 넘겼다](Changelog/change_log_2026-08-06_v8.16_pair_doc_pointers_and_changelog.md) | 짝 문서(머리글 표 · `source:` · 변경이력 구역) |
 | 2026-08-06 | `v8.15` | [진입점의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-06_v8.15_entry_point_rationale.md) | 진입점(머리글 · §1 주석 · §3 · 용어 요약표) · 결정 지도 |

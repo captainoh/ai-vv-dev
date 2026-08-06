@@ -50,7 +50,7 @@ Part 2~. 본문
 
 | 필드 | 뜻 | 값 |
 |------|-----|-----|
-| `type` | 문서 종류 | `mrs`·`ocd`·**`syrs`**·`sdd`·`plan`·`test`·`test_result`·`decision`·`analysis`·`reference`·`guide`·`log`·`report`·`runbook`·`moc`·**`stub`** |
+| `type` | 문서 종류 | `mrs`·`ocd`·**`syrs`**·`sdd`·`plan`·`test`·`test_result`·`decision`·`analysis`·`reference`·`guide`·`log`·`report`·`runbook`·`moc`·**`stub`**·**`index`** |
 | `updated` | 최종 갱신일 — **절대 날짜** | `2026-07-27` |
 | `status` | 상태 — **아래 표** | `draft` \| `reviewed` \| `stale` \| **`skeleton`** \| … |
 | `source` | 근거 파일 — **신선도 추적용** | `[lib/core/storage/]` |
@@ -101,6 +101,7 @@ Part 2~. 본문
 | `type` | 본문 수명주기(체계 §5.2) |
 |---|:---:|
 | `mrs`·`ocd`·`syrs`·`sdd`·`test`·`reference`·`guide`·`moc`·`stub` | **갱신** |
+| **`index`** | **갱신(생성기)** — 매번 통째로 덮어쓴다 |
 | `log` | **누적** |
 | `decision`·`analysis`·`test_result`·`report` | **박제** |
 | `plan` · **`runbook`** | **문맥 의존** — 아래 |
@@ -112,6 +113,12 @@ Part 2~. 본문
 | `type: plan`        | `Implementation/` 은 **갱신**(체계 §3.4), `Works/` 는 종료 시 **박제**(체계 §3.7.1) | **`status: closed` 로 가른다.** 그래서 `closed` 부착이 의무다                  |
 | **`type: runbook`** | 세션 handoff 는 **살아 있는 동안 갱신**, 다음 세션이 **완료를 판정해 닫으면 박제**다(체계 §1.4)      | **`plan` 과 같다 — `status: closed` 로 가른다**                          |
 | **`glossary.md`**   | `type: reference`(갱신형)인데 **누적**이다(체계 §5.2)                             | **파일명으로 예외 처리한다.** 새 `type` 을 만들지 않는 이유는 이 파일이 **프로젝트마다 하나뿐**이어서다 |
+| **`type: log`**     | 세 갈래가 **수명주기가 다르다** — 색인 **갱신(생성기)** · 개별 로그 **박제** · 진척 **누적** | **색인은 `index` 로 분리했다**(v8.18). 남은 둘은 **「기존 줄 불변」이라 검사 결과가 같다** |
+
+> **`log` 를 `status: closed` 로 가르지 않는 근거** — 그렇게 하면 종료된 `Works/` 의
+> `Work_Task.md` 가 **박제로 판정된다.** 체계 §5.2 는 그것을 **누적**으로 정한다.
+> **실측(2026-08-06)**: `type: log` **91건** 중 색인 1 · 개별 로그 56 · 진척 33 · `Project_Task` 1.
+> **분리가 필요했던 것은 색인 하나뿐**이고, 그것만 유도가 «정반대» 였다(누적 ↔ 덮어쓰기).
 
 > **값을 «목록에 추가하는 것» 과 «그 값이 쓰이는 규격을 갖추는 것» 은 다른 일이다.**
 > §4.2 에 한 줄 넣는 순간 §4.2.1·§4.2.2·검사기 **세 곳**이 함께 따라와야 한다.

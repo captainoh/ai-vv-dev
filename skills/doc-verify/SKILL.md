@@ -38,7 +38,29 @@ python <ai_agent_skills>/scripts/check_docs.py --root . --json      # 기계용
 python <ai_agent_skills>/scripts/check_docs.py --root . --strict    # 경고도 실패로 (훅·CI)
 python <ai_agent_skills>/scripts/check_docs.py --root . --metrics   # 가독성 분포만 (판정 없음)
 python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 파일 하나만 (W4·D1 제외)
+python <ai_agent_skills>/scripts/check_docs.py --root . --update-baseline  # 경고 기준선 굳히기
 ```
+
+> 🔴 **경고는 요약에서 「통과」로 접힌다 — 「늘었는가」는 기준선이 잡는다 (2026-08-06).**
+> 경고가 작업을 막지 않는 것은 정책이지만(`SR-27`), 그 탓에
+> **«늘 있던 경고» 와 «방금 늘린 경고» 가 같은 화면**이 된다.
+> 실제로 하루에 두 번 놓쳤다 — `W9` 27→33 · `W8` 9→10.
+>
+> - 기본 실행이 `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다.
+> - **늘었으면 `exit 1`**, 줄었으면 알려만 준다.
+> - `--update-baseline` 은 **문서를 실제로 고친 뒤에만** 돌린다 —
+>   고치지 않고 올리면 신선도의 「거짓 신선」과 **구조가 같은 우회**다.
+>
+> **늘었을 때 할 일은 둘이다 — 오탐이면 올린다.**
+> 우회는 **「정탐인데 고치지 않고 올리는 것」**이지 「올리는 것」 자체가 아니다.
+>
+> | 무엇이 늘었나 | 할 일 |
+> |---|---|
+> | **정탐** — 방금 규칙을 어겼다 | **고친다** |
+> | **오탐** — 검사기가 못 가르는 자리다 | **기준선을 올린다** |
+>
+> 예: `W9` 는 **「목록의 진행 표시」**(체계 §0.2.1 이 허용)와 강조 불릿을 못 가른다.
+> 상태 목록에 `🟢` 를 붙이면 걸리는데 **그것을 지우면 문서가 나빠진다.**
 
 > 🔴 **`subtree` 를 흡수한 저장소는 `--all-roots` 로 돈다 (2026-08-01).**
 > 그런 저장소는 문서 루트가 **여럿**이고(체계 §1.2 — push-back 운용이면 **강제**),

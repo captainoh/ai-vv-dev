@@ -18,6 +18,7 @@
   1) check_change_contract  파일 «사이» 의 약속        여기를 고쳤으면 저기도 봐라
   2) check_doc_staleness    문서가 «근거로 삼은 것»    그 근거가 바뀌었나
   3) check_docs             한 문서의 «상태»          서식 · frontmatter · 배치 · 가독성
+                            + 경고가 «늘었나»          기준선 대조 (SDD §5.2)
   4) gen_changelog_index    «생성물» 이 원본과 맞나    체계 변경이력 색인 (--check)
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
@@ -93,7 +94,9 @@ def main() -> int:
             worst = max(worst, rc)
         print(f"  {label:<10} {mark}")
 
-    print("\n  🔴 신선도 기준선 갱신(--update)은 «문서를 실제로 고친 뒤에만» 따로 돌린다.")
+    print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
+    print("     신선도  check_doc_staleness.py --update")
+    print("     경고    check_docs.py --update-baseline   (경고가 «늘었는지» 를 잡는다)")
     print("     읽지 않고 갱신하면 «거짓 신선» 이 된다 — 검증이 아니라 우회다.")
     return worst
 

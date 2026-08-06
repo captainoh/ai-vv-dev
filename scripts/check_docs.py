@@ -45,6 +45,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import re
 import subprocess
@@ -1255,6 +1256,71 @@ def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
     print()
 
 
+# ── 경고 기준선 — 「늘었는가」를 잡는다 (SDD §5.2) ───────────────────────────
+
+BASELINE_NAME = ".doc_warnings.json"     # 🔴 «생성물» 이다. 사람이 쓰는 .doccheck.json 과 섞지 않는다
+
+
+def baseline_path(root: Path, docs: str) -> Path:
+    return root / docs / BASELINE_NAME
+
+
+def count_warnings(findings: list[Finding]) -> dict[str, int]:
+    """경고 등급만 코드별로 센다 — 오류는 이미 exit 1 이라 기준선이 할 일이 없다."""
+    out: dict[str, int] = {}
+    for f in findings:
+        if not f.is_error:
+            out[f.code] = out.get(f.code, 0) + 1
+    return out
+
+
+def load_baseline(root: Path, docs: str) -> dict[str, int] | None:
+    """없으면 None — «기준선이 없다» 와 «0건이다» 는 다르다."""
+    p = baseline_path(root, docs)
+    if not p.is_file():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return {k: int(v) for k, v in (data.get("counts") or {}).items()}
+    except Exception:
+        return None                                # 깨졌으면 없는 것으로 본다 — 막지 않는다
+
+
+def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
+    """기준선과 견준다. 늘었으면 1 (SDD §5.2).
+
+    🔴 여기서 기준선을 «쓰지 않는다» — 자동 갱신은 검증이 아니라 우회다(§4.2 「거짓 신선」).
+    """
+    now, base = count_warnings(findings), load_baseline(root, docs)
+    if base is None:
+        print(f"\n  [기준선] 없다 — 지금 상태를 굳히려면 --update-baseline "
+              f"({docs}/{BASELINE_NAME})")
+        return 0
+    up = {c: (base.get(c, 0), n) for c, n in now.items() if n > base.get(c, 0)}
+    down = {c: (b, now.get(c, 0)) for c, b in base.items() if now.get(c, 0) < b}
+    if not up and not down:
+        print("\n  [기준선] 경고가 늘지 않았다")
+        return 0
+    for code, (b, n) in sorted(up.items()):
+        print(f"\n  🔴 [{code}] {CODE_DESC.get(code, code)} — {b} → {n} (+{n - b})")
+        print("     이번에 늘었다. 늘린 쪽이 고치는 것이 가장 싸다(체계 §0.1).")
+    for code, (b, n) in sorted(down.items()):
+        print(f"\n  🟢 [{code}] {CODE_DESC.get(code, code)} — {b} → {n} (-{b - n})")
+        print("     줄었다. --update-baseline 으로 굳혀 두면 다시 늘 때 잡힌다.")
+    return 1 if up else 0
+
+
+def write_baseline(root: Path, docs: str, findings: list[Finding], stamp: str) -> None:
+    p = baseline_path(root, docs)
+    payload = {
+        "_comment": "경고 기준선 — 늘어난 것만 잡는다(SDD §5.2). 손으로 고치지 않는다.",
+        "updated": stamp,
+        "counts": dict(sorted(count_warnings(findings).items())),
+    }
+    p.write_bytes((json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    print(f"[기준선] 기록: 경고 {sum(payload['counts'].values())}건 → {p.parent.name}/{p.name}")
+
+
 def report(findings: list[Finding], root: Path, docs: str) -> None:
     total_docs = len(list((root / docs).rglob("*.md")))
     by_code: dict[str, list[Finding]] = {}
@@ -1286,6 +1352,9 @@ def main() -> int:
     ap.add_argument("--metrics", action="store_true",
                     help="가독성 지표 분포만 출력 (임계값 판정 없음)")
     ap.add_argument("--file", help="이 파일 하나만 검사 (저장소 단위 검사 W4·D1 은 제외)")
+    ap.add_argument("--update-baseline", action="store_true",
+                    help=f"지금 경고 건수를 {BASELINE_NAME} 에 굳힌다 (SDD §5.2). "
+                         "🔴 «문서를 실제로 고친 뒤에만» 돌린다 — 고치지 않고 올리면 우회다")
     ap.add_argument("--all-roots", action="store_true",
                     help="문서 루트를 «전수»로 돈다 — subtree 를 흡수하면 여럿이다(체계 §1.2). "
                          "루트마다 임계값과 상대 링크를 따로 판정하고 결과를 나눠 낸다")
@@ -1345,10 +1414,21 @@ def main() -> int:
     else:
         report(findings, root, args.docs)
 
+    # 경고 기준선 — 기본 모드에서만 본다 (SDD §5.2).
+    #   🔴 --file 은 한 파일만 보므로 저장소 총계를 판정할 수 없고,
+    #      --all-roots 는 루트마다 기준선이 갈린다. 좁게 시작한다.
+    grew = 0
+    if not args.file and not args.all_roots and not args.json:
+        if args.update_baseline:
+            write_baseline(root, args.docs, findings,
+                           datetime.date.today().isoformat())
+        else:
+            grew = report_delta(root, args.docs, findings)
+
     errors = [f for f in findings if f.is_error]
     if errors or (args.strict and findings):
         return 1
-    return 0
+    return grew
 
 
 if __name__ == "__main__":

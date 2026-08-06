@@ -8,6 +8,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import unittest
 
 from helpers import TempRepo, codes
@@ -290,6 +292,68 @@ class TestCodeRegistry(unittest.TestCase):
                     (r.root / rel).read_text(encoding="utf-8") + "\n본문에서 W9 를 언급한다.\n",
                     encoding="utf-8")
             self.assertEqual(len(C.check_code_registry(r.root)), len(C.CODE_REGISTRIES))
+
+
+class TestWarningBaseline(unittest.TestCase):
+    """경고 기준선 — 「늘었는가」를 잡는다 (SDD §5.2).
+
+    🔴 계기는 2026-08-06 의 두 번 놓침이다 — `W9` 27→33 과 `W8` 9→10 이
+       요약에서 「통과」로 접혀 보이지 않았다. 경고를 «막지 않는» 등급으로 둔 결과,
+       *"무시해도 되는 경고"* 와 *"방금 늘어난 경고"* 가 같은 화면이 됐다.
+    """
+
+    def f(self, code: str, n: int = 1) -> list:
+        return [C.Finding(code, "documents/x.md", i + 1, "m") for i in range(n)]
+
+    # 🔴 출력을 삼킨다 — 시험 로그에 섞이면 «실패» 가 그 속에 묻힌다
+    def delta(self, root, findings) -> int:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return C.report_delta(root, "documents", findings)
+
+    def write(self, root, findings, stamp="2026-08-06") -> None:
+        with contextlib.redirect_stdout(io.StringIO()):
+            C.write_baseline(root, "documents", findings, stamp)
+
+    def test_errors_are_not_counted(self):
+        """오류는 이미 exit 1 이라 기준선이 할 일이 없다."""
+        counts = C.count_warnings(self.f("E1", 3) + self.f("W9", 2))
+        self.assertEqual(counts, {"W9": 2})
+
+    def test_missing_baseline_is_not_a_growth(self):
+        """🔴 «기준선이 없다» 와 «0건이다» 는 다르다 — 없으면 판정하지 않는다."""
+        with TempRepo() as r:
+            self.assertIsNone(C.load_baseline(r.root, "documents"))
+            self.assertEqual(self.delta(r.root, self.f("W9", 5)), 0)
+
+    def test_growth_returns_one(self):
+        with TempRepo() as r:
+            self.write(r.root, self.f("W9", 3))
+            self.assertEqual(self.delta(r.root, self.f("W9", 4)), 1)
+
+    def test_same_or_fewer_returns_zero(self):
+        """줄어든 것은 알려 주되 실패로 보지 않는다 — 갱신을 «유도» 할 뿐이다."""
+        with TempRepo() as r:
+            self.write(r.root, self.f("W9", 3))
+            self.assertEqual(self.delta(r.root, self.f("W9", 3)), 0)
+            self.assertEqual(self.delta(r.root, self.f("W9", 1)), 0)
+
+    def test_new_code_counts_as_growth(self):
+        """기준선에 없던 코드가 나타나면 0 → n 이다."""
+        with TempRepo() as r:
+            self.write(r.root, self.f("W9", 3))
+            self.assertEqual(
+                self.delta(r.root, self.f("W9", 3) + self.f("W2", 1)), 1)
+
+    def test_broken_baseline_does_not_block(self):
+        """🔴 깨진 파일이 작업을 막지 않는다 — 없는 것으로 본다."""
+        with TempRepo() as r:
+            C.baseline_path(r.root, "documents").write_text("{ 깨짐", encoding="utf-8")
+            self.assertIsNone(C.load_baseline(r.root, "documents"))
+
+    def test_roundtrip(self):
+        with TempRepo() as r:
+            self.write(r.root, self.f("W9", 2) + self.f("W2", 7))
+            self.assertEqual(C.load_baseline(r.root, "documents"), {"W9": 2, "W2": 7})
 
 
 if __name__ == "__main__":

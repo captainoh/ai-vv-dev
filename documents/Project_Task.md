@@ -39,6 +39,7 @@ status: reviewed
 | 13 | **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |
 | 15 | **저장소 줄끝(LF/CRLF) 혼재** — 파일 203개 중 CRLF **18** (2026-08-06 스냅샷) | 없음 — **사용자 판단 사항**이다.<br>🔴 **원인은 규명됐다** — 「git 정규화」가 아니라 **AI 치환 스크립트의 `write_text()`** 가 Windows 에서 LF→CRLF 로 쓴 것이다(같은 원인으로 사고 2회 · [walkthrough](Works/foldered_doc_spec/walkthrough.md) §1.3).<br>**남은 것은 저장소 정책**: 그대로 두면 checkout 때 **거짓 `STALE`** 재발 가능 · `.gitattributes`(`* text=auto eol=lf`) + renormalize 로 고정하면 **박제 포함 18파일에 diff** 가 생긴다 |
 | 14 | **감시 층에 남은 것 5건** (2026-08-04 등록) | 없음 — 착수 가능. **묶어 둔 이유는 셋이 같은 층이고 함께 판단해야 하기 때문**이다.<br>**(a) 시험이 없는 요구 5개** — `SR-30`·`SR-34`·`SR-37`~`SR-39`. 목록은 `tests/README.md` 가 갖는다(여기 옮겨 적지 않는다).<br>**(b) `W9` 다른 저장소 이행** — 실측 `md_to_video` **22** · `triangle_game` **15** · `supabase2` **1**. 「손댈 때 함께」이므로 **줄어드는지 재는 것**이 목적이다(예정 6번과 같은 방식).<br>**(c) `--log` 기본 켜기 검토** — `SyRS` **SR-39** 🟡 의 유일한 사유. 켜면 `H5` 결과가 남고, 안 켜면 발화율을 **잴 수 없다**.<br>**(d) `skills/` 검사 사각지대** — `documents/` 밖이라 기본 실행에 안 걸린다(`doc-verify/SKILL.md` 에 `W9` 12건).<br>**(e) 사다리 2단 — 문턱을 «저장소별로»** → [SDD §3.3](System_Design/rule_monitoring_design.md).<br>**문턱 값 자체는 2026-08-04 에 3 → 1 로 정해졌다**(30차) — 남은 것은 **저장소마다 다른 값**을 두는 일이다.<br>🔴 **선행 조건은 「저장소 간 차이가 실재하는가」** — 구현(hook 이 `.doccheck.json` 을 읽는 코드)은 **올리는 일이지 올릴 이유가 아니다**.<br>**재는 법**: 다른 작업공간 기록으로 `replay_hook.py` 를 돌려 분산이 «저장소» 축에서 나는지 본다. 지금 근거는 한 작업공간뿐이고 분산은 «세션» 축에서 났다.<br>**더 싼 신호**: `.doccheck.json` 이 **어느 저장소에도 없다** — 문서 검사가 같은 손잡이를 이미 주는데 아무도 안 썼다 |
+| 16 | **`SDD` 분할의 후속 3건** (2026-08-06 등록) | 없음 — 착수 가능. **셋 다 분할이 «드러낸» 것**이라 묶었다.<br>**(a) 변경이력을 `Changelog/` 로** — `gen_changelog_index.py` 가 체계 경로를 **하드코딩**해 재사용이 안 된다. 일반화가 선행이다. 지금 `CHANGELOG.md` 는 한 파일(29k자)이고 **통째로 읽을 일은 없다**.<br>**(b) `검사 L1` 이 `System_Design/` 에 `log`·`index` 를 막는다** — 그래서 변경이력 파일이 `type: sdd` 로 있다. 🔴 **어느 폴더든 변경이력을 가질 수 있어야 한다** — 체계 `documentation_system/` 은 폴더가 미등록이라 «우연히» 통과하고 있다.<br>**(c) 분할 파일의 볼드 밀도** — `01_categories`·`03c_hook_code` 가 `W5` 상한을 넘었다. 🔴 **텍스트가 나빠진 것이 아니라 분모가 작아진 것**이다(밀도는 파일 단위로 잰다). 기준선은 올렸고, 정탐·오탐이 아닌 **제3의 경우**로 기록해 두었다 |
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).
 
@@ -46,6 +47,8 @@ status: reviewed
 
 
 ## 3. 완료
+
+- **2026-08-06 (63차)** **감시 층 `SDD` 를 파일 10개로 나눴다** — 81k 토큰이라 한 번에 안 읽혔다 · **경계를 「절 번호」가 아니라 「hook 실물」로 잡았다** — 번호 순이면 `H2`·`H3` 가 각각 두 파일로 찢어진다 · 진입점 경로 유지(바깥 참조 139곳) → [진입점](System_Design/rule_monitoring_design.md) · [계획 §7](Works/sdd_rule_monitoring_split/implementation_plan.md)
 
 - **2026-08-06 (62차)** **체계 전수 정합성 점검 — 결함 9건 수정**(v8.23) — 🔴 가장 위험한 것은 **용어 요약표가 규칙이 명시적으로 부정한 정의**(박제=「아무것도 못 고침」)를 갖고 있던 것 · 색 원 규칙을 **정의하는 문장 자체**가 985건 일괄 치환의 흘림으로 깨져 있었다 → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.23_consistency_audit_fixes.md)
 

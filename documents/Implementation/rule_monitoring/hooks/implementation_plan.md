@@ -4,7 +4,9 @@ updated: 2026-08-06
 status: draft
 implements: [SR-27, SR-28, SR-31, SR-33, SR-38, SR-40]
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/System_Design/rule_monitoring/03a_hook_doc.md
+  - documents/System_Design/rule_monitoring/03c_hook_code.md
+  - documents/System_Design/rule_monitoring/03d_hook_session.md
 ---
 
 # hook 층 — `H1`~`H5` — 계획

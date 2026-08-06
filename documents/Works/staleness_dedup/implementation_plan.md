@@ -4,7 +4,7 @@ updated: 2026-08-03
 status: closed
 source:
   - scripts/check_doc_staleness.py
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/System_Design/rule_monitoring/04_relation.md
 ---
 
 # 신선도 검사기 두 벌을 공유로 합친다 — 계획

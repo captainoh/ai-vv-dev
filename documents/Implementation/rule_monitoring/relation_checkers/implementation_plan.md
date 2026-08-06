@@ -4,7 +4,7 @@ updated: 2026-08-06
 status: draft
 implements: [SR-30, SR-34]
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/System_Design/rule_monitoring/04_relation.md
 ---
 
 # 관계 검사기 — 변경 계약 · 신선도 — 계획

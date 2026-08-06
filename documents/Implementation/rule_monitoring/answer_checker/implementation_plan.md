@@ -4,7 +4,7 @@ updated: 2026-08-06
 status: draft
 implements: [SR-39]
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/System_Design/rule_monitoring/03b_hook_answer.md
 ---
 
 # 답변 검사기 — `check_answer.py` — 계획

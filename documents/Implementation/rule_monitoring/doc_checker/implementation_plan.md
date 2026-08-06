@@ -4,7 +4,8 @@ updated: 2026-08-06
 status: draft
 implements: [SR-32]
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/System_Design/rule_monitoring/02_overview.md
+  - documents/System_Design/rule_monitoring/05_thresholds.md
 ---
 
 # 문서 상태 검사기 — `check_docs.py` — 계획

@@ -20,7 +20,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · **H3 도달 확인**(2026-08-04) · H4 대기 · 검사 W5~W9·R1·**R2**·L2·D2 · `--file` · `check_answer.py`(`H5`) · **회귀 시험 `tests/`**(`IT-14`~`16`) · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0) | [진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
+| **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · **H3 도달 확인**(2026-08-04) · H4 대기 · 검사 W5~W9·R1·**R2**·L2·D2 · `--file` · `check_answer.py`(`H5`) · **회귀 시험 `tests/`**(`IT-14`~`16`) · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0)<br>**2026-08-06: `<Unit>/<Feature>` 두 단으로 갈랐다** — Feature 6개(`hooks`·`doc_checker`·`relation_checkers`·`answer_checker`·`regression_tests`·`spec_layer`) · 옛 `Phase NN` ↔ 새 자리는 **Unit 진척의 대응표**가 잇는다 | [Unit 진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
 | **감시 층 SDD 정리·분할** — 2,022줄 · cap 초과 | 🟢 **1단계 내용 정리 완료**(2026-08-05) — 알림형·되먹임형 축을 SDD §3 → **§2** 로(정의가 사용처보다 뒤였다) · SDD §3 제목을 **「hook — 정해진 시점에 자동으로 돈다」** 로 · SDD §2.1↔§2.3 중복 1건 · `check_answer.py` 표지 5건.<br>⬜ **2단계 파일 분할 미착수** — 경계는 **SDD §2 상태 검사기 / §3 hook / §4 관계 검사기** 로 정해졌다 | [진척](Works/sdd_rule_monitoring_split/Work_Task.md) · [계획](Works/sdd_rule_monitoring_split/implementation_plan.md) |
 
 ## 2. 예정
@@ -39,8 +39,6 @@ status: reviewed
 | 13 | **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md) |
 | 15 | **저장소 줄끝(LF/CRLF) 혼재** — 파일 203개 중 CRLF **18** (2026-08-06 스냅샷) | 없음 — **사용자 판단 사항**이다.<br>🔴 **원인은 규명됐다** — 「git 정규화」가 아니라 **AI 치환 스크립트의 `write_text()`** 가 Windows 에서 LF→CRLF 로 쓴 것이다(같은 원인으로 사고 2회 · [walkthrough](Works/foldered_doc_spec/walkthrough.md) §1.3).<br>**남은 것은 저장소 정책**: 그대로 두면 checkout 때 **거짓 `STALE`** 재발 가능 · `.gitattributes`(`* text=auto eol=lf`) + renormalize 로 고정하면 **박제 포함 18파일에 diff** 가 생긴다 |
 | 14 | **감시 층에 남은 것 5건** (2026-08-04 등록) | 없음 — 착수 가능. **묶어 둔 이유는 셋이 같은 층이고 함께 판단해야 하기 때문**이다.<br>**(a) 시험이 없는 요구 5개** — `SR-30`·`SR-34`·`SR-37`~`SR-39`. 목록은 `tests/README.md` 가 갖는다(여기 옮겨 적지 않는다).<br>**(b) `W9` 다른 저장소 이행** — 실측 `md_to_video` **22** · `triangle_game` **15** · `supabase2` **1**. 「손댈 때 함께」이므로 **줄어드는지 재는 것**이 목적이다(예정 6번과 같은 방식).<br>**(c) `--log` 기본 켜기 검토** — `SyRS` **SR-39** 🟡 의 유일한 사유. 켜면 `H5` 결과가 남고, 안 켜면 발화율을 **잴 수 없다**.<br>**(d) `skills/` 검사 사각지대** — `documents/` 밖이라 기본 실행에 안 걸린다(`doc-verify/SKILL.md` 에 `W9` 12건).<br>**(e) 사다리 2단 — 문턱을 «저장소별로»** → [SDD §3.3](System_Design/rule_monitoring_design.md).<br>**문턱 값 자체는 2026-08-04 에 3 → 1 로 정해졌다**(30차) — 남은 것은 **저장소마다 다른 값**을 두는 일이다.<br>🔴 **선행 조건은 「저장소 간 차이가 실재하는가」** — 구현(hook 이 `.doccheck.json` 을 읽는 코드)은 **올리는 일이지 올릴 이유가 아니다**.<br>**재는 법**: 다른 작업공간 기록으로 `replay_hook.py` 를 돌려 분산이 «저장소» 축에서 나는지 본다. 지금 근거는 한 작업공간뿐이고 분산은 «세션» 축에서 났다.<br>**더 싼 신호**: `.doccheck.json` 이 **어느 저장소에도 없다** — 문서 검사가 같은 손잡이를 이미 주는데 아무도 안 썼다 |
-| 16 | **감시 층을 `<Unit>/<Feature>/` 두 단으로 재배치** — `Work_Task.md` 가 cap 을 크게 넘는다 | 없음 — **계획 등록 완료**(2026-08-06) · **실행은 사용자 지시 대기**.<br>**1단계는 나누기가 아니라 자리 바로잡기다** — Phase 구역의 약 3분의 1이 체계 §3.7 기준 `Works/` 성격(설계 변경·감사·문서 이행)이다.<br>Feature 로 가르면 **모든 계열이 cap 안**에 들어와, 색인 층(a안)과 생성기를 **만들지 않는다**.<br>체계 §2·§1.1 이 두 단을 이미 허용하므로 **새 규격도 없다** → [계획](Works/rule_monitoring_feature_split/implementation_plan.md) · [진척](Works/rule_monitoring_feature_split/Work_Task.md) |
-
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).
 
@@ -48,6 +46,8 @@ status: reviewed
 
 
 ## 3. 완료
+
+- **2026-08-06 (50차)** **감시 층을 `<Unit>/<Feature>` 두 단으로 갈랐다** — `Work_Task.md` **129.3KB(cap 2.5배)** → Feature 6개 · **전부 cap 안**(최대 68%) · 구조 대조 6항목 전부 일치 · **옛 `Phase NN` 번호를 그대로 두고** Unit 층 대응표가 잇는다 · 🔴 **약 3분의 1이 `Works/` 성격이었으나 소급하지 않았다**(`spec_layer`) → [경위](Works/rule_monitoring_feature_split/walkthrough.md)
 
 - **2026-08-06 (49차)** **`type: index` 신설 — 색인을 `log` 에서 떼어냈다**(v8.18) — 🔴 **`type: log` 91건이 네 갈래**였고 유도로 맞는 것은 진척 33건뿐 · 색인은 생성기가 **덮어쓰는데 「누적」으로 판정**돼 `W2` 같은 기존 줄 검사를 건너뛰었다 · 개별 로그는 `frozen_lines` 가 박제와 누적을 같게 묶어 **영향 없음** · 시험 78건 → [경위](Works/index_doc_type/walkthrough.md)
 

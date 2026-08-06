@@ -44,7 +44,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "bec45cd212109df91ee21111edd8838383b1836fc1f2dcc8bd67e0047586b834",
-    "documents/documentation_system/README.md": "10cc9ce3a7d84fca6c2df5a0a6c0cd535b1d4c6821ebc1d398c2b41d4f507042",
+    "documents/documentation_system/README.md": "5af9c95f0e60052f065bfb5477e612cc0c63b89f1c9e60e9d5812889c8848709",
     "scripts/check_docs.py": "b978ff6672e5fb852759c14e3c0343bf90e4cf083cbab532f434ed888f06a794",
     "skills/doc-work/SKILL.md": "4ca1b2050cafe807aea905ff902643e3a80400589b768432e4302dacfbd6a755",
     "skills/doc-verify/SKILL.md": "d3740c6334ced219262471f856b9ad7d8dbd8f644e9943b8b55866b47b725c39",
@@ -94,6 +94,6 @@
     "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/README.md": "10cc9ce3a7d84fca6c2df5a0a6c0cd535b1d4c6821ebc1d398c2b41d4f507042"
+    "documents/documentation_system/README.md": "5af9c95f0e60052f065bfb5477e612cc0c63b89f1c9e60e9d5812889c8848709"
   }
 }

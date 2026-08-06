@@ -28,6 +28,9 @@ status: accepted
 | [ADR-DS-0006](ADR-DS-0006_root_readme_links_only.md) | 저장소 루트 `README.md` 는 링크만 담는다 | 체계 §3.11.2 |
 | [ADR-DS-0007](ADR-DS-0007_changelog_placement.md) | 변경이력은 끝에 두고, 폴더가 된 문서만 갈라낸다 | 체계 §4.1 |
 | [ADR-DS-0008](ADR-DS-0008_check_spec_from_false_positives.md) | 검사 규격은 오탐 실측이 정했다 | 체계 §4.6 |
+| [ADR-DS-0009](ADR-DS-0009_color_circle_state_only.md) | 색 원은 상태 전용 · 기계는 줄 머리만 잡는다 | 체계 §0.2.1 |
+| [ADR-DS-0010](ADR-DS-0010_frontmatter_value_needs_three_places.md) | frontmatter 에 값을 더하면 세 곳이 따라온다 | 체계 §4.2 |
+| [ADR-DS-0011](ADR-DS-0011_handoff_closed_at_session_start.md) | handoff 는 프로젝트마다 하나 · 시작 시점에 닫는다 | 체계 §1.4 |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.
@@ -67,6 +70,12 @@ status: accepted
 ---
 
 ## 변경이력
+
+- **2026-08-06** — 체계 §0·§1·§4 에서 근거를 뽑아 **ADR 3건**(`ADR-DS-0009`~`0011`)을 더했다.
+  v8.8 이 체계 §3·§4 만 훑어 **나머지 규칙 파일이 남아 있었다.** 기준 셋은 그대로 썼다.
+  🔴 **`ADR-DS-0010` 은 «흩어져 있던 세 사례»를 모은 것**이다 — 체계 §4.2·§4.2.1·§4.2.2 의
+  세 자리가 각각 딴 이야기로 보였는데, 한자리에 놓으니 **같은 결함의 세 얼굴**이었다.
+  경위: [v8.14 로그](../Changelog/change_log_2026-08-06_v8.14_extract_rationale_remaining.md)
 
 - **2026-08-05 (2차)** — 체계 §3·§4 에서 근거를 뽑아 **ADR 5건**(`ADR-DS-0004`~`0008`)을 더했다.
   v8.0 분할 때 **블록 경계 판단이 필요해 남긴 것**이며, 이동 기준 셋을 세워 갈랐다 —

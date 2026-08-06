@@ -31,6 +31,7 @@ status: accepted
 | [ADR-DS-0009](ADR-DS-0009_color_circle_state_only.md) | 색 원은 상태 전용 · 기계는 줄 머리만 잡는다 | 체계 §0.2.1 |
 | [ADR-DS-0010](ADR-DS-0010_frontmatter_value_needs_three_places.md) | frontmatter 에 값을 더하면 세 곳이 따라온다 | 체계 §4.2 |
 | [ADR-DS-0011](ADR-DS-0011_handoff_closed_at_session_start.md) | handoff 는 프로젝트마다 하나 · 시작 시점에 닫는다 | 체계 §1.4 |
+| [ADR-DS-0012](ADR-DS-0012_three_strands_and_read_scope.md) | 세 갈래로 갈랐고, 그래서 전부 읽기가 기본값이 됐다 | 진입점 §1·§3 |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.
@@ -70,6 +71,13 @@ status: accepted
 ---
 
 ## 변경이력
+
+- **2026-08-06 (2차)** — **진입점**에서 근거를 뽑아 `ADR-DS-0012` 를 더했다.
+  진입점에는 기준 셋 위에 하나가 더 걸린다 — 체계 §3.14 의 *"내용을 요약하지 않는다"* 다.
+  🔴 **두 결정을 한 ADR 에 담은 근거는 «인과»** 다 — 세 갈래로 갈랐기 때문에 전부 읽기가
+  싸졌고, 싸졌기 때문에 기본값을 뒤집을 수 있었다. 따로 두면 *"왜 갑자기 전부 읽나"* 의
+  답이 다른 파일에 있게 된다.
+  경위: [v8.15 로그](../Changelog/change_log_2026-08-06_v8.15_entry_point_rationale.md)
 
 - **2026-08-06** — 체계 §0·§1·§4 에서 근거를 뽑아 **ADR 3건**(`ADR-DS-0009`~`0011`)을 더했다.
   v8.8 이 체계 §3·§4 만 훑어 **나머지 규칙 파일이 남아 있었다.** 기준 셋은 그대로 썼다.

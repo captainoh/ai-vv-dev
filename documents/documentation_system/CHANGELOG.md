@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-06 | `v8.15` | [진입점의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-06_v8.15_entry_point_rationale.md) | 진입점(머리글 · §1 주석 · §3 · 용어 요약표) · 결정 지도 |
 | 2026-08-06 | `v8.14` | [나머지 규칙 파일의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-06_v8.14_extract_rationale_remaining.md) | `체계 §0.2.1` · `체계 §1.4` · `체계 §4.2` · `체계 §4.2.1` · `체계 §4.2.2` · 결정 지도 |
 | 2026-08-06 | `v8.13` | [읽기 범위의 **기본값**을 「전부」로 뒤집었다](Changelog/change_log_2026-08-06_v8.13_read_scope_default.md) | 진입점 §1(표 · 주석) |
 | 2026-08-06 | `v8.12` | [진입점에 「판정할 때」를 열고, 낡은 요약 셋을 걷었다](Changelog/change_log_2026-08-06_v8.12_entry_point_read_scope.md) | 진입점(머리글 표 · §1 · §2 · §3) · `체계 §5.2`(잘못된 인용 정정) |

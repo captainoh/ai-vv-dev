@@ -24,7 +24,7 @@ source:
 값은 `scripts/check_docs.py` 의 기본값과 `<root>/.doccheck.json` 이 갖는다.
 
 **여기 수치를 박으면 반드시 검사기와 갈라진다**(작업 원칙 `[21]`).
-이 문서가 정하는 것은 **래칫**이라는 방식뿐이다 — 목표치가 아니라 **분포의 90분위 근처**에 두어
+이 설계가 정하는 것은 **래칫**이라는 방식뿐이다 — 목표치가 아니라 **분포의 90분위 근처**에 두어
 가장 나쁜 것만 잡고, 문서가 나아지면 다시 재서 조인다.
 
 ### 5.1 `.doccheck.json` — 무엇을 담고 어디에 두나
@@ -152,7 +152,7 @@ source:
 | **착수 시점**의 대안·판단 | [`ADR-0007`](../../Decisions/0007_rule_monitoring_kickoff.md) — 2026-08-06 에 계획서 §3 에서 옮겼다 |
 | 언제 무엇을 했나 | [진척](../../Implementation/rule_monitoring/Work_Task.md) |
 | 측정 원본 | [answer_format_readability](../../Analysis/answer_format_readability.md) |
-| 검사 코드별 규격 | [문서 관리 체계](../../documentation_system/README.md) SDD §4.6 |
+| 검사 코드별 규격 | [문서 관리 체계](../../documentation_system/README.md) 체계 §4.6 |
 
 **「판단」이 통째로 밖에 있는 것은 아니다.** 체계 §3.0 이 `SDD` 의 답하는 질문을
 *"지금 어떤 구조인가 · **판단내용**"* 으로 정한다 — **지금 이 구조를 고른 근거와 버린 대안은 여기 있다**

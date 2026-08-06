@@ -376,7 +376,9 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
             in_code = not in_code
             continue
         # 🔴 기호 «정의» 는 그 문구 다음 줄에 온다 — 같은 줄만 보면 오탐이 난다(실측 3건)
-        if any(k in line for k in ("이 문서가 쓰는 기호", "표기 규칙", "기호를 쓰면")):
+        # 🔴 주어를 넣지 않는다 — 「이 문서가/이 설계가/이 파일이 쓰는 기호」가 다 같은 자리다.
+        #    2026-08-06 에 문서가 주어를 바꾸자 예외가 조용히 깨졌다(SDD 분할).
+        if any(k in line for k in ("쓰는 기호", "표기 규칙", "기호를 쓰면")):
             symdef = 4
         elif symdef:
             symdef -= 1

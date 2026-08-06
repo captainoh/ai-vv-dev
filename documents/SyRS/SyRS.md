@@ -34,7 +34,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | `profiles/` (6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14) |
 | [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14) · 수동 잔여 안내(SR-16) |
 | [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>**그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
-| [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) §1~§3 | **규칙 준수 감시**의 요구와 `boundary` (SR-27·28 · SR-30~32).<br>그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다 |
+| [`ADR-0007`](../Decisions/0007_rule_monitoring_kickoff.md) | **규칙 준수 감시**의 요구와 `boundary` (SR-27·28 · SR-30~32).<br>그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다.<br>**원천은 2026-08-06 에 계획서 §1·§3 에서 `Decisions/` 로 옮겨졌다**(체계 v8.22) — 계획서는 갱신형이라 덮어써진다 |
 | **사용자 요구 (2026-08-01 세션)** | **작업 절차 감시** — 순서(SR-33) · 관련 파일 짚기(SR-34) · ~~문서↔코드 정합성(SR-35)~~.<br>**모아 옮긴 것이 아니라 새로 제시된 요구다** — 이 표의 다른 행과 성격이 다르다.<br>**`SR-35` 는 2026-08-03 에 `SR-31` 로 통합됐다** — 원천 기록은 그대로 두고 취소선만 그었다 |
 | `skills/` (9개) · [`Guide/workflow`](../Guide/workflow.md) §5.1 | **되풀이 절차의 skill 화** (SR-36).<br>**실물이 9개인데 요구가 한 줄도 없었다** — 그래서 스킬을 고친 기록이 **감시 층 폴더에 얹혔다**. 체계 **v7.22** 의 배치 재검토가 그 진단이며, [skill_layer_design](../System_Design/skill_layer_design.md) 이 짝 설계다 |
 

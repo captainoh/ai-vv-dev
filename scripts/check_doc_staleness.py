@@ -251,6 +251,12 @@ def _print_report(f: dict) -> None:
         print(f"  ✗ MISSING   {doc}\n              ← 근거 없음: {s} (경로 오타 또는 삭제)")
     for doc, s in f["untracked"]:
         print(f"  · UNTRACKED {doc} ← {s} (기준선에 없음: --update 로 등록)")
+    if f["stale"]:
+        # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다(체계 §6).
+        # 개별 줄마다가 아니라 블록 한 번인 이유도 같다.
+        print("\n  🔴 볼 것이 둘이다 — «본문» 과 «source:».")
+        print("     같은 문서가 되풀이 뜨면 근거가 잘못 걸렸을 수 있다.")
+        print("     근거를 잘못 걸면 검사기는 침묵하지 않고 «성실하게 틀린 답» 을 계속 낸다.")
 
 
 def main() -> int:

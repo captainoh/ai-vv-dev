@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-06 | `v8.17` | [`STALE` 이 「`source:` 도 보라」고 함께 말한다](Changelog/change_log_2026-08-06_v8.17_stale_asks_about_source.md) | `체계 §4.4` · `SDD` §4.2 · `scripts/check_doc_staleness.py` |
 | 2026-08-06 | `v8.16` | [짝 문서의 낡은 포인터 둘을 고치고 변경이력을 색인으로 넘겼다](Changelog/change_log_2026-08-06_v8.16_pair_doc_pointers_and_changelog.md) | 짝 문서(머리글 표 · `source:` · 변경이력 구역) |
 | 2026-08-06 | `v8.15` | [진입점의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-06_v8.15_entry_point_rationale.md) | 진입점(머리글 · §1 주석 · §3 · 용어 요약표) · 결정 지도 |
 | 2026-08-06 | `v8.14` | [나머지 규칙 파일의 결정 근거를 `Decisions/` 로 뽑았다](Changelog/change_log_2026-08-06_v8.14_extract_rationale_remaining.md) | `체계 §0.2.1` · `체계 §1.4` · `체계 §4.2` · `체계 §4.2.1` · `체계 §4.2.2` · 결정 지도 |

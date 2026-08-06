@@ -107,24 +107,36 @@ class TestTurnScope(unittest.TestCase):
         self.assertEqual(H.edited_paths(Path("/does/not/exist.jsonl")), [])
 
 
-class TestPlanDoc(unittest.TestCase):
-    """계획 문서 판정 — 이름 규칙이 먼저, 없으면 frontmatter (SDD §3.3)."""
+class TestUpfrontDoc(unittest.TestCase):
+    """앞 문서화 판정 — 이름 규칙이 먼저, 없으면 frontmatter (SDD §3.3)."""
 
     def test_by_name(self):
-        self.assertTrue(H.is_plan_doc("/x/documents/Works/a/implementation_plan.md"))
+        self.assertTrue(H.is_upfront_doc("/x/documents/Works/a/implementation_plan.md"))
 
     def test_by_frontmatter_type(self):
         with TempRepo() as r:
             f = r.doc("documents/x.md", "본문\n", type_="plan", status="draft")
-            self.assertTrue(H.is_plan_doc(str(f)))
+            self.assertTrue(H.is_upfront_doc(str(f)))
 
-    def test_plain_doc_is_not_a_plan(self):
-        with TempRepo() as r:
-            f = r.doc("documents/x.md", "본문\n")
-            self.assertFalse(H.is_plan_doc(str(f)))
+    def test_syrs_and_sdd_count(self):
+        """🔴 2026-08-06 실발화 오탐 — `plan` 만 세다가 «위쪽» 앞 문서화를 0점으로 봤다.
 
-    def test_non_md_is_not_a_plan(self):
-        self.assertFalse(H.is_plan_doc("/x/src/implementation_plan.py"))
+        `[27]` (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다.
+        """
+        for t in ("syrs", "sdd"):
+            with self.subTest(type=t), TempRepo() as r:
+                f = r.doc("documents/x.md", "본문\n", type_=t, status="draft")
+                self.assertTrue(H.is_upfront_doc(str(f)))
+
+    def test_plain_doc_is_not_upfront(self):
+        """넓힌 것이 «아무 문서나» 로 새지 않았는가 — 넓힘의 값을 지키는 시험이다."""
+        for t in ("guide", "reference", "log", "decision"):
+            with self.subTest(type=t), TempRepo() as r:
+                f = r.doc("documents/x.md", "본문\n", type_=t)
+                self.assertFalse(H.is_upfront_doc(str(f)))
+
+    def test_non_md_is_not_upfront(self):
+        self.assertFalse(H.is_upfront_doc("/x/src/implementation_plan.py"))
 
 
 class TestOrderViolation(unittest.TestCase):
@@ -138,6 +150,23 @@ class TestOrderViolation(unittest.TestCase):
 
     def test_docs_only_is_not_the_target(self):
         self.assertFalse(H.order_violation(["/x/documents/a.md", "/x/documents/b.md"]))
+
+    def test_syrs_then_sdd_then_code_is_fine(self):
+        """🔴 2026-08-06 실발화 재현 — 이 순서가 위반으로 읽혔다.
+
+        `SR-40` 을 만든 세션이 요구 → 설계 → 코드로 갔는데, 앞의 둘이 `.md` 인데
+        `plan` 이 아니라 **셈에 들지 않고 그대로 지나쳤다.**
+        """
+        with TempRepo() as r:
+            syrs = r.doc("documents/SyRS/SyRS.md", "본문\n", type_="syrs")
+            sdd = r.doc("documents/System_Design/d.md", "본문\n", type_="sdd")
+            self.assertFalse(H.order_violation([str(syrs), str(sdd), "/x/hooks/a.py"]))
+
+    def test_non_upfront_doc_first_is_still_a_violation(self):
+        """넓혔어도 «아무 문서나» 로는 면제되지 않는다."""
+        with TempRepo() as r:
+            g = r.doc("documents/Guide/g.md", "본문\n", type_="guide")
+            self.assertTrue(H.order_violation([str(g), "/x/hooks/a.py"]))
 
     def test_ignored_paths_do_not_trigger(self):
         """🔴 2026-08-04 시험 fixture 결함 — `scratchpad` 를 계획서 자리로 썼다가

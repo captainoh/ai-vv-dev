@@ -136,8 +136,18 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
 
 
-def is_plan_doc(path: str) -> bool:
-    """계획 문서인가 — 이름 규칙이 먼저고, 아니면 frontmatter 의 type 을 본다(SDD §3.3)."""
+# 🔴 «앞 문서화» 로 세는 type — 2026-08-06 에 plan 하나에서 셋으로 넓혔다(SDD §3.3).
+#    실발화 오탐: SyRS → SDD → 코드 순으로 간 세션이 위반으로 읽혔다.
+#    앞의 둘이 .md 인데 plan 이 아니라 셈에 들지 않고 그대로 지나쳤기 때문이다.
+#    작업 원칙 [27] (1) 이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다 —
+#    요구를 등재하고 설계를 쓰는 것은 계획서보다 «위쪽» 앞 문서화다.
+#    되돌리기 — 이 집합을 {"plan"} 으로 되돌린다.
+#    mrs·ocd 는 넣지 않았다 — 코드 작업의 앞 문서화로 쓰인 실측이 없다.
+UPFRONT_TYPES = {"plan", "syrs", "sdd"}
+
+
+def is_upfront_doc(path: str) -> bool:
+    """«앞 문서화» 문서인가 — 이름 규칙이 먼저고, 아니면 frontmatter 의 type 을 본다(SDD §3.3)."""
     if path.endswith("implementation_plan.md"):
         return True
     if not path.endswith(".md"):
@@ -150,7 +160,8 @@ def is_plan_doc(path: str) -> bool:
                 line = fh.readline()
                 if not line or line.strip() == "---":
                     return False
-                if line.strip().replace(" ", "") == "type:plan":
+                v = line.strip().replace(" ", "")
+                if v.startswith("type:") and v[5:] in UPFRONT_TYPES:
                     return True
     except OSError:
         pass
@@ -158,7 +169,7 @@ def is_plan_doc(path: str) -> bool:
 
 
 def order_violation(paths: list[str]) -> bool:
-    """«문서 아닌» 첫 편집보다 계획 문서가 앞섰는가 — 아니면 True (SR-33).
+    """«문서 아닌» 첫 편집보다 앞 문서화가 앞섰는가 — 아니면 True (SR-33).
 
     🔴 분류 전 «원본 순서» 를 본다. classify() 는 세 리스트로 가르며 전역 순서를 버린다.
     🔴 범위는 «세션 전체» 다 — 작업 원칙 [27] 이 묻는 것은 "이 작업에 계획서를 썼나" 이고,
@@ -167,8 +178,8 @@ def order_violation(paths: list[str]) -> bool:
     for p in paths:
         if any(k.replace("\\", "/") in p for k in IGNORE_PARTS):
             continue
-        if is_plan_doc(p):
-            return False                           # 계획서가 먼저다 — 순서를 지켰다
+        if is_upfront_doc(p):
+            return False                           # 앞 문서화가 먼저다 — 순서를 지켰다
         if not p.endswith(".md"):
             return True                            # 문서 아닌 편집이 먼저다
     return False                                   # 문서만 고쳤다 — 이 규칙의 대상이 아니다

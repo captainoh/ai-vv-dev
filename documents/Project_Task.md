@@ -47,6 +47,8 @@ status: reviewed
 
 ## 3. 완료
 
+- **2026-08-06 (52차)** **`SDD` ↔ 계획서 경계를 「시간축」으로 다시 그었다**(v8.19) — 🔴 **규격이 네 자리에서 갈려 있었고 하나는 정면 모순**(체계 §3.0 「판단내용」 ↔ 체계 §3.3 「결정 이유 안 씀」) · 종전 축 「구조 vs 순서」는 **둘 다 갱신형이고 둘 다 「지금」을 말해** 겹쳤다 · 판정 한 줄 — *"「먼저·다음·그 뒤에」가 성립하는가"* → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.19_sdd_plan_boundary.md)
+
 - **2026-08-06 (51차)** **Unit 계획서를 좁혔다** — §6 도입 순서 **260줄**을 Feature 계획서 셋으로 · **55.6KB → 41.6KB(cap 80%)** · 목표 75% 는 **미달**(변경이력 148줄은 체계 §4.1 이 분리를 금지) · 🔴 **`grep` 전수 조사가 Feature 진척 7건이 「틀리게」 가리키던 것을 드러냈고 이관이 그것을 고쳤다** → [경위](Works/rule_monitoring_plan_narrowing/walkthrough.md)
 
 - **2026-08-06 (50차)** **감시 층을 `<Unit>/<Feature>` 두 단으로 갈랐다** — `Work_Task.md` **129.3KB(cap 2.5배)** → Feature 6개 · **전부 cap 안**(최대 68%) · 구조 대조 6항목 전부 일치 · **옛 `Phase NN` 번호를 그대로 두고** Unit 층 대응표가 잇는다 · 🔴 **약 3분의 1이 `Works/` 성격이었으나 소급하지 않았다**(`spec_layer`) → [경위](Works/rule_monitoring_feature_split/walkthrough.md)

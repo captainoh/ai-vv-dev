@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-06 | `v8.19` | [`SDD` ↔ 계획서 경계를 **시간축**으로 다시 그었다](Changelog/change_log_2026-08-06_v8.19_sdd_plan_boundary.md) | `체계 §3.0` · `체계 §3.3` · `체계 §3.3.1` · `체계 §3.13` |
 | 2026-08-06 | `v8.18` | [`type: index` 신설 · 색인을 `log` 에서 떼어냈다](Changelog/change_log_2026-08-06_v8.18_index_doc_type.md) | `체계 §4.2` · `체계 §4.2.2` · `체계 §5.2` · `체계 §3.14` · `scripts/check_docs.py` |
 | 2026-08-06 | `v8.17` | [`STALE` 이 「`source:` 도 보라」고 함께 말한다](Changelog/change_log_2026-08-06_v8.17_stale_asks_about_source.md) | `체계 §4.4` · `SDD` §4.2 · `scripts/check_doc_staleness.py` |
 | 2026-08-06 | `v8.16` | [짝 문서의 낡은 포인터 둘을 고치고 변경이력을 색인으로 넘겼다](Changelog/change_log_2026-08-06_v8.16_pair_doc_pointers_and_changelog.md) | 짝 문서(머리글 표 · `source:` · 변경이력 구역) |

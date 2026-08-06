@@ -168,21 +168,22 @@ def is_upfront_doc(path: str) -> bool:
     return False
 
 
-def order_violation(paths: list[str]) -> bool:
-    """«문서 아닌» 첫 편집보다 앞 문서화가 앞섰는가 — 아니면 True (SR-33).
+def missing_upfront_doc(paths: list[str]) -> bool:
+    """이 세션에 앞 문서화가 «하나도» 없는가 — 있으면 False (SR-33).
 
-    🔴 분류 전 «원본 순서» 를 본다. classify() 는 세 리스트로 가르며 전역 순서를 버린다.
-    🔴 범위는 «세션 전체» 다 — 작업 원칙 [27] 이 묻는 것은 "이 작업에 계획서를 썼나" 이고,
-       발화 여부(문턱)를 재는 «이 턴» 범위와 다르다(SDD §3.3).
+    🔴 2026-08-06 에 «순서» 를 버렸다(SDD §3.3). 종전은 "첫 문서 아닌 편집 이전에 있었나" 였다.
+       실측에서 한 세션 166건 중 첫 코드 편집이 50번째였고 그 앞 49건은 «다른 작업» 이었다 —
+       한 대화에 작업이 여럿 이어지면 「첫 편집」은 몇 시간 전 일이라 판정이 성립하지 않는다.
+       잡으려는 것(앞 문서화가 «전혀 없이» 코드부터 간 세션)은 그대로 잡힌다.
+       되돌리기 — 순서를 다시 보려면 이 루프를 "upfront 면 False / non-md 면 True" 로 되돌린다.
+    🔴 범위는 «세션 전체» 다 — 발화 여부(문턱)를 재는 «이 턴» 범위와 다르다(SDD §3.3).
     """
     for p in paths:
         if any(k.replace("\\", "/") in p for k in IGNORE_PARTS):
             continue
         if is_upfront_doc(p):
-            return False                           # 앞 문서화가 먼저다 — 순서를 지켰다
-        if not p.endswith(".md"):
-            return True                            # 문서 아닌 편집이 먼저다
-    return False                                   # 문서만 고쳤다 — 이 규칙의 대상이 아니다
+            return False                           # 어디서든 적었다 — 이 규칙의 대상이 아니다
+    return True
 
 
 def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None) -> int:
@@ -202,8 +203,9 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None) -> int
     say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
     say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
     # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다(SDD §3.3)
-    if all_paths and order_violation(all_paths):
-        say("  · 이 세션은 «앞 문서화» 없이 시작했다 — 작업 원칙 [27] (1).")
+    if all_paths and missing_upfront_doc(all_paths):
+        # 🔴 「시작했다」로 쓰지 않는다 — 순서를 버렸으므로 그 낱말은 이제 사실이 아니다(SDD §3.3)
+        say("  · 이 세션에 «앞 문서화» 가 하나도 없다 — 작업 원칙 [27] (1).")
     return 2                                       # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 

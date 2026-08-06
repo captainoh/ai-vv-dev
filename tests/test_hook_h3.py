@@ -139,40 +139,60 @@ class TestUpfrontDoc(unittest.TestCase):
         self.assertFalse(H.is_upfront_doc("/x/src/implementation_plan.py"))
 
 
-class TestOrderViolation(unittest.TestCase):
-    """작업 순서 (`SR-33`) — 범위는 «세션 전체» 다."""
+class TestMissingUpfrontDoc(unittest.TestCase):
+    """앞 문서화 판정 (`SR-33`) — 범위는 «세션 전체» 다.
 
-    def test_code_first_is_a_violation(self):
-        self.assertTrue(H.order_violation(["/x/src/a.py", "/x/documents/p/implementation_plan.md"]))
+    🔴 2026-08-06 에 «순서» 를 버렸다(SDD §3.3). 아래 두 시험이 그 전환을 굳힌다 —
+       `test_plan_after_code_is_fine` 은 종전 규칙에서 «위반» 이던 것이다.
+    """
+
+    def test_no_upfront_doc_at_all(self):
+        self.assertTrue(H.missing_upfront_doc(["/x/src/a.py", "/x/documents/a.md"]))
 
     def test_plan_first_is_fine(self):
-        self.assertFalse(H.order_violation(["/x/documents/p/implementation_plan.md", "/x/src/a.py"]))
+        self.assertFalse(
+            H.missing_upfront_doc(["/x/documents/p/implementation_plan.md", "/x/src/a.py"]))
+
+    def test_plan_after_code_is_fine(self):
+        """🔴 종전 규칙에서는 «위반» 이었다 — 순서를 버린 것이 여기서 드러난다."""
+        self.assertFalse(
+            H.missing_upfront_doc(["/x/src/a.py", "/x/documents/p/implementation_plan.md"]))
 
     def test_docs_only_is_not_the_target(self):
-        self.assertFalse(H.order_violation(["/x/documents/a.md", "/x/documents/b.md"]))
+        """앞 문서화가 없으면 True 지만, `mode_stop` 이 문턱에서 먼저 침묵시킨다."""
+        self.assertTrue(H.missing_upfront_doc(["/x/documents/a.md", "/x/documents/b.md"]))
 
-    def test_syrs_then_sdd_then_code_is_fine(self):
-        """🔴 2026-08-06 실발화 재현 — 이 순서가 위반으로 읽혔다.
-
-        `SR-40` 을 만든 세션이 요구 → 설계 → 코드로 갔는데, 앞의 둘이 `.md` 인데
-        `plan` 이 아니라 **셈에 들지 않고 그대로 지나쳤다.**
-        """
+    def test_syrs_and_sdd_count(self):
+        """🔴 2026-08-06 실발화 ① 재현 — 요구 → 설계 → 코드가 위반으로 읽혔다."""
         with TempRepo() as r:
             syrs = r.doc("documents/SyRS/SyRS.md", "본문\n", type_="syrs")
             sdd = r.doc("documents/System_Design/d.md", "본문\n", type_="sdd")
-            self.assertFalse(H.order_violation([str(syrs), str(sdd), "/x/hooks/a.py"]))
+            self.assertFalse(H.missing_upfront_doc([str(syrs), str(sdd), "/x/hooks/a.py"]))
 
-    def test_non_upfront_doc_first_is_still_a_violation(self):
-        """넓혔어도 «아무 문서나» 로는 면제되지 않는다."""
+    def test_long_session_with_several_works(self):
+        """🔴 2026-08-06 실발화 ② 재현 — 한 세션에 작업이 여럿이었다.
+
+        실측 166건 중 **첫 코드 편집이 50번째**였고 그 앞 49건은 «다른 작업» 의 문서였다.
+        합성 fixture 가 3건이라 잡히지 않았던 결함이다 — 길이가 만드는 것은 짧은 목록에
+        재현되지 않는다.
+        """
+        with TempRepo() as r:
+            plain = r.doc("documents/Guide/g.md", "본문\n", type_="guide")
+            plan = r.doc("documents/W/implementation_plan.md", "본문\n", type_="plan")
+            paths = [str(plain)] * 49 + ["/x/scripts/a.py"] + [str(plan)] + ["/x/hooks/b.py"]
+            self.assertFalse(H.missing_upfront_doc(paths))
+
+    def test_non_upfront_doc_alone_is_not_enough(self):
+        """«아무 문서나» 로는 면제되지 않는다 — 이 시험이 넓힘의 값을 지킨다."""
         with TempRepo() as r:
             g = r.doc("documents/Guide/g.md", "본문\n", type_="guide")
-            self.assertTrue(H.order_violation([str(g), "/x/hooks/a.py"]))
+            self.assertTrue(H.missing_upfront_doc([str(g), "/x/hooks/a.py"]))
 
-    def test_ignored_paths_do_not_trigger(self):
+    def test_ignored_paths_do_not_count(self):
         """🔴 2026-08-04 시험 fixture 결함 — `scratchpad` 를 계획서 자리로 썼다가
         `IGNORE_PARTS` 에 걸려 «계획서 먼저» 시나리오가 거짓 실패했다."""
-        self.assertFalse(H.order_violation(["/x/scratchpad/t.py",
-                                            "/x/documents/p/implementation_plan.md"]))
+        self.assertFalse(H.missing_upfront_doc(["/x/scratchpad/t.py",
+                                                "/x/documents/p/implementation_plan.md"]))
 
 
 class TestModeStop(unittest.TestCase):
@@ -235,12 +255,18 @@ class TestModeStop(unittest.TestCase):
                        + ["/x/documents/a.md"])
         self.assertEqual(self._stop(g, {})[0], 2)
 
-    def test_order_line_is_added_only_when_violated(self):
-        """순서 위반 한 줄은 «세션 전체» 로 판정한다(SDD §3.3)."""
+    def test_upfront_line_is_added_only_when_missing(self):
+        """앞 문서화 한 줄은 «세션 전체» 로 판정한다(SDD §3.3).
+
+        🔴 2026-08-06 에 순서를 버렸다 — `code_first` 는 이제 **덧붙지 않는다.**
+           종전 시험은 그것을 «위반» 으로 굳히고 있었다.
+        """
         g = self._g(H.MIN_NONDOC_EDITS)
+        none_at_all = ["/x/src/a.py", "/x/documents/plain.md"]
         code_first = ["/x/src/a.py", "/x/documents/p/implementation_plan.md"]
         plan_first = ["/x/documents/p/implementation_plan.md", "/x/src/a.py"]
-        self.assertIn("[27]", self._stop(g, {}, code_first)[1])
+        self.assertIn("[27]", self._stop(g, {}, none_at_all)[1])
+        self.assertNotIn("[27]", self._stop(g, {}, code_first)[1])
         self.assertNotIn("[27]", self._stop(g, {}, plan_first)[1])
 
 

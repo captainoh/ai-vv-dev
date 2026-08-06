@@ -43,16 +43,16 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/rule_monitoring/answer_checker/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a"
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45"
   },
   "documents/Implementation/rule_monitoring/doc_checker/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a"
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45"
   },
   "documents/Implementation/rule_monitoring/hooks/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a"
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a",
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45",
     "documents/documentation_system/README.md": "2b462325a74ad4ad6108f780080589890b5ba4b06deae16dd0ba2c2b65815359",
     "scripts/check_docs.py": "4ffb323d9cb050a9ccd898df3bfe6fc187496bea6be6abe3879ed806adc903ae",
     "skills/doc-work/SKILL.md": "4ca1b2050cafe807aea905ff902643e3a80400589b768432e4302dacfbd6a755",
@@ -61,13 +61,13 @@
     "documents/Reference/claude_structure.md": "be8015fec2bcbc750782bfa47c0f58e62f278841890dff42ba518da32d5f4b0d"
   },
   "documents/Implementation/rule_monitoring/regression_tests/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a"
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a"
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45"
   },
   "documents/Implementation/rule_monitoring/spec_layer/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a"
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45"
   },
   "documents/Integration_Test/Integration_Test.md": {
     "tests/": "0b7e3045738c22fae83b1f477893447f30fe8cf4063a720c4bf5a5b9e672a3db"
@@ -108,7 +108,7 @@
     "documents/Guide/workflow.md": "25205f8ebe71f3d7a815130e8c5377a87006ce5dcec6f394aa99a3ff88180862"
   },
   "documents/Works/sdd_rule_monitoring_split/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring_design.md": "5a1616191951be9f9811e01ccaad8af033fd645a4a678a5e72a8534b50973a9a",
+    "documents/System_Design/rule_monitoring_design.md": "a106278270f176b1d69e3c3448e3a9f5e9f642acccfff8e9daad9ca844d7ed45",
     "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af"
   },
   "documents/documentation_system/templates.md": {

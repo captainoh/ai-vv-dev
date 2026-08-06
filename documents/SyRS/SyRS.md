@@ -236,7 +236,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-37** 세션 시작       | 🟢  | `H1` — `hooks.json`(도달 확인)                                                                                                                                           |
 | **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`                                                                                                                                                  |
 | **SR-39** 답변 가독성     | 🟡  | `check_answer.py` — hook `H5` **1단(알림형)** · **`--log` 는 option 이라 기본은 안 남는다** |
-| **SR-40** 문서 신설       | 🔴  | **미충족** — 설계만 있다([SDD](../System_Design/rule_monitoring_design.md) §3.7). `H2` 확장으로 이행한다 |
+| **SR-40** 문서 신설       | 🟢  | `doc_check_notice.py` — hook `H2` 확장([SDD](../System_Design/rule_monitoring_design.md) §3.7). **실전 확인 통과**(2026-08-06 · `ADR-0008` 생성 때 발화) |
 
 > **`SR-35` 가 비워 둔 자리는 「목록이 낡는 것」이다** (2026-08-03 실측).
 > 한 세션에서 셋이 나왔다 — 새 검사기를 만들었는데 체계 §4.4·`documents/README.md`·`CLAUDE.md` 의

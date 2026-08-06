@@ -26,6 +26,8 @@ source:
 - 🟢 검사 **E·F·W·L·R·D 계열** — 전수 목록은 체계 §4.6 이 갖는다
 - 🟢 `--all-roots` — subtree 흡수 저장소의 문서까지(체계 §1.2)
 - 🟢 `--file` — hook `H2` 가 그 파일 하나만 본다
+  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [SDD](../../../System_Design/rule_monitoring_design.md) §2.3).
+    **검사기는 git 을 모른다** — 판정은 부르는 쪽이 넘긴다
 - 🟡 임계값은 **저장소마다 다르다** — `<root>/.doccheck.json`
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
@@ -104,6 +106,9 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-06 (2차)** — §1 에 `is_new` 를 적었다. **박제 문서가 서식 검사를 통째로 면제받던
+  구멍**을 신설 시점에만 닫는다. 경위는 [Phase 49](../hooks/Work_Task.md) 가 갖는다.
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).

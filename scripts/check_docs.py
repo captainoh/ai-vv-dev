@@ -162,6 +162,10 @@ class Doc:
     in_changelog: list[bool] = field(default_factory=list)   # 줄별: 변경이력 구역인가 (명세 2)
     frontmatter: dict[str, str] = field(default_factory=dict)
     fm_end: int = 0
+    # 🔴 «방금 만들어진 문서인가» — 검사기가 «판정하지 않고» 넘겨받는다(SDD §2.3).
+    #    git 을 여기서 부르면 순수 상태 검사기가 아니게 되어 저장소 밖·시험 fixture 에서 못 돈다.
+    #    신규 판정은 hook 이 이미 갖고 있다(SDD §3.7).
+    is_new: bool = False
 
     @property
     def name(self) -> str:
@@ -185,7 +189,14 @@ class Doc:
 
         박제와 누적 모두 '기존 줄 불변'이다 (체계 §5).
         누적형의 '머리글 표'(갱신 구역)는 이 근사에서 빠진다 — 모듈 docstring 의 한계 참조.
+
+        🔴 신설은 예외다 (2026-08-06 · SDD §2.3). 면제 논리는 "고칠 수 없으니 소음" 인데
+           방금 쓰는 중인 문서는 고칠 수 있고, 그 문서 «전체가 손대는 중» 이라
+           체계 §0.1 의 「손댈 때 함께」가 그대로 걸린다.
+           실측: 갓 만든 ADR(type: decision)이 「문제 없음」인데 원문자가 11건 있었다.
         """
+        if self.is_new:
+            return False
         return self.lifecycle in (FROZEN, APPEND)
 
 
@@ -1071,15 +1082,20 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
 
 # ── 실행 ───────────────────────────────────────────────────────
 
-def run_one(root: Path, target: Path, th: Thresholds | None = None) -> list[Finding]:
+def run_one(root: Path, target: Path, th: Thresholds | None = None,
+            is_new: bool = False) -> list[Finding]:
     """파일 하나만 검사한다 — `PostToolUse` hook 이 방금 고친 문서를 즉시 보기 위한 것.
 
     🔴 저장소 단위 검사(W4 closed 누락 · D1 빈 폴더)는 **뺀다.**
        한 파일만 보고는 판정할 수 없고, 억지로 넣으면 파일을 고칠 때마다
        무관한 경고가 따라붙어 «경보 피로»가 된다.
+
+    is_new — 방금 «만들어진» 문서인가. 참이면 박제·누적 면제를 끈다(SDD §2.3).
+       판정은 부르는 쪽이 한다 — 이 함수는 git 을 모른다.
     """
     th = th or Thresholds()
     doc = load(target, root)
+    doc.is_new = is_new
     out: list[Finding] = []
     out += check_fence(doc)
     out += check_tables(doc)

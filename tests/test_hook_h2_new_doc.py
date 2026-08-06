@@ -175,6 +175,46 @@ class TestMain(unittest.TestCase):
             self.assertEqual(err, "")
 
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
+    def test_new_frozen_doc_gets_format_warnings(self):
+        """🔴 2026-08-06 — 박제 문서는 `W2`·`W9` 를 통째로 면제받는다.
+
+        갓 만든 `ADR-0008`(`type: decision`)이 「문제 없음」이었는데 원문자가 11건 있었다.
+        면제 논리(*"고칠 수 없으니 소음"*)가 **신설에는 성립하지 않는다**(SDD §2.3).
+        """
+        with TempRepo() as r:
+            git(r.root, "init", "-q")
+            f = r.doc("documents/Decisions/0001_x.md", "① 첫 단계\n", type_="decision")
+            rc, err = self.run_hook({"tool_name": "Write", "cwd": str(r.root),
+                                     "tool_input": {"file_path": str(f)}})
+            self.assertEqual(rc, 2)
+            self.assertIn("W2", err)
+
+    @unittest.skipUnless(HAS_GIT, "git 이 없다")
+    def test_tracked_frozen_doc_stays_exempt(self):
+        """🔴 면제를 «없앤» 것이 아니라 신설에만 끈 것이다 — 이 시험이 그 선을 지킨다."""
+        with TempRepo() as r:
+            git(r.root, "init", "-q")
+            f = r.doc("documents/Decisions/0001_x.md", "① 첫 단계\n", type_="decision")
+            git(r.root, "add", "documents/Decisions/0001_x.md")
+            rc, err = self.run_hook({"tool_name": "Edit", "cwd": str(r.root),
+                                     "tool_input": {"file_path": str(f)}})
+            self.assertEqual(rc, 0)
+            self.assertEqual(err, "")
+
+    @unittest.skipUnless(HAS_GIT, "git 이 없다")
+    def test_new_doc_does_not_get_density_warnings(self):
+        """`W5`~`W7`·`R1` 은 신설이어도 내지 않는다 — 좁게 시작한다(체계 §4.5.5)."""
+        with TempRepo() as r:
+            git(r.root, "init", "-q")
+            body = "**아주** **강조가** **많은** **줄이다** — §4 를 본다\n" * 6
+            f = r.doc("documents/Guide/dense.md", body)
+            _, err = self.run_hook({"tool_name": "Write", "cwd": str(r.root),
+                                    "tool_input": {"file_path": str(f)}})
+            for code in ("W5", "W6", "W7", "R1"):
+                with self.subTest(code=code):
+                    self.assertNotIn(f"[{code}]", err)
+
+    @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_notice_and_findings_come_together(self):
         """🔴 같은 파일이다 — 두 번 말하지 않는다."""
         with TempRepo() as r:

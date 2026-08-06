@@ -51,6 +51,15 @@ DOCS_DIR = "documents"
 # 되먹일 코드 — 위 docstring 의 판단을 여기 한 곳에 둔다
 FEEDBACK_PREFIX = ("E", "F", "L")
 
+# 🔴 신설일 때만 더 내는 것 (2026-08-06 · SDD §3.7).
+#    평소에는 W* 를 통째로 삼키지만, 방금 만든 문서는 셋이 다르다 —
+#    (1) 방금 쓴 줄이라 그 자리에서 3초면 고친다
+#    (2) 그 문서 «전체가 손대는 중» 이라 「손댈 때 함께」의 미룰 「나중」이 없다
+#    (3) 저장소에 W9 27건·W2 29건이 이미 있어 새것이 기준선에 묻힌다
+#    W5~W7(밀도·폭)은 넣지 않는다 — 글을 다 쓴 뒤에야 판정이 뜻을 갖는다.
+#    R1(지칭어)도 뺐다 — 건수가 많아 한 번에 고치려다 문서 쓰기가 멈춘다.
+NEW_DOC_EXTRA = ("W2", "W9")
+
 GIT_TIMEOUT = 5          # git 이 느려도 편집을 붙잡지 않는다
 
 
@@ -157,15 +166,18 @@ def main() -> int:
     if root is None:
         return 0                                   # `documents/` 밖이면 이 체계의 대상이 아니다
 
+    # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
+    #    🔴 검사보다 «먼저» 구한다 — 신설이면 검사 집합 자체가 달라진다(SDD §2.3)
+    is_new = is_tracked(root, target) is False and not already_touched(payload, target)
+
     try:
-        findings = run_one(root, target, Thresholds.load(root, {}))
+        findings = run_one(root, target, Thresholds.load(root, {}), is_new=is_new)
     except Exception as e:
         print(f"[doc_check] 검사가 실패했으나 넘어간다: {e}", file=sys.stderr)
         findings = []                              # 🔴 환기는 검사와 «따로» 선다(SR-40)
 
-    hits = [f for f in findings if f.code.startswith(FEEDBACK_PREFIX)]
-    # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
-    is_new = is_tracked(root, target) is False and not already_touched(payload, target)
+    wanted = FEEDBACK_PREFIX + (NEW_DOC_EXTRA if is_new else ())
+    hits = [f for f in findings if f.code.startswith(wanted)]
     if not hits and not is_new:
         return 0
 
@@ -180,7 +192,8 @@ def main() -> int:
             print(f"  [{f.code}] {rel}{loc} — {f.message}", file=sys.stderr)
             if f.note:
                 print(f"           {f.note}", file=sys.stderr)
-        print("  (밀도·폭·지칭어 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)", file=sys.stderr)
+        rest = "밀도·폭·지칭어" if is_new else "밀도·폭·지칭어·표기"
+        print(f"  ({rest} 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)", file=sys.stderr)
     return 2                                       # stderr 를 모델에게 되먹인다. 파일은 그대로다
 
 

@@ -132,33 +132,51 @@ source:
 그때 **진입점을 어디 두느냐가 사슬이 이어지는지를 가른다.**
 
 ```text
-System_Design/
+documents/System_Design/
 │
-├── rule_monitoring_design.md ········ 진입점 L1   [rule_monitoring/ 의 형제]
+├── rule_monitoring_design.md ·········· 진입점 L1   [rule_monitoring/ 의 형제]
+│        절→파일 대응표 · §0 이행표
 │
-└── rule_monitoring/ ················ L1 폴더
-     ├── 00_scope.md · 04_relation.md ┈ L1 절 파일
+└── rule_monitoring/ ·················· L1 폴더
+     ├── 00_scope.md          ┐
+     ├── 03a_hook_doc.md      ├─ L1 절 파일
+     ├── 05_thresholds.md     ┘
      │
-     ├── hooks_design.md ·········· 진입점 L2   [hooks/ 의 형제]
-     │                                 ▲ 이것은 «L1 의 절 파일» 이기도 하다
-     └── hooks/ ·················· L2 폴더
-          └── 01_session_start.md ┈ L2 절 파일
+     ├── hooks_design.md ············ 진입점 L2   [hooks/ 의 형제]
+     │        절→파일 대응표              ▲
+     │                                   └─ 이것은 «L1 의 절 파일» 이기도 하다
+     └── hooks/ ···················· L2 폴더
+          ├── 01_session_start.md  ┐
+          ├── 02_post_tool.md      ├─ L2 절 파일
+          └── 03_notify.md         ┘
+
+진입점이 폴더 «안»이 아니라 «옆»에 선다. 이름은 폴더명을 물려받되 접미로 구별한다
+(hooks/ ↔ hooks_design.md) — 감시 층이 이미 쓰는 형태 그대로다.          
 ```
 
 **규칙 사정거리** — 기준 경로는 `documents/System_Design/` 이다.
 
 ```text
-┌─ RULE L2 ───────────────────────────────┐
-│ files    rule_monitoring/hooks/*.md     │
-│ then     rule_monitoring/hooks_design.md│
-└─────────────────────────────────────────┘
-                  │  L2 진입점은 «L1 절 파일» 이므로
+기준 경로: documents/System_Design/
+
+┌─ RULE L2 ────────────────────────────┐
+│ files    rule_monitoring/hooks/*.md  │   L2 절 파일이 걸린다
+│ then     rule_monitoring/hooks_desig │   ← 형제라 files 밖 → 접히지 않는다
+└──────────────────────────────────────┘
+                  │
+                  │  L2 진입점을 고치면 그것은 «L1 절 파일» 이므로
                   ▼
-┌─ RULE L1 ───────────────────────────────┐
-│ files    rule_monitoring/*.md           │
-│ exclude  rule_monitoring/*/*.md         │
-│ then     rule_monitoring_design.md      │
-└─────────────────────────────────────────┘
+┌─ RULE L1 ────────────────────────────┐
+│ files    rule_monitoring/*.md        │   1층 파일 + L2 진입점이 걸린다
+│ exclude  rule_monitoring/*/*.md      │   ← 2층 이하를 잘라 중복 발화를 막는다
+│ then     rule_monitoring_design.md   │   ← 형제라 files 밖 → 접히지 않는다
+└──────────────────────────────────────┘
+                  │
+                  ▼
+        L1 진입점 §0 이행표 · 절→파일 대응표를 본다
+
+사슬이 한 단씩 올라간다. L2 파일을 고치면 L2 진입점을 보라 하고,
+L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 보라 한다.
 ```
 
 **사전 조건 넷**

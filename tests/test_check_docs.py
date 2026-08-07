@@ -102,6 +102,52 @@ class TestCircleEmphasis(Base):
         self.assertNotIn("W9", self.find("```text\n🔴 갈래\n```\n"))
 
 
+class TestClosedWhileRunning(unittest.TestCase):
+    """`W11` §1 진행 중인데 그 작업이 끝나 있다 — 2026-08-07 신설 (체계 §3.13).
+
+    🔴 실사고를 그대로 옮긴 것이다 — 감시 층 `SDD` 분할이 끝났는데
+       `Project_Task` §1 에 「⬜ 2단계 미착수」로 남아 있었다.
+       변경 계약은 **초록불을 켰다** — `Project_Task.md` 를 함께 고치기는 했기 때문이다.
+    """
+
+    ROW = ("| **작업** | 상태 |"
+           " [진척](Works/x/Work_Task.md) |\n")
+
+    def codes(self, row: str, status: str = "closed") -> list[str]:
+        with TempRepo() as r:
+            r.doc("documents/Works/x/Work_Task.md", "본문\n", type_="plan", status=status)
+            body = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n" + row
+            r.doc("documents/Project_Task.md", body)
+            return codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+
+    def test_closed_work_in_running_section(self):
+        """사고 형태 — 진척서가 `closed` 인데 §1 에 있다."""
+        self.assertIn("W11", self.codes(self.ROW))
+
+    def test_open_work_is_clean(self):
+        """정상 — 아직 진행 중이면 아무 말도 하지 않는다."""
+        self.assertNotIn("W11", self.codes(self.ROW, status="draft"))
+
+    def test_completed_section_is_not_checked(self):
+        """🔴 §3 완료 구역은 «끝난 것이 있는 자리» 다 — 여기서 잡으면 전부 오탐이다."""
+        with TempRepo() as r:
+            r.doc("documents/Works/x/Work_Task.md", "본문\n", type_="plan", status="closed")
+            body = ("## 3. 완료\n\n"
+                    "- **2026-08-07** 끝냈다 → [진척](Works/x/Work_Task.md)\n")
+            r.doc("documents/Project_Task.md", body)
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertNotIn("W11", found)
+
+    def test_broken_link_is_left_to_e3(self):
+        """대상 파일이 없으면 침묵한다 — 깨진 링크는 `E3` 의 몫이다."""
+        row = "| **작업** | 상태 | [진척](Works/none/Work_Task.md) |\n"
+        with TempRepo() as r:
+            body = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n" + row
+            r.doc("documents/Project_Task.md", body)
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertNotIn("W11", found)
+
+
 class TestAsciiNames(Base):
     """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §4.7.1)."""
 

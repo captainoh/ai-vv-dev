@@ -93,6 +93,11 @@ def main() -> int:
     mutate("W10 무력화", "name_finding", lambda root, p: None,
            "test_check_docs.TestAsciiNames")
 
+    # (9) 「진행 중인데 끝나 있다」를 죽인다 — 변경 계약이 못 보는 자리가 다시 열린다
+    mutate("W11 무력화", "_closed_while_running",
+           lambda root, docs_dir, rel, line_no, line: [],
+           "test_check_docs.TestClosedWhileRunning")
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

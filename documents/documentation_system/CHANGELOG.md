@@ -28,6 +28,7 @@ status: reviewed
 | 2026-08-07 | `v8.26` | [진입점 §1 의 **두 「고친다」를 갈랐다**](Changelog/change_log_2026-08-07_v8.26_split_two_fix_rows.md) | 진입점 §1(어디를 볼 것인가 표 · 겹침 규칙) |
 | 2026-08-07 | `v8.25` | [짝 문서에 **공통 골격(머리글 표)** 을 넣고, 체계 §5.2 연결을 보충했다](Changelog/change_log_2026-08-07_v8.25_header_table_template.md) | `체계 §4.1.1` · 짝 문서(머리글 표 · `source:` · 공통 골격 절) |
 | 2026-08-07 | `v8.24` | [머리글 표를 **규격으로 세웠다**(체계 §4.1.1 신설)](Changelog/change_log_2026-08-07_v8.24_header_table_spec.md) | `체계 §4.1` · `체계 §4.1.1`(신설) · 결정 지도 · `ADR-DS-0013`(신설) |
+| 2026-08-07 | `6차` | [검사 W11 신설 — 진행 중인데 그 작업이 끝나 있다](Changelog/change_log_2026-08-07_6th_check_w11_closed_while_running.md) | `체계 §4.6` |
 | 2026-08-07 | `5차` | [검사 W10 신설 — 파일명·폴더명이 영문인가](Changelog/change_log_2026-08-07_5th_check_w10_ascii_names.md) | `체계 §4.6` |
 | 2026-08-06 | `v8.23` | [전수 정합성 점검에서 나온 결함 9건을 고쳤다](Changelog/change_log_2026-08-06_v8.23_consistency_audit_fixes.md) | `체계 §0` · `체계 §3` · `체계 §4` · `체계 §5` · 용어 요약표 · 부록 A · 짝 문서 |
 | 2026-08-06 | `v8.22` | [「갱신 내용」 구역을 없애고, 계획서 §1~§3 을 갈라 옮겼다](Changelog/change_log_2026-08-06_v8.22_drop_update_section.md) | `체계 §4.1` · 짝 문서 §3.1·§3.4 · `SDD` §6 · `SyRS` §0 · 계획서 2건 |

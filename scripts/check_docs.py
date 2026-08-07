@@ -563,6 +563,33 @@ TASK_SECTION = re.compile(r"^##\s+(\d+)\.")
 DATE_ITEM = re.compile(r"^\s*[-*]\s+\*\*\d{4}-\d{2}-\d{2}")
 
 
+def _closed_while_running(root: Path, docs_dir: Path,
+                          rel: str, line_no: int, line: str) -> list[Finding]:
+    """W11 §1 진행 중인데 그 작업의 진척서가 이미 `closed` 다 (체계 §3.13).
+
+    🔴 변경 계약이 «원리적으로» 못 잡는 자리다 — `work-task-updated` 는
+       `Project_Task.md` 가 이번 변경에 «들어 있는가» 만 본다.
+       완료 목록에 한 줄 더하기만 해도 만족되어, 그 옆의 진행 중 표는 안 봐도 통과한다.
+       실측(2026-08-07): 최근 40커밋 중 `Work_Task` 를 고친 18건 가운데 13건이 함께 고쳐졌다.
+    🔴 «행에 링크가 있다» 는 전제는 `W8` 이 지켜 준다 — 없으면 그쪽이 먼저 보고한다.
+    🔴 «확인하라» 이지 «틀렸다» 가 아니다 — 한 행이 여러 작업을 묶고 그중 하나만
+       끝났으면 남는 것이 옳다. 그래서 경고 등급에 머문다.
+    """
+    out: list[Finding] = []
+    for target in LINK.findall(line):
+        if not target.endswith("Work_Task.md"):
+            continue
+        f = (docs_dir / target.split("#")[0]).resolve()
+        if not f.is_file():
+            continue                       # 깨진 링크는 E3 가 본다
+        if load(f, root).frontmatter.get("status") != "closed":
+            continue
+        out.append(Finding("W11", rel, line_no,
+                           f"진행 중인데 그 작업은 끝나 있다 — {target}",
+                           "완료면 §3 으로 옮긴다. 여러 작업을 묶은 행이면 그대로 두어도 된다"))
+    return out
+
+
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
     """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23).
 
@@ -601,6 +628,8 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
             elif line.startswith("|") and "Work_Task" not in line and LINK.search(line):
                 out.append(Finding("W8", rel, i, "§1 표 행에 Work_Task 링크가 없다",
                                    "진행 중 항목은 반드시 Work_Task.md 를 링크한다 (§3.13.1)"))
+            elif line.startswith("|"):
+                out += _closed_while_running(root, docs_dir, rel, i, line)
         elif sec == 2 and DATE_ITEM.match(line):
             out.append(Finding("W8", rel, i, "§2 예정에 날짜 목록이 있다",
                                "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.12.1)"))
@@ -1180,7 +1209,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
-              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10",
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
               "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -1191,6 +1220,7 @@ CODE_DESC = {
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
     "W10": "파일명·폴더명이 영문이 아니다",
+    "W11": "진행 중인데 그 작업이 끝나 있다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
     "R1": "표지 없는 지칭어", "R2": "가리키는 절이 그 문서에 없다",
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",

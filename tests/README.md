@@ -33,6 +33,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_hook_h2_new_doc.py` | `hooks/doc_check_notice.py` — **신설 환기** | `SR-40` |
 | `test_check_docs.py` | `scripts/check_docs.py` | `SR-32` |
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
+| `test_change_contract.py` | `scripts/check_change_contract.py` — 🔴 **2건이 «빨간 채»** | `SR-30` |
 | `mutate.py` | **시험 자신** | — |
 | `helpers.py` | 경로 주입 · 합성 자료 | — |
 
@@ -59,12 +60,24 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 `mutate.py` 가 그 한 겹을 더 본다. **초록인 시험과 무언가를 지키는 시험은 다르다** —
 검사 하나를 통째로 죽였는데 시험이 그대로 통과하면 그 자리는 비어 있는 것이다.
 
+## 🔴 「빨간 채」인 시험이 있다 — 깨진 것이 아니다
+
+`test_change_contract.py` 의 **2건은 지금 실패하는 것이 정상이다**(2026-08-07 · Phase 0).
+
+| 무엇 | 값 |
+|---|---|
+| 왜 | **고치기 «전에» 현행 침묵을 굳혀 두었다.** 안 하면 나중에 *"원래 잡혔던 것 아닌가"* 를 못 가린다 |
+| 언제 초록이 되나 | 계획서 §6.7 의 (2) `content` 추가가 끝나면 |
+| 정본 | [`relation_checkers` 계획서 §6.7](../documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md) |
+
+**`expectedFailure` 를 쓰지 않았다.** 그것을 붙이면 초록으로 보여
+*"아직 안 고쳤다"* 가 화면에서 사라진다 — 빨간색이 곧 **남은 일의 표시**다.
+
 ## 아직 없는 것
 
 | 무엇 | 왜 |
 |---|---|
-| `check_change_contract.py`(`SR-30`) | 아직 안 붙였다 |
-| `check_doc_staleness.py`(`SR-34`) | 〃 |
+| `check_doc_staleness.py`(`SR-34`) | 아직 안 붙였다 |
 | `check_answer.py`(`SR-39`) | 〃 |
 | `H1`·`H4`(`SR-37`·`SR-38`) | 〃 |
 

@@ -1,6 +1,6 @@
 ---
 type: decision
-updated: 2026-08-05
+updated: 2026-08-07
 status: accepted
 ---
 
@@ -32,6 +32,7 @@ status: accepted
 | [ADR-DS-0010](ADR-DS-0010_frontmatter_value_needs_three_places.md) | frontmatter 에 값을 더하면 세 곳이 따라온다 | 체계 §4.2 |
 | [ADR-DS-0011](ADR-DS-0011_handoff_closed_at_session_start.md) | handoff 는 프로젝트마다 하나 · 시작 시점에 닫는다 | 체계 §1.4 |
 | [ADR-DS-0012](ADR-DS-0012_three_strands_and_read_scope.md) | 세 갈래로 갈랐고, 그래서 전부 읽기가 기본값이 됐다 | 진입점 §1·§3 |
+| [ADR-DS-0013](ADR-DS-0013_header_table_not_frontmatter.md) | 머리글 표는 본문에 둔다 — frontmatter 로 합치지 않는다 | 체계 §4.1.1(신설) |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.

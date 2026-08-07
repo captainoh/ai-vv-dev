@@ -74,7 +74,7 @@
     "documents/System_Design/rule_monitoring_design.md": "924136d1beb30c11e42897be0e6ccd4450914e0692d503106e584926d29f08db"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "3d5dd995396952955bf62a758ff31275a722010b97b2c06a56b7ad22b1be39cb"
+    "tests/": "2c121cf16b101cd4da2b426c8059a87694384d0677527b736d4e6fadf264299d"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",

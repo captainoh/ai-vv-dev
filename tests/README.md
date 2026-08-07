@@ -33,7 +33,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_hook_h2_new_doc.py` | `hooks/doc_check_notice.py` — **신설 환기** | `SR-40` |
 | `test_check_docs.py` | `scripts/check_docs.py` | `SR-32` |
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
-| `test_change_contract.py` | `scripts/check_change_contract.py` — 🔴 **2건이 «빨간 채»** | `SR-30` |
+| `test_change_contract.py` | `scripts/check_change_contract.py` — 공통 + **고유** 규칙 | `SR-30` |
 | `mutate.py` | **시험 자신** | — |
 | `helpers.py` | 경로 주입 · 합성 자료 | — |
 
@@ -60,18 +60,20 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 `mutate.py` 가 그 한 겹을 더 본다. **초록인 시험과 무언가를 지키는 시험은 다르다** —
 검사 하나를 통째로 죽였는데 시험이 그대로 통과하면 그 자리는 비어 있는 것이다.
 
-## 🔴 「빨간 채」인 시험이 있다 — 깨진 것이 아니다
+## 「기대된 실패」가 하나 있다 — 깨진 것이 아니다
 
-`test_change_contract.py` 의 **2건은 지금 실패하는 것이 정상이다**(2026-08-07 · Phase 0).
+`test_change_contract.py` 의 `test_entry_table_row_added` 는 **`expectedFailure`** 다.
 
 | 무엇 | 값 |
 |---|---|
-| 왜 | **고치기 «전에» 현행 침묵을 굳혀 두었다.** 안 하면 나중에 *"원래 잡혔던 것 아닌가"* 를 못 가린다 |
-| 언제 초록이 되나 | 계획서 §6.7 의 (2) `content` 추가가 끝나면 |
+| 왜 | 그 시나리오를 잡으려면 조건을 넓혀야 하는데 **발화가 3 → 14회**로 뛴다(100커밋 실측) |
+| 그래서 | **고치지 않기로 «재 보고» 판정했다.** 한계를 시험으로 남긴다 |
+| 누가 풀면 | `unexpected success` 로 알려 준다 — 그때 보통 시험으로 되돌린다 |
 | 정본 | [`relation_checkers` 계획서 §6.7](../documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md) |
 
-**`expectedFailure` 를 쓰지 않았다.** 그것을 붙이면 초록으로 보여
-*"아직 안 고쳤다"* 가 화면에서 사라진다 — 빨간색이 곧 **남은 일의 표시**다.
+> **2026-08-07 Phase 0 에서는 «빨간 채»로 들어왔다.** 고치기 전에 침묵을 굳혀 두려던 것이고,
+> 둘 중 하나는 (2) 에서 **초록이 됐다.** 남은 하나만 판정을 거쳐 `expectedFailure` 가 됐다 —
+> **빨간색은 「아직 안 함」, 기대된 실패는 「안 하기로 함」이다.**
 
 ## 아직 없는 것
 

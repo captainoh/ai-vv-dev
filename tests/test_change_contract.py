@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
 """변경 계약 `design-header-to-syrs` 의 사각지대 — 회귀 시험 (`SR-30`).
 
-🔴 **두 시험은 «빨간 채» 로 들어왔다 (2026-08-07 · Phase 0).**
-   지금 규칙은 아래 두 시나리오에서 **침묵**하며, 그것이 고치려는 결함이다.
-   고치기 «전에» 굳혀 두지 않으면 나중에 *"원래 잡혔던 것 아닌가"* 를 가릴 수 없다.
+**두 시험은 «빨간 채» 로 들어왔다가 하나만 초록이 됐다 (2026-08-07).**
 
-   | 시험 | 지금 | 고친 뒤 |
-   |---|---|---|
-   | `test_split_file_creation` | 🔴 실패 | 통과 |
-   | `test_entry_table_row_added` | 🔴 실패 | 통과 |
-   | `test_plain_design_creation` | 🟢 통과 | 통과 — **회귀 방지** |
-   | `test_body_only_edit` | 🟢 통과 | 통과 — **과잉 발화 방지** |
+   | 시험 | Phase 0 | 지금 | 무엇을 지키나 |
+   |---|:-:|:-:|---|
+   | `test_split_file_creation` | 🔴 | 🟢 | `content` 에 「진입점」을 더해 **해결** |
+   | `test_entry_table_row_added` | 🔴 | **기대된 실패** | **한계로 판정** — 아래 docstring |
+   | `test_plain_design_creation` | 🟢 | 🟢 | **회귀 방지** |
+   | `test_body_only_edit` | 🟢 | 🟢 | **과잉 발화 방지** |
 
    뒤 둘은 짝이다(`tests/README.md`) — 「잡는가」만 두면 조건을 넓히다 오탐이 늘어도 초록이다.
 
@@ -33,7 +31,22 @@ import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
 from check_change_contract import COMMON_CONTRACT, evaluate, load_rules, changed_files
 
 RULE = "design-header-to-syrs"
+SPLIT_RULE = "sdd-split-file-to-entry"          # 고유 계약 파일의 규칙(2026-08-07 신설)
+LOCAL_CONTRACT = helpers.REPO / "documents" / "change_contract.yaml"
 HAVE_GIT = shutil.which("git") is not None
+
+SYRS = """---
+type: syrs
+updated: 2026-08-07
+status: reviewed
+---
+
+# SyRS
+
+| 항목 | 내용 |
+|---|---|
+| **하위** | 설계들 |
+"""
 
 # ── 합성 문서 ────────────────────────────────────────────────────
 # 🔴 머리글 첫 행이 「진입점」이다 — 분할 파일의 실제 형태(03a_hook_doc.md 실측)
@@ -122,11 +135,19 @@ class _Repo:
         _git(self.root, "add", "-A")
         _git(self.root, "commit", "-qm", msg)
 
+    def _eval(self) -> list[dict]:
+        # 🔴 공통 + 고유 둘 다 읽는다 — 실제 실행과 같은 순서(고유가 이긴다)
+        contract = load_rules([COMMON_CONTRACT, LOCAL_CONTRACT])
+        files = changed_files(self.root, None)
+        return evaluate(self.root, contract, files, None)
+
     def fired(self) -> set[str]:
         """이번 변경에서 «깨어난» 규칙 id 집합."""
-        contract = load_rules([COMMON_CONTRACT])
-        files = changed_files(self.root, None)
-        return {r["id"] for r in evaluate(self.root, contract, files, None)}
+        return {r["id"] for r in self._eval()}
+
+    def pending(self) -> set[str]:
+        """깨어났고 **아직 안 고친 대상이 남은** 규칙 — 화면에 실제로 뜨는 것."""
+        return {r["id"] for r in self._eval() if any(not i["done"] for i in r["items"])}
 
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
@@ -146,10 +167,20 @@ class DesignHeaderToSyrs(unittest.TestCase):
             self.assertIn(RULE, r.fired(),
                           "분할 파일 신설이 잡히지 않았다 — 「진입점」 머리글이 조건 밖이다")
 
+    @unittest.expectedFailure
     def test_entry_table_row_added(self):
-        """**진입점의 이행표에 행을 더하면** 규칙이 떠야 한다.
+        """**진입점의 이행표에만** 행을 더한 변경은 **이 장치로 잡지 않는다** — 한계다.
 
-        지금은 침묵한다 — 바뀐 줄이 표 한 행뿐이라 머리글 「상위」가 blob 에 안 들어온다.
+        🔴 **고칠 수 없어서가 아니라 «재 보고» 안 고치기로 했다 (2026-08-07 · 계획서 §6.7 (3)).**
+        이행표 행 패턴(`| \\`SR-`)을 조건에 넣으면 최근 100커밋에서 발화가
+        **3 → 14 회**로 뛴다. 그 형태는 설계 문서 어디서나 쓰여 구분되지 않는다.
+
+        **완화**: 절 파일을 신설하면 이행표도 대개 **같은 커밋에서** 함께 고친다 —
+        그 경우는 `test_split_file_creation` 이 잡는다. 남는 사각지대는
+        **이행표만 단독으로 고치는 변경**이다.
+
+        `expectedFailure` 를 쓴 이유는 **판정이 끝났기 때문**이다. 누가 이 한계를 풀면
+        `unexpected success` 로 알려 준다 — 그때 이 시험을 보통 시험으로 되돌린다.
         """
         with _Repo() as r:
             r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
@@ -177,6 +208,67 @@ class DesignHeaderToSyrs(unittest.TestCase):
             r.write("documents/System_Design/some_design.md", PLAIN + "\n한 줄 더.\n")
             self.assertNotIn(RULE, r.fired(),
                              "본문만 고쳤는데 떴다 — 조건이 너무 넓다")
+
+    # ── 6시나리오 나머지 — 계획서 §6.7 (5) ──────────────────────
+
+    def test_design_with_syrs_folds(self):
+        """설계와 `SyRS` 를 **함께** 고치면 화면에 남지 않는다(접힘).
+
+        깨어나는 것과 «뜨는 것» 은 다르다 — 대상을 이미 고쳤으면 접힌다.
+        """
+        with _Repo() as r:
+            r.write("documents/SyRS/SyRS.md", SYRS)
+            r.commit()
+            r.write("documents/System_Design/some_design.md", PLAIN)
+            r.write("documents/SyRS/SyRS.md", SYRS + "\n| SR-99 | 새 요구 |\n")
+            self.assertIn(RULE, r.fired(), "깨어나기는 해야 한다")
+            self.assertNotIn(RULE, r.pending(), "함께 고쳤는데 남았다 — 완료 판정이 안 된다")
+
+    def test_up_row_edited(self):
+        """머리글 **「상위」 행을 고치면** 뜬다 — 신설이 아니어도 사슬이 바뀐다."""
+        with _Repo() as r:
+            r.write("documents/System_Design/some_design.md", PLAIN)
+            r.commit()
+            r.write("documents/System_Design/some_design.md",
+                    PLAIN.replace("§1.1", "§1.2"))
+            self.assertIn(RULE, r.fired())
+
+    # ── 고유 규칙 — 절 파일 → 그 폴더의 진입점 ────────────────────
+
+    def test_split_file_points_to_entry(self):
+        """절 파일을 신설하면 **진입점을 보라**고 해야 한다(고유 규칙).
+
+        공통 규칙은 `SyRS` 를 가리키는데, 분할 뒤 **먼저 낡는 것은 진입점**이다.
+        """
+        with _Repo() as r:
+            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
+            r.commit()
+            r.write("documents/System_Design/rule_monitoring/06_new.md", SPLIT_FILE)
+            self.assertIn(SPLIT_RULE, r.pending(),
+                          "절 파일을 신설했는데 진입점을 짚지 않았다")
+
+    def test_split_body_only_silent(self):
+        """절 파일 **본문만** 고치면 고유 규칙도 침묵해야 한다."""
+        with _Repo() as r:
+            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
+            r.write("documents/System_Design/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.commit()
+            r.write("documents/System_Design/rule_monitoring/06_new.md",
+                    SPLIT_FILE + "\n한 줄 더.\n")
+            self.assertNotIn(SPLIT_RULE, r.fired(),
+                             "본문만 고쳤는데 떴다 — 조건이 너무 넓다")
+
+    def test_entry_is_not_self_reference(self):
+        """진입점이 **`files` 패턴 밖**에 있어야 한다 — 안에 있으면 규칙이 죽는다.
+
+        `SDD` §4.1 「자기 참조 규칙은 만들 수 없다」의 회귀 방지.
+        진입점을 폴더 «안»(`rule_monitoring/README.md`)으로 옮기면 이 시험이 깨진다.
+        """
+        import fnmatch
+        self.assertFalse(
+            fnmatch.fnmatch("documents/System_Design/rule_monitoring_design.md",
+                            "documents/System_Design/rule_monitoring/*.md"),
+            "진입점이 트리거 범위 안에 들어왔다 — 형제 자리로 되돌린다")
 
 
 if __name__ == "__main__":

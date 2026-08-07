@@ -128,12 +128,13 @@ rules:
 
   # ── 되돌아 올라가는 한 줄 — 설계를 «신설·개편» 하면 요구 문서의 머리글이 낡는다 ────
   - id: design-header-to-syrs
-    title: 설계(System_Design)의 머리글 「상위」를 신설·개편했다
+    title: 설계(System_Design)의 머리글을 신설·개편했다
     when:
       files: ["documents/System_Design/*.md"]
       # 🔴 머리글 표가 든 변경에만 반응한다 — 본문만 고친 것은 뺀다(실측 S3 에서 침묵 확인).
-      #    새 파일은 전체가 blob 이므로 «신설» 은 반드시 걸린다.
-      content: ["| **상위** |"]
+      #    두 낱말은 OR 이다. 폴더가 된 설계의 «절 파일» 은 머리글 첫 행이 「진입점」이라
+      #    「상위」만으로는 신설이 통째로 침묵했다(2026-08-07 실측 · 아래 note).
+      content: ["| **상위** |", "| **진입점** |"]
     then:
       - path: documents/SyRS/SyRS.md
         what: |
@@ -163,6 +164,18 @@ rules:
       subtree 인 supabase2·firebase_proj 는 System_Design 은 있으나 이 검사를 돌리지 않는다.
       🔴 **그 둘이 도입하면 그때 고친다** — 상상으로 미리 조건을 넣지 않는다
       (아래 design-to-implementation 의 note 와 같은 방침).
+
+      **한계 3 — 대리 지표는 전제가 깨지면 «조용히» 틀린다 (2026-08-07).**
+      content 는 「신설」을 직접 보지 못해 **머리글 「상위」 행**을 대신 썼다.
+      전제는 «새 설계 파일은 머리글에 「상위」를 갖는다» 였는데,
+      SDD 를 폴더로 나누자 절 파일의 머리글 첫 행이 **「진입점」**이 되어 통째로 침묵했다.
+      → content 에 「진입점」을 더했다. **과잉 발화는 늘지 않았다**
+        (최근 100커밋에서 3 → 3회 · 30커밋에서 1 → 1회 실측).
+      🔴 **이행표 행만 단독으로 고치는 변경은 여전히 못 잡는다.**
+      그 패턴(`| \`SR-`)을 조건에 넣으면 100커밋 발화가 **3 → 14회**로 뛴다 —
+      설계 문서 어디서나 쓰이는 형태라 구분되지 않는다. **한계로 둔다.**
+      회귀 시험이 그것을 expectedFailure 로 기록한다(tests/test_change_contract.py).
+      경위: Implementation/rule_monitoring/relation_checkers/implementation_plan.md §6.7
 
   - id: design-to-implementation
     title: 설계(System_Design)를 고쳤다

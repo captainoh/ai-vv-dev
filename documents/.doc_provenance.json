@@ -67,18 +67,18 @@
     "documents/System_Design/rule_monitoring_design.md": "924136d1beb30c11e42897be0e6ccd4450914e0692d503106e584926d29f08db"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring/04_relation.md": "2ec7f49b11ae26f5ee055df2fa2f783a47577869a642bccc165c81fdeffc9610",
-    "documents/change_contract.common.yaml": "d8f43e020dab2e86dfd398bfd5f373f10e72a61893739effee66088cf2fee74b"
+    "documents/System_Design/rule_monitoring/04_relation.md": "4d19489ccc7a66208255fcf097a56095932f84a150c59e218493b8a8ddb00620",
+    "documents/change_contract.common.yaml": "7272cd870da8f261ef89a6f0123a097d6652719ad41134739df14b073b05ab15"
   },
   "documents/Implementation/rule_monitoring/spec_layer/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "924136d1beb30c11e42897be0e6ccd4450914e0692d503106e584926d29f08db"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "f0d0c953d5e8ebb86b49b8c5111fea25afb83a873c02bd3b5e45a9b20725cb2c"
+    "tests/": "071f75ebcc793f2567240f63ac25a28b58ea513b27dccb1c969ec42d0f0814a3"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
-    "documents/change_contract.common.yaml": "d8f43e020dab2e86dfd398bfd5f373f10e72a61893739effee66088cf2fee74b",
+    "documents/change_contract.common.yaml": "7272cd870da8f261ef89a6f0123a097d6652719ad41134739df14b073b05ab15",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
   "documents/Reference/claude_memory_system.md": {
@@ -119,7 +119,7 @@
   "documents/System_Design/rule_monitoring/04_relation.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
     "scripts/check_doc_staleness.py": "06e06d3dbbc968c67bfdf3a358ef51dd159154a29f15289e6fbf1df6dce4b34e",
-    "documents/change_contract.common.yaml": "d8f43e020dab2e86dfd398bfd5f373f10e72a61893739effee66088cf2fee74b"
+    "documents/change_contract.common.yaml": "7272cd870da8f261ef89a6f0123a097d6652719ad41134739df14b073b05ab15"
   },
   "documents/System_Design/rule_monitoring/05_thresholds.md": {
     "scripts/check_docs.py": "274e2545deb0bcc9bb5b56b754da5b2319ae25cb631235fe5e2d21f6709ebd24"

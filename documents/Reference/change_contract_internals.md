@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-07-29
+updated: 2026-08-07
 status: reviewed
 source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
 ---
@@ -74,6 +74,18 @@ git ls-files --others --exclude-standard    # 추적되지 않는 새 파일
 
 > `files` 만 쓰면 그 파일을 건드릴 때마다 뜬다.
 > `documents/**` 같은 넓은 규칙에 이것만 쓰면 **문서를 고칠 때마다 경고가 떠 곧 무시된다.**
+
+> **셋의 결합 방식 (2026-08-07 · 실측으로 명시)**
+>
+> | 어디 | 결합 |
+> |---|---|
+> | `symbols` **안**의 여러 값 | **OR** — 하나만 걸리면 통과 |
+> | `content` **안**의 여러 값 | **OR** |
+> | `symbols` 와 `content` **사이** | **AND** — 둘 다 조건이 있으면 둘 다 통과해야 한다 |
+>
+> **적혀 있지 않아 실제로 틀리게 일반화한 적이 있다** — 한 계획 초안이
+> *"`symbols` 는 AND"* 로 적었다. 코드를 읽고도 그렇게 됐다(`evaluate` 의 `any` 두 줄).
+> **조건을 넓힐 때 이 표를 먼저 본다.**
 
 ### 2.3 심볼 판정 — hunk 헤더를 읽는다
 
@@ -193,6 +205,10 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 ---
 
 ## 변경이력
+
+- **2026-08-07** — §2.2 에 **조건 셋의 결합 방식**을 명시했다(`symbols`·`content` 안은 OR, 사이는 AND).
+  🔴 **적혀 있지 않아 실제로 틀리게 일반화한 적이 있다** — 한 계획 초안이 *"`symbols` 는 AND"* 로 적었다.
+  코드를 읽고도 그렇게 됐으므로 **조회용 문서가 그 자리를 메워야 한다.**
 
 - **2026-07-29** — `change_contract/design_and_usage.md` 에서 **내부 동작만 분해**해 조회용 문서로 만들었다(체계 §10.3).
   설계 근거는 [ADR-0001](../Decisions/0001_change_contract_design.md) 로 갔다 — 수명주기가 다르기 때문이다

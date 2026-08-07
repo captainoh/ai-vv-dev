@@ -89,6 +89,10 @@ def main() -> int:
     mutate("D3 무력화", "check_code_registry", lambda root: [],
            "test_check_docs.TestCodeRegistry")
 
+    # (8) 이름 판정을 죽인다 — 한 지점이라 `run` 과 `run_one` 이 함께 멎는다
+    mutate("W10 무력화", "name_finding", lambda root, p: None,
+           "test_check_docs.TestAsciiNames")
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

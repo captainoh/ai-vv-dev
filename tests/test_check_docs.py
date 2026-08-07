@@ -102,6 +102,39 @@ class TestCircleEmphasis(Base):
         self.assertNotIn("W9", self.find("```text\n🔴 갈래\n```\n"))
 
 
+class TestAsciiNames(Base):
+    """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §4.7.1)."""
+
+    def test_korean_file_name(self):
+        self.assertIn("W10", self.find("본문\n", rel="documents/타당성_분석.md"))
+
+    def test_one_korean_word_is_enough(self):
+        """🔴 실물 위반 3건이 이 꼴이었다 — 영문 이름에 한 낱말만 한글이다."""
+        rel = "documents/change_log_2026-08-04_2차_apply_rule.md"
+        self.assertIn("W10", self.find("본문\n", rel=rel))
+
+    def test_ascii_name_is_clean(self):
+        self.assertNotIn("W10", self.find("본문\n", rel="documents/feasibility.md"))
+
+    def test_korean_body_is_not_a_violation(self):
+        """🔴 본문은 한국어가 기본이다 — 이 검사는 «이름만» 본다."""
+        self.assertNotIn("W10", self.find("한국어 본문이다.\n", rel="documents/ok.md"))
+
+    def test_korean_folder_name(self):
+        """폴더도 대상이다 — 실물 1건을 `triangle_game` 에서 찾았다."""
+        with TempRepo() as r:
+            r.doc("documents/Works/보류/x.md", "본문\n")
+            self.assertIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_two_digit_code_is_read_whole(self):
+        """🔴 `D3` 의 표 대조는 «두 자리» 를 통째로 읽어야 한다.
+
+        `[EFWLDR]\\d` 였다면 표의 「W10」을 「W1」로 읽어,
+        **등재해 두고도 «빠졌다» 고 보고한다.** W10 이 첫 두 자리 코드다.
+        """
+        self.assertIn("W10", C.CELL_CODE.findall("| **W10** | 파일명이 영문이 아니다 |"))
+
+
 class TestReferences(Base):
     """`R1` 표지 없는 지칭어 — 예외를 넣기 전 73건, 넣은 뒤 14건이었다."""
 

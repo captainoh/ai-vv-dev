@@ -625,6 +625,37 @@ def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+def name_finding(root: Path, p: Path) -> Finding | None:
+    """W10 이름 하나를 판정한다 — 파일이든 폴더든 같은 잣대다 (체계 §4.7.1).
+
+    🔴 «내용» 을 보지 않으므로 파일 하나만으로 판정이 끝난다.
+       그래서 저장소 단위 검사와 달리 `run_one`(hook `H2`)에도 넣는다 —
+       신설 직후가 이름을 고치기 가장 싼 시점이다.
+    """
+    if p.name.isascii():
+        return None
+    kind = "폴더명" if p.is_dir() else "파일명"
+    return Finding("W10", str(p.relative_to(root)).replace("\\", "/"), 0,
+                   f"{kind}이 영문이 아니다 — 파일명은 영문으로 쓴다(체계 §4.7.1)",
+                   "뜻은 문서 안에서 밝히고, 한국어 검색은 링크의 «표시 텍스트» 가 받는다")
+
+
+def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
+    """W10 파일명·폴더명은 영문으로 (체계 §4.7.1).
+
+    🔴 대상은 `.md` 와 «폴더» 뿐이다. 이미지·데이터 파일까지 넓히지 않는다 —
+       체계 §4.7.1 이 겨냥한 것은 «문서» 의 이름이고, 넓히면 근거 없이 커진다.
+    🔴 ASCII 통과가 «좋은 이름» 을 뜻하지 않는다. 공백·대문자·길이는 보지 않는다.
+    """
+    out: list[Finding] = []
+    for p in sorted(docs_dir.rglob("*")):
+        if p.is_dir() or p.suffix == ".md":
+            f = name_finding(root, p)
+            if f:
+                out.append(f)
+    return out
+
+
 # ── D3 검사 코드 전수 목록 ─────────────────────────────────────
 #   「목록이 낡는 것」을 잡는다 — SyRS SR-35 가 비워 둔 자리(2026-08-03 실측).
 #   🔴 변경 계약은 «새것이 생겼을 때» 를 원리적으로 못 잡는다 —
@@ -636,7 +667,9 @@ CODE_REGISTRIES = (
     ("skills/doc-verify/SKILL.md", "doc-verify §3"),
     ("skills/doc-work/SKILL.md", "doc-work §3"),
 )
-CELL_CODE = re.compile(r"[EFWLDR]\d")
+# 🔴 `\d+` 다 — 2026-08-07 에 W10 이 생기며 «두 자리» 가 처음 나왔다.
+#    `\d` 였다면 표의 「W10」을 「W1」로 읽어, 등재해 두고도 «빠졌다» 고 보고한다.
+CELL_CODE = re.compile(r"[EFWLDR]\d+")
 
 
 def check_code_registry(root: Path) -> list[Finding]:
@@ -1111,6 +1144,9 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_references(doc)
     out += check_section_refs(doc, root)
     out += check_circle_emphasis(doc)
+    f = name_finding(root, target)          # W10 — 이름은 파일 하나로 판정된다
+    if f:
+        out.append(f)
     return out
 
 
@@ -1136,6 +1172,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_circle_emphasis(doc)
     findings += check_closed_issues(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
+    findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
     findings += check_code_registry(root)
@@ -1143,7 +1180,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
-              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9",
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10",
               "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -1153,6 +1190,7 @@ CODE_DESC = {
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
+    "W10": "파일명·폴더명이 영문이 아니다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
     "R1": "표지 없는 지칭어", "R2": "가리키는 절이 그 문서에 없다",
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",

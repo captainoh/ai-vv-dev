@@ -28,6 +28,7 @@ status: reviewed
 | 2026-08-07 | `v8.26` | [진입점 §1 의 **두 「고친다」를 갈랐다**](Changelog/change_log_2026-08-07_v8.26_split_two_fix_rows.md) | 진입점 §1(어디를 볼 것인가 표 · 겹침 규칙) |
 | 2026-08-07 | `v8.25` | [짝 문서에 **공통 골격(머리글 표)** 을 넣고, 체계 §5.2 연결을 보충했다](Changelog/change_log_2026-08-07_v8.25_header_table_template.md) | `체계 §4.1.1` · 짝 문서(머리글 표 · `source:` · 공통 골격 절) |
 | 2026-08-07 | `v8.24` | [머리글 표를 **규격으로 세웠다**(체계 §4.1.1 신설)](Changelog/change_log_2026-08-07_v8.24_header_table_spec.md) | `체계 §4.1` · `체계 §4.1.1`(신설) · 결정 지도 · `ADR-DS-0013`(신설) |
+| 2026-08-07 | `5차` | [검사 W10 신설 — 파일명·폴더명이 영문인가](Changelog/change_log_2026-08-07_5th_check_w10_ascii_names.md) | `체계 §4.6` |
 | 2026-08-06 | `v8.23` | [전수 정합성 점검에서 나온 결함 9건을 고쳤다](Changelog/change_log_2026-08-06_v8.23_consistency_audit_fixes.md) | `체계 §0` · `체계 §3` · `체계 §4` · `체계 §5` · 용어 요약표 · 부록 A · 짝 문서 |
 | 2026-08-06 | `v8.22` | [「갱신 내용」 구역을 없애고, 계획서 §1~§3 을 갈라 옮겼다](Changelog/change_log_2026-08-06_v8.22_drop_update_section.md) | `체계 §4.1` · 짝 문서 §3.1·§3.4 · `SDD` §6 · `SyRS` §0 · 계획서 2건 |
 | 2026-08-06 | `v8.21` | [계획서 본문에 과거를 남기지 않는다 · v8.20 을 **좁혔다**](Changelog/change_log_2026-08-06_v8.21_no_past_in_plan_body.md) | `체계 §3.4`(신설) · `체계 §5.2`(v8.20 을 좁힘) · `rule_monitoring` 계획서 §4 |
@@ -54,9 +55,9 @@ status: reviewed
 | 2026-08-05 | `v8.0` | [한 파일을 진입점 + 규칙 파일 9개 + Decisions + CHANGELOG 로 갈랐다](Changelog/change_log_2026-08-05_v8.0_split_into_folder.md) | 체계 전체 구조 |
 | 2026-08-04 | `v7.33` | [체계 §0.2.1 에 «적용 범위» 를 더했다 — .md 로 한정되지 않는다](Changelog/change_log_2026-08-04_v7.33_notation_symbol_scope.md) | `체계 §0.2.1` |
 | 2026-08-04 | `v7.32` | [체계 §0.2.1 신설 — 색 원 계열(🟡🟢⬜)은 «상태» 전용이다](Changelog/change_log_2026-08-04_v7.32_notation_color_state_only.md) | `체계 §0` · `체계 §0.2` · `체계 §0.2.1` · `체계 §5` |
-| 2026-08-04 | `5차` | [검사 D3 신설 — 검사 코드 전수 목록을 기계가 대조한다](Changelog/change_log_2026-08-04_5차_check_d3_registry.md) | — |
-| 2026-08-04 | `3차` | [검사 W9 신설 · 출력 스타일에 색 원 규칙 배치](Changelog/change_log_2026-08-04_3차_check_w9_color_circle.md) | `체계 §0.2.1` · `체계 §2.1` |
-| 2026-08-04 | `2차` | [documents/ 전량에 체계 §0.2.1 과 작업 원칙 [30] 을 이행했다](Changelog/change_log_2026-08-04_2차_apply_color_rule_all_docs.md) | `체계 §0.2.1` |
+| 2026-08-04 | `5차` | [검사 D3 신설 — 검사 코드 전수 목록을 기계가 대조한다](Changelog/change_log_2026-08-04_5th_check_d3_registry.md) | — |
+| 2026-08-04 | `3차` | [검사 W9 신설 · 출력 스타일에 색 원 규칙 배치](Changelog/change_log_2026-08-04_3rd_check_w9_color_circle.md) | `체계 §0.2.1` · `체계 §2.1` |
+| 2026-08-04 | `2차` | [documents/ 전량에 체계 §0.2.1 과 작업 원칙 [30] 을 이행했다](Changelog/change_log_2026-08-04_2nd_apply_color_rule_all_docs.md) | `체계 §0.2.1` |
 | 2026-08-03 | `v7.31` | [체계 §4.3.1 신설 — 다른 문서의 절을 가리킬 때 «절마다 한 번은 링크»한다](Changelog/change_log_2026-08-03_v7.31_link_cross_doc_section.md) | `체계 §0.1` · `체계 §4.3.1` · `체계 §4.9` · `체계 §6` |
 | 2026-08-03 | `v7.30` | [체계 §4.4 의 source: 규격을 실측으로 다시 세웠다](Changelog/change_log_2026-08-03_v7.30_source_field_spec.md) | `체계 §4.2.2` · `체계 §4.4` |
 | 2026-08-03 | `v7.29` | [체계 §4.4 를 실물에 맞췄다](Changelog/change_log_2026-08-03_v7.29_source_field_align.md) | `체계 §4.2` · `체계 §4.3` · `체계 §4.4` |

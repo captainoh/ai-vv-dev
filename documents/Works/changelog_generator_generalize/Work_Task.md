@@ -1,7 +1,7 @@
 ---
 type: log
 updated: 2026-08-08
-status: reviewed
+status: closed
 ---
 
 # 변경이력 색인 생성기 일반화 — 진척

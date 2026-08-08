@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-08-08
-status: reviewed
+status: closed
 source:
   - scripts/gen_changelog_index.py
   - scripts/check_all.py

@@ -108,6 +108,10 @@ TYPE_LIFECYCLE = {
 # 파일명 예외 — type 으로 유도되지 않는 것 (체계 §4.2.2)
 NAME_LIFECYCLE = {"glossary.md": APPEND}
 
+# 변경이력의 자리 — 폴더 type 규칙(L1)에서 «어느 폴더든» 예외다 (2026-08-08 · 체계 §3.14)
+CHANGELOG_FILE = "CHANGELOG.md"
+CHANGELOG_DIR = "Changelog"
+
 # 폴더 → 허용 type (L1). 'stub' 은 어디에나 놓일 수 있다 (체계 §4.10)
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
@@ -463,6 +467,12 @@ def check_placement(doc: Doc) -> list[Finding]:
         folder = parts[1]
         if folder not in FOLDER_TYPES:
             return []                   # 모르는 폴더는 판정하지 않는다 (오탐 방지 — 명세 §4.2)
+        # 🔴 «어느 폴더든 변경이력을 가질 수 있다» (2026-08-08 · Project_Task 예정 16(b)).
+        #    폴더 type 규칙은 «그 폴더가 담는 문서» 를 정하는 것이지 변경이력을 막는 것이 아니다.
+        #    막으면 우회가 생긴다 — System_Design/ 의 변경이력이 `type: sdd` 로 있는 것이 그 예다.
+        #    체계 documentation_system/ 은 폴더가 미등록이라 «우연히» 통과하고 있었다.
+        if doc.path.name == CHANGELOG_FILE or doc.path.parent.name == CHANGELOG_DIR:
+            return []
         allowed, where = FOLDER_TYPES[folder], f"{folder}/"
     if t in allowed:
         return []

@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-08 | `v8.32` | [`SKILL.md` 는 frontmatter 규격 밖이다](Changelog/change_log_2026-08-08_v8.32_skill_md_frontmatter_exempt.md) | — |
 | 2026-08-08 | `v8.31` | [`Project_Task` 서술의 「완료 구역」을 「누적 구역」으로 넓혔다](Changelog/change_log_2026-08-08_v8.31_project_task_no_changelog.md) | — |
 | 2026-08-08 | `v8.30` | [변경이력의 **이름**을 규격으로 못 박았다](Changelog/change_log_2026-08-08_v8.30_changelog_heading_word.md) | — |
 | 2026-08-08 | `v8.29` | [혼재가 없으면 「분리만」 한다 · 변경이력은 `L1` 예외](Changelog/change_log_2026-08-08_v8.29_split_without_index.md) | 체계 §4.1 예외(형태 둘) · §4.6(`L1`) |

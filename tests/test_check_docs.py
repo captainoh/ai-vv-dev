@@ -509,5 +509,41 @@ class TestWarningBaseline(unittest.TestCase):
             self.assertEqual(C.load_baseline(r.root, "documents"), {"W9": 2, "W2": 7})
 
 
+class TestSkillFileExempt(unittest.TestCase):
+    """`SKILL.md` 는 CLI 규격 frontmatter 를 쓴다 (2026-08-08 · Phase 58).
+
+    🔴 규격이 «둘» 인 것이지 위반이 아니다 — `name`·`description`·`version` 은
+       AI CLI 로더가 읽는다. 실측에서 오탐 63건(전체의 45%)이었고,
+       그 탓에 `--docs skills` 손잡이가 있어도 **쓸 수 없는 상태**였다.
+    """
+
+    CLI_FM = ("---\nname: doc-work\ndescription: 문서 절차\nversion: 0.3.0\n---\n\n"
+              "# doc-work\n")
+
+    def _run(self, rel: str, text: str) -> list[str]:
+        with TempRepo() as r:
+            f = r.root / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text, encoding="utf-8")
+            return codes(C.run_one(r.root, f))
+
+    def test_skill_md_is_exempt(self):
+        found = self._run("skills/doc-work/SKILL.md", self.CLI_FM)
+        self.assertNotIn("F1", found)
+        self.assertNotIn("F3", found)
+
+    def test_sibling_md_is_not_exempt(self):
+        """🔴 면제는 «파일 이름» 이지 «폴더» 가 아니다.
+
+        폴더로 면제하면 `references/` 아래 문서까지 통째로 빠져 **침묵**이 된다.
+        """
+        self.assertIn("F1", self._run("skills/doc-work/notes.md", self.CLI_FM))
+
+    def test_body_checks_still_run(self):
+        """면제는 frontmatter 검사에만 걸린다 — 표·링크는 그대로 본다."""
+        body = self.CLI_FM + "\n| a | b |\n| c | d |\n"
+        self.assertIn("E1", self._run("skills/x/SKILL.md", body))
+
+
 if __name__ == "__main__":
     unittest.main()

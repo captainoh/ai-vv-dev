@@ -63,6 +63,13 @@ VALID_STATUS = {
 }
 REQUIRED_FM = ("type", "updated", "status")
 
+# ── CLI 규격 frontmatter 를 쓰는 파일 — 문서 체계 규격이 «적용되지 않는다» ──
+#   (2026-08-08 · Phase 58). SKILL.md 는 AI CLI 로더가 읽는 산출물이고
+#   name·description·version 이 그 규격이다. type·updated·status 를 요구하면
+#   🔴 «CLI 가 못 읽는 것» 을 강요하게 된다 — 규격이 둘인 것이지 위반이 아니다.
+#   실측: --docs skills 에서 F1 33 + F3 30 = 오탐 63건(전체의 45%).
+SKILL_FILE = "SKILL.md"
+
 # ── 체계 §4.2 frontmatter 필드 전체 목록 (F3) ──────────────────
 #   F2 는 status 의 '값'만 본다. 키를 안 보면 규격 밖 필드가 조용히 늘어난다.
 #   2026-07-30 실측: lifecycle(중복 2건) · relates(미등재 6건) 이 그렇게 쌓여 있었다.
@@ -396,7 +403,13 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
 
 
 def check_frontmatter(doc: Doc) -> list[Finding]:
-    """F1 누락 · F2 status 규격 · W3 골격 문서 (명세 3·5·6)."""
+    """F1 누락 · F2 status 규격 · W3 골격 문서 (명세 3·5·6).
+
+    🔴 `SKILL.md` 는 통째로 면제다 (2026-08-08 · Phase 58) — 그 파일의 frontmatter 는
+       CLI 로더의 것이라 이 절의 규격이 «적용 대상이 아니다».
+    """
+    if doc.path.name == SKILL_FILE:
+        return []
     out: list[Finding] = []
     if not doc.frontmatter:
         return [Finding("F1", doc.rel, 1, "frontmatter 없음")]

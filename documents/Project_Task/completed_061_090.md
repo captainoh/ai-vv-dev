@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-08 (85차)** **`skills/` 사각지대의 원인이 「도구 없음」이 아니다**(v8.32 · Phase 58) — 손잡이는 **있었고** 🔴 **오탐이 45%**(`F1` 33 · `F3` 30)라 못 썼다 · `SKILL.md` 는 **CLI 규격 frontmatter** 를 쓴다 → 이름으로 면제 · 33 → **3** · 뮤테이션 18종 → [Phase 58](../Implementation/rule_monitoring/doc_checker/Work_Task.md)
+
 - **2026-08-08 (84차)** **`Guide` 4종 점검 — 낡은 것은 「빠진 링크」였다** — 배포 절차·스위치는 🟢 정확 · 🔴 **문서 작업 skill 링크가 0건**이라 Guide 에서 도달할 길이 없었다 · `workflow` §6 에 3줄 · `-ManifestPath` 옵션표 · **STALE 6건은 전부 이 세션이 원인이라 판정 후 갱신** → [workflow](../Guide/workflow.md)
 
 - **2026-08-08 (83차)** **체계가 `Project_Task/` 를 「완료 자리」로 좁게 적고 있었다**(v8.31) — 다섯 곳 수정 · 🔴 **규칙은 이미 넓었다**(v8.28·v8.29) — 좁은 것은 **낱말**이고 76차엔 사실이었다 · 「변경이력을 두지 않는다」 신설 · 부수로 표 **끝 행**의 `|` 누락이 드러났다 → [로그](../documentation_system/Changelog/change_log_2026-08-08_v8.31_project_task_no_changelog.md)

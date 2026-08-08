@@ -51,7 +51,7 @@
   },
   "documents/Implementation/rule_monitoring/hooks/implementation_plan.md": {
     "documents/System_Design/rule_monitoring/03a_hook_doc.md": "7afbd7c5f6c02a2dd29473c67416d1ca0e5c3cda89f85da259a7fa646d1c0b24",
-    "documents/System_Design/rule_monitoring/03c_hook_code.md": "9a49e178ca7107a2a9d276c5c20c7fe864af700013482c667f38694a2b79ec24",
+    "documents/System_Design/rule_monitoring/03c_hook_code.md": "86ee23c6228c2bd30d36be1bc3888dfc64369cbd7ef6cab10d76b7efa1116c74",
     "documents/System_Design/rule_monitoring/03d_hook_session.md": "d328ac66ec7b1da3907b071b77e10c65e6b37f6d62c3b772610043dec14b2877"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
@@ -74,7 +74,7 @@
     "documents/System_Design/rule_monitoring_design.md": "c4407add69a845b4c70984c374e88abab8feb433cde420c7b75cee92b2cce3e6"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "f8ff438b4cda7a72403220df10bf9119df5d5bdfdc2053a4bfe80b10548d929a"
+    "tests/": "1ef41be5cf28a8918889f39608eb4b1a9d7f4d266d55d6dd692a83ba11c256ec"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
@@ -109,12 +109,12 @@
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958"
   },
   "documents/System_Design/rule_monitoring/03c_hook_code.md": {
-    "hooks/session_close_notice.py": "e2aa91d3ef382d54fc58be2381e44d449859a0c4afb8742ef03e1be6d3397de9",
+    "hooks/session_close_notice.py": "68af6a2e2feac9c00090f5c592d0df529abae1c19ace7a129cffbce4d9a3d8a1",
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958"
   },
   "documents/System_Design/rule_monitoring/03d_hook_session.md": {
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958",
-    "hooks/session_close_notice.py": "e2aa91d3ef382d54fc58be2381e44d449859a0c4afb8742ef03e1be6d3397de9"
+    "hooks/session_close_notice.py": "68af6a2e2feac9c00090f5c592d0df529abae1c19ace7a129cffbce4d9a3d8a1"
   },
   "documents/System_Design/rule_monitoring/04_relation.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",

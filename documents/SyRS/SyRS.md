@@ -260,7 +260,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`                                                                                                                                                  |
 | **SR-39** 답변 가독성     | 🟡  | `check_answer.py` — hook `H5` **1단(알림형)** · **`--log` 는 option 이라 기본은 안 남는다** |
 | **SR-40** 문서 신설       | 🟢  | `doc_check_notice.py` — hook `H2` 확장([SDD](../System_Design/rule_monitoring_design.md) §3.7). **실전 확인 통과**(2026-08-06 · `ADR-0008` 생성 때 발화) |
-| **SR-41** 환기의 이행     | 🟡  | `session_close_notice.py` — hook `H7`([SDD](../System_Design/rule_monitoring_design.md) §3.8). 시험 19종 · 뮤테이션 4종 통과 · **실전 확인 대기**(2026-08-08) |
+| **SR-41** 환기의 이행     | 🟢  | `session_close_notice.py` — hook `H7`([SDD](../System_Design/rule_monitoring_design.md) §3.8). **실전 확인 통과**(2026-08-08 · 실제 기록으로 발화·침묵·재발화 방지 셋). 🔴 그 확인이 **결함 2건**을 찾았다 — 시험 152종은 전부 초록이었다 |
 
 > **`SR-35` 가 비워 둔 자리는 「목록이 낡는 것」이다** (2026-08-03 실측).
 > 한 세션에서 셋이 나왔다 — 새 검사기를 만들었는데 체계 §4.4·`documents/README.md`·`CLAUDE.md` 의

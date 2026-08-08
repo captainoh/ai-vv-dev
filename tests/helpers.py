@@ -50,6 +50,22 @@ def new_dir_notice_turn(rel: str) -> dict:
     )
 
 
+def hook_attachment_turn(rel: str) -> dict:
+    """🔴 hook stderr 의 «실물» 기록 형식 (2026-08-08 실전 확인에서 알아냈다).
+
+    `type: "attachment"` 이며 `user` 가 **아니다.**
+    이것을 모르고 `t == "user"` 로 좁혔다가 정탐을 죽인 적이 있다.
+    """
+    return {"type": "attachment", "attachment": {
+        "hookEvent": "PostToolUse", "hookName": "doc_check_notice",
+        "blockingError": (
+            f'[python "…/doc_check_notice.py"]: [doc_check] {rel} — 새 문서다. '
+            "**배치와 양식을 확인하라.**\n"
+            "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §1.1)."
+        ),
+    }}
+
+
 def skill_turn(skill: str = "ai-agent-skills:doc-place") -> dict:
     """skill 호출이 든 assistant 턴."""
     return {"type": "assistant", "message": {"role": "assistant", "content": [

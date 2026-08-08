@@ -17,8 +17,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from helpers import (new_dir_notice_turn, skill_turn, tool_result_turn,
-                     user_turn, write_transcript)
+from helpers import (hook_attachment_turn, new_dir_notice_turn, skill_turn,
+                     tool_result_turn, user_turn, write_transcript)
 
 import session_close_notice as H
 
@@ -79,6 +79,53 @@ class TestUnfollowedPlacement(_Base):
 
     def test_missing_file(self):
         self.assertEqual(H.unfollowed_placement(Path("/does/not/exist.jsonl")), [])
+
+    def test_real_attachment_format_is_caught(self):
+        """🔴 실물 형식이다 — hook 출력은 `type: "attachment"` 이고 `user` 가 «아니다».
+
+        2026-08-08 실전 확인에서 `t == "user"` 로 좁혔다가 **정탐을 죽였다.**
+        합성 fixture 가 `tool_result` 형식만 흉내 내고 있어 시험은 전부 초록이었다.
+        """
+        with self.transcript(hook_attachment_turn(REL)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+    def test_real_attachment_cleared_by_skill(self):
+        with self.transcript(hook_attachment_turn(REL), skill_turn()) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_own_source_code_is_not_a_notice(self):
+        """🔴 실전 확인(2026-08-08)에서 «실제로» 난 결함이다.
+
+        이 hook 의 소스에 `f"[doc_check] {rel} — 새 문서다"` 가 있어,
+        그 파일을 고친 세션에서 **「{rel}」이 문서 경로로 잡혔다.**
+        합성 시험만으로는 안 나온다 — fixture 는 실물 형식을 흉내 낼 뿐
+        «주변 소음»(우리가 읽고 쓴 소스 코드)을 담지 않기 때문이다.
+        """
+        code = {"type": "assistant", "message": {"role": "assistant", "content": [
+            {"type": "tool_use", "name": "Write", "input": {
+                "file_path": "hooks/doc_check_notice.py",
+                "content": ('out.append("  🔴 이 폴더의 첫 문서다 — ...")\n'
+                            'return [f"[doc_check] {rel} — 새 문서다."]')}}]}}
+        with self.transcript(code) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_non_md_target_is_ignored(self):
+        """`{rel}` 같은 placeholder 는 «경로» 가 아니다 — `.md` 로 끝나야 받는다."""
+        junk = tool_result_turn("[doc_check] {rel} — 새 문서다.\n  🔴 이 폴더의 첫 문서다 — ...")
+        with self.transcript(junk) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_skill_mention_in_document_does_not_clear(self):
+        """문서에 skill 이름을 «적는 것» 은 «부르는 것» 이 아니다.
+
+        이 설계를 쓰는 세션이 곧 `doc-place` 를 문서에 적는 세션이다.
+        """
+        writing = {"type": "assistant", "message": {"role": "assistant", "content": [
+            {"type": "tool_use", "name": "Write", "input": {
+                "file_path": "documents/x.md",
+                "content": "환기가 `ai-agent-skills:doc-place` 를 지목한다"}}]}}
+        with self.transcript(new_dir_notice_turn(REL), writing) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
 
     def test_oversized_is_skipped(self):
         """큰 기록은 건너뛴다 — 세션을 늦추지 않는다(MAX_BYTES)."""

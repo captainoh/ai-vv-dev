@@ -47,7 +47,11 @@ EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.new_doc_notice()
 SKILL_MARK = "ai-agent-skills:doc-place"        # ← Skill 도구 호출
 H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
-NOTICE_RE = re.compile(r"\[doc_check\] (\S+?) — 새 문서다")
+# 🔴 `.md` 로 끝나는 것만 받는다 (2026-08-08 실전 확인에서 난 결함).
+#    이 hook 의 «소스 코드» 에 `f"[doc_check] {rel} — 새 문서다"` 가 있어,
+#    그 파일을 고친 세션에서 「{rel}」이 문서 경로로 잡혔다.
+#    합성 시험은 못 잡는다 — fixture 가 실물 형식만 흉내 내고 «주변 소음» 은 담지 않기 때문이다.
+NOTICE_RE = re.compile(r"\[doc_check\] (\S+?\.md) — 새 문서다")
 # 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다(SDD §3.1 사각지대 2 · §3.4).
 #    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
 #    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
@@ -196,6 +200,25 @@ def missing_upfront_doc(paths: list[str]) -> bool:
     return True
 
 
+def _called_skill(entry: dict) -> bool:
+    """`doc-place` 를 «불렀나» — 이름을 «적은 것» 과 가른다 (2026-08-08).
+
+    🔴 문자열만 보면 둘이 같다. 이 설계를 쓰는 세션이 곧 그 skill 이름을
+       문서에 적는 세션이라, 적기만 해도 판정이 꺼졌다.
+       도구 이름(`Skill`)까지 봐야 «호출» 이 된다.
+    """
+    if entry.get("type") != "assistant":
+        return False
+    for b in entry.get("message", {}).get("content", []):
+        if not isinstance(b, dict) or b.get("type") != "tool_use":
+            continue
+        if b.get("name") != "Skill":
+            continue
+        if SKILL_MARK in json.dumps(b.get("input") or {}, ensure_ascii=False):
+            return True
+    return False
+
+
 def unfollowed_placement(transcript: Path) -> list[str]:
     """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · SDD §3.8).
 
@@ -208,6 +231,19 @@ def unfollowed_placement(transcript: Path) -> list[str]:
     🔴 그래서 재발화를 «스스로» 막아야 한다. stop_hook_active 는 턴 경계에서 리셋되므로
        세션 범위 판정에는 듣지 않는다(2026-08-04 에 H3 이 같은 결함을 겪었다).
        이미 말한 것은 우리 «자신의 출력» 을 기록에서 찾아 지운다.
+
+    🔴 «누가 낸 줄인가» 를 함께 본다 (2026-08-08 실전 확인). 문자열만 보면
+       이 hook 의 소스 코드와 그것이 실제로 낸 출력을 구별하지 못한다.
+       우리가 «쓴» 것은 assistant 의 tool_use 라 환기로 세지 않는다.
+
+       🔴 hook 출력은 `type: "attachment"` 로 기록된다 — `user` 가 «아니다».
+          실전 확인에서 이것을 몰라 `t == "user"` 로 좁혔다가 «정탐을 죽였다».
+          오탐을 고치려다 침묵을 만든 것이라, 남기는 쪽으로 되돌렸다.
+          **`attachment` 만 받지 않는 이유**: harness 가 형식을 바꾸면 조용히 멎는다.
+          `assistant` 만 빼면 형식이 바뀌어도 «시끄러워질» 뿐 침묵하지 않는다(SR-27).
+
+       🔴 완벽하지는 않다 — 그 코드를 «읽으면» 결과가 도구 결과로 온다.
+          남는 오탐의 결과는 «불필요한 환기» 이지 침묵이 아니라 안전한 방향이다.
     """
     if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
         return []
@@ -217,9 +253,14 @@ def unfollowed_placement(transcript: Path) -> list[str]:
             # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
             if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
                 continue
-            if SKILL_MARK in line or H7_HEAD in line:
+            try:
+                d = json.loads(line)
+            except Exception:
+                continue
+            t = d.get("type")
+            if _called_skill(d) or (H7_HEAD in line and t != "assistant"):
                 pending.clear()                    # 불렀거나 이미 말했다 — 둘 다 해소로 본다
-            if NEW_DIR_MARK in line:
+            if NEW_DIR_MARK in line and t != "assistant":
                 for rel in NOTICE_RE.findall(line):
                     pending[rel] = None
     return list(pending)

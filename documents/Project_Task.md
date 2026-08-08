@@ -50,6 +50,8 @@ status: reviewed
 
 ## 3. 완료
 
+- **2026-08-08 (73차)** **`H7` 실전 확인 — 시험 152개가 초록인 채 결함 2건** — 🔴 hook 출력은 **`type: attachment`** 이지 `user` 가 아니다 · **fixture 를 내가 만들어 시험이 오해를 굳혔다** · 오탐을 좁히다 **정탐을 죽였다** → `assistant` 만 제외로 되돌림 → [Phase 55](Implementation/rule_monitoring/hooks/Work_Task.md)
+
 - **2026-08-08 (72차)** **hook `H7` 신설 — 환기의 「도달」이 아니라 「이행」을 잰다**(`SR-41`) — 🔴 **도달률은 이미 100%** 인데 이행률이 **12.7%**(폴더 신설 38.5%) · 갈린 것은 **안 했을 때 흔적이 남는가** · 세 겹(당위형 · `Stop` 되짚기 · **바꾸기 전 측정**) · 문턱을 `H3` 과 **독립**으로 → [Phase 55](Implementation/rule_monitoring/hooks/Work_Task.md)
 
 - **2026-08-07 (71차)** **검사 `W11` 신설 — 진행 중인데 그 작업이 끝나 있다**(체계 §3.13) — 변경 계약에 넣으려 했으나 **규칙은 이미 있었다** · 🔴 **문제는 판정 단위** — `then` 이 파일 단위라 이 문서를 **건드리기만 하면** 만족된다(18건 중 13건 동반) · **침묵보다 나빴다** → [Phase 54](Implementation/rule_monitoring/doc_checker/Work_Task.md)

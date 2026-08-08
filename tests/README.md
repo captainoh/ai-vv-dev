@@ -51,6 +51,27 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 **배포를 «실행하지» 않는다** — 셋 다 읽기만 한다.
 `IT-06`(마커 밖 보존)만 전후 비교라 실행이 필요해 아직 수동이다.
 
+## 🔴 fixture 는 «내가 아는 것» 만 담는다 (2026-08-08)
+
+**시험 152개가 전부 초록인 채로 hook 하나가 한 번도 발화하지 못한 적이 있다.**
+
+원인은 **기록 형식을 잘못 안 것**이다 — hook 출력은 `type: "attachment"` 로 기록되는데
+`tool_result`(type user)라고 믿고 fixture 를 만들었다. **시험이 그 오해를 그대로 굳혔다.**
+
+| 실물 | `type` | 어디에 |
+|---|---|---|
+| hook stderr | **`attachment`** | `attachment.blockingError` |
+| 도구 호출 | `assistant` | `content[].tool_use` |
+| 도구 결과 | `user` | `content[].tool_result` |
+
+- **실물 fixture 를 helpers 에 둔다** — `hook_attachment_turn()`. 형식을 각자 지어내지 않는다.
+- **시험을 더 쓰는 것으로는 안 나온다.** 같은 오해를 여러 번 굳힐 뿐이다.
+- **실동작 확인이 대체 불가능한 이유가 이것이다** — 합성 자료는 «주변 소음» 도 안 담는다.
+  같은 확인에서 이 hook 의 **소스 코드**가 자기 출력으로 오인된 결함도 함께 나왔다.
+
+> 경위: [`hooks` 진척 Phase 55](../documents/Implementation/rule_monitoring/hooks/Work_Task.md) ·
+> 설계 [`SDD §3.8`](../documents/System_Design/rule_monitoring/03c_hook_code.md)
+
 ## 쓰는 방식 — 짝으로 둔다
 
 **«잡는가» 와 «안 잡는가» 를 함께 시험한다.**

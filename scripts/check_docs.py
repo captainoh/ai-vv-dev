@@ -476,27 +476,32 @@ COMPLETED_SECTION = re.compile(r"^#{2,3}\s*\d*\.?\s*완료")
 def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     """W4 종료된 issue 인데 status 가 closed 가 아니다 (체계 §4.2.1).
 
-    종료 판정의 정본은 Project_Task.md 의 '완료' 구역이다 (체계 §3.13).
+    종료 판정의 정본은 Project_Task 의 '완료' 구역이다 (체계 §3.13).
     폴더 구조로는 종료를 알 수 없다 — 그것이 v7.11 오탐의 원인이었다.
+
+    🔴 완료 구역은 «여러 파일에» 있을 수 있다 (2026-08-08) — project_task_files() 를 본다.
     """
-    task = docs_dir / "Project_Task.md"
-    if not task.is_file():
+    files = project_task_files(docs_dir)
+    if not files:
         return []
-    done, level, issues = False, 0, set()
-    for line in task.read_text(encoding="utf-8").splitlines():
-        h = ANY_HEADING.match(line)
-        if h:
-            if COMPLETED_SECTION.match(line):
-                done, level = True, len(h.group(1))
+    issues: set[str] = set()
+    for task in files:
+        done, level = False, 0
+        for line in task.read_text(encoding="utf-8").splitlines():
+            h = ANY_HEADING.match(line)
+            if h:
+                if COMPLETED_SECTION.match(line):
+                    done, level = True, len(h.group(1))
+                    continue
+                if done and len(h.group(1)) <= level:
+                    done = False
+            # 🔴 아카이브 파일은 «전체가» 완료 구역이다 — 진입점만 절 머리를 갖는다
+            if not done and task.parent.name != TASK_DIR:
                 continue
-            if done and len(h.group(1)) <= level:
-                done = False
-        if not done:
-            continue
-        for target in LINK.findall(line):
-            m = re.search(r"Works/([^/)]+)/", target)
-            if m:
-                issues.add(m.group(1))
+            for target in LINK.findall(line):
+                m = re.search(r"Works/([^/)]+)/", target)
+                if m:
+                    issues.add(m.group(1))
 
     out: list[Finding] = []
     for issue in sorted(issues):
@@ -509,6 +514,31 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
                 out.append(Finding("W4", str(path.relative_to(root)).replace("\\", "/"), 1,
                                    f"종료된 issue 인데 status='{fm.get('status')}'",
                                    "Project_Task 완료 구역에 등재됐다 — closed 로 바꾼다"))
+    return out
+
+
+TASK_FILE = "Project_Task.md"
+TASK_DIR = "Project_Task"          # 같은 이름의 폴더가 공존한다 (체계 §3.14)
+
+
+def project_task_files(docs_dir: Path) -> list[Path]:
+    """`Project_Task` 진입점 + 완료 아카이브 (2026-08-08 · 체계 §3.14).
+
+    🔴 이 함수가 없으면 분할 순간 세 검사가 «조용히» 반쪽만 본다 —
+       W8(양식) · W4(closed 누락) · _completed_zone(면제 구역).
+       그중 W4 는 오탐을 «내는» 쪽이 아니라 **못 내는** 쪽으로 깨진다:
+       완료 등재를 못 찾으면 종료된 issue 를 영영 짚지 않는다.
+
+    🔴 문서가 «아직 안 나뉜» 상태에서도 종전과 똑같이 동작해야 한다 —
+       폴더가 없으면 진입점 하나만 돌려주므로 이 함수는 선행 배포가 무해하다.
+
+    순서를 지킨다 — 진입점이 먼저다. 아카이브는 이름순(차수 구간이 곧 정렬 키다).
+    """
+    entry = docs_dir / TASK_FILE
+    out = [entry] if entry.is_file() else []
+    folder = docs_dir / TASK_DIR
+    if folder.is_dir():
+        out += sorted(p for p in folder.glob("completed_*.md") if p.is_file())
     return out
 
 
@@ -600,13 +630,15 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
        완료는 누적이라 계속 자라 «진행 중» 과 «예정» 사이를 벌린다.
        체계 §4.1 이 변경이력을 끝으로 옮긴 것과 같은 이유다(누적 구역은 끝에).
     """
-    path = docs_dir / "Project_Task.md"
+    path = docs_dir / TASK_FILE
     if not path.is_file():
         return []
     rel = str(path.relative_to(root)).replace("\\", "/")
     out: list[Finding] = []
     doc = load(path, root)
     sec = 0
+    # 🔴 진입점만 본다 (2026-08-08). 아카이브는 절 구조가 없는 «완료 목록» 이라
+    #    §1·§2 규칙이 성립하지 않는다. 항목 길이·링크는 아래 completed_archive_findings 가 본다.
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
@@ -636,6 +668,36 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
         elif sec == 3 and DATE_ITEM.match(line):
             if not LINK.search(line):
                 out.append(Finding("W8", rel, i, "§3 완료 항목에 링크가 없다",
+                                   "«한 줄 + 링크»가 규칙이다 (§3.13)"))
+            if len(line) > th.task_item_chars:
+                out.append(Finding("W8", rel, i,
+                                   f"항목이 {len(line)}자 — 상한 {th.task_item_chars}",
+                                   "세부는 링크한 문서가 갖는다 (§3.12.1)"))
+    out += _completed_archive(root, docs_dir, th)
+    return out
+
+
+def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
+    """W8 — 완료 아카이브의 «항목» 규칙 (2026-08-08 · 체계 §3.14).
+
+    🔴 진입점에서 §3 이 색인 표가 되면 «한 줄 + 링크» 와 «길이 상한» 을 볼 자리가 사라진다.
+       규칙은 그대로이고 대상만 옮겨 간 것이라, 검사도 함께 옮긴다.
+
+    절 구조는 보지 «않는다» — 아카이브는 완료 항목만 담는 목록이라 §1·§2 규칙이 없다.
+    """
+    out: list[Finding] = []
+    for path in project_task_files(docs_dir):
+        if path.parent.name != TASK_DIR:
+            continue                                   # 진입점은 위에서 이미 봤다
+        rel = str(path.relative_to(root)).replace("\\", "/")
+        doc = load(path, root)
+        for i, line in enumerate(doc.lines, 1):
+            if doc.in_fence[i - 1] or doc.in_changelog[i - 1]:
+                continue
+            if not DATE_ITEM.match(line):
+                continue
+            if not LINK.search(line):
+                out.append(Finding("W8", rel, i, "완료 항목에 링크가 없다",
                                    "«한 줄 + 링크»가 규칙이다 (§3.13)"))
             if len(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
@@ -1086,9 +1148,16 @@ def _ref_targets(root_str: str, docs: str) -> dict:
 
 
 def _completed_zone(doc: Doc) -> list[bool]:
-    """`Project_Task.md` 의 «완료» 구역 — 누적이라 그때의 절 번호가 그대로 남는다(체계 §5.2)."""
+    """`Project_Task` 의 «완료» 구역 — 누적이라 그때의 절 번호가 그대로 남는다(체계 §5.2).
+
+    🔴 아카이브 파일은 «전체가» 완료 구역이다 (2026-08-08) —
+       절 머리 없이 항목만 담기므로 `## 완료` 를 찾는 방식이 통하지 않는다.
+       놓치면 옛 항목이 면제를 잃어 R1·W2 경고가 한꺼번에 늘어난다.
+    """
     flags = [False] * len(doc.lines)
-    if doc.name != "Project_Task.md":
+    if doc.path.parent.name == TASK_DIR and doc.path.name.startswith("completed_"):
+        return [True] * len(doc.lines)
+    if doc.name != TASK_FILE:
         return flags
     on = False
     for i, line in enumerate(doc.lines):

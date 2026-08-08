@@ -122,6 +122,9 @@ cap 초과 3문서 중 열람 빈도가 가장 높은 것이 이것이다.
 - **이 시점에 문서는 아직 안 나뉘어 있다** — 빈 폴더에서도 종전과 똑같이 동작해야 한다
 - 결과: 무해한 선행 배포가 되어, Phase 2 가 실패해도 되돌릴 것이 문서뿐이다
 - **회귀 시험 + 뮤테이션을 함께 붙인다** — 69차에서 뮤테이션을 빠뜨렸다가 `hook H3` 환기로 되찾았다
+- **`_completed_archive()` 도 함께 만든다**(2026-08-08 추가 · 계획에 없던 것).
+  `W8` 이 진입점만 보게 하면 **「한 줄 + 링크」와 길이 상한을 볼 자리가 사라진다.**
+  규칙은 그대로이고 **대상만 옮겨 가는 것**이라 검사도 함께 옮긴다
 
 **Phase 1 의 산출은 이 폴더가 아니라 `doc_checker` Feature 진척에 적는다** —
 [`Implementation/rule_monitoring/doc_checker/Work_Task.md`](../../Implementation/rule_monitoring/doc_checker/Work_Task.md).

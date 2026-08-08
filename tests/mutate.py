@@ -124,6 +124,13 @@ def main() -> int:
            lambda rel, target: [f"[doc_check] {rel} — 새 문서다."],
            "test_hook_h2_new_doc.TestNotice")
 
+    # (15) Project_Task 를 «파일 하나» 로만 보게 되돌린다 — 분할 순간 조용히 반쪽만 본다.
+    #    🔴 W4 는 오탐이 아니라 «침묵» 쪽으로 깨진다. 그것을 시험이 잡는지 본다.
+    mutate("Project_Task 폴더 인식 제거", "project_task_files",
+           lambda docs_dir: ([docs_dir / "Project_Task.md"]
+                             if (docs_dir / "Project_Task.md").is_file() else []),
+           "test_check_docs.TestProjectTaskFolder")
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

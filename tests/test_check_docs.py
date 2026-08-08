@@ -148,6 +148,69 @@ class TestClosedWhileRunning(unittest.TestCase):
             self.assertNotIn("W11", found)
 
 
+class TestProjectTaskFolder(unittest.TestCase):
+    """`Project_Task` 가 «폴더로 나뉘어도» 세 검사가 온전한가 (2026-08-08 · 체계 §3.14).
+
+    🔴 이 셋은 파일명에 묶여 있어, 나누는 «순간» 조용히 반쪽만 보게 된다.
+       그중 `W4` 는 오탐이 아니라 **침묵** 쪽으로 깨진다 — 가장 나쁜 방향이다.
+    """
+
+    ARCHIVE = "documents/Project_Task/completed_001_030.md"
+
+    def test_no_folder_yields_entry_only(self):
+        """🔴 선행 배포가 무해해야 한다 — 문서가 아직 안 나뉜 상태."""
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            found = C.project_task_files(r.root / "documents")
+            self.assertEqual([p.name for p in found], ["Project_Task.md"])
+
+    def test_folder_is_picked_up_in_order(self):
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            r.doc("documents/Project_Task/completed_031_060.md", "- 항목\n", type_="log")
+            r.doc(self.ARCHIVE, "- 항목\n", type_="log")
+            names = [p.name for p in C.project_task_files(r.root / "documents")]
+            self.assertEqual(names, ["Project_Task.md",
+                                     "completed_001_030.md", "completed_031_060.md"])
+
+    def test_w4_finds_closure_in_archive(self):
+        """🔴 완료 등재가 아카이브로 옮겨져도 `W4` 가 찾아야 한다.
+
+        못 찾으면 종료된 issue 를 **영영 짚지 않는다** — 경보의 부재가 결함의 부재로 읽힌다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/Works/x/Work_Task.md", "본문\n", type_="plan", status="draft")
+            r.doc("documents/Project_Task.md", "## 3. 완료\n\n(색인은 아래 폴더에)\n")
+            r.doc(self.ARCHIVE,
+                  "- **2026-08-07** 끝냈다 → [진척](../Works/x/Work_Task.md)\n", type_="log")
+            found = codes(C.check_closed_issues(r.root, r.root / "documents"))
+            self.assertIn("W4", found)
+
+    def test_archive_is_wholly_a_completed_zone(self):
+        """아카이브는 절 머리가 없다 — 전체가 면제 구역이어야 한다(체계 §5.2)."""
+        with TempRepo() as r:
+            p = r.doc(self.ARCHIVE, "- **2026-08-07** 옛 항목 W2 ①\n", type_="log")
+            doc = C.load(p, r.root)
+            self.assertTrue(all(C._completed_zone(doc)))
+
+    def test_archive_item_rules_still_apply(self):
+        """규칙은 그대로이고 «대상» 만 옮겨 갔다 — 링크 없음 · 길이 상한."""
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            r.doc(self.ARCHIVE, "- **2026-08-07** 링크가 없다\n", type_="log")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertIn("W8", found)
+
+    def test_entry_section_rules_do_not_apply_to_archive(self):
+        """아카이브에 날짜 목록이 있는 것은 «정상» 이다 — §1·§2 규칙을 적용하면 전량 오탐이다."""
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 1. 진행 중\n\n| 작업 | 상태 |\n|---|---|\n")
+            r.doc(self.ARCHIVE,
+                  "- **2026-08-07** 끝 → [x](../Works/x/Work_Task.md)\n", type_="log")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertNotIn("W8", found)
+
+
 class TestAsciiNames(Base):
     """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §4.7.1)."""
 

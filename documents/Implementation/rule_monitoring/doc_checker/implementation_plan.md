@@ -26,6 +26,9 @@ source:
 
 - 🟢 검사 **E·F·W·L·R·D 계열** — 전수 목록은 체계 §4.6 이 갖는다
 - 🟢 `--all-roots` — subtree 흡수 저장소의 문서까지(체계 §1.2)
+- 🟢 **`Project_Task` 를 «폴더로» 읽는다**(2026-08-08 · `project_task_files()`) —
+  `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
+  **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
 - 🟢 `--file` — hook `H2` 가 그 파일 하나만 본다
   - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [SDD](../../../System_Design/rule_monitoring_design.md) §2.3).
     **검사기는 git 을 모른다** — 판정은 부르는 쪽이 넘긴다

@@ -51,6 +51,8 @@ status: reviewed
 
 ## 3. 완료
 
+- **2026-08-08 (76차)** **`Project_Task` 분할 — 코드를 «먼저» 폴더 인식으로**(예정 없음 · 진행 중) — Phase 0 에서 **체계를 전부 읽었고** 🔴 **§3.14 가 이 분할의 근거를 이미 적어 두고 있었다**(*"index 가 푸는 것은 누적형의 부피"*) · `project_task_files()` 신설 · **분할 전에도 경고 증가 0** → [Phase 57](Implementation/rule_monitoring/doc_checker/Work_Task.md)
+
 - **2026-08-08 (75차)** **지목이 한 턴 만에 값을 했다** — `H3` 을 오늘 세 번 받았고 **앞의 둘은 안 불렀다**(이름이 없었다) · 그 `doc-trace` 가 🔴 **「지목」의 두 뜻**을 찾았다(`SR-28` 은 **어느 문서**·안 한다 / 새것은 **어느 skill**·한다) · **`H7` 오탐 3차** → 실재 경로 확인 추가 → [Phase 56](Implementation/rule_monitoring/hooks/Work_Task.md)
 
 - **2026-08-08 (74차)** **환기가 skill 을 「지목」하게 했다**(예정 20) — 🔴 **세 층**: 지목·도달·이행 · `H3` 에 `doc-trace` 한 줄(**90발화/1이행** — 이름이 없어 떠오를 수 없었다) · `doc-verify` 는 **뺐다**(40/**0** — 실패가 아니라 **중복**) · 지목은 **좁히지 않는다** → [Phase 56](Implementation/rule_monitoring/hooks/Work_Task.md)

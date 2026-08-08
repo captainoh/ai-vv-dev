@@ -21,6 +21,7 @@ status: reviewed
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · **H3 도달 확인**(2026-08-04) · H4 대기 · 검사 W5~W9·R1·**R2**·L2·D2 · `--file` · `check_answer.py`(`H5`) · **회귀 시험 `tests/`**(`IT-14`~`16`) · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0)<br>**2026-08-06: `<Unit>/<Feature>` 두 단으로 갈랐다** — Feature 6개(`hooks`·`doc_checker`·`relation_checkers`·`answer_checker`·`regression_tests`·`spec_layer`) · 옛 `Phase NN` ↔ 새 자리는 **Unit 진척의 대응표**가 잇는다 | [Unit 진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
+| **`Project_Task.md` cap 초과 분할** (2026-08-08 착수) — 이 문서가 **한 번에 안 읽힌다**(416줄 중 186줄에서 잘렸다 · 32,991 토큰 · cap **25,000**). 완료 구역이 58% 를 차지한다.<br>🔴 **코드를 먼저 고치고 문서를 나눈다** — `check_docs.py` 가 이 파일을 **파일명으로 하드코딩**해 4자리에서 특별 취급한다(`W8`·`W4`·`_completed_zone`·변경 계약). 63차 감시 층 `SDD` 분할은 바깥이 **주소**를 참조해 경로만 지키면 됐으나, 이번엔 **「완료 구역을 갖는다」는 구조적 사실**을 참조하므로 경로 유지로는 안 된다.<br>**변경 대상**: `SDD` 4자리 — 검사 `W8` 의 *"그 문서 한 곳만 본다"* 가 거짓이 된다 | 🟡 착수 | [Work_Task](Works/project_task_split/Work_Task.md) · [계획](Works/project_task_split/implementation_plan.md) |
 
 ## 2. 예정
 

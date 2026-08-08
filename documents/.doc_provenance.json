@@ -13,6 +13,7 @@
   "documents/Guide/verify.md": {
     "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
     "install/bootstrap_profile.ps1": "7df16d9d6192b8b656a690887240df4021300ee38f3a409b33da99c9ceca7c4e",
+    "install/sync_all.ps1": "f75cad10d25a0d4d298bafc73d9f7012c3538b1d94618d2cc8c2d46966a1f895",
     "profiles/workspace/CLAUDE.template.md": "1e81bdf2321a274890dc4973bd6f81810822abfb17e8db9d9db2d4ce63495069"
   },
   "documents/Guide/workflow.md": {
@@ -21,13 +22,13 @@
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Implementation/Deploy/asset_sync/implementation_plan.md": {
-    "documents/System_Design/typed_manifest_design.md": "13c294bc696353d359eb548ae0b6830463c934d048986ad27929ab67c5f101a0",
+    "documents/System_Design/typed_manifest_design.md": "58b02fb032c83f44959e83dad08f79eb825aa43b5160e0fc41cdf38438140911",
     "install/install.ps1": "7e8eaf2ace6aacf938ff0b5eb09ab29f88008611e11203f671aef08c1034deac",
     "install/sync_all.ps1": "f75cad10d25a0d4d298bafc73d9f7012c3538b1d94618d2cc8c2d46966a1f895",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd"
   },
   "documents/Implementation/Deploy/profile_bootstrap/implementation_plan.md": {
-    "documents/System_Design/typed_manifest_design.md": "13c294bc696353d359eb548ae0b6830463c934d048986ad27929ab67c5f101a0",
+    "documents/System_Design/typed_manifest_design.md": "58b02fb032c83f44959e83dad08f79eb825aa43b5160e0fc41cdf38438140911",
     "install/bootstrap_profile.ps1": "7df16d9d6192b8b656a690887240df4021300ee38f3a409b33da99c9ceca7c4e",
     "profiles/": "79efa0055fdcd89cb0110c52f48e17a2e2fe9872c82dd0ad6b2b02cefeec6926"
   },
@@ -56,7 +57,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "c4407add69a845b4c70984c374e88abab8feb433cde420c7b75cee92b2cce3e6",
-    "documents/documentation_system/README.md": "bcdf0c9ca59b139af9f88f50633e1bbbf7e74ca7ea7afec9668d654b41fc17b2",
+    "documents/documentation_system/README.md": "20bfa8ae9177458911fdb092c025dffabf593841992eaf90878fc0bf3c923bc1",
     "scripts/check_docs.py": "2cb884c51c98b9d5507e24a2bce7f3bbcfe58d167ca9850b537c70e8c802a7ca",
     "skills/doc-work/SKILL.md": "4846da142f13261dad9876871c9e680b8f4d89bc3c9f671998ff9add7a315aa0",
     "skills/doc-verify/SKILL.md": "ef3f9c6615c3cf71a0f7500399264794aaceb3de9d69b33070d23b04e9b8a1b1",
@@ -128,10 +129,10 @@
   "documents/System_Design/skill_layer_design.md": {
     "skills/": "dba680df330c57ba6ca7ba0bf2a044072f3d51abe5cfc8b4fb05a7c3b7e18ec9",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
-    "documents/Guide/workflow.md": "25205f8ebe71f3d7a815130e8c5377a87006ce5dcec6f394aa99a3ff88180862"
+    "documents/Guide/workflow.md": "876bfa395ac719e0f2359e9428282dce12f4823bd88b7c5355b6ee44e527618d"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "2a3fa800a2f42c26170b993fa818a6241dfe8f288c244000708d27e55db8de7b",
-    "documents/documentation_system/04_format.md": "2e5c03615d53a9d4192416d3e401ab16b0e7df84c1f8f400f744c28346684e66"
+    "documents/documentation_system/03_documents.md": "7815159bc18f876835990bc59b6f3b6a37cb8571e6702e7fbb27310129317d86",
+    "documents/documentation_system/04_format.md": "3edadec462b931bc84f8e3549fd0d35f9198444f8320cee4db2e8376b2f1c1eb"
   }
 }

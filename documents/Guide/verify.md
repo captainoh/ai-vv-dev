@@ -2,7 +2,7 @@
 type: guide
 updated: 2026-08-04
 status: reviewed
-source: [install/install.ps1, install/bootstrap_profile.ps1, profiles/workspace/CLAUDE.template.md]
+source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
 ---
 
 # 검증과 문제 해결 — 무엇이 보이면 성공인가

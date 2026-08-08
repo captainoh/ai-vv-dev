@@ -120,6 +120,13 @@ pwsh install/install.ps1             # 실제 배포 (junction/copy/merge-block/
 pwsh install/install.ps1 -Validate   # 무결성 점검
 ```
 
+| 옵션 | 뜻 |
+|------|-----|
+| `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
+| `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 |
+| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)) |
+| `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
+
 - macOS / Linux: `bash install/install.sh` (symlink 사용)
 - 배포 모드별 동작은 [설계 문서](../System_Design/typed_manifest_design.md) §배포 모드 정의가 정본이다
 

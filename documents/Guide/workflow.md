@@ -137,6 +137,13 @@ SoT(예: agents/foo.md) 수정
 | 반영됐는지 확인 | [verify.md](verify.md) |
 | 반영이 안 될 때 | [verify.md](verify.md) §문제 해결 |
 | 배포 구조가 왜 이런가 | [설계 문서](../System_Design/typed_manifest_design.md) |
+| **문서를 쓰거나 고칠 때** | **`doc-work` skill** — 시작·종료 절차와 4단 검사 |
+| **문서를 어디에 둘까** | **`doc-place` skill** |
+| **검사 결과를 읽는 법** | **`doc-verify` skill** · 고친 코드의 문서 찾기는 `doc-trace` |
+
+> **이 문서는 «배포·적용» 절차만 갖는다.** 문서 작업 절차의 정본은 **skill** 이며
+> 여기 옮겨 적지 않는다 — 두 벌이 되면 반드시 갈라진다(체계 §3.11.2).
+> 규칙 전문은 [문서 관리 체계](../documentation_system/README.md) 가 갖는다.
 
 ---
 

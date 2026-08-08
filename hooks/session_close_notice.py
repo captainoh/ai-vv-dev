@@ -34,10 +34,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+
+# ── H7 (SR-41) — 폴더 신설 환기의 «이행» 을 되짚는 표지들 ─────────────────────
+#    🔴 세 문자열 모두 «다른 파일» 이 내는 것을 여기서 읽는다. 결합이 생기는 자리다 —
+#       doc_check_notice.new_doc_notice() 의 문구가 바뀌면 여기도 바뀌어야 한다.
+#       변경 계약에 걸어 둘 짝이다(2026-08-06 의 `검사 W9` 가 문구 결합으로 조용히 깨졌다).
+NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.new_doc_notice()
+SKILL_MARK = "ai-agent-skills:doc-place"        # ← Skill 도구 호출
+H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
+NOTICE_RE = re.compile(r"\[doc_check\] (\S+?) — 새 문서다")
 # 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다(SDD §3.1 사각지대 2 · §3.4).
 #    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
 #    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
@@ -186,27 +196,73 @@ def missing_upfront_doc(paths: list[str]) -> bool:
     return True
 
 
-def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None) -> int:
-    """H3 — 문서 아닌 편집이 문턱을 넘었으면 «지금이 문서를 볼 때다» 라고 되먹인다.
+def unfollowed_placement(transcript: Path) -> list[str]:
+    """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · SDD §3.8).
 
-    🔴 「문서를 하나라도 고쳤으면 침묵」은 조건이 아니다(2026-08-03 개정) —
-       SDD 를 고쳤다고 Guide/install.md 검토가 끝난 것은 아니기 때문이다.
-       보는 것은 «문서 아닌 편집의 양» 하나뿐이다.
+    🔴 이것은 «도달» 이 아니라 «이행» 을 잰다. SR-40 의 환기는 이미 100% 도달하고 있다 —
+       2026-08-08 실측에서 55회 발화 중 이행은 7회(12.7%)였고, 폴더 신설로 좁혀도 38.5% 였다.
+       그 격차의 자리가 «안 했을 때 아무 흔적이 없다» 는 것이었다. 여기가 그 흔적이다.
+
+    🔴 보는 범위는 «세션 전체» 다 — 환기는 앞 턴에 왔을 수 있다(H3 의 «이 턴» 과 다르다).
+
+    🔴 그래서 재발화를 «스스로» 막아야 한다. stop_hook_active 는 턴 경계에서 리셋되므로
+       세션 범위 판정에는 듣지 않는다(2026-08-04 에 H3 이 같은 결함을 겪었다).
+       이미 말한 것은 우리 «자신의 출력» 을 기록에서 찾아 지운다.
+    """
+    if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
+        return []
+    pending: dict[str, None] = {}                  # 순서를 지키는 집합
+    with transcript.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
+            if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
+                continue
+            if SKILL_MARK in line or H7_HEAD in line:
+                pending.clear()                    # 불렀거나 이미 말했다 — 둘 다 해소로 본다
+            if NEW_DIR_MARK in line:
+                for rel in NOTICE_RE.findall(line):
+                    pending[rel] = None
+    return list(pending)
+
+
+def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
+              transcript: Path | None = None) -> int:
+    """`Stop` 시점의 두 판정을 담는다 — H3(문서 검토 환기) · H7(배치 확인 이행).
+
+    🔴 둘은 «문턱이 다르다». H3 은 문서 아닌 편집이 있어야 돌지만, H7 은 문서만 고친
+       턴에도 돌아야 한다 — 폴더 신설은 문서 작업이라 H3 의 문턱을 영영 넘지 않는다.
+       실제로 2026-08-08 세션이 그랬다: 문서만 고쳐 H3 은 한 번도 안 떴고,
+       그 사이 환기를 건너뛴 것을 아무도 짚지 않았다. 그래서 «독립» 으로 둔다.
     """
     if payload.get("stop_hook_active"):
         return 0                                   # 이미 한 번 말했다. 되풀이하지 않는다
-    n = len(g["other"])
-    if n < MIN_NONDOC_EDITS:
-        return 0                                   # 문턱 미만 — 작은 손질에는 침묵한다
     say = lambda s: print(s, file=sys.stderr)      # noqa: E731 — exit 2 의 짝은 stderr 다
-    say(f"[H3] 이번 흐름에서 문서가 아닌 파일 {n}건을 고쳤다 — 관련 문서를 검토할 때다.")
-    say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
-    say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
-    # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다(SDD §3.3)
-    if all_paths and missing_upfront_doc(all_paths):
-        # 🔴 「시작했다」로 쓰지 않는다 — 순서를 버렸으므로 그 낱말은 이제 사실이 아니다(SDD §3.3)
-        say("  · 이 세션에 «앞 문서화» 가 하나도 없다 — 작업 원칙 [27] (1).")
-    return 2                                       # 되먹임 — 턴을 끝내지 않고 판단하게 한다
+    said = False
+
+    # H3 — 문서 아닌 편집이 문턱을 넘었나 («이 턴»)
+    #    🔴 「문서를 하나라도 고쳤으면 침묵」은 조건이 아니다(2026-08-03 개정) —
+    #       SDD 를 고쳤다고 Guide/install.md 검토가 끝난 것은 아니기 때문이다.
+    n = len(g["other"])
+    if n >= MIN_NONDOC_EDITS:
+        said = True
+        say(f"[H3] 이번 흐름에서 문서가 아닌 파일 {n}건을 고쳤다 — 관련 문서를 검토할 때다.")
+        say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
+        say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
+        # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다(SDD §3.3)
+        if all_paths and missing_upfront_doc(all_paths):
+            # 🔴 「시작했다」로 쓰지 않는다 — 순서를 버렸으므로 그 낱말은 이제 사실이 아니다
+            say("  · 이 세션에 «앞 문서화» 가 하나도 없다 — 작업 원칙 [27] (1).")
+
+    # H7 — 폴더 신설 환기를 받고 skill 을 부르지 않았나 (« 세션 전체»)
+    if transcript is not None:
+        left = unfollowed_placement(transcript)
+        if left:
+            said = True
+            head = ", ".join(left[:3]) + (" 외" if len(left) > 3 else "")
+            say(f"{H7_HEAD} — {head}")
+            say("  체계 §1.1 이 «그 폴더가 있어도 되는 것인지» 를 정한다. 그 판정이 아직 없다.")
+            say("  🔴 「제자리였다」로 끝나도 정상이다 — 묻는 것은 결론이 아니라 «밟았는가» 다.")
+    return 2 if said else 0                        # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 
 def mode_end(g: dict) -> None:
@@ -251,7 +307,8 @@ def main() -> int:
     #    (SDD §3.4 「반복」 · §3.3 「보는 범위」)
     g = classify(edited_paths(Path(tp), since_last_user=(args.mode == "stop")))
     if args.mode == "stop":
-        return mode_stop(g, payload, edited_paths(Path(tp)))   # 🔴 0(침묵) 또는 2(되먹임)
+        # 🔴 H7 은 기록을 «직접» 읽는다 — 편집 경로가 아니라 hook 출력과 skill 호출을 보기 때문이다
+        return mode_stop(g, payload, edited_paths(Path(tp)), Path(tp))   # 0(침묵) 또는 2(되먹임)
     mode_end(g)
     return 0                                       # H4 는 늘 알림형이다
 

@@ -28,10 +28,32 @@ def user_turn(text: str = "고쳐 줘") -> dict:
     return {"type": "user", "message": {"role": "user", "content": text}}
 
 
-def tool_result_turn() -> dict:
-    """도구 결과 — 🔴 이것도 `type: user` 로 기록된다(2026-07-31 실측 209건 중 192건)."""
+def tool_result_turn(content: str = "ok") -> dict:
+    """도구 결과 — 🔴 이것도 `type: user` 로 기록된다(2026-07-31 실측 209건 중 192건).
+
+    `content` 로 hook 이 되먹인 stderr 를 그대로 실을 수 있다(H7 시험이 쓴다).
+    """
     return {"type": "user", "message": {"role": "user", "content": [
-        {"type": "tool_result", "tool_use_id": "x", "content": "ok"},
+        {"type": "tool_result", "tool_use_id": "x", "content": content},
+    ]}}
+
+
+def new_dir_notice_turn(rel: str) -> dict:
+    """`doc_check_notice` 의 «폴더 첫 문서» 환기가 되먹여진 턴 (H7 시험용).
+
+    🔴 실물과 같은 문구여야 한다 — H7 은 이 «문자열» 로 판정한다.
+    """
+    return tool_result_turn(
+        f"[doc_check] {rel} — 새 문서다. **배치와 양식을 확인하라.**\n"
+        "  · 어디에 둘까 — `doc-place`  «내용» 이 위치를 정한다(폴더 이름이 아니라)\n"
+        "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §1.1)."
+    )
+
+
+def skill_turn(skill: str = "ai-agent-skills:doc-place") -> dict:
+    """skill 호출이 든 assistant 턴."""
+    return {"type": "assistant", "message": {"role": "assistant", "content": [
+        {"type": "tool_use", "name": "Skill", "input": {"skill": skill}},
     ]}}
 
 

@@ -3,7 +3,6 @@ type: plan
 updated: 2026-08-08
 status: reviewed
 source:
-  - documents/Project_Task.md
   - documents/System_Design/rule_monitoring/02_overview.md
   - scripts/check_docs.py
 ---
@@ -202,6 +201,13 @@ documents/Project_Task/completed_061_090.md
 ---
 
 ## 변경이력
+
+- **2026-08-08 (2차)** — **`source:` 에서 `Project_Task.md` 를 뺐다.**
+  하루에 **세 번** `STALE` 이 떴고 세 번 다 «이 작업이 그 문서를 고쳤기» 때문이었다.
+  🔴 **분할의 «대상» 을 «근거» 로 걸면 작업하는 내내 자기가 자기를 낡게 만든다.**
+  신선도 검사가 말한 *"같은 문서가 되풀이 뜨면 근거가 잘못 걸렸을 수 있다"* 가 이 경우다.
+  **본문은 고치지 않았다** — §1 은 이미 「착수 시점 스냅샷」으로 못 박혀 갱신 대상이 아니다.
+  남긴 근거 둘(`02_overview.md` · `check_docs.py`)은 **바뀌면 계획이 실제로 낡는 것**이다.
 
 - **2026-08-08** — 착수. 사용자 지시로 계획을 세웠다.
   🔴 **Phase 0(체계 전부 읽기)을 넣은 근거는 체계 v8.26 의 「두 「고친다」가 겹치면 전부가 이긴다」** 이다.

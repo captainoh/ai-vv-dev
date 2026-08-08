@@ -40,6 +40,7 @@ status: reviewed
 | `SR-38` 세션 «종료» | **§3.5** | `hooks.json` — `H4` |
 | `SR-39` 답변 가독성 | **§3.2** | `check_answer.py` — **1단(알림형)** · `--log` 는 option |
 | `SR-40` 문서 신설 «환기» | **§3.7** | `doc_check_notice.py` — `H2` 확장 |
+| `SR-41` 환기의 «이행» | **§3.8** | `session_close_notice.py` — `H7`(`Stop` · `H3` 과 문턱 독립) |
 
 > **이 표가 없으면 설계가 «없는 것처럼» 보인다.** 머리글의 상위 링크는 `SR-30~32` 를
 > **묶어서** 가리킬 뿐 어느 절이 무엇을 이행하는지 말하지 않는다.
@@ -65,7 +66,7 @@ documents/System_Design/
     ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기
     ├─ 03a_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
     ├─ 03b_hook_answer.md    §3.2            hook H5 — 답변 검사기
-    ├─ 03c_hook_code.md      §3.3 · §3.4     hook H3 — 코드 변경 환기와 작업 순서
+    ├─ 03c_hook_code.md      §3.3 · §3.4 · §3.8  hook H3 · H7 — Stop 시점의 두 판정
     ├─ 03d_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
     ├─ 04_relation.md        §4              관계 검사기 — 변경 계약 · 신선도
     ├─ 05_thresholds.md      §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
@@ -82,7 +83,7 @@ documents/System_Design/
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 | [02_overview](rule_monitoring/02_overview.md) |
 | §3.1·§3.7 | `hook H2` — 문서 규격과 신설 환기 | [03a_hook_doc](rule_monitoring/03a_hook_doc.md) |
 | §3.2 | `hook H5` — 답변 가독성 | [03b_hook_answer](rule_monitoring/03b_hook_answer.md) |
-| §3.3·§3.4 | `hook H3` — 코드 변경 환기 · 작업 순서 | [03c_hook_code](rule_monitoring/03c_hook_code.md) |
+| §3.3·§3.4·§3.8 | `hook H3`·`H7` — `Stop` 시점의 두 판정 | [03c_hook_code](rule_monitoring/03c_hook_code.md) |
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [03d_hook_session](rule_monitoring/03d_hook_session.md) |
 | §4 | 변경 계약 · 신선도 추적 | [04_relation](rule_monitoring/04_relation.md) |
 | §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [05_thresholds](rule_monitoring/05_thresholds.md) |
@@ -96,6 +97,13 @@ documents/System_Design/
 |---|---|
 | `SDD §3.1` + `§3.7` | **같은 `hook H2`** — 뒤가 앞의 확장이다 |
 | `SDD §3.3` + `§3.4` | **같은 `hook H3`** — 앞이 뒤에 흡수됐다 |
+| `SDD §3.8` | **같은 `mode_stop`** — `H7` 은 `H3` 옆에 산다(2026-08-08) |
+
+> **`§3.8` 이 `03c` 에 있는 것이 어색해 보인다** — 다루는 것은 「코드」가 아니라 「문서 배치」다.
+> 그래도 여기 둔 근거는 **경계를 실물로 잡는다**는 이 표의 기준 그대로다 —
+> `H7` 은 `H3` 과 **같은 스크립트 · 같은 `Stop` · 같은 `mode_stop` 함수** 안에 있다.
+> 🔴 **둘은 문턱이 «독립» 이다** — `H3` 은 문서 아닌 편집이 있어야 돌지만
+> `H7` 은 문서만 고친 턴에도 돌아야 한다. 한 함수에 있다고 한 조건이 아니다.
 
 번호 순으로 자르면 이 둘이 각각 두 파일로 **찢어진다.**
 `SDD §3.7` 이 *"침묵하는 자리 — `SDD §3.1` 의 여섯에 둘을 더한다"* 로 명시적으로 잇고 있다.

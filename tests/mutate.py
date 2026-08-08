@@ -98,6 +98,20 @@ def main() -> int:
            lambda root, docs_dir, rel, line_no, line: [],
            "test_check_docs.TestClosedWhileRunning")
 
+    # (10)~(12) H7 은 «남의 문자열» 셋에 묶여 있다 — 하나라도 어긋나면 조용히 멎는다.
+    #    🔴 2026-08-06 에 `검사 W9` 가 정확히 이렇게 깨졌다 — 문서가 주어를 바꾸자
+    #       문구에 결합된 예외가 «조용히» 사라졌다. 같은 종류의 결합이라 셋 다 건다.
+    mutate("H7 — 환기 표지 어긋남", "NEW_DIR_MARK", "이 폴더의 첫 문서입니다",
+           "test_hook_h7.TestUnfollowedPlacement")
+    mutate("H7 — skill 표지 어긋남", "SKILL_MARK", "doc_place",
+           "test_hook_h7.TestUnfollowedPlacement")
+    mutate("H7 — 자기 출력 표지 어긋남", "H7_HEAD", "[H7]",
+           "test_hook_h7.TestNoRefire")
+
+    # (13) H7 을 통째로 죽인다 — 「이행을 아무도 안 센다」는 원래 상태로 되돌아간다
+    mutate("H7 무력화", "unfollowed_placement", lambda tp: [],
+           "test_hook_h7.TestIndependentOfH3")
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

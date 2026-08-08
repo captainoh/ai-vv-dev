@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""H7 — 폴더 신설 환기의 «이행» 을 되짚는다 (SR-41 · SDD §3.8).
+
+🔴 여기서 재는 것은 «도달» 이 아니라 «이행» 이다.
+   SR-40 의 환기는 이미 100% 도달하고 있었고, 실측 이행률이 38.5% 였다.
+
+🔴 가장 중요한 시험은 `TestIndependentOfH3` 다 —
+   폴더 신설은 «문서 작업» 이라 H3 의 문턱(문서 아닌 편집)을 영영 넘지 않는다.
+   두 판정을 한 문턱에 묶으면 H7 이 발화할 일이 사라진다.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from helpers import (new_dir_notice_turn, skill_turn, tool_result_turn,
+                     user_turn, write_transcript)
+
+import session_close_notice as H
+
+REL = "documents/Works/new_thing/implementation_plan.md"
+
+
+class _Base(unittest.TestCase):
+
+    @contextlib.contextmanager
+    def transcript(self, *entries):
+        with TemporaryDirectory() as td:
+            yield write_transcript(Path(td), *entries)
+
+    def stop(self, tp: Path, n_other: int = 0, payload: dict | None = None):
+        """mode_stop 을 돌려 (종료코드, stderr) 를 준다."""
+        g = {"docs": [], "handoff": [], "other": [f"x{i}.py" for i in range(n_other)]}
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            rc = H.mode_stop(g, payload or {}, [], tp)
+        return rc, buf.getvalue()
+
+
+class TestUnfollowedPlacement(_Base):
+    """판정 함수 자체."""
+
+    def test_notice_without_skill_is_pending(self):
+        with self.transcript(user_turn(), new_dir_notice_turn(REL)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+    def test_skill_after_notice_clears(self):
+        with self.transcript(user_turn(), new_dir_notice_turn(REL), skill_turn()) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_skill_before_notice_does_not_clear(self):
+        """🔴 순서가 중요하다 — 앞서 부른 것은 이 문서를 본 것이 아니다."""
+        with self.transcript(skill_turn(), new_dir_notice_turn(REL)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+    def test_other_skill_does_not_clear(self):
+        with self.transcript(new_dir_notice_turn(REL),
+                             skill_turn("ai-agent-skills:doc-verify")) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+    def test_plain_new_doc_notice_is_ignored(self):
+        """폴더 신설이 «아닌» 신설 문서는 대상이 아니다 — 넓히면 곧 무시된다(체계 §6)."""
+        plain = tool_result_turn(f"[doc_check] {REL} — 새 문서다. **배치와 양식을 확인하라.**")
+        with self.transcript(plain) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_multiple_docs_all_listed(self):
+        b = "documents/Works/other/Work_Task.md"
+        with self.transcript(new_dir_notice_turn(REL), new_dir_notice_turn(b)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL, b])
+
+    def test_same_doc_not_duplicated(self):
+        with self.transcript(new_dir_notice_turn(REL), new_dir_notice_turn(REL)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+    def test_missing_file(self):
+        self.assertEqual(H.unfollowed_placement(Path("/does/not/exist.jsonl")), [])
+
+    def test_oversized_is_skipped(self):
+        """큰 기록은 건너뛴다 — 세션을 늦추지 않는다(MAX_BYTES)."""
+        with self.transcript(new_dir_notice_turn(REL)) as tp:
+            original, H.MAX_BYTES = H.MAX_BYTES, 1
+            try:
+                self.assertEqual(H.unfollowed_placement(tp), [])
+            finally:
+                H.MAX_BYTES = original
+
+
+class TestNoRefire(_Base):
+    """🔴 세션 범위 판정이라 stop_hook_active 로는 못 막는다 — 스스로 막아야 한다.
+
+    🔴 여기 시험은 `H.H7_HEAD` 를 «참조하지 않는다». 참조하면 그 상수가 틀려도
+       시험이 함께 틀려 통과한다 — 2026-08-08 뮤테이션이 실제로 그 구멍을 찾아냈다.
+       대신 실물 출력을 «왕복» 시키고, 표지가 좁은지를 따로 잰다.
+    """
+
+    def _fire(self, *entries) -> str:
+        """실제로 발화시켜 그 stderr 를 얻는다 — 리터럴을 베끼지 않는다."""
+        with self.transcript(*entries) as tp:
+            _, err = self.stop(tp)
+        return err
+
+    def test_own_output_clears(self):
+        err = self._fire(new_dir_notice_turn(REL))
+        self.assertIn("[H7]", err)                      # 발화는 했다
+        with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_notice_after_own_output_fires_again(self):
+        """이미 말한 «뒤» 새 폴더를 또 만들면 다시 말한다."""
+        err = self._fire(new_dir_notice_turn(REL))
+        b = "documents/Works/second/implementation_plan.md"
+        with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err),
+                             new_dir_notice_turn(b)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [b])
+
+    def test_mere_mention_does_not_clear(self):
+        """🔴 표지가 짧으면 «언급» 이 «해소» 로 오인된다.
+
+        이 문서를 쓰는 세션이 곧 `H7` 을 글로 언급하는 세션이다 —
+        표지가 `[H7]` 처럼 짧으면 그 언급만으로 판정이 꺼진다.
+        """
+        mention = user_turn("[H7] 이 뭐야? H7 판정을 설명해줘")
+        with self.transcript(new_dir_notice_turn(REL), mention) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+
+class TestIndependentOfH3(_Base):
+    """🔴 이 시험이 이 Phase 의 핵심이다.
+
+    2026-08-08 세션이 실패한 방식 그대로다 — 문서만 고쳐 H3 이 한 번도 안 떴고,
+    그 사이 환기를 건너뛴 것을 아무도 짚지 않았다.
+    """
+
+    def test_fires_when_only_docs_edited(self):
+        with self.transcript(new_dir_notice_turn(REL)) as tp:
+            rc, err = self.stop(tp, n_other=0)          # H3 문턱 미만
+        self.assertEqual(rc, 2)
+        self.assertIn("[H7]", err)
+        self.assertNotIn("[H3]", err)
+
+    def test_both_can_fire(self):
+        with self.transcript(new_dir_notice_turn(REL)) as tp:
+            rc, err = self.stop(tp, n_other=3)
+        self.assertEqual(rc, 2)
+        self.assertIn("[H3]", err)
+        self.assertIn("[H7]", err)
+
+    def test_silent_when_neither(self):
+        with self.transcript(user_turn()) as tp:
+            rc, err = self.stop(tp, n_other=0)
+        self.assertEqual(rc, 0)
+        self.assertEqual(err, "")
+
+    def test_stop_hook_active_silences_both(self):
+        with self.transcript(new_dir_notice_turn(REL)) as tp:
+            rc, err = self.stop(tp, n_other=3, payload={"stop_hook_active": True})
+        self.assertEqual(rc, 0)
+        self.assertEqual(err, "")
+
+    def test_no_transcript_keeps_h3(self):
+        """transcript 를 안 넘겨도 H3 는 종전대로 돈다 — 호출부 호환."""
+        g = {"docs": [], "handoff": [], "other": ["a.py"]}
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            rc = H.mode_stop(g, {}, [])
+        self.assertEqual(rc, 2)
+        self.assertIn("[H3]", buf.getvalue())
+
+
+class TestMessage(_Base):
+    """문구 — 결론이 아니라 «밟았는가» 를 묻는다(SR-28 을 넘지 않는다)."""
+
+    def test_mentions_path_and_is_not_a_verdict(self):
+        with self.transcript(new_dir_notice_turn(REL)) as tp:
+            _, err = self.stop(tp)
+        self.assertIn(REL, err)
+        self.assertIn("밟았는가", err)
+        self.assertIn("체계 §1.1", err)
+
+    def test_truncates_long_list(self):
+        turns = [new_dir_notice_turn(f"documents/Works/w{i}/plan.md") for i in range(5)]
+        with self.transcript(*turns) as tp:
+            _, err = self.stop(tp)
+        self.assertIn("외", err)
+
+
+if __name__ == "__main__":
+    unittest.main()

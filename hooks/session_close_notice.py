@@ -263,12 +263,28 @@ def unfollowed_placement(transcript: Path) -> list[str]:
 
        🔴 완벽하지는 않다 — 그 코드를 «읽으면» 결과가 도구 결과로 온다.
           남는 오탐의 결과는 «불필요한 환기» 이지 침묵이 아니라 안전한 방향이다.
+
+    🔴 skill 을 «먼저» 부른 것도 인정한다 — 같은 사용자 턴 안이면 (2026-08-08 실동작).
+       `doc-place` §5 는 *"판정 후 → 골격을 만든다"* 로 **판정을 먼저** 두므로,
+       앞뒤를 따지면 **정석대로 한 경우를 벌하게 된다.**
+       실제로 이 hook 이 그 오탐을 냈다 — 폴더를 만들기 전에 skill 을 불렀는데 잡혔다.
+
+       **턴 경계에서 리셋한다** — 앞 턴의 호출은 다른 작업의 것일 수 있다.
+       한 턴 안에서 «부르고 만들었다» 면 순서와 무관하게 밟은 것이다.
     """
     if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
         return []
     pending: dict[str, None] = {}                  # 순서를 지키는 집합
+    called_in_turn = False                         # 이 턴에 skill 을 불렀나
     with transcript.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
+            # 턴 경계 — 값싼 선별보다 «먼저» 본다. 경계 줄에는 표지가 없다
+            if '"type":"user"' in line or '"type": "user"' in line:
+                try:
+                    if is_real_user_turn(json.loads(line)):
+                        called_in_turn = False
+                except Exception:
+                    pass
             # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
             if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
                 continue
@@ -277,9 +293,12 @@ def unfollowed_placement(transcript: Path) -> list[str]:
             except Exception:
                 continue
             t = d.get("type")
-            if _called_skill(d) or (H7_HEAD in line and t != "assistant"):
-                pending.clear()                    # 불렀거나 이미 말했다 — 둘 다 해소로 본다
-            if NEW_DIR_MARK in line and t != "assistant":
+            if _called_skill(d):
+                pending.clear()                    # 불렀다 — 그 앞의 것은 해소된다
+                called_in_turn = True              # 이 턴에 «뒤이어» 생기는 것도 해소한다
+            elif H7_HEAD in line and t != "assistant":
+                pending.clear()                    # 이미 말했다
+            if NEW_DIR_MARK in line and t != "assistant" and not called_in_turn:
                 cwd = d.get("cwd")
                 for rel in NOTICE_RE.findall(line):
                     if _exists(rel, cwd):

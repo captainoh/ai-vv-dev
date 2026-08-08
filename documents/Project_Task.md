@@ -56,7 +56,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **61~90차** | 2026-08-06 ~ 08-08 | 16 | [completed_061_090](Project_Task/completed_061_090.md) |
+| **61~90차** | 2026-08-06 ~ 08-08 | 17 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |
 | 1~30차 | 2026-08-03 ~ 08-04 | 29 | [completed_001_030](Project_Task/completed_001_030.md) |
 | 차수 도입 이전 | 2026-06-13 ~ 08-03 | 54 | [completed_000_early](Project_Task/completed_000_early.md) |

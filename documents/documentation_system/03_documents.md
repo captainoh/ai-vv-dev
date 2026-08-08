@@ -711,7 +711,7 @@ implementation_plan.md                               "어떤 순서로 만들고
 | 정보 | 정본 | 파생 |
 |------|------|------|
 | 기능별 **진행 상태** | `Work_Task.md` 의 `status_impl` | `Project_Task.md` 현황 표 |
-| **완료 이력** | `Project_Task.md` | — |
+| **완료 이력** | `Project_Task.md` — 나눴으면 **`Project_Task/`**(§3.12.2) | — |
 | **예정(다음 할 일)** | **`Project_Task.md`** | 세션 런북 등은 **링크만**(체계 §1.4) |
 
 기능이 끝나면 그 폴더는 더 이상 갱신되지 않으므로, **시간순 이력의 정본은 프로젝트 쪽**이어야 한다.

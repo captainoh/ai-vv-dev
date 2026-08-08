@@ -33,7 +33,7 @@
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
     "documents/System_Design/skill_layer_design.md": "3cfd5ef59b962c81490c8ed0585c81dd6412e6a4b35ff51ae4343790c61fdff3",
-    "skills/doc-work/SKILL.md": "d5f044ace2766cf1fcc7e5f020448e980ed7ff2aa60bda6bc159b2e3db85e438",
+    "skills/doc-work/SKILL.md": "4846da142f13261dad9876871c9e680b8f4d89bc3c9f671998ff9add7a315aa0",
     "skills/doc-verify/SKILL.md": "ef3f9c6615c3cf71a0f7500399264794aaceb3de9d69b33070d23b04e9b8a1b1",
     "skills/doc-place/SKILL.md": "ba964ed9e01dce6334043f629742ffee594bdf8a18f4ee581f3be7fbcc921e30",
     "skills/doc-trace/SKILL.md": "3152657756fa4046c62c469c93b2b30458d28973eaf9e6540c2d5bef407747e3"
@@ -52,13 +52,13 @@
   "documents/Implementation/rule_monitoring/hooks/implementation_plan.md": {
     "documents/System_Design/rule_monitoring/03a_hook_doc.md": "4597658557cd2fbb5dc8e407b73bacac1a7c654ca5dff1b9f16a4f649999ee43",
     "documents/System_Design/rule_monitoring/03c_hook_code.md": "19a6f299c8271298aaad7c5895c9632bfa4fb0f31a56ff0ae3ed20a585682542",
-    "documents/System_Design/rule_monitoring/03d_hook_session.md": "d328ac66ec7b1da3907b071b77e10c65e6b37f6d62c3b772610043dec14b2877"
+    "documents/System_Design/rule_monitoring/03d_hook_session.md": "bd2dbf918bef9d67444af81323037f28875555ada3b93af3df8a54ef78d1b164"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "c4407add69a845b4c70984c374e88abab8feb433cde420c7b75cee92b2cce3e6",
     "documents/documentation_system/README.md": "b4798098439a53c3cd62a662eb1ba0455602eae246c239db385a53ba272ee914",
     "scripts/check_docs.py": "cd699aa981207ca8c593e1fdf9f525a458294f8d2134729f6e70a1d84a074e14",
-    "skills/doc-work/SKILL.md": "d5f044ace2766cf1fcc7e5f020448e980ed7ff2aa60bda6bc159b2e3db85e438",
+    "skills/doc-work/SKILL.md": "4846da142f13261dad9876871c9e680b8f4d89bc3c9f671998ff9add7a315aa0",
     "skills/doc-verify/SKILL.md": "ef3f9c6615c3cf71a0f7500399264794aaceb3de9d69b33070d23b04e9b8a1b1",
     "skills/change-contract/SKILL.md": "7e937c24f2dcdb121550d77a4099c01694c2d839a92b8a2e8b421d5e9d37bd3b",
     "documents/Reference/claude_structure.md": "be8015fec2bcbc750782bfa47c0f58e62f278841890dff42ba518da32d5f4b0d"
@@ -114,7 +114,8 @@
   },
   "documents/System_Design/rule_monitoring/03d_hook_session.md": {
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958",
-    "hooks/session_close_notice.py": "2926edce40a4a035b5f2ef536bc98f903cce1fb5b0d9a97344669085902d3558"
+    "hooks/session_close_notice.py": "2926edce40a4a035b5f2ef536bc98f903cce1fb5b0d9a97344669085902d3558",
+    "hooks/session_handoff_notice.py": "93147d7ba3c8e99a53a1401d3a5c997d348355cc717f175d59efdb3f512a69ca"
   },
   "documents/System_Design/rule_monitoring/04_relation.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
@@ -125,16 +126,12 @@
     "scripts/check_docs.py": "cd699aa981207ca8c593e1fdf9f525a458294f8d2134729f6e70a1d84a074e14"
   },
   "documents/System_Design/skill_layer_design.md": {
-    "skills/": "e0142a9d1dba1c0a942ab5f66bf066d5508274fac4492ff3ba89516d505dafff",
+    "skills/": "dba680df330c57ba6ca7ba0bf2a044072f3d51abe5cfc8b4fb05a7c3b7e18ec9",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "25205f8ebe71f3d7a815130e8c5377a87006ce5dcec6f394aa99a3ff88180862"
   },
-  "documents/Works/project_task_split/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring/02_overview.md": "b5d61a2be3f3640308e59b13ab5608c20cd6b69c851d08fb3c4da7f92597a7ed",
-    "scripts/check_docs.py": "cd699aa981207ca8c593e1fdf9f525a458294f8d2134729f6e70a1d84a074e14"
-  },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "d2991e4dfffd0eba54fe7a3b0e0973b4716534f84382e89064e7cda66cabe6e2",
+    "documents/documentation_system/03_documents.md": "2a3fa800a2f42c26170b993fa818a6241dfe8f288c244000708d27e55db8de7b",
     "documents/documentation_system/04_format.md": "90284fdaac112f4ba5df93eb27a60b9473e86fff148dd25f443656f2d69dd5c5"
   }
 }

@@ -88,7 +88,8 @@ def main() -> int:
         return 0                                   # 남은 것이 없으면 아무 말도 하지 않는다
 
     print(f"[session_handoff] 열려 있는 재개 문서 {len(active)}건 — 체계 §1.4 (1) 을 밟을 것")
-    print("  세션 시작 절차: 읽는다 → Project_Task.md 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
+    print("  세션 시작 절차: 읽는다 → Project_Task 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
+    print("    · 그 §3 이 «색인 표» 면 Project_Task/ 아카이브를 연다 — 최근 것이 가장 높은 구간 위쪽에 있다")
     for p in active[:MAX_SHOW]:
         fm = read_frontmatter(p)
         bits = [f"session: {fm['session']}"] if "session" in fm else []

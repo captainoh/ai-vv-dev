@@ -40,7 +40,7 @@ status: reviewed
 | 시스템 요구·`boundary` | `SyRS/SyRS.md` |
 | 현재 아키텍처 | `System_Design/typed_manifest_design.md` |
 | 배포 시험 항목 | `Integration_Test/Integration_Test.md` |
-| 완료 이력·예정 | `Project_Task.md` |
+| 완료 이력·예정 | `Project_Task.md` — **완료 이력은 `Project_Task/` 아카이브**(체계 §3.12.2) |
 | 용어 | `glossary.md` |
 | **명령어 사용법** | 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
 | **설치·동기화·검증 절차** | **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다(체계 §3.11.2) |

@@ -74,7 +74,7 @@
     "documents/System_Design/rule_monitoring_design.md": "c4407add69a845b4c70984c374e88abab8feb433cde420c7b75cee92b2cce3e6"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "b06b1bdfd787ad98729356ef189fe5b79eec35f031b19cacb94be16e6b3ce45b"
+    "tests/": "454689b92b79518dd655d6a2a73a802c637c9bd3a6c02b788285f934603bddb3"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
@@ -129,6 +129,10 @@
     "skills/": "dba680df330c57ba6ca7ba0bf2a044072f3d51abe5cfc8b4fb05a7c3b7e18ec9",
     "manifest.yaml": "cf5e36713f11389cb8e2193ff685da0fa9cf563ac1e5643abb23b7b59bbc52dd",
     "documents/Guide/workflow.md": "25205f8ebe71f3d7a815130e8c5377a87006ce5dcec6f394aa99a3ff88180862"
+  },
+  "documents/Works/changelog_generator_generalize/implementation_plan.md": {
+    "scripts/gen_changelog_index.py": "22f26d2b4d0dfa21d054b69a98d7f17d3d0837df4bdf6e03fc4bd184166ed737",
+    "scripts/check_all.py": "d9e0a878ca49fb1f2f55c0c3388ca323dd2366c92cf86b184a68e09e5276a9b3"
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "2a3fa800a2f42c26170b993fa818a6241dfe8f288c244000708d27e55db8de7b",

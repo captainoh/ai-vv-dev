@@ -52,9 +52,19 @@ class TestUnfollowedPlacement(_Base):
         with self.transcript(user_turn(), new_dir_notice_turn(REL), skill_turn()) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
-    def test_skill_before_notice_does_not_clear(self):
-        """🔴 순서가 중요하다 — 앞서 부른 것은 이 문서를 본 것이 아니다."""
-        with self.transcript(skill_turn(), new_dir_notice_turn(REL)) as tp:
+    def test_skill_before_notice_clears_in_same_turn(self):
+        """🔴 2026-08-08 에 «뒤집었다» — 판정을 먼저 하는 것이 정석이다.
+
+        `doc-place` §5 는 *"판정 후 → 골격을 만든다"* 로 정한다.
+        앞뒤를 따지면 **정석대로 한 경우를 벌한다** — 실제로 이 hook 이 그 오탐을 냈다.
+        """
+        with self.transcript(user_turn(), skill_turn(), new_dir_notice_turn(REL)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_skill_in_previous_turn_does_not_clear(self):
+        """🔴 다만 «앞 턴» 의 호출은 다른 작업의 것일 수 있다 — 턴 경계에서 리셋한다."""
+        with self.transcript(user_turn(), skill_turn(),
+                             user_turn("다른 일을 해줘"), new_dir_notice_turn(REL)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])
 
     def test_other_skill_does_not_clear(self):

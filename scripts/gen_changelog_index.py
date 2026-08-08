@@ -9,9 +9,20 @@
   H1        `# <날짜> · <판> — <제목>`   (판은 없을 수 있다: `# <날짜> · <제목>`)
   머리글 표 `| **대상** | <절 목록> |`
 
+대상을 어떻게 찾나 (2026-08-08 일반화 · Project_Task 예정 16(a))
+  기본은 «자동 발견» 이다 — `<root>/documents/**/Changelog/` 중
+  **형제에 `CHANGELOG.md` 가 있는** 폴더만 받는다.
+  🔴 색인이 없는 폴더에 색인을 «만들어 주지» 않는다 — 그 폴더는 이 구조가 아니다
+     (체계 §1.1 「빈 폴더 금지」와 같은 방향).
+  하나만 처리하려면 `--doc <문서 폴더>` 를 준다.
+
+  왜 자동 발견이 기본인가 — `check_all.py` 가 `--root . --check` 로 부른다.
+  인자를 안 바꾸고도 «대상이 늘면 함께 검사» 되어야 한다.
+
 사용
   python scripts/gen_changelog_index.py --root <저장소 루트>
   python scripts/gen_changelog_index.py --root . --check   # 갱신이 필요한지만 본다(exit 1)
+  python scripts/gen_changelog_index.py --root . --doc documents/documentation_system
 """
 from __future__ import annotations
 
@@ -20,8 +31,9 @@ import re
 import sys
 from pathlib import Path
 
-REL_DIR = "documents/documentation_system/Changelog"
-REL_INDEX = "documents/documentation_system/CHANGELOG.md"
+DOCS = "documents"
+LOG_DIR = "Changelog"
+INDEX = "CHANGELOG.md"
 
 # 표 위쪽(머리글·주의)은 사람이 쓴다. 생성기는 «표 본문» 만 갈아 끼운다.
 TABLE_HEAD = "| 날짜 | 판 | 제목 | 대상 |\n|---|---|---|---|\n"
@@ -40,9 +52,26 @@ def parse(path: Path) -> tuple[str, str, str, str] | None:
     return date, ver, title, (t.group(1) if t else "—")
 
 
-def build(root: Path) -> str:
+def find_targets(root: Path, only: str | None = None) -> list[Path]:
+    """색인을 만들 «문서 폴더» 들 — `Changelog/` 와 `CHANGELOG.md` 를 «둘 다» 가진 곳.
+
+    🔴 둘 다를 요구하는 것이 이 함수의 핵심이다.
+       `Changelog/` 만 있으면 아직 이 구조가 아니고, 색인만 있으면 로그가 없다.
+       한쪽만 보고 만들어 주면 «빈 색인» 이 생겨 체계 §1.1 을 흉내 내게 된다.
+
+    `only` 를 주면 그 폴더 하나만 본다 — 조건은 같다.
+    """
+    base = root / DOCS
+    if not base.is_dir():
+        return []
+    cands = [root / only] if only else sorted(
+        d.parent for d in base.rglob(LOG_DIR) if d.is_dir())
+    return [d for d in cands if (d / LOG_DIR).is_dir() and (d / INDEX).is_file()]
+
+
+def build(root: Path, doc: Path) -> str:
     rows: list[tuple[str, str, str, str, str]] = []
-    for f in sorted((root / REL_DIR).glob("change_log_*.md")):
+    for f in sorted((doc / LOG_DIR).glob("change_log_*.md")):
         got = parse(f)
         if not got:
             print(f"  (skip) 머리 형식을 못 읽음: {f.name}", file=sys.stderr)
@@ -67,25 +96,52 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
+    ap.add_argument("--doc", default=None,
+                    help="문서 폴더 하나만 (root 기준 상대경로). 없으면 자동 발견")
     a = ap.parse_args()
     root = Path(a.root).resolve()
-    idx = root / REL_INDEX
-    if not idx.is_file():
-        print(f"[gen_changelog] 색인이 없다: {idx}", file=sys.stderr)
+
+    targets = find_targets(root, a.doc)
+    if not targets:
+        where = a.doc or f"{DOCS}/**/{LOG_DIR}"
+        print(f"[gen_changelog] 대상이 없다: {where} "
+              f"({LOG_DIR}/ 와 {INDEX} 를 «둘 다» 가진 폴더를 찾는다)", file=sys.stderr)
         return 2
 
-    cur = idx.read_text(encoding="utf-8")
-    head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
-    new = head + build(root)
+    stale, wrote = [], []
+    for doc in targets:
+        idx = doc / INDEX
+        # 🔴 «바이트로» 읽고 «바이트로» 비교한다 (2026-08-08).
+        #    read_text 는 CRLF 를 LF 로 바꿔 읽으므로, 디스크가 CRLF 여도
+        #    "이미 최신" 으로 판정되어 write_bytes 가 영영 호출되지 않는다 —
+        #    실측: 전환 직후 색인이 CRLF 95줄 · LF 0 인 채로 왕복 4단계를 통과했다.
+        #    파싱은 LF 로 정규화해서 한다(TABLE_HEAD 가 \n 을 갖는다).
+        raw = idx.read_bytes()
+        cur = raw.decode("utf-8").replace("\r\n", "\n")
+        head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
+        new = head + build(root, doc)
+        if new.encode("utf-8") == raw:
+            continue
+        rel = idx.relative_to(root).as_posix()
+        if a.check:
+            stale.append(rel)
+            continue
+        # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+        #    2026-08-08 실측: 이 생성기가 만든 색인이 CRLF 95줄 · LF 0 이었다.
+        #    같은 원인의 사고가 두 번 있었다(Project_Task 예정 15).
+        idx.write_bytes(new.encode("utf-8"))
+        wrote.append(rel)
 
-    if new == cur:
-        print("[gen_changelog] 이미 최신")
-        return 0
-    if a.check:
-        print("[gen_changelog] 🔴 색인이 로그와 어긋난다 — --check 없이 다시 실행할 것")
+    if stale:
+        for rel in stale:
+            print(f"[gen_changelog] 🔴 색인이 로그와 어긋난다: {rel}")
+        print("  --check 없이 다시 실행할 것")
         return 1
-    idx.write_text(new, encoding="utf-8")
-    print(f"[gen_changelog] 색인 갱신: {idx}")
+    if wrote:
+        for rel in wrote:
+            print(f"[gen_changelog] 색인 갱신: {rel}")
+        return 0
+    print(f"[gen_changelog] 이미 최신 (대상 {len(targets)}개)")
     return 0
 
 

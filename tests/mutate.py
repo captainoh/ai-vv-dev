@@ -27,6 +27,7 @@ sys.path.insert(0, str(TESTS))
 import helpers  # noqa: E402,F401 — scripts/ · hooks/ 를 sys.path 에 넣는다
 import check_docs as C  # noqa: E402
 import doc_check_notice as D  # noqa: E402
+import gen_changelog_index as G  # noqa: E402
 import session_close_notice as H  # noqa: E402
 
 
@@ -61,7 +62,7 @@ def main() -> int:
         🔴 먼저 «가진» 모듈을 고른다 — 셋 다 없으면 `AttributeError` 로 즉시 죽는다.
            조용히 넘기면 «뮤테이션을 걸었다고 믿는데 아무것도 안 바뀐» 상태가 된다.
         """
-        mod = next((m for m in (H, C, D) if hasattr(m, target)), None)
+        mod = next((m for m in (H, C, D, G) if hasattr(m, target)), None)
         if mod is None:
             raise AttributeError(f"어느 모듈에도 없다: {target}")
         orig = getattr(mod, target)
@@ -123,6 +124,16 @@ def main() -> int:
     mutate("신설 환기의 지목 제거", "new_doc_notice",
            lambda rel, target: [f"[doc_check] {rel} — 새 문서다."],
            "test_hook_h2_new_doc.TestNotice")
+
+    # (16) 색인 생성기를 «첫 대상 하나» 만 보게 되돌린다 — 일반화 이전 상태다.
+    #    🔴 대상이 늘어도 나머지가 «조용히» 낡는다. 이 저장소엔 아직 대상이 하나뿐이라
+    #       합성 fixture 로 둘을 만들지 않으면 이 결함이 보이지 않는다.
+    mutate("색인 생성기 — 첫 대상만", "find_targets",
+           lambda root, only=None: G.find_targets.__wrapped__(root, only)[:1]
+           if hasattr(G.find_targets, "__wrapped__") else
+           [d for d in [root / "documents" / "documentation_system"]
+            if (d / "Changelog").is_dir() and (d / "CHANGELOG.md").is_file()],
+           "test_changelog_index.TestGenerate")
 
     # (15) Project_Task 를 «파일 하나» 로만 보게 되돌린다 — 분할 순간 조용히 반쪽만 본다.
     #    🔴 W4 는 오탐이 아니라 «침묵» 쪽으로 깨진다. 그것을 시험이 잡는지 본다.

@@ -21,7 +21,7 @@ status: reviewed
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | **규칙 준수 감시** — 트랙 A 문서 규칙 · 트랙 B 출력 형식 | 🟢 hook **H1·H2 실전 확인 통과**(2026-07-31) · **H3 도달 확인**(2026-08-04) · H4 대기 · 검사 W5~W9·R1·**R2**·L2·D2 · `--file` · `check_answer.py`(`H5`) · **회귀 시험 `tests/`**(`IT-14`~`16`) · **변경 계약 공통화**(엔진 공유 + 공통/고유 2층 · `SyRS` SR-30 충족) · **요구 문서 연쇄 규칙**(`requirement-phase-closed` — 완료 신호에만 반응, 2026-08-01) · **Phase 13 다중 문서 루트 완료**(`--all-roots` — subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** · 루트를 `git ls-files` 로 **유도** · `boundary`는 `git-subtree-dir` · 체계 **§1.2 정책 신설**(v7.21) **검사는 넓게 수정은 좁게** — push-back 으로 전달되므로 하위 Unit 은 검사만 · 검증 6종) · **subagent 취소**(C 범주 위반 0)<br>**2026-08-06: `<Unit>/<Feature>` 두 단으로 갈랐다** — Feature 6개(`hooks`·`doc_checker`·`relation_checkers`·`answer_checker`·`regression_tests`·`spec_layer`) · 옛 `Phase NN` ↔ 새 자리는 **Unit 진척의 대응표**가 잇는다 | [Unit 진척](Implementation/rule_monitoring/Work_Task.md) · [계획](Implementation/rule_monitoring/implementation_plan.md) |
-| **`Project_Task.md` cap 초과 분할** (2026-08-08 착수) — 이 문서가 **한 번에 안 읽힌다**(416줄 중 186줄에서 잘렸다 · 32,991 토큰 · cap **25,000**). 완료 구역이 58% 를 차지한다.<br>🔴 **코드를 먼저 고치고 문서를 나눈다** — `check_docs.py` 가 이 파일을 **파일명으로 하드코딩**해 4자리에서 특별 취급한다(`W8`·`W4`·`_completed_zone`·변경 계약). 63차 감시 층 `SDD` 분할은 바깥이 **주소**를 참조해 경로만 지키면 됐으나, 이번엔 **「완료 구역을 갖는다」는 구조적 사실**을 참조하므로 경로 유지로는 안 된다.<br>**변경 대상**: `SDD` 4자리 — 검사 `W8` 의 *"그 문서 한 곳만 본다"* 가 거짓이 된다 | 🟡 착수 | [Work_Task](Works/project_task_split/Work_Task.md) · [계획](Works/project_task_split/implementation_plan.md) |
+| **`Project_Task.md` cap 초과 분할** (2026-08-08 착수) — 이 문서가 **한 번에 안 읽힌다**(416줄 중 186줄에서 잘렸다 · 32,991 토큰 · cap **25,000**). 완료 구역이 58% 를 차지한다.<br>🔴 **코드를 먼저 고치고 문서를 나눈다** — `check_docs.py` 가 이 파일을 **파일명으로 하드코딩**해 4자리에서 특별 취급한다(`W8`·`W4`·`_completed_zone`·변경 계약). 63차 감시 층 `SDD` 분할은 바깥이 **주소**를 참조해 경로만 지키면 됐으나, 이번엔 **「완료 구역을 갖는다」는 구조적 사실**을 참조하므로 경로 유지로는 안 된다.<br>**변경 대상**: `SDD` 4자리 — 검사 `W8` 의 *"그 문서 한 곳만 본다"* 가 거짓이 된다 | 🟡 **Phase 0~2 완료** — 진입점 **71.6k → 29.2k** · 남은 것은 Phase 3(체계 8자리)·4(검증) | [Work_Task](Works/project_task_split/Work_Task.md) · [계획](Works/project_task_split/implementation_plan.md) |
 
 ## 2. 예정
 
@@ -51,254 +51,21 @@ status: reviewed
 
 ## 3. 완료
 
-- **2026-08-08 (76차)** **`Project_Task` 분할 — 코드를 «먼저» 폴더 인식으로**(예정 없음 · 진행 중) — Phase 0 에서 **체계를 전부 읽었고** 🔴 **§3.14 가 이 분할의 근거를 이미 적어 두고 있었다**(*"index 가 푸는 것은 누적형의 부피"*) · `project_task_files()` 신설 · **분할 전에도 경고 증가 0** → [Phase 57](Implementation/rule_monitoring/doc_checker/Work_Task.md)
-
-- **2026-08-08 (75차)** **지목이 한 턴 만에 값을 했다** — `H3` 을 오늘 세 번 받았고 **앞의 둘은 안 불렀다**(이름이 없었다) · 그 `doc-trace` 가 🔴 **「지목」의 두 뜻**을 찾았다(`SR-28` 은 **어느 문서**·안 한다 / 새것은 **어느 skill**·한다) · **`H7` 오탐 3차** → 실재 경로 확인 추가 → [Phase 56](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-08 (74차)** **환기가 skill 을 「지목」하게 했다**(예정 20) — 🔴 **세 층**: 지목·도달·이행 · `H3` 에 `doc-trace` 한 줄(**90발화/1이행** — 이름이 없어 떠오를 수 없었다) · `doc-verify` 는 **뺐다**(40/**0** — 실패가 아니라 **중복**) · 지목은 **좁히지 않는다** → [Phase 56](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-08 (73차)** **`H7` 실전 확인 — 시험 152개가 초록인 채 결함 2건** — 🔴 hook 출력은 **`type: attachment`** 이지 `user` 가 아니다 · **fixture 를 내가 만들어 시험이 오해를 굳혔다** · 오탐을 좁히다 **정탐을 죽였다** → `assistant` 만 제외로 되돌림 → [Phase 55](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-08 (72차)** **hook `H7` 신설 — 환기의 「도달」이 아니라 「이행」을 잰다**(`SR-41`) — 🔴 **도달률은 이미 100%** 인데 이행률이 **12.7%**(폴더 신설 38.5%) · 갈린 것은 **안 했을 때 흔적이 남는가** · 세 겹(당위형 · `Stop` 되짚기 · **바꾸기 전 측정**) · 문턱을 `H3` 과 **독립**으로 → [Phase 55](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-07 (71차)** **검사 `W11` 신설 — 진행 중인데 그 작업이 끝나 있다**(체계 §3.13) — 변경 계약에 넣으려 했으나 **규칙은 이미 있었다** · 🔴 **문제는 판정 단위** — `then` 이 파일 단위라 이 문서를 **건드리기만 하면** 만족된다(18건 중 13건 동반) · **침묵보다 나빴다** → [Phase 54](Implementation/rule_monitoring/doc_checker/Work_Task.md)
-
-- **2026-08-07 (70차)** **완료 신호가 세 곳에서 갈려 있던 것을 맞췄다** — 감시 층 `SDD` 분할은 63차로 **완료 등재됐는데** §1 진행 중 표에 *"⬜ 2단계 미착수"* 로 남아 있었고, 그 작업 진척서의 **단계 표도** 같았다(기록은 「완료」) · **보고서가 골격이었다** — 완료의 근거가 비어 있었다 · 원인은 **기록은 덧붙이면 되고 표는 손이 간다**는 비대칭 → [보고서](Works/sdd_rule_monitoring_split/walkthrough.md)
-
-- **2026-08-07 (69차)** **검사 `W10` 신설 — 파일명은 영문으로**(체계 §4.7.1) — 착수 직전 *"위반 이력 없음"* 판단이 **실측에 뒤집혔다**(3건) · 박제 **면제하지 않고 이행**(개명해도 색인은 본문 `H1` 을 읽어 안 깨졌다) · **첫 두 자리 코드**라 `D3` 대조가 「W10」을 `W1` 로 읽던 것을 고쳤다 · 작업공간 기준선 716개 중 145건 → [Phase 53](Implementation/rule_monitoring/doc_checker/Work_Task.md)
-
-- **2026-08-07 (68차)** **변경 계약 사각지대를 닫았다**(예정 17 완료) — 분할이 「신설」의 표지를 바꿔 규칙이 **조용히 침묵**했다 · **과잉 발화는 늘지 않았다**(100커밋 3→3) · 이행표 단독 수정은 **한계로 판정**(3→14회라 기각) · **고유 계약 파일 신설**(최초) · 시험 9건 → [Phase 52](Implementation/rule_monitoring/relation_checkers/Work_Task.md)
-
-- **2026-08-07 (67차)** **머리글 표 수명주기를 규격으로 세웠다**(v8.27) — 「세 구역」 **승격은 기각**(박제 문서에서 머리글 표는 박제다 · 체계 §3.14·§3.9 와 충돌) · 축은 **「본문을 말하는가, 되풀이하는가」** · 누적형 넷 중 **둘이 사각지대**였다 · 체계 §4.1.1 정정 → [로그](documentation_system/Changelog/change_log_2026-08-07_v8.27_header_table_lifecycle.md)
-
-- **2026-08-07 (66차)** **진입점 §1 의 두 「고친다」를 갈랐다**(v8.26) — 낱말이 겹쳐 **체계를 고치는 일이 부분 읽기 행에 먼저 걸렸다** · 실사고로 체계 §5.2 규정을 놓쳤다 · **규칙을 더하지 않고 낱말만 좁혔다** · 겹치면 「전부」가 이긴다는 규칙 신설 → [로그](documentation_system/Changelog/change_log_2026-08-07_v8.26_split_two_fix_rows.md)
-
-- **2026-08-07 (65차)** **짝 문서에 공통 골격을 넣고 체계 §5.2 연결을 보충했다**(v8.25) — 짝 문서가 「체계 §3 전용」이라 **예외 한 곳**을 열었다 · **전부 읽기가 v8.24 의 누락을 드러냈다** — 체계 §5.2 가 이미 정한 「머리글 표 = 갱신」이 체계 §4.1.1 에 빠져 있었다 → [로그](documentation_system/Changelog/change_log_2026-08-07_v8.25_header_table_template.md)
-
-- **2026-08-07 (64차)** **머리글 표를 규격으로 세웠다**(v8.24) — 26곳이 같은 표를 다는데 **체계 §4.1 에 자리가 없었다** · **필수는 「진입점」 한 행뿐** — 계열마다 3~5행이라 넷을 강제하면 절반이 위반이 된다 · 근거는 `ADR-DS-0013` → [로그](documentation_system/Changelog/change_log_2026-08-07_v8.24_header_table_spec.md)
-
-- **2026-08-06 (63차)** **감시 층 `SDD` 를 파일 10개로 나눴다** — 81k 토큰이라 한 번에 안 읽혔다 · **경계를 「절 번호」가 아니라 「hook 실물」로 잡았다** — 번호 순이면 `H2`·`H3` 가 각각 두 파일로 찢어진다 · 진입점 경로 유지(바깥 참조 139곳) → [진입점](System_Design/rule_monitoring_design.md) · [계획 §7](Works/sdd_rule_monitoring_split/implementation_plan.md)
-
-- **2026-08-06 (62차)** **체계 전수 정합성 점검 — 결함 9건 수정**(v8.23) — 🔴 가장 위험한 것은 **용어 요약표가 규칙이 명시적으로 부정한 정의**(박제=「아무것도 못 고침」)를 갖고 있던 것 · 색 원 규칙을 **정의하는 문장 자체**가 985건 일괄 치환의 흘림으로 깨져 있었다 → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.23_consistency_audit_fixes.md)
-
-- **2026-08-06 (61차)** **경고 기준선 — 「늘어난 것만」 본다** — 경고가 요약에서 「통과」로 접혀 **«늘 있던 것» 과 «방금 늘린 것» 이 같아 보였다** · **설정**(`.doccheck.json`)과 **생성물**(`.doc_warnings.json`)은 자리를 가른다 → [`SDD`](System_Design/rule_monitoring_design.md) §5.2 · [Phase 50](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 `ADR-0008` 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](System_Design/rule_monitoring_design.md) §2.3 · [Phase 49](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-06 (59차)** **`SR-40` 실전 확인 통과 · `ADR-0008` 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [`ADR-0008`](Decisions/0008_false_positive_layers.md) · [Phase 48](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](System_Design/rule_monitoring_design.md) §3.3 · [Phase 47](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-06 (57차)** **`H3` 순서 판정을 「앞 문서화」로 넓혔다**(`plan`·`syrs`·`sdd`) — `SyRS` → `SDD` → 코드 순으로 간 세션이 위반으로 읽혔다 · **`작업 원칙 [27]` (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다** → [`SDD`](System_Design/rule_monitoring_design.md) §3.3 · [Phase 46](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-06 (56차)** **`SR-40` 신설 — 문서가 «새로» 생기면 배치·양식을 환기한다** — 「양식」은 hook `H2` 가 이미 잡고 있었고 새것은 **「위치」와 「환기」** 다 · 위치 적합성은 본문을 읽어야 갈린다(`SR-28`) → [`SyRS`](SyRS/SyRS.md) §1.1 · [`SDD`](System_Design/rule_monitoring_design.md) §3.7 · [Phase 45](Implementation/rule_monitoring/hooks/Work_Task.md)
-
-- **2026-08-06 (55차)** **「갱신 내용」 구역 폐지 · 계획서 §1~§3 을 `ADR-0007` 로**(v8.22) — 그 구역은 **체계 §4.1 구조에 없는 자리**였고 담기던 것이 **진척서와 두 벌**이었다(뒤로 옮기면 두 벌이 남는다) · 🔴 **v8.21 판정 정정** — `SyRS` §0 에 *"원천을 `Decisions/` 로 옮긴"* 선례가 **두 줄 위에** 있었다 · 연쇄 둘(`SDD` §6 · `SyRS` §0)을 함께 고쳤다 · 계획서 **762 → 347줄(−54%)** → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.22_drop_update_section.md)
-
-- **2026-08-06 (54차)** **계획서 본문에 과거를 남기지 않는다 — v8.20 을 좁혔다**(v8.21) — 사용자 지적: *"과거의 오류 때문에 규칙에 예외를 두지 않는다 · 필요하면 git 으로 본다"* · 🔴 **그러나 조사에서 `SyRS` §0 이 계획서 §1~§3 을 「요구의 원천」으로 등재하고 있었다**(체계 §3.2.1) · 그래서 **§4(61줄)만 지우고 §1·§3 은 남겼다** · 박제 정의를 「착수 시점 구역」→ **「`SyRS` 원천인 절」**로 좁혀 검증 가능하게 · 체계 §3.4 신설(본문·진척·변경이력·git 넷이 각자의 몫) → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.21_no_past_in_plan_body.md)
-
-- **2026-08-06 (53차)** **계획서의 「착수 시점」 구역을 박제로 등재했다**(v8.20) — 체계 §5.2 표의 계획서 행 특수 구역이 **「—」** 였는데 실물에는 **93줄이 배너를 달고** 있었다 · **실물이 먼저 갈라졌고 규격이 뒤따랐다** · 판정은 v8.19 시간축 그대로(*"「그때」가 붙는가"*) · 본문·`status` 는 손대지 않았다(정정이 아니라 **노후**) → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.20_plan_frozen_region.md)
-
-- **2026-08-06 (52차)** **`SDD` ↔ 계획서 경계를 「시간축」으로 다시 그었다**(v8.19) — 🔴 **규격이 네 자리에서 갈려 있었고 하나는 정면 모순**(체계 §3.0 「판단내용」 ↔ 체계 §3.3 「결정 이유 안 씀」) · 종전 축 「구조 vs 순서」는 **둘 다 갱신형이고 둘 다 「지금」을 말해** 겹쳤다 · 판정 한 줄 — *"「먼저·다음·그 뒤에」가 성립하는가"* → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.19_sdd_plan_boundary.md)
-
-- **2026-08-06 (51차)** **Unit 계획서를 좁혔다** — §6 도입 순서 **260줄**을 Feature 계획서 셋으로 · **55.6KB → 41.6KB(cap 80%)** · 목표 75% 는 **미달**(변경이력 148줄은 체계 §4.1 이 분리를 금지) · 🔴 **`grep` 전수 조사가 Feature 진척 7건이 「틀리게」 가리키던 것을 드러냈고 이관이 그것을 고쳤다** → [경위](Works/rule_monitoring_plan_narrowing/walkthrough.md)
-
-- **2026-08-06 (50차)** **감시 층을 `<Unit>/<Feature>` 두 단으로 갈랐다** — `Work_Task.md` **129.3KB(cap 2.5배)** → Feature 6개 · **전부 cap 안**(최대 68%) · 구조 대조 6항목 전부 일치 · **옛 `Phase NN` 번호를 그대로 두고** Unit 층 대응표가 잇는다 · 🔴 **약 3분의 1이 `Works/` 성격이었으나 소급하지 않았다**(`spec_layer`) → [경위](Works/rule_monitoring_feature_split/walkthrough.md)
-
-- **2026-08-06 (49차)** **`type: index` 신설 — 색인을 `log` 에서 떼어냈다**(v8.18) — 🔴 **`type: log` 91건이 네 갈래**였고 유도로 맞는 것은 진척 33건뿐 · 색인은 생성기가 **덮어쓰는데 「누적」으로 판정**돼 `W2` 같은 기존 줄 검사를 건너뛰었다 · 개별 로그는 `frozen_lines` 가 박제와 누적을 같게 묶어 **영향 없음** · 시험 78건 → [경위](Works/index_doc_type/walkthrough.md)
-
-- **2026-08-06 (48차)** **검사 `R2` 신설 — 가리키는 절이 실재하는가**(v8.11) — 🔴 **`E3` 는 «파일이 있나» 까지만 본다** · 절 참조 1,628건 중 링크는 **2%** 뿐이라 평문을 푼다(「체계」가 90% · 번호에서 파일 유도) · 대응표는 **진입점 표에서 읽는다** · 시제품이 **진짜 결함 4건**을 찾았다 → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.11_check_r2_section_refs.md)
-
-- **2026-08-06 (47차)** **그 규격을 체계 §4.1.1 → §3.14 로 옮겼다**(v8.10) — 짝 문서가 체계 §3 전용이라 예시를 둘 곳이 없었다 · 🔴 **기각했던 안을 되살렸다** — 체계 §3.13 이 이미 「문서 종류가 아닌 구조 절」이었다 · ADR 은 접두만 · 짝 문서 예시 3종 + 체계 §3.9 머리글 표 보강 → [로그](documentation_system/Changelog/change_log_2026-08-06_v8.10_foldered_doc_spec_to_section3.md)
-
-- **2026-08-05 (46차)** **「폴더가 된 문서」 구조를 규격으로 세웠다**(v8.9) — 체계 §4.1 예외는 *"해도 된다"* 까지였고 **어떻게는 관행뿐**이었다 · **체계 §4.1.1 신설**(구성·색인↔로그·근거 연결) · 🔴 **로그 「대상」 행은 빠져도 경보가 없다** · ADR 파일명 규격 충돌 해소 · 링크 12건 중 4건 → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.9_foldered_doc_spec.md)
-
-- **2026-08-05 (45차)** **체계 §3·§4 의 근거를 `Decisions/` 로 뽑았다**(v8.8) — 체계 v8.0 이 경계 판단 탓에 남긴 것 · 🔴 **인용구 297줄이 곧 근거는 아니었다**(규격 단서가 섞였다) · 기준 셋으로 **ADR 5건**(`ADR-DS-0004`~`0008`) · 순감 55줄 · **절 번호 무변경** → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.8_extract_rationale_sections_3_4.md)
-
-- **2026-08-05 (44차)** **정합성 감사 4건 정정**(v8.7) — 세 축으로 대조 · 🔴 **체계 §4.1 자기모순**(분리 금지인데 체계가 분리)을 **폴더 조건**으로 해소 · `documents/README.md` **4곳**(「제외: Implementation」·판 번호) · 진입점 판 번호·**빈 링크** · `bak-split` 삭제 → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.7_consistency_audit_fixes.md)
-
-> **2026-08-05: 항목 22건을 상한 300자로 압축했다**(사용자 지시 · 체계 §3.12.1).
-> **날짜·수치·판정은 하나도 바꾸지 않았고**, 잘라 낸 것은 설명절뿐이며 그 세부는 **링크한 문서**가 갖는다.
-> 링크가 없던 4건에는 세부가 실제로 있는 문서를 찾아 걸었다.
-> 🔴 **표현이 압축됐다는 사실을 여기 남긴다** — 원문이 이렇게 짧았던 것이 아니다.
-
-- **2026-08-05 (43차)** **`Project_Task` 「완료」와 「예정」이 자리를 바꿨다**(v8.6) — **§1 진행 중 → §2 예정 → §3 완료** · 근거는 누적 구역이 검토할 것을 밀어낸다(완료 178줄 = 32%) · 체계 §4.1 이 변경이력을 끝으로 옮긴 것과 같은 논리 · 검사 `W8` 의 구역 닫기 결함도 함께 → [로그](documentation_system/Changelog/change_log_2026-08-05_v8.6_project_task_section_order.md)
-
-- **2026-08-05 (42차)** **옛 경로 stub 2개 삭제 + 「링크 보수」 규격화**(v8.5) — 박제 문서의 **링크 13건 / 저장소 3곳**만 고치고 **평문 59건은 그대로** 두었다 · **체계 §5.2.1 신설**(stub 이냐 링크 보수냐는 «옛 경로를 없앨 것인가» 가 정한다 · 정정 배너는 달지 않는다) · 루트 예외 **3 → 1건** → [경위](Works/doc_system_relocate/walkthrough.md)
-
-- **2026-08-05 (41차)** **체계 §3.2.1 `SyRS` 신설 + 진입점 정리 + 도구 3건**(v8.3) — V-model 한 칸인 `SyRS` 가 **문서 상세와 작성예시 양쪽에 빠져** 있었다 · `bootstrap` 마커 정규식 CR 허용 · 검사 `D3` 의 조용한 건너뜀 해소 · `gen_changelog_index.py` 신설 → [경위](Works/doc_system_relocate/walkthrough.md)
-
-- **2026-08-05 (40차)** **체계를 폴더로 완결했다**(v8.2) — 진입점·짝 문서를 `documentation_system/` 안으로 · 변경이력을 **변경 하나 = 파일 하나**로(로그 39 + 색인) · 파일명 **영문화 13건**(`git mv`)과 체계 §4.7.1·§4.7.2 신설 · 🔴 **사고 2건**(작업 원칙 두 벌 주입 · 박제 구역 치환) → [경위](Works/doc_system_relocate/walkthrough.md)
-
-- **2026-08-05 (39차)** **체계 문서를 규칙·결정근거·변경이력 셋으로 갈랐다**(v8.0) — 한 파일 3,211줄·**108,770 토큰**이라 한 번의 `Read` 에 **19.5% 만** 들어왔다 · 진입점(경로 유지) + 규칙 9 + `Decisions/` + `CHANGELOG` · 표지 410건 · 내용 유실 0 → [경위](Works/doc_system_split/walkthrough.md)
-
-- **2026-08-04 (38차)** **`H4` 가 판정 조건의 «절반» 만 내고 있었다** — 체계 §1.4 (2)는 **두 열 표**인데 hook 은 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다 · 🔴 **«미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다** · 시험 3종 추가(71종) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 21차
-
-- **2026-08-04 (37차)** **예정 2번 결정 — MCP 를 «편입하지 않는다»**(사용자) — 검토안 권고를 **채택하지 않았다** · Claude 현행 유지 · **Codex·Antigravity 는 목록만**([Guide/install](Guide/install.md) §4.2) · `boundary` **SR-29** · 근거는 **CLI 별 분기가 `SR-20` 으로 되돌아간다**는 것 → [검토안](Works/mcp_integration/implementation_plan.md)
-
-- **2026-08-04 (36차)** **`check_all.py` 신설 — 문서 검사 셋을 한 명령으로** — 계기는 **변경 계약이 여러 턴 빠진 것**(둘만 도는 습관) · 그 사이 등재 3건이 밀렸고 **미커밋만 보므로 되돌아가 못 잡는다** · 곁들여 **「한 줄 양식」이 검사 `W9` 의 사각지대**임을 체계 §0.2.1 에 적었다(넓힐 수 없음을 실측) → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 18·19차
-
-- **2026-08-04 (35차)** **`IT-02` 사각지대를 메웠다 — `local.config.yaml` 오버라이드** — `sync_all.ps1` 실행이 **원인을 드러냈다**(설치기가 `manifest` 의 `enabled` 를 덮는다 · `codex` 가 실제로는 배포 중) · 시험이 manifest 만 믿어 **세 CLI 중 둘만** 보고 있었다 · manifest **모양 확인** 1종 추가(68종) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 44
-
-- **2026-08-04 (34차)** **`Guide/verify.md` 의 낡은 통과 예시 정정** — `outputStyle = Explanatory` → **`Readable Explanatory`**(2026-07-31 교체 때 안 고쳤다) · **검증 문서의 「통과 예시」가 낡으면 통과를 실패로 읽는다** · 검사기가 원리적으로 못 잡는다 · 회귀 시험 한 줄을 §1 에 더했다 → [경위](Guide/verify.md) 변경이력
-
-- **2026-08-04 (33차)** **예정 3·4번 — `IT-02`·`IT-12`·`IT-13` 자동화**(7종) — 셋 다 **읽기만** 해서 안전 · `IT-06` 은 배포 실행이 필요해 남겼다 · 🔴 **만든 자리에서 `doc-trace` 미배포를 잡았다** · 3번은 `IT-16` 이 **메타 시험이라 요구가 없다**는 판단으로 닫았다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 44
-
-- **2026-08-04 (32차)** **검사 `D3` 신설 — 검사 코드 전수 목록을 기계가 대조한다** — 사용자 지적에서 출발 · 실측 **세 목록이 22·21·20** 으로 갈려 있었다(`W9`·`D2` 누락) · 🔴 **하필 계획서가 「되풀이하지 않는다」고 적어 둔 자리** · `SR-35` 가 비워 둔 「목록이 낡는 것」 · 시험 60종 · 뮤테이션 7종 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 43
-
-- **2026-08-04 (31차)** **검사 `R1` — 백틱 안 «표지» 를 인정하도록 고쳤다** — 한 세션에서 세 번 걸린 뒤 원인을 찾았다: 오탐이 아니라 **「백틱 안은 지칭이 아니다」 규칙이 표지까지 지운 부작용** · 관찰 7차의 「고치지 않는다」를 뒤집었다(**반복 횟수가 판단을 바꾼다**) · 시험 53 → 55종 → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 13차
-
-- **2026-08-04 (30차)** **`H3` 문턱 3 → 1** — 사용자 지적: **값 3 에 근거가 없었다**(설계·`SyRS` 는 「코드의 몫」이라 넘기고 코드는 안 받았다) · `--sweep` 실측 **1→20.6% · 3→6.7%** · **대상을 Source Code 로 좁혀도 17.8%** 라 절충 불가 · 침묵은 **문서만 고친 턴**으로 남는다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 42
-
-- **2026-08-04 (29차)** **감시 층 회귀 시험 — `tests/` 51종 · `IT-14`~`IT-16`** — **감시하는 기계가 감시받지 않았다**(약 2,400줄이 매 턴 도는데 안전망은 `py_compile` 뿐) · 시험 대부분이 **실제로 났던 결함** · `mutate.py` 가 **시험 자신을 확인**(6종 잡힘) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 41
-
-- **2026-08-04 (28차)** **`Guide/verify.md` §2-1 갱신 — 플러그인 skill 이 이제 `/skills` 에 «나온다»** — 자물쇠는 결함이 아니라 **플러그인 단위 관리** 표시 · 규칙(*"호출로 확인"*)은 그대로이고 **낡은 것은 2026-06-15 근거** · 「신규는 로더가 읽을 때까지 안 잡힌다」 항목 신설(**대조군 먼저**) · **«하겠다고 말한 것»을 실측으로 셀 뻔했다** → [경위](Implementation/rule_monitoring/Work_Task.md) 관찰 8차
-
-- **2026-08-04 (27차)** **발화율 첫 실측 · `SR-36` 「찾는 절차」를 `doc-trace` 로** — `H3` **113턴/1,682턴 = 6.7%**(43세션) · **평균이 몰림을 숨긴다**(0회 17세션 · 몰린 세션 14~48%) · 종전 「2 → 0」 은 **지목형이라 비교 불가** · 낡은 「현재 결함」 서술 제거 · skill 은 **새 판정 없이 세 갈래를 순서로** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 40
-
-- **2026-08-04 (26차)** **정합성 검토 반영 — 9건** — 기계 검사는 통과였고 **걸린 것은 전부 검사 밖**이었다 · **`SyRS` 정정 노트가 하루 만에 다시 낡았다**(뿌리는 «자리» — 표는 한 칸, 노트는 문단) · `hooks.json` 이 `SR-33` 흡수를 몰랐다 · 체계 **v7.33** 적용 범위를 `.md` 밖으로 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 39
-
-- **2026-08-04 (25차)** **색 원 규칙을 재주입 층·검사에 배치 — 검사 `W9` 신설**(21→22종) — 계기는 **규칙을 세운 당일 32건을 새로 어긴 것** · 원인은 **층 셋이 모두 비어 있던 것**(재주입·세션1회·검사) · 「기계 검사 없음」을 **「줄 머리만」으로 좁혔다**(실측 오판 0 대 3) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 38
-
-- **2026-08-04 (24차)** **`H1` 전용 절(`SDD` §3.6) 신설 · `SR-39`(답변 가독성) 분리** — `SDD` §2 의 `??` 둘이 **서로 다른 결손**이었다(없는 절 · 없는 요구) · 🔴 **판정하지 않아도 범주는 `B`** (보는 것이 파일에 없다) · `SR-32` 는 «문서» 규격인데 답변 검사기가 얹혀 있었다 — **범주를 갈랐으면 요구도 갈라야 한다** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 37
-
-- **2026-08-04 (23차)** **`SR-33` 을 `H3` 에 흡수 — `H6` 폐기** — hook 을 새로 걸지 않고 이행 · 근거는 **두 요구의 문턱 조건이 같아 발화 집합이 부분집합**이라는 것 · 🔴 **요구는 시점을 요구하지 않았다**(*"편집 그 순간"* 은 설계 판단) · 되먹임 전환이 종전 판단의 전제를 바꿨다 · 시험 16종 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 36
-
-- **2026-08-04 (22차)** **나머지 문서의 🟢·🟡·⬜ 정리 — 줄 머리 50건** — 🔴 **표는 자동 처리를 접었다**(오판 3종: 부정 값에 색 없음 · 머리글 표는 가로 · 🔴 를 빼고 세면 상태 칸이 강조로 보임) · 백업으로 **두 번 되돌렸다** · 체계 §0.2.1 에 「표는 사람이 판정한다」 명시 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 35
-
-- **2026-08-04 (21차)** **`documents/` 전량 이행 — 색 원 985건 · 「경계」→`boundary` 72건** — **규칙은 그대로 두고 이행 범위만 「손댈 때 함께」→「전량」**(사용자 지시) · 기준은 **v7.28 것 그대로** · 제외 다섯 · 🔴 **첫 시도가 앵커·판정 표·박제를 깨뜨려 백업에서 되돌렸다** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 34
-
-- **2026-08-04 (20차)** **`H3` 재발화 결함 — 수집 범위를 「이 턴」으로** — **`H3` 자신이 드러냈다**(문서만 고친 턴에 발화 · 센 것은 두 턴 전 코드). 원인은 낱말 — 「한 흐름」을 **한 턴**으로 읽었으나 `stop_hook_active` 는 **`Stop` 체인**만 막고 턴 경계에서 리셋된다 · 🟢 **「뒤늦은 편집을 놓친다」가 함께 뒤집혔다** · 시험 5종 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 33
-
-- **2026-08-04 (19차)** **`SDD` 성격을 체계 §3.0 과 맞춤 · 색 원을 상태 전용으로**(체계 **v7.32**) — 성격에 **「판단내용」이 빠져** 판단을 통째로 계획서로 넘기고 있었다(본문은 처음부터 옳았다) · 색 원 실측 **`SDD` 285건 중 상태 칸 0건** — 대체 기호 없이 **볼드만 남긴다** · 이행 380건 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 32
-
-- **2026-08-04 (18차)** **정합성 검토(결함 16건) · `H3` 되먹임 이행 · `H5` 미도달을 「의도」로 확정** — **7건이 한 뿌리**(표만 고치고 근거 서술을 안 고쳤다 · **한 파일 «안»** 이라 변경 계약이 못 본다) · *"`Stop`**+`exit 0`** 이 안 닿는 것"* 을 이벤트로 일반화해 두 hook 이 한 논거 위에 있었다 · **`B+` 범주** · 시험 7종 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 31
-
-- **2026-08-03 (17차)** **`H3` 을 「환기형」으로 · `SR-38` 신설** — 기계가 **지목하지 않는다** · 거래로 **도달이 「유일한 발동점」**이 됐다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 30
-
-- **2026-08-03 (16차)** **요구 재편 — `SR-31` 분할 · `SR-35` 통합 · `SR-37` 신설 · `SR-34` 재작성** — 🟢 분할 근거는 §5 가 **한 셀에 두 상태**를 적고 있던 것 · `SR-34` 의 「거짓 신선」은 **판정 불가라 검증 기준에서 뺐다** · 충족 `SR-34` 🟡→🟢 · `SR-31` 🟡→→ [경위](Implementation/rule_monitoring/Work_Task.md) Phase 29
-
-- **2026-08-03 (15차)** **`H3` 을 「지목형」으로 개정 + `SR-31` 재정의** — 정의가 «환기» 로 바뀌자 **오탐 논의가 무의미**해지고 **「무엇을 볼지 안 말한다」**가 진짜 결함으로 드러났다. `source:` **역인덱스**로 지목 가능(근거 33 중 코드 25). 도달이 정의의 일부라 **§5 를 🟢→🟡 로 내렸다** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 28
-
-- **2026-08-03 (14차)** **`doc-work` 종료 모드에 변경 계약·신선도 추가** — 관계 검사기는 **hook 이 될 수 없다**(성능이 아니라 «같은 상태를 반복해서 본다» · 커밋 직전 이벤트가 없다 · 실측 0.12~0.46초). **부를 자리를 하나로 모았다**. 도입 사다리 **2단과는 다른 것**(그쪽은 `doc-verify`) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 27
-
-- **2026-08-03 (13차)** **절 참조를 링크로 — 체계 §4.3.1 신설**(**v7.31**) — 실측 **429건 중 링크 17건**(4%)이라 **형태는 있는데 안 지켜졌다**. 앵커는 **쓰지 않는다**(2026-07-30 제목 변경으로 앵커가 깨진 사고). **소급 없이 손댈 때 함께** · 적용 2건 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 24
-
-- **2026-08-03 (12차)** **코드 폐지 용어 5곳 정정 + `SDD` §2.3 에 코드 구조·호출 시점 추가** — **인자 모양이 곧 층이다**(`Doc`=문서 단위 · 경로=저장소 단위). `SDD` `source:` 에 hook 스크립트 **둘이 빠져** 있었다 · **「거짓 신선」을 저지를 뻔했다**(읽지 않고 `--update`) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 23
-
-- **2026-08-03 (11차)** **`H3`·상태 검사기를 코드에서 설계로 올렸다** — `SDD` **§3.4**(`H3`·`H4` — 전용 절이 «없던» 유일한 hook) · **§2.3**(상태 검사기의 세 경로). 종전 *"`H2` 는 저장소 단위를 «뺀다»"* 는 부정확 — **`--file` 이라 자동으로 빠진다**. 코드 주석의 폐지 용어 4곳은 남겨 뒀다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 23
-
-- **2026-08-03 (10차)** **폐지된 용어를 요구·설계에서 정정** — `SyRS` `SR-33` 검증의 「규모 「소」」가 체계 **v7.23** 이 폐지한 개념을 가리키고 있었다(본문 3곳 → 「작은 변경(문턱 미만)」). **검사기가 못 잡는 유형** — 인용이 원문과 일치해 **두 문서가 함께 낡았다**. 🟢 계획서 쪽은 **신선도가 STALE 로 찾아 줬다** → [경위](Implementation/rule_monitoring/Work_Task.md)
-
-- **2026-08-03 (9차)** 🟢 **「거짓 신선」 규칙 등재 — 신선도 사다리 3단**(`provenance-baseline-updated`) — 기준선만 단독으로 바꾼 커밋을 짚는다. **패턴을 한 번 틀렸고 미니 저장소 시험이 잡았다.** `SyRS` §5 에 **`SR-35` 의 자리는 「목록이 낡는 것」**이라는 관찰 추가 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 22
-
-- **2026-08-03 (8차)** 🟢 **신선도 검사기 두 벌 해소** — `md_to_video` 사본 삭제 · 호출부 8곳 전환 · **동작 동일**. **미룬 근거(`--scan` 차이)가 실측 0 이었다** · **`metrics` 재생성이 막혔다** — 2026-07-31 공유 전환이 남긴 «동기화 검사» 테스트가 회귀를 통째로 막고 있다 → [보고](Works/staleness_dedup/walkthrough.md)
-
-- **2026-08-03 (7차)** 🟢 **`source:` 규격 확정 — `MISSING` 12 → 0**(체계 **v7.30**) — **박제는 검사기가 건너뛰고**(체계 §4.2.2 그대로) **디렉토리는 하위 전체 합산**. 대표 파일로 대신하면 「거짓 신선」이 된다. 추적 대상 35 → **16**(줄어든 것이 전부 박제) → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 21
-
-- **2026-08-03 (6차)** **이식의 연쇄를 반영했다**(체계 **v7.29** · `documents/README.md` · `CLAUDE.md`) — 체계 §4.4 가 **경로를 적은 유일한 자리인데 낡아 있었고**, `README` 는 검사 종수를 **「14개」로** 적고 있었다(뺐다 · 작업 원칙 `[21]`). `source:` 규격을 처음 명시 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20
-
-- **2026-08-03 (5차)** 🟢 **`SR-34` 신선도 추적 이식 — 사다리 1단**(`scripts/check_doc_staleness.py` · 기준선 문서 35·근거 103 · 검증 4종) — **켜자마자 `MISSING` 12건**: 둘은 **진짜 결함**(`HANDOVER.md` 삭제 · 경로 이동), 열은 **`source:` 규격 부재**. `SyRS` 는 🟡 — 「거짓 신선」 구분은 3단의 몫 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 20
-
-- **2026-08-03 (4차)** **체계 문서의 「경계」를 `boundary` 로 바꿨다**(**v7.28** · 작업 원칙 `[30]`) — **26건 중 6건만**이다 · **§4.4 「경계하는」은 *vigilance* 뜻이라 유지** · 코드 블록 다이어그램은 **줄 정렬이 깨져** 제외 → [경위](documentation_system/README.md)
-
-- **2026-08-03 (3차)** **hook `H5` 를 8턴으로 재측정 — 앞 판단이 뒤집혔다** — **100%**(8/8) · **「계열이 바뀌었다」는 표본 편향**이었다(초기 3턴은 문서 절을 인용할 주제가 아니었다) · **주제가 계열을 정한다** — 턴을 독립 시행으로 본 가정이 깨졌다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 19
-
-- **2026-08-03 (2차)** **`SDD` §5.1 `.doccheck.json` 스키마 + 체계 §3.0 문서 4종 비교표**(**v7.27**) — **없던 것은 정의가 아니라 「한자리」**다(넷의 역할은 이미 흩어져 있었다) · `root` 를 정하는 방식이 검사기마다 달라 **저장소 루트에만 두면 답변 검사가 그 값을 못 본다** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 19
-
-- **2026-08-03** **hook `H5` 발화율 재측정 + `SDD` §3.2 「무엇을 검사하는가」 신설** — **측정은 미결이다**(표본 3턴 · 83% 가 그대로여도 나올 결과) · 🟢 **계열 변화는 유의**(절 참조 35턴 전부 → **0건**). 설계에 **기능의 정의가 없어** 코드를 읽어야만 알 수 있었다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 19
-
-- **2026-08-02** 문서 체계 **v7.23·v7.24** — **작업 문서 3종 고정**(규모 판정 폐지) · 검사 **`D2`·`W8`** 신설 · **전수 읽기로 절 사이 충돌 12건** 정정 · 소급 25건 · **소급이 설계 결함을 드러냈다**(`Implementation/` 은 2종) → [보고](Works/document_set_fixation/walkthrough.md)
-
-- **2026-08-02** **hook `H5`(답변 검사기) 등재 — 1단 알림형**(`SR-32`) — 검증 7종 통과 후 `Stop` 에 걸었다. **소음 실측이 2단을 막았다** — 42턴 중 **83% 가 `R1`**, 완화해도 69% 라 **오탐이 아니라 규칙 미준수**다 → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 16
-
-- **2026-08-02** 문서 체계 **v7.25** — **§0.2 신설: 기호를 쓰면 그 문서 안에서 정의한다**(사용자 지시) · 🔴 **정의와 용법이 갈라져 있었다** — 체계는 🟢 를 「무시해도 되는 시점 표시」로 적었는데 실제 **140건이 「통과」 뜻**이었고 정의가 한 곳뿐이라 아무도 못 봤다 · `doc-work` §1.3·§2.6 반영 → [체계](documentation_system/README.md) §0.2
-
-- **2026-08-02** **저장소 전체에서 「🆕」를 제거했다**(**325건 / 33파일** · 문서·skill·프로필·코드 주석) — 🔴 **박제 문서도 포함**했다 — 표기는 «그때의 사실» 이 아니라 지워도 기록이 안 바뀐다. 🔴 **일괄 치환이 blockquote 를 깨뜨려 즉시 복구**했다 — **지우기와 다듬기를 한 정규식에 넣지 말 것.** 검사 `R1` **49 → 44** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 15
-
-- **2026-08-02** **본문에서 「🆕」와 개정 이력 서술을 걷어냈다**(감시 층 설계 · 사용자 지시) — 🔴 **「🆕」는 사실이 아니라 «지난번 대비» 라는 상대 표시**라 다음 갱신 때 낡고, 지우지 않으면 거짓이 된다. 무엇이 새것인지는 `git` 이 답한다(**39개 제거**). 가른 기준은 *"언제 바뀌었나는 빼고, 왜 지금 이 구조인가는 남긴다"* 이며, 대체물은 **현재형 상태 표기**(`미등록`·`미구현`·`미이식`)다 → [설계](System_Design/rule_monitoring_design.md)
-
-- **2026-08-02** **`SR-33`·`SR-34` 설계 + 감시 층 분류 축 정정**(설계뿐 · 구현 없음) — 범주 B 를 **「행동의 시점」 → 「행동 자체」**로 넓혀 `SR-33` 이 들어올 자리를 열고, **「A=검사기 / B=hook」 대응을 깼다**(두 축을 한 열에 담았던 것). SDD §3.3 · §4.2 신설 → [설계](System_Design/rule_monitoring_design.md) · [경위](Implementation/rule_monitoring/Work_Task.md) Phase 15
-
-- **2026-08-02** **자기 참조 표지 면제 — 판 번호만 해제**(작업 원칙 `[29]` 개정) — 면제를 다 끄면 검사 `R1` 이 **18 → 198건**인데 계열별 비용이 **+10·+21·+113** 으로 갈려 판 번호만 해제했다 · 가른 기준은 «인용될 때 표지가 따라오는가» · 실측 `R1` **19 → 40건** 예측 일치 · 소급하지 않는다 → [분석](Analysis/self_reference_marker_policy.md)
-
-- **2026-08-02** **답변 검사기 Stop hook 등재 — 조사만**(이행 보류) — **지금 걸면 안 된다**: `check_answer.py` 에 `stop_hook_active` 처리가 없어 `--strict` 시 **무한루프**가 나고, 등급이 안 갈려 볼드 밀도로도 답변이 되돌려진다 · 이행은 Phase 8 이 이어받는다 → [분석](Analysis/answer_check_hook_integration.md)
-
-- **2026-08-02** **작업 원칙 `[30]` 신설 — 뜻이 갈라지는 말은 영어 그대로** — 재개 문서에만 있던 사용자 지시를 승격했다(`warning` 을 「경계」로 옮기지 않는다) · **`[26]` 확장이 아니라 새 번호인 근거**는 `[26]` 이 스스로 «음차 표기만 금지» 로 범위를 닫고 있다는 것 · 기계 검사는 두지 않는다 → [경위](Works/terminology_notation/implementation_plan.md)
-
-- **2026-08-01** **산출물 Unit 신설** — 체계 v7.22 적용. `Implementation/Skills/` · `Implementation/Deploy/` 신설 · 짝 조건으로 **`System_Design/skill_layer_design`** · `SyRS` **SR-36** 신설 · **`Works/` 건은 옮기지 않았다**(전부 `closed` 박제라 수명주기가 어긋난다) → [계획](Implementation/Skills/doc_procedure/implementation_plan.md)
-
-- **2026-08-01** **`SyRS` 누락 3건 정정 + §5 충족 현황 신설** — 셋 다 «같은 날 만든 것»이 반영되지 않은 것이었다 · 🔴 **변경 계약이 셋 다 놓쳤다** — 한 파일 «안»의 두 절이 어긋난 것이라 파일 사이를 보는 장치로는 안 잡힌다 · 남은 요구는 `SR-33`·`SR-34`·`SR-35` 셋 → [SyRS](SyRS/SyRS.md) §5
-
-- **2026-08-01** **변경 계약에 «되돌아 올라가는» 연쇄 신설**(`design-header-to-syrs`) — 설계를 신설·개편하면 `SyRS` 머리글·§0 원천 표를 묻는다 · **자기 참조 규칙이 무효임을 실측 확정** — `then.path` 가 `when.files` 와 같으면 엔진이 **100% 완료로 접는다** · 설계 §4.1 신설 → [진척](Implementation/rule_monitoring/Work_Task.md) Phase 14
-
-- **2026-08-01** 문서 체계 **v7.22** — **배치 판별을 「유형」에서 「산출물」로**(§3.7) · 실측 **스킬 9·검사기 5·배포기 3 인데 `Implementation/` 은 폴더 1개** · 도구형에 **Unit·OCD 조건부 개방**(§1.1) · **helper 구획 신설**(§3.3.0) · 전수 재판정 16건 · **소급하지 않는다** → [경위](Works/placement_criterion/implementation_plan.md)
-
-- **2026-08-01** 문서 체계 **v7.21** — **§1.2 「검사·수정 범위」 정책**(*"검사는 넓게, 수정은 좁게"*) · `check_docs.py --all-roots` · subtree 흡수 저장소의 문서 **89개가 검사에서 빠져 있었다** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 13
-
-- **2026-08-01** 문서 체계 **v7.20** — **변경이력의 자리를 «앞» 에서 «말미» 로**(§4.1) · **규격이 소수파였다**(실제 38/41 이 이미 끝) · 계기는 실측 — `grep` 결과 **40건이 전부 변경이력 구간** · 규격을 이행하던 `normalize_frontmatter.py` 도 함께 수정 · 변경 계약 연쇄 2건 → [경위](Works/changelog_placement/implementation_plan.md)
-
-- **2026-07-31** 문서 체계 **v7.19** — **도구형에 `Implementation/` 조건부 개방**(§1.1) · 도구형 **판별 단서** 신설(§3.7 — «제품 기능인가» 는 답이 늘 같아 판별하지 못한다) · 사슬을 `Implementation` → `System_Design` → `SyRS` 로 · `Works/` **16건 전수 판정** → [경위](Implementation/rule_monitoring/Work_Task.md) Phase 11
-
-- **2026-07-30** **`triangle_game` 계열 3저장소 frontmatter 전수 정규화** — 359문서(270+79+10) · `F1` **244→0** · `F4` **26→0** · `F2` **2→0** · `L1` **28→0** · **`documents_backup/` 306파일 삭제**(본문 탐침 + md5 대조로 미발견 0 확인 후) · `W4` 2건은 **의도적으로 남겼다** → [Guide](Guide/doc_migration.md)
-
-- **2026-07-30** **마이그레이션 도구 개선 — 실적용이 빈칸 7개를 드러냈다** — `updated` 근거 없음 **89→0**(git 최초 커밋일 폴백 · `--follow` 필수 · 2단 폴백) · `--git-root`·`--git-prefix` 신설 · `status` 기본값이 키 없는 문서를 통과시킨 2건 · `check_docs.py` 3건 → [Guide](Guide/doc_migration.md)
-
-- **2026-07-30** **마이그레이션 도구 2종 승격 + `Guide/doc_migration.md` 신설** — `normalize_frontmatter.py`·`relink_docs.py` 를 `scripts/` 로 · **그대로 옮기지 않았다** — 대응표를 **`--map` 외부 파일로 분리** · 결함 3건 반영 · 검증: 멱등성(74문서 변경 0) + 합성 시험 · **함정 5건을 절차서에 박제** → [Guide](Guide/doc_migration.md)
-
-- **2026-07-30** **`check_docs.py` 를 다른 프로젝트에 실적용**(예정 7번 해소) — `md_to_video` 74문서에서 **E3 32·L1 3·W1 1건** · **`F4` 가 3개월 묵은 결함을 드러냈다**(옛 검사기는 값을 보지 않았다) · 그 프로젝트의 `check_md_format.py` 를 **대체·삭제**(체계 §7.1) → [경위](../../md_to_video/documents/Works/doc_system_migration/implementation_plan.md)
-
-- **2026-07-30** **`wiki/` 폴더 삭제 · `CLAUDE.md` §0 을 `documents/` 기준으로 재작성** — 동결(2026-07-27)된 Pass A 사본이 정본보다 **낡아 있었다** · 추적 파일 6개 제거 · wiki 링크 **4곳** 대체 · **삭제 전 흘림 1건 보충** → [Guide/verify.md](Guide/verify.md) §2-1
-
-- **2026-07-30** **노후 배너 범위 한정** — 체계 **v7.18** · **§5.3 (b) 에 형식 규격이 없었다**((c)는 4단계 규격 보유) · 배너가 `memory` **네 갈래를 통칭**해 개명 안 된 3갈래(하네스 경로·`memory_policy.md`·동결 위키 노트)까지 바뀐 것으로 읽혔다 · 배너 5개를 **대조표로 전환** · `doc-verify` 에 「붙일 때」 절 → [계획·결과](Works/stale_banner_scope/implementation_plan.md)
-
-- **2026-07-30** **문서 정합성 감사 A·B·C 완료** — 체계 **v7.17** · **`runbook` 이 규격 3곳에서 누락** · §4.6 표 **10 → 14종**(«전수» 명시) · **검사 F4** 신설 · `verifies` **7 → 11개** · IT-12·IT-13 신설 → [계획·결과](Works/doc_consistency_audit/implementation_plan.md)
-
-- **2026-07-30** **프로필 적용 층을 상위 문서에 역반영** — `SDD` 에 `profiles`·`bootstrap_profile` 이 **0건**이었다 · **SDD §13 신설** · `SyRS` **SR-08·09·14~16 신설** + SR-13 확장 · 중복 **7번째** 발견 → [계획·결과](Works/profile_layer_upstream/implementation_plan.md)
-
-- **2026-07-30** 루트 `README.md` **`## Overview` 절 신설** — 요약 문단 + 「한눈에」 표 + 하위 5절(푸는 문제·할 수 있게 되는 것·동작 방식·무엇이 아닌가·현재 상태) · 디렉터리 구조 **표 전환** · 링크 **15 → 33개** · 구조 목록 누락 4건 보충 → [루트 README](../README.md)
-
-- **2026-07-30** 문서 체계 **v7.16** — §4.9 상위 링크 판정에 **«설계 변경» 제3의 경우** 신설 · **`변경 대상`** 항목 · 판정 표 2행 → 3행 → [체계 변경이력](documentation_system/README.md)
-
-- **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계 변경이력](documentation_system/README.md)
-
-- **2026-07-30** **SDD 분해 완료** — 5종을 가름 · **ADR-0003~0006 신설** · `typed_manifest_design.md` **605 → 386행**(-36%) · 층 분리는 **불필요 판정** → [walkthrough](Works/sdd_decomposition/walkthrough.md)
-
-- **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계 변경이력](documentation_system/README.md)
-
-- **2026-07-30** 문서 체계 **v7.13** — 두 `README` 역할 분리(§3.11 상시 문서 표 · **§3.11.2 저장소 진입점** 신설 · H1 제목 규격) · 검사 범위를 `documents/` 로 명시 → [체계 변경이력](documentation_system/README.md)
-
-- **2026-07-30** **`Guide/` 추출 완료** — 절차를 `Guide/` 3문서로 통합 · 중복 4건 소멸 · 루트 README 137→93행 · `HANDOVER.md` 삭제 → [walkthrough](Works/guide_extraction/walkthrough.md)
-
-- **2026-07-30** **`memory` → `directives` 개명 이행 완료** — manifest·디렉터리·문서 15곳 · 박제 배너 7개 · 배포 검증 통과 → [계획·결과](Works/memory_rename/implementation_plan.md)
-
-- **2026-07-30** `memory` 용어 충돌 **판정 완료** — `directives` 로 개명 결정(이행은 예정 9번) → [ADR-0002](Decisions/0002_memory_asset_rename.md)
-
-- **2026-07-30** 문서 체계 **v7.12** — 수명주기 **구역 규격화** · **박제 정정 절차(§5.3)** 신설 · `type`→수명주기 유도(§4.2.2) · 검사 W4·L1·L3 · **작성예시 441행 분리** → [walkthrough](Works/doc_system_refactor/walkthrough.md)
-
-- **2026-07-30** 세션 로드 구조 조회 문서 신설 — 세션 1턴에 주입되는 5계층 전수 → [레퍼런스](Reference/claude_session_context.md)
-
-- **2026-07-29** 문서 체계 절차 **skill 화** — 검사기 1 + skill 4(`doc-work`·`doc-place`·`subtree-absorb`·`doc-verify`) → [walkthrough](Works/skillization/walkthrough.md)
-- **2026-07-29** 문서 체계 **마이그레이션** — 도구형 부분 적용으로 재작성(이동 23 · 분해 1 · 신규 6) → [walkthrough 대신 계획서 §11](Works/doc_system_migration/implementation_plan.md)
-- **2026-07-29** 문서 체계 **v7.10** — `Works` 상향 링크 규칙을 *"이행하는 작업이면"* 으로 좁혔다 → [체계 변경이력](documentation_system/README.md)
-
-- **2026-07-29** 문서 체계 **v7.9** — 전체 감사 후 일괄 정정(규격 충돌 2 · 파급 누락 9 · 서식 3 · 외부 감사 4 · 보강 3) → [체계 변경이력](documentation_system/README.md) · [감사 보고](Analysis/documentation_system_analysis.md)
-- **2026-07-29** 문서 체계 **v7.8** — `Integration_Test/` 를 도구형·Unit형에 조건부 개방, `Works/` 와 가르는 판정 순서 신설 → [체계 변경이력](documentation_system/README.md)
-- **2026-07-29** 문서 체계 **v7.7** — `SyRS`(시스템 요구) 층을 전 유형에 도입, 골격 문서 규칙 + W3 검사 → [체계 변경이력](documentation_system/README.md)
-- **2026-07-29** 문서 체계 **v7.6** — 도구형에 `System_Design/` 조건부 개방 → [체계 변경이력](documentation_system/README.md)
-- **2026-07-29** 문서 체계 **v7.5** — 단계 번호에서 원문자(`①`) 제거, W2 검사 추가 → [체계 변경이력](documentation_system/README.md)
-- **2026-07-29** 출력 형식 규칙 확정 — 원칙 `[28]` 신설 → [측정](Analysis/output_format_token_cost.md)
-- **2026-07-28** 문서 체계 **v7~v7.4** 확정 (일반 가이드화 · glossary/metrics 생성 규정 · task 3층 · 작업공간 단위 문서) → [체계 변경이력](documentation_system/README.md)
-- **2026-07-27** 작업방식 프로필 이식 체계 구축 → [walkthrough](Works/workspace_profile_portability/walkthrough.md)
-- **2026-07-19** `change-contract` 스킬 설계·구현 → [ADR-0001](Decisions/0001_change_contract_design.md)
-- **2026-06-19** 메모리 공유·격리 분석 → [분석](Analysis/shared_asset_isolation.md)
-- **2026-06-14** 배포 파이프라인 3개 CLI 실구동 검증 → [시험 결과](Integration_Test/results/2026-06-14.md)
-- **2026-06-14** stale 배포물 정리 이슈 대응 → [walkthrough](Works/stale_cleanup/walkthrough.md)
-- **2026-06-13** Antigravity 스킬 등록 → [walkthrough](Works/register_antigravity_skill/walkthrough.md)
-- **2026-06-13** `manual.md` 코드 불일치 수정 → [계획](Works/update_manual/implementation_plan.md)
-- **2026-06-13** 파일럿 스킬 검증 → [walkthrough](Works/pilot_agent_verification/walkthrough.md)
-
-> 위 항목의 날짜는 **그때의 사실**이다. 이후 고치지 않는다(`[21]`).
+> **완료 이력은 [`Project_Task/`](Project_Task/) 가 갖는다.** 여기는 «색인» 이다.
+> 🔴 **누적 구역이라 반드시 자란다** — 부피를 색인 밖으로 내보냈다(체계 §3.14).
+> 색인도 늘지만 **한 구간 = 한 줄**이라 증가 속도가 다르다.
+
+| 구간 | 기간 | 항목 | 파일 |
+|---|---|---:|---|
+| **61~90차** | 2026-08-06 ~ 08-08 | 15 | [completed_061_090](Project_Task/completed_061_090.md) |
+| 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |
+| 1~30차 | 2026-08-03 ~ 08-04 | 29 | [completed_001_030](Project_Task/completed_001_030.md) |
+| 차수 도입 이전 | 2026-06-13 ~ 08-03 | 54 | [completed_000_early](Project_Task/completed_000_early.md) |
+
+> **새 항목은 «가장 높은 구간» 파일 맨 위에 더한다.** 그 구간이 차면 다음 파일을 만들고
+> 이 표에 한 줄을 더한다 — 구간 경계는 **차수**라 움직이지 않는다.
+
+> 위 항목의 날짜는 **그때의 사실**이다. 이후 고치지 않는다(`작업 원칙 [21]`).
 
 
 ## 변경이력

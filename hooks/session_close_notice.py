@@ -264,27 +264,24 @@ def unfollowed_placement(transcript: Path) -> list[str]:
        🔴 완벽하지는 않다 — 그 코드를 «읽으면» 결과가 도구 결과로 온다.
           남는 오탐의 결과는 «불필요한 환기» 이지 침묵이 아니라 안전한 방향이다.
 
-    🔴 skill 을 «먼저» 부른 것도 인정한다 — 같은 사용자 턴 안이면 (2026-08-08 실동작).
-       `doc-place` §5 는 *"판정 후 → 골격을 만든다"* 로 **판정을 먼저** 두므로,
-       앞뒤를 따지면 **정석대로 한 경우를 벌하게 된다.**
-       실제로 이 hook 이 그 오탐을 냈다 — 폴더를 만들기 전에 skill 을 불렀는데 잡혔다.
+    🔴 «순서» 를 버렸다 (2026-08-08 · 같은 날 두 번 고친 끝에).
+       묻는 것은 **"이 세션에 그 절차를 밟았나"** 이지 "언제 밟았나" 가 아니다.
 
-       **턴 경계에서 리셋한다** — 앞 턴의 호출은 다른 작업의 것일 수 있다.
-       한 턴 안에서 «부르고 만들었다» 면 순서와 무관하게 밟은 것이다.
+       | 시도 | 무엇이 틀렸나 |
+       |---|---|
+       | (1) 환기 «뒤» 의 호출만 인정 | `doc-place` 가 **판정을 먼저** 두므로 정석을 벌한다 |
+       | (2) 같은 «턴» 이면 인정 | **skill 결과가 `type: user` 로 와서** 스스로 턴 경계를 만든다 |
+       | **(3) 세션에 한 번이라도** | 채택 — H3 가 2026-08-06 에 간 길과 같다(SDD §3.3) |
+
+       H3 도 같은 이유로 순서를 버렸다 — 한 세션에 작업이 여럿이면 순서가 성립하지 않는다.
+       **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다(체계 §6).
     """
     if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
         return []
-    pending: dict[str, None] = {}                  # 순서를 지키는 집합
-    called_in_turn = False                         # 이 턴에 skill 을 불렀나
+    pending: dict[str, None] = {}                  # 아직 안 밟은 문서
+    called = False                                 # 이 «세션» 에 skill 을 불렀나
     with transcript.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
-            # 턴 경계 — 값싼 선별보다 «먼저» 본다. 경계 줄에는 표지가 없다
-            if '"type":"user"' in line or '"type": "user"' in line:
-                try:
-                    if is_real_user_turn(json.loads(line)):
-                        called_in_turn = False
-                except Exception:
-                    pass
             # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
             if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
                 continue
@@ -294,11 +291,11 @@ def unfollowed_placement(transcript: Path) -> list[str]:
                 continue
             t = d.get("type")
             if _called_skill(d):
-                pending.clear()                    # 불렀다 — 그 앞의 것은 해소된다
-                called_in_turn = True              # 이 턴에 «뒤이어» 생기는 것도 해소한다
+                pending.clear()                    # 불렀다 — 앞엣것도 뒤엣것도 해소된다
+                called = True
             elif H7_HEAD in line and t != "assistant":
                 pending.clear()                    # 이미 말했다
-            if NEW_DIR_MARK in line and t != "assistant" and not called_in_turn:
+            if NEW_DIR_MARK in line and t != "assistant" and not called:
                 cwd = d.get("cwd")
                 for rel in NOTICE_RE.findall(line):
                     if _exists(rel, cwd):

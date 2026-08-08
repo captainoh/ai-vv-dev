@@ -52,20 +52,24 @@ class TestUnfollowedPlacement(_Base):
         with self.transcript(user_turn(), new_dir_notice_turn(REL), skill_turn()) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
-    def test_skill_before_notice_clears_in_same_turn(self):
-        """🔴 2026-08-08 에 «뒤집었다» — 판정을 먼저 하는 것이 정석이다.
+    def test_skill_before_notice_clears(self):
+        """🔴 순서를 «버렸다» (2026-08-08 · 같은 날 두 번 고친 끝에).
 
-        `doc-place` §5 는 *"판정 후 → 골격을 만든다"* 로 정한다.
-        앞뒤를 따지면 **정석대로 한 경우를 벌한다** — 실제로 이 hook 이 그 오탐을 냈다.
+        `doc-place` 가 *"판정 후 → 골격을 만든다"* 로 **판정을 먼저** 두므로,
+        앞뒤를 따지면 **정석대로 한 경우를 벌한다.**
         """
         with self.transcript(user_turn(), skill_turn(), new_dir_notice_turn(REL)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
-    def test_skill_in_previous_turn_does_not_clear(self):
-        """🔴 다만 «앞 턴» 의 호출은 다른 작업의 것일 수 있다 — 턴 경계에서 리셋한다."""
+    def test_skill_in_previous_turn_also_clears(self):
+        """🔴 «턴» 으로 좁히는 것도 안 된다 — skill 결과가 `type: user` 로 와서
+
+        **스스로 턴 경계를 만든다.** 즉 skill 을 부르는 행위가 리셋을 유발했다.
+        묻는 것은 *"이 세션에 밟았나"* 이지 *"언제 밟았나"* 가 아니다.
+        """
         with self.transcript(user_turn(), skill_turn(),
                              user_turn("다른 일을 해줘"), new_dir_notice_turn(REL)) as tp:
-            self.assertEqual(H.unfollowed_placement(tp), [REL])
+            self.assertEqual(H.unfollowed_placement(tp), [])
 
     def test_other_skill_does_not_clear(self):
         with self.transcript(new_dir_notice_turn(REL),

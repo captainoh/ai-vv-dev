@@ -224,6 +224,22 @@ class TestModeStop(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(out, "")
 
+    def test_names_doc_trace(self):
+        """🔴 «찾는 방법» 을 준다 (2026-08-08 · SR-36).
+
+        실측 45세션에서 이 알림이 **90회 발화하는 동안 `doc-trace` 호출은 1회**였다.
+        이름이 없어 «떠오를 수가 없었다» — 이행 실패가 아니라 «지목» 이 빈 것이다.
+        """
+        _, out = self._stop(self._g(1), {})
+        self.assertIn("doc-trace", out)
+
+    def test_still_does_not_name_the_document(self):
+        """🔴 `SR-28` 은 그대로다 — 주는 것은 «절차» 이지 «어느 문서» 가 아니다."""
+        _, out = self._stop(self._g(1), {})
+        self.assertIn("기계가 고르지 않는다", out)
+        for verdict in ("이 문서를 고쳐라", "틀렸다", "누락됐다"):
+            self.assertNotIn(verdict, out)
+
     def test_single_nondoc_edit_feeds_back(self):
         """🔴 2026-08-04 사용자 결정 — 코드 «한 건» 이면 발화한다.
 

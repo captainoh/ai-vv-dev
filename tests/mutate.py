@@ -26,6 +26,7 @@ sys.path.insert(0, str(TESTS))
 
 import helpers  # noqa: E402,F401 — scripts/ · hooks/ 를 sys.path 에 넣는다
 import check_docs as C  # noqa: E402
+import doc_check_notice as D  # noqa: E402
 import session_close_notice as H  # noqa: E402
 
 
@@ -55,8 +56,14 @@ def main() -> int:
     rows = []
 
     def mutate(label: str, target: str, value, *tests: str) -> None:
-        """`H`·`C` 의 이름 하나를 바꿔 끼우고 시험을 돌린 뒤 되돌린다."""
-        mod = H if hasattr(H, target) else C
+        """`H`·`C`·`D` 의 이름 하나를 바꿔 끼우고 시험을 돌린 뒤 되돌린다.
+
+        🔴 먼저 «가진» 모듈을 고른다 — 셋 다 없으면 `AttributeError` 로 즉시 죽는다.
+           조용히 넘기면 «뮤테이션을 걸었다고 믿는데 아무것도 안 바뀐» 상태가 된다.
+        """
+        mod = next((m for m in (H, C, D) if hasattr(m, target)), None)
+        if mod is None:
+            raise AttributeError(f"어느 모듈에도 없다: {target}")
         orig = getattr(mod, target)
         setattr(mod, target, value)
         try:
@@ -111,6 +118,11 @@ def main() -> int:
     # (13) H7 을 통째로 죽인다 — 「이행을 아무도 안 센다」는 원래 상태로 되돌아간다
     mutate("H7 무력화", "unfollowed_placement", lambda tp: [],
            "test_hook_h7.TestIndependentOfH3")
+
+    # (14) 신설 환기에서 skill 이름을 빼 본다 — 「지목」이 비면 떠오를 수가 없다(2026-08-08)
+    mutate("신설 환기의 지목 제거", "new_doc_notice",
+           lambda rel, target: [f"[doc_check] {rel} — 새 문서다."],
+           "test_hook_h2_new_doc.TestNotice")
 
     print()
     holes = [n for n, f in rows if not f]

@@ -109,6 +109,23 @@ class TestUnfollowedPlacement(_Base):
         with self.transcript(code) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
+    def test_nonexistent_path_is_ignored(self):
+        """🔴 실동작에서 «세 번째로» 난 오탐이다 (2026-08-08).
+
+        이 hook 을 «실행해 본» 출력이 실제 환기로 오인됐다.
+        시험용 경로(`documents/Works/x/plan.md`)는 `.md` 로 끝나고 도구 결과로 오므로
+        앞의 두 조건을 모두 통과한다. **실재 여부가 그것을 가르는 세 번째 축이다.**
+        """
+        turn = new_dir_notice_turn("documents/Works/does_not_exist/plan.md")
+        turn["cwd"] = str(Path(__file__).resolve().parent.parent)
+        with self.transcript(turn) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_missing_cwd_is_permissive(self):
+        """못 판정하면 «받는다» — 침묵보다 시끄러운 쪽이 안전하다(`SR-27`)."""
+        with self.transcript(new_dir_notice_turn(REL)) as tp:      # cwd 없음
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
     def test_non_md_target_is_ignored(self):
         """`{rel}` 같은 placeholder 는 «경로» 가 아니다 — `.md` 로 끝나야 받는다."""
         junk = tool_result_turn("[doc_check] {rel} — 새 문서다.\n  🔴 이 폴더의 첫 문서다 — ...")

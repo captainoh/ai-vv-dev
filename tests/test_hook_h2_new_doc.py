@@ -108,11 +108,20 @@ class TestIsNewDir(unittest.TestCase):
 class TestNotice(unittest.TestCase):
     """🔴 환기는 «판정하지 않는다» — 이 시험이 SR-28 의 boundary 를 지킨다."""
 
-    def test_names_the_skills(self):
+    def test_names_the_skill(self):
         """이름을 «지정» 한다 — 고르게 두면 SR-36 이 진단한 문제가 그대로 남는다."""
         out = "\n".join(H.new_doc_notice("documents/Guide/a.md", Path("x/a.md")))
         self.assertIn("doc-place", out)
-        self.assertIn("doc-verify", out)
+
+    def test_does_not_name_doc_verify(self):
+        """🔴 `doc-verify` 는 «빼는» 것이 판정이다 (2026-08-08 · Project_Task 예정 20).
+
+        실측 45세션에서 이 줄은 **40회 지목되고 0회 호출**됐다.
+        이행 실패가 아니라 «중복» 이다 — 양식은 이 hook 자신이 검사해 같은 출력에 되먹인다.
+        **40회 발화하고 아무도 안 쓰는 줄은 소음이며, 그 옆의 `doc-place` 까지 함께 묻는다.**
+        """
+        out = "\n".join(H.new_doc_notice("documents/Guide/a.md", Path("x/a.md")))
+        self.assertNotIn("doc-verify", out)
 
     def test_does_not_judge(self):
         for bad in ("맞지 않는다", "틀렸다", "옮겨라", "잘못"):

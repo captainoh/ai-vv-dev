@@ -200,6 +200,25 @@ def missing_upfront_doc(paths: list[str]) -> bool:
     return True
 
 
+def _exists(rel: str, cwd: str | None) -> bool:
+    """그 문서가 «실재하나» — 못 판정하면 True (관대) (2026-08-08 실동작 결함).
+
+    🔴 hook 을 «실행해 본» 출력이 실제 환기로 오인됐다.
+       `documents/Works/x/plan.md` 같은 시험용 경로는 `.md` 로 끝나고 도구 결과로 오므로
+       종전 두 조건(`.md` · `assistant` 아님)을 모두 통과한다.
+       실재 여부는 그것을 가르는 세 번째 축이다.
+
+    🔴 못 판정하면 «받는다» — 침묵보다 시끄러운 쪽이 안전하다(`SR-27`).
+       파일이 나중에 지워진 경우도 pending 에서 빠지지만, 그때는 판정할 폴더도 없다.
+    """
+    if not cwd:
+        return True
+    try:
+        return (Path(cwd) / rel).is_file()
+    except Exception:
+        return True
+
+
 def _called_skill(entry: dict) -> bool:
     """`doc-place` 를 «불렀나» — 이름을 «적은 것» 과 가른다 (2026-08-08).
 
@@ -261,8 +280,10 @@ def unfollowed_placement(transcript: Path) -> list[str]:
             if _called_skill(d) or (H7_HEAD in line and t != "assistant"):
                 pending.clear()                    # 불렀거나 이미 말했다 — 둘 다 해소로 본다
             if NEW_DIR_MARK in line and t != "assistant":
+                cwd = d.get("cwd")
                 for rel in NOTICE_RE.findall(line):
-                    pending[rel] = None
+                    if _exists(rel, cwd):
+                        pending[rel] = None
     return list(pending)
 
 
@@ -288,6 +309,10 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
         said = True
         say(f"[H3] 이번 흐름에서 문서가 아닌 파일 {n}건을 고쳤다 — 관련 문서를 검토할 때다.")
         say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
+        # 🔴 «찾는 방법» 은 준다 (2026-08-08 · SR-36). 실측에서 이 알림이 90회 발화하는 동안
+        #    doc-trace 호출은 1회였다 — 이름이 없어 «떠오를 수가 없었다».
+        #    이것은 SR-28 을 넘지 않는다: 주는 것은 «절차» 이지 «어느 문서» 가 아니다.
+        say("  · 찾는 절차는 `doc-trace` 가 갖는다 — 역인덱스 · 변경 계약 · grep 세 갈래.")
         say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
         # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다(SDD §3.3)
         if all_paths and missing_upfront_doc(all_paths):

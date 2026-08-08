@@ -21,6 +21,8 @@ status: reviewed
 documents/
 ├─ README.md                    [갱신]  문서 Map(MoC) — 🔴 저장소 루트 README 와 다른 것 (§3.11.2)
 ├─ Project_Task.md              [누적]  프로젝트 전체 이력·예정 (§3.12)
+├─ Project_Task/               커지면 완료 구역만 여기로 (§3.12.2)
+│   └─ completed_<시작>_<끝>.md  [누적]  차수 구간별 아카이브
 ├─ metrics.md                   [갱신]  자주 바뀌는 수치 — 생성기가 작성
 ├─ glossary.md                  [누적]  용어 정본 — 사람이 추가 (§3.11.1) 🔴 생성기 금지
 │

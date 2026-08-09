@@ -384,5 +384,57 @@ class FoldedWorkTask(unittest.TestCase):
                           "진입점을 고친 변경에서 규칙이 깨어나지 않았다")
 
 
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
+class CheckerToSkill(unittest.TestCase):
+    """검사 «묶음» 이 바뀌면 그 사용법 skill 을 짚는가 — 2026-08-09.
+
+    🔴 실사고 재현이다. `check_all` 에 5단계를 넣었는데 `doc-verify` 는
+       「넷째가 붙었다」에서 멈춰 있었고 **아무 경보도 없었다.**
+       방향이 셋인데 **「검사기 코드 → skill」만 비어 있었다.**
+    """
+
+    ALL = "scripts/check_all.py"
+    DOCS = "scripts/check_docs.py"
+    VERIFY = "skills/doc-verify/SKILL.md"
+    WORK = "skills/doc-work/SKILL.md"
+
+    def _seed(self, r):
+        r.write(self.ALL, "CHECKS = (1, 2, 3, 4)\n")
+        r.write(self.DOCS, "x = 1\n")
+        r.write(self.VERIFY, "# doc-verify\n")
+        r.write(self.WORK, "# doc-work\n")
+        r.commit()
+
+    def test_check_all_change_is_pending(self):
+        """단계를 늘리고 skill 을 안 고치면 «남아 있는» 지적이어야 한다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.ALL, "CHECKS = (1, 2, 3, 4, 5)\n")
+            self.assertIn("checker-to-skill", r.pending(),
+                          "check_all 변경을 규칙이 짚지 못했다")
+
+    def test_folds_when_skills_updated(self):
+        """두 skill 을 함께 고치면 접힌다 — 과잉 지적을 막는다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.ALL, "CHECKS = (1, 2, 3, 4, 5)\n")
+            r.write(self.VERIFY, "# doc-verify\n다섯째가 붙었다\n")
+            r.write(self.WORK, "# doc-work\n같은 순서\n")
+            self.assertNotIn("checker-to-skill", r.pending(),
+                             "함께 고쳤는데도 지적이 남았다")
+
+    def test_individual_checker_does_not_fire(self):
+        """🔴 시험 자신을 확인한다 — 개별 검사기는 깨우지 않아야 한다.
+
+        `check_docs.py` 는 100커밋에 **49회** 바뀐다.
+        조건에 넣으면 노이즈가 되어 장치가 죽는다.
+        """
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.DOCS, "x = 2\n")
+            self.assertNotIn("checker-to-skill", r.fired(),
+                             "개별 검사기 변경에서 깨어났다 — 조건이 너무 넓다")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,6 +33,7 @@ status: draft
 | 51 | [사각지대: 현행 침묵을 시험으로 박제 🟡 (2026-08-07) · SR-30](Work_Task/phase_51.md) | 🟡 |
 | 52 | [사각지대 해소 · 고유 계약 파일 신설 ✅ (2026-08-07) · SR-30](Work_Task/phase_52.md) | 🟢 |
 | 60 | [계약이 Phase 파일도 본다 ✅ (2026-08-09 · 체계 v8.38)](Work_Task/phase_60.md) | 🟢 |
+| 62 | [검사 묶음이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)](Work_Task/phase_62.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

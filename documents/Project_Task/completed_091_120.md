@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-09 (104차)** **본보기를 갈아 끼우는 것이 마지막 단계였다** — `Work_Task` **14 → 75 파일**(체계 v8.38 · 유실 0 · `hooks` 65→2.9 KB) · 🔴 **분할 직후 `D2` 가 0→14** — 경보보다 **부모 Feature 가 검사에서 빠진 침묵**이 나빴다 · 생성기 신설 · 시험 **8건** → [경위](../Works/work_task_foldering/walkthrough.md)
+
 - **2026-08-09 (103차)** **아침에 여럿이던 빈 곳이 저녁에 하나였다** — [`Works`→Feature 대응 실측](../Analysis/works_to_feature_mapping.md)(예정 32): **살아 있는 산출물 중 자리 없는 것 0건** · 🔴 **25개를 읽지 않고 계열↔Unit 역방향**으로 쟀다 · `adapters/` 등 6계열은 **멈춰 있어** 사건 트리거로 남김 · `check_all.py` **Unit 직속** 명시
 
 - **2026-08-09 (102차)** **설계가 이미 자리를 정해 두고 있었다** — [`Skills/repo_ops`](../Implementation/Skills/repo_ops/implementation_plan.md) 신설(스킬 셋) · 🔴 **계획은 `subtree_absorb` 단독이었고 틀렸다** — 설계가 **묶음이 Feature 단위**라 정하고 있었다 · `source:` **디렉토리 → 파일별** · 과거 4커밋 **소급 안 함**

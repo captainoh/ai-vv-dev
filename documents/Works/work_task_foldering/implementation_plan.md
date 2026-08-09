@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-08-09
-status: draft
+status: closed
 source:
   - documents/documentation_system/03_documents.md
   - scripts/check_docs.py

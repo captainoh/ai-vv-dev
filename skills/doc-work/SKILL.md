@@ -47,6 +47,17 @@ version: 0.1.0
 |---|---|
 | **조사만** — 코드도 문서도 고치지 않고 알아본 것 | `Analysis/<topic>.md` **하나** · `Project_Task.md` **§3 완료**에 한 줄 |
 
+🔴 **`Implementation/<Feature>/` 는 `Work_Task` 가 «폴더» 다** (체계 §3.12.3 · v8.38).
+
+| 어디 | `Work_Task` 형태 |
+|---|---|
+| `Works/<issue>/` | **파일 하나** — 종료되므로 자라지 않는다 |
+| **`Implementation/<Unit>/<Feature>/`** | **진입점 + `Work_Task/phase_NN.md`** |
+
+> **Phase 수와 무관하게 전수로 이 형태를 쓴다.** 아직 아무것도 안 했으면
+> `Work_Task/phase_01_skeleton.md` 하나를 두고 배너를 넣는다 — **채워지면 그것이 Phase 1** 이다.
+> 색인 표는 **손으로 쓰지 않는다**: `python scripts/gen_work_task_index.py --root .`
+
 > 🔴 **왜 판정을 없앴나** — 종전 「규모 3단계」의 기준이 *"한 세션에 끝나고"* 라
 > **끝나 봐야 알 수 있었고**, 틀렸을 때의 승격 규칙이 없었다.
 > 더 무거운 근거는 실측이다 — 2026-08-02 한 세션에서 규칙 위반 **4건**이 났는데 **넷 다 규칙은 있었다.**
@@ -135,6 +146,10 @@ version: 0.1.0
 ### 2.2 `Work_Task.md` 마감
 
 마지막 줄에 완료를 적는다. **기존 줄은 고치지 않는다**(누적).
+
+🔴 **`Implementation/` 은 새 Phase 파일을 만들고 색인을 다시 만든다** —
+`Work_Task/phase_NN.md` 를 더한 뒤 `gen_work_task_index.py` 를 돌린다.
+**진입점의 표를 손으로 고치지 않는다** — 생성물이라 다음 실행에 덮인다.
 
 ### 2.3 `Project_Task.md` — 진행 중 → 완료로 이동
 

@@ -321,7 +321,22 @@ source: [lib/core/sync/retry_policy.dart]
 
 ## 3.5 Implementation Work_Task
 
-**Feature 진척 — 누적형**
+**Feature 진척 — 누적형 · 폴더다**(체계 §3.12.3 · v8.38)
+
+> **진입점 하나 + Phase 파일 여럿.** Phase 수와 무관하게 **전수**로 이 형태를 쓴다 —
+> 임계값을 두면 작은 쪽이 **본보기**가 되어 다음 것이 옛 모양으로 태어난다.
+> **`Works/<issue>/` 는 나누지 않는다** — 종료되므로 자라지 않는다.
+
+```text
+Implementation/Sync/RetryPolicy/
+├─ Work_Task.md              진입점 — 머리글 + Phase 색인(생성물)
+└─ Work_Task/
+    ├─ phase_01.md
+    └─ phase_02.md
+```
+
+**(1) 진입점** — 색인 표는 **손으로 쓰지 않는다**.
+`python scripts/gen_work_task_index.py --root .` 가 만든다.
 
 ````markdown
 ---
@@ -338,20 +353,39 @@ implements: [SR-02]
 |------|------|
 | **현재 상태** | 2/3 완료 |
 | **다음 작업** | 네트워크 복구 감지 |
-| **차단 요소** | 없음 |
 
-## 진척
-| # | 작업 | 상태 | 비고 |
-|---|------|:---:|------|
-| 1 | 대기열 스키마 | ✅ 검증포함 완료 | 단위 테스트 4건 |
-| 2 | 지수 백오프 | ✅ 검증포함 완료 | 백오프 상한 10분 |
-| 3 | 복구 감지 | ⬜ 미진행 | |
+## Phase 목록
 
-## 시험 결과
-| 시험 | 결과 | 비고 |
-|------|:---:|------|
-| FIFO 순서 유지 | ✅ | 100건 |
+| # | Phase | 상태 |
+|--:|---|:--:|
+| 1 | [대기열 스키마](Work_Task/phase_01.md) | 🟢 |
+| 2 | [지수 백오프](Work_Task/phase_02.md) | 🟡 |
 ````
+
+**(2) Phase 파일** — `Work_Task/phase_NN.md`.
+**파일명에 한글 slug 를 붙이지 않는다** — `검사 W10` 이 파일명 영문을 요구한다.
+
+````markdown
+---
+type: log
+updated: 2026-07-27
+status: closed
+---
+
+## Phase 1 — 대기열 스키마 ✅ (2026-07-27)
+
+- [x] 🟢 무엇을 했나
+- [x] **왜 그렇게 했나** — 판단은 여기 남긴다
+````
+
+**상태값은 새로 만들지 않는다** — 색인의 색 원은 frontmatter 에서 온다.
+
+| 뜻 | `status` | 색인 |
+|---|---|:--:|
+| 예정 · 진행중 · 완료 | `skeleton` · `draft` · `closed` | ⬜ 🟡 🟢 |
+
+> **아직 Phase 가 없는 Feature 도 형태를 맞춘다** — `Work_Task/phase_01_skeleton.md`
+> 하나를 두고 `status: skeleton` + 경고 배너를 넣는다. **채워지면 그것이 Phase 1 이 된다.**
 
 ## 3.6 Integration_Test
 

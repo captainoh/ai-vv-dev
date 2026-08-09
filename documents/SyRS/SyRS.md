@@ -9,7 +9,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | **지금은 없다 — 사슬의 꼭대기다.** 도구형이라 `MRS` 는 두지 않으나 `OCD` 는 **조건부로 열려 있다**(체계 **v7.22** §1.1) — *"없다"* 가 아니라 **아직 필요가 없어 만들지 않았다** |
+| **상위** | [`OCD`](../OCD/OCD.md) — 운용 개념 **(2026-08-09 신설)**. **`MRS` 는 두지 않는다** — 도구형이라 시장 요구가 없다(체계 §1.1) |
 | **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../System_Design/skill_layer_design.md) |
 | **수명주기** | **[갱신]** |
 | **성격** | **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1) |
@@ -38,6 +38,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **사용자 요구 (2026-08-01 세션)** | **작업 절차 감시** — 순서(SR-33) · 관련 파일 짚기(SR-34) · ~~문서↔코드 정합성(SR-35)~~.<br>**모아 옮긴 것이 아니라 새로 제시된 요구다** — 이 표의 다른 행과 성격이 다르다.<br>**`SR-35` 는 2026-08-03 에 `SR-31` 로 통합됐다** — 원천 기록은 그대로 두고 취소선만 그었다 |
 | **사용자 요구 (2026-08-06 세션)** | **신설 시점 감시** — 문서가 새로 생길 때 배치·양식을 환기한다(SR-40).<br>**모아 옮긴 것이 아니라 새로 제시된 요구다** — 2026-08-01 행과 같은 성격이다.<br>계기는 *"규칙이나 skill 이 있어도 AI 가 실행하지 않는 것"* 이며, 이는 `SR-36` 이 이미 진단한 **「그 순간에 떠오르지 않는다」** 와 같은 문제다 |
 | **사용자 요구 (2026-08-08 세션)** | **환기의 «이행» 감시** — 환기를 받고 절차를 밟았는지 되짚는다(SR-41).<br>🔴 **계기는 이 저장소가 스스로 겪은 실패다** — 폴더 신설 환기가 세 번 도달했고 옳은 곳(체계 §1.1)을 짚었는데 `doc-place` 를 부르지 않았다. 뒤늦게 열어 보니 그 skill 의 표가 체계와 어긋나 있었다.<br>**사용자 진단이 요구를 만들었다** — *"색 원은 계속 고쳤는데 배치 확인은 무시했다. 전파 경로 차이인가 판단인가?"* 답은 **경로가 아니었다**(같은 hook · 같은 `exit 2`). 갈린 것은 **안 했을 때 흔적이 남는가**였다 |
+| **사용자 요구 (2026-08-09 세션)** | **협업 모델과 운용 개념** — 문서 기반 협업 · 역할 둘 · V&V 참조.<br>[`OCD`](../OCD/OCD.md) 로 갈라 담았고 **새 요구는 없었다** — 기존 `SR-30`~`SR-41`·`SR-50` 이 이미 덮는다. 결정은 [`ADR-0009`](../Decisions/0009_vv_process_as_collaboration_model.md) |
 | `skills/` (9개) · [`Guide/workflow`](../Guide/workflow.md) §5.1 | **되풀이 절차의 skill 화** (SR-36).<br>**실물이 9개인데 요구가 한 줄도 없었다** — 그래서 스킬을 고친 기록이 **감시 층 폴더에 얹혔다**. 체계 **v7.22** 의 배치 재검토가 그 진단이며, [skill_layer_design](../System_Design/skill_layer_design.md) 이 짝 설계다 |
 | [`documentation_system/README.md`](../documentation_system/README.md) · [`01_scope`](../documentation_system/01_scope.md) · [`ADR-DS-0003`](../documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | **문서 작성규칙**의 목적·적용 대상·조건(`SR-50`·`SR-51`).<br>🔴 **원 초안은 사용자 작성**(`documents_system.png`) — 그것이 「약속」 판정의 근거다.<br>**2026-08-09 에야 이 표에 들어왔다** — 그전까지 저장소의 가장 큰 산출물이 요구 사슬 밖이었다 |
 

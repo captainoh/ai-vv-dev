@@ -9,7 +9,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system/README.md) §1.1) |
-| **채택 범위** | `SyRS`·`System_Design`·`Integration_Test`(조건부) + **`Implementation/`**(v7.19 조건부 개방 — 산출물 Unit `Skills`·`Deploy` · v7.22) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
+| **채택 범위** | **`OCD`**(v7.22 조건부 — 2026-08-09 조건 충족)·`SyRS`·`System_Design`·`Integration_Test`(조건부) + **`Implementation/`**(v7.19 조건부 개방 — 산출물 Unit `Skills`·`Deploy` · v7.22) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
 | **제외** | `MRS/`(시장이 없다) · `OCD/`(**조건부** — 아직 필요가 없어 안 만들었다 · 체계 v7.22)<br>~~`Implementation/`~~ → 🟢 **2026-08-01 채택** — 종전 근거 *"그 자리는 `Works/` 가 맡는다"* 는 **반증됐다**(감시 장치는 종료되지 않고 계속 고쳐진다 · 체계 v7.19) |
 | **적용 체계** | **v8.11** |
 
@@ -22,6 +22,7 @@ status: reviewed
 
 | 알고 싶은 것 | 볼 곳 |
 |-------------|-------|
+| **누가 · 어떤 시나리오로 쓰나** | [OCD](OCD/OCD.md) |
 | **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md) |
 | **어떤 구조인가** | [typed_manifest_design](System_Design/typed_manifest_design.md) |
 | **왜 그렇게 정했나** (박제 — 현재 코드와 다를 수 있다) | [Decisions/](Decisions/) |
@@ -37,6 +38,7 @@ status: reviewed
 
 | 정보 | 정본 |
 |------|------|
+| 운용 개념 — 역할·시나리오·경계 | `OCD/OCD.md` |
 | 시스템 요구·`boundary` | `SyRS/SyRS.md` |
 | 현재 아키텍처 | `System_Design/typed_manifest_design.md` |
 | 배포 시험 항목 | `Integration_Test/Integration_Test.md` |
@@ -76,7 +78,8 @@ documents/
 ├─ documentation_system/         [갱신] 🔴 작업공간 규칙서 (예외 — §3)
 │    README(진입점) · 규칙 9 · templates · 98_glossary · CHANGELOG + Changelog/ · Decisions/
 │
-├─ SyRS/SyRS.md                  [갱신] 시스템 요구 — 사슬의 꼭대기
+├─ OCD/OCD.md                    [갱신] 운용 개념 — 사슬의 꼭대기
+├─ SyRS/SyRS.md                  [갱신] 시스템 요구
 ├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
 ├─ Implementation/<Unit>/<기능>/  계획[갱신] · Work_Task[누적] — Skills · Deploy · rule_monitoring
 ├─ Integration_Test/             계획[갱신] + results/<날짜>[박제]
@@ -105,14 +108,16 @@ documents/
 > **앞의 넷은 «공유» 다** — 다른 저장소에서도 이 경로를 부른다. 복사본을 만들지 않는다.
 > 뒤의 둘은 **일회성 도구**이며 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
 
-**추적성 사슬** (도구형 — `SyRS` 가 꼭대기):
+**추적성 사슬** (도구형 — **`OCD` 가 꼭대기** · 2026-08-09~):
 
 ```text
 Works/<issue>/implementation_plan.md
    ▲ 상위 링크
 System_Design/typed_manifest_design.md
    ▲
-SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
+SyRS/SyRS.md
+   ▲
+OCD/OCD.md            (상위 없음 — 사슬의 끝 · `MRS` 는 두지 않는다)
 ```
 
 ---
@@ -198,7 +203,8 @@ SyRS/SyRS.md          (상위 없음 — 사슬의 끝)
 | 용어 | 쉬운 설명 |
 |------|-----------|
 | 도구형 | 개발자 자신이 쓰는 도구·규약 프로젝트. 시장 요구(MRS)가 없다 |
-| SyRS | 시스템이 **무엇을 만족해야 하나**. 도구형에서는 **사슬의 꼭대기** |
+| SyRS | 시스템이 **무엇을 만족해야 하나**. 상위는 `OCD` 다(2026-08-09~) |
+| OCD | 누가 · 어떤 시나리오로 쓰나 · 시스템 경계. **도구형에서는 사슬의 꼭대기** |
 | SSOT | 한 사실의 유일한 원본. 나머지는 링크만 건다 |
 | 수명주기 | 갱신(고쳐도 됨) · 누적(새 항목만) · 박제(못 고침) |
 | 추적성 사슬 | 요구 → 설계 → 구현이 **상향 링크**로 이어진 연결 |

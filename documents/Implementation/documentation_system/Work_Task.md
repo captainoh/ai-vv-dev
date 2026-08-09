@@ -10,7 +10,7 @@ status: draft
 |------|------|
 | **진입점** | [계획서](implementation_plan.md) · 설계는 [`SDD`](../../System_Design/documentation_system_design.md) |
 | **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 [21]`) |
-| **현재 상태** | 판 **v8.38** · 규칙 문서 **100개** · 계획된 다음 작업 **없음**(사건 구동) |
+| **현재 상태** | 판 **v8.38** · 계획된 다음 작업 **없음**(사건 구동) |
 
 > **판 이력은 여기 없다** — v1~v8.34 의 경위는
 > [`documentation_system/Changelog/`](../../documentation_system/Changelog/) 와

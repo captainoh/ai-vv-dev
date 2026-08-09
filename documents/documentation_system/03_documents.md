@@ -734,7 +734,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 | 항목 | 값 |
 |------|-----|
 | 대상 | **`Implementation/` 의 `Work_Task.md`.** `Works/` 는 제외 — 종료되므로 자라지 않는다 |
-| 자리 | `<Feature>/Work_Task/phase_NN_<slug>.md` — 번호는 **Phase 번호를 옮긴 것** |
+| 자리 | `<Feature>/Work_Task/phase_NN.md` — 번호는 **Phase 번호를 옮긴 것**.<br>🔴 **한글 slug 를 붙이지 않는다** — `검사 W10` 이 파일명 영문을 요구한다. 골격만 `phase_01_skeleton.md` 다 |
 | 경계 | **Phase 개별.** 🔴 구간으로 묶지 않는다 |
 | 진입점 | `Work_Task.md` — 머리글 + **Phase 색인**(번호 · 제목 · **상태**) |
 | 적용 | **전수.** Phase 수·크기와 **무관하다** |

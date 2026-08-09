@@ -223,7 +223,9 @@ class Relinker:
                 mark = " (루트 기준)" if root_based else ""
                 print(f"  {rel}: {tot}건{mark}")
                 if apply:
-                    p.write_text(t3, encoding="utf-8")
+                    # 🔴 write_bytes 다 — write_text 가 LF 를 CRLF 로 바꾼다(Windows).
+                    #    경위: documents/Works/crlf_write_fix/walkthrough.md
+                    p.write_bytes(t3.encode("utf-8"))
         return total
 
 

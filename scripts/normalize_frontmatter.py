@@ -416,7 +416,10 @@ def process(path, apply):
     out = re.sub(r"\n{4,}", "\n\n\n", out)
 
     if apply:
-        path.write_text(out, encoding="utf-8")
+        # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+        #    이 도구는 문서를 «대량으로» 고치므로 한 번에 전부 CRLF 가 된다.
+        #    경위: documents/Works/crlf_write_fix/walkthrough.md
+        path.write_bytes(out.encode("utf-8"))
     return changes
 
 

@@ -262,3 +262,12 @@ status: draft
       **진짜 이유는 「같은 상태를 반복해서 본다」** 이고, **커밋 직전에 harness 이벤트가 없다**
 - [x] 🟡 **배포** — Claude·Codex 는 즉시 반영(라이브·junction),
       **Antigravity 는 copy 라 `install/sync_all.ps1` 재배포가 필요**하다
+
+## 이 Feature 밖에서 고친 것
+
+> 세부는 링크한 문서가 갖는다(체계 §3.13) — 여기 옮겨 적지 않는다.
+
+- **2026-08-09** — `check_doc_staleness.py` 의 **기준선 쓰기**를 `write_bytes` 로 바꿨다.
+  `write_text()` 가 Windows 에서 CRLF 로 써 **거짓 STALE** 을 만들던 자리다.
+  세 도구에 걸친 작업이라 이 Feature 에 닫히지 않아 `Works/` 로 갔다 →
+  [crlf_write_fix](../../../Works/crlf_write_fix/Work_Task.md)

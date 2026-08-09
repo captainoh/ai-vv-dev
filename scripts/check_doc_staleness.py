@@ -211,7 +211,11 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool, as_
         for doc, sources in sorted(docs.items()):
             snapshot[doc] = {s: sha256_of(root / s) for s in sources}
         baseline_path.parent.mkdir(parents=True, exist_ok=True)
-        baseline_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+        # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+        #    CRLF 로 기록한 기준선은 checkout 뒤 해시가 어긋나 «거짓 STALE» 이 된다.
+        #    경위: documents/Works/crlf_write_fix/walkthrough.md
+        snap = json.dumps(snapshot, ensure_ascii=False, indent=2)
+        baseline_path.write_bytes(snap.encode("utf-8"))
         n_docs = len(snapshot)
         n_src = sum(len(v) for v in snapshot.values())
         print(f"[갱신] 기준선 기록: 문서 {n_docs}개 · 근거 {n_src}개 → {baseline_path.relative_to(root).as_posix()}")

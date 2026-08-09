@@ -35,6 +35,8 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_check_docs.py` | `scripts/check_docs.py` | `SR-32` |
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
 | `test_change_contract.py` | `scripts/check_change_contract.py` — 공통 + **고유** 규칙 | `SR-30` |
+| `test_eol_write.py` | `scripts/`·`hooks/` 의 파일 쓰기 — **줄끝** | — |
+| `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `mutate.py` | **시험 자신** | — |
 | `helpers.py` | 경로 주입 · 합성 자료 | — |
 

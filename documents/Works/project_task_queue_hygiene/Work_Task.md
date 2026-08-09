@@ -40,7 +40,10 @@ status: closed
   「시험이 없는 요구」는 넷이다 — 근거는 [계획서 §2 (3)](implementation_plan.md).
 
 - **2026-08-09 (2단계)** `hook H2` 가 폴더 첫 문서를 짚어 `doc-place` 를 밟았다.
-  1단계 판정에서 `Works/<issue>/` 확정 — 이 저장소는 도구형이라 `Implementation/` 이 없다.
+  1단계 판정에서 `Works/<issue>/` 확정 — ~~이 저장소는 도구형이라 `Implementation/` 이 없다.~~
+  **근거가 틀렸다**(2026-08-09 정정) — 도구형인 것은 맞으나(`documents/README.md`)
+  `Implementation/` 은 **실재한다**. 옳은 근거는 「한 Feature 에 닫히지 않는다」이고,
+  배치 결론은 그대로다 → [crlf_write_fix 계획서 §3](../crlf_write_fix/implementation_plan.md).
 
 - **2026-08-09 (6단계)** 취소선 항목은 **3건이 아니라 1건**이었다.
   예정 2 는 남은 것이 없고 예정 20 은 이미 첫머리에 있었다. 손본 것은 예정 7 뿐이다.

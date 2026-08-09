@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-09 (86차)** **표를 고치는 작업이 그 표의 오류를 찾아냈다**(예정 23 이행) — 🔴 **예정 23 자신의 수치가 틀렸다**(「14개」 → 실제 **4개**) · `검사 W2` **29건 중 28건**이 `Reference/` 세 문서에 쏠려 「손댈 때 함께」가 닿지 않는다 · 취소선은 **1건**뿐이었다 · 처방은 **추이 덧붙임** → [경위](../Works/project_task_queue_hygiene/walkthrough.md)
+
 - **2026-08-08 (85차)** **`skills/` 사각지대의 원인이 「도구 없음」이 아니다**(v8.32 · Phase 58) — 손잡이는 **있었고** 🔴 **오탐이 45%**(`F1` 33 · `F3` 30)라 못 썼다 · `SKILL.md` 는 **CLI 규격 frontmatter** 를 쓴다 → 이름으로 면제 · 33 → **3** · 뮤테이션 18종 → [Phase 58](../Implementation/rule_monitoring/doc_checker/Work_Task.md)
 
 - **2026-08-08 (84차)** **`Guide` 4종 점검 — 낡은 것은 「빠진 링크」였다** — 배포 절차·스위치는 🟢 정확 · 🔴 **문서 작업 skill 링크가 0건**이라 Guide 에서 도달할 길이 없었다 · `workflow` §6 에 3줄 · `-ManifestPath` 옵션표 · **STALE 6건은 전부 이 세션이 원인이라 판정 후 갱신** → [workflow](../Guide/workflow.md)

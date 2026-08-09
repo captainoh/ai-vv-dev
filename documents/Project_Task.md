@@ -43,8 +43,8 @@ status: reviewed
 | 22 | **`05_lifecycle`·`10_adoption` 에 ADR 이 없다** — 조사 | 없음 — 착수 가능. **조사만이라 작업 폴더를 만들지 않는다**(체계 §3.7.3).<br>둘은 규칙 문서인데 `Decisions/` 링크가 **0건**이다. 근거가 `Changelog/` 로그에만 있어 **판 번호를 알아야 찾는다**.<br>🔴 **먼저 «기각된 대안이 실제로 있었나» 를 본다** — 없는 결정을 ADR 로 만들면 그것이 골격이다 |
 | 25 | **`System_Design/` 공통 helper 층** — 보류 | **사건 트리거**: 두 Unit 이상에 걸치는 helper 가 **2건째** 생길 때.<br>현재 **0건** — `Deploy`·`Skills` 에 등재 없는 도구가 없다(2026-08-09 실측 · 코드 16개 전수).<br>🔴 **지금 만들면 빈 골격이다**(체계 §1.1). **이름도 그때 정한다** — `System_Design/` 최상위 패턴은 `<주제>_design.md` 인데 공통 helper 가 **SDD 인지 그 부속인지** 실물을 봐야 갈린다 → [`SDD §helper`](System_Design/rule_monitoring/06_helper.md) 「두 Unit 에 걸치는 것」 |
 | 26 | **`doc-place` 에 「코드 vs 문서」 판정이 없다** | 없음 — 착수 가능. 자리는 [`Skills/doc_procedure`](Implementation/Skills/doc_procedure/implementation_plan.md).<br>체계 §3 은 **코드·스킬·배포기·설정 → `Implementation/`**(339행) · **문서·규격·감사 → `Works/`**(340행)로 가르는데 skill 1단계 표에 그 줄이 **없다**.<br>🔴 **실제로 오배치가 났다**(2026-08-09 · `crlf_write_fix`) — skill 을 성실히 따랐는데 틀렸다.<br>§0 표가 도구형에 `Implementation/` 을 ❌ 로 적은 것도 함께 본다 — 이 저장소는 도구형인데 **실재한다** |
-| 28 | **문서 작성규칙이 요구·설계 사슬 밖에 있다** — 판정 | 없음 — 착수 가능. **27 다음**이다.<br>`documents/documentation_system/` 은 `type: guide` 이고 **`SyRS`·`SDD` 어디에도 언급이 없다**(2026-08-09 실측).<br>이 저장소는 그 규칙을 **다른 프로젝트에 배포**하므로(예정 7) 산출물인데 **요구도 설계도 없다**.<br>🔴 **먼저 물을 것은 «요구인가 helper 인가»** 다 — 체계 §3.3 의 판정 질문은 *"사용자에게 «약속한» 것인가, 그 약속을 지키려고 «필요한» 것인가"* 이며, 앞이면 `SyRS`·뒤면 helper 다.<br>**없는 요구를 지어내지 않는다** — `boundary` 로 적는 것이 답일 수도 있다 |
 | 29 | **`SDD_Top` 신설 검토** | **27·28 이 끝나야 한다** — 담을 것이 그때 확정된다.<br>**지금 없는 것은 규정대로다** — 체계가 도구형에 `SDD_Top` 을 ❌ · 「기본 단층」으로 정한다(체계 §1.1 · §3.3).<br>다만 같은 규정이 *"커지면 체계 §1.1 조건 2 의 순서를 따른다"*(v7.14)로 열어 뒀고, 지금 SDD 가 **3개 + 분할 폴더 2개**다.<br>**담을 것**: 전체 구조 · Unit 목록 · **Unit 간 인터페이스**. 🔴 **「SDD ↔ Unit 대응이 어디에도 없다」가 바로 이 자리다**(2026-08-09 발견) — 셋 중 이름이 겹치는 것은 `rule_monitoring` 하나뿐이라 `Skills`·`Deploy` 는 짝이 안 보인다.<br>**28 이 Unit 을 하나 더 만들 수 있다** — 그래서 뒤에 둔다 |
+| 30 | **`SR-50` 을 이행하는 설계가 없다** — 판단 | 없음 — 착수 가능. **28 이 남긴 것**이다.<br>2026-08-09 에 `SR-50`(문서 작성규칙)을 세웠는데 **어느 `System_Design/` 문서도 그것을 이행하지 않는다**.<br>다른 요구는 전부 짝이 있다 — `SR-01~09`→`typed_manifest_design` · `SR-30~41`→`rule_monitoring_design` · `SR-36`→`skill_layer_design`.<br>🔴 **만들지 않는 것이 답일 수 있다** — `ADR-DS-0003` 조건 1 이 *"실재할 때만"* 이고, 규칙서 자체가 이미 구조를 서술한다. **설계를 또 쓰면 두 벌이 되어 갈라진다**.<br>변경계약 **`[syrs-to-design]`** 이 이 자리를 짚었다 — 그 규칙은 «사람 판단» 으로 남긴다 |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).
@@ -60,7 +60,8 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **61~90차** | 2026-08-06 ~ 08-08 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
+| **91~120차** | 2026-08-09 ~ | 1 | [completed_091_120](Project_Task/completed_091_120.md) |
+| 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |
 | 1~30차 | 2026-08-03 ~ 08-04 | 29 | [completed_001_030](Project_Task/completed_001_030.md) |
 | 차수 도입 이전 | 2026-06-13 ~ 08-03 | 54 | [completed_000_early](Project_Task/completed_000_early.md) |

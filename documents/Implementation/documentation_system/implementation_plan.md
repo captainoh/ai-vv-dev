@@ -1,0 +1,74 @@
+---
+type: plan
+updated: 2026-08-09
+status: draft
+implements: [SR-50, SR-52]
+source:
+  - documents/System_Design/documentation_system_design.md
+---
+
+# 문서 체계 — 구현 계획
+
+| 항목 | 내용 |
+|------|------|
+| **무엇인가** | 문서 작성규칙을 **규칙 문서로 만들어 유지**하고 다른 프로젝트에 적용한다 |
+| **상위** | [`SDD` 문서 체계 설계](../../System_Design/documentation_system_design.md) |
+| **진척** | [Work_Task.md](Work_Task.md) |
+| **산출물** | [`documents/documentation_system/`](../../documentation_system/README.md) — **제자리**(`SDD` §4) |
+
+> **설계 판단은 여기 두지 않는다** — 정본은
+> [`SDD`](../../System_Design/documentation_system_design.md) 다.
+> 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
+
+> **규칙 «본문» 은 더더욱 여기 없다** — `documents/documentation_system/` 이 갖는다.
+> 이 문서가 답하는 것은 *"어떤 순서로 만들어 왔고 다음에 무엇을 하나"* 뿐이다.
+
+---
+
+## 1. 무엇을 만드나
+
+| 산출물 | 자리 |
+|---|---|
+| 규칙 문서 `00`~`10` · `templates` | `documents/documentation_system/` |
+| 결정 기록 | 같은 폴더 `Decisions/` |
+| 판 이력 | 같은 폴더 `Changelog/` + `CHANGELOG.md`(생성) |
+
+**셋 다 제자리에 둔다.** 이유는 배포다 — 규칙서는 **다른 프로젝트가
+참조하는 정본**이라, 구현 폴더 안으로 들어가면 참조 경로가 구현 세부에 묶인다.
+
+## 2. 어떤 순서로 고쳐 나가나
+
+**계획된 Phase 는 없다.** 이 Unit 은 **사건 구동**이다 —
+규칙을 실제로 고칠 일이 생길 때 `Work_Task.md` 에 판 번호와 함께 더한다.
+
+> **골격이 아니다.** 산출물이 이미 문서 **100개**이고 판이 **체계 v8.34** 까지 왔다.
+> 앞으로 할 일을 지어내 적지 않는 것뿐이다.
+
+**과거 이력은 소급하지 않는다** — **체계 v1~v8.34** 의 경위는
+`documentation_system/Changelog/` 가 **이미 갖고 있다.**
+여기 옮겨 적으면 두 벌이 된다.
+
+## 3. 무엇이 이 Unit 밖인가
+
+| 무엇 | 어디로 |
+|---|---|
+| 규칙을 **지키게 하는** 도구 | `Implementation/rule_monitoring/` |
+| 문서를 **맞추는** helper | 같은 Unit 의 `helpers/`(`SDD §helper`) |
+| 다른 프로젝트 **적용 절차** | [`Guide/doc_migration.md`](../../Guide/doc_migration.md) |
+
+**첫 행이 가장 헷갈린다** — 「규칙」과 「규칙 감시」는 다른 Unit 이다.
+`SR-50`(규칙서)와 `SR-32`(규격 검출)가 별개 요구인 것과 같다.
+
+---
+
+## 변경이력
+
+- **2026-08-09** — 최초 작성. `SDD` 신설과 함께 Unit 을 열었다(예정 30).
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 산출물 | 그 작업이 남기는 실물. 제자리에 두고 진척만 따로 갖는다 |
+| 사건 구동 | 미리 Phase 를 짜지 않고 **일이 생길 때** 더하는 방식 |
+| 두 벌 | 같은 사실이 두 문서에 적혀 반드시 갈라지는 상태 |

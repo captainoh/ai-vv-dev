@@ -10,7 +10,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`OCD`](../OCD/OCD.md) — 운용 개념 **(2026-08-09 신설)**. **`MRS` 는 두지 않는다** — 도구형이라 시장 요구가 없다(체계 §1.1) |
-| **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../System_Design/skill_layer_design.md) |
+| **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../System_Design/skill_layer_design.md)<br>문서 체계 → [documentation_system_design](../System_Design/documentation_system_design.md) **(2026-08-09 신설)** |
 | **수명주기** | **[갱신]** |
 | **성격** | **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1) |
 | **작성자** | Claude (Opus 5, 1M context) |

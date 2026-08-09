@@ -1,0 +1,40 @@
+---
+type: log
+updated: 2026-08-09
+status: draft
+---
+
+# 진척 — 문서 체계
+
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [계획서](implementation_plan.md) · 설계는 [`SDD`](../../System_Design/documentation_system_design.md) |
+| **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 [21]`) |
+| **현재 상태** | 판 **v8.34** · 규칙 문서 **100개** · 계획된 다음 작업 **없음**(사건 구동) |
+
+> **판 이력은 여기 없다** — v1~v8.34 의 경위는
+> [`documentation_system/Changelog/`](../../documentation_system/Changelog/) 와
+> 그 색인 [`CHANGELOG.md`](../../documentation_system/CHANGELOG.md) 가 갖는다.
+> **소급해 옮겨 적지 않는다**(두 벌 방지 · 체계 §4.3).
+
+> **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
+
+---
+
+## Phase 1 — 설계·구현 층을 열었다 ✅ (2026-08-09)
+
+- [x] 🟢 **`SDD` 신설** — [문서 체계 설계](../../System_Design/documentation_system_design.md)
+- [x] 🟢 **이 Unit 신설** — 산출물은 `documents/documentation_system/` **제자리**
+- [x] **왜 열었나** — `SR-50`·`SR-52` 가 **짝 없는 요구**였다.
+      다른 요구는 전부 설계가 있는데 이 둘만 없었다(예정 30)
+- [x] 🔴 **갈림점은 `README` 와의 선이었다** — 그 문서가 이미 *"어느 규칙이 어디"* 를
+      답한다. `SDD` 는 *"왜 이 구조인가"* 만 갖도록 **머리글에 선을 먼저 못 박았다**
+- [x] **설계 원칙은 새로 쓰지 않았다** — 흩어진 **원천 6곳**에서 모았다
+
+경위: [`Works/doc_system_design_layer/`](../../Works/doc_system_design_layer/walkthrough.md)
+
+## 앞으로 — 사건 구동
+
+**규칙을 고칠 일이 생길 때 판 번호와 함께 한 줄 더한다.**
+판 자체의 상세는 `documentation_system/Changelog/` 가 갖고,
+여기는 *"어느 판에서 무엇을 왜 바꿨나"* 한 줄만 남긴다.

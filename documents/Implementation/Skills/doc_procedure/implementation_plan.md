@@ -59,7 +59,7 @@ source:
 
 ```text
 skills/
-├─ doc-work/SKILL.md      시작·종료 절차 · 규모 3단계 판정
+├─ doc-work/SKILL.md      시작·종료 절차 · 3종을 다 만든다(v7.23)
 ├─ doc-place/SKILL.md     내용으로 배치를 판정 (폴더 이름이 아니라)
 ├─ doc-verify/SKILL.md    check_docs.py 실행 + 결과 읽기
 └─ doc-trace/SKILL.md     고친 코드 → 볼 문서 찾기 (역인덱스·변경 계약·grep)

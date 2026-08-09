@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-09 | `v8.37` | [배치 판정에서 **조건을 예시 앞으로** 옮겼다](Changelog/change_log_2026-08-09_v8.37_axis_before_examples.md) | — |
 | 2026-08-09 | `v8.36` | [`SDD_Top` 을 **진입점**으로도 세울 수 있게 했다](Changelog/change_log_2026-08-09_v8.36_sdd_top_entry.md) | — |
 | 2026-08-09 | `v8.35` | [핵심 원칙에 **둘**을 더했다 (넷 → 여섯)](Changelog/change_log_2026-08-09_v8.35_two_more_principles.md) | — |
 | 2026-08-09 | `v8.34` | [ID **자릿수**를 체계가 정하지 않는다](Changelog/change_log_2026-08-09_v8.34_id_width_to_project.md) | — |

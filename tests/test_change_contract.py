@@ -299,6 +299,58 @@ class SrIdWidth(unittest.TestCase):
                           "2자리 SR 에서 규칙이 깨어나지 않았다")
 
 
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
+class DocSystemAxisToSkill(unittest.TestCase):
+    """체계의 «판정 축» 을 고치면 skill 을 짚는가 — 2026-08-09.
+
+    🔴 실제 사고 재현이다. 커밋 `720ad1b`(체계 v7.22)가 배치 판정 축을
+       「저장소 유형」에서 「산출물」로 옮기면서 `skills/` 를 안 고쳤고,
+       그 어긋남이 **네 건**으로 쌓였다.
+       경위: documents/Analysis/skill_staleness_feasibility.md
+    """
+
+    SCOPE = "# 1. 채택 범위\n\n| 폴더 | 제품형 | 도구형 |\n|---|---|---|\n"
+    PLACE = "# doc-place\n\n## 0. 어떤 폴더가 있나\n"
+    WORK = "# doc-work\n\n## 1.2 자리\n"
+
+    def _seed(self, r):
+        r.write("documents/documentation_system/01_scope.md", self.SCOPE)
+        r.write("skills/doc-place/SKILL.md", self.PLACE)
+        r.write("skills/doc-work/SKILL.md", self.WORK)
+        r.commit()
+
+    def test_axis_change_without_skill_is_pending(self):
+        """축을 고치고 skill 을 안 고치면 «남아 있는» 지적이어야 한다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write("documents/documentation_system/01_scope.md",
+                    self.SCOPE + "\n판별 기준을 산출물로 바꾼다. 도구형도 같다.\n")
+            self.assertIn("doc-system-axis-to-skill", r.pending(),
+                          "v7.22 형태의 변경을 규칙이 짚지 못했다")
+
+    def test_axis_change_with_skill_folds(self):
+        """skill 을 함께 고치면 접힌다 — 과잉 지적을 막는다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write("documents/documentation_system/01_scope.md",
+                    self.SCOPE + "\n판별 기준을 산출물로 바꾼다. 도구형도 같다.\n")
+            r.write("skills/doc-place/SKILL.md", self.PLACE + "\n산출물로 가른다\n")
+            r.write("skills/doc-work/SKILL.md", self.WORK + "\n산출물로 가른다\n")
+            self.assertNotIn("doc-system-axis-to-skill", r.pending(),
+                             "함께 고쳤는데도 지적이 남았다")
+
+    def test_unrelated_edit_does_not_fire(self):
+        """🔴 시험 자신을 확인한다 — 축과 무관한 변경은 깨우지 않아야 한다.
+
+        이 규칙의 값은 «좁다» 는 데 있다. 아무 변경에나 뜨면 죽는다.
+        """
+        with _Repo() as r:
+            self._seed(r)
+            r.write("documents/documentation_system/01_scope.md",
+                    self.SCOPE + "\n색 원은 상태 전용이다.\n")
+            self.assertNotIn("doc-system-axis-to-skill", r.fired(),
+                             "축과 무관한 변경에서 규칙이 깨어났다")
+
 
 if __name__ == "__main__":
     unittest.main()

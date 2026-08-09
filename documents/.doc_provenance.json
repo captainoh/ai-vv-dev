@@ -153,6 +153,12 @@
     "manifest.yaml": "a4b21078e26fab71d4219af12c1dc54038cfff5838b2f5c58e95d2733937fc9b",
     "documents/Guide/workflow.md": "876bfa395ac719e0f2359e9428282dce12f4823bd88b7c5355b6ee44e527618d"
   },
+  "documents/Works/skill_staleness_analysis/implementation_plan.md": {
+    "scripts/check_doc_staleness.py": "ccd8337b8d73418a4d18e93adb454065f34a4d88a8797cc966f266a8330fad81",
+    "scripts/check_docs.py": "5c12549070408d584b1dad6396cd3a7584a223416f15f3cf71db62de28a6a26e",
+    "documents/Reference/codex_structure.md": "6bab380bf7e98a8af2a5a119ce96dea35535777140aad2915bcb259d7fbd8503",
+    "documents/Reference/antigravity_structure.md": "6e2067d97f3c52fe5cf9fcfff5334e65c4375f6a224f434d406b60158e7c2ba2"
+  },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "58fe97e51760aaac5a72616034e468dc3b66ea760992ec1311d4a56ba7fa1ee6",
     "documents/documentation_system/04_format.md": "11d7344a6707018b9365bf2f26ca6955b989ca8ac7006bc28086d305b4342b0c"

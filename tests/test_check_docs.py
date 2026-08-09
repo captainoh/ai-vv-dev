@@ -545,5 +545,36 @@ class TestSkillFileExempt(unittest.TestCase):
         self.assertIn("E1", self._run("skills/x/SKILL.md", body))
 
 
+class FoldedWorkTask(Base):
+    """`Work_Task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §3.12.3 (v8.38).
+
+    🔴 예외가 **이름**으로 걸려 있으면 분할 순간 골격이 오탐으로 뜬다.
+       그러면 71개를 만드는 동안 `W3` 이 계속 울려 **아무도 안 보게 된다.**
+    """
+
+    BASE = "documents/Implementation/rule_monitoring/hooks"
+
+    def test_phase_skeleton_is_exempt(self):
+        """`Work_Task/phase_NN_….md` 의 골격은 `W3` 을 내지 않는다."""
+        got = self.find("# Phase 1\n", f"{self.BASE}/Work_Task/phase_01_skeleton.md",
+                        type_="log", status="skeleton")
+        self.assertNotIn("W3", got, "폴더로 내려간 골격이 오탐으로 잡혔다")
+
+    def test_entry_skeleton_still_exempt(self):
+        """🔴 시험 자신을 확인한다 — 나뉘기 «전» 형태도 여전히 면제여야 한다."""
+        got = self.find("# 진척\n", f"{self.BASE}/Work_Task.md",
+                        type_="log", status="skeleton")
+        self.assertNotIn("W3", got, "진입점 골격이 예외에서 빠졌다")
+
+    def test_other_skeleton_still_caught(self):
+        """면제가 넓어지지 않았는가 — 사슬 «안» 의 골격은 그대로 잡는다.
+
+        폴더 이름이 `Work_Task` 인 것만 빠진다. 옆 폴더까지 빠지면 침묵이 된다.
+        """
+        got = self.find("# 계획\n", f"{self.BASE}/implementation_plan.md",
+                        type_="plan", status="skeleton")
+        self.assertIn("W3", got, "골격 예외가 너무 넓어졌다")
+
+
 if __name__ == "__main__":
     unittest.main()

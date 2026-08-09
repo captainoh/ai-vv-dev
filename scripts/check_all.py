@@ -46,6 +46,10 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     ("2) 신선도", "check_doc_staleness.py", ["--root"]),
     ("3) 서식·규격", "check_docs.py", ["--root"]),
     ("4) 생성물 대조", "gen_changelog_index.py", ["--check", "--root"]),
+    # 🔴 5 는 «분할된 Work_Task 가 있을 때만» 뜻이 있다 (v8.38 · 체계 §3.12.3).
+    #    아직 나뉘지 않았으면 대상 0 으로 조용히 통과한다 — 그래서 지금 넣어도 무해하다.
+    #    빠뜨리면 Phase 파일을 고치고 색인을 안 돌린 상태가 «검사 없이» 지나간다.
+    ("5) Phase 색인", "gen_work_task_index.py", ["--check", "--root"]),
 )
 
 # 4 는 «그 저장소에 색인이 있을 때만» 뜻이 있다. 없으면 조용히 건너뛴다.

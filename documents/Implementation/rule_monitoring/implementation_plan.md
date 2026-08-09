@@ -135,6 +135,12 @@ source:
 | V6 | subagent 착수 조건 | C 범주 위반 **실측 건수**를 기록. 0이면 3단계 취소 |
 | V7 | 문서 무결성 | `python scripts/check_docs.py --root .` 오류 0건 |
 
+> **`scripts/check_all.py` 는 이 Unit 이 직접 갖는다 (2026-08-09 명시).**
+> 네 검사를 묶는 **진입점**이라 한 Feature 에 속하지 않는다 —
+> 각 검사기는 `doc_checker`·`relation_checkers`·`answer_checker` 가 나눠 갖는다.
+> **이 줄이 없어 무소속으로 오판할 뻔했다**(예정 32 조사) →
+> [`Analysis`](../../Analysis/works_to_feature_mapping.md) §4.
+
 > **V1 은 «hook 이 실행됐다» 가 아니라 «context 에 보인다» 로 잡는다.**
 > 실행돼도 출력이 주입되지 않으면 목적이 달성되지 않는다 —
 > 체계 SR-14 가 *"간접층은 실패를 조용히 통과시킨다"* 로 기록한 것과 같은 함정이다.

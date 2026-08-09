@@ -24,6 +24,10 @@ rules:
       files:
         - "documents/Works/*/Work_Task.md"
         - "documents/Implementation/**/Work_Task.md"
+        # 🔴 Phase 파일도 본다 (v8.38 · 체계 §3.12.3). Work_Task 가 폴더로 나뉘면
+        #    Phase 만 고치는 변경이 생기는데, 그때 진입점은 «색인이라» 안 바뀔 수 있다.
+        #    이 줄이 없으면 규칙이 조용히 죽는다 — 경보 없이 대상을 잃는 자리다.
+        - "documents/Implementation/**/Work_Task/*.md"
     then:
       - path: documents/Project_Task.md
         what: |

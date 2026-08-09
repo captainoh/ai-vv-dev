@@ -352,5 +352,37 @@ class DocSystemAxisToSkill(unittest.TestCase):
                              "축과 무관한 변경에서 규칙이 깨어났다")
 
 
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
+class FoldedWorkTask(unittest.TestCase):
+    """`Work_Task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §3.12.3 (v8.38).
+
+    🔴 조건이 «파일 이름» 으로 걸려 있으면 분할 순간 규칙이 **조용히 죽는다.**
+       경보가 없으므로 죽은 줄도 모른다.
+    """
+
+    ENTRY = "documents/Implementation/rule_monitoring/hooks/Work_Task.md"
+    PHASE = "documents/Implementation/rule_monitoring/hooks/Work_Task/phase_01_x.md"
+
+    def test_phase_file_alone_fires(self):
+        """Phase 파일«만» 고쳐도 깨어난다 — 진입점은 색인이라 안 바뀔 수 있다."""
+        with _Repo() as r:
+            r.write(self.PHASE, "# Phase 1\n")
+            r.write("documents/Project_Task.md", "# task\n")
+            r.commit()
+            r.write(self.PHASE, "# Phase 1\n한 줄 더\n")
+            self.assertIn("work-task-updated", r.fired(),
+                          "Phase 파일만 고친 변경을 규칙이 놓쳤다")
+
+    def test_entry_still_fires(self):
+        """🔴 시험 자신을 확인한다 — 나뉘기 «전» 형태도 여전히 깨워야 한다."""
+        with _Repo() as r:
+            r.write(self.ENTRY, "# 진척\n")
+            r.write("documents/Project_Task.md", "# task\n")
+            r.commit()
+            r.write(self.ENTRY, "# 진척\n한 줄 더\n")
+            self.assertIn("work-task-updated", r.fired(),
+                          "진입점을 고친 변경에서 규칙이 깨어나지 않았다")
+
+
 if __name__ == "__main__":
     unittest.main()

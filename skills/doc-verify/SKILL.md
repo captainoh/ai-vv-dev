@@ -17,7 +17,7 @@ version: 0.1.0
 ## 1. 실행
 
 ```bash
-python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # 🔴 넷을 한 번에 (권장)
+python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # 🔴 아래를 한 번에 (권장)
 ```
 
 > **왜 묶여 있나 (2026-08-04)** — `check_docs`·`check_change_contract`·`check_doc_staleness` 는

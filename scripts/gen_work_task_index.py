@@ -1,0 +1,144 @@
+#!/usr/bin/env python
+"""`Work_Task` Phase «색인» 생성기 — Work_Task/ 의 Phase 파일에서 진입점 표를 만든다.
+
+왜 생성기인가
+  색인을 손으로 쓰면 Phase 파일의 제목·상태를 고칠 때마다 두 곳이 갈라진다(작업 원칙 [21]).
+  기계가 매번 다시 뽑으면 사본이 생기지 않아 낡을 몸이 없다.
+  🔴 상태의 «정본» 은 Phase 파일의 frontmatter 다 — 색인은 그것을 비출 뿐이다(체계 §3.12.3).
+
+Phase 파일에서 읽는 것
+  파일명   `phase_NN_<slug>.md`      NN 이 Phase 번호다
+  H1       `# Phase NN — <제목>`     (없으면 slug 를 제목으로 쓴다)
+  frontmatter `status:`             skeleton=⬜ 예정 · draft=🟡 진행중 · closed=🟢 완료
+
+대상을 어떻게 찾나
+  `<root>/documents/Implementation/**/Work_Task/` 중
+  **형제에 `Work_Task.md` 가 있는** 폴더만 받는다.
+  🔴 진입점이 없는 폴더에 색인을 «만들어 주지» 않는다 — 그 폴더는 이 구조가 아니다
+     (체계 §1.1 「빈 폴더 금지」와 같은 방향 · gen_changelog_index 와 같은 규율).
+
+사용
+  python scripts/gen_work_task_index.py --root <저장소 루트>
+  python scripts/gen_work_task_index.py --root . --check   # 갱신이 필요한지만 본다(exit 1)
+  python scripts/gen_work_task_index.py --root . --doc documents/Implementation/…/hooks
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+DOCS = "documents"
+IMPL = "Implementation"
+PHASE_DIR = "Work_Task"
+INDEX = "Work_Task.md"
+
+# 표 위쪽(머리글·기호 정의)은 사람이 쓴다. 생성기는 «표 본문» 만 갈아 끼운다.
+TABLE_HEAD = "| # | Phase | 상태 |\n|--:|---|:--:|\n"
+
+FNAME = re.compile(r"^phase_(\d+)(?:_(.+))?\.md$")
+H1 = re.compile(r"^#\s+(?:Phase\s+\d+\s*[—-]\s*)?(.+?)\s*$", re.M)
+STATUS = re.compile(r"^status:\s*(\S+)\s*$", re.M)
+
+# 🔴 색 원은 «상태» 전용이다(체계 §0.2.1) — 이 표의 상태 칸이 그 정당한 자리다.
+MARK = {"skeleton": "⬜", "draft": "🟡", "closed": "🟢"}
+FALLBACK = "⬜"
+
+
+def frontmatter(text: str) -> str:
+    """첫 `---` 블록만 본다. 본문의 `status:` 를 잡지 않기 위해서다."""
+    if not text.startswith("---"):
+        return ""
+    end = text.find("\n---", 3)
+    return text[:end] if end != -1 else ""
+
+
+def parse(path: Path) -> tuple[int, str, str] | None:
+    m = FNAME.match(path.name)
+    if not m:
+        return None
+    num = int(m.group(1))
+    text = path.read_text(encoding="utf-8")
+    h = H1.search(text[len(frontmatter(text)):])
+    title = h.group(1) if h else (m.group(2) or "").replace("_", " ")
+    s = STATUS.search(frontmatter(text))
+    return num, title, (s.group(1) if s else "")
+
+
+def find_targets(root: Path, only: str | None = None) -> list[Path]:
+    """색인을 만들 «Feature 폴더» 들 — `Work_Task/` 와 `Work_Task.md` 를 «둘 다» 가진 곳."""
+    base = root / DOCS / IMPL
+    if not base.is_dir():
+        return []
+    cands = [root / only] if only else sorted(
+        d.parent for d in base.rglob(PHASE_DIR) if d.is_dir())
+    return [d for d in cands if (d / PHASE_DIR).is_dir() and (d / INDEX).is_file()]
+
+
+def build(doc: Path) -> str:
+    rows = []
+    for f in sorted((doc / PHASE_DIR).glob("phase_*.md")):
+        got = parse(f)
+        if not got:
+            print(f"  (skip) 파일명 형식을 못 읽음: {f.name}", file=sys.stderr)
+            continue
+        num, title, status = got
+        rows.append((num, title, MARK.get(status, FALLBACK), f.name))
+    rows.sort()                      # Phase 번호 오름차순 — 시간 순서다
+    out = [TABLE_HEAD]
+    for num, title, mark, name in rows:
+        out.append(f"| {num} | [{title}]({PHASE_DIR}/{name}) | {mark} |\n")
+    return "".join(out)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
+    ap.add_argument("--doc", default=None,
+                    help="Feature 폴더 하나만 (root 기준 상대경로). 없으면 자동 발견")
+    a = ap.parse_args()
+    root = Path(a.root).resolve()
+
+    targets = find_targets(root, a.doc)
+    if not targets:
+        where = a.doc or f"{DOCS}/{IMPL}/**/{PHASE_DIR}"
+        print(f"[gen_work_task] 대상이 없다: {where} "
+              f"({PHASE_DIR}/ 와 {INDEX} 를 «둘 다» 가진 폴더를 찾는다)", file=sys.stderr)
+        return 0                     # 🔴 아직 분할 전이면 «정상» 이다 — 2 로 죽지 않는다
+
+    stale, wrote = [], []
+    for doc in targets:
+        idx = doc / INDEX
+        # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — read_text 는 CRLF 를 LF 로 바꿔 읽어
+        #    디스크가 CRLF 여도 "이미 최신" 으로 판정된다(gen_changelog_index 와 같은 함정).
+        raw = idx.read_bytes()
+        cur = raw.decode("utf-8").replace("\r\n", "\n")
+        head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
+        new = head + build(doc)
+        if new.encode("utf-8") == raw:
+            continue
+        rel = idx.relative_to(root).as_posix()
+        if a.check:
+            stale.append(rel)
+            continue
+        # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+        idx.write_bytes(new.encode("utf-8"))
+        wrote.append(rel)
+
+    if stale:
+        for rel in stale:
+            print(f"[gen_work_task] 🔴 색인이 Phase 파일과 어긋난다: {rel}")
+        print("  --check 없이 다시 실행할 것")
+        return 1
+    if wrote:
+        for rel in wrote:
+            print(f"[gen_work_task] 색인 갱신: {rel}")
+    else:
+        print(f"[gen_work_task] 이미 최신 (대상 {len(targets)}개)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

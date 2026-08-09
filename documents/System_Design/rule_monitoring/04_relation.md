@@ -69,6 +69,7 @@ source:
 
 (2) 어느 규칙이 깨나   when.files 와 대조
                          work-task-updated ← "documents/Implementation/**/Work_Task.md"
+                                           ← "documents/Implementation/**/Work_Task/*.md"  (v8.38)
 
 (3) 조건이 더 있나     when.symbols · when.content
                          없다 → 깨어난 채로 둔다

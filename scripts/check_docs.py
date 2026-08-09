@@ -402,6 +402,17 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
     return out
 
 
+def _is_progress_doc(rel: str) -> bool:
+    """진척·보고 계열인가 — W3 골격 예외의 대상 (체계 §4.6.1 · §3.12.3).
+
+    🔴 이름 하나가 아니라 «자리» 로 판정한다. `Work_Task` 가 폴더로 나뉘면
+       골격이 `Work_Task/phase_NN_….md` 로 내려가는데(v8.38), 이름만 보면
+       그 골격이 예외에서 빠져 오탐이 된다.
+    """
+    p = Path(rel)
+    return p.name in ("Work_Task.md", "walkthrough.md") or p.parent.name == "Work_Task"
+
+
 def check_frontmatter(doc: Doc) -> list[Finding]:
     """F1 누락 · F2 status 규격 · W3 골격 문서 (명세 3·5·6).
 
@@ -437,7 +448,10 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
     #   v7.23 — «형식 골격»은 뺀다 (체계 §4.6.1). W3 의 목적은 §4.9 상위 링크 탐지기가
     #   빈 문서에 속는 것을 막는 일인데, Work_Task·walkthrough 는 그 사슬 밖이다.
     #   사슬은 implementation_plan 이 잇는다. 대신 «없는 것»을 D2 가 잡는다.
-    if status == "skeleton" and Path(doc.rel).name not in ("Work_Task.md", "walkthrough.md"):
+    #   v8.38 — Phase 파일도 뺀다. Work_Task 가 폴더로 나뉘면 «형식 골격» 이
+    #   Work_Task/phase_01_skeleton.md 로 내려간다(체계 §3.12.3). 이름만 보면
+    #   그 골격이 예외에서 빠져 오탐이 된다 — 사슬 밖인 것은 그대로다.
+    if status == "skeleton" and not _is_progress_doc(doc.rel):
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
                            "고치라는 뜻이 아니다. Project_Task 예정에 사건 트리거로 등록됐는지 확인"))
     # L3 — 정정은 배너와 함께여야 한다. 없으면 틀린 본문이 먼저 읽힌다 (체계 §5.3)

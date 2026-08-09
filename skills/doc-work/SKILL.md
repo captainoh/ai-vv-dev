@@ -185,7 +185,7 @@ version: 0.1.0
 ### 2.7 검사 실행 — **넷을 이 순서로**
 
 ```bash
-python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 넷을 이 순서로 한 번에
+python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 이 순서로 한 번에
 ```
 
 **따로 부를 수도 있다** — 위 명령은 아래를 그 차례로 돌린다.

@@ -283,6 +283,15 @@ status: draft
 **과거 재현은 `--base` 로 되지 않았다** — 그 커밋 이후 skill 이 여러 번 고쳐져
 **「이미 고쳤다」로 접힌다.** 회귀 시험의 미니 저장소라야 그때를 재현한다.
 
+## Phase 60 — 계약이 Phase 파일도 본다 ✅ (2026-08-09 · 체계 v8.38)
+
+- [x] 🟢 **`work-task-updated` 의 `files` 에 `Work_Task/*.md` 추가**
+- [x] 🔴 **없으면 규칙이 조용히 죽는다** — 분할 뒤에는 **Phase 파일만 고치는 변경**이
+  생기는데, 그때 진입점은 **색인이라 안 바뀔 수 있다.** 경보 없이 대상을 잃는 자리다
+- [x] 🟢 **회귀 시험 2건** — Phase 파일 단독으로 깨우나 · 진입점도 여전히 깨우나(자기 확인)
+
+경위: [`Works/work_task_foldering/`](../../../Works/work_task_foldering/implementation_plan.md) Phase B
+
 ## 이 Feature 밖에서 고친 것
 
 > 세부는 링크한 문서가 갖는다(체계 §3.13) — 여기 옮겨 적지 않는다.

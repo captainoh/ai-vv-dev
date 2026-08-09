@@ -271,5 +271,34 @@ class DesignHeaderToSyrs(unittest.TestCase):
             "진입점이 트리거 범위 안에 들어왔다 — 형제 자리로 되돌린다")
 
 
+class SrIdWidth(unittest.TestCase):
+    """`SR` ID 자릿수가 바뀌어도 계약이 도는가 — 체계 v8.33.
+
+    새로 시작하는 프로젝트는 `SR-0001` 4자리를 쓴다(체계 §3.2.1).
+    🔴 이 저장소는 2자리라 **여기서 재지 않으면 4자리는 아무도 확인하지 않는다.**
+    """
+
+    def test_four_digit_sr_fires_syrs_to_design(self):
+        """`| **SR-0001** |` 도 깨운다 — 규칙은 `**SR-` **접두만** 본다."""
+        with _Repo() as r:
+            r.write("documents/SyRS/SyRS.md", SYRS)
+            r.commit()
+            r.write("documents/SyRS/SyRS.md",
+                    SYRS + "\n| **SR-0001** | 4자리 요구 |\n")
+            self.assertIn("syrs-to-design", r.fired(),
+                          "4자리 SR 에서 규칙이 깨어나지 않았다")
+
+    def test_two_digit_sr_still_fires(self):
+        """🔴 시험 자신을 확인한다 — 2자리도 여전히 깨워야 한다."""
+        with _Repo() as r:
+            r.write("documents/SyRS/SyRS.md", SYRS)
+            r.commit()
+            r.write("documents/SyRS/SyRS.md",
+                    SYRS + "\n| **SR-99** | 2자리 요구 |\n")
+            self.assertIn("syrs-to-design", r.fired(),
+                          "2자리 SR 에서 규칙이 깨어나지 않았다")
+
+
+
 if __name__ == "__main__":
     unittest.main()

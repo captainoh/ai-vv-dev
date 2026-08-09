@@ -1,0 +1,123 @@
+---
+type: sdd
+updated: 2026-08-09
+status: draft
+source:
+  - documents/System_Design/typed_manifest_design.md
+  - documents/System_Design/rule_monitoring_design.md
+  - documents/System_Design/skill_layer_design.md
+  - documents/System_Design/documentation_system_design.md
+  - documents/SyRS/SyRS.md
+---
+
+# SDD_Top — 설계 진입점 (무엇이 어디에 있나)
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | [`SyRS`](../SyRS/SyRS.md) — **요구를 이행하지 않는다**(§0) |
+| **하위** | 이 저장소의 설계 **4개** — §1 |
+| **수명주기** | **[갱신]** — 설계가 늘거나 짝이 바뀌면 여기를 고친다 |
+| **성격** | **지도형**이다 — 사슬에 끼지 않는다(체계 §3.3.1) |
+| **작성자** | Claude (Opus 5, 1M context) |
+
+> [!IMPORTANT]
+> **여기에 설계 «내용» 을 옮겨 적지 않는다.**
+> 이 문서가 답하는 것은 *"어느 설계가 어느 산출물을 받나"* 뿐이다.
+> 옮기는 순간 두 벌이 되어 갈라진다(체계 §4.3).
+
+---
+
+## 0. 이 문서는 요구를 이행하지 않는다
+
+`implements:` 가 없다. **지도형**이기 때문이다(체계 §3.3.1).
+
+| | 사슬형 | **이 문서** |
+|---|---|---|
+| 어떻게 생겼나 | 큰 설계를 **쪼갠** 것 | 있던 설계들 **위에 얹은** 것 |
+| 각 설계의 상위 | 이 문서 | **그대로 [`SyRS`](../SyRS/SyRS.md)** |
+
+**넷이 서로 다른 요구 묶음을 직접 이행하고 있다**(§2).
+여기를 한 칸 끼우면 *"어느 설계가 어느 요구를 받나"* 가 한 단계 멀어진다.
+
+## 1. 설계 ↔ Unit 대응
+
+**이 표가 이 문서의 본체다.**
+
+| 설계 (`System_Design/`) | 짝 Unit (`Implementation/`) | 무엇을 다루나 |
+|---|---|---|
+| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](../Implementation/Deploy/asset_sync/implementation_plan.md) | 자산을 여러 CLI 로 **배포·적용** |
+| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](../Implementation/rule_monitoring/implementation_plan.md) | 규칙을 **지키게** 하는 검사·hook |
+| [skill_layer_design](skill_layer_design.md) | [`Skills/`](../Implementation/Skills/doc_procedure/implementation_plan.md) | 되풀이 절차를 **skill 로** |
+| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](../Implementation/documentation_system/implementation_plan.md) | 문서 **작성규칙** 자체 |
+
+**둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
+
+> **그래서 이 표가 필요하다.** 2026-08-09 이전에는 이 대응이 어디에도 없어,
+> 진행 계획에 *"셋 중 이름이 겹치는 것은 하나뿐이라 짝이 안 보인다"* 고 적혔다.
+> **짝은 처음부터 넷 다 있었다.**
+
+**이름을 통일하지 않은 이유** — 설계 쪽 이름은 *"어떤 구조인가"*(`typed_manifest`)를,
+Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은 것의 다른 면이라
+한쪽으로 맞추면 다른 쪽이 부정확해진다. **대신 이 표로 잇는다.**
+
+## 2. 어느 설계가 어느 요구를 받나
+
+**「채워졌나」는 여기서 답하지 않는다** → [`SyRS §5`](../SyRS/SyRS.md) 충족 현황.
+이 표는 *"누가 받나"* 만 답한다.
+
+| 설계 | 받는 요구 |
+|---|---|
+| typed_manifest_design | `SR-01`~`SR-16`(배포·적용) · `SR-20`~`SR-26`·`SR-29`(boundary) |
+| rule_monitoring_design | `SR-30`~`SR-34`·`SR-37`~`SR-41` · `SR-27`·`SR-28`(boundary) |
+| skill_layer_design | `SR-36` · `SR-01`·`SR-02`(배포 면) |
+| documentation_system_design | `SR-50`·`SR-52` · `SR-51`(boundary) |
+
+**`SR-01`·`SR-02` 가 두 설계에 걸친다.** 두 벌이 아니다 —
+`skill_layer_design` 은 *"스킬도 하나의 원본에서 나간다"* 를,
+`typed_manifest_design` 은 *"그 배포를 무엇이 실행하나"* 를 답한다(§3 접점 1).
+
+## 3. 설계 간 접점
+
+**한 설계만 읽으면 놓치는 자리다.**
+
+| # | 어디와 어디 | 무엇이 오가나 |
+|:-:|---|---|
+| 1 | 스킬 ↔ 배포 | 스킬은 **배포 대상**이다 — `manifest.yaml` 이 실어 나른다 |
+| 2 | 감시 ↔ 문서 체계 | 검사기가 **규칙서의 규격**을 읽는다 — `SR-50`(규칙)과 `SR-32`(검출)는 별개 요구다 |
+| 3 | 감시 ↔ 스킬 | hook 이 **skill 을 부르라고 환기**한다(`SR-40`·`SR-41`) |
+| 4 | 문서 체계 ↔ 스킬 | `doc-work`·`doc-place` 가 체계 규칙을 **절차로** 담는다 |
+
+**접점 4 는 지금 어긋나 있다** — 두 skill 의 판정 표가 체계의 옛 판(v7.22 이전)에 머물러 있다.
+정리는 [`Project_Task`](../Project_Task.md) **예정 26** 이 갖는다.
+
+> **접점이 어긋나는 방식이 접점마다 다르다.**
+> 1·2·3 은 한쪽을 고치면 **기계가 짚는다**(변경 계약 · `검사 L2`).
+> **4 는 짚지 않는다** — skill 은 `.md` 이고 신선도 검사에 엮여 있지 않다(예정 **33**).
+
+## 4. 분할된 설계
+
+**둘은 이미 안에서 한 번 더 나뉘어 있다**(체계 §3.3.1 기준 1 — 분량).
+
+| 설계 | 분할 폴더 | 진입점은 |
+|---|---|---|
+| rule_monitoring_design | [`rule_monitoring/`](rule_monitoring/) | 그 설계 파일 자신 |
+| typed_manifest_design | [`typed_manifest/`](typed_manifest/) | 그 설계 파일 자신 |
+
+**그 안까지 여기서 목록하지 않는다** — 각 설계 파일이 자기 조각을 안내한다.
+**이 문서는 한 층만 본다.**
+
+---
+
+## 변경이력
+
+- **2026-08-09** — 최초 작성. 체계 **v8.36** 이 연 「진입점」 기준으로 세웠다.
+  계기는 **설계 ↔ Unit 대응이 어디에도 없었다**는 것이다.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 지도형 / 사슬형 | 진입점을 **옆에** 두나 / **위에** 끼우나(체계 §3.3.1) |
+| Unit | 산출물 계열 하나. `Implementation/` 아래 한 칸 |
+| 접점 | 서로 다른 설계가 **맞닿는 자리**. 한쪽만 읽으면 놓친다 |
+| 두 벌 | 같은 사실이 두 곳에 적혀 갈라지는 상태 |

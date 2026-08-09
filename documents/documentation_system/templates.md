@@ -231,6 +231,11 @@ source: [lib/core/sync/]
 
 **전체 구조 · Unit 목록 · Unit 간 인터페이스**
 
+> **아래는 «사슬형» 예시다** — 큰 설계를 `sub/` 로 **쪼갠** 경우(체계 §3.3.1 기준 1).
+> **«지도형»**(있던 설계들 위에 얹은 진입점 · 기준 2)은 둘이 다르다 —
+> **`implements:` 를 갖지 않고**, `## 2` 가 Unit 목록 대신 **설계 ↔ Unit 대응표**가 된다.
+> 실물: [`ai_agent_skills/documents/System_Design/SDD_Top.md`](../System_Design/SDD_Top.md)
+
 ````markdown
 ---
 type: sdd

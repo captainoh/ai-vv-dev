@@ -10,7 +10,8 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`OCD`](../OCD/OCD.md) — 운용 개념 **(2026-08-09 신설)**. **`MRS` 는 두지 않는다** — 도구형이라 시장 요구가 없다(체계 §1.1) |
-| **하위** | 배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../System_Design/skill_layer_design.md)<br>문서 체계 → [documentation_system_design](../System_Design/documentation_system_design.md) **(2026-08-09 신설)** |
+| **하위** | **진입점 → [`SDD_Top`](../System_Design/SDD_Top.md)** — 설계 ↔ Unit 대응은 그쪽이 갖는다 **(2026-08-09 신설)**<br>배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../System_Design/skill_layer_design.md)<br>문서 체계 → [documentation_system_design](../System_Design/documentation_system_design.md) **(2026-08-09 신설)** |
+| **왜 목록을 남기나** | `SDD_Top` 은 **지도형**이다(체계 §3.3.1) — 사슬에 끼지 않으므로 **넷은 여전히 이 문서를 직접 이행한다** |
 | **수명주기** | **[갱신]** |
 | **성격** | **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1) |
 | **작성자** | Claude (Opus 5, 1M context) |

@@ -24,7 +24,7 @@ status: reviewed
 |-------------|-------|
 | **누가 · 어떤 시나리오로 쓰나** | [OCD](OCD/OCD.md) |
 | **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md) |
-| **어떤 구조인가** | [typed_manifest_design](System_Design/typed_manifest_design.md) |
+| **어떤 구조인가** | **[SDD_Top](System_Design/SDD_Top.md)** — 설계가 넷이다. 어느 것이 무엇을 받는지 먼저 본다 |
 | **왜 그렇게 정했나** (박제 — 현재 코드와 다를 수 있다) | [Decisions/](Decisions/) |
 | **접점이 맞는지 어떻게 확인하나** | [Integration_Test](Integration_Test/Integration_Test.md) |
 | **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)** |
@@ -80,8 +80,8 @@ documents/
 │
 ├─ OCD/OCD.md                    [갱신] 운용 개념 — 사슬의 꼭대기
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구
-├─ System_Design/                [갱신] 아키텍처 (도구형은 단층)
-├─ Implementation/<Unit>/<기능>/  계획[갱신] · Work_Task[누적] — Skills · Deploy · rule_monitoring
+├─ System_Design/                [갱신] 아키텍처 — SDD_Top(진입점) + 설계 4개
+├─ Implementation/<Unit>/<기능>/  계획[갱신] · Work_Task[누적] — Skills · Deploy · rule_monitoring · documentation_system
 ├─ Integration_Test/             계획[갱신] + results/<날짜>[박제]
 │
 ├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]

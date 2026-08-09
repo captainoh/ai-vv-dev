@@ -63,7 +63,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43",
-    "documents/documentation_system/README.md": "bbe8146e49b0551f41f9ed1a330927ef78b8f87d228bfa3c325f4fa212adc1d9",
+    "documents/documentation_system/README.md": "f539766498dfa8bae4670cf953fa9f6f5ce6053eaa90adbb63e554c1a378a549",
     "scripts/check_docs.py": "5c12549070408d584b1dad6396cd3a7584a223416f15f3cf71db62de28a6a26e",
     "skills/doc-work/SKILL.md": "4846da142f13261dad9876871c9e680b8f4d89bc3c9f671998ff9add7a315aa0",
     "skills/doc-verify/SKILL.md": "e2483b041b36db51b620eb6ef2d0ecf6593ef238efacde5d2fa1c929cf9e57ee",
@@ -103,8 +103,15 @@
     "install/install.ps1": "5e5666c273e6b0cbab8c55dbe19ae1b01f8cb9c5d70742971b2c42ceacdf872f",
     "install/bootstrap_profile.ps1": "1c78c2a3634c80ce658af1284a98d08166790a1140f9d73eb789ec3546d9a913"
   },
+  "documents/System_Design/SDD_Top.md": {
+    "documents/System_Design/typed_manifest_design.md": "58b02fb032c83f44959e83dad08f79eb825aa43b5160e0fc41cdf38438140911",
+    "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43",
+    "documents/System_Design/skill_layer_design.md": "3cfd5ef59b962c81490c8ed0585c81dd6412e6a4b35ff51ae4343790c61fdff3",
+    "documents/System_Design/documentation_system_design.md": "681edfdb9894fb85d8cce0bfa56a127303267441e86066877598d3648147c2f9",
+    "documents/SyRS/SyRS.md": "a6aea75606a4535f666f190efa824518e011116639d353a56917b1502cafffba"
+  },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "bbe8146e49b0551f41f9ed1a330927ef78b8f87d228bfa3c325f4fa212adc1d9",
+    "documents/documentation_system/README.md": "f539766498dfa8bae4670cf953fa9f6f5ce6053eaa90adbb63e554c1a378a549",
     "documents/documentation_system/01_scope.md": "b97284f9cbba3acf66c0ccb01067a541d7f5e72b7430ccb7a7120b70769c2f00",
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },
@@ -147,7 +154,7 @@
     "documents/Guide/workflow.md": "876bfa395ac719e0f2359e9428282dce12f4823bd88b7c5355b6ee44e527618d"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "0006898304b04c5d2a32f56937a3a119cb300be940575a55ec3ec59781d779cb",
+    "documents/documentation_system/03_documents.md": "58fe97e51760aaac5a72616034e468dc3b66ea760992ec1311d4a56ba7fa1ee6",
     "documents/documentation_system/04_format.md": "11d7344a6707018b9365bf2f26ca6955b989ca8ac7006bc28086d305b4342b0c"
   }
 }

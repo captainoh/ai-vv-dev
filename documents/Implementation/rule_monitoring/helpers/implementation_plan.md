@@ -1,0 +1,72 @@
+---
+type: plan
+updated: 2026-08-09
+status: draft
+source:
+  - documents/System_Design/rule_monitoring/06_helper.md
+---
+
+# helper 도구 — 계획
+
+| 항목 | 내용 |
+|------|------|
+| **무엇인가** | 감시 층이 **보고만** 하는 자리 밖에서 **문서를 맞추는** 도구들 |
+| **상위** | [`SDD` §8](../../../System_Design/rule_monitoring/06_helper.md) |
+| **진척** | [Work_Task.md](Work_Task.md) |
+| **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
+
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §8](../../../System_Design/rule_monitoring/06_helper.md) 이다.
+> 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
+
+> **이 Feature 는 요구(`SR`)를 이행하지 않는다.** 그래서 `implements:` 가 없다 —
+> 결함이 아니라 helper 의 정의다(`SDD §8.2`).
+
+---
+
+## 1. 무엇을 담나
+
+| 도구 | 하는 일 |
+|---|---|
+| `scripts/normalize_frontmatter.py` | frontmatter 를 체계 규격에 맞춘다 |
+| `scripts/relink_docs.py` | 문서를 옮긴 뒤 경로 참조를 갱신한다 |
+
+**절차의 정본은** [`Guide/doc_migration.md`](../../../Guide/doc_migration.md) **가 갖는다.**
+여기는 *"어떤 순서로 고쳐 나가나"* 만 적는다(체계 §3.3.1).
+
+## 2. 왜 이 Feature 가 생겼나
+
+`Works/crlf_write_fix/` 가 배치 근거로 *"한 Feature 에 닫히지 않는다"* 를 적었는데,
+닫히지 않은 이유는 **담을 Feature 가 없었기 때문**이었다.
+체계 §3 333행이 열어 둔 예외(*"존재하지 않는 Unit 을 지어내야 한다"*)로 빠져나간 것이다.
+
+**이 Feature 가 그 예외를 닫는다.** 경위: [`Works/helper_layer/`](../../../Works/helper_layer/walkthrough.md)
+
+## 3. 어떤 순서로 고쳐 나가나
+
+**계획된 Phase 는 없다.** 이 Feature 는 **사건 구동**이다 —
+두 도구를 실제로 손볼 일이 생길 때 `Work_Task.md` 에 Phase 를 더한다.
+
+> **골격이 아니다.** 담을 실물 2건이 이미 있고 이력도 1건 있다(아래 진척).
+> 앞으로 할 일을 지어내 적지 않는 것뿐이다.
+
+## 4. 경계 — 여기 아닌 것
+
+| 무엇 | 어디로 |
+|---|---|
+| 검사기·hook (대응 `SR` 이 있다) | `doc_checker` · `relation_checkers` · `hooks` |
+| 둘 이상 Unit 에 걸치는 helper | 공통 층 — **아직 없다**(`SDD §8.3`) |
+| 마이그레이션 **절차** | [`Guide/doc_migration.md`](../../../Guide/doc_migration.md) |
+
+---
+
+## 변경이력
+
+- **2026-08-09** — 최초 작성. `SDD §8` 신설과 함께 Feature 를 열었다.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| helper | 감시 층의 대상을 **고치는** 도구. 검사기는 보고만 한다 |
+| 사건 구동 | 미리 Phase 를 짜지 않고 **일이 생길 때** 더하는 방식 |
+| Feature | Unit 안의 기능 단위. 코드 이력이 쌓이는 자리 |

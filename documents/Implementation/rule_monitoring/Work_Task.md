@@ -22,6 +22,7 @@ status: draft
 | [`answer_checker`](answer_checker/Work_Task.md) | `check_answer.py` | 5·7·8 |
 | [`regression_tests`](regression_tests/Work_Task.md) | `tests/` | 41·44 |
 | [`spec_layer`](spec_layer/Work_Task.md) | 요구·설계 정비와 감사 | 11·15·17·23·24·25·26·29·31·32·34·35·39 |
+| [`helpers`](helpers/Work_Task.md) | 문서를 **고치는** 도구 — `SDD §8` | — (2026-08-09 신설) |
 
 > **옛 `Phase NN` 번호를 그대로 두었다** — 외부가 그 번호로 인용한다.
 > 어느 Feature 로 갔는지는 **위 표가 잇는다**(체계 §3.14 가 절을 옮길 때 쓰는 방식).

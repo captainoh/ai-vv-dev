@@ -44,6 +44,7 @@ status: reviewed
 | 25 | **`System_Design/` 공통 helper 층** — 보류 | **사건 트리거**: 두 Unit 이상에 걸치는 helper 가 **2건째** 생길 때.<br>현재 **0건** — `Deploy`·`Skills` 에 등재 없는 도구가 없다(2026-08-09 실측 · 코드 16개 전수).<br>🔴 **지금 만들면 빈 골격이다**(체계 §1.1). **이름도 그때 정한다** — `System_Design/` 최상위 패턴은 `<주제>_design.md` 인데 공통 helper 가 **SDD 인지 그 부속인지** 실물을 봐야 갈린다 → [`SDD §helper`](System_Design/rule_monitoring/06_helper.md) 「두 Unit 에 걸치는 것」 |
 | 26 | **`doc-place` 에 「코드 vs 문서」 판정이 없다** | 없음 — 착수 가능. 자리는 [`Skills/doc_procedure`](Implementation/Skills/doc_procedure/implementation_plan.md).<br>체계 §3 은 **코드·스킬·배포기·설정 → `Implementation/`**(339행) · **문서·규격·감사 → `Works/`**(340행)로 가르는데 skill 1단계 표에 그 줄이 **없다**.<br>🔴 **실제로 오배치가 났다**(2026-08-09 · `crlf_write_fix`) — skill 을 성실히 따랐는데 틀렸다.<br>§0 표가 도구형에 `Implementation/` 을 ❌ 로 적은 것도 함께 본다 — 이 저장소는 도구형인데 **실재한다** |
 | 29 | **`SDD_Top` 신설 검토** | **27·28 이 끝나야 한다** — 담을 것이 그때 확정된다.<br>**지금 없는 것은 규정대로다** — 체계가 도구형에 `SDD_Top` 을 ❌ · 「기본 단층」으로 정한다(체계 §1.1 · §3.3).<br>다만 같은 규정이 *"커지면 체계 §1.1 조건 2 의 순서를 따른다"*(v7.14)로 열어 뒀고, 지금 SDD 가 **3개 + 분할 폴더 2개**다.<br>**담을 것**: 전체 구조 · Unit 목록 · **Unit 간 인터페이스**. 🔴 **「SDD ↔ Unit 대응이 어디에도 없다」가 바로 이 자리다**(2026-08-09 발견) — 셋 중 이름이 겹치는 것은 `rule_monitoring` 하나뿐이라 `Skills`·`Deploy` 는 짝이 안 보인다.<br>**28 이 Unit 을 하나 더 만들 수 있다** — 그래서 뒤에 둔다 |
+| 31 | **설계 원칙 5·6 을 `README` 로 올린다** — **Phase-2** | 없음 — 착수 가능. **2026-08-09 Phase-1 이 남긴 것**이다.<br>🔴 **지금 정본이 둘로 갈려 있다** — [`SDD` 문서 체계 설계](System_Design/documentation_system_design.md) §1 의 **1~4 는 `README`**, **5~6 은 그 `SDD`** 가 갖는다. 임시 상태이며 §1 머리가 그것을 선언한다.<br>**올리면 체계 개정이 따라온다** — 판 번호 · 변경 로그 · 색인 재생성.<br>**Phase-3**(`SDD_Top` · 예정 29)은 **그 뒤**다 |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).
@@ -59,7 +60,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **91~120차** | 2026-08-09 ~ | 5 | [completed_091_120](Project_Task/completed_091_120.md) |
+| **91~120차** | 2026-08-09 ~ | 6 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |
 | 1~30차 | 2026-08-03 ~ 08-04 | 29 | [completed_001_030](Project_Task/completed_001_030.md) |

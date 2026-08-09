@@ -581,6 +581,13 @@ def project_task_files(docs_dir: Path) -> list[Path]:
 
 WORK_SET = ("implementation_plan.md", "Work_Task.md", "walkthrough.md")
 
+# 🔴 `Work_Task/` 는 «작업 폴더가 아니라 한 문서의 조각» 이다 (v8.38 · 체계 §3.12.3).
+#    이름을 안 빼면 두 방향으로 깨진다 —
+#      (1) 그 폴더가 새 작업 폴더로 잡혀 3종을 요구한다(실측: D2 0 → 14)
+#      (2) 부모 Feature 가 «묶음 폴더» 로 오인되어 **정작 그쪽 3종 검사가 사라진다**
+#    (2)가 더 나쁘다 — 경보가 늘어나는 것이 아니라 **침묵** 이기 때문이다.
+PHASE_DIR = "Work_Task"
+
 
 def _work_folders(docs_dir: Path) -> list[Path]:
     """작업 폴더를 찾는다 — Works/<issue>/ · Implementation/**/<Feature>/ (체계 §3.7.3).
@@ -594,9 +601,12 @@ def _work_folders(docs_dir: Path) -> list[Path]:
         if not top.is_dir():
             continue
         for d in sorted(p for p in top.rglob("*") if p.is_dir()):
+            if d.name == PHASE_DIR:
+                continue                      # 🔴 Phase 조각 폴더다 — 아래 주석
             if not any(d.glob("*.md")):
                 continue                      # md 가 없으면 작업 폴더가 아니다
-            if any(p.is_dir() and any(p.glob("*.md")) for p in d.iterdir()):
+            if any(p.is_dir() and p.name != PHASE_DIR and any(p.glob("*.md"))
+                   for p in d.iterdir()):
                 continue                      # 하위에 또 작업 폴더가 있으면 묶음 폴더다
             out.append(d)
     return out

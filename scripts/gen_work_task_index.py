@@ -38,7 +38,8 @@ INDEX = "Work_Task.md"
 TABLE_HEAD = "| # | Phase | 상태 |\n|--:|---|:--:|\n"
 
 FNAME = re.compile(r"^phase_(\d+)(?:_(.+))?\.md$")
-H1 = re.compile(r"^#\s+(?:Phase\s+\d+\s*[—-]\s*)?(.+?)\s*$", re.M)
+# 🔴 `#` 과 `##` 을 «둘 다» 받는다 — 잘라 낸 Phase 절은 `## Phase N — …` 으로 시작한다.
+H1 = re.compile(r"^#{1,2}\s+(?:Phase\s+\d+\s*[—-]\s*)?(.+?)\s*$", re.M)
 STATUS = re.compile(r"^status:\s*(\S+)\s*$", re.M)
 
 # 🔴 색 원은 «상태» 전용이다(체계 §0.2.1) — 이 표의 상태 칸이 그 정당한 자리다.
@@ -92,6 +93,31 @@ def build(doc: Path) -> str:
     return "".join(out)
 
 
+def splice(cur: str, table: str) -> str:
+    """진입점의 «표 구간만» 갈아 끼운다.
+
+    🔴 `gen_changelog_index` 처럼 «표가 마지막» 을 전제하면 안 된다 —
+       `Work_Task` 진입점은 색인 **뒤에** 「앞으로」·「관찰 기록」 같은 절을 갖는다.
+       표 뒤를 잘라 버리면 그 절들이 조용히 사라진다.
+    표가 아직 없으면 **첫 `---` 구분선 뒤**(머리 끝)에 새로 넣는다.
+    """
+    if TABLE_HEAD in cur:
+        head, rest = cur.split(TABLE_HEAD, 1)
+        # 표 본문은 `|` 로 시작하는 연속 줄이다 — 거기까지만 걷어낸다
+        lines = rest.split("\n")
+        i = 0
+        while i < len(lines) and lines[i].startswith("|"):
+            i += 1
+        return head + table + "\n".join(lines[i:])
+    marker = "\n---\n"
+    at = cur.find(marker, cur.find(marker) + 1)      # 두 번째 `---` = frontmatter 다음
+    block = "\n## Phase 목록\n\n" + table
+    if at == -1:
+        return cur.rstrip("\n") + "\n" + block
+    at += len(marker)
+    return cur[:at] + block + "\n" + cur[at:].lstrip("\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -115,8 +141,7 @@ def main() -> int:
         #    디스크가 CRLF 여도 "이미 최신" 으로 판정된다(gen_changelog_index 와 같은 함정).
         raw = idx.read_bytes()
         cur = raw.decode("utf-8").replace("\r\n", "\n")
-        head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
-        new = head + build(doc)
+        new = splice(cur, build(doc))
         if new.encode("utf-8") == raw:
             continue
         rel = idx.relative_to(root).as_posix()

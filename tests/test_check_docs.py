@@ -576,5 +576,42 @@ class FoldedWorkTask(Base):
         self.assertIn("W3", got, "골격 예외가 너무 넓어졌다")
 
 
+class PhaseDirIsNotAWorkFolder(unittest.TestCase):
+    """`Work_Task/` 를 작업 폴더로 세지 않는가 — 체계 §3.12.3 (v8.38).
+
+    🔴 **두 방향으로 깨진다.** 실측(2026-08-09 분할 직후) `D2` 가 0 → 14 로 뛰었고,
+       동시에 부모 Feature 가 «묶음 폴더» 로 오인되어 **그쪽 3종 검사가 사라졌다.**
+       뒤쪽이 더 나쁘다 — 경보가 아니라 **침묵** 이다.
+    """
+
+    FEAT = "documents/Implementation/rule_monitoring/hooks"
+
+    def _folders(self, r):
+        return {p.name for p in C._work_folders(r.root / "documents")}
+
+    def test_phase_dir_is_skipped(self):
+        with TempRepo() as r:
+            for n in C.WORK_SET:
+                r.doc(f"{self.FEAT}/{n}", "# x\n")
+            r.doc(f"{self.FEAT}/Work_Task/phase_01.md", "# Phase 1\n", type_="log")
+            self.assertNotIn("Work_Task", self._folders(r),
+                             "Phase 조각 폴더가 작업 폴더로 잡혔다")
+
+    def test_parent_feature_still_counted(self):
+        """🔴 침묵 쪽 — 부모 Feature 는 여전히 3종 검사를 받아야 한다."""
+        with TempRepo() as r:
+            for n in C.WORK_SET:
+                r.doc(f"{self.FEAT}/{n}", "# x\n")
+            r.doc(f"{self.FEAT}/Work_Task/phase_01.md", "# Phase 1\n", type_="log")
+            self.assertIn("hooks", self._folders(r),
+                          "Phase 폴더 때문에 부모가 «묶음» 으로 오인됐다")
+
+    def test_real_subfolder_still_makes_parent_a_group(self):
+        """면제가 넓어지지 않았는가 — 진짜 하위 작업 폴더는 그대로 묶음으로 만든다."""
+        with TempRepo() as r:
+            r.doc("documents/Implementation/Skills/doc_procedure/implementation_plan.md", "# x\n")
+            self.assertNotIn("Skills", self._folders(r))
+
+
 if __name__ == "__main__":
     unittest.main()

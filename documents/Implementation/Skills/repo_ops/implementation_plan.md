@@ -1,0 +1,97 @@
+---
+type: plan
+updated: 2026-08-09
+status: draft
+source:
+  - documents/System_Design/skill_layer_design.md
+  - skills/subtree-absorb/SKILL.md
+  - skills/wiki-compile/SKILL.md
+  - skills/wiki-consult/SKILL.md
+---
+
+# 저장소 운용 스킬 묶음 — 계획
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | [`System_Design/skill_layer_design`](../../../System_Design/skill_layer_design.md) §2 「저장소 운용」 |
+| **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
+| **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
+| **진척** | [Work_Task.md](Work_Task.md) |
+| **작성자** | Claude (Opus 5, 1M context) |
+
+> [!NOTE]
+> **이 폴더는 «앞으로» 를 담는다.** 2026-07-29 에 무엇을 왜 만들었는지는
+> [`Works/skillization`](../../../Works/skillization/implementation_plan.md) 이 **박제로** 갖는다.
+> **소급해 옮기지 않는다**(체계 §0.1).
+
+---
+
+## 1. 왜 이 셋이 한 묶음인가
+
+**설계가 이미 정했다** — [`skill_layer_design`](../../../System_Design/skill_layer_design.md) §2.
+*"묶음이 `Implementation/Skills/<묶음>/` 의 단위다. 스킬 하나마다 폴더를 만들지 않는다."*
+
+| 스킬 | 무엇을 하나 |
+|---|---|
+| `subtree-absorb` | 저장소를 하위 Unit 으로 **흡수·되돌리기**(push-back) |
+| `wiki-compile` | `Dev_Wiki` 상위 층(Pass B) 유지 |
+| `wiki-consult` | 그 아카이브를 **읽기 전용**으로 조회 |
+
+**셋 다 「이 저장소 밖의 저장소」를 다룬다.** 문서 절차 묶음과 `boundary` 가 다르다.
+
+## 2. 왜 지금 여는가
+
+**고친 기록이 어디에도 남지 않았다.**
+
+| 이미 있던 자리 | 담는 것 | 왜 부족한가 |
+|---|---|---|
+| `Works/skillization` | **만든 경위**(박제) | 그 뒤 변경을 못 담는다 |
+| `skill_layer_design` | **층 구조** | 개별 변경은 설계가 아니다 |
+| `completed_000_early` | 완료 한 줄 | 무엇을 왜 고쳤는지 없다 |
+
+**실측(2026-08-09)**: `subtree-absorb` 를 최근 100커밋에서 **4회** 고쳤는데
+**그중 어느 것도 계획서·진척서에 남지 않았다.**
+
+> **`pandoc-slide-optimizer` 는 1회인데 Feature 가 있다.**
+> 기준은 **빈도가 아니라 「계속 사는가」**다(체계 §1.1 조건 1).
+
+## 3. 채택 조건 — 셋 다 충족한다
+
+**도구형이 `Implementation/` 을 가지려면 조건이 셋이다**(체계 §1.1 · v7.19).
+
+| # | 조건 | 확인 |
+|:-:|---|---|
+| 1 | 대상이 **계속 사는가** | 🟢 `subtree-absorb` 최종 **2026-08-05** |
+| 2 | `System_Design` **짝**이 있는가 | 🟢 `skill_layer_design` §2 |
+| 3 | **실재하는가** | 🟢 skill 셋 실물 |
+
+**위키 Pass A 는 2026-07-27 동결됐으나 skill 은 살아 있다** —
+`wiki-compile` 은 상위 층(Pass B)을 계속 맡고, 동결을 되돌릴 때의 절차도 갖는다.
+
+## 4. 이 묶음 밖
+
+| 무엇 | 어디로 |
+|---|---|
+| `doc-*` 네 스킬 | [`doc_procedure`](../doc_procedure/implementation_plan.md) |
+| `change-contract` | **다른 저장소에도 설치된다** — `boundary` 가 다르다 |
+| `pilot-hello` | **제품이 아니다**(배포 검증용) — 폴더를 만들지 않는다 |
+
+## 5. 앞으로 — 사건 구동
+
+**계획된 Phase 는 없다.** 셋을 고칠 일이 생길 때 `Work_Task.md` 에 더한다.
+**앞으로 할 일을 지어내 적지 않는다.**
+
+---
+
+## 변경이력
+
+- **2026-08-09** — 최초 작성. **고친 기록을 담을 자리가 없다**는 진단으로 열었다.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 묶음 | 함께 바뀌는 스킬의 단위. `Implementation/Skills/` 아래 한 칸 |
+| push-back | 흡수한 하위 디렉토리를 **원래 저장소로 되돌려 보내는** 것 |
+| Pass A / Pass B | 프로젝트별 위키 노트(동결) / **프로젝트 횡단 비교**(유지) |
+| 사건 구동 | 미리 Phase 를 짜지 않고 **일이 생길 때** 더하는 방식 |

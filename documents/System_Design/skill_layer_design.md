@@ -62,6 +62,15 @@ source:
 **묶음이 `Implementation/Skills/<묶음>/` 의 단위다.** 스킬 하나마다 폴더를 만들지 않는다 —
 함께 바뀌는 것을 갈라 두면 **한쪽만 고치는 일이 생긴다.**
 
+**실재하는 Feature** — 없는 묶음은 **만들지 않는다**(빈 폴더 금지 · 체계 §1.1).
+
+| 묶음 | Feature |
+|---|---|
+| 문서 절차 | [`doc_procedure`](../Implementation/Skills/doc_procedure/implementation_plan.md) |
+| **저장소 운용** | [`repo_ops`](../Implementation/Skills/repo_ops/implementation_plan.md) **(2026-08-09 신설)** |
+| 변환 | [`pandoc_slide`](../Implementation/Skills/pandoc_slide/implementation_plan.md) |
+| 문서 도구 · 파일럿 | **없다** — `change-contract` 는 `boundary` 가 다르고 `pilot-hello` 는 제품이 아니다 |
+
 ---
 
 ## 3. 배포 — 여기서 정하지 않는다

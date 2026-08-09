@@ -11,15 +11,15 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 감시 층이 **보고만** 하는 자리 밖에서 **문서를 맞추는** 도구들 |
-| **상위** | [`SDD` §8](../../../System_Design/rule_monitoring/06_helper.md) |
+| **상위** | [`SDD §helper/normalize_frontmatter`](../../../System_Design/rule_monitoring/06_helper.md) · [`SDD §helper/relink_docs`](../../../System_Design/rule_monitoring/06_helper.md) — 도구마다 갈린다(체계 §3.3) |
 | **진척** | [Work_Task.md](Work_Task.md) |
 | **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §8](../../../System_Design/rule_monitoring/06_helper.md) 이다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper`](../../../System_Design/rule_monitoring/06_helper.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 > **이 Feature 는 요구(`SR`)를 이행하지 않는다.** 그래서 `implements:` 가 없다 —
-> 결함이 아니라 helper 의 정의다(`SDD §8.2`).
+> 결함이 아니라 helper 의 정의다(`SDD §helper` 「검사기와 무엇으로 가르나」).
 
 ---
 
@@ -54,12 +54,15 @@ source:
 | 무엇 | 어디로 |
 |---|---|
 | 검사기·hook (대응 `SR` 이 있다) | `doc_checker` · `relation_checkers` · `hooks` |
-| 둘 이상 Unit 에 걸치는 helper | 공통 층 — **아직 없다**(`SDD §8.3`) |
+| 둘 이상 Unit 에 걸치는 helper | 공통 층 — **아직 없다**(`SDD §helper` 「두 Unit 에 걸치는 것」) |
 | 마이그레이션 **절차** | [`Guide/doc_migration.md`](../../../Guide/doc_migration.md) |
 
 ---
 
 ## 변경이력
+
+- **2026-08-09 (2차)** — 상위 표기를 **`SDD §helper/<도구>`** 로 고쳤다(체계 §3.3 규격).
+  「승격」 규칙은 `SDD §helper` 가 갖게 되어 여기서 반복하지 않는다.
 
 - **2026-08-09** — 최초 작성. `SDD §8` 신설과 함께 Feature 를 열었다.
 

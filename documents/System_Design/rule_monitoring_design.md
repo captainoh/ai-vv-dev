@@ -41,7 +41,7 @@ status: reviewed
 | `SR-39` 답변 가독성 | **§3.2** | `check_answer.py` — **1단(알림형)** · `--log` 는 option |
 | `SR-40` 문서 신설 «환기» | **§3.7** | `doc_check_notice.py` — `H2` 확장 |
 | `SR-41` 환기의 «이행» | **§3.8** | `session_close_notice.py` — `H7`(`Stop` · `H3` 과 문턱 독립) |
-| **요구 대응 없음 — 도구** | **§8** | helper — `normalize_frontmatter.py` · `relink_docs.py` |
+| **요구 대응 없음 — 도구** | **§helper** | helper — `normalize_frontmatter.py` · `relink_docs.py` |
 
 > **이 표가 없으면 설계가 «없는 것처럼» 보인다.** 머리글의 상위 링크는 `SR-30~32` 를
 > **묶어서** 가리킬 뿐 어느 절이 무엇을 이행하는지 말하지 않는다.
@@ -71,7 +71,7 @@ documents/System_Design/
     ├─ 03d_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
     ├─ 04_relation.md        §4              관계 검사기 — 변경 계약 · 신선도
     ├─ 05_thresholds.md      §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
-    ├─ 06_helper.md          §8              helper 도구 — 고치는 쪽 (감시의 짝)
+    ├─ 06_helper.md          §helper         helper 도구 — 고치는 쪽 (감시의 짝)
     ├─ 98_glossary.md        용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
@@ -89,7 +89,7 @@ documents/System_Design/
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [03d_hook_session](rule_monitoring/03d_hook_session.md) |
 | §4 | 변경 계약 · 신선도 추적 | [04_relation](rule_monitoring/04_relation.md) |
 | §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [05_thresholds](rule_monitoring/05_thresholds.md) |
-| §8 | **helper 도구** — 검사기와 가르는 기준 · 공통 층 조건 | [06_helper](rule_monitoring/06_helper.md) |
+| §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [06_helper](rule_monitoring/06_helper.md) |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다(체계 §4.7.1).
@@ -122,7 +122,7 @@ documents/System_Design/
 | 어느 요구가 어디서 이행되나 | **이 파일** §0 |
 | hook 하나의 동작을 안다 | 위 대응표에서 그 `hook` 파일 하나 |
 | 검사기·기준선을 안다 | 위 대응표의 §2 + §4 |
-| **문서를 «고치는» 도구를 안다** | **§8** — 검사기는 보고만 한다 |
+| **문서를 «고치는» 도구를 안다** | **§helper** — 검사기는 보고만 한다 |
 | **이 설계를 고친다 · 판정한다** | **전부** — 절 사이 참조가 111건이다 |
 
 ---

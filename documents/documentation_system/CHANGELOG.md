@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-09 | `v8.35` | [핵심 원칙에 **둘**을 더했다 (넷 → 여섯)](Changelog/change_log_2026-08-09_v8.35_two_more_principles.md) | — |
 | 2026-08-09 | `v8.34` | [ID **자릿수**를 체계가 정하지 않는다](Changelog/change_log_2026-08-09_v8.34_id_width_to_project.md) | — |
 | 2026-08-09 | `v8.33` | [ID 자릿수를 정하고 `OC-NNNN` 계열을 열었다](Changelog/change_log_2026-08-09_v8.33_id_scheme.md) | — |
 | 2026-08-08 | `v8.32` | [`SKILL.md` 는 frontmatter 규격 밖이다](Changelog/change_log_2026-08-08_v8.32_skill_md_frontmatter_exempt.md) | — |

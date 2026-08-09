@@ -10,7 +10,7 @@ status: draft
 |------|------|
 | **진입점** | [계획서](implementation_plan.md) · 설계는 [`SDD`](../../System_Design/documentation_system_design.md) |
 | **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 [21]`) |
-| **현재 상태** | 판 **v8.34** · 규칙 문서 **100개** · 계획된 다음 작업 **없음**(사건 구동) |
+| **현재 상태** | 판 **v8.35** · 규칙 문서 **100개** · 계획된 다음 작업 **없음**(사건 구동) |
 
 > **판 이력은 여기 없다** — v1~v8.34 의 경위는
 > [`documentation_system/Changelog/`](../../documentation_system/Changelog/) 와
@@ -32,6 +32,27 @@ status: draft
 - [x] **설계 원칙은 새로 쓰지 않았다** — 흩어진 **원천 6곳**에서 모았다
 
 경위: [`Works/doc_system_design_layer/`](../../Works/doc_system_design_layer/walkthrough.md)
+
+## Phase 2 — 핵심 원칙에 둘을 더했다 ✅ (2026-08-09 · 체계 v8.35)
+
+- [x] 🟢 **`README` 핵심 원칙 넷 → 여섯** — (5) 문서는 근거를 선언한다(체계 §4.2·§4.4) ·
+      (6) 모든 작업이 기록으로 남는다(체계 §3.7.3)
+- [x] **둘 다 규정은 이미 있었다** — 목록에만 없었다.
+      §4.2 가 *"`source:` 가 가장 중요하다"* 로 이미 강조하고 있었다
+- [x] 🔴 **원칙 6 은 원칙 3 과 다른 축이다** — 3 은 **보존**(안 고친다),
+      6 은 **생성**(애초에 남긴다). 박제 규칙만으로는 기록이 생기지 않는다
+- [x] 🟢 **정본을 `README` 로 확정**(사용자 결정) — 규칙서를 받는 프로젝트는
+      이 저장소의 `SDD` 를 열지 않는다. 그 자리에서 읽어야 한다
+- [x] 🟢 **`SDD` §1 의 임시 경고를 제거**했다 — Phase-1 이 만든 갈라짐이 닫혔다.
+      「정본」 열은 **「근거 절」** 로 바뀌었다
+- [x] **원칙 (2) SSOT 만 근거 절이 비었다** — 정의 절이 없어 **별건**으로 뒀다
+
+**왜 `Works/` 가 아니라 여기인가** — 규칙서는 **이 Unit 의 산출물**이고
+체계 §3.7 의 판별 축은 **「그 작업으로 종료되는가」** 다. 규칙서는 종료되지 않는다.
+`rule_monitoring` 이 검사기 코드 수정을 Phase 로 담는 것과 같은 형태다.
+
+경위: [`Works/sdd_design_principles/`](../../Works/sdd_design_principles/walkthrough.md)(Phase-1) ·
+[체계 v8.35 로그](../../documentation_system/Changelog/change_log_2026-08-09_v8.35_two_more_principles.md)
 
 ## 앞으로 — 사건 구동
 

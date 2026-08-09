@@ -44,7 +44,7 @@
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/documentation_system/implementation_plan.md": {
-    "documents/System_Design/documentation_system_design.md": "1141b05513c058345d58c0de3d6c75646fb82ed9e4cbf3c7a1b6e00d382bd5f6"
+    "documents/System_Design/documentation_system_design.md": "681edfdb9894fb85d8cce0bfa56a127303267441e86066877598d3648147c2f9"
   },
   "documents/Implementation/rule_monitoring/answer_checker/implementation_plan.md": {
     "documents/System_Design/rule_monitoring/03b_hook_answer.md": "de7c0d3203dc8c8d84eb3d97d1f436d217f5eba3134b71884dc4af4e458125b5"
@@ -63,7 +63,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43",
-    "documents/documentation_system/README.md": "2205a40b1f8f3c4c8fdecfd2f7d21ba69ed6e6cde735f9f7265702037dd7b902",
+    "documents/documentation_system/README.md": "bbe8146e49b0551f41f9ed1a330927ef78b8f87d228bfa3c325f4fa212adc1d9",
     "scripts/check_docs.py": "5c12549070408d584b1dad6396cd3a7584a223416f15f3cf71db62de28a6a26e",
     "skills/doc-work/SKILL.md": "4846da142f13261dad9876871c9e680b8f4d89bc3c9f671998ff9add7a315aa0",
     "skills/doc-verify/SKILL.md": "e2483b041b36db51b620eb6ef2d0ecf6593ef238efacde5d2fa1c929cf9e57ee",
@@ -104,7 +104,7 @@
     "install/bootstrap_profile.ps1": "1c78c2a3634c80ce658af1284a98d08166790a1140f9d73eb789ec3546d9a913"
   },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "2205a40b1f8f3c4c8fdecfd2f7d21ba69ed6e6cde735f9f7265702037dd7b902",
+    "documents/documentation_system/README.md": "bbe8146e49b0551f41f9ed1a330927ef78b8f87d228bfa3c325f4fa212adc1d9",
     "documents/documentation_system/01_scope.md": "b97284f9cbba3acf66c0ccb01067a541d7f5e72b7430ccb7a7120b70769c2f00",
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },

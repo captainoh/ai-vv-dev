@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-09 (97차)** **핵심 원칙 넷 → 여섯**(체계 v8.35 · Phase-2) — 근거 선언 · 기록 보존 · 🔴 **정본은 `README`** — 받는 쪽이 **그 자리에서** 읽는다(사용자 결정) · `SDD` 임시 경고 제거로 Phase-1 갈라짐 **닫힘** · 자리는 `Works/` 가 아니라 **Feature Phase**(판별 축은 「종료되는가」) → [경위](../Implementation/documentation_system/Work_Task.md)
+
 - **2026-08-09 (96차)** **미완을 «선언» 하면 두 벌이 아니다** — `SDD` 설계 원칙 **넷 → 여섯**(근거 선언 · 기록 보존, Phase-1) · 🔴 **정본이 갈린 채로 두되 표의 「정본」 열과 머리 경고로 밝혔다** · `README` 반영은 **예정 31**(Phase-2) · 판정 — 원칙 6 은 원칙 3 의 목적이 아니라 **다른 축**(생성 vs 보존) → [경위](../Works/sdd_design_principles/walkthrough.md)
 
 - **2026-08-09 (95차)** **층을 하나 더 세우니 각 문서의 몫이 좁아졌다** — 문서 체계 SDD · Unit 신설(예정 30) · **산출물은 제자리** · 🔴 **갈림점은 `README` 와의 선**이라 머리글에 «먼저» 못 박았다 · `[syrs-to-design]` **접힘** · 짝 없는 요구 **0건** → [경위](../Works/doc_system_design_layer/walkthrough.md)

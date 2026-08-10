@@ -14,6 +14,10 @@ status: reviewed
 
 ---
 
+- **2026-08-10 (106차)** **제목이 진단을 미리 정해 두고 있었다** — 예정 5 · `MD060: false` · [`doc-work`](../../skills/doc-work/SKILL.md) **§2.8 신설** · 🔴 **범인은 markdownlint 가 아니라 Obsidian `Advanced Tables`** 이고 **설정 넷 다 소용없다**(재시험 2회) · 🔴 **첫 실측이 틀려 결정을 철회**했다 → [경위](../Works/markdownlint_table_style/walkthrough.md)
+
+- **2026-08-09 (105차)** **알림은 붙였으나 대조는 아직 없다** — 변경 계약 `checker-to-skill` · 회귀 시험 **3건** · 예정 **36** 등재 · 🔴 **계기는 침묵이다** — `check_all` 을 늘리고 `doc-verify` 를 안 고쳤는데 경보가 없었다 · `32e84ed` **소급 등재** → [분석](../Analysis/relation_check_directions.md)
+
 - **2026-08-09 (104차)** **본보기를 갈아 끼우는 것이 마지막 단계였다** — `Work_Task` **14 → 75 파일**(체계 v8.38 · 유실 0 · `hooks` 65→2.9 KB) · 🔴 **분할 직후 `D2` 가 0→14** — 경보보다 **부모 Feature 가 검사에서 빠진 침묵**이 나빴다 · 생성기 신설 · 시험 **8건** → [경위](../Works/work_task_foldering/walkthrough.md)
 
 - **2026-08-09 (103차)** **아침에 여럿이던 빈 곳이 저녁에 하나였다** — [`Works`→Feature 대응 실측](../Analysis/works_to_feature_mapping.md)(예정 32): **살아 있는 산출물 중 자리 없는 것 0건** · 🔴 **25개를 읽지 않고 계열↔Unit 역방향**으로 쟀다 · `adapters/` 등 6계열은 **멈춰 있어** 사건 트리거로 남김 · `check_all.py` **Unit 직속** 명시

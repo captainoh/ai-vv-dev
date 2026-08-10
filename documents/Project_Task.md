@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-08-07
+updated: 2026-08-10
 status: reviewed
 ---
 
@@ -30,7 +30,7 @@ status: reviewed
 | 2 | 🟢 ~~MCP 서버 관리 편입 여부~~ → **결정됨**(2026-08-04) | **편입하지 않는다**(사용자 결정) — 검토안의 「선언 편입」 권고를 **채택하지 않았다**.<br>Claude 는 현행 유지(`profiles/mcp/servers.yaml` + 부트스트랩), **Codex·Antigravity 로 넓히지 않는다**.<br>대신 **각 CLI 에 직접 설치할 서버 목록**을 제공한다 → [Guide/install](Guide/install.md) · `boundary` [SyRS](SyRS/SyRS.md) **SR-29** |
 | 3 | `SyRS` 미작성 요구 채우기 | **사건 트리거라 닫히지 않는다** — 셋 중 「IT 항목 추가」는 2026-08-04 에 발동해 대응했다(`IT-14`~`16` · `verifies`).<br>**남은 트리거 둘**: manifest 스키마를 고칠 때 · 새 CLI 를 붙일 때([SyRS §4](SyRS/SyRS.md)) |
 | 4 | `Integration_Test` **IT-06** 자동화 | 🟢 **IT-02 는 2026-08-04 완료**(`IT-12`·`IT-13` 도 함께).<br>**IT-06 만 남았다** — 전후 비교라 **배포를 실제로 돌려야** 한다. 우회안은 `Invoke-MergeBlock` 을 임시 파일에 적용하는 PowerShell 단위 시험이며, **갈래를 열지 결정이 필요**하다 |
-| 5 | markdownlint MD060 설정 파일 | 없음 — 착수 가능.<br>🔴 **«저장소 전체가 같은 표 스타일» 전제가 깨졌다**(2026-08-09) — IDE 의 markdownlint 가 이 파일 하나에서만 `MD060` 을 수백 건 낸다(`compact` 와 `aligned` 가 섞였다는 판정).<br>같은 날 **에디터 표 자동 정렬**이 이 파일을 10,983 → 31,113자로 부풀린 미커밋을 만들었다. 설정 파일이 없어 정렬기가 제 기준으로 고친 것으로 **추정**한다 — 확인은 안 됐다 |
+| 5 | 🟢 ~~**markdownlint MD060 설정 파일**~~ → **완료**(2026-08-10 · 106차) | **`MD060: false` 로 닫았다** → [경위](Works/markdownlint_table_style/walkthrough.md).<br>🔴 **제목이 진단을 미리 정하고 있었다** — 파일을 바꾸는 주체는 markdownlint 가 아니라 **Obsidian `Advanced Tables`** 였고, **설정으로는 못 끈다**.<br>🔴 **아래 「전제가 깨졌다」는 실측으로 정정됐다** — 저장소는 **일관돼 있고**(99%가 같은 혼합 형태), 깨진 것은 **규칙과 관례의 대응**이다. 표 1,849개 중 헤더·구분선이 같은 것은 **10개**뿐이라 `MD060` 네 값 중 어느 것도 맞지 않는다.<br>**아래는 등록 시점 기록이다.**<br>~~없음 — 착수 가능~~.<br>🔴 **«저장소 전체가 같은 표 스타일» 전제가 깨졌다**(2026-08-09) — IDE 의 markdownlint 가 이 파일 하나에서만 `MD060` 을 수백 건 낸다(`compact` 와 `aligned` 가 섞였다는 판정).<br>같은 날 **에디터 표 자동 정렬**이 이 파일을 10,983 → 31,113자로 부풀린 미커밋을 만들었다. 설정 파일이 없어 정렬기가 제 기준으로 고친 것으로 **추정**한다 — 확인은 안 됐다 |
 | 6 | **W2 모호 폭 문자** — **29건**(2026-08-09 4차 재산정) | 없음 — 체계 §0.1 대로 **손댈 때 함께** 고친다.<br>추이: «48건» → **31건**(v7.12 검사기 개정으로 구조적 오탐 17건 소멸) → **28건**(SDD 분해로 §2.4 의 `④⑤⑥` 3개 소멸) → **29건**(2026-08-05 v8.0 분할로 신설된 `documentation_system/CHANGELOG.md` 가 1건을 들여왔다).<br>🔴 **분포가 쏠려 있다**(2026-08-09 실측) — `Reference/antigravity_structure` **11** · `claude_structure` **10** · `codex_structure` **7** 로 **29건 중 28건이 세 문서**다.<br>**«손댈 때 함께» 가 이 셋에서는 작동하지 않았다** — `antigravity_structure` 는 2026-08-02 에 손댔는데 11건이 그대로다. 줄인 것은 **정리 작업 두 번**이었지 통상 편집이 아니다 → [경위](Works/sdd_decomposition/walkthrough.md) |
 | 7 | 🟢 ~~`check_docs.py` 를 다른 프로젝트에 적용~~ → **나머지 프로젝트 마이그레이션** | **남은 대상은 `Dev_Wiki`**(도구형 부분) — 체계 부록 A-4.<br>🟢 검사기 실검증 완료(`md_to_video` 74문서) · **`md_to_video`·`triangle_game`·`backend`·`hosting` 1단계 완료**(2026-07-30).<br>**각 프로젝트의 2단계**(사슬 문서 내용 작성)는 그 프로젝트의 `Works/doc_system_migration/` 가 갖는다.<br>도구·절차: [Guide/doc_migration.md](Guide/doc_migration.md) — **사용자가 시점을 지시**한다(체계 §10.2) |
 | 8 | `session-handoff` skill 신설 **검토** | **사건 트리거**: 세션 시작 판정 **3회** + 규칙 밖 판단 **2건** 이상<br>현재 **1/3 · 1/2**(2026-07-29 첫 판정에서 «부분 완료라도 닫는다» 1건).<br>함정이 안 모이면 **만들지 않는다** — 체계 §1.4 가 이미 실행 순서를 담고 있어 **옮겨 적는 것**이 된다.<br>**같은 문제를 [rule_monitoring](Implementation/rule_monitoring/implementation_plan.md) 이 hook 으로 다룬다**(H1) — 접근이 다르다(skill = 떠오르게 / hook = 강제 주입). **H1 이 통하면 이 트리거는 영영 안 모일 수 있고, 그것이 곧 만들지 않아도 된다는 증거다** |
@@ -60,7 +60,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **91~120차** | 2026-08-09 ~ | 14 | [completed_091_120](Project_Task/completed_091_120.md) |
+| **91~120차** | 2026-08-09 ~ | 16 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |
 | 1~30차 | 2026-08-03 ~ 08-04 | 29 | [completed_001_030](Project_Task/completed_001_030.md) |

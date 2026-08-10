@@ -34,7 +34,7 @@
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
     "documents/System_Design/skill_layer_design.md": "67ff67b6950e172adc1d913f4ab4ae265c93d12d0fdc02afb7b2971b59d3fea2",
-    "skills/doc-work/SKILL.md": "5594a865c6214f84ea0cbc29450f419cb2829dce011bc37ccb48cd99485703a2",
+    "skills/doc-work/SKILL.md": "c0e12242cddaa1fe9bfa9c0fcaa98d0b9ffc4fe672000d4356dfecb9cab47816",
     "skills/doc-verify/SKILL.md": "e43f681d96ffc177997bd67121b0077696ff68efa4ad7e6c98dfb49d35b50289",
     "skills/doc-place/SKILL.md": "1ba81fb39e3b2af5cdfe55a153d0e57b106e5dad7e2a0e42f2f24c1de12609ce",
     "skills/doc-trace/SKILL.md": "3152657756fa4046c62c469c93b2b30458d28973eaf9e6540c2d5bef407747e3"
@@ -71,7 +71,7 @@
     "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43",
     "documents/documentation_system/README.md": "0f077471157feb4a5cfb48131108d39b28235f043cd2782fce2a154d0495fe09",
     "scripts/check_docs.py": "3ca0dda21301853ffeebffb61f10a0f48127ce68bbe7e007d203c25068055176",
-    "skills/doc-work/SKILL.md": "5594a865c6214f84ea0cbc29450f419cb2829dce011bc37ccb48cd99485703a2",
+    "skills/doc-work/SKILL.md": "c0e12242cddaa1fe9bfa9c0fcaa98d0b9ffc4fe672000d4356dfecb9cab47816",
     "skills/doc-verify/SKILL.md": "e43f681d96ffc177997bd67121b0077696ff68efa4ad7e6c98dfb49d35b50289",
     "skills/change-contract/SKILL.md": "7e937c24f2dcdb121550d77a4099c01694c2d839a92b8a2e8b421d5e9d37bd3b",
     "documents/Reference/claude_structure.md": "be8015fec2bcbc750782bfa47c0f58e62f278841890dff42ba518da32d5f4b0d"
@@ -155,7 +155,7 @@
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7"
   },
   "documents/System_Design/skill_layer_design.md": {
-    "skills/": "7b70be45121014318d476c39f4d1a0a414372c286b0de0084ba59d3135cebde8",
+    "skills/": "6c44d6882e7cbfc5e5acde0037641e6669d41825c2c1280704fa7a16f46e8a65",
     "manifest.yaml": "a4b21078e26fab71d4219af12c1dc54038cfff5838b2f5c58e95d2733937fc9b",
     "documents/Guide/workflow.md": "876bfa395ac719e0f2359e9428282dce12f4823bd88b7c5355b6ee44e527618d"
   },

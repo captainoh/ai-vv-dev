@@ -241,6 +241,21 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --update
 
 결과를 읽는 법은 **§4**.
 
+### 2.8 커밋 전 — 공백만의 변경을 걸러낸다
+
+```bash
+git diff -w --stat                                    # 내용이 바뀐 파일만 남는다
+git diff -w --quiet <파일> && git checkout -- <파일>   # 공백만이면 되돌린다
+```
+
+**Obsidian 의 `Advanced Tables` 가 표를 편집하면 그 표를 열 폭에 맞춰 다시 쓴다.**
+**설정으로 못 끈다** — 손잡이 넷을 다 만져도 돈다(2026-08-10 실증 · 재시험 2회).
+`formatType` 이 `normal`/`weak` 둘뿐이고 **끄는 값이 없다.**
+
+- **되돌리기는 항상 안전하다** — 바뀌는 것이 공백뿐이고 내용은 그대로다.
+- 다만 셀이 긴 표는 크게 부푼다 — `Project_Task.md` 가 **10,983 → 31,113자**가 된 적이 있다(2026-08-09).
+- 경위: [`markdownlint_table_style`](../../documents/Works/markdownlint_table_style/implementation_plan.md) §4.1.1~4.1.2
+
 ---
 
 ## 3. 🔴 금지 사항

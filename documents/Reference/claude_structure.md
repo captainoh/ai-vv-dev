@@ -1,13 +1,20 @@
 ---
 type: reference
-updated: 2026-06-22
+updated: 2026-08-13
 status: reviewed
 ---
 
 # 레퍼런스: Claude Code의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식
 
-- **작성일**: 2026-06-13 / **갱신일**: 2026-06-22
-- **작성자**: Claude Code (Opus 4.8)
+- **작성일**: 2026-06-13 / **갱신일**: 2026-08-13
+- **작성자**: Claude Code (Opus 5)
+- **[갱신 2026-08-13]** §1 의 「개인 `skills`·`output-styles` 폴더 없음」과
+  §1·§2 Settings 절의 「settings.json = theme」 기술을 실측으로 갱신.
+  두 폴더는 **생겼고**(스킬 8종 · 출력 스타일 1개),
+  settings.json 에 `model`·`permissions` 가 늘었다.
+  **계기는 `/doctor` 진단이다** — 설정을 고친 뒤
+  hook H3 이 관련 문서를 짚었고, 그 과정에서 드리프트가 드러났다.
+
 - **[갱신 2026-06-22]** §1·§2⑦의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
 - **관련**: `antigravity_structure.md`, `codex_structure.md`, `../System_Design/typed_manifest_design.md`
@@ -20,7 +27,8 @@ status: reviewed
 
 ```
 [사용자 레벨]  C:\Users\<user>\.claude\
-├── settings.json            # 사용자 설정 (theme + extraKnownMarketplaces.ai-agent-skills[source:directory] — [갱신 06-22])
+├── settings.json            # 사용자 설정 (theme · model · permissions.defaultMode
+│                            #   + extraKnownMarketplaces.ai-agent-skills[source:directory] — [갱신 08-13])
 ├── CLAUDE.md                # 사용자 전역 메모리 (1003B)
 ├── .credentials.json        # 인증 토큰 (민감)
 ├── plugins\
@@ -33,7 +41,9 @@ status: reviewed
 │           ├── skills\<name>\SKILL.md       # 스킬
 │           └── commands\*.md                # 슬래시 커맨드
 ├── projects\ sessions\ history.jsonl ...    # 실행 상태(설정 아님)
-└── (agents\ skills\ commands\ output-styles\ → 현재 없음: 개인 자산 미생성)
+├── skills\<name>\SKILL.md   # 개인 스킬 8종 (hyperframes 계열 7 + media-use) — [갱신 08-13]
+├── output-styles\*.md       # 개인 출력 스타일 1개 (readable-explanatory) — [갱신 08-13]
+└── (agents\ commands\ → 현재 없음: 그쪽 자산은 플러그인 경유)
 
 [상위 전역]   C:\Users\<user>\.claude.json
 └── projects, oauthAccount, enabledPlugins 등 런타임/계정 설정 (※ ai-agent-skills 활성화는 프로젝트 `.claude/settings.json`의 enabledPlugins=true — [갱신 06-22])
@@ -44,7 +54,13 @@ status: reviewed
 ```
 
 **확인된 핵심 사실**
-- 개인(user) `agents/skills/commands/output-styles` 폴더는 **현재 없음** — 만들면 인식되는 관례 경로이며, 지금은 모든 스킬/에이전트가 **플러그인 경유**로만 존재.
+- **[갱신 2026-08-13]** 개인(user) 자산이 **갈렸다.**
+  `skills\`(8종: hyperframes 계열 7 + media-use)와
+  `output-styles\`(1개: readable-explanatory)는 **생겼다.**
+  `agents\`·`commands\` 는 여전히 없어 그쪽은 플러그인 경유로만 존재한다.
+  **출력 스타일은 이 문서가 「없다」고 적은 뒤에 생겼다** —
+  `install/bootstrap_profile.ps1` 4단계가 배치한다.
+  (베이스라인 2026-06-13/22 기술은 「넷 다 없음」이었다.)
 - **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요(`../System_Design/typed_manifest_design.md` §10.4.3 rev.17).
 
 ---
@@ -78,7 +94,7 @@ status: reviewed
 | | 내용 |
 |---|---|
 | 위치(우선순위 ↑→↓) | 1) 엔터프라이즈 정책 → 2) CLI 플래그 → 3) 프로젝트 `.claude/settings.local.json` → 4) 프로젝트 `.claude/settings.json` → 5) 사용자 `~/.claude/settings.json` |
-| 내용(실측 키) | `theme`. 그 외 `permissions`, `hooks`, `env`, `model`, `outputStyle`, `enabledPlugins`, `statusLine` 등 |
+| 내용(실측 키 — 2026-08-13) | user: `theme`·`model`·`permissions.defaultMode`·`extraKnownMarketplaces` / 프로젝트: `enabledPlugins` / local: `permissions.allow`·`outputStyle`. 그 밖에 `hooks`·`env`·`statusLine` 등이 가능 |
 | 적용 | 병합되며 상위 우선순위가 덮어씀. **시스템 프롬프트는 여기 없음** |
 
 ### ⑤ CLAUDE.md (메모리 = 컨텍스트 주입)

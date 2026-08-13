@@ -10,6 +10,7 @@ status: reviewed
 - **작성자**: Claude Code (Opus 4.8)
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + 인터넷 자료(하단 출처). 표기: **[실측]** / **[문서]**
 - **관련**: `claude_structure.md`, `antigravity_structure.md`, `../System_Design/typed_manifest_design.md`
+- **이 문서가 쓰는 기호**(체계 §0.2): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나) · ★ **주목할 점**
 
 ---
 
@@ -50,7 +51,7 @@ status: reviewed
 
 ## 2. 컴포넌트별 — 위치 · 포맷 · 찾는 법 · 적용 법
 
-### ① Skill (SKILL.md, 모델 자율 호출)
+### (1) Skill (SKILL.md, 모델 자율 호출)
 | | 내용 |
 |---|---|
 | 위치 | **[문서]** 개인 `~/.agents/skills/<name>/` · 프로젝트 `.agents/skills/`(CWD/상위/repo root 스캔) · **[실측]** `~/.codex/skills/<name>/`(skill-installer 기본 + `.system`) |
@@ -59,37 +60,37 @@ status: reviewed
 | 적용 법 | `description` 매칭 시 자율 발동(model-invoked) |
 | 비활성 | `~/.codex/config.toml`에 `[[skills.config]] path=... enabled=false` |
 
-### ② Subagent (커스텀 에이전트) — ★Codex의 1급 개념
+### (2) Subagent (커스텀 에이전트) — ★Codex의 1급 개념
 | | 내용 |
 |---|---|
 | 위치 | **[문서]** 개인 `~/.codex/agents/<name>.toml` · 프로젝트 `.codex/agents/<name>.toml` |
 | 포맷 | **[문서]** **TOML, 1파일=1에이전트.** 필수: `name`, `description`, `developer_instructions`. 선택: `model`, `model_reasoning_effort`, `sandbox_mode`, `mcp_servers`, `skills.config`, `nickname_candidates` (+ config.toml 키 상속) |
 | 찾는 법/적용 | TOML을 spawned 세션의 설정 레이어로 로드. 이름이 빌트인(`explorer` 등)과 겹치면 커스텀 우선 |
 
-### ③ Settings
+### (3) Settings
 | | 내용 |
 |---|---|
 | 위치 | **[실측]** `~/.codex/config.toml`(TOML) |
 | 내용(실측) | `model`, `model_reasoning_effort`, `[projects.'<path>'].trust_level`, `[windows].sandbox`, `[tui...]` 등 |
 
-### ④ Memory / 지침 (= System Prompt에 가장 가까운 사용자 제어)
+### (4) Memory / 지침 (= System Prompt에 가장 가까운 사용자 제어)
 | | 내용 |
 |---|---|
 | 글로벌 | **[문서]** `~/.codex/AGENTS.md`(모든 repo 상속) |
 | 프로젝트 | **[문서]** 루트 `AGENTS.md`. fallback 파일명(`AGENTS.override.md`/`AGENTS.md`/`TEAM_GUIDE.md`/`.agents.md`)을 config.toml로 지정, 디렉터리 순서대로 탐색 |
 
-### ⑤ System Prompt
+### (5) System Prompt
 | 계층 | 파일? | 설명 |
 |---|---|---|
 | 코어 | ❌ | OpenAI 내장(편집 불가) |
 | 사용자 제어 | ✅ | **AGENTS.md**(글로벌+프로젝트)가 사실상 시스템 지침. 별도 "시스템 프롬프트 교체" 파일은 미확인 |
 
-### ⑥ Custom Prompts
+### (6) Custom Prompts
 | | 내용 |
 |---|---|
 | 위치 | **[문서]** `~/.codex/prompts/*.md` → `/이름`으로 호출(Claude command 유사). **[실측]** 현재 비어있음 |
 
-### ⑦ Plugins
+### (7) Plugins
 | | 내용 |
 |---|---|
 | 생성 | **[실측]** 시스템 스킬 `plugin-creator`가 `.codex-plugin/plugin.json` 스캐폴딩 + 개인 마켓플레이스 엔트리 지원 |

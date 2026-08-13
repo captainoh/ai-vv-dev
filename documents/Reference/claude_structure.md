@@ -15,9 +15,10 @@ status: reviewed
   **계기는 `/doctor` 진단이다** — 설정을 고친 뒤
   hook H3 이 관련 문서를 짚었고, 그 과정에서 드리프트가 드러났다.
 
-- **[갱신 2026-06-22]** §1·§2⑦의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
+- **[갱신 2026-06-22]** §1·§2 (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
 - **관련**: `antigravity_structure.md`, `codex_structure.md`, `../System_Design/typed_manifest_design.md`
+- **이 문서가 쓰는 기호**(체계 §0.2): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나)
 
 > 아래는 실제 디스크로 확인한 사실과, 그에 대한 Claude Code의 표준 로드/적용 규칙이다.
 
@@ -67,7 +68,7 @@ status: reviewed
 
 ## 2. 컴포넌트별 — 위치 · 포맷 · 찾는 법 · 적용 법
 
-### ① Skill (모델이 자율 호출)
+### (1) Skill (모델이 자율 호출)
 | | 내용 |
 |---|---|
 | 위치 | 개인 `~/.claude/skills/<name>/SKILL.md` · 프로젝트 `.claude/skills/...` · 플러그인 `<plugin>/skills/<name>/SKILL.md` |
@@ -75,7 +76,7 @@ status: reviewed
 | 찾는 법 | 시작 시 위 경로 스캔. **frontmatter의 `name`+`description`만 항상 컨텍스트 로드**(본문 미로드) |
 | 적용 법 | Claude가 작업 맥락이 `description`과 맞으면 **자율적으로** 스킬을 열어 본문/스크립트 사용 (model-invoked) |
 
-### ② Agent / 서브에이전트 (Claude가 생성)
+### (2) Agent / 서브에이전트 (Claude가 생성)
 | | 내용 |
 |---|---|
 | 위치 | 개인 `~/.claude/agents/<name>.md` · 프로젝트 `.claude/agents/` · 플러그인 `<plugin>/agents/*.md` |
@@ -83,35 +84,35 @@ status: reviewed
 | 찾는 법 | 경로 스캔 → 에이전트 레지스트리 등록 |
 | 적용 법 | 메인 Claude가 위임 시 `description` 매칭으로 **별도 컨텍스트 spawn**, 본문을 시스템 프롬프트로 사용 |
 
-### ③ Command (사용자가 호출)
+### (3) Command (사용자가 호출)
 | | 내용 |
 |---|---|
 | 위치 | 개인 `~/.claude/commands/<name>.md` · 프로젝트 `.claude/commands/` · 플러그인 `<plugin>/commands/*.md` |
 | 포맷 | frontmatter(선택: `description`, `argument-hint`, `allowed-tools`) + 프롬프트 본문(`$ARGUMENTS`, `$1` 치환) |
 | 찾는 법/적용 | 사용자가 `/<name>`(플러그인은 `/plugin:name`) 입력 시 본문을 프롬프트로 전개·실행 (user-invoked) |
 
-### ④ Settings (동작 설정)
+### (4) Settings (동작 설정)
 | | 내용 |
 |---|---|
 | 위치(우선순위 ↑→↓) | 1) 엔터프라이즈 정책 → 2) CLI 플래그 → 3) 프로젝트 `.claude/settings.local.json` → 4) 프로젝트 `.claude/settings.json` → 5) 사용자 `~/.claude/settings.json` |
 | 내용(실측 키 — 2026-08-13) | user: `theme`·`model`·`permissions.defaultMode`·`extraKnownMarketplaces` / 프로젝트: `enabledPlugins` / local: `permissions.allow`·`outputStyle`. 그 밖에 `hooks`·`env`·`statusLine` 등이 가능 |
 | 적용 | 병합되며 상위 우선순위가 덮어씀. **시스템 프롬프트는 여기 없음** |
 
-### ⑤ CLAUDE.md (메모리 = 컨텍스트 주입)
+### (5) CLAUDE.md (메모리 = 컨텍스트 주입)
 | | 내용 |
 |---|---|
 | 계층(누적) | 엔터프라이즈 → 사용자 `~/.claude/CLAUDE.md` → 프로젝트 `./CLAUDE.md` → 하위 디렉터리 CLAUDE.md |
 | 적용 | 세션 시작 시 **항상 컨텍스트 선두에 주입**. `@경로`로 import 가능 |
 
-### ⑥ System Prompt
+### (6) System Prompt
 | 계층 | 파일? | 설명 |
 |---|---|---|
 | 코어 시스템 프롬프트 | ❌ 파일 아님 | Claude Code 내장(편집 불가) |
 | Output Style | `~/.claude/output-styles/<name>.md` | `/output-style` 선택 시 **코어 시스템 프롬프트 일부 교체/수정** |
-| Memory(CLAUDE.md) | ✅ ⑤ | 시스템 프롬프트는 아니나 동급 상시 주입 |
+| Memory(CLAUDE.md) | ✅ (5) | 시스템 프롬프트는 아니나 동급 상시 주입 |
 | `--append-system-prompt` | 플래그/SDK | 실행 시 시스템 프롬프트에 덧붙임 |
 
-### ⑦ Plugin (①②③ + hooks/MCP의 배포 단위)
+### (7) Plugin — (1)·(2)·(3) + hooks/MCP의 배포 단위
 | | 내용 |
 |---|---|
 | 구조(실측) | `<plugin>/.claude-plugin/plugin.json` + 형제 `agents/` `skills/` `commands/`(+ `hooks/`, `.mcp.json`) |
@@ -149,7 +150,7 @@ status: reviewed
 - **7개 기능 범주**: CLAUDE.md / Skills(구 Commands 포함) / Subagents / **Agent Teams** / Plugins / Hooks / MCP Servers.
 - 공식 문서: code.claude.com/docs.
 
-> 디스크 실측(§1~3)과 모순 없음. 보강점: ① Skill에 Command 통합, ② Agent Teams 범주, ③ `.claude/agent-memory/` 누적 메모리, ④ Agent Skills가 *크로스 CLI 개방 표준*이라는 점(우리 통합 설계의 핵심 근거).
+> 디스크 실측(§1~3)과 모순 없음. 보강점: (1) Skill에 Command 통합, (2) Agent Teams 범주, (3) `.claude/agent-memory/` 누적 메모리, (4) Agent Skills가 *크로스 CLI 개방 표준*이라는 점(우리 통합 설계의 핵심 근거).
 
 ## 5. 출처 (인터넷)
 - Claude Code Docs — *Extend Claude with skills*: https://code.claude.com/docs/en/skills

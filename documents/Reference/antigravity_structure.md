@@ -10,6 +10,7 @@ status: reviewed
 - **작성자**: Claude Code (Opus 4.8)
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + 인터넷 자료(하단 출처). 표기: **[실측]** = 디스크 확인, **[문서]** = 웹 출처
 - **관련**: `claude_structure.md`(Claude 편), `../System_Design/typed_manifest_design.md`
+- **이 문서가 쓰는 기호**(체계 §0.2): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나) · ★ **주목할 점** · ⚠ **주의**
 
 > ⚠️ Antigravity는 Gemini CLI의 후속(2025~2026, Go 기반)으로 **빠르게 변하는 중**이라 경로 규약이 자료마다 엇갈린다. 본 문서는 **디스크 실측을 1차 근거**로 하고, 문서 출처는 보조로 명시한다.
 
@@ -60,57 +61,57 @@ status: reviewed
 
 ## 2. 컴포넌트별 — 위치 · 포맷 · 찾는 법 · 적용 법
 
-### ① Skill (SKILL.md, 모델 자율 호출)
+### (1) Skill (SKILL.md, 모델 자율 호출)
 | | 내용 |
 |---|---|
 | 포맷 | **[실측]** YAML frontmatter `name`, `description` + 본문 (Claude와 동일 표준; 단 Antigravity는 추가 키 미사용) |
-| 위치(자료별, 스코프) | **[문서]** ① 공용: `~/.gemini/skills/<name>/SKILL.md` (Dazbo: 가장 보편) · ② CLI 전용: `~/.gemini/antigravity-cli/skills/` · ③ 워크스페이스: `.agents/skills/<name>/` · ④ Extension 내부: `~/.gemini/config/plugins/<plugin>/skills/<name>/` **[실측: 우리 local-skills가 여기]** |
+| 위치(자료별, 스코프) | **[문서]** (1) 공용: `~/.gemini/skills/<name>/SKILL.md` (Dazbo: 가장 보편) · (2) CLI 전용: `~/.gemini/antigravity-cli/skills/` · (3) 워크스페이스: `.agents/skills/<name>/` · (4) Extension 내부: `~/.gemini/config/plugins/<plugin>/skills/<name>/` **[실측: 우리 local-skills가 여기]** |
 | 찾는 법 | 위 경로 스캔. **(주의)** 문서끼리 경로가 엇갈리고, 공식 문서가 지목한 `~/.gemini/antigravity/skills/`는 **실제로는 미인식**으로 보고됨(Dazbo) |
 | 적용 법 | `description` 매칭 시 자율 발동(Claude의 skill과 동일 model-invoked 모델) |
 
-### ② Subagent
+### (2) Subagent
 | | 내용 |
 |---|---|
 | 위치 | **[문서]** 레거시 Gemini CLI는 정적 `agents/` 디렉터리를 썼으나, **Antigravity에서는 서브에이전트를 동적으로 오케스트레이션 → 정적 디렉터리 사실상 폐기(obsolete)** |
 | 적용 | 사용자가 파일로 정의하기보다 **에이전트가 런타임에 동적 생성/위임**. (Claude의 `agents/*.md` 같은 1:1 파일 모델과 다름 — 우리 설계가 "Antigravity는 개별 에이전트 개념 없음"으로 본 것과 일치) |
 
-### ③ Settings
+### (3) Settings
 | | 내용 |
 |---|---|
-| 위치 | **[실측]** ① Gemini 일반: `~/.gemini/settings.json` · ② CLI 전용: `~/.gemini/antigravity-cli/settings.json` |
+| 위치 | **[실측]** (1) Gemini 일반: `~/.gemini/settings.json` · (2) CLI 전용: `~/.gemini/antigravity-cli/settings.json` |
 | 내용 | **[실측]** CLI settings: `colorScheme`, `enableTelemetry`, `permissions.allow`(예 `command(git diff)`), `trustedWorkspaces`. 일반 settings: `ide`, `general`(preferredEditor 등), `security.auth.selectedType`, `ui.theme` |
 
-### ④ Memory / Rules (= System Prompt에 가장 가까운 사용자 제어)
+### (4) Memory / Rules (= System Prompt에 가장 가까운 사용자 제어)
 | | 내용 |
 |---|---|
 | 글로벌 | **[실측/문서]** `~/.gemini/GEMINI.md` — 자동 consult·enforce |
 | 디렉터리/프로젝트 | **[문서]** 활성 디렉터리의 `GEMINI.md` + **루트 `AGENTS.md`**(신 규약, 주 프로젝트 지침) |
 | 주의 | **[문서]** Antigravity Global Rules와 Gemini CLI Global Context가 **둘 다 `~/.gemini/GEMINI.md`에 써서 충돌**하는 이슈 보고됨(GitHub #16058) → 우리 merge-block 마커 방식이 이 충돌 완화에 유리 |
 
-### ⑤ System Prompt
+### (5) System Prompt
 | 계층 | 파일? | 설명 |
 |---|---|---|
 | 코어 | ❌ | 내장(`antigravity-cli/builtin`, `implicit/*.pb` = 내부 protobuf, 편집 불가) |
 | 사용자 제어 | ✅ | **GEMINI.md + AGENTS.md 룰**이 사실상 시스템 지침 역할. Claude의 output-styles 같은 "시스템 프롬프트 교체" 파일은 미확인 |
 
-### ⑥ Extensions / Plugins
+### (6) Extensions / Plugins
 | | 내용 |
 |---|---|
 | 위치 | **[실측]** `~/.gemini/config/plugins/<plugin>/` (+`plugin.json`, `skills/` 등) |
 | 인식 | **[실측]** 중앙 레지스트리 없이 **폴더+plugin.json 스캔**(science 등) → 우리 `local-skills/plugin.json` 배치로 등록 |
 | 버전 추적 | **[실측]** `plugin.json.version`(업스트림) ↔ **`installed_version.json`**(설치본)을 **분리 추적**해 업데이트를 감지한다. 개별 스킬 `SKILL.md` 는 `name`/`description` 만(버전 미사용) |
 
-### ⑦ MCP
+### (7) MCP
 | | 내용 |
 |---|---|
 | 위치 | **[실측/문서]** `~/.gemini/config/mcp_config.json`(공유). CLI 별도 mcp 폴더 언급도 있음(`antigravity-cli/mcp`) |
 
-### ⑧ Hooks
+### (8) Hooks
 | | 내용 |
 |---|---|
 | 정의 | **[문서]** JSON으로 정의, 라이프사이클(도구 호출 전/파일 편집 후/세션 시작)에 개입. 정확한 파일 경로는 자료마다 불명확(설정 내 선언 추정) |
 
-### ⑨ Artifacts (Antigravity 고유)
+### (9) Artifacts (Antigravity 고유)
 | | 내용 |
 |---|---|
 | 위치 | **[실측]** `~/.gemini/antigravity-cli/brain/<uuid>/{implementation_plan,task,walkthrough}.md` (+ `.metadata.json`) |

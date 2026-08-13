@@ -74,7 +74,7 @@
     "skills/doc-work/SKILL.md": "c0e12242cddaa1fe9bfa9c0fcaa98d0b9ffc4fe672000d4356dfecb9cab47816",
     "skills/doc-verify/SKILL.md": "e43f681d96ffc177997bd67121b0077696ff68efa4ad7e6c98dfb49d35b50289",
     "skills/change-contract/SKILL.md": "7e937c24f2dcdb121550d77a4099c01694c2d839a92b8a2e8b421d5e9d37bd3b",
-    "documents/Reference/claude_structure.md": "be8015fec2bcbc750782bfa47c0f58e62f278841890dff42ba518da32d5f4b0d"
+    "documents/Reference/claude_structure.md": "0b83e35eae6b2cf7a9254b4c92a180240a0c47d2c09b76b5181a4be9d81a5de6"
   },
   "documents/Implementation/rule_monitoring/regression_tests/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43"

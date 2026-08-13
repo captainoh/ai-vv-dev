@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-08-09
+updated: 2026-08-13
 status: reviewed
 ---
 
@@ -13,6 +13,8 @@ status: reviewed
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
+
+- **2026-08-13 (107차)** **근거는 살아 있고 바뀐 자리만 달랐다** — [`claude_structure`](../Reference/claude_structure.md) 실측 정정(`42eba1f` · **소급 등재**): 개인 `skills\` 8종·`output-styles\` 1개 · `settings.json` 키 증가 · 🔴 **STALE 1건은 `source:` 오결선이 아니라 무영향 재검토였다** — 계획서가 근거로 삼는 곳은 「Plugin」 절이고 이번 정정은 거기가 아니다
 
 - **2026-08-10 (106차)** **제목이 진단을 미리 정해 두고 있었다** — 예정 5 · `MD060: false` · [`doc-work`](../../skills/doc-work/SKILL.md) **§2.8 신설** · 🔴 **범인은 markdownlint 가 아니라 Obsidian `Advanced Tables`** 이고 **설정 넷 다 소용없다**(재시험 2회) · 🔴 **첫 실측이 틀려 결정을 철회**했다 → [경위](../Works/markdownlint_table_style/walkthrough.md)
 

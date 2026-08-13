@@ -95,7 +95,7 @@ status: reviewed
 | `Integration_Test/Integration_Test.md` | 갱신 | — |
 | `Integration_Test/results/<날짜>.md` | 박제 | — |
 | `Works/…/implementation_plan.md` (진행 중) | 갱신 | — |
-| `Works/…/implementation_plan.md` (**종료 후**) | 박제 | **「결과」 절 = 종료 시 1회 추가**(체계 §3.7.3) |
+| `Works/…/implementation_plan.md` (**종료 후**) | 박제 | **「결과」 절 = 종료 시 1회 추가**(체계 §3.7.3)<br>「종료」가 **언제인가**는 체계 §3.7.7 이 정한다 |
 | `Works/…/Work_Task.md` | 누적 | — |
 | `Works/…/walkthrough.md` | 박제 | — |
 | `Decisions/NNNN_<slug>.md` | 박제 | 폴더가 된 문서 안에서는 `ADR-DS-NNNN_<slug>.md`(체계 §3.14) |

@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-13 | `v8.41` | [작업의 «마감 시점» 을 정의했다](Changelog/change_log_2026-08-13_v8.41_work_closing_moment.md) | 체계 §3.7.7 신설 · §5.2 표 한 칸(링크) |
 | 2026-08-13 | `v8.40` | [`task` 두 문서에 **읽을 경로**를 냈다](Changelog/change_log_2026-08-13_v8.40_task_docs_read_path.md) | 진입점 §1(어디를 볼 것인가 — 행 1개 · 주석 1블록) |
 | 2026-08-13 | `v8.39` | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다](Changelog/change_log_2026-08-13_v8.39_check_d4_step_registry.md) | 체계 §4.6(`D4` 행) |
 | 2026-08-09 | `v8.38` | [`Work_Task` 를 **Phase 별 폴더**로](Changelog/change_log_2026-08-09_v8.38_work_task_per_phase.md) | — |

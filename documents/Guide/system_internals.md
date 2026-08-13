@@ -264,6 +264,80 @@ doc-work §2 종료 모드
 
 ---
 
+### 4.6 깊이 보기 — `session_close_notice.py` 한 파일
+
+**한 스크립트에 세 판정(`H3`·`H7`·`H4`)이 살고, 셋의 «보는 범위» 가 다르다.**
+
+#### 호출 순서
+
+```text
+main()
+  ├─ --mode 를 읽는다                       stop | end (필수)
+  ├─ stdin 의 JSON payload                  없으면 exit 0
+  ├─ transcript_path 가 없으면              exit 0
+  ├─ edited_paths(기록, since_last_user=?)  ← 범위가 여기서 갈린다
+  │     stop → 마지막 «진짜» 사용자 발언 이후만
+  │     end  → 세션 전체
+  ├─ classify(경로들)                       docs / handoff / other 세 통
+  └─ mode_stop(...)  또는  mode_end(...)
+```
+
+**`classify()` 의 규칙 셋**
+
+- `scratchpad`·`__pycache__`·기준선 파일 등 **`IGNORE_PARTS` 는 센 적이 없다**
+- `/session_handoff/` 는 **따로** 센다 — `H4` 가 「이미 썼나」를 판정한다
+- **`.md` 면 `documents/` 밖이어도 문서**다 — 그래서 skill 편집은 `H3` 를 안 깨운다
+
+#### `mode_stop()` — `H3` 와 `H7` 이 한 함수에 산다
+
+```text
+mode_stop(g, payload, all_paths, transcript)
+  ├─ payload.stop_hook_active 면 exit 0        ← 이미 한 번 말했다
+  │
+  ├─ [H3]  len(g["other"]) >= 1 ?              ← «이 턴» 범위
+  │        ├─ 발화: "문서가 아닌 파일 N건 …"
+  │        ├─ 지목: doc-trace  (어느 문서인지는 «말하지 않는다» · SR-28)
+  │        └─ missing_upfront_doc(all_paths) 면 한 줄 더  ← «세션 전체» 범위
+  │
+  ├─ [H7]  unfollowed_placement(transcript)     ← «세션 전체» 범위
+  │        ├─ 「이 폴더의 첫 문서다」가 «줄 머리» 인 덩어리를 찾고
+  │        ├─ 그 덩어리 «안»의 경로를 pending 에
+  │        ├─ doc-place 호출을 만나면 pending 을 비운다(순서 무관)
+  │        └─ 우리 자신의 H7 출력을 만나도 비운다(재발화 방지)
+  │
+  └─ return 2 if 하나라도 말했으면 else 0
+```
+
+**같은 함수인데 문턱이 독립이다** — `H7` 은 문서만 고친 턴에도 돌아야 한다.
+폴더 신설은 문서 작업이라 `H3` 의 문턱을 **영영 안 넘기 때문**이다.
+
+**세 범위가 한 화면에 있다**
+
+| 판정 | 보는 범위 | 왜 |
+|---|---|---|
+| `H3` 발화 | **이 턴** | 방금 무엇을 고쳤나 |
+| 앞 문서화 한 줄 | **세션 전체** | 계획이 어딘가엔 있었나 |
+| `H7` | **세션 전체** | 환기는 앞 턴에 왔을 수 있다 |
+
+#### `mode_end()` — `H4`
+
+```text
+mode_end(g)
+  ├─ 셋 다 0 이면 침묵                     아무것도 안 고친 세션
+  ├─ 편집 요약 한 줄 출력
+  ├─ handoff 를 이미 썼으면 → 규격 확인만 하고 끝
+  └─ «두 열» 을 나란히 제시
+        [쓴다]    미완료 · 막힌 지점 · 미커밋 · 맥락 없이는 못 이어감
+        [안 쓴다] 다음 할 일이 Project_Task 에 · 완결 · 상태 깨끗
+```
+
+**두 열을 함께 내는 것이 규격이다.** 왼쪽만 옮겨 적었더니
+*"미완료가 남았으니 무조건 써야 한다"* 로 읽혔고, 미완료는 거의 늘 남는다.
+
+**`H4` 는 `exit 2` 를 쓰지 않는다** — `SessionEnd` 에서는 **이어서 할 턴이 없다.**
+
+---
+
 ## 5. 층 C — skill 과 코드의 연동
 
 | skill | 언제 | 코드와의 접점 |

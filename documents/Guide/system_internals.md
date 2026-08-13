@@ -535,6 +535,97 @@ python scripts/check_doc_staleness.py --root . --who-uses <경로> [경로…]
 
 ---
 
+### 4.10 깊이 보기 — `check_answer.py` (`H5`)
+
+**재는 대상이 문서가 아니라 «답변 한 턴» 이다**(요구 SR-39).
+그래서 이 검사기만 규율이 하나 더 있다 — **결과를 AI 에게 알리지 않는다.**
+
+#### 호출 순서
+
+```text
+main()                                     Stop hook 이 stdin 으로 부른다
+  ├─ --transcript 또는 stdin JSON 의 transcript_path
+  ├─ payload.stop_hook_active 면 exit 0     되풀이 방지
+  ├─ last_turn_text(기록)                   마지막 «assistant» 답변 본문
+  ├─ measure(text)                          아래 넷을 센다
+  ├─ judge(m, th)                           feedback / notice 두 통으로 가른다
+  ├─ --log 가 있으면 write_log(...)         JSONL 누적 (기본은 남기지 않는다)
+  └─ --strict 면 exit 2, 아니면 exit 0
+```
+
+#### 무엇을 재나 — 넷
+
+| 코드 | 무엇 | 임계 |
+|---|---|---|
+| `W5` | 볼드 밀도(10줄당) | `Thresholds.bold_per10` |
+| `W6` | 터미널 **100칸** 초과 줄 비율 | `overflow_pct` |
+| `W7` | 표의 최대 열 수 | `table_cols` |
+| `R1` | **표지 없는 지칭어** | 개수(임계 없음) |
+
+**`W5`·`W6` 는 짧은 답변에서 건너뛴다** — `lines >= min_lines` 일 때만 본다.
+밀도는 표본이 작으면 요동친다.
+
+#### 두 통으로 가르는 이유
+
+```python
+feedback = []   # 되먹인다 — 원본을 찾지 못하게 만드는 것
+notice   = []   # 삼킨다  — 불편하지만 뜻은 전달된다
+```
+
+- `R1`(지칭어)만 `feedback` 이다 — **무엇을 가리키는지 모르면 되짚을 길이 없다**
+- 밀도·폭·열 수는 `notice` — **읽기 불편할 뿐 뜻은 닿는다**
+
+#### 이 검사기만의 규율
+
+**결과가 모델 맥락에 닿지 않는다.** 재는 대상이 AI 자신의 답변이라,
+그 자리에서 알리면 **규칙을 지키는 쪽이 아니라 검사를 피하는 쪽이 싸진다.**
+
+- `--strict` 를 켜면 `Stop` 에서 `exit 2` 가 되어 **답변을 되돌린다** — 켤지는 사용자가 정한다
+- `--log` 는 **기본이 꺼져 있다.** 켜야 발화율을 잴 수 있고, 안 켜면 **못 잰다**
+
+---
+
+### 4.11 깊이 보기 — 생성기 둘
+
+**둘 다 «읽어서 다시 만드는» 도구다.** 손으로 고치면 다음 실행에 덮인다.
+
+#### `gen_changelog_index.py` — 체계 변경이력 색인
+
+```text
+find_targets(root)              Changelog/ 를 가진 폴더를 «자동 발견»
+  └─ parse(각 로그 파일)
+        ├─ 파일명에서 날짜·판 번호
+        ├─ 본문 첫 제목에서 제목
+        └─ 머리글 표의 「대상」 행           ← TARGET 정규식
+  └─ build(...)  →  | 날짜 | 판 | 제목 | 대상 | 표를 만든다
+```
+
+**머리글 표의 「대상」 행을 빠뜨리면 절 태그가 비어 나온다** — 그런데도 **경보는 없다.**
+생성기는 «없는 것»을 정상으로 보기 때문이다.
+
+#### `gen_work_task_index.py` — Feature 진척의 Phase 색인
+
+```text
+Implementation/**/Work_Task/ 를 찾는다
+  └─ phase_NN[_slug].md 를 번호순으로
+        ├─ 파일명 정규식 FNAME 으로 번호
+        ├─ 본문 첫 «## Phase N — …» 에서 제목
+        └─ frontmatter 의 status 로 상태 기호
+              skeleton ⬜ · draft 🟡 · closed 🟢 · 그 밖 ⬜
+  └─ 진입점 Work_Task.md 의 | # | Phase | 상태 | 표를 갈아 끼운다
+```
+
+#### 공통 규율
+
+| 항목 | 값 |
+|---|---|
+| `--check` | 갱신이 필요하면 **exit 1** — `check_all` 4·5단계가 이렇게 부른다 |
+| 대상이 없으면 | **조용히 통과**한다(다른 저장소에는 없을 수 있다) |
+| 쓰기 | **`write_bytes`** — 줄끝을 바꾸지 않는다 |
+| 진입점 이름 | `Work_Task.md` 를 **유지**한다 — 바꾸면 `D2`·`W8`·`W11` 이 함께 깨진다 |
+
+---
+
 ## 5. 층 C — skill 과 코드의 연동
 
 | skill | 언제 | 코드와의 접점 |

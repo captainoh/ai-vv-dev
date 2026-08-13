@@ -31,6 +31,7 @@ status: reviewed
 | 재 보니 어떻더라 (박제) | [Analysis/](Analysis/) |
 | 값·구조 조회 | [Reference/](Reference/) |
 | **어떻게 설치·동기화하나** | [Guide/](Guide/install.md) |
+| **코드·hook·skill 이 어떻게 맞물리나** | [Guide/system_internals.md](Guide/system_internals.md) — 호출 순서·발화 조건 |
 | 비기능 작업의 산물 | [Works/](Works/) |
 | 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md) |
 
@@ -88,6 +89,7 @@ documents/
 ├─ Decisions/NNNN_<slug>.md      [박제] ADR
 ├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
 ├─ Guide/                        [갱신] 절차 정본 — install · workflow · verify · doc_migration
+│                                       + system_internals(코드·hook·skill 의 맞물림)
 └─ Reference/                    [갱신] 조회용
 ```
 

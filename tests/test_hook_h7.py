@@ -123,6 +123,29 @@ class TestUnfollowedPlacement(_Base):
         with self.transcript(code) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
+    def test_quoted_mark_in_document_is_not_a_notice(self):
+        """🔴 실동작에서 «네 번째로» 난 오탐이다 (2026-08-13).
+
+        문서 본문에 그 문구를 **인용**했더니 `검사 W9` 가 그 줄을 뽑아 hook 출력에 실었고,
+        같은 항목 안에 있던 **다른 문서**의 `[doc_check]` 알림과 짝지어졌다.
+        실물 환기는 «줄 머리» 에 오고 인용은 문장 «중간» 에 온다 — 그것으로 가른다.
+        """
+        blob = (f"[doc_check] {REL} — 새 문서다. **배치와 양식을 확인하라.**\n"
+                f"  · 어디에 둘까 — `doc-place`\n"
+                f"[doc_check] {REL} — 방금 고친 문서에 손볼 것 1건\n"
+                f"  [W9] {REL}:214 — 색 원이 줄 머리에 있다\n"
+                '           🔴 **문자열 결합이 여기 있다.** `H7` 은 *"이 폴더의 첫 문서다"* 를\n')
+        with self.transcript(tool_result_turn(blob)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_real_notice_beside_a_quote_still_fires(self):
+        """🔴 좁힌 뒤에도 «정탐» 이 살아 있는지 본다 — 침묵 쪽으로 깨지면 최악이다."""
+        blob = (f"[doc_check] {REL} — 새 문서다. **배치와 양식을 확인하라.**\n"
+                "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §1.1).\n"
+                '  (본문 인용: *"이 폴더의 첫 문서다"* 는 문장 중간이다)\n')
+        with self.transcript(tool_result_turn(blob)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [REL])
+
     def test_nonexistent_path_is_ignored(self):
         """🔴 실동작에서 «세 번째로» 난 오탐이다 (2026-08-08).
 

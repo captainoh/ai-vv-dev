@@ -10,6 +10,17 @@
     "manifest.yaml": "a4b21078e26fab71d4219af12c1dc54038cfff5838b2f5c58e95d2733937fc9b",
     "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"
   },
+  "documents/Guide/system_internals.md": {
+    "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958",
+    "hooks/doc_check_notice.py": "b4a4791590c006c88e2ffb7b0086f7905c2ceed697b1cf190c03ed77d53e06af",
+    "hooks/session_close_notice.py": "2e489c116091f1f86dc4c75b43bd43f98f36874708f5bf5b3fcb152cf0a57f4d",
+    "hooks/session_handoff_notice.py": "93147d7ba3c8e99a53a1401d3a5c997d348355cc717f175d59efdb3f512a69ca",
+    "scripts/check_all.py": "7105fad3cc85087b34e2b376c74e167c323f59bf4a673ccecf22fd4f3b8ecf25",
+    "scripts/check_docs.py": "b505cbb339c9734252758f51ef7c34a0563c6123e64c6c48c81afad1ff786d86",
+    "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
+    "scripts/check_doc_staleness.py": "ccd8337b8d73418a4d18e93adb454065f34a4d88a8797cc966f266a8330fad81",
+    "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af"
+  },
   "documents/Guide/verify.md": {
     "install/install.ps1": "5e5666c273e6b0cbab8c55dbe19ae1b01f8cb9c5d70742971b2c42ceacdf872f",
     "install/bootstrap_profile.ps1": "1c78c2a3634c80ce658af1284a98d08166790a1140f9d73eb789ec3546d9a913",
@@ -65,7 +76,7 @@
   },
   "documents/Implementation/rule_monitoring/hooks/implementation_plan.md": {
     "documents/System_Design/rule_monitoring/03a_hook_doc.md": "4597658557cd2fbb5dc8e407b73bacac1a7c654ca5dff1b9f16a4f649999ee43",
-    "documents/System_Design/rule_monitoring/03c_hook_code.md": "c1b1687cc5f9b171d2e1746af6e3c2e3e8fd7159bc04f6b3551652902411355d",
+    "documents/System_Design/rule_monitoring/03c_hook_code.md": "e1c2246b5b356019c80c6b0968786c3e2499b1088d7494162bae3d3fcf4245f0",
     "documents/System_Design/rule_monitoring/03d_hook_session.md": "bd2dbf918bef9d67444af81323037f28875555ada3b93af3df8a54ef78d1b164"
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
@@ -88,7 +99,7 @@
     "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "5f1f069f3ae9c8010735da61d94b77929d17c7787cd3876436120ba49634ae72"
+    "tests/": "091fdac92f565dbfd3fc2e0c0ffb6442138dcd5258709a225ce0ba0ea5d00d29"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
@@ -135,12 +146,12 @@
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958"
   },
   "documents/System_Design/rule_monitoring/03c_hook_code.md": {
-    "hooks/session_close_notice.py": "c5257f9faccd14cdddeb0b689d8bdf7b7526305812f920c8ba48dd3dae0f6e0e",
+    "hooks/session_close_notice.py": "2e489c116091f1f86dc4c75b43bd43f98f36874708f5bf5b3fcb152cf0a57f4d",
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958"
   },
   "documents/System_Design/rule_monitoring/03d_hook_session.md": {
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958",
-    "hooks/session_close_notice.py": "c5257f9faccd14cdddeb0b689d8bdf7b7526305812f920c8ba48dd3dae0f6e0e",
+    "hooks/session_close_notice.py": "2e489c116091f1f86dc4c75b43bd43f98f36874708f5bf5b3fcb152cf0a57f4d",
     "hooks/session_handoff_notice.py": "93147d7ba3c8e99a53a1401d3a5c997d348355cc717f175d59efdb3f512a69ca"
   },
   "documents/System_Design/rule_monitoring/04_relation.md": {

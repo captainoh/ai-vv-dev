@@ -45,6 +45,11 @@ EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 #       doc_check_notice.new_doc_notice() 의 문구가 바뀌면 여기도 바뀌어야 한다.
 #       변경 계약에 걸어 둘 짝이다(2026-08-06 의 `검사 W9` 가 문구 결합으로 조용히 깨졌다).
 NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.new_doc_notice()
+# 🔴 실물은 «줄 머리» 에 온다 — 인용은 문장 «중간» 이다 (2026-08-13 실오탐).
+#    문서 본문에 이 문구를 인용했더니 검사 W9 가 그 줄을 뽑아 hook 출력에 실었고,
+#    같은 항목 안에 있던 «다른» 문서의 [doc_check] 알림과 잘못 짝지어졌다.
+#    싼 선별은 위 문자열로 하고, 판정은 아래 정규식이 «줄 머리» 로 확인한다.
+NEW_DIR_LINE = re.compile(r"^\s*🔴 " + NEW_DIR_MARK, re.M)
 SKILL_MARK = "ai-agent-skills:doc-place"        # ← Skill 도구 호출
 H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
 # 🔴 `.md` 로 끝나는 것만 받는다 (2026-08-08 실전 확인에서 난 결함).
@@ -238,6 +243,21 @@ def _called_skill(entry: dict) -> bool:
     return False
 
 
+def _texts(node) -> list[str]:
+    """항목 안의 문자열을 전부 모은다 — 판정은 «한 덩어리» 안에서만 한다.
+
+    🔴 원본 줄이 아니라 «디코드된» 문자열을 본다. 줄바꿈이 실제 개행이라
+       「줄 머리」 판정이 성립하고, harness 가 담는 형태가 바뀌어도 견딘다.
+    """
+    if isinstance(node, str):
+        return [node]
+    if isinstance(node, dict):
+        return [s for v in node.values() for s in _texts(v)]
+    if isinstance(node, list):
+        return [s for v in node for s in _texts(v)]
+    return []
+
+
 def unfollowed_placement(transcript: Path) -> list[str]:
     """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · SDD §3.8).
 
@@ -297,9 +317,15 @@ def unfollowed_placement(transcript: Path) -> list[str]:
                 pending.clear()                    # 이미 말했다
             if NEW_DIR_MARK in line and t != "assistant" and not called:
                 cwd = d.get("cwd")
-                for rel in NOTICE_RE.findall(line):
-                    if _exists(rel, cwd):
-                        pending[rel] = None
+                # 🔴 «그 문구가 줄 머리에 있는 덩어리» 안에서만 경로를 뽑는다.
+                #    한 항목에 여러 덩어리가 섞이므로(hook 출력 + 검사기 인용)
+                #    항목 전체에서 findall 하면 남의 경로를 집는다(2026-08-13 실오탐).
+                for text in _texts(d):
+                    if not NEW_DIR_LINE.search(text):
+                        continue
+                    for rel in NOTICE_RE.findall(text):
+                        if _exists(rel, cwd):
+                            pending[rel] = None
     return list(pending)
 
 

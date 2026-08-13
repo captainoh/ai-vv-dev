@@ -151,9 +151,13 @@ version: 0.1.0
 `Work_Task/phase_NN.md` 를 더한 뒤 `gen_work_task_index.py` 를 돌린다.
 **진입점의 표를 손으로 고치지 않는다** — 생성물이라 다음 실행에 덮인다.
 
-### 2.3 `Project_Task.md` — 진행 중 → 완료로 이동
+### 2.3 `Project_Task.md` — §1 진행 중 · §2 예정 → §3 완료로 이동
 
 - **한 줄 + 링크** 형식.
+- **§2 예정에서 끝난 항목은 «줄을 지운다»**(체계 §5.2). 취소선으로 남기지 않는다 —
+  §3 에도 있고 §2 에도 있으면 **이중 기재**라 한쪽이 낡는다.
+  **부분 완료만 남긴다** — 남은 몫을 적어 항목을 갱신한다.
+  지우기 전에 그 칸의 «등록 시점 기록»이 **다른 곳에 있는지 확인**한다(없으면 옮기고 지운다).
 - 🔴 **추정한 날짜를 적지 않는다.** 모르면 `git log --diff-filter=A -1 -- <파일>` 로 최초 커밋일을 쓴다.
 - 🔴 **완료 구역을 «나눈» 프로젝트라면 §3 이 색인 표다**(체계 §3.12.2).
   새 항목은 **가장 높은 구간 파일 맨 위**에 넣고, 진입점에는 **항목 수만** 고친다.
@@ -211,6 +215,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py  --root <루트>   # 2) 
 python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 서식·규격
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
+python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
 ```
 
 > 🔴 **묶은 이유는 «둘만 도는» 습관이 실제로 굳었기 때문이다** (2026-08-04).
@@ -227,6 +232,7 @@ python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check
 | 3 | 상태 검사기 | 서식 · frontmatter · 링크 · 배치 | 렌더가 깨진다 |
 | 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
 | 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**(체계 §3.12.3) | 색인을 안 돌린 채 지나간다 |
+| 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
 
 > 🔴 **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,
 > 값을 하는 자리(**커밋 직전**)에 harness 이벤트가 없다. **여기서 부르는 것이 유일한 자리다.**

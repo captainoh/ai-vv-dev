@@ -458,6 +458,17 @@ class TestStepRegistry(unittest.TestCase):
         from check_all import CHECKS
         return [script for _, script, _ in CHECKS]
 
+    @classmethod
+    def _unique_step(cls) -> str:
+        """🔴 «한 번만 쓰이는» 단계를 골라 뺀다 (2026-08-13).
+
+        `check_all` 이 같은 스크립트를 손잡이만 바꿔 두 번 쓰기 시작하면서
+        「마지막 것을 뺀다」가 통하지 않게 됐다 — 이름이 다른 단계에 남아 있어
+        `D4` 가 못 본다. **그 한계 자체가 계획서 §7.6 에 적혀 있다.**
+        """
+        steps = cls._steps()
+        return next(s for s in reversed(steps) if steps.count(s) == 1)
+
     def _write(self, root, rel: str, marker: str, steps) -> None:
         f = root / rel
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -481,10 +492,11 @@ class TestStepRegistry(unittest.TestCase):
         with TempRepo() as r:
             self._write_all(r.root)
             rel, marker, _ = C.STEP_REGISTRIES[1]
-            self._write(r.root, rel, marker, self._steps()[:-1])
+            gone = self._unique_step()
+            self._write(r.root, rel, marker, [s for s in self._steps() if s != gone])
             found = C.check_step_registry(r.root)
             self.assertEqual(codes(found), ["D4"])
-            self.assertIn(self._steps()[-1], found[0].message)
+            self.assertIn(gone, found[0].message)
 
     def test_mention_in_other_section_is_not_registration(self):
         """🔴 절 «밖» 의 언급은 등재가 아니다 — 이것이 «절 범위» 를 고른 이유다.
@@ -493,10 +505,10 @@ class TestStepRegistry(unittest.TestCase):
         with TempRepo() as r:
             self._write_all(r.root)
             rel, marker, _ = C.STEP_REGISTRIES[1]
-            last = self._steps()[-1]
-            self._write(r.root, rel, marker, self._steps()[:-1])
+            gone = self._unique_step()
+            self._write(r.root, rel, marker, [s for s in self._steps() if s != gone])
             f = r.root / rel
-            f.write_text(f.read_text(encoding="utf-8") + f"\n다른 절에서 {last} 를 쓴다.\n",
+            f.write_text(f.read_text(encoding="utf-8") + f"\n다른 절에서 {gone} 를 쓴다.\n",
                          encoding="utf-8")
             self.assertEqual(codes(C.check_step_registry(r.root)), ["D4"])
 

@@ -50,11 +50,19 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    아직 나뉘지 않았으면 대상 0 으로 조용히 통과한다 — 그래서 지금 넣어도 무해하다.
     #    빠뜨리면 Phase 파일을 고치고 색인을 안 돌린 상태가 «검사 없이» 지나간다.
     ("5) Phase 색인", "gen_work_task_index.py", ["--check", "--root"]),
+    # 🔴 6 은 «문서가 아닌 자리» 를 본다 — skills/ 는 documents/ 밖이라 3 이 못 본다.
+    #    실측(2026-08-13): 경고가 81 → 92 로 늘었는데 «늘었다» 를 아무도 못 봤다.
+    #    기준선이 있으므로 평소에는 「늘지 않았다」 한 줄로 조용하다.
+    ("6) skills 축", "check_docs.py", ["--docs", "skills", "--root"]),
 )
 
-# 4 는 «그 저장소에 색인이 있을 때만» 뜻이 있다. 없으면 조용히 건너뛴다.
+# «그 저장소에 그것이 있을 때만» 뜻이 있는 단계. 없으면 조용히 건너뛴다.
+# 🔴 열쇠는 «스크립트» 가 아니라 «단계 이름» 이다 (2026-08-13) —
+#    6 이 check_docs.py 를 두 번째로 쓰므로, 스크립트를 열쇠로 두면
+#    skills/ 가 없는 저장소에서 3 까지 함께 건너뛴다. 단계 이름은 유일하다.
 SKIP_IF_MISSING = {
-    "gen_changelog_index.py": "documents/documentation_system/CHANGELOG.md",
+    "4) 생성물 대조": "documents/documentation_system/CHANGELOG.md",
+    "6) skills 축": "skills",
 }
 
 
@@ -75,8 +83,8 @@ def main() -> int:
         if not (HERE / script).is_file():
             results.append((label, None, f"{script} 이 없다"))
             continue
-        need = SKIP_IF_MISSING.get(script)
-        if need and not (Path(args.root) / need).is_file():
+        need = SKIP_IF_MISSING.get(label)
+        if need and not (Path(args.root) / need).exists():
             results.append((label, None, f"{need} 이 없다 — 이 저장소에는 해당 없음"))
             continue
         results.append(run_one(label, script, opts, args.root))

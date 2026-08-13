@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+"""검사 묶음 회귀 시험 — `scripts/check_all.py`.
+
+🔴 **여기서 지키는 것은 «건너뛰기가 옳은 단계만 건너뛰는가»** 다.
+   묶음은 조용히 덜 돌아도 요약이 초록이라, 빠진 것이 보이지 않는다.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+from helpers import REPO, TempRepo
+
+import check_all as A
+
+
+class TestSkipKeys(unittest.TestCase):
+    """`SKIP_IF_MISSING` 의 열쇠는 «단계 이름» 이다 (2026-08-13)."""
+
+    def test_keys_are_existing_step_labels(self):
+        """🔴 열쇠가 라벨과 어긋나면 **건너뛰기가 조용히 사라진다.**
+
+        종전에는 열쇠가 «스크립트» 였는데, 6단계가 `check_docs.py` 를 두 번째로 쓰면서
+        그대로 두면 `skills/` 가 없는 저장소에서 **3단계까지 함께** 건너뛰었다.
+        """
+        labels = {label for label, _, _ in A.CHECKS}
+        self.assertTrue(set(A.SKIP_IF_MISSING) <= labels,
+                        f"단계 이름이 아닌 열쇠: {set(A.SKIP_IF_MISSING) - labels}")
+
+    def test_format_step_is_never_skipped(self):
+        """서식·규격(3)은 어느 저장소에서도 건너뛰지 않는다 — 그것이 이 묶음의 뼈대다."""
+        self.assertNotIn("3) 서식·규격", A.SKIP_IF_MISSING)
+
+
+class TestSkillsAxisSkip(unittest.TestCase):
+    """`skills/` 가 없는 저장소에서 6만 건너뛰고 3은 돈다."""
+
+    def _run(self, root: Path) -> str:
+        p = subprocess.run([sys.executable, str(REPO / "scripts" / "check_all.py"),
+                            "--root", str(root), "--quiet"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return p.stdout + p.stderr
+
+    def test_skills_step_skipped_but_format_runs(self):
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            out = self._run(r.root)
+            self.assertRegex(out, r"6\) skills 축\s+건너뜀")
+            self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+
+
+if __name__ == "__main__":
+    unittest.main()

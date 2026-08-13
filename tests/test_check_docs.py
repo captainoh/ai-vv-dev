@@ -447,6 +447,49 @@ class TestCodeRegistry(unittest.TestCase):
             self.assertEqual(len(C.check_code_registry(r.root)), len(C.CODE_REGISTRIES))
 
 
+class TestCompletedTrace(unittest.TestCase):
+    """`D5` — 완료 등재가 «경위» 를 가리키는가.
+
+    🔴 계기(2026-08-13 · 112차): 작업 폴더 없이 끝낸 작업이 **등재에만** 흔적을 남겼다.
+       만들지 «않은» 폴더는 `D2`·`W4`·`hook H7` 어느 쪽의 대상도 아니다.
+    """
+
+    ARCHIVE = "documents/Project_Task/completed_001_030.md"
+
+    def _find(self, item: str) -> list[str]:
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 1. 진행 중\n\n## 2. 예정\n\n## 3. 완료\n", type_="log")
+            r.doc(self.ARCHIVE, f"# 완료 이력\n\n{item}\n", type_="log")
+            return codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+
+    def test_artifact_only_is_caught(self):
+        """산출물만 가리키면 걸린다 — 실사고 형태 그대로다."""
+        self.assertIn("D5", self._find(
+            "- **2026-08-13 (112차)** 안내서를 냈다 — [`Guide/x`](../Guide/x.md)"))
+
+    def test_work_doc_is_clean(self):
+        """작업 문서를 가리키면 침묵한다."""
+        for target in ("../Works/a/walkthrough.md", "../Works/a/Work_Task.md",
+                       "../Implementation/u/f/Work_Task/phase_63.md"):
+            with self.subTest(target=target):
+                self.assertNotIn("D5", self._find(f"- **2026-08-13** 했다 — [경위]({target})"))
+
+    def test_trace_dirs_are_exempt(self):
+        """🔴 변경이력·ADR·조사는 «경위» 다 — 예외가 살아 있나.
+
+        특히 `Analysis/` 는 체계 §3.7.3 이 **폴더를 금지**하므로 걸리면 안 된다.
+        """
+        for target in ("../documentation_system/Changelog/change_log_x.md",
+                       "../Decisions/0009_x.md", "../Analysis/x.md"):
+            with self.subTest(target=target):
+                self.assertNotIn("D5", self._find(f"- **2026-08-13** 했다 — [근거]({target})"))
+
+    def test_second_link_rescues(self):
+        """링크가 둘이면 «하나라도» 경위면 통과한다 — 오늘 112차를 고친 방식이다."""
+        self.assertNotIn("D5", self._find(
+            "- **2026-08-13** 냈다 — [산출물](../Guide/x.md) → [경위](../Works/a/walkthrough.md)"))
+
+
 class TestStepRegistry(unittest.TestCase):
     """`D4` — `check_all` 의 «단계» 가 skill 의 그 절에서 빠졌다.
 

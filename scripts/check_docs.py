@@ -724,6 +724,30 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
     return out
 
 
+# ── D5 완료 등재가 «경위» 를 가리키는가 ────────────────────────
+#   계기: 2026-08-13 · 작업 폴더 없이 끝낸 작업이 «등재» 에만 흔적을 남겼다(112차).
+#   🔴 만들지 «않은» 폴더는 어느 검사의 대상도 아니다 —
+#      D2 는 폴더가 있어야 3종을 세고, W4 는 그 폴더의 status 를 보며,
+#      hook H7 은 «폴더 첫 문서» 일 때만 되짚는다. 그 사각지대를 등재 시점에서 메운다.
+#   🔴 «판정» 이 아니라 «대조» 다 — 등재 자체가 「이것은 작업이었다」는 선언이므로,
+#      그 항목이 경위를 못 가리키면 절차가 빠진 것이 거의 확실하다.
+#   🔴 예외 목록이 곧 규칙이 된다. 새 형태가 생기면 오탐이 나므로 한곳에 둔다.
+TRACE_FILES = ("walkthrough.md", "Work_Task.md", "implementation_plan.md")
+TRACE_PHASE = re.compile(r"Work_Task/phase_\d+\.md")
+TRACE_DIRS = ("/Changelog/", "/Decisions/", "/Analysis/")   # 변경이력 · ADR · 조사
+LINK_TARGET = re.compile(r"\]\(([^)]+)\)")
+
+
+def _has_trace(line: str) -> bool:
+    """항목의 링크 «하나라도» 경위 문서를 가리키면 참."""
+    for t in LINK_TARGET.findall(line):
+        if t.endswith(TRACE_FILES) or TRACE_PHASE.search(t):
+            return True
+        if any(d in f"/{t}" for d in TRACE_DIRS):
+            return True
+    return False
+
+
 def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
     """W8 — 완료 아카이브의 «항목» 규칙 (2026-08-08 · 체계 §3.14).
 
@@ -746,6 +770,11 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
             if not LINK.search(line):
                 out.append(Finding("W8", rel, i, "완료 항목에 링크가 없다",
                                    "«한 줄 + 링크»가 규칙이다 (§3.13)"))
+            elif not _has_trace(line):
+                out.append(Finding("D5", rel, i,
+                                   "완료 등재가 «경위» 를 가리키지 않는다 — 산출물만 링크됐다",
+                                   "작업 문서·변경이력·ADR·Analysis 중 하나를 함께 건다"
+                                   " (작업 폴더를 안 만들었으면 그것부터 · 체계 §3.7.3)"))
             if len(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
                                    f"항목이 {len(line)}자 — 상한 {th.task_item_chars}",
@@ -1410,7 +1439,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3", "D4"]
+              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3", "D4", "D5"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1426,6 +1455,7 @@ CODE_DESC = {
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
     "D3": "검사 코드가 전수 목록에서 빠졌다",
     "D4": "check_all 단계가 skill 절에서 빠졌다",
+    "D5": "완료 등재가 «경위» 를 가리키지 않는다",
 }
 
 

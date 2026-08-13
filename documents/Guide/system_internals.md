@@ -338,6 +338,96 @@ mode_end(g)
 
 ---
 
+### 4.7 깊이 보기 — `doc_check_notice.py` 와 `check_docs.run_one()`
+
+**편집마다 도는 유일한 장치다.** 그래서 «빠르게 · 조용하게 · 틀려도 안전하게» 가 설계 축이다.
+
+#### 호출 순서
+
+```text
+main()                                            PostToolUse 마다
+  ├─ tool_name 이 WATCHED_TOOLS 인가              Write·Edit·MultiEdit·NotebookEdit
+  │     아니면 exit 0
+  ├─ tool_input.file_path 를 꺼낸다               없으면 exit 0
+  ├─ 확장자가 .md 이고 실재하는가                  아니면 exit 0
+  ├─ find_root(target)                           문서 루트를 거슬러 찾는다
+  ├─ is_new 판정 = is_tracked(...) is False
+  │                and not already_touched(...)   ← 두 조건의 «곱»이다
+  ├─ check_docs.run_one(root, target, th, is_new) ← 문서 단위 검사만
+  ├─ is_new 면 new_doc_notice(...) 를 먼저 낸다
+  └─ 되먹일 코드가 있으면 exit 2 (stderr)         없고 신설도 아니면 exit 0
+```
+
+#### `is_new` 는 두 조건의 곱이다
+
+| 조건 | 무엇을 보나 | 없으면 |
+|---|---|---|
+| `is_tracked(...) is False` | `git ls-files --error-unmatch` (5초 timeout) | 판정 불가 → 조용히 넘어간다 |
+| `not already_touched(...)` | **이 세션에서 두 번째 편집인가** | 커밋 전 파일을 고칠 때마다 되풀이된다 |
+
+**`already_touched()` 가 없으면 환기가 무한히 반복된다.**
+`git` 은 *"추적되지 않는다"* 만 알 뿐 *"방금 만들었다"* 를 모르기 때문이다.
+그것은 `session_close_notice.edited_paths()` 를 **빌려 쓴다** — 세는 방식을 공유한다.
+
+#### 되먹이는 것은 «일부» 다
+
+```python
+FEEDBACK_PREFIX = ("E", "F", "L")        # 오류·frontmatter·배치만
+NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 둘을 더 본다
+```
+
+- 평소에는 `W*` 를 통째로 삼킨다 — 밀도·폭 경고를 편집마다 내면 곧 무시된다
+- **신설 문서에는 `W2`·`W9` 를 더 낸다** — 방금 쓴 줄이라 그 자리에서 3초면 고친다
+- 삼킨 것은 *"모아 보려면 `doc-verify`"* 로 안내한다
+
+#### `run_one()` 이 도는 검사 — 열둘
+
+```text
+check_fence      코드펜스가 닫혔나            E2
+check_tables     표 칸 수 · 고아 행           E1 · W1
+check_links      상대 링크가 살아 있나         E3
+check_ambiguous  모호 폭 문자                 W2
+check_frontmatter                            F1~F4
+check_placement  type ↔ 폴더                  L1
+check_upstream   상위 링크 표기               L2
+check_readability 볼드 밀도 · 폭 · 표 열 수    W5·W6·W7
+check_references 지칭어 표지                  R1
+check_section_refs 가리키는 절이 있나          R2
+check_circle_emphasis 색 원이 줄 머리에        W9
+name_finding     파일명이 영문인가             W10
+```
+
+**여기 없는 것이 이 층을 이해하는 핵심이다.**
+`W4`·`W8`·`W11`·`D1`~`D5` 는 **저장소 단위**라 이 경로에서 **돌지 않는다.**
+`Project_Task.md` 를 고쳐도 그 양식 검사(`W8`)는 **편집 순간에 뜨지 않는다.**
+
+**`W10` 만 예외처럼 보인다** — 저장소를 훑지만 판정은 파일 하나로 끝나므로 여기 있다.
+**«저장소를 훑는 것»과 «저장소 단위인 것»은 다르다** — 가르는 기준은 «대조가 필요한가» 다.
+
+#### 신설 환기와 `H7` 의 결합
+
+```text
+new_doc_notice(rel, target)
+  ├─ 공통 3줄            "새 문서다 · 배치와 양식을 확인하라" + doc-place 지목
+  ├─ is_new_dir(target) ?
+  │     참  → "🔴 이 폴더의 첫 문서다 …"      ← 이 문자열을 H7 이 뒤에 읽는다
+  │     거짓 → "(제자리면 그대로 두면 된다)"
+  └─ 아래에 run_one 결과를 이어 붙인다
+```
+
+**`doc-verify` 지목은 뺐다**(2026-08-08) — 45세션 실측에서 **40발화 / 0호출**이었다.
+양식은 이 hook 자신이 이미 검사해 되먹이므로 **중복이었고**, 소음이 옆의 `doc-place` 까지 묻었다.
+
+#### 이 장치가 못 보는 것
+
+| 사각지대 | 왜 |
+|---|---|
+| **Bash 로 고친 파일** | 도구가 «명령 문자열» 만 준다 — 해석하면 판정이 되어 요구 SR-28 을 넘는다 |
+| 저장소 단위 결함 | 일부러 뺐다 — 편집마다 남의 문서 결함이 뜨면 곧 무시된다 |
+| `.md` 가 아닌 파일 | 코드·설정은 `H3` 가 «턴 끝»에서 본다 |
+
+---
+
 ## 5. 층 C — skill 과 코드의 연동
 
 | skill | 언제 | 코드와의 접점 |

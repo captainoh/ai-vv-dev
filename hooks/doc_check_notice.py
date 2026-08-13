@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -131,6 +132,46 @@ def is_new_dir(target: Path) -> bool:
         return False
 
 
+CLOSING_NAME = "walkthrough.md"
+CLOSED_STATUS = re.compile(r"^status:\s*closed\s*$", re.M)
+
+
+def is_closing(target: Path) -> bool:
+    """«마감 흔적» 인가 — `walkthrough` 작성 또는 `status: closed` (예정 38).
+
+    🔴 **완료 등재는 트리거에서 뺐다.** 이유가 둘이다 —
+       (1) `검사 D5` 가 «등재된 뒤» 를 이미 대조한다.
+       (2) 등재는 마감의 **마지막** 조각이라, 그때 상기시켜도 앞 단계는 이미 지나갔다.
+       **상기는 «앞에서» 해야 값이 있다.** 실측(2026-08-13): 넣으면 발화가 두 배가 된다.
+
+    🔴 `tool_input` 을 파싱하지 «않는다» — Write·Edit·MultiEdit 마다 필드가 다르다.
+       `PostToolUse` 시점에는 파일이 이미 디스크에 있으므로 그것을 읽는 편이 견고하다.
+    """
+    if target.name == CLOSING_NAME:
+        return True
+    try:
+        head = target.read_text(encoding="utf-8", errors="replace")[:400]
+    except OSError:
+        return False
+    parts = head.split("---", 2)
+    return len(parts) >= 3 and bool(CLOSED_STATUS.search(parts[1]))
+
+
+def closing_notice(rel: str) -> list[str]:
+    """마감 흔적을 보고 `doc-work` §2 를 상기시킨다 (예정 38 · SR-36).
+
+    🔴 **규칙 전문을 베끼지 않는다** — 넷은 «항목 이름» 이고 근거는 링크가 갖는다.
+    🔴 **지적이 아니라 환기다** — 밟았으면 그대로 두면 된다(SR-28).
+    """
+    return [f"[마감] {rel} — `doc-work` §2 를 밟았나.",
+            "  기계가 못 보는 넷이다 (documents/Analysis/doc_work_uncheckable_rules.md)",
+            "  · §2 예정에서 끝난 항목은 «줄을 지운다»",
+            "  · §1 상태 칸은 «현재 현황» 만 — 끝난 것을 쌓지 않는다",
+            "  · 지운 번호를 재사용하지 않는다",
+            "  · 지우기 전 그 내용이 다른 곳에 있는지 확인한다",
+            "  (밟았으면 그대로 두면 된다 — «지적» 이 아니라 «환기» 다)"]
+
+
 def new_doc_notice(rel: str, target: Path) -> list[str]:
     """환기 문구. 🔴 적합 «여부» 를 말하지 않는다 — 볼 곳과 부를 것만 말한다.
 
@@ -190,7 +231,8 @@ def main() -> int:
 
     # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
     #    🔴 검사보다 «먼저» 구한다 — 신설이면 검사 집합 자체가 달라진다(SDD §2.3)
-    is_new = is_tracked(root, target) is False and not already_touched(payload, target)
+    touched = already_touched(payload, target)     # 같은 억제를 둘이 나눠 쓴다
+    is_new = is_tracked(root, target) is False and not touched
 
     try:
         findings = run_one(root, target, Thresholds.load(root, {}), is_new=is_new)
@@ -200,12 +242,16 @@ def main() -> int:
 
     wanted = FEEDBACK_PREFIX + (NEW_DOC_EXTRA if is_new else ())
     hits = [f for f in findings if f.code.startswith(wanted)]
-    if not hits and not is_new:
+    closing = not touched and is_closing(target)    # 예정 38 — 파일당 1회
+    if not hits and not is_new and not closing:
         return 0
 
     rel = target.relative_to(root).as_posix()
     if is_new:
         for line in new_doc_notice(rel, target):
+            print(line, file=sys.stderr)
+    if closing:
+        for line in closing_notice(rel):
             print(line, file=sys.stderr)
     if hits:
         print(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건", file=sys.stderr)

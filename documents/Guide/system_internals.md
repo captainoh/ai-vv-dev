@@ -81,7 +81,7 @@ ai_agent_skills/
 | hook | 발화 조건 | 침묵 조건 |
 |---|---|---|
 | `H1` | 작업공간에 열린 `session_handoff/*.md` 가 있다 | 없으면 아무 말 없다 |
-| `H2` | 고친 파일이 `.md` 이고 결함이 잡혔다 | 결함 없고 신설도 아니면 침묵 |
+| `H2` | 결함이 잡혔다 · **신설** · **마감 흔적**(2026-08-13) | 셋 다 아니면 침묵 |
 | `H3` | **이 턴**에 문서 아닌 파일을 **1건 이상** 고쳤다 | 문서만 고친 턴 · 편집 없는 턴 |
 | `H7` | **세션 전체**에서 「폴더 첫 문서」 환기를 받고 `doc-place` 를 안 불렀다 | 부른 세션 |
 | `H4` | 세션에 편집이 있었다 | 아무것도 안 고친 세션 |
@@ -354,9 +354,25 @@ main()                                            PostToolUse 마다
   ├─ is_new 판정 = is_tracked(...) is False
   │                and not already_touched(...)   ← 두 조건의 «곱»이다
   ├─ check_docs.run_one(root, target, th, is_new) ← 문서 단위 검사만
+  ├─ closing 판정 = not touched and is_closing(target)   ← 마감 환기(2026-08-13)
   ├─ is_new 면 new_doc_notice(...) 를 먼저 낸다
-  └─ 되먹일 코드가 있으면 exit 2 (stderr)         없고 신설도 아니면 exit 0
+  ├─ closing 이면 closing_notice(...) 를 낸다
+  └─ 셋 중 하나라도 있으면 exit 2 (stderr)        전부 없으면 exit 0
 ```
+
+#### 마감 환기 — 종료 절차를 그 자리에서 상기시킨다
+
+| 항목 | 값 |
+|---|---|
+| 트리거 | `walkthrough.md` 작성 · frontmatter `status: closed` |
+| **제외** | **완료 등재** — `검사 D5` 가 사후 대조하고, 등재는 마감의 **마지막** 조각이다 |
+| 억제 | `already_touched()` **재사용** — 파일당 1회 |
+| 말하는 것 | [기계가 못 보는 규칙 **넷**](../Analysis/doc_work_uncheckable_rules.md) — 이름만, 전문은 안 베낀다 |
+
+**판정은 편집 «후» 파일을 읽는다** — `tool_input` 은 `Write`·`Edit`·`MultiEdit` 마다 필드가 달라
+파싱하지 않는다. `PostToolUse` 시점에는 파일이 이미 디스크에 있다.
+
+**「상기는 앞에서」가 완료 등재를 뺀 근거다.** 실측: 넣으면 발화 **31회**, 빼고 억제하면 약 **10회**.
 
 #### `is_new` 는 두 조건의 곱이다
 

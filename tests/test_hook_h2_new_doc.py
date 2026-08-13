@@ -238,5 +238,52 @@ class TestMain(unittest.TestCase):
             self.assertIn("손볼 것", err)
 
 
+class TestClosingNotice(unittest.TestCase):
+    """마감 환기 — `doc-work` §2 를 그 자리에서 상기시킨다 (예정 38).
+
+    🔴 겨냥하는 것은 **기계가 못 보는 넷**이다
+       (`documents/Analysis/doc_work_uncheckable_rules.md`).
+       검사로 올릴 수 없으므로 «상기» 가 유일한 수단이고, 그래서 오탐보다 **소음**이 위험이다.
+    """
+
+    def _doc(self, root: Path, rel: str, status: str = "closed") -> Path:
+        f = root / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f"---\ntype: log\nupdated: 2026-08-13\nstatus: {status}\n---\n\n# 제목\n",
+                     encoding="utf-8")
+        return f
+
+    def test_closed_status_speaks(self):
+        with TempRepo() as r:
+            f = self._doc(r.root, "documents/Works/a/Work_Task.md")
+            self.assertTrue(H.is_closing(f))
+
+    def test_walkthrough_speaks_regardless_of_status(self):
+        """`Works/` 의 완료 보고는 그 자체가 마감 흔적이다."""
+        with TempRepo() as r:
+            f = self._doc(r.root, "documents/Works/a/walkthrough.md", status="draft")
+            self.assertTrue(H.is_closing(f))
+
+    def test_completed_archive_is_excluded(self):
+        """🔴 **완료 등재는 트리거가 아니다** — `검사 D5` 가 사후에 대조하고,
+        등재는 마감의 «마지막» 조각이라 그때 상기시켜도 앞 단계는 지나갔다."""
+        with TempRepo() as r:
+            f = self._doc(r.root, "documents/Project_Task/completed_091_120.md", status="reviewed")
+            self.assertFalse(H.is_closing(f))
+
+    def test_ordinary_document_is_silent(self):
+        with TempRepo() as r:
+            f = self._doc(r.root, "documents/Guide/x.md", status="reviewed")
+            self.assertFalse(H.is_closing(f))
+
+    def test_notice_names_the_four(self):
+        """상기 목록이 넷이고 **규칙 전문이 아니라 이름**인지 본다(SR-36)."""
+        out = "\n".join(H.closing_notice("documents/Works/a/walkthrough.md"))
+        for key in ("§2 예정", "§1 상태 칸", "번호를 재사용", "지우기 전"):
+            with self.subTest(key=key):
+                self.assertIn(key, out)
+        self.assertIn("환기", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-13 (111차)** **지칭은 43회 있었고 그 안에서 새어 나갔다** — `doc-work` §1.5 금지문 · §5 반대 방향 한 행 · 🔴 **처방은 지칭 추가가 아니었다** — *"한 줄 + 링크"* 가 「링크를 빠뜨리지 마라」로만 읽혔다 · 「한 줄」이 **분량 상한**임을 밝혔다 · 요구 SR-36 위반 아님(규칙이 아니라 **방향**) → [경위](../Implementation/Skills/doc_procedure/Work_Task/phase_02.md)
+
 - **2026-08-13 (110차)** **같은 절을 같은 경로로 두 번 놓쳤다** — 체계 **v8.40**: 진입점 §1 에 `task` 두 문서 행 신설(`03_documents` §3.12·§3.13 **+ `05_lifecycle` §5.2`) · 🔴 **진입점에 `Project_Task` 가 한 번밖에 안 나왔다** — 가장 자주 고치는 문서가 이름으로 안 찾겼다 · 규칙은 **베끼지 않았다** → [경위](../Implementation/documentation_system/Work_Task/phase_05.md)
 
 - **2026-08-13 (109차)** **재는 장치를 안 걸고 「줄어들 것」이라 적어 두었다** — `skills/` 축 관측화(예정 14(d)): 경고 **81 → 92** · `check_all` **6단계** · 🔴 **열쇠를 단계 이름으로** — 안 바꾸면 3단계까지 조용히 건너뛴다 · 예정 **36 닫음** → [경위](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_64.md)

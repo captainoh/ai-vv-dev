@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-13 (110차)** **같은 절을 같은 경로로 두 번 놓쳤다** — 체계 **v8.40**: 진입점 §1 에 `task` 두 문서 행 신설(`03_documents` §3.12·§3.13 **+ `05_lifecycle` §5.2`) · 🔴 **진입점에 `Project_Task` 가 한 번밖에 안 나왔다** — 가장 자주 고치는 문서가 이름으로 안 찾겼다 · 규칙은 **베끼지 않았다** → [경위](../Implementation/documentation_system/Work_Task/phase_05.md)
+
 - **2026-08-13 (109차)** **재는 장치를 안 걸고 「줄어들 것」이라 적어 두었다** — `skills/` 축 관측화(예정 14(d)): 경고 **81 → 92** · `check_all` **6단계** · 🔴 **열쇠를 단계 이름으로** — 안 바꾸면 3단계까지 조용히 건너뛴다 · 예정 **36 닫음** → [경위](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_64.md)
 
 - **2026-08-13 (108차)** **계약이 낳은 낡음을 계약이 못 잡고 있었다** — 검사 `D4` 신설(체계 v8.39) · `doc-work` §2.7 **넷 → 다섯** · 시험 **5건** · 🔴 **절 범위에서도 오탐이 나 확장자를 뗐다** → [경위](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_63.md)

@@ -70,7 +70,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "8e3ec79ffc1e6ac4c47736539f750233b61d13f29c52ae617a9eecacf6cfef43",
-    "documents/documentation_system/README.md": "dc1137d0d9fd9b34517a122ddfa9f414c6c603085d1826ae1d1150aed96145da",
+    "documents/documentation_system/README.md": "d1c21d778fb588a277380a991b0970be22c2f17854c44bd81d2668028474c226",
     "scripts/check_docs.py": "b505cbb339c9734252758f51ef7c34a0563c6123e64c6c48c81afad1ff786d86",
     "skills/doc-work/SKILL.md": "ca9b28de81e135a0b5cece31e97f9e909d5a7860efb88fa4b8b70bdcc1475608",
     "skills/doc-verify/SKILL.md": "e8e9e588ffb5c81e1183b81209282922292eca57323e865e6409e0e6eba87c3e",
@@ -118,7 +118,7 @@
     "documents/SyRS/SyRS.md": "b4a3e6734f3897bb5cbec1e8ddad819de5d392d768ac0f9833ba62c15c249478"
   },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "dc1137d0d9fd9b34517a122ddfa9f414c6c603085d1826ae1d1150aed96145da",
+    "documents/documentation_system/README.md": "d1c21d778fb588a277380a991b0970be22c2f17854c44bd81d2668028474c226",
     "documents/documentation_system/01_scope.md": "b97284f9cbba3acf66c0ccb01067a541d7f5e72b7430ccb7a7120b70769c2f00",
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },

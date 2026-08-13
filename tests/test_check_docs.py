@@ -447,6 +447,77 @@ class TestCodeRegistry(unittest.TestCase):
             self.assertEqual(len(C.check_code_registry(r.root)), len(C.CODE_REGISTRIES))
 
 
+class TestStepRegistry(unittest.TestCase):
+    """`D4` — `check_all` 의 «단계» 가 skill 의 그 절에서 빠졌다.
+
+    🔴 `D3` 와 다른 축이다 — 저쪽은 검사 «코드» 를 세고 이것은 «단계» 를 본다.
+    """
+
+    @staticmethod
+    def _steps() -> list[str]:
+        from check_all import CHECKS
+        return [script for _, script, _ in CHECKS]
+
+    def _write(self, root, rel: str, marker: str, steps) -> None:
+        f = root / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        cmds = "\n".join(f"python scripts/{s} --root <루트>" for s in steps)
+        f.write_text(f"{marker} 검사 실행\n\n```bash\n{cmds}\n```\n\n## 9. 다른 절\n",
+                     encoding="utf-8")
+
+    def _write_all(self, root, steps=None) -> None:
+        for rel, marker, _ in C.STEP_REGISTRIES:
+            self._write(root, rel, marker, steps or self._steps())
+
+    def test_all_steps_registered_is_clean(self):
+        with TempRepo() as r:
+            self._write_all(r.root)
+            self.assertEqual(codes(C.check_step_registry(r.root)), [])
+
+    def test_missing_step_is_caught(self):
+        """🔴 2026-08-09 실사고 — `check_all` 에 5단계를 넣고 `doc-work` 를 안 고쳤는데
+        **아무 경보도 없었다.** 변경 계약은 그 뒤에 생겨 «이미 커밋된 낡음» 에는
+        영영 발화하지 않는다. 그래서 «현재 상태» 를 보는 대조가 필요하다."""
+        with TempRepo() as r:
+            self._write_all(r.root)
+            rel, marker, _ = C.STEP_REGISTRIES[1]
+            self._write(r.root, rel, marker, self._steps()[:-1])
+            found = C.check_step_registry(r.root)
+            self.assertEqual(codes(found), ["D4"])
+            self.assertIn(self._steps()[-1], found[0].message)
+
+    def test_mention_in_other_section_is_not_registration(self):
+        """🔴 절 «밖» 의 언급은 등재가 아니다 — 이것이 «절 범위» 를 고른 이유다.
+        실물 `doc-work` 는 `gen_work_task_index` 를 색인 생성 절에서 이미 두 번 쓴다.
+        문서 전체를 보면 그것이 등재로 읽혀 낡음을 통과시킨다."""
+        with TempRepo() as r:
+            self._write_all(r.root)
+            rel, marker, _ = C.STEP_REGISTRIES[1]
+            last = self._steps()[-1]
+            self._write(r.root, rel, marker, self._steps()[:-1])
+            f = r.root / rel
+            f.write_text(f.read_text(encoding="utf-8") + f"\n다른 절에서 {last} 를 쓴다.\n",
+                         encoding="utf-8")
+            self.assertEqual(codes(C.check_step_registry(r.root)), ["D4"])
+
+    def test_renamed_section_is_reported_not_silent(self):
+        """🔴 절 제목이 바뀌었을 때 **조용히 꺼지는 것**이 가장 나쁘다.
+        `D3` 가 `04_공통형식.md` → `04_format.md` 개명 때 겪은 자리다 —
+        경보의 부재가 결함의 부재로 읽힌다."""
+        with TempRepo() as r:
+            self._write_all(r.root)
+            rel, _, _ = C.STEP_REGISTRIES[1]
+            self._write(r.root, rel, "### 9.9", self._steps())
+            found = C.check_step_registry(r.root)
+            self.assertEqual(codes(found), ["D4"])
+            self.assertIn("못 찾았다", found[0].message)
+
+    def test_missing_file_is_skipped(self):
+        """🔴 이 검사기는 다른 저장소에도 배포된다 — 그쪽에는 `skills/` 가 없다."""
+        with TempRepo() as r:
+            self.assertEqual(codes(C.check_step_registry(r.root)), [])
+
+
 class TestWarningBaseline(unittest.TestCase):
     """경고 기준선 — 「늘었는가」를 잡는다 (SDD §5.2).
 

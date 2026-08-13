@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-13 | `v8.39` | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다](Changelog/change_log_2026-08-13_v8.39_check_d4_step_registry.md) | 체계 §4.6(`D4` 행) |
 | 2026-08-09 | `v8.38` | [`Work_Task` 를 **Phase 별 폴더**로](Changelog/change_log_2026-08-09_v8.38_work_task_per_phase.md) | — |
 | 2026-08-09 | `v8.37` | [배치 판정에서 **조건을 예시 앞으로** 옮겼다](Changelog/change_log_2026-08-09_v8.37_axis_before_examples.md) | — |
 | 2026-08-09 | `v8.36` | [`SDD_Top` 을 **진입점**으로도 세울 수 있게 했다](Changelog/change_log_2026-08-09_v8.36_sdd_top_entry.md) | — |

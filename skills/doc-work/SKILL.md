@@ -197,7 +197,7 @@ version: 0.1.0
 > 🔴 **기계가 잡지 못한다.** *"이 기호가 정의됐나"* 는 문서마다 표기가 달라 정규식으로 셀 수 없다.
 > 이 단계가 빠지면 **아무도 대신 잡아 주지 않는다.**
 
-### 2.7 검사 실행 — **넷을 이 순서로**
+### 2.7 검사 실행 — **이 순서로**
 
 ```bash
 python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 이 순서로 한 번에
@@ -210,6 +210,7 @@ python <ai_agent_skills>/scripts/check_change_contract.py --root <루트>   # 1)
 python <ai_agent_skills>/scripts/check_doc_staleness.py  --root <루트>   # 2) 근거가 바뀐 문서가 있나
 python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 서식·규격
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
+python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 ```
 
 > 🔴 **묶은 이유는 «둘만 도는» 습관이 실제로 굳었기 때문이다** (2026-08-04).
@@ -225,6 +226,7 @@ python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check
 | 2 | **신선도** | 근거가 **그 뒤에 바뀐** 문서 | 낡은 채로 「최신」이 된다 |
 | 3 | 상태 검사기 | 서식 · frontmatter · 링크 · 배치 | 렌더가 깨진다 |
 | 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
+| 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**(체계 §3.12.3) | 색인을 안 돌린 채 지나간다 |
 
 > 🔴 **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,
 > 값을 하는 자리(**커밋 직전**)에 harness 이벤트가 없다. **여기서 부르는 것이 유일한 자리다.**
@@ -300,6 +302,7 @@ git diff -w --quiet <파일> && git checkout -- <파일>   # 공백만이면 되
 | **W11** 진행 중인데 끝나 있다 | 완료면 §3 으로 옮긴다 | 진척서가 `closed` 인데 §1 에 남았다(체계 §3.13). 🔴 **묶음 행이면 그대로** |
 | **D2** 작업 문서 3종 누락 | 빠진 것을 만든다 | 규모를 판정하지 않으므로 **다 만든다**(§3.7.3). 🔴 `Implementation/` 은 2종 |
 | **D3** 검사 코드 전수 누락 | **세 목록 모두에** 등재한다 | 체계 §4.6 · `doc-verify` · 이 표. **부분집합이 되면 skill 마다 다른 것을 본다** |
+| **D4** `check_all` 단계 누락 | **두 skill 절 모두에** 적는다 | `doc-verify` §1 · 이 문서 §2.7. 🔴 **개수를 적지 않는다** — 「넷」이라 적어 둔 뒤 다섯째가 붙자 낡았다 |
 
 > 🔴 **이 표는 체계 §4.6 의 «전수» 와 일치해야 한다 (v7.17).**
 > 2026-07-30 감사에서 이 표는 **10종**뿐이었고 `doc-verify` 는 13종이었다 —

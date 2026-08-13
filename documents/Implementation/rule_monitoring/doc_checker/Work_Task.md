@@ -31,5 +31,5 @@ status: draft
 | 57 | [`Project_Task` 를 «폴더로» 읽는다 ✅ (2026-08-08)](Work_Task/phase_57.md) | 🟢 |
 | 58 | [`F1`·`F3` 이 `SKILL.md` 를 모른다 ✅ (2026-08-08)](Work_Task/phase_58.md) | 🟢 |
 | 59 | [`Work_Task` 분할에 대비했다 ✅ (2026-08-09 · 체계 v8.38)](Work_Task/phase_59.md) | 🟢 |
-| 63 | [검사 `D4` · `check_all` 단계를 skill 절과 대조한다 (2026-08-13 착수)](Work_Task/phase_63.md) | 🟡 |
+| 63 | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다 ✅ (2026-08-13 · 체계 v8.39)](Work_Task/phase_63.md) | 🟢 |
 

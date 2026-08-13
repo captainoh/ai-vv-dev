@@ -849,6 +849,89 @@ def check_code_registry(root: Path) -> list[Finding]:
     return out
 
 
+# ── D4 check_all «단계» 전수 목록 ──────────────────────────────
+#   「목록이 낡는 것」의 둘째 자리다 — SyRS 가 SR-35 의 빈자리로 적어 둔 그것이다.
+#   🔴 D3 와 다르다 — D3 는 검사 «코드»(W1·D2…)를 세고 이것은 «단계» 를 본다.
+#      단계가 늘어도 D3 는 조용하다. 2026-08-09 에 5단계를 넣고 doc-work 가
+#      「넷」에 멈춘 채 지나간 것이 그 침묵이다.
+#   🔴 변경 계약(checker-to-skill)이 있어도 필요하다 — 계약은 «미커밋 변경» 만 보므로
+#      이미 커밋된 낡음에는 영영 발화하지 않는다. 대조는 «현재 상태» 를 본다.
+#   🔴 문서 전체가 아니라 «절 안» 만 본다 — doc-work 는 gen_work_task_index 를
+#      색인 생성 절에서 이미 두 번 쓴다. 전체를 보면 그것이 등재로 읽혀 샌다.
+STEP_REGISTRIES = (
+    ("skills/doc-verify/SKILL.md", "## 1.", "doc-verify §1"),
+    ("skills/doc-work/SKILL.md", "### 2.7", "doc-work §2.7"),
+)
+
+
+def _section_body(lines: list[str], marker: str) -> list[str] | None:
+    """제목 표지로 절 하나를 잘라 낸다. 못 찾으면 None — 부르는 쪽이 «알린다»."""
+    depth = len(marker) - len(marker.lstrip("#"))
+    start = None
+    for i, line in enumerate(lines):
+        if line.startswith(marker):
+            start = i + 1
+            break
+    if start is None:
+        return None
+    body: list[str] = []
+    for line in lines[start:]:
+        if line.startswith("#"):
+            if len(line) - len(line.lstrip("#")) <= depth:
+                break
+        body.append(line)
+    return body
+
+
+def check_step_registry(root: Path) -> list[Finding]:
+    """D4 — `check_all` 의 단계가 skill 의 «그 절» 에서 빠졌다.
+
+    🔴 단계 목록을 여기 베끼지 않는다 — 정본은 check_all.CHECKS 다.
+       베끼면 이 검사기 자신이 「목록이 낡는 것」의 다음 사례가 된다.
+    🔴 파일이 없으면 조용히 건너뛴다 — 다른 저장소에는 skills/ 가 없다.
+       단 부모 폴더가 있으면 개명·이동으로 보고 알린다(D3 와 같은 규율).
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from check_all import CHECKS      # noqa: E402 — 단계 목록의 정본은 저쪽이다
+    except ImportError:
+        return []
+    steps = [script for _, script, _ in CHECKS]
+
+    out: list[Finding] = []
+    for rel, marker, label in STEP_REGISTRIES:
+        f = root / rel
+        if not f.is_file():
+            if f.parent.is_dir():
+                out.append(Finding("D4", rel, 0,
+                                   f"{label} 파일이 그 자리에 없다 — 옮겼거나 이름이 바뀌었나?",
+                                   "STEP_REGISTRIES 의 경로를 새 위치로 고친다"))
+            continue
+        try:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        body = _section_body(lines, marker)
+        if body is None:
+            # 🔴 침묵하면 «등재됐다» 와 «검사가 꺼졌다» 가 같은 초록으로 보인다.
+            #    D3 가 04_공통형식.md 개명 때 겪은 자리다.
+            out.append(Finding("D4", rel, 0,
+                               f"{label} 의 절 표지 「{marker}」 를 못 찾았다 — 제목이 바뀌었나?",
+                               "STEP_REGISTRIES 의 표지를 고친다 — 못 찾은 것을 통과로 두지 않는다"))
+            continue
+        text = "\n".join(body)
+        # 🔴 «확장자를 뗀 이름» 으로 찾는다 (2026-08-13 실측으로 완화).
+        #    doc-verify §1 은 앞의 셋을 `check_change_contract` 처럼 .py 없이 적는다.
+        #    파일명 그대로 찾으면 «등재돼 있는데 빠졌다» 고 보고한다 — 거짓 양성이다.
+        #    낡음은 이 완화로도 잡힌다 — 낡은 절에는 그 이름이 «아예» 없다.
+        missing = [s for s in steps if Path(s).stem not in text]
+        if missing:
+            out.append(Finding("D4", rel, 0,
+                               f"{label} 에 없는 check_all 단계 {len(missing)}종: {' · '.join(missing)}",
+                               "단계를 늘리면 «두 skill 절 모두» 에 등재한다"))
+    return out
+
+
 # ── 가독성 지표(W5·W6·W7)와 지칭어 표지(R1) ────────────────────
 #   근거: documents/Analysis/answer_format_readability.md (2026-07-31 박제)
 #   규칙: 작업 원칙 [28](강조 예산·폭 규율) · [29](지칭어 표지)
@@ -1321,12 +1404,13 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
     findings += check_code_registry(root)
+    findings += check_step_registry(root)
     return findings
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3"]
+              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3", "D4"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1341,6 +1425,7 @@ CODE_DESC = {
     "R1": "표지 없는 지칭어", "R2": "가리키는 절이 그 문서에 없다",
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
     "D3": "검사 코드가 전수 목록에서 빠졌다",
+    "D4": "check_all 단계가 skill 절에서 빠졌다",
 }
 
 

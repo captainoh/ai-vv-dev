@@ -81,7 +81,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "3878431c5a0cf17b8567237367f6df9487ca3890375d5a2f680b46b626054044",
-    "documents/documentation_system/README.md": "94c9c275ec5c20a88c5605950d13802b273a45215280b0252cdbe26a8c0ee1b7",
+    "documents/documentation_system/README.md": "c8af329de2b0aa0b074f8b3d1b6bf2b1f8b1cdb37c0ecc700a8bee5c2ab6df32",
     "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2",
     "skills/doc-work/SKILL.md": "f5abb3f4daddedbb7951c31e9cdbf491e84effc797b35abcec6097cea00558eb",
     "skills/doc-verify/SKILL.md": "343bd27d6e5d3f52e86d394fc1109c88104a4406d93be3f36f2e11715572d0c8",
@@ -129,7 +129,7 @@
     "documents/SyRS/SyRS.md": "27a6e8b4f2e7105e873f3b1f2b9f84841403e2df428910669c9cf144c9f51bfd"
   },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "94c9c275ec5c20a88c5605950d13802b273a45215280b0252cdbe26a8c0ee1b7",
+    "documents/documentation_system/README.md": "c8af329de2b0aa0b074f8b3d1b6bf2b1f8b1cdb37c0ecc700a8bee5c2ab6df32",
     "documents/documentation_system/01_scope.md": "b97284f9cbba3acf66c0ccb01067a541d7f5e72b7430ccb7a7120b70769c2f00",
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },
@@ -178,7 +178,7 @@
     "documents/Reference/antigravity_structure.md": "961f8640f3eb9e50664a0675c2ddc860705334cfda08a81cd0d1e274e9d0389b"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "004a4283e33dcb23a09401f59d013edebda26a9144cd2402e272fa0b889a79aa",
-    "documents/documentation_system/04_format.md": "d1faea9d96835896f9daab7f08d875d3f2fe425e0148161b39b7b18c456b7beb"
+    "documents/documentation_system/03_documents.md": "862f5913460e9dd9166a27c58765195c5ef6a8a70a612afeb1e448649fc4bea4",
+    "documents/documentation_system/04_format.md": "118aae4b6a9862e8b3348e3d5d6be73b056ff9a9c74a1a7cebda28142a70ed43"
   }
 }

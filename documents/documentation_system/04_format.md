@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-07
+updated: 2026-08-14
 status: reviewed
 ---
 
@@ -9,7 +9,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [체계 문서맵](README.md) — 어느 절이 어디 있는지 |
-| **이 파일** | 체계 §4 |
+| **이 파일** | 체계 §4 — **단 §4.6 은 [`04a_checks.md`](04a_checks.md)** 에 있다(이 문서 v8.45) |
 | **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
 | **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md) 에서 `§4` 로 검색한다 |
 

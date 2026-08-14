@@ -35,6 +35,7 @@ status: draft
 | 60 | [계약이 Phase 파일도 본다 ✅ (2026-08-09 · 체계 v8.38)](Work_Task/phase_60.md) | 🟢 |
 | 62 | [검사 묶음이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)](Work_Task/phase_62.md) | 🟢 |
 | 72 | [변경 계약에 정규식 조건 · 예정 마감 규칙 ✅ (2026-08-14)](Work_Task/phase_72.md) | 🟢 |
+| 74 | [「부분 신선」을 설계에 등재 ✅ (2026-08-14)](Work_Task/phase_74.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

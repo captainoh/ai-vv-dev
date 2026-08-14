@@ -165,6 +165,13 @@ FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
 WORKSPACE_DOC_DIR = "session_handoff"
 WORKSPACE_DOC_TYPES = {"runbook"}
 
+# 🔴 `done/` 은 검사하지 «않는다» (2026-08-14 · 체계 §1.4).
+#    닫으면서 한 단계 아래로 옮기므로 그 파일의 «상대 링크가 반드시 깨진다» —
+#    설계상 필연이고, 박제라 고칠 수도 없다(체계 §5 는 본문 덮어쓰기를 막는다).
+#    빼지 않으면 E3 가 39건(2026-08-14 실측) 영구히 붉게 남아 이 축이 통째로 죽는다.
+#    hook H1 도 같은 이유로 `done/` 을 목록에서 뺀다 — 판정 대상이 아니다.
+CLOSED_HANDOFF_DIR = "done"
+
 # 정정 배너 — status: corrected 는 배너를 함께 가져야 한다 (체계 §5.3 · L3)
 CORRECTION_BANNER = re.compile(r"^\s*>.*정정")
 
@@ -1510,6 +1517,8 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     th = th or Thresholds()
     findings: list[Finding] = []
     for path in sorted(docs_dir.rglob("*.md")):
+        if docs == WORKSPACE_DOC_DIR and CLOSED_HANDOFF_DIR in path.parts:
+            continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거
         doc = load(path, root)
         findings += check_fence(doc)
         findings += check_tables(doc)
@@ -1721,7 +1730,11 @@ def write_baseline(root: Path, docs: str, findings: list[Finding], stamp: str) -
 
 
 def report(findings: list[Finding], root: Path, docs: str) -> None:
-    total_docs = len(list((root / docs).rglob("*.md")))
+    # 🔴 «검사한» 수를 적는다 — run() 이 거른 것을 세면 보고와 실제가 갈린다.
+    total_docs = sum(
+        1 for p in (root / docs).rglob("*.md")
+        if not (docs == WORKSPACE_DOC_DIR and CLOSED_HANDOFF_DIR in p.parts)
+    )
     by_code: dict[str, list[Finding]] = {}
     for f in findings:
         by_code.setdefault(f.code, []).append(f)

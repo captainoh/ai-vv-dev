@@ -815,3 +815,26 @@ class TestFilenameType(Base):
         """
         self.assertNotIn("L4", self.find(
             "본문\n", rel="documents/Implementation/A/f/walkthrough.md", type_="plan"))
+
+
+class TestClosedHandoffExcluded(Base):
+    """`session_handoff/done/` 은 검사하지 않는다 (2026-08-14 · 체계 §1.4).
+
+    🔴 닫으면서 한 단계 아래로 옮기므로 그 파일의 «상대 링크가 반드시 깨진다» —
+       설계상 필연이고 박제라 고칠 수도 없다. 넣으면 이 축이 통째로 붉게 남아 죽는다.
+    """
+
+    def _run(self, r):
+        return [f.code for f in C.run(r.root, "session_handoff")]
+
+    def test_active_is_checked(self):
+        with TempRepo() as r:
+            r.doc("session_handoff/2026-08-14_p_x.md",
+                  "# 제목\n\n[깨진](../없는곳/a.md)\n", type_="runbook")
+            self.assertIn("E3", self._run(r))
+
+    def test_done_is_not_checked(self):
+        with TempRepo() as r:
+            r.doc("session_handoff/done/2026-08-01_p_x.md",
+                  "# 제목\n\n[깨진](../없는곳/a.md)\n", type_="runbook")
+            self.assertNotIn("E3", self._run(r))

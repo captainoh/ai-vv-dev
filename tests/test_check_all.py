@@ -52,5 +52,50 @@ class TestSkillsAxisSkip(unittest.TestCase):
             self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
 
 
+class TestWorkspaceAxis(unittest.TestCase):
+    """7단계만 root 가 «작업공간» 이다 (2026-08-14 · 체계 §1.4).
+
+    🔴 이 단계가 저장소 밖을 보는 유일한 것이라, 열쇠가 어긋나면
+       «저장소 루트를 작업공간으로 착각해» 엉뚱한 곳을 검사한다.
+    """
+
+    def _run(self, root: Path) -> str:
+        p = subprocess.run([sys.executable, str(REPO / "scripts" / "check_all.py"),
+                            "--root", str(root), "--quiet"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return p.stdout + p.stderr
+
+    def test_keys_are_existing_step_labels(self):
+        labels = {label for label, _, _ in A.CHECKS}
+        self.assertTrue(set(A.WORKSPACE_STEPS) <= labels,
+                        f"단계 이름이 아닌 열쇠: {set(A.WORKSPACE_STEPS) - labels}")
+
+    def test_find_workspace_walks_up(self):
+        with TempRepo() as r:
+            (r.root / A.WORKSPACE_MARK).mkdir()
+            deep = r.root / "documents" / "Works"
+            deep.mkdir(parents=True)
+            self.assertEqual(A.find_workspace(deep), r.root.resolve())
+
+    def test_find_workspace_returns_none(self):
+        """🔴 «없다» 를 «여기다» 로 대신하지 않는다 — 그러면 엉뚱한 곳을 검사한다."""
+        with TempRepo() as r:
+            self.assertIsNone(A.find_workspace(r.root / "documents"))
+
+    def test_step_skipped_without_workspace(self):
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            out = self._run(r.root)
+            self.assertRegex(out, r"7\) 작업공간 축\s+건너뜀")
+            self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+
+    def test_step_runs_with_workspace(self):
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            (r.root / A.WORKSPACE_MARK).mkdir()
+            out = self._run(r.root)
+            self.assertNotRegex(out, r"7\) 작업공간 축\s+건너뜀")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -131,9 +131,13 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 4 | `gen_changelog_index.py --check` | 생성물이 원본과 맞나 |
 | 5 | `gen_work_task_index.py --check` | Phase 색인이 Phase 파일과 맞나 |
 | 6 | `check_docs.py --docs skills` | `documents/` **밖**(2026-08-13 신설) |
+| 7 | `check_docs.py --docs session_handoff` | **저장소 밖**(2026-08-14 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
 - `SKIP_IF_MISSING` 은 **단계 이름**을 열쇠로 쓴다. 6이 `check_docs.py` 를 두 번째로 쓰기 때문이다
+- **7 만 root 가 다르다** — `WORKSPACE_STEPS` 가 그것을 정하고 `find_workspace()` 가 위로 올라가며 찾는다.
+  못 찾으면 **건너뛴다.** `session_handoff/done/` 은 **검사에서 뺐다** —
+  닫으면서 한 단계 내려가 **상대 링크가 반드시 깨지고** 박제라 고칠 수도 없다(실측 `검사 E3` 39건)
 - `--update` 계열은 **묶지 않았다** — 묶으면 「거짓 신선」이 자동이 된다
 
 ### 3.2 검사기 3종
@@ -263,7 +267,7 @@ doc-work §2 종료 모드
    ├─ 2.2 Work_Task 마감
    ├─ 2.3 Project_Task — §1·§2 → §3 이동 (§2 는 «줄을 지운다»)
    ├─ 2.4 계획서 status → closed
-   ├─ 2.7 check_all.py 6단계
+   ├─ 2.7 check_all.py — 단계 수는 여기 적지 않는다 (CHECKS 가 정본)
    │        └─ 결과를 읽는 법은 doc-work §4 · 오탐 판정은 doc-verify
    └─ 2.8 git diff -w 로 공백만의 변경을 걸러낸다
           🔴 편집기 플러그인이 표를 재정렬하면 «구분선»은 -w 로 안 걸린다

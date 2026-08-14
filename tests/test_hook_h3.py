@@ -289,10 +289,10 @@ class TestModeStop(unittest.TestCase):
 class TestModeEnd(unittest.TestCase):
     """`H4` — 세션 종료 판정 조건 제시 (`SR-38` · 체계 §1.4 (2))."""
 
-    def _end(self, g: dict) -> str:
+    def _end(self, g: dict, today: str = "2026-08-14") -> str:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            H.mode_end(g)
+            H.mode_end(g, today=today)
         return buf.getvalue()
 
     def test_no_edit_is_silent(self):
@@ -311,10 +311,22 @@ class TestModeEnd(unittest.TestCase):
         self.assertIn("Project_Task", out)          # 오른쪽 열의 핵심 예외
         self.assertIn("오른쪽이 켜져 있으면", out)
 
-    def test_existing_handoff_short_circuits(self):
-        """이미 썼으면 규격 확인만 안내한다 — 판정 조건을 다시 늘어놓지 않는다."""
-        out = self._end(H.classify(["/x/session_handoff/a.md"]))
-        self.assertIn("이미 썼다", out)
+    def test_new_handoff_short_circuits(self):
+        """새로 썼으면 규격 확인만 안내한다 — 판정 조건을 다시 늘어놓지 않는다.
+
+        🔴 2026-08-14 에 판정이 «썼나» 에서 «새로 썼나» 로 좁아졌다(체계 §1.4 v8.47).
+           종전 시험은 날짜 없는 이름을 썼고 그것으로도 통과했다 —
+           그때는 경로에 `session_handoff/` 만 들어 있으면 됐기 때문이다.
+        """
+        out = self._end(H.classify(["/x/session_handoff/2026-08-14_p_topic.md"]))
+        self.assertIn("새로 썼다", out)
+        self.assertNotIn("[안 쓴다]", out)
+
+    def test_updated_handoff_gets_the_other_branch(self):
+        """어제 파일을 고친 것은 «쓴 것» 이 아니다 — 갈래와 승격을 안내한다."""
+        out = self._end(H.classify(["/x/session_handoff/2026-08-13_p_topic.md"]))
+        self.assertIn("갱신했다", out)
+        self.assertIn("승격", out)
         self.assertNotIn("[안 쓴다]", out)
 
 

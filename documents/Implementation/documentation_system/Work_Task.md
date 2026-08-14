@@ -38,6 +38,7 @@ status: draft
 | 11 | [체계 §3 을 셋으로 갈랐다 ✅ (2026-08-14 · 체계 v8.46)](Work_Task/phase_11.md) | 🟢 |
 | 12 | [`templates.md` walkthrough 예시의 `type` 정정 ✅ (2026-08-14)](Work_Task/phase_12.md) | 🟢 |
 | 13 | [체계 §4.2.1: `report` 의 `closed` 를 「선택」으로 명시 ✅ (2026-08-14)](Work_Task/phase_13.md) | 🟢 |
+| 14 | [체계 §1.4: 승격 의무 · 활성 파일 갈래 · 작성예시 ✅ (2026-08-14)](Work_Task/phase_14.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

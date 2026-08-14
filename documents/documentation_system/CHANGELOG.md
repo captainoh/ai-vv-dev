@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-14 | `v8.47` | [세션 handoff 가 닫히지 않던 규칙 공백을 메웠다](Changelog/change_log_2026-08-14_v8.47_handoff_rule_gaps.md) | 체계 §1.4 세 곳 · `ADR-DS-0011` §1.1 · `templates.md` §1.4 |
 | 2026-08-14 | `v8.46` | [체계 §3 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)](Changelog/change_log_2026-08-14_v8.46_split_section_3.md) | 체계 §3 → `03_documents.md`(입구) · `03a_chain.md` · `03b_non_chain.md` |
 | 2026-08-14 | `v8.45` | [§4.6 을 떼어 `04_format.md` 를 cap 안으로 넣었다](Changelog/change_log_2026-08-14_v8.45_split_section_4_6.md) | 체계 §4.6 → `04a_checks.md` · 진입점 대응표 한 행 |
 | 2026-08-14 | `v8.44` | [닫힌 예정 번호를 가리키는 것을 검사가 본다](Changelog/change_log_2026-08-14_v8.44_check_d6_queue_reference.md) | 체계 §4.6 검사 표에 **`D6`** 한 행 |

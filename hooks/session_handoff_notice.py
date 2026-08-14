@@ -28,11 +28,39 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
+from datetime import date
 from pathlib import Path
 
 HANDOFF_DIR = "session_handoff"
 MAX_SHOW = 10          # 이보다 많으면 접는다. 목록이 길면 그것대로 안 읽힌다
+
+# 이만큼 지난 활성 파일은 «오래됐다» 고 덧붙인다 (체계 §1.4 v8.47).
+#   🔴 여전히 판정하지 않는다 — 「N일 됐다」 만 적고 «닫으라고 하지 않는다».
+#      §1.4 (1) 은 «자기 프로젝트» 것만 판정하게 하므로, 다른 프로젝트 것은
+#      이 hook 도 사람도 닫을 «권한이 없다». 알리는 것이 할 수 있는 전부다.
+#   실측(2026-08-14): 닫힌 9건은 평균 1.8일 살았는데 활성 3건 중 둘이 31일·15일이었다.
+#      31일짜리는 그 프로젝트를 안 열어서 «판정 대상이 된 적이 없다».
+#   🔴 14 는 첫 값이라 근거가 얇다. 관측한 뒤 조정한다(체계 §4.5.5).
+STALE_DAYS = 14
+DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+
+
+def age_days(fm: dict[str, str], name: str, today: date) -> int | None:
+    """활성 파일이 며칠 됐나. `updated:` 를 먼저 보고 없으면 파일명 앞머리를 쓴다.
+
+    둘 다 못 읽으면 None 이다 — 🔴 «모르면 아무 말도 하지 않는다».
+    """
+    for src in (fm.get("updated", ""), name):
+        m = DATE_RE.search(src)
+        if not m:
+            continue
+        try:
+            return (today - date(*map(int, m.groups()))).days
+        except ValueError:
+            continue
+    return None
 
 
 def find_workspace(start: Path) -> Path | None:
@@ -90,6 +118,7 @@ def main() -> int:
     print(f"[session_handoff] 열려 있는 재개 문서 {len(active)}건 — 체계 §1.4 (1) 을 밟을 것")
     print("  세션 시작 절차: 읽는다 → Project_Task 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
     print("    · 그 §3 이 «색인 표» 면 Project_Task/ 아카이브를 연다 — 최근 것이 가장 높은 구간 위쪽에 있다")
+    today, stale = date.today(), 0
     for p in active[:MAX_SHOW]:
         fm = read_frontmatter(p)
         bits = [f"session: {fm['session']}"] if "session" in fm else []
@@ -97,11 +126,18 @@ def main() -> int:
             bits.append(f"status: {fm['status']}")
         if "updated" in fm:
             bits.append(f"updated: {fm['updated']}")
+        n = age_days(fm, p.name, today)
+        if n is not None and n >= STALE_DAYS:
+            bits.append(f"{n}일 됐다")
+            stale += 1
         tail = f"   ({' · '.join(bits)})" if bits else ""
         print(f"  - {HANDOFF_DIR}/{p.name}{tail}")
     if len(active) > MAX_SHOW:
         print(f"  … 외 {len(active) - MAX_SHOW}건")
     print("  🔴 이번에 작업할 프로젝트와 session: 이 같은 것만 판정 대상이다. 아니면 손대지 않는다.")
+    if stale:
+        print(f"  {STALE_DAYS}일이 넘은 것이 {stale}건 있다 — 그 프로젝트를 열 때 «먼저» 판정할 것.")
+        print("    닫으라는 뜻이 아니다. 남의 프로젝트는 이 hook 도 판정하지 않는다(체계 §1.4).")
     return 0
 
 

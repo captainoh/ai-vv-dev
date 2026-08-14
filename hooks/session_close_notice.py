@@ -33,6 +33,7 @@ git 을 쓰지 않는 이유가 둘이다 — 작업공간 루트는 대개 git 
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
 import json
 import re
 import sys
@@ -153,6 +154,28 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
             other.append(p)
     uniq = lambda xs: list(dict.fromkeys(xs))       # noqa: E731 — 순서를 지키며 중복만 제거
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
+
+
+# 파일명 앞머리의 날짜 — 체계 §1.4 의 `<YYYY-MM-DD>_<프로젝트>_<주제>.md`
+HANDOFF_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})_")
+
+
+def handoff_is_new(paths: list[str], today: str) -> bool:
+    """편집한 handoff 중 «오늘 날짜로 시작하는» 것이 하나라도 있나.
+
+    🔴 «썼나» 가 아니라 «새로 썼나» 를 묻는다 (2026-08-14 · 체계 §1.4 v8.47).
+       종전에는 session_handoff/ 편집이 1건이라도 있으면 「이미 썼다」로 끝났다 —
+       «어제 파일을 고쳐도» 같은 판정이 났고, 그래서 한 파일이 완료와 진행 중을
+       함께 안은 채 닫히지 못하는 것을 이 층이 한 번도 알리지 못했다.
+
+    🔴 판정 근거를 frontmatter `updated:` 가 아니라 «파일명» 으로 잡았다.
+       갱신할 때도 `updated:` 는 오늘로 바뀌므로 둘이 구별되지 않는다.
+       파일명 날짜는 만든 날에 고정되어 «어느 세션의 것인가» 를 그대로 남긴다.
+    """
+    return any(
+        (m := HANDOFF_DATE.search(p.rsplit("/", 1)[-1])) and m.group(1) == today
+        for p in paths
+    )
 
 
 # 🔴 «앞 문서화» 로 세는 type — 2026-08-06 에 plan 하나에서 셋으로 넓혔다(SDD §3.3).
@@ -433,8 +456,10 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     return 2 if said else 0                        # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 
-def mode_end(g: dict) -> None:
+def mode_end(g: dict, today: str | None = None) -> None:
     """H4 — 세션을 닫을 때 handoff 가 필요한가 (체계 §1.4 (2)).
+
+    today 는 «시험이 날짜를 고정하기 위한» 인자다. 실행 시에는 넘기지 않는다.
 
     🔴 «두 열» 을 다 제시한다 (2026-08-04 정정). 종전에는 「쓴다」 쪽만 옮겨 적어
        *"미완료가 남았으니 무조건 써야 한다"* 로 읽혔다 — 정본은 그렇지 않다.
@@ -447,7 +472,14 @@ def mode_end(g: dict) -> None:
         return                                     # 아무것도 안 고쳤다 — 물을 것이 없다
     print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 문서 아닌 것 {n_other}건 · handoff {n_ho}건")
     if n_ho:
-        print("  handoff 를 이미 썼다. 체계 §1.4 규격(session·status·done/)을 지켰는지만 확인하면 된다.")
+        if handoff_is_new(g["handoff"], today or _dt.date.today().isoformat()):
+            print("  handoff 를 새로 썼다. 체계 §1.4 규격(session·status·done/)을 지켰는지만 확인하면 된다.")
+            return
+        print("  🔴 «기존» handoff 를 갱신했다 — 새로 쓴 것이 아니다(체계 §1.4 v8.47).")
+        print("    [이었다]     그 작업의 연장이면 덧붙이는 것이 맞다")
+        print("    [다른 작업]  기존을 먼저 판정하고, 못 닫으면 «둘째 파일» 을 만든다")
+        print("  🔴 닫기 전에 미완 항목을 Project_Task.md §2 로 «승격» 한다.")
+        print("     못 올리는 것이면 그 파일은 닫히지 않는다 — 완료와 진행 중이 그렇게 섞인다.")
         return
     print("  체계 §1.4 (2) — «두 열을 대조» 한다. 프로젝트마다 하나씩 쓴다.")
     print("    [쓴다]    미완료 작업 · 막힌 지점/결정 대기 · 미커밋 · 맥락 없이는 못 이어감")

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-08-07
+updated: 2026-08-14
 status: reviewed
 source:
   - scripts/check_change_contract.py
@@ -56,6 +56,7 @@ source:
 |---|---|---|
 | `when.files` | 트리거 — 이 glob 에 걸리면 규칙이 깨어난다 | 규칙이 아예 돌지 않는다 |
 | `when.symbols` · `when.content` | 바뀐 **부분**에 이 문자열이 있어야 한다 | 그 파일을 고칠 때마다 뜬다 |
+| `when.content_re` | 같되 **정규식**이다 — 행 «형태» 를 가른다(2026-08-14) | 문자열로는 못 가르는 자리를 놓친다 |
 | `when.exclude` | 트리거에서 뺄 경로 | 아래 「자기 신고」가 난다 |
 | `then[].path` | 함께 봐야 할 대상 | — |
 | `then[].what` | 그 대상에서 **무엇을** 확인하나 | 짚어도 무엇을 할지 모른다 |

@@ -35,7 +35,7 @@ from session_close_notice import (            # noqa: E402 — 위 경로 주입
     MIN_NONDOC_EDITS,
     classify,
     is_real_user_turn,
-    order_violation,
+    missing_upfront_doc,
 )
 
 
@@ -102,7 +102,7 @@ def replay_one(transcript: Path, min_edits: int = MIN_NONDOC_EDITS) -> dict:
         "peak": peak,                          # 한 구간의 최대 «문서 아닌» 편집 수
         "edits": len(g["docs"]) + len(g["other"]),
         "nondoc": len(g["other"]),
-        "order_violation": order_violation(allp),
+        "missing_upfront": missing_upfront_doc(allp),
         "has_edit": bool(allp),
     }
 
@@ -177,7 +177,7 @@ def main() -> int:
             sess_fired += 1
         if r["has_edit"]:
             sess_edit += 1
-            if r["order_violation"]:
+            if r["missing_upfront"]:
                 sess_order += 1
         rows.append((f, r))
 
@@ -185,7 +185,7 @@ def main() -> int:
         for f, r in rows:
             if not r["has_edit"]:
                 continue
-            mark = "순서위반" if r["order_violation"] else "        "
+            mark = "앞문서없음" if r["missing_upfront"] else "         "
             print(f"  {f.name[:8]}  턴 {r['turns']:>3}  발화 {r['fired']:>2}"
                   f"  편집 {r['edits']:>4}(비문서 {r['nondoc']:>3})  최대 {r['peak']:>3}  {mark}")
 

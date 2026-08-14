@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -164,12 +165,20 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
                 continue
             symbols = when.get("symbols") or []
             content = when.get("content") or []
-            if symbols or content:
+            # 🔴 `content_re` 를 더했다 (2026-08-14). `content` 는 «단순 포함» 이라
+            #    「첫 칸이 숫자인 표 행이 지워졌다」 같은 형태를 못 가른다.
+            #    실측: `-| ` 로 잡으면 40커밋 중 27(68%) — 노이즈다.
+            #    행 형태를 정규식으로 좁히면 15(38%)이고, 그 15가 곧 «예정을 닫은 커밋» 이다.
+            #    기존 `content` 는 손대지 않는다 — 키를 «더한다».
+            content_re = [re.compile(p, re.M) for p in (when.get("content_re") or [])]
+            if symbols or content or content_re:
                 # 그 파일의 **바뀐 부분**에 단서가 있어야 한다 — 무관한 수정에 매번 뜨면 아무도 안 본다
                 blob = "\n".join(changed_text(root, f, base) for f in trig)
                 if symbols and not any(s in blob for s in symbols):
                     continue
                 if content and not any(c in blob for c in content):
+                    continue
+                if content_re and not any(p.search(blob) for p in content_re):
                     continue
         # 트리거 파일 중 가장 최근 수정 시각 — git 이 못 보는 경로의 판정 기준
         trig_mtime = max((_mtime(root, f) for f in trig), default=0.0)

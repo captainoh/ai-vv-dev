@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-08-07
+updated: 2026-08-14
 status: reviewed
 source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
 ---
@@ -71,6 +71,7 @@ git ls-files --others --exclude-standard    # 추적되지 않는 새 파일
 | `files` | 이 파일이 바뀌었을 때 | 필수 |
 | `symbols` | 그 파일의 **이 심볼 근처**가 바뀌었을 때 | 자주 고치는 큰 파일 |
 | `content` | 바뀐 내용에 **이 낱말**이 있을 때 | 문서 규칙(예: "현재 버그") |
+| `content_re` | 바뀐 내용이 **이 정규식**에 걸릴 때 | 낱말로는 못 가르는 **행 형태** |
 
 > `files` 만 쓰면 그 파일을 건드릴 때마다 뜬다.
 > `documents/**` 같은 넓은 규칙에 이것만 쓰면 **문서를 고칠 때마다 경고가 떠 곧 무시된다.**
@@ -81,7 +82,8 @@ git ls-files --others --exclude-standard    # 추적되지 않는 새 파일
 > |---|---|
 > | `symbols` **안**의 여러 값 | **OR** — 하나만 걸리면 통과 |
 > | `content` **안**의 여러 값 | **OR** |
-> | `symbols` 와 `content` **사이** | **AND** — 둘 다 조건이 있으면 둘 다 통과해야 한다 |
+> | `content_re` **안**의 여러 값 | **OR** |
+> | `symbols` · `content` · `content_re` **사이** | **AND** — 있는 조건은 모두 통과해야 한다 |
 >
 > **적혀 있지 않아 실제로 틀리게 일반화한 적이 있다** — 한 계획 초안이
 > *"`symbols` 는 AND"* 로 적었다. 코드를 읽고도 그렇게 됐다(`evaluate` 의 `any` 두 줄).
@@ -155,6 +157,7 @@ rules:
       files: ["src/config_defaults.py"]
       symbols: ["DEFAULTS", "merge_config"]     # 선택
       content: ["TODO", "현재 버그"]             # 선택
+      content_re: ["^-\|\s*[0-9]+\s*\|"]        # 선택 — 행 «형태»
     then:
       - path: ui/catalog.py
         what: 카탈로그 행 + 라벨 번역 추가        # ⚠ 없으면 못 따른다
@@ -221,6 +224,10 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 ---
 
 ## 변경이력
+
+- **2026-08-14** — `content_re`(정규식 조건)를 등재했다. `content` 는 **단순 포함**이라
+  행의 **형태**를 못 가른다 — 실측에서 `-| `(아무 행 삭제)는 40커밋 중 **27건**(68%) 발화했고,
+  「첫 칸이 숫자인 행」으로 좁히면 **15건**(38%)이었다. 기존 `content` 는 손대지 않고 키를 더했다.
 
 - **2026-08-07 (2차)** — §2.4 에 **`done` 의 한계**를 명시했다 — 「파일」이지 「그 줄」이 아니다.
   🔴 **실사고에서 나왔다** — 완료 목록에 한 줄 더하는 것만으로 규칙이 접혀,

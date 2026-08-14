@@ -298,8 +298,8 @@ def unfollowed_placement(transcript: Path) -> list[str]:
     """
     if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
         return []
-    pending: dict[str, None] = {}                  # 아직 안 밟은 문서
-    called = False                                 # 이 «세션» 에 skill 을 불렀나
+    pending: dict[str, None] = {}                  # 환기를 받은 문서 — 순서와 무관하게 모은다
+    calls = 0                                      # 이 «세션» 의 skill 호출 «횟수»
     with transcript.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
             # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
@@ -311,11 +311,10 @@ def unfollowed_placement(transcript: Path) -> list[str]:
                 continue
             t = d.get("type")
             if _called_skill(d):
-                pending.clear()                    # 불렀다 — 앞엣것도 뒤엣것도 해소된다
-                called = True
+                calls += 1                         # 🔴 «세었다» — 앞엣것을 지우지 않는다(아래)
             elif H7_HEAD in line and t != "assistant":
                 pending.clear()                    # 이미 말했다
-            if NEW_DIR_MARK in line and t != "assistant" and not called:
+            if NEW_DIR_MARK in line and t != "assistant":
                 cwd = d.get("cwd")
                 # 🔴 «그 문구가 줄 머리에 있는 덩어리» 안에서만 경로를 뽑는다.
                 #    한 항목에 여러 덩어리가 섞이므로(hook 출력 + 검사기 인용)
@@ -326,12 +325,61 @@ def unfollowed_placement(transcript: Path) -> list[str]:
                     for rel in NOTICE_RE.findall(text):
                         if _exists(rel, cwd):
                             pending[rel] = None
-    return list(pending)
+    # 🔴 «개수» 로 가른다 (2026-08-14) — 종전에는 «세션에 한 번이라도» 부르면 전부 해소했다.
+    #    그 판정은 «한 세션 = 한 작업» 을 전제한다. 여섯 작업을 한 세션에 하면
+    #    둘째부터 무조건 면제된다(2026-08-14 실측: 폴더 5 · 호출 1 · 발화 0).
+    #    순서는 여전히 안 쓴다 — 2026-08-08 에 「환기 뒤」와 「같은 턴」이 둘 다 실패했다.
+    #    남기는 쪽은 «나중 것» 이다: 앞엣것은 이미 절차를 밟았을 수 있다.
+    rest = list(pending)
+    return rest[calls:] if calls else rest
+
+
+TASK_PREFIX = "documents/Project_Task"     # 진입점 + 완료 아카이브
+
+
+def queue_regressions(root: Path) -> list[str]:
+    """H8 — `Project_Task` 검사가 «기준선보다 늘었나» (SR-41 · 2026-08-14).
+
+    🔴 이 검사들(`W8`·`W11`·`D5`·`D6`)은 **저장소 단위** 라 `H2` 경로에서 안 돈다.
+       `Project_Task.md` 를 고쳐도 그 양식 검사는 **편집 순간에 뜨지 않고**,
+       사람이 `check_all` 을 돌려야 안다. 그 사이가 이 hook 의 자리다.
+
+    🔴 «늘어난 것만» 낸다. 지금 그대로 내면 37건(`D5` 26 · `W8` 11)이 매번 뜬다 —
+       그것은 노이즈이고 체계 §6 이 경고하는 상태다. 기준선은 검사기의 것을 그대로 쓴다.
+
+    🔴 «되먹임» 인 근거는 «시점» 이다. 같은 `W8` 이 평소엔 삼킬 것인데
+       마감 순간에는 **한 문장 다듬기**로 끝난다 — 그 자리를 지나면 커밋되고 박제가 된다.
+       실측(2026-08-14): 완료 등재 두 건이 327자·304자였고 손으로 돌려서야 알았다.
+    """
+    try:                                           # 검사기를 못 찾으면 관여하지 않는다
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import check_docs as C                     # noqa: PLC0415 — 경로 주입 뒤에야 보인다
+    except Exception:
+        return []
+    docs = root / "documents"
+    if not docs.is_dir():
+        return []
+    try:
+        found = C.check_project_task(root, docs, C.Thresholds.load(root, {}))
+        base = C.load_baseline(root, "documents")
+    except Exception:
+        return []
+    if base is None:
+        return []                                  # 🔴 기준선이 «없다» 와 «0건» 은 다르다
+    now: dict[str, int] = {}
+    for f in found:
+        now[f.code] = now.get(f.code, 0) + 1
+    out = []
+    for code, n in sorted(now.items()):
+        was = int(base.get(code, 0))
+        if n > was:
+            out.append(f"{code} {was} → {n} (+{n - was})")
+    return out
 
 
 def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
               transcript: Path | None = None) -> int:
-    """`Stop` 시점의 두 판정을 담는다 — H3(문서 검토 환기) · H7(배치 확인 이행).
+    """`Stop` 시점의 세 판정을 담는다 — H3(문서 검토) · H7(배치 이행) · H8(마감 규격).
 
     🔴 둘은 «문턱이 다르다». H3 은 문서 아닌 편집이 있어야 돌지만, H7 은 문서만 고친
        턴에도 돌아야 한다 — 폴더 신설은 문서 작업이라 H3 의 문턱을 영영 넘지 않는다.
@@ -370,6 +418,18 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say(f"{H7_HEAD} — {head}")
             say("  체계 §1.1 이 «그 폴더가 있어도 되는 것인지» 를 정한다. 그 판정이 아직 없다.")
             say("  🔴 「제자리였다」로 끝나도 정상이다 — 묻는 것은 결론이 아니라 «밟았는가» 다.")
+
+    # H8 — 마감 규격이 «기준선보다 늘었나» (« 세션 전체»)
+    #    🔴 문턱은 «이 세션에 Project_Task 계열을 고쳤나» 다. 안 고쳤으면 볼 이유가 없다.
+    touched = [p for p in (all_paths or []) if p.replace("\\", "/").startswith(TASK_PREFIX)]
+    if touched:
+        grew = queue_regressions(Path.cwd())
+        if grew:
+            said = True
+            say(f"[H8] `Project_Task` 규격이 이번에 늘었다 — {' · '.join(grew)}")
+            say("  🔴 «지금» 이 가장 싸다 — 마감 시점이라 한 문장 다듬기로 끝난다.")
+            say("     지나가면 커밋되고, 완료 아카이브는 박제라 되돌릴 수 없다.")
+            say("  · 마감 절차는 `doc-work` §2 가 갖는다 — 양식·이동·상태 전환.")
     return 2 if said else 0                        # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 

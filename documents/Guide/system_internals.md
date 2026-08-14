@@ -73,7 +73,7 @@ ai_agent_skills/
 |---|---|---|
 | `H1` | `SessionStart` · `startup\|resume\|clear` | `session_handoff_notice.py` |
 | `H2`·`H7` 짝 | `PostToolUse` · `Write\|Edit\|MultiEdit\|NotebookEdit` | `doc_check_notice.py` |
-| `H3`·`H7` | `Stop` | `session_close_notice.py --mode stop` |
+| `H3`·`H7`·**`H8`** | `Stop` | `session_close_notice.py --mode stop` |
 | `H5` | `Stop` | `check_answer.py --quiet` |
 | `H4` | `SessionEnd` | `session_close_notice.py --mode end` |
 
@@ -153,6 +153,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 
 **이 갈림이 이 저장소에서 가장 자주 오해되는 자리다.**
 저장소 단위 검사(`W4`·`W8`·`W11`·`D1`~`D6`)는 **`H2` 경로에서 돌지 않는다.**
+**대신 `H8` 이 Stop 에서 `Project_Task` 몫만 «늘었을 때» 되먹인다**(2026-08-14).
 `Project_Task.md` 를 고쳐도 그 양식 검사(`W8`)는 편집 순간에 뜨지 않는다.
 
 ### 3.4 검사 코드 — 등급과 판정 단위

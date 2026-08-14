@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-07
+updated: 2026-08-14
 status: draft
 implements: [SR-30, SR-34]
 source:
@@ -253,6 +253,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 |---|---|
 | `content` 리스트 **안** | **OR** — 엔진이 `any` 로 본다 |
 | `symbols` 와 `content` **사이** | **AND**. 🔴 `symbols` **안**도 OR 이다 |
+| **`content_re`**(2026-08-14 신설) | 정규식 — 행 «형태» 를 가른다. 결합 방식은 위와 같다 |
 
 **다층 index 를 규칙으로 덮는 사전 조건**은 [SDD §4.1](../../../System_Design/rule_monitoring/04_relation.md) 이 갖는다 —
 진입점을 **형제 자리**에 두는 것과 `exclude` 로 층을 자르는 것 넷이다. 여기 옮겨 적지 않는다.

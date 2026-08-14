@@ -691,6 +691,22 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
 
 TASK_SECTION = re.compile(r"^##\s+(\d+)\.")
 DATE_ITEM = re.compile(r"^\s*[-*]\s+\*\*\d{4}-\d{2}-\d{2}")
+LINK_FULL = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")   # 표시 텍스트 · target
+
+
+def item_length(line: str) -> int:
+    """W8 항목 길이 — 링크를 «표시 텍스트» 로 바꾼 뒤 센다 (2026-08-15).
+
+    🔴 재려는 것은 «사람이 읽는 분량» 이지 URL 길이가 아니다.
+       원문으로 세면 링크 하나가 60자를 먹어, 뜻이 드러나는 파일 이름을 요구하는
+       체계 §4.7.1 과 «반대 방향으로» 민다 — 이름을 잘 지을수록 걸린다.
+    🔴 표시 텍스트는 «남긴다» — 그 글자도 사람이 읽는다. 지우면 과소 계측이다.
+
+    실측(2026-08-15): 원문 p50 264 · 본문 p50 209 — 차이 55자.
+       완료 구역 분리로 붙는 `../` 는 3자뿐이라, 원인은 분리가 아니라 URL 이었다.
+       근거: documents/Analysis/task_item_length_metric.md
+    """
+    return len(LINK_FULL.sub(lambda m: m.group(1), line))
 
 
 def _closed_while_running(root: Path, docs_dir: Path,
@@ -806,10 +822,10 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
             if not LINK.search(line):
                 out.append(Finding("W8", rel, i, "§3 완료 항목에 링크가 없다",
                                    "«한 줄 + 링크»가 규칙이다 (§3.13)"))
-            if len(line) > th.task_item_chars:
+            if item_length(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
-                                   f"항목이 {len(line)}자 — 상한 {th.task_item_chars}",
-                                   "세부는 링크한 문서가 갖는다 (§3.12.1)"))
+                                   f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
+                                   "세부는 링크한 문서가 갖는다 (§3.12.1 — 링크 URL 은 세지 않는다)"))
     out += _completed_archive(root, docs_dir, th)
     return out
 
@@ -865,10 +881,10 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
                                    "완료 등재가 «경위» 를 가리키지 않는다 — 산출물만 링크됐다",
                                    "작업 문서·변경이력·ADR·Analysis 중 하나를 함께 건다"
                                    " (작업 폴더를 안 만들었으면 그것부터 · 체계 §3.7.3)"))
-            if len(line) > th.task_item_chars:
+            if item_length(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
-                                   f"항목이 {len(line)}자 — 상한 {th.task_item_chars}",
-                                   "세부는 링크한 문서가 갖는다 (§3.12.1)"))
+                                   f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
+                                   "세부는 링크한 문서가 갖는다 (§3.12.1 — 링크 URL 은 세지 않는다)"))
     return out
 
 
@@ -1085,6 +1101,11 @@ MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
 MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.12.1 · 목표 200 · 1차 래칫)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
+                                 #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
+                                 #      값은 그대로 300 이다 — 고친 것은 «재는 방식» 이다.
+                                 #      원문 기준이던 동안 목표 200 은 «도달 불가» 였다:
+                                 #      링크 하나가 60자를 먹어 본문이 140자여야 했다.
+                                 #      본문 기준 p50 209 · p90 242 라 이제 조일 수 있다.
 
 CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면 기본값을 쓴다
 

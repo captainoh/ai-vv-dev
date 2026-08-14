@@ -244,6 +244,30 @@ class TestProjectTaskFolder(unittest.TestCase):
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
             self.assertNotIn("W8", found)
 
+    def test_item_length_counts_body_not_url(self):
+        """W8 길이는 «본문» 이다 — 링크 URL 은 세지 않는다 (2026-08-15).
+
+        🔴 침묵 쪽이 판정선이다. 원문으로 세면 긴 파일 이름에 벌점이 붙어
+           «뜻이 드러나는 이름» 을 요구하는 체계 §4.7.1 과 반대로 민다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            url = "../Works/" + "a" * 120 + "/Work_Task.md"      # 원문만 400자대로 민다
+            r.doc(self.ARCHIVE,
+                  f"- **2026-08-07** {'가' * 250} → [진척]({url})\n", type_="log")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertNotIn("W8", found)
+
+    def test_long_body_is_still_caught(self):
+        """정탐 — 본문 자체가 길면 그대로 잡는다. 계측만 바꿨고 규칙은 그대로다."""
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            r.doc(self.ARCHIVE,
+                  f"- **2026-08-07** {'가' * 320} → [진척](../Works/x/Work_Task.md)\n",
+                  type_="log")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertIn("W8", found)
+
 
 class TestAsciiNames(Base):
     """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §4.7.1)."""

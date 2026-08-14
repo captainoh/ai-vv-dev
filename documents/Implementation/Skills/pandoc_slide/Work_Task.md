@@ -11,4 +11,4 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 1 | [미작성](Work_Task/phase_01_skeleton.md) | ⬜ |
+| 1 | [엔진이 어디 사는지가 뒤집혀 있었다 ✅ (2026-08-14)](Work_Task/phase_01.md) | 🟢 |

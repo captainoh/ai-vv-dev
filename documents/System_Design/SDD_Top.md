@@ -69,12 +69,15 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 |---|---|
 | typed_manifest_design | `SR-01`~`SR-16`(배포·적용) · `SR-20`~`SR-26`·`SR-29`(boundary) |
 | rule_monitoring_design | `SR-30`~`SR-34`·`SR-37`~`SR-41` · `SR-27`·`SR-28`(boundary) |
-| skill_layer_design | `SR-36` · `SR-01`·`SR-02`(배포 면) |
+| skill_layer_design | `SR-36` · `SR-01`·`SR-02`(배포 면) · **`SR-32`(감시 면)** · **`SR-10`** |
 | documentation_system_design | `SR-50`·`SR-52` · `SR-51`(boundary) |
 
 **`SR-01`·`SR-02` 가 두 설계에 걸친다.** 두 벌이 아니다 —
 `skill_layer_design` 은 *"스킬도 하나의 원본에서 나간다"* 를,
 `typed_manifest_design` 은 *"그 배포를 무엇이 실행하나"* 를 답한다(§3 접점 1).
+
+**`SR-32` 도 두 설계에 걸친다 (2026-08-14).** `rule_monitoring_design` 은 *"무엇으로 검출하나"* 를,
+`skill_layer_design` §4 는 *"`skills/` 축이 왜 따로 도나"* 를 답한다 — `documents/` 밖이기 때문이다.
 
 ## 3. 설계 간 접점
 

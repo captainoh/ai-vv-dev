@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-04
+updated: 2026-08-14
 status: draft
 source:
   - documents/System_Design/skill_layer_design.md
@@ -55,7 +55,7 @@ source:
 
 ---
 
-## 3. 현재 구조 (2026-08-04)
+## 3. 현재 구조
 
 ```text
 skills/
@@ -84,6 +84,8 @@ skills/
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) |
 | 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](Work_Task/phase_03.md) |
 | 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](Work_Task/phase_04.md) |
+| 2026-08-14 | **`doc-work` §2.7 을 「근거 diff 를 먼저」로** — 「부분 신선」 | [Phase 5](Work_Task/phase_05.md) |
+| 2026-08-14 | 두 skill 절에 **`check_all` 7단계**(작업공간 축) 등재 | [Phase 6](Work_Task/phase_06.md) |
 
 **2026-08-01 항목이 이 폴더가 생긴 이유다.** 스킬을 고쳤는데 적을 자리가 없어
 **감시 층 폴더에 얹었다.** 앞으로 같은 변경은 여기 적는다.
@@ -92,9 +94,27 @@ skills/
 
 ## 5. 다음에 손댈 때 함께 볼 것
 
-- 세 스킬 중 하나를 고치면 **나머지 둘의 같은 항목**을 본다(§1 의 체계 v7.17 사고).
-- 검사 코드를 늘리면 **체계 §4.6 · `doc-work` · `doc-verify` 넷이 일치**해야 한다.
+**개수를 적지 않는다** — 「셋」이라 적어 둔 뒤 `doc-trace` 가 붙자 낡았다(2026-08-14 정정).
+`doc-work` §4 의 `D4` 행이 같은 이유로 그렇게 정한다.
+
+- **이 묶음의 스킬 하나를 고치면 나머지의 같은 항목**을 본다(§1 표가 대상 목록이다).
+- **검사 코드**를 늘리면 **전수 목록**이 일치해야 한다 — 체계 §4.6 · `doc-verify` §3 ·
+  `doc-work` §4. **`검사 D3`** 가 이 셋을 대조한다.
+- **`check_all` 단계**를 늘리면 **두 skill 절**에 등재한다 —
+  [`doc-verify`](../../../../skills/doc-verify/SKILL.md) §1 ·
+  [`doc-work`](../../../../skills/doc-work/SKILL.md) §2.7.
+  **`검사 D4`** 가 대조하나 **스크립트 이름으로 세므로** 같은 스크립트를 쓰는 단계는
+  강제하지 못한다(6·7단계가 그랬다). 시험이 대신 지킨다.
 - 규칙 문장을 넣고 싶어지면 **절 번호로 대체**한다.
+
+### 5.1 변경 계약이 거는 자리
+
+| 규칙 | 언제 | 무엇을 보라 하나 |
+|---|---|---|
+| `doc-system-axis-to-skill` | 체계의 **배치 판정 축**을 고쳤을 때 | `doc-place` · `doc-work` |
+| `checker-to-skill` | **검사 묶음**이 바뀌었을 때 | `doc-verify` · `doc-work` |
+
+정본은 [`change_contract.yaml`](../../../change_contract.yaml) 이다. 여기 옮겨 적지 않는다.
 
 ---
 

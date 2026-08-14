@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-01
+updated: 2026-08-14
 status: draft
 source:
   - documents/System_Design/skill_layer_design.md
@@ -37,14 +37,29 @@ Pandoc 마크다운 덱의 슬라이드 분량을 맞추는 **독립 도구**다
 
 ---
 
-## 2. 현재 구조 (2026-08-01)
+## 2. 현재 구조
 
 ```text
-skills/pandoc-slide-optimizer/SKILL.md      절차 (Version 8)
-scripts/optimize_slides.py                  구현
+skills/pandoc-slide-optimizer/
+├─ SKILL.md                     절차 (Version 8)
+└─ scripts/optimize_slides.py   🔴 «이 스킬 안» 이다 — 저장소 scripts/ 가 아니다
 ```
 
 **사용법은 `SKILL.md` 가 정본이다.**
+
+### 2.1 이 저장소에서 **전용 엔진**을 가진 둘 중 하나다
+
+[`SDD`](../../../System_Design/skill_layer_design.md) §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
+문서 체계와 무관한 독립 도구라 저장소 `scripts/` 로 올릴 이유가 없다.
+
+| 무엇 | 이 스킬 |
+|---|---|
+| 엔진 자리 | **skill 안** `scripts/` |
+| 쓰는 쪽 | 이 스킬만 |
+| `version:` | **`8.0.0`** — 열 중 유일하게 올라가 있다 |
+
+**종전 표기가 `scripts/optimize_slides.py` 였다**(2026-08-14 정정).
+저장소 `scripts/` 로 읽혀 **엔진이 어디 사는지가 뒤집혔다.**
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-09
+updated: 2026-08-14
 status: draft
 source:
   - documents/System_Design/skill_layer_design.md
@@ -38,6 +38,28 @@ source:
 | `wiki-consult` | 그 아카이브를 **읽기 전용**으로 조회 |
 
 **셋 다 「이 저장소 밖의 저장소」를 다룬다.** 문서 절차 묶음과 `boundary` 가 다르다.
+
+### 1.1 현재 구조 — 🔴 엔진이 이 저장소에 없다
+
+```text
+skills/
+├─ subtree-absorb/SKILL.md          git 명령만 쓴다 — 엔진 없음
+├─ wiki-compile/SKILL.md            + references/pass-prompts.md
+└─ wiki-consult/SKILL.md            + references/consult-recipes.md
+```
+
+| 스킬 | 엔진 | 어디 |
+|---|---|---|
+| `subtree-absorb` | 없다 — `git subtree` 를 쓴다 | — |
+| `wiki-*` | `restore_wiki.py` · `sync_wiki.py` 등 | 🔴 **`Dev_Wiki` 저장소** |
+
+**이 묶음만 남의 저장소 도구를 부른다.**
+[`SDD`](../../../System_Design/skill_layer_design.md) §1.2 가 정한 두 자리
+(저장소 `scripts/` · skill 안 `scripts/`) **어느 쪽도 아니다.**
+
+- 결과: **이 저장소만으로 검증할 수 없다** — `Dev_Wiki` 가 있어야 한다.
+- 결과 2: 그 도구가 바뀌어도 **변경 계약도 신선도도 안 알린다.**
+- 조건: Pass A 가 2026-07-27 에 **동결**돼 지금은 값이 작다. 되살리면 다시 본다.
 
 ## 2. 왜 지금 여는가
 

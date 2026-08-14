@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-14 (132차)** **엔진이 어디 사는지가 설계에 없었다** — 스킬 층 SDD 를 실물로 채웠다: §1.1 구성 · **§1.2 엔진 위치**(공유 vs 전용) · §1.3 `version:` · §1.4 상한 없음 · §4 감시 · §5 정본 · `SR-32` **대상 확장** · Feature 셋 정정(`pandoc_slide` **엔진 경로 오기**) → [경위](../Works/skill_layer_fill/walkthrough.md)
+
 - **2026-08-14 (131차)** **붙이자마자 39건이 붉었다** — `check_all` **7단계**(작업공간 축) · 이 단계만 root 가 작업공간(`find_workspace`) · 🔴 **`done/` 은 검사에서 뺐다**(옮기면 링크가 깨지는 것이 필연 · `E3` 39 → 3) · 기준선 18건 · 예정 8 트리거에 **관측 방법** → [경위](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_76.md)
 
 - **2026-08-14 (130차)** **섞이는 것은 원인이 아니라 결과였다** — handoff 규칙 공백 넷 중 셋을 메웠다: 체계 §1.4 **승격 의무**·활성 파일 갈래 · `templates.md` 작성예시 · `H4` 「새로 썼나」 · `H1` 14일 알림(실물 31일·15일) · `ADR-DS-0011` §1.1 **쓰기 격리** 덧붙임 → [경위](../Works/handoff_rule_gaps/walkthrough.md)

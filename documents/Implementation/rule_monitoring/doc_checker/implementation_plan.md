@@ -561,6 +561,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-14 (5차)** — 검사 **`D6`**(닫힌 예정 번호 · 체계 `v8.44` · [Phase 69](Work_Task/phase_69.md)).
+  **`D5` 와 같은 길이다** — `check_project_task()` 순회에 얹었고 새 기준선 파일이 없다.
+  🔴 **이 검사는 «범위»가 전부다** — 같은 판정을 저장소 전체에 걸면 **48건**이 뜨고
+  대부분이 *"예정 9 를 닫았다"* 꼴의 역사 서술이라 쓸 수 없다.
+  §1·§2 는 **앞을 보는 구역**이라 거기 죽은 번호는 거의 언제나 결함이다.
+  조율은 [`Works/queue_reference_integrity`](../../../Works/queue_reference_integrity/walkthrough.md) 가 갖는다.
+
 - **2026-08-13 (4차)** — **§8 신설·완료** — 검사 `D5`(완료 등재의 경위 · 예정 37 · [Phase 66](Work_Task/phase_66.md)).
   **새 순회도 새 기준선도 만들지 않았다** — `_completed_archive()` 가 이미 항목을 돌고,
   경고 래칫이 *"이번에 늘었나"* 를 이미 판정한다. 새로 쓴 것은 **판정 한 덩어리**뿐이다.

@@ -148,6 +148,40 @@ class TestClosedWhileRunning(unittest.TestCase):
             self.assertNotIn("W11", found)
 
 
+class TestDeadQueueReference(unittest.TestCase):
+    """`D6` — §1·§2 가 «닫힌» 예정 번호를 가리킨다 (2026-08-14).
+
+    🔴 침묵 쪽이 더 중요하다. §3 완료에는 죽은 번호가 **정상으로** 쌓이므로
+       거기서 뜨면 저장소가 통째로 붉어진다(실측: 저장소 전체 48건 중 대부분).
+    """
+
+    HEAD = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n"
+    QUEUE = "\n## 2. 예정\n\n| 우선 | 항목 | 차단 |\n|---|---|---|\n| 14 | 살아 있다 | 없음 |\n"
+
+    def _run(self, body: str) -> list[str]:
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", body, type_="log")
+            return codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+
+    def test_dead_number_in_queue_is_caught(self):
+        body = self.HEAD + self.QUEUE + "| 20 | 예정 6 과 같은 방식 | 없음 |\n"
+        self.assertIn("D6", self._run(body))
+
+    def test_live_number_is_silent(self):
+        body = self.HEAD + self.QUEUE + "| 20 | 예정 14 를 따른다 | 없음 |\n"
+        self.assertNotIn("D6", self._run(body))
+
+    def test_running_section_is_checked(self):
+        body = self.HEAD + "| 무엇 | 예정 6 잔여 | [x](Work_Task.md) |\n" + self.QUEUE
+        self.assertIn("D6", self._run(body))
+
+    def test_completed_section_is_silent(self):
+        """🔴 판정선 — §3 완료의 죽은 번호는 «그때의 사실» 이다."""
+        body = (self.HEAD + self.QUEUE
+                + "\n## 3. 완료\n\n- **2026-08-14 (99차)** 예정 6 닫음 [경위](x.md)\n")
+        self.assertNotIn("D6", self._run(body))
+
+
 class TestProjectTaskFolder(unittest.TestCase):
     """`Project_Task` 가 «폴더로 나뉘어도» 세 검사가 온전한가 (2026-08-08 · 체계 §3.14).
 

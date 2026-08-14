@@ -83,6 +83,7 @@ skills/
 | 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](Work_Task/phase_02.md) |
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) |
 | 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](Work_Task/phase_03.md) |
+| 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](Work_Task/phase_04.md) |
 
 **2026-08-01 항목이 이 폴더가 생긴 이유다.** 스킬을 고쳤는데 적을 자리가 없어
 **감시 층 폴더에 얹었다.** 앞으로 같은 변경은 여기 적는다.

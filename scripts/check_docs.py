@@ -669,8 +669,34 @@ def _closed_while_running(root: Path, docs_dir: Path,
     return out
 
 
+QUEUE_ROW = re.compile(r"^\|\s*\**(\d+)\**\s*\|")     # §2 예정 표의 «첫 칸» = 항목 번호
+QUEUE_REF = re.compile(r"예정 (\d+)")
+
+
+def _live_queue_numbers(lines: list[str]) -> set[str]:
+    """§2 예정 표에 «지금 살아 있는» 항목 번호 (D6 · 2026-08-14).
+
+    🔴 §2 안의 표 행만 센다 — §1·§3 에도 표가 있어 절을 안 가르면 섞인다.
+    """
+    live: set[str] = set()
+    sec = 0
+    for line in lines:
+        m = TASK_SECTION.match(line)
+        if m:
+            sec = int(m.group(1))
+            continue
+        if line.startswith("## "):
+            sec = 0
+            continue
+        if sec == 2:
+            r = QUEUE_ROW.match(line)
+            if r:
+                live.add(r.group(1))
+    return live
+
+
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
-    """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23).
+    """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23) · D6 죽은 예정 참조.
 
     절마다 형태가 정해져 있다 — §1 표만 · §2 표만 · §3 날짜 목록만.
     🔴 §1 에 날짜 목록이 있으면 «완료인데 진행 중에 있는» 항목이 생긴다.
@@ -686,6 +712,9 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
     out: list[Finding] = []
     doc = load(path, root)
     sec = 0
+    # 🔴 D6 — «닫힌 번호를 가리키는가». 새 순회를 만들지 않고 아래 순회에 얹는다(D5 와 같다).
+    #    §3 완료는 보지 않는다 — 거기 죽은 번호는 «그때의 사실» 이라 정상이다.
+    live = _live_queue_numbers(doc.lines)
     # 🔴 진입점만 본다 (2026-08-08). 아카이브는 절 구조가 없는 «완료 목록» 이라
     #    §1·§2 규칙이 성립하지 않는다. 항목 길이·링크는 아래 completed_archive_findings 가 본다.
     for i, line in enumerate(doc.lines, 1):
@@ -695,6 +724,14 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
         if m:
             sec = int(m.group(1))
             continue
+        if sec in (1, 2):
+            dead = sorted({n for n in QUEUE_REF.findall(line) if n not in live}, key=int)
+            if dead:
+                out.append(Finding(
+                    "D6", rel, i,
+                    "닫힌 예정 번호를 가리킨다 — " + " · ".join(f"예정 {n}" for n in dead),
+                    "지시형이면 살아 있는 항목으로 고치고, 역사 서술이면 "
+                    "«어디로 갔는지»(§3 완료·경위 문서)를 함께 링크한다"))
         if line.startswith("## "):
             # 🔴 번호 없는 `##`(변경이력·용어 요약표)에서 구역을 «닫는다».
             #    닫지 않으면 마지막 번호가 그대로 이어져 변경이력 항목이
@@ -1441,7 +1478,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3", "D4", "D5"]
+              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1458,6 +1495,7 @@ CODE_DESC = {
     "D3": "검사 코드가 전수 목록에서 빠졌다",
     "D4": "check_all 단계가 skill 절에서 빠졌다",
     "D5": "완료 등재가 «경위» 를 가리키지 않는다",
+    "D6": "닫힌 예정 번호를 가리킨다",
 }
 
 

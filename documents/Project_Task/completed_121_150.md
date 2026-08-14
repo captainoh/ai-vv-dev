@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-14 (128차)** **skill 을 안 불러서가 아니라 skill 이 낡아서 났다** — 예정 25: `Works/skill_staleness_analysis` 를 지우고 유일본 **넷**을 `Analysis` §10 으로 흡수 · 🔴 **규칙은 정본에 나흘 전부터 있었고 skill 에는 23분 뒤에 들어왔다** → [경위](../Analysis/skill_staleness_feasibility.md)
+
 - **2026-08-14 (127차)** **이름이 만든 가설이 전부 빗나갔다** — `Works/` 배치 전수 판정: **56개**를 세 질문으로 판정 · 🟢 **삭제 후보 0건**(여섯이 대응 Feature 신설 «이전») · 별건 1건 예정 25 등재 → [경위](../Works/works_placement_audit/walkthrough.md)
 
 - **2026-08-14 (126차)** **분모를 도구가 정하게 두면 조용히 틀린다** — walkthrough `status` 통일: **14건** → `closed` · 체계 §4.2.1 「선택」 명시 · 예정 24 등재 · 🔴 **`^` 앵커가 코드블록도 세어 없는 대상 1건을 더했다** → [경위](../Works/walkthrough_status_unify/walkthrough.md)

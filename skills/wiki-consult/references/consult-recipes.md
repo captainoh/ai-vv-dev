@@ -1,3 +1,9 @@
+---
+type: reference
+updated: 2026-06-19
+status: reviewed
+---
+
 # wiki-consult 질의 레시피
 
 작업 유형별 검색어와 진입 노트 패턴. (Vault = `Dev_Wiki/wiki`)

@@ -351,6 +351,7 @@ main()                                            PostToolUse 마다
   ├─ tool_input.file_path 를 꺼낸다               없으면 exit 0
   ├─ 확장자가 .md 이고 실재하는가                  아니면 exit 0
   ├─ find_root(target)                           문서 루트를 거슬러 찾는다
+  │     감시 트리(documents · skills) 밖이면 None → exit 0
   ├─ is_new 판정 = is_tracked(...) is False
   │                and not already_touched(...)   ← 두 조건의 «곱»이다
   ├─ check_docs.run_one(root, target, th, is_new) ← 문서 단위 검사만

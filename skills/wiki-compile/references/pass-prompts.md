@@ -1,3 +1,9 @@
+---
+type: reference
+updated: 2026-06-19
+status: reviewed
+---
+
 # Pass A / Pass B System Prompt (운영본)
 
 Dev_Wiki LLM Wiki 컴파일의 LLM 단계 프롬프트. 설계 출처: `Dev_Wiki/documents/architecture_design/04_위키_작성_규칙.md`, `08_보강_필요성_분석_및_제안.md` §3. 규칙이 충돌하면 04 문서가 우선.

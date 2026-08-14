@@ -68,6 +68,8 @@ REQUIRED_FM = ("type", "updated", "status")
 #   name·description·version 이 그 규격이다. type·updated·status 를 요구하면
 #   🔴 «CLI 가 못 읽는 것» 을 강요하게 된다 — 규격이 둘인 것이지 위반이 아니다.
 #   실측: --docs skills 에서 F1 33 + F3 30 = 오탐 63건(전체의 45%).
+#   🔴 면제는 «파일 이름» 이다 — 폴더로 넓히면 `references/` 아래가 통째로 침묵한다.
+#      2026-08-14 에 넓히려다 그 시험(`test_sibling_md_is_not_exempt`)에 걸려 되돌렸다.
 SKILL_FILE = "SKILL.md"
 
 # ── 체계 §4.2 frontmatter 필드 전체 목록 (F3) ──────────────────

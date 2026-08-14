@@ -1,3 +1,9 @@
+---
+type: reference
+updated: 2026-06-13
+status: reviewed
+---
+
 # skills/
 
 본인 소유 스킬의 **단일 원본**. 각 스킬은 하위 폴더 1개.

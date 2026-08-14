@@ -81,6 +81,9 @@ source:
 **계획된 Phase 는 없다.** 셋을 고칠 일이 생길 때 `Work_Task.md` 에 더한다.
 **앞으로 할 일을 지어내 적지 않는다.**
 
+**2026-08-14 — 셋의 표기를 정리했다**(`W9`·`W2` · 기호 정의 한 줄). 내용은 그대로다.
+경위는 [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) 이 갖는다.
+
 ---
 
 ## 변경이력

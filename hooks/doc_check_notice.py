@@ -49,8 +49,21 @@ except Exception as e:                                        # 검사기를 못
 WATCHED_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 DOCS_DIR = "documents"
 
+# 🔴 이 hook 이 보는 «트리» — `check_all` 이 검사하는 축과 같아야 한다 (2026-08-14).
+#    `skills/` 를 넣기 전에는 그 트리를 고치는 동안 되먹임이 «한 번도» 없었고,
+#    그래서 경고가 2026-08-08 81건 → 08-13 92건으로 늘었다(예정 14(d)).
+#    다른 저장소에는 `skills/` 가 없어 동작이 그대로다(2026-08-14 실측 5곳).
+WATCHED_TREES = (DOCS_DIR, "skills")
+
 # 되먹일 코드 — 위 docstring 의 판단을 여기 한 곳에 둔다
-FEEDBACK_PREFIX = ("E", "F", "L")
+#
+# 🔴 `W9` 는 2026-08-14 에 «신설 문서만» 에서 «전부» 로 올렸다 (예정 14(d)).
+#    W 계열을 삼키는 근거는 *"밀도·문체는 그 순간에 고칠 것이 아니다"* 인데
+#    `W9`(색 원이 줄 머리에)는 밀도가 아니라 **원 하나를 지우면 끝나는 것**이다.
+#    올릴 수 있게 된 조건은 «누적이 0» 이다 — 같은 날 두 축을 다 비웠다
+#    (`documents/` 31 · `skills/` 54). 누적이 남아 있으면 편집마다 그것이 먼저
+#    쏟아져 곧 무시된다(체계 §6). **다시 쌓이면 이 값을 내리는 것이 아니라 비운다.**
+FEEDBACK_PREFIX = ("E", "F", "L", "W9")
 
 # 🔴 신설일 때만 더 내는 것 (2026-08-06 · SDD §3.7).
 #    평소에는 W* 를 통째로 삼키지만, 방금 만든 문서는 셋이 다르다 —
@@ -59,16 +72,30 @@ FEEDBACK_PREFIX = ("E", "F", "L")
 #    (3) 저장소에 W9 27건·W2 29건이 이미 있어 새것이 기준선에 묻힌다
 #    W5~W7(밀도·폭)은 넣지 않는다 — 글을 다 쓴 뒤에야 판정이 뜻을 갖는다.
 #    R1(지칭어)도 뺐다 — 건수가 많아 한 번에 고치려다 문서 쓰기가 멈춘다.
+#    🔴 `W9` 는 2026-08-14 에 위 `FEEDBACK_PREFIX` 로 올라가 여기서는 «중복» 이다.
+#       그래도 남겨 둔다 — 이 묶음이 «신설일 때 더 본다» 는 판단의 기록이고,
+#       `W9` 를 되돌릴 때 이 줄까지 함께 지우면 신설 문서까지 조용해진다.
 NEW_DOC_EXTRA = ("W2", "W9")
 
 GIT_TIMEOUT = 5          # git 이 느려도 편집을 붙잡지 않는다
 
 
 def find_root(target: Path) -> Path | None:
-    """`documents/` 를 품은 가장 가까운 상위 디렉터리 = 그 프로젝트 루트."""
+    """`documents/` 를 품은 가장 가까운 상위 디렉터리 = 그 프로젝트 루트.
+
+    🔴 대상은 `documents/` «안» 만이 아니다 (2026-08-14) — `WATCHED_TREES` 에 든
+       트리면 받는다. 종전에는 이 함수가 `documents/` 밖을 전부 None 으로 돌려보내
+       **`skills/` 를 고치는 동안 되먹임이 한 번도 없었다.**
+       2026-08-13 에 `check_all` 이 `skills/` 축을 6단계로 넣었으므로
+       «검사하는 축» 과 «편집 순간에 말해 주는 축» 을 여기서 맞춘다.
+
+    루트 밖·감시 트리 밖은 여전히 None 이다 — 저장소 루트의 `README.md` 나
+    `install/*.md` 는 이 체계의 대상이 아니다.
+    """
     for d in target.parents:
-        if d.name == DOCS_DIR and (d.parent / DOCS_DIR).is_dir():
-            return d.parent
+        if (d / DOCS_DIR).is_dir():
+            head = target.relative_to(d).parts[0]
+            return d if head in WATCHED_TREES else None
     return None
 
 

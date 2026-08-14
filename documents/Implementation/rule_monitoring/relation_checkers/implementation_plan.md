@@ -24,10 +24,13 @@ source:
 
 ## 1. 지금 상태
 
-- 🟢 변경 계약 `check_change_contract.py` — 공통/고유 2층
-- 🟢 신선도 `check_doc_staleness.py` — 사다리 **3단**(추적·규격·거짓 신선)
-- 🟢 `STALE` 이 «`source:` 도 보라» 고 함께 말한다(v8.17)
-- ⬜ 2단 — 같은 문서 **N회 연속** 감지. **사건 트리거**로 남겼다
+- 변경 계약 `check_change_contract.py` — 공통/고유 2층
+- 신선도 `check_doc_staleness.py` — 사다리 **3단**(추적·규격·거짓 신선)
+- `STALE` 이 «`source:` 도 보라» 고 함께 말한다(v8.17)
+- 2단 — 같은 문서 **N회 연속** 감지. **사건 트리거**로 남겼다
+
+> **2026-08-14 — `change-contract` 스킬의 표기를 정리했다**(`W9`·`W2` · 기호 정의 한 줄).
+> 내용은 그대로다 → [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
 

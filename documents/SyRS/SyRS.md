@@ -1,6 +1,6 @@
 ---
 type: syrs
-updated: 2026-08-04
+updated: 2026-08-14
 status: draft
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -281,7 +281,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | --------------------- | :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **SR-30** 문서↔문서       | 🟢  | 변경 계약 층(2026-07-31 · 아래 §1.1 노트)                                                                                                                                     |
 | **SR-31** 코드 변경 알림    | 🟢  | `session_close_notice.py --mode stop`(되먹임 · [SDD](../System_Design/rule_monitoring_design.md) §3.4).  **검증 둘 다 통과** — 침묵은 합성 시험 7종, **도달은 2026-08-04 실동작 확인**(아래 노트) |
-| **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) — **답변은 `SR-39` 가 갖는다** |
+| **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) — **답변은 `SR-39` 가 갖는다**.<br>**셋째 검증(「늘었는지 알 수 있는가」)은 `H8` 이 이행한다**(2026-08-14 · [SDD](../System_Design/rule_monitoring_design.md) §3.9) — `Project_Task` 몫만, 마감 시점에 되먹인다. 🔴 **착수 동기는 `SR-41` 이었으나 재는 것이 규격이라 여기로 왔다** |
 | **SR-33** 작업 순서       | 🟢  | `session_close_notice.py` — **`H3` 발화에 흡수**(2026-08-04 · [SDD](../System_Design/rule_monitoring_design.md) §3.3)                                                     |
 | **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · 수동). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트                                                                                       |
 | **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md)                                                                                             |

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-08-06
+updated: 2026-08-14
 status: reviewed
 ---
 
@@ -30,7 +30,7 @@ status: reviewed
 |---|---|---|
 | `SR-30` 문서 사이의 연쇄 | **§4** (+§1 끝·§2.1) | `check_change_contract.py` · 공통 규칙 |
 | `SR-31` 코드 변경 «환기» | **§3.4** | `session_close_notice.py --mode stop` — **되먹임**(08-04) |
-| `SR-32` 문서 규격 이탈 | **§2** 검사기 · **§5** | `check_docs.py` — 답변은 `SR-39` 가 갖는다 |
+| `SR-32` 문서 규격 이탈 | **§2** 검사기 · **§5** · **§3.9** | `check_docs.py` · **`H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 `SR-39` 가 갖는다 |
 | `SR-27` 미차단 · `SR-28` C 범주 비움 | **§2** · **§1** | (boundary — 만들지 않은 것) |
 | `SR-33` 작업 순서 | **§3.3** | `session_close_notice.py` — **`H3` 에 흡수**(08-04) |
 | `SR-34` 관련 파일 짚기 | **§4.2** | `check_doc_staleness.py` — **1단(수동)** |
@@ -67,7 +67,7 @@ documents/System_Design/
     ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기
     ├─ 03a_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
     ├─ 03b_hook_answer.md    §3.2            hook H5 — 답변 검사기
-    ├─ 03c_hook_code.md      §3.3 · §3.4 · §3.8  hook H3 · H7 — Stop 시점의 두 판정
+    ├─ 03c_hook_code.md      §3.3·§3.4·§3.8·§3.9 hook H3·H7·H8 — Stop 시점의 세 판정
     ├─ 03d_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
     ├─ 04_relation.md        §4              관계 검사기 — 변경 계약 · 신선도
     ├─ 05_thresholds.md      §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
@@ -85,7 +85,7 @@ documents/System_Design/
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 | [02_overview](rule_monitoring/02_overview.md) |
 | §3.1·§3.7 | `hook H2` — 문서 규격과 신설 환기 | [03a_hook_doc](rule_monitoring/03a_hook_doc.md) |
 | §3.2 | `hook H5` — 답변 가독성 | [03b_hook_answer](rule_monitoring/03b_hook_answer.md) |
-| §3.3·§3.4·§3.8 | `hook H3`·`H7` — `Stop` 시점의 두 판정 | [03c_hook_code](rule_monitoring/03c_hook_code.md) |
+| §3.3·§3.4·§3.8·§3.9 | `hook H3`·`H7`·`H8` — `Stop` 시점의 세 판정 | [03c_hook_code](rule_monitoring/03c_hook_code.md) |
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [03d_hook_session](rule_monitoring/03d_hook_session.md) |
 | §4 | 변경 계약 · 신선도 추적 | [04_relation](rule_monitoring/04_relation.md) |
 | §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [05_thresholds](rule_monitoring/05_thresholds.md) |
@@ -101,12 +101,18 @@ documents/System_Design/
 | `SDD §3.1` + `§3.7` | **같은 `hook H2`** — 뒤가 앞의 확장이다 |
 | `SDD §3.3` + `§3.4` | **같은 `hook H3`** — 앞이 뒤에 흡수됐다 |
 | `SDD §3.8` | **같은 `mode_stop`** — `H7` 은 `H3` 옆에 산다(2026-08-08) |
+| `SDD §3.9` | **같은 `mode_stop`** — `H8` 도 그렇다(2026-08-14). 🔴 **요구는 `SR-32` 로 갈린다** |
 
 > **`§3.8` 이 `03c` 에 있는 것이 어색해 보인다** — 다루는 것은 「코드」가 아니라 「문서 배치」다.
 > 그래도 여기 둔 근거는 **경계를 실물로 잡는다**는 이 표의 기준 그대로다 —
 > `H7` 은 `H3` 과 **같은 스크립트 · 같은 `Stop` · 같은 `mode_stop` 함수** 안에 있다.
 > **둘은 문턱이 «독립» 이다** — `H3` 은 문서 아닌 편집이 있어야 돌지만
 > `H7` 은 문서만 고친 턴에도 돌아야 한다. 한 함수에 있다고 한 조건이 아니다.
+
+> **`§3.9`(`H8`)는 한 걸음 더 어색하다** — 이행하는 요구가 옆의 둘과 «다르다»(`SR-32`).
+> 그래도 같은 파일에 두는 근거는 같다 — **경계를 요구가 아니라 실물로 잡는다.**
+> `H8` 은 `H7` 과 **같은 `mode_stop` 안에서 같은 대화 기록을 읽고** 이어서 판정한다.
+> 요구로 갈라 `02_overview` 로 옮기면 **한 함수가 두 파일에 설명된다.**
 
 번호 순으로 자르면 이 둘이 각각 두 파일로 **찢어진다.**
 `SDD §3.7` 이 *"침묵하는 자리 — `SDD §3.1` 의 여섯에 둘을 더한다"* 로 명시적으로 잇고 있다.

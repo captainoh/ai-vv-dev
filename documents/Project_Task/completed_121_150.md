@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-14 (127차)** **이름이 만든 가설이 전부 빗나갔다** — `Works/` 배치 전수 판정: **56개**를 세 질문으로 판정 · 🟢 **삭제 후보 0건**(여섯이 대응 Feature 신설 «이전») · 별건 1건 예정 25 등재 → [경위](../Works/works_placement_audit/walkthrough.md)
+
 - **2026-08-14 (126차)** **분모를 도구가 정하게 두면 조용히 틀린다** — walkthrough `status` 통일: **14건** → `closed` · 체계 §4.2.1 「선택」 명시 · 예정 24 등재 · 🔴 **`^` 앵커가 코드블록도 세어 없는 대상 1건을 더했다** → [경위](../Works/walkthrough_status_unify/walkthrough.md)
 
 - **2026-08-14 (125차)** **템플릿이 틀리면 오류가 곱해진다** — walkthrough `type` 정합성: `type` **7건** 정정 · `templates.md` 원인 제거 · **검사 `L4` 신설**(파일명 ↔ type) · 🔴 **V4 가 분모 오류를 잡았다** → [경위](../Works/walkthrough_type_integrity/walkthrough.md)

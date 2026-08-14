@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-14 (125차)** **템플릿이 틀리면 오류가 곱해진다** — walkthrough `type` 정합성: `type` **7건** 정정 · `templates.md` 원인 제거 · **검사 `L4` 신설**(파일명 ↔ type) · 🔴 **V4 가 분모 오류를 잡았다** → [경위](../Works/walkthrough_type_integrity/walkthrough.md)
+
 - **2026-08-14 (124차)** **「밟았는가」를 묻고 「결과가 남았는가」를 재고 있었다** — 마감 이행 감시(예정 20(e)): **`H8` 신설** · `H7` 개수 판정 · 변경 계약 `content_re` → [경위](../Works/closing_enforcement/walkthrough.md)
 
 - **2026-08-14 (123차)** **성격으로 자르니 번호가 이미 맞아 있었다** — 체계 §3 3분할(예정 23 · **v8.46**): 입구 **8%** · 사슬 **32%** · 사슬 밖 **67%** · 🔴 **추출을 먼저 재고 기각** — 근거 70줄이 48덩어리(평균 1.5줄)라 12줄 이상이 **0개** · 재번호 안 함(지칭 **730건**, 박제 466) · **코드 0줄** → [경위](../Implementation/documentation_system/Work_Task/phase_11.md)

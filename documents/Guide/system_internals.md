@@ -169,7 +169,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | **E** 오류 | `E1`~`E3` | 렌더가 깨진다 — 표·코드펜스·링크 |
 | **F** frontmatter | `F1`~`F4` | 누락 · `status` · 필드 · `type` |
 | **W** 경고 | `W1`~`W11` | 서식 · 폭 · 밀도 · 이름 · `Project_Task` 양식 |
-| **L** 배치 | `L1`~`L3` | `type` ↔ 폴더 · 상위 링크 · 정정 배너 |
+| **L** 배치 | `L1`~`L4` | `type` ↔ 폴더 · 상위 링크 · 정정 배너 · **파일명 ↔ `type`** |
 | **R** 참조 | `R1`·`R2` | 지칭어 표지 · 없는 절 가리키기 |
 | **D** 대조 | `D1`~`D6` | 빈 폴더 · 작업 문서 3종 · 검사 코드 전수 · `check_all` 단계 · 완료 등재의 경위 · **닫힌 예정 번호** |
 
@@ -411,7 +411,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 - **신설 문서에는 `W2` 를 더 낸다** — 방금 쓴 줄이라 그 자리에서 3초면 고친다
 - 삼킨 것은 *"모아 보려면 `doc-verify`"* 로 안내한다
 
-#### `run_one()` 이 도는 검사 — 열둘
+#### `run_one()` 이 도는 검사 — 열셋
 
 ```text
 check_fence      코드펜스가 닫혔나            E2
@@ -420,6 +420,7 @@ check_links      상대 링크가 살아 있나         E3
 check_ambiguous  모호 폭 문자                 W2
 check_frontmatter                            F1~F4
 check_placement  type ↔ 폴더                  L1
+check_filename_type 파일명 ↔ type           L4
 check_upstream   상위 링크 표기               L2
 check_readability 볼드 밀도 · 폭 · 표 열 수    W5·W6·W7
 check_references 지칭어 표지                  R1

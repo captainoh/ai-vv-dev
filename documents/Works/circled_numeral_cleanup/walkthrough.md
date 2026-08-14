@@ -1,5 +1,5 @@
 ---
-type: plan
+type: report
 updated: 2026-08-14
 status: closed
 ---

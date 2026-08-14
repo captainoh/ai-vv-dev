@@ -775,3 +775,43 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFilenameType(Base):
+    """`L4` 파일명 ↔ type — `L1` 이 «폴더» 로만 보는 자리를 «이름» 으로 좁힌다.
+
+    계기(2026-08-14): `templates.md` 의 walkthrough 예시가 `type: plan` 이라
+    **하루에 6건이 같은 값으로 복제**됐다. `L1` 은 `Works` 가 넷을 다 받아 못 잡았다.
+    """
+
+    def test_walkthrough_with_plan_is_caught(self):
+        self.assertIn("L4", self.find(
+            "본문\n", rel="documents/Works/x/walkthrough.md", type_="plan"))
+
+    def test_walkthrough_with_report_is_clean(self):
+        self.assertNotIn("L4", self.find(
+            "본문\n", rel="documents/Works/x/walkthrough.md", type_="report"))
+
+    def test_plan_and_task_keep_their_own_names(self):
+        """형제 둘은 규격이 다르다 — 한 값으로 뭉뚱그리면 106건이 오탐이 된다."""
+        self.assertNotIn("L4", self.find(
+            "본문\n", rel="documents/Works/x/implementation_plan.md", type_="plan"))
+        self.assertNotIn("L4", self.find(
+            "본문\n", rel="documents/Works/x/Work_Task.md", type_="log"))
+        self.assertIn("L4", self.find(
+            "본문\n", rel="documents/Works/x/Work_Task.md", type_="plan"))
+
+    def test_unknown_filename_is_not_judged(self):
+        """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §4.5.5)."""
+        self.assertNotIn("L4", self.find(
+            "본문\n", rel="documents/Works/x/notes.md", type_="report"))
+
+    def test_walkthrough_outside_works_is_exempt(self):
+        """🔴 `Implementation/` 아래는 «면제» 다 — 고치면 `L1` 이 걸린다.
+
+        `FOLDER_TYPES["Implementation"]` 이 `{plan, log}` 라 `report` 로 바꾸는 순간
+        두 검사가 **서로 반대를 요구**한다. 실측(2026-08-14 `triangle_game`): 9건.
+        그 배치가 옳은가는 다른 판단이므로 여기서는 손대지 않는다.
+        """
+        self.assertNotIn("L4", self.find(
+            "본문\n", rel="documents/Implementation/A/f/walkthrough.md", type_="plan"))

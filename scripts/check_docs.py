@@ -138,6 +138,28 @@ FOLDER_TYPES = {
 }
 ROOT_TYPES = {"moc", "log", "reference", "guide"}
 
+# L4 파일명 ↔ type (체계 §4.2.2) — `L1` 이 «폴더» 로만 보는 자리를 «이름» 으로 좁힌다.
+#   🔴 «좁게 시작한다»(체계 §4.5.5) — 이름이 규격으로 «고정된» 셋만 본다.
+#      그 밖의 파일은 키가 없어 그대로 통과한다.
+#   근거 실측(2026-08-14 · 6개 저장소):
+#      implementation_plan.md  plan   53/53
+#      Work_Task.md            log    53/53
+#      walkthrough.md          report 46 + 예외 7 (plan 6 · log 1)
+#   그 예외 7건이 이 검사를 만든 계기다 — templates.md 가 `plan` 을 예시로 갖고 있어
+#   하루에 6건이 복제됐다. `L1` 은 Works 가 넷을 다 받으므로 잡지 못했다.
+FILENAME_TYPES = {
+    "implementation_plan.md": {"plan"},
+    "Work_Task.md": {"log"},
+    "walkthrough.md": {"report"},
+}
+# 🔴 `walkthrough.md` 만 «Works/ 안» 으로 한정한다 (2026-08-14 · V4 가 잡았다).
+#    `Implementation/` 아래에도 그 이름이 실재하고(triangle_game 9건),
+#    그쪽은 `report` 로 바꿀 수 «없다» — FOLDER_TYPES["Implementation"] 이 {plan, log} 라
+#    고치는 순간 `L1` 이 걸린다. 두 검사가 서로 반대를 요구하게 된다.
+#    그 배치가 옳은가는 «다른 판단» 이다(체계는 Implementation 을 2종으로 규정한다).
+#    여기서는 좁게 간다(체계 §4.5.5) — 규격이 확정된 `Works/` 만 본다.
+FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
+
 # 작업공간 단위 문서 (체계 §1.4) — 프로젝트의 documents/ 밖에 있다.
 #   `python check_docs.py --root <작업공간> --docs session_handoff` 로 따로 돌린다.
 WORKSPACE_DOC_DIR = "session_handoff"
@@ -464,6 +486,28 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
                                "status: corrected 인데 정정 배너가 없다",
                                "본문 앞 25행 안에 '> … 정정 …' 배너를 둔다 — 체계 §5.3"))
     return out
+
+
+def check_filename_type(doc: Doc) -> list[Finding]:
+    """L4 파일명 ↔ type 불일치 (체계 §4.2.2).
+
+    `L1` 과 «축이 다르다» — 저쪽은 폴더, 이쪽은 이름이다.
+    한 함수에 합치면 어느 축에서 걸렸는지 출력으로 갈리지 않는다.
+    """
+    allowed = FILENAME_TYPES.get(doc.name)
+    if not allowed:
+        return []                       # 이름이 규격에 없으면 판정하지 않는다
+    if doc.name in FILENAME_TYPES_WORKS_ONLY and "Works" not in doc.rel.split("/"):
+        return []                       # 위 주석 — `L1` 과 충돌하는 자리를 뺀다
+    t = doc.frontmatter.get("type", "")
+    if not t or t == "stub":            # stub 은 어디에나 놓인다 (체계 §4.10)
+        return []
+    if t in allowed:
+        return []
+    want = " · ".join(sorted(allowed))
+    return [Finding("L4", doc.rel, 1,
+                    f"파일명이 `{doc.name}` 인데 type 이 `{t}` 이다",
+                    f"이 이름은 `{want}` 가 규격이다 — 체계 §4.2.2")]
 
 
 def check_placement(doc: Doc) -> list[Finding]:
@@ -1446,6 +1490,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_ambiguous(doc)
     out += check_frontmatter(doc)
     out += check_placement(doc)
+    out += check_filename_type(doc)
     out += check_upstream(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
@@ -1472,6 +1517,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_ambiguous(doc)
         findings += check_frontmatter(doc)
         findings += check_placement(doc)
+        findings += check_filename_type(doc)
         findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
@@ -1489,7 +1535,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1501,6 +1547,7 @@ CODE_DESC = {
     "W10": "파일명·폴더명이 영문이 아니다",
     "W11": "진행 중인데 그 작업이 끝나 있다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
+    "L4": "파일명 ↔ type 불일치",
     "R1": "표지 없는 지칭어", "R2": "가리키는 절이 그 문서에 없다",
     "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
     "D3": "검사 코드가 전수 목록에서 빠졌다",

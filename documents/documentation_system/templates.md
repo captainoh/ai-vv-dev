@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-07
+updated: 2026-08-14
 status: reviewed
 source:
   - documents/documentation_system/03_documents.md
@@ -523,11 +523,17 @@ status: draft
 
 **완료 보고(`walkthrough.md`) — 박제**
 
+> **`type` 은 `report` 다** — 2026-08-14 까지 이 예시가 `plan` 이었고,
+> 그것을 따라 하루에 **6건**이 같은 값으로 만들어졌다.
+> `plan` 은 체계 §4.2.2 가 *"`status: closed` 로 갱신/박제를 가른다"* 고 정의한 값인데,
+> walkthrough 는 **처음부터 박제**라 그 가름이 필요 없다.
+> 지금은 **검사 `L4`** 가 이 자리를 본다.
+
 ````markdown
 ---
-type: plan
+type: report
 updated: 2026-07-27
-status: reviewed
+status: closed
 ---
 
 # 결과 보고 — 배포 스크립트 멱등성 확보

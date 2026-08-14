@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-06-14
-status: reviewed
+status: closed
 ---
 
 # pilot-agent 스킬 검증 결과 보고서

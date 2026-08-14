@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-07-30
-status: reviewed
+status: closed
 ---
 
 # 문서 체계 v7.12 — 완료 보고

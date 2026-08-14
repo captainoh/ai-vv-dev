@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-07-30
-status: reviewed
+status: closed
 ---
 
 # SDD 분해 — 완료 보고

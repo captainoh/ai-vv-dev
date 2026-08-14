@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-06
-status: reviewed
+status: closed
 ---
 
 # `type: index` 신설 — 완료 보고

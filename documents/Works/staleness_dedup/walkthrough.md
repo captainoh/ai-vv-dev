@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-03
-status: reviewed
+status: closed
 source:
   - documents/Works/staleness_dedup/implementation_plan.md
   - scripts/check_doc_staleness.py

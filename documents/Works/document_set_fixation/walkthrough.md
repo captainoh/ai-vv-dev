@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-02
-status: reviewed
+status: closed
 source:
   - documents/documentation_system.md
   - scripts/check_docs.py

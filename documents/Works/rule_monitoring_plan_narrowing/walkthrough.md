@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-06
-status: reviewed
+status: closed
 ---
 
 # Unit 계획서 좁히기 — 완료 보고

@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-06
-status: reviewed
+status: closed
 ---
 
 # 감시 층 Feature 분할 — 완료 보고

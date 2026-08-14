@@ -179,8 +179,19 @@ Part 2~. 본문
 | **`skeleton`**                           | **형식만 있고 내용 미작성**(§4.6.1)                | 사슬 문서(**W3 보고**) · `Work_Task`·`walkthrough`(**형식 골격 — 보고 안 함** · v7.23)                                      |
 | `accepted` \| `proposed` \| `superseded` | ADR 의 결정 상태(체계 §3.9)                     | `Decisions/`                                                                                                  |
 | `withdrawn`                              | 요구 철회 — **항목은 지우지 않는다**(체계 §3.1)         | `MRS`·`SyRS` 항목                                                                                               |
-| `closed`                                 | 종료된 작업·세션                                | `Works/` 종료 시 · `session_handoff`(체계 §1.4) — **부착 대상은 `type: plan`·`type: log`·`type: runbook` 만**(아래 §4.2.2) |
+| `closed`                                 | 종료된 작업·세션                                | `Works/` 종료 시 · `session_handoff`(체계 §1.4) — **의무는 `type: plan`·`type: log`·`type: runbook`**(아래 §4.2.2) · **`type: report` 는 선택**(아래) |
 | **`corrected`**                          | **박제 문서를 정정했다**(체계 §5.3) — 배너가 함께 있어야 한다 | 박제 문서 전부 · **L3 가 배너 누락을 잡는다**                                                                                |
+
+> **`type: report` 에 `closed` 는 «선택» 이다 (2026-08-14).**
+> 셋이 **의무**인 이유는 `closed` 로 박제와 갱신을 가르기 때문이다(§4.2.2 예외 표).
+> `report` 는 `type` 만으로 박제가 확정되므로(검사기 `LIFECYCLE` 표) 가를 것이 없다 —
+> 붙여도 판정이 바뀌지 않고, 안 붙여도 결함이 아니다.
+>
+> **그래도 값을 하나로 모으는 이유는 사람 비용이다.** 두 값이 섞이면 다음 사람이
+> 매번 어느 쪽이 맞나를 묻고, 답이 문서에 없으면 우세한 쪽을 복제한다.
+> 실측(2026-08-14): walkthrough 가 `closed` **29** : `reviewed` **14** 로 갈려 있었고
+> `closed` 로 모았다 — 관행이 우세하고 *"종료된 작업의 보고"* 라는 뜻에 맞는다.
+> 경위: [`Works/walkthrough_status_unify`](../Works/walkthrough_status_unify/walkthrough.md)
 
 > **여기 없는 값을 쓰지 않는다.** 검사기가 오탐을 내거나, 반대로 **모르는 값을 그냥 통과시킨다.**
 > 새 값이 필요하면 **이 표에 먼저 추가**하고 쓴다.

@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-10
-status: reviewed
+status: closed
 ---
 
 # 보고서 — markdownlint 표 스타일 고정

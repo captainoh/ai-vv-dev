@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-06-14
-status: reviewed
+status: closed
 ---
 
 # Subagent Review: stale 배포물 정리 누락 이슈

@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-07-27
-status: reviewed
+status: closed
 ---
 
 > 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**

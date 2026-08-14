@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-07-29
-status: reviewed
+status: closed
 ---
 
 # 결과 보고 — 문서 체계 절차의 skill 화

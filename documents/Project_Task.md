@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-08-14
+updated: 2026-08-15
 status: reviewed
 ---
 
@@ -43,7 +43,6 @@ status: reviewed
 | 25 | **`System_Design/` 공통 helper 층** — 보류 | **사건 트리거**: 두 Unit 이상에 걸치는 helper 가 **2건째** 생길 때.<br>현재 **0건** — `Deploy`·`Skills` 에 등재 없는 도구가 없다(2026-08-09 실측 · 코드 16개 전수).<br>🔴 **지금 만들면 빈 골격이다**(체계 §1.1). **이름도 그때 정한다** — `System_Design/` 최상위 패턴은 `<주제>_design.md` 인데 공통 helper 가 **SDD 인지 그 부속인지** 실물을 봐야 갈린다 → [`SDD §helper`](System_Design/rule_monitoring/06_helper.md) 「두 Unit 에 걸치는 것」 |
 | 32 | **`adapters/` 등 6계열에 `Implementation` 자리가 없다** — **사건 트리거** | **지금 열지 않는다** — 열면 빈 폴더가 된다(체계 §1.1).<br>**실측(2026-08-09)**: `adapters/` 는 코드 변경이 **2026-06-13 이 마지막**이고 `agents`·`commands`·`directives`·`overrides`·`packaging` 은 각 **1회**뿐이다.<br>**조건**: 그 계열을 **실제로 고칠 일이 생기면** 그때 `Deploy` 아래에 Feature 를 연다.<br>근거: [`Analysis`](Analysis/works_to_feature_mapping.md) — **살아 있는 산출물 중 자리 없는 것은 0건** |
 | 39 | **`pre-commit` 훅 도입** — 결정 대기 | **차단**: 사용자 결정 대기.<br>저장소 단위 검사(`check_all`)가 **값을 하는 유일한 자리**다 — 커밋 직전에 harness 이벤트가 없어 hook 이 대신하지 못한다(`doc-work` §2.7).<br>**마찰이 함께 온다** — 커밋마다 수 초가 붙고, 급할 때 `--no-verify` 로 우회하면 장치가 죽는다.<br>2026-08-13 재개 문서에서 이관했다 → [경위](Works/handoff_rule_gaps/walkthrough.md) |
-| 40 | **`pilot-hello` 를 `SKILL.md` 규격에서 «영구 면제»로 적을까** — 결정 대기 | **차단**: 사용자 결정 대기.<br>[`SDD`](System_Design/skill_layer_design.md) §1.1 이 본문에 셋(SSOT 배너·언제 부르나·용어 요약표)을 요구한다. `pilot-hello` 는 **471B · 16줄**이고 담을 용어가 없어 붙이면 파일이 두 배가 된다.<br>**「손댈 때 함께」가 아니라 «영구 면제»인지**가 물음이다 — 적어 두지 않으면 다음 사람이 같은 질문을 다시 한다.<br>🟢 **배너 넷은 이미 대상이 아니다**(`wiki-*`·`pandoc`·`pilot`) — §1.1 이 조건절이라 정본이 밖에 없으면 면제된다 → [경위](Works/skill_layer_fill/walkthrough.md) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 > 작업공간 것은 `session_handoff/` 가 안내한다(체계 §1.4).
@@ -59,7 +58,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **121~150차** | 2026-08-14 ~ | 12 | [completed_121_150](Project_Task/completed_121_150.md) |
+| **121~150차** | 2026-08-14 ~ | 13 | [completed_121_150](Project_Task/completed_121_150.md) |
 | 91~120차 | 2026-08-09 ~ 08-14 | 30 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |

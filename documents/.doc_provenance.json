@@ -44,18 +44,18 @@
     "profiles/": "79efa0055fdcd89cb0110c52f48e17a2e2fe9872c82dd0ad6b2b02cefeec6926"
   },
   "documents/Implementation/Skills/doc_procedure/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "e48707ed9145a1bf12e53180771a1c0a63930f205037939c21d7292426b9a8bf",
+    "documents/System_Design/skill_layer_design.md": "85a687127bc4c1a108076f8e0aac274341116be3d74b9e270ae33a728e4b2306",
     "skills/doc-work/SKILL.md": "827b621e84ed7ae6f85b7de72864502c50532a2682666cbd3211a489fce16b33",
     "skills/doc-verify/SKILL.md": "d16c405b4329007152b8388687a9776157ca037b1c284b649a7f17380c2fee60",
     "skills/doc-place/SKILL.md": "d233fdfe15c17780f9dd5a1fdc7ca7fde0c7f971a5b67c914489de8382981aef",
     "skills/doc-trace/SKILL.md": "9ad240a24c096c447247788b1b7d3257759f8e6863f6e4bdecab3409993325b1"
   },
   "documents/Implementation/Skills/pandoc_slide/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "e48707ed9145a1bf12e53180771a1c0a63930f205037939c21d7292426b9a8bf",
+    "documents/System_Design/skill_layer_design.md": "85a687127bc4c1a108076f8e0aac274341116be3d74b9e270ae33a728e4b2306",
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/Skills/repo_ops/implementation_plan.md": {
-    "documents/System_Design/skill_layer_design.md": "e48707ed9145a1bf12e53180771a1c0a63930f205037939c21d7292426b9a8bf",
+    "documents/System_Design/skill_layer_design.md": "85a687127bc4c1a108076f8e0aac274341116be3d74b9e270ae33a728e4b2306",
     "skills/subtree-absorb/SKILL.md": "50fd7d330d5c68e3513e9749ac81a77ba756877e90e1f9abdd328176b960d5e7",
     "skills/wiki-compile/SKILL.md": "c6feb5da9df4fbbae302d77153424a44845085be29cc94e2ed827072b4589f47",
     "skills/wiki-consult/SKILL.md": "6fadb7ed88308ae92f83c55bb207fcd3bc0e1c6c15629b0eae79d8dbd12117c4"
@@ -124,7 +124,7 @@
   "documents/System_Design/SDD_Top.md": {
     "documents/System_Design/typed_manifest_design.md": "58b02fb032c83f44959e83dad08f79eb825aa43b5160e0fc41cdf38438140911",
     "documents/System_Design/rule_monitoring_design.md": "1799d8c62e9faf0b2148d1500a54b484ac8f89533bbb22996c6508771b5d174f",
-    "documents/System_Design/skill_layer_design.md": "e48707ed9145a1bf12e53180771a1c0a63930f205037939c21d7292426b9a8bf",
+    "documents/System_Design/skill_layer_design.md": "85a687127bc4c1a108076f8e0aac274341116be3d74b9e270ae33a728e4b2306",
     "documents/System_Design/documentation_system_design.md": "681edfdb9894fb85d8cce0bfa56a127303267441e86066877598d3648147c2f9",
     "documents/SyRS/SyRS.md": "19efc46e6a51e6baa0417047cde1e184ded7d1d07d61c14d3c6a99d331de862c"
   },

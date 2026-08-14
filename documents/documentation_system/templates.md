@@ -4,6 +4,8 @@ updated: 2026-08-07
 status: reviewed
 source:
   - documents/documentation_system/03_documents.md
+  - documents/documentation_system/03a_chain.md
+  - documents/documentation_system/03b_non_chain.md
   - documents/documentation_system/04_format.md
 ---
 

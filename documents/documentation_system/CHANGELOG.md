@@ -18,12 +18,13 @@ status: reviewed
 > `python <ai_agent_skills>/scripts/gen_changelog_index.py --root <루트>` (`--check` 로 어긋남만 확인)
 >
 > **로그의 머리글 표에서 「대상」 행을 빠뜨리지 않는다** — 생성기가 그 행에서 절 태그를 뽑는다.
-> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §3.14](03_documents.md).
+> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §3.14](03b_non_chain.md).
 
 ---
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-14 | `v8.46` | [체계 §3 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)](Changelog/change_log_2026-08-14_v8.46_split_section_3.md) | 체계 §3 → `03_documents.md`(입구) · `03a_chain.md` · `03b_non_chain.md` |
 | 2026-08-14 | `v8.45` | [§4.6 을 떼어 `04_format.md` 를 cap 안으로 넣었다](Changelog/change_log_2026-08-14_v8.45_split_section_4_6.md) | 체계 §4.6 → `04a_checks.md` · 진입점 대응표 한 행 |
 | 2026-08-14 | `v8.44` | [닫힌 예정 번호를 가리키는 것을 검사가 본다](Changelog/change_log_2026-08-14_v8.44_check_d6_queue_reference.md) | 체계 §4.6 검사 표에 **`D6`** 한 행 |
 | 2026-08-14 | `v8.43` | [산출물이 둘 이상의 자리에 걸칠 때를 정했다](Changelog/change_log_2026-08-14_v8.43_cross_cutting_work.md) | 체계 §3.7.8 신설 |

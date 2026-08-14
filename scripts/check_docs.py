@@ -869,7 +869,9 @@ def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
 #      실제로 2026-08-04 에 W9 를 신설하고 두 skill 표에 넣지 않아 22·21·20 으로 갈렸다.
 #      계획서가 *"v7.17 의 «부분집합» 사고를 되풀이하지 않는다"* 고 적어 둔 자리에서 났다.
 CODE_REGISTRIES = (
-    ("documents/documentation_system/04_format.md", "체계 §4.6"),
+    # 🔴 2026-08-14 — §4.6 이 04_format.md 에서 04a_checks.md 로 «파일만» 옮겨졌다(체계 v8.45).
+    #    절 번호는 그대로다. 이 경로를 안 고치면 v8.3 이 넣은 「없어도 알린다」가 발화한다.
+    ("documents/documentation_system/04a_checks.md", "체계 §4.6"),
     ("skills/doc-verify/SKILL.md", "doc-verify §3"),
     ("skills/doc-work/SKILL.md", "doc-work §3"),
 )
@@ -1389,8 +1391,17 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
             if lab == "이 문서":
                 idx = _section_index(str(doc.path))
             elif lab == "체계":
-                head = num.split(".")[0]
-                t = tgts["체계"].get(head)
+                # 🔴 «긴 열쇠부터» 찾는다 (2026-08-14 · 체계 v8.45).
+                #    하위 절이 다른 파일로 떨어질 수 있다 — §4.6 이 04a_checks.md 로 갔다.
+                #    최상위만 보면 그 절을 가리키는 모든 참조가 «없는 절» 로 보고된다(실측 11건).
+                parts = num.split(".")
+                head, t = parts[0], None
+                for k in range(len(parts), 0, -1):
+                    key = ".".join(parts[:k])
+                    t = tgts["체계"].get(key)
+                    if t:
+                        head = key
+                        break
                 if not t or num == head:
                     # 🔴 「§N = 그 파일 전체」 — 진입점 표가 그렇게 정한다.
                     #    체계 §8·§9 처럼 «번호 없는 제목» 을 쓰는 목적지가 있어

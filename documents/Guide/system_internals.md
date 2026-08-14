@@ -42,7 +42,8 @@ ai_agent_skills/
 │   │   ├─ 01_scope.md           §1  적용 범위
 │   │   ├─ 02_map.md             §2  문서 지도
 │   │   ├─ 03_documents.md       §3  문서별 상세(Project_Task·Work_Task 규격)
-│   │   ├─ 04_format.md          §4  서식 · frontmatter · 검사 코드 전수 목록
+│   │   ├─ 04_format.md          §4  서식 · frontmatter · 링크
+│   │   ├─ 04a_checks.md         §4.6 서식 검사 — 검사 코드 전수 목록
 │   │   ├─ 05_lifecycle.md       §5  수명주기(갱신·누적·박제)
 │   │   ├─ 06_traceability.md    §6·§7 추적성
 │   │   └─ 10_adoption.md        §10·§11 도입 절차

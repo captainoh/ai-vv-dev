@@ -2,7 +2,7 @@
   "documents/Guide/doc_migration.md": {
     "scripts/normalize_frontmatter.py": "14887b93d7d658a40e45eefb236a3c6ab68bcdc60acd616c2946724df075a6b2",
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7",
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6"
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2"
   },
   "documents/Guide/install.md": {
     "install/install.ps1": "5e5666c273e6b0cbab8c55dbe19ae1b01f8cb9c5d70742971b2c42ceacdf872f",
@@ -16,7 +16,7 @@
     "hooks/session_close_notice.py": "2e489c116091f1f86dc4c75b43bd43f98f36874708f5bf5b3fcb152cf0a57f4d",
     "hooks/session_handoff_notice.py": "93147d7ba3c8e99a53a1401d3a5c997d348355cc717f175d59efdb3f512a69ca",
     "scripts/check_all.py": "7105fad3cc85087b34e2b376c74e167c323f59bf4a673ccecf22fd4f3b8ecf25",
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6",
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2",
     "scripts/check_change_contract.py": "353477a6ec5177cabc1f2289bac2b0eb9f4bb51e913cbb26dfc678ff9ef545bd",
     "scripts/check_doc_staleness.py": "ccd8337b8d73418a4d18e93adb454065f34a4d88a8797cc966f266a8330fad81",
     "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af"
@@ -81,8 +81,8 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "3878431c5a0cf17b8567237367f6df9487ca3890375d5a2f680b46b626054044",
-    "documents/documentation_system/README.md": "1f2d0b23bfe57bf3f1630fd80fa85555d32cec3bf6c325c77a8acb3236d4736b",
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6",
+    "documents/documentation_system/README.md": "94c9c275ec5c20a88c5605950d13802b273a45215280b0252cdbe26a8c0ee1b7",
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2",
     "skills/doc-work/SKILL.md": "f5abb3f4daddedbb7951c31e9cdbf491e84effc797b35abcec6097cea00558eb",
     "skills/doc-verify/SKILL.md": "343bd27d6e5d3f52e86d394fc1109c88104a4406d93be3f36f2e11715572d0c8",
     "skills/change-contract/SKILL.md": "36c490df8e311d1161aebd17e170b56f9f5b3c259df4429b5d564d5bc26e9cf6",
@@ -129,17 +129,17 @@
     "documents/SyRS/SyRS.md": "27a6e8b4f2e7105e873f3b1f2b9f84841403e2df428910669c9cf144c9f51bfd"
   },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "1f2d0b23bfe57bf3f1630fd80fa85555d32cec3bf6c325c77a8acb3236d4736b",
+    "documents/documentation_system/README.md": "94c9c275ec5c20a88c5605950d13802b273a45215280b0252cdbe26a8c0ee1b7",
     "documents/documentation_system/01_scope.md": "b97284f9cbba3acf66c0ccb01067a541d7f5e72b7430ccb7a7120b70769c2f00",
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },
   "documents/System_Design/rule_monitoring/02_overview.md": {
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6"
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2"
   },
   "documents/System_Design/rule_monitoring/03a_hook_doc.md": {
     "hooks/doc_check_notice.py": "664b51c87f96f6b78a00b7a12c91261f0b6662382b41429be090fe52d8143179",
     "hooks/hooks.json": "b447892ddf2d7fdefe7ce1c58124e7f18dc7fff3038a486885bc71558311e958",
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6"
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2"
   },
   "documents/System_Design/rule_monitoring/03b_hook_answer.md": {
     "scripts/check_answer.py": "e5c0126b8b2d1044c3b7c2b0d1ca64d855fb08331a16d3082b2e327fa380e1af",
@@ -160,7 +160,7 @@
     "documents/change_contract.common.yaml": "ddb36a378703446eb80475ee203bb0aaa4f996d235d44d8a45c31cfd99aaad1c"
   },
   "documents/System_Design/rule_monitoring/05_thresholds.md": {
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6"
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2"
   },
   "documents/System_Design/rule_monitoring/06_helper.md": {
     "scripts/normalize_frontmatter.py": "14887b93d7d658a40e45eefb236a3c6ab68bcdc60acd616c2946724df075a6b2",
@@ -173,12 +173,12 @@
   },
   "documents/Works/skill_staleness_analysis/implementation_plan.md": {
     "scripts/check_doc_staleness.py": "ccd8337b8d73418a4d18e93adb454065f34a4d88a8797cc966f266a8330fad81",
-    "scripts/check_docs.py": "c2564eb29ed4c942031747d072f0411457621424fbd85188dfe4f8bdbd2526f6",
+    "scripts/check_docs.py": "50d44713431f927724054c4ab6f828b86888c3052b6758cc6f00da519ae53da2",
     "documents/Reference/codex_structure.md": "8100cc9f96cf2e1952cc3e6fae80624cb8a967a20ebbb1a4cc894c168321faa4",
     "documents/Reference/antigravity_structure.md": "961f8640f3eb9e50664a0675c2ddc860705334cfda08a81cd0d1e274e9d0389b"
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "004a4283e33dcb23a09401f59d013edebda26a9144cd2402e272fa0b889a79aa",
-    "documents/documentation_system/04_format.md": "c1c15d8c298e900ce42396e0fa6e460d7f91252337316bd0c722c3cfef706f82"
+    "documents/documentation_system/04_format.md": "d1faea9d96835896f9daab7f08d875d3f2fe425e0148161b39b7b18c456b7beb"
   }
 }

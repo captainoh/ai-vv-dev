@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-14 | `v8.45` | [§4.6 을 떼어 `04_format.md` 를 cap 안으로 넣었다](Changelog/change_log_2026-08-14_v8.45_split_section_4_6.md) | 체계 §4.6 → `04a_checks.md` · 진입점 대응표 한 행 |
 | 2026-08-14 | `v8.44` | [닫힌 예정 번호를 가리키는 것을 검사가 본다](Changelog/change_log_2026-08-14_v8.44_check_d6_queue_reference.md) | 체계 §4.6 검사 표에 **`D6`** 한 행 |
 | 2026-08-14 | `v8.43` | [산출물이 둘 이상의 자리에 걸칠 때를 정했다](Changelog/change_log_2026-08-14_v8.43_cross_cutting_work.md) | 체계 §3.7.8 신설 |
 | 2026-08-14 | `v8.42` | [「손댈 때 함께」가 닿지 않는 자리를 규칙이 스스로 말하게 했다](Changelog/change_log_2026-08-14_v8.42_fix_when_touched_blind_spot.md) | 체계 §0.1 — 「일괄 치환하지 않는다」 문단에 사각지대 한 덩어리 |

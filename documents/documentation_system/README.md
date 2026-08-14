@@ -10,7 +10,7 @@ status: reviewed
 > **정본이다.** 이 체계의 **규칙** 정본은 **이 폴더의 규칙 파일**이 갖는다(아래 §2).
 > 이 파일은 **진입점**이다 — 어느 규칙이 어느 파일에 있는지 알려 준다.
 > **작성예시는 짝 문서**에 있다 → [documentation_system/templates.md](templates.md)(v7.12 분리).
-> **확정일**: 2026-08-14(**이 문서 v8.44**) · **작성자**: Claude (Opus 5, 1M context)
+> **확정일**: 2026-08-14(**이 문서 v8.45**) · **작성자**: Claude (Opus 5, 1M context)
 > **성격**: **여러 프로젝트에 공통으로 적용하는 규칙서**(가이드).
 > 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 **부록 A** 에 있다.
 > **원 초안**: 사용자 작성 `documents_system.png`
@@ -74,7 +74,8 @@ documents/
     ├─ 01_scope.md           체계 §1   적용 범위 · 하위 Unit 배치
     ├─ 02_map.md             체계 §2   문서 지도
     ├─ 03_documents.md       체계 §3   문서별 상세
-    ├─ 04_format.md          체계 §4   공통 형식 · 검사 코드
+    ├─ 04_format.md          체계 §4   공통 형식 · frontmatter · 링크
+    ├─ 04a_checks.md         체계 §4.6 서식 검사 — 검사 코드 전수
     ├─ 05_lifecycle.md       체계 §5   수명주기
     ├─ 06_traceability.md    체계 §6·§7 추적성 · 공존
     ├─ 10_adoption.md        체계 §10·§11 도입 · 발췌
@@ -101,7 +102,8 @@ documents/
 | §2 | 문서 지도(폴더 나무) | [`02_map.md`](02_map.md) |
 | §3 | 각 문서를 어디에 두고 무엇을 담나 | [`03_documents.md`](03_documents.md) |
 | §3 짝 | 각 문서의 **작성예시** | [`templates.md`](templates.md) |
-| §4 | frontmatter · 서식 · 링크 · 검사 코드 | [`04_format.md`](04_format.md) |
+| §4 | frontmatter · 서식 · 링크 | [`04_format.md`](04_format.md) |
+| §4.6 | **서식 검사 — 검사 코드 전수** | [`04a_checks.md`](04a_checks.md) |
 | §5 | 수명주기(갱신·누적·박제) | [`05_lifecycle.md`](05_lifecycle.md) |
 | §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`06_traceability.md`](06_traceability.md) |
 | §8 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md) |

@@ -33,7 +33,7 @@ status: reviewed
 | `SR-32` 문서 규격 이탈 | **§2** 검사기 · **§5** · **§3.9** | `check_docs.py` · **`H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 `SR-39` 가 갖는다 |
 | `SR-27` 미차단 · `SR-28` C 범주 비움 | **§2** · **§1** | (boundary — 만들지 않은 것) |
 | `SR-33` 작업 순서 | **§3.3** | `session_close_notice.py` — **`H3` 에 흡수**(08-04) |
-| `SR-34` 관련 파일 짚기 | **§4.2** | `check_doc_staleness.py` — **1단(수동)** |
+| `SR-34` 관련 파일 짚기 | **§4.2** | `check_doc_staleness.py` — **1단** · `check_all` 2단계 · **루트 전수** |
 | ~~`SR-35`~~ | — | **`SR-31` 로 통합**(2026-08-03) |
 | `SR-36` 절차의 skill 화 | **이 설계의 몫이 아니다** | [skill_layer_design](skill_layer_design.md) |
 | `SR-37` 세션 «시작» | **§3.6** | `hooks.json` — `H1` |

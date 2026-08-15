@@ -597,6 +597,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-15 (12차)** — **`project_task_files()` docstring 과 `SDD` 02 를 실제에 맞췄다**
+  ([Phase 88](Work_Task/phase_88.md) · 조율형 [`doc_code_consistency_sweep`](../../../Works/doc_code_consistency_sweep/implementation_plan.md)).
+  🔴 **코드 «안» 의 문서는 어느 검사도 안 본다** — 신선도는 문서의 `source:` 를,
+  변경 계약은 파일 조합을 볼 뿐이다. `v8.52` 에서 **본문만 고치고 설명을 두고 갔다.**
 - **2026-08-15 (11차)** — **검사 `D8`**(예정 47 · [Phase 87](Work_Task/phase_87.md) · 체계 `v8.54`).
   `D2` 순회에 얹되 **코드는 갈랐다** — 방향이 반대라(빠진 것 ↔ 있으면 안 되는 것)
   한 코드로 묶으면 기준선과 집계가 뒤엉킨다.

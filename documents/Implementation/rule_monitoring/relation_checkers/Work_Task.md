@@ -39,6 +39,7 @@ status: draft
 | 78 | [계약 `phase-to-feature-plan`: Phase 를 더하면 계획서를 본다 ✅ (2026-08-15)](Work_Task/phase_78.md) | 🟢 |
 | 82 | [신선도 요구 수준 시험 ✅ (2026-08-15)](Work_Task/phase_82.md) | 🟢 |
 | 83 | [신선도가 흡수한 Unit 도 본다 ✅ (2026-08-15)](Work_Task/phase_83.md) | 🟢 |
+| 84 | [변경 계약 `when.files` 다중 루트 ✅ (2026-08-15)](Work_Task/phase_84.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

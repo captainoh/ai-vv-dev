@@ -248,7 +248,10 @@ rules:
   - id: provenance-baseline-updated
     title: 신선도 기준선(.doc_provenance.json)을 고쳤다
     when:
-      files: ["documents/.doc_provenance.json"]
+      # 🆕 신선도가 «루트마다» 기준선을 둔다(2026-08-15 · `--all-roots`).
+      #    `*/documents/…` 는 top 을 못 잡으므로 두 패턴을 나란히 둔다.
+      files: ["documents/.doc_provenance.json",
+              "*/documents/.doc_provenance.json"]
     then:
       - path: documents/*.md
         what: |

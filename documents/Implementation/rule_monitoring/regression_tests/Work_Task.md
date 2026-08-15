@@ -26,4 +26,5 @@ status: draft
 | 41 | [감시 층 회귀 시험 ✅ (2026-08-04)](Work_Task/phase_41.md) | 🟢 |
 | 44 | [예정 3·4번 처리 (`IT-02`·`IT-12`·`IT-13` 자동화) ✅ (2026-08-04)](Work_Task/phase_44.md) | 🟢 |
 | 61 | [분할 형태를 굳혔다 ✅ (2026-08-09 · 체계 v8.38)](Work_Task/phase_61.md) | 🟢 |
+| 63 | [`tests/README.md` 수치 ✅ (2026-08-15)](Work_Task/phase_63.md) | 🟢 |
 

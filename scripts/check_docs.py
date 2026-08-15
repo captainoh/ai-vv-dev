@@ -619,7 +619,11 @@ TASK_DIRS = (TASK_DIR, "Unit_Task")
 
 
 def project_task_files(docs_dir: Path) -> list[Path]:
-    """`Project_Task` 진입점 + 완료 아카이브 (2026-08-08 · 체계 §3.14).
+    """task 진입점«들» + 완료 아카이브 (2026-08-08 · 체계 §3.14 · v8.52 확장).
+
+    🔴 «Project_Task» 만이 아니다 — `TASK_FILES`·`TASK_DIRS` 를 돌므로
+       `Unit_Task` 계열도 함께 돌려준다(체계 §3.13.2). 이름 하나로 비교하던
+       자리가 일곱이었고, 하나라도 빠뜨리면 그 파일에서 검사가 «조용히» 빈다.
 
     🔴 이 함수가 없으면 분할 순간 세 검사가 «조용히» 반쪽만 본다 —
        W8(양식) · W4(closed 누락) · _completed_zone(면제 구역).

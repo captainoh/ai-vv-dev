@@ -113,7 +113,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 
 | 무엇 | 요구 수준 | 단위 함수 |
 |---|:-:|---|
-| `check_doc_staleness.py`(`SR-34`) | 🟢 **5건**(2026-08-15) | — |
+| `check_doc_staleness.py`(`SR-34`) | 🟢 **9건**(2026-08-15 — 다중 루트 4건 포함) | — |
 | `check_answer.py`(`SR-39`) | 🟢 **12건**(2026-08-15) | — |
 | `H1`(`SR-37`) | — **확인으로 갈음**(2026-08-15) | 🟢 `age_days` **5건** |
 | `H4`(`SR-38`) | — **만들지 않는다**([ADR-0014](../documents/Decisions/0014_sr38_not_implemented.md)) | 🟢 `is_new` **4건** |

@@ -282,6 +282,11 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-08-15 (2차)** — **`provenance-baseline-updated` 를 다중 루트로**
+  ([Phase 84](Work_Task/phase_84.md)). 신선도가 `--all-roots --update` 로 sub 기준선을
+  만들 수 있게 된 뒤 **그 파일만 고친 커밋에서 계약이 침묵할** 자리였다.
+  🔴 **`**/` 하나로는 top 을 못 잡는다** — `fnmatch` 에서 `*` 앞에 붙일 조각이 없다.
+  **두 패턴을 나란히 두었고** 실측으로 확인했다.
 - **2026-08-15** — **신선도가 흡수한 Unit 도 본다**(예정 42(b) · [Phase 83](Work_Task/phase_83.md)).
   `--all-roots` 를 넣고 기준선을 **루트마다** 두었다 — `source:` 가 그 루트 기준이고,
   push-back 하면 sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.

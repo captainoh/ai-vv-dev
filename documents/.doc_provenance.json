@@ -2,7 +2,7 @@
   "documents/Guide/doc_migration.md": {
     "scripts/normalize_frontmatter.py": "14887b93d7d658a40e45eefb236a3c6ab68bcdc60acd616c2946724df075a6b2",
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7",
-    "scripts/check_docs.py": "b0821c473333a2bebbf0ab9f75334a3a491df1fe12dfef354ce1071ea8d47f55"
+    "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6"
   },
   "documents/Guide/install.md": {
     "install/install.ps1": "5e5666c273e6b0cbab8c55dbe19ae1b01f8cb9c5d70742971b2c42ceacdf872f",
@@ -16,7 +16,7 @@
     "hooks/session_close_notice.py": "583f93e7b055cc8e9acd0c3c66a1cffe4ba9cc617f56ce5a7eaf594fb197a7b4",
     "hooks/session_handoff_notice.py": "4c21c159e83d2f8f8a5d3bb8602836e19d1f070735fb8d10277e9688898d4aad",
     "scripts/check_all.py": "def301ed23ed818d50d72f490bda38974678169446549a375b873b71ba2d381f",
-    "scripts/check_docs.py": "b0821c473333a2bebbf0ab9f75334a3a491df1fe12dfef354ce1071ea8d47f55",
+    "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6",
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
     "scripts/check_doc_staleness.py": "358ce65d7bbcb9b3d46abba7434fd555c1266ace0aefff0c064887a997a10514",
     "scripts/check_answer.py": "0c0b6e8ea12ea56eaaa2562964aa6bb4799471653a6ed7bf543f2787a2ad3a6c"
@@ -67,7 +67,7 @@
     "documents/System_Design/rule_monitoring/03b_hook_answer.md": "318acbac677d584d66cbf2ff1899bebb5bddf289df82b0a84f8a76e807709dff"
   },
   "documents/Implementation/rule_monitoring/doc_checker/implementation_plan.md": {
-    "documents/System_Design/rule_monitoring/02_overview.md": "5e32969076dafb7163642e89fdef25e496f536ffcd060d0bde232ff59c4a0b8c",
+    "documents/System_Design/rule_monitoring/02_overview.md": "c31009069974e006d9a3cc6ca1fed43ec2d0f44f397e57d00bf05489152b426e",
     "documents/System_Design/rule_monitoring/05_thresholds.md": "a8af0bba80cb8a66231ce4241140698a709ecd9597e4ef5a99511d7465e076bc",
     "scripts/check_all.py": "def301ed23ed818d50d72f490bda38974678169446549a375b873b71ba2d381f"
   },
@@ -82,7 +82,7 @@
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "1799d8c62e9faf0b2148d1500a54b484ac8f89533bbb22996c6508771b5d174f",
     "documents/documentation_system/README.md": "29c3e72de4275a0ffc1adb89be618c9dcab9ec18e0a516aa2745e2b31045ac56",
-    "scripts/check_docs.py": "b0821c473333a2bebbf0ab9f75334a3a491df1fe12dfef354ce1071ea8d47f55",
+    "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6",
     "skills/doc-work/SKILL.md": "f51088ab81b08d14e1f31fb62d0214fc7a3f014593b4147e571d08ab5cbf1bd9",
     "skills/doc-verify/SKILL.md": "34b65244894178e4d54c08ecfb33175f4b2cae0087b4db9a4f1b98ba7b284784",
     "skills/change-contract/SKILL.md": "36c490df8e311d1161aebd17e170b56f9f5b3c259df4429b5d564d5bc26e9cf6",
@@ -93,17 +93,17 @@
   },
   "documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md": {
     "documents/System_Design/rule_monitoring/04_relation.md": "4a7066010686b187e95be0595b6fc3533c313a1b2ef2528ffcd99317f7a23c0b",
-    "documents/change_contract.common.yaml": "fceb7d28c996ceb1f869a956671c1bfb104013c49950ff6771d55326adedb4d8"
+    "documents/change_contract.common.yaml": "e75cf4360f5ac5c300c816b4970e0ae570ff64ee4c68ad53f4992d1d164edaae"
   },
   "documents/Implementation/rule_monitoring/spec_layer/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "1799d8c62e9faf0b2148d1500a54b484ac8f89533bbb22996c6508771b5d174f"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "6a37b850d839c2bb6d0bb07dc713ab0958c96aefbb1317d552d53b4786d99790"
+    "tests/": "6552e1c18847b09c43a5c054ce61d0c908dad0635877cd03705bd0b6389696af"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
-    "documents/change_contract.common.yaml": "fceb7d28c996ceb1f869a956671c1bfb104013c49950ff6771d55326adedb4d8",
+    "documents/change_contract.common.yaml": "e75cf4360f5ac5c300c816b4970e0ae570ff64ee4c68ad53f4992d1d164edaae",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
   "documents/Reference/claude_memory_system.md": {
@@ -134,12 +134,12 @@
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },
   "documents/System_Design/rule_monitoring/02_overview.md": {
-    "scripts/check_docs.py": "b0821c473333a2bebbf0ab9f75334a3a491df1fe12dfef354ce1071ea8d47f55"
+    "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6"
   },
   "documents/System_Design/rule_monitoring/03a_hook_doc.md": {
     "hooks/doc_check_notice.py": "664b51c87f96f6b78a00b7a12c91261f0b6662382b41429be090fe52d8143179",
     "hooks/hooks.json": "cae0519d065ff9c615ad9515cbea328385378cdd2bc103b884939819cf0eab13",
-    "scripts/check_docs.py": "b0821c473333a2bebbf0ab9f75334a3a491df1fe12dfef354ce1071ea8d47f55"
+    "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6"
   },
   "documents/System_Design/rule_monitoring/03b_hook_answer.md": {
     "scripts/check_answer.py": "0c0b6e8ea12ea56eaaa2562964aa6bb4799471653a6ed7bf543f2787a2ad3a6c",
@@ -157,10 +157,10 @@
   "documents/System_Design/rule_monitoring/04_relation.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
     "scripts/check_doc_staleness.py": "358ce65d7bbcb9b3d46abba7434fd555c1266ace0aefff0c064887a997a10514",
-    "documents/change_contract.common.yaml": "fceb7d28c996ceb1f869a956671c1bfb104013c49950ff6771d55326adedb4d8"
+    "documents/change_contract.common.yaml": "e75cf4360f5ac5c300c816b4970e0ae570ff64ee4c68ad53f4992d1d164edaae"
   },
   "documents/System_Design/rule_monitoring/05_thresholds.md": {
-    "scripts/check_docs.py": "b0821c473333a2bebbf0ab9f75334a3a491df1fe12dfef354ce1071ea8d47f55"
+    "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6"
   },
   "documents/System_Design/rule_monitoring/06_helper.md": {
     "scripts/normalize_frontmatter.py": "14887b93d7d658a40e45eefb236a3c6ab68bcdc60acd616c2946724df075a6b2",
@@ -175,7 +175,7 @@
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "593e5c353edadb302f67c36b1f26777da1e014a1456aa753a45130bd3631e74c",
     "documents/documentation_system/03a_chain.md": "9340a729a8b9721906e37da447a66feb19814b7cc87d05d083f90f242c005372",
-    "documents/documentation_system/03b_non_chain.md": "dc2674e2225eea22eb1949b721f825a5dccaf4d6abc23f57dd2e2396567bfa76",
+    "documents/documentation_system/03b_non_chain.md": "2179d554f255dabf5d285a1c750ec00b811fa23c325edf426047f27ace4e0954",
     "documents/documentation_system/04_format.md": "613265f687fdad6965afe93d1c2d0d678308a8e38b49f2ac3d14a8bb83c2328c"
   }
 }

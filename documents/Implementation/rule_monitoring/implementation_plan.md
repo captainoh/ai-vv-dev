@@ -186,6 +186,9 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
 
 ## 변경이력
 
+- **2026-08-15 (4차)** — 이번 판들의 **코드↔문서 어긋남 5건**을 조율형으로 보수했다
+  ([`Works/doc_code_consistency_sweep`](../../Works/doc_code_consistency_sweep/implementation_plan.md)).
+  네 Feature 에 걸쳐 있어 조율표로 나눴다.
 - **2026-08-15 (3차)** — **검사 `D8`** 이 이 층에 「있으면 안 되는 것」 축을 처음 열었다
   (`doc_checker` Phase 87). 종전 `D` 계열은 전부 **빠진 것·어긋난 것**을 셌다.
   **범위는 넓히지 않았다** — 금지된 이름 하나(`walkthrough`)만 본다.

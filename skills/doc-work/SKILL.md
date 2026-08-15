@@ -235,7 +235,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 이 순�
 
 ```bash
 python <ai_agent_skills>/scripts/check_change_contract.py --root <루트>   # 1) 함께 고칠 곳이 남았나
-python <ai_agent_skills>/scripts/check_doc_staleness.py  --root <루트>   # 2) 근거가 바뀐 문서가 있나
+python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루트>   # 2) 근거가 바뀐 문서가 있나
 python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 서식·규격
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
@@ -275,7 +275,7 @@ python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>      
 #   1) 🔴 «근거» 의 diff 를 «먼저» 본다   git diff <근거 파일>
 #   2) 그 문서를 열어 대조한다
 #   3) 고치거나 「고칠 것 없음」을 판정한다
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --update   # 그 «뒤에»
+python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루트> --update   # 그 «뒤에»
 ```
 
 **1번을 건너뛰지 않는다.** 해시는 *"바뀌었다"* 만 말하고 «무엇이» 바뀌었는지는 안 준다.

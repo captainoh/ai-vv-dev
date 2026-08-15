@@ -277,11 +277,11 @@ Part 2~. 본문
 **검사기는 공유다**(`check_docs.py` 와 같다) — 저장소마다 복사하지 않는다.
 
 ```powershell
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root .            # STALE 목록(있으면 exit 1)
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root . --update   # 문서를 «고친 뒤» 기준선 재기록
+python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root .            # STALE 목록(있으면 exit 1)
+python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --update   # 문서를 «고친 뒤» 기준선 재기록
 ```
 
-기준선은 `<root>/documents/.doc_provenance.json` 이며 **커밋한다** — 그래야 문서 없이
+기준선은 `<root>/documents/.doc_provenance.json` 이며 **문서 루트마다 하나**다(체계 §1.2) — **커밋한다** — 그래야 문서 없이
 기준선만 바뀐 변경이 diff 에 드러난다.
 
 > ⚠ **문서를 안 고치고 `--update` 만 돌리면 "거짓 신선"이 된다.**

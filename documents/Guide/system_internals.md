@@ -128,7 +128,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | # | 스크립트 | 무엇을 보나 |
 |:-:|---|---|
 | 1 | `check_change_contract.py` | 파일 «사이»의 약속 — 여기 고쳤으면 저기도 봐라 |
-| 2 | `check_doc_staleness.py` | 문서가 «근거로 삼은 것»이 바뀌었나 |
+| 2 | `check_doc_staleness.py --all-roots` | 문서가 «근거로 삼은 것»이 바뀌었나 — 🆕 **루트 전수** |
 | 3 | `check_docs.py` | 한 문서의 «상태» + 경고가 «늘었나» |
 | 4 | `gen_changelog_index.py --check` | 생성물이 원본과 맞나 |
 | 5 | `gen_work_task_index.py --check` | Phase 색인이 Phase 파일과 맞나 |
@@ -144,6 +144,9 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 - **8 은 「기준선이 없는 단계」다** — `--all-roots` 는 루트마다 기준선이 갈려 `check_docs` 가
   대조를 끈다. 그래서 **3 을 이것으로 «바꾸지» 않았다** — 바꾸면 「경고가 늘었나」를 통째로 잃는다.
   흡수된 하위 저장소가 없으면 `SUBTREE_STEPS` 판정으로 **조용히 건너뛴다**(문서 루트가 하나다)
+- **2 도 `--all-roots` 를 쓰지만 8 과 대가가 다르다**(2026-08-15) — 신선도의 기준선은
+  `<root>/documents/.doc_provenance.json` 으로 **파일째 갈리므로** 대조를 잃지 않는다.
+  그래서 **단계를 늘리지 않고 2 를 바꿨다.** 같은 옵션 이름이 같은 값을 뜻하지 않는다
 - `--update` 계열은 **묶지 않았다** — 묶으면 「거짓 신선」이 자동이 된다
 
 ### 3.2 검사기 3종
@@ -152,7 +155,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 |---|---|---|
 | `check_docs.py` | 문서를 읽어 규격 위반을 코드로 낸다 | `<docs>/.doc_warnings.json` |
 | `check_change_contract.py` | `git diff` 로 바뀐 파일 → YAML 규칙 대조 | 없음(그때의 변경만 본다) |
-| `check_doc_staleness.py` | frontmatter `source:` 의 해시 대조 | `documents/.doc_provenance.json` |
+| `check_doc_staleness.py` | frontmatter `source:` 의 해시 대조 | `documents/.doc_provenance.json` — **루트마다** |
 
 **세 검사기가 보는 축이 다르다** — 한 문서의 상태 · 파일 사이의 약속 · 근거의 변화.
 하나를 빼면 그 축이 통째로 안 보인다.

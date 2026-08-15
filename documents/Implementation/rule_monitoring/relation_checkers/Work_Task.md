@@ -38,6 +38,7 @@ status: draft
 | 74 | [「부분 신선」을 설계에 등재 ✅ (2026-08-14)](Work_Task/phase_74.md) | 🟢 |
 | 78 | [계약 `phase-to-feature-plan`: Phase 를 더하면 계획서를 본다 ✅ (2026-08-15)](Work_Task/phase_78.md) | 🟢 |
 | 82 | [신선도 요구 수준 시험 ✅ (2026-08-15)](Work_Task/phase_82.md) | 🟢 |
+| 83 | [신선도가 흡수한 Unit 도 본다 ✅ (2026-08-15)](Work_Task/phase_83.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

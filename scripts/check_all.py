@@ -44,7 +44,10 @@ HERE = Path(__file__).resolve().parent
 
 CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 — doc-work §2.7
     ("1) 변경 계약", "check_change_contract.py", ["--root"]),
-    ("2) 신선도", "check_doc_staleness.py", ["--root"]),
+    # 🔴 여기만 `--all-roots` 를 «단계를 늘리지 않고» 켠다 — 신선도는 기준선이
+    #    루트마다 파일로 갈리므로 대조를 잃지 않는다. 3단계(check_docs)는 반대라
+    #    같은 옵션이 기준선 대조를 꺼서 8단계를 따로 두었다(Phase 85).
+    ("2) 신선도", "check_doc_staleness.py", ["--all-roots", "--root"]),
     ("3) 서식·규격", "check_docs.py", ["--root"]),
     ("4) 생성물 대조", "gen_changelog_index.py", ["--check", "--root"]),
     # 🔴 5 는 «분할된 Work_Task 가 있을 때만» 뜻이 있다 (v8.38 · 체계 §3.12.3).

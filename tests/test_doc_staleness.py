@@ -103,5 +103,67 @@ class SourceChanged(unittest.TestCase):
             self.assertEqual(1, r.check(), "근거가 없어졌는데 통과했다")
 
 
+class MultiRoot(unittest.TestCase):
+    """예정 42(b) — 흡수한 Unit 의 `documents/` 도 본다 (체계 §1.2).
+
+    🔴 **침묵 쪽 고장이다.** sub 의 `source:` 를 안 보면 경고가 «느는» 것이 아니라
+       그 문서가 **영영 검사 밖**에 남는다. 실측(2026-08-15): `hosting` 에 1건 있었다.
+
+    🔴 기준선은 **루트마다** 갖는다 — `source:` 가 루트 상대이고,
+       push-back 하면 sub 기준선이 원 저장소로 따라가 **단독에서도 성립**하기 때문이다.
+       top 에 모으면 prefix 밖이라 실리지 않는다.
+    """
+
+    def _repo(self, td: str) -> Path:
+        root = Path(td)
+        for d in ("documents", "scripts", "unit/documents", "unit/scripts"):
+            (root / d).mkdir(parents=True)
+        (root / "documents/design.md").write_bytes(DOC.encode("utf-8"))
+        (root / "scripts/engine.py").write_bytes(b"x = 1\n")
+        # 🔴 `source:` 는 «그 루트» 기준 상대경로다 — `unit/scripts/…` 가 아니다.
+        #    처음 이 시험을 `unit/scripts/worker.py` 로 썼더니 sub 에서 MISSING 이 떴고,
+        #    정탐 시험이 그 rc 1 을 「잡았다」로 읽어 **거짓 통과**했다.
+        #    침묵 시험이 짝으로 있어서 드러났다.
+        (root / "unit/documents/design.md").write_bytes(
+            DOC.replace("scripts/engine.py", "scripts/worker.py").encode("utf-8"))
+        (root / "unit/scripts/worker.py").write_bytes(b"y = 1\n")
+        return root
+
+    def test_sub_root_is_scanned(self):
+        """정탐 — sub 의 근거가 바뀌면 짚는다."""
+        with tempfile.TemporaryDirectory() as td:
+            root = self._repo(td)
+            S.run_all_roots(root, ["documents"], update=True, as_json=False)
+            (root / "unit/scripts/worker.py").write_bytes(b"y = 2\n")
+            self.assertEqual(1, S.run_all_roots(root, ["documents"], update=False,
+                                                as_json=False),
+                             "sub 루트의 근거가 바뀌었는데 안 떴다")
+
+    def test_baseline_lands_in_each_root(self):
+        """기준선이 **루트마다** 선다 — push-back 으로 따라가야 한다."""
+        with tempfile.TemporaryDirectory() as td:
+            root = self._repo(td)
+            S.run_all_roots(root, ["documents"], update=True, as_json=False)
+            for rel in ("documents/.doc_provenance.json",
+                        "unit/documents/.doc_provenance.json"):
+                self.assertTrue((root / rel).is_file(), f"{rel} 이 없다")
+
+    def test_untouched_multi_root_is_silent(self):
+        """🔴 침묵이 기본이다 — 짝이 없으면 조건을 넓혀도 초록이 된다."""
+        with tempfile.TemporaryDirectory() as td:
+            root = self._repo(td)
+            S.run_all_roots(root, ["documents"], update=True, as_json=False)
+            self.assertEqual(0, S.run_all_roots(root, ["documents"], update=False,
+                                                as_json=False))
+
+    def test_single_root_is_unchanged(self):
+        """회귀 — 루트가 하나면 종전과 같이 돈다."""
+        with Repo() as r:
+            S.run_all_roots(r.root, ["documents"], update=True, as_json=False)
+            self.assertTrue(r.baseline.is_file())
+            self.assertEqual(0, S.run_all_roots(r.root, ["documents"], update=False,
+                                                as_json=False))
+
+
 if __name__ == "__main__":
     unittest.main()

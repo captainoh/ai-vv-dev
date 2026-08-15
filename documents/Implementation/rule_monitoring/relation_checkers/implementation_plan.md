@@ -282,6 +282,13 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-08-15** — **신선도가 흡수한 Unit 도 본다**(예정 42(b) · [Phase 83](Work_Task/phase_83.md)).
+  `--all-roots` 를 넣고 기준선을 **루트마다** 두었다 — `source:` 가 그 루트 기준이고,
+  push-back 하면 sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.
+  🔴 **`check_all` 은 단계를 늘리지 않고 2단계를 바꿨다** — 8단계와 달리 기준선이
+  파일째 갈려 **대조를 잃지 않기** 때문이다. 같은 옵션 이름이 같은 대가를 뜻하지 않는다.
+  **변경 계약 몫은 이미 되고 있었다** — `git diff` 기반이라 sub 변경이 그대로 들어온다.
+  못 하는 것은 sub 고유 계약 파일 로드인데 실측 **0개**라 사건 트리거로 남겼다.
 - **2026-08-15** — 계약 **`phase-to-feature-plan`** 신설([Phase 78](Work_Task/phase_78.md) ·
   조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
   **앞 문서화는 그 조율형 계획서가 갖는다** — 여기 옮겨 적지 않는다(체계 §4.3).

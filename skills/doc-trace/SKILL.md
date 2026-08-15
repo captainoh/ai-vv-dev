@@ -128,7 +128,7 @@ python <ai_agent_skills>/scripts/check_change_contract.py --root .
 ## 3. 고친 뒤 — 신선도 기준선을 갱신한다
 
 ```bash
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root . --update
+python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --update
 ```
 
 > **문서를 «실제로 고친 뒤에만» 돌린다.** 읽지 않고 갱신하면 **거짓 신선**이 된다 —

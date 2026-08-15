@@ -203,6 +203,31 @@ def load_baseline(path: Path) -> dict:
         return {}
 
 
+def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool) -> int:
+    """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 (체계 §1.2 · 예정 42(b)).
+
+    🔴 **기준선은 루트마다 갖는다.** `source:` 가 루트 상대이고, push-back 하면
+       sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.
+       top 에 모으면 prefix 밖이라 실리지 않는다.
+
+    🔴 `check_docs.py --all-roots` 와 대가가 다르다 — 그쪽은 경고 기준선이 루트마다
+       갈려 **대조를 껐지만**, 여기는 파일이 자연히 갈리므로 대조를 유지한다.
+       그래서 `check_all` 은 단계를 «더하지» 않고 2단계를 «바꾼다».
+
+    🔴 루트 판정을 다시 구현하지 않는다 — `check_docs.find_doc_roots` 를 쓴다.
+       두 벌이 되면 흡수·제거 때 갈라진다(Phase 85 가 `has_subtree` 에서 한 판단과 같다).
+    """
+    from check_docs import find_doc_roots           # noqa: PLC0415 — 순환 import 회피
+
+    roots = find_doc_roots(root, scan_dirs[0] if scan_dirs else "documents")
+    rc = 0
+    for r in roots:
+        if len(roots) > 1:
+            print(f"\n---- {r.relative_to(root) if r != root else '.'} ----")
+        rc |= run(r, scan_dirs, r / DEFAULT_BASELINE, update, as_json)
+    return rc
+
+
 def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool, as_json: bool) -> int:
     docs = collect_source_docs(root, scan_dirs)
 
@@ -271,6 +296,8 @@ def main() -> int:
     ap.add_argument("--update", action="store_true",
                     help="현재 해시를 기준선에 기록·갱신 — 🔴 문서를 «고친 뒤에만» 돌린다")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
+    ap.add_argument("--all-roots", action="store_true",
+                    help="흡수한 Unit 의 documents/ 도 «루트마다» 검사 — 기준선도 루트마다")
     ap.add_argument("--who-uses", nargs="+", metavar="경로",
                     help="이 경로를 근거로 «선언한» 문서를 찾는다 (역인덱스 · doc-trace 1단)")
     args = ap.parse_args()
@@ -278,6 +305,13 @@ def main() -> int:
     root = Path(args.root).resolve()
     if args.who_uses:
         return who_uses(root, args.scan, args.who_uses)
+    if args.all_roots:
+        # 🔴 `--baseline` 과 섞지 않는다 — 루트마다 갖는 것이 이 모드의 뜻이다.
+        if args.baseline:
+            print("[신선도] --all-roots 는 --baseline 과 함께 쓸 수 없다 "
+                  "— 기준선은 루트마다 선다")
+            return 2
+        return run_all_roots(root, args.scan, args.update, args.json)
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
     return run(root, args.scan, baseline_path, args.update, args.json)
 

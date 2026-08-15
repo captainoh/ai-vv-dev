@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/Work_Task/phase_86.md)
+
 - **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.7.3 **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_87.md)
 
 - **2026-08-15 (151차)** **규칙은 맞았고 이유가 틀렸다** — 예정 24 닫힘: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**을 `Work_Task/phase_01_*.md` 로 · 🔴 **체계 §3.7.3 의 근거(「영원히 비어 있는 골격」)가 빗나갔다** — 39~350행이었고 **박제에 「그 뒤의 변경」이 덧붙고** 있었다 · `D2`·`L4` **사이로 빠져나갔다** → [진척](../../../triangle_game/documents/Works/doc_system_migration/Work_Task.md)

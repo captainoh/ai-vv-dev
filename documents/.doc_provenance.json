@@ -81,7 +81,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "f67498df76453a076a1ef6d6e053be479a03b03e65d59640014a39e927f7dc9c",
-    "documents/documentation_system/README.md": "29c3e72de4275a0ffc1adb89be618c9dcab9ec18e0a516aa2745e2b31045ac56",
+    "documents/documentation_system/README.md": "38f4dfd7c11ff60b90e2264a25c6fdac2ac6d8e1a1f123b323f9d5b6437d2872",
     "scripts/check_docs.py": "57e74bf29707d112cef778c09ba5405940594f5339d49402446ab844e3ebeac6",
     "skills/doc-work/SKILL.md": "f909e1096514ed8eb4593212d1684e10216aa1837d31a0c612c413890666e49b",
     "skills/doc-verify/SKILL.md": "dbc6e21586ff934a953ef3cf3e8794df243fb2d62176688e99b3592fd6e04cf9",
@@ -129,7 +129,7 @@
     "documents/SyRS/SyRS.md": "0535f457e2c39823e6b8626311e0b0892a276835b7b3b8e259f3d7aca74469f1"
   },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "29c3e72de4275a0ffc1adb89be618c9dcab9ec18e0a516aa2745e2b31045ac56",
+    "documents/documentation_system/README.md": "38f4dfd7c11ff60b90e2264a25c6fdac2ac6d8e1a1f123b323f9d5b6437d2872",
     "documents/documentation_system/01_scope.md": "1f3ff134c884093551337b3b7e712813db1d3089dba5aad2a4cf71ca7ec08353",
     "documents/documentation_system/06_traceability.md": "f033dfee1d69aa0aa10eeefb5e0e278eb502c2a2573b9d80d546d8a0e5120092"
   },
@@ -175,7 +175,7 @@
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "593e5c353edadb302f67c36b1f26777da1e014a1456aa753a45130bd3631e74c",
     "documents/documentation_system/03a_chain.md": "9340a729a8b9721906e37da447a66feb19814b7cc87d05d083f90f242c005372",
-    "documents/documentation_system/03b_non_chain.md": "2179d554f255dabf5d285a1c750ec00b811fa23c325edf426047f27ace4e0954",
+    "documents/documentation_system/03b_non_chain.md": "3c08f7f399a4d50d5b45a5765f182d87f1ebc22e247d122d5707ba65fcf92ea3",
     "documents/documentation_system/04_format.md": "613265f687fdad6965afe93d1c2d0d678308a8e38b49f2ac3d14a8bb83c2328c"
   }
 }

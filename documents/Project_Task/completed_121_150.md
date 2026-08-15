@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-08-15
+updated: 2026-08-16
 status: reviewed
 ---
 
@@ -13,6 +13,10 @@ status: reviewed
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
+
+- **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.12.1 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
+
+- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Implementation/rule_monitoring/Work_Task/phase_20.md)
 
 - **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Implementation/rule_monitoring/Work_Task.md)
 

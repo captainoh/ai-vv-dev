@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-15
+updated: 2026-08-16
 status: reviewed
 source:
   - documents/documentation_system/03_documents.md
@@ -764,11 +764,12 @@ status: reviewed
 
 ## 1. 현재 진행 중
 > **표만 둔다.** 날짜 목록은 §2 의 형태다 (체계 §3.12.1).
-> 각 `Work_Task.md` 의 `status_impl` 을 모아 만든다. 손으로 옮겨 적지 않는다.
+> **끝나는 작업만 둔다** — `Implementation/<Unit>/<Feature>/` 는 마감 시점이 없어 두지 않는다
+> (체계 §3.7.7 · v8.56). 살아 있는 층의 진척은 §3 완료가 Phase 단위로 갖는다.
 
-| Unit / Feature | 상태 | 링크 |
-|----------------|:---:|------|
-| Sync / RetryPolicy | in_progress (2/3) | [진척](Implementation/Sync/RetryPolicy/Work_Task.md) |
+| 작업 | 상태 | 링크 |
+|------|:---:|------|
+| 배포 스크립트 멱등성 | 진행 중 (2/3) | [진척](Works/idempotent_deploy/Work_Task.md) |
 
 ## 2. 예정 항목
 | 우선순위 | 항목 | 차단 요소 |

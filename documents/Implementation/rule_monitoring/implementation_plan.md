@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-14
+updated: 2026-08-16
 status: draft
 source:
   - documents/System_Design/rule_monitoring_design.md
@@ -185,6 +185,15 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
 ---
 
 ## 변경이력
+
+- **2026-08-16 (6차)** — **도입이 끝났음을 판정했다**([Phase 20](Work_Task/phase_20.md)).
+  §6 의 10단계와 §7 의 `V1`~`V7`, 그리고 감시 층 요구 **열한 건**이 모두 닫혀 있음을 확인했다.
+  승격할 미완은 **0건**이다.
+  **범위와 순서는 고치지 않았다** — 이 문서가 적은 계획은 그대로 이행됐다.
+  🔴 **바뀐 것은 «진척을 어디서 읽나» 하나다** — `Project_Task.md` §1 에서 내리고
+  §3 완료가 Phase 단위로 갖는다. **Feature 는 계속 산다**(체계 §3.7.7).
+  `V4`(오탐)만은 여전히 **「사례 없음」**이다 — 9차가 적은 단서를 그대로 둔다.
+  경위: [`Works/running_section_scope`](../../Works/running_section_scope/implementation_plan.md)
 
 - **2026-08-15 (5차)** — **`SR-34` 가 구현보다 좁았다**([Phase 19](Work_Task/phase_19.md) · `SyRS` 20차).
   요구 본문에 「문서 루트 전수」를 넣고 이행물 「수동」 표기를 고쳤다.

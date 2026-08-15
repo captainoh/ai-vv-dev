@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (146차)** **일부러 붉게 만든 뒤 껐다 — `검사 D7` 의 첫 실전** — 예정 45: `triangle_game` 의 두 Unit 에 `Unit_Task.md` 신설. 🔴 **조사에서 발췌 방향이 뒤집혔다** — 흡수·왕복은 top 의 행위라 옮기면 링크가 깨지고, 진짜 공백은 **sub 작업 4건의 미등재**였다 · 그 저장소는 `Project_Task` 가 표라 **검사 다섯이 안 돌고 있었다**(규격화로 살림) · `D7` 4건 → 0건 → [경위](../../../triangle_game/documents/Works/unit_task_projection/walkthrough.md)
+
 - **2026-08-15 (145차)** **침묵 쪽 고장이라 시험을 「빨간 채로」 먼저 썼다** — 예정 44(a)(b): `TASK_FILES`·`TASK_DIRS` **집합화**(이름 비교 7곳) · `check_project_task()` **순회형**(서명 변경) · **검사 `D7` 신설**(top 완료 ↔ Unit 발췌) · 🔴 **오탐 시험이 정탐보다 중요했다** — 경로를 펴지 않으면 전건 오탐 · 체계 `v8.52` → [Phase 86](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_86.md)
 
 - **2026-08-15 (144차)** **인자 한 줄인 줄 알았는데 기준선을 끄는 스위치였다** — `check_all` **8단계**(예정 42(a) · `--all-roots`): 🔴 3단계를 바꿨다면 **「경고가 늘었나」를 통째로 잃었다** — 그래서 **단계를 더했다**(6·7과 같은 길) · subtree 없으면 **조용히 건너뛴다** · 실물 `triangle_game` **루트 3개** 확인 · `검사 D4` 가 못 잡아 **손으로 등재** → [Phase 85](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_85.md)

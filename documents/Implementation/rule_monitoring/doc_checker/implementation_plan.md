@@ -597,6 +597,15 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-15 (10차)** — **`D7` 의 첫 실전 — 정탐 4건 → 0건**(예정 45 · 다른 저장소에서 검증).
+  `triangle_game` 에 `Unit_Task.md` 를 세우며 확인했다. **등재를 먼저 하고 발췌를 나중에** 해서
+  `D7` 이 **일부러 붉어졌다가** 꺼지는 것을 봤다 — 반대 순서였다면 처음부터 0건이라
+  *"이 저장소에서도 안 도는 것 아닌가"* 를 구별할 수 없었다.
+  🔴 **그 저장소에서 검사 다섯이 통째로 안 돌고 있었다** — `Project_Task` 가 절 번호 없이
+  완료를 **표**로 적어 `TASK_SECTION`·`DATE_ITEM` 둘 다 미매치였다. 규격화로 살렸다.
+  **경로 정규화도 함께 검증됐다**(top `../backend/…` ↔ Unit `…`).
+  경위(다른 저장소): `triangle_game/documents/Works/unit_task_projection/walkthrough.md`.
+
 - **2026-08-15 (9차)** — **`Unit_Task` 축 + 검사 `D7`**(예정 44(a)(b) · [Phase 86](Work_Task/phase_86.md)).
   `TASK_FILES`·`TASK_DIRS` 집합화로 **이름 비교 일곱 곳**을 걷어냈고,
   `check_project_task()` 를 **순회형**으로 바꿨다(`_task_entry()` 분리 — 서명이 바뀐다).

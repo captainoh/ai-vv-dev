@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-15 | `v8.53` | [`§5` 를 판정하고 경위 링크를 걸었다](Changelog/change_log_2026-08-15_v8.53_lifecycle_rationale_link.md) | 체계 §5.3 (b) — 경위 링크 1건 |
 | 2026-08-15 | `v8.52` | [`Unit_Task` 를 검사가 «본다» · 검사 `D7` 신설](Changelog/change_log_2026-08-15_v8.52_unit_task_checks.md) | 체계 §4.6 표 한 행(`D7`) · **§3.13.2 「기계는 어디까지 보나」 신설** · 두 skill 절 |
 | 2026-08-15 | `v8.51` | [흡수된 Unit 의 `Unit_Task.md` 규격](Changelog/change_log_2026-08-15_v8.51_unit_task_spec.md) | 체계 §1.3 표 한 행 · **§3.13.2 신설** · `templates` 작성예시 |
 | 2026-08-15 | `v8.50` | [규칙과 검사를 「전수로」 잇지 않는다](Changelog/change_log_2026-08-15_v8.50_no_exhaustive_rule_check_link.md) | 체계 §4.6 머리에 **한 문단** |

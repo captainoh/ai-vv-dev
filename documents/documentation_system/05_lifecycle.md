@@ -215,6 +215,9 @@ status: reviewed
 > **배너가 틀리면 박제 본문보다 더 위험하다.**
 > 본문은 *"그때는 그랬다"* 로 읽히지만 배너는 **«지금은 이렇다» 로 읽힌다.**
 
+> **네 갈래를 어떻게 갈랐나 · 배너 6개의 전수 판정 · 규칙 (1)~(4)가 나온 경위**
+> — [`Works/stale_banner_scope`](../Works/stale_banner_scope/implementation_plan.md)
+
 **실측 사례 (2026-07-30)** — `memory` → `directives` 개명 뒤 배너 6개를 붙였는데
 *"본문의 `memory/` 는 `directives/` 로 개명됐다"* 로 **통칭**했다.
 그런데 그 문서들의 `memory` 는 **네 갈래**였고 **개명된 것은 하나뿐**이었다.

@@ -36,7 +36,6 @@ status: reviewed
 | 12 | **Codex `/subagents` 커스텀 에이전트 미표시** — 진단 | **사건 트리거**: Codex 버전이 올라갈 때 재확인.<br>TOML 은 디스크에 정상·스키마 유효인데 목록에 안 나온다. 워크어라운드는 파일시스템 확인.<br>**원인 후보 3** · **다음 진단 절차**는 [ADR-0005 「결과」](Decisions/0005_codex_agent_toml.md) 와 [진척 §0.1](Works/sdd_decomposition/Work_Task.md) 이 갖는다.<br>**배포 책임 밖** — Codex 런타임 의존 |
 | 13 | **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md).<br>🔴 **2026-08-14 확인 — 작업공간 루트에 `AGENTS.md` 가 «없다»**(`GEMINI.md` 만 있다). 파일부터 두어야 검증이 성립하고, **Antigravity 를 실제로 띄워야** 하므로 사용자 손이 든다 |
 | 24 | **`Implementation/` 아래 `walkthrough.md` 9건** — `triangle_game` · 🔴 **트리거 발동됨** | 🔴 **2026-08-15 에 조건이 찼다** — [`Unit_Task` 실물 작업](../../triangle_game/documents/Works/unit_task_projection/walkthrough.md)으로 그 저장소 문서를 대량으로 손댔다. **실측 9건 그대로**다.<br>**차단 없음 — 착수 가능**. 그 작업은 `Works/` 와 `Unit_Task` 만 건드려 이 9건과 **겹치지 않았다**.<br>**여기서는 못 고친다** — **다른 저장소**다.<br>체계 §3.7.3(v7.24)이 **금지**한다 — *"Feature 는 종료되지 않으므로 완료 보고가 영원히 비어 있는 골격이 된다"*. 실물은 전부 `status: reviewed` 다.<br>🔴 **`검사 D2` 는 「여분」을 안 센다** — 빠진 것만 세므로 조용히 살아남았다.<br>🔴 **검사를 «먼저» 켜지 않는다** — 그 저장소에서 9건이 되먹임되어 고치는 사람이 경보를 뚫고 작업하게 된다. `L2` 가 같은 이유로 제품형 2단을 제외했다(체계 §6).<br>**순서는 정리 → 확인 → 검사**다. 경위: [경위](Works/walkthrough_status_unify/walkthrough.md) |
-| 22 | **`05_lifecycle`·`10_adoption` 에 ADR 이 없다** — 조사 | 없음 — 착수 가능. **조사만이라 작업 폴더를 만들지 않는다**(체계 §3.7.3).<br>둘은 규칙 문서인데 `Decisions/` 링크가 **0건**이다(**2026-08-14 재확인 — 그대로**). 근거가 `Changelog/` 로그에만 있어 **판 번호를 알아야 찾는다**.<br>🔴 **먼저 «기각된 대안이 실제로 있었나» 를 본다** — 없는 결정을 ADR 로 만들면 그것이 골격이다 |
 | 25 | **`System_Design/` 공통 helper 층** — 보류 | **사건 트리거**: 두 Unit 이상에 걸치는 helper 가 **2건째** 생길 때.<br>현재 **0건** — `Deploy`·`Skills` 에 등재 없는 도구가 없다(2026-08-09 실측 · 코드 16개 전수).<br>🔴 **지금 만들면 빈 골격이다**(체계 §1.1). **이름도 그때 정한다** — `System_Design/` 최상위 패턴은 `<주제>_design.md` 인데 공통 helper 가 **SDD 인지 그 부속인지** 실물을 봐야 갈린다 → [`SDD §helper`](System_Design/rule_monitoring/06_helper.md) 「두 Unit 에 걸치는 것」 |
 | 32 | **`adapters/` 등 6계열에 `Implementation` 자리가 없다** — **사건 트리거** | **지금 열지 않는다** — 열면 빈 폴더가 된다(체계 §1.1).<br>**실측(2026-08-09)**: `adapters/` 는 코드 변경이 **2026-06-13 이 마지막**이고 `agents`·`commands`·`directives`·`overrides`·`packaging` 은 각 **1회**뿐이다.<br>**조건**: 그 계열을 **실제로 고칠 일이 생기면** 그때 `Deploy` 아래에 Feature 를 연다.<br>근거: [`Analysis`](Analysis/works_to_feature_mapping.md) — **살아 있는 산출물 중 자리 없는 것은 0건** |
 | 39 | **`pre-commit` 훅 도입** — 결정 대기 | **차단**: 사용자 결정 대기.<br>저장소 단위 검사(`check_all`)가 **값을 하는 유일한 자리**다 — 커밋 직전에 harness 이벤트가 없어 hook 이 대신하지 못한다(`doc-work` §2.7).<br>**마찰이 함께 온다** — 커밋마다 수 초가 붙고, 급할 때 `--no-verify` 로 우회하면 장치가 죽는다.<br>2026-08-13 재개 문서에서 이관했다 → [경위](Works/handoff_rule_gaps/walkthrough.md) |
@@ -55,7 +54,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **121~150차** | 2026-08-14 ~ | 29 | [completed_121_150](Project_Task/completed_121_150.md) |
+| **121~150차** | 2026-08-14 ~ | 30 | [completed_121_150](Project_Task/completed_121_150.md) |
 | 91~120차 | 2026-08-09 ~ 08-14 | 30 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |

@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Implementation/rule_monitoring/Work_Task.md)
+
 - **2026-08-15 (157차)** **요구가 구현보다 좁았다 — 이틀 연속** — `SyRS` `SR-34` 에 **「문서 루트 전수」** 를 넣고 이행물 「수동」 표기·시험 건수(5→9)를 고쳤다 · 🔴 **`SR-32` 가 하루 전 같은 이유로 넓혀졌는데 옆 요구에서 아무 장치도 안 울렸다** — `implements:` 는 «어느 요구인지» 만 말하고 «범위가 바뀌었는지» 는 말하지 않는다 → [Phase 19](../Implementation/rule_monitoring/Work_Task/phase_19.md)
 
 - **2026-08-15 (156차)** **빠진 것은 «실행» 이 아니라 «적힌 자리» 였다** — `IT-22`(신선도)·`IT-23`(답변 검사기) 신설: 🔴 `SR-34`·`SR-39` 시험 **21건**이 **같은 명령으로 이미 돌고 있었는데** `verifies` 가 비어 아무 검사도 안 울렸다 · `IT-15`(문서 검사기)에 얹으면 **문장이 거짓**이 된다 · **선례를 규칙으로 올렸다** — 「검사기·hook 하나에 항목 하나」 → [Phase 64](../Implementation/rule_monitoring/regression_tests/Work_Task/phase_64.md)

@@ -59,6 +59,13 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    그래서 이 단계만 root 가 다르다. 아래 WORKSPACE_STEPS 가 그것을 정한다.
     #    작업공간을 못 찾으면 조용히 건너뛴다 — 다른 장치에는 이 폴더가 없다.
     ("7) 작업공간 축", "check_docs.py", ["--docs", "session_handoff", "--root"]),
+    # 🔴 8 은 «흡수된 하위 저장소» 를 본다 — 3 은 root 의 documents/ 하나만 본다.
+    #    실측(2026-08-15): triangle_game 을 3 으로만 재면 backend·hosting 의 문서
+    #    89개가 통째로 빠진다(그 두 루트에서 W9 6건이 그렇게 숨어 있었다).
+    #    🔴 «기준선이 없는 단계» 다 — --all-roots 는 루트마다 기준선이 갈려
+    #       check_docs 가 대조를 끈다(SDD §5.2). 그래서 3 을 이것으로 «바꾸지» 않았다.
+    #       바꾸면 「경고가 늘었나」를 통째로 잃는다.
+    ("8) 다중 루트", "check_docs.py", ["--all-roots", "--root"]),
 )
 
 # 🔴 이 단계는 «저장소» 가 아니라 «작업공간» 을 root 로 받는다 (2026-08-14).
@@ -75,6 +82,26 @@ SKIP_IF_MISSING = {
     "4) 생성물 대조": "documents/documentation_system/CHANGELOG.md",
     "6) skills 축": "skills",
 }
+
+# 흡수된 하위 저장소가 «없으면» 뜻이 없는 단계. 문서 루트가 하나뿐이라
+# 3 단계와 «같은 것을 두 번» 보게 된다 — 조용히 건너뛴다(2026-08-15 사용자 결정).
+SUBTREE_STEPS = {"8) 다중 루트"}
+
+
+def has_subtree(root: Path) -> bool:
+    """`git subtree add` 가 남긴 트레일러가 있나.
+
+    🔴 «문서 루트가 여럿인가» 를 직접 세지 않는다 — 그 판정은 check_docs 의
+       `find_doc_roots` 가 갖고, 여기서 다시 구현하면 두 벌이 되어 갈라진다.
+       트레일러는 «여기부터 남의 저장소다» 를 말하므로 근사로 충분하다.
+    🔴 실패하면 «있다» 쪽으로 기운다 — 건너뛰는 쪽으로 깨지면 침묵이 된다(SR-27).
+    """
+    try:
+        p = subprocess.run(["git", "log", "--grep=git-subtree-dir", "--format=%H", "-1"],
+                           cwd=str(root), capture_output=True, text=True, timeout=10)
+    except Exception:
+        return True
+    return bool(p.stdout.strip())
 
 
 def find_workspace(start: Path) -> Path | None:
@@ -121,6 +148,9 @@ def main() -> int:
         need = SKIP_IF_MISSING.get(label)
         if need and not (Path(root) / need).exists():
             results.append((label, None, f"{need} 이 없다 — 이 저장소에는 해당 없음"))
+            continue
+        if label in SUBTREE_STEPS and not has_subtree(Path(root)):
+            results.append((label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다"))
             continue
         results.append(run_one(label, script, opts, root))
 

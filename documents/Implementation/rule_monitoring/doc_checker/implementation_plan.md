@@ -27,6 +27,8 @@ source:
 
 - 검사 **E·F·W·L·R·D 계열** — 전수 목록은 체계 §4.6 이 갖는다
 - `--all-roots` — subtree 흡수 저장소의 문서까지(체계 §1.2)
+  - 2026-08-15: **`check_all` 8단계가 부른다**(종전에는 손으로) — subtree 가 없으면 건너뛴다.
+    **3단계를 바꾸지 않았다** — 이 모드는 **기준선 대조를 끈다**(루트마다 갈린다)
 - **`Project_Task` 를 «폴더로» 읽는다**(2026-08-08 · `project_task_files()`) —
   `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
   **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
@@ -594,6 +596,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-15 (8차)** — **`check_all` 8단계**(예정 42(a) · [Phase 85](Work_Task/phase_85.md)).
+  🔴 **「인자 한 줄」이 아니었다** — `--all-roots` 는 **기준선 대조를 끄므로**
+  3단계를 바꿨다면 「경고가 늘었나」를 통째로 잃었다. **단계를 더했다**(6·7과 같은 길).
+  실물에서 `triangle_game` **문서 루트 3개**를 확인했다.
+  **(b) 신선도·변경 계약은 남는다** — 옵션 자체가 없다.
 
 - **2026-08-15 (7차)** — **§9 신설** — *"여기서 끝났다"* 를 명시하고 **Phase ↔ `Works` 대응표**를 두었다
   ([Phase 79](Work_Task/phase_79.md) · 조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).

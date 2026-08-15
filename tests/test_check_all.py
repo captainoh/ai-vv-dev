@@ -97,5 +97,47 @@ class TestWorkspaceAxis(unittest.TestCase):
             self.assertNotRegex(out, r"7\) 작업공간 축\s+건너뜀")
 
 
+class TestSubtreeAxis(unittest.TestCase):
+    """8단계 — 흡수된 하위 저장소가 «없으면» 건너뛴다 (2026-08-15).
+
+    🔴 침묵 쪽이 판정선이다. 루트가 하나뿐인 저장소에서 8이 돌면
+       3단계와 **같은 것을 두 번** 보게 되어 보고가 두 배가 된다.
+    🔴 그러면서 3단계는 **여전히 돌아야** 한다 — 6단계가 2026-08-13 에 겪은
+       「열쇠를 잘못 잡아 3까지 함께 건너뛴」 실패를 되풀이하지 않는다.
+    """
+
+    def _run(self, root: Path) -> str:
+        p = subprocess.run([sys.executable, str(REPO / "scripts" / "check_all.py"),
+                            "--root", str(root)], capture_output=True, text=True)
+        return p.stdout
+
+    def test_key_is_an_existing_step_label(self):
+        labels = {label for label, _, _ in A.CHECKS}
+        self.assertTrue(A.SUBTREE_STEPS <= labels,
+                        f"단계 이름이 아닌 열쇠: {A.SUBTREE_STEPS - labels}")
+
+    def test_skipped_without_subtree(self):
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            out = self._run(r.root)
+            self.assertRegex(out, r"8\) 다중 루트\s+건너뜀")
+            self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+
+    def test_has_subtree_is_false_on_plain_repo(self):
+        """🔴 판정 함수 자체를 굳힌다 — 트레일러가 없으면 False 다."""
+        with TempRepo() as r:
+            self.assertFalse(A.has_subtree(r.root))
+
+    def test_step_3_keeps_the_baseline(self):
+        """🔴 8 을 더하면서 3 의 «기준선 대조» 를 잃지 않았다.
+
+        `--all-roots` 는 루트마다 기준선이 갈려 check_docs 가 대조를 끈다.
+        그래서 3 을 그것으로 «바꾸지» 않았다 — 이 시험이 그 결정을 고정한다.
+        """
+        step3 = next(o for label, _, o in A.CHECKS if label.startswith("3)"))
+        self.assertNotIn("--all-roots", step3,
+                         "3단계가 --all-roots 로 바뀌면 「경고가 늘었나」를 통째로 잃는다")
+
+
 if __name__ == "__main__":
     unittest.main()

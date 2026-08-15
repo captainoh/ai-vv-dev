@@ -40,4 +40,5 @@ status: draft
 | 76 | [`check_all` 7단계: 저장소 «밖» 을 본다 ✅ (2026-08-14)](Work_Task/phase_76.md) | 🟢 |
 | 77 | [`검사 W8` 길이를 «본문» 으로 센다 ✅ (2026-08-15)](Work_Task/phase_77.md) | 🟢 |
 | 79 | [계획서 §9: 「여기서 끝났다」를 적는다 ✅ (2026-08-15)](Work_Task/phase_79.md) | 🟢 |
+| 85 | [`check_all` 8단계: 흡수된 하위 저장소를 본다 ✅ (2026-08-15)](Work_Task/phase_85.md) | 🟢 |
 

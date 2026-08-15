@@ -241,6 +241,7 @@ python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
 python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <작업공간>  # 7) 작업공간 축
+python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
 ```
 
 **7 만 root 가 다르다** — `session_handoff/` 는 저장소 밖이다(체계 §1.4).
@@ -262,6 +263,7 @@ python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <�
 | 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**(체계 §3.12.3) | 색인을 안 돌린 채 지나간다 |
 | 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
 | 7 | **작업공간 축** | `session_handoff/` — **저장소 밖**이다 | 재개 문서가 규격 밖으로 흘러도 모른다 |
+| 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |
 
 > **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,
 > 값을 하는 자리(**커밋 직전**)에 harness 이벤트가 없다. **여기서 부르는 것이 유일한 자리다.**

@@ -37,7 +37,6 @@ status: reviewed
 | 13 | **Antigravity 워크스페이스 `AGENTS.md` 적용 검증** | 없음 — 착수 가능. 미검증 항목이다.<br>현재 배포는 `~/.gemini/GEMINI.md` merge-block 뿐이고, 워크스페이스 `AGENTS.md` 도 읽히는지 확인되지 않았다 → [진척 §0.1](Works/sdd_decomposition/Work_Task.md).<br>🔴 **2026-08-14 확인 — 작업공간 루트에 `AGENTS.md` 가 «없다»**(`GEMINI.md` 만 있다). 파일부터 두어야 검증이 성립하고, **Antigravity 를 실제로 띄워야** 하므로 사용자 손이 든다 |
 | 25 | **`System_Design/` 공통 helper 층** — 보류 | **사건 트리거**: 두 Unit 이상에 걸치는 helper 가 **2건째** 생길 때.<br>현재 **0건** — `Deploy`·`Skills` 에 등재 없는 도구가 없다(2026-08-09 실측 · 코드 16개 전수).<br>🔴 **지금 만들면 빈 골격이다**(체계 §1.1). **이름도 그때 정한다** — `System_Design/` 최상위 패턴은 `<주제>_design.md` 인데 공통 helper 가 **SDD 인지 그 부속인지** 실물을 봐야 갈린다 → [`SDD §helper`](System_Design/rule_monitoring/06_helper.md) 「두 Unit 에 걸치는 것」 |
 | 32 | **`adapters/` 등 6계열에 `Implementation` 자리가 없다** — **사건 트리거** | **지금 열지 않는다** — 열면 빈 폴더가 된다(체계 §1.1).<br>**실측(2026-08-09)**: `adapters/` 는 코드 변경이 **2026-06-13 이 마지막**이고 `agents`·`commands`·`directives`·`overrides`·`packaging` 은 각 **1회**뿐이다.<br>**조건**: 그 계열을 **실제로 고칠 일이 생기면** 그때 `Deploy` 아래에 Feature 를 연다.<br>근거: [`Analysis`](Analysis/works_to_feature_mapping.md) — **살아 있는 산출물 중 자리 없는 것은 0건** |
-| 47 | **`Implementation/` 의 «여분» 파일을 검사가 못 잡는다** | 🟢 **차단이 풀렸다**(2026-08-15) — [그 저장소의 정리](../../triangle_game/documents/Works/doc_system_migration/Work_Task.md)가 끝나 실물 **9건이 0건**이다. 이제 켜도 경보를 뚫고 작업할 일이 없다.<br>🔴 **두 검사 사이로 빠져나갔다**(2026-08-15 실측) — `D2` 는 **빠진 것만** 세고 `L4`(파일명 ↔ `type`)는 **`Works/` 안만** 본다.<br>**실물**: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**이 전부 `type: plan` 인 채 살아남았다.<br>**함께 할 것**: 체계 §3.7.3 의 근거 문장 교체 — *"영원히 비어 있는 골격"* 이라 적었으나 실물은 **39~350행**이고 「그 뒤의 변경」이 덧붙고 있었다. **규칙은 맞았고 이유가 틀렸다** |
 | 39 | **`pre-commit` 훅 도입** — 결정 대기 | **차단**: 사용자 결정 대기.<br>저장소 단위 검사(`check_all`)가 **값을 하는 유일한 자리**다 — 커밋 직전에 harness 이벤트가 없어 hook 이 대신하지 못한다(`doc-work` §2.7).<br>**마찰이 함께 온다** — 커밋마다 수 초가 붙고, 급할 때 `--no-verify` 로 우회하면 장치가 죽는다.<br>2026-08-13 재개 문서에서 이관했다 → [경위](Works/handoff_rule_gaps/walkthrough.md) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
@@ -54,7 +53,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **121~150차** | 2026-08-14 ~ | 31 | [completed_121_150](Project_Task/completed_121_150.md) |
+| **121~150차** | 2026-08-14 ~ | 32 | [completed_121_150](Project_Task/completed_121_150.md) |
 | 91~120차 | 2026-08-09 ~ 08-14 | 30 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |

@@ -686,11 +686,23 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
         # 🔴 Implementation/ 에는 walkthrough 가 없다 (체계 §3.7.3 · v7.24).
         #   완료 보고는 «작업 후 한 번» 쓰는데 Feature 는 종료되지 않는다(§3.7.1).
         #   끝나지 않는 것에 만들면 영원히 비어 있는 골격이 된다.
-        expect = WORK_SET[:2] if "Implementation" in d.parts else WORK_SET
+        in_impl = "Implementation" in d.parts
+        rel = str(d.relative_to(root)).replace("\\", "/")
+        # ── D8 «있으면 안 되는 것» — D2 와 방향이 반대다 ──────────────
+        #   🔴 «금지된 이름» 으로 잡는다. 「규격에 없는 것 전부」로 넓히면
+        #      README.md 처럼 어디에나 허용되는 것이 걸린다(실측 triangle_game 7건).
+        #      체계가 실제로 "두지 않는다" 고 쓴 이름은 walkthrough 하나다.
+        #   🔴 변종까지 본다 — 실측에서 `walkthrough_scene_badge.md` 로 남아 있었다.
+        if in_impl:
+            for f in sorted(d.glob("walkthrough*.md")):
+                out.append(Finding(
+                    "D8", f"{rel}/{f.name}", 0,
+                    "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
+                    "Work_Task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.7.3 · §3.12.3)"))
+        expect = WORK_SET[:2] if in_impl else WORK_SET
         missing = [n for n in expect if not (d / n).is_file()]
         if not missing:
             continue
-        rel = str(d.relative_to(root)).replace("\\", "/")
         plan_gone = WORK_SET[0] in missing
         out.append(Finding(
             "D2", rel, 0,
@@ -1647,7 +1659,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1667,6 +1679,7 @@ CODE_DESC = {
     "D5": "완료 등재가 «경위» 를 가리키지 않는다",
     "D6": "닫힌 예정 번호를 가리킨다",
     "D7": "Unit 을 링크한 완료 항목이 그 Unit_Task 에 없다",
+    "D8": "Implementation 에 완료 보고가 있다",
 }
 
 

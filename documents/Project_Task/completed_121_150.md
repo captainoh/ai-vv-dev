@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.7.3 **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_87.md)
+
 - **2026-08-15 (151차)** **규칙은 맞았고 이유가 틀렸다** — 예정 24 닫힘: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**을 `Work_Task/phase_01_*.md` 로 · 🔴 **체계 §3.7.3 의 근거(「영원히 비어 있는 골격」)가 빗나갔다** — 39~350행이었고 **박제에 「그 뒤의 변경」이 덧붙고** 있었다 · `D2`·`L4` **사이로 빠져나갔다** → [진척](../../../triangle_game/documents/Works/doc_system_migration/Work_Task.md)
 
 - **2026-08-15 (150차)** **근거가 없는 게 아니라 못 찾는 것이었다** — 예정 22 닫힘: `§10` 은 **`v8.14` 가 이미 판정**해 두었고(7줄·기준 미달), `§5` 는 그 표에 없어 **직접 판정**했다 · 🔴 **후보 셋 중 하나가 기준을 다 만족하는데도 ADR 을 안 만들었다** — `Works/stale_banner_scope` 가 175행으로 더 자세히 갖고 있어 **세 벌**이 된다 · 답은 새 문서가 아니라 **링크 1건**이었다 · 체계 `v8.53` → [Phase 85](../Implementation/documentation_system/Work_Task/phase_85.md)

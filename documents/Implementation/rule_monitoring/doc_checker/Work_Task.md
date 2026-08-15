@@ -42,4 +42,5 @@ status: draft
 | 79 | [계획서 §9: 「여기서 끝났다」를 적는다 ✅ (2026-08-15)](Work_Task/phase_79.md) | 🟢 |
 | 85 | [`check_all` 8단계: 흡수된 하위 저장소를 본다 ✅ (2026-08-15)](Work_Task/phase_85.md) | 🟢 |
 | 86 | [`Unit_Task` 를 검사가 본다 · 검사 `D7` 신설 ✅ (2026-08-15)](Work_Task/phase_86.md) | 🟢 |
+| 87 | [검사 `D8` — `Implementation` 의 완료 보고 ✅ (2026-08-15)](Work_Task/phase_87.md) | 🟢 |
 

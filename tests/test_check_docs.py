@@ -861,6 +861,62 @@ class FoldedWorkTask(Base):
         self.assertIn("W3", got, "골격 예외가 너무 넓어졌다")
 
 
+class ExtraWalkthrough(unittest.TestCase):
+    """D8 — `Implementation/` 에 완료 보고를 두지 않는다 (체계 §3.7.3).
+
+    🔴 **`D2` 와 방향이 반대다.** `D2` 는 «빠진 것» 을 세고 이것은 «있으면 안 되는 것» 을 본다.
+       그 틈으로 `triangle_game` 의 9건이 조용히 살아남았다(2026-08-15 실측) —
+       `L4`(파일명 ↔ `type`)도 **`Works/` 안만** 보아 둘 다 침묵했다.
+
+    🔴 «금지된 이름» 으로 잡는다. 「규격에 없는 것 전부」로 넓히면
+       `README.md` 처럼 **어디에나 허용되는 것**이 걸린다(실측 `triangle_game` 7건).
+       체계가 실제로 *"두지 않는다"* 고 쓴 이름은 `walkthrough` 하나다.
+    """
+
+    FEAT = "documents/Implementation/Core/some_feature"
+    ISSUE = "documents/Works/some_issue"
+
+    def _codes(self, r):
+        return codes(C.check_work_set(r.root, r.root / "documents"))
+
+    def _feature(self, r):
+        for n in C.WORK_SET[:2]:
+            r.doc(f"{self.FEAT}/{n}", "# x\n")
+
+    def test_walkthrough_in_feature_is_caught(self):
+        """정탐 — Feature 는 종료되지 않으므로 완료 보고가 그 자리에 없다."""
+        with TempRepo() as r:
+            self._feature(r)
+            r.doc(f"{self.FEAT}/walkthrough.md", "# 보고\n", type_="report")
+            self.assertIn("D8", self._codes(r))
+
+    def test_variant_name_is_caught(self):
+        """변종도 잡는다 — 실측에서 `walkthrough_scene_badge.md` 로 남아 있었다."""
+        with TempRepo() as r:
+            self._feature(r)
+            r.doc(f"{self.FEAT}/walkthrough_scene_badge.md", "# 보고\n", type_="report")
+            self.assertIn("D8", self._codes(r))
+
+    def test_works_walkthrough_is_silent(self):
+        """🔴 `Works/` 는 대상이 «아니다» — 거기서는 3종에 들어 있다."""
+        with TempRepo() as r:
+            for n in C.WORK_SET:
+                r.doc(f"{self.ISSUE}/{n}", "# x\n")
+            self.assertNotIn("D8", self._codes(r), "Works/ 의 완료 보고를 결함으로 잡았다")
+
+    def test_clean_feature_is_silent(self):
+        """🔴 침묵이 기본이다 — 짝이 없으면 조건을 넓혀도 초록이 된다."""
+        with TempRepo() as r:
+            self._feature(r)
+            self.assertNotIn("D8", self._codes(r))
+
+    def test_d2_still_works(self):
+        """회귀 — 「빠진 것」 쪽이 그대로 도는가."""
+        with TempRepo() as r:
+            r.doc(f"{self.FEAT}/implementation_plan.md", "# x\n")
+            self.assertIn("D2", self._codes(r), "Work_Task 누락을 D2 가 놓쳤다")
+
+
 class PhaseDirIsNotAWorkFolder(unittest.TestCase):
     """`Work_Task/` 를 작업 폴더로 세지 않는가 — 체계 §3.12.3 (v8.38).
 

@@ -42,6 +42,7 @@ status: reviewed
 | 22 | **`05_lifecycle`·`10_adoption` 에 ADR 이 없다** — 조사 | 없음 — 착수 가능. **조사만이라 작업 폴더를 만들지 않는다**(체계 §3.7.3).<br>둘은 규칙 문서인데 `Decisions/` 링크가 **0건**이다(**2026-08-14 재확인 — 그대로**). 근거가 `Changelog/` 로그에만 있어 **판 번호를 알아야 찾는다**.<br>🔴 **먼저 «기각된 대안이 실제로 있었나» 를 본다** — 없는 결정을 ADR 로 만들면 그것이 골격이다 |
 | 25 | **`System_Design/` 공통 helper 층** — 보류 | **사건 트리거**: 두 Unit 이상에 걸치는 helper 가 **2건째** 생길 때.<br>현재 **0건** — `Deploy`·`Skills` 에 등재 없는 도구가 없다(2026-08-09 실측 · 코드 16개 전수).<br>🔴 **지금 만들면 빈 골격이다**(체계 §1.1). **이름도 그때 정한다** — `System_Design/` 최상위 패턴은 `<주제>_design.md` 인데 공통 helper 가 **SDD 인지 그 부속인지** 실물을 봐야 갈린다 → [`SDD §helper`](System_Design/rule_monitoring/06_helper.md) 「두 Unit 에 걸치는 것」 |
 | 32 | **`adapters/` 등 6계열에 `Implementation` 자리가 없다** — **사건 트리거** | **지금 열지 않는다** — 열면 빈 폴더가 된다(체계 §1.1).<br>**실측(2026-08-09)**: `adapters/` 는 코드 변경이 **2026-06-13 이 마지막**이고 `agents`·`commands`·`directives`·`overrides`·`packaging` 은 각 **1회**뿐이다.<br>**조건**: 그 계열을 **실제로 고칠 일이 생기면** 그때 `Deploy` 아래에 Feature 를 연다.<br>근거: [`Analysis`](Analysis/works_to_feature_mapping.md) — **살아 있는 산출물 중 자리 없는 것은 0건** |
+| 41 | **다른 Feature 계획서에도 같은 낡음이 있나** — 조사 | 없음 — 착수 가능. **조사만이라 작업 폴더를 만들지 않는다**(체계 §3.7.3).<br>`doc_checker` 실측: **Phase 17 중 계획서가 아는 것이 7개**였고 원인이 셋으로 갈렸다 — (a) 앞 문서화가 조율형 `Works/` 로 **옮겨간 것**(의도됨) · (b) 그 이동을 **안 적은 것** · (c) Phase → 계획서를 보는 **장치가 없던 것**.<br>🔴 **(c)는 닫혔으므로 남는 물음은 (a)(b)뿐이다** — 다른 여섯 Feature(`hooks`·`relation_checkers`·`answer_checker`·`spec_layer`·`regression_tests`·`helpers`)에서 **이동과 진짜 누락의 비율**을 재는 것이 목적이다.<br>**세는 법**: 각 Feature 의 `Work_Task.md` 색인과 계획서를 대조해 Phase 마다 「절 있음 / 변경이력만 / 없음」 셋으로 가른다 |
 | 39 | **`pre-commit` 훅 도입** — 결정 대기 | **차단**: 사용자 결정 대기.<br>저장소 단위 검사(`check_all`)가 **값을 하는 유일한 자리**다 — 커밋 직전에 harness 이벤트가 없어 hook 이 대신하지 못한다(`doc-work` §2.7).<br>**마찰이 함께 온다** — 커밋마다 수 초가 붙고, 급할 때 `--no-verify` 로 우회하면 장치가 죽는다.<br>2026-08-13 재개 문서에서 이관했다 → [경위](Works/handoff_rule_gaps/walkthrough.md) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
@@ -58,7 +59,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **121~150차** | 2026-08-14 ~ | 14 | [completed_121_150](Project_Task/completed_121_150.md) |
+| **121~150차** | 2026-08-14 ~ | 15 | [completed_121_150](Project_Task/completed_121_150.md) |
 | 91~120차 | 2026-08-09 ~ 08-14 | 30 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |

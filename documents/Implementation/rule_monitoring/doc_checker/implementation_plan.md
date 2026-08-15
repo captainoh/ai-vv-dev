@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-13
+updated: 2026-08-15
 status: draft
 implements: [SR-32]
 source:
@@ -36,8 +36,11 @@ source:
 - `검사 W9` 의 「기호 정의처」 예외는 **주어를 보지 않는다**(2026-08-06)
   - 종전 키가 `"이 문서가 쓰는 기호"` 라 **문서가 주어를 바꾸자 예외가 조용히 깨졌다**
     (`SDD` 분할에서 「이 설계가 쓰는 기호」로 고친 순간 `W9` +1). `"쓰는 기호"` 로 넓혔다
-- 🟡 임계값은 **저장소마다 다르다** — `<root>/.doccheck.json`
-- 🟢 **경고 기준선** — `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다
+- **`W8` 항목 길이는 «본문» 을 잰다**(2026-08-15 · `item_length()`) —
+  링크를 표시 텍스트로 바꾼 뒤 센다. 원문으로 세면 **URL 길이가 값을 좌우해**
+  뜻이 드러나는 파일 이름을 요구하는 체계 §4.7.1 과 반대로 민다(Phase 77)
+- 임계값은 **저장소마다 다르다** — `<root>/.doccheck.json`
+- **경고 기준선** — `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다
   (2026-08-06 · [SDD](../../../System_Design/rule_monitoring_design.md) §5.2).
   **임계값과 축이 다르다** — 저쪽은 «얼마나 나쁜가», 이쪽은 «나빠졌는가»
 
@@ -557,9 +560,56 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ---
 
+## 9. 🔴 여기서 끝났다 — 이후 앞 문서화는 조율형 `Works/` 가 갖는다
+
+**§4~§8 은 검사별 앞 문서화를 이 계획서에 모은 것이다.** 마지막이 §8(`검사 D5` · 2026-08-13)이고,
+**그 뒤로 절을 더하지 않는다.** 규칙이 바뀌었기 때문이다.
+
+2026-08-14 에 체계 `v8.43` 이 **조율형 `Works/`** 를 규격화했다.
+검사 하나를 신설하는 일은 대개 **코드 + 체계 문구**로 자리가 갈리므로 조율형이 되고,
+앞 문서화(계기·갈림길·단계·판정선·되돌리기)는 **그 폴더의 계획서**가 갖는다.
+같은 내용을 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
+
+| Phase | 무엇 | 앞 문서화가 있는 곳 |
+|:-:|---|---|
+| 69 | `검사 D6` — 닫힌 예정 번호 | [`queue_reference_integrity`](../../../Works/queue_reference_integrity/implementation_plan.md) |
+| 70 | `검사 R2` — 절이 옮겨가도 참조가 산다 | [`format_section_split`](../../../Works/format_section_split/implementation_plan.md) |
+| 73 | `검사 L4` — 파일명 ↔ `type` | [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/implementation_plan.md) |
+| 76 | `check_all` 7단계 | **없다** — Feature 하나라 조율이 없었다 |
+| 77 | `검사 W8` 계측 | [`task_item_length_metric`](../../../Works/task_item_length_metric/implementation_plan.md) |
+
+**이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
+
+> **이 절이 없어서 「누락」으로 보였다**(2026-08-15 사용자 지적).
+> 실측에서 Phase **17개 중 계획서가 아는 것이 7개**였는데, 그중 다섯은 **이동**이고
+> 셋만 진짜 누락이었다 — 이동을 적어 두지 않으면 둘이 구별되지 않는다.
+> 수치: [`Analysis`](../../../Analysis/feature_plan_coverage.md)
+>
+> **앞으로는 기계가 짚는다** — 변경 계약 `phase-to-feature-plan`(Phase 78).
+
 ---
 
 ## 변경이력
+
+- **2026-08-15 (7차)** — **§9 신설** — *"여기서 끝났다"* 를 명시하고 **Phase ↔ `Works` 대응표**를 두었다
+  ([Phase 79](Work_Task/phase_79.md) · 조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
+  🔴 **계기는 「누락으로 보인다」는 사용자 지적**이다 — 실측에서 Phase **17개 중 계획서가 아는 것이 7개**였고,
+  다섯은 **조율형으로 옮겨간 것**(정상)이며 셋만 진짜 누락이었다.
+  **이동을 안 적으면 둘이 구별되지 않는다.**
+  아래 세 줄(Phase 70·73·77)이 그 진짜 누락의 보충이고, 앞으로는
+  변경 계약 **`phase-to-feature-plan`** 이 짚는다([Phase 78](../relation_checkers/Work_Task/phase_78.md)).
+
+- **2026-08-15 (보충)** — **Phase 77** `검사 W8` 계측을 **본문 기준**으로(체계 `v8.48` ·
+  [Phase 77](Work_Task/phase_77.md)). 상한 300 은 유지하고 **재는 방식**을 고쳤다 —
+  원문으로 세면 링크 URL 이 값을 좌우해 **긴 파일 이름에 벌점**이 붙었다(실물 위반 11 → 1).
+  경위: [`task_item_length_metric`](../../../Works/task_item_length_metric/walkthrough.md).
+
+- **2026-08-15 (보충)** — **Phase 73** 검사 **`L4`** 신설(파일명 ↔ `type` ·
+  [Phase 73](Work_Task/phase_73.md)). 경위: [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/walkthrough.md).
+
+- **2026-08-15 (보충)** — **Phase 70** 검사 **`R2`** — 절이 다른 파일로 가도 참조가 살아 있게
+  (체계 `v8.45` · [Phase 70](Work_Task/phase_70.md)).
+  경위: [`format_section_split`](../../../Works/format_section_split/walkthrough.md).
 
 - **2026-08-14 (6차)** — **`check_all` 7단계**(작업공간 축 · [Phase 76](Work_Task/phase_76.md)).
   **구조가 한 칸 넓어졌다** — 종전에는 모든 단계가 `args.root` 하나를 받았는데

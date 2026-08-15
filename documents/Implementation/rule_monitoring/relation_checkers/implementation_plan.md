@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-14
+updated: 2026-08-15
 status: draft
 implements: [SR-30, SR-34]
 source:
@@ -281,6 +281,13 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-08-15** — 계약 **`phase-to-feature-plan`** 신설([Phase 78](Work_Task/phase_78.md) ·
+  조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
+  **앞 문서화는 그 조율형 계획서가 갖는다** — 여기 옮겨 적지 않는다(체계 §4.3).
+  🔴 **빠진 것은 장치가 아니라 `then` 한 덩어리였다** — `work-task-updated` 가
+  같은 트리거를 `v8.38` 부터 갖고 있었는데 `then` 이 `Project_Task.md` 하나뿐이었다.
+  그 규칙을 넓히지 않고 따로 연 것은 `Works/*/Work_Task.md` 에서 **헛 발화**하지 않게 하려는 것이다.
 
 - **2026-08-07** — **§6.7 신설**(앞 문서화) — `Project_Task` 예정 17 의 착수 계획.
   임시 문서 `tmp_task17_blindspot_plan.md` 의 내용을 옮기고 **그 파일을 지웠다.**

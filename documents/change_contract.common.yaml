@@ -69,6 +69,33 @@ rules:
       가드로 올릴 수 없다 — "링크가 있는가"는 기계가 세지만
       "그 한 줄이 지금 사실인가"는 읽어야 안다(SyRS SR-28).
 
+  - id: phase-to-feature-plan
+    title: Feature 진척에 Phase 를 더했다
+    when:
+      files:
+        # 🔴 Phase 파일«만» 본다. Works/*/Work_Task.md 는 파일 하나라 이 패턴에 안 걸린다 —
+        #    그쪽에는 Feature 계획서가 없어 발화하면 전부 노이즈다.
+        - "documents/Implementation/**/Work_Task/*.md"
+    then:
+      - path: documents/Implementation/**/implementation_plan.md
+        what: |
+          그 Feature 계획서가 이 Phase 를 «아는가».
+          🔴 절을 새로 만들라는 뜻이 «아니다» — 앞 문서화가 조율형 Works/ 로 갔으면
+             계획서에는 «어디로 갔는지» 와 변경이력 한 줄이면 된다(체계 §3.7.8).
+          계획서 §1「지금 상태」가 그 Phase 의 결과를 담는지도 함께 본다.
+    note: |
+      🔴 2026-08-15 실측에서 나왔다. doc_checker 의 Phase 17개 중 계획서가 아는 것이
+      7개였고, 다섯은 «어디에도» 없었다(변경이력에도 없다).
+
+      빠진 것은 장치가 아니라 then 한 덩어리였다 — work-task-updated 가 같은 트리거를
+      v8.38 부터 갖고 있었는데 then 이 Project_Task.md 하나뿐이었다.
+      그 규칙을 넓히지 않고 따로 연 것은 Works/*/Work_Task.md 에서 헛 발화하지
+      않게 하려는 것이다. 헛 발화가 붙으면 곧 무시된다(체계 §6).
+
+      신선도로는 못 푼다 — Work_Task.md 는 «생성물(색인)»이라 Phase 를 하나 더하면
+      내용과 무관하게 재생성되어 "근거가 바뀌었다"가 늘 참이 된다.
+      근거: documents/Analysis/feature_plan_coverage.md
+
   - id: doc-claims-bug
     title: 문서에 "현재 버그·미구현"이라고 적었다
     when:

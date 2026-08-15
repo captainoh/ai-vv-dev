@@ -93,17 +93,17 @@
   },
   "documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md": {
     "documents/System_Design/rule_monitoring/04_relation.md": "7bee332bcd8bdd7fdaf09f86e692473966d93d2dace53edf41732acab9055030",
-    "documents/change_contract.common.yaml": "8fa6901dbbe0137f0ec1e123c20f7593815952c0b8f0b9ed0a2ad1bc0b80aa07"
+    "documents/change_contract.common.yaml": "fceb7d28c996ceb1f869a956671c1bfb104013c49950ff6771d55326adedb4d8"
   },
   "documents/Implementation/rule_monitoring/spec_layer/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "1799d8c62e9faf0b2148d1500a54b484ac8f89533bbb22996c6508771b5d174f"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "4f1258a2a4fe6913f8193ab5f685a796709787b01009a17ceca7cf9c9521208b"
+    "tests/": "42ff508e9d4e2149062cb035572e6ecd0c39d2f38d88a5ccab7ea6fcca7507e7"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
-    "documents/change_contract.common.yaml": "8fa6901dbbe0137f0ec1e123c20f7593815952c0b8f0b9ed0a2ad1bc0b80aa07",
+    "documents/change_contract.common.yaml": "fceb7d28c996ceb1f869a956671c1bfb104013c49950ff6771d55326adedb4d8",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
   "documents/Reference/claude_memory_system.md": {
@@ -157,7 +157,7 @@
   "documents/System_Design/rule_monitoring/04_relation.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
     "scripts/check_doc_staleness.py": "ccd8337b8d73418a4d18e93adb454065f34a4d88a8797cc966f266a8330fad81",
-    "documents/change_contract.common.yaml": "8fa6901dbbe0137f0ec1e123c20f7593815952c0b8f0b9ed0a2ad1bc0b80aa07"
+    "documents/change_contract.common.yaml": "fceb7d28c996ceb1f869a956671c1bfb104013c49950ff6771d55326adedb4d8"
   },
   "documents/System_Design/rule_monitoring/05_thresholds.md": {
     "scripts/check_docs.py": "302f024954628423fc754cb9ebc9e6111eef29176630a5d334f2db1b774339bf"

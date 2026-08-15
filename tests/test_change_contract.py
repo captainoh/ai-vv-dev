@@ -436,5 +436,54 @@ class CheckerToSkill(unittest.TestCase):
                              "개별 검사기 변경에서 깨어났다 — 조건이 너무 넓다")
 
 
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 파일» 을 git 으로 얻는다")
+class PhaseToFeaturePlan(unittest.TestCase):
+    """`phase-to-feature-plan` — Phase 를 더하면 그 Feature 계획서를 보라 (2026-08-15).
+
+    🔴 **침묵 쪽이 판정선이다.** `Works/*/Work_Task.md` 에서 발화하면
+       그쪽에는 Feature 계획서가 없어 지적이 전부 노이즈가 되고, 곧 무시된다(체계 §6).
+
+    계기: `doc_checker` 의 Phase 17개 중 계획서가 아는 것이 **7개**였다
+          (`documents/Analysis/feature_plan_coverage.md`).
+    """
+
+    RULE = "phase-to-feature-plan"
+    PLAN = "documents/Implementation/rule_monitoring/doc_checker/implementation_plan.md"
+    PHASE = "documents/Implementation/rule_monitoring/doc_checker/Work_Task/phase_99.md"
+
+    def _seed(self, r: "_Repo") -> None:
+        r.write(self.PLAN, "# 계획\n\n본문.\n")
+        r.commit()
+
+    def test_new_phase_file_fires(self):
+        """정탐 — Phase 파일을 더하면 규칙이 깨어나고 계획서가 지적으로 남는다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            self.assertIn(self.RULE, r.fired(), "Phase 신설이 규칙을 깨우지 못했다")
+            self.assertIn(self.RULE, r.pending(),
+                          "계획서를 안 고쳤는데 지적이 남지 않았다")
+
+    def test_works_work_task_is_silent(self):
+        """🔴 판정선 — `Works/` 진척만 고치면 **깨어나지 않는다**.
+
+        그쪽에는 Feature 계획서가 없다. `work-task-updated` 가 그 자리를 이미 맡는다.
+        """
+        with _Repo() as r:
+            self._seed(r)
+            r.write("documents/Works/x/Work_Task.md", "# 진척\n- [x] 끝\n")
+            self.assertNotIn(self.RULE, r.fired(),
+                             "Works 진척에서 깨어났다 — 트리거가 너무 넓다")
+
+    def test_plan_edited_together_clears(self):
+        """이행 — 계획서를 함께 고치면 지적이 사라진다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.write(self.PLAN, "# 계획\n\n본문.\n\n## 9. 이후는 조율형 Works 가 갖는다\n")
+            self.assertNotIn(self.RULE, r.pending(),
+                             "함께 고쳤는데도 지적이 남았다")
+
+
 if __name__ == "__main__":
     unittest.main()

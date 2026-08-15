@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (139차)** **세 번 밀린 값은 고칠 것이 아니라 없앨 것이었다** — `documents/README` 의 「적용 체계」 칸 삭제(사용자 결정 A안) · 밀림 이력 `v8.6`·`v8.7`·**`v8.11`(실제 `v8.49` · 38판)** · 🔴 **뜻이 정의된 적이 없어** 갱신 시점도 없었다 · 세 저장소가 같은 칸을 제각각 썼다 → [ADR-0011](../Decisions/0011_drop_applied_system_version.md)
+
 - **2026-08-15 (138차)** **지도에 없던 실물 셋을 넣었다**(사용자 수정의 후속) — 체계 §2 에 `change_contract` 둘과 `documentation_system/`(**v8.49** · 「두는 저장소에만」 단서) · `Guide` 지도의 체계 §3 **3분할 반영** · 🔴 **트리 문자에 ASCII 파이프가 섞여** 두 곳에서 렌더가 깨져 있었다(검사 밖) · `documents/README` 의 *"지도에 없다"* 가 거짓이 되어 함께 고쳤다 → [경위](../documentation_system/Changelog/change_log_2026-08-15_v8.49_map_adds_rule_data.md)
 
 - **2026-08-15 (137차)** **관측을 포기한 상태였지 미구현이 아니었다** — 예정 14(c) 닫힘 · 14(a) 부분: `--log` **기본 켜기**(자리는 **작업공간** · git 밖 · 회전은 검사기가) · `SR-39` **🟡 → 🟢** · 요구 수준 시험 **17건**(`SR-34` 5 · `SR-39` 12) · 🔴 **시험이 착수 전제를 뒤집었다**(등급 2층) · `tests/README` 를 **두 열**로 → [경위](../Works/answer_log_and_req_tests/walkthrough.md)

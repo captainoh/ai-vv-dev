@@ -63,6 +63,11 @@ source:
 
 ## 변경이력
 
+- **2026-08-15 (2차)** — 위 항목이 남긴 **예정 44 는 닫혔다**.
+  검사기 집합화와 **검사 `D7`**(대조)은 `rule_monitoring` Unit 이 받았다 —
+  [`doc_checker` Phase 86](../rule_monitoring/doc_checker/Work_Task/phase_86.md) · 체계 `v8.52`.
+  **실물 생성만 남아 예정 45 로 갔다** — `triangle_game` 의 두 Unit 이라 이 저장소 밖이다.
+
 - **2026-08-15** — **체계 §3.13.2 `Unit_Task` 규격**(`v8.51` · [Phase 84](Work_Task/phase_84.md)).
   흡수된 Unit 이 **단독 저장소로도 살 때** 진척을 적을 자리를 열었다.
   🔴 **새 층이 아니라 `Project_Task` 의 발췌본**이라 3층 구조는 그대로다 —

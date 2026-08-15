@@ -586,7 +586,7 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
                 if done and len(h.group(1)) <= level:
                     done = False
             # 🔴 아카이브 파일은 «전체가» 완료 구역이다 — 진입점만 절 머리를 갖는다
-            if not done and task.parent.name != TASK_DIR:
+            if not done and task.parent.name not in TASK_DIRS:
                 continue
             for target in LINK.findall(line):
                 m = re.search(r"Works/([^/)]+)/", target)
@@ -610,6 +610,13 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
 TASK_FILE = "Project_Task.md"
 TASK_DIR = "Project_Task"          # 같은 이름의 폴더가 공존한다 (체계 §3.14)
 
+# 🔴 `Unit_Task.md` 는 top `Project_Task` 의 «발췌본» 이다 (체계 §3.13.2 · v8.51).
+#    새 층이 아니라 «같은 층의 부분집합» 이므로 **같은 규격**을 받는다.
+#    집합으로 둔 이유: 이름 하나를 비교하던 자리가 일곱이라, 하나라도 빠뜨리면
+#    그 파일에서 검사가 «조용히» 빈다 — 경고가 아니라 침묵으로 깨진다.
+TASK_FILES = (TASK_FILE, "Unit_Task.md")
+TASK_DIRS = (TASK_DIR, "Unit_Task")
+
 
 def project_task_files(docs_dir: Path) -> list[Path]:
     """`Project_Task` 진입점 + 완료 아카이브 (2026-08-08 · 체계 §3.14).
@@ -624,11 +631,14 @@ def project_task_files(docs_dir: Path) -> list[Path]:
 
     순서를 지킨다 — 진입점이 먼저다. 아카이브는 이름순(차수 구간이 곧 정렬 키다).
     """
-    entry = docs_dir / TASK_FILE
-    out = [entry] if entry.is_file() else []
-    folder = docs_dir / TASK_DIR
-    if folder.is_dir():
-        out += sorted(p for p in folder.glob("completed_*.md") if p.is_file())
+    out: list[Path] = []
+    for name, folder in zip(TASK_FILES, TASK_DIRS):
+        entry = docs_dir / name
+        if entry.is_file():
+            out.append(entry)
+        d = docs_dir / folder
+        if d.is_dir():
+            out += sorted(p for p in d.glob("completed_*.md") if p.is_file())
     return out
 
 
@@ -762,7 +772,80 @@ def _live_queue_numbers(lines: list[str]) -> set[str]:
     return live
 
 
+def _task_family(docs: Path) -> list[Path]:
+    """진입점«들» + 완료 아카이브 — 한 `documents/` 안의 task 파일 전부."""
+    out: list[Path] = []
+    for name, folder in zip(TASK_FILES, TASK_DIRS):
+        out.append(docs / name)
+        d = docs / folder
+        if d.is_dir():
+            out += sorted(d.glob("completed_*.md"))
+    return [p for p in out if p.is_file()]
+
+
+def _link_target(path: Path, root: Path, target: str) -> str | None:
+    """링크를 «저장소 루트 기준» 경로로 편다. 못 펴면 None.
+
+    🔴 정규화가 이 검사의 전부다 — top 은 `../backend/documents/…` 로,
+       Unit 은 `Works/…` 로 같은 파일을 가리킨다. **문자열로 대조하면 전건이 어긋난다.**
+    """
+    t = target.split("#")[0].strip()
+    if not t or "://" in t:
+        return None
+    try:
+        return str((path.parent / t).resolve().relative_to(root.resolve())).replace("\\", "/")
+    except (ValueError, OSError):
+        return None
+
+
+def check_unit_projection(root: Path, docs_dir: Path,
+                          prefixes: "list[str] | None" = None) -> list[Finding]:
+    """D7 — top 완료 항목이 Unit 문서를 링크하는데 그 `Unit_Task` 에 발췌가 없다.
+
+    체계 §3.13.2 규칙 4 의 이행이다. 마지막 단계(`Project_Task` → `Unit_Task`)는
+    **사람이 손으로 옮기는 자리**라 빠져도 아무것도 깨지지 않는다 —
+    Unit 단독 저장소에서 **진척이 조용히 비는 것**이 유일한 증상이다.
+
+    🔴 «직접 링크» 만 본다. 조율표까지 따라가면 2단계 추적이 되어
+       표 파싱에 기대게 되고, 그것이 먼저 깨진다(`검사 D3` 가 겪은 함정).
+    """
+    pres = list(prefixes if prefixes is not None else subtree_prefixes(root))
+    pres = [p for p in pres if (root / p / "documents").is_dir()]
+    if not pres:
+        return []
+    done = {p: {r for f in _task_family(root / p / "documents")
+                for line in f.read_text(encoding="utf-8").splitlines()
+                if DATE_ITEM.match(line)
+                for t in LINK.findall(line)
+                if (r := _link_target(f, root, t))} for p in pres}
+    out: list[Finding] = []
+    for path in _task_family(docs_dir):
+        rel = str(path.relative_to(root)).replace("\\", "/")
+        for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not DATE_ITEM.match(line):
+                continue
+            for t in LINK.findall(line):
+                r = _link_target(path, root, t)
+                pre = next((p for p in pres if r and r.startswith(p + "/")), None)
+                if pre and r not in done[pre]:
+                    out.append(Finding("D7", rel, i,
+                                       f"`{pre}` 문서를 링크하는데 그 Unit_Task 에 발췌가 없다",
+                                       "완료 갱신의 마지막 단계가 빠졌다 (체계 §3.13.2 규칙 4)"))
+                    break
+    return out
+
+
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
+    """진입점«들» + 완료 아카이브 (2026-08-15 · 체계 §3.13.2).
+
+    🔴 `Unit_Task.md` 는 **같은 규격**을 받는다 — top `Project_Task` 의 발췌본이라
+       절 구조도 항목 규칙도 같다. 안 돌리면 그 파일에서 여섯 검사가 «조용히» 빈다.
+    """
+    out = [f for name in TASK_FILES for f in _task_entry(root, docs_dir, docs_dir / name, th)]
+    return out + _completed_archive(root, docs_dir, th)
+
+
+def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> list[Finding]:
     """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23) · D6 죽은 예정 참조.
 
     절마다 형태가 정해져 있다 — §1 표만 · §2 표만 · §3 날짜 목록만.
@@ -772,7 +855,6 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
        완료는 누적이라 계속 자라 «진행 중» 과 «예정» 사이를 벌린다.
        체계 §4.1 이 변경이력을 끝으로 옮긴 것과 같은 이유다(누적 구역은 끝에).
     """
-    path = docs_dir / TASK_FILE
     if not path.is_file():
         return []
     rel = str(path.relative_to(root)).replace("\\", "/")
@@ -826,7 +908,6 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
                 out.append(Finding("W8", rel, i,
                                    f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
                                    "세부는 링크한 문서가 갖는다 (§3.12.1 — 링크 URL 은 세지 않는다)"))
-    out += _completed_archive(root, docs_dir, th)
     return out
 
 
@@ -864,7 +945,7 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
     """
     out: list[Finding] = []
     for path in project_task_files(docs_dir):
-        if path.parent.name != TASK_DIR:
+        if path.parent.name not in TASK_DIRS:
             continue                                   # 진입점은 위에서 이미 봤다
         rel = str(path.relative_to(root)).replace("\\", "/")
         doc = load(path, root)
@@ -1427,9 +1508,9 @@ def _completed_zone(doc: Doc) -> list[bool]:
        놓치면 옛 항목이 면제를 잃어 R1·W2 경고가 한꺼번에 늘어난다.
     """
     flags = [False] * len(doc.lines)
-    if doc.path.parent.name == TASK_DIR and doc.path.name.startswith("completed_"):
+    if doc.path.parent.name in TASK_DIRS and doc.path.name.startswith("completed_"):
         return [True] * len(doc.lines)
-    if doc.name != TASK_FILE:
+    if doc.name not in TASK_FILES:
         return flags
     on = False
     for i, line in enumerate(doc.lines):
@@ -1558,6 +1639,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
+    findings += check_unit_projection(root, docs_dir)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -1565,7 +1647,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1584,6 +1666,7 @@ CODE_DESC = {
     "D4": "check_all 단계가 skill 절에서 빠졌다",
     "D5": "완료 등재가 «경위» 를 가리키지 않는다",
     "D6": "닫힌 예정 번호를 가리킨다",
+    "D7": "Unit 을 링크한 완료 항목이 그 Unit_Task 에 없다",
 }
 
 

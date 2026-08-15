@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (145차)** **침묵 쪽 고장이라 시험을 「빨간 채로」 먼저 썼다** — 예정 44(a)(b): `TASK_FILES`·`TASK_DIRS` **집합화**(이름 비교 7곳) · `check_project_task()` **순회형**(서명 변경) · **검사 `D7` 신설**(top 완료 ↔ Unit 발췌) · 🔴 **오탐 시험이 정탐보다 중요했다** — 경로를 펴지 않으면 전건 오탐 · 체계 `v8.52` → [Phase 86](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_86.md)
+
 - **2026-08-15 (144차)** **인자 한 줄인 줄 알았는데 기준선을 끄는 스위치였다** — `check_all` **8단계**(예정 42(a) · `--all-roots`): 🔴 3단계를 바꿨다면 **「경고가 늘었나」를 통째로 잃었다** — 그래서 **단계를 더했다**(6·7과 같은 길) · subtree 없으면 **조용히 건너뛴다** · 실물 `triangle_game` **루트 3개** 확인 · `검사 D4` 가 못 잡아 **손으로 등재** → [Phase 85](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_85.md)
 
 - **2026-08-15 (143차)** **4층이 되지 않게 「부분집합」으로 정의했다** — 체계 **§3.13.2 `Unit_Task` 규격**(`v8.51`): 흡수된 Unit 이 **단독으로도 진척을 갖는다** · **발췌본**이라 3층 구조는 그대로 · 예정·차수는 안 담는다 · 걸치면 **조율표의 «행» 단위**로 · 🔴 **`§3.13.1` 이 이미 있어 번호를 바꿨다** · 규격만 — 검사기·실물은 예정 44 → [Phase 84](../Implementation/documentation_system/Work_Task/phase_84.md)

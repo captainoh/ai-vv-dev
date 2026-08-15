@@ -269,6 +269,107 @@ class TestProjectTaskFolder(unittest.TestCase):
             self.assertIn("W8", found)
 
 
+class TestUnitProjection(unittest.TestCase):
+    """D7 — top 완료 항목이 Unit 을 링크하는데 `Unit_Task` 에 발췌가 없다.
+
+    체계 §3.13.2 규칙 4. 🔴 **경로 정규화가 이 검사의 전부다** —
+    top 은 `../unit/documents/…`, Unit 은 `Works/…` 로 같은 파일을 가리킨다.
+    문자열로 대조하면 **전건이 오탐**이 되어 검사가 곧 꺼진다.
+    """
+
+    TOP = ("## 3. 완료\n\n- **2026-08-15** 한 일 → "
+           "[보고](../unit/documents/Works/x/walkthrough.md)\n")
+
+    def _repo(self, r, unit_item: str):
+        r.doc("unit/documents/Works/x/walkthrough.md", "# x\n", type_="report")
+        r.doc("unit/documents/Unit_Task.md", "## 3. 완료\n\n" + unit_item, type_="log")
+        r.doc("documents/Project_Task.md", self.TOP, type_="log")
+
+    def _run(self, r, pres):
+        return codes(C.check_unit_projection(r.root, r.root / "documents", pres))
+
+    def test_missing_projection_is_caught(self):
+        """정탐 — Unit_Task 가 그 산출물을 가리키지 않는다."""
+        with TempRepo() as r:
+            self._repo(r, "- **2026-08-01** 다른 일 → [무관](Works/y/walkthrough.md)\n")
+            self.assertIn("D7", self._run(r, ["unit"]))
+
+    def test_relative_paths_normalize(self):
+        """🔴 오탐 방지 — 표기가 달라도 «같은 파일» 이면 통과한다."""
+        with TempRepo() as r:
+            self._repo(r, "- **2026-08-15** 한 일 → [보고](Works/x/walkthrough.md)\n")
+            self.assertNotIn("D7", self._run(r, ["unit"]),
+                             "경로 정규화가 안 된다 — 전건 오탐이 된다")
+
+    def test_no_subtree_is_silent(self):
+        """Unit 이 없으면 아무 말도 하지 않는다 — 이 저장소가 그 경우다."""
+        with TempRepo() as r:
+            self._repo(r, "")
+            self.assertEqual([], C.check_unit_projection(r.root, r.root / "documents", []))
+
+    def test_non_unit_link_is_ignored(self):
+        """top 자기 문서를 가리키는 링크는 대상이 아니다."""
+        with TempRepo() as r:
+            r.doc("documents/Works/z/walkthrough.md", "# z\n", type_="report")
+            r.doc("unit/documents/Unit_Task.md", "## 3. 완료\n", type_="log")
+            r.doc("documents/Project_Task.md",
+                  "## 3. 완료\n\n- **2026-08-15** 한 일 → "
+                  "[보고](Works/z/walkthrough.md)\n", type_="log")
+            self.assertNotIn("D7", self._run(r, ["unit"]))
+
+
+class TestUnitTaskAxis(unittest.TestCase):
+    """`Unit_Task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §3.13.2 · v8.51).
+
+    🔴 **침묵 쪽이 더 위험하다.** 규격만 정하고 검사기를 안 고치면
+       `W8`·`D5`·`W4`·`W11`·`D6` 여섯이 그 파일에서 **통째로 안 돈다** —
+       경고가 느는 것이 아니라 **아무 일도 일어나지 않는다.**
+
+    🔴 면제 구역은 반대로 «즉시» 드러난다 — 안 걸면 누적 항목이
+       `R1`·`W2` 로 한꺼번에 붉어진다(`_completed_zone` docstring).
+    """
+
+    ENTRY = "documents/Unit_Task.md"
+    ARCHIVE = "documents/Unit_Task/completed_001_030.md"
+
+    def test_entry_gets_w8(self):
+        """정탐 — 완료 항목에 링크가 없으면 잡는다."""
+        with TempRepo() as r:
+            r.doc(self.ENTRY, "## 3. 완료\n\n- **2026-08-07** 링크가 없다\n", type_="log")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertIn("W8", found, "Unit_Task 가 양식 검사를 받지 않는다")
+
+    def test_archive_item_rules_apply(self):
+        """정탐 — 아카이브 항목도 `Project_Task/` 와 같은 잣대다."""
+        with TempRepo() as r:
+            r.doc(self.ENTRY, "## 3. 완료\n", type_="log")
+            r.doc(self.ARCHIVE, "- **2026-08-07** 링크가 없다\n", type_="log")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertIn("W8", found)
+
+    def test_archive_is_a_completed_zone(self):
+        """🔴 면제 — 아카이브는 «전체가» 누적 구역이라 옛 표기를 벌하지 않는다."""
+        with TempRepo() as r:
+            p = r.doc(self.ARCHIVE, "- **2026-08-07** 옛 항목 W2 ①\n", type_="log")
+            self.assertTrue(all(C._completed_zone(C.load(p, r.root))),
+                            "Unit_Task 아카이브가 면제를 못 받는다 — 옛 항목이 한꺼번에 붉어진다")
+
+    def test_entry_completed_section_is_exempt(self):
+        """진입점의 «완료» 절도 면제 구역이다."""
+        with TempRepo() as r:
+            p = r.doc(self.ENTRY, "## 1. 진행 중\n\n본문\n\n## 3. 완료\n\n- **2026-08-07** ①\n",
+                      type_="log")
+            flags = C._completed_zone(C.load(p, r.root))
+            self.assertTrue(any(flags), "완료 절이 면제되지 않는다")
+
+    def test_project_task_unchanged(self):
+        """🔴 회귀 — 기존 `Project_Task` 동작이 그대로다. 이것이 판정선이다."""
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n\n- **2026-08-07** 링크가 없다\n")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertIn("W8", found)
+
+
 class TestAsciiNames(Base):
     """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §4.7.1)."""
 

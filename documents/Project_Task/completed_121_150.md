@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (156차)** **빠진 것은 «실행» 이 아니라 «적힌 자리» 였다** — `IT-22`(신선도)·`IT-23`(답변 검사기) 신설: 🔴 `SR-34`·`SR-39` 시험 **21건**이 **같은 명령으로 이미 돌고 있었는데** `verifies` 가 비어 아무 검사도 안 울렸다 · `IT-15`(문서 검사기)에 얹으면 **문장이 거짓**이 된다 · **선례를 규칙으로 올렸다** — 「검사기·hook 하나에 항목 하나」 → [Phase 64](../Implementation/rule_monitoring/regression_tests/Work_Task/phase_64.md)
+
 - **2026-08-15 (155차)** **skill 이 규칙 위반을 «유도» 하고 있었다** — skill↔문서 정합성 4건: 🔴 `doc-work` §1.1 이 *"세 파일을 다 만든다"* 로만 적어 **`Implementation/` 의 walkthrough 제외가 없었다** — 어제 정리한 **11건이 그렇게 생겼다** · §2.3 에 **넷째 단계**(`Unit_Task` 발췌)가 빠져 있었다 · **검사는 생긴 뒤에 잡고 절차는 생기기 전에 막는다** → [Phase 7](../Implementation/Skills/doc_procedure/Work_Task/phase_07.md)
 
 - **2026-08-15 (154차)** **코드 «안» 의 문서는 어느 검사도 안 본다** — 코드↔문서 정합성 5건 보수(조율형 · 네 Feature): 🔴 `project_task_files()` 가 `Unit_Task` 를 도는데 **docstring 은 `Project_Task` 만 말하고 있었다** · 같은 문장이 `SDD` 02·체계 §3.13 에도 · 변경 계약이 **sub 기준선을 못 잡는** 잠재 침묵 · `tests/README` 5 → 9 → [경위](../Works/doc_code_consistency_sweep/walkthrough.md)

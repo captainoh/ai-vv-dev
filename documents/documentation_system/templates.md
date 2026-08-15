@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-14
+updated: 2026-08-15
 status: reviewed
 source:
   - documents/documentation_system/03_documents.md
@@ -789,6 +789,37 @@ status: reviewed
 > **§1 표만 · §2 표만 · §3 날짜 목록만.**
 > **조사만 한 것**(`Analysis/`)은 **§3 완료**에 넣는다 — 위 셋째 줄이 그 예다.
 > 조사가 끝난 시점이 완료이고, 그 조사가 권고한 이행은 **별개 항목**이 된다.
+
+**흡수된 Unit 의 `Unit_Task.md`** (체계 §3.13.2 · 체계 v8.51)
+
+````markdown
+---
+type: log
+updated: 2026-08-15
+status: reviewed
+---
+
+# Unit_Task — `backend` Unit 의 완료 이력
+
+| 항목 | 내용 |
+|------|------|
+| **성격** | top `Project_Task` 의 **발췌본** — 이 Unit 몫만 |
+| **정본** | 상위 제품의 `documents/Project_Task.md` — **이 저장소에는 없다** |
+| **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
+
+> **예정과 차수는 담지 않는다**(체계 §3.13.2) — 무엇을 할지는 top 이 갖고,
+> 차수는 전체를 봐야 매긴다. 여기 순서는 **적은 차례**다.
+
+---
+
+## 완료
+
+- **2026-08-15** 퀴즈 테이블 스키마 정리 → [walkthrough](Works/quizzes_table/walkthrough.md)
+- **2026-07-30** 업로드 래퍼 문서화 → [Reference](Reference/uploader.md)
+````
+
+> **링크는 «이 저장소 안» 상대경로다.** top 을 가리키면 sub 단독에서 깨진다.
+> **걸치는 작업은 조율표의 «행» 단위로** 옮긴다 — 항목 전체가 아니다(체계 §3.13.2 규칙 2).
 
 **완료 구역을 나눈 뒤 — 진입점 §3 은 «색인 표» 다** (체계 §3.12.2 · 체계 v8.28)
 

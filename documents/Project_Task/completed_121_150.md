@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (155차)** **skill 이 규칙 위반을 «유도» 하고 있었다** — skill↔문서 정합성 4건: 🔴 `doc-work` §1.1 이 *"세 파일을 다 만든다"* 로만 적어 **`Implementation/` 의 walkthrough 제외가 없었다** — 어제 정리한 **11건이 그렇게 생겼다** · §2.3 에 **넷째 단계**(`Unit_Task` 발췌)가 빠져 있었다 · **검사는 생긴 뒤에 잡고 절차는 생기기 전에 막는다** → [Phase 7](../Implementation/Skills/doc_procedure/Work_Task/phase_07.md)
+
 - **2026-08-15 (154차)** **코드 «안» 의 문서는 어느 검사도 안 본다** — 코드↔문서 정합성 5건 보수(조율형 · 네 Feature): 🔴 `project_task_files()` 가 `Unit_Task` 를 도는데 **docstring 은 `Project_Task` 만 말하고 있었다** · 같은 문장이 `SDD` 02·체계 §3.13 에도 · 변경 계약이 **sub 기준선을 못 잡는** 잠재 침묵 · `tests/README` 5 → 9 → [경위](../Works/doc_code_consistency_sweep/walkthrough.md)
 
 - **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/Work_Task/phase_86.md)

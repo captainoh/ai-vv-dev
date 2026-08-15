@@ -39,6 +39,10 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |
+| `test_hook_h8_closing.py` | `hooks/session_close_notice.py` — **마감 되먹임** | `SR-32` |
+| `test_hook_handoff_units.py` | handoff 단위 함수 — `is_new`·`age_days` | `SR-37`·`SR-38` |
+| `test_check_answer.py` | `scripts/check_answer.py` — 측정·**로그**·등급 2층 | `SR-39` |
+| `test_doc_staleness.py` | `scripts/check_doc_staleness.py` — 근거 해시 | `SR-34` |
 | `mutate.py` | **시험 자신** | — |
 | `helpers.py` | 경로 주입 · 합성 자료 | — |
 
@@ -103,11 +107,19 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 
 ## 아직 없는 것
 
-| 무엇 | 왜 |
-|---|---|
-| `check_doc_staleness.py`(`SR-34`) | 아직 안 붙였다 |
-| `check_answer.py`(`SR-39`) | 〃 |
-| `H1`·`H4`(`SR-37`·`SR-38`) | 〃 |
+**「요구 수준」과 「단위 함수」는 다른 층이다**(2026-08-15 에 갈랐다).
+요구 수준은 `SyRS` 의 **「검증」 문구**를 그대로 확인하는 것이고,
+단위 함수는 그 안의 함수 하나만 본다.
+
+| 무엇 | 요구 수준 | 단위 함수 |
+|---|:-:|---|
+| `check_doc_staleness.py`(`SR-34`) | 🟢 **5건**(2026-08-15) | — |
+| `check_answer.py`(`SR-39`) | 🟢 **12건**(2026-08-15) | — |
+| `H1`(`SR-37`) | ❌ | 🟢 `age_days` **5건** |
+| `H4`(`SR-38`) | ❌ | 🟢 `is_new` **4건** |
+
+🔴 **종전에는 넷을 「아직 안 붙였다」로만 적어 단위 시험 9건을 가렸다.**
+그러면 *"아무것도 없다"* 로 읽혀 **이미 있는 것을 다시 쓰게 된다.**
 
 **빈칸으로 두지 않고 적는다** — 없는 것을 안 적으면 *"다 덮었다"* 로 읽힌다.
 등재는 `documents/Integration_Test/Integration_Test.md` 가 갖는다.

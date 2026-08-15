@@ -1,6 +1,6 @@
 ---
 type: syrs
-updated: 2026-08-14
+updated: 2026-08-15
 status: draft
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -284,11 +284,11 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-31** 코드 변경 알림    | 🟢  | `session_close_notice.py --mode stop`(되먹임 · [SDD](../System_Design/rule_monitoring_design.md) §3.4).  **검증 둘 다 통과** — 침묵은 합성 시험 7종, **도달은 2026-08-04 실동작 확인**(아래 노트) |
 | **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) — **답변은 `SR-39` 가 갖는다**.<br>**셋째 검증(「늘었는지 알 수 있는가」)은 `H8` 이 이행한다**(2026-08-14 · [SDD](../System_Design/rule_monitoring_design.md) §3.9) — `Project_Task` 몫만, 마감 시점에 되먹인다. 🔴 **착수 동기는 `SR-41` 이었으나 재는 것이 규격이라 여기로 왔다** |
 | **SR-33** 작업 순서       | 🟢  | `session_close_notice.py` — **`H3` 발화에 흡수**(2026-08-04 · [SDD](../System_Design/rule_monitoring_design.md) §3.3)                                                     |
-| **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · 수동). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트                                                                                       |
+| **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · 수동). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트.<br>요구 수준 시험 **5건**(2026-08-15) — 정탐·침묵·이행·근거 소실. 🔴 **「거짓 신선」은 시험이 대신하지 못한다**(`SR-28`) |
 | **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md)                                                                                             |
 | **SR-37** 세션 시작       | 🟢  | `H1` — `hooks.json`(도달 확인)                                                                                                                                           |
 | **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`                                                                                                                                                  |
-| **SR-39** 답변 가독성     | 🟡  | `check_answer.py` — hook `H5` **1단(알림형)** · **`--log` 는 option 이라 기본은 안 남는다** |
+| **SR-39** 답변 가독성     | 🟢  | `check_answer.py` — hook `H5` **1단(알림형)**. 🟢 **2026-08-15 에 `--log` 를 기본으로 켰다**(사용자 결정) — 자리는 **작업공간**(git 밖)이고 회전은 검사기가 한다.<br>넷째 검증(「사람이 나중에 잴 수 있게 남는가」)이 그때까지 **시험조차 불가능**했다 → 요구 수준 시험 **12건** |
 | **SR-40** 문서 신설       | 🟢  | `doc_check_notice.py` — hook `H2` 확장([SDD](../System_Design/rule_monitoring_design.md) §3.7). **실전 확인 통과**(2026-08-06 · `ADR-0008` 생성 때 발화) |
 | **SR-41** 환기의 이행     | 🟢  | `session_close_notice.py` — hook `H7`([SDD](../System_Design/rule_monitoring_design.md) §3.8). **실전 확인 통과**(2026-08-08 · 실제 기록으로 발화·침묵·재발화 방지 셋). 🔴 그 확인이 **결함 2건**을 찾았다 — 시험 152종은 전부 초록이었다 |
 

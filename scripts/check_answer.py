@@ -178,6 +178,32 @@ def write_log(path: str, m: dict, feedback: list[str], notice: list[str]) -> Non
         f.parent.mkdir(parents=True, exist_ok=True)
         with f.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        rotate_log(f)
+    except Exception:
+        pass
+
+
+LOG_MAX_LINES = 5000          # 회전 상한 — 넘으면 «앞» 을 버린다
+LOG_CHECK_BYTES = 512 * 1024  # 이보다 작으면 줄을 세지 않는다 (싼 검사 먼저)
+
+
+def rotate_log(f: Path) -> None:
+    """로그가 상한을 넘으면 앞부분을 버린다 (2026-08-15 · SDD §3.2).
+
+    🔴 날짜별 파일로 나누지 «않는다» — 읽는 자리가 갈리면 「나중에 재는」 일이
+       파일을 모으는 일부터 시작하게 된다. 파일 하나를 유지하는 편이 값이 크다.
+    🔴 크기로 먼저 거른다 — 매 턴 전체를 읽으면 턴마다 비용이 붙는다.
+    🔴 `write_text` 가 아니라 `write_bytes` 다 — Windows 에서 LF 가 CRLF 로 바뀌어
+       JSONL 이 조용히 두 배가 된다(2026-07 실사고와 같은 원인).
+    """
+    try:
+        if f.stat().st_size < LOG_CHECK_BYTES:
+            return
+        lines = f.read_text(encoding="utf-8").splitlines()
+        if len(lines) <= LOG_MAX_LINES:
+            return
+        keep = "\n".join(lines[-LOG_MAX_LINES:]) + "\n"
+        f.write_bytes(keep.encode("utf-8"))
     except Exception:
         pass
 

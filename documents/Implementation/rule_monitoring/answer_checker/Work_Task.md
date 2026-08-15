@@ -25,4 +25,5 @@ status: draft
 | 5 | [커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B](Work_Task/phase_05.md) | 🟢 |
 | 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](Work_Task/phase_07.md) | 🟢 |
 | 8 | [남은 것 ⬜ · 트랙 B](Work_Task/phase_08.md) | 🟡 |
+| 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](Work_Task/phase_80.md) | 🟢 |
 

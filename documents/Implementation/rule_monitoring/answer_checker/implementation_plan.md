@@ -1,6 +1,6 @@
 ---
 type: plan
-updated: 2026-08-06
+updated: 2026-08-15
 status: draft
 implements: [SR-39]
 source:
@@ -25,7 +25,11 @@ source:
 
 - `H5` 가 `Stop` 에서 부른다
 - **출력이 모델에 일부러 안 닿는다** — 닿으면 백틱·표 우회가 비용 0으로 성립한다
-- `--strict` 를 걸지 않았다(사다리 1단) · `--log` 는 기본 꺼짐
+- `--strict` 를 걸지 않았다(사다리 1단)
+- **`--log` 를 기본으로 켰다**(2026-08-15) — 자리는 **작업공간**(git 밖)이고
+  경로는 `hooks.json` 이 계산해 넘긴다. 회전은 검사기가 한다(`LOG_MAX_LINES`)
+- **등급이 2층이다** — `--strict` 는 `feedback`(지칭어)만 막고 `notice`(밀도·폭·표)는 안 막는다.
+  볼드 하나로 답변을 되돌리면 곧 우회 대상이 되기 때문이다(`SDD` §3.2)
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
 
@@ -34,6 +38,10 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-15** — §1 을 고쳤다 — **`--log` 기본 켜기**와 **등급 2층**([Phase 80](Work_Task/phase_80.md)).
+  🔴 **그 한 줄이 낡아 있었다** — *"`--log` 는 기본 꺼짐"* 이 `요구 SR-39` 를 🟡 에 묶어 두던 사유였다.
+  경위: [`answer_log_and_req_tests`](../../../Works/answer_log_and_req_tests/walkthrough.md).
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).

@@ -1,0 +1,170 @@
+# -*- coding: utf-8 -*-
+"""`check_answer.py` — 요구 `SR-39` 수준의 회귀 시험 (2026-08-15).
+
+`SyRS` 가 `SR-39` 의 검증을 넷으로 적어 두었고 그것을 그대로 옮겼다.
+
+   | 검증 문구 | 시험 |
+   |---|---|
+   | 규격을 어긴 답변에서 걸리는가 | `test_over_threshold_is_caught` |
+   | 어기지 않은 답변에서 안 걸리는가 | `test_clean_answer_is_silent` |
+   | 결과가 모델 맥락에 «오지 않는가» | `DoesNotReachTheModel` 넷 |
+   | 사람이 나중에 잴 수 있게 «남는가» | `test_log_records_every_turn` |
+
+🔴 넷째가 이 시험 묶음의 계기다 — 2026-08-15 이전에는 `--log` 가 option 이라
+   그 검증을 **쓸 수조차 없었다**. 그래서 `SyRS` 이행표가 🟡 였다.
+
+경위: `documents/Works/answer_log_and_req_tests/`
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
+import check_answer as C
+
+
+CLEAN = "\n".join([
+    "짧은 문장이다.",
+    "여기에 근거를 적는다.",
+    "**하나만** 강조한다.",
+] + ["평범한 줄이다." for _ in range(25)])
+
+# 볼드가 줄마다 둘씩 — 밀도 상한을 크게 넘긴다
+NOISY = "\n".join([f"**{i}번** 항목은 **중요**하다." for i in range(30)])
+
+
+class Measure(unittest.TestCase):
+    """SR-39 — 「어긴 답변에서 걸리고, 안 어긴 답변에서 조용한가」."""
+
+    def _judge(self, text: str):
+        return C.judge(C.measure(text), C.Thresholds())
+
+    def test_over_threshold_is_caught(self):
+        feedback, notice = self._judge(NOISY)
+        self.assertTrue(feedback or notice, "볼드가 포화인데 아무것도 걸리지 않았다")
+
+    def test_clean_answer_is_silent(self):
+        """🔴 침묵 쪽이 짝이다 — 「잡는가」만 두면 조건을 넓혀도 초록이다."""
+        feedback, notice = self._judge(CLEAN)
+        self.assertEqual([], feedback + notice, f"규격 안인데 걸렸다: {feedback + notice}")
+
+    def test_code_block_is_not_measured(self):
+        """코드 블록은 산문 잣대를 대면 전부 걸린다 — 분모에서 뺀다(SDD §3.2)."""
+        text = CLEAN + "\n\n```\n" + "\n".join("x = 1" for _ in range(40)) + "\n```\n"
+        self.assertEqual([], sum(self._judge(text), []), "코드 블록이 측정에 들어갔다")
+
+
+class DoesNotReachTheModel(unittest.TestCase):
+    """SR-39 — 「결과가 모델 맥락에 «오지 않는가»」.
+
+    🔴 이 층이 이 검사기의 boundary 다(SDD §3.2) — 그 자리에서 알리면
+       백틱·표 우회가 비용 0 으로 성립한다. `--strict` 없이는 **항상 exit 0** 이어야 한다.
+    """
+
+    def _transcript(self, td: str, text: str) -> Path:
+        p = Path(td) / "t.jsonl"
+        rows = [
+            {"type": "user", "message": {"content": "질문"}},
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}},
+        ]
+        p.write_bytes(("\n".join(json.dumps(r, ensure_ascii=False) for r in rows)
+                       + "\n").encode("utf-8"))
+        return p
+
+    def _run(self, text: str, extra: list[str]) -> int:
+        with tempfile.TemporaryDirectory() as td:
+            t = self._transcript(td, text)
+            argv = sys.argv
+            sys.argv = ["check_answer.py", "--transcript", str(t), "--quiet"] + extra
+            try:
+                return C.main()
+            finally:
+                sys.argv = argv
+
+    def test_noisy_answer_still_exits_zero(self):
+        self.assertEqual(0, self._run(NOISY, []), "되먹임 없이 turn 을 되돌렸다")
+
+    def test_clean_answer_exits_zero(self):
+        self.assertEqual(0, self._run(CLEAN, []))
+
+    def test_strict_does_not_block_on_notice_only(self):
+        """🔴 등급 2층 — 볼드 밀도«만»이면 `--strict` 여도 막지 «않는다»(SDD §3.2).
+
+        *"볼드 밀도 하나로 답변을 되돌리면 곧 우회 대상이 된다"* — 그 선행 조건이
+        코드에 실제로 들어 있는지를 굳힌다. 🔴 **이 시험은 착수 때 반대로 적었다가
+        실패로 드러나 고친 것**이다(계획의 전제가 틀렸다).
+        """
+        self.assertEqual(0, self._run(NOISY, ["--strict"]),
+                         "notice 등급 하나로 답변을 되돌렸다 — 등급 2층이 무너졌다")
+
+    def test_strict_blocks_on_feedback_grade(self):
+        """짝 — 되먹임 등급(`R1`)이면 `--strict` 로 막는다. 2단으로 올릴 길이 살아 있다."""
+        bare = "\n".join(["§4.6 을 보라.", "[28] 도 함께 본다.", "W2 가 잡는다."] * 8)
+        self.assertEqual(2, self._run(bare, ["--strict"]),
+                         "되먹임 등급인데 막지 않았다")
+
+
+class LogPersistence(unittest.TestCase):
+    """SR-39 — 「사람이 나중에 잴 수 있게 남는가」 · 회전 · 실패 삼키기."""
+
+    def _rec(self, text: str, path: Path) -> None:
+        m = C.measure(text)
+        f, n = C.judge(m, C.Thresholds())
+        C.write_log(str(path), m, f, n)
+
+    def test_log_records_every_turn(self):
+        """🔴 통과한 턴도 남는다 — 분모가 없으면 발화율을 못 잰다."""
+        with tempfile.TemporaryDirectory() as td:
+            log = Path(td) / "sub" / "metrics.jsonl"
+            self._rec(CLEAN, log)      # 통과하는 턴
+            self._rec(NOISY, log)      # 걸리는 턴
+            rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(2, len(rows), "통과한 턴이 빠졌다 — 분모가 사라진다")
+            self.assertEqual([], rows[0]["codes"])
+            self.assertTrue(rows[1]["codes"], "걸린 턴인데 코드가 안 남았다")
+
+    def test_log_keeps_no_answer_text(self):
+        """🔴 내용은 남기지 않는다 — 수치와 코드명뿐이다."""
+        with tempfile.TemporaryDirectory() as td:
+            log = Path(td) / "metrics.jsonl"
+            self._rec(NOISY, log)
+            blob = log.read_text(encoding="utf-8")
+            self.assertNotIn("항목은", blob, "답변 텍스트가 로그에 남았다")
+
+    def test_rotation_drops_the_front(self):
+        """회전 — 상한을 넘으면 «앞» 이 잘리고 마지막 줄은 살아 있다."""
+        with tempfile.TemporaryDirectory() as td:
+            log = Path(td) / "metrics.jsonl"
+            row = json.dumps({"at": "x", "pad": "y" * 200}, ensure_ascii=False)
+            over = C.LOG_MAX_LINES + 50
+            log.write_bytes(("\n".join(f'{row[:-1]},"i":{i}}}' for i in range(over))
+                             + "\n").encode("utf-8"))
+            self.assertGreater(log.stat().st_size, C.LOG_CHECK_BYTES, "시험 전제가 깨졌다")
+            C.rotate_log(log)
+            lines = log.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(C.LOG_MAX_LINES, len(lines))
+            self.assertIn(f'"i":{over - 1}', lines[-1], "마지막 줄이 잘렸다")
+
+    def test_small_log_is_untouched(self):
+        """🔴 짝 — 상한 아래면 손대지 않는다(매 턴 전체를 읽지 않는다)."""
+        with tempfile.TemporaryDirectory() as td:
+            log = Path(td) / "metrics.jsonl"
+            log.write_bytes(b'{"a":1}\n{"a":2}\n')
+            C.rotate_log(log)
+            self.assertEqual(2, len(log.read_text(encoding="utf-8").splitlines()))
+
+    def test_unwritable_path_is_silent(self):
+        """실패가 턴을 막지 않는다 — 기록은 부수적이다."""
+        with tempfile.TemporaryDirectory() as td:
+            blocked = Path(td) / "file.txt"
+            blocked.write_bytes(b"x")
+            self._rec(CLEAN, blocked / "under_a_file.jsonl")   # 파일 아래 경로 — 쓸 수 없다
+
+
+if __name__ == "__main__":
+    unittest.main()

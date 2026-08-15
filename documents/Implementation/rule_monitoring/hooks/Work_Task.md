@@ -41,7 +41,7 @@ status: draft
 | 49 | [신설 문서에는 `frozen_lines` 면제를 끈다 ✅ (2026-08-06)](Work_Task/phase_49.md) | 🟢 |
 | 50 | [경고 기준선 · 「늘어난 것만」 본다 ✅ (2026-08-06)](Work_Task/phase_50.md) | 🟢 |
 | 55 | [환기의 «이행» 을 재고 올린다 (`SR-40` 확장) 🟡 착수 (2026-08-08)](Work_Task/phase_55.md) | 🟡 |
-| 56 | [환기가 skill 을 «지목» 하게 한다 (`Project_Task` 예정 20) 🟡 착수 (2026-08-08)](Work_Task/phase_56.md) | 🟡 |
+| 56 | [환기가 skill 을 «지목» 하게 한다 (`Project_Task` 예정 20) ✅ (2026-08-08)](Work_Task/phase_56.md) | 🟢 |
 | 65 | [`H7` 이 «인용»을 환기로 읽었다 ✅ (2026-08-13)](Work_Task/phase_65.md) | 🟢 |
 | 67 | [`H2` 마감 환기 ✅ (2026-08-13 · 예정 38)](Work_Task/phase_67.md) | 🟢 |
 | 68 | [`skills/` 를 고치는 동안 아무 말도 안 하고 있었다 ✅ (2026-08-14)](Work_Task/phase_68.md) | 🟢 |

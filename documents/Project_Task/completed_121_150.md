@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-15 (138차)** **지도에 없던 실물 셋을 넣었다**(사용자 수정의 후속) — 체계 §2 에 `change_contract` 둘과 `documentation_system/`(**v8.49** · 「두는 저장소에만」 단서) · `Guide` 지도의 체계 §3 **3분할 반영** · 🔴 **트리 문자에 ASCII 파이프가 섞여** 두 곳에서 렌더가 깨져 있었다(검사 밖) · `documents/README` 의 *"지도에 없다"* 가 거짓이 되어 함께 고쳤다 → [경위](../documentation_system/Changelog/change_log_2026-08-15_v8.49_map_adds_rule_data.md)
+
 - **2026-08-15 (137차)** **관측을 포기한 상태였지 미구현이 아니었다** — 예정 14(c) 닫힘 · 14(a) 부분: `--log` **기본 켜기**(자리는 **작업공간** · git 밖 · 회전은 검사기가) · `SR-39` **🟡 → 🟢** · 요구 수준 시험 **17건**(`SR-34` 5 · `SR-39` 12) · 🔴 **시험이 착수 전제를 뒤집었다**(등급 2층) · `tests/README` 를 **두 열**로 → [경위](../Works/answer_log_and_req_tests/walkthrough.md)
 
 - **2026-08-15 (136차)** **전제가 뒤집혔다 — 표준 형식에는 「Phase 별 절」이 없다** — 예정 41 조사: Feature **12개 · Phase 91개** 전수(범위가 종전 「여섯」의 두 배) · 기계 판정 「없음」 **66** 이지만 `doc_checker` **§4~§8 이 예외**였고 나머지는 골격만 유지 · `hooks` 는 **날짜로 반영**해 축 2 가 대리 지표임을 드러냈다 · **이행할 것 없음** → [경위](../Analysis/feature_plan_coverage_survey.md)

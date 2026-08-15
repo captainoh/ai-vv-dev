@@ -41,7 +41,9 @@ ai_agent_skills/
 │   │   ├─ 00_notation.md        §0  표기·기호
 │   │   ├─ 01_scope.md           §1  적용 범위
 │   │   ├─ 02_map.md             §2  문서 지도
-│   │   ├─ 03_documents.md       §3  문서별 상세(Project_Task·Work_Task 규격)
+│   │   ├─ 03_documents.md       §3          문서별 상세 : 입구 표 — 네 문서가 답하는 질문
+│   │   ├─ 03a_chain.md          §3.1~3.6.1  문서별 상세 : 사슬 문서 — MRS 부터 시험까지
+│   │   ├─ 03b_non_chain.md      §3.7~3.14   문서별 상세 : 사슬 밖 — 작업 · 상시 · task 3층
 │   │   ├─ 04_format.md          §4  서식 · frontmatter · 링크
 │   │   ├─ 04a_checks.md         §4.6 서식 검사 — 검사 코드 전수 목록
 │   │   ├─ 05_lifecycle.md       §5  수명주기(갱신·누적·박제)

@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-15 | `v8.49` | [문서 지도에 규칙 데이터와 체계 폴더를 넣었다](Changelog/change_log_2026-08-15_v8.49_map_adds_rule_data.md) | 체계 §2 문서 지도에 **세 줄** |
 | 2026-08-15 | `v8.48` | [항목 길이는 «본문» 으로 센다](Changelog/change_log_2026-08-15_v8.48_task_item_length_metric.md) | 체계 §3.12.1 (4) 계측 명시 · §3.12.2 (4) **정정** |
 | 2026-08-14 | `v8.47` | [세션 handoff 가 닫히지 않던 규칙 공백을 메웠다](Changelog/change_log_2026-08-14_v8.47_handoff_rule_gaps.md) | 체계 §1.4 세 곳 · `ADR-DS-0011` §1.1 · `templates.md` §1.4 |
 | 2026-08-14 | `v8.46` | [체계 §3 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)](Changelog/change_log_2026-08-14_v8.46_split_section_3.md) | 체계 §3 → `03_documents.md`(입구) · `03a_chain.md` · `03b_non_chain.md` |

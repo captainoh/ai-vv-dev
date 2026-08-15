@@ -287,7 +287,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · 수동). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트.<br>요구 수준 시험 **5건**(2026-08-15) — 정탐·침묵·이행·근거 소실. 🔴 **「거짓 신선」은 시험이 대신하지 못한다**(`SR-28`) |
 | **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md)                                                                                             |
 | **SR-37** 세션 시작       | 🟢  | `H1` — `hooks.json`(도달 확인)                                                                                                                                           |
-| **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`                                                                                                                                                  |
+| **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`.<br>🔴 **더 구현하지 않는다**(2026-08-15 · [ADR-0014](../Decisions/0014_sr38_not_implemented.md)) — 우회 경로가 셋이고(**사용자 요청** · **`resume`**) **터미널을 닫으면 발화 기회 자체가 없다**. 요구 수준 시험도 만들지 않는다 |
 | **SR-39** 답변 가독성     | 🟢  | `check_answer.py` — hook `H5` **1단(알림형)**. 🟢 **2026-08-15 에 `--log` 를 기본으로 켰다**(사용자 결정) — 자리는 **작업공간**(git 밖)이고 회전은 검사기가 한다.<br>넷째 검증(「사람이 나중에 잴 수 있게 남는가」)이 그때까지 **시험조차 불가능**했다 → 요구 수준 시험 **12건** |
 | **SR-40** 문서 신설       | 🟢  | `doc_check_notice.py` — hook `H2` 확장([SDD](../System_Design/rule_monitoring_design.md) §3.7). **실전 확인 통과**(2026-08-06 · `ADR-0008` 생성 때 발화) |
 | **SR-41** 환기의 이행     | 🟢  | `session_close_notice.py` — hook `H7`([SDD](../System_Design/rule_monitoring_design.md) §3.8). **실전 확인 통과**(2026-08-08 · 실제 기록으로 발화·침묵·재발화 방지 셋). 🔴 그 확인이 **결함 2건**을 찾았다 — 시험 152종은 전부 초록이었다 |

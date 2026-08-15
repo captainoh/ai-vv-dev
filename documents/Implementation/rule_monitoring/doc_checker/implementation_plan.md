@@ -586,6 +586,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 > 수치: [`Analysis`](../../../Analysis/feature_plan_coverage.md)
 >
 > **앞으로는 기계가 짚는다** — 변경 계약 `phase-to-feature-plan`(Phase 78).
+>
+> **이 형식은 여기 하나뿐이다**(2026-08-15 전수 · [`Analysis`](../../../Analysis/feature_plan_coverage_survey.md)) —
+> Feature 12개의 표준 골격에는 **「Phase 별 절」이 없고** §4~§8 이 예외다.
+> 다른 계획서는 §1「지금 상태」와 변경이력으로 반영하며, 표본 셋에서 **낡지 않았다.**
 
 ---
 

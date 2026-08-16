@@ -86,6 +86,10 @@ source:
 
 ### 3.1 규격 초안 — 체계 §3.12.1 §1 행에 붙일 단서
 
+> **정정 (2026-08-16)** — 아래 초안이 **축을 «폴더» 로 잡아 과했다.**
+> `Work_Task/phase_NN.md` 는 닫히는 단위라 「진행 중」에 둘 수 있다 — `v8.57` 이 바로잡았다.
+> 경위: [`Works/running_section_link_target`](../running_section_link_target/walkthrough.md)
+
 > **§1 에는 «끝나는 작업»만 둔다.** `Implementation/<Unit>/<Feature>/` 는 마감 시점이
 > 없으므로(§3.7.7) 여기 두지 않는다 — 그 진척은 **§3 완료가 Phase 단위로** 갖는다.
 > §1 에 두면 `검사 W11` 이 **영영 울지 못한다**: 조건이 「진척서가 `closed`」인데
@@ -135,6 +139,12 @@ grep -oE "\(\.\./\.\./Implementation[^)]*\)" documents/Works/running_section_sco
 ---
 
 ## 변경이력
+
+- **2026-08-16 (2차)** — **정정**(체계 §5.3 (c)) — §3.1 초안의 축이 과했다.
+  `status` 는 **`closed` 로 둔다** — `검사 W4` 가 종료된 issue 계획서에 그 값을 요구한다.
+  정정은 **배너와 취소선**이 나른다.
+  `status` 는 **`closed` 로 둔다** — `검사 W4` 가 종료된 issue 계획서에 그 값을 요구한다.
+  정정은 **배너와 취소선**이 나른다.
 
 - **2026-08-16** — 최초 작성.
 

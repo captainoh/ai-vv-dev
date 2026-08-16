@@ -735,6 +735,15 @@ def item_length(line: str) -> int:
     return len(LINK_FULL.sub(lambda m: m.group(1), line))
 
 
+# W11 이 상태를 물을 수 있는 «닫히는 단위» (체계 §3.12.1 · v8.57).
+#   Works/<issue>/Work_Task.md          — issue 가 종료된다
+#   Implementation/…/Work_Task/phase_NN.md — Phase 가 닫힌다
+# 🔴 Unit·Feature 의 Work_Task.md 진입점도 같은 이름이라 이 정규식으로는 안 갈린다.
+#    갈릴 필요가 없다 — 진입점은 status 가 늘 draft 라 아래 판정이 조용히 넘어간다.
+#    «걸지 말라» 는 규칙 쪽이 막고, 여기는 «닫혔으면 알린다» 만 한다.
+CLOSING_UNIT = re.compile(r"Work_Task(?:\.md|/phase_[^/]+\.md)$")
+
+
 def _closed_while_running(root: Path, docs_dir: Path,
                           rel: str, line_no: int, line: str) -> list[Finding]:
     """W11 §1 진행 중인데 그 작업의 진척서가 이미 `closed` 다 (체계 §3.13).
@@ -746,10 +755,15 @@ def _closed_while_running(root: Path, docs_dir: Path,
     🔴 «행에 링크가 있다» 는 전제는 `W8` 이 지켜 준다 — 없으면 그쪽이 먼저 보고한다.
     🔴 «확인하라» 이지 «틀렸다» 가 아니다 — 한 행이 여러 작업을 묶고 그중 하나만
        끝났으면 남는 것이 옳다. 그래서 경고 등급에 머문다.
+    🔴 Phase 파일도 본다 (2026-08-16 · 체계 v8.57). 판정 축은 «폴더» 가 아니라
+       **«그 링크가 닫히는가»** 다 — `Work_Task.md` 는 `Works/` 에서 닫히고,
+       `Implementation/` 에서는 **Phase 가 닫힌다**(체계 §3.7.7).
+       종전에는 `endswith("Work_Task.md")` 라 Phase 링크를 «건너뛰었다»:
+       규칙만 넓히면 감시가 0 인 채로 남는다.
     """
     out: list[Finding] = []
     for target in LINK.findall(line):
-        if not target.endswith("Work_Task.md"):
+        if not CLOSING_UNIT.search(target.split("#")[0]):
             continue
         f = (docs_dir / target.split("#")[0]).resolve()
         if not f.is_file():

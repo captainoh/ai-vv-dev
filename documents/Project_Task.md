@@ -23,10 +23,10 @@ status: reviewed
 | 작업 | 상태 | 링크 |
 |------|------|------|
 
-> **지금 비어 있다 (2026-08-16).** 이것이 정상 상태다 — 진행 중인 «끝나는 작업»이 없다는 뜻이다.
-> 🔴 **여기에 `Implementation/<Unit>/<Feature>/` 를 두지 않는다**(체계 §3.12.1 · `v8.56`) —
-> 그것은 마감 시점이 없어(체계 §3.7.7) 한번 들어오면 나가지 않고,
-> `검사 W11` 이 **영영 울지 못한다.** 살아 있는 층의 진척은 **§3 완료가 Phase 단위로** 갖는다.
+> **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.12.1) —
+> `Works/<issue>/Work_Task.md` 이거나 `Implementation/…/Work_Task/phase_NN.md`.
+> 🔴 **Unit·Feature 의 `Work_Task.md` 진입점은 걸지 않는다** — 색인이라 마감 시점이 없어
+> 한번 들어오면 나가지 않고 `검사 W11` 이 그 자리에서 울지 못한다.
 
 ## 2. 예정
 
@@ -59,7 +59,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **121~150차** | 2026-08-14 ~ | 40 | [completed_121_150](Project_Task/completed_121_150.md) |
+| **121~150차** | 2026-08-14 ~ | 41 | [completed_121_150](Project_Task/completed_121_150.md) |
 | 91~120차 | 2026-08-09 ~ 08-14 | 30 | [completed_091_120](Project_Task/completed_091_120.md) |
 | 61~90차 | 2026-08-06 ~ 08-09 | 30 | [completed_061_090](Project_Task/completed_061_090.md) |
 | 31~60차 | 2026-08-04 ~ 08-06 | 30 | [completed_031_060](Project_Task/completed_031_060.md) |

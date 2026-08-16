@@ -597,6 +597,14 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-16 (13차)** — **`검사 W11` 이 Phase 파일을 본다**(`v8.57` · [Phase 89](Work_Task/phase_89.md) ·
+  조율형 [`running_section_link_target`](../../../Works/running_section_link_target/implementation_plan.md)).
+  판정 축이 «어느 폴더인가» 가 아니라 **«그 링크가 닫히는가»** 라는 것이 이번에 확정됐다.
+  🔴 **종전 한 줄이 침묵 조건이었다** — `endswith("Work_Task.md")` 라 Phase 링크를 건너뛰었고,
+  `검사 W8` 은 경로에 `Work_Task` 문자열이 있어 통과한다.
+  **규칙만 넓혔다면 규격은 맞아지고 기계는 아무것도 안 보는 상태가 됐다.**
+  진입점(`Feature/Work_Task.md`)은 **가르지 않았다** — `status` 가 늘 `draft` 라 조용히 넘어간다.
+
 - **2026-08-15 (12차)** — **`project_task_files()` docstring 과 `SDD` 02 를 실제에 맞췄다**
   ([Phase 88](Work_Task/phase_88.md) · 조율형 [`doc_code_consistency_sweep`](../../../Works/doc_code_consistency_sweep/implementation_plan.md)).
   🔴 **코드 «안» 의 문서는 어느 검사도 안 본다** — 신선도는 문서의 `source:` 를,

@@ -1,7 +1,7 @@
 ---
 type: log
 updated: 2026-08-16
-status: closed
+status: corrected
 ---
 
 # 2026-08-16 · v8.56 — `§1 진행 중` 에는 「끝나는 작업」만 둔다
@@ -11,6 +11,14 @@ status: closed
 | **대상** | 체계 §3.12.1 — `Project_Task` 양식 표의 §1 행 |
 | **계기** | 사용자 질문 — *"§1 의 「규칙 준수 감시」를 어떻게 종료시키나"* |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
+| **상태** | 🔴 **정정됨** — 아래 배너 · `v8.57` 이 바로잡았다 |
+
+> **정정 (2026-08-16)** — 이 판이 **축을 «폴더» 로 잡은 것이 틀렸다.**
+> `Implementation/…/Work_Task/phase_NN.md` 는 **닫히는 단위**라 「진행 중」에 둘 수 있다.
+> 맞는 축은 **«그 링크가 닫히는가»** 이고, 걸면 안 되는 것은 **Unit·Feature 의 진입점**뿐이다.
+> 이 판대로면 **진행 중인 Phase 를 「완료」에 두라는 뜻**이 되어 모순이다.
+> 근거·경위: [`v8.57` 로그](change_log_2026-08-16_v8.57_running_section_link_target.md)
+> **§4 의 «결과» 는 유지된다** — 그 행을 내린 시점에 열린 Phase 가 0개였다.
 
 ---
 
@@ -50,14 +58,16 @@ status: closed
 | # | 무엇 |
 |:-:|---|
 | 1 | §1 에는 **끝나는 작업만** 둔다 |
-| 2 | `Implementation/<Unit>/<Feature>/` 는 두지 않는다 — 진척은 **§3 이 Phase 단위로** 갖는다 |
-| 3 | `Implementation/` 쪽을 걸어야 하면 **Unit 이 아니라 지금 도는 조율형 작업**을 건다 |
+| 2 | ~~`Implementation/<Unit>/<Feature>/` 는 두지 않는다~~ → **진입점만** 걸지 않는다(`v8.57`) |
+| 3 | ~~`Implementation/` 쪽은 조율형 작업을 건다~~ → **도는 `phase_NN.md` 를 건다**(`v8.57`) |
 
 **§1 절을 없애지 않았다.** 살아 있는 Unit 을 가리킬 자리는
 `documents/README.md` 정본 표가 이미 갖고 있어, 없애면 §1 의 값만 잃는다.
 
-**새 검사 축을 만들지 않았다.** 표본이 1건이라 체계 §1.1 이 막는다 —
-`검사 W11` 은 그대로 두고, 다음에 §1 에 들어오는 것이 끝나는 작업이면 그때 처음으로 조건을 만족한다.
+**새 검사 축을 만들지 않았다.** 표본이 1건이라 체계 §1.1 이 막는다.
+~~`검사 W11` 은 그대로 두고, 다음에 §1 에 들어오는 것이 끝나는 작업이면 그때 조건을 만족한다.~~
+→ **정정**: 그대로 두면 안 됐다. 판정 대상이 `Work_Task.md` 로 한정돼 **Phase 링크를 안 본다** —
+`v8.57` 이 넓혔다. **새 축은 여전히 만들지 않았다**(대상만 넓혔다).
 
 ## 4. 계획대로 되지 않은 것
 
@@ -74,6 +84,12 @@ status: closed
 - 조율형 작업: [`Works/running_section_scope`](../../Works/running_section_scope/walkthrough.md)
 - 도입 완료 판정: [`rule_monitoring` Phase 20](../../Implementation/rule_monitoring/Work_Task/phase_20.md)
 - 이 판의 Phase: [`documentation_system` Phase 88](../../Implementation/documentation_system/Work_Task/phase_88.md)
+
+## 변경이력
+
+- **2026-08-16** — **정정**(체계 §5.3 (c)). 축을 «폴더» 에서 **«닫히는가»** 로 바로잡았다.
+  계기는 사용자 지적이다 — *"Phase 가 그 작업의 상태를 갖는다"*.
+  본문에 취소선과 정정값을 병기하고 상단에 배너를 달았다. `status: corrected`.
 
 ## 용어 요약표
 

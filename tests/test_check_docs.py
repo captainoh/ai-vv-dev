@@ -147,6 +147,31 @@ class TestClosedWhileRunning(unittest.TestCase):
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
             self.assertNotIn("W11", found)
 
+    # ── Phase 파일도 «닫히는 단위» 다 (2026-08-16 · 체계 v8.57) ──────────
+    # 🔴 종전 판정은 `endswith("Work_Task.md")` 라 Phase 링크를 «건너뛰었다».
+    #    그래서 규칙만 넓히면 감시가 여전히 0 이 된다 — 조건이 성립할 수 없는
+    #    검사는 실패하지 않는다(v8.56 이 그 형태로 났다).
+
+    PHASE_ROW = ("| **작업** | 상태 |"
+                 " [진척](Implementation/u/f/Work_Task/phase_07.md) |\n")
+
+    def phase_codes(self, status: str) -> list[str]:
+        with TempRepo() as r:
+            r.doc("documents/Implementation/u/f/Work_Task/phase_07.md",
+                  "본문\n", type_="log", status=status)
+            body = ("## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n"
+                    + self.PHASE_ROW)
+            r.doc("documents/Project_Task.md", body)
+            return codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+
+    def test_closed_phase_in_running_section(self):
+        """정탐 — 닫힌 Phase 가 §1 에 남아 있다."""
+        self.assertIn("W11", self.phase_codes("closed"))
+
+    def test_open_phase_is_clean(self):
+        """침묵 — 도는 Phase 는 §1 에 «있어야» 한다. 잡으면 전건 오탐이다."""
+        self.assertNotIn("W11", self.phase_codes("draft"))
+
 
 class TestDeadQueueReference(unittest.TestCase):
     """`D6` — §1·§2 가 «닫힌» 예정 번호를 가리킨다 (2026-08-14).

@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-16 (161차)** **축이 「폴더」였던 것이 원인이다** — `v8.56` 정정(`v8.57` · 사용자 지적): 「진행 중」 행은 **닫히는 단위**를 건다 — `Works/…/Work_Task.md` 또는 `Work_Task/phase_NN.md` · 🔴 **규칙만 고쳤으면 감시가 0인 채였다** — `검사 W11` 이 `endswith("Work_Task.md")` 로 걸러 Phase 링크를 안 봤다 · **결과(그 행을 내린 것)는 유지된다** → [경위](../Works/running_section_link_target/walkthrough.md)
+
 - **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.12.1 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
 
 - **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Implementation/rule_monitoring/Work_Task/phase_20.md)

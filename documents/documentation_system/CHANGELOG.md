@@ -24,6 +24,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-16 | `v8.57` | [`§1 진행 중` 의 축을 「닫히는가」로 바로잡았다](Changelog/change_log_2026-08-16_v8.57_running_section_link_target.md) | 체계 §3.12.1 — `Project_Task` 「진행 중」 행의 링크 대상 |
 | 2026-08-16 | `v8.56` | [`§1 진행 중` 에는 「끝나는 작업」만 둔다](Changelog/change_log_2026-08-16_v8.56_running_section_finite_only.md) | 체계 §3.12.1 — `Project_Task` 양식 표의 §1 행 |
 | 2026-08-15 | `v8.55` | [이번 판들의 파급을 보수했다](Changelog/change_log_2026-08-15_v8.55_consistency_sweep.md) | 체계 §5.2 표 · `98_glossary` · §3.7.3 표기 · §2 지도 · 진입점 대응표 · `updated` 3건 |
 | 2026-08-15 | `v8.54` | [`§3.7.3` 의 근거를 실측으로 바꾸고 검사 `D8` 을 붙였다](Changelog/change_log_2026-08-15_v8.54_implementation_no_walkthrough_check.md) | 체계 §3.7.3 근거 문단 · §4.6 표에 `D8` |

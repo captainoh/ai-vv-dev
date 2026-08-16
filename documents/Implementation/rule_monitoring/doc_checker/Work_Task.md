@@ -44,4 +44,5 @@ status: draft
 | 86 | [`Unit_Task` 를 검사가 본다 · 검사 `D7` 신설 ✅ (2026-08-15)](Work_Task/phase_86.md) | 🟢 |
 | 87 | [검사 `D8` — `Implementation` 의 완료 보고 ✅ (2026-08-15)](Work_Task/phase_87.md) | 🟢 |
 | 88 | [`project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)](Work_Task/phase_88.md) | 🟢 |
+| 89 | [`검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)](Work_Task/phase_89.md) | 🟢 |
 

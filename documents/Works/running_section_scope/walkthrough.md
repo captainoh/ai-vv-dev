@@ -1,7 +1,7 @@
 ---
 type: report
 updated: 2026-08-16
-status: closed
+status: corrected
 ---
 
 # 결과 보고 — `Project_Task` §1 진행 중의 범위
@@ -13,6 +13,13 @@ status: closed
 | 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/Work_Task/phase_88.md) · [`rule_monitoring`](../../Implementation/rule_monitoring/Work_Task/phase_20.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
+
+> **정정 (2026-08-16)** — §2 가 정한 규칙이 **축을 «폴더» 로 잡아 과했다.**
+> `Implementation/…/Work_Task/phase_NN.md` 는 **닫히는 단위**라 「진행 중」에 둘 수 있고,
+> 걸면 안 되는 것은 **Unit·Feature 의 진입점**뿐이다.
+> §5 의 *"새 검사 축은 열지 않았다"* 도 반만 맞다 — `검사 W11` 의 **판정 대상**은 넓혀야 했다.
+> **§4 의 결과와 §3 의 교훈은 유지된다.** 바로잡은 판: `v8.57` ·
+> 경위: [`Works/running_section_link_target`](../running_section_link_target/walkthrough.md)
 
 ---
 
@@ -29,8 +36,8 @@ status: closed
 | # | 무엇 |
 |:-:|---|
 | 1 | §1 에는 **끝나는 작업만** 둔다 |
-| 2 | `Implementation/<Unit>/<Feature>/` 는 두지 않는다 — 진척은 **§3 이 Phase 단위로** 갖는다 |
-| 3 | `Implementation/` 쪽을 걸어야 하면 Unit 이 아니라 **지금 도는 조율형 작업**을 건다 |
+| 2 | ~~`Implementation/<Unit>/<Feature>/` 는 두지 않는다~~ → **진입점만** 걸지 않는다(`v8.57`) |
+| 3 | ~~`Implementation/` 쪽은 조율형 작업을 건다~~ → **도는 `phase_NN.md` 를 건다**(`v8.57`) |
 
 **규칙을 새로 만들지 않았다.** §3.7.7 과 §3.12.1 이 이미 각각 옳게 있었고,
 빠진 것은 **둘 사이의 한 줄**(*"어느 `Work_Task` 인가"*)이다.
@@ -88,11 +95,14 @@ status: closed
 **처음으로 조건을 만족할 수 있게 된다.**
 
 **새 검사 축은 열지 않았다** — 표본이 1건이라 체계 §1.1 이 막는다.
+→ **정정(`v8.57`)**: 새 축은 그대로 안 열었으나 `검사 W11` 의 **판정 대상**은 넓혀야 했다.
 **다른 저장소는 소급하지 않는다**(체계 §0.1).
 
 ---
 
 ## 변경이력
+
+- **2026-08-16 (2차)** — **정정**(체계 §5.3 (c)) — 상단 배너. 규칙의 축이 과했다.
 
 - **2026-08-16** — 최초 작성(마감).
 

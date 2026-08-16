@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-29
-status: closed
+status: reviewed
 ---
 
 # 2026-07-29 · v7.9 — 전체 감사 후 일괄 정정

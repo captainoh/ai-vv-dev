@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.20 — 계획서의 **「착수 시점」 구역**을 박제로 등재했다

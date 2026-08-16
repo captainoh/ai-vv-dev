@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-07
-status: closed
+status: reviewed
 ---
 
 # 2026-08-07 · 6차 — 검사 W11 신설 — 진행 중인데 그 작업이 끝나 있다

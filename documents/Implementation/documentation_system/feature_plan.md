@@ -1,5 +1,5 @@
 ---
-type: plan
+type: feature_plan
 updated: 2026-08-16
 status: draft
 implements: [SR-50, SR-52]
@@ -64,6 +64,11 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-16 (n+5차)** — **이행 완료 · 3종 밖 산출물의 자리**(`v8.68` · [Phase 98](feature_task/phase_98.md)).
+  §4.2.0 의 이행 표가 **세 단계 모두 🟢** 가 됐다.
+  `Implementation/`·`Works/` 가 `reference`·`analysis` 를 받는다 —
+  설계 메모·이슈 기록이 **실재하는데 규격에 자리가 없었다**(실측 61건).
 
 - **2026-08-16 (n+4차)** — **이행 노트 갱신 · 「한 축에서 하나만」**(`v8.67` · [Phase 97](feature_task/phase_97.md)).
   §4.2.1 이 *"목록을 허용한다"* 고만 적어 `[draft, reviewed]` 를 막지 않았다 —

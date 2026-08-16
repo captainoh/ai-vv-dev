@@ -1,5 +1,5 @@
 ---
-type: plan
+type: feature_plan
 updated: 2026-08-05
 status: draft
 source:

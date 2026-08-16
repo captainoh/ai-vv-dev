@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.14 — 나머지 규칙 파일의 결정 근거를 `Decisions/` 로 뽑았다

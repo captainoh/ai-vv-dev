@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-09
-status: closed
+status: reviewed
 ---
 
 # 2026-08-09 · v8.37 — 배치 판정에서 **조건을 예시 앞으로** 옮겼다

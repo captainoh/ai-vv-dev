@@ -1,5 +1,5 @@
 ---
-type: log
+type: phase
 updated: 2026-08-09
 status: skeleton
 ---

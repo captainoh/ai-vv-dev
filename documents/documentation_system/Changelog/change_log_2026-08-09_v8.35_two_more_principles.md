@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-09
-status: closed
+status: reviewed
 ---
 
 # 2026-08-09 · v8.35 — 핵심 원칙에 **둘**을 더했다 (넷 → 여섯)

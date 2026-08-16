@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-28
-status: closed
+status: reviewed
 ---
 
 # 2026-07-28 · v7.4 — 이름으로 층을 가르도록

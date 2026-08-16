@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-13
-status: closed
+status: reviewed
 ---
 
 # 2026-08-13 · v8.41 — 작업의 «마감 시점» 을 정의했다

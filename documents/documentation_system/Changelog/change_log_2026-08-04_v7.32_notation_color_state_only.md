@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-04
-status: closed
+status: reviewed
 ---
 
 # 2026-08-04 · v7.32 — 체계 §0.2.1 신설 — 색 원 계열(🟡🟢⬜)은 «상태» 전용이다

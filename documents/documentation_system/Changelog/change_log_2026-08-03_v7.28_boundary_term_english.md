@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-03
-status: closed
+status: reviewed
 ---
 
 # 2026-08-03 · v7.28 — boundary 뜻의 「경계」를 영어로 바꿨다

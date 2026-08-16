@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-02
-status: closed
+status: reviewed
 ---
 
 # 2026-08-02 · v7.25 — 체계 §0.2 신설 — 기호를 쓰면 그 문서 안에서 정의한다

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-29
-status: closed
+status: reviewed
 ---
 
 # 2026-07-29 · v7.10 — v7.9 가 만든 과잉 규칙 하나를 좁혔다

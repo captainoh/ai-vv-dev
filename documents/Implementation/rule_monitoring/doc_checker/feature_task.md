@@ -1,5 +1,5 @@
 ---
-type: log
+type: feature_task
 updated: 2026-08-06
 status: draft
 ---
@@ -51,4 +51,5 @@ status: draft
 | 93 | [생성기 삭제 범위 · `검사 W12` 신설 🟢 (2026-08-16)](feature_task/phase_93.md) | 🟢 |
 | 94 | [`검사 W13` 신설 · `W12` 판정 원천 확장 🟢 (2026-08-16)](feature_task/phase_94.md) | 🟢 |
 | 95 | [`type` 12개 등재 · `status` 집합화 · `F5`·`W14` 신설 🟢 (2026-08-16)](feature_task/phase_95.md) | 🟢 |
+| 96 | [옛 `type` 값 넷을 회수한다 🟢 (2026-08-16)](feature_task/phase_96.md) | 🟢 |
 

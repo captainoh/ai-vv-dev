@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.9 — 「폴더가 된 문서」의 구조를 규격으로 세웠다

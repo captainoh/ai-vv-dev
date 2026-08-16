@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.2 — 진입점·짝 문서를 폴더 안으로, 변경이력을 «변경 하나 = 파일 하나» 로

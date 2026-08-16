@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-01
-status: closed
+status: reviewed
 ---
 
 # 2026-08-01 · v7.20 — 변경이력의 자리를 «Part 2(앞)» 에서 «말미» 로 옮겼다

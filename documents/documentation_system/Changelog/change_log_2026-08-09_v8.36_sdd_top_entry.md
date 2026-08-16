@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-09
-status: closed
+status: reviewed
 ---
 
 # 2026-08-09 · v8.36 — `SDD_Top` 을 **진입점**으로도 세울 수 있게 했다

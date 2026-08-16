@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.1 — 규칙 파일 13개의 이름을 한글에서 영문으로 바꾸고 체계 §4.7 을 고쳤다

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-07
-status: closed
+status: reviewed
 ---
 
 # 2026-08-07 · v8.24 — 머리글 표를 **규격으로 세웠다**(체계 §4.1.1 신설)

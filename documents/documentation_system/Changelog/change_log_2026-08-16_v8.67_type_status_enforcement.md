@@ -1,5 +1,5 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-16
 status: reviewed
 ---

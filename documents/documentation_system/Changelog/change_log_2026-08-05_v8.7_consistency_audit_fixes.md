@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.7 — 정합성 감사에서 나온 4건을 고쳤다

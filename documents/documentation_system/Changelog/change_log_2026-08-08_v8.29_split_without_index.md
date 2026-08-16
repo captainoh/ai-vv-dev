@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-08
-status: closed
+status: reviewed
 ---
 
 # 2026-08-08 · v8.29 — 혼재가 없으면 「분리만」 한다 · 변경이력은 `L1` 예외

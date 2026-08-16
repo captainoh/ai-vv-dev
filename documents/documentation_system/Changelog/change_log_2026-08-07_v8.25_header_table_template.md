@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-07
-status: closed
+status: reviewed
 ---
 
 # 2026-08-07 · v8.25 — 짝 문서에 **공통 골격(머리글 표)** 을 넣고, 체계 §5.2 연결을 보충했다

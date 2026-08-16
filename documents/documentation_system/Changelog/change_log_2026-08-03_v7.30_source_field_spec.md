@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-03
-status: closed
+status: reviewed
 ---
 
 # 2026-08-03 · v7.30 — 체계 §4.4 의 source: 규격을 실측으로 다시 세웠다

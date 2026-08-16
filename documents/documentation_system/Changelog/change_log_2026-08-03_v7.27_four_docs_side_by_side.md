@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-03
-status: closed
+status: reviewed
 ---
 
 # 2026-08-03 · v7.27 — 체계 §3.0 을 신설해 네 문서를 나란히 세웠다

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.23 — 전수 정합성 점검에서 나온 결함 9건을 고쳤다

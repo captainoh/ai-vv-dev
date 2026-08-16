@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.21 — 계획서 본문에 과거를 남기지 않는다 · v8.20 을 **좁혔다**

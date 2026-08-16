@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-30
-status: closed
+status: reviewed
 ---
 
 # 2026-07-30 · v7.14 — 체계 §1.1 조건 2 «단층으로 둔다» 를 «기본은 단층» 으로 완화하고, 나누는

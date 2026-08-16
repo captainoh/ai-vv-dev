@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-15
-status: closed
+status: reviewed
 ---
 
 # 2026-08-15 · v8.48 — 항목 길이는 «본문» 으로 센다

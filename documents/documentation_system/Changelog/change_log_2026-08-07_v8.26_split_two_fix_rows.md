@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-07
-status: closed
+status: reviewed
 ---
 
 # 2026-08-07 · v8.26 — 진입점 §1 의 **두 「고친다」를 갈랐다**

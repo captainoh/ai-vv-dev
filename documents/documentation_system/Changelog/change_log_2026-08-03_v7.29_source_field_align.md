@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-03
-status: closed
+status: reviewed
 ---
 
 # 2026-08-03 · v7.29 — 체계 §4.4 를 실물에 맞췄다

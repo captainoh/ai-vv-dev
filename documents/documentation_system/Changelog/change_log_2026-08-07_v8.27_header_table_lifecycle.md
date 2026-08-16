@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-07
-status: closed
+status: reviewed
 ---
 
 # 2026-08-07 · v8.27 — 머리글 표의 수명주기를 **규격으로 세웠다**(승격은 기각)

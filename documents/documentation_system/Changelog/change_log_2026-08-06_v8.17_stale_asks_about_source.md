@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.17 — `STALE` 이 「`source:` 도 보라」고 함께 말한다

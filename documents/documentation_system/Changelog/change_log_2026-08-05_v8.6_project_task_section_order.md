@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.6 — Project_Task 의 「완료」와 「예정」이 자리를 바꿨다

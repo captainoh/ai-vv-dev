@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-13
-status: closed
+status: reviewed
 ---
 
 # 2026-08-13 · v8.39 — 검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다

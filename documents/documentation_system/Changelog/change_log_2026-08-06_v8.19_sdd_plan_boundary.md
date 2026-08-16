@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.19 — `SDD` ↔ 계획서 경계를 **시간축**으로 다시 그었다

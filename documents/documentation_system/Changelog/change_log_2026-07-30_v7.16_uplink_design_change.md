@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-30
-status: closed
+status: reviewed
 ---
 
 # 2026-07-30 · v7.16 — 체계 §4.9 상위 링크 판정에 «설계 변경» 제3의 경우를 넣었다

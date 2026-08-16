@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-15
-status: closed
+status: reviewed
 ---
 
 # 2026-08-15 · v8.55 — 이번 판들의 파급을 보수했다

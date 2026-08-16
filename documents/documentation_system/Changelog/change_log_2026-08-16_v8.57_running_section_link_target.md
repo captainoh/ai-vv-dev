@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-16
-status: closed
+status: reviewed
 ---
 
 # 2026-08-16 · v8.57 — `§1 진행 중` 의 축을 「닫히는가」로 바로잡았다

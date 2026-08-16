@@ -1,5 +1,5 @@
 ---
-type: sdd
+type: rule_file
 updated: 2026-08-15
 status: reviewed
 source:

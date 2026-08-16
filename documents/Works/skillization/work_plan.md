@@ -1,5 +1,5 @@
 ---
-type: plan
+type: work_plan
 updated: 2026-07-29
 status: closed
 source:

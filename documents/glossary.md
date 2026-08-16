@@ -1,5 +1,5 @@
 ---
-type: reference
+type: glossary
 updated: 2026-07-29
 status: reviewed
 ---

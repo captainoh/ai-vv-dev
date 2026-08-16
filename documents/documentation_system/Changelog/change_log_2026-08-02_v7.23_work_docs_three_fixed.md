@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-02
-status: closed
+status: reviewed
 ---
 
 # 2026-08-02 · v7.23 — 작업 규모 3단계를 폐지하고 문서 3종을 고정했다

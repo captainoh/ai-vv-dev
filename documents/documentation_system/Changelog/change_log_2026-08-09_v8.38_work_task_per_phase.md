@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-09
-status: closed
+status: reviewed
 ---
 
 # 2026-08-09 · v8.38 — `Work_Task` 를 **Phase 별 폴더**로

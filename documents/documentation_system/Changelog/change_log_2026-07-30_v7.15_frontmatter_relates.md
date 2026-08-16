@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-30
-status: closed
+status: reviewed
 ---
 
 # 2026-07-30 · v7.15 — frontmatter 필드 규격에 relates 를 등재하고, 규격 밖 «키»를 잡

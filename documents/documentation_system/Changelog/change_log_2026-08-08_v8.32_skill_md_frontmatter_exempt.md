@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-08
-status: closed
+status: reviewed
 ---
 
 # 2026-08-08 · v8.32 — `SKILL.md` 는 frontmatter 규격 밖이다

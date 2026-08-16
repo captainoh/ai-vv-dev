@@ -1,5 +1,5 @@
 ---
-type: log
+type: feature_task
 updated: 2026-08-02
 status: draft
 ---
@@ -38,6 +38,7 @@ status: draft
 | 10 | [skill 검사 표의 `L4` 범위를 고쳤다 (2026-08-16)](feature_task/phase_10.md) | 🟢 |
 | 11 | [두 skill 검사 표에 `W13` 🟢 (2026-08-16)](feature_task/phase_11.md) | 🟢 |
 | 12 | [두 skill 검사 표에 `F5`·`W14` 🟢 (2026-08-16)](feature_task/phase_12.md) | 🟢 |
+| 13 | [새 문서는 새 `type` 으로 🟢 (2026-08-16)](feature_task/phase_13.md) | 🟢 |
 
 ## 관찰 기록
 

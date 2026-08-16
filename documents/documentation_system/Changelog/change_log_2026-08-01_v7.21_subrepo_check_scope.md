@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-01
-status: closed
+status: reviewed
 ---
 
 # 2026-08-01 · v7.21 — 체계 §1.2 에 「검사·수정 범위」 정책을 신설

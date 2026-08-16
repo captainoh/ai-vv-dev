@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.4 — 사슬 ID 를 SR 로 바로잡고, 색인 대조를 검사에 넣었다

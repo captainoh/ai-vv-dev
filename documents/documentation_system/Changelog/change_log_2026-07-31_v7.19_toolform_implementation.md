@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-31
-status: closed
+status: reviewed
 ---
 
 # 2026-07-31 · v7.19 — 도구형에 Implementation/ 을 조건부로 열었다

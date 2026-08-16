@@ -1,5 +1,5 @@
 ---
-type: plan
+type: feature_plan
 updated: 2026-08-15
 status: draft
 implements: [SR-27, SR-28, SR-31, SR-33, SR-38, SR-40]

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-15
-status: closed
+status: reviewed
 ---
 
 # 2026-08-15 · v8.51 — 흡수된 Unit 의 `Unit_Task.md` 규격

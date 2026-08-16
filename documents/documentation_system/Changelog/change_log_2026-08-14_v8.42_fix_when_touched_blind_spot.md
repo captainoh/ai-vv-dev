@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-14
-status: closed
+status: reviewed
 ---
 
 # 2026-08-14 · v8.42 — 「손댈 때 함께」가 닿지 않는 자리를 규칙이 스스로 말하게 했다

@@ -1,5 +1,5 @@
 ---
-type: log
+type: feature_task
 updated: 2026-08-07
 status: draft
 ---

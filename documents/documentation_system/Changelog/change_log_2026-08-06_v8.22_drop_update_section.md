@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.22 — 「갱신 내용」 구역을 없애고, 계획서 §1~§3 을 갈라 옮겼다

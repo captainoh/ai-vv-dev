@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-04
-status: closed
+status: reviewed
 ---
 
 # 2026-08-04 · 3차 — 검사 W9 신설 · 출력 스타일에 색 원 규칙 배치

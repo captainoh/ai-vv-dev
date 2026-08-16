@@ -1,5 +1,5 @@
 ---
-type: report
+type: walkthrough
 updated: 2026-06-14
 status: closed
 ---

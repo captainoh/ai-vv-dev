@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-15
-status: closed
+status: reviewed
 ---
 
 # 2026-08-15 · v8.49 — 문서 지도에 규칙 데이터와 체계 폴더를 넣었다

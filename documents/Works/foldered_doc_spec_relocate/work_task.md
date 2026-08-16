@@ -1,5 +1,5 @@
 ---
-type: log
+type: work_task
 updated: 2026-08-06
 status: closed
 ---

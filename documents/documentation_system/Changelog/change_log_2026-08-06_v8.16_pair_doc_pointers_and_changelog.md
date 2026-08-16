@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.16 — 짝 문서의 낡은 포인터 둘을 고치고 변경이력을 색인으로 넘겼다

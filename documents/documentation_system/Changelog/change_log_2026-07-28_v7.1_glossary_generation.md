@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-28
-status: closed
+status: reviewed
 ---
 
 # 2026-07-28 · v7.1 — glossary.md 생성 방식

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-29
-status: closed
+status: reviewed
 ---
 
 # 2026-07-29 · v7.8 — Integration_Test/ 를 도구형·Unit형에 조건부로 열었다

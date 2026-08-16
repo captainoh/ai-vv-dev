@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.0 — 한 파일을 진입점 + 규칙 파일 9개 + Decisions + CHANGELOG 로 갈랐다

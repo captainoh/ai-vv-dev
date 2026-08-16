@@ -1,5 +1,5 @@
 ---
-type: plan
+type: work_plan
 updated: 2026-07-30
 status: closed
 source: [documents/documentation_system.md, scripts/check_docs.py]

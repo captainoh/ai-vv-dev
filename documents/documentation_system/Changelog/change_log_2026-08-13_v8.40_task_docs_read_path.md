@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-13
-status: closed
+status: reviewed
 ---
 
 # 2026-08-13 · v8.40 — `task` 두 문서에 **읽을 경로**를 냈다

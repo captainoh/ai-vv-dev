@@ -1,5 +1,5 @@
 ---
-type: sdd
+type: changelog
 updated: 2026-08-07
 status: reviewed
 ---

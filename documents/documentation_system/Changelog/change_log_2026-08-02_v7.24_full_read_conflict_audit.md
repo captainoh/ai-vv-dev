@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-02
-status: closed
+status: reviewed
 ---
 
 # 2026-08-02 · v7.24 — 전수 읽기로 절 사이 충돌 12건을 찾아 일괄 정정했다

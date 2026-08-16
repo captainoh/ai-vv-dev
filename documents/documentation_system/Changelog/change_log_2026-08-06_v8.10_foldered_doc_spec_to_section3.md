@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.10 — 「폴더가 된 문서」 규격을 체계 §4 에서 체계 §3 으로 옮겼다

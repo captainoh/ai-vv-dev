@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-29
-status: closed
+status: reviewed
 ---
 
 # 2026-07-29 · v7.11 — session_handoff 의 수명주기를 다시 썼다

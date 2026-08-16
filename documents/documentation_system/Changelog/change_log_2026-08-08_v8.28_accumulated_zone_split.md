@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-08
-status: closed
+status: reviewed
 ---
 
 # 2026-08-08 · v8.28 — 누적 구역이 커지면 폴더로 뺀다 (`Project_Task` §3)

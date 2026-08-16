@@ -1,5 +1,5 @@
 ---
-type: plan
+type: work_plan
 updated: 2026-07-30
 status: closed
 source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_design_review.md, documents/Integration_Test/results/2026-06-14.md]

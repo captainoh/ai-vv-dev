@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-28
-status: closed
+status: reviewed
 ---
 
 # 2026-07-28 · v7 — rev.6 을 일반 가이드로 일반화

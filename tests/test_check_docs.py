@@ -492,8 +492,9 @@ class TestFrontmatter(Base):
         self.assertNotIn("F4", got)
 
     def test_index_type_is_valid(self):
-        """`index` — 색인 문서의 type (v8.18 신설)."""
-        self.assertNotIn("F4", self.find("본문\n", type_="index"))
+        """색인 문서의 type — `index` 는 `changelog_index` 로 갈렸다(2026-08-16 회수)."""
+        self.assertNotIn("F4", self.find("본문\n", type_="changelog_index"))
+        self.assertIn("F4", self.find("본문\n", type_="index"))
 
     def test_index_is_not_exempt_from_frozen_line_checks(self):
         """색인은 «갱신» 이라 기존 줄 검사를 받는다 — `log` 였을 때는 면제였다.
@@ -502,8 +503,8 @@ class TestFrontmatter(Base):
         색인은 생성물이라 **매번 통째로 덮어써지므로** 그 면제가 성립하지 않는다.
         이 짝이 v8.18 이 실제로 바꾼 동작이다.
         """
-        self.assertIn("W2", self.find("① 단계\n", type_="index"))
-        self.assertNotIn("W2", self.find("① 단계\n", type_="log"))
+        self.assertIn("W2", self.find("① 단계\n", type_="changelog_index"))
+        self.assertNotIn("W2", self.find("① 단계\n", type_="changelog"))
 
 
 class TestLinks(Base):
@@ -531,7 +532,8 @@ class TestAmbiguousWidth(Base):
 
     def test_frozen_document_is_exempt(self):
         """🔴 박제·누적은 «이미 쓴 줄을 고치지 않는» 문서라 보고하지 않는다."""
-        self.assertNotIn("W2", self.find("### ① 첫째\n", type_="plan", status="closed"))
+        self.assertNotIn("W2", self.find("### ① 첫째\n", rel="documents/Works/x/work_plan.md",
+                                         type_="work_plan", status="closed"))
 
 
 class TestCodeRegistry(unittest.TestCase):
@@ -954,16 +956,16 @@ class TestFilenameType(Base):
 
     def test_walkthrough_with_report_is_clean(self):
         self.assertNotIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/walkthrough.md", type_="report"))
+            "본문\n", rel="documents/Works/x/walkthrough.md", type_="walkthrough"))
 
     def test_plan_and_task_keep_their_own_names(self):
         """형제 둘은 규격이 다르다 — 한 값으로 뭉뚱그리면 106건이 오탐이 된다."""
         self.assertNotIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/work_plan.md", type_="plan"))
+            "본문\n", rel="documents/Works/x/work_plan.md", type_="work_plan"))
         self.assertNotIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/work_task.md", type_="log"))
+            "본문\n", rel="documents/Works/x/work_task.md", type_="work_task"))
         self.assertIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/work_task.md", type_="plan"))
+            "본문\n", rel="documents/Works/x/work_task.md", type_="work_plan"))
 
     def test_unknown_filename_is_not_judged(self):
         """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §4.5.5)."""
@@ -1028,8 +1030,8 @@ class TestRenameWithdrawn(Base):
 
     # ── 새 이름은 그대로 통과한다 ────────────────────────────
     def test_new_names_pass(self):
-        for name, t in (("feature_plan.md", "plan"), ("work_plan.md", "plan"),
-                        ("feature_task.md", "log"), ("work_task.md", "log")):
+        for name, t in (("feature_plan.md", "feature_plan"), ("work_plan.md", "work_plan"),
+                        ("feature_task.md", "feature_task"), ("work_task.md", "work_task")):
             with self.subTest(name=name):
                 self.assertNotIn("L4", self.find(
                     "본문\n", rel=f"documents/Works/a/{name}", type_=t))
@@ -1037,7 +1039,7 @@ class TestRenameWithdrawn(Base):
     def test_new_plan_name_still_rejects_wrong_type(self):
         """넓혔다고 아무 type 이나 받지 않는다 — 오탐의 반대쪽."""
         self.assertIn("L4", self.find(
-            "본문\n", rel="documents/Works/a/work_plan.md", type_="log"))
+            "본문\n", rel="documents/Works/a/work_plan.md", type_="work_task"))
 
     # ── W11 닫히는 단위 ─────────────────────────────────────
     def test_closed_phase_in_running_section(self):
@@ -1194,7 +1196,7 @@ class TestStatusSet(Base):
         """🔴 판정선 — 목록이면 박제로 안 읽혀 «기존 줄» 검사가 되살아난다."""
         with TempRepo() as r:
             f = r.doc("documents/Works/a/work_plan.md", self.BODY,
-                      type_="plan", status="[closed, corrected]")
+                      type_="work_plan", status="[closed, corrected]")
             self.assertEqual(C.FROZEN, C.load(f, r.root).lifecycle)
 
 
@@ -1286,10 +1288,19 @@ class TestNewTypeValues(Base):
             with self.subTest(t=t):
                 self.assertTrue(t in C.TYPE_LIFECYCLE or t in C.TRANSITIONAL)
 
-    def test_legacy_still_accepted(self):
-        """병행 수용 — 지금 걷으면 실물 약 690건이 그 자리에서 막힌다."""
+    def test_legacy_is_retired(self):
+        """🔴 회수했다 (2026-08-16 · 예정 51) — 부착이 «끝난 뒤에» 걷었다.
+
+        순서가 뒤집혔다면 실물 695건이 그 자리에서 `검사 F4` 가 됐다.
+        회수 뒤에는 옛 값이 «침묵» 이 아니라 **«지적»** 이어야 한다 —
+        안 그러면 `subtree pull` 이 옛 파일을 되살려도 아무도 모른다(개명 때 실측 2건).
+        """
         for t in ("index", "log", "plan", "report"):
-            self.assertIn(t, C.VALID_TYPE, t)
+            with self.subTest(t=t):
+                self.assertNotIn(t, C.VALID_TYPE)
+                self.assertIn("F4", self.find("본문\n", type_=t))
+        self.assertEqual(set(), C.LEGACY_TYPE, "옛 값 회피 집합은 비어 있어야 한다")
+        self.assertEqual({}, C.NAME_LIFECYCLE, "`glossary` 값이 이름 예외를 없앴다")
 
     def test_new_names_pass_l4(self):
         body = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- x\n\n## 용어 요약표\n\n| a | b |\n"

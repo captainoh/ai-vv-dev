@@ -86,28 +86,28 @@ VALID_FIELDS = {
 #   2026-07-30 감사: 규격 밖 type 을 써도 조용히 통과했고,
 #   TYPE_LIFECYCLE 에 없는 값은 .get(t, UPDATE) 로 갱신형이 되어 박제 판정이 뒤집힌다.
 VALID_TYPE = {
-    "mrs", "ocd", "syrs", "sdd", "plan", "test", "test_result",
-    "decision", "analysis", "reference", "guide", "log", "report",
-    "runbook", "moc", "stub", "index",
+    "mrs", "ocd", "syrs", "sdd", "test", "test_result",
+    "decision", "analysis", "reference", "guide",
+    "runbook", "moc", "stub",
     # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.12.2 · v8.63)
     "completed", "completed_entry",
     # task 진입점 (체계 §3.13 · v8.63). 🔴 «규격에 더한 것» 과 «코드가 받는 것» 은
     #    다른 일이다 — v8.63 이 앞엣것만 해서 실물에 붙이자 F4 가 울었다(실측 2건).
     "project_task", "module_task",
     # ── 체계 v8.58 이 정한 «문서 종류» 12개 (2026-08-16 · 예정 50) ──────────
-    #   🔴 «병행 수용» 이다 — 위의 옛 값 넷(index·log·plan·report)을 «남긴다».
-    #      지금 걷으면 실물 약 690건이 그 자리에서 F4 가 된다.
-    #      회수는 예정 51 이 부착을 끝낸 «뒤» 셋째 단계다.
+    #   🔴 옛 값 넷(index·log·plan·report)은 **2026-08-16 에 회수했다**(예정 51).
+    #      순서가 있었다 — «부착 뒤에» 걷었다. 먼저 걷으면 실물 695건이 그 자리에서 F4 다.
     "feature_plan", "feature_task", "phase",
     "work_plan", "work_task", "walkthrough",
     "rule_file", "glossary", "metrics",
     "changelog", "changelog_index", "changelog_entry",
 }
 
-# 옛 값 → 새 계열. 🔴 «판정을 건너뛸 것» 을 고르는 데 쓴다 (병행 수용 · 2026-08-16).
-#   `log` 하나가 다섯 종류를 덮으므로 축을 알 수 없다 — 모르는 것은 판정하지 않는다.
-#   F5(type×status)·W14(구역)가 이 집합을 보고 물러선다.
-LEGACY_TYPE = {"index", "log", "plan", "report"}
+# 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
+#   병행 수용 동안 F5·W14 가 이 집합을 보고 «물러섰다» — `log` 하나가 다섯 종류를
+#   덮어 축을 알 수 없었기 때문이다. 부착이 끝나 그 회피가 필요 없어졌다.
+#   🔴 **집합을 지우지 않고 비운다** — 다음 전환에서 같은 장치를 다시 쓴다.
+LEGACY_TYPE: set[str] = set()
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
 AMBIGUOUS = re.compile(r"[\u2460-\u2473\u2776-\u277F\u278A-\u2793\u24F5-\u24FE]")
@@ -121,12 +121,10 @@ TYPE_LIFECYCLE = {
     "mrs": UPDATE, "ocd": UPDATE, "syrs": UPDATE, "sdd": UPDATE,
     "test": UPDATE, "reference": UPDATE, "guide": UPDATE, "moc": UPDATE,
     "stub": UPDATE,
-    "log": APPEND,
-    # index — 색인은 «생성물» 이라 매번 통째로 덮어써진다. 누적(기존 항목 불변)과 정반대다.
-    #   v8.18 이전에는 색인도 log 였고, 그러면 frozen_lines 가 True 가 되어
+    # 색인은 «생성물» 이라 매번 통째로 덮어써진다 — 누적(기존 항목 불변)과 정반대다.
+    #   옛 `index` 가 한때 `log` 였고, 그러면 frozen_lines 가 True 가 되어
     #   W2 같은 «기존 줄» 검사를 건너뛴다 — 매번 새로 쓰이는 파일인데도.
-    "index": UPDATE,
-    "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN, "report": FROZEN,
+    "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN,
     # 구간 색인은 «누적»(항목이 더해진다) · 항목 파일은 «박제»(그때의 사실이다)
     "completed": APPEND, "completed_entry": FROZEN,
     # 🔴 진입점도 여기 넣는다 — 없으면 `.get(t, UPDATE)` 로 «갱신형» 이 되어
@@ -147,14 +145,12 @@ TYPE_LIFECYCLE = {
 }
 
 # 갱신 → 닫히면 박제 (체계 §4.2.2 「남은 예외는 전이 셋뿐이다」).
-#   `plan` 은 옛 값이라 함께 둔다 — 병행 수용 동안 두 이름이 같은 뜻이다.
-TRANSITIONAL = ("plan", "runbook", "work_plan", "phase")
+TRANSITIONAL = ("runbook", "work_plan", "phase")
 
-# 파일명 예외 — type 으로 유도되지 않는 것 (체계 §4.2.2)
-#   🔴 `v8.58` 이 `glossary` 값을 만들어 이 예외를 없앨 «수 있게» 됐지만,
-#      실물이 아직 `type: reference` 라 지금 걷으면 누적이 갱신으로 뒤집힌다.
-#      **회수는 예정 51 이 값을 붙인 뒤다** — 병행 수용의 다른 얼굴이다.
-NAME_LIFECYCLE = {"glossary.md": APPEND}
+# 파일명 예외 — 🔴 «비었다». `v8.58` 의 `glossary` 값이 이 예외를 없앴고,
+#   2026-08-16 에 실물 7건에 그 값을 붙여 **이름으로 되묻을 일이 사라졌다**(예정 51).
+#   체계 §4.2.2 가 *"v8.58 이 없앤 예외 셋"* 이라 적은 것 중 하나가 이것이다.
+NAME_LIFECYCLE: dict[str, str] = {}
 
 # 변경이력의 자리 — 폴더 type 규칙(L1)에서 «어느 폴더든» 예외다 (2026-08-08 · 체계 §3.14)
 CHANGELOG_FILE = "CHANGELOG.md"
@@ -164,21 +160,23 @@ CHANGELOG_DIR = "Changelog"
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
     "SDD": {"sdd"},
-    # 🔴 옛 값과 새 값을 «둘 다» 받는다 (병행 수용 · 2026-08-16).
-    "Implementation": {"plan", "log", "feature_plan", "feature_task", "phase"},
+    # 🔴 «3종 밖 산출물» 이 실재한다 (2026-08-16 · 예정 51 실측 38건) —
+    #    설계 메모·이슈 기록이 Feature 폴더 안에 산다. 옮기면 링크가 깨지고 맥락이 끊기므로
+    #    `reference`(조회용)·`analysis`(그때의 사실)를 함께 받는다.
+    #    `Works` 가 같은 이유로 `reference` 를 받아 온 것이 선례다.
+    "Implementation": {"feature_plan", "feature_task", "phase", "reference", "analysis"},
     "Integration_Test": {"test", "test_result"},
     # `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
     #    수명주기가 `plan` 과 같은 «갱신» 이라 박제/갱신이 뒤바뀔 위험이 없다.
     #    실측(2026-07-30 triangle_game): 마이그레이션 issue 의 `분류표.md`.
-    "Works": {"plan", "log", "report", "reference",
-              "work_plan", "work_task", "walkthrough"},
+    "Works": {"reference", "analysis", "work_plan", "work_task", "walkthrough"},
     "Decisions": {"decision"},
     "Analysis": {"analysis"},
     "Reference": {"reference"},
     "Guide": {"guide"},
 }
 # 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.13).
-ROOT_TYPES = {"moc", "log", "reference", "guide", "project_task", "module_task",
+ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task",
               # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.11 · §4.5)
               "glossary", "metrics"}
 
@@ -194,15 +192,15 @@ ROOT_TYPES = {"moc", "log", "reference", "guide", "project_task", "module_task",
 #   🔴 `type` 값 자체는 아직 옛 것이다 — 새 값(`work_plan` 등)은 예정 51 이 붙인다.
 #      2026-08-16 에 바뀐 것은 «이름» 뿐이라 옛 type 을 그대로 받는다.
 FILENAME_TYPES = {
-    "feature_plan.md": {"plan", "feature_plan"},
-    "work_plan.md": {"plan", "work_plan"},
-    "feature_task.md": {"log", "feature_task"},
-    "work_task.md": {"log", "work_task"},
+    "feature_plan.md": {"feature_plan"},
+    "work_plan.md": {"work_plan"},
+    "feature_task.md": {"feature_task"},
+    "work_task.md": {"work_task"},
     "Project_Task.md": {"project_task"},
     "module_task.md": {"module_task"},
-    "walkthrough.md": {"report", "walkthrough"},
-    "glossary.md": {"reference", "glossary"},
-    "metrics.md": {"reference", "metrics"},
+    "walkthrough.md": {"walkthrough"},
+    "glossary.md": {"glossary"},
+    "metrics.md": {"metrics"},
 }
 
 # 폐기된 이름 → 새 이름 (L4). 🔴 «지우기» 가 아니라 «옮기기» 다 —
@@ -834,9 +832,15 @@ def check_placement(doc: Doc) -> list[Finding]:
     name = doc.rel.split("/")[-1]
     if name == "README.md" and t == "moc":
         return []
-    # glossary 는 체계 §4.2.2 가 «명시한 예외» 다 — `type: reference` 인데 누적이다.
-    #    Unit 단위 용어집(`Implementation/<Unit>/glossary.md`)도 같은 것이므로 면제한다.
-    if name.startswith("glossary") and t == "reference":
+    # 🔴 «어느 폴더에나 오는» 종류가 둘 있다 (2026-08-16 · 예정 51).
+    #    glossary  — Unit 단위 용어집이 `Implementation/<Unit>/glossary.md` 로 산다.
+    #    rule_file — 「폴더가 된 문서」의 규칙 파일이라 그 폴더가 어디든 따라간다(체계 §3.14).
+    #    폴더 표에 값마다 더하면 새 폴더가 생길 때마다 또 더해야 한다 — 예외로 둔다.
+    #    🔴 이름을 «정확히» 본다 — `startswith` 로 넓히면 `glossary_candidates.md`
+    #       같은 «후보 목록» 이 용어집으로 잡힌다(실측 1건).
+    if t == "glossary" and name in ("glossary.md", "98_glossary.md"):
+        return []
+    if t == "rule_file":
         return []
     parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
     # 작업공간 단위 문서 — `session_handoff/` 는 어느 프로젝트의 documents/ 도 아니다(체계 §1.4).

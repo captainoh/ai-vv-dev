@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-30
-status: closed
+status: reviewed
 ---
 
 # 2026-07-30 · v7.18 — 체계 §5.3 의 (b) 노후 표시에 «형식 규격» 이 없었다

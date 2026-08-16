@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-05
-status: closed
+status: reviewed
 ---
 
 # 2026-08-05 · v8.8 — 체계 §3·§4 의 결정 근거를 `Decisions/` 로 뽑았다

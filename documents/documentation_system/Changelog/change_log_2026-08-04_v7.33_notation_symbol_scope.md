@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-04
-status: closed
+status: reviewed
 ---
 
 # 2026-08-04 · v7.33 — 체계 §0.2.1 에 «적용 범위» 를 더했다 — .md 로 한정되지 않는다

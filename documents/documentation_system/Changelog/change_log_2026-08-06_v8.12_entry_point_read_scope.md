@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-06
-status: closed
+status: reviewed
 ---
 
 # 2026-08-06 · v8.12 — 진입점에 「판정할 때」를 열고, 낡은 요약 셋을 걷었다

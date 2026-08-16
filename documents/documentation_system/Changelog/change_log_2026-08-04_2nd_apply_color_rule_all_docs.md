@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-04
-status: closed
+status: reviewed
 ---
 
 # 2026-08-04 · 2차 — documents/ 전량에 체계 §0.2.1 과 작업 원칙 [30] 을 이행했다

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-03
-status: closed
+status: reviewed
 ---
 
 # 2026-08-03 · v7.26 — 체계 §1.4 에 「닫으면 링크가 깨진다」를 넣었다

@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-15
-status: closed
+status: reviewed
 ---
 
 # 2026-08-15 · v8.50 — 규칙과 검사를 「전수로」 잇지 않는다

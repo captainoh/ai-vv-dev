@@ -1,5 +1,5 @@
 ---
-type: plan
+type: work_plan
 updated: 2026-07-30
 status: closed
 source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documents/SyRS/SyRS.md]

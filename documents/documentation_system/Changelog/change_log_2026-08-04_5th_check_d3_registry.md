@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-04
-status: closed
+status: reviewed
 ---
 
 # 2026-08-04 · 5차 — 검사 D3 신설 — 검사 코드 전수 목록을 기계가 대조한다

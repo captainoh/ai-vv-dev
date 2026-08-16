@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-09
-status: closed
+status: reviewed
 ---
 
 # 2026-08-09 · v8.33 — ID 자릿수를 정하고 `OC-NNNN` 계열을 열었다

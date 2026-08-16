@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-30
-status: closed
+status: reviewed
 ---
 
 # 2026-07-30 · v7.12 — 수명주기를 «구역 단위»로 실제 규격화하고, 박제 정정 절차를 신설했으며, 작성예시

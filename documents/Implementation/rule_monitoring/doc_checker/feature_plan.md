@@ -1,5 +1,5 @@
 ---
-type: plan
+type: feature_plan
 updated: 2026-08-15
 status: draft
 implements: [SR-32]
@@ -596,6 +596,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-16 (20차)** — **옛 `type` 값 넷을 회수했다**([Phase 96](feature_task/phase_96.md)).
+  🔴 **부착이 끝난 «뒤에» 걷었다** — 먼저 걷으면 실물 695건이 그 자리에서 `검사 F4` 다.
+  `NAME_LIFECYCLE`·`LEGACY_TYPE` 이 **비었다** — 이름으로 되묻거나 판정을 회피할 일이 사라졌다.
+  `glossary`·`rule_file` 은 **어느 폴더에나** 오므로 `검사 L1` 이 면제한다.
 
 - **2026-08-16 (19차)** — **`type` 12개 등재 · `status` 집합화 · `F5`·`W14` 신설**([Phase 95](feature_task/phase_95.md)).
   **병행 수용**이라 옛 값 넷을 남겼다 — 지금 걷으면 실물 약 690건이 막힌다.

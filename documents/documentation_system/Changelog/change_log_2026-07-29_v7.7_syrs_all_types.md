@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-29
-status: closed
+status: reviewed
 ---
 
 # 2026-07-29 · v7.7 — SyRS(시스템 요구) 층을 전 유형에 도입

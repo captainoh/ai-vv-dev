@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-07-28
-status: closed
+status: reviewed
 ---
 
 # 2026-07-28 · v7.3 — task 3층을 찾는 법

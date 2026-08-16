@@ -1,7 +1,7 @@
 ---
-type: log
+type: changelog_entry
 updated: 2026-08-03
-status: closed
+status: reviewed
 ---
 
 # 2026-08-03 · v7.31 — 체계 §4.3.1 신설 — 다른 문서의 절을 가리킬 때 «절마다 한 번은 링크»한다

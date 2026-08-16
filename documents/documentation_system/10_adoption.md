@@ -129,6 +129,7 @@ status: reviewed
 ## 문서를 찾는 규칙
 
 documents/README.md                          ← 지도. 여기부터
+documents/Project_Task.md                    지금 어디까지 왔나 — 진행 중 · 예정 · 완료 색인
 documents/MRS/ · OCD/                        시장 요구 · 운용 개념 (제품형만)
 documents/SyRS/SyRS.md                       시스템 요구 — 설계의 입력 (도구형도)
 documents/System_Design/SDD_Top.md           전체 구조 · Unit 목록 · Unit 간 인터페이스

@@ -860,7 +860,7 @@ status: reviewed
 
 > **링크가 한 단계 깊어진다** — `../` 가 붙는다(체계 §3.12.2 규칙 2).
 
-**흡수된 Unit 의 `Unit_Task.md`** (체계 §3.13.2 · 체계 v8.51)
+**흡수된 Unit 의 `module_task.md`** (체계 §3.13.2 · 체계 v8.51)
 
 ````markdown
 ---
@@ -869,7 +869,7 @@ updated: 2026-08-16
 status: reviewed
 ---
 
-# Unit_Task — `backend` Unit 의 완료 이력
+# module_task — `backend` Unit 의 완료 이력
 
 | 항목 | 내용 |
 |------|------|

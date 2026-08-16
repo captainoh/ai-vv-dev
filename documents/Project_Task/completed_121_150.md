@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/Work_Task/phase_91.md)
+
 - **2026-08-16 (161차)** **축이 「폴더」였던 것이 원인이다** — `v8.56` 정정(`v8.57` · 사용자 지적): 「진행 중」 행은 **닫히는 단위**를 건다 — `Works/…/Work_Task.md` 또는 `Work_Task/phase_NN.md` · 🔴 **규칙만 고쳤으면 감시가 0인 채였다** — `검사 W11` 이 `endswith("Work_Task.md")` 로 걸러 Phase 링크를 안 봤다 · **결과(그 행을 내린 것)는 유지된다** → [경위](../Works/running_section_link_target/walkthrough.md)
 
 - **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.12.1 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)

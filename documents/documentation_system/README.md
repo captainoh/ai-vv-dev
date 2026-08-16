@@ -10,7 +10,7 @@ status: reviewed
 > **정본이다.** 이 체계의 **규칙** 정본은 **이 폴더의 규칙 파일**이 갖는다(아래 §2).
 > 이 파일은 **진입점**이다 — 어느 규칙이 어느 파일에 있는지 알려 준다.
 > **작성예시는 짝 문서**에 있다 → [documentation_system/templates.md](templates.md)(v7.12 분리).
-> **확정일**: 2026-08-16(**이 문서 v8.59**) · **작성자**: Claude (Opus 5, 1M context)
+> **확정일**: 2026-08-16(**이 문서 v8.60**) · **작성자**: Claude (Opus 5, 1M context)
 > **성격**: **여러 프로젝트에 공통으로 적용하는 규칙서**(가이드).
 > 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 **부록 A** 에 있다.
 > **원 초안**: 사용자 작성 `documents_system.png`
@@ -105,7 +105,7 @@ documents/
 | §3 | 각 문서 상세 — **입구 표** | [`03_documents.md`](03_documents.md) |
 | §3.1 · §3.2 · §3.3 · §3.4 · §3.5 · §3.6 | **사슬 문서** — MRS 부터 시험까지 | [`03a_chain.md`](03a_chain.md) |
 | §3.7 · §3.8 · §3.9 · §3.10 · §3.11 · §3.12 · §3.13 · §3.14 | **사슬 밖** — 작업 · 상시 · task 3층 | [`03b_non_chain.md`](03b_non_chain.md) |
-| §3.13.2 | 흡수된 Unit 의 **`Unit_Task.md`** — task 3층의 «부분집합» | [`03b_non_chain.md`](03b_non_chain.md) |
+| §3.13.2 | 흡수된 Unit 의 **`module_task.md`** — task 3층의 «부분집합» | [`03b_non_chain.md`](03b_non_chain.md) |
 | §3 짝 | 각 문서의 **작성예시** | [`templates.md`](templates.md) |
 | §4 | frontmatter · 서식 · 링크 | [`04_format.md`](04_format.md) |
 | §4.6 | **서식 검사 — 검사 코드 전수** | [`04a_checks.md`](04a_checks.md) |

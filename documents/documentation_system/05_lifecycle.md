@@ -127,14 +127,17 @@ status: reviewed
 | `<문서>/Changelog/change_log_*.md` | 박제 | 변경 하나 = 파일 하나 · **`type: changelog_entry`**(v8.58) |
 | `Analysis/<topic>.md` | 박제 | — |
 | `Reference/`·`Guide/` | 갱신 | — |
+| **규칙 파일**(`00_notation.md` 류) | 갱신 | **`type: rule_file`**(§4.2.0 · v8.58).<br>변경이력 구역에 **색인 포인터**를 둔다(§4.2.4 · v8.58) |
+| **`session_handoff/*.md`** | **갱신 → 닫히면 박제** | **`type: runbook`** · `status: closed` 가 가른다(체계 §1.4) |
+| **`stub`**(이동 표지) | 갱신 | **어디에나 놓인다**(체계 §4.10) — 자리가 뜻을 정하지 않는다 |
 | `README.md` | 갱신 | — |
 | `glossary.md` | 누적 | **`type: glossary`**(v8.58) — 종전에는 `reference` 에 **파일명 예외**를 걸었다 |
 | `metrics.md` | 갱신(생성기) | 변경이력 없음 — 매번 통째로 다시 쓴다 |
 | **`Project_Task.md`** | — | **§1 진행 중 = 갱신 · §2 예정 = 갱신 · §3 완료 = 누적.** 변경이력은 두지 않는다(체계 §3.12.1) |
 | `Project_Task/completed_*.md` | 누적 | 완료 구역을 뺀 아카이브(체계 §3.12.2 · 이 문서 v8.28). **진입점 §3 은 색인이라 갱신** |
 | `Project_Task/CHANGELOG.md` | 누적 | 변경이력을 뺀 것(체계 §3.12.1 · 이 문서 v8.31). **진입점 본문에는 두지 않는다** |
-| **`Unit_Task.md`** | 누적 | top `Project_Task` 의 **발췌본**(§3.13.2). **§1·§2 가 없다** — 예정·차수는 담지 않으므로 문서 전체가 누적이다.<br>🔴 **`Project_Task.md` 와 다르다** — 그쪽은 구역마다 갈리는데 여기는 갈릴 구역이 없다 |
-| `Unit_Task/completed_*.md` | 누적 | 완료 구역을 뺀 아카이브 — `Project_Task/` 와 같은 규격(§3.12.2) |
+| **`module_task.md`** | 누적 | top `Project_Task` 의 **발췌본**(§3.13.2). **§1·§2 가 없다** — 예정·차수는 담지 않으므로 문서 전체가 누적이다.<br>🔴 **`Project_Task.md` 와 다르다** — 그쪽은 구역마다 갈리는데 여기는 갈릴 구역이 없다 |
+| `module_task/completed_*.md` | 누적 | 완료 구역을 뺀 아카이브 — `Project_Task/` 와 같은 규격(§3.12.2) |
 
 > **계획서가 «요구의 원천» 이 되면 그 구역은 박제다 (이 문서 v8.21 · v8.20 을 좁혔다).**
 > 체계 §3.2.1 이 *"요구는 계획서·ADR·결함 보고 안에 **녹아 있다**"* 고 정하고,

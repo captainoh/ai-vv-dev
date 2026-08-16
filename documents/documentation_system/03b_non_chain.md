@@ -510,7 +510,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 | 4 | **항목 길이는 «저절로» 넘치지 않는다**(`v8.48` 정정) | `../` 는 링크당 **3자**뿐이고, 길이는 **본문**으로 센다(§3.12.1 (4)). 종전의 *"기준선을 올린다"* 는 **뺐다** |
 
 > **검사는 `project_task_files()` 가 진입점과 아카이브를 함께 본다**(체계 §4.6 `W8`·`W4`).
-> **`Unit_Task` 계열도 같은 함수가 돈다**(§3.13.2 · 이 문서 v8.52) — 규격이 같기 때문이다.
+> **`module_task` 계열도 같은 함수가 돈다**(§3.13.2 · 이 문서 v8.52) — 규격이 같기 때문이다.
 > **`W4` 는 「침묵」 쪽으로 깨지는 자리다** — 완료 등재를 못 찾으면 종료된 issue 를
 > 영영 짚지 않는다. **코드를 먼저 고치고 문서를 나눈다.**
 >
@@ -614,9 +614,9 @@ implementation_plan.md                               "어떤 순서로 만들고
 **`Project_Task.md` 의 "진행 중" 항목은 반드시 해당 `Work_Task.md` 를 링크한다.**
 그래야 한 줄에서 세부로 내려갈 길이 생긴다.
 
-#### 3.13.2 흡수된 Unit 이 있을 때 — `Unit_Task.md` (v8.51)
+#### 3.13.2 흡수된 Unit 이 있을 때 — `module_task.md` (이 문서 v8.51 · 이름은 이 문서 v8.60)
 
-**새 층이 아니다.** `Unit_Task.md` 는 top `Project_Task` 의 **발췌본**이고,
+**새 층이 아니다.** `module_task.md` 는 top `Project_Task` 의 **발췌본**이고,
 `Work_Task` 와 `Project_Task` 사이가 아니라 **`Project_Task` 와 같은 층의 부분집합**이다.
 그래서 위 3층 구조는 **그대로**다.
 
@@ -636,7 +636,7 @@ sub 가 자기 몫을 알려면 **그 안에 실물이 있어야 한다.**
 **흐름은 네 단계다.**
 
 ```text
-Project_Task(등록) → Work_Task(종료) → Project_Task(갱신) → Unit_Task(갱신)
+Project_Task(등록) → Work_Task(종료) → Project_Task(갱신) → module_task(갱신)
                                                               ▲ 완료 등재 «직후»
 ```
 
@@ -726,9 +726,9 @@ sub 를 단독으로 여는 사람에게 *"top 의 어느 Feature 를 함께 고
 
 | 항목 | 규격 |
 |---|---|
-| 색인 `CHANGELOG.md` | **`type: index`**(v8.18) · **생성물이다.** 손으로 고치지 않고 로그를 고친 뒤 **다시 만든다** |
+| 색인 `CHANGELOG.md` | **`type: changelog_index`**(v8.18 · v8.58 개명) · **생성물이다.** 손으로 고치지 않고 로그를 고친 뒤 **다시 만든다** |
 | 로그 파일명 | `Changelog/change_log_<날짜>_<판>_<slug>.md` |
-| 로그 frontmatter | `type: log` · `status: closed` — 박제로 판정된다(체계 §4.2.2) |
+| 로그 frontmatter | **`type: changelog_entry`**(v8.58) — `type` 만으로 박제가 확정된다(§4.2.2).<br>🔴 **`status: closed` 를 달지 않는다** — `closed` 는 **작업 문서 전용**이다(§4.2.1 · v8.58) |
 | 절별 이력 | `grep '체계 §4' Changelog/` — 히트 하나가 변경 하나다 |
 
 > **`index` 와 `moc` 을 가른다 (v8.18).** 둘 다 「목록을 갖는 문서」로 보여 섞이기 쉽다.

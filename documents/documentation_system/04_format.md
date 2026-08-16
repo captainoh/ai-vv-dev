@@ -181,11 +181,16 @@ Part 2~. 본문
 **`type` 은 «범주» 가 아니라 «문서 종류» 를 가리킨다.**
 그래서 값 하나가 **파일 이름 하나**(또는 자리 하나)에 대응하고, 이름만 보면 값이 정해진다.
 
-> **이행이 반쯤 왔다 (2026-08-16).**
-> **파일·폴더 이름은 저장소 셋에서 바뀌었다**([개명 진척](../Works/rename_by_document_kind/work_task.md)) —
-> 남은 것은 subtree 둘의 push-back 과 3단 회수다.
-> **`type` 값 자체는 아직 옛 것이다** — `검사 F4` 가 새 값을 **거부한다**(실측).
-> **지금 새 값을 문서에 붙이지 않는다**: 검사기는 `Project_Task` **예정 50** · 부착은 **예정 51** 이 갖는다.
+> **이행 상태 (2026-08-16 · 이 문서 v8.65).**
+> **파일·폴더 이름은 저장소 셋에서 바뀌었고 push-back 도 끝났다**([개명 보고](../Works/rename_by_document_kind/walkthrough.md)).
+>
+> | `type` 값 | 검사기가 받나 | 붙였나 |
+> |---|:---:|---|
+> | `project_task` · `module_task` · `completed` · `completed_entry` | 🟢 | 🟢 **실물에 붙였다** |
+> | 나머지 **12개** — `feature_plan`·`feature_task`·`work_plan`·`work_task`·`phase`·`walkthrough`·`rule_file`·`glossary`·`metrics`·`changelog`·`changelog_index`·`changelog_entry` | ❌ | **아직** — `검사 F4` 가 거부한다 |
+>
+> **아래 12개를 지금 문서에 붙이지 않는다** — 검사기는 `Project_Task` **예정 50** · 부착은 **예정 51** 이 갖는다.
+> **코드에만 남은 옛 값 넷**(`index`·`log`·`plan`·`report`)은 그 두 항목이 함께 걷는다.
 
 **작업 문서**
 
@@ -869,8 +874,6 @@ updated: 2026-07-28
 
 > **stub 은 이력이 아니라 링크 보수용이다.** 가리키는 참조가 모두 갱신되면 지워도 된다.
 > 다만 크기가 작으므로 굳이 청소하지 않아도 된다. 마이그레이션 때 일괄 정리한다.
-
----
 
 ---
 

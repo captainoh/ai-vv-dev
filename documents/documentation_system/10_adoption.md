@@ -153,8 +153,6 @@ documents/Analysis/ · Reference/ · Guide/    분석(박제) · 조회용 · �
 
 ---
 
----
-
 ## 변경이력
 
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§10` 로 검색한다.

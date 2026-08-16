@@ -22,7 +22,9 @@ documents/
 ├─ README.md                    [갱신]  문서 Map(MoC) — 🔴 저장소 루트 README 와 다른 것 (§3.11.2)
 ├─ Project_Task.md              [갱신]  진행 중·예정·완료 «색인» (§3.12)
 ├─ Project_Task/                        «누적 구역» 은 «언제나» 여기로 (§3.12.2 · v8.58)
-│   ├─ completed_<시작>_<끝>.md  [누적]  차수 구간별 아카이브
+│   ├─ completed_<시작>_<끝>.md  [누적]  차수 구간 — 옛 구간은 항목 목록
+│   ├─ completed_<시작>_<끝>/            새 구간은 «폴더» 다 (v8.63)
+│   │   └─ entry_<날짜>_<slug>.md [박제] 항목 하나 = 파일 하나
 │   └─ CHANGELOG.md            [누적]  이 문서를 어떻게 고쳤나 (§3.12.1)
 ├─ metrics.md                   [갱신]  자주 바뀌는 수치 — 생성기가 작성
 ├─ glossary.md                  [누적]  용어 정본 — 사람이 추가 (§3.11.1) 🔴 생성기 금지
@@ -59,11 +61,18 @@ documents/
 └─ Guide/                       [갱신] 절차서 (변경 빈도 낮음)
 ```
 
-> **이 나무는 «제품 저장소» 의 것이다.** 흡수한 Unit(`<unit>/documents/`)은 채택 범위가
+> **이 나무는 «제품 저장소» 의 것이다.** 흡수한 module(`<module>/documents/`)은 채택 범위가
 > 다르고, 거기에는 **[`module_task.md`](03b_non_chain.md)** 가 선다 —
 > top `Project_Task` 의 «발췌본» 이라 이 나무에 나타나지 않는다(체계 §1.2 표 · 체계 §3.13.2).
-
----
+>
+> ```text
+> <module>/documents/
+> ├─ module_task.md                     [갱신]  진입점 — 구간 색인
+> └─ module_task/                               🔴 «생성물» 이다 (체계 §3.13.2)
+>     ├─ completed_<구간>.md            [누적]  항목 색인
+>     └─ completed_<구간>/
+>         └─ entry_<날짜>_<slug>.md     [박제]  발췌된 항목
+> ```
 
 ---
 

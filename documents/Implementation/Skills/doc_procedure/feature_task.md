@@ -35,6 +35,7 @@ status: draft
 | 7 | [skill 이 체계에서 갈라진 자리 넷 ✅ (2026-08-15)](feature_task/phase_07.md) | 🟢 |
 | 8 | [skill 이 새 파일 이름을 말하게 한다 🟢 (2026-08-16)](feature_task/phase_08.md) | 🟢 |
 | 9 | [skill 이 생성기를 부르게 한다 🟢 (2026-08-16)](feature_task/phase_09.md) | 🟢 |
+| 10 | [skill 검사 표의 `L4` 범위를 고쳤다 (2026-08-16)](feature_task/phase_10.md) | 🟢 |
 
 ## 관찰 기록
 

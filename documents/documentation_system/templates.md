@@ -799,7 +799,7 @@ status: reviewed
 | 알고 싶은 것 | 볼 곳 |
 |-------------|-------|
 | 무엇을 만들려는가 | [MRS](MRS/MRS.md) |
-| 어떤 구조인가 | [SDD_Top](System_Design/SDD_Top.md) |
+| 어떤 구조인가 | [SDD_Top](SDD/SDD_Top.md) |
 | **왜 그렇게 정했나** | [Decisions/](Decisions/) |
 | 지금 어디까지 왔나 | **[Project_Task.md](Project_Task.md)** ← 프로젝트 전체 |
 | 자주 바뀌는 수치 | [metrics.md](metrics.md) |
@@ -808,7 +808,7 @@ status: reviewed
 | 정보 | 정본 |
 |------|------|
 | 요구 목록 | `MRS/MRS.md` |
-| 현재 설계 | `System_Design/SDD_Top.md` (+ `sub/`) |
+| 현재 설계 | `SDD/SDD_Top.md` (+ `sub/`) |
 | 완료 이력 | `Project_Task.md` |
 | 기능별 진행 상태 | 각 `Implementation/**/feature_task.md` frontmatter |
 | 자주 바뀌는 수치 | `metrics.md`(생성기가 작성) |
@@ -872,7 +872,7 @@ status: reviewed
 
 > **링크가 한 단계 깊어진다** — `../` 가 붙는다(체계 §3.12.2 규칙 2).
 
-**흡수된 Unit 의 `module_task.md`** (체계 §3.13.2 · 체계 v8.51)
+**흡수된 module 의 `module_task.md`** (체계 §3.13.2 · 체계 v8.51 · v8.63)
 
 ````markdown
 ---
@@ -885,7 +885,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **성격** | top `Project_Task` 의 **발췌본** — 이 Unit 몫만 |
+| **성격** | top `Project_Task` 의 **발췌본** — 이 module 몫만 · **생성물이다** |
 | **정본** | 상위 제품의 `documents/Project_Task.md` — **이 저장소에는 없다** |
 
 > **예정과 차수는 담지 않는다**(체계 §3.13.2) — 무엇을 할지는 top 이 갖고,

@@ -389,9 +389,10 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 | 항목 | 값 |
 |------|-----|
-| 경로 | `documents/Project_Task.md` · 수명주기 **누적** |
+| 경로 | `documents/Project_Task.md` · `type: project_task` |
+| 수명주기 | 🔴 **진입점은 세 절이 «전부 갱신» 이다**(체계 §5.2) — 누적인 것은 **아카이브**다.<br>이 문서 v8.58 이 「항상 분리」로 바꾸면서 진입점에서 누적이 사라졌다(이 문서 v8.65 로 여기까지 반영) |
 | 구조 | **누적 구역은 «언제나» 폴더로 뺀다** — `documents/Project_Task/`(§3.12.2 · 이 문서 v8.58) |
-| 나가는 것 | §3 완료 → `completed_*.md` · **변경이력 → `CHANGELOG.md`**(§3.12.1 · 이 문서 v8.31) |
+| 나가는 것 | §3 완료 → 구간 파일 · **항목은 `completed_<구간>/entry_*.md`**(§3.12.2 · 이 문서 v8.63)<br>변경이력 → `CHANGELOG.md`(§3.12.1 · 이 문서 v8.31) |
 
 > **작성예시**: [프로젝트 이력·예정 — 한 줄 + 링크](../documentation_system/templates.md#312-project_task)
 
@@ -849,8 +850,6 @@ Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_t
   한 문구로 통일하면 어느 링크나 같아 보여 **아무도 따라가지 않는다.**
 
 > **작성예시**: [폴더가 된 문서 — 로그 · 폴더 안 ADR · 진입점](../documentation_system/templates.md#314-폴더가-된-문서)
-
----
 
 ---
 

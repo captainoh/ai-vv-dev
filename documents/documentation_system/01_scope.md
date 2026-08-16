@@ -206,7 +206,7 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 |------|:---:|------|
 | **`documents/README.md`** | ✅ **필수** | push-back 된 sub repo 의 **문서** 진입점. 상위 문서 위치를 여기서 안내한다(§1.2)<br>sub repo **저장소 루트**의 `README.md` 는 **별개 문서**다 — 체계 §3.11.2 |
 | `Project_Task.md` | ❌ | task 는 **3층**으로 정해져 있다(체계 §3.13). Unit 층을 더하면 4층이 된다 |
-| **`module_task.md`** | ✅ **조건부** | **top `Project_Task` 의 «발췌본»** — 그 Unit 몫만 옮겨 적는다(체계 §3.13.2 · v8.51).<br>🔴 **`Project_Task` 를 두는 것이 아니다** — 새 층이 아니라 **같은 층의 부분집합**이라 3층은 그대로다.<br>**조건**: 그 Unit 이 **단독 저장소로도 살 때**. 흡수만 되고 되돌려 보내지 않으면 필요 없다 |
+| **`module_task.md`** | ✅ **조건부** | **top `Project_Task` 의 «발췌본»** — 그 module 몫만 옮긴다(체계 §3.13.2 · v8.51).<br>🔴 **`Project_Task` 를 두는 것이 아니다** — 새 층이 아니라 **같은 층의 부분집합**이라 3층은 그대로다.<br>**생성물이다**(v8.63) — 손으로 쓰지 않는다.<br>**조건**: 그 module 이 **단독 저장소로도 살 때**. 흡수만 되고 되돌려 보내지 않으면 필요 없다 |
 | `metrics.md` | ❌ | **수치 SSOT** — 둘로 나누면 갈라진다. top 의 생성기가 sub 을 훑는다 |
 | `glossary.md` | ❌ | **용어 정본은 하나** — 나누면 같은 말이 두 뜻을 갖는다 |
 | `session_handoff` | ❌ | **작업공간 단위 문서**다 — `documents/` 에 두지 않는다(§1.4) |
@@ -230,6 +230,8 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 ├─ <코드>/
 └─ documents/
     ├─ README.md                             [갱신] 진입점 + 상위 문서 안내
+    ├─ module_task.md                        [갱신] 완료 발췌 진입점 — 구간 색인 (§3.13.2)
+    ├─ module_task/                          🔴 «생성물» — gen_module_task.py 가 쓴다
     ├─ SDD/sub/SDD_<Unit>.md       [갱신] Unit 내부 설계
     ├─ Implementation/<Feature>/
     │   ├─ feature_plan.md                   [갱신]
@@ -455,8 +457,6 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 >
 > **승격 실측(2026-07-28) · 「담지 마라」가 아니라 「오래 두지 마라」인 근거**
 > — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §4
-
----
 
 ---
 

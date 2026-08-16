@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-16 | `v8.66` | [완료 «분리 방식» 을 검사가 보게 했다](Changelog/change_log_2026-08-16_v8.66_split_checks.md) | 체계 §3.12.2 · §4.6 · `check_docs.py` · `gen_module_task.py` · skill 둘 |
 | 2026-08-16 | `v8.65` | [`v8.63`·`v8.64` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.65_propagation_sweep.md) | 체계 §3.12 · §5.2 · §4.2.0 · §4.6 · §2 · §1.3 · README · `98_glossary` · `templates.md` · skill 둘 |
 | 2026-08-16 | `v8.64` | [구간 마감을 기계가 알린다](Changelog/change_log_2026-08-16_v8.64_section_rollover.md) | 체계 §4.6 표(`W12` 신설) · §3.13.2 |
 | 2026-08-16 | `v8.63` | [완료 항목이 «파일 하나»가 된다](Changelog/change_log_2026-08-16_v8.63_completed_per_entry.md) | 체계 §3.12.2 · §3.13.2 · §4.2.0 · §4.2.4 · `templates.md` |

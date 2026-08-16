@@ -179,5 +179,54 @@ class TestDeleteScope(unittest.TestCase):
             self.assertFalse(stray.exists(), "계획 안 구간의 떠돌이가 남았다")
 
 
+class TestEarlySection(unittest.TestCase):
+    """🔴 초기 구간을 못 보면 생성기가 **한 번도 돌지 않는다** (2026-08-16).
+
+    세 저장소가 아직 `completed_000_early` 안에 있어, 숫자 구간만 받던 종전에는
+    발췌를 통째로 지워도 «이미 최신» 이라 답했다 — **빈 통과**였다.
+    """
+
+    def test_regex_accepts_early(self):
+        self.assertTrue(G.SECTION.match("completed_000_early"))
+        self.assertTrue(G.SECTION.match("completed_151_180"))
+        self.assertFalse(G.SECTION.match("completed_junk"))
+
+    def test_early_entry_is_extracted(self):
+        with Repo() as r:
+            sec = r.root / "documents/Project_Task/completed_000_early"
+            sec.mkdir(parents=True)
+            (sec / "entry_2026-07-20_quizzes.md").write_bytes(ENTRY.encode("utf-8"))
+            G.run(r.root, apply=True)
+            out = r.mod / "module_task/completed_000_early/entry_2026-07-20_quizzes.md"
+            self.assertTrue(out.is_file(), "초기 구간이 발췌되지 않았다")
+
+    def test_deleting_the_projection_is_caught(self):
+        """🔴 판정선 — 지웠는데 «이미 최신» 이면 그 장치는 없는 것과 같다."""
+        with Repo() as r:
+            sec = r.root / "documents/Project_Task/completed_000_early"
+            sec.mkdir(parents=True)
+            (sec / "entry_2026-07-20_quizzes.md").write_bytes(ENTRY.encode("utf-8"))
+            G.run(r.root, apply=True)
+            (r.mod / "module_task/completed_000_early"
+             / "entry_2026-07-20_quizzes.md").unlink()
+            self.assertEqual(1, G.run(r.root, apply=False))
+
+    def test_section_index_link_is_not_demoted(self):
+        """🔴 「구간」 줄은 **양쪽에 짝이 있다** — 강등하면 발췌본에서 위로 갈 길이 없다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md",
+                    ENTRY + "\n| **구간** | [151~180차](../completed_151_180.md) |\n")
+            G.run(r.root, apply=True)
+            text = r.out.read_text(encoding="utf-8")
+            self.assertIn("[151~180차](../completed_151_180.md)", text)
+
+    def test_index_title_and_label(self):
+        """색인은 «읽을 수 있어야» 한다 — 파일명이 아니라 제목을 건다."""
+        text = G.index_of("backend", "completed_000_early",
+                          {"entry_2026-07-20_quizzes.md": "# 2026-07-20 — 퀴즈 표 도입\n"})
+        self.assertIn("초기 구간", text)
+        self.assertIn("[퀴즈 표 도입]", text)
+
+
 if __name__ == "__main__":
     unittest.main()

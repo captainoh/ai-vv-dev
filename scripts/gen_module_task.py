@@ -36,9 +36,14 @@ DOCS = "documents"
 TASK_DIR = "Project_Task"
 MODULE_DIR = "module_task"
 MODULE_ENTRY = "module_task.md"
-SECTION = re.compile(r"^completed_[0-9]+_[0-9]+$")
+# 🔴 `early` 를 빼면 지금 실재하는 «유일한» 구간을 못 본다 (2026-08-16).
+#    세 저장소가 아직 초기 구간 안에 있어, 숫자만 받으면 생성기가 한 번도 돌지 않는다 —
+#    발췌를 통째로 지워도 «이미 최신» 이라 답했다(실측).
+SECTION = re.compile(r"^completed_[0-9]+_(?:[0-9]+|early)$")
 LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+?)(#[^)]*)?\)")
-TABLE_HEAD = "| 날짜 | 항목 | 파일 |\n|---|---|---|\n"
+TITLE = re.compile(r"^#\s+(.+)$", re.M)
+DATED_TITLE = re.compile(r"^\d{4}-\d{2}-\d{2}\s*[—-]\s*")
+TABLE_HEAD = "| 날짜 | 항목 |\n|---|---|\n"
 
 BANNER = (
     "> **상위 제품의 완료 기록에서 발췌한 것이다** — 이 파일은 **생성물**이다.\n"
@@ -81,11 +86,18 @@ def rewrite(body: str, src: Path, dst: Path, root: Path, module: str) -> str:
     dst_dir = posixpath.dirname(dst.relative_to(root).as_posix())
     prefix = f"{module}/{DOCS}/"
 
+    # 🔴 «구간 색인» 은 양쪽에 짝이 있다 — 상위의 것을 가리키는 링크를 그대로 강등하면
+    #    항목 파일마다 있는 「구간」 줄이 전부 평문이 되어, 발췌본 안에서 위로 올라갈 길이 없다.
+    #    항목 파일은 짝이 없을 수 있어(발췌 대상이 아니면) 색인 «하나만» 옮긴다.
+    section = src.parent.name
+    twin = {f"{DOCS}/{TASK_DIR}/{section}.md": f"{module}/{DOCS}/{MODULE_DIR}/{section}.md"}
+
     def repl(m):
         label, tgt, anchor = m.group(1), m.group(2), m.group(3) or ""
         if tgt.startswith(("http", "mailto:", "#")):
             return m.group(0)
         res = posixpath.normpath(posixpath.join(src_dir, tgt))
+        res = twin.get(res, res)
         inside = f"{module}/{DOCS}/"
         if res.startswith(inside):
             new = posixpath.relpath(res, dst_dir)
@@ -122,14 +134,35 @@ def collect(root: Path) -> dict[str, dict[str, dict[str, str]]]:
     return out
 
 
-def index_of(module: str, section: str, names: list[str]) -> str:
+def label_of(text: str, name: str) -> str:
+    """색인에 쓸 이름 — 항목 파일의 제목을 그대로 쓴다.
+
+    🔴 파일명(`entry_2026-07-20_quizzes_table`)을 라벨로 쓰면 **읽을 수 없다.**
+       날짜는 옆 칸이 이미 갖고 있으므로 제목 앞의 날짜는 떼어 낸다.
+    """
+    m = TITLE.search(text)
+    if not m:
+        return name[len("entry_"):-3]
+    return DATED_TITLE.sub("", m.group(1).strip()).strip()
+
+
+def section_title(section: str) -> str:
+    """`completed_151_180` → `151차 ~ 180차` · `completed_000_early` → `초기 구간`."""
+    body = section.replace("completed_", "")
+    if body.endswith("_early"):
+        return "초기 구간"
+    return f"{body.replace('_', '차 ~ ')}차"
+
+
+def index_of(module: str, section: str, files: dict[str, str]) -> str:
+    names = sorted(files, reverse=True)
     rows = "".join(
-        f"| {n.split('_')[1]} | [{n[len('entry_'):-3]}]({section}/{n}) | `{n}` |\n"
-        for n in sorted(names, reverse=True))
-    return (f"---\ntype: completed\nupdated: {names and names[0].split('_')[1] or ''}\n"
+        f"| {n.split('_')[1]} | [{label_of(files[n], n)}]({section}/{n}) |\n"
+        for n in names)
+    return (f"---\ntype: completed\n"
+            f"updated: {max((n.split('_')[1] for n in names), default='')}\n"
             f"status: reviewed\n---\n\n"
-            f"# 완료 이력 — {section.replace('completed_', '').replace('_', '차 ~ ')}차"
-            f" · `{module}` 몫\n\n"
+            f"# 완료 이력 — {section_title(section)} · `{module}` 몫\n\n"
             f"| 항목 | 내용 |\n|------|------|\n"
             f"| **진입점** | [`module_task`](../{MODULE_ENTRY}) |\n"
             f"| **성격** | **생성물**이다 — 상위의 항목 파일에서 만들어진다 |\n\n"
@@ -160,7 +193,7 @@ def run(root: Path, apply: bool) -> int:
         for section, files in want.get(module, {}).items():
             for name, text in files.items():
                 planned[base / section / name] = text
-            planned[base / f"{section}.md"] = index_of(module, section, list(files))
+            planned[base / f"{section}.md"] = index_of(module, section, files)
         # 🔴 삭제는 «top 이 가진 구간» 안으로만 한다 (2026-08-16).
         #    범위를 안 좁히면 손으로 만든 옛 구간까지 삼킨다 — top 에 항목 파일이
         #    아직 없는 저장소에서는 계획이 비어 «전부» 지워진다(실측).

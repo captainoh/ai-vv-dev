@@ -1143,6 +1143,67 @@ class TestSectionRollover(Base):
         """🔴 마감선 — `hook H2` 가 그 자리에서 잡으려면 문서 단위여야 한다."""
         self.assertIn("W12", C.CHECK_CODES)
 
+    def test_index_cell_is_read(self):
+        """🔴 항목이 «파일» 로 빠지면 차수가 색인 표의 첫 칸에만 남는다.
+
+        종전에는 괄호 표기만 읽어, 폴더로 옮기는 순간 이 검사가 눈을 감았다 —
+        **자기가 권고한 이행을 마치는 자리에서 죽는** 모양이었다.
+        """
+        body = ("| 차수 | 날짜 | 항목 |\n|---:|---|---|\n"
+                "| 151 | 2026-08-16 | [넘친 항목](completed_121_150/entry_a.md) |\n")
+        self.assertIn("W12", self.find(body, rel=self.REL, type_="completed"))
+
+    def test_index_cell_within_range_is_silent(self):
+        body = ("| 차수 | 날짜 | 항목 |\n|---:|---|---|\n"
+                "| 150 | 2026-08-16 | [마지막](completed_121_150/entry_a.md) |\n")
+        self.assertNotIn("W12", self.find(body, rel=self.REL, type_="completed"))
+
+    def test_fence_is_not_counted(self):
+        """작성예시가 차수를 담고 있어, 코드블록을 세면 예시가 그대로 걸린다."""
+        body = "```markdown\n| 151 | 2026-08-16 | 예시 |\n```\n"
+        self.assertNotIn("W12", self.find(body, rel=self.REL, type_="completed"))
+
+
+class TestCompletedSplit(Base):
+    """`W13` 완료 구역을 «안 나눴다» (체계 §3.12.2).
+
+    🔴 규격은 *"만들 때부터 · 조건이 없다"* 인데 **「나누었는가」를 묻는 자리가 없었다.**
+       `W8` 은 항목의 «링크와 길이» 만 보므로 진입점에 그대로 쌓아도 조용했다(실측).
+    """
+
+    SPLIT = ("## 3. 완료\n\n| 구간 | 항목 수 |\n|---|---|\n"
+             "| [1~30차](Project_Task/completed_001_030.md) | 30 |\n")
+    INLINE = ("## 3. 완료\n\n"
+              "- **2026-08-16** 무엇을 했다 → [경위](Works/a/work_task.md)\n")
+
+    def test_inline_items_are_caught(self):
+        self.assertIn("W13", self.find(self.INLINE, rel="documents/Project_Task.md",
+                                       type_="project_task"))
+
+    def test_index_table_is_silent(self):
+        self.assertNotIn("W13", self.find(self.SPLIT, rel="documents/Project_Task.md",
+                                          type_="project_task"))
+
+    def test_module_task_is_also_subject(self):
+        """부모 구간이 하나여도 진입점은 «색인» 이다 (체계 §3.13.2)."""
+        self.assertIn("W13", self.find(self.INLINE, rel="documents/module_task.md",
+                                       type_="module_task"))
+
+    def test_other_sections_are_ignored(self):
+        """§1·§2 의 날짜 항목은 `W8` 이 본다 — 여기서 겹쳐 내지 않는다."""
+        body = "## 1. 진행 중\n\n- **2026-08-16** 무엇 → [x](Works/a/work_task.md)\n"
+        self.assertNotIn("W13", self.find(body, rel="documents/Project_Task.md",
+                                          type_="project_task"))
+
+    def test_reported_once_per_document(self):
+        """항목마다 내면 안 나눈 문서에서 수십 건이 쏟아져 나머지를 덮는다."""
+        body = self.INLINE + "- **2026-08-15** 또 → [경위](Works/a/work_task.md)\n"
+        found = self.find(body, rel="documents/Project_Task.md", type_="project_task")
+        self.assertEqual(1, found.count("W13"))
+
+    def test_runs_in_run_one(self):
+        self.assertIn("W13", C.CHECK_CODES)
+
 
 class TestTaskEntryTypes(Base):
     """진입점 `type` 이 규격에 등록돼 있나 (체계 §4.2.0).

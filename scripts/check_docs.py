@@ -537,6 +537,28 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
 
 SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
 NTH_ITEM = re.compile(r"\((\d+)차\)")
+NTH_CELL = re.compile(r"^\|\s*(\d+)\s*\|")      # 색인 표의 «차수» 열 (체계 §3.12.2)
+
+
+def _nth_numbers(doc: Doc) -> set[int]:
+    """그 구간 파일이 담은 차수 — 표기가 «둘» 이라 둘 다 읽는다.
+
+    🔴 종전에는 `(169차)` 라는 괄호 표기만 읽었다. 그런데 항목이 파일로 빠지면
+       구간 파일은 «색인» 이 되고 차수는 **표의 첫 칸**에만 남는다(체계 §3.12.2 예시).
+       **한쪽만 읽으면 폴더로 옮기는 순간 이 검사가 눈을 감는다** —
+       자기가 권고한 이행(*"새 구간부터는 폴더"*)을 마치는 자리에서 죽는 셈이었다.
+
+    🔴 코드블록 안은 세지 않는다 — 작성예시가 차수를 담고 있어 그대로 걸린다.
+    """
+    out: set[int] = set()
+    for i, line in enumerate(doc.lines):
+        if doc.in_fence[i]:
+            continue
+        out |= {int(n) for n in NTH_ITEM.findall(line)}
+        m = NTH_CELL.match(line)
+        if m:
+            out.add(int(m.group(1)))
+    return out
 
 
 def check_section_rollover(doc: Doc) -> list[Finding]:
@@ -555,14 +577,49 @@ def check_section_rollover(doc: Doc) -> list[Finding]:
     if not m:
         return []
     hi = int(m.group(2))
-    over = sorted({int(n) for line in doc.lines for n in NTH_ITEM.findall(line)
-                   if int(n) > hi})
+    over = sorted(n for n in _nth_numbers(doc) if n > hi)
     if not over:
         return []
     return [Finding("W12", doc.rel, 1,
                     f"구간이 찼다 — {hi}차까지인데 {over[0]}~{over[-1]}차가 들어 있다",
                     f"completed_{hi + 1:03d}_{hi + 30:03d}/ 를 연다 — "
                     f"새 구간부터는 «폴더» 다 (체계 §3.12.2)")]
+
+
+def check_completed_split(doc: Doc) -> list[Finding]:
+    """W13 완료 구역을 «안 나눴다» (체계 §3.12.2 · 2026-08-16).
+
+    규격은 *"만들 때부터 · 조건이 없다"* 인데 **「나누었는가」를 묻는 자리가 없었다.**
+    `W8` 은 §3 에서 항목의 «링크와 길이» 만 보므로, 진입점에 그대로 쌓아도 조용했다.
+
+    🔴 «문서 단위» 다 — 이름과 절 구조만으로 판정되고 대조가 없다(`SDD §2.3`).
+       그래서 `run_one` 에서 돌고 `hook H2` 가 **항목을 적는 그 자리에서** 잡는다.
+
+    🔴 문서 하나에 «한 번만» 낸다. 항목마다 내면 안 나눈 문서에서 수십 건이 쏟아져
+       나머지 지적을 덮는다 — 경보 피로가 검사를 죽이는 흔한 경로다.
+
+    🔴 `module_task.md` 도 대상이다 — 부모 구간이 하나여도 진입점은 «색인» 이다
+       (체계 §3.13.2 · 이 규격은 v8.64 가 정했다).
+    """
+    if doc.name not in TASK_FILES:
+        return []
+    sec = 0
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1]:
+            continue
+        m = TASK_SECTION.match(line)
+        if m:
+            sec = int(m.group(1))
+            continue
+        if line.startswith("## "):
+            sec = 0                     # 번호 없는 `##` 에서 구역을 닫는다 (W8 과 같다)
+            continue
+        if sec == 3 and DATE_ITEM.match(line):
+            return [Finding("W13", doc.rel, i,
+                            "완료 구역을 진입점에 두었다 — 나누지 않았다",
+                            f"§3 은 «색인 표» 다 — 항목은 `{doc.path.stem}/completed_<구간>/`"
+                            " 로 뺀다 (체계 §3.12.2)")]
+    return []
 
 
 def check_filename_type(doc: Doc) -> list[Finding]:
@@ -1714,6 +1771,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_placement(doc)
     out += check_filename_type(doc)
     out += check_section_rollover(doc)
+    out += check_completed_split(doc)
     out += check_upstream(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
@@ -1744,6 +1802,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_placement(doc)
         findings += check_filename_type(doc)
         findings += check_section_rollover(doc)
+        findings += check_completed_split(doc)
         findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
@@ -1761,6 +1820,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
+              "W13",
               "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
@@ -1772,6 +1832,7 @@ CODE_DESC = {
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
     "W12": "완료 구간이 찼다 — 다음 구간을 연다",
+    "W13": "완료 구역을 진입점에 두었다 — 나누지 않았다",
     "W10": "파일명·폴더명이 영문이 아니다",
     "W11": "진행 중인데 그 작업이 끝나 있다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",

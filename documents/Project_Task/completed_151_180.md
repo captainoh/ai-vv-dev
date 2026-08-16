@@ -13,6 +13,8 @@ status: reviewed
 
 ---
 
+- **2026-08-16 (168차)** **진입점 `type` 을 코드가 받게 했다** — 🔴 **`v8.63` 이 규격에만 더하고 코드에 안 넣어** 실물에 붙이자 `검사 F4` 가 울었다(2건 · 사용자 지적) · `VALID_TYPE`·`TYPE_LIFECYCLE`·`FILENAME_TYPES` 셋에 함께 등록 — 🔴 **수명주기를 빠뜨리면 `.get(t, UPDATE)` 로 누적이 갱신으로 뒤집힌다** · 세 저장소 `Project_Task.md` 를 `project_task` 로 · 시험 **339** → [경위](../Works/completed_per_entry/walkthrough.md)
+
 - **2026-08-16 (167차)** **구간 마감을 기계가 알린다** — `검사 W12` 신설(**문서 단위**라 `hook H2` 가 그 자리에서 잡는다) · 밀린 **16건** 이관(121~150 이 30건으로 · 낱말 유실 0) · `module_task` 둘을 `v8.63` 형식으로 · 🔴 **생성기가 손 작업을 지우는 것**을 착수 직전에 발견해 삭제 범위를 좁혔다 → [경위](../Works/completed_section_rollover/walkthrough.md)
 
 - **2026-08-16 (166차)** **완료 항목을 «파일 하나»로 · `module_task` 를 생성물로** — `type` 둘 신설(24→26) · `gen_module_task.py` + `check_all` **9단계** · 🔴 **`검사 D7` 폐기** — 「사람이 옮겼나」가 「생성물이 최신인가」로 바뀌었다 · 저장소 둘 §3 분리(낱말 유실 0) · 시험 **327** → [경위](../Works/completed_per_entry/walkthrough.md)

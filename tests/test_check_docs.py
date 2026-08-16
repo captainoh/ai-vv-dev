@@ -1142,3 +1142,36 @@ class TestSectionRollover(Base):
     def test_runs_in_run_one(self):
         """🔴 마감선 — `hook H2` 가 그 자리에서 잡으려면 문서 단위여야 한다."""
         self.assertIn("W12", C.CHECK_CODES)
+
+
+class TestTaskEntryTypes(Base):
+    """진입점 `type` 이 규격에 등록돼 있나 (체계 §4.2.0).
+
+    🔴 **규격에 값을 더한 것과 코드가 그 값을 받는 것은 다른 일이다.**
+       `v8.63` 이 `project_task`·`module_task` 를 정했는데 `VALID_TYPE` 에 없어
+       실물에 붙이자 `F4` 가 울었다(실측 2건). 시험이 그 자리를 지킨다.
+    """
+
+    def test_entry_types_are_valid(self):
+        for t in ("project_task", "module_task"):
+            with self.subTest(type=t):
+                self.assertIn(t, C.VALID_TYPE)
+
+    def test_entry_types_have_lifecycle(self):
+        """🔴 `TYPE_LIFECYCLE` 에 없으면 `.get(t, UPDATE)` 로 «갱신형» 이 된다.
+
+        누적 구역(§3 완료)이 갱신형으로 판정되면 `W2` 같은 「기존 줄」 검사가
+        옛 항목에까지 걸린다 — 고칠 수 없는 것에 경고가 붙는다.
+        """
+        for t in ("project_task", "module_task"):
+            with self.subTest(type=t):
+                self.assertIn(t, C.TYPE_LIFECYCLE)
+
+    def test_project_task_name_takes_its_type(self):
+        self.assertNotIn("L4", self.find("본문\n", rel="documents/Project_Task.md",
+                                         type_="project_task"))
+
+    def test_project_task_name_rejects_other_type(self):
+        """이름이 규격을 정한다 — `log` 로 두면 잡힌다."""
+        self.assertIn("L4", self.find("본문\n", rel="documents/Project_Task.md",
+                                      type_="analysis"))

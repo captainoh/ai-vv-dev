@@ -91,6 +91,9 @@ VALID_TYPE = {
     "runbook", "moc", "stub", "index",
     # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.12.2 · v8.63)
     "completed", "completed_entry",
+    # task 진입점 (체계 §3.13 · v8.63). 🔴 «규격에 더한 것» 과 «코드가 받는 것» 은
+    #    다른 일이다 — v8.63 이 앞엣것만 해서 실물에 붙이자 F4 가 울었다(실측 2건).
+    "project_task", "module_task",
 }
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
@@ -113,6 +116,11 @@ TYPE_LIFECYCLE = {
     "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN, "report": FROZEN,
     # 구간 색인은 «누적»(항목이 더해진다) · 항목 파일은 «박제»(그때의 사실이다)
     "completed": APPEND, "completed_entry": FROZEN,
+    # 🔴 진입점도 여기 넣는다 — 없으면 `.get(t, UPDATE)` 로 «갱신형» 이 되어
+    #    §3 완료(누적)의 옛 항목에까지 「기존 줄」 검사가 걸린다.
+    #    `project_task` 는 규격상 «구역별»(§3.12.1)이나, 줄 단위 판정은
+    #    `_completed_zone()` 이 따로 하므로 여기서는 «누적» 으로 둔다.
+    "project_task": APPEND, "module_task": APPEND,
     # "plan"·"runbook" 은 문맥 의존 — status: closed 로 가른다 (아래 lifecycle)
     #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로
     #   갱신형이 됐다 — 닫힌 세션 handoff 가 박제로 판정되지 않았다 (2026-07-30 감사).
@@ -159,7 +167,8 @@ FILENAME_TYPES = {
     "work_plan.md": {"plan"},
     "feature_task.md": {"log"},
     "work_task.md": {"log"},
-    "module_task.md": {"log", "module_task"},
+    "Project_Task.md": {"project_task"},
+    "module_task.md": {"module_task"},
     "walkthrough.md": {"report"},
 }
 

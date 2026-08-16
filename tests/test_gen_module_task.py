@@ -131,5 +131,53 @@ class TestGenerate(unittest.TestCase):
             self.assertEqual(0, G.run(root, apply=False))
 
 
+
+class TestDeleteScope(unittest.TestCase):
+    """🔴 삭제는 «계획에 든 구간 안» 으로만 한다 (2026-08-16).
+
+    생성기는 상위에서 사라진 항목을 지운다 — 그것이 copy 와 다른 값이다.
+    그런데 범위를 좁히지 않으면 **손으로 만든 옛 구간까지 삼킨다.**
+    top 에 항목 파일이 아직 없는 저장소에서는 계획이 비어 **전부** 지워진다.
+
+    🔴 **두 시험을 짝으로 둔다** — 범위를 좁히다 「아무것도 안 지우게」 되면
+       생성기의 값이 통째로 사라진다. 좁힘과 여전함을 함께 잰다.
+    """
+
+    def _handmade(self, r):
+        d = r.mod / "module_task/completed_000_early"
+        d.mkdir(parents=True)
+        f = d / "entry_2026-07-20_old.md"
+        f.write_text("---\ntype: completed_entry\n---\n\n# 손으로 만든 것\n",
+                     encoding="utf-8")
+        idx = r.mod / "module_task/completed_000_early.md"
+        idx.write_text("---\ntype: completed\n---\n\n# 색인\n", encoding="utf-8")
+        return f, idx
+
+    def test_unplanned_section_survives(self):
+        """계획에 «없는» 구간은 건드리지 않는다."""
+        with Repo() as r:
+            f, idx = self._handmade(r)
+            G.run(r.root, apply=True)
+            self.assertTrue(f.is_file(), "손으로 만든 항목이 지워졌다")
+            self.assertTrue(idx.is_file(), "손으로 만든 색인이 지워졌다")
+
+    def test_unplanned_section_is_not_reported_by_check(self):
+        """`--check` 도 조용해야 한다 — 아니면 check_all 9단계가 늘 붉다."""
+        with Repo() as r:
+            self._handmade(r)
+            self.assertEqual(0, G.run(r.root, apply=False))
+
+    def test_planned_section_still_prunes(self):
+        """🔴 짝 — 계획에 «든» 구간 안에서는 여전히 지운다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            stray = r.mod / "module_task/completed_151_180/entry_2026-08-16_gone.md"
+            stray.write_text("---\ntype: completed_entry\n---\n\n# 떠돌이\n",
+                             encoding="utf-8")
+            G.run(r.root, apply=True)
+            self.assertFalse(stray.exists(), "계획 안 구간의 떠돌이가 남았다")
+
+
 if __name__ == "__main__":
     unittest.main()

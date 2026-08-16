@@ -48,4 +48,5 @@ status: draft
 | 90 | [개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟢 (2026-08-16)](feature_task/phase_90.md) | 🟢 |
 | 91 | [항목 파일을 검사가 본다 · `D7` 폐기 🟢 (2026-08-16)](feature_task/phase_91.md) | 🟢 |
 | 92 | [`gen_module_task.py` 신설 🟢 (2026-08-16)](feature_task/phase_92.md) | 🟢 |
+| 93 | [생성기 삭제 범위 · `검사 W12` 신설 🟢 (2026-08-16)](feature_task/phase_93.md) | 🟢 |
 

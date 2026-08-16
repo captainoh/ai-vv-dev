@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-16 | `v8.64` | [구간 마감을 기계가 알린다](Changelog/change_log_2026-08-16_v8.64_section_rollover.md) | 체계 §4.6 표(`W12` 신설) · §3.13.2 |
 | 2026-08-16 | `v8.63` | [완료 항목이 «파일 하나»가 된다](Changelog/change_log_2026-08-16_v8.63_completed_per_entry.md) | 체계 §3.12.2 · §3.13.2 · §4.2.0 · §4.2.4 · `templates.md` |
 | 2026-08-16 | `v8.62` | [`glossary` 도 변경이력을 갖는다](Changelog/change_log_2026-08-16_v8.62_glossary_keeps_changelog.md) | 체계 §4.2.4 — `type` × 최상위 구역 표 |
 | 2026-08-16 | `v8.61` | [전수 정독이 찾은 13건을 보수했다](Changelog/change_log_2026-08-16_v8.61_full_read_repair.md) | 규칙 파일 **13개** 말미 · 체계 §5.2 · §4.2.4 · §3.0 · §2 · `98_glossary` · `CHANGELOG` |

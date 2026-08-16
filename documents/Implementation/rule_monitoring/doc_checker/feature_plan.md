@@ -597,6 +597,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-16 (17차)** — **`검사 W12` 신설 · 생성기 삭제 범위**([Phase 93](feature_task/phase_93.md)).
+  구간 마감을 **문서 단위**에 뒀다 — `hook H2` 가 항목을 적는 그 자리에서 잡는다.
+  만들자마자 실물 **16건**을 짚었다(121~150 파일에 166차까지).
+  🔴 **생성기가 손 작업을 지우는 것**을 착수 직전에 발견했다 — 범위를 «top 이 가진 구간»으로 좁혔다.
+  `want`(계획)로 좁히면 **마지막 항목이 지워졌을 때 빈 폴더가 남는다** — 짝 시험이 잡았다.
+
 - **2026-08-16 (16차)** — **항목 파일을 받고 `검사 D7` 을 폐기**했다
   ([Phase 91](feature_task/phase_91.md) · [Phase 92](feature_task/phase_92.md)).
   `gen_module_task.py` 를 신설해 `check_all` **9단계**에 넣었다 — 발췌가 생성물이 됐다.

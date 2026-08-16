@@ -1107,3 +1107,38 @@ class TestCompletedEntry(Base):
             r.doc(self.ENTRY, "# 항목\n", type_="completed_entry")
             got = {p.name for p in C.project_task_files(r.root / "documents")}
             self.assertIn("entry_2026-08-16_x.md", got)
+
+
+class TestSectionRollover(Base):
+    """`W12` 구간이 찼다 — 파일 이름이 상한을 말한다 (체계 §3.12.2).
+
+    🔴 **문서 단위에 둔다.** 판정에 «대조» 가 필요 없으므로 `run_one` 에서 돌고,
+       그래야 `hook H2` 가 **항목을 적는 그 자리에서** 잡는다.
+       실측: 규격은 있고 장치가 없어 **16건이 밀렸다**(121~150 파일에 166차까지).
+    """
+
+    REL = "documents/Project_Task/completed_121_150.md"
+
+    def test_overflow_is_caught(self):
+        body = "- **2026-08-15 (151차)** 넘친 항목 → [x](../Works/a/work_task.md)\n"
+        self.assertIn("W12", self.find(body, rel=self.REL, type_="completed"))
+
+    def test_within_range_is_silent(self):
+        body = "- **2026-08-15 (150차)** 마지막 항목 → [x](../Works/a/work_task.md)\n"
+        self.assertNotIn("W12", self.find(body, rel=self.REL, type_="completed"))
+
+    def test_early_section_is_exempt(self):
+        """`completed_000_early` 는 **차수가 없던 시절**이라 대상 밖이다."""
+        body = "- **2026-07-01** 옛 항목 → [x](../Works/a/work_task.md)\n"
+        self.assertNotIn("W12", self.find(
+            body, rel="documents/Project_Task/completed_000_early.md", type_="completed"))
+
+    def test_other_files_are_ignored(self):
+        """이름이 구간이 아니면 보지 않는다 — 오탐의 반대쪽."""
+        body = "- **2026-08-15 (151차)** 항목 → [x](Works/a/work_task.md)\n"
+        self.assertNotIn("W12", self.find(body, rel="documents/Project_Task.md",
+                                          type_="project_task"))
+
+    def test_runs_in_run_one(self):
+        """🔴 마감선 — `hook H2` 가 그 자리에서 잡으려면 문서 단위여야 한다."""
+        self.assertIn("W12", C.CHECK_CODES)

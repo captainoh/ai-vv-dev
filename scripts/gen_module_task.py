@@ -136,8 +136,21 @@ def index_of(module: str, section: str, names: list[str]) -> str:
             f"{BANNER}\n---\n\n{TABLE_HEAD}{rows}")
 
 
+def top_sections(root: Path) -> set[str]:
+    """top 이 «구간 폴더로» 가진 것 — 생성기가 관리하는 범위다.
+
+    🔴 `want` 로 잡으면 안 된다. 그 module 의 마지막 항목이 지워졌을 때
+       구간이 계획에서 사라져 **비워진 폴더를 못 치운다**(실측 시험).
+    """
+    base = root / DOCS / TASK_DIR
+    if not base.is_dir():
+        return set()
+    return {p.name for p in base.iterdir() if p.is_dir() and SECTION.match(p.name)}
+
+
 def run(root: Path, apply: bool) -> int:
     want = collect(root)
+    owned = top_sections(root)
     stale: list[str] = []
     wrote: list[str] = []
 
@@ -148,7 +161,17 @@ def run(root: Path, apply: bool) -> int:
             for name, text in files.items():
                 planned[base / section / name] = text
             planned[base / f"{section}.md"] = index_of(module, section, list(files))
-        have = {p for p in base.rglob("*.md")} if base.is_dir() else set()
+        # 🔴 삭제는 «top 이 가진 구간» 안으로만 한다 (2026-08-16).
+        #    범위를 안 좁히면 손으로 만든 옛 구간까지 삼킨다 — top 에 항목 파일이
+        #    아직 없는 저장소에서는 계획이 비어 «전부» 지워진다(실측).
+        #    그렇다고 `want` 로 좁히면 마지막 항목이 지워졌을 때 빈 폴더가 남는다.
+        have: set[Path] = set()
+        if base.is_dir():
+            for sec in owned:
+                have |= {p for p in (base / sec).rglob("*.md")}
+                idx = base / f"{sec}.md"
+                if idx.is_file():
+                    have.add(idx)
 
         for path, text in sorted(planned.items()):
             cur = path.read_bytes() if path.is_file() else None

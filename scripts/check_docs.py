@@ -140,7 +140,8 @@ FOLDER_TYPES = {
     "Reference": {"reference"},
     "Guide": {"guide"},
 }
-ROOT_TYPES = {"moc", "log", "reference", "guide"}
+# 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.13).
+ROOT_TYPES = {"moc", "log", "reference", "guide", "project_task", "module_task"}
 
 # L4 파일명 ↔ type (체계 §4.2.2) — `L1` 이 «폴더» 로만 보는 자리를 «이름» 으로 좁힌다.
 #   🔴 «좁게 시작한다»(체계 §4.5.5) — 이름이 규격으로 «고정된» 셋만 본다.
@@ -158,7 +159,7 @@ FILENAME_TYPES = {
     "work_plan.md": {"plan"},
     "feature_task.md": {"log"},
     "work_task.md": {"log"},
-    "module_task.md": {"log"},
+    "module_task.md": {"log", "module_task"},
     "walkthrough.md": {"report"},
 }
 
@@ -523,6 +524,36 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
                                "status: corrected 인데 정정 배너가 없다",
                                "본문 앞 25행 안에 '> … 정정 …' 배너를 둔다 — 체계 §5.3"))
     return out
+
+
+SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
+NTH_ITEM = re.compile(r"\((\d+)차\)")
+
+
+def check_section_rollover(doc: Doc) -> list[Finding]:
+    """W12 완료 구간이 찼다 (체계 §3.12.2).
+
+    **파일 이름이 상한을 말한다** — `completed_121_150.md` 는 150차까지다.
+
+    🔴 «문서 단위» 다. 판정에 다른 파일과의 대조가 없으므로 `run_one` 에서 돌고,
+       그래야 `hook H2` 가 **항목을 적는 그 자리에서** 잡는다.
+       종전에는 이 판정 자체가 없어 **16건이 밀렸다**(121~150 파일에 166차까지).
+       `검사 W10` 이 같은 이유로 문서 단위에 있다(SDD §2.3).
+
+    🔴 `completed_000_early` 는 대상 밖이다 — 차수를 매기기 전의 항목이다.
+    """
+    m = SECTION_NAME.match(doc.name)
+    if not m:
+        return []
+    hi = int(m.group(2))
+    over = sorted({int(n) for line in doc.lines for n in NTH_ITEM.findall(line)
+                   if int(n) > hi})
+    if not over:
+        return []
+    return [Finding("W12", doc.rel, 1,
+                    f"구간이 찼다 — {hi}차까지인데 {over[0]}~{over[-1]}차가 들어 있다",
+                    f"completed_{hi + 1:03d}_{hi + 30:03d}/ 를 연다 — "
+                    f"새 구간부터는 «폴더» 다 (체계 §3.12.2)")]
 
 
 def check_filename_type(doc: Doc) -> list[Finding]:
@@ -1673,6 +1704,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_frontmatter(doc)
     out += check_placement(doc)
     out += check_filename_type(doc)
+    out += check_section_rollover(doc)
     out += check_upstream(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
@@ -1702,6 +1734,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_frontmatter(doc)
         findings += check_placement(doc)
         findings += check_filename_type(doc)
+        findings += check_section_rollover(doc)
         findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
@@ -1718,8 +1751,9 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
-              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
+              "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8"]
+CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1728,6 +1762,7 @@ CODE_DESC = {
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
+    "W12": "완료 구간이 찼다 — 다음 구간을 연다",
     "W10": "파일명·폴더명이 영문이 아니다",
     "W11": "진행 중인데 그 작업이 끝나 있다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",

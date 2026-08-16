@@ -81,7 +81,7 @@
   },
   "documents/Implementation/rule_monitoring/implementation_plan.md": {
     "documents/System_Design/rule_monitoring_design.md": "f67498df76453a076a1ef6d6e053be479a03b03e65d59640014a39e927f7dc9c",
-    "documents/documentation_system/README.md": "a4d27b0468175c9307976cf42652b218456c438f0a360998321457b0bfe89988",
+    "documents/documentation_system/README.md": "dc65357a28ee3fc81e9755a85e8e01e96b2f29128afe63f9228816bc18da794a",
     "scripts/check_docs.py": "17f9ef0ecc93c29c60e9c497f1b3d8670b4361bff5d47285477f2547f677f78a",
     "skills/doc-work/SKILL.md": "db9fe12b3588369adbf732f644acd881cfec2a8d8dc73895581223c4fcffe0d9",
     "skills/doc-verify/SKILL.md": "e6945dc36ffbeedaf25806d46a2707f008b5902ad54c0f55421e0dac9ac5f665",
@@ -129,7 +129,7 @@
     "documents/SyRS/SyRS.md": "0535f457e2c39823e6b8626311e0b0892a276835b7b3b8e259f3d7aca74469f1"
   },
   "documents/System_Design/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "a4d27b0468175c9307976cf42652b218456c438f0a360998321457b0bfe89988",
+    "documents/documentation_system/README.md": "dc65357a28ee3fc81e9755a85e8e01e96b2f29128afe63f9228816bc18da794a",
     "documents/documentation_system/01_scope.md": "4326176aaedb67ffe90fb7e88515f2413606dd598e9b5c37407f93ef3321409d",
     "documents/documentation_system/06_traceability.md": "b9fb121df02808dbdf13b621a864daa54e4e0a95bf72ff3692ef81759a438d34"
   },
@@ -176,6 +176,6 @@
     "documents/documentation_system/03_documents.md": "e2f22a4d92ee05cc2cc6891d93eaa2af17b321af1f8b64666eeafe8730262ec2",
     "documents/documentation_system/03a_chain.md": "bc78fcf2fe010edf3798f8eb12269ceddc0c579abdba4866a2cbd92dd42c2eba",
     "documents/documentation_system/03b_non_chain.md": "8e7d1078d07fcc484c06748a2f9b615e33a864b308fd5accf0915b8f5c9046e9",
-    "documents/documentation_system/04_format.md": "82e9cbe9026834a1ed82aec7f98c9dd21ad0054eef9a7d41b94363fc862568a2"
+    "documents/documentation_system/04_format.md": "ea7e33d660990f4fd97daf916ea88222212601592ab858f219d951a159dc04cc"
   }
 }

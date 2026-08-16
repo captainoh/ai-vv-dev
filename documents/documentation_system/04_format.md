@@ -375,7 +375,8 @@ status: closed                   # 스칼라도 그대로 받는다
 | `phase` · `changelog_entry` | ✅ | **없다** | 선택 |
 | `changelog` · `changelog_index` | ✅ | **없다** | 선택 |
 | `moc` · `reference` · `guide` | ✅ | ✅ | 선택 |
-| `glossary` · `metrics` | ✅ | **없다** — `metrics` 는 매번 통째로 다시 쓴다 | **자기가 정본** |
+| `glossary` | ✅ | ✅ **갖는다**(v8.62) — 절 단위로 자라므로 이력이 값을 한다 | **자기가 정본** |
+| `metrics` | ✅ | **없다** — 매번 통째로 다시 쓴다(체계 §4.5) | **자기가 정본** |
 | `runbook` | ✅ | **없다** | 선택 — 규격은 체계 §1.4 |
 | `stub` | 없다 | 없다 | 없다 |
 

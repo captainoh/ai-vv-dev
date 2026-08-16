@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-16 (164차)** **`type` 을 문서 종류로 · `status` 를 축으로 갈랐다 — 규격 확정** — 체계 `v8.58`~`v8.62` 검증 통과: `type` **24개가 문서 하나씩에 대응**(겸직 소멸) · `status` **축 넷** · `withdrawn` 삭제 · **구역 두 층**과 「특수 구역」 정의 · 🔴 **실물 564 문서 미분류 0건** · 검증이 결함 1건을 잡아 `v8.62` 로 넓혔다 → [Phase 90](../Implementation/documentation_system/Work_Task/phase_90.md)
+
 - **2026-08-16 (163차)** **여덟 건을 오늘 작업이 만들었다** — 16개 파일 전수 정독 후 13건 보수(`v8.61`): 🔴 **용어 요약표가 변경이력 구역 «안»에 들어가 있었다**(11건) — `v8.59` 가 정의한 「특수 구역」의 모양이다 · `updated:` **11건** 미갱신(어느 검사도 안 잡는다) · §5.2 `Project_Task` 행이 같은 표 안에서 모순 · **전부 «일괄 편집»에서 났다** → [Phase 92](../Implementation/documentation_system/Work_Task/phase_92.md)
 
 - **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/Work_Task/phase_91.md)

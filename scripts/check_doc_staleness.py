@@ -129,10 +129,14 @@ def is_immutable(fm: list[str]) -> bool:
         m = re.match(r"^type:\s*(\S+)", ln)
         if m:
             ty = m.group(1).strip("'\"")
-        m = re.match(r"^status:\s*(\S+)", ln)
+        m = re.match(r"^status:\s*(.+)$", ln)
         if m:
-            st = m.group(1).strip("'\"")
-    return ty in IMMUTABLE_TYPES or st == "closed"
+            st = m.group(1).strip().strip("'\"")
+    # 🔴 `status` 는 «목록» 일 수 있다 — `[closed, corrected]`(체계 §4.2.1 축 4).
+    #    등호로 비교하면 «침묵» 쪽으로 깨진다: 박제인데 추적 대상이 되어
+    #    영영 STALE 로 뜨고, 그 소음이 진짜 STALE 을 덮는다.
+    closed = "closed" in {v.strip() for v in st.strip("[]").split(",")}
+    return ty in IMMUTABLE_TYPES or closed
 
 
 def sha256_of(path: Path) -> str | None:

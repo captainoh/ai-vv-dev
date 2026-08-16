@@ -1,7 +1,7 @@
 ---
 type: analysis
 updated: 2026-08-13
-status: closed
+status: reviewed
 source:
   - skills/doc-work/SKILL.md
   - scripts/check_docs.py

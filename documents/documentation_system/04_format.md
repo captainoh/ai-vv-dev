@@ -181,16 +181,26 @@ Part 2~. 본문
 **`type` 은 «범주» 가 아니라 «문서 종류» 를 가리킨다.**
 그래서 값 하나가 **파일 이름 하나**(또는 자리 하나)에 대응하고, 이름만 보면 값이 정해진다.
 
-> **이행 상태 (2026-08-16 · 이 문서 v8.65).**
-> **파일·폴더 이름은 저장소 셋에서 바뀌었고 push-back 도 끝났다**([개명 보고](../Works/rename_by_document_kind/walkthrough.md)).
+> **이행 상태 (2026-08-16 · 이 문서 v8.67).**
+> 파일·폴더 이름은 저장소 셋에서 바뀌었고 push-back 도 끝났다([개명 보고](../Works/rename_by_document_kind/walkthrough.md)).
 >
 > | `type` 값 | 검사기가 받나 | 붙였나 |
 > |---|:---:|---|
-> | `project_task` · `module_task` · `completed` · `completed_entry` | 🟢 | 🟢 **실물에 붙였다** |
-> | 나머지 **12개** — `feature_plan`·`feature_task`·`work_plan`·`work_task`·`phase`·`walkthrough`·`rule_file`·`glossary`·`metrics`·`changelog`·`changelog_index`·`changelog_entry` | ❌ | **아직** — `검사 F4` 가 거부한다 |
+> | `project_task` · `module_task` · `completed` · `completed_entry` | 🟢 | 🟢 실물에 붙였다 |
+> | 나머지 12개 — `feature_plan`·`feature_task`·`work_plan`·`work_task`·`phase`·`walkthrough`·`rule_file`·`glossary`·`metrics`·`changelog`·`changelog_index`·`changelog_entry` | 🟢 v8.67 에 들어왔다 | 아직 — 부착은 **예정 51** |
 >
-> **아래 12개를 지금 문서에 붙이지 않는다** — 검사기는 `Project_Task` **예정 50** · 부착은 **예정 51** 이 갖는다.
-> **코드에만 남은 옛 값 넷**(`index`·`log`·`plan`·`report`)은 그 두 항목이 함께 걷는다.
+> **「병행 수용」이다**(사용자 결정 2026-08-16) — 검사기가 새 12개와
+> 옛 값 넷(`index`·`log`·`plan`·`report`)을 둘 다 받는다.
+> 지금 옛 값을 걷으면 실물 약 690건이 그 자리에서 `검사 F4` 가 된다.
+>
+> | 단계 | 무엇 | 어디 |
+> |:--:|---|---|
+> | 1 | 검사기가 새 값을 받는다 | 🟢 예정 50 — 끝났다 |
+> | 2 | 문서에 부착 | 예정 51 |
+> | 3 | 옛 값 넷 회수 | 예정 51 의 마지막 |
+>
+> 새 검사 둘은 옛 값에서 «건너뛴다» — `type: log` 하나가 다섯 종류를 덮어
+> 축도 구역 규칙도 정해지지 않는다 — 모르는 것은 판정하지 않는다.
 
 **작업 문서**
 
@@ -317,6 +327,10 @@ status: closed                   # 스칼라도 그대로 받는다
 
 > **목록은 «허용» 이지 «의무» 가 아니다.** 축이 둘 이상 동시에 참인 자리에서만 쓴다.
 > 기존 문서를 목록으로 바꾸지 않는다(체계 §0.1).
+
+> **한 축에서 «하나만» 고른다** (이 문서 v8.67) — `[draft, reviewed]` 는 축 1 이 둘이라 모순이다.
+> `[closed, accepted]` 는 §4.2.3 이 계열을 하나로 정해 저절로 걸리지만,
+> 같은 축 중복은 종전에 **아무 규칙도 닿지 않는 자리**였다. `검사 F5` 가 둘 다 본다.
 
 **`withdrawn` 은 삭제했다 (v8.58)**
 

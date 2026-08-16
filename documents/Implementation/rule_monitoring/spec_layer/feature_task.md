@@ -36,4 +36,5 @@ status: draft
 | 35 | [나머지 문서의 🟢·🟡·⬜ 정리 ✅ (2026-08-04)](feature_task/phase_35.md) | 🟢 |
 | 39 | [정합성 검토 반영 (코드↔문서 · 문서↔문서) ✅ (2026-08-04)](feature_task/phase_39.md) | 🟢 |
 | 83 | [`SR-39` 를 🟢 로 올렸다 ✅ (2026-08-15)](feature_task/phase_83.md) | 🟢 |
+| 84 | [`SDD` 검사 목록에 `F5`·`W14` 🟢 (2026-08-16)](feature_task/phase_84.md) | 🟢 |
 

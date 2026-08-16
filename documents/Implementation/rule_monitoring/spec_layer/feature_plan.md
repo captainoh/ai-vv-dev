@@ -35,6 +35,9 @@ source:
 
 ## 변경이력
 
+- **2026-08-16** — **`SDD §2.3` 목록에 `F5`·`W14`**([Phase 84](feature_task/phase_84.md)).
+  둘 다 문서 단위다 — 대조가 없다. **옛 `type` 값에서는 건너뛴다**(병행 수용).
+
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).
   **골격이 아니라 최소 실물로 썼다**(체계 §4.6.1) — 내용은 `SDD` 와 진척에서 모았다.

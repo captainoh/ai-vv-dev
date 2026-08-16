@@ -169,7 +169,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 ```
 
 **이 갈림이 이 저장소에서 가장 자주 오해되는 자리다.**
-저장소 단위 검사(`W4`·`W8`·`W11`·`D1`~`D8`)는 **`H2` 경로에서 돌지 않는다.**
+저장소 단위 검사(`W4`·`W8`·`W11`·`D1`~`D6`·`D8`)는 **`H2` 경로에서 돌지 않는다.**
 **대신 `H8` 이 Stop 에서 `Project_Task` 몫만 «늘었을 때» 되먹인다**(2026-08-14).
 `Project_Task.md` 를 고쳐도 그 양식 검사(`W8`)는 편집 순간에 뜨지 않는다.
 
@@ -181,11 +181,11 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | 등급 | 코드 | 뜻 |
 |---|---|---|
 | **E** 오류 | `E1`~`E3` | 렌더가 깨진다 — 표·코드펜스·링크 |
-| **F** frontmatter | `F1`~`F4` | 누락 · `status` · 필드 · `type` |
-| **W** 경고 | `W1`~`W11` | 서식 · 폭 · 밀도 · 이름 · `Project_Task` 양식 |
+| **F** frontmatter | `F1`~`F5` | 누락 · `status` · 필드 · `type` · **`type` × `status`** |
+| **W** 경고 | `W1`~`W14` | 서식 · 폭 · 밀도 · 이름 · `Project_Task` 양식 · **완료 구역** · **최상위 구역** |
 | **L** 배치 | `L1`~`L4` | `type` ↔ 폴더 · 상위 링크 · 정정 배너 · **파일명 ↔ `type`** |
 | **R** 참조 | `R1`·`R2` | 지칭어 표지 · 없는 절 가리키기 |
-| **D** 대조 | `D1`~`D8` | 빈 폴더 · 작업 문서 3종 · 검사 코드 전수 · `check_all` 단계 · 완료 등재의 경위 · 닫힌 예정 번호 · Unit 발췌 · **Implementation 의 완료 보고** |
+| **D** 대조 | `D1`~`D6`·`D8` | 빈 폴더 · 작업 문서 3종 · 검사 코드 전수 · `check_all` 단계 · 완료 등재의 경위 · 닫힌 예정 번호 · **Implementation 의 완료 보고**<br>🔴 **`D7`(Unit 발췌)은 `v8.63` 에서 폐기했다** — 생성기가 그 자리를 맡는다 |
 
 **`D3`·`D4` 가 이 층의 성격을 보여 준다** — 둘 다 «목록이 낡는 것»을 잡는다.
 변경 계약은 «미커밋 변경»만 보므로 **이미 커밋된 낡음에는 영영 발화하지 않는다.**
@@ -439,7 +439,9 @@ check_fence      코드펜스가 닫혔나            E2
 check_tables     표 칸 수 · 고아 행           E1 · W1
 check_links      상대 링크가 살아 있나         E3
 check_ambiguous  모호 폭 문자                 W2
-check_frontmatter                            F1~F4
+check_frontmatter                            F1~F4 · W3 · L3
+check_type_status  type × status            F5   ← 옛 type 값은 건너뛴다
+check_zones      최상위 구역(머리글·이력·용어)  W14  ← 래칫
 check_placement  type ↔ 폴더                  L1
 check_filename_type 파일명 ↔ type           L4   ← walkthrough 는 Works/ 안만
 check_upstream   상위 링크 표기               L2

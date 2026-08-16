@@ -59,7 +59,7 @@ from pathlib import Path
 VALID_STATUS = {
     "draft", "reviewed", "stale", "skeleton",
     "accepted", "proposed", "superseded",
-    "withdrawn", "closed", "corrected",
+    "closed", "corrected",          # `withdrawn` 은 v8.58 이 삭제했다 (사용 0건)
 }
 REQUIRED_FM = ("type", "updated", "status")
 
@@ -94,7 +94,20 @@ VALID_TYPE = {
     # task 진입점 (체계 §3.13 · v8.63). 🔴 «규격에 더한 것» 과 «코드가 받는 것» 은
     #    다른 일이다 — v8.63 이 앞엣것만 해서 실물에 붙이자 F4 가 울었다(실측 2건).
     "project_task", "module_task",
+    # ── 체계 v8.58 이 정한 «문서 종류» 12개 (2026-08-16 · 예정 50) ──────────
+    #   🔴 «병행 수용» 이다 — 위의 옛 값 넷(index·log·plan·report)을 «남긴다».
+    #      지금 걷으면 실물 약 690건이 그 자리에서 F4 가 된다.
+    #      회수는 예정 51 이 부착을 끝낸 «뒤» 셋째 단계다.
+    "feature_plan", "feature_task", "phase",
+    "work_plan", "work_task", "walkthrough",
+    "rule_file", "glossary", "metrics",
+    "changelog", "changelog_index", "changelog_entry",
 }
+
+# 옛 값 → 새 계열. 🔴 «판정을 건너뛸 것» 을 고르는 데 쓴다 (병행 수용 · 2026-08-16).
+#   `log` 하나가 다섯 종류를 덮으므로 축을 알 수 없다 — 모르는 것은 판정하지 않는다.
+#   F5(type×status)·W14(구역)가 이 집합을 보고 물러선다.
+LEGACY_TYPE = {"index", "log", "plan", "report"}
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
 AMBIGUOUS = re.compile(r"[\u2460-\u2473\u2776-\u277F\u278A-\u2793\u24F5-\u24FE]")
@@ -121,12 +134,26 @@ TYPE_LIFECYCLE = {
     #    `project_task` 는 규격상 «구역별»(§3.12.1)이나, 줄 단위 판정은
     #    `_completed_zone()` 이 따로 하므로 여기서는 «누적» 으로 둔다.
     "project_task": APPEND, "module_task": APPEND,
-    # "plan"·"runbook" 은 문맥 의존 — status: closed 로 가른다 (아래 lifecycle)
+    # ── 새 12개 (체계 §4.2.0 셋째 열 · 2026-08-16) ────────────────────
+    #   🔴 세 자리 규칙(ADR-DS-0010) — 여기를 빠뜨리면 `.get(t, UPDATE)` 가
+    #      누적·박제를 «갱신» 으로 뒤집는다. 값을 더하는 것과 같은 판에서 한다.
+    "feature_plan": UPDATE, "feature_task": APPEND,
+    "work_task": APPEND, "walkthrough": FROZEN,
+    "rule_file": UPDATE, "glossary": APPEND, "metrics": UPDATE,
+    "changelog": APPEND, "changelog_index": UPDATE, "changelog_entry": FROZEN,
+    # "plan"·"runbook"·"work_plan"·"phase" 는 «전이» 라 status 로 가른다 (아래 lifecycle)
     #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로
     #   갱신형이 됐다 — 닫힌 세션 handoff 가 박제로 판정되지 않았다 (2026-07-30 감사).
 }
 
+# 갱신 → 닫히면 박제 (체계 §4.2.2 「남은 예외는 전이 셋뿐이다」).
+#   `plan` 은 옛 값이라 함께 둔다 — 병행 수용 동안 두 이름이 같은 뜻이다.
+TRANSITIONAL = ("plan", "runbook", "work_plan", "phase")
+
 # 파일명 예외 — type 으로 유도되지 않는 것 (체계 §4.2.2)
+#   🔴 `v8.58` 이 `glossary` 값을 만들어 이 예외를 없앨 «수 있게» 됐지만,
+#      실물이 아직 `type: reference` 라 지금 걷으면 누적이 갱신으로 뒤집힌다.
+#      **회수는 예정 51 이 값을 붙인 뒤다** — 병행 수용의 다른 얼굴이다.
 NAME_LIFECYCLE = {"glossary.md": APPEND}
 
 # 변경이력의 자리 — 폴더 type 규칙(L1)에서 «어느 폴더든» 예외다 (2026-08-08 · 체계 §3.14)
@@ -137,19 +164,23 @@ CHANGELOG_DIR = "Changelog"
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
     "SDD": {"sdd"},
-    "Implementation": {"plan", "log"},
+    # 🔴 옛 값과 새 값을 «둘 다» 받는다 (병행 수용 · 2026-08-16).
+    "Implementation": {"plan", "log", "feature_plan", "feature_task", "phase"},
     "Integration_Test": {"test", "test_result"},
     # `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
     #    수명주기가 `plan` 과 같은 «갱신» 이라 박제/갱신이 뒤바뀔 위험이 없다.
     #    실측(2026-07-30 triangle_game): 마이그레이션 issue 의 `분류표.md`.
-    "Works": {"plan", "log", "report", "reference"},
+    "Works": {"plan", "log", "report", "reference",
+              "work_plan", "work_task", "walkthrough"},
     "Decisions": {"decision"},
     "Analysis": {"analysis"},
     "Reference": {"reference"},
     "Guide": {"guide"},
 }
 # 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.13).
-ROOT_TYPES = {"moc", "log", "reference", "guide", "project_task", "module_task"}
+ROOT_TYPES = {"moc", "log", "reference", "guide", "project_task", "module_task",
+              # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.11 · §4.5)
+              "glossary", "metrics"}
 
 # L4 파일명 ↔ type (체계 §4.2.2) — `L1` 이 «폴더» 로만 보는 자리를 «이름» 으로 좁힌다.
 #   🔴 «좁게 시작한다»(체계 §4.5.5) — 이름이 규격으로 «고정된» 셋만 본다.
@@ -163,13 +194,15 @@ ROOT_TYPES = {"moc", "log", "reference", "guide", "project_task", "module_task"}
 #   🔴 `type` 값 자체는 아직 옛 것이다 — 새 값(`work_plan` 등)은 예정 51 이 붙인다.
 #      2026-08-16 에 바뀐 것은 «이름» 뿐이라 옛 type 을 그대로 받는다.
 FILENAME_TYPES = {
-    "feature_plan.md": {"plan"},
-    "work_plan.md": {"plan"},
-    "feature_task.md": {"log"},
-    "work_task.md": {"log"},
+    "feature_plan.md": {"plan", "feature_plan"},
+    "work_plan.md": {"plan", "work_plan"},
+    "feature_task.md": {"log", "feature_task"},
+    "work_task.md": {"log", "work_task"},
     "Project_Task.md": {"project_task"},
     "module_task.md": {"module_task"},
-    "walkthrough.md": {"report"},
+    "walkthrough.md": {"report", "walkthrough"},
+    "glossary.md": {"reference", "glossary"},
+    "metrics.md": {"reference", "metrics"},
 }
 
 # 폐기된 이름 → 새 이름 (L4). 🔴 «지우기» 가 아니라 «옮기기» 다 —
@@ -255,15 +288,28 @@ class Doc:
         return self.rel.rsplit("/", 1)[-1]
 
     @property
+    def status(self) -> frozenset[str]:
+        """`status` 를 «집합» 으로 읽는다 — 스칼라도 원소 하나짜리다 (체계 §4.2.1 축 4).
+
+        🔴 **파서는 고치지 않는다.** `load()` 는 원문을 그대로 담고 해석은 여기서 한다 —
+           파서를 건드리면 `type`·`updated` 까지 값 모양이 바뀌어 무관한 자리가 흔들린다.
+
+        체계 §4.2.1 이 `status: [closed, corrected]` 를 허용한다. 종전에는 그것이
+        문자열 `"[closed, corrected]"` 로 들어와 **등호 비교 열 자리가 전부 어긋났다.**
+        """
+        return _status_of(self.frontmatter)
+
+    @property
     def lifecycle(self) -> str:
         """수명주기를 type + status 에서 유도한다 (체계 §4.2.2)."""
         if self.name in NAME_LIFECYCLE:
             return NAME_LIFECYCLE[self.name]
         t = self.frontmatter.get("type", "")
-        if t in ("plan", "runbook"):
-            # plan   — Works/ 는 종료 시 박제, Implementation/ 은 Feature 생애 동안 갱신 (§3.4·§3.7.1)
-            # runbook — 세션 handoff 는 살아 있는 동안 갱신, 닫히면 박제 (§1.4)
-            return FROZEN if self.frontmatter.get("status") == "closed" else UPDATE
+        if t in TRANSITIONAL:
+            # plan·work_plan — Works/ 는 종료 시 박제, Implementation/ 은 갱신 (§3.4·§3.7.1)
+            # phase          — 그 Phase 가 닫히면 박제 (체계 §3.12.3)
+            # runbook        — 세션 handoff 는 살아 있는 동안 갱신, 닫히면 박제 (§1.4)
+            return FROZEN if "closed" in self.status else UPDATE
         return TYPE_LIFECYCLE.get(t, UPDATE)
 
     @property
@@ -484,6 +530,18 @@ def _is_progress_doc(rel: str) -> bool:
     return p.name in PROGRESS_NAMES or p.parent.name in PHASE_DIRS
 
 
+def _status_of(fm: dict) -> frozenset[str]:
+    """frontmatter «사전» 에서 status 를 집합으로 — `Doc` 없이 읽는 자리용.
+
+    `Doc.status` 와 같은 규칙이다. 두 벌이 된 이유는 이 자리가 `load()` 를 거치지
+    않고 사전만 들고 있기 때문이다 — 규칙이 갈리지 않도록 한 함수를 부른다.
+    """
+    raw = fm.get("status", "").strip()
+    if raw.startswith("[") and raw.endswith("]"):
+        return frozenset(v.strip() for v in raw[1:-1].split(",") if v.strip())
+    return frozenset([raw]) if raw else frozenset()
+
+
 def check_frontmatter(doc: Doc) -> list[Finding]:
     """F1 누락 · F2 status 규격 · W3 골격 문서 (명세 3·5·6).
 
@@ -504,10 +562,12 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
             out.append(Finding("F3", doc.rel, 1,
                                f"frontmatter 필드 '{key}' 는 체계 §4.2 목록 밖",
                                "새 필드가 필요하면 체계를 먼저 고친다. 중복이면 지운다"))
-    status = doc.frontmatter.get("status", "")
-    if status and status not in VALID_STATUS:
+    # F2 — status 의 «값». 🔴 목록 표기(`[closed, corrected]`)는 «원소마다» 본다
+    #      (체계 §4.2.1 축 4). 통째로 비교하면 규격이 허용한 표기가 그 자리에서 걸린다.
+    bad = sorted(s for s in doc.status if s and s not in VALID_STATUS)
+    if bad:
         out.append(Finding("F2", doc.rel, 1,
-                           f"status '{status}' 는 체계 §4.2.1 목록 밖",
+                           f"status {' · '.join(repr(s) for s in bad)} 는 체계 §4.2.1 목록 밖",
                            "새 값이 필요하면 체계를 먼저 고친다"))
     # F4 — 규격 밖 «type 값». 수명주기를 여기서 유도하므로(§4.2.2) 틀리면 박제 판정이 뒤집힌다
     doctype = doc.frontmatter.get("type", "")
@@ -522,11 +582,11 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
     #   v8.38 — Phase 파일도 뺀다. feature_task 가 폴더로 나뉘면 «형식 골격» 이
     #   feature_task/phase_01_skeleton.md 로 내려간다(체계 §3.12.3). 이름만 보면
     #   그 골격이 예외에서 빠져 오탐이 된다 — 사슬 밖인 것은 그대로다.
-    if status == "skeleton" and not _is_progress_doc(doc.rel):
+    if "skeleton" in doc.status and not _is_progress_doc(doc.rel):
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
                            "고치라는 뜻이 아니다. Project_Task 예정에 사건 트리거로 등록됐는지 확인"))
     # L3 — 정정은 배너와 함께여야 한다. 없으면 틀린 본문이 먼저 읽힌다 (체계 §5.3)
-    if status == "corrected":
+    if "corrected" in doc.status:
         head = doc.lines[doc.fm_end + 1:doc.fm_end + 26]
         if not any(CORRECTION_BANNER.match(l) for l in head):
             out.append(Finding("L3", doc.rel, doc.fm_end + 1,
@@ -534,6 +594,103 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
                                "본문 앞 25행 안에 '> … 정정 …' 배너를 둔다 — 체계 §5.3"))
     return out
 
+
+# ── 체계 §4.2.1 status 의 «축» 넷 ─────────────────────────────
+#   한 축에서 값을 «둘» 고르면 모순이다 — `[draft, reviewed]` 는 작성 중이면서 검토 완료다.
+#   🔴 종전 규격은 「목록을 허용한다」고만 적어 이것을 막지 않았다(v8.67 에서 한 줄을 더했다).
+STATUS_AXIS = {
+    "draft": "진행도", "reviewed": "진행도", "stale": "진행도", "skeleton": "진행도",
+    "closed": "종료",
+    "accepted": "결정", "proposed": "결정", "superseded": "결정",
+    "corrected": "정정",
+}
+# 축 2(`closed`)·축 3(결정)을 쓸 수 있는 type — 체계 §4.2.3 표를 그대로 옮긴 것이다.
+CLOSED_TYPES = {"work_plan", "work_task", "walkthrough", "phase", "runbook"}
+DECISION_TYPES = {"decision"}
+
+
+def check_type_status(doc: Doc) -> list[Finding]:
+    """F5 `type` × `status` 허용 조합 (체계 §4.2.3 · 2026-08-16).
+
+    🔴 «모르는 것은 판정하지 않는다» — 옛 값(`LEGACY_TYPE`)은 건너뛴다.
+       `log` 하나가 다섯 종류를 덮으므로 그 문서가 작업 문서인지 알 수 없다.
+       그래서 이 검사의 값은 **예정 51 이 새 값을 붙일수록 자란다.**
+
+    보는 것 둘 — (1) 축 2·3 을 쓸 자격이 있나 (2) 같은 축에서 둘을 골랐나.
+    """
+    t = doc.frontmatter.get("type", "")
+    if not t or t in LEGACY_TYPE or t not in VALID_TYPE:
+        return []                       # 규격 밖 값은 `F4` 가 이미 짚는다
+    out: list[Finding] = []
+    seen: dict[str, str] = {}
+    for s in sorted(doc.status):
+        axis = STATUS_AXIS.get(s)
+        if axis is None:
+            continue                    # 규격 밖 값은 `F2` 의 몫이다
+        if axis in seen:
+            out.append(Finding("F5", doc.rel, 1,
+                               f"status 가 같은 축에서 둘이다 — «{axis}» 에 "
+                               f"'{seen[axis]}' 와 '{s}'",
+                               "한 축에서 하나만 고른다 (체계 §4.2.1)"))
+        else:
+            seen[axis] = s
+    if "closed" in doc.status and t not in CLOSED_TYPES:
+        out.append(Finding("F5", doc.rel, 1,
+                           f"`type: {t}` 는 'closed' 를 쓰지 않는다",
+                           "작업 문서와 `runbook` 만 종료를 표시한다 (체계 §4.2.3)"))
+    dec = sorted(doc.status & set(DECISION_STATUS))
+    if dec and t not in DECISION_TYPES:
+        out.append(Finding("F5", doc.rel, 1,
+                           f"`type: {t}` 는 결정 상태('{dec[0]}')를 쓰지 않는다",
+                           "축 3 은 `decision` 만이다 (체계 §4.2.3)"))
+    return out
+
+
+DECISION_STATUS = ("accepted", "proposed", "superseded")
+
+# ── W14 최상위 구역 (체계 §4.2.4) ──────────────────────────────
+#   🔴 «필수» 인 것만 본다. 표의 「없다」는 **금지가 아니라 «요구하지 않는다»** 로 읽는다 —
+#      금지로 읽으면 이미 이력을 가진 Phase 파일이 그 자리에서 위반이 된다.
+CHAIN_TYPES = {"mrs", "ocd", "syrs", "sdd", "test"}
+NEEDS_CHANGELOG = CHAIN_TYPES | {
+    "feature_plan", "work_plan", "rule_file", "feature_task", "work_task",
+    "project_task", "module_task", "walkthrough", "analysis", "decision",
+    "moc", "reference", "guide", "glossary",
+}
+NEEDS_GLOSSARY = CHAIN_TYPES | {"feature_plan", "work_plan"}
+GLOSSARY_HEADING = re.compile(r"^#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
+TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선» 한 줄
+HEAD_TABLE_SCAN = 30            # 머리글 표는 «문서 앞» 에 있다 (체계 §4.1.1)
+
+
+def check_zones(doc: Doc) -> list[Finding]:
+    """W14 최상위 구역이 빠졌다 (체계 §4.2.4 · 2026-08-16).
+
+    🔴 «래칫» 이다 — 새 임계값을 만들지 않고 **기존 경고 기준선**이 그 일을 한다.
+       실측(2026-08-16 · 5루트): 값이 이미 붙은 350건 중 **255건에 변경이력이 없다.**
+       목표치로 켜면 경고가 죽으므로 기준선이 옛것을 흡수하고 **새것만** 막는다.
+
+    🔴 옛 값은 건너뛴다 — `log` 하나가 다섯 종류를 덮어 어느 행인지 모른다.
+    """
+    t = doc.frontmatter.get("type", "")
+    if not t or t in LEGACY_TYPE or t == "stub" or t not in VALID_TYPE:
+        return []
+    out: list[Finding] = []
+    body = doc.lines[doc.fm_end + 1:]
+    head = body[:HEAD_TABLE_SCAN]
+    if not any(TABLE_RULE.match(l) for l in head):
+        out.append(Finding("W14", doc.rel, doc.fm_end + 1,
+                           "머리글 표가 없다 — 문서 앞 30행 안에서 못 찾았다",
+                           "한눈에 볼 정보를 표로 둔다 (체계 §4.1.1 · 작업 원칙 [19])"))
+    if t in NEEDS_CHANGELOG and not any(
+            CHANGELOG_HEADING.match(l) for i, l in enumerate(body)
+            if not doc.in_fence[doc.fm_end + 1 + i]):
+        out.append(Finding("W14", doc.rel, 1, "변경이력 구역이 없다",
+                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4)"))
+    if t in NEEDS_GLOSSARY and not any(GLOSSARY_HEADING.match(l) for l in body):
+        out.append(Finding("W14", doc.rel, 1, "용어 요약표가 없다",
+                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4 · 작업 원칙 [17])"))
+    return out
 
 SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
 NTH_ITEM = re.compile(r"\((\d+)차\)")
@@ -756,7 +913,7 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
             # report·decision 등은 type 만으로 박제가 확정된다 — closed 가 필요 없다 (§4.2.2)
             if fm.get("type") not in ("plan", "log"):
                 continue
-            if fm.get("status") != "closed":
+            if "closed" not in _status_of(fm):
                 out.append(Finding("W4", str(path.relative_to(root)).replace("\\", "/"), 1,
                                    f"종료된 issue 인데 status='{fm.get('status')}'",
                                    "Project_Task 완료 구역에 등재됐다 — closed 로 바꾼다"))
@@ -943,7 +1100,7 @@ def _closed_while_running(root: Path, docs_dir: Path,
         f = (docs_dir / target.split("#")[0]).resolve()
         if not f.is_file():
             continue                       # 깨진 링크는 E3 가 본다
-        if load(f, root).frontmatter.get("status") != "closed":
+        if "closed" not in load(f, root).status:
             continue
         out.append(Finding("W11", rel, line_no,
                            f"진행 중인데 그 작업은 끝나 있다 — {target}",
@@ -1772,6 +1929,8 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_filename_type(doc)
     out += check_section_rollover(doc)
     out += check_completed_split(doc)
+    out += check_type_status(doc)
+    out += check_zones(doc)
     out += check_upstream(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
@@ -1803,6 +1962,8 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_filename_type(doc)
         findings += check_section_rollover(doc)
         findings += check_completed_split(doc)
+        findings += check_type_status(doc)
+        findings += check_zones(doc)
         findings += check_upstream(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
@@ -1818,21 +1979,22 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
+CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
-              "W13",
+              "W13", "W14",
               "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
-    "F4": "type 규격 밖",
+    "F4": "type 규격 밖", "F5": "type × status 조합이 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
     "W12": "완료 구간이 찼다 — 다음 구간을 연다",
     "W13": "완료 구역을 진입점에 두었다 — 나누지 않았다",
+    "W14": "최상위 구역이 빠졌다 (머리글 표 · 변경이력 · 용어 요약표)",
     "W10": "파일명·폴더명이 영문이 아니다",
     "W11": "진행 중인데 그 작업이 끝나 있다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",

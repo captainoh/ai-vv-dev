@@ -47,7 +47,7 @@ SPEC = set(SPEC_ORDER)
 VALID_STATUS = {
     "draft", "reviewed", "stale", "skeleton",
     "accepted", "proposed", "superseded",
-    "withdrawn", "closed", "corrected",
+    "closed", "corrected",       # `withdrawn` 은 v8.58 이 삭제했다
 }
 
 # ── 체계 §4.2 type 값의 전체 목록 — `concept`·`design` 은 없다(F4) ──
@@ -221,6 +221,19 @@ def as_items(vals):
     return [re.sub(r"^-\s+", "", g).strip() for g in got if g.strip()]
 
 
+def _status_ok(raw):
+    """`status` 값이 규격 안인가 — 🔴 «목록» 이면 원소마다 본다(체계 §4.2.1 축 4).
+
+    통째로 비교하면 규격이 허용한 `[closed, corrected]` 가 그 자리에서 걸리고,
+    이 도구는 그것을 «규격 밖 값» 으로 보아 **본문으로 옮겨 버린다.**
+    """
+    raw = (raw or "").strip()
+    if not raw:
+        return False
+    vals = [v.strip() for v in raw.strip("[]").split(",")] if raw.startswith("[") else [raw]
+    return bool(vals) and all(v in VALID_STATUS for v in vals)
+
+
 def derive_status_impl(sentence, doctype):
     """한글 상태 문장 → status_impl enum. `plan` 계열만 붙인다."""
     if doctype != "plan":
@@ -264,7 +277,7 @@ def process(path, apply):
     #    기본값으로 메우면 키가 없는 문서를 통과시킨다(실측 2건 — metrics.md 계열).
     already_ok = (fm_lines is not None and not ko_keys and "type" in fmap
                   and "status" in fmap
-                  and clean_scalar(fmap["status"]) in VALID_STATUS)
+                  and _status_ok(clean_scalar(fmap["status"])))
     if already_ok:
         if "updated" not in fmap:
             d = latest_date([body])
@@ -285,7 +298,7 @@ def process(path, apply):
 
     # 규격 «키» 에 규격 밖 «값» — status: 구현 완료
     raw_status = clean_scalar(fmap.get("status", []))
-    if raw_status and raw_status not in VALID_STATUS:
+    if raw_status and not _status_ok(raw_status):
         ko_status = (ko_status + " / " + raw_status).strip(" /")
         fields = [(k, v) for k, v in fields if k != "status"]
         fmap.pop("status", None)

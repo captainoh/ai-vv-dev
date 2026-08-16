@@ -1164,6 +1164,144 @@ class TestSectionRollover(Base):
         self.assertNotIn("W12", self.find(body, rel=self.REL, type_="completed"))
 
 
+class TestStatusSet(Base):
+    """`status` 목록 표기 (체계 §4.2.1 축 4 · 2026-08-16).
+
+    🔴 규격이 `[closed, corrected]` 를 허용하는데 코드가 **등호로 비교**해
+       열 자리가 전부 어긋나 있었다. 파서가 아니라 **읽는 쪽**을 고쳤다.
+    """
+
+    BODY = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- 2026-08-16\n"
+
+    def test_list_passes_f2(self):
+        found = self.find(self.BODY, rel="documents/Works/a/work_plan.md",
+                          type_="plan", status="[closed, corrected]")
+        self.assertNotIn("F2", found)
+
+    def test_scalar_still_works(self):
+        self.assertNotIn("F2", self.find(self.BODY, status="closed", type_="plan",
+                                         rel="documents/Works/a/work_plan.md"))
+
+    def test_unknown_element_is_caught(self):
+        found = self.find(self.BODY, rel="documents/Works/a/work_plan.md",
+                          type_="plan", status="[closed, bogus]")
+        self.assertIn("F2", found)
+
+    def test_withdrawn_is_retired(self):
+        self.assertNotIn("withdrawn", C.VALID_STATUS)
+
+    def test_closed_in_list_freezes(self):
+        """🔴 판정선 — 목록이면 박제로 안 읽혀 «기존 줄» 검사가 되살아난다."""
+        with TempRepo() as r:
+            f = r.doc("documents/Works/a/work_plan.md", self.BODY,
+                      type_="plan", status="[closed, corrected]")
+            self.assertEqual(C.FROZEN, C.load(f, r.root).lifecycle)
+
+
+class TestTypeStatus(Base):
+    """`F5` type × status (체계 §4.2.3).
+
+    🔴 «모르는 것은 판정하지 않는다» — 옛 값은 건너뛴다. `log` 하나가 다섯 종류를
+       덮으므로 그 문서가 작업 문서인지 알 수 없다(병행 수용 · 2026-08-16).
+    """
+
+    BODY = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- 2026-08-16\n"
+
+    def test_closed_on_analysis_is_caught(self):
+        self.assertIn("F5", self.find(self.BODY, rel="documents/Analysis/x.md",
+                                      type_="analysis", status="closed"))
+
+    def test_closed_on_work_doc_is_silent(self):
+        self.assertNotIn("F5", self.find(self.BODY, rel="documents/Works/a/work_plan.md",
+                                         type_="work_plan", status="closed"))
+
+    def test_legacy_type_is_skipped(self):
+        """🔴 옛 값에서 울면 병행 수용이 그 자리에서 깨진다."""
+        self.assertNotIn("F5", self.find(self.BODY, rel="documents/Works/a/work_task.md",
+                                         type_="log", status="closed"))
+
+    def test_same_axis_twice_is_caught(self):
+        found = self.find(self.BODY, rel="documents/Analysis/x.md",
+                          type_="analysis", status="[draft, reviewed]")
+        self.assertIn("F5", found)
+
+    def test_decision_status_elsewhere_is_caught(self):
+        self.assertIn("F5", self.find(self.BODY, rel="documents/Analysis/x.md",
+                                      type_="analysis", status="accepted"))
+
+    def test_decision_status_on_adr_is_silent(self):
+        self.assertNotIn("F5", self.find(self.BODY, rel="documents/Decisions/x.md",
+                                         type_="decision", status="accepted"))
+
+
+class TestZones(Base):
+    """`W14` 최상위 구역 (체계 §4.2.4) — **래칫**이라 새 임계값을 만들지 않는다."""
+
+    HEAD = "| 항목 | 내용 |\n|---|---|\n| x | y |\n"
+
+    def test_missing_changelog_is_caught(self):
+        self.assertIn("W14", self.find(self.HEAD, rel="documents/SDD/x.md",
+                                       type_="sdd", status="reviewed"))
+
+    def test_full_document_is_silent(self):
+        body = self.HEAD + "\n## 변경이력\n\n- 2026-08-16\n\n## 용어 요약표\n\n| a | b |\n"
+        self.assertNotIn("W14", self.find(body, rel="documents/SDD/x.md",
+                                          type_="sdd", status="reviewed"))
+
+    def test_missing_head_table_is_caught(self):
+        body = "- **작성일**: 2026-08-16\n\n## 변경이력\n\n- x\n\n## 용어 요약표\n\n| a | b |\n"
+        self.assertIn("W14", self.find(body, rel="documents/SDD/x.md",
+                                       type_="sdd", status="reviewed"))
+
+    def test_legacy_type_is_skipped(self):
+        self.assertNotIn("W14", self.find(self.HEAD, rel="documents/Works/a/work_task.md",
+                                          type_="log", status="draft"))
+
+    def test_stub_is_exempt(self):
+        self.assertNotIn("W14", self.find("옮겼다\n", rel="documents/Works/a/x.md",
+                                          type_="stub", status="draft"))
+
+    def test_phase_needs_no_changelog(self):
+        """그 자체가 이력이라 구역을 요구하지 않는다(체계 §4.2.4)."""
+        found = self.find(self.HEAD,
+                          rel="documents/Implementation/U/F/feature_task/phase_01.md",
+                          type_="phase", status="closed")
+        self.assertNotIn("W14", found)
+
+
+class TestNewTypeValues(Base):
+    """새 12개가 «세 자리» 에 다 들어갔나 (ADR-DS-0010 · 병행 수용)."""
+
+    NEW = ("feature_plan", "feature_task", "phase", "work_plan", "work_task",
+           "walkthrough", "rule_file", "glossary", "metrics",
+           "changelog", "changelog_index", "changelog_entry")
+
+    def test_all_accepted(self):
+        for t in self.NEW:
+            self.assertIn(t, C.VALID_TYPE, t)
+
+    def test_lifecycle_registered(self):
+        """🔴 빠뜨리면 `.get(t, UPDATE)` 가 누적·박제를 «갱신» 으로 뒤집는다."""
+        for t in self.NEW:
+            with self.subTest(t=t):
+                self.assertTrue(t in C.TYPE_LIFECYCLE or t in C.TRANSITIONAL)
+
+    def test_legacy_still_accepted(self):
+        """병행 수용 — 지금 걷으면 실물 약 690건이 그 자리에서 막힌다."""
+        for t in ("index", "log", "plan", "report"):
+            self.assertIn(t, C.VALID_TYPE, t)
+
+    def test_new_names_pass_l4(self):
+        body = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- x\n\n## 용어 요약표\n\n| a | b |\n"
+        for name, t in (("work_plan.md", "work_plan"), ("work_task.md", "work_task"),
+                        ("walkthrough.md", "walkthrough")):
+            with self.subTest(name=name):
+                found = self.find(body, rel=f"documents/Works/a/{name}",
+                                  type_=t, status="closed")
+                self.assertNotIn("L4", found)
+                self.assertNotIn("L1", found)
+
+
 class TestCompletedSplit(Base):
     """`W13` 완료 구역을 «안 나눴다» (체계 §3.12.2).
 

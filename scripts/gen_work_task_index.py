@@ -51,11 +51,15 @@ TABLE_HEAD = "| # | Phase | 상태 |\n|--:|---|:--:|\n"
 FNAME = re.compile(r"^phase_(\d+)(?:_(.+))?\.md$")
 # 🔴 `#` 과 `##` 을 «둘 다» 받는다 — 잘라 낸 Phase 절은 `## Phase N — …` 으로 시작한다.
 H1 = re.compile(r"^#{1,2}\s+(?:Phase\s+\d+\s*[—-]\s*)?(.+?)\s*$", re.M)
-STATUS = re.compile(r"^status:\s*(\S+)\s*$", re.M)
+# 🔴 `(\S+)` 로는 목록을 못 읽는다 — `[closed, corrected]` 에 공백이 있다(체계 §4.2.1).
+STATUS = re.compile(r"^status:\s*(.+?)\s*$", re.M)
 
 # 🔴 색 원은 «상태» 전용이다(체계 §0.2.1) — 이 표의 상태 칸이 그 정당한 자리다.
 MARK = {"skeleton": "⬜", "draft": "🟡", "closed": "🟢"}
 FALLBACK = "⬜"
+# 🔴 `status` 가 «목록» 일 때 칸은 하나다 — 우선순위로 고른다 (체계 §4.2.1 축 4).
+#    닫힌 것이 «최종 상태» 이므로 그쪽이 이긴다.
+MARK_ORDER = ("closed", "draft", "skeleton")
 
 
 def frontmatter(text: str) -> str:
@@ -75,7 +79,9 @@ def parse(path: Path) -> tuple[int, str, str] | None:
     h = H1.search(text[len(frontmatter(text)):])
     title = h.group(1) if h else (m.group(2) or "").replace("_", " ")
     s = STATUS.search(frontmatter(text))
-    return num, title, (s.group(1) if s else "")
+    raw = (s.group(1) if s else "").strip()
+    vals = {v.strip() for v in raw.strip("[]").split(",")} if raw else set()
+    return num, title, next((k for k in MARK_ORDER if k in vals), raw)
 
 
 def find_targets(root: Path, only: str | None = None) -> list[Path]:

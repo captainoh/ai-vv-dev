@@ -61,6 +61,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-16** — **`normalize_frontmatter` 의 `status` 집합화**([Phase 03](feature_task/phase_03.md)).
+  `withdrawn` 을 걷고 값 판정을 **원소마다** 로 바꿨다 —
+  통째로 비교하면 규격이 허용한 `[closed, corrected]` 를 **본문으로 옮겨 버린다.**
+
 - **2026-08-09 (2차)** — 상위 표기를 **`SDD §helper/<도구>`** 로 고쳤다(체계 §3.3 규격).
   「승격」 규칙은 `SDD §helper` 가 갖게 되어 여기서 반복하지 않는다.
 

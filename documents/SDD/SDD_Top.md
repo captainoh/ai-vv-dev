@@ -43,7 +43,7 @@ source:
 
 **이 표가 이 문서의 본체다.**
 
-| 설계 (`System_Design/`) | 짝 Unit (`Implementation/`) | 무엇을 다루나 |
+| 설계 (`SDD/`) | 짝 Unit (`Implementation/`) | 무엇을 다루나 |
 |---|---|---|
 | [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](../Implementation/Deploy/asset_sync/feature_plan.md) | 자산을 여러 CLI 로 **배포·적용** |
 | [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](../Implementation/rule_monitoring/feature_plan.md) | 규칙을 **지키게** 하는 검사·hook |

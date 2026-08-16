@@ -1,10 +1,10 @@
 ---
 type: log
 updated: 2026-08-16
-status: draft
+status: closed
 ---
 
-## Phase 08 — skill 이 새 파일 이름을 말하게 한다 🟡 (2026-08-16~)
+## Phase 08 — skill 이 새 파일 이름을 말하게 한다 🟢 (2026-08-16)
 
 | 항목 | 내용 |
 |------|------|
@@ -23,10 +23,13 @@ status: draft
 
 ### 할 것
 
-- [ ] `doc-work` — §1.1 3종 표 · §2.2 · §2.3 · §5 자주 틀리는 곳
-- [ ] `doc-place` — `Unit_Task` 언급 · `System_Design/` 폴더 표
-- [ ] `doc-verify` — 검사 코드 표의 파일 이름
-- [ ] `doc-trace` — 추적 대상 파일 이름
-- [ ] `subtree-absorb` — `Unit_Task` → `module_task`
-- [ ] `install/sync_all.ps1` 로 배포하고 `/reload-plugins`
-- [ ] `check_docs.py --docs skills` 통과
+- [x] `doc-work` — 평문 22곳 · `description` 2곳
+- [x] `doc-place` — `module_task` · `SDD/` 폴더 표 9곳
+- [x] `doc-verify` — 검사 코드 표 5곳
+- [x] `doc-trace` — 대상 없음
+- [x] `subtree-absorb` — `Unit_Task` → `module_task`
+- [x] `check_docs.py --docs skills` 통과
+- [ ] `install/sync_all.ps1` 배포 — **사용자가 실행한다**
+
+**자리가 둘인 곳은 둘 다 적었다** — `진척서(work_task·feature_task)` 처럼.
+한쪽만 적으면 다른 자리에서 틀린 지시가 된다.

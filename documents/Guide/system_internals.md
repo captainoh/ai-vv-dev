@@ -273,7 +273,7 @@ SessionEnd ──▶ session_close_notice.py --mode end     (H4 · SR-38)
 doc-work §2 종료 모드
    │
    ├─ 2.1 walkthrough 작성        ← 가장 중요한 단계
-   ├─ 2.2 Work_Task 마감
+   ├─ 2.2 진척서 마감
    ├─ 2.3 Project_Task — §1·§2 → §3 이동 (§2 는 «줄을 지운다»)
    ├─ 2.4 계획서 status → closed
    ├─ 2.7 check_all.py — 단계 수는 여기 적지 않는다 (CHECKS 가 정본)
@@ -666,13 +666,13 @@ find_targets(root)              Changelog/ 를 가진 폴더를 «자동 발견�
 #### `gen_work_task_index.py` — Feature 진척의 Phase 색인
 
 ```text
-Implementation/**/Work_Task/ 를 찾는다
+Implementation/**/feature_task/ 를 찾는다
   └─ phase_NN[_slug].md 를 번호순으로
         ├─ 파일명 정규식 FNAME 으로 번호
         ├─ 본문 첫 «## Phase N — …» 에서 제목
         └─ frontmatter 의 status 로 상태 기호
               skeleton ⬜ · draft 🟡 · closed 🟢 · 그 밖 ⬜
-  └─ 진입점 Work_Task.md 의 | # | Phase | 상태 | 표를 갈아 끼운다
+  └─ 진입점 feature_task.md 의 | # | Phase | 상태 | 표를 갈아 끼운다
 ```
 
 #### 공통 규율
@@ -682,7 +682,7 @@ Implementation/**/Work_Task/ 를 찾는다
 | `--check` | 갱신이 필요하면 **exit 1** — `check_all` 4·5단계가 이렇게 부른다 |
 | 대상이 없으면 | **조용히 통과**한다(다른 저장소에는 없을 수 있다) |
 | 쓰기 | **`write_bytes`** — 줄끝을 바꾸지 않는다 |
-| 진입점 이름 | `Work_Task.md` · `feature_task.md` **둘 다** 받는다(2026-08-16 개명) |
+| 진입점 이름 | `feature_task.md` — 옛 `Work_Task.md` 는 `LEGACY_NAMES` 가 지적한다 |
 
 ---
 

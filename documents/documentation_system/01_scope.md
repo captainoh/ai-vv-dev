@@ -56,7 +56,7 @@ status: reviewed
 
 **도구형 채택**: `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/`·상시 문서·**공통 형식 전부**(체계 §4).
 **도구형 제외**: `MRS/` — **시장 요구가 없다**(그것이 도구형의 정의다).
-**도구형 조건부 채택**: **`SyRS/`** · `System_Design/`(짝) · **`Integration_Test/`** ·
+**도구형 조건부 채택**: **`SyRS/`** · `SDD/`(짝) · **`Integration_Test/`** ·
 **`Implementation/`** · **`OCD/`** — 아래.
 
 > **`OCD/` 를 제외에서 조건부로 옮겼다 (v7.22).**
@@ -69,13 +69,13 @@ status: reviewed
 > 대상 자체로 착각해 통째로 제외했다."* `OCD` 도 같은 이유로 묶여 있었다.
 
 > **도구형도 `Implementation/` 을 가질 수 있다** — 단 **조건이 셋**이다:
-> (1) 대상이 계속 사는가 (2) `System_Design` 짝을 함께 만든다 (3) 실재할 때만.
+> (1) 대상이 계속 사는가 (2) `SDD` 짝을 함께 만든다 (3) 실재할 때만.
 > 경로는 기본이 `Implementation/<기능>/` 한 단이고, 산출물 계열이 여럿이면
 > `Implementation/<Unit>/<기능>/` 두 단을 둘 수 있다.
 > **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0002](Decisions/ADR-DS-0002_toolform_implementation.md)
 
-> **도구형도 `SyRS/` 와 `System_Design/` 을 가질 수 있다** — 단 **조건이 셋**이다:
-> (1) 실재할 때만 (2) 기본은 단층 (3) `System_Design/` 을 만들면 `SyRS/` 도 만든다.
+> **도구형도 `SyRS/` 와 `SDD/` 을 가질 수 있다** — 단 **조건이 셋**이다:
+> (1) 실재할 때만 (2) 기본은 단층 (3) `SDD/` 을 만들면 `SyRS/` 도 만든다.
 > 커진 설계 문서는 **성격 분해 먼저, 그 뒤에도 크면 층 분리**다.
 > 도구형의 사슬은 `SyRS` 가 꼭대기이며 상위 링크를 갖지 않는다.
 > **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0003](Decisions/ADR-DS-0003_toolform_syrs.md)
@@ -164,8 +164,8 @@ status: reviewed
 
 | 문서 | 위치 |
 |------|------|
-| `MRS/` · `OCD/` · **`SyRS/`** · `System_Design/SDD_Top.md` | **top** — 제품 단위 |
-| `System_Design/sub/SDD_<Unit>.md` · `Implementation/<Feature>/` | **sub** — 그 Unit 의 것 |
+| `MRS/` · `OCD/` · **`SyRS/`** · `SDD/SDD_Top.md` | **top** — 제품 단위 |
+| `SDD/sub/SDD_<Unit>.md` · `Implementation/<Feature>/` | **sub** — 그 Unit 의 것 |
 | **`Integration_Test/`** | **접점이 Unit 안에 닫히면 sub, 제품을 가로지르면 top**(v7.8 · 체계 §3.6.1) |
 | `Works/` · `Decisions/` · `Analysis/` · `Reference/` · `Guide/` | **닫히면 sub, 걸치면 top** |
 
@@ -211,8 +211,8 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 | `glossary.md` | ❌ | **용어 정본은 하나** — 나누면 같은 말이 두 뜻을 갖는다 |
 | `session_handoff` | ❌ | **작업공간 단위 문서**다 — `documents/` 에 두지 않는다(§1.4) |
 | `MRS/` · `OCD/` · **`SyRS/`** | ❌ | 제품 단위 — 요구는 **상위 제품에 있다**(v7.7) |
-| `System_Design/SDD_Top.md` | ❌ | 제품 전체 구조 |
-| **`System_Design/sub/SDD_<Unit>.md`** | ✅ | 그 Unit 의 내부 설계 — **기본 1개**.<br>그 Unit 안이 복잡해 커지면 **§1.1 조건 2 의 순서**를 따른다 — 성격 분해 먼저, 그 뒤에도 크면 `sub/SDD_<영역>.md` 로 나눈다(v7.14) |
+| `SDD/SDD_Top.md` | ❌ | 제품 전체 구조 |
+| **`SDD/sub/SDD_<Unit>.md`** | ✅ | 그 Unit 의 내부 설계 — **기본 1개**.<br>그 Unit 안이 복잡해 커지면 **§1.1 조건 2 의 순서**를 따른다 — 성격 분해 먼저, 그 뒤에도 크면 `sub/SDD_<영역>.md` 로 나눈다(v7.14) |
 | **`Implementation/<Feature>/`** | ✅ | 그 Unit 의 Feature 들 |
 | **`Integration_Test/`** | **조건부** | **그 Unit 안에 닫히는 접점만**(v7.8). 제품을 가로지르는 접점은 **제품의 것**이다. 판정은 체계 §3.6.1 |
 | `Works/<issue>/` | ✅ | 범위가 Unit 안에 닫히는 작업 |
@@ -230,10 +230,10 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 ├─ <코드>/
 └─ documents/
     ├─ README.md                             [갱신] 진입점 + 상위 문서 안내
-    ├─ System_Design/sub/SDD_<Unit>.md       [갱신] Unit 내부 설계
+    ├─ SDD/sub/SDD_<Unit>.md       [갱신] Unit 내부 설계
     ├─ Implementation/<Feature>/
-    │   ├─ implementation_plan.md            [갱신]
-    │   └─ Work_Task.md                           [누적]
+    │   ├─ feature_plan.md                   [갱신]
+    │   └─ feature_task/                     [누적] Phase 조각
     ├─ Integration_Test/                     [조건부] 접점이 Unit 안에 닫힐 때만 (§3.6.1)
     ├─ Works/<issue>/
     └─ Decisions/ · Analysis/ · Reference/ · Guide/
@@ -321,7 +321,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 
 ```text
 [세션 시작]  기존 handoff 를 읽고 → 완료를 판정해 → 닫는다
-[세션 진행]  건드리지 않는다 (진척은 Work_Task.md 가 갖는다)
+[세션 진행]  건드리지 않는다 (진척은 진척서가 갖는다)
 [세션 종료]  필요하면 새 handoff 를 쓴다
 ```
 
@@ -345,7 +345,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 | # | 본다 | 판정 |
 |---|---|---|
 | 1 | 그 프로젝트 `Project_Task.md` 의 **「완료」** | 있으면 **완료** |
-| 2 | 없으면 **「진행 중」** 에서 링크된 `Work_Task.md` | 마지막 줄이 완료면 **완료** |
+| 2 | 없으면 **「진행 중」** 에서 링크된 **닫히는 단위** | 마지막 줄이 완료면 **완료** |
 | 3 | 둘 다 아니면 | **미완료** |
 
 > **1단계가 «색인» 일 수 있다 (이 문서 v8.28).** 완료 구역을 나눈 프로젝트에서는
@@ -354,7 +354,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 > 최근 완료일수록 그 파일 위쪽에 있어 대개 한 번에 끝난다.
 
 > **2단계가 필요한 이유**: `Project_Task.md` 는 **한 줄 + 링크**가 규칙이라 세부가 없다(체계 §3.13).
-> *"진행 중"* 에 있으면 **얼마나 진행됐는지는 `Work_Task.md` 만 안다.**
+> *"진행 중"* 에 있으면 **얼마나 진행됐는지는 그 진척서만 안다.**
 
 **처리**
 

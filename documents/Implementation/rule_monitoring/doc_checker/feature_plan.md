@@ -597,6 +597,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-16 (15차)** — **개명 «회수»**([Phase 90](feature_task/phase_90.md)).
+  🔴 **회수는 «지우기» 가 아니라 «옮기기» 였다** — 옛 이름을 규격에서 빼면
+  `검사 L4` 가 판정하지 않고 **통과**시켜 그 자리가 「검사 없는 자리」가 된다.
+  `LEGACY_NAMES` 로 옮겨 폐기 이름을 **지적**하게 했다(검증 V6 마감선).
+  곁가지로 **신선도의 자기 참조**를 고쳤다 — 기준선을 자기가 재는 폴더 안에 써서
+  `source: documents/` 인 문서가 영영 STALE 이었다(실측 4건).
+
 - **2026-08-16 (14차)** — **문서 종류에 맞춘 개명**([Phase 90](feature_task/phase_90.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
   코드가 **옛 이름과 새 이름을 둘 다 받는다** — 이름 상수 아홉 자리와 `WORK_SET` 의 모양을 바꿨다.
   🔴 **회수는 저장소 셋이 다 끝난 뒤에만 한다** — 코드는 하나이고 저장소가 셋이라

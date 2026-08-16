@@ -244,7 +244,7 @@ Part 2~. 본문
 
 > **왜 «범주» 를 버렸나 (2026-08-16 실측).**
 > 종전 `type: log` 하나가 **318건 · 다섯 종류**를 덮고 있었다 —
-> Phase 132 · 변경이력 98 · `Work_Task` 78 · `Project_Task` 7 · 색인 3.
+> Phase 132 · 변경이력 98 · 진척서 78 · `Project_Task` 7 · 색인 3.
 > 그 다섯의 수명주기가 **박제·누적·구역별**로 갈리는데 값은 하나였다.
 > `type: plan` 도 `Implementation/`(갱신)과 `Works/`(종료 시 박제) **둘**을 덮었다.
 >
@@ -510,7 +510,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 | 종류 | 예 | 어디에 |
 |------|-----|--------|
 | **규모 수치** | 테스트 수 · 코드 줄 수 | **`metrics.md`**(생성기가 작성) |
-| **진척 수치** | 5개 중 3개 완료 | **`Work_Task.md` frontmatter 집계**(체계 §3.13) |
+| **진척 수치** | 5개 중 3개 완료 | **진척서 frontmatter 집계**(체계 §3.13) |
 | **성능 측정치** | 콜드 스타트 2.4s | **시험 결과 문서(박제)** |
 | **위치 참조·과거 기록** | `api.py:768` · "당시 316→331" | **본문 그대로** |
 
@@ -676,7 +676,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 
 | 대상 | 규칙 |
 |------|------|
-| 단계 폴더 | 약어는 대문자(`MRS`·`OCD`·`SDD_Top`), 나머지는 첫 글자 대문자(`System_Design`·`Guide`·`Works`) |
+| 단계 폴더 | 약어는 대문자(`MRS`·`OCD`·`SDD_Top`), 나머지는 첫 글자 대문자(`SDD`·`Guide`·`Works`) |
 | 파일 | 의미 중심. **영문 소문자 + 밑줄**(아래 4.7.1). 번호 접두는 **두 경우만**(4.7.2) |
 | Unit·Feature·issue 이름 | 소문자 + 밑줄. **공백·괄호 금지** |
 
@@ -723,15 +723,15 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 
 | # | 규칙 | 이유 |
 |---|------|------|
-| **(1)** | **상향 단일 방향**으로만 적는다 — `Implementation` → `SDD_sub` → `SDD_Top` → **`SyRS`** → `OCD` → `MRS`<br>**도구형 (v7.19)**: `Implementation/<기능>` → `System_Design` → **`SyRS`**(꼭대기, 상위 없음).<br>`Works/<issue>` 는 사슬 밖이다 — 규칙 (3) | 양방향으로 적으면 같은 사실이 두 곳에 생겨 **SSOT 가 깨진다**(§4.3). 하향은 Obsidian **backlink 로 공짜로 얻는다** |
+| **(1)** | **상향 단일 방향**으로만 적는다 — `Implementation` → `SDD_sub` → `SDD_Top` → **`SyRS`** → `OCD` → `MRS`<br>**도구형 (v7.19)**: `Implementation/<기능>` → `SDD` → **`SyRS`**(꼭대기, 상위 없음).<br>`Works/<issue>` 는 사슬 밖이다 — 규칙 (3) | 양방향으로 적으면 같은 사실이 두 곳에 생겨 **SSOT 가 깨진다**(§4.3). 하향은 Obsidian **backlink 로 공짜로 얻는다** |
 | **(2)** | 위치는 **본문 머리글 표에 한 줄**(`상위`) — frontmatter 가 아니다 | 머리글 표는 이미 규정돼 있고(`[19]`), 본문 마크다운 링크가 도구 인식이 가장 확실하다 |
-| **(3)** | **사슬 안에서만** 적는다. `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/` 는 **강제하지 않는다**<br>**예외**: 도구형에서 `Works/<issue>/` 가 **`System_Design` 을 이행하는 작업**이면 상향 링크를 적는다(v7.9 · 조건 v7.10) | 이들은 생애주기가 아니라 **성격별** 분류다. 억지로 이으면 그래프가 뭉개진다.<br>**v7.19 로 이 예외의 성격이 바뀌었다** — `Implementation/` 이 열려 **사슬을 잇는 것은 그쪽이 맡는다**. 예외는 이제 **전환 전에 만들어진 것과 경계선 작업**을 위한 것이다 |
+| **(3)** | **사슬 안에서만** 적는다. `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/` 는 **강제하지 않는다**<br>**예외**: 도구형에서 `Works/<issue>/` 가 **`SDD` 을 이행하는 작업**이면 상향 링크를 적는다(v7.9 · 조건 v7.10) | 이들은 생애주기가 아니라 **성격별** 분류다. 억지로 이으면 그래프가 뭉개진다.<br>**v7.19 로 이 예외의 성격이 바뀌었다** — `Implementation/` 이 열려 **사슬을 잇는 것은 그쪽이 맡는다**. 예외는 이제 **전환 전에 만들어진 것과 경계선 작업**을 위한 것이다 |
 | **(4)** | **문서를 만들 때 한 번 쓴다.** 나중에 몰아서 걸지 않는다 | 유지 부담을 생성 시점 1회로 고정한다 |
 
 > **예외의 조건 — "이행하는 작업이면" (v7.10)**
-> v7.9 는 *"도구형에서 `System_Design/` 을 둔 경우 `Works` 계획서는 상향 링크를 적는다"* 로 **무조건** 썼다.
+> v7.9 는 *"도구형에서 `SDD/` 을 둔 경우 `Works` 계획서는 상향 링크를 적는다"* 로 **무조건** 썼다.
 > **곧바로 반례가 나왔다** — 문서 체계 skill 화 작업은 `Works/` 에 있지만
-> `System_Design`(배포 아키텍처)을 이행하지도, `SyRS` 요구를 만족시키지도 않는다. **개발 절차에 관한 작업**이다.
+> `SDD`(배포 아키텍처)을 이행하지도, `SyRS` 요구를 만족시키지도 않는다. **개발 절차에 관한 작업**이다.
 > 억지로 링크하면 그래프에 **없는 사슬이 그려진다** — 규칙 (3)이 애초에 막으려던 것이다.
 >
 > | `Works/<issue>/` 가 | 머리글 표에 무엇을 적나 |
@@ -740,7 +740,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 > | 설계·요구 문서를 **고친다**(**설계 변경** · v7.16) | ✅ **`변경 대상`** — 아래 |
 > | **개발 절차·도구**에 관한 것이다 | ❌ 둘 다 없다. **왜 없는지 한 줄** |
 >
-> 판단 기준: *"이 작업이 끝나면 `System_Design` 이나 `SyRS` 의 무엇이 만족되나?"*
+> 판단 기준: *"이 작업이 끝나면 `SDD` 이나 `SyRS` 의 무엇이 만족되나?"*
 > **답할 수 없으면 이행 작업이 아니다.**
 
 #### 제3의 경우 — **설계 변경** (v7.16)
@@ -753,9 +753,9 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 | 작업 | 무엇을 고쳤나 |
 |---|---|
 | `doc_system_refactor`(v7.12) | 이 체계 문서 |
-| `memory_rename`(ADR-0002 이행) | `System_Design` 의 자산 정의 |
-| `guide_extraction` | **`SyRS`**(SR-20 정정 · SR-26 신설) · `System_Design` 체계 §5 |
-| `sdd_decomposition` | **`System_Design`** 을 5종으로 분해 |
+| `memory_rename`(ADR-0002 이행) | `SDD` 의 자산 정의 |
+| `guide_extraction` | **`SyRS`**(SR-20 정정 · SR-26 신설) · `SDD` 체계 §5 |
+| `sdd_decomposition` | **`SDD`** 을 5종으로 분해 |
 
 **왜 `상위` 가 아닌가**
 
@@ -766,7 +766,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 **그래서 `변경 대상` 을 적는다**
 
 ```markdown
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../System_Design/typed_manifest_design.md) §5 |
+| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/typed_manifest_design.md) §5 |
 ```
 
 - **§4.9 탐지기와의 관계**: 그 탐지기는 *"상위 링크 없는 문서 = 근거 없이 만들어진 산물"* 을 찾는다.
@@ -780,8 +780,8 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 
 | 하향 링크 | 왜 정당한가 |
 |---|---|
-| `Project_Task.md` → `Work_Task.md` (체계 §3.13.1 **필수**) | **관리 문서**다. 사슬 밖이라 (3)의 적용을 받는다 |
-| 시험 결과 → 후속 `implementation_plan` (체계 §3.6 예시) | **후속 조치 포인터**이지 추적성 사슬이 아니다 |
+| `Project_Task.md` → 진척서 (체계 §3.13.1 **필수**) | **관리 문서**다. 사슬 밖이라 (3)의 적용을 받는다 |
+| 시험 결과 → 후속 계획서 (체계 §3.6 예시) | **후속 조치 포인터**이지 추적성 사슬이 아니다 |
 | `README`(문서 지도) → 각 문서 (체계 §3.11) | 지도는 본디 하향이다 |
 
 > **SSOT 가 깨지는 것은 "같은 사실을 양쪽에 적을 때"** 이지 **링크 방향 자체가 아니다.**
@@ -809,10 +809,10 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 > 대부분의 작업은 통합 저장소에서 일어나므로, **다수 상황을 살리고 소수 상황을 예외로 빼는 편**이 싸다.
 > 체계 §1.2 의 *"이름으로"* 는 이 규칙으로 대체한다(v7.9).
 
-**표기 예** — `backend/documents/Implementation/Auth/implementation_plan.md` 의 머리글 표에:
+**표기 예** — `backend/documents/Implementation/Auth/feature_plan.md` 의 머리글 표에:
 
 ```markdown
-| 상위 | [SDD_Backend](../../System_Design/sub/SDD_Backend.md) → [SyRS](../../../../documents/SyRS/SyRS.md) → [OCD](../../../../documents/OCD/OCD.md) |
+| 상위 | [SDD_Backend](../../SDD/sub/SDD_Backend.md) → [SyRS](../../../../documents/SyRS/SyRS.md) → [OCD](../../../../documents/OCD/OCD.md) |
 ```
 
 #### 부산물 — 그래프를 **빠진 곳 탐지기**로 쓴다

@@ -1,10 +1,10 @@
 ---
 type: log
 updated: 2026-08-16
-status: draft
+status: closed
 ---
 
-## Phase 90 — 개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟡 (2026-08-16~)
+## Phase 90 — 개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟢 (2026-08-16)
 
 | 항목 | 내용 |
 |------|------|
@@ -23,21 +23,31 @@ status: draft
 
 ### 1단 — 관용 (두 이름을 다 받는다)
 
-- [ ] `check_docs.py` — 이름 상수 **9곳**을 두 이름 다 받게
+- [x] `check_docs.py` — 이름 상수 **9곳**을 두 이름 다 받게
   - `_is_progress_doc` · `TASK_FILES`/`TASK_DIRS` · `WORK_SET` · `PHASE_DIR`
   - `CLOSING_UNIT` · `검사 W8` 링크 검사 · `TRACE_FILES`/`TRACE_PHASE` · `검사 L2`
-- [ ] `gen_work_task_index.py` — `PHASE_DIR` · `INDEX`
-- [ ] `normalize_frontmatter.py` — 2곳
-- [ ] `hooks/session_close_notice.py` — 1곳
-- [ ] **관용 시험**을 붉은 것부터 쓴다 — 옛 이름 · 새 이름 **양쪽**이 통과해야 한다
-- [ ] 세 저장소에서 `check_all` **전부 통과**(검증 V2)
+- [x] `gen_work_task_index.py` — `PHASE_DIR` · `INDEX`
+- [x] `normalize_frontmatter.py` — 2곳
+- [x] `hooks/session_close_notice.py` — 1곳
+- [x] **관용 시험**을 붉은 것부터 쓴다 — 옛 이름 · 새 이름 **양쪽**이 통과해야 한다
+- [x] 세 저장소에서 `check_all` **전부 통과**(검증 V2)
 
 ### 3단 — 회수 (새 규격 하나로)
 
-- [ ] 개명이 저장소 셋에서 다 끝난 뒤에만 한다
-- [ ] 옛 이름 분기를 걷어낸다
-- [ ] 옛 이름을 넣으면 **`검사 L4` 가 잡는지** 확인(검증 V6 — **마감선**)
-- [ ] 관용 시험을 **회수 시험으로** 바꾼다
+- [x] 개명이 저장소 셋에서 다 끝난 뒤에만 한다 — push-back 까지 끝나고 열었다
+- [x] 옛 이름 분기를 걷어냈다 — 🔴 **지우지 않고 `LEGACY_NAMES` 로 «옮겼다»**
+- [x] 옛 이름을 넣으면 **`검사 L4` 가 잡는다**(검증 V6 — **마감선**)
+- [x] 관용 시험을 **회수 시험으로** 바꿨다 — `TestRenameWithdrawn` · 316건
+
+**왜 «옮기기» 인가** — 이름을 그냥 빼면 `L4` 는 판정하지 않고 **통과**시킨다.
+회수한 자리가 «검사 없는 자리» 가 되고, 되살아나는 경로가 실재한다 —
+같은 날 `subtree pull` 이 하위 저장소의 `Unit_Task.md` 둘을 **「추가」로** 되돌려 놓았다.
+
+🔴 **일괄 치환이 `LEGACY_NAMES` 의 «키» 까지 바꿨다** — 새 이름 `module_task.md` 가
+「폐기」로 판정됐다. **대응표 자기 치환과 같은 구조**이고, 이번엔 시험이 그 자리에서 잡았다.
+
+🟢 **회수가 침묵하던 검사를 깨웠다** — `검사 L2` 가 `implementation_plan.md` 하나만 보고 있어
+개명 뒤로 **아무 때도 안 떴다.** 이름을 고치자 1건이 떴다.
 
 ### 곁가지 — 신선도의 **자기 참조**를 고쳤다 (2026-08-16)
 

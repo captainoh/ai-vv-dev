@@ -282,6 +282,11 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-08-16 (4차)** — **계약 회수**([Phase 85](feature_task/phase_85.md)).
+  🔴 **`then.path` 도 고쳐야 했다** — 「사람 판단」으로 남으니 그냥 둬도 된다고 봤는데,
+  코드는 `_matches` 를 **먼저** 보므로 글로브가 걸리면 자동으로 닫힌다.
+  안 고치면 **영영 안 접힌다.** `fnmatch` 에 「또는」이 없어 `**/*_plan.md` 로 덮었다.
+
 - **2026-08-16 (3차)** — **문서 종류에 맞춘 개명**([Phase 85](feature_task/phase_85.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
   변경 계약의 트리거가 **새 파일 이름도 받는다**.
   🔴 **`when.files` 는 OR 이라 이름을 더하면 되지만 `then.path` 는 그렇지 않다** —

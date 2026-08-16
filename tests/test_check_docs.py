@@ -111,11 +111,11 @@ class TestClosedWhileRunning(unittest.TestCase):
     """
 
     ROW = ("| **작업** | 상태 |"
-           " [진척](Works/x/Work_Task.md) |\n")
+           " [진척](Works/x/work_task.md) |\n")
 
     def codes(self, row: str, status: str = "closed") -> list[str]:
         with TempRepo() as r:
-            r.doc("documents/Works/x/Work_Task.md", "본문\n", type_="plan", status=status)
+            r.doc("documents/Works/x/work_task.md", "본문\n", type_="plan", status=status)
             body = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n" + row
             r.doc("documents/Project_Task.md", body)
             return codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
@@ -131,16 +131,16 @@ class TestClosedWhileRunning(unittest.TestCase):
     def test_completed_section_is_not_checked(self):
         """🔴 §3 완료 구역은 «끝난 것이 있는 자리» 다 — 여기서 잡으면 전부 오탐이다."""
         with TempRepo() as r:
-            r.doc("documents/Works/x/Work_Task.md", "본문\n", type_="plan", status="closed")
+            r.doc("documents/Works/x/work_task.md", "본문\n", type_="plan", status="closed")
             body = ("## 3. 완료\n\n"
-                    "- **2026-08-07** 끝냈다 → [진척](Works/x/Work_Task.md)\n")
+                    "- **2026-08-07** 끝냈다 → [진척](Works/x/work_task.md)\n")
             r.doc("documents/Project_Task.md", body)
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
             self.assertNotIn("W11", found)
 
     def test_broken_link_is_left_to_e3(self):
         """대상 파일이 없으면 침묵한다 — 깨진 링크는 `E3` 의 몫이다."""
-        row = "| **작업** | 상태 | [진척](Works/none/Work_Task.md) |\n"
+        row = "| **작업** | 상태 | [진척](Works/none/work_task.md) |\n"
         with TempRepo() as r:
             body = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n" + row
             r.doc("documents/Project_Task.md", body)
@@ -148,16 +148,16 @@ class TestClosedWhileRunning(unittest.TestCase):
             self.assertNotIn("W11", found)
 
     # ── Phase 파일도 «닫히는 단위» 다 (2026-08-16 · 체계 v8.57) ──────────
-    # 🔴 종전 판정은 `endswith("Work_Task.md")` 라 Phase 링크를 «건너뛰었다».
+    # 🔴 종전 판정은 `endswith("Work_Task.md")`(옛 이름) 라 Phase 링크를 «건너뛰었다».
     #    그래서 규칙만 넓히면 감시가 여전히 0 이 된다 — 조건이 성립할 수 없는
     #    검사는 실패하지 않는다(v8.56 이 그 형태로 났다).
 
     PHASE_ROW = ("| **작업** | 상태 |"
-                 " [진척](Implementation/u/f/Work_Task/phase_07.md) |\n")
+                 " [진척](Implementation/u/f/feature_task/phase_07.md) |\n")
 
     def phase_codes(self, status: str) -> list[str]:
         with TempRepo() as r:
-            r.doc("documents/Implementation/u/f/Work_Task/phase_07.md",
+            r.doc("documents/Implementation/u/f/feature_task/phase_07.md",
                   "본문\n", type_="log", status=status)
             body = ("## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n"
                     + self.PHASE_ROW)
@@ -197,7 +197,7 @@ class TestDeadQueueReference(unittest.TestCase):
         self.assertNotIn("D6", self._run(body))
 
     def test_running_section_is_checked(self):
-        body = self.HEAD + "| 무엇 | 예정 6 잔여 | [x](Work_Task.md) |\n" + self.QUEUE
+        body = self.HEAD + "| 무엇 | 예정 6 잔여 | [x](work_task.md) |\n" + self.QUEUE
         self.assertIn("D6", self._run(body))
 
     def test_completed_section_is_silent(self):
@@ -238,10 +238,10 @@ class TestProjectTaskFolder(unittest.TestCase):
         못 찾으면 종료된 issue 를 **영영 짚지 않는다** — 경보의 부재가 결함의 부재로 읽힌다.
         """
         with TempRepo() as r:
-            r.doc("documents/Works/x/Work_Task.md", "본문\n", type_="plan", status="draft")
+            r.doc("documents/Works/x/work_task.md", "본문\n", type_="plan", status="draft")
             r.doc("documents/Project_Task.md", "## 3. 완료\n\n(색인은 아래 폴더에)\n")
             r.doc(self.ARCHIVE,
-                  "- **2026-08-07** 끝냈다 → [진척](../Works/x/Work_Task.md)\n", type_="log")
+                  "- **2026-08-07** 끝냈다 → [진척](../Works/x/work_task.md)\n", type_="log")
             found = codes(C.check_closed_issues(r.root, r.root / "documents"))
             self.assertIn("W4", found)
 
@@ -265,7 +265,7 @@ class TestProjectTaskFolder(unittest.TestCase):
         with TempRepo() as r:
             r.doc("documents/Project_Task.md", "## 1. 진행 중\n\n| 작업 | 상태 |\n|---|---|\n")
             r.doc(self.ARCHIVE,
-                  "- **2026-08-07** 끝 → [x](../Works/x/Work_Task.md)\n", type_="log")
+                  "- **2026-08-07** 끝 → [x](../Works/x/work_task.md)\n", type_="log")
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
             self.assertNotIn("W8", found)
 
@@ -277,7 +277,7 @@ class TestProjectTaskFolder(unittest.TestCase):
         """
         with TempRepo() as r:
             r.doc("documents/Project_Task.md", "## 3. 완료\n")
-            url = "../Works/" + "a" * 120 + "/Work_Task.md"      # 원문만 400자대로 민다
+            url = "../Works/" + "a" * 120 + "/work_task.md"      # 원문만 400자대로 민다
             r.doc(self.ARCHIVE,
                   f"- **2026-08-07** {'가' * 250} → [진척]({url})\n", type_="log")
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
@@ -288,14 +288,14 @@ class TestProjectTaskFolder(unittest.TestCase):
         with TempRepo() as r:
             r.doc("documents/Project_Task.md", "## 3. 완료\n")
             r.doc(self.ARCHIVE,
-                  f"- **2026-08-07** {'가' * 320} → [진척](../Works/x/Work_Task.md)\n",
+                  f"- **2026-08-07** {'가' * 320} → [진척](../Works/x/work_task.md)\n",
                   type_="log")
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
             self.assertIn("W8", found)
 
 
 class TestUnitProjection(unittest.TestCase):
-    """D7 — top 완료 항목이 Unit 을 링크하는데 `Unit_Task` 에 발췌가 없다.
+    """D7 — top 완료 항목이 Unit 을 링크하는데 `module_task` 에 발췌가 없다.
 
     체계 §3.13.2 규칙 4. 🔴 **경로 정규화가 이 검사의 전부다** —
     top 은 `../unit/documents/…`, Unit 은 `Works/…` 로 같은 파일을 가리킨다.
@@ -307,14 +307,14 @@ class TestUnitProjection(unittest.TestCase):
 
     def _repo(self, r, unit_item: str):
         r.doc("unit/documents/Works/x/walkthrough.md", "# x\n", type_="report")
-        r.doc("unit/documents/Unit_Task.md", "## 3. 완료\n\n" + unit_item, type_="log")
+        r.doc("unit/documents/module_task.md", "## 3. 완료\n\n" + unit_item, type_="log")
         r.doc("documents/Project_Task.md", self.TOP, type_="log")
 
     def _run(self, r, pres):
         return codes(C.check_unit_projection(r.root, r.root / "documents", pres))
 
     def test_missing_projection_is_caught(self):
-        """정탐 — Unit_Task 가 그 산출물을 가리키지 않는다."""
+        """정탐 — module_task 가 그 산출물을 가리키지 않는다."""
         with TempRepo() as r:
             self._repo(r, "- **2026-08-01** 다른 일 → [무관](Works/y/walkthrough.md)\n")
             self.assertIn("D7", self._run(r, ["unit"]))
@@ -336,7 +336,7 @@ class TestUnitProjection(unittest.TestCase):
         """top 자기 문서를 가리키는 링크는 대상이 아니다."""
         with TempRepo() as r:
             r.doc("documents/Works/z/walkthrough.md", "# z\n", type_="report")
-            r.doc("unit/documents/Unit_Task.md", "## 3. 완료\n", type_="log")
+            r.doc("unit/documents/module_task.md", "## 3. 완료\n", type_="log")
             r.doc("documents/Project_Task.md",
                   "## 3. 완료\n\n- **2026-08-15** 한 일 → "
                   "[보고](Works/z/walkthrough.md)\n", type_="log")
@@ -344,7 +344,7 @@ class TestUnitProjection(unittest.TestCase):
 
 
 class TestUnitTaskAxis(unittest.TestCase):
-    """`Unit_Task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §3.13.2 · v8.51).
+    """`module_task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §3.13.2 · v8.51).
 
     🔴 **침묵 쪽이 더 위험하다.** 규격만 정하고 검사기를 안 고치면
        `W8`·`D5`·`W4`·`W11`·`D6` 여섯이 그 파일에서 **통째로 안 돈다** —
@@ -354,15 +354,15 @@ class TestUnitTaskAxis(unittest.TestCase):
        `R1`·`W2` 로 한꺼번에 붉어진다(`_completed_zone` docstring).
     """
 
-    ENTRY = "documents/Unit_Task.md"
-    ARCHIVE = "documents/Unit_Task/completed_001_030.md"
+    ENTRY = "documents/module_task.md"
+    ARCHIVE = "documents/module_task/completed_001_030.md"
 
     def test_entry_gets_w8(self):
         """정탐 — 완료 항목에 링크가 없으면 잡는다."""
         with TempRepo() as r:
             r.doc(self.ENTRY, "## 3. 완료\n\n- **2026-08-07** 링크가 없다\n", type_="log")
             found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
-            self.assertIn("W8", found, "Unit_Task 가 양식 검사를 받지 않는다")
+            self.assertIn("W8", found, "module_task 가 양식 검사를 받지 않는다")
 
     def test_archive_item_rules_apply(self):
         """정탐 — 아카이브 항목도 `Project_Task/` 와 같은 잣대다."""
@@ -377,7 +377,7 @@ class TestUnitTaskAxis(unittest.TestCase):
         with TempRepo() as r:
             p = r.doc(self.ARCHIVE, "- **2026-08-07** 옛 항목 W2 ①\n", type_="log")
             self.assertTrue(all(C._completed_zone(C.load(p, r.root))),
-                            "Unit_Task 아카이브가 면제를 못 받는다 — 옛 항목이 한꺼번에 붉어진다")
+                            "module_task 아카이브가 면제를 못 받는다 — 옛 항목이 한꺼번에 붉어진다")
 
     def test_entry_completed_section_is_exempt(self):
         """진입점의 «완료» 절도 면제 구역이다."""
@@ -653,8 +653,8 @@ class TestCompletedTrace(unittest.TestCase):
 
     def test_work_doc_is_clean(self):
         """작업 문서를 가리키면 침묵한다."""
-        for target in ("../Works/a/walkthrough.md", "../Works/a/Work_Task.md",
-                       "../Implementation/u/f/Work_Task/phase_63.md"):
+        for target in ("../Works/a/walkthrough.md", "../Works/a/work_task.md",
+                       "../Implementation/u/f/feature_task/phase_63.md"):
             with self.subTest(target=target):
                 self.assertNotIn("D5", self._find(f"- **2026-08-13** 했다 — [경위]({target})"))
 
@@ -856,7 +856,7 @@ class TestSkillFileExempt(unittest.TestCase):
 
 
 class FoldedWorkTask(Base):
-    """`Work_Task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §3.12.3 (v8.38).
+    """`feature_task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §3.12.3 (v8.38).
 
     🔴 예외가 **이름**으로 걸려 있으면 분할 순간 골격이 오탐으로 뜬다.
        그러면 71개를 만드는 동안 `W3` 이 계속 울려 **아무도 안 보게 된다.**
@@ -865,23 +865,23 @@ class FoldedWorkTask(Base):
     BASE = "documents/Implementation/rule_monitoring/hooks"
 
     def test_phase_skeleton_is_exempt(self):
-        """`Work_Task/phase_NN_….md` 의 골격은 `W3` 을 내지 않는다."""
-        got = self.find("# Phase 1\n", f"{self.BASE}/Work_Task/phase_01_skeleton.md",
+        """`feature_task/phase_NN_….md` 의 골격은 `W3` 을 내지 않는다."""
+        got = self.find("# Phase 1\n", f"{self.BASE}/feature_task/phase_01_skeleton.md",
                         type_="log", status="skeleton")
         self.assertNotIn("W3", got, "폴더로 내려간 골격이 오탐으로 잡혔다")
 
     def test_entry_skeleton_still_exempt(self):
         """🔴 시험 자신을 확인한다 — 나뉘기 «전» 형태도 여전히 면제여야 한다."""
-        got = self.find("# 진척\n", f"{self.BASE}/Work_Task.md",
+        got = self.find("# 진척\n", f"{self.BASE}/feature_task.md",
                         type_="log", status="skeleton")
         self.assertNotIn("W3", got, "진입점 골격이 예외에서 빠졌다")
 
     def test_other_skeleton_still_caught(self):
         """면제가 넓어지지 않았는가 — 사슬 «안» 의 골격은 그대로 잡는다.
 
-        폴더 이름이 `Work_Task` 인 것만 빠진다. 옆 폴더까지 빠지면 침묵이 된다.
+        폴더 이름이 `feature_task` 인 것만 빠진다. 옆 폴더까지 빠지면 침묵이 된다.
         """
-        got = self.find("# 계획\n", f"{self.BASE}/implementation_plan.md",
+        got = self.find("# 계획\n", f"{self.BASE}/feature_plan.md",
                         type_="plan", status="skeleton")
         self.assertIn("W3", got, "골격 예외가 너무 넓어졌다")
 
@@ -938,12 +938,12 @@ class ExtraWalkthrough(unittest.TestCase):
     def test_d2_still_works(self):
         """회귀 — 「빠진 것」 쪽이 그대로 도는가."""
         with TempRepo() as r:
-            r.doc(f"{self.FEAT}/implementation_plan.md", "# x\n")
-            self.assertIn("D2", self._codes(r), "Work_Task 누락을 D2 가 놓쳤다")
+            r.doc(f"{self.FEAT}/feature_plan.md", "# x\n")
+            self.assertIn("D2", self._codes(r), "feature_task 누락을 D2 가 놓쳤다")
 
 
 class PhaseDirIsNotAWorkFolder(unittest.TestCase):
-    """`Work_Task/` 를 작업 폴더로 세지 않는가 — 체계 §3.12.3 (v8.38).
+    """`feature_task/` 를 작업 폴더로 세지 않는가 — 체계 §3.12.3 (v8.38).
 
     🔴 **두 방향으로 깨진다.** 실측(2026-08-09 분할 직후) `D2` 가 0 → 14 로 뛰었고,
        동시에 부모 Feature 가 «묶음 폴더» 로 오인되어 **그쪽 3종 검사가 사라졌다.**
@@ -959,8 +959,8 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
         with TempRepo() as r:
             for n in (g[0] for g in C.WORK_SET):
                 r.doc(f"{self.FEAT}/{n}", "# x\n")
-            r.doc(f"{self.FEAT}/Work_Task/phase_01.md", "# Phase 1\n", type_="log")
-            self.assertNotIn("Work_Task", self._folders(r),
+            r.doc(f"{self.FEAT}/feature_task/phase_01.md", "# Phase 1\n", type_="log")
+            self.assertNotIn("feature_task", self._folders(r),
                              "Phase 조각 폴더가 작업 폴더로 잡혔다")
 
     def test_parent_feature_still_counted(self):
@@ -968,7 +968,7 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
         with TempRepo() as r:
             for n in (g[0] for g in C.WORK_SET):
                 r.doc(f"{self.FEAT}/{n}", "# x\n")
-            r.doc(f"{self.FEAT}/Work_Task/phase_01.md", "# Phase 1\n", type_="log")
+            r.doc(f"{self.FEAT}/feature_task/phase_01.md", "# Phase 1\n", type_="log")
             self.assertIn("hooks", self._folders(r),
                           "Phase 폴더 때문에 부모가 «묶음» 으로 오인됐다")
 
@@ -1001,11 +1001,11 @@ class TestFilenameType(Base):
     def test_plan_and_task_keep_their_own_names(self):
         """형제 둘은 규격이 다르다 — 한 값으로 뭉뚱그리면 106건이 오탐이 된다."""
         self.assertNotIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/implementation_plan.md", type_="plan"))
+            "본문\n", rel="documents/Works/x/work_plan.md", type_="plan"))
         self.assertNotIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/Work_Task.md", type_="log"))
+            "본문\n", rel="documents/Works/x/work_task.md", type_="log"))
         self.assertIn("L4", self.find(
-            "본문\n", rel="documents/Works/x/Work_Task.md", type_="plan"))
+            "본문\n", rel="documents/Works/x/work_task.md", type_="plan"))
 
     def test_unknown_filename_is_not_judged(self):
         """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §4.5.5)."""
@@ -1046,26 +1046,35 @@ class TestClosedHandoffExcluded(Base):
             self.assertNotIn("E3", self._run(r))
 
 
-class TestRenameTolerance(Base):
-    """개명 과도기 — 옛 이름과 새 이름을 **둘 다** 받는다 (Phase 90).
+class TestRenameWithdrawn(Base):
+    """개명 «회수» — 옛 이름은 이제 지적된다 (Phase 90 · 3단).
 
-    🔴 저장소 셋이 다른 속도로 옮겨 가므로, 코드가 한쪽만 알면
-       아직 안 옮긴 저장소가 **즉시 깨진다.**
-    회수(옛 이름 제거) 때 이 클래스가 **회수 시험으로** 바뀐다.
+    🔴 **관용을 걷을 때 이름을 그냥 지우면 «검사 없는 자리» 가 된다.**
+       `L4` 는 규격에 없는 이름을 판정하지 않고 통과시키므로, 옛 이름이
+       조용히 되살아난다. 되살아나는 경로가 실재한다 —
+       `subtree pull` 이 하위 저장소의 옛 파일을 «추가» 로 되돌려 놓았다(실측 2건).
+       그래서 지우지 않고 `LEGACY_NAMES` 로 «옮겼다».
     """
 
-    # ── L4 파일명 ↔ type ────────────────────────────────────
-    def test_new_plan_names_take_plan(self):
-        for name in ("feature_plan.md", "work_plan.md"):
+    # ── V6 마감선 — 옛 이름을 넣으면 잡는다 ──────────────────
+    def test_legacy_names_are_caught(self):
+        for name in ("implementation_plan.md", "Work_Task.md", "Unit_Task.md"):
             with self.subTest(name=name):
-                self.assertNotIn("L4", self.find(
+                self.assertIn("L4", self.find(
                     "본문\n", rel=f"documents/Works/a/{name}", type_="plan"))
 
-    def test_new_task_names_take_log(self):
-        for name in ("feature_task.md", "work_task.md"):
+    def test_legacy_name_is_caught_whatever_the_type(self):
+        """type 을 바꿔 빠져나갈 수 없다 — 이름 자체가 폐기됐다."""
+        self.assertIn("L4", self.find(
+            "본문\n", rel="documents/Works/a/Work_Task.md", type_="log"))
+
+    # ── 새 이름은 그대로 통과한다 ────────────────────────────
+    def test_new_names_pass(self):
+        for name, t in (("feature_plan.md", "plan"), ("work_plan.md", "plan"),
+                        ("feature_task.md", "log"), ("work_task.md", "log")):
             with self.subTest(name=name):
                 self.assertNotIn("L4", self.find(
-                    "본문\n", rel=f"documents/Works/a/{name}", type_="log"))
+                    "본문\n", rel=f"documents/Works/a/{name}", type_=t))
 
     def test_new_plan_name_still_rejects_wrong_type(self):
         """넓혔다고 아무 type 이나 받지 않는다 — 오탐의 반대쪽."""
@@ -1073,8 +1082,8 @@ class TestRenameTolerance(Base):
             "본문\n", rel="documents/Works/a/work_plan.md", type_="log"))
 
     # ── W11 닫히는 단위 ─────────────────────────────────────
-    def test_closed_new_phase_in_running_section(self):
-        """새 이름 `feature_task/phase_NN.md` 도 W11 이 본다."""
+    def test_closed_phase_in_running_section(self):
+        """`feature_task/phase_NN.md` 를 W11 이 본다."""
         with TempRepo() as r:
             r.doc("documents/Implementation/A/f/feature_task/phase_07.md",
                   "## Phase 7\n", type_="log", status="closed")
@@ -1082,16 +1091,13 @@ class TestRenameTolerance(Base):
                   "## 1. 진행 중\n\n| 작업 | 링크 |\n|---|---|\n"
                   "| x | [p](Implementation/A/f/feature_task/phase_07.md) |\n",
                   type_="log")
-            found = [f.code for f in C.run(r.root, "documents")]
-            self.assertIn("W11", found)
+            self.assertIn("W11", [f.code for f in C.run(r.root, "documents")])
 
-    # ── SDD 폴더 ────────────────────────────────────────────
+    # ── 폴더·상수 ───────────────────────────────────────────
     def test_sdd_folder_takes_sdd_type(self):
         self.assertNotIn("L1", self.find(
             "본문\n", rel="documents/SDD/x.md", type_="sdd"))
 
-    # ── module_task ─────────────────────────────────────────
-    def test_module_task_is_a_task_file(self):
-        """`Unit_Task.md` 와 같은 규격을 받는다 (체계 §3.13.2)."""
+    def test_module_task_replaced_unit_task(self):
         self.assertIn("module_task.md", C.TASK_FILES)
-        self.assertIn("Unit_Task.md", C.TASK_FILES)
+        self.assertNotIn("Unit_Task.md", C.TASK_FILES)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""`Work_Task` Phase «색인» 생성기 — Work_Task/ 의 Phase 파일에서 진입점 표를 만든다.
+"""`feature_task` Phase «색인» 생성기 — feature_task/ 의 Phase 파일에서 진입점 표를 만든다.
 
 왜 생성기인가
   색인을 손으로 쓰면 Phase 파일의 제목·상태를 고칠 때마다 두 곳이 갈라진다(작업 원칙 [21]).
@@ -12,8 +12,8 @@ Phase 파일에서 읽는 것
   frontmatter `status:`             skeleton=⬜ 예정 · draft=🟡 진행중 · closed=🟢 완료
 
 대상을 어떻게 찾나
-  `<root>/documents/Implementation/**/Work_Task/` 중
-  **형제에 `Work_Task.md` 가 있는** 폴더만 받는다.
+  `<root>/documents/Implementation/**/feature_task/` 중
+  **형제에 `feature_task.md` 가 있는** 폴더만 받는다.
   🔴 진입점이 없는 폴더에 색인을 «만들어 주지» 않는다 — 그 폴더는 이 구조가 아니다
      (체계 §1.1 「빈 폴더 금지」와 같은 방향 · gen_changelog_index 와 같은 규율).
 
@@ -31,15 +31,15 @@ from pathlib import Path
 
 DOCS = "documents"
 IMPL = "Implementation"
-# 개명 과도기 — (Phase 폴더, 진입점) 짝을 둘 다 받는다 (Phase 90 · 체계 §4.2.0).
-#   🔴 짝으로 두는 이유: 폴더만 새 이름이고 진입점이 옛 이름인 «반쪽» 상태는
-#      개명 도중 실제로 생기며, 그때 색인이 조용히 안 만들어진다.
-PHASE_PAIRS = (("Work_Task", "Work_Task.md"), ("feature_task", "feature_task.md"))
+# (Phase 폴더, 진입점) 짝. 🔴 짝으로 두는 이유: 폴더만 새 이름이고 진입점이
+#   옛 이름인 «반쪽» 상태가 개명 도중 실제로 생겼고, 그때 색인이 조용히 안 만들어진다.
+#   회수 뒤에도 짝 구조를 남긴 것은 «다음 개명» 이 같은 자리를 지나기 때문이다.
+PHASE_PAIRS = (("feature_task", "feature_task.md"),)
 PHASE_DIR, INDEX = PHASE_PAIRS[0]
 
 
 def pair_of(doc):
-    """그 Feature 폴더가 «어느 이름 짝» 을 쓰나 — 과도기라 저장소마다 섞여 있다."""
+    """그 Feature 폴더가 «어느 이름 짝» 을 쓰나."""
     for pd, ix in PHASE_PAIRS:
         if (doc / pd).is_dir() and (doc / ix).is_file():
             return pd, ix
@@ -79,7 +79,7 @@ def parse(path: Path) -> tuple[int, str, str] | None:
 
 
 def find_targets(root: Path, only: str | None = None) -> list[Path]:
-    """색인을 만들 «Feature 폴더» 들 — `Work_Task/` 와 `Work_Task.md` 를 «둘 다» 가진 곳."""
+    """색인을 만들 «Feature 폴더» 들 — `feature_task/` 와 `feature_task.md` 를 «둘 다» 가진 곳."""
     base = root / DOCS / IMPL
     if not base.is_dir():
         return []
@@ -113,7 +113,7 @@ def splice(cur: str, table: str) -> str:
     """진입점의 «표 구간만» 갈아 끼운다.
 
     🔴 `gen_changelog_index` 처럼 «표가 마지막» 을 전제하면 안 된다 —
-       `Work_Task` 진입점은 색인 **뒤에** 「앞으로」·「관찰 기록」 같은 절을 갖는다.
+       `feature_task` 진입점은 색인 **뒤에** 「앞으로」·「관찰 기록」 같은 절을 갖는다.
        표 뒤를 잘라 버리면 그 절들이 조용히 사라진다.
     표가 아직 없으면 **첫 `---` 구분선 뒤**(머리 끝)에 새로 넣는다.
     """

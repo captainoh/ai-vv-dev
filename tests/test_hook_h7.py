@@ -22,7 +22,7 @@ from helpers import (hook_attachment_turn, new_dir_notice_turn, skill_turn,
 
 import session_close_notice as H
 
-REL = "documents/Works/new_thing/implementation_plan.md"
+REL = "documents/Works/new_thing/work_plan.md"
 
 
 class _Base(unittest.TestCase):
@@ -83,7 +83,7 @@ class TestUnfollowedPlacement(_Base):
             self.assertEqual(H.unfollowed_placement(tp), [])
 
     def test_multiple_docs_all_listed(self):
-        b = "documents/Works/other/Work_Task.md"
+        b = "documents/Works/other/work_task.md"
         with self.transcript(new_dir_notice_turn(REL), new_dir_notice_turn(b)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL, b])
 
@@ -214,7 +214,7 @@ class TestNoRefire(_Base):
     def test_notice_after_own_output_fires_again(self):
         """이미 말한 «뒤» 새 폴더를 또 만들면 다시 말한다."""
         err = self._fire(new_dir_notice_turn(REL))
-        b = "documents/Works/second/implementation_plan.md"
+        b = "documents/Works/second/work_plan.md"
         with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err),
                              new_dir_notice_turn(b)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [b])

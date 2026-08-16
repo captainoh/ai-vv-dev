@@ -9,7 +9,7 @@ status: reviewed
 - **작성일**: 2026-06-13
 - **작성자**: Claude Code (Opus 4.8)
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + 인터넷 자료(하단 출처). 표기: **[실측]** = 디스크 확인, **[문서]** = 웹 출처
-- **관련**: `claude_structure.md`(Claude 편), `../System_Design/typed_manifest_design.md`
+- **관련**: `claude_structure.md`(Claude 편), `../SDD/typed_manifest_design.md`
 - **이 문서가 쓰는 기호**(체계 §0.2): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나) · ★ **주목할 점** · ⚠ **주의**
 
 > ⚠️ Antigravity는 Gemini CLI의 후속(2025~2026, Go 기반)으로 **빠르게 변하는 중**이라 경로 규약이 자료마다 엇갈린다. 본 문서는 **디스크 실측을 1차 근거**로 하고, 문서 출처는 보조로 명시한다.
@@ -38,7 +38,7 @@ status: reviewed
 ├── antigravity-cli\           # [실측] ★Antigravity CLI 본체
 │   ├── settings.json          #   colorScheme, enableTelemetry, permissions.allow, trustedWorkspaces
 │   ├── keybindings.json
-│   ├── brain\<uuid>\          #   ★Artifacts: implementation_plan.md / task.md / walkthrough.md
+│   ├── brain\<uuid>\          #   ★Artifacts: work_plan.md / task.md / walkthrough.md
 │   ├── conversations\ knowledge\ builtin\ implicit\(*.pb)
 │   ├── cli.log  history.jsonl
 │   └── (skills\ → 문서상 CLI 전용 스킬 경로지만 이 장치엔 미생성)
@@ -53,7 +53,7 @@ status: reviewed
 
 **[실측] 핵심**
 - `~/.gemini`가 Gemini CLI 레거시 + Antigravity 공용 루트. **CLI 본체는 `antigravity-cli/`**, IDE는 `antigravity/`.
-- **Artifacts(`brain/<uuid>/implementation_plan·task·walkthrough.md`)** 가 Antigravity의 시그니처 산출물 — `documents/`의 register_antigravity_skill·slide_compilation 등이 동일 형식이었음.
+- **Artifacts(`brain/<uuid>/work_plan·task·walkthrough.md`)** 가 Antigravity의 시그니처 산출물 — `documents/`의 register_antigravity_skill·slide_compilation 등이 동일 형식이었음.
 - 우리 배포한 `config/plugins/local-skills/`(plugin.json + skills/pilot-hello)가 정상 안착됨 → **plugin(Extension) 경로는 유효**.
 - 문서가 지목한 `~/.agents/skills`, `~/.gemini/skills`, `~/.gemini/antigravity-cli/skills`는 **이 장치엔 아직 없음**(개인 스킬 미생성).
 
@@ -114,7 +114,7 @@ status: reviewed
 ### (9) Artifacts (Antigravity 고유)
 | | 내용 |
 |---|---|
-| 위치 | **[실측]** `~/.gemini/antigravity-cli/brain/<uuid>/{implementation_plan,task,walkthrough}.md` (+ `.metadata.json`) |
+| 위치 | **[실측]** `~/.gemini/antigravity-cli/brain/<uuid>/{work_plan,task,walkthrough}.md` (+ `.metadata.json`) |
 | 의미 | 비동기 워크플로의 계획·작업목록·결과 산출물. Claude엔 대응 개념 없음 |
 
 ---

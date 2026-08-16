@@ -40,7 +40,7 @@ status: draft
 | 82 | [신선도 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_82.md) | 🟢 |
 | 83 | [신선도가 흡수한 Unit 도 본다 ✅ (2026-08-15)](feature_task/phase_83.md) | 🟢 |
 | 84 | [변경 계약 `when.files` 다중 루트 ✅ (2026-08-15)](feature_task/phase_84.md) | 🟢 |
-| 85 | [변경 계약이 새 파일 이름을 가리키게 한다 🟡 (2026-08-16~)](feature_task/phase_85.md) | 🟡 |
+| 85 | [변경 계약이 새 파일 이름을 가리키게 한다 🟢 (2026-08-16)](feature_task/phase_85.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

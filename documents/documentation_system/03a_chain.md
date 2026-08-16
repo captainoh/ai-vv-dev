@@ -84,7 +84,7 @@ status: reviewed
 | 항목 | 값 |
 |------|-----|
 | 경로 | **제품형** `documents/SDD/SDD_Top.md` (+ `sub/SDD_<Unit>.md`) · 수명주기 **갱신** |
-| 경로 | **도구형** `System_Design/<설계 이름>.md` — 기본 단층 · **Unit형** `sub/SDD_<Unit>.md` — 기본 1개<br>둘 다 커지면 **체계 §1.1 조건 2 의 순서**를 따른다(v7.14)<br>**도구형도 설계가 여럿이면 `SDD_Top.md` 를 더한다** — 분량이 아니라 **진입점** 때문이다(§3.3.1 기준 2 · v8.36) |
+| 경로 | **도구형** `SDD/<설계 이름>.md` — 기본 단층 · **Unit형** `sub/SDD_<Unit>.md` — 기본 1개<br>둘 다 커지면 **체계 §1.1 조건 2 의 순서**를 따른다(v7.14)<br>**도구형도 설계가 여럿이면 `SDD_Top.md` 를 더한다** — 분량이 아니라 **진입점** 때문이다(§3.3.1 기준 2 · v8.36) |
 
 **«버린 대안과 그때의 맥락» 은 여기 쓰지 않는다.** SDD 는 갱신형이라 설계가 바뀌면 본문이
 덮어써지고, 그러면 그것들이 **함께 지워진다** → `Decisions/` 에 두고 **링크만** 건다.
@@ -119,7 +119,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |---|---|
-| 자리 | `System_Design/<설계>.md` 안의 **`## helper`** 절 (제품형은 `SDD_Top` 또는 해당 `sub/`) |
+| 자리 | `SDD/<설계>.md` 안의 **`## helper`** 절 (제품형은 `SDD_Top` 또는 해당 `sub/`) |
 | 적는 것 | 이름 · 무엇을 돕는가 · **왜 요구가 아닌가** 한 줄 |
 | 추적성 | 그 구현은 **helper 를 상위로** 적는다 — `상위: SDD §helper/<이름>` |
 | 승격 | **요구가 생기면 `SyRS` 로 올리고 helper 에서 뺀다.** 두 곳에 두지 않는다 |
@@ -139,7 +139,7 @@ status: reviewed
 > **단 «성격 분해 먼저»** — 체계 §1.1 조건 2 의 순서를 지킨다.
 
 ```text
-System_Design/
+SDD/
 ├─ SDD_Top.md              전체 구조 · **설계 ↔ Unit 대응** · **Unit 간** 인터페이스
 └─ sub/
     ├─ SDD_Sync.md         Unit "Sync" 내부 설계
@@ -163,9 +163,9 @@ System_Design/
 > (`typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`)
 > 진행 계획에 *"짝이 안 보인다"* 고 적혔다. **대응표가 없어서 생긴 오판이다.**
 
-**`SDD_sub` 과 `implementation_plan` 의 `boundary`** — 가장 헷갈리는 지점이다.
+**`SDD_sub` 과 `feature_plan` 의 `boundary`** — 가장 헷갈리는 지점이다.
 
-| | `SDD_sub` | `implementation_plan` |
+| | `SDD_sub` | `feature_plan` |
 |---|---|---|
 | 답하는 것 | 이 Unit 이 **무엇으로 이루어져 있나** | 이 Feature 를 **어떤 순서로 만드나** |
 | 담는 것 | 모듈 구조 · 인터페이스 · 데이터 모델 | 작업 목록 · 구현 중 결정 · 검증 방법 |
@@ -180,7 +180,7 @@ System_Design/
 **추적성 사슬이 한 단계 늘어난다.**
 
 ```text
-MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 구조) → implementation_plan → Work_Task.md → 시험 결과
+MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 구조) → feature_plan → feature_task.md → 시험 결과
 ```
 
 **단 «기준 (2)로 세운 `SDD_Top`» 은 사슬에 끼우지 않는다 (이 문서 v8.36).**
@@ -202,7 +202,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 | 항목 | 값 |
 |------|-----|
-| 경로 | `documents/Implementation/<Unit_Name>/<Feature_Name>/implementation_plan.md` |
+| 경로 | `documents/Implementation/<Unit_Name>/<Feature_Name>/feature_plan.md` |
 | 수명주기 | **갱신 — Feature 가 살아 있는 동안** |
 
 **"완료 시 박제"로 정하지 않는다.** Feature 는 완료 후에도 계속 살아 있기 때문이다.
@@ -220,7 +220,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 | 무엇 | 어디 |
 |---|---|
 | 지금 무엇을 **어떤 순서로** | **이 문서 본문** — 갱신 |
-| **언제 무엇을 했나** | **`Work_Task.md`** — 누적(§3.5) |
+| **언제 무엇을 했나** | **`feature_task.md`** — 누적(§3.5) |
 | **무엇이 언제 왜 바뀌었나** | **이 문서 변경이력** — 누적 |
 | **그때 문서가 어떻게 생겼었나** | **`git`** |
 
@@ -240,17 +240,17 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 | 개선 범위 | 문서 |
 |-----------|------|
-| 모듈 **내부** 최적화 | `implementation_plan.md` 갱신만 |
+| 모듈 **내부** 최적화 | `feature_plan.md` 갱신만 |
 | **모듈 경계·인터페이스** 변경 | + `SDD` 갱신 + **ADR 신설**(왜 바꿨나) |
 | 새 요구에서 출발 | + `MRS` 항목 추가 |
 
 > **작성예시**: [Feature 구현 계획 — 갱신형](../documentation_system/templates.md#34-implementation-plan)
 
-### 3.5 Unit Implementation — 진척 (`Work_Task.md`)
+### 3.5 Unit Implementation — 진척 (`feature_task.md`)
 
 | 항목 | 값 |
 |------|-----|
-| 경로 | `documents/Implementation/<Unit_Name>/<Feature_Name>/Work_Task.md` · 수명주기 **누적** |
+| 경로 | `documents/Implementation/<Unit_Name>/<Feature_Name>/feature_task.md` · 수명주기 **누적** |
 
 **계획서와 분리하는 이유**: 계획서는 "지금 이 기능이 어떻게 설계돼 있나"를 담고,
 진척은 "언제 무엇을 했나"를 쌓는다. 갱신과 누적이라 **한 파일에 두면 한쪽이 손상된다**(체계 §5).

@@ -34,7 +34,7 @@ documents/
 ├─ MRS/MRS.md                          (1) 시장 요구      [갱신]  제품형만
 ├─ OCD/OCD.md                          (2) 운용 개념      [갱신]  제품형만
 ├─ SyRS/SyRS.md                        (3) 시스템 요구    [갱신]  도구형도 (§1.1)
-├─ System_Design/                      (4) 시스템 설계    [갱신]  도구형은 단층
+├─ SDD/                      (4) 시스템 설계    [갱신]  도구형은 단층
 │   ├─ SDD_Top.md                      전체 구조·Unit 배치·Unit 간 인터페이스
 │   └─ sub/SDD_<Unit>.md               Unit 내부 설계                     🔴
 ├─ Implementation/                     (5) 구현      도구형도 조건부 (§1.1)

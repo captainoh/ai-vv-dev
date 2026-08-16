@@ -286,8 +286,8 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 | 무엇 | 어디에 |
 |---|---|
 | 계획과 달라진 것 | 계획서에 **「결과」 절** 추가(체계 §3.7.3) |
-| 3종이 갖춰졌나 | `check_docs.py` **`D2`** — 작업 폴더는 계획서·`Work_Task`·`walkthrough` 를 다 갖는다 |
-| 판정·함정 | `Work_Task.md` — **이것이 진짜 산출물이다** |
+| 3종이 갖춰졌나 | `check_docs.py` **`D2`** — 작업 폴더는 계획서·`work_task`·`walkthrough` 를 다 갖는다 |
+| 판정·함정 | 진척서(`work_task`·`feature_task`) — **이것이 진짜 산출물이다** |
 | 완료 한 줄 | `Project_Task.md`(누적 — 기존 줄 불변) |
 | 문서 지도 | `documents/README.md` 재작성 — **문서 목록을 손으로 나열하지 마라**(반드시 낡는다) |
 | 옛 검사기·규칙 문서 | 대체가 자리 잡은 **뒤에만** 삭제 |

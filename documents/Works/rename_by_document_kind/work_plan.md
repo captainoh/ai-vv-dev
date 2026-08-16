@@ -1,7 +1,7 @@
 ---
 type: plan
 updated: 2026-08-16
-status: draft
+status: closed
 source:
   - documents/documentation_system/04_format.md
   - scripts/check_docs.py
@@ -16,6 +16,7 @@ source:
 | 왜 | A안의 전제가 «이름 하나 = 값 하나» 인데 실물이 아직 옛 이름이다(체계 §4.2.0) |
 | 변경 대상 | 저장소 셋 · 파일 260 · 폴더 30 · 링크 1,216 |
 | 되는 항목 | `Project_Task.md` 예정 52 |
+| 상위 링크가 없는 이유 | 문서 체계를 **이행하는** 것이 아니라 그 규격에 실물을 맞추는 **개발 절차** 작업이다(체계 §4.9) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과·되고 있음** · ⚠ **주의** — 상태 표시 전용
 

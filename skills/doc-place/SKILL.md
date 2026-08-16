@@ -26,7 +26,7 @@ version: 0.1.0
 | `MRS/` | ✅ | ❌ | ❌ |
 | `OCD/` | ✅ | ❌ | 🟡 조건부(v7.22) |
 | `SyRS/` | ✅ | ❌ | 🟡 조건부 |
-| `System_Design/` | ✅ | ✅ `sub` 만 | 🟡 조건부 · **기본 단층** |
+| `SDD/` | ✅ | ✅ `sub` 만 | 🟡 조건부 · **기본 단층** |
 | `Implementation/` | ✅ | ✅ | 🟡 **조건부**(v7.19) |
 | `Integration_Test/` | ✅ | 🟡 조건부 | 🟡 조건부 |
 | `Works/` · `Decisions/` · `Analysis/` · `Reference/` · `Guide/` | ✅ | ✅ | ✅ |
@@ -34,13 +34,13 @@ version: 0.1.0
 **🟡 조건부의 뜻**: **실재할 때만** 만든다. 채울 것이 없으면 만들지 않는다 — **빈 폴더는 금지**(체계 §1.1).
 
 > 도구형에 없는 것은 **시장(MRS)** 이지 **구조나 요구**가 아니다.
-> `SyRS/` 와 `System_Design/` 은 **짝**이다 — 하나를 만들면 다른 하나도 만든다.
+> `SyRS/` 와 `SDD/` 은 **짝**이다 — 하나를 만들면 다른 하나도 만든다.
 
 > **도구형 `Implementation/` 은 ❌ 가 아니다 (v7.19 · v7.22).**
-> 조건이 셋이다 — (1) 대상이 **계속 사는가** (2) `System_Design` 짝을 함께 만든다 (3) 실재할 때만.
+> 조건이 셋이다 — (1) 대상이 **계속 사는가** (2) `SDD` 짝을 함께 만든다 (3) 실재할 때만.
 > **이 저장소가 그 예다** — `Skills`·`Deploy`·`rule_monitoring`·`documentation_system` 넷이 실재한다.
 
-> **도구형 `System_Design/` 도 여럿이 될 수 있다 (v8.36).**
+> **도구형 `SDD/` 도 여럿이 될 수 있다 (v8.36).**
 > 기본은 단층이나, **설계가 여럿이면 `SDD_Top` 을 진입점으로 둔다** — 분량이 아니라
 > *"어느 설계가 어느 Unit 을 받나"* 가 안 보이기 때문이다(체계 §3.3.1 기준 2).
 
@@ -54,7 +54,7 @@ version: 0.1.0
 |---|---|---|
 | *"누가 왜 원하나"* | `MRS/` · `OCD/` | 갱신 |
 | *"무엇을 만족해야 하나"* | **`SyRS/`** | 갱신 |
-| *"어떻게 생겼나"* (구조) | `System_Design/` | 갱신 |
+| *"어떻게 생겼나"* (구조) | `SDD/` | 갱신 |
 | *"어떻게 만드나"* (순서·판단) | `Implementation/<Unit>/<Feature>/` | 갱신 |
 | *"왜 그렇게 정했나"* · 버린 대안 | **`Decisions/`** | **박제** |
 | *"재 보니 어떻더라"* (측정·조사) | **`Analysis/`** | **박제** |
@@ -62,7 +62,7 @@ version: 0.1.0
 | *"값이 뭐지"* (구조·값 나열, 조회용) | `Reference/` | 갱신 |
 | 한 작업의 산물 (계획·진척·보고) | `Works/<issue>/` | 계획=갱신→박제 |
 
-> **`System_Design` 과 `Implementation` 이 헷갈리면**: 전자는 **구조**(무엇으로 이루어졌나),
+> **`SDD` 과 `Implementation` 이 헷갈리면**: 전자는 **구조**(무엇으로 이루어졌나),
 > 후자는 **순서와 판단**(어떤 순서로 만드나)이다(체계 §3.3.1).
 
 ### 1-b단계 — `Works/` 인가 `Implementation/` 인가 (체계 §3.7)
@@ -125,7 +125,7 @@ version: 0.1.0
 
 | 섞인 것 | 어디로 | 왜 갈라야 하나 |
 |---|---|---|
-| 설계 (현재 어떻게 생겼나) | `System_Design/` 또는 `Implementation/` — **갱신** | 셋의 **수명주기가 다르다.** 한 파일에 두면 |
+| 설계 (현재 어떻게 생겼나) | `SDD/` 또는 `Implementation/` — **갱신** | 셋의 **수명주기가 다르다.** 한 파일에 두면 |
 | 결정 (왜 그렇게 정했나) | `Decisions/` — **박제** | 설계를 갱신할 때 **결정 근거와 측정값이 함께 지워진다** |
 | 검증 (재 보니 이렇더라) | `Analysis/` 또는 `Integration_Test/results/` — **박제** | |
 
@@ -142,7 +142,7 @@ Unit 을 흡수해 **push-back** 하는 운용일 때만 해당한다(체계 §1
 | `Integration_Test/` | 접점이 **닫히면 sub, 가로지르면 top** |
 | `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` | **닫히면 sub, 걸치면 top** |
 
-> **`Unit_Task.md` 는 이 표에 없다 — 판정 대상이 아니기 때문이다.**
+> **`module_task.md` 는 이 표에 없다 — 판정 대상이 아니기 때문이다.**
 > 흡수한 Unit 이 **단독 저장소로도 살면** 규격이 그것을 요구한다(체계 §1.2 표 · §3.13.2).
 > *"어디에 둘까"* 가 아니라 *"두는가 마는가"* 이고, 그 답은 **push-back 운용 여부**가 정한다.
 
@@ -205,9 +205,9 @@ updated: <날짜>
 | `change_contract/design_and_usage.md` | 🔴 **분해** → `Decisions/` + `Reference/` | 제목부터 *"설계 문서 (사용법·동작 원리)"* — **결정과 동작이 한 파일**이었다 |
 | `pilot_verification_report.md` | `Integration_Test/results/2026-06-14.md` | *"배포 매트릭스"·"검증 항목별 결과"* 를 담았다 → **회차 결과**다 |
 | `pilot_agent_verification/walkthrough.md` | **`Works/` 유지** | *"그때 확인했다"* 는 **일회성 보고**. 되풀이 항목만 `Integration_Test.md` 로 **항목을 옮겼다** |
-| `typed_manifest_design.md` | `System_Design/` | rev.17까지 개정된 **살아 있는 아키텍처 정본** |
+| `typed_manifest_design.md` | `SDD/` | rev.17까지 개정된 **살아 있는 아키텍처 정본** |
 | `unified_structure_report.md` (폐기됨) | `Analysis/…_deprecated.md` — **남긴다** | *"왜 이 방식을 안 쓰나"* 의 근거다. 지우면 같은 안이 다시 제안된다 |
-| `mcp_integration_design_review.md` (미결) | `Works/mcp_integration/implementation_plan.md` | 🔴 `Decisions/` 는 **박제**다. **결정되지 않은 것을 박제하면 안 된다** |
+| `mcp_integration_design_review.md` (미결) | `Works/mcp_integration/work_plan.md` | 🔴 `Decisions/` 는 **박제**다. **결정되지 않은 것을 박제하면 안 된다** |
 | **신규 `SyRS.md`** | **최소 실물** — 골격 아님 | `README` §범위 밖에서 **경계 요구 6건**을 그대로 옮겼다 |
 
 ---

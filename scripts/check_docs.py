@@ -124,7 +124,7 @@ CHANGELOG_DIR = "Changelog"
 # 폴더 → 허용 type (L1). 'stub' 은 어디에나 놓일 수 있다 (체계 §4.10)
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
-    "System_Design": {"sdd"}, "SDD": {"sdd"},
+    "SDD": {"sdd"},
     "Implementation": {"plan", "log"},
     "Integration_Test": {"test", "test_result"},
     # `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
@@ -147,18 +147,28 @@ ROOT_TYPES = {"moc", "log", "reference", "guide"}
 #      walkthrough.md          report 46 + 예외 7 (plan 6 · log 1)
 #   그 예외 7건이 이 검사를 만든 계기다 — templates.md 가 `plan` 을 예시로 갖고 있어
 #   하루에 6건이 복제됐다. `L1` 은 Works 가 넷을 다 받으므로 잡지 못했다.
+#   🔴 `type` 값 자체는 아직 옛 것이다 — 새 값(`work_plan` 등)은 예정 51 이 붙인다.
+#      2026-08-16 에 바뀐 것은 «이름» 뿐이라 옛 type 을 그대로 받는다.
 FILENAME_TYPES = {
-    "implementation_plan.md": {"plan"},
-    "Work_Task.md": {"log"},
-    "walkthrough.md": {"report"},
-    # ── 개명 과도기의 새 이름 (Phase 90) ──────────────────────
-    #   🔴 `type` 값 자체는 아직 옛 것이다 — 새 값(`work_plan` 등)은 예정 51 이 붙인다.
-    #      지금은 «이름만» 바뀌므로 옛 type 을 그대로 받는다.
     "feature_plan.md": {"plan"},
     "work_plan.md": {"plan"},
     "feature_task.md": {"log"},
     "work_task.md": {"log"},
     "module_task.md": {"log"},
+    "walkthrough.md": {"report"},
+}
+
+# 폐기된 이름 → 새 이름 (L4). 🔴 «지우기» 가 아니라 «옮기기» 다 —
+#   관용을 걷으면서 이름을 그냥 빼면 `L4` 가 판정하지 않고 통과시켜,
+#   회수한 자리가 «검사 없는 자리» 가 된다. 되살아나는 경로가 실재한다:
+#   `subtree pull` 이 하위 저장소의 옛 파일을 «추가» 로 되돌려 놓는다(실측 2건).
+# 🔴 이 표의 «왼쪽» 은 옛 이름이다 — 일괄 치환의 대상이 아니다.
+#    2026-08-16 에 `Unit_Task → module_task` 일괄 치환이 이 키를 덮어
+#    새 이름 `module_task.md` 가 «폐기» 로 판정됐다. 시험이 그 자리에서 잡았다.
+LEGACY_NAMES = {
+    "implementation_plan.md": "feature_plan.md · work_plan.md",
+    "Work_Task.md": "feature_task.md · work_task.md",
+    "Unit_Task.md": "module_task.md",
 }
 # 🔴 `walkthrough.md` 만 «Works/ 안» 으로 한정한다 (2026-08-14 · V4 가 잡았다).
 #    `Implementation/` 아래에도 그 이름이 실재하고(triangle_game 9건),
@@ -444,8 +454,8 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
 def _is_progress_doc(rel: str) -> bool:
     """진척·보고 계열인가 — W3 골격 예외의 대상 (체계 §4.6.1 · §3.12.3).
 
-    🔴 이름 하나가 아니라 «자리» 로 판정한다. `Work_Task` 가 폴더로 나뉘면
-       골격이 `Work_Task/phase_NN_….md` 로 내려가는데(v8.38), 이름만 보면
+    🔴 이름 하나가 아니라 «자리» 로 판정한다. `feature_task` 가 폴더로 나뉘면
+       골격이 `feature_task/phase_NN_….md` 로 내려가는데(v8.38), 이름만 보면
        그 골격이 예외에서 빠져 오탐이 된다.
     """
     p = Path(rel)
@@ -485,10 +495,10 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
                            "새 종류가 필요하면 §4.2 목록·§4.2.2 유도 표·이 검사기를 함께 고친다"))
     # W3 — frontmatter 만 본다. 본문에서 규칙을 설명하는 줄은 골격이 아니다 (명세 6)
     #   v7.23 — «형식 골격»은 뺀다 (체계 §4.6.1). W3 의 목적은 §4.9 상위 링크 탐지기가
-    #   빈 문서에 속는 것을 막는 일인데, Work_Task·walkthrough 는 그 사슬 밖이다.
-    #   사슬은 implementation_plan 이 잇는다. 대신 «없는 것»을 D2 가 잡는다.
-    #   v8.38 — Phase 파일도 뺀다. Work_Task 가 폴더로 나뉘면 «형식 골격» 이
-    #   Work_Task/phase_01_skeleton.md 로 내려간다(체계 §3.12.3). 이름만 보면
+    #   빈 문서에 속는 것을 막는 일인데, 진척서·walkthrough 는 그 사슬 밖이다.
+    #   사슬은 계획서가 잇는다. 대신 «없는 것»을 D2 가 잡는다.
+    #   v8.38 — Phase 파일도 뺀다. feature_task 가 폴더로 나뉘면 «형식 골격» 이
+    #   feature_task/phase_01_skeleton.md 로 내려간다(체계 §3.12.3). 이름만 보면
     #   그 골격이 예외에서 빠져 오탐이 된다 — 사슬 밖인 것은 그대로다.
     if status == "skeleton" and not _is_progress_doc(doc.rel):
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
@@ -509,6 +519,15 @@ def check_filename_type(doc: Doc) -> list[Finding]:
     `L1` 과 «축이 다르다» — 저쪽은 폴더, 이쪽은 이름이다.
     한 함수에 합치면 어느 축에서 걸렸는지 출력으로 갈리지 않는다.
     """
+    # 🔴 폐기된 이름은 «침묵» 이 아니라 «지적» 이다 (2026-08-16 회수).
+    #    개명 뒤 옛 이름을 그냥 지우면 `L4` 는 판정하지 않고 통과시킨다 —
+    #    관용을 걷은 자리가 «검사 없는 자리» 로 바뀌어 옛 이름이 조용히 되살아난다.
+    #    되살아나는 경로가 실재한다: `subtree pull` 이 하위 저장소의 옛 파일을
+    #    «추가» 로 되돌려 놓는다(2026-08-16 실측 2건).
+    if doc.name in LEGACY_NAMES:
+        return [Finding("L4", doc.rel, 1,
+                        f"`{doc.name}` 은 폐기된 이름이다",
+                        f"`{LEGACY_NAMES[doc.name]}` 로 바꾼다 — 체계 §4.2.0")]
     allowed = FILENAME_TYPES.get(doc.name)
     if not allowed:
         return []                       # 이름이 규격에 없으면 판정하지 않는다
@@ -557,7 +576,7 @@ def check_placement(doc: Doc) -> list[Finding]:
             return []                   # 모르는 폴더는 판정하지 않는다 (오탐 방지 — 명세 §4.2)
         # 🔴 «어느 폴더든 변경이력을 가질 수 있다» (2026-08-08 · Project_Task 예정 16(b)).
         #    폴더 type 규칙은 «그 폴더가 담는 문서» 를 정하는 것이지 변경이력을 막는 것이 아니다.
-        #    막으면 우회가 생긴다 — System_Design/ 의 변경이력이 `type: sdd` 로 있는 것이 그 예다.
+        #    막으면 우회가 생긴다 — SDD/ 의 변경이력이 `type: sdd` 로 있는 것이 그 예다.
         #    체계 documentation_system/ 은 폴더가 미등록이라 «우연히» 통과하고 있었다.
         if doc.path.name == CHANGELOG_FILE or doc.path.parent.name == CHANGELOG_DIR:
             return []
@@ -618,20 +637,19 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
 TASK_FILE = "Project_Task.md"
 TASK_DIR = "Project_Task"          # 같은 이름의 폴더가 공존한다 (체계 §3.14)
 
-# 🔴 `Unit_Task.md` 는 top `Project_Task` 의 «발췌본» 이다 (체계 §3.13.2 · v8.51).
+# 🔴 `module_task.md` 는 top `Project_Task` 의 «발췌본» 이다 (체계 §3.13.2 · v8.51).
 #    새 층이 아니라 «같은 층의 부분집합» 이므로 **같은 규격**을 받는다.
 #    집합으로 둔 이유: 이름 하나를 비교하던 자리가 일곱이라, 하나라도 빠뜨리면
 #    그 파일에서 검사가 «조용히» 빈다 — 경고가 아니라 침묵으로 깨진다.
-#    개명 과도기 — `Unit_Task` 와 `module_task` 를 «둘 다» 받는다 (Phase 90).
-TASK_FILES = (TASK_FILE, "Unit_Task.md", "module_task.md")
-TASK_DIRS = (TASK_DIR, "Unit_Task", "module_task")
+TASK_FILES = (TASK_FILE, "module_task.md")
+TASK_DIRS = (TASK_DIR, "module_task")
 
 
 def project_task_files(docs_dir: Path) -> list[Path]:
     """task 진입점«들» + 완료 아카이브 (2026-08-08 · 체계 §3.14 · v8.52 확장).
 
     🔴 «Project_Task» 만이 아니다 — `TASK_FILES`·`TASK_DIRS` 를 돌므로
-       `Unit_Task` 계열도 함께 돌려준다(체계 §3.13.2). 이름 하나로 비교하던
+       `module_task` 계열도 함께 돌려준다(체계 §3.13.2). 이름 하나로 비교하던
        자리가 일곱이었고, 하나라도 빠뜨리면 그 파일에서 검사가 «조용히» 빈다.
 
     🔴 이 함수가 없으면 분할 순간 세 검사가 «조용히» 반쪽만 본다 —
@@ -659,15 +677,15 @@ def project_task_files(docs_dir: Path) -> list[Path]:
 #   🔴 저장소 셋이 «다른 속도로» 옮겨 가므로 코드가 옛 이름과 새 이름을 둘 다 받는다.
 #      한쪽만 알면 아직 안 옮긴 저장소가 즉시 깨진다.
 #   🔴 회수(옛 이름 제거)는 셋이 다 끝난 «뒤에만» 한다 — 시험은 TestRenameTolerance.
-PLAN_NAMES = ("implementation_plan.md", "feature_plan.md", "work_plan.md")
-TASKDOC_NAMES = ("Work_Task.md", "feature_task.md", "work_task.md")
-PHASE_DIRS = ("Work_Task", "feature_task")
+PLAN_NAMES = ("feature_plan.md", "work_plan.md")
+TASKDOC_NAMES = ("feature_task.md", "work_task.md")
+PHASE_DIRS = ("feature_task",)
 PROGRESS_NAMES = TASKDOC_NAMES + ("walkthrough.md",)
 
 #   3종 판정(D2)은 «있어야 할 것» 을 묻는다 — 셋 중 하나라도 있으면 그 몫은 찼다.
 WORK_SET = (PLAN_NAMES, TASKDOC_NAMES, ("walkthrough.md",))
 
-# 🔴 `Work_Task/` 는 «작업 폴더가 아니라 한 문서의 조각» 이다 (v8.38 · 체계 §3.12.3).
+# 🔴 `feature_task/` 는 «작업 폴더가 아니라 한 문서의 조각» 이다 (v8.38 · 체계 §3.12.3).
 #    이름을 안 빼면 두 방향으로 깨진다 —
 #      (1) 그 폴더가 새 작업 폴더로 잡혀 3종을 요구한다(실측: D2 0 → 14)
 #      (2) 부모 Feature 가 «묶음 폴더» 로 오인되어 **정작 그쪽 3종 검사가 사라진다**
@@ -721,7 +739,7 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
                 out.append(Finding(
                     "D8", f"{rel}/{f.name}", 0,
                     "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
-                    "Work_Task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.7.3 · §3.12.3)"))
+                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.7.3 · §3.12.3)"))
         expect = WORK_SET[:2] if in_impl else WORK_SET
         # 🔴 한 «묶음» 안의 이름은 서로 대체한다 (개명 과도기 · Phase 90) —
         #    옛 이름이든 새 이름이든 하나만 있으면 그 몫은 찬 것이다.
@@ -757,13 +775,13 @@ def item_length(line: str) -> int:
 
 
 # W11 이 상태를 물을 수 있는 «닫히는 단위» (체계 §3.12.1 · v8.57).
-#   Works/<issue>/Work_Task.md          — issue 가 종료된다
-#   Implementation/…/Work_Task/phase_NN.md — Phase 가 닫힌다
-# 🔴 Unit·Feature 의 Work_Task.md 진입점도 같은 이름이라 이 정규식으로는 안 갈린다.
+#   Works/<issue>/work_task.md                — issue 가 종료된다
+#   Implementation/…/feature_task/phase_NN.md — Phase 가 닫힌다
+# 🔴 Feature 의 feature_task.md 진입점도 같은 어간이라 이 정규식으로는 안 갈린다.
 #    갈릴 필요가 없다 — 진입점은 status 가 늘 draft 라 아래 판정이 조용히 넘어간다.
 #    «걸지 말라» 는 규칙 쪽이 막고, 여기는 «닫혔으면 알린다» 만 한다.
 CLOSING_UNIT = re.compile(
-    r"(?:Work_Task|work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
+    r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
 
 
 def _closed_while_running(root: Path, docs_dir: Path,
@@ -773,12 +791,12 @@ def _closed_while_running(root: Path, docs_dir: Path,
     🔴 변경 계약이 «원리적으로» 못 잡는 자리다 — `work-task-updated` 는
        `Project_Task.md` 가 이번 변경에 «들어 있는가» 만 본다.
        완료 목록에 한 줄 더하기만 해도 만족되어, 그 옆의 진행 중 표는 안 봐도 통과한다.
-       실측(2026-08-07): 최근 40커밋 중 `Work_Task` 를 고친 18건 가운데 13건이 함께 고쳐졌다.
+       실측(2026-08-07): 최근 40커밋 중 진척서를 고친 18건 가운데 13건이 함께 고쳐졌다.
     🔴 «행에 링크가 있다» 는 전제는 `W8` 이 지켜 준다 — 없으면 그쪽이 먼저 보고한다.
     🔴 «확인하라» 이지 «틀렸다» 가 아니다 — 한 행이 여러 작업을 묶고 그중 하나만
        끝났으면 남는 것이 옳다. 그래서 경고 등급에 머문다.
     🔴 Phase 파일도 본다 (2026-08-16 · 체계 v8.57). 판정 축은 «폴더» 가 아니라
-       **«그 링크가 닫히는가»** 다 — `Work_Task.md` 는 `Works/` 에서 닫히고,
+       **«그 링크가 닫히는가»** 다 — `work_task.md` 는 `Works/` 에서 닫히고,
        `Implementation/` 에서는 **Phase 가 닫힌다**(체계 §3.7.7).
        종전에는 `endswith("Work_Task.md")` 라 Phase 링크를 «건너뛰었다»:
        규칙만 넓히면 감시가 0 인 채로 남는다.
@@ -852,9 +870,9 @@ def _link_target(path: Path, root: Path, target: str) -> str | None:
 
 def check_unit_projection(root: Path, docs_dir: Path,
                           prefixes: "list[str] | None" = None) -> list[Finding]:
-    """D7 — top 완료 항목이 Unit 문서를 링크하는데 그 `Unit_Task` 에 발췌가 없다.
+    """D7 — top 완료 항목이 Unit 문서를 링크하는데 그 `module_task` 에 발췌가 없다.
 
-    체계 §3.13.2 규칙 4 의 이행이다. 마지막 단계(`Project_Task` → `Unit_Task`)는
+    체계 §3.13.2 규칙 4 의 이행이다. 마지막 단계(`Project_Task` → `module_task`)는
     **사람이 손으로 옮기는 자리**라 빠져도 아무것도 깨지지 않는다 —
     Unit 단독 저장소에서 **진척이 조용히 비는 것**이 유일한 증상이다.
 
@@ -881,7 +899,7 @@ def check_unit_projection(root: Path, docs_dir: Path,
                 pre = next((p for p in pres if r and r.startswith(p + "/")), None)
                 if pre and r not in done[pre]:
                     out.append(Finding("D7", rel, i,
-                                       f"`{pre}` 문서를 링크하는데 그 Unit_Task 에 발췌가 없다",
+                                       f"`{pre}` 문서를 링크하는데 그 module_task 에 발췌가 없다",
                                        "완료 갱신의 마지막 단계가 빠졌다 (체계 §3.13.2 규칙 4)"))
                     break
     return out
@@ -890,7 +908,7 @@ def check_unit_projection(root: Path, docs_dir: Path,
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
     """진입점«들» + 완료 아카이브 (2026-08-15 · 체계 §3.13.2).
 
-    🔴 `Unit_Task.md` 는 **같은 규격**을 받는다 — top `Project_Task` 의 발췌본이라
+    🔴 `module_task.md` 는 **같은 규격**을 받는다 — top `Project_Task` 의 발췌본이라
        절 구조도 항목 규칙도 같다. 안 돌리면 그 파일에서 여섯 검사가 «조용히» 빈다.
     """
     out = [f for name in TASK_FILES for f in _task_entry(root, docs_dir, docs_dir / name, th)]
@@ -945,9 +963,9 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
                 out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
                                    "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.12.1)"))
             elif (line.startswith("|") and LINK.search(line)
-                  and not any(n in line for n in ("Work_Task", "work_task", "feature_task"))):
-                out.append(Finding("W8", rel, i, "§1 표 행에 Work_Task 링크가 없다",
-                                   "진행 중 항목은 반드시 Work_Task.md 를 링크한다 (§3.13.1)"))
+                  and not any(n in line for n in ("work_task", "feature_task"))):
+                out.append(Finding("W8", rel, i, "§1 표 행에 진척서 링크가 없다",
+                                   "진행 중 항목은 «닫히는 단위» 를 링크한다 (§3.13.1)"))
             elif line.startswith("|"):
                 out += _closed_while_running(root, docs_dir, rel, i, line)
         elif sec == 2 and DATE_ITEM.match(line):
@@ -973,7 +991,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
 #      그 항목이 경위를 못 가리키면 절차가 빠진 것이 거의 확실하다.
 #   🔴 예외 목록이 곧 규칙이 된다. 새 형태가 생기면 오탐이 나므로 한곳에 둔다.
 TRACE_FILES = ("walkthrough.md",) + TASKDOC_NAMES + PLAN_NAMES
-TRACE_PHASE = re.compile(r"(?:Work_Task|work_task|feature_task)/phase_\d+\.md")
+TRACE_PHASE = re.compile(r"(?:work_task|feature_task)/phase_\d+\.md")
 TRACE_DIRS = ("/Changelog/", "/Decisions/", "/Analysis/")   # 변경이력 · ADR · 조사
 LINK_TARGET = re.compile(r"\]\(([^)]+)\)")
 
@@ -1409,7 +1427,7 @@ HEADER_LINES = 40
 
 
 def check_upstream(doc: Doc) -> list[Finding]:
-    """L2 상위 링크 표기 누락 — `Works/<issue>/implementation_plan.md` 만 대상."""
+    """L2 상위 링크 표기 누락 — `Works/<issue>/work_plan.md` 만 대상."""
     if doc.frozen_lines:
         return []
     parts = doc.rel.split("/")
@@ -1422,7 +1440,7 @@ def check_upstream(doc: Doc) -> list[Finding]:
     #   🔴 깊이로 유형을 «추정»한다 — 검사기는 프로젝트 유형을 모른다. 대리 지표임을 밝혀 둔다.
     is_works = "Works" in parts
     is_tool_impl = "Implementation" in parts and len(parts) == 4
-    if doc.name != "implementation_plan.md" or not (is_works or is_tool_impl):
+    if doc.name not in PLAN_NAMES or not (is_works or is_tool_impl):
         return []
     head = "\n".join(doc.lines[:HEADER_LINES])
     if any(UPSTREAM_LABEL.match(l) for l in doc.lines[:HEADER_LINES]):
@@ -1719,7 +1737,7 @@ CODE_DESC = {
     "D4": "check_all 단계가 skill 절에서 빠졌다",
     "D5": "완료 등재가 «경위» 를 가리키지 않는다",
     "D6": "닫힌 예정 번호를 가리킨다",
-    "D7": "Unit 을 링크한 완료 항목이 그 Unit_Task 에 없다",
+    "D7": "Unit 을 링크한 완료 항목이 그 module_task 에 없다",
     "D8": "Implementation 에 완료 보고가 있다",
 }
 

@@ -24,7 +24,7 @@ status: reviewed
 | **적용 대상** | **모든 프로젝트.** 성격에 따라 채택 범위가 다르다 — 체계 §1.1 |
 | **분류 근간** | V-model(MRS → OCD → **SyRS** → SDD → Unit 구현 → Integration Test) + 상시 문서 + 비기능 작업(`Works/`) |
 | **핵심 원칙** | (1) 문서 위치 = 생애주기 단계 (2) 한 사실은 한 곳(SSOT) (3) **고칠 수 있는 범위를 구역마다 정한다**(체계 §5.2) (4) **추적성은 링크로 표현한다**(체계 §4.9) (5) **문서는 근거를 선언한다**(체계 §4.2·§4.4) (6) **모든 작업이 기록으로 남는다**(체계 §3.7.3) |
-| **세 층의 task** | `Project_Task.md`(프로젝트) · `Work_Task.md`(작업·기능) · `implementation_plan.md` — 체계 §3.13 |
+| **세 층의 task** | `Project_Task.md`(프로젝트) · 진척서(작업·기능) · 계획서 — 체계 §3.13 |
 | **처음이면** | **체계 §1 → §2 → §5** 순으로 세 파일만 읽어도 시작할 수 있다 |
 
 ---
@@ -35,7 +35,7 @@ status: reviewed
 |---|---|
 | 문서를 **찾는다** | [`10_adoption.md`](10_adoption.md) 의 발췌만 |
 | 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`04_format.md`](04_format.md) |
-| **`Project_Task`·`Work_Task`** 를 고친다 | [`03b_non_chain.md`](03b_non_chain.md) §3.12·§3.13 **+ [`05_lifecycle.md`](05_lifecycle.md) §5.2** |
+| **`Project_Task`·진척서** 를 고친다 | [`03b_non_chain.md`](03b_non_chain.md) §3.12·§3.13 **+ [`05_lifecycle.md`](05_lifecycle.md) §5.2** |
 | **왜 이 규칙인가**를 안다 | [`Decisions/`](Decisions/) |
 | **언제 무엇이 바뀌었나** | [`CHANGELOG.md`](CHANGELOG.md) |
 | **체계에 비추어 «판정한다»** | 규칙 파일 **전부**(아래) |

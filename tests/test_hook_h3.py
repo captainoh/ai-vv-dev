@@ -111,7 +111,7 @@ class TestUpfrontDoc(unittest.TestCase):
     """앞 문서화 판정 — 이름 규칙이 먼저, 없으면 frontmatter (SDD §3.3)."""
 
     def test_by_name(self):
-        self.assertTrue(H.is_upfront_doc("/x/documents/Works/a/implementation_plan.md"))
+        self.assertTrue(H.is_upfront_doc("/x/documents/Works/a/work_plan.md"))
 
     def test_by_frontmatter_type(self):
         with TempRepo() as r:
@@ -136,7 +136,7 @@ class TestUpfrontDoc(unittest.TestCase):
                 self.assertFalse(H.is_upfront_doc(str(f)))
 
     def test_non_md_is_not_upfront(self):
-        self.assertFalse(H.is_upfront_doc("/x/src/implementation_plan.py"))
+        self.assertFalse(H.is_upfront_doc("/x/src/work_plan.py"))
 
 
 class TestMissingUpfrontDoc(unittest.TestCase):
@@ -151,12 +151,12 @@ class TestMissingUpfrontDoc(unittest.TestCase):
 
     def test_plan_first_is_fine(self):
         self.assertFalse(
-            H.missing_upfront_doc(["/x/documents/p/implementation_plan.md", "/x/src/a.py"]))
+            H.missing_upfront_doc(["/x/documents/p/work_plan.md", "/x/src/a.py"]))
 
     def test_plan_after_code_is_fine(self):
         """🔴 종전 규칙에서는 «위반» 이었다 — 순서를 버린 것이 여기서 드러난다."""
         self.assertFalse(
-            H.missing_upfront_doc(["/x/src/a.py", "/x/documents/p/implementation_plan.md"]))
+            H.missing_upfront_doc(["/x/src/a.py", "/x/documents/p/work_plan.md"]))
 
     def test_docs_only_is_not_the_target(self):
         """앞 문서화가 없으면 True 지만, `mode_stop` 이 문턱에서 먼저 침묵시킨다."""
@@ -178,7 +178,7 @@ class TestMissingUpfrontDoc(unittest.TestCase):
         """
         with TempRepo() as r:
             plain = r.doc("documents/Guide/g.md", "본문\n", type_="guide")
-            plan = r.doc("documents/W/implementation_plan.md", "본문\n", type_="plan")
+            plan = r.doc("documents/W/work_plan.md", "본문\n", type_="plan")
             paths = [str(plain)] * 49 + ["/x/scripts/a.py"] + [str(plan)] + ["/x/hooks/b.py"]
             self.assertFalse(H.missing_upfront_doc(paths))
 
@@ -192,7 +192,7 @@ class TestMissingUpfrontDoc(unittest.TestCase):
         """🔴 2026-08-04 시험 fixture 결함 — `scratchpad` 를 계획서 자리로 썼다가
         `IGNORE_PARTS` 에 걸려 «계획서 먼저» 시나리오가 거짓 실패했다."""
         self.assertFalse(H.missing_upfront_doc(["/x/scratchpad/t.py",
-                                                "/x/documents/p/implementation_plan.md"]))
+                                                "/x/documents/p/work_plan.md"]))
 
 
 class TestModeStop(unittest.TestCase):
@@ -279,8 +279,8 @@ class TestModeStop(unittest.TestCase):
         """
         g = self._g(H.MIN_NONDOC_EDITS)
         none_at_all = ["/x/src/a.py", "/x/documents/plain.md"]
-        code_first = ["/x/src/a.py", "/x/documents/p/implementation_plan.md"]
-        plan_first = ["/x/documents/p/implementation_plan.md", "/x/src/a.py"]
+        code_first = ["/x/src/a.py", "/x/documents/p/work_plan.md"]
+        plan_first = ["/x/documents/p/work_plan.md", "/x/src/a.py"]
         self.assertIn("[27]", self._stop(g, {}, none_at_all)[1])
         self.assertNotIn("[27]", self._stop(g, {}, code_first)[1])
         self.assertNotIn("[27]", self._stop(g, {}, plan_first)[1])

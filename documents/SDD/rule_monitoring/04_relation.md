@@ -69,10 +69,9 @@ source:
                          → documents/Implementation/rule_monitoring/feature_task.md
 
 (2) 어느 규칙이 깨나   when.files 와 대조
-                         work-task-updated ← "documents/Implementation/**/Work_Task.md"
-                                           ← "documents/Implementation/**/Work_Task/*.md"  (v8.38)
-                                           ← "documents/Implementation/**/feature_task.md"   개명 과도기
-                                           ← "documents/Implementation/**/feature_task/*.md" (2026-08-16)
+                         work-task-updated ← "documents/Implementation/**/feature_task.md"
+                                           ← "documents/Implementation/**/feature_task/*.md"  (v8.38)
+                                           ← "documents/Works/*/work_task.md"                 (2026-08-16 개명)
 
 (3) 조건이 더 있나     when.symbols · when.content
                          없다 → 깨어난 채로 둔다

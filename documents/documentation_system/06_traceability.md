@@ -22,8 +22,8 @@ MRS-003 (요구)
    ↓ OCD 시나리오 S-01 이 참조
    ↓ SyRS-012 (시스템 요구로 구체화)
    ↓ SDD_Top(Unit 배치) → SDD_Sync(내부 구조)   ← ADR-0007 이 설계 근거를 박제
-   ↓ implementation_plan  (implements: [MRS-003])
-   ↓ Work_Task.md              (status_impl: done_verified)
+   ↓ feature_plan         (implements: [MRS-003])
+   ↓ feature_task.md           (status_impl: done_verified)
    ↓ Integration_Test/results/*  (verifies: [MRS-003], verdict: partial)
 ```
 

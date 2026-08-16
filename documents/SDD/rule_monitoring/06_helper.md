@@ -86,11 +86,11 @@ hook 은 *"볼 때다"* 를 내고 멈춘다. `SyRS` `SR-27`·`SR-28` 이 그렇
 `Implementation/` 의 Unit 은 셋이다 — `rule_monitoring` · `Deploy` · `Skills`.
 **이 절은 `rule_monitoring` 것만 담는다.**
 
-둘 이상에 걸치는 helper 가 생기면 `System_Design/` 최상위에 공통 층을 연다.
+둘 이상에 걸치는 helper 가 생기면 `SDD/` 최상위에 공통 층을 연다.
 **아직 만들지 않았다** — 2026-08-09 실측에서 나머지 두 Unit 의
 등재 없는 도구가 **0건**이라 담을 것이 없다(체계 §1.1 「빈 폴더 금지」).
 
-> **그때 이름을 정한다.** `System_Design/` 최상위의 패턴은 `<주제>_design.md` 셋이고,
+> **그때 이름을 정한다.** `SDD/` 최상위의 패턴은 `<주제>_design.md` 셋이고,
 > 공통 helper 가 **SDD 인지 SDD 의 부속인지**는 실물을 보고서야 갈린다.
 > 지금 이름을 박으면 실물과 어긋난다.
 

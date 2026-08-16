@@ -78,9 +78,9 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 > **대상이 계속 사는가(Feature) / 종료되는가(issue)** — 이것이 수명주기를 가른다.
 
-#### 3.7.2 `Work_Task.md` 와 `walkthrough.md` 의 차이
+#### 3.7.2 `work_task.md` 와 `walkthrough.md` 의 차이
 
-| | `Work_Task.md` | `walkthrough.md` |
+| | `work_task.md` | `walkthrough.md` |
 |---|---|---|
 | 언제 쓰나 | **작업 중** 계속 | **작업 후** 한 번 |
 | 언제 읽히나 | **작업 중에만** | **작업 후에만** |
@@ -90,10 +90,10 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 **한 문장 규칙**
 
-> `Work_Task.md` 는 **완료 후 아무도 안 읽는다**고 가정하고 쓴다.
+> 진척서는 **완료 후 아무도 안 읽는다**고 가정하고 쓴다.
 > `walkthrough.md` 는 **완료 후에만 읽힌다**고 가정하고 쓴다.
 
-| 내용 | `Work_Task.md` | `walkthrough.md` |
+| 내용 | `work_task.md` | `walkthrough.md` |
 |------|:---:|:---:|
 | 완료 체크박스·진척률 · 다음 할 일 · 차단 요소 | ✅ | ❌ |
 | **왜 그렇게 했나 · 문제의 원인·교훈** | ❌ 한 줄 + 링크 | ✅ |
@@ -101,7 +101,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 > ⚠ **실제 위반 사례 (2026-07-27, 이 저장소)**
 > `workspace_profile_portability` 작업에서 양쪽에 "결함 4건" 표를 넣었다. 한쪽만 고치면 어긋난다.
-> **올바른 형태**: `Work_Task.md` 에는 `결함 4건 발견·수정 완료 → [walkthrough 체계 §4](walkthrough.md)` 한 줄.
+> **올바른 형태**: `work_task.md` 에는 `결함 4건 발견·수정 완료 → [walkthrough 체계 §4](walkthrough.md)` 한 줄.
 
 #### 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23)
 
@@ -109,8 +109,8 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 | 파일 | `Works/<issue>/` | `Implementation/…/<Feature>/` |
 |------|:---:|:---:|
-| `implementation_plan.md` | ✅ **내용을 채운다** | ✅ **내용을 채운다** |
-| `Work_Task.md` | ✅ 단계 목록(**최소 실물**) | ✅ 단계 목록 |
+| 계획서(`work_plan`·`feature_plan`) | ✅ **내용을 채운다** | ✅ **내용을 채운다** |
+| 진척(`work_task`·`feature_task`) | ✅ 단계 목록(**최소 실물**) | ✅ 단계 목록 |
 | `walkthrough.md` | ✅ **형식 골격**(체계 §4.6.1) | **없다** — 아래 |
 
 > **`Implementation/` 에는 `walkthrough.md` 가 없다 (이 문서 v7.24).**
@@ -129,7 +129,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 > 「빈 골격」이 아니라 **「계속 자라는 보고서」**이고, 그때의 사실이 흐려진다.
 > **규칙은 맞았고 이유가 틀렸다.**
 >
-> **자리는 `Work_Task/phase_NN.md` 다**(§3.12.3) — Feature 안에서 «끝나는» 것은 Phase 다.
+> **자리는 `feature_task/phase_NN.md` 다**(§3.12.3) — Feature 안에서 «끝나는» 것은 Phase 다.
 > **검사 `D8`** 이 이 자리를 본다(체계 §4.6) — `D2` 는 «빠진 것» 만 세어 못 잡았다.
 >
 > **경위와 실측** — [ADR-DS-0005](Decisions/ADR-DS-0005_work_docs_no_sizing.md) §2 ·
@@ -149,13 +149,13 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 > 완료된 계획서·walkthrough 가 *"규모 「중」(§3.7.3)"* 이라 적은 것은 **그때의 판정 사실**이다(`[21]`).
 > 절 번호는 그대로 두었으므로 링크는 살아 있다 — 다만 **가리키는 규격이 바뀌었다.**
 
-#### 3.7.4 `Works/implementation_plan.md` 예시
+#### 3.7.4 `Works/work_plan.md` 예시
 
 > **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md#37-works)
 
-#### 3.7.5 `Works/Work_Task.md` 예시
+#### 3.7.5 `Works/work_task.md` 예시
 
-> **작성예시**: [issue 진척(`Work_Task.md`) — 누적형](../documentation_system/templates.md#37-works)
+> **작성예시**: [issue 진척(`work_task.md`) — 누적형](../documentation_system/templates.md#37-works)
 
 > 위 예시에서 **결함 4건의 내용이 없다**는 점이 핵심이다. 여기는 "했다/안 했다"만 적는다.
 
@@ -376,7 +376,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 | 설치·동기화·workflow **절차 전문** | `documents/Guide/` |
 | 요구 · `boundary`(*"무엇은 하지 않는다"*) | `MRS/` 또는 `SyRS/` |
 | 설계 근거·버린 대안 | `Decisions/` |
-| 아키텍처·스키마 | `System_Design/` |
+| 아키텍처·스키마 | `SDD/` |
 | 프로젝트 불변식·규약 | 각 프로젝트 자동 로드 파일(`CLAUDE.md` 등) |
 
 > **왜 이렇게 좁히나 — 이 문서는 검사망 밖이다.**
@@ -413,10 +413,10 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 | 걸 수 있는 것 | 왜 |
 |---|---|
-| `Works/<issue>/Work_Task.md` | **issue 가 종료된다**(§3.7.7) |
-| `Implementation/…/Work_Task/phase_NN.md` | **Phase 가 닫힌다**(§3.7.7 · §3.12.3) |
+| `Works/<issue>/work_task.md` | **issue 가 종료된다**(§3.7.7) |
+| `Implementation/…/feature_task/phase_NN.md` | **Phase 가 닫힌다**(§3.7.7 · §3.12.3) |
 
-**Unit·Feature 의 `Work_Task.md` 진입점은 걸지 않는다.**
+**Unit·Feature 의 `feature_task.md` 진입점은 걸지 않는다.**
 그것은 하위 Phase 를 비추는 **색인**이라 마감 시점이 없고, `status` 가 늘 `draft` 다.
 한번 들어오면 나가지 않는다.
 
@@ -517,17 +517,17 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 > **선례**: [`Works/project_task_split/`](../Works/project_task_split/work_plan.md)
 > — 429줄 71.6k → 196줄 29.2k · 항목 129개를 4개 파일로.
 
-#### 3.12.3 `Work_Task` 를 Phase 별로 나눈다 (이 문서 v8.38)
+#### 3.12.3 `feature_task` 를 Phase 별로 나눈다 (이 문서 v8.38)
 
 **§3.12.2 와 같은 축이다** — 한 문서가 **누적으로** 커졌다.
 다른 점은 **나누는 단위**와 **전수 적용**뿐이다.
 
 | 항목 | 값 |
 |------|-----|
-| 대상 | **`Implementation/` 의 `Work_Task.md`.** `Works/` 는 제외 — 종료되므로 자라지 않는다 |
-| 자리 | `<Feature>/Work_Task/phase_NN.md` — 번호는 **Phase 번호를 옮긴 것**.<br>🔴 **한글 slug 를 붙이지 않는다** — `검사 W10` 이 파일명 영문을 요구한다. 골격만 `phase_01_skeleton.md` 다 |
+| 대상 | **`Implementation/` 의 `feature_task`.** `Works/` 는 제외 — 종료되므로 자라지 않는다 |
+| 자리 | `<Feature>/feature_task/phase_NN.md` — 번호는 **Phase 번호를 옮긴 것**.<br>🔴 **한글 slug 를 붙이지 않는다** — `검사 W10` 이 파일명 영문을 요구한다. 골격만 `phase_01_skeleton.md` 다 |
 | 경계 | **Phase 개별.** 🔴 구간으로 묶지 않는다 |
-| 진입점 | `Work_Task.md` — 머리글 + **Phase 색인**(번호 · 제목 · **상태**) |
+| 진입점 | `feature_task.md` — 머리글 + **Phase 색인**(번호 · 제목 · **상태**) |
 | 적용 | **전수.** Phase 수·크기와 **무관하다** |
 
 > **왜 개별인가 — §3.12.2 는 구간인데 여기는 다르다.**
@@ -535,7 +535,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 > Phase 는 **하나가 이미 한 화면**이라 묶으면 다시 커진다.
 
 > **왜 전수인가 — 임계값을 두면 작은 쪽이 «본보기» 가 된다.**
-> 다음에 만드는 `Work_Task` 가 옛 모양을 흉내 내어 태어난다.
+> 다음에 만드는 진척서가 옛 모양을 흉내 내어 태어난다.
 > `doc-work` 이 v7.23 에서 **「규모 3단계 판정」을 없앤 것**과 같은 근거다 —
 > *"판단이 필요한 규칙은 적용할 시점에 떠오르지 않는다."*
 
@@ -543,7 +543,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 
 | 무엇 | 값 |
 |---|---|
-| 파일 | `Work_Task/phase_01_skeleton.md` · `status: skeleton` + 경고 배너 |
+| 파일 | `feature_task/phase_01_skeleton.md` · `status: skeleton` + 경고 배너 |
 | 왜 빈 폴더가 아닌가 | **골격 파일이 내용이다** — 체계 §4.6.1 의 규격을 지킨다 |
 | 채워지면 | **그 파일이 Phase 1 이 된다.** 새 파일을 만들지 않는다 |
 
@@ -570,13 +570,13 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 documents/Project_Task.md                            "프로젝트가 어디까지 왔나"
    ▲  기능 단위 · 시간순 이력 + 예정 · 한 줄 + 링크
    │  ← 완료 시 한 줄만 / 현재 현황은 status_impl 집계
-<Feature>/Work_Task.md  또는  Works/<issue>/Work_Task.md   "이것이 어디까지 됐나"
+<Feature>/feature_task.md 또는 Works/<issue>/work_task.md  "이것이 어디까지 됐나"
    ▲  세부 단계 체크리스트 · 차단 요소 · 다음 단계
-implementation_plan.md                               "어떤 순서로 만들고 무엇으로 확인하나"
+feature_plan.md 또는 work_plan.md                    "어떤 순서로 만들고 무엇으로 확인하나"
 ```
 
 > **`Work` 는 작업 일반을 뜻한다 — `Works/` 폴더가 아니다.**
-> `Work_Task.md` 는 `Works/<issue>/` 뿐 아니라 **`Implementation/<Unit>/<Feature>/` 에도** 놓인다.
+> 진척서는 `Works/<issue>/`(`work_task.md`) 뿐 아니라 **`Implementation/<Unit>/<Feature>/`(`feature_task`) 에도** 놓인다.
 > 둘은 같은 층이다(§3.13 표) — 하나는 비기능 작업, 하나는 기능 구현일 뿐이다.
 
 > **이름이 층을 말하도록 지었다.** 예전에는 `Task.md`(프로젝트) ↔ `task.md`(작업)로
@@ -585,7 +585,7 @@ implementation_plan.md                               "어떤 순서로 만들고
 
 **두 `Task` 는 다른 질문에 답한다.** 갱신 주기가 10배쯤 다르다.
 
-| 내용 | `Work_Task.md` | `Project_Task.md` |
+| 내용 | 진척서(`work_task`·`feature_task`) | `Project_Task.md` |
 |------|:---:|:---:|
 | 세부 단계 체크박스 | ✅ | ❌ |
 | 차단 요소 | ✅ 원인·해결책까지 | ✅ **있다/없다만** |
@@ -596,7 +596,7 @@ implementation_plan.md                               "어떤 순서로 만들고
 
 | 정보 | 정본 | 파생 |
 |------|------|------|
-| 기능별 **진행 상태** | `Work_Task.md` 의 `status_impl` | `Project_Task.md` 현황 표 |
+| 기능별 **진행 상태** | `feature_task` 의 `status_impl` | `Project_Task.md` 현황 표 |
 | **완료 이력** | `Project_Task.md` — 나눴으면 **`Project_Task/`**(§3.12.2) | — |
 | **예정(다음 할 일)** | **`Project_Task.md`** | 세션 런북 등은 **링크만**(체계 §1.4) |
 
@@ -609,15 +609,15 @@ implementation_plan.md                               "어떤 순서로 만들고
 | 증상 | 실제 |
 |------|------|
 | *"프로젝트 진척이 안 보인다"* | 완료 항목은 **"완료" 표로 옮겨진다.** "진행 중"만 보면 없는 것처럼 보인다 |
-| *"내용이 너무 없다"* | `Project_Task.md` 는 **한 줄 + 링크**가 규칙이다. 세부는 링크한 `Work_Task.md` 가 갖는다 |
+| *"내용이 너무 없다"* | `Project_Task.md` 는 **한 줄 + 링크**가 규칙이다. 세부는 링크한 진척서가 갖는다 |
 
-**`Project_Task.md` 의 "진행 중" 항목은 반드시 해당 `Work_Task.md` 를 링크한다.**
+**`Project_Task.md` 의 "진행 중" 항목은 반드시 해당 «닫히는 단위» 를 링크한다.**
 그래야 한 줄에서 세부로 내려갈 길이 생긴다.
 
 #### 3.13.2 흡수된 Unit 이 있을 때 — `module_task.md` (이 문서 v8.51 · 이름은 이 문서 v8.60)
 
 **새 층이 아니다.** `module_task.md` 는 top `Project_Task` 의 **발췌본**이고,
-`Work_Task` 와 `Project_Task` 사이가 아니라 **`Project_Task` 와 같은 층의 부분집합**이다.
+진척서와 `Project_Task` 사이가 아니라 **`Project_Task` 와 같은 층의 부분집합**이다.
 그래서 위 3층 구조는 **그대로**다.
 
 **왜 링크가 아니라 옮겨 적나** — `git subtree push` 는 **prefix 안만** 가져간다(체계 §1.2).
@@ -636,7 +636,7 @@ sub 가 자기 몫을 알려면 **그 안에 실물이 있어야 한다.**
 **흐름은 네 단계다.**
 
 ```text
-Project_Task(등록) → Work_Task(종료) → Project_Task(갱신) → module_task(갱신)
+Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_task(갱신)
                                                               ▲ 완료 등재 «직후»
 ```
 

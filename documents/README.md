@@ -9,7 +9,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system/README.md) §1.1) |
-| **채택 범위** | **`OCD`**(v7.22 조건부 — 2026-08-09 조건 충족)·`SyRS`·`System_Design`·`Integration_Test`(조건부) + **`Implementation/`**(v7.19 조건부 개방 — 산출물 Unit `Skills`·`Deploy` · v7.22) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
+| **채택 범위** | **`OCD`**(v7.22 조건부 — 2026-08-09 조건 충족)·`SyRS`·`SDD`·`Integration_Test`(조건부) + **`Implementation/`**(v7.19 조건부 개방 — 산출물 Unit `Skills`·`Deploy` · v7.22) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
 | **제외** | `MRS/`(시장이 없다) · `OCD/`(**조건부** — 아직 필요가 없어 안 만들었다 · 체계 v7.22)<br>~~`Implementation/`~~ → 🟢 **2026-08-01 채택** — 종전 근거 *"그 자리는 `Works/` 가 맡는다"* 는 **반증됐다**(감시 장치는 종료되지 않고 계속 고쳐진다 · 체계 v7.19) |
 
 > **찾지 말고 아래 경로를 직접 연다.** 문서는 지도이고 **코드가 영토**다 —
@@ -40,15 +40,15 @@ status: reviewed
 |------|------|
 | 운용 개념 — 역할·시나리오·경계 | `OCD/OCD.md` |
 | 시스템 요구·`boundary` | `SyRS/SyRS.md` |
-| 현재 아키텍처 | `System_Design/typed_manifest_design.md` |
+| 현재 아키텍처 | `SDD/typed_manifest_design.md` |
 | 배포 시험 항목 | `Integration_Test/Integration_Test.md` |
 | 완료 이력·예정 | `Project_Task.md` — **완료 이력은 `Project_Task/` 아카이브**(체계 §3.12.2) |
 | 용어 | `glossary.md` |
 | **명령어 사용법** | 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
 | **설치·동기화·검증 절차** | **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다(체계 §3.11.2) |
 | **`boundary`**(*"무엇은 하지 않는다"*) | **`SyRS/SyRS.md` §3** (SR-20~26) — 루트 README·Guide 는 링크만 |
-| **배포 매트릭스** | **`System_Design/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
-| **적용기 구조**(4단계·규약 3층·마커 2종) | **`System_Design/typed_manifest_design.md` §13** |
+| **배포 매트릭스** | **`SDD/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
+| **적용기 구조**(4단계·규약 3층·마커 2종) | **`SDD/typed_manifest_design.md` §13** |
 | **왜** 프로필은 배포가 아니라 «적용» 인가 | **저장소 `profiles/README.md`** — 설계 문서는 **링크만** 건다 |
 | **설계 결정·버린 대안** | **`Decisions/`** — SDD 에 쓰지 않는다(체계 §3.3) |
 | **마이그레이션 절차**(도구 3종을 어떤 순서로) | **`Guide/doc_migration.md`** — 규칙은 체계 §10, **어느 문서를 어디로**는 그 프로젝트의 계획서(§10.5) |
@@ -80,11 +80,11 @@ documents/
 │
 ├─ OCD/OCD.md                    [갱신] 운용 개념 — 사슬의 꼭대기
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구
-├─ System_Design/                [갱신] 아키텍처 — SDD_Top(진입점) + 설계 4개
-├─ Implementation/<Unit>/<기능>/  계획[갱신] · Work_Task[누적] — Skills · Deploy · rule_monitoring · documentation_system
+├─ SDD/                [갱신] 아키텍처 — SDD_Top(진입점) + 설계 4개
+├─ Implementation/<Unit>/<기능>/  계획[갱신] · feature_task[누적] — Skills · Deploy · rule_monitoring · documentation_system
 ├─ Integration_Test/             계획[갱신] + results/<날짜>[박제]
 │
-├─ Works/<issue>/                계획[갱신→박제] · Work_Task[누적] · walkthrough[박제]
+├─ Works/<issue>/                계획[갱신→박제] · work_task[누적] · walkthrough[박제]
 ├─ Decisions/NNNN_<slug>.md      [박제] ADR
 ├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
 ├─ Guide/                        [갱신] 절차 정본 — install · workflow · verify · doc_migration
@@ -112,9 +112,9 @@ documents/
 **추적성 사슬** (도구형 — **`OCD` 가 꼭대기** · 2026-08-09~):
 
 ```text
-Works/<issue>/implementation_plan.md
+Works/<issue>/work_plan.md
    ▲ 상위 링크
-System_Design/typed_manifest_design.md
+SDD/typed_manifest_design.md
    ▲
 SyRS/SyRS.md
    ▲

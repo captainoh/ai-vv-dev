@@ -255,7 +255,7 @@ class TestClosingNotice(unittest.TestCase):
 
     def test_closed_status_speaks(self):
         with TempRepo() as r:
-            f = self._doc(r.root, "documents/Works/a/Work_Task.md")
+            f = self._doc(r.root, "documents/Works/a/work_task.md")
             self.assertTrue(H.is_closing(f))
 
     def test_walkthrough_speaks_regardless_of_status(self):

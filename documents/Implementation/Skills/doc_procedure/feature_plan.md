@@ -120,6 +120,11 @@ skills/
 
 ## 변경이력
 
+- **2026-08-16 (5차)** — **skill 5건을 새 이름으로**([Phase 8](feature_task/phase_08.md)).
+  **자리가 둘인 곳은 둘 다 적었다** — `진척서(work_task·feature_task)` 처럼.
+  한쪽만 적으면 다른 자리에서 **틀린 지시**가 된다.
+  🔴 **배포는 남아 있다** — `install/sync_all.ps1` 은 사용자가 실행한다.
+
 - **2026-08-16 (4차)** — **문서 종류에 맞춘 개명**([Phase 8](feature_task/phase_08.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
   skill 5건이 **새 파일 이름을 말하게 한다** — 🔴 **아직 하지 않았다**(3단).
   개명이 저장소 셋에서 다 끝나기 전에 새 이름을 말하면

@@ -354,7 +354,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
 class FoldedWorkTask(unittest.TestCase):
-    """`Work_Task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §3.12.3 (v8.38).
+    """`feature_task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §3.12.3 (v8.38).
 
     🔴 조건이 «파일 이름» 으로 걸려 있으면 분할 순간 규칙이 **조용히 죽는다.**
        경보가 없으므로 죽은 줄도 모른다.
@@ -440,7 +440,7 @@ class CheckerToSkill(unittest.TestCase):
 class PhaseToFeaturePlan(unittest.TestCase):
     """`phase-to-feature-plan` — Phase 를 더하면 그 Feature 계획서를 보라 (2026-08-15).
 
-    🔴 **침묵 쪽이 판정선이다.** `Works/*/Work_Task.md` 에서 발화하면
+    🔴 **침묵 쪽이 판정선이다.** `Works/*/work_task.md` 에서 발화하면
        그쪽에는 Feature 계획서가 없어 지적이 전부 노이즈가 되고, 곧 무시된다(체계 §6).
 
     계기: `doc_checker` 의 Phase 17개 중 계획서가 아는 것이 **7개**였다
@@ -471,7 +471,7 @@ class PhaseToFeaturePlan(unittest.TestCase):
         """
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/Works/x/Work_Task.md", "# 진척\n- [x] 끝\n")
+            r.write("documents/Works/x/work_task.md", "# 진척\n- [x] 끝\n")
             self.assertNotIn(self.RULE, r.fired(),
                              "Works 진척에서 깨어났다 — 트리거가 너무 넓다")
 

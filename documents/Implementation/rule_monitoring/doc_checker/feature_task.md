@@ -45,5 +45,5 @@ status: draft
 | 87 | [검사 `D8` — `Implementation` 의 완료 보고 ✅ (2026-08-15)](feature_task/phase_87.md) | 🟢 |
 | 88 | [`project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)](feature_task/phase_88.md) | 🟢 |
 | 89 | [`검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)](feature_task/phase_89.md) | 🟢 |
-| 90 | [개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟡 (2026-08-16~)](feature_task/phase_90.md) | 🟡 |
+| 90 | [개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟢 (2026-08-16)](feature_task/phase_90.md) | 🟢 |
 

@@ -190,8 +190,7 @@ UPFRONT_TYPES = {"plan", "syrs", "sdd"}
 
 def is_upfront_doc(path: str) -> bool:
     """«앞 문서화» 문서인가 — 이름 규칙이 먼저고, 아니면 frontmatter 의 type 을 본다(SDD §3.3)."""
-    # 개명 과도기 — 계획서의 세 이름을 다 받는다 (Phase 90).
-    if path.endswith(("implementation_plan.md", "feature_plan.md", "work_plan.md")):
+    if path.endswith(("feature_plan.md", "work_plan.md")):
         return True
     if not path.endswith(".md"):
         return False

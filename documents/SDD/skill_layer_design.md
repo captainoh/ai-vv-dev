@@ -22,7 +22,7 @@ source:
 > **이 문서가 없어서 스킬을 키울 자리가 없었다.** 2026-08-01 실측 —
 > 스킬 9개를 만든 작업이 전부 `Works/`(박제)에 있었고,
 > 그래서 `doc-verify` 를 고친 기록이 **감시 층 폴더에 얹혔다.**
-> 체계 **v7.22** 가 그 진단으로 나왔다(체계 §1.1 조건 2 — `Implementation/` 은 `System_Design` 짝을 요구한다).
+> 체계 **v7.22** 가 그 진단으로 나왔다(체계 §1.1 조건 2 — `Implementation/` 은 `SDD` 짝을 요구한다).
 
 ---
 
@@ -240,4 +240,4 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 | 묶음 | 함께 바뀌는 스킬끼리 묶은 단위. `Implementation/Skills/<묶음>/` 의 단위다 |
 | 파생본 | 정본을 베껴 만든 사본. 정본이 바뀌면 조용히 갈라진다 |
 | SSOT | 한 사실의 유일한 원본. 나머지는 링크만 건다 |
-| 짝 조건 | `Implementation/` 을 만들려면 `System_Design` 자리도 함께 만들어야 한다(§1.1) |
+| 짝 조건 | `Implementation/` 을 만들려면 `SDD` 자리도 함께 만들어야 한다(§1.1) |

@@ -18,7 +18,7 @@ status: skeleton
 |------|------|
 | **작업** | 구현 계획서: manual.md 문서 내 코드 불일치 수정 |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
-| **계획** | [implementation_plan](work_plan.md) |
+| **계획** | [work_plan](work_plan.md) |
 
 ---
 

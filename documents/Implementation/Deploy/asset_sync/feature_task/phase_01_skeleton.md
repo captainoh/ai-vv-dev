@@ -18,7 +18,7 @@ status: skeleton
 | 항목 | 내용 |
 |------|------|
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
-| **계획 정본** | [implementation_plan](../feature_plan.md) |
+| **계획 정본** | [feature_plan](../feature_plan.md) |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
 
 ---

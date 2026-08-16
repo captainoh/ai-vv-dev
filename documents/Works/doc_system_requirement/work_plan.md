@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **목적** | 저장소의 가장 큰 산출물이 **`SyRS` 어디에도 없다.** 그 결손을 메운다 |
 | **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) §0·§1·§3·§5 · 저장소 루트 `README.md` |
-| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

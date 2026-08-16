@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **목적** | 문서 체계가 지키려는 것 중 **둘이 원칙 목록에 없다** — 근거 선언과 기록 |
 | **변경 대상** | [`SDD` 문서 체계 설계](../../SDD/documentation_system_design.md) §1 |
-| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

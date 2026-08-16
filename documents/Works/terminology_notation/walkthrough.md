@@ -18,7 +18,7 @@ status: skeleton
 |------|------|
 | **작업** | 뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획 |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
-| **계획** | [implementation_plan](work_plan.md) |
+| **계획** | [work_plan](work_plan.md) |
 
 ---
 

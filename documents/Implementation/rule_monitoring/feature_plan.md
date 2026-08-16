@@ -21,7 +21,7 @@ source:
 | **범위** | Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기) + **검사기 3종** + **출력 형식 지표**. §2<br>🔴 **`H6` 는 2026-08-04 에 폐기** — `SR-33` 을 `H3` 발화에 흡수했다([SDD](../../SDD/rule_monitoring_design.md) §3.3)<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건)<br>🔴 **2026-08-04 에 「이 층 «자신» 의 회귀 시험」이 범위에 들어왔다**(`tests/` · Phase 41).<br>착수 때는 없던 항목이다 — **감시하는 기계가 감시받지 않는다**는 것이 드러나 넓혔다 |
 | **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md) — 2026-07-31 측정(박제) |
 | **규모** | **대** — 도입이 **10단계**로 늘었고 각 단계 사이에 관찰 기간이 들어간다(§6 · §6.1~§6.3) |
-| **상위** | [`System_Design/rule_monitoring_design`](../../SDD/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
+| **상위** | [`../../SDD/rule_monitoring_design.md`](../../SDD/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
 | **선행 관계** | [`Project_Task.md`](../../Project_Task.md) **예정 8번**(`session-handoff` skill 신설 검토)과 **같은 문제를 다룬다** — §3 판단 4 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -74,7 +74,7 @@ source:
 | `manifest.yaml` | hook·agent 등록 필요 여부 | [Guide/workflow §5.1](../../Guide/workflow.md) 이 정본 |
 | `install/sync_all.ps1` | **영향 없음(예상)** | plugin 은 directory 소스 라이브라 install 대상이 아니다 — 1단계에서 실검증 |
 | `documents/Reference/claude_structure.md` | hook 실측이 추가되면 갱신 | 4단계 이후 |
-| [`System_Design/rule_monitoring_design`](../../SDD/rule_monitoring_design.md) **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
+| [`../../SDD/rule_monitoring_design.md`](../../SDD/rule_monitoring_design.md) **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
 | `skills/doc-verify/SKILL.md` | 절차에 「문서 루트를 전수로 돈다」 한 줄 | 9단계 |
 | `documents/Guide/verify.md` · `skills/doc-work/SKILL.md` | 검사 명령이 적혀 있으면 | 9단계에서 확인 |
 | 체계 **§1.2** | **검사·수정 범위 정책**이 없다 — 판단 10 을 규격으로 올린다 | 9단계 |

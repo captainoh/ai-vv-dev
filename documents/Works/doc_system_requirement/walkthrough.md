@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`Work_Task`](work_task.md) |
+| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | `SR-50`·`SR-51` 신설 · 루트 `README` 「세 가지 기능」 · 상태 **🟡** |
 

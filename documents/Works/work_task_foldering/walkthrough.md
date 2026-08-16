@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`Work_Task`](work_task.md) |
+| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | **14 → 75 파일** · `hooks` 진입점 **65 → 2.9 KB** · 유실 **0** |
 

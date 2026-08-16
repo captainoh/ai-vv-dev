@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/skill_layer_design`](../../../SDD/skill_layer_design.md) §2 「저장소 운용」 |
+| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md) §2 「저장소 운용」 |
 | **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **진척** | [feature_task.md](feature_task.md) |

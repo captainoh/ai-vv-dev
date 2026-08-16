@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **목적** | 체계가 자릿수를 정하지 않는다. **계열 이름**만 정하고 폭은 프로젝트가 고른다 |
 | **변경 대상** | 체계 §3.2·§3.2.1(**v8.34**) · `templates` · 변경 로그 |
-| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

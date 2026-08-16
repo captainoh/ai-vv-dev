@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/skill_layer_design`](../../../SDD/skill_layer_design.md) §2 — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
+| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md) §2 — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
 | **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` — **함께 바뀌는 네 스킬** |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md) (2026-07-29 완료) |

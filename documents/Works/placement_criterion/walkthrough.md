@@ -18,7 +18,7 @@ status: skeleton
 |------|------|
 | **작업** | 배치 판별을 «유형» 에서 «산출물» 로 옮긴다 |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
-| **계획** | [implementation_plan](work_plan.md) |
+| **계획** | [work_plan](work_plan.md) |
 
 ---
 

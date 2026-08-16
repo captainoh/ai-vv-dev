@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/typed_manifest_design`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
+| **상위** | [`../../../SDD/typed_manifest_design.md`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
 | **대상** | `install/install.ps1` · `install/sync_all.ps1` — **함께 움직이는 둘** |
 | **수명주기** | **[갱신]** — 배포 층이 살아 있는 동안 |
 | **만든 경위(박제)** | [`Works/memory_rename`](../../../Works/memory_rename/work_plan.md) · [`Works/stale_cleanup`](../../../Works/stale_cleanup/walkthrough.md) · [`Works/mcp_integration`](../../../Works/mcp_integration/work_plan.md) |

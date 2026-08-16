@@ -20,7 +20,7 @@ status: closed
 ### 1.1 이월된 「181줄」이 실물과 맞지 않았다
 
 이 작업은 세 문서에 **「체계 §3·§4 의 근거 181줄 추출」** 로 적혀 있었다 —
-[`doc_system_split/Work_Task.md`](../doc_system_split/work_task.md) ·
+[`../doc_system_split/work_task.md`](../doc_system_split/work_task.md) ·
 [`doc_system_split/walkthrough.md`](../doc_system_split/walkthrough.md) ·
 [`doc_system_relocate/walkthrough.md`](../doc_system_relocate/walkthrough.md).
 

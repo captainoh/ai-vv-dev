@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **작업** | 변경 계약 `phase-to-feature-plan` 신설 · `doc_checker` 계획서 §9 |
 | **결과** | 검사기 코드 **0줄** · 시험 3건 · 계획서 3건 정비 |
-| **계획** | [implementation_plan](work_plan.md) · 수치는 [`Analysis`](../../Analysis/feature_plan_coverage.md) |
+| **계획** | [work_plan](work_plan.md) · 수치는 [`Analysis`](../../Analysis/feature_plan_coverage.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 중요한 것** · 🟢 **통과**
 

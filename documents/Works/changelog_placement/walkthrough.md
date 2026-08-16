@@ -18,7 +18,7 @@ status: skeleton
 |------|------|
 | **작업** | 변경이력을 문서 «끝» 으로 옮긴다 |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
-| **계획** | [implementation_plan](work_plan.md) |
+| **계획** | [work_plan](work_plan.md) |
 
 ---
 

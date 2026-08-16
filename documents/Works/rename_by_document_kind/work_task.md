@@ -22,15 +22,15 @@ status: draft
 - [x] **B** 계약 관용 → [`relation_checkers` Phase 85](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_85.md)
 - [x] 검증 **V2** — 세 저장소가 **전부** 통과 · **V3** 회귀 시험 314건
 
-## 2단 — 개명 🟡
+## 2단 — 개명 🟢
 
 - [x] **D** `ai_agent_skills/documents` — 파일 158 · 폴더 15 · 링크 1,137
 - [x] **E1** `triangle_game` **top** — 파일 62 · 폴더 10 · 링크 353
 - [x] **E2** `triangle_game` **prefix 둘** — 파일 4 · 폴더 2
 - [x] **F** `md_to_video` — 파일 37 · 폴더 3 · 링크 88
 - [x] 교차 저장소·`session_handoff` 링크 — 손으로 **10건**
-- [ ] `pull` 로 분기 확인 — **push-back 앞에 온다**
-- [ ] **E3** push-back — `supabase2` · `firebase_proj` · **V7**(split)
+- [x] `pull` 로 분기 확인 — 원격 둘이 **각 1커밋** 앞서 있었다(충돌 3건)
+- [x] **E3** push-back — `supabase2` `4803cdc` · `firebase_proj` `7b739fa` · **V7 통과**
 - [x] 검증 **V1**(`검사 E3` 0건 · 세 저장소) · **V5**(rename 64+13건) · **V9**(세 루트)
 
 ## 3단 — 회수
@@ -44,6 +44,21 @@ status: draft
 ---
 
 ## 진척 기록
+
+- **2026-08-16 (6차)** — **2단을 닫았다** — push-back 둘이 나갔다.
+  `supabase2` `a63b368→4803cdc` · `firebase_proj` `ef4d2c6→7b739fa` · `origin/main2` `8212336→5aa1c66`.
+
+  | 무엇 | 결과 |
+  |---|---|
+  | `pull` 분기 | 원격 둘이 **각 1커밋** 앞섬 — 지난 왕복의 병합 커밋 |
+  | 충돌 | `backend` 2 · `hosting` 1 — **전부 우리 개명 대 저쪽 옛 이름**. 우리 쪽을 취했다 |
+  | **되살아난 옛 파일** | `Unit_Task.md` 둘이 병합으로 **다시 생겼다** — 지웠다 |
+  | **V7** | 🟢 `{System_Design => SDD}` · `{Unit_Task.md => module_task.md}` — **rename 으로** 나갔다 |
+  | fast-forward | 🟢 원격 tip 이 split 의 조상 — 강제 밀어넣기 없음 |
+
+  **라벨 보수가 두 번 더 필요했다** — 앞선 보수기가 세 갈래를 놓쳤다:
+  **subtree 루트**(3) · **경로형 라벨**(37) · **이름만 쓴 라벨**(62) · 문장형(7).
+  🔴 **`subtree pull` 이 그것을 드러냈다** — 저쪽 옛 이름과 충돌해야 눈에 띄었다.
 
 - **2026-08-16 (5차)** — **개명이 결함 셋을 드러냈다.** 셋 다 개명이 만든 것이 아니라
   **개명이 없었으면 안 보였을** 것이다.

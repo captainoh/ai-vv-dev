@@ -11,7 +11,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/skill_layer_design`](../../../SDD/skill_layer_design.md) §2 |
+| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md) §2 |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
 | **수명주기** | **[갱신]** — 이 스킬이 살아 있는 동안 |
 | **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md) |

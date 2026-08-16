@@ -18,7 +18,7 @@ status: skeleton
 |------|------|
 | **작업** | 문서 정합성 감사 — 2026-07-30 세션 전체 대조 |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
-| **계획** | [implementation_plan](work_plan.md) |
+| **계획** | [work_plan](work_plan.md) |
 
 ---
 

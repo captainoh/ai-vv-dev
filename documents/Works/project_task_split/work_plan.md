@@ -127,7 +127,7 @@ cap 초과 3문서 중 열람 빈도가 가장 높은 것이 이것이다.
   규칙은 그대로이고 **대상만 옮겨 가는 것**이라 검사도 함께 옮긴다
 
 **Phase 1 의 산출은 이 폴더가 아니라 `doc_checker` Feature 진척에 적는다** —
-[`Implementation/rule_monitoring/doc_checker/Work_Task.md`](../../Implementation/rule_monitoring/doc_checker/feature_task.md).
+[`../../Implementation/rule_monitoring/doc_checker/feature_task.md`](../../Implementation/rule_monitoring/doc_checker/feature_task.md).
 폴더 인식 헬퍼는 **이 작업이 끝난 뒤에도 계속 사는 기능**이고,
 검사 `W10`(69차)·`W11`(71차)이 같은 자리에 기록된 선례가 있다.
 **여기에만 적으면 나중에 *"`doc_checker` 가 왜 폴더를 읽나"* 를 그 진척서에서 찾지 못한다.**

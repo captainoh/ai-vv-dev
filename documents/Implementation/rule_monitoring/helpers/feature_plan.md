@@ -61,6 +61,11 @@ source:
 
 ## 변경이력
 
+- **2026-08-16 (2차)** — **`type_from_path` 가 회수된 값을 만들고 있었다**([Phase 04](feature_task/phase_04.md)).
+  폴더로 유도해 `plan`·`log`·`report` 를 내놓았다 — 같은 날 회수된 값이다.
+  🔴 **한 번 돌리면 방금 붙인 732건이 옛 값으로 되돌아간다.**
+  `hook H3` 가 환기하고 `doc-trace` 가 찾았다 — **같은 규격을 두 파일이 각자 구현**하던 대가다.
+
 - **2026-08-16** — **`normalize_frontmatter` 의 `status` 집합화**([Phase 03](feature_task/phase_03.md)).
   `withdrawn` 을 걷고 값 판정을 **원소마다** 로 바꿨다 —
   통째로 비교하면 규격이 허용한 `[closed, corrected]` 를 **본문으로 옮겨 버린다.**

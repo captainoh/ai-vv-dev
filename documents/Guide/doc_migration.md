@@ -48,7 +48,9 @@ source:
 
 ### 왜 (1) 이 (2) 보다 먼저인가
 
-**`type` 은 옮겨 간 폴더가 정한다.** `Reference/`→`reference` · `Decisions/`→`decision`.
+**`type` 은 «파일 이름» 이 정한다**(체계 §4.2.0 · `v8.58`) — `work_plan.md`→`work_plan`.
+이름이 규격에 없으면 **폴더가 받는다** — `Reference/`→`reference` · `Decisions/`→`decision`.
+**3종 밖 산출물은 기계가 고르지 않는다** — `reference` 냐 `analysis` 냐는 내용을 읽어야 갈린다.
 frontmatter 가 없는 문서는 `type` 을 정할 근거가 **폴더밖에 없다.**
 옮기기 전에 정규화하면 그 근거가 없어 손으로 74번 정해야 한다.
 

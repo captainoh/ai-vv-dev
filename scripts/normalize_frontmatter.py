@@ -124,34 +124,47 @@ def find_git_root(start):
     return None
 
 
+BY_NAME = {
+    "Project_Task.md": "project_task", "module_task.md": "module_task",
+    "README.md": "moc", "glossary.md": "glossary", "metrics.md": "metrics",
+    "feature_plan.md": "feature_plan", "work_plan.md": "work_plan",
+    "feature_task.md": "feature_task", "work_task.md": "work_task",
+    "walkthrough.md": "walkthrough", "98_glossary.md": "glossary",
+}
+BY_TOP = {
+    "Decisions": "decision", "Analysis": "analysis", "Reference": "reference",
+    "Guide": "guide", "SDD": "sdd",
+}
+
+
 def type_from_path(rel):
-    """🔴 type 은 «옮겨 간 폴더» 가 정한다 — 추측하지 않는다(체계 §2)."""
+    """🔴 type 은 «파일 이름» 이 정한다 — 폴더가 아니다 (체계 §4.2.0 · v8.58).
+
+    종전에는 폴더로 유도해 `plan`·`log`·`report` 를 내놓았다.
+    그 넷은 2026-08-16 에 **회수됐다**(예정 51) — 고치지 않았다면 이 도구를 한 번
+    돌리는 것으로 **방금 붙인 값이 통째로 옛 값으로 되돌아간다.**
+    부착 작업이 코드 «한 곳» 만 보고 끝났으면 못 봤을 자리다.
+
+    🔴 «모르면 None» 이다 — 3종 밖 산출물은 reference·analysis 로 갈리는데
+       그 판정은 **내용을 읽어야** 한다(요구 SR-28). 기계가 고르지 않는다.
+    """
     parts = rel.replace("\\", "/").split("/")
     name = parts[-1]
     top = parts[0] if len(parts) > 1 else ""
-    if name == "Project_Task.md":
-        return "log"
-    if name == "README.md":
-        return "moc"
-    if name in ("glossary.md", "metrics.md"):
-        return "reference"
-    if name in ("work_task.md", "feature_task.md", "module_task.md"):
-        return "log"
-    if name == "walkthrough.md":
-        # 🔴 Works/ 만이다. Implementation/ 은 log·plan 만 허용한다(검사 L1)
-        return "report" if top == "Works" else "plan"
-    if top == "Decisions":
-        return "decision"
-    if top == "Analysis":
-        return "analysis"
-    if top == "Reference":
-        return "reference"
-    if top == "Guide":
-        return "guide"
-    if top == "SDD":
-        return "sdd"
-    if top in ("Implementation", "Works"):
-        return "plan"
+    if name in BY_NAME:
+        return BY_NAME[name]
+    if name == "CHANGELOG.md":
+        return "changelog"
+    if "Changelog" in parts:
+        return "changelog_entry"
+    if re.match(r"^phase_\d+", name) and "feature_task" in parts:
+        return "phase"
+    # 「폴더가 된 문서」의 규칙 파일 — `00_notation.md` 류(체계 §3.14).
+    #   🔴 이름이 폴더를 이긴다. 안 그러면 `SDD/rule_monitoring/*` 10건이 `sdd` 로 되돌아간다.
+    if re.match(r"^\d\d[a-z]?_", name) and len(parts) > 2:
+        return "rule_file"
+    if top in BY_TOP:
+        return BY_TOP[top]
     if top == "Integration_Test":
         return "test_result" if "results" in parts else "test"
     if top in ("MRS", "OCD", "SyRS"):

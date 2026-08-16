@@ -1,6 +1,6 @@
 {
   "documents/Guide/doc_migration.md": {
-    "scripts/normalize_frontmatter.py": "16ed2f871634f8cf39f038b5ce8dc02054fedf32a5fddeb4f4d6e545e1dcc64e",
+    "scripts/normalize_frontmatter.py": "9ab0076474dc670961cbf7dd0282df38b4e6138de23ccd93eb62e00d7231de5f",
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7",
     "scripts/check_docs.py": "d9dac0c315d50857fe41afbb15533c626e37325f90aace2a14a376355d9e486a"
   },
@@ -157,7 +157,7 @@
     "scripts/check_docs.py": "d9dac0c315d50857fe41afbb15533c626e37325f90aace2a14a376355d9e486a"
   },
   "documents/SDD/rule_monitoring/06_helper.md": {
-    "scripts/normalize_frontmatter.py": "16ed2f871634f8cf39f038b5ce8dc02054fedf32a5fddeb4f4d6e545e1dcc64e",
+    "scripts/normalize_frontmatter.py": "9ab0076474dc670961cbf7dd0282df38b4e6138de23ccd93eb62e00d7231de5f",
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7"
   },
   "documents/SDD/skill_layer_design.md": {

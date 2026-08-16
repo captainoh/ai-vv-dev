@@ -23,6 +23,7 @@ status: draft
 | 1 | [Feature 를 열었다 ✅ (2026-08-09)](feature_task/phase_01.md) | 🟢 |
 | 2 | [체계 §3.3 규격에 맞췄다 ✅ (2026-08-09)](feature_task/phase_02.md) | 🟢 |
 | 3 | [`normalize_frontmatter` 의 `status` 집합화 🟢 (2026-08-16)](feature_task/phase_03.md) | 🟢 |
+| 4 | [`type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)](feature_task/phase_04.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

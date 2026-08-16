@@ -14,6 +14,8 @@ status: reviewed
 
 ---
 
+- **2026-08-16 (163차)** **여덟 건을 오늘 작업이 만들었다** — 16개 파일 전수 정독 후 13건 보수(`v8.61`): 🔴 **용어 요약표가 변경이력 구역 «안»에 들어가 있었다**(11건) — `v8.59` 가 정의한 「특수 구역」의 모양이다 · `updated:` **11건** 미갱신(어느 검사도 안 잡는다) · §5.2 `Project_Task` 행이 같은 표 안에서 모순 · **전부 «일괄 편집»에서 났다** → [Phase 92](../Implementation/documentation_system/Work_Task/phase_92.md)
+
 - **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/Work_Task/phase_91.md)
 
 - **2026-08-16 (161차)** **축이 「폴더」였던 것이 원인이다** — `v8.56` 정정(`v8.57` · 사용자 지적): 「진행 중」 행은 **닫히는 단위**를 건다 — `Works/…/Work_Task.md` 또는 `Work_Task/phase_NN.md` · 🔴 **규칙만 고쳤으면 감시가 0인 채였다** — `검사 W11` 이 `endswith("Work_Task.md")` 로 걸러 Phase 링크를 안 봤다 · **결과(그 행을 내린 것)는 유지된다** → [경위](../Works/running_section_link_target/walkthrough.md)

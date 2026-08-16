@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-15
+updated: 2026-08-16
 status: reviewed
 ---
 
@@ -20,8 +20,8 @@ status: reviewed
 ```text
 documents/
 ├─ README.md                    [갱신]  문서 Map(MoC) — 🔴 저장소 루트 README 와 다른 것 (§3.11.2)
-├─ Project_Task.md              [누적]  프로젝트 전체 이력·예정 (§3.12)
-├─ Project_Task/              «누적 구역» 은 «언제나» 여기로 (§3.12.2 · v8.58)
+├─ Project_Task.md              [갱신]  진행 중·예정·완료 «색인» (§3.12)
+├─ Project_Task/                        «누적 구역» 은 «언제나» 여기로 (§3.12.2 · v8.58)
 │   ├─ completed_<시작>_<끝>.md  [누적]  차수 구간별 아카이브
 │   └─ CHANGELOG.md            [누적]  이 문서를 어떻게 고쳤나 (§3.12.1)
 ├─ metrics.md                   [갱신]  자주 바뀌는 수치 — 생성기가 작성
@@ -72,5 +72,8 @@ documents/
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§2` 로 검색한다.
 변경 하나 = 파일 하나이며 실물은 [`Changelog/`](Changelog/) 안에 있다.
 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다(체계 §4.3).
-> **용어**: [용어 요약표](98_glossary.md) 가 정본이다(작업 원칙 `[17]` · SSOT).
 
+## 용어 요약표
+
+**정본은 [용어 요약표](98_glossary.md) 다**(작업 원칙 `[17]` · 체계 §4.3 SSOT).
+이 파일에만 나오는 말이 생기면 여기 표로 적고, 공통 낱말은 정본으로 보낸다.

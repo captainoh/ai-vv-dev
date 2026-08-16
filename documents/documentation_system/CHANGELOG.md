@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-08-14
+updated: 2026-08-16
 status: reviewed
 ---
 
@@ -11,6 +11,7 @@ status: reviewed
 | **진입점** | [체계 문서맵](README.md) |
 | **본문** | 각 변경은 [`Changelog/`](Changelog/) 안에 **한 파일**이다 |
 | **성격** | 색인은 **`type: changelog_index`**(갱신 · 생성물 · v8.18 · v8.58 개명), 각 로그는 **`changelog_entry`**(박제) |
+| **이행 전** | 🔴 이 파일의 frontmatter 는 아직 **`type: index`** 다 — 부착은 `Project_Task` **예정 51**(체계 §4.2.0) |
 | **절별 이력** | `grep '체계 §4' Changelog/` — 히트 하나가 변경 하나다 |
 
 > **절별 이력 파일은 만들지 않는다.** 항목의 **84%가 2개 이상 절에 걸쳐** 복제가 생긴다.
@@ -24,7 +25,8 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
-| 2026-08-16 | `v8.60` | [`v8.58`·`v8.59` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.60_propagation_repair.md) | 체계 §4.2.0 · §5.2 · §3.14 · §4.6 예시 · §2 · §3.0 · §11 |
+| 2026-08-16 | `v8.61` | [전수 정독이 찾은 13건을 보수했다](Changelog/change_log_2026-08-16_v8.61_full_read_repair.md) | 규칙 파일 **13개** 말미 · 체계 §5.2 · §4.2.4 · §3.0 · §2 · `98_glossary` · `CHANGELOG` |
+| 2026-08-16 | `v8.60` | [`v8.58`·`v8.59` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.60_propagation_repair.md) | 체계 §4.1.1 · §4.2.0 · §4.2.1 · §4.2.2 · §4.2.3 · §4.2.4 · §5.2 · §3.14 · §4.6 예시 · §2 · §3.0 · §11 · `templates.md` |
 | 2026-08-16 | `v8.59` | [「특수 구역」을 정의하고 구역을 두 층으로 나눴다](Changelog/change_log_2026-08-16_v8.59_zone_two_layers.md) | 체계 §5.2 · §4.2.4 이름 · `98_glossary.md` |
 | 2026-08-16 | `v8.58` | [`type` 을 문서 종류로, `status` 를 축으로 갈랐다](Changelog/change_log_2026-08-16_v8.58_type_by_document_kind.md) | 체계 §4.2 · **§4.2.0 신설** · §4.2.1 · §4.2.2 · **§4.2.3·§4.2.4 신설** · §4.1.1 · §5.2 · `templates.md` |
 | 2026-08-16 | `v8.57` | [`§1 진행 중` 의 축을 「닫히는가」로 바로잡았다](Changelog/change_log_2026-08-16_v8.57_running_section_link_target.md) | 체계 §3.12.1 — `Project_Task` 「진행 중」 행의 링크 대상 |

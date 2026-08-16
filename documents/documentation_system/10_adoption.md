@@ -154,6 +154,10 @@ documents/Analysis/ · Reference/ · Guide/    분석(박제) · 조회용 · �
 
 ---
 
-> **이 절의 변경 이력**: [`CHANGELOG.md`](CHANGELOG.md) 에서 `§10` 로 검색한다.
+## 변경이력
+
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§10` 로 검색한다.
+변경 하나 = 파일 하나이며 실물은 [`Changelog/`](Changelog/) 안에 있다.
+🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다(체계 §4.3).
 > **용어**: [용어 요약표](98_glossary.md) 가 정본이다(작업 원칙 `[17]` · SSOT).
 

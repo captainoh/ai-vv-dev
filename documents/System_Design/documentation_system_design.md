@@ -14,7 +14,6 @@ source:
 |------|------|
 | **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 **`SR-50`**·**`SR-52`** |
 | **하위** | [`Implementation/documentation_system`](../Implementation/documentation_system/implementation_plan.md) |
-| **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md) — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |
 

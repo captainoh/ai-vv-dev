@@ -112,14 +112,14 @@ status: reviewed
 |------|:---:|---|
 | `MRS`·`OCD`·`SyRS` | 갱신 | **철회 항목 = 박제** — 항목 상태 `withdrawn` 을 달고 지우지 않는다(체계 §3.1).<br>🔴 **frontmatter 값이 아니다**(§4.2.1 · v8.58) |
 | `SDD_Top`·`SDD_sub` | 갱신 | — |
-| `Implementation/…/implementation_plan.md` | 갱신 | **「요구의 원천」이 된 구역 = 박제**(v8.21) — 아래 |
-| `Implementation/…/Work_Task.md` | 누적 | 머리글 표가 담는 것 — **현재 상태 · 다음 작업 · 차단 요소**(수명주기는 위 규칙) |
-| **`Work_Task/phase_NN.md`** | **갱신 → 닫히면 박제** | `status: closed` 가 가른다(체계 §3.12.3 · `type: phase`).<br>🔴 **v8.58 에 이 행을 만들었다** — **132건**인데 이 표에 자리가 없었다 |
+| `Implementation/…/feature_plan.md` | 갱신 | **「요구의 원천」이 된 구역 = 박제**(v8.21) — 아래 |
+| `Implementation/…/feature_task.md` | 누적 | 머리글 표가 담는 것 — **현재 상태 · 다음 작업 · 차단 요소**(수명주기는 위 규칙) |
+| **`feature_task/phase_NN.md`** | **갱신 → 닫히면 박제** | `status: closed` 가 가른다(체계 §3.12.3 · `type: phase`).<br>🔴 **v8.58 에 이 행을 만들었다** — **132건**인데 이 표에 자리가 없었다 |
 | `Integration_Test/Integration_Test.md` | 갱신 | — |
 | `Integration_Test/results/<날짜>.md` | 박제 | — |
-| `Works/…/implementation_plan.md` (진행 중) | 갱신 | — |
-| `Works/…/implementation_plan.md` (**종료 후**) | 박제 | **「결과」 절 = 종료 시 1회 추가**(체계 §3.7.3)<br>「종료」가 **언제인가**는 체계 §3.7.7 이 정한다 |
-| `Works/…/Work_Task.md` | 누적 | — |
+| `Works/…/work_plan.md` (진행 중) | 갱신 | — |
+| `Works/…/work_plan.md` (**종료 후**) | 박제 | **「결과」 절 = 종료 시 1회 추가**(체계 §3.7.3)<br>「종료」가 **언제인가**는 체계 §3.7.7 이 정한다 |
+| `Works/…/work_task.md` | 누적 | — |
 | `Works/…/walkthrough.md` | 박제 | — |
 | `Decisions/NNNN_<slug>.md` | 박제 | 폴더가 된 문서 안에서는 `ADR-DS-NNNN_<slug>.md`(체계 §3.14) |
 | `<문서>/CHANGELOG.md` — **색인** | 갱신(생성기) | **`type: changelog_index`**(v8.18 · v8.58 개명) · **형제 `Changelog/` 가 있을 때**. 손으로 고치지 않는다 |

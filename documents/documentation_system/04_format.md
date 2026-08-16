@@ -189,10 +189,11 @@ Part 2~. 본문
 
 | 값 | 어느 문서 | 본문 수명주기 |
 |---|---|:---:|
-| `impl_plan` | `Implementation/<Unit>/<Feature>/implementation_plan.md` | 갱신 |
-| `works_plan` | `Works/<issue>/implementation_plan.md` | 갱신 → 종료 시 **박제** |
-| `work_task` | `Work_Task.md` — 양쪽 다 | 누적 |
-| `phase` | `Work_Task/phase_NN.md`(체계 §3.12.3) | 갱신 → 닫히면 **박제** |
+| `feature_plan` | `Implementation/<Unit>/<Feature>/feature_plan.md` | 갱신 |
+| `feature_task` | `Implementation/<Unit>/<Feature>/feature_task.md` — **Phase 색인 진입점** | 누적 |
+| `phase` | `feature_task/phase_NN.md`(체계 §3.12.3) | 갱신 → 닫히면 **박제** |
+| `work_plan` | `Works/<issue>/work_plan.md` | 갱신 → 종료 시 **박제** |
+| `work_task` | `Works/<issue>/work_task.md` | 누적 |
 | `walkthrough` | `Works/<issue>/walkthrough.md` | 박제 |
 
 **task 3층**(체계 §3.13)
@@ -279,8 +280,8 @@ Part 2~. 본문
 
 | `type` | `closed` |
 |---|:---:|
-| `works_plan` · `work_task` · `phase` · `walkthrough` · `runbook` | ✅ **종료를 표시한다** |
-| `impl_plan` | ❌ **Feature 는 종료되지 않는다**(체계 §3.7.7) |
+| `work_plan` · `work_task` · `walkthrough` · `phase` · `runbook` | ✅ **종료를 표시한다** |
+| `feature_plan` · `feature_task` | ❌ **Feature 는 종료되지 않는다**(체계 §3.7.7) — 닫히는 것은 `phase` 다 |
 | 그 밖 전부 | ❌ 작업이 아니다 |
 
 > **종전에는 `closed` 가 수명주기까지 갈랐다** — `type: plan`·`runbook` 이 겸직이라
@@ -328,7 +329,7 @@ status: closed                   # 스칼라도 그대로 받는다
 
 | `type` | 전이 | 가르는 법 |
 |---|---|---|
-| `works_plan` | 갱신 → issue 종료 시 박제(체계 §3.7.1) | **`status: closed`** |
+| `work_plan` | 갱신 → issue 종료 시 박제(체계 §3.7.1) | **`status: closed`** |
 | `phase` | 갱신 → 그 Phase 가 닫히면 박제 | **`status: closed`** |
 | `runbook` | 갱신 → 다음 세션이 닫으면 박제(체계 §1.4) | **`status: closed`** |
 
@@ -338,9 +339,9 @@ status: closed                   # 스칼라도 그대로 받는다
 >
 > | 옛 예외 | 어떻게 사라졌나 |
 > |---|---|
-> | `type: plan` 이 두 자리를 겸함 | `impl_plan` · `works_plan` 으로 갈렸다 |
+> | `type: plan` 이 두 자리를 겸함 | `feature_plan` · `work_plan` 으로 갈렸다 |
 > | `glossary.md` 를 **파일명으로** 예외 처리 | `glossary` 값이 생겼다 |
-> | `type: log` 이 세 갈래 | `work_task`·`phase`·`changelog*`·`project_task` 로 갈렸다 |
+> | `type: log` 이 세 갈래 | `feature_task`·`work_task`·`phase`·`changelog*`·`project_task` 로 갈렸다 |
 >
 > **규칙이 준 만큼 검사기도 단순해진다** — 이름·자리로 되묻지 않고 **값 하나로 판정한다.**
 
@@ -350,7 +351,7 @@ status: closed                   # 스칼라도 그대로 받는다
 
 | `type` 계열 | 축 2 `closed` | 축 3 결정 상태 |
 |---|:---:|:---:|
-| `works_plan` · `work_task` · `phase` · `walkthrough` · `runbook` | ✅ | ❌ |
+| `work_plan` · `work_task` · `walkthrough` · `phase` · `runbook` | ✅ | ❌ |
 | `decision` | ❌ | ✅ |
 | 그 밖 전부 | ❌ | ❌ |
 
@@ -367,9 +368,9 @@ status: closed                   # 스칼라도 그대로 받는다
 
 | `type` 계열 | 머리글 표 | 변경이력 | 용어 요약표 |
 |---|:---:|:---:|:---:|
-| 사슬 문서 · `impl_plan` · `works_plan` | ✅ | ✅ | ✅ |
+| 사슬 문서 · `feature_plan` · `work_plan` | ✅ | ✅ | ✅ |
 | **`rule_file`** | ✅ **4행**(진입점 · 이 파일 · 용어 · 이 절의 변경 이력) | ✅ **색인 포인터**(아래) | 선택 |
-| `work_task` · `project_task` · `unit_task` | ✅ | ✅ | 선택 |
+| `feature_task` · `work_task` · `project_task` · `module_task` | ✅ | ✅ | 선택 |
 | `walkthrough` · `analysis` · `decision` | ✅ | ✅ | 선택 |
 | `phase` · `changelog_entry` | ✅ | **없다** | 선택 |
 | `changelog` · `changelog_index` | ✅ | **없다** | 선택 |

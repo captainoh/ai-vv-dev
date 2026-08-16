@@ -65,6 +65,26 @@ status: draft
 체계 문서 **7개**에서 바꿨다. `CHANGELOG.md` 의 옛 판 제목은 **그대로 둔다** —
 `v8.51`·`v8.52` 로그 파일 이름이 그것이고, **그때의 사실**이다.
 
+## 4.1 `type` 값 넷을 문서명에 맞췄다 (사용자 지적)
+
+**A안의 전제는 «이름 하나에 값 하나»** 인데 규격이 그것을 다 못 지키고 있었다.
+
+| 종전 | 지금 | 문서 |
+|---|---|---|
+| `impl_plan` | **`feature_plan`** | `feature_plan.md` |
+| `work_task`(양쪽 겸직) | **`feature_task`** | `feature_task.md` — Phase 색인 진입점 |
+| `works_plan` | **`work_plan`** | `work_plan.md` |
+| `work_task` | `work_task` | `work_task.md` — `Works/` 것만 |
+
+🔴 **`work_task` 가 아직 겸직이었다** — `Implementation/` 것과 `Works/` 것을 한 값으로 덮고 있었는데,
+앞엣것은 **Phase 색인 진입점**(생성 구역이 섞인다)이고 뒤엣것은 사람이 쓰는 진척이다.
+`v8.58` 이 놓친 마지막 겸직이다.
+
+**`works_plan` → `work_plan` 은 곁들여 맞췄다** — 파일이 `work_plan.md` 로 가기로 정해졌으므로
+값도 그 이름이어야 «이름으로 바로 대조» 가 성립한다.
+
+`phase` 의 자리도 `Work_Task/` → **`feature_task/`** 로 따라갔다.
+
 ## 5. 나머지 다섯
 
 | 무엇 | 고친 것 |

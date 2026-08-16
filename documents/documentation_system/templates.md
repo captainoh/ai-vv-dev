@@ -99,7 +99,7 @@ source:
 | 본문 요약 | **두지 않는다** — 사본이라 낡는다 |
 
 > **수명주기는 «본문을 따른다»** — 누적형에서만 **갱신**으로 갈라진다(체계 §5.2).
-> 그래서 `Work_Task.md` 는 본문이 누적인데도 *"현재 상태 · 다음 작업 · 차단 요소"* 를 고칠 수 있다.
+> 그래서 진척(`feature_task`·`work_task`)은 본문이 누적인데도 *"현재 상태 · 다음 작업 · 차단 요소"* 를 고칠 수 있다.
 > **박제 문서에서는 머리글 표도 박제다** — 로그의 「대상」 행과 ADR 의 「결정」 행이 그것이다.
 
 > **로그와 폴더 안 ADR** 의 머리글 표는 필수 행이 따로 있다(체계 §3.14) —
@@ -357,7 +357,7 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 
 ````markdown
 ---
-type: impl_plan
+type: feature_plan
 updated: 2026-07-27
 status: reviewed
 implements: [SR-02]
@@ -389,7 +389,7 @@ source: [lib/core/sync/retry_policy.dart]
 | 1 | FIFO 순서 유지 | 100건 투입 시 순서 동일 |
 ````
 
-## 3.5 Implementation Work_Task
+## 3.5 Implementation feature_task
 
 **Feature 진척 — 누적형 · 폴더다**(체계 §3.12.3 · v8.38)
 
@@ -399,8 +399,8 @@ source: [lib/core/sync/retry_policy.dart]
 
 ```text
 Implementation/Sync/RetryPolicy/
-├─ Work_Task.md              진입점 — 머리글 + Phase 색인(생성물)
-└─ Work_Task/
+├─ feature_task.md           진입점 — 머리글 + Phase 색인(생성물)
+└─ feature_task/
     ├─ phase_01.md
     └─ phase_02.md
 ```
@@ -410,7 +410,7 @@ Implementation/Sync/RetryPolicy/
 
 ````markdown
 ---
-type: work_task
+type: feature_task
 updated: 2026-07-27
 status: draft
 status_impl: in_progress      # not_started | in_progress | done_verified
@@ -428,11 +428,11 @@ implements: [SR-02]
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 1 | [대기열 스키마](Work_Task/phase_01.md) | 🟢 |
-| 2 | [지수 백오프](Work_Task/phase_02.md) | 🟡 |
+| 1 | [대기열 스키마](feature_task/phase_01.md) | 🟢 |
+| 2 | [지수 백오프](feature_task/phase_02.md) | 🟡 |
 ````
 
-**(2) Phase 파일** — `Work_Task/phase_NN.md`.
+**(2) Phase 파일** — `feature_task/phase_NN.md`.
 **파일명에 한글 slug 를 붙이지 않는다** — `검사 W10` 이 파일명 영문을 요구한다.
 
 ````markdown
@@ -459,7 +459,7 @@ status: closed
 |---|---|:--:|
 | 예정 · 진행중 · 완료 | `skeleton` · `draft` · `closed` | ⬜ 🟡 🟢 |
 
-> **아직 Phase 가 없는 Feature 도 형태를 맞춘다** — `Work_Task/phase_01_skeleton.md`
+> **아직 Phase 가 없는 Feature 도 형태를 맞춘다** — `feature_task/phase_01_skeleton.md`
 > 하나를 두고 `status: skeleton` + 경고 배너를 넣는다. **채워지면 그것이 Phase 1 이 된다.**
 
 ## 3.6 Integration_Test
@@ -522,7 +522,7 @@ verdict: partial              # pass | fail | partial
 
 ## 실패 분석 — IT-03
 대기열 flush 중 재시도로 **같은 항목이 두 번 전송**되었다.
-→ 후속: [Sync Queue 계획](../../Implementation/Sync/RetryPolicy/implementation_plan.md) 에 멱등 키 추가
+→ 후속: [Sync Queue 계획](../../Implementation/Sync/RetryPolicy/feature_plan.md) 에 멱등 키 추가
 
 > 이 문서는 **박제**다. 후속 조치로 해결되어도 이 결과는 고치지 않는다.
 ````
@@ -533,7 +533,7 @@ verdict: partial              # pass | fail | partial
 
 ````markdown
 ---
-type: works_plan
+type: work_plan
 updated: 2026-07-27
 status: draft
 ---
@@ -543,7 +543,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 없다 — **개발 절차·도구**에 관한 작업이다(체계 §4.9) |
-| **진척** | [Work_Task.md](Work_Task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 ## 1. 배경·목적          ← Implementation 계획서에는 없는 절
 배포 스크립트를 두 번 돌리면 백업이 매번 쌓이고 설정이 재작성되어,
@@ -576,7 +576,7 @@ status: draft
 전량 신설이므로 파일 삭제로 원복.
 ````
 
-**issue 진척(`Work_Task.md`) — 누적형**
+**issue 진척(`work_task.md`) — 누적형**
 
 ````markdown
 ---
@@ -798,7 +798,7 @@ status: reviewed
 | 요구 목록 | `MRS/MRS.md` |
 | 현재 설계 | `System_Design/SDD_Top.md` (+ `sub/`) |
 | 완료 이력 | `Project_Task.md` |
-| 기능별 진행 상태 | 각 `Implementation/**/Work_Task.md` frontmatter |
+| 기능별 진행 상태 | 각 `Implementation/**/feature_task.md` frontmatter |
 | 자주 바뀌는 수치 | `metrics.md`(생성기가 작성) |
 ````
 
@@ -822,14 +822,14 @@ status: reviewed
 
 ## 1. 현재 진행 중
 > **표만 둔다.** 날짜 목록은 §2 의 형태다 (체계 §3.12.1).
-> **링크는 «닫히는 단위» 다** — `Works/<issue>/Work_Task.md` 이거나
-> `Implementation/…/Work_Task/phase_NN.md`. Unit·Feature 의 `Work_Task.md` **진입점은 걸지 않는다**
+> **링크는 «닫히는 단위» 다** — `Works/<issue>/work_task.md` 이거나
+> `Implementation/…/feature_task/phase_NN.md`. Feature 의 `feature_task.md` **진입점은 걸지 않는다**
 > (체계 §3.12.1 · v8.57).
 
 | 작업 | 상태 | 링크 |
 |------|:---:|------|
-| 배포 스크립트 멱등성 | 진행 중 (2/3) | [진척](Works/idempotent_deploy/Work_Task.md) |
-| Sync / RetryPolicy 재시도 상한 | 진행 중 | [Phase 7](Implementation/Sync/RetryPolicy/Work_Task/phase_07.md) |
+| 배포 스크립트 멱등성 | 진행 중 (2/3) | [진척](Works/idempotent_deploy/work_task.md) |
+| Sync / RetryPolicy 재시도 상한 | 진행 중 | [Phase 7](Implementation/Sync/RetryPolicy/feature_task/phase_07.md) |
 
 ## 2. 예정 항목
 | 우선순위 | 항목 | 차단 요소 |
@@ -854,7 +854,7 @@ status: reviewed
 
 ````markdown
 - **2026-07-27** 배포 스크립트 멱등성 확보 → [walkthrough](../Works/idempotent_deploy/walkthrough.md)
-- **2026-07-20** Sync Queue 대기열 스키마 → [계획](../Implementation/Sync/RetryPolicy/implementation_plan.md)
+- **2026-07-20** Sync Queue 대기열 스키마 → [계획](../Implementation/Sync/RetryPolicy/feature_plan.md)
 - **2026-07-18** 캐시 무효화 조사 → [분석](../Analysis/cache_invalidation.md)
 ````
 
@@ -925,7 +925,7 @@ status: reviewed
 
 ````markdown
 ---
-type: unit_task
+type: module_task
 updated: 2026-08-08
 status: reviewed
 ---

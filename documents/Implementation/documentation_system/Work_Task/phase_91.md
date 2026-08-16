@@ -51,6 +51,19 @@ status: closed
 - [x] 11 — §3.0 사슬에 **Phase 가 빠졌다**
 - [x] 12 — §11 발췌에 `Project_Task.md` 가 없다
 
+### 13 — `type` 값 넷을 문서명에 맞췄다 (사용자 지적 · 후속)
+
+- [x] `impl_plan` → **`feature_plan`** · `works_plan` → **`work_plan`**
+- [x] `work_task` **분리** → `feature_task`(Implementation) + `work_task`(Works)
+- [x] `phase` 자리 `Work_Task/` → **`feature_task/`**
+- [x] `templates.md` 예시 **5곳** · 파일명 **12곳** · 절 제목 1곳
+- [x] §5.2 · §2 나무 · §3.0 · `검사 L1`·`L4` 예시 파급
+
+🔴 **`work_task` 가 아직 겸직이었다** — `Implementation/` 것(Phase 색인 진입점)과
+`Works/` 것(사람이 쓰는 진척)을 한 값이 덮고 있었다. **`v8.58` 이 놓친 마지막 겸직**이다.
+
+**대조 결과 — `type` 24개가 전부 문서 하나에 대응한다.**
+
 ### 곁들여 알게 된 것
 
 **12건 중 8건이 «같은 표를 두 문서가 나눠 갖는» 자리에서 나왔다** —

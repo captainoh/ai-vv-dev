@@ -39,17 +39,17 @@ documents/
 │   └─ sub/SDD_<Unit>.md               Unit 내부 설계                     🔴
 ├─ Implementation/                     (5) 구현      도구형도 조건부 (§1.1)
 │   └─ <Unit_Name>/<Feature_Name>/
-│       ├─ implementation_plan.md      [갱신] 계획·결정 — Feature 생애 동안  🔴
-│       ├─ Work_Task.md                [누적] 진척 진입점 — Phase 색인은 «생성물» (§3.12.3)
-│       └─ Work_Task/phase_NN.md       [갱신→박제] Phase 하나 · 닫히면 굳는다 (§3.12.3)
+│       ├─ feature_plan.md             [갱신] 계획·결정 — Feature 생애 동안  🔴
+│       ├─ feature_task.md             [누적] 진척 진입점 — Phase 색인은 «생성물» (§3.12.3)
+│       └─ feature_task/phase_NN.md    [갱신→박제] Phase 하나 · 닫히면 굳는다 (§3.12.3)
 ├─ Integration_Test/                   (6) 통합 시험      도구형·Unit형도 (§3.6.1)
 │   ├─ Integration_Test.md             [갱신] 계획
 │   └─ results/YYYY-MM-DD.md           [박제] 회차 결과
 │
 │  ── 비기능 작업 (모든 프로젝트) ───────────
 ├─ Works/<issue_name>/
-│   ├─ implementation_plan.md          [갱신→박제] issue 종료 시 굳는다     🔴
-│   ├─ Work_Task.md                    [누적]  항상 만든다 (§3.7.3)
+│   ├─ work_plan.md                    [갱신→박제] issue 종료 시 굳는다     🔴
+│   ├─ work_task.md                    [누적]  항상 만든다 (§3.7.3)
 │   └─ walkthrough.md                  [박제]  완료 보고
 │
 │  ── 성격별 (모든 프로젝트) ───────────────

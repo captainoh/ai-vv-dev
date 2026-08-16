@@ -70,6 +70,10 @@ source:
   체계 §3.14 가 변경이력 로그에 `status: closed` 를 달라고 했는데 `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다.
   🔴 **8건이 «두 표가 같은 집합을 나눠 갖는» 자리에서 나왔다** — 낱말이 아니라 **구조가 만든 결함**이라 되풀이된다.
   `metrics` 값 신설 · `rule_file`·`runbook`·`stub` 을 §5.2 에 · `Unit_Task` → `module_task`(규격 먼저).
+  **후속(사용자 지적)** — `type` 값 넷을 문서명에 맞췄다: `impl_plan`→`feature_plan` ·
+  `works_plan`→`work_plan` · `work_task` **분리**(`feature_task` + `work_task`).
+  🔴 **`work_task` 가 아직 겸직이었다** — Phase 색인 진입점과 사람이 쓰는 진척을 한 값이 덮었다.
+  **`type` 24개가 이제 전부 문서 하나에 대응한다.**
 
 - **2026-08-16 (6차)** — 🟡 **`type` 을 문서 종류로, `status` 를 축으로 갈랐다**
   (`v8.58` · [Phase 90](Work_Task/phase_90.md) · **사용자 검증 대기**).

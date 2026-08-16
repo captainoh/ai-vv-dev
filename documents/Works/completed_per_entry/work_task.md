@@ -1,0 +1,60 @@
+---
+type: log
+updated: 2026-08-16
+status: closed
+---
+
+# 완료 항목을 «파일 하나»로 — 진척
+
+| 항목 | 내용 |
+|------|------|
+| **계획서** | [`work_plan.md`](work_plan.md) |
+| **보고서** | [`walkthrough.md`](walkthrough.md) |
+| **성격** | **조율형** — 자리 다섯. 조율표는 계획서 §4 |
+
+> **이 문서가 쓰는 기호**(체계 §0.2): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
+
+---
+
+## 1단 — 규격과 type 🟢
+
+- [x] **A** 규격 → [`documentation_system` Phase 93](../../Implementation/documentation_system/feature_task/phase_93.md)
+- [x] **B(1단)** type 등재 · 구간 폴더 순회 → [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md)
+
+## 2단 — 생성기 🟢
+
+- [x] **C** `gen_module_task.py` → [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md)
+- [x] 검증 **V3**(`--check` 통과) · **V4**(감시 공백 없음 — **판정선**) · 시험 **9건 신설**
+
+## 3단 — 회수 🟢
+
+- [x] **B(3단)** `검사 D7` 폐기 — **네 곳에서 함께**
+- [x] **D** skill 3건 → [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md)
+- [x] 검증 **V5**(`검사 D3` 통과)
+
+## 4단 — 저장소 셋 🟢
+
+- [x] **E** `triangle_game`(10) · `md_to_video`(14) §3 분리 → `completed_000_early.md`
+- [x] `module_task` 둘 규격화 · 생성기 `--check` 통과
+- [ ] **push-back** — 다음 세션
+- [x] 검증 **V1**(`검사 E3` 0 · 세 저장소) · **V2**(낱말 유실 **0**) · **V6** · **V7**(327건)
+
+---
+
+## 진척 기록
+
+- **2026-08-16 (2차)** — **네 단을 다 밟았다.** push-back 만 남았다.
+
+  | 단 | 무엇 | 결과 |
+  |:--:|---|---|
+  | 1 | 규격 `v8.63` · `type` 둘 신설 | 24 → 26 |
+  | 2 | `gen_module_task.py` · `check_all` **9단계** | 시험 9건 |
+  | 3 | `검사 D7` 폐기 — **네 곳에서 함께** | `검사 D3` 통과 |
+  | 4 | 저장소 둘 분리 · `module_task` 둘 규격화 | 낱말 유실 **0** |
+
+  **`검사 L4` 가 옛 아카이브 6개를 짚었다** — 접두 판정을 넣자마자 `type: log` 가 드러났다.
+  「신규만」은 **분리**의 범위이고 `type` 은 이행 대상이라 6건을 함께 고쳤다.
+
+  **순서를 지켰다** — 생성기가 `check_all` 에 «들어간 뒤» `D7` 을 지웠다(검증 V4).
+
+- **2026-08-16** — 착수. 조율형 3종과 Phase 파일 넷을 세웠다.

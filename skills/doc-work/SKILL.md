@@ -203,7 +203,8 @@ version: 0.1.0
   방금 등재한 항목이 **`<unit>/documents/…` 를 링크하면** 그 Unit 의
   `module_task.md` §3 에 **한 줄로 옮긴다** — 링크는 **그 저장소 안 상대경로**로 바꾼다.
   **걸치는 작업은 조율표의 «행» 단위**로 옮긴다(항목 전체가 아니다).
-  **`검사 D7` 이 뒤늦게 잡지만 그때는 이미 커밋 뒤일 수 있다.**
+  **손으로 옮기지 않는다** — `gen_module_task.py` 가 옮긴다(체계 §3.13.2 · v8.63).
+  항목 파일의 `modules:` 가 판정하고, `check_all` **9단계**가 어긋남을 잡는다.
 
 ### 2.4 계획서 상태 전환
 
@@ -260,6 +261,7 @@ python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
 python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <작업공간>  # 7) 작업공간 축
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
+python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check            # 9) module 발췌
 ```
 
 **7 만 root 가 다르다** — `session_handoff/` 는 저장소 밖이다(체계 §1.4).
@@ -282,6 +284,7 @@ python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>      
 | 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
 | 7 | **작업공간 축** | `session_handoff/` — **저장소 밖**이다 | 재개 문서가 규격 밖으로 흘러도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |
+| 9 | **module 발췌** | 완료 항목이 그 module 로 **옮겨졌나**(체계 §3.13.2) | 그 저장소 단독에서 **진척이 조용히 빈다** |
 
 > **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,
 > 값을 하는 자리(**커밋 직전**)에 harness 이벤트가 없다. **여기서 부르는 것이 유일한 자리다.**
@@ -375,7 +378,6 @@ git diff -w --quiet <파일> && git checkout -- <파일>   # 공백만이면 되
 | **D5** 완료 등재에 경위 없음 | 산출물만 링크됐다 — **작업 문서를 함께 건다** | 폴더를 안 만들었으면 **그것부터**(체계 §3.7.3). 예외는 변경이력·ADR·`Analysis` |
 | **D4** `check_all` 단계 누락 | **두 skill 절 모두에** 적는다 | `doc-verify` §1 · 이 문서 §2.7. 🔴 **개수를 적지 않는다** — 「넷」이라 적어 둔 뒤 다섯째가 붙자 낡았다 |
 | **D6** 닫힌 예정 번호를 가리킨다 | 지시형이면 **고치고**, 역사 서술이면 **어디로 갔는지** 링크한다 | `Project_Task.md` **§1·§2 만** 본다 — §3 완료는 대상이 아니다(§2.3) |
-| **D7** Unit 발췌 누락 | 그 항목을 `<unit>/documents/module_task.md` §3 에 **한 줄로 옮긴다** | 완료 갱신의 마지막 단계다(체계 §3.13.2 규칙 4). 🔴 **Unit 이 없으면 돌지 않는다** |
 | **D8** Implementation 에 완료 보고 | `feature_task/phase_NN.md` 로 옮긴다 | Feature 는 종료되지 않는다(체계 §3.7.3). 🔴 **`Works/` 는 대상이 아니다** |
 
 > **이 표는 체계 §4.6 의 «전수» 와 일치해야 한다 (v7.17).**

@@ -597,6 +597,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-16 (16차)** — **항목 파일을 받고 `검사 D7` 을 폐기**했다
+  ([Phase 91](feature_task/phase_91.md) · [Phase 92](feature_task/phase_92.md)).
+  `gen_module_task.py` 를 신설해 `check_all` **9단계**에 넣었다 — 발췌가 생성물이 됐다.
+  🔴 **순서가 판정선이었다** — 생성기가 들어간 «뒤에» `D7` 을 지웠다. 먼저 지우면 감시 공백이 열린다.
+  **세 자리가 같은 전제를 따로 물었다** — `parent.name in TASK_DIRS` 가 구간 폴더에서 한꺼번에 틀렸고,
+  그중 `W4` 는 **침묵** 쪽으로 깨진다. `in_completed_archive()` 하나로 모았다.
+
 - **2026-08-16 (15차)** — **개명 «회수»**([Phase 90](feature_task/phase_90.md)).
   🔴 **회수는 «지우기» 가 아니라 «옮기기» 였다** — 옛 이름을 규격에서 빼면
   `검사 L4` 가 판정하지 않고 **통과**시켜 그 자리가 「검사 없는 자리」가 된다.

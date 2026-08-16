@@ -202,8 +202,14 @@ Part 2~. 본문
 
 | 값 | 어느 문서 | 본문 수명주기 |
 |---|---|:---:|
-| `project_task` | `Project_Task.md` · `Project_Task/completed_*.md` | **구역별**(§3.12.1) |
-| `module_task` | `module_task.md` · `module_task/completed_*.md` | 누적 |
+| `project_task` | `Project_Task.md` — **진입점** | **구역별**(§3.12.1) |
+| `module_task` | `module_task.md` — **진입점** | 누적 |
+| **`completed`** | `completed_<구간>.md` — 구간의 **항목 색인**(§3.12.2) | 누적 |
+| **`completed_entry`** | `completed_<구간>/entry_*.md` — **항목 하나 = 파일 하나** | 박제 |
+
+> **뒤의 둘은 `changelog` 계열을 그대로 본떴다**(아래 「변경이력」 표).
+> 같은 모양에 다른 이름을 지으면 **두 계열이 갈라진다.**
+> **이름 접두가 `type` 을 정한다** — `completed_*` 와 `entry_*` 가 갈려 경로를 안 본다.
 
 **사슬 문서**(체계 §2)
 
@@ -374,8 +380,8 @@ status: closed                   # 스칼라도 그대로 받는다
 | **`rule_file`** | ✅ **4행**(진입점 · 이 파일 · 용어 · 이 절의 변경 이력) | ✅ **색인 포인터**(아래) | 선택 |
 | `feature_task` · `work_task` · `project_task` · `module_task` | ✅ | ✅ | 선택 |
 | `walkthrough` · `analysis` · `decision` | ✅ | ✅ | 선택 |
-| `phase` · `changelog_entry` | ✅ | **없다** | 선택 |
-| `changelog` · `changelog_index` | ✅ | **없다** | 선택 |
+| `phase` · `changelog_entry` · **`completed_entry`** | ✅ | **없다** | 선택 |
+| `changelog` · `changelog_index` · **`completed`** | ✅ | **없다** | 선택 |
 | `moc` · `reference` · `guide` | ✅ | ✅ | 선택 |
 | `glossary` | ✅ | ✅ **갖는다**(v8.62) — 절 단위로 자라므로 이력이 값을 한다 | **자기가 정본** |
 | `metrics` | ✅ | **없다** — 매번 통째로 다시 쓴다(체계 §4.5) | **자기가 정본** |

@@ -1,5 +1,5 @@
 ---
-type: log
+type: completed
 updated: 2026-08-08
 status: reviewed
 ---

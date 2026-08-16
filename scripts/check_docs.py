@@ -89,6 +89,8 @@ VALID_TYPE = {
     "mrs", "ocd", "syrs", "sdd", "plan", "test", "test_result",
     "decision", "analysis", "reference", "guide", "log", "report",
     "runbook", "moc", "stub", "index",
+    # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.12.2 · v8.63)
+    "completed", "completed_entry",
 }
 
 # 모호 폭 문자 — 원문자류 (체계 §0.1)
@@ -109,6 +111,8 @@ TYPE_LIFECYCLE = {
     #   W2 같은 «기존 줄» 검사를 건너뛴다 — 매번 새로 쓰이는 파일인데도.
     "index": UPDATE,
     "decision": FROZEN, "analysis": FROZEN, "test_result": FROZEN, "report": FROZEN,
+    # 구간 색인은 «누적»(항목이 더해진다) · 항목 파일은 «박제»(그때의 사실이다)
+    "completed": APPEND, "completed_entry": FROZEN,
     # "plan"·"runbook" 은 문맥 의존 — status: closed 로 가른다 (아래 lifecycle)
     #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로
     #   갱신형이 됐다 — 닫힌 세션 handoff 가 박제로 판정되지 않았다 (2026-07-30 감사).
@@ -177,6 +181,14 @@ LEGACY_NAMES = {
 #    그 배치가 옳은가는 «다른 판단» 이다(체계는 Implementation 을 2종으로 규정한다).
 #    여기서는 좁게 간다(체계 §4.5.5) — 규격이 확정된 `Works/` 만 본다.
 FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
+
+# 접두 → 허용 type (L4). 🔴 «이름이 고정된» 것은 위 FILENAME_TYPES 가 맡는다.
+#   `entry_*` 는 slug 가 매번 달라 이름을 적을 수 없어 접두로 판정한다.
+#   순서가 있다 — `completed_` 가 `completed_entry` 를 삼키지 않도록 «긴 것부터» 본다.
+PREFIX_TYPES = {
+    "entry_": {"completed_entry"},
+    "completed_": {"completed"},
+}
 
 # 작업공간 단위 문서 (체계 §1.4) — 프로젝트의 documents/ 밖에 있다.
 #   `python check_docs.py --root <작업공간> --docs session_handoff` 로 따로 돌린다.
@@ -524,6 +536,16 @@ def check_filename_type(doc: Doc) -> list[Finding]:
     #    관용을 걷은 자리가 «검사 없는 자리» 로 바뀌어 옛 이름이 조용히 되살아난다.
     #    되살아나는 경로가 실재한다: `subtree pull` 이 하위 저장소의 옛 파일을
     #    «추가» 로 되돌려 놓는다(2026-08-16 실측 2건).
+    # 🔴 이름이 «고정» 이 아니라 «접두» 인 계열 (체계 §4.2.0 · v8.63).
+    #    `entry_<날짜>_<slug>.md` 는 slug 가 매번 달라 FILENAME_TYPES 로 못 적는다.
+    for pre, want in PREFIX_TYPES.items():
+        if doc.name.startswith(pre):
+            t = doc.frontmatter.get("type", "")
+            if not t or t == "stub" or t in want:
+                return []
+            return [Finding("L4", doc.rel, 1,
+                            f"이름이 `{pre}…` 인데 type 이 `{t}` 이다",
+                            f"이 접두는 `{' · '.join(sorted(want))}` 가 규격이다 — 체계 §4.2.0")]
     if doc.name in LEGACY_NAMES:
         return [Finding("L4", doc.rel, 1,
                         f"`{doc.name}` 은 폐기된 이름이다",
@@ -590,6 +612,16 @@ def check_placement(doc: Doc) -> list[Finding]:
 COMPLETED_SECTION = re.compile(r"^#{2,3}\s*\d*\.?\s*완료")
 
 
+def in_completed_archive(path: Path) -> bool:
+    """그 파일이 «완료 아카이브» 안에 있나 — 파일 전체가 완료 구역이다.
+
+    🔴 `parent.name` 으로 물으면 구간이 «폴더» 가 된 뒤 항목 파일을 놓친다
+       (체계 §3.12.2 · v8.63). 그때 `W4` 는 «침묵» 쪽으로 깨진다 —
+       완료 등재를 못 찾으면 종료된 issue 를 영영 짚지 않는다.
+    """
+    return any(part in TASK_DIRS for part in path.parts)
+
+
 def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     """W4 종료된 issue 인데 status 가 closed 가 아니다 (체계 §4.2.1).
 
@@ -613,7 +645,7 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
                 if done and len(h.group(1)) <= level:
                     done = False
             # 🔴 아카이브 파일은 «전체가» 완료 구역이다 — 진입점만 절 머리를 갖는다
-            if not done and task.parent.name not in TASK_DIRS:
+            if not done and not in_completed_archive(task):
                 continue
             for target in LINK.findall(line):
                 m = re.search(r"Works/([^/)]+)/", target)
@@ -670,6 +702,12 @@ def project_task_files(docs_dir: Path) -> list[Path]:
         d = docs_dir / folder
         if d.is_dir():
             out += sorted(p for p in d.glob("completed_*.md") if p.is_file())
+            # 🔴 구간이 «폴더» 가 된 뒤에는 항목이 그 안에 있다 (체계 §3.12.2 · v8.63).
+            #    안 보면 W4 가 완료 등재를 «못 찾아» 종료된 issue 를 영영 안 짚는다 —
+            #    경보가 느는 것이 아니라 «침묵» 쪽으로 깨지는 자리다.
+            out += sorted(p for sec in d.glob("completed_*")
+                          if sec.is_dir()
+                          for p in sec.glob("entry_*.md") if p.is_file())
     return out
 
 
@@ -868,43 +906,6 @@ def _link_target(path: Path, root: Path, target: str) -> str | None:
         return None
 
 
-def check_unit_projection(root: Path, docs_dir: Path,
-                          prefixes: "list[str] | None" = None) -> list[Finding]:
-    """D7 — top 완료 항목이 Unit 문서를 링크하는데 그 `module_task` 에 발췌가 없다.
-
-    체계 §3.13.2 규칙 4 의 이행이다. 마지막 단계(`Project_Task` → `module_task`)는
-    **사람이 손으로 옮기는 자리**라 빠져도 아무것도 깨지지 않는다 —
-    Unit 단독 저장소에서 **진척이 조용히 비는 것**이 유일한 증상이다.
-
-    🔴 «직접 링크» 만 본다. 조율표까지 따라가면 2단계 추적이 되어
-       표 파싱에 기대게 되고, 그것이 먼저 깨진다(`검사 D3` 가 겪은 함정).
-    """
-    pres = list(prefixes if prefixes is not None else subtree_prefixes(root))
-    pres = [p for p in pres if (root / p / "documents").is_dir()]
-    if not pres:
-        return []
-    done = {p: {r for f in _task_family(root / p / "documents")
-                for line in f.read_text(encoding="utf-8").splitlines()
-                if DATE_ITEM.match(line)
-                for t in LINK.findall(line)
-                if (r := _link_target(f, root, t))} for p in pres}
-    out: list[Finding] = []
-    for path in _task_family(docs_dir):
-        rel = str(path.relative_to(root)).replace("\\", "/")
-        for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if not DATE_ITEM.match(line):
-                continue
-            for t in LINK.findall(line):
-                r = _link_target(path, root, t)
-                pre = next((p for p in pres if r and r.startswith(p + "/")), None)
-                if pre and r not in done[pre]:
-                    out.append(Finding("D7", rel, i,
-                                       f"`{pre}` 문서를 링크하는데 그 module_task 에 발췌가 없다",
-                                       "완료 갱신의 마지막 단계가 빠졌다 (체계 §3.13.2 규칙 4)"))
-                    break
-    return out
-
-
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
     """진입점«들» + 완료 아카이브 (2026-08-15 · 체계 §3.13.2).
 
@@ -1016,7 +1017,7 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
     """
     out: list[Finding] = []
     for path in project_task_files(docs_dir):
-        if path.parent.name not in TASK_DIRS:
+        if not in_completed_archive(path):
             continue                                   # 진입점은 위에서 이미 봤다
         rel = str(path.relative_to(root)).replace("\\", "/")
         doc = load(path, root)
@@ -1579,7 +1580,8 @@ def _completed_zone(doc: Doc) -> list[bool]:
        놓치면 옛 항목이 면제를 잃어 R1·W2 경고가 한꺼번에 늘어난다.
     """
     flags = [False] * len(doc.lines)
-    if doc.path.parent.name in TASK_DIRS and doc.path.name.startswith("completed_"):
+    if in_completed_archive(doc.path) and doc.path.name.startswith(
+            ("completed_", "entry_")):
         return [True] * len(doc.lines)
     if doc.name not in TASK_FILES:
         return flags
@@ -1710,7 +1712,6 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
-    findings += check_unit_projection(root, docs_dir)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -1718,7 +1719,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8"]
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
@@ -1737,7 +1738,6 @@ CODE_DESC = {
     "D4": "check_all 단계가 skill 절에서 빠졌다",
     "D5": "완료 등재가 «경위» 를 가리키지 않는다",
     "D6": "닫힌 예정 번호를 가리킨다",
-    "D7": "Unit 을 링크한 완료 항목이 그 module_task 에 없다",
     "D8": "Implementation 에 완료 보고가 있다",
 }
 

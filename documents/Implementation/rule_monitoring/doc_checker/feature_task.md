@@ -46,4 +46,6 @@ status: draft
 | 88 | [`project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)](feature_task/phase_88.md) | 🟢 |
 | 89 | [`검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)](feature_task/phase_89.md) | 🟢 |
 | 90 | [개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟢 (2026-08-16)](feature_task/phase_90.md) | 🟢 |
+| 91 | [항목 파일을 검사가 본다 · `D7` 폐기 🟢 (2026-08-16)](feature_task/phase_91.md) | 🟢 |
+| 92 | [`gen_module_task.py` 신설 🟢 (2026-08-16)](feature_task/phase_92.md) | 🟢 |
 

@@ -1,5 +1,5 @@
 ---
-type: log
+type: completed
 updated: 2026-08-16
 status: reviewed
 ---
@@ -13,6 +13,8 @@ status: reviewed
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
+
+- **2026-08-16 (166차)** **완료 항목을 «파일 하나»로 · `module_task` 를 생성물로** — `type` 둘 신설(24→26) · `gen_module_task.py` + `check_all` **9단계** · 🔴 **`검사 D7` 폐기** — 「사람이 옮겼나」가 「생성물이 최신인가」로 바뀌었다 · 저장소 둘 §3 분리(낱말 유실 0) · 시험 **327** → [경위](../Works/completed_per_entry/walkthrough.md)
 
 - **2026-08-16 (165차)** **문서 종류에 맞춘 개명 — 저장소 셋** — 파일 **261** · 폴더 **30** · 링크 **1,578** · subtree 둘 **push-back** · 🔴 **회수는 «지우기» 가 아니라 «옮기기»** — 옛 이름을 빼면 `검사 L4` 가 침묵해 「검사 없는 자리」가 된다 · 개명이 결함 넷을 드러냈다 → [경위](../Works/rename_by_document_kind/walkthrough.md)
 

@@ -294,53 +294,11 @@ class TestProjectTaskFolder(unittest.TestCase):
             self.assertIn("W8", found)
 
 
-class TestUnitProjection(unittest.TestCase):
-    """D7 — top 완료 항목이 Unit 을 링크하는데 `module_task` 에 발췌가 없다.
-
-    체계 §3.13.2 규칙 4. 🔴 **경로 정규화가 이 검사의 전부다** —
-    top 은 `../unit/documents/…`, Unit 은 `Works/…` 로 같은 파일을 가리킨다.
-    문자열로 대조하면 **전건이 오탐**이 되어 검사가 곧 꺼진다.
-    """
-
-    TOP = ("## 3. 완료\n\n- **2026-08-15** 한 일 → "
-           "[보고](../unit/documents/Works/x/walkthrough.md)\n")
-
-    def _repo(self, r, unit_item: str):
-        r.doc("unit/documents/Works/x/walkthrough.md", "# x\n", type_="report")
-        r.doc("unit/documents/module_task.md", "## 3. 완료\n\n" + unit_item, type_="log")
-        r.doc("documents/Project_Task.md", self.TOP, type_="log")
-
-    def _run(self, r, pres):
-        return codes(C.check_unit_projection(r.root, r.root / "documents", pres))
-
-    def test_missing_projection_is_caught(self):
-        """정탐 — module_task 가 그 산출물을 가리키지 않는다."""
-        with TempRepo() as r:
-            self._repo(r, "- **2026-08-01** 다른 일 → [무관](Works/y/walkthrough.md)\n")
-            self.assertIn("D7", self._run(r, ["unit"]))
-
-    def test_relative_paths_normalize(self):
-        """🔴 오탐 방지 — 표기가 달라도 «같은 파일» 이면 통과한다."""
-        with TempRepo() as r:
-            self._repo(r, "- **2026-08-15** 한 일 → [보고](Works/x/walkthrough.md)\n")
-            self.assertNotIn("D7", self._run(r, ["unit"]),
-                             "경로 정규화가 안 된다 — 전건 오탐이 된다")
-
-    def test_no_subtree_is_silent(self):
-        """Unit 이 없으면 아무 말도 하지 않는다 — 이 저장소가 그 경우다."""
-        with TempRepo() as r:
-            self._repo(r, "")
-            self.assertEqual([], C.check_unit_projection(r.root, r.root / "documents", []))
-
-    def test_non_unit_link_is_ignored(self):
-        """top 자기 문서를 가리키는 링크는 대상이 아니다."""
-        with TempRepo() as r:
-            r.doc("documents/Works/z/walkthrough.md", "# z\n", type_="report")
-            r.doc("unit/documents/module_task.md", "## 3. 완료\n", type_="log")
-            r.doc("documents/Project_Task.md",
-                  "## 3. 완료\n\n- **2026-08-15** 한 일 → "
-                  "[보고](Works/z/walkthrough.md)\n", type_="log")
-            self.assertNotIn("D7", self._run(r, ["unit"]))
+# 🔴 `TestUnitProjection`(검사 D7)을 뺐다 (2026-08-16 · 체계 §3.13.2 v8.63).
+#    그 검사는 «사람이 옮겼나» 를 물었는데, 옮기는 일 자체를 생성기가 맡으면서
+#    물음이 «생성물이 최신인가» 로 바뀌었다 — 시험은 tests/test_gen_module_task.py 다.
+#    🔴 순서를 지켰다: 생성기가 check_all 9단계에 «들어간 뒤» 지웠다.
+#       먼저 지웠으면 그 사이 아무도 안 보는 창이 열린다.
 
 
 class TestUnitTaskAxis(unittest.TestCase):
@@ -1101,3 +1059,51 @@ class TestRenameWithdrawn(Base):
     def test_module_task_replaced_unit_task(self):
         self.assertIn("module_task.md", C.TASK_FILES)
         self.assertNotIn("Unit_Task.md", C.TASK_FILES)
+
+
+class TestCompletedEntry(Base):
+    """완료 항목이 «파일 하나» 일 때 (체계 §3.12.2 · v8.63).
+
+    🔴 **`W4` 는 「침묵」 쪽으로 깨진다** — 완료 등재를 못 찾으면 종료된 issue 를
+       영영 짚지 않는다. 그래서 「잡는다」쪽 시험을 반드시 함께 둔다.
+    """
+
+    ENTRY = ("documents/Project_Task/completed_151_180/"
+             "entry_2026-08-16_x.md")
+
+    def test_new_types_are_valid(self):
+        self.assertIn("completed", C.VALID_TYPE)
+        self.assertIn("completed_entry", C.VALID_TYPE)
+
+    def test_entry_file_takes_completed_entry(self):
+        self.assertNotIn("L4", self.find("본문\n", rel=self.ENTRY,
+                                         type_="completed_entry"))
+
+    def test_section_file_takes_completed(self):
+        self.assertNotIn("L4", self.find(
+            "본문\n", rel="documents/Project_Task/completed_151_180.md",
+            type_="completed"))
+
+    def test_entry_rejects_wrong_type(self):
+        """넓혔다고 아무 type 이나 받지 않는다 — 오탐의 반대쪽."""
+        self.assertIn("L4", self.find("본문\n", rel=self.ENTRY, type_="plan"))
+
+    # ── 🔴 침묵 쪽 — W4 가 구간 폴더 안의 등재를 찾아야 한다 ──
+    def test_w4_finds_entry_in_section_folder(self):
+        with TempRepo() as r:
+            r.doc("documents/Works/x/work_plan.md", "본문\n",
+                  type_="plan", status="draft")
+            r.doc("documents/Project_Task.md", "## 3. 완료\n", type_="log")
+            r.doc(self.ENTRY,
+                  "# 항목\n\n끝냈다 → [경위](../../Works/x/work_plan.md)\n",
+                  type_="completed_entry")
+            found = [f.code for f in C.run(r.root, "documents")]
+            self.assertIn("W4", found,
+                          "구간 폴더 안의 완료 등재를 W4 가 못 찾았다")
+
+    def test_task_files_walks_section_folders(self):
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md", "## 3. 완료\n", type_="log")
+            r.doc(self.ENTRY, "# 항목\n", type_="completed_entry")
+            got = {p.name for p in C.project_task_files(r.root / "documents")}
+            self.assertIn("entry_2026-08-16_x.md", got)

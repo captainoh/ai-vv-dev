@@ -876,7 +876,7 @@ status: reviewed
 
 ````markdown
 ---
-type: project_task
+type: module_task
 updated: 2026-08-16
 status: reviewed
 ---
@@ -937,7 +937,7 @@ status: reviewed
 
 ````markdown
 ---
-type: module_task
+type: completed
 updated: 2026-08-08
 status: reviewed
 ---
@@ -956,6 +956,59 @@ status: reviewed
 
 > **링크가 한 단계 깊어진다** — 진입점에서 `Works/…` 이던 것이 아카이브에서는 `../Works/…` 다.
 > **이미 `../` 로 시작하던 것은 두 단계**(`../../`)가 된다 — 일괄 치환이 그 하나를 놓친다.
+
+**새 구간부터는 «항목 하나 = 파일 하나» 다** (체계 §3.12.2 · 체계 v8.63)
+
+구간 파일은 **항목 색인**이 되고, 항목은 같은 이름의 **폴더** 안에 선다.
+
+````markdown
+---
+type: completed
+updated: 2026-08-16
+status: reviewed
+---
+
+# 완료 이력 — 151차 ~ 180차 · 항목 색인
+
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`Project_Task`](../Project_Task.md) — 구간 색인은 그 §3 |
+| **성격** | 여기는 **색인**이다. 항목 본문은 같은 이름의 폴더가 갖는다 |
+
+---
+
+| 차수 | 날짜 | 항목 | module |
+|---:|---|---|---|
+| 152 | 2026-08-16 | [퀴즈 스키마 정리](completed_151_180/entry_2026-08-16_quiz_schema.md) | backend |
+| 151 | 2026-08-16 | [문서 개명](completed_151_180/entry_2026-08-16_rename.md) | — |
+````
+
+**항목 파일 `completed_<구간>/entry_<날짜>_<slug>.md`**
+
+````markdown
+---
+type: completed_entry
+updated: 2026-08-16
+status: reviewed
+modules: [backend]
+---
+
+# 152차 — 퀴즈 테이블 스키마 정리 (2026-08-16)
+
+| 항목 | 내용 |
+|------|------|
+| **구간** | [151~180차](../completed_151_180.md) |
+| **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
+
+---
+
+RLS 정책을 뷰에서 테이블로 내렸다 · 마이그레이션 3건 · 로컬 검증 통과
+→ [경위](../../../Works/quizzes_table/walkthrough.md)
+````
+
+> **`modules:` 가 발췌를 정한다**(체계 §3.13.2) — 걸치면 여럿을 적고,
+> **없으면 top 전용**이라 발췌하지 않는다.
+> **옮기는 것은 사람이 아니라 `gen_module_task.py` 다.**
 
 ## 3.14 폴더가 된 문서
 

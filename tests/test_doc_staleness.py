@@ -165,5 +165,28 @@ class MultiRoot(unittest.TestCase):
                                                 as_json=False))
 
 
+class TestDirSourceIsNotSelfReferential(unittest.TestCase):
+    """근거가 «폴더» 이고 그 안에 기준선 파일이 있으면 영영 STALE 이 된다.
+
+    🔴 실측(2026-08-16 · triangle_game): `source: documents/` 인 문서 4건이
+       --update 를 돌려도 STALE 로 남았다. 기준선을 «그 폴더 안에» 쓰므로
+       쓰는 순간 폴더 해시가 바뀌어 방금 만든 기준선이 무효가 된다.
+       경보가 꺼지지 않으면 곧 무시된다(체계 §6).
+    """
+
+    DOC_DIR_SRC = (
+        "---\ntype: plan\nupdated: 2026-08-16\nstatus: draft\n"
+        "source:\n  - documents/\n---\n\n# x\n"
+    )
+
+    def test_dir_source_clears_after_update(self):
+        with Repo() as r:
+            r.doc.write_bytes(self.DOC_DIR_SRC.encode("utf-8"))
+            S.run(r.root, ["documents"], r.baseline, update=True, as_json=False)
+            self.assertEqual(0, S.run(r.root, ["documents"], r.baseline,
+                                      update=False, as_json=False),
+                             "기준선을 쓴 직후인데 STALE 이다 — 자기 참조다")
+
+
 if __name__ == "__main__":
     unittest.main()

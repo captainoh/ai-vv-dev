@@ -31,8 +31,19 @@ from pathlib import Path
 
 DOCS = "documents"
 IMPL = "Implementation"
-PHASE_DIR = "Work_Task"
-INDEX = "Work_Task.md"
+# 개명 과도기 — (Phase 폴더, 진입점) 짝을 둘 다 받는다 (Phase 90 · 체계 §4.2.0).
+#   🔴 짝으로 두는 이유: 폴더만 새 이름이고 진입점이 옛 이름인 «반쪽» 상태는
+#      개명 도중 실제로 생기며, 그때 색인이 조용히 안 만들어진다.
+PHASE_PAIRS = (("Work_Task", "Work_Task.md"), ("feature_task", "feature_task.md"))
+PHASE_DIR, INDEX = PHASE_PAIRS[0]
+
+
+def pair_of(doc):
+    """그 Feature 폴더가 «어느 이름 짝» 을 쓰나 — 과도기라 저장소마다 섞여 있다."""
+    for pd, ix in PHASE_PAIRS:
+        if (doc / pd).is_dir() and (doc / ix).is_file():
+            return pd, ix
+    return PHASE_PAIRS[0]
 
 # 표 위쪽(머리글·기호 정의)은 사람이 쓴다. 생성기는 «표 본문» 만 갈아 끼운다.
 TABLE_HEAD = "| # | Phase | 상태 |\n|--:|---|:--:|\n"
@@ -72,14 +83,19 @@ def find_targets(root: Path, only: str | None = None) -> list[Path]:
     base = root / DOCS / IMPL
     if not base.is_dir():
         return []
-    cands = [root / only] if only else sorted(
-        d.parent for d in base.rglob(PHASE_DIR) if d.is_dir())
-    return [d for d in cands if (d / PHASE_DIR).is_dir() and (d / INDEX).is_file()]
+    if only:
+        cands = [root / only]
+    else:
+        cands = sorted({d.parent for pd, _ in PHASE_PAIRS
+                        for d in base.rglob(pd) if d.is_dir()})
+    return [d for d in cands
+            if any((d / pd).is_dir() and (d / ix).is_file() for pd, ix in PHASE_PAIRS)]
 
 
 def build(doc: Path) -> str:
     rows = []
-    for f in sorted((doc / PHASE_DIR).glob("phase_*.md")):
+    pdir = pair_of(doc)[0]
+    for f in sorted((doc / pdir).glob("phase_*.md")):
         got = parse(f)
         if not got:
             print(f"  (skip) 파일명 형식을 못 읽음: {f.name}", file=sys.stderr)
@@ -89,7 +105,7 @@ def build(doc: Path) -> str:
     rows.sort()                      # Phase 번호 오름차순 — 시간 순서다
     out = [TABLE_HEAD]
     for num, title, mark, name in rows:
-        out.append(f"| {num} | [{title}]({PHASE_DIR}/{name}) | {mark} |\n")
+        out.append(f"| {num} | [{title}]({pdir}/{name}) | {mark} |\n")
     return "".join(out)
 
 
@@ -136,7 +152,7 @@ def main() -> int:
 
     stale, wrote = [], []
     for doc in targets:
-        idx = doc / INDEX
+        idx = doc / pair_of(doc)[1]
         # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — read_text 는 CRLF 를 LF 로 바꿔 읽어
         #    디스크가 CRLF 여도 "이미 최신" 으로 판정된다(gen_changelog_index 와 같은 함정).
         raw = idx.read_bytes()

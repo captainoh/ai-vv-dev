@@ -47,10 +47,14 @@ rules:
       files:
         - "documents/Works/*/Work_Task.md"
         - "documents/Implementation/**/Work_Task.md"
+        # 개명 과도기 — 새 이름도 같은 트리거다 (Phase 85 · 체계 §4.2.0)
+        - "documents/Works/*/work_task.md"
+        - "documents/Implementation/**/feature_task.md"
         # 🔴 Phase 파일도 본다 (v8.38 · 체계 §3.12.3). Work_Task 가 폴더로 나뉘면
         #    Phase 만 고치는 변경이 생기는데, 그때 진입점은 «색인이라» 안 바뀔 수 있다.
         #    이 줄이 없으면 규칙이 조용히 죽는다 — 경보 없이 대상을 잃는 자리다.
         - "documents/Implementation/**/Work_Task/*.md"
+        - "documents/Implementation/**/feature_task/*.md"
     then:
       - path: documents/Project_Task.md
         what: |
@@ -76,8 +80,10 @@ rules:
         # 🔴 Phase 파일«만» 본다. Works/*/Work_Task.md 는 파일 하나라 이 패턴에 안 걸린다 —
         #    그쪽에는 Feature 계획서가 없어 발화하면 전부 노이즈다.
         - "documents/Implementation/**/Work_Task/*.md"
+        - "documents/Implementation/**/feature_task/*.md"
     then:
-      - path: documents/Implementation/**/implementation_plan.md
+      # 개명 과도기 — 두 이름을 다 받는다(fnmatch 는 «또는» 을 못 쓴다 · Phase 85)
+      - path: documents/Implementation/**/*_plan.md
         what: |
           그 Feature 계획서가 이 Phase 를 «아는가».
           🔴 절을 새로 만들라는 뜻이 «아니다» — 앞 문서화가 조율형 Works/ 로 갔으면
@@ -124,6 +130,9 @@ rules:
       files:
         - "documents/Implementation/**/Work_Task.md"
         - "documents/Works/*/Work_Task.md"
+        # 개명 과도기 — 새 이름 (Phase 85)
+        - "documents/Implementation/**/feature_task.md"
+        - "documents/Works/*/work_task.md"
       # 🔴 아래 둘은 AND 다(엔진 evaluate()). 완료 표시와 요구 ID 가 «같은 변경» 에 함께 있어야 뜬다.
       #    symbols 는 원래 코드 심볼용 이름이나 구현이 단순 문자열 포함 검사라 여기 쓴다.
       #    이름과 쓰임이 어긋나는 오용이므로, 엔진에 all_of 가 생기면 그쪽으로 옮긴다.
@@ -166,7 +175,7 @@ rules:
       # 요구 «표» 가 바뀐 변경에만 반응한다 — 본문 문구나 변경이력만 손본 것은 뺀다
       content: ["**SR-"]
     then:
-      - path: documents/System_Design/*.md
+      - path: documents/SDD/*.md
         what: |
           그 요구를 이행하는 설계가 있는가. 신설했다면 «어느 절이 이행하나» 를 밝혔는가.
           🔴 이행 절이 아직 없으면 «없음 — 미충족» 이라고 적는다.
@@ -184,7 +193,7 @@ rules:
   - id: design-header-to-syrs
     title: 설계(System_Design)의 머리글을 신설·개편했다
     when:
-      files: ["documents/System_Design/*.md"]
+      files: ["documents/SDD/*.md", "documents/SDD/*.md"]
       # 🔴 머리글 표가 든 변경에만 반응한다 — 본문만 고친 것은 뺀다(실측 S3 에서 침묵 확인).
       #    두 낱말은 OR 이다. 폴더가 된 설계의 «절 파일» 은 머리글 첫 행이 「진입점」이라
       #    「상위」만으로는 신설이 통째로 침묵했다(2026-08-07 실측 · 아래 note).
@@ -234,9 +243,10 @@ rules:
   - id: design-to-implementation
     title: 설계(System_Design)를 고쳤다
     when:
-      files: ["documents/System_Design/*.md"]
+      files: ["documents/SDD/*.md", "documents/SDD/*.md"]
     then:
-      - path: documents/Implementation/**/implementation_plan.md
+      # 개명 과도기 — 두 이름을 다 받는다(fnmatch 는 «또는» 을 못 쓴다 · Phase 85)
+      - path: documents/Implementation/**/*_plan.md
         what: |
           그 설계를 이행하는 계획서의 범위·판단이 지금 설계와 맞는가.
           🔴 설계가 바뀌면 계획서의 «어떻게 도입했나» 가 낡는다 — 계획서는 종료 시 박제되므로

@@ -16,7 +16,7 @@
       *"새 설계 파일은 머리글에 「상위」를 갖는다"* 는 전제를 썼고, `SDD` 분할이 그것을 깼다 —
       분할 파일의 머리글 첫 행은 **「진입점」**이다.
 
-경위: 계획서 §6.7 — `documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md`
+경위: 계획서 §6.7 — `documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md`
 """
 
 from __future__ import annotations
@@ -161,9 +161,9 @@ class DesignHeaderToSyrs(unittest.TestCase):
         지금은 침묵한다 — 새 파일이라 blob 이 전체인데도 「상위」가 **어디에도 없다**.
         """
         with _Repo() as r:
-            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
             r.commit()
-            r.write("documents/System_Design/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.write("documents/SDD/rule_monitoring/06_new.md", SPLIT_FILE)
             self.assertIn(RULE, r.fired(),
                           "분할 파일 신설이 잡히지 않았다 — 「진입점」 머리글이 조건 밖이다")
 
@@ -183,9 +183,9 @@ class DesignHeaderToSyrs(unittest.TestCase):
         `unexpected success` 로 알려 준다 — 그때 이 시험을 보통 시험으로 되돌린다.
         """
         with _Repo() as r:
-            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
             r.commit()
-            r.write("documents/System_Design/rule_monitoring_design.md",
+            r.write("documents/SDD/rule_monitoring_design.md",
                     ENTRY + "| SR-31 | §3 |\n")
             self.assertIn(RULE, r.fired(),
                           "이행표 행 추가가 잡히지 않았다 — 머리글이 바뀌지 않으면 조건 밖이다")
@@ -195,17 +195,17 @@ class DesignHeaderToSyrs(unittest.TestCase):
     def test_plain_design_creation(self):
         """머리글에 「상위」가 있는 **보통 설계 신설**은 지금도 잡힌다(회귀 방지)."""
         with _Repo() as r:
-            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
             r.commit()
-            r.write("documents/System_Design/some_design.md", PLAIN)
+            r.write("documents/SDD/some_design.md", PLAIN)
             self.assertIn(RULE, r.fired())
 
     def test_body_only_edit(self):
         """**본문만** 고치면 침묵해야 한다 — 조건을 넓히다 여기가 깨지면 과잉 발화다."""
         with _Repo() as r:
-            r.write("documents/System_Design/some_design.md", PLAIN)
+            r.write("documents/SDD/some_design.md", PLAIN)
             r.commit()
-            r.write("documents/System_Design/some_design.md", PLAIN + "\n한 줄 더.\n")
+            r.write("documents/SDD/some_design.md", PLAIN + "\n한 줄 더.\n")
             self.assertNotIn(RULE, r.fired(),
                              "본문만 고쳤는데 떴다 — 조건이 너무 넓다")
 
@@ -219,7 +219,7 @@ class DesignHeaderToSyrs(unittest.TestCase):
         with _Repo() as r:
             r.write("documents/SyRS/SyRS.md", SYRS)
             r.commit()
-            r.write("documents/System_Design/some_design.md", PLAIN)
+            r.write("documents/SDD/some_design.md", PLAIN)
             r.write("documents/SyRS/SyRS.md", SYRS + "\n| SR-99 | 새 요구 |\n")
             self.assertIn(RULE, r.fired(), "깨어나기는 해야 한다")
             self.assertNotIn(RULE, r.pending(), "함께 고쳤는데 남았다 — 완료 판정이 안 된다")
@@ -227,9 +227,9 @@ class DesignHeaderToSyrs(unittest.TestCase):
     def test_up_row_edited(self):
         """머리글 **「상위」 행을 고치면** 뜬다 — 신설이 아니어도 사슬이 바뀐다."""
         with _Repo() as r:
-            r.write("documents/System_Design/some_design.md", PLAIN)
+            r.write("documents/SDD/some_design.md", PLAIN)
             r.commit()
-            r.write("documents/System_Design/some_design.md",
+            r.write("documents/SDD/some_design.md",
                     PLAIN.replace("§1.1", "§1.2"))
             self.assertIn(RULE, r.fired())
 
@@ -241,19 +241,19 @@ class DesignHeaderToSyrs(unittest.TestCase):
         공통 규칙은 `SyRS` 를 가리키는데, 분할 뒤 **먼저 낡는 것은 진입점**이다.
         """
         with _Repo() as r:
-            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
             r.commit()
-            r.write("documents/System_Design/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.write("documents/SDD/rule_monitoring/06_new.md", SPLIT_FILE)
             self.assertIn(SPLIT_RULE, r.pending(),
                           "절 파일을 신설했는데 진입점을 짚지 않았다")
 
     def test_split_body_only_silent(self):
         """절 파일 **본문만** 고치면 고유 규칙도 침묵해야 한다."""
         with _Repo() as r:
-            r.write("documents/System_Design/rule_monitoring_design.md", ENTRY)
-            r.write("documents/System_Design/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/rule_monitoring/06_new.md", SPLIT_FILE)
             r.commit()
-            r.write("documents/System_Design/rule_monitoring/06_new.md",
+            r.write("documents/SDD/rule_monitoring/06_new.md",
                     SPLIT_FILE + "\n한 줄 더.\n")
             self.assertNotIn(SPLIT_RULE, r.fired(),
                              "본문만 고쳤는데 떴다 — 조건이 너무 넓다")
@@ -266,8 +266,8 @@ class DesignHeaderToSyrs(unittest.TestCase):
         """
         import fnmatch
         self.assertFalse(
-            fnmatch.fnmatch("documents/System_Design/rule_monitoring_design.md",
-                            "documents/System_Design/rule_monitoring/*.md"),
+            fnmatch.fnmatch("documents/SDD/rule_monitoring_design.md",
+                            "documents/SDD/rule_monitoring/*.md"),
             "진입점이 트리거 범위 안에 들어왔다 — 형제 자리로 되돌린다")
 
 
@@ -360,8 +360,8 @@ class FoldedWorkTask(unittest.TestCase):
        경보가 없으므로 죽은 줄도 모른다.
     """
 
-    ENTRY = "documents/Implementation/rule_monitoring/hooks/Work_Task.md"
-    PHASE = "documents/Implementation/rule_monitoring/hooks/Work_Task/phase_01_x.md"
+    ENTRY = "documents/Implementation/rule_monitoring/hooks/feature_task.md"
+    PHASE = "documents/Implementation/rule_monitoring/hooks/feature_task/phase_01_x.md"
 
     def test_phase_file_alone_fires(self):
         """Phase 파일«만» 고쳐도 깨어난다 — 진입점은 색인이라 안 바뀔 수 있다."""
@@ -448,8 +448,8 @@ class PhaseToFeaturePlan(unittest.TestCase):
     """
 
     RULE = "phase-to-feature-plan"
-    PLAN = "documents/Implementation/rule_monitoring/doc_checker/implementation_plan.md"
-    PHASE = "documents/Implementation/rule_monitoring/doc_checker/Work_Task/phase_99.md"
+    PLAN = "documents/Implementation/rule_monitoring/doc_checker/feature_plan.md"
+    PHASE = "documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_99.md"
 
     def _seed(self, r: "_Repo") -> None:
         r.write(self.PLAN, "# 계획\n\n본문.\n")

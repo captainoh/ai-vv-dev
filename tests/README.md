@@ -77,8 +77,8 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 - **실동작 확인이 대체 불가능한 이유가 이것이다** — 합성 자료는 «주변 소음» 도 안 담는다.
   같은 확인에서 이 hook 의 **소스 코드**가 자기 출력으로 오인된 결함도 함께 나왔다.
 
-> 경위: [`hooks` 진척 Phase 55](../documents/Implementation/rule_monitoring/hooks/Work_Task.md) ·
-> 설계 [`SDD §3.8`](../documents/System_Design/rule_monitoring/03c_hook_code.md)
+> 경위: [`hooks` 진척 Phase 55](../documents/Implementation/rule_monitoring/hooks/feature_task.md) ·
+> 설계 [`SDD §3.8`](../documents/SDD/rule_monitoring/03c_hook_code.md)
 
 ## 쓰는 방식 — 짝으로 둔다
 
@@ -99,7 +99,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | 왜 | 그 시나리오를 잡으려면 조건을 넓혀야 하는데 **발화가 3 → 14회**로 뛴다(100커밋 실측) |
 | 그래서 | **고치지 않기로 «재 보고» 판정했다.** 한계를 시험으로 남긴다 |
 | 누가 풀면 | `unexpected success` 로 알려 준다 — 그때 보통 시험으로 되돌린다 |
-| 정본 | [`relation_checkers` 계획서 §6.7](../documents/Implementation/rule_monitoring/relation_checkers/implementation_plan.md) |
+| 정본 | [`relation_checkers` 계획서 §6.7](../documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md) |
 
 > **2026-08-07 Phase 0 에서는 «빨간 채»로 들어왔다.** 고치기 전에 침묵을 굳혀 두려던 것이고,
 > 둘 중 하나는 (2) 에서 **초록이 됐다.** 남은 하나만 판정을 거쳐 `expectedFailure` 가 됐다 —

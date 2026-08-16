@@ -135,7 +135,9 @@ def type_from_path(rel):
         return "moc"
     if name in ("glossary.md", "metrics.md"):
         return "reference"
-    if name == "Work_Task.md":
+    # 개명 과도기 — 새 이름도 같은 값을 받는다 (Phase 90).
+    if name in ("Work_Task.md", "work_task.md",
+                "feature_task.md", "module_task.md"):
         return "log"
     if name == "walkthrough.md":
         # 🔴 Works/ 만이다. Implementation/ 은 log·plan 만 허용한다(검사 L1)
@@ -148,7 +150,7 @@ def type_from_path(rel):
         return "reference"
     if top == "Guide":
         return "guide"
-    if top == "System_Design":
+    if top in ("System_Design", "SDD"):
         return "sdd"
     if top in ("Implementation", "Works"):
         return "plan"

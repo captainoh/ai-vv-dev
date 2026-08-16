@@ -905,7 +905,7 @@ class ExtraWalkthrough(unittest.TestCase):
         return codes(C.check_work_set(r.root, r.root / "documents"))
 
     def _feature(self, r):
-        for n in C.WORK_SET[:2]:
+        for n in (g[0] for g in C.WORK_SET[:2]):
             r.doc(f"{self.FEAT}/{n}", "# x\n")
 
     def test_walkthrough_in_feature_is_caught(self):
@@ -925,7 +925,7 @@ class ExtraWalkthrough(unittest.TestCase):
     def test_works_walkthrough_is_silent(self):
         """🔴 `Works/` 는 대상이 «아니다» — 거기서는 3종에 들어 있다."""
         with TempRepo() as r:
-            for n in C.WORK_SET:
+            for n in (g[0] for g in C.WORK_SET):
                 r.doc(f"{self.ISSUE}/{n}", "# x\n")
             self.assertNotIn("D8", self._codes(r), "Works/ 의 완료 보고를 결함으로 잡았다")
 
@@ -957,7 +957,7 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
 
     def test_phase_dir_is_skipped(self):
         with TempRepo() as r:
-            for n in C.WORK_SET:
+            for n in (g[0] for g in C.WORK_SET):
                 r.doc(f"{self.FEAT}/{n}", "# x\n")
             r.doc(f"{self.FEAT}/Work_Task/phase_01.md", "# Phase 1\n", type_="log")
             self.assertNotIn("Work_Task", self._folders(r),
@@ -966,7 +966,7 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
     def test_parent_feature_still_counted(self):
         """🔴 침묵 쪽 — 부모 Feature 는 여전히 3종 검사를 받아야 한다."""
         with TempRepo() as r:
-            for n in C.WORK_SET:
+            for n in (g[0] for g in C.WORK_SET):
                 r.doc(f"{self.FEAT}/{n}", "# x\n")
             r.doc(f"{self.FEAT}/Work_Task/phase_01.md", "# Phase 1\n", type_="log")
             self.assertIn("hooks", self._folders(r),
@@ -975,7 +975,7 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
     def test_real_subfolder_still_makes_parent_a_group(self):
         """면제가 넓어지지 않았는가 — 진짜 하위 작업 폴더는 그대로 묶음으로 만든다."""
         with TempRepo() as r:
-            r.doc("documents/Implementation/Skills/doc_procedure/implementation_plan.md", "# x\n")
+            r.doc("documents/Implementation/Skills/doc_procedure/feature_plan.md", "# x\n")
             self.assertNotIn("Skills", self._folders(r))
 
 
@@ -1044,3 +1044,54 @@ class TestClosedHandoffExcluded(Base):
             r.doc("session_handoff/done/2026-08-01_p_x.md",
                   "# 제목\n\n[깨진](../없는곳/a.md)\n", type_="runbook")
             self.assertNotIn("E3", self._run(r))
+
+
+class TestRenameTolerance(Base):
+    """개명 과도기 — 옛 이름과 새 이름을 **둘 다** 받는다 (Phase 90).
+
+    🔴 저장소 셋이 다른 속도로 옮겨 가므로, 코드가 한쪽만 알면
+       아직 안 옮긴 저장소가 **즉시 깨진다.**
+    회수(옛 이름 제거) 때 이 클래스가 **회수 시험으로** 바뀐다.
+    """
+
+    # ── L4 파일명 ↔ type ────────────────────────────────────
+    def test_new_plan_names_take_plan(self):
+        for name in ("feature_plan.md", "work_plan.md"):
+            with self.subTest(name=name):
+                self.assertNotIn("L4", self.find(
+                    "본문\n", rel=f"documents/Works/a/{name}", type_="plan"))
+
+    def test_new_task_names_take_log(self):
+        for name in ("feature_task.md", "work_task.md"):
+            with self.subTest(name=name):
+                self.assertNotIn("L4", self.find(
+                    "본문\n", rel=f"documents/Works/a/{name}", type_="log"))
+
+    def test_new_plan_name_still_rejects_wrong_type(self):
+        """넓혔다고 아무 type 이나 받지 않는다 — 오탐의 반대쪽."""
+        self.assertIn("L4", self.find(
+            "본문\n", rel="documents/Works/a/work_plan.md", type_="log"))
+
+    # ── W11 닫히는 단위 ─────────────────────────────────────
+    def test_closed_new_phase_in_running_section(self):
+        """새 이름 `feature_task/phase_NN.md` 도 W11 이 본다."""
+        with TempRepo() as r:
+            r.doc("documents/Implementation/A/f/feature_task/phase_07.md",
+                  "## Phase 7\n", type_="log", status="closed")
+            r.doc("documents/Project_Task.md",
+                  "## 1. 진행 중\n\n| 작업 | 링크 |\n|---|---|\n"
+                  "| x | [p](Implementation/A/f/feature_task/phase_07.md) |\n",
+                  type_="log")
+            found = [f.code for f in C.run(r.root, "documents")]
+            self.assertIn("W11", found)
+
+    # ── SDD 폴더 ────────────────────────────────────────────
+    def test_sdd_folder_takes_sdd_type(self):
+        self.assertNotIn("L1", self.find(
+            "본문\n", rel="documents/SDD/x.md", type_="sdd"))
+
+    # ── module_task ─────────────────────────────────────────
+    def test_module_task_is_a_task_file(self):
+        """`Unit_Task.md` 와 같은 규격을 받는다 (체계 §3.13.2)."""
+        self.assertIn("module_task.md", C.TASK_FILES)
+        self.assertIn("Unit_Task.md", C.TASK_FILES)

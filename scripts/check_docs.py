@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """문서 서식·정합성 검사기 (공용).
 
-명세: ai_agent_skills/documents/Works/skillization/implementation_plan.md §4
+명세: ai_agent_skills/documents/Works/skillization/work_plan.md §4
 규칙: ai_agent_skills/documents/documentation_system/04_format.md §4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3
 
   E1  고아 표 행          표가 끊겨 파이프가 글자 그대로 찍힌다
@@ -124,7 +124,7 @@ CHANGELOG_DIR = "Changelog"
 # 폴더 → 허용 type (L1). 'stub' 은 어디에나 놓일 수 있다 (체계 §4.10)
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
-    "System_Design": {"sdd"},
+    "System_Design": {"sdd"}, "SDD": {"sdd"},
     "Implementation": {"plan", "log"},
     "Integration_Test": {"test", "test_result"},
     # `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
@@ -151,6 +151,14 @@ FILENAME_TYPES = {
     "implementation_plan.md": {"plan"},
     "Work_Task.md": {"log"},
     "walkthrough.md": {"report"},
+    # ── 개명 과도기의 새 이름 (Phase 90) ──────────────────────
+    #   🔴 `type` 값 자체는 아직 옛 것이다 — 새 값(`work_plan` 등)은 예정 51 이 붙인다.
+    #      지금은 «이름만» 바뀌므로 옛 type 을 그대로 받는다.
+    "feature_plan.md": {"plan"},
+    "work_plan.md": {"plan"},
+    "feature_task.md": {"log"},
+    "work_task.md": {"log"},
+    "module_task.md": {"log"},
 }
 # 🔴 `walkthrough.md` 만 «Works/ 안» 으로 한정한다 (2026-08-14 · V4 가 잡았다).
 #    `Implementation/` 아래에도 그 이름이 실재하고(triangle_game 9건),
@@ -441,7 +449,7 @@ def _is_progress_doc(rel: str) -> bool:
        그 골격이 예외에서 빠져 오탐이 된다.
     """
     p = Path(rel)
-    return p.name in ("Work_Task.md", "walkthrough.md") or p.parent.name == "Work_Task"
+    return p.name in PROGRESS_NAMES or p.parent.name in PHASE_DIRS
 
 
 def check_frontmatter(doc: Doc) -> list[Finding]:
@@ -614,8 +622,9 @@ TASK_DIR = "Project_Task"          # 같은 이름의 폴더가 공존한다 (�
 #    새 층이 아니라 «같은 층의 부분집합» 이므로 **같은 규격**을 받는다.
 #    집합으로 둔 이유: 이름 하나를 비교하던 자리가 일곱이라, 하나라도 빠뜨리면
 #    그 파일에서 검사가 «조용히» 빈다 — 경고가 아니라 침묵으로 깨진다.
-TASK_FILES = (TASK_FILE, "Unit_Task.md")
-TASK_DIRS = (TASK_DIR, "Unit_Task")
+#    개명 과도기 — `Unit_Task` 와 `module_task` 를 «둘 다» 받는다 (Phase 90).
+TASK_FILES = (TASK_FILE, "Unit_Task.md", "module_task.md")
+TASK_DIRS = (TASK_DIR, "Unit_Task", "module_task")
 
 
 def project_task_files(docs_dir: Path) -> list[Path]:
@@ -646,14 +655,24 @@ def project_task_files(docs_dir: Path) -> list[Path]:
     return out
 
 
-WORK_SET = ("implementation_plan.md", "Work_Task.md", "walkthrough.md")
+# ── 개명 과도기: 이름 집합 (Phase 90 · 체계 §4.2.0) ──────────────────────
+#   🔴 저장소 셋이 «다른 속도로» 옮겨 가므로 코드가 옛 이름과 새 이름을 둘 다 받는다.
+#      한쪽만 알면 아직 안 옮긴 저장소가 즉시 깨진다.
+#   🔴 회수(옛 이름 제거)는 셋이 다 끝난 «뒤에만» 한다 — 시험은 TestRenameTolerance.
+PLAN_NAMES = ("implementation_plan.md", "feature_plan.md", "work_plan.md")
+TASKDOC_NAMES = ("Work_Task.md", "feature_task.md", "work_task.md")
+PHASE_DIRS = ("Work_Task", "feature_task")
+PROGRESS_NAMES = TASKDOC_NAMES + ("walkthrough.md",)
+
+#   3종 판정(D2)은 «있어야 할 것» 을 묻는다 — 셋 중 하나라도 있으면 그 몫은 찼다.
+WORK_SET = (PLAN_NAMES, TASKDOC_NAMES, ("walkthrough.md",))
 
 # 🔴 `Work_Task/` 는 «작업 폴더가 아니라 한 문서의 조각» 이다 (v8.38 · 체계 §3.12.3).
 #    이름을 안 빼면 두 방향으로 깨진다 —
 #      (1) 그 폴더가 새 작업 폴더로 잡혀 3종을 요구한다(실측: D2 0 → 14)
 #      (2) 부모 Feature 가 «묶음 폴더» 로 오인되어 **정작 그쪽 3종 검사가 사라진다**
 #    (2)가 더 나쁘다 — 경보가 늘어나는 것이 아니라 **침묵** 이기 때문이다.
-PHASE_DIR = "Work_Task"
+PHASE_DIR = PHASE_DIRS[0]
 
 
 def _work_folders(docs_dir: Path) -> list[Path]:
@@ -668,11 +687,11 @@ def _work_folders(docs_dir: Path) -> list[Path]:
         if not top.is_dir():
             continue
         for d in sorted(p for p in top.rglob("*") if p.is_dir()):
-            if d.name == PHASE_DIR:
+            if d.name in PHASE_DIRS:
                 continue                      # 🔴 Phase 조각 폴더다 — 아래 주석
             if not any(d.glob("*.md")):
                 continue                      # md 가 없으면 작업 폴더가 아니다
-            if any(p.is_dir() and p.name != PHASE_DIR and any(p.glob("*.md"))
+            if any(p.is_dir() and p.name not in PHASE_DIRS and any(p.glob("*.md"))
                    for p in d.iterdir()):
                 continue                      # 하위에 또 작업 폴더가 있으면 묶음 폴더다
             out.append(d)
@@ -704,10 +723,12 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
                     "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
                     "Work_Task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.7.3 · §3.12.3)"))
         expect = WORK_SET[:2] if in_impl else WORK_SET
-        missing = [n for n in expect if not (d / n).is_file()]
+        # 🔴 한 «묶음» 안의 이름은 서로 대체한다 (개명 과도기 · Phase 90) —
+        #    옛 이름이든 새 이름이든 하나만 있으면 그 몫은 찬 것이다.
+        missing = [g[0] for g in expect if not any((d / n).is_file() for n in g)]
         if not missing:
             continue
-        plan_gone = WORK_SET[0] in missing
+        plan_gone = WORK_SET[0][0] in missing
         out.append(Finding(
             "D2", rel, 0,
             ("🔴 계획서가 없다 — " if plan_gone else "") + f"빠진 문서: {' · '.join(missing)}",
@@ -741,7 +762,8 @@ def item_length(line: str) -> int:
 # 🔴 Unit·Feature 의 Work_Task.md 진입점도 같은 이름이라 이 정규식으로는 안 갈린다.
 #    갈릴 필요가 없다 — 진입점은 status 가 늘 draft 라 아래 판정이 조용히 넘어간다.
 #    «걸지 말라» 는 규칙 쪽이 막고, 여기는 «닫혔으면 알린다» 만 한다.
-CLOSING_UNIT = re.compile(r"Work_Task(?:\.md|/phase_[^/]+\.md)$")
+CLOSING_UNIT = re.compile(
+    r"(?:Work_Task|work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
 
 
 def _closed_while_running(root: Path, docs_dir: Path,
@@ -922,7 +944,8 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             if DATE_ITEM.match(line):
                 out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
                                    "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.12.1)"))
-            elif line.startswith("|") and "Work_Task" not in line and LINK.search(line):
+            elif (line.startswith("|") and LINK.search(line)
+                  and not any(n in line for n in ("Work_Task", "work_task", "feature_task"))):
                 out.append(Finding("W8", rel, i, "§1 표 행에 Work_Task 링크가 없다",
                                    "진행 중 항목은 반드시 Work_Task.md 를 링크한다 (§3.13.1)"))
             elif line.startswith("|"):
@@ -949,8 +972,8 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
 #   🔴 «판정» 이 아니라 «대조» 다 — 등재 자체가 「이것은 작업이었다」는 선언이므로,
 #      그 항목이 경위를 못 가리키면 절차가 빠진 것이 거의 확실하다.
 #   🔴 예외 목록이 곧 규칙이 된다. 새 형태가 생기면 오탐이 나므로 한곳에 둔다.
-TRACE_FILES = ("walkthrough.md", "Work_Task.md", "implementation_plan.md")
-TRACE_PHASE = re.compile(r"Work_Task/phase_\d+\.md")
+TRACE_FILES = ("walkthrough.md",) + TASKDOC_NAMES + PLAN_NAMES
+TRACE_PHASE = re.compile(r"(?:Work_Task|work_task|feature_task)/phase_\d+\.md")
 TRACE_DIRS = ("/Changelog/", "/Decisions/", "/Analysis/")   # 변경이력 · ADR · 조사
 LINK_TARGET = re.compile(r"\]\(([^)]+)\)")
 

@@ -18,11 +18,11 @@ rules:
   - id: sdd-split-file-to-entry
     title: 감시 층 SDD 의 절 파일을 신설·개편했다
     when:
-      files: ["documents/System_Design/rule_monitoring/*.md"]
+      files: ["documents/SDD/rule_monitoring/*.md", "documents/SDD/rule_monitoring/*.md"]
       # 절 파일의 머리글 첫 행이 「진입점」이다. 본문만 고친 변경은 뺀다.
       content: ["| **진입점** |"]
     then:
-      - path: documents/System_Design/rule_monitoring_design.md
+      - path: documents/SDD/rule_monitoring_design.md
         what: |
           §0 이행표에 그 요구의 행이 있는가 · 절→파일 대응표에 그 파일 행이 있는가.
           🔴 §0 은 «전수» 를 표방한다 — 행이 빠지면 «대응이 없다» 가 아니라

@@ -166,7 +166,7 @@ class TestMissingUpfrontDoc(unittest.TestCase):
         """🔴 2026-08-06 실발화 ① 재현 — 요구 → 설계 → 코드가 위반으로 읽혔다."""
         with TempRepo() as r:
             syrs = r.doc("documents/SyRS/SyRS.md", "본문\n", type_="syrs")
-            sdd = r.doc("documents/System_Design/d.md", "본문\n", type_="sdd")
+            sdd = r.doc("documents/SDD/d.md", "본문\n", type_="sdd")
             self.assertFalse(H.missing_upfront_doc([str(syrs), str(sdd), "/x/hooks/a.py"]))
 
     def test_long_session_with_several_works(self):

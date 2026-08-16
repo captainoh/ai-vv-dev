@@ -98,8 +98,14 @@ def _sha256_of_dir(path: Path) -> str:
     """
     h = hashlib.sha256()
     skip = {"__pycache__", ".git"}
+    # 🔴 «검사기 자신의 산출물» 을 뺀다 (2026-08-16).
+    #    기준선을 `documents/` 안에 쓰므로, `source: documents/` 인 문서는
+    #    쓰는 순간 폴더 해시가 바뀌어 **방금 만든 기준선이 무효**가 된다 —
+    #    --update 를 몇 번 돌려도 STALE 이 안 꺼진다(실측 triangle_game 4건).
+    #    꺼지지 않는 경보는 곧 무시된다(체계 §6).
+    skip_names = {".doc_provenance.json", ".doc_warnings.json"}
     for f in sorted(p for p in path.rglob("*") if p.is_file()):
-        if skip & set(f.parts):
+        if skip & set(f.parts) or f.name in skip_names:
             continue
         h.update(f.relative_to(path).as_posix().encode("utf-8"))
         h.update(b"\0")

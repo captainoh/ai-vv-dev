@@ -103,7 +103,7 @@ status: reviewed
 |---|---|
 | 검사기·skill 이행 | `Project_Task` **예정 50** |
 | 기존 문서 **460건+** 부착 | `Project_Task` **예정 51** |
-| **사용자 검증** | [Phase 90](../../Implementation/documentation_system/Work_Task/phase_90.md) |
+| **사용자 검증** | [Phase 90](../../Implementation/documentation_system/feature_task/phase_90.md) |
 
 **규격을 먼저 굳히고 이행을 뒤로 뺐다** — 규격이 흔들리는 동안 부착하면 두 번 고친다.
 

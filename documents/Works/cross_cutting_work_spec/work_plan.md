@@ -83,8 +83,8 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | **A** | 실증 3건 대조 · 공통 형태 확정 | **여기**(이 폴더) |
-| **B** | `체계 §3.7.8` 신설 · 판 `v8.43` | [`documentation_system`](../../Implementation/documentation_system/Work_Task/phase_08.md) |
-| **C** | `doc-place`·`doc-work` 에 지칭 한 줄 | [`doc_procedure`](../../Implementation/Skills/doc_procedure/Work_Task/phase_03.md) |
+| **B** | `체계 §3.7.8` 신설 · 판 `v8.43` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_08.md) |
+| **C** | `doc-place`·`doc-work` 에 지칭 한 줄 | [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md) |
 | **D** | 되짚기 — 실증 3건에 규격을 대 본다 | **여기** |
 
 **큰 조사는 `Analysis/` 로 내보내고 Phase 는 링크만 건다** — 실증 1 이 한 방식이다.
@@ -104,7 +104,7 @@ status: closed
 ### 5.1 양방향 확인 명령
 
 ```bash
-grep -rn "Works/<issue>" documents/Implementation documents/System_Design
+grep -rn "Works/<issue>" documents/Implementation documents/SDD
 grep -oE "\(\.\./\.\./Implementation[^)]*\)" documents/Works/<issue>/*.md
 ```
 

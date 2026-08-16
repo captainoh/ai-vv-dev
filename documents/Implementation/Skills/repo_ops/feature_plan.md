@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-14
 status: draft
 source:
-  - documents/System_Design/skill_layer_design.md
+  - documents/SDD/skill_layer_design.md
   - skills/subtree-absorb/SKILL.md
   - skills/wiki-compile/SKILL.md
   - skills/wiki-consult/SKILL.md
@@ -13,22 +13,22 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/skill_layer_design`](../../../System_Design/skill_layer_design.md) §2 「저장소 운용」 |
+| **상위** | [`System_Design/skill_layer_design`](../../../SDD/skill_layer_design.md) §2 「저장소 운용」 |
 | **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **진척** | [feature_task.md](feature_task.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
 > **이 폴더는 «앞으로» 를 담는다.** 2026-07-29 에 무엇을 왜 만들었는지는
-> [`Works/skillization`](../../../Works/skillization/implementation_plan.md) 이 **박제로** 갖는다.
+> [`Works/skillization`](../../../Works/skillization/work_plan.md) 이 **박제로** 갖는다.
 > **소급해 옮기지 않는다**(체계 §0.1).
 
 ---
 
 ## 1. 왜 이 셋이 한 묶음인가
 
-**설계가 이미 정했다** — [`skill_layer_design`](../../../System_Design/skill_layer_design.md) §2.
+**설계가 이미 정했다** — [`skill_layer_design`](../../../SDD/skill_layer_design.md) §2.
 *"묶음이 `Implementation/Skills/<묶음>/` 의 단위다. 스킬 하나마다 폴더를 만들지 않는다."*
 
 | 스킬 | 무엇을 하나 |
@@ -54,7 +54,7 @@ skills/
 | `wiki-*` | `restore_wiki.py` · `sync_wiki.py` 등 | 🔴 **`Dev_Wiki` 저장소** |
 
 **이 묶음만 남의 저장소 도구를 부른다.**
-[`SDD`](../../../System_Design/skill_layer_design.md) §1.2 가 정한 두 자리
+[`SDD`](../../../SDD/skill_layer_design.md) §1.2 가 정한 두 자리
 (저장소 `scripts/` · skill 안 `scripts/`) **어느 쪽도 아니다.**
 
 - 결과: **이 저장소만으로 검증할 수 없다** — `Dev_Wiki` 가 있어야 한다.
@@ -94,7 +94,7 @@ skills/
 
 | 무엇 | 어디로 |
 |---|---|
-| `doc-*` 네 스킬 | [`doc_procedure`](../doc_procedure/implementation_plan.md) |
+| `doc-*` 네 스킬 | [`doc_procedure`](../doc_procedure/feature_plan.md) |
 | `change-contract` | **다른 저장소에도 설치된다** — `boundary` 가 다르다 |
 | `pilot-hello` | **제품이 아니다**(배포 검증용) — 폴더를 만들지 않는다 |
 

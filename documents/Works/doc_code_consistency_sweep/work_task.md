@@ -12,19 +12,19 @@ status: closed
 | **다음 작업** | 없음 |
 | **차단 요소** | 없음 |
 
-> **조율표는 [계획서 §4](implementation_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
+> **조율표는 [계획서 §4](work_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
 
 ## Phase 0 — 조사 · 작업 폴더 ✅ (2026-08-15)
 
-- [x] 다섯 건 실측 → **[계획서 §1·§4](implementation_plan.md)**
+- [x] 다섯 건 실측 → **[계획서 §1·§4](work_plan.md)**
 - [x] 자리 판정 — `source:` 선언으로 **네 Feature** 확인
 
 ## Phase 1~4 — 각 Feature ✅ (2026-08-15)
 
-- [x] `doc_checker` [Phase 88](../../Implementation/rule_monitoring/doc_checker/Work_Task/phase_88.md)
-- [x] `documentation_system` [Phase 87](../../Implementation/documentation_system/Work_Task/phase_87.md)
-- [x] `relation_checkers` [Phase 84](../../Implementation/rule_monitoring/relation_checkers/Work_Task/phase_84.md)
-- [x] `regression_tests` [Phase 63](../../Implementation/rule_monitoring/regression_tests/Work_Task/phase_63.md)
+- [x] `doc_checker` [Phase 88](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_88.md)
+- [x] `documentation_system` [Phase 87](../../Implementation/documentation_system/feature_task/phase_87.md)
+- [x] `relation_checkers` [Phase 84](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_84.md)
+- [x] `regression_tests` [Phase 63](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_63.md)
 
 ## Phase 5 — 검증 · 마감 ✅ (2026-08-15)
 

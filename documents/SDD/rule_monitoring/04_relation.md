@@ -66,11 +66,13 @@ source:
 
 ```text
 (1) 무엇이 바뀌었나    git diff --name-only HEAD  +  git ls-files --others
-                         → documents/Implementation/rule_monitoring/Work_Task.md
+                         → documents/Implementation/rule_monitoring/feature_task.md
 
 (2) 어느 규칙이 깨나   when.files 와 대조
                          work-task-updated ← "documents/Implementation/**/Work_Task.md"
                                            ← "documents/Implementation/**/Work_Task/*.md"  (v8.38)
+                                           ← "documents/Implementation/**/feature_task.md"   개명 과도기
+                                           ← "documents/Implementation/**/feature_task/*.md" (2026-08-16)
 
 (3) 조건이 더 있나     when.symbols · when.content
                          없다 → 깨어난 채로 둔다
@@ -103,6 +105,11 @@ source:
 | git 이 추적 중인데 **안 바뀌었다** | `todo` | git |
 | **gitignore 대상이다** | `done_guess` / `todo` | **수정 시각** |
 
+- **위 둘의 «순서» 가 뜻을 정한다** (2026-08-16). 글로브 경로라도 **먼저 대조**하므로,
+  그 글로브에 걸리는 파일이 이번 변경에 있으면 `manual` 이 아니라 **`done`** 이다.
+  **`manual` 은 「글로브다」가 아니라 「글로브인데 안 걸렸다」는 뜻**이고, 그래서
+  **글로브 `then.path` 도 이름이 바뀌면 함께 고쳐야 한다** — 안 고치면 영영 안 접힌다.
+  실사고: 개명 때 *"어차피 사람 판단"* 이라 판단해 두었다가 회귀 시험 하나가 잡았다.
 - **넷째만 `mtime` 을 쓴다.** git 이 볼 수 없는 경로(layout B 의 `wiki/`)를 위한 **폴백**이다.
 - **§4.2 는 `mtime` 을 배격하는데 여기서는 쓴다** — 모순이 아니라 **보는 시간 폭이 다르다.**
 
@@ -126,7 +133,7 @@ source:
   괄호 표기로 우회하면 뜨기는 하나 **고친 경우와 구분하지 못해** 매번 같은 화면이 된다.
 - **방향은 양쪽 다 쓴다.** 사슬은 위에서 아래로 내려가지만(상위가 바뀌면 하위가 낡는다),
   **하위를 신설하면 상위의 «머리글» 이 낡으므로** 되돌아 올라가는 줄도 필요하다.
-- 경위: [진척](../../Implementation/rule_monitoring/Work_Task.md) Phase 14
+- 경위: [진척](../../Implementation/rule_monitoring/feature_task.md) Phase 14
 
 #### 조건은 «대리 지표» 다 — 전제가 깨지면 조용히 틀린다 (2026-08-07)
 
@@ -145,7 +152,7 @@ source:
   설계 문서 어디서나 쓰이는 형태라 구분되지 않아 한계로 둔다.
 - 일반화 — 대리 지표를 쓰는 조건은 그 전제를 `note` 에 적어 둔다.
   적어 두지 않으면 전제가 깨진 것을 **깨진 뒤에도 모른다.**
-- 경위: [계획서 §6.7](../../Implementation/rule_monitoring/relation_checkers/implementation_plan.md)
+- 경위: [계획서 §6.7](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)
 
 #### 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다 (2026-08-07)
 
@@ -153,7 +160,7 @@ source:
 그때 **진입점을 어디 두느냐가 사슬이 이어지는지를 가른다.**
 
 ```text
-documents/System_Design/
+documents/SDD/
 │
 ├── rule_monitoring_design.md ·········· 진입점 L1   [rule_monitoring/ 의 형제]
 │        절→파일 대응표 · §0 이행표
@@ -175,10 +182,10 @@ documents/System_Design/
 (hooks/ ↔ hooks_design.md) — 감시 층이 이미 쓰는 형태 그대로다.          
 ```
 
-**규칙 사정거리** — 기준 경로는 `documents/System_Design/` 이다.
+**규칙 사정거리** — 기준 경로는 `documents/SDD/` 이다.
 
 ```text
-기준 경로: documents/System_Design/
+기준 경로: documents/SDD/
 
 ┌─ RULE L2 ────────────────────────────┐
 │ files    rule_monitoring/hooks/*.md  │   L2 절 파일이 걸린다
@@ -318,7 +325,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 - **두 벌을 남긴 근거가 실측으로 무너졌다.** *"`--scan` 기본값이 달라 공유하면 불편해진다"* 였는데,
   `documents` 만으로 돌려도 결과가 **글자 하나 다르지 않았다** — 그 저장소의 `tests`·`app` 에 `source:` 가 **0건**이다.
 - **미루는 동안 실제로 한 번 갈라졌다**(같은 날 · `is_immutable` 정의 누락).
-  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../../Works/staleness_dedup/Work_Task.md).
+  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../../Works/staleness_dedup/work_task.md).
 - **`Dev_Wiki/provenance.py` 는 남는다** — 같은 아이디어의 조상이나 **대상이 위키 노트**라
   다른 도구이고, 위키는 **2026-07-27 동결**이다.
 
@@ -401,7 +408,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
              sha256(scripts/check_answer.py) = 9e30…  ≠ 4f2a…  → STALE
              sha256(hooks/hooks.json)        = b7c1…  = b7c1…  → OK
 
-             ⚠ STALE  documents/System_Design/rule_monitoring_design.md
+             ⚠ STALE  documents/SDD/rule_monitoring_design.md
                       ← 소스 변경됨: scripts/check_answer.py
 
 (5) 판단   사람·AI 가 그 문서를 열어 §3.2 서술이 아직 맞는지 «읽는다»
@@ -414,7 +421,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 
 ```text
    check_doc_staleness.py --who-uses hooks/session_close_notice.py
-     → documents/System_Design/rule_monitoring_design.md
+     → documents/SDD/rule_monitoring_design.md
 ```
 
 **방향이 반대다** — 위 (4) 는 *"이 문서의 근거가 바뀌었나"* 를 **문서에서 출발해** 묻고,
@@ -552,11 +559,15 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 | 대상 | 어떻게 |
 |---|---|
 | 파일 | 내용 해시 |
-| **디렉토리** | **하위 전체 합산** — 경로순 정렬 · 상대경로 포함 |
+| **디렉토리** | **하위 전체 합산** — 경로순 정렬 · 상대경로 포함 · **기준선 파일 제외** |
 | **박제 문서** | **건너뛴다** — 체계 §4.2.2 의 수명주기 유도를 «그대로» 쓴다 |
 
 - **디렉토리를 대표 파일로 대신하지 않는다** — 나머지가 바뀌어도 안 떠서
   **「거짓 신선」과 구조가 같아진다.** `skills/` 처럼 폴더 전체가 근거인 경우가 흔하다.
+- **디렉토리 해시는 «검사기 자신의 산출물» 을 뺀다** (2026-08-16 · `.doc_provenance.json`·`.doc_warnings.json`).
+  기준선을 `documents/` **안에** 쓰므로, 빼지 않으면 `source: documents/` 인 문서는
+  **쓰는 순간 기준선이 무효**가 되어 `--update` 를 몇 번 돌려도 `STALE` 이 안 꺼진다.
+  실측 `triangle_game` **4건**. **꺼지지 않는 경보는 곧 무시된다**(체계 §6).
 - **박제를 건너뛰는 근거는 «행동이 생기는가» 다** — 다시 읽고 고치지 않으므로
   `STALE` 이 **할 일 없는 경보**가 된다. **`source:` 는 지우지 않는다** — 출처 기록으로는 값이 있다.
 - **새 판정 기준을 만들지 않았다.** 여기서 다르게 정하면 **같은 문서가 두 층에서 달리 판정된다.**

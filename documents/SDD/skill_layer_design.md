@@ -142,9 +142,9 @@ skills/<name>/
 
 | 묶음 | Feature |
 |---|---|
-| 문서 절차 | [`doc_procedure`](../Implementation/Skills/doc_procedure/implementation_plan.md) |
-| **저장소 운용** | [`repo_ops`](../Implementation/Skills/repo_ops/implementation_plan.md) **(2026-08-09 신설)** |
-| 변환 | [`pandoc_slide`](../Implementation/Skills/pandoc_slide/implementation_plan.md) |
+| 문서 절차 | [`doc_procedure`](../Implementation/Skills/doc_procedure/feature_plan.md) |
+| **저장소 운용** | [`repo_ops`](../Implementation/Skills/repo_ops/feature_plan.md) **(2026-08-09 신설)** |
+| 변환 | [`pandoc_slide`](../Implementation/Skills/pandoc_slide/feature_plan.md) |
 | 문서 도구 · 파일럿 | **없다** — `change-contract` 는 `boundary` 가 다르고 `pilot-hello` 는 제품이 아니다 |
 
 ---
@@ -199,7 +199,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 |---|---|
 | 각 스킬의 사용법 | 그 스킬의 `SKILL.md` |
 | 왜 그렇게 정했나 | [`Decisions/`](../Decisions/0001_change_contract_design.md) · 각 계획서 |
-| 만든 경위(박제) | [`Works/skillization`](../Works/skillization/implementation_plan.md) · [`Works/register_antigravity_skill`](../Works/register_antigravity_skill/implementation_plan.md) |
+| 만든 경위(박제) | [`Works/skillization`](../Works/skillization/work_plan.md) · [`Works/register_antigravity_skill`](../Works/register_antigravity_skill/work_plan.md) |
 | 설치·검증 절차 | [`Guide/`](../Guide/install.md) |
 
 ---
@@ -212,7 +212,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
   **가장 큰 발견은 §1.2 다** — 엔진이 두 자리에 살고 가르는 축이 **「공유하는가」**인데
   설계에 한 줄도 없었다. 수치는 [`Analysis`](../Analysis/skill_layer_survey.md) 가 갖는다(작업 원칙 `[21]`).
   **규정 넷은 소급하지 않는다** — 절 규격·`version:` 은 「손댈 때 함께」다.
-  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/implementation_plan.md).
+  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/work_plan.md).
 
 - **2026-08-04** — **`doc-trace` 를 문서 절차 묶음에 더했다**(§2). 사용자 승인.
   `SyRS` `SR-36` 이 비워 둔 자리 하나를 채운다 — hook `H3` 가 *"검토할 때다"* 까지만 말하고

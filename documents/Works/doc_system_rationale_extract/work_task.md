@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
+| **계획** | [work_plan.md](work_plan.md) |
 | **보고서** | [walkthrough.md](walkthrough.md) |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 

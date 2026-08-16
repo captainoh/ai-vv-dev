@@ -8,8 +8,8 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **Unit** | [rule_monitoring](../Work_Task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
+| **계획** | [feature_plan.md](feature_plan.md) |
+| **Unit** | [rule_monitoring](../feature_task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 5, 7, 8** |
 
@@ -22,8 +22,8 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 5 | [커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B](Work_Task/phase_05.md) | 🟢 |
-| 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](Work_Task/phase_07.md) | 🟢 |
-| 8 | [남은 것 ⬜ · 트랙 B](Work_Task/phase_08.md) | 🟡 |
-| 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](Work_Task/phase_80.md) | 🟢 |
+| 5 | [커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B](feature_task/phase_05.md) | 🟢 |
+| 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](feature_task/phase_07.md) | 🟢 |
+| 8 | [남은 것 ⬜ · 트랙 B](feature_task/phase_08.md) | 🟡 |
+| 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_80.md) | 🟢 |
 

@@ -3,7 +3,7 @@
 .SYNOPSIS
   작업방식 프로필(profiles/) 적용기. 새 장치에 규약·설정·MCP 를 재현한다.
 .DESCRIPTION
-  설계: documents/Works/workspace_profile_portability/implementation_plan.md
+  설계: documents/Works/workspace_profile_portability/work_plan.md
 
   install.ps1 이 '파일시스템 배포기'인 것과 달리, 이 스크립트는 '적용기'다.
   profiles/ 의 자산은 파일을 놓는다고 적용되지 않기 때문이다 —
@@ -191,7 +191,7 @@ if (-not $Validate) {
 #   ※ 옛 설계는 '같으면 skip, 다르면 .new 로 저장해 사용자에게 비교를 맡긴다' 였으나 기각됐다 —
 #     이식은 되지만 유지가 안 된다. 규칙이 바뀔 때마다 사용자가 매번 손으로 병합해야 하고,
 #     한 번 미루면 두 파일이 갈라진다(실제로 CLAUDE.md ↔ GEMINI.md 가 한 달 가까이 어긋났다).
-#     설계: documents/System_Design/typed_manifest_design.md §13.2
+#     설계: documents/SDD/typed_manifest_design.md §13.2
 # ─────────────────────────────────────────────────────────────
 Write-Step "[3/5] 작업 원칙 배치 (CLAUDE.md · GEMINI.md)"
 

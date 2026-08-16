@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | 승격 의무 · 활성 파일 갈래 · 작성예시 · `hook H1`·`H4` · 근거 보강 |
 | 결과 | 닫히지 않던 기제를 규칙이 막고, 두 hook 이 그 순간에 알린다 |
-| 자리 | 여기 · [`documentation_system` Phase 14](../../Implementation/documentation_system/Work_Task/phase_14.md) · [`hooks` Phase 75](../../Implementation/rule_monitoring/hooks/Work_Task/phase_75.md) |
+| 자리 | 여기 · [`documentation_system` Phase 14](../../Implementation/documentation_system/feature_task/phase_14.md) · [`hooks` Phase 75](../../Implementation/rule_monitoring/hooks/feature_task/phase_75.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 

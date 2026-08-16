@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-38`(종료) · `SR-37`(시작) |
-| **조율** | [`Works/handoff_rule_gaps`](../../../../Works/handoff_rule_gaps/implementation_plan.md) |
+| **조율** | [`Works/handoff_rule_gaps`](../../../../Works/handoff_rule_gaps/work_plan.md) |
 
 - [x] 🟢 **B1 `H4`** — `handoff_is_new()` 신설. 파일명 날짜로 갈랐다
 - [x] 🟢 **B2 `H1`** — `age_days()` 신설. 문턱 **14일**, 넘으면 「N일 됐다」

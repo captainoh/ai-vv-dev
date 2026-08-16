@@ -35,7 +35,7 @@ relates: []
 >
 > **별도 파일로 «분리» 하지는 않는다.** 같은 파일에 있어야 필요할 때 함께 온다 —
 > **근접성이 색인보다 낫다.** 분리하면 링크를 따라가지 않아 결국 안 읽힌다.
-> 경위: [changelog_placement](../../Works/changelog_placement/implementation_plan.md)
+> 경위: [changelog_placement](../../Works/changelog_placement/work_plan.md)
 
 ## 2. 그런데 왜 예외를 열었나 (v8.7)
 

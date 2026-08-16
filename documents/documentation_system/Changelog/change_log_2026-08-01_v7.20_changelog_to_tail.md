@@ -28,4 +28,4 @@ status: closed
   **규격을 이행하던 코드도 함께 고쳤다** — `normalize_frontmatter.py` 가
   변경이력을 앞에 놓도록 구현되어 있었다. 안 고쳤으면 **다음 마이그레이션이 되돌렸을 것**이다.
   이동 3건은 **문자 수 보존을 확인**하고 적용했다(19,357 · 237 · 103자).
-  경위: [changelog_placement](../../Works/changelog_placement/implementation_plan.md)
+  경위: [changelog_placement](../../Works/changelog_placement/work_plan.md)

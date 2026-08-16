@@ -82,8 +82,8 @@ Stop  →  이 세션이 Project_Task 계열을 고쳤나
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | `replay_hook` 수리 → `H7` 개수 판정 → **`H8` 신설** · 시험 | [`hooks`](../../Implementation/rule_monitoring/hooks/Work_Task/phase_71.md) |
-| **B** | 엔진 `content_re` · 규칙 `queue-item-closed` · 발화율 측정 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/Work_Task/phase_72.md) |
+| **A** | `replay_hook` 수리 → `H7` 개수 판정 → **`H8` 신설** · 시험 | [`hooks`](../../Implementation/rule_monitoring/hooks/feature_task/phase_71.md) |
+| **B** | 엔진 `content_re` · 규칙 `queue-item-closed` · 발화율 측정 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_72.md) |
 | **C** | 문서 반영 · 되짚기 · 마감 | **여기**(이 폴더) |
 
 ## 5. 검증 계획

@@ -8,8 +8,8 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **선행** | [Feature 분할](../rule_monitoring_feature_split/walkthrough.md) |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(`[21]`) |
 
@@ -59,7 +59,7 @@ Unit §6 에 **옛 절 → 새 자리 대응표**를 남겼다.
 **실제로 고칠 갱신형은 1건**이었고, 위험이 예상보다 훨씬 작다는 것이 그때 드러났다.
 
 **더 중요한 것은 반대 방향의 발견이다** — Feature 진척 **7건이 지금 「틀리게」 가리키고
-있었다.** `hooks/Work_Task.md` 의 `[계획서 §6.3](implementation_plan.md)` 은 같은 폴더의
+있었다.** `hooks/Work_Task.md` 의 `[계획서 §6.3](work_plan.md)` 은 같은 폴더의
 계획서를 여는데 거기 §6.3 이 없었다. **Feature 분할의 부산물로 생긴 어긋남**이고,
 이번 이관이 **그것을 고쳤다.**
 

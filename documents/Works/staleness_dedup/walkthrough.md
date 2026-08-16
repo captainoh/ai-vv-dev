@@ -3,7 +3,7 @@ type: report
 updated: 2026-08-03
 status: closed
 source:
-  - documents/Works/staleness_dedup/implementation_plan.md
+  - documents/Works/staleness_dedup/work_plan.md
   - scripts/check_doc_staleness.py
 ---
 
@@ -11,8 +11,8 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **결과** | 🟢 사본 삭제 · 호출부 8곳 전환 · **동작 동일** |
 | **수명주기** | **[박제]** |
 

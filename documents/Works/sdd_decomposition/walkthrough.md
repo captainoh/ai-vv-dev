@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **무엇을 했나** | `typed_manifest_design.md`(605행)에서 **설계가 아닌 것**을 각자의 정본으로 보냈다 |
 | **결과** | **386행**(-36% · 63 KB → 37 KB) · **ADR 4건 신설** · **층 분리는 불필요로 판정** |
-| **계획서** | [implementation_plan.md](implementation_plan.md) — 0~6단계 |
+| **계획서** | [work_plan.md](work_plan.md) — 0~6단계 |
 | **수명주기** | **박제** |
 
 ---

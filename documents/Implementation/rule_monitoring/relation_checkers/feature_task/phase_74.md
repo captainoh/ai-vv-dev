@@ -25,4 +25,4 @@ status: closed
 「또 그거네」로 이어지지 않고 매번 처음부터 진단한다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/partial_freshness`](../../../../Works/partial_freshness/implementation_plan.md) Phase B.
+[`Works/partial_freshness`](../../../../Works/partial_freshness/work_plan.md) Phase B.

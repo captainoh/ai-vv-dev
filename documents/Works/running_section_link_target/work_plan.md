@@ -93,8 +93,8 @@ if not target.endswith("Work_Task.md"):
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | 체계 §3.12.1 정정 · `templates` 예시 · 판 `v8.57` | [`documentation_system`](../../Implementation/documentation_system/Work_Task/phase_89.md) |
-| **B** | `검사 W11` 확장 · 회귀 시험 · `SDD`·skill 서술 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/Work_Task/phase_89.md) |
+| **A** | 체계 §3.12.1 정정 · `templates` 예시 · 판 `v8.57` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_89.md) |
+| **B** | `검사 W11` 확장 · 회귀 시험 · `SDD`·skill 서술 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md) |
 | **C** | `Project_Task` §1 문구 · 박제 정정 3건 · 등재 | **여기**(이 폴더) |
 
 **B 를 A 보다 먼저 밟는다** — 검사기가 Phase 링크를 못 보면 규칙이 **글자만** 바뀐다.

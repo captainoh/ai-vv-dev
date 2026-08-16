@@ -8,8 +8,8 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **결과** | ADR **5건** 신설 · 규칙 파일 순감 **55줄** · 절 번호 무변경 · 검사 4종 통과 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -20,7 +20,7 @@ status: closed
 ### 1.1 이월된 「181줄」이 실물과 맞지 않았다
 
 이 작업은 세 문서에 **「체계 §3·§4 의 근거 181줄 추출」** 로 적혀 있었다 —
-[`doc_system_split/Work_Task.md`](../doc_system_split/Work_Task.md) ·
+[`doc_system_split/Work_Task.md`](../doc_system_split/work_task.md) ·
 [`doc_system_split/walkthrough.md`](../doc_system_split/walkthrough.md) ·
 [`doc_system_relocate/walkthrough.md`](../doc_system_relocate/walkthrough.md).
 

@@ -8,8 +8,8 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **결과** | 루트 예외 2건 해소 · 변경이력 39파일화 · 검사 오류 **0** |
 | **작성자** | Claude (Opus 5, 1M context) |
 

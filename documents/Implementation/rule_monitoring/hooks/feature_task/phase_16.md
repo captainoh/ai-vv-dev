@@ -6,7 +6,7 @@ status: draft
 
 ## Phase 16 — hook `H5` 등재 🟡 착수 (2026-08-02) · 트랙 B · `SR-32`
 
-> **계획은 [계획서 §6.3](../implementation_plan.md) 이 갖는다**(앞 문서화 · 작업 원칙 `[27]` (1)).
+> **계획은 [계획서 §6.3](../feature_plan.md) 이 갖는다**(앞 문서화 · 작업 원칙 `[27]` (1)).
 > Phase 8 첫 항목(*"`Stop` hook 을 실제로 걸지 판단"*)을 이어받는다.
 
 - [x] 🟢 **결정 3건 사용자 승인** — 껍데기 없음 · `--root ${CLAUDE_PROJECT_DIR}` · `--quiet` 켬

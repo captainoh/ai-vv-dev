@@ -4,7 +4,7 @@ updated: 2026-08-06
 status: draft
 implements: [SR-30, SR-34]
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/SDD/rule_monitoring_design.md
 ---
 
 # 회귀 시험 — `tests/` — 계획
@@ -12,11 +12,11 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **감시하는 기계를 감시한다.** 약 2,400줄이 매 턴 도는데 안전망이 `py_compile` 뿐이었다. |
-| **상위** | [`SDD` §4](../../../System_Design/rule_monitoring_design.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
-| **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
+| **상위** | [`SDD` §4](../../../SDD/rule_monitoring_design.md) |
+| **진척** | [feature_task.md](feature_task.md) |
+| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../System_Design/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 ---
@@ -35,7 +35,7 @@ source:
 
 ## 변경이력
 
-- **2026-08-15 (2차)** — **`IT-22`·`IT-23` 신설**([Phase 64](Work_Task/phase_64.md)).
+- **2026-08-15 (2차)** — **`IT-22`·`IT-23` 신설**([Phase 64](feature_task/phase_64.md)).
   `SR-34`·`SR-39` 시험 **21건**이 이미 매번 돌고 있었는데 **덮는 항목이 없었다** —
   빠진 것은 «실행» 이 아니라 **«적힌 자리»** 였고 그래서 아무 검사도 울리지 않았다.
   🔴 **선례를 규칙으로 올렸다** — `IT-17`·`IT-18` 이 이미 「대상 하나 = 항목 하나」로

@@ -14,15 +14,15 @@ status: reviewed
 
 ---
 
-- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 `ADR-0008` 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../System_Design/rule_monitoring_design.md) §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/Work_Task.md)
+- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 `ADR-0008` 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../SDD/rule_monitoring_design.md) §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (59차)** **`SR-40` 실전 확인 통과 · `ADR-0008` 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [`ADR-0008`](../Decisions/0008_false_positive_layers.md) · [Phase 48](../Implementation/rule_monitoring/hooks/Work_Task.md)
+- **2026-08-06 (59차)** **`SR-40` 실전 확인 통과 · `ADR-0008` 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [`ADR-0008`](../Decisions/0008_false_positive_layers.md) · [Phase 48](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](../System_Design/rule_monitoring_design.md) §3.3 · [Phase 47](../Implementation/rule_monitoring/hooks/Work_Task.md)
+- **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](../SDD/rule_monitoring_design.md) §3.3 · [Phase 47](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (57차)** **`H3` 순서 판정을 「앞 문서화」로 넓혔다**(`plan`·`syrs`·`sdd`) — `SyRS` → `SDD` → 코드 순으로 간 세션이 위반으로 읽혔다 · **`작업 원칙 [27]` (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다** → [`SDD`](../System_Design/rule_monitoring_design.md) §3.3 · [Phase 46](../Implementation/rule_monitoring/hooks/Work_Task.md)
+- **2026-08-06 (57차)** **`H3` 순서 판정을 「앞 문서화」로 넓혔다**(`plan`·`syrs`·`sdd`) — `SyRS` → `SDD` → 코드 순으로 간 세션이 위반으로 읽혔다 · **`작업 원칙 [27]` (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다** → [`SDD`](../SDD/rule_monitoring_design.md) §3.3 · [Phase 46](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (56차)** **`SR-40` 신설 — 문서가 «새로» 생기면 배치·양식을 환기한다** — 「양식」은 hook `H2` 가 이미 잡고 있었고 새것은 **「위치」와 「환기」** 다 · 위치 적합성은 본문을 읽어야 갈린다(`SR-28`) → [`SyRS`](../SyRS/SyRS.md) §1.1 · [`SDD`](../System_Design/rule_monitoring_design.md) §3.7 · [Phase 45](../Implementation/rule_monitoring/hooks/Work_Task.md)
+- **2026-08-06 (56차)** **`SR-40` 신설 — 문서가 «새로» 생기면 배치·양식을 환기한다** — 「양식」은 hook `H2` 가 이미 잡고 있었고 새것은 **「위치」와 「환기」** 다 · 위치 적합성은 본문을 읽어야 갈린다(`SR-28`) → [`SyRS`](../SyRS/SyRS.md) §1.1 · [`SDD`](../SDD/rule_monitoring_design.md) §3.7 · [Phase 45](../Implementation/rule_monitoring/hooks/feature_task.md)
 
 - **2026-08-06 (55차)** **「갱신 내용」 구역 폐지 · 계획서 §1~§3 을 `ADR-0007` 로**(v8.22) — 그 구역은 **체계 §4.1 구조에 없는 자리**였고 담기던 것이 **진척서와 두 벌**이었다(뒤로 옮기면 두 벌이 남는다) · 🔴 **v8.21 판정 정정** — `SyRS` §0 에 *"원천을 `Decisions/` 로 옮긴"* 선례가 **두 줄 위에** 있었다 · 연쇄 둘(`SDD` §6 · `SyRS` §0)을 함께 고쳤다 · 계획서 **762 → 347줄(−54%)** → [로그](../documentation_system/Changelog/change_log_2026-08-06_v8.22_drop_update_section.md)
 
@@ -63,18 +63,18 @@ status: reviewed
 
 - **2026-08-05 (39차)** **체계 문서를 규칙·결정근거·변경이력 셋으로 갈랐다**(v8.0) — 한 파일 3,211줄·**108,770 토큰**이라 한 번의 `Read` 에 **19.5% 만** 들어왔다 · 진입점(경로 유지) + 규칙 9 + `Decisions/` + `CHANGELOG` · 표지 410건 · 내용 유실 0 → [경위](../Works/doc_system_split/walkthrough.md)
 
-- **2026-08-04 (38차)** **`H4` 가 판정 조건의 «절반» 만 내고 있었다** — 체계 §1.4 (2)는 **두 열 표**인데 hook 은 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다 · 🔴 **«미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다** · 시험 3종 추가(71종) → [경위](../Implementation/rule_monitoring/Work_Task.md) 관찰 21차
+- **2026-08-04 (38차)** **`H4` 가 판정 조건의 «절반» 만 내고 있었다** — 체계 §1.4 (2)는 **두 열 표**인데 hook 은 「쓴다」 쪽만 옮겨 적어 *"미완료가 남았으니 무조건 써라"* 로 읽혔다 · 🔴 **«미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해진다** · 시험 3종 추가(71종) → [경위](../Implementation/rule_monitoring/feature_task.md) 관찰 21차
 
-- **2026-08-04 (37차)** **예정 2번 결정 — MCP 를 «편입하지 않는다»**(사용자) — 검토안 권고를 **채택하지 않았다** · Claude 현행 유지 · **Codex·Antigravity 는 목록만**([Guide/install](../Guide/install.md) §4.2) · `boundary` **SR-29** · 근거는 **CLI 별 분기가 `SR-20` 으로 되돌아간다**는 것 → [검토안](../Works/mcp_integration/implementation_plan.md)
+- **2026-08-04 (37차)** **예정 2번 결정 — MCP 를 «편입하지 않는다»**(사용자) — 검토안 권고를 **채택하지 않았다** · Claude 현행 유지 · **Codex·Antigravity 는 목록만**([Guide/install](../Guide/install.md) §4.2) · `boundary` **SR-29** · 근거는 **CLI 별 분기가 `SR-20` 으로 되돌아간다**는 것 → [검토안](../Works/mcp_integration/work_plan.md)
 
-- **2026-08-04 (36차)** **`check_all.py` 신설 — 문서 검사 셋을 한 명령으로** — 계기는 **변경 계약이 여러 턴 빠진 것**(둘만 도는 습관) · 그 사이 등재 3건이 밀렸고 **미커밋만 보므로 되돌아가 못 잡는다** · 곁들여 **「한 줄 양식」이 검사 `W9` 의 사각지대**임을 체계 §0.2.1 에 적었다(넓힐 수 없음을 실측) → [경위](../Implementation/rule_monitoring/Work_Task.md) 관찰 18·19차
+- **2026-08-04 (36차)** **`check_all.py` 신설 — 문서 검사 셋을 한 명령으로** — 계기는 **변경 계약이 여러 턴 빠진 것**(둘만 도는 습관) · 그 사이 등재 3건이 밀렸고 **미커밋만 보므로 되돌아가 못 잡는다** · 곁들여 **「한 줄 양식」이 검사 `W9` 의 사각지대**임을 체계 §0.2.1 에 적었다(넓힐 수 없음을 실측) → [경위](../Implementation/rule_monitoring/feature_task.md) 관찰 18·19차
 
-- **2026-08-04 (35차)** **`IT-02` 사각지대를 메웠다 — `local.config.yaml` 오버라이드** — `sync_all.ps1` 실행이 **원인을 드러냈다**(설치기가 `manifest` 의 `enabled` 를 덮는다 · `codex` 가 실제로는 배포 중) · 시험이 manifest 만 믿어 **세 CLI 중 둘만** 보고 있었다 · manifest **모양 확인** 1종 추가(68종) → [경위](../Implementation/rule_monitoring/Work_Task.md) Phase 44
+- **2026-08-04 (35차)** **`IT-02` 사각지대를 메웠다 — `local.config.yaml` 오버라이드** — `sync_all.ps1` 실행이 **원인을 드러냈다**(설치기가 `manifest` 의 `enabled` 를 덮는다 · `codex` 가 실제로는 배포 중) · 시험이 manifest 만 믿어 **세 CLI 중 둘만** 보고 있었다 · manifest **모양 확인** 1종 추가(68종) → [경위](../Implementation/rule_monitoring/feature_task.md) Phase 44
 
 - **2026-08-04 (34차)** **`Guide/verify.md` 의 낡은 통과 예시 정정** — `outputStyle = Explanatory` → **`Readable Explanatory`**(2026-07-31 교체 때 안 고쳤다) · **검증 문서의 「통과 예시」가 낡으면 통과를 실패로 읽는다** · 검사기가 원리적으로 못 잡는다 · 회귀 시험 한 줄을 §1 에 더했다 → [경위](../Guide/verify.md) 변경이력
 
-- **2026-08-04 (33차)** **예정 3·4번 — `IT-02`·`IT-12`·`IT-13` 자동화**(7종) — 셋 다 **읽기만** 해서 안전 · `IT-06` 은 배포 실행이 필요해 남겼다 · 🔴 **만든 자리에서 `doc-trace` 미배포를 잡았다** · 3번은 `IT-16` 이 **메타 시험이라 요구가 없다**는 판단으로 닫았다 → [경위](../Implementation/rule_monitoring/Work_Task.md) Phase 44
+- **2026-08-04 (33차)** **예정 3·4번 — `IT-02`·`IT-12`·`IT-13` 자동화**(7종) — 셋 다 **읽기만** 해서 안전 · `IT-06` 은 배포 실행이 필요해 남겼다 · 🔴 **만든 자리에서 `doc-trace` 미배포를 잡았다** · 3번은 `IT-16` 이 **메타 시험이라 요구가 없다**는 판단으로 닫았다 → [경위](../Implementation/rule_monitoring/feature_task.md) Phase 44
 
-- **2026-08-04 (32차)** **검사 `D3` 신설 — 검사 코드 전수 목록을 기계가 대조한다** — 사용자 지적에서 출발 · 실측 **세 목록이 22·21·20** 으로 갈려 있었다(`W9`·`D2` 누락) · 🔴 **하필 계획서가 「되풀이하지 않는다」고 적어 둔 자리** · `SR-35` 가 비워 둔 「목록이 낡는 것」 · 시험 60종 · 뮤테이션 7종 → [경위](../Implementation/rule_monitoring/Work_Task.md) Phase 43
+- **2026-08-04 (32차)** **검사 `D3` 신설 — 검사 코드 전수 목록을 기계가 대조한다** — 사용자 지적에서 출발 · 실측 **세 목록이 22·21·20** 으로 갈려 있었다(`W9`·`D2` 누락) · 🔴 **하필 계획서가 「되풀이하지 않는다」고 적어 둔 자리** · `SR-35` 가 비워 둔 「목록이 낡는 것」 · 시험 60종 · 뮤테이션 7종 → [경위](../Implementation/rule_monitoring/feature_task.md) Phase 43
 
-- **2026-08-04 (31차)** **검사 `R1` — 백틱 안 «표지» 를 인정하도록 고쳤다** — 한 세션에서 세 번 걸린 뒤 원인을 찾았다: 오탐이 아니라 **「백틱 안은 지칭이 아니다」 규칙이 표지까지 지운 부작용** · 관찰 7차의 「고치지 않는다」를 뒤집었다(**반복 횟수가 판단을 바꾼다**) · 시험 53 → 55종 → [경위](../Implementation/rule_monitoring/Work_Task.md) 관찰 13차
+- **2026-08-04 (31차)** **검사 `R1` — 백틱 안 «표지» 를 인정하도록 고쳤다** — 한 세션에서 세 번 걸린 뒤 원인을 찾았다: 오탐이 아니라 **「백틱 안은 지칭이 아니다」 규칙이 표지까지 지운 부작용** · 관찰 7차의 「고치지 않는다」를 뒤집었다(**반복 횟수가 판단을 바꾼다**) · 시험 53 → 55종 → [경위](../Implementation/rule_monitoring/feature_task.md) 관찰 13차

@@ -227,7 +227,7 @@ source:
 
 ## 9. 결과 (2026-08-02 종료 · §5.2 종료 시 1회 추가)
 
-**전 단계 완료.** 상세는 [walkthrough](walkthrough.md), 단계별 기록은 [Work_Task](Work_Task.md) 가 갖는다.
+**전 단계 완료.** 상세는 [walkthrough](walkthrough.md), 단계별 기록은 [Work_Task](work_task.md) 가 갖는다.
 
 | 계획 | 실제 |
 |---|---|

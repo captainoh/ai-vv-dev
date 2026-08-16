@@ -154,7 +154,7 @@ source:
 | 무엇 | 어디에 |
 |---|---|
 | **착수 시점**의 대안·판단 | [`ADR-0007`](../../Decisions/0007_rule_monitoring_kickoff.md) — 2026-08-06 에 계획서 §3 에서 옮겼다 |
-| 언제 무엇을 했나 | [진척](../../Implementation/rule_monitoring/Work_Task.md) |
+| 언제 무엇을 했나 | [진척](../../Implementation/rule_monitoring/feature_task.md) |
 | 측정 원본 | [answer_format_readability](../../Analysis/answer_format_readability.md) |
 | 검사 코드별 규격 | [문서 관리 체계](../../documentation_system/README.md) 체계 §4.6 |
 

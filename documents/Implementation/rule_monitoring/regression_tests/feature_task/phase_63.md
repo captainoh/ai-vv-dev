@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **되는 항목** | 코드↔문서 정합성 보수 — 조율표 **Phase 4** |
 
-**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../../Works/doc_code_consistency_sweep/implementation_plan.md) Phase 4
+**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../../Works/doc_code_consistency_sweep/work_plan.md) Phase 4
 
 - [x] 🟢 `SR-34` 요구 수준 시험 **5 → 9건**(다중 루트 4건 포함)
 

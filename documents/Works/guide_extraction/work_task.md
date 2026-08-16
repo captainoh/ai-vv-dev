@@ -12,7 +12,7 @@ status_impl: done_verified
 | **현재 상태** | 🟢 **8/8 완료** (2026-07-30) — `walkthrough.md` 작성만 남았다 |
 | **다음 작업** | `walkthrough.md` 작성 후 `Project_Task.md` §2 로 이동 |
 | **차단 요소** | 없음 |
-| **계획서** | [implementation_plan.md](implementation_plan.md) |
+| **계획서** | [work_plan.md](work_plan.md) |
 
 > 이 문서는 **작업 중에만 읽힌다**고 가정하고 쓴다(체계 §3.7.2).
 > *"왜 그렇게 했나"* 는 담지 않는다 — 완료 후 `walkthrough.md` 가 갖는다.

@@ -35,4 +35,4 @@ status: closed
   **이번 감사의 1차 보고에 오탐이 1건 있었다** — *"`type: runbook` 이 규격 밖"* 은 **틀렸다**(체계 §4.2 에 있었다).
   손으로 만든 대조 목록에서 그 값을 빠뜨린 탓이다. **F4 를 만든 이유가 바로 그것이다 —
   목록은 사람이 아니라 기계가 갖고 있어야 한다.**
-  경위: [doc_consistency_audit](../../Works/doc_consistency_audit/implementation_plan.md)
+  경위: [doc_consistency_audit](../../Works/doc_consistency_audit/work_plan.md)

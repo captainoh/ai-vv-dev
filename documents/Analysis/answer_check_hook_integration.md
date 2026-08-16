@@ -6,10 +6,10 @@ source:
   - scripts/check_answer.py
   - hooks/hooks.json
   - hooks/session_close_notice.py
-  - documents/Implementation/rule_monitoring/Work_Task.md
+  - documents/Implementation/rule_monitoring/feature_task.md
 relates:
   - documents/Analysis/self_reference_marker_policy.md
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/SDD/rule_monitoring_design.md
 ---
 
 # 답변 검사기를 Stop hook 에 걸 것인가 — 2층 분리가 선행 조건이다
@@ -24,7 +24,7 @@ relates:
 
 > [!NOTE]
 > 이 사안은 새로 발견된 것이 아니다.
-> [Work_Task](../Implementation/rule_monitoring/Work_Task.md) **Phase 8** 첫 항목이
+> [Work_Task](../Implementation/rule_monitoring/feature_task.md) **Phase 8** 첫 항목이
 > *"`Stop` hook 을 실제로 걸지 판단 — 현재는 수동 실행 도구로만 두었다"* 로 이미 열려 있다.
 > 이 문서는 그 판단에 필요한 **설계와 위험**을 정리한다.
 

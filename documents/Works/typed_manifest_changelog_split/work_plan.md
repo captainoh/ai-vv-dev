@@ -9,8 +9,8 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **목적** | cap 초과(101%)를 해소하고, **문서 맨 앞에 있는 변경이력**을 규격 자리로 옮긴다 |
-| **변경 대상** | [`typed_manifest_design`](../../System_Design/typed_manifest_design.md) · [체계 §4.1](../../documentation_system/04_format.md) |
-| **진입점** | [`Project_Task`](../../Project_Task.md) · 진척은 [`Work_Task`](Work_Task.md) |
+| **변경 대상** | [`typed_manifest_design`](../../SDD/typed_manifest_design.md) · [체계 §4.1](../../documentation_system/04_format.md) |
+| **진입점** | [`Project_Task`](../../Project_Task.md) · 진척은 [`Work_Task`](work_task.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳**
 

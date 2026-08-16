@@ -23,4 +23,4 @@ status: closed
   2번의 근거: 2단 구조는 **Unit 개념에서 나온 것**인데 도구형에는 Unit 이 없다.
   **`Implementation/` 은 계속 제외한다** — 그 자리는 `Works/<issue>/` 가 이미 맡고 있어 둘 다 두면 갈라진다.
   판단 근거: 도구형은 *"제품이 아니라서"* MRS 가 없는 것이지 *"구조가 없어서"* 가 아니다.
-  적용 사례: `ai_agent_skills/documents/Works/doc_system_migration/implementation_plan.md` 체계 §7 결정 2.
+  적용 사례: `ai_agent_skills/documents/Works/doc_system_migration/work_plan.md` 체계 §7 결정 2.

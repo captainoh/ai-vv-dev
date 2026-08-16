@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-05
 status: draft
 source:
-  - documents/System_Design/typed_manifest_design.md
+  - documents/SDD/typed_manifest_design.md
   - install/bootstrap_profile.ps1
   - profiles/
 ---
@@ -12,10 +12,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/typed_manifest_design`](../../../System_Design/typed_manifest_design.md) — 그 위는 설계가 가리킨다(`SyRS` **SR-05**) |
+| **상위** | [`System_Design/typed_manifest_design`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(`SyRS` **SR-05**) |
 | **대상** | `install/bootstrap_profile.ps1` · `profiles/` — **새 장치에서 규약·설정을 재현**하는 층 |
 | **수명주기** | **[갱신]** — 프로필 층이 살아 있는 동안 |
-| **만든 경위(박제)** | [`Works/workspace_profile_portability`](../../../Works/workspace_profile_portability/implementation_plan.md) · [`Works/profile_layer_upstream`](../../../Works/profile_layer_upstream/implementation_plan.md) |
+| **만든 경위(박제)** | [`Works/workspace_profile_portability`](../../../Works/workspace_profile_portability/work_plan.md) · [`Works/profile_layer_upstream`](../../../Works/profile_layer_upstream/work_plan.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -84,7 +84,7 @@ profiles/claude/output-styles/          출력 스타일 SoT
   > **실제 이유는 «이번 작업의 범위를 이동 후보 3건으로 잡았기 때문»** 이다 — 판단이지 규격이 아니다.
   > **판단을 규칙으로 적으면 다음 사람이 「규격이 막는다」로 읽는다.**
   > 확신도 라벨 없이 규칙만 인용한 것이 원인이다(작업 원칙 `[28]`).
-  > → 같은 날 [`asset_sync`](../asset_sync/implementation_plan.md) 를 신설해 해소했다.
+  > → 같은 날 [`asset_sync`](../asset_sync/feature_plan.md) 를 신설해 해소했다.
 
 ---
 

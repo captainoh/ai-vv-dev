@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-06
 status: closed
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/SDD/rule_monitoring_design.md
   - scripts/check_answer.py
 ---
 
@@ -11,7 +11,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD` rule_monitoring_design.md](../../System_Design/rule_monitoring_design.md) — 절 구성과 제목 |
+| **변경 대상** | [`SDD` rule_monitoring_design.md](../../SDD/rule_monitoring_design.md) — 절 구성과 제목 |
 | **왜** | 2,022줄 · 65.8k 토큰으로 **한 번에 읽히지 않는다**. 나누기 전에 **경계를 먼저 세운다** |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -140,7 +140,7 @@ python -m py_compile scripts/check_answer.py
 ### 7.4 배치
 
 ```text
-documents/System_Design/
+documents/SDD/
 ├─ rule_monitoring_design.md      진입점 — 경로 유지 · 머리글 + §0 이행표 + 문서맵
 └─ rule_monitoring/
     ├─ 01_categories.md      §1                    다섯 범주

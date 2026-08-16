@@ -8,7 +8,7 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](implementation_plan.md) · 설계는 [`SDD §helper`](../../../System_Design/rule_monitoring/06_helper.md) |
+| **진입점** | [계획서](feature_plan.md) · 설계는 [`SDD §helper`](../../../SDD/rule_monitoring/06_helper.md) |
 | **수명주기** | **[누적]** — 새 Phase 만 더한다(`작업 원칙 [21]`) |
 | **현재 상태** | 도구 **2건** · 이력 **1건** · 계획된 다음 작업 **없음**(사건 구동) |
 
@@ -20,8 +20,8 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 1 | [Feature 를 열었다 ✅ (2026-08-09)](Work_Task/phase_01.md) | 🟢 |
-| 2 | [체계 §3.3 규격에 맞췄다 ✅ (2026-08-09)](Work_Task/phase_02.md) | 🟢 |
+| 1 | [Feature 를 열었다 ✅ (2026-08-09)](feature_task/phase_01.md) | 🟢 |
+| 2 | [체계 §3.3 규격에 맞췄다 ✅ (2026-08-09)](feature_task/phase_02.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 
@@ -30,7 +30,7 @@ status: draft
 - **2026-08-09** — 두 도구의 `write_text()` 를 `write_bytes` 로 바꿨다.
   Windows 에서 CRLF 로 써 **거짓 STALE** 을 만들던 자리다.
   세 도구에 걸친 작업이라 `Works/` 에 남았다 →
-  [crlf_write_fix](../../../Works/crlf_write_fix/Work_Task.md)
+  [crlf_write_fix](../../../Works/crlf_write_fix/work_task.md)
 
   **이 Feature 가 그때 있었다면 여기로 왔을 것이다.** 옮기지 않은 이유는
   그 작업이 `relation_checkers` 소속 도구까지 함께 다루고,

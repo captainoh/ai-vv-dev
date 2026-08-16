@@ -128,7 +128,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 
 - macOS / Linux: `bash install/install.sh` (symlink 사용)
-- 배포 모드별 동작은 [설계 문서](../System_Design/typed_manifest_design.md) §배포 모드 정의가 정본이다
+- 배포 모드별 동작은 [설계 문서](../SDD/typed_manifest_design.md) §배포 모드 정의가 정본이다
 
 ---
 
@@ -200,7 +200,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 > **왜 자동화하지 않나 (2026-08-04 결정)** — 세 CLI 의 등록 방식이 서로 달라
 > 배포기가 **CLI 별 분기**를 갖게 되고, 그 분기가 곧 `SR-20` 이 막은
 > **「설정 파일 동기화」로 되돌아간다.** 검토안은 「선언 편입」을 권고했으나 채택하지 않았다
-> → [검토안](../Works/mcp_integration/implementation_plan.md).
+> → [검토안](../Works/mcp_integration/work_plan.md).
 
 ---
 

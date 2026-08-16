@@ -9,7 +9,7 @@ status: reviewed
 | 항목 | 내용 |
 |---|---|
 | **상위** | [`SyRS`](../SyRS/SyRS.md) §1.1 SR-30~34·37·38 · §3 SR-27·28(boundary) |
-| **하위** | [Implementation/rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) |
+| **하위** | [Implementation/rule_monitoring](../Implementation/rule_monitoring/feature_plan.md) |
 | **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
 | **성격** | 「**지금 어떤 구조인가 · 판단내용**」(체계 §3.0). 「어떻게 도입했나」는 하위 계획서 |
 | **박제는 어디** | 「**그때** 왜 그렇게 정했나」는 [`Decisions/`](../Decisions/0001_change_contract_design.md)(체계 §3.3) |
@@ -22,7 +22,7 @@ status: reviewed
 >
 > **2026-08-06 에 파일을 나눴다**(2,408줄 · 약 81k 토큰 → 한 번에 안 읽혔다).
 > **경로는 그대로 두었다** — 바깥에서 이 경로를 문서 85곳·코드 54곳이 가리킨다.
-> 경위: [`Works/sdd_rule_monitoring_split/`](../Works/sdd_rule_monitoring_split/implementation_plan.md) §7
+> 경위: [`Works/sdd_rule_monitoring_split/`](../Works/sdd_rule_monitoring_split/work_plan.md) §7
 
 ## 0. 어느 절이 어느 요구를 이행하나
 
@@ -60,7 +60,7 @@ status: reviewed
 **절 번호는 분할 전 그대로다.** 코드·설정 54곳이 `SDD §3.x` 로 가리키고 있어 밀지 않았다.
 
 ```text
-documents/System_Design/
+documents/SDD/
 ├─ rule_monitoring_design.md      ← 이 파일. 진입점 · §0 이행표 · 문서맵
 └─ rule_monitoring/
     ├─ 01_categories.md      §1              무엇을 감시하는가 — 다섯 범주

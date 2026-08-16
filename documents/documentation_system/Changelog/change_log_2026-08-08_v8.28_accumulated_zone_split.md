@@ -80,4 +80,4 @@ status: closed
 | 진입점 | 429줄 · 71.6k | **196줄 · 29.2k**(추정 8.4k 토큰 · cap 의 34%) |
 | 아카이브 | — | 4개 · 항목 129 |
 
-경위: [`Works/project_task_split/`](../../Works/project_task_split/implementation_plan.md)
+경위: [`Works/project_task_split/`](../../Works/project_task_split/work_plan.md)

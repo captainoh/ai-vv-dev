@@ -200,7 +200,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 
 - **2026-08-13** — `IT-15` 에 **검사 묶음의 건너뛰기**를 더했다 —
   `skills/` 가 없는 저장소에서 **6단계만** 건너뛰고 **3단계(서식·규격)는 도는가**.
-  `SKIP_IF_MISSING` 의 열쇠가 스크립트였을 때는 **둘이 함께 꺼졌다**([Phase 64](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_64.md)).
+  `SKIP_IF_MISSING` 의 열쇠가 스크립트였을 때는 **둘이 함께 꺼졌다**([Phase 64](../Implementation/rule_monitoring/doc_checker/feature_task/phase_64.md)).
 
 - **2026-08-09 (2차)** — `IT-18` 에 **판정 축 → skill** 시나리오 3건을 더했다(체계 v8.37).
   체계의 배치 판정 축이 바뀌면 `doc-place`·`doc-work` 를 짚는 고유 규칙이며,
@@ -220,7 +220,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
   `IT-14` 에 얹지 않은 이유는 **대상이 다르다**는 것이다 — 그쪽은 hook, 이쪽은 검사기다.
 
 - **2026-08-06 (2차)** — `IT-14` 의 「순서」를 **「앞 문서화」**로 고쳤다.
-  `SR-33` 구현이 순서를 버렸으므로([SDD](../System_Design/rule_monitoring_design.md) §3.3)
+  `SR-33` 구현이 순서를 버렸으므로([SDD](../SDD/rule_monitoring_design.md) §3.3)
   **더 이상 순서를 시험하지 않는다** — 낡은 낱말을 두면 없는 시험을 있다고 읽는다.
 
 - **2026-08-06** — **`IT-17`(신설 환기)을 더했다** — `SR-40` 을 검증한다. `verifies` 에도 함께 넣었다.

@@ -27,4 +27,4 @@ status: closed
 `check_all` 의 5단계 누락과 **「넷을 한 번에」라 적은 세 곳**(`CLAUDE.md`·`doc-verify`·`doc-work`)은
 **기계가 못 짚는 자리**였다. 개수를 세는 문구를 **개수 없는 문구로** 바꿨다(`작업 원칙 [21]`).
 
-경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/implementation_plan.md) Phase B
+경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md) Phase B

@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-01
 status: draft
 source:
-  - documents/System_Design/typed_manifest_design.md
+  - documents/SDD/typed_manifest_design.md
   - install/install.ps1
   - install/sync_all.ps1
   - manifest.yaml
@@ -13,10 +13,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/typed_manifest_design`](../../../System_Design/typed_manifest_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
+| **상위** | [`System_Design/typed_manifest_design`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
 | **대상** | `install/install.ps1` · `install/sync_all.ps1` — **함께 움직이는 둘** |
 | **수명주기** | **[갱신]** — 배포 층이 살아 있는 동안 |
-| **만든 경위(박제)** | [`Works/memory_rename`](../../../Works/memory_rename/implementation_plan.md) · [`Works/stale_cleanup`](../../../Works/stale_cleanup/walkthrough.md) · [`Works/mcp_integration`](../../../Works/mcp_integration/implementation_plan.md) |
+| **만든 경위(박제)** | [`Works/memory_rename`](../../../Works/memory_rename/work_plan.md) · [`Works/stale_cleanup`](../../../Works/stale_cleanup/walkthrough.md) · [`Works/mcp_integration`](../../../Works/mcp_integration/work_plan.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -90,7 +90,7 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
   ([`Guide/workflow`](../../../Guide/workflow.md) §5.1 이 정본).
 - 반영 확인은 **직접 호출**로 한다 — `/skills` 목록은 근거가 못 된다
   ([`Guide/verify`](../../../Guide/verify.md) §2-1).
-- **`profiles/` 를 건드리면** [`profile_bootstrap`](../profile_bootstrap/implementation_plan.md) 도 본다 —
+- **`profiles/` 를 건드리면** [`profile_bootstrap`](../profile_bootstrap/feature_plan.md) 도 본다 —
   같은 `Deploy` Unit 이고 배포 경로가 겹친다.
 
 ---

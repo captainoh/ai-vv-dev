@@ -12,7 +12,7 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 | 항목 | 내용 |
 |------|------|
 | **결정** | 규칙 위반을 **A·B·C 세 범주**로 갈라 hook 과 subagent 에 하나씩 맡긴다(2026-07-31) |
-| **원래 자리** | [계획서](../Implementation/rule_monitoring/implementation_plan.md) §1·§3. 2026-08-06 에 여기로 옮겼다 |
+| **원래 자리** | [계획서](../Implementation/rule_monitoring/feature_plan.md) §1·§3. 2026-08-06 에 여기로 옮겼다 |
 | **`SyRS` 원천** | 🔴 **`SyRS` §0 이 이 판단들을 요구의 원천으로 든다** — `SR-27`·`SR-28` · `SR-30`~`SR-32` |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 
@@ -20,7 +20,7 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 > **본문은 옮겨 온 원문 그대로다.** 요약하지 않았다 — 요약하면 사본이 되어 낡는다.
 >
 > **지금 구조는 여기 없다** — 범주는 **다섯**으로 늘었고(`A`·`A+`·`B`·`B+`·`C`)
-> 정본은 [`SDD`](../System_Design/rule_monitoring_design.md) §1 이다.
+> 정본은 [`SDD`](../SDD/rule_monitoring_design.md) §1 이다.
 > **이 문서가 답하는 것은 «그때 무엇을 보고 그렇게 정했나» 뿐이다.**
 
 ---
@@ -30,11 +30,11 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 > **이 절은 착수 시점(2026-07-31)의 진단이다 — 지금 구조가 아니다.**
 > 범주는 넷으로 늘었고(`A`·`A+`·`B`·`C`), `B` 의 이름은 「행동 자체」로 넓어졌으며
 > *"없다"* 로 적힌 `B` 는 `H1`·`H3`·`H4` 로 이행됐다.
-> 현재 정본은 [SDD](../System_Design/rule_monitoring_design.md) §1 이며,
+> 현재 정본은 [SDD](../SDD/rule_monitoring_design.md) §1 이며,
 > 이 표는 **그때 무엇이 비어 있었나**의 기록으로 남긴다.
 
 ~~체계의 규칙을 **"무엇을 보아야 지켜졌는지 알 수 있는가"** 로 가르면 셋이 된다.~~
-**넷이다** — `A`·`A+`·`B`·`C`([SDD](../System_Design/rule_monitoring_design.md) §1).
+**넷이다** — `A`·`A+`·`B`·`C`([SDD](../SDD/rule_monitoring_design.md) §1).
 
 | 범주 (낡음) | 무엇을 보면 아는가 | 예 | 지금 장치 (낡음) |
 |---|---|---|---|

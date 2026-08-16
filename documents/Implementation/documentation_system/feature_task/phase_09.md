@@ -28,4 +28,4 @@ status: closed
 표지를 붙여 해소했다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/format_section_split`](../../../Works/format_section_split/implementation_plan.md) Phase B.
+[`Works/format_section_split`](../../../Works/format_section_split/work_plan.md) Phase B.

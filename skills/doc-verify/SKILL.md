@@ -10,7 +10,7 @@ version: 0.1.0
 
 > [!IMPORTANT]
 > 검사 규칙의 정본은 `ai_agent_skills/documents/documentation_system/README.md` **§4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3**.
-> 검사기 명세는 `documents/Works/skillization/implementation_plan.md` **§4**.
+> 검사기 명세는 `documents/Works/skillization/work_plan.md` **§4**.
 
 ---
 

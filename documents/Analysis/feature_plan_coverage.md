@@ -13,7 +13,7 @@ source:
 | **무엇** | `doc_checker` 의 Phase **17개**를 계획서와 대조했다 |
 | **왜** | *"계획서와 `Work_Task/` 를 비교하면 누락이 보인다"* 를 판정하려고 |
 | **수명주기** | **[박제]** — 그날의 사실이다. 나중에 갱신하지 않는다(`작업 원칙 [21]`) |
-| **경위** | [`Works/feature_plan_drift`](../Works/feature_plan_drift/implementation_plan.md) |
+| **경위** | [`Works/feature_plan_drift`](../Works/feature_plan_drift/work_plan.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 큰 발견**
 
@@ -83,9 +83,9 @@ source:
 
 ```bash
 # Phase 목록
-cat documents/Implementation/rule_monitoring/doc_checker/Work_Task.md
+cat documents/Implementation/rule_monitoring/doc_checker/feature_task.md
 # 계획서가 그 Phase 를 아는가
-grep -c "phase_NN" documents/Implementation/rule_monitoring/doc_checker/implementation_plan.md
+grep -c "phase_NN" documents/Implementation/rule_monitoring/doc_checker/feature_plan.md
 ```
 
 ## 변경이력

@@ -58,4 +58,4 @@ status: closed
 | `SyRS/CHANGELOG.md` | — | 306줄 · cap 45% |
 | 낱말 유실 | — | **0**(원본 8,027 낱말) |
 
-경위: [`Works/syrs_changelog_split/`](../../Works/syrs_changelog_split/implementation_plan.md)
+경위: [`Works/syrs_changelog_split/`](../../Works/syrs_changelog_split/work_plan.md)

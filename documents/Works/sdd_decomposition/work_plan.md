@@ -2,7 +2,7 @@
 type: plan
 updated: 2026-07-30
 status: closed
-source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/manifest_design_review.md, documents/Integration_Test/results/2026-06-14.md]
+source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_design_review.md, documents/Integration_Test/results/2026-06-14.md]
 ---
 
 # SDD 분해 — `typed_manifest_design.md` 에 섞인 5종을 가른다 (계획)
@@ -139,7 +139,7 @@ source: [documents/System_Design/typed_manifest_design.md, documents/Analysis/ma
 
 | 대상 | 무엇이 | 비고 |
 |---|---|---|
-| `documents/System_Design/typed_manifest_design.md` | §2·§9·§10.1·§10.3·§10.4·§11·§12 정리 · 개정 이력 rev.20 | 605행 → 약 300행 |
+| `documents/SDD/typed_manifest_design.md` | §2·§9·§10.1·§10.3·§10.4·§11·§12 정리 · 개정 이력 rev.20 | 605행 → 약 300행 |
 | `documents/Decisions/0003~0006_*.md` | **신설 4건** | §3.1 |
 | `documents/Reference/` | §10.1 · §12.2·§12.4 수용 | 기존 `*_structure.md` 와 **대조 필요** |
 | `documents/Integration_Test/results/2026-06-14.md` | **박제** — 고치지 않는다 | §3.1 이 SDD §10.4 를 가리키므로 **노후 배너** |

@@ -8,8 +8,8 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **성격** | **[박제]** — 그때의 사실이다 |
 | **결과** | 자동 발견 + `--doc` · 바이트 비교 · CRLF 95 → **LF 95** |
 

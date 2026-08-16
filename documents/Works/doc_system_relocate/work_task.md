@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
+| **계획** | [work_plan.md](work_plan.md) |
 | **보고서** | [walkthrough.md](walkthrough.md) |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 
@@ -29,7 +29,7 @@ status: closed
 
 ## 기록
 
-- **2026-08-05** 착수·완료. 앞 작업([doc_system_split](../doc_system_split/implementation_plan.md))의 연장이다.
+- **2026-08-05** 착수·완료. 앞 작업([doc_system_split](../doc_system_split/work_plan.md))의 연장이다.
 
 - **2026-08-05** 🔴 **사고 1 — 부트스트랩 중복 주입.** 마커를 못 찾아 작업 원칙이 두 벌로 들어갔다
   (`CLAUDE.md` 371 → 597줄). 원인은 **내 치환 스크립트가 LF 를 CRLF 로 바꾼 것**이고,

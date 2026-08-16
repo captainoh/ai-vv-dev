@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](implementation_plan.md) — 근거·판단은 그쪽 |
+| **진입점** | [계획서](work_plan.md) — 근거·판단은 그쪽 |
 | **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 [21]`) |
 | **보고서** | [walkthrough](walkthrough.md) — 결과와 교훈 |
 
@@ -35,7 +35,7 @@ status: closed
 - **2026-08-09 (1단계)** 배치를 `Works/` 로 판정했다.
   셋 중 `check_doc_staleness.py` 만 `relation_checkers` Feature 소속이고
   나머지 둘은 `Implementation/` 에 등재가 없다 — 한 Feature 에 닫히지 않는다.
-  근거는 [계획서 §3](implementation_plan.md).
+  근거는 [계획서 §3](work_plan.md).
 
 - **2026-08-09 (1단계)** 판정 중에 예정 23 작업이 남긴 **틀린 근거**를 발견했다 —
   *"이 저장소는 도구형이라 `Implementation/` 이 없다"*.

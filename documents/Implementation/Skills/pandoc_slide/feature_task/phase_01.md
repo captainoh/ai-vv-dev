@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-36` |
-| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/implementation_plan.md) |
+| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) |
 
 > **이 파일은 2026-08-02 에 형식 골격으로 생겼다** — 그때는 진척이 없었다.
 > 골격 배너가 *"이 작업을 다시 열게 되면 그때부터 쌓는다"* 는 **사건 트리거**를 걸어 두었고,
@@ -43,7 +43,7 @@ status: closed
 **`version: 8.0.0`** 으로 열 중 유일하게 올라가 있다 —
 `SDD` §1.3 이 정한 *"내용이 바뀌면 올린다"* 를 **이미 지키고 있는 유일한 사례**다.
 
-**조율은 [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/implementation_plan.md) 이 갖는다.**
+**조율은 [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) 이 갖는다.**
 
 ---
 

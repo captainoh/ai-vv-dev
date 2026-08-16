@@ -11,11 +11,11 @@ status: closed
 | **현재 단계** | **전 Phase 완료 (2026-08-14)** |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 |
-| **진입점** | [계획](implementation_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
-> **조율표는 [계획 §4](implementation_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
+> **조율표는 [계획 §4](work_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
 
 ---
 
@@ -24,7 +24,7 @@ status: closed
 - [x] 자리 판정 — 둘에 걸쳐 **조율형**(체계 §3.7.8)
 - [x] 작업 폴더 3종 · 조율표
 - [x] `Project_Task.md` §1 등록
-- [x] 🔴 **분모 오탐 하나를 걸러냈다**(15 → 14) → [계획 §5](implementation_plan.md)
+- [x] 🔴 **분모 오탐 하나를 걸러냈다**(15 → 14) → [계획 §5](work_plan.md)
 
 ## Phase A — walkthrough 14건 🟢 (2026-08-14)
 

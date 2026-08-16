@@ -89,7 +89,7 @@ status: accepted
 - **2026-08-05 (2차)** — 체계 §3·§4 에서 근거를 뽑아 **ADR 5건**(`ADR-DS-0004`~`0008`)을 더했다.
   v8.0 분할 때 **블록 경계 판단이 필요해 남긴 것**이며, 이동 기준 셋을 세워 갈랐다 —
   규칙이 아닐 것 · 날짜가 박힌 과거일 것 · 한 주제로 12줄 이상일 것.
-  경위: [`Works/doc_system_rationale_extract/`](../../Works/doc_system_rationale_extract/implementation_plan.md)
+  경위: [`Works/doc_system_rationale_extract/`](../../Works/doc_system_rationale_extract/work_plan.md)
 
 - **2026-08-05** — 신설. 체계 §8(설계 근거 표)을 여기로 옮기고 ADR 3건을 분리했다.
 

@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | `검사 D6` 신설(체계 `v8.44`) · `doc-work` 에 절차 두 줄 |
 | 결과 | 기준선 **0건** · 실물 주입 시 **잡는다** |
-| 자리 | 여기 · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/Work_Task/phase_69.md) · [`doc_procedure`](../../Implementation/Skills/doc_procedure/Work_Task/phase_04.md) |
+| 자리 | 여기 · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_69.md) · [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_04.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 

@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **경위** | 조율형 [`task_item_length_metric`](../../../Works/task_item_length_metric/implementation_plan.md) Phase B |
+| **경위** | 조율형 [`task_item_length_metric`](../../../Works/task_item_length_metric/work_plan.md) Phase B |
 
 - [x] 🟢 **§3.12.1 (4)** — 세는 것이 **본문**임을 명시 · §4.7.1 과의 충돌을 적었다
 - [x] 🟢 **§3.12.2 (4) 정정** — *"기준선을 올린다"* 를 뺐다
@@ -33,4 +33,4 @@ status: closed
 이미 쓰인 완료 항목을 다시 재거나 고치지 않는다 — 누적 구역이다.
 계측이 바뀌어 **저절로 통과한 10건**도 손대지 않았다.
 
-**조율 있음** — 검사기는 `doc_checker` [Phase 77](../../rule_monitoring/doc_checker/Work_Task/phase_77.md) 이 맡았다.
+**조율 있음** — 검사기는 `doc_checker` [Phase 77](../../rule_monitoring/doc_checker/feature_task/phase_77.md) 이 맡았다.

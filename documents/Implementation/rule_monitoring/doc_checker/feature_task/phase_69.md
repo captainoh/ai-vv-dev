@@ -25,4 +25,4 @@ status: closed
 **그 자리에서** 3건을 냈다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/implementation_plan.md) Phase A.
+[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/work_plan.md) Phase A.

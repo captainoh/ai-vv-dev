@@ -23,7 +23,7 @@ status: reviewed
 |-------------|-------|
 | **누가 · 어떤 시나리오로 쓰나** | [OCD](OCD/OCD.md) |
 | **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md) |
-| **어떤 구조인가** | **[SDD_Top](System_Design/SDD_Top.md)** — 설계가 넷이다. 어느 것이 무엇을 받는지 먼저 본다 |
+| **어떤 구조인가** | **[SDD_Top](SDD/SDD_Top.md)** — 설계가 넷이다. 어느 것이 무엇을 받는지 먼저 본다 |
 | **왜 그렇게 정했나** (박제 — 현재 코드와 다를 수 있다) | [Decisions/](Decisions/) |
 | **접점이 맞는지 어떻게 확인하나** | [Integration_Test](Integration_Test/Integration_Test.md) |
 | **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)** |
@@ -62,7 +62,7 @@ status: reviewed
 |---|---|
 | **`documentation_system/` 폴더가 루트에 있다** | 🟢 **2026-08-15 에 체계 §2 문서 지도에 들어왔다**(체계 `v8.49` · 「두는 저장소에만」 단서와 함께). 종전에는 **지도에 없었다** — 아래는 그때의 설명이다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, 체계 §11 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조했다.<br>🟢 **2026-08-05: 규칙서 전체가 폴더 안으로 들어갔다** — 진입점은 `documentation_system/README.md`, 짝 문서는 `templates.md`, 결정 근거는 **그 폴더 안 `Decisions/`**(저장소의 `Decisions/` 와 범위가 다르다).<br>🟢 **2026-08-05 (2차): 옛 경로 stub 2개도 지웠다** — 박제 문서의 링크 **13건**(저장소 3곳)을 **링크 보수 예외**로 고쳤다(사용자 결정 · 체계 §5.2.1). 루트에 남는 것은 **폴더 하나**뿐이다 |
 | ~~**`documentation_templates.md` 도 루트에 있다**~~ → 🟢 **2026-08-05 해소** | 위 규칙서의 **짝 문서**다(v7.12 분리). 종전 근거 *"같은 층에 두어 짝임을 드러낸다"* 는 규칙서가 **폴더**가 되면서 더 잘 지켜진다 — `documentation_system/templates.md` |
-| ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/implementation_plan.md) |
+| ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/work_plan.md) |
 
 > `documents_system.png` 도 루트에 남는다 — `documentation_system/README.md` 가 **원 초안**으로 참조한다.
 
@@ -198,11 +198,11 @@ OCD/OCD.md            (상위 없음 — 사슬의 끝 · `MRS` 는 두지 않�
 - **2026-07-30** — 적용 체계를 **v7.12** 로 올리고, 루트 예외를 **2건 → 3건**으로 늘렸다.
   체계 §3 의 작성예시 16개(441행)가 **`documentation_templates.md`** 로 분리되어 루트에 파일이 하나 늘었다.
   `Guide/` 가 아니라 루트에 둔 이유는 **규칙서와 같은 층에 있어야 짝임이 위치로 드러나기** 때문이다.
-  경위: [Works/doc_system_refactor/](Works/doc_system_refactor/implementation_plan.md)
+  경위: [Works/doc_system_refactor/](Works/doc_system_refactor/work_plan.md)
 
 - **2026-07-29** — 최초 작성. 문서 체계 **v7.9** 마이그레이션으로 `documents/` 를 **도구형 부분 적용**으로 재작성하며 신설했다.
   이전에는 진입점이 없어 **어디에 무엇이 있는지 알려면 폴더를 뒤져야 했다.**
-  경위: [Works/doc_system_migration/](Works/doc_system_migration/implementation_plan.md)
+  경위: [Works/doc_system_migration/](Works/doc_system_migration/work_plan.md)
 
 ---
 

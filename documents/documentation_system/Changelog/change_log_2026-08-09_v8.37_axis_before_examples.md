@@ -61,7 +61,7 @@ status: closed
 | `doc-work` | §1.2 의 **「기능/비기능」 제거** — 옛 축 |
 
 **그리고 이 어긋남을 앞으로 짚을 규칙을 만들었다** —
-`doc-system-axis-to-skill`([`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/Work_Task.md) Phase 28).
+`doc-system-axis-to-skill`([`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task.md) Phase 28).
 
 ## 5. 그 규칙이 이 판을 처음에는 놓쳤다
 
@@ -72,7 +72,7 @@ status: closed
 **상상으로 늘린 것이 아니라 놓친 것을 보고 늘렸다.**
 
 경위: [`Analysis/skill_staleness_feasibility`](../../Analysis/skill_staleness_feasibility.md) ·
-[`doc_procedure`](../../Implementation/Skills/doc_procedure/Work_Task.md) Phase 1
+[`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task.md) Phase 1
 
 ## 용어 요약표
 

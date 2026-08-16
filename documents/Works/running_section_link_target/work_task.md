@@ -11,11 +11,11 @@ status: closed
 | **현재 단계** | **전 Phase 완료 (2026-08-16)** |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 |
-| **진입점** | [계획](implementation_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
-> **조율표는 [계획 §4](implementation_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
+> **조율표는 [계획 §4](work_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
 
 ---
 
@@ -29,12 +29,12 @@ status: closed
 
 - [x] 회귀 시험 2건을 **빨간 채로 먼저** 썼다 — 정탐이 실패하는 것을 확인
 - [x] `CLOSING_UNIT` 정규식 — `Work_Task.md` 또는 `Work_Task/phase_NN.md`
-- [x] `SDD` 02 · `doc-verify`·`doc-work` 의 `W11` 행 → [Phase 89](../../Implementation/rule_monitoring/doc_checker/Work_Task/phase_89.md)
+- [x] `SDD` 02 · `doc-verify`·`doc-work` 의 `W11` 행 → [Phase 89](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md)
 
 ## Phase A — 체계 §3.12.1 정정 ✅ (2026-08-16 · v8.57)
 
 - [x] 축을 「닫히는가」로 · 판 `v8.57` · `Changelog/` 한 파일 · `templates` 예시
-- [x] [Phase 88](../../Implementation/documentation_system/Work_Task/phase_88.md) 에 정정 배너 → [Phase 89](../../Implementation/documentation_system/Work_Task/phase_89.md)
+- [x] [Phase 88](../../Implementation/documentation_system/feature_task/phase_88.md) 에 정정 배너 → [Phase 89](../../Implementation/documentation_system/feature_task/phase_89.md)
 
 ## Phase C — 이행·정정 ✅ (2026-08-16)
 

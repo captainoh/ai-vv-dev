@@ -84,7 +84,7 @@ relates: [SR-01, SR-02, SR-03]
 
 ## 결과
 
-- `manifest.yaml` 이 배포 선언의 정본이 된다 → [설계](../System_Design/typed_manifest_design.md) §4 스키마
+- `manifest.yaml` 이 배포 선언의 정본이 된다 → [설계](../SDD/typed_manifest_design.md) §4 스키마
 - 배포 모드 6종이 생긴다 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none`
 - 후속 결정
   - transform 의 자동 커밋 정책 → [ADR-0004](0004_external_review_response.md)

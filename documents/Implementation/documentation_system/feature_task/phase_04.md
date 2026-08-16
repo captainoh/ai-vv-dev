@@ -20,4 +20,4 @@ status: closed
 **착수 전 확인이 순서를 검증했다** — 체계 §3.12.2 가 이미
 *"코드를 먼저 고치고 문서를 나눈다"* 고 적고 있었다. B→C 는 지어낸 순서가 아니다.
 
-경위: [`Works/work_task_foldering/`](../../../Works/work_task_foldering/implementation_plan.md) Phase A
+경위: [`Works/work_task_foldering/`](../../../Works/work_task_foldering/work_plan.md) Phase A

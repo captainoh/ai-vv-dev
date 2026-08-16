@@ -8,8 +8,8 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **결과** | 체계 §3.14 신설 · 짝 문서 예시 3종 · **잔여 참조 5건** · 검사 4종 통과 |
 | **작성자** | Claude (Opus 5, 1M context) |
 

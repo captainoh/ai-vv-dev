@@ -4,8 +4,8 @@ updated: 2026-08-15
 status: draft
 implements: [SR-32]
 source:
-  - documents/System_Design/rule_monitoring/02_overview.md
-  - documents/System_Design/rule_monitoring/05_thresholds.md
+  - documents/SDD/rule_monitoring/02_overview.md
+  - documents/SDD/rule_monitoring/05_thresholds.md
   - scripts/check_all.py
 ---
 
@@ -14,11 +14,11 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **결과물의 상태**를 본다 — 서식·frontmatter·링크·밀도. 절차나 판단은 보지 않는다. |
-| **상위** | [`SDD` §2](../../../System_Design/rule_monitoring_design.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
-| **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
+| **상위** | [`SDD` §2](../../../SDD/rule_monitoring_design.md) |
+| **진척** | [feature_task.md](feature_task.md) |
+| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../System_Design/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 ---
@@ -33,7 +33,7 @@ source:
   `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
   **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
 - `--file` — hook `H2` 가 그 파일 하나만 본다
-  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [SDD](../../../System_Design/rule_monitoring_design.md) §2.3).
+  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [SDD](../../../SDD/rule_monitoring_design.md) §2.3).
     **검사기는 git 을 모른다** — 판정은 부르는 쪽이 넘긴다
 - `검사 W9` 의 「기호 정의처」 예외는 **주어를 보지 않는다**(2026-08-06)
   - 종전 키가 `"이 문서가 쓰는 기호"` 라 **문서가 주어를 바꾸자 예외가 조용히 깨졌다**
@@ -43,7 +43,7 @@ source:
   뜻이 드러나는 파일 이름을 요구하는 체계 §4.7.1 과 반대로 민다(Phase 77)
 - 임계값은 **저장소마다 다르다** — `<root>/.doccheck.json`
 - **경고 기준선** — `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다
-  (2026-08-06 · [SDD](../../../System_Design/rule_monitoring_design.md) §5.2).
+  (2026-08-06 · [SDD](../../../SDD/rule_monitoring_design.md) §5.2).
   **임계값과 축이 다르다** — 저쪽은 «얼마나 나쁜가», 이쪽은 «나빠졌는가»
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
@@ -55,7 +55,7 @@ source:
 ## 3. 도입 순서 — 옛 Unit 계획서 §6.x
 
 > **절 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.
-> 2026-08-06 에 [Unit 계획서](../implementation_plan.md) 에서 옮겨 왔다.
+> 2026-08-06 에 [Unit 계획서](../feature_plan.md) 에서 옮겨 왔다.
 
 ### 6.2 트랙 A 9단계 — 다중 문서 루트 (2026-08-01)
 
@@ -200,7 +200,7 @@ change_log_2026-08-04_5차_check_d3_registry.md
 | 3 | 세 목록 등재 — 체계 §4.6 · `doc-verify` · `doc-work` | 완료 — `D3` 0건 |
 | 4 | 회귀 시험 | 완료 — 6종 · 전체 125종 |
 | 5 | **기존 3건 이행** — 개명 · 색인 재생성 · 잔여 참조 | 완료 — `W10` 0건 |
-| 6 | 뒤 문서화 — 진척 · 체계 변경이력 로그 | 완료 — [Phase 53](Work_Task.md) |
+| 6 | 뒤 문서화 — 진척 · 체계 변경이력 로그 | 완료 — [Phase 53](feature_task.md) |
 
 **실행에서 계획과 갈린 것 둘.**
 
@@ -295,7 +295,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 1 | 검사 신설 — `_closed_while_running` | 완료 — 지금 저장소 **0건** |
 | 2 | 세 목록 등재 | 완료 — `D3` 0건 |
 | 3 | 회귀 시험 + **사고 재현** | 완료 — 4종 · 뮤테이션 1종 · 전체 129종 |
-| 4 | 뒤 문서화 | 완료 — [Phase 54](Work_Task.md) · 체계 로그 6차 |
+| 4 | 뒤 문서화 | 완료 — [Phase 54](feature_task.md) · 체계 로그 6차 |
 
 **실행에서 계획과 갈린 것 하나** — `Works/` 로 한정하려던 것을 **한정하지 않았다.**
 링크 경로를 그대로 열면 Unit 진척도 같은 잣대로 판정되고, **진행 중에는 `closed` 가 되지 않아** 한정할 이유가 없다.
@@ -370,7 +370,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 2 | `검사 D4` 신설 — `check_docs.py` | 완료 — **오탐 1건이 즉시 나와 완화**했다 |
 | 3 | 전수 목록 3곳 등재 | 완료 — 등재 전 `검사 D3` 가 3건을 보고했다 |
 | 4 | 회귀 시험 3건 | 완료 — **5건**으로 늘었다 |
-| 5 | `SDD` 반영 · 체계 `v8.39` · 뒤 문서화 | 완료 — [Phase 63](Work_Task/phase_63.md) |
+| 5 | `SDD` 반영 · 체계 `v8.39` · 뒤 문서화 | 완료 — [Phase 63](feature_task/phase_63.md) |
 
 **실행에서 계획과 갈린 것 하나** — **(C) 절 범위로도 오탐이 났다.**
 `doc-verify` §1 이 앞의 셋을 **확장자 없이** 적어, 파일명 그대로 찾으니
@@ -452,7 +452,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 2 | `skills/` 경고 기준선을 굳힌다 | 완료 — **92건**을 박았다 |
 | 3 | `check_all` 6단계 + `SKIP_IF_MISSING` 열쇠 교체 | 완료 |
 | 4 | 두 skill 절에 6단계 등재 · 회귀 시험 | 완료 — 시험 **3건**(새 파일) |
-| 5 | 예정 14(d) 갱신 · 뒤 문서화 | 완료 — [Phase 64](Work_Task/phase_64.md) |
+| 5 | 예정 14(d) 갱신 · 뒤 문서화 | 완료 — [Phase 64](feature_task/phase_64.md) |
 
 **실행에서 계획과 갈린 것 하나** — **`검사 D4` 시험 2건이 깨졌다.**
 그 시험들이 *"마지막 단계를 뺀다"* 로 사본을 만드는데, 6단계가 같은 스크립트를 다시 쓰면서
@@ -546,7 +546,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 2 | `CODE_ORDER`·`CODE_DESC` 등록 | 완료 |
 | 3 | 전수 목록 3곳 등재 | 완료 — `검사 D3` 0건 |
 | 4 | 회귀 시험 4건 | 완료 — `pytest` 214 |
-| 5 | 기준선 갱신 · `SDD` 반영 · 뒤 문서화 | 완료 — [Phase 66](Work_Task/phase_66.md) |
+| 5 | 기준선 갱신 · `SDD` 반영 · 뒤 문서화 | 완료 — [Phase 66](feature_task/phase_66.md) |
 
 **계획과 갈린 것이 없다.** `W10`·`W11`·`D4` 는 착수 뒤에 전제가 하나씩 틀렸는데
 이번에는 그러지 않았다 — **착수 전에 전수를 세고 예외를 그 수치에서 뽑았기 때문**이다.
@@ -574,11 +574,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 | Phase | 무엇 | 앞 문서화가 있는 곳 |
 |:-:|---|---|
-| 69 | `검사 D6` — 닫힌 예정 번호 | [`queue_reference_integrity`](../../../Works/queue_reference_integrity/implementation_plan.md) |
-| 70 | `검사 R2` — 절이 옮겨가도 참조가 산다 | [`format_section_split`](../../../Works/format_section_split/implementation_plan.md) |
-| 73 | `검사 L4` — 파일명 ↔ `type` | [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/implementation_plan.md) |
+| 69 | `검사 D6` — 닫힌 예정 번호 | [`queue_reference_integrity`](../../../Works/queue_reference_integrity/work_plan.md) |
+| 70 | `검사 R2` — 절이 옮겨가도 참조가 산다 | [`format_section_split`](../../../Works/format_section_split/work_plan.md) |
+| 73 | `검사 L4` — 파일명 ↔ `type` | [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/work_plan.md) |
 | 76 | `check_all` 7단계 | **없다** — Feature 하나라 조율이 없었다 |
-| 77 | `검사 W8` 계측 | [`task_item_length_metric`](../../../Works/task_item_length_metric/implementation_plan.md) |
+| 77 | `검사 W8` 계측 | [`task_item_length_metric`](../../../Works/task_item_length_metric/work_plan.md) |
 
 **이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
 
@@ -597,8 +597,14 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-08-16 (13차)** — **`검사 W11` 이 Phase 파일을 본다**(`v8.57` · [Phase 89](Work_Task/phase_89.md) ·
-  조율형 [`running_section_link_target`](../../../Works/running_section_link_target/implementation_plan.md)).
+- **2026-08-16 (14차)** — **문서 종류에 맞춘 개명**([Phase 90](feature_task/phase_90.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
+  코드가 **옛 이름과 새 이름을 둘 다 받는다** — 이름 상수 아홉 자리와 `WORK_SET` 의 모양을 바꿨다.
+  🔴 **회수는 저장소 셋이 다 끝난 뒤에만 한다** — 코드는 하나이고 저장소가 셋이라
+  한쪽 이름만 알면 아직 안 옮긴 저장소가 즉시 깨진다.
+  시험은 `TestRenameTolerance` 이고 **회수 때 회수 시험으로 바뀐다**.
+
+- **2026-08-16 (13차)** — **`검사 W11` 이 Phase 파일을 본다**(`v8.57` · [Phase 89](feature_task/phase_89.md) ·
+  조율형 [`running_section_link_target`](../../../Works/running_section_link_target/work_plan.md)).
   판정 축이 «어느 폴더인가» 가 아니라 **«그 링크가 닫히는가»** 라는 것이 이번에 확정됐다.
   🔴 **종전 한 줄이 침묵 조건이었다** — `endswith("Work_Task.md")` 라 Phase 링크를 건너뛰었고,
   `검사 W8` 은 경로에 `Work_Task` 문자열이 있어 통과한다.
@@ -606,10 +612,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   진입점(`Feature/Work_Task.md`)은 **가르지 않았다** — `status` 가 늘 `draft` 라 조용히 넘어간다.
 
 - **2026-08-15 (12차)** — **`project_task_files()` docstring 과 `SDD` 02 를 실제에 맞췄다**
-  ([Phase 88](Work_Task/phase_88.md) · 조율형 [`doc_code_consistency_sweep`](../../../Works/doc_code_consistency_sweep/implementation_plan.md)).
+  ([Phase 88](feature_task/phase_88.md) · 조율형 [`doc_code_consistency_sweep`](../../../Works/doc_code_consistency_sweep/work_plan.md)).
   🔴 **코드 «안» 의 문서는 어느 검사도 안 본다** — 신선도는 문서의 `source:` 를,
   변경 계약은 파일 조합을 볼 뿐이다. `v8.52` 에서 **본문만 고치고 설명을 두고 갔다.**
-- **2026-08-15 (11차)** — **검사 `D8`**(예정 47 · [Phase 87](Work_Task/phase_87.md) · 체계 `v8.54`).
+- **2026-08-15 (11차)** — **검사 `D8`**(예정 47 · [Phase 87](feature_task/phase_87.md) · 체계 `v8.54`).
   `D2` 순회에 얹되 **코드는 갈랐다** — 방향이 반대라(빠진 것 ↔ 있으면 안 되는 것)
   한 코드로 묶으면 기준선과 집계가 뒤엉킨다.
   **«금지된 이름» 으로 잡는다** — 허용 목록은 예외가 코드에 흩어져 완결적이지 않다.
@@ -624,7 +630,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   **경로 정규화도 함께 검증됐다**(top `../backend/…` ↔ Unit `…`).
   경위(다른 저장소): `triangle_game/documents/Works/unit_task_projection/walkthrough.md`.
 
-- **2026-08-15 (9차)** — **`Unit_Task` 축 + 검사 `D7`**(예정 44(a)(b) · [Phase 86](Work_Task/phase_86.md)).
+- **2026-08-15 (9차)** — **`Unit_Task` 축 + 검사 `D7`**(예정 44(a)(b) · [Phase 86](feature_task/phase_86.md)).
   `TASK_FILES`·`TASK_DIRS` 집합화로 **이름 비교 일곱 곳**을 걷어냈고,
   `check_project_task()` 를 **순회형**으로 바꿨다(`_task_entry()` 분리 — 서명이 바뀐다).
   🔴 **침묵 쪽 고장이라 시험을 「빨간 채로」 먼저 썼다** — 검사가 안 도는 것은
@@ -632,52 +638,52 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   `D7` 은 **직접 링크만** 본다 — 조율표는 2단계 추적이라 표 서식에 매달린다(체계 §3.13.2).
   **이 저장소에서는 0건이 정상**이라 `prefixes` 를 인자로 열어 시험이 그것을 대신 증명한다.
 
-- **2026-08-15 (8차)** — **`check_all` 8단계**(예정 42(a) · [Phase 85](Work_Task/phase_85.md)).
+- **2026-08-15 (8차)** — **`check_all` 8단계**(예정 42(a) · [Phase 85](feature_task/phase_85.md)).
   🔴 **「인자 한 줄」이 아니었다** — `--all-roots` 는 **기준선 대조를 끄므로**
   3단계를 바꿨다면 「경고가 늘었나」를 통째로 잃었다. **단계를 더했다**(6·7과 같은 길).
   실물에서 `triangle_game` **문서 루트 3개**를 확인했다.
   **(b) 신선도·변경 계약은 남는다** — 옵션 자체가 없다.
 
 - **2026-08-15 (7차)** — **§9 신설** — *"여기서 끝났다"* 를 명시하고 **Phase ↔ `Works` 대응표**를 두었다
-  ([Phase 79](Work_Task/phase_79.md) · 조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
+  ([Phase 79](feature_task/phase_79.md) · 조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
   🔴 **계기는 「누락으로 보인다」는 사용자 지적**이다 — 실측에서 Phase **17개 중 계획서가 아는 것이 7개**였고,
   다섯은 **조율형으로 옮겨간 것**(정상)이며 셋만 진짜 누락이었다.
   **이동을 안 적으면 둘이 구별되지 않는다.**
   아래 세 줄(Phase 70·73·77)이 그 진짜 누락의 보충이고, 앞으로는
-  변경 계약 **`phase-to-feature-plan`** 이 짚는다([Phase 78](../relation_checkers/Work_Task/phase_78.md)).
+  변경 계약 **`phase-to-feature-plan`** 이 짚는다([Phase 78](../relation_checkers/feature_task/phase_78.md)).
 
 - **2026-08-15 (보충)** — **Phase 77** `검사 W8` 계측을 **본문 기준**으로(체계 `v8.48` ·
-  [Phase 77](Work_Task/phase_77.md)). 상한 300 은 유지하고 **재는 방식**을 고쳤다 —
+  [Phase 77](feature_task/phase_77.md)). 상한 300 은 유지하고 **재는 방식**을 고쳤다 —
   원문으로 세면 링크 URL 이 값을 좌우해 **긴 파일 이름에 벌점**이 붙었다(실물 위반 11 → 1).
   경위: [`task_item_length_metric`](../../../Works/task_item_length_metric/walkthrough.md).
 
 - **2026-08-15 (보충)** — **Phase 73** 검사 **`L4`** 신설(파일명 ↔ `type` ·
-  [Phase 73](Work_Task/phase_73.md)). 경위: [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/walkthrough.md).
+  [Phase 73](feature_task/phase_73.md)). 경위: [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/walkthrough.md).
 
 - **2026-08-15 (보충)** — **Phase 70** 검사 **`R2`** — 절이 다른 파일로 가도 참조가 살아 있게
-  (체계 `v8.45` · [Phase 70](Work_Task/phase_70.md)).
+  (체계 `v8.45` · [Phase 70](feature_task/phase_70.md)).
   경위: [`format_section_split`](../../../Works/format_section_split/walkthrough.md).
 
-- **2026-08-14 (6차)** — **`check_all` 7단계**(작업공간 축 · [Phase 76](Work_Task/phase_76.md)).
+- **2026-08-14 (6차)** — **`check_all` 7단계**(작업공간 축 · [Phase 76](feature_task/phase_76.md)).
   **구조가 한 칸 넓어졌다** — 종전에는 모든 단계가 `args.root` 하나를 받았는데
   `session_handoff/` 는 **저장소 밖**이라 이 단계만 root 가 작업공간이다(체계 §1.4).
   🔴 **`done/` 은 검사에서 뺐다** — 닫으면서 한 단계 내려가 링크가 깨지는 것이 **설계상 필연**이고
   박제라 고칠 수도 없다. 안 빼면 `검사 E3` 39건이 영구히 남아 이 축이 죽는다(실측 39 → 3).
 
-- **2026-08-14 (5차)** — 검사 **`D6`**(닫힌 예정 번호 · 체계 `v8.44` · [Phase 69](Work_Task/phase_69.md)).
+- **2026-08-14 (5차)** — 검사 **`D6`**(닫힌 예정 번호 · 체계 `v8.44` · [Phase 69](feature_task/phase_69.md)).
   **`D5` 와 같은 길이다** — `check_project_task()` 순회에 얹었고 새 기준선 파일이 없다.
   🔴 **이 검사는 «범위»가 전부다** — 같은 판정을 저장소 전체에 걸면 **48건**이 뜨고
   대부분이 *"예정 9 를 닫았다"* 꼴의 역사 서술이라 쓸 수 없다.
   §1·§2 는 **앞을 보는 구역**이라 거기 죽은 번호는 거의 언제나 결함이다.
   조율은 [`Works/queue_reference_integrity`](../../../Works/queue_reference_integrity/walkthrough.md) 가 갖는다.
 
-- **2026-08-13 (4차)** — **§8 신설·완료** — 검사 `D5`(완료 등재의 경위 · 예정 37 · [Phase 66](Work_Task/phase_66.md)).
+- **2026-08-13 (4차)** — **§8 신설·완료** — 검사 `D5`(완료 등재의 경위 · 예정 37 · [Phase 66](feature_task/phase_66.md)).
   **새 순회도 새 기준선도 만들지 않았다** — `_completed_archive()` 가 이미 항목을 돌고,
   경고 래칫이 *"이번에 늘었나"* 를 이미 판정한다. 새로 쓴 것은 **판정 한 덩어리**뿐이다.
   **예측 26 = 실측 26** — 착수 전에 전수를 세고 예외 넷을 그 수치에서 뽑은 결과다.
   **원래 「2건째」 트리거였고 사용자 결정으로 1건에서 당겼다.**
 
-- **2026-08-13 (3차)** — **§7 신설·완료** — `skills/` 축을 관측 가능하게([Phase 64](Work_Task/phase_64.md)).
+- **2026-08-13 (3차)** — **§7 신설·완료** — `skills/` 축을 관측 가능하게([Phase 64](feature_task/phase_64.md)).
   **계기는 재측정이다** — 예정 14(d)가 *"줄어드는지 재는 것이 목적"* 이라 적어 두었는데
   **잰 적이 없었고**, 재 보니 **81 → 92** 로 늘어 있었다.
   손잡이(`--docs skills`·`--update-baseline`)는 둘 다 있었다 — 없던 것은 **일상 흐름에 거는 일**이다.
@@ -685,7 +691,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   안 바꾸면 `skills/` 가 없는 저장소에서 **3단계까지 함께 건너뛴다**(회귀 시험이 고정한다).
   🔴 **`검사 D4` 가 6단계를 강제하지 못한다** — 스크립트 이름이 이미 있어서다(§7.6 · 사건 트리거).
 
-- **2026-08-13 (2차)** — **§6 완료** — 검사 `D4` 신설과 이행이 끝났다([Phase 63](Work_Task/phase_63.md) · 체계 v8.39).
+- **2026-08-13 (2차)** — **§6 완료** — 검사 `D4` 신설과 이행이 끝났다([Phase 63](feature_task/phase_63.md) · 체계 v8.39).
   §6.4 의 「결과」 열을 채우고 **계획과 갈린 것 하나**를 그 아래 적었다 —
   **(C) 절 범위로도 오탐이 나 확장자를 뗐다.** §6.3 의 실측이 *"(C)는 통과"* 로 본 것은
   이름을 느슨하게 센 것이었고, 검사기를 실제로 돌리자 그 차이가 그 자리에서 드러났다.
@@ -707,7 +713,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   **못 잡은 것이 아니라 «잡았다» 고 잘못 말한 것**이라 침묵보다 나빴다.
   `HEAD~1` 재현으로 사고 시점의 그 줄을 정확히 잡는 것을 확인했다.
 
-- **2026-08-07 (2차)** — **§4 를 실행 결과로 채웠다** — 검사 `W10` 신설과 이행이 끝났다([Phase 53](Work_Task.md)).
+- **2026-08-07 (2차)** — **§4 를 실행 결과로 채웠다** — 검사 `W10` 신설과 이행이 끝났다([Phase 53](feature_task.md)).
   §4.1.1 에 작업공간 전체 기준선(**716개 중 145건**)을 스냅샷으로 박았다(작업 원칙 `[21]`).
   🔴 **계획에 없던 일이 하나 나왔다** — `W10` 이 **첫 두 자리 코드**여서 `D3` 의 표 대조가
   「W10」을 `W1` 로 읽었다. **등재해 두고도 «빠졌다» 고 보고하는** 자리였고, `\d+` 로 고쳤다.
@@ -720,10 +726,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   체계 §4.7.2(번호 접두)는 **함께 하지 않는다** — *"임의 순번인가"* 는 기계가 못 본다.
 
 - **2026-08-06 (3차)** — §1 에 **경고 기준선**을 적었다. 경고가 요약에서 「통과」로 접혀
-  **증가가 보이지 않던 사각지대**를 닫는다. 경위는 [Phase 50](../hooks/Work_Task.md).
+  **증가가 보이지 않던 사각지대**를 닫는다. 경위는 [Phase 50](../hooks/feature_task.md).
 
 - **2026-08-06 (2차)** — §1 에 `is_new` 를 적었다. **박제 문서가 서식 검사를 통째로 면제받던
-  구멍**을 신설 시점에만 닫는다. 경위는 [Phase 49](../hooks/Work_Task.md) 가 갖는다.
+  구멍**을 신설 시점에만 닫는다. 경위는 [Phase 49](../hooks/feature_task.md) 가 갖는다.
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).

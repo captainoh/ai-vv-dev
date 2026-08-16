@@ -11,7 +11,7 @@ status: closed
 | **되는 항목** | `Project_Task.md` §1 「규칙 준수 감시」 행 — 조율표 **Phase B** |
 | **판정** | **도입 완료** — 승격할 미완 **0건** |
 
-**경위**: 조율형 [`Works/running_section_scope`](../../../Works/running_section_scope/implementation_plan.md) Phase B
+**경위**: 조율형 [`Works/running_section_scope`](../../../Works/running_section_scope/work_plan.md) Phase B
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과·완료** · ⚠ **단서 있음** — 상태 표시 전용
 
@@ -19,8 +19,8 @@ status: closed
 
 ### 무엇을 판정했나
 
-- [x] 🟢 [계획서](../implementation_plan.md) §6 의 **도입 10단계**
-- [x] 🟢 [계획서](../implementation_plan.md) §7 의 **검증 `V1`~`V7`**
+- [x] 🟢 [계획서](../feature_plan.md) §6 의 **도입 10단계**
+- [x] 🟢 [계획서](../feature_plan.md) §7 의 **검증 `V1`~`V7`**
 - [x] 🟢 [`SyRS`](../../../SyRS/SyRS.md) 감시 층 **요구 전수**
 
 ### 도입 10단계
@@ -40,16 +40,16 @@ status: closed
 
 | # | 판정 | 근거 |
 |:--:|:--:|---|
-| V1·V2 | 🟢 | [Phase 1](../hooks/Work_Task/phase_01.md) 검증 6건 — 목록 출력 · 빈 폴더에서 조용히 통과 |
+| V1·V2 | 🟢 | [Phase 1](../hooks/feature_task/phase_01.md) 검증 6건 — 목록 출력 · 빈 폴더에서 조용히 통과 |
 | V3 | 🟢 | 같은 Phase — plugin 이 `hooks/hooks.json` 을 **그대로 읽는다**. 후퇴안 불필요 |
-| V4 | ⚠ | [Phase 2](../hooks/Work_Task/phase_02.md) 5건 조용히 통과. **아래 단서** |
+| V4 | ⚠ | [Phase 2](../hooks/feature_task/phase_02.md) 5건 조용히 통과. **아래 단서** |
 | V5 | 🟢 | `--strict` 를 쓰지 않았다 — `검사 W2` 28건이 작업을 막지 않는다 |
 | V6 | 🟢 | C 범주 실측 0건 → 3단계 취소 |
 | V7 | 🟢 | `check_all` 1~6단계 통과(2026-08-16 실행) |
 
 ### ⚠ `V4` 는 「방어 확인」이 아니라 「사례 없음」이다
 
-[계획서](../implementation_plan.md) 변경이력 9차가 이미 그렇게 적었다.
+[계획서](../feature_plan.md) 변경이력 9차가 이미 그렇게 적었다.
 합성 5건이 조용히 통과한 것은 확인됐으나, **실운영 오탐률을 능동으로 잰 적은 없다.**
 
 **그럼에도 도입 완료로 판정한다** — 재는 방법이 없어서가 아니라,
@@ -67,7 +67,7 @@ status: closed
 
 ### 승격할 것이 없다
 
-미완으로 남은 것은 [Phase 1](../hooks/Work_Task/phase_01.md)·[Phase 2](../hooks/Work_Task/phase_02.md) 의
+미완으로 남은 것은 [Phase 1](../hooks/feature_task/phase_01.md)·[Phase 2](../hooks/feature_task/phase_02.md) 의
 **관찰 항목 두 개**(`1~2주 관찰` · `오탐 건수 실측`)뿐이다.
 
 | 왜 승격하지 않나 |

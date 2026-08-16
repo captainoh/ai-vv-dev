@@ -6,7 +6,7 @@ status: closed
 
 ## Phase 21 — `source:` 규격 확정 · `MISSING` 12 → 0 ✅ (2026-08-03)
 
-> **앞 문서화**는 [계획서 §6.5](../implementation_plan.md), 규격 정본은 [체계 §4.4](../../../../documentation_system/README.md).
+> **앞 문서화**는 [계획서 §6.5](../feature_plan.md), 규격 정본은 [체계 §4.4](../../../../documentation_system/README.md).
 
 - [x] **규격 둘을 세웠다**
 

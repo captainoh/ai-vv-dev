@@ -11,11 +11,11 @@ status: closed
 | **현재 단계** | **전 Phase 완료 (2026-08-14)** |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 — 결정 여섯은 권고안대로 처리했다 |
-| **진입점** | [계획](implementation_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
-> **조율표는 [계획 §4](implementation_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
+> **조율표는 [계획 §4](work_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
 
 ---
 

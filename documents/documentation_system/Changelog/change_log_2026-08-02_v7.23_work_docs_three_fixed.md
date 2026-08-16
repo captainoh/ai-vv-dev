@@ -30,4 +30,4 @@ status: closed
   검사 **`D2`·`W8`** 을 체계 §4.6 표에 등재했다.
   **절 번호 체계 §3.7.3 은 그대로 두었다** — 참조가 12개 문서 20여 곳에 있어 재배치하면 전부 끊어진다.
   종전 규격을 인용한 **박제 문서는 고치지 않는다**(`[21]`).
-  경위: [Works/document_set_fixation](../../Works/document_set_fixation/implementation_plan.md)
+  경위: [Works/document_set_fixation](../../Works/document_set_fixation/work_plan.md)

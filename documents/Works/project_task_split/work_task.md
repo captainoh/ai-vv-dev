@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
+| **계획** | [work_plan.md](work_plan.md) |
 | **보고서** | [walkthrough.md](walkthrough.md) |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 
@@ -22,7 +22,7 @@ status: closed
 | # | 단계 | 상태 |
 |:-:|---|:--|
 | 0 | 체계 규칙 파일 읽기(`Changelog/`·`Decisions/` 제외) | 🟢 완료 — 고칠 곳 8자리 확인 |
-| 1 | `project_task_files` 헬퍼 신설 · `W8`·`W4`·`_completed_zone` 전환 | 🟢 [Phase 57](../../Implementation/rule_monitoring/doc_checker/Work_Task.md) |
+| 1 | `project_task_files` 헬퍼 신설 · `W8`·`W4`·`_completed_zone` 전환 | 🟢 [Phase 57](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | 2 | 회귀 시험 + 뮤테이션 추가 | 🟢 시험 163 · 뮤테이션 16 |
 | 3 | 완료 구역을 차수 구간으로 분할 · 색인 신설 | 🟢 4개 · 항목 129 · 유실 0 |
 | 4 | 진입점 §3 을 색인 표로 교체 | 🟢 **71.6k → 29.2k** |

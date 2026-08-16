@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **목적** | 시나리오 ID 를 `OC-000N` 으로 세우고, `SR` 자릿수 정책을 정하며, `OCD` 의 빈 곳을 채운다 |
 | **변경 대상** | [`OCD`](../../OCD/OCD.md) · 체계 §3.2·§3.2.1 · `templates` · `tests/` |
-| **진입점** | 진척은 [`Work_Task`](Work_Task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

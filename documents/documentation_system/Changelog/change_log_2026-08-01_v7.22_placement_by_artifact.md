@@ -32,4 +32,4 @@ status: closed
   **helper 는 «요구가 없는 기능» 의 자리**다 — 없으면 그 구현이 `Works/` 로 흘러간다.
   **전수 재판정 16건 — 이동 후보 3 · 경계 2 · 제자리 11.** 그러나 **소급하지 않는다**(체계 §0.1) —
   자리는 규격으로 열되 **다음에 그 대상을 고칠 때** 입주한다. 빈 폴더는 만들지 않는다.
-  경위: [placement_criterion](../../Works/placement_criterion/implementation_plan.md)
+  경위: [placement_criterion](../../Works/placement_criterion/work_plan.md)

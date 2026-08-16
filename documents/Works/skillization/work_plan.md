@@ -4,7 +4,7 @@ updated: 2026-07-29
 status: closed
 source:
   - documents/documentation_system.md
-  - documents/Works/doc_system_migration/implementation_plan.md
+  - documents/Works/doc_system_migration/work_plan.md
   - skills/
   - manifest.yaml
 ---
@@ -292,7 +292,7 @@ version: 0.1.0
 ### 4.1 명세 — 실측으로 모인 요구 8건
 
 **전부 이번 작업에서 실제로 밟은 것이다.** 추측으로 늘리지 않았다.
-출처: [마이그레이션 계획서 §9.1·§11.5](../doc_system_migration/implementation_plan.md)
+출처: [마이그레이션 계획서 §9.1·§11.5](../doc_system_migration/work_plan.md)
 
 | # | 요구 | 언제 드러났나 |
 |---|---|---|

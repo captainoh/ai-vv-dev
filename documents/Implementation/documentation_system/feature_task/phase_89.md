@@ -11,7 +11,7 @@ status: closed
 | **변경 대상** | 체계 §3.12.1 · `templates.md` §1 예시 · 판 `v8.57` |
 | **되는 항목** | [Phase 88](phase_88.md) 의 과잉 — 조율표 **Phase A** |
 
-**경위**: 조율형 [`Works/running_section_link_target`](../../../Works/running_section_link_target/implementation_plan.md) Phase A
+**경위**: 조율형 [`Works/running_section_link_target`](../../../Works/running_section_link_target/work_plan.md) Phase A
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과·되고 있음** — 상태 표시 전용
 

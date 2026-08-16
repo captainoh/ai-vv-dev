@@ -31,4 +31,4 @@ status: closed
 층을 갈라 두 장치가 겹치지 않게 했다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/closing_enforcement`](../../../../Works/closing_enforcement/implementation_plan.md) Phase B.
+[`Works/closing_enforcement`](../../../../Works/closing_enforcement/work_plan.md) Phase B.

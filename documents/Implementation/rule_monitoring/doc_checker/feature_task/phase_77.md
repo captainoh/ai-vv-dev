@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-30`(문서 규격 검사) |
-| **경위** | 조율형 [`task_item_length_metric`](../../../../Works/task_item_length_metric/implementation_plan.md) Phase A |
+| **경위** | 조율형 [`task_item_length_metric`](../../../../Works/task_item_length_metric/work_plan.md) Phase A |
 
 - [x] 🟢 `item_length()` 헬퍼 — 링크를 **표시 텍스트**로 바꾼 뒤 센다
 - [x] 🟢 두 함수 적용 — 진입점 §3 · 완료 아카이브. **같은 헬퍼를 공유한다**
@@ -44,4 +44,4 @@ status: closed
 `completed_031_060.md:29` 는 **본문 326자**로 진짜 초과다.
 누적 구역의 기존 줄은 손대지 않으므로(`작업 원칙 [21]`) 경고로 남는 것이 정상이다.
 
-**조율 있음** — 체계 문구는 `documentation_system` [Phase 15](../../../documentation_system/Work_Task/phase_15.md) 가 맡았다.
+**조율 있음** — 체계 문구는 `documentation_system` [Phase 15](../../../documentation_system/feature_task/phase_15.md) 가 맡았다.

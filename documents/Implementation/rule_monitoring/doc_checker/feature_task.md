@@ -8,8 +8,8 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **Unit** | [rule_monitoring](../Work_Task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
+| **계획** | [feature_plan.md](feature_plan.md) |
+| **Unit** | [rule_monitoring](../feature_task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 6, 13, 38, 43** |
 
@@ -22,27 +22,28 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 6 | [가독성 지표와 검사 R1 을 검사기에 ✅ (2026-07-31) · 트랙 B](Work_Task/phase_06.md) | 🟢 |
-| 13 | [다중 문서 루트 검사 ✅ (2026-08-01) · SR-32](Work_Task/phase_13.md) | 🟢 |
-| 38 | [색 원 규칙을 «재주입 층» 과 «검사» 에 배치 ✅ (2026-08-04)](Work_Task/phase_38.md) | 🟢 |
-| 43 | [검사 `D3` 신설 · 전수 목록 대조 ✅ (2026-08-04)](Work_Task/phase_43.md) | 🟢 |
-| 53 | [검사 `W10` 신설 · 파일명은 영문으로 ✅ (2026-08-07)](Work_Task/phase_53.md) | 🟢 |
-| 54 | [검사 `W11` 신설 · 진행 중인데 끝나 있다 ✅ (2026-08-07)](Work_Task/phase_54.md) | 🟢 |
-| 57 | [`Project_Task` 를 «폴더로» 읽는다 ✅ (2026-08-08)](Work_Task/phase_57.md) | 🟢 |
-| 58 | [`F1`·`F3` 이 `SKILL.md` 를 모른다 ✅ (2026-08-08)](Work_Task/phase_58.md) | 🟢 |
-| 59 | [`Work_Task` 분할에 대비했다 ✅ (2026-08-09 · 체계 v8.38)](Work_Task/phase_59.md) | 🟢 |
-| 63 | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다 ✅ (2026-08-13 · 체계 v8.39)](Work_Task/phase_63.md) | 🟢 |
-| 64 | [`skills/` 축을 관측 가능하게 ✅ (2026-08-13)](Work_Task/phase_64.md) | 🟢 |
-| 66 | [검사 `D5` · 완료 등재가 «경위» 를 가리키는가 ✅ (2026-08-13 · 예정 37)](Work_Task/phase_66.md) | 🟢 |
-| 69 | [검사 `D6` · 닫힌 예정 번호를 가리키는가 ✅ (2026-08-14 · 체계 v8.44)](Work_Task/phase_69.md) | 🟢 |
-| 70 | [절이 다른 파일로 가도 참조가 살아 있게 ✅ (2026-08-14 · 체계 v8.45)](Work_Task/phase_70.md) | 🟢 |
-| 73 | [검사 `L4` 신설: 파일명 ↔ `type` ✅ (2026-08-14)](Work_Task/phase_73.md) | 🟢 |
-| 76 | [`check_all` 7단계: 저장소 «밖» 을 본다 ✅ (2026-08-14)](Work_Task/phase_76.md) | 🟢 |
-| 77 | [`검사 W8` 길이를 «본문» 으로 센다 ✅ (2026-08-15)](Work_Task/phase_77.md) | 🟢 |
-| 79 | [계획서 §9: 「여기서 끝났다」를 적는다 ✅ (2026-08-15)](Work_Task/phase_79.md) | 🟢 |
-| 85 | [`check_all` 8단계: 흡수된 하위 저장소를 본다 ✅ (2026-08-15)](Work_Task/phase_85.md) | 🟢 |
-| 86 | [`Unit_Task` 를 검사가 본다 · 검사 `D7` 신설 ✅ (2026-08-15)](Work_Task/phase_86.md) | 🟢 |
-| 87 | [검사 `D8` — `Implementation` 의 완료 보고 ✅ (2026-08-15)](Work_Task/phase_87.md) | 🟢 |
-| 88 | [`project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)](Work_Task/phase_88.md) | 🟢 |
-| 89 | [`검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)](Work_Task/phase_89.md) | 🟢 |
+| 6 | [가독성 지표와 검사 R1 을 검사기에 ✅ (2026-07-31) · 트랙 B](feature_task/phase_06.md) | 🟢 |
+| 13 | [다중 문서 루트 검사 ✅ (2026-08-01) · SR-32](feature_task/phase_13.md) | 🟢 |
+| 38 | [색 원 규칙을 «재주입 층» 과 «검사» 에 배치 ✅ (2026-08-04)](feature_task/phase_38.md) | 🟢 |
+| 43 | [검사 `D3` 신설 · 전수 목록 대조 ✅ (2026-08-04)](feature_task/phase_43.md) | 🟢 |
+| 53 | [검사 `W10` 신설 · 파일명은 영문으로 ✅ (2026-08-07)](feature_task/phase_53.md) | 🟢 |
+| 54 | [검사 `W11` 신설 · 진행 중인데 끝나 있다 ✅ (2026-08-07)](feature_task/phase_54.md) | 🟢 |
+| 57 | [`Project_Task` 를 «폴더로» 읽는다 ✅ (2026-08-08)](feature_task/phase_57.md) | 🟢 |
+| 58 | [`F1`·`F3` 이 `SKILL.md` 를 모른다 ✅ (2026-08-08)](feature_task/phase_58.md) | 🟢 |
+| 59 | [`Work_Task` 분할에 대비했다 ✅ (2026-08-09 · 체계 v8.38)](feature_task/phase_59.md) | 🟢 |
+| 63 | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다 ✅ (2026-08-13 · 체계 v8.39)](feature_task/phase_63.md) | 🟢 |
+| 64 | [`skills/` 축을 관측 가능하게 ✅ (2026-08-13)](feature_task/phase_64.md) | 🟢 |
+| 66 | [검사 `D5` · 완료 등재가 «경위» 를 가리키는가 ✅ (2026-08-13 · 예정 37)](feature_task/phase_66.md) | 🟢 |
+| 69 | [검사 `D6` · 닫힌 예정 번호를 가리키는가 ✅ (2026-08-14 · 체계 v8.44)](feature_task/phase_69.md) | 🟢 |
+| 70 | [절이 다른 파일로 가도 참조가 살아 있게 ✅ (2026-08-14 · 체계 v8.45)](feature_task/phase_70.md) | 🟢 |
+| 73 | [검사 `L4` 신설: 파일명 ↔ `type` ✅ (2026-08-14)](feature_task/phase_73.md) | 🟢 |
+| 76 | [`check_all` 7단계: 저장소 «밖» 을 본다 ✅ (2026-08-14)](feature_task/phase_76.md) | 🟢 |
+| 77 | [`검사 W8` 길이를 «본문» 으로 센다 ✅ (2026-08-15)](feature_task/phase_77.md) | 🟢 |
+| 79 | [계획서 §9: 「여기서 끝났다」를 적는다 ✅ (2026-08-15)](feature_task/phase_79.md) | 🟢 |
+| 85 | [`check_all` 8단계: 흡수된 하위 저장소를 본다 ✅ (2026-08-15)](feature_task/phase_85.md) | 🟢 |
+| 86 | [`Unit_Task` 를 검사가 본다 · 검사 `D7` 신설 ✅ (2026-08-15)](feature_task/phase_86.md) | 🟢 |
+| 87 | [검사 `D8` — `Implementation` 의 완료 보고 ✅ (2026-08-15)](feature_task/phase_87.md) | 🟢 |
+| 88 | [`project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)](feature_task/phase_88.md) | 🟢 |
+| 89 | [`검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)](feature_task/phase_89.md) | 🟢 |
+| 90 | [개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟡 (2026-08-16~)](feature_task/phase_90.md) | 🟡 |
 

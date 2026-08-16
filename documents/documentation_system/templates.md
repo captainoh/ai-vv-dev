@@ -268,7 +268,7 @@ source: [lib/core/sync/]
 | 항목 | 내용 |
 |------|------|
 | **상위** | [OCD](../OCD/OCD.md) — 도구형이면 *"없다. 사슬의 꼭대기다"* 로 적는다 |
-| **하위** | [SDD_Top](../System_Design/SDD_Top.md) |
+| **하위** | [SDD_Top](../SDD/SDD_Top.md) |
 
 ## 0. 어디서 모았나
 | 원천 | 무엇을 |
@@ -318,7 +318,7 @@ source: [lib/core/sync/]
 > **아래는 «사슬형» 예시다** — 큰 설계를 `sub/` 로 **쪼갠** 경우(체계 §3.3.1 기준 1).
 > **«지도형»**(있던 설계들 위에 얹은 진입점 · 기준 2)은 둘이 다르다 —
 > **`implements:` 를 갖지 않고**, `## 2` 가 Unit 목록 대신 **설계 ↔ Unit 대응표**가 된다.
-> 실물: [`ai_agent_skills/documents/System_Design/SDD_Top.md`](../System_Design/SDD_Top.md)
+> 실물: [`ai_agent_skills/documents/SDD/SDD_Top.md`](../SDD/SDD_Top.md)
 
 ````markdown
 ---
@@ -380,7 +380,7 @@ source: [lib/core/sync/retry_policy.dart]
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [SDD_Sync](../System_Design/sub/SDD_Sync.md) |
+| **상위** | [SDD_Sync](../SDD/sub/SDD_Sync.md) |
 
 ## 1. 세부기능 구현 계획
 | # | 작업 | 산출물 |
@@ -729,7 +729,7 @@ updated: 2026-07-27
 status: reviewed
 ---
 
-> ⚠ 이 문서는 **2026-07-05 시점 분석**이다. 현재 설계는 [SDD_Top](../System_Design/SDD_Top.md) 참조.
+> ⚠ 이 문서는 **2026-07-05 시점 분석**이다. 현재 설계는 [SDD_Top](../SDD/SDD_Top.md) 참조.
 
 # 로컬 저장소 비교 분석 (2026-07-05 스냅샷)
 

@@ -15,7 +15,7 @@ source:
 | **한 일** | 규모 판정 폐지 · 문서 3종 고정 · 검사 `D2`·`W8` 신설 · 충돌 12건 정정 |
 | **판 번호** | 체계 **v7.23**(형식 고정) → **v7.24**(전수 읽기 정정) |
 | **기간** | 2026-08-02 (한 세션) |
-| **계획** | [implementation_plan](implementation_plan.md) · **진척** [Work_Task](Work_Task.md) |
+| **계획** | [implementation_plan](work_plan.md) · **진척** [Work_Task](work_task.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 ---

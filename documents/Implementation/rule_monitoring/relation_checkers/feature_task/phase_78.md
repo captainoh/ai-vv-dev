@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-33`(변경 계약) |
-| **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/implementation_plan.md) Phase A |
+| **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md) Phase A |
 
 - [x] 🟢 새 규칙 `phase-to-feature-plan` — `change_contract.common.yaml`
 - [x] 🟢 트리거는 **Phase 파일만** — `documents/Implementation/**/Work_Task/*.md`
@@ -40,4 +40,4 @@ status: closed
 *"근거가 바뀌었다"* 가 **늘 참**이 된다. 실측에서도 Feature 계획서 일곱의 `source:` 는
 전부 손으로 쓰는 문서였다 → [`Analysis`](../../../../Analysis/feature_plan_coverage.md) §5.
 
-**조율 있음** — 계획서 정비는 `doc_checker` [Phase 79](../../doc_checker/Work_Task/phase_79.md) 가 맡았다.
+**조율 있음** — 계획서 정비는 `doc_checker` [Phase 79](../../doc_checker/feature_task/phase_79.md) 가 맡았다.

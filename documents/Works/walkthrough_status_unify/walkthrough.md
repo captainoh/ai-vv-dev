@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | walkthrough **14건** → `closed` · 체계 §4.2.1 에 「선택」 명시 · 예정 24 등재 |
 | 결과 | `type: report` 의 `status` 가 **`closed` 43 · `skeleton` 11 · `corrected` 1** 로 정리됐다 |
-| 자리 | 여기 · [`documentation_system` Phase 13](../../Implementation/documentation_system/Work_Task/phase_13.md) |
+| 자리 | 여기 · [`documentation_system` Phase 13](../../Implementation/documentation_system/feature_task/phase_13.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의** · 🔴 **가장 자주 틀리는 곳**
 

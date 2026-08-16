@@ -8,7 +8,7 @@ status: closed
 
 > [!IMPORTANT]
 > **2026-08-04 — 이 검토가 닫혔다. 결론: 편입하지 않는다**(사용자 결정).
-> 결정 내용과 근거는 [계획서](implementation_plan.md) 머리의 배너가 갖는다.
+> 결정 내용과 근거는 [계획서](work_plan.md) 머리의 배너가 갖는다.
 > 이행물: `SyRS` **SR-29**(`boundary`) · [`Guide/install`](../../Guide/install.md) §4.2(CLI 별 목록).
 
 > [!WARNING]
@@ -16,13 +16,13 @@ status: closed
 > 이 작업은 **체계 v7.23(3종 고정) 이전에 진행**되어 진척을 따로 남기지 않았다.
 > 비어 있는 것이 **그때의 사실**이므로 소급해 지어내지 않는다(작업 원칙 `[21]`).
 >
-> **무엇을 했는지는 [계획서](implementation_plan.md) 가 갖는다.**
+> **무엇을 했는지는 [계획서](work_plan.md) 가 갖는다.**
 > **채우는 시점**(사건 트리거): 이 작업을 **다시 열게 되면** 그때부터 여기 쌓는다.
 
 | 항목 | 내용 |
 |------|------|
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
-| **계획 정본** | [implementation_plan](implementation_plan.md) |
+| **계획 정본** | [implementation_plan](work_plan.md) |
 | **상태** | ⬜ **미작성**(소급 생성 · 2026-08-02) |
 
 ---

@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **되는 항목** | 코드↔문서 정합성 보수 — 조율표 **Phase 1** |
 
-**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../../Works/doc_code_consistency_sweep/implementation_plan.md) Phase 1
+**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../../Works/doc_code_consistency_sweep/work_plan.md) Phase 1
 
 - [x] 🟢 docstring 이 `TASK_FILES`·`TASK_DIRS` 를 말하게 했다
 - [x] 🟢 `SDD` 02 의 같은 서술 · **옵션 이름이 둘이라는 대비** 한 문단

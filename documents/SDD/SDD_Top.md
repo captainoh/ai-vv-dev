@@ -3,10 +3,10 @@ type: sdd
 updated: 2026-08-09
 status: draft
 source:
-  - documents/System_Design/typed_manifest_design.md
-  - documents/System_Design/rule_monitoring_design.md
-  - documents/System_Design/skill_layer_design.md
-  - documents/System_Design/documentation_system_design.md
+  - documents/SDD/typed_manifest_design.md
+  - documents/SDD/rule_monitoring_design.md
+  - documents/SDD/skill_layer_design.md
+  - documents/SDD/documentation_system_design.md
   - documents/SyRS/SyRS.md
 ---
 
@@ -45,10 +45,10 @@ source:
 
 | 설계 (`System_Design/`) | 짝 Unit (`Implementation/`) | 무엇을 다루나 |
 |---|---|---|
-| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](../Implementation/Deploy/asset_sync/implementation_plan.md) | 자산을 여러 CLI 로 **배포·적용** |
-| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](../Implementation/rule_monitoring/implementation_plan.md) | 규칙을 **지키게** 하는 검사·hook |
+| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](../Implementation/Deploy/asset_sync/feature_plan.md) | 자산을 여러 CLI 로 **배포·적용** |
+| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](../Implementation/rule_monitoring/feature_plan.md) | 규칙을 **지키게** 하는 검사·hook |
 | [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md#2-묶음--함께-움직이는-것끼리) — **Feature 셋** | 되풀이 절차를 **skill 로** |
-| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](../Implementation/documentation_system/implementation_plan.md) | 문서 **작성규칙** 자체 |
+| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](../Implementation/documentation_system/feature_plan.md) | 문서 **작성규칙** 자체 |
 
 **둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
 

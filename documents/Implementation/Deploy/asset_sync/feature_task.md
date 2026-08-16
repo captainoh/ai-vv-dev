@@ -11,4 +11,4 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 1 | [미작성](Work_Task/phase_01_skeleton.md) | ⬜ |
+| 1 | [미작성](feature_task/phase_01_skeleton.md) | ⬜ |

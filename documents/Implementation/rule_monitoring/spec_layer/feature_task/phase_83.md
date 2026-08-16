@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-34`·`SR-39` |
-| **경위** | 조율형 [`answer_log_and_req_tests`](../../../../Works/answer_log_and_req_tests/implementation_plan.md) Phase D |
+| **경위** | 조율형 [`answer_log_and_req_tests`](../../../../Works/answer_log_and_req_tests/work_plan.md) Phase D |
 
 - [x] 🟢 `SyRS` 이행표 — `SR-39` **🟡 → 🟢** · `SR-34` 에 시험 5건 등재
 - [x] 🟢 `SDD` §3.2 — 기본 켜기 · 자리(작업공간) · 회전 · **강제 못 하는 한계**

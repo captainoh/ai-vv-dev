@@ -27,4 +27,4 @@ status: closed
 이 Phase 가 하는 일은 **지시의 «순서» 를 바꾸는 것**뿐이고, 그것이 가능한 대응의 전부다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/partial_freshness`](../../../../Works/partial_freshness/implementation_plan.md) Phase A.
+[`Works/partial_freshness`](../../../../Works/partial_freshness/work_plan.md) Phase A.

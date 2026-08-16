@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-16
 status: draft
 source:
-  - documents/System_Design/rule_monitoring_design.md
+  - documents/SDD/rule_monitoring_design.md
   - documents/documentation_system/README.md
   - scripts/check_docs.py
   - skills/doc-work/SKILL.md
@@ -18,10 +18,10 @@ source:
 |------|------|
 | **목적** | 규칙을 AI CLI 가 실제로 지키는지 **기계가 관찰**하게 한다. 대상은 **문서 규칙(트랙 A)** 과 **출력 형식 규칙(트랙 B)** 둘이다 |
 | **동기** | 검사기는 **결과물의 상태**만 본다. *"그때 그 절차를 밟았는가"* 와 *"그 판단이 맞는가"* 는 **아무도 보지 않는다** |
-| **범위** | Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기) + **검사기 3종** + **출력 형식 지표**. §2<br>🔴 **`H6` 는 2026-08-04 에 폐기** — `SR-33` 을 `H3` 발화에 흡수했다([SDD](../../System_Design/rule_monitoring_design.md) §3.3)<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건)<br>🔴 **2026-08-04 에 「이 층 «자신» 의 회귀 시험」이 범위에 들어왔다**(`tests/` · Phase 41).<br>착수 때는 없던 항목이다 — **감시하는 기계가 감시받지 않는다**는 것이 드러나 넓혔다 |
+| **범위** | Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기) + **검사기 3종** + **출력 형식 지표**. §2<br>🔴 **`H6` 는 2026-08-04 에 폐기** — `SR-33` 을 `H3` 발화에 흡수했다([SDD](../../SDD/rule_monitoring_design.md) §3.3)<br>**감사 subagent 는 취소됐다**(Phase 3 — C 범주 위반 실측 0건)<br>🔴 **2026-08-04 에 「이 층 «자신» 의 회귀 시험」이 범위에 들어왔다**(`tests/` · Phase 41).<br>착수 때는 없던 항목이다 — **감시하는 기계가 감시받지 않는다**는 것이 드러나 넓혔다 |
 | **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md) — 2026-07-31 측정(박제) |
 | **규모** | **대** — 도입이 **10단계**로 늘었고 각 단계 사이에 관찰 기간이 들어간다(§6 · §6.1~§6.3) |
-| **상위** | [`System_Design/rule_monitoring_design`](../../System_Design/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
+| **상위** | [`System_Design/rule_monitoring_design`](../../SDD/rule_monitoring_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
 | **선행 관계** | [`Project_Task.md`](../../Project_Task.md) **예정 8번**(`session-handoff` skill 신설 검토)과 **같은 문제를 다룬다** — §3 판단 4 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -43,23 +43,23 @@ source:
 | 무엇 | 어디 |
 |---|---|
 | **그때의 진단과 판단**(범주 구분 · 대안 12건) | [`ADR-0007`](../../Decisions/0007_rule_monitoring_kickoff.md) |
-| **지금 어떤 구조인가** | [`SDD`](../../System_Design/rule_monitoring_design.md) §1·§2 |
-| **지금 무엇을 하지 않는가** | [`SDD`](../../System_Design/rule_monitoring_design.md) §6 |
-| **언제 무엇을 했나** | [진척](Work_Task.md) |
+| **지금 어떤 구조인가** | [`SDD`](../../SDD/rule_monitoring_design.md) §1·§2 |
+| **지금 무엇을 하지 않는가** | [`SDD`](../../SDD/rule_monitoring_design.md) §6 |
+| **언제 무엇을 했나** | [진척](feature_task.md) |
 
 > **절 번호 §2·§3 은 비워 두지 않고 이 절이 함께 갖는다** — 외부가 그 번호로 인용하기 때문이다.
 > **본문에 과거를 남기지 않는다**(체계 §3.4).
 
 ## 4. 설계 — hook 4개
 
-**착수 시점(2026-07-31)의 설계였다. 정본은 [`SDD`](../../System_Design/rule_monitoring_design.md) §2·§3 이다.**
+**착수 시점(2026-07-31)의 설계였다. 정본은 [`SDD`](../../SDD/rule_monitoring_design.md) §2·§3 이다.**
 
 이 절이 담던 것은 **그때의 구조 표**뿐이었고, **요구의 원천이 아니다** —
 `SyRS` §0 원천 표는 이 계획서의 **§1~§3** 을 든다. 그래서 2026-08-06(v8.21)에 지웠다.
 
 > **그때 무엇으로 시작했는지는 `git` 이력이 갖는다.**
 > 판단이 바뀐 경위(`H6` 폐기 · subagent 취소 · `H3` 되먹임 전환)는
-> [진척](Work_Task.md)과 [`SDD`](../../System_Design/rule_monitoring_design.md) 가 갖는다.
+> [진척](feature_task.md)과 [`SDD`](../../SDD/rule_monitoring_design.md) 가 갖는다.
 
 **본문에 과거를 남기지 않는다**(체계 §3.4) — 배너를 달아 두면 **«경고» 가 «면허» 가 된다.**
 
@@ -74,7 +74,7 @@ source:
 | `manifest.yaml` | hook·agent 등록 필요 여부 | [Guide/workflow §5.1](../../Guide/workflow.md) 이 정본 |
 | `install/sync_all.ps1` | **영향 없음(예상)** | plugin 은 directory 소스 라이브라 install 대상이 아니다 — 1단계에서 실검증 |
 | `documents/Reference/claude_structure.md` | hook 실측이 추가되면 갱신 | 4단계 이후 |
-| [`System_Design/rule_monitoring_design`](../../System_Design/rule_monitoring_design.md) **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
+| [`System_Design/rule_monitoring_design`](../../SDD/rule_monitoring_design.md) **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
 | `skills/doc-verify/SKILL.md` | 절차에 「문서 루트를 전수로 돈다」 한 줄 | 9단계 |
 | `documents/Guide/verify.md` · `skills/doc-work/SKILL.md` | 검사 명령이 적혀 있으면 | 9단계에서 확인 |
 | 체계 **§1.2** | **검사·수정 범위 정책**이 없다 — 판단 10 을 규격으로 올린다 | 9단계 |
@@ -113,12 +113,12 @@ source:
 
 | 옛 절 | 무엇 | 지금 자리 |
 |---|---|---|
-| §6.2 | 다중 문서 루트 · 검사 `R1` | [`doc_checker/`](doc_checker/implementation_plan.md) §6.2 |
-| §6.3 | hook `H5` 등재 | [`hooks/`](hooks/implementation_plan.md) §6.3 |
-| §6.4 | `SR-34` 신선도 이식 | [`relation_checkers/`](relation_checkers/implementation_plan.md) §6.4 |
-| §6.5 | `source:` 규격 · `MISSING` 12→0 | [`relation_checkers/`](relation_checkers/implementation_plan.md) §6.5 |
-| §6.6 | 「거짓 신선」 사다리 3단 | [`relation_checkers/`](relation_checkers/implementation_plan.md) §6.6 |
-| §6.7 | `H3` 되먹임 전환 | [`hooks/`](hooks/implementation_plan.md) §6.7 |
+| §6.2 | 다중 문서 루트 · 검사 `R1` | [`doc_checker/`](doc_checker/feature_plan.md) §6.2 |
+| §6.3 | hook `H5` 등재 | [`hooks/`](hooks/feature_plan.md) §6.3 |
+| §6.4 | `SR-34` 신선도 이식 | [`relation_checkers/`](relation_checkers/feature_plan.md) §6.4 |
+| §6.5 | `source:` 규격 · `MISSING` 12→0 | [`relation_checkers/`](relation_checkers/feature_plan.md) §6.5 |
+| §6.6 | 「거짓 신선」 사다리 3단 | [`relation_checkers/`](relation_checkers/feature_plan.md) §6.6 |
+| §6.7 | `H3` 되먹임 전환 | [`hooks/`](hooks/feature_plan.md) §6.7 |
 
 > **절 번호를 새로 매기지 않았다** — 외부가 그 번호로 인용한다.
 > 각 Feature 계획서 안에서 **`§6.3` 그대로** 쓴다(체계 §3.14 가 절을 옮길 때 쓰는 방식).
@@ -186,23 +186,23 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
 
 ## 변경이력
 
-- **2026-08-16 (6차)** — **도입이 끝났음을 판정했다**([Phase 20](Work_Task/phase_20.md)).
+- **2026-08-16 (6차)** — **도입이 끝났음을 판정했다**([Phase 20](feature_task/phase_20.md)).
   §6 의 10단계와 §7 의 `V1`~`V7`, 그리고 감시 층 요구 **열한 건**이 모두 닫혀 있음을 확인했다.
   승격할 미완은 **0건**이다.
   **범위와 순서는 고치지 않았다** — 이 문서가 적은 계획은 그대로 이행됐다.
   🔴 **바뀐 것은 «진척을 어디서 읽나» 하나다** — `Project_Task.md` §1 에서 내리고
   §3 완료가 Phase 단위로 갖는다. **Feature 는 계속 산다**(체계 §3.7.7).
   `V4`(오탐)만은 여전히 **「사례 없음」**이다 — 9차가 적은 단서를 그대로 둔다.
-  경위: [`Works/running_section_scope`](../../Works/running_section_scope/implementation_plan.md)
+  경위: [`Works/running_section_scope`](../../Works/running_section_scope/work_plan.md)
 
-- **2026-08-15 (5차)** — **`SR-34` 가 구현보다 좁았다**([Phase 19](Work_Task/phase_19.md) · `SyRS` 20차).
+- **2026-08-15 (5차)** — **`SR-34` 가 구현보다 좁았다**([Phase 19](feature_task/phase_19.md) · `SyRS` 20차).
   요구 본문에 「문서 루트 전수」를 넣고 이행물 「수동」 표기를 고쳤다.
   🔴 **`SyRS` 19차와 같은 모양이다** — 하루 뒤 바로 옆 요구에서 같은 일이 났는데
   **아무 장치도 울리지 않았다.** `implements:` 는 «어느 요구인지» 만 말하고
   «그 요구의 범위가 바뀌었는지» 는 말하지 않는다.
 
 - **2026-08-15 (4차)** — 이번 판들의 **코드↔문서 어긋남 5건**을 조율형으로 보수했다
-  ([`Works/doc_code_consistency_sweep`](../../Works/doc_code_consistency_sweep/implementation_plan.md)).
+  ([`Works/doc_code_consistency_sweep`](../../Works/doc_code_consistency_sweep/work_plan.md)).
   네 Feature 에 걸쳐 있어 조율표로 나눴다.
 - **2026-08-15 (3차)** — **검사 `D8`** 이 이 층에 「있으면 안 되는 것」 축을 처음 열었다
   (`doc_checker` Phase 87). 종전 `D` 계열은 전부 **빠진 것·어긋난 것**을 셌다.
@@ -226,12 +226,12 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
 
 
 - **2026-08-03** — **§6.4 신설 — `SR-34` 신선도 추적 이식의 순서와 확인 기준**(작업 원칙 `[27]` (1)).
-  구조·판단은 [SDD](../../System_Design/rule_monitoring_design.md) §4.2 가 갖고 여기는 **순서만** 담았다.
+  구조·판단은 [SDD](../../SDD/rule_monitoring_design.md) §4.2 가 갖고 여기는 **순서만** 담았다.
   **착수 뒤에 표를 한 번 고쳤다** — *"바꾸는 것은 셋"* 으로 적었는데 실제로는 **넷**이었다
   (출력 문구 「소스」→「근거」). `[27]` (2) 가 *"범위가 달라지면 계획서를 먼저 고친다"* 고 정한 그대로 밟았다.
   **로직 무변경을 «함수부 `diff`» 로 검증한다**고 적었다 — 두 벌이므로
   *"안 고쳤다"* 를 말이 아니라 **기계로** 보일 수 있어야 한다.
-  경위·결과는 [진척](Work_Task.md) **Phase 20** 이 갖는다.
+  경위·결과는 [진척](feature_task.md) **Phase 20** 이 갖는다.
 
 - **2026-08-02 (12차)** — **낡은 표에 취소선을 넣었다**(사용자 지적).
   **배너만으로는 부족했다** — 절 위에 *"착수 시점의 진단이다"* 라고 적어도
@@ -275,7 +275,7 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
   **「검사기·감시 층」으로 보면** 오늘까지 12번 고쳐 왔으니 `Implementation/` 이 나온다.
   같은 단서로 정반대 답이 나온다 — 체계 보강 후보로 남긴다.
   **사슬도 끊겨 있었다** — 상위를 `SyRS SR-32` 로 **직접** 걸어 중간의
-  [`rule_monitoring_design`](../../System_Design/rule_monitoring_design.md) 을 건너뛰었다.
+  [`rule_monitoring_design`](../../SDD/rule_monitoring_design.md) 을 건너뛰었다.
   그 문서 §2 는 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로 정의하므로,
   이번 작업은 그것을 **이행하는 동시에 고치는** 작업이다.
   **계기가 된 실수**: v7.20 적용에서 `triangle_game` 의 subtree 문서 **89개를 안 보고 지나쳤다**

@@ -13,7 +13,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 **`SR-50`**·**`SR-52`** |
-| **하위** | [`Implementation/documentation_system`](../Implementation/documentation_system/implementation_plan.md) |
+| **하위** | [`Implementation/documentation_system`](../Implementation/documentation_system/feature_plan.md) |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md) — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -156,7 +156,7 @@ source:
 
 - **2026-08-09** — 최초 작성. `SR-50`·`SR-52` 가 **짝 없는 요구**로 남아 있어
   설계 층을 세웠다(예정 30). 원칙은 새로 쓰지 않고 **흩어진 것을 모았다** —
-  원천 6곳은 [`Works/doc_system_design_layer/`](../Works/doc_system_design_layer/implementation_plan.md) §4.
+  원천 6곳은 [`Works/doc_system_design_layer/`](../Works/doc_system_design_layer/work_plan.md) §4.
 
 ## 용어 요약표
 

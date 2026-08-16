@@ -22,4 +22,4 @@ status: closed
 그 항목은 열지 않았다. 목록만 훑는 사람에게는 **안 보인다**.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/implementation_plan.md) Phase B.
+[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/work_plan.md) Phase B.

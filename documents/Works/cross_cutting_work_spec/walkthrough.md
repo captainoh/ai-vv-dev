@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | `체계 §3.7.8` 신설(`v8.43`) · `doc-place`·`doc-work` 에 지칭 |
 | 결과 | 4건에 대 보니 **2건이 단방향** — 선례로 삼은 것까지 |
-| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/Work_Task/phase_08.md) · [`doc_procedure`](../../Implementation/Skills/doc_procedure/Work_Task/phase_03.md) |
+| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_08.md) · [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 
@@ -72,7 +72,7 @@ status: closed
 
 ```bash
 grep -oE "\(\.\./\.\./[A-Za-z_]+/[^)]*\)" documents/Works/<issue>/*.md | grep -cE "Implementation|System_Design"
-grep -rl "Works/<issue>" documents/Implementation documents/System_Design
+grep -rl "Works/<issue>" documents/Implementation documents/SDD
 ```
 
 | 실증 | 조율표 | 나감 | 들어옴 | 판정 |

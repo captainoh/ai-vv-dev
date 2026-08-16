@@ -21,4 +21,4 @@ status: closed
 **§4.6 행 하나를 더한 것으로 매핑이 끝났다.** 박아 뒀으면 여기서도 고쳐야 했다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/format_section_split`](../../../../Works/format_section_split/implementation_plan.md) Phase C.
+[`Works/format_section_split`](../../../../Works/format_section_split/work_plan.md) Phase C.

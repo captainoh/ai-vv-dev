@@ -11,7 +11,7 @@ status: closed
 | 무엇을 | `Works/` **55개**를 세 질문으로 판정하고, 잔재가 있으면 지운다 |
 | 왜 | `doc_system_*` 이 일곱이라 **`Implementation/` 으로 갔어야 하는 것**처럼 보인다 |
 | **상위** | **없다** — 문서 배치 정리이지 요구 이행이 아니다(체계 §4.9) |
-| 진입점 | 진척은 [Work_Task](Work_Task.md) · 결과는 [walkthrough](walkthrough.md) |
+| 진입점 | 진척은 [Work_Task](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과·유지** · ⬜ **아직**
 

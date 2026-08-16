@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-39`(답변 가독성) |
-| **경위** | 조율형 [`answer_log_and_req_tests`](../../../../Works/answer_log_and_req_tests/implementation_plan.md) Phase A |
+| **경위** | 조율형 [`answer_log_and_req_tests`](../../../../Works/answer_log_and_req_tests/work_plan.md) Phase A |
 
 - [x] 🟢 `rotate_log()` — 줄 수 상한 **5000** · 크기로 먼저 거른다
 - [x] 🟢 `write_bytes` 로 쓴다 — Windows CRLF 사고와 같은 원인을 막는다
@@ -38,4 +38,4 @@ status: closed
 `bare_refs` 는 **개수만** 남기고 지칭어 문자열은 `feedback` 문구에만 쓰인다.
 그 성질이 깨지면 로그가 답변 사본이 되므로 시험으로 고정했다.
 
-**조율 있음** — `hooks.json` 은 `hooks` [Phase 81](../../hooks/Work_Task/phase_81.md) 이 맡았다.
+**조율 있음** — `hooks.json` 은 `hooks` [Phase 81](../../hooks/feature_task/phase_81.md) 이 맡았다.

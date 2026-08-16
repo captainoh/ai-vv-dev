@@ -2,7 +2,7 @@
 type: plan
 updated: 2026-07-30
 status: closed
-source: [README.md, HANDOVER.md, documents/System_Design/typed_manifest_design.md, documents/SyRS/SyRS.md]
+source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documents/SyRS/SyRS.md]
 ---
 
 # `Guide/` 추출 — 절차를 한 곳으로 모으고 루트 README 를 링크로 좁힌다 (계획)
@@ -14,7 +14,7 @@ source: [README.md, HANDOVER.md, documents/System_Design/typed_manifest_design.m
 | **규모** | **대**(§3.7.3) — 여러 세션. 계획서 · `Work_Task.md` · `walkthrough.md` |
 | **상위 문서** | **없다.** 이 작업은 `SyRS`·`System_Design` 을 **이행하지 않고 고친다** — v7.10 이 다루지 않는 「설계 변경」이다(예정 9번의 **3번째 사례**) |
 | **선행 조건** | **0단계(SyRS 보완)가 1·4단계의 선행**이다 — 먼저 하지 않으면 `boundary` 진술이 소실된다 |
-| **현재 상태** | **착수**(2026-07-30) — 진척은 [Work_Task.md](Work_Task.md) 가 갖는다 |
+| **현재 상태** | **착수**(2026-07-30) — 진척은 [work_task.md](work_task.md) 가 갖는다 |
 
 ---
 
@@ -216,7 +216,7 @@ HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 | `documents/Guide/install.md` | **신설** | 1 |
 | `documents/Guide/workflow.md` | **신설** | 1 |
 | `documents/Guide/verify.md` | **신설** | 1 |
-| `documents/System_Design/typed_manifest_design.md` | §5.0~§5.5 → Guide 링크 (§5.4 는 한 단락 남김) · 개정 이력 rev.19 | 3 |
+| `documents/SDD/typed_manifest_design.md` | §5.0~§5.5 → Guide 링크 (§5.4 는 한 단락 남김) · 개정 이력 rev.19 | 3 |
 | `ai_agent_skills/CLAUDE.md` | §1 불변식에 *"마커 안 내용"* 보충 | 3 |
 | `README.md` (루트) | **전면 축약** — §3.6 구성으로 | 4 |
 | `HANDOVER.md` | **삭제** | 5 |

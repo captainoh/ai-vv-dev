@@ -36,7 +36,7 @@ status: reviewed
   재는 것이 같기 때문이다(규격 이탈).
   🔴 **새 요구를 만들지 않은 근거**: `SR-32` 의 검증 칸이 이미 *"오류 등급 0건 유지"* ·
   *"경고가 «늘었는지»"* 를 요구하고, 두 축 모두 기준선을 갖는다.
-  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/implementation_plan.md) Phase C.
+  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/work_plan.md) Phase C.
 
 - **2026-08-08 (18차)** — **`SR-41` 「환기의 이행」을 신설했다.** 사용자 요구.
   §0 원천 표에 **2026-08-08 세션** 행을, §1.1 표에 요구를, §5 에 **🟡 실전 확인 대기**를 함께 올렸다.
@@ -52,7 +52,7 @@ status: reviewed
     알 수 없다** (2) `SR-31` 의 문턱은 «문서 아닌 편집» 인데 **폴더 신설은 문서 작업**이라 안 걸린다.
   - **좁은 자리를 골랐다** — 폴더 신설 환기는 실측 13회뿐이다(전체 55회 중).
     새 문서마다 요구했다면 발화가 4배가 되어 곧 무시된다(체계 §6).
-  설계는 [SDD](../System_Design/rule_monitoring_design.md) §3.8.
+  설계는 [SDD](../SDD/rule_monitoring_design.md) §3.8.
 
 - **2026-08-06 (17차)** — **`SR-33` 검증에서 「먼저」를 뺐다** — 구현이 「있었나」로 **근사**한다. 사용자 결정.
   🔴 **계기는 같은 날 두 번째 실발화다** — 16차를 고친 뒤에도 알림이 떴다.
@@ -62,7 +62,7 @@ status: reviewed
   **만족해야 할 것**이다. 바뀐 것은 **그것을 무엇으로 재는가**이며, 그 완화는 설계의 몫이다.
   **잃는 것을 명시했다** — 계획서를 **코드 뒤에** 쓴 세션은 면제된다.
   **치를 만하다**: 두꺼운 지표가 오탐을 내면 그 줄이 통째로 무시되어 **지표의 두께가 0 이 된다.**
-  설계는 [SDD](../System_Design/rule_monitoring_design.md) §3.3.
+  설계는 [SDD](../SDD/rule_monitoring_design.md) §3.3.
 
 - **2026-08-06 (16차)** — **`SR-33` 검증에서 「계획 문서」를 「앞 문서화 문서」로 넓혔다.** 사용자 결정.
   🔴 **계기는 실발화 오탐이다** — `SR-40` 을 만든 세션이 **`SyRS` → `SDD` → 코드** 순으로 갔는데도
@@ -71,7 +71,7 @@ status: reviewed
   요구를 등재하고 설계를 쓰는 것은 계획서보다 **위쪽** 앞 문서화다.
   **요구 자체는 고치지 않았다** — 본문은 처음부터 *"앞 문서화 없이 코드가 먼저 바뀐 경우"* 라
   옳게 쓰고 있었고, 낡은 것은 **검증 문구와 구현**이었다(2026-08-04 문턱 개정과 같은 모양).
-  설계는 [SDD](../System_Design/rule_monitoring_design.md) §3.3.
+  설계는 [SDD](../SDD/rule_monitoring_design.md) §3.3.
 
 - **2026-08-06 (15차)** — **`SR-40` 「문서 신설 환기」를 신설했다.** 사용자 요구.
   §0 원천 표에 **2026-08-06 세션** 행을, §1.1 표에 요구를, §5 에 **🔴 미충족**을 함께 올렸다.
@@ -86,7 +86,7 @@ status: reviewed
     `SR-32` 는 **기계가 판정할 수 있는 것**을 맡아 방향이 반대다.
     실시간 알람(`SR-31` 흡수)·`H6`(`H3` 흡수)과 갈리는 지점이 여기다.
   - **40 대역을 열었다** — 30 대역(30~39)이 찼다. 기존 ID 는 밀지 않는다.
-  설계는 [SDD](../System_Design/rule_monitoring_design.md) §3.7.
+  설계는 [SDD](../SDD/rule_monitoring_design.md) §3.7.
 
 - **2026-08-04 (14차)** — **`SR-33` 검증에서 「작은 변경(문턱 미만)」을 「문서만 고친 턴」으로 바꿨다.** 사용자 결정.
   hook 문턱이 **3 → 1** 로 내려가 *"문턱 미만"* 이 «편집 0건» 이 되면서 그 문구가 헐거워졌다.
@@ -123,7 +123,7 @@ status: reviewed
   §5 는 🟡 다 — 1단(알림형)이고 **`--log` 가 option 이라 기본은 남지 않는다.**
 
 - **2026-08-04 (10차)** — **`SR-33` 이 충족됐다 🔴 → 🟢** — 별도 hook(`H6`) 없이
-  **`H3` 발화에 흡수**했다(사용자 승인 · [SDD](../System_Design/rule_monitoring_design.md) §3.3).
+  **`H3` 발화에 흡수**했다(사용자 승인 · [SDD](../SDD/rule_monitoring_design.md) §3.3).
   **요구는 시점을 요구하지 않는다** — *"편집 그 순간"* 은 설계 판단이었고, 이 문서의 검증 둘
   (*"코드가 첫 편집이고 계획 문서가 없을 때 알림"* · *"문턱 미만에서 침묵"*)은 그대로 채워진다.
   **`SR-31` 과 문턱 조건이 같아 발화 집합이 부분집합**이라는 것이 흡수의 근거다.
@@ -145,7 +145,7 @@ status: reviewed
   **소급하지 않는다** — 이번에 손댄 이 문서와 `SDD` 만 바꿨다.
 
 - **2026-08-04 (7차)** — **§5 를 사실에 맞추고 폐지된 인용 둘을 지웠다.** 계기는
-  [SDD](../System_Design/rule_monitoring_design.md) 정합성 검토(결함 16건 중 **이 문서 몫 5건**)다.
+  [SDD](../SDD/rule_monitoring_design.md) 정합성 검토(결함 16건 중 **이 문서 몫 5건**)다.
   - **`SR-34` 가 한 문서 안에서 🟢 와 🟡 로 갈려 있었다** — 5차가 검증을 셋에서 둘로 줄이며
     표를 🟢 로 올렸는데, **🟡 를 정당화하던 §5 노트가 그대로 남았다.** `SDD` 두 곳도 🟡 였다.
     **표(🟢)가 최신 결정**이므로 나머지를 그쪽으로 맞췄다.
@@ -194,7 +194,7 @@ status: reviewed
   **§5 를 🟢 → 🟡 로 내렸다** — `H1` 은 도달하지만 `H3` 은 지목도 도달도 아직이다.
   **요구를 고쳐 충족이 내려간 사례**이며, 그것이 정직한 상태다.
   **「지적이 아니라 환기」를 명시했다** — 검토 결과가 「고칠 것 없음」이어도 정상이므로
-  *"틀린 알림"* 이 원리적으로 성립하지 않는다. 설계는 [SDD](../System_Design/rule_monitoring_design.md) §3.4.
+  *"틀린 알림"* 이 원리적으로 성립하지 않는다. 설계는 [SDD](../SDD/rule_monitoring_design.md) §3.4.
 
 - **2026-08-03 (3차)** — **`SR-33` 검증에서 「규모 「소」」를 「작은 변경(문턱 미만)」으로 바꿨다.**
   **낱말이 가리키던 개념이 폐지됐다** — 체계 **v7.23** 이 *"작업 폴더를 만들면 다 만든다. 규모를 재지 않는다"* 로
@@ -214,8 +214,8 @@ status: reviewed
 
 - **2026-08-03** — **`SR-34` 가 이행물을 얻어 §5 를 → 🟡 로 옮겼다.**
   이행물은 `scripts/check_doc_staleness.py`(1단 · 수동) · 기준선 `documents/.doc_provenance.json`.
-  설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§4.2**,
-  경위는 [진척](../Implementation/rule_monitoring/Work_Task.md) **Phase 20** 이 갖는다.
+  설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.2**,
+  경위는 [진척](../Implementation/rule_monitoring/feature_task.md) **Phase 20** 이 갖는다.
   **🟢 로 적지 않은 근거는 §1.1 이 정한 검증 3종이다** — 그중 **「거짓 신선」 구분**은
   `--update` 가 문서를 고쳤든 안 고쳤든 똑같이 지우므로 **기계가 보는 자리에 차이가 남지 않는다.**
   **커밋을 보는 층**(변경 계약 · 사다리 3단)이 있어야 채워진다.
@@ -229,14 +229,14 @@ status: reviewed
   (와일드카드도 같고, 괄호 표기는 뜨지만 **고친 경우와 구분하지 못한다**).
   **그래서 방향을 뒤집었다** — 트리거를 설계 쪽에 두어 두 파일이 갈라지게 했다.
   4시나리오 실측에서 노이즈 시나리오(설계 본문만 수정)가 **침묵**함을 확인했다.
-  설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§4.1**(신설),
-  실측은 [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) **Phase 14** 가 갖는다.
+  설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.1**(신설),
+  실측은 [rule_monitoring](../Implementation/rule_monitoring/feature_task.md) **Phase 14** 가 갖는다.
   **3차 항목은 손대지 않았다** — *"넣지 않았다"* 는 **그때의 사실**이다(작업 원칙 `[21]`).
 
 - **2026-08-01 (3차)** — **누락 3건을 메우고 §5 충족 현황을 신설했다.**
   **셋 다 «같은 날 만든 것»이 반영되지 않은 것이었다** —
   (1) **SR-36** 이 §1.1 표에는 있는데 **§0 원천 표에 없었다**,
-  (2) 머리글 「하위」에 [skill_layer_design](../System_Design/skill_layer_design.md) 이 빠져 있었다,
+  (2) 머리글 「하위」에 [skill_layer_design](../SDD/skill_layer_design.md) 이 빠져 있었다,
   (3) 머리글 「상위」가 *"도구형이므로 `OCD` 가 없다"* 로 낡아 있었다 —
   체계 **v7.22** 가 `OCD` 를 **조건부 채택**으로 열었으므로 *"아직 필요가 없어 만들지 않았다"* 가 맞다.
   **변경 계약이 셋 다 놓쳤다** — `syrs-to-design` 은 `SyRS` → `System_Design` 방향만 보고,
@@ -250,7 +250,7 @@ status: reviewed
   용어표에 `스킬`·`이행물`·`충족/미충족` 3행을 더했다.
 
 - **2026-08-02** — **§5 에서 `SR-33`·`SR-34` 의 «설계 없음» 표기를 지웠다.**
-  같은 날 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§3.3**·**§4.2** 가 생겼다.
+  같은 날 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§3.3**·**§4.2** 가 생겼다.
   **충족 기호는 그대로 다** — 설계는 이행물이 아니다. 바뀐 것은 **미충족 사유**뿐이다.
   **`SR-33` 이 설계에 못 들어오던 원인이 이 문서에 있었다** — 그 설계의 범주 B 가
   「행동의 **시점**」이라 **순서를 다루는 요구가 분류에 들어올 자리가 없었다.**
@@ -289,7 +289,7 @@ status: reviewed
   이 저장소의 기능이 둘인데 요구 문서가 하나만 다루고 있었다 —
   §0 원천이 전부 배포기(`manifest.yaml`·`install/`·`profiles/`)여서,
   같은 저장소가 내는 `check_docs.py`·hook·skill 에는 대응 요구가 한 줄도 없었다.
-  그 결과 [rule_monitoring](../Implementation/rule_monitoring/implementation_plan.md) 계획서가
+  그 결과 [rule_monitoring](../Implementation/rule_monitoring/feature_plan.md) 계획서가
   *"`SyRS` 에 대응 요구 부재"* 를 근거로 상위 링크 없이 착수했다.
   이 항목이 그 판단을 뒤집는다 — **요구가 없던 것이 아니라 적지 않았던 것**이다.
   지어내지 않았다 — 계획서 §1 의 A·B·C 범주 구분과 §3 판단 3, Phase 3 취소 근거를
@@ -326,7 +326,7 @@ status: reviewed
   ID 를 갈아 끼우면 그 ID 를 인용한 다른 문서가 **말없이 다른 뜻이 된다.**
   **SR-14·16 은 지어낸 것이 아니라 결함에서 나왔다** — 잔존 플레이스홀더가 조용히 통과한 실사고,
   그리고 슬래시 명령을 스크립트로 실행할 수 없다는 제약이다.
-  경위: [profile_layer_upstream](../Works/profile_layer_upstream/implementation_plan.md)
+  경위: [profile_layer_upstream](../Works/profile_layer_upstream/work_plan.md)
 
 - **2026-07-30** — **경계 누락 2건을 메웠다**(`guide_extraction` 0단계).
   경계 진술을 이 문서로 옮길 때 **두 층에서 각각 하나씩 빠졌다.**

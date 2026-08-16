@@ -449,7 +449,7 @@ name_finding     파일명이 영문인가             W10
 `W4`·`W8`·`W11`·`D1`~`D6` 는 **저장소 단위**라 이 경로에서 **돌지 않는다.**
 `Project_Task.md` 를 고쳐도 그 양식 검사(`W8`)는 **편집 순간에 뜨지 않는다.**
 
-**`L4` 만 폴더 조건을 갖는다** — `implementation_plan.md`·`Work_Task.md` 는 어디서든 보지만
+**`L4` 만 폴더 조건을 갖는다** — 계획서·진척 계열 이름은 어디서든 보지만
 `walkthrough.md` 는 **`Works/` 안에서만** 본다. `Implementation/` 아래는 `L1` 이
 `{plan, log}` 만 허용해 **두 검사가 서로 반대를 요구하기 때문**이다(§9).
 
@@ -682,7 +682,7 @@ Implementation/**/Work_Task/ 를 찾는다
 | `--check` | 갱신이 필요하면 **exit 1** — `check_all` 4·5단계가 이렇게 부른다 |
 | 대상이 없으면 | **조용히 통과**한다(다른 저장소에는 없을 수 있다) |
 | 쓰기 | **`write_bytes`** — 줄끝을 바꾸지 않는다 |
-| 진입점 이름 | `Work_Task.md` 를 **유지**한다 — 바꾸면 `D2`·`W8`·`W11` 이 함께 깨진다 |
+| 진입점 이름 | `Work_Task.md` · `feature_task.md` **둘 다** 받는다(2026-08-16 개명) |
 
 ---
 
@@ -749,7 +749,7 @@ Implementation/**/Work_Task/ 를 찾는다
 | `SR-32`(다른 시점) | 규격 이탈을 **마감 순간에** 되먹인다 | `H8` — 검사기는 그대로, **시점만 다르다** |
 
 전문과 검증 방법은 [`SyRS`](../SyRS/SyRS.md) 가 갖는다. 설계 근거는
-[`SDD`](../System_Design/rule_monitoring_design.md) 다.
+[`SDD`](../SDD/rule_monitoring_design.md) 다.
 
 ---
 

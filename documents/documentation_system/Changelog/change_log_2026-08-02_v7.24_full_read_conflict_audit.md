@@ -31,4 +31,4 @@ status: closed
     **근거는 실측이다** — 한 세션의 규칙 위반 5건 중 **체계 §11 발췌로 막을 수 있던 것은 0건**이었다.
   - **체계 §1.1 「지킬 수 있는 범위로 좁힌다」에 한 줄** — 좁히는 것은 **채택 범위**이지 형식이 아니다.
     체계 §3.7.3 의 형식 고정과 축이 다르다는 것이 문서에 없어 실제로 혼동을 불렀다.
-  경위: [document_set_fixation](../../Works/document_set_fixation/implementation_plan.md) Phase 5
+  경위: [document_set_fixation](../../Works/document_set_fixation/work_plan.md) Phase 5

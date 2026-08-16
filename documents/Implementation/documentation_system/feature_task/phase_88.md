@@ -18,7 +18,7 @@ status: closed
 | **변경 대상** | 체계 §3.12.1 — `Project_Task` 양식 표의 §1 행 |
 | **되는 항목** | `Project_Task.md` §1 「규칙 준수 감시」 — 조율표 **Phase A** |
 
-**경위**: 조율형 [`Works/running_section_scope`](../../../Works/running_section_scope/implementation_plan.md) Phase A
+**경위**: 조율형 [`Works/running_section_scope`](../../../Works/running_section_scope/work_plan.md) Phase A
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과·되고 있음** — 상태 표시 전용
 
@@ -47,7 +47,7 @@ status: closed
 ~~`검사 W11` 은 «고치지 않았다». 대상이 바로잡히면 그대로 값을 한다.~~
 → **정정**: 고쳐야 했다. `_closed_while_running` 이 `endswith("Work_Task.md")` 로 걸러
 **Phase 링크를 아예 안 봤다** — 규칙만 넓히면 감시가 0인 채로 남는다.
-[`doc_checker` Phase 89](../../rule_monitoring/doc_checker/Work_Task/phase_89.md) 가 넓혔다.
+[`doc_checker` Phase 89](../../rule_monitoring/doc_checker/feature_task/phase_89.md) 가 넓혔다.
 
 ### 이 판이 자기 사례를 갖는다
 

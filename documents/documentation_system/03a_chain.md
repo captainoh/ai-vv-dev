@@ -83,7 +83,7 @@ status: reviewed
 
 | 항목 | 값 |
 |------|-----|
-| 경로 | **제품형** `documents/System_Design/SDD_Top.md` (+ `sub/SDD_<Unit>.md`) · 수명주기 **갱신** |
+| 경로 | **제품형** `documents/SDD/SDD_Top.md` (+ `sub/SDD_<Unit>.md`) · 수명주기 **갱신** |
 | 경로 | **도구형** `System_Design/<설계 이름>.md` — 기본 단층 · **Unit형** `sub/SDD_<Unit>.md` — 기본 1개<br>둘 다 커지면 **체계 §1.1 조건 2 의 순서**를 따른다(v7.14)<br>**도구형도 설계가 여럿이면 `SDD_Top.md` 를 더한다** — 분량이 아니라 **진입점** 때문이다(§3.3.1 기준 2 · v8.36) |
 
 **«버린 대안과 그때의 맥락» 은 여기 쓰지 않는다.** SDD 는 갱신형이라 설계가 바뀌면 본문이

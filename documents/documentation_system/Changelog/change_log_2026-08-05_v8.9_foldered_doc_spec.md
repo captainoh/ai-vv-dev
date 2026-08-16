@@ -66,4 +66,4 @@ v8.8 에 근거를 갈랐는데, 세 번 다 **앞 파일을 복사해 쓰는 �
 
 ### 검사
 
-`check_all` 4단계 통과. 경위: [`Works/foldered_doc_spec/`](../../Works/foldered_doc_spec/implementation_plan.md).
+`check_all` 4단계 통과. 경위: [`Works/foldered_doc_spec/`](../../Works/foldered_doc_spec/work_plan.md).

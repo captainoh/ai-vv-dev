@@ -4,7 +4,7 @@ updated: 2026-08-15
 status: draft
 implements: [SR-39]
 source:
-  - documents/System_Design/rule_monitoring/03b_hook_answer.md
+  - documents/SDD/rule_monitoring/03b_hook_answer.md
 ---
 
 # 답변 검사기 — `check_answer.py` — 계획
@@ -12,11 +12,11 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **AI 자신의 답변**을 잰다 — 강조 밀도·줄 폭·표 열 수·지칭어 표지. |
-| **상위** | [`SDD` §3.2](../../../System_Design/rule_monitoring_design.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
-| **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
+| **상위** | [`SDD` §3.2](../../../SDD/rule_monitoring_design.md) |
+| **진척** | [feature_task.md](feature_task.md) |
+| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../System_Design/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 ---
@@ -39,7 +39,7 @@ source:
 
 ## 변경이력
 
-- **2026-08-15** — §1 을 고쳤다 — **`--log` 기본 켜기**와 **등급 2층**([Phase 80](Work_Task/phase_80.md)).
+- **2026-08-15** — §1 을 고쳤다 — **`--log` 기본 켜기**와 **등급 2층**([Phase 80](feature_task/phase_80.md)).
   🔴 **그 한 줄이 낡아 있었다** — *"`--log` 는 기본 꺼짐"* 이 `요구 SR-39` 를 🟡 에 묶어 두던 사유였다.
   경위: [`answer_log_and_req_tests`](../../../Works/answer_log_and_req_tests/walkthrough.md).
 

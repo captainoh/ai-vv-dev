@@ -325,7 +325,7 @@ git diff -w --quiet <파일> && git checkout -- <파일>   # 공백만이면 되
 
 - **되돌리기는 항상 안전하다** — 바뀌는 것이 공백뿐이고 내용은 그대로다.
 - 다만 셀이 긴 표는 크게 부푼다 — `Project_Task.md` 가 **10,983 → 31,113자**가 된 적이 있다(2026-08-09).
-- 경위: [`markdownlint_table_style`](../../documents/Works/markdownlint_table_style/implementation_plan.md) §4.1.1~4.1.2
+- 경위: [`markdownlint_table_style`](../../documents/Works/markdownlint_table_style/work_plan.md) §4.1.1~4.1.2
 
 ---
 

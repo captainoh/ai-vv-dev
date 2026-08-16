@@ -19,14 +19,14 @@ status: closed
 >
 > **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 **신설했다고 기록한** 그 파일은 없다.
 > §3 체크리스트는 [`Guide/install.md`](../../Guide/install.md) §1 이 이어받았다.
-> 경위: [guide_extraction](../guide_extraction/implementation_plan.md)
+> 경위: [guide_extraction](../guide_extraction/work_plan.md)
 
 # 진척서 — 작업방식 프로필 이식 체계 구축
 
 > [!NOTE]
 > **최종 갱신**: 2026-07-27
 > **작성자**: Claude (Opus 5, 1M context)
-> **계획서**: [implementation_plan.md](./implementation_plan.md)
+> **계획서**: [work_plan.md](work_plan.md)
 
 | 항목 | 내용 |
 |------|------|

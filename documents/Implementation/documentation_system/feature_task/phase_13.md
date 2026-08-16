@@ -24,4 +24,4 @@ status: closed
 `report` 는 유도가 **된다** — 넣으면 그 표의 뜻이 바뀐다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/walkthrough_status_unify`](../../../Works/walkthrough_status_unify/implementation_plan.md) Phase B.
+[`Works/walkthrough_status_unify`](../../../Works/walkthrough_status_unify/work_plan.md) Phase B.

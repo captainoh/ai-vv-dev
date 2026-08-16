@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **작업** | 항목 길이를 원문이 아니라 **본문** 기준으로 센다 |
 | **결과** | 위반 **11 → 1** · 상한 300 **유지** · 시험 2건 |
-| **계획** | [implementation_plan](implementation_plan.md) · 수치는 [`Analysis`](../../Analysis/task_item_length_metric.md) |
+| **계획** | [implementation_plan](work_plan.md) · 수치는 [`Analysis`](../../Analysis/task_item_length_metric.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 중요한 것** · 🟢 **통과**
 

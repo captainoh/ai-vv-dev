@@ -77,9 +77,9 @@ status: closed
 | A | 실측 스냅샷 | [`Analysis`](../../Analysis/skill_layer_survey.md) |
 | B | SDD 기술 | 여기 |
 | C | `SyRS` | 여기 |
-| D1 | 결함 7건 | [`doc_procedure` Phase 06](../../Implementation/Skills/doc_procedure/Work_Task/phase_06.md) |
-| D2 | 구조·경계 | [`repo_ops` Phase 02](../../Implementation/Skills/repo_ops/Work_Task/phase_02.md) |
-| D3 | 골격 → 실물 | [`pandoc_slide` Phase 01](../../Implementation/Skills/pandoc_slide/Work_Task/phase_01.md) |
+| D1 | 결함 7건 | [`doc_procedure` Phase 06](../../Implementation/Skills/doc_procedure/feature_task/phase_06.md) |
+| D2 | 구조·경계 | [`repo_ops` Phase 02](../../Implementation/Skills/repo_ops/feature_task/phase_02.md) |
+| D3 | 골격 → 실물 | [`pandoc_slide` Phase 01](../../Implementation/Skills/pandoc_slide/feature_task/phase_01.md) |
 | E | SDD 규정 | 여기 |
 | F | 마감 | 여기 |
 

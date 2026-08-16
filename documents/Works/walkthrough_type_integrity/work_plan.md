@@ -91,8 +91,8 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
 | A | 절 번호 복구 · `type` 7건 | **여기** |
-| B | `templates.md` 예시 | [`documentation_system`](../../Implementation/documentation_system/implementation_plan.md) **Phase 12** |
-| C | 검사 `L4` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/implementation_plan.md) **Phase 73** |
+| B | `templates.md` 예시 | [`documentation_system`](../../Implementation/documentation_system/feature_plan.md) **Phase 12** |
+| C | 검사 `L4` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md) **Phase 73** |
 | D | 문서·마감 | **여기** |
 
 **순서는 C(초안) → A → C(확정) → B → D** 다 — V1 이 A 보다 앞서야 하기 때문이다.

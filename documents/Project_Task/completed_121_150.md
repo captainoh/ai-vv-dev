@@ -14,51 +14,51 @@ status: reviewed
 
 ---
 
-- **2026-08-16 (164차)** **`type` 을 문서 종류로 · `status` 를 축으로 갈랐다 — 규격 확정** — 체계 `v8.58`~`v8.62` 검증 통과: `type` **24개가 문서 하나씩에 대응**(겸직 소멸) · `status` **축 넷** · `withdrawn` 삭제 · **구역 두 층**과 「특수 구역」 정의 · 🔴 **실물 564 문서 미분류 0건** · 검증이 결함 1건을 잡아 `v8.62` 로 넓혔다 → [Phase 90](../Implementation/documentation_system/Work_Task/phase_90.md)
+- **2026-08-16 (164차)** **`type` 을 문서 종류로 · `status` 를 축으로 갈랐다 — 규격 확정** — 체계 `v8.58`~`v8.62` 검증 통과: `type` **24개가 문서 하나씩에 대응**(겸직 소멸) · `status` **축 넷** · `withdrawn` 삭제 · **구역 두 층**과 「특수 구역」 정의 · 🔴 **실물 564 문서 미분류 0건** · 검증이 결함 1건을 잡아 `v8.62` 로 넓혔다 → [Phase 90](../Implementation/documentation_system/feature_task/phase_90.md)
 
-- **2026-08-16 (163차)** **여덟 건을 오늘 작업이 만들었다** — 16개 파일 전수 정독 후 13건 보수(`v8.61`): 🔴 **용어 요약표가 변경이력 구역 «안»에 들어가 있었다**(11건) — `v8.59` 가 정의한 「특수 구역」의 모양이다 · `updated:` **11건** 미갱신(어느 검사도 안 잡는다) · §5.2 `Project_Task` 행이 같은 표 안에서 모순 · **전부 «일괄 편집»에서 났다** → [Phase 92](../Implementation/documentation_system/Work_Task/phase_92.md)
+- **2026-08-16 (163차)** **여덟 건을 오늘 작업이 만들었다** — 16개 파일 전수 정독 후 13건 보수(`v8.61`): 🔴 **용어 요약표가 변경이력 구역 «안»에 들어가 있었다**(11건) — `v8.59` 가 정의한 「특수 구역」의 모양이다 · `updated:` **11건** 미갱신(어느 검사도 안 잡는다) · §5.2 `Project_Task` 행이 같은 표 안에서 모순 · **전부 «일괄 편집»에서 났다** → [Phase 92](../Implementation/documentation_system/feature_task/phase_92.md)
 
-- **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/Work_Task/phase_91.md)
+- **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/feature_task/phase_91.md)
 
 - **2026-08-16 (161차)** **축이 「폴더」였던 것이 원인이다** — `v8.56` 정정(`v8.57` · 사용자 지적): 「진행 중」 행은 **닫히는 단위**를 건다 — `Works/…/Work_Task.md` 또는 `Work_Task/phase_NN.md` · 🔴 **규칙만 고쳤으면 감시가 0인 채였다** — `검사 W11` 이 `endswith("Work_Task.md")` 로 걸러 Phase 링크를 안 봤다 · **결과(그 행을 내린 것)는 유지된다** → [경위](../Works/running_section_link_target/walkthrough.md)
 
 - **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.12.1 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
 
-- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Implementation/rule_monitoring/Work_Task/phase_20.md)
+- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Implementation/rule_monitoring/feature_task/phase_20.md)
 
-- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Implementation/rule_monitoring/Work_Task.md)
+- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Implementation/rule_monitoring/feature_task.md)
 
-- **2026-08-15 (157차)** **요구가 구현보다 좁았다 — 이틀 연속** — `SyRS` `SR-34` 에 **「문서 루트 전수」** 를 넣고 이행물 「수동」 표기·시험 건수(5→9)를 고쳤다 · 🔴 **`SR-32` 가 하루 전 같은 이유로 넓혀졌는데 옆 요구에서 아무 장치도 안 울렸다** — `implements:` 는 «어느 요구인지» 만 말하고 «범위가 바뀌었는지» 는 말하지 않는다 → [Phase 19](../Implementation/rule_monitoring/Work_Task/phase_19.md)
+- **2026-08-15 (157차)** **요구가 구현보다 좁았다 — 이틀 연속** — `SyRS` `SR-34` 에 **「문서 루트 전수」** 를 넣고 이행물 「수동」 표기·시험 건수(5→9)를 고쳤다 · 🔴 **`SR-32` 가 하루 전 같은 이유로 넓혀졌는데 옆 요구에서 아무 장치도 안 울렸다** — `implements:` 는 «어느 요구인지» 만 말하고 «범위가 바뀌었는지» 는 말하지 않는다 → [Phase 19](../Implementation/rule_monitoring/feature_task/phase_19.md)
 
-- **2026-08-15 (156차)** **빠진 것은 «실행» 이 아니라 «적힌 자리» 였다** — `IT-22`(신선도)·`IT-23`(답변 검사기) 신설: 🔴 `SR-34`·`SR-39` 시험 **21건**이 **같은 명령으로 이미 돌고 있었는데** `verifies` 가 비어 아무 검사도 안 울렸다 · `IT-15`(문서 검사기)에 얹으면 **문장이 거짓**이 된다 · **선례를 규칙으로 올렸다** — 「검사기·hook 하나에 항목 하나」 → [Phase 64](../Implementation/rule_monitoring/regression_tests/Work_Task/phase_64.md)
+- **2026-08-15 (156차)** **빠진 것은 «실행» 이 아니라 «적힌 자리» 였다** — `IT-22`(신선도)·`IT-23`(답변 검사기) 신설: 🔴 `SR-34`·`SR-39` 시험 **21건**이 **같은 명령으로 이미 돌고 있었는데** `verifies` 가 비어 아무 검사도 안 울렸다 · `IT-15`(문서 검사기)에 얹으면 **문장이 거짓**이 된다 · **선례를 규칙으로 올렸다** — 「검사기·hook 하나에 항목 하나」 → [Phase 64](../Implementation/rule_monitoring/regression_tests/feature_task/phase_64.md)
 
-- **2026-08-15 (155차)** **skill 이 규칙 위반을 «유도» 하고 있었다** — skill↔문서 정합성 4건: 🔴 `doc-work` §1.1 이 *"세 파일을 다 만든다"* 로만 적어 **`Implementation/` 의 walkthrough 제외가 없었다** — 어제 정리한 **11건이 그렇게 생겼다** · §2.3 에 **넷째 단계**(`Unit_Task` 발췌)가 빠져 있었다 · **검사는 생긴 뒤에 잡고 절차는 생기기 전에 막는다** → [Phase 7](../Implementation/Skills/doc_procedure/Work_Task/phase_07.md)
+- **2026-08-15 (155차)** **skill 이 규칙 위반을 «유도» 하고 있었다** — skill↔문서 정합성 4건: 🔴 `doc-work` §1.1 이 *"세 파일을 다 만든다"* 로만 적어 **`Implementation/` 의 walkthrough 제외가 없었다** — 어제 정리한 **11건이 그렇게 생겼다** · §2.3 에 **넷째 단계**(`Unit_Task` 발췌)가 빠져 있었다 · **검사는 생긴 뒤에 잡고 절차는 생기기 전에 막는다** → [Phase 7](../Implementation/Skills/doc_procedure/feature_task/phase_07.md)
 
 - **2026-08-15 (154차)** **코드 «안» 의 문서는 어느 검사도 안 본다** — 코드↔문서 정합성 5건 보수(조율형 · 네 Feature): 🔴 `project_task_files()` 가 `Unit_Task` 를 도는데 **docstring 은 `Project_Task` 만 말하고 있었다** · 같은 문장이 `SDD` 02·체계 §3.13 에도 · 변경 계약이 **sub 기준선을 못 잡는** 잠재 침묵 · `tests/README` 5 → 9 → [경위](../Works/doc_code_consistency_sweep/walkthrough.md)
 
-- **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/Work_Task/phase_86.md)
+- **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/feature_task/phase_86.md)
 
-- **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.7.3 **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_87.md)
+- **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.7.3 **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/feature_task/phase_87.md)
 
-- **2026-08-15 (151차)** **규칙은 맞았고 이유가 틀렸다** — 예정 24 닫힘: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**을 `Work_Task/phase_01_*.md` 로 · 🔴 **체계 §3.7.3 의 근거(「영원히 비어 있는 골격」)가 빗나갔다** — 39~350행이었고 **박제에 「그 뒤의 변경」이 덧붙고** 있었다 · `D2`·`L4` **사이로 빠져나갔다** → [진척](../../../triangle_game/documents/Works/doc_system_migration/Work_Task.md)
+- **2026-08-15 (151차)** **규칙은 맞았고 이유가 틀렸다** — 예정 24 닫힘: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**을 `Work_Task/phase_01_*.md` 로 · 🔴 **체계 §3.7.3 의 근거(「영원히 비어 있는 골격」)가 빗나갔다** — 39~350행이었고 **박제에 「그 뒤의 변경」이 덧붙고** 있었다 · `D2`·`L4` **사이로 빠져나갔다** → [진척](../../../triangle_game/documents/Works/doc_system_migration/work_task.md)
 
-- **2026-08-15 (150차)** **근거가 없는 게 아니라 못 찾는 것이었다** — 예정 22 닫힘: `§10` 은 **`v8.14` 가 이미 판정**해 두었고(7줄·기준 미달), `§5` 는 그 표에 없어 **직접 판정**했다 · 🔴 **후보 셋 중 하나가 기준을 다 만족하는데도 ADR 을 안 만들었다** — `Works/stale_banner_scope` 가 175행으로 더 자세히 갖고 있어 **세 벌**이 된다 · 답은 새 문서가 아니라 **링크 1건**이었다 · 체계 `v8.53` → [Phase 85](../Implementation/documentation_system/Work_Task/phase_85.md)
+- **2026-08-15 (150차)** **근거가 없는 게 아니라 못 찾는 것이었다** — 예정 22 닫힘: `§10` 은 **`v8.14` 가 이미 판정**해 두었고(7줄·기준 미달), `§5` 는 그 표에 없어 **직접 판정**했다 · 🔴 **후보 셋 중 하나가 기준을 다 만족하는데도 ADR 을 안 만들었다** — `Works/stale_banner_scope` 가 175행으로 더 자세히 갖고 있어 **세 벌**이 된다 · 답은 새 문서가 아니라 **링크 1건**이었다 · 체계 `v8.53` → [Phase 85](../Implementation/documentation_system/feature_task/phase_85.md)
 
 - **2026-08-15 (149차)** **정체의 원인은 장치가 아니라 접촉 빈도였다** — 예정 14 **전체 닫힘**: (b) 다른 저장소 `W9` 를 다시 쟀다 · 11일간 **38 → 37**(거의 정체)이나 🔴 **이번 세션 하루에 6건**이 줄었다 — 전부 다른 목적으로 문서를 열었다가 **hook 되먹임**으로 고친 것이다 · **「손댈 때 함께」가 사람의 기억이 아니라 장치로 실현된 상태**를 확인했다 · 남은 37건은 체계 §0.1 이 소급을 금한 대상이라 그대로 둔다 → [분포 스냅샷](../Analysis/w9_cross_repo_snapshot_2026-08-15.md)
 
-- **2026-08-15 (148차)** **같은 옵션 이름인데 대가가 달랐다** — 예정 42(b): 신선도에 `--all-roots` 를 넣고 **`check_all` 2단계를 «바꿨다»**(늘리지 않았다) · 기준선이 파일째 갈려 **대조가 산다** · **변경 계약 몫은 이미 되고 있었다**(sub 고유 계약 파일 실측 **0개** → 사건 트리거) · 🔴 **시험이 전제를 뒤집었다** — `source:` 는 그 루트 기준이고, **침묵 시험이 짝으로 있어서** 정탐의 거짓 통과가 드러났다 → [Phase 83](../Implementation/rule_monitoring/relation_checkers/Work_Task/phase_83.md)
+- **2026-08-15 (148차)** **같은 옵션 이름인데 대가가 달랐다** — 예정 42(b): 신선도에 `--all-roots` 를 넣고 **`check_all` 2단계를 «바꿨다»**(늘리지 않았다) · 기준선이 파일째 갈려 **대조가 산다** · **변경 계약 몫은 이미 되고 있었다**(sub 고유 계약 파일 실측 **0개** → 사건 트리거) · 🔴 **시험이 전제를 뒤집었다** — `source:` 는 그 루트 기준이고, **침묵 시험이 짝으로 있어서** 정탐의 거짓 통과가 드러났다 → [Phase 83](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_83.md)
 
-- **2026-08-15 (147차)** **검사가 「도는 것」과 「통과하는 것」은 다르다** — 예정 46: `md_to_video` 의 `Project_Task` 가 절 «뜻» 이 반대라 **검사 다섯이 0건**이었다 · **1,238행 → 101행** · 🔴 **지운 것을 다시 만들 뻔했다** — `Decisions/README.md` 는 「손으로 유지해 낡는다」로 삭제된 적이 있어 **박제 메모**로 바꿨다 → [경위](../../../md_to_video/documents/Works/doc_system_migration/Work_Task.md)
+- **2026-08-15 (147차)** **검사가 「도는 것」과 「통과하는 것」은 다르다** — 예정 46: `md_to_video` 의 `Project_Task` 가 절 «뜻» 이 반대라 **검사 다섯이 0건**이었다 · **1,238행 → 101행** · 🔴 **지운 것을 다시 만들 뻔했다** — `Decisions/README.md` 는 「손으로 유지해 낡는다」로 삭제된 적이 있어 **박제 메모**로 바꿨다 → [경위](../../../md_to_video/documents/Works/doc_system_migration/work_task.md)
 
 - **2026-08-15 (146차)** **일부러 붉게 만든 뒤 껐다 — `검사 D7` 의 첫 실전** — 예정 45: `triangle_game` 의 두 Unit 에 `Unit_Task.md` 신설. 🔴 **조사에서 발췌 방향이 뒤집혔다** — 흡수·왕복은 top 의 행위라 옮기면 링크가 깨지고, 진짜 공백은 **sub 작업 4건의 미등재**였다 · 그 저장소는 `Project_Task` 가 표라 **검사 다섯이 안 돌고 있었다**(규격화로 살림) · `D7` 4건 → 0건 → [경위](../../../triangle_game/documents/Works/unit_task_projection/walkthrough.md)
 
-- **2026-08-15 (145차)** **침묵 쪽 고장이라 시험을 「빨간 채로」 먼저 썼다** — 예정 44(a)(b): `TASK_FILES`·`TASK_DIRS` **집합화**(이름 비교 7곳) · `check_project_task()` **순회형**(서명 변경) · **검사 `D7` 신설**(top 완료 ↔ Unit 발췌) · 🔴 **오탐 시험이 정탐보다 중요했다** — 경로를 펴지 않으면 전건 오탐 · 체계 `v8.52` → [Phase 86](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_86.md)
+- **2026-08-15 (145차)** **침묵 쪽 고장이라 시험을 「빨간 채로」 먼저 썼다** — 예정 44(a)(b): `TASK_FILES`·`TASK_DIRS` **집합화**(이름 비교 7곳) · `check_project_task()` **순회형**(서명 변경) · **검사 `D7` 신설**(top 완료 ↔ Unit 발췌) · 🔴 **오탐 시험이 정탐보다 중요했다** — 경로를 펴지 않으면 전건 오탐 · 체계 `v8.52` → [Phase 86](../Implementation/rule_monitoring/doc_checker/feature_task/phase_86.md)
 
-- **2026-08-15 (144차)** **인자 한 줄인 줄 알았는데 기준선을 끄는 스위치였다** — `check_all` **8단계**(예정 42(a) · `--all-roots`): 🔴 3단계를 바꿨다면 **「경고가 늘었나」를 통째로 잃었다** — 그래서 **단계를 더했다**(6·7과 같은 길) · subtree 없으면 **조용히 건너뛴다** · 실물 `triangle_game` **루트 3개** 확인 · `검사 D4` 가 못 잡아 **손으로 등재** → [Phase 85](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_85.md)
+- **2026-08-15 (144차)** **인자 한 줄인 줄 알았는데 기준선을 끄는 스위치였다** — `check_all` **8단계**(예정 42(a) · `--all-roots`): 🔴 3단계를 바꿨다면 **「경고가 늘었나」를 통째로 잃었다** — 그래서 **단계를 더했다**(6·7과 같은 길) · subtree 없으면 **조용히 건너뛴다** · 실물 `triangle_game` **루트 3개** 확인 · `검사 D4` 가 못 잡아 **손으로 등재** → [Phase 85](../Implementation/rule_monitoring/doc_checker/feature_task/phase_85.md)
 
-- **2026-08-15 (143차)** **4층이 되지 않게 「부분집합」으로 정의했다** — 체계 **§3.13.2 `Unit_Task` 규격**(`v8.51`): 흡수된 Unit 이 **단독으로도 진척을 갖는다** · **발췌본**이라 3층 구조는 그대로 · 예정·차수는 안 담는다 · 걸치면 **조율표의 «행» 단위**로 · 🔴 **`§3.13.1` 이 이미 있어 번호를 바꿨다** · 규격만 — 검사기·실물은 예정 44 → [Phase 84](../Implementation/documentation_system/Work_Task/phase_84.md)
+- **2026-08-15 (143차)** **4층이 되지 않게 「부분집합」으로 정의했다** — 체계 **§3.13.2 `Unit_Task` 규격**(`v8.51`): 흡수된 Unit 이 **단독으로도 진척을 갖는다** · **발췌본**이라 3층 구조는 그대로 · 예정·차수는 안 담는다 · 걸치면 **조율표의 «행» 단위**로 · 🔴 **`§3.13.1` 이 이미 있어 번호를 바꿨다** · 규격만 — 검사기·실물은 예정 44 → [Phase 84](../Implementation/documentation_system/feature_task/phase_84.md)
 
-- **2026-08-15 (142차)** **구조가 막힌 자리는 시험도 만들지 않는다** — 예정 14 (a)(e) 닫힘: `SR-37` 은 **context 주입 확인**으로 갈음 · `SR-38` 은 **더 구현하지 않는다**(우회 셋 · 🔴 **터미널을 닫으면 발화 기회 자체가 없다**) · (e) 사다리 2단은 **값 하나를 기본**으로 닫았다(수요가 곧 근거) → [ADR-0014](../Decisions/0014_sr38_not_implemented.md) · [SDD §3.3](../System_Design/rule_monitoring/03c_hook_code.md)
+- **2026-08-15 (142차)** **구조가 막힌 자리는 시험도 만들지 않는다** — 예정 14 (a)(e) 닫힘: `SR-37` 은 **context 주입 확인**으로 갈음 · `SR-38` 은 **더 구현하지 않는다**(우회 셋 · 🔴 **터미널을 닫으면 발화 기회 자체가 없다**) · (e) 사다리 2단은 **값 하나를 기본**으로 닫았다(수요가 곧 근거) → [ADR-0014](../Decisions/0014_sr38_not_implemented.md) · [SDD §3.3](../SDD/rule_monitoring/03c_hook_code.md)
 
 - **2026-08-15 (141차)** **되살릴 조건이 여드레째 0건이고 비용은 줄고 있었다** — 예정 18 「규칙 ↔ 검사 양방향 연결」 **기각**(사용자 결정 · 체계 `v8.50`) · 축 (b)는 **손대지 않아도 채워져 왔다**(검사 메시지에 절 번호 · 문자열 18건) · 효과 (b)는 **사건 트리거로 이미 돌고 있다** · 체계 §4.6 머리에 「전수로 잇지 않는다」 한 문단 → [ADR-0013](../Decisions/0013_reject_rule_check_two_way_link.md)
 
@@ -80,7 +80,7 @@ status: reviewed
 
 - **2026-08-14 (132차)** **엔진이 어디 사는지가 설계에 없었다** — 스킬 층 SDD 를 실물로 채웠다: §1.1 구성 · **§1.2 엔진 위치**(공유 vs 전용) · §1.3 `version:` · §1.4 상한 없음 · §4 감시 · §5 정본 · `SR-32` **대상 확장** · Feature 셋 정정(`pandoc_slide` **엔진 경로 오기**) → [경위](../Works/skill_layer_fill/walkthrough.md)
 
-- **2026-08-14 (131차)** **붙이자마자 39건이 붉었다** — `check_all` **7단계**(작업공간 축) · 이 단계만 root 가 작업공간(`find_workspace`) · 🔴 **`done/` 은 검사에서 뺐다**(옮기면 링크가 깨지는 것이 필연 · `E3` 39 → 3) · 기준선 18건 · 예정 8 트리거에 **관측 방법** → [경위](../Implementation/rule_monitoring/doc_checker/Work_Task/phase_76.md)
+- **2026-08-14 (131차)** **붙이자마자 39건이 붉었다** — `check_all` **7단계**(작업공간 축) · 이 단계만 root 가 작업공간(`find_workspace`) · 🔴 **`done/` 은 검사에서 뺐다**(옮기면 링크가 깨지는 것이 필연 · `E3` 39 → 3) · 기준선 18건 · 예정 8 트리거에 **관측 방법** → [경위](../Implementation/rule_monitoring/doc_checker/feature_task/phase_76.md)
 
 - **2026-08-14 (130차)** **섞이는 것은 원인이 아니라 결과였다** — handoff 규칙 공백 넷 중 셋을 메웠다: 체계 §1.4 **승격 의무**·활성 파일 갈래 · `templates.md` 작성예시 · `H4` 「새로 썼나」 · `H1` 14일 알림(실물 31일·15일) · `ADR-DS-0011` §1.1 **쓰기 격리** 덧붙임 → [경위](../Works/handoff_rule_gaps/walkthrough.md)
 
@@ -96,7 +96,7 @@ status: reviewed
 
 - **2026-08-14 (124차)** **「밟았는가」를 묻고 「결과가 남았는가」를 재고 있었다** — 마감 이행 감시(예정 20(e)): **`H8` 신설** · `H7` 개수 판정 · 변경 계약 `content_re` → [경위](../Works/closing_enforcement/walkthrough.md)
 
-- **2026-08-14 (123차)** **성격으로 자르니 번호가 이미 맞아 있었다** — 체계 §3 3분할(예정 23 · **v8.46**): 입구 **8%** · 사슬 **32%** · 사슬 밖 **67%** · 🔴 **추출을 먼저 재고 기각** — 근거 70줄이 48덩어리(평균 1.5줄)라 12줄 이상이 **0개** · 재번호 안 함(지칭 **730건**, 박제 466) · **코드 0줄** → [경위](../Implementation/documentation_system/Work_Task/phase_11.md)
+- **2026-08-14 (123차)** **성격으로 자르니 번호가 이미 맞아 있었다** — 체계 §3 3분할(예정 23 · **v8.46**): 입구 **8%** · 사슬 **32%** · 사슬 밖 **67%** · 🔴 **추출을 먼저 재고 기각** — 근거 70줄이 48덩어리(평균 1.5줄)라 12줄 이상이 **0개** · 재번호 안 함(지칭 **730건**, 박제 466) · **코드 0줄** → [경위](../Implementation/documentation_system/feature_task/phase_11.md)
 
 - **2026-08-14 (122차)** **재현할 수 없는 수치가 엿새를 버텼다** — 체계 §4 분할(예정 21 · **v8.45**): `04_format.md` 가 「98%」가 아니라 **116%**(28,904 토큰)였다 · §4.6 을 `04a_checks.md` 로 → **77% + 40%** · 🔴 **처방이 항목 이름과 달랐다** — 추출은 4%뿐, 그 절 하나가 **33.7%** · `검사 R2` 를 긴 열쇠부터로 → [경위](../Works/format_section_split/walkthrough.md)
 

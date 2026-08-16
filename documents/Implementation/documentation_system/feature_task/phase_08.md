@@ -28,4 +28,4 @@ status: closed
 사례가 **1건**이라 체계 §4.5.5 가 막는다. **조각남 2건째**가 되살릴 조건이다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/cross_cutting_work_spec`](../../../Works/cross_cutting_work_spec/implementation_plan.md) Phase B.
+[`Works/cross_cutting_work_spec`](../../../Works/cross_cutting_work_spec/work_plan.md) Phase B.

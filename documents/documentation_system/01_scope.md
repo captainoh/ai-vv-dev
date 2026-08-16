@@ -155,8 +155,8 @@ status: reviewed
 `git log --grep=git-subtree-dir` 로 `boundary`를 얻는다.
 **두 축은 묻는 것이 다르다** — 앞은 *"여기 문서가 있다"*, 뒤는 *"여기부터 남의 저장소다"* 이다.
 
-> **경위**: [rule_monitoring](../Implementation/rule_monitoring/doc_checker/implementation_plan.md) §6.2 9단계 ·
-> 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §2.2 가 갖는다.
+> **경위**: [rule_monitoring](../Implementation/rule_monitoring/doc_checker/feature_plan.md) §6.2 9단계 ·
+> 설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) §2.2 가 갖는다.
 
 #### `boundary` 규칙 — 무엇을 어디에 두나
 
@@ -240,8 +240,8 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 ```
 
 > **`SDD_Top` 이 갈림을 흡수한다.** Unit 목록에 흡수 Unit 을 제품 자체 Unit 과 나란히 올리되,
-> 각 Unit 의 `SDD_sub` **위치를 함께 적는다** — 제품 자체 Unit 은 `documents/System_Design/sub/`,
-> 흡수 Unit 은 `<unit>/documents/System_Design/sub/` 로 갈리기 때문이다.
+> 각 Unit 의 `SDD_sub` **위치를 함께 적는다** — 제품 자체 Unit 은 `documents/SDD/sub/`,
+> 흡수 Unit 은 `<unit>/documents/SDD/sub/` 로 갈리기 때문이다.
 >
 > 이 갈림이 **정당한 이유**: 근거가 *"예전에 저장소가 달랐다"* 는 **과거 이력**이 아니라
 > *"이 디렉토리는 통째로 다른 저장소로 나간다"* 는 **현행 제약**이기 때문이다.

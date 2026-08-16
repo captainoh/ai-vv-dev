@@ -57,4 +57,4 @@ v8.9 는 규격을 **체계 §4.1.1** 에 두었다. 곧바로 **짝 문서에�
 
 ### 검사
 
-`check_all` 4단계 통과. 경위: [`Works/foldered_doc_spec_relocate/`](../../Works/foldered_doc_spec_relocate/implementation_plan.md).
+`check_all` 4단계 통과. 경위: [`Works/foldered_doc_spec_relocate/`](../../Works/foldered_doc_spec_relocate/work_plan.md).

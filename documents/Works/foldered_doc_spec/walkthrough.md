@@ -9,12 +9,12 @@ status: corrected
 > **정정 (2026-08-06)** — 아래 §1.4 의 *"`walkthrough.md` 를 먼저 쓰면 나지 않는다"* 는 **틀렸다.**
 > 다음 작업에서 실제로 먼저 썼더니 **그쪽이 `E3` 두 건**을 냈다.
 > 3종이 다 생기기 전까지는 **누가 먼저든 난다** — 순서 문제가 아니다.
-> 근거: [foldered_doc_spec_relocate 진척](../foldered_doc_spec_relocate/Work_Task.md)
+> 근거: [foldered_doc_spec_relocate 진척](../foldered_doc_spec_relocate/work_task.md)
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **결과** | 체계 §4.1.1 신설(**+75줄**) · 규격 충돌 1건 해소 · 링크 4건 · 검사 4종 통과 |
 | **작성자** | Claude (Opus 5, 1M context) |
 

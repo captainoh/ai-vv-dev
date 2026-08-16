@@ -4,7 +4,7 @@ updated: 2026-08-16
 status: draft
 implements: [SR-50, SR-52]
 source:
-  - documents/System_Design/documentation_system_design.md
+  - documents/SDD/documentation_system_design.md
 ---
 
 # 문서 체계 — 구현 계획
@@ -12,12 +12,12 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 문서 작성규칙을 **규칙 문서로 만들어 유지**하고 다른 프로젝트에 적용한다 |
-| **상위** | [`SDD` 문서 체계 설계](../../System_Design/documentation_system_design.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **상위** | [`SDD` 문서 체계 설계](../../SDD/documentation_system_design.md) |
+| **진척** | [feature_task.md](feature_task.md) |
 | **산출물** | [`documents/documentation_system/`](../../documentation_system/README.md) — **제자리**(`SDD` §4) |
 
 > **설계 판단은 여기 두지 않는다** — 정본은
-> [`SDD`](../../System_Design/documentation_system_design.md) 다.
+> [`SDD`](../../SDD/documentation_system_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 > **규칙 «본문» 은 더더욱 여기 없다** — `documents/documentation_system/` 이 갖는다.
@@ -65,19 +65,19 @@ source:
 
 ## 변경이력
 
-- **2026-08-16 (9차)** — 🟢 **`type`·`status` 규격이 확정됐다**(`v8.62` · [Phase 90](Work_Task/phase_90.md) 마감).
+- **2026-08-16 (9차)** — 🟢 **`type`·`status` 규격이 확정됐다**(`v8.62` · [Phase 90](feature_task/phase_90.md) 마감).
   최종 검증에서 **실물 564 문서가 미분류 0건**으로 24 type 에 들었고, 체계 문서 16개가 §4.2.4 를 만족했다.
   🔴 **검증이 결함 1건을 잡았다** — §4.2.4 가 `glossary` 를 「변경이력 없다」로 적었는데
   `98_glossary.md` 는 절 단위로 자라 이력이 값을 한다. **규격을 넓혔다**(`v8.62`).
   **예정 50·52 의 차단이 풀렸다** — 개명(52) → 검사기(50) → 부착(51) 순서다.
 
-- **2026-08-16 (8차)** — **전수 정독이 찾은 13건을 보수했다**(`v8.61` · [Phase 92](Work_Task/phase_92.md)).
+- **2026-08-16 (8차)** — **전수 정독이 찾은 13건을 보수했다**(`v8.61` · [Phase 92](feature_task/phase_92.md)).
   🔴 **여덟 건을 오늘 작업이 만들었다** — 용어 요약표가 변경이력 구역 «안»에 들어갔고(11건)
   `updated:` 를 11건 안 올렸으며 §5.2 의 `Project_Task` 행이 같은 표 안에서 모순이었다.
   **전부 «일괄 편집»에서 났다** — 각 파일을 규칙에 비추지 않고 패턴만 맞춘 자리다.
   나머지 다섯은 `98_glossary` 두 항목 · `CHANGELOG` 두 이름 · 로그 「대상」 · 예시의 `grep` 오염이다.
 
-- **2026-08-16 (7차)** — **`v8.58`·`v8.59` 의 파급을 보수했다**(`v8.60` · [Phase 91](Work_Task/phase_91.md)).
+- **2026-08-16 (7차)** — **`v8.58`·`v8.59` 의 파급을 보수했다**(`v8.60` · [Phase 91](feature_task/phase_91.md)).
   전수 정합성 분석에서 **12건**이 나왔고 그중 하나는 **틀린 지시**였다 —
   체계 §3.14 가 변경이력 로그에 `status: closed` 를 달라고 했는데 `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다.
   🔴 **8건이 «두 표가 같은 집합을 나눠 갖는» 자리에서 나왔다** — 낱말이 아니라 **구조가 만든 결함**이라 되풀이된다.
@@ -88,7 +88,7 @@ source:
   **`type` 24개가 이제 전부 문서 하나에 대응한다.**
 
 - **2026-08-16 (6차)** — 🟡 **`type` 을 문서 종류로, `status` 를 축으로 갈랐다**
-  (`v8.58` · [Phase 90](Work_Task/phase_90.md) · **사용자 검증 대기**).
+  (`v8.58` · [Phase 90](feature_task/phase_90.md) · **사용자 검증 대기**).
   `type` 이 «범주» 라 값 하나가 여러 문서를 덮었다 — `log` **318건이 다섯 종류**,
   `plan` **78건이 둘**이었고 그 수명주기가 박제·누적·구역별로 갈렸다.
   🔴 **결과가 실측으로 드러났다** — 손으로 적은 수명주기와 유도값이 **125건 중 29건(23%)** 갈렸고
@@ -97,22 +97,22 @@ source:
   **버린 대안은 «`type` + 자리» 쌍**이다 — 이행 0건이지만 경로 의존이 생긴다(사용자 결정).
   **검사기·기존 문서는 예정 50·51** 로 뺐다 — 규격이 흔들리는 동안 부착하면 두 번 고친다.
 
-- **2026-08-16 (5차)** — **§1 진행 중의 범위를 「끝나는 작업」으로 좁혔다**(`v8.56` · [Phase 88](Work_Task/phase_88.md)).
+- **2026-08-16 (5차)** — **§1 진행 중의 범위를 「끝나는 작업」으로 좁혔다**(`v8.56` · [Phase 88](feature_task/phase_88.md)).
   §3.7.7(마감 시점 없음)과 §3.12.1(§1 은 표만) **사이의 한 줄**이 비어 있었다 —
   *"어느 `Work_Task` 를 링크하나"*. `Works/` 것과 `Implementation/` 것은 수명주기가 정반대인데
   같은 칸에 들어갈 수 있었다.
   🔴 **결함이 「검사가 늘 통과하는」 모양으로 났다** — `검사 W11` 의 조건이
   *"진척서가 `closed`"* 인데 `Implementation/` 의 진척서는 규격상 그 상태가 되지 않는다.
   **검사도 규칙도 고치지 않았고, 대상만 바로잡았다.** 표본이 1건이라 새 검사 축은 열지 않는다.
-  경위: [`Works/running_section_scope`](../../Works/running_section_scope/implementation_plan.md)
+  경위: [`Works/running_section_scope`](../../Works/running_section_scope/work_plan.md)
 
-- **2026-08-15 (4차)** — **이번 판들의 파급을 보수했다**(`v8.55` · [Phase 86](Work_Task/phase_86.md)).
+- **2026-08-15 (4차)** — **이번 판들의 파급을 보수했다**(`v8.55` · [Phase 86](feature_task/phase_86.md)).
   🔴 **가장 무거운 것은 방향이었다** — 검사기가 `Unit_Task` 를 이미 면제하는데
   체계 §5.2 에 그 행이 없었다. **코드가 앞서면 검사가 정상 동작해 아무도 의심하지 않는다.**
   나머지 넷은 `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표다.
   **glossary 누적 갭은 분모를 못 세 예정 48 로 넘겼다.**
 
-- **2026-08-15 (3차)** — **체계 §5·§10 의 결정 근거를 판정했다**(예정 22 · [Phase 85](Work_Task/phase_85.md) · `v8.53`).
+- **2026-08-15 (3차)** — **체계 §5·§10 의 결정 근거를 판정했다**(예정 22 · [Phase 85](feature_task/phase_85.md) · `v8.53`).
   **ADR 후보는 0건**이다 — `§10` 은 `v8.14` 가 이미 「7줄·기준 미달」로 판정해 두었고,
   `§5` 는 그 표에 없어 직접 쟀다.
   🔴 **후보 셋 중 하나가 기준 셋을 다 만족하는데도 만들지 않았다** —
@@ -121,10 +121,10 @@ source:
 
 - **2026-08-15 (2차)** — 위 항목이 남긴 **예정 44 는 닫혔다**.
   검사기 집합화와 **검사 `D7`**(대조)은 `rule_monitoring` Unit 이 받았다 —
-  [`doc_checker` Phase 86](../rule_monitoring/doc_checker/Work_Task/phase_86.md) · 체계 `v8.52`.
+  [`doc_checker` Phase 86](../rule_monitoring/doc_checker/feature_task/phase_86.md) · 체계 `v8.52`.
   **실물 생성만 남아 예정 45 로 갔다** — `triangle_game` 의 두 Unit 이라 이 저장소 밖이다.
 
-- **2026-08-15** — **체계 §3.13.2 `Unit_Task` 규격**(`v8.51` · [Phase 84](Work_Task/phase_84.md)).
+- **2026-08-15** — **체계 §3.13.2 `Unit_Task` 규격**(`v8.51` · [Phase 84](feature_task/phase_84.md)).
   흡수된 Unit 이 **단독 저장소로도 살 때** 진척을 적을 자리를 열었다.
   🔴 **새 층이 아니라 `Project_Task` 의 발췌본**이라 3층 구조는 그대로다 —
   4층이 되면 §1.3 이 `Project_Task` 를 금지한 근거와 부딪힌다.

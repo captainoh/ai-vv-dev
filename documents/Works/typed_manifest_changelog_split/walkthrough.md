@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](implementation_plan.md) · 진척은 [`Work_Task`](Work_Task.md) |
+| **진입점** | [계획서](work_plan.md) · 진척은 [`Work_Task`](work_task.md) |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | cap **101% → 65%** · 낱말 유실 **0**(헤더 1줄 의도적 대체) |
 

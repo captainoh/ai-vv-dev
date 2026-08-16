@@ -22,4 +22,4 @@ status: closed
 **조용히 지나갔을 편집**이다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/cross_cutting_work_spec`](../../../../Works/cross_cutting_work_spec/implementation_plan.md) Phase C.
+[`Works/cross_cutting_work_spec`](../../../../Works/cross_cutting_work_spec/work_plan.md) Phase C.

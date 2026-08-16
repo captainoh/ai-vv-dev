@@ -73,8 +73,8 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
-| A | `doc-work` §2.7 | [`Skills/doc_procedure`](../../Implementation/Skills/doc_procedure/implementation_plan.md) **Phase 5** |
-| B | `SDD` §4.2 · `Guide` §4.9 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/implementation_plan.md) **Phase 74** |
+| A | `doc-work` §2.7 | [`Skills/doc_procedure`](../../Implementation/Skills/doc_procedure/feature_plan.md) **Phase 5** |
+| B | `SDD` §4.2 · `Guide` §4.9 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) **Phase 74** |
 | C | 마감 | **여기** |
 
 ## 5. 위험

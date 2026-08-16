@@ -133,7 +133,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 > **검사 `D8`** 이 이 자리를 본다(체계 §4.6) — `D2` 는 «빠진 것» 만 세어 못 잡았다.
 >
 > **경위와 실측** — [ADR-DS-0005](Decisions/ADR-DS-0005_work_docs_no_sizing.md) §2 ·
-> [정리 기록](../../../triangle_game/documents/Works/doc_system_migration/Work_Task.md)
+> [정리 기록](../../../triangle_game/documents/Works/doc_system_migration/work_task.md)
 
 > **계획서만은 골격일 수 없다.** 착수하려면 무엇을 왜 하는지가 있어야 하고,
 > 체계 §4.9 상위 링크 사슬을 잇는 것도 계획서다. 나머지는 사슬 밖이다.
@@ -227,8 +227,8 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 **소급하지 않는다** — 기존 `Works/` 는 박제다(체계 §0.1).
 **기계는 이것을 보지 않는다**(요구 SR-28) — 사례가 아직 적어 검사를 두지 않았다.
 
-**선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/implementation_plan.md) §4 ·
-[`Works/cross_cutting_work_spec/`](../Works/cross_cutting_work_spec/implementation_plan.md) §4
+**선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md) §4 ·
+[`Works/cross_cutting_work_spec/`](../Works/cross_cutting_work_spec/work_plan.md) §4
 
 ### 3.8 Reference / Guide
 
@@ -514,7 +514,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 > **`W4` 는 「침묵」 쪽으로 깨지는 자리다** — 완료 등재를 못 찾으면 종료된 issue 를
 > 영영 짚지 않는다. **코드를 먼저 고치고 문서를 나눈다.**
 >
-> **선례**: [`Works/project_task_split/`](../Works/project_task_split/implementation_plan.md)
+> **선례**: [`Works/project_task_split/`](../Works/project_task_split/work_plan.md)
 > — 429줄 71.6k → 196줄 29.2k · 항목 129개를 4개 파일로.
 
 #### 3.12.3 `Work_Task` 를 Phase 별로 나눈다 (이 문서 v8.38)
@@ -562,7 +562,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 **나눌 때 지킬 것은 §3.12.2 의 넷이 그대로 적용된다** — 특히 **(3) 낱말 빈도로 유실 확인**.
 **순서도 그쪽이 정한다** — *"코드를 먼저 고치고 문서를 나눈다."*
 
-> **선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/implementation_plan.md)
+> **선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md)
 
 ### 3.13 `task` 문서의 3층 구조
 

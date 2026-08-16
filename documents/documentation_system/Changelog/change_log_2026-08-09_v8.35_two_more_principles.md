@@ -54,7 +54,7 @@ status: closed
 
 규칙서를 받는 프로젝트는 이 저장소의 `SDD` 를 열지 않는다.
 그래서 원칙의 정본은 `README` 머리글이고,
-[`documentation_system_design`](../../System_Design/documentation_system_design.md) §1 은
+[`documentation_system_design`](../../SDD/documentation_system_design.md) §1 은
 그것을 **설계 관점으로 묶은 표**다.
 
 **Phase-1 이 만든 임시 갈라짐이 이것으로 닫혔다** —
@@ -66,7 +66,7 @@ status: closed
 채우려면 절을 새로 만들어야 한다. **별건으로 둔다.**
 
 경위: [`Works/sdd_design_principles/`](../../Works/sdd_design_principles/walkthrough.md)(Phase-1) ·
-[`Implementation/documentation_system`](../../Implementation/documentation_system/Work_Task.md) Phase 2
+[`Implementation/documentation_system`](../../Implementation/documentation_system/feature_task.md) Phase 2
 
 ## 용어 요약표
 

@@ -58,7 +58,7 @@ status: closed
 본문 §4.2 에 `H7` 의 판별 문구를 **인용**했더니, 그 줄이 `검사 W9` 에 걸려 hook 출력에 실렸고
 `H7` 이 **다른 문서**의 알림과 짝지었다. **감시 문구를 문서에 적는 순간 그 문서가 감시 대상이 된다.**
 
-수정은 별건으로 처리했다 → [`hooks` Phase 65](../../Implementation/rule_monitoring/hooks/Work_Task/phase_65.md).
+수정은 별건으로 처리했다 → [`hooks` Phase 65](../../Implementation/rule_monitoring/hooks/feature_task/phase_65.md).
 
 ---
 

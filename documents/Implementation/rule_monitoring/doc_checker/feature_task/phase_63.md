@@ -6,7 +6,7 @@ status: closed
 
 ## Phase 63 — 검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다 ✅ (2026-08-13 · 체계 v8.39)
 
-계획은 [계획서 §6](../implementation_plan.md) 이 갖는다.
+계획은 [계획서 §6](../feature_plan.md) 이 갖는다.
 
 - [x] 🟢 **`doc-work` §2.7 을 다섯으로** — 제목의 「넷을」 삭제 · 명령 5) 추가 · 표 5행.
   코드보다 **먼저** 했다. 검사를 먼저 붙이면 자기 저장소가 첫 위반자가 되어
@@ -17,7 +17,7 @@ status: closed
 - [x] 🟢 전수 목록 **3곳** 등재 — 체계 §4.6 · `doc-verify` §3 · `doc-work` §4.
   등재 전 `검사 D3` 가 **3건**을 보고했다 — 같은 덩어리로 처리하도록 강제하는 장치가 실제로 돌았다
 - [x] 🟢 **회귀 시험 5건** — 계획은 3건이었는데 둘이 늘었다(아래)
-- [x] 🟢 `SDD` [02_overview](../../../../System_Design/rule_monitoring/02_overview.md) — 「저장소 단위」에 `D4` · 설명 단락
+- [x] 🟢 `SDD` [02_overview](../../../../SDD/rule_monitoring/02_overview.md) — 「저장소 단위」에 `D4` · 설명 단락
 - [x] 🟢 체계 **`v8.39`** — 변경이력 신설 · 색인 재생성 · 진입점 판 번호
 - [x] 🟢 마감 — 검사 5종 통과 · `pytest` **205 passed, 1 xfailed**(200 → 205)
 

@@ -12,7 +12,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) — 변경이력 구역을 폴더로 뺀다 |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **보고서** | [walkthrough.md](walkthrough.md) |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다(체계 §3.7.1) |
 
@@ -21,7 +21,7 @@ source:
 
 > **왜 `Works/` 인가**(`doc-place` 판정 · 2026-08-08) — 체계 §3.7 1차 기준에서 바로 갈린다.
 > *"문서·규격 — 그 작업으로 **종료되는 것**"* 이고 **코드를 고치지 않는다**
-> (생성기는 [선행 작업](../changelog_generator_generalize/implementation_plan.md)에서 이미 일반화했다).
+> (생성기는 [선행 작업](../changelog_generator_generalize/work_plan.md)에서 이미 일반화했다).
 > 선례 둘이 일치한다 — `project_task_split` · `sdd_rule_monitoring_split`.
 
 ---

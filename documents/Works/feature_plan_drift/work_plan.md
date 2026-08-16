@@ -79,8 +79,8 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | 계약 규칙 `phase-to-feature-plan` · 시험 2건 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/Work_Task/phase_78.md) |
-| **B** | 계획서 §9 · 변경이력 3줄 · `updated` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/Work_Task/phase_79.md) |
+| **A** | 계약 규칙 `phase-to-feature-plan` · 시험 2건 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_78.md) |
+| **B** | 계획서 §9 · 변경이력 3줄 · `updated` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_79.md) |
 | **C** | 실측 · 판정 · 마감 | **여기**(이 폴더) |
 
 **A 를 B 보다 먼저 한다** — 이번 작업이 Phase 둘을 만들므로, 계약을 먼저 넣으면

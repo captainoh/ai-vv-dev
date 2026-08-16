@@ -181,9 +181,11 @@ Part 2~. 본문
 **`type` 은 «범주» 가 아니라 «문서 종류» 를 가리킨다.**
 그래서 값 하나가 **파일 이름 하나**(또는 자리 하나)에 대응하고, 이름만 보면 값이 정해진다.
 
-> **아직 이행 전이다 (2026-08-16).** 규격만 앞서 있고 **실물 문서와 검사기는 옛 값**이다 —
-> `검사 F4` 가 새 값을 **거부한다**(실측). **지금 새 값을 문서에 붙이지 않는다.**
-> 검사기는 `Project_Task` **예정 50**, 부착은 **예정 51**, 파일 개명은 **예정 52** 가 갖는다.
+> **이행이 반쯤 왔다 (2026-08-16).**
+> **파일·폴더 이름은 저장소 셋에서 바뀌었다**([개명 진척](../Works/rename_by_document_kind/work_task.md)) —
+> 남은 것은 subtree 둘의 push-back 과 3단 회수다.
+> **`type` 값 자체는 아직 옛 것이다** — `검사 F4` 가 새 값을 **거부한다**(실측).
+> **지금 새 값을 문서에 붙이지 않는다**: 검사기는 `Project_Task` **예정 50** · 부착은 **예정 51** 이 갖는다.
 
 **작업 문서**
 
@@ -251,7 +253,7 @@ Part 2~. 본문
 >
 > **버린 대안**: `type` 은 그대로 두고 **자리(경로)를 판정 열쇠에 더하는** 안.
 > 경로 의존이 생겨 체계를 넓힐 때 걸림돌이 되고, 검사기 동작이 복잡해져 오동작 여지가 는다.
-> **사용자 결정(2026-08-16)** — 경위: [Phase 90](../Implementation/documentation_system/Work_Task/phase_90.md)
+> **사용자 결정(2026-08-16)** — 경위: [Phase 90](../Implementation/documentation_system/feature_task/phase_90.md)
 
 > **값이 늘어난 만큼 규칙이 준다.** 이름·자리로 예외 처리하던 것이 값 하나로 흡수됐다 —
 > `glossary.md`(이름 예외) · `CHANGELOG.md` 의 세 형태 · `Works`/`Implementation` 계획서.
@@ -499,7 +501,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 > **규격이 없던 탓에 실제로 쌓였다** — 2026-08-03 이 저장소에 처음 켰을 때 `MISSING` **12건**이
 > 나왔다. **박제 7 · 디렉토리 2 · 저장소 밖 1** 은 규격 부재의 결과였고,
 > **나머지 둘만** 이 층이 잡으라고 있는 진짜 결함(삭제·이동된 경로)이었다.
-> 상세는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§4.2**.
+> 상세는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.2**.
 
 ### 4.5 수치는 손으로 적지 않는다
 
@@ -843,7 +845,7 @@ updated: 2026-07-28
 
 # (이동됨) 매치 결과 반영 설계
 
-이 문서는 **[backend/documents/System_Design/sub/SDD_Backend.md](../../../backend/documents/System_Design/sub/SDD_Backend.md)** 로 옮겼다.
+이 문서는 **[backend/documents/SDD/sub/SDD_Backend.md](../../../backend/documents/SDD/sub/SDD_Backend.md)** 로 옮겼다.
 ```
 
 #### 왜 필요한가 — 이동의 결과가 **비대칭**이기 때문이다

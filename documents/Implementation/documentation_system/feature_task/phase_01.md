@@ -6,7 +6,7 @@ status: closed
 
 ## Phase 1 — 설계·구현 층을 열었다 ✅ (2026-08-09)
 
-- [x] 🟢 **`SDD` 신설** — [문서 체계 설계](../../../System_Design/documentation_system_design.md)
+- [x] 🟢 **`SDD` 신설** — [문서 체계 설계](../../../SDD/documentation_system_design.md)
 - [x] 🟢 **이 Unit 신설** — 산출물은 `documents/documentation_system/` **제자리**
 - [x] **왜 열었나** — `SR-50`·`SR-52` 가 **짝 없는 요구**였다.
       다른 요구는 전부 설계가 있는데 이 둘만 없었다(예정 30)

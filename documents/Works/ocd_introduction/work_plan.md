@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **목적** | *"누가 어떤 시나리오로 쓰는가"* 를 담을 자리가 없었다. 사용자 초안이 그 조건을 세웠다 |
 | **변경 대상** | [`OCD`](../../OCD/OCD.md) 신설 · [`SyRS`](../../SyRS/SyRS.md) · [`documents/README`](../../README.md) · `Decisions/` |
-| **진입점** | 진척은 [`Work_Task`](Work_Task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

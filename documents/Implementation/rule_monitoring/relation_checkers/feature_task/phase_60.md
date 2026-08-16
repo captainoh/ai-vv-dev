@@ -11,4 +11,4 @@ status: closed
   생기는데, 그때 진입점은 **색인이라 안 바뀔 수 있다.** 경보 없이 대상을 잃는 자리다
 - [x] 🟢 **회귀 시험 2건** — Phase 파일 단독으로 깨우나 · 진입점도 여전히 깨우나(자기 확인)
 
-경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/implementation_plan.md) Phase B
+경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md) Phase B

@@ -3,14 +3,14 @@ type: log
 updated: 2026-08-03
 status: closed
 source:
-  - documents/Works/staleness_dedup/implementation_plan.md
+  - documents/Works/staleness_dedup/work_plan.md
 ---
 
 # 신선도 검사기 공유 전환 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
+| **계획** | [work_plan.md](work_plan.md) |
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
 | **입도** | 단계와 관찰. **왜 그렇게 했나는 [walkthrough](walkthrough.md)** 가 갖는다 |
 

@@ -9,8 +9,8 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **목적** | 어느 Feature 에도 안 닿는 도구가 **`Works/` 로 밀려나던 경로**를 막는다 |
-| **변경 대상** | [`SDD`](../../System_Design/rule_monitoring_design.md) §0·§7 · `rule_monitoring/` · `Implementation/rule_monitoring/` |
-| **진입점** | 진척은 [`Work_Task`](Work_Task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **변경 대상** | [`SDD`](../../SDD/rule_monitoring_design.md) §0·§7 · `rule_monitoring/` · `Implementation/rule_monitoring/` |
+| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

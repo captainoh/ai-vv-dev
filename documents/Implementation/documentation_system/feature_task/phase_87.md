@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **되는 항목** | 코드↔문서 정합성 보수 — 조율표 **Phase 2** |
 
-**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../Works/doc_code_consistency_sweep/implementation_plan.md) Phase 2
+**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../Works/doc_code_consistency_sweep/work_plan.md) Phase 2
 
 - [x] 🟢 `Unit_Task` 계열도 같은 함수가 돈다는 한 줄
 

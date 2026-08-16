@@ -32,7 +32,7 @@ status: reviewed
   **「승격」**(요구가 생기면 `SyRS` 로 올리고 **여기서 뺀다**).
   절 이름 치환은 **곁다리**였고, 부수로 `체계 §8` 과의 **번호 충돌**이 사라졌다.
   추적 표기도 **`SDD §helper/<도구>`** 로 바꿨다 — 도구마다 갈린다.
-  경위: [`helpers` Phase 2](../../Implementation/rule_monitoring/helpers/Work_Task.md)
+  경위: [`helpers` Phase 2](../../Implementation/rule_monitoring/helpers/feature_task.md)
 
 - **2026-08-09 (42차)** — **`§8` helper 절을 신설했다.** 대상: `SDD §0`·`§7`·**`§8`**(신설).
   감시 층이 **보고만** 하는 자리 밖에서 **문서를 맞추는** 도구를 담는다 —
@@ -146,7 +146,7 @@ status: reviewed
     **문구에 결합**돼 있었다. `"쓰는 기호"` 로 넓혔다. **문서 표현이 검사를 조용히 끄고 있었다.**
 
 - **2026-08-06 (32차)** — **이 설계를 파일 10개로 나눴다**(2,408줄 · 약 81k 토큰 → 한 번에 안 읽혔다).
-  대상: 전 절. 경위: [`Works/sdd_rule_monitoring_split/`](../../Works/sdd_rule_monitoring_split/implementation_plan.md) §7
+  대상: 전 절. 경위: [`Works/sdd_rule_monitoring_split/`](../../Works/sdd_rule_monitoring_split/work_plan.md) §7
   - **진입점 `rule_monitoring_design.md` 는 경로를 그대로 뒀다** — 바깥에서 문서 85곳·
     코드 54곳이 이 경로를 가리킨다. **`SDD §0` 이행표와 절→파일 대응표를 그 파일이 갖는다.**
   - **절 번호를 밀지 않았다** — 코드·설정의 인용 54곳이 전부 `SDD §3.x`·`§2.x` 하위다.

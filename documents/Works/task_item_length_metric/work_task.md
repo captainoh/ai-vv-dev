@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) — 조율표는 그 §4 |
+| **계획** | [work_plan.md](work_plan.md) — 조율표는 그 §4 |
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
 | **차단 요소** | 없음 |
 

@@ -4,9 +4,9 @@ updated: 2026-08-15
 status: draft
 implements: [SR-27, SR-28, SR-31, SR-33, SR-38, SR-40]
 source:
-  - documents/System_Design/rule_monitoring/03a_hook_doc.md
-  - documents/System_Design/rule_monitoring/03c_hook_code.md
-  - documents/System_Design/rule_monitoring/03d_hook_session.md
+  - documents/SDD/rule_monitoring/03a_hook_doc.md
+  - documents/SDD/rule_monitoring/03c_hook_code.md
+  - documents/SDD/rule_monitoring/03d_hook_session.md
 ---
 
 # hook 층 — `H1`~`H8` — 계획
@@ -14,11 +14,11 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **정해진 시점에 harness 가 자동으로 부르는 다섯**이다. 판정하지 않고 «알리거나 되먹인다». |
-| **상위** | [`SDD` §3](../../../System_Design/rule_monitoring_design.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
-| **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
+| **상위** | [`SDD` §3](../../../SDD/rule_monitoring_design.md) |
+| **진척** | [feature_task.md](feature_task.md) |
+| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../System_Design/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 ---
@@ -50,16 +50,16 @@ source:
   - **`H3` 과 같은 `mode_stop` 에 살지만 문턱이 «독립» 이다** — 폴더 신설은 문서 작업이라
     `H3` 의 문턱을 영영 안 넘는다. 묶었으면 발화할 일이 없다
   - **`SR-40` 이 «도달», `H7` 이 «이행»** — 도달률은 이미 100% 였고 이행률이 12.7%였다
-  - 2026-08-13: **판정을 «줄 머리» 로 좁혔다**([Phase 65](Work_Task/phase_65.md)) — 문서 본문의
+  - 2026-08-13: **판정을 «줄 머리» 로 좁혔다**([Phase 65](feature_task/phase_65.md)) — 문서 본문의
     **인용**이 환기로 읽혀 남의 경로와 짝지어졌다. 오탐 경로가 **「써서」** 난 것이라 새롭다
-  - 2026-08-14: **「한 번이라도」를 «개수» 로 바꿨다**([Phase 71](Work_Task/phase_71.md)) —
+  - 2026-08-14: **「한 번이라도」를 «개수» 로 바꿨다**([Phase 71](feature_task/phase_71.md)) —
     첫 호출이 pending 을 통째로 비워 **한 세션의 둘째 작업부터 면제**하고 있었다
   - **일반화하지 않는다**(2026-08-15) — 「환기 표지 → 기대 skill」 표로 넓히자는 제안을
     **기각했다.** `요구 SR-41` 이 *"좁힌다 · 넓히지 않는다"* 를 요구 본문에 갖고 있고,
     붙일 쌍이 **0개**다(`doc-verify` 지목 제거 · `doc-work` 구조상 불가 · `doc-trace` 는
     **호출 ≠ 이행**) → [ADR-0012](../../../Decisions/0012_reject_h7_generalization.md)
 - **`H8`(Stop)** — 마감 시점에 `Project_Task` 검사가 **기준선보다 늘면** 되먹인다
-  (`SR-32` · 2026-08-14 · [Phase 71](Work_Task/phase_71.md))
+  (`SR-32` · 2026-08-14 · [Phase 71](feature_task/phase_71.md))
   - **착수 동기는 `SR-41` 이었으나 재는 것이 규격이라 요구가 갈렸다**(`SDD` §3.9)
   - **저장소 단위 검사가 `H2` 경로에서 안 도는 자리**를 메운다 — `run_one` 에 그 넷이 없다
   - **등급이 «코드» 가 아니라 «시점» 에 달린 첫 사례** — 같은 `W8` 이 마감에는 싸다
@@ -81,12 +81,12 @@ source:
 ## 3. 도입 순서 — 옛 Unit 계획서 §6.x
 
 > **절 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.
-> 2026-08-06 에 [Unit 계획서](../implementation_plan.md) 에서 옮겨 왔다.
+> 2026-08-06 에 [Unit 계획서](../feature_plan.md) 에서 옮겨 왔다.
 
 ### 6.3 트랙 B 10단계 — hook `H5` 등재 (2026-08-02 · 착수 전)
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 `[27]` (1)). 코드를 건드리기 전에 적는다.
-> **구조는 [SDD](../../../System_Design/rule_monitoring_design.md) §3.2 가 갖는다** — 여기는 **순서와 확인 기준**만.
+> **구조는 [SDD](../../../SDD/rule_monitoring_design.md) §3.2 가 갖는다** — 여기는 **순서와 확인 기준**만.
 
 ```text
 10단계  check_answer.py 두 가지 보강        stop_hook_active · judge() 2층 분리
@@ -123,8 +123,8 @@ source:
 
 **결과 (2026-08-02)** — 1단까지 도달했고 **2단은 실측으로 막혔다.**
 발화율 **83%**(42턴 중 35턴 · 전부 `R1`)이라 되먹임으로 올리면 대화가 성립하지 않는다.
-수치와 판단 근거는 [SDD](../../../System_Design/rule_monitoring_design.md) §3.2 ·
-경위는 [진척](Work_Task.md) Phase 16 이 갖는다.
+수치와 판단 근거는 [SDD](../../../SDD/rule_monitoring_design.md) §3.2 ·
+경위는 [진척](feature_task.md) Phase 16 이 갖는다.
 
 ### 6.7 4단계 `H3` — 되먹임 전환과 발화율 실측 (2026-08-04 · 완료)
 
@@ -161,7 +161,7 @@ source:
 
 > **옛 번호를 잇지 않는다** — §3 의 `6.x` 는 옛 Unit 계획서에서 옮겨 온 것이고
 > 이것은 새로 만든 것이다. 없는 계보를 만들면 인용이 엉킨다.
-> **구조는 [SDD](../../../System_Design/rule_monitoring_design.md) §3.7 이 갖는다** — 여기는 **순서와 확인 기준**만.
+> **구조는 [SDD](../../../SDD/rule_monitoring_design.md) §3.7 이 갖는다** — 여기는 **순서와 확인 기준**만.
 
 ```text
 1단계  SyRS 에 SR-40 등재                 §0 원천 · §1.1 요구 · §5 미충족
@@ -201,7 +201,7 @@ source:
   §1 의 `H7` 항목에 **「일반화하지 않는다」** 한 줄을 더했다 —
   적어 두지 않으면 **다음 사람이 같은 제안을 다시 한다** → [ADR-0012](../../../Decisions/0012_reject_h7_generalization.md).
 
-- **2026-08-15** — **`H5` 가 로그를 남긴다**([Phase 81](Work_Task/phase_81.md) · 사용자 결정).
+- **2026-08-15** — **`H5` 가 로그를 남긴다**([Phase 81](feature_task/phase_81.md) · 사용자 결정).
   §1 에 두 줄을 더했다. 🔴 **자리를 저장소 «밖» 으로 둔 것이 핵심**이다 —
   안에 두면 AI 가 읽을 수 있어 *"모델에 닿지 않는다"* 가 헐거워진다.
   경로는 `hooks.json` 이 계산해 넘긴다(`find_workspace` 셋째 사본을 안 만든다).
@@ -215,10 +215,10 @@ source:
   🔴 **규칙을 깬 것이므로 설계에 적어 뒀다** — 다음에 값이 생기면 그 문단이 출발점이다.
 
 - **2026-08-06 (4차)** — §1 을 「세션에 하나라도 있으면 침묵」으로 고쳤다.
-  **순서를 버렸다** — 경위는 [Phase 47](Work_Task.md) 이 갖는다.
+  **순서를 버렸다** — 경위는 [Phase 47](feature_task.md) 이 갖는다.
 
 - **2026-08-06 (3차)** — §1 에 `H3` 순서 판정 범위를 적었다(`plan`·`syrs`·`sdd`).
-  실발화 오탐을 고친 것이며 경위는 [Phase 46](Work_Task.md) 이 갖는다.
+  실발화 오탐을 고친 것이며 경위는 [Phase 46](feature_task.md) 이 갖는다.
 
 - **2026-08-06 (2차)** — **§4 신설 환기(`SR-40`)를 더했다.** `H2` 에 얹었고 매처는 고치지 않았다 —
   `Write` 가 신설을 이미 받고 있어 **새 hook 은 발화 집합이 `H2` 의 부분집합**이 된다.

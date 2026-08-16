@@ -14,7 +14,7 @@ source:
 |------|------|
 | **목적** | `Implementation/` 의 `Work_Task.md` 가 누적으로 커진다 — **부피를 색인 밖으로** |
 | **변경 대상** | 체계 **§3.12.2** 확장 · 검사기 5곳 · `Work_Task` **14개** |
-| **진입점** | 진척은 [`Work_Task`](Work_Task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`Work_Task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **상위** | **없다** — 문서 체계 정비다. 요구를 이행하지 않는다 |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**

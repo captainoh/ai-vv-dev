@@ -12,7 +12,7 @@ source:
 |------|------|
 | **변경 대상** | [체계](../../documentation_system/README.md) **배치** — 진입점·짝 문서를 폴더 안으로, 변경이력을 파일 단위로 |
 | **왜** | 루트 예외 2건이 남아 있었고, `CHANGELOG.md` 한 파일에 **누적과 박제가 섞여** 있었다(체계 §5 위반) |
-| **선행 작업** | [`doc_system_split`](../doc_system_split/implementation_plan.md)(v8.0) · 영문 파일명(v8.1) |
+| **선행 작업** | [`doc_system_split`](../doc_system_split/work_plan.md)(v8.0) · 영문 파일명(v8.1) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]

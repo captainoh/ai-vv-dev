@@ -22,7 +22,7 @@ status: closed
 > [!NOTE]
 > **작성일**: 2026-07-27
 > **작성자**: Claude (Opus 5, 1M context)
-> **계획서**: [implementation_plan.md](./implementation_plan.md) · **진척서**: [task.md](./Work_Task.md)
+> **계획서**: [work_plan.md](work_plan.md) · **진척서**: [task.md](work_task.md)
 
 | 항목 | 내용 |
 |------|------|

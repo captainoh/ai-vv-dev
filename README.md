@@ -21,7 +21,7 @@ AI CLI 를 두 개 이상 쓰면 스킬·규약이 **CLI 마다 따로 쌓이고
 > 🔴 **왜 «배포» 와 «적용» 이 나뉘나** — 스킬은 파일을 그 자리에 두면 CLI 가 알아서 읽습니다.
 > 반면 설정은 **병합**해야 하고, MCP 는 **명령을 실행**해야 하며, 작업 원칙은 **작업공간 루트라는 가변 경로**에 놓여야 합니다.
 > 놓기만 해선 반영되지 않는 것이 있어 실행 경로가 둘입니다 →
-> [이유](profiles/README.md) · [구조](documents/System_Design/typed_manifest_design.md) §13
+> [이유](profiles/README.md) · [구조](documents/SDD/typed_manifest_design.md) §13
 
 ### 이 저장소가 푸는 문제
 
@@ -73,8 +73,8 @@ AI CLI 를 두 개 이상 쓰면 같은 것이 **CLI 마다 따로 쌓입니다.
   **«배포하지 않기로 결정했다»** 를 기계가 읽을 수 있게 남긴 것입니다
 - **적용기는 되돌리기 어려운 일**(남의 설정 병합·외부 명령 실행)을 하므로 배포기와 분리돼 있습니다.
   실제 변경 전에 `-DryRun` 으로 계획만 볼 수 있습니다
-- 전체 배포 매트릭스는 [설계 문서](documents/System_Design/typed_manifest_design.md) §12 ·
-  **적용기 구조**는 같은 문서 [§13](documents/System_Design/typed_manifest_design.md) ·
+- 전체 배포 매트릭스는 [설계 문서](documents/SDD/typed_manifest_design.md) §12 ·
+  **적용기 구조**는 같은 문서 [§13](documents/SDD/typed_manifest_design.md) ·
   CLI 별 파일 구조는 [`documents/Reference/`](documents/Reference/) 가 갖습니다
 
 ### 무엇이 아닌가
@@ -95,7 +95,7 @@ AI CLI 를 두 개 이상 쓰면 같은 것이 **CLI 마다 따로 쌓입니다.
 - 배포되는 스킬은 [`skills/`](skills/) 에 있고, 무결성은 `install/install.ps1 -Validate` 가 점검합니다
 - 🔴 **프로필 적용은 이 장치에서만 검증됐습니다.** 「이식하지 않기로 한 것이 정말 안 넘어가는가」와
   「새 장치에서 규약이 실제로 로드되는가」는 **다른 장치가 있어야 확인됩니다** →
-  [설계 문서 §13.6](documents/System_Design/typed_manifest_design.md)
+  [설계 문서 §13.6](documents/SDD/typed_manifest_design.md)
 - 진행·예정은 [`documents/Project_Task.md`](documents/Project_Task.md) 가 정본입니다
 
 ---
@@ -152,8 +152,8 @@ pwsh install/install.ps1 -DryRun     # 계획만 확인 → 실제 배포는 -Dr
 |---|---|
 | **문서 지도** — 어디에 무엇이 있나 | [documents/README.md](documents/README.md) |
 | 무엇을 만족해야 하나 · 무엇은 안 하나 | [documents/SyRS/SyRS.md](documents/SyRS/SyRS.md) |
-| 배포 구조가 왜 이런가 | [documents/System_Design/typed_manifest_design.md](documents/System_Design/typed_manifest_design.md) |
-| **적용기는 어떤 구조인가** — 4단계·규약 3층·마커 2종 | [같은 문서 §13](documents/System_Design/typed_manifest_design.md) |
+| 배포 구조가 왜 이런가 | [documents/SDD/typed_manifest_design.md](documents/SDD/typed_manifest_design.md) |
+| **적용기는 어떤 구조인가** — 4단계·규약 3층·마커 2종 | [같은 문서 §13](documents/SDD/typed_manifest_design.md) |
 | **왜 그렇게 정했나** (버린 대안 포함) | [documents/Decisions/](documents/Decisions/) |
 | CLI별 파일 구조·경로 조회 | [documents/Reference/](documents/Reference/) |
 | 되풀이되는 배포 시험 | [documents/Integration_Test/](documents/Integration_Test/Integration_Test.md) |
@@ -184,5 +184,5 @@ pwsh install/install.ps1 -DryRun     # 계획만 확인 → 실제 배포는 -Dr
 
 > 📄 **이 문서가 담지 않는 것** — 절차 전문(→ [`Guide/`](documents/Guide/install.md)) ·
 > 요구·경계(→ [`SyRS`](documents/SyRS/SyRS.md)) · 설계 근거(→ [`Decisions/`](documents/Decisions/)) ·
-> 아키텍처(→ [`System_Design/`](documents/System_Design/typed_manifest_design.md)) · 불변식(→ [`CLAUDE.md §1`](CLAUDE.md)).
+> 아키텍처(→ [`System_Design/`](documents/SDD/typed_manifest_design.md)) · 불변식(→ [`CLAUDE.md §1`](CLAUDE.md)).
 > 근거: 문서 체계 **§3.11.2** — 이 파일은 문서 검사망 밖이므로 **Overview 와 링크만** 담습니다.

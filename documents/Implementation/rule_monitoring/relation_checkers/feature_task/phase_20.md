@@ -6,8 +6,8 @@ status: closed
 
 ## Phase 20 — `SR-34` 신선도 추적 이식 ✅ (2026-08-03) · 사다리 1단
 
-> **앞 문서화**는 [계획서 §6.4](../implementation_plan.md) · **구조**는
-> [SDD](../../../../System_Design/rule_monitoring_design.md) §4.2 가 갖는다(작업 원칙 `[27]` (1)).
+> **앞 문서화**는 [계획서 §6.4](../feature_plan.md) · **구조**는
+> [SDD](../../../../SDD/rule_monitoring_design.md) §4.2 가 갖는다(작업 원칙 `[27]` (1)).
 
 - [x] **앞 문서화** — 계획서 §6.4 신설(순서 · 확인 기준 · 되돌리기)
 - [x] 🟢 **이식** — `scripts/check_doc_staleness.py`

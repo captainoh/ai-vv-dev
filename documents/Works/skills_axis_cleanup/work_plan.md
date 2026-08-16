@@ -16,7 +16,7 @@ status: closed
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **되고 있음·통과**(상태 표시 전용)
 
 > **짝 작업이 있다** — hook 이 `skills/` 를 못 보는 것을 고치는 몫은
-> [`hooks` Feature Phase 68](../../Implementation/rule_monitoring/hooks/Work_Task/phase_68.md) 이 갖는다.
+> [`hooks` Feature Phase 68](../../Implementation/rule_monitoring/hooks/feature_task/phase_68.md) 이 갖는다.
 > **이쪽은 누적분을 없애고, 저쪽은 재발을 막는다.**
 
 ---

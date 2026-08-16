@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-14
 status: draft
 source:
-  - documents/System_Design/skill_layer_design.md
+  - documents/SDD/skill_layer_design.md
   - skills/pandoc-slide-optimizer/SKILL.md
 ---
 
@@ -11,10 +11,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`System_Design/skill_layer_design`](../../../System_Design/skill_layer_design.md) §2 |
+| **상위** | [`System_Design/skill_layer_design`](../../../SDD/skill_layer_design.md) §2 |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
 | **수명주기** | **[갱신]** — 이 스킬이 살아 있는 동안 |
-| **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/implementation_plan.md) |
+| **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -49,7 +49,7 @@ skills/pandoc-slide-optimizer/
 
 ### 2.1 이 저장소에서 **전용 엔진**을 가진 둘 중 하나다
 
-[`SDD`](../../../System_Design/skill_layer_design.md) §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
+[`SDD`](../../../SDD/skill_layer_design.md) §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
 문서 체계와 무관한 독립 도구라 저장소 `scripts/` 로 올릴 이유가 없다.
 
 | 무엇 | 이 스킬 |

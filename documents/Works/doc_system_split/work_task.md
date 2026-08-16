@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
+| **계획** | [work_plan.md](work_plan.md) |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 | **작성자** | Claude (Opus 5, 1M context) |
 

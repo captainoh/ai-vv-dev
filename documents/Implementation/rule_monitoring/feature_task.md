@@ -16,13 +16,13 @@ status: draft
 
 | Feature | 무엇 | 옛 Phase |
 |---|---|---|
-| [`hooks`](hooks/Work_Task.md) | `H1`~`H5` | 1·2·4·16·19·28·30·33·36·37·40·42 |
-| [`doc_checker`](doc_checker/Work_Task.md) | `check_docs.py` | 6·13·38·43 |
-| [`relation_checkers`](relation_checkers/Work_Task.md) | 변경 계약 · 신선도 | 10·12·14·20·21·22·27 |
-| [`answer_checker`](answer_checker/Work_Task.md) | `check_answer.py` | 5·7·8 |
-| [`regression_tests`](regression_tests/Work_Task.md) | `tests/` | 41·44 |
-| [`spec_layer`](spec_layer/Work_Task.md) | 요구·설계 정비와 감사 | 11·15·17·23·24·25·26·29·31·32·34·35·39 |
-| [`helpers`](helpers/Work_Task.md) | 문서를 **고치는** 도구 — `SDD §helper` | — (2026-08-09 신설) |
+| [`hooks`](hooks/feature_task.md) | `H1`~`H5` | 1·2·4·16·19·28·30·33·36·37·40·42 |
+| [`doc_checker`](doc_checker/feature_task.md) | `check_docs.py` | 6·13·38·43 |
+| [`relation_checkers`](relation_checkers/feature_task.md) | 변경 계약 · 신선도 | 10·12·14·20·21·22·27 |
+| [`answer_checker`](answer_checker/feature_task.md) | `check_answer.py` | 5·7·8 |
+| [`regression_tests`](regression_tests/feature_task.md) | `tests/` | 41·44 |
+| [`spec_layer`](spec_layer/feature_task.md) | 요구·설계 정비와 감사 | 11·15·17·23·24·25·26·29·31·32·34·35·39 |
+| [`helpers`](helpers/feature_task.md) | 문서를 **고치는** 도구 — `SDD §helper` | — (2026-08-09 신설) |
 
 > **옛 `Phase NN` 번호를 그대로 두었다** — 외부가 그 번호로 인용한다.
 > 어느 Feature 로 갔는지는 **위 표가 잇는다**(체계 §3.14 가 절을 옮길 때 쓰는 방식).
@@ -30,7 +30,7 @@ status: draft
 > **관찰 기록은 나누지 않았다** — 한 관찰이 여러 계열을 가로지르는 일이 잦고,
 > 시간순으로 읽어야 «무엇을 배웠나» 가 보인다. 경위: [분할 작업](../../Works/rule_monitoring_feature_split/walkthrough.md)
 
-> **세부는 [계획서](implementation_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+> **세부는 [계획서](feature_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## 관찰 기록
 
@@ -47,8 +47,8 @@ status: draft
   **셋의 공통점은 「검사기가 스스로 정상 신호를 만들어 준다」는 것**이고,
   그래서 침묵형 고장 중에서도 가장 늦게 발견된다.
   **대응은 이 층이 아니라 체계 쪽이다** — §1 의 범위를 「끝나는 작업」으로 좁혔다(`v8.56`).
-  도입 완료 판정은 [Phase 20](Work_Task/phase_20.md) 이 갖는다.
-  경위: [`Works/running_section_scope`](../../Works/running_section_scope/implementation_plan.md)
+  도입 완료 판정은 [Phase 20](feature_task/phase_20.md) 이 갖는다.
+  경위: [`Works/running_section_scope`](../../Works/running_section_scope/work_plan.md)
 
 - **2026-08-06 (23차)** **신선도 층은 «자기 입력» 을 검사하지 못한다.** 사용자 지적에서 나왔다 —
   짝 문서가 `STALE` 로 **네 판 내리** 떴고 매번 「고칠 것 없음」으로 판정했는데,
@@ -341,7 +341,7 @@ status: draft
     실제로는 커밋·푸시가 모두 끝난 상태였다. **handoff 도 그 사이 낡는다**는 실례다.
 
 - **2026-07-31** — 착수 전 기준선. 이 작업의 출발점이 된 사건은 **같은 날 세션 시작 시 체계 §1.4 (1) 미발동**이며,
-  경위는 [계획서 §1.1](implementation_plan.md) 에 있다.
+  경위는 [계획서 §1.1](feature_plan.md) 에 있다.
 
 - **2026-08-06** — **검사 `R2` 신설 — 가리키는 절이 실재하는지 본다**(체계 v8.11 · `SR-32` 이행).
   🔴 **계기는 `E3` 의 사각지대다** — 그 검사는 *"경로에 파일이 있나"* 까지만 보므로,
@@ -366,12 +366,12 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 0 | [계획 등록 ✅ (2026-07-31)](Work_Task/phase_00.md) | 🟢 |
-| 3 | [`doc-auditor` subagent ❌ **취소** (2026-07-31)](Work_Task/phase_03.md) | 🟡 |
-| 9 | [세션 인수인계 ✅ (2026-07-31)](Work_Task/phase_09.md) | 🟢 |
-| 18 | [세션 마무리 ✅ (2026-08-03)](Work_Task/phase_18.md) | 🟢 |
-| 19 | [`SR-34` 가 구현보다 좁았다 ✅ (2026-08-15)](Work_Task/phase_19.md) | 🟢 |
-| 20 | [도입이 끝났음을 판정했다 ✅ (2026-08-16)](Work_Task/phase_20.md) | 🟢 |
+| 0 | [계획 등록 ✅ (2026-07-31)](feature_task/phase_00.md) | 🟢 |
+| 3 | [`doc-auditor` subagent ❌ **취소** (2026-07-31)](feature_task/phase_03.md) | 🟡 |
+| 9 | [세션 인수인계 ✅ (2026-07-31)](feature_task/phase_09.md) | 🟢 |
+| 18 | [세션 마무리 ✅ (2026-08-03)](feature_task/phase_18.md) | 🟢 |
+| 19 | [`SR-34` 가 구현보다 좁았다 ✅ (2026-08-15)](feature_task/phase_19.md) | 🟢 |
+| 20 | [도입이 끝났음을 판정했다 ✅ (2026-08-16)](feature_task/phase_20.md) | 🟢 |
 
 ## 📖 용어 요약표 (`[17]`)
 

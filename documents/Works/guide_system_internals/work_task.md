@@ -12,7 +12,7 @@ status_impl: done
 | **현재 상태** | 🟢 **완료**(2026-08-13) — 산출물·등재·검사까지 끝났다 |
 | **다음 작업** | 없다. 코드가 바뀌면 `source:` 가 걸어 둔 신선도 검사가 짚는다 |
 | **차단 요소** | 없음 |
-| **계획서** | [implementation_plan.md](implementation_plan.md) |
+| **계획서** | [work_plan.md](work_plan.md) |
 
 ---
 
@@ -29,4 +29,4 @@ status_impl: done
 
 **작성 중에 오탐을 하나 낳았다.** 본문 §4.2 에 `H7` 의 판별 문구를 **인용**했더니
 그 줄이 `검사 W9` 에 걸려 hook 출력에 실렸고, `H7` 이 남의 경로와 짝지었다.
-그 수정은 별건으로 처리했다 — [`hooks` Phase 65](../../Implementation/rule_monitoring/hooks/Work_Task/phase_65.md).
+그 수정은 별건으로 처리했다 — [`hooks` Phase 65](../../Implementation/rule_monitoring/hooks/feature_task/phase_65.md).

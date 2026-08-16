@@ -38,7 +38,7 @@ relates: []
 결정을 한 번 할 때마다 한 덩이가 영구히 쌓인다. 한 파일에 두면 규칙을 읽을 때마다
 근거의 부피를 함께 짊어진다.
 
-경위: [`Works/doc_system_split/`](../../Works/doc_system_split/implementation_plan.md)
+경위: [`Works/doc_system_split/`](../../Works/doc_system_split/work_plan.md)
 
 ## 2. 그 분할이 **전부 읽기까지 싸게 만들었다**
 

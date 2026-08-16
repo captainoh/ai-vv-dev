@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](implementation_plan.md) — 근거·판단은 그쪽 |
+| **진입점** | [계획서](work_plan.md) — 근거·판단은 그쪽 |
 | **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 [21]`) |
 | **보고서** | [walkthrough](walkthrough.md) — 결과와 교훈 |
 

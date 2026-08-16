@@ -8,8 +8,8 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
+| **계획** | [work_plan.md](work_plan.md) |
+| **진척** | [work_task.md](work_task.md) |
 | **변경 로그** | [v8.18](../../documentation_system/Changelog/change_log_2026-08-06_v8.18_index_doc_type.md) |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(`[21]`) |
 

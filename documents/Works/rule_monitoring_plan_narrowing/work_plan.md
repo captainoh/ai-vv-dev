@@ -3,7 +3,7 @@ type: plan
 updated: 2026-08-06
 status: closed
 source:
-  - documents/Implementation/rule_monitoring/implementation_plan.md
+  - documents/Implementation/rule_monitoring/feature_plan.md
 ---
 
 # Unit 계획서를 좁힌다 — 계획
@@ -59,7 +59,7 @@ source:
 | 자기 절 참조 — 무관 | 5 | 다른 `Works/` 계획서가 **자기 §6.x** 를 가리킨다 |
 
 > 🔴 **7건은 지금 «틀리게» 가리키고 있다.** `hooks/Work_Task.md` 의
-> `[계획서 §6.3](implementation_plan.md)` 은 **`hooks/implementation_plan.md`** 를 여는데
+> `[계획서 §6.3](work_plan.md)` 은 **`hooks/implementation_plan.md`** 를 여는데
 > 거기 §6.3 이 없다. **이관이 그것을 고친다** — 분할의 부산물로 생긴 어긋남이다.
 
 ## 4. 설계 판단

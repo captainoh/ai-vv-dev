@@ -28,4 +28,4 @@ status: closed
   **한 곳만 맞게 하고 있다는 것은 규격이 없다는 뜻**이다(있으면 전부 그렇게 한다).
   **배너는 갱신형 구역이므로 고쳐야 한다**(체계 §5.2) — 본문이 *"그때는 그랬다"* 로 읽히는 것과 달리
   배너는 **«지금은 이렇다» 로 읽히기 때문**이다. 배너가 틀리면 **박제 본문보다 더 위험하다.**
-  경위: [stale_banner_scope](../../Works/stale_banner_scope/implementation_plan.md)
+  경위: [stale_banner_scope](../../Works/stale_banner_scope/work_plan.md)

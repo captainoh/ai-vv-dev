@@ -135,7 +135,7 @@ documents/
 > **왜 갈랐나 — 성장 속도가 다르다**
 > — [ADR-DS-0012](Decisions/ADR-DS-0012_three_strands_and_read_scope.md) §1
 >
-> 경위: [`Works/doc_system_split/`](../Works/doc_system_split/implementation_plan.md)
+> 경위: [`Works/doc_system_split/`](../Works/doc_system_split/work_plan.md)
 
 ---
 

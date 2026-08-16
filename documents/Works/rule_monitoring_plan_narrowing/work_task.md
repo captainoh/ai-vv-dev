@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
+| **계획** | [work_plan.md](work_plan.md) |
 | **보고서** | [walkthrough.md](walkthrough.md) |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 
@@ -37,7 +37,7 @@ status: closed
 
 - **2026-08-06** — 착수. **2단계를 앞당겨 돌렸다** — 그 결과가 계획서 §3 에 들어가야
   착수 판단이 선다. 🔴 **7건이 지금 «틀리게» 가리키고 있음**을 그때 알았다
-  (Feature 분할의 부산물 — `[계획서 §6.3](implementation_plan.md)` 이 같은 폴더를 여는데
+  (Feature 분할의 부산물 — `[계획서 §6.3](work_plan.md)` 이 같은 폴더를 여는데
   거기 그 절이 없다). **이관이 그것을 고친다.**
 
 ---

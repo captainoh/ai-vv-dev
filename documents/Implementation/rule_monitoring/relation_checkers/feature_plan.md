@@ -4,7 +4,7 @@ updated: 2026-08-15
 status: draft
 implements: [SR-30, SR-34]
 source:
-  - documents/System_Design/rule_monitoring/04_relation.md
+  - documents/SDD/rule_monitoring/04_relation.md
   - documents/change_contract.common.yaml
 ---
 
@@ -13,11 +13,11 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **문서 사이**와 **문서↔근거** 를 본다. 상태 검사기가 한 파일 안만 보는 것과 다르다. |
-| **상위** | [`SDD` §4](../../../System_Design/rule_monitoring_design.md) |
-| **진척** | [Work_Task.md](Work_Task.md) |
-| **Unit** | [rule_monitoring](../implementation_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
+| **상위** | [`SDD` §4](../../../SDD/rule_monitoring_design.md) |
+| **진척** | [feature_task.md](feature_task.md) |
+| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../System_Design/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
 
 ---
@@ -41,12 +41,12 @@ source:
 ## 3. 도입 순서 — 옛 Unit 계획서 §6.x
 
 > **절 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.
-> 2026-08-06 에 [Unit 계획서](../implementation_plan.md) 에서 옮겨 왔다.
+> 2026-08-06 에 [Unit 계획서](../feature_plan.md) 에서 옮겨 왔다.
 
 ### 6.4 `SR-34` 신선도 추적 이식 (2026-08-03 · 착수 전)
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 `[27]` (1)). 코드를 건드리기 전에 적는다.
-> **구조와 판단은 [SDD](../../../System_Design/rule_monitoring_design.md) §4.2 가 갖는다** —
+> **구조와 판단은 [SDD](../../../SDD/rule_monitoring_design.md) §4.2 가 갖는다** —
 > 여기는 **순서와 확인 기준**만.
 
 ```text
@@ -92,7 +92,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 `[27]` (1)).
 > 규격의 정본은 [체계 §4.4](../../../documentation_system/README.md), 구조는
-> [SDD](../../../System_Design/rule_monitoring_design.md) §4.2 가 갖는다 — 여기는 **순서와 판단**만.
+> [SDD](../../../SDD/rule_monitoring_design.md) §4.2 가 갖는다 — 여기는 **순서와 판단**만.
 
 **규격 두 줄** — 이것이 12건을 가른다.
 
@@ -177,7 +177,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ### 6.7 변경 계약 사각지대 — 분할이 「신설」의 표지를 바꿨다 (2026-08-07 · 착수 전)
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 `[27]` (1)). 코드를 건드리기 전에 적는다.
-> **엔진 구조는 [SDD](../../../System_Design/rule_monitoring_design.md) §4.1 이 갖는다** —
+> **엔진 구조는 [SDD](../../../SDD/rule_monitoring_design.md) §4.1 이 갖는다** —
 > 여기는 **순서와 판단**만. 대상: [`Project_Task`](../../../Project_Task.md) 예정 **17**.
 
 **무엇이 뚫렸나 — 침묵 경로 둘**
@@ -260,7 +260,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 | `symbols` 와 `content` **사이** | **AND**. 🔴 `symbols` **안**도 OR 이다 |
 | **`content_re`**(2026-08-14 신설) | 정규식 — 행 «형태» 를 가른다. 결합 방식은 위와 같다 |
 
-**다층 index 를 규칙으로 덮는 사전 조건**은 [SDD §4.1](../../../System_Design/rule_monitoring/04_relation.md) 이 갖는다 —
+**다층 index 를 규칙으로 덮는 사전 조건**은 [SDD §4.1](../../../SDD/rule_monitoring/04_relation.md) 이 갖는다 —
 진입점을 **형제 자리**에 두는 것과 `exclude` 로 층을 자르는 것 넷이다. 여기 옮겨 적지 않는다.
 
 **확인 기준**
@@ -282,19 +282,25 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-08-16 (3차)** — **문서 종류에 맞춘 개명**([Phase 85](feature_task/phase_85.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
+  변경 계약의 트리거가 **새 파일 이름도 받는다**.
+  🔴 **`when.files` 는 OR 이라 이름을 더하면 되지만 `then.path` 는 그렇지 않다** —
+  글로브가 든 `then` 은 「사람 판단」으로 남으므로 이름을 늘리면 같은 항목이 두 번 뜬다.
+  그래서 트리거만 넓혔다.
+
 - **2026-08-15 (2차)** — **`provenance-baseline-updated` 를 다중 루트로**
-  ([Phase 84](Work_Task/phase_84.md)). 신선도가 `--all-roots --update` 로 sub 기준선을
+  ([Phase 84](feature_task/phase_84.md)). 신선도가 `--all-roots --update` 로 sub 기준선을
   만들 수 있게 된 뒤 **그 파일만 고친 커밋에서 계약이 침묵할** 자리였다.
   🔴 **`**/` 하나로는 top 을 못 잡는다** — `fnmatch` 에서 `*` 앞에 붙일 조각이 없다.
   **두 패턴을 나란히 두었고** 실측으로 확인했다.
-- **2026-08-15** — **신선도가 흡수한 Unit 도 본다**(예정 42(b) · [Phase 83](Work_Task/phase_83.md)).
+- **2026-08-15** — **신선도가 흡수한 Unit 도 본다**(예정 42(b) · [Phase 83](feature_task/phase_83.md)).
   `--all-roots` 를 넣고 기준선을 **루트마다** 두었다 — `source:` 가 그 루트 기준이고,
   push-back 하면 sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.
   🔴 **`check_all` 은 단계를 늘리지 않고 2단계를 바꿨다** — 8단계와 달리 기준선이
   파일째 갈려 **대조를 잃지 않기** 때문이다. 같은 옵션 이름이 같은 대가를 뜻하지 않는다.
   **변경 계약 몫은 이미 되고 있었다** — `git diff` 기반이라 sub 변경이 그대로 들어온다.
   못 하는 것은 sub 고유 계약 파일 로드인데 실측 **0개**라 사건 트리거로 남겼다.
-- **2026-08-15** — 계약 **`phase-to-feature-plan`** 신설([Phase 78](Work_Task/phase_78.md) ·
+- **2026-08-15** — 계약 **`phase-to-feature-plan`** 신설([Phase 78](feature_task/phase_78.md) ·
   조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
   **앞 문서화는 그 조율형 계획서가 갖는다** — 여기 옮겨 적지 않는다(체계 §4.3).
   🔴 **빠진 것은 장치가 아니라 `then` 한 덩어리였다** — `work-task-updated` 가

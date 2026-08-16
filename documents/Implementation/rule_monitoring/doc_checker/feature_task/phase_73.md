@@ -32,4 +32,4 @@ status: closed
 그 배치가 옳은가는 **다른 판단**이다 — 체계는 `Implementation/` 을 2종으로 규정한다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/walkthrough_type_integrity`](../../../../Works/walkthrough_type_integrity/implementation_plan.md) Phase C.
+[`Works/walkthrough_type_integrity`](../../../../Works/walkthrough_type_integrity/work_plan.md) Phase C.

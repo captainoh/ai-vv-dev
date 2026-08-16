@@ -10,7 +10,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`OCD`](../OCD/OCD.md) — 운용 개념 **(2026-08-09 신설)**. **`MRS` 는 두지 않는다** — 도구형이라 시장 요구가 없다(체계 §1.1) |
-| **하위** | **진입점 → [`SDD_Top`](../System_Design/SDD_Top.md)** — 설계 ↔ Unit 대응은 그쪽이 갖는다 **(2026-08-09 신설)**<br>배포·적용 → [typed_manifest_design](../System_Design/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../System_Design/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../System_Design/skill_layer_design.md)<br>문서 체계 → [documentation_system_design](../System_Design/documentation_system_design.md) **(2026-08-09 신설)** |
+| **하위** | **진입점 → [`SDD_Top`](../SDD/SDD_Top.md)** — 설계 ↔ Unit 대응은 그쪽이 갖는다 **(2026-08-09 신설)**<br>배포·적용 → [typed_manifest_design](../SDD/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../SDD/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../SDD/skill_layer_design.md)<br>문서 체계 → [documentation_system_design](../SDD/documentation_system_design.md) **(2026-08-09 신설)** |
 | **왜 목록을 남기나** | `SDD_Top` 은 **지도형**이다(체계 §3.3.1) — 사슬에 끼지 않으므로 **넷은 여전히 이 문서를 직접 이행한다** |
 | **수명주기** | **[갱신]** |
 | **성격** | **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1) |
@@ -34,13 +34,13 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05 · SR-08·09·13·15·16) |
 | `profiles/` (6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14) |
 | [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md) | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14) · 수동 잔여 안내(SR-16) |
-| [ADR 이전 설계 근거](../System_Design/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>**그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
+| [ADR 이전 설계 근거](../SDD/typed_manifest_design.md) §2 | 결정 안에 녹아 있던 요구.<br>**그 근거는 2026-07-30 에 [`Decisions/`](../Decisions/0003_single_repo_typed_manifest.md) 로 옮겨졌다**(`sdd_decomposition`) — SDD §2 는 이제 **ADR 링크 절**이다 |
 | [`ADR-0007`](../Decisions/0007_rule_monitoring_kickoff.md) | **규칙 준수 감시**의 요구와 `boundary` (SR-27·28 · SR-30~32).<br>그 계획서는 *"상위 요구 없음"* 으로 착수했다 — **이 절이 그 판단을 뒤집은 기록**이다.<br>**원천은 2026-08-06 에 계획서 §1·§3 에서 `Decisions/` 로 옮겨졌다**(체계 v8.22) — 계획서는 갱신형이라 덮어써진다 |
 | **사용자 요구 (2026-08-01 세션)** | **작업 절차 감시** — 순서(SR-33) · 관련 파일 짚기(SR-34) · ~~문서↔코드 정합성(SR-35)~~.<br>**모아 옮긴 것이 아니라 새로 제시된 요구다** — 이 표의 다른 행과 성격이 다르다.<br>**`SR-35` 는 2026-08-03 에 `SR-31` 로 통합됐다** — 원천 기록은 그대로 두고 취소선만 그었다 |
 | **사용자 요구 (2026-08-06 세션)** | **신설 시점 감시** — 문서가 새로 생길 때 배치·양식을 환기한다(SR-40).<br>**모아 옮긴 것이 아니라 새로 제시된 요구다** — 2026-08-01 행과 같은 성격이다.<br>계기는 *"규칙이나 skill 이 있어도 AI 가 실행하지 않는 것"* 이며, 이는 `SR-36` 이 이미 진단한 **「그 순간에 떠오르지 않는다」** 와 같은 문제다 |
 | **사용자 요구 (2026-08-08 세션)** | **환기의 «이행» 감시** — 환기를 받고 절차를 밟았는지 되짚는다(SR-41).<br>🔴 **계기는 이 저장소가 스스로 겪은 실패다** — 폴더 신설 환기가 세 번 도달했고 옳은 곳(체계 §1.1)을 짚었는데 `doc-place` 를 부르지 않았다. 뒤늦게 열어 보니 그 skill 의 표가 체계와 어긋나 있었다.<br>**사용자 진단이 요구를 만들었다** — *"색 원은 계속 고쳤는데 배치 확인은 무시했다. 전파 경로 차이인가 판단인가?"* 답은 **경로가 아니었다**(같은 hook · 같은 `exit 2`). 갈린 것은 **안 했을 때 흔적이 남는가**였다 |
 | **사용자 요구 (2026-08-09 세션)** | **협업 모델과 운용 개념** — 문서 기반 협업 · 역할 둘 · V&V 참조.<br>[`OCD`](../OCD/OCD.md) 로 갈라 담았고 **새 요구는 없었다** — 기존 `SR-30`~`SR-41`·`SR-50` 이 이미 덮는다. 결정은 [`ADR-0009`](../Decisions/0009_vv_process_as_collaboration_model.md) |
-| `skills/` (9개) · [`Guide/workflow`](../Guide/workflow.md) §5.1 | **되풀이 절차의 skill 화** (SR-36).<br>**실물이 9개인데 요구가 한 줄도 없었다** — 그래서 스킬을 고친 기록이 **감시 층 폴더에 얹혔다**. 체계 **v7.22** 의 배치 재검토가 그 진단이며, [skill_layer_design](../System_Design/skill_layer_design.md) 이 짝 설계다 |
+| `skills/` (9개) · [`Guide/workflow`](../Guide/workflow.md) §5.1 | **되풀이 절차의 skill 화** (SR-36).<br>**실물이 9개인데 요구가 한 줄도 없었다** — 그래서 스킬을 고친 기록이 **감시 층 폴더에 얹혔다**. 체계 **v7.22** 의 배치 재검토가 그 진단이며, [skill_layer_design](../SDD/skill_layer_design.md) 이 짝 설계다 |
 | [`documentation_system/README.md`](../documentation_system/README.md) · [`01_scope`](../documentation_system/01_scope.md) · [`ADR-DS-0003`](../documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | **문서 작성규칙**의 목적·적용 대상·조건(`SR-50`·`SR-51`).<br>🔴 **원 초안은 사용자 작성**(`documents_system.png`) — 그것이 「약속」 판정의 근거다.<br>**2026-08-09 에야 이 표에 들어왔다** — 그전까지 저장소의 가장 큰 산출물이 요구 사슬 밖이었다 |
 
 ---
@@ -56,7 +56,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-05** | **새 장치에서 규약·설정·MCP 를 재현**할 수 있다 | `bootstrap_profile.ps1 -Validate` 통과 |
 | **SR-06** | 원본에서 **사라진 배포물을 정리**할 수 있다(stale) | `-Prune` 이 삭제 후보를 먼저 보여주고 지운다 |
 | **SR-07** | **실제로 바꾸기 전에 계획을 보여줄 수 있다** | `-DryRun` 출력과 실행 결과가 일치 |
-| **SR-08** | **일부 자산은 «배포» 가 아니라 «적용» 이다.** 파일을 놓는 것만으로 반영되지 않는 것(설정 병합·명령 실행·가변 경로)은 **별도 경로**로 처리한다 | `bootstrap_profile.ps1` 이 4단계를 모두 수행 — [SDD §13](../System_Design/typed_manifest_design.md) |
+| **SR-08** | **일부 자산은 «배포» 가 아니라 «적용» 이다.** 파일을 놓는 것만으로 반영되지 않는 것(설정 병합·명령 실행·가변 경로)은 **별도 경로**로 처리한다 | `bootstrap_profile.ps1` 이 4단계를 모두 수행 — [SDD §13](../SDD/typed_manifest_design.md) |
 | **SR-09** | **같은 작업 원칙을 여러 CLI 의 로드 파일에 동시 주입**한다 | `CLAUDE.md`·`GEMINI.md` 의 마커 구간 내용이 **서로 같은가** |
 
 > **SR-09 가 왜 별도 요구인가** — 수동 동기화가 **실제로 실패한 이력**이 있다.
@@ -73,8 +73,8 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | **SR-30**     | **문서 사이의 연쇄 갱신 누락을 알린다.** 한 문서를 고쳤을 때 함께 고쳐야 하는 문서가 있으면 짚어 준다                                                                                                                                                                                                                                      | **규칙마다 «뜨는가»와 «침묵하는가»를 짝으로** 본다 — `Work_Task.md` 만 고친 변경에서 경고가 나는가 · 설계 **본문만** 고친 변경에서 침묵하는가 · 대상을 **함께** 고치면 접히는가.<br>🔴 **한 규칙만으로 충족을 판정하지 않는다** — 이 요구를 이행하는 규칙이 **여럿**이고, 그중 하나가 조용히 침묵한 적이 있다(2026-08-07)                                                              |
 | **SR-31**     | **코드가 바뀌었으니 «관련 문서를 검토하라» 고 기계가 AI 에게 알린다.**<br>**기계는 어느 문서인지 «지목하지 않는다»** — 찾는 것은 AI 이고, 찾는 **방법은 skill 이 갖는다**(SR-36). 기계가 지목하면 **선언에 없는 관계를 놓치고**, 판정이 기계로 넘어와 SR-28 을 넘는다.<br>**AI 맥락에 «도달» 해야 한다** — 닿지 않으면 검토가 시작되지 않아 요구를 만족하지 못한다.<br>이 알림은 «지적» 이 아니라 «환기» 이므로 결과가 「고칠 것 없음」이어도 **정상**이다  | 코드를 고친 세션에서 **검토 요청이 AI 맥락에 도달하는가** · 코드를 안 고친 세션에서 **침묵하는가**                                                           |
-| **SR-32**     | **문서 규격 이탈을 기계가 검출한다.** frontmatter · 서식 · 배치 · 가독성 · 지칭어.<br>검출 대상은 **문서 루트 전수**다 — subtree 를 흡수하면 여럿이다(체계 §1.2).<br>🔴 **문서 루트만이 아니다 (2026-08-14)** — 같은 규격을 적용하는 **다른 축**도 대상이다: `skills/`(6단계) · `session_handoff/`(7단계 · 체계 §1.4). **요구가 구현보다 좁았다** — 두 축이 이미 돌고 있었다                                                                                                                                                                                  | `check_docs.py` 가 오류 등급을 0건으로 유지.<br>`--all-roots` 가 **모든 문서 루트**를 찾는가 — 한 루트만 0건인 것으로는 부족하다.<br>**경고가 «늘었는지» 를 알 수 있는가** — 경고는 작업을 막지 않으므로(`SR-27`) 요약에서 「통과」로 접히고, 그러면 **방금 늘어난 것과 늘 있던 것이 같아 보인다**(2026-08-06 · [SDD](../System_Design/rule_monitoring_design.md) §5.2) |
-| **SR-33**     | **작업 «순서» 를 관찰한다.** 작업 원칙 `[27]` 이 정한 (1)앞 문서화 → (2)코드 → (3)뒤 문서화 중 **앞 문서화 없이 코드가 먼저 바뀐 경우**를 알린다                                                                                                                                                                                                 | 그 세션에 **앞 문서화 문서**(`plan`·`syrs`·`sdd`)가 **하나도 없이** 코드를 고쳤을 때 알림이 나는가 · **문서만 고친 턴**에서는 **침묵**하는가.<br>🔴 **「먼저」를 검증하지 않는다** — 구현은 「있었나」로 **근사**한다(2026-08-06 · [SDD](../System_Design/rule_monitoring_design.md) §3.3). 한 세션에 작업이 여럿이면 「첫 편집」이 남의 작업 것이라 순서가 성립하지 않는다 |
+| **SR-32**     | **문서 규격 이탈을 기계가 검출한다.** frontmatter · 서식 · 배치 · 가독성 · 지칭어.<br>검출 대상은 **문서 루트 전수**다 — subtree 를 흡수하면 여럿이다(체계 §1.2).<br>🔴 **문서 루트만이 아니다 (2026-08-14)** — 같은 규격을 적용하는 **다른 축**도 대상이다: `skills/`(6단계) · `session_handoff/`(7단계 · 체계 §1.4). **요구가 구현보다 좁았다** — 두 축이 이미 돌고 있었다                                                                                                                                                                                  | `check_docs.py` 가 오류 등급을 0건으로 유지.<br>`--all-roots` 가 **모든 문서 루트**를 찾는가 — 한 루트만 0건인 것으로는 부족하다.<br>**경고가 «늘었는지» 를 알 수 있는가** — 경고는 작업을 막지 않으므로(`SR-27`) 요약에서 「통과」로 접히고, 그러면 **방금 늘어난 것과 늘 있던 것이 같아 보인다**(2026-08-06 · [SDD](../SDD/rule_monitoring_design.md) §5.2) |
+| **SR-33**     | **작업 «순서» 를 관찰한다.** 작업 원칙 `[27]` 이 정한 (1)앞 문서화 → (2)코드 → (3)뒤 문서화 중 **앞 문서화 없이 코드가 먼저 바뀐 경우**를 알린다                                                                                                                                                                                                 | 그 세션에 **앞 문서화 문서**(`plan`·`syrs`·`sdd`)가 **하나도 없이** 코드를 고쳤을 때 알림이 나는가 · **문서만 고친 턴**에서는 **침묵**하는가.<br>🔴 **「먼저」를 검증하지 않는다** — 구현은 「있었나」로 **근사**한다(2026-08-06 · [SDD](../SDD/rule_monitoring_design.md) §3.3). 한 세션에 작업이 여럿이면 「첫 편집」이 남의 작업 것이라 순서가 성립하지 않는다 |
 | **SR-34**     | **문서가 «근거로 삼은 것» 이 바뀌면 그 문서를 짚는다.** 관계는 **AI 가 문서에 선언**하고(문맥이라 기계가 유도할 수 없다) **판정은 기계**가 한다.<br>**대상은 «문서 루트 전수» 다**(2026-08-15) — subtree 를 흡수하면 여럿이고 **기준선도 루트마다** 선다(체계 §1.2 · `SR-32` 와 같은 범위).<br>기계는 «바뀌었다» 와 «어디를 볼지»(본문 · `source:`) 까지만 말한다 — 반영 여부는 AI 가 읽고 정한다(SR-28)                                                                                                                                                     | 선언된 근거를 고친 뒤 **그 문서가 뜨는가** · 안 고친 것은 **안 뜨는가**                                                                          |
 | ~~**SR-35**~~ | ~~문서와 코드 사이의 정합성을 검사한다~~ → **2026-08-03 `SR-31` 로 통합.** 방향(코드→문서)이 같아 `boundary`가 겹쳤다. **ID 는 지우지 않는다** — 인용한 문서가 말없이 다른 뜻이 되지 않게 한다                                                                                                                                                               | —                                                                                                                       |
 | **SR-36**     | **되풀이되는 절차를 skill 로 제공한다.** 이 저장소가 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다 — 절차를 문서에 적어 두는 것으로는 부족하고, **부를 수 있는 형태**여야 한다.<br>규칙 전문은 skill 이 갖지 않는다 — **절 번호로 가리킨다**(SSOT)                                                                                                                | 각 CLI 에서 **«직접 호출»로 인식되는가**(`/skills` 목록이 아니라 — [Guide/verify](../Guide/verify.md) §2-1)<br>skill 이 규칙 문장을 **베끼지 않았는가** |
@@ -101,12 +101,12 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > **2026-08-01 — 이 문서로 오는 연쇄를 그 규칙에 넣었다**(`requirement-phase-closed`).
 > `Work_Task` 의 Phase 를 **완료로 닫으면서 요구 ID 를 적은 변경**에만 반응한다 —
 > 두 문서의 **갱신 주기가 다르기 때문**이다.
-> 설계는 [rule_monitoring_design](../System_Design/rule_monitoring_design.md) §4,
-> 진행은 [rule_monitoring](../Implementation/rule_monitoring/Work_Task.md) Phase 10 이 갖는다.
+> 설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) §4,
+> 진행은 [rule_monitoring](../Implementation/rule_monitoring/feature_task.md) Phase 10 이 갖는다.
 > **2026-08-01 — 되돌아 올라가는 줄도 넣었다**(`design-header-to-syrs`).
 > 설계를 신설하면 이 문서의 **머리글이 낡기** 때문이다 — 요구 표는 고치면서 머리글은 안 보게 된다.
 > **자기 참조로는 만들 수 없어 방향을 뒤집었다** — 대상이 트리거와 같은 파일이면
-> 엔진이 **항상 완료로 접는다**([rule_monitoring_design](../System_Design/rule_monitoring_design.md) §4.1 ·
+> 엔진이 **항상 완료로 접는다**([rule_monitoring_design](../SDD/rule_monitoring_design.md) §4.1 ·
 > 실측은 Phase 14).
 
 > **SR-33~35 는 2026-08-01 사용자 요구로 신설했다.**
@@ -256,7 +256,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | `manifest.yaml` 스키마를 **다음에 고칠 때** | 배포 규칙의 요구(조건부 배포·granularity) |
 | 새 CLI 를 **붙일 때** | 그 CLI 가 만족해야 할 로드 규약 |
 | `Integration_Test` 항목을 **추가할 때** | 그 시험이 검증하는 요구의 ID |
-| **새 skill 을 만들 때** | 그 skill 이 만족해야 할 것 — 구성·엔진 자리는 [skill_layer_design](../System_Design/skill_layer_design.md) §1.1·§1.2 가 갖는다 |
+| **새 skill 을 만들 때** | 그 skill 이 만족해야 할 것 — 구성·엔진 자리는 [skill_layer_design](../SDD/skill_layer_design.md) §1.1·§1.2 가 갖는다 |
 
 ---
 
@@ -281,16 +281,16 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | ID                    | 상태  | 이행물 · 미충족 사유                                                                                                                                                         |
 | --------------------- | :-: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **SR-30** 문서↔문서       | 🟢  | 변경 계약 층(2026-07-31 · 아래 §1.1 노트)                                                                                                                                     |
-| **SR-31** 코드 변경 알림    | 🟢  | `session_close_notice.py --mode stop`(되먹임 · [SDD](../System_Design/rule_monitoring_design.md) §3.4).  **검증 둘 다 통과** — 침묵은 합성 시험 7종, **도달은 2026-08-04 실동작 확인**(아래 노트) |
-| **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) — **답변은 `SR-39` 가 갖는다**.<br>**셋째 검증(「늘었는지 알 수 있는가」)은 `H8` 이 이행한다**(2026-08-14 · [SDD](../System_Design/rule_monitoring_design.md) §3.9) — `Project_Task` 몫만, 마감 시점에 되먹인다. 🔴 **착수 동기는 `SR-41` 이었으나 재는 것이 규격이라 여기로 왔다** |
-| **SR-33** 작업 순서       | 🟢  | `session_close_notice.py` — **`H3` 발화에 흡수**(2026-08-04 · [SDD](../System_Design/rule_monitoring_design.md) §3.3)                                                     |
+| **SR-31** 코드 변경 알림    | 🟢  | `session_close_notice.py --mode stop`(되먹임 · [SDD](../SDD/rule_monitoring_design.md) §3.4).  **검증 둘 다 통과** — 침묵은 합성 시험 7종, **도달은 2026-08-04 실동작 확인**(아래 노트) |
+| **SR-32** 규격 검출       | 🟢  | `check_docs.py`(문서 · 오류 0건 유지) — **답변은 `SR-39` 가 갖는다**.<br>**셋째 검증(「늘었는지 알 수 있는가」)은 `H8` 이 이행한다**(2026-08-14 · [SDD](../SDD/rule_monitoring_design.md) §3.9) — `Project_Task` 몫만, 마감 시점에 되먹인다. 🔴 **착수 동기는 `SR-41` 이었으나 재는 것이 규격이라 여기로 왔다** |
+| **SR-33** 작업 순서       | 🟢  | `session_close_notice.py` — **`H3` 발화에 흡수**(2026-08-04 · [SDD](../SDD/rule_monitoring_design.md) §3.3)                                                     |
 | **SR-34** 근거→문서       | 🟢  | `scripts/check_doc_staleness.py`(1단 · `check_all` **2단계**가 부른다 — 2026-08-15). **「거짓 신선」은 검증이 아니라 «우회» 다** — 아래 노트.<br>요구 수준 시험 **9건**(2026-08-15 — 다중 루트 4건 포함) — 정탐·침묵·이행·근거 소실. 🔴 **「거짓 신선」은 시험이 대신하지 못한다**(`SR-28`) |
-| **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../System_Design/skill_layer_design.md)                                                                                             |
+| **SR-36** 절차의 skill 화 | 🟢  | `skills/` — [skill_layer_design](../SDD/skill_layer_design.md)                                                                                             |
 | **SR-37** 세션 시작       | 🟢  | `H1` — `hooks.json`(도달 확인)                                                                                                                                           |
 | **SR-38** 세션 종료       | 🟢  | `H4` — `hooks.json`.<br>🔴 **더 구현하지 않는다**(2026-08-15 · [ADR-0014](../Decisions/0014_sr38_not_implemented.md)) — 우회 경로가 셋이고(**사용자 요청** · **`resume`**) **터미널을 닫으면 발화 기회 자체가 없다**. 요구 수준 시험도 만들지 않는다 |
 | **SR-39** 답변 가독성     | 🟢  | `check_answer.py` — hook `H5` **1단(알림형)**. 🟢 **2026-08-15 에 `--log` 를 기본으로 켰다**(사용자 결정) — 자리는 **작업공간**(git 밖)이고 회전은 검사기가 한다.<br>넷째 검증(「사람이 나중에 잴 수 있게 남는가」)이 그때까지 **시험조차 불가능**했다 → 요구 수준 시험 **12건** |
-| **SR-40** 문서 신설       | 🟢  | `doc_check_notice.py` — hook `H2` 확장([SDD](../System_Design/rule_monitoring_design.md) §3.7). **실전 확인 통과**(2026-08-06 · `ADR-0008` 생성 때 발화) |
-| **SR-41** 환기의 이행     | 🟢  | `session_close_notice.py` — hook `H7`([SDD](../System_Design/rule_monitoring_design.md) §3.8). **실전 확인 통과**(2026-08-08 · 실제 기록으로 발화·침묵·재발화 방지 셋). 🔴 그 확인이 **결함 2건**을 찾았다 — 시험 152종은 전부 초록이었다 |
+| **SR-40** 문서 신설       | 🟢  | `doc_check_notice.py` — hook `H2` 확장([SDD](../SDD/rule_monitoring_design.md) §3.7). **실전 확인 통과**(2026-08-06 · `ADR-0008` 생성 때 발화) |
+| **SR-41** 환기의 이행     | 🟢  | `session_close_notice.py` — hook `H7`([SDD](../SDD/rule_monitoring_design.md) §3.8). **실전 확인 통과**(2026-08-08 · 실제 기록으로 발화·침묵·재발화 방지 셋). 🔴 그 확인이 **결함 2건**을 찾았다 — 시험 152종은 전부 초록이었다 |
 
 > **`SR-35` 가 비워 둔 자리는 「목록이 낡는 것」이다** (2026-08-03 실측).
 > 한 세션에서 셋이 나왔다 — 새 검사기를 만들었는데 체계 §4.4·`documents/README.md`·`CLAUDE.md` 의
@@ -326,7 +326,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > stderr 를 넘길 뿐이다(`SDD` §3). **차단형은 여전히 쓰지 않는다.**
 >
 > **`SR-33`·`SR-34` 는 2026-08-02 에 설계를 얻었다** —
-> [rule_monitoring_design](../System_Design/rule_monitoring_design.md) **§3.3**(당시 hook `H6`
+> [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§3.3**(당시 hook `H6`
 > — **2026-08-04 에 폐기하고 `H3` 발화에 흡수했다**) · 같은 SDD §4.2 (신선도 추적).
 > **`SR-34` 는 2026-08-03 에 이행물을 얻어 🟢 다**(1단 · 수동).
 > **같은 날 검증을 셋에서 «둘» 로 줄인 것이 그 근거다** — 「거짓 신선」은

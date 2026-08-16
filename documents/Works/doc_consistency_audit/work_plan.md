@@ -8,14 +8,14 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계](../../documentation_system/README.md) §4.2·§4.2.1·§4.2.2·§4.6 · `scripts/check_docs.py` · [`SyRS`](../../SyRS/SyRS.md) · [`SDD`](../../System_Design/typed_manifest_design.md) · [`Guide/`](../../Guide/install.md) · [`Integration_Test`](../../Integration_Test/Integration_Test.md) · `doc-work` SKILL |
+| **변경 대상** | [체계](../../documentation_system/README.md) §4.2·§4.2.1·§4.2.2·§4.6 · `scripts/check_docs.py` · [`SyRS`](../../SyRS/SyRS.md) · [`SDD`](../../SDD/typed_manifest_design.md) · [`Guide/`](../../Guide/install.md) · [`Integration_Test`](../../Integration_Test/Integration_Test.md) · `doc-work` SKILL |
 | **왜** | 하루에 체계가 **v7.11 → v7.16** 으로 6번 바뀌고 자산 개명·파일 삭제·SDD 분해가 겹쳤다. **규격끼리 어긋난 곳**을 찾는다 |
 | **규모** | **중** — 한 세션, 설계 판단 있음 → 계획서 하나 + 「결과」 절 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
 > **«설계 변경» 이다**(체계 §4.9 · v7.16) — 요구·설계를 이행하지 않고 **고친다**.
-> `상위` 가 아니라 **`변경 대상`** 을 적는다. [profile_layer_upstream](../profile_layer_upstream/implementation_plan.md) 에 이어 **두 번째** 사용이다.
+> `상위` 가 아니라 **`변경 대상`** 을 적는다. [profile_layer_upstream](../profile_layer_upstream/work_plan.md) 에 이어 **두 번째** 사용이다.
 
 ---
 

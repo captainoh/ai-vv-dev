@@ -8,8 +8,8 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [implementation_plan.md](implementation_plan.md) |
-| **Unit** | [rule_monitoring](../Work_Task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
+| **계획** | [feature_plan.md](feature_plan.md) |
+| **Unit** | [rule_monitoring](../feature_task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 10, 12, 14, 20, 21, 22, 27** |
 
@@ -22,24 +22,25 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 10 | [변경 계약을 공통화 ✅ (2026-07-31) · SR-30](Work_Task/phase_10.md) | 🟢 |
-| 12 | [요구 문서로 가는 연쇄를 이었다 ✅ (2026-08-01) · SR-30](Work_Task/phase_12.md) | 🟢 |
-| 14 | [되돌아 올라가는 연쇄 ✅ (2026-08-01) · SR-30](Work_Task/phase_14.md) | 🟢 |
-| 20 | [`SR-34` 신선도 추적 이식 ✅ (2026-08-03) · 사다리 1단](Work_Task/phase_20.md) | 🟢 |
-| 21 | [`source:` 규격 확정 · `MISSING` 12 → 0 ✅ (2026-08-03)](Work_Task/phase_21.md) | 🟢 |
-| 22 | [「거짓 신선」 규칙 등재 ✅ (2026-08-03) · 사다리 3단](Work_Task/phase_22.md) | 🟢 |
-| 27 | [`doc-work` 종료 모드에 관계 검사기 둘을 넣었다 ✅ (2026-08-03)](Work_Task/phase_27.md) | 🟢 |
-| 28 | [체계의 «판정 축» 이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)](Work_Task/phase_28.md) | 🟢 |
-| 51 | [사각지대: 현행 침묵을 시험으로 박제 🟡 (2026-08-07) · SR-30](Work_Task/phase_51.md) | 🟡 |
-| 52 | [사각지대 해소 · 고유 계약 파일 신설 ✅ (2026-08-07) · SR-30](Work_Task/phase_52.md) | 🟢 |
-| 60 | [계약이 Phase 파일도 본다 ✅ (2026-08-09 · 체계 v8.38)](Work_Task/phase_60.md) | 🟢 |
-| 62 | [검사 묶음이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)](Work_Task/phase_62.md) | 🟢 |
-| 72 | [변경 계약에 정규식 조건 · 예정 마감 규칙 ✅ (2026-08-14)](Work_Task/phase_72.md) | 🟢 |
-| 74 | [「부분 신선」을 설계에 등재 ✅ (2026-08-14)](Work_Task/phase_74.md) | 🟢 |
-| 78 | [계약 `phase-to-feature-plan`: Phase 를 더하면 계획서를 본다 ✅ (2026-08-15)](Work_Task/phase_78.md) | 🟢 |
-| 82 | [신선도 요구 수준 시험 ✅ (2026-08-15)](Work_Task/phase_82.md) | 🟢 |
-| 83 | [신선도가 흡수한 Unit 도 본다 ✅ (2026-08-15)](Work_Task/phase_83.md) | 🟢 |
-| 84 | [변경 계약 `when.files` 다중 루트 ✅ (2026-08-15)](Work_Task/phase_84.md) | 🟢 |
+| 10 | [변경 계약을 공통화 ✅ (2026-07-31) · SR-30](feature_task/phase_10.md) | 🟢 |
+| 12 | [요구 문서로 가는 연쇄를 이었다 ✅ (2026-08-01) · SR-30](feature_task/phase_12.md) | 🟢 |
+| 14 | [되돌아 올라가는 연쇄 ✅ (2026-08-01) · SR-30](feature_task/phase_14.md) | 🟢 |
+| 20 | [`SR-34` 신선도 추적 이식 ✅ (2026-08-03) · 사다리 1단](feature_task/phase_20.md) | 🟢 |
+| 21 | [`source:` 규격 확정 · `MISSING` 12 → 0 ✅ (2026-08-03)](feature_task/phase_21.md) | 🟢 |
+| 22 | [「거짓 신선」 규칙 등재 ✅ (2026-08-03) · 사다리 3단](feature_task/phase_22.md) | 🟢 |
+| 27 | [`doc-work` 종료 모드에 관계 검사기 둘을 넣었다 ✅ (2026-08-03)](feature_task/phase_27.md) | 🟢 |
+| 28 | [체계의 «판정 축» 이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)](feature_task/phase_28.md) | 🟢 |
+| 51 | [사각지대: 현행 침묵을 시험으로 박제 🟡 (2026-08-07) · SR-30](feature_task/phase_51.md) | 🟡 |
+| 52 | [사각지대 해소 · 고유 계약 파일 신설 ✅ (2026-08-07) · SR-30](feature_task/phase_52.md) | 🟢 |
+| 60 | [계약이 Phase 파일도 본다 ✅ (2026-08-09 · 체계 v8.38)](feature_task/phase_60.md) | 🟢 |
+| 62 | [검사 묶음이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)](feature_task/phase_62.md) | 🟢 |
+| 72 | [변경 계약에 정규식 조건 · 예정 마감 규칙 ✅ (2026-08-14)](feature_task/phase_72.md) | 🟢 |
+| 74 | [「부분 신선」을 설계에 등재 ✅ (2026-08-14)](feature_task/phase_74.md) | 🟢 |
+| 78 | [계약 `phase-to-feature-plan`: Phase 를 더하면 계획서를 본다 ✅ (2026-08-15)](feature_task/phase_78.md) | 🟢 |
+| 82 | [신선도 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_82.md) | 🟢 |
+| 83 | [신선도가 흡수한 Unit 도 본다 ✅ (2026-08-15)](feature_task/phase_83.md) | 🟢 |
+| 84 | [변경 계약 `when.files` 다중 루트 ✅ (2026-08-15)](feature_task/phase_84.md) | 🟢 |
+| 85 | [변경 계약이 새 파일 이름을 가리키게 한다 🟡 (2026-08-16~)](feature_task/phase_85.md) | 🟡 |
 
 ## 이 Feature 밖에서 고친 것
 
@@ -48,4 +49,4 @@ status: draft
 - **2026-08-09** — `check_doc_staleness.py` 의 **기준선 쓰기**를 `write_bytes` 로 바꿨다.
   `write_text()` 가 Windows 에서 CRLF 로 써 **거짓 STALE** 을 만들던 자리다.
   세 도구에 걸친 작업이라 이 Feature 에 닫히지 않아 `Works/` 로 갔다 →
-  [crlf_write_fix](../../../Works/crlf_write_fix/Work_Task.md)
+  [crlf_write_fix](../../../Works/crlf_write_fix/work_task.md)

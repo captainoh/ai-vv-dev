@@ -36,4 +36,4 @@ status: closed
 판단 근거는 `SDD` §3.9 가 갖는다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/closing_enforcement`](../../../../Works/closing_enforcement/implementation_plan.md) Phase A.
+[`Works/closing_enforcement`](../../../../Works/closing_enforcement/work_plan.md) Phase A.

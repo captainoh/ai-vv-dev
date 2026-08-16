@@ -9,7 +9,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 `SR-36` |
-| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/implementation_plan.md) |
+| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) |
 
 - [x] 🟢 결함 **7건** — 오류 3 · 누락 4
 - [x] 🟢 §5 를 **개수 없는 목록**으로 · **§5.1 변경 계약** 신설

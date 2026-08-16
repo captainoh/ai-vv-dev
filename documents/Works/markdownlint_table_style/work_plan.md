@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **목적** | 편집기가 표를 제멋대로 재작성해 diff 를 오염시키는 것을 막는다 |
 | **상위** | **없다** — 요구·설계를 만족시키는 이행 작업이 아니라 **편집 환경 설정**이다.<br>`SyRS` 에 markdownlint 관련 요구가 **0건**임을 확인했다(2026-08-10 grep) |
-| **진척** | [`Work_Task.md`](Work_Task.md) · 결과는 [`walkthrough.md`](walkthrough.md) |
+| **진척** | [`work_task.md`](work_task.md) · 결과는 [`walkthrough.md`](walkthrough.md) |
 | **경위** | `Project_Task.md` §2 **예정 5** |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**

@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-17
 status: draft
-implements: [SDD/rule_monitoring_design §2·§3.9·§5]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07]
 source:
   - documents/SDD/rule_monitoring/02_overview.md
   - documents/SDD/rule_monitoring/05_thresholds.md

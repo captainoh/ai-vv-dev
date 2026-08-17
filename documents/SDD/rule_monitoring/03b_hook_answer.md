@@ -19,7 +19,7 @@ source:
 
 ---
 
-### 3.2 hook `H5` — 답변 검사기를 `Stop` 에 건다 (`SR-39`)
+### 3.2 hook `H5` — 답변 검사기를 `Stop` 에 건다 (`SR-39` · DD-RM-03)
 
 **`check_answer.py` 가 `hooks.json` 의 `Stop` 배열에 걸려 있다 — 1단(알림형).**
 분석 정본: [answer_check_hook_integration](../../Analysis/answer_check_hook_integration.md).

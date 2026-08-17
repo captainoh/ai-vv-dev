@@ -14,6 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5) |
+| **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다(체계 §4.2.5 · `ADR-DS-0014`) |
 | **하위** | [`Implementation/documentation_system`](../Implementation/documentation_system/feature_plan.md) |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md) — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -43,7 +44,7 @@ source:
 
 ---
 
-## 1. 설계 원칙 — 여섯
+## 1. 설계 원칙 — 여섯 (DD-DS-01)
 
 규칙서가 **무엇을 지키려고** 그렇게 생겼는지다.
 **정본은 [`documentation_system/README.md`](../documentation_system/README.md) 머리글**이고,
@@ -96,7 +97,7 @@ source:
 **박제 규칙만으로는 기록이 생기지 않는다.** 지킬 과거를 만드는 것이 이 원칙이고,
 지켜 내는 것이 원칙 3 이다.
 
-## 2. 층 구조 — 무엇으로 이루어졌나
+## 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02)
 
 **V-model 축이 주축이고, 그 밖의 것을 두 갈래로 받는다.**
 
@@ -113,7 +114,7 @@ source:
 어느 폴더를 만들지는 좁히되, 채택한 것 안에서는 형식을 고정한다 —
 **판단할 것을 줄이는 쪽이 지켜진다.**
 
-## 3. 추적성 — `SR-52` 를 어떻게 이행하나
+## 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-DS-03)
 
 **사슬은 문서 사이의 링크로만 표현한다.** 별도 색인을 두지 않는다.
 

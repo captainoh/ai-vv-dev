@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-17
 status: draft
-implements: [SDD/documentation_system_design §1·§2·§3]
+implements: [DD-DS-01, DD-DS-02, DD-DS-03]
 source:
   - documents/SDD/documentation_system_design.md
 ---

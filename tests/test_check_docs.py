@@ -1276,7 +1276,8 @@ class TestNewTypeValues(Base):
 
     NEW = ("feature_plan", "feature_task", "phase", "work_plan", "work_task",
            "walkthrough", "rule_file", "glossary", "metrics",
-           "changelog", "changelog_index", "changelog_entry")
+           "changelog", "changelog_index", "changelog_entry",
+           "template")          # 체계 v8.69 — 「폴더가 된 문서」의 짝 문서
 
     def test_all_accepted(self):
         for t in self.NEW:
@@ -1311,6 +1312,32 @@ class TestNewTypeValues(Base):
                                   type_=t, status="closed")
                 self.assertNotIn("L4", found)
                 self.assertNotIn("L1", found)
+
+
+class TestTemplateType(Base):
+    """짝 문서 `template` — 자리는 열고 이름은 잠근다 (체계 v8.69).
+
+    🔴 두 축이라 시험도 둘이다 — `L1` 은 «어디에 있나», `L4` 는 «무슨 이름인가».
+       하나만 두면 다른 쪽이 조용히 빈다.
+    """
+
+    BODY = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- x\n"
+
+    def test_l1_exempts_template_anywhere(self):
+        """「폴더가 된 문서」는 «등록된 폴더 안» 에도 선다 — `SDD/rule_monitoring/` 이 실물이다."""
+        found = self.find(self.BODY, rel="documents/SDD/sync/templates.md",
+                          type_="template")
+        self.assertNotIn("L1", found)
+
+    def test_l4_locks_the_name(self):
+        """이 자리가 비어 있어 짝 문서가 `guide` 인 채로 살았다(2026-08-17 감사)."""
+        found = self.find(self.BODY, rel="documents/Works/a/templates.md",
+                          type_="guide")
+        self.assertIn("L4", found)
+
+    def test_lifecycle_is_update(self):
+        """규칙이 바뀌면 예시도 바뀐다 — 박제로 유도되면 「기존 줄」 검사가 꺼진다."""
+        self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["template"])
 
 
 class TestCompletedSplit(Base):

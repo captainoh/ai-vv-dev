@@ -101,6 +101,11 @@ VALID_TYPE = {
     "work_plan", "work_task", "walkthrough",
     "rule_file", "glossary", "metrics",
     "changelog", "changelog_index", "changelog_entry",
+    # 「폴더가 된 문서」의 짝 문서 — 작성예시 (체계 §4.2.0 · v8.69).
+    #   🔴 `rule_file` 을 재사용하지 «않는다» — 그 값의 정의는 「규칙 파일」인데
+    #      짝 문서는 *"규칙의 정본은 체계 §3 이다"* 라고 스스로 적는다.
+    #      이름 규칙(`NN_<slug>.md`)도 머리글 4행(§4.2.4)도 맞지 않는다.
+    "template",
 }
 
 # 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
@@ -138,6 +143,8 @@ TYPE_LIFECYCLE = {
     "feature_plan": UPDATE, "feature_task": APPEND,
     "work_task": APPEND, "walkthrough": FROZEN,
     "rule_file": UPDATE, "glossary": APPEND, "metrics": UPDATE,
+    # 짝 문서는 규칙 파일과 같은 «갱신» 이다 — 규칙이 바뀌면 예시도 바뀐다(v8.69).
+    "template": UPDATE,
     "changelog": APPEND, "changelog_index": UPDATE, "changelog_entry": FROZEN,
     # "plan"·"runbook"·"work_plan"·"phase" 는 «전이» 라 status 로 가른다 (아래 lifecycle)
     #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로
@@ -201,6 +208,9 @@ FILENAME_TYPES = {
     "walkthrough.md": {"walkthrough"},
     "glossary.md": {"glossary"},
     "metrics.md": {"metrics"},
+    # 🔴 이름이 값을 «잠근다» — 이 자리가 비어 있어 짝 문서가 `guide` 인 채로
+    #    반년을 살았다(2026-08-17 감사). `L1` 은 체계 폴더를 몰라 조용했다.
+    "templates.md": {"template"},
 }
 
 # 폐기된 이름 → 새 이름 (L4). 🔴 «지우기» 가 아니라 «옮기기» 다 —
@@ -654,6 +664,7 @@ NEEDS_CHANGELOG = CHAIN_TYPES | {
     "feature_plan", "work_plan", "rule_file", "feature_task", "work_task",
     "project_task", "module_task", "walkthrough", "analysis", "decision",
     "moc", "reference", "guide", "glossary",
+    "template",          # 체계 §4.2.4 — `moc`·`reference`·`guide` 와 같은 줄이다(v8.69)
 }
 NEEDS_GLOSSARY = CHAIN_TYPES | {"feature_plan", "work_plan"}
 GLOSSARY_HEADING = re.compile(r"^#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
@@ -832,15 +843,18 @@ def check_placement(doc: Doc) -> list[Finding]:
     name = doc.rel.split("/")[-1]
     if name == "README.md" and t == "moc":
         return []
-    # 🔴 «어느 폴더에나 오는» 종류가 둘 있다 (2026-08-16 · 예정 51).
+    # 🔴 «어느 폴더에나 오는» 종류가 셋 있다 (2026-08-16 예정 51 · `template` 은 v8.69).
     #    glossary  — Unit 단위 용어집이 `Implementation/<Unit>/glossary.md` 로 산다.
     #    rule_file — 「폴더가 된 문서」의 규칙 파일이라 그 폴더가 어디든 따라간다(체계 §3.14).
+    #    template  — 그 짝 문서다. 규칙 파일과 «같은 자리» 에 사므로 같이 따라간다.
     #    폴더 표에 값마다 더하면 새 폴더가 생길 때마다 또 더해야 한다 — 예외로 둔다.
+    #    🔴 실물이 그것을 요구한다 — `documents/SDD/rule_monitoring/` 처럼 «등록된 폴더 안» 에
+    #       폴더가 된 문서가 선다. 폴더 표로 갔다면 SDD 에 `rule_file`·`template` 을 더해야 했다.
     #    🔴 이름을 «정확히» 본다 — `startswith` 로 넓히면 `glossary_candidates.md`
     #       같은 «후보 목록» 이 용어집으로 잡힌다(실측 1건).
     if t == "glossary" and name in ("glossary.md", "98_glossary.md"):
         return []
-    if t == "rule_file":
+    if t in ("rule_file", "template"):
         return []
     parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
     # 작업공간 단위 문서 — `session_handoff/` 는 어느 프로젝트의 documents/ 도 아니다(체계 §1.4).

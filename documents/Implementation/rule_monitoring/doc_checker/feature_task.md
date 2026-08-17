@@ -52,4 +52,5 @@ status: draft
 | 94 | [`검사 W13` 신설 · `W12` 판정 원천 확장 🟢 (2026-08-16)](feature_task/phase_94.md) | 🟢 |
 | 95 | [`type` 12개 등재 · `status` 집합화 · `F5`·`W14` 신설 🟢 (2026-08-16)](feature_task/phase_95.md) | 🟢 |
 | 96 | [옛 `type` 값 넷을 회수한다 🟢 (2026-08-16)](feature_task/phase_96.md) | 🟢 |
+| 97 | [`template` 값을 받고, 자리는 열고 이름은 잠근다 🟢 (2026-08-17)](feature_task/phase_97.md) | 🟢 |
 

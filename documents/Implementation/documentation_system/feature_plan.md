@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-16
+updated: 2026-08-17
 status: draft
 implements: [SR-50, SR-52]
 source:
@@ -64,6 +64,11 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-17** — **진입점은 `moc`, 짝 문서는 `template`**(`v8.69` · [Phase 99](feature_task/phase_99.md)).
+  앞 문서화는 조율형 [`type_moc_template`](../../Works/type_moc_template/work_plan.md) 이 갖는다 — 코드·실물이 남았다.
+  **자리 없는 문서 셋**이 이웃 값을 빌려 쓰고 있었다(진입점 둘 `guide`·`decision` · 짝 문서 `guide`).
+  🔴 **새 값은 하나만 만들었다** — `L1` 에 `README.md`+`moc` 예외가 **이미 있어** 축이 코드에 먼저 있었다.
 
 - **2026-08-16 (n+5차)** — **이행 완료 · 3종 밖 산출물의 자리**(`v8.68` · [Phase 98](feature_task/phase_98.md)).
   §4.2.0 의 이행 표가 **세 단계 모두 🟢** 가 됐다.

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-15
+updated: 2026-08-17
 status: draft
 implements: [SR-32]
 source:
@@ -596,6 +596,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-17** — **`template` 값을 받고 두 축을 함께 닫았다**([Phase 97](feature_task/phase_97.md) · 체계 `v8.69`).
+  `검사 L1` 예외를 `rule_file` 에서 둘로 넓히고 `검사 L4` 이름 표에 `templates.md` 를 넣었다.
+  🔴 **자리와 이름은 다른 축이다** — 하나만 넣으면 다른 쪽이 조용히 빈다.
+  경위: 조율형 [`type_moc_template`](../../../Works/type_moc_template/work_plan.md) Phase B.
 
 - **2026-08-16 (20차)** — **옛 `type` 값 넷을 회수했다**([Phase 96](feature_task/phase_96.md)).
   🔴 **부착이 끝난 «뒤에» 걷었다** — 먼저 걷으면 실물 695건이 그 자리에서 `검사 F4` 다.

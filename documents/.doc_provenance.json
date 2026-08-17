@@ -172,6 +172,11 @@
     "install/install.ps1": "a6918c9c99e348e91a06456213222a9808cfa792dd868950118fa9f09eb19780",
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708"
   },
+  "documents/Works/design_item_ids/work_plan.md": {
+    "documents/documentation_system/04_format.md": "bcadd8d94e89ba5038ae639866ef6b426b4b42e48a155dac256a89b5f6825118",
+    "documents/SDD/rule_monitoring_design.md": "c70ea66c724af5ef02d3f1153efdabd18ca302bf199d84d61b2a32abf2f7c42f",
+    "scripts/check_docs.py": "762a1c6d6b7c1c400716b7d1d4d6badbd6d750b243d8857c2ea02e801fe9a5d6"
+  },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "fd5a2bea53f3c34a40b5266e63bbcb8d57f1919a2808eb98e4eb181594e8df3e",
     "documents/documentation_system/03a_chain.md": "58f3700b2ddf2036a2f5a9be4db79433975a6967c62fa3d44212f2ec0a8e606e",

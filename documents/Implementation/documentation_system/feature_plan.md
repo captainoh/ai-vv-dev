@@ -65,6 +65,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-17 (5차)** — **설계 항목 ID 규격에 착수했다**([Phase 104](feature_task/phase_104.md) 🟡).
+  결정은 [`ADR-DS-0014`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다 — **절 번호를 대체하지 않고 덧붙인다**(`SDD §N` 참조 748건).
+  앞 문서화와 실물은 조율형 [`design_item_ids`](../../Works/design_item_ids/work_plan.md) 로 갔다.
+
 - **2026-08-17 (4차)** — **`implements` 를 «바로 위» 로 다시 정의했다**(`v8.72` · [Phase 102](feature_task/phase_102.md)).
   *«가장 가까운 요구층»* 이라는 여섯 자가 설계·구현·시험을 모두 요구로 건너뛰게 해 **방사형**을 만들었다.
   🔴 **원인은 필드가 아니라 이름 체계였다** — 항목 ID 를 가진 층이 요구층뿐이라 가리킬 이름이 없었다.

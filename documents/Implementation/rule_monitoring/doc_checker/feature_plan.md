@@ -597,6 +597,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-17 (6차)** — **설계 항목 ID 를 받을 준비에 착수했다**([Phase 102](feature_task/phase_102.md) 🟡).
+  `CHAIN_SERIES` 에 `DD-` 를 **더하고**(3단), 실물이 붙은 «뒤에» `SDD §N` 을 뺀다(5단).
+  존재·유일성 검사는 `검사 D10` 에 합치지 않는다 — 그쪽은 상대 문서를 열지 않는 **문서 단위**다.
+  조율: [`design_item_ids`](../../../Works/design_item_ids/work_plan.md)
+
 - **2026-08-17 (5차)** — **`D10` 신설 · `SDD_Top.md` 이름 잠금 · `D6` 결함**([Phase 101](feature_task/phase_101.md)).
   `D10` 은 두 갈래다 — **계열 대조**(그 층이 «한 칸 위» 를 가리키나)와 **형태 대조**(사슬형 `SDD_Top` 인데 값이 없나).
   🔴 **「있으면 대조」다** — 「없으면 지적」은 꼭대기 문서·지도형에서 전건 오탐이 된다.

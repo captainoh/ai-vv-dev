@@ -33,6 +33,7 @@ status: reviewed
 | [ADR-DS-0011](ADR-DS-0011_handoff_closed_at_session_start.md) | handoff 는 프로젝트마다 하나 · 시작 시점에 닫는다 | 체계 §1.4 |
 | [ADR-DS-0012](ADR-DS-0012_three_strands_and_read_scope.md) | 세 갈래로 갈랐고, 그래서 전부 읽기가 기본값이 됐다 | 진입점 §1·§3 |
 | [ADR-DS-0013](ADR-DS-0013_header_table_not_frontmatter.md) | 머리글 표는 본문에 둔다 — frontmatter 로 합치지 않는다 | 체계 §4.1.1(신설) |
+| [ADR-DS-0014](ADR-DS-0014_design_item_ids.md) | 설계 항목에 ID 를 준다 — 절 번호를 대체하지 않고 덧붙인다 | 체계 §4.2.5 · §4.1.1 |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.
@@ -72,6 +73,11 @@ status: reviewed
 ---
 
 ## 변경이력
+
+- **2026-08-17** — `ADR-DS-0014`(설계 항목 ID)를 더했다.
+  `v8.72`·`v8.73` 이 사슬을 이은 뒤 **가리킬 이름이 없는 층**이 설계뿐임이 드러났다.
+  **절 번호를 대체하지 않는 쪽을 골랐다** — `SDD §N` 참조가 **748건**(코드·시험 89건)이다.
+  경위: [`design_item_ids`](../../Works/design_item_ids/work_plan.md)
 
 - **2026-08-06 (2차)** — **진입점**에서 근거를 뽑아 `ADR-DS-0012` 를 더했다.
   진입점에는 기준 셋 위에 하나가 더 걸린다 — 체계 §3.14 의 *"내용을 요약하지 않는다"* 다.

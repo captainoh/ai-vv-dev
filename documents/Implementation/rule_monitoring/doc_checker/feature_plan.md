@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-17
 status: draft
-implements: [SR-32]
+implements: [SDD/rule_monitoring_design §2·§3.9·§5]
 source:
   - documents/SDD/rule_monitoring/02_overview.md
   - documents/SDD/rule_monitoring/05_thresholds.md
@@ -596,6 +596,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-17 (5차)** — **`D10` 신설 · `SDD_Top.md` 이름 잠금 · `D6` 결함**([Phase 101](feature_task/phase_101.md)).
+  `D10` 은 두 갈래다 — **계열 대조**(그 층이 «한 칸 위» 를 가리키나)와 **형태 대조**(사슬형 `SDD_Top` 인데 값이 없나).
+  🔴 **「있으면 대조」다** — 「없으면 지적」은 꼭대기 문서·지도형에서 전건 오탐이 된다.
+  **곁가지로 `D6` 를 고쳤다** — 예정 항목이 진행 중으로 올라가면 그 번호를 죽은 것으로 봤다(면제는 **첫 칸**에서만 · 체계 §3.13.1).
 
 - **2026-08-17 (4차)** — **`D5` 갈래 추가 · `D9` 신설 · `W13` 확장**([Phase 99](feature_task/phase_99.md)·[100](feature_task/phase_100.md)).
   항목 파일은 머리글 **「경위」 행**을 본다. 인라인 갈래는 **끄지 않았다** — 소급 이행이 0 이다.

@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-08-17
 status: draft
+implements: [SR-50, SR-52]
 source:
   - documents/documentation_system/README.md
   - documents/documentation_system/01_scope.md
@@ -12,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 **`SR-50`**·**`SR-52`** |
+| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5) |
 | **하위** | [`Implementation/documentation_system`](../Implementation/documentation_system/feature_plan.md) |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md) — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |

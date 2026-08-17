@@ -59,6 +59,7 @@ status: draft
 | 100 | [`Unit` 과 `module` 을 축으로 갈랐다 🟢 (2026-08-17 · 체계 v8.70)](feature_task/phase_100.md) | 🟢 |
 | 101 | [항목 파일에 「경위」 행을 둔다 🟢 (2026-08-17 · 체계 v8.71)](feature_task/phase_101.md) | 🟢 |
 | 102 | [`implements` 를 «바로 위» 로 다시 정의했다 🟢 (2026-08-17 · 체계 v8.72)](feature_task/phase_102.md) | 🟢 |
+| 103 | [`sdd_top` 신설 · 「형태」 행 규격 🟢 (2026-08-17 · 체계 v8.73)](feature_task/phase_103.md) | ⬜ |
 
 ## 앞으로 — 사건 구동
 

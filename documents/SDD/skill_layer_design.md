@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-08-15
 status: draft
+implements: [SR-01, SR-02, SR-36]
 source:
   - skills/
   - manifest.yaml
@@ -13,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) **SR-36**(되풀이되는 절차를 skill 로) · **SR-01·02**(하나의 원본에서 CLI 별 배포) |
+| **상위** | [`SyRS`](../SyRS/SyRS.md) — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5) |
 | **하위** | [`Implementation/Skills/`](../Implementation/) — 각 스킬 묶음의 계획서 |
 | **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
 | **성격** | 「스킬 층이 지금 어떤 구조인가」. **사용법은 각 `SKILL.md` 가 갖는다**(SSOT) |

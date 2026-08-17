@@ -2,13 +2,14 @@
 type: sdd
 updated: 2026-08-14
 status: reviewed
+implements: [SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-38]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
 
 | 항목 | 내용 |
 |---|---|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.1 SR-30~34·37·38 · §3 SR-27·28(boundary) |
+| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.1 · §3(boundary) — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5) |
 | **하위** | [Implementation/rule_monitoring](../Implementation/rule_monitoring/feature_plan.md) |
 | **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
 | **성격** | 「**지금 어떤 구조인가 · 판단내용**」(체계 §3.0). 「어떻게 도입했나」는 하위 계획서 |

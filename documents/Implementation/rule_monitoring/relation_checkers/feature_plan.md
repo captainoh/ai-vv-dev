@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-15
 status: draft
-implements: [SR-30, SR-34]
+implements: [SDD/rule_monitoring_design §4]
 source:
   - documents/SDD/rule_monitoring/04_relation.md
   - documents/change_contract.common.yaml

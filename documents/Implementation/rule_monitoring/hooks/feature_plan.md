@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-15
 status: draft
-implements: [SR-27, SR-28, SR-31, SR-33, SR-38, SR-40]
+implements: [SDD/rule_monitoring_design §3]
 source:
   - documents/SDD/rule_monitoring/03a_hook_doc.md
   - documents/SDD/rule_monitoring/03c_hook_code.md

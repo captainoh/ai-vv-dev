@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-17
 status: draft
-implements: [SR-50, SR-52]
+implements: [SDD/documentation_system_design §1·§2·§3]
 source:
   - documents/SDD/documentation_system_design.md
 ---

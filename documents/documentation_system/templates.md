@@ -323,14 +323,19 @@ source: [lib/core/sync/]
 
 **전체 구조 · Unit 목록 · Unit 간 인터페이스**
 
-> **아래는 «사슬형» 예시다** — 큰 설계를 `sub/` 로 **쪼갠** 경우(체계 §3.3.1 기준 1).
-> **«지도형»**(있던 설계들 위에 얹은 진입점 · 기준 2)은 둘이 다르다 —
-> **`implements:` 를 갖지 않고**, `## 2` 가 Unit 목록 대신 **설계 ↔ Unit 대응표**가 된다.
-> 실물: [`ai_agent_skills/documents/SDD/SDD_Top.md`](../SDD/SDD_Top.md)
+> **형태를 머리글 「형태」 행이 가른다**(체계 §3.3.1 · v8.73) — `type` 은 둘 다 `sdd_top` 이다.
+>
+> | 형태 | 이 예시 | 지도형은 |
+> |---|---|---|
+> | 언제 | 큰 설계를 `sub/` 로 **쪼갰다**(기준 1) | 있던 설계들 **위에 얹었다**(기준 2) |
+> | `implements` | 🟢 **갖는다** | ❌ 갖지 않는다 |
+> | `## 2` | Unit 목록 | **설계 ↔ Unit 대응표** |
+>
+> 지도형 실물: [`ai_agent_skills/documents/SDD/SDD_Top.md`](../SDD/SDD_Top.md)
 
 ````markdown
 ---
-type: sdd
+type: sdd_top
 updated: 2026-07-27
 status: reviewed
 implements: [SR-01, SR-02, SR-03]
@@ -342,6 +347,7 @@ source: [lib/core/]
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SyRS](../SyRS/SyRS.md) — 사슬은 **머리글 표**에 적는다(체계 §4.9 (2)) |
+| **형태** | **사슬형** — 큰 설계를 `sub/` 로 쪼갰다(체계 §3.3.1 기준 1) |
 
 ## 1. 전체 구조
 ```text
@@ -848,7 +854,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|:---:|------|
-| 배포 스크립트 멱등성 | 진행 중 (2/3) | [진척](Works/idempotent_deploy/work_task.md) |
+| 배포 스크립트 멱등성 **(예정 12)** | 진행 중 (2/3) | [진척](Works/idempotent_deploy/work_task.md) |
 | Sync / RetryPolicy 재시도 상한 | 진행 중 | [Phase 7](Implementation/Sync/RetryPolicy/feature_task/phase_07.md) |
 
 ## 2. 예정 항목
@@ -867,6 +873,9 @@ status: reviewed
 
 > **세 절의 형태가 다르고 섞이지 않는다** (체계 §3.12.1 · 검사 `W8`).
 > **진행 중·예정은 표만 · 완료는 색인 표만.**
+> **예정 항목을 이어받았으면 «첫 칸» 에 그 번호를 적는다** — `(예정 12)`(체계 §3.13.1 · v8.73).
+> 착수하면 예정 표에서 **줄을 지우므로**, 첫 칸에 남기지 않으면 그 번호를 가리킨 글이
+> `검사 D6` 에서 **죽은 번호로 판정된다.** **다른 칸은 면제가 아니다.**
 > **조사만 한 것**(`Analysis/`)도 **완료**에 넣는다 — 조사가 끝난 시점이 완료다.
 > 그 조사가 권고한 이행은 **별개 항목**이 된다.
 

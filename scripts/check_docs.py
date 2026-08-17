@@ -86,7 +86,7 @@ VALID_FIELDS = {
 #   2026-07-30 감사: 규격 밖 type 을 써도 조용히 통과했고,
 #   TYPE_LIFECYCLE 에 없는 값은 .get(t, UPDATE) 로 갱신형이 되어 박제 판정이 뒤집힌다.
 VALID_TYPE = {
-    "mrs", "ocd", "syrs", "sdd", "test", "test_result",
+    "mrs", "ocd", "syrs", "sdd", "sdd_top", "test", "test_result",
     "decision", "analysis", "reference", "guide",
     "runbook", "moc", "stub",
     # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.12.2 · v8.63)
@@ -125,6 +125,11 @@ UPDATE, APPEND, FROZEN = "갱신", "누적", "박제"
 TYPE_LIFECYCLE = {
     "mrs": UPDATE, "ocd": UPDATE, "syrs": UPDATE, "sdd": UPDATE,
     "test": UPDATE, "reference": UPDATE, "guide": UPDATE, "moc": UPDATE,
+    # `SDD_Top.md` 는 전체 구조·배치다 — `sub`·단층 설계(`sdd`)와 역할이 다르다(v8.73).
+    #   🔴 사슬형/지도형은 «머리글 형태 행» 이 가른다 — `type` 을 둘로 쪼개지 않았다:
+    #      같은 파일 이름이 두 값을 가지면 `L4` 이름 잠금을 걸 수 없고, 설계를 쪼개면
+    #      형태가 «바뀌어» 값이 조용히 낡는다(체계 §3.3.1).
+    "sdd_top": UPDATE,
     "stub": UPDATE,
     # 색인은 «생성물» 이라 매번 통째로 덮어써진다 — 누적(기존 항목 불변)과 정반대다.
     #   옛 `index` 가 한때 `log` 였고, 그러면 frozen_lines 가 True 가 되어
@@ -166,7 +171,7 @@ CHANGELOG_DIR = "Changelog"
 # 폴더 → 허용 type (L1). 'stub' 은 어디에나 놓일 수 있다 (체계 §4.10)
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
-    "SDD": {"sdd"},
+    "SDD": {"sdd", "sdd_top"},
     # 🔴 «3종 밖 산출물» 이 실재한다 (2026-08-16 · 예정 51 실측 38건) —
     #    설계 메모·이슈 기록이 Feature 폴더 안에 산다. 옮기면 링크가 깨지고 맥락이 끊기므로
     #    `reference`(조회용)·`analysis`(그때의 사실)를 함께 받는다.
@@ -211,6 +216,10 @@ FILENAME_TYPES = {
     # 🔴 이름이 값을 «잠근다» — 이 자리가 비어 있어 짝 문서가 `guide` 인 채로
     #    반년을 살았다(2026-08-17 감사). `L1` 은 체계 폴더를 몰라 조용했다.
     "templates.md": {"template"},
+    # 🔴 `SDD_Top.md` 는 이름이 고정이라 잠글 수 있다(v8.73) — 형태(사슬형/지도형)는
+    #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
+    #    잠금이 성립하지 않는다(체계 §3.3.1).
+    "SDD_Top.md": {"sdd_top"},
 }
 
 # 폐기된 이름 → 새 이름 (L4). 🔴 «지우기» 가 아니라 «옮기기» 다 —
@@ -1147,6 +1156,10 @@ def _closed_while_running(root: Path, docs_dir: Path,
 
 
 QUEUE_ROW = re.compile(r"^\|\s*\**(\d+)\**\s*\|")     # §2 예정 표의 «첫 칸» = 항목 번호
+# 🔴 §1 로 «올라간» 번호도 살아 있다 (v8.73) — 착수하면 §2 에서 지우고 §1 에 한 줄을 쓰므로
+#    §2 만 읽으면 «진행 중인 번호» 가 죽은 것으로 보인다. 실측: 예정 57 을 §1 로 옮기자
+#    그 번호를 가리키던 3곳이 그 자리에서 D6 가 됐다. §1 은 첫 칸이 제목이라 «본문» 에서 찾는다.
+RUNNING_REF = re.compile(r"예정\s*(\d+)")
 QUEUE_REF = re.compile(r"예정 (\d+)")
 
 
@@ -1169,6 +1182,10 @@ def _live_queue_numbers(lines: list[str]) -> set[str]:
             r = QUEUE_ROW.match(line)
             if r:
                 live.add(r.group(1))
+        elif sec == 1 and line.startswith("|"):
+            # 🔴 «첫 칸» 만 본다 — 첫 칸은 규격이 「작업」 으로 정한 자리다(체계 §3.13.1).
+            #    행 전체를 보면 §1 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
+            live.update(RUNNING_REF.findall(line.split("|")[1] if "|" in line[1:] else ""))
     return live
 
 
@@ -1815,6 +1832,55 @@ def check_upstream(doc: Doc) -> list[Finding]:
                     "`상위`(이행) · `변경 대상`(설계 변경) · 없는 이유 한 줄 (체계 §4.9)")]
 
 
+FORM_ROW = re.compile(r"^\|\s*\**형태\**\s*\|(.*)\|")      # `SDD_Top` 머리글의 「형태」 행
+
+# type → `implements` 가 가리켜야 할 «계열» (체계 §4.2.5). 🔴 «있으면 대조» 다 —
+#   「없으면 지적」은 오탐이 확실하다: 도구형 `SyRS` 는 꼭대기라 위가 없고,
+#   지도형 `SDD_Top` 은 요구를 직접 받지 않으며, `MRS` 는 사슬의 시작이다.
+CHAIN_SERIES = {
+    "ocd":          (("MRS-",),            "`MRS` 항목"),
+    "syrs":         (("OC-", "MRS-"),      "`OCD` 시나리오 (없으면 `MRS`)"),
+    "sdd":          (("SR-",),             "`SyRS` 요구"),
+    "sdd_top":      (("SR-",),             "`SyRS` 요구"),
+    "feature_plan": (("SDD",),             "설계 항목 — `SDD/<설계> §N`"),
+    "test":         (("Implementation/",), "구현 — `Implementation/<Unit>/<Feature>`"),
+}
+
+
+def check_chain(doc: Doc) -> list[Finding]:
+    """D10 `implements` 가 사슬 규격과 어긋난다 (체계 §4.2.5 · §3.3.1).
+
+    두 갈래를 한 코드로 본다 — 둘 다 «사슬 선언이 규격과 어긋났다» 는 한 사실이다.
+      (1) 계열 대조 — 그 층이 가리켜야 할 «바로 위» 계열인가. 값이 있을 때만 본다.
+      (2) 형태 대조 — **사슬형** `SDD_Top` 인데 `implements` 가 없다.
+
+    🔴 (2) 는 «형태 행» 을 근거로 삼는다 — `sub/` 유무로 유도하지 «않는다»(v8.58 기각).
+       경로로 유도하면 폴더를 옮기는 것이 판정을 바꾼다.
+    """
+    if doc.frozen_lines:
+        return []
+    kind = (doc.frontmatter.get("type") or "").strip()
+    raw = (doc.frontmatter.get("implements") or "").strip().strip("[]").strip()
+    items = [x.strip() for x in raw.split(",") if x.strip()]
+    out: list[Finding] = []
+    if items and kind in CHAIN_SERIES:
+        prefixes, what = CHAIN_SERIES[kind]
+        bad = [x for x in items if not x.startswith(prefixes)]
+        if bad:
+            out.append(Finding("D10", doc.rel, 1,
+                               f"implements {' · '.join(repr(x) for x in bad)} 가 계열 밖 — "
+                               f"`{kind}` 는 {what} 을 가리킨다",
+                               "한 칸씩 잇는다 — 건너 가리키면 방사형이 된다 (체계 §4.2.5)"))
+    if kind == "sdd_top" and not items:
+        form = next((m for m in (FORM_ROW.match(l) for l in doc.lines[:HEADER_LINES]) if m), None)
+        if form and "사슬형" in form.group(1):
+            out.append(Finding("D10", doc.rel, 1,
+                               "사슬형 `SDD_Top` 인데 implements 가 없다",
+                               "쪼개어 «받은» 설계라면 어느 요구를 받았는지 적는다 "
+                               "(지도형이면 형태 행을 고친다 · 체계 §3.3.1)"))
+    return out
+
+
 def check_references(doc: Doc) -> list[Finding]:
     """R1 표지 없는 지칭어 (작업 원칙 [29]).
 
@@ -2040,6 +2106,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_type_status(doc)
     out += check_zones(doc)
     out += check_upstream(doc)
+    out += check_chain(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
     out += check_section_refs(doc, root)
@@ -2073,6 +2140,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_type_status(doc)
         findings += check_zones(doc)
         findings += check_upstream(doc)
+        findings += check_chain(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
@@ -2091,7 +2159,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2116,6 +2184,7 @@ CODE_DESC = {
     "D5": "완료 등재가 «경위» 를 가리키지 않는다",
     "D6": "닫힌 예정 번호를 가리킨다",
     "D8": "Implementation 에 완료 보고가 있다",
+    "D10": "implements 가 사슬 규격과 어긋난다",
 }
 
 

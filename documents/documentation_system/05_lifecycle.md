@@ -111,7 +111,8 @@ status: reviewed
 | 문서 | 본문 | 특수 구역 · 비고 |
 |------|:---:|---|
 | `MRS`·`OCD`·`SyRS` | 갱신 | **철회 항목 = 박제** — 항목 상태 `withdrawn` 을 달고 지우지 않는다(체계 §3.1).<br>🔴 **frontmatter 값이 아니다**(§4.2.1 · v8.58) |
-| `SDD_Top`·`SDD_sub` | 갱신 | — |
+| `SDD_Top` | 갱신 | **`type: sdd_top`**(v8.73) · 형태 행이 사슬형/지도형을 가른다(체계 §3.3.1) |
+| `SDD_sub`·`<주제>_design.md` | 갱신 | `type: sdd` — 둘은 **내부 설계**로 역할이 같다 |
 | `Implementation/…/feature_plan.md` | 갱신 | **「요구의 원천」이 된 구역 = 박제**(v8.21) — 아래 |
 | `Implementation/…/feature_task.md` | 누적 | 머리글 표가 담는 것 — **현재 상태 · 다음 작업 · 차단 요소**(수명주기는 위 규칙) |
 | **`feature_task/phase_NN.md`** | **갱신 → 닫히면 박제** | `status: closed` 가 가른다(체계 §3.12.3 · `type: phase`).<br>🔴 **v8.58 에 이 행을 만들었다** — **132건**인데 이 표에 자리가 없었다 |

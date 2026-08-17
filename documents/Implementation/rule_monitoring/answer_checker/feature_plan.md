@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-15
 status: draft
-implements: [SR-39]
+implements: [SDD/rule_monitoring_design §3.2]
 source:
   - documents/SDD/rule_monitoring/03b_hook_answer.md
 ---

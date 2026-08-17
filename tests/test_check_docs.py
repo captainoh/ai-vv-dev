@@ -200,6 +200,24 @@ class TestDeadQueueReference(unittest.TestCase):
         body = self.HEAD + "| 무엇 | 예정 6 잔여 | [x](work_task.md) |\n" + self.QUEUE
         self.assertIn("D6", self._run(body))
 
+    def test_number_taken_over_into_running_is_live(self):
+        """🔴 §1 로 «올라간» 번호는 죽은 것이 아니다 (v8.73).
+
+        착수하면 §2 에서 줄을 지우고 §1 에 한 줄을 쓴다 — §2 만 읽으면
+        **진행 중인 번호가 닫힌 것으로 보인다.** 실측: 예정 57 을 올리자 3곳이 붉어졌다.
+        """
+        body = (self.HEAD + "| 사슬을 잇는다 (예정 6) | 진행 중 | [x](work_task.md) |\n"
+                + self.QUEUE)
+        self.assertNotIn("D6", self._run(body))
+
+    def test_taken_over_number_must_be_in_the_first_cell(self):
+        """면제는 «첫 칸» 에서만 — 규격이 그 자리를 「작업」 으로 정한다(체계 §3.13.1).
+
+        행 전체를 보면 §1 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
+        """
+        body = self.HEAD + "| 무엇 | 예정 6 을 따른다 | [x](work_task.md) |\n" + self.QUEUE
+        self.assertIn("D6", self._run(body))
+
     def test_completed_section_is_silent(self):
         """🔴 판정선 — §3 완료의 죽은 번호는 «그때의 사실» 이다."""
         body = (self.HEAD + self.QUEUE
@@ -1483,3 +1501,63 @@ class TestTaskEntryTypes(Base):
         """이름이 규격을 정한다 — `log` 로 두면 잡힌다."""
         self.assertIn("L4", self.find("본문\n", rel="documents/Project_Task.md",
                                       type_="analysis"))
+
+
+class TestChainSeries(Base):
+    """`D10` — `implements` 가 «한 칸 위» 를 가리키나 (체계 §4.2.5 · v8.73).
+
+    🔴 두 갈래를 함께 시험한다 — 계열 대조는 «값이 있을 때» 만 돌고,
+       형태 대조는 «값이 없을 때» 만 돈다. 하나만 두면 다른 쪽이 조용히 빈다.
+    """
+
+    HEAD = "| 항목 | 내용 |\n|---|---|\n| 무엇 | x |\n"
+    HIST = "\n## 변경이력\n\n- x\n"
+
+    def chain(self, kind: str, implements: "str | None",
+              body: str = "", rel: str = "documents/SDD/SDD_Top.md") -> list:
+        fm = f"---\ntype: {kind}\nupdated: 2026-08-17\nstatus: reviewed\n"
+        if implements is not None:
+            fm += f"implements: {implements}\n"
+        with TempRepo() as r:
+            f = r.root / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(fm + "---\n\n# 제목\n\n" + (body or self.HEAD) + self.HIST,
+                         encoding="utf-8")
+            return codes(C.run_one(r.root, f))
+
+    def test_feature_plan_pointing_at_a_requirement_is_caught(self):
+        """방사형의 자취 — 실측에서 `feature_plan` **6건**이 `SR-` 을 직접 가리켰다."""
+        found = self.chain("feature_plan", "[SR-32]",
+                           rel="documents/Implementation/a/b/feature_plan.md")
+        self.assertIn("D10", found)
+
+    def test_feature_plan_pointing_at_a_design_is_clean(self):
+        found = self.chain("feature_plan", "[SDD/rule_monitoring_design §2]",
+                           rel="documents/Implementation/a/b/feature_plan.md")
+        self.assertNotIn("D10", found)
+
+    def test_sdd_pointing_at_a_design_is_caught(self):
+        """🔴 «위» 로 한 칸이 아니라 옆을 가리킨 경우 — 설계가 설계를 가리켰다."""
+        self.assertIn("D10", self.chain("sdd", "[SDD §2]",
+                                        rel="documents/SDD/x_design.md"))
+
+    def test_sdd_pointing_at_a_requirement_is_clean(self):
+        self.assertNotIn("D10", self.chain("sdd", "[SR-50, SR-52]",
+                                           rel="documents/SDD/x_design.md"))
+
+    def test_chain_form_without_implements_is_caught(self):
+        """형태 행이 근거다 — `sub/` 유무로 유도하지 «않는다»(v8.58 기각)."""
+        body = self.HEAD + "| **형태** | **사슬형** — `sub/` 4개로 쪼갰다 |\n"
+        self.assertIn("D10", self.chain("sdd_top", None, body=body))
+
+    def test_map_form_without_implements_is_clean(self):
+        """지도형은 요구를 «직접 받지 않는다» — 「없으면 지적」이면 오탐이 된다."""
+        body = self.HEAD + "| **형태** | **지도형** — 있던 설계들 위에 얹었다 |\n"
+        self.assertNotIn("D10", self.chain("sdd_top", None, body=body))
+
+    def test_sdd_top_name_locks_the_type(self):
+        """이름이 고정이라 잠글 수 있다 — 형태는 이름이 아니라 «행» 이 밝힌다."""
+        self.assertIn("L4", self.chain("sdd", "[SR-01]"))
+
+    def test_sdd_top_lifecycle_is_update(self):
+        self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])

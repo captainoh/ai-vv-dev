@@ -224,7 +224,8 @@ Part 2~. 본문
 | 값 | 어느 문서 | 본문 수명주기 |
 |---|---|:---:|
 | `mrs` · `ocd` · `syrs` | 그 이름의 문서 | 갱신 |
-| `sdd` | `SDD_Top.md` · `<주제>_design.md` · `sub/SDD_<Unit>.md` | 갱신 |
+| **`sdd_top`** | **`SDD_Top.md`** — 전체 구조·배치. **형태(사슬형/지도형)는 머리글 행**(체계 §3.3.1) | 갱신 |
+| `sdd` | `<주제>_design.md` · `sub/SDD_<Unit>.md` — **내부 설계**(둘은 역할이 같다) | 갱신 |
 | `test` | `Integration_Test/Integration_Test.md` | 갱신 |
 | `test_result` | `Integration_Test/results/<날짜>.md` | 박제 |
 
@@ -416,7 +417,7 @@ status: closed                   # 스칼라도 그대로 받는다
 
 | `type` 계열 | 머리글 표 | 변경이력 | 용어 요약표 |
 |---|:---:|:---:|:---:|
-| 사슬 문서 · `feature_plan` · `work_plan` | ✅ | ✅ | ✅ |
+| 사슬 문서(`sdd_top` 포함) · `feature_plan` · `work_plan` | ✅ | ✅ | ✅ |
 | **`rule_file`** | ✅ **4행**(진입점 · 이 파일 · 용어 · 이 절의 변경 이력) | ✅ **색인 포인터**(아래) | 선택 |
 | `feature_task` · `work_task` · `project_task` · `module_task` | ✅ | ✅ | 선택 |
 | `walkthrough` · `analysis` · `decision` | ✅ | ✅ | 선택 |
@@ -476,6 +477,10 @@ status: closed                   # 스칼라도 그대로 받는다
 | `test` | **구현** | `[Implementation/Deploy/asset_sync]` |
 
 **진척서는 이 표에 없다** — 사슬을 잇는 것은 **계획서**다(체계 §3.7.3).
+
+**`SDD` 이 여럿인 저장소(지도형)는 파일 이름을 붙인다** — `[SDD/rule_monitoring_design §3.2]`.
+`SDD` 하나뿐이면 `[SDD §3.2]` 로 족하다 — **`SDD §3.2` 가 어느 설계인지 모호해지는 것**을 막는다.
+**한 설계 문서의 여러 절은 한 항목에 묶는다** — `[SDD/documentation_system_design §1·§2]`.
 진척서에 `implements` 를 적으면 계획서와 두 벌이 되어 갈라진다.
 
 **층마다 «이름의 종류» 가 다르다 — 그것이 규격의 일부다.**

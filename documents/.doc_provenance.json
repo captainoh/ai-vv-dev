@@ -73,7 +73,7 @@
   },
   "documents/Implementation/rule_monitoring/feature_plan.md": {
     "documents/SDD/rule_monitoring_design.md": "321ff8fecfc1823cedcfec00e58e9cc1c03f2245bd6b35ade3519c35e3b87b78",
-    "documents/documentation_system/README.md": "f0859d3b9fdbe5409331f26cc3b3d24022b37e0471052299967e3fa516749d86",
+    "documents/documentation_system/README.md": "da9e722160a7f0e2eaaf0fa8e87aeb63766c2324935277b70afe4802474c360b",
     "scripts/check_docs.py": "ad57cd1d95bef0635ffe8b0018bc0183788edc4b5c511838bc82b4690854bbbe",
     "skills/doc-work/SKILL.md": "8c57196302d456458f9ba92a227db41c05d520b5ad9422c4e80921de662edd78",
     "skills/doc-verify/SKILL.md": "33ed58026699bcf5717e278fc926e7ae023e9dbf512e2047fee6c1bbb97f6f3e",
@@ -123,7 +123,7 @@
     "documents/SyRS/SyRS.md": "8423684c7a7fcb4dbf1b968d6a34aaae954dc9b6fd0e9988d198ac6209d1d3cf"
   },
   "documents/SDD/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "f0859d3b9fdbe5409331f26cc3b3d24022b37e0471052299967e3fa516749d86",
+    "documents/documentation_system/README.md": "da9e722160a7f0e2eaaf0fa8e87aeb63766c2324935277b70afe4802474c360b",
     "documents/documentation_system/01_scope.md": "b678e1c6bd101b709450ad22540d26dfd58b1801ac09e1ea7f4dd85430d39616",
     "documents/documentation_system/06_traceability.md": "c223997acde18dc40cb019322797f917cf559f778532acbfa607ab4c7bb19257"
   },
@@ -177,8 +177,8 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "fd5a2bea53f3c34a40b5266e63bbcb8d57f1919a2808eb98e4eb181594e8df3e",
-    "documents/documentation_system/03a_chain.md": "58f3700b2ddf2036a2f5a9be4db79433975a6967c62fa3d44212f2ec0a8e606e",
+    "documents/documentation_system/03a_chain.md": "be3a3262d62c307ee5364efc900c449158912e573771bab6ce074ff9b85dd80f",
     "documents/documentation_system/03b_non_chain.md": "e580d27538eedd39ed20c8e10a461b359e4d2c1c4c911755593eed37c824b2ff",
-    "documents/documentation_system/04_format.md": "2cf1f7748bfdeadc5e39c58df83feb74a5b1815a10ae20955ef95ecd4bd13a38"
+    "documents/documentation_system/04_format.md": "87213866079a46ce5848e76460c78541de50fa1232620f5d172d6376f05fac50"
   }
 }

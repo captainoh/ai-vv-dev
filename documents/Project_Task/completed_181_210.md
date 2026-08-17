@@ -19,6 +19,8 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 185 | 2026-08-17 | [특수 용도 ID 를 만들지 않는다](completed_181_210/entry_2026-08-17_no_special_ids.md) | — |
+| 184 | 2026-08-17 | [요구를 넓히지 않고 신설한다](completed_181_210/entry_2026-08-17_requirement_granularity.md) | — |
 | 183 | 2026-08-17 | [머리글 표로 옮기지 않기로 했다](completed_181_210/entry_2026-08-17_no_header_table_move.md) | — |
 | 182 | 2026-08-17 | [설계 절 9개에 변경이력 구역](completed_181_210/entry_2026-08-17_design_changelog_zones.md) | — |
 | 181 | 2026-08-17 | [회귀 시험을 요구로 올렸다](completed_181_210/entry_2026-08-17_regression_test_requirement.md) | — |

@@ -69,7 +69,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 | 설계 | 받는 요구 |
 |---|---|
 | typed_manifest_design | `SR-01`~`SR-16`(배포·적용) · `SR-20`~`SR-26`·`SR-29`(boundary) |
-| rule_monitoring_design | `SR-30`~`SR-34`·`SR-37`~`SR-41` · `SR-27`·`SR-28`(boundary) |
+| rule_monitoring_design | `SR-30`~`SR-34`·`SR-37`~`SR-41` · **`SR-17`**(회귀 점검) · `SR-27`·`SR-28`(boundary) |
 | skill_layer_design | `SR-36` · `SR-01`·`SR-02`(배포 면) · **`SR-32`(감시 면)** · **`SR-10`** |
 | documentation_system_design | `SR-50`·`SR-52` · `SR-51`(boundary) |
 

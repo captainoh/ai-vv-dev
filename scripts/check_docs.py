@@ -700,11 +700,16 @@ def check_zones(doc: Doc) -> list[Finding]:
         out.append(Finding("W14", doc.rel, doc.fm_end + 1,
                            "머리글 표가 없다 — 문서 앞 30행 안에서 못 찾았다",
                            "한눈에 볼 정보를 표로 둔다 (체계 §4.1.1 · 작업 원칙 [19])"))
+    # 🔴 «머리글 행으로 위임» 은 규격이 «아니다» (2026-08-17 되돌림). 체계 §4.2.4 는
+    #    `rule_file` 도 **구역을 두고 그 안에 색인 포인터**를 넣으라고 정한다 — 구역 제목이
+    #    있어야 `grep '^## 변경이력'` 이 찾는다(체계 §4.1). 머리글 행만으로 빼면
+    #    **검사가 규격보다 느슨해져** 진짜 누락이 숨는다. 실측 10건은 오탐이 아니라 미이행이었다.
     if t in NEEDS_CHANGELOG and not any(
             CHANGELOG_HEADING.match(l) for i, l in enumerate(body)
             if not doc.in_fence[doc.fm_end + 1 + i]):
         out.append(Finding("W14", doc.rel, 1, "변경이력 구역이 없다",
-                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4)"))
+                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4) — "
+                           "한 곳에 모으는 계열은 «구역 + 색인 포인터» 로 둔다"))
     if t in NEEDS_GLOSSARY and not any(GLOSSARY_HEADING.match(l) for l in body):
         out.append(Finding("W14", doc.rel, 1, "용어 요약표가 없다",
                            f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4 · 작업 원칙 [17])"))

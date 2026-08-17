@@ -372,6 +372,7 @@ status: draft
 | 18 | [세션 마무리 ✅ (2026-08-03)](feature_task/phase_18.md) | 🟢 |
 | 19 | [`SR-34` 가 구현보다 좁았다 ✅ (2026-08-15)](feature_task/phase_19.md) | 🟢 |
 | 20 | [도입이 끝났음을 판정했다 ✅ (2026-08-16)](feature_task/phase_20.md) | 🟢 |
+| 21 | [회귀 시험 층을 설계에 세운다 🟢 (2026-08-17)](feature_task/phase_21.md) | ⬜ |
 
 ## 📖 용어 요약표 (`[17]`)
 

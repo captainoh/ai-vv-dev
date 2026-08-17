@@ -1268,6 +1268,29 @@ class TestZones(Base):
         self.assertNotIn("W14", self.find(body, rel="documents/SDD/x.md",
                                           type_="sdd", status="reviewed"))
 
+    def test_pointer_section_is_silent(self):
+        """한 곳에 모으는 계열은 «구역 + 색인 포인터» 다 (체계 §4.2.4 · v8.58).
+
+        구역 제목이 있어야 `grep '^## 변경이력'` 이 찾는다(체계 §4.1).
+        """
+        body = (self.HEAD + "\n## 변경이력\n\n"
+                "**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다**\n")
+        found = self.find(body, rel="documents/SDD/sub/02_x.md",
+                          type_="rule_file", status="reviewed")
+        self.assertNotIn("W14", found)
+
+    def test_header_row_alone_does_not_exempt(self):
+        """🔴 머리글 행만으로는 빠지지 «않는다» (2026-08-17 되돌림).
+
+        그렇게 빼면 **검사가 규격보다 느슨해져** 진짜 누락이 숨는다.
+        실측 10건은 오탐이 아니라 **미이행**이었다.
+        """
+        head = ("| 항목 | 내용 |\n|---|---|\n"
+                "| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |\n")
+        found = self.find(head, rel="documents/SDD/sub/02_x.md",
+                          type_="rule_file", status="reviewed")
+        self.assertIn("W14", found)
+
     def test_missing_head_table_is_caught(self):
         body = "- **작성일**: 2026-08-16\n\n## 변경이력\n\n- x\n\n## 용어 요약표\n\n| a | b |\n"
         self.assertIn("W14", self.find(body, rel="documents/SDD/x.md",

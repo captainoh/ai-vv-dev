@@ -1,7 +1,8 @@
 ---
 type: feature_plan
-updated: 2026-08-06
+updated: 2026-08-17
 status: draft
+implements: [DD-RM-08]
 source:
   - documents/SDD/rule_monitoring_design.md
 ---
@@ -11,16 +12,15 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **감시하는 기계를 감시한다.** 약 2,400줄이 매 턴 도는데 안전망이 `py_compile` 뿐이었다. |
-| **상위** | [`SDD` 규칙 준수 감시](../../../SDD/rule_monitoring_design.md) — 층 전체 |
-| **설계 항목** | **없다** — 회귀 시험 층의 자리가 설계에 아직 없다(`Project_Task` 예정 62) |
+| **상위** | [`SDD` §9 회귀 시험](../../../SDD/rule_monitoring/07_tests.md) |
 | **진척** | [feature_task.md](feature_task.md) |
 | **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
-> **`implements` 를 «비웠다» (2026-08-17 · `v8.74`).**
-> 종전 값 `SDD §4` 는 **관계 검사기**(변경 계약·신선도) 절이라 이 Feature 의 상위가 아니었다 —
-> `SR-30`·`SR-34` 를 `relation_checkers` 에서 **베낀 것**이었다.
-> **억지로 잇지 않는다**(체계 §4.9) — 없는 사슬을 그리면 그래프가 거짓이 된다.
-> 그 자리를 만드는 일은 예정 62 가 갖는다.
+> **사슬을 요구층부터 되돌렸다 (2026-08-17).**
+> 종전 값 `SDD §4` 는 **관계 검사기** 절이라 이 Feature 의 상위가 아니었다 —
+> `relation_checkers` 에서 **베낀 값**이라 `v8.74` 에서 비웠다.
+> 그 뒤 `SyRS` **`SR-17`**(회귀 점검)을 신설하고 `SDD` **§9** 이 그것을 받게 했다.
+> 이제 `SR-17` → `DD-RM-08` → 이 Feature 로 **세 칸**이 이어진다.
 
 > **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).

@@ -16,6 +16,12 @@ status: reviewed
 
 ---
 
+- **2026-08-17** — **`SR-17`(회귀 점검) 신설** — 품질 요구.
+  실물은 `tests/` **17파일 · 402시험**이 도는데 **요구도 설계도 그 층을 몰랐다.**
+  발견은 `v8.74` 4단 — `regression_tests` 의 `implements` 가 옆 Feature 의 값을 베낀 것이었다.
+  **대역을 지켰다**(품질 10~16 다음) · **`helper` 를 쓰지 않았다**(체계 §3.3.0 승격).
+  받는 설계는 [`SDD` §9](../SDD/rule_monitoring/07_tests.md) · 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)
+
 - **2026-08-15 (20차)** — **`SR-34` 의 검출 대상을 「문서 루트 전수」로 넓혔다.**
   신선도가 2026-08-15 부터 `--all-roots` 로 루트를 전수로 돌고 **기준선도 루트마다** 서는데,
   요구는 그 범위를 담지 않았다. 이행물 표기의 **「수동」**도 고쳤다 —

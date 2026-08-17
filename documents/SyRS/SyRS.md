@@ -207,6 +207,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-14** | **선언 파일에도 장치 종속 값을 적지 않는다.** 플레이스홀더로 비우고 적용 시점에 치환한다 | `profiles/` 에 홈 경로 문자열이 없는가 **+ 치환 후 잔존 플레이스홀더 0건** |
 | **SR-15** | **적용 단계를 선택적으로 건너뛸 수 있다** | `-SkipMcp` 로 MCP 단계만 제외해도 나머지가 완료 |
 | **SR-16** | **자동화할 수 없는 잔여 작업을 사용자에게 알린다** | 종료 시 수동 단계 목록 출력 |
+| **SR-17** | **감시하는 기계 자신이 회귀로 점검된다.** 검사기·hook·생성기를 고칠 때 이전 판정이 그대로인지 기계가 확인한다 | `python -m pytest tests` 전부 통과 · `IT-16`(`tests/mutate.py`) — **뮤테이션을 전부 잡는다** |
 
 > **SR-14 는 SR-10 과 다르다.** SR-10 은 **스크립트** 하드코딩을 막고,
 > SR-14 는 **선언 파일**(`profiles/`)을 막는다. 선언에 절대경로를 적는 순간
@@ -219,6 +220,16 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 >
 > **SR-16 이 필요한 이유**: 슬래시 명령(`/reload-plugins` 등)은 CLI 세션 안에서만 동작해
 > 스크립트가 실행할 수 없다. **자동화 못 하는 것을 «없는 것» 처럼 두면 절차가 끊긴다.**
+
+> **`SR-17` 을 «품질» 로 둔 근거 (2026-08-17 신설)**
+> 이 문서는 **대역이 곧 주제**다 — 01~09 배포 · 10~16 품질 · 20~29 `boundary` · 30~41 규칙 감시 ·
+> 50 대역 문서 작성규칙. `SR-42` 로 열면 **40 대역(규칙 «감시»)에 섞인다.**
+> 회귀 시험은 감시 «기능» 이 아니라 그 기능이 **신뢰되게 하는 성질**이므로 품질 대역을 이어 썼다.
+> 형제는 `SR-13` 이다 — *"배포·적용 결과를 기계가 점검할 수 있다."*
+>
+> **`helper` 에 두지 않았다** — 체계 §3.3.0 이 *"요구가 생기면 `SyRS` 로 올리고 helper 에서 뺀다"*
+> 로 정한다. 그 전이가 **승격**이고, 이 요구가 그 통로를 처음 쓴다.
+> 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)
 
 ## 3. `boundary` — 하지 않는 것
 
@@ -271,7 +282,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 대역 | 상태 | 이행물 |
 |---|:-:|---|
 | **SR-01~09** 배포·적용 | 🟢 | `install/install.ps1` · `bootstrap_profile.ps1` |
-| **SR-10~16** 품질 | 🟢 | 두 배포기의 `-Validate` |
+| **SR-10~17** 품질 | 🟢 | 두 배포기의 `-Validate` · `pytest tests` · `IT-16` |
 | **SR-20~28** `boundary` | 🟢 | *"하지 않는 것"* — 지켜지고 있다 |
 | **SR-50~51** 문서 작성규칙 | 🟡 | `documents/documentation_system/` · [Guide/doc_migration](../Guide/doc_migration.md).<br>**적용은 4개 프로젝트에 됐으나 「추가 결정」을 세어 본 적이 없다** — 검증을 아직 돌리지 않았다 |
 | **SR-52** 추적 가능성 | 🟡 | `검사 L2`(상위 링크) · 체계 §4.9 · [`OCD`](../OCD/OCD.md) `OC-0004`.<br>**끊긴 자리를 실제로 찾은 사례가 1건**(2026-08-09 · `SR-50`) — **전수로 재 본 적은 없다** |

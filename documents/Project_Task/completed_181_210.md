@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 189 | 2026-08-17 | [배포 층 사슬을 이었다](completed_181_210/entry_2026-08-17_deploy_chain.md) | — |
 | 188 | 2026-08-17 | [frontmatter 목록의 여러 줄 표기](completed_181_210/entry_2026-08-17_multiline_fm_list.md) | — |
 | 187 | 2026-08-17 | [사슬 대조를 켰다](completed_181_210/entry_2026-08-17_chain_consistency.md) | — |
 | 186 | 2026-08-17 | [머리글 필수 행을 재기 시작했다](completed_181_210/entry_2026-08-17_header_row_check.md) | — |

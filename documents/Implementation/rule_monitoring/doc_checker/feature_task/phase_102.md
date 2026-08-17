@@ -18,7 +18,7 @@ status: draft
 
 ### 3단 — 허용만
 
-- [ ] `CHAIN_SERIES["feature_plan"]` 에 `DD-` 를 더한다 — `SDD` 는 **그대로 둔다**(과도기 병행)
+- [x] `CHAIN_SERIES["feature_plan"]` 에 `DD-` 를 더했다 — `SDD` 는 **그대로 뒀다**(과도기 병행)
 
 ### 5단 — 좁히기와 대조
 

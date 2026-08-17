@@ -1531,7 +1531,17 @@ class TestChainSeries(Base):
                            rel="documents/Implementation/a/b/feature_plan.md")
         self.assertIn("D10", found)
 
-    def test_feature_plan_pointing_at_a_design_is_clean(self):
+    def test_feature_plan_pointing_at_a_design_item_id_is_clean(self):
+        """설계 항목 ID 가 정본 표기다 (v8.74 · `ADR-DS-0014`)."""
+        found = self.chain("feature_plan", "[DD-RM-04]",
+                           rel="documents/Implementation/a/b/feature_plan.md")
+        self.assertNotIn("D10", found)
+
+    def test_transitional_section_form_is_still_allowed(self):
+        """🔴 «허용만» 넣은 3단의 자리다 — 실물이 붙기 전에 좁히면 6건이 붉어진다.
+
+        좁히는 것은 5단이다(`Project_Task` 예정 58). 그때 이 시험이 뒤집힌다.
+        """
         found = self.chain("feature_plan", "[SDD/rule_monitoring_design §2]",
                            rel="documents/Implementation/a/b/feature_plan.md")
         self.assertNotIn("D10", found)

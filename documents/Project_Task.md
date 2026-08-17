@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 설계 항목에 ID 를 준다 (예정 58 · `DD-<약칭>-NN`) | 진행 중 (2/5) | [진척](Works/design_item_ids/work_task.md) |
+| 설계 항목에 ID 를 준다 (예정 58 · `DD-<약칭>-NN`) | 진행 중 (3/5) | [진척](Works/design_item_ids/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.12.1) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

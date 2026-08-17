@@ -1842,7 +1842,11 @@ CHAIN_SERIES = {
     "syrs":         (("OC-", "MRS-"),      "`OCD` 시나리오 (없으면 `MRS`)"),
     "sdd":          (("SR-",),             "`SyRS` 요구"),
     "sdd_top":      (("SR-",),             "`SyRS` 요구"),
-    "feature_plan": (("SDD",),             "설계 항목 — `SDD/<설계> §N`"),
+    # 🔴 «허용만» 넣은 자리다 (v8.74 · 3단). `DD-` 가 정본 표기이고 `SDD` 는 **과도기** 다 —
+    #    아직 ID 가 없는 설계를 절 번호로 가리키는 표기(체계 §4.2.5).
+    #    실물이 붙기 «전에» `SDD` 를 빼면 `feature_plan` 6건이 그 자리에서 붉어진다.
+    #    좁히는 것은 5단이며 `Project_Task` 예정 58 이 갖는다.
+    "feature_plan": (("DD-", "SDD"),       "설계 항목 — `DD-<약칭>-NN` (과도기 `SDD/<설계> §N`)"),
     "test":         (("Implementation/",), "구현 — `Implementation/<Unit>/<Feature>`"),
 }
 

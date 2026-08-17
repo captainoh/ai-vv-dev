@@ -64,11 +64,19 @@ source: [tests/test_eol_write.py]
 
 **절차 문서에만 있던 규칙이었다** — 2026-08-17 에 요구·설계로 올렸다(승격).
 
-**이행하는 Feature 는 하나만 사슬에 있다** — `relation_checkers`(`check_doc_staleness` 가 기준선을
-되쓴다)가 이 항목을 가리킨다. 🔴 **`helpers` 의 두 도구**(`normalize_frontmatter`·`relink_docs`)도
-같은 규칙을 지키지만 **아직 `implements` 가 없다** — 그 Feature 의 설계가 `§helper` 이고
-거기에는 항목 ID 가 없다(체계 §4.2.5 `v8.76` 이 그 부여를 허용했다).
-그 자리를 채우는 것은 `§helper` 에 ID 를 줄 때 함께 한다.
+**이행하는 Feature 는 둘이다** (2026-08-17 · 예정 67 로 이었다).
+
+| Feature | 그 규칙을 지키는 도구 |
+|---|---|
+| `relation_checkers` | `check_doc_staleness` — 신선도 기준선 |
+| `helpers` | `normalize_frontmatter` · `relink_docs` |
+
+**`helpers` 의 설계는 `§helper`(요구 대응 없음)인데 `implements` 는 이 항목을 가리킨다** —
+`상위`(문서)와 `implements`(항목)는 **입도가 다르므로** 충돌하지 않는다(체계 §4.2.5).
+
+> **`§helper` 자체에는 항목 ID 를 주지 않았다** — 그 절은 요구 대응이 없어 **사슬 기여가 0** 이고,
+> ID 는 「절 제목 끝」이 규격인데 그쪽 도구는 **표 행**이라 소절 재구성이 필요하다.
+> **사건 트리거**: helper 도구가 승격되어 요구를 가질 때 함께 한다(체계 §4.2.5 는 «허용» 이지 강제가 아니다).
 
 ---
 

@@ -1,7 +1,8 @@
 ---
 type: feature_plan
-updated: 2026-08-09
+updated: 2026-08-17
 status: draft
+implements: [DD-RM-10]
 source:
   - documents/SDD/rule_monitoring/06_helper.md
 ---
@@ -17,6 +18,12 @@ source:
 
 > **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper`](../../../SDD/rule_monitoring/06_helper.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
+
+> **`implements` 와 `상위` 가 가리키는 것이 다르다** (2026-08-17).
+> `상위` 는 이 Feature 의 **설계 문서**(`SDD §helper` — 요구 대응이 없는 자리)이고,
+> `implements` 는 이 Feature 가 이행하는 **설계 항목**이다 — `DD-RM-10`(`SDD` §11 줄끝 · `SR-18`).
+> **두 도구가 그 규칙을 지킨다** — `normalize_frontmatter`·`relink_docs` 가 `write_bytes` 로 쓴다
+> (실사고 3회 뒤 고쳤다). 입도가 다르므로 둘을 함께 둔다(체계 §4.2.5).
 
 > **이 Feature 는 요구(`SR`)를 이행하지 않는다.** 그래서 `implements:` 가 없다 —
 > 결함이 아니라 helper 의 정의다(`SDD §helper` 「검사기와 무엇으로 가르나」).

@@ -1314,6 +1314,34 @@ class TestNewTypeValues(Base):
                 self.assertNotIn("L1", found)
 
 
+class TestNumberlessCompleted(Base):
+    """`module_task.md` 의 «번호 없는» `## 완료` 를 구역 3 으로 읽는가 (2026-08-17).
+
+    🔴 규격은 *"`module_task.md` 도 대상이다"* 라고 적는데 `sec == 3` 이
+       **참이 될 수 없어** `W13`·`W8` 이 그 파일에서 영영 침묵했다.
+       조건이 성립할 수 없는 검사는 실패하지 않고 «일하는 것처럼» 보인다(체계 §3.12.1).
+    """
+
+    HEAD = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n"
+
+    def test_reader_maps_headings(self):
+        self.assertEqual(3, C.task_section_of("## 완료"))
+        self.assertEqual(3, C.task_section_of("## 3. 완료"))
+        self.assertEqual(2, C.task_section_of("## 2. 예정"))
+        self.assertIsNone(C.task_section_of("## 변경이력"))
+
+    def test_w13_fires_on_module_task(self):
+        body = self.HEAD + "## 완료\n\n- **2026-08-17 (1차)** 무엇 → [경위](Works/a/walkthrough.md)\n"
+        found = self.find(body, rel="documents/module_task.md", type_="module_task")
+        self.assertIn("W13", found)
+
+    def test_index_table_stays_silent(self):
+        body = (self.HEAD + "## 완료\n\n| 구간 | 기간 | 항목 | 파일 |\n|---|---|---:|---|\n"
+                "| 초기 | ~ | 2 | [c](module_task/completed_000_early.md) |\n")
+        found = self.find(body, rel="documents/module_task.md", type_="module_task")
+        self.assertNotIn("W13", found)
+
+
 class TestTemplateType(Base):
     """짝 문서 `template` — 자리는 열고 이름은 잠근다 (체계 v8.69).
 

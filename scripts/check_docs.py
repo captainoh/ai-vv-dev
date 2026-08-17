@@ -773,9 +773,9 @@ def check_completed_split(doc: Doc) -> list[Finding]:
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
-        m = TASK_SECTION.match(line)
-        if m:
-            sec = int(m.group(1))
+        s = task_section_of(line)
+        if s is not None:
+            sec = s
             continue
         if line.startswith("## "):
             sec = 0                     # 번호 없는 `##` 에서 구역을 닫는다 (W8 과 같다)
@@ -1065,6 +1065,20 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 TASK_SECTION = re.compile(r"^##\s+(\d+)\.")
+# 🔴 `module_task.md` 는 «번호 없는» `## 완료` 다 (체계 §3.13.2 — §1·§2 가 없다).
+#    `TASK_SECTION` 만 보면 `sec == 3` 이 **참이 될 수 없어** W13·W8 이 그 파일에서
+#    영영 침묵한다 — 규격은 「대상이다」라고 적는데 장치는 비어 있던 자리다(2026-08-17 실측).
+#    체계 §3.12.1 이 같은 모양을 이미 적었다: *"조건이 성립할 수 없는 검사는 실패하지 않고,
+#    실패하지 않는 검사는 «일하고 있는 것처럼» 보인다."*
+COMPLETED_HEAD = re.compile(r"^##\s+(?:\d+\.\s*)?완료")
+
+
+def task_section_of(line: str) -> "int | None":
+    """그 제목이 여는 구역 번호 — 번호 없는 `## 완료` 는 **3** 으로 읽는다."""
+    m = TASK_SECTION.match(line)
+    if m:
+        return int(m.group(1))
+    return 3 if COMPLETED_HEAD.match(line) else None
 DATE_ITEM = re.compile(r"^\s*[-*]\s+\*\*\d{4}-\d{2}-\d{2}")
 LINK_FULL = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")   # 표시 텍스트 · target
 
@@ -1138,9 +1152,9 @@ def _live_queue_numbers(lines: list[str]) -> set[str]:
     live: set[str] = set()
     sec = 0
     for line in lines:
-        m = TASK_SECTION.match(line)
-        if m:
-            sec = int(m.group(1))
+        s = task_section_of(line)
+        if s is not None:
+            sec = s
             continue
         if line.startswith("## "):
             sec = 0
@@ -1212,9 +1226,9 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
-        m = TASK_SECTION.match(line)
-        if m:
-            sec = int(m.group(1))
+        s = task_section_of(line)
+        if s is not None:
+            sec = s
             continue
         if sec in (1, 2):
             dead = sorted({n for n in QUEUE_REF.findall(line) if n not in live}, key=int)

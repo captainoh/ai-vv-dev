@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-15
 status: draft
-implements: [DD-RM-05, DD-RM-06]
+implements: [DD-RM-05, DD-RM-06, DD-RM-10]
 source:
   - documents/SDD/rule_monitoring/04_relation.md
   - documents/change_contract.common.yaml

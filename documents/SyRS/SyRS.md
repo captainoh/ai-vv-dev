@@ -209,6 +209,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-15** | **적용 단계를 선택적으로 건너뛸 수 있다** | `-SkipMcp` 로 MCP 단계만 제외해도 나머지가 완료 |
 | **SR-16** | **자동화할 수 없는 잔여 작업을 사용자에게 알린다** | 종료 시 수동 단계 목록 출력 |
 | **SR-17** | **감시하는 기계 자신이 회귀로 점검된다.** 검사기·hook·생성기를 고칠 때 이전 판정이 그대로인지 기계가 확인한다 | `python -m pytest tests` 전부 통과 · `IT-16`(`tests/mutate.py`) — **뮤테이션을 전부 잡는다** |
+| **SR-18** | **문서를 되쓰는 도구는 파일의 «줄끝» 을 바꾸지 않는다.** `scripts/`·`hooks/` 의 도구가 파일을 기록할 때 `LF` 를 유지한다.<br>🔴 **재는 것은 결과가 아니라 «원인» 이다** — 출력 줄끝을 재면 파일을 만드는 **경로마다** 시험이 필요해 새 경로가 안 덮인다. 그래서 `write_text(` 사용 자체를 금지한다.<br>**`tests/` 는 대상 밖이다** — fixture 는 임시 저장소에만 쓰고 버려진다 | `scripts/`·`hooks/` 소스 전수에서 `write_text(` **0건** · `IT-19` 통과.<br>**같은 결함이 3회 났다** — 부트스트랩 중복 주입(2026-08-05) · 거짓 STALE(08-06) · 기준선 CRLF(08-09) |
 
 > **SR-14 는 SR-10 과 다르다.** SR-10 은 **스크립트** 하드코딩을 막고,
 > SR-14 는 **선언 파일**(`profiles/`)을 막는다. 선언에 절대경로를 적는 순간
@@ -283,7 +284,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | 대역 | 상태 | 이행물 |
 |---|:-:|---|
 | **SR-01~09** 배포·적용 | 🟢 | `install/install.ps1` · `bootstrap_profile.ps1` |
-| **SR-10~17** 품질 | 🟢 | 두 배포기의 `-Validate` · `pytest tests` · `IT-16` |
+| **SR-10~18** 품질 | 🟢 | 두 배포기의 `-Validate` · `pytest tests` · `IT-16`·**`IT-19`** |
 | **SR-20~28** `boundary` | 🟢 | *"하지 않는 것"* — 지켜지고 있다 |
 | **SR-50~51** 문서 작성규칙 | 🟡 | `documents/documentation_system/` · [Guide/doc_migration](../Guide/doc_migration.md).<br>**적용은 4개 프로젝트에 됐으나 「추가 결정」을 세어 본 적이 없다** — 검증을 아직 돌리지 않았다 |
 | **SR-52** 추적 가능성 | 🟡 | `검사 L2`(상위 링크) · 체계 §4.9 · [`OCD`](../OCD/OCD.md) `OC-0004`.<br>**끊긴 자리를 실제로 찾은 사례가 1건**(2026-08-09 · `SR-50`) — **전수로 재 본 적은 없다** |

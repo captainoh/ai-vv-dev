@@ -2,7 +2,7 @@
 type: sdd
 updated: 2026-08-14
 status: reviewed
-implements: [SR-17, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-38,
+implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-38,
              SR-39, SR-40, SR-41, SR-42]
 ---
 
@@ -46,6 +46,7 @@ implements: [SR-17, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-3
 | `SR-41` 환기의 «이행» | **§3.8** | `session_close_notice.py` — `H7`(`Stop` · `H3` 과 문턱 독립) |
 | `SR-17` 회귀 점검 | **§9** | `tests/` · `mutate.py` (2026-08-17 신설) |
 | `SR-42` 사슬 대조 | **§10** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
+| `SR-18` 줄끝 | **§11** | `write_bytes` 규칙 · `tests/test_eol_write.py` (2026-08-17 신설) |
 | **요구 대응 없음 — 도구** | **§helper** | helper — `normalize_frontmatter.py` · `relink_docs.py` |
 
 > **이 표가 없으면 설계가 «없는 것처럼» 보인다.** 머리글의 상위 링크는 `SR-30~32` 를
@@ -59,7 +60,7 @@ implements: [SR-17, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-3
 > **위 절 번호가 어느 파일인지는 §7 대응표가 알려 준다.**
 >
 > **설계 항목 ID 는 «절 제목» 에 있다**(체계 §4.2.5) — 이 설계의 접두는 `RM` 이고
-> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-09`** 이다. **가리켜지는 절만** 갖는다.
+> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-10`** 이다. **가리켜지는 절만** 갖는다.
 
 ---
 
@@ -82,6 +83,7 @@ documents/SDD/
     ├─ 06_helper.md          §helper         helper 도구 — 고치는 쪽 (감시의 짝)
     ├─ 07_tests.md           §9              회귀 시험 — 감시 기계를 감시한다
     ├─ 08_chain.md           §10             사슬 대조 — 선언과 계산값을 맞댄다
+    ├─ 09_eol.md             §11             줄끝 — 도구가 파일을 되쓸 때
     ├─ 98_glossary.md        용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
@@ -102,6 +104,7 @@ documents/SDD/
 | §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [06_helper](rule_monitoring/06_helper.md) |
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [07_tests](rule_monitoring/07_tests.md) |
 | §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 | [08_chain](rule_monitoring/08_chain.md) |
+| §11 | 줄끝 — 원인을 재는 선택 · 실사고 3회 | [09_eol](rule_monitoring/09_eol.md) |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다(체계 §4.7.1).

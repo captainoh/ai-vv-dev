@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 191 | 2026-08-17 | [줄끝을 요구로 올렸다](completed_181_210/entry_2026-08-17_eol_requirement.md) | — |
 | 190 | 2026-08-17 | [이행표를 기계가 읽는다](completed_181_210/entry_2026-08-17_mapping_table_parse.md) | — |
 | 189 | 2026-08-17 | [배포 층 사슬을 이었다](completed_181_210/entry_2026-08-17_deploy_chain.md) | — |
 | 188 | 2026-08-17 | [frontmatter 목록의 여러 줄 표기](completed_181_210/entry_2026-08-17_multiline_fm_list.md) | — |

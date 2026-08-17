@@ -597,6 +597,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-17 (11차)** — **`검사 D14` 신설**([Phase 106](feature_task/phase_106.md)).
+  본문의 `이 문서 vX.Y` 와 `Changelog/` 파일을 맞댄다 — **한 방향만**(본문 → 파일).
+  **첫 실행이 짝 문서의 «예시» 를 잡았다** — 펜스 안 가짜 판(`v3.2`)이라 `in_fence` 로 건너뛴다.
+  오늘 새 검사 다섯 중 **셋**이 첫 실행에서 그 종류의 오탐을 냈다(`D11`·`D12`·`D14`).
+
 - **2026-08-17 (10차)** — **`검사 D13` 신설**([Phase 104](feature_task/phase_104.md)).
   시험의 선언(`verifies`·「요구」 칸)과 사슬 계산값을 맞댄다 — 저장소 단위 · 경고 + 래칫.
   **곁가지로 `fm_list()` 를 신설했다** — frontmatter 의 여러 줄 목록에서 뒷줄을 잃어

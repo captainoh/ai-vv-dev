@@ -1716,6 +1716,43 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+# ── D14 판 번호 ↔ 변경로그 (체계 §4.1) ──────────────────────────────
+SELF_VER = re.compile(r"이 문서 v(\d+\.\d+)")
+LOG_VER = re.compile(r"_v(\d+\.\d+)[_.]")
+
+
+def check_version_entries(root: Path, docs_dir: Path) -> list[Finding]:
+    """D14 본문이 쓴 «판 번호» 에 변경로그가 없다 (체계 §4.1 · 2026-08-17).
+
+    🔴 방향은 하나다 — «본문 → 파일» 만 본다. 반대(*"파일은 있는데 본문에 판이 없다"*)는
+       정상이다: 모든 변경이 본문에 판을 남기지는 않는다.
+    🔴 `Changelog/` 폴더가 없는 계열은 조용하다 — 그쪽은 한 파일(`CHANGELOG.md`)에 모은다.
+       판 번호를 안 쓰는 저장소에서도 조용하다(집합이 비면 차집합도 빈다).
+
+    실측(2026-08-17): `v8.77`·`v8.79` 가 규격 본문에만 있고 파일이 없었다 —
+    **작다고 느낀 「한 구절 추가」에서 빠졌다.**
+    """
+    out: list[Finding] = []
+    for folder in sorted({p.parent for p in docs_dir.rglob("Changelog") if p.is_dir()}):
+        logs = {m.group(1) for f in (folder / "Changelog").glob("*.md")
+                if (m := LOG_VER.search(f.name))}
+        seen: dict = {}
+        for f in sorted(folder.glob("*.md")):
+            doc = load(f, root)
+            for n, line in enumerate(doc.lines, 1):
+                if doc.in_fence[n - 1]:
+                    continue          # 🔴 코드 펜스 안은 «예시» 다 — 짝 문서의 가짜 판(`v3.2`)이 걸렸다
+                for ver in SELF_VER.findall(line):
+                    seen.setdefault(ver, f"{doc.rel}:{n}")
+        for ver, where in sorted(seen.items()):
+            if ver not in logs:
+                out.append(Finding("D14", where.split(":")[0], int(where.split(":")[-1]),
+                                   f"판 `v{ver}` 을 본문이 쓰는데 변경로그가 없다",
+                                   "그 판이 «무엇을 왜» 바꿨는지는 변경로그만이 갖는다 — "
+                                   "`Changelog/change_log_<날짜>_v<판>_<slug>.md` 를 만든다"))
+    return out
+
+
 def check_code_registry(root: Path) -> list[Finding]:
     """D3 — 이 검사기가 내는 코드가 «전수 목록» 에서 빠졌다.
 
@@ -2440,6 +2477,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_project_task(root, docs_dir, th)
     findings += check_design_ids(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
+    findings += check_version_entries(root, docs_dir)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -2448,7 +2486,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2477,6 +2515,7 @@ CODE_DESC = {
     "D11": "설계 항목 ID 가 없거나 둘이다",
     "D12": "계열별 필수 행이 머리글 표에 없다",
     "D13": "시험의 선언과 사슬 계산값이 어긋난다",
+    "D14": "본문이 쓴 판 번호에 변경로그가 없다",
 }
 
 

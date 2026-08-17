@@ -1597,6 +1597,52 @@ class TestChainSeries(Base):
         self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])
 
 
+class TestVersionEntries(unittest.TestCase):
+    """`D14` 본문이 쓴 판 번호에 변경로그가 없다 (2026-08-17).
+
+    🔴 실측에서 `v8.77`·`v8.79` 가 규격 본문에만 있었다 — **「한 구절 추가」에서 빠졌다.**
+    """
+
+    FM = "---\ntype: {k}\nupdated: 2026-08-17\nstatus: reviewed\n---\n\n"
+    BODY = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- x\n"
+
+    def build(self, r, body: str, logs=()):
+        d = r.root / "documents/spec"
+        (d / "Changelog").mkdir(parents=True, exist_ok=True)
+        (d / "01_rule.md").write_text(self.FM.format(k="rule_file") + body + self.BODY,
+                                      encoding="utf-8")
+        for name in logs:
+            (d / "Changelog" / name).write_text(
+                self.FM.format(k="changelog_entry") + "# x\n\n" + self.BODY, encoding="utf-8")
+        return codes(C.check_version_entries(r.root, r.root / "documents"))
+
+    def test_missing_entry_is_caught(self):
+        with TempRepo() as r:
+            self.assertIn("D14", self.build(r, "규격을 고쳤다(이 문서 v9.1).\n"))
+
+    def test_present_entry_is_silent(self):
+        with TempRepo() as r:
+            found = self.build(r, "규격을 고쳤다(이 문서 v9.1).\n",
+                               logs=("change_log_2026-08-17_v9.1_x.md",))
+            self.assertNotIn("D14", found)
+
+    def test_example_inside_a_fence_is_ignored(self):
+        """🔴 짝 문서의 «예시» 가 걸렸다 — 코드 펜스 안은 판이 아니다(실측 1건)."""
+        body = "````markdown\n> **확정일**: 2026-07-27(**이 문서 v3.2**)\n````\n\n"
+        with TempRepo() as r:
+            self.assertNotIn("D14", self.build(r, body))
+
+    def test_no_changelog_folder_is_silent(self):
+        """한 파일(`CHANGELOG.md`)에 모으는 계열은 대상이 아니다."""
+        with TempRepo() as r:
+            d = r.root / "documents/plain"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "01_rule.md").write_text(self.FM.format(k="rule_file")
+                                          + "규격(이 문서 v9.9).\n" + self.BODY, encoding="utf-8")
+            self.assertNotIn("D14", codes(
+                C.check_version_entries(r.root, r.root / "documents")))
+
+
 class TestChainConsistency(unittest.TestCase):
     """`D13` 시험의 «선언» 과 사슬 «계산값» (`SR-42` · `SDD` §10 · v8.78).
 

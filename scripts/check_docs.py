@@ -1479,6 +1479,55 @@ CODE_REGISTRIES = (
 CELL_CODE = re.compile(r"[EFWLDR]\d+")
 
 
+DESIGN_ID = re.compile(r"\bDD-[A-Z][A-Z0-9]*-\d+\b")
+DESIGN_TYPES = ("sdd", "sdd_top")
+
+
+def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
+    """D11 — 설계 항목 ID 가 «있는가» · «유일한가» (체계 §4.2.5 · `ADR-DS-0014`).
+
+    🔴 저장소 «단위» 다 — `D10` 과 갈라 둔 이유가 이것이다. 저쪽은 값을 열어 보지 않고
+       계열만 보므로 파일 하나로 판정되지만, 이 검사는 **상대 설계 문서를 읽어야** 한다
+       (`SDD` §2 의 「한 파일만 봐서 판정할 수 있는가」).
+
+    🔴 ID 는 «절 제목» 에서만 거둔다 — 본문에 언급된 것은 부여가 아니다.
+       거짓 «음성» 은 나올 수 있어도 거짓 «양성» 은 드문 방향으로 잡았다(`D3` 와 같은 방침).
+
+    ID 가 하나도 없는 저장소에서는 두 갈래가 모두 조용하다 — 아직 도입하지 않은 것이
+    결함은 아니다(체계 §0.1 「손댈 때 함께」).
+    """
+    where: dict[str, list[str]] = {}
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        kind = (doc.frontmatter.get("type") or "").strip()
+        # 🔴 `type` 만으로는 못 거둔다 — «폴더가 된 설계» 의 절 파일은 `type: rule_file` 이고
+        #    ID 는 그쪽 절 제목에 붙는다(실측: `DD-RM-01`~`07` 이 전부 그 자리다).
+        #    그래서 «설계 폴더 안인가» 를 함께 본다. 폴더 이름은 체계가 고정한다(§1.1).
+        if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
+            continue
+        for n, line in enumerate(doc.lines, 1):
+            if line.startswith("#"):
+                for did in DESIGN_ID.findall(line):
+                    where.setdefault(did, []).append(f"{doc.rel}:{n}")
+    out: list[Finding] = []
+    for did, places in sorted(where.items()):
+        if len(places) > 1:
+            out.append(Finding("D11", places[0], 1,
+                               f"설계 항목 ID {did} 가 {len(places)}곳에 있다 — "
+                               f"{' · '.join(places[1:])}",
+                               "한 설계 문서 안에서 유일하다 (체계 §4.2.5)"))
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        raw = (doc.frontmatter.get("implements") or "").strip().strip("[]")
+        for item in (x.strip() for x in raw.split(",")):
+            if item.startswith("DD-") and item not in where:
+                out.append(Finding("D11", doc.rel, 1,
+                                   f"implements 가 «없는» 설계 항목 {item} 을 가리킨다",
+                                   "그 설계 문서의 절 제목에 ID 를 붙이거나 값을 고친다 "
+                                   "(체계 §4.2.5)"))
+    return out
+
+
 def check_code_registry(root: Path) -> list[Finding]:
     """D3 — 이 검사기가 내는 코드가 «전수 목록» 에서 빠졌다.
 
@@ -1842,11 +1891,9 @@ CHAIN_SERIES = {
     "syrs":         (("OC-", "MRS-"),      "`OCD` 시나리오 (없으면 `MRS`)"),
     "sdd":          (("SR-",),             "`SyRS` 요구"),
     "sdd_top":      (("SR-",),             "`SyRS` 요구"),
-    # 🔴 «허용만» 넣은 자리다 (v8.74 · 3단). `DD-` 가 정본 표기이고 `SDD` 는 **과도기** 다 —
-    #    아직 ID 가 없는 설계를 절 번호로 가리키는 표기(체계 §4.2.5).
-    #    실물이 붙기 «전에» `SDD` 를 빼면 `feature_plan` 6건이 그 자리에서 붉어진다.
-    #    좁히는 것은 5단이며 `Project_Task` 예정 58 이 갖는다.
-    "feature_plan": (("DD-", "SDD"),       "설계 항목 — `DD-<약칭>-NN` (과도기 `SDD/<설계> §N`)"),
+    # 🔴 과도기 `SDD` 를 «뺐다» (v8.74 · 5단) — 실물 10건이 붙은 뒤에 좁혔다.
+    #    되돌릴 때는 `"SDD"` 를 다시 넣는다. 순서를 뒤집으면 `feature_plan` 6건이 그 자리에서 운다.
+    "feature_plan": (("DD-",),             "설계 항목 — `DD-<약칭>-NN`"),
     "test":         (("Implementation/",), "구현 — `Implementation/<Unit>/<Feature>`"),
 }
 
@@ -2155,6 +2202,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
+    findings += check_design_ids(root, docs_dir)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -2163,7 +2211,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2189,6 +2237,7 @@ CODE_DESC = {
     "D6": "닫힌 예정 번호를 가리킨다",
     "D8": "Implementation 에 완료 보고가 있다",
     "D10": "implements 가 사슬 규격과 어긋난다",
+    "D11": "설계 항목 ID 가 없거나 둘이다",
 }
 
 

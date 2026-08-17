@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-08-17
-status: draft
+status: reviewed
 ---
 
-## Phase 104 — 설계 항목 ID 규격 🟡 (2026-08-17 · 체계 v8.74 예정)
+## Phase 104 — 설계 항목 ID 규격 🟢 (2026-08-17 · 체계 v8.74)
 
 | 항목 | 내용 |
 |------|------|

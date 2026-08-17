@@ -1537,14 +1537,15 @@ class TestChainSeries(Base):
                            rel="documents/Implementation/a/b/feature_plan.md")
         self.assertNotIn("D10", found)
 
-    def test_transitional_section_form_is_still_allowed(self):
-        """🔴 «허용만» 넣은 3단의 자리다 — 실물이 붙기 전에 좁히면 6건이 붉어진다.
+    def test_transitional_section_form_is_no_longer_allowed(self):
+        """5단에서 좁혔다 (v8.74) — 실물 10건이 붙은 «뒤» 다.
 
-        좁히는 것은 5단이다(`Project_Task` 예정 58). 그때 이 시험이 뒤집힌다.
+        🔴 이 시험은 3단에서 «통과» 를 주장하다 5단에서 뒤집혔다.
+           순서를 뒤집으면(좁히기를 먼저) `feature_plan` 6건이 그 자리에서 운다.
         """
         found = self.chain("feature_plan", "[SDD/rule_monitoring_design §2]",
                            rel="documents/Implementation/a/b/feature_plan.md")
-        self.assertNotIn("D10", found)
+        self.assertIn("D10", found)
 
     def test_sdd_pointing_at_a_design_is_caught(self):
         """🔴 «위» 로 한 칸이 아니라 옆을 가리킨 경우 — 설계가 설계를 가리켰다."""
@@ -1571,3 +1572,59 @@ class TestChainSeries(Base):
 
     def test_sdd_top_lifecycle_is_update(self):
         self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])
+
+
+class TestDesignItemIds(unittest.TestCase):
+    """`D11` — 설계 항목 ID 가 «있는가» · «유일한가» (체계 §4.2.5 · v8.74).
+
+    🔴 저장소 «단위» 라 `run_one` 이 아니라 폴더를 짓고 부른다 — 상대 설계 문서를 읽어야
+       판정된다. `D10` 과 갈라 둔 근거가 이것이다.
+    """
+
+    FM = "---\ntype: {k}\nupdated: 2026-08-17\nstatus: reviewed\n{extra}---\n\n"
+    HIST = "\n## 변경이력\n\n- x\n"
+
+    def run_ids(self, design: str, plan_implements: str,
+                design_type: str = "sdd", design_rel: str = "documents/SDD/x_design.md"):
+        with TempRepo() as r:
+            d = r.root / design_rel
+            d.parent.mkdir(parents=True, exist_ok=True)
+            d.write_text(self.FM.format(k=design_type, extra="") + "# 설계\n\n" + design + self.HIST,
+                         encoding="utf-8")
+            f = r.root / "documents/Implementation/a/b/feature_plan.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(k="feature_plan", extra=f"implements: {plan_implements}\n")
+                         + "# 계획\n\n| 항목 | 내용 |\n|---|---|\n| 상위 | x |\n" + self.HIST,
+                         encoding="utf-8")
+            return codes(C.check_design_ids(r.root, r.root / "documents"))
+
+    def test_missing_id_is_caught(self):
+        """가리켰는데 그 설계에 없다 — 베낀 값이 이렇게 드러난다."""
+        self.assertIn("D11", self.run_ids("## 2. 무엇 (DD-XX-01)\n", "[DD-XX-99]"))
+
+    def test_present_id_is_clean(self):
+        self.assertNotIn("D11", self.run_ids("## 2. 무엇 (DD-XX-01)\n", "[DD-XX-01]"))
+
+    def test_duplicate_id_is_caught(self):
+        """한 설계 안에서 유일하다 — 둘이면 어느 쪽을 가리킨 것인지 알 수 없다."""
+        design = "## 2. 무엇 (DD-XX-01)\n\n## 3. 다른 것 (DD-XX-01)\n"
+        self.assertIn("D11", self.run_ids(design, "[DD-XX-01]"))
+
+    def test_id_in_body_is_not_an_assignment(self):
+        """🔴 «절 제목» 에서만 거둔다 — 본문에 적은 것은 부여가 아니다."""
+        design = "## 2. 무엇\n\n`DD-XX-01` 을 여기서 설명만 한다.\n"
+        self.assertIn("D11", self.run_ids(design, "[DD-XX-01]"))
+
+    def test_section_file_in_the_design_folder_counts(self):
+        """«폴더가 된 설계» 의 절 파일은 `type: rule_file` 이고 ID 는 그쪽에 붙는다.
+
+        실측(2026-08-17): `DD-RM-01`~`07` 이 전부 그 자리라, `type` 만 보면 7건이 전건 오탐이었다.
+        """
+        found = self.run_ids("## 2. 무엇 (DD-RM-01)\n", "[DD-RM-01]",
+                             design_type="rule_file",
+                             design_rel="documents/SDD/rule_monitoring/02_overview.md")
+        self.assertNotIn("D11", found)
+
+    def test_no_ids_at_all_is_silent(self):
+        """아직 도입하지 않은 저장소에서 조용하다 — 소급하지 않는다(체계 §0.1)."""
+        self.assertNotIn("D11", self.run_ids("## 2. 무엇\n", "[SR-01]"))

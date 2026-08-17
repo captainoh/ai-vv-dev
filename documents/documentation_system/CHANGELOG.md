@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-17 | `v8.74` | [설계 항목 ID `DD-<약칭>-NN`](Changelog/change_log_2026-08-17_v8.74_design_item_ids.md) | 체계 §4.2.5 · §4.1.1 · 짝 문서 · `check_docs.py` · `ADR-DS-0014` |
 | 2026-08-17 | `v8.73` | [`sdd_top` 신설 · 형태를 «머리글 행» 으로](Changelog/change_log_2026-08-17_v8.73_sdd_top_form.md) | 체계 §3.3.1 · §3.13.1 · §4.2.0 · §4.2.4 · §4.2.5 · §5.2 · 짝 문서 · `check_docs.py` |
 | 2026-08-17 | `v8.72` | [`implements` 는 «바로 위» 를 가리킨다](Changelog/change_log_2026-08-17_v8.72_implements_one_step_up.md) | 체계 §4.2 · **§4.2.5 신설** · `templates.md` |
 | 2026-08-17 | `v8.71` | [항목 파일에 「경위」 행을 두고 검사를 그 자리로 옮겼다](Changelog/change_log_2026-08-17_v8.71_completed_entry_trace.md) | 체계 §3.12.2 · §4.6(`D9` 신설 · `W13` 확장) · `templates.md` |

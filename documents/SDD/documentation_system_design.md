@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-08-09
+updated: 2026-08-17
 status: draft
 source:
   - documents/documentation_system/README.md
@@ -105,7 +105,7 @@ source:
 | 작업(보조축) | 어느 작업의 산물인가 | `Works/<issue>/` |
 | 의도 | 독자가 왜 읽는가 | `Reference/`·`Guide/` |
 
-**채택 범위는 프로젝트 유형이 정한다** — 제품형 전면 · Unit형 부분 · 도구형 부분.
+**채택 범위는 프로젝트 유형이 정한다** — 제품형 전면 · module형 부분 · 도구형 부분.
 판별 순서와 유형별 표는 [`01_scope.md`](../documentation_system/01_scope.md) §1.1 이 갖는다.
 
 **좁히는 것은 «채택 범위» 이지 «형식» 이 아니다.**

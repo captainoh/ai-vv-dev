@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-16
+updated: 2026-08-17
 status: reviewed
 ---
 
@@ -139,7 +139,7 @@ documents/Integration_Test/                  통합 시험 계획 · 결과(박�
 documents/Works/<issue>/                     비기능 작업 (도구·문서·리팩토링)
 documents/Decisions/                         왜 그렇게 정했나 (박제 — 현재 코드와 다를 수 있다)
 documents/Analysis/ · Reference/ · Guide/    분석(박제) · 조회용 · 절차서
-<unit>/documents/…                           흡수된 하위 Unit 은 자기 아래에 같은 구조
+<module>/documents/…                         흡수한 module 은 자기 아래에 같은 구조
 
 규칙: 찾지 말고 위 경로를 직접 연다. 문서는 지도이고 코드가 영토다 —
       함수명·설정값·명령은 반드시 코드에서 재확인한다.

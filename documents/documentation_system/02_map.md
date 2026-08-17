@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-16
+updated: 2026-08-17
 status: reviewed
 ---
 
@@ -44,7 +44,7 @@ documents/
 │       ├─ feature_plan.md             [갱신] 계획·결정 — Feature 생애 동안  🔴
 │       ├─ feature_task.md             [누적] 진척 진입점 — Phase 색인은 «생성물» (§3.12.3)
 │       └─ feature_task/phase_NN.md    [갱신→박제] Phase 하나 · 닫히면 굳는다 (§3.12.3)
-├─ Integration_Test/                   (6) 통합 시험      도구형·Unit형도 (§3.6.1)
+├─ Integration_Test/                   (6) 통합 시험      도구형·module형도 (§3.6.1)
 │   ├─ Integration_Test.md             [갱신] 계획
 │   └─ results/YYYY-MM-DD.md           [박제] 회차 결과
 │

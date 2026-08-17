@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-16
+updated: 2026-08-17
 status: reviewed
 ---
 
@@ -84,7 +84,7 @@ status: reviewed
 | 항목 | 값 |
 |------|-----|
 | 경로 | **제품형** `documents/SDD/SDD_Top.md` (+ `sub/SDD_<Unit>.md`) · 수명주기 **갱신** |
-| 경로 | **도구형** `SDD/<설계 이름>.md` — 기본 단층 · **Unit형** `sub/SDD_<Unit>.md` — 기본 1개<br>둘 다 커지면 **체계 §1.1 조건 2 의 순서**를 따른다(v7.14)<br>**도구형도 설계가 여럿이면 `SDD_Top.md` 를 더한다** — 분량이 아니라 **진입점** 때문이다(§3.3.1 기준 2 · v8.36) |
+| 경로 | **도구형** `SDD/<설계 이름>.md` — 기본 단층 · **module형** `sub/SDD_<Unit>.md` — 기본 1개<br>둘 다 커지면 **체계 §1.1 조건 2 의 순서**를 따른다(v7.14)<br>**도구형도 설계가 여럿이면 `SDD_Top.md` 를 더한다** — 분량이 아니라 **진입점** 때문이다(§3.3.1 기준 2 · v8.36) |
 
 **«버린 대안과 그때의 맥락» 은 여기 쓰지 않는다.** SDD 는 갱신형이라 설계가 바뀌면 본문이
 덮어써지고, 그러면 그것들이 **함께 지워진다** → `Decisions/` 에 두고 **링크만** 건다.
@@ -168,7 +168,7 @@ SDD/
 | | `SDD_sub` | `feature_plan` |
 |---|---|---|
 | 답하는 것 | 이 Unit 이 **무엇으로 이루어져 있나** | 이 Feature 를 **어떤 순서로 만드나** |
-| 담는 것 | 모듈 구조 · 인터페이스 · 데이터 모델 | 작업 목록 · 구현 중 결정 · 검증 방법 |
+| 담는 것 | **내부 구조** · 인터페이스 · 데이터 모델 | 작업 목록 · 구현 중 결정 · 검증 방법 |
 | **시간** | **없다** — *"지금 이렇다"* | **있다** — *"먼저 · 다음 · 그 뒤에"* |
 | 한 줄 | **구조** | **순서와 판단** |
 
@@ -240,8 +240,8 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 | 개선 범위 | 문서 |
 |-----------|------|
-| 모듈 **내부** 최적화 | `feature_plan.md` 갱신만 |
-| **모듈 경계·인터페이스** 변경 | + `SDD` 갱신 + **ADR 신설**(왜 바꿨나) |
+| 코드 단위 **내부** 최적화 | `feature_plan.md` 갱신만 |
+| **코드 단위 경계·인터페이스** 변경 | + `SDD` 갱신 + **ADR 신설**(왜 바꿨나) |
 | 새 요구에서 출발 | + `MRS` 항목 추가 |
 
 > **작성예시**: [Feature 구현 계획 — 갱신형](../documentation_system/templates.md#34-implementation-plan)
@@ -293,7 +293,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
         ↓
 2. 접점이 무엇을 가로지르나?
    ├─ 제품의 여러 Unit ─────────────▶ <product>/documents/Integration_Test/
-   ├─ 한 Unit 안에 닫힘 ────────────▶ <unit>/documents/Integration_Test/   (Unit형)
+   ├─ 한 Unit 안에 닫힘 ────────────▶ <module>/documents/Integration_Test/ (module형)
    └─ 도구의 여러 부분 ─────────────▶ <tool>/documents/Integration_Test/    (도구형)
 ```
 

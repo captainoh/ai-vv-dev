@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-14
+updated: 2026-08-17
 status: draft
 source:
   - documents/SDD/skill_layer_design.md
@@ -33,7 +33,7 @@ source:
 
 | 스킬 | 무엇을 하나 |
 |---|---|
-| `subtree-absorb` | 저장소를 하위 Unit 으로 **흡수·되돌리기**(push-back) |
+| `subtree-absorb` | 저장소를 하위 module 로 **흡수·되돌리기**(push-back) |
 | `wiki-compile` | `Dev_Wiki` 상위 층(Pass B) 유지 |
 | `wiki-consult` | 그 아카이브를 **읽기 전용**으로 조회 |
 
@@ -109,6 +109,9 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-08-17** — **`subtree-absorb` 를 `module형` 으로**(체계 `v8.70` · [Phase 03](feature_task/phase_03.md)).
+  이 skill 을 부르는 순간이 **module 이 태어나는 순간**이라, 옛 이름을 두면 실물이 계속 그 이름으로 태어난다.
 
 - **2026-08-09** — 최초 작성. **고친 기록을 담을 자리가 없다**는 진단으로 열었다.
 

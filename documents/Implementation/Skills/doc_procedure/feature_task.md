@@ -39,6 +39,7 @@ status: draft
 | 11 | [두 skill 검사 표에 `W13` 🟢 (2026-08-16)](feature_task/phase_11.md) | 🟢 |
 | 12 | [두 skill 검사 표에 `F5`·`W14` 🟢 (2026-08-16)](feature_task/phase_12.md) | 🟢 |
 | 13 | [새 문서는 새 `type` 으로 🟢 (2026-08-16)](feature_task/phase_13.md) | 🟢 |
+| 14 | [`doc-place`·`doc-work` 의 유형 이름을 `module형` 으로 🟢 (2026-08-17)](feature_task/phase_14.md) | 🟢 |
 
 ## 관찰 기록
 

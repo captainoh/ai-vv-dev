@@ -65,6 +65,11 @@ source:
 
 ## 변경이력
 
+- **2026-08-17 (2차)** — **`Unit` 과 `module` 을 축으로 갈랐다**(`v8.70` · [Phase 100](feature_task/phase_100.md)).
+  축 1은 제품 구조(`Unit`), 축 2는 저장소 형태(`module`)다. **한 대상이 둘 다일 수 있어** 낱말을 합치지 않았다.
+  🔴 **한글 「모듈」이 세입자였다** — 코드 구조 뜻으로 7곳에 있어 「코드 단위」로 비웠다.
+  앞 문서화는 조율형 [`unit_module_split`](../../Works/unit_module_split/work_plan.md) 이 갖는다.
+
 - **2026-08-17** — **진입점은 `moc`, 짝 문서는 `template`**(`v8.69` · [Phase 99](feature_task/phase_99.md)).
   앞 문서화는 조율형 [`type_moc_template`](../../Works/type_moc_template/work_plan.md) 이 갖는다 — 코드·실물이 남았다.
   **자리 없는 문서 셋**이 이웃 값을 빌려 쓰고 있었다(진입점 둘 `guide`·`decision` · 짝 문서 `guide`).

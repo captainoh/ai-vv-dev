@@ -22,6 +22,7 @@ status: draft
 |--:|---|:--:|
 | 1 | [자리를 열었다 ✅ (2026-08-09)](feature_task/phase_01.md) | 🟢 |
 | 2 | [현재 구조와 엔진 경계를 적었다 ✅ (2026-08-14)](feature_task/phase_02.md) | 🟢 |
+| 3 | [`subtree-absorb` 의 프로파일 이름을 `module형` 으로 🟢 (2026-08-17)](feature_task/phase_03.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

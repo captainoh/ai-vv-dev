@@ -56,6 +56,7 @@ status: draft
 | 97 | [이행 노트 갱신 · 같은 축 중복 금지 🟢 (2026-08-16)](feature_task/phase_97.md) | 🟢 |
 | 98 | [이행 노트 마감 · `Implementation` 폴더 허용 🟢 (2026-08-16)](feature_task/phase_98.md) | 🟢 |
 | 99 | [진입점은 `moc`, 짝 문서는 `template` 🟢 (2026-08-17 · 체계 v8.69)](feature_task/phase_99.md) | 🟢 |
+| 100 | [`Unit` 과 `module` 을 축으로 갈랐다 🟢 (2026-08-17 · 체계 v8.70)](feature_task/phase_100.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

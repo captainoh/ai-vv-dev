@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-01
 status: draft
-implements: [DD-TM-01]
+implements: [DD-TM-01, DD-TM-03]
 source:
   - documents/SDD/typed_manifest_design.md
   - install/install.ps1

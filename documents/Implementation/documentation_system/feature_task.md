@@ -62,6 +62,7 @@ status: draft
 | 103 | [`sdd_top` 신설 · 「형태」 행 규격 🟢 (2026-08-17 · 체계 v8.73)](feature_task/phase_103.md) | ⬜ |
 | 104 | [설계 항목 ID 규격 🟢 (2026-08-17 · 체계 v8.74)](feature_task/phase_104.md) | ⬜ |
 | 105 | [필수 행 규격을 재기 «전에» 고친다 🟢 (2026-08-17)](feature_task/phase_105.md) | ⬜ |
+| 106 | [이행표를 규격으로 승격한다 🟢 (2026-08-17)](feature_task/phase_106.md) | ⬜ |
 
 ## 앞으로 — 사건 구동
 

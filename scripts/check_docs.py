@@ -1581,38 +1581,92 @@ def fm_list(doc: Doc, key: str) -> list:
     return [x.strip() for x in raw.split(",") if x.strip()]
 
 
-def _entry_reqs(root: Path, docs_dir: Path, rel: str) -> set:
-    """절 파일이 속한 설계 «진입점» 의 요구 — 절 파일은 `implements` 를 갖지 않는다.
+MAP_CELLS = re.compile(r"^\|([^|]*)\|([^|]*)\|")     # 이행표 행 — 요구 칸 · 절 칸
+SEC_REF = re.compile(r"§(\d+(?:\.\d+)*)")            # `§3.9` 의 번호
+HEAD_SEC = re.compile(r"^#{1,4}\s+§?(\d+(?:\.\d+)*)\.?\s")   # `## 5. …` · `# §10 — …`
 
-    `SDD/rule_monitoring/04_relation.md` 의 진입점은 `SDD/rule_monitoring_design.md` 다
-    (폴더 이름 + `_design`). 못 찾으면 빈 집합이고, 그때 `D13` 은 조용하다.
+
+def _mapping_table(doc: Doc) -> dict:
+    """이행표를 읽는다 — 요구 → 절 번호 (체계 §3.3.2).
+
+    첫 칸에서 `SR-NN`, 둘째 칸에서 `§N` 을 뽑아 곱한다. 「미충족」 행은 절이 없어 빈다.
+    🔴 서식이 규격이 된 근거가 여기 있다 — 변형이 오면 매핑이 «조용히» 빈다.
     """
-    parts = rel.split("/")
-    if len(parts) < 4 or parts[1] != "SDD":
-        return set()
-    entry = docs_dir / "SDD" / f"{parts[2]}_design.md"
-    if not entry.is_file():
-        return set()
-    return {x for x in fm_list(load(entry, root), "implements") if REQ_ID.fullmatch(x)}
+    out: dict = {}
+    for line in doc.lines:
+        m = MAP_CELLS.match(line)
+        if not m:
+            continue
+        reqs = REQ_ID.findall(m.group(1))
+        if not reqs:
+            continue
+        secs = set(SEC_REF.findall(m.group(2)))
+        for r in reqs:
+            out.setdefault(r, set()).update(secs)
+    return out
+
+
+def _section_ids(root: Path, docs_dir: Path, entry_rel: str) -> dict:
+    """절 번호 → 항목 ID — 진입점과 «그 폴더» 의 절 파일을 함께 본다."""
+    stem = entry_rel.split("/")[-1][:-3]
+    folder = stem[:-len("_design")] if stem.endswith("_design") else stem
+    files = [docs_dir.parent / entry_rel]
+    sub = docs_dir / "SDD" / folder
+    if sub.is_dir():
+        files += sorted(sub.glob("*.md"))
+    out: dict = {}
+    for f in files:
+        if not f.is_file():
+            continue
+        for line in load(f, root).lines:
+            if not line.startswith("#"):
+                continue
+            ids = DESIGN_ID.findall(line)
+            m = HEAD_SEC.match(line)
+            if ids and m:
+                out.setdefault(m.group(1), set()).update(ids)
+    return out
+
+
+def _fold(sec: str, table: dict) -> set:
+    """접두 접기 — `§13.4` 는 ID 가 붙은 «상위 절» 로 올려 본다(체계 §3.3.2)."""
+    parts = sec.split(".")
+    while parts:
+        hit = table.get(".".join(parts))
+        if hit:
+            return hit
+        parts.pop()
+    return set()
 
 
 def _chain_up(root: Path, docs_dir: Path) -> dict:
-    """구현 경로 → 요구 — `feature_plan` → `sdd` 를 «한 칸씩» 거꾸로 탄다."""
+    """구현 경로 → 요구 — `feature_plan` → `sdd` 를 «한 칸씩» 거꾸로 탄다.
+
+    🔴 계산값의 입도는 «이행표» 가 정한다(체계 §3.3.2 · v8.79) — 그 표가 요구를 절에 배정하고
+       절 제목의 ID 가 그 절을 항목으로 만든다. 표가 없으면 **문서 단위로 물러선다** —
+       넓지만 살아 있다(조용해지는 것보다 낫다).
+    """
     item_to_req: dict = {}                       # DD-XX-NN → {SR-..}
     path_to_items: dict = {}                     # Implementation/<Unit>/<Feature> → {DD-..}
     for f in docs_dir.rglob("*.md"):
         doc = load(f, root)
         kind = (doc.frontmatter.get("type") or "").strip()
         items = fm_list(doc, "implements")
-        # 🔴 「폴더가 된 설계」의 절 파일은 `type: rule_file` 이고 ID 는 그쪽 절 제목에 있다
-        #    (`D11` 과 같은 함정 · 2026-08-17). 그래서 «설계 폴더 안인가» 를 함께 본다.
-        if kind in ("sdd", "sdd_top") or "SDD" in doc.rel.split("/"):
-            heads = "\n".join(l for l in doc.lines if l.startswith("#"))
+        if kind in ("sdd", "sdd_top"):
             reqs = {x for x in items if REQ_ID.fullmatch(x)}
-            if not reqs:                          # 절 파일은 진입점의 요구를 물려받는다
-                reqs = _entry_reqs(root, docs_dir, doc.rel)
-            for did in DESIGN_ID.findall(heads):
-                item_to_req.setdefault(did, set()).update(reqs)
+            sec_ids = _section_ids(root, docs_dir, doc.rel)
+            table = _mapping_table(doc)
+            if table:                             # 절 단위 — 이행표가 배정한다
+                for r, secs in table.items():
+                    if r not in reqs:
+                        continue                  # 그 설계가 받지 않은 요구는 세지 않는다
+                    for sec in secs:
+                        for did in _fold(sec, sec_ids):
+                            item_to_req.setdefault(did, set()).add(r)
+            else:                                 # 문서 단위 — fallback
+                for dids in sec_ids.values():
+                    for did in dids:
+                        item_to_req.setdefault(did, set()).update(reqs)
         if kind == "feature_plan":
             key = "/".join(doc.rel.split("/")[1:-1])          # documents/ 를 뗀다
             path_to_items.setdefault(key, set()).update(

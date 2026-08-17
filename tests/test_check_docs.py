@@ -1654,6 +1654,75 @@ class TestChainConsistency(unittest.TestCase):
             found = self.build(r, verifies="[SR-01]", it_reqs="SR-01·SR-07")
             self.assertIn("D13", found)
 
+    def test_mapping_table_sets_the_granularity(self):
+        """계산값의 입도는 «이행표» 가 정한다 (체계 §3.3.2 · v8.79).
+
+        🔴 표가 없으면 한 설계의 모든 항목이 그 문서의 요구 «전체» 를 물려받아
+           `DD-XX-01` 과 `DD-XX-02` 가 같은 집합이 된다 — 놓치는 방향이다.
+        """
+        with TempRepo() as r:
+            f = r.root / "documents/SDD/x_design.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(k="sdd", extra="implements: [SR-01, SR-02]\n")
+                         + "# 설계\n\n## 0. 이행표\n\n| 요구 | 절 | 이행물 |\n|---|---|---|\n"
+                           "| `SR-01` 하나 | **§2** | x |\n"
+                           "| `SR-02` 둘 | **§3.4** | y |\n\n"
+                           "## 2. 첫째 (DD-XX-01)\n\n## 3. 둘째 (DD-XX-02)\n\n" + self.BODY,
+                         encoding="utf-8")
+            g = r.root / "documents/Implementation/a/b/feature_plan.md"
+            g.parent.mkdir(parents=True, exist_ok=True)
+            g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-01]\n")
+                         + self.BODY, encoding="utf-8")
+            up = C._chain_up(r.root, r.root / "documents")
+            self.assertEqual({"SR-01"}, up.get("Implementation/a/b"))
+
+    def test_subsection_folds_into_the_id_bearing_section(self):
+        """접두 접기 — `§3.4` 는 ID 가 붙은 `§3` 으로 올려 본다."""
+        with TempRepo() as r:
+            f = r.root / "documents/SDD/x_design.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(k="sdd", extra="implements: [SR-02]\n")
+                         + "# 설계\n\n## 0. 이행표\n\n| 요구 | 절 | 이행물 |\n|---|---|---|\n"
+                           "| `SR-02` 둘 | **§3.4** | y |\n\n"
+                           "## 3. 셋째 (DD-XX-02)\n\n" + self.BODY, encoding="utf-8")
+            g = r.root / "documents/Implementation/a/b/feature_plan.md"
+            g.parent.mkdir(parents=True, exist_ok=True)
+            g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-02]\n")
+                         + self.BODY, encoding="utf-8")
+            up = C._chain_up(r.root, r.root / "documents")
+            self.assertEqual({"SR-02"}, up.get("Implementation/a/b"))
+
+    def test_unmet_row_gives_no_requirement(self):
+        """「미충족」 행은 절이 없다 — 계산값에 들어가지 않는다."""
+        with TempRepo() as r:
+            f = r.root / "documents/SDD/x_design.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(k="sdd", extra="implements: [SR-01, SR-09]\n")
+                         + "# 설계\n\n## 0. 이행표\n\n| 요구 | 절 | 이행물 |\n|---|---|---|\n"
+                           "| `SR-01` 하나 | **§2** | x |\n"
+                           "| `SR-09` 아홉 | **절이 없다** — 미충족 | — |\n\n"
+                           "## 2. 첫째 (DD-XX-01)\n\n" + self.BODY, encoding="utf-8")
+            g = r.root / "documents/Implementation/a/b/feature_plan.md"
+            g.parent.mkdir(parents=True, exist_ok=True)
+            g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-01]\n")
+                         + self.BODY, encoding="utf-8")
+            up = C._chain_up(r.root, r.root / "documents")
+            self.assertEqual({"SR-01"}, up.get("Implementation/a/b"))
+
+    def test_no_table_falls_back_to_document_scope(self):
+        """🔴 fallback 을 «조용» 으로 두지 않는다 — 넓지만 살아 있다."""
+        with TempRepo() as r:
+            f = r.root / "documents/SDD/x_design.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(k="sdd", extra="implements: [SR-01, SR-02]\n")
+                         + "# 설계\n\n## 2. 첫째 (DD-XX-01)\n\n" + self.BODY, encoding="utf-8")
+            g = r.root / "documents/Implementation/a/b/feature_plan.md"
+            g.parent.mkdir(parents=True, exist_ok=True)
+            g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-01]\n")
+                         + self.BODY, encoding="utf-8")
+            up = C._chain_up(r.root, r.root / "documents")
+            self.assertEqual({"SR-01", "SR-02"}, up.get("Implementation/a/b"))
+
     def test_multiline_list_is_read_whole(self):
         """🔴 여러 줄 목록의 뒷줄을 잃으면 이 검사가 조용해진다(실측 7건 중 2건만 읽혔다)."""
         with TempRepo() as r:

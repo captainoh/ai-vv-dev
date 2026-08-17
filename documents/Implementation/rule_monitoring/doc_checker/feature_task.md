@@ -60,4 +60,5 @@ status: draft
 | 102 | [설계 항목 ID 를 받고 존재·유일성을 잰다 🟡 (2026-08-17)](feature_task/phase_102.md) | ⬜ |
 | 103 | [`검사 D12` 계열별 필수 행 🟢 (2026-08-17)](feature_task/phase_103.md) | ⬜ |
 | 104 | [`검사 D13` 사슬 대조 🟢 (2026-08-17)](feature_task/phase_104.md) | ⬜ |
+| 105 | [이행표 파서 · `D13` 입도를 절 단위로 🟢 (2026-08-17)](feature_task/phase_105.md) | ⬜ |
 

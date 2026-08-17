@@ -166,7 +166,7 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 
 ---
 
-## 4. 타입형 manifest 스키마
+## 4. 타입형 manifest 스키마 (DD-TM-03)
 
 > **canonical = 실제 `manifest.yaml`** (본 블록은 그 요약·동기본, rev.8 시점 실코드 반영). 세부는 repo `manifest.yaml`를 따른다.
 

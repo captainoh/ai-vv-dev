@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-15
+updated: 2026-08-17
 status: reviewed
 source:
   - hooks/hooks.json
@@ -440,7 +440,7 @@ check_tables     표 칸 수 · 고아 행           E1 · W1
 check_links      상대 링크가 살아 있나         E3
 check_ambiguous  모호 폭 문자                 W2
 check_frontmatter                            F1~F4 · W3 · L3
-check_type_status  type × status            F5   ← 옛 type 값은 건너뛴다
+check_type_status  type × status            F5   ← 옛 값 집합이 비어 지금은 전부 판정한다
 check_zones      최상위 구역(머리글·이력·용어)  W14  ← 래칫
 check_placement  type ↔ 폴더                  L1
 check_filename_type 파일명 ↔ type           L4   ← walkthrough 는 Works/ 안만
@@ -458,7 +458,7 @@ name_finding     파일명이 영문인가             W10
 
 **`L4` 만 폴더 조건을 갖는다** — 계획서·진척 계열 이름은 어디서든 보지만
 `walkthrough.md` 는 **`Works/` 안에서만** 본다. `Implementation/` 아래는 `L1` 이
-`{plan, log}` 만 허용해 **두 검사가 서로 반대를 요구하기 때문**이다(§9).
+그 폴더의 값만 허용해 **두 검사가 서로 반대를 요구하기 때문**이다(§9).
 
 **`W10` 만 예외처럼 보인다** — 저장소를 훑지만 판정은 파일 하나로 끝나므로 여기 있다.
 **«저장소를 훑는 것»과 «저장소 단위인 것»은 다르다** — 가르는 기준은 «대조가 필요한가» 다.
@@ -800,7 +800,7 @@ Implementation/**/feature_task/ 를 찾는다
 | **`D4` 의 손잡이** | 같은 스크립트를 손잡이만 바꿔 다시 쓰면 이름이 이미 있어 침묵한다 |
 | **읽었는가** | 기계가 못 본다(요구 SR-28) — 그 자리는 skill 과 경로가 맡는다 |
 | **감시 문구를 문서에 적기** | 그 문서가 감시 대상 안으로 들어온다 — 인용이 실물로 오인될 수 있다 |
-| 🔴 **두 검사가 서로 반대를 요구** | 「못 본다」가 아니라 **「보는데 답이 충돌한다」**다.<br>`Implementation/` 아래 `walkthrough.md` — `L1` 은 `{plan, log}` 만 받고 `L4` 는 `report` 를 요구한다.<br>**어느 값을 넣어도 하나가 걸린다**(실측 `triangle_game` 9건). 그래서 `L4` 를 `Works/` 로 좁혔다 |
+| 🔴 **두 검사가 서로 반대를 요구** | 「못 본다」가 아니라 **「보는데 답이 충돌한다」**다.<br>`Implementation/` 아래 `walkthrough.md` — `L1` 은 그 폴더의 값(`feature_plan`·`feature_task`·`phase` 등)만 받고 `L4` 는 `walkthrough` 를 요구한다.<br>**어느 값을 넣어도 하나가 걸린다**(실측 `triangle_game` 9건). 그래서 `L4` 를 `Works/` 로 좁혔고, **그 자리 자체는 `D8` 이 금지한다**(체계 §3.7.3) |
 
 **사각지대를 아는 것이 이 층을 읽는 값의 절반이다.** 경보의 부재는 결함의 부재가 아니다.
 

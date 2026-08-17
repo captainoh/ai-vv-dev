@@ -1,6 +1,6 @@
 ---
-type: guide
-updated: 2026-08-16
+type: template
+updated: 2026-08-17
 status: reviewed
 source:
   - documents/documentation_system/03_documents.md
@@ -618,11 +618,10 @@ status: draft
 
 **완료 보고(`walkthrough.md`) — 박제**
 
-> **`type` 은 `report` 다** — 2026-08-14 까지 이 예시가 `plan` 이었고,
-> 그것을 따라 하루에 **6건**이 같은 값으로 만들어졌다.
-> `plan` 은 체계 §4.2.2 가 *"`status: closed` 로 갱신/박제를 가른다"* 고 정의한 값인데,
-> walkthrough 는 **처음부터 박제**라 그 가름이 필요 없다.
-> 지금은 **검사 `L4`** 가 이 자리를 본다.
+> **`type` 은 `walkthrough` 다**(체계 §4.2.0 · 체계 v8.58 — `report` 는 체계 v8.68 에 **회수됐다**).
+> 2026-08-14 까지 이 예시가 `plan` 이었고 그것을 따라 하루에 **6건**이 같은 값으로 만들어졌다.
+> 겸직하던 그 값과 달리 walkthrough 는 **처음부터 박제**라 `status` 로 가를 것이 없다.
+> 지금은 **검사 `L4`** 가 이 자리를 본다 — 이름이 값을 잠근다.
 
 ````markdown
 ---
@@ -1016,9 +1015,12 @@ RLS 정책을 뷰에서 테이블로 내렸다 · 마이그레이션 3건 · 로
 
 ### 진입점 `README.md` — 문서맵
 
+> **`type` 은 `moc` 이다**(체계 §4.2.0 · v8.69) — 폴더의 지도이지 절차서가 아니다.
+> 규칙 파일은 `rule_file`, 이 짝 문서 자신은 **`template`** 이다.
+
 ````markdown
 ---
-type: guide
+type: moc
 updated: 2026-07-27
 status: reviewed
 ---

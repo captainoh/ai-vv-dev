@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-08-16
+updated: 2026-08-17
 status: reviewed
 ---
 
@@ -12,6 +12,8 @@ status: reviewed
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
+
+- **2026-08-17 (174차)** **진입점·짝 문서에 `type` 을 맞췄다** — 자리 없던 문서 셋에 값을 줬다(`v8.69`): 진입점 둘 `moc` · 짝 문서 **`template` 신설** · 검사기 `L1` 예외와 `L4` 이름을 **함께** 열었다 — 🔴 **새 값을 둘 만들려다 하나로 줄였다**(`L1` 에 `README.md`+`moc` 예외가 이미 있었다) · 박제→갱신 전환이 `W5`·`W6` 를 깨웠다(볼드는 고치고 폭은 래칫) · 시험 **377** → [경위](../Works/type_moc_template/walkthrough.md)
 
 - **2026-08-16 (173차)** **되돌리는 결함 하나** — `normalize_frontmatter.py` 가 `type` 을 **폴더로 유도**해 회수된 값을 계속 만들고 있었다 — 🔴 **한 번 돌리면 732건이 옛 값으로 되돌아간다** · 이름이 정하게 다시 썼다(**모르면 `None`**) · `hook H3` → `doc-trace` 가 찾았다 → [경위](../Implementation/rule_monitoring/helpers/feature_task/phase_04.md)
 

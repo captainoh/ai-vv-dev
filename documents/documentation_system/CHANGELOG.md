@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-17 | `v8.69` | [진입점은 `moc`, 짝 문서는 `template`](Changelog/change_log_2026-08-17_v8.69_type_moc_template.md) | 체계 §4.2.0 · §4.2.2 · §4.2.4 · §5.2 · §3.14 · `templates.md` |
 | 2026-08-16 | `v8.68` | [새 `type` 을 실물에 붙이고 옛 값을 회수했다](Changelog/change_log_2026-08-16_v8.68_type_attachment.md) | 5루트 문서 **732건** · 체계 §4.2.0·§4.2.2 · `check_docs.py` · `doc-work` |
 | 2026-08-16 | `v8.67` | [`type`·`status` 규격을 코드가 받게 했다](Changelog/change_log_2026-08-16_v8.67_type_status_enforcement.md) | 체계 §4.2.0 · §4.2.1 · §4.6 · `check_docs.py` 외 3개 · skill 둘 · `SDD §2.3` |
 | 2026-08-16 | `v8.66` | [완료 «분리 방식» 을 검사가 보게 했다](Changelog/change_log_2026-08-16_v8.66_split_checks.md) | 체계 §3.12.2 · §4.6 · `check_docs.py` · `gen_module_task.py` · skill 둘 |

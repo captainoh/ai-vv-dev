@@ -348,6 +348,7 @@ source: [lib/core/]
 |------|------|
 | **상위** | [SyRS](../SyRS/SyRS.md) — 사슬은 **머리글 표**에 적는다(체계 §4.9 (2)) |
 | **형태** | **사슬형** — 큰 설계를 `sub/` 로 쪼갰다(체계 §3.3.1 기준 1) |
+| **ID 접두** | **`SYNC`** — 이 설계의 항목은 `DD-SYNC-NN` (체계 §4.2.5) |
 
 ## 1. 전체 구조
 ```text
@@ -371,7 +372,11 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 |------|------|
 | `upsert` 멱등성 | 같은 id 로 여러 번 호출해도 결과가 같다 |
 
-## 4. 주요 결정
+## 4. 재시도 상한 (DD-SYNC-02)
+**절 제목 끝에 ID 를 적는다** — 구현·시험이 이 항목을 가리킨다(체계 §4.2.5).
+**가리켜지는 항목만** 부여한다 — 절마다 붙이면 낡는다.
+
+## 5. 주요 결정
 | 항목 | 결정 | 근거 |
 |------|------|------|
 | 저장 계층 | 로컬 SQLite | [ADR-0007](../Decisions/0007_local_sqlite.md) |
@@ -386,7 +391,7 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 type: feature_plan
 updated: 2026-07-27
 status: reviewed
-implements: [SDD_Sync §2]
+implements: [DD-SYNC-02]
 source: [lib/core/sync/retry_policy.dart]
 ---
 
@@ -395,6 +400,8 @@ source: [lib/core/sync/retry_policy.dart]
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SDD_Sync](../SDD/sub/SDD_Sync.md) |
+> **`implements` 는 «항목», `상위` 는 «문서» 다**(체계 §4.2.5).
+> 아직 ID 가 없는 설계라면 **과도기 표기**로 `[SDD_Sync §2]` 처럼 절을 가리킨다.
 
 ## 1. 세부기능 구현 계획
 | # | 작업 | 산출물 |

@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-17 | `v8.78` | [frontmatter 목록은 여러 줄에 걸쳐도 된다](Changelog/change_log_2026-08-17_v8.78_multiline_fm_list.md) | 체계 §4.2 · 짝 문서 |
 | 2026-08-17 | `v8.76` | [특수 용도 ID 를 만들지 않는다](Changelog/change_log_2026-08-17_v8.76_no_special_ids.md) | 체계 §4.2.5 — 두 줄 |
 | 2026-08-17 | `v8.75` | [요구를 넓히지 않고 신설한다 · 구체적으로 적는다](Changelog/change_log_2026-08-17_v8.75_requirement_granularity.md) | 체계 **§3.2.2 신설** · §4.2.5(머리글 표로 옮기지 않는다) |
 | 2026-08-17 | `v8.74` | [설계 항목 ID `DD-<약칭>-NN`](Changelog/change_log_2026-08-17_v8.74_design_item_ids.md) | 체계 §4.2.5 · §4.1.1 · 짝 문서 · `check_docs.py` · `ADR-DS-0014` |

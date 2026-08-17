@@ -54,4 +54,6 @@ status: draft
 | 96 | [옛 `type` 값 넷을 회수한다 🟢 (2026-08-16)](feature_task/phase_96.md) | 🟢 |
 | 97 | [`template` 값을 받고, 자리는 열고 이름은 잠근다 🟢 (2026-08-17)](feature_task/phase_97.md) | 🟢 |
 | 98 | [완료 절을 «번호 없이도» 읽는다 🟢 (2026-08-17)](feature_task/phase_98.md) | 🟢 |
+| 99 | [`D5` 를 「경위」 행으로 · 검사 셋 🟢 (2026-08-17)](feature_task/phase_99.md) | 🟢 |
+| 100 | [생성기가 「경위」 를 옮기고 항목 수를 센다 🟢 (2026-08-17)](feature_task/phase_100.md) | 🟢 |
 

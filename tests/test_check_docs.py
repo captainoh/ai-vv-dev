@@ -1314,6 +1314,49 @@ class TestNewTypeValues(Base):
                 self.assertNotIn("L1", found)
 
 
+class TestEntryFileChecks(unittest.TestCase):
+    """항목 파일 계열 — `D5` 「경위」 행 · `D9` 색인 대조 (체계 §3.12.2 · 2026-08-17)."""
+
+    ENTRY = ("---\ntype: completed_entry\nupdated: 2026-08-17\nstatus: reviewed\n---\n\n"
+             "# 2026-08-17 — 무엇\n\n| 항목 | 내용 |\n|---|---|\n"
+             "| **구간** | [초기](../completed_000_early.md) |\n{trace}"
+             "| **성격** | 그때의 사실이다 |\n")
+
+    INDEX = ("---\ntype: completed\nupdated: 2026-08-17\nstatus: reviewed\n---\n\n"
+             "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n")
+    ROW = "| 2026-08-17 | [무엇](completed_000_early/entry_2026-08-17_x.md) |\n"
+
+    def codes(self, trace: str, in_index: bool = True) -> set:
+        with TempRepo() as r:
+            docs = r.root / "documents"
+            sec = docs / "Project_Task" / "completed_000_early"
+            sec.mkdir(parents=True)
+            (sec.parent / "completed_000_early.md").write_text(
+                self.INDEX + (self.ROW if in_index else ""), encoding="utf-8")
+            (sec / "entry_2026-08-17_x.md").write_text(
+                self.ENTRY.format(trace=trace), encoding="utf-8")
+            return ({f.code for f in C._completed_archive(r.root, docs, C.Thresholds())}
+                    | {f.code for f in C.check_entry_index(r.root, docs)})
+
+    def test_missing_trace_row(self):
+        self.assertIn("D5", self.codes(""))
+
+    def test_trace_row_passes(self):
+        self.assertNotIn("D5", self.codes("| **경위** | [w](../../Works/a/walkthrough.md) |\n"))
+
+    def test_none_is_allowed(self):
+        """🔴 «없음 + 이유» 를 허용한다 — 빈 칸은 «안 적었다» 와 구별되지 않는다."""
+        self.assertNotIn("D5", self.codes("| **경위** | 없음 — 그때 폴더를 안 만들었다 |\n"))
+
+    def test_product_only_link_fails(self):
+        self.assertIn("D5", self.codes("| **경위** | [산출물](../../Reference/x.md) |\n"))
+
+    def test_d9_missing_index_row(self):
+        row = "| **경위** | [w](../../Works/a/walkthrough.md) |\n"
+        self.assertIn("D9", self.codes(row, in_index=False))
+        self.assertNotIn("D9", self.codes(row, in_index=True))
+
+
 class TestNumberlessCompleted(Base):
     """`module_task.md` 의 «번호 없는» `## 완료` 를 구역 3 으로 읽는가 (2026-08-17).
 

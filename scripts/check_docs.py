@@ -780,7 +780,13 @@ def check_completed_split(doc: Doc) -> list[Finding]:
         if line.startswith("## "):
             sec = 0                     # 번호 없는 `##` 에서 구역을 닫는다 (W8 과 같다)
             continue
-        if sec == 3 and DATE_ITEM.match(line):
+        if sec != 3:
+            continue
+        # 🔴 모양이 둘이다 — 날짜 «불릿» 과 표 «행». 앞만 보면 표로 바꿔 우회된다.
+        #    색인 표의 행은 반드시 `completed_…` 를 가리키므로 그것으로 가른다.
+        table_item = (line.startswith("|") and LINK.search(line)
+                      and "completed_" not in line)
+        if DATE_ITEM.match(line) or table_item:
             return [Finding("W13", doc.rel, i,
                             "완료 구역을 진입점에 두었다 — 나누지 않았다",
                             f"§3 은 «색인 표» 다 — 항목은 `{doc.path.stem}/completed_<구간>/`"
@@ -1324,6 +1330,76 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
                 out.append(Finding("W8", rel, i,
                                    f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
                                    "세부는 링크한 문서가 갖는다 (§3.12.1 — 링크 URL 은 세지 않는다)"))
+    out += _entry_files(root, docs_dir)
+    return out
+
+
+TRACE_ROW = re.compile(r"^\|\s*\**경위\**\s*\|(.*)\|")     # 항목 파일 머리글의 「경위」 행
+NONE_MARK = ("없음", "없다")
+
+
+def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
+    """D5 — «항목 파일» 은 머리글 「경위」 행을 본다 (체계 §3.12.2 · 2026-08-17).
+
+    🔴 인라인 갈래를 «끄지 않는다» — 옛 형태는 규격이 그대로라 소급 이행이 0 이다.
+       위 순회가 날짜 불릿을 보고, 이 순회가 항목 파일을 본다.
+
+    🔴 이 갈래가 없으면 D5 는 폴더형에서 통째로 조용해진다 — 항목이 파일이 되면
+       「날짜 불릿」이라는 «모양» 이 사라지기 때문이다(실측: 폴더형 0 · 인라인 1).
+       근거를 «모양» 이 아니라 규격이 정한 «자리» 로 옮겼다.
+    """
+    out: list[Finding] = []
+    for path in project_task_files(docs_dir):
+        if not path.name.startswith("entry_"):
+            continue
+        rel = str(path.relative_to(root)).replace("\\", "/")
+        doc = load(path, root)
+        row = None
+        for line in doc.lines[:HEAD_TABLE_SCAN]:
+            m = TRACE_ROW.match(line)
+            if m:
+                row = m.group(1)
+                break
+        if row is None:
+            out.append(Finding("D5", rel, 1, "항목 파일에 「경위」 행이 없다",
+                               "머리글 표에 한 행을 둔다 — 작업 문서·변경이력·ADR·Analysis"
+                               " (체계 §3.12.2)"))
+        elif not (_has_trace(row) or any(n in row for n in NONE_MARK)):
+            out.append(Finding("D5", rel, 1,
+                               "「경위」 행이 경위를 가리키지 않는다 — 산출물만 링크됐다",
+                               "못 찾으면 «없음 + 이유» 로 적는다 — 빈 칸은 «안 적었다» 와"
+                               " 구별되지 않는다 (체계 §3.12.2)"))
+    return out
+
+
+def check_entry_index(root: Path, docs_dir: Path) -> list[Finding]:
+    """D9 — 항목 파일이 «구간 색인» 에 없다 (체계 §3.12.2 · 2026-08-17).
+
+    🔴 방향이 「아카이브 → 색인」이다. 반대로 «색인이 비었나» 를 물으면
+       완료 0건인 정상 상태와 구별되지 않아 새 프로젝트마다 뜬다.
+       그래서 «파일이 있는데 줄이 없나» 만 본다 — 오탐이 원리적으로 0 이다.
+    """
+    out: list[Finding] = []
+    for folder in TASK_DIRS:
+        d = docs_dir / folder
+        if not d.is_dir():
+            continue
+        for sec in sorted(x for x in d.glob("completed_*") if x.is_dir()):
+            entries = sorted(sec.glob("entry_*.md"))
+            if not entries:
+                continue
+            index = sec.with_name(sec.name + ".md")
+            rel_sec = str(sec.relative_to(root)).replace("\\", "/")
+            if not index.is_file():
+                out.append(Finding("D9", rel_sec, 0, "구간 색인이 없다",
+                                   "폴더 «옆» 에 `completed_<구간>.md` 를 둔다 (체계 §3.12.2)"))
+                continue
+            text = index.read_text(encoding="utf-8", errors="replace")
+            for e in entries:
+                if e.name not in text:
+                    out.append(Finding("D9", str(e.relative_to(root)).replace("\\", "/"), 1,
+                                       "구간 색인에 이 항목이 없다",
+                                       "색인 표에 한 줄을 더한다 — 색인에 없으면 «없는 것과 같다»"))
     return out
 
 
@@ -2002,6 +2078,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_section_refs(doc, root, docs)
         findings += check_circle_emphasis(doc)
     findings += check_closed_issues(root, docs_dir)
+    findings += check_entry_index(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
     findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
@@ -2014,7 +2091,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2026,6 +2103,7 @@ CODE_DESC = {
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
     "W12": "완료 구간이 찼다 — 다음 구간을 연다",
     "W13": "완료 구역을 진입점에 두었다 — 나누지 않았다",
+    "D9": "항목 파일이 구간 색인에 없다",
     "W14": "최상위 구역이 빠졌다 (머리글 표 · 변경이력 · 용어 요약표)",
     "W10": "파일명·폴더명이 영문이 아니다",
     "W11": "진행 중인데 그 작업이 끝나 있다",

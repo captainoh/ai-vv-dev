@@ -997,6 +997,7 @@ modules: [backend]
 | 항목 | 내용 |
 |------|------|
 | **구간** | [151~180차](../completed_151_180.md) |
+| **경위** | [walkthrough](../../../Works/quizzes_table/walkthrough.md) |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

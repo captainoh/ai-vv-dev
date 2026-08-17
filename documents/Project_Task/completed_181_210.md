@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 194 | 2026-08-17 | [Unit 층을 두지 않기로 했다](completed_181_210/entry_2026-08-17_unit_layer_closed.md) | — |
 | 193 | 2026-08-17 | [판 번호와 변경로그를 맞댄다](completed_181_210/entry_2026-08-17_version_entry_check.md) | — |
 | 192 | 2026-08-17 | [helper 도구를 사슬에 넣었다](completed_181_210/entry_2026-08-17_helper_chain.md) | — |
 | 191 | 2026-08-17 | [줄끝을 요구로 올렸다](completed_181_210/entry_2026-08-17_eol_requirement.md) | — |

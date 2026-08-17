@@ -32,11 +32,19 @@ source:
 > | 자리 | 무엇을 적나 | 예 |
 > |---|---|---|
 > | **머리글 표 `상위`** | **사슬 링크** — 바로 위 «문서» | `SDD_Top` → `SyRS` |
-> | frontmatter **`implements`** | **요구 ID** — 가장 가까운 요구층 | `SDD_Top` → `[SR-NNN]` |
+> | frontmatter **`implements`** | **바로 위 단계의 «항목»** | `SDD_Top` → `[SR-NNN]` |
 >
-> **설계·구현·시험은 `SR` 을 가리킨다. `MRS` 가 아니다** — 사이에 `SyRS` 가 있다.
-> 2026-08-05 이전 예시는 `SyRS` 가 없던 시절의 것이라 `MRS` 직결로 적혀 있었다.
-> **`MRS` 를 그대로 쓰면 사슬이 한 칸 건너뛴다.**
+> **층마다 가리키는 대상이 다르다** — 전수는 [체계 §4.2.5](04_format.md) 가 갖는다.
+>
+> | 이 문서 | `implements` |
+> |---|---|
+> | `OCD` → `MRS` 항목 · `SyRS` → `OCD` 시나리오 | `[MRS-003]` · `[OC-0001]` |
+> | **`SDD` → 요구** | `[SR-02]` |
+> | **`feature_plan` → 설계 항목** | `[SDD §3.2]` — 설계층은 ID 가 없어 **절 번호**다 |
+> | **`test` → 구현** | `[Implementation/Sync/RetryPolicy]` — 경로가 곧 이름이다 |
+>
+> **종전에는 셋 다 `SR` 을 직접 가리켰다**(«가장 가까운 요구층»).
+> 그러면 *"이 설계가 어느 구현으로 갔나"* 를 적을 자리가 없다 — `v8.72` 가 사슬로 바꿨다.
 
 ---
 
@@ -259,7 +267,7 @@ implements: [MRS-001, MRS-003]
 type: syrs
 updated: 2026-07-27
 status: reviewed
-implements: [MRS-003]
+implements: [OC-0001]
 source: [lib/core/sync/]
 ---
 
@@ -372,7 +380,7 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 type: feature_plan
 updated: 2026-07-27
 status: reviewed
-implements: [SR-02]
+implements: [SDD_Sync §2]
 source: [lib/core/sync/retry_policy.dart]
 ---
 
@@ -426,7 +434,6 @@ type: feature_task
 updated: 2026-07-27
 status: draft
 status_impl: in_progress      # not_started | in_progress | done_verified
-implements: [SR-02]
 ---
 
 # 진척 — Sync Queue · 재시도 정책
@@ -483,6 +490,7 @@ status: closed
 type: test
 updated: 2026-07-27
 status: reviewed
+implements: [Implementation/Sync/RetryPolicy]
 verifies: [SR-01, SR-03]
 ---
 
@@ -514,6 +522,7 @@ verifies: [SR-01, SR-03]
 type: test_result
 updated: 2026-07-27
 status: reviewed
+implements: [Implementation/Sync/RetryPolicy]
 verifies: [SR-01, SR-03]
 verdict: partial              # pass | fail | partial
 ---

@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-17 | `v8.72` | [`implements` 는 «바로 위» 를 가리킨다](Changelog/change_log_2026-08-17_v8.72_implements_one_step_up.md) | 체계 §4.2 · **§4.2.5 신설** · `templates.md` |
 | 2026-08-17 | `v8.71` | [항목 파일에 「경위」 행을 두고 검사를 그 자리로 옮겼다](Changelog/change_log_2026-08-17_v8.71_completed_entry_trace.md) | 체계 §3.12.2 · §4.6(`D9` 신설 · `W13` 확장) · `templates.md` |
 | 2026-08-17 | `v8.70` | [`Unit` 과 `module` 을 축으로 갈랐다](Changelog/change_log_2026-08-17_v8.70_unit_module_split.md) | 체계 §0 · §1.1 · §1.2 · §1.3 · §2 · §3.0 · §3.3.1 · §3.4 · §3.6.1 · §3.7.1 · §4.5.5 · §4.9 · §4.10 · 부록 A · 용어 · `templates.md` |
 | 2026-08-17 | `v8.69` | [진입점은 `moc`, 짝 문서는 `template`](Changelog/change_log_2026-08-17_v8.69_type_moc_template.md) | 체계 §4.2.0 · §4.2.2 · §4.2.4 · §5.2 · §3.14 · `templates.md` |

@@ -1717,7 +1717,8 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 # ── D14 판 번호 ↔ 변경로그 (체계 §4.1) ──────────────────────────────
-SELF_VER = re.compile(r"이 문서 v(\d+\.\d+)")
+BODY_VER = re.compile(r"이 문서 v(\d+\.\d+)")   # 🔴 옛 `SELF_VERSION`(2026-08-02 제거)과
+                                                 #    헷갈리지 않게 이름을 달리했다
 LOG_VER = re.compile(r"_v(\d+\.\d+)[_.]")
 
 
@@ -1742,7 +1743,7 @@ def check_version_entries(root: Path, docs_dir: Path) -> list[Finding]:
             for n, line in enumerate(doc.lines, 1):
                 if doc.in_fence[n - 1]:
                     continue          # 🔴 코드 펜스 안은 «예시» 다 — 짝 문서의 가짜 판(`v3.2`)이 걸렸다
-                for ver in SELF_VER.findall(line):
+                for ver in BODY_VER.findall(line):
                     seen.setdefault(ver, f"{doc.rel}:{n}")
         for ver, where in sorted(seen.items()):
             if ver not in logs:

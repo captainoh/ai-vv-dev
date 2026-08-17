@@ -58,4 +58,5 @@ status: draft
 | 100 | [생성기가 「경위」 를 옮기고 항목 수를 센다 🟢 (2026-08-17)](feature_task/phase_100.md) | 🟢 |
 | 101 | [`sdd_top` 을 받고 층별 대조를 켠다 🟢 (2026-08-17)](feature_task/phase_101.md) | ⬜ |
 | 102 | [설계 항목 ID 를 받고 존재·유일성을 잰다 🟡 (2026-08-17)](feature_task/phase_102.md) | ⬜ |
+| 103 | [`검사 D12` 계열별 필수 행 🟢 (2026-08-17)](feature_task/phase_103.md) | ⬜ |
 

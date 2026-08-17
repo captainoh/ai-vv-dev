@@ -1597,6 +1597,66 @@ class TestChainSeries(Base):
         self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])
 
 
+class TestHeaderRows(Base):
+    """`D12` 계열별 «필수 행» (체계 §4.1.1 · v8.77).
+
+    🔴 라벨은 «낱말 포함» 으로 본다 — 실측(2026-08-17)에서 같은 `rule_file` 계열이
+       「이 절의 변경 이력」 **12** · 「변경이력」 **10** 으로 갈려 있었다.
+       완전 일치로 켰다면 한쪽 12건이 전건 오탐이 된다.
+    """
+
+    HIST = "\n## 변경이력\n\n- x\n\n## 용어 요약표\n\n| a | b |\n|---|---|\n| x | y |\n"
+
+    def head(self, *rows: str) -> str:
+        body = "| 항목 | 내용 |\n|---|---|\n"
+        for r in rows:
+            body += f"| **{r}** | x |\n"
+        return body + self.HIST
+
+    def test_missing_row_is_caught(self):
+        found = self.find(self.head("진입점"), rel="documents/x/entry.md",
+                          type_="changelog_entry", status="reviewed")
+        self.assertIn("D12", found)
+
+    def test_all_rows_present_is_silent(self):
+        found = self.find(self.head("대상", "색인", "성격"), rel="documents/x/entry.md",
+                          type_="changelog_entry", status="reviewed")
+        self.assertNotIn("D12", found)
+
+    def test_label_with_a_modifier_counts(self):
+        """「이 절의 변경 이력」도 「변경」 행이다 — 수식어는 정보를 더한다."""
+        head = self.head("진입점", "이 파일", "용어", "이 절의 변경 이력")
+        self.assertNotIn("D12", self.find(head, rel="documents/x/02_y.md",
+                                          type_="rule_file", status="reviewed"))
+
+    def test_id_prefix_is_conditional(self):
+        """🔴 항목 ID 가 «없는» 설계에는 「ID 접두」를 요구하지 않는다.
+
+        조건 없이 걸면 빈 선언을 유도한다 — `ADR-DS-0014` 가 금한다.
+        """
+        found = self.find(self.head("상위"), rel="documents/SDD/x_design.md",
+                          type_="sdd", status="reviewed")
+        self.assertNotIn("D12", found)
+
+    def test_id_prefix_required_once_an_item_exists(self):
+        body = ("| 항목 | 내용 |\n|---|---|\n| **상위** | x |\n"
+                "\n## 2. 무엇 (DD-XX-01)\n" + self.HIST)
+        found = self.find(body, rel="documents/SDD/x_design.md",
+                          type_="sdd", status="reviewed")
+        self.assertIn("D12", found)
+
+    def test_form_row_is_required_for_sdd_top(self):
+        found = self.find(self.head("상위"), rel="documents/SDD/SDD_Top.md",
+                          type_="sdd_top", status="reviewed")
+        self.assertIn("D12", found)
+
+    def test_unlisted_family_is_silent(self):
+        """표에 없는 계열은 조용하다 — 「어느 문서든」으로 넓히지 않았다."""
+        found = self.find(self.head("무엇"), rel="documents/Works/a/work_plan.md",
+                          type_="work_plan", status="draft")
+        self.assertNotIn("D12", found)
+
+
 class TestDesignItemIds(unittest.TestCase):
     """`D11` — 설계 항목 ID 가 «있는가» · «유일한가» (체계 §4.2.5 · v8.74).
 

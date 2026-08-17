@@ -1937,6 +1937,52 @@ def check_chain(doc: Doc) -> list[Finding]:
     return out
 
 
+# ── D12 계열별 필수 행 (체계 §4.1.1) ──────────────────────────────
+# 🔴 이 표는 체계 §4.1.1 의 «계열 표» 를 옮긴 것이다 — 두 곳에 있으므로 드리프트 위험이 있다.
+#    계열을 늘릴 때 «양쪽을 함께» 고친다. 기계 대조는 두지 않았다(지금은 과설계다).
+# 🔴 라벨은 «낱말 포함» 으로 본다 — 「이 절의 변경 이력」도 「변경이력」 행이다(체계 §4.1.1).
+#    실측(2026-08-17): 같은 `rule_file` 에서 두 표기가 12 : 10 으로 갈려 있었다.
+HEADER_ROWS = {
+    "rule_file":       ("진입점", "이 파일", "용어", "변경"),
+    "moc":             ("진입점", "성격"),
+    "glossary":        ("진입점", "성격"),
+    "changelog":       ("진입점", "성격"),
+    "changelog_index": ("진입점", "성격"),
+    "changelog_entry": ("대상", "색인", "성격"),
+    "decision":        ("성격",),
+    "completed":       ("진입점", "성격"),
+    "completed_entry": ("구간", "경위", "성격"),
+    "sdd":             (),                       # 「ID 접두」는 조건부 — 아래
+    "sdd_top":         ("형태",),
+}
+ROW_LABEL = re.compile(r"^\|\s*\**([^|*]{1,20}?)\**\s*\|")
+
+
+def check_header_rows(doc: Doc) -> list[Finding]:
+    """D12 계열별 «필수 행» 이 빠졌다 (체계 §4.1.1).
+
+    🔴 «문서 단위» 다 — 머리글 표만 보므로 파일 하나로 판정된다.
+    🔴 「ID 접두」는 **조건부** 다 — 항목 ID(`DD-`)를 하나라도 부여한 설계에만 걸린다.
+       조건 없이 걸면 항목이 0 인 설계에서 «빈 선언» 을 유도한다(`ADR-DS-0014` 가 금한다).
+    """
+    kind = (doc.frontmatter.get("type") or "").strip()
+    if not kind or kind in LEGACY_TYPE or kind == "stub" or kind not in VALID_TYPE:
+        return []
+    if kind not in HEADER_ROWS:
+        return []
+    head = doc.lines[doc.fm_end + 1:][:HEAD_TABLE_SCAN]
+    labels = [m.group(1).strip() for m in (ROW_LABEL.match(l) for l in head) if m]
+    need = list(HEADER_ROWS[kind])
+    if kind in ("sdd", "sdd_top") and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
+        need.append("ID 접두")                    # 항목을 부여한 설계만
+    missing = [w for w in need if not any(w in x for x in labels)]
+    if not missing:
+        return []
+    return [Finding("D12", doc.rel, doc.fm_end + 1,
+                    f"머리글 표에 「{'」·「'.join(missing)}」 행이 없다",
+                    f"`type: {kind}` 계열의 필수 행이다 (체계 §4.1.1)")]
+
+
 def check_references(doc: Doc) -> list[Finding]:
     """R1 표지 없는 지칭어 (작업 원칙 [29]).
 
@@ -2163,6 +2209,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_zones(doc)
     out += check_upstream(doc)
     out += check_chain(doc)
+    out += check_header_rows(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
     out += check_section_refs(doc, root)
@@ -2197,6 +2244,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
         findings += check_zones(doc)
         findings += check_upstream(doc)
         findings += check_chain(doc)
+        findings += check_header_rows(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
@@ -2216,7 +2264,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2243,6 +2291,7 @@ CODE_DESC = {
     "D8": "Implementation 에 완료 보고가 있다",
     "D10": "implements 가 사슬 규격과 어긋난다",
     "D11": "설계 항목 ID 가 없거나 둘이다",
+    "D12": "계열별 필수 행이 머리글 표에 없다",
 }
 
 

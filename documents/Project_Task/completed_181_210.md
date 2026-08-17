@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 186 | 2026-08-17 | [머리글 필수 행을 재기 시작했다](completed_181_210/entry_2026-08-17_header_row_check.md) | — |
 | 185 | 2026-08-17 | [특수 용도 ID 를 만들지 않는다](completed_181_210/entry_2026-08-17_no_special_ids.md) | — |
 | 184 | 2026-08-17 | [요구를 넓히지 않고 신설한다](completed_181_210/entry_2026-08-17_requirement_granularity.md) | — |
 | 183 | 2026-08-17 | [머리글 표로 옮기지 않기로 했다](completed_181_210/entry_2026-08-17_no_header_table_move.md) | — |

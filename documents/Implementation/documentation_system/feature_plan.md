@@ -65,6 +65,11 @@ source:
 
 ## 변경이력
 
+- **2026-08-17 (6차)** — **필수 행 규격을 재기 «전에» 고쳤다**([Phase 105](feature_task/phase_105.md)).
+  「ID 접두」를 **조건부 필수**로, 라벨을 **낱말 포함** 판정으로 바꿨다(체계 §4.1.1).
+  검사를 먼저 켜면 항목 0 인 설계 3건에서 **빈 선언**을 유도한다(`ADR-DS-0014` 금지).
+  조율: [`header_row_check`](../../Works/header_row_check/work_plan.md)
+
 - **2026-08-17 (5차)** — **설계 항목 ID 규격에 착수했다**([Phase 104](feature_task/phase_104.md) 🟡).
   결정은 [`ADR-DS-0014`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다 — **절 번호를 대체하지 않고 덧붙인다**(`SDD §N` 참조 748건).
   앞 문서화와 실물은 조율형 [`design_item_ids`](../../Works/design_item_ids/work_plan.md) 로 갔다.

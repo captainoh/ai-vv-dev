@@ -19,4 +19,5 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 182 | 2026-08-17 | [설계 절 9개에 변경이력 구역](completed_181_210/entry_2026-08-17_design_changelog_zones.md) | — |
 | 181 | 2026-08-17 | [회귀 시험을 요구로 올렸다](completed_181_210/entry_2026-08-17_regression_test_requirement.md) | — |

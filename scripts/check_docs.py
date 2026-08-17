@@ -1533,6 +1533,135 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+# ── D13 사슬 대조 (SDD §10 · SR-42) ──────────────────────────────
+REQ_ID = re.compile(r"SR-\d+")
+IT_ROW = re.compile(r"^\|\s*\**(IT-\d+)\**\s*\|[^|]*\|([^|]*)\|")
+BOUNDARY_HEAD = re.compile(r"^##+\s+\d+\.\s*`?boundary")
+
+
+def _boundary_reqs(root: Path, docs_dir: Path) -> set:
+    """`boundary` 요구 — 설계·시험이 없는 것이 «정상» 이다 (SDD §10.2)."""
+    out: set = set()
+    f = docs_dir / "SyRS" / "SyRS.md"
+    if not f.is_file():
+        return out
+    inside = False
+    for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("##"):
+            inside = bool(BOUNDARY_HEAD.match(line))
+        elif inside:
+            out |= set(REQ_ID.findall(line))
+    return out
+
+
+def fm_list(doc: Doc, key: str) -> list:
+    """frontmatter 의 «대괄호 목록» 을 읽는다 — 여러 줄에 걸쳐도 이어 붙인다.
+
+    🔴 `doc.frontmatter` 는 «한 줄 = 한 값» 이라 여러 줄 목록에서 **뒷줄을 잃는다**.
+       실측(2026-08-17): `Integration_Test.md` 의 `implements` 7건 중 **2건만** 읽혀
+       `D13` 이 그 때문에 조용했다. 목록을 보는 검사는 이 helper 를 쓴다.
+    """
+    buf, on = [], False
+    for line in doc.lines[:doc.fm_end]:
+        if not on and line.startswith(key + ":"):
+            buf.append(line.split(":", 1)[1]); on = True
+        elif on:
+            if re.match(r"^\S+:", line):
+                break
+            buf.append(line)
+        if on and "]" in buf[-1]:
+            break
+    if not buf:
+        return []
+    raw = " ".join(buf).strip()
+    if "[" in raw:
+        raw = raw[raw.find("[") + 1:]
+    if "]" in raw:
+        raw = raw[:raw.rfind("]")]
+    return [x.strip() for x in raw.split(",") if x.strip()]
+
+
+def _entry_reqs(root: Path, docs_dir: Path, rel: str) -> set:
+    """절 파일이 속한 설계 «진입점» 의 요구 — 절 파일은 `implements` 를 갖지 않는다.
+
+    `SDD/rule_monitoring/04_relation.md` 의 진입점은 `SDD/rule_monitoring_design.md` 다
+    (폴더 이름 + `_design`). 못 찾으면 빈 집합이고, 그때 `D13` 은 조용하다.
+    """
+    parts = rel.split("/")
+    if len(parts) < 4 or parts[1] != "SDD":
+        return set()
+    entry = docs_dir / "SDD" / f"{parts[2]}_design.md"
+    if not entry.is_file():
+        return set()
+    return {x for x in fm_list(load(entry, root), "implements") if REQ_ID.fullmatch(x)}
+
+
+def _chain_up(root: Path, docs_dir: Path) -> dict:
+    """구현 경로 → 요구 — `feature_plan` → `sdd` 를 «한 칸씩» 거꾸로 탄다."""
+    item_to_req: dict = {}                       # DD-XX-NN → {SR-..}
+    path_to_items: dict = {}                     # Implementation/<Unit>/<Feature> → {DD-..}
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        kind = (doc.frontmatter.get("type") or "").strip()
+        items = fm_list(doc, "implements")
+        # 🔴 「폴더가 된 설계」의 절 파일은 `type: rule_file` 이고 ID 는 그쪽 절 제목에 있다
+        #    (`D11` 과 같은 함정 · 2026-08-17). 그래서 «설계 폴더 안인가» 를 함께 본다.
+        if kind in ("sdd", "sdd_top") or "SDD" in doc.rel.split("/"):
+            heads = "\n".join(l for l in doc.lines if l.startswith("#"))
+            reqs = {x for x in items if REQ_ID.fullmatch(x)}
+            if not reqs:                          # 절 파일은 진입점의 요구를 물려받는다
+                reqs = _entry_reqs(root, docs_dir, doc.rel)
+            for did in DESIGN_ID.findall(heads):
+                item_to_req.setdefault(did, set()).update(reqs)
+        if kind == "feature_plan":
+            key = "/".join(doc.rel.split("/")[1:-1])          # documents/ 를 뗀다
+            path_to_items.setdefault(key, set()).update(
+                x for x in items if x.startswith("DD-"))
+    out: dict = {}
+    for path, items in path_to_items.items():
+        reqs: set = set()
+        for did in items:
+            reqs |= item_to_req.get(did, set())
+        out[path] = reqs
+    return out
+
+
+def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
+    """D13 시험의 «선언» 과 사슬 «계산값» 이 어긋난다 (`SR-42` · SDD §10).
+
+    🔴 **어느 쪽이 옳은지 판정하지 않는다** — 다른 것만 알린다(`SR-28` 의 경계).
+    🔴 침묵해야 하는 자리가 셋이다(SDD §10.2) — `boundary` 요구 · 선언이 없는 항목 ·
+       사슬이 애초에 없는 요구. 끊김은 `SR-52` 의 몫이고 이 검사는 «어긋남» 만 본다.
+    """
+    up = _chain_up(root, docs_dir)
+    boundary = _boundary_reqs(root, docs_dir)
+    out: list[Finding] = []
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        if (doc.frontmatter.get("type") or "").strip() != "test":
+            continue
+        declared = {x for x in fm_list(doc, "verifies") if REQ_ID.fullmatch(x)}
+        for m in (IT_ROW.match(l) for l in doc.lines):
+            if m:
+                declared |= set(REQ_ID.findall(m.group(2)))
+        paths = fm_list(doc, "implements")
+        computed: set = set()
+        for p in paths:
+            computed |= up.get(p, set())
+        if not computed:
+            continue                             # 사슬이 아직 없다 — `SR-52` 의 몫이다
+        only_declared = sorted(declared - computed - boundary)
+        # 🔴 «사슬에만 있는 요구» 는 보지 않는다 (SDD §10.2) — 그것은 «시험이 아직 안 덮은 것»,
+        #    곧 커버리지이고 `SR-52`(끊김)의 몫이다. 실측(2026-08-17)에서 그 방향이 3건 떴고
+        #    셋 다 「시험 미작성」이었다 — 어긋남이 아니다.
+        if only_declared:
+            out.append(Finding("D13", doc.rel, 1,
+                               f"선언에만 있는 요구 {' · '.join(only_declared)}",
+                               "시험이 밝힌 요구가 사슬로 되짚어지지 않는다 — 둘 중 하나가 틀렸다 "
+                               "(SDD §10)"))
+    return out
+
+
 def check_code_registry(root: Path) -> list[Finding]:
     """D3 — 이 검사기가 내는 코드가 «전수 목록» 에서 빠졌다.
 
@@ -2256,6 +2385,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
     findings += check_design_ids(root, docs_dir)
+    findings += check_chain_consistency(root, docs_dir)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -2264,7 +2394,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2292,6 +2422,7 @@ CODE_DESC = {
     "D10": "implements 가 사슬 규격과 어긋난다",
     "D11": "설계 항목 ID 가 없거나 둘이다",
     "D12": "계열별 필수 행이 머리글 표에 없다",
+    "D13": "시험의 선언과 사슬 계산값이 어긋난다",
 }
 
 

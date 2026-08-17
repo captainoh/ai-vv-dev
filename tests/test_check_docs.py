@@ -1597,6 +1597,75 @@ class TestChainSeries(Base):
         self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])
 
 
+class TestChainConsistency(unittest.TestCase):
+    """`D13` 시험의 «선언» 과 사슬 «계산값» (`SR-42` · `SDD` §10 · v8.78).
+
+    🔴 저장소 단위다 — 요구·설계·구현·시험 넷을 세워야 판정된다.
+    """
+
+    FM = "---\ntype: {k}\nupdated: 2026-08-17\nstatus: reviewed\n{extra}---\n\n"
+    BODY = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n## 변경이력\n\n- x\n"
+
+    def build(self, r, *, design_reqs="[SR-01]", plan_items="[DD-XX-01]",
+              verifies="[SR-01]", it_reqs="SR-01", boundary=""):
+        def w(rel, kind, extra="", body=None):
+            f = r.root / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(k=kind, extra=extra) + (body or self.BODY),
+                         encoding="utf-8")
+        w("documents/SyRS/SyRS.md", "syrs",
+          body="# 요구\n\n## 3. `boundary` — 하지 않는 것\n\n| ID | 요구 |\n|---|---|\n"
+               f"| {boundary or 'SR-99'} | x |\n" + self.BODY)
+        w("documents/SDD/x_design.md", "sdd", f"implements: {design_reqs}\n",
+          body="# 설계\n\n## 2. 무엇 (DD-XX-01)\n\n" + self.BODY)
+        w("documents/Implementation/a/b/feature_plan.md", "feature_plan",
+          f"implements: {plan_items}\n")
+        w("documents/Integration_Test/Integration_Test.md", "test",
+          f"implements: [Implementation/a/b]\nverifies: {verifies}\n",
+          body="# 시험\n\n| ID | 검증 대상 | 요구 | 방법 | 기준 |\n|---|---|---|---|---|\n"
+               f"| **IT-01** | x | {it_reqs} | y | z |\n" + self.BODY)
+        return codes(C.check_chain_consistency(r.root, r.root / "documents"))
+
+    def test_matching_declaration_is_silent(self):
+        with TempRepo() as r:
+            self.assertNotIn("D13", self.build(r))
+
+    def test_declaration_without_a_chain_is_caught(self):
+        """시험이 주장하는데 되짚어 닿지 않는다 — 둘 중 하나가 틀렸다."""
+        with TempRepo() as r:
+            self.assertIn("D13", self.build(r, verifies="[SR-01, SR-07]"))
+
+    def test_boundary_requirement_is_silent(self):
+        """🔴 `boundary` 는 설계·시험이 없는 것이 «정상» 이다(실측 13건)."""
+        with TempRepo() as r:
+            found = self.build(r, verifies="[SR-01, SR-20]", boundary="SR-20")
+            self.assertNotIn("D13", found)
+
+    def test_coverage_direction_is_not_reported(self):
+        """반대 방향(사슬에만 있는 요구)은 커버리지이고 `SR-52` 의 몫이다."""
+        with TempRepo() as r:
+            found = self.build(r, design_reqs="[SR-01, SR-02]", verifies="[SR-01]",
+                               it_reqs="SR-01")
+            self.assertNotIn("D13", found)
+
+    def test_item_column_counts_as_a_declaration(self):
+        """선언은 둘이다 — frontmatter `verifies` 와 항목 표 「요구」 칸."""
+        with TempRepo() as r:
+            found = self.build(r, verifies="[SR-01]", it_reqs="SR-01·SR-07")
+            self.assertIn("D13", found)
+
+    def test_multiline_list_is_read_whole(self):
+        """🔴 여러 줄 목록의 뒷줄을 잃으면 이 검사가 조용해진다(실측 7건 중 2건만 읽혔다)."""
+        with TempRepo() as r:
+            f = r.root / "documents/x.md"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("---\ntype: test\nupdated: 2026-08-17\nstatus: reviewed\n"
+                         "verifies: [SR-01, SR-02,\n           SR-03]\n---\n\n" + self.BODY,
+                         encoding="utf-8")
+            self.assertEqual(["SR-01", "SR-02", "SR-03"],
+                             C.fm_list(C.load(f, r.root), "verifies"))
+
+
 class TestHeaderRows(Base):
     """`D12` 계열별 «필수 행» (체계 §4.1.1 · v8.77).
 

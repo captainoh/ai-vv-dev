@@ -74,7 +74,7 @@ status: reviewed
 | ADR-0012 | `829770068011` | [0012_reject_h7_generalization.md](Decisions/0012_reject_h7_generalization.md) | — | 6 |
 | ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](Decisions/0013_reject_rule_check_two_way_link.md) | — | 4 |
 | ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](Decisions/0014_sr38_not_implemented.md) | — | 6 |
-| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 18 |
+| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 19 |
 | ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](documentation_system/Decisions/ADR-DS-0002_toolform_implementation.md) | — | 3 |
 | ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | — | 9 |
 | ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md) | — | 14 |
@@ -176,5 +176,5 @@ status: reviewed
 | SR-50 | `685513327852` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 33 |
 | SR-51 | `596892647678` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
 | SR-52 | `565875248294` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
-| SR-53 | `500305489772` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
-| SR-54 | `709669863690` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 18 |
+| SR-53 | `500305489772` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 35 |
+| SR-54 | `709669863690` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 19 |

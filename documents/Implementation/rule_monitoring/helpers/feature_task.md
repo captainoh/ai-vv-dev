@@ -29,6 +29,8 @@ status: draft
 | 7 | [Tag 사전을 발견된 모든 자리에 만든다 ✅ (2026-08-18)](feature_task/phase_07.md) | 🟢 |
 | 8 | [사전이 추적 ID 를 담는다 ✅ (2026-08-18)](feature_task/phase_08.md) | 🟢 |
 | 9 | [정의처를 계열의 «집» 으로 판정한다 ✅ (2026-08-18)](feature_task/phase_09.md) | 🟢 |
+| 10 | [`SKILL.md` 의 절 이름을 사전이 채운다 ✅ (2026-08-18)](feature_task/phase_10.md) | 🟢 |
+| 11 | [열쇠를 숨은 번호로 뒤집었다 ✅ (2026-08-18)](feature_task/phase_11.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

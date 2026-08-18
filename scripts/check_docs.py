@@ -1777,6 +1777,11 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
     out: list[Finding] = []
     anchors: dict[str, list[str]] = {}
     refs: list[tuple[str, str, int]] = []
+    # 🔴 닻과 참조가 «다른 축» 에 있을 수 있다 — `skills/` 의 참조가 `documents/` 의 닻을 본다.
+    #    닻만 따로 한 번 더 훑는다. 안 그러면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다
+    #    (2026-08-18 실측 127건). 참조는 이 축만 본다 — 두 번 세지 않기 위해서다.
+    home = root / "documents"
+    scan_dirs = [docs_dir] if docs_dir.resolve() == home.resolve() else [docs_dir, home]
     for f in sorted(docs_dir.rglob("*.md")):
         if f.name == "Tag.md":
             continue
@@ -1802,6 +1807,17 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
             out.append(Finding("D15", places[0].split(":")[0], int(places[0].split(":")[-1]),
                                f"닻 `t{num}` 이 {len(places)}곳에 있다",
                                "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
+    if len(scan_dirs) > 1 and home.is_dir():
+        for f in sorted(home.rglob("*.md")):
+            if f.name == "Tag.md":
+                continue
+            doc = load(f, root)
+            for i, line in enumerate(doc.lines, 1):
+                if doc.in_fence[i - 1]:
+                    continue
+                for m in TAG_OK.finditer(line):
+                    if m.group(1) == "t":
+                        anchors.setdefault(m.group(2), []).append(f"{doc.rel}:{i}")
     for num, rel, i in refs:
         if num not in anchors:
             out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",
@@ -2299,6 +2315,9 @@ def check_references(doc: Doc) -> list[Finding]:
     defined = own_identifiers(doc)
     out: list[Finding] = []
     for i, line in _live_lines(doc):
+        # 🔴 숨은 번호는 «보이지 않는» 것이라 표지 거리(LOOKBACK)를 먹으면 안 된다.
+        #    2026-08-18 실측: `체계 §1.1[적용범위]<!--r675…-->` 뒤의 §1.3 이 밀려 걸렸다.
+        line = strip_tags(line)
         bare = strip_quote(line)
         if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 [29] 예외 2)
             continue

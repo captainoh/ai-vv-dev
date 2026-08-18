@@ -72,3 +72,31 @@ def test_reference_in_another_file_finds_its_anchor(tmp_path: Path) -> None:
 def test_code_is_registered(tmp_path: Path) -> None:
     """검사 코드는 «전수 목록» 에 있어야 한다 — 검사 D3 가 그것을 본다."""
     assert "D15" in C.CODE_ORDER and "D15" in C.CODE_DESC
+
+
+def test_reference_finds_its_anchor_across_axes(tmp_path: Path) -> None:
+    """🔴 닻과 참조가 «다른 축» 에 있어도 닿는다 — `skills/` 참조가 `documents/` 닻을 본다.
+
+    이 시험이 없으면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다(2026-08-18 실측 127건).
+    """
+    docs = tmp_path / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "a.md").write_bytes((FM + "## 1. 절 [구성]<!--t478213905566-->\n").encode("utf-8"))
+    sk = tmp_path / "skills" / "x"
+    sk.mkdir(parents=True, exist_ok=True)
+    (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §1[구성]<!--r478213905566-->)\n").encode("utf-8"))
+    out = C.check_tags(tmp_path, tmp_path / "skills")
+    assert [f for f in out if "닻이 없다" in f.message] == []
+
+
+def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
+    """반대쪽 — 어느 축에도 닻이 없으면 여전히 잡는다. 넓히기만 하면 초록이 된다."""
+    docs = tmp_path / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "a.md").write_bytes((FM + "빈 문서\n").encode("utf-8"))
+    sk = tmp_path / "skills" / "x"
+    sk.mkdir(parents=True, exist_ok=True)
+    (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §1[구성]<!--r999999999999-->)\n").encode("utf-8"))
+    out = C.check_tags(tmp_path, tmp_path / "skills")
+    assert [f for f in out if "닻이 없다" in f.message] != []
+

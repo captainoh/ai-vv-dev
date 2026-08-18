@@ -64,4 +64,5 @@ status: draft
 | 107 | [폭 계산에서 Tag 의 «숨은 번호» 를 뺐다 ✅ (2026-08-18)](feature_task/phase_107.md) | 🟢 |
 | 108 | [`검사 D15` 신설: Tag 표기와 참조 무결성 ✅ (2026-08-18)](feature_task/phase_108.md) | 🟢 |
 | 109 | [`ADR` 표지와 `검사 R2` 의 축 ✅ (2026-08-18)](feature_task/phase_109.md) | 🟢 |
+| 110 | [숨은 번호가 검사 둘을 방해했다 ✅ (2026-08-18)](feature_task/phase_110.md) | 🟢 |
 

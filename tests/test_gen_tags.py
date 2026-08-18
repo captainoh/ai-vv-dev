@@ -284,3 +284,84 @@ def test_citation_outside_the_home_is_not_the_definition(tmp_path: Path) -> None
             if l.startswith("| SR-99 ")][0]
     assert "SyRS.md" in line and "feature_plan" not in line
     assert "품질 요구" in line
+
+
+SEC = "## 3.7.3 작업 문서 3종 [구성]<!--t478213905566-->"
+
+
+def _with_skill(tmp: Path, skill_body: str) -> Path:
+    """체계 문서 하나와 `skills/` 하나를 갖춘 저장소."""
+    root = _repo(tmp, {"documentation_system/03b.md": SEC + "\n"})
+    p = root / "skills" / "x" / "SKILL.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(skill_body.encode("utf-8"))
+    return root
+
+
+def _skill_text(root: Path) -> str:
+    return (root / "skills" / "x" / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_name_is_added_when_missing(tmp_path: Path) -> None:
+    """이름이 없으면 붙인다 — 절 번호가 열쇠이고 이름은 파생값이다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)\n")
+    r = _run(root, "--sync-skills")
+    assert r.returncode == 0, r.stderr
+    assert "체계 §3.7.3[구성]<!--r478213905566-->" in _skill_text(root)
+
+
+def test_wrong_name_is_corrected(tmp_path: Path) -> None:
+    """이름이 틀리면 고친다 — 사전이 정본이다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3[옛이름])\n")
+    _run(root, "--sync-skills")
+    t = _skill_text(root)
+    assert "체계 §3.7.3[구성]<!--r478213905566-->" in t and "옛이름" not in t
+
+
+def test_sync_is_idempotent(tmp_path: Path) -> None:
+    """🔴 이미 맞으면 «안 건드린다» — 이 시험이 없으면 매번 다시 쓰는 구현도 통과한다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3[구성]<!--r478213905566-->)\n")
+    r = _run(root, "--sync-skills")
+    assert "이미 맞다" in r.stdout
+    assert _run(root, "--check").returncode == 0
+
+
+def test_dead_section_is_reported(tmp_path: Path) -> None:
+    """사전에 없는 절은 «조회 실패» 다 — 그 실패가 곧 결함 신호다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §9.9)\n")
+    r = _run(root, "--sync-skills")
+    assert r.returncode == 1
+    assert "§9.9" in r.stderr
+
+
+def test_repo_without_skills_stays_quiet(tmp_path: Path) -> None:
+    """🔴 `skills/` 가 없는 저장소는 조용해야 한다 — 울면 경보 피로다(체계 §6).
+
+    이 시험이 없으면 «무조건 우는» 구현도 통과한다.
+    """
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n"})
+    r = _run(root, "--sync-skills")
+    assert r.returncode == 0
+    assert "이미 맞다" in r.stdout
+
+def test_section_number_follows_the_hidden_key(tmp_path: Path) -> None:
+    """🔴 절이 이사하면 «절 번호까지» 따라 바뀐다 — 열쇠가 숨은 번호이기 때문이다.
+
+    이 시험이 없으면 «이름만 고치는» 구현도 통과한다. 그러면 보이는 번호가
+    조용히 틀린 채 남는다(2026-08-18 사용자 지적).
+    """
+    moved = "## 9.9 옮겨간 자리 [구성]<!--t478213905566-->"
+    root = _repo(tmp_path, {"documentation_system/03b.md": moved + "\n"})
+    p = root / "skills" / "x" / "SKILL.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(("옛 자리 (체계 §3.7.3[구성]<!--r478213905566-->)\n").encode("utf-8"))
+    _run(root, "--sync-skills")
+    t = p.read_text(encoding="utf-8")
+    assert "체계 §9.9[구성]<!--r478213905566-->" in t, t
+
+def test_dead_hidden_key_is_reported(tmp_path: Path) -> None:
+    """열쇠가 사전에 없으면 «가리킬 곳이 없다» — 절 번호가 살아 있어도 그렇다."""
+    root = _with_skill(tmp_path, "옛 참조 (체계 §3.7.3[구성]<!--r999999999999-->)\n")
+    r = _run(root, "--sync-skills")
+    assert r.returncode == 1
+    assert "999999999999" in r.stderr

@@ -19,6 +19,8 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 202 | 2026-08-18 | [열쇠를 숨은 번호로 뒤집었다](completed_181_210/entry_2026-08-18_skill_ref_hidden_key.md) | — |
+| 201 | 2026-08-18 | [SKILL.md 의 절 참조가 이름을 갖는다](completed_181_210/entry_2026-08-18_skill_section_sync.md) | — |
 | 200 | 2026-08-18 | [표지 사전에 ADR 을 열고 검사 R2 를 다른 축으로](completed_181_210/entry_2026-08-18_adr_section_marker.md) | — |
 | 199 | 2026-08-18 | [인용되는 모든 체계 절에 이름을 붙였다](completed_181_210/entry_2026-08-18_tag_alias_bulk.md) | — |
 | 198 | 2026-08-18 | [추적 ID 를 사전에 담는다](completed_181_210/entry_2026-08-18_tag_id_index.md) | — |

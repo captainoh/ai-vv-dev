@@ -597,6 +597,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-18** — **`ADR` 표지와 `검사 R2` 의 축**([Phase 109](feature_task/phase_109.md)).
+  `R2` 가 skills 축에서 **조용히 꺼져** `SKILL.md` 의 절 참조 126건이 검사를 못 받고 있었다.
+  「체계를 안 쓰는 저장소」를 넘기려던 방침이 **같은 저장소의 다른 폴더**에도 걸린 것이다.
+  `check_answer.py` 는 `SECTION_MARKS` 를 import 해 써서 **고칠 것이 없었다.**
+
 - **2026-08-18 (13차)** — **`검사 D15` 신설**([Phase 108](feature_task/phase_108.md)).
   Tag 표기(자릿수·하이픈)와 참조 무결성(겹친 닻·닻 없는 참조)을 본다(체계 §4.3.2).
   🔴 **하이픈이 가장 조용하다** — 표기는 멀쩡한데 검색이 0건이 된다.

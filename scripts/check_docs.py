@@ -2018,7 +2018,9 @@ REF_CLASSES = [
      ("체계", "설계도", "SDD", "이 문서"), "체계 v7.18"),
 ]
 SECTION_REF = re.compile(r"§\d+(?:\.\d+)*")
-SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서")
+# 🔴 `ADR` 은 «식별자가 종류를 말하는» 계열이다 — `ADR-DS-0001 §9.5`(작업 원칙 `[29]` · 2026-08-18).
+#    없을 때는 링크 면제로 «우회» 할 수밖에 없어 제목·코드 펜스에서는 쓰지 못했다.
+SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서", "ADR")
 HEADING_NUM = re.compile(r"^#{1,6}\s+(\d+(?:\.\d+)*)")
 LOOKBACK = 16                    # 앞 16자 안에 표지가 있으면 표기된 것으로 본다
 
@@ -2375,6 +2377,11 @@ def _ref_targets(root_str: str, docs: str) -> dict:
     """
     root = Path(root_str)
     entry = root / docs / "documentation_system" / "README.md"
+    if not entry.is_file():
+        # 🔴 «같은 저장소의 다른 폴더» 와 «체계를 안 쓰는 저장소» 는 다르다.
+        #    skills 축은 진입점이 documents/ 에 있다 — 포기 전에 그 자리를 한 번 더 본다.
+        #    2026-08-18 실측: 이것이 없어 SKILL.md 의 절 참조 126건이 R2 를 못 받았다.
+        entry = root / "documents" / "documentation_system" / "README.md"
     sysmap: dict[str, str] = {}
     pair: str | None = None
     if entry.is_file():

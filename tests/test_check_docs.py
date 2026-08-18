@@ -957,6 +957,60 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
             self.assertNotIn("Skills", self._folders(r))
 
 
+
+class TestAdrLabel(Base):
+    """`ADR` 을 표지로 인정한다 (작업 원칙 `[29]` · 2026-08-18).
+
+    🔴 없을 때는 **링크 면제로 우회**할 수밖에 없었다 — `](….md)` 가 앞에 오면 통과한다.
+       그래서 제목·코드 펜스처럼 링크를 못 쓰는 자리에서는 쓰지 못했다.
+    """
+
+    def test_adr_label_is_accepted(self):
+        self.assertNotIn("R1", self.find("걷어내는 순서는 ADR-DS-0001 §9.5 가 갖는다.\n"))
+
+    def test_bare_section_still_caught(self):
+        """표지를 열어도 «홀로 선» 절 번호는 여전히 걸린다 — 넓히기만 하면 초록이 된다."""
+        self.assertIn("R1", self.find("걷어내는 순서는 §9.5 가 갖는다.\n"))
+
+
+class TestSectionRefsAxis(unittest.TestCase):
+    """`R2` 가 «다른 축» 에서도 도는가 (2026-08-18).
+
+    🔴 진입점을 `root/<축>/documentation_system/README.md` 로 찾는데 `skills/` 에는 없어
+       *"대상을 못 찾으면 판정하지 않는다"* 는 방침대로 **조용히 꺼져 있었다.**
+       실측에서 `SKILL.md` 의 체계 절 참조 126건이 이 검사를 전혀 못 받았다.
+    """
+
+    ENTRY = (
+        "| 절 | 무엇을 정하나 | 파일 |\n"
+        "|---|---|---|\n"
+        "| §4 | 공통 형식 | [`04_format.md`](04_format.md) |\n"
+    )
+
+    def probe(self, body: str, with_system: bool = True) -> list[str]:
+        with TempRepo() as r:
+            if with_system:
+                ds = "documents/documentation_system/"
+                r.doc(ds + "README.md", self.ENTRY)
+                r.doc(ds + "04_format.md", "## 4. 공통 형식\n\n### 4.6 서식 검사\n")
+            f = r.doc("skills/x/SKILL.md", body)
+            return codes(C.check_section_refs(C.load(f, r.root), r.root, "skills"))
+
+    def test_dead_section_is_caught_on_another_axis(self):
+        """skills 축에서도 없는 절을 잡는다 — fallback 이 하는 일이다."""
+        self.assertIn("R2", self.probe("규격은 체계 §4.1.1 이 갖는다.\n"))
+
+    def test_live_section_is_clean_on_another_axis(self):
+        self.assertNotIn("R2", self.probe("규격은 체계 §4.6 이 갖는다.\n"))
+
+    def test_repo_without_the_system_stays_quiet(self):
+        """🔴 체계를 «안 쓰는» 저장소는 조용해야 한다 — 여기서 울면 경보 피로다(체계 §6).
+
+        이 시험이 없으면 fallback 을 무조건 켜는 수정도 통과한다.
+        """
+        self.assertNotIn("R2", self.probe("규격은 체계 §4.1.1 이 갖는다.\n", with_system=False))
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -1116,12 +1116,14 @@ def item_length(line: str) -> int:
        원문으로 세면 링크 하나가 60자를 먹어, 뜻이 드러나는 파일 이름을 요구하는
        체계 §4.7.1 과 «반대 방향으로» 민다 — 이름을 잘 지을수록 걸린다.
     🔴 표시 텍스트는 «남긴다» — 그 글자도 사람이 읽는다. 지우면 과소 계측이다.
+    🔴 «숨은 번호» 는 뺀다 — 읽는 화면에 없는 것이라 분량이 아니다(2026-08-18).
+       빼지 않으면 Tag 를 붙였다는 이유만으로 항목이 상한을 넘는다(실측 +5건).
 
     실측(2026-08-15): 원문 p50 264 · 본문 p50 209 — 차이 55자.
        완료 구역 분리로 붙는 `../` 는 3자뿐이라, 원인은 분리가 아니라 URL 이었다.
        근거: documents/Analysis/task_item_length_metric.md
     """
-    return len(LINK_FULL.sub(lambda m: m.group(1), line))
+    return len(LINK_FULL.sub(lambda m: m.group(1), strip_tags(line)))
 
 
 # W11 이 상태를 물을 수 있는 «닫히는 단위» (체계 §3.12.1 · v8.57).

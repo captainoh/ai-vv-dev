@@ -264,6 +264,13 @@ def find_dicts(base: Path) -> list[Path]:
 
 
 SKILLS = "skills"
+# 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
+#    갱신하면 이력이 거짓이 된다(작업 원칙 `[21]` · 체계 §5.2.1).
+# 🔴 «생성물» 은 손대지 않는다 — 붙여도 다음 생성 때 사라져 무한 왕복이 된다.
+GENERATED = ("changelog_index", "tag_index", "index")
+FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
+
+RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
 #   절 번호가 «열쇠» 이고 이름은 «파생값» 이다(SR-52 · DD-DS-04).
 #   번호가 죽으면 조회가 실패하고 «그 실패가 곧 결함 신호» 다.
@@ -304,51 +311,65 @@ def sync_skills(root: Path, by_sec: dict, by_num: dict,
     🔴 코드 펜스 안은 손대지 않는다 — `_live_text()` 는 «줄 수» 만 유지하므로 줄 단위로 쓴다.
     🔴 `skills/` 가 없으면 조용히 건너뛴다 — 없는 저장소를 울리면 체계 §6 의 경보 피로다.
     """
-    base = root / SKILLS
-    if not base.is_dir():
+    targets = [d for d in (root / SKILLS, root / DOCS) if d.is_dir()]
+    if not targets:
         return [], []
     changed: list[str] = []
     dead: list[str] = []
-    for path in sorted(base.rglob("*.md")):
-        raw = path.read_bytes()
-        text = raw.decode("utf-8").replace(CR + NL, NL)
-        lines = text.split(NL)
-        live = _live_text(text).split(NL)
-        rel = path.relative_to(root).as_posix()
-        hit = False
-        for i, line in enumerate(lines):
-            if not live[i]:
-                continue                      # 코드 펜스 안
-            edits = []
-            for m in SKILL_REF.finditer(line):
-                sec, name, tag = m.group(2), m.group(3), m.group(4)
-                if tag:
-                    key = tag[len("<!--r"):-len("-->")]
-                    found = by_num.get(key)
-                    what = f"{rel}: 숨은 번호 {key}"
-                else:
-                    pair = by_sec.get(sec)     # 마이그레이션 — 절 번호로 한 번만
-                    found = (sec, pair[1]) if pair else None
-                    key = pair[0] if pair else ""
-                    what = f"{rel}: 체계 §{sec}"
-                if not found:
-                    if what not in dead:
-                        dead.append(what)
-                    continue
-                want = f"{m.group(1)}{found[0]}[{found[1]}]<!--r{key}-->"
-                if m.group(0) == want:
-                    continue                  # 이미 맞다 — 멱등
-                edits.append((m.start(), m.end(), want))
-            for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
-                line = line[:a2] + rep + line[b2:]
-            if edits:
-                lines[i] = line
-                hit = True
-        if not hit:
-            continue
-        if not dry:
-            path.write_bytes(NL.join(lines).encode("utf-8"))
-        changed.append(rel)
+    seen_paths: set = set()
+    for base in targets:
+      for path in sorted(base.rglob("*.md")):
+          if path in seen_paths or path.name == INDEX:
+              continue                      # 사전은 생성물이다
+          head = path.read_bytes()[:400].decode('utf-8', 'replace')
+          mt = FM_TYPE.search(head)
+          if mt and mt.group(1) in GENERATED:
+              continue                      # 색인도 생성물이다
+          seen_paths.add(path)
+          raw = path.read_bytes()
+          text = raw.decode("utf-8").replace(CR + NL, NL)
+          lines = text.split(NL)
+          live = _live_text(text).split(NL)
+          rel = path.relative_to(root).as_posix()
+          hit = False
+          for i, line in enumerate(lines):
+              if not live[i] or RECORD_ROW.match(line):
+                  continue                      # 코드 펜스 안 · 「대상」 기록 행
+              edits = []
+              for m in SKILL_REF.finditer(line):
+                  sec, name, tag = m.group(2), m.group(3), m.group(4)
+                  if tag:
+                      key = tag[len("<!--r"):-len("-->")]
+                      found = by_num.get(key)
+                      what = f"{rel}: 숨은 번호 {key}"
+                  else:
+                      pair = by_sec.get(sec)     # 마이그레이션 — 절 번호로 한 번만
+                      # 🔴 닻이 없는 절은 «대상이 아니다» — 조용히 건너뛴다.
+                      #    폐기 번호(체계 §8·§9)가 53건 있고 고칠 수 없다.
+                      #    울리면 매 실행이 실패하고 체계 §6 의 경보 피로가 된다.
+                      if not pair:
+                          continue
+                      found, key = (sec, pair[1]), pair[0]
+                      what = ""
+                  if not found:
+                      # 열쇠는 «있는데» 사전에 없다 — 그 절이 사라졌다는 뜻이다
+                      if what and what not in dead:
+                          dead.append(what)
+                      continue
+                  want = f"{m.group(1)}{found[0]}[{found[1]}]<!--r{key}-->"
+                  if m.group(0) == want:
+                      continue                  # 이미 맞다 — 멱등
+                  edits.append((m.start(), m.end(), want))
+              for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
+                  line = line[:a2] + rep + line[b2:]
+              if edits:
+                  lines[i] = line
+                  hit = True
+          if not hit:
+              continue
+          if not dry:
+              path.write_bytes(NL.join(lines).encode("utf-8"))
+          changed.append(rel)
     return changed, dead
 
 
@@ -379,8 +400,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
-    ap.add_argument("--sync-skills", action="store_true",
-                    help="skills/ 의 절 참조에 사전의 이름을 붙인다")
+    ap.add_argument("--sync-refs", "--sync-skills", action="store_true",
+                    dest="sync_refs",
+                    help="skills/ 와 documents/ 의 절 참조를 사전에 맞춘다")
     ap.add_argument("--rename", action="store_true",
                     help="Tag.md 의 별명을 전 문서에 반영한다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
@@ -407,7 +429,7 @@ def main() -> int:
     # 🔴 절 번호가 «열쇠» 다 — 이름은 파생값이라 사전이 바뀌면 따라온다.
     #    `--check` 도 같은 일을 «쓰지 않고» 본다 — check_all 10단계가 그대로 받는다.
     by_sec, by_num = section_index(anchors)
-    if a.sync_skills or a.check:
+    if a.sync_refs or a.check:
         moved, dead = sync_skills(root, by_sec, by_num, dry=a.check)
         for item in dead:
             print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)
@@ -417,14 +439,14 @@ def main() -> int:
         if moved and a.check:
             for rel in moved:
                 print(f"[gen_tags] 절 이름이 사전과 다르다: {rel}")
-            print("  --sync-skills 로 맞출 것")
+            print("  --sync-refs 로 맞출 것")
             return 1
         if moved:
             for rel in moved:
                 print(f"[gen_tags] 절 이름 반영: {rel}")
         if dead:
             return 1
-        if a.sync_skills and not moved:
+        if a.sync_refs and not moved:
             print("[gen_tags] 절 이름이 이미 맞다")
 
     dicts = find_dicts(base)

@@ -326,12 +326,16 @@ def test_sync_is_idempotent(tmp_path: Path) -> None:
     assert _run(root, "--check").returncode == 0
 
 
-def test_dead_section_is_reported(tmp_path: Path) -> None:
-    """사전에 없는 절은 «조회 실패» 다 — 그 실패가 곧 결함 신호다."""
-    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §9.9)\n")
-    r = _run(root, "--sync-skills")
-    assert r.returncode == 1
-    assert "§9.9" in r.stderr
+def test_section_without_an_anchor_is_skipped_quietly(tmp_path: Path) -> None:
+    """🔴 닻이 없는 절은 «대상이 아니다» — 조용히 건너뛴다.
+
+    폐기 번호(체계 §8·§9)가 실물에 53건 있고 고칠 수 없다.
+    울리면 매 실행이 실패해 체계 §6 의 경보 피로가 된다(2026-08-18).
+    """
+    root = _with_skill(tmp_path, "옛 번호 (체계 §9.9)\n")
+    r = _run(root, "--sync-refs")
+    assert r.returncode == 0, r.stderr
+    assert "9.9" not in r.stderr
 
 
 def test_repo_without_skills_stays_quiet(tmp_path: Path) -> None:
@@ -365,3 +369,35 @@ def test_dead_hidden_key_is_reported(tmp_path: Path) -> None:
     r = _run(root, "--sync-skills")
     assert r.returncode == 1
     assert "999999999999" in r.stderr
+
+
+def test_record_row_is_left_alone(tmp_path: Path) -> None:
+    """🔴 「대상」 머리글 행은 «그때 무엇을 고쳤나» 의 기록이다 — 갱신하면 이력이 거짓이 된다.
+
+    작업 원칙 `[21]` · 체계 §5.2.1. 이 시험이 없으면 «전부 붙이는» 구현도 통과한다.
+    """
+    row = "| **대상** | `체계 §3.7.3` |"
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n",
+                            "Changelog/c.md": row + "\n"})
+    _run(root, "--sync-refs")
+    kept = (root / "documents" / "Changelog" / "c.md").read_text(encoding="utf-8")
+    assert kept.strip() == row, kept
+
+
+def test_the_dictionary_itself_is_not_touched(tmp_path: Path) -> None:
+    """`Tag.md` 는 생성물이다 — 손대면 다음 생성과 어긋난다."""
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n"})
+    idx = root / "documents" / "Tag.md"
+    idx.write_bytes(("본문 (체계 §3.7.3)\n").encode("utf-8"))
+    _run(root, "--sync-refs")
+    assert "[구성]" not in idx.read_text(encoding="utf-8")
+
+
+def test_documents_are_synced_too(tmp_path: Path) -> None:
+    """`documents/` 의 참조도 대상이다 — 박제·갱신형을 가리지 않는다(2026-08-18 사용자 결정)."""
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n",
+                            "Works/w/walkthrough.md": "본다 (체계 §3.7.3)\n"})
+    _run(root, "--sync-refs")
+    t = (root / "documents" / "Works" / "w" / "walkthrough.md").read_text(encoding="utf-8")
+    assert "체계 §3.7.3[구성]<!--r478213905566-->" in t, t
+

@@ -41,7 +41,7 @@ status: reviewed
 
 > **작성예시**: [운용 개념 — 역할 · 시나리오 · 시스템 boundary](templates.md#32-ocd)
 
-### 3.2.1 SyRS — System Requirement Specification (v8.3)
+### 3.2.1 SyRS — System Requirement Specification (v8.3) [SyRS규격]<!--t792946692768-->
 
 > **번호가 §3.2 의 하위처럼 보이지만 독립 문서다.** V-model 순서(MRS → OCD → **SyRS** → SDD)대로
 > 이 자리에 두되, `§3.3` 이후를 밀어내지 않으려고 소수점 자리를 빌렸다 —
@@ -197,7 +197,7 @@ status: reviewed
 > **이행표가 없으면 검사는 «문서 단위» 로 물러선다** — 그 설계의 요구 전체를 그 문서의
 > 모든 항목에 물려준다. **넓지만 살아 있다**(조용해지는 것보다 낫다).
 
-#### 3.3.1 `SDD_Top` / `SDD_sub` 분리
+#### 3.3.1 `SDD_Top` / `SDD_sub` 분리 [SDD분리]<!--t750361799249-->
 
 **부분이 늘면** 한 파일에 다 담을 수 없다. 두 층으로 나눈다.
 
@@ -289,7 +289,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 > **작성예시**: [전체 구조 · Unit 목록 · Unit 간 인터페이스](../documentation_system/templates.md#33-sdd_top)
 
-### 3.4 Unit Implementation — 계획 (박제 해제)
+### 3.4 Unit Implementation — 계획 (박제 해제) [구현계획]<!--t942332757555-->
 
 | 항목 | 값 |
 |------|-----|
@@ -361,7 +361,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 > **작성예시**: [회차 결과 — 박제](../documentation_system/templates.md#36-integration_test)
 
-#### 3.6.1 어디에 두나 — `Works/` 와 `Integration_Test/` 를 가르는 법 (v7.8)
+#### 3.6.1 어디에 두나 — `Works/` 와 `Integration_Test/` 를 가르는 법 (v7.8) [시험자리]<!--t735190863423-->
 
 **두 폴더는 겹치기 쉽다.** 둘 다 *"검증했다"* 를 담기 때문이다.
 가르는 기준은 **무엇을 검증했나**가 아니라 **되풀이되는가** 다.

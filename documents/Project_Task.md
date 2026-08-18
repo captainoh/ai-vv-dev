@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `SDD` 정합 + 체계 절 별명 51개 | 진행 중 (1/3단) | [진척](Works/tag_alias_bulk/work_task.md) |
+| `SDD` 정합 + 체계 절 별명 51개 | 진행 중 (2/3단 · 18/51) | [진척](Works/tag_alias_bulk/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.12.1) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -115,7 +115,7 @@ status: reviewed
 > 옛 권고를 근거로 되돌리지 않도록 이 노트를 남긴다.
 
 
-### 3.3 SDD — System Design Description
+### 3.3 SDD — System Design Description [SDD설명]<!--t426141148480-->
 
 | 항목 | 값 |
 |------|-----|

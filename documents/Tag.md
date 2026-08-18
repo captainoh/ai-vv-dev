@@ -25,6 +25,7 @@ status: reviewed
 | 별명 | 번호 | 파일 | 절 | 참조 |
 |---|---|---|---|--:|
 | ADR규격 | `128997024082` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.9 Decisions (ADR) | 0 |
+| OCD규격 | `567375572245` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 0 |
 | Phase분할 | `781179298565` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.3 `feature_task` 를 Phase 별로 … | 0 |
 | SDD분리 | `750361799249` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.1 `SDD_Top` / `SDD_sub` 분리 | 0 |
 | SDD설명 | `426141148480` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3 SDD — System Design Descripti… | 0 |
@@ -33,6 +34,7 @@ status: reviewed
 | Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 0 |
 | Task양식 | `498091526149` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 0 |
 | frontmatter | `703342184161` | [04_format.md](documentation_system/04_format.md) | 4.2 frontmatter 규격 | 0 |
+| helper자리 | `606469517216` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.0 helper — 요구가 없는 기능의 자리 (v7.… | 0 |
 | implements | `619387331328` | [04_format.md](documentation_system/04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 0 |
 | module자리 | `730113140384` | [01_scope.md](documentation_system/01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 0 |
 | module진척 | `183608548257` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.2 흡수된 module 이 있을 때 — `modul… | 0 |
@@ -41,6 +43,7 @@ status: reviewed
 | stub규칙 | `591963742349` | [04_format.md](documentation_system/04_format.md) | 4.10 문서 이동 — 원위치에 stub 을 남긴다 | 0 |
 | task3층 | `358220900784` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13 `task` 문서의 3층 구조 | 0 |
 | type목록 | `227778700382` | [04_format.md](documentation_system/04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 0 |
+| 가이드정리 | `738893163210` | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 0 |
 | 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 0 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.1 두 계획서의 차이 (네 번째 항목 추가) | 0 |
 | 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 0 |
@@ -50,34 +53,44 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Unit Implementation — 계획 (박제 … | 0 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 0 |
 | 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 0 |
+| 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 0 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 0 |
 | 루트README | `242670707620` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11.2 저장소 루트 `README.md` — **담지 … | 0 |
+| 링크보수 | `827212297369` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 0 |
 | 마감시점 | `336404081098` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.7 작업의 «마감 시점» (이 문서 v8.41) | 0 |
 | 머리글표 | `561244327749` | [04_format.md](documentation_system/04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 0 |
 | 문서구조 | `682374265893` | [04_format.md](documentation_system/04_format.md) | 4.1 문서 구조 | 0 |
 | 문서상세 | `854400251458` | [03_documents.md](documentation_system/03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 0 |
 | 문서지도 | `195714997360` | [02_map.md](documentation_system/02_map.md) | 2. 문서 지도 | 0 |
 | 비기능작업 | `255637057060` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7 Works — 비기능 작업 | 0 |
+| 상시문서 | `782348426187` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11 상시 문서 | 0 |
 | 상위링크 | `333758366061` | [04_format.md](documentation_system/04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 0 |
 | 색원상태 | `136815639996` | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 0 |
 | 생성기규율 | `569348331303` | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 0 |
+| 생성기확대 | `179541641369` | [04_format.md](documentation_system/04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 0 |
 | 생애주기축 | `215021908251` | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 0 |
 | 수명주기 | `694602488538` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 0 |
 | 수명주기유도 | `724679467044` | [04_format.md](documentation_system/04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 0 |
+| 수치자동 | `486376480671` | [04_format.md](documentation_system/04_format.md) | 4.5 수치는 손으로 적지 않는다 | 0 |
 | 시험자리 | `735190863423` | [03a_chain.md](documentation_system/03a_chain.md) | 3.6.1 어디에 두나 — `Works/` 와 `Integr… | 0 |
 | 신선도 | `877926471159` | [04_format.md](documentation_system/04_format.md) | 4.4 신선도(staleness) 추적 | 0 |
 | 완료폴더 | `263143846134` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 0 |
 | 원문자 | `157026667174` | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 0 |
+| 이행표 | `399211200371` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 0 |
 | 자동로드발췌 | `837793185004` | [10_adoption.md](documentation_system/10_adoption.md) | 11. 자동 로드 파일용 발췌 | 0 |
 | 작업공간문서 | `531007037728` | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 0 |
 | 적용범위 | `675127520621` | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 0 |
+| 전체진척 | `212867740441` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12 `Project_Task.md` — 프로젝트 전체 | 0 |
 | 절참조링크 | `686728186292` | [04_format.md](documentation_system/04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 0 |
 | 정정배너 | `667619027834` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 0 |
 | 조율형 | `135776853986` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 0 |
+| 진척보고차이 | `386806687344` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.2 `work_task.md` 와 `walkthrou… | 0 |
 | 추적성 | `276227597986` | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 0 |
+| 층간이동 | `402119987912` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 세 층을 오갈 때 | 0 |
 | 파일명영문 | `674405830696` | [04_format.md](documentation_system/04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 0 |
 | 폴더문서 | `684398677296` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 0 |
 | 표기규칙 | `591111603429` | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 0 |
+| 필수구역 | `105895485722` | [04_format.md](documentation_system/04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 0 |
 | ADR-0001 | `664921806324` | [0001_change_contract_design.md](Decisions/0001_change_contract_design.md) | — | 11 |
 | ADR-0002 | `783790280724` | [0002_memory_asset_rename.md](Decisions/0002_memory_asset_rename.md) | — | 50 |
 | ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](Decisions/0003_single_repo_typed_manifest.md) | — | 10 |

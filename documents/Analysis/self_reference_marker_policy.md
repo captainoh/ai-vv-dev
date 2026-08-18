@@ -8,7 +8,7 @@ source:
   - profiles/workspace/CLAUDE.template.md
 relates:
   - documents/Analysis/answer_format_readability.md
-  - documents/Implementation/rule_monitoring/feature_plan.md
+  - documents/Works/rule_monitoring_introduction/work_plan.md
 ---
 
 # 자기 참조 표지 면제를 없앨 것인가 — 계열별로 갈라야 한다

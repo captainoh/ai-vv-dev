@@ -26,5 +26,5 @@ status: reviewed
   하나만 쓰면 남의 저장소를 우리 것처럼 고치거나, 흡수 방식이 달라 트레일러가 없는 것을 놓친다.
   구현 중 **`quotepath` 함정**에 걸렸다 — git 이 한글 경로를 `"..."` 로 인용해 내보내
   `"backend` 같은 조각이 나왔다. `-z` + `core.quotepath=false` 로 해소.
-  경위: [rule_monitoring](../../Implementation/rule_monitoring/feature_plan.md) 체계 §6.2 9단계 ·
+  경위: [rule_monitoring](../../Works/rule_monitoring_introduction/work_plan.md) 체계 §6.2 9단계 ·
   설계 [rule_monitoring_design](../../SDD/rule_monitoring_design.md) 체계 §2.2

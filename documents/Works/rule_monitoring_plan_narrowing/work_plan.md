@@ -3,7 +3,7 @@ type: work_plan
 updated: 2026-08-06
 status: closed
 source:
-  - documents/Implementation/rule_monitoring/feature_plan.md
+  - documents/Works/rule_monitoring_introduction/work_plan.md
 ---
 
 # Unit 계획서를 좁힌다 — 계획

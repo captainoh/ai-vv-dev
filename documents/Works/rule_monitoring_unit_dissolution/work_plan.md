@@ -4,8 +4,8 @@ updated: 2026-08-18
 status: draft
 source:
   - documents/Analysis/unit_layer_necessity.md
-  - documents/Implementation/rule_monitoring/feature_task.md
-  - documents/Implementation/rule_monitoring/feature_plan.md
+  - documents/Works/rule_monitoring_introduction/work_task.md
+  - documents/Works/rule_monitoring_introduction/work_plan.md
   - documents/documentation_system/templates.md
   - documents/SDD/SDD_Top.md
 ---

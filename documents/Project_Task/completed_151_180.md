@@ -55,9 +55,9 @@ status: reviewed
 
 - **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.12.1 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
 
-- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Implementation/rule_monitoring/feature_task/phase_20.md)
+- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Works/rule_monitoring_introduction/work_task.md)
 
-- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Implementation/rule_monitoring/feature_task.md)
+- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Works/rule_monitoring_introduction/walkthrough.md)
 
 - **2026-08-15 (157차)** **요구가 구현보다 좁았다 — 이틀 연속** — `SyRS` `SR-34` 에 **「문서 루트 전수」** 를 넣고 이행물 「수동」 표기·시험 건수(5→9)를 고쳤다 · 🔴 **`SR-32` 가 하루 전 같은 이유로 넓혀졌는데 옆 요구에서 아무 장치도 안 울렸다** — `implements:` 는 «어느 요구인지» 만 말하고 «범위가 바뀌었는지» 는 말하지 않는다 → [Phase 19](../Implementation/rule_monitoring/spec_layer/feature_task/phase_85.md)
 

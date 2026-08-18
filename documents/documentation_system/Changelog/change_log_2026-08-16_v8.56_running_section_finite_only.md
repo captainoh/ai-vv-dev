@@ -82,7 +82,7 @@ status: corrected
 ## 6. 경위
 
 - 조율형 작업: [`Works/running_section_scope`](../../Works/running_section_scope/walkthrough.md)
-- 도입 완료 판정: [`rule_monitoring` Phase 20](../../Implementation/rule_monitoring/feature_task/phase_20.md)
+- 도입 완료 판정: [`rule_monitoring` Phase 20](../../Works/rule_monitoring_introduction/work_task.md)
 - 이 판의 Phase: [`documentation_system` Phase 88](../../Implementation/documentation_system/feature_task/phase_88.md)
 
 ## 변경이력

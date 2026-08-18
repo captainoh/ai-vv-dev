@@ -103,7 +103,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > `Work_Task` 의 Phase 를 **완료로 닫으면서 요구 ID 를 적은 변경**에만 반응한다 —
 > 두 문서의 **갱신 주기가 다르기 때문**이다.
 > 설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) §4,
-> 진행은 [rule_monitoring](../Implementation/rule_monitoring/feature_task.md) Phase 10 이 갖는다.
+> 진행은 [rule_monitoring](../Implementation/rule_monitoring/relation_checkers/feature_task.md) `relation_checkers` Phase 10 이 갖는다.
 > **2026-08-01 — 되돌아 올라가는 줄도 넣었다**(`design-header-to-syrs`).
 > 설계를 신설하면 이 문서의 **머리글이 낡기** 때문이다 — 요구 표는 고치면서 머리글은 안 보게 된다.
 > **자기 참조로는 만들 수 없어 방향을 뒤집었다** — 대상이 트리거와 같은 파일이면

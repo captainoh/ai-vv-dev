@@ -7,7 +7,7 @@ source:
   - 답변-002~011 (2026-07-31 세션)
   - profiles/claude/output-styles/readable-explanatory.md
 relates:
-  - documents/Implementation/rule_monitoring/feature_plan.md
+  - documents/Works/rule_monitoring_introduction/work_plan.md
 ---
 
 # 답변 형식과 가독성 — 말투 축 측정과 목적함수 재정의

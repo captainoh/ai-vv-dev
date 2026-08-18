@@ -12,7 +12,7 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 | 항목 | 내용 |
 |------|------|
 | **결정** | 규칙 위반을 **A·B·C 세 범주**로 갈라 hook 과 subagent 에 하나씩 맡긴다(2026-07-31) |
-| **원래 자리** | [계획서](../Implementation/rule_monitoring/feature_plan.md) §1·§3. 2026-08-06 에 여기로 옮겼다 |
+| **원래 자리** | [계획서](../Works/rule_monitoring_introduction/work_plan.md) §1·§3. 2026-08-06 에 여기로 옮겼다 |
 | **`SyRS` 원천** | 🔴 **`SyRS` §0 이 이 판단들을 요구의 원천으로 든다** — `SR-27`·`SR-28` · `SR-30`~`SR-32` |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 

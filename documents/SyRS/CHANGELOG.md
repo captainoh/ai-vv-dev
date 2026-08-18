@@ -233,7 +233,7 @@ status: reviewed
 - **2026-08-03** — **`SR-34` 가 이행물을 얻어 §5 를 → 🟡 로 옮겼다.**
   이행물은 `scripts/check_doc_staleness.py`(1단 · 수동) · 기준선 `documents/.doc_provenance.json`.
   설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.2**,
-  경위는 [진척](../Implementation/rule_monitoring/feature_task.md) **Phase 20** 이 갖는다.
+  경위는 [진척](../Works/rule_monitoring_introduction/work_task.md) **5단**(옛 Phase 20) 이 갖는다.
   **🟢 로 적지 않은 근거는 §1.1 이 정한 검증 3종이다** — 그중 **「거짓 신선」 구분**은
   `--update` 가 문서를 고쳤든 안 고쳤든 똑같이 지우므로 **기계가 보는 자리에 차이가 남지 않는다.**
   **커밋을 보는 층**(변경 계약 · 사다리 3단)이 있어야 채워진다.
@@ -248,7 +248,7 @@ status: reviewed
   **그래서 방향을 뒤집었다** — 트리거를 설계 쪽에 두어 두 파일이 갈라지게 했다.
   4시나리오 실측에서 노이즈 시나리오(설계 본문만 수정)가 **침묵**함을 확인했다.
   설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.1**(신설),
-  실측은 [rule_monitoring](../Implementation/rule_monitoring/feature_task.md) **Phase 14** 가 갖는다.
+  실측은 [rule_monitoring](../Implementation/rule_monitoring/relation_checkers/feature_task.md) `relation_checkers` **Phase 14** 가 갖는다.
   **3차 항목은 손대지 않았다** — *"넣지 않았다"* 는 **그때의 사실**이다(작업 원칙 `[21]`).
 
 - **2026-08-01 (3차)** — **누락 3건을 메우고 §5 충족 현황을 신설했다.**
@@ -307,7 +307,7 @@ status: reviewed
   이 저장소의 기능이 둘인데 요구 문서가 하나만 다루고 있었다 —
   §0 원천이 전부 배포기(`manifest.yaml`·`install/`·`profiles/`)여서,
   같은 저장소가 내는 `check_docs.py`·hook·skill 에는 대응 요구가 한 줄도 없었다.
-  그 결과 [rule_monitoring](../Implementation/rule_monitoring/feature_plan.md) 계획서가
+  그 결과 [rule_monitoring](../Works/rule_monitoring_introduction/work_plan.md) 계획서가
   *"`SyRS` 에 대응 요구 부재"* 를 근거로 상위 링크 없이 착수했다.
   이 항목이 그 판단을 뒤집는다 — **요구가 없던 것이 아니라 적지 않았던 것**이다.
   지어내지 않았다 — 계획서 §1 의 A·B·C 범주 구분과 §3 판단 3, Phase 3 취소 근거를

@@ -3,7 +3,7 @@ type: analysis
 updated: 2026-08-17
 status: reviewed
 source:
-  - documents/Implementation/rule_monitoring/feature_task.md
+  - documents/Works/rule_monitoring_introduction/work_task.md
   - documents/Implementation/rule_monitoring/spec_layer/feature_plan.md
   - documents/SDD/SDD_Top.md
 ---

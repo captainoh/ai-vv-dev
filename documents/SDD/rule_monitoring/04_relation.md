@@ -66,7 +66,7 @@ source:
 
 ```text
 (1) 무엇이 바뀌었나    git diff --name-only HEAD  +  git ls-files --others
-                         → documents/Implementation/rule_monitoring/feature_task.md
+                         → documents/Implementation/rule_monitoring/hooks/feature_task.md
 
 (2) 어느 규칙이 깨나   when.files 와 대조
                          work-task-updated ← "documents/Implementation/**/feature_task.md"
@@ -132,7 +132,7 @@ source:
   괄호 표기로 우회하면 뜨기는 하나 **고친 경우와 구분하지 못해** 매번 같은 화면이 된다.
 - **방향은 양쪽 다 쓴다.** 사슬은 위에서 아래로 내려가지만(상위가 바뀌면 하위가 낡는다),
   **하위를 신설하면 상위의 «머리글» 이 낡으므로** 되돌아 올라가는 줄도 필요하다.
-- 경위: [진척](../../Implementation/rule_monitoring/feature_task.md) Phase 14
+- 경위: [진척](../../Implementation/rule_monitoring/relation_checkers/feature_task.md) `relation_checkers` Phase 14
 
 #### 조건은 «대리 지표» 다 — 전제가 깨지면 조용히 틀린다 (2026-08-07)
 

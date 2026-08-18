@@ -77,8 +77,8 @@ skills/
 | 시점 | 무엇 | 어디에 |
 |---|---|---|
 | 2026-07-29 | 세 스킬 신설 | [`Works/skillization`](../../../Works/skillization/work_plan.md) |
-| 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`rule_monitoring`](../../rule_monitoring/feature_task.md) Phase 13 |
-| 2026-08-04 | **`doc-trace` 신설** — `SR-36` 이 비워 둔 「찾는 절차」 | [`rule_monitoring`](../../rule_monitoring/feature_task.md) Phase 4 |
+| 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`doc_checker`](../../rule_monitoring/doc_checker/feature_task.md) Phase 13 |
+| 2026-08-04 | **`doc-trace` 신설** — `SR-36` 이 비워 둔 「찾는 절차」 | [`hooks`](../../rule_monitoring/hooks/feature_task.md) Phase 4 |
 | 2026-08-09 | 판정 축을 체계에 맞췄다(`doc-place`·`doc-work`) | [Phase 1](feature_task/phase_01.md) |
 | 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md) |
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) |

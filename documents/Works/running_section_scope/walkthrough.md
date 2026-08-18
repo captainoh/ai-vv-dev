@@ -10,7 +10,7 @@ status: corrected
 |------|------|
 | 무엇을 했나 | 체계 §3.12.1 에 단서(`v8.56`) · 감시 층 도입 완료 판정 · §1 행 삭제 |
 | 결과 | §1 이 **두 달 만에 비었다.** 승격할 미완 **0건** |
-| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_88.md) · [`rule_monitoring`](../../Implementation/rule_monitoring/feature_task/phase_20.md) |
+| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_88.md) · [`rule_monitoring`](../rule_monitoring_introduction/work_task.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
 

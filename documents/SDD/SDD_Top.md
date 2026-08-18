@@ -44,12 +44,12 @@ source:
 
 **이 표가 이 문서의 본체다.**
 
-| 설계 (`SDD/`) | 짝 Unit (`Implementation/`) | 무엇을 다루나 |
+| 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](../Implementation/Deploy/asset_sync/feature_plan.md) | 자산을 여러 CLI 로 **배포·적용** |
-| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](../Implementation/rule_monitoring/feature_plan.md) | 규칙을 **지키게** 하는 검사·hook |
-| [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md#2-묶음--함께-움직이는-것끼리) — **Feature 셋** | 되풀이 절차를 **skill 로** |
-| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](../Implementation/documentation_system/feature_plan.md) | 문서 **작성규칙** 자체 |
+| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](typed_manifest_design.md#3-저장소-디렉터리-구조) | 자산을 여러 CLI 로 **배포·적용** |
+| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](rule_monitoring_design.md#12-feature-구성--이-설계를-누가-이행하나) | 규칙을 **지키게** 하는 검사·hook |
+| [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md#2-묶음--함께-움직이는-것끼리) | 되풀이 절차를 **skill 로** |
+| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](documentation_system_design.md#4-산출물은-제자리에-둔다) | 문서 **작성규칙** 자체 |
 
 **둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
 
@@ -115,6 +115,13 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 ---
 
 ## 변경이력
+
+- **2026-08-18 (3차)** — **§1 둘째 열을 각 설계 문서의 «구성 절» 로 돌렸다**(사용자 결정).
+  종전에는 `Implementation/` 의 계획서를 직접 가리켰는데, `rule_monitoring` 이 가리키던 파일이
+  **잔재라 사라졌다.** 넷을 한 형태로 맞췄고 헤더에서 `(Implementation/)` 를 뺐다.
+  🟢 **`Skills` 가 이미 그 방식이었다** — 그 행만 「**Feature 셋**」 꼬리를 달고 있어 함께 뗐다(개수는 여기 적지 않는다).
+  **이 문서가 답하는 것은 「어느 설계가 어느 산출물을 받나」 뿐이다**(위 IMPORTANT) — Feature 목록은 설계 쪽이 갖는다.
+  경위: [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md) Phase D
 
 - **2026-08-09 (2차)** — §3 접점 4 를 **「어긋나 있다」에서 「맞췄다」로** 고쳤다.
   같은 날 체계 **v8.37** 과 변경 계약 `doc-system-axis-to-skill` 이 그 자리를 닫았다.

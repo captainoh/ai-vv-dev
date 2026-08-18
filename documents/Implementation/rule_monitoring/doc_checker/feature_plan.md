@@ -16,7 +16,6 @@ source:
 | **무엇인가** | **결과물의 상태**를 본다 — 서식·frontmatter·링크·밀도. 절차나 판단은 보지 않는다. |
 | **상위** | [`SDD` §2](../../../SDD/rule_monitoring_design.md) |
 | **진척** | [feature_task.md](feature_task.md) |
-| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
 > **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).

@@ -16,7 +16,6 @@ source:
 | **무엇인가** | **정해진 시점에 harness 가 자동으로 부르는 다섯**이다. 판정하지 않고 «알리거나 되먹인다». |
 | **상위** | [`SDD` §3](../../../SDD/rule_monitoring_design.md) |
 | **진척** | [feature_task.md](feature_task.md) |
-| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
 > **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).

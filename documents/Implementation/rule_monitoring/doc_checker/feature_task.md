@@ -9,7 +9,6 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **계획** | [feature_plan.md](feature_plan.md) |
-| **Unit** | [rule_monitoring](../feature_task.md) — 관찰 기록과 관리 Phase 는 그쪽이 갖는다 |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 6, 13, 38, 43** |
 

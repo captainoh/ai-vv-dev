@@ -12,7 +12,7 @@ implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-3
 |---|---|
 | **상위** | [`SyRS`](../SyRS/SyRS.md) §1.1 · §3(boundary) — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5) |
 | **ID 접두** | **`RM`** — 이 설계의 항목은 `DD-RM-NN` 이다(체계 §4.2.5 · `ADR-DS-0014`) |
-| **하위** | [Implementation/rule_monitoring](../Implementation/rule_monitoring/feature_plan.md) |
+| **하위** | [Feature 일곱](#12-feature-구성--이-설계를-누가-이행하나) — §12 가 목록과 이관표를 갖는다 |
 | **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
 | **성격** | 「**지금 어떤 구조인가 · 판단내용**」(체계 §3.0). 「어떻게 도입했나」는 하위 계획서 |
 | **박제는 어디** | 「**그때** 왜 그렇게 정했나」는 [`Decisions/`](../Decisions/0001_change_contract_design.md)(체계 §3.3) |
@@ -48,6 +48,7 @@ implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-3
 | `SR-42` 사슬 대조 | **§10** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
 | `SR-18` 줄끝 | **§11** | `write_bytes` 규칙 · `tests/test_eol_write.py` (2026-08-17 신설) |
 | **요구 대응 없음 — 도구** | **§helper** | helper — `normalize_frontmatter.py` · `relink_docs.py` |
+| **요구 대응 없음 — 구성** | **§12** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
 
 > **이 표가 없으면 설계가 «없는 것처럼» 보인다.** 머리글의 상위 링크는 `SR-30~32` 를
 > **묶어서** 가리킬 뿐 어느 절이 무엇을 이행하는지 말하지 않는다.
@@ -145,6 +146,34 @@ documents/SDD/
 | 검사기·기준선을 안다 | 위 대응표의 §2 + §4 |
 | **문서를 «고치는» 도구를 안다** | **§helper** — 검사기는 보고만 한다 |
 | **이 설계를 고친다 · 판정한다** | **전부** — 절 사이 참조가 111건이다 |
+| **어느 Feature 가 이것을 구현하나** | **§12** — 아래 |
+
+## 12. Feature 구성 — 이 설계를 누가 이행하나
+
+**§7 과 축이 다르다** — 저쪽은 **이 설계의 절**이 어느 파일에 있나이고,
+여기는 **이 설계의 구현**이 어느 Feature 에 있나다.
+
+| Feature | 무엇 | 옛 Phase |
+|---|---|---|
+| [`hooks`](../Implementation/rule_monitoring/hooks/feature_task.md) | `H1`~`H5` | 1·2·4·16·19·28·30·33·36·37·40·42 |
+| [`doc_checker`](../Implementation/rule_monitoring/doc_checker/feature_task.md) | `check_docs.py` | 6·13·38·43 |
+| [`relation_checkers`](../Implementation/rule_monitoring/relation_checkers/feature_task.md) | 변경 계약 · 신선도 | 10·12·14·20·21·22·27 |
+| [`answer_checker`](../Implementation/rule_monitoring/answer_checker/feature_task.md) | `check_answer.py` | 5·7·8 |
+| [`regression_tests`](../Implementation/rule_monitoring/regression_tests/feature_task.md) | `tests/` | 41·44 |
+| [`spec_layer`](../Implementation/rule_monitoring/spec_layer/feature_task.md) | 요구·설계 정비와 감사 | 11·15·17·23·24·25·26·29·31·32·34·35·39 |
+| [`helpers`](../Implementation/rule_monitoring/helpers/feature_task.md) | 문서를 **고치는** 도구 — §helper | — (2026-08-09 신설) |
+
+> **「옛 Phase」 는 이관표다.** 2026-08-06 Feature 분할 전에는 번호가 **Unit 전역**이었고,
+> 바깥이 그 번호로 인용하고 있어 **번호를 새로 매기지 않았다**(체계 §3.14 가 절을 옮길 때 쓰는 방식).
+> 지금 규격은 **Feature 별 유일**이다(체계 §3.12.3 · `v8.81`).
+
+> **2026-08-15~17 에 만들어진 `19`·`21`~`24` 는 위 표의 번호가 아니다.**
+> 분할 뒤인데 Unit 축에 잘못 놓인 것들이고, 2026-08-18 에 `spec_layer` **85~89** 로 옮겼다.
+> 각 파일이 머리글에 「옛 번호」 행을 갖는다.
+> 경위: [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md)
+
+**도입이 어떻게 끝났나는 [`Works/rule_monitoring_introduction/`](../Works/rule_monitoring_introduction/walkthrough.md) 가 갖는다.**
+Feature 는 계속 살고, 도입은 2026-08-16 에 종료됐다(체계 §3.7.7).
 
 ---
 

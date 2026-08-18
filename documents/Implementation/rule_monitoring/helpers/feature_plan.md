@@ -14,7 +14,6 @@ source:
 | **무엇인가** | 감시 층이 **보고만** 하는 자리 밖에서 **문서를 맞추는** 도구들 |
 | **상위** | [`SDD §helper/normalize_frontmatter`](../../../SDD/rule_monitoring/06_helper.md) · [`SDD §helper/relink_docs`](../../../SDD/rule_monitoring/06_helper.md) — 도구마다 갈린다(체계 §3.3) |
 | **진척** | [feature_task.md](feature_task.md) |
-| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
 > **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper`](../../../SDD/rule_monitoring/06_helper.md) 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).

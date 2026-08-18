@@ -14,7 +14,6 @@ source:
 | **무엇인가** | **감시하는 기계를 감시한다.** 약 2,400줄이 매 턴 도는데 안전망이 `py_compile` 뿐이었다. |
 | **상위** | [`SDD` §9 회귀 시험](../../../SDD/rule_monitoring/07_tests.md) |
 | **진척** | [feature_task.md](feature_task.md) |
-| **Unit** | [rule_monitoring](../feature_plan.md) — 층 전체의 설계 판단은 그쪽과 `SDD` 가 갖는다 |
 
 > **사슬을 요구층부터 되돌렸다 (2026-08-17).**
 > 종전 값 `SDD §4` 는 **관계 검사기** 절이라 이 Feature 의 상위가 아니었다 —

@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""`검사 D15` — Tag 표기와 참조 무결성 (체계 §4.3.2).
+
+🔴 «심은 결함» 으로 잰다. 안 걸리는 것을 확인해야 검사가 산다 —
+   정상 표기가 조용한지도 함께 본다(대조군).
+
+🔴 «사전이 최신인가» 는 여기서 재지 않는다 — `check_all` 10단계의 몫이다.
+   두 곳에서 같은 것을 재면 한쪽만 고쳤을 때 갈라진다.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import check_docs as C  # noqa: E402
+
+FM = "---\ntype: reference\nupdated: 2026-08-18\nstatus: draft\n---\n\n# 문서\n\n"
+
+
+def _codes(tmp: Path, body: str) -> list[C.Finding]:
+    docs = tmp / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "a.md").write_bytes((FM + body).encode("utf-8"))
+    return C.check_tags(tmp, docs)
+
+
+def test_valid_tag_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 규격대로 쓴 것은 조용해야 한다."""
+    body = "## 절 [구성]<!--t478213905566-->\n\n참조 [구성]<!--r478213905566-->\n"
+    assert _codes(tmp_path, body) == []
+
+
+def test_short_number_is_caught(tmp_path: Path) -> None:
+    out = _codes(tmp_path, "## 절 [짧음]<!--t47821390556-->\n")
+    assert len(out) == 1 and "11자리" in out[0].note
+
+
+def test_hyphen_is_caught(tmp_path: Path) -> None:
+    """가장 조용한 결함 — 표기는 멀쩡한데 검색이 0건이 된다."""
+    out = _codes(tmp_path, "## 절 [하이픈]<!--t478213-905566-->\n")
+    assert len(out) == 1 and "하이픈" in out[0].note
+
+
+def test_duplicate_anchor_is_caught(tmp_path: Path) -> None:
+    body = ("## 하나 [구성]<!--t478213905566-->\n\n"
+            "## 둘 [또구성]<!--t478213905566-->\n")
+    out = _codes(tmp_path, body)
+    assert len(out) == 1 and "2곳" in out[0].message
+
+
+def test_reference_without_anchor_is_caught(tmp_path: Path) -> None:
+    out = _codes(tmp_path, "참조만 [없음]<!--r111222333444-->\n")
+    assert len(out) == 1 and "닻이 없다" in out[0].message
+
+
+def test_fenced_example_is_quiet(tmp_path: Path) -> None:
+    """코드 펜스 안은 «예시» 다 — 체계 문서가 자기 규격을 적는다."""
+    body = "```markdown\n## 예시 [짧음]<!--t47821390556-->\n```\n"
+    assert _codes(tmp_path, body) == []
+
+
+def test_reference_in_another_file_finds_its_anchor(tmp_path: Path) -> None:
+    docs = tmp_path / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "a.md").write_bytes((FM + "## 절 [구성]<!--t478213905566-->\n").encode("utf-8"))
+    (docs / "b.md").write_bytes((FM + "참조 [구성]<!--r478213905566-->\n").encode("utf-8"))
+    assert C.check_tags(tmp_path, docs) == []
+
+
+def test_code_is_registered(tmp_path: Path) -> None:
+    """검사 코드는 «전수 목록» 에 있어야 한다 — 검사 D3 가 그것을 본다."""
+    assert "D15" in C.CODE_ORDER and "D15" in C.CODE_DESC

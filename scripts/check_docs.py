@@ -1757,6 +1757,55 @@ def check_version_entries(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+# ── D15 Tag 표기와 참조 무결성 (체계 §4.3.2) ─────────────────────────
+# 규격대로 쓴 것 · 규격에서 «벗어난» 것을 함께 본다. 뒤엣것이 없으면
+#   틀린 표기가 «Tag 가 아닌 글자» 로 읽혀 조용히 지나간다.
+TAG_OK = re.compile(r"\[[^\]]{1,30}\]<!--([tr])(\d{12,})-->")
+TAG_BAD = re.compile(r"\[[^\]]{1,30}\]<!--([tr])([0-9\-]{1,40})-->")
+
+
+def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
+    """D15 Tag 표기가 규격 밖이거나 참조가 닻을 못 찾는다 (체계 §4.3.2 · 2026-08-18).
+
+    🔴 «사전이 최신인가» 는 보지 않는다 — `check_all` 10단계(`gen_tags.py --check`)의
+       몫이다. 두 곳에서 같은 것을 재면 한쪽만 고쳤을 때 갈라진다(체계 §4.3).
+    🔴 코드 펜스 안은 «예시» 다 — 체계 문서가 자기 규격을 적는다.
+    """
+    out: list[Finding] = []
+    anchors: dict[str, list[str]] = {}
+    refs: list[tuple[str, str, int]] = []
+    for f in sorted(docs_dir.rglob("*.md")):
+        if f.name == "Tag.md":
+            continue
+        doc = load(f, root)
+        for i, line in enumerate(doc.lines, 1):
+            if doc.in_fence[i - 1]:
+                continue
+            ok = {(m.group(1), m.group(2)) for m in TAG_OK.finditer(line)}
+            for m in TAG_BAD.finditer(line):
+                kind, num = m.group(1), m.group(2)
+                if (kind, num) in ok:
+                    if kind == "t":
+                        anchors.setdefault(num, []).append(f"{doc.rel}:{i}")
+                    else:
+                        refs.append((num, doc.rel, i))
+                    continue
+                why = ("하이픈이 들어 있다 — 검색이 «제외 연산자» 로 읽어 0건이 된다"
+                       if "-" in num else f"번호가 {len(num)}자리다 — 12자리 이상이어야 한다")
+                out.append(Finding("D15", doc.rel, i,
+                                   f"Tag 표기가 규격 밖이다: `{kind}{num}`", why))
+    for num, places in sorted(anchors.items()):
+        if len(places) > 1:
+            out.append(Finding("D15", places[0].split(":")[0], int(places[0].split(":")[-1]),
+                               f"닻 `t{num}` 이 {len(places)}곳에 있다",
+                               "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
+    for num, rel, i in refs:
+        if num not in anchors:
+            out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",
+                               "가리킬 원문이 없으면 그 이름은 아무 데도 닿지 않는다"))
+    return out
+
+
 def check_code_registry(root: Path) -> list[Finding]:
     """D3 — 이 검사기가 내는 코드가 «전수 목록» 에서 빠졌다.
 
@@ -2496,6 +2545,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_design_ids(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
+    findings += check_tags(root, docs_dir)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -2504,7 +2554,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2534,6 +2584,7 @@ CODE_DESC = {
     "D12": "계열별 필수 행이 머리글 표에 없다",
     "D13": "시험의 선언과 사슬 계산값이 어긋난다",
     "D14": "본문이 쓴 판 번호에 변경로그가 없다",
+    "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
 }
 
 

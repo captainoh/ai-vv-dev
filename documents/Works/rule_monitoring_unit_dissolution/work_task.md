@@ -8,19 +8,21 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | A 착수 대기 — 계획 확정 |
-| **다음 작업** | 체계 §3.12.3 에 번호 공간 행을 넣는다 |
+| **현재 단계** | A단 🟢 끝남 → B단 대기 |
+| **다음 작업** | Phase 5건을 `spec_layer` **85~89** 로 옮긴다 |
 | **차단 요소** | 없음 — 결정 둘이 났다(번호 공간 · `SDD_Top` 둘째 열) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
 **세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
-## A단 — Phase 번호 공간 규격 ⬜
+## A단 — Phase 번호 공간 규격 🟢 (2026-08-18)
 
-- [ ] 체계 §3.12.3 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
-- [ ] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 `[29]`)
-- [ ] `documentation_system` **Phase 108** 로 세우고 「계기」에 이 폴더를 되건다
+- [x] 체계 §3.12.3 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
+- [x] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 `[29]`)
+- [x] 근거 노트 · 변경로그 `v8.81` · [`documentation_system` Phase 108](../../Implementation/documentation_system/feature_task/phase_108.md)
+- [x] **곁들여 나온 것 1건** — 짝 문서 §3.14 의 `changelog_entry` 예시가 `status: closed` 였다
+  → 원인과 교훈은 [walkthrough §4](walkthrough.md)
 
 ## B단 — Phase 5건 이동·재번호 ⬜
 

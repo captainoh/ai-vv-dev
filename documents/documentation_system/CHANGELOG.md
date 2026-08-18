@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-18 | `v8.81` | [Phase 번호는 Feature 안에서 유일하다](Changelog/change_log_2026-08-18_v8.81_phase_number_space.md) | `체계 §3.12.3` — 「자리」 표에 **번호 공간** 행 · 근거 노트 · **짝 문서 §3.14** |
 | 2026-08-17 | `v8.80` | [`§helper` 도구 ID 는 «가리켜질 때» 다](Changelog/change_log_2026-08-17_v8.80_conditional_helper_ids.md) | 체계 §4.2.5 한 구절 |
 | 2026-08-17 | `v8.79` | [이행표를 규격으로 승격했다 (기계도 읽는다)](Changelog/change_log_2026-08-17_v8.79_mapping_table_spec.md) | 체계 **§3.3.2 신설** |
 | 2026-08-17 | `v8.78` | [frontmatter 목록은 여러 줄에 걸쳐도 된다](Changelog/change_log_2026-08-17_v8.78_multiline_fm_list.md) | 체계 §4.2 · 짝 문서 |

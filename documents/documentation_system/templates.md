@@ -1097,7 +1097,7 @@ status: reviewed
 ---
 type: changelog_entry
 updated: 2026-07-27
-status: closed
+status: reviewed
 ---
 
 # 2026-07-27 · v3.2 — 백오프를 지수에서 지터로 바꿨다

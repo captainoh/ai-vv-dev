@@ -149,7 +149,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 > 완료된 계획서·walkthrough 가 *"규모 「중」(§3.7.3)"* 이라 적은 것은 **그때의 판정 사실**이다(`[21]`).
 > 절 번호는 그대로 두었으므로 링크는 살아 있다 — 다만 **가리키는 규격이 바뀌었다.**
 
-#### 3.7.4 `Works/work_plan.md` 예시
+#### 3.7.4 `Works/work_plan.md` 예시 [계획서예시]<!--t790833472978-->
 
 > **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md#37-works)
 
@@ -230,7 +230,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 **선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md) §4 ·
 [`Works/cross_cutting_work_spec/`](../Works/cross_cutting_work_spec/work_plan.md) §4
 
-### 3.8 Reference / Guide
+### 3.8 Reference / Guide [참고문서]<!--t467818249513-->
 
 | 폴더 | 내용 | 수명주기 |
 |------|------|----------|
@@ -255,7 +255,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 > **`## 버린 대안` 을 반드시 적는다.** 없으면 나중에 "왜 X 를 안 썼나"를 처음부터 다시 검토하게 된다.
 
-### 3.10 Analysis
+### 3.10 Analysis [측정문서]<!--t170247067565-->
 
 | 항목 | 값 |
 |------|-----|
@@ -298,7 +298,7 @@ V-model 6단계(체계 §2)는 **제품 기능**을 만드는 흐름이다. 그�
 
 > **작성예시**: [문서 지도(README) — 무엇을 찾나 · 정본 표](../documentation_system/templates.md#311-glossary-and-readme)
 
-#### 3.11.1 `glossary.md` — **수확은 자동, 정본은 수동**
+#### 3.11.1 `glossary.md` — **수확은 자동, 정본은 수동** [glossary]<!--t989667223799-->
 
 용어집도 흩어진 재료에서 모을 수 있다. 그런데 **`metrics.md` 와 정반대로 다뤄야 한다.**
 

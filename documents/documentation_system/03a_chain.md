@@ -19,7 +19,7 @@ status: reviewed
 
 ---
 
-### 3.1 MRS — Market Requirement Specification
+### 3.1 MRS — Market Requirement Specification [MRS규격]<!--t940905576882-->
 
 | 항목 | 값 |
 |------|-----|
@@ -79,7 +79,7 @@ status: reviewed
 
 > **작성예시**: [시스템 요구 — 기능 · 품질 · boundary](templates.md#321-syrs)
 
-#### 3.2.2 요구를 «넓히지» 않고 신설한다 (v8.75 · 사용자 결정)
+#### 3.2.2 요구를 «넓히지» 않고 신설한다 (v8.75 · 사용자 결정) [요구신설]<!--t153137256415-->
 
 **이미 있는 요구의 문장을 넓혀 새 대상을 덮지 않는다.**
 새 요구를 **신설**하고, 구현이 여러 요구에 대응하게 한다.
@@ -337,7 +337,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 > **작성예시**: [Feature 구현 계획 — 갱신형](../documentation_system/templates.md#34-implementation-plan)
 
-### 3.5 Unit Implementation — 진척 (`feature_task.md`)
+### 3.5 Unit Implementation — 진척 (`feature_task.md`) [구현진척]<!--t707445536403-->
 
 | 항목 | 값 |
 |------|-----|
@@ -350,7 +350,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 > `status_impl` 이 frontmatter 에 있어야 **`Project_Task.md` 가 자동 집계**할 수 있다(체계 §3.13).
 
-### 3.6 Integration Test — 계획과 결과 분리
+### 3.6 Integration Test — 계획과 결과 분리 [시험분리]<!--t864656717154-->
 
 | 항목 | 값 |
 |------|-----|

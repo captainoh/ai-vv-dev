@@ -13,3 +13,4 @@ status: draft
 |--:|---|:--:|
 | 1 | [미작성](feature_task/phase_01_skeleton.md) | ⬜ |
 | 2 | [설계 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_02.md) | ⬜ |
+| 3 | [표지 사전에 `ADR` 을 열었다 🟢 (2026-08-18)](feature_task/phase_03.md) | 🟢 |

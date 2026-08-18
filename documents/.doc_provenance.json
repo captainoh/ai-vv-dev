@@ -25,7 +25,7 @@
     "install/install.ps1": "a6918c9c99e348e91a06456213222a9808cfa792dd868950118fa9f09eb19780",
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
-    "profiles/workspace/CLAUDE.template.md": "1e81bdf2321a274890dc4973bd6f81810822abfb17e8db9d9db2d4ce63495069"
+    "profiles/workspace/CLAUDE.template.md": "69321fdb2e2ba54947ccf658556b2516f033ad0141cfde3a887cb7834ecb59c7"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
@@ -41,7 +41,7 @@
   "documents/Implementation/Deploy/profile_bootstrap/feature_plan.md": {
     "documents/SDD/typed_manifest_design.md": "c98ea5cac7ea524d28a50d0986472712f324ee374578baf9f41fa3c8fd839a6b",
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708",
-    "profiles/": "8da24b95214f641f6b1dd034c0ef6a856f12c0de6b6d77de7cd1caae1356e1a9"
+    "profiles/": "363a6f2dadc973609db49fdefe3781a1d21da5a509c286db06202b3a9d7341ac"
   },
   "documents/Implementation/Skills/doc_procedure/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "04d68cd1cd6ec9b97199d355c6b2552d13c4d44c281ac386ce033a9261f44738",
@@ -102,7 +102,7 @@
     "documents/Analysis/shared_asset_isolation.md": "b5eee26f8aca5342991fc0be33d195fe19bb44b73a97e1e9fbeb4e896918ee5d"
   },
   "documents/Reference/claude_session_context.md": {
-    "profiles/workspace/CLAUDE.template.md": "1e81bdf2321a274890dc4973bd6f81810822abfb17e8db9d9db2d4ce63495069",
+    "profiles/workspace/CLAUDE.template.md": "69321fdb2e2ba54947ccf658556b2516f033ad0141cfde3a887cb7834ecb59c7",
     "directives/common.md": "cfd4400f83073dd9ccefe9f27c88842137ddbbd875df86b195c7542b4ac16062",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },
@@ -173,6 +173,11 @@
     "install/install.ps1": "a6918c9c99e348e91a06456213222a9808cfa792dd868950118fa9f09eb19780",
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708"
   },
+  "documents/Works/adr_section_marker/work_plan.md": {
+    "profiles/workspace/CLAUDE.template.md": "69321fdb2e2ba54947ccf658556b2516f033ad0141cfde3a887cb7834ecb59c7",
+    "profiles/claude/output-styles/readable-explanatory.md": "069f07f9a27d2998fcc8447dcb4057e05a72bc0d00706c656b2e3bde00f83b15",
+    "scripts/check_docs.py": "6ebc6220611b289537a0bbcf3203ebe240c4f7b526d4c98f3ecaa97d3637f5dd"
+  },
   "documents/Works/rule_monitoring_unit_dissolution/work_plan.md": {
     "documents/Analysis/unit_layer_necessity.md": "fc267e77d859cb93ca404e5079129f477ce8420f69ed93ee7030903886960a2b",
     "documents/Works/rule_monitoring_introduction/work_task.md": "879c1795370641281bfe0a74149e3adb081b5f35325c0e20d34097a9f517d71c",
@@ -183,7 +188,7 @@
   "documents/Works/tag_alias_bulk/work_plan.md": {
     "documents/SDD/documentation_system_design.md": "116cd9bf84087ff9404bef2d6ad8884843469eb8acbdd55aed59bee3577e2258",
     "documents/documentation_system/04_format.md": "95c09693744334aea0dc59c62ba1aca1c681b9d564758b9f81d8077e7f1ee63c",
-    "documents/Tag.md": "3b56a5c5d9adcb06ed99c230a7cec68e5cc7b738315860375a49c56bf2f07888"
+    "documents/Tag.md": "26c3b17ff7a9eadf6d816c88540c716ce816992d8bb1c8414dcdb3e64dc81f2a"
   },
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "a4a4f76a11fb5e15cfe0715c5cbba4962339a386dce9c1fd562085fb505ed741",

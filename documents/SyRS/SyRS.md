@@ -289,7 +289,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 | **SR-10~18** 품질 | 🟢 | 두 배포기의 `-Validate` · `pytest tests` · `IT-16`·**`IT-19`** |
 | **SR-20~28** `boundary` | 🟢 | *"하지 않는 것"* — 지켜지고 있다 |
 | **SR-50~51** 문서 작성규칙 | 🟡 | `documents/documentation_system/` · [Guide/doc_migration](../Guide/doc_migration.md).<br>**적용은 4개 프로젝트에 됐으나 「추가 결정」을 세어 본 적이 없다** — 검증을 아직 돌리지 않았다 |
-| **SR-54** 추적 ID 의 정의처 | 🔴 | 사전이 **절 이름만** 담고 ID 는 안 담는다 → [`tag_id_index`](../Works/tag_id_index/work_plan.md).<br>**지금 독자가 둘이다** — 사람과 `검사 D13`(사슬 대조). 플러그인은 예정 73 이 조사한다 |
+| **SR-54** 추적 ID 의 정의처 | 🟡 | 사전이 **118개**를 담는다(2026-08-18) — `SR` 45 · `ADR` 29 · `IT` 23 · `DD` 16 · `OC` 5.<br>`SyRS` 표 행 45개와 **정확히 일치**한다.<br>**남은 것은 읽는 쪽이다** — 플러그인은 예정 73 이 조사한다. 지금 독자는 사람과 `검사 D13` |
 | **SR-53** 이름 사전의 배치 | 🟡 | 사전이 **여럿일 수 있다**를 규격에 넣는 중이다 → [`tag_dictionary_scope`](../Works/tag_dictionary_scope/work_plan.md).<br>표기·검사는 이미 섰다(체계 §4.3.2 · `검사 D15`) — **남은 것은 다중 사전**이다 |
 | **SR-52** 추적 가능성 | 🟡 | `검사 L2`(상위 링크) · 체계 §4.9 · [`OCD`](../OCD/OCD.md) `OC-0004`.<br>**끊긴 자리를 실제로 찾은 사례가 1건**(2026-08-09 · `SR-50`) — **전수로 재 본 적은 없다** |
 

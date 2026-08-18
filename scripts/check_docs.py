@@ -190,6 +190,9 @@ FOLDER_TYPES = {
     "Guide": {"guide"},
 }
 # 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.13).
+# 기계가 만드는 색인 — 가독성 지표(W5·W6·W7)의 대상이 아니다
+GENERATED_INDEX_TYPES = {"changelog_index", "tag_index"}
+
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
               # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.11 · §4.5)
               "glossary", "metrics"}
@@ -2114,6 +2117,12 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
     박제·누적 문서는 제외한다 — W2 와 같은 근거다(기존 줄을 고치지 않는다 · 체계 §5).
     """
     if doc.frozen_lines:
+        return []
+    # 🔴 «생성물 색인» 은 재지 않는다 (2026-08-18).
+    #    사람이 손으로 못 고치는 문서에 «고쳐라» 를 내면 체계 §6 의 경보 피로가 된다 —
+    #    줄이려면 정보를 버려야 하고, 그 판단은 생성기가 갖는다.
+    #    실측: CHANGELOG.md 가 폭 초과 83%, Tag.md 가 54% 다. 둘 다 표가 본체다.
+    if doc.frontmatter.get("type", "") in GENERATED_INDEX_TYPES:
         return []
     m = metrics_of(doc)
     out: list[Finding] = []

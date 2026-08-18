@@ -169,8 +169,9 @@ def test_nested_dictionary_uses_a_relative_path(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
     second = _second(root, "sub/Tag.md")
     _run(root)
+    # 표시 텍스트는 «파일명» 이고 링크 대상만 그 사전 자리 기준이다
     assert "[a.md](a.md)" in second.read_text(encoding="utf-8")
-    assert "[sub/a.md](sub/a.md)" in _dict_of(root).read_text(encoding="utf-8")
+    assert "[a.md](sub/a.md)" in _dict_of(root).read_text(encoding="utf-8")
 
 
 def test_check_fails_when_one_dictionary_is_broken(tmp_path: Path) -> None:
@@ -189,3 +190,51 @@ def test_top_dictionary_is_made_even_if_only_a_nested_one_exists(tmp_path: Path)
     _second(root, "sub/Tag.md")
     _run(root)
     assert _dict_of(root).exists()
+
+
+def test_tracking_ids_are_collected(tmp_path: Path) -> None:
+    """추적 ID 의 «정의처» 를 계열마다 다른 모양에서 뽑는다 (SR-54)."""
+    root = _repo(tmp_path, {
+        "SyRS/SyRS.md": "# 요구\n\n## 1. 기능\n\n| **SR-99** | 무엇 | 검증 |\n",
+        "OCD/OCD.md": "# 운용\n\n### OC-0009 · 어떤 시나리오\n",
+        "SDD/x_design.md": "# 설계\n\n## 2. 어떤 절 (DD-XX-07)\n",
+        "Decisions/ADR-9999_x.md": "---\ntype: decision\nid: ADR-9999\nstatus: accepted\n---\n\n# ADR\n",
+    })
+    _run(root)
+    out = _dict_of(root).read_text(encoding="utf-8")
+    for ident in ("SR-99", "OC-0009", "DD-XX-07", "ADR-9999"):
+        assert ident in out, ident
+
+
+def test_ids_have_no_anchor_in_the_document(tmp_path: Path) -> None:
+    """닻을 심지 않는다 — ID 는 그 자체가 유일한 이름이다."""
+    root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| **SR-99** | 무엇 | 검증 |\n"})
+    _run(root)
+    assert "<!--t" not in (root / "documents" / "SyRS" / "SyRS.md").read_text(encoding="utf-8")
+
+
+def test_id_numbers_are_stable_across_runs(tmp_path: Path) -> None:
+    """번호를 매번 새로 뽑으면 사전이 매번 바뀐다."""
+    root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| **SR-99** | 무엇 | 검증 |\n"})
+    _run(root)
+    first = _dict_of(root).read_text(encoding="utf-8")
+    _run(root)
+    assert _dict_of(root).read_text(encoding="utf-8") == first
+
+
+def test_id_reference_count_excludes_the_definition(tmp_path: Path) -> None:
+    """정의처 한 번은 «인용» 이 아니다."""
+    root = _repo(tmp_path, {
+        "SyRS/SyRS.md": "# 요구\n\n| **SR-99** | 무엇 | 검증 |\n",
+        "b.md": "# 다른 문서\n\nSR-99 를 두 번 — SR-99\n",
+    })
+    _run(root)
+    row = [l for l in _dict_of(root).read_text(encoding="utf-8").split("\n") if l.startswith("| SR-99 ")][0]
+    assert row.rstrip().endswith("| 2 |")
+
+
+def test_withdrawn_id_is_not_collected(tmp_path: Path) -> None:
+    """취소선으로 철회한 요구는 정의처가 아니다."""
+    root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| ~~`SR-98`~~ | 철회 | — |\n"})
+    _run(root)
+    assert not _dict_of(root).exists()

@@ -26,7 +26,125 @@ status: reviewed
 |---|---|---|---|--:|
 | 검사목록 | `111260224460` | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 0 |
 | 구성 | `478213905566` | [03b_non_chain.md](03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 1 |
-| 구역단위 | `311804512308` | [05_lifecycle.md](05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 — v7.12) | 0 |
+| 구역단위 | `311804512308` | [05_lifecycle.md](05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 0 |
 | 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 0 |
 | 상위링크 | `333758366061` | [04_format.md](04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 0 |
 | 원문자 | `157026667174` | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 0 |
+| ADR-0001 | `664921806324` | [0001_change_contract_design.md](../Decisions/0001_change_contract_design.md) | — | 11 |
+| ADR-0002 | `783790280724` | [0002_memory_asset_rename.md](../Decisions/0002_memory_asset_rename.md) | — | 50 |
+| ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](../Decisions/0003_single_repo_typed_manifest.md) | — | 10 |
+| ADR-0004 | `230222463273` | [0004_external_review_response.md](../Decisions/0004_external_review_response.md) | — | 8 |
+| ADR-0005 | `855065486632` | [0005_codex_agent_toml.md](../Decisions/0005_codex_agent_toml.md) | — | 13 |
+| ADR-0006 | `473770034705` | [0006_reject_shared_agents_path.md](../Decisions/0006_reject_shared_agents_path.md) | — | 5 |
+| ADR-0007 | `878035809022` | [0007_rule_monitoring_kickoff.md](../Decisions/0007_rule_monitoring_kickoff.md) | — | 15 |
+| ADR-0008 | `905988907648` | [0008_false_positive_layers.md](../Decisions/0008_false_positive_layers.md) | — | 13 |
+| ADR-0009 | `379897924270` | [0009_vv_process_as_collaboration_model.md](../Decisions/0009_vv_process_as_collaboration_model.md) | — | 8 |
+| ADR-0010 | `340398109046` | [0010_pilot_hello_spec_exemption.md](../Decisions/0010_pilot_hello_spec_exemption.md) | — | 5 |
+| ADR-0011 | `762869056553` | [0011_drop_applied_system_version.md](../Decisions/0011_drop_applied_system_version.md) | — | 3 |
+| ADR-0012 | `829770068011` | [0012_reject_h7_generalization.md](../Decisions/0012_reject_h7_generalization.md) | — | 6 |
+| ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](../Decisions/0013_reject_rule_check_two_way_link.md) | — | 4 |
+| ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](../Decisions/0014_sr38_not_implemented.md) | — | 6 |
+| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 4 |
+| ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](Decisions/ADR-DS-0002_toolform_implementation.md) | — | 3 |
+| ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](Decisions/ADR-DS-0003_toolform_syrs.md) | — | 9 |
+| ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](Decisions/ADR-DS-0004_placement_by_artifact.md) | — | 14 |
+| ADR-DS-0005 | `592322009487` | [ADR-DS-0005_work_docs_no_sizing.md](Decisions/ADR-DS-0005_work_docs_no_sizing.md) | — | 7 |
+| ADR-DS-0006 | `289270161582` | [ADR-DS-0006_root_readme_links_only.md](Decisions/ADR-DS-0006_root_readme_links_only.md) | — | 5 |
+| ADR-DS-0007 | `219697160942` | [ADR-DS-0007_changelog_placement.md](Decisions/ADR-DS-0007_changelog_placement.md) | — | 8 |
+| ADR-DS-0008 | `896916301860` | [ADR-DS-0008_check_spec_from_false_positives.md](Decisions/ADR-DS-0008_check_spec_from_false_positives.md) | — | 8 |
+| ADR-DS-0009 | `480212525167` | [ADR-DS-0009_color_circle_state_only.md](Decisions/ADR-DS-0009_color_circle_state_only.md) | — | 7 |
+| ADR-DS-0010 | `915929018096` | [ADR-DS-0010_frontmatter_value_needs_three_places.md](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md) | — | 16 |
+| ADR-DS-0011 | `775665494132` | [ADR-DS-0011_handoff_closed_at_session_start.md](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) | — | 22 |
+| ADR-DS-0012 | `729549787659` | [ADR-DS-0012_three_strands_and_read_scope.md](Decisions/ADR-DS-0012_three_strands_and_read_scope.md) | — | 13 |
+| ADR-DS-0013 | `222376063645` | [ADR-DS-0013_header_table_not_frontmatter.md](Decisions/ADR-DS-0013_header_table_not_frontmatter.md) | — | 14 |
+| ADR-DS-0014 | `712152315717` | [ADR-DS-0014_design_item_ids.md](Decisions/ADR-DS-0014_design_item_ids.md) | — | 43 |
+| ADR-DS-0015 | `938984474022` | [ADR-DS-0015_section_tags.md](Decisions/ADR-DS-0015_section_tags.md) | — | 9 |
+| DD-DS-01 | `378441645391` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 1. 설계 원칙 — 여섯 (DD-DS-01) | 3 |
+| DD-DS-02 | `478395455035` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 1 |
+| DD-DS-03 | `615028356440` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 1 |
+| DD-DS-04 | `422655843319` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 17 |
+| DD-DS-05 | `421715615669` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 9 |
+| DD-RM-01 | `711883871262` | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
+| DD-RM-02 | `725022693428` | [03a_hook_doc.md](../SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 2 |
+| DD-RM-05 | `442485736559` | [04_relation.md](../SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 4 |
+| DD-RM-06 | `317732756789` | [04_relation.md](../SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — `SR-34` 이행 (DD-RM-06) | 2 |
+| DD-RM-07 | `297807378910` | [05_thresholds.md](../SDD/rule_monitoring/05_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 1 |
+| DD-RM-08 | `640768083103` | [07_tests.md](../SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — `SR-17` 이행 (DD-RM-08) | 18 |
+| DD-RM-09 | `199281884634` | [08_chain.md](../SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — `SR-42` 이행 (DD-RM-09) | 8 |
+| DD-RM-10 | `962239496057` | [09_eol.md](../SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — `SR-18` 이행 (DD-… | 22 |
+| DD-TM-01 | `504749541962` | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 14 |
+| DD-TM-02 | `924630875732` | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 11 |
+| DD-TM-03 | `471504244070` | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 5 |
+| IT-01 | `509261811469` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
+| IT-02 | `431929233478` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 16 |
+| IT-03 | `126551296575` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
+| IT-04 | `196819807327` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
+| IT-05 | `492606230102` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-06 | `976132010678` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 8 |
+| IT-07 | `682556802510` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-08 | `275491372290` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
+| IT-09 | `307612186347` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-10 | `101791949105` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
+| IT-11 | `648783144678` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
+| IT-12 | `245597531679` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 16 |
+| IT-13 | `917223873912` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 17 |
+| IT-14 | `758968735371` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 12 |
+| IT-15 | `508353257109` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 11 |
+| IT-16 | `489946152627` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 23 |
+| IT-17 | `191896411397` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
+| IT-18 | `206838184275` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 14 |
+| IT-19 | `974738402295` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 34 |
+| IT-20 | `555366273361` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
+| IT-21 | `948858664638` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
+| IT-22 | `908321246406` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
+| IT-23 | `105524713696` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
+| OC-0001 | `530278252764` | [OCD.md](../OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 8 |
+| OC-0002 | `797636100554` | [OCD.md](../OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 0 |
+| OC-0003 | `502446059195` | [OCD.md](../OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
+| OC-0004 | `301032638977` | [OCD.md](../OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 9 |
+| OC-0005 | `916435838900` | [OCD.md](../OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 13 |
+| SR-01 | `510676956053` | [feature_plan.md](../Implementation/Deploy/asset_sync/feature_plan.md) | 2. 이 층이 이행하는 요구 | 35 |
+| SR-02 | `606710443839` | [feature_plan.md](../Implementation/Deploy/asset_sync/feature_plan.md) | 2. 이 층이 이행하는 요구 | 32 |
+| SR-03 | `252337437180` | [feature_plan.md](../Implementation/Deploy/profile_bootstrap/feature_plan.md) | 1. 이 층이 이행하는 요구 | 20 |
+| SR-04 | `203713749482` | [feature_plan.md](../Implementation/Deploy/asset_sync/feature_plan.md) | 2. 이 층이 이행하는 요구 | 10 |
+| SR-05 | `936106556288` | [feature_plan.md](../Implementation/Deploy/profile_bootstrap/feature_plan.md) | 1. 이 층이 이행하는 요구 | 20 |
+| SR-06 | `522389881670` | [feature_plan.md](../Implementation/Deploy/asset_sync/feature_plan.md) | 2. 이 층이 이행하는 요구 | 6 |
+| SR-07 | `435962722164` | [feature_plan.md](../Implementation/Deploy/asset_sync/feature_plan.md) | 2. 이 층이 이행하는 요구 | 6 |
+| SR-08 | `780487409877` | [SyRS.md](../SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 17 |
+| SR-09 | `950549017240` | [SyRS.md](../SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 11 |
+| SR-10 | `837442057675` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 19 |
+| SR-11 | `314712644277` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 2 |
+| SR-12 | `581489737230` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 3 |
+| SR-13 | `848351712714` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 14 |
+| SR-14 | `561515173240` | [feature_plan.md](../Implementation/Deploy/profile_bootstrap/feature_plan.md) | 1. 이 층이 이행하는 요구 | 25 |
+| SR-15 | `932381583886` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 9 |
+| SR-16 | `450574559537` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 11 |
+| SR-17 | `752303719889` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 37 |
+| SR-18 | `838906753666` | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 29 |
+| SR-20 | `974458169538` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 35 |
+| SR-21 | `726447997241` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 6 |
+| SR-22 | `173552441202` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 4 |
+| SR-23 | `696691495862` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 2 |
+| SR-24 | `817421952459` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 6 |
+| SR-25 | `850340688487` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 9 |
+| SR-26 | `363013313210` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 17 |
+| SR-27 | `239583953602` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 43 |
+| SR-28 | `760533883870` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 105 |
+| SR-29 | `499982228672` | [feature_plan.md](../Implementation/Deploy/profile_bootstrap/feature_plan.md) | 1. 이 층이 이행하는 요구 | 14 |
+| SR-30 | `880583194675` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
+| SR-31 | `987475076542` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 94 |
+| SR-32 | `561898453301` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 103 |
+| SR-33 | `875951831942` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 96 |
+| SR-34 | `548586679669` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 115 |
+| SR-36 | `819939602229` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 56 |
+| SR-37 | `955597073367` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 47 |
+| SR-38 | `901241810152` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 43 |
+| SR-39 | `152053730242` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 62 |
+| SR-40 | `260158705239` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 59 |
+| SR-41 | `659844952337` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 49 |
+| SR-42 | `398065835275` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 27 |
+| SR-50 | `685513327852` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 33 |
+| SR-51 | `596892647678` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
+| SR-52 | `565875248294` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
+| SR-53 | `500305489772` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
+| SR-54 | `709669863690` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 13 |

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import posixpath
+import secrets
 import re
 import sys
 from pathlib import Path
@@ -31,10 +32,21 @@ from pathlib import Path
 DOCS = "documents"
 INDEX = "Tag.md"
 NL = chr(10)
+CR = chr(13)
 
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
 TAG = re.compile(r"\[([^\]\n]{1,30})\]<!--([tr])(\d{12,})-->")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
+
+# 추적 ID 의 «정의처» — 계열마다 모양이 다르다 (체계 §4.3.2 · `SR-54` · `DD-DS-05`).
+#   🔴 언급된 자리가 아니라 «처음 선언된» 자리를 잡는다. 그래서 패턴이 넷이다.
+ID_PATTERNS = (
+    ("표 행",   re.compile(r"^\|\s*\*{0,2}\[?\*{0,2}((?:SR|IT)-\d+)\*{0,2}\]?\*{0,2}\s*\|")),
+    ("제목",    re.compile(r"^#{1,6}\s+((?:OC|MRS)-\d+)\b")),
+    ("절 제목", re.compile(r"^#{1,6}\s+.*\((DD-[A-Z]+-\d+)\)")),
+    ("frontmatter", re.compile(r"^id:\s*(ADR-[A-Z0-9-]*\d)\s*$")),
+)
+ID_KIND = re.compile(r"^([A-Z]+(?:-[A-Z]+)?)-")
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
 TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\]<!--[tr]\d{12,}-->")
 
@@ -93,8 +105,8 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     for path in sorted(base.rglob("*.md")):
         if path.name == INDEX:
             continue
-        raw = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
-        lines = _live_text(raw).split("\n")
+        raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
+        lines = _live_text(raw).split(NL)
         for i, line in enumerate(lines):
             for m in TAG.finditer(line):
                 item = {
@@ -106,19 +118,88 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     return anchors, refs
 
 
-def build(anchors: list[dict], refs: list[dict], date: str, here: str = "") -> str:
+def scan_ids(root: Path) -> list[dict]:
+    """추적 ID 의 «정의처» 를 모은다 (체계 §4.3.2 · `SR-54`).
+
+    🔴 닻을 심지 않는다 — ID 는 그 자체가 유일한 이름이라 숨은 번호가 할 일이 없다.
+       대신 계열마다 다른 «선언 모양» 을 여기서 푼다(`DD-DS-05`).
+    🔴 코드 펜스 안은 «예시» 다 — 규격 문서가 자기 ID 를 예시로 적는다.
+    """
+    base = root / DOCS
+    seen: dict[str, dict] = {}
+    for path in sorted(base.rglob("*.md")):
+        if path.name == INDEX:
+            continue
+        raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
+        lines = _live_text(raw).split(NL)
+        for i, line in enumerate(lines):
+            for _, pat in ID_PATTERNS:
+                m = pat.match(line)
+                if not m:
+                    continue
+                ident = m.group(1)
+                seen.setdefault(ident, {
+                    "alias": ident, "num": "",
+                    "file": path.relative_to(base).as_posix(),
+                    "section": _section_of(lines, i),
+                })
+    return sorted(seen.values(), key=lambda x: x["alias"])
+
+
+def count_id_refs(root: Path, ids: list[dict]) -> dict:
+    """ID 는 «평문» 으로 인용된다 — 닻·참조 표기가 없어 글자를 센다."""
+    from collections import Counter
+    base = root / DOCS
+    want = {d["alias"] for d in ids}
+    if not want:
+        return {}
+    pat = re.compile(r"\b(" + "|".join(sorted(map(re.escape, want), key=len, reverse=True)) + r")\b")
+    cnt: Counter = Counter()
+    for path in sorted(base.rglob("*.md")):
+        if path.name == INDEX:
+            continue
+        for m in pat.finditer(path.read_bytes().decode("utf-8")):
+            cnt[m.group(1)] += 1
+    # 정의처 한 번은 «인용» 이 아니다
+    return {k: max(v - 1, 0) for k, v in cnt.items()}
+
+
+def keep_numbers(base: Path, rows: list[dict]) -> None:
+    """이미 사전에 있는 번호를 «그대로 쓴다» — 매번 새로 뽑으면 사전이 매번 바뀐다."""
+    known: dict[str, str] = {}
+    for d in sorted(base.rglob(INDEX)):
+        for line in d.read_bytes().decode("utf-8").split(NL):
+            m = re.match(r"\|\s*([^|]+?)\s*\|\s*`(\d{12,})`\s*\|", line)
+            if m:
+                known.setdefault(m.group(1).strip(), m.group(2))
+    for r in rows:
+        r["num"] = known.get(r["alias"]) or str(secrets.randbelow(9 * 10**11) + 10**11)
+
+
+def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
+          ids: list[dict] | None = None, id_refs: dict | None = None) -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 파일 | 절 | 참조 |", "|---|---|---|---|--:|"]
-    for a in sorted(anchors, key=lambda x: (x["alias"], x["num"])):
+    # 한 표에 두 계열이 든다 — 열이 그대로 대응한다(체계 §4.3.2 · DD-DS-05).
+    #   절 Tag 를 먼저, ID 를 뒤에 둔다. 계열은 `^[A-Z]+-` 로 갈린다.
+    items = sorted(anchors, key=lambda x: (x["alias"], x["num"])) + list(ids or [])
+    for a in items:
         # 🔴 절 제목에서 «별명 표기» 를 뗀다 — 닻이 그 제목에 붙어 있어 그대로 두면 겹쳐 보인다.
         sec = TAG_IN_TITLE.sub("", a["section"]).strip() or "—"
+        if len(sec) > 34:
+            sec = sec[:33] + chr(8230)      # 말줄임 — 절 제목은 원문이 정본이다
         # 🔴 파일 열«만» 그 사전 자리 기준이다 — 나머지 열은 모든 사전이 같다(SR-53).
         #    posixpath 를 쓴다: os.path 는 Windows 에서 `\` 를 섞는다.
         rel = posixpath.relpath(a["file"], here) if here else a["file"]
+        # 표시 텍스트는 «파일명» 이다 — 경로를 두 번 적으면 줄이 200칸을 넘어
+        #   검사 W6 가 그 자리에서 운다(2026-08-18 실측 95줄).
+        shown = rel.rsplit("/", 1)[-1]
+        used = ((id_refs or {}).get(a["alias"], 0) if ID_KIND.match(a["alias"])
+                else cnt.get(a["num"], 0))
         rows.append(f"| {a['alias']} | `{a['num']}` | "
-                    f"[{rel}]({rel}) | {sec} | {cnt.get(a['num'], 0)} |")
-    body = "\n".join(rows) if anchors else "**아직 심은 Tag 가 없다.**"
+                    f"[{shown}]({rel}) | {sec} | {used} |")
+    body = NL.join(rows) if items else "**아직 심은 Tag 가 없다.**"
     # 🔴 머리글의 링크도 «그 사전 자리» 기준이다 — 표만 고치면
     #    검사 E3 가 중첩 사전에서 그 자리를 잡는다(2026-08-18 실측).
     def fix(q: str) -> str:
@@ -182,6 +263,9 @@ def main() -> int:
         return 0
 
     anchors, refs = scan(root)
+    ids = scan_ids(root)
+    keep_numbers(base, ids)
+    id_refs = count_id_refs(root, ids)
 
     if a.rename:
         changed = rename(root, anchors)
@@ -195,7 +279,7 @@ def main() -> int:
     # 🔴 Tag 를 아직 안 쓰는 저장소에 사전을 «만들어 주지» 않는다.
     #    닻이 0 이고 사전 파일도 없으면 «정상» 이다 — 없는 것을 만들라고 매번 울면
     #    체계 §6 이 경고한 «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
-    if not anchors and not any(d.exists() for d in dicts):
+    if not anchors and not ids and not any(d.exists() for d in dicts):
         print("[gen_tags] Tag 를 쓰지 않는 저장소다 — 사전을 만들지 않는다")
         return 0
 
@@ -206,7 +290,7 @@ def main() -> int:
         keep = re.search(r"^updated: (\S+)", prev.decode("utf-8"), re.M) if prev else None
         date = a.date or (keep.group(1) if keep else "2026-08-18")
         here = idx.parent.relative_to(base).as_posix()
-        new = build(anchors, refs, date, here).encode("utf-8")
+        new = build(anchors, refs, date, here, ids, id_refs).encode("utf-8")
         if new == prev:
             continue
         rel = idx.relative_to(root).as_posix()
@@ -226,9 +310,9 @@ def main() -> int:
     if wrote:
         for rel in wrote:
             print(f"[gen_tags] 사전 갱신: {rel}")
-        print(f"  닻 {len(anchors)} · 참조 {len(refs)} · 사전 {len(dicts)}")
+        print(f"  닻 {len(anchors)} · ID {len(ids)} · 참조 {len(refs)} · 사전 {len(dicts)}")
     else:
-        print(f"[gen_tags] 이미 최신 (닻 {len(anchors)} · 참조 {len(refs)} · 사전 {len(dicts)})")
+        print(f"[gen_tags] 이미 최신 (닻 {len(anchors)} · ID {len(ids)} · 참조 {len(refs)} · 사전 {len(dicts)})")
     return 0
 
 

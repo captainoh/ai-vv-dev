@@ -135,3 +135,57 @@ def test_section_falls_back_when_no_heading(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"a.md": "닻만 있는 문장 " + ANCHOR + "\n"})
     _run(root)
     assert "478213905566" in _dict_of(root).read_text(encoding="utf-8")
+
+
+def _second(root: Path, rel: str) -> Path:
+    p = root / "documents" / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes("---\ntype: tag_index\nupdated: 2026-08-18\nstatus: reviewed\n---\n".encode("utf-8"))
+    return p
+
+
+def test_all_discovered_dictionaries_are_written(tmp_path: Path) -> None:
+    """사람이 둔 자리도 대상이 된다 — 선언이 아니라 발견이다 (SR-53)."""
+    root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
+    second = _second(root, "sub/Tag.md")
+    _run(root)
+    assert "478213905566" in _dict_of(root).read_text(encoding="utf-8")
+    assert "478213905566" in second.read_text(encoding="utf-8")
+
+
+def test_only_the_file_column_differs(tmp_path: Path) -> None:
+    """파일 열만 그 사전 자리 기준이고 나머지는 «같다»."""
+    root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 어떤 절 " + ANCHOR + "\n"})
+    second = _second(root, "sub/Tag.md")
+    _run(root)
+    top_row = [l for l in _dict_of(root).read_text(encoding="utf-8").split("\n") if "구성" in l and "|" in l][0]
+    sub_row = [l for l in second.read_text(encoding="utf-8").split("\n") if "구성" in l and "|" in l][0]
+    assert top_row != sub_row
+    strip = lambda r: [c for i, c in enumerate(r.split("|")) if i != 3]
+    assert strip(top_row) == strip(sub_row)
+
+
+def test_nested_dictionary_uses_a_relative_path(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
+    second = _second(root, "sub/Tag.md")
+    _run(root)
+    assert "[a.md](a.md)" in second.read_text(encoding="utf-8")
+    assert "[sub/a.md](sub/a.md)" in _dict_of(root).read_text(encoding="utf-8")
+
+
+def test_check_fails_when_one_dictionary_is_broken(tmp_path: Path) -> None:
+    """하나만 망가뜨려도 exit 1 — 사전마다 기대값을 따로 잰다."""
+    root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
+    second = _second(root, "sub/Tag.md")
+    _run(root)
+    assert _run(root, "--check").returncode == 0
+    second.write_bytes(second.read_text(encoding="utf-8").replace("구성", "틀림").encode("utf-8"))
+    assert _run(root, "--check").returncode == 1
+
+
+def test_top_dictionary_is_made_even_if_only_a_nested_one_exists(tmp_path: Path) -> None:
+    """정본이 없으면 만든다 — 없으면 어디서도 못 찾는 저장소가 된다."""
+    root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
+    _second(root, "sub/Tag.md")
+    _run(root)
+    assert _dict_of(root).exists()

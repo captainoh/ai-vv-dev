@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-18 | `v8.83` | [이름 사전은 여럿일 수 있다](Changelog/change_log_2026-08-18_v8.83_multi_tag_dictionary.md) | `체계 §4.3.2` — 사전의 배치 규격 |
 | 2026-08-18 | `v8.82` | [절을 «이름» 으로 가리킨다 (Tag)](Changelog/change_log_2026-08-18_v8.82_section_tags.md) | `체계 §4.3.2`(신설) · `§4.2.0` 에 `tag_index` 한 행 |
 | 2026-08-18 | `v8.81` | [Phase 번호는 Feature 안에서 유일하다](Changelog/change_log_2026-08-18_v8.81_phase_number_space.md) | `체계 §3.12.3` — 「자리」 표에 **번호 공간** 행 · 근거 노트 · **짝 문서 §3.14** |
 | 2026-08-17 | `v8.80` | [`§helper` 도구 ID 는 «가리켜질 때» 다](Changelog/change_log_2026-08-17_v8.80_conditional_helper_ids.md) | 체계 §4.2.5 한 구절 |

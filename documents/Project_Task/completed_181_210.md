@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 197 | 2026-08-18 | [Tag 사전이 여럿일 수 있다](completed_181_210/entry_2026-08-18_multi_tag_dictionary.md) | — |
 | 196 | 2026-08-18 | [절을 이름으로 가리킨다](completed_181_210/entry_2026-08-18_section_tags.md) | — |
 | 195 | 2026-08-18 | [Unit 층을 해체했다](completed_181_210/entry_2026-08-18_unit_layer_dissolved.md) | — |
 | 194 | 2026-08-17 | [Unit 층을 두지 않기로 했다](completed_181_210/entry_2026-08-17_unit_layer_closed.md) | — |

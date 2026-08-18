@@ -26,6 +26,7 @@ status: draft
 | 4 | [`type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)](feature_task/phase_04.md) | 🟢 |
 | 5 | [줄끝 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_05.md) | ⬜ |
 | 6 | [Tag 사전 생성기를 만들었다 ✅ (2026-08-18)](feature_task/phase_06.md) | 🟢 |
+| 7 | [Tag 사전을 발견된 모든 자리에 만든다 ✅ (2026-08-18)](feature_task/phase_07.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

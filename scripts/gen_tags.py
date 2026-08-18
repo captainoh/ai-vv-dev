@@ -23,12 +23,14 @@
 from __future__ import annotations
 
 import argparse
+import posixpath
 import re
 import sys
 from pathlib import Path
 
 DOCS = "documents"
 INDEX = "Tag.md"
+NL = chr(10)
 
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
 TAG = re.compile(r"\[([^\]\n]{1,30})\]<!--([tr])(\d{12,})-->")
@@ -46,10 +48,10 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [문서 지도](README.md) |
+| **진입점** | [문서 지도]({readme}) |
 | **성격** | **생성물** — `gen_tags.py` 가 만든다. 손으로 고치지 않는다(체계 §4.5) |
 
-> **규격은 [체계 §4.3.2](documentation_system/04_format.md) 가 갖는다.**
+> **규격은 [체계 §4.3.2]({spec}) 가 갖는다.**
 > 여기는 «어디에 무엇이 있나» 만 비춘다.
 >
 > **읽을 때는 검색이면 된다** — 접두 `t` + 번호로 원문 하나, `r` + 번호로 참조 전부.
@@ -104,17 +106,42 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     return anchors, refs
 
 
-def build(anchors: list[dict], refs: list[dict], date: str) -> str:
+def build(anchors: list[dict], refs: list[dict], date: str, here: str = "") -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 파일 | 절 | 참조 |", "|---|---|---|---|--:|"]
     for a in sorted(anchors, key=lambda x: (x["alias"], x["num"])):
         # 🔴 절 제목에서 «별명 표기» 를 뗀다 — 닻이 그 제목에 붙어 있어 그대로 두면 겹쳐 보인다.
         sec = TAG_IN_TITLE.sub("", a["section"]).strip() or "—"
+        # 🔴 파일 열«만» 그 사전 자리 기준이다 — 나머지 열은 모든 사전이 같다(SR-53).
+        #    posixpath 를 쓴다: os.path 는 Windows 에서 `\` 를 섞는다.
+        rel = posixpath.relpath(a["file"], here) if here else a["file"]
         rows.append(f"| {a['alias']} | `{a['num']}` | "
-                    f"[{a['file']}]({a['file']}) | {sec} | {cnt.get(a['num'], 0)} |")
+                    f"[{rel}]({rel}) | {sec} | {cnt.get(a['num'], 0)} |")
     body = "\n".join(rows) if anchors else "**아직 심은 Tag 가 없다.**"
-    return HEADER.format(date=date) + "\n" + body + "\n"
+    # 🔴 머리글의 링크도 «그 사전 자리» 기준이다 — 표만 고치면
+    #    검사 E3 가 중첩 사전에서 그 자리를 잡는다(2026-08-18 실측).
+    def fix(q: str) -> str:
+        return posixpath.relpath(q, here) if here else q
+
+    head = HEADER.format(date=date, readme=fix("README.md"),
+                         spec=fix("documentation_system/04_format.md"))
+    return head + NL + body + NL
+
+
+def find_dicts(base: Path) -> list[Path]:
+    """사전이 놓인 자리를 «발견» 한다 (체계 §4.3.2 · `SR-53`).
+
+    🔴 목록을 선언하지 않는다 — 사람이 `documents/` 아래 **임의의 자리**에 두면
+       그 자리가 대상이 된다. 선언이 아니라 **발견**이 규격이다.
+    🔴 정본(`documents/Tag.md`)은 없으면 만든다 — 그것이 없는 저장소는
+       사전을 어디서도 못 찾는다.
+    """
+    found = sorted(base.rglob(INDEX))
+    top = base / INDEX
+    if top not in found:
+        found.insert(0, top)
+    return found
 
 
 def rename(root: Path, anchors: list[dict]) -> list[str]:
@@ -164,30 +191,44 @@ def main() -> int:
             print("[gen_tags] 별명이 이미 맞다")
         anchors, refs = scan(root)
 
-    idx = base / INDEX
-    prev = idx.read_bytes() if idx.exists() else b""
+    dicts = find_dicts(base)
     # 🔴 Tag 를 아직 안 쓰는 저장소에 사전을 «만들어 주지» 않는다.
-    #    닻이 0 이고 파일도 없으면 «정상» 이다 — 없는 것을 만들라고 매번 울면
+    #    닻이 0 이고 사전 파일도 없으면 «정상» 이다 — 없는 것을 만들라고 매번 울면
     #    체계 §6 이 경고한 «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
-    if not anchors and not prev:
+    if not anchors and not any(d.exists() for d in dicts):
         print("[gen_tags] Tag 를 쓰지 않는 저장소다 — 사전을 만들지 않는다")
         return 0
-    # 🔴 날짜를 새로 찍지 않는다 — 내용이 같은데 updated 만 바뀌면 매번 «갱신» 이 된다.
-    keep = re.search(r"^updated: (\S+)", prev.decode("utf-8"), re.M) if prev else None
-    date = a.date or (keep.group(1) if keep else "2026-08-18")
-    new = build(anchors, refs, date).encode("utf-8")
 
-    if new == prev:
-        print(f"[gen_tags] 이미 최신 (닻 {len(anchors)} · 참조 {len(refs)})")
-        return 0
-    rel = idx.relative_to(root).as_posix()
-    if a.check:
-        print(f"[gen_tags] 🔴 사전이 실물과 어긋난다: {rel}")
+    stale, wrote = [], []
+    for idx in dicts:
+        prev = idx.read_bytes() if idx.exists() else b""
+        # 🔴 날짜를 새로 찍지 않는다 — 내용이 같은데 updated 만 바뀌면 매번 «갱신» 이 된다.
+        keep = re.search(r"^updated: (\S+)", prev.decode("utf-8"), re.M) if prev else None
+        date = a.date or (keep.group(1) if keep else "2026-08-18")
+        here = idx.parent.relative_to(base).as_posix()
+        new = build(anchors, refs, date, here).encode("utf-8")
+        if new == prev:
+            continue
+        rel = idx.relative_to(root).as_posix()
+        if a.check:
+            stale.append(rel)
+            continue
+        idx.parent.mkdir(parents=True, exist_ok=True)
+        # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+        idx.write_bytes(new)
+        wrote.append(rel)
+
+    if stale:
+        for rel in stale:
+            print(f"[gen_tags] 사전이 실물과 어긋난다: {rel}")
         print("  --check 없이 다시 실행할 것")
         return 1
-    # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
-    idx.write_bytes(new)
-    print(f"[gen_tags] 사전 갱신: {rel} (닻 {len(anchors)} · 참조 {len(refs)})")
+    if wrote:
+        for rel in wrote:
+            print(f"[gen_tags] 사전 갱신: {rel}")
+        print(f"  닻 {len(anchors)} · 참조 {len(refs)} · 사전 {len(dicts)}")
+    else:
+        print(f"[gen_tags] 이미 최신 (닻 {len(anchors)} · 참조 {len(refs)} · 사전 {len(dicts)})")
     return 0
 
 

@@ -22,7 +22,7 @@ status: closed
 
 - [x] 규모 판정 — 「대」(도입 4단계 · 단계 사이 관찰 기간)
 - [x] 위치 판정 — `Works/doc_rule_monitoring/`(비기능 작업)
-- [x] 상위 링크 판정 — **없음**. `SyRS` 에 대응 요구 부재로 보았다
+- [x] 상위 링크 판정 — **없음**. `SyRS` 에 대응 요구 **부재**로 보았다 — `skillization` 과 같은 **개발 절차** 작업이라고
   - **2026-07-31 정정 — 위 두 판정이 모두 틀렸다.** 위치는 `Implementation/rule_monitoring/`,
     상위는 `System_Design/rule_monitoring_design` 이다. 경위는 **옛 Phase 11**.
     (당시 기록은 그때의 판단이므로 지우지 않고 남긴다 — 작업 원칙 `[21]`)
@@ -42,13 +42,16 @@ status: closed
 ## 3단 — 세션 인수인계 🟢 (2026-07-31 · 옛 Phase 9)
 
 - [x] `session_handoff/2026-07-31_ai-agent-skills_hook-verification.md` 작성
-- [x] **검사 사각지대를 따로 돌려 오탐 1종을 잡았다** — `검사 L1` 이 `type: runbook` 을 3건 오탐
+- [x] **검사 사각지대를 따로 돌려 오탐 1종을 잡았다** — `session_handoff/` 는 어느 프로젝트의
+      `documents/` 도 아니라 기본 실행에 안 걸린다
+  - `검사 L1` 이 `type: runbook` 을 **3건 오탐**했다 — 체계 §1.4 가 정한 **규격인데**
+    검사기가 그 폴더를 **몰라** 문서 루트 규칙으로 **떨어뜨렸다**
 - [x] `WORKSPACE_DOC_DIR`·`WORKSPACE_DOC_TYPES` 신설로 해소(오탐 3 → 0). 본 저장소 회귀 없음
 - [x] `H1` hook 이 새 handoff 를 목록에 잡는 것 확인 (2건 → 3건)
 
 ## 4단 — 세션 마무리 🟢 (2026-08-03 · 옛 Phase 18)
 
-- [x] 열린 handoff **2건**을 판정해 닫았다(체계 §1.4)
+- [x] 열린 handoff **2건**을 판정해 닫았다(체계 §1.4) — **이번 세션 시작에 빠뜨렸던 절차**다
 - [x] **승격 1건** — handoff 에만 있던 구현 함정을 `SDD` §3.3 으로 옮겼다
 - [x] 새 handoff 작성 — `2026-08-03_ai-agent-skills_h5-registered.md`
 - [x] **닫는 행위가 `검사 E3` 를 냈다** — 체계 §1.4 에 그 연쇄를 명시(`v7.26`)

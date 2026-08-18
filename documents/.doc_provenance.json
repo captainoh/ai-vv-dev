@@ -71,15 +71,6 @@
     "documents/SDD/rule_monitoring/05_thresholds.md": "b967d4a4af8d6e8532e2e85c508ffeadcdde22b9d66bf32363aa3d1adfb7d380",
     "scripts/check_all.py": "76299ea5982a6b2301cfe1d1fce4c278bd41bcf7796e952b584bee11e27a6104"
   },
-  "documents/Implementation/rule_monitoring/feature_plan.md": {
-    "documents/SDD/rule_monitoring_design.md": "e3ccd5b1a7da3adadd540a973032205e4a4a1260032acf5d1a6208283077e9e5",
-    "documents/documentation_system/README.md": "1a34f507e7f68fbcddb231fea46bb905f5cdf8e16d56a2c7e77df3dd0dff0404",
-    "scripts/check_docs.py": "d52f3f7b90b9aee809d4638605475004fadd4200faa43a0ecd68216abc5c5e35",
-    "skills/doc-work/SKILL.md": "dc22aaa2141fb2c2c990b1ddf12691ca326608d74342b9167cd39046901aacad",
-    "skills/doc-verify/SKILL.md": "24379f3ba59dfe1bf42f549257e2b5f30c5da3bb16e26ceb02cb26ecd33edc4e",
-    "skills/change-contract/SKILL.md": "36c490df8e311d1161aebd17e170b56f9f5b3c259df4429b5d564d5bc26e9cf6",
-    "documents/Reference/claude_structure.md": "da8fca771293f76fa0763d0313382de4e5ddd567ae2e8e77ff806205c8d97dfa"
-  },
   "documents/Implementation/rule_monitoring/helpers/feature_plan.md": {
     "documents/SDD/rule_monitoring/06_helper.md": "8f7d6bbe688e06ef4dbb05fd58d8bd1f2e3c0306660953ac0f64e406b55fd331"
   },
@@ -183,7 +174,7 @@
   },
   "documents/Works/rule_monitoring_unit_dissolution/work_plan.md": {
     "documents/Analysis/unit_layer_necessity.md": "fc267e77d859cb93ca404e5079129f477ce8420f69ed93ee7030903886960a2b",
-    "documents/Works/rule_monitoring_introduction/work_task.md": "8e97643238d93173ad467cf68161ba8f6019a7a045b7f2796455cc7431fa03ae",
+    "documents/Works/rule_monitoring_introduction/work_task.md": "879c1795370641281bfe0a74149e3adb081b5f35325c0e20d34097a9f517d71c",
     "documents/Works/rule_monitoring_introduction/work_plan.md": "837bf45a2e02067f7bd15ab08a4acadf73d4e195d7752cd44bb4ca65a79d053e",
     "documents/documentation_system/templates.md": "08533c2909412a533e50f6012241be8842658674ff102a3f52454f59972fcb51",
     "documents/SDD/SDD_Top.md": "269403ce22d604c231601925186a03a242c8688f844d4515b3fed46c023c905d"

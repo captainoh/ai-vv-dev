@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 195 | 2026-08-18 | [Unit 층을 해체했다](completed_181_210/entry_2026-08-18_unit_layer_dissolved.md) | — |
 | 194 | 2026-08-17 | [Unit 층을 두지 않기로 했다](completed_181_210/entry_2026-08-17_unit_layer_closed.md) | — |
 | 193 | 2026-08-17 | [판 번호와 변경로그를 맞댄다](completed_181_210/entry_2026-08-17_version_entry_check.md) | — |
 | 192 | 2026-08-17 | [helper 도구를 사슬에 넣었다](completed_181_210/entry_2026-08-17_helper_chain.md) | — |

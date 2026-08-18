@@ -56,8 +56,8 @@ status: reviewed
 | 공통형식 | `492945728626` | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 0 |
 | 구성 | `478213905566` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 1 |
 | 구역단위 | `311804512308` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 0 |
-| 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Unit Implementation — 계획 (박제 … | 0 |
-| 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Unit Implementation — 진척 (`fe… | 0 |
+| 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 0 |
+| 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 0 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 0 |
 | 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 0 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 0 |

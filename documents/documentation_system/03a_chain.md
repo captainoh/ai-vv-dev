@@ -289,11 +289,11 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 > **작성예시**: [전체 구조 · Unit 목록 · Unit 간 인터페이스](../documentation_system/templates.md#33-sdd_top)
 
-### 3.4 Unit Implementation — 계획 (박제 해제) [구현계획]<!--t942332757555-->
+### 3.4 Implementation — 계획 (박제 해제) [구현계획]<!--t942332757555-->
 
 | 항목 | 값 |
 |------|-----|
-| 경로 | `documents/Implementation/<Unit_Name>/<Feature_Name>/feature_plan.md` |
+| 경로 | `documents/Implementation/<Feature>/feature_plan.md` — `<Unit>/` 한 단은 **선택**(체계 §1.1) |
 | 수명주기 | **갱신 — Feature 가 살아 있는 동안** |
 
 **"완료 시 박제"로 정하지 않는다.** Feature 는 완료 후에도 계속 살아 있기 때문이다.
@@ -337,11 +337,11 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 
 > **작성예시**: [Feature 구현 계획 — 갱신형](../documentation_system/templates.md#34-implementation-plan)
 
-### 3.5 Unit Implementation — 진척 (`feature_task.md`) [구현진척]<!--t707445536403-->
+### 3.5 Implementation — 진척 (`feature_task.md`) [구현진척]<!--t707445536403-->
 
 | 항목 | 값 |
 |------|-----|
-| 경로 | `documents/Implementation/<Unit_Name>/<Feature_Name>/feature_task.md` · 수명주기 **누적** |
+| 경로 | `documents/Implementation/<Feature>/feature_task.md` — `<Unit>/` 은 **선택** · 수명주기 **누적** |
 
 **계획서와 분리하는 이유**: 계획서는 "지금 이 기능이 어떻게 설계돼 있나"를 담고,
 진척은 "언제 무엇을 했나"를 쌓는다. 갱신과 누적이라 **한 파일에 두면 한쪽이 손상된다**(체계 §5).

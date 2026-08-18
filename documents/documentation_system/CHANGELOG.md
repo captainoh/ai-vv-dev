@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-18 | `v8.85` | [「Unit Implementation」이라는 옛 이름을 뺐다](Changelog/change_log_2026-08-18_v8.85_unit_naming.md) | `체계 §3.4` · `체계 §3.5` — 제목과 경로 |
 | 2026-08-18 | `v8.84` | [사전이 추적 ID 도 담는다](Changelog/change_log_2026-08-18_v8.84_tag_id_index.md) | `체계 §4.3.2` — 사전이 담는 것 |
 | 2026-08-18 | `v8.83` | [이름 사전은 여럿일 수 있다](Changelog/change_log_2026-08-18_v8.83_multi_tag_dictionary.md) | `체계 §4.3.2` — 사전의 배치 규격 |
 | 2026-08-18 | `v8.82` | [절을 «이름» 으로 가리킨다 (Tag)](Changelog/change_log_2026-08-18_v8.82_section_tags.md) | `체계 §4.3.2`(신설) · `§4.2.0` 에 `tag_index` 한 행 |

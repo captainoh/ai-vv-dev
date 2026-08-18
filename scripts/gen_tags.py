@@ -33,6 +33,8 @@ INDEX = "Tag.md"
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
 TAG = re.compile(r"\[([^\]\n]{1,30})\]<!--([tr])(\d{12,})-->")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
+# 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
+TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\]<!--[tr]\d{12,}-->")
 
 HEADER = """---
 type: tag_index
@@ -52,6 +54,9 @@ status: reviewed
 >
 > **읽을 때는 검색이면 된다** — 접두 `t` + 번호로 원문 하나, `r` + 번호로 참조 전부.
 > 이 사전은 참조를 **쓸 때** 번호를 찾는 창구다.
+>
+> **「절」 칸이 무엇을 가리키는지 말한다** — 파일만으로는 그 안 어디인지 모른다.
+> **「참조」 는 그 번호를 가리키는 곳의 수**다. `0` 이면 아직 아무도 안 쓴다.
 
 ---
 """
@@ -102,10 +107,12 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
 def build(anchors: list[dict], refs: list[dict], date: str) -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
-    rows = ["| 별명 | 번호 | 파일 | 참조 |", "|---|---|---|--:|"]
+    rows = ["| 별명 | 번호 | 파일 | 절 | 참조 |", "|---|---|---|---|--:|"]
     for a in sorted(anchors, key=lambda x: (x["alias"], x["num"])):
+        # 🔴 절 제목에서 «별명 표기» 를 뗀다 — 닻이 그 제목에 붙어 있어 그대로 두면 겹쳐 보인다.
+        sec = TAG_IN_TITLE.sub("", a["section"]).strip() or "—"
         rows.append(f"| {a['alias']} | `{a['num']}` | "
-                    f"[{a['file']}]({a['file']}) | {cnt.get(a['num'], 0)} |")
+                    f"[{a['file']}]({a['file']}) | {sec} | {cnt.get(a['num'], 0)} |")
     body = "\n".join(rows) if anchors else "**아직 심은 Tag 가 없다.**"
     return HEADER.format(date=date) + "\n" + body + "\n"
 

@@ -114,3 +114,24 @@ def test_written_as_lf(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
     _run(root)
     assert b"\r\n" not in _dict_of(root).read_bytes()
+
+
+def test_section_title_is_recorded(tmp_path: Path) -> None:
+    """어느 «절» 에 있는지 사전이 밝힌다 — 파일만으로는 못 찾는다."""
+    root = _repo(tmp_path, {"a.md": "# 문서\n\n## 3.7.3 문서 구성 " + ANCHOR + "\n\n본문.\n"})
+    _run(root)
+    assert "3.7.3 문서 구성" in _dict_of(root).read_text(encoding="utf-8")
+
+
+def test_anchor_markup_is_stripped_from_the_section_cell(tmp_path: Path) -> None:
+    """절 칸에 닻 표기를 그대로 두면 별명이 두 번 보인다."""
+    root = _repo(tmp_path, {"a.md": "# 문서\n\n## 3.7.3 문서 구성 " + ANCHOR + "\n"})
+    _run(root)
+    assert "<!--t478213905566-->" not in _dict_of(root).read_text(encoding="utf-8")
+
+
+def test_section_falls_back_when_no_heading(tmp_path: Path) -> None:
+    """제목 없이 문장에 붙은 닻도 사전에 든다."""
+    root = _repo(tmp_path, {"a.md": "닻만 있는 문장 " + ANCHOR + "\n"})
+    _run(root)
+    assert "478213905566" in _dict_of(root).read_text(encoding="utf-8")

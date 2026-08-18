@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-18
-status: draft
+status: closed
 source:
   - documents/documentation_system/Decisions/ADR-DS-0014_design_item_ids.md
   - documents/documentation_system/03b_non_chain.md

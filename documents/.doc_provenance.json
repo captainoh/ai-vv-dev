@@ -115,8 +115,8 @@
   },
   "documents/SDD/documentation_system_design.md": {
     "documents/documentation_system/README.md": "1a34f507e7f68fbcddb231fea46bb905f5cdf8e16d56a2c7e77df3dd0dff0404",
-    "documents/documentation_system/01_scope.md": "d5ba80f58209b28043d8a9b6d86b5559dd4a6d091b52bfc1098fcc1d8fd2549e",
-    "documents/documentation_system/06_traceability.md": "c223997acde18dc40cb019322797f917cf559f778532acbfa607ab4c7bb19257"
+    "documents/documentation_system/01_scope.md": "e75c001d453bb2740de6bb57652d761c0f5c0cd5b5bcd6aed593033136504caf",
+    "documents/documentation_system/06_traceability.md": "ef1dfa3e3ba91515765e4456ef1972f3b248cbaf72bc357913eb5a111d2b8292"
   },
   "documents/SDD/rule_monitoring/02_overview.md": {
     "scripts/check_docs.py": "6ebc6220611b289537a0bbcf3203ebe240c4f7b526d4c98f3ecaa97d3637f5dd"
@@ -182,13 +182,13 @@
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "68ee0d42d4c13a65d13430e6f5e7f85480cc7ce339d3641e7e3ec68dec770f90",
     "documents/SDD/documentation_system_design.md": "673b9434821a5a4af60244fe9dcda0d50618389771004943df90c58e3bad6505",
-    "documents/documentation_system/04_format.md": "16d1813e09e21d7532c3a22842367f271dd6c61591a9ba3fcc9d0b076a6bed6f",
+    "documents/documentation_system/04_format.md": "c5d545c61318cd67a4ba7c0c53945a869d14a94f3645bd473e802178e542503b",
     "scripts/gen_tags.py": "e6684de8b09a825def70d69e9f8441de06be2d61fb5327e2d21aa7647ead025f"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "fd5a2bea53f3c34a40b5266e63bbcb8d57f1919a2808eb98e4eb181594e8df3e",
+    "documents/documentation_system/03_documents.md": "ec109bf1fd764b7987741b76767338d5ad625498c102bb9f3b5b72b8041d461c",
     "documents/documentation_system/03a_chain.md": "af5291d56a58c9a73d4e79fea0015a370c8ba71aa83c5493fd3f5260758900c0",
     "documents/documentation_system/03b_non_chain.md": "8a4a1163e4e83f31ffd05e90175f8f3d10644d92767b2b154a5ed08d01436784",
-    "documents/documentation_system/04_format.md": "16d1813e09e21d7532c3a22842367f271dd6c61591a9ba3fcc9d0b076a6bed6f"
+    "documents/documentation_system/04_format.md": "c5d545c61318cd67a4ba7c0c53945a869d14a94f3645bd473e802178e542503b"
   }
 }

@@ -35,14 +35,20 @@ status: reviewed
 | type목록 | `227778700382` | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 0 |
 | 검사목록 | `111260224460` | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 0 |
 | 골격문서 | `337233200915` | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 0 |
+| 공통형식 | `492945728626` | [04_format.md](04_format.md) | 4. 공통 형식 | 0 |
 | 구성 | `478213905566` | [03b_non_chain.md](03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 1 |
 | 구역단위 | `311804512308` | [05_lifecycle.md](05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 0 |
+| 기존규칙공존 | `498434978342` | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 0 |
 | 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 0 |
 | 머리글표 | `561244327749` | [04_format.md](04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 0 |
 | 문서구조 | `682374265893` | [04_format.md](04_format.md) | 4.1 문서 구조 | 0 |
+| 문서상세 | `854400251458` | [03_documents.md](03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 0 |
+| 문서지도 | `195714997360` | [02_map.md](02_map.md) | 2. 문서 지도 | 0 |
 | 상위링크 | `333758366061` | [04_format.md](04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 0 |
 | 색원상태 | `136815639996` | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 0 |
 | 생성기규율 | `569348331303` | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 0 |
+| 생애주기축 | `215021908251` | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 0 |
+| 수명주기 | `694602488538` | [05_lifecycle.md](05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 0 |
 | 수명주기유도 | `724679467044` | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 0 |
 | 신선도 | `877926471159` | [04_format.md](04_format.md) | 4.4 신선도(staleness) 추적 | 0 |
 | 완료폴더 | `263143846134` | [03b_non_chain.md](03b_non_chain.md) | 3.12.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 0 |
@@ -51,7 +57,9 @@ status: reviewed
 | 적용범위 | `675127520621` | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 0 |
 | 정정배너 | `667619027834` | [05_lifecycle.md](05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 0 |
 | 조율형 | `135776853986` | [03b_non_chain.md](03b_non_chain.md) | 3.7.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 0 |
+| 추적성 | `276227597986` | [06_traceability.md](06_traceability.md) | 6. 추적성 | 0 |
 | 폴더문서 | `684398677296` | [03b_non_chain.md](03b_non_chain.md) | 3.14 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 0 |
+| 표기규칙 | `591111603429` | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 0 |
 | ADR-0001 | `664921806324` | [0001_change_contract_design.md](../Decisions/0001_change_contract_design.md) | — | 11 |
 | ADR-0002 | `783790280724` | [0002_memory_asset_rename.md](../Decisions/0002_memory_asset_rename.md) | — | 50 |
 | ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](../Decisions/0003_single_repo_typed_manifest.md) | — | 10 |
@@ -66,7 +74,7 @@ status: reviewed
 | ADR-0012 | `829770068011` | [0012_reject_h7_generalization.md](../Decisions/0012_reject_h7_generalization.md) | — | 6 |
 | ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](../Decisions/0013_reject_rule_check_two_way_link.md) | — | 4 |
 | ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](../Decisions/0014_sr38_not_implemented.md) | — | 6 |
-| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 4 |
+| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 14 |
 | ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](Decisions/ADR-DS-0002_toolform_implementation.md) | — | 3 |
 | ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](Decisions/ADR-DS-0003_toolform_syrs.md) | — | 9 |
 | ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](Decisions/ADR-DS-0004_placement_by_artifact.md) | — | 14 |

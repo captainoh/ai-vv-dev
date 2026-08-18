@@ -15,7 +15,7 @@ status: reviewed
 
 ---
 
-## 3. 각 문서 상세 — 어디에 두고 무엇을 담나
+## 3. 각 문서 상세 — 어디에 두고 무엇을 담나 [문서상세]<!--t854400251458-->
 
 **이 절이 담는 것**: 각 문서의 **경로 · 수명주기 · 판정 규칙**.
 **담지 않는 것**: **작성예시** — [documentation_system/templates.md](../documentation_system/templates.md) 로 옮겼다(이 문서 v7.12).

@@ -7,7 +7,7 @@ status: reviewed
 > 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)** — 본문의 **`memory/common.md`·`memory/codex.partial.md`**
 > 는 **`directives/common.md`·`directives/codex.partial.md`** 로 개명됐다(**repo 자산**).
 > 자동 메모리(`~/.claude/.../memory/`)와 `profiles/memory_policy.md` 는 **개명 대상이 아니다** — 지금도 그 이름이다.
-> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)).
+> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3[정정배너]<!--r667619027834--> (b)).
 > 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)
 
 # 분석: Antigravity · Claude Code · Codex 동시 사용 시 충돌 지점

@@ -11,7 +11,7 @@ status: closed
 | **변경 대상** | `scripts/gen_tags.py` — 대상 발견 · 상대경로 · 머리글 |
 | **계기** | 조율형 [`tag_dictionary_scope`](../../../../Works/tag_dictionary_scope/work_plan.md) — **Phase C·D** |
 
-> **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** — 상태 표시 전용
+> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 
 ---
 

@@ -30,7 +30,7 @@ status: closed
 - [x] **시험 3종 · 뮤테이션 1종** — 전체 **180 passed, 1 xfailed** · 뮤테이션 **18종** 통과
 - [x] **세 목록 등재는 필요 없다**(`D3`) — 새 검사 «코드» 가 아니라 기존 `F1`·`F3` 의
   **대상 범위를 좁힌 것**이다. Phase 57 과 같은 판정
-- [x] **규격에도 적었다** — 체계 §4.2(이 저장소 v8.32) · `doc-verify` 의 `F1` 행
+- [x] **규격에도 적었다** — 체계 §4.2[frontmatter]<!--r703342184161-->(이 저장소 v8.32) · `doc-verify` 의 `F1` 행
 - [x] **신선도 `STALE` 11건을 전수 판정하고 갱신했다** — 전부 이 Phase 가 원인이다.
   `check_docs.py` 를 근거로 거는 SDD 3파일·`Guide/doc_migration`·계획서들,
   `skills/` 를 거는 `skill_layer_design`·`doc_procedure`, `tests/` 를 거는 `Integration_Test`.

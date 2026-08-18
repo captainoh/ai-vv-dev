@@ -18,7 +18,7 @@ status: reviewed
 - **[갱신 2026-06-22]** §1·§2 (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
 - **관련**: `antigravity_structure.md`, `codex_structure.md`, `../SDD/typed_manifest_design.md`
-- **이 문서가 쓰는 기호**(체계 §0.2): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나)
+- **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나)
 
 > 아래는 실제 디스크로 확인한 사실과, 그에 대한 Claude Code의 표준 로드/적용 규칙이다.
 

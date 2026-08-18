@@ -11,11 +11,11 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [`SDD_Top`](SDD_Top.md) — 어느 설계가 어느 Unit 을 받나 |
-| **상위** | [`SyRS`](../SyRS/SyRS.md) — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5) |
+| **상위** | [`SyRS`](../SyRS/SyRS.md) — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5[implements]<!--r619387331328-->) |
 | **하위** | [`asset_sync`](../Implementation/Deploy/asset_sync/feature_plan.md) · [`profile_bootstrap`](../Implementation/Deploy/profile_bootstrap/feature_plan.md) |
 | **성격** | **갱신** — 배포 층이 살아 있는 동안 고쳐 나간다 |
 | **상태** | **구현됨** — `install/` 배포기 **3종**이 돌고 Feature 둘이 실재한다(2026-08-17 정정) |
-| **ID 접두** | **`TM`** — 이 설계의 항목은 `DD-TM-NN` 이다(체계 §4.2.5) |
+| **ID 접두** | **`TM`** — 이 설계의 항목은 `DD-TM-NN` 이다(체계 §4.2.5[implements]<!--r619387331328-->) |
 | **작성** | 2026-06-13 · Claude Code (Opus 4.8) — 이후 `rev.17` 까지 개정 |
 | **선행 문서** | `corrected_structure_and_maintainability.md`(실측 정정판) · `unified_structure_report.md`(초안 · 참조용) |
 
@@ -46,7 +46,7 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 | `SR-20`~`SR-26`·`SR-29` | **§9** | `boundary` — 만들지 않은 것 |
 
 > **이 표는 전수를 표방한다** — 요구가 늘었는데 행이 없으면 *"대응이 있다"* 로 잘못 읽힌다.
-> **빈칸을 두지 않는다** — 절이 없으면 **「미충족」** 이라 적는다(체계 §4.9 정신).
+> **빈칸을 두지 않는다** — 절이 없으면 **「미충족」** 이라 적는다(체계 §4.9[상위링크]<!--r333758366061--> 정신).
 >
 > **`SR-03`·`05`·`06`·`07` 은 본문에 ID 표기가 없었다** — 내용은 다루는데 요구 번호를 적지 않아
 > `검사 D13`(사슬 대조)이 어긋남으로 짚었다. 이 표가 그 자리를 메운다.
@@ -86,14 +86,14 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 **핵심 실측 발견**
 1. Claude · Antigravity · (추정)Codex가 **동일한 `SKILL.md` 표준**(YAML frontmatter + `scripts/`)을 공유 → 스킬 원본 1벌로 3개 CLI 커버 가능. 차이는 "로드 경로"가 대부분.
 2. 단, **frontmatter 필드는 다름**: Claude만 `allowed-tools`·`user-invocable`을 사용. (추가 키는 보통 타 CLI가 무시 → 대개 무해, 엄격검증 CLI만 필터 필요)
-3. `~/.gemini/.../science/`의 스킬 39개는 **Google DeepMind 배포 외부 플러그인**(`google-deepmind/science-skills`, v1.1.0, 자체 업데이터 보유) → **본 저장소 마이그레이션 대상 아님**(업스트림 포크가 되어 충돌·중복 유발).
+3. `~/.gemini/.../science/`의 스킬 39개는 **Google DeepMind 배포 외부 플러그인**(`google-deepmind/science-skills`, 체계 v1.1.0, 자체 업데이터 보유) → **본 저장소 마이그레이션 대상 아님**(업스트림 포크가 되어 충돌·중복 유발).
 4. `<data>`는 OneDrive(`C:\Users\<user>\OneDrive`) 비동기화 경로 → **Junction이 클라우드 sync와 충돌하지 않음**.
 
 ---
 
 ## 2. 설계 결정과 근거 — `Decisions/` 가 정본이다
 
-**결정과 버린 대안은 여기 쓰지 않는다**(체계 §3.3: SDD 는 갱신형, 결정은 박제).
+**결정과 버린 대안은 여기 쓰지 않는다**(체계 §3.3[SDD설명]<!--r426141148480-->: SDD 는 갱신형, 결정은 박제).
 설계가 바뀌어 본문을 덮어쓰면 **옛 결정 이유가 함께 지워진다.**
 
 | 무엇을 정했나 | 정본 |
@@ -266,8 +266,8 @@ rules:
 
 ## 5. Workflow — 절차는 `Guide/` 가 정본이다 (DD-TM-01)
 
-**v7.13 이후 절차의 정본은 [`documents/Guide/`](../Guide/install.md) 다.**
-이 절에는 **설계 관점에서만 의미가 있는 것**을 남긴다 — 절차를 여기 다시 적으면 두 벌이 된다(체계 §4.3).
+**체계 v7.13 이후 절차의 정본은 [`documents/Guide/`](../Guide/install.md) 다.**
+이 절에는 **설계 관점에서만 의미가 있는 것**을 남긴다 — 절차를 여기 다시 적으면 두 벌이 된다(체계 §4.3[SSOT]<!--r578290112078-->).
 
 | 하고 싶은 것 | 정본 |
 |---|---|

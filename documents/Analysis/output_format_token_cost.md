@@ -10,7 +10,7 @@ source:
 # 출력 형식이 토큰·정보전달량에 미치는 영향 — 개조식 + hierarchy vs 현행
 
 > 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/common.md` 는 **`directives/common.md`** 로 개명됐다.
-> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3 (b)).
+> 본문은 **그때의 사실이므로 고치지 않는다**(체계 §5.3[정정배너]<!--r667619027834--> (b)).
 > 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)
 
 > [!IMPORTANT]

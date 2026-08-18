@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---
 
@@ -44,7 +44,7 @@ source:
 | 사람 | *"`SR-53` 이 어디 정의돼 있나"* |
 | `검사 D13`(사슬 대조) | 요구→설계→구현→시험을 되짚을 때 정의처가 필요하다 |
 
-**플러그인은 미래다**(`Project_Task` 예정 73) — 그것이 없어도 **빈 골격이 아니다**(체계 §1.1).
+**플러그인은 미래다**(`Project_Task` 예정 73) — 그것이 없어도 **빈 골격이 아니다**(체계 §1.1[적용범위]<!--r675127520621-->).
 
 ### 2.2 닻을 심지 않는다 (사용자 결정)
 
@@ -89,7 +89,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `SyRS` `SR-54` | 여기(이 폴더) |
-| B | `SDD` `DD-DS-05` · 체계 §4.3.2 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| B | `SDD` `DD-DS-05` · 체계 §4.3.2[Tag규격]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
 | C | `gen_tags` — 정의처 넷 · ID 참조 세기 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15` 가 ID 행을 어떻게 보나 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E | 체계 절 Tag **97개** 부여 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |

@@ -52,7 +52,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
   (최초 1회 `marketplace add`+`install` 은 예외 → [install.md](install.md) §3)
 
 > **이 표가 이 문서의 정본이다.** [설계 문서](../SDD/typed_manifest_design.md) 는 여기를 링크한다 —
-> 같은 목록을 두 곳에 적으면 반드시 어긋난다(체계 §4.3).
+> 같은 목록을 두 곳에 적으면 반드시 어긋난다(체계 §4.3[SSOT]<!--r578290112078-->).
 
 ### 2.1 ⚠️ 삭제·개명은 일반 `install` 로 정리되지 않는다
 
@@ -142,7 +142,7 @@ SoT(예: agents/foo.md) 수정
 | **검사 결과를 읽는 법** | **`doc-verify` skill** · 고친 코드의 문서 찾기는 `doc-trace` |
 
 > **이 문서는 «배포·적용» 절차만 갖는다.** 문서 작업 절차의 정본은 **skill** 이며
-> 여기 옮겨 적지 않는다 — 두 벌이 되면 반드시 갈라진다(체계 §3.11.2).
+> 여기 옮겨 적지 않는다 — 두 벌이 되면 반드시 갈라진다(체계 §3.11.2[루트README]<!--r242670707620-->).
 > 규칙 전문은 [문서 관리 체계](../documentation_system/README.md) 가 갖는다.
 
 ---

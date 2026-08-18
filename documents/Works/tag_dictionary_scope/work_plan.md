@@ -18,14 +18,14 @@ source:
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---
 
 ## 1. 배경 — 규격이 「사전 하나」를 전제한다
 
 [Tag 도입](../tag_identifiers/walkthrough.md)이 세운 규격은 **루트 하나에 사전 하나**를 전제한다.
-체계 §4.3.2 도 `gen_tags.py` 도 그렇다.
+체계 §4.3.2[Tag규격]<!--r813540782699--> 도 `gen_tags.py` 도 그렇다.
 
 **실물은 그렇지 않다**(사용자 판정 · 2026-08-18).
 
@@ -68,7 +68,7 @@ source:
 
 | 포함 | 제외 |
 |---|---|
-| `OCD`·`SyRS`·`SDD`·체계 규격 | 다른 저장소 — 손댈 때 함께(체계 §0.1) |
+| `OCD`·`SyRS`·`SDD`·체계 규격 | 다른 저장소 — 손댈 때 함께(체계 §0.1[원문자]<!--r157026667174-->) |
 | `gen_tags` 다중 대상·상대경로 | **부여 확대** — 사건 트리거다 |
 | 검사 확인(고칠 것이 있는지) | 자리 잠금 — **의도적으로 안 한다** |
 
@@ -80,7 +80,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `OCD` `OC-0005` · `SyRS` `SR-53` | 여기(이 폴더) |
-| B | `SDD` `DD-DS-04` · 체계 §4.3.2 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| B | `SDD` `DD-DS-04` · 체계 §4.3.2[Tag규격]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
 | C | `gen_tags` 다중 대상 · 상대경로 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15`·`E3` 확인 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E | 검증 · 마감 | 여기(이 폴더) |

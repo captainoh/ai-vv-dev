@@ -16,7 +16,7 @@ source:
 | **진척** | [feature_task.md](feature_task.md) |
 
 > **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
-> 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3).
+> 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3[SSOT]<!--r578290112078-->).
 
 ---
 
@@ -44,7 +44,7 @@ source:
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).
-  **골격이 아니라 최소 실물로 썼다**(체계 §4.6.1) — 내용은 `SDD` 와 진척에서 모았다.
+  **골격이 아니라 최소 실물로 썼다**(체계 §4.6.1[골격문서]<!--r337233200915-->) — 내용은 `SDD` 와 진척에서 모았다.
 
 ---
 

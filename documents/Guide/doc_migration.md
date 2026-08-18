@@ -28,7 +28,7 @@ source:
 |---|---|---|
 | [`normalize_frontmatter.py`](../../scripts/normalize_frontmatter.py) | 한글 키 → 규격 필드 · 변경이력 **말미**로 이동 · `type` 폴더 유도 | **없다** — 체계가 정한 규격뿐 |
 | [`relink_docs.py`](../../scripts/relink_docs.py) | 저장소 전체의 경로 참조 갱신 | **대응표**(`--map`) |
-| [`check_docs.py`](../../scripts/check_docs.py) | 검증 — 검사 코드는 [체계 §4.6](../documentation_system/04a_checks.md) 이 갖는다 | 없다 |
+| [`check_docs.py`](../../scripts/check_docs.py) | 검증 — 검사 코드는 [체계 §4.6[검사목록]<!--r111260224460-->](../documentation_system/04a_checks.md) 이 갖는다 | 없다 |
 
 ---
 
@@ -48,7 +48,7 @@ source:
 
 ### 왜 (1) 이 (2) 보다 먼저인가
 
-**`type` 은 «파일 이름» 이 정한다**(체계 §4.2.0 · `v8.58`) — `work_plan.md`→`work_plan`.
+**`type` 은 «파일 이름» 이 정한다**(체계 §4.2.0[type목록]<!--r227778700382--> · `v8.58`) — `work_plan.md`→`work_plan`.
 이름이 규격에 없으면 **폴더가 받는다** — `Reference/`→`reference` · `Decisions/`→`decision`.
 **3종 밖 산출물은 기계가 고르지 않는다** — `reference` 냐 `analysis` 냐는 내용을 읽어야 갈린다.
 frontmatter 가 없는 문서는 `type` 을 정할 근거가 **폴더밖에 없다.**
@@ -287,7 +287,7 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 
 | 무엇 | 어디에 |
 |---|---|
-| 계획과 달라진 것 | 계획서에 **「결과」 절** 추가(체계 §3.7.3) |
+| 계획과 달라진 것 | 계획서에 **「결과」 절** 추가(체계 §3.7.3[구성]<!--r478213905566-->) |
 | 3종이 갖춰졌나 | `check_docs.py` **`D2`** — 작업 폴더는 계획서·`work_task`·`walkthrough` 를 다 갖는다 |
 | 판정·함정 | 진척서(`work_task`·`feature_task`) — **이것이 진짜 산출물이다** |
 | 완료 한 줄 | `Project_Task.md`(누적 — 기존 줄 불변) |
@@ -307,7 +307,7 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 - **2026-07-30 (2차)** — `triangle_game` 279문서 + `backend` 79 + `hosting` 10 적용에서 배운 것을 반영했다.
   **`updated` 근거가 없는 문서가 89건**이었다(`md_to_video` 는 1건) — 손으로 할 규모가 아니라
   **git 최초 커밋일 폴백**을 도구에 넣었다(89 → 0). `--follow` 와 **2단 폴백**이 필수인 이유를 §4 에 적었다.
-  검사기도 셋을 고쳤다 — **`README.md`=`moc` 면제** · **`glossary*`=`reference` 면제**(체계 §4.2.2 의 명시 예외) ·
+  검사기도 셋을 고쳤다 — **`README.md`=`moc` 면제** · **`glossary*`=`reference` 면제**(체계 §4.2.2[수명주기유도]<!--r724679467044--> 의 명시 예외) ·
   **`Works/` 에 `reference` 허용**(issue 가 조회용 산출물을 낸다). 5개 저장소에서 `L1` 0건을 역확인했다.
 
 - **2026-07-30** — 최초 작성. `md_to_video` 75문서 마이그레이션(1단계) 실검증을 근거로 한다.
@@ -328,5 +328,5 @@ python <ai_agent_skills>\scripts\check_docs.py --root .
 | 거짓 신선 | 문서를 고치지 않고 기준선만 다시 찍어 경보가 침묵한 상태 |
 | 가드(guard) | 안 하면 **테스트가 빨간불**이 되게 만든 강제 장치. 글로 적은 규칙보다 강하다 |
 | `core.ignorecase` | git 이 대소문자 차이를 무시하는 설정. Windows 기본 `true` |
-| 변경이력의 자리 | 체계 §4.1 이 정한 위치 — **본문 뒤 · 용어 요약표 앞**.<br>**v7.20 에서 바뀌었다** — 그 전에는 `Part 2`(본문 앞)였다 |
-| 모호 폭 문자 | `①` 처럼 터미널·뷰어마다 폭이 갈리는 글자(체계 §0.1) |
+| 변경이력의 자리 | 체계 §4.1[문서구조]<!--r682374265893--> 이 정한 위치 — **본문 뒤 · 용어 요약표 앞**.<br>**v7.20 에서 바뀌었다** — 그 전에는 `Part 2`(본문 앞)였다 |
+| 모호 폭 문자 | `①` 처럼 터미널·뷰어마다 폭이 갈리는 글자(체계 §0.1[원문자]<!--r157026667174-->) |

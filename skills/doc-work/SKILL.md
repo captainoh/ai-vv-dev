@@ -269,7 +269,11 @@ python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <�
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
 python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check            # 9) module 발췌
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
+python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```
+
+**`--sync-refs` 는 검사가 아니라 «맞추는» 것이다** — `--check` 가 어긋남을 알리면 이것으로 고친다.
+`skills/` 와 `documents/` 의 절 참조에 **이름과 숨은 번호**를 붙이고 유지한다(체계 §4.3[SSOT]<!--r578290112078-->).
 
 **7 만 root 가 다르다** — `session_handoff/` 는 저장소 밖이다(체계 §1.4[작업공간문서]<!--r531007037728-->).
 `check_all` 은 위로 올라가며 그 폴더를 찾고, 못 찾으면 조용히 건너뛴다.

@@ -28,7 +28,7 @@ status: closed
 **V4 가 계획을 한 번 뒤집었다** — `triangle_game` 에서 **9건**이 떴다.
 전부 `Implementation/` 아래의 `walkthrough.md` 이고, 그쪽은 `report` 로 **고칠 수 없다** —
 `FOLDER_TYPES["Implementation"]` 이 `{plan, log}` 라 **`L1` 과 `L4` 가 서로 반대를 요구**한다.
-**`walkthrough.md` 만 `Works/` 안으로 한정했다**(체계 §4.5.5 좁게 시작한다).
+**`walkthrough.md` 만 `Works/` 안으로 한정했다**(체계 §4.5.5[생성기규율]<!--r569348331303--> 좁게 시작한다).
 그 배치가 옳은가는 **다른 판단**이다 — 체계는 `Implementation/` 을 2종으로 규정한다.
 
 **조율은 짝 작업이 갖는다** →

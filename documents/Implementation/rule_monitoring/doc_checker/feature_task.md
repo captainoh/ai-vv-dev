@@ -13,7 +13,7 @@ status: draft
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 6, 13, 38, 43** |
 
 > **옛 `Phase NN` 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.
-> 새로 매기면 `Project_Task` 등의 참조가 끊긴다(체계 §3.14 가 절을 옮길 때 쓰는 방식).
+> 새로 매기면 `Project_Task` 등의 참조가 끊긴다(체계 §3.14[폴더문서]<!--r684398677296--> 가 절을 옮길 때 쓰는 방식).
 
 ---
 
@@ -65,4 +65,5 @@ status: draft
 | 108 | [`검사 D15` 신설: Tag 표기와 참조 무결성 ✅ (2026-08-18)](feature_task/phase_108.md) | 🟢 |
 | 109 | [`ADR` 표지와 `검사 R2` 의 축 ✅ (2026-08-18)](feature_task/phase_109.md) | 🟢 |
 | 110 | [숨은 번호가 검사 둘을 방해했다 ✅ (2026-08-18)](feature_task/phase_110.md) | 🟢 |
+| 111 | [숨은 번호를 분량에서 뺐다 ✅ (2026-08-19)](feature_task/phase_111.md) | 🟢 |
 

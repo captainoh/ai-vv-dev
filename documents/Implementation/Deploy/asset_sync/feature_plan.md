@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/typed_manifest_design.md`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(체계 §4.9 상향 단일) |
+| **상위** | [`../../../SDD/typed_manifest_design.md`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(체계 §4.9[상위링크]<!--r333758366061--> 상향 단일) |
 | **대상** | `install/install.ps1` · `install/sync_all.ps1` — **함께 움직이는 둘** |
 | **수명주기** | **[갱신]** — 배포 층이 살아 있는 동안 |
 | **만든 경위(박제)** | [`Works/memory_rename`](../../../Works/memory_rename/work_plan.md) · [`Works/stale_cleanup`](../../../Works/stale_cleanup/walkthrough.md) · [`Works/mcp_integration`](../../../Works/mcp_integration/work_plan.md) |
@@ -22,7 +22,7 @@ source:
 
 > [!NOTE]
 > **이 폴더는 «앞으로» 를 담는다.** 각 개선의 경위는 위 `Works/` 가 **박제로** 갖는다 —
-> 옮기지 않았다(체계 §0.1 · v7.22 소급 금지).
+> 옮기지 않았다(체계 §0.1[원문자]<!--r157026667174--> · v7.22 소급 금지).
 
 ---
 

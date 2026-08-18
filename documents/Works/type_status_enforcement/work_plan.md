@@ -13,10 +13,10 @@ source:
 |------|------|
 | 무엇 | `type` 12개 등재 · `status` 집합화 · 새 검사 `F5`·`W14` — **예정 50** |
 | 왜 | 규격에만 있고 **검사기가 거부한다** — 값을 못 붙이니 예정 51 이 막혀 있다 |
-| 상위 링크가 없는 이유 | 규격을 이행하는 것이 아니라 **그 장치를 만드는** 작업이다(체계 §4.9) |
+| 상위 링크가 없는 이유 | 규격을 이행하는 것이 아니라 **그 장치를 만드는** 작업이다(체계 §4.9[상위링크]<!--r333758366061-->) |
 | 되는 항목 | `Project_Task.md` §1 진행 중 |
 
-> **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
+> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
 
 ---
 
@@ -60,7 +60,7 @@ source:
 
 ## 4. 착수 전 발견 — 규격이 「같은 축 중복」을 안 막는다
 
-체계 §4.2.1 은 *"축이 넷"* 이라 하고 *"목록을 허용한다"* 고만 적는다.
+체계 §4.2.1[status목록]<!--r497268568364--> 은 *"축이 넷"* 이라 하고 *"목록을 허용한다"* 고만 적는다.
 그러면 `[draft, reviewed]` 가 **합법**이 된다 — 축 1 이 둘이다.
 
 `[closed, accepted]` 는 `검사 F5` 가 저절로 잡지만(계열이 하나로 정해진다),
@@ -74,7 +74,7 @@ source:
 | B-2 | `normalize_frontmatter.py` | [`helpers` Phase 03](../../Implementation/rule_monitoring/helpers/feature_task/phase_03.md) |
 | B-3 | `check_doc_staleness.py` | [`relation_checkers` Phase 86](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_86.md) |
 | F-1 | `SDD/rule_monitoring` 검사 목록 | [`spec_layer` Phase 84](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_84.md) |
-| F-2 | 체계 §4.2.x · §4.6 | [`documentation_system` Phase 97](../../Implementation/documentation_system/feature_task/phase_97.md) |
+| F-2 | 체계 §4.2[frontmatter]<!--r703342184161-->.x · §4.6 | [`documentation_system` Phase 97](../../Implementation/documentation_system/feature_task/phase_97.md) |
 | F-3 | `doc-work`·`doc-verify` 표 | [`doc_procedure` Phase 12](../../Implementation/Skills/doc_procedure/feature_task/phase_12.md) |
 | G | 판정·기록 | **여기**(이 폴더) |
 

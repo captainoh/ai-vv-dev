@@ -93,12 +93,13 @@ status: draft
 
 > 이 시나리오가 요구한 것: `SR-52`(요구를 사슬로 되짚을 수 있다)
 
-### OC-0005 · 떼어 낸 문서 뭉치에서 이름을 찾는다
+### OC-0005 · 다중 Tag.md 파일 처리
 
-1. 사람이 **문서 일부만** 손에 쥔다 — 아래 셋 중 하나다
-   - `documents/` **안에 사전이 여럿**이고 그중 가까운 것을 연다
-   - 사람이 **임의의 자리**에 `Tag.md` 를 두어 그 자리에서 찾는다
-   - [`documentation_system/`](../documentation_system/README.md) 만 **단독 배포**되었거나 `subtree` 로 흡수했다
+1. 다중 Tag.md 파일 Cases
+   - `documents/` 에 **여러개의 파일**이 존재할 수 있음.
+   - 사람이 **임의의 자리**에 `Tag.md` 를 추가할 수도 있음
+   - 문서 일부가 분리된 경우 : 예 [`documentation_system/`](../documentation_system/README.md) 만 **단독 배포**되면 그 안에 Tag.md 파일이 필요.
+   - `subtree` 로 여러개의 module을 흡수하고, module별로 documents를 보유하고 있는 경우
 2. 가장 가까운 **`Tag.md`** 를 연다
 3. 별명으로 **번호**를 얻는다
 4. 그 번호로 **검색**해 원문에 닿는다

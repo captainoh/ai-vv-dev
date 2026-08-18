@@ -27,7 +27,7 @@ status: reviewed
   구역 안에 **색인 포인터** 한 줄을 둔다 — 이 문서를 절 번호로 검색하는 안내다(체계 §4.2.4 · `v8.58`).
   🔴 **직전 커밋에서 검사를 느슨하게 했다가 되돌린 뒤 남은 몫**이다 — 그 9건은 오탐이 아니라 미이행이었다.
   체계 계열의 셋째 줄(*"실물은 `Changelog/` 안에"*)은 **뺐다** — 이 계열은 아직 한 파일이다.
-  경위: [`rule_monitoring` Phase 22](../../Implementation/rule_monitoring/feature_task/phase_22.md)
+  경위: [`rule_monitoring` Phase 22](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_87.md)
 
 - **2026-08-17 (44차)** — **`§9` 회귀 시험 절을 신설했다.** 대상: `SDD §0` 이행표 · `§7` 파일 지도·대응표 · 진입점 frontmatter.
   `SyRS` **`SR-17`**(회귀 점검)이 서고 이 절이 받는다 — `helper` 를 쓰지 않고 **승격**했다(체계 §3.3.0).

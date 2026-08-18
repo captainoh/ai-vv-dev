@@ -4,13 +4,14 @@ updated: 2026-08-17
 status: reviewed
 ---
 
-## Phase 23 — 사슬 대조를 설계에 세운다 🟢 (2026-08-17)
+## Phase 88 — 사슬 대조를 설계에 세운다 🟢 (2026-08-17)
 
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD` §10 신설(`08_chain.md`) · §0 이행표 · §7 지도·대응표 · 진입점 `implements` |
-| **계기** | 조율형 [`chain_consistency_check`](../../../Works/chain_consistency_check/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`chain_consistency_check`](../../../../Works/chain_consistency_check/work_plan.md) — **Phase B** |
 | **성격** | `SyRS` `SR-42` 가 선 «뒤» 에 받는다 |
+| **옛 번호** | Unit 축 `Phase 23` — 2026-08-18 에 자리를 정정했다([경위](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
 

@@ -4,12 +4,12 @@ updated: 2026-08-17
 status: reviewed
 ---
 
-## Phase 24 — 줄끝 규칙을 설계에 세운다 🟢 (2026-08-17)
+## Phase 89 — 줄끝 규칙을 설계에 세운다 🟢 (2026-08-17)
 
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD` §11 신설(`09_eol.md`) · §0 이행표 · §7 지도·대응표 · 진입점 `implements` |
-| **계기** | 조율형 [`eol_requirement`](../../../Works/eol_requirement/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`eol_requirement`](../../../../Works/eol_requirement/work_plan.md) — **Phase B** |
 | **성격** | `SyRS` `SR-18` 이 선 **뒤에** 받는다 |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -33,5 +33,6 @@ status: reviewed
 | 무엇 | 왜 설계인가 |
 |---|---|
 | **원인을 재는 선택** | 결과(출력 줄끝)를 재면 경로마다 시험이 필요하다 — 범위 판단이다 |
+| **옛 번호** | Unit 축 `Phase 24` — 2026-08-18 에 자리를 정정했다([경위](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)) |
 | 대상 경계 — `scripts/`·`hooks/` · `tests/` 제외 | fixture 는 임시 저장소에 쓰고 버린다 |
 | 실사고 3회 | 되풀이의 근거이자 이 규칙이 좁혀진 이유 |

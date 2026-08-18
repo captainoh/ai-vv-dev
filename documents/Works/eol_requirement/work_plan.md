@@ -47,7 +47,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `SyRS` `SR-18` · `IT-19` 요구 칸 | **여기**(이 폴더) |
-| B | `SDD` §11 · `DD-RM-10` · 이행표 · 진입점 `implements` | [`rule_monitoring` Phase 24](../../Implementation/rule_monitoring/feature_task/phase_24.md) |
+| B | `SDD` §11 · `DD-RM-10` · 이행표 · 진입점 `implements` | [`rule_monitoring` Phase 24](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_89.md) |
 | C | 검증 · 마감 | **여기** |
 
 ## 5. 순서

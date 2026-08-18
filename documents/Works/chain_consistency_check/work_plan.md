@@ -54,7 +54,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `SyRS` `SR-42` · 선행 실물 | **여기**(이 폴더) |
-| B | `SDD` §10 · `DD-RM-09` | [`rule_monitoring` Phase 23](../../Implementation/rule_monitoring/feature_task/phase_23.md) |
+| B | `SDD` §10 · `DD-RM-09` | [`rule_monitoring` Phase 23](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_88.md) |
 | C | `검사 D13` · 시험 · 세 목록 | [`doc_checker` Phase 104](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_104.md) |
 | D | 래칫 · 마감 | **여기** |
 

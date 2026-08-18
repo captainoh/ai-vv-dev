@@ -35,6 +35,13 @@ source:
 
 ## 변경이력
 
+- **2026-08-18** — **Unit 축에 있던 Phase 5건을 받았다** — [85](feature_task/phase_85.md) ·
+  [86](feature_task/phase_86.md) · [87](feature_task/phase_87.md) ·
+  [88](feature_task/phase_88.md) · [89](feature_task/phase_89.md).
+  옛 번호는 `19`·`21`~`24` 이고 **번호가 바뀐 것은 규격이 Feature 별 유일로 정해졌기 때문**이다(체계 `v8.81`).
+  다섯 다 「변경 대상」이 `SyRS`·`SDD` 라 **처음부터 이 Feature 의 몫**이었다.
+  조율: [`rule_monitoring_unit_dissolution`](../../../Works/rule_monitoring_unit_dissolution/work_plan.md) — Phase B
+
 - **2026-08-16** — **`SDD §2.3` 목록에 `F5`·`W14`**([Phase 84](feature_task/phase_84.md)).
   둘 다 문서 단위다 — 대조가 없다. **옛 `type` 값에서는 건너뛴다**(병행 수용).
 

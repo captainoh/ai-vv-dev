@@ -58,7 +58,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `SyRS` 요구 신설 · 시험 문서 `verifies` | **여기**(이 폴더) |
-| B | `SDD` §9 · 이행표 · ID · 계획서 복원 | [`rule_monitoring` Phase 21](../../Implementation/rule_monitoring/feature_task/phase_21.md) |
+| B | `SDD` §9 · 이행표 · ID · 계획서 복원 | [`rule_monitoring` Phase 21](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_86.md) |
 | C | 완료 구간 개설 · 마감 | **여기** |
 
 ## 5. 순서 — 🔴 `검사 D11` 이 이미 살아 있다

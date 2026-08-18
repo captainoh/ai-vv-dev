@@ -186,12 +186,12 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
 
 ## 변경이력
 
-- **2026-08-17 (8차)** — **사슬 대조가 섰다**([Phase 23](feature_task/phase_23.md)).
+- **2026-08-17 (8차)** — **사슬 대조가 섰다**([Phase 23](spec_layer/feature_task/phase_88.md)).
   `SyRS` `SR-42` 를 신설하고 `SDD` §10(`DD-RM-09`)이 받는다 — 선언과 계산값을 맞댄다.
   **첫 실행이 이 진입점의 결손을 짚었다** — frontmatter `implements` 가 §0 이행표보다 좁아
   `SR-39`·`SR-40`·`SR-41` 이 빠져 있었다(보충했다).
 
-- **2026-08-17 (7차)** — **회귀 시험 층이 설계에 섰다**([Phase 21](feature_task/phase_21.md) · [22](feature_task/phase_22.md)).
+- **2026-08-17 (7차)** — **회귀 시험 층이 설계에 섰다**([Phase 21](spec_layer/feature_task/phase_86.md) · [22](spec_layer/feature_task/phase_87.md)).
   `SyRS` `SR-17`(회귀 점검)을 신설하고 `SDD` §9(`DD-RM-08`)가 받는다 — `helper` 를 쓰지 않고 **승격**했다(체계 §3.3.0).
   Phase 22 는 그 계열 절 파일 **9개**에 「변경이력」 구역 + 색인 포인터를 넣었다(`검사 W14` 208 → 199).
   **곁에서 그 계열 `CHANGELOG.md` 의 8일 공백을 발견**해 `Project_Task` 예정 63 으로 등재했다.
@@ -205,7 +205,7 @@ subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
   `V4`(오탐)만은 여전히 **「사례 없음」**이다 — 9차가 적은 단서를 그대로 둔다.
   경위: [`Works/running_section_scope`](../../Works/running_section_scope/work_plan.md)
 
-- **2026-08-15 (5차)** — **`SR-34` 가 구현보다 좁았다**([Phase 19](feature_task/phase_19.md) · `SyRS` 20차).
+- **2026-08-15 (5차)** — **`SR-34` 가 구현보다 좁았다**([Phase 19](spec_layer/feature_task/phase_85.md) · `SyRS` 20차).
   요구 본문에 「문서 루트 전수」를 넣고 이행물 「수동」 표기를 고쳤다.
   🔴 **`SyRS` 19차와 같은 모양이다** — 하루 뒤 바로 옆 요구에서 같은 일이 났는데
   **아무 장치도 울리지 않았다.** `implements:` 는 «어느 요구인지» 만 말하고

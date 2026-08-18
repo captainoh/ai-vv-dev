@@ -47,6 +47,24 @@ ID_PATTERNS = (
     ("frontmatter", re.compile(r"^id:\s*(ADR-[A-Z0-9-]*\d)\s*$")),
 )
 ID_KIND = re.compile(r"^([A-Z]+(?:-[A-Z]+)?)-")
+
+# 계열의 «집» — 정의처는 여기 있다. 다른 자리의 같은 표기는 **인용**이다.
+# 🔴 이것이 없으면 rglob 순서가 정의처를 정한다 — `Implementation/` 이 `SyRS/` 보다
+#    먼저 읽혀 이행 표의 한 줄이 요구의 정의처로 둔갑한다(실측 15건).
+ID_HOME = {
+    "SR": "SyRS/",
+    "IT": "Integration_Test/",
+    "OC": "OCD/",
+    "MRS": "MRS/",
+    "DD": "SDD/",
+    "ADR": "Decisions/",
+}
+
+
+def _is_home(kind: str, rel: str) -> bool:
+    """그 자리가 이 계열의 «집» 인가. 집이 정해지지 않은 계열은 어디든 집이다."""
+    part = ID_HOME.get(kind)
+    return True if part is None else part in rel
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
 TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\]<!--[tr]\d{12,}-->")
 
@@ -138,11 +156,27 @@ def scan_ids(root: Path) -> list[dict]:
                 if not m:
                     continue
                 ident = m.group(1)
-                seen.setdefault(ident, {
+                rel = path.relative_to(base).as_posix()
+                k = ID_KIND.match(ident)
+                at_home = _is_home(k.group(1).split("-")[0] if k else "", rel)
+                cur = seen.setdefault(ident, {
                     "alias": ident, "num": "",
-                    "file": path.relative_to(base).as_posix(),
+                    "file": rel,
                     "section": _section_of(lines, i),
+                    "dups": [], "home": at_home,
                 })
+                if at_home and not cur["home"]:
+                    # 집을 뒤늦게 만났다 — 그쪽이 정의처다. 앞서 잡은 것은 인용이었다.
+                    cur.update(file=rel, section=_section_of(lines, i), home=True)
+                    continue
+                if at_home != cur["home"] or rel == cur["file"]:
+                    continue
+                # 🔴 «조용히 버리지» 않는다 — 같은 ID 가 집 안에 둘이면 사전은 한 곳만
+                #    가리키게 되고, 나머지 정의처는 **없는 것처럼** 보인다.
+                if at_home and rel not in cur["dups"]:
+                    cur["dups"].append(rel)
+    for d in seen.values():
+        d.pop("home", None)
     return sorted(seen.values(), key=lambda x: x["alias"])
 
 
@@ -283,6 +317,14 @@ def main() -> int:
         print("[gen_tags] Tag 를 쓰지 않는 저장소다 — 사전을 만들지 않는다")
         return 0
 
+    clash = [d for d in ids if d.get("dups")]
+    if clash:
+        for d in clash:
+            where = " · ".join([d["file"]] + d["dups"])
+            print(f"[gen_tags] ID 가 두 곳 이상에서 정의됐다: {d['alias']} ← {where}",
+                  file=sys.stderr)
+        print("  정의처는 하나여야 한다 — 사전은 첫 자리만 담는다", file=sys.stderr)
+
     stale, wrote = [], []
     for idx in dicts:
         prev = idx.read_bytes() if idx.exists() else b""
@@ -306,6 +348,8 @@ def main() -> int:
         for rel in stale:
             print(f"[gen_tags] 사전이 실물과 어긋난다: {rel}")
         print("  --check 없이 다시 실행할 것")
+        return 1
+    if clash:
         return 1
     if wrote:
         for rel in wrote:

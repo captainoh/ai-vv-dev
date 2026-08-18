@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+NL = chr(10)
+
 REPO = Path(__file__).resolve().parent.parent
 GEN = REPO / "scripts" / "gen_tags.py"
 
@@ -238,3 +240,47 @@ def test_withdrawn_id_is_not_collected(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| ~~`SR-98`~~ | 철회 | — |\n"})
     _run(root)
     assert not _dict_of(root).exists()
+
+
+ID_ROW = "| **SR-99** | 이런 요구 |"
+
+
+def test_duplicate_id_definition_is_reported(tmp_path: Path) -> None:
+    """같은 ID 가 두 곳에서 정의되면 «조용히» 버리지 않는다.
+
+    🔴 사전은 첫 자리만 담는다 — 경고가 없으면 나머지 정의처가
+       **없는 것처럼** 보인다. 사전이 틀리는 것보다 조용한 것이 더 위험하다.
+    """
+    doc = "## 1. 요구" + NL + NL + ID_ROW + NL
+    root = _repo(tmp_path, {"SyRS/a.md": doc, "SyRS/b.md": doc})
+    r = _run(root)
+    assert r.returncode == 1
+    assert "SR-99" in r.stderr
+    assert "SyRS/a.md" in r.stderr and "SyRS/b.md" in r.stderr
+
+
+def test_single_id_definition_is_quiet(tmp_path: Path) -> None:
+    """정의처가 하나면 아무 말도 하지 않는다 — 경보 피로를 만들지 않는다."""
+    root = _repo(tmp_path, {"SyRS/a.md": "## 1. 요구" + NL + NL + ID_ROW + NL})
+    r = _run(root)
+    assert r.returncode == 0
+    assert "두 곳" not in r.stderr
+
+
+def test_citation_outside_the_home_is_not_the_definition(tmp_path: Path) -> None:
+    """이행 표의 인용을 정의처로 삼지 않는다 — 계열마다 «집» 이 있다.
+
+    🔴 집이 없으면 rglob 순서가 정의처를 정한다 — `Implementation/` 이 `SyRS/` 보다
+       먼저 읽혀 인용이 정의로 둔갑한다(실측 15건).
+    """
+    row = "| **SR-99** | 이런 요구 |"
+    root = _repo(tmp_path, {
+        "Implementation/x/feature_plan.md": "## 1. 이 층이 이행하는 요구" + NL + NL + row + NL,
+        "SyRS/SyRS.md": "## 2. 품질 요구" + NL + NL + row + NL,
+    })
+    r = _run(root)
+    assert r.returncode == 0, r.stderr
+    line = [l for l in _dict_of(root).read_text(encoding="utf-8").split(NL)
+            if l.startswith("| SR-99 ")][0]
+    assert "SyRS.md" in line and "feature_plan" not in line
+    assert "품질 요구" in line

@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-08-17
+updated: 2026-08-18
 status: reviewed
 ---
 
@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 198 | 2026-08-18 | [추적 ID 를 사전에 담는다](completed_181_210/entry_2026-08-18_tag_id_index.md) | — |
 | 197 | 2026-08-18 | [Tag 사전이 여럿일 수 있다](completed_181_210/entry_2026-08-18_multi_tag_dictionary.md) | — |
 | 196 | 2026-08-18 | [절을 이름으로 가리킨다](completed_181_210/entry_2026-08-18_section_tags.md) | — |
 | 195 | 2026-08-18 | [Unit 층을 해체했다](completed_181_210/entry_2026-08-18_unit_layer_dissolved.md) | — |

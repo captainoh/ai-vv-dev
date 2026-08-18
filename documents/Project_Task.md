@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| Tag — 절을 이름으로 가리킨다 | 진행 중 (2/6단) | [진척](Works/tag_identifiers/work_task.md) |
+| Tag — 절을 이름으로 가리킨다 | 진행 중 (3/6단) | [진척](Works/tag_identifiers/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.12.1) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

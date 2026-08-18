@@ -106,6 +106,8 @@ VALID_TYPE = {
     #      짝 문서는 *"규칙의 정본은 체계 §3 이다"* 라고 스스로 적는다.
     #      이름 규칙(`NN_<slug>.md`)도 머리글 4행(§4.2.4)도 맞지 않는다.
     "template",
+    # Tag 사전 — 절 이름의 «생성물» 사전 (체계 §4.3.2 · v8.82).
+    "tag_index",
 }
 
 # 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
@@ -188,7 +190,7 @@ FOLDER_TYPES = {
     "Guide": {"guide"},
 }
 # 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.13).
-ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task",
+ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
               # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.11 · §4.5)
               "glossary", "metrics"}
 
@@ -216,6 +218,7 @@ FILENAME_TYPES = {
     # 🔴 이름이 값을 «잠근다» — 이 자리가 비어 있어 짝 문서가 `guide` 인 채로
     #    반년을 살았다(2026-08-17 감사). `L1` 은 체계 폴더를 몰라 조용했다.
     "templates.md": {"template"},
+    "Tag.md": {"tag_index"},
     # 🔴 `SDD_Top.md` 는 이름이 고정이라 잠글 수 있다(v8.73) — 형태(사슬형/지도형)는
     #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
     #    잠금이 성립하지 않는다(체계 §3.3.1).

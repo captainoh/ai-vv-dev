@@ -268,6 +268,7 @@ python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>    
 python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <작업공간>  # 7) 작업공간 축
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
 python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check            # 9) module 발췌
+python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
 ```
 
 **7 만 root 가 다르다** — `session_handoff/` 는 저장소 밖이다(체계 §1.4).

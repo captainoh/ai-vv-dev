@@ -136,8 +136,11 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 7 | `check_docs.py --docs session_handoff` | **저장소 밖**(2026-08-14 신설) |
 | 8 | `check_docs.py --all-roots` | **흡수된 하위 저장소**(2026-08-15 신설) |
 | 9 | `gen_module_task.py --check` | **module 발췌가 최신인가**(2026-08-16 신설) |
+| 10 | `gen_tags.py --check` | **Tag 사전이 실물과 맞나**(2026-08-18 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
+- **10 은 번호가 «뒤에» 붙었다** — 4 옆이 논리적이나 끼워 넣으면 5~9 가 밀리고
+  바깥이 「`check_all` 4단계」처럼 **번호로** 인용한다(`검사 D4` · 2026-08-18)
 - `SKIP_IF_MISSING` 은 **단계 이름**을 열쇠로 쓴다. 6이 `check_docs.py` 를 두 번째로 쓰기 때문이다
 - **7 만 root 가 다르다** — `WORKSPACE_STEPS` 가 그것을 정하고 `find_workspace()` 가 위로 올라가며 찾는다.
   못 찾으면 **건너뛴다.** `session_handoff/done/` 은 **검사에서 뺐다** —
@@ -714,7 +717,7 @@ Implementation/**/feature_task/ 를 찾는다
 
 | 항목 | 값 |
 |---|---|
-| `--check` | 갱신이 필요하면 **exit 1** — `check_all` 4·5단계가 이렇게 부른다 |
+| `--check` | 갱신이 필요하면 **exit 1** — `check_all` 4·5·10단계가 이렇게 부른다 |
 | 대상이 없으면 | **조용히 통과**한다(다른 저장소에는 없을 수 있다) |
 | 쓰기 | **`write_bytes`** — 줄끝을 바꾸지 않는다 |
 | 진입점 이름 | `feature_task.md` — 옛 `Work_Task.md` 는 `LEGACY_NAMES` 가 지적한다 |

@@ -36,6 +36,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
 | `test_change_contract.py` | `scripts/check_change_contract.py` — 공통 + **고유** 규칙 | `SR-30` |
 | `test_eol_write.py` | `scripts/`·`hooks/` 의 파일 쓰기 — **줄끝** | — |
+| `test_tag_width.py` | Tag 의 «숨은 번호» 가 폭·식별자 계산에서 빠지나 — 체계 §4.3.2 | — |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |

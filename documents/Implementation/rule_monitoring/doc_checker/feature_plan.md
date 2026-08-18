@@ -597,6 +597,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-18 (12차)** — **폭 계산에서 Tag 의 «숨은 번호» 를 뺐다**([Phase 107](feature_task/phase_107.md)).
+  읽는 화면에 없는 글자를 세면 `검사 W6` 이 **없는 초과**를 보고한다(체계 §4.3.2 · `v8.82`).
+  `check_answer.py` 가 **같은 함수를 import** 하므로 두 축이 한 정의를 쓴다.
+  🔴 **`display_width` 는 안 고쳤다** — 순수 함수에 markdown 지식을 넣으면 다른 데서 조용히 틀린다.
+  앞 문서화는 조율형 [`tag_identifiers`](../../../Works/tag_identifiers/work_plan.md) 이 갖는다.
+
 - **2026-08-17 (11차)** — **`검사 D14` 신설**([Phase 106](feature_task/phase_106.md)).
   본문의 `이 문서 vX.Y` 와 `Changelog/` 파일을 맞댄다 — **한 방향만**(본문 → 파일).
   **첫 실행이 짝 문서의 «예시» 를 잡았다** — 펜스 안 가짜 판(`v3.2`)이라 `in_fence` 로 건너뛴다.

@@ -61,4 +61,5 @@ status: draft
 | 104 | [`검사 D13` 사슬 대조 🟢 (2026-08-17)](feature_task/phase_104.md) | ⬜ |
 | 105 | [이행표 파서 · `D13` 입도를 절 단위로 🟢 (2026-08-17)](feature_task/phase_105.md) | ⬜ |
 | 106 | [`검사 D14` 판 번호 ↔ 변경로그 🟢 (2026-08-17)](feature_task/phase_106.md) | ⬜ |
+| 107 | [폭 계산에서 Tag 의 «숨은 번호» 를 뺐다 ✅ (2026-08-18)](feature_task/phase_107.md) | 🟢 |
 

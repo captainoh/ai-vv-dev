@@ -1972,6 +1972,20 @@ def display_width(s: str) -> int:
     return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
 
 
+# Tag 의 «숨은 번호» (체계 §4.3.2 · v8.82) — 닻 `t` · 참조 `r` · 12자리 이상.
+#   🔴 하이픈을 받지 않는다 — 검색이 깨져 규격이 금지했다.
+TAG_HIDDEN = re.compile(r"<!--[tr]\d{12,}-->")
+
+
+def strip_tags(s: str) -> str:
+    """폭·식별자 계산에서 «숨은 번호» 를 뺀다 — 읽는 화면에 없는 글자다 (체계 §4.3.2).
+
+    🔴 `display_width` 자체는 고치지 않는다. 그 함수는 «글자의 폭» 만 아는 순수 함수라
+       markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
+    """
+    return TAG_HIDDEN.sub("", s)
+
+
 # 🔴 자기 판 번호 면제를 2026-08-02 에 없앴다 — 근거: Analysis/self_reference_marker_policy.md
 #   면제 셋(자기 절 참조·자기 판 번호·자기 정의 식별자) 중 **판 번호만** 해제했다.
 #   가른 기준은 «인용될 때 표지가 따라오는가» 다 —
@@ -2006,7 +2020,7 @@ def own_identifiers(doc: Doc) -> set[str]:
     for i, line in enumerate(doc.lines):
         if doc.in_fence[i]:
             continue
-        s = strip_quote(line)
+        s = strip_tags(strip_quote(line))
         for pat in (DEFINED_IN_CELL, DEFINED_IN_HEAD):
             m = pat.match(s)
             if m:
@@ -2028,7 +2042,7 @@ def metrics_of(doc: Doc) -> dict:
     body = [l for _, l in live if l.strip()]
     n = max(len(body), 1)
     bold = sum(len(BOLD.findall(l)) for l in body)
-    over = [i for i, l in live if display_width(l) > TERM_WIDTH]
+    over = [i for i, l in live if display_width(strip_tags(l)) > TERM_WIDTH]
     cols = 0
     for _, l in live:
         s = strip_quote(l)

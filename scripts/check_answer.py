@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_docs import (          # noqa: E402  — 지표 정의의 정본은 저쪽이다
     BOLD, REF_CLASSES, SECTION_MARKS, SECTION_REF, TERM_WIDTH,
-    LOOKBACK, Thresholds, count_cells, display_width, strip_quote,
+    LOOKBACK, Thresholds, count_cells, display_width, strip_quote, strip_tags,
 )
 
 
@@ -127,7 +127,7 @@ def measure(text: str) -> dict:
     return {
         "lines": len(body),
         "bold_per10": sum(len(BOLD.findall(l)) for l in body) / n * 10,
-        "overflow_pct": sum(1 for l in body if display_width(l) > TERM_WIDTH) / n * 100,
+        "overflow_pct": sum(1 for l in body if display_width(strip_tags(l)) > TERM_WIDTH) / n * 100,
         "max_cols": cols,
         "bare_refs": list(dict.fromkeys(bare)),
     }

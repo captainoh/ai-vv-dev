@@ -1,11 +1,12 @@
 ---
 type: sdd
 updated: 2026-08-18
-status: draft
-implements: [SR-50, SR-52]
+status: reviewed
+implements: [SR-50, SR-52, SR-53, SR-54]
 source:
   - documents/documentation_system/README.md
   - documents/documentation_system/01_scope.md
+  - documents/documentation_system/04_format.md
   - documents/documentation_system/06_traceability.md
 ---
 
@@ -38,6 +39,8 @@ source:
 |---|---|---|
 | `SR-50` 문서 작성규칙 | **§1**·**§2** | `documents/documentation_system/` — 규칙 문서 |
 | `SR-52` 추적 가능성 | **§3** | 체계 §4.9 링크 규격 · `검사 L2` |
+| `SR-53` 이름 사전의 배치 | **§3.1** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
+| `SR-54` 추적 ID 의 정의처 | **§3.2** | 사전의 ID 행 — 계열 다섯 · `gen_tags.py` |
 
 > **새 절을 만들면 이 표에 행을 더한다.** 이 표는 **전수를 표방한다** —
 > 요구가 늘었는데 행이 없으면 *"대응이 있다"* 로 잘못 읽힌다.
@@ -141,7 +144,7 @@ source:
 | 대상 | **발견 기반** — `documents/` 아래 `Tag.md` 가 **있는 자리** 전부 |
 | 내용 | **모두 같은 목록** — 그래서 «먼저 발견된 하나» 만 열면 된다 |
 | 예외 | **파일 열만** 그 사전 자리 기준 상대경로 |
-| 정본 | `documents/Tag.md` — 없으면 **만든다** |
+| 정본 | `documents/Tag.md` — 없으면 **만든다**(단 닻·ID·사전이 **전부 없으면** 만들지 않는다) |
 | 자리 | 잠그지 않는다 — 사람이 **임의의 자리**에 두는 것이 이 설계다 |
 
 ### 왜 «같은 목록» 인가
@@ -276,6 +279,13 @@ Tag 는 **별명(보임) + 숨은 번호**로 이루어지는데(§3.1), **ID �
 ---
 
 ## 변경이력
+
+- **2026-08-18 (2차)** — **§0 이행표와 `implements` 에 `SR-53`·`SR-54` 를 넣었다.**
+  이 문서가 스스로 *"이 표는 전수를 표방한다"* 고 적어 두었는데 두 행이 빠져 있었고,
+  `SDD_Top.md` 는 이미 넷을 대응시키고 있어 **두 문서가 어긋난 상태**였다.
+  **`source:` 에 `04_format.md` 를 더했다** — §3.1·§3.2 가 체계 §4.3.2 에 기대는데
+  근거 목록에 없어 **그 파일을 고쳐도 STALE 이 안 떴다.** 선언하지 않은 근거는 검사되지 않는다(§1.1).
+  `status` 를 `reviewed` 로 올렸다. 경위: [`Works/tag_alias_bulk/`](../Works/tag_alias_bulk/work_plan.md).
 
 - **2026-08-18** — `DD-DS-05` 에 **「계열마다 집이 있다」** 를 넣었다.
   **계기는 검증이 찾은 실제 결함이다** — 정의처 판정이 모양만 보고 있어

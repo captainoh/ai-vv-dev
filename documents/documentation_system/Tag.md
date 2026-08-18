@@ -74,7 +74,7 @@ status: reviewed
 | ADR-0012 | `829770068011` | [0012_reject_h7_generalization.md](../Decisions/0012_reject_h7_generalization.md) | — | 6 |
 | ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](../Decisions/0013_reject_rule_check_two_way_link.md) | — | 4 |
 | ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](../Decisions/0014_sr38_not_implemented.md) | — | 6 |
-| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 18 |
+| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | — | 21 |
 | ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](Decisions/ADR-DS-0002_toolform_implementation.md) | — | 3 |
 | ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](Decisions/ADR-DS-0003_toolform_syrs.md) | — | 9 |
 | ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](Decisions/ADR-DS-0004_placement_by_artifact.md) | — | 14 |
@@ -93,7 +93,7 @@ status: reviewed
 | DD-DS-02 | `478395455035` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 1 |
 | DD-DS-03 | `615028356440` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 1 |
 | DD-DS-04 | `422655843319` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 17 |
-| DD-DS-05 | `421715615669` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 15 |
+| DD-DS-05 | `421715615669` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 16 |
 | DD-RM-01 | `711883871262` | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
 | DD-RM-02 | `725022693428` | [03a_hook_doc.md](../SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 2 |
 | DD-RM-05 | `442485736559` | [04_relation.md](../SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 4 |
@@ -173,8 +173,8 @@ status: reviewed
 | SR-40 | `260158705239` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 59 |
 | SR-41 | `659844952337` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 49 |
 | SR-42 | `398065835275` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 27 |
-| SR-50 | `685513327852` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 33 |
+| SR-50 | `685513327852` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
 | SR-51 | `596892647678` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
-| SR-52 | `565875248294` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
-| SR-53 | `500305489772` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
-| SR-54 | `709669863690` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 18 |
+| SR-52 | `565875248294` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 35 |
+| SR-53 | `500305489772` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 44 |
+| SR-54 | `709669863690` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 28 |

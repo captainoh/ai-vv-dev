@@ -71,7 +71,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 | typed_manifest_design | `SR-01`~`SR-09`·`SR-13`~`SR-16`(배포·적용) · `SR-20`~`SR-26`·`SR-29`(boundary)<br>🔴 **`SR-10`~`SR-12` 는 절이 없다** — 그 설계 §0.1 이행표가 **「미충족」**으로 적는다(2026-08-17 정정) |
 | rule_monitoring_design | `SR-30`~`SR-34`·`SR-37`~`SR-41` · **`SR-17`**(회귀 점검) · `SR-27`·`SR-28`(boundary) |
 | skill_layer_design | `SR-36` · `SR-01`·`SR-02`(배포 면) · **`SR-32`(감시 면)** · **`SR-10`** |
-| documentation_system_design | `SR-50`·`SR-52`·**`SR-53`** · `SR-51`(boundary) |
+| documentation_system_design | `SR-50`·`SR-52`·**`SR-53`**·**`SR-54`** · `SR-51`(boundary) |
 
 **`SR-01`·`SR-02` 가 두 설계에 걸친다.** 두 벌이 아니다 —
 `skill_layer_design` 은 *"스킬도 하나의 원본에서 나간다"* 를,

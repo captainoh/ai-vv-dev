@@ -67,6 +67,7 @@ status: draft
 | 108 | [Phase 번호 공간을 규격에 넣었다 ✅ (2026-08-18)](feature_task/phase_108.md) | 🟢 |
 | 109 | [절에 «이름» 을 주는 규격을 세웠다 ✅ (2026-08-18)](feature_task/phase_109.md) | 🟢 |
 | 110 | [이름 사전이 여럿일 수 있다 ✅ (2026-08-18)](feature_task/phase_110.md) | 🟢 |
+| 111 | [사전이 추적 ID 도 담는다 ✅ (2026-08-18)](feature_task/phase_111.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

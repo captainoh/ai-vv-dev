@@ -343,6 +343,25 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
     return by_sec, by_num
 
 
+def _code_spans(line: str) -> list[tuple[int, int]]:
+    """인라인 코드 span 구간 — `백틱` 쌍이 만드는 자리.
+
+    🔴 그 «안» 에는 열쇠를 넣지 않는다 — 코드 span 은 글자를 그대로 보여 주므로
+       숨은 주석이 «화면에 그대로» 나온다(2026-08-19 사용자 관측 · 2,594건).
+    """
+    out, pos = [], 0
+    while True:
+        a = line.find("`", pos)
+        if a < 0:
+            break
+        b = line.find("`", a + 1)
+        if b < 0:
+            break
+        out.append((a, b))
+        pos = b + 1
+    return out
+
+
 def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
     """한 줄의 추적 ID 인용에 «이름 + 숨은 번호» 를 붙인다 (체계 §4.3.2 · v8.92).
 
@@ -352,12 +371,13 @@ def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
     """
     # 🔴 링크 «목적지» 안은 손대지 않는다 — `](경로)` 안에 열쇠를 넣으면 링크가 깨진다.
     spans = [(mm.start(), mm.end()) for mm in LINK_TARGET.finditer(line)]
+    spans += _code_spans(line)                        # 인라인 코드 span — 화면에 그대로 보인다
     out, pos = [], 0
     for m in ID_REF.finditer(line):
         if m.start() < pos:
             continue
         if any(a <= m.start() < b for a, b in spans):
-            continue                                  # 링크 목적지
+            continue                                  # 링크 목적지 · 코드 span
         if m.start() > 0 and line[m.start() - 1] == "[":
             continue                                  # 닻·참조의 별명 안이다
         j = m.end()
@@ -435,7 +455,10 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               if not live[i] or RECORD_ROW.match(line) or SKIP_MARK in line:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
+              code = _code_spans(line)
               for m in SKILL_REF.finditer(line):
+                  if any(a <= m.start() < b for a, b in code):
+                      continue                    # 코드 span 안 — 주석이 화면에 그대로 나온다
                   sec, name, tag = m.group(2), m.group(3), m.group(4)
                   if tag:
                       key = tag[len("<!--r"):-len("-->")]

@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| 무엇을 했나 | `체계 §3.7.8[조율형]<!--r135776853986-->` 신설(`v8.43`) · `doc-place`·`doc-work` 에 지칭 |
+| 무엇을 했나 | `체계 §3.7.8`[조율형]<!--r135776853986--> 신설(`v8.43`) · `doc-place`·`doc-work` 에 지칭 |
 | 결과 | 4건에 대 보니 **2건이 단방향** — 선례로 삼은 것까지 |
 | 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_08.md) · [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md) |
 
@@ -18,7 +18,7 @@ status: closed
 
 ## 1. 문제
 
-`체계 §3.7.1[계획서차이]<!--r437816781805-->` 은 자리가 **하나**라고 전제한다 — 종료되면 `Works`, 계속 살면 `Implementation`.
+`체계 §3.7.1`[계획서차이]<!--r437816781805--> 은 자리가 **하나**라고 전제한다 — 종료되면 `Works`, 계속 살면 `Implementation`.
 한 작업의 몫이 갈리면 그 양자택일이 성립하지 않는다.
 
 실증 셋이 **규격 없이 각자** 풀었다. 예정 35 는 그 상태를 *"판정을 되풀이하다 수렴했다"* 로 적었다.

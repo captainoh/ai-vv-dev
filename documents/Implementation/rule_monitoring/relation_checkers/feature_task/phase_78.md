@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | 요구 `SR-33[SR-33]<!--r875951831942-->`(변경 계약) |
+| **상위** | 요구 `SR-33`[SR-33]<!--r875951831942-->(변경 계약) |
 | **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md) Phase A |
 
 - [x] 🟢 새 규칙 `phase-to-feature-plan` — `change_contract.common.yaml`

@@ -51,7 +51,7 @@ status: closed
 
 ## Phase 4 — 체계 되먹임 ✅ (2026-08-14 · 체계 v8.42)
 
-- [x] `체계 §0.1[원문자]<!--r157026667174-->` 에 사각지대 한 덩어리
+- [x] `체계 §0.1`[원문자]<!--r157026667174--> 에 사각지대 한 덩어리
 - [x] `documentation_system/Changelog/` 한 파일 · `README` 판 번호
 - [x] `Implementation/documentation_system/Work_Task/phase_07.md` · 색인 재생성
 - [x] 파급 확인 — 인용 **97건 / 28문서** 중 손본 것은 **1건**

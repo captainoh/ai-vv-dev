@@ -43,7 +43,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 - **결과**: 색인 한 줄이 잘 쓰였는지가 **그 메모리를 펼쳐 볼지**를 결정한다.
   2단 로딩의 원리와 나이 경고는 [claude_memory_system.md §1·§3](claude_memory_system.md) 이 정본이다.
 - **결과**: skill 은 **있는 줄 알아야 부른다.**
-  작업공간 `CLAUDE.md` `WP-3.6[WP-3.6]<!--r465709526470-->` 이 *"`doc-work` skill 을 쓴다"* 를 한 줄 적어 둔 이유가 이것이다 —
+  작업공간 `CLAUDE.md` `WP-3.6`[WP-3.6]<!--r465709526470--> 이 *"`doc-work` skill 을 쓴다"* 를 한 줄 적어 둔 이유가 이것이다 —
   그 한 줄이 없으면 skill 을 만들어도 호출되지 않는다.
 
 ## 3. 계층 1·2 는 같은 원본에서 나온다
@@ -92,7 +92,7 @@ ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
 
 | 대상 | 지시한 규칙 | 언제 읽어야 하나 |
 |---|---|---|
-| `session_handoff/`(`done/` 제외) | `WP-3.6[WP-3.6]<!--r465709526470-->` | **세션 시작 시** — 활성 파일이 있으면 완료를 판정해 닫는다 |
+| `session_handoff/`(`done/` 제외) | `WP-3.6`[WP-3.6]<!--r465709526470--> | **세션 시작 시** — 활성 파일이 있으면 완료를 판정해 닫는다 |
 | 각 repo `CLAUDE.md` | 3층 구조 | 그 저장소에서 작업을 시작할 때 |
 | 프로젝트 `documents/` | 부록 A-3 · 프로젝트 `CLAUDE.md` §0 | 구현·변경·디버깅·질문 답변을 시작하기 전에 |
 
@@ -128,7 +128,7 @@ Get-ChildItem ./session_handoff -File          # done/ 을 제외하려면 -Recu
 
 ---
 
-## 용어 요약표 (`WP-17[WP-17]<!--r615032407641-->`)
+## 용어 요약표 (`WP-17`[WP-17]<!--r615032407641-->)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

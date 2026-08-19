@@ -40,7 +40,7 @@ status: closed
 - [x] `check_all` 6단계 · 기준선 **92 → 25**
 - [x] `install/sync_all.ps1` — 스킬 10개 배포·검증
 - [x] `walkthrough` 작성 · 예정 14(d) 갱신 · 완료 등재
-- [x] **`H3` 환기가 잡은 누락** — `tests/README.md` 목록 2줄 · `IT-21[IT-21]<!--r948858664638-->` 신설
+- [x] **`H3` 환기가 잡은 누락** — `tests/README.md` 목록 2줄 · `IT-21`[IT-21]<!--r948858664638--> 신설
 
 ---
 

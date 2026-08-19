@@ -15,6 +15,6 @@ status: closed
       `syrs-to-design` 이고 `**SR-`(**볼드**)를 본다
 - [x] 🟢 **실물 뮤테이션** — 패턴을 `**SR-9`(2자리 전용)로 좁히자
       **4자리 시험만** 붉어졌다. 자릿수 차이를 실제로 가른다
-- [x] **`IT-18[IT-18]<!--r206838184275-->` 에 등재** — 「`SR` ID 자릿수」 한 줄
+- [x] **`IT-18`[IT-18]<!--r206838184275--> 에 등재** — 「`SR` ID 자릿수」 한 줄
 
 경위: [`Works/ocd_and_id_scheme/`](../../../../Works/ocd_and_id_scheme/walkthrough.md)

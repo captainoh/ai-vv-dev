@@ -507,13 +507,15 @@ def test_id_citation_gets_a_key(tmp_path: Path) -> None:
     근거는 «합류» 다 — 다른 저장소의 같은 ID 와 겹칠 때 번호가 둘을 가른다.
     세 형태(백틱 · 평문 · 볼드)를 함께 잰다 — 하나만 되면 나머지가 조용히 남는다.
     """
-    body = "`SR-53` 과 SR-53 과 **SR-53** 를 본다." + NL
+    body = "SR-53 과 **SR-53** 를 본다. `SR-53` 은 코드 span 이라 손대지 않는다." + NL
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
                             "SyRS/SyRS.md": ID_DEF + NL, "a.md": body})
     _run(root, "--sync-refs")
     out = (root / "documents" / "a.md").read_text(encoding="utf-8")
-    assert out.count("[SR-53]<!--r500305489772-->") == 3, out
+    assert out.count("[SR-53]<!--r500305489772-->") == 2, out
     assert "**SR-53**[SR-53]<!--r500305489772-->" in out, out
+    # 🔴 코드 span 안은 «화면에 그대로 보인다» — 열쇠를 넣지 않는다(2026-08-19)
+    assert "`SR-53`" in out and "`SR-53[" not in out, out
 
 
 def test_id_definition_site_is_untouched(tmp_path: Path) -> None:

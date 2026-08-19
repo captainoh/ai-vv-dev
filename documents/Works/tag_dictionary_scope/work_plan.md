@@ -79,8 +79,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `OCD` `OC-0005[OC-0005]<!--r916435838900-->` · `SyRS` `SR-53[SR-53]<!--r500305489772-->` | 여기(이 폴더) |
-| B | `SDD` `DD-DS-04[DD-DS-04]<!--r422655843319-->` · 체계 §4.3.2[Tag규격]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | `OCD` `OC-0005`[OC-0005]<!--r916435838900--> · `SyRS` `SR-53`[SR-53]<!--r500305489772--> | 여기(이 폴더) |
+| B | `SDD` `DD-DS-04`[DD-DS-04]<!--r422655843319--> · 체계 §4.3.2[Tag규격]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
 | C | `gen_tags` 다중 대상 · 상대경로 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15`·`E3` 확인 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E | 검증 · 마감 | 여기(이 폴더) |

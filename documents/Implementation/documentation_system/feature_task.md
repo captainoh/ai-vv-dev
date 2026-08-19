@@ -82,6 +82,7 @@ status: draft
 | 123 | [열쇠를 코드 span 밖으로 🟢 (2026-08-19)](feature_task/phase_123.md) | 🟢 |
 | 124 | [`§3` 계열을 V-model 순서로 🟢 (2026-08-19)](feature_task/phase_124.md) | 🟢 |
 | 125 | [재번호가 닿지 않은 자리를 정리했다 🟢 (2026-08-19)](feature_task/phase_125.md) | 🟢 |
+| 126 | [앵커 링크 25건을 규칙대로 되돌렸다 🟢 (2026-08-19)](feature_task/phase_126.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

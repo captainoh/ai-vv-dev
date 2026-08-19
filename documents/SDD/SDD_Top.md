@@ -46,10 +46,10 @@ source:
 
 | 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](typed_manifest_design.md#3-저장소-디렉터리-구조) | 자산을 여러 CLI 로 **배포·적용** |
-| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](rule_monitoring_design.md#12-feature-구성--이-설계를-누가-이행하나) | 규칙을 **지키게** 하는 검사·hook |
-| [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md#2-묶음--함께-움직이는-것끼리) | 되풀이 절차를 **skill 로** |
-| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](documentation_system_design.md#4-산출물은-제자리에-둔다) | 문서 **작성규칙** 자체 |
+| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](typed_manifest_design.md) §3 | 자산을 여러 CLI 로 **배포·적용** |
+| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](rule_monitoring_design.md) | 규칙을 **지키게** 하는 검사·hook |
+| [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md) | 되풀이 절차를 **skill 로** |
+| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](documentation_system_design.md) §4 | 문서 **작성규칙** 자체 |
 
 **둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
 

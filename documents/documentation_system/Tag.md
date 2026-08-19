@@ -40,7 +40,7 @@ status: reviewed
 | ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](../Decisions/0013_reject_rule_check_two_way_link.md) | ADR-0013 · 「규칙과 검사 코드를 양방향으로 잇는다」… | 4 |
 | ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](../Decisions/0014_sr38_not_implemented.md) | ADR-0014 · `SR-38`(세션 종료 환기)을 **더… | 3 |
 | ADR-0015 | `711563051686` | [0015_reject_profiles_doc_axis.md](../Decisions/0015_reject_profiles_doc_axis.md) | ADR-0015 · 「`profiles/` 에 문서 서식 검… | 4 |
-| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 48 |
+| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 46 |
 | ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 0 |
 | ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 6 |
 | ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](Decisions/ADR-DS-0004_placement_by_artifact.md) | ADR-DS-0004 · 배치 판별을 «유형» 이 아니라 «… | 8 |
@@ -196,9 +196,9 @@ status: reviewed
 | glossary | `989667223799` | [03b_non_chain.md](03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | helper자리 | `606469517216` | [03a_chain.md](03a_chain.md) | 3.4.0 helper — 요구가 없는 기능의 자리 (v7.… | 16 |
 | implements | `619387331328` | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 43 |
-| module자리 | `730113140384` | [01_scope.md](01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 41 |
+| module자리 | `730113140384` | [01_scope.md](01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 40 |
 | module진척 | `183608548257` | [03b_non_chain.md](03b_non_chain.md) | 3.14.2 흡수된 module 이 있을 때 — `modul… | 34 |
-| module채택 | `639647583761` | [01_scope.md](01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 17 |
+| module채택 | `639647583761` | [01_scope.md](01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 16 |
 | status목록 | `497268568364` | [04_format.md](04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 36 |
 | stub규칙 | `591963742349` | [04_format.md](04_format.md) | 4.10 문서 이동 — 원위치에 stub 을 남긴다 | 18 |
 | task3층 | `358220900784` | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
@@ -217,13 +217,13 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 344 |
+| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 345 |
 | 네이밍 | `329403770371` | [04_format.md](04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](10_adoption.md) | 10.4 검증 | 3 |
 | 도입절차 | `219492372410` | [10_adoption.md](10_adoption.md) | 10. 도입과 마이그레이션 | 4 |
 | 루트README | `242670707620` | [03b_non_chain.md](03b_non_chain.md) | 3.12.2 저장소 루트 `README.md` — **담지 … | 20 |
-| 링크보수 | `827212297369` | [05_lifecycle.md](05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 16 |
+| 링크보수 | `827212297369` | [05_lifecycle.md](05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 17 |
 | 마감시점 | `336404081098` | [03b_non_chain.md](03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
 | 머리글표 | `561244327749` | [04_format.md](04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 54 |
 | 문서구조 | `682374265893` | [04_format.md](04_format.md) | 4.1 문서 구조 | 67 |
@@ -251,7 +251,7 @@ status: reviewed
 | 일괄절차 | `978976547801` | [10_adoption.md](10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 16 |
 | 자동로드발췌 | `837793185004` | [10_adoption.md](10_adoption.md) | 11. 자동 로드 파일용 발췌 | 16 |
 | 작업공간문서 | `531007037728` | [01_scope.md](01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 84 |
-| 재분류 | `162479871438` | [10_adoption.md](10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 7 |
+| 재분류 | `162479871438` | [10_adoption.md](10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 6 |
 | 적용범위 | `675127520621` | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 106 |
 | 전체진척 | `212867740441` | [03b_non_chain.md](03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
 | 절참조링크 | `686728186292` | [04_format.md](04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 23 |

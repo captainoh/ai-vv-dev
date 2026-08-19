@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-19 | `v8.101` | [부록 A 를 A-1·A-5 로 줄였다](Changelog/change_log_2026-08-19_v8.101_appendix_a_trim.md) | 체계 부록 A · `Project_Task` 예정 7 |
 | 2026-08-19 | `v8.100` | [3·4순위 결정 근거를 ADR 로 뗐다](Changelog/change_log_2026-08-19_v8.100_adr_extraction_2.md) | 체계 §3.14.2 · §3.3.1 · `Decisions/README.md` |
 | 2026-08-19 | `v8.99` | [결정 근거 둘을 ADR 로 뗐다 · 지도 결손을 메웠다](Changelog/change_log_2026-08-19_v8.99_adr_extraction.md) | 체계 §4.2.0 · §5.4 · `Decisions/README.md` |
 | 2026-08-19 | `v8.98` | [앵커 금지를 검사가 잰다](Changelog/change_log_2026-08-19_v8.98_anchor_check.md) | 체계 §4.6[검사목록]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행 |

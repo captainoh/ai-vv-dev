@@ -533,3 +533,26 @@ def test_unknown_id_is_not_keyed(tmp_path: Path) -> None:
     out = (root / "documents" / "a.md").read_text(encoding="utf-8")
     assert out.strip() == "없는 것 SR-99 다.", out
 
+
+def test_design_id_beside_a_requirement_id(tmp_path: Path) -> None:
+    """🔴 설계 항목은 요구 ID 와 «병기» 된다 — 괄호 안 어디서든 잡는다(체계 §4.2.5 · v8.94).
+
+    「여는 괄호 바로 뒤」만 인정하던 시절 `DD-RM-03`·`DD-RM-04` 가 사전에 못 들어갔고,
+    사전에 없으니 닻을 심을 목록에도 없어 **빈자리가 스스로를 감췄다**.
+    """
+    head = "### 3.9 hook `H8` — 마감 시점 (`SR-32` · DD-RM-04)"
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "SDD/rule_monitoring/03c.md": head + NL})
+    _run(root)
+    d = _dict_of(root).read_text(encoding="utf-8")
+    assert "| DD-RM-04 |" in d, d
+
+
+def test_design_id_in_body_is_not_a_definition(tmp_path: Path) -> None:
+    """대조군 — 본문의 `(DD-RM-04)` 는 인용이다. 절 제목에서만 거둔다."""
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "SDD/rule_monitoring/03c.md": "본문에 (DD-RM-04) 가 있다." + NL})
+    _run(root)
+    d = _dict_of(root).read_text(encoding="utf-8")
+    assert "| DD-RM-04 |" not in d, d
+

@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-19 | `v8.94` | [설계 항목 ID 를 요구 ID 와 병기해도 된다](Changelog/change_log_2026-08-19_v8.94_design_id_co_notation.md) | `체계 §4.2.5` — 「병기」 행 신설 |
 | 2026-08-19 | `v8.93` | [제외 표시의 «자리» 를 표 안에서 정했다](Changelog/change_log_2026-08-19_v8.93_skip_mark_in_table.md) | `체계 §4.3.2` 제외 표시 — 「자리」 행 신설 |
 | 2026-08-19 | `v8.92` | [추적 ID 에 닻을 심고 `WP` 계열을 열었다](Changelog/change_log_2026-08-19_v8.92_id_anchors_and_wp.md) | `체계 §4.3.2` 추적 ID 덩이(하위 절 둘 신설) · `체계 §5.2.1` 한 문단 |
 | 2026-08-19 | `v8.91` | [동기화 범위와 제외 표시를 규격에 적었다](Changelog/change_log_2026-08-19_v8.91_sync_scope_and_skip.md) | `체계 §4.3.2` — 하위 절 둘 신설(동기화 범위 · 제외 표시) |

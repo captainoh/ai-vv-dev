@@ -35,6 +35,7 @@ status: draft
 | 13 | [동기화 범위를 넓히고 제외 표시를 붙였다 🟢 (2026-08-19)](feature_task/phase_13.md) | 🟢 |
 | 14 | [닻을 «문서 밖» 에서도 읽고 ID 와 겹치지 않게 했다 🟢 (2026-08-19)](feature_task/phase_14.md) | 🟢 |
 | 15 | [ID 인용에 열쇠를 붙이는 동기화 🟢 (2026-08-19)](feature_task/phase_15.md) | 🟢 |
+| 16 | [병기된 설계 항목을 보게 하고 정의처를 지켰다 🟢 (2026-08-19)](feature_task/phase_16.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

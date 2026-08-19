@@ -1520,8 +1520,9 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
             continue
         for n, line in enumerate(doc.lines, 1):
             if line.startswith("#"):
-                # 🔴 닻의 «별명» 은 부여가 아니다 — `(DD-DS-04)[DD-DS-04]<!--t…-->` 는 한 번 센다(v8.92).
-                for did in DESIGN_ID.findall(strip_tags(line)):
+                # 🔴 닻의 «별명» 은 부여가 아니다 — `(DD-DS-04) [DD-DS-04]<!--t…-->` 는 한 번 센다(v8.92).
+                #    `strip_tags` 는 숨은 번호만 뗀다 — 대괄호 별명까지 함께 떼야 두 번 세지 않는다.
+                for did in DESIGN_ID.findall(TAG_ALIAS.sub("", line)):
                     where.setdefault(did, []).append(f"{doc.rel}:{n}")
     out: list[Finding] = []
     for did, places in sorted(where.items()):
@@ -2057,6 +2058,8 @@ def display_width(s: str) -> int:
 # Tag 의 «숨은 번호» (체계 §4.3.2 · v8.82) — 닻 `t` · 참조 `r` · 12자리 이상.
 #   🔴 하이픈을 받지 않는다 — 검색이 깨져 규격이 금지했다.
 TAG_HIDDEN = re.compile(r"<!--[tr]\d{12,}-->")
+# 별명 + 숨은 번호를 통째로 — 식별자를 «셀 때» 는 이쪽을 쓴다(닻이 이름을 두 번 보이게 하므로).
+TAG_ALIAS = re.compile(r"\[[^\]\n]{1,30}\]<!--[tr]\d{12,}-->")
 
 
 def strip_tags(s: str) -> str:

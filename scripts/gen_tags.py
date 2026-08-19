@@ -43,7 +43,10 @@ HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
 ID_PATTERNS = (
     ("표 행",   re.compile(r"^\|\s*\*{0,2}\[?\*{0,2}((?:SR|IT)-\d+)\*{0,2}\]?\*{0,2}\s*\|")),
     ("제목",    re.compile(r"^#{1,6}\s+((?:OC|MRS)-\d+)\b")),
-    ("절 제목", re.compile(r"^#{1,6}\s+.*\((DD-[A-Z]+-\d+)\)")),
+    # 🔴 «괄호 안 어디서든» 잡는다 — 실물은 요구 ID 와 병기한다(체계 §4.2.5 · v8.94).
+    #    「여는 괄호 바로 뒤」만 인정하면 병기된 항목이 사전에 못 들어가고,
+    #    사전에 없으면 닻을 심을 목록에도 없어 «빈자리가 스스로를 감춘다»(2026-08-19 실측).
+    ("절 제목", re.compile(r"^#{1,6}\s+.*\([^)\n]*?\b(DD-[A-Z]+-\d+)\b")),
     ("frontmatter", re.compile(r"^id:\s*(ADR-[A-Z0-9-]*\d)\s*$")),
     # 🔴 `ADR` 은 frontmatter 에 «주석을 못 넣는다» — 닻은 H1 제목에 심는다(체계 §4.3.2 · v8.92).
     ("H1 제목", re.compile(r"^#\s+(ADR-[A-Z0-9-]*\d)")),
@@ -365,6 +368,10 @@ def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
         if kind == "t":
             continue                                  # 정의처
         ident = m.group(1)
+        # 🔴 그 줄이 이미 «그 ID 의 닻» 을 갖고 있으면 정의처다 — 참조 열쇠를 붙이지 않는다.
+        #    닻이 줄 «끝» 에 오는 계열(제목형)에서는 바로 뒤만 봐서는 못 가른다(2026-08-19).
+        if f"[{ident}]<!--t" in line:
+            continue
         if re.fullmatch(r"[A-Z]+(?:-[A-Z]+)?-N+", ident):
             continue                                  # `SR-NN` — 자리표시자다(규격이 «모양» 을 적는 자리)
         want_num = by_id.get(ident)

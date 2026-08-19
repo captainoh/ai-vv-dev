@@ -25,54 +25,56 @@ status: reviewed
 | 별명 | 번호 | 파일 | 절 | 참조 |
 |---|---|---|---|--:|
 | 3분류근거 | `550035032975` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 1 |
-| ADR-0001 | `664921806324` | [0001_change_contract_design.md](Decisions/0001_change_contract_design.md) | ADR-0001 · 변경 계약(change-contract)… | 1 |
-| ADR-0002 | `783790280724` | [0002_memory_asset_rename.md](Decisions/0002_memory_asset_rename.md) | ADR-0002 · `memory/` 자산을 `directi… | 28 |
-| ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](Decisions/0003_single_repo_typed_manifest.md) | ADR-0003 · 단일 저장소 + 타입형 manifest … | 5 |
-| ADR-0004 | `230222463273` | [0004_external_review_response.md](Decisions/0004_external_review_response.md) | ADR-0004 · 외부 설계 검토 7건에 대한 처리 결정 | 2 |
-| ADR-0005 | `855065486632` | [0005_codex_agent_toml.md](Decisions/0005_codex_agent_toml.md) | ADR-0005 · Codex 에이전트 포맷 정정 — YAM… | 6 |
-| ADR-0006 | `473770034705` | [0006_reject_shared_agents_path.md](Decisions/0006_reject_shared_agents_path.md) | ADR-0006 · `~/.agents/skills` 단일 … | 2 |
-| ADR-0007 | `878035809022` | [0007_rule_monitoring_kickoff.md](Decisions/0007_rule_monitoring_kickoff.md) | ADR-0007 · 감시 층 — **착수 시점의 진단과 설계… | 10 |
-| ADR-0008 | `905988907648` | [0008_false_positive_layers.md](Decisions/0008_false_positive_layers.md) | ADR-0008 · 감시 규칙이 오탐을 낼 때 — **세 층… | 15 |
-| ADR-0009 | `379897924270` | [0009_vv_process_as_collaboration_model.md](Decisions/0009_vv_process_as_collaboration_model.md) | ADR-0009 · 사람–AI 협업 모델로 **V&V 프로세… | 8 |
-| ADR-0010 | `340398109046` | [0010_pilot_hello_spec_exemption.md](Decisions/0010_pilot_hello_spec_exemption.md) | ADR-0010 · `pilot-hello` 를 `SKILL… | 1 |
-| ADR-0011 | `762869056553` | [0011_drop_applied_system_version.md](Decisions/0011_drop_applied_system_version.md) | ADR-0011 · `documents/README.md` … | 1 |
-| ADR-0012 | `829770068011` | [0012_reject_h7_generalization.md](Decisions/0012_reject_h7_generalization.md) | ADR-0012 · 예정 20(c) `H7` 일반화를 **기… | 2 |
-| ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](Decisions/0013_reject_rule_check_two_way_link.md) | ADR-0013 · 「규칙과 검사 코드를 양방향으로 잇는다」… | 3 |
-| ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](Decisions/0014_sr38_not_implemented.md) | ADR-0014 · `SR-38`(세션 종료 환기)을 **더… | 4 |
-| ADR-0015 | `711563051686` | [0015_reject_profiles_doc_axis.md](Decisions/0015_reject_profiles_doc_axis.md) | ADR-0015 · 「`profiles/` 에 문서 서식 검… | 5 |
-| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 33 |
-| ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](documentation_system/Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 1 |
-| ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 7 |
-| ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md) | ADR-DS-0004 · 배치 판별을 «유형» 이 아니라 «… | 9 |
-| ADR-DS-0005 | `592322009487` | [ADR-DS-0005_work_docs_no_sizing.md](documentation_system/Decisions/ADR-DS-0005_work_docs_no_sizing.md) | ADR-DS-0005 · 작업 문서는 규모를 판정하지 않고 … | 4 |
-| ADR-DS-0006 | `289270161582` | [ADR-DS-0006_root_readme_links_only.md](documentation_system/Decisions/ADR-DS-0006_root_readme_links_only.md) | ADR-DS-0006 · 저장소 루트 `README.md` … | 3 |
-| ADR-DS-0007 | `219697160942` | [ADR-DS-0007_changelog_placement.md](documentation_system/Decisions/ADR-DS-0007_changelog_placement.md) | ADR-DS-0007 · 변경이력은 **끝**에 두고, **… | 5 |
-| ADR-DS-0008 | `896916301860` | [ADR-DS-0008_check_spec_from_false_positives.md](documentation_system/Decisions/ADR-DS-0008_check_spec_from_false_positives.md) | ADR-DS-0008 · 검사 규격은 **오탐 실측**이 정… | 3 |
-| ADR-DS-0009 | `480212525167` | [ADR-DS-0009_color_circle_state_only.md](documentation_system/Decisions/ADR-DS-0009_color_circle_state_only.md) | ADR-DS-0009 · 색 원은 **상태 전용**이고, 기… | 5 |
-| ADR-DS-0010 | `915929018096` | [ADR-DS-0010_frontmatter_value_needs_three_places.md](documentation_system/Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md) | ADR-DS-0010 · frontmatter 에 값·키를 … | 11 |
-| ADR-DS-0011 | `775665494132` | [ADR-DS-0011_handoff_closed_at_session_start.md](documentation_system/Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) | ADR-DS-0011 · 세션 handoff 는 **프로젝트… | 12 |
-| ADR-DS-0012 | `729549787659` | [ADR-DS-0012_three_strands_and_read_scope.md](documentation_system/Decisions/ADR-DS-0012_three_strands_and_read_scope.md) | ADR-DS-0012 · 체계를 **세 갈래**로 갈랐고, … | 10 |
-| ADR-DS-0013 | `222376063645` | [ADR-DS-0013_header_table_not_frontmatter.md](documentation_system/Decisions/ADR-DS-0013_header_table_not_frontmatter.md) | ADR-DS-0013 · 머리글 표를 **frontmatte… | 8 |
-| ADR-DS-0014 | `712152315717` | [ADR-DS-0014_design_item_ids.md](documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) | ADR-DS-0014 · 설계 항목에 **ID** 를 준다 … | 39 |
-| ADR-DS-0015 | `938984474022` | [ADR-DS-0015_section_tags.md](documentation_system/Decisions/ADR-DS-0015_section_tags.md) | ADR-DS-0015 · 절에 **Tag** 를 준다 — 무… | 6 |
+| ADR-0001 | `664921806324` | [0001_change_contract_design.md](Decisions/0001_change_contract_design.md) | ADR-0001 · 변경 계약(change-contract)… | 0 |
+| ADR-0002 | `783790280724` | [0002_memory_asset_rename.md](Decisions/0002_memory_asset_rename.md) | ADR-0002 · `memory/` 자산을 `directi… | 27 |
+| ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](Decisions/0003_single_repo_typed_manifest.md) | ADR-0003 · 단일 저장소 + 타입형 manifest … | 4 |
+| ADR-0004 | `230222463273` | [0004_external_review_response.md](Decisions/0004_external_review_response.md) | ADR-0004 · 외부 설계 검토 7건에 대한 처리 결정 | 1 |
+| ADR-0005 | `855065486632` | [0005_codex_agent_toml.md](Decisions/0005_codex_agent_toml.md) | ADR-0005 · Codex 에이전트 포맷 정정 — YAM… | 5 |
+| ADR-0006 | `473770034705` | [0006_reject_shared_agents_path.md](Decisions/0006_reject_shared_agents_path.md) | ADR-0006 · `~/.agents/skills` 단일 … | 1 |
+| ADR-0007 | `878035809022` | [0007_rule_monitoring_kickoff.md](Decisions/0007_rule_monitoring_kickoff.md) | ADR-0007 · 감시 층 — **착수 시점의 진단과 설계… | 9 |
+| ADR-0008 | `905988907648` | [0008_false_positive_layers.md](Decisions/0008_false_positive_layers.md) | ADR-0008 · 감시 규칙이 오탐을 낼 때 — **세 층… | 14 |
+| ADR-0009 | `379897924270` | [0009_vv_process_as_collaboration_model.md](Decisions/0009_vv_process_as_collaboration_model.md) | ADR-0009 · 사람–AI 협업 모델로 **V&V 프로세… | 7 |
+| ADR-0010 | `340398109046` | [0010_pilot_hello_spec_exemption.md](Decisions/0010_pilot_hello_spec_exemption.md) | ADR-0010 · `pilot-hello` 를 `SKILL… | 0 |
+| ADR-0011 | `762869056553` | [0011_drop_applied_system_version.md](Decisions/0011_drop_applied_system_version.md) | ADR-0011 · `documents/README.md` … | 0 |
+| ADR-0012 | `829770068011` | [0012_reject_h7_generalization.md](Decisions/0012_reject_h7_generalization.md) | ADR-0012 · 예정 20(c) `H7` 일반화를 **기… | 1 |
+| ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](Decisions/0013_reject_rule_check_two_way_link.md) | ADR-0013 · 「규칙과 검사 코드를 양방향으로 잇는다」… | 2 |
+| ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](Decisions/0014_sr38_not_implemented.md) | ADR-0014 · `SR-38`(세션 종료 환기)을 **더… | 3 |
+| ADR-0015 | `711563051686` | [0015_reject_profiles_doc_axis.md](Decisions/0015_reject_profiles_doc_axis.md) | ADR-0015 · 「`profiles/` 에 문서 서식 검… | 4 |
+| ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 32 |
+| ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](documentation_system/Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 0 |
+| ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 6 |
+| ADR-DS-0004 | `919292620716` | [ADR-DS-0004_placement_by_artifact.md](documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md) | ADR-DS-0004 · 배치 판별을 «유형» 이 아니라 «… | 8 |
+| ADR-DS-0005 | `592322009487` | [ADR-DS-0005_work_docs_no_sizing.md](documentation_system/Decisions/ADR-DS-0005_work_docs_no_sizing.md) | ADR-DS-0005 · 작업 문서는 규모를 판정하지 않고 … | 3 |
+| ADR-DS-0006 | `289270161582` | [ADR-DS-0006_root_readme_links_only.md](documentation_system/Decisions/ADR-DS-0006_root_readme_links_only.md) | ADR-DS-0006 · 저장소 루트 `README.md` … | 2 |
+| ADR-DS-0007 | `219697160942` | [ADR-DS-0007_changelog_placement.md](documentation_system/Decisions/ADR-DS-0007_changelog_placement.md) | ADR-DS-0007 · 변경이력은 **끝**에 두고, **… | 4 |
+| ADR-DS-0008 | `896916301860` | [ADR-DS-0008_check_spec_from_false_positives.md](documentation_system/Decisions/ADR-DS-0008_check_spec_from_false_positives.md) | ADR-DS-0008 · 검사 규격은 **오탐 실측**이 정… | 2 |
+| ADR-DS-0009 | `480212525167` | [ADR-DS-0009_color_circle_state_only.md](documentation_system/Decisions/ADR-DS-0009_color_circle_state_only.md) | ADR-DS-0009 · 색 원은 **상태 전용**이고, 기… | 4 |
+| ADR-DS-0010 | `915929018096` | [ADR-DS-0010_frontmatter_value_needs_three_places.md](documentation_system/Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md) | ADR-DS-0010 · frontmatter 에 값·키를 … | 10 |
+| ADR-DS-0011 | `775665494132` | [ADR-DS-0011_handoff_closed_at_session_start.md](documentation_system/Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) | ADR-DS-0011 · 세션 handoff 는 **프로젝트… | 11 |
+| ADR-DS-0012 | `729549787659` | [ADR-DS-0012_three_strands_and_read_scope.md](documentation_system/Decisions/ADR-DS-0012_three_strands_and_read_scope.md) | ADR-DS-0012 · 체계를 **세 갈래**로 갈랐고, … | 9 |
+| ADR-DS-0013 | `222376063645` | [ADR-DS-0013_header_table_not_frontmatter.md](documentation_system/Decisions/ADR-DS-0013_header_table_not_frontmatter.md) | ADR-DS-0013 · 머리글 표를 **frontmatte… | 7 |
+| ADR-DS-0014 | `712152315717` | [ADR-DS-0014_design_item_ids.md](documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) | ADR-DS-0014 · 설계 항목에 **ID** 를 준다 … | 38 |
+| ADR-DS-0015 | `938984474022` | [ADR-DS-0015_section_tags.md](documentation_system/Decisions/ADR-DS-0015_section_tags.md) | ADR-DS-0015 · 절에 **Tag** 를 준다 — 무… | 5 |
 | ADR규격 | `128997024082` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.9 Decisions (ADR) | 27 |
-| DD-DS-01 | `378441645391` | [documentation_system_design.md](SDD/documentation_system_design.md) | 1. 설계 원칙 — 여섯 (DD-DS-01) | 3 |
-| DD-DS-02 | `478395455035` | [documentation_system_design.md](SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 1 |
-| DD-DS-03 | `615028356440` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 1 |
-| DD-DS-04 | `422655843319` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 16 |
-| DD-DS-05 | `421715615669` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 25 |
-| DD-DS-06 | `455034603227` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.3 참조 동기화의 범위는 «배포되는가» 로 정한다 — `… | 8 |
-| DD-RM-01 | `711883871262` | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 9 |
-| DD-RM-02 | `725022693428` | [03a_hook_doc.md](SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 2 |
-| DD-RM-05 | `442485736559` | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 3 |
-| DD-RM-06 | `317732756789` | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — `SR-34` 이행 (DD-RM-06) | 2 |
-| DD-RM-07 | `297807378910` | [05_thresholds.md](SDD/rule_monitoring/05_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 1 |
-| DD-RM-08 | `640768083103` | [07_tests.md](SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — `SR-17` 이행 (DD-RM-08) | 16 |
-| DD-RM-09 | `199281884634` | [08_chain.md](SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — `SR-42` 이행 (DD-RM-09) | 9 |
-| DD-RM-10 | `962239496057` | [09_eol.md](SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — `SR-18` 이행 (DD-… | 19 |
-| DD-TM-01 | `504749541962` | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 11 |
-| DD-TM-02 | `924630875732` | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 8 |
-| DD-TM-03 | `471504244070` | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 5 |
+| DD-DS-01 | `378441645391` | [documentation_system_design.md](SDD/documentation_system_design.md) | 1. 설계 원칙 — 여섯 (DD-DS-01) | 4 |
+| DD-DS-02 | `478395455035` | [documentation_system_design.md](SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 0 |
+| DD-DS-03 | `615028356440` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 0 |
+| DD-DS-04 | `422655843319` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 15 |
+| DD-DS-05 | `421715615669` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 24 |
+| DD-DS-06 | `455034603227` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.3 참조 동기화의 범위는 «배포되는가» 로 정한다 — `… | 7 |
+| DD-RM-01 | `711883871262` | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
+| DD-RM-02 | `725022693428` | [03a_hook_doc.md](SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
+| DD-RM-03 | `198367223677` | [03b_hook_answer.md](SDD/rule_monitoring/03b_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 12 |
+| DD-RM-04 | `782887839036` | [03c_hook_code.md](SDD/rule_monitoring/03c_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 20 |
+| DD-RM-05 | `442485736559` | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 2 |
+| DD-RM-06 | `317732756789` | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — `SR-34` 이행 (DD-RM-06) | 1 |
+| DD-RM-07 | `297807378910` | [05_thresholds.md](SDD/rule_monitoring/05_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 0 |
+| DD-RM-08 | `640768083103` | [07_tests.md](SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — `SR-17` 이행 (DD-RM-08) | 15 |
+| DD-RM-09 | `199281884634` | [08_chain.md](SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — `SR-42` 이행 (DD-RM-09) | 8 |
+| DD-RM-10 | `962239496057` | [09_eol.md](SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — `SR-18` 이행 (DD-… | 18 |
+| DD-TM-01 | `504749541962` | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 10 |
+| DD-TM-02 | `924630875732` | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 7 |
+| DD-TM-03 | `471504244070` | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 4 |
 | IT-01 | `509261811469` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-02 | `431929233478` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 15 |
 | IT-03 | `126551296575` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
@@ -97,11 +99,11 @@ status: reviewed
 | IT-22 | `908321246406` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
 | IT-23 | `105524713696` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
 | MRS규격 | `940905576882` | [03a_chain.md](documentation_system/03a_chain.md) | 3.1 MRS — Market Requirement Spec… | 4 |
-| OC-0001 | `530278252764` | [OCD.md](OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 3 |
-| OC-0002 | `797636100554` | [OCD.md](OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
-| OC-0003 | `502446059195` | [OCD.md](OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 1 |
-| OC-0004 | `301032638977` | [OCD.md](OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 10 |
-| OC-0005 | `916435838900` | [OCD.md](OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 13 |
+| OC-0001 | `530278252764` | [OCD.md](OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 2 |
+| OC-0002 | `797636100554` | [OCD.md](OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 0 |
+| OC-0003 | `502446059195` | [OCD.md](OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
+| OC-0004 | `301032638977` | [OCD.md](OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 9 |
+| OC-0005 | `916435838900` | [OCD.md](OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 12 |
 | OCD규격 | `567375572245` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 6 |
 | Phase분할 | `781179298565` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.3 `feature_task` 를 Phase 별로 … | 15 |
 | SDD분리 | `750361799249` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.1 `SDD_Top` / `SDD_sub` 분리 | 25 |
@@ -136,7 +138,7 @@ status: reviewed
 | SR-29 | `499982228672` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 13 |
 | SR-30 | `880583194675` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 80 |
 | SR-31 | `987475076542` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
-| SR-32 | `561898453301` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 97 |
+| SR-32 | `561898453301` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 98 |
 | SR-33 | `875951831942` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
 | SR-34 | `548586679669` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 111 |
 | SR-36 | `819939602229` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 54 |
@@ -164,7 +166,7 @@ status: reviewed
 | WP-18 | `490051484420` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 27 |
 | WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 14 |
 | WP-20 | `971675815917` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
-| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 332 |
+| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 334 |
 | WP-22 | `502378883474` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
 | WP-23 | `901196516176` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 2 |
 | WP-24 | `138294029931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
@@ -189,7 +191,7 @@ status: reviewed
 | frontmatter | `703342184161` | [04_format.md](documentation_system/04_format.md) | 4.2 frontmatter 규격 | 32 |
 | glossary | `989667223799` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11.1 `glossary.md` — **수확은 자동, … | 5 |
 | helper자리 | `606469517216` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.0 helper — 요구가 없는 기능의 자리 (v7.… | 16 |
-| implements | `619387331328` | [04_format.md](documentation_system/04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 39 |
+| implements | `619387331328` | [04_format.md](documentation_system/04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 43 |
 | module자리 | `730113140384` | [01_scope.md](documentation_system/01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 40 |
 | module진척 | `183608548257` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.2 흡수된 module 이 있을 때 — `modul… | 24 |
 | module채택 | `639647583761` | [01_scope.md](documentation_system/01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 17 |
@@ -211,7 +213,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 321 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 326 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |

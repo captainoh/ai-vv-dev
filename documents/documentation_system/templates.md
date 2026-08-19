@@ -1,6 +1,6 @@
 ---
 type: template
-updated: 2026-08-17
+updated: 2026-08-19
 status: reviewed
 source:
   - documents/documentation_system/03_documents.md
@@ -131,7 +131,7 @@ source:
 
 ---
 
-## 1.4 session_handoff
+## session_handoff
 
 **세션 재개 런북 — 작업공간 단위 문서**(체계 §1.4[작업공간문서]<!--r531007037728-->). 규칙은 그 절이 정본이다.
 
@@ -181,7 +181,7 @@ session: ai_agent_skills
 
 ---
 
-## 3.1 MRS
+## MRS
 
 **시장 요구 — 항목 · 철회 표기**
 
@@ -217,7 +217,7 @@ status: reviewed
 | 철회 사유 | 1차 출시가 국내 한정. 2차에서 재검토 |
 ````
 
-## 3.2 OCD
+## OCD
 
 **운용 개념 — 역할 · 시나리오 · 시스템 경계**
 
@@ -258,13 +258,13 @@ implements: [MRS-001, MRS-003]
 | 로컬 저장·동기화 큐 | 인증 서버(외부 SaaS) |
 ````
 
-## 3.3 SyRS
+## SyRS
 
 > **자릿수는 규정이 아니다** — 이 예시는 4자리이나 **프로젝트가 정한다**(체계 §3.3[SyRS규격]<!--r792946692768--> · 체계 v8.34).
 
 **시스템 요구 — 기능 · 품질 · `boundary`**
 
-> 번호가 §3.2 하위처럼 보이지만 **독립 문서**다 — 체계 §3.3[SyRS규격]<!--r792946692768--> 이 그 이유를 적는다.
+> 번호가 체계 §3.2[OCD규격]<!--r567375572245--> 하위처럼 보이지만 **독립 문서**다 — 체계 §3.3[SyRS규격]<!--r792946692768--> 이 그 이유를 적는다.
 >
 > **요구를 늘릴 때는 넓히지 말고 신설한다** — 이미 있는 요구의 문장을
 > 넓혀 새 대상을 덮지 않는다. **요구는 구체적으로** 적는다(체계 §3.3.1[요구신설]<!--r153137256415--> · `v8.75`).
@@ -326,7 +326,7 @@ source: [lib/core/sync/]
 > **구현을 적지 않는다.** *"SQLite 를 쓴다"* 는 설계이고 `SDD` 의 것이다.
 > 여기는 *"1만 건에서 50ms 이하"* 처럼 **만족해야 할 조건**만 적는다.
 
-## 3.4 SDD_Top
+## SDD_Top
 
 **전체 구조 · Unit 목록 · Unit 간 인터페이스**
 
@@ -389,7 +389,7 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 | 저장 계층 | 로컬 SQLite | [ADR-0007](../Decisions/0007_local_sqlite.md) |
 ````
 
-## 3.5 Implementation plan
+## Implementation plan
 
 **Feature 구현 계획 — 갱신형**
 
@@ -430,7 +430,7 @@ source: [lib/core/sync/retry_policy.dart]
 | 1 | FIFO 순서 유지 | 100건 투입 시 순서 동일 |
 ````
 
-## 3.6 Implementation feature_task
+## Implementation feature_task
 
 **Feature 진척 — 누적형 · 폴더다**(체계 §3.13.3[Phase분할]<!--r781179298565--> · 체계 v8.38)
 
@@ -502,7 +502,7 @@ status: closed
 > **아직 Phase 가 없는 Feature 도 형태를 맞춘다** — `feature_task/phase_01_skeleton.md`
 > 하나를 두고 `status: skeleton` + 경고 배너를 넣는다. **채워지면 그것이 Phase 1 이 된다.**
 
-## 3.7 Integration_Test
+## Integration_Test
 
 **시험 계획 — 갱신형**
 
@@ -569,7 +569,7 @@ verdict: partial              # pass | fail | partial
 > 이 문서는 **박제**다. 후속 조치로 해결되어도 이 결과는 고치지 않는다.
 ````
 
-## 3.8 Works
+## Works
 
 **issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기**
 
@@ -681,7 +681,7 @@ status: closed
 ## 5. 남은 것
 ````
 
-## 3.9 Reference and Guide
+## Reference and Guide
 
 **절차서 — 사전 준비 · 설치 · 검증 · 문제 해결**
 
@@ -704,7 +704,7 @@ source: [install/setup.ps1]
 ## 문제 해결 — 증상 → 원인 → 조치
 ````
 
-## 3.10 Decisions ADR
+## Decisions ADR
 
 **결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과**
 
@@ -747,7 +747,7 @@ MRS-003(오프라인 동작)을 만족하려면 로컬 영속화가 필요하다
 - 마이그레이션 관리가 필요해진다 → 후속 [ADR-0008](0008_migration_policy.md)
 ````
 
-## 3.11 Analysis
+## Analysis
 
 **분석 — 조사 질문 · 방법 · 결과 · 해석 · 한계**
 
@@ -788,7 +788,7 @@ JSON 은 1만건에서 **선형으로 악화**된다.
 > 이 문서의 **수치는 2026-07-05 의 사실**이다. 이후 갱신하지 않는다([21]).
 ````
 
-## 3.12 glossary and README
+## glossary and README
 
 **용어집 — 누적형**
 
@@ -843,7 +843,7 @@ status: reviewed
 | 자주 바뀌는 수치 | `metrics.md`(생성기가 작성) |
 ````
 
-## 3.13 Project_Task
+## Project_Task
 
 **프로젝트 이력·예정 — 한 줄 + 링크**
 
@@ -934,7 +934,7 @@ status: reviewed
 > **링크는 «이 저장소 안» 상대경로다.** top 을 가리키면 sub 단독에서 깨진다.
 > **걸치는 작업은 조율표의 «행» 단위로** 옮긴다 — 항목 전체가 아니다(체계 §3.14.2[module진척]<!--r183608548257--> 규칙 2).
 
-**완료 구역을 나눈 뒤 — 진입점 §3 은 «색인 표» 다** (체계 §3.13.2[완료폴더]<!--r263143846134--> · 체계 v8.28)
+**완료 구역을 나눈 뒤 — 진입점의 완료 절은 «색인 표» 다** (체계 §3.13.2[완료폴더]<!--r263143846134--> · 체계 v8.28)
 
 ````markdown
 ## 3. 완료
@@ -1043,7 +1043,7 @@ RLS 정책을 뷰에서 테이블로 내렸다 · 마이그레이션 3건 · 로
 > **없으면 top 전용**이라 발췌하지 않는다.
 > **옮기는 것은 사람이 아니라 `gen_module_task.py` 다.**
 
-## 3.15 폴더가 된 문서
+## 폴더가 된 문서
 
 **규칙은 체계 §3.15[폴더문서]<!--r684398677296--> 가 갖는다.** 여기는 그 안에 놓이는 **세 가지 골격**만 보인다.
 

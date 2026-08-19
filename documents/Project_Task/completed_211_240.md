@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 214 | 2026-08-19 | [짝 문서의 미러 번호를 끊었다](completed_211_240/entry_2026-08-19_twin_names.md) | — |
 | 213 | 2026-08-19 | [부록 A 를 적용 사례만 남기고 줄였다](completed_211_240/entry_2026-08-19_appendix_a_trim.md) | — |
 | 212 | 2026-08-19 | [3·4순위 결정 근거를 ADR 로 뗐다](completed_211_240/entry_2026-08-19_adr_extraction_2.md) | — |
 | 211 | 2026-08-19 | [결정 근거 둘을 ADR 로 뗐다](completed_211_240/entry_2026-08-19_adr_extraction.md) | — |

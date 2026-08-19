@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-19 | `v8.102` | [짝 문서가 절 번호 대신 «이름» 을 쓴다](Changelog/change_log_2026-08-19_v8.102_twin_names_not_numbers.md) | 체계 §3 머리 · `templates.md` 제목 15 · 규칙 참조 19 |
 | 2026-08-19 | `v8.101` | [부록 A 를 A-1·A-5 로 줄였다](Changelog/change_log_2026-08-19_v8.101_appendix_a_trim.md) | 체계 부록 A · `Project_Task` 예정 7 |
 | 2026-08-19 | `v8.100` | [3·4순위 결정 근거를 ADR 로 뗐다](Changelog/change_log_2026-08-19_v8.100_adr_extraction_2.md) | 체계 §3.14.2 · §3.3.1 · `Decisions/README.md` |
 | 2026-08-19 | `v8.99` | [결정 근거 둘을 ADR 로 뗐다 · 지도 결손을 메웠다](Changelog/change_log_2026-08-19_v8.99_adr_extraction.md) | 체계 §4.2.0 · §5.4 · `Decisions/README.md` |

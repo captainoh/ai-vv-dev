@@ -151,17 +151,17 @@ V-model 6단계(체계 §2[문서지도]<!--r195714997360-->)는 **제품 기능
 
 #### 3.8.4 `Works/work_plan.md` 예시 [계획서예시]<!--t790833472978-->
 
-> **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md) §3.8
+> **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md) 「Works」
 
 #### 3.8.5 `Works/work_task.md` 예시
 
-> **작성예시**: [issue 진척(`work_task.md`) — 누적형](../documentation_system/templates.md) §3.8
+> **작성예시**: [issue 진척(`work_task.md`) — 누적형](../documentation_system/templates.md) 「Works」
 
 > 위 예시에서 **결함 4건의 내용이 없다**는 점이 핵심이다. 여기는 "했다/안 했다"만 적는다.
 
 #### 3.8.6 `Works/walkthrough.md` 예시
 
-> **작성예시**: [완료 보고(`walkthrough.md`) — 박제](../documentation_system/templates.md) §3.8
+> **작성예시**: [완료 보고(`walkthrough.md`) — 박제](../documentation_system/templates.md) 「Works」
 
 #### 3.8.7 작업의 «마감 시점» (이 문서 v8.41) [마감시점]<!--t336404081098-->
 
@@ -237,7 +237,7 @@ V-model 6단계(체계 §2[문서지도]<!--r195714997360-->)는 **제품 기능
 | `Reference/` | 참조할 규격·외부 명세 | **갱신**(빈도 낮음) |
 | `Guide/` | Install 절차서 · workflow 절차서 · **onboarding 절차서** · 검증/문제해결 | **갱신**(빈도 낮음) |
 
-> **작성예시**: [절차서 — 사전 준비 · 설치 · 검증 · 문제 해결](../documentation_system/templates.md) §3.9
+> **작성예시**: [절차서 — 사전 준비 · 설치 · 검증 · 문제 해결](../documentation_system/templates.md) 「Reference and Guide」
 
 > **`Guide` 에는 "왜"를 쓰지 않는다.** 절차만 쓴다. 이유는 `Decisions/` 또는 `Analysis/` 로.
 
@@ -251,7 +251,7 @@ V-model 6단계(체계 §2[문서지도]<!--r195714997360-->)는 **제품 기능
 
 **번복할 때도 옛 ADR 을 고치지 않는다.** 새 ADR 을 쓰고 옛 것에 `status: superseded` 한 줄만 붙인다.
 
-> **작성예시**: [결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과](../documentation_system/templates.md) §3.10
+> **작성예시**: [결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과](../documentation_system/templates.md) 「Decisions ADR」
 
 > **`## 버린 대안` 을 반드시 적는다.** 없으면 나중에 "왜 X 를 안 썼나"를 처음부터 다시 검토하게 된다.
 
@@ -263,7 +263,7 @@ V-model 6단계(체계 §2[문서지도]<!--r195714997360-->)는 **제품 기능
 
 **ADR 과의 차이**: 분석은 *"무엇을 알아냈나"*, 결정은 *"무엇을 택했나"* 다.
 
-> **작성예시**: [분석 — 조사 질문 · 방법 · 결과 · 해석 · 한계](../documentation_system/templates.md) §3.11
+> **작성예시**: [분석 — 조사 질문 · 방법 · 결과 · 해석 · 한계](../documentation_system/templates.md) 「Analysis」
 
 ### 3.12 상시 문서 [상시문서]<!--t782348426187-->
 
@@ -291,12 +291,12 @@ V-model 6단계(체계 §2[문서지도]<!--r195714997360-->)는 **제품 기능
 - **파일명을 바꾸지 않는 이유**: `README` 라는 이름은 **MoC 역할과 부합**하고,
   GitHub 은 **모든 디렉터리**의 `README.md` 를 자동 렌더한다 — 개명하면 그 이점을 잃는다.
 
-> **작성예시**: [용어집 — 누적형](../documentation_system/templates.md) §3.12
+> **작성예시**: [용어집 — 누적형](../documentation_system/templates.md) 「glossary and README」
 
 > **세션 재개 런북은 여기 없다.** 프로젝트 문서가 아니라 **작업공간 단위 문서**다 → **체계 §1.4[작업공간문서]<!--r531007037728-->**.
 > 작업공간 루트의 `session_handoff/` 에 **세션마다 하나씩** 만든다.
 
-> **작성예시**: [문서 지도(README) — 무엇을 찾나 · 정본 표](../documentation_system/templates.md) §3.12
+> **작성예시**: [문서 지도(README) — 무엇을 찾나 · 정본 표](../documentation_system/templates.md) 「glossary and README」
 
 #### 3.12.1 `glossary.md` — **수확은 자동, 정본은 수동** [glossary]<!--t989667223799-->
 
@@ -394,7 +394,7 @@ V-model 6단계(체계 §2[문서지도]<!--r195714997360-->)는 **제품 기능
 | 구조 | **누적 구역은 «언제나» 폴더로 뺀다** — `documents/Project_Task/`(§3.13.2 · 이 문서 v8.58) |
 | 나가는 것 | §3 완료 → 구간 파일 · **항목은 `completed_<구간>/entry_*.md`**(§3.13.2 · 이 문서 v8.63)<br>변경이력 → `CHANGELOG.md`(§3.13.1 · 이 문서 v8.31) |
 
-> **작성예시**: [프로젝트 이력·예정 — 한 줄 + 링크](../documentation_system/templates.md) §3.13
+> **작성예시**: [프로젝트 이력·예정 — 한 줄 + 링크](../documentation_system/templates.md) 「Project_Task」
 
 #### 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) [Task양식]<!--t498091526149-->
 
@@ -916,7 +916,7 @@ Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_t
 - 문구는 고정하지 않는다 — *"왜 유형이 아닌가"* 처럼 **그 자리의 물음**이어야 클릭할 이유가 생긴다.
   한 문구로 통일하면 어느 링크나 같아 보여 **아무도 따라가지 않는다.**
 
-> **작성예시**: [폴더가 된 문서 — 로그 · 폴더 안 ADR · 진입점](../documentation_system/templates.md) §3.15
+> **작성예시**: [폴더가 된 문서 — 로그 · 폴더 안 ADR · 진입점](../documentation_system/templates.md) 「폴더가 된 문서」
 
 ---
 

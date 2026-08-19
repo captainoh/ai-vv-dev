@@ -27,7 +27,7 @@ status: reviewed
 | 3분류근거 | `550035032975` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | ADR-0001 | `664921806324` | [0001_change_contract_design.md](Decisions/0001_change_contract_design.md) | ADR-0001 · 변경 계약(change-contract)… | 0 |
 | ADR-0002 | `783790280724` | [0002_memory_asset_rename.md](Decisions/0002_memory_asset_rename.md) | ADR-0002 · `memory/` 자산을 `directi… | 27 |
-| ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](Decisions/0003_single_repo_typed_manifest.md) | ADR-0003 · 단일 저장소 + 타입형 manifest … | 4 |
+| ADR-0003 | `298886917933` | [0003_single_repo_typed_manifest.md](Decisions/0003_single_repo_typed_manifest.md) | ADR-0003 · 단일 저장소 + 타입형 manifest … | 5 |
 | ADR-0004 | `230222463273` | [0004_external_review_response.md](Decisions/0004_external_review_response.md) | ADR-0004 · 외부 설계 검토 7건에 대한 처리 결정 | 1 |
 | ADR-0005 | `855065486632` | [0005_codex_agent_toml.md](Decisions/0005_codex_agent_toml.md) | ADR-0005 · Codex 에이전트 포맷 정정 — YAM… | 5 |
 | ADR-0006 | `473770034705` | [0006_reject_shared_agents_path.md](Decisions/0006_reject_shared_agents_path.md) | ADR-0006 · `~/.agents/skills` 단일 … | 1 |
@@ -108,7 +108,7 @@ status: reviewed
 | OC-0003 | `502446059195` | [OCD.md](OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
 | OC-0004 | `301032638977` | [OCD.md](OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 9 |
 | OC-0005 | `916435838900` | [OCD.md](OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 14 |
-| OCD규격 | `567375572245` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 6 |
+| OCD규격 | `567375572245` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 7 |
 | Phase분할 | `781179298565` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 15 |
 | SDD분리 | `750361799249` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4.1 `SDD_Top` / `SDD_sub` 분리 | 26 |
 | SDD설명 | `426141148480` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 SDD — System Design Descripti… | 35 |
@@ -170,15 +170,15 @@ status: reviewed
 | WP-18 | `490051484420` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
 | WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 340 |
+| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 341 |
 | WP-22 | `502378883474` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
 | WP-25 | `216374281733` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-26 | `217174809785` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 25 |
 | WP-27 | `755489042361` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 48 |
-| WP-28 | `774547223735` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 42 |
-| WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 69 |
+| WP-28 | `774547223735` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 43 |
+| WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
 | WP-3.10 | `775322864441` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-3.11 | `251911173712` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 16 |
@@ -186,7 +186,7 @@ status: reviewed
 | WP-3.3 | `842229349227` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
 | WP-3.4 | `925927900801` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
 | WP-3.5 | `287516671264` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-3.6 | `465709526470` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 13 |
+| WP-3.6 | `465709526470` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
 | WP-3.7 | `599264244146` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 8 |
 | WP-3.8 | `748051812498` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
@@ -217,7 +217,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 345 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 346 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |
@@ -227,7 +227,7 @@ status: reviewed
 | 마감시점 | `336404081098` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
 | 머리글표 | `561244327749` | [04_format.md](documentation_system/04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 54 |
 | 문서구조 | `682374265893` | [04_format.md](documentation_system/04_format.md) | 4.1 문서 구조 | 67 |
-| 문서상세 | `854400251458` | [03_documents.md](documentation_system/03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 93 |
+| 문서상세 | `854400251458` | [03_documents.md](documentation_system/03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 94 |
 | 문서지도 | `195714997360` | [02_map.md](documentation_system/02_map.md) | 2. 문서 지도 | 32 |
 | 번호접두 | `443776816272` | [04_format.md](documentation_system/04_format.md) | 4.7.2 번호 접두는 두 경우만 (v8.1) | 6 |
 | 비기능작업 | `255637057060` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Works — 비기능 작업 | 40 |

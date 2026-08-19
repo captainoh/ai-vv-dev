@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-17
+updated: 2026-08-19
 status: reviewed
 source:
   - hooks/hooks.json
@@ -183,7 +183,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 
 | 등급 | 코드 | 뜻 |
 |---|---|---|
-| **E** 오류 | `E1`~`E3` | 렌더가 깨진다 — 표·코드펜스·링크 |
+| **E** 오류 | `E1`~`E3` | 렌더가 깨진다 · **목적지를 못 찾는다** — 표·코드펜스·링크·앵커 |
 | **F** frontmatter | `F1`~`F5` | 누락 · `status` · 필드 · `type` · **`type` × `status`** |
 | **W** 경고 | `W1`~`W14` | 서식 · 폭 · 밀도 · 이름 · `Project_Task` 양식 · **완료 구역** · **최상위 구역** |
 | **L** 배치 | `L1`~`L4` | `type` ↔ 폴더 · 상위 링크 · 정정 배너 · **파일명 ↔ `type`** |
@@ -452,7 +452,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 ```text
 check_fence      코드펜스가 닫혔나            E2
 check_tables     표 칸 수 · 고아 행           E1 · W1
-check_links      상대 링크가 살아 있나         E3
+check_links      상대 링크 · 앵커 금지         E3
 check_ambiguous  모호 폭 문자                 W2
 check_frontmatter                            F1~F4 · W3 · L3
 check_type_status  type × status            F5   ← 옛 값 집합이 비어 지금은 전부 판정한다

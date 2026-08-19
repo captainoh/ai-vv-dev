@@ -541,6 +541,26 @@ class TestLinks(Base):
         """코드 펜스 안의 링크는 렌더되지 않는다 — 오탐 자리."""
         self.assertNotIn("E3", self.find("```md\n[예시](./nope.md)\n```\n"))
 
+    def test_anchor_link_is_caught(self):
+        """🔴 앵커는 «파일이 살아 있어도» 잡는다 — 제목이 바뀌면 조용히 깨진다(체계 §4.3.1)."""
+        with TempRepo() as r:
+            r.doc("documents/target.md", "## 3. 어떤 절\n")
+            f = r.doc("documents/x.md", "[대상](./target.md#3-어떤-절)\n")
+            self.assertIn("E3", codes(C.run_one(r.root, f)))
+
+    def test_same_file_anchor_is_caught(self):
+        """파일 이름 없이 `](#제목)` 만 적어도 앵커다 — 「깨진 링크」 경로로는 안 잡혔다."""
+        self.assertIn("E3", self.find("[위로](#머리말)\n"))
+
+    def test_external_url_fragment_is_clean(self):
+        """외부 URL 의 조각은 우리 규칙 밖이다 — 그 문서의 제목은 우리가 안 옮긴다."""
+        self.assertNotIn("E3", self.find("[규격](https://example.com/a#frag)\n"))
+
+    def test_anchor_inside_fence_is_not_a_link(self):
+        """🔴 규격 문서가 «금지된 형태» 를 예시로 적는다 — 그 자리가 오탐 자리다."""
+        self.assertNotIn("E3", self.find("```md\n[예시](./target.md#제목)\n```\n"))
+        self.assertNotIn("E3", self.find("금지 형태는 `](파일.md#앵커)` 다\n"))
+
 
 class TestAmbiguousWidth(Base):
     """`W2` 모호 폭 문자 — 터미널이 반칸만 배정해 계층이 눌린다."""

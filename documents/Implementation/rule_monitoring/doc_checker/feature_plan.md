@@ -597,6 +597,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-19 (4차)** — **`검사 E3` 가 앵커를 본다**([Phase 128](feature_task/phase_128.md)).
+  `check_links()` 가 `target.split("#")[0]` 으로 **조각을 버리고** 있어, 체계 §4.3.1[절참조링크]<!--r686728186292-->
+  의 앵커 금지에 재는 장치가 없었다. `partition("#")` 로 바꾼 **세 줄**이다.
+  **새 코드를 만들지 않았다** — 같은 링크를 이미 파싱하고, 새 코드는 `검사 D3` 의 세 목록 등재를 부른다.
+  켜자마자 **2건**이 떴다 — `](#제목)` 처럼 파일 이름 없이 적은 같은 파일 앵커다.
+  경위: 조율형 [앵커 금지 검사](../../../Works/anchor_check/walkthrough.md).
+
 - **2026-08-19 (3차)** — **`검사 R2` 가 「대상」 행을 건너뛴다**([`v8.96`](../../../documentation_system/Changelog/change_log_2026-08-19_v8.96_section3_renumber.md)).
   절을 옮기면 그 행의 번호만 옛것으로 남는데, **고치면 이력이 거짓**이 된다.
   `gen_tags` 가 같은 행을 이미 기록으로 다루고 있어 **두 도구의 판정을 맞췄다.**

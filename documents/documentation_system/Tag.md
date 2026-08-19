@@ -166,7 +166,7 @@ status: reviewed
 | WP-18 | `490051484420` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 27 |
 | WP-19 | `687213954525` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 14 |
 | WP-20 | `971675815917` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
-| WP-21 | `476959438020` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 336 |
+| WP-21 | `476959438020` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 337 |
 | WP-22 | `502378883474` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
 | WP-23 | `901196516176` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 2 |
 | WP-24 | `138294029931` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
@@ -203,7 +203,7 @@ status: reviewed
 | 가이드정리 | `738893163210` | [06_traceability.md](06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 16 |
 | 개편범위 | `612884306329` | [05_lifecycle.md](05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 90 |
 | 갱신트리거 | `378925760456` | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
-| 검사목록 | `111260224460` | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 112 |
+| 검사목록 | `111260224460` | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 121 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](03b_non_chain.md) | 3.8.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
 | 골격문서 | `337233200915` | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |
@@ -213,7 +213,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 337 |
+| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 342 |
 | 네이밍 | `329403770371` | [04_format.md](04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](10_adoption.md) | 10.4 검증 | 3 |
@@ -250,9 +250,9 @@ status: reviewed
 | 재분류 | `162479871438` | [10_adoption.md](10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 7 |
 | 적용범위 | `675127520621` | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 106 |
 | 전체진척 | `212867740441` | [03b_non_chain.md](03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
-| 절참조링크 | `686728186292` | [04_format.md](04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 18 |
+| 절참조링크 | `686728186292` | [04_format.md](04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 23 |
 | 정정배너 | `667619027834` | [05_lifecycle.md](05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 59 |
-| 조율형 | `135776853986` | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 78 |
+| 조율형 | `135776853986` | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 79 |
 | 진척보고차이 | `386806687344` | [03b_non_chain.md](03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |
 | 참고문서 | `467818249513` | [03b_non_chain.md](03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 추적성 | `276227597986` | [06_traceability.md](06_traceability.md) | 6. 추적성 | 62 |

@@ -7,7 +7,7 @@
 
   E1  고아 표 행          표가 끊겨 파이프가 글자 그대로 찍힌다
   E2  안 닫힌 코드블록     뒷부분이 통째로 코드로 렌더된다
-  E3  깨진 상대 링크       클릭해도 열리지 않는다
+  E3  깨진 상대 링크·앵커   클릭해도 열리지 않는다 · 앵커는 제목이 바뀌면 조용히 깨진다 (§4.3.1)
   W1  표 칸 수 불일치      내용이 한 칸씩 밀린다
   W2  모호 폭 문자         뷰어마다 폭이 갈린다 (§0.1)
   W3  골격 문서            사슬은 이어졌으나 내용이 비었다 (§4.6.1)
@@ -464,7 +464,11 @@ LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 
 def check_links(doc: Doc, root: Path) -> list[Finding]:
-    """E3 깨진 상대 링크. 코드 펜스 안은 건너뛴다 (명세 1)."""
+    """E3 깨진 상대 링크 + 앵커 금지. 코드 펜스 안은 건너뛴다 (명세 1).
+
+    🔴 앵커(`#제목`)는 «렌더는 멀쩡하고 이동만 실패» 한다 (체계 §4.3.1).
+       종전에는 `#` 뒤를 버려서, 규칙이 있는데도 재는 장치가 없었다 (2026-08-19).
+    """
     out: list[Finding] = []
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
@@ -472,9 +476,16 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
         # 인라인 코드 안의 링크 예시는 링크가 아니다
         bare = re.sub(r"`[^`]*`", "", line)
         for target in LINK.findall(bare):
-            t = target.split("#")[0].strip()
-            if not t or re.match(r"^(https?|mailto|file):", t):
-                continue
+            head, sep, frag = target.partition("#")
+            t = head.strip()
+            if re.match(r"^(https?|mailto|file):", t):
+                continue                   # 외부 URL 의 조각은 우리 규칙 밖이다
+            if sep and frag.strip():
+                out.append(Finding("E3", doc.rel, i, f"앵커를 쓴 링크: {target.strip()}",
+                                   "체계 §4.3.1 — 제목이 바뀌면 조용히 깨진다. "
+                                   "`](파일.md) §N` 으로 적는다"))
+            if not t:
+                continue                   # 같은 파일 안 앵커 — 위에서 이미 알렸다
             resolved = (doc.path.parent / t).resolve()
             if resolved.exists():
                 continue

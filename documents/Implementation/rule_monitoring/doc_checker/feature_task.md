@@ -68,4 +68,5 @@ status: draft
 | 111 | [숨은 번호를 분량에서 뺐다 ✅ (2026-08-19)](feature_task/phase_111.md) | 🟢 |
 | 112 | [`profiles/` 서식 축을 열지 않기로 했다 🟢 (2026-08-19)](feature_task/phase_112.md) | 🟢 |
 | 113 | [`검사 D15` 가 «문서 밖» 닻도 본다 🟢 (2026-08-19)](feature_task/phase_113.md) | 🟢 |
+| 128 | [`E3` 가 앵커를 본다 (코드) 🟢 (2026-08-19)](feature_task/phase_128.md) | 🟢 |
 

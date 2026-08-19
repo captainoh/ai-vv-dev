@@ -157,37 +157,37 @@ status: reviewed
 | SyRS규격 | `792946692768` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
 | Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 54 |
 | Task양식 | `498091526149` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
-| WP-12 | `778184272634` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 31 |
-| WP-13 | `152247525682` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 2 |
-| WP-14 | `523866899804` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 11 |
-| WP-15 | `137299127944` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
-| WP-16 | `120904261970` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 8 |
-| WP-17 | `615032407641` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 157 |
-| WP-18 | `490051484420` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 27 |
-| WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 14 |
-| WP-20 | `971675815917` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
-| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 337 |
-| WP-22 | `502378883474` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
-| WP-23 | `901196516176` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 2 |
-| WP-24 | `138294029931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
-| WP-25 | `216374281733` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 7 |
-| WP-26 | `217174809785` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 26 |
-| WP-27 | `755489042361` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 49 |
-| WP-28 | `774547223735` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 43 |
-| WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
-| WP-3.1 | `430401378836` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 12 |
-| WP-3.10 | `775322864441` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
-| WP-3.11 | `251911173712` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 17 |
-| WP-3.2 | `497227328934` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
-| WP-3.3 | `842229349227` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
-| WP-3.4 | `925927900801` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
-| WP-3.5 | `287516671264` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
-| WP-3.6 | `465709526470` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
-| WP-3.7 | `599264244146` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 9 |
-| WP-3.8 | `748051812498` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 4 |
-| WP-3.9 | `571252923330` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
-| WP-30 | `893727172931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 38 |
-| WP-31 | `820985017936` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 31 |
+| WP-12 | `778184272634` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
+| WP-13 | `152247525682` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
+| WP-14 | `523866899804` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
+| WP-15 | `137299127944` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |
+| WP-16 | `120904261970` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 7 |
+| WP-17 | `615032407641` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 156 |
+| WP-18 | `490051484420` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
+| WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
+| WP-20 | `971675815917` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
+| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 336 |
+| WP-22 | `502378883474` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
+| WP-23 | `901196516176` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
+| WP-24 | `138294029931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
+| WP-25 | `216374281733` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
+| WP-26 | `217174809785` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 25 |
+| WP-27 | `755489042361` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 48 |
+| WP-28 | `774547223735` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 42 |
+| WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 69 |
+| WP-3.1 | `430401378836` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
+| WP-3.10 | `775322864441` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
+| WP-3.11 | `251911173712` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 16 |
+| WP-3.2 | `497227328934` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
+| WP-3.3 | `842229349227` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
+| WP-3.4 | `925927900801` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
+| WP-3.5 | `287516671264` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
+| WP-3.6 | `465709526470` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 13 |
+| WP-3.7 | `599264244146` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 8 |
+| WP-3.8 | `748051812498` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
+| WP-3.9 | `571252923330` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
+| WP-30 | `893727172931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 37 |
+| WP-31 | `820985017936` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
 | frontmatter | `703342184161` | [04_format.md](documentation_system/04_format.md) | 4.2 frontmatter 규격 | 32 |
 | glossary | `989667223799` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | helper자리 | `606469517216` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4.0 helper — 요구가 없는 기능의 자리 (v7.… | 16 |

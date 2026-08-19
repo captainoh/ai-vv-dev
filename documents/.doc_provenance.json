@@ -181,7 +181,7 @@
   "documents/Works/doc_ref_hidden_key/work_plan.md": {
     "documents/documentation_system/04_format.md": "16e5c56dd2c9e685c6749bc0142022cc5f4576deb04e17185b8c5a45bc7c9a07",
     "documents/documentation_system/05_lifecycle.md": "50cac94cad0309a4aa25cc495861086512ad845df1d22b7529d4f96889b5bbd0",
-    "scripts/gen_tags.py": "b7b74b60885e11e2800cd64c69bec31fd4feea753c6ff862a1882e116c0ff082"
+    "scripts/gen_tags.py": "eff89d665617b967fc0de7354963e6f3a4fdac13b7f4f700f5269080da6c1738"
   },
   "documents/Works/rule_monitoring_unit_dissolution/work_plan.md": {
     "documents/Analysis/unit_layer_necessity.md": "ac102e1d259c37cff338dc3c949427a91ffea3927df6c205a6facc434fbd6a52",
@@ -191,31 +191,25 @@
     "documents/SDD/SDD_Top.md": "abe7f78bba59697ab12a1fac9c8cbfcb516c515026b9c0f13cc6c3243f04f1d8"
   },
   "documents/Works/skill_ref_hidden_key/work_plan.md": {
-    "scripts/gen_tags.py": "b7b74b60885e11e2800cd64c69bec31fd4feea753c6ff862a1882e116c0ff082",
+    "scripts/gen_tags.py": "eff89d665617b967fc0de7354963e6f3a4fdac13b7f4f700f5269080da6c1738",
     "scripts/check_docs.py": "de3df43a77263e023ce32a7ed7dc9e75a734e17628de4c7092005416b0d9b90b",
     "documents/Works/skill_section_sync/walkthrough.md": "56ef63e1685222949d6cf0bb37bbd9013a503d5ef9f70346b09fc8b8a196c065"
   },
   "documents/Works/skill_section_sync/work_plan.md": {
-    "scripts/gen_tags.py": "b7b74b60885e11e2800cd64c69bec31fd4feea753c6ff862a1882e116c0ff082",
-    "documents/Tag.md": "af37a6c78d3d63f98455837f77ff789499567366d0c33b036882dcb76e5461af",
+    "scripts/gen_tags.py": "eff89d665617b967fc0de7354963e6f3a4fdac13b7f4f700f5269080da6c1738",
+    "documents/Tag.md": "70c24435caa90ae496820f3df587437a70201540b3e3ef0c82058570386d5bca",
     "documents/SDD/documentation_system_design.md": "fcdfadf78ef0116a7588da02c07a52c14abf1be089ce6d5c89a85b1b7b28a81b"
   },
   "documents/Works/tag_alias_bulk/work_plan.md": {
     "documents/SDD/documentation_system_design.md": "fcdfadf78ef0116a7588da02c07a52c14abf1be089ce6d5c89a85b1b7b28a81b",
     "documents/documentation_system/04_format.md": "16e5c56dd2c9e685c6749bc0142022cc5f4576deb04e17185b8c5a45bc7c9a07",
-    "documents/Tag.md": "af37a6c78d3d63f98455837f77ff789499567366d0c33b036882dcb76e5461af"
+    "documents/Tag.md": "70c24435caa90ae496820f3df587437a70201540b3e3ef0c82058570386d5bca"
   },
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "4f990ad438458e0076d6738e41e7ad158d06a358244e52d213a9b8c7f6140c17",
     "documents/SDD/documentation_system_design.md": "fcdfadf78ef0116a7588da02c07a52c14abf1be089ce6d5c89a85b1b7b28a81b",
     "documents/documentation_system/04_format.md": "16e5c56dd2c9e685c6749bc0142022cc5f4576deb04e17185b8c5a45bc7c9a07",
-    "scripts/gen_tags.py": "b7b74b60885e11e2800cd64c69bec31fd4feea753c6ff862a1882e116c0ff082"
-  },
-  "documents/Works/tracking_id_anchors/work_plan.md": {
-    "documents/documentation_system/04_format.md": "16e5c56dd2c9e685c6749bc0142022cc5f4576deb04e17185b8c5a45bc7c9a07",
-    "documents/SDD/documentation_system_design.md": "fcdfadf78ef0116a7588da02c07a52c14abf1be089ce6d5c89a85b1b7b28a81b",
-    "scripts/gen_tags.py": "b7b74b60885e11e2800cd64c69bec31fd4feea753c6ff862a1882e116c0ff082",
-    "profiles/workspace/CLAUDE.template.md": "97e3d094d81770286dc7e88305f790a5124e21f66d45bb2167d24f4ad3c6c340"
+    "scripts/gen_tags.py": "eff89d665617b967fc0de7354963e6f3a4fdac13b7f4f700f5269080da6c1738"
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "9536f5b383720ffef2f90f0a8f5a94441cc9daccdbc5f8dfe77d83a2454c74fd",

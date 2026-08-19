@@ -60,9 +60,9 @@ status: reviewed
 | DD-DS-02 | `478395455035` | [documentation_system_design.md](SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 1 |
 | DD-DS-03 | `615028356440` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 1 |
 | DD-DS-04 | `422655843319` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 16 |
-| DD-DS-05 | `421715615669` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 23 |
+| DD-DS-05 | `421715615669` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 25 |
 | DD-DS-06 | `455034603227` | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.3 참조 동기화의 범위는 «배포되는가» 로 정한다 — `… | 8 |
-| DD-RM-01 | `711883871262` | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
+| DD-RM-01 | `711883871262` | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 9 |
 | DD-RM-02 | `725022693428` | [03a_hook_doc.md](SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 2 |
 | DD-RM-05 | `442485736559` | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 3 |
 | DD-RM-06 | `317732756789` | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — `SR-34` 이행 (DD-RM-06) | 2 |
@@ -153,7 +153,7 @@ status: reviewed
 | SR-54 | `709669863690` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 27 |
 | SSOT | `578290112078` | [04_format.md](documentation_system/04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 76 |
 | SyRS규격 | `792946692768` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2.1 SyRS — System Requirement S… | 21 |
-| Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 51 |
+| Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 52 |
 | Task양식 | `498091526149` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
 | WP-12 | `778184272634` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 24 |
 | WP-13 | `152247525682` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 2 |
@@ -175,7 +175,7 @@ status: reviewed
 | WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 12 |
 | WP-3.10 | `775322864441` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
-| WP-3.11 | `251911173712` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 16 |
+| WP-3.11 | `251911173712` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 17 |
 | WP-3.2 | `497227328934` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
 | WP-3.3 | `842229349227` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.4 | `925927900801` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
@@ -189,7 +189,7 @@ status: reviewed
 | frontmatter | `703342184161` | [04_format.md](documentation_system/04_format.md) | 4.2 frontmatter 규격 | 32 |
 | glossary | `989667223799` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11.1 `glossary.md` — **수확은 자동, … | 5 |
 | helper자리 | `606469517216` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.0 helper — 요구가 없는 기능의 자리 (v7.… | 16 |
-| implements | `619387331328` | [04_format.md](documentation_system/04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 38 |
+| implements | `619387331328` | [04_format.md](documentation_system/04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 39 |
 | module자리 | `730113140384` | [01_scope.md](documentation_system/01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 40 |
 | module진척 | `183608548257` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.2 흡수된 module 이 있을 때 — `modul… | 24 |
 | module채택 | `639647583761` | [01_scope.md](documentation_system/01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 17 |
@@ -204,14 +204,14 @@ status: reviewed
 | 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 107 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
-| 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
+| 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |
 | 공통형식 | `492945728626` | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 33 |
-| 구성 | `478213905566` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 79 |
+| 구성 | `478213905566` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 78 |
 | 구역단위 | `311804512308` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 90 |
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 319 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 320 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |
@@ -253,7 +253,7 @@ status: reviewed
 | 조율형 | `135776853986` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 75 |
 | 진척보고차이 | `386806687344` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.2 `work_task.md` 와 `walkthrou… | 14 |
 | 참고문서 | `467818249513` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Reference / Guide | 7 |
-| 추적성 | `276227597986` | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 60 |
+| 추적성 | `276227597986` | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 62 |
 | 축병존 | `510853750960` | [06_traceability.md](documentation_system/06_traceability.md) | 7.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |
 | 측정문서 | `170247067565` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.10 Analysis | 3 |
 | 층간이동 | `402119987912` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 세 층을 오갈 때 | 11 |

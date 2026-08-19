@@ -538,6 +538,17 @@ def main() -> int:
         by_id = {d["alias"]: d["num"] for d in ids}
         by_id.update({x["alias"]: x["num"] for x in anchors if ID_KIND.match(x["alias"])})
         moved, dead = sync_refs(root, by_sec, by_num, dry=a.check, by_id=by_id)
+        # 🔴 «죽은 열쇠» 와 «사전에 없는 ID» 는 다른 것이다(v8.92).
+        #    앞엣것은 결함이다 — 가리키던 원문이 사라졌다.
+        #    뒤엣것은 «아직 없는 것» 이다 — 예시 ID · 철회된 요구 · 정의처 없는 설계 항목.
+        #    뒤엣것으로 exit 1 을 내면 예시를 적은 규격 문서 때문에 축이 영영 붉어진다(체계 §6).
+        unknown = [x for x in dead if x.startswith("사전에 없는 ID")]
+        dead = [x for x in dead if x not in unknown]
+        for item in unknown:
+            print(f"[gen_tags] 알림: {item}", file=sys.stderr)
+        if unknown:
+            print("  예시·철회면 그대로 두고, 정의처가 있어야 할 것이면 그것부터 만든다",
+                  file=sys.stderr)
         for item in dead:
             print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)
         if dead:

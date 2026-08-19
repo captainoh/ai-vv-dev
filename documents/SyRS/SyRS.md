@@ -11,7 +11,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 |------|------|
 | **상위** | [`OCD`](../OCD/OCD.md) — 운용 개념 **(2026-08-09 신설)**. **`MRS` 는 두지 않는다** — 도구형이라 시장 요구가 없다(체계 §1.1[적용범위]<!--r675127520621-->) |
 | **하위** | **진입점 → [`SDD_Top`](../SDD/SDD_Top.md)** — 설계 ↔ Unit 대응은 그쪽이 갖는다 **(2026-08-09 신설)**<br>배포·적용 → [typed_manifest_design](../SDD/typed_manifest_design.md)<br>감시 → [rule_monitoring_design](../SDD/rule_monitoring_design.md)<br>스킬 → [skill_layer_design](../SDD/skill_layer_design.md)<br>문서 체계 → [documentation_system_design](../SDD/documentation_system_design.md) **(2026-08-09 신설)** |
-| **왜 목록을 남기나** | `SDD_Top` 은 **지도형**이다(체계 §3.3.1[SDD분리]<!--r750361799249-->) — 사슬에 끼지 않으므로 **넷은 여전히 이 문서를 직접 이행한다** |
+| **왜 목록을 남기나** | `SDD_Top` 은 **지도형**이다(체계 §3.4.1[SDD분리]<!--r750361799249-->) — 사슬에 끼지 않으므로 **넷은 여전히 이 문서를 직접 이행한다** |
 | **수명주기** | **[갱신]** |
 | **성격** | **골격이 아니라 최소 실물**이다 — 아래 원천에서 **모아 옮겼다**(체계 §4.6.1[골격문서]<!--r337233200915-->) |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -231,7 +231,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 회귀 시험은 감시 «기능» 이 아니라 그 기능이 **신뢰되게 하는 성질**이므로 품질 대역을 이어 썼다.
 > 형제는 `SR-13`[SR-13]<!--r848351712714--> 이다 — *"배포·적용 결과를 기계가 점검할 수 있다."*
 >
-> **`helper` 에 두지 않았다** — 체계 §3.3.0[helper자리]<!--r606469517216--> 이 *"요구가 생기면 `SyRS` 로 올리고 helper 에서 뺀다"*
+> **`helper` 에 두지 않았다** — 체계 §3.4.0[helper자리]<!--r606469517216--> 이 *"요구가 생기면 `SyRS` 로 올리고 helper 에서 뺀다"*
 > 로 정한다. 그 전이가 **승격**이고, 이 요구가 그 통로를 처음 쓴다.
 > 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)
 

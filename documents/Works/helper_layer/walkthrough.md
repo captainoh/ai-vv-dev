@@ -33,7 +33,7 @@ status: closed
 
 2026-08-09 분석이 *"`crlf_write_fix` 를 Feature 로 옮기고 stub"* 을 권고했으나
 **옮기지 않았다.** 근거는 계획서 §7 에 적었다 — 그 작업이 `relation_checkers`
-소속 도구까지 다루고, `Implementation/` 은 `walkthrough.md` 를 금지한다(체계 §3.7.3[구성]<!--r478213905566-->).
+소속 도구까지 다루고, `Implementation/` 은 `walkthrough.md` 를 금지한다(체계 §3.8.3[구성]<!--r478213905566-->).
 
 **옮기려면 방금 박제한 문서를 해체해야 했다.** 대신 `helpers/Work_Task.md` 에서
 한 줄 링크로 이었다 — `relation_checkers` 에 쓴 것과 같은 방식이다.

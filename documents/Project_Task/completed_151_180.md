@@ -53,7 +53,7 @@ status: reviewed
 
 - **2026-08-16 (161차)** **축이 「폴더」였던 것이 원인이다** — `v8.56` 정정(`v8.57` · 사용자 지적): 「진행 중」 행은 **닫히는 단위**를 건다 — `Works/…/Work_Task.md` 또는 `Work_Task/phase_NN.md` · 🔴 **규칙만 고쳤으면 감시가 0인 채였다** — `검사 W11` 이 `endswith("Work_Task.md")` 로 걸러 Phase 링크를 안 봤다 · **결과(그 행을 내린 것)는 유지된다** → [경위](../Works/running_section_link_target/walkthrough.md)
 
-- **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.12.1[Task양식]<!--r498091526149--> 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
+- **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — 체계 §3.13.1[Task양식]<!--r498091526149--> 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
 
 - **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**(`ADR-0014`[ADR-0014]<!--r920417559977-->) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Works/rule_monitoring_introduction/work_task.md)
 
@@ -65,10 +65,10 @@ status: reviewed
 
 - **2026-08-15 (155차)** **skill 이 규칙 위반을 «유도» 하고 있었다** — skill↔문서 정합성 4건: 🔴 `doc-work` §1.1 이 *"세 파일을 다 만든다"* 로만 적어 **`Implementation/` 의 walkthrough 제외가 없었다** — 어제 정리한 **11건이 그렇게 생겼다** · §2.3 에 **넷째 단계**(`Unit_Task` 발췌)가 빠져 있었다 · **검사는 생긴 뒤에 잡고 절차는 생기기 전에 막는다** → [Phase 7](../Implementation/Skills/doc_procedure/feature_task/phase_07.md)
 
-- **2026-08-15 (154차)** **코드 «안» 의 문서는 어느 검사도 안 본다** — 코드↔문서 정합성 5건 보수(조율형 · 네 Feature): 🔴 `project_task_files()` 가 `Unit_Task` 를 도는데 **docstring 은 `Project_Task` 만 말하고 있었다** · 같은 문장이 `SDD` 02·체계 §3.13[task3층]<!--r358220900784--> 에도 · 변경 계약이 **sub 기준선을 못 잡는** 잠재 침묵 · `tests/README` 5 → 9 → [경위](../Works/doc_code_consistency_sweep/walkthrough.md)
+- **2026-08-15 (154차)** **코드 «안» 의 문서는 어느 검사도 안 본다** — 코드↔문서 정합성 5건 보수(조율형 · 네 Feature): 🔴 `project_task_files()` 가 `Unit_Task` 를 도는데 **docstring 은 `Project_Task` 만 말하고 있었다** · 같은 문장이 `SDD` 02·체계 §3.14[task3층]<!--r358220900784--> 에도 · 변경 계약이 **sub 기준선을 못 잡는** 잠재 침묵 · `tests/README` 5 → 9 → [경위](../Works/doc_code_consistency_sweep/walkthrough.md)
 
 - **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/feature_task/phase_86.md)
 
-- **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.7.3[구성]<!--r478213905566--> **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/feature_task/phase_87.md)
+- **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.8.3[구성]<!--r478213905566--> **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/feature_task/phase_87.md)
 
-- **2026-08-15 (151차)** **규칙은 맞았고 이유가 틀렸다** — 예정 24 닫힘: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**을 `Work_Task/phase_01_*.md` 로 · 🔴 **체계 §3.7.3[구성]<!--r478213905566--> 의 근거(「영원히 비어 있는 골격」)가 빗나갔다** — 39~350행이었고 **박제에 「그 뒤의 변경」이 덧붙고** 있었다 · `D2`·`L4` **사이로 빠져나갔다** → [진척](../../../triangle_game/documents/Works/doc_system_migration/work_task.md)
+- **2026-08-15 (151차)** **규칙은 맞았고 이유가 틀렸다** — 예정 24 닫힘: `triangle_game` 의 `Implementation/**/walkthrough.md` **9건**을 `Work_Task/phase_01_*.md` 로 · 🔴 **체계 §3.8.3[구성]<!--r478213905566--> 의 근거(「영원히 비어 있는 골격」)가 빗나갔다** — 39~350행이었고 **박제에 「그 뒤의 변경」이 덧붙고** 있었다 · `D2`·`L4` **사이로 빠져나갔다** → [진척](../../../triangle_game/documents/Works/doc_system_migration/work_task.md)

@@ -54,7 +54,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `검사 W12`·`W13` · 생성기 구간 인식 | [`doc_checker` Phase 94](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_94.md) |
-| B | 체계 §3.12.2[완료폴더]<!--r263143846134--> · §4.6 검사 표 | [`documentation_system` Phase 96](../../Implementation/documentation_system/feature_task/phase_96.md) |
+| B | 체계 §3.13.2[완료폴더]<!--r263143846134--> · §4.6 검사 표 | [`documentation_system` Phase 96](../../Implementation/documentation_system/feature_task/phase_96.md) |
 | C | `doc-work`·`doc-verify` 검사 표 | [`doc_procedure` Phase 11](../../Implementation/Skills/doc_procedure/feature_task/phase_11.md) |
 | D | 초기 구간 10건 승격 · 발췌 재생성 | **여기**(이 폴더) |
 | E | 판정·기록 | **여기** |

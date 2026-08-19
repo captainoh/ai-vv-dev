@@ -89,9 +89,9 @@ VALID_TYPE = {
     "mrs", "ocd", "syrs", "sdd", "sdd_top", "test", "test_result",
     "decision", "analysis", "reference", "guide",
     "runbook", "moc", "stub",
-    # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.12.2 · v8.63)
+    # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.13.2 · v8.63)
     "completed", "completed_entry",
-    # task 진입점 (체계 §3.13 · v8.63). 🔴 «규격에 더한 것» 과 «코드가 받는 것» 은
+    # task 진입점 (체계 §3.14 · v8.63). 🔴 «규격에 더한 것» 과 «코드가 받는 것» 은
     #    다른 일이다 — v8.63 이 앞엣것만 해서 실물에 붙이자 F4 가 울었다(실측 2건).
     "project_task", "module_task",
     # ── 체계 v8.58 이 정한 «문서 종류» 12개 (2026-08-16 · 예정 50) ──────────
@@ -130,7 +130,7 @@ TYPE_LIFECYCLE = {
     # `SDD_Top.md` 는 전체 구조·배치다 — `sub`·단층 설계(`sdd`)와 역할이 다르다(v8.73).
     #   🔴 사슬형/지도형은 «머리글 형태 행» 이 가른다 — `type` 을 둘로 쪼개지 않았다:
     #      같은 파일 이름이 두 값을 가지면 `L4` 이름 잠금을 걸 수 없고, 설계를 쪼개면
-    #      형태가 «바뀌어» 값이 조용히 낡는다(체계 §3.3.1).
+    #      형태가 «바뀌어» 값이 조용히 낡는다(체계 §3.4.1).
     "sdd_top": UPDATE,
     "stub": UPDATE,
     # 색인은 «생성물» 이라 매번 통째로 덮어써진다 — 누적(기존 항목 불변)과 정반대다.
@@ -166,7 +166,7 @@ TRANSITIONAL = ("runbook", "work_plan", "phase")
 #   체계 §4.2.2 가 *"v8.58 이 없앤 예외 셋"* 이라 적은 것 중 하나가 이것이다.
 NAME_LIFECYCLE: dict[str, str] = {}
 
-# 변경이력의 자리 — 폴더 type 규칙(L1)에서 «어느 폴더든» 예외다 (2026-08-08 · 체계 §3.14)
+# 변경이력의 자리 — 폴더 type 규칙(L1)에서 «어느 폴더든» 예외다 (2026-08-08 · 체계 §3.15)
 CHANGELOG_FILE = "CHANGELOG.md"
 CHANGELOG_DIR = "Changelog"
 
@@ -189,12 +189,12 @@ FOLDER_TYPES = {
     "Reference": {"reference"},
     "Guide": {"guide"},
 }
-# 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.13).
+# 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.14).
 # 기계가 만드는 색인 — 가독성 지표(W5·W6·W7)의 대상이 아니다
 GENERATED_INDEX_TYPES = {"changelog_index", "tag_index"}
 
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
-              # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.11 · §4.5)
+              # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.12 · §4.5)
               "glossary", "metrics"}
 
 # L4 파일명 ↔ type (체계 §4.2.2) — `L1` 이 «폴더» 로만 보는 자리를 «이름» 으로 좁힌다.
@@ -224,7 +224,7 @@ FILENAME_TYPES = {
     "Tag.md": {"tag_index"},
     # 🔴 `SDD_Top.md` 는 이름이 고정이라 잠글 수 있다(v8.73) — 형태(사슬형/지도형)는
     #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
-    #    잠금이 성립하지 않는다(체계 §3.3.1).
+    #    잠금이 성립하지 않는다(체계 §3.4.1).
     "SDD_Top.md": {"sdd_top"},
 }
 
@@ -330,7 +330,7 @@ class Doc:
         t = self.frontmatter.get("type", "")
         if t in TRANSITIONAL:
             # plan·work_plan — Works/ 는 종료 시 박제, Implementation/ 은 갱신 (§3.4·§3.7.1)
-            # phase          — 그 Phase 가 닫히면 박제 (체계 §3.12.3)
+            # phase          — 그 Phase 가 닫히면 박제 (체계 §3.13.3)
             # runbook        — 세션 handoff 는 살아 있는 동안 갱신, 닫히면 박제 (§1.4)
             return FROZEN if "closed" in self.status else UPDATE
         return TYPE_LIFECYCLE.get(t, UPDATE)
@@ -603,7 +603,7 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
     #   빈 문서에 속는 것을 막는 일인데, 진척서·walkthrough 는 그 사슬 밖이다.
     #   사슬은 계획서가 잇는다. 대신 «없는 것»을 D2 가 잡는다.
     #   v8.38 — Phase 파일도 뺀다. feature_task 가 폴더로 나뉘면 «형식 골격» 이
-    #   feature_task/phase_01_skeleton.md 로 내려간다(체계 §3.12.3). 이름만 보면
+    #   feature_task/phase_01_skeleton.md 로 내려간다(체계 §3.13.3). 이름만 보면
     #   그 골격이 예외에서 빠져 오탐이 된다 — 사슬 밖인 것은 그대로다.
     if "skeleton" in doc.status and not _is_progress_doc(doc.rel):
         out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
@@ -723,14 +723,14 @@ def check_zones(doc: Doc) -> list[Finding]:
 
 SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
 NTH_ITEM = re.compile(r"\((\d+)차\)")
-NTH_CELL = re.compile(r"^\|\s*(\d+)\s*\|")      # 색인 표의 «차수» 열 (체계 §3.12.2)
+NTH_CELL = re.compile(r"^\|\s*(\d+)\s*\|")      # 색인 표의 «차수» 열 (체계 §3.13.2)
 
 
 def _nth_numbers(doc: Doc) -> set[int]:
     """그 구간 파일이 담은 차수 — 표기가 «둘» 이라 둘 다 읽는다.
 
     🔴 종전에는 `(169차)` 라는 괄호 표기만 읽었다. 그런데 항목이 파일로 빠지면
-       구간 파일은 «색인» 이 되고 차수는 **표의 첫 칸**에만 남는다(체계 §3.12.2 예시).
+       구간 파일은 «색인» 이 되고 차수는 **표의 첫 칸**에만 남는다(체계 §3.13.2 예시).
        **한쪽만 읽으면 폴더로 옮기는 순간 이 검사가 눈을 감는다** —
        자기가 권고한 이행(*"새 구간부터는 폴더"*)을 마치는 자리에서 죽는 셈이었다.
 
@@ -748,7 +748,7 @@ def _nth_numbers(doc: Doc) -> set[int]:
 
 
 def check_section_rollover(doc: Doc) -> list[Finding]:
-    """W12 완료 구간이 찼다 (체계 §3.12.2).
+    """W12 완료 구간이 찼다 (체계 §3.13.2).
 
     **파일 이름이 상한을 말한다** — `completed_121_150.md` 는 150차까지다.
 
@@ -769,11 +769,11 @@ def check_section_rollover(doc: Doc) -> list[Finding]:
     return [Finding("W12", doc.rel, 1,
                     f"구간이 찼다 — {hi}차까지인데 {over[0]}~{over[-1]}차가 들어 있다",
                     f"completed_{hi + 1:03d}_{hi + 30:03d}/ 를 연다 — "
-                    f"새 구간부터는 «폴더» 다 (체계 §3.12.2)")]
+                    f"새 구간부터는 «폴더» 다 (체계 §3.13.2)")]
 
 
 def check_completed_split(doc: Doc) -> list[Finding]:
-    """W13 완료 구역을 «안 나눴다» (체계 §3.12.2 · 2026-08-16).
+    """W13 완료 구역을 «안 나눴다» (체계 §3.13.2 · 2026-08-16).
 
     규격은 *"만들 때부터 · 조건이 없다"* 인데 **「나누었는가」를 묻는 자리가 없었다.**
     `W8` 은 §3 에서 항목의 «링크와 길이» 만 보므로, 진입점에 그대로 쌓아도 조용했다.
@@ -785,7 +785,7 @@ def check_completed_split(doc: Doc) -> list[Finding]:
        나머지 지적을 덮는다 — 경보 피로가 검사를 죽이는 흔한 경로다.
 
     🔴 `module_task.md` 도 대상이다 — 부모 구간이 하나여도 진입점은 «색인» 이다
-       (체계 §3.13.2 · 이 규격은 v8.64 가 정했다).
+       (체계 §3.14.2 · 이 규격은 v8.64 가 정했다).
     """
     if doc.name not in TASK_FILES:
         return []
@@ -810,7 +810,7 @@ def check_completed_split(doc: Doc) -> list[Finding]:
             return [Finding("W13", doc.rel, i,
                             "완료 구역을 진입점에 두었다 — 나누지 않았다",
                             f"§3 은 «색인 표» 다 — 항목은 `{doc.path.stem}/completed_<구간>/`"
-                            " 로 뺀다 (체계 §3.12.2)")]
+                            " 로 뺀다 (체계 §3.13.2)")]
     return []
 
 
@@ -871,7 +871,7 @@ def check_placement(doc: Doc) -> list[Finding]:
         return []
     # 🔴 «어느 폴더에나 오는» 종류가 셋 있다 (2026-08-16 예정 51 · `template` 은 v8.69).
     #    glossary  — Unit 단위 용어집이 `Implementation/<Unit>/glossary.md` 로 산다.
-    #    rule_file — 「폴더가 된 문서」의 규칙 파일이라 그 폴더가 어디든 따라간다(체계 §3.14).
+    #    rule_file — 「폴더가 된 문서」의 규칙 파일이라 그 폴더가 어디든 따라간다(체계 §3.15).
     #    template  — 그 짝 문서다. 규칙 파일과 «같은 자리» 에 사므로 같이 따라간다.
     #    폴더 표에 값마다 더하면 새 폴더가 생길 때마다 또 더해야 한다 — 예외로 둔다.
     #    🔴 실물이 그것을 요구한다 — `documents/SDD/rule_monitoring/` 처럼 «등록된 폴더 안» 에
@@ -914,7 +914,7 @@ def in_completed_archive(path: Path) -> bool:
     """그 파일이 «완료 아카이브» 안에 있나 — 파일 전체가 완료 구역이다.
 
     🔴 `parent.name` 으로 물으면 구간이 «폴더» 가 된 뒤 항목 파일을 놓친다
-       (체계 §3.12.2 · v8.63). 그때 `W4` 는 «침묵» 쪽으로 깨진다 —
+       (체계 §3.13.2 · v8.63). 그때 `W4` 는 «침묵» 쪽으로 깨진다 —
        완료 등재를 못 찾으면 종료된 issue 를 영영 짚지 않는다.
     """
     return any(part in TASK_DIRS for part in path.parts)
@@ -923,7 +923,7 @@ def in_completed_archive(path: Path) -> bool:
 def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     """W4 종료된 issue 인데 status 가 closed 가 아니다 (체계 §4.2.1).
 
-    종료 판정의 정본은 Project_Task 의 '완료' 구역이다 (체계 §3.13).
+    종료 판정의 정본은 Project_Task 의 '완료' 구역이다 (체계 §3.14).
     폴더 구조로는 종료를 알 수 없다 — 그것이 v7.11 오탐의 원인이었다.
 
     🔴 완료 구역은 «여러 파일에» 있을 수 있다 (2026-08-08) — project_task_files() 를 본다.
@@ -965,9 +965,9 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 TASK_FILE = "Project_Task.md"
-TASK_DIR = "Project_Task"          # 같은 이름의 폴더가 공존한다 (체계 §3.14)
+TASK_DIR = "Project_Task"          # 같은 이름의 폴더가 공존한다 (체계 §3.15)
 
-# 🔴 `module_task.md` 는 top `Project_Task` 의 «발췌본» 이다 (체계 §3.13.2 · v8.51).
+# 🔴 `module_task.md` 는 top `Project_Task` 의 «발췌본» 이다 (체계 §3.14.2 · v8.51).
 #    새 층이 아니라 «같은 층의 부분집합» 이므로 **같은 규격**을 받는다.
 #    집합으로 둔 이유: 이름 하나를 비교하던 자리가 일곱이라, 하나라도 빠뜨리면
 #    그 파일에서 검사가 «조용히» 빈다 — 경고가 아니라 침묵으로 깨진다.
@@ -976,10 +976,10 @@ TASK_DIRS = (TASK_DIR, "module_task")
 
 
 def project_task_files(docs_dir: Path) -> list[Path]:
-    """task 진입점«들» + 완료 아카이브 (2026-08-08 · 체계 §3.14 · v8.52 확장).
+    """task 진입점«들» + 완료 아카이브 (2026-08-08 · 체계 §3.15 · v8.52 확장).
 
     🔴 «Project_Task» 만이 아니다 — `TASK_FILES`·`TASK_DIRS` 를 돌므로
-       `module_task` 계열도 함께 돌려준다(체계 §3.13.2). 이름 하나로 비교하던
+       `module_task` 계열도 함께 돌려준다(체계 §3.14.2). 이름 하나로 비교하던
        자리가 일곱이었고, 하나라도 빠뜨리면 그 파일에서 검사가 «조용히» 빈다.
 
     🔴 이 함수가 없으면 분할 순간 세 검사가 «조용히» 반쪽만 본다 —
@@ -1000,7 +1000,7 @@ def project_task_files(docs_dir: Path) -> list[Path]:
         d = docs_dir / folder
         if d.is_dir():
             out += sorted(p for p in d.glob("completed_*.md") if p.is_file())
-            # 🔴 구간이 «폴더» 가 된 뒤에는 항목이 그 안에 있다 (체계 §3.12.2 · v8.63).
+            # 🔴 구간이 «폴더» 가 된 뒤에는 항목이 그 안에 있다 (체계 §3.13.2 · v8.63).
             #    안 보면 W4 가 완료 등재를 «못 찾아» 종료된 issue 를 영영 안 짚는다 —
             #    경보가 느는 것이 아니라 «침묵» 쪽으로 깨지는 자리다.
             out += sorted(p for sec in d.glob("completed_*")
@@ -1021,7 +1021,7 @@ PROGRESS_NAMES = TASKDOC_NAMES + ("walkthrough.md",)
 #   3종 판정(D2)은 «있어야 할 것» 을 묻는다 — 셋 중 하나라도 있으면 그 몫은 찼다.
 WORK_SET = (PLAN_NAMES, TASKDOC_NAMES, ("walkthrough.md",))
 
-# 🔴 `feature_task/` 는 «작업 폴더가 아니라 한 문서의 조각» 이다 (v8.38 · 체계 §3.12.3).
+# 🔴 `feature_task/` 는 «작업 폴더가 아니라 한 문서의 조각» 이다 (v8.38 · 체계 §3.13.3).
 #    이름을 안 빼면 두 방향으로 깨진다 —
 #      (1) 그 폴더가 새 작업 폴더로 잡혀 3종을 요구한다(실측: D2 0 → 14)
 #      (2) 부모 Feature 가 «묶음 폴더» 로 오인되어 **정작 그쪽 3종 검사가 사라진다**
@@ -1030,7 +1030,7 @@ PHASE_DIR = PHASE_DIRS[0]
 
 
 def _work_folders(docs_dir: Path) -> list[Path]:
-    """작업 폴더를 찾는다 — Works/<issue>/ · Implementation/**/<Feature>/ (체계 §3.7.3).
+    """작업 폴더를 찾는다 — Works/<issue>/ · Implementation/**/<Feature>/ (체계 §3.8.3).
 
     🔴 «md 를 직접 담은 잎 폴더» 만 본다. 상위 묶음 폴더(Implementation/Skills/)는
        그 자체가 작업이 아니므로 3종을 물으면 오탐이 된다.
@@ -1053,14 +1053,14 @@ def _work_folders(docs_dir: Path) -> list[Path]:
 
 
 def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
-    """D2 작업 문서 3종 중 빠진 것 (체계 §3.7.3 · v7.23).
+    """D2 작업 문서 3종 중 빠진 것 (체계 §3.8.3 · v7.23).
 
     🔴 규모를 판정하지 않으므로 «없는 것이 곧 결함»이다.
        계획서 부재는 더 무겁다 — §4.9 상위 링크 사슬을 잇는 것이 계획서다.
     """
     out: list[Finding] = []
     for d in _work_folders(docs_dir):
-        # 🔴 Implementation/ 에는 walkthrough 가 없다 (체계 §3.7.3 · v7.24).
+        # 🔴 Implementation/ 에는 walkthrough 가 없다 (체계 §3.8.3 · v7.24).
         #   완료 보고는 «작업 후 한 번» 쓰는데 Feature 는 종료되지 않는다(§3.7.1).
         #   끝나지 않는 것에 만들면 영원히 비어 있는 골격이 된다.
         in_impl = "Implementation" in d.parts
@@ -1075,7 +1075,7 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
                 out.append(Finding(
                     "D8", f"{rel}/{f.name}", 0,
                     "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
-                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.7.3 · §3.12.3)"))
+                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.8.3 · §3.12.3)"))
         expect = WORK_SET[:2] if in_impl else WORK_SET
         # 🔴 한 «묶음» 안의 이름은 서로 대체한다 (개명 과도기 · Phase 90) —
         #    옛 이름이든 새 이름이든 하나만 있으면 그 몫은 찬 것이다.
@@ -1086,15 +1086,15 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
         out.append(Finding(
             "D2", rel, 0,
             ("🔴 계획서가 없다 — " if plan_gone else "") + f"빠진 문서: {' · '.join(missing)}",
-            "체계 §3.7.3 — 작업 폴더는 3종을 다 갖는다. 빈 것은 status: skeleton 으로 만든다"))
+            "체계 §3.8.3 — 작업 폴더는 3종을 다 갖는다. 빈 것은 status: skeleton 으로 만든다"))
     return out
 
 
 TASK_SECTION = re.compile(r"^##\s+(\d+)\.")
-# 🔴 `module_task.md` 는 «번호 없는» `## 완료` 다 (체계 §3.13.2 — §1·§2 가 없다).
+# 🔴 `module_task.md` 는 «번호 없는» `## 완료` 다 (체계 §3.14.2 — §1·§2 가 없다).
 #    `TASK_SECTION` 만 보면 `sec == 3` 이 **참이 될 수 없어** W13·W8 이 그 파일에서
 #    영영 침묵한다 — 규격은 「대상이다」라고 적는데 장치는 비어 있던 자리다(2026-08-17 실측).
-#    체계 §3.12.1 이 같은 모양을 이미 적었다: *"조건이 성립할 수 없는 검사는 실패하지 않고,
+#    체계 §3.13.1 이 같은 모양을 이미 적었다: *"조건이 성립할 수 없는 검사는 실패하지 않고,
 #    실패하지 않는 검사는 «일하고 있는 것처럼» 보인다."*
 COMPLETED_HEAD = re.compile(r"^##\s+(?:\d+\.\s*)?완료")
 
@@ -1126,7 +1126,7 @@ def item_length(line: str) -> int:
     return len(LINK_FULL.sub(lambda m: m.group(1), strip_tags(line)))
 
 
-# W11 이 상태를 물을 수 있는 «닫히는 단위» (체계 §3.12.1 · v8.57).
+# W11 이 상태를 물을 수 있는 «닫히는 단위» (체계 §3.13.1 · v8.57).
 #   Works/<issue>/work_task.md                — issue 가 종료된다
 #   Implementation/…/feature_task/phase_NN.md — Phase 가 닫힌다
 # 🔴 Feature 의 feature_task.md 진입점도 같은 어간이라 이 정규식으로는 안 갈린다.
@@ -1138,7 +1138,7 @@ CLOSING_UNIT = re.compile(
 
 def _closed_while_running(root: Path, docs_dir: Path,
                           rel: str, line_no: int, line: str) -> list[Finding]:
-    """W11 §1 진행 중인데 그 작업의 진척서가 이미 `closed` 다 (체계 §3.13).
+    """W11 §1 진행 중인데 그 작업의 진척서가 이미 `closed` 다 (체계 §3.14).
 
     🔴 변경 계약이 «원리적으로» 못 잡는 자리다 — `work-task-updated` 는
        `Project_Task.md` 가 이번 변경에 «들어 있는가» 만 본다.
@@ -1149,7 +1149,7 @@ def _closed_while_running(root: Path, docs_dir: Path,
        끝났으면 남는 것이 옳다. 그래서 경고 등급에 머문다.
     🔴 Phase 파일도 본다 (2026-08-16 · 체계 v8.57). 판정 축은 «폴더» 가 아니라
        **«그 링크가 닫히는가»** 다 — `work_task.md` 는 `Works/` 에서 닫히고,
-       `Implementation/` 에서는 **Phase 가 닫힌다**(체계 §3.7.7).
+       `Implementation/` 에서는 **Phase 가 닫힌다**(체계 §3.8.7).
        종전에는 `endswith("Work_Task.md")` 라 Phase 링크를 «건너뛰었다»:
        규칙만 넓히면 감시가 0 인 채로 남는다.
     """
@@ -1196,7 +1196,7 @@ def _live_queue_numbers(lines: list[str]) -> set[str]:
             if r:
                 live.add(r.group(1))
         elif sec == 1 and line.startswith("|"):
-            # 🔴 «첫 칸» 만 본다 — 첫 칸은 규격이 「작업」 으로 정한 자리다(체계 §3.13.1).
+            # 🔴 «첫 칸» 만 본다 — 첫 칸은 규격이 「작업」 으로 정한 자리다(체계 §3.14.1).
             #    행 전체를 보면 §1 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
             live.update(RUNNING_REF.findall(line.split("|")[1] if "|" in line[1:] else ""))
     return live
@@ -1229,7 +1229,7 @@ def _link_target(path: Path, root: Path, target: str) -> str | None:
 
 
 def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
-    """진입점«들» + 완료 아카이브 (2026-08-15 · 체계 §3.13.2).
+    """진입점«들» + 완료 아카이브 (2026-08-15 · 체계 §3.14.2).
 
     🔴 `module_task.md` 는 **같은 규격**을 받는다 — top `Project_Task` 의 발췌본이라
        절 구조도 항목 규칙도 같다. 안 돌리면 그 파일에서 여섯 검사가 «조용히» 빈다.
@@ -1239,7 +1239,7 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
 
 
 def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> list[Finding]:
-    """W8 Project_Task.md 양식 (체계 §3.12.1 · v7.23) · D6 죽은 예정 참조.
+    """W8 Project_Task.md 양식 (체계 §3.13.1 · v7.23) · D6 죽은 예정 참조.
 
     절마다 형태가 정해져 있다 — §1 표만 · §2 표만 · §3 날짜 목록만.
     🔴 §1 에 날짜 목록이 있으면 «완료인데 진행 중에 있는» 항목이 생긴다.
@@ -1330,7 +1330,7 @@ def _has_trace(line: str) -> bool:
 
 
 def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
-    """W8 — 완료 아카이브의 «항목» 규칙 (2026-08-08 · 체계 §3.14).
+    """W8 — 완료 아카이브의 «항목» 규칙 (2026-08-08 · 체계 §3.15).
 
     🔴 진입점에서 §3 이 색인 표가 되면 «한 줄 + 링크» 와 «길이 상한» 을 볼 자리가 사라진다.
        규칙은 그대로이고 대상만 옮겨 간 것이라, 검사도 함께 옮긴다.
@@ -1355,7 +1355,7 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
                 out.append(Finding("D5", rel, i,
                                    "완료 등재가 «경위» 를 가리키지 않는다 — 산출물만 링크됐다",
                                    "작업 문서·변경이력·ADR·Analysis 중 하나를 함께 건다"
-                                   " (작업 폴더를 안 만들었으면 그것부터 · 체계 §3.7.3)"))
+                                   " (작업 폴더를 안 만들었으면 그것부터 · 체계 §3.8.3)"))
             if item_length(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
                                    f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
@@ -1369,7 +1369,7 @@ NONE_MARK = ("없음", "없다")
 
 
 def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
-    """D5 — «항목 파일» 은 머리글 「경위」 행을 본다 (체계 §3.12.2 · 2026-08-17).
+    """D5 — «항목 파일» 은 머리글 「경위」 행을 본다 (체계 §3.13.2 · 2026-08-17).
 
     🔴 인라인 갈래를 «끄지 않는다» — 옛 형태는 규격이 그대로라 소급 이행이 0 이다.
        위 순회가 날짜 불릿을 보고, 이 순회가 항목 파일을 본다.
@@ -1393,17 +1393,17 @@ def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
         if row is None:
             out.append(Finding("D5", rel, 1, "항목 파일에 「경위」 행이 없다",
                                "머리글 표에 한 행을 둔다 — 작업 문서·변경이력·ADR·Analysis"
-                               " (체계 §3.12.2)"))
+                               " (체계 §3.13.2)"))
         elif not (_has_trace(row) or any(n in row for n in NONE_MARK)):
             out.append(Finding("D5", rel, 1,
                                "「경위」 행이 경위를 가리키지 않는다 — 산출물만 링크됐다",
                                "못 찾으면 «없음 + 이유» 로 적는다 — 빈 칸은 «안 적었다» 와"
-                               " 구별되지 않는다 (체계 §3.12.2)"))
+                               " 구별되지 않는다 (체계 §3.13.2)"))
     return out
 
 
 def check_entry_index(root: Path, docs_dir: Path) -> list[Finding]:
-    """D9 — 항목 파일이 «구간 색인» 에 없다 (체계 §3.12.2 · 2026-08-17).
+    """D9 — 항목 파일이 «구간 색인» 에 없다 (체계 §3.13.2 · 2026-08-17).
 
     🔴 방향이 「아카이브 → 색인」이다. 반대로 «색인이 비었나» 를 물으면
        완료 0건인 정상 상태와 구별되지 않아 새 프로젝트마다 뜬다.
@@ -1422,7 +1422,7 @@ def check_entry_index(root: Path, docs_dir: Path) -> list[Finding]:
             rel_sec = str(sec.relative_to(root)).replace("\\", "/")
             if not index.is_file():
                 out.append(Finding("D9", rel_sec, 0, "구간 색인이 없다",
-                                   "폴더 «옆» 에 `completed_<구간>.md` 를 둔다 (체계 §3.12.2)"))
+                                   "폴더 «옆» 에 `completed_<구간>.md` 를 둔다 (체계 §3.13.2)"))
                 continue
             text = index.read_text(encoding="utf-8", errors="replace")
             for e in entries:
@@ -1597,7 +1597,7 @@ HEAD_SEC = re.compile(r"^#{1,4}\s+§?(\d+(?:\.\d+)*)\.?\s")   # `## 5. …` · `
 
 
 def _mapping_table(doc: Doc) -> dict:
-    """이행표를 읽는다 — 요구 → 절 번호 (체계 §3.3.2).
+    """이행표를 읽는다 — 요구 → 절 번호 (체계 §3.4.2).
 
     첫 칸에서 `SR-NN`, 둘째 칸에서 `§N` 을 뽑아 곱한다. 「미충족」 행은 절이 없어 빈다.
     🔴 서식이 규격이 된 근거가 여기 있다 — 변형이 오면 매핑이 «조용히» 빈다.
@@ -1639,7 +1639,7 @@ def _section_ids(root: Path, docs_dir: Path, entry_rel: str) -> dict:
 
 
 def _fold(sec: str, table: dict) -> set:
-    """접두 접기 — `§13.4` 는 ID 가 붙은 «상위 절» 로 올려 본다(체계 §3.3.2)."""
+    """접두 접기 — `§13.4` 는 ID 가 붙은 «상위 절» 로 올려 본다(체계 §3.4.2)."""
     parts = sec.split(".")
     while parts:
         hit = table.get(".".join(parts))
@@ -1652,7 +1652,7 @@ def _fold(sec: str, table: dict) -> set:
 def _chain_up(root: Path, docs_dir: Path) -> dict:
     """구현 경로 → 요구 — `feature_plan` → `sdd` 를 «한 칸씩» 거꾸로 탄다.
 
-    🔴 계산값의 입도는 «이행표» 가 정한다(체계 §3.3.2 · v8.79) — 그 표가 요구를 절에 배정하고
+    🔴 계산값의 입도는 «이행표» 가 정한다(체계 §3.4.2 · v8.79) — 그 표가 요구를 절에 배정하고
        절 제목의 ID 가 그 절을 항목으로 만든다. 표가 없으면 **문서 단위로 물러선다** —
        넓지만 살아 있다(조용해지는 것보다 낫다).
     """
@@ -2059,6 +2059,7 @@ def display_width(s: str) -> int:
 #   🔴 하이픈을 받지 않는다 — 검색이 깨져 규격이 금지했다.
 TAG_HIDDEN = re.compile(r"<!--[tr]\d{12,}-->")
 # 별명 + 숨은 번호를 통째로 — 식별자를 «셀 때» 는 이쪽을 쓴다(닻이 이름을 두 번 보이게 하므로).
+RECORD_HEAD = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
 TAG_ALIAS = re.compile(r"\[[^\]\n]{1,30}\]<!--[tr]\d{12,}-->")
 
 
@@ -2193,7 +2194,7 @@ def check_upstream(doc: Doc) -> list[Finding]:
     parts = doc.rel.split("/")
     # v7.19 — 도구형의 `Implementation/<기능>/`(단층)도 본다. 사슬을 잇는 것이 그쪽이기 때문이다.
     #   🔴 제품형의 `Implementation/<Unit>/<Feature>/`(2단)는 «제외»한다 — 이유가 둘이다.
-    #      (1) 추적성 표현이 다르다. 체계 §3.7.1 은 그쪽에 frontmatter `implements:` 를 규정한다.
+    #      (1) 추적성 표현이 다르다. 체계 §3.8.1 은 그쪽에 frontmatter `implements:` 를 규정한다.
     #      (2) 실측(2026-07-31): 켜면 triangle_game 36 + md_to_video 33 = 69건이 한꺼번에 뜬다.
     #          L 계열은 hook H2 가 «되먹이므로», 그 저장소에서 계획서를 고칠 때마다 exit 2 가 난다.
     #          체계 §6 — 자리 잡기 전에 켜면 경보만 쌓인다. 그쪽은 별도 판단으로 연다.
@@ -2259,7 +2260,7 @@ def check_chain(doc: Doc) -> list[Finding]:
             out.append(Finding("D10", doc.rel, 1,
                                "사슬형 `SDD_Top` 인데 implements 가 없다",
                                "쪼개어 «받은» 설계라면 어느 요구를 받았는지 적는다 "
-                               "(지도형이면 형태 행을 고친다 · 체계 §3.3.1)"))
+                               "(지도형이면 형태 행을 고친다 · 체계 §3.4.1)"))
     return out
 
 
@@ -2473,6 +2474,11 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
     out: list[Finding] = []
     for i, line in _live_lines(doc):
         if done[i - 1]:
+            continue
+        # 🔴 「대상」 머리글 행은 «그때 무엇을 고쳤나» 의 기록이다(v8.96).
+        #    절이 옮겨 가면 그 번호는 죽지만 **고치면 이력이 거짓**이 된다 —
+        #    `gen_tags` 가 같은 행을 이미 기록으로 다루고, 여기서도 같게 본다.
+        if RECORD_HEAD.match(line.strip()):
             continue
         text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
         bad: list[str] = []

@@ -64,7 +64,7 @@ if not target.endswith("Work_Task.md"):
 
 | 포함 | 제외 |
 |------|------|
-| 체계 §3.12.1[Task양식]<!--r498091526149--> 정정 · `검사 W11` 확장 · 회귀 시험 | **`v8.56` 의 등재(159·160차)** — 누적 구역이다(`WP-21`[WP-21]<!--r476959438020-->) |
+| 체계 §3.13.1[Task양식]<!--r498091526149--> 정정 · `검사 W11` 확장 · 회귀 시험 | **`v8.56` 의 등재(159·160차)** — 누적 구역이다(`WP-21`[WP-21]<!--r476959438020-->) |
 | `SDD` 3파일 · skill 2건의 `W11` 서술 | `gen_work_task_index.py` 의 `MARK` — 사용자 결정으로 안 고친다 |
 | 박제 정정 3건(체계 §5.3[정정배너]<!--r667619027834--> (c)) | 다른 저장소 소급 — 「손댈 때 함께」(체계 §0.1[원문자]<!--r157026667174-->) |
 
@@ -79,7 +79,7 @@ if not target.endswith("Work_Task.md"):
 | Phase 88 은 **배너만** | `status: corrected` 부착 | 색인 생성기의 `MARK` 에 그 값이 없어 **⬜(미착수)로 표시된다** |
 | **(c) 오류 정정** | (b) 노후 표시 | 그때 기준으로도 과했다 — (b)로 적으면 *"그때는 맞았다"* 가 되어 거짓 |
 
-### 3.1 규격 초안 — 체계 §3.12.1[Task양식]<!--r498091526149--> 에 들어갈 것
+### 3.1 규격 초안 — 체계 §3.13.1[Task양식]<!--r498091526149--> 에 들어갈 것
 
 > **§1 행은 «닫히는 단위» 를 링크한다.**
 > `Works/<issue>/Work_Task.md`(issue 가 종료된다) 또는
@@ -93,7 +93,7 @@ if not target.endswith("Work_Task.md"):
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | 체계 §3.12.1[Task양식]<!--r498091526149--> 정정 · `templates` 예시 · 판 `v8.57` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_89.md) |
+| **A** | 체계 §3.13.1[Task양식]<!--r498091526149--> 정정 · `templates` 예시 · 판 `v8.57` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_89.md) |
 | **B** | `검사 W11` 확장 · 회귀 시험 · `SDD`·skill 서술 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md) |
 | **C** | `Project_Task` §1 문구 · 박제 정정 3건 · 등재 | **여기**(이 폴더) |
 

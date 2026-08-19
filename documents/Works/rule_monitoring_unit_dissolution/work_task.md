@@ -18,7 +18,7 @@ status: closed
 
 ## A단 — Phase 번호 공간 규격 🟢 (2026-08-18)
 
-- [x] 체계 §3.12.3[Phase분할]<!--r781179298565--> 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
+- [x] 체계 §3.13.3[Phase분할]<!--r781179298565--> 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
 - [x] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 `WP-29`[WP-29]<!--r890902799592-->)
 - [x] 근거 노트 · 변경로그 `v8.81` · [`documentation_system` Phase 108](../../Implementation/documentation_system/feature_task/phase_108.md)
 - [x] **곁들여 나온 것 1건** — 짝 문서 §3.14 의 `changelog_entry` 예시가 `status: closed` 였다

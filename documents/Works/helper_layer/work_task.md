@@ -45,7 +45,7 @@ status: closed
 
 - **2026-08-09 (4단계)** `crlf_write_fix` 이전 권고를 **철회했다.**
   그 작업이 `relation_checkers` 소속 도구까지 다루고
-  `Implementation/` 은 `walkthrough.md` 를 금지한다(체계 §3.7.3[구성]<!--r478213905566-->) →
+  `Implementation/` 은 `walkthrough.md` 를 금지한다(체계 §3.8.3[구성]<!--r478213905566-->) →
   [walkthrough §2 (1)](walkthrough.md). 대신 한 줄 링크로 이었다.
 
 - **2026-08-09 (6단계)** 🔴 **`검사 R1` 이 형제 절 참조를 잡았다**(46 → 49).

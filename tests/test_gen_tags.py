@@ -558,3 +558,18 @@ def test_design_id_in_body_is_not_a_definition(tmp_path: Path) -> None:
     d = _dict_of(root).read_text(encoding="utf-8")
     assert "| DD-RM-04 |" not in d, d
 
+
+def test_section_number_inside_code_span_is_updated(tmp_path: Path) -> None:
+    """🔴 코드 span 안의 «절 번호» 도 따라간다 — 열쇠는 span 밖에 있다(v8.96).
+
+    `v8.95` 가 열쇠를 밖으로 뺀 뒤, span 안 번호가 «갱신되지 않는» 자리가 161건 생겼다.
+    열쇠가 밖에 있으니 그것으로 지금 번호를 찾아 안을 맞춘다.
+    """
+    moved = "### 9.9 옮긴 자리 [구성]<!--t478213905566-->"
+    body = "본문 `체계 §3.7.3`[구성]<!--r478213905566--> 을 본다." + NL
+    root = _repo(tmp_path, {"documentation_system/03b.md": moved + NL, "a.md": body})
+    _run(root, "--sync-refs")
+    out = (root / "documents" / "a.md").read_text(encoding="utf-8")
+    assert "`체계 §9.9`[구성]<!--r478213905566-->" in out, out
+    assert "<!--" not in out.split("`")[1], out      # span «안» 에는 주석이 없다
+

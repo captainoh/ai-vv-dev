@@ -31,7 +31,7 @@ status: closed
 - [x] `CLOSING_UNIT` 정규식 — `Work_Task.md` 또는 `Work_Task/phase_NN.md`
 - [x] `SDD` 02 · `doc-verify`·`doc-work` 의 `W11` 행 → [Phase 89](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md)
 
-## Phase A — 체계 §3.12.1[Task양식]<!--r498091526149--> 정정 ✅ (2026-08-16 · v8.57)
+## Phase A — 체계 §3.13.1[Task양식]<!--r498091526149--> 정정 ✅ (2026-08-16 · v8.57)
 
 - [x] 축을 「닫히는가」로 · 판 `v8.57` · `Changelog/` 한 파일 · `templates` 예시
 - [x] [Phase 88](../../Implementation/documentation_system/feature_task/phase_88.md) 에 정정 배너 → [Phase 89](../../Implementation/documentation_system/feature_task/phase_89.md)

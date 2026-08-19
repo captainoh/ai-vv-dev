@@ -47,7 +47,7 @@ rules:
       files:
         - "documents/Works/*/work_task.md"
         - "documents/Implementation/**/feature_task.md"
-        # 🔴 Phase 파일도 본다 (v8.38 · 체계 §3.12.3). 진척서 가 폴더로 나뉘면
+        # 🔴 Phase 파일도 본다 (v8.38 · 체계 §3.13.3). 진척서 가 폴더로 나뉘면
         #    Phase 만 고치는 변경이 생기는데, 그때 진입점은 «색인이라» 안 바뀔 수 있다.
         #    이 줄이 없으면 규칙이 조용히 죽는다 — 경보 없이 대상을 잃는 자리다.
         - "documents/Implementation/**/feature_task/*.md"
@@ -55,7 +55,7 @@ rules:
       - path: documents/Project_Task.md
         what: |
           그 작업의 «현황 한 줄»이 지금 사실과 맞는가.
-          체계 §3.13 이 정한 분업이다 — 세부는 진척서 가 갖고
+          체계 §3.14 이 정한 분업이다 — 세부는 진척서 가 갖고
           Project_Task 는 «한 줄 + 링크»만 갖는다. 그래서 단계가 끝나거나
           차단 요소가 풀리면 그 한 줄이 조용히 낡는다.
           🔴 완료로 옮겼다면 frontmatter 의 status 도 함께 본다(검사 W4).
@@ -82,7 +82,7 @@ rules:
         what: |
           그 Feature 계획서가 이 Phase 를 «아는가».
           🔴 절을 새로 만들라는 뜻이 «아니다» — 앞 문서화가 조율형 Works/ 로 갔으면
-             계획서에는 «어디로 갔는지» 와 변경이력 한 줄이면 된다(체계 §3.7.8).
+             계획서에는 «어디로 갔는지» 와 변경이력 한 줄이면 된다(체계 §3.8.8).
           계획서 §1「지금 상태」가 그 Phase 의 결과를 담는지도 함께 본다.
     note: |
       🔴 2026-08-15 실측에서 나왔다. doc_checker 의 Phase 17개 중 계획서가 아는 것이

@@ -320,7 +320,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
   임시 문서 `tmp_task17_blindspot_plan.md` 의 내용을 옮기고 **그 파일을 지웠다.**
   🔴 **옮기며 실측으로 두 곳을 정정했다** — `symbols` **안**도 OR 이다(임시 문서는 AND 라 적었다) ·
   `when.exclude` 가 과잉 발화 대응 선택지로 있다(임시 문서에 없었다).
-  **`Analysis/` 로 옮기지 않은 근거**: 그 폴더는 **박제**인데 이 계획은 착수 중 갱신된다(체계 §3.10[측정문서]<!--r170247067565-->).
+  **`Analysis/` 로 옮기지 않은 근거**: 그 폴더는 **박제**인데 이 계획은 착수 중 갱신된다(체계 §3.11[측정문서]<!--r170247067565-->).
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).

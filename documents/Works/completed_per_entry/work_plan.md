@@ -37,7 +37,7 @@ source:
 | # | 바꾸는 것 |
 |:-:|---|
 | 1 | `type` 둘 신설 — `completed` · `completed_entry`(`changelog` 계열을 본뜬다) |
-| 2 | 체계 §3.13.2[module진척]<!--r183608548257--> 의 `Unit` → `module` — 🔴 **그 절 안으로만** |
+| 2 | 체계 §3.14.2[module진척]<!--r183608548257--> 의 `Unit` → `module` — 🔴 **그 절 안으로만** |
 | 3 | 구간을 **폴더**로 · 항목 하나 = 파일 하나 |
 | 4 | 발췌 단위를 「조율표의 행」에서 **「관련 있는 항목 전체」**로 |
 | 5 | **`gen_module_task.py`** 신설 · `검사 D7` 폐기 |
@@ -62,7 +62,7 @@ Project_Task.md  §3           구간 색인          ← 모양이 거의 안 �
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 — 체계 §3.12.2[완료폴더]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/feature_task/phase_93.md) |
+| A | 규격 — 체계 §3.13.2[완료폴더]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/feature_task/phase_93.md) |
 | B | 검사기 — type 등재 · 구간 폴더 순회 · **`D7` 폐기** | [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md) |
 | C | **`gen_module_task.py`** 신설 | [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md) |
 | D | `skill` 3건 | [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md) |
@@ -85,7 +85,7 @@ Project_Task.md  §3           구간 색인          ← 모양이 거의 안 �
 | # | 항목 | 통과 기준 |
 |:-:|------|-----------|
 | V1 | 깨진 링크 | `검사 E3` 0건 — `--all-roots` · 세 저장소 |
-| V2 | 낱말 빈도 | 분리 전후 대조(체계 §3.12.2[완료폴더]<!--r263143846134--> 규칙 3) |
+| V2 | 낱말 빈도 | 분리 전후 대조(체계 §3.13.2[완료폴더]<!--r263143846134--> 규칙 3) |
 | V3 | 생성물 대조 | `gen_module_task --check` 통과 |
 | V4 | **감시 공백 없음** | `D7` 폐기 시점에 생성기가 **이미 돌고 있다** |
 | V5 | 검사 코드 전수 | `검사 D3` 통과 — 네 곳에서 함께 사라졌다 |

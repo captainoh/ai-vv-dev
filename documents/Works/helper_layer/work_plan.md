@@ -97,13 +97,13 @@ helper 는 요구를 만족시키는 것이 아니라 **도구**라서 대응 `S
 
 - 그 작업은 **세 도구에 걸친다** — 하나(`check_doc_staleness.py`)는
   `relation_checkers` 소속이라 `helpers/` 로 옮기면 남의 것이 남의 폴더에 간다
-- `Implementation/` 은 **`walkthrough.md` 를 금지한다**(체계 §3.7.3[구성]<!--r478213905566-->).
+- `Implementation/` 은 **`walkthrough.md` 를 금지한다**(체계 §3.8.3[구성]<!--r478213905566-->).
   옮기려면 방금 박제한 문서를 **해체**해야 한다
 - 그 walkthrough 가 담은 것은 *"왜 그렇게 고쳤나"* 이지
   **「이 도구가 지금 어떻게 동작하나」가 아니다.** 후자만 `Implementation/` 의 몫이다
 
 **대신 `helpers/Work_Task.md` 에서 한 줄 링크로 잇는다** —
-`relation_checkers` 에 이미 같은 방식을 썼다(체계 §3.13[task3층]<!--r358220900784-->).
+`relation_checkers` 에 이미 같은 방식을 썼다(체계 §3.14[task3층]<!--r358220900784-->).
 
 ## 8. 검증
 

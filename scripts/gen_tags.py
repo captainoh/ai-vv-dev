@@ -314,6 +314,7 @@ RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 �
 #   🔴 절 참조와 «다른 패턴» 이다 — 저쪽은 `체계 §N` 이 접두이고 이쪽은 ID 자체가 이름이다.
 #   🔴 정의처(`<!--t…-->`)는 손대지 않는다 — 뒤에 오는 주석의 종류로 가른다.
 ID_REF = re.compile(r"(?<![\w\-])((?:SR|IT|OC|MRS|DD|ADR|WP)-[A-Z0-9][A-Z0-9.\-]*[A-Z0-9])")
+SPAN_KEY = re.compile(r"\[[^\]\n]{1,30}\]<!--r(\d{12,})-->")
 LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
 ID_TAIL = re.compile(r"(\[[^\]\n]{1,30}\])?(<!--([tr])(\d{12,})-->)?")
 
@@ -456,9 +457,22 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
               code = _code_spans(line)
+              # 🔴 코드 span 안의 «절 번호» 는 고치되 열쇠는 넣지 않는다(v8.96).
+              #    표기는 `체계 §3.13.1`[Task양식]<!--r…--> 꼴이다 — 번호는 안, 열쇠는 밖.
+              #    그 열쇠로 지금 번호를 찾아 span 안을 맞춘다. 안 그러면 그 참조가 조용히 낡는다.
+              for a, b in code:
+                  tail = SPAN_KEY.match(line, b + 1)
+                  if not tail:
+                      continue
+                  found = by_num.get(tail.group(1))
+                  if not found:
+                      continue
+                  ms = SKILL_REF.search(line, a, b)
+                  if ms and ms.group(2) != found[0]:
+                      edits.append((ms.start(2), ms.end(2), found[0]))
               for m in SKILL_REF.finditer(line):
                   if any(a <= m.start() < b for a, b in code):
-                      continue                    # 코드 span 안 — 주석이 화면에 그대로 나온다
+                      continue                    # 코드 span 안 — 열쇠는 넣지 않는다(위에서 번호만 맞춘다)
                   sec, name, tag = m.group(2), m.group(3), m.group(4)
                   if tag:
                       key = tag[len("<!--r"):-len("-->")]

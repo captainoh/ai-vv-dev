@@ -164,7 +164,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 ## 5. 되풀이되는 시험은 여기가 아니다
 
 - 이 문서는 **한 번 설치한 뒤 확인하는** 절차다.
-- **배포할 때마다 도는 시험**은 [Integration_Test](../Integration_Test/Integration_Test.md) 가 정본이다(체계 §3.6.1[시험자리]<!--r735190863423-->).
+- **배포할 때마다 도는 시험**은 [Integration_Test](../Integration_Test/Integration_Test.md) 가 정본이다(체계 §3.7.1[시험자리]<!--r735190863423-->).
 
 ---
 
@@ -193,7 +193,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **`HANDOVER.md` §5·§6** 이다.
   **§3「거절하는가」를 그대로 살렸다** — 명령 검증만으로는 규약 로드를 확인할 수 없다는 것이
-  그 절의 요지이고, 이것은 *"왜"* 가 아니라 **검증 방법의 일부**다(체계 §3.8[참고문서]<!--r467818249513--> 과 충돌하지 않는다).
+  그 절의 요지이고, 이것은 *"왜"* 가 아니라 **검증 방법의 일부**다(체계 §3.9[참고문서]<!--r467818249513--> 과 충돌하지 않는다).
 
 ---
 

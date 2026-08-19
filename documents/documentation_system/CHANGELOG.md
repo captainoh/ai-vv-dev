@@ -19,12 +19,13 @@ status: reviewed
 > `python <ai_agent_skills>/scripts/gen_changelog_index.py --root <루트>` (`--check` 로 어긋남만 확인)
 >
 > **로그의 머리글 표에서 「대상」 행을 빠뜨리지 않는다** — 생성기가 그 행에서 절 태그를 뽑는다.
-> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §3.14](03b_non_chain.md).
+> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §3.15](03b_non_chain.md).
 
 ---
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-19 | `v8.96` | [`§3` 계열을 V-model 순서로 다시 매겼다](Changelog/change_log_2026-08-19_v8.96_section3_renumber.md) | `체계 §3.1`~`§3.14` **38개 절** — 한 칸씩 밀었다 |
 | 2026-08-19 | `v8.95` | [열쇠는 코드 span «밖» 에 둔다](Changelog/change_log_2026-08-19_v8.95_key_outside_code_span.md) | `체계 §4.3.2` 제외 규칙 — 인라인 코드 span |
 | 2026-08-19 | `v8.94` | [설계 항목 ID 를 요구 ID 와 병기해도 된다](Changelog/change_log_2026-08-19_v8.94_design_id_co_notation.md) | `체계 §4.2.5` — 「병기」 행 신설 |
 | 2026-08-19 | `v8.93` | [제외 표시의 «자리» 를 표 안에서 정했다](Changelog/change_log_2026-08-19_v8.93_skip_mark_in_table.md) | `체계 §4.3.2` 제외 표시 — 「자리」 행 신설 |

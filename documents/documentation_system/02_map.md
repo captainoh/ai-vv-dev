@@ -63,12 +63,12 @@ documents/
 
 > **이 나무는 «제품 저장소» 의 것이다.** 흡수한 module(`<module>/documents/`)은 채택 범위가
 > 다르고, 거기에는 **[`module_task.md`](03b_non_chain.md)** 가 선다 —
-> top `Project_Task` 의 «발췌본» 이라 이 나무에 나타나지 않는다(체계 §1.2[module자리]<!--r730113140384--> 표 · 체계 §3.13.2[module진척]<!--r183608548257-->).
+> top `Project_Task` 의 «발췌본» 이라 이 나무에 나타나지 않는다(체계 §1.2[module자리]<!--r730113140384--> 표 · 체계 §3.14.2[module진척]<!--r183608548257-->).
 >
 > ```text
 > <module>/documents/
 > ├─ module_task.md                     [갱신]  진입점 — 구간 색인
-> └─ module_task/                               🔴 «생성물» 이다 (체계 §3.13.2[module진척]<!--r183608548257-->)
+> └─ module_task/                               🔴 «생성물» 이다 (체계 §3.14.2[module진척]<!--r183608548257-->)
 >     ├─ completed_<구간>.md            [누적]  항목 색인
 >     └─ completed_<구간>/
 >         └─ entry_<날짜>_<slug>.md     [박제]  발췌된 항목

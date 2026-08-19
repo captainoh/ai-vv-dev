@@ -159,7 +159,7 @@ def type_from_path(rel):
         return "changelog_entry"
     if re.match(r"^phase_\d+", name) and "feature_task" in parts:
         return "phase"
-    # 「폴더가 된 문서」의 규칙 파일 — `00_notation.md` 류(체계 §3.14).
+    # 「폴더가 된 문서」의 규칙 파일 — `00_notation.md` 류(체계 §3.15).
     #   🔴 이름이 폴더를 이긴다. 안 그러면 `SDD/rule_monitoring/*` 10건이 `sdd` 로 되돌아간다.
     if re.match(r"^\d\d[a-z]?_", name) and len(parts) > 2:
         return "rule_file"

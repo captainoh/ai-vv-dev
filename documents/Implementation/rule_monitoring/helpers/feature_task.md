@@ -21,7 +21,7 @@ status: draft
 | # | Phase | 상태 |
 |--:|---|:--:|
 | 1 | [Feature 를 열었다 ✅ (2026-08-09)](feature_task/phase_01.md) | 🟢 |
-| 2 | [체계 §3.3[SDD설명]<!--r426141148480--> 규격에 맞췄다 ✅ (2026-08-09)](feature_task/phase_02.md) | 🟢 |
+| 2 | [체계 §3.4[SDD설명]<!--r426141148480--> 규격에 맞췄다 ✅ (2026-08-09)](feature_task/phase_02.md) | 🟢 |
 | 3 | [`normalize_frontmatter` 의 `status` 집합화 🟢 (2026-08-16)](feature_task/phase_03.md) | 🟢 |
 | 4 | [`type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)](feature_task/phase_04.md) | 🟢 |
 | 5 | [줄끝 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_05.md) | ⬜ |
@@ -36,10 +36,11 @@ status: draft
 | 14 | [닻을 «문서 밖» 에서도 읽고 ID 와 겹치지 않게 했다 🟢 (2026-08-19)](feature_task/phase_14.md) | 🟢 |
 | 15 | [ID 인용에 열쇠를 붙이는 동기화 🟢 (2026-08-19)](feature_task/phase_15.md) | 🟢 |
 | 16 | [병기된 설계 항목을 보게 하고 정의처를 지켰다 🟢 (2026-08-19)](feature_task/phase_16.md) | 🟢 |
+| 17 | [코드 span 안의 절 번호도 따라간다 🟢 (2026-08-19)](feature_task/phase_17.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 
-> 세부는 링크한 문서가 갖는다(체계 §3.13[task3층]<!--r358220900784-->) — 여기 옮겨 적지 않는다.
+> 세부는 링크한 문서가 갖는다(체계 §3.14[task3층]<!--r358220900784-->) — 여기 옮겨 적지 않는다.
 
 - **2026-08-09** — 두 도구의 `write_text()` 를 `write_bytes` 로 바꿨다.
   Windows 에서 CRLF 로 써 **거짓 STALE** 을 만들던 자리다.
@@ -48,4 +49,4 @@ status: draft
 
   **이 Feature 가 그때 있었다면 여기로 왔을 것이다.** 옮기지 않은 이유는
   그 작업이 `relation_checkers` 소속 도구까지 함께 다루고,
-  `Implementation/` 은 `walkthrough.md` 를 금지하기 때문이다(체계 §3.7.3[구성]<!--r478213905566-->).
+  `Implementation/` 은 `walkthrough.md` 를 금지하기 때문이다(체계 §3.8.3[구성]<!--r478213905566-->).

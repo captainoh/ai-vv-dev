@@ -39,8 +39,8 @@ status: reviewed
 
 | 걸 수 있는 것 | 왜 |
 |---|---|
-| `Works/<issue>/Work_Task.md` | issue 가 종료된다(체계 §3.7.7[마감시점]<!--r336404081098-->) |
-| `Implementation/…/Work_Task/phase_NN.md` | **Phase 가 닫힌다**(체계 §3.7.7[마감시점]<!--r336404081098--> · §3.12.3) |
+| `Works/<issue>/Work_Task.md` | issue 가 종료된다(체계 §3.8.7[마감시점]<!--r336404081098-->) |
+| `Implementation/…/Work_Task/phase_NN.md` | **Phase 가 닫힌다**(체계 §3.8.7[마감시점]<!--r336404081098--> · §3.12.3) |
 
 **Unit·Feature 의 `Work_Task.md` 진입점은 걸지 않는다.**
 **열린 Phase 는 「진행 중」에, 닫힌 Phase 는 「완료」에 간다.**

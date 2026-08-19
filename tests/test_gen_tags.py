@@ -401,3 +401,57 @@ def test_documents_are_synced_too(tmp_path: Path) -> None:
     t = (root / "documents" / "Works" / "w" / "walkthrough.md").read_text(encoding="utf-8")
     assert "체계 §3.7.3[구성]<!--r478213905566-->" in t, t
 
+
+def test_profiles_and_directives_are_synced(tmp_path: Path) -> None:
+    """🔴 배포되는 자리는 전부 대상이다 — 그 자리에는 사전이 없다(체계 §4.3.2 · `DD-DS-06`).
+
+    `skills/` 만 대상이던 시절 `profiles/`·`directives/` 가 «같은 조건인데» 빠져 있었다.
+    이 시험이 없으면 대상 목록이 조용히 줄어도 아무도 모른다.
+    """
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL})
+    (root / "profiles" / "workspace").mkdir(parents=True)
+    (root / "profiles" / "workspace" / "CLAUDE.template.md").write_bytes(
+        ("규칙 전문은 체계 §3.7.3 이 갖는다." + NL).encode("utf-8"))
+    (root / "directives").mkdir()
+    (root / "directives" / "common.md").write_bytes(
+        ("자세한 것은 체계 §3.7.3 이다." + NL).encode("utf-8"))
+
+    _run(root, "--sync-refs")
+
+    want = "체계 §3.7.3[구성]<!--r478213905566-->"
+    tpl = (root / "profiles" / "workspace" / "CLAUDE.template.md").read_text(encoding="utf-8")
+    com = (root / "directives" / "common.md").read_text(encoding="utf-8")
+    assert want in tpl, tpl
+    assert want in com, com
+
+
+def test_skip_mark_leaves_the_line_alone(tmp_path: Path) -> None:
+    """🔴 «예시» 는 가리킴이 아니다 — 사람이 붙인 제외 표시를 도구가 지킨다(체계 §4.3.2).
+
+    규칙을 «가르치는» 문서의 본보기에 열쇠가 붙으면 그 예시가 규격과 어긋난다.
+    실제로 `v8.91` 을 쓰는 동안 그 일이 났다(2026-08-19).
+    """
+    line = "| 다른 문서의 절 | `체계 §3.7.3` |   <!--tag:skip-->"
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL})
+    (root / "profiles").mkdir()
+    (root / "profiles" / "style.md").write_bytes((line + NL).encode("utf-8"))
+
+    _run(root, "--sync-refs")
+
+    kept = (root / "profiles" / "style.md").read_text(encoding="utf-8")
+    assert kept.strip() == line, kept
+
+
+def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
+    """제외는 «그 줄» 뿐이다 — 같은 파일의 다른 줄은 그대로 맞춘다."""
+    body = ("예시: `체계 §3.7.3`   <!--tag:skip-->" + NL
+            + "가리킴: 체계 §3.7.3 을 본다." + NL)
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL})
+    (root / "profiles").mkdir()
+    (root / "profiles" / "mixed.md").write_bytes(body.encode("utf-8"))
+
+    _run(root, "--sync-refs")
+
+    out = (root / "profiles" / "mixed.md").read_text(encoding="utf-8").split(NL)
+    assert out[0].endswith("<!--tag:skip-->") and "[구성]" not in out[0], out[0]
+    assert "체계 §3.7.3[구성]<!--r478213905566-->" in out[1], out[1]

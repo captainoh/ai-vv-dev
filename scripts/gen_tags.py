@@ -264,6 +264,15 @@ def find_dicts(base: Path) -> list[Path]:
 
 
 SKILLS = "skills"
+# 동기화 대상 — 판정은 «배포되는가» 다(체계 §4.3.2 · `DD-DS-06`).
+#   배포된 자리에는 사전이 없다. 그래서 표기가 «자기를 설명해야» 한다 —
+#   숨은 번호가 없으면 절이 이사한 뒤 조용히 다른 절을 가리킨다.
+#   🔴 배포된 «사본» 은 대상이 아니다(작업공간 CLAUDE.md 등) — 원본이 따로 있다.
+SYNC_DIRS = (DOCS, SKILLS, "profiles", "directives")
+# 🔴 사람이 붙이는 «제외 표시» — 그 줄 전체를 건너뛴다(체계 §4.3.2).
+#   규칙을 «가르치는» 문서의 본보기는 가리킴이 아니라 예시다.
+#   🔴 기계가 «뜻» 을 못 가르므로 자동 판별을 만들지 않았다(`DD-DS-06` 기각 대안).
+SKIP_MARK = "<!--tag:skip-->"
 # 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
 #    갱신하면 이력이 거짓이 된다(작업 원칙 `[21]` · 체계 §5.2.1).
 # 🔴 «생성물» 은 손대지 않는다 — 붙여도 다음 생성 때 사라져 무한 왕복이 된다.
@@ -300,18 +309,18 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
     return by_sec, by_num
 
 
-def sync_skills(root: Path, by_sec: dict, by_num: dict,
-                dry: bool = False) -> tuple[list[str], list[str]]:
-    """`skills/` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
+def sync_refs(root: Path, by_sec: dict, by_num: dict,
+              dry: bool = False) -> tuple[list[str], list[str]]:
+    """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
        절이 이사하면 `§1.2` → `§1.5` 까지 따라 바뀐다.
     🔴 숨은 번호가 «아직 없는» 참조는 절 번호로 한 번 찾아 붙인다(마이그레이션).
        그 뒤로는 절 번호가 바뀌어도 숨은 번호가 자리를 지킨다.
     🔴 코드 펜스 안은 손대지 않는다 — `_live_text()` 는 «줄 수» 만 유지하므로 줄 단위로 쓴다.
-    🔴 `skills/` 가 없으면 조용히 건너뛴다 — 없는 저장소를 울리면 체계 §6 의 경보 피로다.
+    🔴 대상 폴더가 없으면 조용히 건너뛴다 — 없는 저장소를 울리면 체계 §6 의 경보 피로다.
     """
-    targets = [d for d in (root / SKILLS, root / DOCS) if d.is_dir()]
+    targets = [d for d in (root / n for n in SYNC_DIRS) if d.is_dir()]
     if not targets:
         return [], []
     changed: list[str] = []
@@ -333,8 +342,8 @@ def sync_skills(root: Path, by_sec: dict, by_num: dict,
           rel = path.relative_to(root).as_posix()
           hit = False
           for i, line in enumerate(lines):
-              if not live[i] or RECORD_ROW.match(line):
-                  continue                      # 코드 펜스 안 · 「대상」 기록 행
+              if not live[i] or RECORD_ROW.match(line) or SKIP_MARK in line:
+                  continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
               for m in SKILL_REF.finditer(line):
                   sec, name, tag = m.group(2), m.group(3), m.group(4)
@@ -373,6 +382,9 @@ def sync_skills(root: Path, by_sec: dict, by_num: dict,
     return changed, dead
 
 
+sync_skills = sync_refs   # 옛 이름 — 부르는 곳이 남아 있을 수 있다(인자 `--sync-skills` 와 같은 방식)
+
+
 def rename(root: Path, anchors: list[dict]) -> list[str]:
     """`Tag.md` 의 별명을 정본으로 삼아 참조 쪽 별명을 맞춘다."""
     want = {a["num"]: a["alias"] for a in anchors}
@@ -402,7 +414,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
     ap.add_argument("--sync-refs", "--sync-skills", action="store_true",
                     dest="sync_refs",
-                    help="skills/ 와 documents/ 의 절 참조를 사전에 맞춘다")
+                    help="documents/·skills/·profiles/·directives/ 의 절 참조를 사전에 맞춘다")
     ap.add_argument("--rename", action="store_true",
                     help="Tag.md 의 별명을 전 문서에 반영한다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
@@ -430,7 +442,7 @@ def main() -> int:
     #    `--check` 도 같은 일을 «쓰지 않고» 본다 — check_all 10단계가 그대로 받는다.
     by_sec, by_num = section_index(anchors)
     if a.sync_refs or a.check:
-        moved, dead = sync_skills(root, by_sec, by_num, dry=a.check)
+        moved, dead = sync_refs(root, by_sec, by_num, dry=a.check)
         for item in dead:
             print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)
         if dead:

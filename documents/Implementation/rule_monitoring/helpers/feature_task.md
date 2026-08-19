@@ -32,6 +32,7 @@ status: draft
 | 10 | [`SKILL.md` 의 절 이름을 사전이 채운다 ✅ (2026-08-18)](feature_task/phase_10.md) | 🟢 |
 | 11 | [열쇠를 숨은 번호로 뒤집었다 ✅ (2026-08-18)](feature_task/phase_11.md) | 🟢 |
 | 12 | [`--sync-refs` 로 넓혔다 ✅ (2026-08-19)](feature_task/phase_12.md) | 🟢 |
+| 13 | [동기화 범위를 넓히고 제외 표시를 붙였다 🟢 (2026-08-19)](feature_task/phase_13.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

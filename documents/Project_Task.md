@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **규칙을 먼저 본다 + 프로필 층 절 참조 동기화**(예정 79) | 🟢 A·B단 끝남 · C단 | [work_task](Works/rules_first_and_ref_sync/work_task.md) |
+| **규칙을 먼저 본다 + 프로필 층 절 참조 동기화**(예정 79) | 🟢 A~C단 끝남 · D단 | [work_task](Works/rules_first_and_ref_sync/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.12.1[Task양식]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

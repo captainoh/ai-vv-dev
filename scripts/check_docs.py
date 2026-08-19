@@ -2770,7 +2770,7 @@ def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
         return 0
     for code, (b, n) in sorted(up.items()):
         print(f"\n  🔴 [{code}] {CODE_DESC.get(code, code)} — {b} → {n} (+{n - b})")
-        print("     이번에 늘었다. 늘린 쪽이 고치는 것이 가장 싸다(체계 §0.1).")
+        print("     이번에 늘었다. 늘린 쪽이 고치는 것이 가장 싸다(체계 §5.4).")
     for code, (b, n) in sorted(down.items()):
         print(f"\n  🟢 [{code}] {CODE_DESC.get(code, code)} — {b} → {n} (-{b - n})")
         print("     줄었다. --update-baseline 으로 굳혀 두면 다시 늘 때 잡힌다.")

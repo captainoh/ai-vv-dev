@@ -50,7 +50,7 @@ status: reviewed
 | 가이드정리 | `738893163210` | [06_traceability.md](06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 15 |
 | 개편범위 | `612884306329` | [05_lifecycle.md](05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 90 |
 | 갱신트리거 | `378925760456` | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
-| 검사목록 | `111260224460` | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 108 |
+| 검사목록 | `111260224460` | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 107 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](03b_non_chain.md) | 3.7.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](03b_non_chain.md) | 3.7.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
 | 골격문서 | `337233200915` | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
@@ -60,7 +60,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 316 |
+| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 317 |
 | 네이밍 | `329403770371` | [04_format.md](04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](10_adoption.md) | 10.4 검증 | 3 |

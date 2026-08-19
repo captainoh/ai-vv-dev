@@ -81,6 +81,7 @@ status: draft
 | 122 | [설계 항목 ID 의 «병기» 를 규격에 넣었다 🟢 (2026-08-19)](feature_task/phase_122.md) | 🟢 |
 | 123 | [열쇠를 코드 span 밖으로 🟢 (2026-08-19)](feature_task/phase_123.md) | 🟢 |
 | 124 | [`§3` 계열을 V-model 순서로 🟢 (2026-08-19)](feature_task/phase_124.md) | 🟢 |
+| 125 | [재번호가 닿지 않은 자리를 정리했다 🟢 (2026-08-19)](feature_task/phase_125.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

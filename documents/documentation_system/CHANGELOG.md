@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-19 | `v8.97` | [`§3` 재번호가 닿지 않은 자리를 정리했다](Changelog/change_log_2026-08-19_v8.97_renumber_fallout.md) | `짝 문서` 절 번호·앵커 · `체계 §3.1`~`§3.15` 잔여 참조 · `체계 §4.6` 제목 |
 | 2026-08-19 | `v8.96` | [`§3` 계열을 V-model 순서로 다시 매겼다](Changelog/change_log_2026-08-19_v8.96_section3_renumber.md) | `체계 §3.1`~`§3.14` **38개 절** — 한 칸씩 밀었다 |
 | 2026-08-19 | `v8.95` | [열쇠는 코드 span «밖» 에 둔다](Changelog/change_log_2026-08-19_v8.95_key_outside_code_span.md) | `체계 §4.3.2` 제외 규칙 — 인라인 코드 span |
 | 2026-08-19 | `v8.94` | [설계 항목 ID 를 요구 ID 와 병기해도 된다](Changelog/change_log_2026-08-19_v8.94_design_id_co_notation.md) | `체계 §4.2.5` — 「병기」 행 신설 |
@@ -83,15 +84,15 @@ status: reviewed
 | 2026-08-13 | `v8.41` | [작업의 «마감 시점» 을 정의했다](Changelog/change_log_2026-08-13_v8.41_work_closing_moment.md) | 체계 §3.7.7 신설 · §5.2 표 한 칸(링크) |
 | 2026-08-13 | `v8.40` | [`task` 두 문서에 **읽을 경로**를 냈다](Changelog/change_log_2026-08-13_v8.40_task_docs_read_path.md) | 진입점 §1(어디를 볼 것인가 — 행 1개 · 주석 1블록) |
 | 2026-08-13 | `v8.39` | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다](Changelog/change_log_2026-08-13_v8.39_check_d4_step_registry.md) | 체계 §4.6(`D4` 행) |
-| 2026-08-09 | `v8.38` | [`Work_Task` 를 **Phase 별 폴더**로](Changelog/change_log_2026-08-09_v8.38_work_task_per_phase.md) | — |
-| 2026-08-09 | `v8.37` | [배치 판정에서 **조건을 예시 앞으로** 옮겼다](Changelog/change_log_2026-08-09_v8.37_axis_before_examples.md) | — |
-| 2026-08-09 | `v8.36` | [`SDD_Top` 을 **진입점**으로도 세울 수 있게 했다](Changelog/change_log_2026-08-09_v8.36_sdd_top_entry.md) | — |
-| 2026-08-09 | `v8.35` | [핵심 원칙에 **둘**을 더했다 (넷 → 여섯)](Changelog/change_log_2026-08-09_v8.35_two_more_principles.md) | — |
-| 2026-08-09 | `v8.34` | [ID **자릿수**를 체계가 정하지 않는다](Changelog/change_log_2026-08-09_v8.34_id_width_to_project.md) | — |
-| 2026-08-09 | `v8.33` | [ID 자릿수를 정하고 `OC-NNNN` 계열을 열었다](Changelog/change_log_2026-08-09_v8.33_id_scheme.md) | — |
-| 2026-08-08 | `v8.32` | [`SKILL.md` 는 frontmatter 규격 밖이다](Changelog/change_log_2026-08-08_v8.32_skill_md_frontmatter_exempt.md) | — |
-| 2026-08-08 | `v8.31` | [`Project_Task` 서술의 「완료 구역」을 「누적 구역」으로 넓혔다](Changelog/change_log_2026-08-08_v8.31_project_task_no_changelog.md) | — |
-| 2026-08-08 | `v8.30` | [변경이력의 **이름**을 규격으로 못 박았다](Changelog/change_log_2026-08-08_v8.30_changelog_heading_word.md) | — |
+| 2026-08-09 | `v8.38` | [`Work_Task` 를 **Phase 별 폴더**로](Changelog/change_log_2026-08-09_v8.38_work_task_per_phase.md) | 체계 §3.12.3 신설 · §4.6 의 **`W3`·`D2`** 설명 |
+| 2026-08-09 | `v8.37` | [배치 판정에서 **조건을 예시 앞으로** 옮겼다](Changelog/change_log_2026-08-09_v8.37_axis_before_examples.md) | 체계 §3.7 판별 기준 표 |
+| 2026-08-09 | `v8.36` | [`SDD_Top` 을 **진입점**으로도 세울 수 있게 했다](Changelog/change_log_2026-08-09_v8.36_sdd_top_entry.md) | 체계 §3.3 · §3.3.1 — SDD 경로와 분리 기준 |
+| 2026-08-09 | `v8.35` | [핵심 원칙에 **둘**을 더했다 (넷 → 여섯)](Changelog/change_log_2026-08-09_v8.35_two_more_principles.md) | 체계 문서맵 머리글 「핵심 원칙」 |
+| 2026-08-09 | `v8.34` | [ID **자릿수**를 체계가 정하지 않는다](Changelog/change_log_2026-08-09_v8.34_id_width_to_project.md) | 체계 §3.2 · §3.2.1 · 짝 문서 |
+| 2026-08-09 | `v8.33` | [ID 자릿수를 정하고 `OC-NNNN` 계열을 열었다](Changelog/change_log_2026-08-09_v8.33_id_scheme.md) | 체계 §3.2 · §3.2.1 · 짝 문서 |
+| 2026-08-08 | `v8.32` | [`SKILL.md` 는 frontmatter 규격 밖이다](Changelog/change_log_2026-08-08_v8.32_skill_md_frontmatter_exempt.md) | 체계 §4.2 — 규격 표 아래 면제 한 덩어리 |
+| 2026-08-08 | `v8.31` | [`Project_Task` 서술의 「완료 구역」을 「누적 구역」으로 넓혔다](Changelog/change_log_2026-08-08_v8.31_project_task_no_changelog.md) | 체계 §2 지도 · §3.12 · §5.2 · 짝 문서 |
+| 2026-08-08 | `v8.30` | [변경이력의 **이름**을 규격으로 못 박았다](Changelog/change_log_2026-08-08_v8.30_changelog_heading_word.md) | 체계 §4.1 — 위치 규정 바로 뒤에 「이름」 한 덩어리 |
 | 2026-08-08 | `v8.29` | [혼재가 없으면 「분리만」 한다 · 변경이력은 `L1` 예외](Changelog/change_log_2026-08-08_v8.29_split_without_index.md) | 체계 §4.1 예외(형태 둘) · §4.6(`L1`) |
 | 2026-08-08 | `v8.28` | [누적 구역이 커지면 폴더로 뺀다 (`Project_Task` §3)](Changelog/change_log_2026-08-08_v8.28_accumulated_zone_split.md) | 체계 §3.12 · **§3.12.2 신설** · §3.12.1 · §3.14 · §4.1 · §4.6(`W8`·`W4`) · §5.2 · 체계 §2 · 짝 문서 |
 | 2026-08-07 | `v8.27` | [머리글 표의 수명주기를 **규격으로 세웠다**(승격은 기각)](Changelog/change_log_2026-08-07_v8.27_header_table_lifecycle.md) | `체계 §5.2`(문단 신설 · 표 2행) · `체계 §4.1.1`(정정) · 짝 문서(공통 골격) |

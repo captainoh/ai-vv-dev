@@ -98,7 +98,7 @@ status: reviewed
 | IT-21 | `948858664638` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-22 | `908321246406` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
 | IT-23 | `105524713696` | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
-| MRS규격 | `940905576882` | [03a_chain.md](documentation_system/03a_chain.md) | 3.1 MRS — Market Requirement Spec… | 4 |
+| MRS규격 | `940905576882` | [03a_chain.md](documentation_system/03a_chain.md) | 3.1 MRS — Market Requirement Spec… | 5 |
 | OC-0001 | `530278252764` | [OCD.md](OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 2 |
 | OC-0002 | `797636100554` | [OCD.md](OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 0 |
 | OC-0003 | `502446059195` | [OCD.md](OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
@@ -203,7 +203,7 @@ status: reviewed
 | 가이드정리 | `738893163210` | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 16 |
 | 개편범위 | `612884306329` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 90 |
 | 갱신트리거 | `378925760456` | [04_format.md](documentation_system/04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
-| 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 108 |
+| 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 112 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
 | 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |
@@ -213,7 +213,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 332 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 336 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |
@@ -226,7 +226,7 @@ status: reviewed
 | 문서상세 | `854400251458` | [03_documents.md](documentation_system/03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 93 |
 | 문서지도 | `195714997360` | [02_map.md](documentation_system/02_map.md) | 2. 문서 지도 | 32 |
 | 번호접두 | `443776816272` | [04_format.md](documentation_system/04_format.md) | 4.7.2 번호 접두는 두 경우만 (v8.1) | 6 |
-| 비기능작업 | `255637057060` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Works — 비기능 작업 | 39 |
+| 비기능작업 | `255637057060` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Works — 비기능 작업 | 40 |
 | 상시문서 | `782348426187` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12 상시 문서 | 7 |
 | 상위링크 | `333758366061` | [04_format.md](documentation_system/04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 102 |
 | 색원상태 | `136815639996` | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 41 |
@@ -243,7 +243,7 @@ status: reviewed
 | 완료폴더 | `263143846134` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 41 |
 | 요구신설 | `153137256415` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.1 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 6 |
 | 원문자 | `157026667174` | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 이행표 | `399211200371` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 12 |
+| 이행표 | `399211200371` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 13 |
 | 일괄절차 | `978976547801` | [10_adoption.md](documentation_system/10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 15 |
 | 자동로드발췌 | `837793185004` | [10_adoption.md](documentation_system/10_adoption.md) | 11. 자동 로드 파일용 발췌 | 16 |
 | 작업공간문서 | `531007037728` | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 84 |
@@ -252,7 +252,7 @@ status: reviewed
 | 전체진척 | `212867740441` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
 | 절참조링크 | `686728186292` | [04_format.md](documentation_system/04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 15 |
 | 정정배너 | `667619027834` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 59 |
-| 조율형 | `135776853986` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 77 |
+| 조율형 | `135776853986` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 78 |
 | 진척보고차이 | `386806687344` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |
 | 참고문서 | `467818249513` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 추적성 | `276227597986` | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 62 |

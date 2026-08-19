@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 209 | 2026-08-19 | [§3 재번호의 파급 정리](completed_181_210/entry_2026-08-19_section3_followup.md) | — |
 | 208 | 2026-08-19 | [체계 §3[문서상세]<!--r854400251458--> 절 번호를 V-model 순서로](completed_181_210/entry_2026-08-19_section3_renumber.md) | — |
 | 207 | 2026-08-19 | [병기된 설계 항목이 사전에 안 보인다](completed_181_210/entry_2026-08-19_design_item_visibility.md) | — |
 | 206 | 2026-08-19 | [추적 ID 에 닻을 심고 작업 원칙을 `WP` 계열로](completed_181_210/entry_2026-08-19_tracking_id_anchors.md) | — |

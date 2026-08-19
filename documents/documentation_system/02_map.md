@@ -19,15 +19,15 @@ status: reviewed
 
 ```text
 documents/
-├─ README.md                    [갱신]  문서 Map(MoC) — 🔴 저장소 루트 README 와 다른 것 (§3.11.2)
-├─ Project_Task.md              [갱신]  진행 중·예정·완료 «색인» (§3.12)
-├─ Project_Task/                        «누적 구역» 은 «언제나» 여기로 (§3.12.2 · v8.58)
+├─ README.md                    [갱신]  문서 Map(MoC) — 🔴 저장소 루트 README 와 다른 것 (§3.12.2)
+├─ Project_Task.md              [갱신]  진행 중·예정·완료 «색인» (§3.13)
+├─ Project_Task/                        «누적 구역» 은 «언제나» 여기로 (§3.13.2 · v8.58)
 │   ├─ completed_<시작>_<끝>.md  [누적]  차수 구간 — 옛 구간은 항목 목록
 │   ├─ completed_<시작>_<끝>/            새 구간은 «폴더» 다 (v8.63)
 │   │   └─ entry_<날짜>_<slug>.md [박제] 항목 하나 = 파일 하나
-│   └─ CHANGELOG.md            [누적]  이 문서를 어떻게 고쳤나 (§3.12.1)
+│   └─ CHANGELOG.md            [누적]  이 문서를 어떻게 고쳤나 (§3.13.1)
 ├─ metrics.md                   [갱신]  자주 바뀌는 수치 — 생성기가 작성
-├─ glossary.md                  [누적]  용어 정본 — 사람이 추가 (§3.11.1) 🔴 생성기 금지
+├─ glossary.md                  [누적]  용어 정본 — 사람이 추가 (§3.12.1) 🔴 생성기 금지
 ├─ change_contract.common.yaml  [갱신]  변경 계약 — 문서 체계에서 유도된 공통 규칙
 ├─ change_contract.yaml         [갱신]  변경 계약 — 그 저장소 고유 규칙
 ├─ documentation_system/        [갱신]  체계 규칙서 자신 — 🔴 두는 저장소에만 (§11)
@@ -42,16 +42,16 @@ documents/
 ├─ Implementation/                     (5) 구현      도구형도 조건부 (§1.1)
 │   └─ <Unit_Name>/<Feature_Name>/
 │       ├─ feature_plan.md             [갱신] 계획·결정 — Feature 생애 동안  🔴
-│       ├─ feature_task.md             [누적] 진척 진입점 — Phase 색인은 «생성물» (§3.12.3)
-│       └─ feature_task/phase_NN.md    [갱신→박제] Phase 하나 · 닫히면 굳는다 (§3.12.3)
-├─ Integration_Test/                   (6) 통합 시험      도구형·module형도 (§3.6.1)
+│       ├─ feature_task.md             [누적] 진척 진입점 — Phase 색인은 «생성물» (§3.13.3)
+│       └─ feature_task/phase_NN.md    [갱신→박제] Phase 하나 · 닫히면 굳는다 (§3.13.3)
+├─ Integration_Test/                   (6) 통합 시험      도구형·module형도 (§3.7.1)
 │   ├─ Integration_Test.md             [갱신] 계획
 │   └─ results/YYYY-MM-DD.md           [박제] 회차 결과
 │
 │  ── 비기능 작업 (모든 프로젝트) ───────────
 ├─ Works/<issue_name>/
 │   ├─ work_plan.md                    [갱신→박제] issue 종료 시 굳는다     🔴
-│   ├─ work_task.md                    [누적]  항상 만든다 (§3.7.3)
+│   ├─ work_task.md                    [누적]  항상 만든다 (§3.8.3)
 │   └─ walkthrough.md                  [박제]  완료 보고
 │
 │  ── 성격별 (모든 프로젝트) ───────────────

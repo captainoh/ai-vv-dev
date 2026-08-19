@@ -227,13 +227,13 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 ├─ <코드>/
 └─ documents/
     ├─ README.md                             [갱신] 진입점 + 상위 문서 안내
-    ├─ module_task.md                        [갱신] 완료 발췌 진입점 — 구간 색인 (§3.13.2)
+    ├─ module_task.md                        [갱신] 완료 발췌 진입점 — 구간 색인 (§3.14.2)
     ├─ module_task/                          🔴 «생성물» — gen_module_task.py 가 쓴다
     ├─ SDD/sub/SDD_<Unit>.md       [갱신] Unit 내부 설계
     ├─ Implementation/<Feature>/
     │   ├─ feature_plan.md                   [갱신]
     │   └─ feature_task/                     [누적] Phase 조각
-    ├─ Integration_Test/                     [조건부] 접점이 Unit 안에 닫힐 때만 (§3.6.1)
+    ├─ Integration_Test/                     [조건부] 접점이 Unit 안에 닫힐 때만 (§3.7.1)
     ├─ Works/<issue>/
     └─ Decisions/ · Analysis/ · Reference/ · Guide/
 ```

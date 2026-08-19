@@ -15,3 +15,4 @@ status: draft
 | 2 | [설계 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_02.md) | ⬜ |
 | 3 | [표지 사전에 `ADR` 을 열었다 🟢 (2026-08-18)](feature_task/phase_03.md) | 🟢 |
 | 4 | [작업 원칙 `[31]` 을 넣었다 🟢 (2026-08-19)](feature_task/phase_04.md) | 🟢 |
+| 5 | [작업 원칙에 닻을 심고 `WP` 표기로 바꿨다 🟢 (2026-08-19)](feature_task/phase_05.md) | 🟢 |

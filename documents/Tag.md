@@ -48,9 +48,9 @@ status: reviewed
 | type목록 | `227778700382` | [04_format.md](documentation_system/04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 29 |
 | 가독성 | `441713911741` | [04_format.md](documentation_system/04_format.md) | 4.8 가독성 | 1 |
 | 가이드정리 | `738893163210` | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 15 |
-| 개편범위 | `612884306329` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 85 |
+| 개편범위 | `612884306329` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 90 |
 | 갱신트리거 | `378925760456` | [04_format.md](documentation_system/04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
-| 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 107 |
+| 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 108 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
 | 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
@@ -60,13 +60,13 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 315 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 316 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |
 | 도입절차 | `219492372410` | [10_adoption.md](documentation_system/10_adoption.md) | 10. 도입과 마이그레이션 | 4 |
 | 루트README | `242670707620` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11.2 저장소 루트 `README.md` — **담지 … | 20 |
-| 링크보수 | `827212297369` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 15 |
+| 링크보수 | `827212297369` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 16 |
 | 마감시점 | `336404081098` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
 | 머리글표 | `561244327749` | [04_format.md](documentation_system/04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 54 |
 | 문서구조 | `682374265893` | [04_format.md](documentation_system/04_format.md) | 4.1 문서 구조 | 67 |
@@ -76,7 +76,7 @@ status: reviewed
 | 비기능작업 | `255637057060` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7 Works — 비기능 작업 | 37 |
 | 상시문서 | `782348426187` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11 상시 문서 | 7 |
 | 상위링크 | `333758366061` | [04_format.md](documentation_system/04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 102 |
-| 색원상태 | `136815639996` | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
+| 색원상태 | `136815639996` | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 39 |
 | 생성기규율 | `569348331303` | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 47 |
 | 생성기확대 | `179541641369` | [04_format.md](documentation_system/04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
 | 생애주기축 | `215021908251` | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
@@ -91,9 +91,9 @@ status: reviewed
 | 요구신설 | `153137256415` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2.2 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 6 |
 | 원문자 | `157026667174` | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
 | 이행표 | `399211200371` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 12 |
-| 일괄절차 | `978976547801` | [10_adoption.md](documentation_system/10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 14 |
+| 일괄절차 | `978976547801` | [10_adoption.md](documentation_system/10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 15 |
 | 자동로드발췌 | `837793185004` | [10_adoption.md](documentation_system/10_adoption.md) | 11. 자동 로드 파일용 발췌 | 16 |
-| 작업공간문서 | `531007037728` | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 82 |
+| 작업공간문서 | `531007037728` | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 84 |
 | 재분류 | `162479871438` | [10_adoption.md](documentation_system/10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 7 |
 | 적용범위 | `675127520621` | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 104 |
 | 전체진척 | `212867740441` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12 `Project_Task.md` — 프로젝트 전체 | 6 |

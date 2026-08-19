@@ -67,6 +67,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-19 (2차)** — **닻을 `documents/` 밖에서도 읽는다**([Phase 14](feature_task/phase_14.md)).
+  `WP` 의 집이 `profiles/` 라 `ANCHOR_DIRS` 를 열었고, **닻 우선**으로 선언 모양과의 중복을 없앴다.
+  `ADR` 은 frontmatter 에 주석을 못 넣어 **H1 제목**도 정의처로 읽는다(`v8.92`). 시험 3건 · 전체 491 통과.
+
 - **2026-08-19** — **동기화 범위를 넓히고 제외 표시를 붙였다**([Phase 13](feature_task/phase_13.md)).
   `gen_tags --sync-refs` 의 대상에 `profiles/`·`directives/` 를 넣었다 — 판정은 **「배포되는가」**(`DD-DS-06`).
   사람이 붙이는 `<!--tag:skip-->` 로 **예시와 가리킴을 가른다**. 시험 3건 · 전체 488 통과.

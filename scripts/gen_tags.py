@@ -45,6 +45,10 @@ ID_PATTERNS = (
     ("제목",    re.compile(r"^#{1,6}\s+((?:OC|MRS)-\d+)\b")),
     ("절 제목", re.compile(r"^#{1,6}\s+.*\((DD-[A-Z]+-\d+)\)")),
     ("frontmatter", re.compile(r"^id:\s*(ADR-[A-Z0-9-]*\d)\s*$")),
+    # 🔴 `ADR` 은 frontmatter 에 «주석을 못 넣는다» — 닻은 H1 제목에 심는다(체계 §4.3.2 · v8.92).
+    ("H1 제목", re.compile(r"^#\s+(ADR-[A-Z0-9-]*\d)")),
+    # 작업 원칙 — 번호에 점이 든다(`WP-3.1`). 닻이 심기 전의 «보조» 다.
+    ("원칙 항목", re.compile(r"^\d+\.\s+\*\*(WP-\d+(?:\.\d+)?)\*\*")),
 )
 ID_KIND = re.compile(r"^([A-Z]+(?:-[A-Z]+)?)-")
 
@@ -58,6 +62,7 @@ ID_HOME = {
     "MRS": "MRS/",
     "DD": "SDD/",
     "ADR": "Decisions/",
+    "WP": "../profiles/",          # 작업 원칙 — `documents/` 밖이다(v8.92)
 }
 
 
@@ -119,24 +124,37 @@ def _section_of(lines: list[str], i: int) -> str:
     return "—"
 
 
+# 닻이 놓일 수 있는 자리 — `documents/` 밖에도 있다(체계 §4.3.2 · `WP` 의 집은 `profiles/`).
+#   🔴 「파일」 열은 «사전 자리 기준» 이라, 밖의 것은 `../` 로 적는다.
+#   🔴 `skills/`·`directives/` 는 넣지 않았다 — 지금 «정의처» 가 없다.
+#      넣으면 참조 수만 늘어 사전이 통째로 바뀐다(그 판단은 실물이 생길 때 한다).
+ANCHOR_DIRS = (DOCS, "profiles")
+
+
 def scan(root: Path) -> tuple[list[dict], list[dict]]:
     """닻과 참조를 모은다. 반환은 (닻, 참조)."""
     base = root / DOCS
     anchors: list[dict] = []
     refs: list[dict] = []
-    for path in sorted(base.rglob("*.md")):
-        if path.name == INDEX:
+    for name in ANCHOR_DIRS:
+        top = root / name
+        if not top.is_dir():
             continue
-        raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
-        lines = _live_text(raw).split(NL)
-        for i, line in enumerate(lines):
-            for m in TAG.finditer(line):
-                item = {
-                    "alias": m.group(1), "num": m.group(3),
-                    "file": path.relative_to(base).as_posix(),
-                    "section": _section_of(lines, i),
-                }
-                (anchors if m.group(2) == "t" else refs).append(item)
+        for path in sorted(top.rglob("*.md")):
+            if path.name == INDEX:
+                continue
+            raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
+            lines = _live_text(raw).split(NL)
+            rel = (path.relative_to(base).as_posix() if name == DOCS
+                   else posixpath.join("..", path.relative_to(root).as_posix()))
+            for i, line in enumerate(lines):
+                for m in TAG.finditer(line):
+                    item = {
+                        "alias": m.group(1), "num": m.group(3),
+                        "file": rel,
+                        "section": _section_of(lines, i),
+                    }
+                    (anchors if m.group(2) == "t" else refs).append(item)
     return anchors, refs
 
 
@@ -430,6 +448,11 @@ def main() -> int:
 
     anchors, refs = scan(root)
     ids = scan_ids(root)
+    # 🔴 «닻 우선» — 닻이 심긴 ID 는 선언 모양으로 «다시» 담지 않는다(체계 §4.3.2 · v8.92).
+    #    두 갈래가 같은 ID 를 담으면 사전에 행이 둘 생기고, 참조 수도 갈라진다.
+    #    선언 모양은 «아직 닻이 없는» 것을 위한 보조로 남는다.
+    planted = {a["alias"] for a in anchors}
+    ids = [d for d in ids if d["alias"] not in planted]
     keep_numbers(base, ids)
     id_refs = count_id_refs(root, ids)
 

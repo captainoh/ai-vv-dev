@@ -455,3 +455,45 @@ def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
     out = (root / "profiles" / "mixed.md").read_text(encoding="utf-8").split(NL)
     assert out[0].endswith("<!--tag:skip-->") and "[구성]" not in out[0], out[0]
     assert "체계 §3.7.3[구성]<!--r478213905566-->" in out[1], out[1]
+
+
+def test_anchors_outside_documents_are_collected(tmp_path: Path) -> None:
+    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.2 · v8.92).
+
+    이 시험이 없으면 범위가 조용히 좁아져도 «사전이 비었을 뿐» 로 보인다.
+    """
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL})
+    (root / "profiles" / "workspace").mkdir(parents=True)
+    (root / "profiles" / "workspace" / "CLAUDE.template.md").write_bytes(
+        ("23. **WP-31**[WP-31]<!--t910000000031--> 규칙을 먼저 본다" + NL).encode("utf-8"))
+
+    _run(root)
+
+    d = _dict_of(root).read_text(encoding="utf-8")
+    assert "WP-31" in d, d
+    assert "../profiles/workspace/CLAUDE.template.md" in d, d
+
+
+def test_anchor_wins_over_declaration_shape(tmp_path: Path) -> None:
+    """🔴 «닻 우선» — 닻이 심긴 ID 를 선언 모양으로 다시 담지 않는다.
+
+    두 갈래가 같은 ID 를 담으면 사전에 행이 둘 생기고 참조 수가 갈라진다.
+    """
+    row = "| **SR-53**[SR-53]<!--t500305489772--> | 다중 사전을 처리한다 |"
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "SyRS/SyRS.md": row + NL})
+    _run(root)
+    d = _dict_of(root).read_text(encoding="utf-8")
+    assert d.count("| SR-53 |") == 1, d
+
+
+def test_adr_is_found_by_its_heading(tmp_path: Path) -> None:
+    """`ADR` 은 frontmatter 에 주석을 못 넣는다 — 정의처를 **H1 제목**에서도 읽는다(v8.92)."""
+    body = ("---" + NL + "type: decision" + NL + "id: ADR-0099" + NL + "---" + NL + NL
+            + "# ADR-0099 · 무엇을 정했나" + NL)
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "Decisions/0099_x.md": body})
+    _run(root)
+    d = _dict_of(root).read_text(encoding="utf-8")
+    assert d.count("| ADR-0099 |") == 1, d
+

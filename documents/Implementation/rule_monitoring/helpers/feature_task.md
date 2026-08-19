@@ -33,6 +33,7 @@ status: draft
 | 11 | [열쇠를 숨은 번호로 뒤집었다 ✅ (2026-08-18)](feature_task/phase_11.md) | 🟢 |
 | 12 | [`--sync-refs` 로 넓혔다 ✅ (2026-08-19)](feature_task/phase_12.md) | 🟢 |
 | 13 | [동기화 범위를 넓히고 제외 표시를 붙였다 🟢 (2026-08-19)](feature_task/phase_13.md) | 🟢 |
+| 14 | [닻을 «문서 밖» 에서도 읽고 ID 와 겹치지 않게 했다 🟢 (2026-08-19)](feature_task/phase_14.md) | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

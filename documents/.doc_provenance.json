@@ -25,7 +25,7 @@
     "install/install.ps1": "a6918c9c99e348e91a06456213222a9808cfa792dd868950118fa9f09eb19780",
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
-    "profiles/workspace/CLAUDE.template.md": "69321fdb2e2ba54947ccf658556b2516f033ad0141cfde3a887cb7834ecb59c7"
+    "profiles/workspace/CLAUDE.template.md": "5ed943f64fa9b9c38c4ce0b85adedfdc649f9164691e75eb10b0397a05c3b6c4"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
@@ -41,7 +41,7 @@
   "documents/Implementation/Deploy/profile_bootstrap/feature_plan.md": {
     "documents/SDD/typed_manifest_design.md": "eb768c105dabc42467a19219af717fccaf4af519fee287715d9cefcc0e7a6a32",
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708",
-    "profiles/": "363a6f2dadc973609db49fdefe3781a1d21da5a509c286db06202b3a9d7341ac"
+    "profiles/": "23ba516a70c7004935fec0664f45d5553b9392d8b66bd4fb827e14b288d87623"
   },
   "documents/Implementation/Skills/doc_procedure/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "4f6f8d7f10c5d6ac3b3b0fa85f41062da910fdfba3406278239c2bbab414e132",
@@ -102,7 +102,7 @@
     "documents/Analysis/shared_asset_isolation.md": "7a031be12ae2007c7474155639c25de22dc74d59bdf43c79c81d81a2beb1cfba"
   },
   "documents/Reference/claude_session_context.md": {
-    "profiles/workspace/CLAUDE.template.md": "69321fdb2e2ba54947ccf658556b2516f033ad0141cfde3a887cb7834ecb59c7",
+    "profiles/workspace/CLAUDE.template.md": "5ed943f64fa9b9c38c4ce0b85adedfdc649f9164691e75eb10b0397a05c3b6c4",
     "directives/common.md": "cfd4400f83073dd9ccefe9f27c88842137ddbbd875df86b195c7542b4ac16062",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },
@@ -174,7 +174,7 @@
     "install/bootstrap_profile.ps1": "97b43b57dfc09eb2a1adefd0f2fd137e0d9c755e5101683115a3013d977dc708"
   },
   "documents/Works/adr_section_marker/work_plan.md": {
-    "profiles/workspace/CLAUDE.template.md": "69321fdb2e2ba54947ccf658556b2516f033ad0141cfde3a887cb7834ecb59c7",
+    "profiles/workspace/CLAUDE.template.md": "5ed943f64fa9b9c38c4ce0b85adedfdc649f9164691e75eb10b0397a05c3b6c4",
     "profiles/claude/output-styles/readable-explanatory.md": "069f07f9a27d2998fcc8447dcb4057e05a72bc0d00706c656b2e3bde00f83b15",
     "scripts/check_docs.py": "5068abc6155ea876bda95efa256390399c6dac71a089b88d2d8033bf600fdb2d"
   },
@@ -190,6 +190,12 @@
     "documents/documentation_system/templates.md": "a7182492ec410dbf994a6eda835749f0783333cf512d555328f1c5c224518e53",
     "documents/SDD/SDD_Top.md": "529ab5607328ef52f37df37f440c2630a4d5427321fc701bca060e53a7ccc580"
   },
+  "documents/Works/rules_first_and_ref_sync/work_plan.md": {
+    "profiles/workspace/CLAUDE.template.md": "5ed943f64fa9b9c38c4ce0b85adedfdc649f9164691e75eb10b0397a05c3b6c4",
+    "directives/common.md": "cfd4400f83073dd9ccefe9f27c88842137ddbbd875df86b195c7542b4ac16062",
+    "scripts/gen_tags.py": "a78624d3702991093cee8229d7dbacb328083f3a3f8334e2453412c920311484",
+    "documents/documentation_system/04_format.md": "94637371b86aeec49c3a3a72c90b0907b0e50e4ce54c70eef415bbe0ea7c5bda"
+  },
   "documents/Works/skill_ref_hidden_key/work_plan.md": {
     "scripts/gen_tags.py": "a78624d3702991093cee8229d7dbacb328083f3a3f8334e2453412c920311484",
     "scripts/check_docs.py": "5068abc6155ea876bda95efa256390399c6dac71a089b88d2d8033bf600fdb2d",
@@ -197,13 +203,13 @@
   },
   "documents/Works/skill_section_sync/work_plan.md": {
     "scripts/gen_tags.py": "a78624d3702991093cee8229d7dbacb328083f3a3f8334e2453412c920311484",
-    "documents/Tag.md": "9a6c51833ccf8d1b929575ae3d46f2df44eb65fe73f9356ae6df59e05dcb9bc5",
+    "documents/Tag.md": "330e8096ab31bdbddbc53b1c7b2f7c0c361edaa5b5095eeb0adc9e39f9274c3a",
     "documents/SDD/documentation_system_design.md": "f6834ebbec24a070c5b49cfd09be6a0c2752150dfbcfc0b2a86571d809cbdc39"
   },
   "documents/Works/tag_alias_bulk/work_plan.md": {
     "documents/SDD/documentation_system_design.md": "f6834ebbec24a070c5b49cfd09be6a0c2752150dfbcfc0b2a86571d809cbdc39",
     "documents/documentation_system/04_format.md": "94637371b86aeec49c3a3a72c90b0907b0e50e4ce54c70eef415bbe0ea7c5bda",
-    "documents/Tag.md": "9a6c51833ccf8d1b929575ae3d46f2df44eb65fe73f9356ae6df59e05dcb9bc5"
+    "documents/Tag.md": "330e8096ab31bdbddbc53b1c7b2f7c0c361edaa5b5095eeb0adc9e39f9274c3a"
   },
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "70062ca3f6c77308256abfc101d27566240002cacdea279ea2512720ac5d5700",

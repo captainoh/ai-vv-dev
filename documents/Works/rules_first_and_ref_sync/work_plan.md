@@ -81,7 +81,7 @@ source:
 | A | 원칙 `[31]` · 번호 체계 · `[29]`·`[30]` 인용 정정 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md) |
 | B | 체계 §4.3.2[Tag규격]<!--r813540782699--> 에 동기화 범위·제외 표시 규격 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
 | C | `gen_tags` 확장 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| D | `check_all` 에 `profiles` 축 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| D | 🔴 **열지 않기로 했다** — [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E·F | `directives` 한 줄 · 적용 · 배포 · 마감 | 여기(이 폴더) |
 
 **순서에 뜻이 있다** — A 의 `[31]` 문안이 체계 §5.4[개편범위]<!--r612884306329--> 를 인용하므로 **그 참조도 함께 열쇠를 받아야** 한다.
@@ -111,6 +111,8 @@ C 없이 E 를 할 수 없고, D 는 C 와 독립이다.
 ---
 
 ## 변경이력
+
+- **2026-08-19** — D단에서 **조율표 D 행이 「열지 않는다」로 바뀌었다** — 시험 실행이 오탐 40건을 보였다.
 
 - **2026-08-19** — 착수. 사용자가 두 몫을 묶고, 제외 방식과 `directives` 포함을 정했다.
 

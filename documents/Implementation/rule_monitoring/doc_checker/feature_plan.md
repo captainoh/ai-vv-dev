@@ -597,6 +597,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-19** — **`profiles/` 서식 축을 열지 않기로 했다**([Phase 112](feature_task/phase_112.md)).
+  시험 실행에서 경고 **61건**이 났고 `R1` **40건이 구조적 오탐**이었다 — 번호 목록의 정의처를 못 알아본다.
+  🔴 **기준선으로 굳히면 오탐이 「받아들여진 것」이 된다**(체계 §6[추적성]<!--r276227597986--> · `ADR-0008`).
+  판단은 [ADR-0015](../../../Decisions/0015_reject_profiles_doc_axis.md) · 대안은 `Project_Task` 예정 **81**.
+
 - **2026-08-19 (3차)** — **숨은 번호를 분량에서 뺐다**([Phase 111](feature_task/phase_111.md)).
   `검사 W8` 항목 길이에 숨은 번호 20자가 들어가 5건이 넘쳤다.
   **읽는 화면에 없는 것은 분량도 거리도 아니다** — Phase 110 의 `LOOKBACK` 과 같은 판단이다.

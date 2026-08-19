@@ -66,4 +66,5 @@ status: draft
 | 109 | [`ADR` 표지와 `검사 R2` 의 축 ✅ (2026-08-18)](feature_task/phase_109.md) | 🟢 |
 | 110 | [숨은 번호가 검사 둘을 방해했다 ✅ (2026-08-18)](feature_task/phase_110.md) | 🟢 |
 | 111 | [숨은 번호를 분량에서 뺐다 ✅ (2026-08-19)](feature_task/phase_111.md) | 🟢 |
+| 112 | [`profiles/` 서식 축을 열지 않기로 했다 🟢 (2026-08-19)](feature_task/phase_112.md) | 🟢 |
 

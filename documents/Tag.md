@@ -153,7 +153,7 @@ status: reviewed
 | SR-54 | `709669863690` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 27 |
 | SSOT | `578290112078` | [04_format.md](documentation_system/04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 76 |
 | SyRS규격 | `792946692768` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2.1 SyRS — System Requirement S… | 21 |
-| Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 52 |
+| Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 53 |
 | Task양식 | `498091526149` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
 | WP-12 | `778184272634` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 24 |
 | WP-13 | `152247525682` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 2 |
@@ -164,7 +164,7 @@ status: reviewed
 | WP-18 | `490051484420` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 27 |
 | WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 14 |
 | WP-20 | `971675815917` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
-| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 331 |
+| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 332 |
 | WP-22 | `502378883474` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
 | WP-23 | `901196516176` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 2 |
 | WP-24 | `138294029931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
@@ -211,7 +211,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 320 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 321 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |

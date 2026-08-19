@@ -71,13 +71,13 @@ ai_agent_skills/
 
 **등록은 [`hooks/hooks.json`](../../hooks/hooks.json) 한 곳이다.** Claude Code plugin 이 읽는다.
 
-| hook               | 이벤트 · matcher                                          | 실행 파일                                 |
-| ------------------ | ------------------------------------------------------ | ------------------------------------- |
-| `H1`               | `SessionStart` · `startup\|resume\|clear`              | `session_handoff_notice.py`           |
-| `H2`·`H7` 짝        | `PostToolUse` · `Write\|Edit\|MultiEdit\|NotebookEdit` | `doc_check_notice.py`                 |
-| `H3`·`H7`·**`H8`** | `Stop`                                                 | `session_close_notice.py --mode stop` |
-| `H5`               | `Stop`                                                 | `check_answer.py --quiet`             |
-| `H4`               | `SessionEnd`                                           | `session_close_notice.py --mode end`  |
+| hook | 이벤트 · matcher | 실행 파일 |
+|------|------|------|
+| `H1` | `SessionStart` · `startup\|resume\|clear` | `session_handoff_notice.py` |
+| `H2`·`H7` 짝 | `PostToolUse` · `Write\|Edit\|MultiEdit\|NotebookEdit` | `doc_check_notice.py` |
+| `H3`·`H7`·**`H8`** | `Stop` | `session_close_notice.py --mode stop` |
+| `H5` | `Stop` | `check_answer.py --quiet` |
+| `H4` | `SessionEnd` | `session_close_notice.py --mode end` |
 
 ### 2.1 발화 조건 — 무엇이 있어야 뜨나
 

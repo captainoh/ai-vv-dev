@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 205 | 2026-08-19 | [규칙을 먼저 본다 + 프로필 층 절 참조 동기화](completed_181_210/entry_2026-08-19_rules_first_and_ref_sync.md) | — |
 | 204 | 2026-08-19 | [규정이 바뀌면 «그때» 전면 개편한다](completed_181_210/entry_2026-08-19_reform_scope_reversal.md) | — |
 | 203 | 2026-08-19 | [체계 절 참조 3,015건에 열쇠를 붙였다](completed_181_210/entry_2026-08-19_doc_ref_hidden_key.md) | — |
 | 202 | 2026-08-18 | [열쇠를 숨은 번호로 뒤집었다](completed_181_210/entry_2026-08-18_skill_ref_hidden_key.md) | — |

@@ -19,4 +19,5 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 212 | 2026-08-19 | [3·4순위 결정 근거를 ADR 로 뗐다](completed_211_240/entry_2026-08-19_adr_extraction_2.md) | — |
 | 211 | 2026-08-19 | [결정 근거 둘을 ADR 로 뗐다](completed_211_240/entry_2026-08-19_adr_extraction.md) | — |

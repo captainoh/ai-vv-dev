@@ -139,7 +139,7 @@ status: reviewed
 | SR-25 | `850340688487` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-26 | `363013313210` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 15 |
 | SR-27 | `239583953602` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 40 |
-| SR-28 | `760533883870` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 105 |
+| SR-28 | `760533883870` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 106 |
 | SR-29 | `499982228672` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 13 |
 | SR-30 | `880583194675` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 85 |
 | SR-31 | `987475076542` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
@@ -255,7 +255,7 @@ status: reviewed
 | 재분류 | `162479871438` | [10_adoption.md](documentation_system/10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 6 |
 | 적용범위 | `675127520621` | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 106 |
 | 전체진척 | `212867740441` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
-| 절참조링크 | `686728186292` | [04_format.md](documentation_system/04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 23 |
+| 절참조링크 | `686728186292` | [04_format.md](documentation_system/04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 24 |
 | 정정배너 | `667619027834` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 59 |
 | 조율형 | `135776853986` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 81 |
 | 진척보고차이 | `386806687344` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |

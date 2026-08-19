@@ -197,13 +197,13 @@
   },
   "documents/Works/skill_section_sync/work_plan.md": {
     "scripts/gen_tags.py": "fefdd424c9ca214d5fb026436d58de73b0aa1ba60f9ab102a6eab6408836a2b7",
-    "documents/Tag.md": "36a4fa0a9100e100f8e85bcc6e323d91d56c596986414bb4ab5fc169f4a61c53",
+    "documents/Tag.md": "5e3f66560e10371da15f313b41a6e87a77c660c8a51f225dd4ae37ab29decc79",
     "documents/SDD/documentation_system_design.md": "80ce0419fb4f33aef2b607f1aadce1dc434aa6714269e889448134f94e53e8da"
   },
   "documents/Works/tag_alias_bulk/work_plan.md": {
     "documents/SDD/documentation_system_design.md": "80ce0419fb4f33aef2b607f1aadce1dc434aa6714269e889448134f94e53e8da",
     "documents/documentation_system/04_format.md": "69df7144c5dcf4deb17b4bafdc040aa1f17554822c6b0ec57233d95e6caa6df6",
-    "documents/Tag.md": "36a4fa0a9100e100f8e85bcc6e323d91d56c596986414bb4ab5fc169f4a61c53"
+    "documents/Tag.md": "5e3f66560e10371da15f313b41a6e87a77c660c8a51f225dd4ae37ab29decc79"
   },
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "46a083f098acd13d54be9d076bc5bbbd7897472c3230973a1b5248424357ea6e",

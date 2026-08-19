@@ -40,6 +40,7 @@ status: reviewed
 | ADR-0013 | `150347627862` | [0013_reject_rule_check_two_way_link.md](Decisions/0013_reject_rule_check_two_way_link.md) | ADR-0013 · 「규칙과 검사 코드를 양방향으로 잇는다」… | 4 |
 | ADR-0014 | `920417559977` | [0014_sr38_not_implemented.md](Decisions/0014_sr38_not_implemented.md) | ADR-0014 · `SR-38`(세션 종료 환기)을 **더… | 3 |
 | ADR-0015 | `711563051686` | [0015_reject_profiles_doc_axis.md](Decisions/0015_reject_profiles_doc_axis.md) | ADR-0015 · 「`profiles/` 에 문서 서식 검… | 4 |
+| ADR-0016 | `417839265520` | [0016_reject_working_principles_thinning.md](Decisions/0016_reject_working_principles_thinning.md) | ADR-0016 · 「작업 원칙을 체계·출력 스타일로 넘겨 … | 0 |
 | ADR-DS-0001 | `378432267566` | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 46 |
 | ADR-DS-0002 | `161853013236` | [ADR-DS-0002_toolform_implementation.md](documentation_system/Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 0 |
 | ADR-DS-0003 | `653901354896` | [ADR-DS-0003_toolform_syrs.md](documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 6 |
@@ -166,19 +167,19 @@ status: reviewed
 | WP-14 | `523866899804` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
 | WP-15 | `137299127944` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |
 | WP-16 | `120904261970` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 7 |
-| WP-17 | `615032407641` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 156 |
+| WP-17 | `615032407641` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 155 |
 | WP-18 | `490051484420` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
-| WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
+| WP-19 | `687213954525` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 341 |
+| WP-21 | `476959438020` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 340 |
 | WP-22 | `502378883474` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
 | WP-25 | `216374281733` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-26 | `217174809785` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 25 |
 | WP-27 | `755489042361` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 48 |
-| WP-28 | `774547223735` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 43 |
-| WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
+| WP-28 | `774547223735` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 42 |
+| WP-29 | `890902799592` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 69 |
 | WP-3.1 | `430401378836` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
 | WP-3.10 | `775322864441` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-3.11 | `251911173712` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 16 |
@@ -207,7 +208,7 @@ status: reviewed
 | 가이드정리 | `738893163210` | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 16 |
 | 개편범위 | `612884306329` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 97 |
 | 갱신트리거 | `378925760456` | [04_format.md](documentation_system/04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
-| 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 121 |
+| 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 124 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
 | 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |

@@ -52,14 +52,14 @@ status: reviewed
 | 검사목록 | `111260224460` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 102 |
 | 계획서예시 | `790833472978` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
-| 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |
+| 골격문서 | `337233200915` | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
 | 공통형식 | `492945728626` | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 33 |
-| 구성 | `478213905566` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 78 |
+| 구성 | `478213905566` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.7.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 79 |
 | 구역단위 | `311804512308` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 90 |
 | 구현계획 | `942332757555` | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 297 |
+| 기호정의 | `786734686802` | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 299 |
 | 네이밍 | `329403770371` | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](documentation_system/10_adoption.md) | 10.4 검증 | 3 |
@@ -80,17 +80,17 @@ status: reviewed
 | 생성기확대 | `179541641369` | [04_format.md](documentation_system/04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
 | 생애주기축 | `215021908251` | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 선행조건 | `118440139866` | [10_adoption.md](documentation_system/10_adoption.md) | 10.1 순서 — 선행 조건을 먼저 치운다 | 4 |
-| 수명주기 | `694602488538` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 54 |
+| 수명주기 | `694602488538` | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 55 |
 | 수명주기유도 | `724679467044` | [04_format.md](documentation_system/04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 29 |
-| 수치자동 | `486376480671` | [04_format.md](documentation_system/04_format.md) | 4.5 수치는 손으로 적지 않는다 | 15 |
+| 수치자동 | `486376480671` | [04_format.md](documentation_system/04_format.md) | 4.5 수치는 손으로 적지 않는다 | 16 |
 | 시험분리 | `864656717154` | [03a_chain.md](documentation_system/03a_chain.md) | 3.6 Integration Test — 계획과 결과 분리 | 2 |
 | 시험자리 | `735190863423` | [03a_chain.md](documentation_system/03a_chain.md) | 3.6.1 어디에 두나 — `Works/` 와 `Integr… | 19 |
 | 신선도 | `877926471159` | [04_format.md](documentation_system/04_format.md) | 4.4 신선도(staleness) 추적 | 28 |
 | 완료폴더 | `263143846134` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 41 |
 | 요구신설 | `153137256415` | [03a_chain.md](documentation_system/03a_chain.md) | 3.2.2 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 6 |
-| 원문자 | `157026667174` | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 112 |
+| 원문자 | `157026667174` | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 119 |
 | 이행표 | `399211200371` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 12 |
-| 일괄절차 | `978976547801` | [10_adoption.md](documentation_system/10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 3 |
+| 일괄절차 | `978976547801` | [10_adoption.md](documentation_system/10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 4 |
 | 자동로드발췌 | `837793185004` | [10_adoption.md](documentation_system/10_adoption.md) | 11. 자동 로드 파일용 발췌 | 16 |
 | 작업공간문서 | `531007037728` | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 82 |
 | 재분류 | `162479871438` | [10_adoption.md](documentation_system/10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 7 |
@@ -210,7 +210,7 @@ status: reviewed
 | SR-25 | `850340688487` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 9 |
 | SR-26 | `363013313210` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 17 |
 | SR-27 | `239583953602` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 43 |
-| SR-28 | `760533883870` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 105 |
+| SR-28 | `760533883870` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 106 |
 | SR-29 | `499982228672` | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 14 |
 | SR-30 | `880583194675` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
 | SR-31 | `987475076542` | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 94 |

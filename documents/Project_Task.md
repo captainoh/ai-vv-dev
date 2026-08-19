@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| — | 없다 | 다음 착수는 §2 대기열에서 고른다 |
+| **규정이 바뀌면 «그때» 전면 개편한다**(예정 74) | ⬜ A단 대기 | [work_task](Works/reform_scope_reversal/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.12.1[Task양식]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

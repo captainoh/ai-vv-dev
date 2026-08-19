@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | 요구 `SR-36` |
+| **상위** | 요구 `SR-36[SR-36]<!--r819939602229-->` |
 | **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) |
 
 - [x] 🟢 결함 **7건** — 오류 3 · 누락 4

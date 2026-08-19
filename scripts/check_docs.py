@@ -12,10 +12,10 @@
   W2  모호 폭 문자         뷰어마다 폭이 갈린다 (§0.1)
   W3  골격 문서            사슬은 이어졌으나 내용이 비었다 (§4.6.1)
   W4  closed 누락          종료된 issue 인데 status 가 closed 가 아니다 (§4.2.1)
-  W5  볼드 과다            전부 강조하면 강조가 사라진다 (작업 원칙 [28])
-  W6  폭 초과              접힌 줄은 들여쓰기를 잃어 계층이 끊긴다 (작업 원칙 [28])
-  W7  표 열 과다           100칸에서 열이 많으면 셀 안에서 다시 접힌다 (작업 원칙 [28])
-  R1  표지 없는 지칭어      번호·기호가 어느 계열인지 알 수 없다 (작업 원칙 [29])
+  W5  볼드 과다            전부 강조하면 강조가 사라진다 (작업 원칙 WP-28)
+  W6  폭 초과              접힌 줄은 들여쓰기를 잃어 계층이 끊긴다 (작업 원칙 WP-28)
+  W7  표 열 과다           100칸에서 열이 많으면 셀 안에서 다시 접힌다 (작업 원칙 WP-28)
+  R1  표지 없는 지칭어      번호·기호가 어느 계열인지 알 수 없다 (작업 원칙 WP-29)
   R2  가리키는 절이 없다    표지는 맞는데 그 문서에 그 절이 없다 (§4.3.1) — E3 는 파일까지만 본다
   L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
   L2  상위 링크 표기 누락   Works 계획서가 상위/변경 대상/없는 이유를 안 밝혔다 (§4.9)
@@ -705,7 +705,7 @@ def check_zones(doc: Doc) -> list[Finding]:
     if not any(TABLE_RULE.match(l) for l in head):
         out.append(Finding("W14", doc.rel, doc.fm_end + 1,
                            "머리글 표가 없다 — 문서 앞 30행 안에서 못 찾았다",
-                           "한눈에 볼 정보를 표로 둔다 (체계 §4.1.1 · 작업 원칙 [19])"))
+                           "한눈에 볼 정보를 표로 둔다 (체계 §4.1.1 · 작업 원칙 WP-19)"))
     # 🔴 «머리글 행으로 위임» 은 규격이 «아니다» (2026-08-17 되돌림). 체계 §4.2.4 는
     #    `rule_file` 도 **구역을 두고 그 안에 색인 포인터**를 넣으라고 정한다 — 구역 제목이
     #    있어야 `grep '^## 변경이력'` 이 찾는다(체계 §4.1). 머리글 행만으로 빼면
@@ -718,7 +718,7 @@ def check_zones(doc: Doc) -> list[Finding]:
                            "한 곳에 모으는 계열은 «구역 + 색인 포인터» 로 둔다"))
     if t in NEEDS_GLOSSARY and not any(GLOSSARY_HEADING.match(l) for l in body):
         out.append(Finding("W14", doc.rel, 1, "용어 요약표가 없다",
-                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4 · 작업 원칙 [17])"))
+                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4 · 작업 원칙 WP-17)"))
     return out
 
 SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
@@ -1520,7 +1520,8 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
             continue
         for n, line in enumerate(doc.lines, 1):
             if line.startswith("#"):
-                for did in DESIGN_ID.findall(line):
+                # 🔴 닻의 «별명» 은 부여가 아니다 — `(DD-DS-04)[DD-DS-04]<!--t…-->` 는 한 번 센다(v8.92).
+                for did in DESIGN_ID.findall(strip_tags(line)):
                     where.setdefault(did, []).append(f"{doc.rel}:{n}")
     out: list[Finding] = []
     for did, places in sorted(where.items()):
@@ -1957,7 +1958,7 @@ def check_step_registry(root: Path) -> list[Finding]:
 
 # ── 가독성 지표(W5·W6·W7)와 지칭어 표지(R1) ────────────────────
 #   근거: documents/Analysis/answer_format_readability.md (2026-07-31 박제)
-#   규칙: 작업 원칙 [28](강조 예산·폭 규율) · [29](지칭어 표지)
+#   규칙: 작업 원칙 WP-28(강조 예산·폭 규율) · WP-29(지칭어 표지)
 #
 #   🔴 임계값은 «전 문서 분포를 재고 나서» 정했다. --metrics 로 분포만 다시 뽑을 수 있다.
 #      표본 몇 건으로 정하면 그 값에 근거가 없다.
@@ -1978,7 +1979,7 @@ BOLD = re.compile(r"\*\*[^*\n]+\*\*")
 #      그러면 체계 §6 이 경고한 "경보만 쌓이고 아무도 안 본다"가 그대로 일어난다.
 #
 #   그래서 래칫(ratchet)으로 간다 — 1차는 **90분위 근처**에 두어 가장 나쁜 10%만 잡고,
-#   문서가 나아지면 값을 조인다. 목표치는 작업 원칙 [28] 과 output style 이 갖는다.
+#   문서가 나아지면 값을 조인다. 목표치는 작업 원칙 WP-28 과 output style 이 갖는다.
 #   조일 때는 --metrics 로 분포를 다시 재고 나서 정한다.
 #   🔴 기본값은 «측정에서 나온 값»이다. 사용자가 조정할 수 있다 — 아래 Thresholds.
 MAX_BOLD_PER_10 = 8.0            # W5 볼드 과다   (목표 3 · 1차 래칫)
@@ -2029,10 +2030,10 @@ class Thresholds:
                 f"표 {self.table_cols}열 · {self.min_lines}줄 이상만")
 
 # 지칭어 계열 — 🔴 «자기 설명이 되는 것»(ADR-·SR-·IT-·Phase)은 넣지 않는다.
-#   작업 원칙 [29] 판정 질문 1 이 그것을 그대로 둔다고 정했다.
+#   작업 원칙 WP-29 판정 질문 1 이 그것을 그대로 둔다고 정했다.
 #   오탐이 이 스크립트의 최대 적이므로 보수적으로 잡는다.
 REF_CLASSES = [
-    ("작업 원칙", re.compile(r"\[\d{1,2}(?:\.\d{1,2})?\](?!\()"), ("작업 원칙", "원칙"), "작업 원칙 [28]"),
+    ("작업 원칙", re.compile(r"\[\d{1,2}(?:\.\d{1,2})?\](?!\()"), ("작업 원칙", "원칙"), "작업 원칙 WP-28"),
     ("검사 코드", re.compile(r"(?<![0-9A-Za-z])[EWFLDR]\d(?![0-9A-Za-z])"), ("검사", "코드"), "검사 W2"),
     ("hook", re.compile(r"(?<![0-9A-Za-z])H[1-9](?![0-9A-Za-z])"), ("hook", "훅"), "hook H1"),
     ("변종·표본", re.compile(r"(?<![0-9A-Za-z])[VTC]\d(?![0-9A-Za-z])"), ("변종", "표본"), "변종 V1"),
@@ -2042,7 +2043,7 @@ REF_CLASSES = [
      ("체계", "설계도", "SDD", "이 문서"), "체계 v7.18"),
 ]
 SECTION_REF = re.compile(r"§\d+(?:\.\d+)*")
-# 🔴 `ADR` 은 «식별자가 종류를 말하는» 계열이다 — `ADR-DS-0001 §9.5`(작업 원칙 `[29]` · 2026-08-18).
+# 🔴 `ADR` 은 «식별자가 종류를 말하는» 계열이다 — `ADR-DS-0001 §9.5`(작업 원칙 `WP-29` · 2026-08-18).
 #    없을 때는 링크 면제로 «우회» 할 수밖에 없어 제목·코드 펜스에서는 쓰지 못했다.
 SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서", "ADR")
 HEADING_NUM = re.compile(r"^#{1,6}\s+(\d+(?:\.\d+)*)")
@@ -2078,7 +2079,7 @@ def strip_tags(s: str) -> str:
 
 
 def own_sections(doc: Doc) -> set[str]:
-    """이 문서가 스스로 가진 절 번호 — 자기 절 참조 판정용 (작업 원칙 [29] 질문 2)."""
+    """이 문서가 스스로 가진 절 번호 — 자기 절 참조 판정용 (작업 원칙 WP-29 질문 2)."""
     out: set[str] = set()
     for i, line in enumerate(doc.lines):
         if doc.in_fence[i]:
@@ -2090,7 +2091,7 @@ def own_sections(doc: Doc) -> set[str]:
 
 
 # 표 첫 칸이나 제목에 나오는 식별자 = 이 문서가 «정의하는» 것이다.
-#   그것을 본문에서 부를 때는 자기 참조이므로 표지가 필요 없다 (작업 원칙 [29] 질문 2).
+#   그것을 본문에서 부를 때는 자기 참조이므로 표지가 필요 없다 (작업 원칙 WP-29 질문 2).
 #   🔴 이 예외가 없으면 검사 코드를 정의하는 체계 문서가 자기 코드마다 걸린다 (2026-07-31 실측).
 DEFINED_IN_CELL = re.compile(r"^\|\s*\*{0,2}`?([A-Za-z]+[\-.]?\d[\w.\-]*)`?\*{0,2}\s*\|")
 DEFINED_IN_HEAD = re.compile(r"^#{1,6}\s+.*?\b([A-Za-z]+[\-.]?\d[\w.\-]*)\b")
@@ -2138,7 +2139,7 @@ def metrics_of(doc: Doc) -> dict:
 
 
 def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
-    """W5 볼드 과다 · W6 폭 초과 · W7 표 열 과다 (작업 원칙 [28]).
+    """W5 볼드 과다 · W6 폭 초과 · W7 표 열 과다 (작업 원칙 WP-28).
 
     박제·누적 문서는 제외한다 — W2 와 같은 근거다(기존 줄을 고치지 않는다 · 체계 §5).
     """
@@ -2306,7 +2307,7 @@ def check_header_rows(doc: Doc) -> list[Finding]:
 
 
 def check_references(doc: Doc) -> list[Finding]:
-    """R1 표지 없는 지칭어 (작업 원칙 [29]).
+    """R1 표지 없는 지칭어 (작업 원칙 WP-29).
 
     제외 — 박제·누적 문서 · 코드 펜스 · 변경이력 · 백틱 안 · 자기 절 참조 ·
            표에서 그 열 전체가 한 계열인 경우는 근사가 어려워 «표 행 전체»를 뺀다.
@@ -2327,7 +2328,7 @@ def check_references(doc: Doc) -> list[Finding]:
         #    2026-08-18 실측: `체계 §1.1[적용범위]<!--r675…-->` 뒤의 §1.3 이 밀려 걸렸다.
         line = strip_tags(line)
         bare = strip_quote(line)
-        if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 [29] 예외 2)
+        if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29 예외 2)
             continue
         # 지칭어를 «찾는» 대상 — 백틱 안은 표기 예시라 비운다. 길이는 유지한다(인덱스 공유)
         text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
@@ -2663,7 +2664,7 @@ def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
 def find_doc_roots(root: Path, docs: str) -> list[Path]:
     """`<docs>/` 를 가진 «부모» 경로를 유도한다. subtree 를 흡수하면 여럿이 된다(체계 §1.2).
 
-    🔴 **목록을 선언하지 않는다** — 흡수·제거할 때마다 갈라진다(작업 원칙 [21]).
+    🔴 **목록을 선언하지 않는다** — 흡수·제거할 때마다 갈라진다(작업 원칙 WP-21).
     🔴 **git 이 아는 파일만** 본다 — `node_modules`·`vendor`·`.venv` 안의 `documents` 를
        루트로 잡으면 오탐이 쏟아진다. git 밖이면 재귀 탐색으로 물러선다.
     """

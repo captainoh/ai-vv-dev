@@ -35,7 +35,7 @@ status: closed
 
 ## Phase C — `SyRS` 🟢 (2026-08-14)
 
-- [x] `SR-32` 대상 확장 · §4 미작성에 skill 트리거 · `CHANGELOG` 19차
+- [x] `SR-32[SR-32]<!--r561898453301-->` 대상 확장 · §4 미작성에 skill 트리거 · `CHANGELOG` 19차
 - [x] `skills/` **(9개)** 는 **그대로 뒀다** — 박제다
 
 ## Phase D — Feature 셋 🟢 (2026-08-14)

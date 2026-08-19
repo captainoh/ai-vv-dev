@@ -121,7 +121,7 @@ class TestUpfrontDoc(unittest.TestCase):
     def test_syrs_and_sdd_count(self):
         """🔴 2026-08-06 실발화 오탐 — `plan` 만 세다가 «위쪽» 앞 문서화를 0점으로 봤다.
 
-        `[27]` (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다.
+        `WP-27` (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다.
         """
         for t in ("syrs", "sdd"):
             with self.subTest(type=t), TempRepo() as r:
@@ -281,9 +281,9 @@ class TestModeStop(unittest.TestCase):
         none_at_all = ["/x/src/a.py", "/x/documents/plain.md"]
         code_first = ["/x/src/a.py", "/x/documents/p/work_plan.md"]
         plan_first = ["/x/documents/p/work_plan.md", "/x/src/a.py"]
-        self.assertIn("[27]", self._stop(g, {}, none_at_all)[1])
-        self.assertNotIn("[27]", self._stop(g, {}, code_first)[1])
-        self.assertNotIn("[27]", self._stop(g, {}, plan_first)[1])
+        self.assertIn("WP-27", self._stop(g, {}, none_at_all)[1])
+        self.assertNotIn("WP-27", self._stop(g, {}, code_first)[1])
+        self.assertNotIn("WP-27", self._stop(g, {}, plan_first)[1])
 
 
 class TestModeEnd(unittest.TestCase):

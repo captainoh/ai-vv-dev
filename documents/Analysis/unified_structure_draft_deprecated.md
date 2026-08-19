@@ -54,7 +54,7 @@ flowchart TD
     Boot --> Detect1[Antigravity CLI 감지]
     Boot --> Detect2[Claude Code 감지]
     Boot --> Detect3[Python Entry Points 빌드]
-    
+
     Detect1 --> Link1["Symlink 생성 <br> (skills/ -> ~/.gemini/config/plugins/.../skills/)"]
     Detect2 --> Merge1["~/.clauderules 생성 및 병합 <br> (.clauderules -> ~/.clauderules)"]
     Detect3 --> Install["pip install -e . <br> (스크립트를 OS 전역 명령어로 등록)"]

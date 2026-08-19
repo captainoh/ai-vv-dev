@@ -374,7 +374,7 @@ def test_dead_hidden_key_is_reported(tmp_path: Path) -> None:
 def test_record_row_is_left_alone(tmp_path: Path) -> None:
     """🔴 「대상」 머리글 행은 «그때 무엇을 고쳤나» 의 기록이다 — 갱신하면 이력이 거짓이 된다.
 
-    작업 원칙 `[21]` · 체계 §5.2.1. 이 시험이 없으면 «전부 붙이는» 구현도 통과한다.
+    작업 원칙 `WP-21` · 체계 §5.2.1. 이 시험이 없으면 «전부 붙이는» 구현도 통과한다.
     """
     row = "| **대상** | `체계 §3.7.3` |"
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n",
@@ -496,4 +496,40 @@ def test_adr_is_found_by_its_heading(tmp_path: Path) -> None:
     _run(root)
     d = _dict_of(root).read_text(encoding="utf-8")
     assert d.count("| ADR-0099 |") == 1, d
+
+
+ID_DEF = "| **SR-53**[SR-53]<!--t500305489772--> | 다중 사전을 처리한다 |"
+
+
+def test_id_citation_gets_a_key(tmp_path: Path) -> None:
+    """🔴 추적 ID 인용에도 열쇠를 붙인다(2026-08-19 결정 · 체계 §4.3.2).
+
+    근거는 «합류» 다 — 다른 저장소의 같은 ID 와 겹칠 때 번호가 둘을 가른다.
+    세 형태(백틱 · 평문 · 볼드)를 함께 잰다 — 하나만 되면 나머지가 조용히 남는다.
+    """
+    body = "`SR-53` 과 SR-53 과 **SR-53** 를 본다." + NL
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "SyRS/SyRS.md": ID_DEF + NL, "a.md": body})
+    _run(root, "--sync-refs")
+    out = (root / "documents" / "a.md").read_text(encoding="utf-8")
+    assert out.count("[SR-53]<!--r500305489772-->") == 3, out
+    assert "**SR-53**[SR-53]<!--r500305489772-->" in out, out
+
+
+def test_id_definition_site_is_untouched(tmp_path: Path) -> None:
+    """🔴 정의처는 손대지 않는다 — 뒤에 `<!--t…-->` 가 오면 그 자리가 원문이다."""
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "SyRS/SyRS.md": ID_DEF + NL})
+    _run(root, "--sync-refs")
+    kept = (root / "documents" / "SyRS" / "SyRS.md").read_text(encoding="utf-8")
+    assert kept.strip() == ID_DEF, kept
+
+
+def test_unknown_id_is_not_keyed(tmp_path: Path) -> None:
+    """사전에 없는 ID 는 «붙이지 않는다» — 없는 것을 가리키게 만들면 안 된다."""
+    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
+                            "SyRS/SyRS.md": ID_DEF + NL, "a.md": "없는 것 SR-99 다." + NL})
+    _run(root, "--sync-refs")
+    out = (root / "documents" / "a.md").read_text(encoding="utf-8")
+    assert out.strip() == "없는 것 SR-99 다.", out
 

@@ -50,7 +50,7 @@ source:
 |---|---|
 | **규칙 전문을 베끼지 않는다** | 절 번호로 가리킨다. 베끼면 네 번째 파생본이 된다 |
 | **검사 코드 목록은 전수여야 한다** | 체계 §4.6[검사목록]<!--r111260224460--> 이 정본 — 어느 skill 도 부분집합을 갖지 않는다 |
-| **판정을 만들지 않는다** | `doc-trace` 가 후보만 내고 고르지 않는 근거 — `SyRS` `SR-28` |
+| **판정을 만들지 않는다** | `doc-trace` 가 후보만 내고 고르지 않는 근거 — `SyRS` `SR-28[SR-28]<!--r760533883870-->` |
 | **오탐을 믿고 고치지 않는다** | `doc-verify` 가 못 박은 원칙. 그래서 `--fix` 를 만들지 않았다.<br>2026-08-06 에 **경고 기준선**이 그 원칙의 짝을 얻었다 — 늘었을 때 **정탐이면 고치고 오탐이면 기준선을 올린다**([SDD](../../../SDD/rule_monitoring_design.md) §5.2) |
 
 ---
@@ -78,7 +78,7 @@ skills/
 |---|---|---|
 | 2026-07-29 | 세 스킬 신설 | [`Works/skillization`](../../../Works/skillization/work_plan.md) |
 | 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`doc_checker`](../../rule_monitoring/doc_checker/feature_task.md) Phase 13 |
-| 2026-08-04 | **`doc-trace` 신설** — `SR-36` 이 비워 둔 「찾는 절차」 | [`hooks`](../../rule_monitoring/hooks/feature_task.md) Phase 4 |
+| 2026-08-04 | **`doc-trace` 신설** — `SR-36[SR-36]<!--r819939602229-->` 이 비워 둔 「찾는 절차」 | [`hooks`](../../rule_monitoring/hooks/feature_task.md) Phase 4 |
 | 2026-08-09 | 판정 축을 체계에 맞췄다(`doc-place`·`doc-work`) | [Phase 1](feature_task/phase_01.md) |
 | 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md) |
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) |
@@ -181,7 +181,7 @@ skills/
 
 ---
 
-## 📖 용어 요약표 (`[17]`)
+## 📖 용어 요약표 (`WP-17[WP-17]<!--r615032407641-->`)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

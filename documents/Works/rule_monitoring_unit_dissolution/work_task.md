@@ -19,7 +19,7 @@ status: closed
 ## A단 — Phase 번호 공간 규격 🟢 (2026-08-18)
 
 - [x] 체계 §3.12.3[Phase분할]<!--r781179298565--> 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
-- [x] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 `[29]`)
+- [x] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 `WP-29[WP-29]<!--r890902799592-->`)
 - [x] 근거 노트 · 변경로그 `v8.81` · [`documentation_system` Phase 108](../../Implementation/documentation_system/feature_task/phase_108.md)
 - [x] **곁들여 나온 것 1건** — 짝 문서 §3.14 의 `changelog_entry` 예시가 `status: closed` 였다
   → 원인과 교훈은 [walkthrough §4](walkthrough.md)
@@ -73,7 +73,7 @@ E단은 그 표에 의존하므로 순서(D → E)는 그대로 성립한다.
 - [x] `04_relation.md` 그림 안 예시 경로 1건
 - [x] 잔여 **0건** — 남은 셋은 새 issue 가 *"원래 자리는 …였다"* 로 적은 **평문**이다
 
-**표지를 함께 붙였다** — 옛 전역 번호는 겹치므로 `relation_checkers Phase 14` 꼴로 적었다(작업 원칙 `[29]`).
+**표지를 함께 붙였다** — 옛 전역 번호는 겹치므로 `relation_checkers Phase 14` 꼴로 적었다(작업 원칙 `WP-29[WP-29]<!--r890902799592-->`).
 
 **신선도 `STALE` 4건은 「고칠 것 없음」** — 넷 다 근거 문서에서 **링크 한 줄**만 바뀌었다.
 

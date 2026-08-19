@@ -38,7 +38,7 @@ status: closed
 
 ## Phase C — skill 반영 ✅ (2026-08-14)
 
-- [x] `doc-place` 1-b · `doc-work` §1.2 에 한 줄씩 — **지목만**(요구 SR-36)
+- [x] `doc-place` 1-b · `doc-work` §1.2 에 한 줄씩 — **지목만**(요구 SR-36[SR-36]<!--r819939602229-->)
 
 ## Phase D — 되짚기 ✅ (2026-08-14)
 

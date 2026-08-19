@@ -246,7 +246,7 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 
 ---
 
-## 용어 요약표 (`[17]`)
+## 용어 요약표 (`WP-17[WP-17]<!--r615032407641-->`)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

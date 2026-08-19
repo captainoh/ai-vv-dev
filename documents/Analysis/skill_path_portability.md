@@ -12,7 +12,7 @@ status: reviewed
 ---
 
 ## 1. 개요 및 문제 제기
-현재 [SKILL_v8.md](file:///<workspace>/AI_Tools/skill_v8_backup/SKILL_v8.md) (설치 대상 [SKILL.md](file:///C:/Users/<user>/.gemini/config/plugins/science/skills/pandoc_slide_optimizer/SKILL.md)) 파일 내부의 실행 명령어 예시에는 특정 로컬 경로 및 사용자명(예: `C:/Users/<user>/...`)이 절대 경로로 하드코딩되어 있습니다. 
+현재 [SKILL_v8.md](file:///<workspace>/AI_Tools/skill_v8_backup/SKILL_v8.md) (설치 대상 [SKILL.md](file:///C:/Users/<user>/.gemini/config/plugins/science/skills/pandoc_slide_optimizer/SKILL.md)) 파일 내부의 실행 명령어 예시에는 특정 로컬 경로 및 사용자명(예: `C:/Users/<user>/...`)이 절대 경로로 하드코딩되어 있습니다.
 
 이러한 설계는 다음과 같은 이식성 저해 요인이 됩니다.
 1. **환경 변경 시 미작동**: 사용자명이 달라지거나 OS 환경(Mac/Linux 등)이 변경되는 경우 스킬이 동작하지 않습니다.
@@ -25,7 +25,7 @@ status: reviewed
 ### 방안 A. CLI 도구화 및 진입점(Entry Point) 등록 (강력 권장)
 파이썬 스크립트가 포함된 디렉터리를 정식 CLI 패키지(예: `pyproject.toml` 정의)로 구성하여 `pip` 혹은 `uv`를 통해 전역 명령어로 설치해 사용하는 방식입니다.
 
-* **동작 방식**: 
+* **동작 방식**:
   - 스킬 디렉터리에 `pyproject.toml`을 배치하여 `pandoc-slide-optimizer` 명령어를 등록합니다.
   - 사용자는 최초 1회 `uv pip install -e .` 또는 `pip install -e .`로 설치합니다.
 * **SKILL.md 수정안 예시**:

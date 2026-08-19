@@ -12,7 +12,7 @@ status: closed
 | **계기** | 조율형 [`rule_monitoring_unit_dissolution`](../../../Works/rule_monitoring_unit_dissolution/work_plan.md) — **Phase A** |
 
 - [x] 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
-- [x] 인용은 Feature 를 밝힌다 — `spec_layer Phase 88` 꼴(작업 원칙 `[29]`)
+- [x] 인용은 Feature 를 밝힌다 — `spec_layer Phase 88` 꼴(작업 원칙 `WP-29[WP-29]<!--r890902799592-->`)
 - [x] **왜 Feature 별인가** 근거 노트 — 실측·전역 방식을 버린 이유·소급 안 함
 - [x] 곁들여 짝 문서 §3.14 의 `changelog_entry` 예시 `status` 를 `reviewed` 로
 

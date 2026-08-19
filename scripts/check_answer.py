@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """답변 가독성 측정기 (공용).
 
-문서가 아니라 **대화 답변 자체**를 잰다. 규칙은 작업 원칙 [28]·[29] 로 같다.
+문서가 아니라 **대화 답변 자체**를 잰다. 규칙은 작업 원칙 WP-28·WP-29 로 같다.
 
   왜 별도 스크립트인가 — hook 은 도구 호출에는 걸리지만 **답변 텍스트에는 걸리지 않는다**.
   다만 Stop hook 은 답변을 마치려는 시점에 발동하며 대화 기록 경로를 받으므로,
@@ -110,7 +110,7 @@ def measure(text: str) -> dict:
     bare: list[str] = []
     for line in body:
         s = strip_quote(line)
-        if s.startswith("|"):                  # 표는 헤더가 표지 노릇을 한다 (작업 원칙 [29])
+        if s.startswith("|"):                  # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29)
             continue
         clean = re.sub(r"`[^`]*`", "", line)
         for _name, pat, marks, want in REF_CLASSES:
@@ -209,7 +209,7 @@ def rotate_log(f: Path) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 [28]·[29])")
+    ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 WP-28·WP-29)")
     ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path")
     ap.add_argument("--root", default=".", help="임계값 설정(.doccheck.json)을 찾을 루트")
     ap.add_argument("--strict", action="store_true",

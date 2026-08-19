@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | 요구 `SR-36` |
+| **상위** | 요구 `SR-36[SR-36]<!--r819939602229-->` |
 | **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) |
 
 - [x] 🟢 §1.1 **현재 구조** 신설 — 세 스킬의 실물과 부속

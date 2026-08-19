@@ -9,7 +9,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **계획** | [feature_plan.md](feature_plan.md) |
-| **성격** | 누적 — 기존 줄은 고치지 않는다(`[18]`) |
+| **성격** | 누적 — 기존 줄은 고치지 않는다(`WP-18[WP-18]<!--r490051484420-->`) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 5, 7, 8** |
 
 > **옛 `Phase NN` 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.

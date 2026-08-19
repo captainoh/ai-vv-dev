@@ -18,8 +18,8 @@ status: closed
 
 ## A단 — 규격 🟢 (2026-08-18)
 
-- [x] [`ADR-DS-0015`](../../documentation_system/Decisions/ADR-DS-0015_section_tags.md) —
-      무작위 번호가 `ADR-DS-0014` 의 기각 근거 둘을 없앤다
+- [x] [`ADR-DS-0015[ADR-DS-0015]<!--r938984474022-->`](../../documentation_system/Decisions/ADR-DS-0015_section_tags.md) —
+      무작위 번호가 `ADR-DS-0014[ADR-DS-0014]<!--r712152315717-->` 의 기각 근거 둘을 없앤다
 - [x] 체계 **§4.3.2[Tag규격]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
 - [x] `§4.2.0` 에 **`tag_index`**(`Tag.md`) 한 행
 - [x] 변경로그 `v8.82` · 색인 재생성(`검사 D14`)

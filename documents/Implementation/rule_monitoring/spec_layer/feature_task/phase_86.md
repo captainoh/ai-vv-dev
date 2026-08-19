@@ -10,7 +10,7 @@ status: reviewed
 |------|------|
 | **변경 대상** | `SDD` §9 신설 · §0 이행표 · §7 파일 지도·대응표 · 진입점 `implements` |
 | **계기** | 조율형 [`regression_test_requirement`](../../../../Works/regression_test_requirement/work_plan.md) — **Phase B** |
-| **성격** | `SyRS` `SR-17` 이 선 «뒤» 에 받는다 — 사슬은 요구부터 이어진다 |
+| **성격** | `SyRS` `SR-17[SR-17]<!--r752303719889-->` 이 선 «뒤» 에 받는다 — 사슬은 요구부터 이어진다 |
 | **옛 번호** | Unit 축 `Phase 21` — 2026-08-18 에 자리를 정정했다([경위](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -20,10 +20,10 @@ status: reviewed
 ### 할 것
 
 - [x] `rule_monitoring/07_tests.md` 신설 — `# §9` · 「폴더가 된 문서」 머리글 4행
-- [x] `SDD` §0 이행표에 `SR-17` 행 — 그 표는 **전수를 표방한다**
+- [x] `SDD` §0 이행표에 `SR-17[SR-17]<!--r752303719889-->` 행 — 그 표는 **전수를 표방한다**
 - [x] `SDD` §7 파일 지도와 절 → 파일 대응표에 행
-- [x] 진입점 frontmatter `implements` 에 `SR-17`
-- [x] 절 제목에 **`DD-RM-08`** · `regression_tests` 계획서 `implements` 복원
+- [x] 진입점 frontmatter `implements` 에 `SR-17[SR-17]<!--r752303719889-->`
+- [x] 절 제목에 **`DD-RM-08[DD-RM-08]<!--r640768083103-->`** · `regression_tests` 계획서 `implements` 복원
 
 ### 왜 `helper` 가 아니라 번호 절인가
 

@@ -40,4 +40,4 @@ status: closed
 
 ## 용어 요약표
 
-**정본은 [용어 요약표](../../documentation_system/98_glossary.md) 다**(작업 원칙 `[17]`).
+**정본은 [용어 요약표](../../documentation_system/98_glossary.md) 다**(작업 원칙 `WP-17[WP-17]<!--r615032407641-->`).

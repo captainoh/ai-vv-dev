@@ -112,7 +112,7 @@ documents/
 | §5 | 수명주기(갱신·누적·박제) | [`05_lifecycle.md`](05_lifecycle.md) |
 | §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`06_traceability.md`](06_traceability.md) |
 | §8 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md) |
-| §9 | 파생 요약층(wiki) 기각 | [`ADR-DS-0001`](Decisions/ADR-DS-0001_reject_summary_layer.md) |
+| §9 | 파생 요약층(wiki) 기각 | [`ADR-DS-0001[ADR-DS-0001]<!--r378432267566-->`](Decisions/ADR-DS-0001_reject_summary_layer.md) |
 | §10 · §11 | 도입 절차 · 자동 로드 발췌 | [`10_adoption.md`](10_adoption.md) |
 | 부록 A | 이 작업공간 적용 사례 | [`99_appendix_a.md`](99_appendix_a.md) |
 
@@ -145,11 +145,11 @@ documents/
 [`CHANGELOG.md`](CHANGELOG.md)(색인) · [`Changelog/`](Changelog/)(변경 하나 = 파일 하나).
 
 - 진입점 자신의 판 번호도 그 색인이 갖는다 — **머리글의 `이 문서 vN` 은 색인의 최신 판과 같다.**
-- 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다(작업 원칙 `[21]`).
+- 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다(작업 원칙 `WP-21[WP-21]<!--r476959438020-->`).
 
 ---
 
-## 용어 요약표 (`[17]`)
+## 용어 요약표 (`WP-17[WP-17]<!--r615032407641-->`)
 
 > 체계 전체의 용어 정본은 [용어 요약표](98_glossary.md) 다.
 > 아래는 **이 파일에만** 나오는 말이다.

@@ -32,7 +32,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 
 | # | 무엇 | 어디 ↔ 어디 | 증거 |
 |:---:|---|---|---|
-| 1 | 재배포 트리거 5항목 | 루트 README ↔ SDD §5.2 | **문자 그대로 동일.** ADR-0002 개명에서 **양쪽을 다 고쳐야 했다** |
+| 1 | 재배포 트리거 5항목 | 루트 README ↔ SDD §5.2 | **문자 그대로 동일.** ADR-0002[ADR-0002]<!--r783790280724--> 개명에서 **양쪽을 다 고쳐야 했다** |
 | 2 | `boundary`(범위 밖) | 루트 README ↔ `SyRS §3` | **이미 어긋났다** — `installLocation` 이 SyRS 에 없다 |
 | 3 | 사전 준비 목록 | HANDOVER §3 ↔ SDD §5.0 | 형태만 다름(확인 명령 ↔ 근거 표) |
 | 4 | 불변식 5항목 | HANDOVER §7 ↔ `CLAUDE.md §1` | **4/5 항목 중복** |
@@ -55,7 +55,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 | frontmatter 규격 | ❌ 없음 | ✅ F1·F2 |
 | `type`↔폴더 | ❌ | ✅ L1 |
 
-> **증거**: ADR-0002 개명에서 루트 README 2곳을 고쳐야 했으나 **검사기는 침묵했다**(체계 §3.11.2[루트README]<!--r242670707620--> 인용).
+> **증거**: ADR-0002[ADR-0002]<!--r783790280724--> 개명에서 루트 README 2곳을 고쳐야 했으나 **검사기는 침묵했다**(체계 §3.11.2[루트README]<!--r242670707620--> 인용).
 
 ---
 
@@ -65,7 +65,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 
 | # | 단계 | 대상 |
 |:---:|---|---|
-| **0** | `SyRS` 보완 — **선행** | SR-20 정정 + **SR-26 신설** |
+| **0** | `SyRS` 보완 — **선행** | SR-20[SR-20]<!--r974458169538--> 정정 + **SR-26[SR-26]<!--r363013313210--> 신설** |
 | **1** | `Guide/` 3문서 신설 | `install.md` · `workflow.md` · `verify.md` |
 | **2** | 근거 분리 | 절차의 *"왜"* → `SyRS`/`Decisions` 링크(§3.8) |
 | **3** | 중복 제거 | SDD §5 → Guide 링크 · HANDOVER §7 → `CLAUDE.md §1` |
@@ -132,7 +132,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 
 | 근거 성격 | 어디로 | Guide 에 남기는 것 |
 |---|---|---|
-| `boundary` 진술(*"안 한다"*) | `SyRS §3` | `→ SR-21` 링크 |
+| `boundary` 진술(*"안 한다"*) | `SyRS §3` | `→ SR-21[SR-21]<!--r726447997241-->` 링크 |
 | 설계 판단 | `Decisions/` | ADR 링크 |
 | 측정 결과 | `Analysis/` | 링크 |
 
@@ -147,7 +147,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 | 2. **마커 안을 고치지 않는다** | ⚠️ **정확히 같지 않다** — 불변식 3 은 *"마커를 수정·삭제하지 않는다"* |
 | 3. merge-block 마커를 지우지 않는다 | ✅ 불변식 3 |
 | 4. 편집 후 배포한다 | ✅ 불변식 2 |
-| 5. 커밋·푸시는 사람이 한다 | ✅ 작업 원칙 `[3.11]` |
+| 5. 커밋·푸시는 사람이 한다 | ✅ 작업 원칙 `WP-3.11[WP-3.11]<!--r251911173712-->` |
 
 - **2번은 `CLAUDE.md §1` 에 보충해야 한다** — *"마커 **안 내용**을 로컬에서 고치면 다음 배포에 덮인다"*
 - **결과**: 루트 README 에는 *"지켜야 할 것 → `CLAUDE.md §1`"* **링크 한 줄**만 남는다
@@ -158,13 +158,13 @@ HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 
 | HANDOVER §2 | SyRS 대응 |
 |---|---|
-| 권한 목록 | ✅ SR-21 |
-| 자격증명 · 계정 정보 | ✅ SR-22 |
-| 자동 메모리 **내용** | ✅ SR-23 |
+| 권한 목록 | ✅ SR-21[SR-21]<!--r726447997241--> |
+| 자격증명 · 계정 정보 | ✅ SR-22[SR-22]<!--r173552441202--> |
+| 자동 메모리 **내용** | ✅ SR-23[SR-23]<!--r696691495862--> |
 | **프로젝트 소스 코드** | ❌ **없다** |
-| 외부 스킬(hyperframes 등) | ✅ SR-25 |
+| 외부 스킬(hyperframes 등) | ✅ SR-25[SR-25]<!--r850340688487--> |
 
-- **판정**: **SR-26 신설**이 필요하다 — *"프로젝트 소스 코드 이식 — 이 저장소는 **방식**만 담는다"*
+- **판정**: **SR-26[SR-26]<!--r363013313210--> 신설**이 필요하다 — *"프로젝트 소스 코드 이식 — 이 저장소는 **방식**만 담는다"*
 - **확신도**: 높음 — `SyRS §3` 전문을 대조
 - **의미**: 중복 2건(README·HANDOVER)에서 **양쪽 다 SyRS 로 못 옮겨진 항목**이 2개였다(`installLocation` + 소스 코드)
 
@@ -212,7 +212,7 @@ HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 
 | 대상 | 무엇이 바뀌나 | 단계 |
 |---|---|:---:|
-| `documents/SyRS/SyRS.md` | SR-20 에 `installLocation` · **SR-26 신설** | 0 |
+| `documents/SyRS/SyRS.md` | SR-20[SR-20]<!--r974458169538--> 에 `installLocation` · **SR-26[SR-26]<!--r363013313210--> 신설** | 0 |
 | `documents/Guide/install.md` | **신설** | 1 |
 | `documents/Guide/workflow.md` | **신설** | 1 |
 | `documents/Guide/verify.md` | **신설** | 1 |
@@ -280,7 +280,7 @@ HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 
 ---
 
-## 용어 요약표 (`[17]`)
+## 용어 요약표 (`WP-17[WP-17]<!--r615032407641-->`)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

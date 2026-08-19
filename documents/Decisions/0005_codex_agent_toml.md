@@ -7,7 +7,7 @@ supersedes: []
 relates: [SR-02]
 ---
 
-# ADR-0005 · Codex 에이전트 포맷 정정 — YAML → TOML
+# ADR-0005[ADR-0005]<!--r855065486632--> · Codex 에이전트 포맷 정정 — YAML → TOML [ADR-0005]<!--t855065486632-->
 
 | 항목 | 내용 |
 |------|------|
@@ -43,7 +43,7 @@ Codex 에이전트를 위한 `transform` rule 이 있었다 — `agents-as-codex
 - 즉 앞선 `openai.yaml` 산출은 **로더가 읽지 않는 파일**이었다 — 배포는 됐으나 인식되지 않는다
 - **관련 재확인**: 같은 조사에서 Codex 가 **symlink 된 skill 폴더를 공식 지원**하고
   frontmatter 는 **`name`/`description` 만**(version 없음) 받는다는 것도 확인됐다 →
-  ADR-0003 의 per-item junction + [ADR-0004](0004_external_review_response.md) 의 `skill_fm.strip` fallback 이 **정당함을 재확인**
+  ADR-0003[ADR-0003]<!--r298886917933--> 의 per-item junction + [ADR-0004](0004_external_review_response.md) 의 `skill_fm.strip` fallback 이 **정당함을 재확인**
 
 ## 버린 대안
 
@@ -75,7 +75,7 @@ Codex 에이전트를 위한 `transform` rule 이 있었다 — `agents-as-codex
 
 ---
 
-## 용어 요약표 (`[17]`)
+## 용어 요약표 (`WP-17[WP-17]<!--r615032407641-->`)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

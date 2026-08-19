@@ -417,7 +417,7 @@ def process(path, apply):
         changes.append(f"{len(related)}건 관련 문서 -> 본문")
 
     # 🔴 변경이력은 «말미» 다 — 본문 뒤, 용어 요약표 앞(체계 §4.1 · v7.20).
-    #    앞에 두면 grep 결과를 «선점» 해 본문 매치가 안 보인다(작업 원칙 [14]).
+    #    앞에 두면 grep 결과를 «선점» 해 본문 매치가 안 보인다(작업 원칙 WP-14).
     #    실측 2026-08-01: 체계 문서에서 낱말 하나를 찾자 결과 40건이 전부 변경이력 구간이었다.
     tail = []
     if changelog or created:
@@ -430,7 +430,7 @@ def process(path, apply):
             tail += [f"- {created} 최초 작성.{suffix}", ""]
         changes.append(f"갱신: {len(changelog)}건 -> 말미 ## 변경이력")
 
-    # 본문에 용어 요약표가 있으면 그 «앞» 에 끼운다 — 작업 원칙 [17] 이 용어표를 가장 마지막으로 둔다
+    # 본문에 용어 요약표가 있으면 그 «앞» 에 끼운다 — 작업 원칙 WP-17 이 용어표를 가장 마지막으로 둔다
     glo = re.search(r"^##\s*.*(?:용어|단어).*(?:요약표|정리).*$", body, re.M)
     if tail and glo:
         body = (body[:glo.start()].rstrip("\n") + "\n\n"

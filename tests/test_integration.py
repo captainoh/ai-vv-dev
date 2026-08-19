@@ -51,7 +51,7 @@ class TestMarkerBlocks(unittest.TestCase):
     """`IT-12` — 작업 원칙이 두 파일에서 갈라지지 않는가 (`SR-09`).
 
     🔴 `IT-10` 은 두 파일이 «놓였는지» 만 본다. **내용이 같은지는 안 본다** —
-       실제로 `[21]` 스냅샷 예외가 **한 달 가까이 한쪽에만** 있었다(2026-07-30 신설 근거).
+       실제로 `WP-21` 스냅샷 예외가 **한 달 가까이 한쪽에만** 있었다(2026-07-30 신설 근거).
     """
 
     def test_claude_and_gemini_blocks_are_identical(self):

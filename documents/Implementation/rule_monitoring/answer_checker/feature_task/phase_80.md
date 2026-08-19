@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | 요구 `SR-39`(답변 가독성) |
+| **상위** | 요구 `SR-39[SR-39]<!--r152053730242-->`(답변 가독성) |
 | **경위** | 조율형 [`answer_log_and_req_tests`](../../../../Works/answer_log_and_req_tests/work_plan.md) Phase A |
 
 - [x] 🟢 `rotate_log()` — 줄 수 상한 **5000** · 크기로 먼저 거른다

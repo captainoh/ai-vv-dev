@@ -39,7 +39,7 @@ source:
 
 | 무엇 | 어디 |
 |---|---|
-| **그때의 진단과 판단**(범주 구분 · 대안 12건) | [`ADR-0007`](../../Decisions/0007_rule_monitoring_kickoff.md) |
+| **그때의 진단과 판단**(범주 구분 · 대안 12건) | [`ADR-0007[ADR-0007]<!--r878035809022-->`](../../Decisions/0007_rule_monitoring_kickoff.md) |
 | **지금 어떤 구조인가** | [`SDD`](../../SDD/rule_monitoring_design.md) §1·§2 |
 | **지금 무엇을 하지 않는가** | [`SDD`](../../SDD/rule_monitoring_design.md) §6 |
 
@@ -49,7 +49,7 @@ source:
 Claude CLI 가 잘 준수하는지 subagent 와 hook 으로 감시하는 방안"* 을 분석하도록 요청했고,
 그 답변을 계획서로 등록했다.
 
-**분석 시점에 확인한 사실**(2026-07-31 스냅샷 — 작업 원칙 `[21]`, 이후 갱신하지 않는다)
+**분석 시점에 확인한 사실**(2026-07-31 스냅샷 — 작업 원칙 `WP-21[WP-21]<!--r476959438020-->`, 이후 갱신하지 않는다)
 
 | 항목 | 값 |
 |---|---|
@@ -64,7 +64,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 | 조정 | 내용 |
 |---|---|
-| `H6` 폐기 | 2026-08-04 — `SR-33` 을 `H3` 발화에 흡수했다([`SDD`](../../SDD/rule_monitoring_design.md) §3.3) |
+| `H6` 폐기 | 2026-08-04 — `SR-33[SR-33]<!--r875951831942-->` 을 `H3` 발화에 흡수했다([`SDD`](../../SDD/rule_monitoring_design.md) §3.3) |
 | 감사 subagent 취소 | C 범주 위반 실측 **0건** |
 | 회귀 시험 추가 | 2026-08-04 — 착수 때는 없던 항목이다. **감시하는 기계가 감시받지 않는다**가 드러나 넓혔다 |
 
@@ -101,7 +101,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 |---|---|---|
 | §6.2 | 다중 문서 루트 · 검사 `R1` | [`doc_checker/`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md) §6.2 |
 | §6.3 | hook `H5` 등재 | [`hooks/`](../../Implementation/rule_monitoring/hooks/feature_plan.md) §6.3 |
-| §6.4 | `SR-34` 신선도 이식 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.4 |
+| §6.4 | `SR-34[SR-34]<!--r548586679669-->` 신선도 이식 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.4 |
 | §6.5 | `source:` 규격 · `MISSING` 12→0 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.5 |
 | §6.6 | 「거짓 신선」 사다리 3단 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.6 |
 | §6.7 | `H3` 되먹임 전환 | [`hooks/`](../../Implementation/rule_monitoring/hooks/feature_plan.md) §6.7 |
@@ -158,7 +158,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 > **`V1` 은 «hook 이 실행됐다» 가 아니라 «context 에 보인다» 로 잡는다.**
 > 실행돼도 출력이 주입되지 않으면 목적이 달성되지 않는다 —
-> 체계 `SR-14` 가 *"간접층은 실패를 조용히 통과시킨다"* 로 기록한 것과 같은 함정이다.
+> 체계 `SR-14[SR-14]<!--r561515173240-->` 가 *"간접층은 실패를 조용히 통과시킨다"* 로 기록한 것과 같은 함정이다.
 
 > **`scripts/check_all.py` 는 이 Unit 이 직접 갖는다 (2026-08-09 명시).**
 > 네 검사를 묶는 **진입점**이라 한 Feature 에 속하지 않는다 —

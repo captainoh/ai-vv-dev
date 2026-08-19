@@ -2,7 +2,7 @@
 """Tag 사전 `Tag.md` 생성기 — 문서에 심은 «닻» 을 훑어 별명·번호 사전을 만든다 (체계 §4.3.2).
 
 왜 생성기인가
-  사전을 손으로 쓰면 닻을 옮기거나 별명을 고칠 때마다 두 곳이 갈라진다(작업 원칙 [21]).
+  사전을 손으로 쓰면 닻을 옮기거나 별명을 고칠 때마다 두 곳이 갈라진다(작업 원칙 WP-21).
   기계가 매번 다시 뽑으면 사본이 생기지 않아 낡을 몸이 없다.
   🔴 «정본» 은 문서에 심은 닻이다 — 이 파일은 그것을 비출 뿐이다.
 
@@ -46,9 +46,9 @@ ID_PATTERNS = (
     ("절 제목", re.compile(r"^#{1,6}\s+.*\((DD-[A-Z]+-\d+)\)")),
     ("frontmatter", re.compile(r"^id:\s*(ADR-[A-Z0-9-]*\d)\s*$")),
     # 🔴 `ADR` 은 frontmatter 에 «주석을 못 넣는다» — 닻은 H1 제목에 심는다(체계 §4.3.2 · v8.92).
-    ("H1 제목", re.compile(r"^#\s+(ADR-[A-Z0-9-]*\d)")),
+    ("H1 제목", re.compile(r"^#\s+(ADR-[A-Z0-9-]*\d)")),
     # 작업 원칙 — 번호에 점이 든다(`WP-3.1`). 닻이 심기 전의 «보조» 다.
-    ("원칙 항목", re.compile(r"^\d+\.\s+\*\*(WP-\d+(?:\.\d+)?)")),
+    ("원칙 항목", re.compile(r"^\d+\.\s+\*\*(WP-\d+(?:\.\d+)?)")),
 )
 ID_KIND = re.compile(r"^([A-Z]+(?:-[A-Z]+)?)-")
 
@@ -254,8 +254,11 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
         # 표시 텍스트는 «파일명» 이다 — 경로를 두 번 적으면 줄이 200칸을 넘어
         #   검사 W6 가 그 자리에서 운다(2026-08-18 실측 95줄).
         shown = rel.rsplit("/", 1)[-1]
-        used = ((id_refs or {}).get(a["alias"], 0) if ID_KIND.match(a["alias"])
-                else cnt.get(a["num"], 0))
+        # 🔴 닻이 심긴 ID 는 «열쇠로» 세고, 아직 안 심긴 것만 평문으로 센다(v8.92).
+        #    조건을 계열로만 가르면 닻을 심은 뒤 참조가 «0» 으로 보인다.
+        used = cnt.get(a["num"], 0)
+        if not used and ID_KIND.match(a["alias"]):
+            used = (id_refs or {}).get(a["alias"], 0)
         rows.append(f"| {a['alias']} | `{a['num']}` | "
                     f"[{shown}]({rel}) | {sec} | {used} |")
     body = NL.join(rows) if items else "**아직 심은 Tag 가 없다.**"
@@ -295,7 +298,7 @@ SYNC_DIRS = (DOCS, SKILLS, "profiles", "directives")
 #   🔴 기계가 «뜻» 을 못 가르므로 자동 판별을 만들지 않았다(`DD-DS-06` 기각 대안).
 SKIP_MARK = "<!--tag:skip-->"
 # 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
-#    갱신하면 이력이 거짓이 된다(작업 원칙 `[21]` · 체계 §5.2.1).
+#    갱신하면 이력이 거짓이 된다(작업 원칙 `WP-21` · 체계 §5.2.1).
 # 🔴 «생성물» 은 손대지 않는다 — 붙여도 다음 생성 때 사라져 무한 왕복이 된다.
 GENERATED = ("changelog_index", "tag_index", "index")
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
@@ -304,6 +307,13 @@ RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 �
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
 #   절 번호가 «열쇠» 이고 이름은 «파생값» 이다(SR-52 · DD-DS-04).
 #   번호가 죽으면 조회가 실패하고 «그 실패가 곧 결함 신호» 다.
+# 추적 ID 인용 — `SR-53` · `WP-21` · `ADR-DS-0015` (체계 §4.3.2 · v8.92).
+#   🔴 절 참조와 «다른 패턴» 이다 — 저쪽은 `체계 §N` 이 접두이고 이쪽은 ID 자체가 이름이다.
+#   🔴 정의처(`<!--t…-->`)는 손대지 않는다 — 뒤에 오는 주석의 종류로 가른다.
+ID_REF = re.compile(r"(?<![\w\-])((?:SR|IT|OC|MRS|DD|ADR|WP)-[A-Z0-9][A-Z0-9.\-]*[A-Z0-9])")
+LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
+ID_TAIL = re.compile(r"(\[[^\]\n]{1,30}\])?(<!--([tr])(\d{12,})-->)?")
+
 SKILL_REF = re.compile(
     r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)(\[[^\]]{1,30}\])?(<!--r\d{12,}-->)?")
 
@@ -330,8 +340,51 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
     return by_sec, by_num
 
 
+def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
+    """한 줄의 추적 ID 인용에 «이름 + 숨은 번호» 를 붙인다 (체계 §4.3.2 · v8.92).
+
+    🔴 정의처는 손대지 않는다 — 뒤에 `<!--t…-->` 가 오면 그 자리가 원문이다.
+    🔴 닻의 «별명 안» 도 손대지 않는다 — `[SR-53]` 의 대괄호 바로 뒤는 인용이 아니다.
+    🔴 사전에 없는 ID 는 «붙이지 않고» 알린다 — 없는 것을 가리키게 만들면 안 된다.
+    """
+    # 🔴 링크 «목적지» 안은 손대지 않는다 — `](경로)` 안에 열쇠를 넣으면 링크가 깨진다.
+    spans = [(mm.start(), mm.end()) for mm in LINK_TARGET.finditer(line)]
+    out, pos = [], 0
+    for m in ID_REF.finditer(line):
+        if m.start() < pos:
+            continue
+        if any(a <= m.start() < b for a, b in spans):
+            continue                                  # 링크 목적지
+        if m.start() > 0 and line[m.start() - 1] == "[":
+            continue                                  # 닻·참조의 별명 안이다
+        j = m.end()
+        bold = "**" if line.startswith("**", j) else ""   # `**SR-53**` — 닫는 볼드를 건너뛴다
+        j += len(bold)
+        tail = ID_TAIL.match(line, j)
+        kind = tail.group(3)
+        if kind == "t":
+            continue                                  # 정의처
+        ident = m.group(1)
+        if re.fullmatch(r"[A-Z]+(?:-[A-Z]+)?-N+", ident):
+            continue                                  # `SR-NN` — 자리표시자다(규격이 «모양» 을 적는 자리)
+        want_num = by_id.get(ident)
+        if not want_num:
+            # 🔴 «ID 별로 한 번» 만 알린다 — 철회된 요구는 이력 곳곳에 남아
+            #    파일마다 울리면 28건이 되고, 그러면 아무도 안 본다(체계 §6).
+            what = f"사전에 없는 ID {ident} (예: {rel})"
+            if not any(x.startswith(f"사전에 없는 ID {ident} ") for x in dead):
+                dead.append(what)
+            continue
+        want = f"{m.group(1)}{bold}[{m.group(1)}]<!--r{want_num}-->"
+        out.append(line[pos:m.start()])
+        out.append(want)
+        pos = tail.end()
+    out.append(line[pos:])
+    return "".join(out)
+
+
 def sync_refs(root: Path, by_sec: dict, by_num: dict,
-              dry: bool = False) -> tuple[list[str], list[str]]:
+              dry: bool = False, by_id: dict | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
@@ -362,7 +415,16 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
           live = _live_text(text).split(NL)
           rel = path.relative_to(root).as_posix()
           hit = False
+          # 🔴 frontmatter 는 «기계가 읽는 값» 이다 — 열쇠를 넣으면 `implements` 가 깨진다.
+          fm_end = 0
+          if lines and lines[0].strip() == "---":
+              for k in range(1, min(len(lines), 40)):
+                  if lines[k].strip() == "---":
+                      fm_end = k
+                      break
           for i, line in enumerate(lines):
+              if i <= fm_end and fm_end:
+                  continue                      # frontmatter
               if not live[i] or RECORD_ROW.match(line) or SKIP_MARK in line:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
@@ -392,6 +454,11 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   edits.append((m.start(), m.end(), want))
               for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
+              if by_id:                                # 추적 ID 인용 — 절 참조와 따로 본다
+                  keyed = _key_ids(line, by_id, dead, rel)
+                  if keyed != line:
+                      line = keyed
+                      edits = edits or [(0, 0, "")]    # 바뀐 것을 아래가 알게 한다
               if edits:
                   lines[i] = line
                   hit = True
@@ -468,7 +535,9 @@ def main() -> int:
     #    `--check` 도 같은 일을 «쓰지 않고» 본다 — check_all 10단계가 그대로 받는다.
     by_sec, by_num = section_index(anchors)
     if a.sync_refs or a.check:
-        moved, dead = sync_refs(root, by_sec, by_num, dry=a.check)
+        by_id = {d["alias"]: d["num"] for d in ids}
+        by_id.update({x["alias"]: x["num"] for x in anchors if ID_KIND.match(x["alias"])})
+        moved, dead = sync_refs(root, by_sec, by_num, dry=a.check, by_id=by_id)
         for item in dead:
             print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)
         if dead:

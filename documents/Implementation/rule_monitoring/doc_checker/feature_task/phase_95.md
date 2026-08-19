@@ -22,7 +22,7 @@ status: closed
 - [x] `TYPE_LIFECYCLE` — 12개의 수명주기(체계 §4.2.0[type목록]<!--r227778700382--> 셋째 열)
 - [x] `FILENAME_TYPES`·`FOLDER_TYPES` — 새 값을 **함께** 받는다
 
-🔴 **세 자리 규칙이다**(ADR-DS-0010) — 수명주기를 빠뜨리면 `.get(t, UPDATE)` 가
+🔴 **세 자리 규칙이다**(ADR-DS-0010[ADR-DS-0010]<!--r915929018096-->) — 수명주기를 빠뜨리면 `.get(t, UPDATE)` 가
 누적을 갱신으로 뒤집는다.
 
 ### B `status` 집합화

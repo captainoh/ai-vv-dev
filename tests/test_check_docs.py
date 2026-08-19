@@ -959,7 +959,7 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
 
 
 class TestAdrLabel(Base):
-    """`ADR` 을 표지로 인정한다 (작업 원칙 `[29]` · 2026-08-18).
+    """`ADR` 을 표지로 인정한다 (작업 원칙 `WP-29` · 2026-08-18).
 
     🔴 없을 때는 **링크 면제로 우회**할 수밖에 없었다 — `](….md)` 가 앞에 오면 통과한다.
        그래서 제목·코드 펜스처럼 링크를 못 쓰는 자리에서는 쓰지 못했다.

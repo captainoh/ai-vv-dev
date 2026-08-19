@@ -104,7 +104,7 @@ class DoesNotReachTheModel(unittest.TestCase):
 
     def test_strict_blocks_on_feedback_grade(self):
         """짝 — 되먹임 등급(`R1`)이면 `--strict` 로 막는다. 2단으로 올릴 길이 살아 있다."""
-        bare = "\n".join(["§4.6 을 보라.", "[28] 도 함께 본다.", "W2 가 잡는다."] * 8)
+        bare = "\n".join(["§4.6 을 보라.", "WP-28 도 함께 본다.", "W2 가 잡는다."] * 8)
         self.assertEqual(2, self._run(bare, ["--strict"]),
                          "되먹임 등급인데 막지 않았다")
 

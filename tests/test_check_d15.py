@@ -100,3 +100,35 @@ def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
     out = C.check_tags(tmp_path, tmp_path / "skills")
     assert [f for f in out if "닻이 없다" in f.message] != []
 
+
+def test_anchor_in_profiles_is_seen(tmp_path: Path) -> None:
+    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.2 · v8.92).
+
+    여기 넣지 않으면 그 ID 를 가리키는 참조 **전량**이 「닻이 없다」로 보고된다.
+    """
+    docs = tmp_path / "documents"
+    docs.mkdir(parents=True)
+    (docs / "a.md").write_bytes(
+        (FM + "본문은 작업 원칙 WP-31[WP-31]<!--r910000000031--> 을 따른다." + chr(10)).encode("utf-8"))
+    prof = tmp_path / "profiles" / "workspace"
+    prof.mkdir(parents=True)
+    (prof / "CLAUDE.template.md").write_bytes(
+        ("23. **WP-31**[WP-31]<!--t910000000031--> 규칙을 먼저 본다" + chr(10)).encode("utf-8"))
+
+    found = C.check_tags(tmp_path, docs)
+
+    assert not found, [f.message for f in found]
+
+
+def test_reference_without_any_anchor_still_reported(tmp_path: Path) -> None:
+    """대조군 — 밖까지 훑어도 «없는 닻» 은 여전히 잡아야 한다."""
+    docs = tmp_path / "documents"
+    docs.mkdir(parents=True)
+    (docs / "a.md").write_bytes(
+        (FM + "없는 것을 가리킨다 WP-99[WP-99]<!--r910000000099-->." + chr(10)).encode("utf-8"))
+    (tmp_path / "profiles").mkdir()
+
+    found = C.check_tags(tmp_path, docs)
+
+    assert any("닻이 없다" in f.message for f in found), [f.message for f in found]
+

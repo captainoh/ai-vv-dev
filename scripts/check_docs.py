@@ -1784,6 +1784,9 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
     #    (2026-08-18 실측 127건). 참조는 이 축만 본다 — 두 번 세지 않기 위해서다.
     home = root / "documents"
     scan_dirs = [docs_dir] if docs_dir.resolve() == home.resolve() else [docs_dir, home]
+    # 🔴 닻은 `documents/` 밖에도 있다 — `WP`(작업 원칙)의 집은 `profiles/` 다(체계 §4.3.2 · v8.92).
+    #    여기 넣지 않으면 그 ID 를 가리키는 참조 «전량» 이 「닻이 없다」로 보고된다.
+    extra_anchor_dirs = [root / "profiles"]
     for f in sorted(docs_dir.rglob("*.md")):
         if f.name == "Tag.md":
             continue
@@ -1809,8 +1812,11 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
             out.append(Finding("D15", places[0].split(":")[0], int(places[0].split(":")[-1]),
                                f"닻 `t{num}` 이 {len(places)}곳에 있다",
                                "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
+    more = [d for d in extra_anchor_dirs if d.is_dir()]
     if len(scan_dirs) > 1 and home.is_dir():
-        for f in sorted(home.rglob("*.md")):
+        more.append(home)
+    for base in more:
+        for f in sorted(base.rglob("*.md")):
             if f.name == "Tag.md":
                 continue
             doc = load(f, root)

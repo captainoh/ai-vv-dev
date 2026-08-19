@@ -185,7 +185,7 @@
   },
   "documents/Works/reform_scope_reversal/work_plan.md": {
     "documents/documentation_system/05_lifecycle.md": "ef34c96aef738a46de456000b5dd3ffa8cfd8e1c9b2e1238c4897ba955b09a25",
-    "documents/documentation_system/00_notation.md": "a786579b187621a0513b0c4f55a11b0afdb92f42c1d006d8ae04203adb0a915c",
+    "documents/documentation_system/00_notation.md": "6606d736faeea66d22663a1572b70676e7ffdbc896540a358f5f4fb84addb777",
     "documents/documentation_system/10_adoption.md": "3842bea155606a624f5512e566836375a547d17d6cc8e48e5b9fdc183e4a091d"
   },
   "documents/Works/rule_monitoring_unit_dissolution/work_plan.md": {
@@ -202,13 +202,13 @@
   },
   "documents/Works/skill_section_sync/work_plan.md": {
     "scripts/gen_tags.py": "a78624d3702991093cee8229d7dbacb328083f3a3f8334e2453412c920311484",
-    "documents/Tag.md": "b0136676171d4fd5c9259edb7e25999a06d629ee550236c16eeee981eb356917",
+    "documents/Tag.md": "68db1503cb38b2655ec03074ad53dfd38d683f6a165e3d8c2b8364fc4df96884",
     "documents/SDD/documentation_system_design.md": "f6834ebbec24a070c5b49cfd09be6a0c2752150dfbcfc0b2a86571d809cbdc39"
   },
   "documents/Works/tag_alias_bulk/work_plan.md": {
     "documents/SDD/documentation_system_design.md": "f6834ebbec24a070c5b49cfd09be6a0c2752150dfbcfc0b2a86571d809cbdc39",
     "documents/documentation_system/04_format.md": "c628c5e75b0090cc016be130d93589e8c3894ae4c763414000516c339fc5b15b",
-    "documents/Tag.md": "b0136676171d4fd5c9259edb7e25999a06d629ee550236c16eeee981eb356917"
+    "documents/Tag.md": "68db1503cb38b2655ec03074ad53dfd38d683f6a165e3d8c2b8364fc4df96884"
   },
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "70062ca3f6c77308256abfc101d27566240002cacdea279ea2512720ac5d5700",

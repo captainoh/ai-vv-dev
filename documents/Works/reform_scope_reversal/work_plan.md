@@ -61,8 +61,9 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | 🟢 체계 §5.4[개편범위]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
-| C | 검사·hook 설명 문구 (조건부) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
-| B·D·E | 대상 선별 · 전면 정리 · 충돌 조정 · 마감 | 여기(이 폴더) |
+| B | 🟢 체계 §0.1[원문자]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| C‑2 | 검사·hook 설명 문구 (조건부) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| C·D·E | 대상 선별 · 전면 정리 · 충돌 조정 · 마감 | 여기(이 폴더) |
 
 **C단은 열리지 않을 수도 있다** — `check_docs.py` 4곳과 `hooks/doc_check_notice.py` 1곳이
 체계 §0.1[원문자]<!--r157026667174--> 을 근거로 인용하는데, 절 번호만 바뀌는지 설명까지 바뀌는지는 A단 뒤에 갈린다.
@@ -105,6 +106,9 @@ grep -rn "손댈 때 함께\|소급하지 않는다\|일괄 치환하지 않는�
 ---
 
 ## 변경이력
+
+- **2026-08-19** — B단 완료. 조율표에서 **B단의 자리를 옮겼다** — 착수 때는 「여기」로 잡았으나
+  실제로는 체계 문서 편집이라 Feature 몫이었다(Phase 116).
 
 - **2026-08-19** — A단 완료. 새 절이 심겼으므로 「변경 대상」을 실제 번호로 좁혔다.
 

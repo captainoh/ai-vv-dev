@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-19 | `v8.87` | [규정이 바뀌면 «그때» 전면 개편한다](Changelog/change_log_2026-08-19_v8.87_reform_scope.md) | `체계 §5.4`(신설) — 개편 범위의 판정 |
 | 2026-08-18 | `v8.86` | [참조의 열쇠를 숨은 번호로, 박제에도 붙인다](Changelog/change_log_2026-08-18_v8.86_ref_hidden_key.md) | `체계 §4.3.2` 참조 표기 · `체계 §5.2.1` 링크 보수의 범위 |
 | 2026-08-18 | `v8.85` | [「Unit Implementation」이라는 옛 이름을 뺐다](Changelog/change_log_2026-08-18_v8.85_unit_naming.md) | `체계 §3.4` · `체계 §3.5` — 제목과 경로 |
 | 2026-08-18 | `v8.84` | [사전이 추적 ID 도 담는다](Changelog/change_log_2026-08-18_v8.84_tag_id_index.md) | `체계 §4.3.2` — 사전이 담는 것 |

@@ -160,7 +160,7 @@ status: reviewed
 | SR-54 | `709669863690` | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 28 |
 | SSOT | `578290112078` | [04_format.md](documentation_system/04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 76 |
 | SyRS규격 | `792946692768` | [03a_chain.md](documentation_system/03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
-| Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 58 |
+| Tag규격 | `813540782699` | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 59 |
 | Task양식 | `498091526149` | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
 | WP-12 | `778184272634` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
 | WP-13 | `152247525682` | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |

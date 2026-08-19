@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 216 | 2026-08-19 | [펜스 안 «가리킴» 의 표기를 정했다](completed_211_240/entry_2026-08-19_fence_reference_notation.md) | — |
 | 215 | 2026-08-19 | [작업 원칙 축약을 기각했다](completed_211_240/entry_2026-08-19_reject_principles_thinning.md) | — |
 | 214 | 2026-08-19 | [짝 문서의 미러 번호를 끊었다](completed_211_240/entry_2026-08-19_twin_names.md) | — |
 | 213 | 2026-08-19 | [부록 A 를 적용 사례만 남기고 줄였다](completed_211_240/entry_2026-08-19_appendix_a_trim.md) | — |

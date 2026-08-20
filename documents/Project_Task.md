@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **Tag 별명 모델 개편** — 접두 폐지·추적 ID 열쇠 제거 | 착수 | [work_task.md](Works/tag_alias_model/work_task.md) |
+| **Tag 별명 모델 개편** — 접두 폐지·추적 ID 열쇠 제거 | Phase 1/9 | [work_task.md](Works/tag_alias_model/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**(체계 §3.13.1[Task양식]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

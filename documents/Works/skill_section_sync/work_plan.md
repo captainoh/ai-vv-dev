@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-18
-status: draft
+status: closed
 source:
   - scripts/gen_tags.py
   - documents/Tag.md

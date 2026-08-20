@@ -198,7 +198,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ```
 
 > **왜 자동화하지 않나 (2026-08-04 결정)** — 세 CLI 의 등록 방식이 서로 달라
-> 배포기가 **CLI 별 분기**를 갖게 되고, 그 분기가 곧 `SR-20`[SR-20]<!--r974458169538--> 이 막은
+> 배포기가 **CLI 별 분기**를 갖게 되고, 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은
 > **「설정 파일 동기화」로 되돌아간다.** 검토안은 「선언 편입」을 권고했으나 채택하지 않았다
 > → [검토안](../Works/mcp_integration/work_plan.md).
 
@@ -225,7 +225,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 
 ---
 
-## 용어 요약표 (`WP-17`[WP-17]<!--r615032407641-->)
+## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

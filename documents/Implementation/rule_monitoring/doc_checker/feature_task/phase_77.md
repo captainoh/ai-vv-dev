@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | 요구 `SR-30`[SR-30]<!--r880583194675-->(문서 규격 검사) |
+| **상위** | 요구 [SR-30]<!--r880583194675-->(문서 규격 검사) |
 | **경위** | 조율형 [`task_item_length_metric`](../../../../Works/task_item_length_metric/work_plan.md) Phase A |
 
 - [x] 🟢 `item_length()` 헬퍼 — 링크를 **표시 텍스트**로 바꾼 뒤 센다

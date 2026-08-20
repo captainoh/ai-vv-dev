@@ -28,7 +28,7 @@ status: closed
 
 | 사고 | 증상 | 막은 방법 |
 |---|---|---|
-| frontmatter | `implements: <!--r…-->]`[SR-50, SR-52[SR-52]<!--r565875248294--> 로 깨졌다 | frontmatter 를 건너뛴다 · 52줄 되돌림 |
+| frontmatter | `implements: [SR-50, SR-52]` 로 깨졌다 | frontmatter 를 건너뛴다 · 52줄 되돌림 |
 | 링크 목적지 | `](Decisions/ADR-DS-0009[ADR-DS-0009]<!--r…-->_x.md)` | `LINK_TARGET` 로 그 구간을 뺀다 · 22곳 복구 |
 
 **둘 다 «기계가 읽는 자리»** 다. 사람이 읽는 본문만 대상이라는 것이 이 도구의 선이다.

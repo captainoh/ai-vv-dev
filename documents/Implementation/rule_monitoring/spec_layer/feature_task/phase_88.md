@@ -10,7 +10,7 @@ status: reviewed
 |------|------|
 | **변경 대상** | `SDD` §10 신설(`08_chain.md`) · §0 이행표 · §7 지도·대응표 · 진입점 `implements` |
 | **계기** | 조율형 [`chain_consistency_check`](../../../../Works/chain_consistency_check/work_plan.md) — **Phase B** |
-| **성격** | `SyRS` `SR-42`[SR-42]<!--r398065835275--> 가 선 «뒤» 에 받는다 |
+| **성격** | `SyRS` [SR-42]<!--r398065835275--> 가 선 «뒤» 에 받는다 |
 | **옛 번호** | Unit 축 `Phase 23` — 2026-08-18 에 자리를 정정했다([경위](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -20,8 +20,8 @@ status: reviewed
 ### 할 것
 
 - [x] `rule_monitoring/08_chain.md` 신설 — `# §10` · 「폴더가 된 문서」 4행 · 변경이력 구역
-- [x] 절 제목에 **`DD-RM-09`[DD-RM-09]<!--r199281884634-->** · `SDD` §0 이행표 · `SDD` §7 지도·대응표
-- [x] 진입점 frontmatter `implements` 에 `SR-42`[SR-42]<!--r398065835275-->
+- [x] 절 제목에 **[DD-RM-09]<!--r199281884634-->** · `SDD` §0 이행표 · `SDD` §7 지도·대응표
+- [x] 진입점 frontmatter `implements` 에 [SR-42]<!--r398065835275-->
 
 ### 요구에 넣지 «않은» 것이 여기 온다
 

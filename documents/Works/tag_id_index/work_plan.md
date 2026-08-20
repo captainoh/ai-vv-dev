@@ -41,7 +41,7 @@ source:
 
 | 독자 | 무엇에 |
 |---|---|
-| 사람 | *"`SR-53`[SR-53]<!--r500305489772--> 이 어디 정의돼 있나"* |
+| 사람 | *"[SR-53]<!--r500305489772--> 이 어디 정의돼 있나"* |
 | `검사 D13`(사슬 대조) | 요구→설계→구현→시험을 되짚을 때 정의처가 필요하다 |
 
 **플러그인은 미래다**(`Project_Task` 예정 73) — 그것이 없어도 **빈 골격이 아니다**([체계 §1.1]<!--r675127520621-->).
@@ -57,7 +57,7 @@ source:
 | 계열 둘이 예외 — `ADR` 은 YAML, `DD` 는 ID 중복 | 예외 없다 |
 
 **얻는 것보다 치르는 것이 크다.** 실측으로 확인했다 — `**[SR-53]**` 은 검사에 안 걸리고
-`]`[**SR-53**[SR-53]<!--r500305489772--> 로 써야 하며, `ADR` 의 frontmatter 에는 HTML 주석을 넣을 수 없다.
+`| **SR-53** |` 로 써야 하며, `ADR` 의 frontmatter 에는 HTML 주석을 넣을 수 없다.
 
 ### 2.3 표 형식은 그대로 쓴다
 
@@ -72,7 +72,7 @@ source:
 
 ### 2.4 `OCD` 는 손대지 않는다
 
-`OC-0004`[OC-0004]<!--r301032638977-->(내 요구가 어디까지 갔나)가 이미 그 운용이다.
+[OC-0004]<!--r301032638977-->(내 요구가 어디까지 갔나)가 이미 그 운용이다.
 **플러그인 운용은 아직 없으므로** 지금 시나리오를 적으면 없는 운용을 적는 것이 된다.
 
 ## 3. 범위
@@ -88,8 +88,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `SyRS` `SR-54`[SR-54]<!--r709669863690--> | 여기(이 폴더) |
-| B | `SDD` `DD-DS-05`[DD-DS-05]<!--r421715615669--> · [체계 §4.3.2]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| A | `SyRS` [SR-54]<!--r709669863690--> | 여기(이 폴더) |
+| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §4.3.2]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C | `gen_tags` — 정의처 넷 · ID 참조 세기 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15` 가 ID 행을 어떻게 보나 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E | 체계 절 Tag **97개** 부여 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |

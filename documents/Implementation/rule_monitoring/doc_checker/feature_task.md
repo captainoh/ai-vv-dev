@@ -9,7 +9,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **계획** | [feature_plan.md](feature_plan.md) |
-| **성격** | 누적 — 기존 줄은 고치지 않는다(`WP-18`[WP-18]<!--r490051484420-->) |
+| **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 6, 13, 38, 43** |
 
 > **옛 `Phase NN` 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.
@@ -70,4 +70,5 @@ status: draft
 | 113 | [`검사 D15` 가 «문서 밖» 닻도 본다 🟢 (2026-08-19)](feature_task/phase_113.md) | 🟢 |
 | 128 | [`E3` 가 앵커를 본다 (코드) 🟢 (2026-08-19)](feature_task/phase_128.md) | 🟢 |
 | 129 | [검사 `D15` 를 새 Tag 규격에 맞췄다 🟢 (2026-08-20)](feature_task/phase_129.md) | 🟢 |
+| 130 | [`D15` 의 「닫히지 않은 대괄호」를 «균형» 으로 잰다 🟢 (2026-08-21)](feature_task/phase_130.md) | 🟢 |
 

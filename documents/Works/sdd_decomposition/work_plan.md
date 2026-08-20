@@ -208,7 +208,7 @@ source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_des
 
 ---
 
-## 용어 요약표 (`WP-17`[WP-17]<!--r615032407641-->)
+## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

@@ -46,7 +46,7 @@ source:
 
 ## 3. 설계 판단 — 정본은 `ADR` 이다
 
-**판단 넷과 버린 대안 둘은 [`ADR-DS-0014`[ADR-DS-0014]<!--r712152315717-->](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다.**
+**판단 넷과 버린 대안 둘은 [[ADR-DS-0014]<!--r712152315717-->](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다.**
 여기 옮겨 적지 않는다 — 한쪽만 고치면 갈라지고, **판단의 정본은 박제 쪽**이다.
 
 | 무엇 | ADR 의 절 |
@@ -59,7 +59,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717--> — 형태를 정한다 | [`Decisions/`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) |
+| A | [ADR-DS-0014]<!--r712152315717--> — 형태를 정한다 | [`Decisions/`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) |
 | B | 규격 — [체계 §4.2.5]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
 | C | 검사 — 계열 확장 · 존재 · 유일성 · 시험 | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md) |
 | D | 실물 14건 | **여기**(이 폴더) |
@@ -85,8 +85,8 @@ source:
 | V2 | 3루트 `check_docs` | 경고가 늘지 않는다 |
 | V3 | **748건** | 🟢 그대로 — 절 참조는 손대지 않는다 |
 | V4 | 존재 검사 | 없는 `DD-RM-99` 를 가리키면 **운다** |
-| V5 | 유일성 | 한 설계 안에서 `DD-RM-04`[DD-RM-04]<!--r782887839036--> 가 둘이면 운다 |
-| V6 | 역추적 | `SR-32`[SR-32]<!--r561898453301--> → `DD-RM-02`[DD-RM-02]<!--r725022693428--> → `doc_checker` **세 칸** |
+| V5 | 유일성 | 한 설계 안에서 [DD-RM-04]<!--r782887839036--> 가 둘이면 운다 |
+| V6 | 역추적 | [SR-32]<!--r561898453301--> → [DD-RM-02]<!--r725022693428--> → `doc_checker` **세 칸** |
 
 **V3 이 안전선이다** — 절 참조를 함께 흔들면 코드 89건이 따라 깨진다.
 
@@ -101,7 +101,7 @@ ADR 1건 · 규격 두 절 · 코드 두 검사 · 절 제목 8곳 · frontmatte
 
 - **2026-08-17 (2차)** — `doc-place` 판정을 밟았다(`hook H7` 환기).
   **조율형 `Works/`** 로 확정 — 자리가 넷이고(ADR · 규격 Phase · 검사 Phase · 실물) 조율표와 양방향 링크를 갖췄다([체계 §3.8.8]<!--r135776853986-->).
-  **그 자리에서 두 벌 하나를 찾았다** — §3 의 판단 표가 `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717--> 와 겹쳐 **한 줄 + 링크**로 줄였다.
+  **그 자리에서 두 벌 하나를 찾았다** — §3 의 판단 표가 [ADR-DS-0014]<!--r712152315717--> 와 겹쳐 **한 줄 + 링크**로 줄였다.
 
 - **2026-08-17** — 신설. 분석·계획은 답변-39.
 

@@ -13,7 +13,7 @@ status: closed
   - 원인: 체계 v7.19 도구형 단서의 **「그 대상」을 좁게** 잡았다.
     「다중 루트 지원」으로 보면 `Works/`, **「검사기·감시 층」으로 보면 `Implementation/`**
   - 증거는 이 폴더에 있다 — 6단계 검사 4종 · 10단계 변경 계약처럼 **검사기를 계속 키워 왔다**
-  - 사슬도 끊겨 있었다: 상위를 `SR-32`[SR-32]<!--r561898453301--> 로 직접 걸어 **`rule_monitoring_design` 을 건너뛰었다**
+  - 사슬도 끊겨 있었다: 상위를 [SR-32]<!--r561898453301--> 로 직접 걸어 **`rule_monitoring_design` 을 건너뛰었다**
 - [x] **계획을 계획서로 옮겼다** — 판단 **8~12** · §5 영향 4행 · **§6.2 9단계**
 - [x] **발견 방식을 실측으로 확인** — `triangle_game` 에서 두 축이 정확히 작동
   - `find -type d -name documents` → 루트 **3개**(`documents`·`backend/documents`·`hosting/documents`)

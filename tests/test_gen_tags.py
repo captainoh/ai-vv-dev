@@ -573,3 +573,71 @@ def test_section_number_inside_code_span_is_updated(tmp_path: Path) -> None:
     assert "`체계 §9.9`[구성]<!--r478213905566-->" in out, out
     assert "<!--" not in out.split("`")[1], out      # span «안» 에는 주석이 없다
 
+# ── 파일 참조 — 경로가 «파생값» 이다 (체계 §4.3.2 · v8.103) ──────────────
+
+FILE_ANCHOR = "[tag_tool_design]<!--t700000000001-->"
+FILE_REF = "<!--r700000000001-->"
+
+
+def test_file_path_is_repaired_from_the_dictionary(tmp_path: Path) -> None:
+    """틀린 경로를 사전이 고친다 — 열쇠가 정본이다."""
+    root = _repo(tmp_path, {
+        "SDD/tool.md": f"# 도구 {FILE_ANCHOR}{NL}",
+        "Works/x/plan.md": f"# 계획{NL}{NL}[tag_tool_design](../../WRONG.md){FILE_REF}{NL}",
+    })
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
+    assert "(../../SDD/tool.md)" in got
+    assert "WRONG" not in got
+
+
+def test_moving_the_file_does_not_touch_the_referrer(tmp_path: Path) -> None:
+    """파일이 움직여도 «가리키는 쪽» 을 손으로 고치지 않는다."""
+    root = _repo(tmp_path, {
+        "SDD/tool.md": f"# 도구 {FILE_ANCHOR}{NL}",
+        "Works/x/plan.md": f"# 계획{NL}{NL}[tag_tool_design](../../SDD/tool.md){FILE_REF}{NL}",
+    })
+    _run(root, "--sync-refs")
+    moved = root / "documents" / "SDD" / "sub"
+    moved.mkdir(parents=True)
+    (root / "documents" / "SDD" / "tool.md").rename(moved / "tool.md")
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
+    assert "(../../SDD/sub/tool.md)" in got
+
+
+def test_section_anchor_is_not_a_file_anchor(tmp_path: Path) -> None:
+    """제목 층이 깊으면 절 닻이다 — 파일 색인에 들어가지 않는다."""
+    root = _repo(tmp_path, {
+        "SDD/tool.md": f"# 도구{NL}{NL}## 2.1 안쪽 {FILE_ANCHOR}{NL}",
+        "Works/x/plan.md": f"# 계획{NL}{NL}[tag_tool_design](../../WRONG.md){FILE_REF}{NL}",
+    })
+    r = _run(root, "--sync-refs")
+    got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
+    assert "WRONG" in got, "절 닻으로 경로를 고치면 안 된다"
+    assert "파일 열쇠" in (r.stdout + r.stderr)
+
+
+def test_path_rewrite_is_idempotent(tmp_path: Path) -> None:
+    """맞는 경로는 다시 쓰지 않는다."""
+    root = _repo(tmp_path, {
+        "SDD/tool.md": f"# 도구 {FILE_ANCHOR}{NL}",
+        "Works/x/plan.md": f"# 계획{NL}{NL}[tag_tool_design](../../SDD/tool.md){FILE_REF}{NL}",
+    })
+    _run(root, "--sync-refs")
+    before = (root / "documents" / "Works" / "x" / "plan.md").read_bytes()
+    r = _run(root, "--sync-refs")
+    after = (root / "documents" / "Works" / "x" / "plan.md").read_bytes()
+    assert before == after
+    assert "이미 맞다" in (r.stdout + r.stderr)
+
+
+def test_plain_section_reference_still_works(tmp_path: Path) -> None:
+    """경로 없는 표기는 그대로다 — 확장이 하위호환이다."""
+    root = _repo(tmp_path, {
+        "documentation_system/spec.md": f"# 규격{NL}{NL}### 3.7 절 {ANCHOR}{NL}",
+        "Works/x/plan.md": f"# 계획{NL}{NL}체계 §9.9{REF}{NL}",
+    })
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
+    assert f"체계 §3.7{REF}" in got

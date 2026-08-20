@@ -178,7 +178,7 @@ status: reviewed
 | SR-60 | `482523573845` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 9 |
 | SSOT | `578290112078` | [04_format.md](04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 78 |
 | SyRS규격 | `792946692768` | [03a_chain.md](03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
-| Tag규격 | `813540782699` | [04_format.md](04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 68 |
+| Tag규격 | `813540782699` | [04_format.md](04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 70 |
 | Task양식 | `498091526149` | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
 | WP-12 | `778184272634` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
 | WP-13 | `152247525682` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
@@ -219,7 +219,7 @@ status: reviewed
 | module진척 | `183608548257` | [03b_non_chain.md](03b_non_chain.md) | 3.14.2 흡수된 module 이 있을 때 — `modul… | 34 |
 | module채택 | `639647583761` | [01_scope.md](01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 16 |
 | status목록 | `497268568364` | [04_format.md](04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 36 |
-| stub규칙 | `591963742349` | [04_format.md](04_format.md) | 4.10 문서 이동 — 원위치에 stub 을 남긴다 | 19 |
+| stub규칙 | `591963742349` | [04_format.md](04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 22 |
 | task3층 | `358220900784` | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
 | type목록 | `227778700382` | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 35 |
 | 가독성 | `441713911741` | [04_format.md](04_format.md) | 4.8 가독성 | 1 |
@@ -236,7 +236,7 @@ status: reviewed
 | 구현계획 | `942332757555` | [03a_chain.md](03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` | [03a_chain.md](03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 3 |
 | 기존규칙공존 | `498434978342` | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
-| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 349 |
+| 기호정의 | `786734686802` | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 350 |
 | 네이밍 | `329403770371` | [04_format.md](04_format.md) | 4.7 네이밍 | 7 |
 | 다섯질문 | `562054827430` | [03_documents.md](03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 16 |
 | 도입검증 | `963246034778` | [10_adoption.md](10_adoption.md) | 10.4 검증 | 3 |

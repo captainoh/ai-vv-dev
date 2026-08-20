@@ -88,6 +88,7 @@ status: draft
 | 130 | [3·4순위 결정 근거를 ADR 로 뗐다 🟢 (2026-08-19)](feature_task/phase_130.md) | 🟢 |
 | 131 | [부록 A 를 적용 사례만 남기고 줄였다 🟢 (2026-08-19)](feature_task/phase_131.md) | 🟢 |
 | 132 | [짝 문서의 미러 번호를 끊었다 🟢 (2026-08-19)](feature_task/phase_132.md) | 🟢 |
+| 133 | [파일 참조도 Tag 로 가리킨다 🟢 (2026-08-20)](feature_task/phase_133.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

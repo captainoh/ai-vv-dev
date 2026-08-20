@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-20 | `v8.103` | [파일 참조도 Tag 로 가리킨다](Changelog/change_log_2026-08-20_v8.103_tag_file_reference.md) | §4.3.2 「파일을 가리킬 때」 신설 · §4.10 「갈래가 둘이다」 신설 및 제목 개정 |
 | 2026-08-19 | `v8.102` | [짝 문서가 절 번호 대신 «이름» 을 쓴다](Changelog/change_log_2026-08-19_v8.102_twin_names_not_numbers.md) | 체계 §3 머리 · `templates.md` 제목 15 · 규칙 참조 19 |
 | 2026-08-19 | `v8.101` | [부록 A 를 A-1·A-5 로 줄였다](Changelog/change_log_2026-08-19_v8.101_appendix_a_trim.md) | 체계 부록 A · `Project_Task` 예정 7 |
 | 2026-08-19 | `v8.100` | [3·4순위 결정 근거를 ADR 로 뗐다](Changelog/change_log_2026-08-19_v8.100_adr_extraction_2.md) | 체계 §3.14.2 · §3.3.1 · `Decisions/README.md` |

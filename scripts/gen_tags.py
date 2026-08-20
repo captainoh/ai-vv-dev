@@ -11,6 +11,7 @@
   여기서 찾는다. 읽을 때는 검색이면 되고, 쓸 때 이 파일이 창구다.
 
 문서에서 읽는 것
+  파일 참조 `[별명](경로)<!--r번호-->` — 경로는 «파생값» 이다(체계 §4.3.2 · v8.103)
   닻   `[별명]<!--tNNNNNNNNNNNN-->`   접두 t · 12자리 이상 · 하이픈 없음
   참조 `[별명]<!--rNNNNNNNNNNNN-->`   접두 r · 같은 번호
   🔴 코드 펜스 안은 «예시» 라 세지 않는다 — 체계 문서가 자기 규격을 예시로 적는다.
@@ -35,8 +36,14 @@ NL = chr(10)
 CR = chr(13)
 
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
-TAG = re.compile(r"\[([^\]\n]{1,30})\]<!--([tr])(\d{12,})-->")
+# 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다(체계 §4.3.2 · v8.103).
+#   이름 있는 그룹을 쓴다: 자리로 세면 경로가 끼어들 때 뒤가 밀린다.
+TAG = re.compile(
+    r"\[(?P<alias>[^\]\n]{1,30})\]"
+    r"(?:\((?P<path>[^)\n]*)\))?"
+    r"<!--(?P<kind>[tr])(?P<num>\d{12,})-->")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
+H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 자리
 
 # 추적 ID 의 «정의처» — 계열마다 모양이 다르다 (체계 §4.3.2 · `SR-54` · `DD-DS-05`).
 #   🔴 언급된 자리가 아니라 «처음 선언된» 자리를 잡는다. 그래서 패턴이 넷이다.
@@ -153,11 +160,15 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
             for i, line in enumerate(lines):
                 for m in TAG.finditer(line):
                     item = {
-                        "alias": m.group(1), "num": m.group(3),
+                        "alias": m["alias"], "num": m["num"],
                         "file": rel,
                         "section": _section_of(lines, i),
+                        # 제목 층 하나에 심으면 «파일 닻» 이다(체계 §4.3.2).
+                        #   절 닻과 «자리» 로 갈린다 — 깊으면 절이다.
+                        "is_file": bool(H1.match(line)),
+                        "path": m["path"],
                     }
-                    (anchors if m.group(2) == "t" else refs).append(item)
+                    (anchors if m["kind"] == "t" else refs).append(item)
     return anchors, refs
 
 
@@ -344,6 +355,40 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
     return by_sec, by_num
 
 
+def file_index(anchors: list[dict]) -> dict:
+    """번호 → 파일 경로. **파일 닻**(제목 층 하나)만 담는다 (체계 §4.3.2 · v8.103).
+
+    절 닻은 담지 않는다 — 절을 가리키는 링크는 파일 «안» 자리까지 말해야 하는데
+    그것은 앵커이고, 체계 §4.3.1 이 앵커를 금지한다.
+    """
+    return {a["num"]: a["file"] for a in anchors if a.get("is_file")}
+
+
+def _relink(line: str, by_file: dict, here: str, dead: list, rel: str) -> list:
+    """한 줄의 «파일 참조» 경로를 사전에서 다시 채운다. 반환은 edits.
+
+    표기는 `[별명](경로)<!--r번호-->` 다 — 경로는 링크 «안», 열쇠는 링크 «밖».
+    열쇠가 정본이고 경로는 파생값이다.
+    🔴 열쇠를 링크 «안» 에 넣지 않는다 — 넣으면 링크가 깨진다.
+    """
+    edits = []
+    for m in TAG.finditer(line):
+        if m["kind"] != "r" or m["path"] is None:
+            continue                      # 절 참조이거나 닻이다
+        want = by_file.get(m["num"])
+        if want is None:
+            what = f"{rel}: 파일 열쇠 {m['num']}"
+            if what not in dead:
+                dead.append(what)
+            continue
+        # 🔴 두 기준을 잇는다 — 사전은 «사전 자리», 링크는 «참조하는 파일 자리» 다.
+        new = posixpath.relpath(want, here) if here else want
+        if new == m["path"]:
+            continue                      # 이미 맞다 — 멱등
+        edits.append((m.start("path"), m.end("path"), new))
+    return edits
+
+
 def _code_spans(line: str) -> list[tuple[int, int]]:
     """인라인 코드 span 구간 — `백틱` 쌍이 만드는 자리.
 
@@ -412,7 +457,8 @@ def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
 
 
 def sync_refs(root: Path, by_sec: dict, by_num: dict,
-              dry: bool = False, by_id: dict | None = None) -> tuple[list[str], list[str]]:
+              dry: bool = False, by_id: dict | None = None,
+              by_file: dict | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
@@ -456,6 +502,11 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               if not live[i] or RECORD_ROW.match(line) or SKIP_MARK in line:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
+              # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §4.3.2 · v8.103).
+              #   `here` 는 그 «참조하는 파일» 이 놓인 폴더다.
+              #   사전이 «비어도» 돈다 — 안 그러면 잘못 걸린 열쇠가 조용히 지나간다.
+              here = posixpath.dirname(rel[len(DOCS) + 1:]) if rel.startswith(DOCS + "/") else ""
+              edits += _relink(line, by_file or {}, here, dead, rel)
               code = _code_spans(line)
               # 🔴 코드 span 안의 «절 번호» 는 고치되 열쇠는 넣지 않는다(v8.96).
               #    표기는 `체계 §3.13.1`[Task양식]<!--r…--> 꼴이다 — 번호는 안, 열쇠는 밖.
@@ -528,10 +579,11 @@ def rename(root: Path, anchors: list[dict]) -> list[str]:
         text = raw.decode("utf-8").replace("\r\n", "\n")
 
         def fix(m: re.Match) -> str:
-            new = want.get(m.group(3))
-            if not new or new == m.group(1):
+            new = want.get(m["num"])
+            if not new or new == m["alias"]:
                 return m.group(0)
-            return f"[{new}]<!--{m.group(2)}{m.group(3)}-->"
+            seg = f"({m['path']})" if m["path"] is not None else ""
+            return f"[{new}]{seg}<!--{m['kind']}{m['num']}-->"
 
         out = TAG.sub(fix, text)
         if out.encode("utf-8") != raw:
@@ -581,7 +633,9 @@ def main() -> int:
     if a.sync_refs or a.check:
         by_id = {d["alias"]: d["num"] for d in ids}
         by_id.update({x["alias"]: x["num"] for x in anchors if ID_KIND.match(x["alias"])})
-        moved, dead = sync_refs(root, by_sec, by_num, dry=a.check, by_id=by_id)
+        by_file = file_index(anchors)
+        moved, dead = sync_refs(root, by_sec, by_num, dry=a.check,
+                                by_id=by_id, by_file=by_file)
         # 🔴 «죽은 열쇠» 와 «사전에 없는 ID» 는 다른 것이다(v8.92).
         #    앞엣것은 결함이다 — 가리키던 원문이 사라졌다.
         #    뒤엣것은 «아직 없는 것» 이다 — 예시 ID · 철회된 요구 · 정의처 없는 설계 항목.

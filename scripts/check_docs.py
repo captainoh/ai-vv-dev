@@ -1785,6 +1785,29 @@ TAG_OK = re.compile(
     r"\[[^\[\]]{1,30}\](?:\([^)\n]*\))?<!--([tr])(\d{12,})-->")
 TAG_BAD = re.compile(
     r"\[[^\[\]]{1,30}\](?:\([^)\n]*\))?<!--([tr])([0-9\-]{1,40})-->")
+
+
+INLINE_SPAN = re.compile(r"`[^`\n]*`")   # 인라인 코드 span — 그 안은 «글자» 다
+
+
+def _unbalanced(s: str) -> bool:
+    """그 줄의 대괄호가 짝을 못 찾는가.
+
+    🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 부분 문법을 예시로 적는다
+       (`](파일.md#앵커)` 처럼). 세면 오탐이 된다(2026-08-21).
+    """
+    s = INLINE_SPAN.sub("", s)
+    d = 0
+    for ch in s:
+        if ch == "[":
+            d += 1
+        elif ch == "]":
+            d -= 1
+            if d < 0:
+                return True
+    return d != 0
+
+
 # 별명에 `[` 가 든 표기 — 규격 밖이다
 TAG_NEST = re.compile(r"\[[^\]\n]*\[[^\]\n]{1,30}\]<!--[tr]\d{12,}-->")
 # 열쇠가 «두 번» 붙은 표기 — 한 자리에 주석이 둘이면 하나는 죽은 글자다
@@ -1822,11 +1845,10 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
             if doc.in_fence[i - 1]:
                 continue
             # 🔴 별명에 `[` 가 든 표기 — 링크를 삼킨다(v8.106)
-            for m in TAG_NEST.finditer(line):
-                # 🔴 링크의 «표시 글자» 안은 정상이다 — `[텍스트[별명]<!--r…-->](경로)`.
-                #    그 자리를 빼지 않으면 오탐이 절반이다(2026-08-20 실측 63/126).
-                if line[m.end():m.end() + 2] == "](":
-                    continue
+            # 🔴 «괄호 균형» 으로 잰다 — 중첩 패턴으로 재면 링크의 표시 글자 안에 든
+            #    정상 표기를 함께 잡는다(2026-08-21 실측 오탐 47/63).
+            #    표기가 있는 줄에서 `[` 가 짝을 못 찾으면 그것이 자국이다.
+            if TAG_OK.search(line) and _unbalanced(line):
                 out.append(Finding("D15", doc.rel, i,
                                    "대괄호가 «닫히지 않은» 채 열쇠가 붙었다",
                                    "여는 `[` 가 짝을 못 찾았다 — 옛 자동 부착이 "

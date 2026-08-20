@@ -41,9 +41,12 @@ source:
 
 ## 3. 다음에 할 것
 
-**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) Phase 8~9** 가 받는다 —
-별명 생성기 · ID 기계 제거와 모드 분리.
-**사전 왕복은 Phase 7 이 끝냈다**(Phase 13).
+**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) Phase 11** 이 받는다 —
+표기 마이그레이션과 접두 제거.
+**Phase 7~9 는 끝났다** — 사전 왕복(13) · 별명 생성기(14) · ID 기계 제거와 모드 분리(15).
+
+> **아직 없는 것**: `--auto-anchor`(원문에 닻 심기) · 접두 제거(`SKILL_REF`·`by_sec`).
+> 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
 

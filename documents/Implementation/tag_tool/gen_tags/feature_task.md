@@ -38,6 +38,7 @@ status: draft
 | 12 | [코드 span 안의 절 번호도 따라간다 🟢 (2026-08-19)](feature_task/phase_12.md) | 🟢 |
 | 13 | [사전이 «사람이 정하는 값» 을 담는다 🟢 (2026-08-20)](feature_task/phase_13.md) | 🟢 |
 | 14 | [별명이 「문서명 + 절」이 된다 🟢 (2026-08-20)](feature_task/phase_14.md) | 🟢 |
+| 15 | [추적 ID 기계를 지우고 추론을 모드로 뺐다 🟢 (2026-08-20)](feature_task/phase_15.md) | 🟢 |
 
 ## Phase 목록
 

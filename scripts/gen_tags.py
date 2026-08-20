@@ -47,41 +47,6 @@ TAG = re.compile(
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
 H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 자리
 
-# 추적 ID 의 «정의처» — 계열마다 모양이 다르다 (체계 §4.3.2 · `SR-54` · `DD-DS-05`).
-#   🔴 언급된 자리가 아니라 «처음 선언된» 자리를 잡는다. 그래서 패턴이 넷이다.
-ID_PATTERNS = (
-    ("표 행",   re.compile(r"^\|\s*\*{0,2}\[?\*{0,2}((?:SR|IT)-\d+)\*{0,2}\]?\*{0,2}\s*\|")),
-    ("제목",    re.compile(r"^#{1,6}\s+((?:OC|MRS)-\d+)\b")),
-    # 🔴 «괄호 안 어디서든» 잡는다 — 실물은 요구 ID 와 병기한다(체계 §4.2.5 · v8.94).
-    #    「여는 괄호 바로 뒤」만 인정하면 병기된 항목이 사전에 못 들어가고,
-    #    사전에 없으면 닻을 심을 목록에도 없어 «빈자리가 스스로를 감춘다»(2026-08-19 실측).
-    ("절 제목", re.compile(r"^#{1,6}\s+.*\([^)\n]*?\b(DD-[A-Z]+-\d+)\b")),
-    ("frontmatter", re.compile(r"^id:\s*(ADR-[A-Z0-9-]*\d)\s*$")),
-    # 🔴 `ADR` 은 frontmatter 에 «주석을 못 넣는다» — 닻은 H1 제목에 심는다(체계 §4.3.2 · v8.92).
-    ("H1 제목", re.compile(r"^#\s+(ADR-[A-Z0-9-]*\d)")),
-    # 작업 원칙 — 번호에 점이 든다(`WP-3.1`). 닻이 심기 전의 «보조» 다.
-    ("원칙 항목", re.compile(r"^\d+\.\s+\*\*(WP-\d+(?:\.\d+)?)")),
-)
-ID_KIND = re.compile(r"^([A-Z]+(?:-[A-Z]+)?)-")
-
-# 계열의 «집» — 정의처는 여기 있다. 다른 자리의 같은 표기는 **인용**이다.
-# 🔴 이것이 없으면 rglob 순서가 정의처를 정한다 — `Implementation/` 이 `SyRS/` 보다
-#    먼저 읽혀 이행 표의 한 줄이 요구의 정의처로 둔갑한다(실측 15건).
-ID_HOME = {
-    "SR": "SyRS/",
-    "IT": "Integration_Test/",
-    "OC": "OCD/",
-    "MRS": "MRS/",
-    "DD": "SDD/",
-    "ADR": "Decisions/",
-    "WP": "../profiles/",          # 작업 원칙 — `documents/` 밖이다(v8.92)
-}
-
-
-def _is_home(kind: str, rel: str) -> bool:
-    """그 자리가 이 계열의 «집» 인가. 집이 정해지지 않은 계열은 어디든 집이다."""
-    part = ID_HOME.get(kind)
-    return True if part is None else part in rel
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
 TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\]<!--[tr]\d{12,}-->")
 
@@ -181,71 +146,6 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     return anchors, refs
 
 
-def scan_ids(root: Path) -> list[dict]:
-    """추적 ID 의 «정의처» 를 모은다 (체계 §4.3.2 · `SR-54`).
-
-    🔴 «닻» 은 심지 않지만 «번호» 는 준다 — 둘은 다른 것이다(체계 §4.3.2).
-       ID 는 그 자체가 유일한 이름이라 원문에 닻을 심지 않는다.
-       그래도 번호가 필요한 이유는 «합류» 다 — subtree 로 문서 루트가 여럿이 되면
-       다른 저장소의 `SR-53` 과 겹칠 수 있고, 그때 둘을 가르는 것이 번호다.
-       대신 계열마다 다른 «선언 모양» 을 여기서 푼다(`DD-DS-05`).
-    🔴 코드 펜스 안은 «예시» 다 — 규격 문서가 자기 ID 를 예시로 적는다.
-    """
-    base = root / DOCS
-    seen: dict[str, dict] = {}
-    for path in sorted(base.rglob("*.md")):
-        if path.name == INDEX:
-            continue
-        raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
-        lines = _live_text(raw).split(NL)
-        for i, line in enumerate(lines):
-            for _, pat in ID_PATTERNS:
-                m = pat.match(line)
-                if not m:
-                    continue
-                ident = m.group(1)
-                rel = path.relative_to(base).as_posix()
-                k = ID_KIND.match(ident)
-                at_home = _is_home(k.group(1).split("-")[0] if k else "", rel)
-                cur = seen.setdefault(ident, {
-                    "alias": ident, "num": "",
-                    "file": rel,
-                    "section": _section_of(lines, i),
-                    "dups": [], "home": at_home,
-                })
-                if at_home and not cur["home"]:
-                    # 집을 뒤늦게 만났다 — 그쪽이 정의처다. 앞서 잡은 것은 인용이었다.
-                    cur.update(file=rel, section=_section_of(lines, i), home=True)
-                    continue
-                if at_home != cur["home"] or rel == cur["file"]:
-                    continue
-                # 🔴 «조용히 버리지» 않는다 — 같은 ID 가 집 안에 둘이면 사전은 한 곳만
-                #    가리키게 되고, 나머지 정의처는 **없는 것처럼** 보인다.
-                if at_home and rel not in cur["dups"]:
-                    cur["dups"].append(rel)
-    for d in seen.values():
-        d.pop("home", None)
-    return sorted(seen.values(), key=lambda x: x["alias"])
-
-
-def count_id_refs(root: Path, ids: list[dict]) -> dict:
-    """ID 는 «평문» 으로 인용된다 — 닻·참조 표기가 없어 글자를 센다."""
-    from collections import Counter
-    base = root / DOCS
-    want = {d["alias"] for d in ids}
-    if not want:
-        return {}
-    pat = re.compile(r"\b(" + "|".join(sorted(map(re.escape, want), key=len, reverse=True)) + r")\b")
-    cnt: Counter = Counter()
-    for path in sorted(base.rglob("*.md")):
-        if path.name == INDEX:
-            continue
-        for m in pat.finditer(path.read_bytes().decode("utf-8")):
-            cnt[m.group(1)] += 1
-    # 정의처 한 번은 «인용» 이 아니다
-    return {k: max(v - 1, 0) for k, v in cnt.items()}
-
-
 # 사전 한 행 — 사람이 쓰는 두 열까지 읽는다(체계 §4.3.2 · v8.105).
 #   `번호` 뒤가 «문서명 · auto» 이고 그 뒤는 기계가 다시 뽑는다.
 DICT_ROW = re.compile(r"\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|")
@@ -308,7 +208,7 @@ def keep_numbers(base: Path, rows: list[dict]) -> None:
 
 
 def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
-          ids: list[dict] | None = None, id_refs: dict | None = None) -> str:
+          ids: list[dict] | None = None) -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 문서명 | auto | 파일 | 절 | 참조 |",
@@ -327,11 +227,7 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
         # 표시 텍스트는 «파일명» 이다 — 경로를 두 번 적으면 줄이 200칸을 넘어
         #   검사 W6 가 그 자리에서 운다(2026-08-18 실측 95줄).
         shown = rel.rsplit("/", 1)[-1]
-        # 🔴 닻이 심긴 ID 는 «열쇠로» 세고, 아직 안 심긴 것만 평문으로 센다(v8.92).
-        #    조건을 계열로만 가르면 닻을 심은 뒤 참조가 «0» 으로 보인다.
         used = cnt.get(a["num"], 0)
-        if not used and ID_KIND.match(a["alias"]):
-            used = (id_refs or {}).get(a["alias"], 0)
         # 🔴 사람이 쓰는 두 열 — 비어 있으면 «비운 채» 둔다. 지어내지 않는다.
         rows.append(f"| {a['alias']} | `{a['num']}` | "
                     f"{a.get('docname', '')} | {a.get('auto', '')} | "
@@ -382,13 +278,11 @@ RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 �
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
 #   절 번호가 «열쇠» 이고 이름은 «파생값» 이다(SR-52 · DD-DS-04).
 #   번호가 죽으면 조회가 실패하고 «그 실패가 곧 결함 신호» 다.
-# 추적 ID 인용 — `SR-53` · `WP-21` · `ADR-DS-0015` (체계 §4.3.2 · v8.92).
-#   🔴 절 참조와 «다른 패턴» 이다 — 저쪽은 `체계 §N` 이 접두이고 이쪽은 ID 자체가 이름이다.
-#   🔴 정의처(`<!--t…-->`)는 손대지 않는다 — 뒤에 오는 주석의 종류로 가른다.
-ID_REF = re.compile(r"(?<![\w\-])((?:SR|IT|OC|MRS|DD|ADR|WP)-[A-Z0-9][A-Z0-9.\-]*[A-Z0-9])")
+# 🔴 추적 ID 인용에 «자동으로» 열쇠를 붙이지 않는다 (ADR-DS-0020 · 2026-08-20).
+#    ID 글자를 조회 열쇠로 삼으면 합류 때 말없이 잘못 묶고 멀쩡한 참조까지 덮어썼다.
+#    ID 는 이제 «수동 별명» 이다 — 닻은 그대로 두고 정의처를 기계가 찾지 않는다.
 SPAN_KEY = re.compile(r"\[[^\]\n]{1,30}\]<!--r(\d{12,})-->")
 LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
-ID_TAIL = re.compile(r"(\[[^\]\n]{1,30}\])?(<!--([tr])(\d{12,})-->)?")
 
 SKILL_REF = re.compile(
     r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)(\[[^\]]{1,30}\])?(<!--r\d{12,}-->)?")
@@ -519,58 +413,12 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
     return out
 
 
-def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
-    """한 줄의 추적 ID 인용에 «이름 + 숨은 번호» 를 붙인다 (체계 §4.3.2 · v8.92).
-
-    🔴 정의처는 손대지 않는다 — 뒤에 `<!--t…-->` 가 오면 그 자리가 원문이다.
-    🔴 닻의 «별명 안» 도 손대지 않는다 — `[SR-53]` 의 대괄호 바로 뒤는 인용이 아니다.
-    🔴 사전에 없는 ID 는 «붙이지 않고» 알린다 — 없는 것을 가리키게 만들면 안 된다.
-    """
-    # 🔴 링크 «목적지» 안은 손대지 않는다 — `](경로)` 안에 열쇠를 넣으면 링크가 깨진다.
-    spans = [(mm.start(), mm.end()) for mm in LINK_TARGET.finditer(line)]
-    spans += _code_spans(line)                        # 인라인 코드 span — 화면에 그대로 보인다
-    out, pos = [], 0
-    for m in ID_REF.finditer(line):
-        if m.start() < pos:
-            continue
-        if any(a <= m.start() < b for a, b in spans):
-            continue                                  # 링크 목적지 · 코드 span
-        if m.start() > 0 and line[m.start() - 1] == "[":
-            continue                                  # 닻·참조의 별명 안이다
-        j = m.end()
-        bold = "**" if line.startswith("**", j) else ""   # `**SR-53**` — 닫는 볼드를 건너뛴다
-        j += len(bold)
-        tail = ID_TAIL.match(line, j)
-        kind = tail.group(3)
-        if kind == "t":
-            continue                                  # 정의처
-        ident = m.group(1)
-        # 🔴 그 줄이 이미 «그 ID 의 닻» 을 갖고 있으면 정의처다 — 참조 열쇠를 붙이지 않는다.
-        #    닻이 줄 «끝» 에 오는 계열(제목형)에서는 바로 뒤만 봐서는 못 가른다(2026-08-19).
-        if f"[{ident}]<!--t" in line:
-            continue
-        if re.fullmatch(r"[A-Z]+(?:-[A-Z]+)?-N+", ident):
-            continue                                  # `SR-NN` — 자리표시자다(규격이 «모양» 을 적는 자리)
-        want_num = by_id.get(ident)
-        if not want_num:
-            # 🔴 «ID 별로 한 번» 만 알린다 — 철회된 요구는 이력 곳곳에 남아
-            #    파일마다 울리면 28건이 되고, 그러면 아무도 안 본다(체계 §6).
-            what = f"사전에 없는 ID {ident} (예: {rel})"
-            if not any(x.startswith(f"사전에 없는 ID {ident} ") for x in dead):
-                dead.append(what)
-            continue
-        want = f"{m.group(1)}{bold}[{m.group(1)}]<!--r{want_num}-->"
-        out.append(line[pos:m.start()])
-        out.append(want)
-        pos = tail.end()
-    out.append(line[pos:])
-    return "".join(out)
-
-
 def sync_refs(root: Path, by_sec: dict, by_num: dict,
-              dry: bool = False, by_id: dict | None = None,
+              dry: bool = False,
               by_file: dict | None = None,
-              by_alias: dict | None = None) -> tuple[list[str], list[str]]:
+              by_alias: dict | None = None,
+              infer: bool = False,
+              cands: list | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
@@ -639,23 +487,31 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   sec, name, tag = m.group(2), m.group(3), m.group(4)
                   if tag:
                       key = tag[len("<!--r"):-len("-->")]
-                      found = by_num.get(key)
+                      found_hit = by_num.get(key)
                       what = f"{rel}: 숨은 번호 {key}"
                   else:
-                      pair = by_sec.get(sec)     # 마이그레이션 — 절 번호로 한 번만
-                      # 🔴 닻이 없는 절은 «대상이 아니다» — 조용히 건너뛴다.
-                      #    폐기 번호(체계 §8·§9)가 53건 있고 고칠 수 없다.
-                      #    울리면 매 실행이 실패하고 체계 §6 의 경보 피로가 된다.
+                      # 🔴 열쇠가 «없다» — 절 번호로 닻을 고르는 «추론» 이다(`DD-TT-04`).
+                      #    겹칠 수 있는 값으로 고르므로 틀릴 수 있다 —
+                      #    기본에서는 «후보로만» 모으고 붙이지 않는다.
+                      pair = by_sec.get(sec)
+                      # 닻이 없는 절은 대상이 아니다 — 폐기 번호가 53건 있고 고칠 수 없다.
+                      #   울리면 매 실행이 실패하고 체계 §6 의 경보 피로가 된다.
                       if not pair:
                           continue
-                      found, key = (sec, pair[1]), pair[0]
+                      if cands is not None:
+                          cands.append((rel, i + 1, m.group(0),
+                                        f"{m.group(1)}{sec}[{pair[1]}]<!--r{pair[0]}-->"))
+                      if not infer:
+                          continue
+                      hit_sec, key = (sec, pair[1]), pair[0]
                       what = ""
-                  if not found:
+                  target = hit_sec if tag is None else found_hit
+                  if not target:
                       # 열쇠는 «있는데» 사전에 없다 — 그 절이 사라졌다는 뜻이다
                       if what and what not in dead:
                           dead.append(what)
                       continue
-                  want = f"{m.group(1)}{found[0]}[{found[1]}]<!--r{key}-->"
+                  want = f"{m.group(1)}{target[0]}[{target[1]}]<!--r{key}-->"
                   if m.group(0) == want:
                       continue                  # 이미 맞다 — 멱등
                   edits.append((m.start(), m.end(), want))
@@ -666,11 +522,6 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   edits += _realias(line, by_alias, taken)
               for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
-              if by_id:                                # 추적 ID 인용 — 절 참조와 따로 본다
-                  keyed = _key_ids(line, by_id, dead, rel)
-                  if keyed != line:
-                      line = keyed
-                      edits = edits or [(0, 0, "")]    # 바뀐 것을 아래가 알게 한다
               if edits:
                   lines[i] = line
                   hit = True
@@ -718,6 +569,12 @@ def main() -> int:
                     help="documents/·skills/·profiles/·directives/ 의 절 참조를 사전에 맞춘다")
     ap.add_argument("--rename", action="store_true",
                     help="Tag.md 의 별명을 전 문서에 반영한다")
+    # 🔴 «추론» 은 기본에서 뺀다(`DD-TT-04`) — 조회는 열쇠로 대상이 확정되지만
+    #    추론은 겹칠 수 있는 값으로 고르므로 틀릴 수 있다.
+    ap.add_argument("--auto-key", action="store_true",
+                    help="열쇠 «없는» 절 참조에 열쇠를 붙인다(추론 — 기본에서는 안 한다)")
+    ap.add_argument("--suggest-refs", action="store_true", dest="suggest",
+                    help="붙일 «후보» 만 낸다 — 쓰지 않는다(파일 · 줄 · 제안 표기)")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
     root = Path(a.root).resolve()
@@ -727,16 +584,10 @@ def main() -> int:
         return 0
 
     anchors, refs = scan(root)
-    ids = scan_ids(root)
-    # 🔴 «닻 우선» — 닻이 심긴 ID 는 선언 모양으로 «다시» 담지 않는다(체계 §4.3.2 · v8.92).
-    #    두 갈래가 같은 ID 를 담으면 사전에 행이 둘 생기고, 참조 수도 갈라진다.
-    #    선언 모양은 «아직 닻이 없는» 것을 위한 보조로 남는다.
-    planted = {a["alias"] for a in anchors}
-    ids = [d for d in ids if d["alias"] not in planted]
+    # 추적 ID 는 «수동 별명» 이다 — 선언 모양을 따로 훑지 않는다(ADR-DS-0020).
+    ids: list[dict] = []
     known = read_dict(base)
-    apply_dict(anchors, known)          # 절 닻 — 사람이 쓴 두 열을 얹는다
-    apply_dict(ids, known)              # 아직 닻이 없는 ID 도 같게 다룬다
-    id_refs = count_id_refs(root, ids)
+    apply_dict(anchors, known)          # 사람이 쓴 두 열을 얹는다
 
     if a.rename:
         changed = rename(root, anchors)
@@ -753,24 +604,26 @@ def main() -> int:
     for item in alias_notes:
         print(f"[gen_tags] 알림: {item}", file=sys.stderr)
     by_sec, by_num = section_index(anchors)
-    if a.sync_refs or a.check:
-        by_id = {d["alias"]: d["num"] for d in ids}
-        by_id.update({x["alias"]: x["num"] for x in anchors if ID_KIND.match(x["alias"])})
+    if a.sync_refs or a.check or a.suggest:
         by_file = file_index(anchors)
-        moved, dead = sync_refs(root, by_sec, by_num, dry=a.check,
-                                by_id=by_id, by_file=by_file,
-                                by_alias=alias_index(anchors))
-        # 🔴 «죽은 열쇠» 와 «사전에 없는 ID» 는 다른 것이다(v8.92).
-        #    앞엣것은 결함이다 — 가리키던 원문이 사라졌다.
-        #    뒤엣것은 «아직 없는 것» 이다 — 예시 ID · 철회된 요구 · 정의처 없는 설계 항목.
-        #    뒤엣것으로 exit 1 을 내면 예시를 적은 규격 문서 때문에 축이 영영 붉어진다(체계 §6).
-        unknown = [x for x in dead if x.startswith("사전에 없는 ID")]
-        dead = [x for x in dead if x not in unknown]
-        for item in unknown:
-            print(f"[gen_tags] 알림: {item}", file=sys.stderr)
-        if unknown:
-            print("  예시·철회면 그대로 두고, 정의처가 있어야 할 것이면 그것부터 만든다",
+        cands: list = []
+        moved, dead = sync_refs(root, by_sec, by_num,
+                                dry=a.check or a.suggest,
+                                by_file=by_file,
+                                by_alias=alias_index(anchors),
+                                infer=a.auto_key, cands=cands)
+        if a.suggest:
+            # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
+            for rel, ln, before, after in cands:
+                print(f"{rel}\t{ln}\t{before}\t{after}")
+            print(f"[gen_tags] 후보 {len(cands)}건 — 판별은 사람·AI 가 한다",
                   file=sys.stderr)
+            return 0
+        # «아직 없는 것» 은 알림이고 «죽은 열쇠» 는 결함이다 — 앞엣것으로 축을 붉히지 않는다.
+        soft = [x for x in dead if x.startswith("문서명이 비었다")]
+        dead = [x for x in dead if x not in soft]
+        for item in soft:
+            print(f"[gen_tags] 알림: {item}", file=sys.stderr)
         for item in dead:
             print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)
         if dead:
@@ -797,13 +650,6 @@ def main() -> int:
         print("[gen_tags] Tag 를 쓰지 않는 저장소다 — 사전을 만들지 않는다")
         return 0
 
-    clash = [d for d in ids if d.get("dups")]
-    if clash:
-        for d in clash:
-            where = " · ".join([d["file"]] + d["dups"])
-            print(f"[gen_tags] ID 가 두 곳 이상에서 정의됐다: {d['alias']} ← {where}",
-                  file=sys.stderr)
-        print("  정의처는 하나여야 한다 — 사전은 첫 자리만 담는다", file=sys.stderr)
 
     stale, wrote = [], []
     for idx in dicts:
@@ -812,7 +658,7 @@ def main() -> int:
         keep = re.search(r"^updated: (\S+)", prev.decode("utf-8"), re.M) if prev else None
         date = a.date or (keep.group(1) if keep else "2026-08-18")
         here = idx.parent.relative_to(base).as_posix()
-        new = build(anchors, refs, date, here, ids, id_refs).encode("utf-8")
+        new = build(anchors, refs, date, here, ids).encode("utf-8")
         if new == prev:
             continue
         rel = idx.relative_to(root).as_posix()
@@ -828,8 +674,6 @@ def main() -> int:
         for rel in stale:
             print(f"[gen_tags] 사전이 실물과 어긋난다: {rel}")
         print("  --check 없이 다시 실행할 것")
-        return 1
-    if clash:
         return 1
     if wrote:
         for rel in wrote:

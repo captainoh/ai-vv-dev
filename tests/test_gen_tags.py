@@ -20,6 +20,10 @@ ANCHOR = "[구성]<!--t478213905566-->"
 REF = "[구성]<!--r478213905566-->"
 EMPTY = "아직 심은 Tag 가 없다"
 
+# 🔴 «열쇠 없는» 참조에 붙이는 것은 «추론» 이라 기본에서 빠졌다(`DD-TT-04` · 2026-08-20).
+#    그것을 재는 시험은 `--auto-key` 를 함께 준다.
+SEC = "## 3.7.3 작업 문서 3종 [구성]<!--t478213905566-->"
+
 
 def _repo(tmp: Path, files: dict[str, str]) -> Path:
     docs = tmp / "documents"
@@ -196,101 +200,6 @@ def test_top_dictionary_is_made_even_if_only_a_nested_one_exists(tmp_path: Path)
     assert _dict_of(root).exists()
 
 
-def test_tracking_ids_are_collected(tmp_path: Path) -> None:
-    """추적 ID 의 «정의처» 를 계열마다 다른 모양에서 뽑는다 (SR-54)."""
-    root = _repo(tmp_path, {
-        "SyRS/SyRS.md": "# 요구\n\n## 1. 기능\n\n| **SR-99** | 무엇 | 검증 |\n",
-        "OCD/OCD.md": "# 운용\n\n### OC-0009 · 어떤 시나리오\n",
-        "SDD/x_design.md": "# 설계\n\n## 2. 어떤 절 (DD-XX-07)\n",
-        "Decisions/ADR-9999_x.md": "---\ntype: decision\nid: ADR-9999\nstatus: accepted\n---\n\n# ADR\n",
-    })
-    _run(root)
-    out = _dict_of(root).read_text(encoding="utf-8")
-    for ident in ("SR-99", "OC-0009", "DD-XX-07", "ADR-9999"):
-        assert ident in out, ident
-
-
-def test_ids_have_no_anchor_in_the_document(tmp_path: Path) -> None:
-    """닻을 심지 않는다 — ID 는 그 자체가 유일한 이름이다."""
-    root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| **SR-99** | 무엇 | 검증 |\n"})
-    _run(root)
-    assert "<!--t" not in (root / "documents" / "SyRS" / "SyRS.md").read_text(encoding="utf-8")
-
-
-def test_id_numbers_are_stable_across_runs(tmp_path: Path) -> None:
-    """번호를 매번 새로 뽑으면 사전이 매번 바뀐다."""
-    root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| **SR-99** | 무엇 | 검증 |\n"})
-    _run(root)
-    first = _dict_of(root).read_text(encoding="utf-8")
-    _run(root)
-    assert _dict_of(root).read_text(encoding="utf-8") == first
-
-
-def test_id_reference_count_excludes_the_definition(tmp_path: Path) -> None:
-    """정의처 한 번은 «인용» 이 아니다."""
-    root = _repo(tmp_path, {
-        "SyRS/SyRS.md": "# 요구\n\n| **SR-99** | 무엇 | 검증 |\n",
-        "b.md": "# 다른 문서\n\nSR-99 를 두 번 — SR-99\n",
-    })
-    _run(root)
-    row = [l for l in _dict_of(root).read_text(encoding="utf-8").split("\n") if l.startswith("| SR-99 ")][0]
-    assert row.rstrip().endswith("| 2 |")
-
-
-def test_withdrawn_id_is_not_collected(tmp_path: Path) -> None:
-    """취소선으로 철회한 요구는 정의처가 아니다."""
-    root = _repo(tmp_path, {"SyRS/SyRS.md": "# 요구\n\n| ~~`SR-98`~~ | 철회 | — |\n"})
-    _run(root)
-    assert not _dict_of(root).exists()
-
-
-ID_ROW = "| **SR-99** | 이런 요구 |"
-
-
-def test_duplicate_id_definition_is_reported(tmp_path: Path) -> None:
-    """같은 ID 가 두 곳에서 정의되면 «조용히» 버리지 않는다.
-
-    🔴 사전은 첫 자리만 담는다 — 경고가 없으면 나머지 정의처가
-       **없는 것처럼** 보인다. 사전이 틀리는 것보다 조용한 것이 더 위험하다.
-    """
-    doc = "## 1. 요구" + NL + NL + ID_ROW + NL
-    root = _repo(tmp_path, {"SyRS/a.md": doc, "SyRS/b.md": doc})
-    r = _run(root)
-    assert r.returncode == 1
-    assert "SR-99" in r.stderr
-    assert "SyRS/a.md" in r.stderr and "SyRS/b.md" in r.stderr
-
-
-def test_single_id_definition_is_quiet(tmp_path: Path) -> None:
-    """정의처가 하나면 아무 말도 하지 않는다 — 경보 피로를 만들지 않는다."""
-    root = _repo(tmp_path, {"SyRS/a.md": "## 1. 요구" + NL + NL + ID_ROW + NL})
-    r = _run(root)
-    assert r.returncode == 0
-    assert "두 곳" not in r.stderr
-
-
-def test_citation_outside_the_home_is_not_the_definition(tmp_path: Path) -> None:
-    """이행 표의 인용을 정의처로 삼지 않는다 — 계열마다 «집» 이 있다.
-
-    🔴 집이 없으면 rglob 순서가 정의처를 정한다 — `Implementation/` 이 `SyRS/` 보다
-       먼저 읽혀 인용이 정의로 둔갑한다(실측 15건).
-    """
-    row = "| **SR-99** | 이런 요구 |"
-    root = _repo(tmp_path, {
-        "Implementation/x/feature_plan.md": "## 1. 이 층이 이행하는 요구" + NL + NL + row + NL,
-        "SyRS/SyRS.md": "## 2. 품질 요구" + NL + NL + row + NL,
-    })
-    r = _run(root)
-    assert r.returncode == 0, r.stderr
-    line = [l for l in _dict_of(root).read_text(encoding="utf-8").split(NL)
-            if l.startswith("| SR-99 ")][0]
-    assert "SyRS.md" in line and "feature_plan" not in line
-    assert "품질 요구" in line
-
-
-SEC = "## 3.7.3 작업 문서 3종 [구성]<!--t478213905566-->"
-
-
 def _with_skill(tmp: Path, skill_body: str) -> Path:
     """체계 문서 하나와 `skills/` 하나를 갖춘 저장소."""
     root = _repo(tmp, {"documentation_system/03b.md": SEC + "\n"})
@@ -307,7 +216,7 @@ def _skill_text(root: Path) -> str:
 def test_name_is_added_when_missing(tmp_path: Path) -> None:
     """이름이 없으면 붙인다 — 절 번호가 열쇠이고 이름은 파생값이다."""
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)\n")
-    r = _run(root, "--sync-skills")
+    r = _run(root, "--sync-skills", "--auto-key")
     assert r.returncode == 0, r.stderr
     assert "체계 §3.7.3[구성]<!--r478213905566-->" in _skill_text(root)
 
@@ -315,7 +224,7 @@ def test_name_is_added_when_missing(tmp_path: Path) -> None:
 def test_wrong_name_is_corrected(tmp_path: Path) -> None:
     """이름이 틀리면 고친다 — 사전이 정본이다."""
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3[옛이름])\n")
-    _run(root, "--sync-skills")
+    _run(root, "--sync-skills", "--auto-key")
     t = _skill_text(root)
     assert "체계 §3.7.3[구성]<!--r478213905566-->" in t and "옛이름" not in t
 
@@ -323,7 +232,7 @@ def test_wrong_name_is_corrected(tmp_path: Path) -> None:
 def test_sync_is_idempotent(tmp_path: Path) -> None:
     """🔴 이미 맞으면 «안 건드린다» — 이 시험이 없으면 매번 다시 쓰는 구현도 통과한다."""
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3[구성]<!--r478213905566-->)\n")
-    r = _run(root, "--sync-skills")
+    r = _run(root, "--sync-skills", "--auto-key")
     assert "이미 맞다" in r.stdout
     assert _run(root, "--check").returncode == 0
 
@@ -399,7 +308,7 @@ def test_documents_are_synced_too(tmp_path: Path) -> None:
     """`documents/` 의 참조도 대상이다 — 박제·갱신형을 가리지 않는다(2026-08-18 사용자 결정)."""
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n",
                             "Works/w/walkthrough.md": "본다 (체계 §3.7.3)\n"})
-    _run(root, "--sync-refs")
+    _run(root, "--sync-refs", "--auto-key")
     t = (root / "documents" / "Works" / "w" / "walkthrough.md").read_text(encoding="utf-8")
     assert "체계 §3.7.3[구성]<!--r478213905566-->" in t, t
 
@@ -418,7 +327,7 @@ def test_profiles_and_directives_are_synced(tmp_path: Path) -> None:
     (root / "directives" / "common.md").write_bytes(
         ("자세한 것은 체계 §3.7.3 이다." + NL).encode("utf-8"))
 
-    _run(root, "--sync-refs")
+    _run(root, "--sync-refs", "--auto-key")
 
     want = "체계 §3.7.3[구성]<!--r478213905566-->"
     tpl = (root / "profiles" / "workspace" / "CLAUDE.template.md").read_text(encoding="utf-8")
@@ -452,7 +361,7 @@ def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
     (root / "profiles").mkdir()
     (root / "profiles" / "mixed.md").write_bytes(body.encode("utf-8"))
 
-    _run(root, "--sync-refs")
+    _run(root, "--sync-refs", "--auto-key")
 
     out = (root / "profiles" / "mixed.md").read_text(encoding="utf-8").split(NL)
     assert out[0].endswith("<!--tag:skip-->") and "[구성]" not in out[0], out[0]
@@ -487,78 +396,6 @@ def test_anchor_wins_over_declaration_shape(tmp_path: Path) -> None:
     _run(root)
     d = _dict_of(root).read_text(encoding="utf-8")
     assert d.count("| SR-53 |") == 1, d
-
-
-def test_adr_is_found_by_its_heading(tmp_path: Path) -> None:
-    """`ADR` 은 frontmatter 에 주석을 못 넣는다 — 정의처를 **H1 제목**에서도 읽는다(v8.92)."""
-    body = ("---" + NL + "type: decision" + NL + "id: ADR-0099" + NL + "---" + NL + NL
-            + "# ADR-0099 · 무엇을 정했나" + NL)
-    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "Decisions/0099_x.md": body})
-    _run(root)
-    d = _dict_of(root).read_text(encoding="utf-8")
-    assert d.count("| ADR-0099 |") == 1, d
-
-
-ID_DEF = "| **SR-53**[SR-53]<!--t500305489772--> | 다중 사전을 처리한다 |"
-
-
-def test_id_citation_gets_a_key(tmp_path: Path) -> None:
-    """🔴 추적 ID 인용에도 열쇠를 붙인다(2026-08-19 결정 · 체계 §4.3.2).
-
-    근거는 «합류» 다 — 다른 저장소의 같은 ID 와 겹칠 때 번호가 둘을 가른다.
-    세 형태(백틱 · 평문 · 볼드)를 함께 잰다 — 하나만 되면 나머지가 조용히 남는다.
-    """
-    body = "SR-53 과 **SR-53** 를 본다. `SR-53` 은 코드 span 이라 손대지 않는다." + NL
-    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "SyRS/SyRS.md": ID_DEF + NL, "a.md": body})
-    _run(root, "--sync-refs")
-    out = (root / "documents" / "a.md").read_text(encoding="utf-8")
-    assert out.count("[SR-53]<!--r500305489772-->") == 2, out
-    assert "**SR-53**[SR-53]<!--r500305489772-->" in out, out
-    # 🔴 코드 span 안은 «화면에 그대로 보인다» — 열쇠를 넣지 않는다(2026-08-19)
-    assert "`SR-53`" in out and "`SR-53[" not in out, out
-
-
-def test_id_definition_site_is_untouched(tmp_path: Path) -> None:
-    """🔴 정의처는 손대지 않는다 — 뒤에 `<!--t…-->` 가 오면 그 자리가 원문이다."""
-    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "SyRS/SyRS.md": ID_DEF + NL})
-    _run(root, "--sync-refs")
-    kept = (root / "documents" / "SyRS" / "SyRS.md").read_text(encoding="utf-8")
-    assert kept.strip() == ID_DEF, kept
-
-
-def test_unknown_id_is_not_keyed(tmp_path: Path) -> None:
-    """사전에 없는 ID 는 «붙이지 않는다» — 없는 것을 가리키게 만들면 안 된다."""
-    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "SyRS/SyRS.md": ID_DEF + NL, "a.md": "없는 것 SR-99 다." + NL})
-    _run(root, "--sync-refs")
-    out = (root / "documents" / "a.md").read_text(encoding="utf-8")
-    assert out.strip() == "없는 것 SR-99 다.", out
-
-
-def test_design_id_beside_a_requirement_id(tmp_path: Path) -> None:
-    """🔴 설계 항목은 요구 ID 와 «병기» 된다 — 괄호 안 어디서든 잡는다(체계 §4.2.5 · v8.94).
-
-    「여는 괄호 바로 뒤」만 인정하던 시절 `DD-RM-03`·`DD-RM-04` 가 사전에 못 들어갔고,
-    사전에 없으니 닻을 심을 목록에도 없어 **빈자리가 스스로를 감췄다**.
-    """
-    head = "### 3.9 hook `H8` — 마감 시점 (`SR-32` · DD-RM-04)"
-    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "SDD/rule_monitoring/03c.md": head + NL})
-    _run(root)
-    d = _dict_of(root).read_text(encoding="utf-8")
-    assert "| DD-RM-04 |" in d, d
-
-
-def test_design_id_in_body_is_not_a_definition(tmp_path: Path) -> None:
-    """대조군 — 본문의 `(DD-RM-04)` 는 인용이다. 절 제목에서만 거둔다."""
-    root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "SDD/rule_monitoring/03c.md": "본문에 (DD-RM-04) 가 있다." + NL})
-    _run(root)
-    d = _dict_of(root).read_text(encoding="utf-8")
-    assert "| DD-RM-04 |" not in d, d
 
 
 def test_section_number_inside_code_span_is_updated(tmp_path: Path) -> None:
@@ -788,3 +625,66 @@ def test_nested_brackets_are_not_swallowed(tmp_path: Path) -> None:
     got = (root / "documents" / "b.md").read_text(encoding="utf-8")
     assert "](a.md)" in got, f"링크가 깨졌다: {got}"
     assert got.count("[") == got.count("]"), f"대괄호가 안 맞는다: {got}"
+
+
+# ── 추적 ID 는 «수동 별명» 이다 (ADR-DS-0020 · 2026-08-20) ──────────────
+
+ID_ANCHOR_ROW = "| **SR-53**[SR-53]<!--t500305489772--> | 다중 사전을 처리한다 |"
+
+
+def test_plain_id_citation_gets_no_key(tmp_path: Path) -> None:
+    """평문 ID 인용에 열쇠를 «자동으로» 붙이지 않는다.
+
+    ID 글자를 조회 열쇠로 삼으면 합류 때 말없이 잘못 묶고
+    멀쩡한 참조까지 덮어썼다 — 그래서 그 갈래를 통째로 지웠다.
+    """
+    root = _repo(tmp_path, {
+        "SyRS/SyRS.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}",
+        "b.md": f"# 다른 문서{NL}{NL}자세한 것은 SR-53 이 갖는다.{NL}",
+    })
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "b.md").read_text(encoding="utf-8")
+    assert "SR-53 이 갖는다" in got, f"열쇠를 붙였다: {got}"
+    assert "<!--r500305489772-->" not in got
+
+
+def test_existing_id_reference_is_preserved(tmp_path: Path) -> None:
+    """이미 열쇠가 붙은 ID 참조는 «그대로» 유지된다 — 별명이 ID 자체다."""
+    ref = "[SR-53]<!--r500305489772-->"
+    root = _repo(tmp_path, {
+        "SyRS/SyRS.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}",
+        "b.md": f"# 다른 문서{NL}{NL}보라 — {ref} 다.{NL}",
+    })
+    _run(root, "--sync-refs")
+    assert ref in (root / "documents" / "b.md").read_text(encoding="utf-8")
+
+
+def test_id_anchor_is_still_collected(tmp_path: Path) -> None:
+    """ID 의 «닻» 은 그대로 사전에 든다 — 지운 것은 «선언 모양 탐색» 이다."""
+    root = _repo(tmp_path, {"SyRS/SyRS.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}"})
+    _run(root)
+    assert "SR-53" in _dict_of(root).read_text(encoding="utf-8")
+
+
+# ── 추론과 조회를 가른다 (DD-TT-04 · 2026-08-20) ───────────────────────
+
+def test_default_does_not_infer(tmp_path: Path) -> None:
+    """기본은 «조회» 만 한다 — 열쇠 없는 참조에 아무것도 붙이지 않는다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)" + NL)
+    _run(root, "--sync-refs")
+    assert "<!--r" not in _skill_text(root), "기본이 추론했다"
+
+
+def test_suggest_lists_candidates_without_writing(tmp_path: Path) -> None:
+    """후보만 내고 쓰지 않는다 — 판별은 사람·AI 가 한다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)" + NL)
+    r = _run(root, "--suggest-refs")
+    assert "skills/x/SKILL.md" in r.stdout and "	" in r.stdout
+    assert "<!--r" not in _skill_text(root), "후보만 낸다면서 썼다"
+
+
+def test_auto_key_opts_into_inference(tmp_path: Path) -> None:
+    """모드를 켜야 붙인다."""
+    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)" + NL)
+    _run(root, "--sync-refs", "--auto-key")
+    assert "체계 §3.7.3[구성]<!--r478213905566-->" in _skill_text(root)

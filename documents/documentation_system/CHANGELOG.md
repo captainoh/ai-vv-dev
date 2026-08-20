@@ -25,6 +25,8 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-20 | `v8.105` | [별명이 문서명을 담고 접두를 뗀다](Changelog/change_log_2026-08-20_v8.105_alias_carries_prefix.md) | §4.3.2 「별명이 문서명 + 절을 담는다」·「사전은 사람이 정하는 값을 담는다」 신설 · 표기 표 참조 행 |
+| 2026-08-20 | `v8.104` | [자리도 본보기가 된다](Changelog/change_log_2026-08-20_v8.104_place_as_example.md) | §5.4 「자리도 본보기가 된다」 신설 |
 | 2026-08-20 | `v8.103` | [파일 참조도 Tag 로 가리킨다](Changelog/change_log_2026-08-20_v8.103_tag_file_reference.md) | §4.3.2 「파일을 가리킬 때」 신설 · §4.10 「갈래가 둘이다」 신설 및 제목 개정 |
 | 2026-08-19 | `v8.102` | [짝 문서가 절 번호 대신 «이름» 을 쓴다](Changelog/change_log_2026-08-19_v8.102_twin_names_not_numbers.md) | 체계 §3 머리 · `templates.md` 제목 15 · 규칙 참조 19 |
 | 2026-08-19 | `v8.101` | [부록 A 를 A-1·A-5 로 줄였다](Changelog/change_log_2026-08-19_v8.101_appendix_a_trim.md) | 체계 부록 A · `Project_Task` 예정 7 |

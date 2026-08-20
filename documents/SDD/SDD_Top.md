@@ -1,6 +1,6 @@
 ---
 type: sdd_top
-updated: 2026-08-09
+updated: 2026-08-20
 status: draft
 source:
   - documents/SDD/typed_manifest_design.md
@@ -50,6 +50,7 @@ source:
 | [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](rule_monitoring_design.md) | 규칙을 **지키게** 하는 검사·hook |
 | [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md) | 되풀이 절차를 **skill 로** |
 | [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](documentation_system_design.md) §4 | 문서 **작성규칙** 자체 |
+| [tag_tool_design](tag_tool_design.md) | [`tag_tool/`](tag_tool_design.md) | Tag 표기를 **읽고 맞추는** 도구 |
 
 **둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
 
@@ -71,7 +72,8 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 | typed_manifest_design | `SR-01`[SR-01]<!--r510676956053-->~`SR-09`[SR-09]<!--r950549017240-->·`SR-13`[SR-13]<!--r848351712714-->~`SR-16`[SR-16]<!--r450574559537-->(배포·적용) · `SR-20`[SR-20]<!--r974458169538-->~`SR-26`[SR-26]<!--r363013313210-->·`SR-29`[SR-29]<!--r499982228672-->(boundary)<br>🔴 **`SR-10`[SR-10]<!--r837442057675-->~`SR-12`[SR-12]<!--r581489737230--> 는 절이 없다** — 그 설계 §0.1 이행표가 **「미충족」**으로 적는다(2026-08-17 정정) |
 | rule_monitoring_design | `SR-30`[SR-30]<!--r880583194675-->~`SR-34`[SR-34]<!--r548586679669-->·`SR-37`[SR-37]<!--r955597073367-->~`SR-41`[SR-41]<!--r659844952337--> · **`SR-17`[SR-17]<!--r752303719889-->**(회귀 점검) · `SR-27`[SR-27]<!--r239583953602-->·`SR-28`[SR-28]<!--r760533883870-->(boundary) |
 | skill_layer_design | `SR-36`[SR-36]<!--r819939602229--> · `SR-01`[SR-01]<!--r510676956053-->·`SR-02`[SR-02]<!--r606710443839-->(배포 면) · **`SR-32`[SR-32]<!--r561898453301-->(감시 면)** · **`SR-10`[SR-10]<!--r837442057675-->** |
-| documentation_system_design | `SR-50`[SR-50]<!--r685513327852-->·`SR-52`[SR-52]<!--r565875248294-->·**`SR-53`[SR-53]<!--r500305489772-->**·**`SR-54`[SR-54]<!--r709669863690-->** · `SR-51`[SR-51]<!--r596892647678-->(boundary) |
+| documentation_system_design | `SR-50`[SR-50]<!--r685513327852-->·`SR-52`[SR-52]<!--r565875248294-->·**`SR-53`[SR-53]<!--r500305489772-->**·**`SR-55`[SR-55]<!--r788271081410-->~`SR-60`[SR-60]<!--r482523573845-->** · `SR-51`[SR-51]<!--r596892647678-->(boundary)<br>~~`SR-54`~~[SR-54]<!--r709669863690--> 는 **2026-08-20 철회** |
+| **tag_tool_design** | **`SR-53`[SR-53]<!--r500305489772-->·`SR-55`[SR-55]<!--r788271081410-->~`SR-60`[SR-60]<!--r482523573845-->**(도구 면) — **2026-08-20 신설**<br>`documentation_system_design` 이 **정책**을, 이쪽이 **구조**를 답한다 |
 
 **`SR-01`[SR-01]<!--r510676956053-->·`SR-02`[SR-02]<!--r606710443839--> 가 두 설계에 걸친다.** 두 벌이 아니다 —
 `skill_layer_design` 은 *"스킬도 하나의 원본에서 나간다"* 를,

@@ -52,12 +52,39 @@ source:
 | 1 | OCD 검토·개정 | 여기(이 폴더) |
 | 2 | SyRS 검토·개정 | 여기(이 폴더) |
 | 3 | SDD 검토·개정 | 여기(이 폴더) |
-| 4 | 체계 §4.3.2[Tag규격]<!--r813540782699--> 규격 · ADR 신설 | 여기(이 폴더) |
-| 5 | 사전 왕복 기반 | [helpers phase_18](../../Implementation/rule_monitoring/helpers/feature_task/) |
-| 6 | 별명 생성기 · 범위 축소 | [helpers phase_19](../../Implementation/rule_monitoring/helpers/feature_task/) |
-| 7 | ID 기계 제거 · 모드 분리 | [helpers phase_20](../../Implementation/rule_monitoring/helpers/feature_task/) |
-| 8 | 검사 `D15` 개정 | [doc_checker phase_129](../../Implementation/rule_monitoring/doc_checker/feature_task/) |
-| 9 | 마이그레이션 실행·검증 | 여기(이 폴더) |
+| **4** | **Tag 방식 파일 참조** — 규격 + 도구 | [documentation_system](../../Implementation/documentation_system/feature_task/) — **지금 자리**. Phase 5 가 함께 내린다 |
+| **5** | **Unit 둘을 세운다** — `doc_rules` 에 63 내리고 `tag_tool/gen_tags` 로 12 옮긴다 | 여기(이 폴더) |
+| 6 | 체계 §4.3.2[Tag규격]<!--r813540782699--> 규격 · ADR · §5.4 보강 | 여기(이 폴더) |
+| 7 | 사전 왕복 기반 | Unit [`tag_tool`](../../Implementation/) `/gen_tags` |
+| 8 | 별명 생성기 · 범위 축소 | Unit [`tag_tool`](../../Implementation/) `/gen_tags` |
+| 9 | ID 기계 제거 · 모드 분리 | Unit [`tag_tool`](../../Implementation/) `/gen_tags` |
+| 10 | 검사 `D15` 개정 | [doc_checker](../../Implementation/rule_monitoring/doc_checker/feature_task/) |
+| 11 | 마이그레이션 실행·검증 | 여기(이 폴더) |
+
+> **자리가 확정됐다** (2026-08-20 · 사용자 결정) — 「미정」이 사라졌다.
+> `documentation_system` 은 **Unit** 이고 그 안에 Feature 둘을 둔다 —
+> **`doc_rules`**(규칙을 정하는 것 · 지금 것을 내린다) · **`tag_tool`**(Tag 도구 · 신설).
+>
+> **Phase 4 가 «먼저» 인 이유 — 정정** (2026-08-20).
+> 착수 분석은 *"Tag 방식이 서면 이동의 108건이 사라진다"* 고 적었으나 **그것은 틀렸다.**
+> 108곳을 **Tag 로 «변환하는» 일**이 그 자리를 대신하므로 이번 이동의 총량은 같다.
+>
+> | 순서 | 이번 이동 | 나중에 Tag 도입 | 계 |
+> |---|--:|--:|--:|
+> | **A — Tag 먼저** | 변환 108 + 나가는 78 | 0 | **186** |
+> | B — 이동 먼저 | 경로 108 + 나가는 78 | +108 | **294** |
+>
+> **절감은 «이번 이동» 이 아니라 «같은 자리를 두 번 만지지 않는 것» 에서 온다.**
+> Tag 방식을 언젠가 도입할 것이라면 A 가 108건 싸다 — 그것이 이 순서의 근거다.
+
+> **아직 «없는» 자리는 상위를 가리킨다** — `doc_rules`·`tag_tool` 은 Phase 5 가 만든다.
+> 체계 §3.8.8[조율형]<!--r135776853986--> 은 「자리」 칸이 **링크여야 한다**고 정하는데 없는 폴더는 `검사 E3` 가 잡는다.
+> 그래서 **있는 상위**를 링크하고 하위 이름은 코드 표기로 적었다.
+> **Phase 5 가 실물을 만들면 그때 실물 링크로 바꾼다.**
+
+> **순환 의존을 피한다** — Phase 4 의 Phase 파일은 **지금 자리**(`documentation_system/feature_task/`)에 만든다.
+> `doc_rules`·`tag_tool` 은 Phase 5 가 만들므로, Phase 4 가 그것을 자리로 쓰면 서로를 기다린다.
+> Phase 5 가 63건을 내릴 때 **64번째로 함께 내려간다.**
 
 각 Feature Phase 는 **「경위: 조율형 Phase N」** 으로 되건다.
 되건 링크가 없으면 그 Phase 가 고아가 된다.
@@ -81,7 +108,11 @@ source:
 |---|--:|--:|--:|
 | OCD | 1 | 0 | **2** |
 | SyRS | 2 | **1** | **6** |
-| SDD | 2 | **1** | 3 |
+| SDD | 2 | **1** | **10** |
+
+> **SDD 신설이 5 에서 10 으로 늘었다**(2026-08-20 · 사용자 지적) —
+> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`tag_tool_design`](../../SDD/tag_tool_design.md) 을 세웠다(`DD-TT-01`~`05`).
+> Phase 3 이 찾은 「구현 층에 안 닿는다」의 **진짜 원인**이 이것이었다.
 
 > **OCD 신설도 1 에서 2 로 늘었다**(2026-08-20 · 사용자 지적) — `OC-0007`[OC-0007]<!--r149941077295-->.
 > **닻을 «심는» 운용**이 빠져 있어 `SR-58`[SR-58]<!--r415299667129--> 이 위층 없이 서 있었다.
@@ -120,6 +151,31 @@ source:
 `SR-52`(요구를 사슬로 되짚는다)는 **영향 확인 대상**이다.
 ID 평문 인용에 열쇠가 자동으로 붙지 않으면 *"링크만으로 내려간다"* 가 약해질 수 있다.
 Phase 2 에서 실제 사슬을 밟아 판정한다.
+
+## 5.1 구조 변경 — `Implementation` 층을 고른다 (2026-08-20)
+
+**지금 `documentation_system` 만 층이 하나 얕다.**
+
+| Unit 폴더 | Feature | Unit 자리에 문서가 |
+|---|--:|---|
+| `Deploy` · `rule_monitoring` · `Skills` | 2 · 7 · 3 | 없다 — 규격대로 |
+| **`documentation_system`** | 1 | 🔴 **Feature 문서가 직접 있다** |
+
+Unit 층 «문서» 를 두지 않는 것이 2026-08-17 판정이고([조사](../../Analysis/unit_layer_necessity.md)),
+**폴더는 남는다**. 셋은 그 형태인데 하나만 아니다.
+
+| 무엇 | 어디로 |
+|---|---|
+| 지금 `documentation_system/` 의 Feature 문서 + Phase **63건** | **`documentation_system/doc_rules/`** |
+| `helpers` 의 gen_tags Phase **12건** | **`tag_tool/gen_tags/`** — **별개 Unit** 이다(아래) |
+
+**`tag_tool` 은 `documentation_system` 안이 아니라 «형제 Unit» 이다**(2026-08-20 정정).
+[`SDD_Top`](../../SDD/SDD_Top.md) §1 이 **설계 하나 = Unit 하나**를 5/5 로 유지한다 —
+`tag_tool_design` 을 형제 설계로 세운 순간 짝 Unit 도 형제여야 한다.
+아래 두면 설계는 둘인데 Unit 이 하나가 되어 그 표가 **전수를 표방하지 못한다.**
+
+**깊이는 그대로 4단이라 비용이 바뀌지 않는다** — **되건 링크가 살아난다** — `tag_tool` 이 4단이라 Phase 12건의 `../../../../Works/` 가 그대로 유효하다.
+`doc_rules` 는 3단 → 4단이 되므로 나가는 링크 **78건**에 한 단이 는다(기계적 치환).
 
 ## 6. 영향 범위
 

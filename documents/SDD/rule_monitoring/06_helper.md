@@ -33,6 +33,11 @@ hook 은 *"볼 때다"* 를 내고 멈춘다. `SyRS` `SR-27`[SR-27]<!--r23958395
 | [`normalize_frontmatter.py`](../../../scripts/normalize_frontmatter.py) | frontmatter 를 체계 규격에 맞춘다 | 규격을 **맞추는 수단**이다. 약속은 `SR-32`[SR-32]<!--r561898453301-->(규격 이탈 검출)가 갖는다 |
 | [`relink_docs.py`](../../../scripts/relink_docs.py) | 문서를 옮긴 뒤 경로 참조를 갱신한다 | **뒷정리**다. 문서를 옮기는 것 자체가 약속이 아니다 |
 
+> **`gen_tags.py` 는 여기 없다 — helper 가 아니다** (2026-08-20).
+> 그 도구는 `SR-53`·`SR-55`~`SR-60` 을 **직접 이행한다** — 위 판정 질문의 «약속한 것» 쪽이다.
+> 설계는 [`SDD` Tag 도구](../tag_tool_design.md) 가 갖는다.
+> **종전에 12개 Phase 가 `helpers` Feature 에서 만들어졌으나 이 표에는 없었다** — 자리를 잘못 잡은 것이다.
+
 **절차의 정본은 여기가 아니다** — [`Guide/doc_migration.md`](../../Guide/doc_migration.md) 가 갖는다.
 이 절은 *"무엇이고 왜 여기 있나"* 만 정한다(체계 §3.4.1[SDD분리]<!--r750361799249-->).
 

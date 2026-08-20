@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -672,7 +673,8 @@ def test_human_columns_survive_regeneration(tmp_path: Path) -> None:
                            "| 구성 | `478213905566` | 체계 | 자동 |")
                   .encode("utf-8"))
     _run(root)
-    cells = _row_of(d, "구성")
+    # 별명이 「문서명 + 절」로 바뀐다 — 사람이 쓴 두 열은 «번호» 로 따라온다
+    cells = _row_of(d, "체계 §3.7")
     assert cells[2] == "체계" and cells[3] == "자동"
 
 
@@ -687,7 +689,7 @@ def test_human_columns_flow_to_the_second_dictionary(tmp_path: Path) -> None:
                            "| 구성 | `478213905566` | 체계 | 자동 |")
                   .encode("utf-8"))
     _run(root)
-    assert _row_of(second, "구성")[2] == "체계"
+    assert _row_of(second, "체계 §3.7")[2] == "체계"
 
 
 def test_old_five_column_dictionary_is_not_misread(tmp_path: Path) -> None:
@@ -709,3 +711,80 @@ def test_old_five_column_dictionary_is_not_misread(tmp_path: Path) -> None:
     assert cells[2] == "", f"파일 열을 문서명으로 읽었다: {cells[2]!r}"
     assert cells[3] == "", f"절 열을 auto 로 읽었다: {cells[3]!r}"
     assert "](" in cells[4], "파일 열이 제자리에 없다"
+
+# ── 별명 생성기 (체계 §4.3.2 · v8.105 · DD-DS-09) ──────────────────────
+
+def _set_human(root: Path, alias: str, doc: str, auto: str) -> None:
+    d = _dict_of(root)
+    txt = d.read_text(encoding="utf-8")
+    hit = [l for l in txt.split(NL) if l.startswith(f"| {alias} |")]
+    assert hit, f"{alias} 행이 없다"
+    parts = hit[0].split("|")
+    parts[3], parts[4] = f" {doc} ", f" {auto} "
+    d.write_bytes(txt.replace(hit[0], "|".join(parts)).encode("utf-8"))
+
+
+def test_auto_alias_is_docname_plus_section(tmp_path: Path) -> None:
+    """`auto` 가 자동이면 별명이 「문서명 + 절」이 된다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    _run(root)
+    _set_human(root, "구성", "체계", "자동")
+    _run(root)
+    assert _row_of(_dict_of(root), "체계 §3.7")[2] == "체계"
+
+
+def test_manual_alias_is_left_alone(tmp_path: Path) -> None:
+    """«수동» 은 손대지 않는다 — 추적 ID 가 그것이다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    _run(root)
+    _set_human(root, "구성", "체계", "수동")
+    _run(root)
+    assert _row_of(_dict_of(root), "구성")[2] == "체계", "수동인데 별명이 바뀌었다"
+
+
+def test_empty_docname_is_reported_not_invented(tmp_path: Path) -> None:
+    """문서명이 비면 «만들지 않고 알린다» — 지어내지 않는다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    _run(root)
+    _set_human(root, "구성", "", "자동")
+    r = _run(root, "--sync-refs")
+    assert "문서명이 비었다" in (r.stdout + r.stderr)
+    assert _row_of(_dict_of(root), "구성")[3] == "자동", "별명이 바뀌면 안 된다"
+
+
+def test_plain_reference_alias_follows_the_dictionary(tmp_path: Path) -> None:
+    """접두 없는 참조의 별명도 사전에서 다시 채운다 — `--rename` 을 흡수했다."""
+    root = _repo(tmp_path, {
+        "a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}",
+        "b.md": f"# 다른 문서{NL}{NL}자세한 것은 [옛이름]<!--r478213905566--> 가 갖는다.{NL}",
+    })
+    _run(root)
+    _set_human(root, "구성", "체계", "자동")
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "b.md").read_text(encoding="utf-8")
+    assert "[체계 §3.7]<!--r478213905566-->" in got, got
+
+
+def test_file_anchor_alias_has_no_section(tmp_path: Path) -> None:
+    """파일 닻은 절 번호가 없다 — 문서명만 쓴다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서 {ANCHOR}{NL}"})
+    _run(root)
+    _set_human(root, "구성", "체계", "자동")
+    _run(root)
+    assert _row_of(_dict_of(root), "체계")[2] == "체계"
+
+
+def test_nested_brackets_are_not_swallowed(tmp_path: Path) -> None:
+    """링크 «표시 글자» 안의 참조를 고칠 때 바깥 대괄호를 삼키지 않는다.
+
+    🔴 2026-08-20 실사고 — 별명에 `[` 를 허용해 `[체계 §4.6[검사목록]…](경로)` 가
+       `[검사목록]…](경로)` 로 깨졌다. 문서 44개가 상했다.
+    """
+    root = _repo(tmp_path, {
+        "a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}",
+        "b.md": f"# 다른 문서{NL}{NL}보라 — [체계 §9.9{REF}](a.md) 가 갖는다.{NL}",
+    })
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "b.md").read_text(encoding="utf-8")
+    assert "](a.md)" in got, f"링크가 깨졌다: {got}"
+    assert got.count("[") == got.count("]"), f"대괄호가 안 맞는다: {got}"

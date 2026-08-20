@@ -39,7 +39,9 @@ CR = chr(13)
 # 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다(체계 §4.3.2 · v8.103).
 #   이름 있는 그룹을 쓴다: 자리로 세면 경로가 끼어들 때 뒤가 밀린다.
 TAG = re.compile(
-    r"\[(?P<alias>[^\]\n]{1,30})\]"
+    # 🔴 별명에 `[` 를 허용하지 않는다 — 허용하면 «바깥» 대괄호부터 잡아
+    #    `[체계 §4.6[검사목록]<!--r…-->](경로)` 같은 링크를 통째로 삼킨다(2026-08-20 실사고).
+    r"\[(?P<alias>[^\[\]\n]{1,30})\]"
     r"(?:\((?P<path>[^)\n]*)\))?"
     r"<!--(?P<kind>[tr])(?P<num>\d{12,})-->")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
@@ -272,11 +274,15 @@ def read_dict(base: Path) -> dict:
             # 🔴 옛 판(5열)에는 사람 입력 칸이 «없다» — 빈 값으로 둔다.
             #    지어내면 「파일·절」이 문서명으로 둔갑한다(2026-08-20 실사고).
             has = len(cells) >= DICT_COLS_V2
-            known.setdefault(m["alias"].strip(), {
+            row = {
                 "num": m["num"],
                 "docname": cells[2] if has else "",
                 "auto": cells[3] if has else "",
-            })
+            }
+            # 열쇠는 «숨은 번호» 다 — 별명은 파생값이라 자동 생성으로 바뀐다(v8.105).
+            #   별명으로만 찾으면 별명이 바뀐 다음 실행에서 «사람 입력을 잃는다».
+            known.setdefault(m["num"], row)
+            known.setdefault(m["alias"].strip(), row)     # 번호가 아직 없는 행을 위해
     return known
 
 
@@ -286,7 +292,8 @@ def apply_dict(rows: list[dict], known: dict) -> None:
     🔴 «잃지 않는 것» 이 이 함수의 일이다 — 사람이 쓴 두 열은 기계가 다시 뽑지 않는다.
     """
     for r in rows:
-        prev = known.get(r["alias"]) or {}
+        # 번호로 «먼저» 찾는다 — 별명은 바뀔 수 있다(위)
+        prev = known.get(r.get("num")) or known.get(r["alias"]) or {}
         r["num"] = r.get("num") or prev.get("num") \
             or str(secrets.randbelow(9 * 10**11) + 10**11)
         r.setdefault("docname", prev.get("docname", ""))
@@ -385,6 +392,56 @@ ID_TAIL = re.compile(r"(\[[^\]\n]{1,30}\])?(<!--([tr])(\d{12,})-->)?")
 
 SKILL_REF = re.compile(
     r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)(\[[^\]]{1,30}\])?(<!--r\d{12,}-->)?")
+
+
+SEC_NO = re.compile(r"^(\d+(?:\.\d+)*)")
+
+
+def make_aliases(anchors: list[dict], dead: list) -> None:
+    """`auto` 가 «자동» 인 행의 별명을 「문서명 + 절」로 만든다 (체계 §4.3.2 · v8.105).
+
+    🔴 문서명이 비면 **만들지 않고 알린다** — 없는 이름을 지어내지 않는다.
+    🔴 «수동» 은 손대지 않는다 — 추적 ID 가 그것이다.
+    파일 닻은 절 번호가 없으므로 **문서명만** 쓴다(§4.3.2 「파일을 가리킬 때」).
+    """
+    for a in anchors:
+        if (a.get("auto") or "") != AUTO_ON:
+            continue                        # 수동이거나 아직 안 정했다
+        doc = (a.get("docname") or "").strip()
+        if not doc:
+            what = f"문서명이 비었다: {a['alias']} ({a['file']})"
+            if what not in dead:
+                dead.append(what)
+            continue
+        if a.get("is_file"):
+            a["alias"] = doc
+            continue
+        m = SEC_NO.match(a["section"])
+        a["alias"] = f"{doc} §{m.group(1)}" if m else doc
+
+
+def alias_index(anchors: list[dict]) -> dict:
+    """번호 → 별명. **모든** 닻을 담는다 — 순수 참조가 이것으로 맞춰진다."""
+    return {a["num"]: a["alias"] for a in anchors}
+
+
+def _realias(line: str, by_alias: dict, skip: list) -> list:
+    """한 줄의 «순수 참조» 별명을 사전에 맞춘다. 반환은 edits.
+
+    🔴 `skip` 구간은 건드리지 않는다 — 접두가 붙은 참조는 그쪽이 통째로 다시 쓴다.
+       두 곳이 같은 자리를 고치면 인덱스가 겹쳐 글이 깨진다.
+    """
+    edits = []
+    for m in TAG.finditer(line):
+        if m["kind"] != "r":
+            continue                        # 닻은 원문이다
+        if any(a <= m.start() < b for a, b in skip):
+            continue
+        want = by_alias.get(m["num"])
+        if not want or want == m["alias"]:
+            continue
+        edits.append((m.start("alias"), m.end("alias"), want))
+    return edits
 
 
 def section_index(anchors: list[dict]) -> tuple[dict, dict]:
@@ -512,7 +569,8 @@ def _key_ids(line: str, by_id: dict, dead: list, rel: str) -> str:
 
 def sync_refs(root: Path, by_sec: dict, by_num: dict,
               dry: bool = False, by_id: dict | None = None,
-              by_file: dict | None = None) -> tuple[list[str], list[str]]:
+              by_file: dict | None = None,
+              by_alias: dict | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
@@ -601,6 +659,11 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   if m.group(0) == want:
                       continue                  # 이미 맞다 — 멱등
                   edits.append((m.start(), m.end(), want))
+              if by_alias:
+                  # 순수 참조 — 접두가 붙은 자리는 위에서 통째로 다시 쓰므로 피한다.
+                  #   이 갈래가 `--rename` 을 흡수한다(4개 폴더 전부가 대상이다).
+                  taken = [(m.start(), m.end()) for m in SKILL_REF.finditer(line)]
+                  edits += _realias(line, by_alias, taken)
               for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
               if by_id:                                # 추적 ID 인용 — 절 참조와 따로 본다
@@ -685,13 +748,18 @@ def main() -> int:
 
     # 🔴 절 번호가 «열쇠» 다 — 이름은 파생값이라 사전이 바뀌면 따라온다.
     #    `--check` 도 같은 일을 «쓰지 않고» 본다 — check_all 10단계가 그대로 받는다.
+    alias_notes: list[str] = []
+    make_aliases(anchors, alias_notes)      # 자동 별명 — 색인을 만들기 «전» 이다
+    for item in alias_notes:
+        print(f"[gen_tags] 알림: {item}", file=sys.stderr)
     by_sec, by_num = section_index(anchors)
     if a.sync_refs or a.check:
         by_id = {d["alias"]: d["num"] for d in ids}
         by_id.update({x["alias"]: x["num"] for x in anchors if ID_KIND.match(x["alias"])})
         by_file = file_index(anchors)
         moved, dead = sync_refs(root, by_sec, by_num, dry=a.check,
-                                by_id=by_id, by_file=by_file)
+                                by_id=by_id, by_file=by_file,
+                                by_alias=alias_index(anchors))
         # 🔴 «죽은 열쇠» 와 «사전에 없는 ID» 는 다른 것이다(v8.92).
         #    앞엣것은 결함이다 — 가리키던 원문이 사라졌다.
         #    뒤엣것은 «아직 없는 것» 이다 — 예시 ID · 철회된 요구 · 정의처 없는 설계 항목.

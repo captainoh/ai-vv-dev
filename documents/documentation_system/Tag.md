@@ -90,6 +90,7 @@ status: reviewed
 | DD-TT-03 | `660463774686` | [tag_tool_design.md](../SDD/tag_tool_design.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 0 |
 | DD-TT-04 | `525482671308` | [tag_tool_design.md](../SDD/tag_tool_design.md) | 4. 모드 — 추론과 조회를 가른다 (DD-TT-04) | 0 |
 | DD-TT-05 | `285117405848` | [tag_tool_design.md](../SDD/tag_tool_design.md) | 5. 실패는 등급으로 가른다 (DD-TT-05) | 0 |
+| DD-TT-06 | `559592855795` | [tag_tool_design.md](../SDD/tag_tool_design.md) | 6. 파일 참조 — 경로를 열쇠로 «만든다» (DD-TT-0… | 0 |
 | IT-01 | `509261811469` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-02 | `431929233478` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 15 |
 | IT-03 | `126551296575` | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
@@ -178,7 +179,7 @@ status: reviewed
 | SR-60 | `482523573845` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 9 |
 | SSOT | `578290112078` | [04_format.md](04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 79 |
 | SyRS규격 | `792946692768` | [03a_chain.md](03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
-| Tag규격 | `813540782699` | [04_format.md](04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 71 |
+| Tag규격 | `813540782699` | [04_format.md](04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 73 |
 | Task양식 | `498091526149` | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
 | WP-12 | `778184272634` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
 | WP-13 | `152247525682` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
@@ -220,7 +221,7 @@ status: reviewed
 | module진척 | `183608548257` | [03b_non_chain.md](03b_non_chain.md) | 3.14.2 흡수된 module 이 있을 때 — `modul… | 34 |
 | module채택 | `639647583761` | [01_scope.md](01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 16 |
 | status목록 | `497268568364` | [04_format.md](04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 36 |
-| stub규칙 | `591963742349` | [04_format.md](04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 23 |
+| stub규칙 | `591963742349` | [04_format.md](04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 24 |
 | task3층 | `358220900784` | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
 | type목록 | `227778700382` | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 35 |
 | 가독성 | `441713911741` | [04_format.md](04_format.md) | 4.8 가독성 | 1 |
@@ -274,7 +275,7 @@ status: reviewed
 | 재분류 | `162479871438` | [10_adoption.md](10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 6 |
 | 적용범위 | `675127520621` | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 106 |
 | 전체진척 | `212867740441` | [03b_non_chain.md](03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
-| 절참조링크 | `686728186292` | [04_format.md](04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 24 |
+| 절참조링크 | `686728186292` | [04_format.md](04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 25 |
 | 정정배너 | `667619027834` | [05_lifecycle.md](05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 59 |
 | 조율형 | `135776853986` | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 86 |
 | 진척보고차이 | `386806687344` | [03b_non_chain.md](03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |

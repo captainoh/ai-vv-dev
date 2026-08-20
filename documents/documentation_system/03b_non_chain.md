@@ -858,7 +858,7 @@ Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_t
 | 색인 `CHANGELOG.md` | **`type: changelog_index`**(v8.18 · v8.58 개명) · **생성물이다.** 손으로 고치지 않고 로그를 고친 뒤 **다시 만든다** |
 | 로그 파일명 | `Changelog/change_log_<날짜>_<판>_<slug>.md` |
 | 로그 frontmatter | **`type: changelog_entry`**(v8.58) — `type` 만으로 박제가 확정된다(§4.2.2).<br>🔴 **`status: closed` 를 달지 않는다** — `closed` 는 **작업 문서 전용**이다(§4.2.1 · v8.58) |
-| 절별 이력 | `grep '체계 §4' Changelog/`[공통형식]<!--r492945728626-->[공통형식]<!--r492945728626--> — 히트 하나가 변경 하나다 |
+| 절별 이력 | `grep '체계 §4' Changelog/`[공통형식]<!--r492945728626--> — 히트 하나가 변경 하나다 |
 
 > **`index` 와 `moc` 을 가른다 (v8.18).** 둘 다 「목록을 갖는 문서」로 보여 섞이기 쉽다.
 >

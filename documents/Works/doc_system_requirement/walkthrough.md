@@ -48,8 +48,8 @@ status: closed
 
 | 요구 | 설계 |
 |---|---|
-| `SR-01~09`[SR-01]<!--r510676956053-->[SR-01]<!--r510676956053--> | `typed_manifest_design` |
-| `SR-30~41`[SR-30]<!--r880583194675-->[SR-30]<!--r880583194675--> | `rule_monitoring_design` |
+| `SR-01~09`[SR-01]<!--r510676956053--> | `typed_manifest_design` |
+| `SR-30~41`[SR-30]<!--r880583194675--> | `rule_monitoring_design` |
 | `SR-36`[SR-36]<!--r819939602229--> | `skill_layer_design` |
 | **`SR-50`[SR-50]<!--r685513327852-->** | **없다** |
 

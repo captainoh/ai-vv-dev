@@ -44,12 +44,12 @@ status: reviewed
 | ADR-0010 | `340398109046` |  |  | [0010_pilot_hello_spec_exemption.md](Decisions/0010_pilot_hello_spec_exemption.md) | ADR-0010 · `pilot-hello` 를 `SKILL… | 0 |
 | ADR-0011 | `762869056553` |  |  | [0011_drop_applied_system_version.md](Decisions/0011_drop_applied_system_version.md) | ADR-0011 · `documents/README.md` … | 0 |
 | ADR-0012 | `829770068011` |  |  | [0012_reject_h7_generalization.md](Decisions/0012_reject_h7_generalization.md) | ADR-0012 · 예정 20(c) `H7` 일반화를 **기… | 1 |
-| ADR-0013 | `150347627862` |  |  | [0013_reject_rule_check_two_way_link.md](Decisions/0013_reject_rule_check_two_way_link.md) | ADR-0013 · 「규칙과 검사 코드를 양방향으로 잇는다」… | 4 |
+| ADR-0013 | `150347627862` |  |  | [0013_reject_rule_check_two_way_link.md](Decisions/0013_reject_rule_check_two_way_link.md) | ADR-0013 · 「규칙과 검사 코드를 양방향으로 잇는다」… | 2 |
 | ADR-0014 | `920417559977` |  |  | [0014_sr38_not_implemented.md](Decisions/0014_sr38_not_implemented.md) | ADR-0014 · `SR-38`(세션 종료 환기)을 **더… | 3 |
 | ADR-0015 | `711563051686` |  |  | [0015_reject_profiles_doc_axis.md](Decisions/0015_reject_profiles_doc_axis.md) | ADR-0015 · 「`profiles/` 에 문서 서식 검… | 4 |
 | ADR-0016 | `417839265520` |  |  | [0016_reject_working_principles_thinning.md](Decisions/0016_reject_working_principles_thinning.md) | ADR-0016 · 「작업 원칙을 체계·출력 스타일로 넘겨 … | 0 |
 | ADR-0017 | `975898890304` |  |  | [0017_gen_tags_is_not_a_helper.md](Decisions/0017_gen_tags_is_not_a_helper.md) | ADR-0017 · `gen_tags` 는 helper 가 … | 0 |
-| ADR-DS-0001 | `378432267566` |  |  | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 46 |
+| ADR-DS-0001 | `378432267566` |  |  | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 30 |
 | ADR-DS-0002 | `161853013236` |  |  | [ADR-DS-0002_toolform_implementation.md](documentation_system/Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 0 |
 | ADR-DS-0003 | `653901354896` |  |  | [ADR-DS-0003_toolform_syrs.md](documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 6 |
 | ADR-DS-0004 | `919292620716` |  |  | [ADR-DS-0004_placement_by_artifact.md](documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md) | ADR-DS-0004 · 배치 판별을 «유형» 이 아니라 «… | 8 |
@@ -70,10 +70,10 @@ status: reviewed
 | ADR-DS-0019 | `519473062814` |  |  | [ADR-DS-0019_new_requirement_not_widened.md](documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md) | ADR-DS-0019 · 요구를 «넓히지» 않고 신설한다 —… | 0 |
 | ADR-DS-0020 | `786641911932` |  |  | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | ADR-DS-0020 · 추적 ID 를 «조회 열쇠» 로 쓰… | 0 |
 | ADR규격 | `128997024082` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.10 Decisions (ADR) | 27 |
-| DD-DS-01 | `378441645391` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 1. 설계 원칙 — 여섯 (DD-DS-01) | 6 |
+| DD-DS-01 | `378441645391` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 1. 설계 원칙 — 여섯 (DD-DS-01) | 4 |
 | DD-DS-02 | `478395455035` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 0 |
 | DD-DS-03 | `615028356440` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 0 |
-| DD-DS-04 | `422655843319` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 20 |
+| DD-DS-04 | `422655843319` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 18 |
 | DD-DS-05 | `421715615669` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.2 ~~추적 ID 의 «정의처» 는 사전이 푼다~~ — … | 26 |
 | DD-DS-06 | `455034603227` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.3 참조 동기화의 범위는 «배포되는가» 로 정한다 — `… | 9 |
 | DD-DS-07 | `882914496327` |  |  | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.4 표기는 «둘» 뿐이고 문서명은 사전이 준다 — `SR… | 3 |
@@ -84,7 +84,7 @@ status: reviewed
 | DD-RM-01 | `711883871262` |  |  | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
 | DD-RM-02 | `725022693428` |  |  | [03a_hook_doc.md](SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
 | DD-RM-03 | `198367223677` |  |  | [03b_hook_answer.md](SDD/rule_monitoring/03b_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 12 |
-| DD-RM-04 | `782887839036` |  |  | [03c_hook_code.md](SDD/rule_monitoring/03c_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 24 |
+| DD-RM-04 | `782887839036` |  |  | [03c_hook_code.md](SDD/rule_monitoring/03c_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 21 |
 | DD-RM-05 | `442485736559` |  |  | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 2 |
 | DD-RM-06 | `317732756789` |  |  | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — `SR-34` 이행 (DD-RM-06) | 1 |
 | DD-RM-07 | `297807378910` |  |  | [05_thresholds.md](SDD/rule_monitoring/05_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 0 |
@@ -128,14 +128,14 @@ status: reviewed
 | OC-0002 | `797636100554` |  |  | [OCD.md](OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 0 |
 | OC-0003 | `502446059195` |  |  | [OCD.md](OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
 | OC-0004 | `301032638977` |  |  | [OCD.md](OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 9 |
-| OC-0005 | `916435838900` |  |  | [OCD.md](OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 17 |
+| OC-0005 | `916435838900` |  |  | [OCD.md](OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 15 |
 | OC-0006 | `604118372509` |  |  | [OCD.md](OCD/OCD.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 5 |
 | OC-0007 | `149941077295` |  |  | [OCD.md](OCD/OCD.md) | OC-0007 · 이름을 붙인다 — 닻을 심고 별명을 정한다 | 4 |
 | OCD규격 | `567375572245` |  |  | [03a_chain.md](documentation_system/03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 7 |
 | Phase분할 | `781179298565` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 17 |
 | SDD분리 | `750361799249` |  |  | [03a_chain.md](documentation_system/03a_chain.md) | 3.4.1 `SDD_Top` / `SDD_sub` 분리 | 26 |
 | SDD설명 | `426141148480` |  |  | [03a_chain.md](documentation_system/03a_chain.md) | 3.4 SDD — System Design Descripti… | 35 |
-| SR-01 | `510676956053` |  |  | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 27 |
+| SR-01 | `510676956053` |  |  | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 25 |
 | SR-02 | `606710443839` |  |  | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 20 |
 | SR-03 | `252337437180` |  |  | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 12 |
 | SR-04 | `203713749482` |  |  | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 7 |
@@ -163,7 +163,7 @@ status: reviewed
 | SR-27 | `239583953602` |  |  | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 40 |
 | SR-28 | `760533883870` |  |  | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 109 |
 | SR-29 | `499982228672` |  |  | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 13 |
-| SR-30 | `880583194675` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 85 |
+| SR-30 | `880583194675` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 80 |
 | SR-31 | `987475076542` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
 | SR-32 | `561898453301` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 100 |
 | SR-33 | `875951831942` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
@@ -178,7 +178,7 @@ status: reviewed
 | SR-50 | `685513327852` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 31 |
 | SR-51 | `596892647678` |  |  | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
 | SR-52 | `565875248294` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 35 |
-| SR-53 | `500305489772` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 62 |
+| SR-53 | `500305489772` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 55 |
 | SR-54 | `709669863690` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 31 |
 | SR-55 | `788271081410` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 8 |
 | SR-56 | `890533981700` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 7 |
@@ -190,7 +190,7 @@ status: reviewed
 | SyRS규격 | `792946692768` |  |  | [03a_chain.md](documentation_system/03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
 | Tag규격 | `813540782699` |  |  | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 77 |
 | Task양식 | `498091526149` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
-| WP-12 | `778184272634` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
+| WP-12 | `778184272634` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 29 |
 | WP-13 | `152247525682` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
 | WP-15 | `137299127944` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |
@@ -199,14 +199,14 @@ status: reviewed
 | WP-18 | `490051484420` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
 | WP-19 | `687213954525` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 340 |
+| WP-21 | `476959438020` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 338 |
 | WP-22 | `502378883474` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
 | WP-25 | `216374281733` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-26 | `217174809785` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 25 |
 | WP-27 | `755489042361` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 48 |
-| WP-28 | `774547223735` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 42 |
+| WP-28 | `774547223735` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 40 |
 | WP-29 | `890902799592` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
 | WP-3.10 | `775322864441` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
@@ -220,7 +220,7 @@ status: reviewed
 | WP-3.8 | `748051812498` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 37 |
-| WP-31 | `820985017936` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 32 |
+| WP-31 | `820985017936` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 31 |
 | doc_rules계획 | `836007015662` |  |  | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | 문서 체계 — 구현 계획 | 1 |
 | frontmatter | `703342184161` |  |  | [04_format.md](documentation_system/04_format.md) | 4.2 frontmatter 규격 | 32 |
 | glossary | `989667223799` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
@@ -234,15 +234,15 @@ status: reviewed
 | task3층 | `358220900784` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
 | type목록 | `227778700382` |  |  | [04_format.md](documentation_system/04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 35 |
 | 가독성 | `441713911741` |  |  | [04_format.md](documentation_system/04_format.md) | 4.8 가독성 | 1 |
-| 가이드정리 | `738893163210` |  |  | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 16 |
+| 가이드정리 | `738893163210` |  |  | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 15 |
 | 개편범위 | `612884306329` |  |  | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 99 |
 | 갱신트리거 | `378925760456` |  |  | [04_format.md](documentation_system/04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
-| 검사목록 | `111260224460` |  |  | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 125 |
+| 검사목록 | `111260224460` |  |  | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 124 |
 | 계획서예시 | `790833472978` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 계획서차이 | `437816781805` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.1 두 계획서의 차이 (네 번째 항목 추가) | 16 |
 | 골격문서 | `337233200915` |  |  | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
-| 공통형식 | `492945728626` |  |  | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 35 |
-| 구성 | `478213905566` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 79 |
+| 공통형식 | `492945728626` |  |  | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 33 |
+| 구성 | `478213905566` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 77 |
 | 구역단위 | `311804512308` |  |  | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 90 |
 | 구현계획 | `942332757555` |  |  | [03a_chain.md](documentation_system/03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 구현진척 | `707445536403` |  |  | [03a_chain.md](documentation_system/03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 3 |
@@ -260,11 +260,11 @@ status: reviewed
 | 문서상세 | `854400251458` |  |  | [03_documents.md](documentation_system/03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 94 |
 | 문서지도 | `195714997360` |  |  | [02_map.md](documentation_system/02_map.md) | 2. 문서 지도 | 32 |
 | 번호접두 | `443776816272` |  |  | [04_format.md](documentation_system/04_format.md) | 4.7.2 번호 접두는 두 경우만 (v8.1) | 6 |
-| 비기능작업 | `255637057060` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Works — 비기능 작업 | 40 |
+| 비기능작업 | `255637057060` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Works — 비기능 작업 | 38 |
 | 상시문서 | `782348426187` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12 상시 문서 | 7 |
 | 상위링크 | `333758366061` |  |  | [04_format.md](documentation_system/04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 102 |
-| 색원상태 | `136815639996` |  |  | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 41 |
-| 생성기규율 | `569348331303` |  |  | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 48 |
+| 색원상태 | `136815639996` |  |  | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 39 |
+| 생성기규율 | `569348331303` |  |  | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 47 |
 | 생성기확대 | `179541641369` |  |  | [04_format.md](documentation_system/04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
 | 생애주기축 | `215021908251` |  |  | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 선행조건 | `118440139866` |  |  | [10_adoption.md](documentation_system/10_adoption.md) | 10.1 순서 — 선행 조건을 먼저 치운다 | 4 |
@@ -282,11 +282,11 @@ status: reviewed
 | 자동로드발췌 | `837793185004` |  |  | [10_adoption.md](documentation_system/10_adoption.md) | 11. 자동 로드 파일용 발췌 | 16 |
 | 작업공간문서 | `531007037728` |  |  | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 84 |
 | 재분류 | `162479871438` |  |  | [10_adoption.md](documentation_system/10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 6 |
-| 적용범위 | `675127520621` |  |  | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 106 |
+| 적용범위 | `675127520621` |  |  | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 104 |
 | 전체진척 | `212867740441` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
 | 절참조링크 | `686728186292` |  |  | [04_format.md](documentation_system/04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 25 |
 | 정정배너 | `667619027834` |  |  | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 59 |
-| 조율형 | `135776853986` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 86 |
+| 조율형 | `135776853986` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 84 |
 | 진척보고차이 | `386806687344` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |
 | 참고문서 | `467818249513` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 추적성 | `276227597986` |  |  | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 63 |
@@ -294,7 +294,7 @@ status: reviewed
 | 측정문서 | `170247067565` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11 Analysis | 3 |
 | 층간이동 | `402119987912` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14.1 세 층을 오갈 때 | 11 |
 | 파일명영문 | `674405830696` |  |  | [04_format.md](documentation_system/04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 24 |
-| 폴더문서 | `684398677296` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 90 |
+| 폴더문서 | `684398677296` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 89 |
 | 표기규칙 | `591111603429` |  |  | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 프로젝트계획 | `935367514687` |  |  | [10_adoption.md](documentation_system/10_adoption.md) | 10.5 프로젝트별 계획서를 따로 쓴다 | 0 |
 | 필수구역 | `105895485722` |  |  | [04_format.md](documentation_system/04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 15 |

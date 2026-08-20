@@ -18,7 +18,7 @@ status: closed
 
 ## A단 — 표지 사전 둘 🟢 (2026-08-18)
 
-- [x] `readable-explanatory.md` — 표에 `ADR-DS-0001 §9.5`[ADR-DS-0001]<!--r378432267566-->[ADR-DS-0001]<!--r378432267566--> · 「**여덟** → **아홉** 낱말」
+- [x] `readable-explanatory.md` — 표에 `ADR-DS-0001 §9.5`[ADR-DS-0001]<!--r378432267566--> · 「**여덟** → **아홉** 낱말」
 - [x] `CLAUDE.template.md` 148행 — 같은 예시
 - [x] **사용자**가 `install/bootstrap_profile.ps1` 을 돌렸다 — 작업공간 `CLAUDE.md`·`GEMINI.md` 149행 확인
 - [x] 두 파일의 **마커 밖** 변경이력에 항목 추가
@@ -43,7 +43,7 @@ status: closed
 
 ## C단 — 우회 되돌리기·마감 🟢 (2026-08-18)
 
-- [x] `99_appendix_a.md` 제목을 `(ADR-DS-0001 §9.5 적용)`[ADR-DS-0001]<!--r378432267566-->[ADR-DS-0001]<!--r378432267566--> 으로 되돌리고 중복 줄 삭제
+- [x] `99_appendix_a.md` 제목을 `(ADR-DS-0001 §9.5 적용)`[ADR-DS-0001]<!--r378432267566--> 으로 되돌리고 중복 줄 삭제
 - [x] `10_adoption.md` 의 링크 둘은 **남겼다** — 코드 블록 안은 링크가 될 수 없다
 - [x] `V1`~`V5` 전부 통과 · `walkthrough` · **200차** 등재
 

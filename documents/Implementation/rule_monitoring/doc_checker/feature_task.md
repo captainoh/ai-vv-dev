@@ -69,4 +69,5 @@ status: draft
 | 112 | [`profiles/` 서식 축을 열지 않기로 했다 🟢 (2026-08-19)](feature_task/phase_112.md) | 🟢 |
 | 113 | [`검사 D15` 가 «문서 밖» 닻도 본다 🟢 (2026-08-19)](feature_task/phase_113.md) | 🟢 |
 | 128 | [`E3` 가 앵커를 본다 (코드) 🟢 (2026-08-19)](feature_task/phase_128.md) | 🟢 |
+| 129 | [검사 `D15` 를 새 Tag 규격에 맞췄다 🟢 (2026-08-20)](feature_task/phase_129.md) | 🟢 |
 

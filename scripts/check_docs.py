@@ -1778,8 +1778,21 @@ def check_version_entries(root: Path, docs_dir: Path) -> list[Finding]:
 # ── D15 Tag 표기와 참조 무결성 (체계 §4.3.2) ─────────────────────────
 # 규격대로 쓴 것 · 규격에서 «벗어난» 것을 함께 본다. 뒤엣것이 없으면
 #   틀린 표기가 «Tag 가 아닌 글자» 로 읽혀 조용히 지나간다.
-TAG_OK = re.compile(r"\[[^\]]{1,30}\]<!--([tr])(\d{12,})-->")
-TAG_BAD = re.compile(r"\[[^\]]{1,30}\]<!--([tr])([0-9\-]{1,40})-->")
+# 🔴 별명에 `[` 를 허용하지 않는다(체계 §4.3.2 · v8.106) — 허용하면 «바깥» 대괄호부터
+#    잡아 `[체계 §4.6[검사목록]<!--r…-->](경로)` 를 통째로 삼킨다(2026-08-20 실사고 · 문서 44개).
+# 🔴 경로는 «선택» 이다(v8.103) — 파일을 가리킬 때만 붙는다.
+TAG_OK = re.compile(
+    r"\[[^\[\]]{1,30}\](?:\([^)\n]*\))?<!--([tr])(\d{12,})-->")
+TAG_BAD = re.compile(
+    r"\[[^\[\]]{1,30}\](?:\([^)\n]*\))?<!--([tr])([0-9\-]{1,40})-->")
+# 별명에 `[` 가 든 표기 — 규격 밖이다
+TAG_NEST = re.compile(r"\[[^\]\n]*\[[^\]\n]{1,30}\]<!--[tr]\d{12,}-->")
+# 열쇠가 «두 번» 붙은 표기 — 한 자리에 주석이 둘이면 하나는 죽은 글자다
+#   «같은 번호» 일 때만이다 — 다른 번호가 나란히 오는 것은 정상이다(실측 10건).
+TAG_TWICE = re.compile(r"\]<!--[tr](\d{12,})-->\[[^\[\]\n]{1,30}\]<!--[tr]\1-->")
+# 별명 → 번호 (체계 §4.3.2 · v8.106 — 별명은 유일하다)
+#   이름을 `TAG_ALIAS` 로 두지 않는다 — 아래에 같은 이름이 있어 «덮인다».
+TAG_ALIAS_KEY = re.compile(r"\[([^\[\]]{1,30})\](?:\([^)\n]*\))?<!--[tr](\d{12,})-->")
 
 
 def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
@@ -1792,6 +1805,7 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
     out: list[Finding] = []
     anchors: dict[str, list[str]] = {}
     refs: list[tuple[str, str, int]] = []
+    by_alias: dict[str, set] = {}       # 별명 → 번호 집합 (v8.106 — 별명은 유일하다)
     # 🔴 닻과 참조가 «다른 축» 에 있을 수 있다 — `skills/` 의 참조가 `documents/` 의 닻을 본다.
     #    닻만 따로 한 번 더 훑는다. 안 그러면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다
     #    (2026-08-18 실측 127건). 참조는 이 축만 본다 — 두 번 세지 않기 위해서다.
@@ -1807,6 +1821,23 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
         for i, line in enumerate(doc.lines, 1):
             if doc.in_fence[i - 1]:
                 continue
+            # 🔴 별명에 `[` 가 든 표기 — 링크를 삼킨다(v8.106)
+            for m in TAG_NEST.finditer(line):
+                # 🔴 링크의 «표시 글자» 안은 정상이다 — `[텍스트[별명]<!--r…-->](경로)`.
+                #    그 자리를 빼지 않으면 오탐이 절반이다(2026-08-20 실측 63/126).
+                if line[m.end():m.end() + 2] == "](":
+                    continue
+                out.append(Finding("D15", doc.rel, i,
+                                   "대괄호가 «닫히지 않은» 채 열쇠가 붙었다",
+                                   "여는 `[` 가 짝을 못 찾았다 — 옛 자동 부착이 "
+                                   "목록 안에 열쇠를 넣어 생긴 자국이다(2026-08-20)"))
+            # 🔴 열쇠가 두 번 붙은 표기 — 하나는 죽은 글자다
+            for m in TAG_TWICE.finditer(line):
+                out.append(Finding("D15", doc.rel, i,
+                                   "열쇠가 «두 번» 붙었다",
+                                   "한 자리에 주석이 둘이면 뒤엣것만 읽힌다 — 앞엣것을 지운다"))
+            for m in TAG_ALIAS_KEY.finditer(line):
+                by_alias.setdefault(m.group(1), set()).add(m.group(2))
             ok = {(m.group(1), m.group(2)) for m in TAG_OK.finditer(line)}
             for m in TAG_BAD.finditer(line):
                 kind, num = m.group(1), m.group(2)
@@ -1820,6 +1851,12 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
                        if "-" in num else f"번호가 {len(num)}자리다 — 12자리 이상이어야 한다")
                 out.append(Finding("D15", doc.rel, i,
                                    f"Tag 표기가 규격 밖이다: `{kind}{num}`", why))
+    for alias, nums in sorted(by_alias.items()):
+        if len(nums) > 1:
+            out.append(Finding("D15", docs_dir.name, 1,
+                               f"별명 `{alias}` 이 번호 {len(nums)}개를 가리킨다",
+                               "별명은 «유일하다»(체계 §4.3.2 · v8.106) — "
+                               + " · ".join(sorted(nums))))
     for num, places in sorted(anchors.items()):
         if len(places) > 1:
             out.append(Finding("D15", places[0].split(":")[0], int(places[0].split(":")[-1]),
@@ -2071,7 +2108,8 @@ def display_width(s: str) -> int:
 TAG_HIDDEN = re.compile(r"<!--[tr]\d{12,}-->")
 # 별명 + 숨은 번호를 통째로 — 식별자를 «셀 때» 는 이쪽을 쓴다(닻이 이름을 두 번 보이게 하므로).
 RECORD_HEAD = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
-TAG_ALIAS = re.compile(r"\[[^\]\n]{1,30}\]<!--[tr]\d{12,}-->")
+# 별명에 `[` 를 허용하지 않는다(체계 §4.3.2 · v8.106) — 바깥 대괄호를 삼킨다
+TAG_ALIAS = re.compile(r"\[[^\[\]\n]{1,30}\]<!--[tr]\d{12,}-->")
 
 
 def strip_tags(s: str) -> str:

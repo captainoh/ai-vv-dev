@@ -65,7 +65,7 @@ status: reviewed
 | DD-DS-02 | `478395455035` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 2. 층 구조 — 무엇으로 이루어졌나 (DD-DS-02) | 0 |
 | DD-DS-03 | `615028356440` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3. 추적성 — `SR-52` 를 어떻게 이행하나 (DD-D… | 0 |
 | DD-DS-04 | `422655843319` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — `… | 17 |
-| DD-DS-05 | `421715615669` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 24 |
+| DD-DS-05 | `421715615669` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.2 추적 ID 의 «정의처» 는 사전이 푼다 — `SR-… | 23 |
 | DD-DS-06 | `455034603227` | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.3 참조 동기화의 범위는 «배포되는가» 로 정한다 — `… | 7 |
 | DD-RM-01 | `711883871262` | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
 | DD-RM-02 | `725022693428` | [03a_hook_doc.md](../SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
@@ -108,8 +108,9 @@ status: reviewed
 | OC-0002 | `797636100554` | [OCD.md](../OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 0 |
 | OC-0003 | `502446059195` | [OCD.md](../OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
 | OC-0004 | `301032638977` | [OCD.md](../OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 9 |
-| OC-0005 | `916435838900` | [OCD.md](../OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 14 |
-| OC-0006 | `604118372509` | [OCD.md](../OCD/OCD.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 0 |
+| OC-0005 | `916435838900` | [OCD.md](../OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 17 |
+| OC-0006 | `604118372509` | [OCD.md](../OCD/OCD.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 5 |
+| OC-0007 | `149941077295` | [OCD.md](../OCD/OCD.md) | OC-0007 · 이름을 붙인다 — 닻을 심고 별명을 정한다 | 3 |
 | OCD규격 | `567375572245` | [03a_chain.md](03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 7 |
 | Phase분할 | `781179298565` | [03b_non_chain.md](03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 15 |
 | SDD분리 | `750361799249` | [03a_chain.md](03a_chain.md) | 3.4.1 `SDD_Top` / `SDD_sub` 분리 | 26 |
@@ -138,9 +139,9 @@ status: reviewed
 | SR-23 | `696691495862` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 3 |
 | SR-24 | `817421952459` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 4 |
 | SR-25 | `850340688487` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
-| SR-26 | `363013313210` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 15 |
+| SR-26 | `363013313210` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 17 |
 | SR-27 | `239583953602` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 40 |
-| SR-28 | `760533883870` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 106 |
+| SR-28 | `760533883870` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 108 |
 | SR-29 | `499982228672` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 13 |
 | SR-30 | `880583194675` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 85 |
 | SR-31 | `987475076542` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
@@ -154,14 +155,20 @@ status: reviewed
 | SR-40 | `260158705239` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 55 |
 | SR-41 | `659844952337` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 46 |
 | SR-42 | `398065835275` | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 26 |
-| SR-50 | `685513327852` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 30 |
+| SR-50 | `685513327852` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 31 |
 | SR-51 | `596892647678` | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
 | SR-52 | `565875248294` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 35 |
-| SR-53 | `500305489772` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 60 |
-| SR-54 | `709669863690` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 28 |
+| SR-53 | `500305489772` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 61 |
+| SR-54 | `709669863690` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 32 |
+| SR-55 | `788271081410` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 4 |
+| SR-56 | `890533981700` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 5 |
+| SR-57 | `863405538484` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 1 |
+| SR-58 | `415299667129` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 4 |
+| SR-59 | `646308525683` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 3 |
+| SR-60 | `482523573845` | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 5 |
 | SSOT | `578290112078` | [04_format.md](04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 76 |
 | SyRS규격 | `792946692768` | [03a_chain.md](03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
-| Tag규격 | `813540782699` | [04_format.md](04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 64 |
+| Tag규격 | `813540782699` | [04_format.md](04_format.md) | 4.3.2 절에 «이름» 을 준다 — Tag (이 문서 v8… | 65 |
 | Task양식 | `498091526149` | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
 | WP-12 | `778184272634` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 30 |
 | WP-13 | `152247525682` | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |

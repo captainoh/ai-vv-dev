@@ -182,11 +182,6 @@
     "profiles/claude/output-styles/readable-explanatory.md": "0e54d9a01e031d8119b32185928d270e7e697914913239e4145de1e4cef2b6fc",
     "scripts/check_docs.py": "f91bbae122c72466110090aeb28efa49622d55f14647154ab907fbe091be42ec"
   },
-  "documents/Works/doc_ref_hidden_key/work_plan.md": {
-    "documents/documentation_system/04_format.md": "69df7144c5dcf4deb17b4bafdc040aa1f17554822c6b0ec57233d95e6caa6df6",
-    "documents/documentation_system/05_lifecycle.md": "a9f582ed55280a090ba8ee87c4dbcd64d359f1ae00769e98afa173d34991a600",
-    "scripts/gen_tags.py": "fefdd424c9ca214d5fb026436d58de73b0aa1ba60f9ab102a6eab6408836a2b7"
-  },
   "documents/Works/rule_monitoring_unit_dissolution/work_plan.md": {
     "documents/Analysis/unit_layer_necessity.md": "483a95107ed1ccae41c46e853f502a7b81b4202455c6eef39cff1f83905d059e",
     "documents/Works/rule_monitoring_introduction/work_task.md": "e4eb1599432f822017f2916491fab4ec318a4fade0639d7c18cdad924399f178",
@@ -201,13 +196,20 @@
   },
   "documents/Works/skill_section_sync/work_plan.md": {
     "scripts/gen_tags.py": "fefdd424c9ca214d5fb026436d58de73b0aa1ba60f9ab102a6eab6408836a2b7",
-    "documents/Tag.md": "2ed68728057ec7b50a2dad7651e59970caf95152bbebfac296adb2902e824ea6",
+    "documents/Tag.md": "cb30ce32e0cc42e2267903bfa1dc948310002877c8ff6d36d024e69fe0335d3a",
     "documents/SDD/documentation_system_design.md": "80ce0419fb4f33aef2b607f1aadce1dc434aa6714269e889448134f94e53e8da"
   },
   "documents/Works/tag_alias_bulk/work_plan.md": {
     "documents/SDD/documentation_system_design.md": "80ce0419fb4f33aef2b607f1aadce1dc434aa6714269e889448134f94e53e8da",
     "documents/documentation_system/04_format.md": "69df7144c5dcf4deb17b4bafdc040aa1f17554822c6b0ec57233d95e6caa6df6",
-    "documents/Tag.md": "2ed68728057ec7b50a2dad7651e59970caf95152bbebfac296adb2902e824ea6"
+    "documents/Tag.md": "cb30ce32e0cc42e2267903bfa1dc948310002877c8ff6d36d024e69fe0335d3a"
+  },
+  "documents/Works/tag_alias_model/work_plan.md": {
+    "documents/OCD/OCD.md": "9ba37179d616bf94a43d97abe900441add281b811a0b4973d9fba036de20b752",
+    "documents/SyRS/SyRS.md": "46a083f098acd13d54be9d076bc5bbbd7897472c3230973a1b5248424357ea6e",
+    "documents/SDD/documentation_system_design.md": "80ce0419fb4f33aef2b607f1aadce1dc434aa6714269e889448134f94e53e8da",
+    "documents/documentation_system/04_format.md": "69df7144c5dcf4deb17b4bafdc040aa1f17554822c6b0ec57233d95e6caa6df6",
+    "scripts/gen_tags.py": "fefdd424c9ca214d5fb026436d58de73b0aa1ba60f9ab102a6eab6408836a2b7"
   },
   "documents/Works/tag_id_index/work_plan.md": {
     "documents/SyRS/SyRS.md": "46a083f098acd13d54be9d076bc5bbbd7897472c3230973a1b5248424357ea6e",

@@ -41,8 +41,9 @@ source:
 
 ## 3. 다음에 할 것
 
-**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) Phase 7~9** 가 받는다 —
-사전 왕복 · 별명 생성기 · ID 기계 제거와 모드 분리.
+**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) Phase 8~9** 가 받는다 —
+별명 생성기 · ID 기계 제거와 모드 분리.
+**사전 왕복은 Phase 7 이 끝냈다**(Phase 13).
 
 ## 변경이력
 

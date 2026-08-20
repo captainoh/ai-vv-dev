@@ -104,6 +104,13 @@ status: reviewed
 >
 > **「절」 칸이 무엇을 가리키는지 말한다** — 파일만으로는 그 안 어디인지 모른다.
 > **「참조」 는 그 번호를 가리키는 곳의 수**다. `0` 이면 아직 아무도 안 쓴다.
+>
+> **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §4.3.2 · `v8.105`).
+> 나머지는 기계가 다시 뽑지만 **이 둘은 읽어서 보존한다** — 여기에 적으면 남는다.
+> **「문서명」** 은 참조에 보일 표지다(`04_format.md` → **체계**).
+> **「auto」** 는 별명을 자동으로 만들까다 — 절은 `자동`, 추적 ID 는 `수동`.
+>
+> **사람 입력의 정본은 «최상위» 사전 하나다.** 사전이 여럿이면 위쪽이 이긴다(`SR-53`).
 
 ---
 """
@@ -237,23 +244,68 @@ def count_id_refs(root: Path, ids: list[dict]) -> dict:
     return {k: max(v - 1, 0) for k, v in cnt.items()}
 
 
-def keep_numbers(base: Path, rows: list[dict]) -> None:
-    """이미 사전에 있는 번호를 «그대로 쓴다» — 매번 새로 뽑으면 사전이 매번 바뀐다."""
-    known: dict[str, str] = {}
-    for d in sorted(base.rglob(INDEX)):
+# 사전 한 행 — 사람이 쓰는 두 열까지 읽는다(체계 §4.3.2 · v8.105).
+#   `번호` 뒤가 «문서명 · auto» 이고 그 뒤는 기계가 다시 뽑는다.
+DICT_ROW = re.compile(r"\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|")
+# 🔴 «칸 수» 로 옛 판을 가른다 — 5열 사전에서는 3·4번 칸이 「파일·절」이다.
+#    위치로만 읽으면 그 둘을 사람 입력으로 오인해 **행이 통째로 겹쳐 쓰인다**(2026-08-20 실사고).
+DICT_COLS_V2 = 7
+AUTO_ON, AUTO_OFF = "자동", "수동"
+
+
+def read_dict(base: Path) -> dict:
+    """기존 사전에서 «사람이 쓴 값» 을 읽는다 (체계 §4.3.2 · `DD-DS-08`).
+
+    🔴 정본은 «최상위» 사전 하나다 — 사전은 여럿일 수 있어(`SR-53`) 각자 두면 갈라진다.
+       그래서 위쪽(경로가 짧은 쪽)을 먼저 읽고 `setdefault` 로 덮이지 않게 한다.
+    반환은 별명 → {"num", "docname", "auto"}.
+    """
+    known: dict[str, dict] = {}
+    for d in sorted(base.rglob(INDEX), key=lambda p: len(p.parts)):
+        if not d.exists():
+            continue
         for line in d.read_bytes().decode("utf-8").split(NL):
-            m = re.match(r"\|\s*([^|]+?)\s*\|\s*`(\d{12,})`\s*\|", line)
-            if m:
-                known.setdefault(m.group(1).strip(), m.group(2))
+            m = DICT_ROW.match(line)
+            if not m:
+                continue
+            cells = [c.strip() for c in line.split("|")[1:-1]]
+            # 🔴 옛 판(5열)에는 사람 입력 칸이 «없다» — 빈 값으로 둔다.
+            #    지어내면 「파일·절」이 문서명으로 둔갑한다(2026-08-20 실사고).
+            has = len(cells) >= DICT_COLS_V2
+            known.setdefault(m["alias"].strip(), {
+                "num": m["num"],
+                "docname": cells[2] if has else "",
+                "auto": cells[3] if has else "",
+            })
+    return known
+
+
+def apply_dict(rows: list[dict], known: dict) -> None:
+    """읽어 둔 값을 실물 행에 얹는다. 번호는 없으면 새로 뽑는다.
+
+    🔴 «잃지 않는 것» 이 이 함수의 일이다 — 사람이 쓴 두 열은 기계가 다시 뽑지 않는다.
+    """
     for r in rows:
-        r["num"] = known.get(r["alias"]) or str(secrets.randbelow(9 * 10**11) + 10**11)
+        prev = known.get(r["alias"]) or {}
+        r["num"] = r.get("num") or prev.get("num") \
+            or str(secrets.randbelow(9 * 10**11) + 10**11)
+        r.setdefault("docname", prev.get("docname", ""))
+        r.setdefault("auto", prev.get("auto", ""))
+
+
+def keep_numbers(base: Path, rows: list[dict]) -> None:
+    """옛 이름 — `read_dict` + `apply_dict` 로 흡수했다. 부르는 곳이 남아 있을 수 있다."""
+    for r in rows:
+        r["num"] = ""
+    apply_dict(rows, read_dict(base))
 
 
 def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
           ids: list[dict] | None = None, id_refs: dict | None = None) -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
-    rows = ["| 별명 | 번호 | 파일 | 절 | 참조 |", "|---|---|---|---|--:|"]
+    rows = ["| 별명 | 번호 | 문서명 | auto | 파일 | 절 | 참조 |",
+            "|---|---|---|---|---|---|--:|"]
     # 한 표에 두 계열이 든다 — 열이 그대로 대응한다(체계 §4.3.2 · DD-DS-05).
     #   절 Tag 를 먼저, ID 를 뒤에 둔다. 계열은 `^[A-Z]+-` 로 갈린다.
     items = sorted(anchors, key=lambda x: (x["alias"], x["num"])) + list(ids or [])
@@ -273,7 +325,9 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
         used = cnt.get(a["num"], 0)
         if not used and ID_KIND.match(a["alias"]):
             used = (id_refs or {}).get(a["alias"], 0)
+        # 🔴 사람이 쓰는 두 열 — 비어 있으면 «비운 채» 둔다. 지어내지 않는다.
         rows.append(f"| {a['alias']} | `{a['num']}` | "
+                    f"{a.get('docname', '')} | {a.get('auto', '')} | "
                     f"[{shown}]({rel}) | {sec} | {used} |")
     body = NL.join(rows) if items else "**아직 심은 Tag 가 없다.**"
     # 🔴 머리글의 링크도 «그 사전 자리» 기준이다 — 표만 고치면
@@ -616,7 +670,9 @@ def main() -> int:
     #    선언 모양은 «아직 닻이 없는» 것을 위한 보조로 남는다.
     planted = {a["alias"] for a in anchors}
     ids = [d for d in ids if d["alias"] not in planted]
-    keep_numbers(base, ids)
+    known = read_dict(base)
+    apply_dict(anchors, known)          # 절 닻 — 사람이 쓴 두 열을 얹는다
+    apply_dict(ids, known)              # 아직 닻이 없는 ID 도 같게 다룬다
     id_refs = count_id_refs(root, ids)
 
     if a.rename:

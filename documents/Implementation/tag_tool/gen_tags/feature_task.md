@@ -36,6 +36,7 @@ status: draft
 | 10 | [ID 인용에 열쇠를 붙이는 동기화 🟢 (2026-08-19)](feature_task/phase_10.md) | 🟢 |
 | 11 | [병기된 설계 항목을 보게 하고 정의처를 지켰다 🟢 (2026-08-19)](feature_task/phase_11.md) | 🟢 |
 | 12 | [코드 span 안의 절 번호도 따라간다 🟢 (2026-08-19)](feature_task/phase_12.md) | 🟢 |
+| 13 | [사전이 «사람이 정하는 값» 을 담는다 🟢 (2026-08-20)](feature_task/phase_13.md) | 🟢 |
 
 ## Phase 목록
 

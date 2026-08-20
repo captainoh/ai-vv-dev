@@ -163,7 +163,8 @@ def test_only_the_file_column_differs(tmp_path: Path) -> None:
     top_row = [l for l in _dict_of(root).read_text(encoding="utf-8").split("\n") if "구성" in l and "|" in l][0]
     sub_row = [l for l in second.read_text(encoding="utf-8").split("\n") if "구성" in l and "|" in l][0]
     assert top_row != sub_row
-    strip = lambda r: [c for i, c in enumerate(r.split("|")) if i != 3]
+    # 파일 열을 «자리» 가 아니라 «내용» 으로 고른다 — 열이 늘면 자리가 밀린다(v8.105)
+    strip = lambda r: [c for c in r.split("|") if "](" not in c]
     assert strip(top_row) == strip(sub_row)
 
 
@@ -641,3 +642,70 @@ def test_plain_section_reference_still_works(tmp_path: Path) -> None:
     _run(root, "--sync-refs")
     got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
     assert f"체계 §3.7{REF}" in got
+
+# ── 사전의 «사람 입력» 두 열 (체계 §4.3.2 · v8.105) ────────────────────
+
+def _row_of(path: Path, alias: str) -> list[str]:
+    import re
+    for line in path.read_text(encoding="utf-8").split(NL):
+        if re.match(rf"\| {re.escape(alias)} \| `\d{{12,}}` \|", line):
+            return [c.strip() for c in line.split("|")[1:-1]]
+    raise AssertionError(f"{alias} 행이 없다")
+
+
+def test_dictionary_has_two_human_columns(tmp_path: Path) -> None:
+    """열이 일곱이고 사람 칸 둘은 «빈 채로» 태어난다 — 지어내지 않는다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    _run(root)
+    cells = _row_of(_dict_of(root), "구성")
+    assert len(cells) == 7
+    assert cells[2] == "" and cells[3] == ""
+
+
+def test_human_columns_survive_regeneration(tmp_path: Path) -> None:
+    """사람이 쓴 두 열은 다시 만들어도 «살아남는다»."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    _run(root)
+    d = _dict_of(root)
+    d.write_bytes(d.read_text(encoding="utf-8")
+                  .replace("| 구성 | `478213905566` |  |  |",
+                           "| 구성 | `478213905566` | 체계 | 자동 |")
+                  .encode("utf-8"))
+    _run(root)
+    cells = _row_of(d, "구성")
+    assert cells[2] == "체계" and cells[3] == "자동"
+
+
+def test_human_columns_flow_to_the_second_dictionary(tmp_path: Path) -> None:
+    """정본은 «최상위» 하나다 — 아래 사전은 그것을 파생한다."""
+    root = _repo(tmp_path, {"sub/a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    second = _second(root, "sub/Tag.md")
+    _run(root)
+    d = _dict_of(root)
+    d.write_bytes(d.read_text(encoding="utf-8")
+                  .replace("| 구성 | `478213905566` |  |  |",
+                           "| 구성 | `478213905566` | 체계 | 자동 |")
+                  .encode("utf-8"))
+    _run(root)
+    assert _row_of(second, "구성")[2] == "체계"
+
+
+def test_old_five_column_dictionary_is_not_misread(tmp_path: Path) -> None:
+    """옛 5열 사전의 「파일·절」을 사람 입력으로 «오인하지 않는다».
+
+    🔴 2026-08-20 실사고 — 위치로만 읽어 행이 통째로 겹쳐 쓰였다.
+    """
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    d = _dict_of(root)
+    d.parent.mkdir(parents=True, exist_ok=True)
+    d.write_bytes((f"---{NL}type: tag_index{NL}updated: 2026-08-18{NL}"
+                   f"status: reviewed{NL}---{NL}{NL}"
+                   f"| 별명 | 번호 | 파일 | 절 | 참조 |{NL}"
+                   f"|---|---|---|---|--:|{NL}"
+                   f"| 구성 | `478213905566` | [a.md](a.md) | 3.7 절 | 0 |{NL}"
+                   ).encode("utf-8"))
+    _run(root)
+    cells = _row_of(d, "구성")
+    assert cells[2] == "", f"파일 열을 문서명으로 읽었다: {cells[2]!r}"
+    assert cells[3] == "", f"절 열을 auto 로 읽었다: {cells[3]!r}"
+    assert "](" in cells[4], "파일 열이 제자리에 없다"

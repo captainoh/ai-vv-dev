@@ -54,7 +54,7 @@ status: reviewed
 
 - **2026-07-30** **마이그레이션 도구 2종 승격 + `Guide/doc_migration.md` 신설** — `normalize_frontmatter.py`·`relink_docs.py` 를 `scripts/` 로 · **그대로 옮기지 않았다** — 대응표를 **`--map` 외부 파일로 분리** · 결함 3건 반영 · 검증: 멱등성(74문서 변경 0) + 합성 시험 · **함정 5건을 절차서에 박제** → [Guide](../Guide/doc_migration.md)
 
-- **2026-07-30** **`check_docs.py` 를 다른 프로젝트에 실적용**(예정 7번 해소) — `md_to_video` 74문서에서 **E3 32·L1 3·W1 1건** · **`F4` 가 3개월 묵은 결함을 드러냈다**(옛 검사기는 값을 보지 않았다) · 그 프로젝트의 `check_md_format.py` 를 **대체·삭제**(체계 §7.1[축병존]<!--r510853750960-->) → [경위](../../../md_to_video/documents/Works/doc_system_migration/work_plan.md)
+- **2026-07-30** **`check_docs.py` 를 다른 프로젝트에 실적용**(예정 7번 해소) — `md_to_video` 74문서에서 **E3 32·L1 3·W1 1건** · **`F4` 가 3개월 묵은 결함을 드러냈다**(옛 검사기는 값을 보지 않았다) · 그 프로젝트의 `check_md_format.py` 를 **대체·삭제**([체계 §7.1]<!--r510853750960-->) → [경위](../../../md_to_video/documents/Works/doc_system_migration/work_plan.md)
 
 - **2026-07-30** **`wiki/` 폴더 삭제 · `CLAUDE.md` §0 을 `documents/` 기준으로 재작성** — 동결(2026-07-27)된 Pass A 사본이 정본보다 **낡아 있었다** · 추적 파일 6개 제거 · wiki 링크 **4곳** 대체 · **삭제 전 흘림 1건 보충** → [Guide/verify.md](../Guide/verify.md) §2-1
 

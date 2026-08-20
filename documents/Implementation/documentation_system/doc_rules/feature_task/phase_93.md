@@ -12,7 +12,7 @@ status: closed
 | **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md) — **Phase A** |
 | **성격** | 규격이 먼저 선다 — 코드·실물은 2~4단이 받는다 |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
 
 ---
 
@@ -31,5 +31,5 @@ status: closed
 
 ### 왜 `changelog` 계열을 본뜨나
 
-체계 §4.2.0[type목록]<!--r227778700382--> 에 이미 `changelog` · `changelog_index` · `changelog_entry` 삼형제가 있다.
+[체계 §4.2.0]<!--r227778700382--> 에 이미 `changelog` · `changelog_index` · `changelog_entry` 삼형제가 있다.
 **같은 모양**이므로 새 이름을 짓지 않는다 — 이름을 지으면 두 계열이 갈라진다.

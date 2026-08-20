@@ -11,7 +11,7 @@ status: closed
 | **변경 대상** | `scripts/check_docs.py` — `item_length()` |
 | **계기** | 조율형 [`doc_ref_hidden_key`](../../../../Works/doc_ref_hidden_key/work_plan.md) |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 
 ---
 

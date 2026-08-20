@@ -13,7 +13,7 @@ status: closed
 
 **경위**: 조율형 [`Works/running_section_link_target`](../../../../Works/running_section_link_target/work_plan.md) Phase A
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **통과·되고 있음** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과·되고 있음** — 상태 표시 전용
 
 ---
 
@@ -38,7 +38,7 @@ status: closed
 
 ### `status: corrected` 를 안 붙인 이유
 
-체계 §5.3[정정배너]<!--r667619027834--> (4)는 정정된 박제에 `status: corrected` 를 요구한다.
+[체계 §5.3]<!--r667619027834--> (4)는 정정된 박제에 `status: corrected` 를 요구한다.
 **Phase 파일에는 붙이지 않았다**(사용자 결정) — `gen_work_task_index.py` 의
 `MARK` 에 그 값이 없어 **`FALLBACK = "⬜"`(미착수)로 표시**되기 때문이다.
 완료된 Phase 가 색인에서 미착수로 읽히면 배너보다 큰 오해를 낳는다.

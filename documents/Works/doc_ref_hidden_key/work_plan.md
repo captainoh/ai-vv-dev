@@ -16,7 +16,7 @@ source:
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): **가장 자주 틀리는 곳**은 🔴 · 🟢 **끝남·통과** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 🔴 · 🟢 **끝남·통과** — 상태 표시 전용
 
 ---
 
@@ -49,7 +49,7 @@ Tag 를 붙이는 순간 그 절 번호는 **평문 서술에서 기계 관리 �
 `changelog_entry` 의 「대상」, `phase` 의 「변경 대상」에 적힌 절 번호는
 **가리킴이 아니라 「그때 무엇을 고쳤나」의 기록**이다.
 
-갱신하면 *"2026-07-28 에 `체계 §4.5`[수치자동]<!--r486376480671--> 를 고쳤다"* 가 나중에 `체계 §4.9`[상위링크]<!--r333758366061--> 로 바뀌어
+갱신하면 *"2026-07-28 에 [체계 §4.5]<!--r486376480671--> 를 고쳤다"* 가 나중에 [체계 §4.9]<!--r333758366061--> 로 바뀌어
 **이력이 거짓이 된다**(작업 원칙 `WP-21`[WP-21]<!--r476959438020-->).
 
 **예외는 「박제라서」가 아니라 「그 번호가 기록이라서」다.**
@@ -58,7 +58,7 @@ Tag 를 붙이는 순간 그 절 번호는 **평문 서술에서 기계 관리 �
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 체계 §4.3.2[Tag규격]<!--r813540782699-->·§5.2.1 · `v8.86` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| A | [체계 §4.3.2]<!--r813540782699-->·§5.2.1 · `v8.86` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | A | `--sync-refs` · 시험 넷 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | A | `검사 W8` 이 숨은 번호를 세지 않게 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | B | 3,015건 적용 | `documents/**` |

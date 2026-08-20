@@ -11,7 +11,7 @@ status: closed
 | **변경 대상** | `scripts/gen_tags.py` — `section_index()` · `sync_skills()` |
 | **계기** | 조율형 [`skill_ref_hidden_key`](../../../../Works/skill_ref_hidden_key/work_plan.md) |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 
 ---
 

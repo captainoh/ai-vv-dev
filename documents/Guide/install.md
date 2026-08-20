@@ -10,7 +10,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"새 장치에서 어떻게 설치하나"* |
-| **답하지 않는 것** | **왜 그렇게 하는가** — `SyRS`·`Decisions` 가 정본이다(체계 §3.9[참고문서]<!--r467818249513-->) |
+| **답하지 않는 것** | **왜 그렇게 하는가** — `SyRS`·`Decisions` 가 정본이다([체계 §3.9]<!--r467818249513-->) |
 | **다음 문서** | 설치 후 확인은 [verify.md](verify.md) · 일상 운용은 [workflow.md](workflow.md) |
 | **수명주기** | **갱신** — 명령·버전이 바뀌면 고친다 |
 
@@ -220,7 +220,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **`HANDOVER.md` §3·§4 · 저장소 루트 `README.md` §부트스트랩·§프로필 적용·§Claude ·
   설계 문서 §5.0·§5.1** 이다.
-  **근거는 옮기지 않고 `SyRS` 링크로 바꿨다**(체계 §3.9[참고문서]<!--r467818249513-->: *"`Guide` 에는 «왜» 를 쓰지 않는다"*) —
+  **근거는 옮기지 않고 `SyRS` 링크로 바꿨다**([체계 §3.9]<!--r467818249513-->: *"`Guide` 에는 «왜» 를 쓰지 않는다"*) —
   권한 목록·MCP 건너뛰기의 이유가 그것이다.
 
 ---

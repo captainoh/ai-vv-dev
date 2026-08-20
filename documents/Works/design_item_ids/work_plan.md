@@ -17,9 +17,9 @@ source:
 | **변경 대상** | [체계 §4.2.5](../../documentation_system/04_format.md) · [§4.1.1](../../documentation_system/04_format.md) · `check_docs.py` |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 58** |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-> **상위 링크가 없는 이유**: 요구를 이행하는 것이 아니라 **규격과 그 장치를 고치는** 작업이다(체계 §4.9[상위링크]<!--r333758366061-->).
+> **상위 링크가 없는 이유**: 요구를 이행하는 것이 아니라 **규격과 그 장치를 고치는** 작업이다([체계 §4.9]<!--r333758366061-->).
 
 ---
 
@@ -60,7 +60,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717--> — 형태를 정한다 | [`Decisions/`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) |
-| B | 규격 — 체계 §4.2.5[implements]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
+| B | 규격 — [체계 §4.2.5]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
 | C | 검사 — 계열 확장 · 존재 · 유일성 · 시험 | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md) |
 | D | 실물 14건 | **여기**(이 폴더) |
 
@@ -100,7 +100,7 @@ ADR 1건 · 규격 두 절 · 코드 두 검사 · 절 제목 8곳 · frontmatte
 ## 변경이력
 
 - **2026-08-17 (2차)** — `doc-place` 판정을 밟았다(`hook H7` 환기).
-  **조율형 `Works/`** 로 확정 — 자리가 넷이고(ADR · 규격 Phase · 검사 Phase · 실물) 조율표와 양방향 링크를 갖췄다(체계 §3.8.8[조율형]<!--r135776853986-->).
+  **조율형 `Works/`** 로 확정 — 자리가 넷이고(ADR · 규격 Phase · 검사 Phase · 실물) 조율표와 양방향 링크를 갖췄다([체계 §3.8.8]<!--r135776853986-->).
   **그 자리에서 두 벌 하나를 찾았다** — §3 의 판단 표가 `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717--> 와 겹쳐 **한 줄 + 링크**로 줄였다.
 
 - **2026-08-17** — 신설. 분석·계획은 답변-39.

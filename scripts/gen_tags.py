@@ -331,7 +331,7 @@ def _realias(line: str, by_alias: dict, skip: list) -> list:
             continue                        # 닻은 원문이다
         if any(a <= m.start() < b for a, b in skip):
             continue
-        want = by_alias.get(m["num"])
+        want = (by_alias or {}).get(m["num"])
         if not want or want == m["alias"]:
             continue
         edits.append((m.start("alias"), m.end("alias"), want))
@@ -416,7 +416,7 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
 def sync_refs(root: Path, by_sec: dict, by_num: dict,
               dry: bool = False,
               by_file: dict | None = None,
-              by_alias: dict | None = None,
+              by_alias: dict | None = None,   # 번호 → 별명 (제안·부착에 쓴다)
               infer: bool = False,
               cands: list | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
@@ -498,13 +498,19 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       #   울리면 매 실행이 실패하고 체계 §6 의 경보 피로가 된다.
                       if not pair:
                           continue
+                      # 🔴 제안은 «새 표기» 다(체계 v8.105) — 접두는 별명 «안» 으로 들어간다.
+                      #    옛 형태로 제안하면 방금 옮긴 3,074건과 다시 갈라진다.
                       if cands is not None:
                           cands.append((rel, i + 1, m.group(0),
-                                        f"{m.group(1)}{sec}[{pair[1]}]<!--r{pair[0]}-->"))
+                                        f"[{(by_alias or {}).get(pair[0], pair[1])}]<!--r{pair[0]}-->"))
                       if not infer:
                           continue
                       hit_sec, key = (sec, pair[1]), pair[0]
                       what = ""
+                      # 새 표기로 붙인다 — 접두를 밖에 두지 않는다
+                      edits.append((m.start(), m.end(),
+                                    f"[{(by_alias or {}).get(key, pair[1])}]<!--r{key}-->"))
+                      continue
                   target = hit_sec if tag is None else found_hit
                   if not target:
                       # 열쇠는 «있는데» 사전에 없다 — 그 절이 사라졌다는 뜻이다

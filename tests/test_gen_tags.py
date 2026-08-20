@@ -218,7 +218,7 @@ def test_name_is_added_when_missing(tmp_path: Path) -> None:
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)\n")
     r = _run(root, "--sync-skills", "--auto-key")
     assert r.returncode == 0, r.stderr
-    assert "체계 §3.7.3[구성]<!--r478213905566-->" in _skill_text(root)
+    assert "[구성]<!--r478213905566-->" in _skill_text(root)
 
 
 def test_wrong_name_is_corrected(tmp_path: Path) -> None:
@@ -226,7 +226,7 @@ def test_wrong_name_is_corrected(tmp_path: Path) -> None:
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3[옛이름])\n")
     _run(root, "--sync-skills", "--auto-key")
     t = _skill_text(root)
-    assert "체계 §3.7.3[구성]<!--r478213905566-->" in t and "옛이름" not in t
+    assert "[구성]<!--r478213905566-->" in t and "옛이름" not in t
 
 
 def test_sync_is_idempotent(tmp_path: Path) -> None:
@@ -310,7 +310,7 @@ def test_documents_are_synced_too(tmp_path: Path) -> None:
                             "Works/w/walkthrough.md": "본다 (체계 §3.7.3)\n"})
     _run(root, "--sync-refs", "--auto-key")
     t = (root / "documents" / "Works" / "w" / "walkthrough.md").read_text(encoding="utf-8")
-    assert "체계 §3.7.3[구성]<!--r478213905566-->" in t, t
+    assert "[구성]<!--r478213905566-->" in t, t
 
 
 def test_profiles_and_directives_are_synced(tmp_path: Path) -> None:
@@ -329,7 +329,7 @@ def test_profiles_and_directives_are_synced(tmp_path: Path) -> None:
 
     _run(root, "--sync-refs", "--auto-key")
 
-    want = "체계 §3.7.3[구성]<!--r478213905566-->"
+    want = "[구성]<!--r478213905566-->"
     tpl = (root / "profiles" / "workspace" / "CLAUDE.template.md").read_text(encoding="utf-8")
     com = (root / "directives" / "common.md").read_text(encoding="utf-8")
     assert want in tpl, tpl
@@ -365,7 +365,7 @@ def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
 
     out = (root / "profiles" / "mixed.md").read_text(encoding="utf-8").split(NL)
     assert out[0].endswith("<!--tag:skip-->") and "[구성]" not in out[0], out[0]
-    assert "체계 §3.7.3[구성]<!--r478213905566-->" in out[1], out[1]
+    assert "[구성]<!--r478213905566-->" in out[1], out[1]
 
 
 def test_anchors_outside_documents_are_collected(tmp_path: Path) -> None:
@@ -687,4 +687,4 @@ def test_auto_key_opts_into_inference(tmp_path: Path) -> None:
     """모드를 켜야 붙인다."""
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)" + NL)
     _run(root, "--sync-refs", "--auto-key")
-    assert "체계 §3.7.3[구성]<!--r478213905566-->" in _skill_text(root)
+    assert "[구성]<!--r478213905566-->" in _skill_text(root)

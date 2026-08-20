@@ -12,7 +12,7 @@ status: closed
 | **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
 | **차단 요소** | 없음 |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
 **세부는 [계획서](work_plan.md)가 갖는다.**
 
@@ -31,7 +31,7 @@ status: closed
 
 ## C단 — 박제 정정·마감 🟢 (2026-08-18)
 
-- [x] 박제 둘에 체계 §5.3[정정배너]<!--r667619027834--> 의 **(c) 오류 정정** 4단계 — 취소선 · 배너 · 이력 · `status: corrected`
+- [x] 박제 둘에 [체계 §5.3]<!--r667619027834--> 의 **(c) 오류 정정** 4단계 — 취소선 · 배너 · 이력 · `status: corrected`
 - [x] `V1`~`V5` 전부 통과 · 시험 **482건** · 변이 18종
 - [x] **202차** 등재 · [`helpers` Phase 11](../../Implementation/tag_tool/gen_tags/feature_task/phase_06.md) ·
       [`doc_checker` Phase 110](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_110.md)

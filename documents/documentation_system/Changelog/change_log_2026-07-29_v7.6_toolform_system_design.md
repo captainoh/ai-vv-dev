@@ -14,7 +14,7 @@ status: reviewed
 
 ---
 
-**도구형에 `System_Design/` 을 조건부로 열었다**(체계 §1.1[적용범위]<!--r675127520621-->).
+**도구형에 `System_Design/` 을 조건부로 열었다**([체계 §1.1]<!--r675127520621-->).
   `ai_agent_skills` 마이그레이션 실사에서 **체계와 현실이 어긋나는 지점이 하나 나왔다** —
   `typed_manifest_design.md` 는 rev.17 까지 개정된 **살아 있는 아키텍처 정본**인데,
   도구형 프로파일이 `System_Design/` 을 제외해 **놓을 자리가 없었다.**
@@ -23,4 +23,4 @@ status: reviewed
   2번의 근거: 2단 구조는 **Unit 개념에서 나온 것**인데 도구형에는 Unit 이 없다.
   **`Implementation/` 은 계속 제외한다** — 그 자리는 `Works/<issue>/` 가 이미 맡고 있어 둘 다 두면 갈라진다.
   판단 근거: 도구형은 *"제품이 아니라서"* MRS 가 없는 것이지 *"구조가 없어서"* 가 아니다.
-  적용 사례: `ai_agent_skills/documents/Works/doc_system_migration/work_plan.md` 체계 §7[기존규칙공존]<!--r498434978342--> 결정 2.
+  적용 사례: `ai_agent_skills/documents/Works/doc_system_migration/work_plan.md` [체계 §7]<!--r498434978342--> 결정 2.

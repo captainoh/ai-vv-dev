@@ -11,12 +11,12 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| 무엇 | 체계 §4.1.1[머리글표]<!--r561244327749--> 정정 둘 · **`검사 D12`** 신설 · 래칫 |
+| 무엇 | [체계 §4.1.1]<!--r561244327749--> 정정 둘 · **`검사 D12`** 신설 · 래칫 |
 | 왜 | 필수 행이 규격에만 있고 **아무도 재지 않는다** |
 | **변경 대상** | [체계 §4.1.1](../../documentation_system/04_format.md) · `check_docs.py` |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 61** |
 
-> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
 ---
 
@@ -54,7 +54,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 체계 §4.1.1[머리글표]<!--r561244327749--> 정정 둘 | [`documentation_system` Phase 105](../../Implementation/documentation_system/doc_rules/feature_task/phase_105.md) |
+| A | [체계 §4.1.1]<!--r561244327749--> 정정 둘 | [`documentation_system` Phase 105](../../Implementation/documentation_system/doc_rules/feature_task/phase_105.md) |
 | B | `검사 D12` · 시험 · 세 목록 | [`doc_checker` Phase 103](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_103.md) |
 | C | 기준선 · 마감 | **여기**(이 폴더) |
 

@@ -9,7 +9,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [Phase 130](../../Implementation/documentation_system/feature_task/phase_130.md) |
+| **경위** | [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md) |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

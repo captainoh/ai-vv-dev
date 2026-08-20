@@ -17,7 +17,7 @@ status: reviewed
 
 - **2026-08-17 (179차)** **`sdd_top` 신설 · 형태를 «머리글 행» 으로** — `v8.73`: 한 값이 세 종류를 덮어 이름을 잠글 수 없었다. 실물 12건 이행 · `검사 D10`(계열·형태 대조) 신설 · `검사 D6` 결함 1건. [경위](../Works/chain_one_step_up/walkthrough.md)
 
-- **2026-08-17 (178차)** **`implements` 를 «바로 위» 로 다시 정의했다** — `v8.72`: *«가장 가까운 요구층»* 여섯 자가 설계·구현·시험을 모두 요구로 건너뛰게 해 **방사형**이었다 · 체계 §4.2.5[implements]<!--r619387331328--> 신설 · 짝 문서 5건 — 🔴 **원인은 필드가 아니라 이름 체계**(설계층 ID 0건 · 구현층은 경로) · `verifies` 는 별개 축으로 남겼다 · 실물·검사는 예정 57 → [경위](../Implementation/documentation_system/feature_task/phase_102.md)
+- **2026-08-17 (178차)** **`implements` 를 «바로 위» 로 다시 정의했다** — `v8.72`: *«가장 가까운 요구층»* 여섯 자가 설계·구현·시험을 모두 요구로 건너뛰게 해 **방사형**이었다 · 체계 §4.2.5[implements]<!--r619387331328--> 신설 · 짝 문서 5건 — 🔴 **원인은 필드가 아니라 이름 체계**(설계층 ID 0건 · 구현층은 경로) · `verifies` 는 별개 축으로 남겼다 · 실물·검사는 예정 57 → [경위](../Implementation/documentation_system/doc_rules/feature_task/phase_102.md)
 
 - **2026-08-17 (177차)** **항목 파일에 「경위」 행 · 검사 `D9` 신설** — 예정 53 완료(`v8.71`): `D5`·`W8` 이 **날짜 불릿이라는 «모양»** 을 근거로 삼아 폴더형에서 조용했다(실측 0 대 1) — 🔴 **근거를 규격이 정한 «행» 으로 옮겼다** · 인라인 갈래는 **끄지 않아 소급 이행 0** · 실물 10건 이행 + 발췌본 9건 재생성을 **먼저** 하고 검사를 나중에 켰다 · 오탐 0 · 시험 385 → [경위](../Works/completed_entry_checks/walkthrough.md)
 
@@ -45,11 +45,11 @@ status: reviewed
 
 - **2026-08-16 (165차)** **문서 종류에 맞춘 개명 — 저장소 셋** — 파일 **261** · 폴더 **30** · 링크 **1,578** · subtree 둘 **push-back** · 🔴 **회수는 «지우기» 가 아니라 «옮기기»** — 옛 이름을 빼면 `검사 L4` 가 침묵해 「검사 없는 자리」가 된다 · 개명이 결함 넷을 드러냈다 → [경위](../Works/rename_by_document_kind/walkthrough.md)
 
-- **2026-08-16 (164차)** **`type` 을 문서 종류로 · `status` 를 축으로 갈랐다 — 규격 확정** — 체계 `v8.58`~`v8.62` 검증 통과: `type` **24개가 문서 하나씩에 대응**(겸직 소멸) · `status` **축 넷** · `withdrawn` 삭제 · **구역 두 층**과 「특수 구역」 정의 · 🔴 **실물 564 문서 미분류 0건** · 검증이 결함 1건을 잡아 `v8.62` 로 넓혔다 → [Phase 90](../Implementation/documentation_system/feature_task/phase_90.md)
+- **2026-08-16 (164차)** **`type` 을 문서 종류로 · `status` 를 축으로 갈랐다 — 규격 확정** — 체계 `v8.58`~`v8.62` 검증 통과: `type` **24개가 문서 하나씩에 대응**(겸직 소멸) · `status` **축 넷** · `withdrawn` 삭제 · **구역 두 층**과 「특수 구역」 정의 · 🔴 **실물 564 문서 미분류 0건** · 검증이 결함 1건을 잡아 `v8.62` 로 넓혔다 → [Phase 90](../Implementation/documentation_system/doc_rules/feature_task/phase_90.md)
 
-- **2026-08-16 (163차)** **여덟 건을 오늘 작업이 만들었다** — 16개 파일 전수 정독 후 13건 보수(`v8.61`): 🔴 **용어 요약표가 변경이력 구역 «안»에 들어가 있었다**(11건) — `v8.59` 가 정의한 「특수 구역」의 모양이다 · `updated:` **11건** 미갱신(어느 검사도 안 잡는다) · §5.2 `Project_Task` 행이 같은 표 안에서 모순 · **전부 «일괄 편집»에서 났다** → [Phase 92](../Implementation/documentation_system/feature_task/phase_92.md)
+- **2026-08-16 (163차)** **여덟 건을 오늘 작업이 만들었다** — 16개 파일 전수 정독 후 13건 보수(`v8.61`): 🔴 **용어 요약표가 변경이력 구역 «안»에 들어가 있었다**(11건) — `v8.59` 가 정의한 「특수 구역」의 모양이다 · `updated:` **11건** 미갱신(어느 검사도 안 잡는다) · §5.2 `Project_Task` 행이 같은 표 안에서 모순 · **전부 «일괄 편집»에서 났다** → [Phase 92](../Implementation/documentation_system/doc_rules/feature_task/phase_92.md)
 
-- **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/feature_task/phase_91.md)
+- **2026-08-16 (162차)** **규격이 «틀린 지시» 를 하고 있었다** — 체계 전수 정합성 12건 보수(`v8.60`): 🔴 **§3.14 가 변경이력 로그에 `status: closed` 를 달라고 했다** — `v8.58` 이 그것을 작업 문서 전용으로 좁힌 뒤였다 · **8건이 «두 표가 같은 집합을 나눠 갖는» 자리**에서 나왔다 — 구조가 만든 결함 · `metrics` 값 신설 · `module_task` 개명 → [Phase 91](../Implementation/documentation_system/doc_rules/feature_task/phase_91.md)
 
 - **2026-08-16 (161차)** **축이 「폴더」였던 것이 원인이다** — `v8.56` 정정(`v8.57` · 사용자 지적): 「진행 중」 행은 **닫히는 단위**를 건다 — `Works/…/Work_Task.md` 또는 `Work_Task/phase_NN.md` · 🔴 **규칙만 고쳤으면 감시가 0인 채였다** — `검사 W11` 이 `endswith("Work_Task.md")` 로 걸러 Phase 링크를 안 봤다 · **결과(그 행을 내린 것)는 유지된다** → [경위](../Works/running_section_link_target/walkthrough.md)
 
@@ -67,7 +67,7 @@ status: reviewed
 
 - **2026-08-15 (154차)** **코드 «안» 의 문서는 어느 검사도 안 본다** — 코드↔문서 정합성 5건 보수(조율형 · 네 Feature): 🔴 `project_task_files()` 가 `Unit_Task` 를 도는데 **docstring 은 `Project_Task` 만 말하고 있었다** · 같은 문장이 `SDD` 02·체계 §3.14[task3층]<!--r358220900784--> 에도 · 변경 계약이 **sub 기준선을 못 잡는** 잠재 침묵 · `tests/README` 5 → 9 → [경위](../Works/doc_code_consistency_sweep/walkthrough.md)
 
-- **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/feature_task/phase_86.md)
+- **2026-08-15 (153차)** **코드가 체계보다 앞선 자리를 찾았다** — 체계 정합성 분석 후 5건 보수(`v8.55`): 🔴 **`_completed_zone` 이 `Unit_Task` 를 이미 면제하는데 §5.2 표에 그 행이 없었다** — **코드가 앞서면 검사가 정상이라 아무도 의심하지 않는다** · `98_glossary` 5행 · `updated:` 3건 · `phase_NN` 표기 정합 · 지도·대응표 · **누적 갭은 분모를 못 세 예정 48 로** → [Phase 86](../Implementation/documentation_system/doc_rules/feature_task/phase_86.md)
 
 - **2026-08-15 (152차)** **이름만 바꾼 채 남아 있었다** — 예정 47 닫힘: **검사 `D8` 신설**(`Implementation/` 의 완료 보고 · `D2` 순회에 얹되 코드는 분리) · 🔴 **순서를 뒤집었다** — 정리를 먼저 하면 0건이 되어 「도는지」를 못 본다 · **변종(`walkthrough_*.md`)까지 보게 해 `md_to_video` 2건이 드러났다** — 정확한 이름만 봤다면 계속 남았다 · 체계 §3.8.3[구성]<!--r478213905566--> **근거를 실측으로 교체**(`v8.54`) → [Phase 87](../Implementation/rule_monitoring/doc_checker/feature_task/phase_87.md)
 

@@ -32,5 +32,5 @@ status: reviewed
 **순서를 지킨 덕을 봤다** — 실물을 먼저 0으로 만든 뒤 켰기 때문에 기준선을 손댈 일이 없었다.
 반대로 갔다면 25건이 쏟아져 「검사를 끄거나 기준선에 굳히거나」의 갈림이 왔다.
 
-`v8.98` · [Phase 127](../../Implementation/documentation_system/feature_task/phase_127.md) ·
+`v8.98` · [Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md) ·
 [Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md) · 시험 503.

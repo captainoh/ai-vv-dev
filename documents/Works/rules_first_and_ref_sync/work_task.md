@@ -30,7 +30,7 @@ status: closed
 - [x] 체계 §4.3.2[Tag규격]<!--r813540782699--> 에 **하위 절 둘** 신설
 - [x] **동기화 범위** — 판정 기준을 「배포되는가」 하나로. `profiles/`·`directives/` 를 대상에
 - [x] **제외 표시** — 줄 끝 `<!--tag:skip-->` · 붙이는 이는 사람 · 「대상」 행 제외와 같은 성격
-- [x] `v8.91` · 변경로그 · [Phase 119](../../Implementation/documentation_system/feature_task/phase_119.md) · 계획서 19차
+- [x] `v8.91` · 변경로그 · [Phase 119](../../Implementation/documentation_system/doc_rules/feature_task/phase_119.md) · 계획서 19차
 - [x] 🔴 **자동 판별을 만들지 않기로 적었다** — 백틱 안이라고 예시가 아니다.
       `documents/` 에는 백틱으로 감싼 **진짜 가리킴**이 여럿이고 그 형태가 맞다
 - [x] **`SDD` `DD-DS-06`[DD-DS-06]<!--r455034603227--> 신설** — 신선도가 잡았다. 규격만 있고 설계가 비면 사슬이 끊긴다.
@@ -44,7 +44,7 @@ status: closed
 - [x] `SKIP_MARK`(`<!--tag:skip-->`) — `RECORD_ROW` 와 **같은 자리**에서 그 줄을 건너뛴다
 - [x] `sync_skills` → **`sync_refs`** · 옛 이름은 별칭(인자 `--sync-skills` 와 같은 방식)
 - [x] 회귀 시험 **3건** — 대상 확장 · 제외 표시 · **제외는 그 줄뿐** · `tests/README` 등재
-- [x] 전체 **488 통과** · [Phase 13](../../Implementation/rule_monitoring/helpers/feature_task/phase_13.md) · 계획서 변경이력
+- [x] 전체 **488 통과** · [Phase 13](../../Implementation/tag_tool/gen_tags/feature_task/phase_08.md) · 계획서 변경이력
 - [x] 🔴 **아직 돌리지 않았다** — `--sync-refs` 를 지금 돌리면 예시에 열쇠가 붙는다.
       **E단이 제외 표시를 먼저 붙인 뒤** 돌린다
 

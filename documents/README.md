@@ -81,7 +81,7 @@ documents/
 ├─ OCD/OCD.md                    [갱신] 운용 개념 — 사슬의 꼭대기
 ├─ SyRS/SyRS.md                  [갱신] 시스템 요구
 ├─ SDD/                [갱신] 아키텍처 — SDD_Top(진입점) + 설계 4개
-├─ Implementation/<Unit>/<기능>/  계획[갱신] · feature_task[누적] — Skills · Deploy · rule_monitoring · documentation_system
+├─ Implementation/<Unit>/<기능>/  계획[갱신] · feature_task[누적] — Skills · Deploy · rule_monitoring · documentation_system · tag_tool
 ├─ Integration_Test/             계획[갱신] + results/<날짜>[박제]
 │
 ├─ Works/<issue>/                계획[갱신→박제] · work_task[누적] · walkthrough[박제]

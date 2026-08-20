@@ -19,12 +19,12 @@ status: closed
 ## A단 — 도구 🟢 (2026-08-19)
 
 - [x] 코드 span 안의 `§N` 을 **span 밖 열쇠**로 갱신한다
-- [x] 회귀 시험 1건 · [Phase 17](../../Implementation/rule_monitoring/helpers/feature_task/phase_17.md)
+- [x] 회귀 시험 1건 · [Phase 17](../../Implementation/tag_tool/gen_tags/feature_task/phase_12.md)
 
 ## B단 — 절 제목 이동 🟢 (2026-08-19)
 
 - [x] 대응표로 **38개 절** 제목을 한 번에
-- [x] `v8.96` · 변경로그 · [Phase 124](../../Implementation/documentation_system/feature_task/phase_124.md)
+- [x] `v8.96` · 변경로그 · [Phase 124](../../Implementation/documentation_system/doc_rules/feature_task/phase_124.md)
 - [x] 🔴 **대응표를 두 번 적용해** 진입점 표가 두 칸 밀렸다 — `검사 R2` 29건으로 잡아 되돌렸다
 
 ## C단 — 인용 치환 🟢 (2026-08-19)

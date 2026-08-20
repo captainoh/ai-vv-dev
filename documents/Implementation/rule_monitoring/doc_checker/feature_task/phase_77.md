@@ -44,4 +44,4 @@ status: closed
 `completed_031_060.md:29` 는 **본문 326자**로 진짜 초과다.
 누적 구역의 기존 줄은 손대지 않으므로(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) 경고로 남는 것이 정상이다.
 
-**조율 있음** — 체계 문구는 `documentation_system` [Phase 15](../../../documentation_system/feature_task/phase_15.md) 가 맡았다.
+**조율 있음** — 체계 문구는 `documentation_system` [Phase 15](../../../documentation_system/doc_rules/feature_task/phase_15.md) 가 맡았다.

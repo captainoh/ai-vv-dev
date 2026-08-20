@@ -81,7 +81,7 @@ if not target.endswith("Work_Task.md"):
 ## 6. 경위
 
 - 조율형 작업: [`Works/running_section_link_target`](../../Works/running_section_link_target/walkthrough.md)
-- 규칙 판: [`documentation_system` Phase 89](../../Implementation/documentation_system/feature_task/phase_89.md)
+- 규칙 판: [`documentation_system` Phase 89](../../Implementation/documentation_system/doc_rules/feature_task/phase_89.md)
 - 검사기: [`doc_checker` Phase 89](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md)
 - 정정 대상: [`v8.56` 로그](change_log_2026-08-16_v8.56_running_section_finite_only.md)
 

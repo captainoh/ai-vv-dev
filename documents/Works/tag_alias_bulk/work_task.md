@@ -22,7 +22,7 @@ status: closed
 - [x] `implements` 에 둘 추가 · `source:` 에 `04_format.md`
 - [x] `status: draft` → `reviewed`
 - [x] §3.1 「없으면 만든다」에 조건 한 마디
-- [x] [Phase 112](../../Implementation/documentation_system/feature_task/phase_112.md) · 계획서 12차
+- [x] [Phase 112](../../Implementation/documentation_system/doc_rules/feature_task/phase_112.md) · 계획서 12차
 
 **곁들여 `SyRS` §5 를 둘 고쳤다** — `SR-53`[SR-53]<!--r500305489772--> 을 🟢 로 올리고(197차),
 `SR-54`[SR-54]<!--r709669863690--> 의 *"표 행 45개와 정확히 일치한다"* 에 **정정을 덧붙였다.**

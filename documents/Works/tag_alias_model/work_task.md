@@ -8,7 +8,7 @@ status: draft
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | Phase 4 완료 → Phase 5 대기 |
+| **현재 단계** | Phase 5 완료 → Phase 6 대기 |
 | **다음 작업** | 체계 §4.3.2[Tag규격]<!--r813540782699--> 규격 개정 · ADR 신설 |
 | **차단 요소** | 없음 — 접두는 A안으로 확정됐다 |
 | **계획** | [work_plan.md](work_plan.md) · 조율표는 그 §3 |
@@ -152,7 +152,7 @@ status: draft
 
 ## Phase 4 — Tag 방식 파일 참조 ✅ (2026-08-20)
 
-**경위: [documentation_system Phase 133](../../Implementation/documentation_system/feature_task/phase_133.md)**
+**경위: [documentation_system Phase 133](../../Implementation/documentation_system/doc_rules/feature_task/phase_133.md)**
 
 - [x] 체계 **§4.3.2[Tag규격]<!--r813540782699-->** 「파일을 가리킬 때」 신설 — 경로가 **파생값**이 된다
 - [x] 체계 **§4.10[stub규칙]<!--r591963742349-->** 「갈래가 둘이다」 신설 + 제목 개정.
@@ -189,19 +189,38 @@ status: draft
       시험이 그것을 잡았다 — 「절 닻을 파일 참조로 가리키면 알린다」를 먼저 적었더니
       **코드가 그렇게 동작하지 않는다**는 것이 드러났다
 
-## Phase 5 — Unit 둘을 세우고 Phase 를 옮긴다 ⬜
+## Phase 5 — Unit 둘을 세우고 Phase 를 옮겼다 ✅ (2026-08-20)
 
-**`documentation_system` 을 Unit 으로 만들고, `tag_tool` 을 «형제 Unit» 으로 세운다.**
+- [x] `documentation_system/doc_rules/` 신설 — Feature 문서 2종 + Phase **64건**을 내렸다
+- [x] **Unit `tag_tool/`** + Feature **`gen_tags/`** 신설 — 골격 2종 · `implements: [DD-TT-01~05]`
+- [x] `helpers` 12건 이동 + 번호 재매김(`06`~`17` → `01`~`12`) · 제목도 함께
+- [x] 나가는 링크 **79건** — 경로를 **풀어서** 판정했다(밖으로 나가는 것만 한 단)
+- [x] 들어오는 링크 **99건** — 실물이 있는 것만 고쳤다(짐작하지 않았다)
+- [x] 옮긴 12건으로의 링크 **35건** — 경로와 번호를 함께
+- [x] `helpers` 정리 — **번호 대조 한 줄** · 「옮긴 것」 행. **본문은 안 고쳤다**
+- [x] 색인 재생성 · 문서 지도에 `tag_tool` · 조율표 자리 칸을 **실물 링크로**
+- [x] **Tag 방식 본보기 1건** — `doc_rules/feature_plan.md` 에 파일 닻, `SDD` 참조를 Tag 표기로
 
-- [ ] `documentation_system/doc_rules/` 신설 — 지금 Feature 문서 + Phase **63건**을 내린다
-      (Phase 4 의 것까지 **64건**)
-- [ ] **Unit `tag_tool/`** 신설 + Feature **`gen_tags/`** — 골격 2종 · `implements: [DD-TT-01~05]`
-      **`documentation_system` 아래가 아니라 «형제 Unit» 이다** — 설계 하나 = Unit 하나(`SDD_Top` §1)
-- [ ] `helpers` 의 gen_tags Phase **12건** → **`tag_tool/gen_tags/feature_task/`** + 번호 재매김(`01`~`12`)
-- [ ] 들어오는 링크 **108건** — Phase 4 의 Tag 방식으로 바꾼다(경로만 고치지 않는다)
-- [ ] 나가는 링크 **78건** — `doc_rules` 가 한 단 깊어진다(기계적 치환)
-- [ ] `helpers` 정리 — 색인 · 「도구 2건」 · 계획서
-- [ ] 색인 재생성 · 조율표의 자리 칸을 실물 링크로
+### 실증 — 실제 저장소에서 돌았다
+
+`SDD` 의 참조를 **일부러 틀린 경로**로 바꾼 뒤 `--sync-refs` 를 돌렸더니 되돌아왔다.
+Phase 4 가 만든 장치가 실물에서 처음 값을 했다.
+
+### 적용 범위 판정 — 전량이 아니다
+
+| 갈래 | 건수 | 어떻게 |
+|---|--:|---|
+| 갱신형 참조 | 1 | **Tag 표기로 전환** |
+| 박제 참조(`closed`·`changelog_entry`·`completed`) | 대부분 | **경로만 고쳤다** |
+
+체계 §4.10[stub규칙]<!--r591963742349--> 이 *"전량에 붙이지 않는다 — 자주 움직이는 것부터"* 로 정한다.
+**박제를 Tag 로 전환하면 박제를 무더기로 만지게 된다** — 이동에 필요한 최소만 했다.
+
+### 왜 «세지» 않고 «풀었나»
+
+경로 문자열을 세면 **안쪽을 가리키는 링크까지 고친다** — 그것은 함께 움직였으므로 그대로여야 한다.
+그래서 링크마다 **옛 자리에서 실제로 풀어** 밖으로 나가는지 판정했고,
+들어오는 쪽은 **새 자리에 실물이 있는지** 확인한 것만 고쳤다.
 
 ## Phase 6 — 규격·결정 ⬜
 

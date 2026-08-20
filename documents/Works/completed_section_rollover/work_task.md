@@ -24,7 +24,7 @@ status: closed
 
 ## B — 규격 🟢
 
-- [x] `W12` 를 **세 목록에** → [`documentation_system` Phase 94](../../Implementation/documentation_system/feature_task/phase_94.md)
+- [x] `W12` 를 **세 목록에** → [`documentation_system` Phase 94](../../Implementation/documentation_system/doc_rules/feature_task/phase_94.md)
 - [x] §3.13.2 진입점 색인 한 줄 · 변경 로그 `v8.64`
 - [x] 검증 **V4**(`검사 D3`)
 

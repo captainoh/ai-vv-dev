@@ -62,7 +62,7 @@ Project_Task.md  §3           구간 색인          ← 모양이 거의 안 �
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 — 체계 §3.13.2[완료폴더]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/feature_task/phase_93.md) |
+| A | 규격 — 체계 §3.13.2[완료폴더]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md) |
 | B | 검사기 — type 등재 · 구간 폴더 순회 · **`D7` 폐기** | [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md) |
 | C | **`gen_module_task.py`** 신설 | [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md) |
 | D | `skill` 3건 | [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md) |

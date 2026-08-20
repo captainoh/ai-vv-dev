@@ -71,7 +71,7 @@ status: reviewed
 **`doc-place` §0 표가 도구형 `System_Design` 을 「단층」으로 적는다** —
 이 판으로 낡았다. 정리는 [`Project_Task`](../../Project_Task.md) **예정 26**.
 
-경위: [`Implementation/documentation_system`](../../Implementation/documentation_system/feature_task.md) Phase 3 ·
+경위: [`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) Phase 3 ·
 산출물 [`SDD_Top`](../../SDD/SDD_Top.md)
 
 ## 용어 요약표

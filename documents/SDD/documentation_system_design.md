@@ -17,7 +17,7 @@ source:
 |------|------|
 | **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다(체계 §4.2.5[implements]<!--r619387331328-->) |
 | **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다(체계 §4.2.5[implements]<!--r619387331328--> · `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717-->) |
-| **하위** | [`Implementation/documentation_system`](../Implementation/documentation_system/feature_plan.md) |
+| **하위** | [doc_rules계획](../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**(체계 §4.3.2[Tag규격]<!--r813540782699-->) |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md) — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |
 

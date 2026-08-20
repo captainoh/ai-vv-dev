@@ -74,7 +74,7 @@ source:
 | B-2 | `normalize_frontmatter.py` | [`helpers` Phase 03](../../Implementation/rule_monitoring/helpers/feature_task/phase_03.md) |
 | B-3 | `check_doc_staleness.py` | [`relation_checkers` Phase 86](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_86.md) |
 | F-1 | `SDD/rule_monitoring` 검사 목록 | [`spec_layer` Phase 84](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_84.md) |
-| F-2 | 체계 §4.2[frontmatter]<!--r703342184161-->.x · §4.6 | [`documentation_system` Phase 97](../../Implementation/documentation_system/feature_task/phase_97.md) |
+| F-2 | 체계 §4.2[frontmatter]<!--r703342184161-->.x · §4.6 | [`documentation_system` Phase 97](../../Implementation/documentation_system/doc_rules/feature_task/phase_97.md) |
 | F-3 | `doc-work`·`doc-verify` 표 | [`doc_procedure` Phase 12](../../Implementation/Skills/doc_procedure/feature_task/phase_12.md) |
 | G | 판정·기록 | **여기**(이 폴더) |
 

@@ -61,7 +61,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 규격 한 줄 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | 규격 한 줄 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | B | 보조 패턴 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | C | 닻 2개 · 사전 확인 · 83번 정정 · 마감 | 여기(이 폴더) |
 

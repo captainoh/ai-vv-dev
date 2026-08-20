@@ -83,7 +83,7 @@ Obsidian 검색이 `-` 를 **제외 연산자**로 읽는다 — 실측에서
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | ADR + 체계 Tag 규격 `v8.82` | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | ADR + 체계 Tag 규격 `v8.82` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | B | 폭 제외 · 식별자 오등록 차단 · 회귀 시험 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | C | `gen_tags.py` · `Tag.md` | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15` + 세 곳 등재 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |

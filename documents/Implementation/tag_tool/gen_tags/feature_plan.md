@@ -1,0 +1,60 @@
+---
+type: feature_plan
+updated: 2026-08-20
+status: draft
+implements: [DD-TT-01, DD-TT-02, DD-TT-03,
+             DD-TT-04, DD-TT-05]
+source:
+  - documents/SDD/tag_tool_design.md
+  - scripts/gen_tags.py
+---
+
+# `gen_tags` — Tag 사전과 참조를 맞추는 도구 · 계획
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md) — `DD-TT-01`~`05` |
+| **진척** | [feature_task.md](feature_task.md) |
+| **산출물** | [`scripts/gen_tags.py`](../../../../scripts/gen_tags.py) |
+
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` Tag 도구](../../../SDD/tag_tool_design.md) 다.
+> 여기 옮겨 적으면 두 벌이 되어 갈라진다(체계 §4.3[SSOT]<!--r578290112078-->).
+
+> **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
+
+---
+
+## 1. 이 Feature 가 무엇인가
+
+**Tag 표기를 훑어 사전을 만들고, 참조를 그 사전에 맞춘다.**
+절 참조·추적 ID·파일 참조가 모두 이 도구를 지난다.
+
+## 2. 왜 `helpers` 가 아닌가
+
+**helper 는 요구 대응이 «없는» 것**이다(`SDD §helper` 판정 질문).
+`gen_tags` 는 `SR-53`·`SR-55`~`SR-60` 을 **직접 이행한다** — 약속이지 수단이 아니다.
+
+> **Phase 01~12 는 종전에 `rule_monitoring/helpers/` 에 있었다**(2026-08-20 이전).
+> 그 Feature 는 helper 설계를 이행하므로 **자리를 잘못 잡은 것**이었고,
+> 조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) **Phase 5** 가 옮겼다.
+> 번호는 `06`~`17` → `01`~`12` 로 다시 매겼다 — **번호 공간은 Feature 안에서 유일하다**(체계 §3.13.3[Phase분할]<!--r781179298565-->).
+
+## 3. 다음에 할 것
+
+**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) Phase 7~9** 가 받는다 —
+사전 왕복 · 별명 생성기 · ID 기계 제거와 모드 분리.
+
+## 변경이력
+
+- **2026-08-20** — Feature 를 열었다. `helpers` 에서 Phase **12건**을 옮겨 왔다.
+  **설계가 형제로 서면서**([`tag_tool_design`](../../../SDD/tag_tool_design.md)) 짝 Unit 도 형제가 됐다 —
+  `SDD_Top` §1 이 **설계 하나 = Unit 하나**를 지킨다.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 닻(anchor) | 원문에 심는 `[별명]<!--t번호-->`. **이름의 원본**이다 |
+| 참조 | 그것을 가리키는 `[별명]<!--r번호-->` |
+| 사전 | `Tag.md` — 번호로 원문을 찾는 창구. **생성물**이다 |
+| helper | 요구 대응이 **없는** 보조 도구. `gen_tags` 는 여기 해당하지 않는다 |

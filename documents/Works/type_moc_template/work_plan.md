@@ -54,7 +54,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 — 체계 §4.2.0[type목록]<!--r227778700382-->·§4.2.4·§5.2·§3.14 · 짝 문서 | [`documentation_system` Phase 99](../../Implementation/documentation_system/feature_task/phase_99.md) 🟢 |
+| A | 규격 — 체계 §4.2.0[type목록]<!--r227778700382-->·§4.2.4·§5.2·§3.14 · 짝 문서 | [`documentation_system` Phase 99](../../Implementation/documentation_system/doc_rules/feature_task/phase_99.md) 🟢 |
 | B | 검사기 — 값 등재 · `L1` 예외 · `L4` 이름 · 시험 | [`doc_checker` Phase 97](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_97.md) 🟢 |
 | C | 실물 셋 부착 · `status` · 머리글 · 가독성 | **여기**(이 폴더) 🟢 |
 

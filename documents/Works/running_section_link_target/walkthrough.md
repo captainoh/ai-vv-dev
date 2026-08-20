@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | 축을 **「닫히는가」**로 바로잡고(`v8.57`) `검사 W11` 을 Phase 파일까지 넓혔다 |
 | 결과 | `v8.56` 의 과잉 정정 완료 · 회귀 **305건** 통과 |
-| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_89.md) · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md) |
+| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_89.md) · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md) |
 
 > **이 문서가 쓰는 기호**(체계 §0.2[기호정의]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
 

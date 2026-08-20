@@ -76,7 +76,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | Phase 번호 공간 규격 신설 — 체계 §3.13.3[Phase분할]<!--r781179298565--> | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | Phase 번호 공간 규격 신설 — 체계 §3.13.3[Phase분할]<!--r781179298565--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | B | Phase 5건을 옮기고 번호를 다시 매긴다 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md) |
 | C | 도입 작업 문서 3종 신설 | 여기(이 폴더) |
 | D | 지도를 `SDD` 로 · 「Unit」 행 13곳 삭제 | 여기(이 폴더) |

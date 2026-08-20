@@ -68,7 +68,7 @@ status: reviewed
 
 **검사를 먼저 켜면 6건이 그 자리에서 붉어진다** — `v8.68`·`v8.71` 과 같은 판정선이다.
 
-경위: [`documentation_system` Phase 102](../../Implementation/documentation_system/feature_task/phase_102.md)
+경위: [`documentation_system` Phase 102](../../Implementation/documentation_system/doc_rules/feature_task/phase_102.md)
 
 ## 용어 요약표
 

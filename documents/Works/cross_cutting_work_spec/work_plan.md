@@ -83,7 +83,7 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | **A** | 실증 3건 대조 · 공통 형태 확정 | **여기**(이 폴더) |
-| **B** | `체계 §3.8.8`[조율형]<!--r135776853986--> 신설 · 판 `v8.43` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_08.md) |
+| **B** | `체계 §3.8.8`[조율형]<!--r135776853986--> 신설 · 판 `v8.43` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_08.md) |
 | **C** | `doc-place`·`doc-work` 에 지칭 한 줄 | [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md) |
 | **D** | 되짚기 — 실증 3건에 규격을 대 본다 | **여기** |
 

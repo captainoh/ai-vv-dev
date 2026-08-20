@@ -34,7 +34,7 @@ status: closed
 ## Phase A — 체계 §3.13.1[Task양식]<!--r498091526149--> 정정 ✅ (2026-08-16 · v8.57)
 
 - [x] 축을 「닫히는가」로 · 판 `v8.57` · `Changelog/` 한 파일 · `templates` 예시
-- [x] [Phase 88](../../Implementation/documentation_system/feature_task/phase_88.md) 에 정정 배너 → [Phase 89](../../Implementation/documentation_system/feature_task/phase_89.md)
+- [x] [Phase 88](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md) 에 정정 배너 → [Phase 89](../../Implementation/documentation_system/doc_rules/feature_task/phase_89.md)
 
 ## Phase C — 이행·정정 ✅ (2026-08-16)
 

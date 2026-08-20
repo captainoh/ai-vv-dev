@@ -66,7 +66,7 @@ status: reviewed
 채우려면 절을 새로 만들어야 한다. **별건으로 둔다.**
 
 경위: [`Works/sdd_design_principles/`](../../Works/sdd_design_principles/walkthrough.md)(Phase-1) ·
-[`Implementation/documentation_system`](../../Implementation/documentation_system/feature_task.md) Phase 2
+[`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) Phase 2
 
 ## 용어 요약표
 

@@ -57,7 +57,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 규격 — 닻 도입 · `MRS` · `WP` 계열 · 박제 부착 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | 규격 — 닻 도입 · `MRS` · `WP` 계열 · 박제 부착 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | B | `gen_tags` — 닻 우선 · `WP` 정의처 · 범위 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | C | 검사 — 없는 인용 · 닻 없는 ID | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | D | 작업 원칙 원문 31곳 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md) |

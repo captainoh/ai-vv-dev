@@ -64,7 +64,7 @@ relates: [ADR-DS-0010]
 | 그리고 | 검사기 동작이 복잡해져 **오동작 여지가 는다** |
 
 **사용자 결정(2026-08-16)으로 이 안을 버렸다.**
-경위: [Phase 90](../../Implementation/documentation_system/feature_task/phase_90.md)
+경위: [Phase 90](../../Implementation/documentation_system/doc_rules/feature_task/phase_90.md)
 
 > **같은 근거가 뒤에도 한 번 더 쓰였다** — 체계 §3.4.1[SDD분리]<!--r750361799249--> 이
 > `SDD_Top` 의 형태를 `sub/` 존재로 유도하려다 **경로 의존**을 이유로 기각했다(`v8.58` 판정선).

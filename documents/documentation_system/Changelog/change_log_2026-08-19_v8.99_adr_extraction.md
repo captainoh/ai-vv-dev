@@ -41,5 +41,5 @@ ADR ↔ 지도 대조는 **비어 있는 축**이고, 그래서 하루 동안 �
 결정이 나고 ADR 로 떼기까지의 간격에 **규칙 파일이 임시 보관소 노릇**을 하고,
 그 상태로 개정이 겹치면 근거가 함께 덮인다.
 
-경위: [Phase 129](../../Implementation/documentation_system/feature_task/phase_129.md)
+경위: [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)
 — 자리가 이 Feature **하나**라 조율형 폴더를 만들지 않았다(체계 §3.8.8[조율형]<!--r135776853986-->).

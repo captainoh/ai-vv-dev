@@ -67,8 +67,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `SDD` 부정합 넷 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
-| B | 별명 51개 — 안 · 심기 · 재생성 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | `SDD` 부정합 넷 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| B | 별명 51개 — 안 · 심기 · 재생성 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C | 검증 · 마감 | 여기(이 폴더) |
 
 ## 5. 순서 — 설계가 먼저다

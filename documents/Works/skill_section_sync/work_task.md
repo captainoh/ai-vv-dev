@@ -36,7 +36,7 @@ status: closed
 ## C단 — 검증·마감 🟢 (2026-08-18)
 
 - [x] `V1`~`V5` 전부 통과 · 시험 **478건** · 변이 18종
-- [x] `walkthrough` · **201차** 등재 · [`helpers` Phase 10](../../Implementation/rule_monitoring/helpers/feature_task/phase_10.md)
+- [x] `walkthrough` · **201차** 등재 · [`helpers` Phase 10](../../Implementation/tag_tool/gen_tags/feature_task/phase_05.md)
 
 ---
 

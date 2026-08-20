@@ -52,12 +52,12 @@ source:
 | 1 | OCD 검토·개정 | 여기(이 폴더) |
 | 2 | SyRS 검토·개정 | 여기(이 폴더) |
 | 3 | SDD 검토·개정 | 여기(이 폴더) |
-| **4** | **Tag 방식 파일 참조** — 규격 + 도구 | [documentation_system](../../Implementation/documentation_system/feature_task/) — **지금 자리**. Phase 5 가 함께 내린다 |
+| **4** | **Tag 방식 파일 참조** — 규격 + 도구 | [documentation_system](../../Implementation/documentation_system/doc_rules/feature_task) — **지금 자리**. Phase 5 가 함께 내린다 |
 | **5** | **Unit 둘을 세운다** — `doc_rules` 에 63 내리고 `tag_tool/gen_tags` 로 12 옮긴다 | 여기(이 폴더) |
 | 6 | 체계 §4.3.2[Tag규격]<!--r813540782699--> 규격 · ADR · §5.4 보강 | 여기(이 폴더) |
-| 7 | 사전 왕복 기반 | Unit [`tag_tool`](../../Implementation/) `/gen_tags` |
-| 8 | 별명 생성기 · 범위 축소 | Unit [`tag_tool`](../../Implementation/) `/gen_tags` |
-| 9 | ID 기계 제거 · 모드 분리 | Unit [`tag_tool`](../../Implementation/) `/gen_tags` |
+| 7 | 사전 왕복 기반 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
+| 8 | 별명 생성기 · 범위 축소 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
+| 9 | ID 기계 제거 · 모드 분리 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
 | 10 | 검사 `D15` 개정 | [doc_checker](../../Implementation/rule_monitoring/doc_checker/feature_task/) |
 | 11 | 마이그레이션 실행·검증 | 여기(이 폴더) |
 
@@ -77,10 +77,8 @@ source:
 > **절감은 «이번 이동» 이 아니라 «같은 자리를 두 번 만지지 않는 것» 에서 온다.**
 > Tag 방식을 언젠가 도입할 것이라면 A 가 108건 싸다 — 그것이 이 순서의 근거다.
 
-> **아직 «없는» 자리는 상위를 가리킨다** — `doc_rules`·`tag_tool` 은 Phase 5 가 만든다.
-> 체계 §3.8.8[조율형]<!--r135776853986--> 은 「자리」 칸이 **링크여야 한다**고 정하는데 없는 폴더는 `검사 E3` 가 잡는다.
-> 그래서 **있는 상위**를 링크하고 하위 이름은 코드 표기로 적었다.
-> **Phase 5 가 실물을 만들면 그때 실물 링크로 바꾼다.**
+> **자리 칸이 실물 링크가 됐다**(2026-08-20 · Phase 5) — 체계 §3.8.8[조율형]<!--r135776853986--> 규격 이탈이 해소됐다.
+> 종전에는 `tag_tool/` 이 없어 상위를 가리켰고, 그 사실을 여기 적어 두었다.
 
 > **순환 의존을 피한다** — Phase 4 의 Phase 파일은 **지금 자리**(`documentation_system/feature_task/`)에 만든다.
 > `doc_rules`·`tag_tool` 은 Phase 5 가 만들므로, Phase 4 가 그것을 자리로 쓰면 서로를 기다린다.

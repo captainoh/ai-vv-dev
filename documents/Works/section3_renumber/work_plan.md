@@ -43,7 +43,7 @@ V-model 순서(MRS → OCD → SyRS → SDD)를 번호가 반영하면 그 노�
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | 코드 span 안 `§N` 갱신 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| B | 절 제목 38개 이동 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| B | 절 제목 38개 이동 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C·D | 인용 치환 · 「대상」 행 정정 노트 · 마감 | 여기(이 폴더) |
 
 ## 4. 🔴 순차 치환은 충돌한다

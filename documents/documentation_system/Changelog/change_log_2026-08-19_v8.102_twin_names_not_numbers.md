@@ -47,4 +47,4 @@ status: reviewed
 **앵커는 209·210차가 0으로 만들었고 `검사 E3` 가 재발을 막는다.**
 **착수 직전 재측정이 범위를 절반으로 줄였다.**
 
-경위: [Phase 132](../../Implementation/documentation_system/feature_task/phase_132.md)
+경위: [Phase 132](../../Implementation/documentation_system/doc_rules/feature_task/phase_132.md)

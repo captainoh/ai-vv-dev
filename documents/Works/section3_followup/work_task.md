@@ -32,7 +32,7 @@ status: closed
 
 ## D단 — 마감 🟢 (2026-08-19)
 
-- [x] `v8.97` · [Phase 125](../../Implementation/documentation_system/feature_task/phase_125.md) · `V1`~`V4` 통과
+- [x] `v8.97` · [Phase 125](../../Implementation/documentation_system/doc_rules/feature_task/phase_125.md) · `V1`~`V4` 통과
 - [x] 완료 **209차** · 예정 **84**·**85** 등록
 - [x] 🔴 **덤으로 둘이 드러났다** — 번호를 제목에서 빼자 `검사 R1` 셋 · 라벨 통일로 `검사 E3` 15건
 

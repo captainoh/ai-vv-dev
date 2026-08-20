@@ -37,7 +37,7 @@ status: closed
 - [x] `SDD_Top` §2 대응표에 **`SR-53`[SR-53]<!--r500305489772-->**
 - [x] 체계 **§4.3.2[Tag규격]<!--r813540782699-->** — 「사전 하나」 전제를 **여럿**으로
 - [x] 판 `v8.83` + 변경로그 · 색인 재생성(`검사 D14`)
-- [x] [`documentation_system` Phase 110](../../Implementation/documentation_system/feature_task/phase_110.md) ·
+- [x] [`documentation_system` Phase 110](../../Implementation/documentation_system/doc_rules/feature_task/phase_110.md) ·
       계획서 10차
 
 **변경 계약이 그 자리를 짚었다** — `syrs-to-design`(요구 표를 고쳤으니 설계를 보라)이
@@ -50,7 +50,7 @@ A단 뒤에 울었고, B단이 그 답이다. **순서가 맞았다는 증거다
 - [x] **머리글 링크도 상대경로** — 아래 D단이 그 자리를 잡았다
 - [x] `--check` 는 사전마다 기대값을 따로 계산
 - [x] 회귀 시험 **5건** 추가(18건) · 전체 **460건 통과** · 변이 18종
-- [x] [`helpers` Phase 07](../../Implementation/rule_monitoring/helpers/feature_task/phase_07.md) ·
+- [x] [`helpers` Phase 07](../../Implementation/tag_tool/gen_tags/feature_task/phase_02.md) ·
       계획서 4차
 
 ## D단 — 검사 확인 🟢 (2026-08-18)

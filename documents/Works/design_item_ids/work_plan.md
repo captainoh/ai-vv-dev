@@ -60,7 +60,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717--> — 형태를 정한다 | [`Decisions/`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) |
-| B | 규격 — 체계 §4.2.5[implements]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/feature_task/phase_104.md) |
+| B | 규격 — 체계 §4.2.5[implements]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
 | C | 검사 — 계열 확장 · 존재 · 유일성 · 시험 | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md) |
 | D | 실물 14건 | **여기**(이 폴더) |
 

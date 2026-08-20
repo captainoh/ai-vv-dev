@@ -18,7 +18,7 @@ status: closed
 
 ## 1단 — 규격과 type 🟢
 
-- [x] **A** 규격 → [`documentation_system` Phase 93](../../Implementation/documentation_system/feature_task/phase_93.md)
+- [x] **A** 규격 → [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md)
 - [x] **B(1단)** type 등재 · 구간 폴더 순회 → [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md)
 
 ## 2단 — 생성기 🟢

@@ -19,7 +19,7 @@ status: closed
 ## A단 — 규격 🟢 (2026-08-19)
 
 - [x] 체계 §4.6[검사목록]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행 · `E` 등급의 뜻
-- [x] [Phase 127](../../Implementation/documentation_system/feature_task/phase_127.md)
+- [x] [Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)
 
 ## B단 — 코드·시험 🟢 (2026-08-19)
 

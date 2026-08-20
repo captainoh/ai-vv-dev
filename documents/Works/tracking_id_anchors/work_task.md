@@ -22,7 +22,7 @@ status: closed
 - [x] 체계 §4.3.2[Tag규격]<!--r813540782699--> — **`WP` 계열** 신설 · 집은 `profiles/` · 숫자만 쓰는 표기 금지
 - [x] 체계 §5.2.1[링크보수]<!--r827212297369--> — **ID 참조 부착도 링크 보수** · 박제도 대상
 - [x] `SDD` `DD-DS-05`[DD-DS-05]<!--r421715615669--> 뒤집음 · 집 표에 `WP` 한 행
-- [x] `v8.92` · 변경로그 · [Phase 120](../../Implementation/documentation_system/feature_task/phase_120.md) · 계획서 20차
+- [x] `v8.92` · 변경로그 · [Phase 120](../../Implementation/documentation_system/doc_rules/feature_task/phase_120.md) · 계획서 20차
 - [x] 🔴 **기각 기록의 장벽 셋을 풀어 표로 남겼다** — 표기 형태 · `ADR` 은 **H1 제목** · `DD` 는 중복이 아니라 인용
 
 ### A단에서 드러난 것
@@ -36,7 +36,7 @@ status: closed
 - [x] `ANCHOR_DIRS` — 닻 수집을 `documents/` + **`profiles/`** 로 · 밖의 파일은 「파일」 열에 `../`
 - [x] **닻 우선** — 닻이 심긴 ID 는 선언 모양으로 다시 담지 않는다
 - [x] `ADR` 정의처를 **H1 제목**에서도 읽는다 · `WP` 는 점이 든 번호를 받는다
-- [x] 회귀 시험 3건 · 전체 **491 통과** · [Phase 14](../../Implementation/rule_monitoring/helpers/feature_task/phase_14.md) · 계획서 2차
+- [x] 회귀 시험 3건 · 전체 **491 통과** · [Phase 14](../../Implementation/tag_tool/gen_tags/feature_task/phase_09.md) · 계획서 2차
 - [x] `V1` 1차 확인 — 사전에서 바뀐 것은 **참조 수 다섯 줄뿐**, 닻·ID 행은 그대로
 
 ### 🔴 E단 전에 정할 것 — ID 인용에 열쇠를 붙이나
@@ -88,7 +88,7 @@ status: closed
 ## E단 — 일괄 적용 🟢 (2026-08-19)
 
 - [x] 도구 — `_key_ids()` 신설 · 제외 넷(정의처 · frontmatter · **링크 목적지** · 자리표시자) ·
-      참조 집계 수정 · 시험 3건 · [Phase 15](../../Implementation/rule_monitoring/helpers/feature_task/phase_15.md)
+      참조 집계 수정 · 시험 3건 · [Phase 15](../../Implementation/tag_tool/gen_tags/feature_task/phase_10.md)
 - [x] **닻 120곳** — `SR` 45 · `IT` 23 · `DD` 17 · `OC` 5 는 선언 자리에, **`ADR` 30 은 H1 제목**에
 - [x] **표기 전환** — `[21]` → `WP-21`[WP-21]<!--r476959438020--> · 832줄 · 412파일(코드 펜스 안 예시는 제외)
 - [x] **인용 열쇠** — ID 참조 약 **2,940건**에 이름 + 숨은 번호

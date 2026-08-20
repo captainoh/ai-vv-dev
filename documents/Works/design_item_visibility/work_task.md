@@ -19,13 +19,13 @@ status: closed
 ## A단 — 규격 🟢 (2026-08-19)
 
 - [x] 체계 §4.2.5[implements]<!--r619387331328--> 「적는 자리」 — **요구 ID 와 병기 가능**을 밝힌다
-- [x] `v8.94` · 변경로그 · [Phase 122](../../Implementation/documentation_system/feature_task/phase_122.md)
+- [x] `v8.94` · 변경로그 · [Phase 122](../../Implementation/documentation_system/doc_rules/feature_task/phase_122.md)
 
 ## B단 — 보조 패턴 🟢 (2026-08-19)
 
 - [x] `ID_PATTERNS` 「절 제목」 — 괄호 **안 어디서든** `DD` 를 잡는다
 - [x] 회귀 시험 — 닻 없는 **병기 제목**이 정의처로 잡힌다
-- [x] [Phase 16](../../Implementation/rule_monitoring/helpers/feature_task/phase_16.md)
+- [x] [Phase 16](../../Implementation/tag_tool/gen_tags/feature_task/phase_11.md)
 - [x] 🔴 **정의처 줄 보호를 함께 넣었다** — 닻이 줄 끝에 오면 참조 열쇠가 겹쳐 붙었다(54줄 복구)
 
 ## C단 — 적용·마감 🟢 (2026-08-19)

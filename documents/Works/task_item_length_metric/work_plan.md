@@ -71,7 +71,7 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | **A** | 계측 헬퍼 · 두 함수 적용 · 시험 2건 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_77.md) |
-| **B** | 체계 §3.13.1[Task양식]<!--r498091526149--> (4) · §3.12.2 (4) · `v8.48` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_15.md) |
+| **B** | 체계 §3.13.1[Task양식]<!--r498091526149--> (4) · §3.12.2 (4) · `v8.48` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_15.md) |
 | **C** | 실측 · 판정 · 마감 | **여기**(이 폴더) |
 
 **B 를 빼지 않는 것이 이 작업의 핵심이다** — 체계 §3.13.2[완료폴더]<!--r263143846134--> (4)의

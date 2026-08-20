@@ -79,7 +79,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | 원칙 `WP-31`[WP-31]<!--r820985017936--> · 번호 체계 · `WP-29`[WP-29]<!--r890902799592-->·`WP-30`[WP-30]<!--r893727172931--> 인용 정정 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md) |
-| B | 체계 §4.3.2[Tag규격]<!--r813540782699--> 에 동기화 범위·제외 표시 규격 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| B | 체계 §4.3.2[Tag규격]<!--r813540782699--> 에 동기화 범위·제외 표시 규격 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C | `gen_tags` 확장 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | 🔴 **열지 않기로 했다** — [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E·F | `directives` 한 줄 · 적용 · 배포 · 마감 | 여기(이 폴더) |

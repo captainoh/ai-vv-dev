@@ -35,4 +35,4 @@ status: reviewed
 `v9.0` 이 아니다 — **major 는 구조 전환에만 올렸다**(`v8.0` = 한 파일 → 폴더).
 색인 생성기는 판을 **숫자 조각으로** 비교하므로 `v8.100` 을 그대로 받는다.
 
-경위: [Phase 130](../../Implementation/documentation_system/feature_task/phase_130.md)
+경위: [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md)

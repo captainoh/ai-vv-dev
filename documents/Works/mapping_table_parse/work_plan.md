@@ -56,7 +56,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 체계 §3.4.2[이행표]<!--r399211200371--> 규격 | [`documentation_system` Phase 106](../../Implementation/documentation_system/feature_task/phase_106.md) |
+| A | 체계 §3.4.2[이행표]<!--r399211200371--> 규격 | [`documentation_system` Phase 106](../../Implementation/documentation_system/doc_rules/feature_task/phase_106.md) |
 | B | 파서 · `D13` 교체 · 시험 | [`doc_checker` Phase 105](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_105.md) |
 | C | 실측 · 래칫 · 마감 | **여기**(이 폴더) |
 

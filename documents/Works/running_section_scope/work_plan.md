@@ -101,7 +101,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | 체계 §3.13.1[Task양식]<!--r498091526149--> 개정 · 판 `v8.56` | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_88.md) |
+| **A** | 체계 §3.13.1[Task양식]<!--r498091526149--> 개정 · 판 `v8.56` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md) |
 | **B** | 감시 층 도입 완료 판정 | [`rule_monitoring`](../rule_monitoring_introduction/work_task.md) |
 | **C** | §1 행 삭제 · §3 완료 등재 | **여기**(이 폴더) |
 

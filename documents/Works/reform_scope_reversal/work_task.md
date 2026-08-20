@@ -21,7 +21,7 @@ status: closed
 - [x] `05_lifecycle.md` **§5.4** — 판정 물음 · 주종 뒤집기 · 본보기 노출도 4순위 · 별명 `[개편범위]`
 - [x] 박제 경계 — 사실 서술은 두고 **양식 예시는 §5.3 (b) 노후 표시로 끈다**
 - [x] 판 `v8.87` · 변경로그 · 색인 재생성
-- [x] [Phase 115](../../Implementation/documentation_system/feature_task/phase_115.md) · 되걸기 「계기: 조율형 …」
+- [x] [Phase 115](../../Implementation/documentation_system/doc_rules/feature_task/phase_115.md) · 되걸기 「계기: 조율형 …」
 - [x] 🔴 **미뤄도 되는 경우를 셋으로 한정**했다 — 체계 §10.2[일괄절차]<!--r978976547801--> 와의 시점 충돌은 **규모**로 갈랐다
 
 ## B단 — 체계 §0.1[원문자]<!--r157026667174--> 정리 🟢 (2026-08-19)
@@ -31,7 +31,7 @@ status: closed
 - [x] 체계 §0.1[원문자]<!--r157026667174--> 이 원문자 전용으로 남았다(검증 `V2` 통과)
 - [x] 🔴 **§0.2·§0.2.1 도 고쳤다** — *"§0.1 과 같은 방식"* 이라는 **이름 없는 유추 인용**이라
       §0.1 만 고치면 없어진 규정을 가리킨다. **뜻이 바뀐 것**(단정 → 판정)을 변경로그에 적었다
-- [x] `v8.88` · [Phase 116](../../Implementation/documentation_system/feature_task/phase_116.md) · 계획서 16차
+- [x] `v8.88` · [Phase 116](../../Implementation/documentation_system/doc_rules/feature_task/phase_116.md) · 계획서 16차
 
 ## C단 — 파급 정리 🟢 (2026-08-19)
 
@@ -41,7 +41,7 @@ status: closed
 - [x] 🔴 **문구 검색이 7건을 놓쳤다** — *"소급 이동"* 처럼 표현이 갈렸다.
       **인용 링크로 다시 훑어** 찾았다(두 갈래를 다 돌린다)
 - [x] `skills/` `검사 W2` 행 둘 · `Guide/doc_migration.md` 한 행 — **단정을 판정으로**
-- [x] `v8.89` · [Phase 117](../../Implementation/documentation_system/feature_task/phase_117.md)
+- [x] `v8.89` · [Phase 117](../../Implementation/documentation_system/doc_rules/feature_task/phase_117.md)
 - [x] 🔴 **박제는 손대지 않았다** — 변경로그·ADR·`Analysis`·완료 이력·`walkthrough`
 - [x] 🔴 **판정이 갈리는 것은 빼서 등록했다** — skill 문서 규격은 `Project_Task` 예정 **80**
 - [x] 작업 원칙 2건은 **예정 79 와 묶었다** — 같은 파일이라 배포가 겹친다
@@ -66,7 +66,7 @@ status: closed
 - [x] 박제 경계 확인 — 체계 §5.3[정정배너]<!--r667619027834--> (b) 노후 표시로 예시만 끄는 것이 성립한다
 - [x] `검사 W2` 근거 인용 다섯을 갈랐다 — **모호 폭 둘은 체계 §0.1[원문자]<!--r157026667174--> 그대로**,
       이행 정책 셋(`check_docs.py` · `doc_check_notice.py` · `hooks.json`)은 체계 §5.4[개편범위]<!--r612884306329--> 로
-- [x] `v8.90` · [Phase 118](../../Implementation/documentation_system/feature_task/phase_118.md) · 계획서 18차
+- [x] `v8.90` · [Phase 118](../../Implementation/documentation_system/doc_rules/feature_task/phase_118.md) · 계획서 18차
 - [x] **`doc_checker` Feature Phase 는 열지 않았다** — 주석 세 줄이고 규격이 안 바뀌었다
 
 ## E단 — 마감 🟢 (2026-08-19)

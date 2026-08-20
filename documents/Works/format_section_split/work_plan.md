@@ -82,7 +82,7 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | **A** | cap 실측 확정 | **여기**(이 폴더) |
-| **B** | §4.6 분할 · 판 `v8.45` · README 대응표 | [`documentation_system`](../../Implementation/documentation_system/feature_task/phase_09.md) |
+| **B** | §4.6 분할 · 판 `v8.45` · README 대응표 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_09.md) |
 | **C** | `CODE_REGISTRIES` 경로 · 시험 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_70.md) |
 | **D** | 링크 확인 · 되짚기 · 마감 | **여기** |
 

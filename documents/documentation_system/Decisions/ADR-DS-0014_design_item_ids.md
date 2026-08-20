@@ -87,7 +87,7 @@ relates: [ADR-DS-0013]
 
 | 무엇 | 자리 |
 |---|---|
-| 규격(체계 §4.2.5[implements]<!--r619387331328--> · §4.1.1) | [`documentation_system` Phase 104](../../Implementation/documentation_system/feature_task/phase_104.md) |
+| 규격(체계 §4.2.5[implements]<!--r619387331328--> · §4.1.1) | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
 | 검사(계열 확장 · 존재 · 유일성) | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md) |
 | 실물 14건 | [`design_item_ids`](../../Works/design_item_ids/work_plan.md) |
 

@@ -22,7 +22,7 @@ status: closed
 ## Phase 1~4 — 각 Feature ✅ (2026-08-15)
 
 - [x] `doc_checker` [Phase 88](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_88.md)
-- [x] `documentation_system` [Phase 87](../../Implementation/documentation_system/feature_task/phase_87.md)
+- [x] `documentation_system` [Phase 87](../../Implementation/documentation_system/doc_rules/feature_task/phase_87.md)
 - [x] `relation_checkers` [Phase 84](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_84.md)
 - [x] `regression_tests` [Phase 63](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_63.md)
 

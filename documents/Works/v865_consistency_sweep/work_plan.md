@@ -51,7 +51,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 체계 규칙 파일 · `templates.md` | [`documentation_system` Phase 95](../../Implementation/documentation_system/feature_task/phase_95.md) |
+| A | 체계 규칙 파일 · `templates.md` | [`documentation_system` Phase 95](../../Implementation/documentation_system/doc_rules/feature_task/phase_95.md) |
 | B | `skill` 검사 표 둘 — `L4` 범위 | [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md) |
 | C | 판정·기록 | **여기**(이 폴더) |
 

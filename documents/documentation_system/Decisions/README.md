@@ -82,13 +82,13 @@ status: reviewed
 - **2026-08-19 (2차)** — `ADR-DS-0018`·`0019` 를 더했다(`v8.100`).
   211차가 후보 넷 중 둘만 옮기고 남긴 **3·4순위**다(예정 86).
   `0019` 는 **12줄 기준이 애매했으나 옮겼다** — 큰 위험이 부피가 아니라 **되돌림**이기 때문이다
-  (사용자 결정). 경위: [Phase 130](../../Implementation/documentation_system/feature_task/phase_130.md)
+  (사용자 결정). 경위: [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md)
 
 - **2026-08-19** — `ADR-DS-0015`·**`0016`·`0017`** 세 줄을 더했다(`v8.99`).
   🔴 **`0015` 는 하루 동안 목록에서 빠져 있었다** — 실물과 체계 §4.3.2[Tag규격]<!--r813540782699--> 의 링크는 있었는데
   이 지도만 `0014` 에서 끝났다. **ADR ↔ 지도 대조는 어느 검사도 보지 않는 축이다.**
   `0016`·`0017` 은 규칙 파일 안에 남아 있던 근거를 뗀 것이다 — 규칙 본문은 그 절이 그대로 갖는다.
-  경위: [Phase 129](../../Implementation/documentation_system/feature_task/phase_129.md)
+  경위: [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)
 
 - **2026-08-17** — `ADR-DS-0014`[ADR-DS-0014]<!--r712152315717-->(설계 항목 ID)를 더했다.
   `v8.72`·`v8.73` 이 사슬을 이은 뒤 **가리킬 이름이 없는 층**이 설계뿐임이 드러났다.

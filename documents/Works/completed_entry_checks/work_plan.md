@@ -54,7 +54,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 — 「경위」 행 · 길이 대상 | [`documentation_system` Phase 101](../../Implementation/documentation_system/feature_task/phase_101.md) |
+| A | 규격 — 「경위」 행 · 길이 대상 | [`documentation_system` Phase 101](../../Implementation/documentation_system/doc_rules/feature_task/phase_101.md) |
 | B | 검사기 — `D5` 분기 · `W8` · `D9` · `W13` | [`doc_checker` Phase 99](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_99.md) |
 | C | 생성기 — 「경위」 보존 · 항목 수 | [`doc_checker` Phase 100](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_100.md) |
 | D | 실물 10건 이행 · 재생성 | **여기**(이 폴더) |

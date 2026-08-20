@@ -54,7 +54,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 체계 §4.1.1[머리글표]<!--r561244327749--> 정정 둘 | [`documentation_system` Phase 105](../../Implementation/documentation_system/feature_task/phase_105.md) |
+| A | 체계 §4.1.1[머리글표]<!--r561244327749--> 정정 둘 | [`documentation_system` Phase 105](../../Implementation/documentation_system/doc_rules/feature_task/phase_105.md) |
 | B | `검사 D12` · 시험 · 세 목록 | [`doc_checker` Phase 103](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_103.md) |
 | C | 기준선 · 마감 | **여기**(이 폴더) |
 

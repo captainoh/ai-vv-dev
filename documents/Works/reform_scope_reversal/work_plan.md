@@ -60,8 +60,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 🟢 체계 §5.4[개편범위]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
-| B | 🟢 체계 §0.1[원문자]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/feature_task.md) |
+| A | 🟢 체계 §5.4[개편범위]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| B | 🟢 체계 §0.1[원문자]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C‑2 | 검사·hook 설명 문구 (조건부) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | C·D·E | 대상 선별 · 전면 정리 · 충돌 조정 · 마감 | 여기(이 폴더) |
 

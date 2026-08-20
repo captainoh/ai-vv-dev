@@ -23,7 +23,7 @@ status: closed
 - [x] 체계 **§4.3.2[Tag규격]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
 - [x] `§4.2.0` 에 **`tag_index`**(`Tag.md`) 한 행
 - [x] 변경로그 `v8.82` · 색인 재생성(`검사 D14`)
-- [x] [`documentation_system` Phase 109](../../Implementation/documentation_system/feature_task/phase_109.md) ·
+- [x] [`documentation_system` Phase 109](../../Implementation/documentation_system/doc_rules/feature_task/phase_109.md) ·
       계획서 변경이력 9차
 
 🔴 **`§4.3.1` 본문은 손대지 않았다** — §4.3.2 가 *"기본은 이 절"* 이라고 **주종만 밝혔다.**
@@ -51,7 +51,7 @@ markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
 - [x] `--rename` — 사전의 별명을 전 문서에 반영
 - [x] `tag_index` 를 `type` 목록 · `ROOT_TYPES` · `FILENAME_TYPES` 에 등재
 - [x] 회귀 시험 `test_gen_tags.py` **10건** · 전체 **444건 통과**
-- [x] [`helpers` Phase 06](../../Implementation/rule_monitoring/helpers/feature_task/phase_06.md) ·
+- [x] [`helpers` Phase 06](../../Implementation/tag_tool/gen_tags/feature_task/phase_01.md) ·
       계획서 3차
 
 🔴 **단계 번호를 «뒤에» 붙였다** — 4 옆이 논리적이나 끼워 넣으면 5~9 가 밀린다.

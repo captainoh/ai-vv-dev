@@ -33,7 +33,7 @@ status: closed
 
 - [x] 박제 둘에 체계 §5.3[정정배너]<!--r667619027834--> 의 **(c) 오류 정정** 4단계 — 취소선 · 배너 · 이력 · `status: corrected`
 - [x] `V1`~`V5` 전부 통과 · 시험 **482건** · 변이 18종
-- [x] **202차** 등재 · [`helpers` Phase 11](../../Implementation/rule_monitoring/helpers/feature_task/phase_11.md) ·
+- [x] **202차** 등재 · [`helpers` Phase 11](../../Implementation/tag_tool/gen_tags/feature_task/phase_06.md) ·
       [`doc_checker` Phase 110](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_110.md)
 
 **`V3` 가 이 작업의 존재 이유다** — 절 번호를 바꾸자 `SKILL.md` 4곳이 자동으로 따라왔다.

@@ -43,7 +43,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 — 체계 §4.6[검사목록]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행에 검사 연결 | [documentation_system Phase 127](../../Implementation/documentation_system/feature_task/phase_127.md) |
+| A | 규격 — 체계 §4.6[검사목록]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행에 검사 연결 | [documentation_system Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md) |
 | B | 코드 — `check_links()` 확장 · 회귀 시험 4 | [doc_checker Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md) |
 | C | skill 문서 둘(`doc-verify`·`doc-work`) · 마감 | 여기(이 폴더) |
 

@@ -19,7 +19,7 @@ status: closed
 - [x] 체계 §4.2.0[type목록]<!--r227778700382--> — `template` 신설 · `moc` 을 「폴더의 지도」로 확장
 - [x] 체계 §4.2.4[필수구역]<!--r105895485722--> · §5.2 (3) · §3.14 반영
 - [x] 짝 문서 — 진입점 예시 `guide` → `moc` · 회수된 `report` 서술 정정
-- [x] 판정 근거는 [Phase 99](../../Implementation/documentation_system/feature_task/phase_99.md) 가 갖는다
+- [x] 판정 근거는 [Phase 99](../../Implementation/documentation_system/doc_rules/feature_task/phase_99.md) 가 갖는다
 
 ## Phase B — 검사기·시험 🟢 (2026-08-17)
 

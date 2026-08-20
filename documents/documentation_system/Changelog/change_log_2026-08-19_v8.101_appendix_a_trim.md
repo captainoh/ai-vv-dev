@@ -48,4 +48,4 @@ A-2·A-3·A-4 를 **비워 둔다.** 옛 기록이 그 번호로 가리키고 �
 `triangle_game` 은 별개 git 저장소라 상대경로 링크가 `검사 E3` 를 부른다.
 `doc_checker` 계획서와 부록 A-1 모두 **링크 강등**으로 적었다.
 
-경위: [Phase 131](../../Implementation/documentation_system/feature_task/phase_131.md)
+경위: [Phase 131](../../Implementation/documentation_system/doc_rules/feature_task/phase_131.md)

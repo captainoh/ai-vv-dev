@@ -49,7 +49,7 @@ status: reviewed
 | ADR-0016 | `417839265520` |  | 수동 | [0016_reject_working_principles_thinning.md](Decisions/0016_reject_working_principles_thinning.md) | ADR-0016 · 「작업 원칙을 체계·출력 스타일로 넘겨 … | 0 |
 | ADR-0017 | `975898890304` |  | 수동 | [0017_gen_tags_is_not_a_helper.md](Decisions/0017_gen_tags_is_not_a_helper.md) | ADR-0017 · `gen_tags` 는 helper 가 … | 0 |
 | ADR-0018 | `547908311624` |  | 수동 | [0018_reject_bundling_for_deploy.md](Decisions/0018_reject_bundling_for_deploy.md) | ADR-0018 · 배포본의 참조를 살리려는 «동봉» 안을 … | 5 |
-| ADR-0019 | `604719238551` |  | 수동 | [0019_widen_d15_not_the_axis.md](Decisions/0019_widen_d15_not_the_axis.md) | ADR-0019 · 축을 열지 않고 **`검사 D15` 의 … | 7 |
+| ADR-0019 | `604719238551` |  | 수동 | [0019_widen_d15_not_the_axis.md](Decisions/0019_widen_d15_not_the_axis.md) | ADR-0019 · 축을 열지 않고 **`검사 D15` 의 … | 9 |
 | ADR-DS-0001 | `378432267566` |  | 수동 | [ADR-DS-0001_reject_summary_layer.md](documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 30 |
 | ADR-DS-0002 | `161853013236` |  | 수동 | [ADR-DS-0002_toolform_implementation.md](documentation_system/Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 0 |
 | ADR-DS-0003 | `653901354896` |  | 수동 | [ADR-DS-0003_toolform_syrs.md](documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 6 |
@@ -93,7 +93,7 @@ status: reviewed
 | DD-RM-09 | `199281884634` |  | 수동 | [08_chain.md](SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 8 |
 | DD-RM-10 | `962239496057` |  | 수동 | [09_eol.md](SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 18 |
 | DD-RM-11 | `484801294454` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 19 |
-| DD-RM-12 | `897430516228` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 3 |
+| DD-RM-12 | `897430516228` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 4 |
 | DD-RM-13 | `352846170933` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 3 |
 | DD-TM-01 | `504749541962` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 10 |
 | DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 7 |
@@ -192,8 +192,8 @@ status: reviewed
 | SR-61 | `805214130710` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 24 |
 | SR-62 | `382116142892` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 19 |
 | SR-63 | `268744601819` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 5 |
-| SR-64 | `640388215771` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 10 |
-| SR-65 | `285730419664` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 11 |
+| SR-64 | `640388215771` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 11 |
+| SR-65 | `285730419664` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 12 |
 | WP-12 | `778184272634` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 29 |
 | WP-13 | `152247525682` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |

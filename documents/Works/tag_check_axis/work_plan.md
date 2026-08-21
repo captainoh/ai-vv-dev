@@ -127,7 +127,7 @@ status: draft
 | **P4** | `SDD §13` 전면 보강 · 포인터 정정 · **사전 문서명** · 코드 대조 | [DD-RM-11]<!--r484801294454--> |
 | **P4b** | **사용자 검증** | — |
 | **P5** | 코드 — 자기 중복 제거 · 수집 순서 🟢 | [Phase 132](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md) |
-| **P6** | 코드 — `D15` 판정 범위를 «닻이 사는 모든 자리» 로 | Phase 133 |
+| **P6** | 코드 — `D15` 판정 범위 🟢 | [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md) |
 | **P7** | 코드 — 보충 축이 없을 때의 거동 | Phase 134 |
 | **P8** | 회귀 · `check_all` 10축 · 심은 결함 제거 확인 | — |
 | **P9** | 접점 시험 등재 판정 | [`Integration_Test`](../../Integration_Test/Integration_Test.md) |

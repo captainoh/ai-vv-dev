@@ -1843,8 +1843,19 @@ def check_tags(root: Path, docs_dir: Path,
     #    닻이 저마다 «2곳에 있다» 로 뜬다(실측 오탐 33건). 폴더 비교로는 모자라다 —
     #    한쪽이 다른 쪽 «안» 에 있을 수도 있어 파일 단위로 센다.
     seen: set = set()
-    for f in sorted(docs_dir.rglob("*.md")):
-        if f.name == "Tag.md":
+    # 🔴 닻이 사는 자리 가운데 «자기 축이 없는» 것은 «주» 축이 맡는다 (SR-64 · DD-RM-12).
+    #    `profiles/` 는 `--docs` 로 열리는 축이 없어 지금까지 판정을 못 받았다 —
+    #    결함을 넷 심어 보니 넷 다 통과했다(2026-08-21).
+    #    🔴 «모든» 축에 붙이지 않는다 — 축마다 기준선이 따로여서 같은 위반이
+    #       3단계·6단계·7단계에 세 번 뜬다. 한 자리는 «한 번만» 판정받는다.
+    #    🔴 축을 «여는» 것과 다르다 — 넓어지는 것은 이 검사뿐이고 서식 검사는 따라오지
+    #       않는다(ADR-0019). 배포 조각은 frontmatter 규격이 맞지 않는다(ADR-0015).
+    judged = [docs_dir]
+    is_main = docs_dir.resolve() == home.resolve() or not home.is_dir()
+    if is_main:
+        judged += [d for d in extra_anchor_dirs if d.is_dir()]
+    for f in [x for d in judged for x in sorted(d.rglob("*.md"))]:
+        if f.name == "Tag.md" or f.resolve() in seen:
             continue
         seen.add(f.resolve())
         doc = load(f, root)
@@ -1895,23 +1906,29 @@ def check_tags(root: Path, docs_dir: Path,
                 for m in TAG_OK.finditer(line):
                     if m.group(1) == "t":
                         anchors.setdefault(m.group(2), []).append(f"{doc.rel}:{i}")
+    # 🔴 «닻의 성질» 을 묻는 판정 둘은 «주» 축에서만 낸다 (2026-08-21).
+    #    닻은 여러 자리에 살고 그 관계는 저장소 전체의 것이라, 축마다 내면 같은 위반이
+    #    3단계·6단계에 두 번 뜬다 — 그 자리 중 어느 것도 그 축에 없는데도 그렇다.
+    #    미해소 판정은 아래에 그대로 둔다 — 그것은 «그 축의 참조» 를 묻기 때문이다.
     # 🔴 «알림» 이다 — 위반이 아니다 (체계 §4.3.2 · v8.109).
     #    별명은 겹칠 수 있고 가르는 것은 숨은 번호다. `subtree` 합류로 추적 ID 가
     #    충돌하는 것이 정상 상황이고, 그것을 가르라고 번호를 12자리로 둔 것이다
     #    (ADR-DS-0020). 둘이 같은 것을 뜻하는지는 맥락을 읽어야 갈리므로
     #    기계는 «자리만» 가리키고 판정은 사람·AI 가 한다(SR-56 · SR-59).
-    for alias, nums in sorted(by_alias.items()):
-        if len(nums) > 1:
-            out.append(Finding("D15", docs_dir.name, 1,
-                               f"별명 `{alias}` 이 번호 {len(nums)}개를 가리킨다",
-                               "겹침은 «위반이 아니다» — 같은 것을 뜻하는지 "
-                               "사람이 본다(체계 §4.3.2 · v8.109): "
-                               + " · ".join(sorted(nums))))
-    for num, places in sorted(anchors.items()):
-        if len(places) > 1:
-            out.append(Finding("D15", places[0].split(":")[0], int(places[0].split(":")[-1]),
-                               f"닻 `t{num}` 이 {len(places)}곳에 있다",
-                               "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
+    if is_main:
+        for alias, nums in sorted(by_alias.items()):
+            if len(nums) > 1:
+                out.append(Finding("D15", docs_dir.name, 1,
+                                   f"별명 `{alias}` 이 번호 {len(nums)}개를 가리킨다",
+                                   "겹침은 «위반이 아니다» — 같은 것을 뜻하는지 "
+                                   "사람이 본다(체계 §4.3.2 · v8.109): "
+                                   + " · ".join(sorted(nums))))
+        for num, places in sorted(anchors.items()):
+            if len(places) > 1:
+                out.append(Finding("D15", places[0].split(":")[0],
+                                   int(places[0].split(":")[-1]),
+                                   f"닻 `t{num}` 이 {len(places)}곳에 있다",
+                                   "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
     for num, rel, i in refs:
         if num not in anchors:
             out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",

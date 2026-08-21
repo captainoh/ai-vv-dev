@@ -2066,13 +2066,13 @@ class SupplementAxisTest(unittest.TestCase):
 
     ANCHOR = "## 절 하나 [별명]<!--t500305489772-->\n"
 
-    def _run(self, docs="documents"):
+    def _run(self):
         with TempRepo() as r:
             r.doc("documents/SyRS/SyRS.md", self.ANCHOR, type_="syrs")
             (r.root / "profiles").mkdir()
             (r.root / "profiles" / "rule.md").write_text(
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
-            return C.check_tags(r.root, r.root / docs)
+            return C.check_tags(r.root, r.root / "documents")
 
     def test_duplicate_anchor_crosses_the_axis(self):
         """🔴 축을 걸친 닻 중복 — 종전에는 수집이 판정보다 늦어 통째로 빠졌다."""
@@ -2080,15 +2080,62 @@ class SupplementAxisTest(unittest.TestCase):
         self.assertEqual(len(out), 1)
         self.assertIn("500305489772", out[0].message)
 
-    def test_the_judged_axis_is_not_scanned_twice(self):
-        """🔴 판정 축이 보충 축과 «같으면» 자기 중복 오탐이 난다(실측 33건).
+    def test_a_place_is_not_scanned_twice(self):
+        """🔴 «판정 범위» 와 «닻 보충» 이 겹치면 자기 중복 오탐이 난다(실측 33건).
 
-        `--docs profiles` 로 돌리면 그 폴더가 양쪽에 다 들어간다.
-        같은 파일을 두 번 세면 닻마다 «2곳에 있다» 가 뜬다.
+        주 축은 `profiles/` 를 판정에 넣고(SR-64) 닻 보충에도 넣는다.
+        같은 파일을 두 번 세면 그 자리의 닻마다 «2곳에 있다» 가 뜬다.
         """
-        out = [f for f in self._run(docs="profiles") if "2곳에 있다" in f.message]
-        self.assertEqual(len(out), 1)                    # 자기 중복이 아니라 «진짜» 하나
-        self.assertNotIn("profiles/rule.md:3 · profiles/rule.md:3", out[0].note)
+        with TempRepo() as r:
+            r.doc("documents/x.md", "본문뿐이다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
+            out = C.check_tags(r.root, r.root / "documents")
+        self.assertEqual([f for f in out if "2곳에 있다" in f.message], [])
+
+    def test_a_place_without_its_own_axis_is_judged(self):
+        """🔴 `profiles/` 는 «자기 축» 이 없어 판정을 못 받고 있었다 (SR-64).
+
+        결함을 넷 심어 보니 넷 다 통과했다(2026-08-21). 주 축이 그 자리를 맡는다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/x.md", "본문뿐이다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n[짧은번호]<!--t12345-->\n", encoding="utf-8")
+            out = C.check_tags(r.root, r.root / "documents")
+        self.assertEqual([f.code for f in out], ["D15"])
+        self.assertIn("profiles/rule.md", out[0].path)
+
+    def test_a_secondary_axis_does_not_judge_that_place(self):
+        """🔴 «모든» 축에 붙이면 같은 위반이 축마다 뜬다 — 기준선이 축마다 따로다."""
+        with TempRepo() as r:
+            r.doc("documents/x.md", "본문뿐이다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n[짧은번호]<!--t12345-->\n", encoding="utf-8")
+            (r.root / "skills").mkdir()
+            (r.root / "skills" / "s.md").write_text("# s\n", encoding="utf-8")
+            side = C.check_tags(r.root, r.root / "skills")
+        self.assertEqual(side, [])
+
+    def test_anchor_relations_are_judged_on_the_main_axis_only(self):
+        """🔴 닻 사이의 관계는 «주» 축만 낸다 — 축마다 내면 같은 위반이 두 번 뜬다.
+
+        `skills` 축에서 내면 그 자리 중 어느 것도 그 축에 없는데도 보고된다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/SyRS/SyRS.md", self.ANCHOR, type_="syrs")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
+            (r.root / "skills").mkdir()
+            (r.root / "skills" / "s.md").write_text("# s\n", encoding="utf-8")
+            main = C.check_tags(r.root, r.root / "documents")
+            side = C.check_tags(r.root, r.root / "skills")
+        self.assertEqual(len([f for f in main if "2곳에 있다" in f.message]), 1)
+        self.assertEqual([f for f in side if "2곳에 있다" in f.message], [])
 
     def test_supplement_anchor_still_resolves_references(self):
         """보충 축을 앞으로 옮겨도 «미해소 참조» 판정은 그대로 선다."""

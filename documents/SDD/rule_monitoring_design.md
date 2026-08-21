@@ -3,7 +3,7 @@ type: sdd
 updated: 2026-08-21
 status: reviewed
 implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-38,
-             SR-39, SR-40, SR-41, SR-42, SR-62]
+             SR-39, SR-40, SR-41, SR-42, SR-62, SR-64, SR-65]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)

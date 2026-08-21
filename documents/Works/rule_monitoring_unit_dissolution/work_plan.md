@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-18
-status: draft
+status: closed
 source:
   - documents/Analysis/unit_layer_necessity.md
   - documents/Works/rule_monitoring_introduction/work_task.md

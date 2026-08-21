@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-21
-status: corrected
+status: [closed, corrected]
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/SyRS.md

@@ -932,6 +932,18 @@ def in_completed_archive(path: Path) -> bool:
     return any(part in TASK_DIRS for part in path.parts)
 
 
+# ── W4 가 «종료 표시» 를 묻는 계열 (체계 §4.2.2) ──────────────
+#   🔴 «회수된 값을 쓰면 조건이 성립하지 않는다.» 2026-08-16 에 옛 type 넷이 걷혔는데
+#      이 자리가 `plan`·`log` 에 묶인 채 남아 **검사가 조용히 죽어 있었다**
+#      (2026-08-21 확인 · 대상 문서 0건 · 보고 0건 · 예정 97).
+#      시험도 같은 «화석 fixture» 를 써서 초록이었다 — 그래서 아래 불변식을 시험이 단언한다:
+#      CLOSURE_TYPES ⊆ VALID_TYPE (tests: TestClosureTypesAreValid).
+#   🔴 `walkthrough` 는 넣지 «않는다» — type 만으로 박제가 확정되어 W2 오탐이 원리적으로 없다.
+#      실측(2026-08-21): 넣으면 22건이 뜨고 그중 **9건이 골격** 이라 「종료로 바꿔라」가 답이 아니다
+#      (그 9건은 별도 항목이 갖는다). `work_task` 는 넣어도 0건이라 좁게 둔다(체계 §4.5.5).
+CLOSURE_TYPES = ("work_plan",)
+
+
 def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     """W4 종료된 issue 인데 status 가 closed 가 아니다 (체계 §4.2.1).
 
@@ -966,8 +978,9 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     for issue in sorted(issues):
         for path in sorted((docs_dir / "Works" / issue).glob("*.md")):
             fm = load(path, root).frontmatter
-            # report·decision 등은 type 만으로 박제가 확정된다 — closed 가 필요 없다 (§4.2.2)
-            if fm.get("type") not in ("plan", "log"):
+            # 수명주기가 status 로 갈리는 계열만 본다 (§4.2.2) —
+            #   그 밖은 type 만으로 박제가 확정되어 closed 가 필요 없다.
+            if fm.get("type") not in CLOSURE_TYPES:
                 continue
             if "closed" not in _status_of(fm):
                 out.append(Finding("W4", str(path.relative_to(root)).replace("\\", "/"), 1,

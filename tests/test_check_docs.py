@@ -256,7 +256,10 @@ class TestProjectTaskFolder(unittest.TestCase):
         못 찾으면 종료된 issue 를 **영영 짚지 않는다** — 경보의 부재가 결함의 부재로 읽힌다.
         """
         with TempRepo() as r:
-            r.doc("documents/Works/x/work_task.md", "본문\n", type_="plan", status="draft")
+            # 🔴 fixture 의 `type` 은 «규격 목록에서» 고른다 — 회수된 값을 쓰면
+            #    검사가 죽어도 시험이 초록이다(2026-08-21 · 예정 97 의 원인).
+            r.doc("documents/Works/x/work_plan.md", "본문\n",
+                  type_="work_plan", status="draft")
             r.doc("documents/Project_Task.md", "## 3. 완료\n\n(색인은 아래 폴더에)\n")
             r.doc(self.ARCHIVE,
                   "- **2026-08-07** 끝냈다 → [진척](../Works/x/work_task.md)\n", type_="log")
@@ -1186,7 +1189,7 @@ class TestCompletedEntry(Base):
     def test_w4_finds_entry_in_section_folder(self):
         with TempRepo() as r:
             r.doc("documents/Works/x/work_plan.md", "본문\n",
-                  type_="plan", status="draft")
+                  type_="work_plan", status="draft")
             r.doc("documents/Project_Task.md", "## 3. 완료\n", type_="log")
             r.doc(self.ENTRY,
                   "# 항목\n\n끝냈다 → [경위](../../Works/x/work_plan.md)\n",
@@ -2191,3 +2194,63 @@ class AnchorlessAxisTest(unittest.TestCase):
             out = C.check_tags(r.root, r.root / "documents")
         self.assertEqual([f.code for f in out], ["D15"])
         self.assertIn("닻이 없다", out[0].message)
+
+
+class TestTypeSetsAreWithinSpec(unittest.TestCase):
+    """🔴 «조건이 성립하는가» — type 으로 대상을 좁히는 상수가 규격 안에 있나.
+
+    2026-08-21 실사고(예정 97): `W4` 가 판정 대상을 **회수된 type 값**으로 좁히고 있었다.
+    그 값이 실물에 0건이라 **한 건도 판정하지 않는데 아무도 몰랐다** —
+    실패하지 않는 검사는 「일하고 있는 것처럼」 보인다(체계 §3.13.1).
+
+    🔴 **시험도 그 죽음을 가렸다** — fixture 가 같은 화석 값을 써서 초록이었다.
+       그래서 이 시험은 fixture 를 쓰지 «않는다». 상수와 규격 목록만 맞댄다.
+
+    **넓히는 법**: type 으로 대상을 좁히는 상수를 새로 만들면 아래 `GROUPS` 에 더한다.
+    """
+
+    def _groups(self) -> dict:
+        flat = lambda d: {v for s in d.values() for v in s}   # noqa: E731
+        return {
+            "CLOSURE_TYPES": set(C.CLOSURE_TYPES),
+            "TRANSITIONAL": set(C.TRANSITIONAL),
+            "CHAIN_TYPES": set(C.CHAIN_TYPES),
+            "NEEDS_CHANGELOG": set(C.NEEDS_CHANGELOG),
+            "NEEDS_GLOSSARY": set(C.NEEDS_GLOSSARY),
+            "CLOSED_TYPES": set(C.CLOSED_TYPES),
+            "DECISION_TYPES": set(C.DECISION_TYPES),
+            "ROOT_TYPES": set(C.ROOT_TYPES),
+            "GENERATED_INDEX_TYPES": set(C.GENERATED_INDEX_TYPES),
+            "DESIGN_TYPES": set(C.DESIGN_TYPES),
+            "WORKSPACE_DOC_TYPES": set(C.WORKSPACE_DOC_TYPES),
+            "TYPE_LIFECYCLE": set(C.TYPE_LIFECYCLE),
+            "HEADER_ROWS": set(C.HEADER_ROWS),
+            "FOLDER_TYPES": flat(C.FOLDER_TYPES),
+            "FILENAME_TYPES": flat(C.FILENAME_TYPES),
+            "PREFIX_TYPES": flat(C.PREFIX_TYPES),
+        }
+
+    def test_every_type_set_is_within_valid_type(self):
+        """규격 목록 밖의 값으로 대상을 좁히면 그 검사는 «영영 조용하다»."""
+        for name, values in self._groups().items():
+            with self.subTest(constant=name):
+                self.assertEqual(
+                    sorted(values - C.VALID_TYPE), [],
+                    f"{name} 이 체계 §4.2 목록 밖의 type 을 가리킨다 — "
+                    "그 값이 회수됐다면 이 상수도 함께 고친다")
+
+    def test_w4_target_type_exists_in_the_repo_spec(self):
+        """🔴 «부분집합» 만으로는 모자란다 — 비어 있어도 부분집합은 성립한다."""
+        self.assertTrue(C.CLOSURE_TYPES, "CLOSURE_TYPES 가 비면 W4 는 아무것도 판정하지 않는다")
+
+    def test_w4_actually_fires_for_its_target_type(self):
+        """상수와 실행을 함께 묶는다 — 값만 맞고 코드가 안 보면 여전히 죽은 검사다."""
+        for kind in C.CLOSURE_TYPES:
+            with self.subTest(type=kind), TempRepo() as r:
+                r.doc("documents/Works/x/work_plan.md", "본문\n",
+                      type_=kind, status="draft")
+                r.doc("documents/Project_Task.md",
+                      "## 3. 완료\n\n- **2026-08-07** 끝 → "
+                      "[계획](Works/x/work_plan.md)\n")
+                found = codes(C.check_closed_issues(r.root, r.root / "documents"))
+                self.assertIn("W4", found, f"type: {kind} 에서 W4 가 침묵한다")

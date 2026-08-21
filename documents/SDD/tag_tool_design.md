@@ -301,7 +301,7 @@ source:
 | 표기 **규격** | [체계 §4.3.2]<!--r813540782699--> |
 | 운용 시나리오 | [`OCD`](../OCD/OCD.md) `OC-0005`~`OC-0007` |
 | **어떤 순서로 만드나** | [`tag_alias_model`](../Works/tag_alias_model/work_plan.md) — 시간이 있는 것은 계획서다 |
-| 검사 규격(`D15`) | [`rule_monitoring`](rule_monitoring/04_relation.md) |
+| 검사 규격(`D15`) | [DD-RM-11]<!--r484801294454--> — `rule_monitoring/10_tag_integrity.md` |
 
 ---
 

@@ -1,15 +1,15 @@
 ---
 type: work_task
 updated: 2026-08-21
-status: draft
+status: closed
 ---
 
 # 진척 — `검사 D15` 의 축을 촘촘히 한다
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 🟡 **P10** — 마감 |
-| **다음 작업** | walkthrough · `Project_Task` §3 이동 |
+| **현재 단계** | 🟢 **전 단계 완료**(2026-08-21) |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) |
 | **차단 요소** | 없음 |
 | **계획** | [work_plan](work_plan.md) · 조율표는 그 §5 |
 
@@ -186,13 +186,19 @@ status: draft
 [`SDD_Top`](../../SDD/SDD_Top.md) 은 `P4` 에서 이미 맞췄고,
 `regression_tests`([DD-RM-08]<!--r640768083103--> 이행)와 `spec_layer` 는 **대역이 다르다** — 고칠 것 없음.
 
-## P10 — 마감 ⬜
+## P10 — 마감 🟢 (2026-08-21)
+
+- [x] [walkthrough](walkthrough.md) 작성 — **계획대로 되지 않은 것** 넷
+- [x] 계획서·진척 `closed` · `Project_Task` §3 이동(**221차**)
+- [x] `예정 95` 줄 삭제 · 밖에서 그 번호를 가리키는 곳 **셋** 확인
+      — [Phase 131](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_131.md) 의 **지시형** 하나만 고쳤다(어디로 갔는지 링크).
+      나머지 둘은 역사 서술이라 그대로 둔다
 
 ---
 
 ## 변경이력
 
-- **2026-08-21** — 최초 작성. `P1` 완료.
+- **2026-08-21** — 최초 작성 후 `P1`~`P10` 완료. 종료.
 
 ---
 

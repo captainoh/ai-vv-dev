@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-21
-status: draft
+status: closed
 ---
 
 # `검사 D15` 의 축을 촘촘히 한다 — 계획

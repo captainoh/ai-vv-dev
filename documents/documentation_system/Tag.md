@@ -63,7 +63,7 @@ status: reviewed
 | ADR-DS-0011 | `775665494132` |  | 수동 | [ADR-DS-0011_handoff_closed_at_session_start.md](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) | ADR-DS-0011 · 세션 handoff 는 **프로젝트… | 11 |
 | ADR-DS-0012 | `729549787659` |  | 수동 | [ADR-DS-0012_three_strands_and_read_scope.md](Decisions/ADR-DS-0012_three_strands_and_read_scope.md) | ADR-DS-0012 · 체계를 **세 갈래**로 갈랐고, … | 9 |
 | ADR-DS-0013 | `222376063645` |  | 수동 | [ADR-DS-0013_header_table_not_frontmatter.md](Decisions/ADR-DS-0013_header_table_not_frontmatter.md) | ADR-DS-0013 · 머리글 표를 **frontmatte… | 7 |
-| ADR-DS-0014 | `712152315717` |  | 수동 | [ADR-DS-0014_design_item_ids.md](Decisions/ADR-DS-0014_design_item_ids.md) | ADR-DS-0014 · 설계 항목에 **ID** 를 준다 … | 38 |
+| ADR-DS-0014 | `712152315717` |  | 수동 | [ADR-DS-0014_design_item_ids.md](Decisions/ADR-DS-0014_design_item_ids.md) | ADR-DS-0014 · 설계 항목에 **ID** 를 준다 … | 39 |
 | ADR-DS-0015 | `938984474022` |  | 수동 | [ADR-DS-0015_section_tags.md](Decisions/ADR-DS-0015_section_tags.md) | ADR-DS-0015 · 절에 **Tag** 를 준다 — 무… | 5 |
 | ADR-DS-0016 | `604812337951` |  | 수동 | [ADR-DS-0016_type_is_document_kind.md](Decisions/ADR-DS-0016_type_is_document_kind.md) | ADR-DS-0016 · `type` 은 «범주» 가 아니라… | 1 |
 | ADR-DS-0017 | `771205468823` |  | 수동 | [ADR-DS-0017_reform_scope_reversal.md](Decisions/ADR-DS-0017_reform_scope_reversal.md) | ADR-DS-0017 · 규정이 바뀌면 «그때» 전면 개편한… | 0 |
@@ -90,11 +90,12 @@ status: reviewed
 | DD-RM-06 | `317732756789` |  | 수동 | [04_relation.md](../SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — 이행 (DD-RM-06) | 1 |
 | DD-RM-07 | `297807378910` |  | 수동 | [05_thresholds.md](../SDD/rule_monitoring/05_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 0 |
 | DD-RM-08 | `640768083103` |  | 수동 | [07_tests.md](../SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — 이행 (DD-RM-08) | 16 |
-| DD-RM-09 | `199281884634` |  | 수동 | [08_chain.md](../SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 8 |
-| DD-RM-10 | `962239496057` |  | 수동 | [09_eol.md](../SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 18 |
+| DD-RM-09 | `199281884634` |  | 수동 | [08_chain.md](../SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 9 |
+| DD-RM-10 | `962239496057` |  | 수동 | [09_eol.md](../SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 17 |
 | DD-RM-11 | `484801294454` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 18 |
 | DD-RM-12 | `897430516228` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 5 |
 | DD-RM-13 | `352846170933` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 4 |
+| DD-RM-14 | `566646774720` |  |  | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2.4 상태 검사기 — 코드별 «판정 절차» (DD-RM-1… | 7 |
 | DD-TM-01 | `504749541962` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 10 |
 | DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 7 |
 | DD-TM-03 | `471504244070` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 4 |
@@ -123,7 +124,7 @@ status: reviewed
 | IT-16 | `489946152627` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 23 |
 | IT-17 | `191896411397` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-18 | `206838184275` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 14 |
-| IT-19 | `974738402295` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 34 |
+| IT-19 | `974738402295` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 33 |
 | IT-20 | `555366273361` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-21 | `948858664638` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-22 | `908321246406` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
@@ -156,7 +157,7 @@ status: reviewed
 | SR-15 | `932381583886` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 8 |
 | SR-16 | `450574559537` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 10 |
 | SR-17 | `752303719889` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 35 |
-| SR-18 | `838906753666` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 27 |
+| SR-18 | `838906753666` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 31 |
 | SR-20 | `974458169538` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 35 |
 | SR-21 | `726447997241` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 6 |
 | SR-22 | `173552441202` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 5 |
@@ -165,7 +166,7 @@ status: reviewed
 | SR-25 | `850340688487` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-26 | `363013313210` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 18 |
 | SR-27 | `239583953602` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 40 |
-| SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 114 |
+| SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 117 |
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 13 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 80 |
 | SR-31 | `987475076542` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 89 |
@@ -178,10 +179,10 @@ status: reviewed
 | SR-39 | `152053730242` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 58 |
 | SR-40 | `260158705239` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 55 |
 | SR-41 | `659844952337` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 46 |
-| SR-42 | `398065835275` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 26 |
+| SR-42 | `398065835275` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 35 |
 | SR-50 | `685513327852` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 31 |
 | SR-51 | `596892647678` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
-| SR-52 | `565875248294` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 33 |
+| SR-52 | `565875248294` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
 | SR-53 | `500305489772` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 52 |
 | SR-54 | `709669863690` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 29 |
 | SR-55 | `788271081410` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 17 |
@@ -193,18 +194,18 @@ status: reviewed
 | SR-61 | `805214130710` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 24 |
 | SR-62 | `382116142892` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 19 |
 | SR-63 | `268744601819` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 5 |
-| SR-64 | `640388215771` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 15 |
+| SR-64 | `640388215771` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 16 |
 | SR-65 | `285730419664` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 17 |
 | WP-12 | `778184272634` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 29 |
 | WP-13 | `152247525682` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
 | WP-15 | `137299127944` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |
 | WP-16 | `120904261970` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 7 |
-| WP-17 | `615032407641` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 158 |
+| WP-17 | `615032407641` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 162 |
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 341 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 347 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -229,13 +230,13 @@ status: reviewed
 | doc_rules계획 | `836007015662` |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | 문서 체계 — 구현 계획 | 1 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 367 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 370 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 39 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 104 |
-| 체계 §1.2 | `730113140384` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 40 |
+| 체계 §1.2 | `730113140384` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 41 |
 | 체계 §1.3 | `639647583761` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 16 |
-| 체계 §1.4 | `531007037728` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 84 |
+| 체계 §1.4 | `531007037728` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 85 |
 | 체계 §10 | `219492372410` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10. 도입과 마이그레이션 | 4 |
 | 체계 §10.1 | `118440139866` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.1 순서 — 선행 조건을 먼저 치운다 | 4 |
 | 체계 §10.2 | `978976547801` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 16 |
@@ -253,12 +254,12 @@ status: reviewed
 | 체계 §3.12.1 | `989667223799` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | 체계 §3.12.2 | `242670707620` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.12.2 저장소 루트 `README.md` — **담지 … | 20 |
 | 체계 §3.13 | `212867740441` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 6 |
-| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 43 |
-| 체계 §3.13.2 | `263143846134` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 43 |
-| 체계 §3.13.3 | `781179298565` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 17 |
-| 체계 §3.14 | `358220900784` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
+| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 48 |
+| 체계 §3.13.2 | `263143846134` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 44 |
+| 체계 §3.13.3 | `781179298565` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 18 |
+| 체계 §3.14 | `358220900784` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 48 |
 | 체계 §3.14.1 | `402119987912` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14.1 세 층을 오갈 때 | 11 |
-| 체계 §3.14.2 | `183608548257` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14.2 흡수된 module 이 있을 때 — `modul… | 34 |
+| 체계 §3.14.2 | `183608548257` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14.2 흡수된 module 이 있을 때 — `modul… | 35 |
 | 체계 §3.15 | `684398677296` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 89 |
 | 체계 §3.2 | `567375572245` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 7 |
 | 체계 §3.3 | `792946692768` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
@@ -277,20 +278,20 @@ status: reviewed
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 77 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 87 |
+| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 91 |
 | 체계 §3.9 | `467818249513` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 체계 §4 | `492945728626` | 체계 | 자동 | [04_format.md](04_format.md) | 4. 공통 형식 | 31 |
 | 체계 §4.1 | `682374265893` | 체계 | 자동 | [04_format.md](04_format.md) | 4.1 문서 구조 | 67 |
-| 체계 §4.1.1 | `561244327749` | 체계 | 자동 | [04_format.md](04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 54 |
+| 체계 §4.1.1 | `561244327749` | 체계 | 자동 | [04_format.md](04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 56 |
 | 체계 §4.10 | `591963742349` | 체계 | 자동 | [04_format.md](04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 24 |
 | 체계 §4.2 | `703342184161` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2 frontmatter 규격 | 32 |
-| 체계 §4.2.0 | `227778700382` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 35 |
+| 체계 §4.2.0 | `227778700382` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 39 |
 | 체계 §4.2.1 | `497268568364` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 36 |
-| 체계 §4.2.2 | `724679467044` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 30 |
+| 체계 §4.2.2 | `724679467044` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 31 |
 | 체계 §4.2.3 | `565838243793` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.3 `type` × `status` — 허용 조합 (… | 3 |
-| 체계 §4.2.4 | `105895485722` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 15 |
-| 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 43 |
-| 체계 §4.3 | `578290112078` | 체계 | 자동 | [04_format.md](04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 79 |
+| 체계 §4.2.4 | `105895485722` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 16 |
+| 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 45 |
+| 체계 §4.3 | `578290112078` | 체계 | 자동 | [04_format.md](04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 81 |
 | 체계 §4.3.1 | `686728186292` | 체계 | 자동 | [04_format.md](04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 25 |
 | 체계 §4.3.2 | `813540782699` | 체계 | 자동 | [04_format.md](04_format.md) | 4.3.2 절에 «Tag» 를 붙인다 (이 문서 v8.109) | 87 |
 | 체계 §4.4 | `877926471159` | 체계 | 자동 | [04_format.md](04_format.md) | 4.4 신선도(staleness) 추적 | 30 |
@@ -298,10 +299,10 @@ status: reviewed
 | 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
 | 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 46 |
-| 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 122 |
+| 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 127 |
 | 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |
 | 체계 §4.7 | `329403770371` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7 네이밍 | 7 |
-| 체계 §4.7.1 | `674405830696` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 24 |
+| 체계 §4.7.1 | `674405830696` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 25 |
 | 체계 §4.7.2 | `443776816272` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.2 번호 접두는 두 경우만 (v8.1) | 6 |
 | 체계 §4.8 | `441713911741` | 체계 | 자동 | [04_format.md](04_format.md) | 4.8 가독성 | 1 |
 | 체계 §4.9 | `333758366061` | 체계 | 자동 | [04_format.md](04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 102 |
@@ -310,7 +311,7 @@ status: reviewed
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 90 |
 | 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 17 |
 | 체계 §5.3 | `667619027834` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 74 |
-| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 99 |
+| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 102 |
 | 체계 §6 | `276227597986` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 6. 추적성 | 66 |
 | 체계 §7 | `498434978342` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §7.1 | `510853750960` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 7.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |

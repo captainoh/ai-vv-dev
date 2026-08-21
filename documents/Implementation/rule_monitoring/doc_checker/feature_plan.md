@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-17
 status: draft
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14]
 source:
   - documents/SDD/rule_monitoring/02_overview.md
   - documents/SDD/rule_monitoring/05_thresholds.md

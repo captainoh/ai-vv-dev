@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 222 | 2026-08-21 | [검사 설명을 코드에서 다시 썼다](completed_211_240/entry_2026-08-21_check_desc_from_code.md) | — |
 | 221 | 2026-08-21 | [`검사 D15` 의 축을 촘촘히 했다](completed_211_240/entry_2026-08-21_tag_check_axis.md) | — |
 | 220 | 2026-08-21 | [「별명은 유일하다」를 철회했다](completed_211_240/entry_2026-08-21_alias_uniqueness_retraction.md) | — |
 | 219 | 2026-08-21 | [배포본이 닻을 복제하는 것을 끊었다](completed_211_240/entry_2026-08-21_deploy_anchor_demotion.md) | — |

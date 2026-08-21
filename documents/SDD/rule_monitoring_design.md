@@ -64,7 +64,7 @@ implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-3
 > **위 절 번호가 어느 파일인지는 §7 대응표가 알려 준다.**
 >
 > **설계 항목 ID 는 «절 제목» 에 있다**([체계 §4.2.5]<!--r619387331328-->) — 이 설계의 접두는 `RM` 이고
-> 지금 부여된 것은 **[DD-RM-01]<!--r711883871262-->~[DD-RM-10]<!--r962239496057-->** 이다. **가리켜지는 절만** 갖는다.
+> 지금 부여된 것은 **[DD-RM-01]<!--r711883871262-->~[DD-RM-14]<!--r566646774720-->** 이다. **가리켜지는 절만** 갖는다.
 
 ---
 
@@ -77,7 +77,7 @@ documents/SDD/
 ├─ rule_monitoring_design.md      ← 이 파일. 진입점 · §0 이행표 · 문서맵
 └─ rule_monitoring/
     ├─ 01_categories.md      §1              무엇을 감시하는가 — 다섯 범주
-    ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기
+    ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
     ├─ 03a_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
     ├─ 03b_hook_answer.md    §3.2            hook H5 — 답변 검사기
     ├─ 03c_hook_code.md      §3.3·§3.4·§3.8·§3.9 hook H3·H7·H8 — Stop 시점의 세 판정
@@ -99,7 +99,7 @@ documents/SDD/
 |---|---|---|
 | §0 | 요구 → 절 이행표 | **이 파일** 위쪽 |
 | §1 | 다섯 범주 · 검사기와 hook 의 구분 | [01_categories](rule_monitoring/01_categories.md) |
-| §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 | [02_overview](rule_monitoring/02_overview.md) |
+| §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**(§2.4) | [02_overview](rule_monitoring/02_overview.md) |
 | §3.1·§3.7 | `hook H2` — 문서 규격과 신설 환기 | [03a_hook_doc](rule_monitoring/03a_hook_doc.md) |
 | §3.2 | `hook H5` — 답변 가독성 | [03b_hook_answer](rule_monitoring/03b_hook_answer.md) |
 | §3.3·§3.4·§3.8·§3.9 | `hook H3`·`H7`·`H8` — `Stop` 시점의 세 판정 | [03c_hook_code](rule_monitoring/03c_hook_code.md) |
@@ -108,7 +108,7 @@ documents/SDD/
 | §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [05_thresholds](rule_monitoring/05_thresholds.md) |
 | §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [06_helper](rule_monitoring/06_helper.md) |
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [07_tests](rule_monitoring/07_tests.md) |
-| §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 | [08_chain](rule_monitoring/08_chain.md) |
+| §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 · **판정 절차**(§10.5) | [08_chain](rule_monitoring/08_chain.md) |
 | §11 | 줄끝 — 원인을 재는 선택 · 실사고 3회 | [09_eol](rule_monitoring/09_eol.md) |
 | §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 일곱 · 범위) | [10_tag_integrity](rule_monitoring/10_tag_integrity.md) |
 

@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| — | 없다 | 다음 착수는 §2 대기열에서 고른다 |
+| **`검사 D15` 의 축을 촘촘히 한다**(예정 95) | 🟡 진행 중 | [work_task](Works/tag_check_axis/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

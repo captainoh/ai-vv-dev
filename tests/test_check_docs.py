@@ -2055,3 +2055,47 @@ class AliasCollisionIsInfoTest(unittest.TestCase):
         body = ("| [SR-53]<!--t500305489772--> | 하나 |\n"
                 "| [SR-61]<!--t614829375061--> | 둘 |\n")
         self.assertEqual([f for f in self._run(body) if "가리킨다" in f.message], [])
+
+
+class SupplementAxisTest(unittest.TestCase):
+    """D15 보충 축 — 수집 시점과 «자기 중복» (예정 95 · Phase 132).
+
+    🔴 보충 축은 «닻만» 거두는 자리라 판정을 받지 않는다. 그래서 언제 거두느냐가
+       판정 범위를 정한다 — 판정 뒤에 거두면 그 판정은 축을 넘지 못한다.
+    """
+
+    ANCHOR = "## 절 하나 [별명]<!--t500305489772-->\n"
+
+    def _run(self, docs="documents"):
+        with TempRepo() as r:
+            r.doc("documents/SyRS/SyRS.md", self.ANCHOR, type_="syrs")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
+            return C.check_tags(r.root, r.root / docs)
+
+    def test_duplicate_anchor_crosses_the_axis(self):
+        """🔴 축을 걸친 닻 중복 — 종전에는 수집이 판정보다 늦어 통째로 빠졌다."""
+        out = [f for f in self._run() if "2곳에 있다" in f.message]
+        self.assertEqual(len(out), 1)
+        self.assertIn("500305489772", out[0].message)
+
+    def test_the_judged_axis_is_not_scanned_twice(self):
+        """🔴 판정 축이 보충 축과 «같으면» 자기 중복 오탐이 난다(실측 33건).
+
+        `--docs profiles` 로 돌리면 그 폴더가 양쪽에 다 들어간다.
+        같은 파일을 두 번 세면 닻마다 «2곳에 있다» 가 뜬다.
+        """
+        out = [f for f in self._run(docs="profiles") if "2곳에 있다" in f.message]
+        self.assertEqual(len(out), 1)                    # 자기 중복이 아니라 «진짜» 하나
+        self.assertNotIn("profiles/rule.md:3 · profiles/rule.md:3", out[0].note)
+
+    def test_supplement_anchor_still_resolves_references(self):
+        """보충 축을 앞으로 옮겨도 «미해소 참조» 판정은 그대로 선다."""
+        with TempRepo() as r:
+            r.doc("documents/x.md", "[가리킴]<!--r500305489772--> 를 본다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
+            out = C.check_tags(r.root, r.root / "documents")
+        self.assertEqual([f for f in out if "닻이 없다" in f.message], [])

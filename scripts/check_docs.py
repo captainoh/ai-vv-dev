@@ -1835,13 +1835,18 @@ def check_tags(root: Path, docs_dir: Path,
     #    닻만 따로 한 번 더 훑는다. 안 그러면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다
     #    (2026-08-18 실측 127건). 참조는 이 축만 본다 — 두 번 세지 않기 위해서다.
     home = root / "documents"
-    scan_dirs = [docs_dir] if docs_dir.resolve() == home.resolve() else [docs_dir, home]
     # 🔴 닻은 `documents/` 밖에도 있다 — `WP`(작업 원칙)의 집은 `profiles/` 다(체계 §4.3.2 · v8.92).
     #    여기 넣지 않으면 그 ID 를 가리키는 참조 «전량» 이 「닻이 없다」로 보고된다.
     extra_anchor_dirs = [root / "profiles"]
+    # 🔴 «본 파일» 을 적어 둔다 — 판정 축과 보충 축이 겹칠 수 있다(2026-08-21).
+    #    `--docs profiles` 처럼 판정 축이 보충 축과 같으면 그 폴더를 두 번 훑어
+    #    닻이 저마다 «2곳에 있다» 로 뜬다(실측 오탐 33건). 폴더 비교로는 모자라다 —
+    #    한쪽이 다른 쪽 «안» 에 있을 수도 있어 파일 단위로 센다.
+    seen: set = set()
     for f in sorted(docs_dir.rglob("*.md")):
         if f.name == "Tag.md":
             continue
+        seen.add(f.resolve())
         doc = load(f, root)
         for i, line in enumerate(doc.lines, 1):
             if doc.in_fence[i - 1]:
@@ -1875,6 +1880,21 @@ def check_tags(root: Path, docs_dir: Path,
                        if "-" in num else f"번호가 {len(num)}자리다 — 12자리 이상이어야 한다")
                 out.append(Finding("D15", doc.rel, i,
                                    f"Tag 표기가 규격 밖이다: `{kind}{num}`", why))
+    # 🔴 보충 축은 «판정보다 먼저» 훑는다 (2026-08-21).
+    #    종전에는 닻 중복·별명 판정이 «끝난 뒤» 담겨, 축을 걸친 닻 중복이 통째로
+    #    빠져나갔다 — 미해소 판정만 이 뒤에 있어 그것 하나만 축을 넘고 있었다.
+    for base in [d for d in (*extra_anchor_dirs, home) if d.is_dir()]:
+        for f in sorted(base.rglob("*.md")):
+            if f.name == "Tag.md" or f.resolve() in seen:
+                continue                       # 판정 축에서 이미 봤다 — 두 번 세지 않는다
+            seen.add(f.resolve())
+            doc = load(f, root)
+            for i, line in enumerate(doc.lines, 1):
+                if doc.in_fence[i - 1]:
+                    continue
+                for m in TAG_OK.finditer(line):
+                    if m.group(1) == "t":
+                        anchors.setdefault(m.group(2), []).append(f"{doc.rel}:{i}")
     # 🔴 «알림» 이다 — 위반이 아니다 (체계 §4.3.2 · v8.109).
     #    별명은 겹칠 수 있고 가르는 것은 숨은 번호다. `subtree` 합류로 추적 ID 가
     #    충돌하는 것이 정상 상황이고, 그것을 가르라고 번호를 12자리로 둔 것이다
@@ -1892,20 +1912,6 @@ def check_tags(root: Path, docs_dir: Path,
             out.append(Finding("D15", places[0].split(":")[0], int(places[0].split(":")[-1]),
                                f"닻 `t{num}` 이 {len(places)}곳에 있다",
                                "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
-    more = [d for d in extra_anchor_dirs if d.is_dir()]
-    if len(scan_dirs) > 1 and home.is_dir():
-        more.append(home)
-    for base in more:
-        for f in sorted(base.rglob("*.md")):
-            if f.name == "Tag.md":
-                continue
-            doc = load(f, root)
-            for i, line in enumerate(doc.lines, 1):
-                if doc.in_fence[i - 1]:
-                    continue
-                for m in TAG_OK.finditer(line):
-                    if m.group(1) == "t":
-                        anchors.setdefault(m.group(2), []).append(f"{doc.rel}:{i}")
     for num, rel, i in refs:
         if num not in anchors:
             out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",

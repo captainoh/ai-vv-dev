@@ -1,6 +1,6 @@
 ---
 type: test
-updated: 2026-08-13
+updated: 2026-08-21
 status: draft
 implements: [Implementation/Deploy/asset_sync, Implementation/Deploy/profile_bootstrap,
              Implementation/rule_monitoring/doc_checker,
@@ -10,7 +10,8 @@ implements: [Implementation/Deploy/asset_sync, Implementation/Deploy/profile_boo
              Implementation/rule_monitoring/regression_tests]
 verifies: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-13, SR-14,
            SR-18,
-           SR-17, SR-30, SR-31, SR-32, SR-33, SR-34, SR-39, SR-40, SR-41]
+           SR-17, SR-30, SR-31, SR-32, SR-33, SR-34, SR-39, SR-40, SR-41,
+           SR-61, SR-62]
 source: [tests/]
 ---
 
@@ -49,6 +50,8 @@ bootstrap.ps1  ──(치환·병합)────▶ profiles/*.json · CLAUDE.t
 | **IT-04**[IT-04]<!--t196819807327--> | **중복 name** | SR-13[SR-13]<!--r848351712714--> | `install.ps1 -Validate` | 중복 0건 |
 | **IT-05**[IT-05]<!--t492606230102--> | **댕글링 junction** | SR-13[SR-13]<!--r848351712714--> | `install.ps1 -Validate` | 끊어진 링크 0건 |
 | **IT-06**[IT-06]<!--t976132010678--> | merge-block 이 **마커 밖을 보존**하는가 | SR-03[SR-03]<!--r252337437180--> | 배포 전후 마커 밖 비교 | 바이트 동일 |
+| **IT-24**[IT-24]<!--t713092845128--> | **배포본이 닻을 갖지 않는가**(2026-08-21) | SR-61[SR-61]<!--r805214130710--> | 배포 실행 뒤 사본의 표기를 센다 | 닻 **0건**. 🔴 **원본은 그대로여야 한다** — 사본만 바뀐다.<br>🔴 **배포를 실제로 돌려야 한다** — [IT-06]<!--r976132010678-->·[IT-07]<!--r682556802510--> 과 같은 계열이라 자동으로 돌지 않는다 |
+| **IT-25**[IT-25]<!--t640117352903--> | **검사가 배포 자리를 국소로 재는가**(2026-08-21) | SR-62[SR-62]<!--r382116142892--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **짝으로 둔다** — 「사본의 닻을 잡는가」와 **「안 주면 조용한가」** 를 함께 잰다. 뒤엣것이 없으면 조건을 넓혀 늘 우는 검사도 초록이 된다 |
 | **IT-07**[IT-07]<!--t682556802510--> | **멱등** | SR-04[SR-04]<!--r203713749482--> | 연속 2회 실행 후 해시 비교 | 2회차 변경 **0건** |
 | **IT-08**[IT-08]<!--t275491372290--> | stale 정리 | SR-06[SR-06]<!--r522389881670--> | `-Prune`(미리보기 → 삭제) | 삭제 후보를 먼저 보여주고, 실제로 사라진 것만 지운다 |
 | **IT-09**[IT-09]<!--t307612186347--> | DryRun 과 실행 결과 일치 | SR-07[SR-07]<!--r435962722164--> | 계획 출력 ↔ 실제 변경 대조 | 계획에 없는 변경이 없다 |

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-21
-status: draft
+status: closed
 ---
 
 # 배포본이 닻을 복제하는 것을 끊는다 — 계획

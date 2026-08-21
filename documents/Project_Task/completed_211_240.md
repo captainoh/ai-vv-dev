@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 219 | 2026-08-21 | [배포본이 닻을 복제하는 것을 끊었다](completed_211_240/entry_2026-08-21_deploy_anchor_demotion.md) | — |
 | 218 | 2026-08-21 | [옛 자동 부착이 남긴 자국을 걷었다](completed_211_240/entry_2026-08-21_key_ids_residue.md) | — |
 | 217 | 2026-08-21 | [Tag 별명 모델을 개편했다](completed_211_240/entry_2026-08-21_tag_alias_model.md) | — |
 | 216 | 2026-08-19 | [펜스 안 «가리킴» 의 표기를 정했다](completed_211_240/entry_2026-08-19_fence_reference_notation.md) | — |

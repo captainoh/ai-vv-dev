@@ -2,7 +2,7 @@
 type: feature_plan
 updated: 2026-08-05
 status: draft
-implements: [DD-TM-02]
+implements: [DD-TM-02, DD-TM-04]
 source:
   - documents/SDD/typed_manifest_design.md
   - install/bootstrap_profile.ps1

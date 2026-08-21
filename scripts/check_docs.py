@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
@@ -1818,7 +1819,8 @@ TAG_TWICE = re.compile(r"\]<!--[tr](\d{12,})-->\[[^\[\]\n]{1,30}\]<!--[tr]\1-->"
 TAG_ALIAS_KEY = re.compile(r"\[([^\[\]]{1,30})\](?:\([^)\n]*\))?<!--[tr](\d{12,})-->")
 
 
-def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
+def check_tags(root: Path, docs_dir: Path,
+               deploy_root: Path | None = None) -> list[Finding]:
     """D15 Tag 표기가 규격 밖이거나 참조가 닻을 못 찾는다 (체계 §4.3.2 · 2026-08-18).
 
     🔴 «사전이 최신인가» 는 보지 않는다 — `check_all` 10단계(`gen_tags.py --check`)의
@@ -1902,6 +1904,40 @@ def check_tags(root: Path, docs_dir: Path) -> list[Finding]:
         if num not in anchors:
             out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",
                                "가리킬 원문이 없으면 그 이름은 아무 데도 닿지 않는다"))
+    out += check_deploy_tags(root, deploy_root)
+    return out
+
+
+def check_deploy_tags(root: Path, deploy_root: Path | None) -> list[Finding]:
+    """D15 배포된 자리에 «닻» 이 있다 (SDD §13 · DD-RM-11).
+
+    🔴 «국소» 판정이다 — 저장소와 견주지 않는다. 배포본은 닻을 갖지 않는다는
+       것이 요구(SR-61)이므로 그 파일 하나만으로 판정이 선다.
+       교차로 재면 사본에만 «손으로» 적어 넣은 닻이 번호가 달라 빠져나간다.
+    🔴 «후검증» 이다 — 배포가 이루어진 뒤 그 산출물을 잰다. 배포 전 자산은 대상이 아니다.
+    🔴 비재귀다 — 아래는 남의 저장소다. 재귀하면 이 검사가 남의 문서를 판정한다.
+    """
+    if deploy_root is None or not deploy_root.is_dir():
+        return []                                  # 안 주거나 자리가 없으면 조용하다
+    out: list[Finding] = []
+    for f in sorted(deploy_root.glob("*.md")):     # 비재귀
+        try:
+            # 🔴 배포 자리는 root «밖» 이라 relative_to 가 서지 않는다 — 자기 폴더 기준으로
+            #    읽고 rel 만 저장소 기준으로 고쳐 «../» 가 보이게 한다(SDD §13.4).
+            doc = load(f, deploy_root)
+            doc.rel = os.path.relpath(f, root).replace("\\", "/")
+        except OSError:
+            continue                               # 읽을 수 없으면 건너뛴다 — 검사가 죽지 않는다
+        for i, line in enumerate(doc.lines, 1):
+            if doc.in_fence[i - 1]:
+                continue
+            for m in TAG_OK.finditer(line):
+                if m.group(1) != "t":
+                    continue                       # 참조(r)는 사본에서도 유효하다
+                out.append(Finding("D15", doc.rel, i,
+                                   f"배포된 자리에 닻 `t{m.group(2)}` 이 있다",
+                                   "사본은 읽는 자리다 — 원문은 배포 전 자산에 하나만 "
+                                   "둔다(SR-61). 배포기를 다시 돌리면 낮춰진다"))
     return out
 
 
@@ -2631,7 +2667,8 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     return out
 
 
-def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
+def run(root: Path, docs: str, th: Thresholds | None = None,
+        deploy_root: Path | None = None) -> list[Finding]:
     docs_dir = root / docs
     if not docs_dir.is_dir():
         print(f"[check_docs] 문서 디렉토리가 없다: {docs_dir}", file=sys.stderr)
@@ -2669,7 +2706,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None) -> list[Finding]:
     findings += check_design_ids(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
-    findings += check_tags(root, docs_dir)
+    findings += check_tags(root, docs_dir, deploy_root)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -2913,6 +2950,9 @@ def main() -> int:
     ap.add_argument("--update-baseline", action="store_true",
                     help=f"지금 경고 건수를 {BASELINE_NAME} 에 굳힌다 (SDD §5.2). "
                          "🔴 «문서를 실제로 고친 뒤에만» 돌린다 — 고치지 않고 올리면 우회다")
+    ap.add_argument("--deploy-root",
+                    help="배포된 자리 — 그 «폴더» 를 준다(비재귀). 배포본에 닻이 있으면 D15 가 "
+                         "알린다(SDD §13 · DD-RM-11). 안 주면 그 판정을 건너뛴다")
     ap.add_argument("--all-roots", action="store_true",
                     help="문서 루트를 «전수»로 돈다 — subtree 를 흡수하면 여럿이다(체계 §1.2). "
                          "루트마다 임계값과 상대 링크를 따로 판정하고 결과를 나눠 낸다")
@@ -2965,7 +3005,8 @@ def main() -> int:
         errors = [f for f in findings if f.is_error]
         return 1 if (errors or (args.strict and findings)) else 0
     else:
-        findings = run(root, args.docs, th)
+        findings = run(root, args.docs, th,
+                       Path(args.deploy_root).resolve() if args.deploy_root else None)
 
     if args.json:
         print(json.dumps([f.__dict__ for f in findings], ensure_ascii=False, indent=2))

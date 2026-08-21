@@ -247,6 +247,11 @@ if (-not $Validate) {
    foreach ($docName in $WorkspaceDocs) {
     $dest     = Join-Path $WorkspaceRoot $docName
     $block    = Expand-PlaceholderRaw (Get-Content -Raw -Path $tpl)
+    # 배포본은 '읽는 사본'이라 Tag 의 닻(t)을 갖지 않는다 — 참조(r)로 낮춘다.
+    #   SDD 13.7(DD-TM-04) / 규칙은 documentation_system_design 3.9(DD-DS-12).
+    #   원본 템플릿은 고치지 않는다: 원문에서 닻을 빼면 그것을 가리키는 참조가 갈 곳을 잃는다.
+    #   번호는 그대로 둔다 — 사본의 참조가 같은 번호라야 원문 검색으로 이어진다.
+    $block    = [regex]::Replace($block, '<!--t(\d{12,})-->', '<!--r$1-->')
     $wrapped  = "$MarkerBegin`n$block`n$MarkerEnd"
     $existing = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
 

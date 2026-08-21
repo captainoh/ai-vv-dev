@@ -49,6 +49,9 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    루트마다 파일로 갈리므로 대조를 잃지 않는다. 3단계(check_docs)는 반대라
     #    같은 옵션이 기준선 대조를 꺼서 8단계를 따로 두었다(Phase 85).
     ("2) 신선도", "check_doc_staleness.py", ["--all-roots", "--root"]),
+    # 🔴 3 은 «배포된 자리» 도 함께 잰다 — 배포본에 닻이 남으면 알린다(SDD §13 · DD-RM-11).
+    #    작업공간을 못 찾으면 그 인자를 붙이지 않고, 검사는 그 판정을 조용히 건너뛴다.
+    #    «후검증» 이다 — 배포하지 않은 자리에서 우는 것이 오히려 결함이다.
     ("3) 서식·규격", "check_docs.py", ["--root"]),
     ("4) 생성물 대조", "gen_changelog_index.py", ["--check", "--root"]),
     # 🔴 5 는 «분할된 feature_task 가 있을 때만» 뜻이 있다 (v8.38 · 체계 §3.13.3).
@@ -85,6 +88,10 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
 #    6·7 이 둘 다 check_docs.py 라 스크립트를 열쇠로 두면 6까지 함께 옮겨 간다.
 WORKSPACE_STEPS = {"7) 작업공간 축"}
 WORKSPACE_MARK = "session_handoff"
+
+# 🔴 «배포된 자리» 를 함께 받는 단계 — 저장소 밖의 사본을 잰다(SDD §13).
+#    7 과 달리 root 는 저장소 그대로다. 배포 자리만 인자로 더한다.
+DEPLOY_STEPS = {"3) 서식·규격"}
 
 # «그 저장소에 그것이 있을 때만» 뜻이 있는 단계. 없으면 조용히 건너뛴다.
 # 🔴 열쇠는 «스크립트» 가 아니라 «단계 이름» 이다 (2026-08-13) —
@@ -164,6 +171,8 @@ def main() -> int:
         if label in SUBTREE_STEPS and not has_subtree(Path(root)):
             results.append((label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다"))
             continue
+        if label in DEPLOY_STEPS and ws is not None:
+            opts = ["--deploy-root", str(ws), *opts]
         results.append(run_one(label, script, opts, root))
 
     for label, rc, out in results:

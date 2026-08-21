@@ -1969,3 +1969,50 @@ class TestDesignItemIds(unittest.TestCase):
     def test_no_ids_at_all_is_silent(self):
         """아직 도입하지 않은 저장소에서 조용하다 — 소급하지 않는다(체계 §0.1)."""
         self.assertNotIn("D11", self.run_ids("## 2. 무엇\n", "[SR-01]"))
+
+
+class DeployTagsTest(unittest.TestCase):
+    """D15 배포된 자리의 닻 — 국소 판정 (SDD §13 · DD-RM-11).
+
+    🔴 «후검증» 이라 배포 자리를 «주지 않으면» 아무 말도 하지 않아야 한다.
+       조용함이 결함처럼 보이면 다음 사람이 배포 전에도 재게 고친다.
+    """
+
+    ANCHOR = "1. **WP-20 쉬운 언어**[WP-20]<!--t971675815917-->: 어쩌고\n"
+    REF = "2. **WP-26 원어 표기**[WP-26]<!--r217174809785--> 를 따른다\n"
+
+    def _run(self, body, give_root=True):
+        with TempRepo() as r:
+            ws = r.root.parent / "ws_probe"
+            ws.mkdir(exist_ok=True)
+            (ws / "CLAUDE.md").write_text("# 규약\n\n" + body, encoding="utf-8")
+            try:
+                out = C.check_deploy_tags(r.root, ws if give_root else None)
+            finally:
+                for f in ws.glob("*.md"):
+                    f.unlink()
+                ws.rmdir()
+            return out
+
+    def test_anchor_in_the_copy_is_caught(self):
+        """사본이 원문 행세를 한다 — 그것을 고친 수정은 다음 배포에 사라진다."""
+        out = self._run(self.ANCHOR)
+        self.assertEqual([f.code for f in out], ["D15"])
+        self.assertIn("971675815917", out[0].message)
+
+    def test_reference_in_the_copy_is_clean(self):
+        """참조는 사본에서도 «가리킴» 이라 유효하다."""
+        self.assertEqual(self._run(self.REF), [])
+
+    def test_without_the_deploy_root_it_is_silent(self):
+        """안 주면 조용하다 — 배포하지 않은 자리에서 우는 것이 오히려 결함이다."""
+        self.assertEqual(self._run(self.ANCHOR, give_root=False), [])
+
+    def test_missing_directory_is_silent(self):
+        """준 자리가 없다 — 배포는 선택이다."""
+        with TempRepo() as r:
+            self.assertEqual(C.check_deploy_tags(r.root, r.root.parent / "없는자리"), [])
+
+    def test_fenced_anchor_is_an_example(self):
+        """펜스 안은 예시다 — 규약이 자기 표기를 적을 수 있다."""
+        self.assertEqual(self._run("```markdown\n" + self.ANCHOR + "```\n"), [])

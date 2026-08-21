@@ -48,7 +48,7 @@ status: reviewed
 | ADR-0015 | `711563051686` |  | 수동 | [0015_reject_profiles_doc_axis.md](../Decisions/0015_reject_profiles_doc_axis.md) | ADR-0015 · 「`profiles/` 에 문서 서식 검… | 4 |
 | ADR-0016 | `417839265520` |  | 수동 | [0016_reject_working_principles_thinning.md](../Decisions/0016_reject_working_principles_thinning.md) | ADR-0016 · 「작업 원칙을 체계·출력 스타일로 넘겨 … | 0 |
 | ADR-0017 | `975898890304` |  | 수동 | [0017_gen_tags_is_not_a_helper.md](../Decisions/0017_gen_tags_is_not_a_helper.md) | ADR-0017 · `gen_tags` 는 helper 가 … | 0 |
-| ADR-0018 | `547908311624` |  |  | [0018_reject_bundling_for_deploy.md](../Decisions/0018_reject_bundling_for_deploy.md) | ADR-0018 · 배포본의 참조를 살리려는 «동봉» 안을 … | 3 |
+| ADR-0018 | `547908311624` |  |  | [0018_reject_bundling_for_deploy.md](../Decisions/0018_reject_bundling_for_deploy.md) | ADR-0018 · 배포본의 참조를 살리려는 «동봉» 안을 … | 4 |
 | ADR-DS-0001 | `378432267566` |  | 수동 | [ADR-DS-0001_reject_summary_layer.md](Decisions/ADR-DS-0001_reject_summary_layer.md) | ADR-DS-0001 · 파생 요약층(wiki)을 두지 않는… | 30 |
 | ADR-DS-0002 | `161853013236` |  | 수동 | [ADR-DS-0002_toolform_implementation.md](Decisions/ADR-DS-0002_toolform_implementation.md) | ADR-DS-0002 · 도구형에도 `Implementati… | 0 |
 | ADR-DS-0003 | `653901354896` |  | 수동 | [ADR-DS-0003_toolform_syrs.md](Decisions/ADR-DS-0003_toolform_syrs.md) | ADR-DS-0003 · 도구형에도 `SyRS/`·`Syst… | 6 |
@@ -91,11 +91,11 @@ status: reviewed
 | DD-RM-08 | `640768083103` |  | 수동 | [07_tests.md](../SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — 이행 (DD-RM-08) | 15 |
 | DD-RM-09 | `199281884634` |  | 수동 | [08_chain.md](../SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 8 |
 | DD-RM-10 | `962239496057` |  | 수동 | [09_eol.md](../SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 18 |
-| DD-RM-11 | `484801294454` |  |  | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어느 자리에서 재나 — 이행 (DD-… | 10 |
+| DD-RM-11 | `484801294454` |  |  | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어느 자리에서 재나 — 이행 (DD-… | 12 |
 | DD-TM-01 | `504749541962` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 10 |
 | DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 7 |
 | DD-TM-03 | `471504244070` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 4 |
-| DD-TM-04 | `633091377038` |  |  | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 13.7 배포본의 닻을 낮춘다 — (DD-TM-04) | 8 |
+| DD-TM-04 | `633091377038` |  |  | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 13.7 배포본의 닻을 낮춘다 — (DD-TM-04) | 9 |
 | DD-TT-01 | `725539448784` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 0 |
 | DD-TT-02 | `153229120598` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 0 |
 | DD-TT-03 | `660463774686` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 0 |

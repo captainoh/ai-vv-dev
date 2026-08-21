@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-08-08
+updated: 2026-08-21
 status: reviewed
 ---
 
@@ -16,6 +16,14 @@ status: reviewed
 > 표기는 `rev.NN` 으로 잇는다 — 2026-08-08 분리 전까지 진입점 §개정 이력이 갖고 있었다.
 
 ---
+
+- **2026-08-21 (rev.25, Claude Opus 5)**: **§13.7 [DD-TM-04]<!--r633091377038--> 신설** — 배포본의 닻을 낮춘다.
+  적용기가 마커를 주입할 때 원문의 닻 표기를 참조 표기로 바꾼다. 상위는 [SR-61]<!--r805214130710--> 이다.
+  🔴 **규칙은 여기 적지 않았다** — [DD-DS-12]<!--r790384449790-->(규격 축)가 갖고,
+  이 절은 *"이 적용기가 어떻게 지키나"* 만 정한다.
+  🔴 **원본 템플릿은 고치지 않는다** — 원문에서 닻을 빼면 참조가 갈 곳을 잃는다.
+  변환 자리를 «주입 직전» 으로 정한 근거와 멱등성 영향을 함께 적었다.
+  경위: [`deploy_anchor_demotion`](../../Works/deploy_anchor_demotion/work_plan.md)
 
 - **2026-07-31 (rev.24, Claude Opus 5)**: **적용기에 5번째 단계 「Output Style 배치」를 넣었다.** `profiles/claude/output-styles/*.md` → `~/.claude/output-styles/`. §13.2 의 흐름표(파일 6 ↔ 단계 4 → **파일 7 ↔ 단계 5**)·단계별 제약 표·§3 트리를 함께 고쳤다. **왜 `CLAUDE.md` 가 아니라 별도 자리인가** — `CLAUDE.md` 는 세션 시작에 **한 번** 주입되지만 output style 은 harness 가 **매 턴** 리마인더로 되돌려준다. 2026-07-31 실측에서 같은 세션의 `CLAUDE.md WP-3.6`[WP-3.6]<!--r465709526470--> 규칙은 **누락**됐고 output style 지시는 **한 번도 새지 않았다** — 차이는 규칙의 중요도가 아니라 **재주입 여부**였다. 그래서 «매번 지켜야 하는 것»(출력 형식)은 이 자리에 둔다. **2단계와 4단계는 짝이다** — 2단계가 `outputStyle` 에 **이름**을 쓰고 4단계가 그 이름의 **실물**을 놓는다. 하나만 돌면 **아무 오류 없이 기본 스타일로 되돌아간다**(SR-14[SR-14]<!--r561515173240--> 가 기록한 *"간접층은 실패를 조용히 통과시킨다"* 와 같은 구조) → `-Validate` 에 **실물 존재 확인**을 추가했다. 근거 측정: [answer_format_readability](../../Analysis/answer_format_readability.md)(박제). 경위: [rule_monitoring](../../Works/rule_monitoring_introduction/work_plan.md) §2.2.
 

@@ -1,9 +1,9 @@
 ---
 type: sdd
-updated: 2026-08-14
+updated: 2026-08-21
 status: reviewed
 implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-37, SR-38,
-             SR-39, SR-40, SR-41, SR-42]
+             SR-39, SR-40, SR-41, SR-42, SR-62]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -47,6 +47,7 @@ implements: [SR-17, SR-18, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34, SR-3
 | [SR-17]<!--r752303719889--> 회귀 점검 | **§9** | `tests/` · `mutate.py` (2026-08-17 신설) |
 | [SR-42]<!--r398065835275--> 사슬 대조 | **§10** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
 | [SR-18]<!--r838906753666--> 줄끝 | **§11** | `write_bytes` 규칙 · `tests/test_eol_write.py` (2026-08-17 신설) |
+| [SR-62]<!--r382116142892--> 배포본의 이름 위반 알림 | **§13** | `검사 D15` — 배포된 자리까지 잰다 (2026-08-21 신설) |
 | **요구 대응 없음 — 도구** | **§helper** | helper — `normalize_frontmatter.py` · `relink_docs.py` |
 | **요구 대응 없음 — 구성** | **§12** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
 
@@ -85,6 +86,7 @@ documents/SDD/
     ├─ 07_tests.md           §9              회귀 시험 — 감시 기계를 감시한다
     ├─ 08_chain.md           §10             사슬 대조 — 선언과 계산값을 맞댄다
     ├─ 09_eol.md             §11             줄끝 — 도구가 파일을 되쓸 때
+    ├─ 10_tag_integrity.md   §13             Tag 표기·참조 무결성 — 닻의 유일함
     ├─ 98_glossary.md        용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
@@ -106,6 +108,7 @@ documents/SDD/
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [07_tests](rule_monitoring/07_tests.md) |
 | §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 | [08_chain](rule_monitoring/08_chain.md) |
 | §11 | 줄끝 — 원인을 재는 선택 · 실사고 3회 | [09_eol](rule_monitoring/09_eol.md) |
+| §13 | Tag 표기·참조 무결성 — `검사 D15` 의 축 | [10_tag_integrity](rule_monitoring/10_tag_integrity.md) |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다([체계 §4.7.1]<!--r674405830696-->).

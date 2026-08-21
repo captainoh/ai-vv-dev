@@ -71,4 +71,5 @@ status: draft
 | 128 | [`E3` 가 앵커를 본다 (코드) 🟢 (2026-08-19)](feature_task/phase_128.md) | 🟢 |
 | 129 | [검사 `D15` 를 새 Tag 규격에 맞췄다 🟢 (2026-08-20)](feature_task/phase_129.md) | 🟢 |
 | 130 | [`D15` 의 「닫히지 않은 대괄호」를 «균형» 으로 잰다 🟢 (2026-08-21)](feature_task/phase_130.md) | 🟢 |
+| 131 | [`D15` 가 배포 자리를 «국소» 로 잰다 ⬜](feature_task/phase_131.md) | 🟡 |
 

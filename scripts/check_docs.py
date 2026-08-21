@@ -1929,10 +1929,24 @@ def check_tags(root: Path, docs_dir: Path,
                                    int(places[0].split(":")[-1]),
                                    f"닻 `t{num}` 이 {len(places)}곳에 있다",
                                    "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
-    for num, rel, i in refs:
-        if num not in anchors:
-            out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",
-                               "가리킬 원문이 없으면 그 이름은 아무 데도 닿지 않는다"))
+    # 🔴 닻을 «하나도» 못 거뒀으면 해소를 판정하지 않는다 (SR-65 · DD-RM-13).
+    #    닻이 0 이라는 것은 «다 없다» 가 아니라 «여기서는 안 보인다» 는 뜻일 때가 많다 —
+    #    검사 축이 저장소 밖이면(session_handoff/) 닻이 사는 자리가 함께 오지 않는다.
+    #    그때 판정하면 그 축의 참조가 «전량» 고아로 뜨고, 첫 목격자는 검사가 고장 난 줄 알고
+    #    그 축을 끈다. 모르는 것을 아는 것처럼 보고하지 않는다(SR-28 과 같은 선).
+    #    🔴 조건을 넓혀 늘 조용해지는 것도 결함이다 — 닻을 «하나라도» 거뒀으면 판정한다.
+    #    🔴 «닻이 0 인가» 가 아니라 «거둘 자리가 있었나» 로 잰다. 앞엣것으로 재면
+    #       닻을 아직 안 심은 저장소에서 오타 난 참조까지 함께 조용해진다.
+    if [d for d in (home, *extra_anchor_dirs) if d.is_dir()]:
+        for num, rel, i in refs:
+            if num not in anchors:
+                out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",
+                                   "가리킬 원문이 없으면 그 이름은 아무 데도 닿지 않는다"))
+    elif refs:
+        out.append(Finding("D15", docs_dir.name, 1,
+                           f"닻을 «거둘 자리» 가 없어 해소를 판정하지 않았다 — 참조 {len(refs)}건",
+                           "이 루트에는 닻이 사는 폴더가 없다 — 저장소 밖 축이면 정상이다"
+                           "(SR-65). 재려면 닻이 사는 자리와 «같은 루트» 에서 돌린다"))
     out += check_deploy_tags(root, deploy_root)
     return out
 

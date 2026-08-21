@@ -128,7 +128,7 @@ status: draft
 | **P4b** | **사용자 검증** | — |
 | **P5** | 코드 — 자기 중복 제거 · 수집 순서 🟢 | [Phase 132](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md) |
 | **P6** | 코드 — `D15` 판정 범위 🟢 | [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md) |
-| **P7** | 코드 — 보충 축이 없을 때의 거동 | Phase 134 |
+| **P7** | 코드 — 닻을 거둘 자리가 없을 때 🟢 | [Phase 134](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_134.md) |
 | **P8** | 회귀 · `check_all` 10축 · 심은 결함 제거 확인 | — |
 | **P9** | 접점 시험 등재 판정 | [`Integration_Test`](../../Integration_Test/Integration_Test.md) |
 | **P10** | walkthrough · `Project_Task` §3 | — |

@@ -2146,3 +2146,48 @@ class SupplementAxisTest(unittest.TestCase):
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
             out = C.check_tags(r.root, r.root / "documents")
         self.assertEqual([f for f in out if "닻이 없다" in f.message], [])
+
+class AnchorlessAxisTest(unittest.TestCase):
+    """D15 닻을 «거둘 자리» 가 없는 축 (SR-65 · DD-RM-13 · Phase 134).
+
+    🔴 `session_handoff/` 처럼 저장소 «밖» 을 검사하면 닻이 사는 폴더가 함께 오지 않는다.
+       그때 해소를 판정하면 그 축의 참조가 «전량» 고아로 뜬다 — 첫 목격자는
+       검사가 고장 난 줄 알고 그 축을 끈다.
+    """
+
+    REF = "[가리킴]<!--r500305489772--> 를 본다\n"
+
+    def _outside(self, body):
+        """닻이 사는 폴더가 «하나도 없는» 루트 — 작업공간 축이 그 모양이다."""
+        with TempRepo() as r:
+            outside = r.root / "handoff"
+            outside.mkdir()
+            (outside / "note.md").write_text("# 재개\n\n" + body, encoding="utf-8")
+            (r.root / "documents").rmdir()          # 닻이 사는 자리를 없앤다
+            return C.check_tags(r.root, outside)
+
+    def test_orphans_are_not_declared_when_nothing_can_be_collected(self):
+        """🔴 «없다» 가 아니라 «여기서는 안 보인다» 다 — 단정하지 않는다."""
+        out = self._outside(self.REF)
+        self.assertEqual([f for f in out if "닻이 없다" in f.message], [])
+
+    def test_the_skip_is_said_out_loud(self):
+        """침묵은 통과가 아니다 — 재지 «않았다» 는 것을 한 줄로 알린다."""
+        out = self._outside(self.REF)
+        self.assertEqual(len(out), 1)
+        self.assertIn("판정하지 않았다", out[0].message)
+
+    def test_it_stays_quiet_when_there_is_nothing_to_judge(self):
+        """참조가 없으면 그 한 줄도 내지 않는다 — 늘 우는 축이 되면 무시된다."""
+        self.assertEqual(self._outside("본문뿐이다\n"), [])
+
+    def test_a_repo_without_anchors_still_catches_a_typo(self):
+        """🔴 «닻이 0 인가» 로 재면 안 된다 — 아직 닻을 안 심은 저장소가 조용해진다.
+
+        판정 기준은 «거둘 자리가 있었나» 다. `documents/` 가 있으면 잰다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/x.md", self.REF)
+            out = C.check_tags(r.root, r.root / "documents")
+        self.assertEqual([f.code for f in out], ["D15"])
+        self.assertIn("닻이 없다", out[0].message)

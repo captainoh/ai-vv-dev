@@ -1814,7 +1814,7 @@ TAG_NEST = re.compile(r"\[[^\]\n]*\[[^\]\n]{1,30}\]<!--[tr]\d{12,}-->")
 # 열쇠가 «두 번» 붙은 표기 — 한 자리에 주석이 둘이면 하나는 죽은 글자다
 #   «같은 번호» 일 때만이다 — 다른 번호가 나란히 오는 것은 정상이다(실측 10건).
 TAG_TWICE = re.compile(r"\]<!--[tr](\d{12,})-->\[[^\[\]\n]{1,30}\]<!--[tr]\1-->")
-# 별명 → 번호 (체계 §4.3.2 · v8.106 — 별명은 유일하다)
+# 별명 → 번호 (체계 §4.3.2 · v8.109 — 별명은 «겹칠 수 있다»)
 #   이름을 `TAG_ALIAS` 로 두지 않는다 — 아래에 같은 이름이 있어 «덮인다».
 TAG_ALIAS_KEY = re.compile(r"\[([^\[\]]{1,30})\](?:\([^)\n]*\))?<!--[tr](\d{12,})-->")
 
@@ -1830,7 +1830,7 @@ def check_tags(root: Path, docs_dir: Path,
     out: list[Finding] = []
     anchors: dict[str, list[str]] = {}
     refs: list[tuple[str, str, int]] = []
-    by_alias: dict[str, set] = {}       # 별명 → 번호 집합 (v8.106 — 별명은 유일하다)
+    by_alias: dict[str, set] = {}       # 별명 → 번호 집합 (v8.109 — 겹치면 «알린다»)
     # 🔴 닻과 참조가 «다른 축» 에 있을 수 있다 — `skills/` 의 참조가 `documents/` 의 닻을 본다.
     #    닻만 따로 한 번 더 훑는다. 안 그러면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다
     #    (2026-08-18 실측 127건). 참조는 이 축만 본다 — 두 번 세지 않기 위해서다.
@@ -1875,11 +1875,17 @@ def check_tags(root: Path, docs_dir: Path,
                        if "-" in num else f"번호가 {len(num)}자리다 — 12자리 이상이어야 한다")
                 out.append(Finding("D15", doc.rel, i,
                                    f"Tag 표기가 규격 밖이다: `{kind}{num}`", why))
+    # 🔴 «알림» 이다 — 위반이 아니다 (체계 §4.3.2 · v8.109).
+    #    별명은 겹칠 수 있고 가르는 것은 숨은 번호다. `subtree` 합류로 추적 ID 가
+    #    충돌하는 것이 정상 상황이고, 그것을 가르라고 번호를 12자리로 둔 것이다
+    #    (ADR-DS-0020). 둘이 같은 것을 뜻하는지는 맥락을 읽어야 갈리므로
+    #    기계는 «자리만» 가리키고 판정은 사람·AI 가 한다(SR-56 · SR-59).
     for alias, nums in sorted(by_alias.items()):
         if len(nums) > 1:
             out.append(Finding("D15", docs_dir.name, 1,
                                f"별명 `{alias}` 이 번호 {len(nums)}개를 가리킨다",
-                               "별명은 «유일하다»(체계 §4.3.2 · v8.106) — "
+                               "겹침은 «위반이 아니다» — 같은 것을 뜻하는지 "
+                               "사람이 본다(체계 §4.3.2 · v8.109): "
                                + " · ".join(sorted(nums))))
     for num, places in sorted(anchors.items()):
         if len(places) > 1:

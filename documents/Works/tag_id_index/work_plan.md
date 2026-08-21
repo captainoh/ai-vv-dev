@@ -1,7 +1,7 @@
 ---
 type: work_plan
-updated: 2026-08-18
-status: draft
+updated: 2026-08-21
+status: corrected
 source:
   - documents/SyRS/SyRS.md
   - documents/SDD/documentation_system_design.md
@@ -18,6 +18,11 @@ source:
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
+
+> **정정 (2026-08-21)** — 이 계획이 전제로 삼은 *"ID 는 그 자체가 유일한 이름"* 은 틀렸다.
+> `subtree` 합류로 추적 ID 는 겹친다 — [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)
+> 이 실증했고 그래서 `SR-54` 가 철회됐다. 겹침을 가르는 것은 **숨은 번호**다.
+> 경위: [`alias_uniqueness_retraction`](../alias_uniqueness_retraction/work_plan.md)
 
 ---
 
@@ -48,7 +53,7 @@ source:
 
 ### 2.2 닻을 심지 않는다 (사용자 결정)
 
-**ID 는 그 자체가 유일한 이름**이라 Tag 의 「별명 + 숨은 번호」 구조가 필요 없다.
+~~**ID 는 그 자체가 유일한 이름**이라 Tag 의 「별명 + 숨은 번호」 구조가 필요 없다.~~ → **틀렸다**(위 배너)
 
 | 심으면 | 안 심으면 |
 |---|---|
@@ -126,6 +131,9 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-21** — **정정.** 「ID 는 유일하다」 전제를 바로잡았다([체계 §5.3]<!--r667619027834--> (c)).
+  진척이 이미 닫혀 있어 `status` 를 `corrected` 로 올렸다.
 
 - **2026-08-18** — 착수. 닻을 안 심는 것은 같은 날 사용자 결정이다.
 

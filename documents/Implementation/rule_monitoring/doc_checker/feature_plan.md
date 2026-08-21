@@ -606,6 +606,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   켜자마자 **2건**이 떴다 — `](#제목)` 처럼 파일 이름 없이 적은 같은 파일 앵커다.
   경위: 조율형 [앵커 금지 검사](../../../Works/anchor_check/walkthrough.md).
 
+- **2026-08-21 (3차)** — **별명 겹침의 등급을 «알림» 으로 내렸다**(체계 `v8.109`).
+  코드 거동은 그대로다 — `검사 D15` 는 처음부터 경고 등급이었고, 바뀐 것은 **주석과 경고문**이다.
+  🔴 **설계가 코드보다 엄했던 자리다** — 설계 둘이 `exit 1` 을 요구했는데 그렇게 도는 코드가 없었다.
+  별명은 **겹칠 수 있다**(`subtree` 합류) — 가르는 것은 숨은 번호이고, 겹침이 뜻하는 바는
+  사람이 읽어야 갈린다. 회귀 시험 `AliasCollisionIsInfoTest` **4건**을 새로 넣었다.
+  경위: [`alias_uniqueness_retraction`](../../../Works/alias_uniqueness_retraction/walkthrough.md).
+
 - **2026-08-21 (2차)** — **`검사 D15` 가 «배포된 자리» 를 국소로 잰다**([Phase 131](feature_task/phase_131.md)).
   `--deploy-root` 로 폴더 하나를 받아 **비재귀**로 훑고, 사본에 닻이 있으면 알린다.
   🔴 **교차가 아니라 국소다** — 요구가 *"사본은 닻을 갖지 않는다"* 라 파일 하나로 판정이 선다.

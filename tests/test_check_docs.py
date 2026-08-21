@@ -2016,3 +2016,42 @@ class DeployTagsTest(unittest.TestCase):
     def test_fenced_anchor_is_an_example(self):
         """펜스 안은 예시다 — 규약이 자기 표기를 적을 수 있다."""
         self.assertEqual(self._run("```markdown\n" + self.ANCHOR + "```\n"), [])
+
+
+class AliasCollisionIsInfoTest(unittest.TestCase):
+    """D15 별명 겹침은 «알림» 이다 — 위반이 아니다 (체계 §4.3.2 · v8.109).
+
+    🔴 `subtree` 합류로 추적 ID 가 겹치는 것은 «정상 상황» 이다. 가르라고 둔 것이
+       숨은 번호이므로 겹침 자체는 결함이 아니다(ADR-DS-0020).
+       그래도 «알리기는» 한다 — 사람이 볼 자리를 모르면 판정할 기회가 없다(SR-56).
+    """
+
+    TWO = ("| [SR-53]<!--t500305489772--> | 이쪽 저장소의 것 |\n"
+           "| [SR-53]<!--t614829375061--> | 합류해 온 것 |\n")
+
+    def _run(self, body):
+        with TempRepo() as r:
+            r.doc("documents/SyRS/SyRS.md", body, type_="syrs")
+            return C.check_tags(r.root, r.root / "documents")
+
+    def test_collision_is_reported(self):
+        """겹치면 알린다 — 조용하면 사람이 판정할 자리를 모른다."""
+        out = [f for f in self._run(self.TWO) if "SR-53" in f.message]
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0].code, "D15")
+
+    def test_collision_is_not_an_error(self):
+        """🔴 «알림» 이라 멈추지 않는다 — 등급이 오류로 올라가면 합류가 막힌다."""
+        out = [f for f in self._run(self.TWO) if "SR-53" in f.message]
+        self.assertFalse(out[0].is_error)
+
+    def test_message_does_not_call_it_a_violation(self):
+        """문구가 «유일하다» 로 돌아가면 다음 사람이 규칙으로 읽는다."""
+        out = [f for f in self._run(self.TWO) if "SR-53" in f.message]
+        self.assertNotIn("유일", out[0].note)
+
+    def test_distinct_aliases_stay_silent(self):
+        """겹치지 않으면 아무 말도 하지 않는다 — 오탐이 나면 이 알림이 죽는다."""
+        body = ("| [SR-53]<!--t500305489772--> | 하나 |\n"
+                "| [SR-61]<!--t614829375061--> | 둘 |\n")
+        self.assertEqual([f for f in self._run(body) if "가리킨다" in f.message], [])

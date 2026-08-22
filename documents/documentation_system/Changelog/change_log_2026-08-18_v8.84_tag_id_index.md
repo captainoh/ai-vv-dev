@@ -50,5 +50,5 @@ status: reviewed
 | `OCD` 시나리오 신설 | [OC-0004]<!--r301032638977--> 가 이미 그 운용이다. **플러그인 운용은 아직 없다** |
 | 절 전량 부여 | 276개 중 **97개**만 인용된다 — 안 쓰이면 낡는다 |
 
-요구: [[SR-54]<!--r709669863690-->](../../SyRS/SyRS.md) · 설계: [[DD-DS-05]<!--r421715615669-->](../../SDD/documentation_system_design.md) ·
+요구: [SR-54](../../SyRS/SyRS.md)<!--r709669863690--> · 설계: [DD-DS-05](../../SDD/documentation_system_design.md)<!--r421715615669--> ·
 경위: [`tag_id_index`](../../Works/tag_id_index/work_plan.md)

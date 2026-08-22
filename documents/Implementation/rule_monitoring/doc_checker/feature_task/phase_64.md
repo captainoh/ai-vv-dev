@@ -6,7 +6,7 @@ status: closed
 
 ## Phase 64 — `skills/` 축을 관측 가능하게 ✅ (2026-08-13)
 
-계획은 [계획서 §7](../feature_plan.md) 이 갖는다.
+계획은 [계획서 §7 skills축](../feature_plan.md)<!--r697543928016--> 이 갖는다.
 
 - [x] 🟢 예정 **36** 을 `Project_Task` §2 에서 닫았다 — 물음 셋 중 **(3) 표 전환은 치르지 않았다**
 - [x] 🟢 `skills/` 경고 기준선 — **92건**을 굳혔다(`skills/.doc_warnings.json`)

@@ -171,3 +171,11 @@ def test_link_with_key_is_quiet(tmp_path: Path) -> None:
 def test_marker_outside_dictionary_is_quiet(tmp_path: Path) -> None:
     """대조군 — 표지 사전 «밖» 대상은 링크만 써도 된다(닻을 못 심는다)."""
     assert _codes(tmp_path, "절차는 [doc-work](../skills/doc-work/SKILL.md) §2.7 이다\n") == []
+
+
+def test_backtick_example_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 인라인 백틱 안의 «옛 표기 본보기» 는 잡지 않는다 (체계 §4.3.1 · v8.95)."""
+    body = ("## 절 [구성]<!--t478213905566-->\n\n"
+            "종전 표기는 `[[구성]<!--r478213905566-->](b.md)` 였다\n"
+            "그리고 `[체계 §4.6](b.md)` 도 더 쓰지 않는다\n")
+    assert _codes(tmp_path, body) == []

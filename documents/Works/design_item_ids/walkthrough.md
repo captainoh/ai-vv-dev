@@ -11,7 +11,7 @@ status: reviewed
 | 무엇을 했나 | `DD-<약칭>-NN` 규격 · ID **10개** · 계획서 **5건** · `검사 D11` 신설 |
 | **계획과 달라진 것** | 접두 **2건**(계획 3) · ID **10개**(계획 8) · **베낀 값 1건 발견** · `D11` 이 처음 판에서 **전건 오탐** |
 | 시험 | `pytest tests` — **402 통과**(새 시험 6건 · 뒤집은 시험 1건) |
-| 경위 | [계획](work_plan.md) · [진척](work_task.md) · [[ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) · [변경로그 v8.74](../../documentation_system/Changelog/change_log_2026-08-17_v8.74_design_item_ids.md) |
+| 경위 | [계획](work_plan.md) · [진척](work_task.md) · [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> · [변경로그 v8.74](../../documentation_system/Changelog/change_log_2026-08-17_v8.74_design_item_ids.md) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** — 상태 표시 전용
 

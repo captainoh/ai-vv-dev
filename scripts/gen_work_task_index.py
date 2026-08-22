@@ -29,6 +29,17 @@ import re
 import sys
 from pathlib import Path
 
+
+# 제목이 링크의 «표시 글자» 가 되므로 Tag 를 그대로 두면 «링크 안의 Tag» 가 된다
+#   (체계 §4.3.1 · v8.111 이 금지한 모양). 보이는 별명만 남기고 열쇠를 뗀다.
+#   🔴 별명을 통째로 지우지 않는다 — 제목의 «내용» 이라 지우면 문장이 무너진다.
+TAG_IN_TITLE = re.compile(r"\[([^\[\]\n]{1,30})\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
+
+
+def plain_title(title: str) -> str:
+    """제목에서 Tag 표기를 «별명만» 남기고 편다 (체계 §4.3.1)."""
+    return TAG_IN_TITLE.sub(r"\1", title)
+
 DOCS = "documents"
 IMPL = "Implementation"
 # (Phase 폴더, 진입점) 짝. 🔴 짝으로 두는 이유: 폴더만 새 이름이고 진입점이
@@ -111,7 +122,7 @@ def build(doc: Path) -> str:
     rows.sort()                      # Phase 번호 오름차순 — 시간 순서다
     out = [TABLE_HEAD]
     for num, title, mark, name in rows:
-        out.append(f"| {num} | [{title}]({pdir}/{name}) | {mark} |\n")
+        out.append(f"| {num} | [{plain_title(title)}]({pdir}/{name}) | {mark} |\n")
     return "".join(out)
 
 

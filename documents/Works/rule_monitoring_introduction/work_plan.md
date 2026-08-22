@@ -39,7 +39,7 @@ source:
 
 | 무엇 | 어디 |
 |---|---|
-| **그때의 진단과 판단**(범주 구분 · 대안 12건) | [[ADR-0007](../../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022-->](../../Decisions/0007_rule_monitoring_kickoff.md) |
+| **그때의 진단과 판단**(범주 구분 · 대안 12건) | [ADR-0007](../../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> |
 | **지금 어떤 구조인가** | [`SDD`](../../SDD/rule_monitoring_design.md) §1·§2 |
 | **지금 무엇을 하지 않는가** | [`SDD`](../../SDD/rule_monitoring_design.md) §6 |
 

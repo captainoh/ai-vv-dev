@@ -1807,7 +1807,6 @@ INLINE_SPAN = re.compile(r"`[^`\n]*`")   # 인라인 코드 span — 그 안은 
 def _unbalanced(s: str) -> bool:
     """그 줄의 대괄호가 짝을 못 찾는가.
 
-    🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 부분 문법을 예시로 적는다
        (`](파일.md#앵커)` 처럼). 세면 오탐이 된다(2026-08-21).
     """
     s = INLINE_SPAN.sub("", s)
@@ -1903,14 +1902,17 @@ def check_tags(root: Path, docs_dir: Path,
             #    박제는 면제한다 — 고칠 수 없는 자리라 경고가 영구히 남는다(체계 §5.4).
             if (not doc.frozen_lines and TAG_SKIP not in line
                     and doc.frontmatter.get("type", "") not in GENERATED_INDEX_TYPES):
-                for m in LINK_TEXT.finditer(line):
+                # 🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 옛 표기를 본보기로 적는다
+                #    (체계 §4.3.1 · v8.95). 안 거르면 그 본보기가 위반으로 잡힌다.
+                bare = INLINE_SPAN.sub(lambda m: " " * len(m.group(0)), line)
+                for m in LINK_TEXT.finditer(bare):
                     if TAG_OK.search(m.group(1)):
                         out.append(Finding("D15", doc.rel, i,
                                            "링크의 «표시 글자» 안에 Tag 가 들었다",
                                            "경로는 링크 «안», 열쇠는 링크 «밖» 이다 — "
                                            "`[별명](경로)<!--r번호-->` 로 편다"))
                 # 🔴 링크만 쓰고 열쇠가 없는 형태 — 절이 이사하면 조용히 어긋난다
-                for m in LINK_ONLY.finditer(line):
+                for m in LINK_ONLY.finditer(bare):
                     out.append(Finding("D15", doc.rel, i,
                                        "열쇠 없이 링크로만 절을 가리킨다",
                                        "클릭이 필요하면 `[별명](경로)<!--r번호-->` · "

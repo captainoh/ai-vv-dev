@@ -48,6 +48,6 @@ status: reviewed
 | 사전마다 자기 범위만 | 번호 하나를 찾는 데 **여러 사전**을 열게 된다 |
 | 경로의 자족 | **어떤 표기로도 안 된다** — 떼면 그 폴더가 루트가 된다 |
 
-요구: [[SR-53]<!--r500305489772-->](../../SyRS/SyRS.md) · 운용: [[OC-0005]<!--r916435838900-->](../../OCD/OCD.md) ·
-설계: [[DD-DS-04]<!--r422655843319-->](../../SDD/documentation_system_design.md) ·
+요구: [SR-53](../../SyRS/SyRS.md)<!--r500305489772--> · 운용: [OC-0005](../../OCD/OCD.md)<!--r916435838900--> ·
+설계: [DD-DS-04](../../SDD/documentation_system_design.md)<!--r422655843319--> ·
 경위: [`tag_dictionary_scope`](../../Works/tag_dictionary_scope/work_plan.md)

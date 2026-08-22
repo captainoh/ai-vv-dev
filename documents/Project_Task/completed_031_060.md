@@ -16,7 +16,7 @@ status: reviewed
 
 - **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../SDD/rule_monitoring_design.md) §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (59차)** **[SR-40]<!--r260158705239--> 실전 확인 통과 · [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [[ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648-->](../Decisions/0008_false_positive_layers.md) · [Phase 48](../Implementation/rule_monitoring/hooks/feature_task.md)
+- **2026-08-06 (59차)** **[SR-40]<!--r260158705239--> 실전 확인 통과 · [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> · [Phase 48](../Implementation/rule_monitoring/hooks/feature_task.md)
 
 - **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](../SDD/rule_monitoring_design.md) §3.3 · [Phase 47](../Implementation/rule_monitoring/hooks/feature_task.md)
 

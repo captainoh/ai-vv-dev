@@ -31,6 +31,17 @@ import re
 import sys
 from pathlib import Path
 
+
+# 제목이 링크의 «표시 글자» 가 되므로 Tag 를 그대로 두면 «링크 안의 Tag» 가 된다
+#   (체계 §4.3.1 · v8.111 이 금지한 모양). 보이는 별명만 남기고 열쇠를 뗀다.
+#   🔴 별명을 통째로 지우지 않는다 — 제목의 «내용» 이라 지우면 문장이 무너진다.
+TAG_IN_TITLE = re.compile(r"\[([^\[\]\n]{1,30})\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
+
+
+def plain_title(title: str) -> str:
+    """제목에서 Tag 표기를 «별명만» 남기고 편다 (체계 §4.3.1)."""
+    return TAG_IN_TITLE.sub(r"\1", title)
+
 DOCS = "documents"
 LOG_DIR = "Changelog"
 INDEX = "CHANGELOG.md"
@@ -88,7 +99,7 @@ def build(root: Path, doc: Path) -> str:
     out = [TABLE_HEAD]
     for date, ver, title, target, name in rows:
         v = f"`{ver}`" if ver else "—"
-        out.append(f"| {date} | {v} | [{title}](Changelog/{name}) | {target} |\n")
+        out.append(f"| {date} | {v} | [{plain_title(title)}](Changelog/{name}) | {target} |\n")
     return "".join(out)
 
 

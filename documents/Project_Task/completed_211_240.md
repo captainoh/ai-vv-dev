@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 225 | 2026-08-22 | [면제로 묶어 두었던 124건을 넷으로 갈랐다](completed_211_240/entry_2026-08-22_tag_link_residue.md) | — |
 | 224 | 2026-08-22 | [가리킴 규격을 한 절로 모으고 경로를 기계에 넘겼다](completed_211_240/entry_2026-08-22_tag_path_rule.md) | — |
 | 223 | 2026-08-21 | [죽어 있던 `검사 W4` 를 되살렸다](completed_211_240/entry_2026-08-21_dead_w4_revival.md) | — |
 | 222 | 2026-08-21 | [검사 설명을 코드에서 다시 썼다](completed_211_240/entry_2026-08-21_check_desc_from_code.md) | — |

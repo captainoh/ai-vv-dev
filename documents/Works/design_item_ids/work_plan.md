@@ -46,7 +46,7 @@ source:
 
 ## 3. 설계 판단 — 정본은 `ADR` 이다
 
-**판단 넷과 버린 대안 둘은 [[ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다.**
+**판단 넷과 버린 대안 둘은 [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 가 갖는다.**
 여기 옮겨 적지 않는다 — 한쪽만 고치면 갈라지고, **판단의 정본은 박제 쪽**이다.
 
 | 무엇 | ADR 의 절 |

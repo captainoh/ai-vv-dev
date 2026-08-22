@@ -8,7 +8,7 @@ status: closed
 
 > **`Phase 45` 가 남긴 「실전 확인 대기」를 닫는다.** 합성 통과와 실동작은 별개다.
 
-- [x] **새 문서를 실제로 만들어 확인했다** — [[ADR-0008](../../../../Decisions/0008_false_positive_layers.md)<!--r905988907648-->](../../../../Decisions/0008_false_positive_layers.md)
+- [x] **새 문서를 실제로 만들어 확인했다** — [ADR-0008](../../../../Decisions/0008_false_positive_layers.md)<!--r905988907648-->
   - **버려질 문서를 만들지 않았다** — 같은 날 [SR-33]<!--r875951831942--> 오탐 셋을 처리하며 정한
     **판정 틀을 박제**한 것이라 그 자체로 값이 있다
 - [x] **환기가 떴다** — `exit 2` · 「새 문서다」 · `doc-place`·`doc-verify` 지목

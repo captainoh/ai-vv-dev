@@ -245,7 +245,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 > 로 정한다. 그 전이가 **승격**이고, 이 요구가 그 통로를 처음 쓴다.
 > 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)
 
-## 3. `boundary` — 하지 않는 것
+## 3. `boundary` — 하지 않는 것 [SyRS §3 경계]<!--t704091834133-->
 
 **무엇을 안 하는지가 무엇을 하는지만큼 중요하다.** `boundary`가 없으면 범위가 계속 넓어진다.
 
@@ -281,7 +281,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 ---
 
-## 4. 미작성 — 다음에 채울 것
+## 4. 미작성 — 다음에 채울 것 [SyRS §4 미작성]<!--t467753448781-->
 
 **사건 트리거**로 채운다(날짜 아님, [체계 §4.6.1]<!--r337233200915-->).
 

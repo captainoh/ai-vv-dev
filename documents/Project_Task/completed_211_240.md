@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 237 | 2026-08-22 | [예정 85 를 닫았다](completed_211_240/entry_2026-08-22_queue85_closed.md) | — |
 | 236 | 2026-08-22 | [소스에는 마커를 쓰지 않기로 했다](completed_211_240/entry_2026-08-22_source_ref_guard.md) | — |
 | 235 | 2026-08-22 | [마커를 붙여 보니 대상이 뒤집혔다](completed_211_240/entry_2026-08-22_marker_rollout.md) | — |
 | 234 | 2026-08-22 | [숨을 수 없는 자리의 표기를 정했다](completed_211_240/entry_2026-08-22_marker_notation.md) | — |

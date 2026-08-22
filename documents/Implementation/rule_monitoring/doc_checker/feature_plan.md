@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22** — **[Phase 143](feature_task/phase_143.md)** — 펜스 판정을 `fence_mask()` 하나로 모았다.
+  🔴 **같은 토글이 이 파일 안에만 넷** 있었다(`load`·`검사 E2`·`검사 W9`·`_section_index`).
+  `검사 E2` 는 홀짝 세기를 버리고 «끝 상태» 로 갔다. 경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).
+
 - **2026-08-22 (230차)** — **`검사 D16` 신설 · `RECORD_ROW` 일원화**([Phase 142](feature_task/phase_142.md)).
   🔴 **죽은 번호에는 울지 않는다** — 고칠 수 없는 것을 요구하면 경보 피로가 된다.
   앞 문서화는 조율형 [`record_row_key`](../../../Works/record_row_key/work_plan.md) 이 갖는다.

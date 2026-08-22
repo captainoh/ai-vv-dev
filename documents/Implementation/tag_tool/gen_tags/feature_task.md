@@ -43,6 +43,7 @@ status: draft
 | 17 | [갱신 제외를 `fixed` 로 이름 지었다 🟢 (2026-08-22)](feature_task/phase_17.md) | 🟢 |
 | 18 | [경로형에서 절 번호 갱신이 멈추던 것을 고쳤다 🟢 (2026-08-22)](feature_task/phase_18.md) | 🟢 |
 | 19 | [접두형을 «살리지 않고 옮긴다» 🟢 (2026-08-22)](feature_task/phase_19.md) | 🟢 |
+| 20 | [펜스 판정을 `check_docs` 에서 가져온다 🟢 (2026-08-22)](feature_task/phase_20.md) | 🟢 |
 
 ## Phase 목록
 

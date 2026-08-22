@@ -38,6 +38,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22** — **[Phase 81](feature_task/phase_81.md)** — 펜스 판정을 `check_docs` 에서 가져온다.
+  이 파일은 *"지표 정의를 다시 쓰지 않는다"* 고 적어 두고 **펜스 판정만 사본**이었다.
+  경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).
+
 - **2026-08-15** — §1 을 고쳤다 — **`--log` 기본 켜기**와 **등급 2층**([Phase 80](feature_task/phase_80.md)).
   🔴 **그 한 줄이 낡아 있었다** — *"`--log` 는 기본 꺼짐"* 이 `요구 SR-39`[SR-39]<!--r152053730242--> 를 🟡 에 묶어 두던 사유였다.
   경위: [`answer_log_and_req_tests`](../../../Works/answer_log_and_req_tests/walkthrough.md).

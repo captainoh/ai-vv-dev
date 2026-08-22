@@ -278,6 +278,62 @@ ANY_HEADING = re.compile(r"^(#{1,6})\s")
 
 SEVERITY_ERROR = "E"
 
+# 코드 펜스 여는·닫는 줄 — 인용 접두(`>`)와 펜스 문자·길이를 함께 거둔다
+FENCE_LINE = re.compile(r"^(?P<quote>(?:\s*>)*)\s*(?P<ticks>`{3,}|~{3,})")
+
+
+def fence_mask(lines: list[str]) -> list[bool]:
+    """줄별 «코드 펜스 안인가» — 세 도구의 «정본» 이다 (체계 §4.3.1 · 명세 1).
+
+    🔴 여기가 유일한 판정처다. 사본을 만들지 않는다 —
+       종전에는 같은 토글이 여섯 자리에 흩어져 있어 한 곳을 고쳐도 나머지가 안 따라왔다
+       (2026-08-22 · Works/fence_mask_unification).
+
+    토글이 아니라 «여는 줄을 기억한다». 옛 방식(`lstrip().startswith`)이 못 보던 둘:
+
+      인용부호 안 펜스   `> ```text` — lstrip 결과가 `>` 라 펜스로 안 잡혔다.
+                        그 안의 열쇠에 도구가 손을 댔고, 펜스 안이라 «화면에 드러났다».
+      중첩 펜스         4백틱 안의 3백틱이 바깥을 닫아 마스크가 뒤집혔다.
+
+    CommonMark 를 그대로 옮기지 않는다 — 들여쓰기 4칸 코드블록·목록 안 펜스는 안 본다.
+    저장소에 그런 자리가 없고, 넓히면 오탐이 는다(설계 원칙: 애매하면 좁게).
+
+    펜스 «줄 자체» 도 '안' 으로 본다 — 여는 줄의 언어 표시(```python)는 본문이 아니다.
+    """
+    return _fence_scan(lines)[0]
+
+
+def fence_unclosed(lines: list[str]) -> bool:
+    """마지막 줄까지 갔는데 «아직 열려 있나» — E2 가 이것으로 판정한다.
+
+    🔴 마스크의 끝 값으로는 못 판정한다 — 닫는 줄 자체가 '안' 이라 True 이기 때문이다.
+    """
+    return _fence_scan(lines)[1]
+
+
+def _fence_scan(lines: list[str]) -> tuple[list[bool], bool]:
+    """마스크와 «끝 상태» 를 한 번에 낸다. 두 값이 같은 훑기에서 나와야 갈라지지 않는다."""
+    out: list[bool] = []
+    open_ticks: str | None = None
+    open_quote = 0
+    for line in lines:
+        m = FENCE_LINE.match(line)
+        depth = m.group("quote").count(">") if m else 0
+        if m and open_ticks is None:
+            open_ticks, open_quote = m.group("ticks"), depth
+            out.append(True)
+            continue
+        if m and open_ticks is not None:
+            ticks = m.group("ticks")
+            # 같은 문자 · 여는 길이 이상 · 같은 인용 깊이라야 짝이 된다
+            if (ticks[0] == open_ticks[0] and len(ticks) >= len(open_ticks)
+                    and depth == open_quote):
+                open_ticks = None
+                out.append(True)
+                continue
+        out.append(open_ticks is not None)
+    return out, open_ticks is not None
+
 
 @dataclass
 class Finding:
@@ -358,14 +414,8 @@ def load(path: Path, root: Path) -> Doc:
     lines = text.splitlines()
     doc = Doc(path=path, rel=str(path.relative_to(root)).replace("\\", "/"), lines=lines)
 
-    # 코드 펜스 — ``` 와 ```` 를 모두 인식한다
-    fence = False
-    for line in lines:
-        if line.lstrip().startswith("```"):
-            fence = not fence
-            doc.in_fence.append(True)      # 펜스 줄 자체도 '안'으로 본다
-        else:
-            doc.in_fence.append(fence)
+    # 코드 펜스 — 판정의 정본은 fence_mask() 하나다 (2026-08-22)
+    doc.in_fence = fence_mask(lines)
 
     # 변경이력 구역 — 줄 앵커로 판정한다 (명세 4)
     #   본문에 인용된 '변경이력' 이라는 낱말을 제목으로 오인하지 않으려면 ^# 로 앵커해야 한다.
@@ -454,10 +504,13 @@ def check_tables(doc: Doc) -> list[Finding]:
 
 
 def check_fence(doc: Doc) -> list[Finding]:
-    """E2 안 닫힌 코드블록."""
-    n = sum(1 for l in doc.lines if l.lstrip().startswith("```"))
-    if n % 2:
-        return [Finding("E2", doc.rel, len(doc.lines), "코드 펜스가 홀수 — 닫히지 않았다")]
+    """E2 안 닫힌 코드블록.
+
+    🔴 «홀짝» 이 아니라 «끝 상태» 로 본다 (2026-08-22).
+       중첩이 있으면 펜스 줄이 짝수여도 안 닫힐 수 있고, 인용 안 펜스는 세어지지도 않았다.
+    """
+    if fence_unclosed(doc.lines):
+        return [Finding("E2", doc.rel, len(doc.lines), "코드 펜스가 닫히지 않았다")]
     return []
 
 
@@ -533,11 +586,9 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
     if doc.frozen_lines:
         return []
     out: list[Finding] = []
-    in_code, symdef = False, 0
+    symdef = 0
     for i, line in enumerate(doc.lines, 1):
-        if line.lstrip().startswith("```"):
-            in_code = not in_code
-            continue
+        in_code = doc.in_fence[i - 1]
         # 🔴 기호 «정의» 는 그 문구 다음 줄에 온다 — 같은 줄만 보면 오탐이 난다(실측 3건)
         # 🔴 주어를 넣지 않는다 — 「이 문서가/이 설계가/이 파일이 쓰는 기호」가 다 같은 자리다.
         #    2026-08-06 에 문서가 주어를 바꾸자 예외가 조용히 깨졌다(SDD 분할).
@@ -2606,12 +2657,10 @@ def _section_index(path_str: str) -> frozenset[str] | None:
     if not p.is_file():
         return None
     out: set[str] = set()
-    in_fence = False
-    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
-        if line.lstrip().startswith("```"):
-            in_fence = not in_fence
-            continue
-        if in_fence:
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    mask = fence_mask(lines)
+    for i, line in enumerate(lines):
+        if mask[i]:
             continue
         m = HEADING_NUM.match(line)
         if m:

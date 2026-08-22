@@ -23,6 +23,17 @@ status: reviewed
 
 ## 변경이력
 
+- **2026-08-22 (6차)** — **§2.3 에 «공통 전처리 — 코드 펜스 마스크» 를 넣었다**
+  ([Phase 143](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_143.md)).
+  판정을 `check_docs.fence_mask()` 하나로 모으고 `gen_tags`·`check_answer` 가 가져다 쓴다.
+  🔴 **종전에는 같은 토글이 여섯 자리에 사본으로 있었고 셋 다 같은 것을 못 봤다** —
+  인용부호 안 펜스와 4백틱 중첩이다. 앞엣것은 **화면에 드러나는 훼손**을 냈다:
+  도구가 그 줄을 본문으로 보고 열쇠를 붙였는데 펜스 안이라 HTML 주석이 숨지 못했다(실측 3건 · 정리 2건).
+  🔴 **`검사 E2` 의 «홀짝 세기» 도 함께 버렸다** — 중첩이 있으면 펜스 줄이 짝수여도 안 닫힌다.
+  마스크와 **같은 훑기**가 내는 「끝 상태」로 판정한다.
+  **판정이 바뀐 줄은 35(파일 6)** 이고, 세는 규칙은 계획서 §6 이 갖는다.
+  경위: [`fence_mask_unification`](../../Works/fence_mask_unification/walkthrough.md).
+
 - **2026-08-21 (5차)** — **§2.4 의 `검사 W4` 항목에 «판정 계열» 을 넣었다**([Phase 136](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_136.md)).
   그 검사가 **회수된 `type` 값**에 묶여 죽어 있던 것을 되살리면서, 어디까지 보는지를 설계가 정하게 했다 —
   **계획서 계열 하나**다. 진척서는 넣어도 0건이고, 완료 보고는 `type` 만으로 박제가 확정되어

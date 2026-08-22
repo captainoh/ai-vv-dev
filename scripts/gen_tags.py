@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_docs import RECORD_ROW   # noqa: E402 — 기록 행 판정의 정본은 저쪽이다
+from check_docs import RECORD_ROW, fence_mask   # noqa: E402 — 기록 행·펜스 판정의 정본은 저쪽이다
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -92,14 +92,9 @@ def _live_text(text: str) -> str:
     🔴 «문자 길이» 는 유지하지 않는다 — 펜스 안 줄은 빈 문자열이 된다.
        문자 인덱스로 원문을 치환하면 어긋난다. 줄 단위로 쓸 것(2026-08-18 실사고).
     """
-    out, fence = [], False
-    for line in text.split("\n"):
-        if line.lstrip().startswith("```"):
-            fence = not fence
-            out.append("")
-            continue
-        out.append("" if fence else line)
-    return "\n".join(out)
+    lines = text.split("\n")
+    mask = fence_mask(lines)            # 판정의 정본은 check_docs 하나다 (2026-08-22)
+    return "\n".join("" if mask[i] else l for i, l in enumerate(lines))
 
 
 def _section_of(lines: list[str], i: int) -> str:

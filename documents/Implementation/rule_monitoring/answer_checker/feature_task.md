@@ -25,4 +25,5 @@ status: draft
 | 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](feature_task/phase_07.md) | 🟢 |
 | 8 | [남은 것 ⬜ · 트랙 B](feature_task/phase_08.md) | 🟡 |
 | 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_80.md) | 🟢 |
+| 81 | [답변 측정도 같은 펜스 판정을 쓴다 🟢 (2026-08-22)](feature_task/phase_81.md) | 🟢 |
 

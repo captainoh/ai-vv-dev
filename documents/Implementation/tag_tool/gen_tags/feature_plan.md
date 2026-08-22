@@ -50,6 +50,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22** — **[Phase 20](feature_task/phase_20.md)** — 펜스 판정을 `check_docs` 에서 가져온다.
+  🔴 이 도구는 **글자를 고치므로** 펜스를 못 알아보면 그 안에 열쇠를 붙인다(실측 3건).
+  경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).
+
 - **2026-08-22 (229차)** — **접두형을 «살리지 않고 옮긴다»**([Phase 19](feature_task/phase_19.md)).
   `SKILL_REF` → **`PREFIX_REF`** 로 개명했다 — `skills/` 전용이 아닌 지 오래다.
   🔴 **저장소는 한 글자도 안 바뀌었다** — 남은 15건이 전부 도구가 안 보는 자리였다.

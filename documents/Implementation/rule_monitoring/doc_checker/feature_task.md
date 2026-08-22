@@ -83,4 +83,5 @@ status: draft
 | 140 | [`LINK_ONLY` 가 «기계 지시» 를 열쇠로 세고 있었다 🟢 (2026-08-22)](feature_task/phase_140.md) | 🟢 |
 | 141 | [판정 정규식이 «경로형» 을 읽는다 🟢 (2026-08-22)](feature_task/phase_141.md) | 🟢 |
 | 142 | [`검사 D16` 신설 · `RECORD_ROW` 일원화 🟢 (2026-08-22)](feature_task/phase_142.md) | 🟢 |
+| 143 | [펜스 판정을 `fence_mask()` 하나로 모았다 🟢 (2026-08-22)](feature_task/phase_143.md) | 🟢 |
 

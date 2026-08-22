@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_docs import (          # noqa: E402  — 지표 정의의 정본은 저쪽이다
     BOLD, REF_CLASSES, SECTION_MARKS, SECTION_REF, TERM_WIDTH,
-    LOOKBACK, Thresholds, count_cells, display_width, strip_quote, strip_tags,
+    LOOKBACK, Thresholds, count_cells, display_width, fence_mask, strip_quote, strip_tags,
 )
 
 
@@ -92,13 +92,9 @@ def last_turn_text(transcript: Path) -> str:
 
 def measure(text: str) -> dict:
     """check_docs 와 같은 잣대로 답변을 잰다. 코드 펜스는 뺀다."""
-    body, fence = [], False
-    for line in text.splitlines():
-        if line.lstrip().startswith("```"):
-            fence = not fence
-            continue
-        if not fence and line.strip():
-            body.append(line)
+    lines = text.splitlines()
+    mask = fence_mask(lines)        # 판정의 정본은 check_docs 하나다 (2026-08-22)
+    body = [l for i, l in enumerate(lines) if not mask[i] and l.strip()]
     n = max(len(body), 1)
 
     cols = 0

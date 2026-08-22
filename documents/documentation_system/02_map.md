@@ -68,7 +68,7 @@ documents/
 > ```text
 > <module>/documents/
 > ├─ module_task.md                     [갱신]  진입점 — 구간 색인
-> └─ module_task/                               🔴 «생성물» 이다 ([체계 §3.14.2]<!--r183608548257-->)
+> └─ module_task/                               🔴 «생성물» 이다 (체계 §3.14.2)
 >     ├─ completed_<구간>.md            [누적]  항목 색인
 >     └─ completed_<구간>/
 >         └─ entry_<날짜>_<slug>.md     [박제]  발췌된 항목

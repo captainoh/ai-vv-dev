@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 234 | 2026-08-22 | [숨을 수 없는 자리의 표기를 정했다](completed_211_240/entry_2026-08-22_marker_notation.md) | — |
 | 233 | 2026-08-22 | [사슬 문서가 대기열을 가리키지 않게 했다](completed_211_240/entry_2026-08-22_chain_docs_no_queue_pointers.md) | — |
 | 232 | 2026-08-22 | [표기를 «개수» 가 아니라 «자리» 로 정했다](completed_211_240/entry_2026-08-22_tag_notation_by_position.md) | — |
 | 231 | 2026-08-22 | [펜스 판정을 함수 하나로 모았다](completed_211_240/entry_2026-08-22_fence_mask_unification.md) | — |

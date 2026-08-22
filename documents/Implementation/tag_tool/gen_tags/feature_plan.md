@@ -50,6 +50,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (3차)** — **`DD-TT-03` 의 펜스 제외가 «부분 해제» 됐다** — 마커는 본다.
+  이행이 시작되면 이 도구가 **정의 줄과 마커 번호**를 다루게 된다.
+  경위: [`marker_notation`](../../../Works/marker_notation/walkthrough.md).
+
 - **2026-08-22 (2차)** — **설계가 실물을 따라왔다** — `DD-TT-03` 의 소스 갈래가
   「훑는다」에서 **「훑지 않는다」**로 바뀌었다. 이 도구는 처음부터 `*.md` 만 훑었고,
   [SR-60]<!--r482523573845--> 은 **한 번도 이행된 적이 없었다**. 경위: [`tag_notation_by_position`](../../../Works/tag_notation_by_position/walkthrough.md).

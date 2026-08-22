@@ -11,7 +11,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계 §3](../../documentation_system/03_documents.md) · [체계 §4](../../documentation_system/04_format.md) — 규칙과 근거를 가른다  <!--tag:skip--> |
+| **변경 대상** | 03_documents.md §3 · 04_format.md §4 — 규칙과 근거를 가른다 |
 | **왜** | 두 파일이 규칙 파일 9개 중 가장 크다(685 · 740줄). 근거가 규칙 사이에 끼어 **규칙만 보려는 읽기를 막는다** |
 | **선행 작업** | [`doc_system_split`](../doc_system_split/work_plan.md)(v8.0) 3단계에서 **남긴 것** |
 | **작성자** | Claude (Opus 5, 1M context) |

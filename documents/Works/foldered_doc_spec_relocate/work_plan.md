@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계 §3](../../documentation_system/03_documents.md) **§3.14 신설** · [체계 §4](../../documentation_system/04_format.md) §4.1.1 제거 · 짝 문서  <!--tag:skip--> |
+| **변경 대상** | 03_documents.md **§3.14 신설** · 04_format.md **§4.1.1 제거** · 짝 문서 |
 | **왜** | 규격이 **자리를 잘못 잡았다.** 짝 문서가 [체계 §3]<!--r854400251458--> 전용이라 예시를 둘 곳이 없다 |
 | **선행 작업** | [`foldered_doc_spec`](../foldered_doc_spec/work_plan.md)(v8.9 — 규격 신설) |
 | **작성자** | Claude (Opus 5, 1M context) |

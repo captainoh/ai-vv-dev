@@ -301,9 +301,13 @@ RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 �
 SPAN_KEY = re.compile(r"\[[^\]\n]{1,30}\](?:\([^)\n]*\))?<!--r(\d{12,})-->")
 LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
 
+# 🔴 종전 이름은 `SKILL_REF` 였다(2026-08-22 개명) — `skills/` 용이 아닌 지 오래다.
+#    지금 역할은 셋이다: (1) 접두형을 별명 «안» 으로 옮긴다 (2) 코드 span 안의
+#    절 번호를 맞춘다 (3) 맨몸 참조에 열쇠를 «제안» 한다(`--auto-key` 에서만 붙인다).
+#    (1) 은 «이행기» 다 — 유지기로 두면 은퇴한 표기가 영구 보존된다.
 # 🔴 경로가 «별명과 열쇠 사이» 에 낀다(체계 §4.3.1 · v8.113) — 그룹이 다섯이다.
 #    경로는 «별명이 있을 때만» 받는다 — 그냥 뒤따르는 괄호를 삼키지 않기 위해서다.
-SKILL_REF = re.compile(
+PREFIX_REF = re.compile(
     r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)"
     r"(?:(\[[^\]]{1,30}\])(\([^)\n]*\))?)?"
     r"(<!--r\d{12,}-->)?")
@@ -526,10 +530,10 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   found = by_num.get(tail.group(1))
                   if not found:
                       continue
-                  ms = SKILL_REF.search(line, a, b)
+                  ms = PREFIX_REF.search(line, a, b)
                   if ms and ms.group(2) != found[0]:
                       edits.append((ms.start(2), ms.end(2), found[0]))
-              for m in SKILL_REF.finditer(line):
+              for m in PREFIX_REF.finditer(line):
                   if any(a <= m.start() < b for a, b in code):
                       continue                    # 코드 span 안 — 열쇠는 넣지 않는다(위에서 번호만 맞춘다)
                   # 🔴 그룹이 다섯이다 — 경로가 별명과 열쇠 사이에 낀다(v8.113).
@@ -570,14 +574,17 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       if what and what not in dead:
                           dead.append(what)
                       continue
-                  want = f"{m.group(1)}{target[0]}[{target[1]}]{link}<!--r{key}-->"
+                  # 🔴 접두를 «살리지 않고 옮긴다» (체계 §4.3.1 · v8.105 · 2026-08-22).
+                  #    종전에는 접두를 그대로 둔 채 번호만 고쳐, 은퇴한 표기를
+                  #    매 실행이 되살렸다. 지금은 별명 «안» 으로 넣는다.
+                  want = f"[{target[1]}]{link}<!--r{key}-->"
                   if m.group(0) == want:
                       continue                  # 이미 맞다 — 멱등
                   edits.append((m.start(), m.end(), want))
               if by_alias:
                   # 순수 참조 — 접두가 붙은 자리는 위에서 통째로 다시 쓰므로 피한다.
                   #   이 갈래가 `--rename` 을 흡수한다(4개 폴더 전부가 대상이다).
-                  taken = [(m.start(), m.end()) for m in SKILL_REF.finditer(line)]
+                  taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)]
                   edits += _realias(line, by_alias, taken)
               for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]

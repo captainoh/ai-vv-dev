@@ -50,6 +50,11 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (229차)** — **접두형을 «살리지 않고 옮긴다»**([Phase 19](feature_task/phase_19.md)).
+  `SKILL_REF` → **`PREFIX_REF`** 로 개명했다 — `skills/` 전용이 아닌 지 오래다.
+  🔴 **저장소는 한 글자도 안 바뀌었다** — 남은 15건이 전부 도구가 안 보는 자리였다.
+  앞 문서화는 조율형 [`prefix_ref_retirement`](../../../Works/prefix_ref_retirement/work_plan.md) 이 갖는다.
+
 - **2026-08-22 (228차)** — **경로형에서 절 번호 갱신이 멈추던 것을 고쳤다**([Phase 18](feature_task/phase_18.md)).
   `SKILL_REF` 의 그룹이 넷 → **다섯**이다. `SPAN_KEY`·`TAG_IN_TITLE` 도 경로를 받는다.
   앞 문서화는 조율형 [`tag_regex_path_blind`](../../../Works/tag_regex_path_blind/work_plan.md) 이 갖는다.

@@ -56,7 +56,7 @@ def _repo(tmp: Path, ref: str) -> Path:
     docs = tmp / "documents"
     (docs / "documentation_system").mkdir(parents=True)
     (docs / "documentation_system" / "03b.md").write_bytes(
-        f"## 9.9 새 이름 [구성]<!--t{NUM}-->\n".encode("utf-8"))
+        f"## 9.9 새 이름 [체계 §9.9]<!--t{NUM}-->\n".encode("utf-8"))
     (docs / "a.md").write_bytes((ref + "\n").encode("utf-8"))
     return docs / "a.md"
 
@@ -75,15 +75,15 @@ def test_section_number_follows_on_the_path_form(tmp_path: Path) -> None:
     f = _repo(tmp_path, f"체계 §1.1[구성](documentation_system/03b.md)<!--r{NUM}--> 다")
     _sync(tmp_path)
     got = f.read_text(encoding="utf-8")
-    assert "§9.9" in got, got
-    assert "(documentation_system/03b.md)" in got, got   # 경로가 살아 있다
+    # 🔴 절 번호는 «별명 안» 으로 따라온다(v8.105) — 접두는 떨어진다.
+    assert f"[체계 §9.9](documentation_system/03b.md)<!--r{NUM}-->" in got, got
 
 
 def test_plain_form_still_follows(tmp_path: Path) -> None:
     """대조군 — 경로 없는 형태는 종전대로 따라온다."""
     f = _repo(tmp_path, f"체계 §1.1[구성]<!--r{NUM}--> 다")
     _sync(tmp_path)
-    assert "§9.9" in f.read_text(encoding="utf-8")
+    assert f"[체계 §9.9]<!--r{NUM}-->" in f.read_text(encoding="utf-8")
 
 
 def test_auto_key_does_not_double_up_on_the_path_form(tmp_path: Path) -> None:

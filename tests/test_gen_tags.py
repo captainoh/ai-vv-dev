@@ -231,7 +231,9 @@ def test_wrong_name_is_corrected(tmp_path: Path) -> None:
 
 def test_sync_is_idempotent(tmp_path: Path) -> None:
     """🔴 이미 맞으면 «안 건드린다» — 이 시험이 없으면 매번 다시 쓰는 구현도 통과한다."""
-    root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3[구성]<!--r478213905566-->)\n")
+    # 🔴 「이미 맞다」의 기준은 «별명 내포형» 이다(v8.105) — 접두형이면 옮겨야 한다.
+    root = _with_skill(tmp_path,
+                       "규모를 재지 않는다 ([구성]<!--r478213905566-->)" + NL)
     r = _run(root, "--sync-skills", "--auto-key")
     assert "이미 맞다" in r.stdout
     assert _run(root, "--check").returncode == 0
@@ -265,14 +267,16 @@ def test_section_number_follows_the_hidden_key(tmp_path: Path) -> None:
     이 시험이 없으면 «이름만 고치는» 구현도 통과한다. 그러면 보이는 번호가
     조용히 틀린 채 남는다(2026-08-18 사용자 지적).
     """
-    moved = "## 9.9 옮겨간 자리 [구성]<!--t478213905566-->"
+    moved = "## 9.9 옮겨간 자리 [체계 §9.9]<!--t478213905566-->"
     root = _repo(tmp_path, {"documentation_system/03b.md": moved + "\n"})
     p = root / "skills" / "x" / "SKILL.md"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_bytes(("옛 자리 (체계 §3.7.3[구성]<!--r478213905566-->)\n").encode("utf-8"))
+    p.write_bytes(("옛 자리 (체계 §3.7.3[체계 §3.7.3]<!--r478213905566-->)\n").encode("utf-8"))
     _run(root, "--sync-skills")
     t = p.read_text(encoding="utf-8")
-    assert "체계 §9.9[구성]<!--r478213905566-->" in t, t
+    # 🔴 접두는 «떼고» 번호는 별명 «안» 으로 옮긴다(체계 §4.3.1 · v8.105 · 2026-08-22).
+    assert "[체계 §9.9]<!--r478213905566-->" in t, t
+    assert "체계 §9.9[" not in t, t
 
 def test_dead_hidden_key_is_reported(tmp_path: Path) -> None:
     """열쇠가 사전에 없으면 «가리킬 곳이 없다» — 절 번호가 살아 있어도 그렇다."""
@@ -497,7 +501,7 @@ def test_plain_section_reference_still_works(tmp_path: Path) -> None:
     })
     _run(root, "--sync-refs")
     got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
-    assert f"체계 §3.7{REF}" in got
+    assert REF in got and "체계 §3.7[" not in got, got
 
 # ── 사전의 «사람 입력» 두 열 (체계 §4.3.1 · v8.105) ────────────────────
 

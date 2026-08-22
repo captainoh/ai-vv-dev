@@ -75,7 +75,7 @@ def test_fixed_blocks_sync(tmp_path: Path) -> None:
     docs = tmp_path / "documents"
     (docs / "documentation_system").mkdir(parents=True)
     (docs / "documentation_system" / "03b.md").write_bytes(
-        "## 9.9 새 이름 [구성]<!--t478213905566-->\n".encode("utf-8"))
+        "## 9.9 새 이름 [체계 §9.9]<!--t478213905566-->\n".encode("utf-8"))
     (docs / "a.md").write_bytes(
         ("체계 §1.1[구성]<!--r478213905566--> 다  <!--tag:fixed-->\n\n"
          "체계 §1.1[구성]<!--r478213905566--> 다\n").encode("utf-8"))
@@ -84,9 +84,9 @@ def test_fixed_blocks_sync(tmp_path: Path) -> None:
                    capture_output=True, text=True, encoding="utf-8")
     got = (docs / "a.md").read_text(encoding="utf-8").split("\n")
     marked = [ln for ln in got if "tag:fixed" in ln]
-    plain = [ln for ln in got if "구성]<!--r" in ln and "tag:fixed" not in ln]
+    plain = [ln for ln in got if "<!--r" in ln and "tag:fixed" not in ln]
     assert marked and "§1.1" in marked[0]    # 표시가 달린 줄은 그대로다
-    assert plain and "§9.9" in plain[0]      # 대조군은 새 번호로 따라왔다
+    assert plain and "[체계 §9.9]" in plain[0], plain   # 대조군이 따라왔다
 
 
 # ── 인접 부착 — 표기는 되나 «범위» 는 줄이다 ────────────────────────

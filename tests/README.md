@@ -40,6 +40,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_gen_tags.py` | `gen_tags.py` — Tag 사전이 실물을 비추나 · 펜스 제외 · **동기화 범위와 제외 표시** | — |
 | `test_check_d15.py` | `검사 D15` — 자릿수 · 하이픈 · 겹친 닻 · 닻 없는 참조 | — |
 | `test_tag_directive.py` | 기계 지시 `tag:` — 파싱 · `no_check`(검사) · `fixed`(갱신) | — |
+| `test_tag_path_form.py` | Tag 정규식이 «경로형» 을 읽나 — 검출 넷 · **동작** 하나 | — |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |

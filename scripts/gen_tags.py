@@ -48,7 +48,7 @@ HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
 H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 자리
 
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
-TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\]<!--[tr]\d{12,}-->")
+TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
 
 HEADER = """---
 type: tag_index
@@ -298,11 +298,15 @@ RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 �
 # 🔴 추적 ID 인용에 «자동으로» 열쇠를 붙이지 않는다 (ADR-DS-0020 · 2026-08-20).
 #    ID 글자를 조회 열쇠로 삼으면 합류 때 말없이 잘못 묶고 멀쩡한 참조까지 덮어썼다.
 #    ID 는 이제 «수동 별명» 이다 — 닻은 그대로 두고 정의처를 기계가 찾지 않는다.
-SPAN_KEY = re.compile(r"\[[^\]\n]{1,30}\]<!--r(\d{12,})-->")
+SPAN_KEY = re.compile(r"\[[^\]\n]{1,30}\](?:\([^)\n]*\))?<!--r(\d{12,})-->")
 LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
 
+# 🔴 경로가 «별명과 열쇠 사이» 에 낀다(체계 §4.3.1 · v8.113) — 그룹이 다섯이다.
+#    경로는 «별명이 있을 때만» 받는다 — 그냥 뒤따르는 괄호를 삼키지 않기 위해서다.
 SKILL_REF = re.compile(
-    r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)(\[[^\]]{1,30}\])?(<!--r\d{12,}-->)?")
+    r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)"
+    r"(?:(\[[^\]]{1,30}\])(\([^)\n]*\))?)?"
+    r"(<!--r\d{12,}-->)?")
 
 
 SEC_NO = re.compile(r"^(\d+(?:\.\d+)*)")
@@ -528,7 +532,10 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               for m in SKILL_REF.finditer(line):
                   if any(a <= m.start() < b for a, b in code):
                       continue                    # 코드 span 안 — 열쇠는 넣지 않는다(위에서 번호만 맞춘다)
-                  sec, name, tag = m.group(2), m.group(3), m.group(4)
+                  # 🔴 그룹이 다섯이다 — 경로가 별명과 열쇠 사이에 낀다(v8.113).
+                  sec, tag = m.group(2), m.group(5)
+                  # 🔴 이름을 `path` 로 두지 «않는다» — 바깥 loop 의 «파일» 을 덮는다.
+                  link = m.group(4) or ""
                   if tag:
                       key = tag[len("<!--r"):-len("-->")]
                       found_hit = by_num.get(key)
@@ -546,14 +553,16 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       #    옛 형태로 제안하면 방금 옮긴 3,074건과 다시 갈라진다.
                       if cands is not None:
                           cands.append((rel, i + 1, m.group(0),
-                                        f"[{(by_alias or {}).get(pair[0], pair[1])}]<!--r{pair[0]}-->"))
+                                        f"[{(by_alias or {}).get(pair[0], pair[1])}]"
+                                        f"{link}<!--r{pair[0]}-->"))
                       if not infer:
                           continue
                       hit_sec, key = (sec, pair[1]), pair[0]
                       what = ""
                       # 새 표기로 붙인다 — 접두를 밖에 두지 않는다
                       edits.append((m.start(), m.end(),
-                                    f"[{(by_alias or {}).get(key, pair[1])}]<!--r{key}-->"))
+                                    f"[{(by_alias or {}).get(key, pair[1])}]"
+                                    f"{link}<!--r{key}-->"))
                       continue
                   target = hit_sec if tag is None else found_hit
                   if not target:
@@ -561,7 +570,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       if what and what not in dead:
                           dead.append(what)
                       continue
-                  want = f"{m.group(1)}{target[0]}[{target[1]}]<!--r{key}-->"
+                  want = f"{m.group(1)}{target[0]}[{target[1]}]{link}<!--r{key}-->"
                   if m.group(0) == want:
                       continue                  # 이미 맞다 — 멱등
                   edits.append((m.start(), m.end(), want))

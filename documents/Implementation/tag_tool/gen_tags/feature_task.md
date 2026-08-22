@@ -41,6 +41,7 @@ status: draft
 | 15 | [추적 ID 기계를 지우고 추론을 모드로 뺐다 🟢 (2026-08-20)](feature_task/phase_15.md) | 🟢 |
 | 16 | [경로를 «부착» 과 «갱신» 두 축으로 가른다 🟢 (2026-08-22)](feature_task/phase_16.md) | 🟢 |
 | 17 | [갱신 제외를 `fixed` 로 이름 지었다 🟢 (2026-08-22)](feature_task/phase_17.md) | 🟢 |
+| 18 | [경로형에서 절 번호 갱신이 멈추던 것을 고쳤다 🟢 (2026-08-22)](feature_task/phase_18.md) | 🟢 |
 
 ## Phase 목록
 

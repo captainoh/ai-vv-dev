@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (228차)** — **판정 정규식이 «경로형» 을 읽는다**([Phase 141](feature_task/phase_141.md)).
+  `TAG_TWICE`·`TAG_ALIAS` 에 경로를 받고, **`TAG_NEST` 는 지웠다** — 부르는 곳이 없었다.
+  앞 문서화는 조율형 [`tag_regex_path_blind`](../../../Works/tag_regex_path_blind/work_plan.md) 이 갖는다.
+
 - **2026-08-22 (227차 후속)** — **`LINK_ONLY` 가 기계 지시를 열쇠로 세고 있었다**([Phase 140](feature_task/phase_140.md)).
   뒤보기가 `<!--` 만 보아 `fixed` 하나가 검사를 껐다 — `v8.114` 규격과 어긋난 코드다.
   🔴 **판을 올리지 않았다** — 규격은 처음부터 옳게 적혀 있었다.

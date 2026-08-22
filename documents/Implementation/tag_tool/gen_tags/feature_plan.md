@@ -50,6 +50,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (228차)** — **경로형에서 절 번호 갱신이 멈추던 것을 고쳤다**([Phase 18](feature_task/phase_18.md)).
+  `SKILL_REF` 의 그룹이 넷 → **다섯**이다. `SPAN_KEY`·`TAG_IN_TITLE` 도 경로를 받는다.
+  앞 문서화는 조율형 [`tag_regex_path_blind`](../../../Works/tag_regex_path_blind/work_plan.md) 이 갖는다.
+
 - **2026-08-22 (227차)** — **갱신 제외를 `fixed` 로 이름 지었다**([Phase 17](feature_task/phase_17.md)).
   이 도구가 보는 지시는 `fixed` 하나다 — `no_check` 는 검사 축이라 `check_docs.py` 가 본다.
   앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md) 이 갖는다.

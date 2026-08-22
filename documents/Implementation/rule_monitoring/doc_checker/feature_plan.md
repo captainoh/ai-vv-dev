@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (230차)** — **`검사 D16` 신설 · `RECORD_ROW` 일원화**([Phase 142](feature_task/phase_142.md)).
+  🔴 **죽은 번호에는 울지 않는다** — 고칠 수 없는 것을 요구하면 경보 피로가 된다.
+  앞 문서화는 조율형 [`record_row_key`](../../../Works/record_row_key/work_plan.md) 이 갖는다.
+
 - **2026-08-22 (228차)** — **판정 정규식이 «경로형» 을 읽는다**([Phase 141](feature_task/phase_141.md)).
   `TAG_TWICE`·`TAG_ALIAS` 에 경로를 받고, **`TAG_NEST` 는 지웠다** — 부르는 곳이 없었다.
   앞 문서화는 조율형 [`tag_regex_path_blind`](../../../Works/tag_regex_path_blind/work_plan.md) 이 갖는다.

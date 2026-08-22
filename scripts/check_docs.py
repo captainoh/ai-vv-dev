@@ -2272,7 +2272,13 @@ def display_width(s: str) -> int:
 #   🔴 하이픈을 받지 않는다 — 검색이 깨져 규격이 금지했다.
 TAG_HIDDEN = re.compile(r"<!--[tr]\d{12,}-->")
 # 별명 + 숨은 번호를 통째로 — 식별자를 «셀 때» 는 이쪽을 쓴다(닻이 이름을 두 번 보이게 하므로).
-RECORD_HEAD = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
+# 🔴 「대상」 기록 행 — 그 줄의 절 번호는 «그때의 사실» 이다(체계 §5.2.1).
+#    이 상수가 «정본» 이다 — `gen_tags.py` 가 여기서 가져다 쓴다(2026-08-22 일원화).
+# 🔴 낱말을 «넷으로 고정» 한 것은 설계다 — 이 판정은 검사를 «끄는» 쪽이라
+#    넓히면 더 잡는 것이 아니라 더 «안 보게» 된다. 실측: 「대상」 이 든 표 라벨
+#    103건 중 거의 전부가 기록 행이 «아니다»(「분석 대상」·「제외 대상」 같은 산문 표).
+RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
+RECORD_HEAD = RECORD_ROW          # 옛 이름 — 부르는 곳이 남아 있다
 # 별명에 `[` 를 허용하지 않는다(체계 §4.3.1 · v8.106) — 바깥 대괄호를 삼킨다
 TAG_ALIAS = re.compile(r"\[[^\[\]\n]{1,30}\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
 
@@ -2672,6 +2678,64 @@ def _completed_zone(doc: Doc) -> list[bool]:
     return flags
 
 
+
+def _section_live(lab: str, num: str, tgts: dict, path: Path) -> bool | None:
+    """그 표지·번호가 «지금 실재하는 절» 인가. 판정할 수 없으면 None (체계 §4.3.1).
+
+    🔴 `R2` 와 `D16` 이 같은 물음을 쓴다 — 두 벌로 두면 한쪽만 고쳐져 갈라진다.
+    """
+    if lab == "이 문서":
+        idx = _section_index(str(path))
+    elif lab == "체계":
+        parts = num.split(".")
+        head, t = parts[0], None
+        for k in range(len(parts), 0, -1):
+            key = ".".join(parts[:k])
+            t = tgts["체계"].get(key)
+            if t:
+                head = key
+                break
+        if not t or num == head:
+            return None          # 「§N = 그 파일 전체」 — 판정하지 않는다
+        idx = _section_index(t)
+    else:
+        t = tgts.get(lab)
+        idx = _section_index(t) if t else None
+    if not idx:
+        return None
+    return any(s == num or s.startswith(num + ".") for s in idx)
+
+
+def check_record_row_keys(doc: Doc, root: Path,
+                          docs: str = "documents") -> list[Finding]:
+    """D16 기록 행의 «살아 있는» 절 참조에 열쇠가 없다 (체계 §5.2.1 · v8.116).
+
+    기록 행의 절 번호는 «그때의 사실» 이라 고치지 않는다. 그래서 그 절이 이사하면
+    **어디로 갔는지 영원히 알 수 없다** — 실측(2026-08-22): 죽은 번호 19건.
+    평문은 그대로 두고 **숨은 열쇠만** 덧붙여 다리를 남긴다.
+
+    🔴 «죽은 번호» 에는 울지 «않는다» — 붙일 닻이 없어 고칠 수 없다.
+       고칠 수 없는 것을 요구하면 경보 피로가 되고, 그러면 살아 있는 것도 안 보게 된다.
+    🔴 박제도 «본다» — 기록 행이 사는 자리가 대개 박제다. 여기서 물러서면 판정이 비는다.
+    """
+    tgts = _ref_targets(str(root), docs)
+    out: list[Finding] = []
+    for i, line in _live_lines(doc):
+        if not RECORD_ROW.match(line.strip()):
+            continue
+        if TAG_HIDDEN.search(line):
+            continue                      # 이미 열쇠가 있다 (별명이 있든 없든)
+        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+        for mt in REF_SEC.finditer(text):
+            if _section_live(mt.group(1), mt.group(2), tgts, doc.path) is True:
+                out.append(Finding(
+                    "D16", doc.rel, i,
+                    f"기록 행의 절 참조에 열쇠가 없다: {mt.group(1)} §{mt.group(2)}",
+                    "평문은 그대로 두고 `<!--r번호-->` 를 덧붙인다 — "
+                    "그 절이 이사해도 어디로 갔는지 남는다(체계 §5.2.1)"))
+                break
+    return out
+
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
     """R2 가리키는 절이 그 문서에 없다 (체계 §4.3.1).
 
@@ -2803,6 +2867,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_readability(doc, th)
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
+        findings += check_record_row_keys(doc, root, docs)
         findings += check_circle_emphasis(doc)
     findings += check_closed_issues(root, docs_dir)
     findings += check_entry_index(root, docs_dir)
@@ -2822,7 +2887,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2853,6 +2918,7 @@ CODE_DESC = {
     "D13": "시험의 선언과 사슬 계산값이 어긋난다",
     "D14": "본문이 쓴 판 번호에 변경로그가 없다",
     "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
+    "D16": "기록 행의 절 참조에 열쇠가 없다",
 }
 
 

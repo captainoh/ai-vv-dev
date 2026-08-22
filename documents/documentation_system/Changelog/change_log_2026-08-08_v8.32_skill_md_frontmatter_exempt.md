@@ -8,7 +8,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 체계 §4.2 — 규격 표 아래 면제 한 덩어리 |
+| **대상** | 체계 §4.2<!--r703342184161--> — 규격 표 아래 면제 한 덩어리 |
 | **함께** | `check_docs.py`(`F1`·`F3` 면제) · `doc-verify` `F1` 행 · [Phase 58](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 

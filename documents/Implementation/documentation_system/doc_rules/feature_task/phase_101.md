@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §3.12.2 · `templates.md` 항목 파일 예시 |
+| **변경 대상** | 체계 §3.12.2<!--r242670707620--> · `templates.md` 항목 파일 예시 |
 | **계기** | 조율형 [`completed_entry_checks`](../../../../Works/completed_entry_checks/work_plan.md) — **Phase A** |
 | **성격** | **자리를 만든다** — 검사가 «모양» 대신 «행» 을 보게 하려는 것이다 |
 

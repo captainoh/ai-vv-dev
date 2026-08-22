@@ -8,7 +8,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `Changelog/` **3건** · 체계 §4.2.5 한 구절 · `README` 확정일 |
+| **변경 대상** | `Changelog/` **3건** · 체계 §4.2.5<!--r619387331328--> 한 구절 · `README` 확정일 |
 | **계기** | 조율형 [`version_entry_check`](../../../../Works/version_entry_check/work_plan.md) — **Phase A** |
 | **성격** | 이력 복구가 **먼저** — 검사는 그 뒤에 켠다 |
 

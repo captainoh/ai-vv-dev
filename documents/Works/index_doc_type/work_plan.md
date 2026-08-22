@@ -13,7 +13,7 @@ source:
 |------|------|
 | **무엇** | 색인 문서(`CHANGELOG.md` 꼴)를 위한 **`type: index`** 를 신설한다 |
 | **왜** | **`type: log` 하나가 세 수명주기를 갖는다** — [체계 §4.2.2]<!--r724679467044--> 유도로 맞는 것은 하나뿐 |
-| **변경 대상** | [체계 §4.2](../../documentation_system/04_format.md) · [체계 §4.2.2](../../documentation_system/04_format.md) · [체계 §5.2](../../documentation_system/05_lifecycle.md) · [체계 §3.14](../../documentation_system/03_documents.md) · `scripts/check_docs.py`  <!--tag:skip--> |
+| **변경 대상** | [체계 §4.2<!--r703342184161-->](../../documentation_system/04_format.md) · [체계 §4.2.2<!--r724679467044-->](../../documentation_system/04_format.md) · [체계 §5.2<!--r311804512308-->](../../documentation_system/05_lifecycle.md) · [체계 §3.14](../../documentation_system/03_documents.md) · `scripts/check_docs.py`  <!--tag:skip--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]

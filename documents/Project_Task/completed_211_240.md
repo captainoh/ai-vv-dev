@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 230 | 2026-08-22 | [기록 행에 추적 열쇠를 남겼다](completed_211_240/entry_2026-08-22_record_row_key.md) | — |
 | 229 | 2026-08-22 | [접두형을 «살리던» 코드를 이행기로 바꿨다](completed_211_240/entry_2026-08-22_prefix_ref_retirement.md) | — |
 | 228 | 2026-08-22 | [Tag 정규식이 «경로형» 을 읽게 했다](completed_211_240/entry_2026-08-22_tag_regex_path_blind.md) | — |
 | 227 | 2026-08-22 | [기계 지시층 `tag:` 을 열었다](completed_211_240/entry_2026-08-22_tag_directive_layer.md) | — |

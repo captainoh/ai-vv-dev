@@ -8,7 +8,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §3.12.1 · `templates.md` §1 예시 · 판 `v8.57` |
+| **변경 대상** | 체계 §3.12.1<!--r989667223799--> · `templates.md` §1 예시 · 판 `v8.57` |
 | **되는 항목** | [Phase 88](phase_88.md) 의 과잉 — 조율표 **Phase A** |
 
 **경위**: 조율형 [`Works/running_section_link_target`](../../../../Works/running_section_link_target/work_plan.md) Phase A

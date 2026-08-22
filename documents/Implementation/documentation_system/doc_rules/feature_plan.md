@@ -65,6 +65,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (230차)** — **기록 행은 평문을 두고 열쇠만 덧붙인다**([Phase 139](feature_task/phase_139.md) · `v8.116`).
+  `v8.115`(접두형)를 하루 만에 대신했다 — 열쇠만 붙이는 쪽이 **표시도 판단도 없다**.
+  앞 문서화는 조율형 [`record_row_key`](../../../Works/record_row_key/work_plan.md) 이 갖는다.
+
 - **2026-08-22 (227차)** — **기계 지시층 `tag:` 을 열었다**([Phase 138](feature_task/phase_138.md) · `v8.114`).
   지시 둘(`fixed`·`no_check`) · 옛 이름은 별칭으로 남겼다.
   앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md) 이 갖는다.

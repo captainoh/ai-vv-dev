@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-22 | `v8.116` | [기록 행은 평문을 두고 열쇠만 덧붙인다](Changelog/change_log_2026-08-22_v8.116_record_row_keeps_the_key.md) | 05_lifecycle.md §5.2.1<!--r827212297369--> — `v8.115` 소절을 대신한다 |
 | 2026-08-22 | `v8.115` | [「대상」 기록 행은 접두형을 지킨다](Changelog/change_log_2026-08-22_v8.115_record_row_keeps_the_prefix.md) | §5.2.1 — 「기계 지시 표시도 링크 보수다」 아래에 소절 신설 |
 | 2026-08-22 | `v8.114` | [기계 지시층을 열었다](Changelog/change_log_2026-08-22_v8.114_tag_directive_layer.md) | §4.3.1 — 「제외 표시」 아래에 **지시층 소절** 신설 |
 | 2026-08-22 | `v8.113` | [「유지」는 조항이 아니었다](Changelog/change_log_2026-08-22_v8.113_keep_is_not_a_clause.md) | §4.3.1 — 「경로는 «파생값» 이다」 소절의 표에서 **「유지」 행을 지웠다** |
@@ -41,7 +42,7 @@ status: reviewed
 | 2026-08-19 | `v8.102` | [짝 문서가 절 번호 대신 «이름» 을 쓴다](Changelog/change_log_2026-08-19_v8.102_twin_names_not_numbers.md) | 체계 §3 머리 · `templates.md` 제목 15 · 규칙 참조 19 |
 | 2026-08-19 | `v8.101` | [부록 A 를 A-1·A-5 로 줄였다](Changelog/change_log_2026-08-19_v8.101_appendix_a_trim.md) | 체계 부록 A · `Project_Task` 예정 7 |
 | 2026-08-19 | `v8.100` | [3·4순위 결정 근거를 ADR 로 뗐다](Changelog/change_log_2026-08-19_v8.100_adr_extraction_2.md) | 체계 §3.14.2 · §3.3.1 · `Decisions/README.md` |
-| 2026-08-19 | `v8.99` | [결정 근거 둘을 ADR 로 뗐다 · 지도 결손을 메웠다](Changelog/change_log_2026-08-19_v8.99_adr_extraction.md) | 체계 §4.2.0 · §5.4 · `Decisions/README.md` |
+| 2026-08-19 | `v8.99` | [결정 근거 둘을 ADR 로 뗐다 · 지도 결손을 메웠다](Changelog/change_log_2026-08-19_v8.99_adr_extraction.md) | 체계 §4.2.0<!--r227778700382--> · §5.4 · `Decisions/README.md` |
 | 2026-08-19 | `v8.98` | [앵커 금지를 검사가 잰다](Changelog/change_log_2026-08-19_v8.98_anchor_check.md) | 체계 §4.6[검사목록]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행 |
 | 2026-08-19 | `v8.97` | [`§3` 재번호가 닿지 않은 자리를 정리했다](Changelog/change_log_2026-08-19_v8.97_renumber_fallout.md) | `짝 문서` 절 번호·앵커 · `체계 §3.1`~`§3.15` 잔여 참조 · `체계 §4.6` 제목 |
 | 2026-08-19 | `v8.96` | [`§3` 계열을 V-model 순서로 다시 매겼다](Changelog/change_log_2026-08-19_v8.96_section3_renumber.md) | `체계 §3.1`~`§3.14` **38개 절** — 한 칸씩 밀었다 |
@@ -60,45 +61,45 @@ status: reviewed
 | 2026-08-18 | `v8.83` | [이름 사전은 여럿일 수 있다](Changelog/change_log_2026-08-18_v8.83_multi_tag_dictionary.md) | `체계 §4.3.2` — 사전의 배치 규격 |
 | 2026-08-18 | `v8.82` | [절을 «이름» 으로 가리킨다 (Tag)](Changelog/change_log_2026-08-18_v8.82_section_tags.md) | `체계 §4.3.2`(신설) · `§4.2.0` 에 `tag_index` 한 행 |
 | 2026-08-18 | `v8.81` | [Phase 번호는 Feature 안에서 유일하다](Changelog/change_log_2026-08-18_v8.81_phase_number_space.md) | `체계 §3.12.3` — 「자리」 표에 **번호 공간** 행 · 근거 노트 · **짝 문서 §3.14** |
-| 2026-08-17 | `v8.80` | [`§helper` 도구 ID 는 «가리켜질 때» 다](Changelog/change_log_2026-08-17_v8.80_conditional_helper_ids.md) | 체계 §4.2.5 한 구절 |
+| 2026-08-17 | `v8.80` | [`§helper` 도구 ID 는 «가리켜질 때» 다](Changelog/change_log_2026-08-17_v8.80_conditional_helper_ids.md) | 체계 §4.2.5<!--r619387331328--> 한 구절 |
 | 2026-08-17 | `v8.79` | [이행표를 규격으로 승격했다 (기계도 읽는다)](Changelog/change_log_2026-08-17_v8.79_mapping_table_spec.md) | 체계 **§3.3.2 신설** |
-| 2026-08-17 | `v8.78` | [frontmatter 목록은 여러 줄에 걸쳐도 된다](Changelog/change_log_2026-08-17_v8.78_multiline_fm_list.md) | 체계 §4.2 · 짝 문서 |
-| 2026-08-17 | `v8.77` | [조건부 필수 행 · 라벨은 «낱말 포함»](Changelog/change_log_2026-08-17_v8.77_conditional_header_rows.md) | 체계 §4.1.1 — 두 곳 |
-| 2026-08-17 | `v8.76` | [특수 용도 ID 를 만들지 않는다](Changelog/change_log_2026-08-17_v8.76_no_special_ids.md) | 체계 §4.2.5 — 두 줄 |
+| 2026-08-17 | `v8.78` | [frontmatter 목록은 여러 줄에 걸쳐도 된다](Changelog/change_log_2026-08-17_v8.78_multiline_fm_list.md) | 체계 §4.2<!--r703342184161--> · 짝 문서 |
+| 2026-08-17 | `v8.77` | [조건부 필수 행 · 라벨은 «낱말 포함»](Changelog/change_log_2026-08-17_v8.77_conditional_header_rows.md) | 체계 §4.1.1<!--r561244327749--> — 두 곳 |
+| 2026-08-17 | `v8.76` | [특수 용도 ID 를 만들지 않는다](Changelog/change_log_2026-08-17_v8.76_no_special_ids.md) | 체계 §4.2.5<!--r619387331328--> — 두 줄 |
 | 2026-08-17 | `v8.75` | [요구를 넓히지 않고 신설한다 · 구체적으로 적는다](Changelog/change_log_2026-08-17_v8.75_requirement_granularity.md) | 체계 **§3.2.2 신설** · §4.2.5(머리글 표로 옮기지 않는다) |
-| 2026-08-17 | `v8.74` | [설계 항목 ID `DD-<약칭>-NN`](Changelog/change_log_2026-08-17_v8.74_design_item_ids.md) | 체계 §4.2.5 · §4.1.1 · 짝 문서 · `check_docs.py` · `ADR-DS-0014` |
-| 2026-08-17 | `v8.73` | [`sdd_top` 신설 · 형태를 «머리글 행» 으로](Changelog/change_log_2026-08-17_v8.73_sdd_top_form.md) | 체계 §3.3.1 · §3.13.1 · §4.2.0 · §4.2.4 · §4.2.5 · §5.2 · 짝 문서 · `check_docs.py` |
-| 2026-08-17 | `v8.72` | [`implements` 는 «바로 위» 를 가리킨다](Changelog/change_log_2026-08-17_v8.72_implements_one_step_up.md) | 체계 §4.2 · **§4.2.5 신설** · `templates.md` |
-| 2026-08-17 | `v8.71` | [항목 파일에 「경위」 행을 두고 검사를 그 자리로 옮겼다](Changelog/change_log_2026-08-17_v8.71_completed_entry_trace.md) | 체계 §3.12.2 · §4.6(`D9` 신설 · `W13` 확장) · `templates.md` |
+| 2026-08-17 | `v8.74` | [설계 항목 ID `DD-<약칭>-NN`](Changelog/change_log_2026-08-17_v8.74_design_item_ids.md) | 체계 §4.2.5<!--r619387331328--> · §4.1.1 · 짝 문서 · `check_docs.py` · `ADR-DS-0014` |
+| 2026-08-17 | `v8.73` | [`sdd_top` 신설 · 형태를 «머리글 행» 으로](Changelog/change_log_2026-08-17_v8.73_sdd_top_form.md) | 체계 §3.3.1<!--r153137256415--> · §3.13.1 · §4.2.0 · §4.2.4 · §4.2.5 · §5.2 · 짝 문서 · `check_docs.py` |
+| 2026-08-17 | `v8.72` | [`implements` 는 «바로 위» 를 가리킨다](Changelog/change_log_2026-08-17_v8.72_implements_one_step_up.md) | 체계 §4.2<!--r703342184161--> · **§4.2.5 신설** · `templates.md` |
+| 2026-08-17 | `v8.71` | [항목 파일에 「경위」 행을 두고 검사를 그 자리로 옮겼다](Changelog/change_log_2026-08-17_v8.71_completed_entry_trace.md) | 체계 §3.12.2<!--r242670707620--> · §4.6(`D9` 신설 · `W13` 확장) · `templates.md` |
 | 2026-08-17 | `v8.70` | [`Unit` 과 `module` 을 축으로 갈랐다](Changelog/change_log_2026-08-17_v8.70_unit_module_split.md) | 체계 §0 · §1.1 · §1.2 · §1.3 · §2 · §3.0 · §3.3.1 · §3.4 · §3.6.1 · §3.7.1 · §4.5.5 · §4.9 · §4.10 · 부록 A · 용어 · `templates.md` |
-| 2026-08-17 | `v8.69` | [진입점은 `moc`, 짝 문서는 `template`](Changelog/change_log_2026-08-17_v8.69_type_moc_template.md) | 체계 §4.2.0 · §4.2.2 · §4.2.4 · §5.2 · §3.14 · `templates.md` |
-| 2026-08-16 | `v8.68` | [새 `type` 을 실물에 붙이고 옛 값을 회수했다](Changelog/change_log_2026-08-16_v8.68_type_attachment.md) | 5루트 문서 **732건** · 체계 §4.2.0·§4.2.2 · `check_docs.py` · `doc-work` |
-| 2026-08-16 | `v8.67` | [`type`·`status` 규격을 코드가 받게 했다](Changelog/change_log_2026-08-16_v8.67_type_status_enforcement.md) | 체계 §4.2.0 · §4.2.1 · §4.6 · `check_docs.py` 외 3개 · skill 둘 · `SDD §2.3` |
-| 2026-08-16 | `v8.66` | [완료 «분리 방식» 을 검사가 보게 했다](Changelog/change_log_2026-08-16_v8.66_split_checks.md) | 체계 §3.12.2 · §4.6 · `check_docs.py` · `gen_module_task.py` · skill 둘 |
+| 2026-08-17 | `v8.69` | [진입점은 `moc`, 짝 문서는 `template`](Changelog/change_log_2026-08-17_v8.69_type_moc_template.md) | 체계 §4.2.0<!--r227778700382--> · §4.2.2 · §4.2.4 · §5.2 · §3.14 · `templates.md` |
+| 2026-08-16 | `v8.68` | [새 `type` 을 실물에 붙이고 옛 값을 회수했다](Changelog/change_log_2026-08-16_v8.68_type_attachment.md) | 5루트 문서 **732건** · 체계 §4.2.0<!--r227778700382-->·§4.2.2 · `check_docs.py` · `doc-work` |
+| 2026-08-16 | `v8.67` | [`type`·`status` 규격을 코드가 받게 했다](Changelog/change_log_2026-08-16_v8.67_type_status_enforcement.md) | 체계 §4.2.0<!--r227778700382--> · §4.2.1 · §4.6 · `check_docs.py` 외 3개 · skill 둘 · `SDD §2.3` |
+| 2026-08-16 | `v8.66` | [완료 «분리 방식» 을 검사가 보게 했다](Changelog/change_log_2026-08-16_v8.66_split_checks.md) | 체계 §3.12.2<!--r242670707620--> · §4.6 · `check_docs.py` · `gen_module_task.py` · skill 둘 |
 | 2026-08-16 | `v8.65` | [`v8.63`·`v8.64` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.65_propagation_sweep.md) | 체계 §3.12 · §5.2 · §4.2.0 · §4.6 · §2 · §1.3 · README · `98_glossary` · `templates.md` · skill 둘 |
 | 2026-08-16 | `v8.64` | [구간 마감을 기계가 알린다](Changelog/change_log_2026-08-16_v8.64_section_rollover.md) | 체계 §4.6 표(`W12` 신설) · §3.13.2 |
-| 2026-08-16 | `v8.63` | [완료 항목이 «파일 하나»가 된다](Changelog/change_log_2026-08-16_v8.63_completed_per_entry.md) | 체계 §3.12.2 · §3.13.2 · §4.2.0 · §4.2.4 · `templates.md` |
-| 2026-08-16 | `v8.62` | [`glossary` 도 변경이력을 갖는다](Changelog/change_log_2026-08-16_v8.62_glossary_keeps_changelog.md) | 체계 §4.2.4 — `type` × 최상위 구역 표 |
-| 2026-08-16 | `v8.61` | [전수 정독이 찾은 13건을 보수했다](Changelog/change_log_2026-08-16_v8.61_full_read_repair.md) | 규칙 파일 **13개** 말미 · 체계 §5.2 · §4.2.4 · §3.0 · §2 · `98_glossary` · `CHANGELOG` |
-| 2026-08-16 | `v8.60` | [`v8.58`·`v8.59` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.60_propagation_repair.md) | 체계 §4.1.1 · §4.2.0 · §4.2.1 · §4.2.2 · §4.2.3 · §4.2.4 · §5.2 · §3.14 · §4.6 예시 · §2 · §3.0 · §11 · `templates.md` |
-| 2026-08-16 | `v8.59` | [「특수 구역」을 정의하고 구역을 두 층으로 나눴다](Changelog/change_log_2026-08-16_v8.59_zone_two_layers.md) | 체계 §5.2 · §4.2.4 이름 · `98_glossary.md` |
-| 2026-08-16 | `v8.58` | [`type` 을 문서 종류로, `status` 를 축으로 갈랐다](Changelog/change_log_2026-08-16_v8.58_type_by_document_kind.md) | 체계 §4.2 · **§4.2.0 신설** · §4.2.1 · §4.2.2 · **§4.2.3·§4.2.4 신설** · §4.1.1 · §5.2 · `templates.md` |
-| 2026-08-16 | `v8.57` | [`§1 진행 중` 의 축을 「닫히는가」로 바로잡았다](Changelog/change_log_2026-08-16_v8.57_running_section_link_target.md) | 체계 §3.12.1 — `Project_Task` 「진행 중」 행의 링크 대상 |
-| 2026-08-16 | `v8.56` | [`§1 진행 중` 에는 「끝나는 작업」만 둔다](Changelog/change_log_2026-08-16_v8.56_running_section_finite_only.md) | 체계 §3.12.1 — `Project_Task` 양식 표의 §1 행 |
-| 2026-08-15 | `v8.55` | [이번 판들의 파급을 보수했다](Changelog/change_log_2026-08-15_v8.55_consistency_sweep.md) | 체계 §5.2 표 · `98_glossary` · §3.7.3 표기 · §2 지도 · 진입점 대응표 · `updated` 3건 |
+| 2026-08-16 | `v8.63` | [완료 항목이 «파일 하나»가 된다](Changelog/change_log_2026-08-16_v8.63_completed_per_entry.md) | 체계 §3.12.2<!--r242670707620--> · §3.13.2 · §4.2.0 · §4.2.4 · `templates.md` |
+| 2026-08-16 | `v8.62` | [`glossary` 도 변경이력을 갖는다](Changelog/change_log_2026-08-16_v8.62_glossary_keeps_changelog.md) | 체계 §4.2.4<!--r105895485722--> — `type` × 최상위 구역 표 |
+| 2026-08-16 | `v8.61` | [전수 정독이 찾은 13건을 보수했다](Changelog/change_log_2026-08-16_v8.61_full_read_repair.md) | 규칙 파일 **13개** 말미 · 체계 §5.2<!--r311804512308--> · §4.2.4 · §3.0 · §2 · `98_glossary` · `CHANGELOG` |
+| 2026-08-16 | `v8.60` | [`v8.58`·`v8.59` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.60_propagation_repair.md) | 체계 §4.1.1<!--r561244327749--> · §4.2.0 · §4.2.1 · §4.2.2 · §4.2.3 · §4.2.4 · §5.2 · §3.14 · §4.6 예시 · §2 · §3.0 · §11 · `templates.md` |
+| 2026-08-16 | `v8.59` | [「특수 구역」을 정의하고 구역을 두 층으로 나눴다](Changelog/change_log_2026-08-16_v8.59_zone_two_layers.md) | 체계 §5.2<!--r311804512308--> · §4.2.4 이름 · `98_glossary.md` |
+| 2026-08-16 | `v8.58` | [`type` 을 문서 종류로, `status` 를 축으로 갈랐다](Changelog/change_log_2026-08-16_v8.58_type_by_document_kind.md) | 체계 §4.2<!--r703342184161--> · **§4.2.0 신설** · §4.2.1 · §4.2.2 · **§4.2.3·§4.2.4 신설** · §4.1.1 · §5.2 · `templates.md` |
+| 2026-08-16 | `v8.57` | [`§1 진행 중` 의 축을 「닫히는가」로 바로잡았다](Changelog/change_log_2026-08-16_v8.57_running_section_link_target.md) | 체계 §3.12.1<!--r989667223799--> — `Project_Task` 「진행 중」 행의 링크 대상 |
+| 2026-08-16 | `v8.56` | [`§1 진행 중` 에는 「끝나는 작업」만 둔다](Changelog/change_log_2026-08-16_v8.56_running_section_finite_only.md) | 체계 §3.12.1<!--r989667223799--> — `Project_Task` 양식 표의 §1 행 |
+| 2026-08-15 | `v8.55` | [이번 판들의 파급을 보수했다](Changelog/change_log_2026-08-15_v8.55_consistency_sweep.md) | 체계 §5.2<!--r311804512308--> 표 · `98_glossary` · §3.7.3 표기 · §2 지도 · 진입점 대응표 · `updated` 3건 |
 | 2026-08-15 | `v8.54` | [`§3.7.3` 의 근거를 실측으로 바꾸고 검사 `D8` 을 붙였다](Changelog/change_log_2026-08-15_v8.54_implementation_no_walkthrough_check.md) | 체계 §3.7.3 근거 문단 · §4.6 표에 `D8` |
-| 2026-08-15 | `v8.53` | [`§5` 를 판정하고 경위 링크를 걸었다](Changelog/change_log_2026-08-15_v8.53_lifecycle_rationale_link.md) | 체계 §5.3 (b) — 경위 링크 1건 |
+| 2026-08-15 | `v8.53` | [`§5` 를 판정하고 경위 링크를 걸었다](Changelog/change_log_2026-08-15_v8.53_lifecycle_rationale_link.md) | 체계 §5.3<!--r667619027834--> (b) — 경위 링크 1건 |
 | 2026-08-15 | `v8.52` | [`Unit_Task` 를 검사가 «본다» · 검사 `D7` 신설](Changelog/change_log_2026-08-15_v8.52_unit_task_checks.md) | 체계 §4.6 표 한 행(`D7`) · **§3.13.2 「기계는 어디까지 보나」 신설** · 두 skill 절 |
-| 2026-08-15 | `v8.51` | [흡수된 Unit 의 `Unit_Task.md` 규격](Changelog/change_log_2026-08-15_v8.51_unit_task_spec.md) | 체계 §1.3 표 한 행 · **§3.13.2 신설** · `templates` 작성예시 |
+| 2026-08-15 | `v8.51` | [흡수된 Unit 의 `Unit_Task.md` 규격](Changelog/change_log_2026-08-15_v8.51_unit_task_spec.md) | 체계 §1.3<!--r639647583761--> 표 한 행 · **§3.13.2 신설** · `templates` 작성예시 |
 | 2026-08-15 | `v8.50` | [규칙과 검사를 「전수로」 잇지 않는다](Changelog/change_log_2026-08-15_v8.50_no_exhaustive_rule_check_link.md) | 체계 §4.6 머리에 **한 문단** |
 | 2026-08-15 | `v8.49` | [문서 지도에 규칙 데이터와 체계 폴더를 넣었다](Changelog/change_log_2026-08-15_v8.49_map_adds_rule_data.md) | 체계 §2 문서 지도에 **세 줄** |
-| 2026-08-15 | `v8.48` | [항목 길이는 «본문» 으로 센다](Changelog/change_log_2026-08-15_v8.48_task_item_length_metric.md) | 체계 §3.12.1 (4) 계측 명시 · §3.12.2 (4) **정정** |
-| 2026-08-14 | `v8.47` | [세션 handoff 가 닫히지 않던 규칙 공백을 메웠다](Changelog/change_log_2026-08-14_v8.47_handoff_rule_gaps.md) | 체계 §1.4 세 곳 · `ADR-DS-0011` §1.1 · `templates.md` §1.4 |
+| 2026-08-15 | `v8.48` | [항목 길이는 «본문» 으로 센다](Changelog/change_log_2026-08-15_v8.48_task_item_length_metric.md) | 체계 §3.12.1<!--r989667223799--> (4) 계측 명시 · §3.12.2 (4) **정정** |
+| 2026-08-14 | `v8.47` | [세션 handoff 가 닫히지 않던 규칙 공백을 메웠다](Changelog/change_log_2026-08-14_v8.47_handoff_rule_gaps.md) | 체계 §1.4<!--r531007037728--> 세 곳 · `ADR-DS-0011` §1.1 · `templates.md` §1.4 |
 | 2026-08-14 | `v8.46` | [체계 §3 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)](Changelog/change_log_2026-08-14_v8.46_split_section_3.md) | 체계 §3 → `03_documents.md`(입구) · `03a_chain.md` · `03b_non_chain.md` |
 | 2026-08-14 | `v8.45` | [§4.6 을 떼어 `04_format.md` 를 cap 안으로 넣었다](Changelog/change_log_2026-08-14_v8.45_split_section_4_6.md) | 체계 §4.6 → `04a_checks.md` · 진입점 대응표 한 행 |
 | 2026-08-14 | `v8.44` | [닫힌 예정 번호를 가리키는 것을 검사가 본다](Changelog/change_log_2026-08-14_v8.44_check_d6_queue_reference.md) | 체계 §4.6 검사 표에 **`D6`** 한 행 |
 | 2026-08-14 | `v8.43` | [산출물이 둘 이상의 자리에 걸칠 때를 정했다](Changelog/change_log_2026-08-14_v8.43_cross_cutting_work.md) | 체계 §3.7.8 신설 |
-| 2026-08-14 | `v8.42` | [「손댈 때 함께」가 닿지 않는 자리를 규칙이 스스로 말하게 했다](Changelog/change_log_2026-08-14_v8.42_fix_when_touched_blind_spot.md) | 체계 §0.1 — 「일괄 치환하지 않는다」 문단에 사각지대 한 덩어리 |
+| 2026-08-14 | `v8.42` | [「손댈 때 함께」가 닿지 않는 자리를 규칙이 스스로 말하게 했다](Changelog/change_log_2026-08-14_v8.42_fix_when_touched_blind_spot.md) | 체계 §0.1<!--r157026667174--> — 「일괄 치환하지 않는다」 문단에 사각지대 한 덩어리 |
 | 2026-08-13 | `v8.41` | [작업의 «마감 시점» 을 정의했다](Changelog/change_log_2026-08-13_v8.41_work_closing_moment.md) | 체계 §3.7.7 신설 · §5.2 표 한 칸(링크) |
 | 2026-08-13 | `v8.40` | [`task` 두 문서에 **읽을 경로**를 냈다](Changelog/change_log_2026-08-13_v8.40_task_docs_read_path.md) | 진입점 §1(어디를 볼 것인가 — 행 1개 · 주석 1블록) |
 | 2026-08-13 | `v8.39` | [검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다](Changelog/change_log_2026-08-13_v8.39_check_d4_step_registry.md) | 체계 §4.6(`D4` 행) |
@@ -108,10 +109,10 @@ status: reviewed
 | 2026-08-09 | `v8.35` | [핵심 원칙에 **둘**을 더했다 (넷 → 여섯)](Changelog/change_log_2026-08-09_v8.35_two_more_principles.md) | 체계 문서맵 머리글 「핵심 원칙」 |
 | 2026-08-09 | `v8.34` | [ID **자릿수**를 체계가 정하지 않는다](Changelog/change_log_2026-08-09_v8.34_id_width_to_project.md) | 체계 §3.2 · §3.2.1 · 짝 문서 |
 | 2026-08-09 | `v8.33` | [ID 자릿수를 정하고 `OC-NNNN` 계열을 열었다](Changelog/change_log_2026-08-09_v8.33_id_scheme.md) | 체계 §3.2 · §3.2.1 · 짝 문서 |
-| 2026-08-08 | `v8.32` | [`SKILL.md` 는 frontmatter 규격 밖이다](Changelog/change_log_2026-08-08_v8.32_skill_md_frontmatter_exempt.md) | 체계 §4.2 — 규격 표 아래 면제 한 덩어리 |
+| 2026-08-08 | `v8.32` | [`SKILL.md` 는 frontmatter 규격 밖이다](Changelog/change_log_2026-08-08_v8.32_skill_md_frontmatter_exempt.md) | 체계 §4.2<!--r703342184161--> — 규격 표 아래 면제 한 덩어리 |
 | 2026-08-08 | `v8.31` | [`Project_Task` 서술의 「완료 구역」을 「누적 구역」으로 넓혔다](Changelog/change_log_2026-08-08_v8.31_project_task_no_changelog.md) | 체계 §2 지도 · §3.12 · §5.2 · 짝 문서 |
-| 2026-08-08 | `v8.30` | [변경이력의 **이름**을 규격으로 못 박았다](Changelog/change_log_2026-08-08_v8.30_changelog_heading_word.md) | 체계 §4.1 — 위치 규정 바로 뒤에 「이름」 한 덩어리 |
-| 2026-08-08 | `v8.29` | [혼재가 없으면 「분리만」 한다 · 변경이력은 `L1` 예외](Changelog/change_log_2026-08-08_v8.29_split_without_index.md) | 체계 §4.1 예외(형태 둘) · §4.6(`L1`) |
+| 2026-08-08 | `v8.30` | [변경이력의 **이름**을 규격으로 못 박았다](Changelog/change_log_2026-08-08_v8.30_changelog_heading_word.md) | 체계 §4.1<!--r682374265893--> — 위치 규정 바로 뒤에 「이름」 한 덩어리 |
+| 2026-08-08 | `v8.29` | [혼재가 없으면 「분리만」 한다 · 변경이력은 `L1` 예외](Changelog/change_log_2026-08-08_v8.29_split_without_index.md) | 체계 §4.1<!--r682374265893--> 예외(형태 둘) · §4.6(`L1`) |
 | 2026-08-08 | `v8.28` | [누적 구역이 커지면 폴더로 뺀다 (`Project_Task` §3)](Changelog/change_log_2026-08-08_v8.28_accumulated_zone_split.md) | 체계 §3.12 · **§3.12.2 신설** · §3.12.1 · §3.14 · §4.1 · §4.6(`W8`·`W4`) · §5.2 · 체계 §2 · 짝 문서 |
 | 2026-08-07 | `v8.27` | [머리글 표의 수명주기를 **규격으로 세웠다**(승격은 기각)](Changelog/change_log_2026-08-07_v8.27_header_table_lifecycle.md) | `체계 §5.2`(문단 신설 · 표 2행) · `체계 §4.1.1`(정정) · 짝 문서(공통 골격) |
 | 2026-08-07 | `v8.26` | [진입점 §1 의 **두 「고친다」를 갈랐다**](Changelog/change_log_2026-08-07_v8.26_split_two_fix_rows.md) | 진입점 §1(어디를 볼 것인가 표 · 겹침 규칙) |

@@ -15,7 +15,7 @@ status: closed
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §3.12.1 — `Project_Task` 양식 표의 §1 행 |
+| **변경 대상** | 체계 §3.12.1<!--r989667223799--> — `Project_Task` 양식 표의 §1 행 |
 | **되는 항목** | `Project_Task.md` §1 「규칙 준수 감시」 — 조율표 **Phase A** |
 
 **경위**: 조율형 [`Works/running_section_scope`](../../../../Works/running_section_scope/work_plan.md) Phase A

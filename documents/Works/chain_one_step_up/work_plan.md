@@ -13,7 +13,7 @@ source:
 |------|------|
 | 무엇 | `sdd_top` 신설 · **「형태」 행** 규격 · 실물 이행 · 층별 대조 검사 |
 | 왜 | `v8.72` 가 규격을 세웠으나 **실물이 아직 방사형**이다 |
-| **변경 대상** | [체계 §3.3.1](../../documentation_system/03a_chain.md) · [§4.2.0](../../documentation_system/04_format.md) · [§5.2](../../documentation_system/05_lifecycle.md) · `templates.md` · `check_docs.py`  <!--tag:skip--> |
+| **변경 대상** | [체계 §3.3.1<!--r153137256415-->](../../documentation_system/03a_chain.md) · [§4.2.0](../../documentation_system/04_format.md) · [§5.2](../../documentation_system/05_lifecycle.md) · `templates.md` · `check_docs.py`  <!--tag:skip--> |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 57** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

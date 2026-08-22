@@ -30,6 +30,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_docs import RECORD_ROW   # noqa: E402 — 기록 행 판정의 정본은 저쪽이다
+
 DOCS = "documents"
 INDEX = "Tag.md"
 NL = chr(10)
@@ -291,7 +294,6 @@ def directives(line: str) -> set[str]:
 GENERATED = ("changelog_index", "tag_index", "index")
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
 
-RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
 #   절 번호가 «열쇠» 이고 이름은 «파생값» 이다(SR-52 · DD-DS-04).
 #   번호가 죽으면 조회가 실패하고 «그 실패가 곧 결함 신호» 다.

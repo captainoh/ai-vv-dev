@@ -82,4 +82,5 @@ status: draft
 | 139 | [`no_check` 가 `검사 D15` 를 통째로 끈다 🟢 (2026-08-22)](feature_task/phase_139.md) | 🟢 |
 | 140 | [`LINK_ONLY` 가 «기계 지시» 를 열쇠로 세고 있었다 🟢 (2026-08-22)](feature_task/phase_140.md) | 🟢 |
 | 141 | [판정 정규식이 «경로형» 을 읽는다 🟢 (2026-08-22)](feature_task/phase_141.md) | 🟢 |
+| 142 | [`검사 D16` 신설 · `RECORD_ROW` 일원화 🟢 (2026-08-22)](feature_task/phase_142.md) | 🟢 |
 

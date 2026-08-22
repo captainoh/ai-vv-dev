@@ -43,6 +43,7 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_tag_path_form.py` | Tag 정규식이 «경로형» 을 읽나 — 검출 넷 · **동작** 하나 | — |
 | `test_prefix_retirement.py` | 접두형 → 별명 내포형 이행 · **기록 행·코드 span 대조군** | — |
 | `test_check_d16.py` | `검사 D16` — 기록 행의 추적 열쇠 · **죽은 번호 면제** | — |
+| `test_check_markers.py` | `검사 D17`·`D18` — 마커 · 정의 줄 · **박제 면제 대조군** | `SR-55` |
 | `test_fence_mask.py` | `fence_mask()` — 인용 안 펜스 · 중첩 · 물결 · `검사 E2` 끝 상태 | `SR-32` |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |

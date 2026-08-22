@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 235 | 2026-08-22 | [마커를 붙여 보니 대상이 뒤집혔다](completed_211_240/entry_2026-08-22_marker_rollout.md) | — |
 | 234 | 2026-08-22 | [숨을 수 없는 자리의 표기를 정했다](completed_211_240/entry_2026-08-22_marker_notation.md) | — |
 | 233 | 2026-08-22 | [사슬 문서가 대기열을 가리키지 않게 했다](completed_211_240/entry_2026-08-22_chain_docs_no_queue_pointers.md) | — |
 | 232 | 2026-08-22 | [표기를 «개수» 가 아니라 «자리» 로 정했다](completed_211_240/entry_2026-08-22_tag_notation_by_position.md) | — |

@@ -120,6 +120,9 @@ skills/
 
 ## 변경이력
 
+- **2026-08-22** — 두 skill 의 검사 표에 **`D17`·`D18`(마커)** 를 등재했다(`검사 D3`).
+  경위: [`marker_rollout`](../../../Works/marker_rollout/walkthrough.md).
+
 - **2026-08-17** — **유형 이름을 `module형` 으로**(체계 `v8.70` · [Phase 14](feature_task/phase_14.md)).
   `doc-place` §0 표와 `doc-work` §6·§2.3 이 옛 이름을 쓰고 있었다.
   🔴 **규격만 고치면 AI 가 없는 유형 이름을 계속 쓴다** — `v7.22` 의 실사고가 그것이었다.

@@ -599,6 +599,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (2차)** — **[Phase 144](feature_task/phase_144.md)** — `검사 D17`·`D18`(마커).
+  펜스 «안» 의 `Tag[r번호]` 만 본다 — 번호가 닻에 있나 · 정의 줄이 있나.
+  🔴 **정의 줄은 펜스 «안» 에도 둘 수 있다** — 규격이 정의와 본문을 한 블록에 넣어 보여 준다.
+  경위: [`marker_rollout`](../../../Works/marker_rollout/walkthrough.md).
+
 - **2026-08-22** — **[Phase 143](feature_task/phase_143.md)** — 펜스 판정을 `fence_mask()` 하나로 모았다.
   🔴 **같은 토글이 이 파일 안에만 넷** 있었다(`load`·`검사 E2`·`검사 W9`·`_section_index`).
   `검사 E2` 는 홀짝 세기를 버리고 «끝 상태» 로 갔다. 경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).

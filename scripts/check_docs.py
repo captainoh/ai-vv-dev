@@ -2785,6 +2785,64 @@ def check_record_row_keys(doc: Doc, root: Path,
                 break
     return out
 
+MARKER = re.compile("Tag" + chr(92) + "[r(" + chr(92) + "d{12,})" + chr(92) + "]")   # 대괄호는 «글자» 다
+MARKER_DEF = re.compile(MARKER.pattern + ".{0,6}=")   # 볼드 표시를 사이에 둘 수 있다
+
+
+
+@lru_cache(maxsize=None)
+def _anchor_numbers_cached(root_str: str) -> frozenset:
+    """저장소에 심긴 닻의 번호 전부 — D17 이 마커를 대조한다."""
+    root = Path(root_str)
+    pat = re.compile("<!--t(" + chr(92) + "d{12,})-->")
+    out: set = set()
+    for sub in ("documents", "skills", "profiles", "directives"):
+        d = root / sub
+        if not d.is_dir():
+            continue
+        for f in d.rglob("*.md"):
+            out.update(pat.findall(f.read_text(encoding="utf-8", errors="replace")))
+    return frozenset(out)
+
+
+def _anchor_numbers(root: Path) -> frozenset:
+    return _anchor_numbers_cached(str(root))
+
+
+def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
+    """D17·D18 마커 — 번호가 사전에 있나 · 그 블록에 정의 줄이 있나 (체계 §4.3.1 · v8.120).
+
+    🔴 «펜스 안» 만 본다. 마커는 숨을 수 없는 자리의 표기이고, 펜스 밖에서는
+       형태 2~4 를 쓴다. 밖의 `Tag[r…]` 는 정의 줄이거나 그 표기를 «설명하는» 글이다.
+
+    D17  번호가 닻에 없다   — 조회가 막힌다. 마커는 번호가 전부라 잃으면 복구할 길이 없다
+    D18  정의 줄이 없다     — 그 블록이 «읽을 수 없는 글» 이 된다. 사람에게 숫자는 뜻이 없다
+
+    정의 줄은 «같은 문서» 어디에나 둘 수 있다(펜스 위·아래). 블록마다 요구하지 않는다 —
+    한 문서가 같은 절을 여러 블록에서 가리키면 정의를 되풀이하게 되어 본문이 정의로 덮인다.
+    """
+    if doc.frozen_lines:
+        return []                            # 박제·누적 — 고칠 수 없는 자리다
+    out: list[Finding] = []
+    # 🔴 정의 줄은 «펜스 안에도» 있을 수 있다 — 규격이 자기 표기를 블록째 보인다
+    defined = {m.group(1) for line in doc.lines for m in MARKER_DEF.finditer(line)}
+    seen: set[str] = set()
+    for i, line in enumerate(doc.lines, 1):
+        if not doc.in_fence[i - 1]:
+            continue
+        for m in MARKER.finditer(line):
+            num = m.group(1)
+            if anchors is not None and num not in anchors:
+                out.append(Finding("D17", doc.rel, i,
+                                   f"마커의 번호가 닻에 없다 — {num}", line.strip()[:60]))
+            if num not in defined and num not in seen:
+                seen.add(num)
+                out.append(Finding("D18", doc.rel, i,
+                                   f"마커에 정의 줄이 없다 — Tag[r{num}] = [별명]<!--r{num}--> 를 펜스 밖에 둔다",
+                                   line.strip()[:60]))
+    return out
+
+
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
     """R2 가리키는 절이 그 문서에 없다 (체계 §4.3.1).
 
@@ -2895,6 +2953,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         sys.exit(2)
     th = th or Thresholds()
     findings: list[Finding] = []
+    anchors = _anchor_numbers(root)          # D17 — 마커의 번호가 닻에 있나
     for path in sorted(docs_dir.rglob("*.md")):
         if docs == WORKSPACE_DOC_DIR and CLOSED_HANDOFF_DIR in path.parts:
             continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거
@@ -2918,6 +2977,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
         findings += check_circle_emphasis(doc)
+        findings += check_markers(doc, anchors)
     findings += check_closed_issues(root, docs_dir)
     findings += check_entry_index(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
@@ -2936,7 +2996,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -2968,6 +3028,8 @@ CODE_DESC = {
     "D14": "본문이 쓴 판 번호에 변경로그가 없다",
     "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
     "D16": "기록 행의 절 참조에 열쇠가 없다",
+    "D17": "마커의 번호가 닻에 없다",
+    "D18": "마커에 정의 줄이 없다",
 }
 
 

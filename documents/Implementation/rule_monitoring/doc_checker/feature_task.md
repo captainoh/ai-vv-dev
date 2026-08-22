@@ -84,4 +84,5 @@ status: draft
 | 141 | [판정 정규식이 «경로형» 을 읽는다 🟢 (2026-08-22)](feature_task/phase_141.md) | 🟢 |
 | 142 | [`검사 D16` 신설 · `RECORD_ROW` 일원화 🟢 (2026-08-22)](feature_task/phase_142.md) | 🟢 |
 | 143 | [펜스 판정을 `fence_mask()` 하나로 모았다 🟢 (2026-08-22)](feature_task/phase_143.md) | 🟢 |
+| 144 | [`검사 D17`·`D18` 신설 (마커) 🟢 (2026-08-22)](feature_task/phase_144.md) | 🟢 |
 

@@ -25,6 +25,8 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-22 | `v8.119` | [사슬 문서는 대기열을 가리키지 않는다](Changelog/change_log_2026-08-22_v8.119_chain_docs_do_not_point_at_the_queue.md) | 03_documents.md §3.0.1 신설 — §3.0 바로 뒤 |
+| 2026-08-22 | `v8.118` | [자리가 형태를 정한다](Changelog/change_log_2026-08-22_v8.118_position_defines_the_form.md) | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · 머리표 교체 |
 | 2026-08-22 | `v8.117` | [예정 항목의 숫자는 세는 규칙을 데리고 다닌다](Changelog/change_log_2026-08-22_v8.117_queue_numbers_carry_their_rule.md) | 03b_non_chain.md §3.14<!--r358220900784--> — 「진행 중」 소절 앞에 신설 |
 | 2026-08-22 | `v8.116` | [기록 행은 평문을 두고 열쇠만 덧붙인다](Changelog/change_log_2026-08-22_v8.116_record_row_keeps_the_key.md) | 05_lifecycle.md §5.2.1<!--r827212297369--> — `v8.115` 소절을 대신한다 |
 | 2026-08-22 | `v8.115` | [「대상」 기록 행은 접두형을 지킨다](Changelog/change_log_2026-08-22_v8.115_record_row_keeps_the_prefix.md) | §5.2.1 — 「기계 지시 표시도 링크 보수다」 아래에 소절 신설 |

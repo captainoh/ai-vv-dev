@@ -50,6 +50,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (2차)** — **설계가 실물을 따라왔다** — `DD-TT-03` 의 소스 갈래가
+  「훑는다」에서 **「훑지 않는다」**로 바뀌었다. 이 도구는 처음부터 `*.md` 만 훑었고,
+  [SR-60]<!--r482523573845--> 은 **한 번도 이행된 적이 없었다**. 경위: [`tag_notation_by_position`](../../../Works/tag_notation_by_position/walkthrough.md).
+
 - **2026-08-22** — **[Phase 20](feature_task/phase_20.md)** — 펜스 판정을 `check_docs` 에서 가져온다.
   🔴 이 도구는 **글자를 고치므로** 펜스를 못 알아보면 그 안에 열쇠를 붙인다(실측 3건).
   경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).

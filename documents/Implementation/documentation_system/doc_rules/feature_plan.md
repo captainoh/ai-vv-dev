@@ -65,6 +65,14 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (3차)** — **[Phase 141](feature_task/phase_141.md)** — 체계 `v8.119`
+  「사슬 문서는 대기열을 가리키지 않는다」. 🔴 **기계 검사를 두지 않았다** — 뜻이라 못 가른다.
+  경위: [`chain_docs_no_queue_pointers`](../../../Works/chain_docs_no_queue_pointers/walkthrough.md).
+
+- **2026-08-22 (2차)** — **[Phase 140](feature_task/phase_140.md)** — 체계 `v8.118`
+  「자리가 형태를 정한다」. 표기를 **개수가 아니라 자리**로 정하고 단독형을 규격에 넣었다.
+  경위: [`tag_notation_by_position`](../../../Works/tag_notation_by_position/walkthrough.md).
+
 - **2026-08-22 (230차)** — **기록 행은 평문을 두고 열쇠만 덧붙인다**([Phase 139](feature_task/phase_139.md) · `v8.116`).
   `v8.115`(접두형)를 하루 만에 대신했다 — 열쇠만 붙이는 쪽이 **표시도 판단도 없다**.
   앞 문서화는 조율형 [`record_row_key`](../../../Works/record_row_key/work_plan.md) 이 갖는다.

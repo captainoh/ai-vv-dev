@@ -19,6 +19,8 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 233 | 2026-08-22 | [사슬 문서가 대기열을 가리키지 않게 했다](completed_211_240/entry_2026-08-22_chain_docs_no_queue_pointers.md) | — |
+| 232 | 2026-08-22 | [표기를 «개수» 가 아니라 «자리» 로 정했다](completed_211_240/entry_2026-08-22_tag_notation_by_position.md) | — |
 | 231 | 2026-08-22 | [펜스 판정을 함수 하나로 모았다](completed_211_240/entry_2026-08-22_fence_mask_unification.md) | — |
 | 230 | 2026-08-22 | [기록 행에 추적 열쇠를 남겼다](completed_211_240/entry_2026-08-22_record_row_key.md) | — |
 | 229 | 2026-08-22 | [접두형을 «살리던» 코드를 이행기로 바꿨다](completed_211_240/entry_2026-08-22_prefix_ref_retirement.md) | — |

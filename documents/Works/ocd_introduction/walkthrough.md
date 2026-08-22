@@ -10,7 +10,7 @@ status: closed
 |------|------|
 | **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
-| **결과** | `OCD` 신설 · [ADR-0009]<!--r379897924270--> · 사슬 꼭대기 이동 · **새 요구 0건** |
+| **결과** | `OCD` 신설 · [ADR-0009](../../Decisions/0009_vv_process_as_collaboration_model.md)<!--r379897924270--> · 사슬 꼭대기 이동 · **새 요구 0건** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 
@@ -21,7 +21,7 @@ status: closed
 | 대상 | 무엇 |
 |---|---|
 | `OCD/OCD.md` | 초안을 서식으로 — 역할 · 시나리오 셋 · 경계 |
-| `Decisions/ADR-0009`[ADR-0009]<!--r379897924270--> | V&V 를 고른 근거 · **버린 대안 넷** |
+| `Decisions/ADR-0009`[ADR-0009](../../Decisions/0009_vv_process_as_collaboration_model.md)<!--r379897924270--> | V&V 를 고른 근거 · **버린 대안 넷** |
 | `SyRS` | 머리글 「상위」 → `OCD` · §0 원천 1행 |
 | `documents/README` | **7곳** — 채택 범위·정본 표·폴더 그림·사슬·용어표 |
 | png | `documents/` → `documents/OCD/` |

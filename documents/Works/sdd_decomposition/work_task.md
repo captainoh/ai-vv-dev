@@ -46,7 +46,7 @@ status_impl: done_verified
 
 | 무엇 | 상태 |
 |---|---|
-| **§12.5 배포 매트릭스의 자산명이 옛 `memory` 다** | ADR-0002[ADR-0002]<!--r783790280724--> 개명(`directives`) **미반영** |
+| **§12.5 배포 매트릭스의 자산명이 옛 `memory` 다** | ADR-0002[ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 개명(`directives`) **미반영** |
 
 - **왜 중요한가**: 계획서가 §12.5 를 **배포 매트릭스의 정본**으로 정했다. 정본이 틀린 채로 두면 안 된다
 - **처리**: 3단계에서 `directives` 로 고친다
@@ -60,7 +60,7 @@ status_impl: done_verified
 | 10.4.2 Antigravity local-skills 등록 | ✅ 조치 완료 — `skills-gemini` copy 분리 |
 | 10.4.3 Claude 플러그인 설치 방식 | ✅ **라이브 확정** 2026-06-22 |
 | 10.4.4 목적 A — Codex TOML 실로드 | ⚠️ **미확정** → 미결 **A** |
-| 10.4.4 목적 B — `~/.agents/skills` 통합 | ✅ **기각** 완료 → ADR-0006[ADR-0006]<!--r473770034705--> 이 받는다 |
+| 10.4.4 목적 B — `~/.agents/skills` 통합 | ✅ **기각** 완료 → ADR-0006[ADR-0006](../../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> 이 받는다 |
 | 10.4.5 Codex `/subagents` 미표시 | **미결 A** |
 | 12.6 잔여 | **미결 B** (나머지는 10.4.4 로 흡수됨) |
 
@@ -92,7 +92,7 @@ status_impl: done_verified
 |---|---|---|
 | §2.4 의 원문자 `④⑤⑥` | **`(4)(5)(6)`** 으로 고쳤다 | [체계 §0.1]<!--r157026667174--> — 옮기는 문서는 갱신형이므로 그대로 옮기면 W2 가 늘어난다 |
 | §12.3.1 절차 A·B·C 상세(약 60행) | **옮기지 않았다** | 기각된 대안의 실험 절차 · 되풀이할 시험이 아니다(§3.6.1). **격리 설계와 결과만** 남겼다 |
-| §10.4.4 목적 A 의 미확정 상태 | **ADR-0005[ADR-0005]<!--r855065486632--> 「결과」로 흡수** | 같은 사안의 **결정과 검증 결과**였다 |
+| §10.4.4 목적 A 의 미확정 상태 | **ADR-0005[ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 「결과」로 흡수** | 같은 사안의 **결정과 검증 결과**였다 |
 
 **판단 1건 — ADR 을 15건이 아니라 4건으로**
 
@@ -110,7 +110,7 @@ status_impl: done_verified
 | §10.1 **Antigravity** (`plugin.json.version` ↔ `installed_version.json`) | `plugin.json` 스캔은 있으나 **`installed_version.json` 없음** | ⚠️ **1줄 보충** ← 이번에 함 |
 | §10.1 **Codex** (에이전트 = **YAML**) | `codex_structure.md:30·40` = **TOML** | **§10.1 이 틀렸다** — 옮기면 오류를 심는다 |
 | §10.1 비교 표 | — | 낡은 값 포함(`TBD(파일럿)`·`YAML`) → **삭제**. 현재값은 §12.5 |
-| §12.2 (심링크 지원 · frontmatter `name`/`description` 만) | `codex_structure.md:57·58` **있다** | **중복 → 삭제**. 설계 정당성 재확인은 **ADR-0005[ADR-0005]<!--r855065486632--> 「근거」가 이미 흡수** |
+| §12.2 (심링크 지원 · frontmatter `name`/`description` 만) | `codex_structure.md:57·58` **있다** | **중복 → 삭제**. 설계 정당성 재확인은 **ADR-0005[ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 「근거」가 이미 흡수** |
 | §12.4 (Antigravity 정적 에이전트 폐기) | — | §12.5 매트릭스가 *"agents — (동적)"* 로 담았다 → **각주로 축약** |
 
 **실제로 한 것**: `Reference/antigravity_structure.md` §⑥ 에 **버전 추적 1행 추가**
@@ -119,7 +119,7 @@ status_impl: done_verified
 
 - §10.1 은 **조사 시점(rev.2) 스냅샷**이다
 - 그 뒤 **파일럿(§10.3)·재조사(§12)** 가 여러 항목을 정정·확정했다
-  - *"에이전트 = YAML"* → **TOML**(ADR-0005[ADR-0005]<!--r855065486632-->)
+  - *"에이전트 = YAML"* → **TOML**(ADR-0005[ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632-->)
   - *"skill-installer 등록 모델일 가능성(미검증)"* → **폴더 존재로 인식** 확인(§10.3-2)
   - *"스킬 버전 TBD(파일럿)"* → 확인 완료
 - **결과**: 옮기면 **정정 전 정보를 Reference 에 심는다.** Reference 는 *"현재 이렇다"* 를 담는 갱신형이다
@@ -129,7 +129,7 @@ status_impl: done_verified
 | 단계 | 바꾼 것 |
 |:---:|---|
 | **3** | §2·§9·§10·§11·§12 를 **링크 + 설계 관점**으로 축약 — **605 → 386행**(63 KB → 37 KB) · 개정 이력 rev.20 |
-| **3** | **§12 매트릭스의 자산명 `memory` → `directives` 정정** — ADR-0002[ADR-0002]<!--r783790280724--> 미반영분이었다 |
+| **3** | **§12 매트릭스의 자산명 `memory` → `directives` 정정** — ADR-0002[ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 미반영분이었다 |
 | **4** | 미결 A·B → `Project_Task` 예정 **12번**(Codex `/subagents` · 사건 트리거) · **13번**(Antigravity `AGENTS.md`) |
 | **5** | `results/2026-06-14.md` **절 참조 노후 배너** · `documents/README.md` 정본 표 **2행 추가**(배포 매트릭스 · 설계 결정) · `adapters/agent_md_to_codex_toml/README.md` 의 **깨진 §10.4 참조 정정** |
 

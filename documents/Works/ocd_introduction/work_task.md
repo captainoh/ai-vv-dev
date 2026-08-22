@@ -23,7 +23,7 @@ status: closed
 | 1 | 판정 — `OCD` 조건 충족 · `MRS` 는 열지 않음 | 🟢 |
 | 2 | png 를 `documents/OCD/` 로 이동 | 🟢 |
 | 3 | `OCD/OCD.md` 서식대로 작성 | 🟢 |
-| 4 | `Decisions/ADR-0009`[ADR-0009]<!--r379897924270--> — V&V 참조 결정 | 🟢 |
+| 4 | `Decisions/ADR-0009`[ADR-0009](../../Decisions/0009_vv_process_as_collaboration_model.md)<!--r379897924270--> — V&V 참조 결정 | 🟢 |
 | 5 | `SyRS` 머리글 「상위」 · §0 원천 | 🟢 |
 | 6 | `documents/README` — **7곳** | 🟢 |
 | 7 | 검사 4종 · `Project_Task` 등재 **92차** | 🟢 |

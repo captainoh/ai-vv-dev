@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Tag 사전 `Tag.md` 생성기 — 문서에 심은 «닻» 을 훑어 별명·번호 사전을 만든다 (체계 §4.3.2).
+"""Tag 사전 `Tag.md` 생성기 — 문서에 심은 «닻» 을 훑어 별명·번호 사전을 만든다 (체계 §4.3.1).
 
 왜 생성기인가
   사전을 손으로 쓰면 닻을 옮기거나 별명을 고칠 때마다 두 곳이 갈라진다(작업 원칙 WP-21).
@@ -11,7 +11,7 @@
   여기서 찾는다. 읽을 때는 검색이면 되고, 쓸 때 이 파일이 창구다.
 
 문서에서 읽는 것
-  파일 참조 `[별명](경로)<!--r번호-->` — 경로는 «파생값» 이다(체계 §4.3.2 · v8.103)
+  파일 참조 `[별명](경로)<!--r번호-->` — 경로는 «파생값» 이다(체계 §4.3.1 · v8.103)
   닻   `[별명]<!--tNNNNNNNNNNNN-->`   접두 t · 12자리 이상 · 하이픈 없음
   참조 `[별명]<!--rNNNNNNNNNNNN-->`   접두 r · 같은 번호
   🔴 코드 펜스 안은 «예시» 라 세지 않는다 — 체계 문서가 자기 규격을 예시로 적는다.
@@ -36,7 +36,7 @@ NL = chr(10)
 CR = chr(13)
 
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
-# 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다(체계 §4.3.2 · v8.103).
+# 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다(체계 §4.3.1 · v8.103).
 #   이름 있는 그룹을 쓴다: 자리로 세면 경로가 끼어들 때 뒤가 밀린다.
 TAG = re.compile(
     # 🔴 별명에 `[` 를 허용하지 않는다 — 허용하면 «바깥» 대괄호부터 잡아
@@ -63,7 +63,7 @@ status: reviewed
 | **진입점** | [문서 지도]({readme}) |
 | **성격** | **생성물** — `gen_tags.py` 가 만든다. 손으로 고치지 않는다(체계 §4.5) |
 
-> **규격은 [체계 §4.3.2]({spec}) 가 갖는다.**
+> **규격은 [체계 §4.3.1]({spec}) 가 갖는다.**
 > 여기는 «어디에 무엇이 있나» 만 비춘다.
 >
 > **읽을 때는 검색이면 된다** — 접두 `t` + 번호로 원문 하나, `r` + 번호로 참조 전부.
@@ -72,7 +72,7 @@ status: reviewed
 > **「절」 칸이 무엇을 가리키는지 말한다** — 파일만으로는 그 안 어디인지 모른다.
 > **「참조」 는 그 번호를 가리키는 곳의 수**다. `0` 이면 아직 아무도 안 쓴다.
 >
-> **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §4.3.2 · `v8.105`).
+> **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §4.3.1 · `v8.105`).
 > 나머지는 기계가 다시 뽑지만 **이 둘은 읽어서 보존한다** — 여기에 적으면 남는다.
 > **「문서명」** 은 참조에 보일 표지다(`04_format.md` → **체계**).
 > **「auto」** 는 별명을 자동으로 만들까다 — 절은 `자동`, 추적 ID 는 `수동`.
@@ -108,7 +108,7 @@ def _section_of(lines: list[str], i: int) -> str:
     return "—"
 
 
-# 닻이 놓일 수 있는 자리 — `documents/` 밖에도 있다(체계 §4.3.2 · `WP` 의 집은 `profiles/`).
+# 닻이 놓일 수 있는 자리 — `documents/` 밖에도 있다(체계 §4.3.1 · `WP` 의 집은 `profiles/`).
 #   🔴 「파일」 열은 «사전 자리 기준» 이라, 밖의 것은 `../` 로 적는다.
 #   🔴 `skills/`·`directives/` 는 넣지 않았다 — 지금 «정의처» 가 없다.
 #      넣으면 참조 수만 늘어 사전이 통째로 바뀐다(그 판단은 실물이 생길 때 한다).
@@ -137,7 +137,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
                         "alias": m["alias"], "num": m["num"],
                         "file": rel,
                         "section": _section_of(lines, i),
-                        # 제목 층 하나에 심으면 «파일 닻» 이다(체계 §4.3.2).
+                        # 제목 층 하나에 심으면 «파일 닻» 이다(체계 §4.3.1).
                         #   절 닻과 «자리» 로 갈린다 — 깊으면 절이다.
                         "is_file": bool(H1.match(line)),
                         "path": m["path"],
@@ -146,7 +146,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     return anchors, refs
 
 
-# 사전 한 행 — 사람이 쓰는 두 열까지 읽는다(체계 §4.3.2 · v8.105).
+# 사전 한 행 — 사람이 쓰는 두 열까지 읽는다(체계 §4.3.1 · v8.105).
 #   `번호` 뒤가 «문서명 · auto» 이고 그 뒤는 기계가 다시 뽑는다.
 DICT_ROW = re.compile(r"\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|")
 # 🔴 «칸 수» 로 옛 판을 가른다 — 5열 사전에서는 3·4번 칸이 「파일·절」이다.
@@ -156,7 +156,7 @@ AUTO_ON, AUTO_OFF = "자동", "수동"
 
 
 def read_dict(base: Path) -> dict:
-    """기존 사전에서 «사람이 쓴 값» 을 읽는다 (체계 §4.3.2 · `DD-DS-08`).
+    """기존 사전에서 «사람이 쓴 값» 을 읽는다 (체계 §4.3.1 · `DD-DS-08`).
 
     🔴 정본은 «최상위» 사전 하나다 — 사전은 여럿일 수 있어(`SR-53`) 각자 두면 갈라진다.
        그래서 위쪽(경로가 짧은 쪽)을 먼저 읽고 `setdefault` 로 덮이지 않게 한다.
@@ -213,7 +213,7 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 문서명 | auto | 파일 | 절 | 참조 |",
             "|---|---|---|---|---|---|--:|"]
-    # 한 표에 두 계열이 든다 — 열이 그대로 대응한다(체계 §4.3.2 · DD-DS-05).
+    # 한 표에 두 계열이 든다 — 열이 그대로 대응한다(체계 §4.3.1 · DD-DS-05).
     #   절 Tag 를 먼저, ID 를 뒤에 둔다. 계열은 `^[A-Z]+-` 로 갈린다.
     items = sorted(anchors, key=lambda x: (x["alias"], x["num"])) + list(ids or [])
     for a in items:
@@ -244,7 +244,7 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
 
 
 def find_dicts(base: Path) -> list[Path]:
-    """사전이 놓인 자리를 «발견» 한다 (체계 §4.3.2 · `SR-53`).
+    """사전이 놓인 자리를 «발견» 한다 (체계 §4.3.1 · `SR-53`).
 
     🔴 목록을 선언하지 않는다 — 사람이 `documents/` 아래 **임의의 자리**에 두면
        그 자리가 대상이 된다. 선언이 아니라 **발견**이 규격이다.
@@ -259,12 +259,12 @@ def find_dicts(base: Path) -> list[Path]:
 
 
 SKILLS = "skills"
-# 동기화 대상 — 판정은 «배포되는가» 다(체계 §4.3.2 · `DD-DS-06`).
+# 동기화 대상 — 판정은 «배포되는가» 다(체계 §4.3.1 · `DD-DS-06`).
 #   배포된 자리에는 사전이 없다. 그래서 표기가 «자기를 설명해야» 한다 —
 #   숨은 번호가 없으면 절이 이사한 뒤 조용히 다른 절을 가리킨다.
 #   🔴 배포된 «사본» 은 대상이 아니다(작업공간 CLAUDE.md 등) — 원본이 따로 있다.
 SYNC_DIRS = (DOCS, SKILLS, "profiles", "directives")
-# 🔴 사람이 붙이는 «제외 표시» — 그 줄 전체를 건너뛴다(체계 §4.3.2).
+# 🔴 사람이 붙이는 «제외 표시» — 그 줄 전체를 건너뛴다(체계 §4.3.1).
 #   규칙을 «가르치는» 문서의 본보기는 가리킴이 아니라 예시다.
 #   🔴 기계가 «뜻» 을 못 가르므로 자동 판별을 만들지 않았다(`DD-DS-06` 기각 대안).
 SKIP_MARK = "<!--tag:skip-->"
@@ -292,11 +292,11 @@ SEC_NO = re.compile(r"^(\d+(?:\.\d+)*)")
 
 
 def make_aliases(anchors: list[dict], dead: list) -> None:
-    """`auto` 가 «자동» 인 행의 별명을 「문서명 + 절」로 만든다 (체계 §4.3.2 · v8.105).
+    """`auto` 가 «자동» 인 행의 별명을 「문서명 + 절」로 만든다 (체계 §4.3.1 · v8.105).
 
     🔴 문서명이 비면 **만들지 않고 알린다** — 없는 이름을 지어내지 않는다.
     🔴 «수동» 은 손대지 않는다 — 추적 ID 가 그것이다.
-    파일 닻은 절 번호가 없으므로 **문서명만** 쓴다(§4.3.2 「파일을 가리킬 때」).
+    파일 닻은 절 번호가 없으므로 **문서명만** 쓴다(§4.3.1 「파일을 가리킬 때」).
     """
     for a in anchors:
         if (a.get("auto") or "") != AUTO_ON:
@@ -361,15 +361,26 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
 
 
 def file_index(anchors: list[dict]) -> dict:
-    """번호 → 파일 경로. **파일 닻**(제목 층 하나)만 담는다 (체계 §4.3.2 · v8.103).
+    """번호 → 그 닻이 «사는 파일». **전 닻**을 담는다 (체계 §4.3.1 · v8.111).
 
-    절 닻은 담지 않는다 — 절을 가리키는 링크는 파일 «안» 자리까지 말해야 하는데
-    그것은 앵커이고, 체계 §4.3.1 이 앵커를 금지한다.
+    🔴 «갱신» 의 사전이다 — 경로가 이미 붙어 있으면 닻 종류를 가리지 않고 다시 채운다.
+       사람이 절 참조에 경로를 붙일 수 있고, 그 경로도 기계가 유지한다(사용자 결정 2026-08-22).
+       종전에는 파일 닻만 담아, 절 닻에 붙은 경로가 «죽은 파일 열쇠» 로 오보됐다.
+    """
+    return {a["num"]: a["file"] for a in anchors}
+
+
+def attach_index(anchors: list[dict]) -> dict:
+    """번호 → 파일 경로. **파일 닻만** 담는다 — «부착» 의 대상이다 (체계 §4.3.1 · v8.111).
+
+    🔴 «자리» 로 가른다 — 제목 층 하나면 파일 닻이다. `Tag.md` 를 읽지 않는다.
+       사전은 생성물이라 읽으면 순환이 되고, 사전이 없는 첫 생성이 성립하지 않는다.
     """
     return {a["num"]: a["file"] for a in anchors if a.get("is_file")}
 
 
-def _relink(line: str, by_file: dict, here: str, dead: list, rel: str) -> list:
+def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
+            by_attach: dict | None = None, attach: bool = False) -> list:
     """한 줄의 «파일 참조» 경로를 사전에서 다시 채운다. 반환은 edits.
 
     표기는 `[별명](경로)<!--r번호-->` 다 — 경로는 링크 «안», 열쇠는 링크 «밖».
@@ -378,8 +389,21 @@ def _relink(line: str, by_file: dict, here: str, dead: list, rel: str) -> list:
     """
     edits = []
     for m in TAG.finditer(line):
-        if m["kind"] != "r" or m["path"] is None:
-            continue                      # 절 참조이거나 닻이다
+        if m["kind"] != "r":
+            continue                      # 닻은 원문이다
+        if m["path"] is None:
+            # 🔴 «부착» — 파일 닻을 가리키는데 경로가 없다 (체계 §4.3.1 · v8.111)
+            #    절 닻이면 붙이지 «않는다» — 사람이 필요할 때만 붙인다.
+            #    배포되는 자산에도 붙이지 않는다(SR-63) — 배포된 자리에서 깨진다.
+            if not attach or not by_attach:
+                continue
+            home = by_attach.get(m["num"])
+            if home is None:
+                continue                  # 절 닻이다
+            new = posixpath.relpath(home, here) if here else home
+            at = m.end("alias") + 1       # 닫는 `]` 바로 뒤
+            edits.append((at, at, f"({new})"))
+            continue
         want = by_file.get(m["num"])
         if want is None:
             what = f"{rel}: 파일 열쇠 {m['num']}"
@@ -416,6 +440,7 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
 def sync_refs(root: Path, by_sec: dict, by_num: dict,
               dry: bool = False,
               by_file: dict | None = None,
+              by_attach: dict | None = None,
               by_alias: dict | None = None,   # 번호 → 별명 (제안·부착에 쓴다)
               infer: bool = False,
               cands: list | None = None) -> tuple[list[str], list[str]]:
@@ -462,11 +487,13 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               if not live[i] or RECORD_ROW.match(line) or SKIP_MARK in line:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
-              # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §4.3.2 · v8.103).
+              # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §4.3.1 · v8.103).
               #   `here` 는 그 «참조하는 파일» 이 놓인 폴더다.
               #   사전이 «비어도» 돈다 — 안 그러면 잘못 걸린 열쇠가 조용히 지나간다.
               here = posixpath.dirname(rel[len(DOCS) + 1:]) if rel.startswith(DOCS + "/") else ""
-              edits += _relink(line, by_file or {}, here, dead, rel)
+              # 🔴 부착은 `documents/` 에서만 돈다 — 배포 자산은 제외다(SR-63)
+              edits += _relink(line, by_file or {}, here, dead, rel,
+                               by_attach, rel.startswith(DOCS + "/"))
               code = _code_spans(line)
               # 🔴 코드 span 안의 «절 번호» 는 고치되 열쇠는 넣지 않는다(v8.96).
               #    표기는 `체계 §3.13.1`[Task양식]<!--r…--> 꼴이다 — 번호는 안, 열쇠는 밖.
@@ -612,10 +639,12 @@ def main() -> int:
     by_sec, by_num = section_index(anchors)
     if a.sync_refs or a.check or a.suggest:
         by_file = file_index(anchors)
+        by_attach = attach_index(anchors)
         cands: list = []
         moved, dead = sync_refs(root, by_sec, by_num,
                                 dry=a.check or a.suggest,
                                 by_file=by_file,
+                                by_attach=by_attach,
                                 by_alias=alias_index(anchors),
                                 infer=a.auto_key, cands=cands)
         if a.suggest:

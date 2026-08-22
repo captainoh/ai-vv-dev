@@ -70,7 +70,7 @@ status: reviewed
 
 - **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계 변경이력](../documentation_system/README.md)
 
-- **2026-07-30** **SDD 분해 완료** — 5종을 가름 · **ADR-0003[ADR-0003]<!--r298886917933-->~0006 신설** · `typed_manifest_design.md` **605 → 386행**(-36%) · 층 분리는 **불필요 판정** → [walkthrough](../Works/sdd_decomposition/walkthrough.md)
+- **2026-07-30** **SDD 분해 완료** — 5종을 가름 · **ADR-0003[ADR-0003](../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933-->~0006 신설** · `typed_manifest_design.md` **605 → 386행**(-36%) · 층 분리는 **불필요 판정** → [walkthrough](../Works/sdd_decomposition/walkthrough.md)
 
 - **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계 변경이력](../documentation_system/README.md)
 

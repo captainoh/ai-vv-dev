@@ -58,7 +58,7 @@ status: closed
 
 ### 4.2 🔴 부착이 **두 자리**였다
 
-[ADR-DS-0010]<!--r915929018096--> 의 교훈(*"값을 목록에 추가하는 것과 그 값이 쓰이는 규격을 갖추는 것은
+[ADR-DS-0010](../../documentation_system/Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096--> 의 교훈(*"값을 목록에 추가하는 것과 그 값이 쓰이는 규격을 갖추는 것은
 다른 일이다"*)을 알고 시작했는데도, **frontmatter 를 고치고 끝낸 줄 알았다.**
 
 `CHANGELOG.md` 머리글 표가 여전히 *"색인은 **누적**"* 이라 적고 있었다 —

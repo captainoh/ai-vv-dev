@@ -58,7 +58,7 @@ Tag 를 붙이는 순간 그 절 번호는 **평문 서술에서 기계 관리 �
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | [체계 §4.3.2]<!--r813540782699-->·§5.2.1 · `v8.86` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| A | [체계 §4.3.1]<!--r813540782699-->·§5.2.1 · `v8.86` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | A | `--sync-refs` · 시험 넷 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | A | `검사 W8` 이 숨은 번호를 세지 않게 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | B | 3,015건 적용 | `documents/**` |

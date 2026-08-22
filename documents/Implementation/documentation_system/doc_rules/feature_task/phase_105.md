@@ -24,7 +24,7 @@ status: reviewed
 ### 왜 검사보다 먼저인가
 
 붉어진 3건(`skill_layer`·`typed_manifest`·`SDD_Top`)을 없애는 가장 빠른 길이 **접두 붙이기**이고,
-그것은 [ADR-DS-0014]<!--r712152315717--> 가 금한 **빈 선언**이다. 검사가 규격 위반을 **권하는** 상태가 된다.
+그것은 [ADR-DS-0014](../../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 가 금한 **빈 선언**이다. 검사가 규격 위반을 **권하는** 상태가 된다.
 
 ### 라벨을 통일하지 않은 근거
 

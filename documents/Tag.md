@@ -11,7 +11,7 @@ status: reviewed
 | **진입점** | [문서 지도](README.md) |
 | **성격** | **생성물** — `gen_tags.py` 가 만든다. 손으로 고치지 않는다(체계 §4.5) |
 
-> **규격은 [체계 §4.3.2](documentation_system/04_format.md) 가 갖는다.**
+> **규격은 [체계 §4.3.1](documentation_system/04_format.md) 가 갖는다.**
 > 여기는 «어디에 무엇이 있나» 만 비춘다.
 >
 > **읽을 때는 검색이면 된다** — 접두 `t` + 번호로 원문 하나, `r` + 번호로 참조 전부.
@@ -20,7 +20,7 @@ status: reviewed
 > **「절」 칸이 무엇을 가리키는지 말한다** — 파일만으로는 그 안 어디인지 모른다.
 > **「참조」 는 그 번호를 가리키는 곳의 수**다. `0` 이면 아직 아무도 안 쓴다.
 >
-> **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §4.3.2 · `v8.105`).
+> **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §4.3.1 · `v8.105`).
 > 나머지는 기계가 다시 뽑지만 **이 둘은 읽어서 보존한다** — 여기에 적으면 남는다.
 > **「문서명」** 은 참조에 보일 표지다(`04_format.md` → **체계**).
 > **「auto」** 는 별명을 자동으로 만들까다 — 절은 `자동`, 추적 ID 는 `수동`.
@@ -86,7 +86,7 @@ status: reviewed
 | DD-RM-02 | `725022693428` |  | 수동 | [03a_hook_doc.md](SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
 | DD-RM-03 | `198367223677` |  | 수동 | [03b_hook_answer.md](SDD/rule_monitoring/03b_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 12 |
 | DD-RM-04 | `782887839036` |  | 수동 | [03c_hook_code.md](SDD/rule_monitoring/03c_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 21 |
-| DD-RM-05 | `442485736559` |  | 수동 | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 2 |
+| DD-RM-05 | `442485736559` |  | 수동 | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 3 |
 | DD-RM-06 | `317732756789` |  | 수동 | [04_relation.md](SDD/rule_monitoring/04_relation.md) | 4.2 신선도 추적 — 이행 (DD-RM-06) | 1 |
 | DD-RM-07 | `297807378910` |  | 수동 | [05_thresholds.md](SDD/rule_monitoring/05_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 0 |
 | DD-RM-08 | `640768083103` |  | 수동 | [07_tests.md](SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — 이행 (DD-RM-08) | 16 |
@@ -97,7 +97,7 @@ status: reviewed
 | DD-RM-13 | `352846170933` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 4 |
 | DD-RM-14 | `566646774720` |  |  | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2.4 상태 검사기 — 코드별 «판정 절차» (DD-RM-1… | 7 |
 | DD-TM-01 | `504749541962` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 10 |
-| DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 7 |
+| DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 8 |
 | DD-TM-03 | `471504244070` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 4 |
 | DD-TM-04 | `633091377038` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13.7 배포본의 닻을 낮춘다 — (DD-TM-04) | 10 |
 | DD-TT-01 | `725539448784` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 0 |
@@ -185,17 +185,18 @@ status: reviewed
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 34 |
 | SR-53 | `500305489772` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 52 |
 | SR-54 | `709669863690` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 29 |
-| SR-55 | `788271081410` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 17 |
+| SR-55 | `788271081410` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 23 |
 | SR-56 | `890533981700` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 18 |
 | SR-57 | `863405538484` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 4 |
 | SR-58 | `415299667129` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 6 |
 | SR-59 | `646308525683` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 10 |
-| SR-60 | `482523573845` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 13 |
+| SR-60 | `482523573845` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 18 |
 | SR-61 | `805214130710` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 24 |
 | SR-62 | `382116142892` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 19 |
-| SR-63 | `268744601819` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 5 |
+| SR-63 | `268744601819` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 15 |
 | SR-64 | `640388215771` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 16 |
 | SR-65 | `285730419664` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 17 |
+| SyRS §1.1 규칙감시 | `867804687927` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 2 |
 | WP-12 | `778184272634` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 29 |
 | WP-13 | `152247525682` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
@@ -205,7 +206,7 @@ status: reviewed
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 347 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 348 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -228,9 +229,11 @@ status: reviewed
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 38 |
 | WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 37 |
 | doc_rules계획 | `836007015662` |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | 문서 체계 — 구현 계획 | 1 |
+| 계획서 §6.3 hook등재 | `218229159571` |  |  | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | 6.3 트랙 B 10단계 — hook `H5` 등재 (202… | 1 |
+| 계획서 §6.7 사각지대 | `727614549535` |  |  | [feature_plan.md](Implementation/rule_monitoring/relation_checkers/feature_plan.md) | 6.7 변경 계약 사각지대 — 분할이 「신설」의 표지를 바꿨… | 2 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 371 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 378 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 39 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 104 |
@@ -260,7 +263,7 @@ status: reviewed
 | 체계 §3.14 | `358220900784` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 48 |
 | 체계 §3.14.1 | `402119987912` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14.1 세 층을 오갈 때 | 11 |
 | 체계 §3.14.2 | `183608548257` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14.2 흡수된 module 이 있을 때 — `modul… | 35 |
-| 체계 §3.15 | `684398677296` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 89 |
+| 체계 §3.15 | `684398677296` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 88 |
 | 체계 §3.2 | `567375572245` | 체계 | 자동 | [03a_chain.md](documentation_system/03a_chain.md) | 3.2 OCD — Operation Concept Descr… | 7 |
 | 체계 §3.3 | `792946692768` | 체계 | 자동 | [03a_chain.md](documentation_system/03a_chain.md) | 3.3 SyRS — System Requirement Spe… | 21 |
 | 체계 §3.3.1 | `153137256415` | 체계 | 자동 | [03a_chain.md](documentation_system/03a_chain.md) | 3.3.1 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 15 |
@@ -278,12 +281,12 @@ status: reviewed
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 77 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 91 |
+| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 92 |
 | 체계 §3.9 | `467818249513` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 체계 §4 | `492945728626` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 31 |
 | 체계 §4.1 | `682374265893` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.1 문서 구조 | 67 |
 | 체계 §4.1.1 | `561244327749` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 56 |
-| 체계 §4.10 | `591963742349` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 24 |
+| 체계 §4.10 | `591963742349` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 26 |
 | 체계 §4.2 | `703342184161` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.2 frontmatter 규격 | 33 |
 | 체계 §4.2.0 | `227778700382` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 39 |
 | 체계 §4.2.1 | `497268568364` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 36 |
@@ -291,15 +294,14 @@ status: reviewed
 | 체계 §4.2.3 | `565838243793` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.2.3 `type` × `status` — 허용 조합 (… | 3 |
 | 체계 §4.2.4 | `105895485722` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 16 |
 | 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 45 |
-| 체계 §4.3 | `578290112078` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.3 SSOT — 한 사실은 한 곳 | 81 |
-| 체계 §4.3.1 | `686728186292` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.3.1 다른 문서의 절을 가리킬 때 — **절마다 한 번… | 25 |
-| 체계 §4.3.2 | `813540782699` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.3.2 절에 «Tag» 를 붙인다 (이 문서 v8.109) | 87 |
+| 체계 §4.3 | `578290112078` | 체계 | 자동 | [04b_reference.md](documentation_system/04b_reference.md) | 4.3 SSOT — 한 사실은 한 곳 | 91 |
+| 체계 §4.3.1 | `813540782699` | 체계 | 자동 | [04b_reference.md](documentation_system/04b_reference.md) | 4.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 93 |
 | 체계 §4.4 | `877926471159` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.4 신선도(staleness) 추적 | 30 |
 | 체계 §4.5 | `486376480671` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5 수치는 손으로 적지 않는다 | 17 |
 | 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
 | 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 46 |
-| 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 127 |
+| 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 129 |
 | 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
 | 체계 §4.7 | `329403770371` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 7 |
 | 체계 §4.7.1 | `674405830696` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 25 |
@@ -311,8 +313,9 @@ status: reviewed
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 90 |
 | 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 17 |
 | 체계 §5.3 | `667619027834` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 74 |
-| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 103 |
+| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 105 |
 | 체계 §6 | `276227597986` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 66 |
 | 체계 §7 | `498434978342` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §7.1 | `510853750960` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 7.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |
 | 체계 §7.2 | `738893163210` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 15 |
+| 체계 링크규칙 | `686728186292` | 체계 | 수동 | [04b_reference.md](documentation_system/04b_reference.md) | 링크는 Tag 의 «경로» 로만 건다 (이 문서 v8.111) | 26 |

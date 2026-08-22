@@ -18,9 +18,9 @@ status: closed
 
 ## A단 — 규격 🟢 (2026-08-18)
 
-- [x] [[ADR-DS-0015]<!--r938984474022-->](../../documentation_system/Decisions/ADR-DS-0015_section_tags.md) —
-      무작위 번호가 [ADR-DS-0014]<!--r712152315717--> 의 기각 근거 둘을 없앤다
-- [x] **[체계 §4.3.2]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
+- [x] [[ADR-DS-0015](../../documentation_system/Decisions/ADR-DS-0015_section_tags.md)<!--r938984474022-->](../../documentation_system/Decisions/ADR-DS-0015_section_tags.md) —
+      무작위 번호가 [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 의 기각 근거 둘을 없앤다
+- [x] **[체계 §4.3.1]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
 - [x] `§4.2.0` 에 **`tag_index`**(`Tag.md`) 한 행
 - [x] 변경로그 `v8.82` · 색인 재생성(`검사 D14`)
 - [x] [`documentation_system` Phase 109](../../Implementation/documentation_system/doc_rules/feature_task/phase_109.md) ·
@@ -86,7 +86,7 @@ markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
   - 시험 3건 추가(`test_gen_tags.py` 13건) · 전체 **455건 통과**
   - 🔴 **표가 5열이 됐다** — `검사 W7` 상한(5)에 정확히 닿는다. 목표는 4다
 
-🔴 **전량 부여하지 않았다**([체계 §4.3.2]<!--r813540782699--> · §0.1). 인용되는 절이 178개이고
+🔴 **전량 부여하지 않았다**([체계 §4.3.1]<!--r813540782699--> · §0.1). 인용되는 절이 178개이고
 상위 50개가 77%를 받지만, **별명은 기계가 못 정한다** — 절마다 사람의 판단이 든다.
 **좁게 시작한다**([체계 §4.5.5]<!--r569348331303-->) — 나머지는 **그 절을 손댈 때** 붙인다.
 

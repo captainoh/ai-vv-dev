@@ -41,7 +41,7 @@ source:
 
 ### 2.1 이미 한 번 기각된 대안이다
 
-[[ADR-DS-0014]<!--r712152315717-->](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) §3.1 이
+[[ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) §3.1 이
 전역 번호를 버렸다. 근거가 둘이었고 **무작위 번호가 둘 다 없앤다.**
 
 | 그때 버린 근거 | Tag 는 |

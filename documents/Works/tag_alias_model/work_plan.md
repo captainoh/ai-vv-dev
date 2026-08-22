@@ -37,7 +37,7 @@ source:
 사람이 손으로 고쳐도 다음 실행이 되돌린다.
 
 **중복 정의 검출이 꺼져 있다.**
-[체계 §4.3.2]<!--r813540782699--> 체계 v8.92 가 ID 에 닻을 심기로 하면서 `scan_ids` 의 입력이 비었고,
+[체계 §4.3.1]<!--r813540782699--> 체계 v8.92 가 ID 에 닻을 심기로 하면서 `scan_ids` 의 입력이 비었고,
 그 결과 `clash` 경고가 **한 번도 뜨지 않는다.**
 
 별명이 「문서명 + 절」을 담게 하면 이 셋이 함께 풀린다 —
@@ -60,7 +60,7 @@ source:
 | 3 | SDD 검토·개정 | 여기(이 폴더) |
 | **4** | **Tag 방식 파일 참조** — 규격 + 도구 | [documentation_system](../../Implementation/documentation_system/doc_rules/feature_task) — **지금 자리**. Phase 5 가 함께 내린다 |
 | **5** | **Unit 둘을 세운다** — `doc_rules` 에 63 내리고 `tag_tool/gen_tags` 로 12 옮긴다 | 여기(이 폴더) |
-| 6 | [체계 §4.3.2]<!--r813540782699--> 규격 · ADR · §5.4 보강 | 여기(이 폴더) |
+| 6 | [체계 §4.3.1]<!--r813540782699--> 규격 · ADR · §5.4 보강 | 여기(이 폴더) |
 | 7 | 사전 왕복 기반 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
 | 8 | 별명 생성기 · 범위 축소 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
 | 9 | ID 기계 제거 · 모드 분리 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
@@ -134,7 +134,7 @@ source:
 | `DD-DS-05` | 추적 ID 정의처는 사전이 푼다 | `SR-54` 를 이행하던 설계다 |
 
 `SR-54` 는 **이미 두 겹으로 낡아 있다** — 본문이 *"닻을 심지 않는다"* 라고 적는데
-[체계 §4.3.2]<!--r813540782699--> 체계 v8.92 가 그 뒤에 닻을 심기로 바꿨다.
+[체계 §4.3.1]<!--r813540782699--> 체계 v8.92 가 그 뒤에 닻을 심기로 바꿨다.
 
 **`DD-DS-05` 를 그냥 지우지 않는다.** 그 항목이 담당하던 **중복 정의 검출**을
 별명 기준으로 되살린다 — 안 그러면 방어가 영구히 사라진다.

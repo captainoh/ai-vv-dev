@@ -2022,7 +2022,7 @@ class DeployTagsTest(unittest.TestCase):
 
 
 class AliasCollisionIsInfoTest(unittest.TestCase):
-    """D15 별명 겹침은 «알림» 이다 — 위반이 아니다 (체계 §4.3.2 · v8.109).
+    """D15 별명 겹침은 «알림» 이다 — 위반이 아니다 (체계 §4.3.1 · v8.109).
 
     🔴 `subtree` 합류로 추적 ID 가 겹치는 것은 «정상 상황» 이다. 가르라고 둔 것이
        숨은 번호이므로 겹침 자체는 결함이 아니다(ADR-DS-0020).

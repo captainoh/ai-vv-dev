@@ -14,7 +14,7 @@ status: closed
 > | **`profiles/memory_policy.md`**(§4.2 ⑥ · Phase 1) | **그대로다.** 실재하는 파일 이름이다 | ✅ |
 > | **자동 메모리** `memory/` 디렉토리 · `MEMORY.md` 인덱스(§2.1 H행) | **그대로다.** Claude 하네스 경로이며 **우리 자산이 아니다** | ✅ |
 >
-> **개명된 것은 «자산» 하나뿐이다.** [ADR-0002]<!--r783790280724--> 가 개명한 이유가 바로
+> **개명된 것은 «자산» 하나뿐이다.** [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 개명한 이유가 바로
 > **한 이름이 두 가지를 가리켜서**였으므로, 여기서 다시 뭉치면 그 목적이 무너진다.
 > 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md) · 두 뜻의 구별: [claude_memory_system](../../Reference/claude_memory_system.md)
 

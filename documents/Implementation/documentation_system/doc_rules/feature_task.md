@@ -90,6 +90,7 @@ status: draft
 | 132 | [짝 문서의 미러 번호를 끊었다 🟢 (2026-08-19)](feature_task/phase_132.md) | 🟢 |
 | 133 | [파일 참조도 Tag 로 가리킨다 🟢 (2026-08-20)](feature_task/phase_133.md) | 🟢 |
 | 134 | [검사 표는 «약속» 만 적는다 (v8.110) 🟢 (2026-08-21)](feature_task/phase_134.md) | 🟢 |
+| 135 | [Tag 경로 규격을 한 절로 모은다 🟢 (2026-08-22)](feature_task/phase_135.md) | 🟢 |
 
 ## 앞으로 — 사건 구동
 

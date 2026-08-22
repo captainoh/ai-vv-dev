@@ -32,7 +32,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 
 | # | 무엇 | 어디 ↔ 어디 | 증거 |
 |:---:|---|---|---|
-| 1 | 재배포 트리거 5항목 | 루트 README ↔ SDD §5.2 | **문자 그대로 동일.** ADR-0002[ADR-0002]<!--r783790280724--> 개명에서 **양쪽을 다 고쳐야 했다** |
+| 1 | 재배포 트리거 5항목 | 루트 README ↔ SDD §5.2 | **문자 그대로 동일.** ADR-0002[ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 개명에서 **양쪽을 다 고쳐야 했다** |
 | 2 | `boundary`(범위 밖) | 루트 README ↔ `SyRS §3` | **이미 어긋났다** — `installLocation` 이 SyRS 에 없다 |
 | 3 | 사전 준비 목록 | HANDOVER §3 ↔ SDD §5.0 | 형태만 다름(확인 명령 ↔ 근거 표) |
 | 4 | 불변식 5항목 | HANDOVER §7 ↔ `CLAUDE.md §1` | **4/5 항목 중복** |
@@ -55,7 +55,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 | frontmatter 규격 | ❌ 없음 | ✅ F1·F2 |
 | `type`↔폴더 | ❌ | ✅ L1 |
 
-> **증거**: ADR-0002[ADR-0002]<!--r783790280724--> 개명에서 루트 README 2곳을 고쳐야 했으나 **검사기는 침묵했다**([체계 §3.12.2]<!--r242670707620--> 인용).
+> **증거**: ADR-0002[ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 개명에서 루트 README 2곳을 고쳐야 했으나 **검사기는 침묵했다**([체계 §3.12.2]<!--r242670707620--> 인용).
 
 ---
 

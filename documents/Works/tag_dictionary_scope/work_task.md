@@ -35,7 +35,7 @@ status: closed
 
 - [x] `documentation_system_design.md` 에 **[DD-DS-04]<!--r422655843319-->** — 배치·범위·상대경로·자족의 한계
 - [x] `SDD_Top` §2 대응표에 **[SR-53]<!--r500305489772-->**
-- [x] **[체계 §4.3.2]<!--r813540782699-->** — 「사전 하나」 전제를 **여럿**으로
+- [x] **[체계 §4.3.1]<!--r813540782699-->** — 「사전 하나」 전제를 **여럿**으로
 - [x] 판 `v8.83` + 변경로그 · 색인 재생성(`검사 D14`)
 - [x] [`documentation_system` Phase 110](../../Implementation/documentation_system/doc_rules/feature_task/phase_110.md) ·
       계획서 10차

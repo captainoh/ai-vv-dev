@@ -25,7 +25,7 @@ source:
 ## 1. 배경 — 규격이 「사전 하나」를 전제한다
 
 [Tag 도입](../tag_identifiers/walkthrough.md)이 세운 규격은 **루트 하나에 사전 하나**를 전제한다.
-[체계 §4.3.2]<!--r813540782699--> 도 `gen_tags.py` 도 그렇다.
+[체계 §4.3.1]<!--r813540782699--> 도 `gen_tags.py` 도 그렇다.
 
 **실물은 그렇지 않다**(사용자 판정 · 2026-08-18).
 
@@ -80,7 +80,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `OCD` [OC-0005]<!--r916435838900--> · `SyRS` [SR-53]<!--r500305489772--> | 여기(이 폴더) |
-| B | `SDD` [DD-DS-04]<!--r422655843319--> · [체계 §4.3.2]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| B | `SDD` [DD-DS-04]<!--r422655843319--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C | `gen_tags` 다중 대상 · 상대경로 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15`·`E3` 확인 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E | 검증 · 마감 | 여기(이 폴더) |

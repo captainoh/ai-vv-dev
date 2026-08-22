@@ -11,8 +11,8 @@ status: closed
 | **변경 대상** | `체계 §4.3.2`(신설) · `§4.2.0` 에 `tag_index` · `ADR-DS-0015`(신설) (`v8.82`) |
 | **계기** | 조율형 [`tag_identifiers`](../../../../Works/tag_identifiers/work_plan.md) — **Phase A** |
 
-- [x] [ADR-DS-0015]<!--r938984474022--> — 무작위 번호가 [ADR-DS-0014]<!--r712152315717--> 의 기각 근거 둘을 없앤다
-- [x] **[체계 §4.3.2]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
+- [x] [ADR-DS-0015](../../../../documentation_system/Decisions/ADR-DS-0015_section_tags.md)<!--r938984474022--> — 무작위 번호가 [ADR-DS-0014](../../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 의 기각 근거 둘을 없앤다
+- [x] **[체계 §4.3.1]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
 - [x] `§4.2.0` 에 **`tag_index`**(`Tag.md`) 한 행
 - [x] 변경로그 `v8.82`(`검사 D14`)
 

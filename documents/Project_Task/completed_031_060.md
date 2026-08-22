@@ -14,9 +14,9 @@ status: reviewed
 
 ---
 
-- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 [ADR-0008]<!--r905988907648--> 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../SDD/rule_monitoring_design.md) §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/feature_task.md)
+- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../SDD/rule_monitoring_design.md) §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (59차)** **[SR-40]<!--r260158705239--> 실전 확인 통과 · [ADR-0008]<!--r905988907648--> 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [[ADR-0008]<!--r905988907648-->](../Decisions/0008_false_positive_layers.md) · [Phase 48](../Implementation/rule_monitoring/hooks/feature_task.md)
+- **2026-08-06 (59차)** **[SR-40]<!--r260158705239--> 실전 확인 통과 · [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [[ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648-->](../Decisions/0008_false_positive_layers.md) · [Phase 48](../Implementation/rule_monitoring/hooks/feature_task.md)
 
 - **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](../SDD/rule_monitoring_design.md) §3.3 · [Phase 47](../Implementation/rule_monitoring/hooks/feature_task.md)
 
@@ -24,7 +24,7 @@ status: reviewed
 
 - **2026-08-06 (56차)** **[SR-40]<!--r260158705239--> 신설 — 문서가 «새로» 생기면 배치·양식을 환기한다** — 「양식」은 hook `H2` 가 이미 잡고 있었고 새것은 **「위치」와 「환기」** 다 · 위치 적합성은 본문을 읽어야 갈린다([SR-28]<!--r760533883870-->) → [`SyRS`](../SyRS/SyRS.md) §1.1 · [`SDD`](../SDD/rule_monitoring_design.md) §3.7 · [Phase 45](../Implementation/rule_monitoring/hooks/feature_task.md)
 
-- **2026-08-06 (55차)** **「갱신 내용」 구역 폐지 · 계획서 §1~§3 을 [ADR-0007]<!--r878035809022--> 로**(v8.22) — 그 구역은 **[체계 §4.1]<!--r682374265893--> 구조에 없는 자리**였고 담기던 것이 **진척서와 두 벌**이었다(뒤로 옮기면 두 벌이 남는다) · 🔴 **v8.21 판정 정정** — `SyRS` §0 에 *"원천을 `Decisions/` 로 옮긴"* 선례가 **두 줄 위에** 있었다 · 연쇄 둘(`SDD` §6 · `SyRS` §0)을 함께 고쳤다 · 계획서 **762 → 347줄(−54%)** → [로그](../documentation_system/Changelog/change_log_2026-08-06_v8.22_drop_update_section.md)
+- **2026-08-06 (55차)** **「갱신 내용」 구역 폐지 · 계획서 §1~§3 을 [ADR-0007](../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> 로**(v8.22) — 그 구역은 **[체계 §4.1]<!--r682374265893--> 구조에 없는 자리**였고 담기던 것이 **진척서와 두 벌**이었다(뒤로 옮기면 두 벌이 남는다) · 🔴 **v8.21 판정 정정** — `SyRS` §0 에 *"원천을 `Decisions/` 로 옮긴"* 선례가 **두 줄 위에** 있었다 · 연쇄 둘(`SDD` §6 · `SyRS` §0)을 함께 고쳤다 · 계획서 **762 → 347줄(−54%)** → [로그](../documentation_system/Changelog/change_log_2026-08-06_v8.22_drop_update_section.md)
 
 - **2026-08-06 (54차)** **계획서 본문에 과거를 남기지 않는다 — v8.20 을 좁혔다**(v8.21) — 사용자 지적: *"과거의 오류 때문에 규칙에 예외를 두지 않는다 · 필요하면 git 으로 본다"* · 🔴 **그러나 조사에서 `SyRS` §0 이 계획서 §1~§3 을 「요구의 원천」으로 등재하고 있었다**([체계 §3.3]<!--r792946692768-->) · 그래서 **§4(61줄)만 지우고 §1·§3 은 남겼다** · 박제 정의를 「착수 시점 구역」→ **「`SyRS` 원천인 절」**로 좁혀 검증 가능하게 · [체계 §3.5]<!--r942332757555--> 신설(본문·진척·변경이력·git 넷이 각자의 몫) → [로그](../documentation_system/Changelog/change_log_2026-08-06_v8.21_no_past_in_plan_body.md)
 
@@ -44,7 +44,7 @@ status: reviewed
 
 - **2026-08-05 (46차)** **「폴더가 된 문서」 구조를 규격으로 세웠다**(v8.9) — [체계 §4.1]<!--r682374265893--> 예외는 *"해도 된다"* 까지였고 **어떻게는 관행뿐**이었다 · **[체계 §4.1.1]<!--r561244327749--> 신설**(구성·색인↔로그·근거 연결) · 🔴 **로그 「대상」 행은 빠져도 경보가 없다** · ADR 파일명 규격 충돌 해소 · 링크 12건 중 4건 → [로그](../documentation_system/Changelog/change_log_2026-08-05_v8.9_foldered_doc_spec.md)
 
-- **2026-08-05 (45차)** **[체계 §3]<!--r854400251458-->·§4 의 근거를 `Decisions/` 로 뽑았다**(v8.8) — 체계 v8.0 이 경계 판단 탓에 남긴 것 · 🔴 **인용구 297줄이 곧 근거는 아니었다**(규격 단서가 섞였다) · 기준 셋으로 **ADR 5건**([ADR-DS-0004]<!--r919292620716-->~`0008`) · 순감 55줄 · **절 번호 무변경** → [로그](../documentation_system/Changelog/change_log_2026-08-05_v8.8_extract_rationale_sections_3_4.md)
+- **2026-08-05 (45차)** **[체계 §3]<!--r854400251458-->·§4 의 근거를 `Decisions/` 로 뽑았다**(v8.8) — 체계 v8.0 이 경계 판단 탓에 남긴 것 · 🔴 **인용구 297줄이 곧 근거는 아니었다**(규격 단서가 섞였다) · 기준 셋으로 **ADR 5건**([ADR-DS-0004](../documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md)<!--r919292620716-->~`0008`) · 순감 55줄 · **절 번호 무변경** → [로그](../documentation_system/Changelog/change_log_2026-08-05_v8.8_extract_rationale_sections_3_4.md)
 
 - **2026-08-05 (44차)** **정합성 감사 4건 정정**(v8.7) — 세 축으로 대조 · 🔴 **[체계 §4.1]<!--r682374265893--> 자기모순**(분리 금지인데 체계가 분리)을 **폴더 조건**으로 해소 · `documents/README.md` **4곳**(「제외: Implementation」·판 번호) · 진입점 판 번호·**빈 링크** · `bak-split` 삭제 → [로그](../documentation_system/Changelog/change_log_2026-08-05_v8.7_consistency_audit_fixes.md)
 

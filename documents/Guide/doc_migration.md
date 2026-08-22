@@ -28,7 +28,7 @@ source:
 |---|---|---|
 | [`normalize_frontmatter.py`](../../scripts/normalize_frontmatter.py) | 한글 키 → 규격 필드 · 변경이력 **말미**로 이동 · `type` 폴더 유도 | **없다** — 체계가 정한 규격뿐 |
 | [`relink_docs.py`](../../scripts/relink_docs.py) | 저장소 전체의 경로 참조 갱신 | **대응표**(`--map`) |
-| [`check_docs.py`](../../scripts/check_docs.py) | 검증 — 검사 코드는 [[체계 §4.6]<!--r111260224460-->](../documentation_system/04a_checks.md) 이 갖는다 | 없다 |
+| [`check_docs.py`](../../scripts/check_docs.py) | 검증 — 검사 코드는 [체계 §4.6](../documentation_system/04a_checks.md)<!--r111260224460--> 이 갖는다 | 없다 |
 
 ---
 

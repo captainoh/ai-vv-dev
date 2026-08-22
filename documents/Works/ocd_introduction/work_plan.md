@@ -49,7 +49,7 @@ status: closed
 | 사람↔AI 역할 분담 | `OCD` §1 역할 |
 | 업무 과정 그림 | `OCD` §2 시나리오 |
 | 여러 프로젝트·장치 | `OCD` §3 경계 |
-| **V&V Process 참조** | **`Decisions/ADR-0009`[ADR-0009]<!--r379897924270-->** |
+| **V&V Process 참조** | **`Decisions/ADR-0009`[ADR-0009](../../Decisions/0009_vv_process_as_collaboration_model.md)<!--r379897924270-->** |
 | Monitoring tool 필요 | **이미 있다** — [SR-30]<!--r880583194675-->~[SR-41]<!--r659844952337--> |
 | 문서 체계 제공 | **이미 있다** — [SR-50]<!--r685513327852--> |
 

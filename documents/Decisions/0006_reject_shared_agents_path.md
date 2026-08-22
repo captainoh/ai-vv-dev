@@ -53,7 +53,7 @@ relates: [SR-02]
 
 - `pilot-agent` 를 **일반 배포 경로에 두지 않고** `~/.agents/skills` 에만 배치했다
 - **왜**: 인식되면 출처가 `.agents` 로 **확정된다.** 일반 경로에도 있으면 어느 쪽에서 읽혔는지 분간할 수 없다
-- Antigravity 가 symlink 를 미추적하므로(ADR-0004[ADR-0004]<!--r230222463273--> 관련) **실폴더 copy** 로 배치해 symlink 변수를 제거했다
+- Antigravity 가 symlink 를 미추적하므로(ADR-0004[ADR-0004](0004_external_review_response.md)<!--r230222463273--> 관련) **실폴더 copy** 로 배치해 symlink 변수를 제거했다
 
 **결과**
 

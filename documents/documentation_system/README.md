@@ -78,6 +78,7 @@ documents/
     ├─ 03b_non_chain.md      체계 §3.8~3.15   사슬 밖 — 작업 · 상시 · task 3층
     ├─ 04_format.md          체계 §4   공통 형식 · frontmatter · 링크
     ├─ 04a_checks.md         체계 §4.6 서식 검사 — 검사 코드 전수
+    ├─ 04b_reference.md      체계 §4.3 가리킴 — SSOT · Tag
     ├─ 05_lifecycle.md       체계 §5   수명주기
     ├─ 06_traceability.md    체계 §6·§7 추적성 · 공존
     ├─ 10_adoption.md        체계 §10·§11 도입 · 발췌
@@ -108,11 +109,12 @@ documents/
 | §3.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`03b_non_chain.md`](03b_non_chain.md) |
 | §3 짝 | 각 문서의 **작성예시** | [`templates.md`](templates.md) |
 | §4 | frontmatter · 서식 · 링크 | [`04_format.md`](04_format.md) |
+| §4.3 | **가리킴 — SSOT · Tag** | [`04b_reference.md`](04b_reference.md) |
 | §4.6 | **서식 검사 — 검사 코드 전수** | [`04a_checks.md`](04a_checks.md) |
 | §5 | 수명주기(갱신·누적·박제) | [`05_lifecycle.md`](05_lifecycle.md) |
 | §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`06_traceability.md`](06_traceability.md) |
 | §8 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md) |
-| §9 | 파생 요약층(wiki) 기각 | [[ADR-DS-0001]<!--r378432267566-->](Decisions/ADR-DS-0001_reject_summary_layer.md) |
+| §9 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](Decisions/ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> |
 | §10 · §11 | 도입 절차 · 자동 로드 발췌 | [`10_adoption.md`](10_adoption.md) |
 | 부록 A | 이 작업공간 적용 사례 | [`99_appendix_a.md`](99_appendix_a.md) |
 

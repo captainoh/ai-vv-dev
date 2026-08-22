@@ -28,7 +28,7 @@ status: closed
 ## Phase A — 규칙 · 근거 · 양식 🟢 (2026-08-14)
 
 - [x] A1 활성 파일 갈래 셋 · A2 승격 의무 — [체계 §1.4]<!--r531007037728-->
-- [x] A3 쓰기 격리 근거 — [ADR-DS-0011]<!--r775665494132--> 덧붙임. **본문 삭제 0** 으로 확인
+- [x] A3 쓰기 격리 근거 — [ADR-DS-0011](../../documentation_system/Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> 덧붙임. **본문 삭제 0** 으로 확인
 - [x] A4 작성예시 5절 — `templates.md`
 - [x] 체계 `v8.47` · 변경 로그 · 색인 재생성
 

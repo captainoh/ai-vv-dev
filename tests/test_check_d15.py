@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""`검사 D15` — Tag 표기와 참조 무결성 (체계 §4.3.2).
+"""`검사 D15` — Tag 표기와 참조 무결성 (체계 §4.3.1).
 
 🔴 «심은 결함» 으로 잰다. 안 걸리는 것을 확인해야 검사가 산다 —
    정상 표기가 조용한지도 함께 본다(대조군).
@@ -102,7 +102,7 @@ def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
 
 
 def test_anchor_in_profiles_is_seen(tmp_path: Path) -> None:
-    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.2 · v8.92).
+    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.1 · v8.92).
 
     여기 넣지 않으면 그 ID 를 가리키는 참조 **전량**이 「닻이 없다」로 보고된다.
     """
@@ -132,3 +132,42 @@ def test_reference_without_any_anchor_still_reported(tmp_path: Path) -> None:
 
     assert any("닻이 없다" in f.message for f in found), [f.message for f in found]
 
+
+
+# ── 자리 판정 — 링크와 Tag 가 겹치는 자리 (체계 §4.3.1 · v8.111) ──────────
+
+
+def test_tag_inside_link_text_is_caught(tmp_path: Path) -> None:
+    """심은 결함 — 링크의 «표시 글자» 안에 Tag 가 들었다."""
+    body = ("## 절 [구성]<!--t478213905566-->\n\n"
+            "규격은 [[구성]<!--r478213905566-->](b.md) 가 갖는다\n")
+    out = _codes(tmp_path, body)
+    assert any("표시 글자" in f.message for f in out)
+
+
+def test_tag_and_link_on_same_line_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 한 줄에 «따로» 있는 표기와 링크는 잡지 않는다.
+
+    🔴 평평한 중첩 패턴으로 재면 이 자리가 오탐이 된다(2026-08-21 실측).
+    """
+    body = ("## 절 [구성]<!--t478213905566-->\n\n"
+            "[구성]<!--r478213905566--> 를 보라. 자세한 것은 [문서](b.md) 다\n")
+    assert _codes(tmp_path, body) == []
+
+
+def test_link_only_section_ref_is_caught(tmp_path: Path) -> None:
+    """심은 결함 — 열쇠 없이 링크로만 절을 가리킨다."""
+    out = _codes(tmp_path, "규격은 [체계 §4.6](b.md) 가 갖는다\n")
+    assert any("열쇠 없이" in f.message for f in out)
+
+
+def test_link_with_key_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 경로가 붙어도 열쇠가 있으면 정상이다."""
+    body = ("## 절 [구성]<!--t478213905566-->\n\n"
+            "규격은 [구성](b.md)<!--r478213905566--> 가 갖는다\n")
+    assert _codes(tmp_path, body) == []
+
+
+def test_marker_outside_dictionary_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 표지 사전 «밖» 대상은 링크만 써도 된다(닻을 못 심는다)."""
+    assert _codes(tmp_path, "절차는 [doc-work](../skills/doc-work/SKILL.md) §2.7 이다\n") == []

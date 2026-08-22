@@ -51,7 +51,7 @@ status: reviewed
 
 `implements`·`verifies` 를 머리글 표로 옮기자는 안(예정 60)을 **옮기지 않는다**로 닫았다.
 Obsidian 그래프의 노드는 **파일**이라 문서 «안» 의 항목을 옮겨도 간선이 생기지 않는다.
-[ADR-DS-0013]<!--r222376063645--> 과 같은 축·같은 결론이라 새 ADR 을 만들지 않았다.
+[ADR-DS-0013](../Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645--> 과 같은 축·같은 결론이라 새 ADR 을 만들지 않았다.
 
 경위: [183차](../../Project_Task/completed_181_210.md) · [184차](../../Project_Task/completed_181_210.md)
 

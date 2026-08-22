@@ -57,7 +57,7 @@ status: reviewed
 | 6 | **`CHANGELOG.md`** | 🟢 **실제로 부착했다** |
 
 **6번을 빼먹지 않았다.** v7.12 의 `closed` 가 정의만 되고 **사용 0건**으로 남아
-오탐 35%를 냈던 것이 [ADR-DS-0010]<!--r915929018096--> 의 세 사례 중 하나다.
+오탐 35%를 냈던 것이 [ADR-DS-0010](../Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096--> 의 세 사례 중 하나다.
 
 > **생성기는 고치지 않았다** — `gen_changelog_index.py` 는 **머리글을 보존하고 표만**
 > 다시 만든다. frontmatter 를 건드리지 않으므로 부착이 덮이지 않는다.

@@ -42,7 +42,7 @@ status: closed
 | 루트 `README.md` | *"두 가지 기능"* · 「옮기지 않는 것」 |
 | `documentation_system/README.md` | 목적 · 적용 대상 · **원 초안은 사용자 작성** |
 | `documentation_system/01_scope.md` | 왜 생애주기 축인가 · 적용 범위 |
-| `Decisions/ADR-DS-0003`[ADR-DS-0003]<!--r653901354896--> | 도구형도 `SyRS`·`SDD` 를 연다 — 조건 셋 |
+| `Decisions/ADR-DS-0003`[ADR-DS-0003](../../documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> | 도구형도 `SyRS`·`SDD` 를 연다 — 조건 셋 |
 | `Guide/doc_migration.md` | 다른 프로젝트에 적용하는 절차 |
 | `SyRS §0` | **언급 0건** — 부재가 증거 |
 | `Project_Task` 예정 7 | 마이그레이션 대상 |
@@ -100,7 +100,7 @@ status: closed
 
 | 무엇 | 왜 |
 |---|---|
-| `SDD` 신설 | [ADR-DS-0003]<!--r653901354896--> 조건 3 은 **설계를 만들 때** 발동한다. 역방향은 아니다 |
+| `SDD` 신설 | [ADR-DS-0003](../../documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> 조건 3 은 **설계를 만들 때** 발동한다. 역방향은 아니다 |
 | 「추가 결정」 실측 | 검증 자체는 별건이다 — 예정으로 올린다 |
 | 예정 29 `SDD_Top` | 이 작업이 Unit 을 만들지 않으므로 영향 없음 |
 

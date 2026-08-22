@@ -54,7 +54,7 @@ status: reviewed
 
 - **2026-08-14 (131차)** **붙이자마자 39건이 붉었다** — `check_all` **7단계**(작업공간 축) · 이 단계만 root 가 작업공간(`find_workspace`) · 🔴 **`done/` 은 검사에서 뺐다**(옮기면 링크가 깨지는 것이 필연 · `E3` 39 → 3) · 기준선 18건 · 예정 8 트리거에 **관측 방법** → [경위](../Implementation/rule_monitoring/doc_checker/feature_task/phase_76.md)
 
-- **2026-08-14 (130차)** **섞이는 것은 원인이 아니라 결과였다** — handoff 규칙 공백 넷 중 셋을 메웠다: [체계 §1.4]<!--r531007037728--> **승격 의무**·활성 파일 갈래 · `templates.md` 작성예시 · `H4` 「새로 썼나」 · `H1` 14일 알림(실물 31일·15일) · [ADR-DS-0011]<!--r775665494132--> §1.1 **쓰기 격리** 덧붙임 → [경위](../Works/handoff_rule_gaps/walkthrough.md)
+- **2026-08-14 (130차)** **섞이는 것은 원인이 아니라 결과였다** — handoff 규칙 공백 넷 중 셋을 메웠다: [체계 §1.4]<!--r531007037728--> **승격 의무**·활성 파일 갈래 · `templates.md` 작성예시 · `H4` 「새로 썼나」 · `H1` 14일 알림(실물 31일·15일) · [ADR-DS-0011](../documentation_system/Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §1.1 **쓰기 격리** 덧붙임 → [경위](../Works/handoff_rule_gaps/walkthrough.md)
 
 - **2026-08-14 (129차)** **이름이 없으면 매번 처음부터 진단한다** — 「부분 신선」 신설: `doc-work` §2.7 을 **근거 diff 를 먼저**로 · `SDD` §4.2 · `Guide` §4.9 · 🔴 **사다리 4단은 만들지 않는다**([SR-28]<!--r760533883870-->) · 마감 중 `STALE` 4건에 그 규칙을 적용해 **1건만 실제 결함** → [경위](../Works/partial_freshness/walkthrough.md)
 

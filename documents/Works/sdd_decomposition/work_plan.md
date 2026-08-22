@@ -34,7 +34,7 @@ source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_des
 
 | 위치 | 상태 |
 |---|---|
-| SDD §10.3 *"확정된 배포 매트릭스 (파일럿 반영)"* | **이미 틀렸다** — 자산명이 옛 `memory` 다(ADR-0002[ADR-0002]<!--r783790280724--> 개명 반영 안 됨) |
+| SDD §10.3 *"확정된 배포 매트릭스 (파일럿 반영)"* | **이미 틀렸다** — 자산명이 옛 `memory` 다(ADR-0002[ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 개명 반영 안 됨) |
 | SDD §12.5 *"갱신된 배포 매트릭스(요약)"* | — |
 | `results/2026-06-14.md` §0.4 *"최종 배포 매트릭스(실구동 확정)"* · §2.2 | **최종본** |
 
@@ -203,7 +203,7 @@ source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_des
   §11 은 `Analysis` 가 아니라 **ADR**, §10.3·§10.4 는 옮길 것이 아니라 **이미 대체된 낡은 기록**,
   §12 는 대부분 **ADR** 이었다.
   **6번째 중복**(배포 매트릭스 3곳)도 함께 찾았고, 그중 SDD §10.3 의 것은 **이미 틀려 있었다**
-  (자산명이 옛 `memory` — ADR-0002[ADR-0002]<!--r783790280724--> 개명 미반영).
+  (자산명이 옛 `memory` — ADR-0002[ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 개명 미반영).
   이것이 *"목적지가 이미 있는지 먼저 확인한다"* 를 0단계로 둔 이유다.
 
 ---

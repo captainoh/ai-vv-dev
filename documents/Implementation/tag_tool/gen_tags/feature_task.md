@@ -39,6 +39,7 @@ status: draft
 | 13 | [사전이 «사람이 정하는 값» 을 담는다 🟢 (2026-08-20)](feature_task/phase_13.md) | 🟢 |
 | 14 | [별명이 「문서명 + 절」이 된다 🟢 (2026-08-20)](feature_task/phase_14.md) | 🟢 |
 | 15 | [추적 ID 기계를 지우고 추론을 모드로 뺐다 🟢 (2026-08-20)](feature_task/phase_15.md) | 🟢 |
+| 16 | [경로를 «부착» 과 «갱신» 두 축으로 가른다 🟢 (2026-08-22)](feature_task/phase_16.md) | 🟢 |
 
 ## Phase 목록
 

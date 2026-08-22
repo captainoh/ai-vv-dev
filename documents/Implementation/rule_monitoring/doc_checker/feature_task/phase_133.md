@@ -24,7 +24,7 @@ implements: [DD-RM-12]
 
 ### 축을 «여는» 것이 아니다
 
-[ADR-0019]<!--r604719238551--> 가 정한 대로 **넓어지는 것은 이 검사뿐**이다.
+[ADR-0019](../../../../Decisions/0019_widen_d15_not_the_axis.md)<!--r604719238551--> 가 정한 대로 **넓어지는 것은 이 검사뿐**이다.
 `F1`·`R1`·`W9` 는 그대로 `documents/` 만 본다 — `profiles/` 는 배포되는 조각이라
 frontmatter 규격이 맞지 않고, 그 판단은 [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md) 가 이미 내렸다.
 

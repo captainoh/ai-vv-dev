@@ -36,7 +36,7 @@ status: reviewed
 | 자리 | **절 제목 끝** — 표에만 두면 절과 표가 갈라진다 |
 | 부여 | **가리켜지는 항목만**(사건 트리거) — 전수는 낡는다 |
 
-**버린 대안 둘**(전역 `DD-NN` · 절마다 전수 부여)은 [[ADR-DS-0014]<!--r712152315717-->](../Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다.
+**버린 대안 둘**(전역 `DD-NN` · 절마다 전수 부여)은 [[ADR-DS-0014](../Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->](../Decisions/ADR-DS-0014_design_item_ids.md) 가 갖는다.
 
 ## 3. 실물 — ID 10개 · 계획서 5건
 

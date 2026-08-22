@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""`gen_tags.py` — Tag 사전이 실물을 그대로 비추는가 (체계 §4.3.2).
+"""`gen_tags.py` — Tag 사전이 실물을 그대로 비추는가 (체계 §4.3.1).
 
 🔴 재는 것은 «표가 예쁜가» 가 아니라 **무엇을 세고 무엇을 안 세는가** 다.
    코드 펜스 안 예시를 세면 체계 문서가 자기 규격을 적을 때마다 사전이 오염된다.
@@ -314,7 +314,7 @@ def test_documents_are_synced_too(tmp_path: Path) -> None:
 
 
 def test_profiles_and_directives_are_synced(tmp_path: Path) -> None:
-    """🔴 배포되는 자리는 전부 대상이다 — 그 자리에는 사전이 없다(체계 §4.3.2 · `DD-DS-06`).
+    """🔴 배포되는 자리는 전부 대상이다 — 그 자리에는 사전이 없다(체계 §4.3.1 · `DD-DS-06`).
 
     `skills/` 만 대상이던 시절 `profiles/`·`directives/` 가 «같은 조건인데» 빠져 있었다.
     이 시험이 없으면 대상 목록이 조용히 줄어도 아무도 모른다.
@@ -337,7 +337,7 @@ def test_profiles_and_directives_are_synced(tmp_path: Path) -> None:
 
 
 def test_skip_mark_leaves_the_line_alone(tmp_path: Path) -> None:
-    """🔴 «예시» 는 가리킴이 아니다 — 사람이 붙인 제외 표시를 도구가 지킨다(체계 §4.3.2).
+    """🔴 «예시» 는 가리킴이 아니다 — 사람이 붙인 제외 표시를 도구가 지킨다(체계 §4.3.1).
 
     규칙을 «가르치는» 문서의 본보기에 열쇠가 붙으면 그 예시가 규격과 어긋난다.
     실제로 `v8.91` 을 쓰는 동안 그 일이 났다(2026-08-19).
@@ -369,7 +369,7 @@ def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
 
 
 def test_anchors_outside_documents_are_collected(tmp_path: Path) -> None:
-    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.2 · v8.92).
+    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.1 · v8.92).
 
     이 시험이 없으면 범위가 조용히 좁아져도 «사전이 비었을 뿐» 로 보인다.
     """
@@ -412,7 +412,7 @@ def test_section_number_inside_code_span_is_updated(tmp_path: Path) -> None:
     assert "`체계 §9.9`[구성]<!--r478213905566-->" in out, out
     assert "<!--" not in out.split("`")[1], out      # span «안» 에는 주석이 없다
 
-# ── 파일 참조 — 경로가 «파생값» 이다 (체계 §4.3.2 · v8.103) ──────────────
+# ── 파일 참조 — 경로가 «파생값» 이다 (체계 §4.3.1 · v8.103) ──────────────
 
 FILE_ANCHOR = "[tag_tool_design]<!--t700000000001-->"
 FILE_REF = "<!--r700000000001-->"
@@ -445,16 +445,34 @@ def test_moving_the_file_does_not_touch_the_referrer(tmp_path: Path) -> None:
     assert "(../../SDD/sub/tool.md)" in got
 
 
-def test_section_anchor_is_not_a_file_anchor(tmp_path: Path) -> None:
-    """제목 층이 깊으면 절 닻이다 — 파일 색인에 들어가지 않는다."""
+def test_section_anchor_path_is_kept_and_refreshed(tmp_path: Path) -> None:
+    """절 닻을 가리켜도 «붙어 있는» 경로는 유지·갱신한다 (체계 §4.3.1 · v8.111).
+
+    사람이 필요할 때 절 참조에 경로를 붙일 수 있고, 그 경로도 기계가 맡는다.
+    종전에는 파일 닻만 사전에 담아 이 자리가 «죽은 파일 열쇠» 로 오보됐다.
+    """
     root = _repo(tmp_path, {
         "SDD/tool.md": f"# 도구{NL}{NL}## 2.1 안쪽 {FILE_ANCHOR}{NL}",
         "Works/x/plan.md": f"# 계획{NL}{NL}[tag_tool_design](../../WRONG.md){FILE_REF}{NL}",
     })
     r = _run(root, "--sync-refs")
     got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
-    assert "WRONG" in got, "절 닻으로 경로를 고치면 안 된다"
-    assert "파일 열쇠" in (r.stdout + r.stderr)
+    assert "(../../SDD/tool.md)" in got, "절 닻이어도 경로를 맞춰야 한다"
+    assert "파일 열쇠" not in (r.stdout + r.stderr)
+
+
+def test_attach_only_for_file_anchor(tmp_path: Path) -> None:
+    """경로가 «없는» 참조에는 파일 닻일 때만 붙인다 (체계 §4.3.1 · v8.111)."""
+    root = _repo(tmp_path, {
+        "SDD/tool.md": f"# 도구 {FILE_ANCHOR}{NL}",
+        "SDD/spec.md": f"# 규격{NL}{NL}## 2.1 안쪽 {ANCHOR}{NL}",
+        "Works/x/plan.md": (f"# 계획{NL}{NL}[tag_tool_design]{FILE_REF}{NL}{NL}"
+                            f"{REF}{NL}"),
+    })
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
+    assert f"[tag_tool_design](../../SDD/tool.md){FILE_REF}" in got, "파일 닻엔 붙는다"
+    assert "[구성](" not in got, "절 닻엔 붙이지 않는다"
 
 
 def test_path_rewrite_is_idempotent(tmp_path: Path) -> None:
@@ -481,7 +499,7 @@ def test_plain_section_reference_still_works(tmp_path: Path) -> None:
     got = (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
     assert f"체계 §3.7{REF}" in got
 
-# ── 사전의 «사람 입력» 두 열 (체계 §4.3.2 · v8.105) ────────────────────
+# ── 사전의 «사람 입력» 두 열 (체계 §4.3.1 · v8.105) ────────────────────
 
 def _row_of(path: Path, alias: str) -> list[str]:
     import re
@@ -549,7 +567,7 @@ def test_old_five_column_dictionary_is_not_misread(tmp_path: Path) -> None:
     assert cells[3] == "", f"절 열을 auto 로 읽었다: {cells[3]!r}"
     assert "](" in cells[4], "파일 열이 제자리에 없다"
 
-# ── 별명 생성기 (체계 §4.3.2 · v8.105 · DD-DS-09) ──────────────────────
+# ── 별명 생성기 (체계 §4.3.1 · v8.105 · DD-DS-09) ──────────────────────
 
 def _set_human(root: Path, alias: str, doc: str, auto: str) -> None:
     d = _dict_of(root)

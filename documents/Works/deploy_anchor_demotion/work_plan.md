@@ -20,7 +20,7 @@ status: closed
 
 ## 1. 배경·목적
 
-[체계 §4.3.2]<!--r813540782699--> 는 *"접두 `t` + 번호 = **원문 한 곳**"* 을 약속한다.
+[체계 §4.3.1]<!--r813540782699--> 는 *"접두 `t` + 번호 = **원문 한 곳**"* 을 약속한다.
 그런데 `install/bootstrap_profile.ps1` 이 [`CLAUDE.template.md`](../../../profiles/workspace/CLAUDE.template.md)
 를 마커 구간에 통째로 주입하면서 **닻까지 함께 실어 나른다.**
 
@@ -98,7 +98,7 @@ status: closed
 | P2 | `SyRS` — `SR-61` 신설 | 여기(이 폴더) |
 | P3 | `SDD` — 항목 셋 | 여기(이 폴더) |
 | P4 | 🚧 **설계 검증 게이트** | 여기(이 폴더) |
-| P5 | 규격 — [체계 §4.3.2]<!--r813540782699--> + 변경로그 | 여기(이 폴더) |
+| P5 | 규격 — [체계 §4.3.1]<!--r813540782699--> + 변경로그 | 여기(이 폴더) |
 | P6 | Implementation 문서 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_plan.md) · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md) |
 | P7 | 구현 (A) 배포기 | [`profile_bootstrap` Phase 06](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_06.md) |
 | P8 | 구현 (B) 검사기 | [`doc_checker` Phase 131](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_131.md) |

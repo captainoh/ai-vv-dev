@@ -94,7 +94,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `SyRS` [SR-54]<!--r709669863690--> | 여기(이 폴더) |
-| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §4.3.2]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
 | C | `gen_tags` — 정의처 넷 · ID 참조 세기 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
 | D | `검사 D15` 가 ID 행을 어떻게 보나 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
 | E | 체계 절 Tag **97개** 부여 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |

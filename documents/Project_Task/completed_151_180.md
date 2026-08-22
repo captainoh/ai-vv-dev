@@ -13,7 +13,7 @@ status: reviewed
 
 ---
 
-- **2026-08-17 (180차)** **설계 항목 ID `DD-<약칭>-NN` 을 신설했다** — `v8.74`·[ADR-DS-0014]<!--r712152315717-->: 절 번호를 대체하지 않고 덧붙인다(참조 748건). ID 10개 · 계획서 5건 · `검사 D11`(존재·유일성). **베낀 값 1건**을 찾아 비웠다. [경위](../Works/design_item_ids/walkthrough.md)
+- **2026-08-17 (180차)** **설계 항목 ID `DD-<약칭>-NN` 을 신설했다** — `v8.74`·[ADR-DS-0014](../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->: 절 번호를 대체하지 않고 덧붙인다(참조 748건). ID 10개 · 계획서 5건 · `검사 D11`(존재·유일성). **베낀 값 1건**을 찾아 비웠다. [경위](../Works/design_item_ids/walkthrough.md)
 
 - **2026-08-17 (179차)** **`sdd_top` 신설 · 형태를 «머리글 행» 으로** — `v8.73`: 한 값이 세 종류를 덮어 이름을 잠글 수 없었다. 실물 12건 이행 · `검사 D10`(계열·형태 대조) 신설 · `검사 D6` 결함 1건. [경위](../Works/chain_one_step_up/walkthrough.md)
 
@@ -55,7 +55,7 @@ status: reviewed
 
 - **2026-08-16 (160차)** **조건이 성립할 수 없는 검사는 실패하지 않는다** — [체계 §3.13.1]<!--r498091526149--> 에 「§1 에는 끝나는 작업만」(`v8.56`): 🔴 **`검사 W11` 이 두 달간 초록이었는데 「보고 있다」가 아니라 「볼 수 없다」였다** — 조건이 「진척서가 `closed`」인데 `Implementation/` 은 규격상 그 상태가 안 된다 · **검사도 규칙도 안 고치고 대상만 바로잡았다** → [경위](../Works/running_section_scope/walkthrough.md)
 
-- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**([ADR-0014]<!--r920417559977-->) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Works/rule_monitoring_introduction/work_task.md)
+- **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**([ADR-0014](../Decisions/0014_sr38_not_implemented.md)<!--r920417559977-->) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Works/rule_monitoring_introduction/work_task.md)
 
 - **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md) · [진척](../Works/rule_monitoring_introduction/walkthrough.md)
 

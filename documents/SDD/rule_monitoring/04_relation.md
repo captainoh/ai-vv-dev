@@ -151,7 +151,7 @@ source:
   설계 문서 어디서나 쓰이는 형태라 구분되지 않아 한계로 둔다.
 - 일반화 — 대리 지표를 쓰는 조건은 그 전제를 `note` 에 적어 둔다.
   적어 두지 않으면 전제가 깨진 것을 **깨진 뒤에도 모른다.**
-- 경위: [계획서 §6.7](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)
+- 경위: [계획서 §6.7 사각지대](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r727614549535-->
 
 #### 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다 (2026-08-07)
 

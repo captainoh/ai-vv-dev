@@ -13,7 +13,7 @@ source:
 |------|------|
 | 무엇 | 진입점 둘을 **`moc`** 으로 · 짝 문서를 **`template`**(신설)으로 |
 | 왜 | [체계 §4.2.0]<!--r227778700382--> 이 *"문서 종류 하나에 값 하나"* 인데 이 셋에 자리가 없었다 |
-| **변경 대상** | [체계 §4.2.0·§4.2.4](../../documentation_system/04_format.md) · [체계 §5.2](../../documentation_system/05_lifecycle.md) · [체계 §3.14](../../documentation_system/03b_non_chain.md) · `check_docs.py` |
+| **변경 대상** | [체계 §4.2.0·§4.2.4](../../documentation_system/04_format.md) · [체계 §5.2](../../documentation_system/05_lifecycle.md) · [체계 §3.14](../../documentation_system/03b_non_chain.md) · `check_docs.py`  <!--tag:skip--> |
 | 되는 항목 | `Project_Task.md` §1 진행 중 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

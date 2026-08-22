@@ -65,6 +65,15 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (226차)** — **기계 지시 표시도 링크 보수다**([Phase 137](feature_task/phase_137.md) · `v8.112`).
+  앞 문서화는 조율형 [`tag_skip_marking`](../../../Works/tag_skip_marking/work_plan.md) 이 갖는다.
+
+- **2026-08-22 (225차)** — **색인 생성기가 제목의 열쇠를 뗀다**([Phase 136](feature_task/phase_136.md)).
+  앞 문서화는 조율형 [`tag_link_residue`](../../../Works/tag_link_residue/work_plan.md) 이 갖는다.
+
+- **2026-08-22 (224차)** — **가리킴 규격을 `04b_reference.md` 로 떼고 링크 절을 흡수했다**([Phase 135](feature_task/phase_135.md) · `v8.111`).
+  앞 문서화는 조율형 [`tag_path_rule`](../../../Works/tag_path_rule/work_plan.md) 이 갖는다.
+
 - **2026-08-19 (29차)** — **짝 문서가 절 번호 대신 이름을 쓴다**([Phase 132](feature_task/phase_132.md) · `v8.102`).
   제목 15 + 참조 19 = **34곳**을 한 번 치르고 **재번호 파급을 0** 으로 만들었다.
   🔴 **재평가가 범위를 절반으로 줄였다** — 예정 84 의 근거 하나(앵커 19곳)는 이미 0이었다.

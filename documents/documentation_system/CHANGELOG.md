@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-22 | `v8.112` | [기계 지시 표시도 링크 보수다](Changelog/change_log_2026-08-22_v8.112_machine_directive_is_link_repair.md) | §5.2.1 — 「Tag 부착·갱신도 링크 보수다」 아래에 소절 신설 |
 | 2026-08-22 | `v8.111` | [가리킴 규격을 새 파일로 떼고, §4.3.1 을 §4.3.2 로 흡수했다](Changelog/change_log_2026-08-22_v8.111_reference_split_and_path_rule.md) | [체계 §4.3]<!--r578290112078--> 묶음 전체 — `04_format.md` → `04b_reference.md` |
 | 2026-08-21 | `v8.110` | [검사 표는 «약속» 만 적는다 · 검사 범위를 다섯 축으로 고쳤다](Changelog/change_log_2026-08-21_v8.110_check_promise_not_procedure.md) | §4.6 — 검사 아홉의 행 · 「검사 범위」 인용 블록 · 「수명주기 판정」 인용 블록 |
 | 2026-08-21 | `v8.109` | [「별명은 유일하다」를 철회했다](Changelog/change_log_2026-08-21_v8.109_alias_is_not_unique.md) | §4.3.2 — 표기 표 「별명」 행 · 「별명은 «유일하다»」 소절 · 사전 절 |

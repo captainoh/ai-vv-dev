@@ -14,7 +14,7 @@ source:
 |------|------|
 | 무엇 | `DD-<약칭>-NN` 신설 · 「ID 접두」 행 · 실물 14건 · 존재·유일성 검사 |
 | 왜 | **항목 ID 를 가진 층이 요구층뿐**이라 추적이 방사형이 됐다 |
-| **변경 대상** | [체계 §4.2.5](../../documentation_system/04_format.md) · [§4.1.1](../../documentation_system/04_format.md) · `check_docs.py` |
+| **변경 대상** | [체계 §4.2.5](../../documentation_system/04_format.md) · [§4.1.1](../../documentation_system/04_format.md) · `check_docs.py`  <!--tag:skip--> |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 58** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

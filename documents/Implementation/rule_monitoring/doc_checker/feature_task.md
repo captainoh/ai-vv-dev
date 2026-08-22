@@ -80,4 +80,5 @@ status: draft
 | 137 | [`검사 D15` 에 «자리 판정» 둘을 넣는다 🟢 (2026-08-22)](feature_task/phase_137.md) | 🟢 |
 | 138 | [자리 판정이 인라인 백틱을 거른다 🟢 (2026-08-22)](feature_task/phase_138.md) | 🟢 |
 | 139 | [`no_check` 가 `검사 D15` 를 통째로 끈다 🟢 (2026-08-22)](feature_task/phase_139.md) | 🟢 |
+| 140 | [`LINK_ONLY` 가 «기계 지시» 를 열쇠로 세고 있었다 🟢 (2026-08-22)](feature_task/phase_140.md) | 🟢 |
 

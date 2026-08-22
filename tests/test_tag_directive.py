@@ -87,3 +87,28 @@ def test_fixed_blocks_sync(tmp_path: Path) -> None:
     plain = [ln for ln in got if "구성]<!--r" in ln and "tag:fixed" not in ln]
     assert marked and "§1.1" in marked[0]    # 표시가 달린 줄은 그대로다
     assert plain and "§9.9" in plain[0]      # 대조군은 새 번호로 따라왔다
+
+
+# ── 인접 부착 — 표기는 되나 «범위» 는 줄이다 ────────────────────────
+LINK = "[체계 §4.1](04_format.md)"
+
+
+def test_fixed_next_to_a_link_does_not_silence_checks(tmp_path: Path) -> None:
+    """🔴 `fixed` 는 «갱신» 축이다 — 링크 뒤에 붙여도 검사는 그대로 받는다.
+
+    종전 `LINK_ONLY` 는 `(?!<!--)` 로 재어 «기계 지시» 까지 열쇠로 셌다.
+    그러면 `fixed` 하나가 검사를 끄게 되어 규격(체계 §4.3.1 · v8.114)과 어긋난다.
+    """
+    out = _codes(tmp_path, f"{LINK}<!--tag:fixed--> 아래 신설\n")
+    assert any("열쇠 없이" in f.message for f in out)
+
+
+def test_no_check_next_to_a_link_is_quiet(tmp_path: Path) -> None:
+    assert _codes(tmp_path, f"{LINK}<!--tag:no_check--> 아래 신설\n") == []
+
+
+def test_a_real_key_next_to_a_link_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 진짜 열쇠는 그대로 통과해야 한다."""
+    body = ("## 절 [구성]<!--t478213905566-->\n\n"
+            "[체계 §4.1](04_format.md)<!--r478213905566--> 아래\n")
+    assert [f for f in _codes(tmp_path, body) if "열쇠 없이" in f.message] == []

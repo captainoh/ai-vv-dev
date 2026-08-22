@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (227차 후속)** — **`LINK_ONLY` 가 기계 지시를 열쇠로 세고 있었다**([Phase 140](feature_task/phase_140.md)).
+  뒤보기가 `<!--` 만 보아 `fixed` 하나가 검사를 껐다 — `v8.114` 규격과 어긋난 코드다.
+  🔴 **판을 올리지 않았다** — 규격은 처음부터 옳게 적혀 있었다.
+
 - **2026-08-22 (227차)** — **`no_check` 가 `검사 D15` 를 통째로 끈다**([Phase 139](feature_task/phase_139.md)).
   종전 표시는 **자리 판정 둘**만 껐다 — 갱신형 본문의 규격 밖 예시를 조용히 시킬 수 없었다.
   앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md) 이 갖는다.

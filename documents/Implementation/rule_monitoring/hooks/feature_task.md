@@ -47,4 +47,5 @@ status: draft
 | 71 | [마감 시점에 되먹이는 `H8` 신설 · `H7` 개수 판정 ✅ (2026-08-14)](feature_task/phase_71.md) | 🟢 |
 | 75 | [`H4` 는 「새로 썼나」를 · `H1` 은 「며칠 됐나」를 ✅ (2026-08-14)](feature_task/phase_75.md) | 🟢 |
 | 81 | [`H5` 가 로그를 남긴다 ✅ (2026-08-15)](feature_task/phase_81.md) | 🟢 |
+| 82 | [hook `H9` 신설 (Stop 에서 저장소 단위 검사) 🟢 (2026-08-22)](feature_task/phase_82.md) | 🟢 |
 

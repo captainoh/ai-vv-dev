@@ -13,7 +13,7 @@
   "documents/Guide/system_internals.md": {
     "hooks/hooks.json": "4020fdaeb7a48a9121005d85d07a0a6ec5ce02bb7e45f470c849347c942459cd",
     "hooks/doc_check_notice.py": "5c44dd5bda41ca24b679aa78f791876eb0def096912dfc8b894e9700ee73d648",
-    "hooks/session_close_notice.py": "987002d38a25ab3d3bb2e7f5d2b67e193bc0b02f895eccfada812e86b4323594",
+    "hooks/session_close_notice.py": "4eab6e5dc806f326e70fce07f528427b11395582735cd464ed5e9ecf8b01563e",
     "hooks/session_handoff_notice.py": "38aa42b8ba1490f72209ac44ea3c2c7f6912d80954880dc081965ef51cc8d33a",
     "scripts/check_all.py": "03fa722bfa547e060261cf73cfb78e80a9e8553470490003c8ad1dbdec8a5dda",
     "scripts/check_docs.py": "1fbffda1b27b11c11f8c996039af902ff458301c149e5118402f9477216a125f",
@@ -71,7 +71,7 @@
     "documents/SDD/rule_monitoring/03b_hook_answer.md": "b57ad6364f80a2e5e88d0228ec04080c269a25eb401f0483177a48f5a657e1c4"
   },
   "documents/Implementation/rule_monitoring/doc_checker/feature_plan.md": {
-    "documents/SDD/rule_monitoring/02_overview.md": "88c7b09fe45cfa99b97f78d6bd2639c202da2b731bb3d6056ec798f1d876d49e",
+    "documents/SDD/rule_monitoring/02_overview.md": "be18532706084e331ba71d82b5d2a1aa9f316bc6312adb7eb519d6398d94ac1e",
     "documents/SDD/rule_monitoring/05_thresholds.md": "5f4a4d73ae256dd8291e5492f259f8c33a01d33bf225a5614cb65030b35c08d4",
     "scripts/check_all.py": "03fa722bfa547e060261cf73cfb78e80a9e8553470490003c8ad1dbdec8a5dda"
   },
@@ -80,8 +80,8 @@
   },
   "documents/Implementation/rule_monitoring/hooks/feature_plan.md": {
     "documents/SDD/rule_monitoring/03a_hook_doc.md": "1bea18dbc02dec2275302fac888fd40194220fb3699eabd625d4f203fa47b551",
-    "documents/SDD/rule_monitoring/03c_hook_code.md": "3f9016c44a27227337ede04176e2fc66a85620b47b4194da188c24bd08eafeac",
-    "documents/SDD/rule_monitoring/03d_hook_session.md": "5762bea79bc3b93dfddfbed7d0125a751342b41a6cc721360c2a387ace490ef6"
+    "documents/SDD/rule_monitoring/03c_hook_code.md": "e493c3b4b1acd65a95630c874eedae3dc52fb65cbe6504b7b6f576b7a453071c",
+    "documents/SDD/rule_monitoring/03d_hook_session.md": "2e748958b16edf77f35fe94487cce71fa21fc4444984052e5bba9911dab89ee5"
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
     "documents/SDD/rule_monitoring_design.md": "a8c36e3fb305725755a990faeaf1d456ac9e42ae4dac6c9723d1639453553d2c"
@@ -98,7 +98,7 @@
     "scripts/gen_tags.py": "b32dce65d6496bf4f3438818c8eeb71e721986324e01f40025feeccf1d72dd81"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "50d121caafaa4bfb2df029ad4093a27a7ad0b96680a6f1a20e86a2fa0faba75a"
+    "tests/": "fad81b9286dd4650c9588d2b510de87b030717a7632ef4a671b356958209cb0f"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
@@ -142,12 +142,12 @@
     "hooks/hooks.json": "4020fdaeb7a48a9121005d85d07a0a6ec5ce02bb7e45f470c849347c942459cd"
   },
   "documents/SDD/rule_monitoring/03c_hook_code.md": {
-    "hooks/session_close_notice.py": "987002d38a25ab3d3bb2e7f5d2b67e193bc0b02f895eccfada812e86b4323594",
+    "hooks/session_close_notice.py": "4eab6e5dc806f326e70fce07f528427b11395582735cd464ed5e9ecf8b01563e",
     "hooks/hooks.json": "4020fdaeb7a48a9121005d85d07a0a6ec5ce02bb7e45f470c849347c942459cd"
   },
   "documents/SDD/rule_monitoring/03d_hook_session.md": {
     "hooks/hooks.json": "4020fdaeb7a48a9121005d85d07a0a6ec5ce02bb7e45f470c849347c942459cd",
-    "hooks/session_close_notice.py": "987002d38a25ab3d3bb2e7f5d2b67e193bc0b02f895eccfada812e86b4323594",
+    "hooks/session_close_notice.py": "4eab6e5dc806f326e70fce07f528427b11395582735cd464ed5e9ecf8b01563e",
     "hooks/session_handoff_notice.py": "38aa42b8ba1490f72209ac44ea3c2c7f6912d80954880dc081965ef51cc8d33a"
   },
   "documents/SDD/rule_monitoring/04_relation.md": {
@@ -163,7 +163,7 @@
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7"
   },
   "documents/SDD/rule_monitoring/07_tests.md": {
-    "tests/": "50d121caafaa4bfb2df029ad4093a27a7ad0b96680a6f1a20e86a2fa0faba75a"
+    "tests/": "fad81b9286dd4650c9588d2b510de87b030717a7632ef4a671b356958209cb0f"
   },
   "documents/SDD/rule_monitoring/08_chain.md": {
     "scripts/check_docs.py": "1fbffda1b27b11c11f8c996039af902ff458301c149e5118402f9477216a125f"

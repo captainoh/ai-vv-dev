@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (4차)** — `검사 R3` 에 **hook 경로가 생겼다** — `H9`(`SDD` §3.10).
+  검사기는 안 바뀌었고 부르는 자리가 늘었다.
+  경위: [`stop_repo_regressions`](../../../Works/stop_repo_regressions/walkthrough.md).
+
 - **2026-08-22 (3차)** — **[Phase 145](feature_task/phase_145.md)** — `검사 R3`(소스의 절 참조).
   **표기를 안 바꾸고 «낡으면 알린다» 로** 간다 — 실측: 죽은 참조 0 · 정의 줄 48줄 요구.
   경위: [`source_ref_guard`](../../../Works/source_ref_guard/walkthrough.md).

@@ -79,7 +79,7 @@ ai_agent_skills/
 |------|------|------|
 | `H1` | `SessionStart` · `startup\|resume\|clear` | `session_handoff_notice.py` |
 | `H2`·`H7` 짝 | `PostToolUse` · `Write\|Edit\|MultiEdit\|NotebookEdit` | `doc_check_notice.py` |
-| `H3`·`H7`·**`H8`** | `Stop` | `session_close_notice.py --mode stop` |
+| `H3`·`H7`·`H8`·**`H9`** | `Stop` | `session_close_notice.py --mode stop` |
 | `H5` | `Stop` | `check_answer.py --quiet` |
 | `H4` | `SessionEnd` | `session_close_notice.py --mode end` |
 
@@ -92,6 +92,7 @@ ai_agent_skills/
 | `H3` | **이 턴**에 문서 아닌 파일을 **1건 이상** 고쳤다 | 문서만 고친 턴 · 편집 없는 턴 |
 | `H7` | **세션 전체**에서 「폴더 첫 문서」 환기를 받은 **개수**가 `doc-place` 호출 **횟수**보다 많다 | 횟수가 개수 이상 |
 | `H8` | `Project_Task` 를 고쳤고 그 검사 결과가 **기준선보다 늘었다** | 안 늘었다 · **기준선이 없다** |
+| **`H9`** | `.md` 를 고쳤고 **저장소 단위 검사**(`R3`)가 기준선보다 늘었다 | 〃 |
 | `H4` | 세션에 편집이 있었다 | 아무것도 안 고친 세션 |
 | `H5` | 답변이 가독성 상한을 넘었다 | 넘지 않으면 침묵 |
 
@@ -103,7 +104,7 @@ ai_agent_skills/
 | 자리 | `exit 2` 의 뜻 |
 |---|---|
 | `PostToolUse`(`H2`) | 편집은 그대로 두고 **stderr 를 AI 에게 되먹인다** |
-| `Stop`(`H3`·`H7`·`H8`) | 턴을 끝내지 못하게 하고 **이어서 판단하게 한다** — 되돌리지 않는다 |
+| `Stop`(`H3`·`H7`·`H8`·`H9`) | 턴을 끝내지 못하게 하고 **이어서 판단하게 한다** — 되돌리지 않는다 |
 | `SessionEnd`(`H4`) | 되먹여도 **이어서 할 턴이 없다** — 그래서 알림형이다 |
 
 **세 hook 모두 스스로 죽을 때는 `exit 0` 이다.** 감시 장치가 작업을 막으면 안 된다는 규율이다.

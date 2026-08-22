@@ -400,6 +400,46 @@ def queue_regressions(root: Path) -> list[str]:
     return out
 
 
+
+# ── H9 (SR-32) — 저장소 단위 검사가 늘었나 · Stop ─────────────────────────────
+#    🔴 `check_all` 을 통째로 부르지 않는다. 그 출력은 824줄·60,692자이고(2026-08-22 실측)
+#       `exit 2` 의 짝은 stderr 라 «전부 모델 맥락으로» 간다. 대부분은 기준선이 이미
+#       흡수한 옛 경고다 — 매 턴 실어 보내면 체계 §6 이 경고한 상태가 그대로 된다.
+#    🔴 그래서 «값싼 저장소 단위 검사» 만 고른다. `check_source_refs` 는 0.01초다.
+def repo_regressions(root: Path) -> list[str]:
+    """H9 — 저장소 단위 검사가 «기준선보다 늘었나» (SR-32 · SDD §3.10).
+
+    지금 보는 것은 `R3`(소스의 절 참조) 하나다. 그 검사에는 hook 경로가 «없었다» —
+    `H2` 의 run_one 은 문서 단위만 부르고, `H8` 은 Project_Task 만 본다.
+
+    🔴 참조가 죽는 순간은 `.md` 에서 «절을 옮길 때» 인데 그때 도는 것은 H2 다.
+       그 사이를 메우는 것이 이 판정의 자리이며, H8 과 같은 논거다.
+    """
+    try:                                           # 검사기를 못 찾으면 관여하지 않는다
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import check_docs as C                     # noqa: PLC0415 — 경로 주입 뒤에야 보인다
+    except Exception:
+        return []
+    if not (root / "documents").is_dir():
+        return []
+    try:
+        found = C.check_source_refs(root)
+        base = C.load_baseline(root, "documents")
+    except Exception:
+        return []
+    if base is None:
+        return []                                  # 🔴 기준선이 «없다» 와 «0건» 은 다르다
+    now: dict[str, int] = {}
+    for f in found:
+        now[f.code] = now.get(f.code, 0) + 1
+    out = []
+    for code, n in sorted(now.items()):
+        was = int(base.get(code, 0))
+        if n > was:
+            out.append(f"{code} {was} → {n} (+{n - was})")
+    return out
+
+
 def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
               transcript: Path | None = None) -> int:
     """`Stop` 시점의 세 판정을 담는다 — H3(문서 검토) · H7(배치 이행) · H8(마감 규격).
@@ -453,6 +493,15 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say("  🔴 «지금» 이 가장 싸다 — 마감 시점이라 한 문장 다듬기로 끝난다.")
             say("     지나가면 커밋되고, 완료 아카이브는 박제라 되돌릴 수 없다.")
             say("  · 마감 절차는 `doc-work` §2 가 갖는다 — 양식·이동·상태 전환.")
+    # H9 — 저장소 단위 검사가 «기준선보다 늘었나» (SDD §3.10)
+    #    🔴 문턱은 «이 세션에 .md 를 고쳤나» 다. 소스 참조가 죽는 계기가 절 이동이기 때문이다.
+    if g["docs"]:
+        grew_repo = repo_regressions(Path.cwd())
+        if grew_repo:
+            said = True
+            say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
+            say("  «지금» 이 가장 싸다 — 커밋 전이라 절 번호 한 줄로 끝난다.")
+            say("  · 목록은 `check_all` 3단계가 갖는다. 여기서는 코드와 증감만 낸다.")
     return 2 if said else 0                        # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 

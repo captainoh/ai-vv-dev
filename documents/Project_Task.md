@@ -83,7 +83,7 @@ status: reviewed
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **211~240차** | 2026-08-19 ~ | 27 | [completed_211_240](Project_Task/completed_211_240.md) |
+| **211~240차** | 2026-08-19 ~ | 28 | [completed_211_240](Project_Task/completed_211_240.md) |
 | 181~210차 | 2026-08-17 ~ 08-19 | 30 — 찼다 | [completed_181_210](Project_Task/completed_181_210.md) |
 | **151~180차** | 2026-08-16 ~ | 30 | [completed_151_180](Project_Task/completed_151_180.md) |
 | 121~150차 | 2026-08-14 ~ 08-15 | 30 | [completed_121_150](Project_Task/completed_121_150.md) |

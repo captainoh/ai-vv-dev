@@ -756,7 +756,7 @@ sync_refs(root)     SYNC_DIRS = documents/ · skills/ · profiles/ · directives
 
 **다섯 중 넷이 «사고로» 생겼다** — 2026-08-18~19 에 각각
 frontmatter 52줄 · 링크 22곳 · 코드 span 562 파일이 실제로 오염됐다.
-**`<!--tag:skip-->`** 은 사람이 붙이는 여섯째 제외이고,
+**`<!--tag:no_check,fixed-->`** 는 사람이 붙이는 여섯째 제외이고,
 **표 안에서는 마지막 칸 «안»** 에 둔다(닫는 파이프 뒤에 두면 표가 깨진다).
 
 ##### 새 ID 는 «닻을 먼저» 심는다

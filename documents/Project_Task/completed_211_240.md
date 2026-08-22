@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 227 | 2026-08-22 | [기계 지시층 `tag:` 을 열었다](completed_211_240/entry_2026-08-22_tag_directive_layer.md) | — |
 | 226 | 2026-08-22 | [열쇠를 못 붙이는 자리에 제외 표시를 붙였다](completed_211_240/entry_2026-08-22_tag_skip_marking.md) | — |
 | 225 | 2026-08-22 | [면제로 묶어 두었던 124건을 넷으로 갈랐다](completed_211_240/entry_2026-08-22_tag_link_residue.md) | — |
 | 224 | 2026-08-22 | [가리킴 규격을 한 절로 모으고 경로를 기계에 넘겼다](completed_211_240/entry_2026-08-22_tag_path_rule.md) | — |

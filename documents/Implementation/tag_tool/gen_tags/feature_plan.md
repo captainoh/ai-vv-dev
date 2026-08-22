@@ -50,6 +50,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (227차)** — **갱신 제외를 `fixed` 로 이름 지었다**([Phase 17](feature_task/phase_17.md)).
+  이 도구가 보는 지시는 `fixed` 하나다 — `no_check` 는 검사 축이라 `check_docs.py` 가 본다.
+  앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md) 이 갖는다.
+
 - **2026-08-20** — Feature 를 열었다. `helpers` 에서 Phase **12건**을 옮겨 왔다.
   **설계가 형제로 서면서**([`tag_tool_design`](../../../SDD/tag_tool_design.md)) 짝 Unit 도 형제가 됐다 —
   `SDD_Top` §1 이 **설계 하나 = Unit 하나**를 지킨다.

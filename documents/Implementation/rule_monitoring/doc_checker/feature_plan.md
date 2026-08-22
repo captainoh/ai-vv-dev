@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (227차)** — **`no_check` 가 `검사 D15` 를 통째로 끈다**([Phase 139](feature_task/phase_139.md)).
+  종전 표시는 **자리 판정 둘**만 껐다 — 갱신형 본문의 규격 밖 예시를 조용히 시킬 수 없었다.
+  앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md) 이 갖는다.
+
 - **2026-08-19 (4차)** — **`검사 E3` 가 앵커를 본다**([Phase 128](feature_task/phase_128.md)).
   `check_links()` 가 `target.split("#")[0]` 으로 **조각을 버리고** 있어, [체계 링크규칙]<!--r686728186292-->
   의 앵커 금지에 재는 장치가 없었다. `partition("#")` 로 바꾼 **세 줄**이다.

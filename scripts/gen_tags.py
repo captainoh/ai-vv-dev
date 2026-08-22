@@ -264,10 +264,27 @@ SKILLS = "skills"
 #   숨은 번호가 없으면 절이 이사한 뒤 조용히 다른 절을 가리킨다.
 #   🔴 배포된 «사본» 은 대상이 아니다(작업공간 CLAUDE.md 등) — 원본이 따로 있다.
 SYNC_DIRS = (DOCS, SKILLS, "profiles", "directives")
-# 🔴 사람이 붙이는 «제외 표시» — 그 줄 전체를 건너뛴다(체계 §4.3.1).
+# 🔴 사람이 붙이는 «기계 지시» — 그 줄 전체를 건너뛴다(체계 §4.3.1 · v8.114).
 #   규칙을 «가르치는» 문서의 본보기는 가리킴이 아니라 예시다.
 #   🔴 기계가 «뜻» 을 못 가르므로 자동 판별을 만들지 않았다(`DD-DS-06` 기각 대안).
-SKIP_MARK = "<!--tag:skip-->"
+TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
+# 옛 이름 — 회수하지 «않는다». 박제에 남아 있어 일괄 치환이 성립하지 않는다.
+DIRECTIVE_ALIAS = {"skip": ("no_check", "fixed")}
+
+
+def directives(line: str) -> set[str]:
+    """그 줄에 걸린 기계 지시 — 없으면 빈 집합 (체계 §4.3.1 · v8.114).
+
+    🔴 이 도구가 보는 것은 `fixed` 하나다 — «갱신» 축이기 때문이다.
+       `no_check` 는 검사 축이라 `check_docs.py` 가 본다.
+    """
+    out: set[str] = set()
+    for m in TAG_DIRECTIVE.finditer(line):
+        for word in m.group(1).split(","):
+            out.update(DIRECTIVE_ALIAS.get(word, (word,)))
+    return out
+
+
 # 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
 #    갱신하면 이력이 거짓이 된다(작업 원칙 `WP-21` · 체계 §5.2.1).
 # 🔴 «생성물» 은 손대지 않는다 — 붙여도 다음 생성 때 사라져 무한 왕복이 된다.
@@ -484,7 +501,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
           for i, line in enumerate(lines):
               if i <= fm_end and fm_end:
                   continue                      # frontmatter
-              if not live[i] or RECORD_ROW.match(line) or SKIP_MARK in line:
+              if not live[i] or RECORD_ROW.match(line) or "fixed" in directives(line):
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               edits = []
               # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §4.3.1 · v8.103).

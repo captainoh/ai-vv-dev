@@ -1837,7 +1837,21 @@ LINK_TEXT = re.compile(r"\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\]\(")
 LINK_ONLY = re.compile(
     r"\[(?:체계|SyRS|SDD|MRS|OCD|계획서|명세|이 문서|ADR)[^\]\n]*§[\d.]+\]"
     r"\([^)\n]*\)(?!<!--)")
-TAG_SKIP = "<!--tag:skip-->"   # 예시는 가리킴이 아니다 (체계 §4.3.1)
+# 🔴 기계 지시 — Tag 의 «형제» 다 (체계 §4.3.1 · v8.114). 별명도 번호도 없다.
+#    `no_check` 는 그 줄의 D15 를 «전부» 끈다 — 형태 판정을 포함한다.
+#    첫 사용처가 「일부러 틀린 예」라, 형태를 남기면 그 줄이 «영영» 운다.
+TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
+# 옛 이름 — 회수하지 «않는다». 54건이 있고 상당수가 박제라 일괄 치환이 성립하지 않는다.
+DIRECTIVE_ALIAS = {"skip": ("no_check", "fixed")}
+
+
+def directives(line: str) -> set[str]:
+    """그 줄에 걸린 기계 지시 — 없으면 빈 집합 (체계 §4.3.1 · v8.114)."""
+    out: set[str] = set()
+    for m in TAG_DIRECTIVE.finditer(line):
+        for word in m.group(1).split(","):
+            out.update(DIRECTIVE_ALIAS.get(word, (word,)))
+    return out
 
 
 def check_tags(root: Path, docs_dir: Path,
@@ -1883,6 +1897,10 @@ def check_tags(root: Path, docs_dir: Path,
         for i, line in enumerate(doc.lines, 1):
             if doc.in_fence[i - 1]:
                 continue
+            # 🔴 사람이 «보지 마라» 고 적었다 (체계 §4.3.1 · v8.114).
+            #    닻·참조 수집까지 건너뛴다 — 일부러 틀린 예가 사전을 더럽히면 안 된다.
+            if "no_check" in directives(line):
+                continue
             # 🔴 별명에 `[` 가 든 표기 — 링크를 삼킨다(v8.106)
             # 🔴 «괄호 균형» 으로 잰다 — 중첩 패턴으로 재면 링크의 표시 글자 안에 든
             #    정상 표기를 함께 잡는다(2026-08-21 실측 오탐 47/63).
@@ -1900,7 +1918,7 @@ def check_tags(root: Path, docs_dir: Path,
             # 🔴 링크의 «표시 글자» 안에 Tag 를 넣지 않는다 (체계 §4.3.1 · v8.111)
             #    괄호가 균형을 이루어 렌더는 깨지지 않는다 — 그래서 «자리» 로 잰다.
             #    박제는 면제한다 — 고칠 수 없는 자리라 경고가 영구히 남는다(체계 §5.4).
-            if (not doc.frozen_lines and TAG_SKIP not in line
+            if (not doc.frozen_lines
                     and doc.frontmatter.get("type", "") not in GENERATED_INDEX_TYPES):
                 # 🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 옛 표기를 본보기로 적는다
                 #    (체계 §4.3.1 · v8.95). 안 거르면 그 본보기가 위반으로 잡힌다.

@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-22 | `v8.114` | [기계 지시층을 열었다](Changelog/change_log_2026-08-22_v8.114_tag_directive_layer.md) | §4.3.1 — 「제외 표시」 아래에 **지시층 소절** 신설 |
 | 2026-08-22 | `v8.113` | [「유지」는 조항이 아니었다](Changelog/change_log_2026-08-22_v8.113_keep_is_not_a_clause.md) | §4.3.1 — 「경로는 «파생값» 이다」 소절의 표에서 **「유지」 행을 지웠다** |
 | 2026-08-22 | `v8.112` | [기계 지시 표시도 링크 보수다](Changelog/change_log_2026-08-22_v8.112_machine_directive_is_link_repair.md) | §5.2.1 — 「Tag 부착·갱신도 링크 보수다」 아래에 소절 신설 |
 | 2026-08-22 | `v8.111` | [가리킴 규격을 새 파일로 떼고, §4.3.1 을 §4.3.2 로 흡수했다](Changelog/change_log_2026-08-22_v8.111_reference_split_and_path_rule.md) | [체계 §4.3]<!--r578290112078--> 묶음 전체 — `04_format.md` → `04b_reference.md` |

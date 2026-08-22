@@ -92,7 +92,7 @@ status: reviewed
 | DD-RM-08 | `640768083103` |  | 수동 | [07_tests.md](../SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — 이행 (DD-RM-08) | 16 |
 | DD-RM-09 | `199281884634` |  | 수동 | [08_chain.md](../SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 9 |
 | DD-RM-10 | `962239496057` |  | 수동 | [09_eol.md](../SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 17 |
-| DD-RM-11 | `484801294454` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 18 |
+| DD-RM-11 | `484801294454` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 19 |
 | DD-RM-12 | `897430516228` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 5 |
 | DD-RM-13 | `352846170933` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 4 |
 | DD-RM-14 | `566646774720` |  |  | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2.4 상태 검사기 — 코드별 «판정 절차» (DD-RM-1… | 7 |
@@ -105,7 +105,7 @@ status: reviewed
 | DD-TT-02 | `153229120598` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 0 |
 | DD-TT-03 | `660463774686` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 0 |
 | DD-TT-04 | `525482671308` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 4. 모드 — 추론과 조회를 가른다 (DD-TT-04) | 0 |
-| DD-TT-05 | `285117405848` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 5. 실패는 등급으로 가른다 (DD-TT-05) | 0 |
+| DD-TT-05 | `285117405848` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 5. 실패는 등급으로 가른다 (DD-TT-05) | 1 |
 | DD-TT-06 | `559592855795` |  | 수동 | [tag_tool_design.md](../SDD/tag_tool_design.md) | 6. 파일 참조 — 경로를 열쇠로 «만든다» (DD-TT-0… | 0 |
 | IT-01 | `509261811469` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-02 | `431929233478` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 14 |
@@ -132,13 +132,13 @@ status: reviewed
 | IT-23 | `105524713696` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
 | IT-24 | `713092845128` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-25 | `640117352903` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
-| IT-26 | `471029358614` |  |  | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
+| IT-26 | `471029358614` |  |  | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
 | OC-0001 | `530278252764` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 2 |
 | OC-0002 | `797636100554` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 0 |
 | OC-0003 | `502446059195` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0003 · 그때 왜 그렇게 했나 | 0 |
 | OC-0004 | `301032638977` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0004 · 내 요구가 어디까지 갔나 | 9 |
 | OC-0005 | `916435838900` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0005 · 다중 Tag.md 파일 처리 | 25 |
-| OC-0006 | `604118372509` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 6 |
+| OC-0006 | `604118372509` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 7 |
 | OC-0007 | `149941077295` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0007 · 이름을 붙인다 — 닻을 심고 별명을 정한다 | 4 |
 | OC-0008 | `318574220963` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0008 · 작업 규약을 여러 CLI 로 배포하고, 배… | 3 |
 | OC-0009 | `331327709630` |  |  | [OCD.md](../OCD/OCD.md) | OC-0009 · 별명이 없는 표기를 만난다 — 평문과 열쇠… | 6 |
@@ -188,7 +188,7 @@ status: reviewed
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 35 |
 | SR-53 | `500305489772` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 52 |
 | SR-54 | `709669863690` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 31 |
-| SR-55 | `788271081410` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 61 |
+| SR-55 | `788271081410` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 62 |
 | SR-56 | `890533981700` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 18 |
 | SR-57 | `863405538484` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 4 |
 | SR-58 | `415299667129` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 6 |
@@ -207,7 +207,7 @@ status: reviewed
 | WP-14 | `523866899804` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
 | WP-15 | `137299127944` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |
 | WP-16 | `120904261970` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 7 |
-| WP-17 | `615032407641` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 162 |
+| WP-17 | `615032407641` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 163 |
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 26 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
@@ -220,7 +220,7 @@ status: reviewed
 | WP-27 | `755489042361` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 48 |
 | WP-28 | `774547223735` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 40 |
 | WP-29 | `890902799592` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
-| WP-3.1 | `430401378836` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
+| WP-3.1 | `430401378836` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 12 |
 | WP-3.10 | `775322864441` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-3.11 | `251911173712` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 16 |
 | WP-3.2 | `497227328934` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
@@ -247,7 +247,7 @@ status: reviewed
 | 자리별형태 | `507442918356` |  |  | [04b_reference.md](04b_reference.md) | 자리가 형태를 정한다 — 넷이다 (이 문서 v8.118) | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 443 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 446 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 107 |
@@ -295,7 +295,7 @@ status: reviewed
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 78 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 105 |
+| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 106 |
 | 체계 §3.9 | `467818249513` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 체계 §4 | `492945728626` | 체계 | 자동 | [04_format.md](04_format.md) | 4. 공통 형식 | 30 |
 | 체계 §4.1 | `682374265893` | 체계 | 자동 | [04_format.md](04_format.md) | 4.1 문서 구조 | 67 |
@@ -307,9 +307,9 @@ status: reviewed
 | 체계 §4.2.2 | `724679467044` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 31 |
 | 체계 §4.2.3 | `565838243793` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.3 `type` × `status` — 허용 조합 (… | 3 |
 | 체계 §4.2.4 | `105895485722` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 16 |
-| 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 45 |
+| 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 46 |
 | 체계 §4.3 | `578290112078` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3 SSOT — 한 사실은 한 곳 | 91 |
-| 체계 §4.3.1 | `813540782699` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 102 |
+| 체계 §4.3.1 | `813540782699` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 104 |
 | 체계 §4.4 | `877926471159` | 체계 | 자동 | [04_format.md](04_format.md) | 4.4 신선도(staleness) 추적 | 29 |
 | 체계 §4.5 | `486376480671` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5 수치는 손으로 적지 않는다 | 17 |
 | 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |

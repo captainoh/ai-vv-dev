@@ -187,12 +187,12 @@ status: reviewed
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 35 |
 | SR-53 | `500305489772` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 52 |
 | SR-54 | `709669863690` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 32 |
-| SR-55 | `788271081410` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 58 |
+| SR-55 | `788271081410` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 61 |
 | SR-56 | `890533981700` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 18 |
 | SR-57 | `863405538484` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 4 |
 | SR-58 | `415299667129` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 6 |
 | SR-59 | `646308525683` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 10 |
-| SR-60 | `482523573845` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 30 |
+| SR-60 | `482523573845` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 39 |
 | SR-61 | `805214130710` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 24 |
 | SR-62 | `382116142892` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 19 |
 | SR-63 | `268744601819` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 15 |
@@ -246,10 +246,10 @@ status: reviewed
 | 자리별형태 | `507442918356` |  |  | [04b_reference.md](documentation_system/04b_reference.md) | 자리가 형태를 정한다 — 넷이다 (이 문서 v8.118) | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 434 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 438 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
-| 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 108 |
+| 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 107 |
 | 체계 §1.2 | `730113140384` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 40 |
 | 체계 §1.3 | `639647583761` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 16 |
 | 체계 §1.4 | `531007037728` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 85 |
@@ -270,7 +270,7 @@ status: reviewed
 | 체계 §3.12.1 | `989667223799` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | 체계 §3.12.2 | `242670707620` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.2 저장소 루트 `README.md` — **담지 … | 20 |
 | 체계 §3.13 | `212867740441` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 10 |
-| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 50 |
+| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 51 |
 | 체계 §3.13.2 | `263143846134` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 44 |
 | 체계 §3.13.3 | `781179298565` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 18 |
 | 체계 §3.14 | `358220900784` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
@@ -294,7 +294,7 @@ status: reviewed
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 78 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 103 |
+| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 104 |
 | 체계 §3.9 | `467818249513` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 체계 §4 | `492945728626` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4. 공통 형식 | 30 |
 | 체계 §4.1 | `682374265893` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.1 문서 구조 | 67 |

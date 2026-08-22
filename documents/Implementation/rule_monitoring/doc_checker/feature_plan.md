@@ -599,6 +599,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-22 (3차)** — **[Phase 145](feature_task/phase_145.md)** — `검사 R3`(소스의 절 참조).
+  **표기를 안 바꾸고 «낡으면 알린다» 로** 간다 — 실측: 죽은 참조 0 · 정의 줄 48줄 요구.
+  경위: [`source_ref_guard`](../../../Works/source_ref_guard/walkthrough.md).
+
 - **2026-08-22 (2차)** — **[Phase 144](feature_task/phase_144.md)** — `검사 D17`·`D18`(마커).
   펜스 «안» 의 `Tag[r번호]` 만 본다 — 번호가 닻에 있나 · 정의 줄이 있나.
   🔴 **정의 줄은 펜스 «안» 에도 둘 수 있다** — 규격이 정의와 본문을 한 블록에 넣어 보여 준다.

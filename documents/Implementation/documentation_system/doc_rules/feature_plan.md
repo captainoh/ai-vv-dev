@@ -65,6 +65,9 @@ source:
 
 ## 변경이력
 
+- **2026-08-22 (5차)** — 마커 자리를 **코드 펜스 전용**으로 좁혔다(체계 §4.3.1).
+  경위: [`source_ref_guard`](../../../Works/source_ref_guard/walkthrough.md).
+
 - **2026-08-22 (4차)** — **[Phase 142](feature_task/phase_142.md)** — 체계 `v8.120` 「마커」.
   숨을 수 없는 자리(펜스·소스)는 `Tag[r번호]` + 정의 줄이다. **이행은 없다** — 규격만 세웠다.
   경위: [`marker_notation`](../../../Works/marker_notation/walkthrough.md).

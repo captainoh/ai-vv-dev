@@ -85,4 +85,5 @@ status: draft
 | 142 | [`검사 D16` 신설 · `RECORD_ROW` 일원화 🟢 (2026-08-22)](feature_task/phase_142.md) | 🟢 |
 | 143 | [펜스 판정을 `fence_mask()` 하나로 모았다 🟢 (2026-08-22)](feature_task/phase_143.md) | 🟢 |
 | 144 | [`검사 D17`·`D18` 신설 (마커) 🟢 (2026-08-22)](feature_task/phase_144.md) | 🟢 |
+| 145 | [`검사 R3` 신설 (소스의 절 참조) 🟢 (2026-08-22)](feature_task/phase_145.md) | 🟢 |
 

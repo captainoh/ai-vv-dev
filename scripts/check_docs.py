@@ -2843,6 +2843,48 @@ def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
     return out
 
 
+
+SRC_DIRS = ("scripts", "hooks", "install")
+
+
+def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
+    """R3 소스의 절 참조가 «죽은 절» 을 가리킨다 (체계 §4.3.1 · SyRS SR-60).
+
+    소스 주석·docstring 은 그 코드가 «어느 규격을 따르는지» 밝히는 자리다.
+    곁에 사전이 없어 사람이 열쇠로 조회할 수 없으므로, 절이 이사하면
+    **읽는 쪽에 확인할 방법이 없다.** 그래서 기계가 대신 짚는다.
+
+    🔴 «표기를 바꾸지 않는다» — 마커로 갈음하면 절 번호가 사라져 소스가 읽히지 않는다.
+       실측(2026-08-22): `check_docs.py` 하나에 서로 다른 절이 48개라 정의 줄이 그만큼 필요하고,
+       57개 고유 절 가운데 14개는 닻이 없어 마커를 붙일 수조차 없다.
+       **낡는 것을 막는 대신 «낡으면 알린다» 로 간다** — 죽은 참조는 실측 0건이다.
+
+    🔴 `tests/` 는 제외한다 — 시험이 쓰는 표기를 고치면 그 시험이 깨진다(SR-60).
+    🔴 판정할 수 없으면 침묵한다 — `R2` 와 같은 선이다.
+    """
+    if docs != "documents":
+        return []                            # 축마다 재면 같은 위반이 세 번 뜬다
+    tgts = _ref_targets(str(root), docs)
+    if not tgts:
+        return []
+    out: list[Finding] = []
+    for sub in SRC_DIRS:
+        d = root / sub
+        if not d.is_dir():
+            continue
+        for f in sorted(d.rglob("*.py")):
+            rel = str(f.relative_to(root)).replace(chr(92), "/")
+            for i, line in enumerate(
+                    f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                for m in REF_SEC.finditer(line):
+                    lab, num = m.group(1), m.group(2)
+                    if _section_live(lab, num, tgts, f) is False:
+                        out.append(Finding("R3", rel, i,
+                                           f"소스가 «없는 절» 을 가리킨다 — {lab} §{num}",
+                                           line.strip()[:60]))
+    return out
+
+
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
     """R2 가리키는 절이 그 문서에 없다 (체계 §4.3.1).
 
@@ -2988,6 +3030,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_chain_consistency(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
+    findings += check_source_refs(root, docs)
     findings += check_code_registry(root)
     findings += check_step_registry(root)
     return findings
@@ -2996,7 +3039,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3028,6 +3071,7 @@ CODE_DESC = {
     "D14": "본문이 쓴 판 번호에 변경로그가 없다",
     "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
     "D16": "기록 행의 절 참조에 열쇠가 없다",
+    "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",
 }

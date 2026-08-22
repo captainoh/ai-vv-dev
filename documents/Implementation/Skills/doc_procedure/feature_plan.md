@@ -120,6 +120,9 @@ skills/
 
 ## 변경이력
 
+- **2026-08-22 (2차)** — 두 skill 의 검사 표에 **`R3`** 를 등재했다(`검사 D3`).
+  경위: [`source_ref_guard`](../../../Works/source_ref_guard/walkthrough.md).
+
 - **2026-08-22** — 두 skill 의 검사 표에 **`D17`·`D18`(마커)** 를 등재했다(`검사 D3`).
   경위: [`marker_rollout`](../../../Works/marker_rollout/walkthrough.md).
 

@@ -20,4 +20,5 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 242 | 2026-08-23 | [「미정」을 적는 형태에 층을 줬다](completed_241_270/entry_2026-08-23_undecided_form_hierarchy.md)<!--r980106244371--> | — |
 | 241 | 2026-08-23 | [entry_2026-08-23_frontmatter_file_anchor](completed_241_270/entry_2026-08-23_frontmatter_file_anchor.md)<!--r386772673937--> | — |

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t788023521099
 ---
 
 ## Phase 2 — 현재 구조와 엔진 경계를 적었다 ✅ (2026-08-14)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 [SR-36]<!--r819939602229--> |
-| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) |
+| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md)<!--r218628221406--> |
 
 - [x] 🟢 §1.1 **현재 구조** 신설 — 세 스킬의 실물과 부속
 - [x] 🟢 **엔진이 이 저장소에 없다**는 경계를 적었다
@@ -30,4 +31,4 @@ status: closed
 `subtree-absorb` 는 엔진이 **아예 없다** — `git subtree` 명령만 쓴다.
 **skill 이 반드시 엔진을 갖는 것은 아니다**를 보여 주는 사례다.
 
-**조율은 [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) 이 갖는다.**
+**조율은 [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md)<!--r218628221406--> 이 갖는다.**

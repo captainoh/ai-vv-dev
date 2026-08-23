@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t744376673988
 source:
   - documents/Integration_Test/Integration_Test.md
   - tests/test_eol_write.py
@@ -47,7 +48,7 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `SyRS` [SR-18]<!--r838906753666--> · [IT-19]<!--r974738402295--> 요구 칸 | **여기**(이 폴더) |
-| B | `SDD` §11 · [DD-RM-10]<!--r962239496057--> · 이행표 · 진입점 `implements` | [`rule_monitoring` Phase 24](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_89.md) |
+| B | `SDD` §11 · [DD-RM-10]<!--r962239496057--> · 이행표 · 진입점 `implements` | [`rule_monitoring` Phase 24](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_89.md)<!--r878499826186--> |
 | C | 검증 · 마감 | **여기** |
 
 ## 5. 순서

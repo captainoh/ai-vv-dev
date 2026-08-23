@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-06
 status: closed
+tag: t903452242635
 ---
 
 # 폴더가 된 문서 규격을 [체계 §3]<!--r854400251458--> 으로 옮긴다 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r575743170288--> |
+| **진척** | [work_task.md](work_task.md)<!--r842699901163--> |
 | **결과** | [체계 §3.15]<!--r684398677296--> 신설 · 짝 문서 예시 3종 · **잔여 참조 5건** · 검사 4종 통과 |
 | **작성자** | Claude (Opus 5, 1M context) |
 

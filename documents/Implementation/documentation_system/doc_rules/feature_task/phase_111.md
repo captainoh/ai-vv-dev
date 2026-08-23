@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t284219555943
 ---
 
 ## Phase 111 — 사전이 추적 ID 도 담는다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD` `DD-DS-05`(신설) · `SDD_Top` §2 · 체계 §4.3.2 (`v8.84`) |
-| **계기** | 조율형 [`tag_id_index`](../../../../Works/tag_id_index/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`tag_id_index`](../../../../Works/tag_id_index/work_plan.md)<!--r675973835632--> — **Phase B** |
 
 - [x] `documentation_system_design.md` 에 **[DD-DS-05]<!--r421715615669-->** — 정의처 규칙 넷 · 닻을 안 심는 근거
 - [x] `SDD_Top` §2 대응표에 **[SR-54]<!--r709669863690-->**

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t144756945565
 ---
 
 ## Phase 05 — 작업 원칙에 닻을 심고 `WP` 표기로 바꿨다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md` — 원문 **31곳** · 머리글 표 |
-| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md) D단 |
+| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md)<!--r930429565626--> D단 |
 | **성격** | 배포는 **사용자 손**이다 — `bootstrap_profile.ps1` 을 돌려야 작업공간에 든다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용

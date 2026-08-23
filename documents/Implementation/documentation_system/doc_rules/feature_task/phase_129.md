@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t284307245500
 ---
 
 ## Phase 129 — 결정 근거 둘을 ADR 로 떼고 지도 결손을 메웠다 🟢 (2026-08-19)

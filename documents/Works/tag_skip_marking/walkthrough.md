@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-22
 status: closed
+tag: t723841559817
 ---
 
 # 결과 보고 — 남은 28건에 제외 표시
@@ -13,7 +14,7 @@ status: closed
 
 ## 1. 문제
 
-[`tag_link_residue`](../tag_link_residue/walkthrough.md) 가 남긴 28건은 파일 면제로 조용했다.
+[`tag_link_residue`](../tag_link_residue/walkthrough.md)<!--r406501425319--> 가 남긴 28건은 파일 면제로 조용했다.
 **조용한 이유가 「그 표기가 정당해서」가 아니라 「그 파일을 안 봐서」** 였다.
 
 같은 표기를 갱신형 문서에 쓰면 그 자리에서 걸리고, **고칠 방법이 없다** —

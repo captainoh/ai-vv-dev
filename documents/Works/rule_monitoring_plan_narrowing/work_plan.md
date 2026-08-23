@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-06
 status: closed
+tag: t361311148298
 source:
   - documents/Works/rule_monitoring_introduction/work_plan.md
 ---
@@ -18,7 +19,7 @@ source:
 > [!NOTE]
 > **상위 링크가 없다 — 왜 없는지 적는다**([체계 §4.9]<!--r333758366061--> 셋째 경우).
 > 설계·요구를 **이행하지도 고치지도 않는다** — **문서 배치**를 바꾼다.
-> [Feature 분할](../rule_monitoring_feature_split/walkthrough.md)의 후속이며 같은 성격이다.
+> [Feature 분할](../rule_monitoring_feature_split/walkthrough.md)<!--r679945860448-->의 후속이며 같은 성격이다.
 
 ---
 
@@ -94,7 +95,7 @@ source:
 
 ## 7. 되돌리기
 
-커밋 하나. [Feature 분할](../rule_monitoring_feature_split/walkthrough.md)과 **따로 커밋**해
+커밋 하나. [Feature 분할](../rule_monitoring_feature_split/walkthrough.md)<!--r679945860448-->과 **따로 커밋**해
 그것만 되돌릴 수 있게 한다.
 
 ---

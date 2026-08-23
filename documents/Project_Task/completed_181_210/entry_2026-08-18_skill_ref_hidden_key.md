@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-18
 status: reviewed
+tag: t948310893105
 ---
 
 # 202차 — 열쇠를 숨은 번호로 뒤집었다 (2026-08-18)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/skill_ref_hidden_key/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/skill_ref_hidden_key/walkthrough.md)<!--r657352265007--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

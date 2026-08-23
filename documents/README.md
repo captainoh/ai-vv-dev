@@ -2,13 +2,14 @@
 type: moc
 updated: 2026-08-15
 status: reviewed
+tag: t230848911510
 ---
 
 # 문서 지도 — `ai_agent_skills`
 
 | 항목 | 내용 |
 |------|------|
-| **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system/README.md) §1.1) |
+| **프로젝트 분류** | **도구형** — 개발자 자신이 쓰는 도구·규약([체계](documentation_system/README.md)<!--r788597774391--> §1.1) |
 | **채택 범위** | **`OCD`**(v7.22 조건부 — 2026-08-09 조건 충족)·`SyRS`·`SDD`·`Integration_Test`(조건부) + **`Implementation/`**(v7.19 조건부 개방 — 산출물 Unit `Skills`·`Deploy` · v7.22) + `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` + 상시 문서 |
 | **제외** | `MRS/`(시장이 없다) · `OCD/`(**조건부** — 아직 필요가 없어 안 만들었다 · 체계 v7.22)<br>~~`Implementation/`~~ → 🟢 **2026-08-01 채택** — 종전 근거 *"그 자리는 `Works/` 가 맡는다"* 는 **반증됐다**(감시 장치는 종료되지 않고 계속 고쳐진다 · 체계 v7.19) |
 
@@ -21,18 +22,18 @@ status: reviewed
 
 | 알고 싶은 것 | 볼 곳 |
 |-------------|-------|
-| **누가 · 어떤 시나리오로 쓰나** | [OCD](OCD/OCD.md) |
-| **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md) |
-| **어떤 구조인가** | **[SDD_Top](SDD/SDD_Top.md)** — 설계가 넷이다. 어느 것이 무엇을 받는지 먼저 본다 |
+| **누가 · 어떤 시나리오로 쓰나** | [OCD](OCD/OCD.md)<!--r268616193816--> |
+| **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md)<!--r689615740742--> |
+| **어떤 구조인가** | **[SDD_Top](SDD/SDD_Top.md)<!--r480729162539-->** — 설계가 넷이다. 어느 것이 무엇을 받는지 먼저 본다 |
 | **왜 그렇게 정했나** (박제 — 현재 코드와 다를 수 있다) | [Decisions/](Decisions/) |
-| **접점이 맞는지 어떻게 확인하나** | [Integration_Test](Integration_Test/Integration_Test.md) |
-| **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)** |
+| **접점이 맞는지 어떻게 확인하나** | [Integration_Test](Integration_Test/Integration_Test.md)<!--r233517272191--> |
+| **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)<!--r589388193006-->** |
 | 재 보니 어떻더라 (박제) | [Analysis/](Analysis/) |
 | 값·구조 조회 | [Reference/](Reference/) |
-| **어떻게 설치·동기화하나** | [Guide/](Guide/install.md) |
-| **코드·hook·skill 이 어떻게 맞물리나** | [Guide/system_internals.md](Guide/system_internals.md) — 호출 순서·발화 조건 |
+| **어떻게 설치·동기화하나** | [Guide/](Guide/install.md)<!--r701349874799--> |
+| **코드·hook·skill 이 어떻게 맞물리나** | [Guide/system_internals.md](Guide/system_internals.md)<!--r471284716543--> — 호출 순서·발화 조건 |
 | 비기능 작업의 산물 | [Works/](Works/) |
-| 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md) |
+| 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md)<!--r181968203246--> |
 
 ## 2. 정본(SSOT) 표
 
@@ -45,7 +46,7 @@ status: reviewed
 | 완료 이력·예정 | `Project_Task.md` — **완료 이력은 `Project_Task/` 아카이브**([체계 §3.13.2]<!--r263143846134-->) |
 | 용어 | `glossary.md` |
 | **명령어 사용법** | 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
-| **설치·동기화·검증 절차** | **`Guide/`** — [install](Guide/install.md) · [workflow](Guide/workflow.md) · [verify](Guide/verify.md).<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다([체계 §3.12.2]<!--r242670707620-->) |
+| **설치·동기화·검증 절차** | **`Guide/`** — [Guide/](Guide/install.md)<!--r701349874799--> · [workflow](Guide/workflow.md)<!--r812776368279--> · [verify](Guide/verify.md)<!--r285635143294-->.<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다([체계 §3.12.2]<!--r242670707620-->) |
 | **`boundary`**(*"무엇은 하지 않는다"*) | **`SyRS/SyRS.md` §3** (SR-20[SR-20]<!--r974458169538-->~26) — 루트 README·Guide 는 링크만 |
 | **배포 매트릭스** | **`SDD/typed_manifest_design.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
 | **적용기 구조**(4단계·규약 3층·마커 2종) | **`SDD/typed_manifest_design.md` §13** |
@@ -62,7 +63,7 @@ status: reviewed
 |---|---|
 | **`documentation_system/` 폴더가 루트에 있다** | 🟢 **2026-08-15 에 [체계 §2]<!--r195714997360--> 문서 지도에 들어왔다**(체계 `v8.49` · 「두는 저장소에만」 단서와 함께). 종전에는 **지도에 없었다** — 아래는 그때의 설명이다. 이것은 **이 프로젝트의 문서가 아니라 작업공간 전체의 규칙서**이며, [체계 §11]<!--r837793185004--> 이 *"경로를 자동 로드 파일에 넣으라"* 고 요구해 **경로 안정성이 요구사항**이다. 저장소 3곳 + 자동 로드 파일 2개가 이 경로를 참조했다.<br>🟢 **2026-08-05: 규칙서 전체가 폴더 안으로 들어갔다** — 진입점은 `documentation_system/README.md`, 짝 문서는 `templates.md`, 결정 근거는 **그 폴더 안 `Decisions/`**(저장소의 `Decisions/` 와 범위가 다르다).<br>🟢 **2026-08-05 (2차): 옛 경로 stub 2개도 지웠다** — 박제 문서의 링크 **13건**(저장소 3곳)을 **링크 보수 예외**로 고쳤다(사용자 결정 · [체계 §5.2.1]<!--r827212297369-->). 루트에 남는 것은 **폴더 하나**뿐이다 |
 | ~~**`documentation_templates.md` 도 루트에 있다**~~ → 🟢 **2026-08-05 해소** | 위 규칙서의 **짝 문서**다(v7.12 분리). 종전 근거 *"같은 층에 두어 짝임을 드러낸다"* 는 규칙서가 **폴더**가 되면서 더 잘 지켜진다 — `documentation_system/templates.md` |
-| ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/work_plan.md) |
+| ~~**`Guide/` 가 없다**~~ → 🟢 **2026-07-30 신설 완료** | 옛 근거 ~~*"절차 정본이 루트 `README.md` 에 있다. 옮기면 두 벌이 된다"*~~ 는 **반증됐다** — 옮기지 **않아서** 두 벌이 됐다(실측 중복 4건).<br>경위: [guide_extraction](Works/guide_extraction/work_plan.md)<!--r533105971361--> |
 
 > `documents_system.png` 도 루트에 남는다 — `documentation_system/README.md` 가 **원 초안**으로 참조한다.
 
@@ -107,7 +108,7 @@ documents/
 > **검사 종수를 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) — 바뀌는 값이라
 > [체계 §4.6](documentation_system/04a_checks.md)<!--r111260224460--> 이 정본이다. 예전에 「14개 코드」로 적혀 있었고 낡아 있었다.
 > **앞의 넷은 «공유» 다** — 다른 저장소에서도 이 경로를 부른다. 복사본을 만들지 않는다.
-> 뒤의 둘은 **일회성 도구**이며 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md) 가 갖는다.
+> 뒤의 둘은 **일회성 도구**이며 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md)<!--r386066372161--> 가 갖는다.
 
 **추적성 사슬** (도구형 — **`OCD` 가 꼭대기** · 2026-08-09~):
 
@@ -125,7 +126,7 @@ OCD/OCD.md            (상위 없음 — 사슬의 끝 · `MRS` 는 두지 않�
 
 ## 변경이력
 
-- **2026-08-15** — 🔴 **머리글의 「적용 체계」 칸을 없앴다**(사용자 결정 · [ADR-0011](Decisions/0011_drop_applied_system_version.md)).
+- **2026-08-15** — 🔴 **머리글의 「적용 체계」 칸을 없앴다**(사용자 결정 · [ADR-0011](Decisions/0011_drop_applied_system_version.md)<!--r762869056553-->).
   **세 번째 밀림이었다** — `v7.18`(실제 `v8.6`) · `v8.7`(두 판) · `v8.11`(실제 **`v8.49`** · **38판**).
   값을 갱신하지 않고 **자리를 없앤 근거**는 셋이다 — 체계가 그 칸을 **요구한 적이 없고**,
   어느 검사도 보지 않으며(`source:` 자체가 없다), **이 저장소는 체계의 원산지**라
@@ -150,7 +151,7 @@ OCD/OCD.md            (상위 없음 — 사슬의 끝 · `MRS` 는 두지 않�
   옛 경로 stub 2개도 지웠다. 박제 문서의 **링크 13건**(저장소 3곳)을 **링크 보수**로 고쳤다 —
   평문 서술 59건은 **그때의 사실**이라 그대로 두었다([체계 §5.2.1]<!--r827212297369--> 신설).
   §2 정본 표·§4 폴더 배치·스크립트 표(`gen_changelog_index.py` 등재)를 함께 맞췄다.
-  경위: [doc_system_relocate](Works/doc_system_relocate/walkthrough.md)
+  경위: [doc_system_relocate](Works/doc_system_relocate/walkthrough.md)<!--r245522556625-->
 
 - **2026-07-30 (8차)** — 적용 체계를 **v7.18** 로 올렸다(**§5.3 (b) 노후 배너 규격** 신설).
   이 프로젝트에 대한 영향은 **박제 문서 5개의 배너가 대조표로 바뀐 것**이다 —
@@ -198,11 +199,11 @@ OCD/OCD.md            (상위 없음 — 사슬의 끝 · `MRS` 는 두지 않�
 - **2026-07-30** — 적용 체계를 **v7.12** 로 올리고, 루트 예외를 **2건 → 3건**으로 늘렸다.
   [체계 §3]<!--r854400251458--> 의 작성예시 16개(441행)가 **`documentation_templates.md`** 로 분리되어 루트에 파일이 하나 늘었다.
   `Guide/` 가 아니라 루트에 둔 이유는 **규칙서와 같은 층에 있어야 짝임이 위치로 드러나기** 때문이다.
-  경위: [Works/doc_system_refactor/](Works/doc_system_refactor/work_plan.md)
+  경위: [Works/doc_system_refactor/](Works/doc_system_refactor/work_plan.md)<!--r832048319157-->
 
 - **2026-07-29** — 최초 작성. 문서 체계 **v7.9** 마이그레이션으로 `documents/` 를 **도구형 부분 적용**으로 재작성하며 신설했다.
   이전에는 진입점이 없어 **어디에 무엇이 있는지 알려면 폴더를 뒤져야 했다.**
-  경위: [Works/doc_system_migration/](Works/doc_system_migration/work_plan.md)
+  경위: [Works/doc_system_migration/](Works/doc_system_migration/work_plan.md)<!--r853573408802-->
 
 ---
 

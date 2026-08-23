@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-14
 status: closed
+tag: t961218833317
 ---
 
 # 진척 — 원문자 표기 정정
@@ -11,7 +12,7 @@ status: closed
 | **현재 단계** | **전 Phase 완료 (2026-08-14)** |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 |
-| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md)<!--r384057950054--> · 결과는 [walkthrough](walkthrough.md)<!--r631229681187--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
@@ -42,12 +43,12 @@ status: closed
 
 **`updated:` 는 올리지 않았다.** 표기만 바뀌고 내용은 그대로여서
 날짜를 올리면 「최근 검토됨」이라는 거짓 신호가 된다
-→ **근거는 [walkthrough §3.1](walkthrough.md)**
+→ **근거는 [walkthrough](walkthrough.md)<!--r631229681187--> §3.1**
 
 ## Phase 3 — 못 고치는 1건 판정 ✅ (2026-08-14)
 
 - [x] `documentation_system/CHANGELOG.md` 1건을 **잔여**로 확정
-      → 근거는 [walkthrough §5](walkthrough.md)
+      → 근거는 [walkthrough](walkthrough.md)<!--r631229681187--> §5
 
 ## Phase 4 — 체계 되먹임 ✅ (2026-08-14 · 체계 v8.42)
 

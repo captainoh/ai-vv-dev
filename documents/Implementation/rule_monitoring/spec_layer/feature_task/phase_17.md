@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t555473969151
 ---
 
 ## Phase 17 — 코드↔문서 정합 전수 대조 ✅ (2026-08-02)

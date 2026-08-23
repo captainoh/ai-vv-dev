@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t986675782191
 ---
 
 ## Phase 35 — 나머지 문서의 🟢·🟡·⬜ 정리 ✅ (2026-08-04)

@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-06
 status: closed
+tag: t206765507259
 ---
 
 # Unit 계획서 좁히기 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r361311148298--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r261522482137--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 ---

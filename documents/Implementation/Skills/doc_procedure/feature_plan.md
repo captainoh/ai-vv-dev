@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-14
 status: draft
+tag: t682138365086
 source:
   - documents/SDD/skill_layer_design.md
   - skills/doc-work/SKILL.md
@@ -14,10 +15,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md) §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
 | **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` — **함께 바뀌는 네 스킬** |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
-| **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md) (2026-07-29 완료) |
+| **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -51,7 +52,7 @@ source:
 | **규칙 전문을 베끼지 않는다** | 절 번호로 가리킨다. 베끼면 네 번째 파생본이 된다 |
 | **검사 코드 목록은 전수여야 한다** | [체계 §4.6]<!--r111260224460--> 이 정본 — 어느 skill 도 부분집합을 갖지 않는다 |
 | **판정을 만들지 않는다** | `doc-trace` 가 후보만 내고 고르지 않는 근거 — `SyRS` [SR-28]<!--r760533883870--> |
-| **오탐을 믿고 고치지 않는다** | `doc-verify` 가 못 박은 원칙. 그래서 `--fix` 를 만들지 않았다.<br>2026-08-06 에 **경고 기준선**이 그 원칙의 짝을 얻었다 — 늘었을 때 **정탐이면 고치고 오탐이면 기준선을 올린다**([SDD](../../../SDD/rule_monitoring_design.md) §5.2) |
+| **오탐을 믿고 고치지 않는다** | `doc-verify` 가 못 박은 원칙. 그래서 `--fix` 를 만들지 않았다.<br>2026-08-06 에 **경고 기준선**이 그 원칙의 짝을 얻었다 — 늘었을 때 **정탐이면 고치고 오탐이면 기준선을 올린다**([SDD](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §5.2) |
 
 ---
 
@@ -76,16 +77,16 @@ skills/
 
 | 시점 | 무엇 | 어디에 |
 |---|---|---|
-| 2026-07-29 | 세 스킬 신설 | [`Works/skillization`](../../../Works/skillization/work_plan.md) |
-| 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`doc_checker`](../../rule_monitoring/doc_checker/feature_task.md) Phase 13 |
-| 2026-08-04 | **`doc-trace` 신설** — [SR-36]<!--r819939602229--> 이 비워 둔 「찾는 절차」 | [`hooks`](../../rule_monitoring/hooks/feature_task.md) Phase 4 |
-| 2026-08-09 | 판정 축을 체계에 맞췄다(`doc-place`·`doc-work`) | [Phase 1](feature_task/phase_01.md) |
-| 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md) |
-| 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) |
-| 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](feature_task/phase_03.md) |
-| 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](feature_task/phase_04.md) |
-| 2026-08-14 | **`doc-work` §2.7 을 「근거 diff 를 먼저」로** — 「부분 신선」 | [Phase 5](feature_task/phase_05.md) |
-| 2026-08-14 | 두 skill 절에 **`check_all` 7단계**(작업공간 축) 등재 | [Phase 6](feature_task/phase_06.md) |
+| 2026-07-29 | 세 스킬 신설 | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> |
+| 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`doc_checker`](../../rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> Phase 13 |
+| 2026-08-04 | **`doc-trace` 신설** — [SR-36]<!--r819939602229--> 이 비워 둔 「찾는 절차」 | [`hooks`](../../rule_monitoring/hooks/feature_task.md)<!--r680742804093--> Phase 4 |
+| 2026-08-09 | 판정 축을 체계에 맞췄다(`doc-place`·`doc-work`) | [Phase 1](feature_task/phase_01.md)<!--r516577897042--> |
+| 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md)<!--r477439109871--> |
+| 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135--> |
+| 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](feature_task/phase_03.md)<!--r464957836311--> |
+| 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](feature_task/phase_04.md)<!--r416238182315--> |
+| 2026-08-14 | **`doc-work` §2.7 을 「근거 diff 를 먼저」로** — 「부분 신선」 | [Phase 5](feature_task/phase_05.md)<!--r514755208880--> |
+| 2026-08-14 | 두 skill 절에 **`check_all` 7단계**(작업공간 축) 등재 | [Phase 6](feature_task/phase_06.md)<!--r955806639440--> |
 
 **2026-08-01 항목이 이 폴더가 생긴 이유다.** 스킬을 고쳤는데 적을 자리가 없어
 **감시 층 폴더에 얹었다.** 앞으로 같은 변경은 여기 적는다.
@@ -121,47 +122,47 @@ skills/
 ## 변경이력
 
 - **2026-08-22 (2차)** — 두 skill 의 검사 표에 **`R3`** 를 등재했다(`검사 D3`).
-  경위: [`source_ref_guard`](../../../Works/source_ref_guard/walkthrough.md).
+  경위: [`source_ref_guard`](../../../Works/source_ref_guard/walkthrough.md)<!--r867568268881-->.
 
 - **2026-08-22** — 두 skill 의 검사 표에 **`D17`·`D18`(마커)** 를 등재했다(`검사 D3`).
-  경위: [`marker_rollout`](../../../Works/marker_rollout/walkthrough.md).
+  경위: [`marker_rollout`](../../../Works/marker_rollout/walkthrough.md)<!--r204075159414-->.
 
-- **2026-08-17** — **유형 이름을 `module형` 으로**(체계 `v8.70` · [Phase 14](feature_task/phase_14.md)).
+- **2026-08-17** — **유형 이름을 `module형` 으로**(체계 `v8.70` · [Phase 14](feature_task/phase_14.md)<!--r739452043450-->).
   `doc-place` §0 표와 `doc-work` §6·§2.3 이 옛 이름을 쓰고 있었다.
   🔴 **규격만 고치면 AI 가 없는 유형 이름을 계속 쓴다** — `v7.22` 의 실사고가 그것이었다.
 
-- **2026-08-16 (10차)** — **`type` 은 파일 이름이 정한다**([Phase 13](feature_task/phase_13.md)).
+- **2026-08-16 (10차)** — **`type` 은 파일 이름이 정한다**([Phase 13](feature_task/phase_13.md)<!--r319505049682-->).
   §1.3 골격 표에 그 안내를 넣고 **옛 값이 회수됐음**을 밝혔다.
   🔴 **값 목록은 옮겨 적지 않았다** — [체계 §4.2.0]<!--r227778700382--> 이 정본이다(SSOT).
 
-- **2026-08-16 (9차)** — **`검사 F5`·`W14` 를 두 표에 등재**([Phase 12](feature_task/phase_12.md)).
+- **2026-08-16 (9차)** — **`검사 F5`·`W14` 를 두 표에 등재**([Phase 12](feature_task/phase_12.md)<!--r138902583508-->).
   `W14` 행에 *"지금 다 고치라는 뜻이 아니다"* 를 적었다 — **래칫**이기 때문이다.
 
-- **2026-08-16 (8차)** — **`검사 W13` 을 두 표에 등재**([Phase 11](feature_task/phase_11.md)).
+- **2026-08-16 (8차)** — **`검사 W13` 을 두 표에 등재**([Phase 11](feature_task/phase_11.md)<!--r586340073387-->).
   `W12` 가 `W11` **앞**에 있던 것도 번호순으로 되돌렸다 —
   [체계 §4.6]<!--r111260224460--> 은 `v8.65` 에서 고쳤는데 **skill 쪽 둘만 남아 있었다.**
 
-- **2026-08-16 (7차)** — **`L4` 범위 서술을 실제와 맞췄다**([Phase 10](feature_task/phase_10.md)).
+- **2026-08-16 (7차)** — **`L4` 범위 서술을 실제와 맞췄다**([Phase 10](feature_task/phase_10.md)<!--r892768180866-->).
   *"`Works/` 안만 본다"* 는 종전 서술인데, 지금은 **셋을 본다** —
   고정 이름 · 접두(`entry_*`·`completed_*`) · 폐기된 이름.
   🔴 **`Works/` 한정은 `walkthrough.md` 하나뿐이다.**
 
-- **2026-08-16 (6차)** — **skill 이 생성기를 부르게 했다**([Phase 9](feature_task/phase_09.md)).
+- **2026-08-16 (6차)** — **skill 이 생성기를 부르게 했다**([Phase 9](feature_task/phase_09.md)<!--r208842608998-->).
   `doc-work` §2.3 의 넷째 단계가 「손으로 옮긴다」에서 「생성기를 돌린다」로 바뀌었고,
   검사 표에서 **`D7` 행이 세 곳에서 함께** 사라졌다(`검사 D3` 가 그 일치를 센다).
   🔴 **배포는 남아 있다** — `install/sync_all.ps1` 은 사용자가 실행한다.
 
-- **2026-08-16 (5차)** — **skill 5건을 새 이름으로**([Phase 8](feature_task/phase_08.md)).
+- **2026-08-16 (5차)** — **skill 5건을 새 이름으로**([Phase 8](feature_task/phase_08.md)<!--r316069218889-->).
   **자리가 둘인 곳은 둘 다 적었다** — `진척서(work_task·feature_task)` 처럼.
   한쪽만 적으면 다른 자리에서 **틀린 지시**가 된다.
   🔴 **배포는 남아 있다** — `install/sync_all.ps1` 은 사용자가 실행한다.
 
-- **2026-08-16 (4차)** — **문서 종류에 맞춘 개명**([Phase 8](feature_task/phase_08.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
+- **2026-08-16 (4차)** — **문서 종류에 맞춘 개명**([Phase 8](feature_task/phase_08.md)<!--r316069218889--> · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)<!--r757328101927-->).
   skill 5건이 **새 파일 이름을 말하게 한다** — 🔴 **아직 하지 않았다**(3단).
   개명이 저장소 셋에서 다 끝나기 전에 새 이름을 말하면
   아직 안 옮긴 저장소에게 **틀린 지시**가 된다.
 
-- **2026-08-15 (3차)** — **skill 이 체계에서 갈라진 자리 넷**을 메웠다([Phase 7](feature_task/phase_07.md)).
+- **2026-08-15 (3차)** — **skill 이 체계에서 갈라진 자리 넷**을 메웠다([Phase 7](feature_task/phase_07.md)<!--r679339673640-->).
   🔴 **§1.1 이 규칙 위반을 «유도» 하고 있었다** — *"세 파일을 다 만든다"* 로만 적어
   `Implementation/` 의 `walkthrough` 제외가 없었다. 어제 정리한 **11건**이 그렇게 생겼다.
   **§2.3 에는 [체계 §3.14.2]<!--r183608548257--> 흐름의 «넷째 단계» 가 없었다** — 검사 표의 `D7` 행에만 있어

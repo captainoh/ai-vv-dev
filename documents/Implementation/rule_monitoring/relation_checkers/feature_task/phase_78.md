@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t389672937167
 ---
 
 ## Phase 78 — 계약 `phase-to-feature-plan`: Phase 를 더하면 계획서를 본다 ✅ (2026-08-15)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 [SR-33]<!--r875951831942-->(변경 계약) |
-| **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md) Phase A |
+| **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md)<!--r891161348684--> Phase A |
 
 - [x] 🟢 새 규칙 `phase-to-feature-plan` — `change_contract.common.yaml`
 - [x] 🟢 트리거는 **Phase 파일만** — `documents/Implementation/**/Work_Task/*.md`
@@ -38,6 +39,6 @@ status: closed
 `source:` 에 `Work_Task.md` 를 넣자는 안이 있었다.
 **그 파일은 생성물(색인)이다** — Phase 를 하나 더하면 내용과 무관하게 재생성되어
 *"근거가 바뀌었다"* 가 **늘 참**이 된다. 실측에서도 Feature 계획서 일곱의 `source:` 는
-전부 손으로 쓰는 문서였다 → [`Analysis`](../../../../Analysis/feature_plan_coverage.md) §5.
+전부 손으로 쓰는 문서였다 → [`Analysis`](../../../../Analysis/feature_plan_coverage.md)<!--r200769091492--> §5.
 
-**조율 있음** — 계획서 정비는 `doc_checker` [Phase 79](../../doc_checker/feature_task/phase_79.md) 가 맡았다.
+**조율 있음** — 계획서 정비는 `doc_checker` [Phase 79](../../doc_checker/feature_task/phase_79.md)<!--r177797834885--> 가 맡았다.

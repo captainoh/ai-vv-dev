@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-06-13
 status: reviewed
+tag: t582158215024
 ---
 
 # 분석 보고서: SKILL.md 내 절대 경로 제거 및 이식성 향상 방안

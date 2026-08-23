@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t267954419898
 ---
 
 # 2026-08-17 · v8.80 — `§helper` 도구 ID 는 «가리켜질 때» 다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.2.5<!--r619387331328--> 한 구절 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -20,7 +21,7 @@ status: reviewed
 실제 부여 범위는 [ADR-DS-0014](../Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 가 정한 **「가리켜지는 항목만」** 이다.
 
 **그 오해가 실제로 났다** — `Project_Task` 예정 67 을 「ID 부여 작업」으로 등재했는데,
-정작 필요한 것은 `helpers` 계획서의 **`implements` 한 줄**이었다([192차](../../Project_Task/completed_181_210.md)).
+정작 필요한 것은 `helpers` 계획서의 **`implements` 한 줄**이었다([192차](../../Project_Task/completed_181_210.md)<!--r696984145547-->).
 
 ## 2. 고친 문장
 
@@ -38,7 +39,7 @@ status: reviewed
 **작다고 느낀 변경에서 빠졌다** — 오늘 판이 여덟 번 올랐고 둘이 「한 구절 추가」였다.
 큰 변경은 절을 읽으면 알지만 **한 구절은 변경로그만이 이유를 갖는다.**
 
-경위: [`version_entry_check`](../../Works/version_entry_check/walkthrough.md)
+경위: [`version_entry_check`](../../Works/version_entry_check/walkthrough.md)<!--r752262232259-->
 
 ## 용어 요약표
 

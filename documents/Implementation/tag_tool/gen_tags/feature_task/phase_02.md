@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t680365220214
 ---
 
 ## Phase 02 — Tag 사전을 발견된 모든 자리에 만든다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — 대상 발견 · 상대경로 · 머리글 |
-| **계기** | 조율형 [`tag_dictionary_scope`](../../../../Works/tag_dictionary_scope/work_plan.md) — **Phase C·D** |
+| **계기** | 조율형 [`tag_dictionary_scope`](../../../../Works/tag_dictionary_scope/work_plan.md)<!--r171210506247--> — **Phase C·D** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 

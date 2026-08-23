@@ -3,15 +3,15 @@ type: decision
 id: ADR-0001
 updated: 2026-07-29
 status: accepted
+tag: t664921806324
 supersedes: []
 relates: []
 ---
 
-# ADR-0001 · 변경 계약(change-contract) — 차단이 아니라 경보로 만든다 [ADR-0001]<!--t664921806324-->
-
+# ADR-0001 · 변경 계약(change-contract) — 차단이 아니라 경보로 만든다
 > [!IMPORTANT]
 > **수명주기: 박제.** 이 문서는 **2026-07-19 의 결정**이다. 이후 고치지 않는다.
-> 장치가 **지금 어떻게 동작하는지**는 [`Reference/change_contract_internals.md`](../Reference/change_contract_internals.md) 가 갖는다(갱신형).
+> 장치가 **지금 어떻게 동작하는지**는 [`Reference/change_contract_internals.md`](../Reference/change_contract_internals.md)<!--r259437139087--> 가 갖는다(갱신형).
 > 명령어 사용법의 정본은 `skills/change-contract/SKILL.md` 다.
 
 | 항목 | 내용 |
@@ -105,7 +105,7 @@ GUI 카탈로그는 설정 정본(agent1)에서 **파생**되므로, 카탈로�
 
 ## 결과
 
-- 규칙 파일 스키마와 판정 방식이 정해졌다 → 현재 동작은 [내부 동작 문서](../Reference/change_contract_internals.md).
+- 규칙 파일 스키마와 판정 방식이 정해졌다 → 현재 동작은 [`Reference/change_contract_internals.md`](../Reference/change_contract_internals.md)<!--r259437139087-->.
 - **경보가 죽지 않도록 "접기"를 넣었다** — 안 한 것만 펼치고 한 것은 개수로 접는다.
   근거: 같은 저장소의 문서 신선도 검사가 **STALE 40건**을 쌓아 아무도 안 보게 된 전례가 있다.
   **경보는 많을수록 강해지는 것이 아니라 일정 수를 넘으면 죽는다.**

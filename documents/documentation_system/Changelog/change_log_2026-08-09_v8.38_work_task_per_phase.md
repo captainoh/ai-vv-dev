@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-09
 status: reviewed
+tag: t384974791330
 ---
 
 # 2026-08-09 · v8.38 — `Work_Task` 를 **Phase 별 폴더**로
@@ -70,7 +71,7 @@ Phase 는 **하나가 이미 한 화면**이라 묶으면 다시 커진다.
 | `hooks` 진입점 | 65 KB → **2.9 KB** |
 | 낱말 유실 | **0** |
 
-경위: [`Works/work_task_foldering/`](../../Works/work_task_foldering/walkthrough.md)
+경위: [`Works/work_task_foldering/`](../../Works/work_task_foldering/walkthrough.md)<!--r246601834884-->
 
 ## 용어 요약표
 

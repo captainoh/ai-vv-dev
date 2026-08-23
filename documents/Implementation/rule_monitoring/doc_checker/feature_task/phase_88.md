@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t385379900770
 ---
 
 ## Phase 88 — `project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **되는 항목** | 코드↔문서 정합성 보수 — 조율표 **Phase 1** |
 
-**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../../Works/doc_code_consistency_sweep/work_plan.md) Phase 1
+**경위**: 조율형 [`Works/doc_code_consistency_sweep`](../../../../Works/doc_code_consistency_sweep/work_plan.md)<!--r836940419171--> Phase 1
 
 - [x] 🟢 docstring 이 `TASK_FILES`·`TASK_DIRS` 를 말하게 했다
 - [x] 🟢 `SDD` 02 의 같은 서술 · **옵션 이름이 둘이라는 대비** 한 문단

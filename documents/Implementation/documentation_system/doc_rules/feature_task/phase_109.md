@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t306009166357
 ---
 
 ## Phase 109 — 절에 «이름» 을 주는 규격을 세웠다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `체계 §4.3.2`(신설) · `§4.2.0` 에 `tag_index` · `ADR-DS-0015`(신설) (`v8.82`) |
-| **계기** | 조율형 [`tag_identifiers`](../../../../Works/tag_identifiers/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`tag_identifiers`](../../../../Works/tag_identifiers/work_plan.md)<!--r563552129705--> — **Phase A** |
 
 - [x] [ADR-DS-0015](../../../../documentation_system/Decisions/ADR-DS-0015_section_tags.md)<!--r938984474022--> — 무작위 번호가 [ADR-DS-0014](../../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 의 기각 근거 둘을 없앤다
 - [x] **[체계 §4.3.1]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-07-30
 status: reviewed
+tag: t878488616246
 ---
 
 # 2026-07-30 · v7.17 — 규격이 자기 자신과 어긋나 있었다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §1.4` · `체계 §4.2` · `체계 §4.2.1` · `체계 §4.2.2` · `체계 §4.6` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -35,4 +36,4 @@ status: reviewed
   **이번 감사의 1차 보고에 오탐이 1건 있었다** — *"`type: runbook` 이 규격 밖"* 은 **틀렸다**([체계 §4.2]<!--r703342184161--> 에 있었다).
   손으로 만든 대조 목록에서 그 값을 빠뜨린 탓이다. **F4 를 만든 이유가 바로 그것이다 —
   목록은 사람이 아니라 기계가 갖고 있어야 한다.**
-  경위: [doc_consistency_audit](../../Works/doc_consistency_audit/work_plan.md)
+  경위: [doc_consistency_audit](../../Works/doc_consistency_audit/work_plan.md)<!--r320772121896-->

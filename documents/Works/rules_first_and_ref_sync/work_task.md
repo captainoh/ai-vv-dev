@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-19
 status: closed
+tag: t147296332669
 ---
 
 # 진척 — 규칙을 먼저 본다 + 프로필 층 절 참조 동기화
@@ -14,14 +15,14 @@ status: closed
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r692001806294-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — 작업 원칙 [WP-31]<!--r820985017936--> 🟢 (2026-08-19)
 
 - [x] `profiles/workspace/CLAUDE.template.md` 「문서 작성」 절 끝에 [WP-31]<!--r820985017936--> 신설 — 제시한 문안 그대로
 - [x] 머리글 표의 번호 체계 `WP-12~WP-30`[WP-12]<!--r778184272634-->[WP-30]<!--r893727172931-->[WP-12]<!--r778184272634--> → **`WP-12~WP-31`[WP-12]<!--r778184272634-->[WP-31]<!--r820985017936-->[WP-12]<!--r778184272634-->** · 용어 요약표 2행
 - [x] [WP-29]<!--r890902799592-->·[WP-30]<!--r893727172931--> 의 점진 개편 인용을 [체계 §5.4]<!--r612884306329--> 로
-- [x] [Phase 04](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_04.md) · 되걸기 · 계획서 변경이력
+- [x] [Phase 04](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_04.md)<!--r677064495050--> · 되걸기 · 계획서 변경이력
 - [x] 🔴 **열쇠는 아직 안 붙였다** — [체계 §5.4]<!--r612884306329--> 까지만 적었다.
       숨은 번호는 **C단 도구가 네 건을 한꺼번에** 붙인다(그래야 `V1`·`V2` 가 의미를 갖는다)
 
@@ -30,7 +31,7 @@ status: closed
 - [x] [체계 §4.3.1]<!--r813540782699--> 에 **하위 절 둘** 신설
 - [x] **동기화 범위** — 판정 기준을 「배포되는가」 하나로. `profiles/`·`directives/` 를 대상에
 - [x] **제외 표시** — 줄 끝 `<!--tag:skip-->` · 붙이는 이는 사람 · 「대상」 행 제외와 같은 성격
-- [x] `v8.91` · 변경로그 · [Phase 119](../../Implementation/documentation_system/doc_rules/feature_task/phase_119.md) · 계획서 19차
+- [x] `v8.91` · 변경로그 · [Phase 119](../../Implementation/documentation_system/doc_rules/feature_task/phase_119.md)<!--r723761487748--> · 계획서 19차
 - [x] 🔴 **자동 판별을 만들지 않기로 적었다** — 백틱 안이라고 예시가 아니다.
       `documents/` 에는 백틱으로 감싼 **진짜 가리킴**이 여럿이고 그 형태가 맞다
 - [x] **`SDD` [DD-DS-06]<!--r455034603227--> 신설** — 신선도가 잡았다. 규격만 있고 설계가 비면 사슬이 끊긴다.
@@ -44,7 +45,7 @@ status: closed
 - [x] `SKIP_MARK`(`<!--tag:skip-->`) — `RECORD_ROW` 와 **같은 자리**에서 그 줄을 건너뛴다
 - [x] `sync_skills` → **`sync_refs`** · 옛 이름은 별칭(인자 `--sync-skills` 와 같은 방식)
 - [x] 회귀 시험 **3건** — 대상 확장 · 제외 표시 · **제외는 그 줄뿐** · `tests/README` 등재
-- [x] 전체 **488 통과** · [Phase 13](../../Implementation/tag_tool/gen_tags/feature_task/phase_08.md) · 계획서 변경이력
+- [x] 전체 **488 통과** · [Phase 13](../../Implementation/tag_tool/gen_tags/feature_task/phase_08.md)<!--r580087358389--> · 계획서 변경이력
 - [x] 🔴 **아직 돌리지 않았다** — `--sync-refs` 를 지금 돌리면 예시에 열쇠가 붙는다.
       **E단이 제외 표시를 먼저 붙인 뒤** 돌린다
 
@@ -52,8 +53,8 @@ status: closed
 
 - [x] 시험 실행 — `check_docs.py --docs profiles` · 문서 4개에서 **경고 61건**
 - [x] 내역: `R1` **40**(대부분 오탐) · `W9` 11 · `F1` **6**(규격 불일치) · 나머지 4
-- [x] 🔴 **기각** — [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md) ·
-      [doc_checker Phase 112](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_112.md) · 계획서 변경이력
+- [x] 🔴 **기각** — [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686--> ·
+      [doc_checker Phase 112](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_112.md)<!--r673119954303--> · 계획서 변경이력
 - [x] 대안을 `Project_Task` 예정 **81**로 등록 — 검사를 골라 켜는 인자
 - [x] **`검사 D4` 는 걸리지 않는다** — 단계 수가 그대로라 세 곳을 고칠 것이 없다
 - [x] 🔴 **E단 일부가 앞당겨졌다** — D단 중 `--sync-refs` 를 돌렸다가 **예시 두 곳에 열쇠가 붙었다**.
@@ -91,7 +92,7 @@ status: closed
 - [x] `V4` 통과 — 작업공간 두 파일에 [WP-31]<!--r820985017936--> **4곳** · 열쇠 **5곳**, 전역 3 CLI 에 요약 **1건씩**
 - [x] 표지 사전 예시가 배포본에서도 **열쇠 없이** 그대로다 — 제외 표시가 배포를 건너 살아남았다
 - [x] 작업공간 `CLAUDE.md`·`GEMINI.md` 의 **마커 밖 변경이력**에 한 줄씩
-- [x] [walkthrough](walkthrough.md) · 완료 **205차** 등재 · `Project_Task` §2 **79번** 삭제
+- [x] [walkthrough](walkthrough.md)<!--r460399746412--> · 완료 **205차** 등재 · `Project_Task` §2 **79번** 삭제
 
 ---
 

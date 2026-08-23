@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-15
 status: closed
+tag: t891161348684
 ---
 
 # Phase 를 만들어도 Feature 계획서를 아무도 안 본다 — 계획
@@ -35,7 +36,7 @@ status: closed
 | 그 **이동을 아무 데도 안 적었다** | 읽는 사람에게는 누락으로 보인다 |
 | Phase → 계획서를 보는 **장치가 0개** | 낡아도 아무도 말해 주지 않는다 |
 
-실측은 [`Analysis`](../../Analysis/feature_plan_coverage.md) 가 갖는다.
+실측은 [`Analysis`](../../Analysis/feature_plan_coverage.md)<!--r200769091492--> 가 갖는다.
 
 ## 2. 범위
 
@@ -79,8 +80,8 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | 계약 규칙 `phase-to-feature-plan` · 시험 2건 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_78.md) |
-| **B** | 계획서 §9 · 변경이력 3줄 · `updated` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_79.md) |
+| **A** | 계약 규칙 `phase-to-feature-plan` · 시험 2건 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_78.md)<!--r389672937167--> |
+| **B** | 계획서 §9 · 변경이력 3줄 · `updated` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_79.md)<!--r177797834885--> |
 | **C** | 실측 · 판정 · 마감 | **여기**(이 폴더) |
 
 **A 를 B 보다 먼저 한다** — 이번 작업이 Phase 둘을 만들므로, 계약을 먼저 넣으면

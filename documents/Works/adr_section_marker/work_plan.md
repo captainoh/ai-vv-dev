@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t755171840833
 source:
   - profiles/workspace/CLAUDE.template.md
   - profiles/claude/output-styles/readable-explanatory.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/` · `profiles/claude/` · `scripts/check_docs.py` · `tests/` |
-| **진척** | [work_task.md](work_task.md) · 결과는 `walkthrough.md`(마감 때) |
+| **진척** | [work_task.md](work_task.md)<!--r903736174087--> · 결과는 `walkthrough.md`(마감 때) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
@@ -53,8 +54,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 표지 사전 둘 — `profiles/` | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md) |
-| B | `SECTION_MARKS` · `_ref_targets` · 시험 넷 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| A | 표지 사전 둘 — `profiles/` | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
+| B | `SECTION_MARKS` · `_ref_targets` · 시험 넷 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | C | 우회 되돌리기 · 검증 · 마감 | 여기(이 폴더) |
 
 ## 4. A단 — 규칙(SSOT)
@@ -127,7 +128,7 @@ source:
 
 ## 변경이력
 
-- **2026-08-18** — 착수. 두 결함은 [199차 마감](../tag_alias_bulk/walkthrough.md) 뒤
+- **2026-08-18** — 착수. 두 결함은 [199차 마감](../tag_alias_bulk/walkthrough.md)<!--r769471935945--> 뒤
   `SKILL.md` 참조 방식을 분석하다 나왔다.
 
 ---

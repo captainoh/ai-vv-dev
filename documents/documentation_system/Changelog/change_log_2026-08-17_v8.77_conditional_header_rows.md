@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t555973001112
 ---
 
 # 2026-08-17 · v8.77 — 조건부 필수 행 · 라벨은 «낱말 포함»
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.1.1<!--r561244327749--> — 두 곳 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 > **사후 기록이다 (2026-08-17)** — 그날 규격만 고치고 이 항목을 쓰지 않았다.
@@ -42,7 +43,7 @@ status: reviewed
 ## 3. 그 뒤 — `검사 D12`
 
 이 두 정정이 선 **뒤에** 계열별 필수 행 검사를 켰다(첫 실행 **48건** · 래칫).
-경위: [186차](../../Project_Task/completed_181_210.md) · [`header_row_check`](../../Works/header_row_check/walkthrough.md)
+경위: [186차](../../Project_Task/completed_181_210.md)<!--r696984145547--> · [`header_row_check`](../../Works/header_row_check/walkthrough.md)<!--r271657090754-->
 
 ## 용어 요약표
 

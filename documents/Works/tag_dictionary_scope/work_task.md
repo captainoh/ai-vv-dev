@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t282361524866
 ---
 
 # 진척 — Tag 사전이 여럿일 수 있다
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 다섯 단 전부 |
-| **다음 작업** | 없음 — [보고](walkthrough.md) 로 넘어갔다 |
+| **다음 작업** | 없음 — [보고](walkthrough.md)<!--r265828392349--> 로 넘어갔다 |
 | **차단 요소** | 없음 — Tag 도입 F단이 끝나 차단이 풀렸다(196차) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r171210506247-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — `OCD` · `SyRS` 🟢 (2026-08-18)
 
@@ -37,7 +38,7 @@ status: closed
 - [x] `SDD_Top` §2 대응표에 **[SR-53]<!--r500305489772-->**
 - [x] **[체계 §4.3.1]<!--r813540782699-->** — 「사전 하나」 전제를 **여럿**으로
 - [x] 판 `v8.83` + 변경로그 · 색인 재생성(`검사 D14`)
-- [x] [`documentation_system` Phase 110](../../Implementation/documentation_system/doc_rules/feature_task/phase_110.md) ·
+- [x] [`documentation_system` Phase 110](../../Implementation/documentation_system/doc_rules/feature_task/phase_110.md)<!--r928735053965--> ·
       계획서 10차
 
 **변경 계약이 그 자리를 짚었다** — `syrs-to-design`(요구 표를 고쳤으니 설계를 보라)이
@@ -50,7 +51,7 @@ A단 뒤에 울었고, B단이 그 답이다. **순서가 맞았다는 증거다
 - [x] **머리글 링크도 상대경로** — 아래 D단이 그 자리를 잡았다
 - [x] `--check` 는 사전마다 기대값을 따로 계산
 - [x] 회귀 시험 **5건** 추가(18건) · 전체 **460건 통과** · 변이 18종
-- [x] [`helpers` Phase 07](../../Implementation/tag_tool/gen_tags/feature_task/phase_02.md) ·
+- [x] [`helpers` Phase 07](../../Implementation/tag_tool/gen_tags/feature_task/phase_02.md)<!--r680365220214--> ·
       계획서 4차
 
 ## D단 — 검사 확인 🟢 (2026-08-18)

@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-05
 status: closed
+tag: t523124803884
 ---
 
 # 체계 폴더 완결 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r208957558778--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r245522556625--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 ---
@@ -29,7 +30,7 @@ status: closed
 
 ## 기록
 
-- **2026-08-05** 착수·완료. 앞 작업([doc_system_split](../doc_system_split/work_plan.md))의 연장이다.
+- **2026-08-05** 착수·완료. 앞 작업([doc_system_split](../doc_system_split/work_plan.md)<!--r767254015810-->)의 연장이다.
 
 - **2026-08-05** 🔴 **사고 1 — 부트스트랩 중복 주입.** 마커를 못 찾아 작업 원칙이 두 벌로 들어갔다
   (`CLAUDE.md` 371 → 597줄). 원인은 **내 치환 스크립트가 LF 를 CRLF 로 바꾼 것**이고,

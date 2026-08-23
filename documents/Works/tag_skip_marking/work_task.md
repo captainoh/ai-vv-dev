@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t904786090366
 ---
 
 # 진척 — 남은 28건에 제외 표시
@@ -9,14 +10,14 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 단계 A~C 완료 |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r723841559817--> |
 | **차단 요소** | 없음 |
 
 > **조율표는 [계획서 §4](work_plan.md) 가 갖는다** — 여기 두 벌로 적지 않는다.  <!--tag:skip-->
 
 ## 단계 A — 근거 한 줄 🟢 (2026-08-22)
 
-→ [doc_rules Phase 137](../../Implementation/documentation_system/doc_rules/feature_task/phase_137.md)
+→ [doc_rules Phase 137](../../Implementation/documentation_system/doc_rules/feature_task/phase_137.md)<!--r678876659137-->
 
 - [x] A-1 [체계 §5.2.1]<!--r827212297369--> 에 **기계 지시 표시**를 넣는다
 - [x] A-2 판 상승 · `Changelog/` 항목(`검사 D14`)

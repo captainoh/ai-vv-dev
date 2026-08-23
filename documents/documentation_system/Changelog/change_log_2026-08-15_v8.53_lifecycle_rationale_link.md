@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-15
 status: reviewed
+tag: t452751973401
 ---
 
 # 2026-08-15 · v8.53 — `§5` 를 판정하고 경위 링크를 걸었다

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-15
 status: reviewed
+tag: t750450159993
 ---
 
 # 2026-08-15 · v8.55 — 이번 판들의 파급을 보수했다

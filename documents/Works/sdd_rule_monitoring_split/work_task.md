@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-06
 status: closed
+tag: t510702735565
 ---
 
 # 감시 층 SDD 정리·분할 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r171521470971--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r996738934672--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 ---

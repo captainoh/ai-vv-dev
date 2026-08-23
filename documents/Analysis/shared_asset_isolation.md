@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-06-19
 status: reviewed
+tag: t226905524817
 ---
 
 > 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**
@@ -16,13 +17,13 @@ status: reviewed
 > 배너가 둘을 뭉치면 문서의 요지가 무너진다 — 개명된 것은 **repo 안 자산**뿐이다.
 > 본문·제목은 **그때의 사실이므로 고치지 않는다**([체계 §5.3]<!--r667619027834--> (b)).
 > **파일명만** `shared_asset_isolation.md` 로 바꿨다 — 파일명은 사실이 아니라 **포인터**다(§5.3 예외).
-> 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)
+> 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
 
 > ⚠️ **파일명이 이 문서의 범위보다 좁다.**
 > 이 분석은 **(가) `directives/` 자산**과 **(나) Claude 자동 메모리**(`~/.claude/projects/…/memory/`)를 **둘 다** 다룬다 —
 > §2 4중 격리의 *"자동메모리 분리"* 행과 §3 휘발성 context 표가 (나)에 관한 것이다.
 > 이름을 `directives_` 로 바꾸면서 **(나)를 다룬다는 사실이 파일명에서 지워졌다.**
-> 두 개념의 구분은 [claude_memory_system.md §6](../Reference/claude_memory_system.md) 이 정본이다.
+> 두 개념의 구분은 [claude_memory_system.md §6](../Reference/claude_memory_system.md)<!--r827585985672--> §6 이 정본이다.
 
 # 메모리 공유·격리 및 휘발성 Context 분석
 

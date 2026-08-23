@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-02
 status: closed
+tag: t555984471499
 source:
   - documents/Works/pilot_agent_verification/walkthrough.md
   - documents/Project_Task.md
@@ -16,7 +17,7 @@ source:
 >
 > | 항목 | 값 |
 > |---|---|
-> | 근거 | [walkthrough](walkthrough.md)(2026-06-14) · `Project_Task.md` §2 완료 항목 |
+> | 근거 | [walkthrough](walkthrough.md)<!--r995146790173-->(2026-06-14) · `Project_Task.md` §2 완료 항목 |
 > | 재구성일 | 2026-08-02 |
 >
 > **여기 적힌 「범위」와 「검증」은 결과에서 역산한 것이다** — 착수 시점에 실제로
@@ -67,14 +68,14 @@ source:
 **가장 값진 결과는 「처음에는 배포되어 있지 않았다」는 것이다.**
 규칙만 보고는 알 수 없었고, **실제로 열어 봐야** 드러났다.
 
-상세는 [walkthrough](walkthrough.md) 가 갖는다.
+상세는 [walkthrough](walkthrough.md)<!--r995146790173--> 가 갖는다.
 
 ---
 
 ## 변경이력
 
 - **2026-08-02** — **역구성.** 체계 v7.23 소급 과정에서 이 폴더에 계획서가 없음이
-  검사 `D2` 로 드러났다. **없던 것을 지어내지 않고**, [walkthrough](walkthrough.md) 와
+  검사 `D2` 로 드러났다. **없던 것을 지어내지 않고**, [walkthrough](walkthrough.md)<!--r995146790173--> 와
   `Project_Task.md` 에 **실제로 적혀 있는 것만** 거꾸로 읽어 채웠다.
   **§2 범위와 §3 검증 기준은 결과에서 역산한 것**이며 그 사실을 배너에 밝혔다.
 

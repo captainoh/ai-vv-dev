@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t885599444686
 ---
 
 ## Phase 03 — 표지 사전에 `ADR` 을 열었다 🟢 (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `profiles/claude/output-styles/readable-explanatory.md` |
-| **계기** | 조율형 [`adr_section_marker`](../../../../Works/adr_section_marker/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`adr_section_marker`](../../../../Works/adr_section_marker/work_plan.md)<!--r755171840833--> — **Phase A** |
 | **성격** | 배포는 **사용자 손**이다 — `bootstrap_profile.ps1` 을 돌려야 작업공간에 든다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
@@ -42,5 +43,5 @@ status: closed
 
 ### 검사는 B단이다
 
-`scripts/check_docs.py` 의 `SECTION_MARKS` 는 [`doc_checker`](../../../rule_monitoring/doc_checker/feature_task.md) 가 받는다.
+`scripts/check_docs.py` 의 `SECTION_MARKS` 는 [`doc_checker`](../../../rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> 가 받는다.
 **규칙이 먼저고 검사가 뒤다** — 순서를 뒤집으면 검사가 규칙보다 넓어진다.

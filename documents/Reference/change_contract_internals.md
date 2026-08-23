@@ -2,6 +2,7 @@
 type: reference
 updated: 2026-08-14
 status: reviewed
+tag: t259437139087
 source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
 ---
 
@@ -12,7 +13,7 @@ source: [scripts/check_change_contract.py, documents/change_contract.common.yaml
 | **무엇** | *"여기를 고치면 저기도 고쳐야 한다"* 를 **바꾼 파일에 맞춰** 알려주는 장치 |
 | **수명주기** | **[갱신]** — 구현이 바뀌면 이 문서를 고친다 |
 | **명령어 사용법 정본** | `skills/change-contract/SKILL.md` — **여기서 반복하지 않는다**(SSOT) |
-| **왜 이렇게 만들었나** | [ADR-0001](../Decisions/0001_change_contract_design.md) **[박제]** |
+| **왜 이렇게 만들었나** | [ADR-0001](../Decisions/0001_change_contract_design.md)<!--r664921806324--> **[박제]** |
 | **성격** | **경보이지 차단이 아니다.** 오탐이 나므로 무시할 수 있어야 한다 |
 | **구현물** | `skills/change-contract/` (`SKILL.md` · `scripts/check_change_contract.py` · `templates/change_contract.yaml`) |
 
@@ -142,7 +143,7 @@ git 은 이 문제를 위해 hunk 헤더에 **감싸는 함수**를 적어 준�
     ✅ 이미 함께 고친 곳 5개 (그중 1개는 수정 시각 추정)
 ```
 
-안 한 것만 펼치고 한 것은 개수로 접는다. **근거는 [ADR-0001](../Decisions/0001_change_contract_design.md) 의 「결과」.**
+안 한 것만 펼치고 한 것은 개수로 접는다. **근거는 [ADR-0001](../Decisions/0001_change_contract_design.md)<!--r664921806324--> 의 「결과」.**
 
 ---
 
@@ -174,7 +175,7 @@ $ python scripts/check_change_contract.py --all
   - docs/schema.md                   ↳ 가드 없음(자동화 후보)
 ```
 
-**가드가 없는 항목이 다음에 자동화할 후보다.** 설계 의도는 [ADR-0001](../Decisions/0001_change_contract_design.md).
+**가드가 없는 항목이 다음에 자동화할 후보다.** 설계 의도는 [ADR-0001](../Decisions/0001_change_contract_design.md)<!--r664921806324-->.
 
 ---
 
@@ -239,7 +240,7 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
   코드를 읽고도 그렇게 됐으므로 **조회용 문서가 그 자리를 메워야 한다.**
 
 - **2026-07-29** — `change_contract/design_and_usage.md` 에서 **내부 동작만 분해**해 조회용 문서로 만들었다([체계 §10.3]<!--r162479871438-->).
-  설계 근거는 [ADR-0001](../Decisions/0001_change_contract_design.md) 로 갔다 — 수명주기가 다르기 때문이다
+  설계 근거는 [ADR-0001](../Decisions/0001_change_contract_design.md)<!--r664921806324--> 로 갔다 — 수명주기가 다르기 때문이다
   (동작은 구현이 바뀌면 **고쳐야** 하고, 결정은 **고치면 안 된다**).
 
 - **2026-07-19** — 원 문서 최초 작성 (Claude Code Opus 4.8).

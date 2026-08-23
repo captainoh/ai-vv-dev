@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-16
 status: closed
+tag: t470750232623
 ---
 
 # 새 `type` 부착 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| 계획서 | [`work_plan.md`](work_plan.md) |
-| 보고 | [`walkthrough.md`](walkthrough.md) |
+| 계획서 | [`work_plan.md`](work_plan.md)<!--r473572991257--> |
+| 보고 | [`walkthrough.md`](walkthrough.md)<!--r600334636394--> |
 | 조율표 | 계획서 §4 — 4단계는 세 Feature 가 갖는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

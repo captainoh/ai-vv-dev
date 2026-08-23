@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-17
 status: reviewed
+tag: t684830691607
 source: [tests/test_eol_write.py]
 ---
 
@@ -9,10 +10,10 @@ source: [tests/test_eol_write.py]
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §11` — [SR-18]<!--r838906753666--> 을 이행한다 |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음** — 상태 표시 전용
 
@@ -51,7 +52,7 @@ source: [tests/test_eol_write.py]
 | 2026-08-09 | 기준선 파일이 `CRLF` 로 기록됐다 |
 
 **세 번째에 회귀 시험으로 올렸다** — 고친 도구는 `check_doc_staleness` · `normalize_frontmatter` ·
-`relink_docs` 셋이다. 경위: [`crlf_write_fix`](../../Works/crlf_write_fix/walkthrough.md)
+`relink_docs` 셋이다. 경위: [`crlf_write_fix`](../../Works/crlf_write_fix/walkthrough.md)<!--r439103977117-->
 
 ### 11.3 이 규칙이 사는 자리
 
@@ -60,7 +61,7 @@ source: [tests/test_eol_write.py]
 | 요구 | `SyRS` **[SR-18]<!--r838906753666-->** — 품질 |
 | 설계 | **이 절**([DD-RM-10]<!--r962239496057-->) |
 | 시험 | `tests/test_eol_write.py` · **[IT-19]<!--r974738402295-->** |
-| 절차 | [`Guide/system_internals`](../../Guide/system_internals.md) — 신선도 절의 세부 |
+| 절차 | [`Guide/system_internals`](../../Guide/system_internals.md)<!--r471284716543--> — 신선도 절의 세부 |
 
 **절차 문서에만 있던 규칙이었다** — 2026-08-17 에 요구·설계로 올렸다(승격).
 
@@ -82,5 +83,5 @@ source: [tests/test_eol_write.py]
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§11` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§11` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

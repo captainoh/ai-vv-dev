@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t307097160582
 ---
 
 ## Phase 13 — [체계 §4.2.1]<!--r497268568364-->: `report` 의 `closed` 를 「선택」으로 명시 ✅ (2026-08-14)
@@ -24,4 +25,4 @@ status: closed
 `report` 는 유도가 **된다** — 넣으면 그 표의 뜻이 바뀐다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/walkthrough_status_unify`](../../../../Works/walkthrough_status_unify/work_plan.md) Phase B.
+[`Works/walkthrough_status_unify`](../../../../Works/walkthrough_status_unify/work_plan.md)<!--r499099222458--> Phase B.

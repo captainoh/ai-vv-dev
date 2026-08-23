@@ -3,16 +3,16 @@ type: decision
 id: ADR-0007
 updated: 2026-08-06
 status: accepted
+tag: t878035809022
 supersedes: []
 relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 ---
 
-# ADR-0007 · 감시 층 — **착수 시점의 진단과 설계 판단** [ADR-0007]<!--t878035809022-->
-
+# ADR-0007 · 감시 층 — **착수 시점의 진단과 설계 판단**
 | 항목 | 내용 |
 |------|------|
 | **결정** | 규칙 위반을 **A·B·C 세 범주**로 갈라 hook 과 subagent 에 하나씩 맡긴다(2026-07-31) |
-| **원래 자리** | [계획서](../Works/rule_monitoring_introduction/work_plan.md) §1·§3. 2026-08-06 에 여기로 옮겼다 |
+| **원래 자리** | [계획서](../Works/rule_monitoring_introduction/work_plan.md)<!--r598669239247--> §1·§3. 2026-08-06 에 여기로 옮겼다 |
 | **`SyRS` 원천** | 🔴 **`SyRS` §0 이 이 판단들을 요구의 원천으로 든다** — [SR-27]<!--r239583953602-->·[SR-28]<!--r760533883870--> · [SR-30]<!--r880583194675-->~[SR-32]<!--r561898453301--> |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 
@@ -20,7 +20,7 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 > **본문은 옮겨 온 원문 그대로다.** 요약하지 않았다 — 요약하면 사본이 되어 낡는다.
 >
 > **지금 구조는 여기 없다** — 범주는 **다섯**으로 늘었고(`A`·`A+`·`B`·`B+`·`C`)
-> 정본은 [`SDD`](../SDD/rule_monitoring_design.md) §1 이다.
+> 정본은 [`SDD`](../SDD/rule_monitoring_design.md)<!--r141733652089--> §1 이다.
 > **이 문서가 답하는 것은 «그때 무엇을 보고 그렇게 정했나» 뿐이다.**
 
 ---
@@ -30,11 +30,11 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 > **이 절은 착수 시점(2026-07-31)의 진단이다 — 지금 구조가 아니다.**
 > 범주는 넷으로 늘었고(`A`·`A+`·`B`·`C`), `B` 의 이름은 「행동 자체」로 넓어졌으며
 > *"없다"* 로 적힌 `B` 는 `H1`·`H3`·`H4` 로 이행됐다.
-> 현재 정본은 [SDD](../SDD/rule_monitoring_design.md) §1 이며,
+> 현재 정본은 [`SDD`](../SDD/rule_monitoring_design.md)<!--r141733652089--> §1 이며,
 > 이 표는 **그때 무엇이 비어 있었나**의 기록으로 남긴다.
 
 ~~체계의 규칙을 **"무엇을 보아야 지켜졌는지 알 수 있는가"** 로 가르면 셋이 된다.~~
-**넷이다** — `A`·`A+`·`B`·`C`([SDD](../SDD/rule_monitoring_design.md) §1).
+**넷이다** — `A`·`A+`·`B`·`C`([`SDD`](../SDD/rule_monitoring_design.md)<!--r141733652089--> §1).
 
 | 범주 (낡음) | 무엇을 보면 아는가 | 예 | 지금 장치 (낡음) |
 |---|---|---|---|
@@ -75,7 +75,7 @@ relates: [SR-27, SR-28, SR-30, SR-31, SR-32]
 | # | 판단 | 대안 | 택한 이유 |
 |:-:|------|------|-----------|
 | 1 | **hook 은 B, subagent 는 C** 를 맡는다 | 하나로 통합 | hook 은 판단을 못 하고 subagent 는 시점을 못 정한다. **역량이 상보적**이라 나누는 것이 자연스럽다 |
-| 2 | 배치는 **plugin `hooks/`** | 전역 `settings.json` · 프로젝트 `settings.local.json` | 전역은 이 작업공간 밖에서도 돌아 오작동한다. `settings.local.json` 은 **git 밖**이라 백업이 없고 원본이 저장소 밖에 생겨 불변식 1을 어긴다. plugin 은 `source: directory` 라 **라이브 직독**이며 `/reload-plugins` 만으로 반영된다([claude_structure](../Reference/claude_structure.md) 「Plugin」 절) |
+| 2 | 배치는 **plugin `hooks/`** | 전역 `settings.json` · 프로젝트 `settings.local.json` | 전역은 이 작업공간 밖에서도 돌아 오작동한다. `settings.local.json` 은 **git 밖**이라 백업이 없고 원본이 저장소 밖에 생겨 불변식 1을 어긴다. plugin 은 `source: directory` 라 **라이브 직독**이며 `/reload-plugins` 만으로 반영된다([claude_structure](../Reference/claude_structure.md)<!--r423836016114--> 「Plugin」 절) |
 | 3 | **차단하지 않고 알린다** | `PreToolUse`·`Stop` 에서 exit 2 로 차단 | hook 은 준수가 아니라 **대리 지표**만 본다. 막으면 우회 동기가 생기고, 우회는 **지표만 겨우 만족시키는 최소 행동**으로 나타난다 — §4.4 의 「거짓 신선」과 구조가 같다 |
 | 4 | **예정 8번을 대체하지 않고 병행**한다 | 8번을 취소하고 hook 으로 흡수 | 접근이 다르다 — 8번은 *"그 순간에 떠오르게 하는"* skill, H1 은 *"harness 가 강제로 주입하는"* hook 이다. **H1 이 통하면 8번의 사건 트리거가 영영 안 모일 수 있고**, 그것이 곧 8번을 만들지 않아도 된다는 증거가 된다 |
 | 5 | subagent 에 **`Write`·`Edit` 를 주지 않는다** | 감사와 수정을 함께 | `doc-verify` 가 이미 못 박았다 — *"오탐을 믿고 잘못 고치는 것이 이 작업의 가장 큰 위험이다."* 같은 이유로 `--fix` 를 **일부러 만들지 않았다** |

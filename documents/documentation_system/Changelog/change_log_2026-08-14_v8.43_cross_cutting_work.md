@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-14
 status: reviewed
+tag: t223959153374
 ---
 
 # 2026-08-14 · v8.43 — 산출물이 둘 이상의 자리에 걸칠 때를 정했다

@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-14
 status: closed
+tag: t823930029903
 ---
 
 # 진척 — `Works/` 배치 전수 판정
@@ -11,7 +12,7 @@ status: closed
 | **현재 단계** | **완료 (2026-08-14)** — Phase B~D 는 후보 0건으로 취소 |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 |
-| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md)<!--r497829441677--> · 결과는 [walkthrough](walkthrough.md)<!--r548337913971--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
@@ -26,7 +27,7 @@ status: closed
 
 - [x] Feature 신설일 **14개** · `Works` **56개** 최초 커밋일
 - [x] 세 질문으로 판정 — **여섯 범주** · 🟢 **삭제 후보 0건**
-- [x] ⚠ 별건 하나 발견 — `skill_staleness_analysis` → [경위](walkthrough.md)
+- [x] ⚠ 별건 하나 발견 — `skill_staleness_analysis` → [walkthrough](walkthrough.md)<!--r548337913971-->
 
 ## Phase B~D — **취소** (2026-08-14)
 

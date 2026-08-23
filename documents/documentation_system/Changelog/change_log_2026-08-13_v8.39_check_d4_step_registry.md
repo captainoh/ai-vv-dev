@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-13
 status: reviewed
+tag: t591546176724
 ---
 
 # 2026-08-13 · v8.39 — 검사 `D4` 신설 · `check_all` 단계를 skill 절과 대조한다
@@ -76,8 +77,8 @@ status: reviewed
 
 - `doc-work` §2.7 을 **다섯 단계**로 맞췄다 — 제목의 「넷」을 지웠다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->)
 - 전수 목록 **3곳** 등재 — [체계 §4.6]<!--r111260224460--> · `doc-verify` §3 · `doc-work` §4
-- 회귀 시험 **5건** · `SDD` [02_overview](../../SDD/rule_monitoring/02_overview.md) 반영
-- 경위: [`doc_checker` 계획서 §6](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)
+- 회귀 시험 **5건** · `SDD` [02_overview](../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> 반영
+- 경위: [`doc_checker` 계획서 §6](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> §6
 
 ---
 

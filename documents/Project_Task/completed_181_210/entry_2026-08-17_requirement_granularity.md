@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-17
 status: reviewed
+tag: t322844684479
 ---
 
 # 184차 — 요구를 넓히지 않고 신설한다 (2026-08-17)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [변경로그 v8.75](../../documentation_system/Changelog/change_log_2026-08-17_v8.75_requirement_granularity.md) |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [변경로그 v8.75](../../documentation_system/Changelog/change_log_2026-08-17_v8.75_requirement_granularity.md)<!--r465012246450--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

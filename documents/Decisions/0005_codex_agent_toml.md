@@ -3,12 +3,12 @@ type: decision
 id: ADR-0005
 updated: 2026-07-30
 status: accepted
+tag: t855065486632
 supersedes: []
 relates: [SR-02]
 ---
 
-# ADR-0005 · Codex 에이전트 포맷 정정 — YAML → TOML [ADR-0005]<!--t855065486632-->
-
+# ADR-0005 · Codex 에이전트 포맷 정정 — YAML → TOML
 | 항목 | 내용 |
 |------|------|
 | **결정 시점** | 2026-06-14 (설계 rev.5) |
@@ -20,7 +20,7 @@ relates: [SR-02]
 
 ## 맥락
 
-[ADR-0003](0003_single_repo_typed_manifest.md) 의 타입형 manifest 에는
+[ADR-0003](0003_single_repo_typed_manifest.md)<!--r298886917933--> 의 타입형 manifest 에는
 Codex 에이전트를 위한 `transform` rule 이 있었다 — `agents-as-codex-yaml`(산출: `skill/openai.yaml`).
 
 2026-06-14 에 3개 CLI 구조를 **디스크 실측 + 공식 문서**로 재조사했다.
@@ -43,7 +43,7 @@ Codex 에이전트를 위한 `transform` rule 이 있었다 — `agents-as-codex
 - 즉 앞선 `openai.yaml` 산출은 **로더가 읽지 않는 파일**이었다 — 배포는 됐으나 인식되지 않는다
 - **관련 재확인**: 같은 조사에서 Codex 가 **symlink 된 skill 폴더를 공식 지원**하고
   frontmatter 는 **`name`/`description` 만**(version 없음) 받는다는 것도 확인됐다 →
-  ADR-0003[ADR-0003](0003_single_repo_typed_manifest.md)<!--r298886917933--> 의 per-item junction + [ADR-0004](0004_external_review_response.md) 의 `skill_fm.strip` fallback 이 **정당함을 재확인**
+  ADR-0003[ADR-0003](0003_single_repo_typed_manifest.md)<!--r298886917933--> 의 per-item junction + [ADR-0004](0004_external_review_response.md)<!--r230222463273--> 의 `skill_fm.strip` fallback 이 **정당함을 재확인**
 
 ## 버린 대안
 
@@ -64,7 +64,7 @@ Codex 에이전트를 위한 `transform` rule 이 있었다 — `agents-as-codex
 
 > **«배포 성공 ≠ 인식 성공»** 이 이 결정의 교훈이다.
 > 처음에는 YAML 을 배포하고 성공으로 봤고, 지금은 TOML 이 배포됐으나 `/subagents` 에 안 보인다.
-> **파일시스템 확인과 런타임 확인을 따로 해야 한다** → [Guide/verify.md](../Guide/verify.md)
+> **파일시스템 확인과 런타임 확인을 따로 해야 한다** → [Guide/verify.md](../Guide/verify.md)<!--r285635143294-->
 
 ---
 

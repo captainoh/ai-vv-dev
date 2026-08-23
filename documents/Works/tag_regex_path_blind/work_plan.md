@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t358574652939
 ---
 
 # Tag 정규식이 «경로형» 을 못 읽는 것을 고친다 — 계획
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_tags.py` — 상수 여섯 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r541132336021--> · 결과는 [walkthrough](walkthrough.md)<!--r819789941618--> |
 
 ## 1. 배경·목적
 
@@ -56,9 +57,9 @@ status: closed
 | Phase | 무엇 | 자리 |
 |-------|------|------|
 | A | 시험 먼저 — 여섯을 붉게 | 여기(이 폴더) |
-| B | `check_docs` 셋 | [doc_checker Phase 141](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_141.md) |
-| C | `gen_tags` 셋 | [gen_tags Phase 18](../../Implementation/tag_tool/gen_tags/feature_task/phase_18.md) |
-| D | 대기열 정리 | 여기 — [work_task.md](work_task.md) |
+| B | `check_docs` 셋 | [doc_checker Phase 141](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_141.md)<!--r913154476383--> |
+| C | `gen_tags` 셋 | [gen_tags Phase 18](../../Implementation/tag_tool/gen_tags/feature_task/phase_18.md)<!--r660720307950--> |
+| D | 대기열 정리 | 여기 — [work_task.md](work_task.md)<!--r541132336021--> |
 
 ## 5. 영향 범위 (연관 코드)
 

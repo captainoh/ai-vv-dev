@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-02
 status: closed
+tag: t856403233434
 source:
   - documents/Works/stale_cleanup/walkthrough.md
   - documents/Project_Task.md
@@ -14,7 +15,7 @@ source:
 > 2026-08-02 에 체계 **v7.23**(작업 문서 3종 고정)을 소급하며 재구성했다.
 >
 > **다만 이 작업에는 계획이 «없었던» 것이 아니다.**
-> [walkthrough](walkthrough.md) 가 **계획서 역할을 겸했다** — 그 문서가 스스로
+> [walkthrough](walkthrough.md)<!--r568284025858--> 가 **계획서 역할을 겸했다** — 그 문서가 스스로
 > *"Claude 가 후속 수정 작업을 진행할 수 있도록 구현 방향을 정리한다"* 고 목적을 밝히고,
 > **§5 수정 방향 · §6 권장안 · §7 요청 작업 · §8 수용 기준**을 담고 있다.
 >
@@ -23,7 +24,7 @@ source:
 >
 > | 항목 | 값 |
 > |---|---|
-> | 근거 | [walkthrough](walkthrough.md)(2026-06-14 · Codex 작성) · `Project_Task.md` §2 |
+> | 근거 | [walkthrough](walkthrough.md)<!--r568284025858-->(2026-06-14 · Codex 작성) · `Project_Task.md` §2 |
 > | 재구성일 | 2026-08-02 |
 
 | 항목 | 내용 |
@@ -72,7 +73,7 @@ source:
 | **사용자 수기 파일 보존** | 우리가 만들지 않은 것은 건드리지 않는다 |
 | `-DryRun` 병용 | 지우기 전에 **후보만** 낸다 |
 
-세부 규칙과 대안 비교는 [walkthrough](walkthrough.md) **§5·§6** 이 갖는다.
+세부 규칙과 대안 비교는 [walkthrough](walkthrough.md)<!--r568284025858--> **§5·§6** 이 갖는다.
 
 ## 4. 검증 기준 (walkthrough §8)
 
@@ -89,14 +90,14 @@ source:
 ## 5. 결과
 
 **A안·B안 모두 반영 완료**(2026-06-14). 검증 5종 통과.
-상세는 [walkthrough](walkthrough.md) 최상단 대응 배너가 갖는다.
+상세는 [walkthrough](walkthrough.md)<!--r568284025858--> 최상단 대응 배너가 갖는다.
 
 ---
 
 ## 변경이력
 
 - **2026-08-02** — **역구성.** 체계 v7.23 소급에서 계획서 부재가 검사 `D2` 로 드러났다.
-  **얇게 썼다** — [walkthrough](walkthrough.md) 가 이미 계획서 역할을 겸하고 있어,
+  **얇게 썼다** — [walkthrough](walkthrough.md)<!--r568284025858--> 가 이미 계획서 역할을 겸하고 있어,
   같은 내용을 옮기면 **두 벌이 되어 갈라진다**([체계 §4.3]<!--r578290112078-->).
   여기 담은 것은 **성격·범위·설계 판단의 뼈대**뿐이며 세부는 전부 링크다.
   **자료에 없는 것은 적지 않았다** — 착수 동기·대안 검토 과정은 walkthrough 에

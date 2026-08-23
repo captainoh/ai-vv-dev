@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t318820485411
 ---
 
 # 진척 — 추적 ID 를 사전에 담는다
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 여섯 단 전부 (2026-08-18) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r899041879730--> 가 갖는다 |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r675973835632-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — `SyRS` [SR-54]<!--r709669863690--> 🟢 (2026-08-18)
 
@@ -36,7 +37,7 @@ status: closed
 - [x] `SDD_Top` §2 대응표에 **[SR-54]<!--r709669863690-->**
 - [x] **[체계 §4.3.1]<!--r813540782699-->** 에 「ID 계열」 한 덩이
 - [x] 판 `v8.84` + 변경로그 · 색인 재생성(`검사 D14`)
-- [x] [`documentation_system` Phase 111](../../Implementation/documentation_system/doc_rules/feature_task/phase_111.md) ·
+- [x] [`documentation_system` Phase 111](../../Implementation/documentation_system/doc_rules/feature_task/phase_111.md)<!--r284219555943--> ·
       계획서 11차
 
 **그래프 간선을 안 담는 것을 설계에 명시했다** — 참조를 목록으로 담으면 부피가 터진다
@@ -52,7 +53,7 @@ status: closed
 - [x] **번호 안정성** — 기존 사전의 번호를 재사용하고 새 ID 만 뽑는다
 - [x] 수집 **118개** — `SR` 45 · `ADR` 29 · `IT` 23 · `DD` 16 · `OC` 5
 - [x] 회귀 시험 **5건** 추가(23건) · 전체 **465건** · 변이 18종
-- [x] [`helpers` Phase 08](../../Implementation/tag_tool/gen_tags/feature_task/phase_03.md) · 계획서 5차
+- [x] [`helpers` Phase 08](../../Implementation/tag_tool/gen_tags/feature_task/phase_03.md)<!--r947083036005--> · 계획서 5차
 
 **전수를 확인했다** — `SyRS` 표 행 45개가 사전 45개와 **정확히 일치**한다.
 철회된 요구(`~~SR-35~~`)는 **안 잡는다** — 취소선은 정의처가 아니다.   <!--tag:skip-->
@@ -110,7 +111,7 @@ status: closed
 - [x] `V1`~`V6` — **`V3` 가 실패해 실제 결함을 찾았다**
 - [x] `gen_tags` 가 중복 ID 를 알리고 **exit 1** · 회귀 시험 2건
 - [x] 🔴 **`V2` 도 실패했다** — 정의처 **15건**이 인용을 가리켰다 → 계열의 「집」 규칙
-- [x] [DD-DS-05]<!--r421715615669--> 에 「집」 반영 · [`helpers` Phase 09](../../Implementation/tag_tool/gen_tags/feature_task/phase_04.md)
+- [x] [DD-DS-05]<!--r421715615669--> 에 「집」 반영 · [`helpers` Phase 09](../../Implementation/tag_tool/gen_tags/feature_task/phase_04.md)<!--r696179592744-->
 - [x] 시험 **468건** · 변이 18종 · `walkthrough` · **198차** 등재
 
 🔴 **`V3` 는 통과를 확인하러 갔다가 결함을 찾았다** — 같은 ID 가 둘이면

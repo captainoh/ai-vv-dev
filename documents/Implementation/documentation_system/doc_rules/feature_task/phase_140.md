@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t431856848180
 ---
 
 ## Phase 140 — 표기를 «자리» 로 정하게 했다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · 머리표 교체 |
-| **경위** | 조율형 [`tag_notation_by_position`](../../../../Works/tag_notation_by_position/work_plan.md) — **4단계** |
+| **경위** | 조율형 [`tag_notation_by_position`](../../../../Works/tag_notation_by_position/work_plan.md)<!--r680386023221--> — **4단계** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

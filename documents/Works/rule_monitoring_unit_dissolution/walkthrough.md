@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-18
 status: closed
+tag: t543739508493
 ---
 
 # 결과 보고 — Unit 층을 해체한다
@@ -102,7 +103,7 @@ status: closed
 | `검사 D12` 가 `Implementation` 계열을 안 잰다 | 같은 곳 **예정 70** |
 | `status_impl` 이 규격에만 있다 | 같은 곳 **예정 71** |
 
-**[조사](../../Analysis/unit_layer_necessity.md)가 「후속」으로 가리킨 예정 69 는 이 문서가 답한다.**
+**[조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866-->가 「후속」으로 가리킨 예정 69 는 이 문서가 답한다.**
 그 문서는 박제라 고치지 않았다([체계 §5]<!--r694602488538-->) — 어제 `deploy_chain` 보고서가 예정 65 를 가리켰을 때와 같다.
 
 **「Unit 층은 필요 없다」는 판정은 `Deploy`·`Skills` 에도 적용된다** — 둘 다 Unit 진입점이 없고,

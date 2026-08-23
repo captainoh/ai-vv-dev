@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-07
 status: closed
+tag: t996738934672
 ---
 
 # 감시 층 SDD 정리·분할 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r171521470971--> |
+| **진척** | [work_task.md](work_task.md)<!--r510702735565--> |
 | **결과** | **완료** — 한 파일(2,408줄)을 **진입점 1 + 규칙 8 + 변경이력 1 + 용어표 1** 로 갈랐다 |
 | **작성자** | Claude (Opus 5, 1M context) |
 

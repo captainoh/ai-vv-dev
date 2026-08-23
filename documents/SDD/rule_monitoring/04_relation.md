@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-14
 status: reviewed
+tag: t902514521578
 source:
   - scripts/check_change_contract.py
   - scripts/check_doc_staleness.py
@@ -12,11 +13,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §4` |
-| **먼저 읽을 것** | `SDD §1` 범주 `A+` → [01_categories.md](01_categories.md) |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **먼저 읽을 것** | `SDD §1` 범주 `A+` → [01_categories.md](01_categories.md)<!--r475985684991--> |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
 
@@ -132,7 +133,7 @@ source:
   괄호 표기로 우회하면 뜨기는 하나 **고친 경우와 구분하지 못해** 매번 같은 화면이 된다.
 - **방향은 양쪽 다 쓴다.** 사슬은 위에서 아래로 내려가지만(상위가 바뀌면 하위가 낡는다),
   **하위를 신설하면 상위의 «머리글» 이 낡으므로** 되돌아 올라가는 줄도 필요하다.
-- 경위: [진척](../../Implementation/rule_monitoring/relation_checkers/feature_task.md) `relation_checkers` Phase 14
+- 경위: [진척](../../Implementation/rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> `relation_checkers` Phase 14
 
 #### 조건은 «대리 지표» 다 — 전제가 깨지면 조용히 틀린다 (2026-08-07)
 
@@ -324,7 +325,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 - **두 벌을 남긴 근거가 실측으로 무너졌다.** *"`--scan` 기본값이 달라 공유하면 불편해진다"* 였는데,
   `documents` 만으로 돌려도 결과가 **글자 하나 다르지 않았다** — 그 저장소의 `tests`·`app` 에 `source:` 가 **0건**이다.
 - **미루는 동안 실제로 한 번 갈라졌다**(같은 날 · `is_immutable` 정의 누락).
-  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../../Works/staleness_dedup/work_task.md).
+  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../../Works/staleness_dedup/work_task.md)<!--r830326461694-->.
 - **`Dev_Wiki/provenance.py` 는 남는다** — 같은 아이디어의 조상이나 **대상이 위키 노트**라
   다른 도구이고, 위키는 **2026-07-27 동결**이다.
 
@@ -587,7 +588,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 
 #### 검증 둘은 1단이 다 채운다 — 「거짓 신선」은 검증이 아니다
 
-[`SyRS §1.1`](../../SyRS/SyRS.md) 이 [SR-34]<!--r548586679669--> 의 검증을 **둘로** 정한다.
+[`SyRS §1.1`](../../SyRS/SyRS.md)<!--r689615740742--> 이 [SR-34]<!--r548586679669--> 의 검증을 **둘로** 정한다.
 
 | 검증 | 어느 단이 채우나 |
 |---|---|
@@ -610,5 +611,5 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§4` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§4` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

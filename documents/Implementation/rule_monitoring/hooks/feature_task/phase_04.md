@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: draft
+tag: t719825251803
 ---
 
 ## Phase 4 — H3·H4 🟡 구현 완료 · 로직 확인 · **실발화 대기** (2026-07-31)

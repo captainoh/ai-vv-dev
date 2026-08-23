@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-08-15
 status: draft
+tag: t455557823047
 implements: [SR-01, SR-02, SR-36]
 source:
   - skills/
@@ -14,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
 | **하위** | [`Implementation/Skills/`](../Implementation/) — 각 스킬 묶음의 계획서 |
 | **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
 | **성격** | 「스킬 층이 지금 어떤 구조인가」. **사용법은 각 `SKILL.md` 가 갖는다**(SSOT) |
@@ -32,7 +33,7 @@ source:
 | 요구 | 이행하는 절 |
 |---|---|
 | [SR-36]<!--r819939602229--> 절차를 skill 로 | **§1** 층의 `boundary`·구성 · **§2** 묶음 |
-| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | **§3** — 상세는 [typed_manifest_design](typed_manifest_design.md) 이 갖는다 |
+| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | **§3** — 상세는 [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> 이 갖는다 |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | **§4** — `skills/` 축은 `documents/` 밖이다 |
 | [SR-10]<!--r837442057675--> 절대경로 금지 | **§1.2** — 엔진이 어디 살든 인자로 받는다 |
 
@@ -44,7 +45,7 @@ source:
 |---|---|
 | **실행 순서** — 무엇을 어떤 차례로 | **규칙 전문** — 절 번호로 가리킨다 |
 | **판정 질문** — 갈림길에서 무엇을 묻나 | 배경·근거 — `Decisions/`·`Analysis/` |
-| 명령어 사용법 | 설치·검증 절차 — [`Guide/`](../Guide/install.md) |
+| 명령어 사용법 | 설치·검증 절차 — [`Guide/`](../Guide/install.md)<!--r701349874799--> |
 
 **규칙을 베끼지 않는 이유가 이 층의 핵심 제약이다.**
 베끼는 순간 **네 번째 파생본**이 되고, 정본이 바뀌면 조용히 갈라진다.
@@ -68,7 +69,7 @@ skills/<name>/
 | `version` | 배포 스큐를 눈으로 보게 한다(§1.3) |
 | `allowed-tools` | Claude 전용. 다른 CLI 는 `skill_fm` 규칙이 처리한다(§3) |
 
-**부속 셋은 다섯 스킬만 갖는다** — 실측은 [`Analysis`](../Analysis/skill_layer_survey.md) §3.
+**부속 셋은 다섯 스킬만 갖는다** — 실측은 [`Analysis`](../Analysis/skill_layer_survey.md)<!--r409616123056--> §3.
 없는 것이 정상이다. `SKILL.md` 하나로 끝나는 것이 다수다.
 
 **본문이 갖출 것은 셋이다.** 절 이름까지 맞추지는 않는다.
@@ -80,7 +81,7 @@ skills/<name>/
 | **용어 요약표** | 작업 원칙 [WP-17]<!--r615032407641--> — 문서 일반 규칙이다 |
 
 > **소급하지 않는다.** 실측에서 배너는 **3 / 10**, 용어 요약표는 **7 / 10** 이다
-> ([`Analysis`](../Analysis/skill_layer_survey.md) §1·§2).
+> ([`Analysis`](../Analysis/skill_layer_survey.md)<!--r409616123056--> §1·§2).
 > 「손댈 때 함께」 채운다 — [체계 §5.4]<!--r612884306329--> 의 원문자 처리와 같은 방식이다.
 >
 > **절 이름을 고정하지 않은 근거**는 실측이다 — 전 스킬 공통 표제가 **하나도 없고**,
@@ -89,7 +90,7 @@ skills/<name>/
 **`pilot-hello` 는 이 셋에서 «영구 면제» 다** — 「손댈 때 함께」가 아니다.
 **제품이 아니라 대조군**이고(§2) 담을 용어가 0 개라, 손대는 날이 와도 판단이 같다.
 **그러므로 분모는 열이 아니라 아홉이다.**
-근거와 버린 대안: [ADR-0010](../Decisions/0010_pilot_hello_spec_exemption.md)
+근거와 버린 대안: [ADR-0010](../Decisions/0010_pilot_hello_spec_exemption.md)<!--r340398109046-->
 
 ### 1.2 🔴 엔진은 어디 사나 — 「공유하는가」가 가른다
 
@@ -143,9 +144,9 @@ skills/<name>/
 
 | 묶음 | Feature |
 |---|---|
-| 문서 절차 | [`doc_procedure`](../Implementation/Skills/doc_procedure/feature_plan.md) |
-| **저장소 운용** | [`repo_ops`](../Implementation/Skills/repo_ops/feature_plan.md) **(2026-08-09 신설)** |
-| 변환 | [`pandoc_slide`](../Implementation/Skills/pandoc_slide/feature_plan.md) |
+| 문서 절차 | [`doc_procedure`](../Implementation/Skills/doc_procedure/feature_plan.md)<!--r682138365086--> |
+| **저장소 운용** | [`repo_ops`](../Implementation/Skills/repo_ops/feature_plan.md)<!--r181589982462--> **(2026-08-09 신설)** |
+| 변환 | [`pandoc_slide`](../Implementation/Skills/pandoc_slide/feature_plan.md)<!--r318201048385--> |
 | 문서 도구 · 파일럿 | **없다** — `change-contract` 는 `boundary` 가 다르고 `pilot-hello` 는 제품이 아니다 |
 
 ---
@@ -153,13 +154,13 @@ skills/<name>/
 ## 3. 배포 — 여기서 정하지 않는다
 
 CLI 별 배포 방식(junction · copy · merge-block · transform)은
-[typed_manifest_design](typed_manifest_design.md) 이 갖는다. 여기서는 **`boundary`만** 적는다.
+[typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> 이 갖는다. 여기서는 **`boundary`만** 적는다.
 
 | `boundary` | 내용 |
 |---|---|
 | 원본 | `skills/` 뿐이다. 배포본을 고치면 다음 동기화에 덮인다 |
-| 등록 | `manifest.yaml` — 절차는 [`Guide/workflow`](../Guide/workflow.md) §5.1 이 정본 |
-| 인식 확인 | `/skills` 목록이 아니라 **직접 호출**로 한다([`Guide/verify`](../Guide/verify.md) §2-1) |
+| 등록 | `manifest.yaml` — 절차는 [`Guide/workflow`](../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본 |
+| 인식 확인 | `/skills` 목록이 아니라 **직접 호출**로 한다([`Guide/verify`](../Guide/verify.md)<!--r285635143294--> §2-1) |
 
 ---
 
@@ -199,9 +200,9 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 | 무엇 | 어디에 |
 |---|---|
 | 각 스킬의 사용법 | 그 스킬의 `SKILL.md` |
-| 왜 그렇게 정했나 | [`Decisions/`](../Decisions/0001_change_contract_design.md) · 각 계획서 |
-| 만든 경위(박제) | [`Works/skillization`](../Works/skillization/work_plan.md) · [`Works/register_antigravity_skill`](../Works/register_antigravity_skill/work_plan.md) |
-| 설치·검증 절차 | [`Guide/`](../Guide/install.md) |
+| 왜 그렇게 정했나 | [`Decisions/`](../Decisions/0001_change_contract_design.md)<!--r664921806324--> · 각 계획서 |
+| 만든 경위(박제) | [`Works/skillization`](../Works/skillization/work_plan.md)<!--r196404732546--> · [`Works/register_antigravity_skill`](../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
+| 설치·검증 절차 | [`Guide/`](../Guide/install.md)<!--r701349874799--> |
 
 ---
 
@@ -211,9 +212,9 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
   §1.3(`version:`) · §1.4(분량 상한 없음) · **§4 감시** · **§5 정본 자리** 신설.
   종전 §4 「여기 없는 것」은 **§6** 으로 밀렸다(인바운드 참조는 §1·§2 뿐이라 무해하다).
   **가장 큰 발견은 §1.2 다** — 엔진이 두 자리에 살고 가르는 축이 **「공유하는가」**인데
-  설계에 한 줄도 없었다. 수치는 [`Analysis`](../Analysis/skill_layer_survey.md) 가 갖는다(작업 원칙 [WP-21]<!--r476959438020-->).
+  설계에 한 줄도 없었다. 수치는 [`Analysis`](../Analysis/skill_layer_survey.md)<!--r409616123056--> 가 갖는다(작업 원칙 [WP-21]<!--r476959438020-->).
   **규정 넷은 소급하지 않는다** — 절 규격·`version:` 은 「손댈 때 함께」다.
-  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/work_plan.md).
+  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/work_plan.md)<!--r218628221406-->.
 
 - **2026-08-04** — **`doc-trace` 를 문서 절차 묶음에 더했다**(§2). 사용자 승인.
   `SyRS` [SR-36]<!--r819939602229--> 이 비워 둔 자리 하나를 채운다 — hook `H3` 가 *"검토할 때다"* 까지만 말하고

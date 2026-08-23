@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t491772512435
 ---
 
 # 233차 — 사슬 문서가 대기열을 가리키지 않게 했다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`chain_docs_no_queue_pointers`](../../Works/chain_docs_no_queue_pointers/walkthrough.md) — A·B |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`chain_docs_no_queue_pointers`](../../Works/chain_docs_no_queue_pointers/walkthrough.md)<!--r310884667675--> — A·B |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

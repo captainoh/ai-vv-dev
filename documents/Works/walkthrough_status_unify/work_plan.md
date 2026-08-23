@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t499099222458
 ---
 
 # 계획 — walkthrough `status` 통일
@@ -81,7 +82,7 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
 | A | walkthrough 14건 | **여기** |
-| B | [체계 §4.2.1]<!--r497268568364--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_plan.md) **Phase 13** |
+| B | [체계 §4.2.1]<!--r497268568364--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> **Phase 13** |
 | C | 예정 등재 | `Project_Task` §2 — **산출물이 아니다** |
 | D | 문서·마감 | **여기** |
 

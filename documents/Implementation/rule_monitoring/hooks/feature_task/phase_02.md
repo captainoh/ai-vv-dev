@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t830598768817
 ---
 
 ## Phase 2 — H2(`PostToolUse`) ✅ 실전 확인 통과 (2026-07-31)

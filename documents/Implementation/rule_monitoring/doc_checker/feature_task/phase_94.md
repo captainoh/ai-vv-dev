@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t460530328204
 ---
 
 ## Phase 94 — `검사 W13` 신설 · `W12` 판정 원천 확장 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `gen_module_task.py` |
-| **계기** | 조율형 [`completed_split_checks`](../../../../Works/completed_split_checks/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`completed_split_checks`](../../../../Works/completed_split_checks/work_plan.md)<!--r376199846841--> — **Phase A** |
 | **성격** | 🔴 **A-3 이 Phase D 의 선행이다** — 생성기가 초기 구간을 안 받으면 승격이 헛돈다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

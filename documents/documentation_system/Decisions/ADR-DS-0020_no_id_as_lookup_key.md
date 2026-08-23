@@ -3,15 +3,15 @@ type: decision
 id: ADR-DS-0020
 updated: 2026-08-20
 status: accepted
+tag: t786641911932
 supersedes: []
 relates: [SR-54, DD-DS-05]
 ---
 
-# ADR-DS-0020 · 추적 ID 를 «조회 열쇠» 로 쓰지 않는다 [ADR-DS-0020]<!--t786641911932-->
-
+# ADR-DS-0020 · 추적 ID 를 «조회 열쇠» 로 쓰지 않는다
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](../README.md) · [결정 지도](README.md) |
+| **진입점** | [체계 문서맵](../README.md)<!--r788597774391--> · [결정 지도](README.md)<!--r806028383998--> |
 | **결정** | ID **글자**를 열쇠로 삼는 색인을 두지 않는다. `SR-54`·`DD-DS-05` 를 **철회**했다 |
 | **적용 범위** | Tag 도구 — [체계 §4.3.1]<!--r813540782699--> 를 쓰는 모든 저장소 |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
@@ -68,7 +68,7 @@ relates: [SR-54, DD-DS-05]
 
 ## 6. 경위
 
-[`tag_alias_model`](../../Works/tag_alias_model/work_plan.md) Phase 2~3.
+[`tag_alias_model`](../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> Phase 2~3.
 
 ## 변경이력
 

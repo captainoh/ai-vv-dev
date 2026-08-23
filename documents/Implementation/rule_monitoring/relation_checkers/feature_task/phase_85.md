@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t705568368626
 ---
 
 ## Phase 85 — 변경 계약이 새 파일 이름을 가리키게 한다 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `contracts/` 안에서 옛 파일 이름을 가리키는 계약 |
-| **계기** | 조율형 [`rename_by_document_kind`](../../../../Works/rename_by_document_kind/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`rename_by_document_kind`](../../../../Works/rename_by_document_kind/work_plan.md)<!--r757328101927--> — **Phase B** |
 | **성격** | 계약은 **경로 문자열**로 짝을 맺으므로 개명이 곧 계약 파손이다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

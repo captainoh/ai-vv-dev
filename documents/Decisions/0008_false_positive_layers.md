@@ -3,16 +3,16 @@ type: decision
 id: ADR-0008
 updated: 2026-08-06
 status: accepted
+tag: t905988907648
 supersedes: []
 relates: [SR-27, SR-28, SR-33]
 ---
 
-# ADR-0008 · 감시 규칙이 오탐을 낼 때 — **세 층으로 갈라 판정한다** [ADR-0008]<!--t905988907648-->
-
+# ADR-0008 · 감시 규칙이 오탐을 낼 때 — **세 층으로 갈라 판정한다**
 | 항목 | 내용 |
 |------|------|
 | **결정** | 오탐을 만나면 **«무엇을 보면 갈리는가»** 를 먼저 묻는다 — 파일 목록 · 범위 · 내용 |
-| **상위** | [`SDD` rule_monitoring_design.md](../SDD/rule_monitoring_design.md) §3.3 |
+| **상위** | [`SDD` rule_monitoring_design.md](../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.3 |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 
 > [!NOTE]

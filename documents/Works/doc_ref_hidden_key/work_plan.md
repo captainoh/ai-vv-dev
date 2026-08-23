@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t310384798581
 source:
   - documents/documentation_system/04_format.md
   - documents/documentation_system/05_lifecycle.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.3.2·§5.2.1 · `scripts/gen_tags.py` · `documents/**` · `tests/` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r531611058402--> · 결과는 [walkthrough](walkthrough.md)<!--r681099321047--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 🔴 · 🟢 **끝남·통과** — 상태 표시 전용
@@ -58,9 +59,9 @@ Tag 를 붙이는 순간 그 절 번호는 **평문 서술에서 기계 관리 �
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | [체계 §4.3.1]<!--r813540782699-->·§5.2.1 · `v8.86` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| A | `--sync-refs` · 시험 넷 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| A | `검사 W8` 이 숨은 번호를 세지 않게 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| A | [체계 §4.3.1]<!--r813540782699-->·§5.2.1 · `v8.86` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| A | `--sync-refs` · 시험 넷 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| A | `검사 W8` 이 숨은 번호를 세지 않게 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | B | 3,015건 적용 | `documents/**` |
 | C | 검증 · 마감 | 여기(이 폴더) |
 

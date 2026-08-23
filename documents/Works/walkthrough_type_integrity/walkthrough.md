@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t794248830586
 ---
 
 # 결과 보고 — walkthrough 의 `type` 정합성
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | `type` **7건** 정정 · 템플릿 원인 제거 · 검사 **`L4`** 신설 |
 | 결과 | 파일명 ↔ `type` 이 **기계로 지켜진다**. 저장소 넷에서 오탐 0 |
-| 자리 | 여기 · [`documentation_system` Phase 12](../../Implementation/documentation_system/doc_rules/feature_task/phase_12.md) · [`doc_checker` Phase 73](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_73.md) |
+| 자리 | 여기 · [`documentation_system` Phase 12](../../Implementation/documentation_system/doc_rules/feature_task/phase_12.md)<!--r162733014527--> · [`doc_checker` Phase 73](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_73.md)<!--r812658191267--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** · 🔴 **가장 자주 틀리는 곳**
 

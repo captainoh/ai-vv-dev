@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-09
 status: closed
+tag: t335287222982
 ---
 
 # ID 체계 정비와 `OCD` 보강 — 계획서
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **목적** | 시나리오 ID 를 `OC-000N` 으로 세우고, `SR` 자릿수 정책을 정하며, `OCD` 의 빈 곳을 채운다 |
 | **변경 대상** | [`OCD`](../../OCD/OCD.md) · 체계 §3.2·§3.2.1 · `templates` · `tests/` |
-| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md)<!--r963666386731--> · 결과는 [walkthrough](walkthrough.md)<!--r742006396062--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

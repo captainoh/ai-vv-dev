@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-18
 status: reviewed
+tag: t137245965864
 ---
 
 # 2026-08-18 · v8.83 — 이름 사전은 여럿일 수 있다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §4.3.2` — 사전의 배치 규격 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -50,4 +51,4 @@ status: reviewed
 
 요구: [SR-53](../../SyRS/SyRS.md)<!--r500305489772--> · 운용: [OC-0005](../../OCD/OCD.md)<!--r916435838900--> ·
 설계: [DD-DS-04](../../SDD/documentation_system_design.md)<!--r422655843319--> ·
-경위: [`tag_dictionary_scope`](../../Works/tag_dictionary_scope/work_plan.md)
+경위: [`tag_dictionary_scope`](../../Works/tag_dictionary_scope/work_plan.md)<!--r171210506247-->

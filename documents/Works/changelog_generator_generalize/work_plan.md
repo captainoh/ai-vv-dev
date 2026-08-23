@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-08
 status: closed
+tag: t838293803200
 source:
   - scripts/gen_changelog_index.py
   - scripts/check_all.py
@@ -12,8 +13,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | **없다** — 개발 도구를 손보는 작업이라 이행도 설계 변경도 아니다([체계 §4.9]<!--r333758366061--> 셋째 갈래) |
-| **진척** | [work_task.md](work_task.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r469252999661--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r697885119610--> |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다([체계 §3.8.1]<!--r437816781805-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
@@ -22,7 +23,7 @@ source:
 > **왜 `Works/` 인가**(`doc-place` 판정 · 2026-08-08) — [체계 §3.8]<!--r255637057060--> 의 1차 기준은
 > *"목적이 그 산출물인가"* 이고 그렇다면 `Implementation/` 이다.
 > **그런데 보조 질문 1이 그것을 뒤집는다** — *"그 산출물을 «키워 온» 폴더가 있는가."*
-> 이 생성기는 [`Works/doc_system_relocate`](../doc_system_relocate/work_plan.md) 에서
+> 이 생성기는 [`Works/doc_system_relocate`](../doc_system_relocate/work_plan.md)<!--r208957558778--> 에서
 > 만들어졌고 그 issue 는 종료됐다. **키워 온 폴더가 없으면 `Works/`** 다.
 > Unit 셋(`Deploy`·`Skills`·`rule_monitoring`) 어디에도 안 맞아
 > **없는 Unit 을 지어내야 하는데**, 그것이 [체계 §3.8]<!--r255637057060--> 이 경고하는 상황이다.

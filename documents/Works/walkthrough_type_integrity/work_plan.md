@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t374091521888
 ---
 
 # 계획 — walkthrough 의 `type` 정합성
@@ -91,8 +92,8 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
 | A | 절 번호 복구 · `type` 7건 | **여기** |
-| B | `templates.md` 예시 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_plan.md) **Phase 12** |
-| C | 검사 `L4` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md) **Phase 73** |
+| B | `templates.md` 예시 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> **Phase 12** |
+| C | 검사 `L4` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> **Phase 73** |
 | D | 문서·마감 | **여기** |
 
 **순서는 C(초안) → A → C(확정) → B → D** 다 — V1 이 A 보다 앞서야 하기 때문이다.

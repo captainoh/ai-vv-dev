@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-22
 status: reviewed
+tag: t481132755478
 ---
 
 # 기계 지시층 신설 — 보고
@@ -10,7 +11,7 @@ status: reviewed
 |------|------|
 | **무엇을 했나** | 표시 이름 하나를 **두 축**으로 갈랐다 — `fixed`(갱신) · `no_check`(검사) |
 | **성격** | **박제** — 그때의 사실이다([WP-21]<!--r476959438020-->) |
-| **경위** | [work_plan.md](work_plan.md) · [work_task.md](work_task.md) |
+| **경위** | [work_plan.md](work_plan.md)<!--r205349603384--> · [work_task.md](work_task.md)<!--r854241006891--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과**
 

@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-23
 status: draft
+tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04,
              DD-TT-05, DD-TT-06, DD-TT-07]
 source:
@@ -13,18 +14,18 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md) — `DD-TT-01`~`07` |
-| **진척** | [feature_task.md](feature_task.md) |
+| **상위** | [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md)<!--r400381723350--> — `DD-TT-01`~`07` |
+| **진척** | [feature_task.md](feature_task.md)<!--r767435030204--> |
 | **산출물** | [`scripts/gen_tags.py`](../../../../scripts/gen_tags.py) |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` Tag 도구](../../../SDD/tag_tool_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md)<!--r400381723350--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 > **`DD-TT-06` 이 2026-08-23 에 바뀌었다** — 파일 닻이 `H1` 에서 **frontmatter** 로 간다.
 > 이 Feature 가 그것을 이행한다 — 조율형
-> [`frontmatter_file_anchor`](../../../Works/frontmatter_file_anchor/work_task.md) 단계 B~D.
+> [`frontmatter_file_anchor`](../../../Works/frontmatter_file_anchor/work_task.md)<!--r284319585816--> 단계 B~D.
 > **보존이 부여보다 먼저다** — `HEADER` 가 통짜 템플릿이라 심은 닻이 다음 실행에 사라진다.
 
 ---
@@ -41,12 +42,12 @@ source:
 
 > **Phase 01~12 는 종전에 `rule_monitoring/helpers/` 에 있었다**(2026-08-20 이전).
 > 그 Feature 는 helper 설계를 이행하므로 **자리를 잘못 잡은 것**이었고,
-> 조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) **Phase 5** 가 옮겼다.
+> 조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> **Phase 5** 가 옮겼다.
 > 번호는 `06`~`17` → `01`~`12` 로 다시 매겼다 — **번호 공간은 Feature 안에서 유일하다**([체계 §3.13.3]<!--r781179298565-->).
 
 ## 3. 다음에 할 것
 
-**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md) Phase 11** 이 받는다 —
+**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> Phase 11** 이 받는다 —
 표기 마이그레이션과 접두 제거.
 **Phase 7~9 는 끝났다** — 사전 왕복(13) · 별명 생성기(14) · ID 기계 제거와 모드 분리(15).
 
@@ -59,35 +60,35 @@ source:
   이 도구가 중첩형을 «만들던» 세 갈래를 막는다 — 추론 · 부착 · 접두형 이행.
   **자리 판정의 정본은 `check_docs` 로 갔다** — `RECORD_ROW`·`fence_mask` 와 같은 길이다.
   `implements` 를 `DD-TT-01`~`07` 로 넓혔다 — **`06` 이 빠져 있었다**(2026-08-20 신설분).
-  앞 문서화는 조율형 [`tag_nest_prevention`](../../../Works/tag_nest_prevention/work_plan.md) 가 갖는다.
+  앞 문서화는 조율형 [`tag_nest_prevention`](../../../Works/tag_nest_prevention/work_plan.md)<!--r465516478408--> 가 갖는다.
 
 - **2026-08-22 (3차)** — **`DD-TT-03` 의 펜스 제외가 «부분 해제» 됐다** — 마커는 본다.
   이행이 시작되면 이 도구가 **정의 줄과 마커 번호**를 다루게 된다.
-  경위: [`marker_notation`](../../../Works/marker_notation/walkthrough.md).
+  경위: [`marker_notation`](../../../Works/marker_notation/walkthrough.md)<!--r791524608395-->.
 
 - **2026-08-22 (2차)** — **설계가 실물을 따라왔다** — `DD-TT-03` 의 소스 갈래가
   「훑는다」에서 **「훑지 않는다」**로 바뀌었다. 이 도구는 처음부터 `*.md` 만 훑었고,
-  [SR-60]<!--r482523573845--> 은 **한 번도 이행된 적이 없었다**. 경위: [`tag_notation_by_position`](../../../Works/tag_notation_by_position/walkthrough.md).
+  [SR-60]<!--r482523573845--> 은 **한 번도 이행된 적이 없었다**. 경위: [`tag_notation_by_position`](../../../Works/tag_notation_by_position/walkthrough.md)<!--r209713855481-->.
 
-- **2026-08-22** — **[Phase 20](feature_task/phase_20.md)** — 펜스 판정을 `check_docs` 에서 가져온다.
+- **2026-08-22** — **[Phase 20](feature_task/phase_20.md)<!--r980470566635-->** — 펜스 판정을 `check_docs` 에서 가져온다.
   🔴 이 도구는 **글자를 고치므로** 펜스를 못 알아보면 그 안에 열쇠를 붙인다(실측 3건).
-  경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).
+  경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md)<!--r673028082474-->.
 
-- **2026-08-22 (229차)** — **접두형을 «살리지 않고 옮긴다»**([Phase 19](feature_task/phase_19.md)).
+- **2026-08-22 (229차)** — **접두형을 «살리지 않고 옮긴다»**([Phase 19](feature_task/phase_19.md)<!--r811432933846-->).
   `SKILL_REF` → **`PREFIX_REF`** 로 개명했다 — `skills/` 전용이 아닌 지 오래다.
   🔴 **저장소는 한 글자도 안 바뀌었다** — 남은 15건이 전부 도구가 안 보는 자리였다.
-  앞 문서화는 조율형 [`prefix_ref_retirement`](../../../Works/prefix_ref_retirement/work_plan.md) 이 갖는다.
+  앞 문서화는 조율형 [`prefix_ref_retirement`](../../../Works/prefix_ref_retirement/work_plan.md)<!--r128164531133--> 이 갖는다.
 
-- **2026-08-22 (228차)** — **경로형에서 절 번호 갱신이 멈추던 것을 고쳤다**([Phase 18](feature_task/phase_18.md)).
+- **2026-08-22 (228차)** — **경로형에서 절 번호 갱신이 멈추던 것을 고쳤다**([Phase 18](feature_task/phase_18.md)<!--r660720307950-->).
   `SKILL_REF` 의 그룹이 넷 → **다섯**이다. `SPAN_KEY`·`TAG_IN_TITLE` 도 경로를 받는다.
-  앞 문서화는 조율형 [`tag_regex_path_blind`](../../../Works/tag_regex_path_blind/work_plan.md) 이 갖는다.
+  앞 문서화는 조율형 [`tag_regex_path_blind`](../../../Works/tag_regex_path_blind/work_plan.md)<!--r358574652939--> 이 갖는다.
 
-- **2026-08-22 (227차)** — **갱신 제외를 `fixed` 로 이름 지었다**([Phase 17](feature_task/phase_17.md)).
+- **2026-08-22 (227차)** — **갱신 제외를 `fixed` 로 이름 지었다**([Phase 17](feature_task/phase_17.md)<!--r248278085249-->).
   이 도구가 보는 지시는 `fixed` 하나다 — `no_check` 는 검사 축이라 `check_docs.py` 가 본다.
-  앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md) 이 갖는다.
+  앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md)<!--r205349603384--> 이 갖는다.
 
 - **2026-08-20** — Feature 를 열었다. `helpers` 에서 Phase **12건**을 옮겨 왔다.
-  **설계가 형제로 서면서**([`tag_tool_design`](../../../SDD/tag_tool_design.md)) 짝 Unit 도 형제가 됐다 —
+  **설계가 형제로 서면서**([`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md)<!--r400381723350-->) 짝 Unit 도 형제가 됐다 —
   `SDD_Top` §1 이 **설계 하나 = Unit 하나**를 지킨다.
 
 ## 용어 요약표

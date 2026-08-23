@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-09
 status: closed
+tag: t742582110058
 ---
 
 # 치환 도구의 `write_text()` 를 걷어낸다 — 계획서
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **목적** | 도구가 파일을 CRLF 로 되쓰는 것을 막는다. **같은 원인의 사고가 세 번**이다 |
 | **상위 링크가 없는 이유** | 도구 결함 수정이라 **만족시킬 요구가 없다**. 세 파일 중 하나만 `SyRS` **SR-34**[SR-34]<!--r548586679669--> 의 신뢰성에 닿고 나머지 둘은 감시 층 밖이다 |
-| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md)<!--r882243522054--> · 결과는 [walkthrough](walkthrough.md)<!--r439103977117--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 
@@ -26,7 +27,7 @@ blob 은 LF 라 커밋은 안전하지만, **기준선을 CRLF 로 기록하면
 거짓 `STALE` 이 되살아난다** — 사고 경로가 닫히지 않았다.
 
 **대응은 이미 적혀 있었다.**
-[foldered_doc_spec walkthrough §1.3](../foldered_doc_spec/walkthrough.md) 이
+[foldered_doc_spec walkthrough §1.3](../foldered_doc_spec/walkthrough.md)<!--r934678701839--> §1.3 이
 *"치환은 `write_bytes()` 로 하거나 `open(..., newline="")` 을 쓴다"* 라 했는데,
 넷 중 **한 곳만** 고쳐졌다.
 

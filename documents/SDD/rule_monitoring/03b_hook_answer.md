@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-15
 status: reviewed
+tag: t686620836061
 source:
   - scripts/check_answer.py
   - hooks/hooks.json
@@ -11,18 +12,18 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §3.2` |
-| **먼저 읽을 것** | `SDD §2` 등급 축 → [02_overview.md](02_overview.md) |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **먼저 읽을 것** | `SDD §2` 등급 축 → [02_overview.md](02_overview.md)<!--r341432359681--> |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
 
 ### 3.2 hook `H5` — 답변 검사기를 `Stop` 에 건다 ([SR-39]<!--r152053730242--> · DD-RM-03) [DD-RM-03]<!--t198367223677-->
 
 **`check_answer.py` 가 `hooks.json` 의 `Stop` 배열에 걸려 있다 — 1단(알림형).**
-분석 정본: [answer_check_hook_integration](../../Analysis/answer_check_hook_integration.md).
+분석 정본: [answer_check_hook_integration](../../Analysis/answer_check_hook_integration.md)<!--r687848215521-->.
 
 #### 무엇을 검사하는가 — 답변 한 턴의 «찾을 수 있음»
 
@@ -245,5 +246,5 @@ frontmatter 도 링크 구조도 없어 **가독성 넷만 남는다.** 그래�
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§3.2` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§3.2` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t674675317809
 ---
 
 # 2026-08-16 · v8.57 — `§1 진행 중` 의 축을 「닫히는가」로 바로잡았다
@@ -80,10 +81,10 @@ if not target.endswith("Work_Task.md"):
 
 ## 6. 경위
 
-- 조율형 작업: [`Works/running_section_link_target`](../../Works/running_section_link_target/walkthrough.md)
-- 규칙 판: [`documentation_system` Phase 89](../../Implementation/documentation_system/doc_rules/feature_task/phase_89.md)
-- 검사기: [`doc_checker` Phase 89](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md)
-- 정정 대상: [`v8.56` 로그](change_log_2026-08-16_v8.56_running_section_finite_only.md)
+- 조율형 작업: [`Works/running_section_link_target`](../../Works/running_section_link_target/walkthrough.md)<!--r851344896750-->
+- 규칙 판: [`documentation_system` Phase 89](../../Implementation/documentation_system/doc_rules/feature_task/phase_89.md)<!--r255324896133-->
+- 검사기: [`doc_checker` Phase 89](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md)<!--r373613996262-->
+- 정정 대상: [`v8.56` 로그](change_log_2026-08-16_v8.56_running_section_finite_only.md)<!--r185193894211-->
 
 ## 용어 요약표
 

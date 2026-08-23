@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t881938795785
 ---
 
 ## Phase 6 — 가독성 지표와 검사 R1 을 검사기에 ✅ (2026-07-31) · 트랙 B

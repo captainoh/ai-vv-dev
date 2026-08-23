@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t905540843237
 ---
 
 ## Phase 123 — 열쇠를 코드 span 밖으로 🟢 (2026-08-19)

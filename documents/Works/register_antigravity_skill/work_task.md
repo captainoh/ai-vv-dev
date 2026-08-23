@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-06-13
 status: closed
+tag: t972260697581
 ---
 
 # 태스크 목록: Antigravity 스킬 등록

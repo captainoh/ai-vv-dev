@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t408077802708
 source:
   - scripts/gen_tags.py
   - scripts/check_docs.py
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `scripts/check_docs.py` · `skills/**` · `tests/` |
-| **진척** | [work_task.md](work_task.md) · 결과는 `walkthrough.md`(마감 때) |
+| **진척** | [work_task.md](work_task.md)<!--r778173101600--> · 결과는 `walkthrough.md`(마감 때) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 🔴 · 🟢 **끝남·통과** — 상태 표시 전용
@@ -22,7 +23,7 @@ source:
 
 ## 1. 배경 — 201차가 방향을 반대로 구현했다
 
-[201차](../skill_section_sync/walkthrough.md)는 **절 번호를 열쇠**로 삼아 **이름만** 채웠다.
+[201차](../skill_section_sync/walkthrough.md)<!--r599550665349-->는 **절 번호를 열쇠**로 삼아 **이름만** 채웠다.
 사용자가 지적한 원래 설계는 **숨은 번호가 열쇠**이고 **절 번호까지 파생값**이다.
 
 | | 201차 | 원래 설계 |
@@ -51,7 +52,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `gen_tags` 열쇠 뒤집기 · `check_docs` 두 곳 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| A | `gen_tags` 열쇠 뒤집기 · `check_docs` 두 곳 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | B | 126곳 마이그레이션 | `skills/` |
 | C | 박제 정정 · 검증 · 마감 | 여기(이 폴더) |
 

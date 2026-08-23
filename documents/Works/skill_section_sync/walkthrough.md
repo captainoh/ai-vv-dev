@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-18
 status: corrected
+tag: t599550665349
 ---
 
 # 결과 보고 — `SKILL.md` 의 참조 절 이름을 사전과 맞춘다
@@ -15,7 +16,7 @@ status: corrected
 > **정정 (2026-08-18)** — 본문의 «따라가지 않는 열쇠가 여기서는 낫다» 는 **틀렸다.**
 > 그 판정은 도구가 **이름만** 갱신하는 것을 전제했는데, 원래 설계는 숨은 번호를 열쇠로 삼아
 > **절 번호까지** 갱신하는 것이었다. 그러면 「보이는 번호가 틀린 채 남는다」는 전제가 사라진다.
-> 근거: [`Works/skill_ref_hidden_key/`](../skill_ref_hidden_key/work_plan.md)
+> 근거: [`Works/skill_ref_hidden_key/`](../skill_ref_hidden_key/work_plan.md)<!--r408077802708-->
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남·통과** — 상태 표시 전용
 
@@ -110,9 +111,9 @@ status: corrected
 ## 변경이력
 
 - **2026-08-18 (정정)** — §3 의 열쇠 판정이 틀려 취소선과 배너를 달았다.
-  방향을 되돌린 작업은 [`skill_ref_hidden_key`](../skill_ref_hidden_key/work_plan.md) 다.
+  방향을 되돌린 작업은 [`Works/skill_ref_hidden_key/`](../skill_ref_hidden_key/work_plan.md)<!--r408077802708--> 다.
 
-- **2026-08-18** — 작성. 세 단은 [진척서](work_task.md)가 갖는다.
+- **2026-08-18** — 작성. 세 단은 [진척서](work_task.md)<!--r784124540040-->가 갖는다.
 
 ---
 

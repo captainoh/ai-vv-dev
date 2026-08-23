@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t679324046182
 source:
   - documents/documentation_system/04_format.md
   - scripts/check_docs.py
@@ -54,8 +55,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 — [체계 §4.2.0]<!--r227778700382-->·§4.2.4·§5.2·§3.14 · 짝 문서 | [`documentation_system` Phase 99](../../Implementation/documentation_system/doc_rules/feature_task/phase_99.md) 🟢 |
-| B | 검사기 — 값 등재 · `L1` 예외 · `L4` 이름 · 시험 | [`doc_checker` Phase 97](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_97.md) 🟢 |
+| A | 규격 — [체계 §4.2.0]<!--r227778700382-->·§4.2.4·§5.2·§3.14 · 짝 문서 | [`documentation_system` Phase 99](../../Implementation/documentation_system/doc_rules/feature_task/phase_99.md)<!--r850641425634--> 🟢 |
+| B | 검사기 — 값 등재 · `L1` 예외 · `L4` 이름 · 시험 | [`doc_checker` Phase 97](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_97.md)<!--r288422277173--> 🟢 |
 | C | 실물 셋 부착 · `status` · 머리글 · 가독성 | **여기**(이 폴더) 🟢 |
 
 ## 5. 순서 — 🔴 값을 붙이기 전에 코드가 받아야 한다
@@ -84,7 +85,7 @@ frontmatter 세 줄과 코드 몇 줄이라 **단별로 되돌릴 수 있다.**
 ## 8. 결과 (2026-08-17 · 종료 시 1회)
 
 **세 단이 다 끝났다.** 검증 V1~V3 통과 · 새 값은 **하나**(`template`)뿐이다.
-계획과 달라진 다섯은 [walkthrough §3](walkthrough.md) 이 갖는다 — 여기 옮겨 적지 않는다.
+계획과 달라진 다섯은 [walkthrough §3](walkthrough.md)<!--r216413810685--> §3 이 갖는다 — 여기 옮겨 적지 않는다.
 
 ---
 
@@ -95,7 +96,7 @@ frontmatter 세 줄과 코드 몇 줄이라 **단별로 되돌릴 수 있다.**
   **조율형**([체계 §3.8.8]<!--r135776853986-->). 보조 질문 2도 같은 답이다 — 다시 고칠 때 이 폴더를 **다시 열지 않는다.**
   2단계(되풀이되는 검증)·4단계(흡수 Unit)·5단계(이동)는 해당 없음.
   🔴 **ADR 은 만들지 않는다** — 근거 셋 중 「한 주제로 12줄 이상」이 미달이다([체계 §3.15]<!--r684398677296-->).
-  판단 근거는 [체계 §4.2.0]<!--r227778700382--> 본문과 [`v8.69` 로그](../../documentation_system/Changelog/change_log_2026-08-17_v8.69_type_moc_template.md) 가 갖는다.
+  판단 근거는 [체계 §4.2.0]<!--r227778700382--> 본문과 [`v8.69` 로그](../../documentation_system/Changelog/change_log_2026-08-17_v8.69_type_moc_template.md)<!--r152344895771--> 가 갖는다.
 
 - **2026-08-17** — 신설. Phase A 착수.
 

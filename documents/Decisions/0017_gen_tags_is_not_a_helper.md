@@ -3,15 +3,15 @@ type: decision
 id: ADR-0017
 updated: 2026-08-20
 status: accepted
+tag: t975898890304
 supersedes: []
 relates: [SR-53, DD-TT-01]
 ---
 
-# ADR-0017 · `gen_tags` 는 helper 가 아니다 — 짝 Unit 을 세웠다 [ADR-0017]<!--t975898890304-->
-
+# ADR-0017 · `gen_tags` 는 helper 가 아니다 — 짝 Unit 을 세웠다
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [문서 지도](../README.md) — 결정 목록은 그 §2 가 갖는다 |
+| **진입점** | [문서 지도](../README.md)<!--r230848911510--> — 결정 목록은 그 §2 가 갖는다 |
 | **결정** | `gen_tags` 를 **helper 에서 빼고** 설계·Unit·Feature 를 따로 세웠다 |
 | **적용 범위** | 이 저장소의 `SDD/` · `Implementation/` 배치 |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
@@ -45,7 +45,7 @@ relates: [SR-53, DD-TT-01]
 
 | 층 | 무엇 |
 |---|---|
-| 설계 | [`SDD/tag_tool_design.md`](../SDD/tag_tool_design.md) — `DD-TT-01`~`06` |
+| 설계 | [`SDD/tag_tool_design.md`](../SDD/tag_tool_design.md)<!--r400381723350--> — `DD-TT-01`~`06` |
 | Unit | `Implementation/tag_tool/` — **형제 Unit** |
 | Feature | `tag_tool/gen_tags/` — Phase 12건을 옮기고 번호를 다시 매겼다 |
 
@@ -68,7 +68,7 @@ relates: [SR-53, DD-TT-01]
 
 ## 6. 경위
 
-[`tag_alias_model`](../Works/tag_alias_model/work_plan.md) Phase 3~5.
+[`tag_alias_model`](../Works/tag_alias_model/work_plan.md)<!--r466326868214--> Phase 3~5.
 
 ## 변경이력
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t715989698184
 source:
   - documents/documentation_system/04_format.md
   - scripts/check_docs.py
@@ -54,8 +55,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 5절 + 「형태」 행 + 짝 문서 | [`documentation_system` Phase 103](../../Implementation/documentation_system/doc_rules/feature_task/phase_103.md) |
-| B | 검사기 — 값 · 이름 잠금 · 대조 둘 · 시험 | [`doc_checker` Phase 101](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_101.md) |
+| A | 규격 5절 + 「형태」 행 + 짝 문서 | [`documentation_system` Phase 103](../../Implementation/documentation_system/doc_rules/feature_task/phase_103.md)<!--r414138537053--> |
+| B | 검사기 — 값 · 이름 잠금 · 대조 둘 · 시험 | [`doc_checker` Phase 101](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_101.md)<!--r523313083248--> |
 | C·D | 실물 이행 16건(3저장소) | **여기**(이 폴더) |
 
 ## 5. 순서 — 🔴 코드를 «두 번» 나눠 넣는다

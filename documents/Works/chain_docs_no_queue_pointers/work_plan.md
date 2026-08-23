@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t168734909517
 source:
   - documents/documentation_system/03_documents.md
 ---
@@ -12,7 +13,7 @@ source:
 |------|------|
 | **변경 대상** | 03_documents.md §3.0.1 신설 · OCD.md · SyRS.md · SDD 넷 · 04b_reference.md |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 규격과 이행이 갈린다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r116241050589--> · 결과는 [walkthrough](walkthrough.md)<!--r310884667675--> |
 
 ## 1. 배경·목적
 
@@ -42,8 +43,8 @@ source:
 
 | 단계 | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 §3.0.1 신설 · `v8.119` | [doc_rules Phase 141](../../Implementation/documentation_system/doc_rules/feature_task/phase_141.md) |
-| B | 사슬 문서 이행 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | 규격 §3.0.1 신설 · `v8.119` | [doc_rules Phase 141](../../Implementation/documentation_system/doc_rules/feature_task/phase_141.md)<!--r404093083190--> |
+| B | 사슬 문서 이행 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r116241050589--> |
 
 ## 5. 영향 범위 (연관 코드)
 

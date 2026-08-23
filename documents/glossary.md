@@ -2,6 +2,7 @@
 type: glossary
 updated: 2026-07-29
 status: reviewed
+tag: t181968203246
 ---
 
 # 용어집 — `ai_agent_skills`
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **수명주기** | **[누적]** — **항목을 지우지 않는다.** 생성기가 이 파일을 쓰지 않는다([체계 §3.12.1]<!--r989667223799-->) |
-| **범위** | **이 프로젝트 고유 용어**만. 문서 체계 일반 용어는 [체계 용어표](documentation_system/README.md)가 정본이다 — **여기 다시 정의하지 않는다** |
+| **범위** | **이 프로젝트 고유 용어**만. 문서 체계 일반 용어는 [체계 용어표](documentation_system/README.md)<!--r788597774391-->가 정본이다 — **여기 다시 정의하지 않는다** |
 | **후보** | 수확기를 만들면 `glossary_candidates.md`(갱신형)에 쌓고, **사람이 골라** 이 파일로 옮긴다 |
 
 ---
@@ -18,63 +19,63 @@ status: reviewed
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
-| **SoT** (Source of Truth) | **자산의 원본.** 산출물을 직접 고치지 않고 **항상 여기서 재생성**한다.<br>**체계 용어 `SSOT` 와 다르다** — `SoT` 는 **파일**(무엇이 원본인가), `SSOT` 는 **서술**(같은 말을 두 곳에 적지 마라).<br>이 저장소는 둘을 **다른 뜻으로 쓴다**(2026-07-30 분리) | [Guide/workflow](Guide/workflow.md) |
-| **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](SDD/typed_manifest_design.md) |
-| **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](SDD/typed_manifest_design.md) |
+| **SoT** (Source of Truth) | **자산의 원본.** 산출물을 직접 고치지 않고 **항상 여기서 재생성**한다.<br>**체계 용어 `SSOT` 와 다르다** — `SoT` 는 **파일**(무엇이 원본인가), `SSOT` 는 **서술**(같은 말을 두 곳에 적지 마라).<br>이 저장소는 둘을 **다른 뜻으로 쓴다**(2026-07-30 분리) | [Guide/workflow](Guide/workflow.md)<!--r812776368279--> |
+| **manifest** | 무엇을 어디로 어떤 방식으로 배포할지 적어 둔 선언 파일(`manifest.yaml`) | [설계](SDD/typed_manifest_design.md)<!--r993724034032--> |
+| **타입형 manifest** | 배포 규칙마다 **mode 를 타입으로** 갖는 구조. 평면 경로표를 기각하고 택했다 | [설계](SDD/typed_manifest_design.md)<!--r993724034032--> |
 | **rule** | manifest 의 배포 단위 하나(`skills-codex`·`memory` 등) | [SR-02](SyRS/SyRS.md)<!--r606710443839--> |
-| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>아래 **자동 메모리**와 **다른 것** · 🟢 **`directives` 로 개명 이행 완료**(2026-07-30) — 아래 행이 현행 이름이다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
-| **directives 자산** | 🟢 **현행 이름** — 위 «memory 자산» 의 개명 결과(2026-07-30 이행). 실체·배포 방식은 **그대로**이고 이름만 바뀌었다.<br>개명 근거: 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다 | [ADR-0002](Decisions/0002_memory_asset_rename.md) |
-| **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md) |
-| **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md) |
-| **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md) |
+| **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>아래 **자동 메모리**와 **다른 것** · 🟢 **`directives` 로 개명 이행 완료**(2026-07-30) — 아래 행이 현행 이름이다 | [ADR-0002](Decisions/0002_memory_asset_rename.md)<!--r783790280724--> |
+| **directives 자산** | 🟢 **현행 이름** — 위 «memory 자산» 의 개명 결과(2026-07-30 이행). 실체·배포 방식은 **그대로**이고 이름만 바뀌었다.<br>개명 근거: 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다 | [ADR-0002](Decisions/0002_memory_asset_rename.md)<!--r783790280724--> |
+| **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
+| **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md)<!--r543143367129--> |
+| **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md)<!--r314771297109--> |
 | **merge-block** | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 | [SR-03](SyRS/SyRS.md)<!--r252337437180--> |
-| **마커** | merge-block 의 `boundary` 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md) |
-| **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](SDD/typed_manifest_design.md) |
-| **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md) |
-| **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md) |
-| **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT-05](Integration_Test/Integration_Test.md) |
+| **마커** | merge-block 의 `boundary` 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
+| **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](SDD/typed_manifest_design.md)<!--r993724034032--> |
+| **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
+| **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md)<!--r568284025858--> |
+| **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 
 ## 2. 다중 CLI 운용
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
-| **버전 스큐(skew)** | 편집 후 CLI 마다 갱신 시점이 달라 **서로 다른 판을 실행**하는 상태 | [분석](Analysis/multi_cli_concurrent_conflict.md) |
-| **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md) |
-| **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md) |
-| **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md) |
-| **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/shared_asset_isolation.md) |
-| **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/shared_asset_isolation.md) |
-| **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/shared_asset_isolation.md) |
+| **버전 스큐(skew)** | 편집 후 CLI 마다 갱신 시점이 달라 **서로 다른 판을 실행**하는 상태 | [분석](Analysis/multi_cli_concurrent_conflict.md)<!--r740233435815--> |
+| **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md)<!--r423836016114--> |
+| **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md)<!--r940307286501--> |
+| **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md)<!--r827585985672--> |
+| **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
+| **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
+| **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 
 ## 3. 프로필·이식
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
-| **프로필(profile)** | 새 장치에 **규약·설정·MCP 를 재현**하기 위한 자산 묶음(`profiles/`) | [walkthrough](Works/workspace_profile_portability/walkthrough.md) |
-| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기).<br>**구조의 정본은 [설계 §13](SDD/typed_manifest_design.md)** 이다 | [SR-08](SyRS/SyRS.md)<!--r780487409877--> |
+| **프로필(profile)** | 새 장치에 **규약·설정·MCP 를 재현**하기 위한 자산 묶음(`profiles/`) | [walkthrough](Works/workspace_profile_portability/walkthrough.md)<!--r720299963524--> |
+| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기).<br>**구조의 정본은 [설계](SDD/typed_manifest_design.md)<!--r993724034032--> §13** 이다 | [SR-08](SyRS/SyRS.md)<!--r780487409877--> |
 | **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}`·`${WORKSPACE_ROOT}`).<br>**출처를 정정했다** — SR-24[SR-24]<!--r817421952459--> 는 MCP «경계» 이고, 플레이스홀더 요구는 **SR-14**[SR-14]<!--r561515173240--> 다(2026-07-30) | [SR-14](SyRS/SyRS.md)<!--r561515173240--> |
-| **규약 3층** | 작업 원칙이 **전역**(요약·모든 세션) · **작업공간**(전문) · **repo**(프로젝트 고유) 로 나뉘어 로드되는 구조.<br>중복이 아니다 — **로드 시점과 분량이 다르다** | [설계 §13.3](SDD/typed_manifest_design.md) |
+| **규약 3층** | 작업 원칙이 **전역**(요약·모든 세션) · **작업공간**(전문) · **repo**(프로젝트 고유) 로 나뉘어 로드되는 구조.<br>중복이 아니다 — **로드 시점과 분량이 다르다** | [설계](SDD/typed_manifest_design.md)<!--r993724034032--> §13.3 |
 | **간접층** | 값이 최종 소비자에게 닿기 전에 거치는 중간 파일·변환.<br>**읽는 주체가 없으면 오류가 조용히 통과한다** — 치환 안 된 플레이스홀더가 그렇게 살아남았다 | [SR-14](SyRS/SyRS.md)<!--r561515173240--> |
-| **이식성(portability)** | 다른 장치·프로젝트로 옮겨도 **경로를 고치지 않고** 동작하는 성질 | [분석](Analysis/skill_path_portability.md) |
+| **이식성(portability)** | 다른 장치·프로젝트로 옮겨도 **경로를 고치지 않고** 동작하는 성질 | [분석](Analysis/skill_path_portability.md)<!--r582158215024--> |
 
 ## 4. 변경 계약
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
-| **변경 계약** | *"여기를 고치면 저기도 고쳐야 한다"* 를 적어 둔 규칙 파일 | [ADR-0001](Decisions/0001_change_contract_design.md) |
-| **파생(derive)** | 원본 하나에서 자동 생성. 손으로 복사하지 않으므로 **어긋날 수 없다** | [ADR-0001](Decisions/0001_change_contract_design.md) |
-| **가드(guard)** | 빠뜨리면 **테스트가 실패해** 진행이 막히는 장치 | [ADR-0001](Decisions/0001_change_contract_design.md) |
-| **가드 승격 대기열** | 아직 자동화 못 한 항목을 모아 차례로 가드로 바꾸는 목록 | [ADR-0001](Decisions/0001_change_contract_design.md) |
-| **hunk 헤더** | `git diff` 의 `@@ … @@` 줄. 변경을 **감싸는 함수 이름**이 들어 있다 | [Reference](Reference/change_contract_internals.md) |
-| **노이즈** | 경고가 너무 많아 **아무도 안 보게 된** 상태. 경보는 일정 수를 넘으면 죽는다 | [ADR-0001](Decisions/0001_change_contract_design.md) |
+| **변경 계약** | *"여기를 고치면 저기도 고쳐야 한다"* 를 적어 둔 규칙 파일 | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
+| **파생(derive)** | 원본 하나에서 자동 생성. 손으로 복사하지 않으므로 **어긋날 수 없다** | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
+| **가드(guard)** | 빠뜨리면 **테스트가 실패해** 진행이 막히는 장치 | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
+| **가드 승격 대기열** | 아직 자동화 못 한 항목을 모아 차례로 가드로 바꾸는 목록 | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
+| **hunk 헤더** | `git diff` 의 `@@ … @@` 줄. 변경을 **감싸는 함수 이름**이 들어 있다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
+| **노이즈** | 경고가 너무 많아 **아무도 안 보게 된** 상태. 경보는 일정 수를 넘으면 죽는다 | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
 
 ## 5. 이 프로젝트의 판단 어휘
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
 | **`boundary`(범위 밖)** | *"이것은 하지 않는다"* 는 진술. 없으면 범위가 계속 넓어진다 | [SyRS §3 경계](SyRS/SyRS.md)<!--r704091834133--> |
-| **접점(interface)** | 두 부분이 맞물리는 자리. **문자열·경로로 맞물리면 컴파일러가 못 잡는다** | [IT 계획](Integration_Test/Integration_Test.md) |
-| **되풀이되는 시험** | 배포·변경마다 다시 도는 시험 → `Integration_Test/` | [IT 계획](Integration_Test/Integration_Test.md) |
+| **접점(interface)** | 두 부분이 맞물리는 자리. **문자열·경로로 맞물리면 컴파일러가 못 잡는다** | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
+| **되풀이되는 시험** | 배포·변경마다 다시 도는 시험 → `Integration_Test/` | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **관행 추출** | 규칙을 발명하지 않고 **기존 이력에서 실제 쓰이는 방식을 뽑아내는** 접근 | 작업 원칙 [WP-3.11]<!--r251911173712--> |
 
 ---
@@ -89,7 +90,7 @@ status: reviewed
 - **2026-07-30 (2차)** — `memory` 용어를 **두 항목으로 갈라 등재**했다.
   §1 에 **memory 자산**(사람이 쓰는 지침 · manifest 자산), §2 에 **자동 메모리**(AI 가 쓰는 파일 기억).
   서로를 *"다른 것"* 으로 교차 표시했다 — 한쪽만 보면 다시 혼동한다.
-  근거: [ADR-0002](Decisions/0002_memory_asset_rename.md). 개명(`directives`)이 결정됐으나 **이행 전**이라
+  근거: [ADR-0002](Decisions/0002_memory_asset_rename.md)<!--r783790280724-->. 개명(`directives`)이 결정됐으나 **이행 전**이라
   현재 이름으로 등재하고 개명 예정을 함께 적었다.
 
 - **2026-07-30 (2차)** — §3 에 **규약 3층**·**간접층** 2건을 등재하고 **출처 3건을 정정**했다(`profile_layer_upstream`).
@@ -114,4 +115,4 @@ status: reviewed
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
 > 이 문서 자체가 용어집이므로 별도 요약표를 두지 않는다.
-> 문서 체계 일반 용어는 [체계 용어표](documentation_system/README.md)가 정본이다.
+> 문서 체계 일반 용어는 [체계 용어표](documentation_system/README.md)<!--r788597774391-->가 정본이다.

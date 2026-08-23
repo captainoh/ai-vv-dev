@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t635265189176
 ---
 
 ## Phase 97 — 이행 노트 갱신 · 같은 축 중복 금지 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.2.0<!--r227778700382--> · §4.2.1 · §4.6 |
-| **계기** | 조율형 [`type_status_enforcement`](../../../../Works/type_status_enforcement/work_plan.md) — **F-2** |
+| **계기** | 조율형 [`type_status_enforcement`](../../../../Works/type_status_enforcement/work_plan.md)<!--r261064129284--> — **F-2** |
 | **성격** | 규격이 「목록을 허용한다」고만 적어 **같은 축 둘**을 막지 않는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

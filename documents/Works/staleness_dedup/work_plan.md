@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-03
 status: closed
+tag: t716535836411
 source:
   - scripts/check_doc_staleness.py
   - documents/SDD/rule_monitoring/04_relation.md
@@ -11,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` §4.2 「복사」](../../SDD/rule_monitoring_design.md) — 그 절이 적어 둔 **해소 조건을 이행**한다 |
+| **상위** | [`SDD`](../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.2 「복사」 — 그 절이 적어 둔 **해소 조건을 이행**한다 |
 | **왜** | **복사본은 반드시 갈라진다.** 이식 당일에 **실제로 한 번 어긋났다**(§1) |
 | **바꾸는 것** | `md_to_video` 의 로컬 사본을 **지우고** `ai_agent_skills` 것을 **경로로 부른다** |
 | **규모** | 파일 삭제 1 · 호출부 7곳 · 두 저장소 |
@@ -97,7 +98,7 @@ source:
 
 ## 변경이력
 
-- **2026-08-03 (2차)** — 🟢 **완료 · `status: closed`.** 결과는 [walkthrough](walkthrough.md) 가 갖는다.
+- **2026-08-03 (2차)** — 🟢 **완료 · `status: closed`.** 결과는 [walkthrough](walkthrough.md)<!--r628951341828--> 가 갖는다.
   **§5「손댈 곳」에 «테스트» 가 빠져 있었다** — 그 결손이 실제로 드러났다(walkthrough §2).
 
 - **2026-08-03** — 최초 작성. 착수 전 앞 문서화(작업 원칙 [WP-27]<!--r755489042361--> (1)).

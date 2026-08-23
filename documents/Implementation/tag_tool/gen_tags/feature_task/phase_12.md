@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t137185580718
 ---
 
 ## Phase 12 — 코드 span 안의 절 번호도 따라간다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `SPAN_KEY` · span 안 번호 갱신 |
-| **계기** | 조율형 [`section3_renumber`](../../../../Works/section3_renumber/work_plan.md) A단 |
+| **계기** | 조율형 [`section3_renumber`](../../../../Works/section3_renumber/work_plan.md)<!--r112206451709--> A단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

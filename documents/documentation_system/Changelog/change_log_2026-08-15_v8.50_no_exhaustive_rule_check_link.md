@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-15
 status: reviewed
+tag: t715725738799
 ---
 
 # 2026-08-15 · v8.50 — 규칙과 검사를 「전수로」 잇지 않는다
@@ -19,7 +20,7 @@ status: reviewed
 *"규칙 절마다 그것을 강제하는 검사 코드를 적자"* 는 제안이 **기각됐다**는 것과,
 **하고 있는 것은 그대로**라는 것.
 
-기각 근거의 정본은 [ADR-0013](../../Decisions/0013_reject_rule_check_two_way_link.md) 이다.
+기각 근거의 정본은 [ADR-0013](../../Decisions/0013_reject_rule_check_two_way_link.md)<!--r150347627862--> 이다.
 여기 옮겨 적지 않는다.
 
 ## 2. 왜 §4.6 에 적나

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-18
 status: reviewed
+tag: t447517194754
 ---
 
 # 2026-08-18 · v8.82 — 절을 «이름» 으로 가리킨다 (Tag)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §4.3.2`(신설) · `§4.2.0` 에 `tag_index` 한 행 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -59,6 +60,6 @@ Obsidian 검색이 `-` 를 **제외 연산자**로 읽어 하이픈을 넣은 �
 | 전량 부여 | 쓰이지 않는 이름은 고칠 사람이 없다([ADR-DS-0014](../Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 결정 3) |
 | [ADR-DS-0014](../Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 수정 | 박제다. 축이 다르므로 **함께 산다** |
 
-판단: [ADR-DS-0015](../Decisions/ADR-DS-0015_section_tags.md) ·
-측정: [표기 시제품 실측](../../Analysis/tag_notation_probe.md) ·
-지휘: [`Works/tag_identifiers`](../../Works/tag_identifiers/work_plan.md)
+판단: [ADR-DS-0015](../Decisions/ADR-DS-0015_section_tags.md)<!--r938984474022--> ·
+측정: [표기 시제품 실측](../../Analysis/tag_notation_probe.md)<!--r120082191430--> ·
+지휘: [`Works/tag_identifiers`](../../Works/tag_identifiers/work_plan.md)<!--r563552129705-->

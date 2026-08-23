@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t868577308236
 implements: [DD-RM-14]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-RM-14]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `W4` 판정 계열 · `tests/test_check_docs.py` |
-| **계기** | `Project_Task` **예정 97** — [222차](../../../../Works/check_desc_from_code/walkthrough.md) §4.1 이 찾았다 |
+| **계기** | `Project_Task` **예정 97** — [222차](../../../../Works/check_desc_from_code/walkthrough.md)<!--r921902869894--> §4.1 이 찾았다 |
 | **판정** | **안 A** — 계획서 계열만 본다(사용자 결정 2026-08-21) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**

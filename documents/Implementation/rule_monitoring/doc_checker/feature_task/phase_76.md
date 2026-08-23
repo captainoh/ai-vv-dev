@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t771702495384
 ---
 
 ## Phase 76 — `check_all` 7단계: 저장소 «밖» 을 본다 ✅ (2026-08-14)

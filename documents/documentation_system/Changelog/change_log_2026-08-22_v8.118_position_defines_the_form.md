@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-22
 status: reviewed
+tag: t755231238223
 ---
 
 # 2026-08-22 · v8.118 — 자리가 형태를 정한다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · 머리표 교체 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`tag_notation_by_position`](../../Works/tag_notation_by_position/work_plan.md) — 4단계 |
+| **경위** | [`tag_notation_by_position`](../../Works/tag_notation_by_position/work_plan.md)<!--r680386023221--> — 4단계 |
 
 ---
 
@@ -33,7 +34,7 @@ status: reviewed
 
 **실측(2026-08-22)** — 별명 내포형 **6,715** · 경로형 **291** · 단독형 **109**.
 단독형 109 중 **104 가 기록 행**(72)과 그 생성 사본(32)이다.
-세는 규칙은 [`tag_notation_by_position`](../../Works/tag_notation_by_position/work_plan.md) §1 이 갖는다.
+세는 규칙은 [`tag_notation_by_position`](../../Works/tag_notation_by_position/work_plan.md)<!--r680386023221--> §1 이 갖는다.
 
 ## 무엇이 지켜지나
 

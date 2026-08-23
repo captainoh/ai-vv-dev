@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-15
 status: reviewed
+tag: t106458612620
 ---
 
 # 2026-08-15 · v8.48 — 항목 길이는 «본문» 으로 센다
@@ -28,7 +29,7 @@ status: reviewed
 | 링크 URL 이 먹는 것 | **55자** |
 
 18배다. 상한을 올려 분리 비용을 흡수해도 **링크 비용은 그대로 남는다.**
-수치의 정본은 [`Analysis`](../../Analysis/task_item_length_metric.md) 가 갖는다.
+수치의 정본은 [`Analysis`](../../Analysis/task_item_length_metric.md)<!--r539127527268--> 가 갖는다.
 
 ## 2. 값이 아니라 계측을 고쳤다
 

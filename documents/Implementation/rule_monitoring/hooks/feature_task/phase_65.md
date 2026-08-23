@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t348170026912
 ---
 
 ## Phase 65 — `H7` 이 «인용»을 환기로 읽었다 ✅ (2026-08-13)
@@ -16,7 +17,7 @@ status: closed
 
 **오탐의 경로가 새롭다.** 소스 주석은 *"그 코드를 «읽으면» 결과가 도구 결과로 온다"* 며
 같은 함정을 예견했는데, 이번 것은 **«써서»** 났다 —
-[`Guide/system_internals`](../../../../Guide/system_internals.md) §4.2 에
+[`Guide/system_internals`](../../../../Guide/system_internals.md)<!--r471284716543--> §4.2 에
 *"`H7` 은 이 hook 이 낸 «이 폴더의 첫 문서다» 를 찾는다"* 고 **경고를 적은 문장 자체**가
 `검사 W9` 에 걸렸고, 그 인용문이 hook 출력에 실려 판정에 들어왔다.
 

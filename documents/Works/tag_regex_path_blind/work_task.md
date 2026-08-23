@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t541132336021
 ---
 
 # Tag 정규식 경로형 대응 — 진척
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_tags.py` |
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 그쪽이 갖는다 |
+| **계획** | [work_plan.md](work_plan.md)<!--r358574652939--> — 조율표는 그쪽이 갖는다 |
 
 ---
 
@@ -23,7 +24,7 @@ status: closed
 
 ## 2026-08-22 — 종료
 
-**단계 A~D 를 마쳤다.** 계획과 달랐던 것은 [walkthrough §1](walkthrough.md) 이 갖는다.
+**단계 A~D 를 마쳤다.** 계획과 달랐던 것은 [walkthrough §1](walkthrough.md)<!--r819789941618--> §1 이 갖는다.
 
 ## 변경이력
 

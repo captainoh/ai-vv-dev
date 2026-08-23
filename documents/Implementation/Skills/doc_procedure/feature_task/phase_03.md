@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t464957836311
 ---
 
 ## Phase 3 — 자리가 여럿일 때를 두 skill 이 지목한다 ✅ (2026-08-14 · 체계 v8.43)
@@ -22,4 +23,4 @@ status: closed
 **조용히 지나갔을 편집**이다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/cross_cutting_work_spec`](../../../../Works/cross_cutting_work_spec/work_plan.md) Phase C.
+[`Works/cross_cutting_work_spec`](../../../../Works/cross_cutting_work_spec/work_plan.md)<!--r354852018361--> Phase C.

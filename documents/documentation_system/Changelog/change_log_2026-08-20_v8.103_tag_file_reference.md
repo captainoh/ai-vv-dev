@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-20
 status: reviewed
+tag: t535820658342
 ---
 
 # 2026-08-20 · v8.103 — 파일 참조도 Tag 로 가리킨다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | §4.3.2 「파일을 가리킬 때」 신설 · §4.10 「갈래가 둘이다」 신설 및 제목 개정 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 `WP-21`) |
 
 ---
@@ -55,7 +56,7 @@ frontmatter 는 주석을 못 넣고(`ADR` 에서 확인), 머리글 표는 사�
 
 ## 경위
 
-[`tag_alias_model`](../../Works/tag_alias_model/work_plan.md) Phase 4.
+[`tag_alias_model`](../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> Phase 4.
 
 ## 용어 요약표
 

@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t167296140433
 ---
 
 # 238차 — 저장소 단위 검사를 Stop 에서도 보게 했다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`stop_repo_regressions`](../../Works/stop_repo_regressions/walkthrough.md) — A~D |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`stop_repo_regressions`](../../Works/stop_repo_regressions/walkthrough.md)<!--r506748511373--> — A~D |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

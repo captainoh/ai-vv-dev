@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-16
 status: closed
+tag: t355318527934
 ---
 
 # 구간 마감을 기계가 알린다 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획서** | [`work_plan.md`](work_plan.md) |
-| **보고서** | [`walkthrough.md`](walkthrough.md) |
+| **계획서** | [`work_plan.md`](work_plan.md)<!--r198435804101--> |
+| **보고서** | [`walkthrough.md`](walkthrough.md)<!--r934405676416--> |
 | **성격** | **조율형** — 자리 넷. 조율표는 계획서 §4 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -18,13 +19,13 @@ status: closed
 
 ## A — 검사기·생성기 🟢
 
-- [x] **A-1** 생성기 삭제 범위 축소 → [`doc_checker` Phase 93](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_93.md)
+- [x] **A-1** 생성기 삭제 범위 축소 → [`doc_checker` Phase 93](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_93.md)<!--r980275064786-->
 - [x] **A-2** `검사 W12` 신설 — **문서 단위**
 - [x] 검증 **V1**(안 지운다 — **판정선**) · **V2**(hook 에서 뜬다 — **마감선**)
 
 ## B — 규격 🟢
 
-- [x] `W12` 를 **세 목록에** → [`documentation_system` Phase 94](../../Implementation/documentation_system/doc_rules/feature_task/phase_94.md)
+- [x] `W12` 를 **세 목록에** → [`documentation_system` Phase 94](../../Implementation/documentation_system/doc_rules/feature_task/phase_94.md)<!--r969567190616-->
 - [x] §3.13.2 진입점 색인 한 줄 · 변경 로그 `v8.64`
 - [x] 검증 **V4**(`검사 D3`)
 

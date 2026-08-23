@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t548337913971
 ---
 
 # 결과 보고 — `Works/` 배치 전수 판정

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t180447203959
 source:
   - documents/documentation_system/01_scope.md
 ---
@@ -56,9 +57,9 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A·B | 축 정의 · 체계 8파일 · 「모듈」 7곳 | [`documentation_system` Phase 100](../../Implementation/documentation_system/doc_rules/feature_task/phase_100.md) |
-| C | `doc-place`·`doc-work` | [`doc_procedure` Phase 14](../../Implementation/Skills/doc_procedure/feature_task/phase_14.md) |
-| D | `subtree-absorb` | [`repo_ops` Phase 03](../../Implementation/Skills/repo_ops/feature_task/phase_03.md) |
+| A·B | 축 정의 · 체계 8파일 · 「모듈」 7곳 | [`documentation_system` Phase 100](../../Implementation/documentation_system/doc_rules/feature_task/phase_100.md)<!--r151533581785--> |
+| C | `doc-place`·`doc-work` | [`doc_procedure` Phase 14](../../Implementation/Skills/doc_procedure/feature_task/phase_14.md)<!--r739452043450--> |
+| D | `subtree-absorb` | [`repo_ops` Phase 03](../../Implementation/Skills/repo_ops/feature_task/phase_03.md)<!--r333441121145--> |
 | E | 저장소 문서 판정 · 배포 · 마감 | **여기**(이 폴더) |
 
 ## 5. 순서

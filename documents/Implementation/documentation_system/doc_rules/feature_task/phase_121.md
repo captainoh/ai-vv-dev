@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t563894327983
 ---
 
 ## Phase 121 — 제외 표시가 표를 깨뜨렸다 🟢 (2026-08-19)

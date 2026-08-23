@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t342403225562
 ---
 
 ## Phase 136 — 색인 생성기가 제목의 «열쇠» 를 뗀다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_changelog_index.py` · `scripts/gen_work_task_index.py` |
-| **경위** | 조율형 [`tag_link_residue`](../../../../Works/tag_link_residue/work_plan.md) — **단계 B** |
+| **경위** | 조율형 [`tag_link_residue`](../../../../Works/tag_link_residue/work_plan.md)<!--r312502896950--> — **단계 B** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

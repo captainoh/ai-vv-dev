@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: corrected
+tag: t423025059555
 implements: [DD-RM-02]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-RM-02]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 세 갈래 · 체계 §4.3.2 `v8.106` |
-| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md) — **Phase 10** |
+| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — **Phase 10** |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
@@ -18,7 +19,7 @@ implements: [DD-RM-02]
 >
 > 별명 겹침 검출은 남지만 등급이 「알림」이다 — 위반이 아니다.
 > 함께 넣은 중복 열쇠·닫히지 않은 대괄호 검출은 그대로 선다.
-> 경위: [`alias_uniqueness_retraction`](../../../../Works/alias_uniqueness_retraction/work_plan.md)
+> 경위: [`alias_uniqueness_retraction`](../../../../Works/alias_uniqueness_retraction/work_plan.md)<!--r876308909697-->
 
 ---
 

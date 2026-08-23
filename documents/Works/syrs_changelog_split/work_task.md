@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-08
 status: closed
+tag: t133477889835
 ---
 
 # `SyRS` 변경이력 분리 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r861446767089--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r243325201963--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다(`작업 원칙 WP-18`[WP-18]<!--r490051484420-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
@@ -31,7 +32,7 @@ status: closed
 ## 기록
 
 - **2026-08-08** — **착수.** 사용자가 A안(변경이력만 분리)을 채택했고,
-  차단 요소였던 [생성기 일반화](../changelog_generator_generalize/work_task.md)를 선행해 마쳤다.
+  차단 요소였던 [생성기 일반화](../changelog_generator_generalize/work_task.md)<!--r469252999661-->를 선행해 마쳤다.
 
   **`doc-place` 판정은 1차 기준에서 바로 갈렸다** — *"문서·규격 — 그 작업으로 종료되는 것"*
   이고 코드를 고치지 않는다. 선례 둘(`project_task_split`·`sdd_rule_monitoring_split`)과 같다.

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t621222976968
 ---
 
 ## Phase 59 — `Work_Task` 분할에 대비했다 ✅ (2026-08-09 · 체계 v8.38)
@@ -27,4 +28,4 @@ status: closed
 `check_all` 의 5단계 누락과 **「넷을 한 번에」라 적은 세 곳**(`CLAUDE.md`·`doc-verify`·`doc-work`)은
 **기계가 못 짚는 자리**였다. 개수를 세는 문구를 **개수 없는 문구로** 바꿨다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->).
 
-경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md) Phase B
+경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md)<!--r966584073201--> Phase B

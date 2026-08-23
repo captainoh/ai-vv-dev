@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t547221986898
 ---
 
 ## Phase 34 — `documents/` 전량 이행: 색 원 · 「경계」 ✅ (2026-08-04)

@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-21
 status: closed
+tag: t545506895892
 ---
 
 # 진척 — 검사 설명을 코드에서 다시 쓴다
@@ -9,9 +10,9 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | **종료** — Phase 4 까지 마쳤다 |
-| **다음 작업** | 없다 — 남은 것은 [walkthrough §6](walkthrough.md) 이 갖는다 |
+| **다음 작업** | 없다 — 남은 것은 [walkthrough §6](walkthrough.md)<!--r921902869894--> §6 이 갖는다 |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r939321341941--> · 결과는 [walkthrough §6](walkthrough.md)<!--r921902869894--> |
 
 ## Phase 1 — 착수 문서와 예정 등록 ✅ (2026-08-21)
 
@@ -30,7 +31,7 @@ status: closed
 
 ## Phase 2 — 조율표 A 를 이끈다 ✅ (2026-08-21)
 
-**실물은 [`doc_checker` phase_135](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md) 가 갖는다.**
+**실물은 [`doc_checker` phase_135](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md)<!--r287130130728--> 가 갖는다.**
 
 - [x] `SyRS §3` — [SR-42]<!--r398065835275--> 이행 칸 ⬜ → 🟢
 - [x] `SDD §2.4` 신설 — 여덟 코드의 판정 절차([DD-RM-14]<!--r566646774720-->)
@@ -43,7 +44,7 @@ status: closed
 
 ## Phase 3 — 조율표 B 를 이끈다 ✅ (2026-08-21)
 
-**실물은 [`doc_rules` phase_134](../../Implementation/documentation_system/doc_rules/feature_task/phase_134.md) 가 갖는다.**
+**실물은 [`doc_rules` phase_134](../../Implementation/documentation_system/doc_rules/feature_task/phase_134.md)<!--r709143553421--> 가 갖는다.**
 
 - [x] 체계 §4.6 표 9행 갱신 — 「무엇을 잡나」 칸을 **약속** 중심으로 다시 썼다
 - [x] 「검사 범위」 블록을 **다섯 축**으로 · 「수명주기 판정」 블록에 두 줄
@@ -61,7 +62,7 @@ status: closed
 
 > **신선도가 사슬의 구멍을 짚었다** — `SDD_Top` 의 「어느 설계가 어느 요구를 받나」 표에서
 > [SR-18]<!--r838906753666-->·[SR-42]<!--r398065835275--> 가 빠져 있었다. 설계 frontmatter 에는 둘 다 있었다.
-> **그 자리를 재는 검사가 없다** — 경위는 [walkthrough §4.2](walkthrough.md).
+> **그 자리를 재는 검사가 없다** — 경위는 [walkthrough §6](walkthrough.md)<!--r921902869894--> §4.2.
 
 ## 변경이력
 
@@ -69,4 +70,4 @@ status: closed
 
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
-**정본은 [계획서](work_plan.md) 의 용어 요약표다** — 이 파일에만 나오는 말은 아직 없다.
+**정본은 [work_plan.md](work_plan.md)<!--r939321341941--> 의 용어 요약표다** — 이 파일에만 나오는 말은 아직 없다.

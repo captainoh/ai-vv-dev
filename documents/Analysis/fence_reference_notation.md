@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-19
 status: reviewed
+tag: t589527764011
 source:
   - documents/documentation_system/04_format.md
   - documents/documentation_system/04a_checks.md

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-15
 status: closed
+tag: t987463404563
 ---
 
 # `검사 W8` 항목 길이 — 재는 것을 고친다 · 계획
@@ -29,7 +30,7 @@ status: closed
 링크 URL 이 먹는 것은 **55자**로 18배다.
 **진짜 원인은 분리가 아니라 링크 URL 자체**이고, 그것은 상한을 올려도 사라지지 않는다.
 
-**수치는 [`Analysis`](../../Analysis/task_item_length_metric.md) 가 정본이다** — 여기 옮겨 적지 않는다.
+**수치는 [`Analysis`](../../Analysis/task_item_length_metric.md)<!--r539127527268--> 가 정본이다** — 여기 옮겨 적지 않는다.
 
 ## 2. 범위
 
@@ -70,8 +71,8 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | 계측 헬퍼 · 두 함수 적용 · 시험 2건 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_77.md) |
-| **B** | [체계 §3.13.1]<!--r498091526149--> (4) · §3.12.2 (4) · `v8.48` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_15.md) |
+| **A** | 계측 헬퍼 · 두 함수 적용 · 시험 2건 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_77.md)<!--r930869180372--> |
+| **B** | [체계 §3.13.1]<!--r498091526149--> (4) · §3.12.2 (4) · `v8.48` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_15.md)<!--r315683024842--> |
 | **C** | 실측 · 판정 · 마감 | **여기**(이 폴더) |
 
 **B 를 빼지 않는 것이 이 작업의 핵심이다** — [체계 §3.13.2]<!--r263143846134--> (4)의

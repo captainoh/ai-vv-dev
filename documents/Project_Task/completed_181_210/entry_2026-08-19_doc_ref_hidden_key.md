@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t326666181503
 ---
 
 # 203차 — 체계 절 참조 3,015건에 열쇠를 붙였다 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/doc_ref_hidden_key/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/doc_ref_hidden_key/walkthrough.md)<!--r681099321047--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

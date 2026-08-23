@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t690278043079
 ---
 
 ## Phase 103 — `검사 D12` 계열별 필수 행 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — 계열 → 필수 행 표 · `D12` · 시험 |
-| **계기** | 조율형 [`header_row_check`](../../../../Works/header_row_check/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`header_row_check`](../../../../Works/header_row_check/work_plan.md)<!--r520977292207--> — **Phase B** |
 | **성격** | 규격(Phase 105)이 선 **뒤에** 켠다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

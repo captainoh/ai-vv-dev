@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: draft
+tag: t273535257018
 ---
 
 ## Phase 16 — hook `H5` 등재 🟡 착수 (2026-08-02) · 트랙 B · [SR-32]<!--r561898453301-->

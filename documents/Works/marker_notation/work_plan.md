@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t226863974215
 source:
   - documents/SyRS/SyRS.md
   - documents/documentation_system/04b_reference.md
@@ -14,7 +15,7 @@ source:
 |------|------|
 | **변경 대상** | SyRS.md §1.2 · 04b_reference.md §4.3.1<!--r813540782699--> · SDD §3.3·§3.4 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r969922030694--> · 결과는 [walkthrough](walkthrough.md)<!--r791524608395--> |
 
 ## 1. 배경·목적
 
@@ -52,9 +53,9 @@ source:
 
 | 단계 | 무엇 | 자리 |
 |-------|------|------|
-| A | [SR-55]<!--r788271081410--> 에 다섯째 자리 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | [SR-55]<!--r788271081410--> 에 다섯째 자리 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r969922030694--> |
 | B | `SDD` — `DD-DS-07` · `DD-TT-03` · 검사 설계 | 〃 |
-| C | 체계 `v8.120` — 마커·정의 줄 | [doc_rules Phase 142](../../Implementation/documentation_system/doc_rules/feature_task/phase_142.md) |
+| C | 체계 `v8.120` — 마커·정의 줄 | [doc_rules Phase 142](../../Implementation/documentation_system/doc_rules/feature_task/phase_142.md)<!--r880412730061--> |
 
 ## 5. 영향 범위 (연관 코드)
 

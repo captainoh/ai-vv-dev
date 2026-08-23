@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-22
 status: closed
+tag: t406501425319
 ---
 
 # 결과 보고 — 링크 안 Tag 의 «남은 몫»

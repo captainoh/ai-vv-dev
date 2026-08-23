@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-06
 status: closed
+tag: t171521470971
 source:
   - documents/SDD/rule_monitoring_design.md
   - scripts/check_answer.py

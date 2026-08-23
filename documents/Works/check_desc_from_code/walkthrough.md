@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-21
 status: closed
+tag: t921902869894
 ---
 
 # 결과 보고 — 검사 설명을 코드에서 다시 쓴다
@@ -11,7 +12,7 @@ status: closed
 | 무엇을 했나 | 검사 아홉의 설명을 코드에서 다시 쓰고, **절차를 설계로 내렸다** |
 | 결과 | 체계 §4.6 은 **약속**만 갖는다 · `SDD` §2.4·§10.5 가 **판정 절차**를 받는다 |
 | 곁들여 나온 것 | 결함 **3건** — 죽은 검사 하나 · 낡은 범위 문단 · 사슬 표의 누락 둘 |
-| 계획 | [work_plan.md](work_plan.md) · 진척은 [work_task.md](work_task.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r939321341941--> · 진척은 [work_task.md](work_task.md)<!--r545506895892--> |
 
 ---
 
@@ -32,8 +33,8 @@ status: closed
 | `SDD` §10.5 신설 | `검사 D13` 의 판정 절차 |
 | 체계 §4.6 | 검사 **아홉 행** + 「검사 범위」·「수명주기 판정」 두 블록(`v8.110`) |
 
-**Phase 는 둘로 갈렸다** — [`doc_checker` 135](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md) ·
-[`doc_rules` 134](../../Implementation/documentation_system/doc_rules/feature_task/phase_134.md).
+**Phase 는 둘로 갈렸다** — [`doc_checker` 135](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md)<!--r287130130728--> ·
+[`doc_rules` 134](../../Implementation/documentation_system/doc_rules/feature_task/phase_134.md)<!--r709143553421-->.
 
 ## 3. 설계 판단 — 무엇을 어디에 적나
 
@@ -125,7 +126,7 @@ status: closed
 
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
-**정본은 [계획서](work_plan.md) 의 용어 요약표다.**
+**정본은 [work_plan.md](work_plan.md)<!--r939321341941--> 의 용어 요약표다.**
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

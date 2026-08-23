@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t294056346963
 ---
 
 ## Phase 10 — ID 인용에 열쇠를 붙이는 동기화 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` `_key_ids()` · `build()` 집계 · `tests/test_gen_tags.py` |
-| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md) E단 |
+| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md)<!--r930429565626--> E단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

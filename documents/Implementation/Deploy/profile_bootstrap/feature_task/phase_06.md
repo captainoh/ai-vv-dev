@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t613987935317
 implements: [DD-TM-04]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-TM-04]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `install/bootstrap_profile.ps1` — 마커 주입 직전 |
-| **경위** | 조율형 [`deploy_anchor_demotion`](../../../../Works/deploy_anchor_demotion/work_plan.md) **P7** |
+| **경위** | 조율형 [`deploy_anchor_demotion`](../../../../Works/deploy_anchor_demotion/work_plan.md)<!--r320809675545--> **P7** |
 | **설계** | [DD-TM-04]<!--r633091377038--> — 시점 · 대상 · 변환 · 범위 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⬜ **아직** — 상태 표시 전용

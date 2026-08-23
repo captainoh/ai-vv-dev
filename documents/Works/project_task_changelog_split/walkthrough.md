@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-08-08
 status: closed
+tag: t612103750557
 ---
 
 # 보고서 — `Project_Task` 변경이력 분리
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
+| **진입점** | [계획서](work_plan.md)<!--r860660422907--> · 진척은 [`work_task`](work_task.md)<!--r396258184707--> |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | 197 → **92줄**(cap 43% → 27%) · 낱말 유실 **0** |
 

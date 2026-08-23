@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t241850707336
 ---
 
 ## Phase 26 — `SDD` §3.4/§3.5 분리 · 관계 검사기 hook 화 실측 ✅ (2026-08-03)

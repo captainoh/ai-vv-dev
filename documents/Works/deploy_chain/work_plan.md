@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t813886507332
 source:
   - documents/SDD/typed_manifest_design.md
   - documents/SDD/SDD_Top.md
@@ -39,8 +40,8 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | 설계 현대화 · 이행표 · ID | **여기**(이 폴더) |
-| B | `asset_sync` `implements` | [Phase 02](../../Implementation/Deploy/asset_sync/feature_task/phase_02.md) |
-| C | `profile_bootstrap` `implements` | [Phase 02](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_02.md) |
+| B | `asset_sync` `implements` | [Phase 02](../../Implementation/Deploy/asset_sync/feature_task/phase_02.md)<!--r607908824667--> |
+| C | `profile_bootstrap` `implements` | [Phase 02](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_02.md)<!--r482025499779--> |
 
 ## 3. 순서 — 판정선 하나
 

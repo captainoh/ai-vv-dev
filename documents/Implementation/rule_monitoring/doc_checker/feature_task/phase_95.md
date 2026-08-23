@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t831747313923
 ---
 
 ## Phase 95 — `type` 12개 등재 · `status` 집합화 · `F5`·`W14` 신설 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `gen_work_task_index.py` |
-| **계기** | 조율형 [`type_status_enforcement`](../../../../Works/type_status_enforcement/work_plan.md) — **A~E** |
+| **계기** | 조율형 [`type_status_enforcement`](../../../../Works/type_status_enforcement/work_plan.md)<!--r261064129284--> — **A~E** |
 | **성격** | 🔴 **병행 수용이다** — 옛 값 넷을 걷지 않는다. 걷으면 약 690건이 즉시 막힌다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

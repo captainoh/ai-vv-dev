@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-15
 status: closed
+tag: t248890724964
 ---
 
 # 완료 보고 — Phase → Feature 계획서 방향
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **작업** | 변경 계약 `phase-to-feature-plan` 신설 · `doc_checker` 계획서 §9 |
 | **결과** | 검사기 코드 **0줄** · 시험 3건 · 계획서 3건 정비 |
-| **계획** | [work_plan](work_plan.md) · 수치는 [`Analysis`](../../Analysis/feature_plan_coverage.md) |
+| **계획** | [work_plan](work_plan.md)<!--r891161348684--> · 수치는 [`Analysis`](../../Analysis/feature_plan_coverage.md)<!--r200769091492--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 중요한 것** · 🟢 **통과**
 

@@ -2,13 +2,14 @@
 type: work_task
 updated: 2026-08-15
 status: closed
+tag: t487343473943
 ---
 
 # 진척 — Phase → Feature 계획서 방향
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 그 §4 |
+| **계획** | [work_plan.md](work_plan.md)<!--r891161348684--> — 조율표는 그 §4 |
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
 | **차단 요소** | 없음 |
 
@@ -18,7 +19,7 @@ status: closed
 
 ## 단계
 
-- [x] 🟢 **C1** 실측 · 판정 → [`Analysis`](../../Analysis/feature_plan_coverage.md)
+- [x] 🟢 **C1** 실측 · 판정 → [`Analysis`](../../Analysis/feature_plan_coverage.md)<!--r200769091492-->
 - [x] 🟢 **A** 계약 규칙 `phase-to-feature-plan` · 시험 **3건** → `relation_checkers` Phase 78
 - [x] 🟢 **B** 계획서 §9 · 변경이력 3줄 → `doc_checker` Phase 79
 - [x] 🟢 **C2** 검사 · walkthrough · 완료 등재
@@ -26,7 +27,7 @@ status: closed
 ## 기록
 
 - **2026-08-15** 마감. **V1 이 실물로 통과했다** — 계약이 이번 작업 자신에게 발화했다.
-  계획과 갈린 것은 **지목 대상이 계획서 둘이었다**는 것 → [walkthrough](walkthrough.md) §1.1.
+  계획과 갈린 것은 **지목 대상이 계획서 둘이었다**는 것 → [walkthrough](walkthrough.md)<!--r248890724964--> §1.1.
 - **2026-08-15** 착수. 조율형으로 판정했다(자리 셋 · [체계 §3.8.8]<!--r135776853986-->).
   **A 를 B 보다 먼저 한다** — 이번 작업이 첫 시험대가 된다(계획 §4).
 

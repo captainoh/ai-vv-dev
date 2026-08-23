@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-05
 status: draft
+tag: t580529733832
 implements: [DD-TM-02, DD-TM-04]
 source:
   - documents/SDD/typed_manifest_design.md
@@ -13,10 +14,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/typed_manifest_design.md`](../../../SDD/typed_manifest_design.md) — 그 위는 설계가 가리킨다(`SyRS` **SR-05**[SR-05]<!--r936106556288-->) |
+| **상위** | [`../../../SDD/typed_manifest_design.md`](../../../SDD/typed_manifest_design.md)<!--r993724034032--> — 그 위는 설계가 가리킨다(`SyRS` **SR-05**[SR-05]<!--r936106556288-->) |
 | **대상** | `install/bootstrap_profile.ps1` · `profiles/` — **새 장치에서 규약·설정을 재현**하는 층 |
 | **수명주기** | **[갱신]** — 프로필 층이 살아 있는 동안 |
-| **만든 경위(박제)** | [`Works/workspace_profile_portability`](../../../Works/workspace_profile_portability/work_plan.md) · [`Works/profile_layer_upstream`](../../../Works/profile_layer_upstream/work_plan.md) |
+| **만든 경위(박제)** | [`Works/workspace_profile_portability`](../../../Works/workspace_profile_portability/work_plan.md)<!--r966536980818--> · [`Works/profile_layer_upstream`](../../../Works/profile_layer_upstream/work_plan.md)<!--r367122708126--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -37,7 +38,7 @@ source:
 > **[SR-05]<!--r936106556288--> 의 「MCP 재현」은 «Claude 에 한한다»**(2026-08-04 결정).
 > 이 층이 부르는 것은 `claude mcp add` **하나뿐**이고, Codex·Antigravity 용 분기는 **일부러 없다** —
 > 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은 「설정 파일 동기화」로 되돌아간다.
-> 어느 서버를 어느 CLI 에 넣는지는 [`Guide/install`](../../../Guide/install.md) §4.2 가 목록으로 갖는다.
+> 어느 서버를 어느 CLI 에 넣는지는 [`Guide/install`](../../../Guide/install.md)<!--r701349874799--> §4.2 가 목록으로 갖는다.
 
 ---
 
@@ -49,7 +50,7 @@ profiles/workspace/CLAUDE.template.md   작업 원칙 SSOT (마커 구간)
 profiles/claude/output-styles/          출력 스타일 SoT
 ```
 
-**절차 정본은 [`Guide/install`](../../../Guide/install.md) 이 갖는다.** 여기 옮겨 적지 않는다.
+**절차 정본은 [`Guide/install`](../../../Guide/install.md)<!--r701349874799--> 이 갖는다.** 여기 옮겨 적지 않는다.
 
 ---
 
@@ -73,23 +74,23 @@ profiles/claude/output-styles/          출력 스타일 SoT
 
 ## 변경이력
 
-- **2026-08-21** — **배포본의 닻을 낮춘다**([Phase 06](feature_task/phase_06.md)).
+- **2026-08-21** — **배포본의 닻을 낮춘다**([Phase 06](feature_task/phase_06.md)<!--r613987935317-->).
   마커를 주입하기 직전에 블록의 닻 표기를 참조 표기로 바꾼다 — **원본 템플릿은 손대지 않는다**.
   🔴 **F단이 여기서 닫혔다** — 2026-08-19 에 *"배포 전까지 원문과 배포본이 갈린다"* 고 적어 둔 그 자리다.
   실측: 사본의 닻 **31 → 0** · 참조 62 → **93** · 2회차 실행에서 **해시 동일**(멱등).
   상위는 [DD-TM-04]<!--r633091377038-->, 판단은 [ADR-0018](../../../Decisions/0018_reject_bundling_for_deploy.md)<!--r547908311624--> 가 갖는다.
 
-- **2026-08-19 (2차)** — **작업 원칙에 닻을 심고 `WP` 표기로 바꿨다**([Phase 05](feature_task/phase_05.md)).
+- **2026-08-19 (2차)** — **작업 원칙에 닻을 심고 `WP` 표기로 바꿨다**([Phase 05](feature_task/phase_05.md)<!--r144756945565-->).
   원문 31곳이 `**WP-21 제목**[WP-21]<!--t…-->`[WP-21]<!--r476959438020--> 가 되고 사전에 `WP` 31행이 들어왔다(`v8.92`).
   🔴 **번호가 아니라 표기만 바뀐다** — 21 은 21 그대로다.
   배포 전까지 원문과 배포본이 갈린다 — 조율형 F단이 닫는다.
 
-- **2026-08-19** — **작업 원칙 [WP-31]<!--r820985017936--> 을 넣었다**([Phase 04](feature_task/phase_04.md)).
+- **2026-08-19** — **작업 원칙 [WP-31]<!--r820985017936--> 을 넣었다**([Phase 04](feature_task/phase_04.md)<!--r677064495050-->).
   *"기존 문서보다 «작성 규칙» 을 먼저 확인한다"* — [체계 §5.4]<!--r612884306329--> 의 **짝 규칙**이다.
   [WP-29]<!--r890902799592-->·[WP-30]<!--r893727172931--> 이 점진 개편 근거로 들던 [체계 §0.1]<!--r157026667174--> 도 함께 돌렸다.
   🔴 **배포 전까지 템플릿과 배포본이 갈린다** — 조율형 F단이 닫는다.
 
-- **2026-08-18** — **표지 사전에 `ADR` 을 열었다**([Phase 03](feature_task/phase_03.md)).
+- **2026-08-18** — **표지 사전에 `ADR` 을 열었다**([Phase 03](feature_task/phase_03.md)<!--r885599444686-->).
   `검사 R1` 이 인정하는 여덟 낱말에 `ADR` 이 없어 `ADR-DS-0001 §9.5`[ADR-DS-0001](../../../documentation_system/Decisions/ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> 가 걸렸다.
   지금은 **링크 면제로 우회** 중이라 제목·코드 블록에서는 쓸 수 없다.
   검사는 `doc_checker` 가 받는다 — **규칙이 먼저고 검사가 뒤다.**
@@ -106,7 +107,7 @@ profiles/claude/output-styles/          출력 스타일 SoT
   > **실제 이유는 «이번 작업의 범위를 이동 후보 3건으로 잡았기 때문»** 이다 — 판단이지 규격이 아니다.
   > **판단을 규칙으로 적으면 다음 사람이 「규격이 막는다」로 읽는다.**
   > 확신도 라벨 없이 규칙만 인용한 것이 원인이다(작업 원칙 [WP-28]<!--r774547223735-->).
-  > → 같은 날 [`asset_sync`](../asset_sync/feature_plan.md) 를 신설해 해소했다.
+  > → 같은 날 [`asset_sync`](../asset_sync/feature_plan.md)<!--r709545326309--> 를 신설해 해소했다.
 
 ---
 

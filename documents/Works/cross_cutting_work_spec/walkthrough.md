@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t401879944824
 ---
 
 # 결과 보고 — 「걸치는 작업」 규격
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | [체계 §3.8.8]<!--r135776853986--> 신설(`v8.43`) · `doc-place`·`doc-work` 에 지칭 |
 | 결과 | 4건에 대 보니 **2건이 단방향** — 선례로 삼은 것까지 |
-| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_08.md) · [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md) |
+| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_08.md)<!--r397148379678--> · [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md)<!--r464957836311--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 

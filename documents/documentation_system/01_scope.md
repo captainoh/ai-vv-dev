@@ -2,16 +2,17 @@
 type: rule_file
 updated: 2026-08-17
 status: reviewed
+tag: t885277681207
 ---
 
 # 왜 생애주기 축인가
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](README.md) — 어느 절이 어디 있는지 |
+| **진입점** | [체계 문서맵](README.md)<!--r788597774391--> — 어느 절이 어디 있는지 |
 | **이 파일** | [체계 §1]<!--r215021908251--> |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md) 에서 `§1` 로 검색한다 |
+| **용어** | [용어 요약표](98_glossary.md)<!--r702221710856--> 가 정본이다 |
+| **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 에서 `§1` 로 검색한다 |
 
 ---
 
@@ -72,7 +73,7 @@ status: reviewed
 > (1) 대상이 계속 사는가 (2) `SDD` 짝을 함께 만든다 (3) 실재할 때만.
 > 경로는 기본이 `Implementation/<기능>/` 한 단이고, 산출물 계열이 여럿이면
 > `Implementation/<Unit>/<기능>/` 두 단을 둘 수 있다.
-> **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0002](Decisions/ADR-DS-0002_toolform_implementation.md)
+> **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0002](Decisions/ADR-DS-0002_toolform_implementation.md)<!--r161853013236-->
 
 > **도구형도 `SyRS/` 와 `SDD/` 을 가질 수 있다** — 단 **조건이 셋**이다:
 > (1) 실재할 때만 (2) 기본은 단층 (3) `SDD/` 을 만들면 `SyRS/` 도 만든다.
@@ -80,7 +81,7 @@ status: reviewed
 > **사슬의 꼭대기는 «어디까지 채택했나» 가 정한다** — 채택한 것 중 **가장 위**가 꼭대기이고
 > 그것만 상위 링크를 갖지 않는다. 도구형은 `MRS/` 가 없으므로 `OCD/` 를 두면 그것이,
 > 안 두면 `SyRS` 가 꼭대기다. **`OCD/` 는 조건부 채택이라 도구형 안에서도 갈린다**(위 목록).
-> **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0003](Decisions/ADR-DS-0003_toolform_syrs.md)
+> **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0003](Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896-->
 
 > **module형과 도구형을 혼동하지 말 것.** 둘 다 MRS 가 없지만 이유가 다르다.
 > 도구형은 *"제품이 아니라서"* 없고, module형은 *"제품이 하나뿐이고 그것이 상위에 있어서"* 없다.
@@ -154,8 +155,8 @@ module 을 `git subtree` 로 흡수해 두고 **원래 저장소로 되돌려 �
 `git log --grep=git-subtree-dir` 로 `boundary`를 얻는다.
 **두 축은 묻는 것이 다르다** — 앞은 *"여기 문서가 있다"*, 뒤는 *"여기부터 남의 저장소다"* 이다.
 
-> **경위**: [rule_monitoring](../Implementation/rule_monitoring/doc_checker/feature_plan.md) §6.2 9단계 ·
-> 설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) §2.2 가 갖는다.
+> **경위**: [rule_monitoring](../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> §6.2 9단계 ·
+> 설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> §2.2 가 갖는다.
 
 #### `boundary` 규칙 — 무엇을 어디에 두나
 
@@ -281,7 +282,7 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 이 폴더는 git 밖이라 동시 쓰기가 겹치면 되돌릴 수 없다 — 파일을 나누면 서로 다른 것을 쓴다.
 
 > **왜 세션 단위가 아닌가 · 파일명에 셋을 다 넣는 근거**
-> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §1
+> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §1
 > · **쓰기 격리 근거**는 같은 문서 §1.1
 
 #### frontmatter 규격 (v7.11)
@@ -297,7 +298,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 
 > **`session:` 은 프로젝트 이름이다.** CLI 이름·주제가 아니다 — **매칭에 쓰이는 키**이기 때문이다.
 
-> **작성예시**: [본문 5절 · 닫는 법](templates.md) 「session_handoff」 — 실측이 수렴한 형태다(이 문서 v8.47).
+> **작성예시**: [본문 5절 · 닫는 법](templates.md)<!--r822565670541--> 「session_handoff」 — 실측이 수렴한 형태다(이 문서 v8.47).
 
 #### 여기에 **영속 가치가 있는 것을 담지 마라**
 
@@ -327,7 +328,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 ```
 
 > **왜 닫는 것을 시작 시점에 하나 · 부수효과(`Project_Task.md` 신선도 탐지기)**
-> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §2
+> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §2
 
 ---
 
@@ -372,7 +373,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 > **이어갈 수 있으면 닫는다.**
 >
 > **왜 그래도 되나 — 생성 조건의 거울상**
-> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §3
+> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §3
 
 #### 닫기 전에 미완을 **승격**한다 (이 문서 v8.47)
 
@@ -435,7 +436,7 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 > **애초에 링크를 걸지 않는 것이 낫다** — 인용할 것이 있으면 **본문을 옮겨 적는다**(승격).
 >
 > **삭제 대신 이동을 택한 근거**
-> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §5
+> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §5
 
 #### 승격 — **예외 처리다** (정규 절차가 아니다)
 
@@ -455,17 +456,17 @@ session: ai_agent_skills    # 🔴 프로젝트 이름 — 시작 시 자기 것
 > **승격 대상은 `Decisions`·`Analysis` 만이 아니다** — skill 로 가는 것이 더 많다.
 >
 > **승격 실측(2026-07-28) · 「담지 마라」가 아니라 「오래 두지 마라」인 근거**
-> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §4
+> — [ADR-DS-0011](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §4
 
 ---
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§1` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 가 갖는다** — `§1` 로 검색한다.
 변경 하나 = 파일 하나이며 실물은 [`Changelog/`](Changelog/) 안에 있다.
 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다([체계 §4.3]<!--r578290112078-->).
 
 ## 용어 요약표
 
-**정본은 [용어 요약표](98_glossary.md) 다**(작업 원칙 [WP-17]<!--r615032407641--> · [체계 §4.3]<!--r578290112078--> SSOT).
+**정본은 [용어 요약표](98_glossary.md)<!--r702221710856--> 다**(작업 원칙 [WP-17]<!--r615032407641--> · [체계 §4.3]<!--r578290112078--> SSOT).
 이 파일에만 나오는 말이 생기면 여기 표로 적고, 공통 낱말은 정본으로 보낸다.

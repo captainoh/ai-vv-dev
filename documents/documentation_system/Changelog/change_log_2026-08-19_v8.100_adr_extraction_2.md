@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t421707863431
 ---
 
 # 2026-08-19 · v8.100 — 3·4순위 결정 근거를 ADR 로 뗐다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §3.14.2 · §3.3.1 · `Decisions/README.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -35,4 +36,4 @@ status: reviewed
 `v9.0` 이 아니다 — **major 는 구조 전환에만 올렸다**(`v8.0` = 한 파일 → 폴더).
 색인 생성기는 판을 **숫자 조각으로** 비교하므로 `v8.100` 을 그대로 받는다.
 
-경위: [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md)
+경위: [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md)<!--r617738800727-->

@@ -2,13 +2,14 @@
 type: work_task
 updated: 2026-08-15
 status: closed
+tag: t621123975624
 ---
 
 # 진척 — `검사 W8` 항목 길이 계측
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 그 §4 |
+| **계획** | [work_plan.md](work_plan.md)<!--r987463404563--> — 조율표는 그 §4 |
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다 |
 | **차단 요소** | 없음 |
 
@@ -18,7 +19,7 @@ status: closed
 
 ## 단계
 
-- [x] 🟢 **C1** 실측 · 판정 → [`Analysis`](../../Analysis/task_item_length_metric.md)
+- [x] 🟢 **C1** 실측 · 판정 → [`Analysis`](../../Analysis/task_item_length_metric.md)<!--r539127527268-->
 - [x] 🟢 **A** 계측 헬퍼 · 두 함수 적용 · 시험 2건 → `doc_checker` Phase 77
 - [x] 🟢 **B** [체계 §3.13.1]<!--r498091526149--> (4) · §3.12.2 (4) · `v8.48` → `documentation_system` Phase 15
 - [x] 🟢 **C2** 검사 · 기준선 · walkthrough · 완료 등재
@@ -26,7 +27,7 @@ status: closed
 ## 기록
 
 - **2026-08-15** 마감. 위반 **11 → 1** · 시험 264건 통과 · 신선도 10건 중 **2건이 진짜**였다.
-  경위는 [walkthrough](walkthrough.md) 가 갖는다.
+  경위는 [walkthrough](walkthrough.md)<!--r476011999261--> 가 갖는다.
 - **2026-08-15** 착수. 조율형으로 판정했다(자리 셋 · [체계 §3.8.8]<!--r135776853986-->).
 
 ## 용어 요약표

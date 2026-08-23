@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t777313138238
 source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_design_review.md, documents/Integration_Test/results/2026-06-14.md]
 ---
 
@@ -13,7 +14,7 @@ source: [documents/SDD/typed_manifest_design.md, documents/Analysis/manifest_des
 | **근거 규정** | 체계 **v7.14** §1.1 조건 2 — **성격 분해 먼저**, 그 뒤에도 크면 층 분리 |
 | **규모** | **대**(§3.7.3) — 계획서 · `Work_Task.md` · `walkthrough.md` |
 | **상위 문서** | **없다.** `System_Design` 을 **이행하지 않고 고친다** — 「설계 변경」(예정 9번의 4번째 사례) |
-| **현재 상태** | **종료**(`status: closed`) — 결과는 [walkthrough.md](walkthrough.md) 가 갖는다. 이 문서는 **박제**다(§5.2) |
+| **현재 상태** | **종료**(`status: closed`) — 결과는 [walkthrough.md](walkthrough.md)<!--r554423333453--> 가 갖는다. 이 문서는 **박제**다(§5.2) |
 
 > **층 분리는 이 작업의 범위가 아니다.** v7.14 순서대로 **성격 분해만** 한다.
 > 그 뒤에도 §3.3.1 기준(한 화면 초과)을 넘는지는 **완료 후 판단**한다.

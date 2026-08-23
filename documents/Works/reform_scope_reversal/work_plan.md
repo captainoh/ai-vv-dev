@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t100191148165
 source:
   - documents/documentation_system/05_lifecycle.md
   - documents/documentation_system/00_notation.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §5.4[개편범위]<!--r612884306329-->(신설 🟢) · 체계 §0.1[원문자]<!--r157026667174--> 인용 블록 · 파급 대상 문서 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r274467098001--> · 결과는 [walkthrough](walkthrough.md)<!--r477808439177--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
@@ -60,9 +61,9 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 🟢 [체계 §5.4]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| B | 🟢 [체계 §0.1]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| C‑2 | 검사·hook 설명 문구 (조건부) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| A | 🟢 [체계 §5.4]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | 🟢 [체계 §0.1]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| C‑2 | 검사·hook 설명 문구 (조건부) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | C·D·E | 대상 선별 · 전면 정리 · 충돌 조정 · 마감 | 여기(이 폴더) |
 
 **C단은 열리지 않을 수도 있다** — `check_docs.py` 4곳과 `hooks/doc_check_notice.py` 1곳이

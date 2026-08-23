@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t989345108896
 ---
 
 # 2026-08-17 · v8.78 — frontmatter 목록은 여러 줄에 걸쳐도 된다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.2<!--r703342184161--> · 짝 문서 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -42,7 +43,7 @@ status: reviewed
 **발현 조건도 고약하다** — 목록이 길어져 줄을 나누는 순간 깨어나고,
 `검사 W6` 이 바로 그 나눔을 권한다. **규격을 지키면 검사가 눈을 감는** 조합이었다.
 
-경위: [`chain_consistency_check`](../../Works/chain_consistency_check/walkthrough.md) §1.1
+경위: [`chain_consistency_check`](../../Works/chain_consistency_check/walkthrough.md)<!--r374128058558--> §1.1
 
 ## 용어 요약표
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-05
 status: closed
+tag: t134418051349
 source:
   - documents/documentation_system/03_documents.md
   - documents/documentation_system/04_format.md
@@ -13,7 +14,7 @@ source:
 |------|------|
 | **변경 대상** | 03_documents.md §3 · 04_format.md §4 — 규칙과 근거를 가른다 |
 | **왜** | 두 파일이 규칙 파일 9개 중 가장 크다(685 · 740줄). 근거가 규칙 사이에 끼어 **규칙만 보려는 읽기를 막는다** |
-| **선행 작업** | [`doc_system_split`](../doc_system_split/work_plan.md)(v8.0) 3단계에서 **남긴 것** |
+| **선행 작업** | [`doc_system_split`](../doc_system_split/work_plan.md)<!--r767254015810-->(v8.0) 3단계에서 **남긴 것** |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -92,7 +93,7 @@ python scripts/check_all.py --root .
 | 절 번호 | 🟢 **하나도 바꾸지 않았다** |
 | 검사 | 🟢 4단계 통과 · `E`·`F`·`L`·`D` **0건** |
 
-계획대로 되지 않은 것 3건과 그 교훈은 [walkthrough §1](walkthrough.md) 이 갖는다.
+계획대로 되지 않은 것 3건과 그 교훈은 [walkthrough §1](walkthrough.md)<!--r120315222175--> §1 이 갖는다.
 
 ## 8. 되돌리기
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t592708735084
 ---
 
 ## Phase 102 — 설계 항목 ID 를 받고 존재·유일성을 잰다 🟡 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — `CHAIN_SERIES` 확장 · 존재 검사 · 유일성 검사 · 시험 |
-| **계기** | 조율형 [`design_item_ids`](../../../../Works/design_item_ids/work_plan.md) — **Phase C** |
+| **계기** | 조율형 [`design_item_ids`](../../../../Works/design_item_ids/work_plan.md)<!--r385778921938--> — **Phase C** |
 | **성격** | 🔴 **두 번 나눠 넣는다** — 허용은 3단, 좁히기·검사는 5단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

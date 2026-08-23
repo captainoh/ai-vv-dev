@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t254233226127
 ---
 
 ## Phase 42 — `H3` 문턱 3 → 1 ✅ (2026-08-04)

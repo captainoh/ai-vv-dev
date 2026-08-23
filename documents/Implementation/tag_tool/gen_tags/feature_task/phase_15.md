@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-20
 status: closed
+tag: t682534800367
 implements: [DD-TT-04]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-TT-04]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` — 삭제 9묶음 · 인자 2개 |
-| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md) — **Phase 9** |
+| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — **Phase 9** |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
@@ -21,7 +22,7 @@ implements: [DD-TT-04]
 `scan_ids` · `count_id_refs` · `_key_ids` · `ID_PATTERNS` · `ID_HOME` · `_is_home` ·
 `ID_REF` · `ID_TAIL` · `ID_KIND` · `by_id` · 중복 검출(`clash`).
 
-근거는 [`ADR-DS-0020`](../../../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) 이 갖는다 —
+근거는 [`ADR-DS-0020`](../../../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> 이 갖는다 —
 **ID 글자를 조회 열쇠로 삼으면 합류 때 말없이 잘못 묶고 멀쩡한 참조까지 덮어썼다.**
 
 **ID 의 «닻» 은 그대로 남는다** — 지운 것은 **선언 모양 탐색**과 **자동 열쇠 부착**이다.

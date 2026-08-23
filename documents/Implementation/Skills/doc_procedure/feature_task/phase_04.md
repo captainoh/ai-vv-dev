@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t416238182315
 ---
 
 ## Phase 4 — 예정 항목을 닫을 때 볼 것 둘 ✅ (2026-08-14)
@@ -22,4 +23,4 @@ status: closed
 그 항목은 열지 않았다. 목록만 훑는 사람에게는 **안 보인다**.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/work_plan.md) Phase B.
+[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/work_plan.md)<!--r475919976478--> Phase B.

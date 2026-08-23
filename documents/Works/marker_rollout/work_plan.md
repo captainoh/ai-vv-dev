@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t273973139951
 implements:
   - SR-55
   - SR-60
@@ -16,7 +17,7 @@ source:
 |------|------|
 | **상위** | [SR-55]<!--r788271081410--> 자리 5(마커) · [SR-60]<!--r482523573845--> 소스가 낡지 않는다 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r504088456968--> · 결과는 [walkthrough](walkthrough.md)<!--r204075159414--> |
 
 ## 1. 착수 재측정 — 대상이 예상과 크게 다르다
 
@@ -81,7 +82,7 @@ source:
 |-------|------|------|
 | A | 재측정 · 예정 85 재작성 | 여기(이 폴더) |
 | B | 파일럿 이행 4건 | 〃 |
-| C | `검사 D17`·`D18` | [doc_checker Phase 144](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_144.md) |
+| C | `검사 D17`·`D18` | [doc_checker Phase 144](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_144.md)<!--r127769504676--> |
 
 ## 5. 영향 범위 (연관 코드)
 

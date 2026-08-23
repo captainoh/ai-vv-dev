@@ -2,15 +2,16 @@
 type: work_task
 updated: 2026-08-09
 status: closed
+tag: t262486515078
 ---
 
 # 진척 — `Work_Task` 를 Phase 별 폴더로
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) — 근거·판정은 그쪽 |
+| **진입점** | [계획서](work_plan.md)<!--r966584073201--> — 근거·판정은 그쪽 |
 | **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) |
-| **보고서** | [walkthrough](walkthrough.md) — 결과와 교훈 |
+| **보고서** | [walkthrough](walkthrough.md)<!--r246601834884--> — 결과와 교훈 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
@@ -29,8 +30,8 @@ status: closed
 
 - **2026-08-09 (자리 판정)** `Works/` 로 정했다. 판별 축은 **「이 작업으로 종료되는가」**
   이고 **분할 마이그레이션은 종료된다**([체계 §3.8]<!--r255637057060-->).
-  **선례가 둘 있다** — [`project_task_split`](../project_task_split/work_plan.md) ·
-  [`doc_system_split`](../doc_system_split/work_plan.md). 둘 다 `Works/` 였다.
+  **선례가 둘 있다** — [`project_task_split`](../project_task_split/work_plan.md)<!--r432943685717--> ·
+  [`doc_system_split`](../doc_system_split/work_plan.md)<!--r767254015810-->. 둘 다 `Works/` 였다.
 
   **다만 A·B·D 는 여기 두지 않는다** — 규격은 `documentation_system` 의,
   검사기 코드는 `rule_monitoring` 의 **산출물**이라 각 Feature Phase 로 간다.

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t312502896950
 ---
 
 # 링크 안 Tag 의 «남은 몫» — 계획
@@ -10,11 +11,11 @@ status: closed
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_changelog_index.py` · `scripts/gen_work_task_index.py` |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r795365067261--> · 결과는 [walkthrough](walkthrough.md)<!--r406501425319--> |
 
 ## 1. 배경·목적
 
-[`tag_path_rule`](../tag_path_rule/walkthrough.md) 이 규격과 검사를 세웠으나
+[`tag_path_rule`](../tag_path_rule/walkthrough.md)<!--r712809825131--> 이 규격과 검사를 세웠으나
 **면제된 자리 124건**을 「고칠 수 없는 것」으로 한 덩어리로 묶었다. 실제로는 셋이었다.
 
 | 갈래 | 건수 | 판정 |
@@ -44,9 +45,9 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 검사가 인라인 백틱을 거른다 | [doc_checker Phase 138](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_138.md) |
-| B | 생성기가 제목의 열쇠를 뗀다 | [doc_rules Phase 136](../../Implementation/documentation_system/doc_rules/feature_task/phase_136.md) |
-| C | 본문의 가리킴 44건 이행 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | 검사가 인라인 백틱을 거른다 | [doc_checker Phase 138](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_138.md)<!--r282359685426--> |
+| B | 생성기가 제목의 열쇠를 뗀다 | [doc_rules Phase 136](../../Implementation/documentation_system/doc_rules/feature_task/phase_136.md)<!--r342403225562--> |
+| C | 본문의 가리킴 44건 이행 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r795365067261--> |
 
 ## 5. 영향 범위 (연관 코드)
 

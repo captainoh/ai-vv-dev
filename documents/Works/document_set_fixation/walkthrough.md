@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-02
 status: closed
+tag: t122453160231
 source:
   - documents/documentation_system.md
   - scripts/check_docs.py
@@ -15,7 +16,7 @@ source:
 | **한 일** | 규모 판정 폐지 · 문서 3종 고정 · 검사 `D2`·`W8` 신설 · 충돌 12건 정정 |
 | **판 번호** | 체계 **v7.23**(형식 고정) → **v7.24**(전수 읽기 정정) |
 | **기간** | 2026-08-02 (한 세션) |
-| **계획** | [work_plan](work_plan.md) · **진척** [work_task](work_task.md) |
+| **계획** | [work_plan](work_plan.md)<!--r892441259978--> · **진척** [work_task](work_task.md)<!--r628783521269--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 ---

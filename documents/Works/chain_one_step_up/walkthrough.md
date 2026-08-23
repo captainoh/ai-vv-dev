@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-17
 status: reviewed
+tag: t400362294122
 ---
 
 # 사슬을 «한 칸씩» 잇는다 — 보고
@@ -11,7 +12,7 @@ status: reviewed
 | 무엇을 했나 | `sdd_top` 신설 · 「형태」 행 규격 · 실물 12건 · `검사 D10` 신설 |
 | **계획과 달라진 것** | **사슬형 2건을 미뤘다** · `typed_manifest_design` 1건을 미뤘다 · **`검사 D6` 결함 1건을 곁에서 고쳤다** |
 | 시험 | `pytest tests` — **전부 통과**(새 시험 10건) |
-| 경위 | [계획](work_plan.md) · [진척](work_task.md) · [변경로그 v8.73](../../documentation_system/Changelog/change_log_2026-08-17_v8.73_sdd_top_form.md) |
+| 경위 | [계획](work_plan.md)<!--r715989698184--> · [진척](work_task.md)<!--r365707725053--> · [변경로그 v8.73](../../documentation_system/Changelog/change_log_2026-08-17_v8.73_sdd_top_form.md)<!--r507469839504--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** — 상태 표시 전용
 

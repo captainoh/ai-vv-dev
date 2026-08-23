@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t222332964188
 ---
 
 ## Phase 14 — [체계 §1.4]<!--r531007037728-->: 승격 의무 · 활성 파일 갈래 · 작성예시 ✅ (2026-08-14)
@@ -30,4 +31,4 @@ status: closed
 **A4 는 발명이 아니라 굳히기다** — 12개 파일 전수 비교에서 공통 표제가
 **용어 요약표 하나**뿐이었고 최근 2건만 구성이 같았다. 그 5절을 예시로 세웠다.
 
-**조율은 [`Works/handoff_rule_gaps`](../../../../Works/handoff_rule_gaps/work_plan.md) 가 갖는다.**
+**조율은 [`Works/handoff_rule_gaps`](../../../../Works/handoff_rule_gaps/work_plan.md)<!--r168555378549--> 가 갖는다.**

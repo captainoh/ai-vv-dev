@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t533105971361
 source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documents/SyRS/SyRS.md]
 ---
 
@@ -14,7 +15,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 | **규모** | **대**(§3.7.3) — 여러 세션. 계획서 · `Work_Task.md` · `walkthrough.md` |
 | **상위 문서** | **없다.** 이 작업은 `SyRS`·`System_Design` 을 **이행하지 않고 고친다** — v7.10 이 다루지 않는 「설계 변경」이다(예정 9번의 **3번째 사례**) |
 | **선행 조건** | **0단계(SyRS 보완)가 1·4단계의 선행**이다 — 먼저 하지 않으면 `boundary` 진술이 소실된다 |
-| **현재 상태** | **착수**(2026-07-30) — 진척은 [work_task.md](work_task.md) 가 갖는다 |
+| **현재 상태** | **착수**(2026-07-30) — 진척은 [work_task.md](work_task.md)<!--r434160181449--> 가 갖는다 |
 
 ---
 

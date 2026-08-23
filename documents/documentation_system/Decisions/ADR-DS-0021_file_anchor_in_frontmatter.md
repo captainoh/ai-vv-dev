@@ -3,17 +3,17 @@ type: decision
 id: ADR-DS-0021
 updated: 2026-08-23
 status: accepted
+tag: t754892744491
 supersedes: []
 relates: [SR-55, SR-63]
 ---
 
-# ADR-DS-0021 · 파일 닻을 `H1` 이 아니라 **frontmatter 에 심는다** [ADR-DS-0021]<!--t754892744491-->
-
+# ADR-DS-0021 · 파일 닻을 `H1` 이 아니라 **frontmatter 에 심는다**
 | 항목 | 내용 |
 |------|------|
 | **결정** | 파일 닻의 자리를 **frontmatter 키**로 옮긴다. 별명을 갖지 않고 **기계가 전량 부여**한다 |
 | **함께 정한 것** | 열쇠 없는 링크는 **닻을 심을 수 없는 목적지**에만 남는다 |
-| **계기** | 조율형 [`frontmatter_file_anchor`](../../Works/frontmatter_file_anchor/work_plan.md) 단계 A |
+| **계기** | 조율형 [`frontmatter_file_anchor`](../../Works/frontmatter_file_anchor/work_plan.md)<!--r882890750968--> 단계 A |
 | **관계** | 체계 `v8.103` 의 *"자주 움직이는 것부터"* 를 **뒤집는다** |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 

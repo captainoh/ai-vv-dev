@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-14
 status: reviewed
+tag: t868039344559
 ---
 
 # 2026-08-14 · v8.46 — [체계 §3]<!--r854400251458--> 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)

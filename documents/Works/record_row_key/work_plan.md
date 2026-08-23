@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t907024691825
 ---
 
 # 기록 행에 추적 열쇠를 남긴다 — 계획
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | 05_lifecycle.md §5.2.1<!--r827212297369--> · `check_docs.py` · `gen_tags.py` |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r483805827686--> · 결과는 [walkthrough](walkthrough.md)<!--r736974105020--> |
 
 ## 1. 배경·목적
 
@@ -41,9 +42,9 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 `v8.116` | [doc_rules Phase 139](../../Implementation/documentation_system/doc_rules/feature_task/phase_139.md) |
-| B | 검사 `D16` · 상수 일원화 | [doc_checker Phase 142](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_142.md) |
-| C | 소급 67건 · 템플릿 · skill | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | 규격 `v8.116` | [doc_rules Phase 139](../../Implementation/documentation_system/doc_rules/feature_task/phase_139.md)<!--r899199636641--> |
+| B | 검사 `D16` · 상수 일원화 | [doc_checker Phase 142](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_142.md)<!--r798332494416--> |
+| C | 소급 67건 · 템플릿 · skill | 여기(이 폴더) — [work_task.md](work_task.md)<!--r483805827686--> |
 
 ## 5. 영향 범위 (연관 코드)
 

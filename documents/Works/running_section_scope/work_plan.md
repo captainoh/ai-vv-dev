@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-16
 status: closed
+tag: t431259347266
 source:
   - documents/documentation_system/03b_non_chain.md
   - documents/Project_Task.md
@@ -88,7 +89,7 @@ source:
 
 > **정정 (2026-08-16)** — 아래 초안이 **축을 «폴더» 로 잡아 과했다.**
 > `Work_Task/phase_NN.md` 는 닫히는 단위라 「진행 중」에 둘 수 있다 — `v8.57` 이 바로잡았다.
-> 경위: [`Works/running_section_link_target`](../running_section_link_target/walkthrough.md)
+> 경위: [`Works/running_section_link_target`](../running_section_link_target/walkthrough.md)<!--r851344896750-->
 
 > **§1 에는 «끝나는 작업»만 둔다.** `Implementation/<Unit>/<Feature>/` 는 마감 시점이
 > 없으므로(§3.7.7) 여기 두지 않는다 — 그 진척은 **§3 완료가 Phase 단위로** 갖는다.
@@ -101,8 +102,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | [체계 §3.13.1]<!--r498091526149--> 개정 · 판 `v8.56` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md) |
-| **B** | 감시 층 도입 완료 판정 | [`rule_monitoring`](../rule_monitoring_introduction/work_task.md) |
+| **A** | [체계 §3.13.1]<!--r498091526149--> 개정 · 판 `v8.56` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md)<!--r435803299210--> |
+| **B** | 감시 층 도입 완료 판정 | [`rule_monitoring`](../rule_monitoring_introduction/work_task.md)<!--r158006561814--> |
 | **C** | §1 행 삭제 · §3 완료 등재 | **여기**(이 폴더) |
 
 **B 를 A 보다 먼저 밟는다** — 판정에서 미완이 나오면 C 의 범위가 달라진다.

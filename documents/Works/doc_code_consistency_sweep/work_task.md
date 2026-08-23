@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-15
 status: closed
+tag: t344021250954
 ---
 
 # 진척 — 코드↔문서 정합성 보수
@@ -16,15 +17,15 @@ status: closed
 
 ## Phase 0 — 조사 · 작업 폴더 ✅ (2026-08-15)
 
-- [x] 다섯 건 실측 → **[계획서 §1·§4](work_plan.md)**  <!--tag:skip-->
+- [x] 다섯 건 실측 → **[계획서 §1](work_plan.md)·§4**  <!--tag:skip-->
 - [x] 자리 판정 — `source:` 선언으로 **네 Feature** 확인
 
 ## Phase 1~4 — 각 Feature ✅ (2026-08-15)
 
-- [x] `doc_checker` [Phase 88](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_88.md)
-- [x] `documentation_system` [Phase 87](../../Implementation/documentation_system/doc_rules/feature_task/phase_87.md)
-- [x] `relation_checkers` [Phase 84](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_84.md)
-- [x] `regression_tests` [Phase 63](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_63.md)
+- [x] `doc_checker` [Phase 88](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_88.md)<!--r385379900770-->
+- [x] `documentation_system` [Phase 87](../../Implementation/documentation_system/doc_rules/feature_task/phase_87.md)<!--r270742111910-->
+- [x] `relation_checkers` [Phase 84](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_84.md)<!--r771811440173-->
+- [x] `regression_tests` [Phase 63](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_63.md)<!--r622531529221-->
 
 ## Phase 5 — 검증 · 마감 ✅ (2026-08-15)
 

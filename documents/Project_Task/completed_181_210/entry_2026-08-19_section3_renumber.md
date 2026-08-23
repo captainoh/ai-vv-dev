@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t963643113071
 ---
 
 # 208차 — [체계 §3]<!--r854400251458--> 절 번호를 V-model 순서로 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/section3_renumber/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/section3_renumber/walkthrough.md)<!--r385479704874--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

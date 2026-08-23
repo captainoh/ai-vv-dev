@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-08
 status: closed
+tag: t697885119610
 ---
 
 # 변경이력 색인 생성기 일반화 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r838293803200--> |
+| **진척** | [work_task.md](work_task.md)<!--r469252999661--> |
 | **성격** | **[박제]** — 그때의 사실이다 |
 | **결과** | 자동 발견 + `--doc` · 바이트 비교 · CRLF 95 → **LF 95** |
 

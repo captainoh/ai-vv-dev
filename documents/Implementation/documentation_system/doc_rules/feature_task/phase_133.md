@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-20
 status: closed
+tag: t667149524423
 implements: [DD-TT-01, DD-TT-03]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-TT-01, DD-TT-03]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` · 체계 §4.3.2·§4.10 · `v8.103` |
-| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md) — **Phase 4** |
+| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — **Phase 4** |
 
 > **이 Phase 는 «지금 자리» 에 있다** — `implements` 가 `DD-TT` 인데 이 Feature 는 `DD-DS` 를 이행한다.
 > `tag_tool/gen_tags` 가 아직 없어서다(조율형 **Phase 5** 가 만든다).

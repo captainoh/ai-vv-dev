@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-06-13
 status: closed
+tag: t389186599788
 ---
 
 # 최종 결과 보고서: Antigravity 스킬 등록 완료

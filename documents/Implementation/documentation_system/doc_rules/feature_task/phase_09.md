@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t771667465725
 ---
 
 ## Phase 9 — §4.6 을 떼어 cap 안으로 넣었다 ✅ (2026-08-14 · 체계 v8.45)
@@ -28,4 +29,4 @@ status: closed
 표지를 붙여 해소했다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/format_section_split`](../../../../Works/format_section_split/work_plan.md) Phase B.
+[`Works/format_section_split`](../../../../Works/format_section_split/work_plan.md)<!--r554853168100--> Phase B.

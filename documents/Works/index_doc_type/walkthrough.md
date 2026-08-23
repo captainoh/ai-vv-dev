@@ -2,15 +2,16 @@
 type: walkthrough
 updated: 2026-08-06
 status: closed
+tag: t243457135410
 ---
 
 # `type: index` 신설 — 완료 보고
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
-| **변경 로그** | [v8.18](../../documentation_system/Changelog/change_log_2026-08-06_v8.18_index_doc_type.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r911587891842--> |
+| **진척** | [work_task.md](work_task.md)<!--r193106831568--> |
+| **변경 로그** | [v8.18](../../documentation_system/Changelog/change_log_2026-08-06_v8.18_index_doc_type.md)<!--r907234763593--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---

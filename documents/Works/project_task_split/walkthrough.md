@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-08
 status: closed
+tag: t775007572991
 ---
 
 # `Project_Task.md` cap 초과 분할 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r432943685717--> |
+| **진척** | [work_task.md](work_task.md)<!--r946237095880--> |
 | **성격** | **[박제]** — 그때의 사실이다 |
 | **결과** | 진입점 **429줄 71.6k → 196줄 29.2k** · 체계 **v8.28**(§3.12.2 신설) |
 

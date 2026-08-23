@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-06-13
 status: closed
+tag: t887016870651
 ---
 
 # 태스크 목록: manual.md 불일치 해결 수정

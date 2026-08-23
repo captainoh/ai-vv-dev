@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t442099700223
 ---
 
 ## Phase 106 — 이행표를 규격으로 승격한다 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 **§3.3.2 신설** — 이행표 서식 |
-| **계기** | 조율형 [`mapping_table_parse`](../../../../Works/mapping_table_parse/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`mapping_table_parse`](../../../../Works/mapping_table_parse/work_plan.md)<!--r960195363484--> — **Phase A** |
 | **성격** | 파서보다 **먼저** 선다 — 없으면 파서가 곧 규격이 된다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

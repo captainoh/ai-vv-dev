@@ -2,15 +2,16 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t116241050589
 ---
 
 # 대기열 참조 제거 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 §4 |
+| **계획** | [work_plan.md](work_plan.md)<!--r168734909517--> — 조율표는 §4 |
 | **성격** | **누적** — 기존 줄을 고치지 않는다 |
-| **결과** | [walkthrough.md](walkthrough.md) |
+| **결과** | [walkthrough.md](walkthrough.md)<!--r310884667675--> |
 
 ---
 
@@ -35,7 +36,7 @@ status: closed
 
 ## 마감
 
-**A·B 끝났다** — 계획과 달랐던 것은 [walkthrough §1](walkthrough.md) 이 갖는다.
+**A·B 끝났다** — 계획과 달랐던 것은 [walkthrough.md](walkthrough.md)<!--r310884667675--> §1 이 갖는다.
 
 ## 변경이력
 

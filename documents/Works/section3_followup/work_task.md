@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-19
 status: closed
+tag: t299094772176
 ---
 
 # 진척 — §3 재번호의 파급 정리
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 네 단 전부 (2026-08-19) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r367906119264--> 가 갖는다 |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.**
+**세부는 [계획서](work_plan.md)<!--r175097183947-->가 갖는다.**
 
 ## A단 — 짝 문서 🟢 (2026-08-19)
 
@@ -32,7 +33,7 @@ status: closed
 
 ## D단 — 마감 🟢 (2026-08-19)
 
-- [x] `v8.97` · [Phase 125](../../Implementation/documentation_system/doc_rules/feature_task/phase_125.md) · `V1`~`V4` 통과
+- [x] `v8.97` · [Phase 125](../../Implementation/documentation_system/doc_rules/feature_task/phase_125.md)<!--r338659337812--> · `V1`~`V4` 통과
 - [x] 완료 **209차** · 예정 **84**·**85** 등록
 - [x] 🔴 **덤으로 둘이 드러났다** — 번호를 제목에서 빼자 `검사 R1` 셋 · 라벨 통일로 `검사 E3` 15건
 

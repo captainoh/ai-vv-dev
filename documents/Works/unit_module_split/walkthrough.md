@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-17
 status: closed
+tag: t336067693492
 ---
 
 # 결과 보고 — `Unit`/`module` 축 분리

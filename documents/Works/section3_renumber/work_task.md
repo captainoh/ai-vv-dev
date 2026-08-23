@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-19
 status: closed
+tag: t432881527664
 ---
 
 # 진척 — [체계 §3]<!--r854400251458--> 절 번호를 V-model 순서로
@@ -9,22 +10,22 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 네 단 전부 (2026-08-19) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r385479704874--> 가 갖는다 |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.**
+**세부는 [계획서](work_plan.md)<!--r112206451709-->가 갖는다.**
 
 ## A단 — 도구 🟢 (2026-08-19)
 
 - [x] 코드 span 안의 `§N` 을 **span 밖 열쇠**로 갱신한다
-- [x] 회귀 시험 1건 · [Phase 17](../../Implementation/tag_tool/gen_tags/feature_task/phase_12.md)
+- [x] 회귀 시험 1건 · [Phase 17](../../Implementation/tag_tool/gen_tags/feature_task/phase_12.md)<!--r137185580718-->
 
 ## B단 — 절 제목 이동 🟢 (2026-08-19)
 
 - [x] 대응표로 **38개 절** 제목을 한 번에
-- [x] `v8.96` · 변경로그 · [Phase 124](../../Implementation/documentation_system/doc_rules/feature_task/phase_124.md)
+- [x] `v8.96` · 변경로그 · [Phase 124](../../Implementation/documentation_system/doc_rules/feature_task/phase_124.md)<!--r958219834642-->
 - [x] 🔴 **대응표를 두 번 적용해** 진입점 표가 두 칸 밀렸다 — `검사 R2` 29건으로 잡아 되돌렸다
 
 ## C단 — 인용 치환 🟢 (2026-08-19)

@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-15
 status: reviewed
+tag: t539127527268
 source:
   - documents/Project_Task
   - scripts/check_docs.py
@@ -14,7 +15,7 @@ source:
 | **무엇** | 완료 아카이브 항목 **186개**의 길이를 두 방식으로 쟀다 |
 | **왜** | *"완료 구역을 분리했으니 상한을 올려야 하나"* 를 판정하려고 |
 | **수명주기** | **[박제]** — 그날의 사실이다. 나중에 갱신하지 않는다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) |
-| **경위** | [`Works/task_item_length_metric`](../Works/task_item_length_metric/work_plan.md) |
+| **경위** | [`Works/task_item_length_metric`](../Works/task_item_length_metric/work_plan.md)<!--r987463404563--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 큰 발견**
 

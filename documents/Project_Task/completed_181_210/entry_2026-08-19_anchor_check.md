@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t465401162446
 ---
 
 # 210차 — 앵커 금지를 검사가 잰다 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/anchor_check/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/anchor_check/walkthrough.md)<!--r405146184889--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -32,5 +33,5 @@ status: reviewed
 **순서를 지킨 덕을 봤다** — 실물을 먼저 0으로 만든 뒤 켰기 때문에 기준선을 손댈 일이 없었다.
 반대로 갔다면 25건이 쏟아져 「검사를 끄거나 기준선에 굳히거나」의 갈림이 왔다.
 
-`v8.98` · [Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md) ·
-[Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md) · 시험 503.
+`v8.98` · [Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)<!--r142892337442--> ·
+[Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md)<!--r465709440938--> · 시험 503.

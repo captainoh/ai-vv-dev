@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t203820683203
 ---
 
 # 235차 — 마커를 붙여 보니 대상이 뒤집혔다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`marker_rollout`](../../Works/marker_rollout/walkthrough.md) — A~C |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`marker_rollout`](../../Works/marker_rollout/walkthrough.md)<!--r204075159414--> — A~C |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

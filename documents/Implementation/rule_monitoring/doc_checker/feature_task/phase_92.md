@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t131876219407
 ---
 
 ## Phase 92 — `gen_module_task.py` 신설 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_module_task.py`(신설) · `check_all.py` 단계 추가 |
-| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md) — **Phase C** |
+| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md)<!--r229491535179--> — **Phase C** |
 | **성격** | 사람이 옮겨 적던 것을 **생성물**로 바꾼다 — `검사 D7` 을 대체한다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -43,4 +44,4 @@ copy 로 바꾸면 그 검사가 무엇을 볼지 모호해진다.
 ### 링크 강등이 어려운 부분이다
 
 **저장소 루트 기준 해석**이 필요하다. 2026-08-16 개명에서 만든 보수기가
-그 조각을 이미 갖고 있다(경위 → [개명 보고](../../../../Works/rename_by_document_kind/walkthrough.md) §3).
+그 조각을 이미 갖고 있다(경위 → [개명 보고](../../../../Works/rename_by_document_kind/walkthrough.md)<!--r185468830616--> §3).

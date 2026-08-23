@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t588579989662
 ---
 
 ## Phase 7 — 「손댈 때 함께」의 사각지대를 규칙에 적었다 ✅ (2026-08-14 · 체계 v8.42)
@@ -20,6 +21,6 @@ status: closed
 정한 것은 **방향**뿐이다.
 
 **계기는 이번 정리 작업이다** — 경위는
-[`Works/circled_numeral_cleanup`](../../../../Works/circled_numeral_cleanup/walkthrough.md) 이 갖는다.
+[`Works/circled_numeral_cleanup`](../../../../Works/circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> 이 갖는다.
 이 Phase 는 그 작업이 **규칙 층에 남긴 몫**이고, 산출물이 둘에 걸치는 두 번째 사례다
 (`Project_Task.md` 예정 35).

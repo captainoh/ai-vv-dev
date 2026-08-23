@@ -2,6 +2,7 @@
 type: test
 updated: 2026-08-23
 status: draft
+tag: t233517272191
 implements: [Implementation/Deploy/asset_sync, Implementation/Deploy/profile_bootstrap,
              Implementation/rule_monitoring/doc_checker,
              Implementation/rule_monitoring/answer_checker,
@@ -20,7 +21,7 @@ source: [tests/]
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [SyRS](../SyRS/SyRS.md) |
+| **상위** | [SyRS](../SyRS/SyRS.md)<!--r689615740742--> |
 | **무엇을 시험하나** | 여러 부분이 **맞물리는 자리**(접점). 컴파일러가 잡지 못하는 곳이다 |
 | **수명주기** | 계획 **[갱신]** · 결과 `results/<날짜>.md` **[박제]** |
 | **왜 `Works/` 가 아닌가** | **되풀이되기 때문**이다 — 배포할 때마다, 새 CLI 를 붙일 때마다 돈다([체계 §3.7.1]<!--r735190863423-->) |
@@ -163,7 +164,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 
 | 회차 | 판정 | 링크 |
 |------|:---:|------|
-| 2026-06-14 | ✅ pass | [결과](results/2026-06-14.md) — 3개 CLI 실구동 검증 |
+| 2026-06-14 | ✅ pass | [결과](results/2026-06-14.md)<!--r257430676829--> — 3개 CLI 실구동 검증 |
 
 > 결과 본문은 여기 옮겨 적지 않는다 — **두 벌이 되면 반드시 어긋난다.**
 
@@ -210,7 +211,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
   `검사 D15` 는 이미 있는 것을 재고 이 항목은 도구가 새로 만드는 것을 잰다 — 대역이 다르다.
   대조군을 합격 기준에 넣었다 — 안쪽만 재면 정상 갱신이 함께 멈춘 것을 못 본다.
   함께 고친 것 — `implements` 에 `tag_tool/gen_tags` 가 없어 사슬이 끊겨 있었다(`검사 D13`).
-  경위: [`tag_nest_prevention`](../Works/tag_nest_prevention/walkthrough.md).
+  경위: [`tag_nest_prevention`](../Works/tag_nest_prevention/walkthrough.md)<!--r732999639198-->.
 
 - **2026-08-13 (2차)** — 🔴 **[IT-19]<!--r974738402295--> 가 둘이었다** — 「환기의 이행」을 **[IT-20]<!--r555366273361-->** 으로 옮겼다.
   **줄끝(eol) 쪽이 [IT-19]<!--r974738402295--> 를 지킨다** — 박제 문서 둘이 그 번호로 인용하고 있어
@@ -221,7 +222,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 
 - **2026-08-13** — [IT-15]<!--r508353257109--> 에 **검사 묶음의 건너뛰기**를 더했다 —
   `skills/` 가 없는 저장소에서 **6단계만** 건너뛰고 **3단계(서식·규격)는 도는가**.
-  `SKIP_IF_MISSING` 의 열쇠가 스크립트였을 때는 **둘이 함께 꺼졌다**([Phase 64](../Implementation/rule_monitoring/doc_checker/feature_task/phase_64.md)).
+  `SKIP_IF_MISSING` 의 열쇠가 스크립트였을 때는 **둘이 함께 꺼졌다**([Phase 64](../Implementation/rule_monitoring/doc_checker/feature_task/phase_64.md)<!--r877870870958-->).
 
 - **2026-08-09 (2차)** — [IT-18]<!--r206838184275--> 에 **판정 축 → skill** 시나리오 3건을 더했다(체계 v8.37).
   체계의 배치 판정 축이 바뀌면 `doc-place`·`doc-work` 를 짚는 고유 규칙이며,
@@ -229,7 +230,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 
 - **2026-08-09** — **[IT-19]<!--r974738402295-->(줄끝)를 더했다** — 도구가 `write_text()` 로 파일을 CRLF 로 되쓰는 결함이 **세 번째**라 되풀이 시험으로 올렸다.
   `verifies` 에는 넣지 않았다 — 대응하는 `SR` 이 없는 **도구 결함**이다.
-  🔴 **재는 자리를 «결과»가 아니라 «원인»으로 잡았다** — 경위는 [crlf_write_fix walkthrough §2](../Works/crlf_write_fix/walkthrough.md).
+  🔴 **재는 자리를 «결과»가 아니라 «원인»으로 잡았다** — 경위는 [crlf_write_fix walkthrough §2](../Works/crlf_write_fix/walkthrough.md)<!--r439103977117--> §2.
 
 - **2026-08-07 (2차)** — [IT-18]<!--r206838184275--> 이 **9시험**으로 자랐다(6시나리오 + 고유 규칙 + 자기 참조 회귀).
   **빨간 시험 2건 중 하나는 초록이 됐고 하나는 「기대된 실패」가 됐다** —
@@ -241,7 +242,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
   [IT-14]<!--r758968735371--> 에 얹지 않은 이유는 **대상이 다르다**는 것이다 — 그쪽은 hook, 이쪽은 검사기다.
 
 - **2026-08-06 (2차)** — [IT-14]<!--r758968735371--> 의 「순서」를 **「앞 문서화」**로 고쳤다.
-  [SR-33]<!--r875951831942--> 구현이 순서를 버렸으므로([SDD](../SDD/rule_monitoring_design.md) §3.3)
+  [SR-33]<!--r875951831942--> 구현이 순서를 버렸으므로([SDD](../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.3)
   **더 이상 순서를 시험하지 않는다** — 낡은 낱말을 두면 없는 시험을 있다고 읽는다.
 
 - **2026-08-06** — **[IT-17]<!--r191896411397-->(신설 환기)을 더했다** — [SR-40]<!--r260158705239--> 을 검증한다. `verifies` 에도 함께 넣었다.

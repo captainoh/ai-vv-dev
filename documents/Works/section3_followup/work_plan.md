@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t175097183947
 source:
   - documents/documentation_system/templates.md
   - documents/documentation_system/03a_chain.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `templates.md` 절 번호·앵커 · 규칙 파일 잔여 참조 · 펜스 안 8건 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r299094772176--> · 결과는 [walkthrough](walkthrough.md)<!--r367906119264--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·

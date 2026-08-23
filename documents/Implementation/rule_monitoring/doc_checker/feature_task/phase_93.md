@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t980275064786
 ---
 
 ## Phase 93 — 생성기 삭제 범위 · `검사 W12` 신설 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `gen_module_task.py` · `check_docs.py` |
-| **계기** | 조율형 [`completed_section_rollover`](../../../../Works/completed_section_rollover/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`completed_section_rollover`](../../../../Works/completed_section_rollover/work_plan.md)<!--r198435804101--> — **Phase A** |
 | **성격** | 🔴 **A-1 이 먼저다** — 그것 없이 손 작업을 하면 생성기가 지운다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

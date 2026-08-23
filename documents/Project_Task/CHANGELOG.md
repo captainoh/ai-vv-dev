@@ -2,6 +2,7 @@
 type: changelog
 updated: 2026-08-19
 status: reviewed
+tag: t768947096275
 ---
 
 # `Project_Task` 변경이력
@@ -187,7 +188,7 @@ status: reviewed
 
 - **2026-07-30 (3차)** — 예정 9번의 **분석을 완료**해 §2 로 옮기고, 그 자리를 **이행 항목**으로 바꿨다.
   결론은 **개명한다**(`memory` → `directives`)이고 정본은 [ADR-0002](../Decisions/0002_memory_asset_rename.md) 다.
-  **23줄 주석을 지웠다** — 비교표는 [claude_memory_system.md §6](../Reference/claude_memory_system.md) 에
+  **23줄 주석을 지웠다** — 비교표는 [claude_memory_system.md §6](../Reference/claude_memory_system.md)<!--r827585985672--> §6 에
   **이미 정본이 있었다**(그 주석이 중복이었다 · [체계 §4.3]<!--r578290112078-->). 나머지는 ADR 이 흡수했다.
   **계획 단계 판정이 뒤집혔다** — 초기 분석은 `Works/<issue>/` 계획서를 권고했으나,
   조사가 이미 끝나 있어 남은 것은 **결정(ADR)과 이행(별 작업)** 이었다.

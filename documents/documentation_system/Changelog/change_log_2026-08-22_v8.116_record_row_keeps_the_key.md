@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-22
 status: reviewed
+tag: t932646769267
 ---
 
 # 2026-08-22 · v8.116 — 기록 행은 평문을 두고 열쇠만 덧붙인다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 05_lifecycle.md §5.2.1<!--r827212297369--> — `v8.115` 소절을 대신한다 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | 조율형 [`record_row_key`](../../Works/record_row_key/work_plan.md) |
+| **경위** | 조율형 [`record_row_key`](../../Works/record_row_key/work_plan.md)<!--r907024691825--> |
 
 ---
 

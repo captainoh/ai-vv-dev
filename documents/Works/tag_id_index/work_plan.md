@@ -1,5 +1,6 @@
 ---
 type: work_plan
+tag: t675973835632
 updated: 2026-08-21
 status: [closed, corrected]
 source:
@@ -14,15 +15,15 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) `SR-54` · [`SDD`](../../SDD/documentation_system_design.md) `DD-DS-05` · 체계 §4.3.2 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r318820485411--> · 결과는 [walkthrough](walkthrough.md)<!--r899041879730--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 > **정정 (2026-08-21)** — 이 계획이 전제로 삼은 *"ID 는 그 자체가 유일한 이름"* 은 틀렸다.
-> `subtree` 합류로 추적 ID 는 겹친다 — [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)
+> `subtree` 합류로 추적 ID 는 겹친다 — [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->
 > 이 실증했고 그래서 `SR-54` 가 철회됐다. 겹침을 가르는 것은 **숨은 번호**다.
-> 경위: [`alias_uniqueness_retraction`](../alias_uniqueness_retraction/work_plan.md)
+> 경위: [`alias_uniqueness_retraction`](../alias_uniqueness_retraction/work_plan.md)<!--r876308909697-->
 
 ---
 
@@ -94,10 +95,10 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `SyRS` [SR-54]<!--r709669863690--> | 여기(이 폴더) |
-| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| C | `gen_tags` — 정의처 넷 · ID 참조 세기 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| D | `검사 D15` 가 ID 행을 어떻게 보나 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
-| E | 체계 절 Tag **97개** 부여 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| C | `gen_tags` — 정의처 넷 · ID 참조 세기 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| D | `검사 D15` 가 ID 행을 어떻게 보나 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
+| E | 체계 절 Tag **97개** 부여 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
 | F | 검증 · 마감 | 여기(이 폴더) |
 
 ## 5. 순서 — 도구가 실물보다 먼저다

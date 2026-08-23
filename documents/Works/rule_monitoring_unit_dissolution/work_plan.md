@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t199106827126
 source:
   - documents/Analysis/unit_layer_necessity.md
   - documents/Works/rule_monitoring_introduction/work_task.md
@@ -15,7 +16,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 03b_non_chain.md §3.12.3 · [`SDD_Top`](../../SDD/SDD_Top.md) §1 · [`SDD` 감시 층](../../SDD/rule_monitoring_design.md) §0·§12 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r106153972687--> · 결과는 [walkthrough](walkthrough.md)<!--r543739508493--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **번호 정정**(2026-08-19) — 위 「변경 대상」의 `체계 §3.12.3` 은 **그때의 번호**다.
@@ -28,7 +29,7 @@ source:
 
 ## 1. 배경 — 실측 (2026-08-18)
 
-[조사](../../Analysis/unit_layer_necessity.md)가 2026-08-17 에 **Unit 층을 두지 않기로** 판정했다.
+[조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866-->가 2026-08-17 에 **Unit 층을 두지 않기로** 판정했다.
 그때 남긴 실물 두 개와 폴더 하나가 아직 `Implementation/rule_monitoring/` 에 있다.
 
 **남겨 두면 안 되는 이유는 부피가 아니라 «본보기» 다.**
@@ -76,8 +77,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | Phase 번호 공간 규격 신설 — [체계 §3.13.3]<!--r781179298565--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| B | Phase 5건을 옮기고 번호를 다시 매긴다 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md) |
+| A | Phase 번호 공간 규격 신설 — [체계 §3.13.3]<!--r781179298565--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | Phase 5건을 옮기고 번호를 다시 매긴다 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> |
 | C | 도입 작업 문서 3종 신설 | 여기(이 폴더) |
 | D | 지도를 `SDD` 로 · 「Unit」 행 13곳 삭제 | 여기(이 폴더) |
 | E | 참조 정리 — 살아 있는 것과 박제를 가른다 | 여기(이 폴더) |
@@ -127,7 +128,7 @@ Phase F 의 삭제 전까지는 원본이 자리에 남아 있으므로, 그 시
 
 ## 변경이력
 
-- **2026-08-18** — 착수. 판정 근거는 [조사](../../Analysis/unit_layer_necessity.md),
+- **2026-08-18** — 착수. 판정 근거는 [조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866-->,
   번호 공간과 `SDD_Top` 양식은 같은 날 사용자 결정이다.
 
 ---

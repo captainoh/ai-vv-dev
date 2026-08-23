@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t688818932894
 ---
 
 ## Phase 132 — 짝 문서의 미러 번호를 끊었다 🟢 (2026-08-19)

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-06-14
 status: closed
+tag: t995146790173
 ---
 
 # pilot-agent 스킬 검증 결과 보고서

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-19
 status: closed
+tag: t385479704874
 ---
 
 # 결과 보고 — [체계 §3]<!--r854400251458--> 절 번호를 V-model 순서로

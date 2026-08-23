@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-21
 status: reviewed
+tag: t274446237184
 ---
 
 # 220차 — 「별명은 유일하다」를 철회했다 (2026-08-21)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [`alias_uniqueness_retraction`](../../Works/alias_uniqueness_retraction/walkthrough.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [`alias_uniqueness_retraction`](../../Works/alias_uniqueness_retraction/walkthrough.md)<!--r319937351744--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

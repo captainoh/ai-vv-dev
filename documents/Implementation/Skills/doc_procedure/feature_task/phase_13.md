@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t319505049682
 ---
 
 ## Phase 13 — 새 문서는 새 `type` 으로 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-work/SKILL.md` |
-| **계기** | 조율형 [`type_attachment`](../../../../Works/type_attachment/work_plan.md) — **4단계** |
+| **계기** | 조율형 [`type_attachment`](../../../../Works/type_attachment/work_plan.md)<!--r473572991257--> — **4단계** |
 | **성격** | 옛 값이 사라지면 **skill 이 안내하는 값도 바뀌어야 한다** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

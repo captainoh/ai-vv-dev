@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t748247549116
 ---
 
 # 결과 보고 — walkthrough `status` 통일
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | walkthrough **14건** → `closed` · [체계 §4.2.1]<!--r497268568364--> 에 「선택」 명시 · 예정 24 등재 |
 | 결과 | `type: report` 의 `status` 가 **`closed` 43 · `skeleton` 11 · `corrected` 1** 로 정리됐다 |
-| 자리 | 여기 · [`documentation_system` Phase 13](../../Implementation/documentation_system/doc_rules/feature_task/phase_13.md) |
+| 자리 | 여기 · [`documentation_system` Phase 13](../../Implementation/documentation_system/doc_rules/feature_task/phase_13.md)<!--r307097160582--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** · 🔴 **가장 자주 틀리는 곳**
 

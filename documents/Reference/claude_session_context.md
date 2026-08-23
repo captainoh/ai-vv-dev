@@ -2,6 +2,7 @@
 type: reference
 updated: 2026-07-30
 status: reviewed
+tag: t940307286501
 source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.yaml]
 ---
 
@@ -11,7 +12,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 |------|------|
 | **답하는 질문** | 세션 첫 턴에 **실제로 context 에 들어오는 것**은 무엇이고, 어디서 오나 |
 | **왜 필요한가** | 지침을 고쳤는데 반영되지 않을 때, 어느 계층을 고쳐야 하는지 판정하려면 **로드 경로**를 알아야 한다 |
-| **`boundary`** | `MEMORY.md` 자체의 동작은 [claude_memory_system.md](claude_memory_system.md) 가 정본이다. 파일이 어디 있는지는 [claude_structure.md](claude_structure.md) 가 정본이다. **이 문서는 "세션 1턴에 주입되는 목록"만** 담는다 |
+| **`boundary`** | `MEMORY.md` 자체의 동작은 [claude_memory_system.md](claude_memory_system.md)<!--r827585985672--> 가 정본이다. 파일이 어디 있는지는 [claude_structure.md](claude_structure.md)<!--r423836016114--> 가 정본이다. **이 문서는 "세션 1턴에 주입되는 목록"만** 담는다 |
 | **실측 환경** | 작업공간 `<workspace>` · Claude Code · 모델 `opus[1m]` · 2026-07-30 |
 
 > 이 문서는 **갱신형**이다(§3.8). 설정이 바뀌면 고친다.
@@ -41,7 +42,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 | 계층 5 skill | skill 이름 + `description` 한 줄 | `SKILL.md` 절차 본문 |
 
 - **결과**: 색인 한 줄이 잘 쓰였는지가 **그 메모리를 펼쳐 볼지**를 결정한다.
-  2단 로딩의 원리와 나이 경고는 [claude_memory_system.md §1·§3](claude_memory_system.md) 이 정본이다.
+  2단 로딩의 원리와 나이 경고는 [claude_memory_system.md](claude_memory_system.md)<!--r827585985672--> §1·§3 이 정본이다.
 - **결과**: skill 은 **있는 줄 알아야 부른다.**
   작업공간 `CLAUDE.md` [WP-3.6]<!--r465709526470--> 이 *"`doc-work` skill 을 쓴다"* 를 한 줄 적어 둔 이유가 이것이다 —
   그 한 줄이 없으면 skill 을 만들어도 호출되지 않는다.

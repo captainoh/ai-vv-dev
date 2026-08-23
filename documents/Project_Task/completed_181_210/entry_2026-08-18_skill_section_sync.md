@@ -2,20 +2,21 @@
 type: completed_entry
 updated: 2026-08-18
 status: corrected
+tag: t517225604938
 ---
 
 # 201차 — `SKILL.md` 의 절 참조가 이름을 갖는다 (2026-08-18)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/skill_section_sync/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/skill_section_sync/walkthrough.md)<!--r599550665349--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 > **정정 (2026-08-18)** — 본문의 «따라가지 않는 열쇠가 여기서는 낫다» 는 **틀렸다.**
 > 그 판정은 도구가 **이름만** 갱신하는 것을 전제했는데, 원래 설계는 숨은 번호를 열쇠로 삼아
 > **절 번호까지** 갱신하는 것이었다. 그러면 「보이는 번호가 틀린 채 남는다」는 전제가 사라진다.
-> 근거: [`Works/skill_ref_hidden_key/`](../../Works/skill_ref_hidden_key/work_plan.md)
+> 근거: [`Works/skill_ref_hidden_key/`](../../Works/skill_ref_hidden_key/work_plan.md)<!--r408077802708-->
 
 ---
 

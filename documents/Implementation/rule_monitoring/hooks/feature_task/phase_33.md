@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t712180796729
 ---
 
 ## Phase 33 — `H3` 재발화 결함 · 수집 범위를 「이 턴」으로 ✅ (2026-08-04)

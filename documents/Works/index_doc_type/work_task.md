@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-06
 status: closed
+tag: t193106831568
 ---
 
 # `type: index` 신설 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r911587891842--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r243457135410--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 ---

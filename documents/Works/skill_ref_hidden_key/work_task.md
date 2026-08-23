@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t778173101600
 ---
 
 # 진척 — 열쇠를 숨은 번호로 뒤집는다
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 세 단 전부 (2026-08-18) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r657352265007--> 가 갖는다 |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.**
+**세부는 [계획서](work_plan.md)<!--r408077802708-->가 갖는다.**
 
 ## A단 — 도구 🟢 (2026-08-18)
 
@@ -33,8 +34,8 @@ status: closed
 
 - [x] 박제 둘에 [체계 §5.3]<!--r667619027834--> 의 **(c) 오류 정정** 4단계 — 취소선 · 배너 · 이력 · `status: corrected`
 - [x] `V1`~`V5` 전부 통과 · 시험 **482건** · 변이 18종
-- [x] **202차** 등재 · [`helpers` Phase 11](../../Implementation/tag_tool/gen_tags/feature_task/phase_06.md) ·
-      [`doc_checker` Phase 110](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_110.md)
+- [x] **202차** 등재 · [`helpers` Phase 11](../../Implementation/tag_tool/gen_tags/feature_task/phase_06.md)<!--r683423344485--> ·
+      [`doc_checker` Phase 110](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_110.md)<!--r503949067075-->
 
 **`V3` 가 이 작업의 존재 이유다** — 절 번호를 바꾸자 `SKILL.md` 4곳이 자동으로 따라왔다.
 

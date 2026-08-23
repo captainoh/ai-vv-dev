@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t112206451709
 source:
   - documents/documentation_system/03a_chain.md
   - documents/documentation_system/03b_non_chain.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §3 계열 **38개 절** · 인용 **1,159건** · `gen_tags.py` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r432881527664--> · 결과는 [walkthrough](walkthrough.md)<!--r385479704874--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
@@ -42,8 +43,8 @@ V-model 순서(MRS → OCD → SyRS → SDD)를 번호가 반영하면 그 노�
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 코드 span 안 `§N` 갱신 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| B | 절 제목 38개 이동 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| A | 코드 span 안 `§N` 갱신 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| B | 절 제목 38개 이동 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
 | C·D | 인용 치환 · 「대상」 행 정정 노트 · 마감 | 여기(이 폴더) |
 
 ## 4. 🔴 순차 치환은 충돌한다

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-22
 status: reviewed
+tag: t363398813126
 ---
 
 # 2026-08-22 · v8.120 — 숨을 수 없는 자리에는 마커를 쓴다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 04b_reference.md §4.3.1<!--r813540782699--> — 「마커」 소절 신설 · 자리 표에 5행 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`marker_notation`](../../Works/marker_notation/work_plan.md) — 단계 C |
+| **경위** | [`marker_notation`](../../Works/marker_notation/work_plan.md)<!--r226863974215--> — 단계 C |
 
 ---
 

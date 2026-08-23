@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t324778986637
 ---
 
 # 2026-08-17 · v8.79 — 이행표를 규격으로 승격했다 (기계도 읽는다)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 **§3.3.2 신설** |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 > **사후 기록이다 (2026-08-17)** — 그날 절만 신설하고 이 항목을 쓰지 않았다.
@@ -51,7 +52,7 @@ status: reviewed
 
 `Deploy` 두 Feature 의 요구 집합이 **13종(같음) → 5·9종(다름)** 으로 갈렸고,
 숨어 있던 어긋남 **1건**([SR-02]<!--r606710443839-->)이 드러났다.
-경위: [190차](../../Project_Task/completed_181_210.md) · [`mapping_table_parse`](../../Works/mapping_table_parse/walkthrough.md)
+경위: [190차](../../Project_Task/completed_181_210.md)<!--r696984145547--> · [`mapping_table_parse`](../../Works/mapping_table_parse/walkthrough.md)<!--r610697760920-->
 
 ## 용어 요약표
 

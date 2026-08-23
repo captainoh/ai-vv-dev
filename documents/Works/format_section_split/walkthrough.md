@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t815210540462
 ---
 
 # 결과 보고 — [체계 §4]<!--r492945728626--> 분할
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | §4.6 을 `04a_checks.md` 로 뗐다(체계 `v8.45`) |
 | 결과 | **116% → 77%** + 새 파일 **40%**. 둘 다 cap 안 |
-| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_09.md) · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_70.md) |
+| 자리 | 여기 · [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_09.md)<!--r771667465725--> · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_70.md)<!--r531424287640--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 

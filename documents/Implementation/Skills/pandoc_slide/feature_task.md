@@ -2,6 +2,7 @@
 type: feature_task
 updated: 2026-08-02
 status: draft
+tag: t639630780439
 ---
 # 진척 — Pandoc 슬라이드 최적화 스킬
 
@@ -11,4 +12,4 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 1 | [엔진이 어디 사는지가 뒤집혀 있었다 ✅ (2026-08-14)](feature_task/phase_01.md) | 🟢 |
+| 1 | [엔진이 어디 사는지가 뒤집혀 있었다 ✅ (2026-08-14)](feature_task/phase_01.md)<!--r204938216333--> | 🟢 |

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-15
 status: reviewed
+tag: t736149585848
 ---
 
 # 2026-08-15 · v8.54 — `§3.7.3` 의 근거를 실측으로 바꾸고 검사 `D8` 을 붙였다

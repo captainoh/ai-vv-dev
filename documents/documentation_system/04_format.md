@@ -2,16 +2,17 @@
 type: rule_file
 updated: 2026-08-23
 status: reviewed
+tag: t667921356548
 ---
 
 # 공통 형식
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](README.md) — 어느 절이 어디 있는지 |
-| **이 파일** | [체계 §4]<!--r492945728626--> — **단 §4.6 은 [`04a_checks.md`](04a_checks.md)** 에 있다(이 문서 v8.45) |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md) 에서 `§4` 로 검색한다 |
+| **진입점** | [체계 문서맵](README.md)<!--r788597774391--> — 어느 절이 어디 있는지 |
+| **이 파일** | [체계 §4]<!--r492945728626--> — **단 §4.6 은 [`04a_checks.md`](04a_checks.md)<!--r480613817871-->** 에 있다(이 문서 v8.45) |
+| **용어** | [용어 요약표](98_glossary.md)<!--r702221710856--> 가 정본이다 |
+| **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 에서 `§4` 로 검색한다 |
 
 ---
 
@@ -85,7 +86,7 @@ Part 2~. 본문
 >
 > **단일 파일에서는 여전히 금지다.**
 >
-> **실측·선례·경위** — [ADR-DS-0007](Decisions/ADR-DS-0007_changelog_placement.md)
+> **실측·선례·경위** — [ADR-DS-0007](Decisions/ADR-DS-0007_changelog_placement.md)<!--r219697160942-->
 >
 > **어떻게 만드나 — 구조·색인·근거 연결은 [체계 §3.15](03b_non_chain.md)<!--r684398677296--> 가 갖는다** (체계 v8.10 이전에는 이 절의 [체계 §4.1.1]<!--r561244327749--> 이었다).
 
@@ -148,11 +149,11 @@ Part 2~. 본문
 > **유도로 못 담는 것**(다른 문서를 함께 말하거나 전이를 말하는 것)은 **본문 한 줄**로 적는다.
 > **소급하지 않는다** — 그 문서를 손댈 때 함께 지운다([체계 §5.4]<!--r612884306329-->).
 
-> **작성예시**: [공통 골격 — 계열별 머리글 표](templates.md) 의 「공통 골격」 절.
+> **작성예시**: [공통 골격 — 계열별 머리글 표](templates.md)<!--r822565670541--> 의 「공통 골격」 절.
 > **짝 문서에서 여기만 [체계 §4]<!--r492945728626--> 소관이다** — 나머지는 전부 [체계 §3]<!--r854400251458--> 의 예시다(체계 v8.25).
 
 > **왜 이 표를 frontmatter 로 합치지 않나 · 옮길 수 있는 것이 한 행뿐인 근거**
-> — [ADR-DS-0013](Decisions/ADR-DS-0013_header_table_not_frontmatter.md)
+> — [ADR-DS-0013](Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645-->
 
 ### 4.2 frontmatter 규격 [frontmatter]<!--t703342184161-->
 
@@ -197,7 +198,7 @@ implements: [Implementation/Deploy/asset_sync,
 > **여기 없는 필드를 쓰지 않는다 (체계 v7.15).** 검사 **F3** 이 보고한다([체계 §4.6]<!--r111260224460-->).
 > 새 필드가 필요하면 **이 표에 먼저 추가**하고 쓴다 — `status` 값과 같은 규칙이다(§4.2.1).
 >
-> **규격 표에 없는 필드가 이미 쓰이고 있었던 일** — [ADR-DS-0010](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md) §3
+> **규격 표에 없는 필드가 이미 쓰이고 있었던 일** — [ADR-DS-0010](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096--> §3
 
 > **`SKILL.md` 는 이 규격 밖이다 (2026-08-08 · 이 문서 v8.32).**
 > 그 파일의 frontmatter(`name`·`description`·`version`)는 **AI CLI 로더가 읽는 것**이라
@@ -218,8 +219,8 @@ implements: [Implementation/Deploy/asset_sync,
 그래서 값 하나가 **파일 이름 하나**(또는 자리 하나)에 대응하고, 이름만 보면 값이 정해진다.
 
 > **이행 완료 (2026-08-16 · 이 문서 v8.68).**
-> 이름 개명([개명 보고](../Works/rename_by_document_kind/walkthrough.md)) · 검사기(`v8.67`) ·
-> 실물 부착([부착 보고](../Works/type_attachment/walkthrough.md))이 모두 끝났다.
+> 이름 개명([개명 보고](../Works/rename_by_document_kind/walkthrough.md)<!--r185468830616-->) · 검사기(`v8.67`) ·
+> 실물 부착([부착 보고](../Works/type_attachment/walkthrough.md)<!--r600334636394-->)이 모두 끝났다.
 >
 > | 단계 | 무엇 | 결과 |
 > |:--:|---|---|
@@ -309,7 +310,7 @@ implements: [Implementation/Deploy/asset_sync,
 > **이름은 `templates.md` 로 고정한다** — 그래야 `검사 L4` 가 이름으로 값을 잠근다.
 
 > **왜 «범주» 를 버렸나 · 겸직이 유도를 깨뜨린 실측 · 버린 대안(경로를 판정 열쇠에)**
-> — [ADR-DS-0016](Decisions/ADR-DS-0016_type_is_document_kind.md)(이 문서 v8.99 에 뗐다)
+> — [ADR-DS-0016](Decisions/ADR-DS-0016_type_is_document_kind.md)<!--r604812337951-->(이 문서 v8.99 에 뗐다)
 
 > **값이 늘어난 만큼 규칙이 준다.** 이름·자리로 예외 처리하던 것이 값 하나로 흡수됐다 —
 > `glossary.md`(이름 예외) · `CHANGELOG.md` 의 세 형태 · `Works`/`Implementation` 계획서.
@@ -381,7 +382,7 @@ status: closed                   # 스칼라도 그대로 받는다
 > **규격만 만들고 쓰지 않으면 없는 것과 같다 (v7.12 교훈).**
 > **값을 추가하면 그 자리에서 기존 문서에 부착까지 한다.**
 >
-> **정의만 하고 안 썼을 때 무슨 일이 났나** — [ADR-DS-0010](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md) §2
+> **정의만 하고 안 썼을 때 무슨 일이 났나** — [ADR-DS-0010](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096--> §2
 
 #### 4.2.2 수명주기는 `type` 에서 **유도**한다 (v7.12 · **v8.58 로 예외가 셋 사라졌다**) [수명주기유도]<!--t724679467044-->
 
@@ -487,7 +488,7 @@ status: closed                   # 스칼라도 그대로 받는다
 > §4.2 에 한 줄 넣는 순간 §4.2.1·§4.2.2·검사기 **세 곳**이 함께 따라와야 한다.
 >
 > **세 곳 중 하나를 빠뜨린 사례 셋 · `lifecycle:` 필드를 만들지 않은 근거**
-> — [ADR-DS-0010](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)
+> — [ADR-DS-0010](Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096-->
 
 #### 4.2.5 `implements` 는 «바로 위» 를 가리킨다 (v8.72) [implements]<!--t619387331328-->
 
@@ -593,13 +594,13 @@ status: closed                   # 스칼라도 그대로 받는다
 
 > **규격이 먼저 서고 실물이 뒤따른다** — `feature_plan` **6건**의 대상을 `SR` 에서
 > 설계 절로 옮기는 일과 계열 대조 검사(`검사 D10`)는
-> [179차](../Project_Task/completed_151_180.md)로 **끝났다**.
+> [179차](../Project_Task/completed_151_180.md)<!--r138632100666-->로 **끝났다**.
 > 그 6건을 다시 **설계 항목 ID** 로 옮기는 일은 `Project_Task` **예정 58** 이 갖는다.
 > **검사를 먼저 좁히면 그 6건이 그 자리에서 붉어진다**(`v8.68`·`v8.71`·`v8.73` 과 같은 판정선).
 
 ### 가리킴 — [체계 §4.3]<!--r578290112078--> 은 다른 파일이 갖는다
 
-**[`04b_reference.md`](04b_reference.md) 로 옮겼다** — 이 문서 v8.111.
+**[`04b_reference.md`](04b_reference.md)<!--r804344619145--> 로 옮겼다** — 이 문서 v8.111.
 **제목에서 번호를 뺐다**([체계 §4.6]<!--r111260224460--> 의 선례) — 옮긴 자리 표시가
 «절 번호» 로 파싱되어 같은 번호가 두 파일에 있는 것처럼 보인다.
 
@@ -654,7 +655,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 > **규격이 없던 탓에 실제로 쌓였다** — 2026-08-03 이 저장소에 처음 켰을 때 `MISSING` **12건**이
 > 나왔다. **박제 7 · 디렉토리 2 · 저장소 밖 1** 은 규격 부재의 결과였고,
 > **나머지 둘만** 이 층이 잡으라고 있는 진짜 결함(삭제·이동된 경로)이었다.
-> 상세는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.2**.
+> 상세는 [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> **§4.2**.
 
 ### 4.5 수치는 손으로 적지 않는다 [수치자동]<!--t486376480671-->
 
@@ -820,7 +821,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 
 ### 서식 검사 — [체계 §4.6]<!--r111260224460--> 은 다른 파일이 갖는다
 
-**[`04a_checks.md`](04a_checks.md) 로 옮겼다** — 이 문서 v8.45.
+**[`04a_checks.md`](04a_checks.md)<!--r480613817871--> 로 옮겼다** — 이 문서 v8.45.
 **제목에서 번호를 뺐다**(이 문서 v8.97) — 옮긴 자리 표시가 «절 번호» 로 파싱되어
 같은 번호가 두 파일에 있는 것처럼 보였다.
 
@@ -1045,11 +1046,11 @@ updated: 2026-07-28
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§4` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 가 갖는다** — `§4` 로 검색한다.
 변경 하나 = 파일 하나이며 실물은 [`Changelog/`](Changelog/) 안에 있다.
 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다([체계 §4.3]<!--r578290112078-->).
 
 ## 용어 요약표
 
-**정본은 [용어 요약표](98_glossary.md) 다**(작업 원칙 [WP-17]<!--r615032407641--> · [체계 §4.3]<!--r578290112078--> SSOT).
+**정본은 [용어 요약표](98_glossary.md)<!--r702221710856--> 다**(작업 원칙 [WP-17]<!--r615032407641--> · [체계 §4.3]<!--r578290112078--> SSOT).
 이 파일에만 나오는 말이 생기면 여기 표로 적고, 공통 낱말은 정본으로 보낸다.

@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-18
 status: reviewed
+tag: t120082191430
 source:
   - documents/documentation_system/Decisions/ADR-DS-0014_design_item_ids.md
 ---
@@ -13,7 +14,7 @@ source:
 | **물음** | 별명은 보이고 번호는 숨으면서, 찾아갈 수 있는 표기가 있는가 |
 | **판정** | **HTML 주석** — 어디서나 숨고 검색으로 찾는다. 링크는 포기한다 |
 | **성격** | **박제** — 2026-08-18 의 측정이다. 이후 갱신하지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **후속** | [`Works/tag_identifiers`](../Works/tag_identifiers/work_plan.md) |
+| **후속** | [`Works/tag_identifiers`](../Works/tag_identifiers/work_plan.md)<!--r563552129705--> |
 
 ---
 

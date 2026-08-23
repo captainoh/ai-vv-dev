@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t679917608474
 ---
 
 ## Phase 137 — `검사 D15` 에 «자리 판정» 둘을 넣는다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 계열 · `tests/test_check_docs.py` |
-| **경위** | 조율형 [`tag_path_rule`](../../../../Works/tag_path_rule/work_plan.md) — **단계 B** |
+| **경위** | 조율형 [`tag_path_rule`](../../../../Works/tag_path_rule/work_plan.md)<!--r856759950051--> — **단계 B** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과** · ⬜ **아직**
 

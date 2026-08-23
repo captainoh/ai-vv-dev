@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t524845448018
 ---
 
 ## Phase 43 — 검사 `D3` 신설 · 전수 목록 대조 ✅ (2026-08-04)

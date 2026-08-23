@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-19
 status: closed
+tag: t447756304069
 ---
 
 # 진척 — 추적 ID 에 닻을 심고 작업 원칙을 `WP` 계열로
@@ -14,7 +15,7 @@ status: closed
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r930429565626-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — 규격 🟢 (2026-08-19)
 
@@ -22,7 +23,7 @@ status: closed
 - [x] [체계 §4.3.1]<!--r813540782699--> — **`WP` 계열** 신설 · 집은 `profiles/` · 숫자만 쓰는 표기 금지
 - [x] [체계 §5.2.1]<!--r827212297369--> — **ID 참조 부착도 링크 보수** · 박제도 대상
 - [x] `SDD` [DD-DS-05]<!--r421715615669--> 뒤집음 · 집 표에 `WP` 한 행
-- [x] `v8.92` · 변경로그 · [Phase 120](../../Implementation/documentation_system/doc_rules/feature_task/phase_120.md) · 계획서 20차
+- [x] `v8.92` · 변경로그 · [Phase 120](../../Implementation/documentation_system/doc_rules/feature_task/phase_120.md)<!--r769152256111--> · 계획서 20차
 - [x] 🔴 **기각 기록의 장벽 셋을 풀어 표로 남겼다** — 표기 형태 · `ADR` 은 **H1 제목** · `DD` 는 중복이 아니라 인용
 
 ### A단에서 드러난 것
@@ -36,7 +37,7 @@ status: closed
 - [x] `ANCHOR_DIRS` — 닻 수집을 `documents/` + **`profiles/`** 로 · 밖의 파일은 「파일」 열에 `../`
 - [x] **닻 우선** — 닻이 심긴 ID 는 선언 모양으로 다시 담지 않는다
 - [x] `ADR` 정의처를 **H1 제목**에서도 읽는다 · `WP` 는 점이 든 번호를 받는다
-- [x] 회귀 시험 3건 · 전체 **491 통과** · [Phase 14](../../Implementation/tag_tool/gen_tags/feature_task/phase_09.md) · 계획서 2차
+- [x] 회귀 시험 3건 · 전체 **491 통과** · [Phase 14](../../Implementation/tag_tool/gen_tags/feature_task/phase_09.md)<!--r294588050619--> · 계획서 2차
 - [x] `V1` 1차 확인 — 사전에서 바뀐 것은 **참조 수 다섯 줄뿐**, 닻·ID 행은 그대로
 
 ### 🔴 E단 전에 정할 것 — ID 인용에 열쇠를 붙이나
@@ -55,7 +56,7 @@ status: closed
       근거: 일을 미루지 않는다 · 합류 때 붙인다는 보장이 없다 · **일관된 형태가 오동작을 막는다**
 - [x] `검사 D15` 의 닻 수집에 **`profiles/`** 추가 — 넓히지 않으면 E단에서 **인용 836건이 전부 오탐**
 - [x] 회귀 시험 2건(밖의 닻을 찾는다 · 없는 닻은 여전히 잡는다) · 전체 **493 통과**
-- [x] [Phase 113](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_113.md) · 계획서 2차
+- [x] [Phase 113](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_113.md)<!--r889035898811--> · 계획서 2차
 - [x] **새 검사를 만들지 않았다** — 「없는 번호 인용」은 열쇠가 붙으면 `D15` 가 이미 잡는다
 
 ### 미룬 것 둘 — E단 뒤에 켠다
@@ -73,7 +74,7 @@ status: closed
 - [x] 머리글 표의 번호 체계 — `` [WP-12]<!--r778184272634-->~[WP-31]<!--r820985017936--> `` → `` [WP-12]<!--r778184272634-->~[WP-31]<!--r820985017936--> ``
 - [x] 사전에 **`WP` 31행** — 닻 88 → **119** · 파일 열은 `../profiles/…`(사전 자리 기준)
 - [x] `gen_tags` 보조 패턴을 새 원문 모양에 맞췄다(제목이 볼드 안에 든다)
-- [x] [Phase 05](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_05.md) · 계획서 2차
+- [x] [Phase 05](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_05.md)<!--r144756945565--> · 계획서 2차
 
 ### 제목을 볼드 «안» 에 둔 이유
 
@@ -88,7 +89,7 @@ status: closed
 ## E단 — 일괄 적용 🟢 (2026-08-19)
 
 - [x] 도구 — `_key_ids()` 신설 · 제외 넷(정의처 · frontmatter · **링크 목적지** · 자리표시자) ·
-      참조 집계 수정 · 시험 3건 · [Phase 15](../../Implementation/tag_tool/gen_tags/feature_task/phase_10.md)
+      참조 집계 수정 · 시험 3건 · [Phase 15](../../Implementation/tag_tool/gen_tags/feature_task/phase_10.md)<!--r294056346963-->
 - [x] **닻 120곳** — `SR` 45 · `IT` 23 · `DD` 17 · `OC` 5 는 선언 자리에, **`ADR` 30 은 H1 제목**에
 - [x] **표기 전환** — `[21]` → [WP-21]<!--r476959438020--> · 832줄 · 412파일(코드 펜스 안 예시는 제외)
 - [x] **인용 열쇠** — ID 참조 약 **2,940건**에 이름 + 숨은 번호
@@ -126,7 +127,7 @@ status: closed
 - [x] 🔴 **알림과 결함을 갈랐다** — 「사전에 없는 ID」는 알리되 **exit 0**,
       「죽은 열쇠」만 exit 1. 규격 문서가 예시를 적는 한 앞엣것은 영영 남는다([체계 §6]<!--r276227597986-->)
 - [x] **찾아낸 것을 등록했다** — [DD-RM-03]<!--r198367223677-->·[DD-RM-04]<!--r782887839036--> 정의처 없음 → `Project_Task` 예정 **83**
-- [x] [walkthrough](walkthrough.md) · 완료 **206차** 등재
+- [x] [walkthrough](walkthrough.md)<!--r496938274283--> · 완료 **206차** 등재
 - [x] **배포 명령을 넘겼다** — `bootstrap_profile.ps1` · `sync_all.ps1` 은 사용자가 실행한다
       (`작업 원칙 WP-3.11`[WP-3.11]<!--r251911173712-->). `V6` 은 그 뒤에 확인한다 — **이 진척서는 여기서 닫는다**
 

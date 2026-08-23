@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-16
 status: closed
+tag: t926061867421
 ---
 
 # `type`·`status` 규격 이행 — 보고
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇 | `type` 12개 등재 · `status` 집합화 · `검사 F5`·`W14` 신설 — **예정 50** |
 | 규모 | 코드 4파일 · 규격 3곳 · skill 2개 · 시험 **21건 신설** |
-| 계획서 | [`work_plan.md`](work_plan.md) · 진척 [`work_task.md`](work_task.md) |
+| 계획서 | [`work_plan.md`](work_plan.md)<!--r261064129284--> · 진척 [`work_task.md`](work_task.md)<!--r232668325682--> |
 | 결과 | 시험 **374** · `검사 F4` **0**(세 저장소) · `F5` 정탐 1건을 고쳤다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용

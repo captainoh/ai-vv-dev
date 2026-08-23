@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-09
 status: reviewed
+tag: t358622986643
 ---
 
 # 2026-08-09 · v8.33 — ID 자릿수를 정하고 `OC-NNNN` 계열을 열었다
@@ -74,7 +75,7 @@ status: reviewed
 둘 다 `content: ["SR-"]` 다. 엔진이 `any(c in blob ...)` 로 **부분 문자열**을 보므로
 자릿수와 무관하다. `check_docs.py` 는 `SR` 을 **아예 보지 않는다**(896행 주석).
 
-경위: [`Works/ocd_and_id_scheme/`](../../Works/ocd_and_id_scheme/walkthrough.md)
+경위: [`Works/ocd_and_id_scheme/`](../../Works/ocd_and_id_scheme/walkthrough.md)<!--r742006396062-->
 
 ## 용어 요약표
 

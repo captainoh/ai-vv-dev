@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t570164158615
 ---
 
 ## Phase 4 — `Work_Task` 를 Phase 별 폴더로 (규격) ✅ (2026-08-09 · 체계 v8.38)
@@ -20,4 +21,4 @@ status: closed
 **착수 전 확인이 순서를 검증했다** — [체계 §3.13.2]<!--r263143846134--> 가 이미
 *"코드를 먼저 고치고 문서를 나눈다"* 고 적고 있었다. B→C 는 지어낸 순서가 아니다.
 
-경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md) Phase A
+경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md)<!--r966584073201--> Phase A

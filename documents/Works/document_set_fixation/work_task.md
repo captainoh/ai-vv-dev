@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-02
 status: closed
+tag: t628783521269
 source:
   - documents/Works/document_set_fixation/work_plan.md
 ---
@@ -11,7 +12,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **수명주기** | **[누적]** — 기존 줄을 고치지 않는다. 새 항목만 더한다 |
-| **계획 정본** | [work_plan](work_plan.md) |
+| **계획 정본** | [work_plan](work_plan.md)<!--r892441259978--> |
 | **현재 단계** | Phase 0 — 결정 3건 대기 |
 
 > 여기는 **"했다/안 했다"** 만 적는다. 결정과 근거는 계획서가 갖는다([체계 §3.8.2]<!--r386806687344-->).

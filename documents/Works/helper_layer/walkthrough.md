@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-08-09
 status: closed
+tag: t447445888979
 ---
 
 # 보고서 — helper 층 세우기
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
+| **진입점** | [계획서](work_plan.md)<!--r320692141171--> · 진척은 [`work_task`](work_task.md)<!--r897248459622--> |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | `SDD §8` 신설 · Feature `helpers/` 신설 · 공통 층은 **보류** |
 

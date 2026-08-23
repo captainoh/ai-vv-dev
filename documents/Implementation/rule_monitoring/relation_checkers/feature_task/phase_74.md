@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t896879702794
 ---
 
 ## Phase 74 — 「부분 신선」을 설계에 등재 ✅ (2026-08-14)
@@ -25,4 +26,4 @@ status: closed
 「또 그거네」로 이어지지 않고 매번 처음부터 진단한다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/partial_freshness`](../../../../Works/partial_freshness/work_plan.md) Phase B.
+[`Works/partial_freshness`](../../../../Works/partial_freshness/work_plan.md)<!--r421564424393--> Phase B.

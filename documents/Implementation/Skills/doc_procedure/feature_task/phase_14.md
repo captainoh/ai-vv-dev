@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t739452043450
 ---
 
 ## Phase 14 — `doc-place`·`doc-work` 의 유형 이름을 `module형` 으로 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-place/SKILL.md` §0 · `skills/doc-work/SKILL.md` §6 |
-| **계기** | 조율형 [`unit_module_split`](../../../../Works/unit_module_split/work_plan.md) — **Phase C** |
+| **계기** | 조율형 [`unit_module_split`](../../../../Works/unit_module_split/work_plan.md)<!--r180447203959--> — **Phase C** |
 | **성격** | 규격(체계 `v8.70`)이 먼저 섰다 — skill 이 그 낱말을 따른다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

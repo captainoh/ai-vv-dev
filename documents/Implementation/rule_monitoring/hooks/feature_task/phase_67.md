@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t492178467777
 ---
 
 ## Phase 67 — `H2` 마감 환기 ✅ (2026-08-13 · 예정 38)
@@ -13,7 +14,7 @@ status: closed
 - [x] 🟢 **억제는 `already_touched()` 재사용** — 신설 환기가 쓰던 것을 그대로.
       `touched` 를 **한 번만 계산해** 둘이 나눠 쓴다
 - [x] 🟢 **문구는 항목 «이름» 넷뿐** — 규칙 전문을 베끼지 않는다(요구 SR-36[SR-36]<!--r819939602229-->).
-      근거는 [`Analysis`](../../../../Analysis/doc_work_uncheckable_rules.md) 가 갖는다
+      근거는 [`Analysis`](../../../../Analysis/doc_work_uncheckable_rules.md)<!--r439762827303--> 가 갖는다
 - [x] 🟢 회귀 시험 **5건** · `SDD` §3.7.1 신설 · `pytest` **219 passed**(214 → 219)
 
 **새로 쓴 코드가 거의 없다.** 판정 함수 하나와 분기 두 줄이며,

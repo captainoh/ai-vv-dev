@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-29
 status: closed
+tag: t196404732546
 source:
   - documents/documentation_system.md
   - documents/Works/doc_system_migration/work_plan.md
@@ -12,12 +13,12 @@ source:
 # 문서 체계 절차의 skill 화 — 계획서
 
 > [!NOTE]
-> **수명주기: 박제** (issue 종료로 굳었다) · **상태: 완료 (2026-07-29)** — 결과는 [walkthrough](walkthrough.md)
+> **수명주기: 박제** (issue 종료로 굳었다) · **상태: 완료 (2026-07-29)** — 결과는 [walkthrough](walkthrough.md)<!--r784388288558-->
 > **작성자**: Claude (Opus 5, 1M context) · **최초 기준일**: 2026-07-28 · **보강**: 2026-07-29
 
 | 항목 | 내용 |
 |------|------|
-| **목적** | [문서 관리 체계](../../documentation_system/README.md)의 **반복 절차**를 skill·스크립트로 굳혀, 매번 기억에 의존하지 않게 한다 |
+| **목적** | [문서 관리 체계](../../documentation_system/README.md)<!--r788597774391-->의 **반복 절차**를 skill·스크립트로 굳혀, 매번 기억에 의존하지 않게 한다 |
 | **동기** | 이 체계를 실제로 적용하며 **같은 것을 반복해서 빠뜨렸다**(§1) |
 | **범위** | `skills/` 에 skill **4개** · `scripts/` 에 공용 스크립트 **1개** |
 | **범위 밖** | 프로젝트별 생성기(`update_metrics.py` 등) — 세는 법이 달라 **프로젝트에 남긴다**([체계 §4.5.4]<!--r179541641369-->) |
@@ -292,7 +293,7 @@ version: 0.1.0
 ### 4.1 명세 — 실측으로 모인 요구 8건
 
 **전부 이번 작업에서 실제로 밟은 것이다.** 추측으로 늘리지 않았다.
-출처: [마이그레이션 계획서 §9.1·§11.5](../doc_system_migration/work_plan.md)
+출처: [마이그레이션 계획서 §9.1·§11.5](../doc_system_migration/work_plan.md)<!--r853573408802--> §9.1·§11.5
 
 | # | 요구 | 언제 드러났나 |
 |---|---|---|

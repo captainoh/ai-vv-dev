@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t655934143942
 ---
 
 ## Phase 104 — `검사 D13` 사슬 대조 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — `D13` · 시험 · 세 목록 |
-| **계기** | 조율형 [`chain_consistency_check`](../../../../Works/chain_consistency_check/work_plan.md) — **Phase C** |
+| **계기** | 조율형 [`chain_consistency_check`](../../../../Works/chain_consistency_check/work_plan.md)<!--r190274841767--> — **Phase C** |
 | **성격** | 🔴 **선행 실물 뒤에** 켠다 — 한 축이 비면 전건 어긋남이 된다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

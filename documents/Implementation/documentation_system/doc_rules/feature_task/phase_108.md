@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t342484763575
 ---
 
 ## Phase 108 — Phase 번호 공간을 규격에 넣었다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `체계 §3.12.3` — 「자리」 표 · 근거 노트 · 짝 문서 §3.14 (`v8.81`) |
-| **계기** | 조율형 [`rule_monitoring_unit_dissolution`](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`rule_monitoring_unit_dissolution`](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> — **Phase A** |
 
 - [x] 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
 - [x] 인용은 Feature 를 밝힌다 — `spec_layer Phase 88` 꼴(작업 원칙 [WP-29]<!--r890902799592-->)

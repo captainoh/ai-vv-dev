@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-01
 status: closed
+tag: t142540867210
 source:
   - documents/documentation_system.md
   - documents/change_contract.common.yaml
@@ -88,7 +89,7 @@ source:
 | [체계 §4.1]<!--r682374265893--> | 규격 문구 | Part 순서를 바꾼다 |
 | 체계 자신의 변경이력 | **345행 이동** | 🟢 앵커 **0건** 확인 완료 |
 | **`scripts/normalize_frontmatter.py`** | **규격을 코드가 이행한다** — 392·405행이 변경이력을 **앞**에 놓는다 | **함께 고친다.** 안 고치면 다음 마이그레이션이 되돌린다 |
-| [`Guide/doc_migration.md`](../../Guide/doc_migration.md) 29·328행 | Part 2 를 *"본문 앞"* 으로 설명 | 함께 고친다 |
+| [`Guide/doc_migration.md`](../../Guide/doc_migration.md)<!--r386066372161--> 29·328행 | Part 2 를 *"본문 앞"* 으로 설명 | 함께 고친다 |
 | 다른 문서의 `#변경이력` 앵커 | — | 🟢 전수 검색 **0건** |
 
 > **§4 를 착수 후에 보강했다.** 최초 작성 때 **연관 코드를 빠뜨렸다** —

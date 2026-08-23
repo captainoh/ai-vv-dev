@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-15
 status: closed
+tag: t476011999261
 ---
 
 # 완료 보고 — `검사 W8` 항목 길이 계측
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **작업** | 항목 길이를 원문이 아니라 **본문** 기준으로 센다 |
 | **결과** | 위반 **11 → 1** · 상한 300 **유지** · 시험 2건 |
-| **계획** | [work_plan](work_plan.md) · 수치는 [`Analysis`](../../Analysis/task_item_length_metric.md) |
+| **계획** | [work_plan](work_plan.md)<!--r987463404563--> · 수치는 [`Analysis`](../../Analysis/task_item_length_metric.md)<!--r539127527268--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 중요한 것** · 🟢 **통과**
 
@@ -41,7 +42,7 @@ status: closed
 ### 1.3 수치를 계획서에 적었다가 `Analysis` 로 옮겼다
 
 착수 시 계획서 §1 에 분포 표를 넣었다. 정본이 둘이 되므로
-[`Analysis`](../../Analysis/task_item_length_metric.md) 로 옮기고 계획서는 링크만 남겼다.
+[`Analysis`](../../Analysis/task_item_length_metric.md)<!--r539127527268--> 로 옮기고 계획서는 링크만 남겼다.
 **작업 중에 스스로 어긴 것**이라 기록해 둔다.
 
 ## 2. 검증이 잡아낸 것

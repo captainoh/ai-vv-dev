@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-01
 status: reviewed
+tag: t331280173401
 ---
 
 # 2026-08-01 · v7.20 — 변경이력의 자리를 «Part 2(앞)» 에서 «말미» 로 옮겼다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §3.4` · `체계 §3.7` · `체계 §4.1` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -28,4 +29,4 @@ status: reviewed
   **규격을 이행하던 코드도 함께 고쳤다** — `normalize_frontmatter.py` 가
   변경이력을 앞에 놓도록 구현되어 있었다. 안 고쳤으면 **다음 마이그레이션이 되돌렸을 것**이다.
   이동 3건은 **문자 수 보존을 확인**하고 적용했다(19,357 · 237 · 103자).
-  경위: [changelog_placement](../../Works/changelog_placement/work_plan.md)
+  경위: [changelog_placement](../../Works/changelog_placement/work_plan.md)<!--r142540867210-->

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-06-14
 status: closed
+tag: t568284025858
 ---
 
 # Subagent Review: stale 배포물 정리 누락 이슈

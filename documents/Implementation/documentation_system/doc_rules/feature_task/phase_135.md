@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t160462487290
 ---
 
 ## Phase 135 — Tag 경로 규격을 한 절로 모은다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `documents/documentation_system/04_format.md` → `04b_reference.md` 신설 · `SyRS` [SR-55]<!--r788271081410--> |
-| **경위** | 조율형 [`tag_path_rule`](../../../../Works/tag_path_rule/work_plan.md) — **단계 A** |
+| **경위** | 조율형 [`tag_path_rule`](../../../../Works/tag_path_rule/work_plan.md)<!--r856759950051--> — **단계 A** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과** · ⬜ **아직**
 

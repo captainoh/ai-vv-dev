@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t147680403985
 ---
 
 # 229차 — 접두형을 «살리던» 코드를 이행기로 바꿨다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`prefix_ref_retirement`](../../Works/prefix_ref_retirement/walkthrough.md) — 단계 A~D |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`prefix_ref_retirement`](../../Works/prefix_ref_retirement/walkthrough.md)<!--r882629775530--> — 단계 A~D |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

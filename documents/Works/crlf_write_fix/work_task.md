@@ -2,15 +2,16 @@
 type: work_task
 updated: 2026-08-09
 status: closed
+tag: t882243522054
 ---
 
 # 진척 — 치환 도구의 `write_text()` 걷어내기
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) — 근거·판단은 그쪽 |
+| **진입점** | [계획서](work_plan.md)<!--r742582110058--> — 근거·판단은 그쪽 |
 | **수명주기** | **[누적]** — 새 줄만 더한다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) |
-| **보고서** | [walkthrough](walkthrough.md) — 결과와 교훈 |
+| **보고서** | [walkthrough](walkthrough.md)<!--r439103977117--> — 결과와 교훈 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
@@ -35,7 +36,7 @@ status: closed
 - **2026-08-09 (1단계)** 배치를 `Works/` 로 판정했다.
   셋 중 `check_doc_staleness.py` 만 `relation_checkers` Feature 소속이고
   나머지 둘은 `Implementation/` 에 등재가 없다 — 한 Feature 에 닫히지 않는다.
-  근거는 [계획서 §3](work_plan.md).  <!--tag:skip-->
+  근거는 [계획서 §3.](work_plan.md)  <!--tag:skip-->
 
 - **2026-08-09 (1단계)** 판정 중에 예정 23 작업이 남긴 **틀린 근거**를 발견했다 —
   *"이 저장소는 도구형이라 `Implementation/` 이 없다"*.
@@ -50,7 +51,7 @@ status: closed
 
 - **2026-08-09 (8단계)** 계획서 §5 가 「범위 밖」으로 둔 시험을 **붙였다.**
   근거는 세 번째 재발이라는 것이다. 재는 자리를 **결과에서 원인으로** 바꿔
-  `scripts/`·`hooks/` 소스에 `write_text(` 가 없는지 본다 → [walkthrough §2](walkthrough.md).
+  `scripts/`·`hooks/` 소스에 `write_text(` 가 없는지 본다 → [walkthrough](walkthrough.md)<!--r439103977117--> §2.
 
 - **2026-08-09 (8단계)** 실물 뮤테이션으로 검출력을 확인했다 —
   `scripts/` 에 한 줄짜리 파일을 심자 붉어지고 지우자 초록이 됐다.

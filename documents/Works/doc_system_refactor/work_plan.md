@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t832048319157
 source: [documents/documentation_system.md, scripts/check_docs.py]
 ---
 
@@ -376,7 +377,7 @@ E (예시 분리)                         ← 마지막. 절 번호가 확정된
 
 ## 7. 결과 (2026-07-30 종료 · §3.7.3 「중」)
 
-**작업 A~F 여섯 건 전부 적용.** 상세 보고는 [walkthrough.md](walkthrough.md) 가 갖는다.
+**작업 A~F 여섯 건 전부 적용.** 상세 보고는 [walkthrough.md](walkthrough.md)<!--r988797882420--> 가 갖는다.
 
 | 계획과 달라진 것 | 실제 |
 |---|---|

@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-05
 status: closed
+tag: t120315222175
 ---
 
 # [체계 §3]<!--r854400251458-->·§4 근거 추출 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r134418051349--> |
+| **진척** | [work_task.md](work_task.md)<!--r295226416225--> |
 | **결과** | ADR **5건** 신설 · 규칙 파일 순감 **55줄** · 절 번호 무변경 · 검사 4종 통과 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -20,9 +21,9 @@ status: closed
 ### 1.1 이월된 「181줄」이 실물과 맞지 않았다
 
 이 작업은 세 문서에 **「[체계 §3]<!--r854400251458-->·§4 의 근거 181줄 추출」** 로 적혀 있었다 —
-[`../doc_system_split/work_task.md`](../doc_system_split/work_task.md) ·
-[`doc_system_split/walkthrough.md`](../doc_system_split/walkthrough.md) ·
-[`doc_system_relocate/walkthrough.md`](../doc_system_relocate/walkthrough.md).
+[`../doc_system_split/work_task.md`](../doc_system_split/work_task.md)<!--r752824551674--> ·
+[`doc_system_split/walkthrough.md`](../doc_system_split/walkthrough.md)<!--r873044251447--> ·
+[`doc_system_relocate/walkthrough.md`](../doc_system_relocate/walkthrough.md)<!--r245522556625-->.
 
 실측하니 **인용구가 297줄**이었고, 그중 **실제로 옮긴 근거는 81줄**이었다.
 
@@ -73,7 +74,7 @@ status: closed
 ### 2.2 [체계 §4.10]<!--r591963742349--> 을 남긴 다른 이유
 
 「왜 필요한가 — 이동의 비대칭」은 15줄이라 기준을 넘는데도 남겼다.
-**같은 근거가 [결정 지도](../../documentation_system/Decisions/README.md) §2 표에 이미 한 줄로 있다.**
+**같은 근거가 [결정 지도](../../documentation_system/Decisions/README.md)<!--r806028383998--> §2 표에 이미 한 줄로 있다.**
 옮기면 같은 사실이 **세 곳**(규칙·지도 표·ADR)이 되어 SSOT 를 깬다.
 
 > **기준을 만족해도 옮기지 않는 경우가 있다** — 이미 정본이 있는 근거가 그렇다.

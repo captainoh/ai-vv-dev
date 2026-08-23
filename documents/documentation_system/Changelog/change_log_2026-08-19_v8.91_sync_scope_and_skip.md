@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t742510521770
 ---
 
 # 2026-08-19 · v8.91 — 동기화 범위와 제외 표시를 규격에 적었다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §4.3.2` — 하위 절 둘 신설(동기화 범위 · 제외 표시) |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -49,4 +50,4 @@ status: reviewed
 
 ### 다음
 
-도구 확장은 조율형 [`rules_first_and_ref_sync`](../../Works/rules_first_and_ref_sync/work_task.md) **C단**이 한다.
+도구 확장은 조율형 [`rules_first_and_ref_sync`](../../Works/rules_first_and_ref_sync/work_task.md)<!--r147296332669--> **C단**이 한다.

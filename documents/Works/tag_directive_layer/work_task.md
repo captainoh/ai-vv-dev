@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t854241006891
 ---
 
 # 기계 지시층 신설 — 진척
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계 §4.3.1]<!--r813540782699--> · `check_docs.py` · `gen_tags.py` |
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 그쪽이 갖는다 |
+| **계획** | [work_plan.md](work_plan.md)<!--r205349603384--> — 조율표는 그쪽이 갖는다 |
 
 ---
 
@@ -23,7 +24,7 @@ status: closed
 
 ## 2026-08-22 — 종료
 
-**단계 A~D 를 마쳤다.** 계획과 달랐던 것은 [walkthrough §1](walkthrough.md) 이 갖는다.
+**단계 A~D 를 마쳤다.** 계획과 달랐던 것은 [walkthrough §1](walkthrough.md)<!--r481132755478--> §1 이 갖는다.
 
 ## 변경이력
 

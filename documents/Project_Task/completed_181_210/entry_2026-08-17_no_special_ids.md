@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-17
 status: reviewed
+tag: t678695625442
 ---
 
 # 185차 — 특수 용도 ID 를 만들지 않기로 했다 (2026-08-17)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [변경로그 v8.76](../../documentation_system/Changelog/change_log_2026-08-17_v8.76_no_special_ids.md) |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [변경로그 v8.76](../../documentation_system/Changelog/change_log_2026-08-17_v8.76_no_special_ids.md)<!--r361672570767--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

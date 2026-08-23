@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t703865589053
 ---
 
 ## Phase 1 — H1(`SessionStart`) ✅ 실전 확인 통과 (2026-07-31)

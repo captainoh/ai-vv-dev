@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t162733014527
 ---
 
 ## Phase 12 — `templates.md` walkthrough 예시의 `type` 정정 ✅ (2026-08-14)
@@ -21,4 +22,4 @@ status: closed
 근거가 없으면 **되돌려 놓는다.** 검사 `L4` 가 그때 잡지만, 잡히기 전에 한 번 더 복제된다.
 
 **재발 차단은 짝 Phase 가 갖는다** →
-[`doc_checker` Phase 73](../../../rule_monitoring/doc_checker/feature_task/phase_73.md).
+[`doc_checker` Phase 73](../../../rule_monitoring/doc_checker/feature_task/phase_73.md)<!--r812658191267-->.

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-22
 status: reviewed
+tag: t714029648971
 ---
 
 # 2026-08-22 · v8.111 — 가리킴 규격을 새 파일로 떼고, §4.3.1 을 §4.3.2 로 흡수했다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | [체계 §4.3]<!--r578290112078--> 묶음 전체 — `04_format.md` → `04b_reference.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`Works/tag_path_rule/`](../../Works/tag_path_rule/work_plan.md) — 조율표 **A** |
+| **경위** | [`Works/tag_path_rule/`](../../Works/tag_path_rule/work_plan.md)<!--r856759950051--> — 조율표 **A** |
 
 ---
 

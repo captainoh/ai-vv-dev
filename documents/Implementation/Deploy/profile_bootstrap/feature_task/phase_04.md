@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t677064495050
 ---
 
 ## Phase 04 — 작업 원칙 [WP-31]<!--r820985017936--> 을 넣었다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md` — `WP-31` 신설 · `WP-29`·`WP-30` 인용 정정 |
-| **계기** | 조율형 [`rules_first_and_ref_sync`](../../../../Works/rules_first_and_ref_sync/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`rules_first_and_ref_sync`](../../../../Works/rules_first_and_ref_sync/work_plan.md)<!--r692001806294--> — **Phase A** |
 | **성격** | 배포는 **사용자 손**이다 — `bootstrap_profile.ps1` 을 돌려야 작업공간에 든다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용

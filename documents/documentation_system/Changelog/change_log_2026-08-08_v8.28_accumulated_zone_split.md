@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-08
 status: reviewed
+tag: t755670495166
 ---
 
 # 2026-08-08 · v8.28 — 누적 구역이 커지면 폴더로 뺀다 (`Project_Task` §3)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §3.12 · **§3.12.2 신설** · §3.12.1 · §3.14 · §4.1 · §4.6(`W8`·`W4`) · §5.2 · 체계 §2 · 짝 문서 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) |
 
 ---
@@ -80,4 +81,4 @@ status: reviewed
 | 진입점 | 429줄 · 71.6k | **196줄 · 29.2k**(추정 8.4k 토큰 · cap 의 34%) |
 | 아카이브 | — | 4개 · 항목 129 |
 
-경위: [`Works/project_task_split/`](../../Works/project_task_split/work_plan.md)
+경위: [`Works/project_task_split/`](../../Works/project_task_split/work_plan.md)<!--r432943685717-->

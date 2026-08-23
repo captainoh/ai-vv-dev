@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t241788233187
 ---
 
 # 남은 28건에 제외 표시를 붙인다 — 계획
@@ -10,11 +11,11 @@ status: closed
 |------|------|
 | **변경 대상** | [체계 §5.2.1]<!--r827212297369--> — 「붙인다」 목록에 **기계 지시 표시**를 넣는다 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r904786090366--> · 결과는 [walkthrough](walkthrough.md)<!--r723841559817--> |
 
 ## 1. 배경·목적
 
-[`tag_link_residue`](../tag_link_residue/walkthrough.md) 가 면제 124건을 넷으로 갈랐고
+[`tag_link_residue`](../tag_link_residue/walkthrough.md)<!--r406501425319--> 가 면제 124건을 넷으로 갈랐고
 **28건**이 남았다 — 「대상」 기록 행 21 · 박제 계획서를 가리키는 링크 7.
 
 지금은 **파일 면제**로 조용하다. 그러나 같은 표기를 갱신형 문서에 쓰면
@@ -42,8 +43,8 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 근거 한 줄 — 기계 지시 표시 | [doc_rules Phase 137](../../Implementation/documentation_system/doc_rules/feature_task/phase_137.md) |
-| B | 21줄에 표시 · 대기열 정리 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | 근거 한 줄 — 기계 지시 표시 | [doc_rules Phase 137](../../Implementation/documentation_system/doc_rules/feature_task/phase_137.md)<!--r678876659137--> |
+| B | 21줄에 표시 · 대기열 정리 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r904786090366--> |
 
 ## 5. 영향 범위 (연관 코드)
 

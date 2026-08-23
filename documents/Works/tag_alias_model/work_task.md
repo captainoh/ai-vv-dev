@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-20
 status: closed
+tag: t647190278971
 ---
 
 # 진척 — Tag 별명 모델 개편
@@ -11,7 +12,7 @@ status: closed
 | **현재 단계** | **Phase 11 완료 — 11단계 전부 끝났다** |
 | **다음 작업** | [체계 §4.3.1]<!--r813540782699--> 규격 개정 · ADR 신설 |
 | **차단 요소** | 없음 — 접두는 A안으로 확정됐다 |
-| **계획** | [work_plan.md](work_plan.md) · 조율표는 그 §3 |
+| **계획** | [work_plan.md](work_plan.md)<!--r466326868214--> · 조율표는 그 §3 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): ✅ **끝남** · ⬜ **아직** · 🔴 **막힌 곳**
 
@@ -120,7 +121,7 @@ status: closed
       gen_tags 는 `SR-53`·`SR-55`~`60` 을 **직접 이행**한다
 - [x] **Phase 3 의 내 결론이 증상 처치였다** — *"Phase 파일에 implements 를 걸면 된다"* 는
       원인이 아니라 결과를 만졌다
-- [x] [`SDD/tag_tool_design.md`](../../SDD/tag_tool_design.md) **신설**(C안 · 사용자 결정) — `DD-TT-01`~`05`
+- [x] [`SDD/tag_tool_design.md`](../../SDD/tag_tool_design.md)<!--r400381723350--> **신설**(C안 · 사용자 결정) — `DD-TT-01`~`05`
 - [x] **C안의 위험을 문서 안에 못 박았다** — 저쪽은 **정책**, 이쪽은 **구조**.
       양쪽 머리글·§5 에 같은 선을 적었다
 - [x] `SDD_Top` §2 등재 · `06_helper` 에 **「gen_tags 는 helper 가 아니다」** 한 줄
@@ -138,7 +139,7 @@ status: closed
       셋(`Deploy`·`rule_monitoring`·`Skills`)은 묶음 폴더인데 **하나만 Feature 문서를 직접 갖는다**
 - [x] **63 Phase 를 내리는 것까지 포함** · Feature 이름은 **`doc_rules`**
 - [x] **`tag_tool` 은 «형제 Unit» 이다**(2026-08-20 · 사용자 지적) — `documentation_system` 아래가 아니다.
-      근거는 [`SDD_Top`](../../SDD/SDD_Top.md) §1 이 **설계 하나 = Unit 하나**를 지킨다는 것 —
+      근거는 [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> §1 이 **설계 하나 = Unit 하나**를 지킨다는 것 —
       실측 4/4 였고 이번에 5/5 가 됐다. Feature 이름은 **`gen_tags`**(관행이 도구 이름이다)
 - [x] **내가 `SDD_Top` §1 을 빠뜨렸다** — 설계를 만들고 §2(요구 대응)에만 넣었다.
       §1 이 **본체**인데 비워 두어 *"Unit 인가 Feature 인가"* 를 되묻게 만들었다.
@@ -152,7 +153,7 @@ status: closed
 
 ## Phase 4 — Tag 방식 파일 참조 ✅ (2026-08-20)
 
-**경위: [documentation_system Phase 133](../../Implementation/documentation_system/doc_rules/feature_task/phase_133.md)**
+**경위: [documentation_system Phase 133](../../Implementation/documentation_system/doc_rules/feature_task/phase_133.md)<!--r667149524423-->**
 
 - [x] **[체계 §4.3.1]<!--r813540782699-->** 「파일을 가리킬 때」 신설 — 경로가 **파생값**이 된다
 - [x] **[체계 §4.10]<!--r591963742349-->** 「갈래가 둘이다」 신설 + 제목 개정.
@@ -258,7 +259,7 @@ SDD 가 **1·14·20개** 함께 바뀌어 **전부 ✔ 로 접혔다.** 그래�
 
 ## Phase 7 — 사전 왕복 기반 ✅ (2026-08-20)
 
-**경위: [gen_tags Phase 13](../../Implementation/tag_tool/gen_tags/feature_task/phase_13.md)**
+**경위: [gen_tags Phase 13](../../Implementation/tag_tool/gen_tags/feature_task/phase_13.md)<!--r914686414475-->**
 
 - [x] `read_dict()` · `apply_dict()` 신설 — `keep_numbers()` 를 그 둘로 **흡수**
 - [x] `build()` 열 확장 — `별명 | 번호 | **문서명** | **auto** | 파일 | 절 | 참조`
@@ -283,7 +284,7 @@ SDD 가 **1·14·20개** 함께 바뀌어 **전부 ✔ 로 접혔다.** 그래�
 
 ## Phase 8 — 별명 생성기 ✅ (2026-08-20)
 
-**경위: [gen_tags Phase 14](../../Implementation/tag_tool/gen_tags/feature_task/phase_14.md)**
+**경위: [gen_tags Phase 14](../../Implementation/tag_tool/gen_tags/feature_task/phase_14.md)<!--r823300524404-->**
 
 - [x] `make_aliases()` — 자동이면 「문서명 + 절」 · 수동은 보존 · 빈 문서명은 **알린다**
 - [x] `_realias()` — **접두 없는 참조**의 별명도 사전에서 채운다(`--rename` 흡수)
@@ -321,7 +322,7 @@ SDD 가 **1·14·20개** 함께 바뀌어 **전부 ✔ 로 접혔다.** 그래�
 
 ## Phase 9 — ID 기계 제거·모드 분리 ✅ (2026-08-20)
 
-**경위: [gen_tags Phase 15](../../Implementation/tag_tool/gen_tags/feature_task/phase_15.md)**
+**경위: [gen_tags Phase 15](../../Implementation/tag_tool/gen_tags/feature_task/phase_15.md)<!--r682534800367-->**
 
 - [x] **지웠다** — `scan_ids`·`count_id_refs`·`_key_ids`·`ID_*`·`by_id`·`clash` (9묶음)
 - [x] **ID 의 닻은 남는다** — 지운 것은 **선언 모양 탐색**과 **자동 열쇠 부착**이다
@@ -349,7 +350,7 @@ SDD 가 **1·14·20개** 함께 바뀌어 **전부 ✔ 로 접혔다.** 그래�
 
 ## Phase 10 — 검사 개정 ✅ (2026-08-20)
 
-**경위: [doc_checker Phase 129](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_129.md)**
+**경위: [doc_checker Phase 129](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_129.md)<!--r423025059555-->**
 
 - [x] `D15` 를 새 표기 규격에 맞췄다 — 별명에 `[` 없음 · 경로는 선택
 - [x] **별명 중복 검출** 추가(`DD-DS-08`) · **중복 열쇠** · **닫히지 않은 대괄호**

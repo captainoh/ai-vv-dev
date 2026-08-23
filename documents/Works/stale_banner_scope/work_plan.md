@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t228296536842
 ---
 
 # 노후 배너의 «범위» 를 한정한다
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계](../../documentation_system/README.md) §5.3 (b) · 노후 배너 **5개 문서** |
-| **선행 작업** | [doc_consistency_audit](../doc_consistency_audit/work_plan.md) — 그 감사에서 배너 40곳을 «정상» 으로 판정했으나, **배너 문구 자체는 보지 않았다** |
+| **선행 작업** | [doc_consistency_audit](../doc_consistency_audit/work_plan.md)<!--r320772121896--> — 그 감사에서 배너 40곳을 «정상» 으로 판정했으나, **배너 문구 자체는 보지 않았다** |
 | **규모** | **중** — 배너 규격을 신설하므로 설계 판단이 있다 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -149,7 +150,7 @@ status: closed
   **개명 후 안내문은 개명의 «목적» 을 지켜야 한다** — 이름만 바꿔 적으면 목적이 무너진다.
 - **«정확한 예가 하나 있다» 는 것은 규격이 없다는 신호다.**
   잘 쓴 사람이 있으면 나머지가 못 쓴 것이 아니라 **규격이 그것을 요구하지 않은 것**이다.
-- **선행 감사가 이 결함을 놓쳤다.** [doc_consistency_audit](../doc_consistency_audit/work_plan.md) 은
+- **선행 감사가 이 결함을 놓쳤다.** [doc_consistency_audit](../doc_consistency_audit/work_plan.md)<!--r320772121896--> 은
   배너 40곳을 «정상» 으로 판정했는데 — **배너의 «존재» 만 보고 «내용» 을 보지 않았다.**
   *"장치가 있는가"* 와 *"그 장치가 맞는가"* 는 다른 질문이다.
 

@@ -2,6 +2,7 @@
 type: changelog
 updated: 2026-08-21
 status: reviewed
+tag: t720285140289
 ---
 
 # 감시 층 설계 — 변경이력

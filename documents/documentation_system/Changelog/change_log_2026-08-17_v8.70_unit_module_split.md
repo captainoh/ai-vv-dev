@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t682495367112
 ---
 
 # 2026-08-17 · v8.70 — `Unit` 과 `module` 을 축으로 갈랐다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §0 · §1.1 · §1.2 · §1.3 · §2 · §3.0 · §3.3.1 · §3.4 · §3.6.1 · §3.7.1 · §4.5.5 · §4.9 · §4.10 · 부록 A · 용어 · `templates.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -68,7 +69,7 @@ status: reviewed
 | 박제 문서 · 다른 저장소 | **손대지 않는다**([체계 §0.1]<!--r157026667174-->) |
 | 파일·폴더 개명 | **대상이 0건이다** — `<unit>` 은 자리표시자였다 |
 
-경위: [`Works/unit_module_split`](../../Works/unit_module_split/walkthrough.md)
+경위: [`Works/unit_module_split`](../../Works/unit_module_split/walkthrough.md)<!--r336067693492-->
 
 ## 용어 요약표
 

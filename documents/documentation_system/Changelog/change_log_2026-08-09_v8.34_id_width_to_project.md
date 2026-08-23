@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-09
 status: reviewed
+tag: t857575719316
 ---
 
 # 2026-08-09 · v8.34 — ID **자릿수**를 체계가 정하지 않는다
@@ -63,7 +64,7 @@ v8.33 은 *"새 프로젝트는 4자리"* 를 정했다. 그 자리에서 두 �
 전제는 규정보다 깨지기 쉽다 — 아무도 명시적으로 지키지 않기 때문이다.
 **그 전제를 지키는 유일한 장치가 이 시험이다.**
 
-경위: [`Works/id_width_to_project/`](../../Works/id_width_to_project/walkthrough.md)
+경위: [`Works/id_width_to_project/`](../../Works/id_width_to_project/walkthrough.md)<!--r233464868342-->
 
 ## 용어 요약표
 

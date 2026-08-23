@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t861800531764
 ---
 
 # 232차 — 표기를 «개수» 가 아니라 «자리» 로 정했다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`tag_notation_by_position`](../../Works/tag_notation_by_position/walkthrough.md) — 1~4단계 |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`tag_notation_by_position`](../../Works/tag_notation_by_position/walkthrough.md)<!--r209713855481--> — 1~4단계 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

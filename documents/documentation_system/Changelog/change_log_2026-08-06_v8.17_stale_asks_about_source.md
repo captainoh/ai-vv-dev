@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-06
 status: reviewed
+tag: t759346800970
 ---
 
 # 2026-08-06 · v8.17 — `STALE` 이 「`source:` 도 보라」고 함께 말한다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §4.4` · `SDD` §4.2 · `scripts/check_doc_staleness.py` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---

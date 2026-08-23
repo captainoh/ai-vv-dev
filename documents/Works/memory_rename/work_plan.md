@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t876464385462
 source: [manifest.yaml, directives/, install/install.ps1]
 ---
 
@@ -10,7 +11,7 @@ source: [manifest.yaml, directives/, install/install.ps1]
 | 항목 | 내용 |
 |------|------|
 | **무엇** | manifest 자산 `memory` 와 디렉터리 `memory/` 를 `directives` 로 개명 |
-| **결정 근거** | [ADR-0002](../../Decisions/0002_memory_asset_rename.md) — 이 문서는 **이행**만 다룬다 |
+| **결정 근거** | [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> — 이 문서는 **이행**만 다룬다 |
 | **규모** | **중**(§3.7.3) — 한 세션 · 설계 판단은 ADR 이 이미 함 · 계획서 하나 + 「결과」 절 |
 | **상위 문서** | **없다.** 이 작업은 `System_Design` 을 **이행**하지 않고 **고친다** — v7.10 이 다루지 않는 「설계 변경」이다(`Project_Task.md` 예정 10번) |
 | **상태** | **종료**(`status: closed`) — 본문은 이제 박제다(§5.2) |

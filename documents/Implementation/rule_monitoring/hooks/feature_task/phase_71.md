@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t160621845226
 ---
 
 ## Phase 71 — 마감 시점에 되먹이는 `H8` 신설 · `H7` 개수 판정 ✅ (2026-08-14)
@@ -36,4 +37,4 @@ status: closed
 판단 근거는 `SDD` §3.9 가 갖는다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/closing_enforcement`](../../../../Works/closing_enforcement/work_plan.md) Phase A.
+[`Works/closing_enforcement`](../../../../Works/closing_enforcement/work_plan.md)<!--r925091789489--> Phase A.

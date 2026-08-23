@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t689403705917
 implements: [DD-RM-13]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-RM-13]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_tags` 의 해소 판정 |
-| **계기** | 조율형 [`tag_check_axis`](../../../../Works/tag_check_axis/work_plan.md) — **P7** |
+| **계기** | 조율형 [`tag_check_axis`](../../../../Works/tag_check_axis/work_plan.md)<!--r938464280657--> — **P7** |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

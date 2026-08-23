@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t643049603063
 ---
 
 ## Phase 66 — 검사 `D5` · 완료 등재가 «경위» 를 가리키는가 ✅ (2026-08-13 · 예정 37)

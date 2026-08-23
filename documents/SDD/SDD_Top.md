@@ -2,6 +2,7 @@
 type: sdd_top
 updated: 2026-08-20
 status: draft
+tag: t480729162539
 source:
   - documents/SDD/typed_manifest_design.md
   - documents/SDD/rule_monitoring_design.md
@@ -14,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) — **요구를 이행하지 않는다**(§0) |
+| **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> — **요구를 이행하지 않는다**(§0) |
 | **형태** | **지도형** — 있던 설계들 위에 얹었다(기준 2) — `sub/` 가 없다 |
 | **하위** | 이 저장소의 설계 **4개** — §1 |
 | **수명주기** | **[갱신]** — 설계가 늘거나 짝이 바뀌면 여기를 고친다 |
@@ -35,7 +36,7 @@ source:
 | | 사슬형 | **이 문서** |
 |---|---|---|
 | 어떻게 생겼나 | 큰 설계를 **쪼갠** 것 | 있던 설계들 **위에 얹은** 것 |
-| 각 설계의 상위 | 이 문서 | **그대로 [`SyRS`](../SyRS/SyRS.md)** |
+| 각 설계의 상위 | 이 문서 | **그대로 [`SyRS`](../SyRS/SyRS.md)<!--r689615740742-->** |
 
 **넷이 서로 다른 요구 묶음을 직접 이행하고 있다**(§2).
 여기를 한 칸 끼우면 *"어느 설계가 어느 요구를 받나"* 가 한 단계 멀어진다.
@@ -46,11 +47,11 @@ source:
 
 | 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [typed_manifest_design](typed_manifest_design.md) | [`Deploy/`](typed_manifest_design.md) §3 | 자산을 여러 CLI 로 **배포·적용** |
-| [rule_monitoring_design](rule_monitoring_design.md) | [`rule_monitoring/`](rule_monitoring_design.md) | 규칙을 **지키게** 하는 검사·hook |
-| [skill_layer_design](skill_layer_design.md) | [`Skills/`](skill_layer_design.md) | 되풀이 절차를 **skill 로** |
-| [documentation_system_design](documentation_system_design.md) | [`documentation_system/`](documentation_system_design.md) §4 | 문서 **작성규칙** 자체 |
-| [tag_tool_design](tag_tool_design.md) | [`tag_tool/`](tag_tool_design.md) | Tag 표기를 **읽고 맞추는** 도구 |
+| [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> | [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> §3 | 자산을 여러 CLI 로 **배포·적용** |
+| [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> | [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> | 규칙을 **지키게** 하는 검사·hook |
+| [skill_layer_design](skill_layer_design.md)<!--r455557823047--> | [skill_layer_design](skill_layer_design.md)<!--r455557823047--> | 되풀이 절차를 **skill 로** |
+| [documentation_system_design](documentation_system_design.md)<!--r808011663892--> | [documentation_system_design](documentation_system_design.md)<!--r808011663892--> §4 | 문서 **작성규칙** 자체 |
+| [tag_tool_design](tag_tool_design.md)<!--r400381723350--> | [tag_tool_design](tag_tool_design.md)<!--r400381723350--> | Tag 표기를 **읽고 맞추는** 도구 |
 
 **둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
 
@@ -64,7 +65,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 
 ## 2. 어느 설계가 어느 요구를 받나
 
-**「채워졌나」는 여기서 답하지 않는다** → [`SyRS §5`](../SyRS/SyRS.md) 충족 현황.
+**「채워졌나」는 여기서 답하지 않는다** → [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> 충족 현황.
 이 표는 *"누가 받나"* 만 답한다.
 
 | 설계 | 받는 요구 |
@@ -100,7 +101,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 > **변경 계약 `doc-system-axis-to-skill`** 이 체계의 판정 축이 바뀌면 두 skill 을 가리킨다.
 > **신선도 검사로는 안 됐다** — 해시는 *"파일이 바뀌었나"* 만 알아,
 > 한 파일에 든 색 원 규칙과 판정 축을 구분하지 못한다
-> ([분석](../Analysis/skill_staleness_feasibility.md)).
+> ([분석](../Analysis/skill_staleness_feasibility.md)<!--r437830765359-->).
 
 ## 4. 분할된 설계
 
@@ -123,7 +124,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
   **잔재라 사라졌다.** 넷을 한 형태로 맞췄고 헤더에서 `(Implementation/)` 를 뺐다.
   🟢 **`Skills` 가 이미 그 방식이었다** — 그 행만 「**Feature 셋**」 꼬리를 달고 있어 함께 뗐다(개수는 여기 적지 않는다).
   **이 문서가 답하는 것은 「어느 설계가 어느 산출물을 받나」 뿐이다**(위 IMPORTANT) — Feature 목록은 설계 쪽이 갖는다.
-  경위: [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md) Phase D
+  경위: [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> Phase D
 
 - **2026-08-09 (2차)** — §3 접점 4 를 **「어긋나 있다」에서 「맞췄다」로** 고쳤다.
   같은 날 체계 **v8.37** 과 변경 계약 `doc-system-axis-to-skill` 이 그 자리를 닫았다.

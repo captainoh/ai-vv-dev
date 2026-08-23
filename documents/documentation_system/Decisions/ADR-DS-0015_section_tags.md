@@ -3,15 +3,15 @@ type: decision
 id: ADR-DS-0015
 updated: 2026-08-18
 status: accepted
+tag: t938984474022
 supersedes: []
 relates: [ADR-DS-0014]
 ---
 
-# ADR-DS-0015 · 절에 **Tag** 를 준다 — 무작위 번호로 [ADR-DS-0014](ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 의 기각을 되돌린다 [ADR-DS-0015]<!--t938984474022-->
-
+# ADR-DS-0015 · 절에 **Tag** 를 준다 — 무작위 번호로 [ADR-DS-0014](ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 의 기각을 되돌린다
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](../README.md) · [결정 지도](README.md) |
+| **진입점** | [체계 문서맵](../README.md)<!--r788597774391--> · [결정 지도](README.md)<!--r806028383998--> |
 | **결정** | 절을 **이름**으로 가리킨다 — 별명 + 12자리 이상 무작위 번호, HTML 주석 안 |
 | **적용 범위** | 체계 전체 — 이 체계를 채택한 **모든 프로젝트**. 단 **소급하지 않는다** |
 | **원래 자리** | **없다.** [체계 §4.3.1]<!--r813540782699--> 와 함께 신설한다 |
@@ -97,9 +97,9 @@ Obsidian 검색이 `-` 를 **제외 연산자**로 읽는다.
 | 규격([체계 §4.3.1]<!--r813540782699--> · §4.2.0) | `documentation_system` Feature |
 | 검사·폭 제외 | `doc_checker` Feature |
 | 생성기 `gen_tags.py` | `helpers` Feature |
-| 지휘·첫 부여 | [`Works/tag_identifiers`](../../Works/tag_identifiers/work_plan.md) |
+| 지휘·첫 부여 | [`Works/tag_identifiers`](../../Works/tag_identifiers/work_plan.md)<!--r563552129705--> |
 
-**측정 원본(박제)**: [표기 시제품 실측](../../Analysis/tag_notation_probe.md).
+**측정 원본(박제)**: [표기 시제품 실측](../../Analysis/tag_notation_probe.md)<!--r120082191430-->.
 
 ---
 

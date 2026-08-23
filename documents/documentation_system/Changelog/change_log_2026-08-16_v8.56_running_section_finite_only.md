@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: corrected
+tag: t185193894211
 ---
 
 # 2026-08-16 · v8.56 — `§1 진행 중` 에는 「끝나는 작업」만 둔다
@@ -17,7 +18,7 @@ status: corrected
 > `Implementation/…/Work_Task/phase_NN.md` 는 **닫히는 단위**라 「진행 중」에 둘 수 있다.
 > 맞는 축은 **«그 링크가 닫히는가»** 이고, 걸면 안 되는 것은 **Unit·Feature 의 진입점**뿐이다.
 > 이 판대로면 **진행 중인 Phase 를 「완료」에 두라는 뜻**이 되어 모순이다.
-> 근거·경위: [`v8.57` 로그](change_log_2026-08-16_v8.57_running_section_link_target.md)
+> 근거·경위: [`v8.57` 로그](change_log_2026-08-16_v8.57_running_section_link_target.md)<!--r674675317809-->
 > **§4 의 «결과» 는 유지된다** — 그 행을 내린 시점에 열린 Phase 가 0개였다.
 
 ---
@@ -81,9 +82,9 @@ status: corrected
 
 ## 6. 경위
 
-- 조율형 작업: [`Works/running_section_scope`](../../Works/running_section_scope/walkthrough.md)
-- 도입 완료 판정: [`rule_monitoring` Phase 20](../../Works/rule_monitoring_introduction/work_task.md)
-- 이 판의 Phase: [`documentation_system` Phase 88](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md)
+- 조율형 작업: [`Works/running_section_scope`](../../Works/running_section_scope/walkthrough.md)<!--r172848867245-->
+- 도입 완료 판정: [`rule_monitoring` Phase 20](../../Works/rule_monitoring_introduction/work_task.md)<!--r158006561814-->
+- 이 판의 Phase: [`documentation_system` Phase 88](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md)<!--r435803299210-->
 
 ## 변경이력
 

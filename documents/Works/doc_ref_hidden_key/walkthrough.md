@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-19
 status: closed
+tag: t681099321047
 ---
 
 # 결과 보고 — `documents/` 의 참조에도 열쇠를 붙인다
@@ -109,7 +110,7 @@ frontmatter `type` 이 `changelog_index`·`tag_index`·`index` 면 건너뛰게 
 
 ## 변경이력
 
-- **2026-08-19** — 작성. 세 단은 [진척서](work_task.md)가 갖는다.
+- **2026-08-19** — 작성. 세 단은 [진척서](work_task.md)<!--r531611058402-->가 갖는다.
 
 ---
 

@@ -2,17 +2,18 @@
 type: rule_file
 updated: 2026-08-19
 status: reviewed
+tag: t150836452926
 ---
 
 # 사슬 밖 문서 — 작업 · 상시 · task 3층
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](README.md) — 어느 절이 어디 있는지 |
-| **이 파일** | [체계 §3.8]<!--r255637057060-->~§3.15** — [`03_documents.md`](03_documents.md) 에서 뗐다 |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
+| **진입점** | [체계 문서맵](README.md)<!--r788597774391--> — 어느 절이 어디 있는지 |
+| **이 파일** | [체계 §3.8]<!--r255637057060-->~§3.15** — [`03_documents.md`](03_documents.md)<!--r660008067751--> 에서 뗐다 |
+| **용어** | [용어 요약표](98_glossary.md)<!--r702221710856--> 가 정본이다 |
 | **왜 뗐나** | `03_documents.md` 가 **27,910 토큰 = cap 의 112%** 였다(이 문서 v8.46) |
-| **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md) 에서 `§3.` 로 검색한다 |
+| **이 절의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 에서 `§3.` 로 검색한다 |
 
 > **절 번호는 바꾸지 않았다** — 파일만 옮겼다.
 > 저장소에 「[체계 §3]<!--r854400251458-->.x」 지칭이 **730건**이고 그중 **466건이 박제**라 고칠 수 없다.
@@ -50,7 +51,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 > 일은 흔하고(문서 감사가 검사기를 손보는 식), 그것은 `Works/` 다.
 > 묻는 것은 *"이 작업의 **목적**이 그 산출물인가"* 이다.
 >
-> **왜 유형이 아닌가** — [ADR-DS-0004](Decisions/ADR-DS-0004_placement_by_artifact.md)
+> **왜 유형이 아닌가** — [ADR-DS-0004](Decisions/ADR-DS-0004_placement_by_artifact.md)<!--r919292620716-->
 
 **보조 질문** — 1차로 갈리지 않으면 순서대로 묻는다.
 
@@ -63,7 +64,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 > 갈림점은 **«그 산출물을 키워 온 폴더가 있는가»** 다. 없으면 `Works/` 다 —
 > 규격 개정처럼 산출물이 저장소 전체에 흩어진 작업이 그렇다.
 >
-> **2번이 «보조» 로 내려간 근거** — [ADR-DS-0004](Decisions/ADR-DS-0004_placement_by_artifact.md) §2
+> **2번이 «보조» 로 내려간 근거** — [ADR-DS-0004](Decisions/ADR-DS-0004_placement_by_artifact.md)<!--r919292620716--> §2
 
 #### 3.8.1 두 계획서의 차이 (네 번째 항목 추가) [계획서차이]<!--t437816781805-->
 
@@ -132,7 +133,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 > **자리는 `feature_task/phase_NN.md` 다**(§3.13.3) — Feature 안에서 «끝나는» 것은 Phase 다.
 > **검사 `D8`** 이 이 자리를 본다([체계 §4.6]<!--r111260224460-->) — `D2` 는 «빠진 것» 만 세어 못 잡았다.
 >
-> **경위와 실측** — [ADR-DS-0005](Decisions/ADR-DS-0005_work_docs_no_sizing.md) §2 ·
+> **경위와 실측** — [ADR-DS-0005](Decisions/ADR-DS-0005_work_docs_no_sizing.md)<!--r592322009487--> §2 ·
 > [정리 기록](../../../triangle_game/documents/Works/doc_system_migration/work_task.md)
 
 > **계획서만은 골격일 수 없다.** 착수하려면 무엇을 왜 하는지가 있어야 하고,
@@ -143,7 +144,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 
 **형식을 고정하면 판정할 것이 없고, 빠진 것은 검사 `D2` 가 짚는다.**
 
-> **왜 규모 판정을 없앴나** — [ADR-DS-0005](Decisions/ADR-DS-0005_work_docs_no_sizing.md)
+> **왜 규모 판정을 없앴나** — [ADR-DS-0005](Decisions/ADR-DS-0005_work_docs_no_sizing.md)<!--r592322009487-->
 
 > **종전 규격을 인용한 문서를 고치지 않는다.**
 > 완료된 계획서·walkthrough 가 *"규모 「중」(§3.8.3)"* 이라 적은 것은 **그때의 판정 사실**이다([WP-21]<!--r476959438020-->).
@@ -151,17 +152,17 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 
 #### 3.8.4 `Works/work_plan.md` 예시 [계획서예시]<!--t790833472978-->
 
-> **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md) 「Works」
+> **작성예시**: [issue 계획서 — 배경 · 범위 · 설계 판단 · 영향 · 검증 · 되돌리기](../documentation_system/templates.md)<!--r822565670541--> 「Works」
 
 #### 3.8.5 `Works/work_task.md` 예시
 
-> **작성예시**: [issue 진척(`work_task.md`) — 누적형](../documentation_system/templates.md) 「Works」
+> **작성예시**: [templates](../documentation_systtemplates.md 「Works」
 
 > 위 예시에서 **결함 4건의 내용이 없다**는 점이 핵심이다. 여기는 "했다/안 했다"만 적는다.
 
 #### 3.8.6 `Works/walkthrough.md` 예시
 
-> **작성예시**: [완료 보고(`walkthrough.md`) — 박제](../documentation_system/templates.md) 「Works」
+> **작성예시**: [templates](../documentation_sytemplates.md-> 「Works」
 
 #### 3.8.7 작업의 «마감 시점» (이 문서 v8.41) [마감시점]<!--t336404081098-->
 
@@ -227,8 +228,8 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 **소급하지 않는다** — 기존 `Works/` 는 박제다([체계 §5.4]<!--r612884306329-->).
 **기계는 이것을 보지 않는다**(요구 SR-28[SR-28]<!--r760533883870-->) — 사례가 아직 적어 검사를 두지 않았다.
 
-**선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md) §4 ·
-[`Works/cross_cutting_work_spec/`](../Works/cross_cutting_work_spec/work_plan.md) §4
+**선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md)<!--r966584073201--> §4 ·
+[`Works/cross_cutting_work_spec/`](../Works/cross_cutting_work_spec/work_plan.md)<!--r354852018361--> §4
 
 ### 3.9 Reference / Guide [참고문서]<!--t467818249513-->
 
@@ -237,7 +238,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 | `Reference/` | 참조할 규격·외부 명세 | **갱신**(빈도 낮음) |
 | `Guide/` | Install 절차서 · workflow 절차서 · **onboarding 절차서** · 검증/문제해결 | **갱신**(빈도 낮음) |
 
-> **작성예시**: [절차서 — 사전 준비 · 설치 · 검증 · 문제 해결](../documentation_system/templates.md) 「Reference and Guide」
+> **작성예시**: [templates](../documentation_systemplates.md> 「Reference and Guide」
 
 > **`Guide` 에는 "왜"를 쓰지 않는다.** 절차만 쓴다. 이유는 `Decisions/` 또는 `Analysis/` 로.
 
@@ -251,7 +252,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 
 **번복할 때도 옛 ADR 을 고치지 않는다.** 새 ADR 을 쓰고 옛 것에 `status: superseded` 한 줄만 붙인다.
 
-> **작성예시**: [결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과](../documentation_system/templates.md) 「Decisions ADR」
+> **작성예시**: [결정 기록 — 맥락 · 결정 · 근거 · 버린 대안 · 결과](../documentation_system/templates.md)<!--r822565670541--> 「Decisions ADR」
 
 > **`## 버린 대안` 을 반드시 적는다.** 없으면 나중에 "왜 X 를 안 썼나"를 처음부터 다시 검토하게 된다.
 
@@ -263,7 +264,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 
 **ADR 과의 차이**: 분석은 *"무엇을 알아냈나"*, 결정은 *"무엇을 택했나"* 다.
 
-> **작성예시**: [분석 — 조사 질문 · 방법 · 결과 · 해석 · 한계](../documentation_system/templates.md) 「Analysis」
+> **작성예시**: [templates](../documentation_systtemplates.md 「Analysis」
 
 ### 3.12 상시 문서 [상시문서]<!--t782348426187-->
 
@@ -291,12 +292,12 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 - **파일명을 바꾸지 않는 이유**: `README` 라는 이름은 **MoC 역할과 부합**하고,
   GitHub 은 **모든 디렉터리**의 `README.md` 를 자동 렌더한다 — 개명하면 그 이점을 잃는다.
 
-> **작성예시**: [용어집 — 누적형](../documentation_system/templates.md) 「glossary and README」
+> **작성예시**: [templates](templates.md)<!--r822565670541--> 「glossary and README」
 
 > **세션 재개 런북은 여기 없다.** 프로젝트 문서가 아니라 **작업공간 단위 문서**다 → **[체계 §1.4]<!--r531007037728-->**.
 > 작업공간 루트의 `session_handoff/` 에 **세션마다 하나씩** 만든다.
 
-> **작성예시**: [문서 지도(README) — 무엇을 찾나 · 정본 표](../documentation_system/templates.md) 「glossary and README」
+> **작성예시**: [templates](../documentation_systemplates.md> 「glossary and README」
 
 #### 3.12.1 `glossary.md` — **수확은 자동, 정본은 수동** [glossary]<!--t989667223799-->
 
@@ -383,7 +384,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 > **[체계 §4.6]<!--r111260224460--> 의 검사는 `documents/` 안만 훑는다. 저장소 루트 README 의 **낡은 절차·깨진 링크는
 > 어떤 검사도 알려주지 않는다.** 그래서 **사실을 담지 않고 링크만 담는 것**이 유일한 구조적 방어다.
 >
-> **실측과 반증 기록** — [ADR-DS-0006](Decisions/ADR-DS-0006_root_readme_links_only.md)
+> **실측과 반증 기록** — [ADR-DS-0006](Decisions/ADR-DS-0006_root_readme_links_only.md)<!--r289270161582-->
 
 ### 3.13 `Project_Task.md` — 프로젝트 전체 [전체진척]<!--t212867740441-->
 
@@ -394,7 +395,7 @@ V-model 6단계([체계 §2]<!--r195714997360-->)는 **제품 기능**을 만드
 | 구조 | **누적 구역은 «언제나» 폴더로 뺀다** — `documents/Project_Task/`(§3.13.2 · 이 문서 v8.58) |
 | 나가는 것 | §3 완료 → 구간 파일 · **항목은 `completed_<구간>/entry_*.md`**(§3.13.2 · 이 문서 v8.63)<br>변경이력 → `CHANGELOG.md`(§3.13.1 · 이 문서 v8.31) |
 
-> **작성예시**: [프로젝트 이력·예정 — 한 줄 + 링크](../documentation_system/templates.md) 「Project_Task」
+> **작성예시**: [templates](../documentatemplates.md670541--> 「Project_Task」
 
 #### 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) [Task양식]<!--t498091526149-->
 
@@ -454,12 +455,12 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 >
 > **실측(2026-08-16)** — 그렇게 들어간 행 하나가 **두 달** 남았고 그동안 검사는 계속 통과했다.
 > 하필 `검사 W11` 의 신설 기록이 *"진행 중 행이 1개뿐이라 오탐률을 잴 수 없다"* 고 적었는데,
-> **그 하나가 바로 그 행이었다.** 경위: [`Works/running_section_scope`](../Works/running_section_scope/walkthrough.md)
+> **그 하나가 바로 그 행이었다.** 경위: [`Works/running_section_scope`](../Works/running_section_scope/walkthrough.md)<!--r172848867245-->
 
 > **이 문서 v8.56 은 이 축을 «폴더» 로 잡아 과했다** — *"`Implementation/` 은 두지 않는다"* 로 적어
 > **도는 Phase 까지 막았다.** 그러면 진행 중인 것을 §3 완료에 두라는 뜻이 되어 모순이다.
 > 사용자 지적으로 하루 만에 정정했다 —
-> 경위: [`Works/running_section_link_target`](../Works/running_section_link_target/walkthrough.md)
+> 경위: [`Works/running_section_link_target`](../Works/running_section_link_target/walkthrough.md)<!--r851344896750-->
 
 > **소급하지 않는다** — 다른 프로젝트는 손댈 때 함께 본다([체계 §5.4]<!--r612884306329-->).
 
@@ -602,7 +603,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 > **`W4` 는 「침묵」 쪽으로 깨지는 자리다** — 완료 등재를 못 찾으면 종료된 issue 를
 > 영영 짚지 않는다. **코드를 먼저 고치고 문서를 나눈다.**
 >
-> **선례**: [`Works/project_task_split/`](../Works/project_task_split/work_plan.md)
+> **선례**: [`Works/project_task_split/`](../Works/project_task_split/work_plan.md)<!--r432943685717-->
 > — 429줄 71.6k → 196줄 29.2k · 항목 129개를 4개 파일로.
 
 #### 3.13.3 `feature_task` 를 Phase 별로 나눈다 (이 문서 v8.38) [Phase분할]<!--t781179298565-->
@@ -641,7 +642,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 > 작업 원칙 [WP-29]<!--r890902799592--> 가 이미 그 형태를 정하고 있어 새 규칙을 만들지 않았다.
 >
 > **소급하지 않는다**([체계 §5.4]<!--r612884306329-->) — 기존 번호는 그대로 두고 **손댈 때 함께** 맞춘다.
-> 실제 계기와 첫 이행은 [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md) §5 가 갖는다.
+> 실제 계기와 첫 이행은 [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> §5 가 갖는다.
 
 **골격 Phase — 아직 아무것도 안 한 Feature 도 형태를 맞춘다.**
 
@@ -669,7 +670,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 **나눌 때 지킬 것은 §3.13.2 의 넷이 그대로 적용된다** — 특히 **(3) 낱말 빈도로 유실 확인**.
 **순서도 그쪽이 정한다** — *"코드를 먼저 고치고 문서를 나눈다."*
 
-> **선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md)
+> **선례**: [`Works/work_task_foldering/`](../Works/work_task_foldering/work_plan.md)<!--r966584073201-->
 
 ### 3.14 `task` 문서의 3층 구조 [task3층]<!--t358220900784-->
 
@@ -817,9 +818,9 @@ Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_t
 먼저 지우면 **아무도 안 보는 창**이 열린다.
 
 > **뒤집은 근거 · 교환 표 · `D7` 이 「거의 잡지 못한」 이유 · 버린 대안**
-> — [ADR-DS-0018](Decisions/ADR-DS-0018_extract_whole_entry_and_retire_d7.md)(이 문서 v8.100 에 뗐다)
+> — [ADR-DS-0018](Decisions/ADR-DS-0018_extract_whole_entry_and_retire_d7.md)<!--r385920471663-->(이 문서 v8.100 에 뗐다)
 >
-> 경위: [`Works/completed_per_entry`](../Works/completed_per_entry/work_plan.md)
+> 경위: [`Works/completed_per_entry`](../Works/completed_per_entry/work_plan.md)<!--r229491535179-->
 
 ### 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 (v8.10) [폴더문서]<!--t684398677296-->
 
@@ -940,17 +941,17 @@ Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_t
 - 문구는 고정하지 않는다 — *"왜 유형이 아닌가"* 처럼 **그 자리의 물음**이어야 클릭할 이유가 생긴다.
   한 문구로 통일하면 어느 링크나 같아 보여 **아무도 따라가지 않는다.**
 
-> **작성예시**: [폴더가 된 문서 — 로그 · 폴더 안 ADR · 진입점](../documentation_system/templates.md) 「폴더가 된 문서」
+> **작성예시**: [templates](../documentation_systtemplates.md 「폴더가 된 문서」
 
 ---
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§3` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 가 갖는다** — `§3` 로 검색한다.
 변경 하나 = 파일 하나이며 실물은 [`Changelog/`](Changelog/) 안에 있다.
 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다([체계 §4.3]<!--r578290112078-->).
 
 ## 용어 요약표
 
-**정본은 [용어 요약표](98_glossary.md) 다**(작업 원칙 [WP-17]<!--r615032407641--> · [체계 §4.3]<!--r578290112078--> SSOT).
+**정본은 [용어 요약표](98_glossary.md)<!--r702221710856--> 다**(작업 원칙 [WP-17]<!--r615032407641--> · [체계 §4.3]<!--r578290112078--> SSOT).
 이 파일에만 나오는 말이 생기면 여기 표로 적고, 공통 낱말은 정본으로 보낸다.

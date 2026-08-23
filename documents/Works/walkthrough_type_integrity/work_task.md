@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-14
 status: closed
+tag: t335190491511
 ---
 
 # 진척 — walkthrough 의 `type` 정합성
@@ -11,11 +12,11 @@ status: closed
 | **현재 단계** | **전 Phase 완료 (2026-08-14)** |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 |
-| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md)<!--r374091521888--> · 결과는 [walkthrough](walkthrough.md)<!--r794248830586--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
-> **조율표는 [계획 §4](work_plan.md) 가 갖는다** — 여기 옮겨 적지 않는다.
+> **조율표는 [계획](work_plan.md)<!--r374091521888--> §4 가 갖는다** — 여기 옮겨 적지 않는다.
 
 ---
 
@@ -28,7 +29,7 @@ status: closed
 ## Phase C — 검사 `L4` 🟢 (2026-08-14)
 
 - [x] `FILENAME_TYPES` · 검사 함수
-- [x] **V1 정탐 7건** · V3 106건 · 🔴 **V4 가 계획을 뒤집었다** → [경위](walkthrough.md)
+- [x] **V1 정탐 7건** · V3 106건 · 🔴 **V4 가 계획을 뒤집었다** → [walkthrough](walkthrough.md)<!--r794248830586-->
 - [x] `검사 D3` 세 곳 등재 · 회귀 시험 **5건**
 
 ## Phase A — 정정 🟢 (2026-08-14)

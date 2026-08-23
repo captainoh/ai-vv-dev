@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t602957998460
 source:
   - documents/SDD/documentation_system_design.md
   - documents/documentation_system/04_format.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD`](../../SDD/documentation_system_design.md) §0·frontmatter · 체계 문서 8파일의 절 제목 |
-| **진척** | [work_task.md](work_task.md) · 결과는 `walkthrough.md`(마감 때) |
+| **진척** | [work_task.md](work_task.md)<!--r511158617869--> · 결과는 `walkthrough.md`(마감 때) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
@@ -28,7 +29,7 @@ source:
 `SDD_Top.md:74` 는 이미 넷을 대응시켰으므로 **두 문서가 어긋난 상태**다.
 
 **(2) 별명이 절반만 붙어 있다.**
-[198차](../../Project_Task/completed_181_210/entry_2026-08-18_tag_id_index.md)가
+[198차](../../Project_Task/completed_181_210/entry_2026-08-18_tag_id_index.md)<!--r574319058230-->가
 인용 상위 30개를 붙이고 나머지를 「손댈 때 함께」로 미뤘다. 사용자가 **일괄 처리**를 지시했다.
 
 **(1)이 (2)의 전제다** — 이행표가 빈 채로 별명 작업을 얹으면
@@ -67,8 +68,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `SDD` 부정합 넷 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| B | 별명 51개 — 안 · 심기 · 재생성 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
+| A | `SDD` 부정합 넷 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | 별명 51개 — 안 · 심기 · 재생성 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
 | C | 검증 · 마감 | 여기(이 폴더) |
 
 ## 5. 순서 — 설계가 먼저다

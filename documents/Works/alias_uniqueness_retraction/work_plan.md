@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-21
 status: closed
+tag: t876308909697
 ---
 
 # 「별명은 유일하다」를 철회한다 — 계획
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계 §4.3.2]<!--r813540782699--> · [`SyRS`](../../SyRS/SyRS.md) [SR-56]<!--r890533981700--> · `SDD` 셋 · `scripts/check_docs.py` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r652096178290--> · 결과는 [walkthrough](walkthrough.md)<!--r319937351744--> |
 | **성격** | **오류 정정이다**([체계 §5.3]<!--r667619027834--> (c)) — 번복이 아니라 그때도 틀렸던 것이다 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -87,9 +88,9 @@ status: closed
 | # | 자리 | 무엇을 |
 |:-:|---|---|
 | 1 | [체계 §4.3.1]<!--r813540782699--> | 표기 표 · 「별명은 유일하다」 소절 · 사전 절 |
-| 2 | [`SyRS`](../../SyRS/SyRS.md) [SR-56]<!--r890533981700--> | 검증 칸의 `exit 1` |
-| 3 | [`tag_tool_design`](../../SDD/tag_tool_design.md) | 등급 표 — 결함 → 알림 |
-| 4 | [`documentation_system_design`](../../SDD/documentation_system_design.md) | `DD-DS-08` 에 등급을 적는다 |
+| 2 | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> [SR-56]<!--r890533981700--> | 검증 칸의 `exit 1` |
+| 3 | [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> | 등급 표 — 결함 → 알림 |
+| 4 | [`documentation_system_design`](../../SDD/documentation_system_design.md)<!--r808011663892--> | `DD-DS-08` 에 등급을 적는다 |
 | 5 | [DD-RM-11]<!--r484801294454--> | 흐름도의 「별명 유일」 |
 | 6 | `scripts/check_docs.py` | 주석 셋 · 경고문 |
 
@@ -99,7 +100,7 @@ status: closed
 |:-:|---|
 | 7 | `v8.106` 변경로그 — 이 규칙을 세운 문서 |
 | 8 | `v8.105` 변경로그 — 같은 문장을 먼저 적었다 |
-| 9 | [`tag_alias_model`](../tag_alias_model/work_plan.md) 계획서 `V4` |
+| 9 | [`tag_alias_model`](../tag_alias_model/work_plan.md)<!--r466326868214--> 계획서 `V4` |
 | 10 | `doc_checker` Phase 129 |
 
 **측정 기록은 취소선을 긋지 않는다** — *"그날 겹친 별명이 0건이었다"* 는 참이다.

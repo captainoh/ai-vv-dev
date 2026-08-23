@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-07-30
 status: closed
+tag: t988797882420
 ---
 
 # 문서 체계 v7.12 — 완료 보고
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **무엇을 했나** | 수명주기를 **구역 단위로 실제 규격화**하고, **박제 정정 절차**를 신설하고, **작성예시를 분리**했다 |
-| **계획서** | [work_plan.md](work_plan.md) — 작업 A~F 여섯 건 |
+| **계획서** | [work_plan.md](work_plan.md)<!--r832048319157--> — 작업 A~F 여섯 건 |
 | **결과** | 여섯 건 **전부 적용**. 검사 경고 **48 → 31건**(오탐 17건 제거) |
 | **수명주기** | **박제** — 이 보고는 고치지 않는다. 정정이 필요하면 [체계 §5.3]<!--r667619027834--> 을 따른다 |
 
@@ -45,7 +46,7 @@ status: closed
 | **B** | **§5.3 신설** — 박제 정정 절차(판정 순서 + 4단계 + 예외 2건) |
 | **C** | §1.4 승격 표에 `Implementation/` 교훈 경로 한 줄 |
 | **D** | **§4.2.2 신설**(`type`→수명주기 유도) · `status: corrected` 추가 · 검사 **W4·L1·L3** 신설 · 박제 판정을 경로 → `type`+`status` 로 교체 |
-| **E** | §3 작성예시 **16개·441행**을 [documentation_templates.md](../../documentation_system/templates.md) 로 분리 |
+| **E** | §3 작성예시 **16개·441행**을 [documentation_templates.md](../../documentation_system/templates.md)<!--r822565670541--> 로 분리 |
 
 **파급 처리** — `README.md`(예외 2→3건 · v7.12) · `doc-work/SKILL.md` 2곳 · `doc-verify/SKILL.md` 2곳 ·
 `glossary.md` 1건 · `Project_Task.md` 예정 6번 재산정.

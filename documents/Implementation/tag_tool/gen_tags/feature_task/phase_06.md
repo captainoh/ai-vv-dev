@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t683423344485
 ---
 
 ## Phase 06 — 열쇠를 숨은 번호로 뒤집었다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `section_index()` · `sync_skills()` |
-| **계기** | 조율형 [`skill_ref_hidden_key`](../../../../Works/skill_ref_hidden_key/work_plan.md) |
+| **계기** | 조율형 [`skill_ref_hidden_key`](../../../../Works/skill_ref_hidden_key/work_plan.md)<!--r408077802708--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

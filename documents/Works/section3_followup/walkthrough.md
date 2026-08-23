@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-19
 status: closed
+tag: t367906119264
 ---
 
 # 결과 보고 — §3 재번호의 파급 정리

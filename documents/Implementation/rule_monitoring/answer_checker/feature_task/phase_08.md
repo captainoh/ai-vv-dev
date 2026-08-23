@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: draft
+tag: t570874255917
 ---
 
 ## Phase 8 — 남은 것 ⬜ · 트랙 B

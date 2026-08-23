@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-14
 status: closed
+tag: t735042236041
 ---
 
 # 진척 — `skills/` 축 경고 정리
@@ -11,7 +12,7 @@ status: closed
 | **현재 단계** | **전 Phase 완료 (2026-08-14)** |
 | **다음 작업** | 없음 — 종료 |
 | **차단 요소** | 없음 |
-| **진입점** | [계획](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | [계획](work_plan.md)<!--r737214798539--> · 결과는 [walkthrough](walkthrough.md)<!--r417737377135--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
@@ -27,7 +28,7 @@ status: closed
 
 - [x] `W9` **54건** — 색 원만 지웠다. 볼드는 남았다
 - [x] `W2` **10건** — `(1)` 꼴로
-- [x] `F1` **3건** — 면제가 아니라 frontmatter 로 → [walkthrough §3.1](walkthrough.md)
+- [x] `F1` **3건** — 면제가 아니라 frontmatter 로 → [walkthrough](walkthrough.md)<!--r417737377135--> §3.1
 - [x] 기호 정의 5개 문서에 한 줄씩(`doc-work` §2.6)
 - [x] **범위 밖이던 `documents/` 축 `W9` 31건** — 사용자 판단으로 함께
 

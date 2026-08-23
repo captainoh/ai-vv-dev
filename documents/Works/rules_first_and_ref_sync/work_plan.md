@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t692001806294
 source:
   - profiles/workspace/CLAUDE.template.md
   - directives/common.md
@@ -14,7 +15,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/` · `directives/` · `scripts/gen_tags.py` · 체계 §4.3.2[Tag규격]<!--r813540782699--> · `check_all` 축 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r147296332669--> · 결과는 [walkthrough](walkthrough.md)<!--r460399746412--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
@@ -41,7 +42,7 @@ source:
 이 원칙이 *"예를 덜 믿는다"*(읽는 쪽)를 맡는다. **한쪽만으로는 막지 못한다.**
 
 **인용도 같은 실패다** — 절을 열지 않고 제목만으로 인용하지 않는다.
-근거는 2026-08-19 실사고다([74번 보고](../reform_scope_reversal/walkthrough.md) §3.1).
+근거는 2026-08-19 실사고다([74번 보고](../reform_scope_reversal/walkthrough.md)<!--r477808439177--> §3.1).
 
 ## 3. 몫 (2) — 프로필 층 절 참조 동기화
 
@@ -78,10 +79,10 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 원칙 [WP-31]<!--r820985017936--> · 번호 체계 · [WP-29]<!--r890902799592-->·[WP-30]<!--r893727172931--> 인용 정정 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md) |
-| B | [체계 §4.3.1]<!--r813540782699--> 에 동기화 범위·제외 표시 규격 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| C | `gen_tags` 확장 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| D | 🔴 **열지 않기로 했다** — [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| A | 원칙 [WP-31]<!--r820985017936--> · 번호 체계 · [WP-29]<!--r890902799592-->·[WP-30]<!--r893727172931--> 인용 정정 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
+| B | [체계 §4.3.1]<!--r813540782699--> 에 동기화 범위·제외 표시 규격 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| C | `gen_tags` 확장 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| D | 🔴 **열지 않기로 했다** — [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686--> | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | E·F | `directives` 한 줄 · 적용 · 배포 · 마감 | 여기(이 폴더) |
 
 **순서에 뜻이 있다** — A 의 [WP-31]<!--r820985017936--> 문안이 [체계 §5.4]<!--r612884306329--> 를 인용하므로 **그 참조도 함께 열쇠를 받아야** 한다.

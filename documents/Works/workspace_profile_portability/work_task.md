@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-07-27
 status: closed
+tag: t792852511253
 ---
 
 > 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**
@@ -15,18 +16,18 @@ status: closed
 > | 위키 노트 `concepts/memory-sharing-isolation` | **그대로다.** 위키는 2026-07-27 **동결**됐다 | ✅ |
 >
 > **이 문서에는 «개명된 자산» 이 사실상 없다** — `memory` 표기 4건이 전부 다른 것을 가리킨다.
-> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
 >
 > **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 **신설했다고 기록한** 그 파일은 없다.
-> §3 체크리스트는 [`Guide/install.md`](../../Guide/install.md) §1 이 이어받았다.
-> 경위: [guide_extraction](../guide_extraction/work_plan.md)
+> §3 체크리스트는 [`Guide/install.md`](../../Guide/install.md)<!--r701349874799--> §1 이 이어받았다.
+> 경위: [guide_extraction](../guide_extraction/work_plan.md)<!--r533105971361-->
 
 # 진척서 — 작업방식 프로필 이식 체계 구축
 
 > [!NOTE]
 > **최종 갱신**: 2026-07-27
 > **작성자**: Claude (Opus 5, 1M context)
-> **계획서**: [work_plan.md](work_plan.md)
+> **계획서**: [work_plan.md](work_plan.md)<!--r966536980818-->
 
 | 항목 | 내용 |
 |------|------|

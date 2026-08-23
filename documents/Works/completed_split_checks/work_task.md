@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-16
 status: closed
+tag: t288632977464
 ---
 
 # 완료 구역 «분리 방식» 검사 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| 계획서 | [`work_plan.md`](work_plan.md) |
-| 보고 | [`walkthrough.md`](walkthrough.md) |
+| 계획서 | [`work_plan.md`](work_plan.md)<!--r376199846841--> |
+| 보고 | [`walkthrough.md`](walkthrough.md)<!--r418238854699--> |
 | 조율표 | 계획서 §4 — Phase A·B·C 는 각 Feature 가 갖는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

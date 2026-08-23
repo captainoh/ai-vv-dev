@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-06
 status: reviewed
+tag: t578108176232
 source:
   - hooks/doc_check_notice.py
   - hooks/hooks.json
@@ -12,11 +13,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §3` 도입 · `§3.1` · `§3.7` |
-| **먼저 읽을 것** | `SDD §2` 등급 축(알림형·되먹임형) · 상태 검사기 → [02_overview.md](02_overview.md) |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **먼저 읽을 것** | `SDD §2` 등급 축(알림형·되먹임형) · 상태 검사기 → [02_overview.md](02_overview.md)<!--r341432359681--> |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
 
@@ -227,7 +228,7 @@ git ls-files --error-unmatch <경로>
 ### 3.7.1 마감 환기 — 종료 절차를 그 자리에서 상기시킨다 (2026-08-13 · 예정 38)
 
 **겨냥은 «기계가 못 보는 넷» 이다** →
-[`Analysis`](../../Analysis/doc_work_uncheckable_rules.md) — 예정 구역의 끝난 줄 삭제 · 진행 중 칸의 입도 ·
+[`Analysis`](../../Analysis/doc_work_uncheckable_rules.md)<!--r439762827303--> — 예정 구역의 끝난 줄 삭제 · 진행 중 칸의 입도 ·
 번호 재사용 금지 · 지우기 전 보존 확인. 넷 다 **뜻을 읽어야** 판정되어 검사로 올릴 수 없다.
 
 | 항목 | 값 |
@@ -282,5 +283,5 @@ git ls-files --error-unmatch <경로>
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§3`·`§3.1`·`§3.7` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§3`·`§3.1`·`§3.7` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

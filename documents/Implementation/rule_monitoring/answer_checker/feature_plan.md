@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-15
 status: draft
+tag: t768323328709
 implements: [DD-RM-03]
 source:
   - documents/SDD/rule_monitoring/03b_hook_answer.md
@@ -12,10 +13,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **AI 자신의 답변**을 잰다 — 강조 밀도·줄 폭·표 열 수·지칭어 표지. |
-| **상위** | [`SDD` §3.2](../../../SDD/rule_monitoring_design.md) |
-| **진척** | [feature_task.md](feature_task.md) |
+| **상위** | [`SDD`](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.2 |
+| **진척** | [feature_task.md](feature_task.md)<!--r717772834647--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §3.2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -38,16 +39,16 @@ source:
 
 ## 변경이력
 
-- **2026-08-22** — **[Phase 81](feature_task/phase_81.md)** — 펜스 판정을 `check_docs` 에서 가져온다.
+- **2026-08-22** — **[Phase 81](feature_task/phase_81.md)<!--r131938746520-->** — 펜스 판정을 `check_docs` 에서 가져온다.
   이 파일은 *"지표 정의를 다시 쓰지 않는다"* 고 적어 두고 **펜스 판정만 사본**이었다.
-  경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md).
+  경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md)<!--r673028082474-->.
 
-- **2026-08-15** — §1 을 고쳤다 — **`--log` 기본 켜기**와 **등급 2층**([Phase 80](feature_task/phase_80.md)).
+- **2026-08-15** — §1 을 고쳤다 — **`--log` 기본 켜기**와 **등급 2층**([Phase 80](feature_task/phase_80.md)<!--r363301758530-->).
   🔴 **그 한 줄이 낡아 있었다** — *"`--log` 는 기본 꺼짐"* 이 `요구 SR-39`[SR-39]<!--r152053730242--> 를 🟡 에 묶어 두던 사유였다.
-  경위: [`answer_log_and_req_tests`](../../../Works/answer_log_and_req_tests/walkthrough.md).
+  경위: [`answer_log_and_req_tests`](../../../Works/answer_log_and_req_tests/walkthrough.md)<!--r636409573526-->.
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
-  가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).
+  가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)<!--r679945860448-->).
   **골격이 아니라 최소 실물로 썼다**([체계 §4.6.1]<!--r337233200915-->) — 내용은 `SDD` 와 진척에서 모았다.
 
 ---

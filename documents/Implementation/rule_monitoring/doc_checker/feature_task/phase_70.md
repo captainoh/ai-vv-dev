@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t531424287640
 ---
 
 ## Phase 70 — 절이 다른 파일로 가도 참조가 살아 있게 ✅ (2026-08-14 · 체계 v8.45)
@@ -21,4 +22,4 @@ status: closed
 **§4.6 행 하나를 더한 것으로 매핑이 끝났다.** 박아 뒀으면 여기서도 고쳐야 했다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/format_section_split`](../../../../Works/format_section_split/work_plan.md) Phase C.
+[`Works/format_section_split`](../../../../Works/format_section_split/work_plan.md)<!--r554853168100--> Phase C.

@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-14
 status: draft
+tag: t318201048385
 source:
   - documents/SDD/skill_layer_design.md
   - skills/pandoc-slide-optimizer/SKILL.md
@@ -11,10 +12,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md) §2 |
+| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
 | **수명주기** | **[갱신]** — 이 스킬이 살아 있는 동안 |
-| **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md) |
+| **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
@@ -49,7 +50,7 @@ skills/pandoc-slide-optimizer/
 
 ### 2.1 이 저장소에서 **전용 엔진**을 가진 둘 중 하나다
 
-[`SDD`](../../../SDD/skill_layer_design.md) §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
+[`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
 문서 체계와 무관한 독립 도구라 저장소 `scripts/` 로 올릴 이유가 없다.
 
 | 무엇 | 이 스킬 |
@@ -66,8 +67,8 @@ skills/pandoc-slide-optimizer/
 ## 3. 다음에 손댈 때 함께 볼 것
 
 - CLI 인식 확인은 **직접 호출**로 한다(`/skills` 목록이 아니라 —
-  [`Guide/verify`](../../../Guide/verify.md) §2-1).
-- 스킬을 고치면 `manifest.yaml` 등록도 본다([`Guide/workflow`](../../../Guide/workflow.md) §5.1).
+  [`Guide/verify`](../../../Guide/verify.md)<!--r285635143294--> §2-1).
+- 스킬을 고치면 `manifest.yaml` 등록도 본다([`Guide/workflow`](../../../Guide/workflow.md)<!--r812776368279--> §5.1).
 
 ---
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t294588050619
 ---
 
 ## Phase 09 — 닻을 «문서 밖» 에서도 읽고 ID 와 겹치지 않게 했다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` |
-| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md) B단 |
+| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md)<!--r930429565626--> B단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

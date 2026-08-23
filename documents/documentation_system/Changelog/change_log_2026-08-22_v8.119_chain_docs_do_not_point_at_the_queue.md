@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-22
 status: reviewed
+tag: t454615261099
 ---
 
 # 2026-08-22 · v8.119 — 사슬 문서는 대기열을 가리키지 않는다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 03_documents.md §3.0.1 신설 — §3.0 바로 뒤 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`chain_docs_no_queue_pointers`](../../Works/chain_docs_no_queue_pointers/work_plan.md) — 단계 A |
+| **경위** | [`chain_docs_no_queue_pointers`](../../Works/chain_docs_no_queue_pointers/work_plan.md)<!--r168734909517--> — 단계 A |
 
 ---
 

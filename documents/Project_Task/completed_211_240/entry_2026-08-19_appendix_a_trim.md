@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t140413063040
 ---
 
 # 213차 — 부록 A 를 적용 사례만 남기고 줄였다 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [Phase 131](../../Implementation/documentation_system/doc_rules/feature_task/phase_131.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [Phase 131](../../Implementation/documentation_system/doc_rules/feature_task/phase_131.md)<!--r122455023056--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

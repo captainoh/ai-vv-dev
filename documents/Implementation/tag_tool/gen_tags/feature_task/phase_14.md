@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-20
 status: closed
+tag: t823300524404
 implements: [DD-TT-01, DD-TT-02]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-TT-01, DD-TT-02]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `make_aliases`·`alias_index`·`_realias` · 시험 5건 |
-| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md) — **Phase 8** |
+| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — **Phase 8** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
@@ -72,7 +73,7 @@ after   [검사목록]<!--r111260224460-->](../x.md)          ← 링크가 깨�
 | 그 참조의 절 번호를 유지하는 것 | 지금은 `SKILL_REF` 하나뿐 |
 
 **표기를 먼저 옮기고 그 뒤에 지운다** — 순서를 뒤집으면 3,090건이 유지되지 않는 채로 남는다.
-[조율형 Phase 11](../../../../Works/tag_alias_model/work_task.md) 이 둘을 함께 한다.
+[조율형 Phase 11](../../../../Works/tag_alias_model/work_task.md)<!--r647190278971--> 이 둘을 함께 한다.
 
 ### 지금 실제 저장소는 «중간 상태» 가 아니다
 

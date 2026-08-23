@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-14
 status: reviewed
+tag: t272752239602
 ---
 
 # 2026-08-14 · v8.45 — §4.6 을 떼어 `04_format.md` 를 cap 안으로 넣었다

@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-17
 status: reviewed
+tag: t886457453778
 ---
 
 # 194차 — `Implementation` 에 Unit 층을 두지 않기로 했다 (2026-08-17)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [조사](../../Analysis/unit_layer_necessity.md) — 판정과 버린 대안 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866--> — 판정과 버린 대안 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

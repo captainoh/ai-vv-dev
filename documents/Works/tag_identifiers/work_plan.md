@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t563552129705
 source:
   - documents/documentation_system/Decisions/ADR-DS-0014_design_item_ids.md
   - documents/documentation_system/03b_non_chain.md
@@ -14,7 +15,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4 계열(Tag 규격 신설) · [`check_docs.py`](../../../scripts/check_docs.py) · [`check_answer.py`](../../../scripts/check_answer.py) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r530879168120--> · 결과는 [walkthrough](walkthrough.md)<!--r682681900397--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
@@ -51,7 +52,7 @@ source:
 
 ### 2.2 표기는 실측으로 정했다
 
-후보 넷을 렌더러 둘에 걸어 재었다. 경위는 [조사](../../Analysis/tag_notation_probe.md).
+후보 넷을 렌더러 둘에 걸어 재었다. 경위는 [조사](../../Analysis/tag_notation_probe.md)<!--r120082191430-->.
 
 | 후보 | Obsidian 읽기 | VS Code | 링크·백링크 |
 |---|:--:|:--:|:--:|
@@ -83,10 +84,10 @@ Obsidian 검색이 `-` 를 **제외 연산자**로 읽는다 — 실측에서
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | ADR + 체계 Tag 규격 `v8.82` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| B | 폭 제외 · 식별자 오등록 차단 · 회귀 시험 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
-| C | `gen_tags.py` · `Tag.md` | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| D | `검사 D15` + 세 곳 등재 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| A | ADR + 체계 Tag 규격 `v8.82` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | 폭 제외 · 식별자 오등록 차단 · 회귀 시험 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
+| C | `gen_tags.py` · `Tag.md` | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| D | `검사 D15` + 세 곳 등재 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | E | 첫 부여 — 인용 상위부터 | 여기(이 폴더) |
 | F | 시제품 정리 · 조사 박제 | 여기(이 폴더) |
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-02
 status: closed
+tag: t892441259978
 source:
   - documents/documentation_system.md
   - documents/documentation_templates.md
@@ -227,7 +228,7 @@ source:
 
 ## 9. 결과 (2026-08-02 종료 · §5.2 종료 시 1회 추가)
 
-**전 단계 완료.** 상세는 [walkthrough](walkthrough.md), 단계별 기록은 [work_task](work_task.md) 가 갖는다.
+**전 단계 완료.** 상세는 [walkthrough](walkthrough.md)<!--r122453160231-->, 단계별 기록은 [work_task](work_task.md)<!--r628783521269--> 가 갖는다.
 
 | 계획 | 실제 |
 |---|---|

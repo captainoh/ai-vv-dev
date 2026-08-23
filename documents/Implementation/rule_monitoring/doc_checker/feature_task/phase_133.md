@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t979457701285
 implements: [DD-RM-12]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-RM-12]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_tags` 의 판정 범위 |
-| **계기** | 조율형 [`tag_check_axis`](../../../../Works/tag_check_axis/work_plan.md) — **P6** |
+| **계기** | 조율형 [`tag_check_axis`](../../../../Works/tag_check_axis/work_plan.md)<!--r938464280657--> — **P6** |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
@@ -26,7 +27,7 @@ implements: [DD-RM-12]
 
 [ADR-0019](../../../../Decisions/0019_widen_d15_not_the_axis.md)<!--r604719238551--> 가 정한 대로 **넓어지는 것은 이 검사뿐**이다.
 `F1`·`R1`·`W9` 는 그대로 `documents/` 만 본다 — `profiles/` 는 배포되는 조각이라
-frontmatter 규격이 맞지 않고, 그 판단은 [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md) 가 이미 내렸다.
+frontmatter 규격이 맞지 않고, 그 판단은 [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686--> 가 이미 내렸다.
 
 ### 한 자리는 «한 번만» 판정받는다
 

@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-07-30
 status: closed
+tag: t382859982840
 status_impl: done_verified
 ---
 
@@ -10,9 +11,9 @@ status_impl: done_verified
 | 항목 | 내용 |
 |------|------|
 | **현재 상태** | 🟢 **7/7 완료 · 종료**(2026-07-30) |
-| **다음 작업** | 없음 — 결과 보고는 [walkthrough.md](walkthrough.md) |
+| **다음 작업** | 없음 — 결과 보고는 [walkthrough.md](walkthrough.md)<!--r554423333453--> |
 | **차단 요소** | 없음 |
-| **계획서** | [work_plan.md](work_plan.md) |
+| **계획서** | [work_plan.md](work_plan.md)<!--r777313138238--> |
 
 ---
 

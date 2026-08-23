@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t921876223297
 ---
 
 ## Phase 115 — 개편 범위를 규칙으로 세웠다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §5.4<!--r612884306329-->(신설) · `v8.87` |
-| **계기** | 조율형 [`reform_scope_reversal`](../../../../Works/reform_scope_reversal/work_plan.md) A단 |
+| **계기** | 조율형 [`reform_scope_reversal`](../../../../Works/reform_scope_reversal/work_plan.md)<!--r100191148165--> A단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 

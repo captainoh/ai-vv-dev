@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-19
 status: closed
+tag: t477808439177
 ---
 
 # 결과 보고 — 규정이 바뀌면 «그때» 전면 개편한다

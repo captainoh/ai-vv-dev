@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-09
 status: reviewed
+tag: t672904663886
 ---
 
 # 2026-08-09 · v8.35 — 핵심 원칙에 **둘**을 더했다 (넷 → 여섯)
@@ -54,7 +55,7 @@ status: reviewed
 
 규칙서를 받는 프로젝트는 이 저장소의 `SDD` 를 열지 않는다.
 그래서 원칙의 정본은 `README` 머리글이고,
-[`documentation_system_design`](../../SDD/documentation_system_design.md) §1 은
+[`documentation_system_design`](../../SDD/documentation_system_design.md)<!--r808011663892--> §1 은
 그것을 **설계 관점으로 묶은 표**다.
 
 **Phase-1 이 만든 임시 갈라짐이 이것으로 닫혔다** —
@@ -65,8 +66,8 @@ status: reviewed
 **SSOT 만 근거 절이 없다.** 여러 절에 흩어져 있고 정의 절이 없어,
 채우려면 절을 새로 만들어야 한다. **별건으로 둔다.**
 
-경위: [`Works/sdd_design_principles/`](../../Works/sdd_design_principles/walkthrough.md)(Phase-1) ·
-[`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) Phase 2
+경위: [`Works/sdd_design_principles/`](../../Works/sdd_design_principles/walkthrough.md)<!--r637689442589-->(Phase-1) ·
+[`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> Phase 2
 
 ## 용어 요약표
 

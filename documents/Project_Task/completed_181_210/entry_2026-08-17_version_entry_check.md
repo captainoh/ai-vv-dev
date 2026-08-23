@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-17
 status: reviewed
+tag: t559484608658
 ---
 
 # 193차 — 판 번호와 변경로그를 맞댄다 (2026-08-17)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/version_entry_check/walkthrough.md) |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/version_entry_check/walkthrough.md)<!--r752262232259--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -20,4 +21,4 @@ status: reviewed
 재발을 막으려 **`검사 D14`**(본문의 `이 문서 vX.Y` ↔ `Changelog/` 파일)를 신설했다 —
 첫 실행이 **짝 문서의 펜스 안 예시**(`v3.2`)를 잡아 펜스를 건너뛰게 고쳤다.
 `pytest` **425 통과** · `README` 확정일 `v8.80`.
-→ [경위](../../Works/version_entry_check/walkthrough.md)
+→ [walkthrough](../../Works/version_entry_check/walkthrough.md)<!--r752262232259-->

@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t683290308000
 ---
 
 # 227차 — 기계 지시층 `tag:` 을 열었다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`tag_directive_layer`](../../Works/tag_directive_layer/walkthrough.md) — 단계 A~D |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`tag_directive_layer`](../../Works/tag_directive_layer/walkthrough.md)<!--r481132755478--> — 단계 A~D |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

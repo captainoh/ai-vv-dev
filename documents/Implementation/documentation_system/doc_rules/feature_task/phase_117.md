@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t860101775946
 ---
 
 ## Phase 117 — 이행 정책 인용을 §5.4 로 돌렸다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §3.1·§3.7·§4.2 계열의 「소급」 인용 · `v8.89` |
-| **계기** | 조율형 [`reform_scope_reversal`](../../../../Works/reform_scope_reversal/work_plan.md) C단 |
+| **계기** | 조율형 [`reform_scope_reversal`](../../../../Works/reform_scope_reversal/work_plan.md)<!--r100191148165--> C단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 

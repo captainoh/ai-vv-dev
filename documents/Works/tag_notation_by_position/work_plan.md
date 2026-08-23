@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t680386023221
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/SyRS.md
@@ -15,7 +16,7 @@ source:
 |------|------|
 | **변경 대상** | OCD.md §OC-0005 · SyRS.md §1.2 · SDD §3.3·§3.4 · 04b_reference.md §4.3.1<!--r813540782699--> |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 넷이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r761455471639--> · 결과는 [walkthrough](walkthrough.md)<!--r209713855481--> |
 
 ## 1. 배경·목적
 
@@ -59,10 +60,10 @@ source:
 
 | 단계 | 무엇 | 자리 |
 |-------|------|------|
-| 1 | `OC-0005` 재작성 · 새 시나리오 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| 1 | `OC-0005` 재작성 · 새 시나리오 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r761455471639--> |
 | 2 | [SR-55]<!--r788271081410--> 재작성 · [SR-60]<!--r482523573845--> 재작성 | 〃 |
 | 3 | `DD-DS-07`·`DD-DS-06`·`DD-TT-03` | 〃 |
-| 4 | 체계 `v8.118` — 자리별 형태 표 | [doc_rules Phase 140](../../Implementation/documentation_system/doc_rules/feature_task/phase_140.md) |
+| 4 | 체계 `v8.118` — 자리별 형태 표 | [doc_rules Phase 140](../../Implementation/documentation_system/doc_rules/feature_task/phase_140.md)<!--r431856848180--> |
 
 ## 5. 영향 범위 (연관 코드)
 

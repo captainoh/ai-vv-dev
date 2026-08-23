@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t208842608998
 ---
 
 ## Phase 09 — skill 이 생성기를 부르게 한다 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `doc-work` · `doc-verify` · `doc-place` |
-| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md) — **Phase D** |
+| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md)<!--r229491535179--> — **Phase D** |
 | **성격** | **3단에서만** — 생성기가 선 뒤라야 절차를 그것으로 바꿀 수 있다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

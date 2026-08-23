@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t958219834642
 ---
 
 ## Phase 124 — `§3` 계열을 V-model 순서로 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §3 계열 38개 절 · 진입점 대응표 · `v8.96` |
-| **계기** | 조율형 [`section3_renumber`](../../../../Works/section3_renumber/work_plan.md) B단 |
+| **계기** | 조율형 [`section3_renumber`](../../../../Works/section3_renumber/work_plan.md)<!--r112206451709--> B단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

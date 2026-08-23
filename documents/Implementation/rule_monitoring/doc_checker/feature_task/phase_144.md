@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t127769504676
 ---
 
 ## Phase 144 — `검사 D17`·`D18` 신설 (마커) 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · 전수 목록 3곳 |
-| **경위** | 조율형 [`marker_rollout`](../../../../Works/marker_rollout/work_plan.md) — **단계 C** |
+| **경위** | 조율형 [`marker_rollout`](../../../../Works/marker_rollout/work_plan.md)<!--r273973139951--> — **단계 C** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-01
 status: closed
+tag: t979960907254
 source:
   - documents/documentation_system.md
 ---

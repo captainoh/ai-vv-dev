@@ -3,12 +3,12 @@ type: decision
 id: ADR-0003
 updated: 2026-07-30
 status: accepted
+tag: t298886917933
 supersedes: []
 relates: [SR-01, SR-02, SR-03]
 ---
 
-# ADR-0003 · 단일 저장소 + 타입형 manifest 아키텍처 채택 [ADR-0003]<!--t298886917933-->
-
+# ADR-0003 · 단일 저장소 + 타입형 manifest 아키텍처 채택
 | 항목 | 내용 |
 |------|------|
 | **결정 시점** | 2026-06-13 (설계 rev.1) · **2026-06-14 rev.2**(Claude 플러그인 패키징 추가) |
@@ -84,14 +84,14 @@ relates: [SR-01, SR-02, SR-03]
 
 ## 결과
 
-- `manifest.yaml` 이 배포 선언의 정본이 된다 → [설계](../SDD/typed_manifest_design.md) §4 스키마
+- `manifest.yaml` 이 배포 선언의 정본이 된다 → [설계](../SDD/typed_manifest_design.md)<!--r993724034032--> §4 스키마
 - 배포 모드 6종이 생긴다 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none`
 - 후속 결정
-  - transform 의 자동 커밋 정책 → [ADR-0004](0004_external_review_response.md)
-  - Codex 에이전트 포맷 → [ADR-0005](0005_codex_agent_toml.md)
-  - 단일 경로 통합 시도와 기각 → [ADR-0006](0006_reject_shared_agents_path.md)
+  - transform 의 자동 커밋 정책 → [ADR-0004](0004_external_review_response.md)<!--r230222463273-->
+  - Codex 에이전트 포맷 → [ADR-0005](0005_codex_agent_toml.md)<!--r855065486632-->
+  - 단일 경로 통합 시도와 기각 → [ADR-0006](0006_reject_shared_agents_path.md)<!--r473770034705-->
 - **`boundary`는 요구 문서가 갖는다** — SDD §2.5(설정 파일 동기화 제외)·§2.6(외부 플러그인 비포함)은
-  **`boundary` 진술**이므로 [`SyRS §3`](../SyRS/SyRS.md) **SR-20[SR-20]<!--r974458169538--> · SR-25**[SR-25]<!--r850340688487--> 가 정본이다
+  **`boundary` 진술**이므로 [`SyRS §3`](../SyRS/SyRS.md)<!--r689615740742--> **SR-20[SR-20]<!--r974458169538--> · SR-25**[SR-25]<!--r850340688487--> 가 정본이다
 - **불변식은 자동 로드 파일이 갖는다** — SDD §2.2(글로벌 폴더 직접 편집 금지)는
   `ai_agent_skills/CLAUDE.md §1 불변식` 이 정본이다
 

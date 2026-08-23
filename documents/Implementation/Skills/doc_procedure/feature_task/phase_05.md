@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t514755208880
 ---
 
 ## Phase 5 — 신선도 절차를 「근거의 diff 를 먼저」로 ✅ (2026-08-14)
@@ -27,4 +28,4 @@ status: closed
 이 Phase 가 하는 일은 **지시의 «순서» 를 바꾸는 것**뿐이고, 그것이 가능한 대응의 전부다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/partial_freshness`](../../../../Works/partial_freshness/work_plan.md) Phase A.
+[`Works/partial_freshness`](../../../../Works/partial_freshness/work_plan.md)<!--r421564424393--> Phase A.

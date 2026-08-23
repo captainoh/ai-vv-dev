@@ -3,17 +3,17 @@ type: decision
 id: ADR-0004
 updated: 2026-07-30
 status: accepted
+tag: t230222463273
 supersedes: []
 relates: [SR-04, SR-10, SR-11]
 ---
 
-# ADR-0004 · 외부 설계 검토 7건에 대한 처리 결정 [ADR-0004]<!--t230222463273-->
-
+# ADR-0004 · 외부 설계 검토 7건에 대한 처리 결정
 | 항목 | 내용 |
 |------|------|
 | **결정 시점** | 2026-06-14 (설계 rev.4) |
 | **기록 시점** | 2026-07-30 — `sdd_decomposition` 1단계로 SDD §11 에서 옮겼다 |
-| **입력** | [manifest_design_review](../Analysis/manifest_design_review.md) — **제안 7건이 그쪽, 처리 결정이 이쪽**이다 |
+| **입력** | [manifest_design_review](../Analysis/manifest_design_review.md)<!--r846568812936--> — **제안 7건이 그쪽, 처리 결정이 이쪽**이다 |
 | **수명주기** | **박제** |
 
 > **이 문서와 `Analysis/manifest_design_review.md` 는 중복이 아니라 짝이다.**
@@ -24,8 +24,8 @@ relates: [SR-04, SR-10, SR-11]
 
 ## 맥락
 
-[ADR-0003](0003_single_repo_typed_manifest.md) 으로 아키텍처를 정한 뒤,
-설계에 대한 **외부 검토 7건**을 받았다([입력 문서](../Analysis/manifest_design_review.md) §2.1~2.7).
+[ADR-0003](0003_single_repo_typed_manifest.md)<!--r298886917933--> 으로 아키텍처를 정한 뒤,
+설계에 대한 **외부 검토 7건**을 받았다([manifest_design_review](../Analysis/manifest_design_review.md)<!--r846568812936--> §2.1~2.7).
 
 각 제안을 **채택할지 · 이미 해소됐는지** 판정해야 했다.
 
@@ -75,8 +75,8 @@ relates: [SR-04, SR-10, SR-11]
 - 배포 모드에 **`copy`** 가 추가된다 — junction 미지원/frontmatter 엄격 CLI용 fallback
 - transform 정책: **`generate_only: true`** · DO-NOT-EDIT 헤더 강제
 - **`local.config.yaml`** 이 장치별 오버라이드의 정본이 된다
-- 후속: Codex 포맷 정정 → [ADR-0005](0005_codex_agent_toml.md)
-- 설계 반영 위치는 [설계](../SDD/typed_manifest_design.md) §4 스키마 · §6 버전관리
+- 후속: Codex 포맷 정정 → [ADR-0005](0005_codex_agent_toml.md)<!--r855065486632-->
+- 설계 반영 위치는 [설계](../SDD/typed_manifest_design.md)<!--r993724034032--> §4 스키마 · §6 버전관리
 
 ---
 

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t152344895771
 ---
 
 # 2026-08-17 · v8.69 — 진입점은 `moc`, 짝 문서는 `template`
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.2.0<!--r227778700382--> · §4.2.2 · §4.2.4 · §5.2 · §3.14 · `templates.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -71,7 +72,7 @@ status: reviewed
 | C | 실물 셋 부착 | ⬜ |
 
 **순서를 뒤집으면 그 자리에서 `검사 F4` 다** — `v8.68` 이 같은 순서를 판정선이라 적었다.
-경위: [`Works/type_moc_template`](../../Works/type_moc_template/work_plan.md)
+경위: [`Works/type_moc_template`](../../Works/type_moc_template/work_plan.md)<!--r679324046182-->
 
 ## 용어 요약표
 

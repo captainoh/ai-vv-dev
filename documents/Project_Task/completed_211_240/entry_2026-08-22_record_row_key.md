@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t888008110287
 ---
 
 # 230차 — 기록 행에 추적 열쇠를 남겼다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`record_row_key`](../../Works/record_row_key/walkthrough.md) — 단계 A~C |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`record_row_key`](../../Works/record_row_key/walkthrough.md)<!--r736974105020--> — 단계 A~C |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

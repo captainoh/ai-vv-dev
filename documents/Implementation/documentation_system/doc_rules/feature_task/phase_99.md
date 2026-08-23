@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t850641425634
 ---
 
 ## Phase 99 — 진입점은 `moc`, 짝 문서는 `template` 🟢 (2026-08-17 · 체계 v8.69)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.2.0<!--r227778700382--> · §4.2.4 · §5.2 · §3.14 · `templates.md` |
-| **계기** | 조율형 [`type_moc_template`](../../../../Works/type_moc_template/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`type_moc_template`](../../../../Works/type_moc_template/work_plan.md)<!--r679324046182--> — **Phase A** |
 | **성격** | 규격이 먼저 선다 — 코드·실물은 2~3단이 받는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** — 상태 표시 전용

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-15
 status: closed
+tag: t836940419171
 ---
 
 # 코드↔문서 정합성 보수 — 계획

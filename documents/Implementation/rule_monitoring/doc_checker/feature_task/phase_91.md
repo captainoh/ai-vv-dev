@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t383699410019
 ---
 
 ## Phase 91 — 항목 파일을 검사가 본다 · `D7` 폐기 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — `VALID_TYPE` · `FILENAME_TYPES` · `project_task_files()` · `D7` |
-| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md)<!--r229491535179--> — **Phase B** |
 | **성격** | 🔴 **두 단으로 갈린다** — type 등재는 1단, `D7` 폐기는 **3단** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

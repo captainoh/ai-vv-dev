@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-16
 status: closed
+tag: t136670355312
 ---
 
 # v8.65 파급 보수 — 보고
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇 | 전수 정독이 찾은 부정합 **1~4급 15건**을 한 판으로 보수했다 |
 | 규모 | 16파일 313KB 정독 · 규칙 파일 8 · `templates` · skill 2 |
-| 계획서 | [`work_plan.md`](work_plan.md) · 진척 [`work_task.md`](work_task.md) |
+| 계획서 | [`work_plan.md`](work_plan.md)<!--r584807798586--> · 진척 [`work_task.md`](work_task.md)<!--r508358471222--> |
 | 결과 | V1~V4 통과 · `검사 E3` 0 · 경고 증가 0 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용

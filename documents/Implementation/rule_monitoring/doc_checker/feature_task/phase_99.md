@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t638818223060
 ---
 
 ## Phase 99 — `D5` 를 「경위」 행으로 · 검사 셋 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — `D5` 분기 · `W8` 대상 · **`D9` 신설** · `W13` 확장 |
-| **계기** | 조율형 [`completed_entry_checks`](../../../../Works/completed_entry_checks/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`completed_entry_checks`](../../../../Works/completed_entry_checks/work_plan.md)<!--r114496613023--> — **Phase B** |
 | **성격** | 🔴 **실물 이행이 끝난 «뒤에» 켠다** — 먼저 켜면 19건이 그 자리에서 붉어진다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

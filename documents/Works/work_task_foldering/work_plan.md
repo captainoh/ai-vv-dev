@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-09
 status: closed
+tag: t966584073201
 source:
   - documents/documentation_system/03_documents.md
   - scripts/check_docs.py
@@ -14,7 +15,7 @@ source:
 |------|------|
 | **목적** | `Implementation/` 의 `Work_Task.md` 가 누적으로 커진다 — **부피를 색인 밖으로** |
 | **변경 대상** | 체계 **§3.12.2** 확장 · 검사기 5곳 · `Work_Task` **14개** |
-| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md)<!--r262486515078--> · 결과는 [walkthrough](walkthrough.md)<!--r246601834884--> |
 | **상위** | **없다** — 문서 체계 정비다. 요구를 이행하지 않는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**

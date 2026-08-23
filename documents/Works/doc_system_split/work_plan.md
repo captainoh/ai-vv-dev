@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-05
 status: closed
+tag: t767254015810
 source:
   - documents/documentation_system.md
 ---
@@ -17,7 +18,7 @@ source:
 
 > [!NOTE]
 > **«설계 변경» 이다**([체계 §4.9]<!--r333758366061-->). 요구를 이행하는 것이 아니라 **규격 문서 자체를 고친다.**
-> 그래서 `상위` 가 아니라 **`변경 대상`** 을 적는다 — [`changelog_placement`](../changelog_placement/work_plan.md) 와 같은 성격이다.
+> 그래서 `상위` 가 아니라 **`변경 대상`** 을 적는다 — [`changelog_placement`](../changelog_placement/work_plan.md)<!--r142540867210--> 와 같은 성격이다.
 
 ---
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-09
 status: closed
+tag: t363338010473
 ---
 
 # 문서 체계를 설계·구현 층에 올린다 — 계획서
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **목적** | [SR-50]<!--r685513327852-->·[SR-52]<!--r565875248294--> 가 **짝 없는 요구**로 남아 있다. 설계와 구현 층을 세워 사슬을 잇는다 |
 | **변경 대상** | `System_Design/documentation_system_design.md`(신설) · `Implementation/documentation_system/`(신설) · `SyRS` |
-| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md)<!--r234997942493--> · 결과는 [walkthrough](walkthrough.md)<!--r118128910821--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

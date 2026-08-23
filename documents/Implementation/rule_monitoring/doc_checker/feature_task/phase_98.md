@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t908401791285
 ---
 
 ## Phase 98 — 완료 절을 «번호 없이도» 읽는다 🟢 (2026-08-17)

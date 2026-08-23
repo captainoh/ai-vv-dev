@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t414893972870
 ---
 
 # 2026-08-17 · v8.74 — 설계 항목 ID `DD-<약칭>-NN`
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.2.5<!--r619387331328--> · §4.1.1 · 짝 문서 · `check_docs.py` · `ADR-DS-0014` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -83,7 +84,7 @@ status: reviewed
 [DD-RM-01]<!--r711883871262-->~`07` 이 **전부 그 자리**였다. 처음 판을 켜자 **7건이 전건 오탐**으로 떴다.
 그래서 「설계 폴더 안인가」를 함께 본다.
 
-경위: [`design_item_ids`](../../Works/design_item_ids/walkthrough.md)
+경위: [`design_item_ids`](../../Works/design_item_ids/walkthrough.md)<!--r510868410407-->
 
 ## 용어 요약표
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t598669239247
 source:
   - documents/SDD/rule_monitoring_design.md
   - documents/documentation_system/README.md
@@ -16,14 +17,14 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` 감시 층](../../SDD/rule_monitoring_design.md) — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **상위** | [`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **진척** | [work_task.md](work_task.md)<!--r158006561814--> · 결과는 [walkthrough](walkthrough.md)<!--r958695121968--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서는 2026-08-18 에 옮겨 왔다.** 원래 자리는 `Implementation/rule_monitoring/feature_plan.md`
-> 였고, 그것은 **Feature 분할 때 위층에 남은 잔재**였다([조사](../../Analysis/unit_layer_necessity.md)).
+> 였고, 그것은 **Feature 분할 때 위층에 남은 잔재**였다([조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866-->).
 > **본문은 옮겨 온 원문이다** — 절 번호만 짝 문서 §3.7 양식에 맞췄다.
-> 경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md) Phase C
+> 경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> Phase C
 
 ---
 
@@ -33,15 +34,15 @@ source:
 |------|------|
 | **목적** | 규칙을 AI CLI 가 실제로 지키는지 **기계가 관찰**하게 한다 |
 | **동기** | 검사기는 **결과물의 상태**만 본다. *"그때 그 절차를 밟았는가"* 와 *"그 판단이 맞는가"* 는 **아무도 보지 않는다** |
-| **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md) — 2026-07-31 측정(박제) |
+| **트랙 B 근거** | [answer_format_readability](../../Analysis/answer_format_readability.md)<!--r480605756650--> — 2026-07-31 측정(박제) |
 
 **배경 · 설계 판단의 정본은 여기 없다.** 착수 시점(2026-07-31)의 진단은 2026-08-06(체계 `v8.22`)에 갈라 옮겼다.
 
 | 무엇 | 어디 |
 |---|---|
 | **그때의 진단과 판단**(범주 구분 · 대안 12건) | [ADR-0007](../../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> |
-| **지금 어떤 구조인가** | [`SDD`](../../SDD/rule_monitoring_design.md) §1·§2 |
-| **지금 무엇을 하지 않는가** | [`SDD`](../../SDD/rule_monitoring_design.md) §6 |
+| **지금 어떤 구조인가** | [`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> §1·§2 |
+| **지금 무엇을 하지 않는가** | [`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> §6 |
 
 ### 1.1 이 계획서의 출처
 
@@ -64,7 +65,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 | 조정 | 내용 |
 |---|---|
-| `H6` 폐기 | 2026-08-04 — [SR-33]<!--r875951831942--> 을 `H3` 발화에 흡수했다([`SDD`](../../SDD/rule_monitoring_design.md) §3.3) |
+| `H6` 폐기 | 2026-08-04 — [SR-33]<!--r875951831942--> 을 `H3` 발화에 흡수했다([`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.3) |
 | 감사 subagent 취소 | C 범주 위반 실측 **0건** |
 | 회귀 시험 추가 | 2026-08-04 — 착수 때는 없던 항목이다. **감시하는 기계가 감시받지 않는다**가 드러나 넓혔다 |
 
@@ -99,12 +100,12 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 | 옛 절 | 무엇 | 지금 자리 |
 |---|---|---|
-| §6.2 | 다중 문서 루트 · 검사 `R1` | [`doc_checker/`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md) §6.2 |
-| §6.3 | hook `H5` 등재 | [`hooks/`](../../Implementation/rule_monitoring/hooks/feature_plan.md) §6.3 |
-| §6.4 | [SR-34]<!--r548586679669--> 신선도 이식 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.4 |
-| §6.5 | `source:` 규격 · `MISSING` 12→0 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.5 |
-| §6.6 | 「거짓 신선」 사다리 3단 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md) §6.6 |
-| §6.7 | `H3` 되먹임 전환 | [`hooks/`](../../Implementation/rule_monitoring/hooks/feature_plan.md) §6.7 |
+| §6.2 | 다중 문서 루트 · 검사 `R1` | [`doc_checker/`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> §6.2 |
+| §6.3 | hook `H5` 등재 | [`hooks/`](../../Implementation/rule_monitoring/hooks/feature_plan.md)<!--r281039382772--> §6.3 |
+| §6.4 | [SR-34]<!--r548586679669--> 신선도 이식 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> §6.4 |
+| §6.5 | `source:` 규격 · `MISSING` 12→0 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> §6.5 |
+| §6.6 | 「거짓 신선」 사다리 3단 | [`relation_checkers/`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> §6.6 |
+| §6.7 | `H3` 되먹임 전환 | [`hooks/`](../../Implementation/rule_monitoring/hooks/feature_plan.md)<!--r281039382772--> §6.7 |
 
 > **절 번호를 새로 매기지 않았다** — 외부가 그 번호로 인용한다.
 > 각 Feature 계획서 안에서 **`§6.3` 그대로** 쓴다([체계 §3.15]<!--r684398677296--> 가 절을 옮길 때 쓰는 방식).
@@ -116,7 +117,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 **본문에 과거를 남기지 않는다**([체계 §3.5]<!--r942332757555-->) — 배너를 달아 두면 **«경고» 가 «면허» 가 된다.**
 판단이 바뀐 경위(`H6` 폐기 · subagent 취소 · `H3` 되먹임 전환)는
-[진척](work_task.md)과 [`SDD`](../../SDD/rule_monitoring_design.md) 가 갖는다.
+[work_task.md](work_task.md)<!--r158006561814-->과 [`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> 가 갖는다.
 
 ### 3.1 위험 다섯
 
@@ -126,7 +127,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 | 2 | **경보 피로** | [체계 §6]<!--r276227597986--> — *"체계가 자리 잡기 전 도구를 만들면 경보만 쌓인다"* | 알림형만. 건수가 아니라 **«고쳐진 비율»** 을 본다 |
 | 3 | **대리 지표 우회** | hook 은 흔적만 본다. `H3` 을 만족시키려 의미 없는 문서 한 줄을 쓸 수 있다 | `H3` 을 차단형으로 만들지 않는다. 내용은 subagent 가 본다 |
 | 4 | **CLI 간 준수 격차** | hook 은 **Claude 전용**이다 | 감수하되 명시한다. Codex·Antigravity 는 skill 층에 계속 의존 |
-| 5 | **plugin hook 스키마 미검증** | 근거가 [claude_structure](../../Reference/claude_structure.md) 「Plugin」 절의 **문서 실측**뿐이다 | 1단계에서 `/hooks` 로 **실물 확인**. 안 되면 `settings.local.json` 으로 후퇴 |
+| 5 | **plugin hook 스키마 미검증** | 근거가 [claude_structure](../../Reference/claude_structure.md)<!--r423836016114--> 「Plugin」 절의 **문서 실측**뿐이다 | 1단계에서 `/hooks` 로 **실물 확인**. 안 되면 `settings.local.json` 으로 후퇴 |
 
 ## 4. 영향 범위 (연관 코드)
 
@@ -136,10 +137,10 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 | `.claude-plugin/plugin.json` | hook 등록이 필요한지 확인 | **설치 전 `/hooks` 로 실물 스키마 확인** — 문서 근거만으로 단정하지 않는다 |
 | `agents/doc-auditor.md`(신설) | 전량 신설 | 3단계에서 |
 | `skills/doc-work/SKILL.md` §2 | 종료 절차에 subagent 호출 한 줄 | 3단계에서 |
-| `manifest.yaml` | hook·agent 등록 필요 여부 | [Guide/workflow §5.1](../../Guide/workflow.md) 이 정본 |
+| `manifest.yaml` | hook·agent 등록 필요 여부 | [Guide/workflow §5.1](../../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본 |
 | `install/sync_all.ps1` | **영향 없음(예상)** | plugin 은 directory 소스 라이브라 install 대상이 아니다 — 1단계에서 실검증 |
 | `documents/Reference/claude_structure.md` | hook 실측이 추가되면 갱신 | 4단계 이후 |
-| [`SDD`](../../SDD/rule_monitoring_design.md) **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
+| [`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
 | `skills/doc-verify/SKILL.md` | 절차에 「문서 루트를 전수로 돈다」 한 줄 | 9단계 |
 | `documents/Guide/verify.md` · `skills/doc-work/SKILL.md` | 검사 명령이 적혀 있으면 | 9단계에서 확인 |
 | **[체계 §1.2]<!--r730113140384-->** | **검사·수정 범위 정책**이 없다 — 판단 10 을 규격으로 올린다 | 9단계 |
@@ -164,7 +165,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 > 네 검사를 묶는 **진입점**이라 한 Feature 에 속하지 않는다 —
 > 각 검사기는 `doc_checker`·`relation_checkers`·`answer_checker` 가 나눠 갖는다.
 > **이 줄이 없어 무소속으로 오판할 뻔했다**(예정 32 조사) →
-> [`Analysis`](../../Analysis/works_to_feature_mapping.md) §4.
+> [`Analysis`](../../Analysis/works_to_feature_mapping.md)<!--r501519728295--> §4.
 
 ## 6. 되돌리기
 
@@ -181,7 +182,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 - **2026-08-18** — Unit 축에서 이 자리로 옮겼다. 절 번호를 짝 문서 §3.7 양식에 맞추고
   폐지된 「규모」 행(체계 v7.23)을 뺐다. 상대경로가 한 단계 얕아졌다.
-  경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md) Phase C
+  경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> Phase C
 
 ---
 

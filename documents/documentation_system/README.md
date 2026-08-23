@@ -2,6 +2,7 @@
 type: moc
 updated: 2026-08-19
 status: reviewed
+tag: t788597774391
 ---
 
 # 문서 관리 체계 (Documentation System) — 문서맵
@@ -9,7 +10,7 @@ status: reviewed
 > [!NOTE]
 > **정본이다.** 이 체계의 **규칙** 정본은 **이 폴더의 규칙 파일**이 갖는다(아래 §2).
 > 이 파일은 **진입점**이다 — 어느 규칙이 어느 파일에 있는지 알려 준다.
-> **작성예시는 짝 문서**에 있다 → [documentation_system/templates.md](templates.md)(체계 v7.12 분리).
+> **작성예시는 짝 문서**에 있다 → [documentation_system/templates.md](templates.md)<!--r822565670541-->(체계 v7.12 분리).
 > **확정일**: 2026-08-19(**이 문서 v8.102**) · **작성자**: Claude (Opus 5, 1M context)
 > **성격**: **여러 프로젝트에 공통으로 적용하는 규칙서**(가이드).
 > 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 **부록 A** 에 있다.
@@ -33,11 +34,11 @@ status: reviewed
 
 | 하려는 것 | 열 파일 |
 |---|---|
-| 문서를 **찾는다** | [`10_adoption.md`](10_adoption.md) 의 발췌만 |
-| 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`04_format.md`](04_format.md) |
-| **`Project_Task`·진척서** 를 고친다 | [`03b_non_chain.md`](03b_non_chain.md) §3.13·§3.14 **+ [`05_lifecycle.md`](05_lifecycle.md) §5.2** |
+| 문서를 **찾는다** | [`10_adoption.md`](10_adoption.md)<!--r151825951950--> 의 발췌만 |
+| 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`04_format.md`](04_format.md)<!--r667921356548--> |
+| **`Project_Task`·진척서** 를 고친다 | [`03b_non_chain.md`](03b_non_chain.md)<!--r150836452926--> §3.13·§3.14 **+ [`05_lifecycle.md`](05_lifecycle.md)<!--r427323050634--> §5.2** |
 | **왜 이 규칙인가**를 안다 | [`Decisions/`](Decisions/) |
-| **언제 무엇이 바뀌었나** | [`CHANGELOG.md`](CHANGELOG.md) |
+| **언제 무엇이 바뀌었나** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> |
 | **체계에 비추어 «판정한다»** | 규칙 파일 **전부**(아래) |
 | 이 체계 문서 «자체»를 **고친다** | 규칙 파일 **전부**(아래) |
 | **위 여섯에 없는 그 밖의 경우** | 규칙 파일 **전부** — **기본값이다** |
@@ -60,7 +61,7 @@ status: reviewed
 > 함께 할 것: 바꿀 절 번호를 **`grep` 으로 인용처 전수 조사**([체계 §7.2]<!--r738893163210--> (3)).
 >
 > **왜 기본값이 «전부» 인가 · 전부 읽기가 싸진 경위 · 갈래를 더하지 않고 기본값을 뒤집은 근거**
-> — [ADR-DS-0012](Decisions/ADR-DS-0012_three_strands_and_read_scope.md)
+> — [ADR-DS-0012](Decisions/ADR-DS-0012_three_strands_and_read_scope.md)<!--r729549787659-->
 
 ---
 
@@ -92,7 +93,7 @@ documents/
 
 > **변경이력은 색인과 본문으로 갈려 있다.** 색인은 자라고(누적), 각 로그는 그때의 사실(박제)이다.
 > [체계 §5.2]<!--r311804512308--> 는 이런 갈래를 **구역 단위로** 다루는데, 여기서는 그 경계가 **파일 경계와 같다.**
-> 절별 이력을 뽑는 법은 [`CHANGELOG.md`](CHANGELOG.md) 머리글이 갖는다.
+> 절별 이력을 뽑는 법은 [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 머리글이 갖는다.
 
 ### 절 → 파일 대응
 
@@ -100,23 +101,23 @@ documents/
 
 | 절 | 무엇을 정하나 | 파일 |
 |---|---|---|
-| §0 | 표기 규칙 · 기호 · 색 원 | [`00_notation.md`](00_notation.md) |
-| §1 | 적용 범위 · module 배치 · 작업공간 문서 | [`01_scope.md`](01_scope.md) |
-| §2 | 문서 지도(폴더 나무) | [`02_map.md`](02_map.md) |
-| §3 | 각 문서 상세 — **입구 표** | [`03_documents.md`](03_documents.md) |
-| §3.1 · §3.2 · §3.3 · §3.4 · §3.5 · §3.6 · §3.7 | **사슬 문서** — MRS 부터 시험까지 | [`03a_chain.md`](03a_chain.md) |
-| §3.8 · §3.9 · §3.10 · §3.11 · §3.12 · §3.13 · §3.14 · §3.15 | **사슬 밖** — 작업 · 상시 · task 3층 | [`03b_non_chain.md`](03b_non_chain.md) |
-| §3.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`03b_non_chain.md`](03b_non_chain.md) |
-| §3 짝 | 각 문서의 **작성예시** | [`templates.md`](templates.md) |
-| §4 | frontmatter · 서식 · 링크 | [`04_format.md`](04_format.md) |
-| §4.3 | **가리킴 — SSOT · Tag** | [`04b_reference.md`](04b_reference.md) |
-| §4.6 | **서식 검사 — 검사 코드 전수** | [`04a_checks.md`](04a_checks.md) |
-| §5 | 수명주기(갱신·누적·박제) | [`05_lifecycle.md`](05_lifecycle.md) |
-| §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`06_traceability.md`](06_traceability.md) |
-| §8 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md) |
+| §0 | 표기 규칙 · 기호 · 색 원 | [`00_notation.md`](00_notation.md)<!--r669081998312--> |
+| §1 | 적용 범위 · module 배치 · 작업공간 문서 | [`01_scope.md`](01_scope.md)<!--r885277681207--> |
+| §2 | 문서 지도(폴더 나무) | [`02_map.md`](02_map.md)<!--r420129203425--> |
+| §3 | 각 문서 상세 — **입구 표** | [`03_documents.md`](03_documents.md)<!--r660008067751--> |
+| §3.1 · §3.2 · §3.3 · §3.4 · §3.5 · §3.6 · §3.7 | **사슬 문서** — MRS 부터 시험까지 | [`03a_chain.md`](03a_chain.md)<!--r374333725022--> |
+| §3.8 · §3.9 · §3.10 · §3.11 · §3.12 · §3.13 · §3.14 · §3.15 | **사슬 밖** — 작업 · 상시 · task 3층 | [`03b_non_chain.md`](03b_non_chain.md)<!--r150836452926--> |
+| §3.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`03b_non_chain.md`](03b_non_chain.md)<!--r150836452926--> |
+| §3 짝 | 각 문서의 **작성예시** | [documentation_system/templates.md](templates.md)<!--r822565670541--> |
+| §4 | frontmatter · 서식 · 링크 | [`04_format.md`](04_format.md)<!--r667921356548--> |
+| §4.3 | **가리킴 — SSOT · Tag** | [`04b_reference.md`](04b_reference.md)<!--r804344619145--> |
+| §4.6 | **서식 검사 — 검사 코드 전수** | [`04a_checks.md`](04a_checks.md)<!--r480613817871--> |
+| §5 | 수명주기(갱신·누적·박제) | [`05_lifecycle.md`](05_lifecycle.md)<!--r427323050634--> |
+| §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`06_traceability.md`](06_traceability.md)<!--r999962706614--> |
+| §8 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md)<!--r806028383998--> |
 | §9 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](Decisions/ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> |
-| §10 · §11 | 도입 절차 · 자동 로드 발췌 | [`10_adoption.md`](10_adoption.md) |
-| 부록 A | 이 작업공간 적용 사례 | [`99_appendix_a.md`](99_appendix_a.md) |
+| §10 · §11 | 도입 절차 · 자동 로드 발췌 | [`10_adoption.md`](10_adoption.md)<!--r151825951950--> |
+| 부록 A | 이 작업공간 적용 사례 | [`99_appendix_a.md`](99_appendix_a.md)<!--r915552584563--> |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이므로 「공통형식」으로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다([체계 §4.7.1]<!--r674405830696-->).
@@ -132,19 +133,19 @@ documents/
 | **변경이력** | 언제 무엇이 바뀌었나 | 누적 | `CHANGELOG.md` |
 
 **절별 변경이력 파일은 만들지 않는다** — 근거(복제가 생긴다)와 검색법은
-[`CHANGELOG.md`](CHANGELOG.md) 머리글이 갖는다. 여기 옮겨 적지 않는다([체계 §4.3]<!--r578290112078--> SSOT).
+[`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 머리글이 갖는다. 여기 옮겨 적지 않는다([체계 §4.3]<!--r578290112078--> SSOT).
 
 > **왜 갈랐나 — 성장 속도가 다르다**
-> — [ADR-DS-0012](Decisions/ADR-DS-0012_three_strands_and_read_scope.md) §1
+> — [ADR-DS-0012](Decisions/ADR-DS-0012_three_strands_and_read_scope.md)<!--r729549787659--> §1
 >
-> 경위: [`Works/doc_system_split/`](../Works/doc_system_split/work_plan.md)
+> 경위: [`Works/doc_system_split/`](../Works/doc_system_split/work_plan.md)<!--r767254015810-->
 
 ---
 
 ## 변경이력
 
 **이 문서는 변경이력을 갖지 않는다.** 체계의 이력은 전부 한곳에 있다 —
-[`CHANGELOG.md`](CHANGELOG.md)(색인) · [`Changelog/`](Changelog/)(변경 하나 = 파일 하나).
+[`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984-->(색인) · [`Changelog/`](Changelog/)(변경 하나 = 파일 하나).
 
 - 진입점 자신의 판 번호도 그 색인이 갖는다 — **머리글의 `이 문서 vN` 은 색인의 최신 판과 같다.**
 - 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다(작업 원칙 [WP-21]<!--r476959438020-->).
@@ -153,7 +154,7 @@ documents/
 
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
-> 체계 전체의 용어 정본은 [용어 요약표](98_glossary.md) 다.
+> 체계 전체의 용어 정본은 [용어 요약표](98_glossary.md)<!--r702221710856--> 다.
 > 아래는 **이 파일에만** 나오는 말이다.
 
 | 용어 | 쉬운 설명 |

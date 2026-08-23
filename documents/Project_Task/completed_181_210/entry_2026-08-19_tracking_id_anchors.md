@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t499584744837
 ---
 
 # 206차 — 추적 ID 에 닻을 심고 작업 원칙을 `WP` 계열로 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/tracking_id_anchors/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/tracking_id_anchors/walkthrough.md)<!--r496938274283--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

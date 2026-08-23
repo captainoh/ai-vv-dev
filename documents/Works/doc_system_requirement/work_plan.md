@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-09
 status: closed
+tag: t973178915654
 ---
 
 # 문서 작성규칙을 요구 사슬에 올린다 — 계획서
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **목적** | 저장소의 가장 큰 산출물이 **`SyRS` 어디에도 없다.** 그 결손을 메운다 |
 | **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) §0·§1·§3·§5 · 저장소 루트 `README.md` |
-| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md)<!--r316175510814--> · 결과는 [walkthrough](walkthrough.md)<!--r582142031823--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 

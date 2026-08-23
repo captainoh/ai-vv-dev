@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t413760082925
 ---
 
 ## Phase 50 — 경고 기준선 · 「늘어난 것만」 본다 ✅ (2026-08-06)

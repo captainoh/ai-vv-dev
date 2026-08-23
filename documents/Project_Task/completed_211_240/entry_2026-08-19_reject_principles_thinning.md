@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t521752878721
 ---
 
 # 215차 — 작업 원칙 축약을 기각했다 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [ADR-0016](../../Decisions/0016_reject_working_principles_thinning.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [ADR-0016](../../Decisions/0016_reject_working_principles_thinning.md)<!--r417839265520--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

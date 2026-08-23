@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t516577897042
 ---
 
 ## Phase 1 — 판정 축을 체계에 맞췄다 ✅ (2026-08-09 · 예정 26)
@@ -22,5 +23,5 @@ status: closed
 2026-08-09 에 조사 하나에 `Works/` 폴더를 만든 것은 **규칙이 없어서가 아니라 안 불러서**다.
 그 자리가 [SR-41]<!--r659844952337-->(환기의 이행)이 겨냥하는 것이다.
 
-**짝 규칙** — [`relation_checkers`](../../../rule_monitoring/relation_checkers/feature_task.md) Phase 28 이
+**짝 규칙** — [`relation_checkers`](../../../rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> Phase 28 이
 이 어긋남을 앞으로 짚는다. 이번 수정이 그 규칙의 **첫 실전 검증**이었다.

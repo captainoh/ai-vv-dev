@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t372497704151
 ---
 
 ## Phase 86 — `Unit_Task` 를 검사가 본다 · 검사 `D7` 신설 ✅ (2026-08-15)

@@ -109,6 +109,24 @@ def find_targets(root: Path, only: str | None = None) -> list[Path]:
             if any((d / pd).is_dir() and (d / ix).is_file() for pd, ix in PHASE_PAIRS)]
 
 
+FM_TAG = re.compile(r"^tag: (t\d{12,})$", re.M)
+
+
+def _key_of(f: Path) -> str:
+    """그 Phase 파일의 «파일 닻» — 없으면 빈 문자열 (체계 §4.3.1 · ADR-DS-0021).
+
+    🔴 생성기가 «규격에 맞는» 링크를 내야 한다. 열쇠 없이 내면
+       `gen_tags --convert-links` 가 뒤에서 붙이고, 그러면 두 생성기가
+       같은 자리를 다투어 색인이 영영 「어긋난다」로 뜬다(2026-08-23 실측).
+    """
+    raw = f.read_bytes().decode("utf-8")
+    if not raw.startswith("---\n"):
+        return ""
+    end = raw.find("\n---\n", 3)
+    m = FM_TAG.search(raw[:end + 1]) if end > 0 else None
+    return f"<!--r{m.group(1)[1:]}-->" if m else ""
+
+
 def build(doc: Path) -> str:
     rows = []
     pdir = pair_of(doc)[0]
@@ -118,11 +136,11 @@ def build(doc: Path) -> str:
             print(f"  (skip) 파일명 형식을 못 읽음: {f.name}", file=sys.stderr)
             continue
         num, title, status = got
-        rows.append((num, title, MARK.get(status, FALLBACK), f.name))
+        rows.append((num, title, MARK.get(status, FALLBACK), f.name, _key_of(f)))
     rows.sort()                      # Phase 번호 오름차순 — 시간 순서다
     out = [TABLE_HEAD]
-    for num, title, mark, name in rows:
-        out.append(f"| {num} | [{plain_title(title)}]({pdir}/{name}) | {mark} |\n")
+    for num, title, mark, name, key in rows:
+        out.append(f"| {num} | [{plain_title(title)}]({pdir}/{name}){key} | {mark} |\n")
     return "".join(out)
 
 

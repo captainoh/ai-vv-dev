@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t218628221406
 ---
 
 # 스킬 층 설계를 실물로 채운다 — 계획
@@ -74,12 +75,12 @@ status: closed
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
 | 0 | 착수 3종 · 등록 | 여기 |
-| A | 실측 스냅샷 | [`Analysis`](../../Analysis/skill_layer_survey.md) |
+| A | 실측 스냅샷 | [`Analysis`](../../Analysis/skill_layer_survey.md)<!--r409616123056--> |
 | B | SDD 기술 | 여기 |
 | C | `SyRS` | 여기 |
-| D1 | 결함 7건 | [`doc_procedure` Phase 06](../../Implementation/Skills/doc_procedure/feature_task/phase_06.md) |
-| D2 | 구조·경계 | [`repo_ops` Phase 02](../../Implementation/Skills/repo_ops/feature_task/phase_02.md) |
-| D3 | 골격 → 실물 | [`pandoc_slide` Phase 01](../../Implementation/Skills/pandoc_slide/feature_task/phase_01.md) |
+| D1 | 결함 7건 | [`doc_procedure` Phase 06](../../Implementation/Skills/doc_procedure/feature_task/phase_06.md)<!--r955806639440--> |
+| D2 | 구조·경계 | [`repo_ops` Phase 02](../../Implementation/Skills/repo_ops/feature_task/phase_02.md)<!--r788023521099--> |
+| D3 | 골격 → 실물 | [`pandoc_slide` Phase 01](../../Implementation/Skills/pandoc_slide/feature_task/phase_01.md)<!--r204938216333--> |
 | E | SDD 규정 | 여기 |
 | F | 마감 | 여기 |
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t664693154897
 ---
 
 ## Phase 69 — 검사 `D6` · 닫힌 예정 번호를 가리키는가 ✅ (2026-08-14 · 체계 v8.44)
@@ -25,4 +26,4 @@ status: closed
 **그 자리에서** 3건을 냈다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/work_plan.md) Phase A.
+[`Works/queue_reference_integrity`](../../../../Works/queue_reference_integrity/work_plan.md)<!--r475919976478--> Phase A.

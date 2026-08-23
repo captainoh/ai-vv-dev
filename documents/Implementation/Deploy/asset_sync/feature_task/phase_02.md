@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t607908824667
 ---
 
 ## Phase 02 — 설계 항목을 가리킨다 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 이 Feature 의 계획서 frontmatter — `implements: [DD-TM-01]` |
-| **계기** | 조율형 [`deploy_chain`](../../../../Works/deploy_chain/work_plan.md) |
+| **계기** | 조율형 [`deploy_chain`](../../../../Works/deploy_chain/work_plan.md)<!--r813886507332--> |
 | **성격** | 설계에 ID 가 붙은 **뒤에** 한다 — 순서를 뒤집으면 `검사 D11` 이 운다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

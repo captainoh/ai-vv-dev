@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-15
 status: closed
+tag: t968976653670
 ---
 
 # 답변 로그를 켜고 시험 없는 요구를 메운다 — 계획

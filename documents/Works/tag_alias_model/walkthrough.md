@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-21
 status: closed
+tag: t906416054643
 ---
 
 # 결과 보고 — Tag 별명 모델 개편
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **작업** | 접두 폐지 · 추적 ID 열쇠 제거 · 파일 참조를 Tag 로 |
 | **결과** | 표기 **3,074건** 이전 · 규격 **5판**(`v8.103`~`v8.107`) · 시험 **510건** 통과 |
-| **계획** | [work_plan](work_plan.md) · [work_task](work_task.md) |
+| **계획** | [work_plan](work_plan.md)<!--r466326868214--> · [work_task](work_task.md)<!--r647190278971--> |
 
 > **이 문서가 쓰는 기호**(체계 §0.2): 🟢 **끝남·통과**
 
@@ -32,7 +33,7 @@ status: closed
 |---|---|
 | 운용 | `OC-0005` 확장 · `OC-0006`·`OC-0007` 신설 |
 | 요구 | `SR-54` **철회** · `SR-53` 확장 · `SR-55`~`SR-60` 신설 |
-| 설계 | `DD-DS-05` **철회** · [`tag_tool_design`](../../SDD/tag_tool_design.md) 신설(`DD-TT-01`~`06`) |
+| 설계 | `DD-DS-05` **철회** · [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> 신설(`DD-TT-01`~`06`) |
 | 결정 | `ADR-DS-0020` · `ADR-0017` |
 | 규격 | 체계 `v8.103`~`v8.107` |
 | 구조 | `documentation_system` Unit 화 · `tag_tool` Unit 신설 |
@@ -100,7 +101,7 @@ Phase 6 에서 `gen-tags-to-design` 규칙을 만들었고, **Phase 7 에서 그
 | **92** | 옛 자동 부착이 남긴 자국 **63건** |
 | **93** | `SR-60` 이행 — 소스 파일의 Tag 갱신 |
 
-`--auto-anchor`(원문에 닻 심기)도 만들지 않았다 — [설계 §7](../../SDD/tag_tool_design.md) 이 갖는다.
+`--auto-anchor`(원문에 닻 심기)도 만들지 않았다 — [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> §7 이 갖는다.
 
 ## 변경이력
 

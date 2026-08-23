@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-08-09
 status: closed
+tag: t439103977117
 ---
 
 # 보고서 — 치환 도구의 `write_text()` 걷어내기
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
+| **진입점** | [계획서](work_plan.md)<!--r742582110058--> · 진척은 [`work_task`](work_task.md)<!--r882243522054--> |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | 코드 3곳 수정 · 회귀 시험 **4종** 신설 · 기준선 CRLF → **LF** 확인 |
 
@@ -85,7 +86,7 @@ status: closed
 ## 4. 교훈
 
 **대응을 적는 것과 이행하는 것은 갈린다.**
-처방은 2026-08-06 에 [foldered_doc_spec walkthrough §1.3](../foldered_doc_spec/walkthrough.md) 에
+처방은 2026-08-06 에 [foldered_doc_spec walkthrough §1.3](../foldered_doc_spec/walkthrough.md)<!--r934678701839--> §1.3 에
 정확히 적혔다 — *"치환은 `write_bytes()` 로 하거나 `open(..., newline="")` 을 쓴다."*
 그런데 넷 중 한 곳만 고쳐졌고 나머지 셋은 사흘을 넘겼다.
 

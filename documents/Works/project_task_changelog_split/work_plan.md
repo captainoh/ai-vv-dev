@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-08
 status: closed
+tag: t860660422907
 ---
 
 # `Project_Task` 변경이력 분리 — 계획서
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **목적** | 죽은 구역을 걷어낸다 — 이 문서는 **과거가 두 층**이고 아래층이 방치됐다 |
 | **변경 대상** | [`Project_Task`](../../Project_Task.md) |
-| **진입점** | 진척은 [`work_task`](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진입점** | 진척은 [`work_task`](work_task.md)<!--r396258184707--> · 결과는 [walkthrough](walkthrough.md)<!--r612103750557--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **살아 있음** · ⬜ **멈춤**
 
@@ -99,7 +100,7 @@ status: closed
 | 예정 16 | **되살리지 않았다** — 대상 셋 전수 확인 |
 | 부수 | `E3` **19건**을 81차에서 소급 보수했다 |
 
-**계획과 달랐던 것은 [walkthrough §2](walkthrough.md) 가 갖는다** —
+**계획과 달랐던 것은 [walkthrough](walkthrough.md)<!--r612103750557--> §2 가 갖는다** —
 81차의 깨진 링크가 이번 검사에서 드러났고, 원인은 **내 요약 필터**였다.
 
 ---

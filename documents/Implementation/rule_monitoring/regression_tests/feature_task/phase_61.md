@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t224658797729
 ---
 
 ## Phase 61 — 분할 형태를 굳혔다 ✅ (2026-08-09 · 체계 v8.38)
@@ -12,4 +13,4 @@ status: closed
 - [x] 🔴 **분할 «전» 에 굳혔다** — 71개를 만든 뒤에 시험을 쓰면
   **잘못 만든 것을 기준으로 굳히게 된다**
 
-경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md) Phase B
+경위: [`Works/work_task_foldering/`](../../../../Works/work_task_foldering/work_plan.md)<!--r966584073201--> Phase B

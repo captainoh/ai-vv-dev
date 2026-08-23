@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-08
 status: closed
+tag: t946237095880
 ---
 
 # `Project_Task.md` cap 초과 분할 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r432943685717--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r775007572991--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
@@ -22,13 +23,13 @@ status: closed
 | # | 단계 | 상태 |
 |:-:|---|:--|
 | 0 | 체계 규칙 파일 읽기(`Changelog/`·`Decisions/` 제외) | 🟢 완료 — 고칠 곳 8자리 확인 |
-| 1 | `project_task_files` 헬퍼 신설 · `W8`·`W4`·`_completed_zone` 전환 | 🟢 [Phase 57](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| 1 | `project_task_files` 헬퍼 신설 · `W8`·`W4`·`_completed_zone` 전환 | 🟢 [Phase 57](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | 2 | 회귀 시험 + 뮤테이션 추가 | 🟢 시험 163 · 뮤테이션 16 |
 | 3 | 완료 구역을 차수 구간으로 분할 · 색인 신설 | 🟢 4개 · 항목 129 · 유실 0 |
 | 4 | 진입점 §3 을 색인 표로 교체 | 🟢 **71.6k → 29.2k** |
 | 5 | `SDD` 4자리 정합화 · **체계 8자리**(v8.28) | 🟢 §3.12.2 신설 · 변경 로그 |
 | 6 | 검증 — 크기 · 4단 검사 · 낱말 빈도 · 잔여 참조 | 🟢 **완료** |
-| 7 | 보고서 작성 | 🟢 [walkthrough](walkthrough.md) |
+| 7 | 보고서 작성 | 🟢 [walkthrough.md](walkthrough.md)<!--r775007572991--> |
 
 ---
 

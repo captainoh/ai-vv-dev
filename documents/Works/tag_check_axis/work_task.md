@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-21
 status: closed
+tag: t540932097869
 ---
 
 # 진척 — `검사 D15` 의 축을 촘촘히 한다
@@ -9,9 +10,9 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **전 단계 완료**(2026-08-21) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r605033121064--> |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan](work_plan.md) · 조율표는 그 §5 |
+| **계획** | [work_plan](work_plan.md)<!--r938464280657--> · 조율표는 그 §5 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **완료** · 🟡 **진행 중** · ⬜ **아직**
 
@@ -46,7 +47,7 @@ status: closed
 **공통으로** 걸린다 — 각각에 적으면 한쪽만 고쳐져 갈라진다.
 [SR-61]<!--r805214130710--> 이 [SR-55]<!--r788271081410--> 에서 「어느 범위에서 하나인가」를 떼어낸 것과 같은 축이다.
 
-**신선도 `STALE` 하나를 «일부러» 남겼다** — [`SDD_Top`](../../SDD/SDD_Top.md) 의 요구 대응 표에
+**신선도 `STALE` 하나를 «일부러» 남겼다** — [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> 의 요구 대응 표에
 `SR-64`·`SR-65` 를 아직 안 넣었다. **그 요구를 어느 설계가 받는지가 `P4` 에서 정해지므로**,
 지금 채우면 `P4` 결과와 갈라진다. 기준선도 함께 미룬다 — 지금 갱신하면 «거짓 신선» 이다.
 
@@ -68,8 +69,8 @@ status: closed
 ### 사슬 잇기
 
 - [x] 진입점 요구 대응 표에 [SR-64]<!--r640388215771-->·[SR-65]<!--r285730419664--> 두 줄
-- [x] [`SDD_Top`](../../SDD/SDD_Top.md) 매핑 — [SR-62]<!--r382116142892--> 도 빠져 있어 함께 넣었다
-- [x] [`tag_tool_design`](../../SDD/tag_tool_design.md) 의 포인터 정정 — `04_relation` → `SDD §13`
+- [x] [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> 매핑 — [SR-62]<!--r382116142892--> 도 빠져 있어 함께 넣었다
+- [x] [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> 의 포인터 정정 — `04_relation` → `SDD §13`
 - [x] `04a_checks` 의 `D15` 행 설명을 새 구성으로
 
 ### 사전 — 「문서명 채우기」는 **하지 않기로 했다**
@@ -79,7 +80,7 @@ status: closed
 자동 별명이 필요 없으므로 문서명도 필요 없다.
 
 **채웠으면 오히려 나빴다** — 표지 사전에 맞추면 문서명이 `SDD` 가 되고,
-[`typed_manifest_design`](../../SDD/typed_manifest_design.md) 도 `§13` 을 가져
+[`typed_manifest_design`](../../SDD/typed_manifest_design.md)<!--r993724034032--> 도 `§13` 을 가져
 **`SDD §13.7` 이 두 문서에서 겹친다**.
 
 ### 대신 나온 것 — 빈 `auto` 칸 15개
@@ -114,7 +115,7 @@ status: closed
 **사용자 지시로 `P2`~`P4` 보다 먼저 했다.** `ADR-0015` 판정과 무관하게 필요한 일이고,
 **갈래 (a)의 선결 조건**이기도 하다 — 안 고치고 축을 열면 첫 실행에서 그 축이 죽는다.
 
-세부는 [Phase 132](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md) 가 갖는다.
+세부는 [Phase 132](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md)<!--r730759600606--> 가 갖는다.
 
 ## P6 — 코드: 판정 범위 🟢 (2026-08-21)
 
@@ -129,10 +130,10 @@ status: closed
 **설계를 코드가 다듬었다** — `13.3` 이 *"닻이 사는 모든 자리"* 라고만 적었는데,
 「한 자리는 한 번만」과 「관계 판정은 주 축만」 둘을 여기서 더했다.
 
-세부는 [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md) 이 갖는다.
+세부는 [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md)<!--r979457701285--> 이 갖는다.
 
 **신선도 11건을 근거별로 판정했다** — 근거는 `check_docs.py` 와 `tests/` 둘뿐이다.
-**한 곳을 고쳤다**: [`02_overview`](../../SDD/rule_monitoring/02_overview.md) 가
+**한 곳을 고쳤다**: [`02_overview`](../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> 가
 *"판정이 둘이다"* 로 적고 있었다 — 이제 일곱이고 범위도 축에 매이지 않는다.
 🔴 **곁들여 찾은 것** — 그 파일에서 `D13` 의 설명 두 줄이 **`D15` 밑에 붙어 있었다.**
 같은 줄에서 제자리로 옮겼다.
@@ -151,11 +152,11 @@ status: closed
 🔴 **[SR-65]<!--r285730419664--> 의 문구는 처음부터 «거둘 수 없는» 이었다** — 읽고도 넓게 구현했다.
 시험이 그것을 되돌려 줬다.
 
-세부는 [Phase 134](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_134.md) 가 갖는다.
+세부는 [Phase 134](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_134.md)<!--r689403705917--> 가 갖는다.
 
 **신선도 11건 판정** — 근거는 `check_docs.py` 와 `tests/` 둘뿐이다.
 `10_tag_integrity` 는 이 단계에서 함께 고쳤고, 나머지 열은 **해소 판정을 서술하지 않아**
-고칠 것이 없다([`02_overview`](../../SDD/rule_monitoring/02_overview.md) 의 요약은 `P6` 에서 이미 맞췄다).
+고칠 것이 없다([`02_overview`](../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> 의 요약은 `P6` 에서 이미 맞췄다).
 
 ## P8 — 회귀·검사 🟢 (2026-08-21)
 
@@ -183,15 +184,15 @@ status: closed
 **이행표에 줄을 넣은 것만으로는 부족하다** — 그 표는 «그 설계가 받은 요구» 만 배정한다.
 
 **신선도 3건 판정** — 근거는 `rule_monitoring_design` 하나다.
-[`SDD_Top`](../../SDD/SDD_Top.md) 은 `P4` 에서 이미 맞췄고,
+[`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> 은 `P4` 에서 이미 맞췄고,
 `regression_tests`([DD-RM-08]<!--r640768083103--> 이행)와 `spec_layer` 는 **대역이 다르다** — 고칠 것 없음.
 
 ## P10 — 마감 🟢 (2026-08-21)
 
-- [x] [walkthrough](walkthrough.md) 작성 — **계획대로 되지 않은 것** 넷
+- [x] [walkthrough](walkthrough.md)<!--r605033121064--> 작성 — **계획대로 되지 않은 것** 넷
 - [x] 계획서·진척 `closed` · `Project_Task` §3 이동(**221차**)
 - [x] `예정 95` 줄 삭제 · 밖에서 그 번호를 가리키는 곳 **셋** 확인
-      — [Phase 131](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_131.md) 의 **지시형** 하나만 고쳤다(어디로 갔는지 링크).
+      — [Phase 131](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_131.md)<!--r971265537061--> 의 **지시형** 하나만 고쳤다(어디로 갔는지 링크).
       나머지 둘은 역사 서술이라 그대로 둔다
 
 ---
@@ -204,4 +205,4 @@ status: closed
 
 ## 📖 용어 요약표
 
-**정본은 [계획서](work_plan.md) 의 표다.** 여기서 새로 쓰는 낱말은 없다.
+**정본은 [work_plan](work_plan.md)<!--r938464280657--> 의 표다.** 여기서 새로 쓰는 낱말은 없다.

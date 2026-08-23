@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t404093083190
 ---
 
 ## Phase 141 — 사슬 문서가 대기열을 가리키지 않게 했다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 03_documents.md §3.0.1 신설 — [체계 §3.0]<!--r562054827430--> 바로 뒤 |
-| **경위** | 조율형 [`chain_docs_no_queue_pointers`](../../../../Works/chain_docs_no_queue_pointers/work_plan.md) — **단계 A** |
+| **경위** | 조율형 [`chain_docs_no_queue_pointers`](../../../../Works/chain_docs_no_queue_pointers/work_plan.md)<!--r168734909517--> — **단계 A** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

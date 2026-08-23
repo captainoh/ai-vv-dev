@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-05
 status: closed
+tag: t873044251447
 ---
 
 # 체계 문서 3분할 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r767254015810--> |
+| **진척** | [work_task.md](work_task.md)<!--r752824551674--> |
 | **결과** | 진입점 1 + 규칙 파일 9 + `Decisions/` 4 + `CHANGELOG` 1 · **내용 유실 0** |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -128,7 +129,7 @@ ADR 3건의 본문은 **원본 문장 그대로**다. 요약하면 사본이 생
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 중요한 곳** · 🟢 **해소됨** · ⬜ **안 한 것**
-> 체계 공통 용어는 [용어 요약표](../../documentation_system/98_glossary.md) 가 정본이다.
+> 체계 공통 용어는 [용어 요약표](../../documentation_system/98_glossary.md)<!--r702221710856--> 가 정본이다.
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

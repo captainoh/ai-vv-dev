@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t385778921938
 source:
   - documents/documentation_system/04_format.md
   - documents/SDD/rule_monitoring_design.md
@@ -59,9 +60,9 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> — 형태를 정한다 | [`Decisions/`](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md) |
-| B | 규격 — [체계 §4.2.5]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
-| C | 검사 — 계열 확장 · 존재 · 유일성 · 시험 | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md) |
+| A | [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> — 형태를 정한다 | [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> |
+| B | 규격 — [체계 §4.2.5]<!--r619387331328--> · §4.1.1 | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md)<!--r260962832365--> |
+| C | 검사 — 계열 확장 · 존재 · 유일성 · 시험 | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md)<!--r592708735084--> |
 | D | 실물 14건 | **여기**(이 폴더) |
 
 ## 5. 순서 — 🔴 코드를 «두 번» 나눠 넣는다

@@ -2,19 +2,20 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t163928225549
 ---
 
 # 226차 — 열쇠를 못 붙이는 자리에 제외 표시를 붙였다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`tag_skip_marking`](../../Works/tag_skip_marking/walkthrough.md) — 단계 A~C |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`tag_skip_marking`](../../Works/tag_skip_marking/walkthrough.md)<!--r723841559817--> — 단계 A~C |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
 
-**[225차](entry_2026-08-22_tag_link_residue.md) 가 남긴 28건이 조용한 이유는
+**[225차](entry_2026-08-22_tag_link_residue.md)<!--r834339821556--> 가 남긴 28건이 조용한 이유는
 「그 표기가 정당해서」가 아니라 「그 파일을 안 봐서」였다.**
 
 같은 표기를 갱신형 문서에 쓰면 걸리고, 고칠 방법이 없다 —

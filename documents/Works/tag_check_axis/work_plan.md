@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-21
 status: closed
+tag: t938464280657
 ---
 
 # `검사 D15` 의 축을 촘촘히 한다 — 계획
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD §13`]<!--r484801294454--> · `scripts/check_docs.py` · `check_all.py` · [`tag_tool_design`](../../SDD/tag_tool_design.md) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r540932097869--> · 결과는 [walkthrough](walkthrough.md)<!--r605033121064--> |
 | **성격** | **조율형이다**([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이라 §5 조율표가 나눈다 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -102,7 +103,7 @@ status: closed
 
 | 무엇 | 왜 |
 |---|---|
-| `profiles/` 에 **문서 서식 축** 전체를 열기 | [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md) 가 기각했고 [ADR-0019](../../Decisions/0019_widen_d15_not_the_axis.md)<!--r604719238551--> 가 유지했다 |
+| `profiles/` 에 **문서 서식 축** 전체를 열기 | [ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686--> 가 기각했고 [ADR-0019](../../Decisions/0019_widen_d15_not_the_axis.md)<!--r604719238551--> 가 유지했다 |
 | 검사를 골라 켜는 일반 인자 | `예정 81` — 요구가 한 곳뿐이다 |
 | `04_relation` 에 `D15` 를 옮기기 | 자리는 `SDD §13` 이 맞다 — **포인터를 고친다** |
 
@@ -123,14 +124,14 @@ status: closed
 |:--:|---|---|
 | **P1** | 재측정 — 심은 결함 넷 · 순서 실험 · 오탐 33건 | 이 문서 §1 🟢 |
 | **P2** | `ADR-0015` 판정 🟢 | [ADR-0019](../../Decisions/0019_widen_d15_not_the_axis.md)<!--r604719238551--> |
-| **P3** | 요구 판정 🟢 — [SR-64]<!--r640388215771-->·[SR-65]<!--r285730419664--> 신설 | [`SyRS`](../../SyRS/SyRS.md) |
+| **P3** | 요구 판정 🟢 — [SR-64]<!--r640388215771-->·[SR-65]<!--r285730419664--> 신설 | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> |
 | **P4** | `SDD §13` 전면 보강 · 포인터 정정 · **사전 문서명** · 코드 대조 | [DD-RM-11]<!--r484801294454--> |
 | **P4b** | **사용자 검증** | — |
-| **P5** | 코드 — 자기 중복 제거 · 수집 순서 🟢 | [Phase 132](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md) |
-| **P6** | 코드 — `D15` 판정 범위 🟢 | [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md) |
-| **P7** | 코드 — 닻을 거둘 자리가 없을 때 🟢 | [Phase 134](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_134.md) |
+| **P5** | 코드 — 자기 중복 제거 · 수집 순서 🟢 | [Phase 132](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md)<!--r730759600606--> |
+| **P6** | 코드 — `D15` 판정 범위 🟢 | [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md)<!--r979457701285--> |
+| **P7** | 코드 — 닻을 거둘 자리가 없을 때 🟢 | [Phase 134](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_134.md)<!--r689403705917--> |
 | **P8** | 회귀 · `check_all` 10축 · 심은 결함 제거 확인 🟢 | — |
-| **P9** | 접점 시험 등재 판정 🟢 — [IT-26]<!--r471029358614--> | [`Integration_Test`](../../Integration_Test/Integration_Test.md) |
+| **P9** | 접점 시험 등재 판정 🟢 — [IT-26]<!--r471029358614--> | [`Integration_Test`](../../Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **P10** | walkthrough · `Project_Task` §3 | — |
 
 ### 5.1 `P4` 가 낼 문서의 모양

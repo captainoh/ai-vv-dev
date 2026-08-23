@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t928735053965
 ---
 
 ## Phase 110 — 이름 사전이 여럿일 수 있다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD` `DD-DS-04`(신설) · `SDD_Top` §2 · 체계 §4.3.2 (`v8.83`) |
-| **계기** | 조율형 [`tag_dictionary_scope`](../../../../Works/tag_dictionary_scope/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`tag_dictionary_scope`](../../../../Works/tag_dictionary_scope/work_plan.md)<!--r171210506247--> — **Phase B** |
 
 - [x] `documentation_system_design.md` 에 **[DD-DS-04]<!--r422655843319-->** 절 — 배치·범위·상대경로·자족의 한계
 - [x] `SDD_Top` §2 대응표에 **[SR-53]<!--r500305489772-->**

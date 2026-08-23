@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t969567190616
 ---
 
 ## Phase 94 — `검사 W12` 등재 · 진입점 색인 한 줄 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.6 표(`04a_checks.md`) · §3.13.2 · `doc-work` · `doc-verify` |
-| **계기** | 조율형 [`completed_section_rollover`](../../../../Works/completed_section_rollover/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`completed_section_rollover`](../../../../Works/completed_section_rollover/work_plan.md)<!--r198435804101--> — **Phase B** |
 | **성격** | 새 검사 코드는 **세 목록에 함께** 들어가야 한다(`검사 D3`) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

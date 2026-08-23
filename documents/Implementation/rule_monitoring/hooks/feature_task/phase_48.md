@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t537795740067
 ---
 
 ## Phase 48 — [SR-40]<!--r260158705239--> 실전 확인 ✅ (2026-08-06)

@@ -2,15 +2,16 @@
 type: walkthrough
 updated: 2026-08-06
 status: closed
+tag: t261522482137
 ---
 
 # Unit 계획서 좁히기 — 완료 보고
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
-| **선행** | [Feature 분할](../rule_monitoring_feature_split/walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r361311148298--> |
+| **진척** | [work_task.md](work_task.md)<!--r206765507259--> |
+| **선행** | [Feature 분할](../rule_monitoring_feature_split/walkthrough.md)<!--r679945860448--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t980470566635
 ---
 
 ## Phase 20 — 펜스 판정을 `check_docs` 에서 가져온다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `_live_text()` |
-| **경위** | 조율형 [`fence_mask_unification`](../../../../Works/fence_mask_unification/work_plan.md) — **단계 A-2** |
+| **경위** | 조율형 [`fence_mask_unification`](../../../../Works/fence_mask_unification/work_plan.md)<!--r915822857416--> — **단계 A-2** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
@@ -25,7 +26,7 @@ status: closed
 - [x] 자체 토글을 걷고 `check_docs.fence_mask` 를 import
 - [x] 「줄 수 유지」 성질은 그대로 — 마스크가 참인 줄만 빈 문자열이 된다
 
-**선례를 따랐다** — `RECORD_ROW` 를 이미 저쪽에서 가져오고 있었다([Phase 19](phase_19.md)).
+**선례를 따랐다** — `RECORD_ROW` 를 이미 저쪽에서 가져오고 있었다([Phase 19](phase_19.md)<!--r811432933846-->).
 
 ### 검증
 

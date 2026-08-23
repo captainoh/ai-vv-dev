@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-08
 status: reviewed
+tag: t294051828212
 ---
 
 # 2026-08-08 · v8.29 — 혼재가 없으면 「분리만」 한다 · 변경이력은 `L1` 예외
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.1<!--r682374265893--> 예외(형태 둘) · §4.6(`L1`) |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) |
 
 ---
@@ -58,4 +59,4 @@ status: reviewed
 | `SyRS/CHANGELOG.md` | — | 306줄 · cap 45% |
 | 낱말 유실 | — | **0**(원본 8,027 낱말) |
 
-경위: [`Works/syrs_changelog_split/`](../../Works/syrs_changelog_split/work_plan.md)
+경위: [`Works/syrs_changelog_split/`](../../Works/syrs_changelog_split/work_plan.md)<!--r861446767089-->

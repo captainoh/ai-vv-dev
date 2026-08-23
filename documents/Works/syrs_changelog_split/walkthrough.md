@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-08
 status: closed
+tag: t243325201963
 ---
 
 # `SyRS` 변경이력 분리 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r861446767089--> |
+| **진척** | [work_task.md](work_task.md)<!--r133477889835--> |
 | **성격** | **[박제]** — 그때의 사실이다 |
 | **결과** | `SyRS.md` **670줄 cap 112% → 365줄 69%** · 체계 **v8.29** |
 

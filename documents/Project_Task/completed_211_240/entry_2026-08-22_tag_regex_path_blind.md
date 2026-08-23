@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t640794419051
 ---
 
 # 228차 — Tag 정규식이 «경로형» 을 읽게 했다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`tag_regex_path_blind`](../../Works/tag_regex_path_blind/walkthrough.md) — 단계 A~D |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`tag_regex_path_blind`](../../Works/tag_regex_path_blind/walkthrough.md)<!--r819789941618--> — 단계 A~D |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

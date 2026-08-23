@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t795365067261
 ---
 
 # 진척 — 링크 안 Tag 의 «남은 몫»
@@ -9,21 +10,21 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | A~C 완료 |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r406501425319--> |
 | **차단 요소** | 없음 |
 
 > **조율표는 [계획서 §4](work_plan.md) 가 갖는다** — 여기 두 벌로 적지 않는다.  <!--tag:skip-->
 
 ## 단계 A — 검사가 인라인 백틱을 거른다 🟢 (2026-08-22)
 
-→ [doc_checker Phase 138](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_138.md)
+→ [doc_checker Phase 138](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_138.md)<!--r282359685426-->
 
 - [x] 자리 판정 둘에 `INLINE_SPAN` 을 적용
 - [x] 대조군 시험 1건 추가 — 백틱 안 옛 표기가 조용한가
 
 ## 단계 B — 생성기가 제목의 열쇠를 뗀다 🟢 (2026-08-22)
 
-→ [doc_rules Phase 136](../../Implementation/documentation_system/doc_rules/feature_task/phase_136.md)
+→ [doc_rules Phase 136](../../Implementation/documentation_system/doc_rules/feature_task/phase_136.md)<!--r342403225562-->
 
 - [x] `plain_title()` 을 두 생성기에 세움
 - [x] 재생성 — 색인 53건이 정리됨

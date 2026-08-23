@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-18
 status: closed
+tag: t265828392349
 ---
 
 # 결과 보고 — Tag 사전이 여럿일 수 있다
@@ -18,7 +19,7 @@ status: closed
 
 ## 1. 문제
 
-[Tag 도입](../tag_identifiers/walkthrough.md)이 세운 규격은 **루트 하나에 사전 하나**를 전제했다.
+[Tag 도입](../tag_identifiers/walkthrough.md)<!--r682681900397-->이 세운 규격은 **루트 하나에 사전 하나**를 전제했다.
 실물은 그렇지 않다 — `documents/` 안에 여럿일 수 있고, 사람이 **임의의 자리**에 둘 수 있으며,
 단독 배포·`subtree` 흡수에서도 갈린다.
 

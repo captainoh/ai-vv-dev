@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-21
 status: reviewed
+tag: t662080811606
 ---
 
 # 223차 — 죽어 있던 `검사 W4` 를 되살렸다 (2026-08-21)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [Phase 136](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_136.md) — 예정 97 |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [Phase 136](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_136.md)<!--r868577308236--> — 예정 97 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

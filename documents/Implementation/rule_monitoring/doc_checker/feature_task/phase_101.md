@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t523313083248
 ---
 
 ## Phase 101 — `sdd_top` 을 받고 층별 대조를 켠다 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — 값 등재 · `FILENAME_TYPES` · 대조 검사 둘 · 시험 |
-| **계기** | 조율형 [`chain_one_step_up`](../../../../Works/chain_one_step_up/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`chain_one_step_up`](../../../../Works/chain_one_step_up/work_plan.md)<!--r715989698184--> — **Phase B** |
 | **성격** | 🔴 **두 번 나눠 넣는다** — 값은 2단, 잠금·검사는 4단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -45,4 +46,4 @@ status: reviewed
 `D6` 이 **예정 표만** 읽어, 항목이 진행 중으로 **올라가면** 그 번호를 죽은 것으로 봤다.
 면제는 **첫 칸**에서만 준다 — 행 전체를 보면 그 절이 **남의 죽은 번호를 가리켜도 면제된다**.
 **시험이 그 자리에서 잡았다**(`test_running_section_is_checked`).
-규격: [체계 §3.14.1]<!--r402119987912--> · 경위: [보고](../../../../Works/chain_one_step_up/walkthrough.md) §1.2
+규격: [체계 §3.14.1]<!--r402119987912--> · 경위: [보고](../../../../Works/chain_one_step_up/walkthrough.md)<!--r400362294122--> §1.2

@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-17
 status: closed
+tag: t688125301616
 ---
 
 # 진척 — `Unit` 과 `module` 의 축 분리
@@ -31,7 +32,7 @@ status: closed
 ## 4단 — 마감 🟢
 
 - [x] 저장소 문서 4건 · 변경로그 `v8.70` · 검증 V1~V4 통과
-- [x] 결과 보고는 [walkthrough](walkthrough.md) 가 갖는다
+- [x] 결과 보고는 [walkthrough](walkthrough.md)<!--r336067693492--> 가 갖는다
 
 ---
 
@@ -43,4 +44,4 @@ status: closed
 
 ## 용어 요약표
 
-**정본은 [용어 요약표](../../documentation_system/98_glossary.md) 다**(작업 원칙 [WP-17]<!--r615032407641-->).
+**정본은 [용어 요약표](../../documentation_system/98_glossary.md)<!--r702221710856--> 다**(작업 원칙 [WP-17]<!--r615032407641-->).

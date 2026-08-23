@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t696179592744
 ---
 
 ## Phase 04 — 정의처를 계열의 «집» 으로 판정한다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `ID_HOME` · 중복 검출 |
-| **계기** | 조율형 [`tag_id_index`](../../../../Works/tag_id_index/work_plan.md) — **Phase F 검증** |
+| **계기** | 조율형 [`tag_id_index`](../../../../Works/tag_id_index/work_plan.md)<!--r675973835632--> — **Phase F 검증** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

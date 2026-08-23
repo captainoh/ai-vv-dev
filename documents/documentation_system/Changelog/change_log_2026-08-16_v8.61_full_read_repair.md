@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t103428416525
 ---
 
 # 2026-08-16 · v8.61 — 전수 정독이 찾은 13건을 보수했다

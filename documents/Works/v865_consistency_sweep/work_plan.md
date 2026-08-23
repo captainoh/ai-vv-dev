@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-16
 status: closed
+tag: t584807798586
 source:
   - documents/documentation_system/03b_non_chain.md
   - documents/documentation_system/05_lifecycle.md
@@ -51,8 +52,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 체계 규칙 파일 · `templates.md` | [`documentation_system` Phase 95](../../Implementation/documentation_system/doc_rules/feature_task/phase_95.md) |
-| B | `skill` 검사 표 둘 — `L4` 범위 | [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md) |
+| A | 체계 규칙 파일 · `templates.md` | [`documentation_system` Phase 95](../../Implementation/documentation_system/doc_rules/feature_task/phase_95.md)<!--r240078989806--> |
+| B | `skill` 검사 표 둘 — `L4` 범위 | [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md)<!--r892768180866--> |
 | C | 판정·기록 | **여기**(이 폴더) |
 
 **B 가 따로 선 이유** — `검사 D3` 이 **세 목록의 일치**를 센다.

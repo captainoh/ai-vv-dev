@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-16
 status: closed
+tag: t508358471222
 ---
 
 # v8.65 파급 보수 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획서** | [`work_plan.md`](work_plan.md) |
-| **보고서** | [`walkthrough.md`](walkthrough.md) |
+| **계획서** | [`work_plan.md`](work_plan.md)<!--r584807798586--> |
+| **보고서** | [`walkthrough.md`](walkthrough.md)<!--r136670355312--> |
 | **성격** | **조율형** — 자리 셋. 조율표는 계획서 §4 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -30,7 +31,7 @@ status: closed
 
 ## B — skill
 
-- [x] `L4` 범위 → [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md)
+- [x] `L4` 범위 → [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md)<!--r892768180866-->
 
 ---
 

@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-16
 status: closed
+tag: t905000646914
 ---
 
 # 완료 항목을 «파일 하나»로 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획서** | [`work_plan.md`](work_plan.md) |
-| **보고서** | [`walkthrough.md`](walkthrough.md) |
+| **계획서** | [`work_plan.md`](work_plan.md)<!--r229491535179--> |
+| **보고서** | [`walkthrough.md`](walkthrough.md)<!--r168336112724--> |
 | **성격** | **조율형** — 자리 다섯. 조율표는 계획서 §4 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -18,18 +19,18 @@ status: closed
 
 ## 1단 — 규격과 type 🟢
 
-- [x] **A** 규격 → [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md)
-- [x] **B(1단)** type 등재 · 구간 폴더 순회 → [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md)
+- [x] **A** 규격 → [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md)<!--r708107201905-->
+- [x] **B(1단)** type 등재 · 구간 폴더 순회 → [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md)<!--r383699410019-->
 
 ## 2단 — 생성기 🟢
 
-- [x] **C** `gen_module_task.py` → [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md)
+- [x] **C** `gen_module_task.py` → [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md)<!--r131876219407-->
 - [x] 검증 **V3**(`--check` 통과) · **V4**(감시 공백 없음 — **판정선**) · 시험 **9건 신설**
 
 ## 3단 — 회수 🟢
 
 - [x] **B(3단)** `검사 D7` 폐기 — **네 곳에서 함께**
-- [x] **D** skill 3건 → [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md)
+- [x] **D** skill 3건 → [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md)<!--r208842608998-->
 - [x] 검증 **V5**(`검사 D3` 통과)
 
 ## 4단 — 저장소 셋 🟢

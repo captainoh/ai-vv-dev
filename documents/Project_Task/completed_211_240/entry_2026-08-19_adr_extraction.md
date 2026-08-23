@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-19
 status: reviewed
+tag: t214502268175
 ---
 
 # 211차 — 결정 근거 둘을 ADR 로 뗐다 (2026-08-19)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)<!--r284307245500--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-19
 status: closed
+tag: t966431350912
 ---
 
 # 결과 보고 — 병기된 설계 항목이 사전에 안 보인다

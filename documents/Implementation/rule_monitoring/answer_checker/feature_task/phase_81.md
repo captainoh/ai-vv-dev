@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t131938746520
 ---
 
 ## Phase 81 — 답변 측정도 같은 펜스 판정을 쓴다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_answer.py` — `measure()` |
-| **경위** | 조율형 [`fence_mask_unification`](../../../../Works/fence_mask_unification/work_plan.md) — **단계 A-3** |
+| **경위** | 조율형 [`fence_mask_unification`](../../../../Works/fence_mask_unification/work_plan.md)<!--r915822857416--> — **단계 A-3** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

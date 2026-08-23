@@ -2,13 +2,14 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t858577422640
 ---
 
 ## Phase 5 — 커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B
 
 - [x] 목적함수 재정의 — 토큰이 아니라 **가독성**(사용자 지적)
 - [x] 가독성 실측 — 볼드 10줄당 6.5~10.7 · 폭초과 14~17% · 5열 표 다수
-- [x] 측정 박제 → [answer_format_readability](../../../../Analysis/answer_format_readability.md)
+- [x] 측정 박제 → [answer_format_readability](../../../../Analysis/answer_format_readability.md)<!--r480605756650-->
 - [x] `profiles/claude/output-styles/readable-explanatory.md` 신설 (SoT)
 - [x] `bootstrap_profile.ps1` **4단계 → 5단계** 확장. `-Validate` 에 실물 존재 확인 추가
 - [x] `settings.local.patch.json` → `outputStyle: "Readable Explanatory"`

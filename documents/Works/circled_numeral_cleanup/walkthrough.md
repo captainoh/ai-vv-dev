@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t631229681187
 ---
 
 # 결과 보고 — 원문자 표기 정정

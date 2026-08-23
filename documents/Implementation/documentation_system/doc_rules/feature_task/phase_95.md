@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t240078989806
 ---
 
 ## Phase 95 — v8.63·v8.64 의 파급을 보수했다 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §3.12 · §5.2 · §4.2.0 · §4.6 · §2 · §1.3 · README · 98_glossary · templates |
-| **계기** | 조율형 [`v865_consistency_sweep`](../../../../Works/v865_consistency_sweep/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`v865_consistency_sweep`](../../../../Works/v865_consistency_sweep/work_plan.md)<!--r584807798586--> — **Phase A** |
 | **성격** | 전수 정독(16파일 313KB)이 찾은 **1~4급 15건** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

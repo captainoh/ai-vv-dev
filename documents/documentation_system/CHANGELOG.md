@@ -2,6 +2,7 @@
 type: changelog_index
 updated: 2026-08-16
 status: reviewed
+tag: t562333878984
 ---
 
 # 체계 변경이력 — 색인

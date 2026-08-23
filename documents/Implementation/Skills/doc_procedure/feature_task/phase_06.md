@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t955806639440
 ---
 
 ## Phase 6 — 계획서의 「센 것」이 낡았다 ✅ (2026-08-14)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 [SR-36]<!--r819939602229--> |
-| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md) |
+| **조율** | [`Works/skill_layer_fill`](../../../../Works/skill_layer_fill/work_plan.md)<!--r218628221406--> |
 
 - [x] 🟢 결함 **7건** — 오류 3 · 누락 4
 - [x] 🟢 §5 를 **개수 없는 목록**으로 · **§5.1 변경 계약** 신설

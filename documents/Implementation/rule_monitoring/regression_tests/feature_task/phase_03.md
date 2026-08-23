@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t546097252774
 ---
 
 ## Phase — `SR` ID 자릿수 회귀 ✅ (2026-08-09)
@@ -17,4 +18,4 @@ status: closed
       **4자리 시험만** 붉어졌다. 자릿수 차이를 실제로 가른다
 - [x] **[IT-18]<!--r206838184275--> 에 등재** — 「`SR` ID 자릿수」 한 줄
 
-경위: [`Works/ocd_and_id_scheme/`](../../../../Works/ocd_and_id_scheme/walkthrough.md)
+경위: [`Works/ocd_and_id_scheme/`](../../../../Works/ocd_and_id_scheme/walkthrough.md)<!--r742006396062-->

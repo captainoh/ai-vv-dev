@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t921903923321
 ---
 
 ## Phase 75 — `H4` 는 「새로 썼나」를 · `H1` 은 「며칠 됐나」를 ✅ (2026-08-14)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **상위** | 요구 [SR-38]<!--r901241810152-->(종료) · [SR-37]<!--r955597073367-->(시작) |
-| **조율** | [`Works/handoff_rule_gaps`](../../../../Works/handoff_rule_gaps/work_plan.md) |
+| **조율** | [`Works/handoff_rule_gaps`](../../../../Works/handoff_rule_gaps/work_plan.md)<!--r168555378549--> |
 
 - [x] 🟢 **B1 `H4`** — `handoff_is_new()` 신설. 파일명 날짜로 갈랐다
 - [x] 🟢 **B2 `H1`** — `age_days()` 신설. 문턱 **14일**, 넘으면 「N일 됐다」

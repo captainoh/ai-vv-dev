@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t507469839504
 ---
 
 # 2026-08-17 · v8.73 — `sdd_top` 신설 · 형태를 «머리글 행» 으로
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §3.3.1<!--r153137256415--> · §3.13.1 · §4.2.0 · §4.2.4 · §4.2.5 · §5.2 · 짝 문서 · `check_docs.py` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -84,7 +85,7 @@ status: reviewed
 **두 곳 모두 기준선 파일이 없어 검사는 통과한다.** 소급하지 않고
 **그 저장소를 손댈 때 함께** 붙인다([체계 §0.1]<!--r157026667174-->).
 
-경위: [`chain_one_step_up`](../../Works/chain_one_step_up/walkthrough.md)
+경위: [`chain_one_step_up`](../../Works/chain_one_step_up/walkthrough.md)<!--r400362294122-->
 
 ## 용어 요약표
 

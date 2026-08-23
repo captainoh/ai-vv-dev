@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t277196666106
 ---
 
 ## Phase 90 — `type` 을 문서 종류로 · `status` 를 축으로 갈랐다 ✅ (2026-08-16 · 체계 v8.58~v8.62)

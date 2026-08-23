@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t310022880568
 ---
 
 ## Phase 84 — [체계 §3.14.2]<!--r183608548257--> `Unit_Task` 규격 ✅ (2026-08-15)

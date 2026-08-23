@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t887085703068
 ---
 
 ## Phase 85 — [SR-34]<!--r548586679669--> 가 구현보다 좁았다 ✅ (2026-08-15)
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | `SyRS` `SR-34` — 요구 본문 · 이행물 표기 · 시험 건수 (`CHANGELOG` 20차) |
 | **계기** | 사슬 문서 정합성 분석 — 권고 1·2 |
-| **옛 번호** | Unit 축 `Phase 19` — 2026-08-18 에 자리를 정정했다([경위](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)) |
+| **옛 번호** | Unit 축 `Phase 19` — 2026-08-18 에 자리를 정정했다([경위](../../../../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126-->) |
 
 - [x] 🟢 요구 본문에 **「문서 루트 전수 · 기준선도 루트마다」**
 - [x] 🟢 이행물 「1단 · **수동**」 → 「1단 · `check_all` **2단계**가 부른다」

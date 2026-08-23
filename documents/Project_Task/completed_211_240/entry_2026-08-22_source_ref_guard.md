@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t558326503723
 ---
 
 # 236차 — 소스에는 마커를 쓰지 않기로 했다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`source_ref_guard`](../../Works/source_ref_guard/walkthrough.md) — A~C |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`source_ref_guard`](../../Works/source_ref_guard/walkthrough.md)<!--r867568268881--> — A~C |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

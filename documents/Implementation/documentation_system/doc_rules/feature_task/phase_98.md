@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t461086099362
 ---
 
 ## Phase 98 — 이행 노트 마감 · `Implementation` 폴더 허용 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.2.0<!--r227778700382--> · §4.2.2 |
-| **계기** | 조율형 [`type_attachment`](../../../../Works/type_attachment/work_plan.md) — **4단계** |
+| **계기** | 조율형 [`type_attachment`](../../../../Works/type_attachment/work_plan.md)<!--r473572991257--> — **4단계** |
 | **성격** | 규격에 **3종 밖 산출물의 자리가 없다** — `reference` 를 허용해 메운다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

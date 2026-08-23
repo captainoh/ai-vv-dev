@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-15
 status: reviewed
+tag: t219261787412
 source:
   - documents/Implementation
 ---
@@ -17,7 +18,7 @@ source:
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 큰 발견** · 🟢 **정상**
 
-> 🔴 **수치는 여기가 정본이다.** 앞선 [`feature_plan_coverage`](feature_plan_coverage.md) 는
+> 🔴 **수치는 여기가 정본이다.** 앞선 [`feature_plan_coverage`](feature_plan_coverage.md)<!--r200769091492--> 는
 > `doc_checker` **하나**의 스냅샷이고, 이 문서가 **전수**다.
 
 ---

@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-08-23
 status: reviewed
+tag: t808011663892
 implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
              SR-57, SR-58, SR-59, SR-60, SR-61]
 source:
@@ -15,10 +16,10 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
 | **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다([체계 §4.2.5]<!--r619387331328--> · [ADR-DS-0014](../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
 | **하위** | [doc_rules계획](../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**([체계 §4.3.1]<!--r813540782699-->) |
-| **산출물** | [`documents/documentation_system/`](../documentation_system/README.md) — **제자리에 둔다**(§4) |
+| **산출물** | [`documents/documentation_system/`](../documentation_system/README.md)<!--r788597774391--> — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!IMPORTANT]
@@ -59,7 +60,7 @@ source:
 ## 1. 설계 원칙 — 여섯 (DD-DS-01) [DD-DS-01]<!--t378441645391-->
 
 규칙서가 **무엇을 지키려고** 그렇게 생겼는지다.
-**정본은 [`documentation_system/README.md`](../documentation_system/README.md) 머리글**이고,
+**정본은 [`documentation_system/README.md`](../documentation_system/README.md)<!--r788597774391--> 머리글**이고,
 각 원칙의 전문은 체계의 해당 절이 갖는다. 이 표는 **설계 관점으로 묶은 것**이다.
 
 | # | 원칙 | 무엇을 막나 | 근거 절 |
@@ -74,7 +75,7 @@ source:
 > **(2) 만 근거 절이 비어 있다** — SSOT 는 여러 절에 흩어져 있고 정의 절이 없다.
 > 채우려면 절을 새로 만들어야 하므로 **별건으로 둔다.**
 
-**왜 생애주기 축인가** — 근거는 [`01_scope.md`](../documentation_system/01_scope.md) §1 이 갖는다.
+**왜 생애주기 축인가** — 근거는 [`01_scope.md`](../documentation_system/01_scope.md)<!--r885277681207--> §1 이 갖는다.
 요약하면 셋이다: 위치에 논쟁이 없다 · 추적성이 생긴다 · 표준 용어라 설명이 필요 없다.
 
 ### 1.1 원칙 5 — 문서는 근거를 선언한다
@@ -83,7 +84,7 @@ source:
 그러면 그 근거가 바뀌었을 때 **낡음이 기계로 확인된다.**
 
 **여기까지가 문서 체계의 몫이다.** 해시를 대조해 짚어 주는 것은
-**감시 층**이 맡는다(`SyRS` [SR-34]<!--r548586679669--> · [`rule_monitoring_design`](rule_monitoring_design.md) §4.2).
+**감시 층**이 맡는다(`SyRS` [SR-34]<!--r548586679669--> · [`rule_monitoring_design`](rule_monitoring_design.md)<!--r141733652089--> §4.2).
 
 | 층 | 무엇 |
 |---|---|
@@ -120,7 +121,7 @@ source:
 | 의도 | 독자가 왜 읽는가 | `Reference/`·`Guide/` |
 
 **채택 범위는 프로젝트 유형이 정한다** — 제품형 전면 · module형 부분 · 도구형 부분.
-판별 순서와 유형별 표는 [`01_scope.md`](../documentation_system/01_scope.md) §1.1 이 갖는다.
+판별 순서와 유형별 표는 [`01_scope.md`](../documentation_system/01_scope.md)<!--r885277681207--> §1.1 이 갖는다.
 
 **좁히는 것은 «채택 범위» 이지 «형식» 이 아니다.**
 어느 폴더를 만들지는 좁히되, 채택한 것 안에서는 형식을 고정한다 —
@@ -139,7 +140,7 @@ source:
 **끊긴 자리가 곧 답이다.** 임의의 요구에서 아래로 내려갈 때 멎는 층이
 그 요구의 미충족 지점이며, `검사 L2` 가 상위 링크 유무를 기계로 잰다.
 
-> 사슬 그림과 각 단계의 뜻은 [`06_traceability.md`](../documentation_system/06_traceability.md) §6 이,
+> 사슬 그림과 각 단계의 뜻은 [`06_traceability.md`](../documentation_system/06_traceability.md)<!--r999962706614--> §6 이,
 > 링크를 파일에 적는 법은 [체계 §4.9]<!--r333758366061--> 가 갖는다.
 
 ## 3.1 이름 사전은 «발견되는 모든 자리» 에 놓인다 — [SR-53]<!--r500305489772--> (DD-DS-04) [DD-DS-04]<!--t422655843319-->
@@ -232,7 +233,7 @@ source:
 
 > **[SR-26]<!--r363013313210--> 밖이 아니다** — 그 조항은 저장소가 소스를 «담지» 않는다는 뜻이고,
 > 표기를 «고치는» 것은 저장소가 소스를 담게 만들지 않는다.
-> 판정은 [`SyRS`](../SyRS/SyRS.md) §3 이 갖는다.
+> 판정은 [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §3 이 갖는다.
 
 > **닻 쪽은 §3.9([DD-DS-12]<!--r790384449790-->)가 받는다** — 이 절은 «참조» 만 다룬다.
 
@@ -257,7 +258,7 @@ source:
 > **ID 자체도 남는다** — 이제 «수동 별명» 이다(**§3.4**).
 >
 > **아래 본문은 지우지 않았다** — 그때 무엇을 왜 만들었는지의 기록이고,
-> 판단 경위는 [`tag_alias_model`](../Works/tag_alias_model/work_plan.md) 이 갖는다.
+> 판단 경위는 [`tag_alias_model`](../Works/tag_alias_model/work_plan.md)<!--r466326868214--> 이 갖는다.
 
 
 추적 ID(`SR`·`OC`·`DD`·`IT`·`ADR`)는 **여러 파일에 흩어져** 나온다.
@@ -436,7 +437,7 @@ source:
 기본 실행은 **조회만** 한다. 추론은 모드로 뺀다.
 
 **원문에 닻을 심는 것이 가장 비싸다** — 닻은 이름의 **원본**이라
-잘못 심으면 그것을 가리키는 참조가 **모두 함께** 어긋난다([`OCD`](../OCD/OCD.md) [OC-0007]<!--r149941077295-->).
+잘못 심으면 그것을 가리키는 참조가 **모두 함께** 어긋난다([OC-0005](../OCD/OCD.md)<!--r268616193816--> [OC-0007]<!--r149941077295-->).
 그래서 대상을 먼저 보이고 확인을 받는다.
 
 > **도입 비용이 지금 «0» 이다**(2026-08-20 실측) — 추론 경로가 붙일 대상이 **0건**이다.
@@ -486,9 +487,9 @@ source:
 
 > **원본에서 빼지 않는다.** 원문의 닻을 없애면 그 번호를 가리키는 참조가 전부 갈 곳을 잃는다.
 > 낮추는 것은 **사본을 만드는 쪽**의 일이다 —
-> [`typed_manifest_design`](typed_manifest_design.md) `SDD §13.7`([DD-TM-04]<!--r633091377038-->).
+> [`typed_manifest_design`](typed_manifest_design.md)<!--r993724034032--> `SDD §13.7`([DD-TM-04]<!--r633091377038-->).
 
-> **재는 것은 감시 층이다** — [`rule_monitoring`](rule_monitoring/10_tag_integrity.md)
+> **재는 것은 감시 층이다** — [`rule_monitoring`](rule_monitoring/10_tag_integrity.md)<!--r354559569485-->
 > `SDD §13`([DD-RM-11]<!--r484801294454-->). 그 요구는 [SR-62]<!--r382116142892--> 이고 이 절과 **대역이 다르다**.
 
 ### 이 규칙이 서 있는 전제
@@ -525,18 +526,18 @@ source:
 
 ## 5. 여기 없는 것
 
-> **§3.1~3.8 과 [`tag_tool_design`](tag_tool_design.md) 의 선** — 이 절들은 **«무엇을 왜 그렇게 정했나»**(정책)를 답하고,
+> **§3.1~3.8 과 [`tag_tool_design`](tag_tool_design.md)<!--r400381723350--> 의 선** — 이 절들은 **«무엇을 왜 그렇게 정했나»**(정책)를 답하고,
 > 저 문서는 **«도구가 그것을 어떻게 이루나»**(자료구조·파이프라인·모드)를 답한다.
 > **자료구조를 여기 옮겨 적지 않는다** — 두 벌이 되면 반드시 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 | 무엇 | 어디가 갖나 |
 |---|---|
-| 규칙 **본문** | [`documentation_system/`](../documentation_system/README.md) `00`~`10` |
+| 규칙 **본문** | [`documents/documentation_system/`](../documentation_system/README.md)<!--r788597774391--> `00`~`10` |
 | 어느 규칙이 **어느 파일**에 | 같은 문서 §2 정본 표 |
-| 작성 **예시** | [`templates.md`](../documentation_system/templates.md) |
-| **왜 그 규칙인가**(개별) | [`Decisions/`](../documentation_system/Decisions/README.md) **13건** |
-| 도입·마이그레이션 절차 | [`10_adoption.md`](../documentation_system/10_adoption.md) |
-| **도구의 «내부 구조»** | [`tag_tool_design.md`](tag_tool_design.md) — `DD-TT-01`~`05`(2026-08-20 신설) |
+| 작성 **예시** | [`templates.md`](../documentation_system/templates.md)<!--r822565670541--> |
+| **왜 그 규칙인가**(개별) | [`Decisions/`](../documentation_system/Decisions/README.md)<!--r806028383998--> **13건** |
+| 도입·마이그레이션 절차 | [`10_adoption.md`](../documentation_system/10_adoption.md)<!--r151825951950--> |
+| **도구의 «내부 구조»** | [`tag_tool_design`](tag_tool_design.md)<!--r400381723350--> — `DD-TT-01`~`05`(2026-08-20 신설) |
 
 ---
 
@@ -545,7 +546,7 @@ source:
 - **2026-08-22 (2차)** — **[DD-DS-07]<!--r882914496327--> 에 다섯째 자리(마커)** · [DD-DS-06]<!--r455034603227--> 에 검사 둘.
   숨을 수 없는 자리(펜스·소스)는 **번호만** 담고 정의 줄이 나머지를 갖는다.
   🔴 **[SR-55]<!--r788271081410--> 를 «먼저» 고치고 왔다** — 그 요구가 스스로 그렇게 정하고 있다.
-  경위: [`marker_notation`](../Works/marker_notation/walkthrough.md).
+  경위: [`marker_notation`](../Works/marker_notation/walkthrough.md)<!--r791524608395-->.
 
 - **2026-08-22** — **[DD-DS-07]<!--r882914496327--> 을 «자리별 형태» 로 · [DD-DS-06]<!--r455034603227--> 의 소스 갈래를 다시 썼다.**
   🔴 **「표기는 둘뿐」이 실물과 어긋나 있었다** — 기록 행의 단독형까지 셋이었고 `검사 D15` 는 셋을 다 받았다.
@@ -553,7 +554,7 @@ source:
   소스는 **「갱신 대상」에서 「파생값 금지 구역」** 으로 바뀌었다 — 곁에 사전이 없는 자리에서
   갱신에 기대면 도구가 그 파일을 영원히 훑어야 한다.
   짝: [SR-55]<!--r788271081410-->·[SR-60]<!--r482523573845--> 재작성 ·
-  경위 [`tag_notation_by_position`](../Works/tag_notation_by_position/walkthrough.md).
+  경위 [`tag_notation_by_position`](../Works/tag_notation_by_position/walkthrough.md)<!--r209713855481-->.
 
 - **2026-08-21** — **[DD-DS-12]<!--r790384449790--> 신설** — 배포본은 읽는 사본이라 닻을 갖지 않는다.
   🔴 **새 축이 아니다** — [DD-DS-06]<!--r455034603227-->(§3.3)이 이미 *"배포되는가"* 로 갈랐고,
@@ -561,7 +562,7 @@ source:
   §3.3 에서 이쪽으로 되거는 한 줄을 함께 넣었다 — 한쪽만 읽어도 다른 쪽에 닿게 한다.
   🔴 **실행과 검사를 여기 적지 않았다** — 축이 다르기 때문이다.
   실행은 [DD-TM-04]<!--r633091377038-->(배포 축) · 검사는 [DD-RM-11]<!--r484801294454-->(감시 축)가 갖는다.
-  경위: [`deploy_anchor_demotion`](../Works/deploy_anchor_demotion/work_plan.md)
+  경위: [`deploy_anchor_demotion`](../Works/deploy_anchor_demotion/work_plan.md)<!--r320809675545-->
 
 - **2026-08-20** — **[DD-DS-05]<!--r421715615669--> 철회 · [DD-DS-07]<!--r882914496327-->~[DD-DS-11]<!--r549198146629--> 신설 · [DD-DS-04]<!--r422655843319-->·[DD-DS-06]<!--r455034603227--> 확장** — Tag 별명 모델 개편.
   🔴 **이 설계의 첫 «철회» 다.** 상위 `SR-54` 가 철회되어 함께 내렸다 —
@@ -576,7 +577,7 @@ source:
   🔴 **[DD-DS-10]<!--r638945300112--> 의 근거는 «한 인자 아래 위험도가 다른 두 동작이 섞여 있었다» 는 것**이다 —
   조회는 열쇠로 대상이 확정되어 틀릴 수 없고, 추론은 겹칠 수 있는 값으로 고른다.
   확장 둘은 **루트가 여럿일 수 있다**([DD-DS-04]<!--r422655843319-->)와 **대상이 문서·소스 두 갈래다**([DD-DS-06]<!--r455034603227-->)이다.
-  경위: [`tag_alias_model`](../Works/tag_alias_model/work_plan.md)
+  경위: [`tag_alias_model`](../Works/tag_alias_model/work_plan.md)<!--r466326868214-->
 
 - **2026-08-19 (2차)** — **[DD-DS-05]<!--r421715615669--> 의 「닻을 심지 않는다」를 뒤집었다**(사용자 결정).
   종전 판단이 **닻과 번호를 한 덩이로** 다뤘는데, 번호는 이미 주고 있었다(합류 대비).
@@ -593,16 +594,16 @@ source:
   `SDD_Top.md` 는 이미 넷을 대응시키고 있어 **두 문서가 어긋난 상태**였다.
   **`source:` 에 `04_format.md` 를 더했다** — §3.1·§3.2 가 [체계 §4.3.1]<!--r813540782699--> 에 기대는데
   근거 목록에 없어 **그 파일을 고쳐도 STALE 이 안 떴다.** 선언하지 않은 근거는 검사되지 않는다(§1.1).
-  `status` 를 `reviewed` 로 올렸다. 경위: [`Works/tag_alias_bulk/`](../Works/tag_alias_bulk/work_plan.md).
+  `status` 를 `reviewed` 로 올렸다. 경위: [`Works/tag_alias_bulk/`](../Works/tag_alias_bulk/work_plan.md)<!--r602957998460-->.
 
 - **2026-08-18** — [DD-DS-05]<!--r421715615669--> 에 **「계열마다 집이 있다」** 를 넣었다.
   **계기는 검증이 찾은 실제 결함이다** — 정의처 판정이 모양만 보고 있어
   `feature_plan` 의 이행 표를 요구의 정의처로 삼았다(**15건**).
-  파일을 읽는 순서가 정의처를 정하고 있었다. 경위: [`Works/tag_id_index/`](../Works/tag_id_index/walkthrough.md).
+  파일을 읽는 순서가 정의처를 정하고 있었다. 경위: [`Works/tag_id_index/`](../Works/tag_id_index/walkthrough.md)<!--r899041879730-->.
 
 - **2026-08-09** — 최초 작성. [SR-50]<!--r685513327852-->·[SR-52]<!--r565875248294--> 가 **짝 없는 요구**로 남아 있어
   설계 층을 세웠다(예정 30). 원칙은 새로 쓰지 않고 **흩어진 것을 모았다** —
-  원천 6곳은 [`Works/doc_system_design_layer/`](../Works/doc_system_design_layer/work_plan.md) §4.
+  원천 6곳은 [`Works/doc_system_design_layer/`](../Works/doc_system_design_layer/work_plan.md)<!--r363338010473--> §4.
 
 ## 용어 요약표
 

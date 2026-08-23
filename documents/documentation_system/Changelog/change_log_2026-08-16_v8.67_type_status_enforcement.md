@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t430449833510
 ---
 
 # 2026-08-16 · v8.67 — `type`·`status` 규격을 코드가 받게 했다

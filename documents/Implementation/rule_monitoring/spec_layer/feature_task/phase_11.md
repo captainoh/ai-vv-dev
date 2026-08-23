@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t288468420430
 ---
 
 ## Phase 11 — 자리를 바로잡았다 ✅ (2026-07-31) · 체계 v7.19

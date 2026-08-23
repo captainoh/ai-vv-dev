@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-06
 status: closed
+tag: t654113326322
 ---
 
 # 감시 층 Feature 분할 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r979725360626--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r679945860448--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 | **현재 상태** | ⬜ **미착수** — 계획만 등록했다(2026-08-06) |
 

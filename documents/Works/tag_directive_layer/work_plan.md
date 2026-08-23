@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t205349603384
 ---
 
 # 기계 지시층을 신설한다 — `tag:` 네임스페이스 — 계획
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | [체계 §4.3.1]<!--r813540782699--> — 「제외 표시」 아래에 지시층 소절을 신설한다 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r854241006891--> · 결과는 [walkthrough](walkthrough.md)<!--r481132755478--> |
 
 ## 1. 배경·목적
 
@@ -49,10 +50,10 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 `v8.114` — 지시층 소절 | [doc_rules Phase 138](../../Implementation/documentation_system/doc_rules/feature_task/phase_138.md) |
-| B | `check_docs` — `no_check` | [doc_checker Phase 139](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_139.md) |
-| C | `gen_tags` — `fixed` | [gen_tags Phase 17](../../Implementation/tag_tool/gen_tags/feature_task/phase_17.md) |
-| D | 첫 사용처 · 대기열 정리 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | 규격 `v8.114` — 지시층 소절 | [doc_rules Phase 138](../../Implementation/documentation_system/doc_rules/feature_task/phase_138.md)<!--r859985455563--> |
+| B | `check_docs` — `no_check` | [doc_checker Phase 139](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_139.md)<!--r292547049806--> |
+| C | `gen_tags` — `fixed` | [gen_tags Phase 17](../../Implementation/tag_tool/gen_tags/feature_task/phase_17.md)<!--r248278085249--> |
+| D | 첫 사용처 · 대기열 정리 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r854241006891--> |
 
 ## 5. 영향 범위 (연관 코드)
 

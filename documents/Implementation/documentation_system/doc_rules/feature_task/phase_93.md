@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t708107201905
 ---
 
 ## Phase 93 — 완료 항목을 «파일 하나»로: 규격 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §3.12.2<!--r242670707620--> · §3.13.2 · §4.2.0 · §4.2.4 · `templates.md` |
-| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`completed_per_entry`](../../../../Works/completed_per_entry/work_plan.md)<!--r229491535179--> — **Phase A** |
 | **성격** | 규격이 먼저 선다 — 코드·실물은 2~4단이 받는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

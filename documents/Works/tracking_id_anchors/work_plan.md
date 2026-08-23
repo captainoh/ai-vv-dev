@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t930429565626
 source:
   - documents/documentation_system/04_format.md
   - documents/SDD/documentation_system_design.md
@@ -14,7 +15,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.3.2[Tag규격]<!--r813540782699-->·§5.2.1 · `SDD` `DD-DS-05` · `gen_tags.py` · `profiles/` · 인용 836건 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r447756304069--> · 결과는 [walkthrough](walkthrough.md)<!--r496938274283--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
@@ -57,10 +58,10 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 규격 — 닻 도입 · `MRS` · `WP` 계열 · 박제 부착 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| B | `gen_tags` — 닻 우선 · `WP` 정의처 · 범위 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| C | 검사 — 없는 인용 · 닻 없는 ID | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
-| D | 작업 원칙 원문 31곳 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md) |
+| A | 규격 — 닻 도입 · `MRS` · `WP` 계열 · 박제 부착 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | `gen_tags` — 닻 우선 · `WP` 정의처 · 범위 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| C | 검사 — 없는 인용 · 닻 없는 ID | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
+| D | 작업 원칙 원문 31곳 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
 | E·F | 닻 120 · 인용 836 · 배포 · 마감 | 여기(이 폴더) |
 
 ## 5. 도구에서 손댈 곳 넷

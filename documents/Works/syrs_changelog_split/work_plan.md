@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-08
 status: closed
+tag: t861446767089
 source:
   - documents/SyRS/SyRS.md
   - scripts/gen_changelog_index.py
@@ -12,8 +13,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) — 변경이력 구역을 폴더로 뺀다 |
-| **진척** | [work_task.md](work_task.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r133477889835--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r243325201963--> |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다([체계 §3.8.1]<!--r437816781805-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
@@ -21,7 +22,7 @@ source:
 
 > **왜 `Works/` 인가**(`doc-place` 판정 · 2026-08-08) — [체계 §3.8]<!--r255637057060--> 1차 기준에서 바로 갈린다.
 > *"문서·규격 — 그 작업으로 **종료되는 것**"* 이고 **코드를 고치지 않는다**
-> (생성기는 [선행 작업](../changelog_generator_generalize/work_plan.md)에서 이미 일반화했다).
+> (생성기는 [선행 작업](../changelog_generator_generalize/work_plan.md)<!--r838293803200-->에서 이미 일반화했다).
 > 선례 둘이 일치한다 — `project_task_split` · `sdd_rule_monitoring_split`.
 
 ---

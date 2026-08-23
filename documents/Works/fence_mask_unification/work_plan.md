@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t915822857416
 implements:
   - SR-32
   - SR-39
@@ -18,11 +19,11 @@ source:
 |------|------|
 | **상위** | [SR-32]<!--r561898453301--> 규격 이탈 검출 · [SR-39]<!--r152053730242--> 답변 측정 · [SR-55]<!--r788271081410--> Tag 표기 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r564506196387--> · 결과는 [walkthrough](walkthrough.md)<!--r673028082474--> |
 
 ## 1. 배경·목적
 
-[펜스 안 가리킴](../../Analysis/fence_reference_notation.md) §7 이 2026-08-19 에 짚은 결함이다.
+[펜스 안 가리킴](../../Analysis/fence_reference_notation.md)<!--r589527764011--> §7 이 2026-08-19 에 짚은 결함이다.
 **`Project_Task` 예정 85 를 접더라도 남는다** — 그 항목의 선행이라 먼저 잘라 낸다.
 
 두 도구가 같은 토글을 쓰는데 **둘 다 같은 것을 못 본다.**
@@ -54,10 +55,10 @@ source:
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A-1 | `fence_mask()` 신설 + 네 자리 교체 | [doc_checker Phase 143](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_143.md) |
-| A-2 | `_mask_fences` 를 import 로 | [gen_tags Phase 20](../../Implementation/tag_tool/gen_tags/feature_task/phase_20.md) |
-| A-3 | `measure` 를 import 로 | [answer_checker Phase 81](../../Implementation/rule_monitoring/answer_checker/feature_task/phase_81.md) |
-| A-4 | 열쇠 3개 제거 · 사전 재생성 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A-1 | `fence_mask()` 신설 + 네 자리 교체 | [doc_checker Phase 143](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_143.md)<!--r696054300416--> |
+| A-2 | `_mask_fences` 를 import 로 | [gen_tags Phase 20](../../Implementation/tag_tool/gen_tags/feature_task/phase_20.md)<!--r980470566635--> |
+| A-3 | `measure` 를 import 로 | [answer_checker Phase 81](../../Implementation/rule_monitoring/answer_checker/feature_task/phase_81.md)<!--r131938746520--> |
+| A-4 | 열쇠 3개 제거 · 사전 재생성 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r564506196387--> |
 | A-5 | `SDD` 판정 근거 | 〃 |
 
 ## 5. 영향 범위 (연관 코드)

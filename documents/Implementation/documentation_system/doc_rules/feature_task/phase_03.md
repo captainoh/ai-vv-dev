@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t965557606311
 ---
 
 ## Phase 3 — 설계 진입점을 열었다 ✅ (2026-08-09 · 체계 v8.36)
@@ -30,4 +31,4 @@ status: closed
 **환기를 받고 `doc-place` 를 실제로 불렀다** — 판정은 **제자리**(1단계 *"어떻게 생겼나"* → `System_Design/`).
 그 과정에서 그 skill 의 §0 표가 도구형 `System_Design` 을 **「단층」** 으로 적는 것을 확인해 **예정 26** 에 넷째로 더했다.
 
-경위: [체계 v8.36 로그](../../../../documentation_system/Changelog/change_log_2026-08-09_v8.36_sdd_top_entry.md)
+경위: [체계 v8.36 로그](../../../../documentation_system/Changelog/change_log_2026-08-09_v8.36_sdd_top_entry.md)<!--r793443466813-->

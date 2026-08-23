@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t741796195175
 ---
 
 ## Phase 24 — 절 참조를 링크로 (체계 **v7.31**) ✅ (2026-08-03)

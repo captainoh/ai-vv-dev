@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t530879168120
 ---
 
 # 진척 — 절을 «이름» 으로 가리킨다
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 여섯 단 전부 |
-| **다음 작업** | 없음 — [보고](walkthrough.md) 로 넘어갔다 |
+| **다음 작업** | 없음 — [보고](walkthrough.md)<!--r682681900397--> 로 넘어갔다 |
 | **차단 요소** | 없음 — 표기와 하이픈 금지가 실측으로 정해졌다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r563552129705-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — 규격 🟢 (2026-08-18)
 
@@ -23,7 +24,7 @@ status: closed
 - [x] **[체계 §4.3.1]<!--r813540782699-->** 신설 — 표기 · 하이픈 금지 · 부여 조건 · 찾는 세 갈래
 - [x] `§4.2.0` 에 **`tag_index`**(`Tag.md`) 한 행
 - [x] 변경로그 `v8.82` · 색인 재생성(`검사 D14`)
-- [x] [`documentation_system` Phase 109](../../Implementation/documentation_system/doc_rules/feature_task/phase_109.md) ·
+- [x] [`documentation_system` Phase 109](../../Implementation/documentation_system/doc_rules/feature_task/phase_109.md)<!--r306009166357--> ·
       계획서 변경이력 9차
 
 🔴 **`§4.3.1` 본문은 손대지 않았다** — §4.3.2 가 *"기본은 이 절"* 이라고 **주종만 밝혔다.**
@@ -46,12 +47,12 @@ markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
 
 ## C단 — 생성기 🟢 (2026-08-18)
 
-- [x] `gen_tags.py` — 닻을 훑어 [`documents/Tag.md`](../../Tag.md) 를 만든다
+- [x] `gen_tags.py` — 닻을 훑어 [`documents/Tag.md`](../../Tag.md)<!--r299259570106--> 를 만든다
 - [x] `--check` 를 **`check_all` 10단계**로 · 두 skill 절에 등재(`검사 D4`)
 - [x] `--rename` — 사전의 별명을 전 문서에 반영
 - [x] `tag_index` 를 `type` 목록 · `ROOT_TYPES` · `FILENAME_TYPES` 에 등재
 - [x] 회귀 시험 `test_gen_tags.py` **10건** · 전체 **444건 통과**
-- [x] [`helpers` Phase 06](../../Implementation/tag_tool/gen_tags/feature_task/phase_01.md) ·
+- [x] [`helpers` Phase 06](../../Implementation/tag_tool/gen_tags/feature_task/phase_01.md)<!--r919390204103--> ·
       계획서 3차
 
 🔴 **단계 번호를 «뒤에» 붙였다** — 4 옆이 논리적이나 끼워 넣으면 5~9 가 밀린다.
@@ -66,7 +67,7 @@ markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
 - [x] 세 목록에 등재 — [체계 §4.6]<!--r111260224460--> · `doc-verify` · `doc-work`(`검사 D3` 통과)
 - [x] **심은 결함 넷**을 한 파일에 넣어 **넷 다 잡히는 것** 확인 · 정상 표기는 조용함
 - [x] 회귀 시험 `test_check_d15.py` **8건** · 전체 **452건 통과**
-- [x] [`doc_checker` Phase 108](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_108.md) ·
+- [x] [`doc_checker` Phase 108](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_108.md)<!--r835760462342--> ·
       계획서 13차
 
 🔴 **「사전이 최신인가」는 D15 가 안 본다** — `check_all` 10단계의 몫이다.
@@ -93,11 +94,11 @@ markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
 **기존 참조는 안 바꿨다** — `§N` 표기 8,965건은 그대로다.
 이 단계가 마련한 것은 **다음에 그 절을 옮길 때 쓸 이름**이며,
 전면 전환 여부는 `Project_Task` **예정 74**(점진 개편 원칙 뒤집기)가 정한다 —
-그 항목은 [204차](../../Project_Task/completed_181_210/entry_2026-08-19_reform_scope_reversal.md)로 닫혔다(링크 보수 · 2026-08-19).
+그 항목은 [204차](../../Project_Task/completed_181_210/entry_2026-08-19_reform_scope_reversal.md)<!--r595688990297-->로 닫혔다(링크 보수 · 2026-08-19).
 
 ## F단 — 정리 🟢 (2026-08-18)
 
-- [x] 시제품 기록과 [조사 문서](../../Analysis/tag_notation_probe.md)를 **낱말로 대조**했다
+- [x] 시제품 기록과 [조사 문서](../../Analysis/tag_notation_probe.md)<!--r120082191430-->를 **낱말로 대조**했다
 - [x] 🔴 **빠진 판단 하나를 찾아 보충** — 「그래프와 허브」. 허브 경유를 버린 근거가
       조사 문서에 없었다(답변-105 의 판정)
 - [x] `walkthrough` 작성 · **196차** 완료 등재 · `Project_Task` §1 에서 내림

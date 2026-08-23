@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-18
 status: closed
+tag: t682681900397
 ---
 
 # 결과 보고 — 절을 «이름» 으로 가리킨다
@@ -55,7 +56,7 @@ status: closed
 **숨으면서 링크되는 것은 하나도 없었다.** 링크를 버린 근거는
 절 참조 1,628건 중 링크가 **34건(2%)** 뿐이라는 실측이다 — **현행 유지**다.
 
-경위: [표기 시제품 실측](../../Analysis/tag_notation_probe.md)
+경위: [표기 시제품 실측](../../Analysis/tag_notation_probe.md)<!--r120082191430-->
 
 ### 3.2 기각된 결정을 무작위로 되돌렸다
 

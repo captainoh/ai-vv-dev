@@ -2,6 +2,7 @@
 type: guide
 updated: 2026-07-30
 status: reviewed
+tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
 ---
 
@@ -11,7 +12,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 |------|------|
 | **이 문서가 답하는 것** | *"새 장치에서 어떻게 설치하나"* |
 | **답하지 않는 것** | **왜 그렇게 하는가** — `SyRS`·`Decisions` 가 정본이다([체계 §3.9]<!--r467818249513-->) |
-| **다음 문서** | 설치 후 확인은 [verify.md](verify.md) · 일상 운용은 [workflow.md](workflow.md) |
+| **다음 문서** | 설치 후 확인은 [verify.md](verify.md)<!--r285635143294--> · 일상 운용은 [workflow.md](workflow.md)<!--r812776368279--> |
 | **수명주기** | **갱신** — 명령·버전이 바뀌면 고친다 |
 
 > **처음 이 저장소를 받았다면** 이 문서를 **위에서 아래로** 한 번 따라가면 된다.
@@ -82,7 +83,7 @@ git --version && python3 --version && yq --version
 | **Codex** | junction | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
-> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 `boundary`](../SyRS/SyRS.md) (SR-25[SR-25]<!--r850340688487--> 계열).
+> **CLI 자체의 설치는 범위 밖이다** → [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §3            (SR-25[SR-25]<!--r850340688487--> 계열).
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
 > Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
 
@@ -124,11 +125,11 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 |------|-----|
 | `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
 | `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 |
-| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)) |
+| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow.md](workflow.md)<!--r812776368279--> §2.1) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 
 - macOS / Linux: `bash install/install.sh` (symlink 사용)
-- 배포 모드별 동작은 [설계 문서](../SDD/typed_manifest_design.md) §배포 모드 정의가 정본이다
+- 배포 모드별 동작은 [설계 문서](../SDD/typed_manifest_design.md)<!--r993724034032--> §배포 모드 정의가 정본이다
 
 ---
 
@@ -145,7 +146,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 - `<repo-경로>` 는 clone 한 실제 경로로 바꾼다(예: `D:\AI_WorkSpace\ai_agent_skills`)
 - Claude 의 skills·agents·commands 는 **플러그인 번들로 로드**되므로 `~/.claude/` 에 junction 을 만들지 않는다(중복 로드 방지)
 - `install.ps1` 은 Claude 에 대해 **`CLAUDE.md` merge-block 만** 수행한다
-- 이후 편집·신규 추가는 **`/reload-plugins`** 만으로 반영된다 → [workflow.md](workflow.md)
+- 이후 편집·신규 추가는 **`/reload-plugins`** 만으로 반영된다 → [workflow.md](workflow.md)<!--r812776368279-->
 
 ---
 
@@ -173,14 +174,14 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - `CLAUDE.md`·`GEMINI.md` 는 **merge-block** 으로 주입한다 — 마커 **안**(작업 원칙)만 교체하고
   마커 **밖**(변경이력·부록 A·CLI 고유 메모)은 손대지 않는다.
   원칙을 고치려면 `profiles/workspace/CLAUDE.template.md`(SSOT)를 고치고 다시 실행한다.
-- **권한 목록(`permissions.allow`)은 이식하지 않는다** → [SR-21](../SyRS/SyRS.md)
-- **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/SyRS.md).
+- **권한 목록(`permissions.allow`)은 이식하지 않는다** → [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742-->
+- **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742-->.
   프로젝트 소스를 함께 옮기지 않은 장치에서는 그것이 **정상이다**.
 
 ### 4.2 MCP 서버 — **Claude 만 자동, 나머지는 직접 설치한다**
 
 **부트스트랩이 등록하는 것은 Claude 뿐이다**(`claude mcp add` 경유).
-Codex·Antigravity 는 **범위 밖**이다 → [SR-29](../SyRS/SyRS.md).
+Codex·Antigravity 는 **범위 밖**이다 → [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742-->.
 
 | CLI | 어떻게 | 설정이 놓이는 곳 |
 |---|---|---|
@@ -200,7 +201,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 > **왜 자동화하지 않나 (2026-08-04 결정)** — 세 CLI 의 등록 방식이 서로 달라
 > 배포기가 **CLI 별 분기**를 갖게 되고, 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은
 > **「설정 파일 동기화」로 되돌아간다.** 검토안은 「선언 편입」을 권고했으나 채택하지 않았다
-> → [검토안](../Works/mcp_integration/work_plan.md).
+> → [검토안](../Works/mcp_integration/work_plan.md)<!--r324274611038-->.
 
 ---
 
@@ -208,10 +209,10 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 
 | 하고 싶은 것 | 볼 곳 |
 |---|---|
-| **제대로 됐는지 확인** | [verify.md](verify.md) |
-| 안 될 때 | [verify.md](verify.md) §문제 해결 |
-| 일상 편집 → 동기화 | [workflow.md](workflow.md) |
-| 무엇을 안 받는지 | [SyRS §3 `boundary`](../SyRS/SyRS.md) |
+| **제대로 됐는지 확인** | [verify.md](verify.md)<!--r285635143294--> |
+| 안 될 때 | [verify.md](verify.md)<!--r285635143294--> §문제 해결 |
+| 일상 편집 → 동기화 | [workflow.md](workflow.md)<!--r812776368279--> |
+| 무엇을 안 받는지 | [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742--> §3            |
 
 ---
 

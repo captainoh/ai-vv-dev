@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t628417515056
 ---
 
 ## Phase 106 — `검사 D14` 판 번호 ↔ 변경로그 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — `D14` · 시험 · 세 목록 |
-| **계기** | 조율형 [`version_entry_check`](../../../../Works/version_entry_check/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`version_entry_check`](../../../../Works/version_entry_check/work_plan.md)<!--r363000501693--> — **Phase B** |
 | **성격** | 🔴 **이력 복구 뒤에** 켠다 — 먼저 켜면 2건이 그 자리에서 붉어진다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

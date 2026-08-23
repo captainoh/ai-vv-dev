@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t960195363484
 source:
   - documents/SDD/rule_monitoring_design.md
   - scripts/check_docs.py
@@ -56,8 +57,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | [체계 §3.4.2]<!--r399211200371--> 규격 | [`documentation_system` Phase 106](../../Implementation/documentation_system/doc_rules/feature_task/phase_106.md) |
-| B | 파서 · `D13` 교체 · 시험 | [`doc_checker` Phase 105](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_105.md) |
+| A | [체계 §3.4.2]<!--r399211200371--> 규격 | [`documentation_system` Phase 106](../../Implementation/documentation_system/doc_rules/feature_task/phase_106.md)<!--r442099700223--> |
+| B | 파서 · `D13` 교체 · 시험 | [`doc_checker` Phase 105](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_105.md)<!--r349748241736--> |
 | C | 실측 · 래칫 · 마감 | **여기**(이 폴더) |
 
 ## 5. 예상 결과 — 식으로 적는다

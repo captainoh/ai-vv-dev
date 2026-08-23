@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-09
 status: reviewed
+tag: t562316895776
 source:
   - scripts/normalize_frontmatter.py
   - scripts/relink_docs.py
@@ -11,11 +12,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §helper` — **번호를 쓰지 않는다**([체계 §3.4]<!--r426141148480--> 규격) |
 | **먼저 읽을 것** | 여기 것은 **요구 대응이 없다** — 그 판정은 아래 「요구인가 helper 인가」 |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
 
@@ -35,10 +36,10 @@ hook 은 *"볼 때다"* 를 내고 멈춘다. `SyRS` [SR-27]<!--r239583953602-->
 
 > **`gen_tags.py` 는 여기 없다 — helper 가 아니다** (2026-08-20).
 > 그 도구는 `SR-53`·`SR-55`~`SR-60` 을 **직접 이행한다** — 위 판정 질문의 «약속한 것» 쪽이다.
-> 설계는 [`SDD` Tag 도구](../tag_tool_design.md) 가 갖는다.
+> 설계는 [`SDD` Tag 도구](../tag_tool_design.md)<!--r400381723350--> 가 갖는다.
 > **종전에 12개 Phase 가 `helpers` Feature 에서 만들어졌으나 이 표에는 없었다** — 자리를 잘못 잡은 것이다.
 
-**절차의 정본은 여기가 아니다** — [`Guide/doc_migration.md`](../../Guide/doc_migration.md) 가 갖는다.
+**절차의 정본은 여기가 아니다** — [`Guide/doc_migration.md`](../../Guide/doc_migration.md)<!--r386066372161--> 가 갖는다.
 이 절은 *"무엇이고 왜 여기 있나"* 만 정한다([체계 §3.4.1]<!--r750361799249-->).
 
 ### 요구인가 helper 인가 — 먼저 묻는 것
@@ -114,5 +115,5 @@ hook 은 *"볼 때다"* 를 내고 멈춘다. `SyRS` [SR-27]<!--r239583953602-->
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§helper` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§helper` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

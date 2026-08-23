@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-08
 status: reviewed
+tag: t916856816557
 ---
 
 # 2026-08-08 · v8.31 — `Project_Task` 서술의 「완료 구역」을 「누적 구역」으로 넓혔다

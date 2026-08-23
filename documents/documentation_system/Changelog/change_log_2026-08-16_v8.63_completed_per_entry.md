@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t287442705595
 ---
 
 # 2026-08-16 · v8.63 — 완료 항목이 «파일 하나»가 된다
@@ -80,7 +81,7 @@ status: reviewed
 
 | 무엇 | 어디 |
 |---|---|
-| 검사기 · 생성기 · skill · 실물 | 조율형 [`completed_per_entry`](../../Works/completed_per_entry/work_plan.md) |
+| 검사기 · 생성기 · skill · 실물 | 조율형 [`completed_per_entry`](../../Works/completed_per_entry/work_plan.md)<!--r229491535179--> |
 | 🔴 **`검사 D7` 은 생성기가 선 «뒤에»** 지운다 | 같은 곳 — 감시 공백을 열지 않는다 |
 
 ## 용어 요약표

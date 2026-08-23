@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t889035898811
 ---
 
 ## Phase 113 — `검사 D15` 가 «문서 밖» 닻도 본다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` `check_tags()` · `tests/test_check_d15.py` |
-| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md) C단 |
+| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md)<!--r930429565626--> C단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

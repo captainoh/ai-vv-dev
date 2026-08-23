@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t349748241736
 ---
 
 ## Phase 105 — 이행표 파서 · `D13` 입도를 절 단위로 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — 이행표 파서 · `_chain_up` 교체 · 시험 |
-| **계기** | 조율형 [`mapping_table_parse`](../../../../Works/mapping_table_parse/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`mapping_table_parse`](../../../../Works/mapping_table_parse/work_plan.md)<!--r960195363484--> — **Phase B** |
 | **성격** | 규격(Phase 106)이 선 **뒤에** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

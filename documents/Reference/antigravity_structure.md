@@ -2,6 +2,7 @@
 type: reference
 updated: 2026-06-13
 status: reviewed
+tag: t314771297109
 ---
 
 # 레퍼런스: Antigravity(CLI/IDE)의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식

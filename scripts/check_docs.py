@@ -80,6 +80,9 @@ VALID_FIELDS = {
     "type", "updated", "status", "source", "id",
     "implements", "verifies", "status_impl", "verdict",
     "supersedes", "relates", "session", "generated_by",
+    # 🔴 «파일 닻» — 기계가 심는 유일한 필드다 (체계 §4.3.1 · ADR-DS-0021).
+    #    자리가 종류를 정한다: frontmatter 면 파일 닻, 본문이면 절 닻이다.
+    "tag",
 }
 
 # ── 체계 §4.2 type 전체 목록 (F4) ──────────────────────────────
@@ -1887,15 +1890,9 @@ TAG_ALIAS_KEY = re.compile(r"\[([^\[\]]{1,30})\](?:\([^)\n]*\))?<!--[tr](\d{12,}
 #   🔴 평평한 중첩 패턴으로 재면 «한 줄에 따로 있는» 정상 표기와 링크를 함께 삼킨다
 #      (2026-08-21 실측 오탐). 링크를 먼저 떼고 그 «안» 만 본다.
 LINK_TEXT = re.compile(r"\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\]\(")
-# 표지 + 절 번호를 «링크만» 으로 적은 것 — 열쇠가 없다 (체계 §4.3.1 · v8.111)
-LINK_ONLY = re.compile(
-    r"\[(?:체계|SyRS|SDD|MRS|OCD|계획서|명세|이 문서|ADR)[^\]\n]*§[\d.]+\]"
-    # 🔴 «열쇠» 가 뒤따르는지를 본다 — `<!--` 만 보면 기계 지시도 열쇠로 세어
-    #    `fixed` 가 검사를 끄게 된다(2026-08-22 실측). `fixed` 는 갱신 축이다.
-    r"\([^)\n]*\)(?!<!--[tr]\d)")
-# 🔴 기계 지시 — Tag 의 «형제» 다 (체계 §4.3.1 · v8.114). 별명도 번호도 없다.
-#    `no_check` 는 그 줄의 D15 를 «전부» 끈다 — 형태 판정을 포함한다.
-#    첫 사용처가 「일부러 틀린 예」라, 형태를 남기면 그 줄이 «영영» 운다.
+# 열쇠 «없는» `.md` 링크 — 판정 축이 목적지다 (체계 §4.3.1 · v8.122)
+PATHED_REF = re.compile(r"\]\([^)\n]*\)<!--r")   # 경로가 붙은 참조 — 별명이 아니다
+PLAIN_MD_LINK = re.compile(r"\]\(([^)\n]+\.md)\)(?!<!--[tr]\d)")
 TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
 # 옛 이름 — 회수하지 «않는다». 54건이 있고 상당수가 박제라 일괄 치환이 성립하지 않는다.
 DIRECTIVE_ALIAS = {"skip": ("no_check", "fixed")}
@@ -1963,6 +1960,29 @@ def check_tags(root: Path, docs_dir: Path,
     is_main = docs_dir.resolve() == home.resolve() or not home.is_dir()
     if is_main:
         judged += [d for d in extra_anchor_dirs if d.is_dir()]
+    # 🔴 «파일 닻» 은 frontmatter 에 산다 (체계 §4.3.1 · ADR-DS-0021).
+    #    본문만 훑으면 그 번호를 가리키는 참조가 통째로 «닻이 없다» 로 보고된다.
+    #    `Tag.md` 도 담는다 — 본문은 건너뛰지만 그 파일 «자신» 은 가리킴의 대상이다.
+    FM_ANCHOR = re.compile(r"^t(\d{12,})$")
+
+    anchored: set = set()          # 닻을 «가진» 파일 — 목적지 판정의 사전이다
+
+    def _fm_anchors(where: list) -> None:
+        # 🔴 «파일» 단위로 거른다 — 판정 축과 보충 축이 같은 폴더일 수 있어
+        #    폴더 비교로는 모자라다. 한 자리는 «한 번만» 센다(2026-08-21 선례).
+        picked: set = set()
+        for f in [x for d in where if d.is_dir() for x in sorted(d.rglob("*.md"))]:
+            if f.resolve() in picked:
+                continue
+            picked.add(f.resolve())
+            d = load(f, root)
+            m = FM_ANCHOR.match(str(d.frontmatter.get("tag", "")).strip())
+            if m:
+                anchors.setdefault(m.group(1), []).append(f"{d.rel}:1")
+                anchored.add(f.resolve())
+
+    _fm_anchors(judged + [home] + extra_anchor_dirs)
+
     for f in [x for d in judged for x in sorted(d.rglob("*.md"))]:
         if f.name == "Tag.md" or f.resolve() in seen:
             continue
@@ -2003,13 +2023,26 @@ def check_tags(root: Path, docs_dir: Path,
                                            "링크의 «표시 글자» 안에 Tag 가 들었다",
                                            "경로는 링크 «안», 열쇠는 링크 «밖» 이다 — "
                                            "`[별명](경로)<!--r번호-->` 로 편다"))
-                # 🔴 링크만 쓰고 열쇠가 없는 형태 — 절이 이사하면 조용히 어긋난다
-                for m in LINK_ONLY.finditer(bare):
-                    out.append(Finding("D15", doc.rel, i,
-                                       "열쇠 없이 링크로만 절을 가리킨다",
-                                       "클릭이 필요하면 `[별명](경로)<!--r번호-->` · "
-                                       "아니면 경로를 뗀다(체계 §4.3.1)"))
+                # 🔴 판정 축은 «목적지» 다 (체계 §4.3.1 · v8.122).
+                #    종전의 「표지 낱말 + §번호」는 표기의 «모양» 을 재어,
+                #    문서명을 백틱으로 감싸면 그대로 빠져나갔다(실측 19건).
+                #    목적지는 링크가 이미 담은 «사실» 이라 표기와 무관하다.
+                #    🔴 닻이 «없는» 목적지는 대상이 아니다 — 그것이 규격상 «바닥» 이다
+                #       (폴더 · 비-`.md` · 저장소 밖 · 배포 자산).
+                for m in PLAIN_MD_LINK.finditer(bare):
+                    tgt = (doc.path.parent / m.group(1).split("#")[0]).resolve()
+                    if tgt in anchored:
+                        out.append(Finding("D15", doc.rel, i,
+                                           "목적지가 `.md` 인데 열쇠가 없다",
+                                           "`[별명](경로)<!--r번호-->` 로 적는다 — "
+                                           "경로는 파생값이고 열쇠가 정본이다(체계 §4.3.1)"))
+            # 🔴 «경로가 붙은 참조» 는 별명을 주장하지 않는다 (체계 §4.3.1 · v8.122).
+            #    파일 닻은 별명을 갖지 않으므로, 그 자리의 표시 글자는 «관계어» 다 —
+            #    `경위`·`계획서`·`진척` 처럼 그 링크가 무슨 역할인지 말할 뿐이다.
+            #    세면 관계어마다 「번호 여럿」이 떠 알림이 죽는다(실측 146건).
             for m in TAG_ALIAS_KEY.finditer(line):
+                if PATHED_REF.search(m.group(0)):
+                    continue
                 by_alias.setdefault(m.group(1), set()).add(m.group(2))
             ok = {(m.group(1), m.group(2)) for m in TAG_OK.finditer(line)}
             for m in TAG_BAD.finditer(line):

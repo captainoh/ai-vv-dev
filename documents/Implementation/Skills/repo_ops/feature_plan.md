@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-17
 status: draft
+tag: t181589982462
 source:
   - documents/SDD/skill_layer_design.md
   - skills/subtree-absorb/SKILL.md
@@ -13,22 +14,22 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md) §2 「저장소 운용」 |
+| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 「저장소 운용」 |
 | **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
-| **진척** | [feature_task.md](feature_task.md) |
+| **진척** | [feature_task.md](feature_task.md)<!--r684575233783--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]
 > **이 폴더는 «앞으로» 를 담는다.** 2026-07-29 에 무엇을 왜 만들었는지는
-> [`Works/skillization`](../../../Works/skillization/work_plan.md) 이 **박제로** 갖는다.
+> [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> 이 **박제로** 갖는다.
 > **소급해 옮기지 않는다**([체계 §5.4]<!--r612884306329-->).
 
 ---
 
 ## 1. 왜 이 셋이 한 묶음인가
 
-**설계가 이미 정했다** — [`skill_layer_design`](../../../SDD/skill_layer_design.md) §2.
+**설계가 이미 정했다** — [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2.
 *"묶음이 `Implementation/Skills/<묶음>/` 의 단위다. 스킬 하나마다 폴더를 만들지 않는다."*
 
 | 스킬 | 무엇을 하나 |
@@ -54,7 +55,7 @@ skills/
 | `wiki-*` | `restore_wiki.py` · `sync_wiki.py` 등 | 🔴 **`Dev_Wiki` 저장소** |
 
 **이 묶음만 남의 저장소 도구를 부른다.**
-[`SDD`](../../../SDD/skill_layer_design.md) §1.2 가 정한 두 자리
+[`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.2 가 정한 두 자리
 (저장소 `scripts/` · skill 안 `scripts/`) **어느 쪽도 아니다.**
 
 - 결과: **이 저장소만으로 검증할 수 없다** — `Dev_Wiki` 가 있어야 한다.
@@ -94,7 +95,7 @@ skills/
 
 | 무엇 | 어디로 |
 |---|---|
-| `doc-*` 네 스킬 | [`doc_procedure`](../doc_procedure/feature_plan.md) |
+| `doc-*` 네 스킬 | [`doc_procedure`](../doc_procedure/feature_plan.md)<!--r682138365086--> |
 | `change-contract` | **다른 저장소에도 설치된다** — `boundary` 가 다르다 |
 | `pilot-hello` | **제품이 아니다**(배포 검증용) — 폴더를 만들지 않는다 |
 
@@ -104,13 +105,13 @@ skills/
 **앞으로 할 일을 지어내 적지 않는다.**
 
 **2026-08-14 — 셋의 표기를 정리했다**(`W9`·`W2` · 기호 정의 한 줄). 내용은 그대로다.
-경위는 [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md) 이 갖는다.
+경위는 [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135--> 이 갖는다.
 
 ---
 
 ## 변경이력
 
-- **2026-08-17** — **`subtree-absorb` 를 `module형` 으로**(체계 `v8.70` · [Phase 03](feature_task/phase_03.md)).
+- **2026-08-17** — **`subtree-absorb` 를 `module형` 으로**(체계 `v8.70` · [Phase 03](feature_task/phase_03.md)<!--r333441121145-->).
   이 skill 을 부르는 순간이 **module 이 태어나는 순간**이라, 옛 이름을 두면 실물이 계속 그 이름으로 태어난다.
 
 - **2026-08-09** — 최초 작성. **고친 기록을 담을 자리가 없다**는 진단으로 열었다.

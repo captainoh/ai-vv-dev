@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t330809508461
 ---
 
 ## Phase 21 — `source:` 규격 확정 · `MISSING` 12 → 0 ✅ (2026-08-03)

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t171210506247
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/SyRS.md
@@ -15,7 +16,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`OCD`](../../OCD/OCD.md) `OC-0005` · [`SyRS`](../../SyRS/SyRS.md) `SR-53` · [`SDD`](../../SDD/documentation_system_design.md) `DD-DS-04` · 체계 §4.3.2 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r282361524866--> · 결과는 [walkthrough](walkthrough.md)<!--r265828392349--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
@@ -24,7 +25,7 @@ source:
 
 ## 1. 배경 — 규격이 「사전 하나」를 전제한다
 
-[Tag 도입](../tag_identifiers/walkthrough.md)이 세운 규격은 **루트 하나에 사전 하나**를 전제한다.
+[Tag 도입](../tag_identifiers/walkthrough.md)<!--r682681900397-->이 세운 규격은 **루트 하나에 사전 하나**를 전제한다.
 [체계 §4.3.1]<!--r813540782699--> 도 `gen_tags.py` 도 그렇다.
 
 **실물은 그렇지 않다**(사용자 판정 · 2026-08-18).
@@ -32,7 +33,7 @@ source:
 | 상황 | 왜 사전이 필요한가 |
 |---|---|
 | `documents/` 안에 **여럿** | 사람이 **임의의 자리**에 둘 수 있다 |
-| 단독 배포 폴더 | [`documentation_system/`](../../documentation_system/README.md) 만 떼어 가도 이름을 찾아야 한다 |
+| 단독 배포 폴더 | [`documentation_system/`](../../documentation_system/README.md)<!--r788597774391--> 만 떼어 가도 이름을 찾아야 한다 |
 | `subtree` 흡수 | 문서 루트마다 갖는다 |
 
 **실측(2026-08-18)** — 지금 구조에서 둘째 사전을 두면 `gen_tags` 가 **정본만** 갱신하고
@@ -80,9 +81,9 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `OCD` [OC-0005]<!--r916435838900--> · `SyRS` [SR-53]<!--r500305489772--> | 여기(이 폴더) |
-| B | `SDD` [DD-DS-04]<!--r422655843319--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| C | `gen_tags` 다중 대상 · 상대경로 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| D | `검사 D15`·`E3` 확인 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) |
+| B | `SDD` [DD-DS-04]<!--r422655843319--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| C | `gen_tags` 다중 대상 · 상대경로 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| D | `검사 D15`·`E3` 확인 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | E | 검증 · 마감 | 여기(이 폴더) |
 
 **`OCD` 를 이행하는 Feature 는 없다** — 사슬 꼭대기라 이행 주체가 없어 이 폴더가 직접 받는다.

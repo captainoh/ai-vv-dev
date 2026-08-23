@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-05
 status: reviewed
+tag: t113969949622
 ---
 
 # 2026-08-05 · v8.2 — 진입점·짝 문서를 폴더 안으로, 변경이력을 «변경 하나 = 파일 하나» 로
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 배치 · `체계 §4.10` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -29,4 +30,4 @@ status: reviewed
   중복 블록 제거 + **180파일 LF 재정규화**로 복구했다.
 - 블라인드 치환이 **박제 구역**(변경이력)을 고쳤다. 되돌리고 `type`·`status` 필터를 넣었다.
 
-경위: [doc_system_relocate](../../Works/doc_system_relocate/walkthrough.md)
+경위: [doc_system_relocate](../../Works/doc_system_relocate/walkthrough.md)<!--r245522556625-->

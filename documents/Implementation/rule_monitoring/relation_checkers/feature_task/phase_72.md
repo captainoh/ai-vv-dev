@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t597995148419
 ---
 
 ## Phase 72 — 변경 계약에 정규식 조건 · 예정 마감 규칙 ✅ (2026-08-14)
@@ -31,4 +32,4 @@ status: closed
 층을 갈라 두 장치가 겹치지 않게 했다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/closing_enforcement`](../../../../Works/closing_enforcement/work_plan.md) Phase B.
+[`Works/closing_enforcement`](../../../../Works/closing_enforcement/work_plan.md)<!--r925091789489--> Phase B.

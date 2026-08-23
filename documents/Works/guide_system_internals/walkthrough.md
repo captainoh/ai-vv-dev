@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-08-13
 status: closed
+tag: t255055930312
 ---
 
 # 완료 보고 — 역공학 안내서
 
 | 항목 | 내용 |
 |------|------|
-| **무엇을 했나** | [`Guide/system_internals.md`](../../Guide/system_internals.md) 신설 — 355줄 · 10개 절 |
+| **무엇을 했나** | [`Guide/system_internals.md`](../../Guide/system_internals.md)<!--r471284716543--> 신설 — 355줄 · 10개 절 |
 | **계기** | 사용자 요청 — *"제3자가 코드와 skill 을 역으로 읽는 데 쓰게"* |
 | **완료일** | 2026-08-13(`Project_Task` 112차) |
 | **성격** | **박제** — 그때의 사실이다 |
@@ -58,7 +59,7 @@ status: closed
 본문 §4.2 에 `H7` 의 판별 문구를 **인용**했더니, 그 줄이 `검사 W9` 에 걸려 hook 출력에 실렸고
 `H7` 이 **다른 문서**의 알림과 짝지었다. **감시 문구를 문서에 적는 순간 그 문서가 감시 대상이 된다.**
 
-수정은 별건으로 처리했다 → [`hooks` Phase 65](../../Implementation/rule_monitoring/hooks/feature_task/phase_65.md).
+수정은 별건으로 처리했다 → [`hooks` Phase 65](../../Implementation/rule_monitoring/hooks/feature_task/phase_65.md)<!--r348170026912-->.
 
 ---
 

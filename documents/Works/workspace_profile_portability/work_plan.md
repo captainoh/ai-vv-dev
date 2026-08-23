@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-27
 status: closed
+tag: t966536980818
 ---
 
 > 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**
@@ -16,7 +17,7 @@ status: closed
 >
 > **개명된 것은 «자산» 하나뿐이다.** [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 개명한 이유가 바로
 > **한 이름이 두 가지를 가리켜서**였으므로, 여기서 다시 뭉치면 그 목적이 무너진다.
-> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md) · 두 뜻의 구별: [claude_memory_system](../../Reference/claude_memory_system.md)
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> · 두 뜻의 구별: [claude_memory_system](../../Reference/claude_memory_system.md)<!--r827585985672-->
 
 # 개발 계획서 — 작업방식 프로필(cross-harness agent profile) 이식 체계 구축
 

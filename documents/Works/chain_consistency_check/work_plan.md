@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t190274841767
 source:
   - documents/SyRS/SyRS.md
   - documents/Integration_Test/Integration_Test.md
@@ -54,8 +55,8 @@ source:
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `SyRS` [SR-42]<!--r398065835275--> · 선행 실물 | **여기**(이 폴더) |
-| B | `SDD` §10 · [DD-RM-09]<!--r199281884634--> | [`rule_monitoring` Phase 23](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_88.md) |
-| C | `검사 D13` · 시험 · 세 목록 | [`doc_checker` Phase 104](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_104.md) |
+| B | `SDD` §10 · [DD-RM-09]<!--r199281884634--> | [`rule_monitoring` Phase 23](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_88.md)<!--r906872303782--> |
+| C | `검사 D13` · 시험 · 세 목록 | [`doc_checker` Phase 104](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_104.md)<!--r655934143942--> |
 | D | 래칫 · 마감 | **여기** |
 
 ## 5. 순서

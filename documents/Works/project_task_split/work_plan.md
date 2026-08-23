@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-08
 status: closed
+tag: t432943685717
 source:
   - documents/SDD/rule_monitoring/02_overview.md
   - scripts/check_docs.py
@@ -12,8 +13,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD §2`](../../SDD/rule_monitoring/02_overview.md) — 검사 `W8`·`W4` 의 「한 곳만 본다」 서술 |
-| **진척** | [work_task.md](work_task.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r946237095880--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r775007572991--> |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다([체계 §3.8.1]<!--r437816781805-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
@@ -127,7 +128,7 @@ cap 초과 3문서 중 열람 빈도가 가장 높은 것이 이것이다.
   규칙은 그대로이고 **대상만 옮겨 가는 것**이라 검사도 함께 옮긴다
 
 **Phase 1 의 산출은 이 폴더가 아니라 `doc_checker` Feature 진척에 적는다** —
-[`../../Implementation/rule_monitoring/doc_checker/feature_task.md`](../../Implementation/rule_monitoring/doc_checker/feature_task.md).
+[`../../Implementation/rule_monitoring/doc_checker/feature_task.md`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103-->.
 폴더 인식 헬퍼는 **이 작업이 끝난 뒤에도 계속 사는 기능**이고,
 검사 `W10`(69차)·`W11`(71차)이 같은 자리에 기록된 선례가 있다.
 **여기에만 적으면 나중에 *"`doc_checker` 가 왜 폴더를 읽나"* 를 그 진척서에서 찾지 못한다.**
@@ -213,7 +214,7 @@ documents/Project_Task/completed_061_090.md
 | 체계 | v8.27 | **v8.28** — §3.12.2 신설 |
 
 **계획과 갈린 것 둘** — 「좁히는 기준 실측」은 **전제가 틀려 하지 않았고**,
-`_completed_archive()` 는 **계획에 없던 산출**이다. 경위는 [walkthrough](walkthrough.md) §1.
+`_completed_archive()` 는 **계획에 없던 산출**이다. 경위는 [walkthrough.md](walkthrough.md)<!--r775007572991--> §1.
 
 **남은 것**: cap 초과 문서 **둘**(`SyRS` · `typed_manifest_design`).
 그쪽은 **절 단위 분할**이라 [체계 §3.15]<!--r684398677296--> 를 따른다 — **이번 것과 축이 다르다**([체계 §3.13.2]<!--r263143846134--> 대비).

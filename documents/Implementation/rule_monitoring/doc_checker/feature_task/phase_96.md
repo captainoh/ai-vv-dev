@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t937082262623
 ---
 
 ## Phase 96 — 옛 `type` 값 넷을 회수한다 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` |
-| **계기** | 조율형 [`type_attachment`](../../../../Works/type_attachment/work_plan.md) — **4단계** |
+| **계기** | 조율형 [`type_attachment`](../../../../Works/type_attachment/work_plan.md)<!--r473572991257--> — **4단계** |
 | **성격** | 🔴 **부착이 끝난 «뒤에만» 한다** — 먼저 걷으면 남은 문서가 그 자리에서 막힌다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

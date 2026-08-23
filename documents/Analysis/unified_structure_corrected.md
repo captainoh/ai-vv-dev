@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-06-22
 status: reviewed
+tag: t804989551788
 ---
 
 # 분석 보고서: AI CLI 통합 Skill/Agent Git 저장소 구조 및 유지보수성 (정정·보강판)

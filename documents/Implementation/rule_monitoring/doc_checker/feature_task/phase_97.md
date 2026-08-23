@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t288422277173
 ---
 
 ## Phase 97 — `template` 값을 받고, 자리는 열고 이름은 잠근다 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `tests/test_check_docs.py` |
-| **계기** | 조율형 [`type_moc_template`](../../../../Works/type_moc_template/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`type_moc_template`](../../../../Works/type_moc_template/work_plan.md)<!--r679324046182--> — **Phase B** |
 | **성격** | 규격(체계 `v8.69`)이 먼저 섰다 — 코드가 그것을 받는다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** — 상태 표시 전용

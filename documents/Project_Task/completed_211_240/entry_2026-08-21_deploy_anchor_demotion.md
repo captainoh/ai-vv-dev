@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-21
 status: reviewed
+tag: t833703141403
 ---
 
 # 219차 — 배포본이 닻을 복제하는 것을 끊었다 (2026-08-21)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [`deploy_anchor_demotion`](../../Works/deploy_anchor_demotion/walkthrough.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [`deploy_anchor_demotion`](../../Works/deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -29,7 +30,7 @@ status: reviewed
 **사슬 문서를 세 번 썼다** — 진단을 `OCD` 에, 구현을 `SyRS` 에, 현재 코드 상태를 `SDD` 에
 적었다가 되돌렸다. 넷 다 규칙은 이미 있었고 **기존 문서를 본보기로 삼은 것**이 원인이다.
 
-**동봉안 둘을 기각했다**([ADR-0018](../../Decisions/0018_reject_bundling_for_deploy.md)) —
+**동봉안 둘을 기각했다**([ADR-0018](../../Decisions/0018_reject_bundling_for_deploy.md)<!--r547908311624-->) —
 규칙서는 링크 507개를 깨고, 사전은 **이름만 주고 내용은 못 준다**.
 
 🔴 **낡은 기준선이 새 결함 62건을 가렸다** — `D15` 기준선이 63으로 남아 있었다.

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t857722796191
 ---
 
 ## Phase 2 — 핵심 원칙에 둘을 더했다 ✅ (2026-08-09 · 체계 v8.35)
@@ -22,5 +23,5 @@ status: closed
 [체계 §3.8]<!--r255637057060--> 의 판별 축은 **「그 작업으로 종료되는가」** 다. 규칙서는 종료되지 않는다.
 `rule_monitoring` 이 검사기 코드 수정을 Phase 로 담는 것과 같은 형태다.
 
-경위: [`Works/sdd_design_principles/`](../../../../Works/sdd_design_principles/walkthrough.md)(Phase-1) ·
-[체계 v8.35 로그](../../../../documentation_system/Changelog/change_log_2026-08-09_v8.35_two_more_principles.md)
+경위: [`Works/sdd_design_principles/`](../../../../Works/sdd_design_principles/walkthrough.md)<!--r637689442589-->(Phase-1) ·
+[체계 v8.35 로그](../../../../documentation_system/Changelog/change_log_2026-08-09_v8.35_two_more_principles.md)<!--r672904663886-->

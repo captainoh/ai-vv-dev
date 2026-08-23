@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t210587518486
 ---
 
 ## Phase 62 — 검사 묶음이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)

@@ -2,6 +2,7 @@
 type: reference
 updated: 2026-08-03
 status: reviewed
+tag: t827585985672
 source:
   - manifest.yaml
   - documents/Analysis/shared_asset_isolation.md
@@ -19,7 +20,7 @@ source:
 | **목적** | Claude 의 자동 메모리가 **어디에 · 어떤 종류로 · 어떻게** 동작하는지 조회용으로 고정한다 |
 | **한 줄 답** | `MEMORY.md` 는 **색인**이다. 사실 본문은 **별도 파일**에 있고 색인에는 한 줄 포인터만 넣는다 |
 | **가장 자주 틀리던 곳** | 옛 `ai_agent_skills/memory/` 와 이름이 같았다. 🟢 **2026-07-30 `directives/` 로 개명해 해소** — §6 |
-| **범위 밖** | 팀 공유 시 오염 위험 → [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md) 이 정본. §9 참조 |
+| **범위 밖** | 팀 공유 시 오염 위험 → [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md)<!--r226905524817--> 이 정본. §9 참조 |
 | **실측일** | 2026-07-29 |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -179,7 +180,7 @@ metadata:
 ## 6. 이름이 겹쳤던 함정 — 2026-07-30 개명으로 **해소됨**
 
 > **해소.** `ai_agent_skills/memory/` 는 **`ai_agent_skills/directives/`** 로 개명됐다
-> (근거: [ADR-0002](../Decisions/0002_memory_asset_rename.md) · 이행 2026-07-30).
+> (근거: [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> · 이행 2026-07-30).
 > **이 절을 지우지 않는 이유**: 옛 이름을 기억하는 사람과 옛 문서가 여전히 `memory/` 로 찾는다.
 > 아래 표는 **무엇과 무엇이 달랐는지**를 남긴다.
 
@@ -258,7 +259,7 @@ metadata:
 | 질문 | 정본 |
 |---|---|
 | **어디에 있고 어떻게 동작하나** (배치·유형·로딩·형식) | **이 문서** |
-| **팀이 공유할 때 오염되는가** (격리·누출 경로·commit 위생) | [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md) |
+| **팀이 공유할 때 오염되는가** (격리·누출 경로·commit 위생) | [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 
 두 문서가 **겹치는 사실은 한 줄뿐**이다 —
 *"Claude 자동메모리는 `~/.claude/projects/<path>/memory/` 이며 per-user 이고 repo 밖이다."*
@@ -297,7 +298,7 @@ cat ~/.claude/projects/<작업공간키>/memory/MEMORY.md
 
 | 후보 | 판정 |
 |---|---|
-| `memory_sharing_isolation/` 아래 두 번째 파일 | 답하는 질문이 다르다. 그 폴더는 **재분류 대상**이기도 하다.<br>🟢 **실제로 재분류됐다** — 지금은 [`Analysis/shared_asset_isolation.md`](../Analysis/shared_asset_isolation.md) 다(2026-07-30) |
+| `memory_sharing_isolation/` 아래 두 번째 파일 | 답하는 질문이 다르다. 그 폴더는 **재분류 대상**이기도 하다.<br>🟢 **실제로 재분류됐다** — 지금은 [`Analysis/shared_asset_isolation.md`](../Analysis/shared_asset_isolation.md)<!--r226905524817--> 다(2026-07-30) |
 | `Analysis/` | **아니다.** 이것은 *"재 보니 어떻더라"* 가 아니라 **조회용 사실**이다 |
 | **`Reference/`** | **채택.** Claude Code 가 바뀌면 **고쳐야 하는** 문서다 → 갱신형 |
 
@@ -318,12 +319,12 @@ cat ~/.claude/projects/<작업공간키>/memory/MEMORY.md
   머리글 표의 *"가장 자주 틀리는 곳"* 도 과거형으로 바꿨다.
 
 - **2026-07-30** — §6(이름이 겹치는 함정)에 **결정 포인터**를 붙였다.
-  `memory` 자산을 `directives` 로 개명하기로 결정됐다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md).
+  `memory` 자산을 `directives` 로 개명하기로 결정됐다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->.
   이 문서가 적어 둔 *"정체: 자동 로드 지침(instruction)"* 이 **개명 판단의 결정적 근거**가 되었다.
 
 - **2026-07-29** — 최초 작성. 2026-07-29 세션의 질문과 답변-003 을 조회용 문서로 옮겼다.
   실측으로 확인한 것: 작업공간 키 치환 규칙 · **전역 메모리 부재** · 2단 로딩 · 나이 경고 구역.
-  기존 [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md)(2026-06-19)과의 **경계를 §9 에 명시**했다.
+  기존 [메모리 공유·격리 분석](../Analysis/shared_asset_isolation.md)<!--r226905524817-->(2026-06-19)과의 **경계를 §9 에 명시**했다.
 
 ---
 

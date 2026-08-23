@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-20
 status: closed
+tag: t914686414475
 implements: [DD-TT-01]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-TT-01]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `read_dict`·`apply_dict`·`build` 열 둘·머리글 · 시험 4건 |
-| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md) — **Phase 7** |
+| **계기** | 조율형 [`tag_alias_model`](../../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — **Phase 7** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

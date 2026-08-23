@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-23
 status: closed
+tag: t916986519196
 implements: [DD-TT-07]
 source:
   - scripts/gen_tags.py
@@ -12,9 +13,9 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../../SDD/tag_tool_design.md) — `DD-TT-07` |
+| **상위** | [`SDD` Tag 도구 설계](../../../../SDD/tag_tool_design.md)<!--r400381723350--> — `DD-TT-07` |
 | **변경 대상** | `scripts/gen_tags.py` · `scripts/check_docs.py` |
-| **경위** | 조율형 [`tag_nest_prevention`](../../../../Works/tag_nest_prevention/work_plan.md) — **단계 C** |
+| **경위** | 조율형 [`tag_nest_prevention`](../../../../Works/tag_nest_prevention/work_plan.md)<!--r465516478408--> — **단계 C** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · **자주 틀리는 곳**은 볼드로 적는다
 

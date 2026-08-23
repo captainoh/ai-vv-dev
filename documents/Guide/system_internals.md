@@ -1,7 +1,8 @@
 ---
 type: guide
-updated: 2026-08-19
+updated: 2026-08-23
 status: reviewed
+tag: t471284716543
 source:
   - hooks/hooks.json
   - hooks/doc_check_notice.py
@@ -24,7 +25,7 @@ source:
 |------|------|
 | **누구를 위한 문서인가** | 이 저장소를 처음 보는 사람이 **코드와 skill 을 역으로 읽어 나갈 때** |
 | **무엇을 담나** | 두 시스템의 구조 · **호출 순서와 발화 조건** · 파일 사이의 결합 |
-| **무엇을 담지 않나** | 규칙 «전문» — 정본은 [문서 체계](../documentation_system/README.md) 가 갖는다 |
+| **무엇을 담지 않나** | 규칙 «전문» — 정본은 [문서 체계](../documentation_system/README.md)<!--r788597774391--> 가 갖는다 |
 | **읽는 순서** | §1 지도 → §4 호출 순서 → §2·§3 부품 → §7 요구 대응 |
 | **성격** | 갱신형. 코드가 바뀌면 이 문서도 바뀐다(frontmatter `source:` 가 그것을 감시한다) |
 
@@ -440,7 +441,7 @@ main()                                            PostToolUse 마다
 | 트리거 | `walkthrough.md` 작성 · frontmatter `status: closed` |
 | **제외** | **완료 등재** — `검사 D5` 가 사후 대조하고, 등재는 마감의 **마지막** 조각이다 |
 | 억제 | `already_touched()` **재사용** — 파일당 1회 |
-| 말하는 것 | [기계가 못 보는 규칙 **넷**](../Analysis/doc_work_uncheckable_rules.md) — 이름만, 전문은 안 베낀다 |
+| 말하는 것 | [기계가 못 보는 규칙 **넷**](../Analysis/doc_work_uncheckable_rules.md)<!--r439762827303--> — 이름만, 전문은 안 베낀다 |
 
 **판정은 편집 «후» 파일을 읽는다** — `tool_input` 은 `Write`·`Edit`·`MultiEdit` 마다 필드가 달라
 파싱하지 않는다. `PostToolUse` 시점에는 파일이 이미 디스크에 있다.
@@ -769,6 +770,28 @@ frontmatter 52줄 · 링크 22곳 · 코드 span 562 파일이 실제로 오염�
 
 **순서는 닻 → 생성 → 동기화다.**
 
+##### 파일 닻은 frontmatter 에 산다 — 심기 · 전환 · 보존
+
+**절 닻과 «자리» 로 갈린다** — frontmatter 면 파일, 본문이면 절이다.
+
+| 모드 | 무엇 | 대상 |
+|---|---|---|
+| `--plant-anchors` | 없는 파일에 `tag: t번호` 를 심는다 | `documents/` · 발췌 사본 제외 |
+| `--convert-links` | 열쇠 «없는» `.md` 링크에 열쇠를 붙인다 | 경로가 목적지를 확정한다 |
+| (상시) 보존 | 사전을 다시 쓸 때 옛 `tag:` 를 되돌린다 | 머리가 통짜 템플릿이다 |
+
+**순서는 보존 → 심기 → 전환이다.** 보존이 없으면 심은 닻이 다음 실행에 사라지고,
+심기가 없으면 전환이 붙일 번호를 못 찾는다.
+
+**파일 닻은 별명을 갖지 않는다** — 사전의 별명 칸에 보이는 파일명은 **찾기 위한
+파생값**이다. `alias_index()` 가 파일 닻을 담으면 `_realias` 가 파일 참조의
+표시 글자를 전부 파일명으로 덮어, `경위`·`계획서` 같은 **관계어가 사라진다**
+(2026-08-23 실사고 · **2,938곳**).
+
+**생성기끼리도 다툰다** — `gen_work_task_index` 가 Phase 색인의 링크를 내는데,
+열쇠 없이 내면 `--convert-links` 가 뒤에서 붙여 색인이 영영 「어긋난다」로 뜬다.
+**생성기는 규격에 맞는 링크를 낸다** — 그쪽이 `_key_of()` 로 열쇠를 함께 적는다.
+
 #### `gen_work_task_index.py` — Feature 진척의 Phase 색인
 
 ```text
@@ -823,7 +846,7 @@ Implementation/**/feature_task/ 를 찾는다
 **실사고(2026-08-09)**: 「조사만이면 폴더를 만들지 않는다」가 체계에 **08-05** 에 들어왔는데
 `doc-place` 에는 **08-09 18:46** 에 반영됐다. 그 사이 **18:23** 에 한 작업이
 그 skill 의 1단계 표를 근거로 폴더를 만들었다 — **불렀어도 같은 답이었다.**
-경위: [`Analysis/skill_staleness_feasibility`](../Analysis/skill_staleness_feasibility.md) §10.
+경위: [`Analysis/skill_staleness_feasibility`](../Analysis/skill_staleness_feasibility.md)<!--r437830765359--> §10.
 
 ---
 
@@ -854,8 +877,8 @@ Implementation/**/feature_task/ 를 찾는다
 | [SR-40]<!--r260158705239-->·[SR-41]<!--r659844952337--> | 신설 환기 · 그 «이행» 되짚기 | `H2` · `H7` |
 | [SR-32]<!--r561898453301-->(다른 시점) | 규격 이탈을 **마감 순간에** 되먹인다 | `H8` — 검사기는 그대로, **시점만 다르다** |
 
-전문과 검증 방법은 [`SyRS`](../SyRS/SyRS.md) 가 갖는다. 설계 근거는
-[`SDD`](../SDD/rule_monitoring_design.md) 다.
+전문과 검증 방법은 [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> 가 갖는다. 설계 근거는
+[`SDD`](../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
 
 ---
 
@@ -896,6 +919,12 @@ Implementation/**/feature_task/ 를 찾는다
 ---
 
 ## 변경이력
+
+- **2026-08-23** — **`gen_tags.py` 의 파일 닻 절을 넣었다**(§4.11) — 심기·전환·보존 세 모드와
+  «자리로 가른다» 는 판정. 🔴 **`alias_index` 가 파일 닻을 담으면 관계어가 사라진다** —
+  실사고 2,938곳. 생성기끼리 같은 자리를 다투는 갈래도 함께 적었다.
+  경위: [`frontmatter_file_anchor`](../Works/frontmatter_file_anchor/walkthrough.md)<!--r207916803877-->
+
 
 - **2026-08-19** — **`gen_tags.py` 를 이 문서에 처음 넣었다**(§3.5 표 · §4.11 깊이 보기).
   그 도구는 `check_all` **10단계** 표에만 한 줄로 있었고 **본문 어디에도 없었다** —

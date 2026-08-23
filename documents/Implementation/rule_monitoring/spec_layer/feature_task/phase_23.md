@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t996189893683
 ---
 
 ## Phase 23 — `H3`·상태 검사기를 코드에서 설계로 올렸다 ✅ (2026-08-03)

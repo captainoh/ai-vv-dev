@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t477439109871
 ---
 
 ## Phase 2 — 「너무 많다」 쪽을 적었다 ✅ (2026-08-13)

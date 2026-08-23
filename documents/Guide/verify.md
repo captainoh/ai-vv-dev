@@ -2,6 +2,7 @@
 type: guide
 updated: 2026-08-04
 status: reviewed
+tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
 ---
 
@@ -10,7 +11,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"제대로 됐는지 어떻게 아나"* · *"안 될 때 무엇을 보나"* |
-| **답하지 않는 것** | 설치 절차([install.md](install.md)) · 일상 동기화([workflow.md](workflow.md)) |
+| **답하지 않는 것** | 설치 절차([install.md](install.md)<!--r701349874799-->) · 일상 동기화([workflow.md](workflow.md)<!--r812776368279-->) |
 | **수명주기** | **갱신** |
 
 > **가장 중요한 확인은 §3 이다.** 명령이 통과해도 규약이 로드되지 않았을 수 있다.
@@ -102,7 +103,7 @@ python -m unittest discover -s tests -t tests                 # IT-02·IT-12·IT
 | **통과** | 절대경로 하드코딩을 지적하고 `--input` 인자로 받도록 제안한다 |
 | **실패** | 그냥 하드코딩해 준다 → 작업 원칙이 로드되지 않았다. **§4-1** 로 |
 
-> 이 검증이 확인하는 요구는 [SR-10](../SyRS/SyRS.md)(절대경로 하드코딩 금지)이다.
+> 이 검증이 확인하는 요구는 [SR-10](../SyRS/SyRS.md)<!--r689615740742-->(절대경로 하드코딩 금지)이다.
 
 ---
 
@@ -119,12 +120,12 @@ python -m unittest discover -s tests -t tests                 # IT-02·IT-12·IT
 ### 4-2. `'ai-agent-skills' not found in any marketplace`
 
 **원인**: `/plugin install` 을 먼저 실행했다.
-**조치**: **`marketplace add` → `install`** 순서로 다시 → [install.md](install.md) §3
+**조치**: **`marketplace add` → `install`** 순서로 다시 → [install.md](install.md)<!--r701349874799--> §3
 
 ### 4-3. `bootstrap_profile.ps1` 이 버전 오류를 낸다
 
 **원인**: `powershell.exe`(5.1)로 실행했다.
-**조치**: **`pwsh`** 로 실행 → [install.md](install.md) §1.3
+**조치**: **`pwsh`** 로 실행 → [install.md](install.md)<!--r701349874799--> §1.3
 
 ### 4-4. `powershell-yaml 모듈 필요` 오류
 
@@ -136,7 +137,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 
 | 증상 | 뜻 · 조치 |
 |---|---|
-| `(skip) … 경로 없음` | 🟢 **정상이다.** 그 프로젝트를 함께 옮기지 않았으면 건너뛰는 것이 맞다 → [SR-24](../SyRS/SyRS.md) |
+| `(skip) … 경로 없음` | 🟢 **정상이다.** 그 프로젝트를 함께 옮기지 않았으면 건너뛰는 것이 맞다 → [SR-10](../SyRS/SyRS.md)<!--r689615740742--> |
 | `(skip) … enabled=false` | 의도된 비활성. 필요하면 `profiles/mcp/servers.yaml` 에서 켠다 |
 | 등록 실패 경고 | 부트스트랩이 **수동 실행용 명령을 그대로 출력**한다. 복사해 직접 실행 |
 | `claude mcp list` 에서 `failed` | 그 서버의 실행 파일(`npx`·`uvx`·`ffmpeg`)이 있는지 확인 |
@@ -157,14 +158,14 @@ Install-Module powershell-yaml -Scope CurrentUser
 | Codex | 기존 스킬 *내용* 편집은 즉시. **신규 스킬은 `install.ps1` 재실행** |
 | Antigravity | copy 배포라 **항상 `install.ps1` 재실행** |
 
-한 번에: `pwsh install/sync_all.ps1` → 자세한 판정은 [workflow.md](workflow.md) §2
+한 번에: `pwsh install/sync_all.ps1` → 자세한 판정은 [workflow.md](workflow.md)<!--r812776368279--> §2
 
 ---
 
 ## 5. 되풀이되는 시험은 여기가 아니다
 
 - 이 문서는 **한 번 설치한 뒤 확인하는** 절차다.
-- **배포할 때마다 도는 시험**은 [Integration_Test](../Integration_Test/Integration_Test.md) 가 정본이다([체계 §3.7.1]<!--r735190863423-->).
+- **배포할 때마다 도는 시험**은 [Integration_Test](../Integration_Test/Integration_Test.md)<!--r233517272191--> 가 정본이다([체계 §3.7.1]<!--r735190863423-->).
 
 ---
 

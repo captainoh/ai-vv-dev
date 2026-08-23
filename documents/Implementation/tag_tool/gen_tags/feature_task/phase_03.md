@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t947083036005
 ---
 
 ## Phase 03 — 사전이 추적 ID 를 담는다 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — 정의처 넷 · 평문 참조 · 번호 안정성 |
-| **계기** | 조율형 [`tag_id_index`](../../../../Works/tag_id_index/work_plan.md) — **Phase C** |
+| **계기** | 조율형 [`tag_id_index`](../../../../Works/tag_id_index/work_plan.md)<!--r675973835632--> — **Phase C** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 

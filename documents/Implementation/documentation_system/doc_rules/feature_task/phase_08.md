@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t397148379678
 ---
 
 ## Phase 8 — 자리가 여럿일 때를 정했다 ✅ (2026-08-14 · 체계 v8.43)
@@ -28,4 +29,4 @@ status: closed
 사례가 **1건**이라 [체계 §4.5.5]<!--r569348331303--> 가 막는다. **조각남 2건째**가 되살릴 조건이다.
 
 **조율은 짝 작업이 갖는다** →
-[`Works/cross_cutting_work_spec`](../../../../Works/cross_cutting_work_spec/work_plan.md) Phase B.
+[`Works/cross_cutting_work_spec`](../../../../Works/cross_cutting_work_spec/work_plan.md)<!--r354852018361--> Phase B.

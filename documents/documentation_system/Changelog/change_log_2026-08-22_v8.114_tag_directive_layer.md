@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-22
 status: reviewed
+tag: t656906825304
 ---
 
 # 2026-08-22 · v8.114 — 기계 지시층을 열었다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | §4.3.1 — 「제외 표시」 아래에 **지시층 소절** 신설 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | 조율형 [`tag_directive_layer`](../../Works/tag_directive_layer/work_plan.md) — 단계 **A** |
+| **경위** | 조율형 [`tag_directive_layer`](../../Works/tag_directive_layer/work_plan.md)<!--r205349603384--> — 단계 **A** |
 
 ---
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t679339673640
 ---
 
 ## Phase 7 — skill 이 체계에서 갈라진 자리 넷 ✅ (2026-08-15)

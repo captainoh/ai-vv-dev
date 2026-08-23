@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t784124540040
 ---
 
 # 진척 — `SKILL.md` 의 참조 절 이름을 사전과 맞춘다
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 세 단 전부 (2026-08-18) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r599550665349--> 가 갖는다 |
 | **차단 요소** | 없음 — 선행 둘(199차·200차)이 끝났다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r897384974515-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — 도구 🟢 (2026-08-18)
 
@@ -36,7 +37,7 @@ status: closed
 ## C단 — 검증·마감 🟢 (2026-08-18)
 
 - [x] `V1`~`V5` 전부 통과 · 시험 **478건** · 변이 18종
-- [x] `walkthrough` · **201차** 등재 · [`helpers` Phase 10](../../Implementation/tag_tool/gen_tags/feature_task/phase_05.md)
+- [x] `walkthrough` · **201차** 등재 · [`helpers` Phase 10](../../Implementation/tag_tool/gen_tags/feature_task/phase_05.md)<!--r660907552309-->
 
 ---
 

@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-06
 status: closed
+tag: t842699901163
 ---
 
 # 폴더가 된 문서 규격 이전 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **보고서** | [walkthrough.md](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r575743170288--> |
+| **보고서** | [walkthrough.md](walkthrough.md)<!--r903452242635--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 ---
@@ -34,7 +35,7 @@ status: closed
   **전부 어제 내가 심은 포인터**이며, 어떤 검사기도 잡지 못한다(파일이 살아 있어 `E3` 통과).
   [체계 §7.2]<!--r738893163210--> (3)이 이미 *"절 번호를 grep 으로 전수 조사"* 라고 정했는데 계획에 안 넣었다.
   CRLF 는 재발하지 않았다 — 모든 치환을 `write_bytes()` 로 했다.
-  나머지는 [walkthrough §1](walkthrough.md) 이 갖는다.
+  나머지는 [walkthrough.md](walkthrough.md)<!--r903452242635--> §1 이 갖는다.
 
 - **2026-08-06 (1차)** — 착수. 🔴 **E3 오탐의 대응책이 틀렸다는 것이 착수 순간 드러났다** —
   앞 작업 보고서가 *"walkthrough 를 먼저 쓰면 나지 않는다"* 고 적었는데,

@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-06-13
 status: reviewed
+tag: t846568812936
 ---
 
 # AI CLI 통합 Skill/Agent Git 저장소 설계 개선 사항

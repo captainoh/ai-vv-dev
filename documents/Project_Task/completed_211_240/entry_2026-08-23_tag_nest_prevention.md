@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-23
 status: reviewed
+tag: t690606774846
 ---
 
 # 239차 — 중첩형을 «만드는» 쪽을 막았다 (2026-08-23)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`tag_nest_prevention`](../../Works/tag_nest_prevention/walkthrough.md) — 단계 A~D |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`tag_nest_prevention`](../../Works/tag_nest_prevention/walkthrough.md)<!--r732999639198--> — 단계 A~D |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -33,7 +34,7 @@ status: reviewed
 
 **설계를 세 번 썼다** — 1판은 이름만, 2판은 시점 서술이 박혔고, 3판에서
 축을 「중첩을 전후로 어떻게 파악하나」로 옮겼다. 서식 근거는
-[사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md) `SDD §4`(IEEE 1016)다.
+[사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md)<!--r977718749634--> `SDD §4`(IEEE 1016)다.
 
 **자리 판정을 검사기 쪽 한 벌로 모았다** — `link_text_spans()`·`strip_code_spans()`.
 `fence_mask`·`RECORD_ROW` 가 먼저 밟은 길이고, 이번엔 **재는 쪽과 만드는 쪽**이 나눠 쓴다.

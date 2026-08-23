@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t253719103272
 ---
 
 ## Phase 11 — 병기된 설계 항목을 보게 하고 정의처를 지켰다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` 「절 제목」 패턴 · `_key_ids()` · `tests/test_gen_tags.py` |
-| **계기** | 조율형 [`design_item_visibility`](../../../../Works/design_item_visibility/work_plan.md) B단 |
+| **계기** | 조율형 [`design_item_visibility`](../../../../Works/design_item_visibility/work_plan.md)<!--r918808340074--> B단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

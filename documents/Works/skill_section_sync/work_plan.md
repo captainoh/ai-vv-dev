@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-18
 status: closed
+tag: t897384974515
 source:
   - scripts/gen_tags.py
   - documents/Tag.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `skills/**/*.md` · `tests/` |
-| **진척** | [work_task.md](work_task.md) · 결과는 `walkthrough.md`(마감 때) |
+| **진척** | [work_task.md](work_task.md)<!--r784124540040--> · 결과는 `walkthrough.md`(마감 때) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
@@ -58,8 +59,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `gen_tags --sync-skills` · 시험 다섯 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
-| B | 126곳 적용 | [`skill_layer`](../../SDD/skill_layer_design.md) 산출물 — `skills/` |
+| A | `gen_tags --sync-skills` · 시험 다섯 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
+| B | 126곳 적용 | [`skill_layer`](../../SDD/skill_layer_design.md)<!--r455557823047--> 산출물 — `skills/` |
 | C | 검증 · 마감 | 여기(이 폴더) |
 
 ## 5. A단 — 도구

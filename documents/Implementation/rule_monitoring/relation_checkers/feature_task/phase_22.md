@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t559341914499
 ---
 
 ## Phase 22 — 「거짓 신선」 규칙 등재 ✅ (2026-08-03) · 사다리 3단

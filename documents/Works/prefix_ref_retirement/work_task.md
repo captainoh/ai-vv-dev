@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t835128761736
 ---
 
 # 접두형 은퇴 — 진척
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · [체계 §5.2.1]<!--r827212297369--> · `SDD/tag_tool_design.md` |
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 그쪽이 갖는다 |
+| **계획** | [work_plan.md](work_plan.md)<!--r128164531133--> — 조율표는 그쪽이 갖는다 |
 
 ---
 
@@ -18,13 +19,13 @@ status: closed
 - [x] A 시험 넷 — 이행 · 기록 행 · 코드 span · 멱등
 - [x] B 다시 쓰는 줄 1개 · `SKILL_REF` → `PREFIX_REF`
 - [x] C `--sync-refs` — **옮겨진 것 0건**(전부 도구가 안 보는 자리)
-- [x] C-2 **취소** — 기록 행 8건은 옮기지 않는다([계획서 §6](work_plan.md))
+- [x] C-2 **취소** — 기록 행 8건은 옮기지 않는다([work_plan.md](work_plan.md)<!--r128164531133--> §6)
 - [x] D 규격 `v8.115` · `SDD` 정정 · 옛 시험 6건 갱신
 - [x] V1~V4 검증
 
 ## 2026-08-22 — 종료
 
-**계획과 달랐던 것은 [walkthrough §1](walkthrough.md) 이 갖는다.**
+**계획과 달랐던 것은 [walkthrough §1](walkthrough.md)<!--r882629775530--> §1 이 갖는다.**
 
 ## 변경이력
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-17
 status: closed
+tag: t363000501693
 source:
   - documents/documentation_system/04_format.md
   - scripts/check_docs.py
@@ -57,8 +58,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 변경로그 3건 · 문장 · `README` | [`documentation_system` Phase 107](../../Implementation/documentation_system/doc_rules/feature_task/phase_107.md) |
-| B | `검사 D14` · 시험 · 세 목록 | [`doc_checker` Phase 106](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_106.md) |
+| A | 변경로그 3건 · 문장 · `README` | [`documentation_system` Phase 107](../../Implementation/documentation_system/doc_rules/feature_task/phase_107.md)<!--r916181855424--> |
+| B | `검사 D14` · 시험 · 세 목록 | [`doc_checker` Phase 106](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_106.md)<!--r628417515056--> |
 | C | 검증 · 래칫 · 마감 | **여기**(이 폴더) |
 
 ## 5. 검증

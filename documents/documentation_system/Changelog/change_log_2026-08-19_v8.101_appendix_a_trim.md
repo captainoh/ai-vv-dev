@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t426059078267
 ---
 
 # 2026-08-19 · v8.101 — 부록 A 를 A-1·A-5 로 줄였다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 부록 A · `Project_Task` 예정 7 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -48,4 +49,4 @@ A-2·A-3·A-4 를 **비워 둔다.** 옛 기록이 그 번호로 가리키고 �
 `triangle_game` 은 별개 git 저장소라 상대경로 링크가 `검사 E3` 를 부른다.
 `doc_checker` 계획서와 부록 A-1 모두 **링크 강등**으로 적었다.
 
-경위: [Phase 131](../../Implementation/documentation_system/doc_rules/feature_task/phase_131.md)
+경위: [Phase 131](../../Implementation/documentation_system/doc_rules/feature_task/phase_131.md)<!--r122455023056-->

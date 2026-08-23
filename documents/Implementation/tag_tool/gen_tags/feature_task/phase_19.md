@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t811432933846
 ---
 
 ## Phase 19 — 접두형을 «살리지 않고 옮긴다» 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `SKILL_REF` → **`PREFIX_REF`** · 다시 쓰는 줄 하나 |
-| **경위** | 조율형 [`prefix_ref_retirement`](../../../../Works/prefix_ref_retirement/work_plan.md) — 단계 **B·C** |
+| **경위** | 조율형 [`prefix_ref_retirement`](../../../../Works/prefix_ref_retirement/work_plan.md)<!--r128164531133--> — 단계 **B·C** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

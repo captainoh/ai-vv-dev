@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t765552225082
 ---
 
 # 231차 — 펜스 판정을 함수 하나로 모았다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`fence_mask_unification`](../../Works/fence_mask_unification/walkthrough.md) — A-1~A-5 |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`fence_mask_unification`](../../Works/fence_mask_unification/walkthrough.md)<!--r673028082474--> — A-1~A-5 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t518981242911
 ---
 
 ## Phase 10 — 변경 계약을 공통화 ✅ (2026-07-31) · SR-30[SR-30]<!--r880583194675-->

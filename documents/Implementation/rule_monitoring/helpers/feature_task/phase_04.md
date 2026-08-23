@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t858768794492
 ---
 
 ## Phase 04 — `type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `normalize_frontmatter.py` · `Guide/doc_migration.md` |
-| **계기** | `hook H3` → `doc-trace` — [부착 작업](../../../../Works/type_attachment/walkthrough.md) 직후 |
+| **계기** | `hook H3` → `doc-trace` — [부착 작업](../../../../Works/type_attachment/walkthrough.md)<!--r600334636394--> 직후 |
 | **성격** | 🔴 **되돌리는 결함이었다** — 한 번 돌리면 방금 붙인 값이 옛 값이 된다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** — 상태 표시 전용

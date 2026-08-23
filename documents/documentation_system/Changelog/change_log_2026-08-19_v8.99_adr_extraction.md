@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t434081170689
 ---
 
 # 2026-08-19 · v8.99 — 결정 근거 둘을 ADR 로 뗐다 · 지도 결손을 메웠다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.2.0<!--r227778700382--> · §5.4 · `Decisions/README.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -41,5 +42,5 @@ ADR ↔ 지도 대조는 **비어 있는 축**이고, 그래서 하루 동안 �
 결정이 나고 ADR 로 떼기까지의 간격에 **규칙 파일이 임시 보관소 노릇**을 하고,
 그 상태로 개정이 겹치면 근거가 함께 덮인다.
 
-경위: [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)
+경위: [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)<!--r284307245500-->
 — 자리가 이 Feature **하나**라 조율형 폴더를 만들지 않았다([체계 §3.8.8]<!--r135776853986-->).

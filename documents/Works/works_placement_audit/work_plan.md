@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t497829441677
 ---
 
 # 계획 — `Works/` 배치 전수 판정
@@ -11,7 +12,7 @@ status: closed
 | 무엇을 | `Works/` **55개**를 세 질문으로 판정하고, 잔재가 있으면 지운다 |
 | 왜 | `doc_system_*` 이 일곱이라 **`Implementation/` 으로 갔어야 하는 것**처럼 보인다 |
 | **상위** | **없다** — 문서 배치 정리이지 요구 이행이 아니다([체계 §4.9]<!--r333758366061-->) |
-| 진입점 | 진척은 [work_task](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| 진입점 | 진척은 [work_task](work_task.md)<!--r823930029903--> · 결과는 [walkthrough](walkthrough.md)<!--r548337913971--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과·유지** · ⬜ **아직**
 

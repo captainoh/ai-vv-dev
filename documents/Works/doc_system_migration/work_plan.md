@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-29
 status: closed
+tag: t853573408802
 source:
   - documents/documentation_system.md
   - documents/ (2026-07-29 실사)
@@ -12,11 +13,11 @@ source:
 > **파일명 노후 (2026-07-30)** — 본문 표의 `Analysis/memory_sharing_isolation.md` 는
 > **`Analysis/shared_asset_isolation.md`** 로 개명됐다.
 > 본문은 **그때의 이동 기록이므로 고치지 않는다**([체계 §5.3]<!--r667619027834--> (b)).
-> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
 >
 > **`HANDOVER.md` 삭제 (2026-07-30)** — 본문이 언급하는 그 파일은 없다.
-> 내용은 루트 `README.md` · [`Guide/`](../../Guide/install.md) · [`SyRS`](../../SyRS/SyRS.md) 로 분산됐다.
-> 경위: [guide_extraction](../guide_extraction/work_plan.md)
+> 내용은 루트 `README.md` · [`Guide/`](../../Guide/install.md)<!--r701349874799--> · [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> 로 분산됐다.
+> 경위: [guide_extraction](../guide_extraction/work_plan.md)<!--r533105971361-->
 
 > [!IMPORTANT]
 > **수명주기: 박제** · **상태: 완료 (2026-07-29)** — 아래 §11 결과.
@@ -24,7 +25,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **목적** | `documents/` 를 [문서 관리 체계](../../documentation_system/README.md)의 **도구형 부분 적용**(§1.1)으로 재작성한다 |
+| **목적** | `documents/` 를 [문서 관리 체계](../../documentation_system/README.md)<!--r788597774391-->의 **도구형 부분 적용**(§1.1)으로 재작성한다 |
 | **적용 프로파일** | **도구형** — 채택: `Works/`·`Decisions/`·`Analysis/`·`Reference/`·`Guide/`·상시 문서·공통 형식 전부 / 제외: `MRS/`·`OCD/`·`System_Design/`·`Implementation/`·`Integration_Test/` |
 | **대상 규모 (2026-07-29 스냅샷)** | md **27개** (배치 완료 2 · 루트 2 · issue 디렉토리 **23**) + png 1 |
 | **핵심 발견** | issue 디렉토리 23개 중 `Works/` 행은 **11개뿐**. 나머지는 `Analysis/`·`Reference/` 로 흩어진다 |

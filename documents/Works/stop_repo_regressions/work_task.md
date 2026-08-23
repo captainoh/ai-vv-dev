@@ -2,15 +2,16 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t684094764391
 ---
 
 # `H9` — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 §4 |
+| **계획** | [work_plan.md](work_plan.md)<!--r206890570039--> — 조율표는 §4 |
 | **성격** | **누적** — 기존 줄을 고치지 않는다 |
-| **결과** | [walkthrough.md](walkthrough.md) |
+| **결과** | [walkthrough.md](walkthrough.md)<!--r506748511373--> |
 
 ---
 
@@ -36,7 +37,7 @@ status: closed
 
 ## 마감
 
-**A~D 끝났다** — 계획과 달랐던 것은 [walkthrough §1](walkthrough.md) 이 갖는다.
+**A~D 끝났다** — 계획과 달랐던 것은 [walkthrough.md](walkthrough.md)<!--r506748511373--> §1 이 갖는다.
 
 ## 변경이력
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t894432137080
 ---
 
 ## Phase 49 — 신설 문서에는 `frozen_lines` 면제를 끈다 ✅ (2026-08-06)

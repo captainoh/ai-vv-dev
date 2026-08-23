@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t706032679676
 ---
 
 # 2026-08-16 · v8.60 — `v8.58`·`v8.59` 의 파급을 보수했다

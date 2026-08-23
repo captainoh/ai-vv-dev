@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t904327760878
 ---
 
 ## Phase 126 — 앵커 링크 25건을 규칙대로 되돌렸다 🟢 (2026-08-19)

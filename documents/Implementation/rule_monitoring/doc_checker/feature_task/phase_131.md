@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t971265537061
 implements: [DD-RM-11]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-RM-11]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 검사 함수 · 인자 |
-| **경위** | 조율형 [`deploy_anchor_demotion`](../../../../Works/deploy_anchor_demotion/work_plan.md) **P8** |
+| **경위** | 조율형 [`deploy_anchor_demotion`](../../../../Works/deploy_anchor_demotion/work_plan.md)<!--r320809675545--> **P8** |
 | **설계** | [DD-RM-11]<!--r484801294454--> — 판정 둘 · 입력 형태 · 출력 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): ⬜ **아직** — 상태 표시 전용
@@ -28,7 +29,7 @@ implements: [DD-RM-11]
 ### 하지 않는 것
 
 - 저장소 축의 **수집 시점**은 건드리지 않는다 — `Project_Task` **예정 95** 의 몫이다.
-  🟢 **2026-08-21 에 처리됐다** → [Phase 132](phase_132.md)
+  🟢 **2026-08-21 에 처리됐다** → [Phase 132](phase_132.md)<!--r730759600606-->
 - 사본의 **참조**나 표기 규격은 재지 않는다([DD-RM-11]<!--r484801294454-->).
 
 ### 확인 기준

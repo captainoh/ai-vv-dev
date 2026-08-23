@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t826361701272
 ---
 
 ## Phase 85 — `check_all` 8단계: 흡수된 하위 저장소를 본다 ✅ (2026-08-15)

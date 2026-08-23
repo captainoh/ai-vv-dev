@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-23
 status: closed
+tag: t732999639198
 ---
 
 # 결과 보고 — 중첩형을 «만드는» 쪽을 막았다
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | 요구 하나가 도구 둘에 걸린 자리에서 **만드는 쪽에 설계를 세우고** 이행했다 |
 | 결과 | `DD-TT-07` · `Phase 21` · `IT-27` · 시험 5 · 자리 판정을 검사기 쪽 **한 벌**로 |
-| 경위 | [work_plan.md](work_plan.md) · [work_task.md](work_task.md) |
+| 경위 | [work_plan.md](work_plan.md)<!--r465516478408--> · [work_task.md](work_task.md)<!--r667522320951--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다 · 🟢 **통과**
 
@@ -45,7 +46,7 @@ status: closed
 그것은 **계획**이지 설계가 아니다. 갈래 목록을 「새로 만듦 / 키움 / 무관」이라는
 분류로 바꾸자 시간에서 풀렸고 **동시에 더 구체적이 됐다.**
 
-3판의 서식 근거는 [사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md) `SDD §4` 다.
+3판의 서식 근거는 [사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md)<!--r977718749634--> `SDD §4` 다.
 
 ### 2.3 겹으로 두는 것이 «보험» 이 아니었다
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t673119954303
 ---
 
 ## Phase 112 — `profiles/` 서식 축을 열지 않기로 했다 🟢 (2026-08-19)
@@ -9,8 +10,8 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 없다 — **열지 않는 결정**이다 |
-| **계기** | 조율형 [`rules_first_and_ref_sync`](../../../../Works/rules_first_and_ref_sync/work_plan.md) D단 |
-| **판단** | [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md) |
+| **계기** | 조율형 [`rules_first_and_ref_sync`](../../../../Works/rules_first_and_ref_sync/work_plan.md)<!--r692001806294--> D단 |
+| **판단** | [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 
@@ -20,7 +21,7 @@ status: closed
 
 - [x] 시험 실행 — `check_docs.py --docs profiles` · 문서 4개에서 **경고 61건**
 - [x] 내역을 갈랐다 — `R1` **40**(대부분 오탐) · `W9` 11 · `F1` **6**(규격 불일치) · 나머지 4
-- [x] [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md) 로 **기각** · 대안은 `Project_Task` 예정 **81**
+- [x] [ADR-0015](../../../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686--> 로 **기각** · 대안은 `Project_Task` 예정 **81**
 
 ### 🔴 오탐이 «구조적» 이라 기준선으로 덮을 수 없다
 

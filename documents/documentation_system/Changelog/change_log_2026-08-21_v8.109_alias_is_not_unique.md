@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-21
 status: reviewed
+tag: t297939156096
 ---
 
 # 2026-08-21 · v8.109 — 「별명은 유일하다」를 철회했다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | §4.3.2 — 표기 표 「별명」 행 · 「별명은 «유일하다»」 소절 · 사전 절 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -64,9 +65,9 @@ status: reviewed
 
 | 자리 | 무엇 |
 |---|---|
-| [`SyRS`](../../SyRS/SyRS.md) [SR-56]<!--r890533981700--> | 검증 칸 `exit 1` → `exit 0` |
-| [`tag_tool_design`](../../SDD/tag_tool_design.md) | 등급 표 — 결함 → 알림 |
-| [`documentation_system_design`](../../SDD/documentation_system_design.md) | `DD-DS-08` 에 등급을 적었다 |
+| [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> [SR-56]<!--r890533981700--> | 검증 칸 `exit 1` → `exit 0` |
+| [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> | 등급 표 — 결함 → 알림 |
+| [`documentation_system_design`](../../SDD/documentation_system_design.md)<!--r808011663892--> | `DD-DS-08` 에 등급을 적었다 |
 | [DD-RM-11]<!--r484801294454--> | 흐름도의 「별명 유일」 표기 |
 | `scripts/check_docs.py` | 주석 셋 · 경고문 |
 

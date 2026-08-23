@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-20
 status: reviewed
+tag: t294210307312
 ---
 
 # 2026-08-20 · v8.104 — 자리도 본보기가 된다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | §5.4 「자리도 본보기가 된다」 신설 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 `WP-21`) |
 
 ---
@@ -51,7 +52,7 @@ status: reviewed
 
 ## 경위
 
-[`tag_alias_model`](../../Works/tag_alias_model/work_plan.md) Phase 5~6.
+[`tag_alias_model`](../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> Phase 5~6.
 
 ## 용어 요약표
 

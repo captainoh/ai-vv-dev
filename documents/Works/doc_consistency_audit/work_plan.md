@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t320772121896
 ---
 
 # 문서 정합성 감사 — 2026-07-30 세션 전체 대조
@@ -15,7 +16,7 @@ status: closed
 
 > [!NOTE]
 > **«설계 변경» 이다**([체계 §4.9]<!--r333758366061--> · v7.16) — 요구·설계를 이행하지 않고 **고친다**.
-> `상위` 가 아니라 **`변경 대상`** 을 적는다. [profile_layer_upstream](../profile_layer_upstream/work_plan.md) 에 이어 **두 번째** 사용이다.
+> `상위` 가 아니라 **`변경 대상`** 을 적는다. [profile_layer_upstream](../profile_layer_upstream/work_plan.md)<!--r367122708126--> 에 이어 **두 번째** 사용이다.
 
 ---
 

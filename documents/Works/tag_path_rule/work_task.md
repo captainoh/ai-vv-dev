@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t528478998093
 ---
 
 # 진척 — Tag 경로 규칙 재편
@@ -9,14 +10,14 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 단계 A~D 완료 |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r712809825131--> |
 | **차단 요소** | 없음 |
 
 > **조율표는 [계획서 §4](work_plan.md) 가 갖는다** — 여기 두 벌로 적지 않는다.  <!--tag:skip-->
 
 ## 단계 A — 규격 재편 🟢 (2026-08-22)
 
-→ [doc_rules Phase 135](../../Implementation/documentation_system/doc_rules/feature_task/phase_135.md)
+→ [doc_rules Phase 135](../../Implementation/documentation_system/doc_rules/feature_task/phase_135.md)<!--r160462487290-->
 
 - [x] A-1 `04b_reference.md` 신설 · [체계 §4.3]<!--r578290112078--> 묶음 이관
 - [x] A-2 옛 §4.3.1 흡수 · §4.3.2 → §4.3.1 재번호
@@ -27,7 +28,7 @@ status: closed
 
 ## 단계 B — 검사 🟢 (2026-08-22)
 
-→ [doc_checker Phase 137](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_137.md)
+→ [doc_checker Phase 137](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_137.md)<!--r679917608474-->
 
 - [x] B-1 Tag 가 링크 표시 글자 안이면 위반 (기대 47건)
 - [x] B-2 표지 `§번호` 가 링크인데 열쇠가 없으면 위반 (기대 49건)
@@ -35,7 +36,7 @@ status: closed
 
 ## 단계 C — 도구 🟢 (2026-08-22)
 
-→ [gen_tags Phase 16](../../Implementation/tag_tool/gen_tags/feature_task/phase_16.md)
+→ [gen_tags Phase 16](../../Implementation/tag_tool/gen_tags/feature_task/phase_16.md)<!--r913066566384-->
 
 - [x] C-1 `file_index()` 를 전 닻으로 넓힌다
 - [x] C-2 부착 신설 — 경로 없음 × 파일 닻 × `documents/`
@@ -53,7 +54,7 @@ status: closed
 
 ## 변경이력
 
-- **2026-08-22 (2차)** — 단계 A~D 를 닫았다. 실측·교훈은 [walkthrough](walkthrough.md) 가 갖는다.
+- **2026-08-22 (2차)** — 단계 A~D 를 닫았다. 실측·교훈은 [walkthrough](walkthrough.md)<!--r712809825131--> 가 갖는다.
 
 - **2026-08-22** — 최초 작성. 단계 A~D 를 열었다.
 

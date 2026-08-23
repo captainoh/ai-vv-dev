@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-08-23
 status: draft
+tag: t400381723350
 implements: [SR-53, SR-55, SR-56, SR-57,
              SR-58, SR-59, SR-60]
 source:
@@ -13,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |
+| **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |
 | **ID 접두** | **`TT`** — 이 설계의 항목은 `DD-TT-NN` 이다 |
 | **하위** | **Unit [`tag_tool/`](../Implementation/) `/gen_tags`** — Phase 5 가 만든다 |
 | **산출물** | [`scripts/gen_tags.py`](../../scripts/gen_tags.py) |
@@ -21,11 +22,11 @@ source:
 
 > [!WARNING]
 > **코드가 아직 이 설계를 따르지 않는다.**
-> 여기 적은 것은 **목표 구조**이고, [`tag_alias_model`](../Works/tag_alias_model/work_task.md) **Phase 5~8** 이 맞춘다.
+> 여기 적은 것은 **목표 구조**이고, [`tag_alias_model`](../Works/tag_alias_model/work_task.md)<!--r647190278971--> **Phase 5~8** 이 맞춘다.
 > 지금 코드와 다른 곳은 각 절의 **「지금은」** 줄이 밝힌다.
 >
 > **짝 Unit 은 `tag_tool` 이다**(2026-08-20 확정) — 설계 문서 하나가 Unit 하나와 짝을 이룬다
-> ([`SDD_Top`](SDD_Top.md) §1). 그 안의 Feature 는 **`gen_tags`** 이며 **Phase 5 가 만든다.**
+> ([`SDD_Top`](SDD_Top.md)<!--r480729162539--> §1). 그 안의 Feature 는 **`gen_tags`** 이며 **Phase 5 가 만든다.**
 > 종전 12개 Phase 가 `Implementation/rule_monitoring/helpers/` 에 쌓여 있으나
 > 그 Feature 는 **helper 설계**를 이행한다 — 자리를 잘못 잡은 것이다.
 
@@ -34,7 +35,7 @@ source:
 >
 > | 문서 | 답하는 것 | 항목 |
 > |---|---|---|
-> | [`documentation_system_design`](documentation_system_design.md) §3.1~3.8 | 무엇을 **왜 그렇게 정했나** — 정책 | `DD-DS-04`~`11` |
+> | [`documentation_system_design`](documentation_system_design.md)<!--r808011663892--> §3.1~3.8 | 무엇을 **왜 그렇게 정했나** — 정책 | `DD-DS-04`~`11` |
 > | **이 문서** | 도구가 그것을 **어떻게 이루나** — 구조 | `DD-TT-01`~`07` |
 >
 > **정책을 여기 옮겨 적지 않는다.** 근거가 필요하면 저쪽 항목을 **링크한다**([체계 §4.3]<!--r578290112078-->).
@@ -188,7 +189,7 @@ source:
 
 **닻 심기는 확인을 받는다** — 대상을 먼저 보이고, 지시가 없으면 쓰지 않는다.
 닻은 이름의 **원본**이라 잘못 심으면 그것을 가리키는 참조가 **모두 함께** 어긋난다
-([`OCD`](../OCD/OCD.md) `OC-0007`).
+([`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0007`).
 
 **후보 출력은 기계가 읽을 수 있는 형식이다** — 그래야 고른 결과를 되돌려 적용할 수 있다(`DD-DS-11`).
 
@@ -551,10 +552,10 @@ source:
 
 | 무엇 | 어디가 갖나 |
 |---|---|
-| **왜 그렇게 정했나**(정책) | [`documentation_system_design`](documentation_system_design.md) §3.1~3.8 |
+| **왜 그렇게 정했나**(정책) | [`documentation_system_design`](documentation_system_design.md)<!--r808011663892--> §3.1~3.8 |
 | 표기 **규격** | [체계 §4.3.1]<!--r813540782699--> |
-| 운용 시나리오 | [`OCD`](../OCD/OCD.md) `OC-0005`~`OC-0007` |
-| **어떤 순서로 만드나** | [`tag_alias_model`](../Works/tag_alias_model/work_plan.md) — 시간이 있는 것은 계획서다 |
+| 운용 시나리오 | [`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0005`~`OC-0007` |
+| **어떤 순서로 만드나** | [`tag_alias_model`](../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — 시간이 있는 것은 계획서다 |
 | 검사 규격(`D15`) | [DD-RM-11]<!--r484801294454--> — `rule_monitoring/10_tag_integrity.md` |
 
 ---
@@ -585,7 +586,7 @@ source:
   이름표를 함께 달고 있어 찾아갈 수 있으므로 고치지 않는다([WP-21]<!--r476959438020-->).
   함께 고친 것 — 머리글 표의 범위가 `DD-TT-01`~`05` 에 멈춰 있어 **`06` 이 빠져 있었다.**
   `01`~`07` 로 넓혔다. 같은 누락이 `feature_plan` 의 `implements` 에도 있었다.
-  경위: [`tag_nest_prevention`](../Works/tag_nest_prevention/work_plan.md) — 단계 B.
+  경위: [`tag_nest_prevention`](../Works/tag_nest_prevention/work_plan.md)<!--r465516478408--> — 단계 B.
 
 - **2026-08-20 (5차)** — **§4 에 모드의 «실물» 을 반영**했다(Phase 9).
   추적 ID 기계를 지우고(`ADR-DS-0020`) 추론을 `--auto-key` 로 뺐다.

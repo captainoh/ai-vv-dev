@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t168555378549
 ---
 
 # 세션 handoff 규칙 공백 메우기 — 계획
@@ -109,8 +110,8 @@ S1·S2 는 hook 이 이미 그 순간에 전문을 출력하므로 skill 이 채
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
 | 0 | 착수 문서 3종 · 조율표 · 등록 | 여기 |
-| A | 규칙 · 근거 · 양식 | [`documentation_system` Phase 14](../../Implementation/documentation_system/doc_rules/feature_task/phase_14.md) |
-| B | hook 둘 · 시험 · 설계 | [`hooks` Phase 75](../../Implementation/rule_monitoring/hooks/feature_task/phase_75.md) |
+| A | 규칙 · 근거 · 양식 | [`documentation_system` Phase 14](../../Implementation/documentation_system/doc_rules/feature_task/phase_14.md)<!--r222332964188--> |
+| B | hook 둘 · 시험 · 설계 | [`hooks` Phase 75](../../Implementation/rule_monitoring/hooks/feature_task/phase_75.md)<!--r921903923321--> |
 | C | 조율 · 검사 · 마감 | 여기 |
 
 **A 와 B 는 독립이다.** 다만 A 가 먼저 끝나야 B 의 문구가 정본을 가리킬 수 있다.

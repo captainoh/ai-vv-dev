@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-15
 status: draft
+tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10]
 source:
   - documents/SDD/rule_monitoring/04_relation.md
@@ -13,10 +14,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **문서 사이**와 **문서↔근거** 를 본다. 상태 검사기가 한 파일 안만 보는 것과 다르다. |
-| **상위** | [`SDD` §4](../../../SDD/rule_monitoring_design.md) |
-| **진척** | [feature_task.md](feature_task.md) |
+| **상위** | [`SDD`](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4 |
+| **진척** | [feature_task.md](feature_task.md)<!--r766860068899--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -29,7 +30,7 @@ source:
 - 2단 — 같은 문서 **N회 연속** 감지. **사건 트리거**로 남겼다
 
 > **2026-08-14 — `change-contract` 스킬의 표기를 정리했다**(`W9`·`W2` · 기호 정의 한 줄).
-> 내용은 그대로다 → [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)
+> 내용은 그대로다 → [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135-->
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
 
@@ -40,13 +41,13 @@ source:
 ## 3. 도입 순서 — 옛 Unit 계획서 §6.x
 
 > **절 번호를 그대로 둔다** — 외부가 그 번호로 인용한다.
-> 2026-08-06 에 [도입 계획서](../../../Works/rule_monitoring_introduction/work_plan.md) 에서 옮겨 왔다
+> 2026-08-06 에 [도입 계획서](../../../Works/rule_monitoring_introduction/work_plan.md)<!--r598669239247--> 에서 옮겨 왔다
 > — 그때 자리는 Unit 축이었고 2026-08-18 에 이리로 옮겼다.
 
 ### 6.4 [SR-34]<!--r548586679669--> 신선도 추적 이식 (2026-08-03 · 착수 전) [계획서 §6.4 신선도이식]<!--t889017740716-->
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)). 코드를 건드리기 전에 적는다.
-> **구조와 판단은 [SDD](../../../SDD/rule_monitoring_design.md) §4.2 가 갖는다** —
+> **구조와 판단은 [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.2 가 갖는다** —
 > 여기는 **순서와 확인 기준**만.
 
 ```text
@@ -92,7 +93,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)).
 > 규격의 정본은 [체계 §4.4](../../../documentation_system/04_format.md)<!--r877926471159-->, 구조는
-> [SDD](../../../SDD/rule_monitoring_design.md) §4.2 가 갖는다 — 여기는 **순서와 판단**만.
+> [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.2 가 갖는다 — 여기는 **순서와 판단**만.
 
 **규격 두 줄** — 이것이 12건을 가른다.
 
@@ -140,7 +141,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 | 입력 | **상대경로 + 내용 해시** — 경로를 넣어야 **이름 변경**도 잡힌다 |
 | 제외 | `__pycache__` · `.git` — 추적 대상이 아니다 |
 
-> **해소됐다 (2026-08-03 · 같은 날)** — [`Works/staleness_dedup`](../../../Works/staleness_dedup/walkthrough.md).
+> **해소됐다 (2026-08-03 · 같은 날)** — [`Works/staleness_dedup`](../../../Works/staleness_dedup/walkthrough.md)<!--r628951341828-->.
 > 아래 판단은 **그 시점의 것**이며 고치지 않는다.
 
 **두 벌은 이번에 해소하지 않는다.** 디렉토리 지원은 **하위 호환**이라
@@ -179,8 +180,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ### 6.7 변경 계약 사각지대 — 분할이 「신설」의 표지를 바꿨다 (2026-08-07 · 착수 전) [계획서 §6.7 사각지대]<!--t727614549535-->
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)). 코드를 건드리기 전에 적는다.
-> **엔진 구조는 [SDD](../../../SDD/rule_monitoring_design.md) §4.1 이 갖는다** —
-> 여기는 **순서와 판단**만. 대상: [`Project_Task`](../../../Project_Task.md) 예정 **17**.
+> **엔진 구조는 [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.1 이 갖는다** —
+> 여기는 **순서와 판단**만. 대상: [`Project_Task`](../../../Project_Task.md)<!--r589388193006--> 예정 **17**.
 
 **무엇이 뚫렸나 — 침묵 경로 둘**
 
@@ -284,35 +285,35 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
-- **2026-08-16** — **박제 판정이 `status` 목록을 받는다**([Phase 86](feature_task/phase_86.md)).
+- **2026-08-16** — **박제 판정이 `status` 목록을 받는다**([Phase 86](feature_task/phase_86.md)<!--r429832087895-->).
   🔴 **침묵 쪽으로 깨지는 자리였다** — 목록이면 `closed` 를 못 읽어 박제가 추적 대상이 되고,
   그 소음이 진짜 STALE 을 덮는다.
 
-- **2026-08-16 (4차)** — **계약 회수**([Phase 85](feature_task/phase_85.md)).
+- **2026-08-16 (4차)** — **계약 회수**([Phase 85](feature_task/phase_85.md)<!--r705568368626-->).
   🔴 **`then.path` 도 고쳐야 했다** — 「사람 판단」으로 남으니 그냥 둬도 된다고 봤는데,
   코드는 `_matches` 를 **먼저** 보므로 글로브가 걸리면 자동으로 닫힌다.
   안 고치면 **영영 안 접힌다.** `fnmatch` 에 「또는」이 없어 `**/*_plan.md` 로 덮었다.
 
-- **2026-08-16 (3차)** — **문서 종류에 맞춘 개명**([Phase 85](feature_task/phase_85.md) · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)).
+- **2026-08-16 (3차)** — **문서 종류에 맞춘 개명**([Phase 85](feature_task/phase_85.md)<!--r705568368626--> · 조율형 [`rename_by_document_kind`](../../../Works/rename_by_document_kind/work_plan.md)<!--r757328101927-->).
   변경 계약의 트리거가 **새 파일 이름도 받는다**.
   🔴 **`when.files` 는 OR 이라 이름을 더하면 되지만 `then.path` 는 그렇지 않다** —
   글로브가 든 `then` 은 「사람 판단」으로 남으므로 이름을 늘리면 같은 항목이 두 번 뜬다.
   그래서 트리거만 넓혔다.
 
 - **2026-08-15 (2차)** — **`provenance-baseline-updated` 를 다중 루트로**
-  ([Phase 84](feature_task/phase_84.md)). 신선도가 `--all-roots --update` 로 sub 기준선을
+  ([Phase 84](feature_task/phase_84.md)<!--r771811440173-->). 신선도가 `--all-roots --update` 로 sub 기준선을
   만들 수 있게 된 뒤 **그 파일만 고친 커밋에서 계약이 침묵할** 자리였다.
   🔴 **`**/` 하나로는 top 을 못 잡는다** — `fnmatch` 에서 `*` 앞에 붙일 조각이 없다.
   **두 패턴을 나란히 두었고** 실측으로 확인했다.
-- **2026-08-15** — **신선도가 흡수한 Unit 도 본다**(예정 42(b) · [Phase 83](feature_task/phase_83.md)).
+- **2026-08-15** — **신선도가 흡수한 Unit 도 본다**(예정 42(b) · [Phase 83](feature_task/phase_83.md)<!--r399113954106-->).
   `--all-roots` 를 넣고 기준선을 **루트마다** 두었다 — `source:` 가 그 루트 기준이고,
   push-back 하면 sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.
   🔴 **`check_all` 은 단계를 늘리지 않고 2단계를 바꿨다** — 8단계와 달리 기준선이
   파일째 갈려 **대조를 잃지 않기** 때문이다. 같은 옵션 이름이 같은 대가를 뜻하지 않는다.
   **변경 계약 몫은 이미 되고 있었다** — `git diff` 기반이라 sub 변경이 그대로 들어온다.
   못 하는 것은 sub 고유 계약 파일 로드인데 실측 **0개**라 사건 트리거로 남겼다.
-- **2026-08-15** — 계약 **`phase-to-feature-plan`** 신설([Phase 78](feature_task/phase_78.md) ·
-  조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)).
+- **2026-08-15** — 계약 **`phase-to-feature-plan`** 신설([Phase 78](feature_task/phase_78.md)<!--r389672937167--> ·
+  조율형 [`feature_plan_drift`](../../../Works/feature_plan_drift/walkthrough.md)<!--r248890724964-->).
   **앞 문서화는 그 조율형 계획서가 갖는다** — 여기 옮겨 적지 않는다([체계 §4.3]<!--r578290112078-->).
   🔴 **빠진 것은 장치가 아니라 `then` 한 덩어리였다** — `work-task-updated` 가
   같은 트리거를 `v8.38` 부터 갖고 있었는데 `then` 이 `Project_Task.md` 하나뿐이었다.
@@ -325,7 +326,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
   **`Analysis/` 로 옮기지 않은 근거**: 그 폴더는 **박제**인데 이 계획은 착수 중 갱신된다([체계 §3.11]<!--r170247067565-->).
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
-  가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).
+  가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)<!--r679945860448-->).
   **골격이 아니라 최소 실물로 썼다**([체계 §4.6.1]<!--r337233200915-->) — 내용은 `SDD` 와 진척에서 모았다.
 
 ---

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t880412730061
 ---
 
 ## Phase 142 — 마커를 규격으로 세웠다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 04b_reference.md §4.3.1<!--r813540782699--> — 「마커」 소절 · 자리 표 5행 |
-| **경위** | 조율형 [`marker_notation`](../../../../Works/marker_notation/work_plan.md) — **단계 C** |
+| **경위** | 조율형 [`marker_notation`](../../../../Works/marker_notation/work_plan.md)<!--r226863974215--> — **단계 C** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

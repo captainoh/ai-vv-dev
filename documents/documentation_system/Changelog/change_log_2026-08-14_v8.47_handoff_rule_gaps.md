@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-14
 status: reviewed
+tag: t970390662107
 ---
 
 # 2026-08-14 · v8.47 — 세션 handoff 가 닫히지 않던 규칙 공백을 메웠다

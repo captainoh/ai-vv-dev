@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t248963016326
 ---
 
 ## Phase 96 — `검사 W13` 등재 · 색인이 차수를 갖는다 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.6 표(`04a_checks.md`) · §3.12.2(`03b_non_chain.md`) |
-| **계기** | 조율형 [`completed_split_checks`](../../../../Works/completed_split_checks/work_plan.md) — **Phase B** |
+| **계기** | 조율형 [`completed_split_checks`](../../../../Works/completed_split_checks/work_plan.md)<!--r376199846841--> — **Phase B** |
 | **성격** | 새 검사 코드는 **세 목록에 함께** 들어가야 한다(`검사 D3`) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

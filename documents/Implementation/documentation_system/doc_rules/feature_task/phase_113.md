@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t143704469684
 ---
 
 ## Phase 113 — 폐기된 이름이 살아 있는 문서에 붙어 있었다 ✅ (2026-08-18)

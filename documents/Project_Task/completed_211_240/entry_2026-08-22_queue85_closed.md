@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t406048020968
 ---
 
 # 237차 — 예정 85 를 닫았다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [`marker_notation`](../../Works/marker_notation/walkthrough.md) · [`marker_rollout`](../../Works/marker_rollout/walkthrough.md) · [`source_ref_guard`](../../Works/source_ref_guard/walkthrough.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [`marker_notation`](../../Works/marker_notation/walkthrough.md)<!--r791524608395--> · [`marker_rollout`](../../Works/marker_rollout/walkthrough.md)<!--r204075159414--> · [`source_ref_guard`](../../Works/source_ref_guard/walkthrough.md)<!--r867568268881--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

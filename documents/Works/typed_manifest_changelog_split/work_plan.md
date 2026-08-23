@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-08
 status: closed
+tag: t721810943940
 ---
 
 # `typed_manifest_design` 변경이력 분리 — 계획서
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **목적** | cap 초과(101%)를 해소하고, **문서 맨 앞에 있는 변경이력**을 규격 자리로 옮긴다 |
 | **변경 대상** | [`typed_manifest_design`](../../SDD/typed_manifest_design.md) · 04_format.md §4.1<!--r682374265893--> |
-| **진입점** | [`Project_Task`](../../Project_Task.md) · 진척은 [`work_task`](work_task.md) |
+| **진입점** | [`Project_Task`](../../Project_Task.md)<!--r589388193006--> · 진척은 [`work_task`](work_task.md)<!--r825002744301--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳**
 
@@ -110,7 +111,7 @@ status: closed
 | 체계 | **v8.30** — 「이름은 「변경이력」이다」를 §4.1 에 |
 | 등재 | `Project_Task` **81차** |
 
-**계획과 달랐던 것은 [walkthrough §2](walkthrough.md) 가 갖는다** —
+**계획과 달랐던 것은 [walkthrough §2](walkthrough.md)<!--r343729339556--> §2 가 갖는다** —
 착수 이유는 cap 이었으나 본체는 **체계 v7.20 을 넉 달 어긴 것**이었다.
 
 ---

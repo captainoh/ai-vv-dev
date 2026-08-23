@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-08-09
 status: closed
+tag: t323216576290
 ---
 
 # 보고서 — `OCD` 를 열고 사슬 꼭대기를 올린다
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task`](work_task.md) |
+| **진입점** | [계획서](work_plan.md)<!--r554832985825--> · 진척은 [`work_task`](work_task.md)<!--r113199867643--> |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | `OCD` 신설 · [ADR-0009](../../Decisions/0009_vv_process_as_collaboration_model.md)<!--r379897924270--> · 사슬 꼭대기 이동 · **새 요구 0건** |
 

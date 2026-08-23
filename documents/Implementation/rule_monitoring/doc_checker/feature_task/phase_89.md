@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t373613996262
 ---
 
 ## Phase 89 — `검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)
@@ -11,7 +12,7 @@ status: closed
 | **변경 대상** | `scripts/check_docs.py` `_closed_while_running` · 시험 2건 · `SDD` 02 · skill 2건 |
 | **되는 항목** | `v8.56` 의 과잉 정정 — 조율표 **Phase B** |
 
-**경위**: 조율형 [`Works/running_section_link_target`](../../../../Works/running_section_link_target/work_plan.md) Phase B
+**경위**: 조율형 [`Works/running_section_link_target`](../../../../Works/running_section_link_target/work_plan.md)<!--r581297573198--> Phase B
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과·되고 있음** — 상태 표시 전용
 
@@ -19,7 +20,7 @@ status: closed
 
 - [x] 🟢 회귀 시험 **2건을 빨간 채로 먼저** 썼다 — 정탐(닫힌 Phase) · 침묵(도는 Phase)
 - [x] 🟢 `CLOSING_UNIT` 정규식 신설 — `Work_Task.md` **또는** `Work_Task/phase_NN.md`
-- [x] 🟢 `SDD` [02_overview](../../../../SDD/rule_monitoring/02_overview.md) · `doc-work`·`doc-verify` 의 `W11` 행
+- [x] 🟢 `SDD` [02_overview](../../../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> · `doc-work`·`doc-verify` 의 `W11` 행
 - [x] 🟢 회귀 **305건 통과** · 뮤테이션 18종 전부 잡힘
 
 ### 한 줄이 침묵 조건이었다

@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-21
 status: reviewed
+tag: t700094154414
 ---
 
 # 218차 — 옛 자동 부착이 남긴 자국을 걷었다 (2026-08-21)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [doc_checker Phase 130](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_130.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [doc_checker Phase 130](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_130.md)<!--r274584257806--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t341960959185
 ---
 
 ## Phase 102 — `implements` 를 «바로 위» 로 다시 정의했다 🟢 (2026-08-17 · 체계 v8.72)

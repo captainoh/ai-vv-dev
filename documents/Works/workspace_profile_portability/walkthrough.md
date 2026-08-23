@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-07-27
 status: closed
+tag: t720299963524
 ---
 
 > 🔴 **경로 노후 (2026-07-30 · 범위 한정 2026-07-30)**
@@ -15,14 +16,14 @@ status: closed
 >
 > **개명된 것은 «자산» 하나뿐이다** — [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 개명한 이유가
 > **한 이름이 두 가지를 가리켜서**였으므로 여기서 다시 뭉치지 않는다.
-> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)
+> 대응: [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
 
 # 결과 보고서 — 작업방식 프로필 이식 체계 구축
 
 > [!NOTE]
 > **작성일**: 2026-07-27
 > **작성자**: Claude (Opus 5, 1M context)
-> **계획서**: [work_plan.md](work_plan.md) · **진척서**: [task.md](work_task.md)
+> **계획서**: [work_plan.md](work_plan.md)<!--r966536980818--> · **진척서**: [task.md](work_task.md)<!--r792852511253-->
 
 | 항목 | 내용 |
 |------|------|

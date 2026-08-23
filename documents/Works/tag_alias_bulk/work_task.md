@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t511158617869
 ---
 
 # 진척 — `SDD` 정합 + 체계 절 별명 51개
@@ -9,12 +10,12 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 세 단 전부 (2026-08-18) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r769471935945--> 가 갖는다 |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r602957998460-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — `SDD` 부정합 넷 🟢 (2026-08-18)
 
@@ -22,7 +23,7 @@ status: closed
 - [x] `implements` 에 둘 추가 · `source:` 에 `04_format.md`
 - [x] `status: draft` → `reviewed`
 - [x] §3.1 「없으면 만든다」에 조건 한 마디
-- [x] [Phase 112](../../Implementation/documentation_system/doc_rules/feature_task/phase_112.md) · 계획서 12차
+- [x] [Phase 112](../../Implementation/documentation_system/doc_rules/feature_task/phase_112.md)<!--r822851752598--> · 계획서 12차
 
 **곁들여 `SyRS` §5 를 둘 고쳤다** — [SR-53]<!--r500305489772--> 을 🟢 로 올리고(197차),
 [SR-54]<!--r709669863690--> 의 *"표 행 45개와 정확히 일치한다"* 에 **정정을 덧붙였다.**

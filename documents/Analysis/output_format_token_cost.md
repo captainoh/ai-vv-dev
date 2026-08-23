@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-07-29
 status: reviewed
+tag: t923916503026
 source:
   - 답변-001 (2026-07-29 세션 · 문서 체계 다음 작업 정리)
   - documents/documentation_system.md
@@ -11,7 +12,7 @@ source:
 
 > 🔴 **경로 노후 (2026-07-30)** — 본문의 `memory/common.md` 는 **`directives/common.md`** 로 개명됐다.
 > 본문은 **그때의 사실이므로 고치지 않는다**([체계 §5.3]<!--r667619027834--> (b)).
-> 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)
+> 대응: [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
 
 > [!IMPORTANT]
 > **수명주기: 박제(immutable).** 이 문서는 **2026-07-29 의 측정 기록**이다.
@@ -26,7 +27,7 @@ source:
 | **가장 중요한 발견** | 효과가 내용 유형별로 **-52% ~ -1%** 로 갈린다. **평균값 하나로 말할 수 없다** |
 | **작성자** | Claude (Opus 5, 1M context) |
 | **측정일** | **2026-07-29 스냅샷** |
-| **관련 문서** | [문서 관리 체계](../documentation_system/README.md) · [skill 화 계획](../Works/skillization/work_plan.md) |
+| **관련 문서** | [문서 관리 체계](../documentation_system/README.md)<!--r788597774391--> · [skill 화 계획](../Works/skillization/work_plan.md)<!--r196404732546--> |
 
 ---
 

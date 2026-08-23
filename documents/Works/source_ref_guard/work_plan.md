@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t868589271890
 implements:
   - SR-60
 source:
@@ -14,7 +15,7 @@ source:
 |------|------|
 | **상위** | [SR-60]<!--r482523573845--> 소스의 절 참조가 조용히 낡지 않는다 |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r915440193813--> · 결과는 [walkthrough](walkthrough.md)<!--r867568268881--> |
 
 ## 1. 배경 — 착수 재측정이 결정을 뒤집었다
 
@@ -62,7 +63,7 @@ source:
 | 단계 | 무엇 | 자리 |
 |-------|------|------|
 | A | 재측정 · 판정 | 여기(이 폴더) |
-| B | `검사 R3` · 전수 목록 3곳 · 시험 | [doc_checker Phase 145](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_145.md) |
+| B | `검사 R3` · 전수 목록 3곳 · 시험 | [doc_checker Phase 145](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_145.md)<!--r680557159160--> |
 | C | [SR-55]<!--r788271081410-->·[SR-60]<!--r482523573845--> · `DD-DS-06` · 체계 §4.3.1 | 여기 |
 
 ## 5. 영향 범위 (연관 코드)

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-14
 status: closed
+tag: t417737377135
 ---
 
 # 결과 보고 — `skills/` 축 경고 정리
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | `skills/` 축 **92 → 25** · `W9` 를 **두 축 모두 0** 으로 |
 | 결과 | `W9` 가 **되먹임 등급**으로 올라갔다 — 재발이 그 자리에서 잡힌다 |
-| 짝 작업 | [`hooks` Phase 68](../../Implementation/rule_monitoring/hooks/feature_task/phase_68.md) |
+| 짝 작업 | [`hooks` Phase 68](../../Implementation/rule_monitoring/hooks/feature_task/phase_68.md)<!--r552558522156--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **되고 있음·통과**(상태 표시 전용)
 

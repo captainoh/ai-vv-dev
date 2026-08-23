@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_docs import (RECORD_ROW, fence_mask,   # noqa: E402 — 판정의 정본은 저쪽이다
+from check_docs import (RECORD_ROW, directives, fence_mask, strip_code_spans,   # noqa: E402 — 판정의 정본은 저쪽이다
                         link_text_spans)
 
 DOCS = "documents"
@@ -54,11 +54,15 @@ H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 자리
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
 TAG_IN_TITLE = re.compile(r"\s*\[[^\]]{1,30}\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
 
+# 🔴 «파일 닻» 을 보존한다 (체계 §4.3.1 · ADR-DS-0021).
+#    이 머리는 통짜 템플릿이라, 심은 닻이 다음 실행에 사라진다.
+#    번호가 갈리면 그것을 가리키는 참조가 통째로 죽으므로 «읽어서 되돌려» 놓는다.
+#    `updated` 가 이미 같은 방식으로 지켜지고 있다 — 그 선례를 편다.
 HEADER = """---
 type: tag_index
 updated: {date}
 status: reviewed
----
+{tagline}---
 
 # Tag — 절 이름 사전
 
@@ -124,12 +128,36 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
         if not top.is_dir():
             continue
         for path in sorted(top.rglob("*.md")):
-            if path.name == INDEX:
-                continue
             raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
+            # 🔴 사전 «자신» 의 파일 닻은 거둔다 — 본문은 건너뛰지만
+            #    그 파일도 가리킴의 대상이라, 빼면 그 참조가 «죽은 열쇠» 로 오보된다.
+            if path.name == INDEX:
+                _fm = FM_TAG.search(raw[:raw.find(NL + "---" + NL, 3) + 1]
+                                    if raw.startswith("---" + NL) else "")
+                if _fm:
+                    anchors.append({
+                        "alias": path.stem, "num": _fm.group(1)[1:],
+                        "file": (path.relative_to(base).as_posix() if name == DOCS
+                                 else posixpath.join("..", path.relative_to(root).as_posix())),
+                        "section": "(파일)", "is_file": True, "path": None,
+                    })
+                continue
             lines = _live_text(raw).split(NL)
             rel = (path.relative_to(base).as_posix() if name == DOCS
                    else posixpath.join("..", path.relative_to(root).as_posix()))
+            # 🔴 «파일 닻» 은 frontmatter 에 산다 (체계 §4.3.1 · ADR-DS-0021).
+            #    별명을 갖지 않으므로 사전에 보일 값은 «파일명» 이다 — 기계가 뽑는
+            #    파생값이지 사람이 고른 이름이 아니다. 겹쳐도 된다(v8.109).
+            fm = FM_TAG.search(raw[:raw.find(NL + "---" + NL, 3) + 1]
+                               if raw.startswith("---" + NL) else "")
+            if fm:
+                # 🔴 「절」 칸에 제목을 «담지 않는다» — 파일 닻은 파일 «자체» 를 가리키고,
+                #    어느 파일인지는 옆 칸이 이미 말한다. 제목을 담으면 그 제목의
+                #    글자까지 따라와, 박제 제목이면 사전에서 «고칠 수 없는 경고» 가 된다.
+                anchors.append({
+                    "alias": path.stem, "num": fm.group(1)[1:], "file": rel,
+                    "section": "(파일)", "is_file": True, "path": None,
+                })
             for i, line in enumerate(lines):
                 for m in TAG.finditer(line):
                     item = {
@@ -207,7 +235,7 @@ def keep_numbers(base: Path, rows: list[dict]) -> None:
 
 
 def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
-          ids: list[dict] | None = None) -> str:
+          ids: list[dict] | None = None, tag: str = "") -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 문서명 | auto | 파일 | 절 | 참조 |",
@@ -238,7 +266,8 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
         return posixpath.relpath(q, here) if here else q
 
     head = HEADER.format(date=date, readme=fix("README.md"),
-                         spec=fix("documentation_system/04_format.md"))
+                         spec=fix("documentation_system/04_format.md"),
+                         tagline=("tag: " + tag + chr(10)) if tag else "")
     return head + NL + body + NL
 
 
@@ -338,8 +367,14 @@ def make_aliases(anchors: list[dict], dead: list) -> None:
 
 
 def alias_index(anchors: list[dict]) -> dict:
-    """번호 → 별명. **모든** 닻을 담는다 — 순수 참조가 이것으로 맞춰진다."""
-    return {a["num"]: a["alias"] for a in anchors}
+    """번호 → 별명. **절 닻만** 담는다 — 순수 참조가 이것으로 맞춰진다.
+
+    🔴 «파일 닻» 은 별명을 갖지 않는다(체계 §4.3.1 · ADR-DS-0021).
+       사전의 별명 칸에 보이는 파일명은 **찾기 위한 파생값**이지 별명이 아니다.
+       담으면 `_realias` 가 파일 참조의 표시 글자를 전부 파일명으로 덮는다 —
+       `경위`·`계획서` 같은 «관계어» 가 통째로 사라진다(2026-08-23 실사고).
+    """
+    return {a["num"]: a["alias"] for a in anchors if not a.get("is_file")}
 
 
 def _realias(line: str, by_alias: dict, skip: list) -> list:
@@ -667,6 +702,131 @@ def rename(root: Path, anchors: list[dict]) -> list[str]:
     return changed
 
 
+# ── 파일 닻 — frontmatter 에 심는다 (체계 §4.3.1 · ADR-DS-0021) ───────────────
+# 🔴 «자리» 가 종류를 정한다 — frontmatter 면 파일 닻, 본문이면 절 닻이다.
+#    별명을 갖지 않으므로 사람이 고를 값이 없고, 그래서 전량을 기계가 심는다.
+FM_TAG = re.compile(r"^tag: (t\d{12,})\s*$", re.M)
+FM_AFTER = re.compile(r"^status: [^\[\n]*$", re.M)    # 목록형 status 는 규격 밖이다
+FM_FALLBACK = re.compile(r"^type: \S+$", re.M)
+
+
+def _fm_span(text: str) -> tuple[int, int] | None:
+    """frontmatter 의 `[시작, 끝)` — 없으면 None."""
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---\n", 3)
+    return (4, end + 1) if end > 0 else None
+
+
+def plant_anchor(text: str, num: str) -> str | None:
+    """frontmatter 에 닻을 심는다. 이미 있거나 심을 자리가 없으면 None (멱등)."""
+    span = _fm_span(text)
+    if span is None:
+        return None
+    a, b = span
+    head = text[a:b]
+    if FM_TAG.search(head):
+        return None                              # 이미 있다 — 번호를 «바꾸지» 않는다
+    m = FM_AFTER.search(head) or FM_FALLBACK.search(head)
+    if not m:
+        return None
+    at = a + m.end()
+    return text[:at] + "\ntag: " + num + text[at:]
+
+
+def plant_all(base: Path, root: Path, taken: set) -> list[str]:
+    """`documents/` 아래 모든 `.md` 에 닻을 심는다 — 이미 있으면 건드리지 않는다.
+
+    🔴 «발췌 사본» 은 뺀다 — `module_task/` 는 상위 항목에서 만들어지는 사본이라
+       닻을 지니면 한 번호가 여러 자리를 준다(체계 §4.3.1 「배포본은 닻을 갖지 않는다」).
+    """
+    import secrets
+    done = []
+    for f in sorted(base.rglob("*.md")):
+        rel = f.relative_to(root).as_posix()
+        if "/module_task/" in rel:
+            continue
+        text = f.read_bytes().decode("utf-8")
+        while True:
+            num = "t" + str(secrets.randbelow(9 * 10 ** 11) + 10 ** 11)
+            if num[1:] not in taken:
+                break
+        new = plant_anchor(text, num)
+        if new is None:
+            continue
+        taken.add(num[1:])
+        f.write_bytes(new.encode("utf-8"))
+        done.append(rel)
+    return done
+
+
+# ── 전환 — 열쇠 «없는» .md 링크에 열쇠를 붙인다 (체계 §4.3.1 · SR-55) ──────────
+# 🔴 «추론» 이 아니라 «조회» 다 — 링크의 경로가 목적지를 하나로 확정한다.
+#    절 참조의 `--auto-key` 가 기본에서 꺼진 근거(겹칠 수 있는 값으로 고른다)는
+#    여기 해당하지 않는다.
+PLAIN_LINK = re.compile(
+    r"\[(?P<text>[^\[\]\n]{1,80})\]\((?P<path>[^)\n]+\.md)\)(?!<!--[tr]\d)")
+SEC_IN_TEXT = re.compile(r"§[\d.]+")
+# 생성물·발췌 사본은 대상이 아니다 — 다음 실행에 덮이거나 원본이 따로 있다.
+SKIP_PARTS = ("/module_task/",)
+SKIP_NAMES = ("Tag.md", "CHANGELOG.md")
+
+
+def convert_links(base: Path, root: Path, by_anchor: dict,
+                  dry: bool = False) -> tuple[list, list]:
+    """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳)."""
+    done, ask = [], []
+    for f in sorted(base.rglob("*.md")):
+        rel = f.relative_to(root).as_posix()
+        if f.name in SKIP_NAMES or any(x in "/" + rel for x in SKIP_PARTS):
+            continue
+        raw = f.read_bytes().decode("utf-8")
+        lines = raw.split(NL)
+        mask = fence_mask(lines)
+        hit = False
+        for i, line in enumerate(lines):
+            # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
+            #    실측: 변경이력 한 줄이 그 낱말을 인용해 전환에서 빠졌다.
+            if mask[i] or "no_check" in directives(line):
+                continue
+            if RECORD_ROW.search(line):
+                continue                     # 「대상」 기록 행 — 그때의 사실이다
+            bare = strip_code_spans(line)
+            edits = []
+            for m in PLAIN_LINK.finditer(bare):
+                tgt = (f.parent / m["path"].split("#")[0]).resolve()
+                num = by_anchor.get(tgt)
+                if not num:
+                    continue                 # 닻이 없는 목적지 — 규격상 «바닥» 이다
+                if SEC_IN_TEXT.search(m["text"]):
+                    ask.append(f"{rel}:{i + 1} — 표시 글자가 절을 말한다: {m['text']}")
+                    continue                 # 파일인지 절인지 사람이 가른다
+                edits.append((m.end(), "<!--r" + num + "-->"))
+            for at, ins in reversed(edits):
+                line = line[:at] + ins + line[at:]
+            if edits:
+                lines[i] = line
+                hit = True
+                done.append(f"{rel}:{i + 1}")
+        if hit and not dry:
+            f.write_bytes(NL.join(lines).encode("utf-8"))
+    return done, ask
+
+
+def anchor_by_file(base: Path) -> dict:
+    """해석된 파일 경로 → 그 파일의 «파일 닻» 번호."""
+    out = {}
+    for f in base.rglob("*.md"):
+        raw = f.read_bytes().decode("utf-8")
+        if not raw.startswith("---" + NL):
+            continue
+        end = raw.find(NL + "---" + NL, 3)
+        m = FM_TAG.search(raw[:end + 1]) if end > 0 else None
+        if m:
+            out[f.resolve()] = m.group(1)[1:]
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -682,6 +842,10 @@ def main() -> int:
                     help="열쇠 «없는» 절 참조에 열쇠를 붙인다(추론 — 기본에서는 안 한다)")
     ap.add_argument("--suggest-refs", action="store_true", dest="suggest",
                     help="붙일 «후보» 만 낸다 — 쓰지 않는다(파일 · 줄 · 제안 표기)")
+    ap.add_argument("--convert-links", action="store_true", dest="convert",
+                    help="열쇠 없는 .md 링크에 열쇠를 붙인다(조회)")
+    ap.add_argument("--plant-anchors", action="store_true", dest="plant",
+                    help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
     root = Path(a.root).resolve()
@@ -691,6 +855,25 @@ def main() -> int:
         return 0
 
     anchors, refs = scan(root)
+    # 🔴 «심기» 는 훑기 «뒤», 나머지 일 «앞» 이다 (체계 §4.3.1 · ADR-DS-0021).
+    #    이미 쓰인 번호를 알아야 겹치지 않고, 심은 뒤에는 사전이 그것을 담아야 한다.
+    if a.plant:
+        taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
+        planted = plant_all(base, root, taken)
+        print(f"[gen_tags] 파일 닻: {len(planted)}개 심었다"
+              if planted else "[gen_tags] 파일 닻: 심을 것이 없다 — 이미 전량이다")
+        anchors, refs = scan(root)
+
+    # 🔴 «전환» 은 심기 «뒤» 다 — 목적지에 닻이 있어야 붙일 번호가 나온다.
+    if a.convert:
+        done, ask = convert_links(base, root, anchor_by_file(base), dry=a.check)
+        print(f"[gen_tags] 링크 전환: {len(done)}곳"
+              if done else "[gen_tags] 링크 전환: 붙일 것이 없다")
+        for item in ask:
+            print(f"[gen_tags] 사람 판단: {item}", file=sys.stderr)
+        if done and not a.check:
+            anchors, refs = scan(root)
+
     # 추적 ID 는 «수동 별명» 이다 — 선언 모양을 따로 훑지 않는다(ADR-DS-0020).
     ids: list[dict] = []
     known = read_dict(base)
@@ -776,8 +959,11 @@ def main() -> int:
         # 🔴 날짜를 새로 찍지 않는다 — 내용이 같은데 updated 만 바뀌면 매번 «갱신» 이 된다.
         keep = re.search(r"^updated: (\S+)", prev.decode("utf-8"), re.M) if prev else None
         date = a.date or (keep.group(1) if keep else "2026-08-18")
+        # 🔴 파일 닻은 «읽어서 되돌린다» — 번호가 갈리면 참조가 통째로 죽는다.
+        held = re.search(r"^tag: (t\d{12,})", prev.decode("utf-8"), re.M) if prev else None
         here = idx.parent.relative_to(base).as_posix()
-        new = build(anchors, refs, date, here, ids).encode("utf-8")
+        new = build(anchors, refs, date, here, ids,
+                    tag=held.group(1) if held else "").encode("utf-8")
         if new == prev:
             continue
         rel = idx.relative_to(root).as_posix()

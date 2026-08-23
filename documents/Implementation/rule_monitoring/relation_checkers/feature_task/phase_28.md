@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t257991338307
 ---
 
 ## Phase 28 — 체계의 «판정 축» 이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)
@@ -9,7 +10,7 @@ status: closed
 - [x] 🟢 **고유 규칙 `doc-system-axis-to-skill` 신설** — `documents/change_contract.yaml`
 - [x] **신선도가 아니라 이 장치인 근거** — 해시는 *"파일이 바뀌었나"* 만 안다.
       체계 파일 하나에 **색 원 규칙과 판정 축이 함께** 있어 구분되지 않는다 →
-      [분석](../../../../Analysis/skill_staleness_feasibility.md)
+      [분석](../../../../Analysis/skill_staleness_feasibility.md)<!--r437830765359-->
 - [x] 🟢 **회귀 시험 3건** — 축 변경 + skill 미수정 → 남는다 · 함께 고치면 접힌다 ·
       **무관한 변경은 안 깨운다**(시험 자신 확인)
 - [x] 🔴 **첫 실전에서 낱말을 하나 더했다** — 셋(도구형·제품형·판별)으로는

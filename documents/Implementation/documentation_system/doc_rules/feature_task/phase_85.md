@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t254065605944
 ---
 
 ## Phase 85 — `§5`·`§10` 의 결정 근거 판정 ✅ (2026-08-15)

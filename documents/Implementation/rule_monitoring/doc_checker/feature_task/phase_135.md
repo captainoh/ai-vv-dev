@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t287130130728
 implements: [DD-RM-14]
 ---
 
@@ -10,7 +11,7 @@ implements: [DD-RM-14]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD` §2.4 신설 · §10.5 신설 · `SyRS` §3 이행 칸 — **코드는 안 고쳤다** |
-| **계기** | 조율형 [`check_desc_from_code`](../../../../Works/check_desc_from_code/work_plan.md) — **A** |
+| **계기** | 조율형 [`check_desc_from_code`](../../../../Works/check_desc_from_code/work_plan.md)<!--r939321341941--> — **A** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

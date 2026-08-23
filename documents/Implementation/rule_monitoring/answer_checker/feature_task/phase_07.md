@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t935445893034
 ---
 
 ## Phase 7 — 답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B

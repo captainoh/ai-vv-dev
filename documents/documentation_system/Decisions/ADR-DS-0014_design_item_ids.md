@@ -3,15 +3,15 @@ type: decision
 id: ADR-DS-0014
 updated: 2026-08-17
 status: accepted
+tag: t712152315717
 supersedes: []
 relates: [ADR-DS-0013]
 ---
 
-# ADR-DS-0014 · 설계 항목에 **ID** 를 준다 — 절 번호를 «대체하지 않고» 덧붙인다 [ADR-DS-0014]<!--t712152315717-->
-
+# ADR-DS-0014 · 설계 항목에 **ID** 를 준다 — 절 번호를 «대체하지 않고» 덧붙인다
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](../README.md) · [결정 지도](README.md) |
+| **진입점** | [체계 문서맵](../README.md)<!--r788597774391--> · [결정 지도](README.md)<!--r806028383998--> |
 | **결정** | 설계 항목에 `DD-<약칭>-NN` 을 준다. **절 번호는 그대로 남는다** |
 | **적용 범위** | 체계 전체 — 이 체계를 채택한 **모든 프로젝트**. 단 **소급하지 않는다** |
 | **원래 자리** | **없다.** [체계 §4.2.5]<!--r619387331328--> 와 함께 신설한다 — 옮겨 온 것이 아니다 |
@@ -87,9 +87,9 @@ relates: [ADR-DS-0013]
 
 | 무엇 | 자리 |
 |---|---|
-| 규격([체계 §4.2.5]<!--r619387331328--> · §4.1.1) | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md) |
-| 검사(계열 확장 · 존재 · 유일성) | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md) |
-| 실물 14건 | [`design_item_ids`](../../Works/design_item_ids/work_plan.md) |
+| 규격([체계 §4.2.5]<!--r619387331328--> · §4.1.1) | [`documentation_system` Phase 104](../../Implementation/documentation_system/doc_rules/feature_task/phase_104.md)<!--r260962832365--> |
+| 검사(계열 확장 · 존재 · 유일성) | [`doc_checker` Phase 102](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_102.md)<!--r592708735084--> |
+| 실물 14건 | [`design_item_ids`](../../Works/design_item_ids/work_plan.md)<!--r385778921938--> |
 
 **다른 저장소는 소급하지 않는다** — `md_to_video` 3건 · `triangle_game` 4건의 절 참조는
 그 저장소를 손댈 때 함께 본다.

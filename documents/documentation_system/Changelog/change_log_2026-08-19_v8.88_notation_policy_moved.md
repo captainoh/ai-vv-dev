@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t636395385549
 ---
 
 # 2026-08-19 · v8.88 — 표기 규칙에서 이행 정책을 뺐다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §0.1` · `체계 §0.2` · `체계 §0.2.1` — 옛 문서 처리를 `체계 §5.4` 로 넘겼다 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -45,5 +46,5 @@ status: reviewed
 ### 범위 밖
 
 저장소 전체의 「손댈 때 함께」 인용 정리는 조율형
-[`reform_scope_reversal`](../../Works/reform_scope_reversal/work_task.md) **C단**이 한다.
+[`reform_scope_reversal`](../../Works/reform_scope_reversal/work_task.md)<!--r274467098001--> **C단**이 한다.
 이 판이 고친 것은 **`00_notation.md` 한 파일**이다.

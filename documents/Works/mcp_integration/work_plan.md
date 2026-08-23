@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-04
 status: closed
+tag: t324274611038
 ---
 
 > [!IMPORTANT]
@@ -12,13 +13,13 @@ status: closed
 > |---|---|
 > | Claude | **현행 유지** — `profiles/mcp/servers.yaml` + 부트스트랩이 `claude mcp add` 로 등록 |
 > | Codex · Antigravity | **편입하지 않는다** — 사용자가 직접 설치 |
-> | 대신 제공하는 것 | **어느 서버를 어느 CLI 에 넣는지 목록** → [Guide/install](../../Guide/install.md) §4.2 |
+> | 대신 제공하는 것 | **어느 서버를 어느 CLI 에 넣는지 목록** → [Guide/install](../../Guide/install.md)<!--r701349874799--> §4.2 |
 >
 > **근거** — 세 CLI 의 등록 메커니즘이 서로 달라(§1 표) 배포기가 **CLI 별 분기**를 갖게 되고,
 > 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은 **「설정 파일 동기화」로 되돌아간다.**
 > §2 가 적은 「현 범위와의 충돌」이 해소되지 않는다는 판단이다.
 >
-> `boundary` 로 등재했다 → [SyRS](../../SyRS/SyRS.md) **SR-29**[SR-29]<!--r499982228672-->.
+> `boundary` 로 등재했다 → [SyRS](../../SyRS/SyRS.md)<!--r689615740742--> **SR-29**[SR-29]<!--r499982228672-->.
 
 # 설계 검토: MCP 서버 설치/관리를 ai_agent_skills에 편입할 것인가
 

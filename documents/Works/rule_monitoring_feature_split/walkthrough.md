@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-06
 status: closed
+tag: t679945860448
 ---
 
 # 감시 층 Feature 분할 — 완료 보고
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r979725360626--> |
+| **진척** | [work_task.md](work_task.md)<!--r654113326322--> |
 | **결과** | `Implementation/rule_monitoring/` 이 **Unit + Feature 6개**가 됐다 |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 

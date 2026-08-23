@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t918808340074
 source:
   - documents/documentation_system/04_format.md
   - scripts/gen_tags.py
@@ -14,7 +15,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.2.5[implements]<!--r619387331328--> 한 줄 · `gen_tags.py` 보조 패턴 · `SDD` 절 제목 둘 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r361621244698--> · 결과는 [walkthrough](walkthrough.md)<!--r966431350912--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
@@ -61,8 +62,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 규격 한 줄 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| B | 보조 패턴 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md) |
+| A | 규격 한 줄 · 판 번호 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | 보조 패턴 · 시험 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
 | C | 닻 2개 · 사전 확인 · 83번 정정 · 마감 | 여기(이 폴더) |
 
 **배포가 없다** — `documents/` 와 `scripts/` 안에서만 움직인다.

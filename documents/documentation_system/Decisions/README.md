@@ -2,13 +2,14 @@
 type: moc
 updated: 2026-08-23
 status: reviewed
+tag: t806028383998
 ---
 
 # 체계 결정 근거 — 지도
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [체계 문서맵](../README.md) |
+| **진입점** | [체계 문서맵](../README.md)<!--r788597774391--> |
 | **무엇인가** | 체계의 규칙을 **왜 그렇게 정했나**. 규칙 자체는 규칙 파일이 갖는다 |
 | **왜 여기 있나** | 체계는 `ai_agent_skills` 의 문서가 아니라 **작업공간 전체의 규칙서**다.<br>그 결정도 같은 범위를 가지므로 저장소의 `Decisions/` 가 아니라 **체계 폴더 안**에 둔다 |
 | **성격** | **지도**(`type: moc` · 갱신) — 박제인 것은 **그 안의 ADR** 이다. 뒤집을 때는 새 ADR 을 쓴다 |
@@ -20,27 +21,27 @@ status: reviewed
 
 | ID | 결정 | 원래 자리 |
 |---|---|---|
-| [ADR-DS-0001](ADR-DS-0001_reject_summary_layer.md) | 파생 요약층(wiki)을 두지 않는다 — 기각 | 체계 §9 |
-| [ADR-DS-0002](ADR-DS-0002_toolform_implementation.md) | 도구형에도 `Implementation/` 을 연다 | [체계 §1.1]<!--r675127520621--> |
-| [ADR-DS-0003](ADR-DS-0003_toolform_syrs.md) | 도구형에도 `SyRS/`·`System_Design/` 을 연다 | [체계 §1.1]<!--r675127520621--> |
-| [ADR-DS-0004](ADR-DS-0004_placement_by_artifact.md) | 배치 판별을 «유형» 이 아니라 «산출물» 로 가른다 | [체계 §3.8]<!--r255637057060--> |
-| [ADR-DS-0005](ADR-DS-0005_work_docs_no_sizing.md) | 작업 문서는 규모를 판정하지 않고 3종 고정 | [체계 §3.8.3]<!--r478213905566--> |
-| [ADR-DS-0006](ADR-DS-0006_root_readme_links_only.md) | 저장소 루트 `README.md` 는 링크만 담는다 | [체계 §3.12.2]<!--r242670707620--> |
-| [ADR-DS-0007](ADR-DS-0007_changelog_placement.md) | 변경이력은 끝에 두고, 폴더가 된 문서만 갈라낸다 | [체계 §4.1]<!--r682374265893--> |
-| [ADR-DS-0008](ADR-DS-0008_check_spec_from_false_positives.md) | 검사 규격은 오탐 실측이 정했다 | [체계 §4.6]<!--r111260224460--> |
-| [ADR-DS-0009](ADR-DS-0009_color_circle_state_only.md) | 색 원은 상태 전용 · 기계는 줄 머리만 잡는다 | [체계 §0.2.1]<!--r136815639996--> |
-| [ADR-DS-0010](ADR-DS-0010_frontmatter_value_needs_three_places.md) | frontmatter 에 값을 더하면 세 곳이 따라온다 | [체계 §4.2]<!--r703342184161--> |
-| [ADR-DS-0011](ADR-DS-0011_handoff_closed_at_session_start.md) | handoff 는 프로젝트마다 하나 · 시작 시점에 닫는다 | [체계 §1.4]<!--r531007037728--> |
-| [ADR-DS-0012](ADR-DS-0012_three_strands_and_read_scope.md) | 세 갈래로 갈랐고, 그래서 전부 읽기가 기본값이 됐다 | 진입점 §1·§3 |
-| [ADR-DS-0013](ADR-DS-0013_header_table_not_frontmatter.md) | 머리글 표는 본문에 둔다 — frontmatter 로 합치지 않는다 | [체계 §4.1.1]<!--r561244327749-->(신설) |
-| [ADR-DS-0014](ADR-DS-0014_design_item_ids.md) | 설계 항목에 ID 를 준다 — 절 번호를 대체하지 않고 덧붙인다 | [체계 §4.2.5]<!--r619387331328--> · §4.1.1 |
-| [ADR-DS-0015](ADR-DS-0015_section_tags.md) | 절에 Tag 를 준다 — 무작위 번호로 이름을 고정한다 | [체계 §4.3.1]<!--r813540782699--> |
-| [ADR-DS-0016](ADR-DS-0016_type_is_document_kind.md) | `type` 은 «범주» 가 아니라 «문서 종류» 다 | [체계 §4.2.0]<!--r227778700382--> |
-| [ADR-DS-0017](ADR-DS-0017_reform_scope_reversal.md) | 규정이 바뀌면 «그때» 전면 개편한다 — 주종을 뒤집었다 | [체계 §5.4]<!--r612884306329--> |
-| [ADR-DS-0018](ADR-DS-0018_extract_whole_entry_and_retire_d7.md) | 발췌 단위는 「항목 전체」 — `검사 D7` 을 폐기했다 | [체계 §3.14.2]<!--r183608548257--> |
-| [ADR-DS-0019](ADR-DS-0019_new_requirement_not_widened.md) | 요구를 «넓히지» 않고 신설한다 — 직전 분석을 뒤집었다 | [체계 §3.3.1]<!--r153137256415--> |
-| [ADR-DS-0020](ADR-DS-0020_no_id_as_lookup_key.md) | 추적 ID 를 «조회 열쇠» 로 쓰지 않는다 | [체계 §4.3.1]<!--r813540782699--> |
-| [ADR-DS-0021](ADR-DS-0021_file_anchor_in_frontmatter.md) | 파일 닻을 `H1` 이 아니라 frontmatter 에 심는다 | [체계 §4.3.1]<!--r813540782699--> |
+| [ADR-DS-0001](ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> | 파생 요약층(wiki)을 두지 않는다 — 기각 | 체계 §9 |
+| [ADR-DS-0002](ADR-DS-0002_toolform_implementation.md)<!--r161853013236--> | 도구형에도 `Implementation/` 을 연다 | [체계 §1.1]<!--r675127520621--> |
+| [ADR-DS-0003](ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> | 도구형에도 `SyRS/`·`System_Design/` 을 연다 | [체계 §1.1]<!--r675127520621--> |
+| [ADR-DS-0004](ADR-DS-0004_placement_by_artifact.md)<!--r919292620716--> | 배치 판별을 «유형» 이 아니라 «산출물» 로 가른다 | [체계 §3.8]<!--r255637057060--> |
+| [ADR-DS-0005](ADR-DS-0005_work_docs_no_sizing.md)<!--r592322009487--> | 작업 문서는 규모를 판정하지 않고 3종 고정 | [체계 §3.8.3]<!--r478213905566--> |
+| [ADR-DS-0006](ADR-DS-0006_root_readme_links_only.md)<!--r289270161582--> | 저장소 루트 `README.md` 는 링크만 담는다 | [체계 §3.12.2]<!--r242670707620--> |
+| [ADR-DS-0007](ADR-DS-0007_changelog_placement.md)<!--r219697160942--> | 변경이력은 끝에 두고, 폴더가 된 문서만 갈라낸다 | [체계 §4.1]<!--r682374265893--> |
+| [ADR-DS-0008](ADR-DS-0008_check_spec_from_false_positives.md)<!--r896916301860--> | 검사 규격은 오탐 실측이 정했다 | [체계 §4.6]<!--r111260224460--> |
+| [ADR-DS-0009](ADR-DS-0009_color_circle_state_only.md)<!--r480212525167--> | 색 원은 상태 전용 · 기계는 줄 머리만 잡는다 | [체계 §0.2.1]<!--r136815639996--> |
+| [ADR-DS-0010](ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096--> | frontmatter 에 값을 더하면 세 곳이 따라온다 | [체계 §4.2]<!--r703342184161--> |
+| [ADR-DS-0011](ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> | handoff 는 프로젝트마다 하나 · 시작 시점에 닫는다 | [체계 §1.4]<!--r531007037728--> |
+| [ADR-DS-0012](ADR-DS-0012_three_strands_and_read_scope.md)<!--r729549787659--> | 세 갈래로 갈랐고, 그래서 전부 읽기가 기본값이 됐다 | 진입점 §1·§3 |
+| [ADR-DS-0013](ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645--> | 머리글 표는 본문에 둔다 — frontmatter 로 합치지 않는다 | [체계 §4.1.1]<!--r561244327749-->(신설) |
+| [ADR-DS-0014](ADR-DS-0014_design_item_ids.md)<!--r712152315717--> | 설계 항목에 ID 를 준다 — 절 번호를 대체하지 않고 덧붙인다 | [체계 §4.2.5]<!--r619387331328--> · §4.1.1 |
+| [ADR-DS-0015](ADR-DS-0015_section_tags.md)<!--r938984474022--> | 절에 Tag 를 준다 — 무작위 번호로 이름을 고정한다 | [체계 §4.3.1]<!--r813540782699--> |
+| [ADR-DS-0016](ADR-DS-0016_type_is_document_kind.md)<!--r604812337951--> | `type` 은 «범주» 가 아니라 «문서 종류» 다 | [체계 §4.2.0]<!--r227778700382--> |
+| [ADR-DS-0017](ADR-DS-0017_reform_scope_reversal.md)<!--r771205468823--> | 규정이 바뀌면 «그때» 전면 개편한다 — 주종을 뒤집었다 | [체계 §5.4]<!--r612884306329--> |
+| [ADR-DS-0018](ADR-DS-0018_extract_whole_entry_and_retire_d7.md)<!--r385920471663--> | 발췌 단위는 「항목 전체」 — `검사 D7` 을 폐기했다 | [체계 §3.14.2]<!--r183608548257--> |
+| [ADR-DS-0019](ADR-DS-0019_new_requirement_not_widened.md)<!--r519473062814--> | 요구를 «넓히지» 않고 신설한다 — 직전 분석을 뒤집었다 | [체계 §3.3.1]<!--r153137256415--> |
+| [ADR-DS-0020](ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> | 추적 ID 를 «조회 열쇠» 로 쓰지 않는다 | [체계 §4.3.1]<!--r813540782699--> |
+| [ADR-DS-0021](ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> | 파일 닻을 `H1` 이 아니라 frontmatter 에 심는다 | [체계 §4.3.1]<!--r813540782699--> |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.
@@ -84,36 +85,36 @@ status: reviewed
 - **2026-08-19 (2차)** — `ADR-DS-0018`·`0019` 를 더했다(`v8.100`).
   211차가 후보 넷 중 둘만 옮기고 남긴 **3·4순위**다(예정 86).
   `0019` 는 **12줄 기준이 애매했으나 옮겼다** — 큰 위험이 부피가 아니라 **되돌림**이기 때문이다
-  (사용자 결정). 경위: [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md)
+  (사용자 결정). 경위: [Phase 130](../../Implementation/documentation_system/doc_rules/feature_task/phase_130.md)<!--r617738800727-->
 
 - **2026-08-19** — `ADR-DS-0015`·**`0016`·`0017`** 세 줄을 더했다(`v8.99`).
   🔴 **`0015` 는 하루 동안 목록에서 빠져 있었다** — 실물과 [체계 §4.3.1]<!--r813540782699--> 의 링크는 있었는데
   이 지도만 `0014` 에서 끝났다. **ADR ↔ 지도 대조는 어느 검사도 보지 않는 축이다.**
   `0016`·`0017` 은 규칙 파일 안에 남아 있던 근거를 뗀 것이다 — 규칙 본문은 그 절이 그대로 갖는다.
-  경위: [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)
+  경위: [Phase 129](../../Implementation/documentation_system/doc_rules/feature_task/phase_129.md)<!--r284307245500-->
 
 - **2026-08-17** — [ADR-DS-0014](ADR-DS-0014_design_item_ids.md)<!--r712152315717-->(설계 항목 ID)를 더했다.
   `v8.72`·`v8.73` 이 사슬을 이은 뒤 **가리킬 이름이 없는 층**이 설계뿐임이 드러났다.
   **절 번호를 대체하지 않는 쪽을 골랐다** — `SDD §N` 참조가 **748건**(코드·시험 89건)이다.
-  경위: [`design_item_ids`](../../Works/design_item_ids/work_plan.md)
+  경위: [`design_item_ids`](../../Works/design_item_ids/work_plan.md)<!--r385778921938-->
 
 - **2026-08-06 (2차)** — **진입점**에서 근거를 뽑아 [ADR-DS-0012](ADR-DS-0012_three_strands_and_read_scope.md)<!--r729549787659--> 를 더했다.
   진입점에는 기준 셋 위에 하나가 더 걸린다 — [체계 §3.15]<!--r684398677296--> 의 *"내용을 요약하지 않는다"* 다.
   🔴 **두 결정을 한 ADR 에 담은 근거는 «인과»** 다 — 세 갈래로 갈랐기 때문에 전부 읽기가
   싸졌고, 싸졌기 때문에 기본값을 뒤집을 수 있었다. 따로 두면 *"왜 갑자기 전부 읽나"* 의
   답이 다른 파일에 있게 된다.
-  경위: [v8.15 로그](../Changelog/change_log_2026-08-06_v8.15_entry_point_rationale.md)
+  경위: [v8.15 로그](../Changelog/change_log_2026-08-06_v8.15_entry_point_rationale.md)<!--r815599924279-->
 
 - **2026-08-06** — [체계 §0]<!--r591111603429-->·§1·§4 에서 근거를 뽑아 **ADR 3건**([ADR-DS-0009](ADR-DS-0009_color_circle_state_only.md)<!--r480212525167-->~`0011`)을 더했다.
   v8.8 이 [체계 §3]<!--r854400251458-->·§4 만 훑어 **나머지 규칙 파일이 남아 있었다.** 기준 셋은 그대로 썼다.
   🔴 **[ADR-DS-0010](ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096--> 은 «흩어져 있던 세 사례»를 모은 것**이다 — [체계 §4.2]<!--r703342184161-->·§4.2.1·§4.2.2 의
   세 자리가 각각 딴 이야기로 보였는데, 한자리에 놓으니 **같은 결함의 세 얼굴**이었다.
-  경위: [v8.14 로그](../Changelog/change_log_2026-08-06_v8.14_extract_rationale_remaining.md)
+  경위: [v8.14 로그](../Changelog/change_log_2026-08-06_v8.14_extract_rationale_remaining.md)<!--r486594026114-->
 
 - **2026-08-05 (2차)** — [체계 §3]<!--r854400251458-->·§4 에서 근거를 뽑아 **ADR 5건**([ADR-DS-0004](ADR-DS-0004_placement_by_artifact.md)<!--r919292620716-->~`0008`)을 더했다.
   v8.0 분할 때 **블록 경계 판단이 필요해 남긴 것**이며, 이동 기준 셋을 세워 갈랐다 —
   규칙이 아닐 것 · 날짜가 박힌 과거일 것 · 한 주제로 12줄 이상일 것.
-  경위: [`Works/doc_system_rationale_extract/`](../../Works/doc_system_rationale_extract/work_plan.md)
+  경위: [`Works/doc_system_rationale_extract/`](../../Works/doc_system_rationale_extract/work_plan.md)<!--r134418051349-->
 
 - **2026-08-05** — 신설. 체계 §8(설계 근거 표)을 여기로 옮기고 ADR 3건을 분리했다.
 
@@ -121,7 +122,7 @@ status: reviewed
 
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
-> 체계 공통 용어는 [용어 요약표](../98_glossary.md) 가 정본이다.
+> 체계 공통 용어는 [용어 요약표](../98_glossary.md)<!--r702221710856--> 가 정본이다.
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

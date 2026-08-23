@@ -41,10 +41,17 @@ def test_no_directive_is_empty() -> None:
 
 
 # ── 검사 축 ──────────────────────────────────────────────────────────
+# 🔴 «목적지» 에 닻이 있어야 판정이 선다 (체계 §4.3.1 · v8.122).
+#    링크 판정 축이 목적지로 바뀌어, 닻 없는 목적지는 규격상 «바닥» 이라 조용하다.
+TARGET = ("---\ntype: reference\nupdated: 2026-08-23\n"
+          "status: draft\ntag: t770415503388\n---\n\n# 목적지\n")
+
+
 def _codes(tmp: Path, body: str) -> list:
     docs = tmp / "documents"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "a.md").write_bytes((FM + body).encode("utf-8"))
+    (docs / "b.md").write_bytes(TARGET.encode("utf-8"))
     return C.check_tags(tmp, docs)
 
 
@@ -90,7 +97,7 @@ def test_fixed_blocks_sync(tmp_path: Path) -> None:
 
 
 # ── 인접 부착 — 표기는 되나 «범위» 는 줄이다 ────────────────────────
-LINK = "[체계 §4.1](04_format.md)"
+LINK = "[체계 §4.1](b.md)"
 
 
 def test_fixed_next_to_a_link_does_not_silence_checks(tmp_path: Path) -> None:
@@ -100,7 +107,7 @@ def test_fixed_next_to_a_link_does_not_silence_checks(tmp_path: Path) -> None:
     그러면 `fixed` 하나가 검사를 끄게 되어 규격(체계 §4.3.1 · v8.114)과 어긋난다.
     """
     out = _codes(tmp_path, f"{LINK}<!--tag:fixed--> 아래 신설\n")
-    assert any("열쇠 없이" in f.message for f in out)
+    assert any("목적지가" in f.message for f in out)
 
 
 def test_no_check_next_to_a_link_is_quiet(tmp_path: Path) -> None:

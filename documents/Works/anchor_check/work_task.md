@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-19
 status: closed
+tag: t374247090265
 ---
 
 # 진척 — 앵커 금지를 검사가 잰다
@@ -9,22 +10,22 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 세 단 전부 (2026-08-19) |
-| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md) 가 갖는다 |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r405146184889--> 가 갖는다 |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.**
+**세부는 [계획서](work_plan.md)<!--r651766066071-->가 갖는다.**
 
 ## A단 — 규격 🟢 (2026-08-19)
 
 - [x] [체계 §4.6]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행 · `E` 등급의 뜻
-- [x] [Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)
+- [x] [Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)<!--r142892337442-->
 
 ## B단 — 코드·시험 🟢 (2026-08-19)
 
 - [x] `check_links()` 가 `#` 뒤를 **버리지 않는다** · 회귀 시험 **4건**
-- [x] [Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md)
+- [x] [Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md)<!--r465709440938-->
 
 ## C단 — skill 문서·마감 🟢 (2026-08-19)
 

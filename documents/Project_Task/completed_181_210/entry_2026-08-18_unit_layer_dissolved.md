@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-18
 status: reviewed
+tag: t370398218042
 ---
 
 # 195차 — Unit 층을 해체했다 (2026-08-18)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/rule_monitoring_unit_dissolution/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/rule_monitoring_unit_dissolution/walkthrough.md)<!--r543739508493--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -19,7 +20,7 @@ status: reviewed
 
 몫을 셋으로 갈랐다 — 지도는 `SDD` **§12**(신설 · 옛 Phase 이관표 포함),
 관리 Phase 다섯은 `spec_layer` **85~89**, 도입 계획·진척·교훈은
-새 issue [`rule_monitoring_introduction`](../../Works/rule_monitoring_introduction/walkthrough.md).
+새 issue [`rule_monitoring_introduction`](../../Works/rule_monitoring_introduction/walkthrough.md)<!--r958695121968-->.
 
 곁들여 규격 하나를 신설했다 — **Phase 번호는 그 Feature 안에서 유일하다**(체계 `v8.81`).
 번호 108개 중 **48개가 겹치던** 상태에 처음으로 범위가 생겼다.

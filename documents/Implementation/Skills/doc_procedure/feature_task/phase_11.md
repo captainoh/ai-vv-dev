@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t586340073387
 ---
 
 ## Phase 11 — 두 skill 검사 표에 `W13` 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-work/SKILL.md` §4 · `skills/doc-verify/SKILL.md` §3 |
-| **계기** | 조율형 [`completed_split_checks`](../../../../Works/completed_split_checks/work_plan.md) — **Phase C** |
+| **계기** | 조율형 [`completed_split_checks`](../../../../Works/completed_split_checks/work_plan.md)<!--r376199846841--> — **Phase C** |
 | **성격** | `검사 D3` 이 **세 목록의 일치**를 센다 — 한쪽만 고치면 그 자리에서 걸린다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

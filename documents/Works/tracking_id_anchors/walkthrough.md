@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-19
 status: closed
+tag: t496938274283
 ---
 
 # 결과 보고 — 추적 ID 에 닻을 심고 작업 원칙을 `WP` 계열로
@@ -65,7 +66,7 @@ status: closed
 
 ### 3.4 검사 축 하나를 열지 않기로 했다
 
-`profiles/` 서식 축은 경고 61건 중 `R1` **40건이 구조적 오탐**이라 열지 않았다([ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md)).
+`profiles/` 서식 축은 경고 61건 중 `R1` **40건이 구조적 오탐**이라 열지 않았다([ADR-0015](../../Decisions/0015_reject_profiles_doc_axis.md)<!--r711563051686-->).
 
 ## 4. 검증
 

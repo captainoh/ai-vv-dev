@@ -2,15 +2,16 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t564506196387
 ---
 
 # 펜스 판정 통합 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 §4 |
+| **계획** | [work_plan.md](work_plan.md)<!--r915822857416--> — 조율표는 §4 |
 | **성격** | **누적** — 기존 줄을 고치지 않는다 |
-| **결과** | [walkthrough.md](walkthrough.md) |
+| **결과** | [walkthrough.md](walkthrough.md)<!--r673028082474--> |
 
 ---
 
@@ -43,7 +44,7 @@ status: closed
 
 ## 마감
 
-**A단 전부 끝났다** — 계획과 달랐던 것 셋은 [walkthrough §1](walkthrough.md) 이 갖는다.
+**A단 전부 끝났다** — 계획과 달랐던 것 셋은 [walkthrough.md](walkthrough.md)<!--r673028082474--> §1 이 갖는다.
 훼손은 **3건이 아니라 2건**이었고, 토글 자리는 **셋이 아니라 여섯**이었다.
 
 ## 변경이력

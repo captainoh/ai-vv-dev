@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-16
 status: closed
+tag: t198435804101
 source:
   - documents/documentation_system/03b_non_chain.md
   - scripts/check_docs.py
@@ -56,8 +57,8 @@ Phase D 가 손으로 만든 것이 **첫 실행에 사라진다.**
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 생성기 삭제 범위 · `검사 W12` 신설 | [`doc_checker` Phase 93](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_93.md) |
-| B | 규격 — `W12` 등재 · 진입점 색인 한 줄 | [`documentation_system` Phase 94](../../Implementation/documentation_system/doc_rules/feature_task/phase_94.md) |
+| A | 생성기 삭제 범위 · `검사 W12` 신설 | [`doc_checker` Phase 93](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_93.md)<!--r980275064786--> |
+| B | 규격 — `W12` 등재 · 진입점 색인 한 줄 | [`documentation_system` Phase 94](../../Implementation/documentation_system/doc_rules/feature_task/phase_94.md)<!--r969567190616--> |
 | C | 151~166 이관 | **여기**(이 폴더) |
 | D | `module_task` 둘 수동 형식 | **여기** |
 

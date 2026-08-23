@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-21
 status: closed
+tag: t939321341941
 source: [scripts/check_docs.py]
 ---
 
@@ -10,7 +11,7 @@ source: [scripts/check_docs.py]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.6([`04a_checks.md`](../../documentation_system/04a_checks.md)) · `SDD §2.4`·§10 · `SyRS §3` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r545506895892--> · 결과는 [walkthrough](walkthrough.md)<!--r921902869894--> |
 | **흡수** | `Project_Task` **예정 56**(`검사 W3` 설명 구체화) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인된 것**
@@ -50,8 +51,8 @@ source: [scripts/check_docs.py]
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| **A** | `SyRS §3` 이행 칸 · `SDD §2.4` · `SDD §10.5` · 계획서 `implements` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md) `phase_135` |
-| **B** | 체계 §4.6 표 9행 · 라인 112~122 정정 · 판 번호 · 변경로그 | [`doc_rules`](../../Implementation/documentation_system/doc_rules/feature_task.md) `phase_134` |
+| **A** | `SyRS §3` 이행 칸 · `SDD §2.4` · `SDD §10.5` · 계획서 `implements` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> `phase_135` |
+| **B** | 체계 §4.6 표 9행 · 라인 112~122 정정 · 판 번호 · 변경로그 | [`doc_rules`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> `phase_134` |
 | **C** | 코드 판독 · **분담 원칙 판정**(§3.1) · 예정 97 발견 · A·B 조율 | **여기(이 폴더)** |
 
 **A·B 두 Phase 는 「경위」 행으로 이 폴더를 되건다** — 한쪽만 걸면 그 Phase 가 고아가 된다.

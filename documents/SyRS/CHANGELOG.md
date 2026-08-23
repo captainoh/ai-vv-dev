@@ -2,6 +2,7 @@
 type: changelog
 updated: 2026-08-23
 status: reviewed
+tag: t553425725805
 ---
 
 # `SyRS` 변경이력
@@ -104,19 +105,19 @@ status: reviewed
   같은 결함이 **3회** 났고 시험(`tests/test_eol_write.py`·[IT-19]<!--r974738402295-->)까지 있는데 **요구가 없었다.**
   `검사 D13` 이 그 자리를 짚었다 — [IT-19]<!--r974738402295--> 의 「요구」 칸이 비어 있었다.
   🔴 **원인을 재는 요구다** — 출력 줄끝이 아니라 `write_text(` 사용을 금지한다(새 경로까지 걸리게).
-  받는 설계는 [`SDD` §11](../SDD/rule_monitoring/09_eol.md) · 경위: [`eol_requirement`](../Works/eol_requirement/work_plan.md)
+  받는 설계는 [`SDD`](../SDD/rule_monitoring/09_eol.md)<!--r684830691607--> §11 · 경위: [`eol_requirement`](../Works/eol_requirement/work_plan.md)
 
 - **2026-08-17 (2차)** — **[SR-42]<!--r398065835275-->(사슬 대조) 신설** — 규칙 감시 대역.
   [SR-52]<!--r565875248294--> 는 «되짚을 수 있나»(**존재**)를 묻는데 «두 선언이 같나»(**일치**)를 묻는 자리가 없었다.
   **판정이 다르므로 넓히지 않고 신설했다**([체계 §3.3.1]<!--r153137256415-->).
   실측 어긋남 1건이 이미 있다 — [IT-16]<!--r489946152627--> 이 요구를 제목에만 적고 「요구」 칸을 비웠다.
-  받는 설계는 [`SDD` §10](../SDD/rule_monitoring/08_chain.md) · 경위: [`chain_consistency_check`](../Works/chain_consistency_check/work_plan.md)
+  받는 설계는 [`SDD`](../SDD/rule_monitoring/08_chain.md)<!--r733520554416--> §10 · 경위: [`chain_consistency_check`](../Works/chain_consistency_check/work_plan.md)
 
 - **2026-08-17** — **[SR-17]<!--r752303719889-->(회귀 점검) 신설** — 품질 요구.
   실물은 `tests/` **17파일 · 402시험**이 도는데 **요구도 설계도 그 층을 몰랐다.**
   발견은 `v8.74` 4단 — `regression_tests` 의 `implements` 가 옆 Feature 의 값을 베낀 것이었다.
   **대역을 지켰다**(품질 10~16 다음) · **`helper` 를 쓰지 않았다**([체계 §3.4.0]<!--r606469517216--> 승격).
-  받는 설계는 [`SDD` §9](../SDD/rule_monitoring/07_tests.md) · 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)
+  받는 설계는 [`SDD`](../SDD/rule_monitoring/07_tests.md)<!--r590367564796--> §9 · 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)
 
 - **2026-08-15 (20차)** — **[SR-34]<!--r548586679669--> 의 검출 대상을 「문서 루트 전수」로 넓혔다.**
   신선도가 2026-08-15 부터 `--all-roots` 로 루트를 전수로 돌고 **기준선도 루트마다** 서는데,
@@ -316,7 +317,7 @@ status: reviewed
 
 - **2026-08-03** — **[SR-34]<!--r548586679669--> 가 이행물을 얻어 §5 를 → 🟡 로 옮겼다.**
   이행물은 `scripts/check_doc_staleness.py`(1단 · 수동) · 기준선 `documents/.doc_provenance.json`.
-  설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.2**,
+  설계는 [SDD](../SDD/rule_monitoring_design.md) **§4.2**,
   경위는 [진척](../Works/rule_monitoring_introduction/work_task.md) **5단**(옛 Phase 20) 이 갖는다.
   **🟢 로 적지 않은 근거는 §1.1 이 정한 검증 3종이다** — 그중 **「거짓 신선」 구분**은
   `--update` 가 문서를 고쳤든 안 고쳤든 똑같이 지우므로 **기계가 보는 자리에 차이가 남지 않는다.**
@@ -331,7 +332,7 @@ status: reviewed
   (와일드카드도 같고, 괄호 표기는 뜨지만 **고친 경우와 구분하지 못한다**).
   **그래서 방향을 뒤집었다** — 트리거를 설계 쪽에 두어 두 파일이 갈라지게 했다.
   4시나리오 실측에서 노이즈 시나리오(설계 본문만 수정)가 **침묵**함을 확인했다.
-  설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§4.1**(신설),
+  설계는 [SDD](../SDD/rule_monitoring_design.md) **§4.1**(신설),
   실측은 [rule_monitoring](../Implementation/rule_monitoring/relation_checkers/feature_task.md) `relation_checkers` **Phase 14** 가 갖는다.
   **3차 항목은 손대지 않았다** — *"넣지 않았다"* 는 **그때의 사실**이다(작업 원칙 [WP-21]<!--r476959438020-->).
 
@@ -352,7 +353,7 @@ status: reviewed
   용어표에 `스킬`·`이행물`·`충족/미충족` 3행을 더했다.
 
 - **2026-08-02** — **§5 에서 [SR-33]<!--r875951831942-->·[SR-34]<!--r548586679669--> 의 «설계 없음» 표기를 지웠다.**
-  같은 날 [rule_monitoring_design](../SDD/rule_monitoring_design.md) **§3.3**·**§4.2** 가 생겼다.
+  같은 날 [SDD](../SDD/rule_monitoring_design.md) **§3.3**·**§4.2** 가 생겼다.
   **충족 기호는 그대로 다** — 설계는 이행물이 아니다. 바뀐 것은 **미충족 사유**뿐이다.
   **[SR-33]<!--r875951831942--> 이 설계에 못 들어오던 원인이 이 문서에 있었다** — 그 설계의 범주 B 가
   「행동의 **시점**」이라 **순서를 다루는 요구가 분류에 들어올 자리가 없었다.**

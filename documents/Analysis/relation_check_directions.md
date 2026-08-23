@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-09
 status: reviewed
+tag: t751032185240
 ---
 
 # 관계 검사의 세 방향과 「알림 / 대조」 — 실측

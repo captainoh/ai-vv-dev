@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t617738800727
 ---
 
 ## Phase 130 — 3·4순위 결정 근거를 ADR 로 뗐다 🟢 (2026-08-19)

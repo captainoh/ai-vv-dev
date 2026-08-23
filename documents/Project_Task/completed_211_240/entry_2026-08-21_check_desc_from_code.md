@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-21
 status: reviewed
+tag: t988743210107
 ---
 
 # 222차 — 검사 설명을 코드에서 다시 썼다 (2026-08-21)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [`check_desc_from_code`](../../Works/check_desc_from_code/walkthrough.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [`check_desc_from_code`](../../Works/check_desc_from_code/walkthrough.md)<!--r921902869894--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -23,7 +24,7 @@ status: reviewed
 | 설계 | **§2.4 신설**([DD-RM-14]<!--r566646774720-->) 여덟 코드의 판정 절차 · **§10.5 신설** `검사 D13` |
 | 규칙 | 체계 §4.6 — 검사 **아홉 행** · 「검사 범위」·「수명주기 판정」 두 블록(`v8.110`) |
 | 코드 | **없다** — 읽기만 했다 |
-| Phase | [`doc_checker` 135](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md) · [`doc_rules` 134](../../Implementation/documentation_system/doc_rules/feature_task/phase_134.md) |
+| Phase | [`doc_checker` 135](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md)<!--r287130130728--> · [`doc_rules` 134](../../Implementation/documentation_system/doc_rules/feature_task/phase_134.md)<!--r709143553421--> |
 
 **분담은 지어낸 것이 아니라 `검사 D15` 의 선례다** — 판정 일곱을 `SDD` §13 이 갖고
 규칙 문서의 그 행은 약속과 위험만 적는다. 그 형태를 여덟 코드에 폈다.

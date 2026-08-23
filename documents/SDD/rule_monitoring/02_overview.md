@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-22
 status: reviewed
+tag: t341432359681
 source:
   - scripts/check_docs.py
   - scripts/gen_tags.py
@@ -12,11 +13,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §2` |
-| **먼저 읽을 것** | `SDD §1` 다섯 범주 → [01_categories.md](01_categories.md) |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **먼저 읽을 것** | `SDD §1` 다섯 범주 → [01_categories.md](01_categories.md)<!--r475985684991--> |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
 
@@ -201,7 +202,7 @@ hook 만의 것이 아니라 `§4` 의 변경 계약·신선도도 이 축 위�
 > 🆕 **`module_task` 계열도 같이 돈다**(체계 v8.52) — `TASK_FILES`·`TASK_DIRS` 를 순회한다.
 > 🆕 **이름은 `module_task` 로 바뀌었다**(2026-08-16 개명 · 회수 완료).
 > 과도기에는 두 이름을 다 받았고 3단에서 걷었다 —
-> 옛 이름은 [`LEGACY_NAMES`](../../Works/rename_by_document_kind/walkthrough.md) 로 «옮겨» `L4` 가 지적한다.
+> 옛 이름은 [`LEGACY_NAMES`](../../Works/rename_by_document_kind/walkthrough.md)<!--r185468830616--> 로 «옮겨» `L4` 가 지적한다.
 >
 > | 무엇 | 어디를 보나 |
 > |---|---|
@@ -210,7 +211,7 @@ hook 만의 것이 아니라 `§4` 의 변경 계약·신선도도 이 축 위�
 > | 완료 등재(`W4` 대조) | **양쪽** — 🔴 못 찾으면 **침묵** 쪽으로 깨진다 |
 >
 > **폴더가 없으면 진입점 하나만 돌려주므로 분할 전에도 동작이 같다** — 선행 배포가 무해한 근거다.
-> 경위: [`doc_checker` Phase 57](../../Implementation/rule_monitoring/doc_checker/feature_task.md).
+> 경위: [`doc_checker` Phase 57](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103-->.
 - `W11`(진행 중인데 끝나 있다 · 2026-08-07 신설) — `W8` 과 같은 함수에 있지만 **성질이 다르다.**
   `Project_Task` 의 행과 **그 행이 링크한 진척서의 `status`** 를 대조하므로 **두 파일을 함께** 읽는다.
   **변경 계약이 원리적으로 못 잡는 자리를 메운다** — 계약의 `then` 은 «그 파일이 이번 변경에
@@ -346,7 +347,7 @@ run(...)                       for md in rglob("*.md"): 위와 «같은 것»
 | 4백틱 안의 3백틱 | 안쪽이 바깥을 닫아 마스크가 **뒤집혔다** |
 
 **같은 판정이 여섯 자리에 사본으로 있었다** — 한 곳을 고쳐도 나머지가 안 따라온다.
-경위: [`fence_mask_unification`](../../Works/fence_mask_unification/walkthrough.md).
+경위: [`fence_mask_unification`](../../Works/fence_mask_unification/walkthrough.md)<!--r673028082474-->.
 
 **같은 모양이 하나 더 있다 — 링크의 «표시 글자» 구간이다.**
 `check_docs.link_text_spans()` 가 정본이고 `gen_tags` 가 가져다 쓴다.
@@ -572,5 +573,5 @@ Phase 파일로 내려간다([체계 §3.13.3]<!--r781179298565-->). 이름만 �
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§2` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§2` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

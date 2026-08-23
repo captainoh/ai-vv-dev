@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-23
 status: reviewed
+tag: t607480002033
 ---
 
 # 2026-08-23 · v8.122 — 파일 닻이 frontmatter 로 간다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 04b_reference.md §4.3.1<!--r813540782699--> · 04_format.md §4.2<!--r703342184161--> · 04a_checks.md §4.6<!--r111260224460--> · templates.md |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`frontmatter_file_anchor`](../../Works/frontmatter_file_anchor/work_plan.md) 단계 A |
+| **경위** | [`frontmatter_file_anchor`](../../Works/frontmatter_file_anchor/work_plan.md)<!--r882890750968--> 단계 A |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다
 

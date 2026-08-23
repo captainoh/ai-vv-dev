@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t855226252188
 ---
 
 ## Phase 58 — `F1`·`F3` 이 `SKILL.md` 를 모른다 ✅ (2026-08-08)

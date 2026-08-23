@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t977878774189
 ---
 
 ## Phase 13 — 다중 문서 루트 검사 ✅ (2026-08-01) · SR-32[SR-32]<!--r561898453301-->

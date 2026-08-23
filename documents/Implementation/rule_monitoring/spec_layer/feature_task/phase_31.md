@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t136205359221
 ---
 
 ## Phase 31 — 정합성 전수 검토 · `H3` 되먹임 이행 · `H5` 미도달 확정 ✅ (2026-08-04)

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-21
 status: closed
+tag: t709143553421
 implements: [DD-DS-01]
 ---
 
@@ -10,8 +11,8 @@ implements: [DD-DS-01]
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계 §4.6]<!--r111260224460--> — 검사 아홉의 행 · 「검사 범위」 · 「수명주기 판정」 |
-| **계기** | 조율형 [`check_desc_from_code`](../../../../Works/check_desc_from_code/work_plan.md) — **B** |
-| **판** | `v8.110` · 변경로그는 [`Changelog/`](../../../../documentation_system/Changelog/change_log_2026-08-21_v8.110_check_promise_not_procedure.md) |
+| **계기** | 조율형 [`check_desc_from_code`](../../../../Works/check_desc_from_code/work_plan.md)<!--r939321341941--> — **B** |
+| **판** | `v8.110` · 변경로그는 [`Changelog/`](../../../../documentation_system/Changelog/change_log_2026-08-21_v8.110_check_promise_not_procedure.md)<!--r505400732852--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
@@ -20,7 +21,7 @@ implements: [DD-DS-01]
 ### 한 것
 
 - [x] 검사 아홉의 행을 **약속** 중심으로 다시 썼다 — `W3`·`W4`·`W8`·`W13`·`W14`·`D3`·`D4`·`D12`·`D13`
-- [x] 절차는 [`SDD` §2.4](../../../../SDD/rule_monitoring/02_overview.md)·§10.5 로 넘기고 **행마다 링크**를 남겼다
+- [x] 절차는 [`SDD`](../../../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> §2.4·§10.5 로 넘기고 **행마다 링크**를 남겼다
 - [x] 「검사 범위」 인용 블록을 **다섯 축**으로 다시 썼다
 - [x] 「수명주기 판정」 블록에 두 줄을 보탰다 — 전이 계열만 `status` 가 끼어든다 · 이름 예외는 0
 - [x] 변경로그 파일 · 색인 재생성

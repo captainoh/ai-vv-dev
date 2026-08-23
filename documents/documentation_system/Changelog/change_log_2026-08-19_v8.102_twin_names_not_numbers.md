@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t750729103577
 ---
 
 # 2026-08-19 · v8.102 — 짝 문서가 절 번호 대신 «이름» 을 쓴다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §3 머리 · `templates.md` 제목 15 · 규칙 참조 19 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -47,4 +48,4 @@ status: reviewed
 **앵커는 209·210차가 0으로 만들었고 `검사 E3` 가 재발을 막는다.**
 **착수 직전 재측정이 범위를 절반으로 줄였다.**
 
-경위: [Phase 132](../../Implementation/documentation_system/doc_rules/feature_task/phase_132.md)
+경위: [Phase 132](../../Implementation/documentation_system/doc_rules/feature_task/phase_132.md)<!--r688818932894-->

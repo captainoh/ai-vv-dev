@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t579957071058
 ---
 
 ## Phase 38 — 색 원 규칙을 «재주입 층» 과 «검사» 에 배치 ✅ (2026-08-04)

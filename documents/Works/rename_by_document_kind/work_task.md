@@ -2,14 +2,15 @@
 type: work_task
 updated: 2026-08-16
 status: closed
+tag: t835863968826
 ---
 
 # 문서 종류에 맞춘 개명 — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획서** | [`work_plan.md`](work_plan.md) |
-| **보고서** | [`walkthrough.md`](walkthrough.md) |
+| **계획서** | [`work_plan.md`](work_plan.md)<!--r757328101927--> |
+| **보고서** | [`walkthrough.md`](walkthrough.md)<!--r185468830616--> |
 | **성격** | **조율형** — 자리 여섯. 조율표는 계획서 §4 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용
@@ -18,8 +19,8 @@ status: closed
 
 ## 1단 — 관용 🟢
 
-- [x] **A** 코드 관용 → [`doc_checker` Phase 90](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_90.md)
-- [x] **B** 계약 관용 → [`relation_checkers` Phase 85](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_85.md)
+- [x] **A** 코드 관용 → [`doc_checker` Phase 90](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_90.md)<!--r896181039503-->
+- [x] **B** 계약 관용 → [`relation_checkers` Phase 85](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_85.md)<!--r705568368626-->
 - [x] 검증 **V2** — 세 저장소가 **전부** 통과 · **V3** 회귀 시험 314건
 
 ## 2단 — 개명 🟢
@@ -36,7 +37,7 @@ status: closed
 ## 3단 — 회수 🟢
 
 - [x] **A** 옛 이름 분기 제거 — `LEGACY_NAMES` 로 «옮겼다» · **B** 계약 정리
-- [x] **C** skill 5건 → [`doc_procedure` Phase 08](../../Implementation/Skills/doc_procedure/feature_task/phase_08.md)
+- [x] **C** skill 5건 → [`doc_procedure` Phase 08](../../Implementation/Skills/doc_procedure/feature_task/phase_08.md)<!--r316069218889-->
 - [x] **G** 평문 — 체계 규칙 **87** · 진입점·안내·설계 **73** · 코드 주석 3 (변경이력 구역 제외)
   - [x] **거짓이 된 서술 넷은 2단에서 먼저** 고쳤다 · `CHANGELOG` 색인 4건은 **손대지 않았다**
 - [x] 검증 **V4**(실물·평문 잔재 0) · **V6**(`검사 L4` 가 잡는다 — **마감선**) · 시험 **316건**
@@ -95,7 +96,7 @@ status: closed
   | `triangle_game` 의 `source:` 깊이 **2건**이 틀렸다 | `doc_system_migration` |
 
   **신선도 결함이 가장 무겁다** — 기준선을 그 폴더 «안에» 쓰므로 쓰는 순간 무효가 된다.
-  붉은 시험을 먼저 쓰고 고쳤다(**315건** 통과). 경위는 [Phase 90](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_90.md).
+  붉은 시험을 먼저 쓰고 고쳤다(**315건** 통과). 경위는 [`doc_checker` Phase 90](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_90.md)<!--r896181039503-->.
 
 - **2026-08-16 (4차)** — `doc-trace` 세 갈래로 **코드 변경의 뒤 문서화**를 밟았다(`hook H3`).
   **이름 언급과 「지금 거짓이 된 서술」을 갈랐다** — 앞엣것은 Phase G(3단),

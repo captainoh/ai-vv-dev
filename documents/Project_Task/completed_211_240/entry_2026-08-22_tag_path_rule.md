@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-22
 status: reviewed
+tag: t308173329670
 ---
 
 # 224차 — 가리킴 규격을 한 절로 모으고 경로를 기계에 넘겼다 (2026-08-22)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | 조율형 [`tag_path_rule`](../../Works/tag_path_rule/walkthrough.md) — 단계 A~D |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | 조율형 [`tag_path_rule`](../../Works/tag_path_rule/walkthrough.md)<!--r712809825131--> — 단계 A~D |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

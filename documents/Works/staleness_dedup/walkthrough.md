@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-03
 status: closed
+tag: t628951341828
 source:
   - documents/Works/staleness_dedup/work_plan.md
   - scripts/check_doc_staleness.py
@@ -11,8 +12,8 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r716535836411--> |
+| **진척** | [work_task.md](work_task.md)<!--r830326461694--> |
 | **결과** | 🟢 사본 삭제 · 호출부 8곳 전환 · **동작 동일** |
 | **수명주기** | **[박제]** |
 

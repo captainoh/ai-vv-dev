@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-05
 status: closed
+tag: t245522556625
 ---
 
 # 체계 폴더 완결 — 보고서
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r208957558778--> |
+| **진척** | [work_task.md](work_task.md)<!--r523124803884--> |
 | **결과** | 루트 예외 2건 해소 · 변경이력 39파일화 · 검사 오류 **0** |
 | **작성자** | Claude (Opus 5, 1M context) |
 

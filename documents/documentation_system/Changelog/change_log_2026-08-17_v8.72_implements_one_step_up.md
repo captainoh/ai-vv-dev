@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t945852825424
 ---
 
 # 2026-08-17 · v8.72 — `implements` 는 «바로 위» 를 가리킨다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §4.2<!--r703342184161--> · **§4.2.5 신설** · `templates.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -68,7 +69,7 @@ status: reviewed
 
 **검사를 먼저 켜면 6건이 그 자리에서 붉어진다** — `v8.68`·`v8.71` 과 같은 판정선이다.
 
-경위: [`documentation_system` Phase 102](../../Implementation/documentation_system/doc_rules/feature_task/phase_102.md)
+경위: [`documentation_system` Phase 102](../../Implementation/documentation_system/doc_rules/feature_task/phase_102.md)<!--r341960959185-->
 
 ## 용어 요약표
 

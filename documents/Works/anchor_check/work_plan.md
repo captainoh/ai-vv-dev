@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-19
 status: closed
+tag: t651766066071
 source:
   - scripts/check_docs.py
   - documents/documentation_system/04_format.md
@@ -13,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `검사 E3` 확장 — 체계 §4.3.1[절참조링크]<!--r686728186292--> 의 앵커 금지를 재는 장치 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r374247090265--> · 결과는 [walkthrough](walkthrough.md)<!--r405146184889--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
@@ -43,8 +44,8 @@ source:
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 — [체계 §4.6]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행에 검사 연결 | [documentation_system Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md) |
-| B | 코드 — `check_links()` 확장 · 회귀 시험 4 | [doc_checker Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md) |
+| A | 규격 — [체계 §4.6]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행에 검사 연결 | [documentation_system Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)<!--r142892337442--> |
+| B | 코드 — `check_links()` 확장 · 회귀 시험 4 | [doc_checker Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md)<!--r465709440938--> |
 | C | skill 문서 둘(`doc-verify`·`doc-work`) · 마감 | 여기(이 폴더) |
 
 ## 4. 등급 — 「오류」를 유지하고 뜻을 넓힌다

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t475919976478
 ---
 
 # 예정 항목 참조 정합성 — 계획
@@ -74,8 +75,8 @@ status: closed
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| **A** | `검사 D6` · 전수 3곳 · 체계 `v8.44` · 시험 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_69.md) |
-| **B** | (가)(다) 두 줄 | [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_04.md) |
+| **A** | `검사 D6` · 전수 3곳 · 체계 `v8.44` · 시험 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_69.md)<!--r664693154897--> |
+| **B** | (가)(다) 두 줄 | [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_04.md)<!--r416238182315--> |
 | **C** | 되짚기 · 마감 | **여기**(이 폴더) |
 
 **[체계 §4.6]<!--r111260224460--> 표는 별도 자리가 아니다** — `검사 D4`(체계 `v8.39`) 선례가

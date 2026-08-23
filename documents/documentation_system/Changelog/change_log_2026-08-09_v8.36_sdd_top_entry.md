@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-09
 status: reviewed
+tag: t793443466813
 ---
 
 # 2026-08-09 · v8.36 — `SDD_Top` 을 **진입점**으로도 세울 수 있게 했다
@@ -69,10 +70,10 @@ status: reviewed
 ## 5. 남은 것
 
 **`doc-place` §0 표가 도구형 `System_Design` 을 「단층」으로 적는다** —
-이 판으로 낡았다. 정리는 [`Project_Task`](../../Project_Task.md) **예정 26**.
+이 판으로 낡았다. 정리는 [`Project_Task`](../../Project_Task.md)<!--r589388193006--> **예정 26**.
 
-경위: [`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md) Phase 3 ·
-산출물 [`SDD_Top`](../../SDD/SDD_Top.md)
+경위: [`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> Phase 3 ·
+산출물 [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539-->
 
 ## 용어 요약표
 

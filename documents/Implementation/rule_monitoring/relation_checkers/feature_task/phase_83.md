@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t399113954106
 ---
 
 ## Phase 83 — 신선도가 흡수한 Unit 도 본다 ✅ (2026-08-15)

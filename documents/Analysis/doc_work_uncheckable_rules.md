@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-13
 status: reviewed
+tag: t439762827303
 source:
   - skills/doc-work/SKILL.md
   - scripts/check_docs.py

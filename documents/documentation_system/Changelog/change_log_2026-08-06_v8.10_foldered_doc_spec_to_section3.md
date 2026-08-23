@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-06
 status: reviewed
+tag: t863764069627
 ---
 
 # 2026-08-06 · v8.10 — 「폴더가 된 문서」 규격을 [체계 §4]<!--r492945728626--> 에서 [체계 §3]<!--r854400251458--> 으로 옮겼다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §3.14`(신설) · `체계 §4.1` · `체계 §4.1.1`(제거) · `체계 §4.3.1` · 짝 문서 §3.9·§3.14 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -57,4 +58,4 @@ v8.9 는 규격을 **[체계 §4.1.1]<!--r561244327749-->** 에 두었다. 곧�
 
 ### 검사
 
-`check_all` 4단계 통과. 경위: [`Works/foldered_doc_spec_relocate/`](../../Works/foldered_doc_spec_relocate/work_plan.md).
+`check_all` 4단계 통과. 경위: [`Works/foldered_doc_spec_relocate/`](../../Works/foldered_doc_spec_relocate/work_plan.md)<!--r575743170288-->.

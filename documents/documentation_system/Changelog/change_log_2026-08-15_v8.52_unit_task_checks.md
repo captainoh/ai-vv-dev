@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-15
 status: reviewed
+tag: t637140065054
 ---
 
 # 2026-08-15 · v8.52 — `Unit_Task` 를 검사가 «본다» · 검사 `D7` 신설

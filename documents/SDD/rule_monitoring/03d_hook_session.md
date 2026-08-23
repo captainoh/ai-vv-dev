@@ -2,6 +2,7 @@
 type: rule_file
 updated: 2026-08-14
 status: reviewed
+tag: t116360415916
 source:
   - hooks/hooks.json
   - hooks/session_close_notice.py
@@ -12,11 +13,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md) — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §3.5` · `§3.6` |
-| **먼저 읽을 것** | `SDD §2` 등급 축 → [02_overview.md](02_overview.md) |
-| **용어** | [용어 요약표](98_glossary.md) 가 정본이다 |
-| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |
+| **먼저 읽을 것** | `SDD §2` 등급 축 → [02_overview.md](02_overview.md)<!--r341432359681--> |
+| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
 
@@ -138,7 +139,7 @@ session_handoff/ 를 읽는다 (done/ 제외)
 > **왜 필요한가** — [체계 §1.4]<!--r531007037728--> (1) 은 **자기 프로젝트 것만** 판정하게 한다.
 > 그래서 안 건드리는 프로젝트의 handoff 는 **판정 대상이 된 적이 없다**(실측 31일·15일).
 > **나눈 것의 대가이지 결함이 아니다** — 나눈 이유는 쓰기 격리다
-> ([ADR-DS-0011](../../documentation_system/Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) §1.1).
+> ([ADR-DS-0011](../../documentation_system/Decisions/ADR-DS-0011_handoff_closed_at_session_start.md)<!--r775665494132--> §1.1).
 >
 > **이것도 판정이 아니다.** *"닫아라"* 가 아니라 *"며칠 됐다"* 만 적는다 —
 > 남의 프로젝트는 **hook 도 사람도 그 자리에서는 판정할 수 없다.**
@@ -183,5 +184,5 @@ session_handoff/ 를 읽는다 (done/ 제외)
 
 ## 변경이력
 
-**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — `§3.5`·`§3.6` 로 검색한다.
+**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§3.5`·`§3.6` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

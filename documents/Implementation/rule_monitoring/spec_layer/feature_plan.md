@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-06
 status: draft
+tag: t324600648514
 source:
   - documents/SDD/rule_monitoring_design.md
 ---
@@ -12,9 +13,9 @@ source:
 |------|------|
 | **무엇인가** | `SyRS`·`SDD`·체계 문서 **자체를 고치는** 작업들이다. 기능을 만드는 것이 아니다. |
 | **상위** | **상위 링크가 없다** — 설계·요구를 «이행» 하지 않고 **고친다**([체계 §4.9]<!--r333758366061--> 둘째 경우). 무엇을 고쳤는지는 아래 진척이 갖는다 |
-| **진척** | [feature_task.md](feature_task.md) |
+| **진척** | [feature_task.md](feature_task.md)<!--r840375084452--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md) 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -34,18 +35,18 @@ source:
 
 ## 변경이력
 
-- **2026-08-18** — **Unit 축에 있던 Phase 5건을 받았다** — [85](feature_task/phase_85.md) ·
-  [86](feature_task/phase_86.md) · [87](feature_task/phase_87.md) ·
-  [88](feature_task/phase_88.md) · [89](feature_task/phase_89.md).
+- **2026-08-18** — **Unit 축에 있던 Phase 5건을 받았다** — [85](feature_task/phase_85.md)<!--r887085703068--> ·
+  [86](feature_task/phase_86.md)<!--r768042623400--> · [87](feature_task/phase_87.md)<!--r778024786621--> ·
+  [88](feature_task/phase_88.md)<!--r906872303782--> · [89](feature_task/phase_89.md)<!--r878499826186-->.
   옛 번호는 `19`·`21`~`24` 이고 **번호가 바뀐 것은 규격이 Feature 별 유일로 정해졌기 때문**이다(체계 `v8.81`).
   다섯 다 「변경 대상」이 `SyRS`·`SDD` 라 **처음부터 이 Feature 의 몫**이었다.
-  조율: [`rule_monitoring_unit_dissolution`](../../../Works/rule_monitoring_unit_dissolution/work_plan.md) — Phase B
+  조율: [`rule_monitoring_unit_dissolution`](../../../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> — Phase B
 
-- **2026-08-16** — **`SDD §2.3` 목록에 `F5`·`W14`**([Phase 84](feature_task/phase_84.md)).
+- **2026-08-16** — **`SDD §2.3` 목록에 `F5`·`W14`**([Phase 84](feature_task/phase_84.md)<!--r665879903730-->).
   둘 다 문서 단위다 — 대조가 없다. **옛 `type` 값에서는 건너뛴다**(병행 수용).
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
-  가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)).
+  가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)<!--r679945860448-->).
   **골격이 아니라 최소 실물로 썼다**([체계 §4.6.1]<!--r337233200915-->) — 내용은 `SDD` 와 진척에서 모았다.
 
 ---

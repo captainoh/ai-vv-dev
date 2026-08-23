@@ -3,17 +3,17 @@ type: decision
 id: ADR-0019
 updated: 2026-08-21
 status: accepted
+tag: t604719238551
 supersedes: []
 relates: [SR-55, SR-56]
 ---
 
-# ADR-0019 · 축을 열지 않고 **`검사 D15` 의 판정 범위를 넓힌다** [ADR-0019]<!--t604719238551-->
-
+# ADR-0019 · 축을 열지 않고 **`검사 D15` 의 판정 범위를 넓힌다**
 | 항목 | 내용 |
 |------|------|
 | **결정** | `check_all` 에 `profiles` 축을 **열지 않는다.** 대신 `D15` 가 **닻이 사는 모든 자리**를 판정한다 |
-| **계기** | 조율형 [`tag_check_axis`](../Works/tag_check_axis/work_plan.md) `P2` — `예정 95` 갈래 (a) |
-| **관계** | [ADR-0015](0015_reject_profiles_doc_axis.md) 를 **뒤집지 않는다** — 그 결정은 그대로 선다 |
+| **계기** | 조율형 [`tag_check_axis`](../Works/tag_check_axis/work_plan.md)<!--r938464280657--> `P2` — `예정 95` 갈래 (a) |
+| **관계** | [ADR-0015](0015_reject_profiles_doc_axis.md)<!--r711563051686--> 를 **뒤집지 않는다** — 그 결정은 그대로 선다 |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다
@@ -30,7 +30,7 @@ relates: [SR-55, SR-56]
 
 ## 2. 왜 「축을 연다」로 풀지 않았나
 
-[ADR-0015](0015_reject_profiles_doc_axis.md) 가 `profiles/` **문서 서식 축**을 기각했다.
+[ADR-0015](0015_reject_profiles_doc_axis.md)<!--r711563051686--> 가 `profiles/` **문서 서식 축**을 기각했다.
 그 근거 둘 중 하나는 지금도 살아 있다.
 
 | 근거 | 그때 | 2026-08-21 실측 |
@@ -88,7 +88,7 @@ ADR-0015 는 *"서식 축을 나중에 열려면 **검사를 골라 켜는 인�
 보충 축 목록이 `profiles/` 를 언제나 넣어, 그 폴더가 판정 대상이 되면 두 번 세어졌다.
 
 **그것을 먼저 고치지 않았으면 이 결정의 「비용 0」이 성립하지 않는다** —
-[Phase 132](../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md) 가 처리했다.
+[Phase 132](../Implementation/rule_monitoring/doc_checker/feature_task/phase_132.md)<!--r730759600606--> 가 처리했다.
 
 ## 7. 뒤집는 조건
 

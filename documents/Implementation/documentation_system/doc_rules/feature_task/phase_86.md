@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t499624365597
 ---
 
 ## Phase 86 — 이번 판들의 파급 보수 ✅ (2026-08-15)

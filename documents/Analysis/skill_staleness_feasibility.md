@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-14
 status: reviewed
+tag: t437830765359
 ---
 
 # skill 문서를 신선도 검사에 엮을 수 있나 — 실측
@@ -52,7 +53,7 @@ status: reviewed
 **직접 호출도 같은 세션에서는 부족하다.** 새 세션이나 `/reload-plugins` 가 필요하다.
 
 **간접 근거는 강하다** — `version:` 이 이미 규격 밖 키인데 세 CLI 가 다 통과하고 있고,
-Codex 는 실구동에서 수용이 확인됐다([`Reference/codex_structure`](../Reference/codex_structure.md) §132).
+Codex 는 실구동에서 수용이 확인됐다([`Reference/codex_structure`](../Reference/codex_structure.md)<!--r543143367129--> §132).
 **그러나 확증은 아니다.**
 
 ## 4. 갈림점 — 「파일이 바뀌었나」와 「무엇이 바뀌었나」

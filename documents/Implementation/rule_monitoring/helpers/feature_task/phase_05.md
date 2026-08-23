@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t558417797658
 ---
 
 ## Phase 05 — 줄끝 항목을 가리킨다 🟢 (2026-08-17)

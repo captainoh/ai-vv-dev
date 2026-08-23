@@ -2,6 +2,7 @@
 type: reference
 updated: 2026-06-13
 status: reviewed
+tag: t543143367129
 ---
 
 # 레퍼런스: Codex(OpenAI CLI)의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식

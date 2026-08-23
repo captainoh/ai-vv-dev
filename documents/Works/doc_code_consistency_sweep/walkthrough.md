@@ -2,14 +2,15 @@
 type: walkthrough
 updated: 2026-08-15
 status: closed
+tag: t357143241819
 ---
 
 # 결과 보고 — 코드↔문서 정합성 보수
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r836940419171--> |
+| **진척** | [work_task.md](work_task.md)<!--r344021250954--> |
 | **몫** | 네 Feature — 조율표는 계획서 §4 |
 
 ---

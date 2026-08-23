@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t302617034343
 ---
 
 # 2026-08-16 · v8.59 — 「특수 구역」을 정의하고 구역을 두 층으로 나눴다

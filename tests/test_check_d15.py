@@ -155,10 +155,37 @@ def test_tag_and_link_on_same_line_is_quiet(tmp_path: Path) -> None:
     assert _codes(tmp_path, body) == []
 
 
-def test_link_only_section_ref_is_caught(tmp_path: Path) -> None:
-    """심은 결함 — 열쇠 없이 링크로만 절을 가리킨다."""
+ANCHORED = ("---\ntype: reference\nupdated: 2026-08-23\n"
+            "status: draft\ntag: t770415503388\n---\n\n# 목적지\n")
+
+
+def test_link_to_anchored_md_without_key_is_caught(tmp_path: Path) -> None:
+    """심은 결함 — 목적지가 `.md` 인데 열쇠가 없다 (체계 §4.3.1 · v8.122).
+
+    🔴 판정 축은 «목적지» 다. 종전의 「표지 낱말 + §번호」는 표기의 «모양» 을 재어
+       문서명을 백틱으로 감싸면 그대로 빠져나갔다(2026-08-23 실측 19건).
+    """
+    (tmp_path / "documents").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "documents" / "b.md").write_bytes(ANCHORED.encode("utf-8"))
     out = _codes(tmp_path, "규격은 [체계 §4.6](b.md) 가 갖는다\n")
-    assert any("열쇠 없이" in f.message for f in out)
+    assert any("목적지가" in f.message for f in out)
+
+
+def test_backtick_marker_does_not_escape(tmp_path: Path) -> None:
+    """🔴 옛 축이 새던 자리 — 문서명을 백틱으로 감싸도 잡혀야 한다."""
+    (tmp_path / "documents").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "documents" / "b.md").write_bytes(ANCHORED.encode("utf-8"))
+    out = _codes(tmp_path, "규격은 [`체계` §4.6](b.md) 가 갖는다\n")
+    assert any("목적지가" in f.message for f in out)
+
+
+def test_link_to_unanchored_md_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 닻이 «없는» 목적지는 규격상 «바닥» 이라 대상이 아니다."""
+    (tmp_path / "documents").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "documents" / "b.md").write_bytes(
+        "---\ntype: reference\nupdated: 2026-08-23\nstatus: draft\n---\n\n# 목적지\n"
+        .encode("utf-8"))
+    assert _codes(tmp_path, "규격은 [체계 §4.6](b.md) 가 갖는다\n") == []
 
 
 def test_link_with_key_is_quiet(tmp_path: Path) -> None:

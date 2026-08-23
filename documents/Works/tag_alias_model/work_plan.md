@@ -1,5 +1,6 @@
 ---
 type: work_plan
+tag: t466326868214
 updated: 2026-08-21
 status: [closed, corrected]
 source:
@@ -16,13 +17,13 @@ source:
 |------|------|
 | **변경 대상** | OCD `OC-0005` · SyRS `SR-53`·`SR-54` · SDD `DD-DS-04`~`06` · 체계 §4.3.2 |
 | **성격** | **조율형** — 산출물이 두 자리에 걸친다([체계 §3.8.8]<!--r135776853986-->) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r647190278971--> · 결과는 [walkthrough](walkthrough.md)<!--r906416054643--> |
 
 > **정정 (2026-08-21)** — 검증 `V4` 의 **`exit 1` 은 틀렸다.** 별명 겹침은 위반이 아니라
 > **알림**이라 `exit 0` 으로 지나간다. 별명은 **겹칠 수 있고** 가르는 것은 숨은 번호다 —
 > `subtree` 합류로 추적 ID 가 충돌하는 것이 정상 상황이고, 그것을 이 계획이 세운
-> [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) 이 실증했다.
-> 경위: [`alias_uniqueness_retraction`](../alias_uniqueness_retraction/work_plan.md)
+> [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> 이 실증했다.
+> 경위: [`alias_uniqueness_retraction`](../alias_uniqueness_retraction/work_plan.md)<!--r876308909697-->
 
 ## 1. 배경·목적
 
@@ -61,9 +62,9 @@ source:
 | **4** | **Tag 방식 파일 참조** — 규격 + 도구 | [documentation_system](../../Implementation/documentation_system/doc_rules/feature_task) — **지금 자리**. Phase 5 가 함께 내린다 |
 | **5** | **Unit 둘을 세운다** — `doc_rules` 에 63 내리고 `tag_tool/gen_tags` 로 12 옮긴다 | 여기(이 폴더) |
 | 6 | [체계 §4.3.1]<!--r813540782699--> 규격 · ADR · §5.4 보강 | 여기(이 폴더) |
-| 7 | 사전 왕복 기반 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
-| 8 | 별명 생성기 · 범위 축소 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
-| 9 | ID 기계 제거 · 모드 분리 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) |
+| 7 | 사전 왕복 기반 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
+| 8 | 별명 생성기 · 범위 축소 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
+| 9 | ID 기계 제거 · 모드 분리 | [tag_tool/gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
 | 10 | 검사 `D15` 개정 | [doc_checker](../../Implementation/rule_monitoring/doc_checker/feature_task/) |
 | 11 | 마이그레이션 실행·검증 | 여기(이 폴더) |
 
@@ -115,7 +116,7 @@ source:
 | SDD | 2 | **1** | **10** |
 
 > **SDD 신설이 5 에서 10 으로 늘었다**(2026-08-20 · 사용자 지적) —
-> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`tag_tool_design`](../../SDD/tag_tool_design.md) 을 세웠다(`DD-TT-01`~`05`).
+> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> 을 세웠다(`DD-TT-01`~`05`).
 > Phase 3 이 찾은 「구현 층에 안 닿는다」의 **진짜 원인**이 이것이었다.
 
 > **OCD 신설도 1 에서 2 로 늘었다**(2026-08-20 · 사용자 지적) — [OC-0007]<!--r149941077295-->.
@@ -165,7 +166,7 @@ Phase 2 에서 실제 사슬을 밟아 판정한다.
 | `Deploy` · `rule_monitoring` · `Skills` | 2 · 7 · 3 | 없다 — 규격대로 |
 | **`documentation_system`** | 1 | 🔴 **Feature 문서가 직접 있다** |
 
-Unit 층 «문서» 를 두지 않는 것이 2026-08-17 판정이고([조사](../../Analysis/unit_layer_necessity.md)),
+Unit 층 «문서» 를 두지 않는 것이 2026-08-17 판정이고([조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866-->),
 **폴더는 남는다**. 셋은 그 형태인데 하나만 아니다.
 
 | 무엇 | 어디로 |
@@ -174,7 +175,7 @@ Unit 층 «문서» 를 두지 않는 것이 2026-08-17 판정이고([조사](..
 | `helpers` 의 gen_tags Phase **12건** | **`tag_tool/gen_tags/`** — **별개 Unit** 이다(아래) |
 
 **`tag_tool` 은 `documentation_system` 안이 아니라 «형제 Unit» 이다**(2026-08-20 정정).
-[`SDD_Top`](../../SDD/SDD_Top.md) §1 이 **설계 하나 = Unit 하나**를 5/5 로 유지한다 —
+[`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> §1 이 **설계 하나 = Unit 하나**를 5/5 로 유지한다 —
 `tag_tool_design` 을 형제 설계로 세운 순간 짝 Unit 도 형제여야 한다.
 아래 두면 설계는 둘인데 Unit 이 하나가 되어 그 표가 **전수를 표방하지 못한다.**
 

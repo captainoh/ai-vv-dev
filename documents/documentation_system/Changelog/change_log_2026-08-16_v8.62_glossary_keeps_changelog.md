@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t666119839879
 ---
 
 # 2026-08-16 · v8.62 — `glossary` 도 변경이력을 갖는다

@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t465012246450
 ---
 
 # 2026-08-17 · v8.75 — 요구를 넓히지 않고 신설한다 · 구체적으로 적는다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 **§3.2.2 신설** · §4.2.5(머리글 표로 옮기지 않는다) |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -53,7 +54,7 @@ status: reviewed
 Obsidian 그래프의 노드는 **파일**이라 문서 «안» 의 항목을 옮겨도 간선이 생기지 않는다.
 [ADR-DS-0013](../Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645--> 과 같은 축·같은 결론이라 새 ADR 을 만들지 않았다.
 
-경위: [183차](../../Project_Task/completed_181_210.md) · [184차](../../Project_Task/completed_181_210.md)
+경위: [183차](../../Project_Task/completed_181_210.md)<!--r696984145547--> · [183차](../../Project_Task/completed_181_210.md)<!--r696984145547-->
 
 ## 용어 요약표
 

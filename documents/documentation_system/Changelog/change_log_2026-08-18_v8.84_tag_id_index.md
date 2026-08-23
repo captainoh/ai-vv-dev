@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-18
 status: reviewed
+tag: t881893181338
 ---
 
 # 2026-08-18 · v8.84 — 사전이 추적 ID 도 담는다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §4.3.2` — 사전이 담는 것 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -51,4 +52,4 @@ status: reviewed
 | 절 전량 부여 | 276개 중 **97개**만 인용된다 — 안 쓰이면 낡는다 |
 
 요구: [SR-54](../../SyRS/SyRS.md)<!--r709669863690--> · 설계: [DD-DS-05](../../SDD/documentation_system_design.md)<!--r421715615669--> ·
-경위: [`tag_id_index`](../../Works/tag_id_index/work_plan.md)
+경위: [`tag_id_index`](../../Works/tag_id_index/work_plan.md)<!--r675973835632-->

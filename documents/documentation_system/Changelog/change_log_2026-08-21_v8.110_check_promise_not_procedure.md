@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-21
 status: reviewed
+tag: t505400732852
 ---
 
 # 2026-08-21 · v8.110 — 검사 표는 «약속» 만 적는다 · 검사 범위를 다섯 축으로 고쳤다
@@ -9,9 +10,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | §4.6 — 검사 아홉의 행 · 「검사 범위」 인용 블록 · 「수명주기 판정」 인용 블록 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`Works/check_desc_from_code/`](../../Works/check_desc_from_code/work_plan.md) — 조율표 **B** |
+| **경위** | [`Works/check_desc_from_code/`](../../Works/check_desc_from_code/work_plan.md)<!--r939321341941--> — 조율표 **B** |
 
 ---
 
@@ -32,7 +33,7 @@ status: reviewed
 
 **`검사 D15` 가 먼저 이 형태로 갔다** — 판정 일곱을 `SDD` §13 이 갖고
 이 표의 그 행은 *"하이픈이 가장 조용한 결함이다"* 같은 **약속과 위험**만 적는다.
-그 선례를 여덟 코드에 폈고, 받는 자리로 [`SDD` §2.4](../../SDD/rule_monitoring/02_overview.md) 를 열었다.
+그 선례를 여덟 코드에 폈고, 받는 자리로 [`SDD`](../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> §2.4 를 열었다.
 
 | 문서 | 답하는 질문 |
 |---|---|

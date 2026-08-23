@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-14
 status: closed
+tag: t552558522156
 ---
 
 ## Phase 68 — `skills/` 를 고치는 동안 아무 말도 안 하고 있었다 ✅ (2026-08-14)
@@ -36,7 +37,7 @@ status: closed
 *"폴더로 면제하면 `references/` 아래가 통째로 침묵한다."* 되돌리고 세 파일에 frontmatter 를 넣었다.
 
 **누적분 정리는 짝 작업이 갖는다** →
-[`Works/skills_axis_cleanup`](../../../../Works/skills_axis_cleanup/walkthrough.md).
+[`Works/skills_axis_cleanup`](../../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135-->.
 되먹임을 켜려면 누적이 0 이어야 하므로 **정리가 먼저**다.
 
 **`W9` 되먹임은 그 자리에서 스스로 검증됐다.** 등급을 올린 직후 이 Phase 의

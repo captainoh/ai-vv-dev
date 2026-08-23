@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-07-31
 status: reviewed
+tag: t480605756650
 source:
   - documents/Analysis/output_format_token_cost.md
   - 답변-002~011 (2026-07-31 세션)
@@ -20,7 +21,7 @@ relates:
 | 항목 | 내용 |
 |------|------|
 | **목적** | 선행 측정이 다루지 않은 **말투 축**(문어체↔구어체)과 **가독성 축**을 잰다 |
-| **선행 측정** | [output_format_token_cost](output_format_token_cost.md) — 조직 축(개조식↔서술식)만 쟀다 |
+| **선행 측정** | [output_format_token_cost](output_format_token_cost.md)<!--r923916503026--> — 조직 축(개조식↔서술식)만 쟀다 |
 | **결론 한 줄** | 말투는 토큰을 **-7.6%** 깎지만 가독성 지렛대가 아니다. 진짜 문제는 **강조·폭·길이**였다 |
 | **가장 중요한 발견** | **목적함수가 틀려 있었다** — 토큰은 덧셈 항이고 읽힌 비율은 곱셈 항이다 |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -273,7 +274,7 @@ C3 의 +49% 는 형식 비용이 아니라 **정보를 산 값**이다.
 
 이것이 형식 규칙을 `CLAUDE.md` 가 아니라 **output style** 에 둔 근거다.
 저장소 실측이 output style 을 *"코어 시스템 프롬프트 일부 교체"* 로 기록하고 있다
-([claude_structure](../Reference/claude_structure.md) 「Output Style」 행).
+([claude_structure](../Reference/claude_structure.md)<!--r423836016114--> 「Output Style」 행).
 
 ---
 
@@ -311,7 +312,7 @@ C3 의 +49% 는 형식 비용이 아니라 **정보를 산 값**이다.
 
 측정 스크립트는 세션 임시 디렉터리에 두어 영속되지 않는다.
 
-- **토큰 가중치**: [선행 측정 부록 A-1](output_format_token_cost.md) 과 동일. 여기 옮겨 적지 않는다
+- **토큰 가중치**: [output_format_token_cost](output_format_token_cost.md)<!--r923916503026--> 과 동일. 여기 옮겨 적지 않는다
 - **터미널 폭**: 100칸. 동아시아 폭 `W`·`F` 는 2칸
 - **볼드 계수**: 정규식 `\*\*[^*]+\*\*` 의 일치 개수 / 빈 줄 제외 줄 수 × 10
 - **표 열 수**: 표 행에서 `|` 개수 − 1 의 최댓값

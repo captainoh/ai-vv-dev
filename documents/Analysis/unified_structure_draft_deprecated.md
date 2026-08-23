@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-06-13
 status: stale
+tag: t885951368199
 ---
 
 # 분석 보고서: AI 에이전트 CLI 연동형 통합 스킬 Git 프로젝트 구조 설계

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t471288755155
 ---
 
 ## Phase 41 — 감시 층 회귀 시험 ✅ (2026-08-04)

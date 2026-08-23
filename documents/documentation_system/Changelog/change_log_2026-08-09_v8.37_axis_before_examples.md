@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-09
 status: reviewed
+tag: t367684498541
 ---
 
 # 2026-08-09 · v8.37 — 배치 판정에서 **조건을 예시 앞으로** 옮겼다
@@ -61,7 +62,7 @@ status: reviewed
 | `doc-work` | §1.2 의 **「기능/비기능」 제거** — 옛 축 |
 
 **그리고 이 어긋남을 앞으로 짚을 규칙을 만들었다** —
-`doc-system-axis-to-skill`([`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task.md) Phase 28).
+`doc-system-axis-to-skill`([`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> Phase 28).
 
 ## 5. 그 규칙이 이 판을 처음에는 놓쳤다
 
@@ -71,8 +72,8 @@ status: reviewed
 **「산출물」을 더해 잡았다** — 발화는 3 → 4(100커밋)로 하나만 늘었다.
 **상상으로 늘린 것이 아니라 놓친 것을 보고 늘렸다.**
 
-경위: [`Analysis/skill_staleness_feasibility`](../../Analysis/skill_staleness_feasibility.md) ·
-[`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task.md) Phase 1
+경위: [`Analysis/skill_staleness_feasibility`](../../Analysis/skill_staleness_feasibility.md)<!--r437830765359--> ·
+[`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task.md)<!--r662879854391--> Phase 1
 
 ## 용어 요약표
 

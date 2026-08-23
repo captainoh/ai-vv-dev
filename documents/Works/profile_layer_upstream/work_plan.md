@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-07-30
 status: closed
+tag: t367122708126
 ---
 
 # 프로필 적용 층을 상위 문서에 역반영
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) 기능·품질 요구 신설 · [`SDD`](../../SDD/typed_manifest_design.md) §3·§4 정정 + **§13 신설** · 저장소 루트 `README.md` |
-| **원천** | [workspace_profile_portability](../workspace_profile_portability/walkthrough.md) · `install/bootstrap_profile.ps1`(411행) · `profiles/`(6파일) · `manifest.yaml` §profiles |
+| **원천** | [workspace_profile_portability](../workspace_profile_portability/walkthrough.md)<!--r720299963524--> · `install/bootstrap_profile.ps1`(411행) · `profiles/`(6파일) · `manifest.yaml` §profiles |
 | **규모** | **중** — 한 세션, 설계 판단 있음([체계 §3.8.3]<!--r478213905566-->) → 계획서 하나 + 「결과」 절 |
 | **수명주기** | **[갱신]** → issue 종료 시 **박제**([체계 §3.8.1]<!--r437816781805-->) |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -45,7 +46,7 @@ status: closed
 | **(2)** | §3 `install/` 에 **파일 4개 중 2개만** 적혀 있다 | `bootstrap_profile.ps1`·`sync_all.ps1` 누락 |
 | **(3)** | §4 배포 모드 표가 **6종 중 5종** — `none` 이 없다 | `manifest.yaml` 111~115행에 `mode: none` 실재 |
 | **(4)** | §4 스키마 요약에 **`profiles` 규칙 자체가 없다** | 실제 manifest 에는 있다 |
-| **(5)** | §0 요약이 자산을 **`Memory`** 로 부른다 | [ADR-0002](../../Decisions/0002_memory_asset_rename.md) 가 `Directives` 로 개명. rev.18 이 6곳을 고칠 때 **놓친 7번째** |
+| **(5)** | §0 요약이 자산을 **`Memory`** 로 부른다 | [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 `Directives` 로 개명. rev.18 이 6곳을 고칠 때 **놓친 7번째** |
 
 > **(3)이 (1)의 원인이다.** `none` 모드를 표에 넣지 않았기 때문에
 > *"배포되지 않는 자산"* 이라는 범주 자체가 설계도에 존재하지 않았고,

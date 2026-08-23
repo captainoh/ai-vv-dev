@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-23
 status: closed
+tag: t667522320951
 ---
 
 # 중첩형을 «만드는» 쪽을 막는다 — 계획
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | `documents/SDD/tag_tool_design.md` — `DD-TT-07` 신설 |
 | **형태** | 조율형([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r667522320951--> · 결과는 [walkthrough](walkthrough.md)<!--r732999639198--> |
 | **대기열** | `예정 102` 「중첩형을 만드는 쪽을 막는다」 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
@@ -101,7 +102,7 @@ Tag 도구 설계의 `SDD §0` 전수 표는 `SR-55` 를 `SDD §1`(표기) 과 `
 **`DD-TT-04`(모드)와 대역이 다르다** — 저쪽은 *"추론을 켜나 마나"* 이고
 이쪽은 *"켠 뒤에 무엇을 만들면 안 되나"* 다. 모드를 꺼도 부착 갈래는 돈다.
 
-**서식의 근거는 [사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md) `SDD §4` 다** —
+**서식의 근거는 [사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md)<!--r977718749634--> `SDD §4` 다** —
 IEEE 1016 의 「관심사 → 뷰포인트 → 뷰」 조립과 **설계 요소**(개체·속성·관계·제약) ·
 **설계 근거**(고려한 대안)를 그대로 따랐다.
 
@@ -154,7 +155,7 @@ Tag 계열로 선 것은 `SR-61`·`SR-62`·`SR-64` 뿐이고, 표기 규격 자�
 |:---:|------|------|
 | A | 시험 3건 — 세 갈래를 붉게 | 여기 · `tests/` |
 | B | `DD-TT-07` 신설 · 문서 네 구역 · 범위 두 자리 | 여기 · `SDD` |
-| C | 사전 차단 + 사후 자기검증 | [gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md) `Phase 21` |
+| C | 사전 차단 + 사후 자기검증 | [gen_tags](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> `Phase 21` |
 | D | `IT-27` · 신선도 판정 · 대기열 정리 | 여기 |
 
 **A 가 먼저인 근거** — 세 갈래는 2026-08-22 에 이미 재현됐다.

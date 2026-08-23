@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-08
 status: reviewed
+tag: t275425119826
 ---
 
 # 2026-08-08 · v8.30 — 변경이력의 **이름**을 규격으로 못 박았다

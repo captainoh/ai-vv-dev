@@ -2,6 +2,7 @@
 type: analysis
 updated: 2026-08-02
 status: reviewed
+tag: t513714290672
 source:
   - scripts/check_docs.py
   - documents/documentation_system.md

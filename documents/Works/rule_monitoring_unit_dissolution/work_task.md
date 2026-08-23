@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-18
 status: closed
+tag: t106153972687
 ---
 
 # 진척 — Unit 층을 해체한다
@@ -9,20 +10,20 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 🟢 **끝남** — 여섯 단 전부 |
-| **다음 작업** | 없음 — [보고](walkthrough.md) 로 넘어갔다 |
+| **다음 작업** | 없음 — [보고](walkthrough.md)<!--r543739508493--> 로 넘어갔다 |
 | **차단 요소** | 없음 — 결정 둘이 났다(번호 공간 · `SDD_Top` 둘째 열) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
-**세부는 [계획서](work_plan.md)가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
+**세부는 [계획서](work_plan.md)<!--r199106827126-->가 갖는다.** 여기는 무엇을 언제 했는지만 누적한다.
 
 ## A단 — Phase 번호 공간 규격 🟢 (2026-08-18)
 
 - [x] [체계 §3.13.3]<!--r781179298565--> 「자리」 표에 **번호 공간** 행 — `NN` 은 그 Feature 안에서 유일하다
 - [x] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 [WP-29]<!--r890902799592-->)
-- [x] 근거 노트 · 변경로그 `v8.81` · [`documentation_system` Phase 108](../../Implementation/documentation_system/doc_rules/feature_task/phase_108.md)
+- [x] 근거 노트 · 변경로그 `v8.81` · [`documentation_system` Phase 108](../../Implementation/documentation_system/doc_rules/feature_task/phase_108.md)<!--r342484763575-->
 - [x] **곁들여 나온 것 1건** — 짝 문서 §3.14 의 `changelog_entry` 예시가 `status: closed` 였다
-  → 원인과 교훈은 [walkthrough §4](walkthrough.md)
+  → 원인과 교훈은 [보고](walkthrough.md)<!--r543739508493--> §4
 
 ## B단 — Phase 5건 이동·재번호 🟢 (2026-08-18)
 

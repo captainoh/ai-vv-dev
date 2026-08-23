@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-14
 status: closed
+tag: t384057950054
 ---
 
 # 원문자 표기 정정 — 계획

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-17
 status: closed
+tag: t784065687805
 ---
 
 # 결과 보고 — 항목 파일의 검사

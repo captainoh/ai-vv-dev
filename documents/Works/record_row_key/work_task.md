@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-08-22
 status: closed
+tag: t483805827686
 ---
 
 # 기록 행 추적 열쇠 — 진척
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 05_lifecycle.md §5.2.1<!--r827212297369--> · `check_docs.py` · `gen_tags.py` |
-| **계획** | [work_plan.md](work_plan.md) — 조율표는 그쪽이 갖는다 |
+| **계획** | [work_plan.md](work_plan.md)<!--r907024691825--> — 조율표는 그쪽이 갖는다 |
 
 ---
 
@@ -21,7 +22,7 @@ status: closed
 - [x] D 시험 5건 · 대기열(예정 105 신설)
 - [x] V1~V3 검증
 
-**계획과 달랐던 것은 [walkthrough §1](walkthrough.md) 이 갖는다.**
+**계획과 달랐던 것은 [walkthrough §1](walkthrough.md)<!--r736974105020--> §1 이 갖는다.**
 
 ## 변경이력
 

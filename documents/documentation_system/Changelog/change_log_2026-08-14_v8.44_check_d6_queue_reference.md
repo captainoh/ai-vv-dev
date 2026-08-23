@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-14
 status: reviewed
+tag: t543538668408
 ---
 
 # 2026-08-14 · v8.44 — 닫힌 예정 번호를 가리키는 것을 검사가 본다

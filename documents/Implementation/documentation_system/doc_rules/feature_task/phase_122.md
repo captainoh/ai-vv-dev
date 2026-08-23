@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t130563157976
 ---
 
 ## Phase 122 — 설계 항목 ID 의 «병기» 를 규격에 넣었다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.2.5<!--r619387331328--> 「병기」 행 · `v8.94` |
-| **계기** | 조율형 [`design_item_visibility`](../../../../Works/design_item_visibility/work_plan.md) A단 |
+| **계기** | 조율형 [`design_item_visibility`](../../../../Works/design_item_visibility/work_plan.md)<!--r918808340074--> A단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

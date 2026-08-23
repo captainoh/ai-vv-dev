@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-18
 status: reviewed
+tag: t832511841699
 ---
 
 # 196차 — 절을 «이름» 으로 가리킨다 (2026-08-18)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [181~210차](../completed_181_210.md) |
-| **경위** | [walkthrough](../../Works/tag_identifiers/walkthrough.md) — 판정과 검증 |
+| **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
+| **경위** | [walkthrough](../../Works/tag_identifiers/walkthrough.md)<!--r682681900397--> — 판정과 검증 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

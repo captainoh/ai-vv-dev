@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t954903886107
 ---
 
 ## Phase 25 — `SDD` §3.1(`H2`) 보강 · 폭 제약 충돌 실측 ✅ (2026-08-03)

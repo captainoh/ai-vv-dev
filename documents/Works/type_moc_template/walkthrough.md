@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-17
 status: closed
+tag: t216413810685
 ---
 
 # 결과 보고 — 진입점·짝 문서의 `type`

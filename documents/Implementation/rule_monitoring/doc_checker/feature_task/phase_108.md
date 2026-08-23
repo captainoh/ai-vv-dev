@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-18
 status: closed
+tag: t835760462342
 ---
 
 ## Phase 108 — `검사 D15` 신설: Tag 표기와 참조 무결성 ✅ (2026-08-18)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py`(`check_tags` 신설) · 체계 §4.6 · `doc-verify` · `doc-work` |
-| **계기** | 조율형 [`tag_identifiers`](../../../../Works/tag_identifiers/work_plan.md) — **Phase D** |
+| **계기** | 조율형 [`tag_identifiers`](../../../../Works/tag_identifiers/work_plan.md)<!--r563552129705--> — **Phase D** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: reviewed
+tag: t916181855424
 ---
 
 ## Phase 107 — 빠진 판을 복구하고 문장을 조건화한다 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `Changelog/` **3건** · 체계 §4.2.5<!--r619387331328--> 한 구절 · `README` 확정일 |
-| **계기** | 조율형 [`version_entry_check`](../../../../Works/version_entry_check/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`version_entry_check`](../../../../Works/version_entry_check/work_plan.md)<!--r363000501693--> — **Phase A** |
 | **성격** | 이력 복구가 **먼저** — 검사는 그 뒤에 켠다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

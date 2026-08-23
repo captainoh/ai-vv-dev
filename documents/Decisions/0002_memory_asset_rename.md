@@ -3,12 +3,12 @@ type: decision
 id: ADR-0002
 updated: 2026-07-30
 status: accepted
+tag: t783790280724
 supersedes: []
 relates: [SR-02, SR-03]
 ---
 
-# ADR-0002 · `memory/` 자산을 `directives/` 로 개명한다 [ADR-0002]<!--t783790280724-->
-
+# ADR-0002 · `memory/` 자산을 `directives/` 로 개명한다
 | 항목 | 내용 |
 |------|------|
 | **결정** | manifest 자산 `memory` 와 디렉터리 `memory/` 를 **`directives`** 로 바꾼다 |
@@ -23,7 +23,7 @@ relates: [SR-02, SR-03]
 ### 무엇이 문제였나
 
 이 작업공간에서 **`memory` 라는 말이 성질이 정반대인 두 가지를 가리킨다.**
-비교표의 정본은 [claude_memory_system.md §6](../Reference/claude_memory_system.md) 이다 — **여기 다시 적지 않는다**([체계 §4.3]<!--r578290112078-->).
+비교표의 정본은 [claude_memory_system.md §6](../Reference/claude_memory_system.md)<!--r827585985672--> §6 이다 — **여기 다시 적지 않는다**([체계 §4.3]<!--r578290112078-->).
 
 한 줄로만 요약하면 이렇다.
 
@@ -51,7 +51,7 @@ relates: [SR-02, SR-03]
 **핵심 근거는 충돌이 아니다** — **이름이 내용과 어긋난다는 것**이다.
 
 - `memory/common.md`(3,264 B)의 내용은 **공통 작업 원칙**이다. 기억이 아니다.
-- [claude_memory_system.md §6](../Reference/claude_memory_system.md) 자신이 그 정체를
+- [claude_memory_system.md §6](../Reference/claude_memory_system.md)<!--r827585985672--> §6 자신이 그 정체를
   ***"자동 로드 지침(instruction)"*** 이라고 적어 두었다 — **이름-내용 불일치가 이미 기록돼 있었다.**
 - 이름이 내용과 어긋나면 **충돌을 규약으로 덮어도 다시 생긴다.**
   누구든 `memory/` 를 보면 기억 장치를 떠올린다. 규약은 그것을 막지 못한다.
@@ -81,7 +81,7 @@ relates: [SR-02, SR-03]
 
 | 대안 | 버린 이유 |
 |---|---|
-| **`rules`** | **또 충돌한다.** [glossary §1](../glossary.md) 이 `rule` 을 이미 *"manifest 의 배포 단위 하나"* 로 정의했다 — `skills-codex`·`memory` 각각이 하나의 `rule` 이다. 자산 이름을 `rules` 로 하면 **`rule` 의 목록이 `rules` 자산과 구별되지 않는다** |
+| **`rules`** | **또 충돌한다.** [glossary §1](../glossary.md)<!--r181968203246--> §1 이 `rule` 을 이미 *"manifest 의 배포 단위 하나"* 로 정의했다 — `skills-codex`·`memory` 각각이 하나의 `rule` 이다. 자산 이름을 `rules` 로 하면 **`rule` 의 목록이 `rules` 자산과 구별되지 않는다** |
 | **`persona`** | 내용의 **일부만** 설명한다. `common.md` 는 작업 원칙이며 페르소나는 그 일부다. 좁은 이름을 붙이면 나중에 다시 어긋난다 |
 | **이름 유지 + 호칭 규약**<br>((가) *"memory 자산"* / (나) *"자동 메모리"*) | **잘못된 이름을 규약으로 덮는 것**이다. 규약은 사람이 지켜야 유지되고, 잊으면 혼동이 돌아온다.<br>그리고 이미 `profiles/memory_policy.md` 가 **규약과 반대 방향으로** 이름을 쓰고 있다 — 규약 이전에 실물이 어긋나 있다 |
 | **(나) 쪽 호칭만 바꾸기** | (나)는 **Claude Code 제품 기능**이라 우리가 이름을 정할 수 없다. 우리 문서 안 호칭만 바꿔도 `~/.claude/…/memory/` 라는 **실제 경로는 그대로다** |
@@ -105,7 +105,7 @@ relates: [SR-02, SR-03]
 
 ### 이행 전까지의 임시 조치
 
-[glossary.md](../glossary.md) 에 **두 항목을 나눠 등재**했다.
+[glossary §1](../glossary.md)<!--r181968203246--> 에 **두 항목을 나눠 등재**했다.
 개명이 끝나면 (가) 항목의 이름이 바뀌지만 **glossary 는 누적형이라 항목을 지우지 않는다** —
 새 항목을 더하고 옛 항목에 개명 사실을 적는다.
 
@@ -113,7 +113,7 @@ relates: [SR-02, SR-03]
 
 **§4.9 v7.10 의 상위 링크 판정이 이 작업을 분류하지 못한다.**
 v7.10 은 `Works/<issue>/` 를 *"설계를 **이행**한다"* 와 *"개발 절차·문서 체계"* 둘로만 가른다.
-그런데 이 개명은 [typed_manifest_design.md](../SDD/typed_manifest_design.md) 의 자산 정의를
+그런데 이 개명은 [typed_manifest_design.md](../SDD/typed_manifest_design.md)<!--r993724034032--> 의 자산 정의를
 **고치는** 작업이다 — 이행도 절차도 아닌 **설계 변경**이라는 제3의 경우다.
 사례가 2건이 되었으므로(2026-07-30 v7.12 작업이 첫 번째) `Project_Task.md` 에 남긴다.
 

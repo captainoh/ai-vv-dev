@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-08-10
 status: closed
+tag: t325958388662
 ---
 
 # 보고서 — markdownlint 표 스타일 고정
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](work_plan.md) · 진척은 [`work_task.md`](work_task.md) |
+| **진입점** | [계획서](work_plan.md)<!--r605083661444--> · 진척은 [`work_task.md`](work_task.md)<!--r783306817818--> |
 | **수명주기** | **[박제]** — 그때의 사실이다 |
 | **결과** | `MD060` **끔** · `doc-work` **§2.8 신설** · 원인은 **Obsidian 플러그인**(설정으로 못 끔) |
 

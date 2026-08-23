@@ -2,12 +2,13 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t995817962270
 ---
 
 ## Phase 57 — `Project_Task` 를 «폴더로» 읽는다 ✅ (2026-08-08)
 
 > **선행 배포다.** 문서는 아직 안 나뉘었고, 나뉘는 순간 조용히 깨질 자리를 먼저 막았다.
-> 경위와 전체 계획: [`Works/project_task_split`](../../../../Works/project_task_split/work_plan.md).
+> 경위와 전체 계획: [`Works/project_task_split`](../../../../Works/project_task_split/work_plan.md)<!--r432943685717-->.
 
 - [x] **세 자리가 파일명에 묶여 있었다** — 나누면 «조용히» 반쪽만 본다
 

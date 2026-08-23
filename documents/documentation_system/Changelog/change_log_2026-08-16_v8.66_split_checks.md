@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t151710304859
 ---
 
 # 2026-08-16 · v8.66 — 완료 «분리 방식» 을 검사가 보게 했다

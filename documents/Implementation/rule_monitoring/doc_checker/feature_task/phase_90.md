@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-16
 status: closed
+tag: t896181039503
 ---
 
 ## Phase 90 — 개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟢 (2026-08-16)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `gen_work_task_index.py` · `normalize_frontmatter.py` · `hooks/session_close_notice.py` |
-| **계기** | 조율형 [`rename_by_document_kind`](../../../../Works/rename_by_document_kind/work_plan.md) — **Phase A** |
+| **계기** | 조율형 [`rename_by_document_kind`](../../../../Works/rename_by_document_kind/work_plan.md)<!--r757328101927--> — **Phase A** |
 | **성격** | **관용 → 회수** 2회 편집. 저장소 셋이 다른 속도로 옮겨 간다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t979709252411
 ---
 
 ## Phase 6 — 작업의 «마감 시점» 을 정의했다 ✅ (2026-08-13 · 체계 v8.41)
@@ -19,7 +20,7 @@ status: closed
 
 **규칙을 새로 만들지 않았다.** §3.7.1 의 「계속 사는가 / 종료되는가」와
 §3.7.2 의 「작업 후 한 번」을 **시점으로 이은 것**이 전부다.
-그래서 절이 짧다 — 배경은 [`Works/guide_system_internals/walkthrough`](../../../../Works/guide_system_internals/walkthrough.md) §3 이 갖는다.
+그래서 절이 짧다 — 배경은 [`Works/guide_system_internals/walkthrough`](../../../../Works/guide_system_internals/walkthrough.md)<!--r255055930312--> §3 이 갖는다.
 
 **자리를 [체계 §5]<!--r694602488538--> 가 아니라 §3.7 로 고른 근거**: §5 는 *"종료 후 → 박제"* 라고
 **결과만** 적고 있었다. 「종료가 언제인가」는 그 문서의 물음이 아니다.

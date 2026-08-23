@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-01
 status: reviewed
+tag: t619849367369
 ---
 
 # 2026-08-01 · v7.21 — [체계 §1.2]<!--r730113140384--> 에 「검사·수정 범위」 정책을 신설
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §1.2` · `체계 §2.2` · `체계 §6.2` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -26,5 +27,5 @@ status: reviewed
   하나만 쓰면 남의 저장소를 우리 것처럼 고치거나, 흡수 방식이 달라 트레일러가 없는 것을 놓친다.
   구현 중 **`quotepath` 함정**에 걸렸다 — git 이 한글 경로를 `"..."` 로 인용해 내보내
   `"backend` 같은 조각이 나왔다. `-z` + `core.quotepath=false` 로 해소.
-  경위: [rule_monitoring](../../Works/rule_monitoring_introduction/work_plan.md) 체계 §6.2 9단계 ·
-  설계 [rule_monitoring_design](../../SDD/rule_monitoring_design.md) 체계 §2.2
+  경위: [rule_monitoring](../../Works/rule_monitoring_introduction/work_plan.md)<!--r598669239247--> 체계 §6.2 9단계 ·
+  설계 [rule_monitoring_design](../../SDD/rule_monitoring_design.md)<!--r141733652089--> 체계 §2.2

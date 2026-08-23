@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t993169349476
 ---
 
 ## Phase 5 — `task` 두 문서에 읽을 경로를 냈다 ✅ (2026-08-13 · 체계 v8.40)

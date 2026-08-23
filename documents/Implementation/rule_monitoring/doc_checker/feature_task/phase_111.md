@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t440002224385
 ---
 
 ## Phase 111 — 숨은 번호를 분량에서 뺐다 ✅ (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `item_length()` |
-| **계기** | 조율형 [`doc_ref_hidden_key`](../../../../Works/doc_ref_hidden_key/work_plan.md) |
+| **계기** | 조율형 [`doc_ref_hidden_key`](../../../../Works/doc_ref_hidden_key/work_plan.md)<!--r310384798581--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** — 상태 표시 전용
 

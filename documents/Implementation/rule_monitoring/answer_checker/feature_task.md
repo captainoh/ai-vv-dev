@@ -2,13 +2,14 @@
 type: feature_task
 updated: 2026-08-06
 status: draft
+tag: t717772834647
 ---
 
 # 답변 검사기 (check_answer.py) — 진척
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [feature_plan.md](feature_plan.md) |
+| **계획** | [feature_plan.md](feature_plan.md)<!--r768323328709--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 5, 7, 8** |
 
@@ -21,9 +22,9 @@ status: draft
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 5 | [커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B](feature_task/phase_05.md) | 🟢 |
-| 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](feature_task/phase_07.md) | 🟢 |
-| 8 | [남은 것 ⬜ · 트랙 B](feature_task/phase_08.md) | 🟡 |
-| 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_80.md) | 🟢 |
-| 81 | [답변 측정도 같은 펜스 판정을 쓴다 🟢 (2026-08-22)](feature_task/phase_81.md) | 🟢 |
+| 5 | [커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B](feature_task/phase_05.md)<!--r858577422640--> | 🟢 |
+| 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](feature_task/phase_07.md)<!--r935445893034--> | 🟢 |
+| 8 | [남은 것 ⬜ · 트랙 B](feature_task/phase_08.md)<!--r570874255917--> | 🟡 |
+| 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_80.md)<!--r363301758530--> | 🟢 |
+| 81 | [답변 측정도 같은 펜스 판정을 쓴다 🟢 (2026-08-22)](feature_task/phase_81.md)<!--r131938746520--> | 🟢 |
 

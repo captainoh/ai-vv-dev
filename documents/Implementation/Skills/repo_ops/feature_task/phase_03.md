@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-17
 status: closed
+tag: t333441121145
 ---
 
 ## Phase 03 — `subtree-absorb` 의 프로파일 이름을 `module형` 으로 🟢 (2026-08-17)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/subtree-absorb/SKILL.md` — Phase 2 · §4 제목 · 유형 표 |
-| **계기** | 조율형 [`unit_module_split`](../../../../Works/unit_module_split/work_plan.md) — **Phase D** |
+| **계기** | 조율형 [`unit_module_split`](../../../../Works/unit_module_split/work_plan.md)<!--r180447203959--> — **Phase D** |
 | **성격** | 이 skill 이 **축 2 를 다루는 유일한 절차**다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟡 **진행 중** · 🟢 **끝남** — 상태 표시 전용

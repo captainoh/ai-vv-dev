@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-17
 status: reviewed
+tag: t336133971749
 ---
 
 # 2026-08-17 · v8.71 — 항목 파일에 「경위」 행을 두고 검사를 그 자리로 옮겼다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 §3.12.2<!--r242670707620--> · §4.6(`D9` 신설 · `W13` 확장) · `templates.md` |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -76,7 +77,7 @@ status: reviewed
 **순서가 판정선이었다** — 이행을 먼저 하고 검사를 나중에 켰다.
 뒤집었다면 19건이 그 자리에서 붉어진다(`v8.68` 과 같은 판정).
 
-경위: [`Works/completed_entry_checks`](../../Works/completed_entry_checks/walkthrough.md)
+경위: [`Works/completed_entry_checks`](../../Works/completed_entry_checks/walkthrough.md)<!--r784065687805-->
 
 ## 용어 요약표
 

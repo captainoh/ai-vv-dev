@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-22
 status: corrected
+tag: t712809825131
 ---
 
 # 결과 보고 — Tag 경로 규칙 재편
@@ -17,7 +18,7 @@ status: corrected
 > 수명주기를 유도하고 **누적형까지** 면제하므로 실제 범위가 훨씬 넓다.
 > **본문의 나머지 수치·판정은 그대로 맞다** — 틀린 것은 「남은 것」 표의 그 한 줄이다.
 >
-> 어떻게 알았나: [`tag_link_residue`](../tag_link_residue/walkthrough.md) §5
+> 어떻게 알았나: [`tag_link_residue`](../tag_link_residue/walkthrough.md)<!--r406501425319--> §5
 
 | 항목 | 내용 |
 |------|------|

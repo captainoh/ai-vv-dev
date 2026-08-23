@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t300748264221
 ---
 
 ## Phase 27 — `doc-work` 종료 모드에 관계 검사기 둘을 넣었다 ✅ (2026-08-03)

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-02
 status: closed
+tag: t548091604777
 source:
   - session_handoff/2026-08-01_ai-agent-skills_requirement-implementation.md
   - profiles/workspace/CLAUDE.template.md
@@ -39,7 +40,7 @@ source:
 | 영어로 널리 쓰이는 말 | 영어 그대로 |
 
 **실제 충돌 사례가 있다.** 「경계」는 한글에서 *boundary* · *vigilance* · *warning* 을
-모두 뜻하는데, 이 저장소는 [SyRS](../../SyRS/SyRS.md) §3 에서 **boundary** 뜻으로 쓰고 있다.
+모두 뜻하는데, 이 저장소는 [SyRS](../../SyRS/SyRS.md)<!--r689615740742--> §3 에서 **boundary** 뜻으로 쓰고 있다.
 같은 낱말을 warning 뜻으로 쓰면 **같은 문서 안에서 두 뜻이 된다.**
 
 ## 1. 왜 지금 하는가 — 잃을 자리에 있다
@@ -118,7 +119,7 @@ source:
 
 - 4단계가 필요한 이유: 형식 규칙은 `CLAUDE.md` 가 **세션당 1회** 주입되지만
   출력 스타일은 **매 턴** 되돌아온다. 실측에서 `CLAUDE.md` 쪽 규칙은 누락된 적이 있고
-  출력 스타일 쪽은 한 번도 새지 않았다([answer_format_readability](../../Analysis/answer_format_readability.md)).
+  출력 스타일 쪽은 한 번도 새지 않았다([answer_format_readability](../../Analysis/answer_format_readability.md)<!--r480605756650-->).
 - 다만 **둘 다에 전문을 두면 갈라진다.** 출력 스타일에는 **한 줄 + 링크**만 둔다.
 
 ## 6. 범위 밖

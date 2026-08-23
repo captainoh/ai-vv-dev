@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t856759950051
 ---
 
 # Tag 경로 규칙 재편 — 계획
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | [체계 §4.3]<!--r578290112078--> 묶음(새 파일로 분리) · `SyRS` [SR-55]<!--r788271081410-->·[SR-63]<!--r268744601819--> · `SDD` [tag_tool_design](../../SDD/tag_tool_design.md) |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 넷이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r528478998093--> · 결과는 [walkthrough](walkthrough.md)<!--r712809825131--> |
 
 ## 1. 배경·목적
 
@@ -54,10 +55,10 @@ Tag 참조가 **경로를 붙인 것과 안 붙인 것으로 갈려** 쓰이고 
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 재편 — 분리·흡수·재번호·조항 | [doc_rules Phase 135](../../Implementation/documentation_system/doc_rules/feature_task/phase_135.md) |
-| B | 검사 — 중첩형·링크만 배제 | [doc_checker Phase 137](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_137.md) |
-| C | 도구 — 부착·갱신 두 축 | [gen_tags Phase 16](../../Implementation/tag_tool/gen_tags/feature_task/phase_16.md) |
-| D | 이행 — 47 · 49 · 241 · 96 | 여기(이 폴더) — [work_task.md](work_task.md) |
+| A | 규격 재편 — 분리·흡수·재번호·조항 | [doc_rules Phase 135](../../Implementation/documentation_system/doc_rules/feature_task/phase_135.md)<!--r160462487290--> |
+| B | 검사 — 중첩형·링크만 배제 | [doc_checker Phase 137](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_137.md)<!--r679917608474--> |
+| C | 도구 — 부착·갱신 두 축 | [gen_tags Phase 16](../../Implementation/tag_tool/gen_tags/feature_task/phase_16.md)<!--r913066566384--> |
+| D | 이행 — 47 · 49 · 241 · 96 | 여기(이 폴더) — [work_task.md](work_task.md)<!--r528478998093--> |
 
 ## 5. 영향 범위 (연관 코드)
 

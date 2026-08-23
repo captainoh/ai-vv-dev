@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t615488148861
 ---
 
 # 2026-08-16 · v8.65 — `v8.63`·`v8.64` 의 파급을 보수했다

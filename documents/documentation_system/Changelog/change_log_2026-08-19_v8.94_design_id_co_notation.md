@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-19
 status: reviewed
+tag: t863172543177
 ---
 
 # 2026-08-19 · v8.94 — 설계 항목 ID 를 요구 ID 와 병기해도 된다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §4.2.5` — 「병기」 행 신설 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -32,6 +33,6 @@ status: reviewed
 ### 고친 것
 
 「병기」 행을 더했다. 도구의 보조 패턴은 조율형
-[`design_item_visibility`](../../Works/design_item_visibility/work_task.md) B단이 넓힌다.
+[`design_item_visibility`](../../Works/design_item_visibility/work_task.md)<!--r361621244698--> B단이 넓힌다.
 
 **규격을 실물에 맞춘 것이지 실물을 규격에 맞춘 것이 아니다** — 병기 형태가 더 많은 정보를 담는다.

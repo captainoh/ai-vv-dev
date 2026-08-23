@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-16
 status: closed
+tag: t185468830616
 ---
 
 # 문서 종류에 맞춘 개명 — 보고
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | 무엇 | `type` 24개가 문서 이름 하나씩에 대응하도록 실물을 개명했다 |
 | 규모 | 저장소 셋 · 파일 261 · 폴더 30 · 링크 1,578 · 라벨 220 |
-| 계획서 | [`work_plan.md`](work_plan.md) · 진척 [`work_task.md`](work_task.md) |
+| 계획서 | [`work_plan.md`](work_plan.md)<!--r757328101927--> · 진척 [`work_task.md`](work_task.md)<!--r835863968826--> |
 | 결과 | 세 저장소 `검사 E3` 0 · 시험 316 · push-back 둘 완료 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용

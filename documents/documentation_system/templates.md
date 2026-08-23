@@ -2,6 +2,7 @@
 type: template
 updated: 2026-08-23
 status: reviewed
+tag: t822565670541
 source:
   - documents/documentation_system/03_documents.md
   - documents/documentation_system/03a_chain.md
@@ -14,10 +15,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | [체계 §3]<!--r854400251458--> 이 규정한 각 문서의 **작성예시(template)** 를 모아 둔 곳<br>**§1.4 session_handoff 도 여기 있다**(이 문서 v8.47) — 예시를 두 곳에 두지 않는다 |
-| **진입점** | [체계 문서맵](README.md) — 어느 절이 어디 있는지 |
+| **진입점** | [체계 문서맵](README.md)<!--r788597774391--> — 어느 절이 어디 있는지 |
 | **규칙의 정본** | **[체계 §3](03_documents.md)<!--r854400251458--> 이다.** 이 문서는 예시만 갖는다 |
 | **예외 한 곳** | **공통 골격(머리글 표)** 만 [체계 §4.1.1](04_format.md)<!--r561244327749--> 이 정본이다 — 모든 양식에 들어가는 부품이라 여기 함께 둔다(v8.25) |
-| **이 문서의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md) 에서 `짝 문서` 로 검색한다 |
+| **이 문서의 변경 이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 에서 `짝 문서` 로 검색한다 |
 
 > **왜 규칙과 예시를 나눴나** — [체계 §3]<!--r854400251458--> 머리가 갖는다(**변경 빈도가 다르다**). 여기 옮겨 적지 않는다.
 
@@ -29,7 +30,7 @@ source:
 > 새 문서를 만들 때 손으로 적지 않고, 생성기가 뒤에 붙인다.
 >
 > **`.md` 링크의 열쇠는 이행 중이다** — 어디까지 됐고 이 예시들을 언제 고치는지는
-> 조율형 [`frontmatter_file_anchor`](../Works/frontmatter_file_anchor/work_plan.md) 가 갖는다.
+> 조율형 [`frontmatter_file_anchor`](../Works/frontmatter_file_anchor/work_plan.md)<!--r882890750968--> 가 갖는다.
 
 > **예시를 고쳤으면 규칙도 확인한다.** 둘이 갈라지면 예시가 규칙을 위반하게 된다 —
 > 분리가 만든 유일한 위험이다. 검사 **L1**([체계 §4.6]<!--r111260224460-->)이 배치만 잡고, 내용 일치는 사람이 본다.
@@ -356,7 +357,7 @@ source: [lib/core/sync/]
 > | `implements` | 🟢 **갖는다** | ❌ 갖지 않는다 |
 > | `## 2` | Unit 목록 | **설계 ↔ Unit 대응표** |
 >
-> 지도형 실물: [`ai_agent_skills/documents/SDD/SDD_Top.md`](../SDD/SDD_Top.md)
+> 지도형 실물: [`ai_agent_skills/documents/SDD/SDD_Top.md`](../SDD/SDD_Top.md)<!--r480729162539-->
 
 ````markdown
 ---
@@ -845,7 +846,7 @@ status: reviewed
 ## 무엇을 찾으시나요
 | 알고 싶은 것 | 볼 곳 |
 |-------------|-------|
-| 무엇을 만들려는가 | [MRS](MRS/MRS.md) |
+| 무엇을 만들려는가 | [MRS-001](MRS/MRS.md) |
 | 어떤 구조인가 | [SDD_Top](SDD/SDD_Top.md) |
 | **왜 그렇게 정했나** | [Decisions/](Decisions/) |
 | 지금 어디까지 왔나 | **[Project_Task.md](Project_Task.md)** ← 프로젝트 전체 |
@@ -1184,7 +1185,7 @@ relates: []
 ## 변경이력
 
 **이 문서는 변경이력을 갖지 않는다.** 체계의 이력은 전부 한곳에 있다 —
-[`CHANGELOG.md`](CHANGELOG.md)(색인) · [`Changelog/`](Changelog/)(변경 하나 = 파일 하나).
+[`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984-->(색인) · [`Changelog/`](Changelog/)(변경 하나 = 파일 하나).
 
 - **`짝 문서`** 로 검색하면 이 문서를 고친 변경이 나온다.
 - **태그 규격이 생기기 전(v8.2 이전)의 로그**는 그 낱말이 없다 —

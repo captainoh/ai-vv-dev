@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-06
 status: closed
+tag: t911587891842
 source:
   - documents/documentation_system/04_format.md
   - documents/documentation_system/05_lifecycle.md
@@ -32,7 +33,7 @@ source:
 **한 값이 세 수명주기를 갖고, 유도로 맞는 것은 마지막 하나뿐이다.**
 
 v7.17 의 `runbook` 사고와 구조가 같다 — 그때도 두 절이 정면 충돌했고 검사기가 오판했다
-(경위: [ADR-DS-0010](../../documentation_system/Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)).
+(경위: [ADR-DS-0010](../../documentation_system/Decisions/ADR-DS-0010_frontmatter_value_needs_three_places.md)<!--r915929018096-->).
 
 **지금 당장 눈에 보이는 오작동은 없다** — 개별 로그는 `status: closed` 라 박제로 걸러지고,
 색인은 `source:` 가 없어 신선도 층에 안 보인다. **규격이 자기모순인 것이 결함이다.**

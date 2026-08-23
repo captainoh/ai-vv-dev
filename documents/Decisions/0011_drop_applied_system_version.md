@@ -3,12 +3,12 @@ type: decision
 id: ADR-0011
 updated: 2026-08-15
 status: accepted
+tag: t762869056553
 supersedes: []
 relates: [SR-50]
 ---
 
-# ADR-0011 · `documents/README.md` 에서 「적용 체계」 칸을 **없앤다** [ADR-0011]<!--t762869056553-->
-
+# ADR-0011 · `documents/README.md` 에서 「적용 체계」 칸을 **없앤다**
 | 항목 | 내용 |
 |------|------|
 | **결정** | 머리글의 **「적용 체계 vN」 칸을 뺀다** — 값을 갱신하지 않고 자리를 없앤다 |

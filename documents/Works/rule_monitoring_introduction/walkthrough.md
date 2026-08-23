@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-08-18
 status: closed
+tag: t958695121968
 ---
 
 # 결과 보고 — 규칙 준수를 기계가 감시하게 한다
@@ -18,7 +19,7 @@ status: closed
 > **§4 의 관찰은 2026-08-18 에 옮겨 온 것이다.** 원래 자리는
 > `Implementation/rule_monitoring/feature_task.md` 의 「관찰 기록」이었고,
 > 그것은 **진척서가 교훈을 담고 있던 상태**라 [체계 §3.8.2]<!--r386806687344--> 에 어긋났다.
-> 경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md) Phase C
+> 경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> Phase C
 
 ---
 
@@ -113,8 +114,8 @@ status: closed
   **셋의 공통점은 「검사기가 스스로 정상 신호를 만들어 준다」는 것**이고,
   그래서 침묵형 고장 중에서도 가장 늦게 발견된다.
   **대응은 이 층이 아니라 체계 쪽이다** — §1 의 범위를 「끝나는 작업」으로 좁혔다(`v8.56`).
-  도입 완료 판정은 [Phase 20](work_task.md) 이 갖는다.
-  경위: [`Works/running_section_scope`](../../Works/running_section_scope/work_plan.md)
+  도입 완료 판정은 [Phase 20](work_task.md)<!--r158006561814--> 이 갖는다.
+  경위: [work_plan](../../Works/running_../running_section_scope/work_plan.md>
 
 - **2026-08-06 (23차)** **신선도 층은 «자기 입력» 을 검사하지 못한다.** 사용자 지적에서 나왔다 —
   짝 문서가 `STALE` 로 **네 판 내리** 떴고 매번 「고칠 것 없음」으로 판정했는데,
@@ -489,7 +490,7 @@ status: closed
 | 무엇 | 어디 |
 |---|---|
 | 앞으로의 Phase | `Implementation/rule_monitoring/<Feature>/feature_task/` |
-| 어떤 Feature 가 있나 | [`SDD` 감시 층](../../SDD/rule_monitoring_design.md) |
+| 어떤 Feature 가 있나 | [`SDD` 감시 층](../../SDD/rule_monitoring_design.md)<!--r141733652089--> |
 | 오탐률 능동 측정 | 운영의 일 — `Project_Task.md` 예정 8 이 같은 성질을 담는다 |
 
 ---
@@ -498,7 +499,7 @@ status: closed
 
 - **2026-08-18** — 작성. 본문은 Unit 축 진척서의 「관찰 기록」과 Phase 3·20 에서 옮겨 온 것이며
   **새로 쓴 것은 절 제목과 이 안내뿐**이다.
-  경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md) Phase C
+  경위: [Unit 층 해체](../rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> Phase C
 
 ---
 

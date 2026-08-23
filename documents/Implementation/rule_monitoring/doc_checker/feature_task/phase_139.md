@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t292547049806
 ---
 
 ## Phase 139 — `no_check` 가 `검사 D15` 를 통째로 끈다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `TAG_SKIP` 상수를 지시 판정으로 바꿨다 |
-| **경위** | 조율형 [`tag_directive_layer`](../../../../Works/tag_directive_layer/work_plan.md) — **단계 B** |
+| **경위** | 조율형 [`tag_directive_layer`](../../../../Works/tag_directive_layer/work_plan.md)<!--r205349603384--> — **단계 B** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 

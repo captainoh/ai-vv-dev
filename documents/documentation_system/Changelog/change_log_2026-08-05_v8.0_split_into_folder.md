@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-05
 status: reviewed
+tag: t857801451990
 ---
 
 # 2026-08-05 · v8.0 — 한 파일을 진입점 + 규칙 파일 9개 + Decisions + CHANGELOG 로 갈랐다
@@ -9,7 +10,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 체계 전체 구조 |
-| **색인** | [체계 변경이력](../CHANGELOG.md) |
+| **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다([WP-21]<!--r476959438020-->) |
 
 ---
@@ -25,4 +26,4 @@ status: reviewed
 **410건**에 「체계」 표지를 붙였다(작업 원칙 [WP-29]<!--r890902799592-->).
 근거는 요약하지 않고 **원문 그대로** `Decisions/` 로 옮겼다 — 요약하면 사본이 되어 낡는다.
 
-경위: [doc_system_split](../../Works/doc_system_split/walkthrough.md)
+경위: [doc_system_split](../../Works/doc_system_split/walkthrough.md)<!--r873044251447-->

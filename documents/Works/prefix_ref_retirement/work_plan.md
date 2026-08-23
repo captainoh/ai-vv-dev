@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t128164531133
 ---
 
 # 접두형 참조를 은퇴시킨다 — 계획
@@ -10,7 +11,7 @@ status: closed
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · [체계 §5.2.1]<!--r827212297369--> · `SDD/tag_tool_design.md` |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r835128761736--> · 결과는 [walkthrough](walkthrough.md)<!--r882629775530--> |
 
 ## 1. 배경·목적
 
@@ -41,7 +42,7 @@ status: closed
 | Phase | 무엇 | 자리 |
 |-------|------|------|
 | A | 시험 먼저 — 넷 | 여기(이 폴더) |
-| B·C | 코드 · 이행 | [gen_tags Phase 19](../../Implementation/tag_tool/gen_tags/feature_task/phase_19.md) |
+| B·C | 코드 · 이행 | [gen_tags Phase 19](../../Implementation/tag_tool/gen_tags/feature_task/phase_19.md)<!--r811432933846--> |
 | D | 규격 `v8.115` · `SDD` 정정 · 대기열 | 여기 |
 
 ## 5. 영향 범위 (연관 코드)

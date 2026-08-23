@@ -2,14 +2,15 @@
 type: completed_entry
 updated: 2026-08-21
 status: reviewed
+tag: t658692794121
 ---
 
 # 221차 — `검사 D15` 의 축을 촘촘히 했다 (2026-08-21)
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [211~240차](../completed_211_240.md) |
-| **경위** | [`tag_check_axis`](../../Works/tag_check_axis/walkthrough.md) |
+| **구간** | [211~240차](../completed_211_240.md)<!--r406366462049--> |
+| **경위** | [`tag_check_axis`](../../Works/tag_check_axis/walkthrough.md)<!--r605033121064--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

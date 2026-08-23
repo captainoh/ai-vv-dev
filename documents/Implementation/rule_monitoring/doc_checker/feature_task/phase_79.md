@@ -2,13 +2,14 @@
 type: phase
 updated: 2026-08-15
 status: closed
+tag: t177797834885
 ---
 
 ## Phase 79 — 계획서 §9: 「여기서 끝났다」를 적는다 ✅ (2026-08-15)
 
 | 항목 | 내용 |
 |------|------|
-| **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md) Phase B |
+| **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md)<!--r891161348684--> Phase B |
 
 - [x] 🟢 **§9 신설** — 앞 문서화가 조율형 `Works/` 로 갔음을 명시 · **Phase ↔ `Works` 대응표**
 - [x] 🟢 변경이력 **보충 3줄** — Phase 70(`R2`) · 73(`L4`) · 77(`W8` 계측)
@@ -39,4 +40,4 @@ status: closed
 `phase-to-feature-plan`(Phase 78)이 이번 작업에게 발화했고,
 그 지적을 받아 이 Phase 가 계획서를 고쳤다. **규칙 → 발화 → 이행이 한 세션에서 닫혔다.**
 
-**조율 있음** — 계약 규칙은 `relation_checkers` [Phase 78](../../relation_checkers/feature_task/phase_78.md) 이 맡았다.
+**조율 있음** — 계약 규칙은 `relation_checkers` [Phase 78](../../relation_checkers/feature_task/phase_78.md)<!--r389672937167--> 이 맡았다.

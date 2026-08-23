@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-13
 status: closed
+tag: t877870870958
 ---
 
 ## Phase 64 — `skills/` 축을 관측 가능하게 ✅ (2026-08-13)

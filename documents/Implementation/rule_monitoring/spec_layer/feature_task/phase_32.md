@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-09
 status: closed
+tag: t253140816394
 ---
 
 ## Phase 32 — `SDD` 성격을 체계와 맞춤 · 색 원을 상태 전용으로 ✅ (2026-08-04)

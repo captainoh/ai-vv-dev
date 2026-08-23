@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-22
 status: closed
+tag: t913066566384
 ---
 
 ## Phase 16 — 경로를 «부착» 과 «갱신» 두 축으로 가른다 🟢 (2026-08-22)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `file_index`·`_relink` · `tests/test_gen_tags.py` |
-| **경위** | 조율형 [`tag_path_rule`](../../../../Works/tag_path_rule/work_plan.md) — **단계 C** |
+| **경위** | 조율형 [`tag_path_rule`](../../../../Works/tag_path_rule/work_plan.md)<!--r856759950051--> — **단계 C** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과** · ⬜ **아직**
 

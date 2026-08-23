@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-22
 status: closed
+tag: t206890570039
 implements:
   - SR-32
 source:
@@ -15,7 +16,7 @@ source:
 |------|------|
 | **상위** | [SR-32]<!--r561898453301--> — 검증 칸 셋째 *"경고가 «늘었는지» 를 알 수 있는가"* |
 | **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이다(§4) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r684094764391--> · 결과는 [walkthrough](walkthrough.md)<!--r506748511373--> |
 
 ## 1. 배경·목적
 
@@ -60,7 +61,7 @@ source:
 | 단계 | 무엇 | 자리 |
 |-------|------|------|
 | A | `SDD` §3.10 — `H9` 설계 | 여기(이 폴더) |
-| B | `session_close_notice.py` — 함수 + `mode_stop` 블록 | [hooks Phase 82](../../Implementation/rule_monitoring/hooks/feature_task/phase_82.md) |
+| B | `session_close_notice.py` — 함수 + `mode_stop` 블록 | [hooks Phase 82](../../Implementation/rule_monitoring/hooks/feature_task/phase_82.md)<!--r320014503145--> |
 | C | 시험 — 발화 · 침묵 · 문턱 · 기준선 없음 | 〃 |
 | D | 실측 — 지연 확인 | 여기 |
 

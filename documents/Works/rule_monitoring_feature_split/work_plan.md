@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-08-06
 status: closed
+tag: t979725360626
 source:
   - documents/Works/rule_monitoring_introduction/work_task.md
   - documents/documentation_system/03_documents.md

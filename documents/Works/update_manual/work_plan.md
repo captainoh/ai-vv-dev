@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-06-13
 status: closed
+tag: t616262437888
 ---
 
 # 구현 계획서: manual.md 문서 내 코드 불일치 수정

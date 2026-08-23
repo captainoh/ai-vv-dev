@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-08-16
 status: reviewed
+tag: t695631552477
 ---
 
 # 2026-08-16 · v8.68 — 새 `type` 을 실물에 붙이고 옛 값을 회수했다

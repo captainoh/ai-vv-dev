@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-08-19
 status: closed
+tag: t769152256111
 ---
 
 ## Phase 120 — 추적 ID 에 닻을 심기로 하고 `WP` 계열을 열었다 🟢 (2026-08-19)
@@ -9,7 +10,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §4.3.2 하위 절 둘 · §5.2.1 한 문단 · `SDD` `DD-DS-05` · `v8.92` |
-| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md) A단 |
+| **계기** | 조율형 [`tracking_id_anchors`](../../../../Works/tracking_id_anchors/work_plan.md)<!--r930429565626--> A단 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용
 

@@ -100,7 +100,7 @@ tag: t299259570106
 | ADR-DS-0018_extract_whole_entry_and_retire_d7 | `385920471663` |  | 수동 | [ADR-DS-0018_extract_whole_entry_and_retire_d7.md](documentation_system/Decisions/ADR-DS-0018_extract_whole_entry_and_retire_d7.md) | (파일) | 2 |
 | ADR-DS-0019_new_requirement_not_widened | `519473062814` |  | 수동 | [ADR-DS-0019_new_requirement_not_widened.md](documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md) | (파일) | 2 |
 | ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 14 |
-| ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 12 |
+| ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 14 |
 | CHANGELOG | `553425725805` |  |  | [CHANGELOG.md](SyRS/CHANGELOG.md) | (파일) | 4 |
 | CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 164 |
 | CHANGELOG | `652601066923` |  |  | [CHANGELOG.md](SDD/typed_manifest/CHANGELOG.md) | (파일) | 1 |
@@ -239,7 +239,7 @@ tag: t299259570106
 | SR-57 | `863405538484` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 5 |
 | SR-58 | `415299667129` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 6 |
 | SR-59 | `646308525683` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 11 |
-| SR-60 | `482523573845` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 39 |
+| SR-60 | `482523573845` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 38 |
 | SR-61 | `805214130710` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 24 |
 | SR-62 | `382116142892` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 (2026-08-09 신설) | 19 |
 | SR-63 | `268744601819` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 18 |
@@ -260,7 +260,7 @@ tag: t299259570106
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 28 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 371 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 373 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -531,7 +531,7 @@ tag: t299259570106
 | entry_2026-08-22_tag_regex_path_blind | `640794419051` |  |  | [entry_2026-08-22_tag_regex_path_blind.md](Project_Task/completed_211_240/entry_2026-08-22_tag_regex_path_blind.md) | (파일) | 1 |
 | entry_2026-08-22_tag_skip_marking | `163928225549` |  |  | [entry_2026-08-22_tag_skip_marking.md](Project_Task/completed_211_240/entry_2026-08-22_tag_skip_marking.md) | (파일) | 1 |
 | entry_2026-08-23_chain_ownership_rule | `465324530087` |  |  | [entry_2026-08-23_chain_ownership_rule.md](Project_Task/completed_241_270/entry_2026-08-23_chain_ownership_rule.md) | (파일) | 1 |
-| entry_2026-08-23_chain_skills_alignment | `483579761165` |  |  | [entry_2026-08-23_chain_skills_alignment.md](Project_Task/completed_241_270/entry_2026-08-23_chain_skills_alignment.md) | (파일) | 0 |
+| entry_2026-08-23_chain_skills_alignment | `483579761165` |  |  | [entry_2026-08-23_chain_skills_alignment.md](Project_Task/completed_241_270/entry_2026-08-23_chain_skills_alignment.md) | (파일) | 2 |
 | entry_2026-08-23_frontmatter_file_anchor | `386772673937` |  |  | [entry_2026-08-23_frontmatter_file_anchor.md](Project_Task/completed_241_270/entry_2026-08-23_frontmatter_file_anchor.md) | (파일) | 0 |
 | entry_2026-08-23_ocd_answer_readability | `909572128162` |  |  | [entry_2026-08-23_ocd_answer_readability.md](Project_Task/completed_241_270/entry_2026-08-23_ocd_answer_readability.md) | (파일) | 1 |
 | entry_2026-08-23_ocd_scope_and_mapping | `695941425399` |  |  | [entry_2026-08-23_ocd_scope_and_mapping.md](Project_Task/completed_241_270/entry_2026-08-23_ocd_scope_and_mapping.md) | (파일) | 0 |
@@ -859,7 +859,7 @@ tag: t299259570106
 | tag_notation_probe | `120082191430` |  |  | [tag_notation_probe.md](Analysis/tag_notation_probe.md) | (파일) | 6 |
 | tag_tool_design | `400381723350` |  |  | [tag_tool_design.md](SDD/tag_tool_design.md) | (파일) | 20 |
 | task_item_length_metric | `539127527268` |  |  | [task_item_length_metric.md](Analysis/task_item_length_metric.md) | (파일) | 5 |
-| templates | `822565670541` |  |  | [templates.md](documentation_system/templates.md) | (파일) | 7 |
+| templates | `822565670541` |  |  | [templates.md](documentation_system/templates.md) | (파일) | 6 |
 | typed_manifest_design | `993724034032` |  |  | [typed_manifest_design.md](SDD/typed_manifest_design.md) | (파일) | 22 |
 | unified_structure_corrected | `804989551788` |  |  | [unified_structure_corrected.md](Analysis/unified_structure_corrected.md) | (파일) | 0 |
 | unified_structure_draft_deprecated | `885951368199` |  |  | [unified_structure_draft_deprecated.md](Analysis/unified_structure_draft_deprecated.md) | (파일) | 0 |
@@ -1263,7 +1263,7 @@ tag: t299259570106
 | 계획서 §6.7 사각지대 | `727614549535` |  |  | [feature_plan.md](Implementation/rule_monitoring/relation_checkers/feature_plan.md) | 6.7 변경 계약 사각지대 — 분할이 「신설」의 표지를 바꿨… | 2 |
 | 계획서 §7 skills축 | `697543928016` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | 7. `skills/` 축을 관측 가능하게 만든다 | 1 |
 | 계획서 §8 D5 | `587517201938` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | 8. 검사 `D5` — 완료 등재가 «경위»를 가리키지 않는다 | 1 |
-| 대기열금지 | `680459066554` |  |  | [03_documents.md](documentation_system/03_documents.md) | 3.0.1 사슬 문서는 «대기열» 을 가리키지 않는다 (이 … | 1 |
+| 대기열금지 | `680459066554` |  |  | [03_documents.md](documentation_system/03_documents.md) | 3.0.1 사슬 문서는 «대기열» 을 가리키지 않는다 (이 … | 3 |
 | 마커 | `270221909425` |  |  | [04b_reference.md](documentation_system/04b_reference.md) | 마커 — 숨을 수 없는 자리 (이 문서 v8.120) | 0 |
 | 범위 | `357126114402` |  |  | [OCD.md](OCD/OCD.md) | 2. 운용 범위와 제약 | 1 |
 | 자리별형태 | `507442918356` |  |  | [04b_reference.md](documentation_system/04b_reference.md) | 자리가 형태를 정한다 | 0 |
@@ -1314,7 +1314,7 @@ tag: t299259570106
 | 체계 §3.8 | `255637057060` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8 Works — 비기능 작업 | 38 |
 | 체계 §3.8.1 | `437816781805` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.1 두 계획서의 차이 (네 번째 항목 추가) | 17 |
 | 체계 §3.8.2 | `386806687344` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |
-| 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 78 |
+| 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 77 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
 | 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 108 |

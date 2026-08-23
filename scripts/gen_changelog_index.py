@@ -42,6 +42,26 @@ def plain_title(title: str) -> str:
     """제목에서 Tag 표기를 «별명만» 남기고 편다 (체계 §4.3.1)."""
     return TAG_IN_TITLE.sub(r"\1", title)
 
+
+FM_TAG = re.compile(r"^tag: (t\d{12,})$", re.M)
+
+
+def _key_of(path: Path) -> str:
+    """그 로그 파일의 «파일 닻» — 없으면 빈 문자열 (체계 §4.3.1 · v8.128).
+
+    🔴 생성기가 «규격에 맞는» 링크를 내야 한다. 열쇠 없이 내면 **아무도 못 붙인다** —
+       색인은 생성물이라 `gen_tags --convert-links` 가 건너뛰고, 손으로 붙이면
+       다음 생성에 지워진다. 실측: 그래서 168행이 열쇠 없이 남아 있었다(2026-08-24).
+    🔴 목적지에 닻이 «없으면» 안 붙인다 — `검사 D15` 도 같은 사실로 판정하므로
+       둘이 저절로 맞는다. 그 자리는 규격상 「바닥」이라 검사도 조용하다.
+    """
+    raw = path.read_text(encoding="utf-8")
+    if not raw.startswith("---\n"):
+        return ""
+    end = raw.find("\n---\n", 3)
+    m = FM_TAG.search(raw[:end + 1]) if end > 0 else None
+    return f"<!--r{m.group(1)[1:]}-->" if m else ""
+
 DOCS = "documents"
 LOG_DIR = "Changelog"
 INDEX = "CHANGELOG.md"
@@ -81,14 +101,14 @@ def find_targets(root: Path, only: str | None = None) -> list[Path]:
 
 
 def build(root: Path, doc: Path) -> str:
-    rows: list[tuple[str, str, str, str, str]] = []
+    rows: list[tuple[str, str, str, str, str, str]] = []
     for f in sorted((doc / LOG_DIR).glob("change_log_*.md")):
         got = parse(f)
         if not got:
             print(f"  (skip) 머리 형식을 못 읽음: {f.name}", file=sys.stderr)
             continue
         date, ver, title, target = got
-        rows.append((date, ver, title, target, f.name))
+        rows.append((date, ver, title, target, f.name, _key_of(f)))
     # 날짜 내림차순 · 같은 날은 «판 번호» 내림차순.
     #   🔴 문자열로 비교하면 v7.9 > v7.11 이 된다 — 숫자 조각으로 갈라 비교한다.
     def vkey(ver: str) -> tuple:
@@ -97,9 +117,10 @@ def build(root: Path, doc: Path) -> str:
 
     rows.sort(key=lambda r: (r[0], vkey(r[1]), r[4]), reverse=True)
     out = [TABLE_HEAD]
-    for date, ver, title, target, name in rows:
+    for date, ver, title, target, name, key in rows:
         v = f"`{ver}`" if ver else "—"
-        out.append(f"| {date} | {v} | [{plain_title(title)}](Changelog/{name}) | {target} |\n")
+        out.append(f"| {date} | {v} | "
+                   f"[{plain_title(title)}](Changelog/{name}){key} | {target} |\n")
     return "".join(out)
 
 

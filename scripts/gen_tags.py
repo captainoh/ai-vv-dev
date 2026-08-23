@@ -316,7 +316,10 @@ def directives(line: str) -> set[str]:
 # 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
 #    갱신하면 이력이 거짓이 된다(작업 원칙 `WP-21` · 체계 §5.2.1).
 # 🔴 «생성물» 은 손대지 않는다 — 붙여도 다음 생성 때 사라져 무한 왕복이 된다.
-GENERATED = ("changelog_index", "tag_index", "index")
+#    그 자리의 열쇠는 **생성기가 낸다**(체계 §4.3.1 · v8.128) — 이 도구의 몫이 아니다.
+# 🔴 아래 `_is_generated()` 와 «같은 목록» 이어야 한다 — 갈리면 `--sync-refs` 와
+#    `--convert-links` 가 서로 다른 것을 생성물로 본다. 옛 값 `index` 는 회수됐다.
+GENERATED = ("changelog_index", "tag_index")
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
 
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
@@ -796,10 +799,13 @@ def _is_generated(text: str) -> bool:
 
     🔴 «이름» 이 아니라 «type» 으로 가른다. `CHANGELOG.md` 넷 중 생성물은 하나뿐이고,
        이름으로 걸렀더니 손으로 쓰는 누적 변경이력 78곳이 통째로 빠졌다(2026-08-23 실측).
+    🔴 목록을 «여기 다시 적지 않는다» — `GENERATED` 를 본다(2026-08-24).
+       종전에는 정규식에 따로 박혀 있어 그 상수와 **다른 목록**을 갖고 있었다.
     """
     end = text.find(NL + "---" + NL, 3) if text.startswith("---" + NL) else -1
     head = text[:end] if end > 0 else ""
-    return bool(re.search(r"^type: (tag_index|changelog_index)$", head, re.M))
+    m = FM_TYPE.search(head)
+    return bool(m and m.group(1) in GENERATED)
 
 
 def convert_links(base: Path, root: Path, by_anchor: dict,

@@ -197,13 +197,18 @@ OCD  →  SyRS  →  SDD  →  Implementation
 **생성기 차례**
 
 ```bash
+python scripts/gen_tags.py --root <루트> --plant-anchors  # 심기 — 없는 닻만
 python scripts/gen_work_task_index.py --root <루트>      # Phase 색인
 python scripts/gen_changelog_index.py  --root <루트>      # 변경로그 색인
-python scripts/gen_tags.py --root <루트> --plant-anchors  # 심기 — 없는 닻만
 python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
 python scripts/gen_tags.py --root <루트> --sync-refs      # 동기화 — 별명·경로
 python scripts/gen_tags.py --root <루트>                  # 사전
 ```
+
+**심기가 «색인 생성» 보다도 먼저다**(2026-08-24 · 체계 `v8.128`).
+두 색인 생성기는 목적지의 파일 닻을 읽어 **링크에 열쇠를 붙인다** —
+닻이 아직 없으면 열쇠 없이 찍고, 그 뒤 심어도 **색인은 낡은 채로 남는다.**
+그러면 4·5단계 대조가 「어긋난다」로 울어 한 바퀴를 더 돌게 된다.
 
 **심기가 전환보다 먼저다** — 목적지에 닻이 없으면 붙일 번호가 없다.
 **사전이 마지막이다** — 앞 단계가 닻과 참조를 바꾸기 때문이다.

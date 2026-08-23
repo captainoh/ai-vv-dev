@@ -520,12 +520,30 @@ class TestFrontmatter(Base):
     def test_index_is_not_exempt_from_frozen_line_checks(self):
         """색인은 «갱신» 이라 기존 줄 검사를 받는다 — `log` 였을 때는 면제였다.
 
-        누적·박제는 «기존 줄 불변» 이라 `W2` 를 보고하지 않는다(frozen_lines).
+        누적·박제는 «기존 줄 불변» 이라 면제를 받는다(frozen_lines).
         색인은 생성물이라 **매번 통째로 덮어써지므로** 그 면제가 성립하지 않는다.
         이 짝이 v8.18 이 실제로 바꾼 동작이다.
+
+        🔴 재던 검사를 `W2` 에서 `W9` 로 옮겼다 (v8.128 · 2026-08-24).
+           `W2` 는 그 뒤 «다른 근거» 로 색인을 면제했다 — 아래 시험이 그것을 잰다.
+           v8.18 이 세운 «누적 면제가 없다» 는 그대로이고, 그것을 재는 자리만 바뀌었다.
         """
-        self.assertIn("W2", self.find("① 단계\n", type_="changelog_index"))
-        self.assertNotIn("W2", self.find("① 단계\n", type_="changelog"))
+        self.assertIn("W9", self.find("🟢 되고 있다\n", type_="changelog_index"))
+        self.assertNotIn("W9", self.find("🟢 되고 있다\n", type_="changelog"))
+
+    def test_generated_index_is_exempt_from_ambiguous_width(self):
+        """생성 색인은 `W2` 를 받지 않는다 — 고칠 자리가 없다 (v8.128).
+
+        🔴 v8.18 의 판정을 «좁힌다». 저쪽은 *"누적이 아니다"* 를 근거로 면제를 걷었고
+           그 판단은 맞다. 다만 **«사람이 그 줄을 고칠 수 있나» 는 묻지 않았다.**
+
+        색인의 모호 폭 문자는 **언제나 원본에서 온다** — 생성기는 그런 문자를 만들지 않는다.
+        원본이 갱신형이면 **거기서** `W2` 가 잡히고, 박제면 어느 쪽도 못 고친다.
+        실측: `v7.5` 「단계 번호에서 원문자(`①`)를 뺐다」가 색인에서 울었는데
+        그 `①` 은 **무엇을 뺐는지 가리키는 글자**라 바꾸면 제목이 뜻을 잃는다.
+        """
+        self.assertNotIn("W2", self.find("① 단계\n", type_="changelog_index"))
+        self.assertIn("W2", self.find("① 단계\n", type_="rule_file"))
 
 
 class TestLinks(Base):
@@ -2058,6 +2076,48 @@ class AliasCollisionIsInfoTest(unittest.TestCase):
         body = ("| [SR-53]<!--t500305489772--> | 하나 |\n"
                 "| [SR-61]<!--t614829375061--> | 둘 |\n")
         self.assertEqual([f for f in self._run(body) if "가리킨다" in f.message], [])
+
+
+class GeneratedIndexKeyTest(unittest.TestCase):
+    """D15 생성 색인도 «열쇠» 규칙을 받는다 (체계 §4.3.1 · v8.128).
+
+    🔴 종전에는 `type` 으로 통째 면제했다 — 근거는 *"원본이 박제라 못 고친다"* 였는데
+       「대상」 열에만 맞았다. 제목 열은 생성기가 «만드는» 값이라 고칠 자리가
+       생성기 안에 있다. 그 사이 168행이 열쇠 없이 쌓였고 아무도 몰랐다.
+    🔴 판정 조건은 «목적지에 닻이 있는가» 다 — 생성기도 같은 사실을 보므로
+       둘이 저절로 맞는다. 닻 없는 목적지는 규격상 「바닥」이라 조용하다.
+    """
+
+    TAGGED = ("---\ntype: changelog_entry\nstatus: reviewed\n"
+              "updated: 2026-08-24\ntag: t123456789012\n---\n\n# 로그\n")
+
+    def _run(self, row: str, target_has_anchor: bool = True):
+        with TempRepo() as r:
+            d = r.root / "documents" / "x"
+            (d / "Changelog").mkdir(parents=True)
+            body = self.TAGGED if target_has_anchor else self.TAGGED.replace(
+                "tag: t123456789012\n", "")
+            (d / "Changelog" / "log.md").write_text(body, encoding="utf-8")
+            r.doc("documents/x/CHANGELOG.md", row, type_="changelog_index")
+            return [f for f in C.check_tags(r.root, r.root / "documents")
+                    if f.code == "D15"]
+
+    def test_missing_key_is_caught(self):
+        """열쇠 없는 링크 — 종전에는 면제라 조용했다."""
+        out = self._run("| [제목](Changelog/log.md) |\n")
+        self.assertEqual(len(out), 1)
+        self.assertIn("열쇠가 없다", out[0].message)
+
+    def test_key_present_is_silent(self):
+        """생성기가 붙인 형태 — 경로는 링크 «안», 열쇠는 «밖»."""
+        self.assertEqual(
+            self._run("| [제목](Changelog/log.md)<!--r123456789012--> |\n"), [])
+
+    def test_target_without_anchor_is_silent(self):
+        """🔴 닻이 «없는» 목적지는 대상이 아니다 — 그것이 규격상 「바닥」이다."""
+        self.assertEqual(
+            self._run("| [제목](Changelog/log.md) |\n",
+                      target_has_anchor=False), [])
 
 
 class SupplementAxisTest(unittest.TestCase):

@@ -194,7 +194,10 @@ FOLDER_TYPES = {
     "Guide": {"guide"},
 }
 # 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.14).
-# 기계가 만드는 색인 — 가독성 지표(W5·W6·W7)의 대상이 아니다
+# 기계가 만드는 색인 — 「사람이 그 줄을 고칠 수 있나」가 «아니오» 인 검사만 끈다.
+#   끄는 것: 가독성 지표(W5·W6·W7) · 모호 폭 문자(W2)
+#   🔴 «끄지 않는» 것: `검사 D15` 의 자리 판정(v8.128) — 고칠 자리가 «생성기 안» 에 있다.
+#      한 상수로 전부 끄면 방향이 다른 판정까지 함께 덮인다(2026-08-24 실사고).
 GENERATED_INDEX_TYPES = {"changelog_index", "tag_index"}
 
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
@@ -557,8 +560,15 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
 
 
 def check_ambiguous(doc: Doc) -> list[Finding]:
-    """W2 모호 폭 문자. 박제·누적 문서·변경이력 구역·설명용 예시는 제외 (명세 2 · 체계 §5)."""
-    if doc.frozen_lines:
+    """W2 모호 폭 문자. 박제·누적 문서·변경이력 구역·설명용 예시는 제외 (명세 2 · 체계 §5).
+
+    🔴 «생성 색인» 도 제외한다 (체계 §4.6 `W2` 행 · 2026-08-24).
+       손으로 못 고치고, 원본이 하필 **그 문자를 «다룬» 제목**일 수 있다 —
+       실측: `v7.5` 「단계 번호에서 원문자(①)를 뺐다」가 색인에서 울었는데,
+       색인은 생성물이고 원본 제목의 `①` 은 «무엇을 뺐는지» 가리키는 글자라
+       어느 쪽도 고칠 수 없었다. `검사 D15` 와 방향이 반대인 판정이다.
+    """
+    if doc.frozen_lines or doc.frontmatter.get("type", "") in GENERATED_INDEX_TYPES:
         return []
     out: list[Finding] = []
     for i, line in enumerate(doc.lines, 1):
@@ -2081,8 +2091,12 @@ def check_tags(root: Path, docs_dir: Path,
             # 🔴 링크의 «표시 글자» 안에 Tag 를 넣지 않는다 (체계 §4.3.1 · v8.111)
             #    괄호가 균형을 이루어 렌더는 깨지지 않는다 — 그래서 «자리» 로 잰다.
             #    박제는 면제한다 — 고칠 수 없는 자리라 경고가 영구히 남는다(체계 §5.4).
-            if (not doc.frozen_lines
-                    and doc.frontmatter.get("type", "") not in GENERATED_INDEX_TYPES):
+            # 🔴 «생성 색인» 은 면제하지 «않는다» (체계 §4.3.1 · v8.128).
+            #    종전 근거는 *"원본이 박제라 못 고친다"* 였는데 「대상」 열에만 맞았다 —
+            #    제목 열은 생성기가 «만드는» 값이라 고칠 자리가 생성기 안에 있다.
+            #    파일 단위 면제라 사람이 고칠 수 있는 머리글 표까지 함께 덮였다.
+            #    실측: 그 사이 제목 열 168행이 열쇠 없이 쌓였고 아무도 몰랐다(2026-08-24).
+            if not doc.frozen_lines:
                 # 🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 옛 표기를 본보기로 적는다
                 #    (체계 §4.3.1 · v8.95). 안 거르면 그 본보기가 위반으로 잡힌다.
                 bare = strip_code_spans(line)

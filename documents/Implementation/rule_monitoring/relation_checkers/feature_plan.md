@@ -285,6 +285,12 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-08-23** — 계약 `requirement-to-scenario` 신설 — 요구를 신설하면
+  **그것을 낳은 운용**이 `OCD` 에 있는지 묻는다. **한 방향만** 뒀다 —
+  실측(커밋 95: `SyRS` 만 73 · 둘 다 18 · `OCD` 만 4)에서 반대 방향은 오탐이 다수다.
+  경위: [`chain_skills_alignment`](../../../Works/chain_skills_alignment/walkthrough.md)<!--r772884892354-->
+
+
 - **2026-08-16** — **박제 판정이 `status` 목록을 받는다**([Phase 86](feature_task/phase_86.md)<!--r429832087895-->).
   🔴 **침묵 쪽으로 깨지는 자리였다** — 목록이면 `closed` 를 못 읽어 박제가 추적 대상이 되고,
   그 소음이 진짜 STALE 을 덮는다.

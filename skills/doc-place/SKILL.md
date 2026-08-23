@@ -96,7 +96,7 @@ version: 0.1.0
 
 > **«유형»(제품형/도구형)으로 가르지 않는다 (v7.22).**
 > 그 축은 **§0 의 폴더 채택 범위**에만 쓴다 — 여기서 쓰면 틀린다.
-> 근거: [ADR-DS-0004](documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md)<!--r919292620716-->
+> 근거: [ADR-DS-0004](../../documents/documentation_system/Decisions/ADR-DS-0004_placement_by_artifact.md)<!--r919292620716-->
 
 > **「조사만」이면 폴더를 만들지 않는다.** 계획서·진척·보고 3종은
 > **폴더를 만들 때** 따라오는 것이라, 조사에는 `Analysis/` 문서 **하나**뿐이다.

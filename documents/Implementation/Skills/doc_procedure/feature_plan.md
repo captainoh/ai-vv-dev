@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-14
+updated: 2026-08-23
 status: draft
 tag: t682138365086
 source:
@@ -9,6 +9,9 @@ source:
   - skills/doc-verify/SKILL.md
   - skills/doc-place/SKILL.md
   - skills/doc-trace/SKILL.md
+  - skills/doc-ocd/SKILL.md
+  - skills/doc-syrs/SKILL.md
+  - skills/doc-sdd/SKILL.md
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -16,7 +19,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` — **함께 바뀌는 네 스킬** |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd`** — 사슬 층별 skill(2026-08-23 신설) |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |

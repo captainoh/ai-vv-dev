@@ -437,8 +437,21 @@ def attach_index(anchors: list[dict]) -> dict:
     return {a["num"]: a["file"] for a in anchors if a.get("is_file")}
 
 
+def _at(want: str, here: str, prefix: str) -> str:
+    """사전의 값(문서 루트 기준)을 «참조하는 파일» 자리 기준으로 옮긴다.
+
+    🔴 축을 가리지 않는다 (2026-08-23). `documents/` «안» 이면 그 안에서 상대경로를
+       재고, «밖» 이면 루트까지 거슬러 올라간 접두를 앞에 붙인다.
+       종전에는 밖이면 사전 값을 그대로 써서 `skills/` 의 링크가 매번 되돌아갔다
+       (`검사 E3` 15건 — 사람이 고쳐도 다음 실행에 덮였다).
+    """
+    return posixpath.join(prefix, want) if prefix else (
+        posixpath.relpath(want, here) if here else want)
+
+
 def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
-            by_attach: dict | None = None, attach: bool = False) -> list:
+            by_attach: dict | None = None, attach: bool = False,
+            prefix: str = "") -> list:
     """한 줄의 «파일 참조» 경로를 사전에서 다시 채운다. 반환은 edits.
 
     표기는 `[별명](경로)<!--r번호-->` 다 — 경로는 링크 «안», 열쇠는 링크 «밖».
@@ -458,7 +471,7 @@ def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
             home = by_attach.get(m["num"])
             if home is None:
                 continue                  # 절 닻이다
-            new = posixpath.relpath(home, here) if here else home
+            new = _at(home, here, prefix)
             at = m.end("alias") + 1       # 닫는 `]` 바로 뒤
             edits.append((at, at, f"({new})"))
             continue
@@ -469,7 +482,7 @@ def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
                 dead.append(what)
             continue
         # 🔴 두 기준을 잇는다 — 사전은 «사전 자리», 링크는 «참조하는 파일 자리» 다.
-        new = posixpath.relpath(want, here) if here else want
+        new = _at(want, here, prefix)
         if new == m["path"]:
             continue                      # 이미 맞다 — 멱등
         edits.append((m.start("path"), m.end("path"), new))
@@ -578,10 +591,17 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §4.3.1 · v8.103).
               #   `here` 는 그 «참조하는 파일» 이 놓인 폴더다.
               #   사전이 «비어도» 돈다 — 안 그러면 잘못 걸린 열쇠가 조용히 지나간다.
-              here = posixpath.dirname(rel[len(DOCS) + 1:]) if rel.startswith(DOCS + "/") else ""
+              # 🔴 축을 가리지 않는다 (2026-08-23) — `documents/` «안» 이면 그 안에서
+              #    상대경로를 재고, «밖» 이면 루트까지의 접두를 앞에 붙인다.
+              here, prefix = "", ""
+              if rel.startswith(DOCS + "/"):
+                  here = posixpath.dirname(rel[len(DOCS) + 1:])
+              else:
+                  up = posixpath.dirname(rel).count("/") + 1 if posixpath.dirname(rel) else 0
+                  prefix = posixpath.join(*([".."] * up + [DOCS])) if up else DOCS
               # 🔴 부착은 `documents/` 에서만 돈다 — 배포 자산은 제외다(SR-63)
               edits += _relink(line, by_file or {}, here, dead, rel,
-                               by_attach, rel.startswith(DOCS + "/"))
+                               by_attach, rel.startswith(DOCS + "/"), prefix)
               code = _code_spans(line)
               # 🔴 코드 span 안의 «절 번호» 는 고치되 열쇠는 넣지 않는다(v8.96).
               #    표기는 `체계 §3.13.1`[Task양식]<!--r…--> 꼴이다 — 번호는 안, 열쇠는 밖.

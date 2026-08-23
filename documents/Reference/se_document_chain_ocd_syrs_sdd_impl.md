@@ -511,12 +511,26 @@ OCD 시나리오 (인수·운용시험으로 되돌아옴)
 
 ### 6.4 추적성 매트릭스 (예시)
 
-| 필요 | OCD 시나리오 | SyRS 요구 | 검증방법 | SDD 요소 | 구현 | 시험 | 상태 |
-|---|---|---|---|---|---|---|---|
-| NEED-003 | OC-0001 | SR-012 | Test | rule_monitoring §3.2 | FT-0042 | IT-021 | ✅ pass |
-| NEED-003 | OC-0001 | SR-013 | Demo | rule_monitoring §3.3 | FT-0042 | IT-022 | ⚠️ partial |
-| NEED-007 | OC-0004 | SR-028 | Inspection | — | — | — | 🔴 **미배정** |
-| — | — | SR-051 | Test | typed_manifest §4 | FT-0060 | UT-118 | ⚠️ **고아 요구** (출처 없음) |
+**한 표에 여덟 열을 넣지 않는다** — `SyRS` 요구를 열쇠로 삼아 앞뒤로 나눈다.
+100칸에서 8열이면 열당 12칸이라 어느 칸도 읽히지 않는다.
+
+**앞쪽 — 필요에서 요구까지**
+
+| 필요 | OCD 시나리오 | SyRS 요구 | 검증방법 |
+|---|---|---|---|
+| NEED-003 | OC-0001 | SR-012 | Test |
+| NEED-003 | OC-0001 | SR-013 | Demo |
+| NEED-007 | OC-0004 | SR-028 | Inspection |
+| — | — | SR-051 | Test |
+
+**뒤쪽 — 요구에서 시험까지**
+
+| SyRS 요구 | SDD 요소 | 구현 · 시험 | 상태 |
+|---|---|---|---|
+| SR-012 | rule_monitoring §3.2 | FT-0042 · IT-021 | ✅ pass |
+| SR-013 | rule_monitoring §3.3 | FT-0042 · IT-022 | ⚠️ partial |
+| SR-028 | — | — | **미배정** |
+| SR-051 | typed_manifest §4 | FT-0060 · UT-118 | ⚠️ **고아 요구**(출처 없음) |
 
 **이 표에서 자동으로 잡히는 결함 4종**
 
@@ -673,3 +687,15 @@ SR-012 변경
 - [ReqView — ISO/IEC/IEEE 29148 문서 템플릿과 요구 속성](https://www.reqview.com/doc/iso-iec-ieee-29148-templates/)
 - [Modern Requirements — ISO 29148 Explained](https://www.modernrequirements.com/blogs/iso-29148-explained/)
 - [IEEE 1362 (ConOps Guide) 표준 페이지](https://standards.ieee.org/ieee/1362/2047/)
+
+---
+
+## 변경이력
+
+- **2026-08-23 (2차)** — §6.4 추적성 매트릭스를 **둘로 쪼갰다**.
+  8열은 100칸에서 열당 12칸이라 어느 칸도 읽히지 않는다 — `SyRS` 요구를 열쇠로
+  앞뒤를 나눴다(`검사 W7`). 내용은 그대로다.
+
+- **2026-08-23** — 최초 작성. `OCD`→`SyRS`→`SDD`→`Implementation` 사슬의
+  외부 표준(ISO/IEC/IEEE 29148 · IEEE 1016 · IEEE 1362) 관행을 정리했다.
+

@@ -33,6 +33,11 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 | **Claude**(plugin · directory 소스 라이브) | **`/reload-plugins`**(또는 새 세션)만으로 반영 — install 불필요 |
 | **Antigravity**(copy) | ❌ 즉시 반영 안 됨 → `install.ps1` 재배포 필요 |
 
+> **명령 이름이 판에 따라 다르다** (2026-08-23 실측).
+> `/reload-plugins` 가 **없는 판**이 있다 — 그때는 **`/reload-skills`** 를 쓴다.
+> 실측: 그 판에서 `/reload-skills` 가 *"37 skills available (3 added)"* 로 반영했다.
+> **둘 중 되는 것을 쓴다** — 문서가 한쪽만 적으면 없는 명령을 쫓게 된다.
+
 > **즉시 반영은 «Codex + 기존 스킬 내용 편집» 조합에만 성립한다.**
 
 ---

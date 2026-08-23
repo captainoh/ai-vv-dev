@@ -131,11 +131,17 @@ skills/<name>/
 
 | 묶음 | 스킬 | 왜 한 묶음인가 |
 |---|---|---|
-| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · **`doc-trace`** | 같은 체계를 가리키고 **같이 바뀐다** |
+| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd`** — 사슬 층별(2026-08-23) | 같은 체계를 가리키고 **같이 바뀐다** |
 | **문서 도구** | `change-contract` | 다른 저장소에도 설치된다 — `boundary`가 다르다 |
 | **저장소 운용** | `subtree-absorb` · `wiki-compile` · `wiki-consult` | git·위키 운용 |
 | **변환** | `pandoc-slide-optimizer` | 문서 체계와 무관한 독립 도구 |
 | **파일럿** | `pilot-hello` | 배포 검증용 — 제품이 아니다 |
+
+**사슬 층별 skill 셋이 같은 묶음이다**(2026-08-23) — `OCD`→`SyRS`→`SDD` 는
+**한 체계의 층**이라 규칙이 바뀌면 셋이 함께 낡는다. 실증: 체계 `v8.124`·`v8.126` 이
+이틀 사이에 셋 다 낡게 만들었고 **12곳을 한 번에** 고쳤다.
+
+**순서는 [`doc-work`](../../skills/doc-work/SKILL.md) §1.6 이 갖는다** — 어느 층을 먼저 여나는 절차이지 설계가 아니다.
 
 **묶음이 `Implementation/Skills/<묶음>/` 의 단위다.** 스킬 하나마다 폴더를 만들지 않는다 —
 함께 바뀌는 것을 갈라 두면 **한쪽만 고치는 일이 생긴다.**
@@ -207,6 +213,12 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 ---
 
 ## 변경이력
+
+- **2026-08-23** — **사슬 층별 skill 셋을 「문서 절차」 묶음에 더했다**(§2) —
+  `doc-ocd`·`doc-syrs`·`doc-sdd`. **한 체계의 층이라 함께 낡는다** —
+  체계 `v8.124`·`v8.126` 이 이틀 사이에 셋 다 낡게 만들었고 12곳을 한 번에 고쳤다.
+  경위: [`chain_skills_alignment`](../Works/chain_skills_alignment/walkthrough.md)<!--r772884892354-->
+
 
 - **2026-08-14** — **실물 기준으로 채웠다** — §1.1(구성·본문 셋) · §1.2(엔진 위치) ·
   §1.3(`version:`) · §1.4(분량 상한 없음) · **§4 감시** · **§5 정본 자리** 신설.

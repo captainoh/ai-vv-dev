@@ -320,6 +320,7 @@ if (-not $Validate) {
   Write-Step "      2) /plugin install ai-agent-skills"
   Write-Step "      [!] 1단계(marketplace add)를 건너뛰면 'not found in any marketplace' 오류가 납니다."
   Write-Step "  * 이후 변경 반영: Claude Code 세션에서 /reload-plugins (재설치/install 재실행 불필요)"
+  Write-Step "      [!] 그 명령이 없는 판에서는 /reload-skills 를 쓴다 (2026-08-23 실측)."
 }
 
 # --- 4. 검증 ---

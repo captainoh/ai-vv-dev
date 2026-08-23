@@ -26,6 +26,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-23 | `v8.125` | [설계가 설계를 이행할 수 있다](Changelog/change_log_2026-08-23_v8.125_design_implements_design.md) | 04_format.md §4.2.5<!--r619387331328--> |
 | 2026-08-23 | `v8.124` | [사슬 규칙을 «방향» 에서 «소유» 로](Changelog/change_log_2026-08-23_v8.124_chain_ownership_rule.md) | 04_format.md §4.9<!--r333758366061--> · 01_scope.md §1.1<!--r675127520621--> · 02_map.md · 03a_chain.md · 10_adoption.md · templates.md |
 | 2026-08-23 | `v8.123` | [「미정」을 적는 형태에 층을 준다](Changelog/change_log_2026-08-23_v8.123_undecided_form_hierarchy.md) | 03_documents.md §3.0.1<!--r680459066554--> · OCD.md |
 | 2026-08-23 | `v8.122` | [파일 닻이 frontmatter 로 간다](Changelog/change_log_2026-08-23_v8.122_file_anchor_in_frontmatter.md) | 04b_reference.md §4.3.1<!--r813540782699--> · 04_format.md §4.2<!--r703342184161--> · 04a_checks.md §4.6<!--r111260224460--> · templates.md |

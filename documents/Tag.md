@@ -99,10 +99,10 @@ tag: t299259570106
 | ADR-DS-0017_reform_scope_reversal | `771205468823` |  | 수동 | [ADR-DS-0017_reform_scope_reversal.md](documentation_system/Decisions/ADR-DS-0017_reform_scope_reversal.md) | (파일) | 3 |
 | ADR-DS-0018_extract_whole_entry_and_retire_d7 | `385920471663` |  | 수동 | [ADR-DS-0018_extract_whole_entry_and_retire_d7.md](documentation_system/Decisions/ADR-DS-0018_extract_whole_entry_and_retire_d7.md) | (파일) | 2 |
 | ADR-DS-0019_new_requirement_not_widened | `519473062814` |  | 수동 | [ADR-DS-0019_new_requirement_not_widened.md](documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md) | (파일) | 2 |
-| ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 11 |
-| ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 11 |
+| ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 14 |
+| ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 12 |
 | CHANGELOG | `553425725805` |  |  | [CHANGELOG.md](SyRS/CHANGELOG.md) | (파일) | 4 |
-| CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 161 |
+| CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 162 |
 | CHANGELOG | `652601066923` |  |  | [CHANGELOG.md](SDD/typed_manifest/CHANGELOG.md) | (파일) | 1 |
 | CHANGELOG | `720285140289` |  |  | [CHANGELOG.md](SDD/rule_monitoring/CHANGELOG.md) | (파일) | 29 |
 | CHANGELOG | `768947096275` |  |  | [CHANGELOG.md](Project_Task/CHANGELOG.md) | (파일) | 1 |
@@ -115,7 +115,7 @@ tag: t299259570106
 | DD-DS-07 | `882914496327` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.4 표기의 정본은 «규칙서» 가 갖는다 — (DD-DS-… | 6 |
 | DD-DS-08 | `178746036291` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.5 사전은 «사람이 정하는 값» 을 담고 잃지 않는다 —… | 3 |
 | DD-DS-09 | `240012270076` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.6 별명이 «문서명 + 절» 을 담아 갱신 지점을 하나로… | 1 |
-| DD-DS-10 | `638945300112` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.7 «추론» 과 «조회» 를 가르고 추론은 모드로 뺀다 … | 2 |
+| DD-DS-10 | `638945300112` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.7 «추론» 과 «조회» 를 가르고 추론은 모드로 뺀다 … | 3 |
 | DD-DS-11 | `549198146629` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.8 기계는 «후보» 만 내고 판별을 넘긴다 — (DD-D… | 2 |
 | DD-DS-12 | `790384449790` |  | 수동 | [documentation_system_design.md](SDD/documentation_system_design.md) | 3.9 배포본은 «읽는 사본» 이라 닻을 갖지 않는다 — (… | 11 |
 | DD-RM-01 | `711883871262` |  | 수동 | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 8 |
@@ -128,7 +128,7 @@ tag: t299259570106
 | DD-RM-08 | `640768083103` |  | 수동 | [07_tests.md](SDD/rule_monitoring/07_tests.md) | 9. 회귀 시험 — 이행 (DD-RM-08) | 16 |
 | DD-RM-09 | `199281884634` |  | 수동 | [08_chain.md](SDD/rule_monitoring/08_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 9 |
 | DD-RM-10 | `962239496057` |  | 수동 | [09_eol.md](SDD/rule_monitoring/09_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 17 |
-| DD-RM-11 | `484801294454` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 23 |
+| DD-RM-11 | `484801294454` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 24 |
 | DD-RM-12 | `897430516228` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 5 |
 | DD-RM-13 | `352846170933` |  | 수동 | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 4 |
 | DD-RM-14 | `566646774720` |  |  | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2.4 상태 검사기 — 코드별 «판정 절차» (DD-RM-1… | 7 |
@@ -140,7 +140,7 @@ tag: t299259570106
 | DD-TT-01 | `725539448784` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 0 |
 | DD-TT-02 | `153229120598` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 0 |
 | DD-TT-03 | `660463774686` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 0 |
-| DD-TT-04 | `525482671308` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 4. 모드 — 추론과 조회를 가른다 (DD-TT-04) | 0 |
+| DD-TT-04 | `525482671308` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 4. 모드 — 인자를 어떻게 가르나 (DD-TT-04) | 0 |
 | DD-TT-05 | `285117405848` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 5. 실패는 등급으로 가른다 (DD-TT-05) | 0 |
 | DD-TT-06 | `559592855795` |  | 수동 | [tag_tool_design.md](SDD/tag_tool_design.md) | 6. 파일 참조 — 경로를 열쇠로 «만든다» (DD-TT-0… | 2 |
 | DD-TT-07 | `991805385003` |  |  | [tag_tool_design.md](SDD/tag_tool_design.md) | 7. 규격 밖 표기를 «만들지 않는다» (DD-TT-07) | 2 |
@@ -259,7 +259,7 @@ tag: t299259570106
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 28 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 368 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 369 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -450,6 +450,7 @@ tag: t299259570106
 | change_log_2026-08-23_v8.122_file_anchor_in_frontmatter | `607480002033` |  |  | [change_log_2026-08-23_v8.122_file_anchor_in_frontmatter.md](documentation_system/Changelog/change_log_2026-08-23_v8.122_file_anchor_in_frontmatter.md) | (파일) | 0 |
 | change_log_2026-08-23_v8.123_undecided_form_hierarchy | `889422904932` |  |  | [change_log_2026-08-23_v8.123_undecided_form_hierarchy.md](documentation_system/Changelog/change_log_2026-08-23_v8.123_undecided_form_hierarchy.md) | (파일) | 0 |
 | change_log_2026-08-23_v8.124_chain_ownership_rule | `174257079118` |  |  | [change_log_2026-08-23_v8.124_chain_ownership_rule.md](documentation_system/Changelog/change_log_2026-08-23_v8.124_chain_ownership_rule.md) | (파일) | 0 |
+| change_log_2026-08-23_v8.125_design_implements_design | `272116604885` |  |  | [change_log_2026-08-23_v8.125_design_implements_design.md](documentation_system/Changelog/change_log_2026-08-23_v8.125_design_implements_design.md) | (파일) | 0 |
 | claude_memory_system | `827585985672` |  |  | [claude_memory_system.md](Reference/claude_memory_system.md) | (파일) | 8 |
 | claude_session_context | `940307286501` |  |  | [claude_session_context.md](Reference/claude_session_context.md) | (파일) | 3 |
 | claude_structure | `423836016114` |  |  | [claude_structure.md](Reference/claude_structure.md) | (파일) | 6 |
@@ -463,7 +464,7 @@ tag: t299259570106
 | completed_151_180 | `138632100666` |  |  | [completed_151_180.md](Project_Task/completed_151_180.md) | (파일) | 2 |
 | completed_181_210 | `696984145547` |  |  | [completed_181_210.md](Project_Task/completed_181_210.md) | (파일) | 37 |
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](Project_Task/completed_211_240.md) | (파일) | 31 |
-| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 4 |
+| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 5 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -528,6 +529,7 @@ tag: t299259570106
 | entry_2026-08-22_tag_skip_marking | `163928225549` |  |  | [entry_2026-08-22_tag_skip_marking.md](Project_Task/completed_211_240/entry_2026-08-22_tag_skip_marking.md) | (파일) | 1 |
 | entry_2026-08-23_chain_ownership_rule | `465324530087` |  |  | [entry_2026-08-23_chain_ownership_rule.md](Project_Task/completed_241_270/entry_2026-08-23_chain_ownership_rule.md) | (파일) | 1 |
 | entry_2026-08-23_frontmatter_file_anchor | `386772673937` |  |  | [entry_2026-08-23_frontmatter_file_anchor.md](Project_Task/completed_241_270/entry_2026-08-23_frontmatter_file_anchor.md) | (파일) | 0 |
+| entry_2026-08-23_tag_design_code_sync | `885668531098` |  |  | [entry_2026-08-23_tag_design_code_sync.md](Project_Task/completed_241_270/entry_2026-08-23_tag_design_code_sync.md) | (파일) | 1 |
 | entry_2026-08-23_tag_nest_prevention | `690606774846` |  |  | [entry_2026-08-23_tag_nest_prevention.md](Project_Task/completed_211_240/entry_2026-08-23_tag_nest_prevention.md) | (파일) | 1 |
 | entry_2026-08-23_toolform_chain_top | `166103131746` |  |  | [entry_2026-08-23_toolform_chain_top.md](Project_Task/completed_211_240/entry_2026-08-23_toolform_chain_top.md) | (파일) | 1 |
 | entry_2026-08-23_undecided_form_hierarchy | `980106244371` |  |  | [entry_2026-08-23_undecided_form_hierarchy.md](Project_Task/completed_241_270/entry_2026-08-23_undecided_form_hierarchy.md) | (파일) | 1 |
@@ -913,6 +915,7 @@ tag: t299259570106
 | walkthrough | `476011999261` |  |  | [walkthrough.md](Works/task_item_length_metric/walkthrough.md) | (파일) | 3 |
 | walkthrough | `477808439177` |  |  | [walkthrough.md](Works/reform_scope_reversal/walkthrough.md) | (파일) | 5 |
 | walkthrough | `481132755478` |  |  | [walkthrough.md](Works/tag_directive_layer/walkthrough.md) | (파일) | 3 |
+| walkthrough | `488171502475` |  |  | [walkthrough.md](Works/tag_design_code_sync/walkthrough.md) | (파일) | 3 |
 | walkthrough | `495649912224` |  |  | [walkthrough.md](Works/doc_system_migration/walkthrough.md) | (파일) | 0 |
 | walkthrough | `496938274283` |  |  | [walkthrough.md](Works/tracking_id_anchors/walkthrough.md) | (파일) | 3 |
 | walkthrough | `506748511373` |  |  | [walkthrough.md](Works/stop_repo_regressions/walkthrough.md) | (파일) | 6 |
@@ -1071,6 +1074,7 @@ tag: t299259570106
 | work_plan | `757328101927` |  |  | [work_plan.md](Works/rename_by_document_kind/work_plan.md) | (파일) | 8 |
 | work_plan | `767254015810` |  |  | [work_plan.md](Works/doc_system_split/work_plan.md) | (파일) | 8 |
 | work_plan | `777313138238` |  |  | [work_plan.md](Works/sdd_decomposition/work_plan.md) | (파일) | 3 |
+| work_plan | `809232459814` |  |  | [work_plan.md](Works/tag_design_code_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `813886507332` |  |  | [work_plan.md](Works/deploy_chain/work_plan.md) | (파일) | 5 |
 | work_plan | `832048319157` |  |  | [work_plan.md](Works/doc_system_refactor/work_plan.md) | (파일) | 4 |
 | work_plan | `836940419171` |  |  | [work_plan.md](Works/doc_code_consistency_sweep/work_plan.md) | (파일) | 2 |
@@ -1182,12 +1186,13 @@ tag: t299259570106
 | work_task | `601730437030` |  |  | [work_task.md](Works/type_moc_template/work_task.md) | (파일) | 0 |
 | work_task | `621123975624` |  |  | [work_task.md](Works/task_item_length_metric/work_task.md) | (파일) | 0 |
 | work_task | `628783521269` |  |  | [work_task.md](Works/document_set_fixation/work_task.md) | (파일) | 2 |
-| work_task | `647190278971` |  |  | [work_task.md](Works/tag_alias_model/work_task.md) | (파일) | 6 |
+| work_task | `647190278971` |  |  | [work_task.md](Works/tag_alias_model/work_task.md) | (파일) | 5 |
 | work_task | `652096178290` |  |  | [work_task.md](Works/alias_uniqueness_retraction/work_task.md) | (파일) | 2 |
 | work_task | `652701387652` |  |  | [work_task.md](Works/chain_ownership_rule/work_task.md) | (파일) | 1 |
 | work_task | `654113326322` |  |  | [work_task.md](Works/rule_monitoring_feature_split/work_task.md) | (파일) | 1 |
 | work_task | `667522320951` |  |  | [work_task.md](Works/tag_nest_prevention/work_task.md) | (파일) | 3 |
 | work_task | `668303276093` |  |  | [work_task.md](Works/eol_requirement/work_task.md) | (파일) | 1 |
+| work_task | `668741728147` |  |  | [work_task.md](Works/tag_design_code_sync/work_task.md) | (파일) | 1 |
 | work_task | `669981173704` |  |  | [work_task.md](Works/chain_consistency_check/work_task.md) | (파일) | 1 |
 | work_task | `672597908986` |  |  | [work_task.md](Works/pilot_agent_verification/work_task.md) | (파일) | 0 |
 | work_task | `684094764391` |  |  | [work_task.md](Works/stop_repo_regressions/work_task.md) | (파일) | 2 |
@@ -1238,12 +1243,12 @@ tag: t299259570106
 | 계획서 §6.7 사각지대 | `727614549535` |  |  | [feature_plan.md](Implementation/rule_monitoring/relation_checkers/feature_plan.md) | 6.7 변경 계약 사각지대 — 분할이 「신설」의 표지를 바꿨… | 2 |
 | 계획서 §7 skills축 | `697543928016` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | 7. `skills/` 축을 관측 가능하게 만든다 | 1 |
 | 계획서 §8 D5 | `587517201938` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | 8. 검사 `D5` — 완료 등재가 «경위»를 가리키지 않는다 | 1 |
-| 대기열금지 | `680459066554` |  |  | [03_documents.md](documentation_system/03_documents.md) | 3.0.1 사슬 문서는 «대기열» 을 가리키지 않는다 (이 … | 0 |
+| 대기열금지 | `680459066554` |  |  | [03_documents.md](documentation_system/03_documents.md) | 3.0.1 사슬 문서는 «대기열» 을 가리키지 않는다 (이 … | 1 |
 | 마커 | `270221909425` |  |  | [04b_reference.md](documentation_system/04b_reference.md) | 마커 — 숨을 수 없는 자리 (이 문서 v8.120) | 0 |
 | 자리별형태 | `507442918356` |  |  | [04b_reference.md](documentation_system/04b_reference.md) | 자리가 형태를 정한다 | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 462 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 464 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 109 |
@@ -1321,7 +1326,7 @@ tag: t299259570106
 | 체계 §5 | `694602488538` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 54 |
 | 체계 §5.1 | `550035032975` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 89 |
-| 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 37 |
+| 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 38 |
 | 체계 §5.3 | `667619027834` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 73 |
 | 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 112 |
 | 체계 §6 | `276227597986` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 67 |

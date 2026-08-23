@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-17
+updated: 2026-08-23
 status: draft
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14]
 source:
@@ -598,6 +598,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-23** — **공통 전처리가 둘이 됐다** — 펜스 마스크에 이어
+  **링크의 «표시 글자» 구간**(`link_text_spans`·`strip_code_spans`)이 이 검사기의 정본이 됐다.
+  `검사 D15` 가 자기 안에서 하던 전처리를 함수로 떼었고 **판정은 안 바뀌었다**(실측 0건).
+  🔴 **쓰는 쪽이 다르다** — 펜스는 검사기 셋이 나눠 쓰지만 이것은
+  **재는 쪽**(여기)과 **만드는 쪽**(`gen_tags`)이 나눠 쓴다.
+  경위: [`tag_nest_prevention`](../../../Works/tag_nest_prevention/walkthrough.md).
 
 - **2026-08-22 (4차)** — `검사 R3` 에 **hook 경로가 생겼다** — `H9`(`SDD` §3.10).
   검사기는 안 바뀌었고 부르는 자리가 늘었다.

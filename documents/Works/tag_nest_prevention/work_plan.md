@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-23
-status: draft
+status: closed
 ---
 
 # 중첩형을 «만드는» 쪽을 막는다 — 계획

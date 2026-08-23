@@ -493,7 +493,7 @@ status: closed                   # 스칼라도 그대로 받는다
 | 이 문서 | `implements` 가 가리키는 것 | 표기 |
 |---|---|---|
 | `OCD` | `MRS` 항목 | `[MRS-003]` |
-| `SyRS` | `OCD` 시나리오 — 없으면 `MRS`, 그것도 없으면 **비운다**(도구형은 꼭대기) | `[OC-0001]` |
+| `SyRS` | `OCD` 시나리오 — 없으면 `MRS`, 그것도 없으면 **비운다**(그때는 여기가 꼭대기다) | `[OC-0001]` |
 | `SDD` | **`SyRS` 요구** | `[SR-02]` |
 | `feature_plan` | **설계 항목** | `[DD-RM-04]` — 아래 |
 | `test` | **구현** | `[Implementation/Deploy/asset_sync]` |

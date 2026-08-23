@@ -19,6 +19,7 @@ status: reviewed
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 240 | 2026-08-23 | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](completed_211_240/entry_2026-08-23_toolform_chain_top.md) | — |
 | 239 | 2026-08-23 | [중첩형을 «만드는» 쪽을 막았다](completed_211_240/entry_2026-08-23_tag_nest_prevention.md) | — |
 | 238 | 2026-08-22 | [저장소 단위 검사를 Stop 에서도 보게 했다](completed_211_240/entry_2026-08-22_stop_repo_regressions.md) | — |
 | 237 | 2026-08-22 | [예정 85 를 닫았다](completed_211_240/entry_2026-08-22_queue85_closed.md) | — |

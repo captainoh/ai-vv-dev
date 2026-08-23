@@ -767,49 +767,67 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
 PLAIN_LINK = re.compile(
     r"\[(?P<text>[^\[\]\n]{1,80})\]\((?P<path>[^)\n]+\.md)\)(?!<!--[tr]\d)")
 SEC_IN_TEXT = re.compile(r"§[\d.]+")
-# 생성물·발췌 사본은 대상이 아니다 — 다음 실행에 덮이거나 원본이 따로 있다.
+# 발췌 사본은 대상이 아니다 — 원본이 따로 있다.
 SKIP_PARTS = ("/module_task/",)
-SKIP_NAMES = ("Tag.md", "CHANGELOG.md")
+
+
+def _is_generated(text: str) -> bool:
+    """생성 색인인가 — 다음 실행에 덮이므로 손으로 붙일 자리가 아니다.
+
+    🔴 «이름» 이 아니라 «type» 으로 가른다. `CHANGELOG.md` 넷 중 생성물은 하나뿐이고,
+       이름으로 걸렀더니 손으로 쓰는 누적 변경이력 78곳이 통째로 빠졌다(2026-08-23 실측).
+    """
+    end = text.find(NL + "---" + NL, 3) if text.startswith("---" + NL) else -1
+    head = text[:end] if end > 0 else ""
+    return bool(re.search(r"^type: (tag_index|changelog_index)$", head, re.M))
 
 
 def convert_links(base: Path, root: Path, by_anchor: dict,
                   dry: bool = False) -> tuple[list, list]:
-    """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳)."""
+    """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳).
+
+    🔴 «동기화» 와 같은 축을 돈다(체계 §4.3.1) — `documents/` 밖에도 참조가 산다.
+       열쇠는 주석이라 배포된 자리에서도 깨지지 않는다. 경로를 «새로» 붙이는
+       부착과는 다르다([SR-63]).
+    """
     done, ask = [], []
-    for f in sorted(base.rglob("*.md")):
-        rel = f.relative_to(root).as_posix()
-        if f.name in SKIP_NAMES or any(x in "/" + rel for x in SKIP_PARTS):
-            continue
-        raw = f.read_bytes().decode("utf-8")
-        lines = raw.split(NL)
-        mask = fence_mask(lines)
-        hit = False
-        for i, line in enumerate(lines):
-            # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
-            #    실측: 변경이력 한 줄이 그 낱말을 인용해 전환에서 빠졌다.
-            if mask[i] or "no_check" in directives(line):
+    axes = [base] + [root / d for d in ("skills", "profiles", "directives")]
+    for top in [d for d in axes if d.is_dir()]:
+        for f in sorted(top.rglob("*.md")):
+            rel = f.relative_to(root).as_posix()
+            if any(x in "/" + rel for x in SKIP_PARTS):
                 continue
-            if RECORD_ROW.search(line):
-                continue                     # 「대상」 기록 행 — 그때의 사실이다
-            bare = strip_code_spans(line)
-            edits = []
-            for m in PLAIN_LINK.finditer(bare):
-                tgt = (f.parent / m["path"].split("#")[0]).resolve()
-                num = by_anchor.get(tgt)
-                if not num:
-                    continue                 # 닻이 없는 목적지 — 규격상 «바닥» 이다
-                if SEC_IN_TEXT.search(m["text"]):
-                    ask.append(f"{rel}:{i + 1} — 표시 글자가 절을 말한다: {m['text']}")
-                    continue                 # 파일인지 절인지 사람이 가른다
-                edits.append((m.end(), "<!--r" + num + "-->"))
-            for at, ins in reversed(edits):
-                line = line[:at] + ins + line[at:]
-            if edits:
-                lines[i] = line
-                hit = True
-                done.append(f"{rel}:{i + 1}")
-        if hit and not dry:
-            f.write_bytes(NL.join(lines).encode("utf-8"))
+            raw = f.read_bytes().decode("utf-8")
+            if _is_generated(raw):
+                continue
+            lines = raw.split(NL)
+            mask = fence_mask(lines)
+            hit = False
+            for i, line in enumerate(lines):
+                # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
+                if mask[i] or "no_check" in directives(line):
+                    continue
+                if RECORD_ROW.search(line):
+                    continue                 # 「대상」 기록 행 — 그때의 사실이다
+                bare = strip_code_spans(line)
+                edits = []
+                for m in PLAIN_LINK.finditer(bare):
+                    tgt = (f.parent / m["path"].split("#")[0]).resolve()
+                    num = by_anchor.get(tgt)
+                    if not num:
+                        continue             # 닻이 없는 목적지 — 규격상 «바닥» 이다
+                    if SEC_IN_TEXT.search(m["text"]):
+                        ask.append(f"{rel}:{i + 1} — 표시 글자가 절을 말한다: {m['text']}")
+                        continue             # 파일인지 절인지 사람이 가른다
+                    edits.append((m.end(), "<!--r" + num + "-->"))
+                for at, ins in reversed(edits):
+                    line = line[:at] + ins + line[at:]
+                if edits:
+                    lines[i] = line
+                    hit = True
+                    done.append(f"{rel}:{i + 1}")
+            if hit and not dry:
+                f.write_bytes(NL.join(lines).encode("utf-8"))
     return done, ask
 
 

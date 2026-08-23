@@ -18,15 +18,15 @@ skills/<skill_name>/
 
 > **규격의 정본은 여기가 아니다** (2026-08-14).
 > 구성·frontmatter·엔진이 사는 자리·`version:` 은
-> **[`skill_layer_design`](../documents/SDD/skill_layer_design.md) §1.1~§1.4** 가 갖는다.
+> **[`skill_layer_design`](SDD/skill_layer_design.md)<!--r455557823047--> §1.1~§1.4** 가 갖는다.
 > 여기 옮겨 적으면 두 벌이 되어 반드시 갈라진다(SSOT).
 
 | 알고 싶은 것 | 어디로 |
 |---|---|
 | 폴더·frontmatter 규격 | `SDD` §1.1 |
 | 엔진을 저장소에 둘까 skill 안에 둘까 | `SDD` §1.2 |
-| 등록·배포 절차 | [`Guide/workflow`](../documents/Guide/workflow.md) §5.1 |
-| 인식 확인 | [`Guide/verify`](../documents/Guide/verify.md) §2-1 — **직접 호출**로 한다 |
+| 등록·배포 절차 | [`Guide/workflow`](Guide/workflow.md)<!--r812776368279--> §5.1 |
+| 인식 확인 | [`Guide/verify`](Guide/verify.md)<!--r285635143294--> §2-1 — **직접 호출**로 한다 |
 
 > 배포: Antigravity/Codex 는 `install` 이 junction. Claude 는 `.claude-plugin` 패키징으로 로드.
-> 상세는 [`typed_manifest_design`](../documents/SDD/typed_manifest_design.md).
+> 상세는 [`typed_manifest_design`](SDD/typed_manifest_design.md)<!--r993724034032-->.

@@ -26,6 +26,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-23 | `v8.127` | [`SKILL.md` 에는 닻을 심지 않는다](Changelog/change_log_2026-08-23_v8.127_skill_md_no_anchor.md) | 04b_reference.md §4.3.1<!--r813540782699--> |
 | 2026-08-23 | `v8.126` | [모든 항목이 상위를 갖는 것은 아니다](Changelog/change_log_2026-08-23_v8.126_not_every_item_has_a_parent.md) | 04_format.md §4.2.5<!--r619387331328--> |
 | 2026-08-23 | `v8.125` | [설계가 설계를 이행할 수 있다](Changelog/change_log_2026-08-23_v8.125_design_implements_design.md) | 04_format.md §4.2.5<!--r619387331328--> |
 | 2026-08-23 | `v8.124` | [사슬 규칙을 «방향» 에서 «소유» 로](Changelog/change_log_2026-08-23_v8.124_chain_ownership_rule.md) | 04_format.md §4.9<!--r333758366061--> · 01_scope.md §1.1<!--r675127520621--> · 02_map.md · 03a_chain.md · 10_adoption.md · templates.md |

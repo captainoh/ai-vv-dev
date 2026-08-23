@@ -260,7 +260,7 @@ tag: t185390181258
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 28 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 9 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 373 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 375 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -467,7 +467,7 @@ tag: t185390181258
 | completed_151_180 | `138632100666` |  |  | [completed_151_180.md](../Project_Task/completed_151_180.md) | (파일) | 2 |
 | completed_181_210 | `696984145547` |  |  | [completed_181_210.md](../Project_Task/completed_181_210.md) | (파일) | 37 |
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](../Project_Task/completed_211_240.md) | (파일) | 31 |
-| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 9 |
+| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 10 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -533,6 +533,7 @@ tag: t185390181258
 | entry_2026-08-23_chain_ownership_rule | `465324530087` |  |  | [entry_2026-08-23_chain_ownership_rule.md](../Project_Task/completed_241_270/entry_2026-08-23_chain_ownership_rule.md) | (파일) | 1 |
 | entry_2026-08-23_chain_skills_alignment | `483579761165` |  |  | [entry_2026-08-23_chain_skills_alignment.md](../Project_Task/completed_241_270/entry_2026-08-23_chain_skills_alignment.md) | (파일) | 2 |
 | entry_2026-08-23_frontmatter_file_anchor | `386772673937` |  |  | [entry_2026-08-23_frontmatter_file_anchor.md](../Project_Task/completed_241_270/entry_2026-08-23_frontmatter_file_anchor.md) | (파일) | 1 |
+| entry_2026-08-23_obsidian_plugin_decision | `893288670811` |  |  | [entry_2026-08-23_obsidian_plugin_decision.md](../Project_Task/completed_241_270/entry_2026-08-23_obsidian_plugin_decision.md) | (파일) | 1 |
 | entry_2026-08-23_ocd_answer_readability | `909572128162` |  |  | [entry_2026-08-23_ocd_answer_readability.md](../Project_Task/completed_241_270/entry_2026-08-23_ocd_answer_readability.md) | (파일) | 1 |
 | entry_2026-08-23_ocd_scope_and_mapping | `695941425399` |  |  | [entry_2026-08-23_ocd_scope_and_mapping.md](../Project_Task/completed_241_270/entry_2026-08-23_ocd_scope_and_mapping.md) | (파일) | 0 |
 | entry_2026-08-23_skill_md_anchor_exclusion | `884140750315` |  |  | [entry_2026-08-23_skill_md_anchor_exclusion.md](../Project_Task/completed_241_270/entry_2026-08-23_skill_md_anchor_exclusion.md) | (파일) | 0 |
@@ -575,6 +576,7 @@ tag: t185390181258
 | install | `701349874799` |  |  | [install.md](../Guide/install.md) | (파일) | 24 |
 | manifest_design_review | `846568812936` |  |  | [manifest_design_review.md](../Analysis/manifest_design_review.md) | (파일) | 2 |
 | multi_cli_concurrent_conflict | `740233435815` |  |  | [multi_cli_concurrent_conflict.md](../Analysis/multi_cli_concurrent_conflict.md) | (파일) | 1 |
+| obsidian_plugin_feasibility | `295254362615` |  |  | [obsidian_plugin_feasibility.md](../Analysis/obsidian_plugin_feasibility.md) | (파일) | 2 |
 | output_format_token_cost | `923916503026` |  |  | [output_format_token_cost.md](../Analysis/output_format_token_cost.md) | (파일) | 3 |
 | phase_01 | `204938216333` |  |  | [phase_01.md](../Implementation/Skills/pandoc_slide/feature_task/phase_01.md) | (파일) | 1 |
 | phase_01 | `228351193897` |  |  | [phase_01.md](../Implementation/documentation_system/doc_rules/feature_task/phase_01.md) | (파일) | 1 |
@@ -859,7 +861,7 @@ tag: t185390181258
 | tag_notation_probe | `120082191430` |  |  | [tag_notation_probe.md](../Analysis/tag_notation_probe.md) | (파일) | 6 |
 | tag_tool_design | `400381723350` |  |  | [tag_tool_design.md](../SDD/tag_tool_design.md) | (파일) | 20 |
 | task_item_length_metric | `539127527268` |  |  | [task_item_length_metric.md](../Analysis/task_item_length_metric.md) | (파일) | 5 |
-| templates | `822565670541` |  |  | [templates.md](templates.md) | (파일) | 6 |
+| templates | `822565670541` |  |  | [templates.md](templates.md) | (파일) | 7 |
 | typed_manifest_design | `993724034032` |  |  | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | (파일) | 22 |
 | unified_structure_corrected | `804989551788` |  |  | [unified_structure_corrected.md](../Analysis/unified_structure_corrected.md) | (파일) | 0 |
 | unified_structure_draft_deprecated | `885951368199` |  |  | [unified_structure_draft_deprecated.md](../Analysis/unified_structure_draft_deprecated.md) | (파일) | 0 |
@@ -1192,7 +1194,7 @@ tag: t185390181258
 | work_task | `511158617869` |  |  | [work_task.md](../Works/tag_alias_bulk/work_task.md) | (파일) | 2 |
 | work_task | `523124803884` |  |  | [work_task.md](../Works/doc_system_relocate/work_task.md) | (파일) | 1 |
 | work_task | `528478998093` |  |  | [work_task.md](../Works/tag_path_rule/work_task.md) | (파일) | 2 |
-| work_task | `530879168120` |  |  | [work_task.md](../Works/tag_identifiers/work_task.md) | (파일) | 2 |
+| work_task | `530879168120` |  |  | [work_task.md](../Works/tag_identifiers/work_task.md) | (파일) | 1 |
 | work_task | `531611058402` |  |  | [work_task.md](../Works/doc_ref_hidden_key/work_task.md) | (파일) | 2 |
 | work_task | `540932097869` |  |  | [work_task.md](../Works/tag_check_axis/work_task.md) | (파일) | 3 |
 | work_task | `541132336021` |  |  | [work_task.md](../Works/tag_regex_path_blind/work_task.md) | (파일) | 3 |
@@ -1272,7 +1274,7 @@ tag: t185390181258
 | 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 471 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
-| 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 109 |
+| 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 108 |
 | 체계 §1.2 | `730113140384` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 40 |
 | 체계 §1.3 | `639647583761` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 16 |
 | 체계 §1.4 | `531007037728` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 85 |
@@ -1293,7 +1295,7 @@ tag: t185390181258
 | 체계 §3.12.1 | `989667223799` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | 체계 §3.12.2 | `242670707620` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.12.2 저장소 루트 `README.md` — **담지 … | 20 |
 | 체계 §3.13 | `212867740441` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 10 |
-| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 51 |
+| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 52 |
 | 체계 §3.13.2 | `263143846134` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 46 |
 | 체계 §3.13.3 | `781179298565` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 18 |
 | 체계 §3.14 | `358220900784` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
@@ -1331,7 +1333,7 @@ tag: t185390181258
 | 체계 §4.2.4 | `105895485722` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 16 |
 | 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 47 |
 | 체계 §4.3 | `578290112078` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3 SSOT — 한 사실은 한 곳 | 91 |
-| 체계 §4.3.1 | `813540782699` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 121 |
+| 체계 §4.3.1 | `813540782699` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 120 |
 | 체계 §4.4 | `877926471159` | 체계 | 자동 | [04_format.md](04_format.md) | 4.4 신선도(staleness) 추적 | 29 |
 | 체계 §4.5 | `486376480671` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5 수치는 손으로 적지 않는다 | 17 |
 | 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 1 |

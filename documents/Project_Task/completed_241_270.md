@@ -20,6 +20,7 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 249 | 2026-08-23 | [Obsidian 플러그인 둘을 「만든다」로 닫았다](completed_241_270/entry_2026-08-23_obsidian_plugin_decision.md)<!--r893288670811--> | — |
 | 248 | 2026-08-23 | [`OC-0010` 을 세워 답변 가독성의 운용을 적었다](completed_241_270/entry_2026-08-23_ocd_answer_readability.md)<!--r909572128162--> | — |
 | 247 | 2026-08-23 | [`SKILL.md` 를 닻 대상에서 빼고 세 skill 을 배포했다](completed_241_270/entry_2026-08-23_skill_md_anchor_exclusion.md)<!--r884140750315--> | — |
 | 246 | 2026-08-23 | [사슬 skill 셋을 지금 규칙에 맞추고 순서를 장치로 만들었다](completed_241_270/entry_2026-08-23_chain_skills_alignment.md)<!--r483579761165--> | — |

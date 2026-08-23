@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-08-20
+updated: 2026-08-23
 status: draft
-implements: [DD-TT-01, DD-TT-02, DD-TT-03,
-             DD-TT-04, DD-TT-05]
+implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04,
+             DD-TT-05, DD-TT-06, DD-TT-07]
 source:
   - documents/SDD/tag_tool_design.md
   - scripts/gen_tags.py
@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md) — `DD-TT-01`~`05` |
+| **상위** | [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md) — `DD-TT-01`~`07` |
 | **진척** | [feature_task.md](feature_task.md) |
 | **산출물** | [`scripts/gen_tags.py`](../../../../scripts/gen_tags.py) |
 

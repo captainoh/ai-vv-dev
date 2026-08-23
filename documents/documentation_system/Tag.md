@@ -51,6 +51,7 @@ tag: t185390181258
 | 0017_gen_tags_is_not_a_helper | `975898890304` |  | 수동 | [0017_gen_tags_is_not_a_helper.md](../Decisions/0017_gen_tags_is_not_a_helper.md) | (파일) | 0 |
 | 0018_reject_bundling_for_deploy | `547908311624` |  | 수동 | [0018_reject_bundling_for_deploy.md](../Decisions/0018_reject_bundling_for_deploy.md) | (파일) | 6 |
 | 0019_widen_d15_not_the_axis | `604719238551` |  | 수동 | [0019_widen_d15_not_the_axis.md](../Decisions/0019_widen_d15_not_the_axis.md) | (파일) | 12 |
+| 0020_reject_skeleton_report_check | `181043695259` |  |  | [0020_reject_skeleton_report_check.md](../Decisions/0020_reject_skeleton_report_check.md) | (파일) | 6 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](00_notation.md) | (파일) | 1 |
 | 01_categories | `475985684991` |  |  | [01_categories.md](../SDD/rule_monitoring/01_categories.md) | (파일) | 3 |
 | 01_scope | `885277681207` |  |  | [01_scope.md](01_scope.md) | (파일) | 4 |
@@ -215,7 +216,7 @@ tag: t185390181258
 | SR-25 | `850340688487` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-26 | `363013313210` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 16 |
 | SR-27 | `239583953602` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 39 |
-| SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 121 |
+| SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 122 |
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 13 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 74 |
 | SR-31 | `987475076542` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 (2026-07-31 신설) | 87 |
@@ -280,7 +281,7 @@ tag: t185390181258
 | WP-3.7 | `599264244146` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 8 |
 | WP-3.8 | `748051812498` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 39 |
+| WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 40 |
 | WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 38 |
 | answer_check_hook_integration | `687848215521` |  |  | [answer_check_hook_integration.md](../Analysis/answer_check_hook_integration.md) | (파일) | 3 |
 | answer_format_readability | `480605756650` |  |  | [answer_format_readability.md](../Analysis/answer_format_readability.md) | (파일) | 6 |
@@ -467,7 +468,7 @@ tag: t185390181258
 | completed_151_180 | `138632100666` |  |  | [completed_151_180.md](../Project_Task/completed_151_180.md) | (파일) | 2 |
 | completed_181_210 | `696984145547` |  |  | [completed_181_210.md](../Project_Task/completed_181_210.md) | (파일) | 37 |
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](../Project_Task/completed_211_240.md) | (파일) | 31 |
-| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 10 |
+| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 11 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -536,6 +537,7 @@ tag: t185390181258
 | entry_2026-08-23_obsidian_plugin_decision | `893288670811` |  |  | [entry_2026-08-23_obsidian_plugin_decision.md](../Project_Task/completed_241_270/entry_2026-08-23_obsidian_plugin_decision.md) | (파일) | 1 |
 | entry_2026-08-23_ocd_answer_readability | `909572128162` |  |  | [entry_2026-08-23_ocd_answer_readability.md](../Project_Task/completed_241_270/entry_2026-08-23_ocd_answer_readability.md) | (파일) | 1 |
 | entry_2026-08-23_ocd_scope_and_mapping | `695941425399` |  |  | [entry_2026-08-23_ocd_scope_and_mapping.md](../Project_Task/completed_241_270/entry_2026-08-23_ocd_scope_and_mapping.md) | (파일) | 0 |
+| entry_2026-08-23_skeleton_report_check | `845101506346` |  |  | [entry_2026-08-23_skeleton_report_check.md](../Project_Task/completed_241_270/entry_2026-08-23_skeleton_report_check.md) | (파일) | 1 |
 | entry_2026-08-23_skill_md_anchor_exclusion | `884140750315` |  |  | [entry_2026-08-23_skill_md_anchor_exclusion.md](../Project_Task/completed_241_270/entry_2026-08-23_skill_md_anchor_exclusion.md) | (파일) | 0 |
 | entry_2026-08-23_tag_design_code_sync | `885668531098` |  |  | [entry_2026-08-23_tag_design_code_sync.md](../Project_Task/completed_241_270/entry_2026-08-23_tag_design_code_sync.md) | (파일) | 1 |
 | entry_2026-08-23_tag_nest_prevention | `690606774846` |  |  | [entry_2026-08-23_tag_nest_prevention.md](../Project_Task/completed_211_240/entry_2026-08-23_tag_nest_prevention.md) | (파일) | 1 |
@@ -704,7 +706,7 @@ tag: t185390181258
 | phase_135 | `160462487290` |  |  | [phase_135.md](../Implementation/documentation_system/doc_rules/feature_task/phase_135.md) | (파일) | 3 |
 | phase_135 | `287130130728` |  |  | [phase_135.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_135.md) | (파일) | 3 |
 | phase_136 | `342403225562` |  |  | [phase_136.md](../Implementation/documentation_system/doc_rules/feature_task/phase_136.md) | (파일) | 3 |
-| phase_136 | `868577308236` |  |  | [phase_136.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_136.md) | (파일) | 3 |
+| phase_136 | `868577308236` |  |  | [phase_136.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_136.md) | (파일) | 2 |
 | phase_137 | `678876659137` |  |  | [phase_137.md](../Implementation/documentation_system/doc_rules/feature_task/phase_137.md) | (파일) | 3 |
 | phase_137 | `679917608474` |  |  | [phase_137.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_137.md) | (파일) | 3 |
 | phase_138 | `282359685426` |  |  | [phase_138.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_138.md) | (파일) | 2 |
@@ -992,6 +994,7 @@ tag: t185390181258
 | walkthrough | `926061867421` |  |  | [walkthrough.md](../Works/type_status_enforcement/walkthrough.md) | (파일) | 2 |
 | walkthrough | `934405676416` |  |  | [walkthrough.md](../Works/completed_section_rollover/walkthrough.md) | (파일) | 2 |
 | walkthrough | `934678701839` |  |  | [walkthrough.md](../Works/foldered_doc_spec/walkthrough.md) | (파일) | 3 |
+| walkthrough | `935111442651` |  |  | [walkthrough.md](../Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 2 |
 | walkthrough | `958695121968` |  |  | [walkthrough.md](../Works/rule_monitoring_introduction/walkthrough.md) | (파일) | 48 |
 | walkthrough | `966431350912` |  |  | [walkthrough.md](../Works/design_item_visibility/walkthrough.md) | (파일) | 2 |
 | walkthrough | `988797882420` |  |  | [walkthrough.md](../Works/doc_system_refactor/walkthrough.md) | (파일) | 2 |
@@ -1031,7 +1034,7 @@ tag: t185390181258
 | work_plan | `320692141171` |  |  | [work_plan.md](../Works/helper_layer/work_plan.md) | (파일) | 2 |
 | work_plan | `320772121896` |  |  | [work_plan.md](../Works/doc_consistency_audit/work_plan.md) | (파일) | 8 |
 | work_plan | `320809675545` |  |  | [work_plan.md](../Works/deploy_anchor_demotion/work_plan.md) | (파일) | 11 |
-| work_plan | `324274611038` |  |  | [work_plan.md](../Works/mcp_integration/work_plan.md) | (파일) | 8 |
+| work_plan | `324274611038` |  |  | [work_plan.md](../Works/mcp_integration/work_plan.md) | (파일) | 9 |
 | work_plan | `328669258554` |  |  | [work_plan.md](../Works/chain_ownership_rule/work_plan.md) | (파일) | 1 |
 | work_plan | `335287222982` |  |  | [work_plan.md](../Works/ocd_and_id_scheme/work_plan.md) | (파일) | 2 |
 | work_plan | `351409696975` |  |  | [work_plan.md](../Works/sdd_design_principles/work_plan.md) | (파일) | 2 |
@@ -1049,6 +1052,7 @@ tag: t185390181258
 | work_plan | `421564424393` |  |  | [work_plan.md](../Works/partial_freshness/work_plan.md) | (파일) | 4 |
 | work_plan | `431259347266` |  |  | [work_plan.md](../Works/running_section_scope/work_plan.md) | (파일) | 5 |
 | work_plan | `432943685717` |  |  | [work_plan.md](../Works/project_task_split/work_plan.md) | (파일) | 6 |
+| work_plan | `438782385948` |  |  | [work_plan.md](../Works/skeleton_walkthrough_check/work_plan.md) | (파일) | 3 |
 | work_plan | `465516478408` |  |  | [work_plan.md](../Works/tag_nest_prevention/work_plan.md) | (파일) | 4 |
 | work_plan | `466326868214` |  |  | [work_plan.md](../Works/tag_alias_model/work_plan.md) | (파일) | 22 |
 | work_plan | `473572991257` |  |  | [work_plan.md](../Works/type_attachment/work_plan.md) | (파일) | 5 |
@@ -1059,7 +1063,7 @@ tag: t185390181258
 | work_plan | `533105971361` |  |  | [work_plan.md](../Works/guide_extraction/work_plan.md) | (파일) | 5 |
 | work_plan | `533757567205` |  |  | [work_plan.md](../Works/toolform_chain_top/work_plan.md) | (파일) | 3 |
 | work_plan | `542296923509` |  |  | [work_plan.md](../Works/regression_test_requirement/work_plan.md) | (파일) | 4 |
-| work_plan | `548091604777` |  |  | [work_plan.md](../Works/terminology_notation/work_plan.md) | (파일) | 5 |
+| work_plan | `548091604777` |  |  | [work_plan.md](../Works/terminology_notation/work_plan.md) | (파일) | 6 |
 | work_plan | `554832985825` |  |  | [work_plan.md](../Works/ocd_introduction/work_plan.md) | (파일) | 2 |
 | work_plan | `554853168100` |  |  | [work_plan.md](../Works/format_section_split/work_plan.md) | (파일) | 5 |
 | work_plan | `555984471499` |  |  | [work_plan.md](../Works/pilot_agent_verification/work_plan.md) | (파일) | 2 |
@@ -1209,6 +1213,7 @@ tag: t185390181258
 | work_task | `628783521269` |  |  | [work_task.md](../Works/document_set_fixation/work_task.md) | (파일) | 2 |
 | work_task | `647190278971` |  |  | [work_task.md](../Works/tag_alias_model/work_task.md) | (파일) | 5 |
 | work_task | `652096178290` |  |  | [work_task.md](../Works/alias_uniqueness_retraction/work_task.md) | (파일) | 2 |
+| work_task | `652312215950` |  |  | [work_task.md](../Works/skeleton_walkthrough_check/work_task.md) | (파일) | 1 |
 | work_task | `652701387652` |  |  | [work_task.md](../Works/chain_ownership_rule/work_task.md) | (파일) | 1 |
 | work_task | `654113326322` |  |  | [work_task.md](../Works/rule_monitoring_feature_split/work_task.md) | (파일) | 1 |
 | work_task | `667522320951` |  |  | [work_task.md](../Works/tag_nest_prevention/work_task.md) | (파일) | 3 |
@@ -1239,7 +1244,7 @@ tag: t185390181258
 | work_task | `856989546564` |  |  | [work_task.md](../Works/version_entry_check/work_task.md) | (파일) | 1 |
 | work_task | `882243522054` |  |  | [work_task.md](../Works/crlf_write_fix/work_task.md) | (파일) | 4 |
 | work_task | `885050398595` |  |  | [work_task.md](../Works/design_item_ids/work_task.md) | (파일) | 1 |
-| work_task | `887016870651` |  |  | [work_task.md](../Works/update_manual/work_task.md) | (파일) | 0 |
+| work_task | `887016870651` |  |  | [work_task.md](../Works/update_manual/work_task.md) | (파일) | 1 |
 | work_task | `897248459622` |  |  | [work_task.md](../Works/helper_layer/work_task.md) | (파일) | 2 |
 | work_task | `903736174087` |  |  | [work_task.md](../Works/adr_section_marker/work_task.md) | (파일) | 2 |
 | work_task | `904786090366` |  |  | [work_task.md](../Works/tag_skip_marking/work_task.md) | (파일) | 2 |
@@ -1340,7 +1345,7 @@ tag: t185390181258
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
 | 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 47 |
 | 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 129 |
-| 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 40 |
+| 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 39 |
 | 체계 §4.7 | `329403770371` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7 네이밍 | 6 |
 | 체계 §4.7.1 | `674405830696` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 25 |
 | 체계 §4.7.2 | `443776816272` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.2 번호 접두는 두 경우만 (v8.1) | 6 |

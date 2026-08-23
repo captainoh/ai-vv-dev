@@ -20,6 +20,7 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 250 | 2026-08-23 | [골격 완료 보고를 재지 «않기로» 했다](completed_241_270/entry_2026-08-23_skeleton_report_check.md)<!--r845101506346--> | — |
 | 249 | 2026-08-23 | [Obsidian 플러그인 둘을 「만든다」로 닫았다](completed_241_270/entry_2026-08-23_obsidian_plugin_decision.md)<!--r893288670811--> | — |
 | 248 | 2026-08-23 | [`OC-0010` 을 세워 답변 가독성의 운용을 적었다](completed_241_270/entry_2026-08-23_ocd_answer_readability.md)<!--r909572128162--> | — |
 | 247 | 2026-08-23 | [`SKILL.md` 를 닻 대상에서 빼고 세 skill 을 배포했다](completed_241_270/entry_2026-08-23_skill_md_anchor_exclusion.md)<!--r884140750315--> | — |

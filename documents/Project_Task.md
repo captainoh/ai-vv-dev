@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| — | 없다 | 다음 착수는 §2 대기열에서 고른다 |
+| **파일 닻을 frontmatter 로 옮긴다** — 조율형 · 열쇠 없는 링크를 없앤다 | **단계 A 마침 · 사용자 검증 대기** | [진척](Works/frontmatter_file_anchor/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

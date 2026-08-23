@@ -25,6 +25,7 @@ status: reviewed
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-23 | `v8.122` | [파일 닻이 frontmatter 로 간다](Changelog/change_log_2026-08-23_v8.122_file_anchor_in_frontmatter.md) | 04b_reference.md §4.3.1<!--r813540782699--> · 04_format.md §4.2<!--r703342184161--> · 04a_checks.md §4.6<!--r111260224460--> · templates.md |
 | 2026-08-23 | `v8.121` | [사슬 꼭대기는 «채택 범위» 가 정한다](Changelog/change_log_2026-08-23_v8.121_chain_top_by_adoption.md) | 01_scope.md §1.1 · 02_map.md · 03a_chain.md §3.3 · 04_format.md §4.2.5 · 10_adoption.md · templates.md |
 | 2026-08-22 | `v8.120` | [숨을 수 없는 자리에는 마커를 쓴다](Changelog/change_log_2026-08-22_v8.120_marker_for_places_that_cannot_hide.md) | 04b_reference.md §4.3.1<!--r813540782699--> — 「마커」 소절 신설 · 자리 표에 5행 |
 | 2026-08-22 | `v8.119` | [사슬 문서는 대기열을 가리키지 않는다](Changelog/change_log_2026-08-22_v8.119_chain_docs_do_not_point_at_the_queue.md) | 03_documents.md §3.0.1 신설 — §3.0 바로 뒤 |

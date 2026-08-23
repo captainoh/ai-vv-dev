@@ -22,6 +22,11 @@ source:
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
+> **`DD-TT-06` 이 2026-08-23 에 바뀌었다** — 파일 닻이 `H1` 에서 **frontmatter** 로 간다.
+> 이 Feature 가 그것을 이행한다 — 조율형
+> [`frontmatter_file_anchor`](../../../Works/frontmatter_file_anchor/work_task.md) 단계 B~D.
+> **보존이 부여보다 먼저다** — `HEADER` 가 통짜 템플릿이라 심은 닻이 다음 실행에 사라진다.
+
 ---
 
 ## 1. 이 Feature 가 무엇인가

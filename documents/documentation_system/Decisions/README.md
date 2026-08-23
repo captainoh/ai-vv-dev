@@ -1,6 +1,6 @@
 ---
 type: moc
-updated: 2026-08-17
+updated: 2026-08-23
 status: reviewed
 ---
 
@@ -39,6 +39,8 @@ status: reviewed
 | [ADR-DS-0017](ADR-DS-0017_reform_scope_reversal.md) | 규정이 바뀌면 «그때» 전면 개편한다 — 주종을 뒤집었다 | [체계 §5.4]<!--r612884306329--> |
 | [ADR-DS-0018](ADR-DS-0018_extract_whole_entry_and_retire_d7.md) | 발췌 단위는 「항목 전체」 — `검사 D7` 을 폐기했다 | [체계 §3.14.2]<!--r183608548257--> |
 | [ADR-DS-0019](ADR-DS-0019_new_requirement_not_widened.md) | 요구를 «넓히지» 않고 신설한다 — 직전 분석을 뒤집었다 | [체계 §3.3.1]<!--r153137256415--> |
+| [ADR-DS-0020](ADR-DS-0020_no_id_as_lookup_key.md) | 추적 ID 를 «조회 열쇠» 로 쓰지 않는다 | [체계 §4.3.1]<!--r813540782699--> |
+| [ADR-DS-0021](ADR-DS-0021_file_anchor_in_frontmatter.md) | 파일 닻을 `H1` 이 아니라 frontmatter 에 심는다 | [체계 §4.3.1]<!--r813540782699--> |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.

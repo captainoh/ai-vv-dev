@@ -9,8 +9,8 @@ tag: t386772673937
 
 | 항목 | 내용 |
 |------|------|
-| **구간** | [completed_241_270](../completed_241_270.md)<!--r361420142971--> |
-| **경위** | [walkthrough](../../Works/frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> — 단계 A~F |
+| **구간** | [241~270차](../completed_241_270.md)<!--r361420142971--> |
+| **경위** | [`frontmatter_file_anchor`](../../Works/frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> — 단계 A~F |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

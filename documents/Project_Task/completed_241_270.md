@@ -27,4 +27,4 @@ tag: t361420142971
 | 244 | 2026-08-23 | [Tag 설계를 코드에 맞추고 사슬을 이었다](completed_241_270/entry_2026-08-23_tag_design_code_sync.md)<!--r885668531098--> | — |
 | 243 | 2026-08-23 | [사슬 규칙을 «방향» 에서 «소유» 로 바꿨다](completed_241_270/entry_2026-08-23_chain_ownership_rule.md)<!--r465324530087--> | — |
 | 242 | 2026-08-23 | [「미정」을 적는 형태에 층을 줬다](completed_241_270/entry_2026-08-23_undecided_form_hierarchy.md)<!--r980106244371--> | — |
-| 241 | 2026-08-23 | [entry_2026-08-23_frontmatter_file_anchor](completed_241_270/entry_2026-08-23_frontmatter_file_anchor.md)<!--r386772673937--> | — |
+| 241 | 2026-08-23 | [파일 닻을 frontmatter 로 옮기고 전량 심었다](completed_241_270/entry_2026-08-23_frontmatter_file_anchor.md)<!--r386772673937--> | — |

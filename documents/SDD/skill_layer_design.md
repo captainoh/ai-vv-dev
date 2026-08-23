@@ -3,7 +3,7 @@ type: sdd
 updated: 2026-08-15
 status: draft
 tag: t455557823047
-implements: [SR-01, SR-02, SR-36]
+implements: [SR-01, SR-02, SR-32, SR-36]
 source:
   - skills/
   - manifest.yaml

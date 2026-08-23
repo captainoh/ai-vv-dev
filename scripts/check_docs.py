@@ -1588,21 +1588,7 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
     ID 가 하나도 없는 저장소에서는 두 갈래가 모두 조용하다 — 아직 도입하지 않은 것이
     결함은 아니다(체계 §5.4 「미뤄도 되는 경우」).
     """
-    where: dict[str, list[str]] = {}
-    for f in docs_dir.rglob("*.md"):
-        doc = load(f, root)
-        kind = (doc.frontmatter.get("type") or "").strip()
-        # 🔴 `type` 만으로는 못 거둔다 — «폴더가 된 설계» 의 절 파일은 `type: rule_file` 이고
-        #    ID 는 그쪽 절 제목에 붙는다(실측: `DD-RM-01`~`07` 이 전부 그 자리다).
-        #    그래서 «설계 폴더 안인가» 를 함께 본다. 폴더 이름은 체계가 고정한다(§1.1).
-        if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
-            continue
-        for n, line in enumerate(doc.lines, 1):
-            if line.startswith("#"):
-                # 🔴 닻의 «별명» 은 부여가 아니다 — `(DD-DS-04) [DD-DS-04]<!--t…-->` 는 한 번 센다(v8.92).
-                #    `strip_tags` 는 숨은 번호만 뗀다 — 대괄호 별명까지 함께 떼야 두 번 세지 않는다.
-                for did in DESIGN_ID.findall(TAG_ALIAS.sub("", line)):
-                    where.setdefault(did, []).append(f"{doc.rel}:{n}")
+    where = _design_id_census(root, docs_dir)
     out: list[Finding] = []
     for did, places in sorted(where.items()):
         if len(places) > 1:
@@ -1621,6 +1607,89 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
                                    "(체계 §4.2.5)"))
     return out
 
+
+def _design_id_census(root: Path, docs_dir: Path) -> dict[str, list[str]]:
+    """설계 항목 ID 명부 — «절 제목» 에서만 거둔다.
+
+    🔴 `D11`(유일한가)과 `D19`(범위가 낡았나)가 **같은 정답지**를 쓴다.
+       두 벌을 만들면 한쪽만 고쳐져 서로 다른 답을 낸다(체계 §4.3 SSOT).
+    """
+    where: dict[str, list[str]] = {}
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        kind = (doc.frontmatter.get("type") or "").strip()
+        # 🔴 `type` 만으로는 못 거둔다 — «폴더가 된 설계» 의 절 파일은 `type: rule_file` 이고
+        #    ID 는 그쪽 절 제목에 붙는다(실측: `DD-RM-01`~`07` 이 전부 그 자리다).
+        #    그래서 «설계 폴더 안인가» 를 함께 본다. 폴더 이름은 체계가 고정한다(§1.1).
+        if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
+            continue
+        for n, line in enumerate(doc.lines, 1):
+            if line.startswith("#"):
+                # 🔴 닻의 «별명» 은 부여가 아니다 — `(DD-DS-04) [DD-DS-04]<!--t…-->` 는 한 번 센다(v8.92).
+                #    `strip_tags` 는 숨은 번호만 뗀다 — 대괄호 별명까지 함께 떼야 두 번 세지 않는다.
+                for did in DESIGN_ID.findall(TAG_ALIAS.sub("", line)):
+                    where.setdefault(did, []).append(f"{doc.rel}:{n}")
+    return where
+
+
+
+# ── D19 설계 항목 «범위» 표기 (예정 109) ──────────────────────────
+#: `DD-TT-01`~`07` 꼴. 🔴 **백틱이 낀 형태가 실물이다** — 안 다루면 2026-08-23 실측에서
+#: 35건 중 3건만 잡혔다.
+DESIGN_RANGE = re.compile(
+    r"`?(DD-[A-Z][A-Z0-9]*)-(\d{2})`?\s*[~∼]\s*`?(?:DD-[A-Z][A-Z0-9]*-)?(\d{2})`?")
+
+#: 「그때의 사실」을 담는 `type` — 여기 범위 표기는 낡어도 고칠 대상이 아니다.
+FROZEN_TYPES_FOR_RANGE = frozenset({
+    "analysis", "decision", "walkthrough", "completed", "completed_entry",
+    "changelog", "changelog_entry", "changelog_index", "phase",
+    "work_task", "work_plan",
+})
+
+CHANGELOG_HEAD = re.compile(r"^#{1,3}\s*(변경\s?이력|📝)")
+
+
+def check_design_ranges(root: Path, docs_dir: Path) -> list[Finding]:
+    """D19 — 설계 항목 «범위» 표기가 항목 수를 따라오지 못했다 (예정 109).
+
+    🔴 **개별 참조는 대상이 아니다** — `DD-TT-03` 은 항목이 늘어도 그대로다.
+       낡는 것은 **끝 번호를 적은 범위**뿐이라 표적을 거기로 좁힌다.
+
+    🔴 **박제와 «변경이력 구역» 을 뺀다.** 안 빼면 잘못 잡는 것이 훨씬 많다 —
+       2026-08-23 실측에서 전체 35건 중 고칠 수 있는 것은 **4건**이고
+       나머지 31건은 그때의 사실이다(박제 28 · 갱신형의 변경이력 3).
+       그것을 알리면 **경보 피로**가 되어 이 검사 자체가 무시된다(체계 §6).
+
+    정답지는 `_design_id_census` 다 — `D11` 과 **같은 것**을 쓴다.
+    """
+    census = _design_id_census(root, docs_dir)
+    top: dict[str, int] = {}
+    for did in census:
+        pre, _, num = did.rpartition("-")
+        if num.isdigit():
+            top[pre] = max(top.get(pre, 0), int(num))
+    if not top:
+        return []                      # ID 를 아직 안 쓰는 저장소 — 조용하다
+    out: list[Finding] = []
+    for f in sorted(docs_dir.rglob("*.md")):
+        doc = load(f, root)
+        if (doc.frontmatter.get("type") or "").strip() in FROZEN_TYPES_FOR_RANGE:
+            continue
+        for i, line in enumerate(doc.lines, 1):
+            if CHANGELOG_HEAD.match(line):
+                break                  # 여기서부터 아래는 «그때의 사실» 이다
+            if doc.in_fence[i - 1]:
+                continue
+            for m in DESIGN_RANGE.finditer(line):
+                pre, hi = m.group(1), int(m.group(3))
+                real = top.get(pre)
+                if real is not None and hi != real:
+                    out.append(Finding(
+                        "D19", doc.rel, i,
+                        f"범위 {m.group(0)} 의 끝이 {hi} 인데 {pre} 의 항목은 {real} 까지 있다",
+                        "끝 번호를 고치거나, 정말 일부만 가리키는 것이면 "
+                        "개별 참조로 적는다 (체계 §4.2.5)"))
+    return out
 
 # ── D13 사슬 대조 (SDD §10 · SR-42) ──────────────────────────────
 REQ_ID = re.compile(r"SR-\d+")
@@ -3078,6 +3147,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
     findings += check_design_ids(root, docs_dir)
+    findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
@@ -3090,7 +3160,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3125,6 +3195,7 @@ CODE_DESC = {
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",
+    "D19": "설계 항목 범위 표기가 낡았다",
 }
 
 

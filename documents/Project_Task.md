@@ -22,7 +22,7 @@ status: reviewed
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 중첩형을 «만드는» 쪽을 막는다 **(예정 102)** | 착수 — 단계 A 대기 | [진척](Works/tag_nest_prevention/work_task.md) |
+| 중첩형을 «만드는» 쪽을 막는다 **(예정 102)** | 단계 C 끝남 → D | [진척](Works/tag_nest_prevention/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

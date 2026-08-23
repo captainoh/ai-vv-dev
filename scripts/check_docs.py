@@ -1901,6 +1901,24 @@ TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
 DIRECTIVE_ALIAS = {"skip": ("no_check", "fixed")}
 
 
+def strip_code_spans(line: str) -> str:
+    """인라인 코드 span 을 «길이를 지키며» 지운다 — 자리 판정의 전처리.
+
+    🔴 자리를 밀지 않는다 — 같은 길이의 공백으로 덮으므로 구간 인덱스가 원문과 같다.
+    """
+    return INLINE_SPAN.sub(lambda m: " " * len(m.group(0)), line)
+
+
+def link_text_spans(line: str) -> list[tuple[int, int]]:
+    """링크의 «표시 글자» 구간 `[시작, 끝)` — 자리 판정의 정본 (체계 §4.3.1 · DD-TT-07).
+
+    🔴 «재는 쪽» 과 «만드는 쪽» 이 같은 값을 봐야 한다 — `검사 D15` 와 `gen_tags` 다.
+       사본을 두면 한쪽만 고쳐졌을 때 검사가 통과시킨 것을 도구가 막거나 그 반대가 된다.
+    🔴 코드 span 안의 `[…](…)` 는 링크가 아니라 «글자» 다 — 먼저 지운다.
+    """
+    return [(m.start(1), m.end(1)) for m in LINK_TEXT.finditer(strip_code_spans(line))]
+
+
 def directives(line: str) -> set[str]:
     """그 줄에 걸린 기계 지시 — 없으면 빈 집합 (체계 §4.3.1 · v8.114)."""
     out: set[str] = set()
@@ -1978,9 +1996,9 @@ def check_tags(root: Path, docs_dir: Path,
                     and doc.frontmatter.get("type", "") not in GENERATED_INDEX_TYPES):
                 # 🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 옛 표기를 본보기로 적는다
                 #    (체계 §4.3.1 · v8.95). 안 거르면 그 본보기가 위반으로 잡힌다.
-                bare = INLINE_SPAN.sub(lambda m: " " * len(m.group(0)), line)
-                for m in LINK_TEXT.finditer(bare):
-                    if TAG_OK.search(m.group(1)):
+                bare = strip_code_spans(line)
+                for a, b in link_text_spans(line):
+                    if TAG_OK.search(bare[a:b]):
                         out.append(Finding("D15", doc.rel, i,
                                            "링크의 «표시 글자» 안에 Tag 가 들었다",
                                            "경로는 링크 «안», 열쇠는 링크 «밖» 이다 — "

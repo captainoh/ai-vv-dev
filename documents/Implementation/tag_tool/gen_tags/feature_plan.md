@@ -50,6 +50,12 @@ source:
 
 ## 변경이력
 
+- **2026-08-23** — **`DD-TT-07`(규격 밖 표기의 생성 차단)이 섰고 `Phase 21` 이 이행했다.**
+  이 도구가 중첩형을 «만들던» 세 갈래를 막는다 — 추론 · 부착 · 접두형 이행.
+  **자리 판정의 정본은 `check_docs` 로 갔다** — `RECORD_ROW`·`fence_mask` 와 같은 길이다.
+  `implements` 를 `DD-TT-01`~`07` 로 넓혔다 — **`06` 이 빠져 있었다**(2026-08-20 신설분).
+  앞 문서화는 조율형 [`tag_nest_prevention`](../../../Works/tag_nest_prevention/work_plan.md) 가 갖는다.
+
 - **2026-08-22 (3차)** — **`DD-TT-03` 의 펜스 제외가 «부분 해제» 됐다** — 마커는 본다.
   이행이 시작되면 이 도구가 **정의 줄과 마커 번호**를 다루게 된다.
   경위: [`marker_notation`](../../../Works/marker_notation/walkthrough.md).

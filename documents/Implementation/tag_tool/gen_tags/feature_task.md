@@ -44,6 +44,7 @@ status: draft
 | 18 | [경로형에서 절 번호 갱신이 멈추던 것을 고쳤다 🟢 (2026-08-22)](feature_task/phase_18.md) | 🟢 |
 | 19 | [접두형을 «살리지 않고 옮긴다» 🟢 (2026-08-22)](feature_task/phase_19.md) | 🟢 |
 | 20 | [펜스 판정을 `check_docs` 에서 가져온다 🟢 (2026-08-22)](feature_task/phase_20.md) | 🟢 |
+| 21 | [중첩을 만들던 세 갈래를 막았다 🟢 (2026-08-23)](feature_task/phase_21.md) | 🟢 |
 
 ## Phase 목록
 

@@ -25,6 +25,8 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-24 | `v8.130` | [수치는 «세는 법» 을 데리고 다닌다](Changelog/change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md)<!--r331904263766--> | 04b_reference.md §4.3.1<!--r813540782699--> — 「소급하지 않는다」 문단 |
+| 2026-08-24 | `v8.129` | [뒤집힌 결정을 규격이 뒤늦게 따라간다](Changelog/change_log_2026-08-24_v8.129_spec_follows_the_reversal.md)<!--r785008495725--> | 04b_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |
 | 2026-08-24 | `v8.128` | [생성 색인은 열쇠 규칙의 예외가 아니다](Changelog/change_log_2026-08-24_v8.128_generated_index_not_exempt.md)<!--r954434465534--> | 04b_reference.md §4.3.1<!--r813540782699--> · 04a_checks.md §4.6<!--r111260224460--> 검사 `W2` 행 |
 | 2026-08-23 | `v8.127` | [`SKILL.md` 에는 닻을 심지 않는다](Changelog/change_log_2026-08-23_v8.127_skill_md_no_anchor.md)<!--r855686421145--> | 04b_reference.md §4.3.1<!--r813540782699--> |
 | 2026-08-23 | `v8.126` | [모든 항목이 상위를 갖는 것은 아니다](Changelog/change_log_2026-08-23_v8.126_not_every_item_has_a_parent.md)<!--r880098509924--> | 04_format.md §4.2.5<!--r619387331328--> |

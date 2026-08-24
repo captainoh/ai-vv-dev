@@ -91,7 +91,7 @@
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/rule_monitoring/04_relation.md": "675a91de4dab04cfbcc20d49e9c996c6cac76517e9ac23271e89636f5c8ad123",
-    "documents/change_contract.common.yaml": "abcd02552c2d87642e0072b56bfb85aaf6cf563ee666e15245ed15b74bcb0235"
+    "documents/change_contract.common.yaml": "c6d88dffd39a83981df7795177c4d74820066e33de9e1ca844ebe2d022a719b8"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
     "documents/SDD/rule_monitoring_design.md": "3a7a67c45500a9b90d7e7828d13d278e2cce215a6804ff3071a96a83f983c56d"
@@ -105,7 +105,7 @@
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
-    "documents/change_contract.common.yaml": "abcd02552c2d87642e0072b56bfb85aaf6cf563ee666e15245ed15b74bcb0235",
+    "documents/change_contract.common.yaml": "c6d88dffd39a83981df7795177c4d74820066e33de9e1ca844ebe2d022a719b8",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
   "documents/Reference/claude_memory_system.md": {
@@ -156,7 +156,7 @@
   "documents/SDD/rule_monitoring/04_relation.md": {
     "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
     "scripts/check_doc_staleness.py": "5cb639f7c13ed9aaf9f117069096ddec2a66a4e394fa6f9789f95414c51261ea",
-    "documents/change_contract.common.yaml": "abcd02552c2d87642e0072b56bfb85aaf6cf563ee666e15245ed15b74bcb0235"
+    "documents/change_contract.common.yaml": "c6d88dffd39a83981df7795177c4d74820066e33de9e1ca844ebe2d022a719b8"
   },
   "documents/SDD/rule_monitoring/05_thresholds.md": {
     "scripts/check_docs.py": "52ab98b335d08a288f61b7172604247dadd88ff1229e14a599647334fa94eb62"

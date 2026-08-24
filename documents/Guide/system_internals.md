@@ -737,21 +737,14 @@ copy 로는 셋을 못 한다: 링크가 깨지고, 사라진 항목이 남고, 
 scan(root)          ANCHOR_DIRS = documents/ · profiles/
   └─ 닻   [별명]<!--tNNNNNNNNNNNN-->     ← 정의처. 12자리 이상
   └─ 참조 [별명]<!--rNNNNNNNNNNNN-->     ← 가리키는 자리
-scan_ids(root)      추적 ID 의 «정의처» — 계열마다 모양이 다르다
-  └─ ID_PATTERNS 여섯: 표 행 · 제목 · 절 제목 괄호 · frontmatter · H1 · 원칙 항목
-  └─ _is_home(계열, 경로)   «집» 밖의 같은 표기는 인용이다
 build(...)          → Tag.md   | 별명 | 번호 | 파일 | 절 | 참조 수 |
 sync_refs(root)     SYNC_DIRS = documents/ · skills/ · profiles/ · directives/
   └─ 숨은 번호로 조회해 «절 번호와 이름» 을 지금 실물에 맞춘다
 ```
 
-**「닻 우선」이 판정 순서다** — 닻이 있으면 선언 모양(`ID_PATTERNS`)으로 다시 담지 않는다.
-`ID_PATTERNS` 는 **아직 닻이 없는 ID 를 찾는 보조**로 남는다.
-
-##### 계열의 «집» 이 없으면 rglob 순서가 정의처를 정한다
-
-`_is_home()` 이 없으면 `Implementation/` 이 `SyRS/` 보다 먼저 읽혀
-**이행표의 한 줄이 요구의 정의처로 둔갑한다**(실측 **15건**).
+**닻이 «유일한» 입력이다** — 추적 ID 의 정의처를 선언 모양으로 찾던 경로는
+[ADR-DS-0020](../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->
+이 2026-08-20 에 걷어냈다. 도구 출력의 `ID 0` 이 그 자리다 — **「없다」가 아니라 「안 훑는다」**다.
 
 ##### 제외가 다섯이다 — 하나라도 빠지면 남의 문서가 오염된다
 

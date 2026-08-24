@@ -15,7 +15,7 @@ source: [scripts/check_change_contract.py, documents/change_contract.common.yaml
 | **명령어 사용법 정본** | `skills/change-contract/SKILL.md` — **여기서 반복하지 않는다**(SSOT) |
 | **왜 이렇게 만들었나** | [ADR-0001](../Decisions/0001_change_contract_design.md)<!--r664921806324--> **[박제]** |
 | **성격** | **경보이지 차단이 아니다.** 오탐이 나므로 무시할 수 있어야 한다 |
-| **구현물** | `skills/change-contract/` (`SKILL.md` · `scripts/check_change_contract.py` · `templates/change_contract.yaml`) |
+| **구현물** | 엔진 `scripts/check_change_contract.py`(저장소 루트) · skill `skills/change-contract/`(`SKILL.md` · `templates/`) |
 
 ---
 
@@ -23,17 +23,22 @@ source: [scripts/check_change_contract.py, documents/change_contract.common.yaml
 
 ```text
 설치(프로젝트당 1회)
-  1. scripts/check_change_contract.py     <- 스킬의 scripts/ 에서 복사
-  2. documents/change_contract.yaml       <- templates/ 를 복사(빈 상태로 시작)
-  3. CLAUDE.md 에 "코드 수정 후 실행" 편입
+  엔진은 «설치하지 않는다» — check_docs.py 와 같이 하나를 공유한다 (2026-07-31 전환)
+  1. (선택) documents/change_contract.yaml   <- templates/ 를 복사(빈 상태로 시작)
+                                                공통 규칙으로 충분하면 만들지 않는다
+  2. CLAUDE.md 에 "코드 수정 후 실행" 편입
 
-사용
-  python scripts/check_change_contract.py              # 커밋 안 한 변경
-  python scripts/check_change_contract.py --base main  # 브랜치 전체
-  python scripts/check_change_contract.py --all        # 규칙 전체(가드 없는 항목 = 자동화 후보)
+사용  — 절차 정본은 skills/change-contract/SKILL.md 다. 여기서 되풀이하지 않는다
+  python <ai_agent_skills>/scripts/check_change_contract.py --root .          # 커밋 안 한 변경
+  python <ai_agent_skills>/scripts/check_change_contract.py --root . --all    # 규칙 전체
 ```
 
 **종료 코드 1 = 확인할 항목 있음. 렌더·빌드를 막지 않는다.**
+
+> **엔진을 프로젝트마다 복사하던 모델은 2026-07-31 에 버렸다** — 사본은 반드시 갈라지고,
+> 규칙이 공통인데 그릇만 프로젝트별인 것이 앞뒤가 맞지 않았다.
+> **이 문서는 그 뒤로도 옛 흐름을 적고 있었다**(2026-08-24 정정) — 가리키던
+> `skills/change-contract/scripts/` 는 **없는 경로**였다.
 
 ---
 
@@ -179,25 +184,27 @@ $ python scripts/check_change_contract.py --all
 
 ---
 
-## 4. 이식 구조
+## 4. 이식 구조 — 사본을 두지 않는다
 
 ```text
-원본(SSOT)  ai_agent_skills/skills/change-contract/scripts/check_change_contract.py
-사본        <project>/scripts/check_change_contract.py     <- 바이트 동일
-규칙        <project>/documents/change_contract.yaml       <- 프로젝트마다 다름
+엔진   ai_agent_skills/scripts/check_change_contract.py   <- 하나뿐. 모두가 이것을 부른다
+공통   ai_agent_skills/documents/change_contract.common.yaml
+고유   <project>/documents/change_contract.yaml           <- 선택. 없어도 된다
 ```
 
 엔진에는 프로젝트 지식이 없다. 경로만 `--root`·`--contract` 로 맞춘다.
 의존성은 **PyYAML + 표준 라이브러리 + git** 뿐이다.
 
-### 드리프트 방지 두 겹
+### 드리프트 방지 — 사본을 없애는 쪽으로 갔다
 
-스킬로 옮기면 **원본 1개 + 사본 N개** 구조가 생긴다 — 이 저장소가 늘 경계하는 드리프트 구조 그 자체다.
+**종전에는 「원본 1개 + 사본 N개」였다** — 사본 상단에 *"여기서 고치지 말라"* 를 적고
+바이트 동일을 시험으로 고정했다. **두 겹을 쌓아 막던 구조다.**
 
-1. 사본 상단에 **"여기서 고치지 말고 원본을 고쳐라"** 를 명시
-2. 도입한 프로젝트가 **바이트 동일을 검사하는 테스트**를 둔다(원본이 없는 장치에서는 skip)
+**2026-07-31 에 그 구조 자체를 버렸다.** 사본은 반드시 갈라지고,
+규칙이 공통인데 그릇만 프로젝트별인 것이 앞뒤가 맞지 않았다.
+`check_docs.py` 와 같이 **하나를 공유**한다 — 막을 드리프트가 애초에 없다.
 
-엔진에 프로젝트 이름이 새어 들어가지 않는지도 테스트로 고정한다.
+엔진에 프로젝트 이름이 새어 들어가지 않는지는 **여전히 시험이 고정한다.**
 
 ```python
 for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):

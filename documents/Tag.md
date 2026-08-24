@@ -973,6 +973,7 @@ tag: t299259570106
 | walkthrough | `682681900397` |  |  | [walkthrough.md](Works/tag_identifiers/walkthrough.md) | (파일) | 6 |
 | walkthrough | `688802114715` |  |  | [walkthrough.md](Works/ocd_answer_readability/walkthrough.md) | (파일) | 5 |
 | walkthrough | `691303279120` |  |  | [walkthrough.md](Works/generated_index_exemption/walkthrough.md) | (파일) | 3 |
+| walkthrough | `696565473600` |  |  | [walkthrough.md](Works/chain_surface_check/walkthrough.md) | (파일) | 2 |
 | walkthrough | `697885119610` |  |  | [walkthrough.md](Works/changelog_generator_generalize/walkthrough.md) | (파일) | 2 |
 | walkthrough | `712809825131` |  |  | [walkthrough.md](Works/tag_path_rule/walkthrough.md) | (파일) | 6 |
 | walkthrough | `720299963524` |  |  | [walkthrough.md](Works/workspace_profile_portability/walkthrough.md) | (파일) | 6 |
@@ -1042,6 +1043,7 @@ tag: t299259570106
 | work_plan | `228296536842` |  |  | [work_plan.md](Works/stale_banner_scope/work_plan.md) | (파일) | 7 |
 | work_plan | `229491535179` |  |  | [work_plan.md](Works/completed_per_entry/work_plan.md) | (파일) | 9 |
 | work_plan | `236752886833` |  |  | [work_plan.md](Works/project_task_queue_hygiene/work_plan.md) | (파일) | 3 |
+| work_plan | `238873886194` |  |  | [work_plan.md](Works/chain_surface_check/work_plan.md) | (파일) | 2 |
 | work_plan | `241788233187` |  |  | [work_plan.md](Works/tag_skip_marking/work_plan.md) | (파일) | 3 |
 | work_plan | `261064129284` |  |  | [work_plan.md](Works/type_status_enforcement/work_plan.md) | (파일) | 8 |
 | work_plan | `266458547918` |  |  | [work_plan.md](Works/register_antigravity_skill/work_plan.md) | (파일) | 0 |
@@ -1193,6 +1195,7 @@ tag: t299259570106
 | work_task | `374247090265` |  |  | [work_task.md](Works/anchor_check/work_task.md) | (파일) | 1 |
 | work_task | `379386055794` |  |  | [work_task.md](Works/guide_system_internals/work_task.md) | (파일) | 1 |
 | work_task | `382859982840` |  |  | [work_task.md](Works/sdd_decomposition/work_task.md) | (파일) | 2 |
+| work_task | `391312922518` |  |  | [work_task.md](Works/chain_surface_check/work_task.md) | (파일) | 4 |
 | work_task | `393654050285` |  |  | [work_task.md](Works/foldered_doc_spec/work_task.md) | (파일) | 1 |
 | work_task | `396258184707` |  |  | [work_task.md](Works/project_task_changelog_split/work_task.md) | (파일) | 3 |
 | work_task | `425529864657` |  |  | [work_task.md](Works/stale_banner_scope/work_task.md) | (파일) | 0 |

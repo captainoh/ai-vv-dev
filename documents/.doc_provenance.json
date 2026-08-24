@@ -194,6 +194,14 @@
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b"
   },
+  "documents/Works/chain_surface_check/work_plan.md": {
+    "documents/Project_Task.md": "3a9639a08e0fc1ad3a662dbb3bb410a037c3700dc3cfd9e34312b1836ea74556",
+    "documents/SyRS/SyRS.md": "35ce64eb8b030e94b697192019631c3ad2a2c6fe123d7d2215afbaf3de439021",
+    "documents/documentation_system/03b_non_chain.md": "3d3bb6f9f923b4a85d49afae23ef40edf65c0c42b5c367734fbabecdb98c4bdc",
+    "skills/doc-sdd/SKILL.md": "b5277e63c640588814f983beaae8436f3be3034c21b4b3a8e557c7d1a110e040",
+    "skills/doc-syrs/SKILL.md": "513509d5d9e46271ddd69173f793b5c94c973ce8f5b2ab1727b1b1913e62a487",
+    "skills/doc-ocd/SKILL.md": "620c21921a08f77db1ccc98f7ddff208545395260d50b8a1e8b6485a2b880881"
+  },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "0ef27ae26ef6ba0ab6e0fe643bb9f76f7f373cdb360a27db9bb840492bad4f81",
     "documents/documentation_system/03a_chain.md": "da31b51ee7817e83bfa06cf83d5e6e657166f0e9a0e3d654a2defc1c192e844c",

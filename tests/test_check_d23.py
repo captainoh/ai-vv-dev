@@ -46,7 +46,7 @@ def _codes(tmp: Path, adr: str) -> list:
     (docs / "Decisions").mkdir(parents=True, exist_ok=True)
     (docs / "Project_Task.md").write_bytes(TASK.encode("utf-8"))
     (docs / "Decisions" / "0020_x.md").write_bytes(adr.encode("utf-8"))
-    return C.check_adr_closed_queue(tmp, docs)
+    return C.check_closed_queue_rows(tmp, docs)
 
 
 HEAD = "---\ntype: decision\nupdated: 2026-08-23\nstatus: accepted\n---\n\n"
@@ -79,3 +79,48 @@ def test_verdict_below_the_head_window_is_silent(tmp_path: Path) -> None:
 def test_fenced_example_is_ignored(tmp_path: Path) -> None:
     adr = HEAD + "# 0023 — 예시\n\n```markdown\n| **결정** | 예정 98 을 기각한다 |\n```\n"
     assert _codes(tmp_path, adr) == []
+
+
+# ── 근거 둘째 — 닫힌 작업 계획서가 부른 번호 (2026-08-25) ────────────────
+PLAN = """---
+type: work_plan
+updated: 2026-08-25
+status: {status}
+---
+
+# 무엇을 한다
+
+| 항목 | 내용 |
+|------|------|
+| **대기열** | {cell} |
+"""
+
+
+def _plan(tmp: Path, cell: str, status: str = "closed") -> list:
+    docs = tmp / "documents"
+    (docs / "Works" / "x").mkdir(parents=True, exist_ok=True)
+    (docs / "Project_Task.md").write_bytes(TASK.encode("utf-8"))
+    (docs / "Works" / "x" / "work_plan.md").write_bytes(
+        PLAN.format(status=status, cell=cell).encode("utf-8"))
+    return C.check_closed_queue_rows(tmp, docs)
+
+
+def test_closed_plan_leaves_the_row_behind(tmp_path: Path) -> None:
+    """🔴 심은 결함 — 실물이 0건이라 이 시험이 «잡는다» 를 보이는 유일한 자리다."""
+    out = _plan(tmp_path, "`예정 98` — 새 번호를 내지 않는다")
+    assert len(out) == 1 and out[0].code == "D23", out
+    assert "98" in out[0].message
+
+
+def test_open_plan_is_silent(tmp_path: Path) -> None:
+    """아직 닫히지 않았으면 그 항목은 살아 있는 것이 맞다."""
+    assert _plan(tmp_path, "`예정 98` — 새 번호를 내지 않는다", status="draft") == []
+
+
+def test_partial_work_is_silent(tmp_path: Path) -> None:
+    """한 항목이 여러 작업으로 나뉘면 계획서가 «먼저» 닫힌다 — 실물 1건."""
+    assert _plan(tmp_path, "`예정 98` 의 **선행 실측** — 새 번호를 내지 않는다") == []
+
+
+def test_plan_without_a_queue_row_is_silent(tmp_path: Path) -> None:
+    assert _plan(tmp_path, "없다 — 사용자 지시(2026-08-25)") == []

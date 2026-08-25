@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-25 | `v8.140` | [판정의 근거를 둘로 넓혔다](Changelog/change_log_2026-08-25_v8.140_verdict_has_two_sources.md)<!--r257161105345--> | 03b_non_chain.md §3.13.1 — `v8.138` 소절의 검사 문단 · `검사 D23` |
 | 2026-08-25 | `v8.139` | [차단 요소 칸은 세 값으로 시작한다](Changelog/change_log_2026-08-25_v8.139_block_cell_has_three_values.md)<!--r905865548217--> | 03b_non_chain.md §3.13.1 — 소절 신설 · `검사 W8` 확장 |
 | 2026-08-25 | `v8.138` | [판정이 나면 §2 의 줄을 지운다](Changelog/change_log_2026-08-25_v8.138_delete_the_queue_row_after_a_verdict.md)<!--r446670312265--> | 03b_non_chain.md §3.13.1 — 소절 신설 · **`검사 D23`** |
 | 2026-08-25 | `v8.137` | [자리표시는 `nnnn` 으로 적는다](Changelog/change_log_2026-08-25_v8.137_placeholder_is_nnnn.md)<!--r933592405102--> | 03a_chain.md §3.3 — 소절 신설 · 갱신형 16곳 치환 |

@@ -3070,14 +3070,27 @@ def check_record_row_keys(doc: Doc, root: Path,
 #      실측(2026-08-25): 기각형 ADR 다섯 중 «하나» 가 §2 에 남아 있었다(오탐 0).
 #   🔴 대리 지표다 — «기각형 낱말» 로 판정하므로 ADR 이 다른 말로 닫으면 조용하다.
 #      낱말을 넓히면 「경위: 예정 98 에서 왔다」 같은 줄까지 삼킨다.
+QUEUE_CELL = re.compile(r"^\|\s*\*{0,2}대기열\*{0,2}\s*\|")
+PARTIAL = re.compile(r"(선행|부분|일부)")
 ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는다|만들지 않는다)")
 ADR_HEAD_LINES = 30
 
 
-def check_adr_closed_queue(root: Path, docs_dir: Path) -> list[Finding]:
-    """D23 ADR 이 «닫았다» 고 적은 예정 번호가 §2 에 살아 있다.
+def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
+    """D23 판정이 난 예정 번호가 §2 에 살아 있다 — 근거 둘 (체계 §3.13.1).
 
     §2 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다(체계 §5.2).
+
+    | 근거 | 무엇을 읽나 |
+    |---|---|
+    | **기각** | ADR 머리 30줄의 「예정 N」 + 기각형 낱말 |
+    | **이행 완료** | `Works/*/work_plan.md` 의 「대기열」 행 + `status: closed` |
+
+    🔴 규격은 처음부터 둘을 적었는데(체계 `v8.138`) 검사가 한쪽만 보았다 —
+       만든 다음 항목에서 바로 물렸다(예정 88 · 2026-08-25).
+    🔴 «부분» 은 건너뛴다 — 한 항목이 여러 작업으로 나뉘면 계획서가 «먼저» 닫힌다.
+       실물 1건: `chain_surface_check` 의 대기열 행이 「예정 91 의 «선행 실측»」이다.
+       **대리 지표다** — 다른 말로 적으면 그 자리에서 운다.
     """
     task = docs_dir / "Project_Task.md"
     if not task.is_file():
@@ -3118,6 +3131,27 @@ def check_adr_closed_queue(root: Path, docs_dir: Path) -> list[Finding]:
                 "D23", rel, rows.get(n, 1),
                 f"ADR 이 닫은 항목이 §2 에 남았다 — 예정 {n} ({adr.name})",
                 "그 줄을 지운다 — 판정은 그 ADR 과 §3 완료 항목이 갖는다 (체계 §5.2)"))
+    # 🔴 근거 둘째 — 닫힌 작업 계획서가 부른 번호 (2026-08-25).
+    #    `feature_plan` 은 대상이 아니다 — 「대기열」 행이 0건이고 Feature 는 닫히지 않는다.
+    for plan in sorted((docs_dir / "Works").glob("*/work_plan.md")):
+        d = load(plan, root)
+        if "closed" not in (d.frontmatter.get("status") or ""):
+            continue
+        for j, line in enumerate(d.lines[:30]):
+            if d.in_fence[j] or not QUEUE_CELL.match(line.strip()):
+                continue
+            cell = line.strip().strip("|").split("|")[1]
+            if PARTIAL.search(cell):
+                break                      # 한 항목의 «일부» 다 — 그 번호는 살아 있어야 한다
+            for n in QUEUE_REF.findall(cell):
+                if n not in live or n in seen:
+                    continue
+                seen.add(n)
+                out.append(Finding(
+                    "D23", rel, rows.get(n, 1),
+                    f"닫힌 작업이 남긴 항목이 §2 에 있다 — 예정 {n} ({plan.parent.name})",
+                    "그 줄을 지운다 — 판정은 §3 완료 항목이 갖는다 (체계 §5.2)"))
+            break
     return out
 
 
@@ -3438,7 +3472,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_design_ids(root, docs_dir)
     findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
-    findings += check_adr_closed_queue(root, docs_dir)
+    findings += check_closed_queue_rows(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)

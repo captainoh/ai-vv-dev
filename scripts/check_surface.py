@@ -32,20 +32,40 @@ from surface_candidates import candidates, live_lines  # noqa: E402
 
 STATE = "documents/.surface_state.json"
 LAYER_DIR = {"OCD": "OCD", "SyRS": "SyRS", "SDD": "SDD"}
+
+# 🔴 층은 «경로» 가 정하고 `type` 은 «제외» 를 정한다 (`SDD` §3.11.1).
+#    같은 폴더에 사슬이 아닌 것이 온다 — 변경이력·용어집·지도가 그렇다.
+#    변경이력의 날짜는 «그때의 사실» 이라 시점 서술이 아니다.
+EXCLUDE_TYPE = frozenset({
+    "changelog", "changelog_index", "changelog_entry",
+    "glossary", "moc", "template", "stub", "decision", "analysis",
+})
+TYPE_LINE = re.compile(r"^type:\s*(\S+)", re.M)
 THIS_FILE = re.compile(r"^\|\s*\**이 파일\**\s*\|(.+?)\|\s*$")
 ENTRY = re.compile(r"^\|\s*\**진입점\**\s*\|.*?\]\(([^)]+)\)")
 
 
 # ── 층·문서 판정 (`SDD` §3.11.1) ─────────────────────────────────
-def resolve_layer(rel: str) -> str | None:
-    """층은 «경로» 가 정한다 — `type` 은 문서 종류이지 층이 아니다."""
+def doc_type(root: Path, rel: str) -> str:
+    p = root / rel
+    if not p.exists():
+        return ""
+    head = "".join(p.read_text(encoding="utf-8", errors="replace").splitlines(True)[:8])
+    m = TYPE_LINE.search(head)
+    return m.group(1) if m else ""
+
+
+def resolve_layer(rel: str, root: Path | None = None) -> str | None:
+    """층은 «경로» 가 정하고 `type` 이 «제외» 를 정한다 (`SDD` §3.11.1)."""
     parts = Path(rel).as_posix().split("/")
     if len(parts) < 2 or parts[0] != "documents":
         return None
-    for layer, folder in LAYER_DIR.items():
-        if parts[1] == folder:
-            return layer
-    return None
+    layer = next((k for k, v in LAYER_DIR.items() if parts[1] == v), None)
+    if layer is None:
+        return None
+    if root is not None and doc_type(root, rel) in EXCLUDE_TYPE:
+        return None                # 사슬 폴더 안이지만 사슬 문서가 아니다
+    return layer
 
 
 def resolve_document(root: Path, rel: str) -> str:
@@ -86,6 +106,19 @@ def _key(line: str) -> str:
     return hashlib.sha1(_norm(line).encode("utf-8")).hexdigest()[:12]
 
 
+def item_digest(root: Path, layer: str) -> str:
+    """물어볼 «항목 집합» 의 지문.
+
+    🔴 이것이 바뀌면 그 문서는 «전부 새것» 이다 — 규칙이 늘었는데
+       문서가 안 바뀌었다고 안 물으면, 기존 문서 전부가 그 항목으로 미검토가 된다.
+       사람이 기억할 일로 두지 않는다.
+    """
+    from gen_surface_prompt import surface_items, LAYER_SKILL
+    items = surface_items(root / "skills" / LAYER_SKILL[layer] / "SKILL.md")
+    raw = "|".join(f"{i}:{s}:{t}" for i, s, t in sorted(items))
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
 def load_state(root: Path) -> dict:
     p = root / STATE
     if not p.exists():
@@ -102,16 +135,29 @@ def save_state(root: Path, state: dict) -> None:
         encoding="utf-8")
 
 
-def new_lines(root: Path, rel: str, state: dict) -> list[tuple[int, str]]:
-    """지난번에 안 본 «내용» 줄만. 빈 줄은 세지 않는다."""
+def _entry(state: dict, rel: str) -> dict:
+    """옛 형태(줄 목록)도 받는다 — 그때는 지문이 없으니 전부 새것이 된다."""
+    v = state.get(rel)
+    if isinstance(v, list):
+        return {"digest": "", "lines": v}
+    return v or {"digest": "", "lines": []}
+
+
+def new_lines(root: Path, rel: str, state: dict, digest: str = "") -> list[tuple[int, str]]:
+    """지난번에 안 본 «내용» 줄만. 빈 줄은 세지 않는다.
+
+    🔴 항목 집합이 바뀌었으면 «전부» 새것이다 — 같은 줄도 다른 물음을 아직 안 받았다.
+    """
     text = (root / rel).read_text(encoding="utf-8", errors="replace")
-    seen = set(state.get(rel, []))
+    e = _entry(state, rel)
+    seen = set() if (digest and e["digest"] != digest) else set(e["lines"])
     return [(n, l) for n, l in live_lines(text) if _norm(l) and _key(l) not in seen]
 
 
-def mark_seen(root: Path, rel: str, state: dict) -> None:
+def mark_seen(root: Path, rel: str, state: dict, digest: str = "") -> None:
     text = (root / rel).read_text(encoding="utf-8", errors="replace")
-    state[rel] = sorted({_key(l) for _, l in live_lines(text) if _norm(l)})
+    state[rel] = {"digest": digest,
+                  "lines": sorted({_key(l) for _, l in live_lines(text) if _norm(l)})}
 
 
 # ── 대조 (`SDD` §3.11 · `ADR-0021` §2.1) ─────────────────────────
@@ -159,44 +205,54 @@ def run_external(cmd: list[str], prompt: str, timeout: int) -> tuple[bool, str]:
     return True, r.stdout
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--root", required=True, type=Path)
-    ap.add_argument("--file", required=True, help="바뀐 파일 (저장소 상대경로)")
-    ap.add_argument("--cmd", help="검토자 명령. 없으면 «건너뛴다»")
-    ap.add_argument("--timeout", type=int, default=180)
-    ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
-    a = ap.parse_args()
+CHAIN_DIRS = ("documents/OCD", "documents/SyRS", "documents/SDD")
 
-    root = a.root.resolve()
-    layer = resolve_layer(a.file)
+
+def chain_docs(root: Path) -> list[str]:
+    """사슬 문서 전수. 층이 판정되는 `.md` 만."""
+    out = []
+    for d in CHAIN_DIRS:
+        base = root / d
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*.md")):
+            rel = p.relative_to(root).as_posix()
+            if resolve_layer(rel, root):
+                out.append(rel)
+    return out
+
+
+def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool) -> int:
+    layer = resolve_layer(rel, root)
     if not layer:
-        print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({a.file})")
+        print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
         return 0
 
-    doc = resolve_document(root, a.file)
+    doc = resolve_document(root, rel)
     state = load_state(root)
-    fresh = new_lines(root, a.file, state)
+    digest = item_digest(root, layer)
+    fresh = new_lines(root, rel, state, digest)
     if not fresh:
-        print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({a.file})")
+        print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})")
         return 0
 
-    coord = section_coord(root, a.file)
+    coord = section_coord(root, rel)
     prompt = build_prompt(root, layer, doc)
     if coord:
-        prompt += f"\n\n## 이번에 바뀐 자리\n\n{coord} — 줄 {[n for n, _ in fresh][:20]}\n"
+        spot = [n for n, _ in fresh][:20]
+        prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{coord} — 줄 {spot}\n"
 
-    if a.dry_run:
+    if dry:
         print(prompt)
         return 0
-    if not a.cmd:
+    if not cmd:
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
-        print(f"[표면] 검토자가 설정되지 않았다 — {a.file} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         return 0
 
-    ok, out = run_external(a.cmd.split(), prompt, a.timeout)
+    ok, out = run_external(cmd.split(), prompt, timeout)
     if not ok:
-        print(f"[표면] {out} — {a.file} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -205,10 +261,39 @@ def main() -> int:
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
     for item, grade, why in bad + yes:
         print(f"  [{grade}] {item} — {why}")
-    mark_seen(root, a.file, state)
+    mark_seen(root, rel, state, digest)
     save_state(root, state)
-    print(f"[표면] {a.file} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
+    print(f"[표면] {rel} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
     return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--root", required=True, type=Path)
+    ap.add_argument("--file", help="바뀐 파일 (저장소 상대경로)")
+    ap.add_argument("--all", action="store_true",
+                    help="사슬 문서 «전수». 🔴 문서마다 수십 초가 든다")
+    ap.add_argument("--cmd", help="검토자 명령. 없으면 «건너뛴다»")
+    ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
+    a = ap.parse_args()
+    root = a.root.resolve()
+
+    if a.all:
+        # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라
+        #    매번 도는 자리에 두면 아무도 안 돌린다(체계 §6).
+        #    규칙이 늘었을 때·새 기계에서 처음일 때 «사람이» 부른다.
+        docs = chain_docs(root)
+        print(f"[표면] 전수 — 사슬 문서 {len(docs)}건")
+        rc = 0
+        for rel in docs:
+            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run)
+        return rc
+
+    if not a.file:
+        print("--file 또는 --all 이 필요하다")
+        return 2
+    return run_one(root, a.file, a.cmd, a.timeout, a.dry_run)
 
 
 if __name__ == "__main__":

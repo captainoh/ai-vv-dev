@@ -42,13 +42,20 @@ def find_root(start: Path) -> Path | None:
 
 
 def load_config(root: Path) -> dict:
+    """🔴 깨진 설정을 «없음» 과 같게 다루지 않는다 (2026-08-25).
+
+    삼키면 사용자는 «켰다» 고 믿는데 장치는 안 돈다 — 이 장치가 막으려는
+    바로 그 «조용한 실패» 다. Windows 경로의 역슬래시가 잘못된 escape 가 되어
+    실제로 그 경로를 지나갔다.
+    """
     p = root / CONFIG
     if not p.exists():
         return {}
     try:
         return json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {}
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{CONFIG} 를 읽지 못했다 — {e}. "
+                         "Windows 경로는 «정슬래시» 로 적거나 역슬래시를 두 번 쓴다") from e
 
 
 def changed_chain_docs(root: Path) -> list[str]:
@@ -76,7 +83,11 @@ def main() -> int:
     root = find_root(Path.cwd())
     if root is None:
         return 0
-    cfg = load_config(root)
+    try:
+        cfg = load_config(root)
+    except ValueError as e:
+        print(f"[표면] {e}", file=sys.stderr)
+        return 2                  # 깨진 설정은 «없음» 이 아니다 — 알린다
     docs = changed_chain_docs(root)
     if not docs:
         return 0                  # 사슬을 안 고쳤다 — 조용한 것이 맞다

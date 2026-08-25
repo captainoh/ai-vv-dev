@@ -23,8 +23,8 @@ from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
-from check_surface import (mark_seen, new_lines, resolve_document, resolve_layer,
-                           section_coord, verify)
+from check_surface import (chain_docs, item_digest, mark_seen, new_lines,
+                           resolve_document, resolve_layer, section_coord, verify)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -40,6 +40,20 @@ class TestResolve(unittest.TestCase):
         self.assertIsNone(resolve_layer("documents/Works/x/work_task.md"))
         self.assertIsNone(resolve_layer("documents/documentation_system/04_format.md"))
         self.assertIsNone(resolve_layer("scripts/check_docs.py"))
+
+    def test_type_excludes_inside_chain_folder(self):
+        """🔴 사슬 폴더 «안» 이라도 변경이력·용어집은 사슬 문서가 아니다.
+
+        층은 경로가 정하고 `type` 이 제외를 정한다(SDD §3.11.1).
+        변경이력의 날짜는 «그때의 사실» 이라 시점 서술로 물으면 전량 오탐이다.
+        """
+        self.assertIsNone(resolve_layer("documents/SyRS/CHANGELOG.md", ROOT))
+        self.assertEqual(resolve_layer("documents/SyRS/SyRS.md", ROOT), "SyRS")
+
+    def test_chain_docs_excludes_changelog(self):
+        docs = chain_docs(ROOT)
+        self.assertTrue(docs)
+        self.assertFalse([d for d in docs if d.endswith("CHANGELOG.md")])
 
     def test_folder_piece_resolves_to_entry(self):
         rel = "documents/SDD/rule_monitoring/02_overview.md"
@@ -58,14 +72,30 @@ class TestResolve(unittest.TestCase):
 class TestIncremental(unittest.TestCase):
     def setUp(self):
         self.rel = "documents/OCD/OCD.md"
+        self.digest = item_digest(ROOT, "OCD")
 
     def test_everything_new_when_state_empty(self):
         self.assertTrue(new_lines(ROOT, self.rel, {}))
 
     def test_nothing_new_after_marking(self):
         state: dict = {}
-        mark_seen(ROOT, self.rel, state)
-        self.assertEqual(new_lines(ROOT, self.rel, state), [])
+        mark_seen(ROOT, self.rel, state, self.digest)
+        self.assertEqual(new_lines(ROOT, self.rel, state, self.digest), [])
+
+    def test_rule_change_makes_everything_new(self):
+        """🔴 항목이 늘면 안 바뀐 문서도 다시 봐야 한다.
+
+        `Stop` 은 «문서가 바뀔 때» 도는데, 규칙이 늘면 문서는 그대로다.
+        지문이 없으면 기존 문서 전부가 그 항목으로 «미검토» 인 채 남는다.
+        """
+        state: dict = {}
+        mark_seen(ROOT, self.rel, state, self.digest)
+        self.assertTrue(new_lines(ROOT, self.rel, state, "다른-지문"))
+
+    def test_old_state_format_is_accepted(self):
+        """옛 형태(줄 목록)는 지문이 없으니 전부 새것이 된다."""
+        state = {self.rel: ["deadbeef"]}
+        self.assertTrue(new_lines(ROOT, self.rel, state, self.digest))
 
     def test_tag_only_change_is_not_new(self):
         """숨은 번호만 붙은 줄은 «내용» 이 그대로다 — 다시 묻지 않는다."""

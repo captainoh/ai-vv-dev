@@ -23,6 +23,7 @@ tag: t326981465361
 | 2 | [`SKILL.md` 표시와 프롬프트 생성기](feature_task/phase_02_prompt_generator.md)<!--r635959255660--> | 🟢 |
 | 3 | [검사기 본체와 증분](feature_task/phase_03_checker.md)<!--r646860943709--> | 🟢 |
 | 4 | [hook `H10` 과 설정](feature_task/phase_04_hook.md)<!--r298861159047--> | 🟢 |
+| 5 | [규칙 변경 감지와 전수](feature_task/phase_05_scope.md)<!--r861693251293--> | 🟢 |
 
 ## Phase 목록
 

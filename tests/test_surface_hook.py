@@ -23,6 +23,11 @@ import helpers  # noqa: F401 — `hooks/` 를 sys.path 에 넣는다
 import surface_check_notice as H
 
 
+# Windows 경로의 역슬래시 — 잘못된 escape 라 JSON 이 깨진다.
+# 사용자가 실제로 이 형태를 넣었고, 옛 코드가 그것을 «설정 없음» 으로 삼켰다.
+BROKEN = r'{"cmd": "C:\Users\<user>\AppData\Local\agy\bin\agy.exe"}'
+
+
 class TestConfigGate(unittest.TestCase):
     def test_gate_is_cmd_not_a_switch(self):
         """🔴 «켜고 끄는 값» 을 읽지 않는다 — 조건은 `cmd` 하나다."""
@@ -34,13 +39,18 @@ class TestConfigGate(unittest.TestCase):
         root = Path(__file__).resolve().parent.parent
         self.assertIsNone(H.load_config(root / "nonexistent-root-for-test").get("cmd"))
 
-    def test_broken_config_has_no_cmd(self):
+    def test_broken_config_raises(self):
+        """🔴 깨진 설정을 «없음» 과 같게 다루지 않는다 (2026-08-25).
+
+        삼키면 사용자는 «켰다» 고 믿는데 장치는 안 돈다 — 이 장치가 막으려는
+        바로 그 «조용한 실패» 다. 위 `BROKEN` 이 실제로 그 경로를 지나갔다.
+        """
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
-            (p / H.CONFIG).write_text("{not json", encoding="utf-8")
-            self.assertIsNone(H.load_config(p).get("cmd"))
-
+            (p / H.CONFIG).write_text(BROKEN, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                H.load_config(p)
 
 class TestChainFilter(unittest.TestCase):
     """`changed_chain_docs` 가 무엇을 거르나 — 경로 판정을 그대로 쓴다."""

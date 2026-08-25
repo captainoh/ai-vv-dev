@@ -21,6 +21,7 @@ tag: t326981465361
 |--:|---|:--:|
 | 1 | [후보 규칙과 그 결함 둘](feature_task/phase_01_candidates.md)<!--r201767624732--> | 🟢 |
 | 2 | [`SKILL.md` 표시와 프롬프트 생성기](feature_task/phase_02_prompt_generator.md)<!--r635959255660--> | 🟢 |
+| 3 | [검사기 본체와 증분](feature_task/phase_03_checker.md)<!--r646860943709--> | 🟢 |
 
 ## Phase 목록
 

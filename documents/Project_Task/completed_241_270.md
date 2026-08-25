@@ -20,6 +20,7 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 268 | 2026-08-25 | [평문 절 참조를 갱신형 본문까지 쟀다](completed_241_270/entry_2026-08-25_plain_section_key_widening.md)<!--r563186937147--> | — |
 | 267 | 2026-08-25 | [정본 실행기를 실물에 맞췄다](completed_241_270/entry_2026-08-25_test_runner_of_record.md)<!--r865171305765--> | — |
 | 266 | 2026-08-25 | [재는 요구를 «부르게» 했다](completed_241_270/entry_2026-08-25_measured_requirement_declared.md)<!--r990687004895--> | — |
 | 265 | 2026-08-25 | [«가릴 수 없다» 를 기록했다](completed_241_270/entry_2026-08-25_unverifiable_task_record.md)<!--r274986607132--> | — |

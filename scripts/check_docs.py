@@ -3049,6 +3049,76 @@ def check_record_row_keys(doc: Doc, root: Path,
                 break
     return out
 
+SEC_ANCHOR = re.compile(r"<!--t\d{12,}-->")
+
+
+def _section_anchored(lab: str, num: str, tgts: dict, path: Path) -> bool:
+    """그 절의 «제목» 이 닻을 갖는가 — 붙일 열쇠가 실재하나 (체계 §4.3.1).
+
+    🔴 「없으면 조용하다」가 `검사 D22` 의 뼈대다 — `D16` 이 죽은 번호에
+       침묵하는 것과 같은 규율이다. 고칠 수 없는 것을 요구하면 경보 피로가 된다.
+    """
+    if lab == "이 문서":
+        return False                      # 자기 절 참조는 대상이 아니다
+    if lab == "체계":
+        parts, t = num.split("."), None
+        for k in range(len(parts), 0, -1):
+            t = tgts["체계"].get(".".join(parts[:k]))
+            if t:
+                break
+    else:
+        t = tgts.get(lab)
+    if not t:
+        return False
+    f = Path(t)
+    if not f.is_file():
+        return False
+    lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+    mask = fence_mask(lines)
+    for i, line in enumerate(lines):
+        if mask[i]:
+            continue
+        m = HEADING_NUM.match(line)
+        if m and m.group(1) == num and SEC_ANCHOR.search(line):
+            return True
+    return False
+
+
+def check_body_section_keys(doc: Doc, root: Path,
+                            docs: str = "documents") -> list[Finding]:
+    """D22 갱신형 본문의 평문 절 참조에 열쇠가 없다 (체계 §4.3.1 · 예정 99).
+
+    `D16` 과 «근거» 가 다르다 — 저쪽은 기록 행이라 번호를 고칠 수 «없어» 다리를 남기고,
+    이쪽은 고칠 수 있지만 `--sync-refs` 의 자동 유지 «밖» 에 남는 것이 문제다.
+    그래서 기준선을 나눈다 — 섞으면 어느 쪽이 늘었는지 못 가른다.
+
+    🔴 조용해야 하는 자리가 셋이다 — 닻이 없는 절 · 자기 절 참조 · 생성물.
+    """
+    if doc.lifecycle != UPDATE:
+        return []                         # 박제·누적은 「손댈 때 함께」(체계 §5.4)
+    if (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
+        return []                         # 손으로 고치는 자리가 아니다
+    tgts = _ref_targets(str(root), docs)
+    out: list[Finding] = []
+    for i, line in _live_lines(doc):
+        if TAG_HIDDEN.search(line):
+            continue                      # 이미 열쇠가 있다
+        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+        for mt in REF_SEC.finditer(text):
+            lab, num = mt.group(1), mt.group(2)
+            if _section_live(lab, num, tgts, doc.path) is not True:
+                continue
+            if not _section_anchored(lab, num, tgts, doc.path):
+                continue                  # 붙일 닻이 없다 — 조용하다
+            out.append(Finding(
+                "D22", doc.rel, i,
+                f"본문의 절 참조에 열쇠가 없다: {lab} §{num}",
+                "평문 뒤에 `<!--r번호-->` 를 붙인다 — `--sync-refs` 가 이름·번호를 "
+                "맞춰 준다 (체계 §4.3.1)"))
+            break
+    return out
+
+
 MARKER = re.compile("Tag" + chr(92) + "[r(" + chr(92) + "d{12,})" + chr(92) + "]")   # 대괄호는 «글자» 다
 MARKER_DEF = re.compile(MARKER.pattern + ".{0,6}=")   # 볼드 표시를 사이에 둘 수 있다
 
@@ -3284,6 +3354,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
+        findings += check_body_section_keys(doc, root, docs)
         findings += check_circle_emphasis(doc)
         findings += check_markers(doc, anchors)
     findings += check_closed_issues(root, docs_dir)
@@ -3306,7 +3377,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3338,6 +3409,7 @@ CODE_DESC = {
     "D14": "본문이 쓴 판 번호에 변경로그가 없다",
     "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
     "D16": "기록 행의 절 참조에 열쇠가 없다",
+    "D22": "본문의 절 참조에 열쇠가 없다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

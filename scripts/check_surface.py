@@ -130,9 +130,9 @@ def load_state(root: Path) -> dict:
 
 
 def save_state(root: Path, state: dict) -> None:
-    (root / STATE).write_text(
-        json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
-        encoding="utf-8")
+    (root / STATE).write_bytes(
+        (json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        .encode("utf-8"))
 
 
 def _entry(state: dict, rel: str) -> dict:

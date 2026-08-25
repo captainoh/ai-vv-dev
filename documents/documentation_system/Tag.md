@@ -135,6 +135,7 @@ tag: t185390181258
 | DD-RM-13 | `352846170933` |  | 수동 | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 4 |
 | DD-RM-14 | `566646774720` |  |  | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2.4 상태 검사기 — 코드별 «판정 절차» (DD-RM-1… | 7 |
 | DD-RM-15 | `376157824924` |  |  | [03c_hook_code.md](../SDD/rule_monitoring/03c_hook_code.md) | 3.10 hook `H9` — Stop 에서 «저장소 단위»… | 0 |
+| DD-RM-19 | `847302615594` |  |  | [10_tag_integrity.md](../SDD/rule_monitoring/10_tag_integrity.md) | 13.2 판정 아홉 — 무엇을 재나 — 이행 (DD-RM-1… | 1 |
 | DD-TM-01 | `504749541962` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 10 |
 | DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 8 |
 | DD-TM-03 | `471504244070` |  | 수동 | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 4 |
@@ -172,7 +173,7 @@ tag: t185390181258
 | IT-24 | `713092845128` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-25 | `640117352903` |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-26 | `471029358614` |  |  | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
-| IT-27 | `788351408966` |  |  | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-27 | `788351408966` |  |  | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | Integration_Test | `233517272191` |  |  | [Integration_Test.md](../Integration_Test/Integration_Test.md) | (파일) | 8 |
 | OC-0001 | `530278252764` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 3 |
 | OC-0002 | `797636100554` |  | 수동 | [OCD.md](../OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
@@ -207,7 +208,7 @@ tag: t185390181258
 | SR-14 | `561515173240` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 23 |
 | SR-15 | `932381583886` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 8 |
 | SR-16 | `450574559537` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 10 |
-| SR-17 | `752303719889` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 35 |
+| SR-17 | `752303719889` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 36 |
 | SR-18 | `838906753666` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 31 |
 | SR-20 | `974458169538` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 32 |
 | SR-21 | `726447997241` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 6 |
@@ -217,15 +218,15 @@ tag: t185390181258
 | SR-25 | `850340688487` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-26 | `363013313210` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 16 |
 | SR-27 | `239583953602` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 38 |
-| SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 122 |
+| SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 124 |
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 12 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 74 |
-| SR-31 | `987475076542` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 87 |
+| SR-31 | `987475076542` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 88 |
 | SR-32 | `561898453301` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 100 |
 | SR-33 | `875951831942` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 85 |
 | SR-34 | `548586679669` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 107 |
 | SR-36 | `819939602229` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 53 |
-| SR-37 | `955597073367` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 42 |
+| SR-37 | `955597073367` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 43 |
 | SR-38 | `901241810152` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 38 |
 | SR-39 | `152053730242` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 59 |
 | SR-40 | `260158705239` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 52 |
@@ -236,17 +237,17 @@ tag: t185390181258
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 34 |
 | SR-53 | `500305489772` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 50 |
 | SR-54 | `709669863690` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 31 |
-| SR-55 | `788271081410` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 71 |
+| SR-55 | `788271081410` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 78 |
 | SR-56 | `890533981700` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 20 |
 | SR-57 | `863405538484` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 5 |
 | SR-58 | `415299667129` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 6 |
 | SR-59 | `646308525683` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 11 |
 | SR-60 | `482523573845` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 38 |
 | SR-61 | `805214130710` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 24 |
-| SR-62 | `382116142892` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 19 |
+| SR-62 | `382116142892` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 17 |
 | SR-63 | `268744601819` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 19 |
-| SR-64 | `640388215771` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 15 |
-| SR-65 | `285730419664` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 17 |
+| SR-64 | `640388215771` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 16 |
+| SR-65 | `285730419664` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 18 |
 | SyRS | `689615740742` |  |  | [SyRS.md](../SyRS/SyRS.md) | (파일) | 45 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
 | SyRS §3 경계 | `704091834133` |  |  | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 1 |
@@ -478,7 +479,7 @@ tag: t185390181258
 | completed_151_180 | `138632100666` |  |  | [completed_151_180.md](../Project_Task/completed_151_180.md) | (파일) | 3 |
 | completed_181_210 | `696984145547` |  |  | [completed_181_210.md](../Project_Task/completed_181_210.md) | (파일) | 37 |
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](../Project_Task/completed_211_240.md) | (파일) | 31 |
-| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 26 |
+| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 27 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -564,6 +565,7 @@ tag: t185390181258
 | entry_2026-08-25_chain_surface_check | `893750418020` |  |  | [entry_2026-08-25_chain_surface_check.md](../Project_Task/completed_241_270/entry_2026-08-25_chain_surface_check.md) | (파일) | 1 |
 | entry_2026-08-25_chain_timepoint_writing | `646764243158` |  |  | [entry_2026-08-25_chain_timepoint_writing.md](../Project_Task/completed_241_270/entry_2026-08-25_chain_timepoint_writing.md) | (파일) | 1 |
 | entry_2026-08-25_e3_outside_root_note | `911053361561` |  |  | [entry_2026-08-25_e3_outside_root_note.md](../Project_Task/completed_241_270/entry_2026-08-25_e3_outside_root_note.md) | (파일) | 1 |
+| entry_2026-08-25_measured_requirement_declared | `990687004895` |  |  | [entry_2026-08-25_measured_requirement_declared.md](../Project_Task/completed_241_270/entry_2026-08-25_measured_requirement_declared.md) | (파일) | 1 |
 | entry_2026-08-25_queue_items_go_last | `881636753639` |  |  | [entry_2026-08-25_queue_items_go_last.md](../Project_Task/completed_241_270/entry_2026-08-25_queue_items_go_last.md) | (파일) | 1 |
 | entry_2026-08-25_skeleton_result_pointer | `251071757394` |  |  | [entry_2026-08-25_skeleton_result_pointer.md](../Project_Task/completed_241_270/entry_2026-08-25_skeleton_result_pointer.md) | (파일) | 1 |
 | entry_2026-08-25_source_excludes_progress | `238676722983` |  |  | [entry_2026-08-25_source_excludes_progress.md](../Project_Task/completed_241_270/entry_2026-08-25_source_excludes_progress.md) | (파일) | 1 |
@@ -1010,7 +1012,7 @@ tag: t185390181258
 | walkthrough | `720299963524` |  |  | [walkthrough.md](../Works/workspace_profile_portability/walkthrough.md) | (파일) | 6 |
 | walkthrough | `721207181676` |  |  | [walkthrough.md](../Works/handoff_rule_gaps/walkthrough.md) | (파일) | 4 |
 | walkthrough | `723841559817` |  |  | [walkthrough.md](../Works/tag_skip_marking/walkthrough.md) | (파일) | 3 |
-| walkthrough | `732999639198` |  |  | [walkthrough.md](../Works/tag_nest_prevention/walkthrough.md) | (파일) | 8 |
+| walkthrough | `732999639198` |  |  | [walkthrough.md](../Works/tag_nest_prevention/walkthrough.md) | (파일) | 6 |
 | walkthrough | `736974105020` |  |  | [walkthrough.md](../Works/record_row_key/walkthrough.md) | (파일) | 8 |
 | walkthrough | `742006396062` |  |  | [walkthrough.md](../Works/ocd_and_id_scheme/walkthrough.md) | (파일) | 6 |
 | walkthrough | `747206122070` |  |  | [walkthrough.md](../Works/chain_document_grammar/walkthrough.md) | (파일) | 4 |
@@ -1031,6 +1033,7 @@ tag: t185390181258
 | walkthrough | `838723266148` |  |  | [walkthrough.md](../Works/undecided_form_hierarchy/walkthrough.md) | (파일) | 3 |
 | walkthrough | `850280749239` |  |  | [walkthrough.md](../Works/mcp_integration/walkthrough.md) | (파일) | 0 |
 | walkthrough | `851344896750` |  |  | [walkthrough.md](../Works/running_section_link_target/walkthrough.md) | (파일) | 6 |
+| walkthrough | `855942440399` |  |  | [walkthrough.md](../Works/measured_requirement_declared/walkthrough.md) | (파일) | 3 |
 | walkthrough | `867568268881` |  |  | [walkthrough.md](../Works/source_ref_guard/walkthrough.md) | (파일) | 8 |
 | walkthrough | `873044251447` |  |  | [walkthrough.md](../Works/doc_system_split/walkthrough.md) | (파일) | 4 |
 | walkthrough | `882629775530` |  |  | [walkthrough.md](../Works/prefix_ref_retirement/walkthrough.md) | (파일) | 3 |
@@ -1104,6 +1107,7 @@ tag: t185390181258
 | work_plan | `392733498481` |  |  | [work_plan.md](../Works/source_excludes_progress/work_plan.md) | (파일) | 2 |
 | work_plan | `408077802708` |  |  | [work_plan.md](../Works/skill_ref_hidden_key/work_plan.md) | (파일) | 6 |
 | work_plan | `409347820236` |  |  | [work_plan.md](../Works/chain_header_checks/work_plan.md) | (파일) | 2 |
+| work_plan | `418414460346` |  |  | [work_plan.md](../Works/measured_requirement_declared/work_plan.md) | (파일) | 2 |
 | work_plan | `421564424393` |  |  | [work_plan.md](../Works/partial_freshness/work_plan.md) | (파일) | 4 |
 | work_plan | `431259347266` |  |  | [work_plan.md](../Works/running_section_scope/work_plan.md) | (파일) | 5 |
 | work_plan | `432943685717` |  |  | [work_plan.md](../Works/project_task_split/work_plan.md) | (파일) | 6 |
@@ -1232,6 +1236,7 @@ tag: t185390181258
 | work_task | `347101751798` |  |  | [work_task.md](../Works/regression_test_requirement/work_task.md) | (파일) | 1 |
 | work_task | `355318527934` |  |  | [work_task.md](../Works/completed_section_rollover/work_task.md) | (파일) | 1 |
 | work_task | `361621244698` |  |  | [work_task.md](../Works/design_item_visibility/work_task.md) | (파일) | 2 |
+| work_task | `363947971173` |  |  | [work_task.md](../Works/measured_requirement_declared/work_task.md) | (파일) | 1 |
 | work_task | `365707725053` |  |  | [work_task.md](../Works/chain_one_step_up/work_task.md) | (파일) | 1 |
 | work_task | `366005821628` |  |  | [work_task.md](../Works/profile_layer_upstream/work_task.md) | (파일) | 0 |
 | work_task | `374247090265` |  |  | [work_task.md](../Works/anchor_check/work_task.md) | (파일) | 1 |

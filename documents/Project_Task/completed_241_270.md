@@ -20,6 +20,7 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 266 | 2026-08-25 | [재는 요구를 «부르게» 했다](completed_241_270/entry_2026-08-25_measured_requirement_declared.md)<!--r990687004895--> | — |
 | 265 | 2026-08-25 | [«가릴 수 없다» 를 기록했다](completed_241_270/entry_2026-08-25_unverifiable_task_record.md)<!--r274986607132--> | — |
 | 264 | 2026-08-25 | [골격 완료 보고의 «주소» 를 고쳤다](completed_241_270/entry_2026-08-25_skeleton_result_pointer.md)<!--r251071757394--> | — |
 | 263 | 2026-08-25 | [별명 길이 상한을 걷었다](completed_241_270/entry_2026-08-25_alias_length_cap.md)<!--r666362256520--> | — |

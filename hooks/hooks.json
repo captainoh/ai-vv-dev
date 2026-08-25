@@ -122,6 +122,10 @@
           {
             "type": "command",
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/check_answer.py\" --quiet --root \"${CLAUDE_PROJECT_DIR}\" --log \"${CLAUDE_PROJECT_DIR}/../.answer_metrics.jsonl\""
+          },
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/surface_check_notice.py\""
           }
         ]
       }

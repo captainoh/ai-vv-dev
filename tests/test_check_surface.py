@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+"""표면 검사기 — 층·문서·절 판정과 증분·대조 (2026-08-25).
+
+🔴 이 시험이 지키는 것 넷.
+
+  층 판정   — «경로» 가 정한다. `type` 은 문서 종류이지 층이 아니다(SDD §3.11.1).
+              실측: `documents/SDD/` 20개 중 `type: sdd` 는 5개뿐이고 13개가 `rule_file` 이다.
+              `type` 으로 걸렀으면 감시 층 설계가 통째로 대상 밖이 된다.
+
+  판정 단위 — 폴더가 된 문서의 조각은 «진입점» 을 따라 문서로 올라간다.
+              파일 하나만 보면 「그 절이 없다」가 되어 **없는 위반을 짓는다**.
+
+  증분      — 숨은 번호만 바뀐 줄은 다시 묻지 않는다. 닻을 심으면 전 파일이 «바뀐» 것이 된다.
+
+  대조      — 후보 밖은 «표시» 이지 기각이 아니다(ADR-0021 §2.1).
+              기각하면 정규식이 못 본 것이 전부 탈락해 부른 이유가 사라진다.
+"""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
+
+from check_surface import (mark_seen, new_lines, resolve_document, resolve_layer,
+                           section_coord, verify)
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestResolve(unittest.TestCase):
+    def test_layer_from_path(self):
+        self.assertEqual(resolve_layer("documents/OCD/OCD.md"), "OCD")
+        self.assertEqual(resolve_layer("documents/SyRS/SyRS.md"), "SyRS")
+        self.assertEqual(resolve_layer("documents/SDD/rule_monitoring/02_overview.md"), "SDD")
+
+    def test_non_chain_is_none(self):
+        """사슬이 아닌 것은 건너뛴다 — 체계 규칙서도 사슬이 아니다."""
+        self.assertIsNone(resolve_layer("documents/Works/x/work_task.md"))
+        self.assertIsNone(resolve_layer("documents/documentation_system/04_format.md"))
+        self.assertIsNone(resolve_layer("scripts/check_docs.py"))
+
+    def test_folder_piece_resolves_to_entry(self):
+        rel = "documents/SDD/rule_monitoring/02_overview.md"
+        self.assertEqual(resolve_document(ROOT, rel),
+                         "documents/SDD/rule_monitoring_design.md")
+
+    def test_single_file_resolves_to_itself(self):
+        rel = "documents/SyRS/SyRS.md"
+        self.assertEqual(resolve_document(ROOT, rel), rel)
+
+    def test_section_coordinate(self):
+        rel = "documents/SDD/rule_monitoring/02_overview.md"
+        self.assertEqual(section_coord(ROOT, rel), "SDD §2")
+
+
+class TestIncremental(unittest.TestCase):
+    def setUp(self):
+        self.rel = "documents/OCD/OCD.md"
+
+    def test_everything_new_when_state_empty(self):
+        self.assertTrue(new_lines(ROOT, self.rel, {}))
+
+    def test_nothing_new_after_marking(self):
+        state: dict = {}
+        mark_seen(ROOT, self.rel, state)
+        self.assertEqual(new_lines(ROOT, self.rel, state), [])
+
+    def test_tag_only_change_is_not_new(self):
+        """숨은 번호만 붙은 줄은 «내용» 이 그대로다 — 다시 묻지 않는다."""
+        from check_surface import _key
+        plain = "**전제**: 문서 체계가 이미 적용돼 있다."
+        tagged = plain + "<!--r123456789012-->"
+        self.assertEqual(_key(plain), _key(tagged))
+
+
+class TestVerify(unittest.TestCase):
+    REL = "documents/OCD/OCD.md"
+
+    def test_invented_line_is_error(self):
+        ans = "ITEM C1\nJUDGE Yes\nLINES L99999\nWHY x"
+        r = verify(ROOT, self.REL, "OCD", ["C1"], ans)
+        self.assertEqual(r[0][1], "오류")
+
+    def test_missing_answer_is_error(self):
+        r = verify(ROOT, self.REL, "OCD", ["C1"], "")
+        self.assertEqual(r[0][1], "오류")
+
+    def test_yes_without_lines_is_error(self):
+        ans = "ITEM C1\nJUDGE Yes\nLINES -\nWHY x"
+        r = verify(ROOT, self.REL, "OCD", ["C1"], ans)
+        self.assertEqual(r[0][1], "오류")
+
+    def test_off_candidate_is_flag_not_reject(self):
+        """🔴 후보 밖은 «표시» 다 — 버리면 부른 이유가 사라진다."""
+        from surface_candidates import candidates, live_lines
+        text = (ROOT / self.REL).read_text(encoding="utf-8")
+        cand = set(candidates(text, "OCD")["C1"])
+        inside = {n for n, _ in live_lines(text)}
+        off = next(n for n in sorted(inside) if n not in cand)
+        ans = f"ITEM C1\nJUDGE Yes\nLINES L{off}\nWHY x"
+        r = verify(ROOT, self.REL, "OCD", ["C1"], ans)
+        self.assertEqual(r[0][1], "표시")
+
+    def test_good_answer_passes(self):
+        from surface_candidates import candidates
+        text = (ROOT / self.REL).read_text(encoding="utf-8")
+        good = candidates(text, "OCD")["C1"][0]
+        ans = f"ITEM C1\nJUDGE Yes\nLINES L{good}\nWHY x"
+        r = verify(ROOT, self.REL, "OCD", ["C1"], ans)
+        self.assertEqual(r[0][1], "통과")
+
+
+if __name__ == "__main__":
+    unittest.main()

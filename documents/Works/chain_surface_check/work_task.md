@@ -9,8 +9,8 @@ tag: t391312922518
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 6단 Phase 1 완료 — 자리와 열쇠가 섰다 |
-| **다음 작업** | Phase 2 — 후보 규칙 결함 둘 |
+| **현재 단계** | 6단 Phase 2 완료 — 후보 규칙이 섰다 |
+| **다음 작업** | Phase 3 — `SKILL.md` 표시 · 프롬프트 생성기 |
 | **차단 요소** | 없음 |
 | **계획** | [work_plan.md](work_plan.md)<!--r238873886194--> · 결과는 [walkthrough](walkthrough.md)<!--r696565473600--> |
 
@@ -792,7 +792,7 @@ Gemini 자기끼리 좌표 일치가 **0.67** 로 4단 Claude 의 **0.43** 보�
 ### Phase 1 — 자리와 열쇠 (2026-08-25)
 
 - [x] **조율형으로 전환**([체계 §3.8.8]) — 조율표 · 양방향 링크
-- [x] Feature [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md) 를 열었다
+- [x] Feature [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md)<!--r326981465361--> 를 열었다
 - [x] **층 판정을 설계 항목으로 세웠다** — `SDD §3.11.1` · `DD-RM-18`
 - [x] `hook H10` 신설 여부 — **새로 연다**(Phase 0 에서 결정)
 
@@ -813,7 +813,23 @@ Gemini 자기끼리 좌표 일치가 **0.67** 로 4단 Claude 의 **0.43** 보�
 
 ### Phase 2~5 — 남았다
 
-- [ ] Phase 2 — 후보 규칙 결함 둘 수정(`C1` 넓히기 · `O3` 논리 뒤집기) · 붉은 시험 먼저
+### Phase 2 — 후보 규칙 결함 둘 (2026-08-25)
+
+- [x] **시험을 먼저 썼다** — `tests/test_surface_candidates.py` 7건 · 붉은 것을 확인했다
+- [x] `scripts/surface_candidates.py` 신설
+- [x] `C1` 넓히기 — 검사 코드(`검사 [EFWLRD]N` · `hook HN`)를 더했다
+- [x] `O3` 논리 뒤집기 — 물음이 「밖」이니 후보도 「밖」이다
+- [x] **4단의 진짜 발견 둘이 후보에 들어왔다** — `OCD` L112 · L188
+- [x] 구문 검사 통과(`py_compile`)
+- [x] 자리: [Feature Phase 1](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_01_candidates.md)<!--r201767624732-->
+
+**`O3` 이 더 나쁜 결함이었다** — 뒤집힌 채로도 값이 나와서 **수치만 보면 정상으로 읽힌다.**
+4단에서 「후보 밖」으로 떨어진 진짜 발견이 그 증상이었다.
+
+**후보 수 변화** — `OCD` `C1` 6→7 · `O3` 13→47 · `SyRS` `C1` 13→20.
+
+**남은 약점**: `OCD` `O1` 이 **263줄**이다 — 시나리오 절이 문서 대부분이라
+사실상 아무 줄이나 통과한다. 절을 좁힐 근거는 `예정 91` 이 정해야 한다.
 - [ ] Phase 3 — `SKILL.md` 에 갈래·판정 범위·후보 규칙 표시 + 프롬프트 생성기
 - [ ] Phase 4 — 검사기 본체 · 증분 상태 파일
 - [ ] Phase 5 — `hook H10` + `check_all` 전수 단계 · `local.config.yaml`
@@ -821,6 +837,8 @@ Gemini 자기끼리 좌표 일치가 **0.67** 로 4단 Claude 의 **0.43** 보�
 ---
 
 ## 변경이력
+
+- **2026-08-25 (8차)** — 6단 Phase 2 완료. 시험 7건 · 후보 규칙 결함 둘 수정.
 
 - **2026-08-25 (7차)** — 6단 Phase 0·1 완료. 사슬 3층 사전문서화 · 조율형 전환 · DD-RM-16~18.
 

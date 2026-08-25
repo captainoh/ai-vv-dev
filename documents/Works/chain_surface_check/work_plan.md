@@ -75,8 +75,8 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 0 | 사슬 3층 사전문서화 | **여기(이 폴더)** |
-| 1 | 자리와 열쇠 · 층 판정 | **여기** + [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md) |
-| 2~5 | 후보 규칙 · 프롬프트 생성기 · 검사기 · 등재 | [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md) |
+| 1 | 자리와 열쇠 · 층 판정 | **여기** + [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md)<!--r326981465361--> |
+| 2~5 | 후보 규칙 · 프롬프트 생성기 · 검사기 · 등재 | [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md)<!--r326981465361--> |
 | 판정·실측 | 1~5단의 산출 | **여기** |
 
 **「여기」 칸을 비우지 않는다** — 조율형은 지휘소가 아니다.

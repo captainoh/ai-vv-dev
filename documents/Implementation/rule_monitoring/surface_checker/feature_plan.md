@@ -2,6 +2,7 @@
 type: feature_plan
 updated: 2026-08-25
 status: draft
+tag: t914266666500
 implements: [DD-RM-16, DD-RM-17]
 source:
   - documents/SDD/rule_monitoring/01_categories.md
@@ -14,7 +15,7 @@ source:
 |------|------|
 | **무엇인가** | 판정 로직이 **밖에 있는** 첫 장치다. 문장을 다른 모델이 읽고 답한다 |
 | **상위** | [`SDD`](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §1(범주 `D`) · §3.11 |
-| **진척** | [feature_task.md](feature_task.md) |
+| **진척** | [feature_task.md](feature_task.md)<!--r326981465361--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **세부 설계는 여기 두지 않는다** — 정본은 `SDD` §1·§3.11 이다.

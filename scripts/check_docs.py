@@ -553,10 +553,39 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
                 resolved.relative_to(root.resolve())
                 note = ""
             except ValueError:
-                # root 밖 — sub repo 단독 환경에서는 정상이다 (체계 §4.9 v7.9)
-                note = "root 밖 — sub repo 단독이면 정상"
+                # 🔴 종전 단서(«sub repo 단독이면 정상»)를 걷었다 (2026-08-25 · 예정 117).
+                #    목적지가 실재하면 위에서 이미 넘어가므로, 이 자리는 정의상
+                #    «어디에도 없는 경로» 다 — 실측에서 오탐이 10/10 이었고
+                #    그 문구 때문에 진짜 깨진 링크가 묵살됐다.
+                #    대신 «상위에서 같은 꼬리가 사는가» 를 실제로 찾아 근거를 준다.
+                note = _depth_hint(root, t)
             out.append(Finding("E3", doc.rel, i, f"깨진 링크: {t}", note))
     return out
+
+
+def _depth_hint(root: Path, target: str) -> str:
+    """root 밖으로 나간 링크의 «꼬리» 가 상위 한 단계 안에 사는가.
+
+    산다면 깨진 이유는 «없는 파일» 이 아니라 «어긋난 깊이» 다 — 그것을 짚어 준다.
+    🔴 상위 «한 단계» 까지만 본다 — 계속 올라가면 남의 저장소 파일을 근거로 삼는다.
+    """
+    tail = target.lstrip("./")
+    while tail.startswith("../"):
+        tail = tail[3:]
+    if not tail:
+        return ""
+    parent = root.resolve().parent
+    for base in (parent, *(d for d in parent.iterdir() if d.is_dir())):
+        try:
+            if (base / tail).exists():
+                # 🔴 «어디에» 있는지 밝힌다 — 안 밝히면 그것이 새 면죄부가 된다.
+                #    남의 저장소에 같은 경로가 있을 수 있고, 그때 읽는 사람은
+                #    「괜찮다」가 아니라 「남의 파일을 가리켰다」로 읽어야 한다.
+                where = "상위" if base == parent else base.name + "/"
+                return f"깊이가 어긋났다 — `{where}` 에 같은 경로가 산다"
+        except OSError:
+            continue
+    return ""
 
 
 def check_ambiguous(doc: Doc) -> list[Finding]:

@@ -1,0 +1,29 @@
+---
+type: feature_task
+updated: 2026-08-25
+status: draft
+---
+
+# 표면 검사기 — 진척
+
+| 항목 | 내용 |
+|------|------|
+| **계획** | [feature_plan.md](feature_plan.md) |
+| **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]) |
+| **경위** | 조율형 [`chain_surface_check`](../../../Works/chain_surface_check/work_plan.md)<!--r238873886194--> Phase 1 |
+
+---
+
+## Phase 목록
+
+| # | Phase | 상태 |
+|--:|---|:--:|
+| 1 | [아직 시작하지 않았다](feature_task/phase_01_skeleton.md) | ⬜ |
+
+## Phase 목록
+
+---
+
+## 변경이력
+
+- **2026-08-25** — 폴더를 열었다.

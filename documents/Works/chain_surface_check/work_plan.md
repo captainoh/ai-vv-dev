@@ -67,10 +67,33 @@ source:
 미리 `Implementation` Feature 를 열면 **빈 폴더**가 된다 —
 `체계 §1.1` 이 금지하는 것이고, `예정 32` 가 같은 이유로 열려 있다.
 
-**4단을 통과하면 그때 조율형으로 바꾼다.** 그 시점에
-`Implementation/rule_monitoring/` 아래 어느 Feature 인지도 함께 정한다.
-기존 일곱(`doc_checker`·`hooks`·`spec_layer` 등)에 얹을지
-새 Feature 인지는 6단의 설계 판단이다.
+**2026-08-25 에 조율형으로 바꿨다** — 4b 를 통과해 6단이 확정됐고 자리가 둘이 됐다
+([체계 §3.8.8]).
+
+### 3.1 조율표
+
+| Phase | 무엇 | 자리 |
+|---|---|---|
+| 0 | 사슬 3층 사전문서화 | **여기(이 폴더)** |
+| 1 | 자리와 열쇠 · 층 판정 | **여기** + [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md) |
+| 2~5 | 후보 규칙 · 프롬프트 생성기 · 검사기 · 등재 | [`surface_checker`](../../Implementation/rule_monitoring/surface_checker/feature_task.md) |
+| 판정·실측 | 1~5단의 산출 | **여기** |
+
+**「여기」 칸을 비우지 않는다** — 조율형은 지휘소가 아니다.
+이 폴더가 무엇을 «했는지» 가 사라지면 다음 사람이 판정 근거를 못 찾는다.
+
+각 Feature Phase 는 머리글 「경위」로 이 폴더를 되건다.
+**되돌아 링크를 빠뜨리면 그 Phase 가 고아가 된다**(2026-08-14 실사고 1건).
+
+### 3.2 Feature 를 새로 연 근거
+
+`Implementation/rule_monitoring/` 아래 기존 일곱에 얹지 않았다.
+
+| 왜 | 내용 |
+|---|---|
+| 실패 양태 | **연결·인증·몫** — 기존 일곱에 없는 것들이다 |
+| 오프라인 | 다른 검사기는 돌고 이것만 안 돈다 |
+| 켜고 끄기 | 이것만 꺼야 한다 — 섞으면 옆까지 꺼진다 |
 
 ## 4. 설계 판단
 

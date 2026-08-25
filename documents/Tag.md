@@ -863,7 +863,7 @@ tag: t299259570106
 | phase_99 | `638818223060` |  |  | [phase_99.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_99.md) | (파일) | 2 |
 | phase_99 | `850641425634` |  |  | [phase_99.md](Implementation/documentation_system/doc_rules/feature_task/phase_99.md) | (파일) | 2 |
 | relation_check_directions | `751032185240` |  |  | [relation_check_directions.md](Analysis/relation_check_directions.md) | (파일) | 1 |
-| rule_monitoring_design | `141733652089` |  |  | [rule_monitoring_design.md](SDD/rule_monitoring_design.md) | (파일) | 87 |
+| rule_monitoring_design | `141733652089` |  |  | [rule_monitoring_design.md](SDD/rule_monitoring_design.md) | (파일) | 88 |
 | se_document_chain_ocd_syrs_sdd_impl | `977718749634` |  |  | [se_document_chain_ocd_syrs_sdd_impl.md](Reference/se_document_chain_ocd_syrs_sdd_impl.md) | (파일) | 5 |
 | self_reference_marker_policy | `513714290672` |  |  | [self_reference_marker_policy.md](Analysis/self_reference_marker_policy.md) | (파일) | 2 |
 | shared_asset_isolation | `226905524817` |  |  | [shared_asset_isolation.md](Analysis/shared_asset_isolation.md) | (파일) | 8 |
@@ -1044,7 +1044,7 @@ tag: t299259570106
 | work_plan | `228296536842` |  |  | [work_plan.md](Works/stale_banner_scope/work_plan.md) | (파일) | 7 |
 | work_plan | `229491535179` |  |  | [work_plan.md](Works/completed_per_entry/work_plan.md) | (파일) | 9 |
 | work_plan | `236752886833` |  |  | [work_plan.md](Works/project_task_queue_hygiene/work_plan.md) | (파일) | 3 |
-| work_plan | `238873886194` |  |  | [work_plan.md](Works/chain_surface_check/work_plan.md) | (파일) | 2 |
+| work_plan | `238873886194` |  |  | [work_plan.md](Works/chain_surface_check/work_plan.md) | (파일) | 4 |
 | work_plan | `241788233187` |  |  | [work_plan.md](Works/tag_skip_marking/work_plan.md) | (파일) | 3 |
 | work_plan | `261064129284` |  |  | [work_plan.md](Works/type_status_enforcement/work_plan.md) | (파일) | 8 |
 | work_plan | `266458547918` |  |  | [work_plan.md](Works/register_antigravity_skill/work_plan.md) | (파일) | 0 |

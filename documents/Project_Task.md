@@ -23,7 +23,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 사슬 문서 «문장 표면» 점검 판정 | 5단 완료 · 6단 | [chain_surface_check](Works/chain_surface_check/work_task.md)<!--r391312922518--> |
+| 사슬 문서 «문장 표면» 점검 판정 | 6단 Phase 1 완료 | [chain_surface_check](Works/chain_surface_check/work_task.md)<!--r391312922518--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

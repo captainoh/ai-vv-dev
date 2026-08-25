@@ -31,7 +31,7 @@ tag: t207916803877
 
 | 무엇 | 값 |
 |---|---|
-| 규정 | 요구 [SR-55]<!--r788271081410--> · 설계 [DD-TT-06]<!--r559592855795--> · 체계 `v8.122` · [ADR-DS-0021_(../../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)file_anchor_in_frontmatter]<!--r754892744491--> |
+| 규정 | 요구 [SR-55]<!--r788271081410--> · 설계 [DD-TT-06]<!--r559592855795--> · 체계 `v8.122` · [ADR-DS-0021_(../../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)file_anchor_in_frontmatter](../../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> |
 | 도구 | 보존 · `--plant-anchors` · `--convert-links` |
 | 검사 | 판정 축을 **목적지**로 · frontmatter 닻 수집 · 관계어 제외 |
 | 시험 | `tests/test_file_anchor.py` **12건** |

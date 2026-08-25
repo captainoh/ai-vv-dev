@@ -19,7 +19,7 @@ tag: t660008067751
 ## 3. 각 문서 상세 — 어디에 두고 무엇을 담나 [문서상세]<!--t854400251458-->
 
 **이 절이 담는 것**: 각 문서의 **경로 · 수명주기 · 판정 규칙**.
-**담지 않는 것**: **작성예시** — [documentation_system/templates.md](../documentation_system/templates.md)<!--r822565670541--> 로 옮겼다(이 문서 v7.12).
+**담지 않는 것**: **작성예시** — [documentation_system/templates.md](templates.md)<!--r822565670541--> 로 옮겼다(이 문서 v7.12).
 
 **짝 문서는 절 번호를 쓰지 않고 «이름» 을 쓴다** (이 문서 v8.102).
 `## 3.1 MRS` 가 아니라 `## MRS` 이고, 규칙 쪽에서는 `](templates.md) 「MRS」` 로 가리킨다.

@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-25 | `v8.138` | [판정이 나면 §2 의 줄을 지운다](Changelog/change_log_2026-08-25_v8.138_delete_the_queue_row_after_a_verdict.md)<!--r446670312265--> | 03b_non_chain.md §3.13.1 — 소절 신설 · **`검사 D23`** |
 | 2026-08-25 | `v8.137` | [자리표시는 `nnnn` 으로 적는다](Changelog/change_log_2026-08-25_v8.137_placeholder_is_nnnn.md)<!--r933592405102--> | 03a_chain.md §3.3 — 소절 신설 · 갱신형 16곳 치환 |
 | 2026-08-25 | `v8.136` | [갱신형 본문의 절 참조도 열쇠를 갖는다](Changelog/change_log_2026-08-25_v8.136_body_section_refs_get_keys.md)<!--r611147879714--> | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · `검사 D22` 신설 |
 | 2026-08-25 | `v8.135` | [별명 길이에 상한을 두지 않는다](Changelog/change_log_2026-08-25_v8.135_alias_has_no_length_cap.md)<!--r766349532824--> | 04b_reference.md §4.3.1 — 별명 규칙 표에 한 행 · 소절 신설 |

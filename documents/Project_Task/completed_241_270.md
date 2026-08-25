@@ -20,6 +20,7 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 270 | 2026-08-25 | [판정이 난 예정 항목을 §2 에서 지웠다](completed_241_270/entry_2026-08-25_adr_closed_queue_row.md) | — |
 | 269 | 2026-08-25 | [사슬의 넷째 층에 skill 을 세웠다](completed_241_270/entry_2026-08-25_chain_skill_for_implementation.md)<!--r736894487593--> | — |
 | 268 | 2026-08-25 | [평문 절 참조를 갱신형 본문까지 쟀다](completed_241_270/entry_2026-08-25_plain_section_key_widening.md)<!--r563186937147--> | — |
 | 267 | 2026-08-25 | [정본 실행기를 실물에 맞췄다](completed_241_270/entry_2026-08-25_test_runner_of_record.md)<!--r865171305765--> | — |

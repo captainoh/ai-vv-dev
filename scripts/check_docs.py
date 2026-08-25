@@ -3049,6 +3049,63 @@ def check_record_row_keys(doc: Doc, root: Path,
                 break
     return out
 
+# ── D23 ADR 이 닫은 예정 항목이 §2 에 남았나 (예정 98 · 2026-08-25) ──────────
+#   🔴 «막으려는 경로가 도는가» 로 판정했다 — `ADR-0020` 이 세운 축이다.
+#      그 항목이 낸 검사는 경로가 안 돌아 기각됐고, 이것은 ADR 로 닫을 때마다 돈다.
+#      실측(2026-08-25): 기각형 ADR 다섯 중 «하나» 가 §2 에 남아 있었다(오탐 0).
+#   🔴 대리 지표다 — «기각형 낱말» 로 판정하므로 ADR 이 다른 말로 닫으면 조용하다.
+#      낱말을 넓히면 「경위: 예정 98 에서 왔다」 같은 줄까지 삼킨다.
+ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는다|만들지 않는다)")
+ADR_HEAD_LINES = 30
+
+
+def check_adr_closed_queue(root: Path, docs_dir: Path) -> list[Finding]:
+    """D23 ADR 이 «닫았다» 고 적은 예정 번호가 §2 에 살아 있다.
+
+    §2 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다(체계 §5.2).
+    """
+    task = docs_dir / "Project_Task.md"
+    if not task.is_file():
+        return []
+    doc = load(task, root)
+    live = _live_queue_numbers(doc.lines)
+    if not live:
+        return []
+    rel = str(task.relative_to(root)).replace(chr(92), "/")
+    rows: dict[str, int] = {}
+    sec = 0
+    for i, line in enumerate(doc.lines, 1):
+        s = task_section_of(line)
+        if s is not None:
+            sec = s
+            continue
+        if line.startswith("## "):
+            sec = 0
+            continue
+        if sec == 2:
+            m = QUEUE_ROW.match(line)
+            if m and m.group(1) not in rows:
+                rows[m.group(1)] = i
+    out: list[Finding] = []
+    seen: set[str] = set()
+    for adr in sorted(docs_dir.rglob("Decisions/*.md")):
+        a = load(adr, root)
+        head = [l for j, l in enumerate(a.lines[:ADR_HEAD_LINES])
+                if not a.in_fence[j]]
+        text = chr(10).join(head)
+        if not ADR_VERDICT.search(text):
+            continue
+        for n in set(QUEUE_REF.findall(text)):
+            if n not in live or n in seen:
+                continue
+            seen.add(n)
+            out.append(Finding(
+                "D23", rel, rows.get(n, 1),
+                f"ADR 이 닫은 항목이 §2 에 남았다 — 예정 {n} ({adr.name})",
+                "그 줄을 지운다 — 판정은 그 ADR 과 §3 완료 항목이 갖는다 (체계 §5.2)"))
+    return out
+
+
 SEC_ANCHOR = re.compile(r"<!--t\d{12,}-->")
 
 
@@ -3366,6 +3423,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_design_ids(root, docs_dir)
     findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
+    findings += check_adr_closed_queue(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)
@@ -3377,7 +3435,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3410,6 +3468,7 @@ CODE_DESC = {
     "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
     "D16": "기록 행의 절 참조에 열쇠가 없다",
     "D22": "본문의 절 참조에 열쇠가 없다",
+    "D23": "ADR 이 닫은 예정 항목이 §2 에 남았다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

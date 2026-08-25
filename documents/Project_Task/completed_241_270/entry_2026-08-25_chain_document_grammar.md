@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-08-25
 status: reviewed
+tag: t726360107006
 ---
 
 # 259차 — 사슬 문서의 «절 하나» 문법 셋을 세웠다 (2026-08-25)

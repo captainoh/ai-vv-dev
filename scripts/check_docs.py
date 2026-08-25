@@ -1734,6 +1734,37 @@ def _boundary_reqs(root: Path, docs_dir: Path) -> set:
     return out
 
 
+# ── D20 작업 문서가 «자기 진행 상태» 를 근거로 걸었나 (체계 §4.5.3) ────────
+#   🔴 파일이 아니라 «누가» 가 판정 축이다 — 그 파일을 «재는» 문서는 정당하다.
+#      실측(2026-08-25): 8건 중 7건이 작업 문서였고, 나머지 하나는 항목 길이를 «재는» 분석이다.
+PROGRESS_SOURCES = ("Project_Task.md", "work_task.md", "module_task.md")
+PLAN_TYPES = frozenset({"work_plan", "feature_plan"})
+
+
+def check_source_progress(doc: Doc) -> list[Finding]:
+    """D20 계획서가 자기 진행 상태를 `source:` 로 삼았다.
+
+    걸면 단을 올릴 때마다 그 계획서가 `STALE` 로 뜨고 열어 보면 고칠 것이 없다.
+    어느 대기열 항목에서 왔나는 머리글 「대기열」 행이 갖는다.
+    """
+    if (doc.frontmatter.get("type") or "").strip() not in PLAN_TYPES:
+        return []
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines[:doc.fm_end], 1):
+        m = re.match(r"^\s*-\s*(\S+)", line)
+        path = m.group(1).strip("'\"") if m else ""
+        if not path and re.match(r"^source:", line):
+            path = line.split(":", 1)[1].strip().strip("[]'\"")
+        if not path:
+            continue
+        name = path.rstrip("/").rsplit("/", 1)[-1]
+        if name in PROGRESS_SOURCES:
+            out.append(Finding("D20", doc.rel, i,
+                               f"계획서가 «자기 진행 상태» 를 근거로 걸었다 — {name}",
+                               "어느 대기열 항목에서 왔나는 머리글 「대기열」 행이 갖는다 (체계 §4.5.3)"))
+    return out
+
+
 def fm_list(doc: Doc, key: str) -> list:
     """frontmatter 의 «대괄호 목록» 을 읽는다 — 여러 줄에 걸쳐도 이어 붙인다.
 
@@ -3161,6 +3192,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_type_status(doc)
         findings += check_zones(doc)
         findings += check_upstream(doc)
+        findings += check_source_progress(doc)
         findings += check_chain(doc)
         findings += check_header_rows(doc)
         findings += check_readability(doc, th)
@@ -3189,7 +3221,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3225,6 +3257,7 @@ CODE_DESC = {
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",
     "D19": "설계 항목 범위 표기가 낡았다",
+    "D20": "계획서가 «자기 진행 상태» 를 근거로 걸었다",
 }
 
 

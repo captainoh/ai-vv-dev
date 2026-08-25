@@ -20,7 +20,8 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
-| 259 | 2026-08-25 | [사슬 문서의 «절 하나» 문법 셋을 세웠다](completed_241_270/entry_2026-08-25_chain_document_grammar.md) | — |
+| 260 | 2026-08-25 | [계획서가 «자기 진행 상태» 를 근거로 걸지 않는다](completed_241_270/entry_2026-08-25_source_excludes_progress.md) | — |
+| 259 | 2026-08-25 | [사슬 문서의 «절 하나» 문법 셋을 세웠다](completed_241_270/entry_2026-08-25_chain_document_grammar.md)<!--r726360107006--> | — |
 | 258 | 2026-08-25 | [사슬 문서의 «시점 서술» 재고를 정리했다](completed_241_270/entry_2026-08-25_chain_timepoint_writing.md)<!--r646764243158--> | — |
 | 257 | 2026-08-25 | [사슬 작업 절차의 «양식 검사» 를 판정했다](completed_241_270/entry_2026-08-25_chain_format_check_verdict.md)<!--r731600591304--> | — |
 | 256 | 2026-08-25 | [예정 항목은 «마지막 줄» 에 더한다](completed_241_270/entry_2026-08-25_queue_items_go_last.md)<!--r881636753639--> | — |

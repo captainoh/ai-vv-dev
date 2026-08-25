@@ -9,8 +9,8 @@ tag: t449968637329
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [work_plan.md](work_plan.md) |
-| **진척** | [work_task.md](work_task.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r357795266395--> |
+| **진척** | [work_task.md](work_task.md)<!--r543476836988--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 ---

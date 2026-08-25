@@ -66,3 +66,16 @@ class TestBuild(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_guard_forbids_tool_calls():
+    """헤드리스에서 도구 권한을 물으면 그 자리에서 죽는다 — 2026-08-25 실측."""
+    import gen_surface_prompt as g
+    assert "다른 도구를 부르지 않는다" in g.GUARD
+
+
+def test_format_fixes_the_order_of_evidence():
+    """근거를 «몇 개» 가 아니라 «어느 것» 을 드는지 정한다 — 좌표 일치 0.43 의 원인."""
+    import gen_surface_prompt as g
+    assert "먼저 나오는 순서로" in g.FORMAT
+    assert "최대 3개" in g.FORMAT

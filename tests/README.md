@@ -47,6 +47,13 @@ python tests/mutate.py                             # 시험이 «비어 있지 �
 | `test_check_r3.py` | `검사 R3` — 소스가 없는 절을 가리킨다 · **축·`tests/` 대조군** | `SR-60` |
 | `test_check_markers.py` | `검사 D17`·`D18` — 마커 · 정의 줄 · **박제 면제 대조군** | `SR-55` |
 | `test_fence_mask.py` | `fence_mask()` — 인용 안 펜스 · 중첩 · 물결 · `검사 E2` 끝 상태 | `SR-32` |
+| `test_surface_candidates.py` | `surface_candidates.py` — 후보 규칙 · **C1 넓히기·O3 뒤집기** | `SR-43` |
+| `test_surface_marker.py` | `<!--surface:-->` 마커가 폭·검사에서 빠지나 | `SR-43` |
+| `test_gen_surface_prompt.py` | `gen_surface_prompt.py` — 표면 항목만 · 가드 · 방향 · **근거 순서** | `SR-44` |
+| `test_check_surface.py` | `check_surface.py` — 층·문서·절 판정 · 증분 · 지문 · 등급 | `SR-44` |
+| `test_surface_hook.py` | hook `H10` — **스위치가 아니라 `cmd` 가 문지기다** | `SR-45` |
+| `test_surface_grammar.py` | 문법 셋이 후보를 «좁히나» — 체계 §3.2.1·§3.3.2·§3.3.3 | `SR-43` |
+| `test_queue_order.py` | `검사 W8` — `Project_Task` §2 예정이 번호순인가 | `SR-32` |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |

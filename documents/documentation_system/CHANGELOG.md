@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-25 | `v8.132` | [사슬 문서의 «절 하나» 문법 셋](Changelog/change_log_2026-08-25_v8.132_chain_section_grammar.md)<!--r554788471650--> | 03a_chain.md §3.2.1 · §3.3.2 · §3.3.3 — 신설 |
 | 2026-08-25 | `v8.131` | [예정 항목은 «마지막 줄» 에 더한다](Changelog/change_log_2026-08-25_v8.131_queue_items_go_last.md)<!--r192799423877--> | 03b_non_chain.md §3.13.1 — 「세는 규칙」 소절의 형제로 신설 |
 | 2026-08-24 | `v8.130` | [수치는 «세는 법» 을 데리고 다닌다](Changelog/change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md)<!--r331904263766--> | 04b_reference.md §4.3.1<!--r813540782699--> — 「소급하지 않는다」 문단 |
 | 2026-08-24 | `v8.129` | [뒤집힌 결정을 규격이 뒤늦게 따라간다](Changelog/change_log_2026-08-24_v8.129_spec_follows_the_reversal.md)<!--r785008495725--> | 04b_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |

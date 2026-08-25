@@ -38,6 +38,29 @@ LOWER = {
 }
 
 
+# ── 문법 셋 — 체계 §3.2.1 · §3.3.2 · §3.3.3 (2026-08-25) ─────────
+#   🔴 «좁히는» 규칙이다. 넓히면 오탐이 늘어 검사가 죽는다(ADR-0021).
+FLOW = re.compile(r"^\d+\.\s")                      # 번호 매긴 흐름
+PREMISE = re.compile(r"^\*\*(전제|어긋날 때)\*\*")   # 전제 · 어긋날 때
+HEADING = re.compile(r"^#{2,6}\s")
+#   흐름 줄도 «갈래·기준» 을 안으면 그 줄이 위반이다 (체계 §3.2.1).
+CRIT = re.compile(r"[,·]|이면|경우|이내|이상|이하|아니면|둘 다|각각")
+
+MEASURE = re.compile(r"\d.*(≤|<|>|=|이하|이상|미만|초과|건|ms|초|분|%|배|자)")
+REPRO = re.compile(r"(면|시|때)\s")
+LINKED = re.compile(r"\]\(")
+VAGUE = re.compile(r"적절히|잘\s|충분히|가능한\s한|되도록")
+TEST_ID = re.compile(r"\bIT-\d")
+WORD = re.compile(r"[가-힣]{2,}")
+SR_ROW = re.compile(r"\bSR-(\d+)")
+BAND = 10          # 대역 폭 — 「대역이 주제를 지킨다」(체계 §3.3.3)
+SHARE = 3          # 낱말을 이만큼 나눠 가지면 겹쳐 «보인다»
+
+
+def _cells(line: str) -> list[str]:
+    return [c.replace("*", "").strip() for c in line.strip().strip("|").split("|")]
+
+
 def live_lines(text: str) -> list[tuple[int, str]]:
     """본문 줄만 — frontmatter · 코드 펜스 · 변경이력 구역을 뺀다."""
     out: list[tuple[int, str]] = []
@@ -102,15 +125,69 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
                       if TIME.search(l) or HEADDATE.match(l.strip()) or QUEUE.search(l)})
 
     if layer == "SyRS":
-        c["Y2"] = [i for i, l in lines if l.startswith("|") and l.count("|") >= 4]
+        # 🔴 표 행 «전부» 가 아니라 «셋 중 아무것도 아닌 칸» 이다 (체계 §3.3.2).
+        c["Y2"] = [i for i, l in lines if _y2_bad(l)]
+        c["Y3"] = _y3_pairs(lines)
         c["Y4"] = sec_lines("미작성")
         c["Y5"] = [i for i, l in lines if "충족" in "".join(
             t for t, (a, b) in secs.items() if a <= i <= b) and any(ch.isdigit() for ch in l)]
     if layer == "OCD":
-        c["O1"] = sec_lines("운용 시나리오") or sec_lines("시나리오")
+        # 🔴 절 «전체» 가 아니라 «넷이 아닌 줄» 이다 (체계 §3.2.1 · 2026-08-25).
+        #    종전에는 229줄이라 어디를 짚어도 되었고 좌표 일치가 0.25 였다.
+        scene = sec_lines("운용 시나리오") or sec_lines("시나리오")
+        text_of = {i: l for i, l in lines}
+        def _o1(i: int) -> bool:
+            t = text_of[i].strip()
+            if not t or HEADING.match(t) or PREMISE.match(t):
+                return False
+            if FLOW.match(t):
+                return "—" in t and bool(CRIT.search(t))
+            return True
+
+        c["O1"] = [i for i in scene if _o1(i)]
         c["O2"] = sec_lines("운용 범위")
         # 🔴 물음이 「역할 절 «밖» 에 있나」다 — 후보도 «밖» 이어야 한다 (2026-08-25 뒤집기).
         role = set(sec_lines("사용자 역할") or sec_lines("역할"))
         c["O3"] = [i for i, l in lines if i not in role and l.startswith("|")]
 
     return {k: v for k, v in c.items() if v}
+
+
+def _y2_bad(line: str) -> bool:
+    """검증 칸이 «측정값 · 재현 절차 · 분석 링크» 셋 중 아무것도 아닌가."""
+    if not line.startswith("|") or line.count("|") < 4:
+        return False
+    cells = _cells(line)
+    if len(cells) < 3 or not SR_ROW.search(cells[0]):
+        return False
+    check = cells[-1]
+    if not check or check == "—":
+        return True
+    if VAGUE.search(check) or TEST_ID.search(check):
+        return True
+    return not (MEASURE.search(check) or REPRO.search(check) or LINKED.search(check))
+
+
+def _y3_pairs(lines: list[tuple[int, str]]) -> list[int]:
+    """같은 대역 안에서 낱말을 나눠 갖는 쌍의 «행» (체계 §3.3.3).
+
+    🔴 쌍이 있는 것 자체는 위반이 아니다 — 「가르는 문장」이 있는지는 사람이 본다.
+    """
+    rows = []
+    for i, l in lines:
+        if not l.startswith("|") or l.count("|") < 3:
+            continue
+        cells = _cells(l)
+        m = SR_ROW.search(cells[0]) if cells else None
+        if not m or len(cells) < 2:
+            continue
+        rows.append((i, int(m.group(1)) // BAND, set(WORD.findall(cells[1]))))
+    out = set()
+    for a in range(len(rows)):
+        for b in range(a + 1, len(rows)):
+            if rows[a][1] != rows[b][1]:
+                continue
+            if len(rows[a][2] & rows[b][2]) >= SHARE:
+                out.add(rows[a][0])
+                out.add(rows[b][0])
+    return sorted(out)

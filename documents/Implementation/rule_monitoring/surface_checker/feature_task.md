@@ -20,6 +20,7 @@ tag: t326981465361
 | # | Phase | 상태 |
 |--:|---|:--:|
 | 1 | [후보 규칙과 그 결함 둘](feature_task/phase_01_candidates.md)<!--r201767624732--> | 🟢 |
+| 2 | [`SKILL.md` 표시와 프롬프트 생성기](feature_task/phase_02_prompt_generator.md)<!--r635959255660--> | 🟢 |
 
 ## Phase 목록
 

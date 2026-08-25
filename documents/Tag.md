@@ -571,7 +571,7 @@ tag: t299259570106
 | feature_task | `119602390939` |  |  | [feature_task.md](Implementation/Deploy/asset_sync/feature_task.md) | (파일) | 0 |
 | feature_task | `208720507971` |  |  | [feature_task.md](Implementation/documentation_system/doc_rules/feature_task.md) | (파일) | 17 |
 | feature_task | `250673670320` |  |  | [feature_task.md](Implementation/rule_monitoring/helpers/feature_task.md) | (파일) | 14 |
-| feature_task | `326981465361` |  |  | [feature_task.md](Implementation/rule_monitoring/surface_checker/feature_task.md) | (파일) | 5 |
+| feature_task | `326981465361` |  |  | [feature_task.md](Implementation/rule_monitoring/surface_checker/feature_task.md) | (파일) | 6 |
 | feature_task | `344324237103` |  |  | [feature_task.md](Implementation/rule_monitoring/doc_checker/feature_task.md) | (파일) | 24 |
 | feature_task | `444593284832` |  |  | [feature_task.md](Implementation/Deploy/profile_bootstrap/feature_task.md) | (파일) | 3 |
 | feature_task | `639630780439` |  |  | [feature_task.md](Implementation/Skills/pandoc_slide/feature_task.md) | (파일) | 0 |
@@ -608,6 +608,7 @@ tag: t299259570106
 | phase_02 | `788023521099` |  |  | [phase_02.md](Implementation/Skills/repo_ops/feature_task/phase_02.md) | (파일) | 1 |
 | phase_02 | `830598768817` |  |  | [phase_02.md](Implementation/rule_monitoring/hooks/feature_task/phase_02.md) | (파일) | 0 |
 | phase_02 | `857722796191` |  |  | [phase_02.md](Implementation/documentation_system/doc_rules/feature_task/phase_02.md) | (파일) | 0 |
+| phase_02_prompt_generator | `635959255660` |  |  | [phase_02_prompt_generator.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_02_prompt_generator.md) | (파일) | 2 |
 | phase_03 | `239263396918` |  |  | [phase_03.md](Implementation/rule_monitoring/helpers/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `333441121145` |  |  | [phase_03.md](Implementation/Skills/repo_ops/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `464957836311` |  |  | [phase_03.md](Implementation/Skills/doc_procedure/feature_task/phase_03.md) | (파일) | 3 |
@@ -1047,7 +1048,7 @@ tag: t299259570106
 | work_plan | `228296536842` |  |  | [work_plan.md](Works/stale_banner_scope/work_plan.md) | (파일) | 7 |
 | work_plan | `229491535179` |  |  | [work_plan.md](Works/completed_per_entry/work_plan.md) | (파일) | 9 |
 | work_plan | `236752886833` |  |  | [work_plan.md](Works/project_task_queue_hygiene/work_plan.md) | (파일) | 3 |
-| work_plan | `238873886194` |  |  | [work_plan.md](Works/chain_surface_check/work_plan.md) | (파일) | 4 |
+| work_plan | `238873886194` |  |  | [work_plan.md](Works/chain_surface_check/work_plan.md) | (파일) | 5 |
 | work_plan | `241788233187` |  |  | [work_plan.md](Works/tag_skip_marking/work_plan.md) | (파일) | 3 |
 | work_plan | `261064129284` |  |  | [work_plan.md](Works/type_status_enforcement/work_plan.md) | (파일) | 8 |
 | work_plan | `266458547918` |  |  | [work_plan.md](Works/register_antigravity_skill/work_plan.md) | (파일) | 0 |

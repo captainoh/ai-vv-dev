@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-25 | `v8.131` | [예정 항목은 «마지막 줄» 에 더한다](Changelog/change_log_2026-08-25_v8.131_queue_items_go_last.md)<!--r192799423877--> | 03b_non_chain.md §3.13.1 — 「세는 규칙」 소절의 형제로 신설 |
 | 2026-08-24 | `v8.130` | [수치는 «세는 법» 을 데리고 다닌다](Changelog/change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md)<!--r331904263766--> | 04b_reference.md §4.3.1<!--r813540782699--> — 「소급하지 않는다」 문단 |
 | 2026-08-24 | `v8.129` | [뒤집힌 결정을 규격이 뒤늦게 따라간다](Changelog/change_log_2026-08-24_v8.129_spec_follows_the_reversal.md)<!--r785008495725--> | 04b_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |
 | 2026-08-24 | `v8.128` | [생성 색인은 열쇠 규칙의 예외가 아니다](Changelog/change_log_2026-08-24_v8.128_generated_index_not_exempt.md)<!--r954434465534--> | 04b_reference.md §4.3.1<!--r813540782699--> · 04a_checks.md §4.6<!--r111260224460--> 검사 `W2` 행 |

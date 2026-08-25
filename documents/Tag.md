@@ -104,7 +104,7 @@ tag: t299259570106
 | ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 19 |
 | ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 14 |
 | CHANGELOG | `553425725805` |  |  | [CHANGELOG.md](SyRS/CHANGELOG.md) | (파일) | 4 |
-| CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 167 |
+| CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 168 |
 | CHANGELOG | `652601066923` |  |  | [CHANGELOG.md](SDD/typed_manifest/CHANGELOG.md) | (파일) | 1 |
 | CHANGELOG | `720285140289` |  |  | [CHANGELOG.md](SDD/rule_monitoring/CHANGELOG.md) | (파일) | 29 |
 | CHANGELOG | `768947096275` |  |  | [CHANGELOG.md](Project_Task/CHANGELOG.md) | (파일) | 1 |
@@ -459,6 +459,7 @@ tag: t299259570106
 | change_log_2026-08-24_v8.128_generated_index_not_exempt | `954434465534` |  |  | [change_log_2026-08-24_v8.128_generated_index_not_exempt.md](documentation_system/Changelog/change_log_2026-08-24_v8.128_generated_index_not_exempt.md) | (파일) | 1 |
 | change_log_2026-08-24_v8.129_spec_follows_the_reversal | `785008495725` |  |  | [change_log_2026-08-24_v8.129_spec_follows_the_reversal.md](documentation_system/Changelog/change_log_2026-08-24_v8.129_spec_follows_the_reversal.md) | (파일) | 1 |
 | change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted | `331904263766` |  |  | [change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md](documentation_system/Changelog/change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md) | (파일) | 1 |
+| change_log_2026-08-25_v8.131_queue_items_go_last | `192799423877` |  |  | [change_log_2026-08-25_v8.131_queue_items_go_last.md](documentation_system/Changelog/change_log_2026-08-25_v8.131_queue_items_go_last.md) | (파일) | 2 |
 | claude_memory_system | `827585985672` |  |  | [claude_memory_system.md](Reference/claude_memory_system.md) | (파일) | 8 |
 | claude_session_context | `940307286501` |  |  | [claude_session_context.md](Reference/claude_session_context.md) | (파일) | 3 |
 | claude_structure | `423836016114` |  |  | [claude_structure.md](Reference/claude_structure.md) | (파일) | 6 |
@@ -472,7 +473,7 @@ tag: t299259570106
 | completed_151_180 | `138632100666` |  |  | [completed_151_180.md](Project_Task/completed_151_180.md) | (파일) | 3 |
 | completed_181_210 | `696984145547` |  |  | [completed_181_210.md](Project_Task/completed_181_210.md) | (파일) | 37 |
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](Project_Task/completed_211_240.md) | (파일) | 31 |
-| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 16 |
+| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 17 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -552,6 +553,7 @@ tag: t299259570106
 | entry_2026-08-24_generated_index_exemption | `270294223077` |  |  | [entry_2026-08-24_generated_index_exemption.md](Project_Task/completed_241_270/entry_2026-08-24_generated_index_exemption.md) | (파일) | 1 |
 | entry_2026-08-24_summary_rows_stale | `367098843204` |  |  | [entry_2026-08-24_summary_rows_stale.md](Project_Task/completed_241_270/entry_2026-08-24_summary_rows_stale.md) | (파일) | 1 |
 | entry_2026-08-25_chain_surface_check | `893750418020` |  |  | [entry_2026-08-25_chain_surface_check.md](Project_Task/completed_241_270/entry_2026-08-25_chain_surface_check.md) | (파일) | 1 |
+| entry_2026-08-25_queue_items_go_last | `881636753639` |  |  | [entry_2026-08-25_queue_items_go_last.md](Project_Task/completed_241_270/entry_2026-08-25_queue_items_go_last.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 3 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 3 |
 | feature_plan | `287958951528` |  |  | [feature_plan.md](Implementation/rule_monitoring/helpers/feature_plan.md) | (파일) | 1 |

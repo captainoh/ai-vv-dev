@@ -1341,6 +1341,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
         return []
     rel = str(path.relative_to(root)).replace("\\", "/")
     out: list[Finding] = []
+    queue_prev: int | None = None
     doc = load(path, root)
     sec = 0
     # 🔴 D6 — «닫힌 번호를 가리키는가». 새 순회를 만들지 않고 아래 순회에 얹는다(D5 와 같다).
@@ -1371,6 +1372,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             sec = 0
             continue
         if sec == 1:
+            queue_prev = None
             if DATE_ITEM.match(line):
                 out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
                                    "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.12.1)"))
@@ -1380,6 +1382,16 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
                                    "진행 중 항목은 «닫히는 단위» 를 링크한다 (§3.13.1)"))
             elif line.startswith("|"):
                 out += _closed_while_running(root, docs_dir, rel, i, line)
+        elif sec == 2 and QUEUE_ROW.match(line):
+            # 🔴 «번호 오름차순» — 체계 §3.13.1 (v8.131).
+            #    번호는 늘 커지므로 «끝에 붙이는 것» 이 곧 번호순 유지다.
+            #    이 저장소 규칙 중 «전부 기계» 인 드문 자리라 조건 하나로 끝난다.
+            n = int(QUEUE_ROW.match(line).group(1))
+            if queue_prev is not None and n < queue_prev:
+                out.append(Finding("W8", rel, i,
+                                   f"§2 예정 번호가 거꾸로다 — {queue_prev} 뒤에 {n}",
+                                   "새 항목은 «마지막 줄» 에 더한다 (체계 §3.13.1)"))
+            queue_prev = n
         elif sec == 2 and DATE_ITEM.match(line):
             out.append(Finding("W8", rel, i, "§2 예정에 날짜 목록이 있다",
                                "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.12.1)"))

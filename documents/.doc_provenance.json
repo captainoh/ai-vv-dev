@@ -53,9 +53,9 @@
     "skills/doc-verify/SKILL.md": "e33f7d20f0dbf1cf37dbf82c1d61cac2ca5f7ca699c8c6f0f44347daf8229cd6",
     "skills/doc-place/SKILL.md": "79df771dacfd1ad47274b1e0588ad919dfd02d585819c727d5c8f804017b35a3",
     "skills/doc-trace/SKILL.md": "93511c4e68f9ed397a41250da72436721bbdcc288f4d5c098c78209a4b49136a",
-    "skills/doc-ocd/SKILL.md": "620c21921a08f77db1ccc98f7ddff208545395260d50b8a1e8b6485a2b880881",
-    "skills/doc-syrs/SKILL.md": "513509d5d9e46271ddd69173f793b5c94c973ce8f5b2ab1727b1b1913e62a487",
-    "skills/doc-sdd/SKILL.md": "b5277e63c640588814f983beaae8436f3be3034c21b4b3a8e557c7d1a110e040"
+    "skills/doc-ocd/SKILL.md": "05b9bbfcc56f5bce94a409f82bc91e3fec2bd0cc41dad3fb17534f37270d6a29",
+    "skills/doc-syrs/SKILL.md": "74142d728340136a761781a3ce830a0866df9d9ee39217e46704a2c72d664759",
+    "skills/doc-sdd/SKILL.md": "59559590bdfe5f081b0988893df7ac413f441a94ba1821dcaad36832b881e494"
   },
   "documents/Implementation/Skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "0a284e0bec6bf1cdeca79132f47154ec10fe0ddb397ee77c905454a1f5216679",
@@ -183,7 +183,7 @@
     "scripts/check_docs.py": "52ab98b335d08a288f61b7172604247dadd88ff1229e14a599647334fa94eb62"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "66a9b5d985d617f24491880c8de05619f5e5edc91caf7a0ae5dc7502e19d1d3b",
+    "skills/": "c9e7bda022cbdd92ec3749d948363cda08882b3290c2cd90a3eee515c92f5bbc",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "027538e4032e7d5a49c561183f08f6349f300c6a90cd3c3aa5b86c072d70f66d",
     "documents/Analysis/skill_layer_survey.md": "e11779981c0857216c8d0372c492621e6969dd6adbb36c251e51efb081b06f81"
@@ -199,12 +199,12 @@
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b"
   },
   "documents/Works/chain_surface_check/work_plan.md": {
-    "documents/Project_Task.md": "219d48c8aaa02f1bbd2a5db8bfc1bc7c3df02e55a2d8e17f7ae0c94fba93b084",
+    "documents/Project_Task.md": "c0593ba879955ba62ab4dbb5474367f120a79806ae645a2eb9fbe9d019493688",
     "documents/SyRS/SyRS.md": "af46e498151bcf7dfaf366698eb9efd9aeb46b6b455635faf88d37c335482f59",
     "documents/documentation_system/03b_non_chain.md": "3d3bb6f9f923b4a85d49afae23ef40edf65c0c42b5c367734fbabecdb98c4bdc",
-    "skills/doc-sdd/SKILL.md": "b5277e63c640588814f983beaae8436f3be3034c21b4b3a8e557c7d1a110e040",
-    "skills/doc-syrs/SKILL.md": "513509d5d9e46271ddd69173f793b5c94c973ce8f5b2ab1727b1b1913e62a487",
-    "skills/doc-ocd/SKILL.md": "620c21921a08f77db1ccc98f7ddff208545395260d50b8a1e8b6485a2b880881"
+    "skills/doc-sdd/SKILL.md": "59559590bdfe5f081b0988893df7ac413f441a94ba1821dcaad36832b881e494",
+    "skills/doc-syrs/SKILL.md": "74142d728340136a761781a3ce830a0866df9d9ee39217e46704a2c72d664759",
+    "skills/doc-ocd/SKILL.md": "05b9bbfcc56f5bce94a409f82bc91e3fec2bd0cc41dad3fb17534f37270d6a29"
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "0ef27ae26ef6ba0ab6e0fe643bb9f76f7f373cdb360a27db9bb840492bad4f81",

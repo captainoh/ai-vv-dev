@@ -3,12 +3,13 @@
 
 🔴 이 시험이 지키는 것 셋.
 
-  꺼진 것이 기본 — 설정이 없으면 «조용히» 통과한다. 이 저장소에서 처음으로
-  «밖» 을 부르는 장치라, 켜져 있는 것이 기본이면 오프라인에서 매 턴 운다([SR-45]).
+  스위치가 없다 — «부를 것이 설정되어 있으면» 돈다([SR-44]).
+  🔴 켜고 끄는 값을 두면 꺼 둔 채로 굳어 「매 문서마다」가 무너진다(2026-08-25 정정).
+  설정이 없는데 사슬을 고쳤으면 «조용히» 넘어가지 않는다 — 그 사실을 알린다([SR-45]).
 
   사슬만 — `Works/`·`scripts/` 를 고쳤다고 부르지 않는다. 층은 «경로» 가 정한다.
 
-  막지 않는다 — 어떤 경우에도 실행을 멈추지 않는다([SR-27]).
+  막지 않는다 — 되먹일 뿐 실행을 멈추지 않는다([SR-27]).
   막으면 곧 우회되고, 우회가 굳으면 켜 두어도 돌지 않는 장치가 된다.
 """
 
@@ -23,17 +24,22 @@ import surface_check_notice as H
 
 
 class TestConfigGate(unittest.TestCase):
-    def test_no_config_is_off(self):
-        root = Path(__file__).resolve().parent.parent
-        cfg = H.load_config(root / "nonexistent-root-for-test")
-        self.assertFalse(cfg.get("enabled"))
+    def test_gate_is_cmd_not_a_switch(self):
+        """🔴 «켜고 끄는 값» 을 읽지 않는다 — 조건은 `cmd` 하나다."""
+        src = (Path(H.__file__)).read_text(encoding="utf-8")
+        self.assertNotIn('get("enabled")', src)
+        self.assertIn('get("cmd")', src)
 
-    def test_broken_config_is_off(self):
+    def test_no_config_has_no_cmd(self):
+        root = Path(__file__).resolve().parent.parent
+        self.assertIsNone(H.load_config(root / "nonexistent-root-for-test").get("cmd"))
+
+    def test_broken_config_has_no_cmd(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
             (p / H.CONFIG).write_text("{not json", encoding="utf-8")
-            self.assertFalse(H.load_config(p).get("enabled"))
+            self.assertIsNone(H.load_config(p).get("cmd"))
 
 
 class TestChainFilter(unittest.TestCase):

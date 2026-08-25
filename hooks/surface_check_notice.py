@@ -6,13 +6,19 @@
 🔴 판정 로직이 «없다» — 껍데기다(`SDD` §1.2).
    바뀐 파일을 골라 `check_surface.py` 에 넘기는 것이 전부다.
 
-🔴 기본은 꺼져 있다. 이 저장소에서 처음으로 «밖» 을 부르는 장치라
-   연결·인증·몫이 없으면 안 돈다. 켜는 것은 «장치별» 설정이다 —
-   공용 규약에 박으면 다른 기계에서 검사가 통째로 죽는다([SR-45]).
+🔴 «켜고 끄는 스위치» 를 두지 않는다 ([SR-44] · 2026-08-25 정정).
+   문서를 고칠 때마다 돌아야 하는데 스위치가 있으면 꺼 둔 채로 굳는다.
+   **부를 것이 설정되어 있으면 돈다** — 그것이 유일한 조건이다.
 
-   `<root>/.surface_check.json` 에 이렇게 둔다(`.doccheck.json` 선례).
+   `<root>/.surface_check.json` 에 검토자를 둔다(`.doccheck.json` 선례).
 
-       {"enabled": true, "cmd": "…/agy.exe --sandbox --model gemini-3.7-flash"}
+       {"cmd": "…/agy.exe --sandbox --model gemini-3.7-flash --effort high"}
+
+   경로와 몫이 «장치마다» 달라 설정이 필요한 것이지, 켜고 끄려는 것이 아니다.
+
+🔴 설정이 없어도 «조용히» 넘어가지 않는다 ([SR-45]).
+   사슬 문서가 바뀌었는데 부를 것이 없으면 그 사실을 알린다 —
+   남기지 않으면 검토를 통과한 편집과 구별되지 않는다.
 
 🔴 막지 않는다([SR-27]) — 어떤 경우에도 `exit 0` 이다.
    막으면 곧 우회되고, 우회가 굳으면 켜 두어도 돌지 않는 장치가 된다.
@@ -71,19 +77,21 @@ def main() -> int:
     if root is None:
         return 0
     cfg = load_config(root)
-    if not cfg.get("enabled"):
-        return 0                  # 조용히 — 꺼 둔 것은 결함이 아니다
-
     docs = changed_chain_docs(root)
     if not docs:
-        return 0
+        return 0                  # 사슬을 안 고쳤다 — 조용한 것이 맞다
+
+    if not cfg.get("cmd"):
+        # 🔴 스위치가 아니라 «부를 것이 없다» 는 사실이다 ([SR-45]).
+        print(f"[표면] 검토자가 설정되지 않았다 — 사슬 문서 {len(docs)}건이 «검토 없이» 지나간다. "
+              f"`{CONFIG}` 에 `cmd` 를 둔다", file=sys.stderr)
+        return 2
 
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
     said = []
     for rel in docs:
-        cmd = [sys.executable, str(here), "--root", str(root), "--file", rel]
-        if cfg.get("cmd"):
-            cmd += ["--cmd", cfg["cmd"]]
+        cmd = [sys.executable, str(here), "--root", str(root),
+               "--file", rel, "--cmd", cfg["cmd"]]
         try:
             r = subprocess.run(cmd, capture_output=True, text=True,
                                timeout=cfg.get("timeout", 240),

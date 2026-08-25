@@ -21,7 +21,7 @@ import session_close_notice as H
 
 BASE = '{"counts": {"W8": 0}}'
 HEAD = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n"
-QUEUE = "\n## 2. 예정\n\n| 우선 | 항목 | 차단 |\n|---|---|---|\n| 14 | 살아 있다 | 없음 |\n"
+QUEUE = "\n## 2. 예정\n\n| 우선 | 항목 | 차단 |\n|---|---|---|\n| 14 | 살아 있다 | **차단 없음** |\n"
 
 
 def _repo(r: TempRepo, entry: str = "") -> Path:

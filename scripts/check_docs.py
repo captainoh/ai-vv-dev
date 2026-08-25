@@ -1286,6 +1286,9 @@ def _closed_while_running(root: Path, docs_dir: Path,
     return out
 
 
+# 차단 요소 칸 — «첫머리» 만 재는 값 셋 (체계 §3.13.1 · v8.139)
+BLOCK_MARKUP = re.compile(r"<[^>]*>|[*`]")
+BLOCK_VALUE = re.compile(r"(차단 없음|차단:|트리거:)")
 QUEUE_ROW = re.compile(r"^\|\s*\**(\d+)\**\s*\|")     # §2 예정 표의 «첫 칸» = 항목 번호
 # 🔴 §1 로 «올라간» 번호도 살아 있다 (v8.73) — 착수하면 §2 에서 지우고 §1 에 한 줄을 쓰므로
 #    §2 만 읽으면 «진행 중인 번호» 가 죽은 것으로 보인다. 실측: 예정 57 을 §1 로 옮기자
@@ -1421,6 +1424,18 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
                                    f"§2 예정 번호가 거꾸로다 — {queue_prev} 뒤에 {n}",
                                    "새 항목은 «마지막 줄» 에 더한다 (체계 §3.13.1)"))
             queue_prev = n
+            # 🔴 «차단 요소 칸» 의 첫머리 — 체계 §3.13.1 (v8.139 · 예정 88).
+            #    값 셋으로 시작해야 한다. «첫머리만» 본다 — 뒤 문장은 자유다.
+            #    값의 «내용» 은 재지 않는다(정말 차단인가는 읽어야 안다 · SR-28).
+            cells = line.strip().strip("|").split("|")
+            if len(cells) > 2:
+                head = BLOCK_MARKUP.sub("", cells[2]).strip()
+                if head and not BLOCK_VALUE.match(head):
+                    out.append(Finding(
+                        "W8", rel, i,
+                        f"§2 차단 요소 칸의 첫머리가 규격 밖이다 — {head[:20]}",
+                        "`차단 없음` · `차단: <무엇>` · `트리거: <조건>` 셋 중 하나로 "
+                        "시작한다 — 뒤 문장은 자유다 (체계 §3.13.1)"))
         elif sec == 2 and DATE_ITEM.match(line):
             out.append(Finding("W8", rel, i, "§2 예정에 날짜 목록이 있다",
                                "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.12.1)"))

@@ -35,17 +35,17 @@ class TestQueueOrder(unittest.TestCase):
             return codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
 
     def test_ascending_passes(self):
-        self.assertNotIn("W8", self._run("| 1 | 가 | 없다 |\n| 7 | 나 | 없다 |\n| 91 | 다 | 없다 |\n"))
+        self.assertNotIn("W8", self._run("| 1 | 가 | **차단 없음** |\n| 7 | 나 | **차단 없음** |\n| 91 | 다 | **차단 없음** |\n"))
 
     def test_out_of_order_is_reported(self):
-        self.assertIn("W8", self._run("| 1 | 가 | 없다 |\n| 91 | 나 | 없다 |\n| 7 | 다 | 없다 |\n"))
+        self.assertIn("W8", self._run("| 1 | 가 | **차단 없음** |\n| 91 | 나 | **차단 없음** |\n| 7 | 다 | **차단 없음** |\n"))
 
     def test_bold_number_still_counted(self):
         """실물은 굵게 쓴 번호가 섞여 있다 — 서식이 판정을 바꾸지 않는다."""
-        self.assertIn("W8", self._run("| **91** | 가 | 없다 |\n| 7 | 나 | 없다 |\n"))
+        self.assertIn("W8", self._run("| **91** | 가 | **차단 없음** |\n| 7 | 나 | **차단 없음** |\n"))
 
     def test_single_row_passes(self):
-        self.assertNotIn("W8", self._run("| 5 | 가 | 없다 |\n"))
+        self.assertNotIn("W8", self._run("| 5 | 가 | **차단 없음** |\n"))
 
     def test_other_sections_not_checked(self):
         """§1·§3 의 표는 이 규칙의 대상이 아니다 — 첫 칸이 번호가 아니다."""

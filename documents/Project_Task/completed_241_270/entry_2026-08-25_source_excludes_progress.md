@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-08-25
 status: reviewed
+tag: t238676722983
 ---
 
 # 260차 — 계획서가 «자기 진행 상태» 를 근거로 걸지 않는다 (2026-08-25)

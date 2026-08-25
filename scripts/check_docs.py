@@ -1765,6 +1765,40 @@ def check_source_progress(doc: Doc) -> list[Finding]:
     return out
 
 
+# ── D21 사슬 문서의 «존재» 검사 (체계 §4.1.1 · 층 규율) ────────────────────
+#   🔴 세 skill 이 이름 대어 적어 둔 위반인데 «재는 자리» 가 없어 남아 있었다.
+#      실측(2026-08-25): 머리글 「하위」 1건 · 정본 포인터 2건.
+DOWN_ROW = re.compile(r"^\|\s*\*\*하위\*\*\s*\|(.*)\|")
+MD_LINK = re.compile(r"\]\(")
+POINTER = re.compile(r"정본은.*\]\([^)]+\.md\).{0,12}§\d")
+
+
+def check_chain_existence(doc: Doc) -> list[Finding]:
+    """D21 사슬 문서가 «하위 목록» 이나 «절 번호 붙은 정본 포인터» 를 담았다.
+
+    둘 다 층 규율 위반이다 — 하위가 바뀌면 상위가 낡는다.
+    🔴 정본 «선언» 만 본다 — 그냥 절을 가리키는 참조는 `R2` 의 몫이다.
+    """
+    if (doc.frontmatter.get("type") or "").strip() not in UPSTREAM_CHAIN_TYPES:
+        return []
+    out: list[Finding] = []
+    head = doc.lines[doc.fm_end + 1:][:HEAD_TABLE_SCAN]
+    for line in head:
+        m = DOWN_ROW.match(line)
+        if m and len(MD_LINK.findall(m.group(1))) > 1:
+            out.append(Finding("D21", doc.rel, doc.fm_end + 1,
+                               f"머리글 「하위」 행이 문서 {len(MD_LINK.findall(m.group(1)))}개를 가리킨다",
+                               "진입점 하나만 적는다 — 하위가 늘면 이 문서를 고치게 된다 (층 규율)"))
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1]:
+            continue
+        if POINTER.search(re.sub(r"<!--.*?-->", "", line)):
+            out.append(Finding("D21", doc.rel, i,
+                               "정본 포인터에 절 번호가 붙었다",
+                               "문서 이름까지만 가리킨다 — 하위 구조가 바뀌면 낡는다"))
+    return out
+
+
 def fm_list(doc: Doc, key: str) -> list:
     """frontmatter 의 «대괄호 목록» 을 읽는다 — 여러 줄에 걸쳐도 이어 붙인다.
 
@@ -2634,6 +2668,7 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
 #   🔴 머리글 구역(앞 40줄)의 «라벨»만 인정한다. 본문 낱말을 세면 오탐이 난다 —
 #      실측에서 「상위 버전 대기」·「상위 링크는 E3 예외」가 잡혔다.
 UPSTREAM_LABEL = re.compile(r"^[|>].*\*\*(상위|변경 대상)\*\*")
+UPSTREAM_CHAIN_TYPES = frozenset({"mrs", "ocd", "syrs", "sdd", "sdd_top"})
 UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없|불필요|해당 없)")
 HEADER_LINES = 40
 
@@ -2652,7 +2687,12 @@ def check_upstream(doc: Doc) -> list[Finding]:
     #   🔴 깊이로 유형을 «추정»한다 — 검사기는 프로젝트 유형을 모른다. 대리 지표임을 밝혀 둔다.
     is_works = "Works" in parts
     is_tool_impl = "Implementation" in parts and len(parts) == 4
-    if doc.name not in PLAN_NAMES or not (is_works or is_tool_impl):
+    # 🔴 사슬 문서도 본다 (2026-08-25 · 체계 §4.1.1 계열 표).
+    #    규격은 「사슬 문서 · Works 계획서 → `상위` 또는 `변경 대상`」인데
+    #    재는 자리가 «Works 쪽에만» 있어 진입점급 8건이 어느 검사에도 안 걸렸다.
+    #    폴더가 된 설계 조각은 `rule_file` 이라 여기 오지 않는다 — `D12` 가 본다.
+    is_chain = (doc.frontmatter.get("type") or "").strip() in UPSTREAM_CHAIN_TYPES
+    if not is_chain and (doc.name not in PLAN_NAMES or not (is_works or is_tool_impl)):
         return []
     head = "\n".join(doc.lines[:HEADER_LINES])
     if any(UPSTREAM_LABEL.match(l) for l in doc.lines[:HEADER_LINES]):
@@ -2753,12 +2793,27 @@ def check_header_rows(doc: Doc) -> list[Finding]:
     need = list(HEADER_ROWS[kind])
     if kind in ("sdd", "sdd_top") and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
         need.append("ID 접두")                    # 항목을 부여한 설계만
+    out: list[Finding] = []
+    # 🔴 라벨만 보면 «있는데 빈» 행을 통과시킨다 (2026-08-25).
+    #    `—` 는 「해당 없음」을 밝힌 것이라 빈 칸이 아니다.
+    for line in head:
+        m = ROW_LABEL.match(line)
+        if not m:
+            continue
+        label = m.group(1).strip()
+        if not any(w in label for w in need):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and not cells[1]:
+            out.append(Finding("D12", doc.rel, doc.fm_end + 1,
+                               f"머리글 표의 「{label}」 칸이 비었다",
+                               "해당 없음이면 `—` 로 밝힌다 (체계 §4.1.1)"))
     missing = [w for w in need if not any(w in x for x in labels)]
-    if not missing:
-        return []
-    return [Finding("D12", doc.rel, doc.fm_end + 1,
-                    f"머리글 표에 「{'」·「'.join(missing)}」 행이 없다",
-                    f"`type: {kind}` 계열의 필수 행이다 (체계 §4.1.1)")]
+    if missing:
+        out.append(Finding("D12", doc.rel, doc.fm_end + 1,
+                           f"머리글 표에 「{'」·「'.join(missing)}」 행이 없다",
+                           f"`type: {kind}` 계열의 필수 행이다 (체계 §4.1.1)"))
+    return out
 
 
 def check_references(doc: Doc) -> list[Finding]:
@@ -3193,6 +3248,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_zones(doc)
         findings += check_upstream(doc)
         findings += check_source_progress(doc)
+        findings += check_chain_existence(doc)
         findings += check_chain(doc)
         findings += check_header_rows(doc)
         findings += check_readability(doc, th)
@@ -3221,7 +3277,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3258,6 +3314,7 @@ CODE_DESC = {
     "D18": "마커에 정의 줄이 없다",
     "D19": "설계 항목 범위 표기가 낡았다",
     "D20": "계획서가 «자기 진행 상태» 를 근거로 걸었다",
+    "D21": "사슬 문서가 «하위 목록» 이나 «절 번호 붙은 정본 포인터» 를 담았다",
 }
 
 

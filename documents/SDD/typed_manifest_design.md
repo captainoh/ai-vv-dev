@@ -13,7 +13,7 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 |------|------|
 | **진입점** | [`SDD_Top`](SDD_Top.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
 | **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
-| **하위** | [`asset_sync`](../Implementation/Deploy/asset_sync/feature_plan.md)<!--r709545326309--> · [`profile_bootstrap`](../Implementation/Deploy/profile_bootstrap/feature_plan.md)<!--r580529733832--> |
+| **하위** | **Unit `Deploy` — Feature 둘.** 목록은 [`Implementation/Deploy/`](../Implementation/Deploy/) 가 갖는다 |
 | **성격** | **갱신** — 배포 층이 살아 있는 동안 고쳐 나간다 |
 | **상태** | **구현됨** — `install/` 배포기 **3종**이 돌고 Feature 둘이 실재한다(2026-08-17 정정) |
 | **ID 접두** | **`TM`** — 이 설계의 항목은 `DD-TM-NN` 이다([체계 §4.2.5]<!--r619387331328-->) |

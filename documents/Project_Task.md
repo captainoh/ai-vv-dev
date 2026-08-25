@@ -23,7 +23,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 사슬 문서 «문장 표면» 점검 판정 | 6단 Phase 6 완료 | [chain_surface_check](Works/chain_surface_check/work_task.md)<!--r391312922518--> |
+| — | 없다 | 다음 착수는 §2 대기열에서 고른다 |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -94,7 +94,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **241~270차** | 2026-08-23 ~ | 14 | [completed_241_270](Project_Task/completed_241_270.md)<!--r361420142971--> |
+| **241~270차** | 2026-08-23 ~ | 15 | [completed_241_270](Project_Task/completed_241_270.md)<!--r361420142971--> |
 | **211~240차** | 2026-08-19 ~ | 30 — 찼다 | [completed_211_240](Project_Task/completed_211_240.md)<!--r406366462049--> |
 | 181~210차 | 2026-08-17 ~ 08-19 | 30 — 찼다 | [completed_181_210](Project_Task/completed_181_210.md)<!--r696984145547--> |
 | **151~180차** | 2026-08-16 ~ | 30 | [completed_151_180](Project_Task/completed_151_180.md)<!--r138632100666--> |

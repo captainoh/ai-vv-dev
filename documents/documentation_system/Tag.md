@@ -52,7 +52,7 @@ tag: t185390181258
 | 0018_reject_bundling_for_deploy | `547908311624` |  | 수동 | [0018_reject_bundling_for_deploy.md](../Decisions/0018_reject_bundling_for_deploy.md) | (파일) | 6 |
 | 0019_widen_d15_not_the_axis | `604719238551` |  | 수동 | [0019_widen_d15_not_the_axis.md](../Decisions/0019_widen_d15_not_the_axis.md) | (파일) | 12 |
 | 0020_reject_skeleton_report_check | `181043695259` |  |  | [0020_reject_skeleton_report_check.md](../Decisions/0020_reject_skeleton_report_check.md) | (파일) | 8 |
-| 0021_surface_check_by_external_model | `825763168345` |  |  | [0021_surface_check_by_external_model.md](../Decisions/0021_surface_check_by_external_model.md) | (파일) | 4 |
+| 0021_surface_check_by_external_model | `825763168345` |  |  | [0021_surface_check_by_external_model.md](../Decisions/0021_surface_check_by_external_model.md) | (파일) | 6 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](00_notation.md) | (파일) | 1 |
 | 01_categories | `475985684991` |  |  | [01_categories.md](../SDD/rule_monitoring/01_categories.md) | (파일) | 3 |
 | 01_scope | `885277681207` |  |  | [01_scope.md](01_scope.md) | (파일) | 4 |
@@ -472,7 +472,7 @@ tag: t185390181258
 | completed_151_180 | `138632100666` |  |  | [completed_151_180.md](../Project_Task/completed_151_180.md) | (파일) | 3 |
 | completed_181_210 | `696984145547` |  |  | [completed_181_210.md](../Project_Task/completed_181_210.md) | (파일) | 37 |
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](../Project_Task/completed_211_240.md) | (파일) | 31 |
-| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 15 |
+| completed_241_270 | `361420142971` |  |  | [completed_241_270.md](../Project_Task/completed_241_270.md) | (파일) | 16 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -551,6 +551,7 @@ tag: t185390181258
 | entry_2026-08-24_declaration_still_true | `521059375852` |  |  | [entry_2026-08-24_declaration_still_true.md](../Project_Task/completed_241_270/entry_2026-08-24_declaration_still_true.md) | (파일) | 3 |
 | entry_2026-08-24_generated_index_exemption | `270294223077` |  |  | [entry_2026-08-24_generated_index_exemption.md](../Project_Task/completed_241_270/entry_2026-08-24_generated_index_exemption.md) | (파일) | 1 |
 | entry_2026-08-24_summary_rows_stale | `367098843204` |  |  | [entry_2026-08-24_summary_rows_stale.md](../Project_Task/completed_241_270/entry_2026-08-24_summary_rows_stale.md) | (파일) | 1 |
+| entry_2026-08-25_chain_surface_check | `893750418020` |  |  | [entry_2026-08-25_chain_surface_check.md](../Project_Task/completed_241_270/entry_2026-08-25_chain_surface_check.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](../Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 3 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](../Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 3 |
 | feature_plan | `287958951528` |  |  | [feature_plan.md](../Implementation/rule_monitoring/helpers/feature_plan.md) | (파일) | 1 |
@@ -981,7 +982,7 @@ tag: t185390181258
 | walkthrough | `682681900397` |  |  | [walkthrough.md](../Works/tag_identifiers/walkthrough.md) | (파일) | 6 |
 | walkthrough | `688802114715` |  |  | [walkthrough.md](../Works/ocd_answer_readability/walkthrough.md) | (파일) | 5 |
 | walkthrough | `691303279120` |  |  | [walkthrough.md](../Works/generated_index_exemption/walkthrough.md) | (파일) | 3 |
-| walkthrough | `696565473600` |  |  | [walkthrough.md](../Works/chain_surface_check/walkthrough.md) | (파일) | 2 |
+| walkthrough | `696565473600` |  |  | [walkthrough.md](../Works/chain_surface_check/walkthrough.md) | (파일) | 3 |
 | walkthrough | `697885119610` |  |  | [walkthrough.md](../Works/changelog_generator_generalize/walkthrough.md) | (파일) | 2 |
 | walkthrough | `712809825131` |  |  | [walkthrough.md](../Works/tag_path_rule/walkthrough.md) | (파일) | 6 |
 | walkthrough | `720299963524` |  |  | [walkthrough.md](../Works/workspace_profile_portability/walkthrough.md) | (파일) | 6 |
@@ -1203,7 +1204,7 @@ tag: t185390181258
 | work_task | `374247090265` |  |  | [work_task.md](../Works/anchor_check/work_task.md) | (파일) | 1 |
 | work_task | `379386055794` |  |  | [work_task.md](../Works/guide_system_internals/work_task.md) | (파일) | 1 |
 | work_task | `382859982840` |  |  | [work_task.md](../Works/sdd_decomposition/work_task.md) | (파일) | 2 |
-| work_task | `391312922518` |  |  | [work_task.md](../Works/chain_surface_check/work_task.md) | (파일) | 6 |
+| work_task | `391312922518` |  |  | [work_task.md](../Works/chain_surface_check/work_task.md) | (파일) | 5 |
 | work_task | `393654050285` |  |  | [work_task.md](../Works/foldered_doc_spec/work_task.md) | (파일) | 1 |
 | work_task | `396258184707` |  |  | [work_task.md](../Works/project_task_changelog_split/work_task.md) | (파일) | 3 |
 | work_task | `425529864657` |  |  | [work_task.md](../Works/stale_banner_scope/work_task.md) | (파일) | 0 |

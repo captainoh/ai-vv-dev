@@ -193,15 +193,29 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
 
 
 # ── 기동 ─────────────────────────────────────────────────────────
-def run_external(cmd: list[str], prompt: str, timeout: int) -> tuple[bool, str]:
-    """못 돌면 (False, 사유) — 막지 않는다([SR-27])."""
+def run_external(cmd: list[str], prompt: str, timeout: int,
+                 cwd: Path | None = None) -> tuple[bool, str]:
+    """못 돌면 (False, 사유) — 막지 않는다([SR-27]).
+
+    🔴 «저장소 안» 에서 부른다. 검토자는 대상 문서를 읽어야 하는데
+       경로를 상대로 주므로 작업 디렉터리가 맞아야 한다.
+       도구마다 경로 인자가 달라(`--add-dir`·`-C`) 여기서 붙이지 않는다.
+
+    🔴 «빈 출력» 은 성공이 아니다 (2026-08-25).
+       exit 0 인데 아무 말도 안 하는 경우가 실제로 있었다 —
+       그것을 성공으로 넘기면 항목마다 「답이 없다」로 흩어져 원인이 사라진다.
+    """
     try:
         r = subprocess.run(cmd + [f"--print={prompt}"], capture_output=True,
-                           text=True, timeout=timeout, encoding="utf-8", errors="replace")
+                           text=True, timeout=timeout, encoding="utf-8",
+                           errors="replace", cwd=str(cwd) if cwd else None)
     except (OSError, subprocess.TimeoutExpired) as e:
         return False, f"부르지 못했다 — {type(e).__name__}"
     if r.returncode != 0:
         return False, f"검토자가 실패했다 — exit {r.returncode}"
+    if not r.stdout.strip():
+        tail = (r.stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
+        return False, f"검토자가 아무것도 답하지 않았다 — {tail[0][:120]}"
     return True, r.stdout
 
 
@@ -250,7 +264,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool) -> i
         print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         return 0
 
-    ok, out = run_external(cmd.split(), prompt, timeout)
+    ok, out = run_external(cmd.split(), prompt, timeout, cwd=root)
     if not ok:
         print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         return 0

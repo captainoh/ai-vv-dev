@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-08-23
+updated: 2026-08-25
 status: reviewed
 tag: t361420142971
 ---
@@ -20,6 +20,7 @@ tag: t361420142971
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 255 | 2026-08-25 | [사슬 문서의 «문장» 을 외부 검토자가 본다](completed_241_270/entry_2026-08-25_chain_surface_check.md)<!--r893750418020--> | — |
 | 254 | 2026-08-24 | [전수를 표방하던 자리에서 «수를 뺐다»](completed_241_270/entry_2026-08-24_summary_rows_stale.md)<!--r367098843204--> | — |
 | 253 | 2026-08-24 | [뒤집힌 결정을 규격·안내서가 뒤늦게 따라갔다](completed_241_270/entry_2026-08-24_declaration_still_true.md)<!--r521059375852--> | — |
 | 252 | 2026-08-24 | [생성 색인 면제를 «검사마다» 갈랐다](completed_241_270/entry_2026-08-24_generated_index_exemption.md)<!--r270294223077--> | — |

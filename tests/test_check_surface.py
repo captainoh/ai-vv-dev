@@ -18,13 +18,15 @@
 
 from __future__ import annotations
 
+import sys
 import unittest
 from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 from check_surface import (chain_docs, item_digest, mark_seen, new_lines,
-                           resolve_document, resolve_layer, section_coord, verify)
+                           resolve_document, resolve_layer, run_external,
+                           section_coord, verify)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -140,6 +142,30 @@ class TestVerify(unittest.TestCase):
         ans = f"ITEM C1\nJUDGE Yes\nLINES L{good}\nWHY x"
         r = verify(ROOT, self.REL, "OCD", ["C1"], ans)
         self.assertEqual(r[0][1], "통과")
+
+
+class TestExternal(unittest.TestCase):
+    """🔴 «빈 출력» 은 성공이 아니다 (2026-08-25 실측).
+
+    검토자가 `exit 0` 인데 아무 말도 안 하는 경우가 실제로 있었다 —
+    저장소 읽기 권한이 없어 도구가 막혔고, 그 사실이 stderr 에만 있었다.
+    성공으로 넘기면 항목마다 「답이 없다」로 흩어져 **원인이 사라진다**.
+    """
+
+    def test_empty_output_is_failure(self):
+        ok, why = run_external([sys.executable, "-c", "pass"], "x", 30)
+        self.assertFalse(ok)
+        self.assertIn("아무것도 답하지 않았다", why)
+
+    def test_nonzero_exit_is_failure(self):
+        ok, why = run_external([sys.executable, "-c", "raise SystemExit(3)"], "x", 30)
+        self.assertFalse(ok)
+        self.assertIn("실패했다", why)
+
+    def test_missing_binary_is_failure(self):
+        ok, why = run_external(["definitely-not-a-real-binary-xyz"], "x", 30)
+        self.assertFalse(ok)
+        self.assertIn("부르지 못했다", why)
 
 
 if __name__ == "__main__":

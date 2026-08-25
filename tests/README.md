@@ -7,14 +7,19 @@ docstring 에 날짜와 경위를 적어 둔다 — 무엇을 막고 있는지 �
 ## 돌리기
 
 ```bash
-python -m unittest discover -s tests -t tests      # 전부
-python -m unittest discover -s tests -t tests -v   # 이름까지
-python tests/mutate.py                             # 시험이 «비어 있지 않은가»
+python -m pytest tests            # 전부 — 정본이다 (요구 SR-17 의 검증 칸)
+python -m pytest tests -q         # 요약만
+python tests/mutate.py            # 시험이 «비어 있지 않은가»
 ```
 
-새 의존성은 없다. 표준 라이브러리(`unittest`)만 쓴다 —
-이 저장소의 스크립트가 전부 표준만으로 도는데 시험에만 `pytest` 를 요구하면
-«검사기를 돌리려면 먼저 설치해야 하는» 상태가 된다.
+**`pytest` 가 없으면 시험이 돌지 않는다.**
+**도구는 그대로다** — 검사기·hook·생성기는 여전히 **표준 라이브러리만**으로 돈다.
+「새 의존성 없음」이 지키려던 것은 *"검사기를 돌리려면 먼저 설치해야 하는 상태"* 이고,
+그 선은 지금도 지켜진다. 깨진 것은 **시험 쪽뿐**이라 문장을 그 선에 다시 그었다.
+
+> 🔴 **`unittest discover` 로 돌리지 않는다.** 클래스 밖에 쓴 시험(맨 함수)을
+> 그 실행기가 **수집하지 않아** 상당수가 **조용히 빠진 채 `OK` 가 나온다.**
+> 부분 실행에는 여전히 쓸 수 있으나 **정본이 아니다**(2026-08-25 · `예정 107`).
 
 ## 왜 만들었나
 

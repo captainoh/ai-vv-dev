@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-17
+updated: 2026-08-25
 status: reviewed
 tag: t590367564796
 source: [tests/]
@@ -31,8 +31,9 @@ source: [tests/]
 
 | 무엇 | 값 |
 |---|---|
-| 자리 | `tests/` — 표준 `unittest` 만 쓴다(새 의존성 없음) |
-| 실행 | `python -m pytest tests` |
+| 자리 | `tests/` — **도구는 표준 라이브러리만**으로 돈다. 시험만 `pytest` 를 쓴다 |
+| 실행 | `python -m pytest tests` — **정본**([SR-17]<!--r752303719889--> 검증 칸) |
+| 🔴 안 되는 것 | `unittest discover` — **맨 함수를 수집하지 않아** 조용히 빠진다(2026-08-25) |
 | 안내 | [`tests/README.md`](../../../tests/README.md) — 무엇이 덮이지 «않았는지» 도 그쪽이 적는다 |
 
 ### 9.1 무엇을 시험하나 — 경계

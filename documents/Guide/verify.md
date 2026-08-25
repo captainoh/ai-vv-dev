@@ -24,7 +24,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 pwsh install/install.ps1 -Validate                            # 중복 name·댕글링 junction 0
 pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간> -Validate
 claude mcp list                                               # 등록된 서버가 connected
-python -m unittest discover -s tests -t tests                 # IT-02·IT-12·IT-13 (2026-08-04)
+python -m pytest tests                                        # IT-02·IT-12·IT-13 (정본 · 2026-08-25)
 ```
 
 > **마지막 줄은 `-Validate` 가 «못 보는 것» 을 본다.**
@@ -175,6 +175,10 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-08-25** — **§1 의 시험 명령을 `pytest` 로 바꿨다.**
+  `unittest discover` 는 클래스 밖에 쓴 시험을 수집하지 않아 **조용히 빠뜨린다.**
+  정본은 [SR-17]<!--r752303719889--> 의 검증 칸이 정한다. 경위: `예정 107`.
 
 - **2026-08-04 (2차)** — **§1 의 출력 예시가 낡아 있었다 — `Explanatory` → `Readable Explanatory`.**
   2026-07-31 에 출력 스타일을 커스텀으로 교체하면서 **이 가이드를 안 고쳤다.**

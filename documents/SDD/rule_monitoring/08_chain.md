@@ -42,7 +42,7 @@ source: [scripts/check_docs.py]
 test.verifies ─────────────────────────────┐   선언
 test.implements → Implementation/<Unit>/<Feature>
                     └ feature_plan.implements → DD-<약칭>-NN
-                        └ sdd.implements → SR-NN                 계산값
+                        └ sdd.implements → SR-nnnn                 계산값
 ```
 
 **경로 선택이 판단이다.** 한 칸씩 잇는 사슬([체계 §4.2.5]<!--r619387331328-->)을 그대로 거꾸로 탄다 —

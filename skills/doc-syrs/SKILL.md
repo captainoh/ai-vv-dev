@@ -23,7 +23,8 @@ version: 0.1.0
 > | 검사 코드 | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「SyRS」 |
 >
-> **짝 skill**: 설계 쪽은 [`doc-sdd`](../doc-sdd/SKILL.md) 가 갖는다.
+> **짝 skill**: 설계 쪽은 [`doc-sdd`](../doc-sdd/SKILL.md), 구현 쪽은
+> [`doc-impl`](../doc-impl/SKILL.md) 가 갖는다.
 
 > [!IMPORTANT]
 > **층 규율 — 상위층은 하위층의 «내용» 을 담지 않는다** 🔴 (2026-08-23 · 사용자 결정)
@@ -145,10 +146,16 @@ version: 0.1.0
 type: syrs
 updated: 2026-08-23
 status: draft          # draft | reviewed | stale | skeleton
-implements: [OC-0001]  # OCD 시나리오. OCD 가 없으면 비운다
+tag: t689615740742     # 파일 닻 — 기계가 심는다(아래)
+implements: [OC-0001, OC-0002,
+             OC-0003]  # OCD 시나리오. 없으면 «필드째» 뺀다 · 여러 줄에 걸쳐도 된다
 source: [README.md, manifest.yaml, install/install.ps1]
 ---
 ```
+
+> **`tag:` 는 «기계가 심는» 유일한 필드다**([체계 §4.2]<!--r703342184161--> · `v8.122`).
+> `gen_tags.py --plant-anchors` 가 멱등으로 심으므로 **손으로 값을 짓지 않고**,
+> 한 번 심으면 **바꾸지 않는다** — 번호가 갈리면 그것을 가리키는 참조가 통째로 죽는다.
 
 **`implements` 는 «바로 위» 를 가리킨다** — SyRS 의 바로 위는 **`OCD` 시나리오**(`OC-`)다.
 요구 ID(`SR-`)나 설계를 가리키면 `검사 D10`(계열 대조)이 잡는다.
@@ -222,7 +229,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 | 이미 시작했으면 | 🔴 **바꾸지 않는다** |
 | 재사용 | ❌ 하지 않는다 |
 
-> **왜 `SR-nn` 이 아니라 `SR-nnnn` 으로 적나** — `nn` 은 **두 자리로 읽힌다.**
+> **왜 `SR-nnnn` 이 아니라 `SR-nnnn` 으로 적나** — `nn` 은 **두 자리로 읽힌다.**
 > 자리표시를 두 글자로 두면 그것이 **규격처럼 읽혀** 프로젝트가 자리수를 고를 자유를 잃는다.
 > 이 문서는 자리표시를 **`nnnn`** 으로 통일하되, **그것도 네 자리라는 뜻이 아니다** —
 > `SR-1` 도 `SR-001` 도 `SR-00012` 도 규격 안이다.

@@ -171,7 +171,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
 | `OCD` | 누가 **어떤 흐름으로** 쓰나 | `doc-ocd` |
 | `SyRS` | **무엇을** 해야 하나 · 어떻게 검증하나 | `doc-syrs` |
 | `SDD` | **어떻게** 이루나 | `doc-sdd` |
-| `Implementation` | **어떤 순서로** 만들었나 | 이 문서 |
+| `Implementation` | **어떤 순서로** 만들었나 | `doc-impl` |
 
 **한 층을 건너뛰지 않는다.** 건너뛰면 그 층이 영영 안 채워진다 —
 실사고: `SyRS` 가 `OCD` 를 두고도 `implements` 를 두 달 안 가졌다(체계 `v8.124`).

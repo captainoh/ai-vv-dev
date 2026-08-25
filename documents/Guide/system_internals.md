@@ -753,7 +753,7 @@ sync_refs(root)     SYNC_DIRS = documents/ · skills/ · profiles/ · directives
 | 정의처(`<!--t-->`)가 있는 줄 | 자기를 가리키는 참조는 뜻이 없다 |
 | frontmatter | `implements: [SR-52]` 에 열쇠가 붙어 **YAML 이 깨진다** |
 | 링크 목적지 | `](Decisions/ADR-…_x.md)` 안에 붙으면 **경로가 깨진다** |
-| 자리표시자(`SR-NN`) | 예시다 |
+| 자리표시자(`SR-nnnn`) | 예시다 |
 | **인라인 코드 span** | 그 안은 글자가 **그대로 보인다** — 숨은 번호가 화면에 노출된다 |
 
 **다섯 중 넷이 «사고로» 생겼다** — 2026-08-18~19 에 각각

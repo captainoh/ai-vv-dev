@@ -236,4 +236,4 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 | junction | Windows 폴더 링크. 원본을 고치면 즉시 반영된다 |
 | `-DryRun` | 실제로 바꾸지 않고 **무엇을 할지만** 출력하는 모드 |
 | graceful skip | 선택 패키지가 없을 때 **오류 없이 그 단계만 건너뛰는** 동작 |
-| SR-NN | `SyRS` 의 요구 식별자. 이 문서의 *"왜"* 는 거기 있다 |
+| SR-nnnn | `SyRS` 의 요구 식별자. 이 문서의 *"왜"* 는 거기 있다 |

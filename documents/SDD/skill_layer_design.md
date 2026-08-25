@@ -131,7 +131,7 @@ skills/<name>/
 
 | 묶음 | 스킬 | 왜 한 묶음인가 |
 |---|---|---|
-| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd`** — 사슬 층별(2026-08-23) | 같은 체계를 가리키고 **같이 바뀐다** |
+| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별(2026-08-23 · 넷째는 08-25) | 같은 체계를 가리키고 **같이 바뀐다** |
 | **문서 도구** | `change-contract` | 다른 저장소에도 설치된다 — `boundary`가 다르다 |
 | **저장소 운용** | `subtree-absorb` · `wiki-compile` · `wiki-consult` | git·위키 운용 |
 | **변환** | `pandoc-slide-optimizer` | 문서 체계와 무관한 독립 도구 |
@@ -215,7 +215,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 ## 변경이력
 
 - **2026-08-23** — **사슬 층별 skill 셋을 「문서 절차」 묶음에 더했다**(§2) —
-  `doc-ocd`·`doc-syrs`·`doc-sdd`. **한 체계의 층이라 함께 낡는다** —
+  `doc-ocd`·`doc-syrs`·`doc-sdd`·`doc-impl`. **한 체계의 층이라 함께 낡는다** —
   체계 `v8.124`·`v8.126` 이 이틀 사이에 셋 다 낡게 만들었고 12곳을 한 번에 고쳤다.
   경위: [`chain_skills_alignment`](../Works/chain_skills_alignment/walkthrough.md)<!--r772884892354-->
 

@@ -22,7 +22,8 @@ version: 0.1.0
 > | 검사 코드 | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「SDD_Top」 |
 
-> **짝 skill**: 요구는 [`doc-syrs`](../doc-syrs/SKILL.md) · 운용 개념은 [`doc-ocd`](../doc-ocd/SKILL.md).
+> **짝 skill**: 요구는 [`doc-syrs`](../doc-syrs/SKILL.md) · 운용 개념은 [`doc-ocd`](../doc-ocd/SKILL.md) ·
+> 구현은 [`doc-impl`](../doc-impl/SKILL.md).
 
 > [!IMPORTANT]
 > **층 규율 — 상위층은 하위층의 «내용» 을 담지 않는다** 🔴 (2026-08-23 · 사용자 결정)
@@ -190,10 +191,15 @@ version: 0.1.0
 type: sdd_top          # 또는 sdd — §3.2 표
 updated: 2026-08-23    # 절대 날짜
 status: draft          # draft | reviewed | stale | skeleton
+tag: t480729162539     # 파일 닻 — 기계가 심는다(아래)
 implements: [SR-02, SR-03]   # 🔴 사슬형만. 지도형은 «비운다»
 source: [lib/core/sync/]     # 근거 파일 — 신선도 추적의 «유일한» 입력
 ---
 ```
+
+> **`tag:` 는 «기계가 심는» 유일한 필드다**([체계 §4.2]<!--r703342184161--> · `v8.122`).
+> `gen_tags.py --plant-anchors` 가 멱등으로 심으므로 **손으로 값을 짓지 않고**,
+> 한 번 심으면 **바꾸지 않는다** — 번호가 갈리면 그것을 가리키는 참조가 통째로 죽는다.
 
 | `type` | 어느 파일 |
 |---|---|
@@ -202,6 +208,18 @@ source: [lib/core/sync/]     # 근거 파일 — 신선도 추적의 «유일한
 
 **`implements` 는 «바로 위» 를 가리킨다** — SDD 의 바로 위는 **`SyRS` 요구**(`[SR-02]`)다.
 요구가 아니라 시험·구현을 가리키면 `검사 D10`(계열 대조)이 잡는다.
+
+**하위 설계는 «설계 항목» 을 요구와 «함께» 적는다**([체계 §4.2.5]<!--r619387331328-->).
+
+| 이 설계가 | `implements` | 예 |
+|---|---|---|
+| `SyRS` 를 직접 받는다 | 요구만 | `[SR-02, SR-03]` |
+| **다른 설계를 받는다**(하위 설계) | **요구 + 설계 항목** | `[SR-55, DD-DS-07]` |
+
+**`DD-` 가 섞인 것은 위반이 아니다.** 실물이 그렇게 쓴다 —
+`tag_tool_design` 이 `SR-53`~`SR-60` 과 `DD-DS-04`~`DD-DS-11` 을 함께 담는다.
+**그 행을 모르면 실물을 결함으로 오판하거나, 새 하위 설계에서 `DD-` 를 빠뜨려
+설계 간 사슬을 끊는다.**
 
 > **`source:` 가 가장 중요하다.** 없으면 *"근거는 바뀌었는데 문서는 그대로"* 를
 > **기계가 감지할 수 없다.** `doc-trace` 의 1단(역인덱스)이 통째로 비게 된다.

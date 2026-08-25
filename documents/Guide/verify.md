@@ -216,4 +216,4 @@ Install-Module powershell-yaml -Scope CurrentUser
 | graceful skip | 조건이 안 맞아 **오류 없이 그 단계만 건너뛰는** 동작 |
 | 부록 A | 작업공간 `CLAUDE.md` 의 **마커 밖** 구역. 배포기가 손대지 않는다 |
 | 되풀이되는 시험 | 배포·변경마다 다시 도는 시험 → `Integration_Test/` |
-| SR-NN | `SyRS` 의 요구 식별자 |
+| SR-nnnn | `SyRS` 의 요구 식별자 |

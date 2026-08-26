@@ -20,9 +20,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+# 세는 «대상» — 평문만 본다. Tag 참조 `[Q-n]<!--r번호-->` 는 검사 D15 의 몫이다
 QREF = re.compile(r"예정 (\d+)")
-RUNNING_REF = re.compile(r"예정\s*(\d+)")
-QUEUE_ROW = re.compile(r"^\|\s*\**(\d+)\**\s*\|")
+
+# 살아 있는 번호를 «거두는» 쪽 — 두 표기를 다 읽는다 (check_docs.py 와 같은 꼴 · 274차)
+RUNNING_REF = re.compile(r"(?:예정\s*|\bQ-)(\d+)")
+QUEUE_ROW = re.compile(r"^\|\s*\**(?:\[\s*\bQ-)?(\d+)\]?\**")
 
 # 박제·누적 — 그 안의 죽은 번호는 정상이다
 FROZEN_TYPE = {
@@ -108,6 +111,9 @@ def scan(root: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, type=Path)
+    # 🔴 «살아 있는» 쪽이 Q-120 의 진짜 대상이다 (280차) — 죽은 번호는 더 나빠지지 않는다
+    ap.add_argument("--show", choices=["dead", "live", "both"], default="dead",
+                    help="자세히 볼 갈래 (기본: dead)")
     args = ap.parse_args()
 
     r = scan(args.root)
@@ -122,8 +128,11 @@ def main() -> int:
     print()
     print("죽은 번호 분포:", Counter(h[2] for h in dead).most_common())
     print()
-    for rel, no, n, _ in dead:
-        print(f"{rel}:{no}  예정 {n}")
+    want = {"dead": {"dead"}, "live": {"live"}, "both": {"dead", "live"}}[args.show]
+    for rel, no, n, kind in r["hits"]:
+        if kind in want:
+            mark = "" if args.show != "both" else f"  [{kind}]"
+            print(f"{rel}:{no}  예정 {n}{mark}")
     return 0
 
 

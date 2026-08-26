@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-26 | `v8.141` | [대기열 항목이 «닻» 을 갖는다 (`Q-n`)](Changelog/change_log_2026-08-26_v8.141_queue_items_carry_an_anchor.md)<!--r635778673917--> | 03b_non_chain.md §3.13.1<!--r498091526149--> · 03_documents.md §3.0.1<!--r680459066554--> |
 | 2026-08-25 | `v8.140` | [판정의 근거를 둘로 넓혔다](Changelog/change_log_2026-08-25_v8.140_verdict_has_two_sources.md)<!--r257161105345--> | 03b_non_chain.md §3.13.1 — `v8.138` 소절의 검사 문단 · `검사 D23` |
 | 2026-08-25 | `v8.139` | [차단 요소 칸은 세 값으로 시작한다](Changelog/change_log_2026-08-25_v8.139_block_cell_has_three_values.md)<!--r905865548217--> | 03b_non_chain.md §3.13.1 — 소절 신설 · `검사 W8` 확장 |
 | 2026-08-25 | `v8.138` | [판정이 나면 §2 의 줄을 지운다](Changelog/change_log_2026-08-25_v8.138_delete_the_queue_row_after_a_verdict.md)<!--r446670312265--> | 03b_non_chain.md §3.13.1 — 소절 신설 · **`검사 D23`** |

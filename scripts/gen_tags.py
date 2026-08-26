@@ -890,6 +890,8 @@ def main() -> int:
                     help="열쇠 없는 .md 링크에 열쇠를 붙인다(조회)")
     ap.add_argument("--plant-anchors", action="store_true", dest="plant",
                     help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
+    ap.add_argument("--mint", type=int, default=0, metavar="N",
+                    help="«절 닻» 에 쓸 새 번호 N 개를 뽑는다 — 쓰지 않고 찍기만 한다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
     root = Path(a.root).resolve()
@@ -899,6 +901,22 @@ def main() -> int:
         return 0
 
     anchors, refs = scan(root)
+    # 🔴 «뽑기» 는 아무것도 고치지 않는다 (체계 §4.3.1 · v8.141).
+    #    사람이 «절 닻» 을 심으려면 겹치지 않는 번호가 필요한데, 그것을 얻을 길이
+    #    없어 지어내게 된다 — `doc-work` §1.7 이 금하는 바로 그 일이다.
+    #    파일 닻은 `--plant-anchors` 가 뽑아 주지만 절 닻에는 그 자리가 없었다.
+    if a.mint:
+        import secrets
+        taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
+        out = []
+        while len(out) < a.mint:
+            num = str(secrets.randbelow(9 * 10 ** 11) + 10 ** 11)
+            if num not in taken:
+                taken.add(num)
+                out.append(num)
+        for num in out:
+            print(f"t{num}")
+        return 0
     # 🔴 «심기» 는 훑기 «뒤», 나머지 일 «앞» 이다 (체계 §4.3.1 · ADR-DS-0021).
     #    이미 쓰인 번호를 알아야 겹치지 않고, 심은 뒤에는 사전이 그것을 담아야 한다.
     if a.plant:

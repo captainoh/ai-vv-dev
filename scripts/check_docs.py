@@ -1289,12 +1289,15 @@ def _closed_while_running(root: Path, docs_dir: Path,
 # 차단 요소 칸 — «첫머리» 만 재는 값 셋 (체계 §3.13.1 · v8.139)
 BLOCK_MARKUP = re.compile(r"<[^>]*>|[*`]")
 BLOCK_VALUE = re.compile(r"(차단 없음|차단:|트리거:)")
-QUEUE_ROW = re.compile(r"^\|\s*\**(\d+)\**\s*\|")     # §2 예정 표의 «첫 칸» = 항목 번호
+# 🔴 «두 표기» 를 다 받는다 (체계 §3.13.1 · v8.141) — 첫 칸이 `[Q-3]<!--t…-->` 로 바뀌었고
+#    박제에는 평문 「예정 3」이 1000건 넘게 남는다. 한쪽만 받으면 그쪽이 통째로 안 보인다.
+#    🔴 `Q-` 에 낱말 경계를 둔다 — 없으면 다른 계열의 «안쪽» 을 함께 문다.
+QUEUE_ROW = re.compile(r"^\|\s*\**(?:\[\s*\bQ-)?(\d+)\]?\**")   # §2 예정 표의 «첫 칸» = 항목 번호
 # 🔴 §1 로 «올라간» 번호도 살아 있다 (v8.73) — 착수하면 §2 에서 지우고 §1 에 한 줄을 쓰므로
 #    §2 만 읽으면 «진행 중인 번호» 가 죽은 것으로 보인다. 실측: 예정 57 을 §1 로 옮기자
 #    그 번호를 가리키던 3곳이 그 자리에서 D6 가 됐다. §1 은 첫 칸이 제목이라 «본문» 에서 찾는다.
-RUNNING_REF = re.compile(r"예정\s*(\d+)")
-QUEUE_REF = re.compile(r"예정 (\d+)")
+RUNNING_REF = re.compile(r"(?:예정\s*|\bQ-)(\d+)")
+QUEUE_REF = re.compile(r"(?:예정 |\bQ-)(\d+)")
 
 
 def _live_queue_numbers(lines: list[str]) -> set[str]:

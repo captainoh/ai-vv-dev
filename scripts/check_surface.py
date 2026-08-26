@@ -211,7 +211,8 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
 LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
 
 
-def keep_answer(path: str | None, rel: str, result: list[tuple], answer: str) -> None:
+def keep_answer(path: str | None, source: str, judged: str,
+                result: list[tuple], answer: str, text: str = "") -> None:
     """대조가 «어긋났을 때만» 검토자 원문을 남긴다.
 
     🔴 왜 남기나 — 검토자는 **비결정적**이라 다시 불러도 같은 답이 안 온다.
@@ -222,13 +223,21 @@ def keep_answer(path: str | None, rel: str, result: list[tuple], answer: str) ->
        `check_answer.py --log` 와 같은 자리이나 **이유가 다르다** — 저쪽은
        *"모델에 닿지 않게"* 밖에 두고, 이쪽은 닿아도 된다(재는 대상이 문서다).
     🔴 막지 않는다 — 남기지 못해도 `exit 0` 이다([SR-27]).
+
+    🔴 **«판정한 문서» 와 «깨운 파일» 은 다르다** (2026-08-26 실사고).
+       hook 은 고쳐진 파일로 부르는데 `resolve_document` 가 「진입점」을 따라 올라가
+       **다른 문서를 판정한다.** 종전에는 로그가 **깨운 파일** 이름만 적어,
+       그 로그로 재생하면 **엉뚱한 파일을 읽었다** — 두 세션이 각각 재현에 실패했고
+       일곱 갈래를 판 뒤에야 드러났다. **둘 다 적는다.**
+    🔴 **지문을 함께 남긴다** — *"같은 문서였나"* 를 mtime 으로 «추정» 하지 않는다.
     """
     if not path or not any(g != "통과" for _, g, _ in result):
         return
     try:
         f = Path(path)
         f.parent.mkdir(parents=True, exist_ok=True)
-        row = json.dumps({"doc": rel,
+        row = json.dumps({"judged": judged, "source": source,
+                          "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
                           "verdict": [{"item": i, "grade": g, "why": w} for i, g, w in result],
                           "answer": answer}, ensure_ascii=False)
         old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
@@ -322,10 +331,13 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool, log:
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
     for item, grade, why in bad + yes:
         print(f"  [{grade}] {item} — {why}")
-    keep_answer(log, rel, result, out)
+    keep_answer(log, rel, doc, result, out,
+                (root / doc).read_text(encoding="utf-8", errors="replace"))
     mark_seen(root, rel, state, digest)
     save_state(root, state)
-    print(f"[표면] {rel} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
+    # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).
+    where = rel if doc == rel else f"{rel} → {doc}"
+    print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
     return 0
 
 

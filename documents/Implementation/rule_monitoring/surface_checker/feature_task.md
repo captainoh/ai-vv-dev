@@ -26,6 +26,7 @@ tag: t326981465361
 | 5 | [규칙 변경 감지와 전수](feature_task/phase_05_scope.md)<!--r861693251293--> | 🟢 |
 | 6 | [후보 재료에 `Phase N` 을 넣었다](feature_task/phase_06_phase_candidate.md)<!--r724246464008--> | 🟢 |
 | 7 | [대조가 헐거웠던 두 곳을 조였다](feature_task/phase_07_evidence.md)<!--r251406535111--> | 🟢 |
+| 8 | [로그가 «판정한 문서» 를 적게 했다](feature_task/phase_08_judged_doc.md)<!--r985215099938--> | 🟢 |
 
 ## Phase 목록
 

@@ -1643,6 +1643,109 @@ def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
 #      검사를 하나 더한 커밋은 검사기와 정본을 «함께» 고치므로 약속이 지켜진 것처럼 보인다.
 #      실제로 2026-08-04 에 W9 를 신설하고 두 skill 표에 넣지 않아 22·21·20 으로 갈렸다.
 #      계획서가 *"v7.17 의 «부분집합» 사고를 되풀이하지 않는다"* 고 적어 둔 자리에서 났다.
+# ── 계열 지도 — 그 코드의 «지적이 찍히는» 문서 계열 (체계 §4.6 · v8.146) ──────
+#   🔴 «빈 집합» 은 «가리지 않는다» 는 뜻이다 — 모든 계열에 걸리거나, 폴더·진입점 단위라
+#      계열로 답할 수 없는 것이 여기 온다. `검사 D28` 은 «비어 있지 않은» 것만 요구한다.
+#   🔴 기계가 «유도하지 못한다» — 게이트가 상수가 아니라 경로 깊이·타입·박제에 흩어져 있다.
+#      `L2` 가 그 예다(`Works/` · 단층 `Implementation/` · 사슬 `type` 셋을 함께 본다).
+#      그래서 손으로 쓰고 «완전성만» 기계가 강제한다.
+ANY_TYPE: frozenset = frozenset()
+
+
+# 🔴 «가리지 않는» 코드도 이름을 «적는다» — 자동 기본값을 두지 않는다.
+#    기본값을 두면 새 코드가 «조용히» 보편으로 분류되어 완전성 검사가 헛돈다
+#    (2026-08-26: 그렇게 짰다가 시험이 잡았다).
+UNIVERSAL_CODES = (
+    "E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
+    "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
+    "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
+    "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
+    "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
+    "D18", "D19", "D22", "D23", "D24", "D28",
+)
+
+
+def _code_types() -> dict:
+    """코드 → 걸리는 계열. 상수를 «가져다» 써서 두 벌이 되지 않게 한다."""
+    m = {c: ANY_TYPE for c in UNIVERSAL_CODES}
+    m.update({
+        "D10": frozenset(CHAIN_SERIES) | frozenset(IMPL_TABLE_TYPES),
+        "D12": frozenset(HEADER_ROWS),
+        "D13": frozenset({"test"}),
+        "D20": frozenset(PLAN_TYPES),
+        "D21": frozenset(UPSTREAM_CHAIN_TYPES),
+        "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
+        "D26": frozenset({"ocd"}),
+        "D27": frozenset(CHAIN_SERIES),
+        "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES),
+        "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
+    })
+    return m
+
+
+# 층별 skill 과 그 skill 이 맡는 계열 (체계 §4.6 · v8.146).
+#   🔴 `CODE_REGISTRIES` 와 «축이 다르다» — 저쪽은 전수 목록, 이쪽은 선별 목록이다.
+LAYER_SKILLS = (
+    ("skills/doc-ocd/SKILL.md",  "doc-ocd",  frozenset({"ocd"})),
+    ("skills/doc-syrs/SKILL.md", "doc-syrs", frozenset({"syrs"})),
+    ("skills/doc-sdd/SKILL.md",  "doc-sdd",  frozenset({"sdd", "sdd_top"})),
+    ("skills/doc-impl/SKILL.md", "doc-impl", frozenset({"feature_plan"})),
+)
+SELFCHECK_HEAD = re.compile(r"^#{2,3}\s.*자기검사")
+
+
+def check_layer_codes(root: Path) -> list[Finding]:
+    """D28 층 전용 검사 코드가 그 층의 skill 에 없다 (체계 §4.6 · 2026-08-26).
+
+    🔴 «요구» 만 하고 «금지» 하지 않는다 — 그 층에 안 걸리는 코드를 적어 두는 것은
+       작성자의 재량이다(`doc-sdd` 가 `D13` 을 적는 것처럼).
+    🔴 파일이 없으면 조용히 건너뛴다 — 이 검사기는 다른 저장소에도 배포된다(`D3` 와 같다).
+    """
+    types = _code_types()
+    out: list[Finding] = []
+    hole = [c for c in CODE_ORDER if c not in types]
+    if hole:
+        out.append(Finding("D28", "scripts/check_docs.py", 0,
+                           f"계열 지도에 없는 코드 {len(hole)}종: {' · '.join(hole)}",
+                           "`_code_types()` 에 한 줄씩 더한다 — 빠지면 그 코드가 "
+                           "«조용히» 검사 밖으로 나간다 (체계 §4.6)"))
+    for rel, label, layer in LAYER_SKILLS:
+        f = root / rel
+        if not f.is_file():
+            continue
+        try:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        seg, on = [], False
+        for line in lines:
+            if line.startswith("#") and not on:
+                on = bool(SELFCHECK_HEAD.match(line))
+                continue
+            if on and line.startswith("## "):
+                break
+            if on:
+                seg.append(line)
+        if not seg:
+            out.append(Finding("D28", rel, 0,
+                               f"{label} 에 「자기검사」 절이 없다",
+                               "층별 skill 은 그 층에 걸리는 검사를 그 절에 적는다 (체계 §4.6)"))
+            continue
+        found: set = set()
+        for line in seg:
+            if line.lstrip().startswith("|") and line.count("|") >= 2:
+                found |= set(CELL_CODE.findall(line.split("|")[1]))
+        need = sorted(c for c in CODE_ORDER if types.get(c) and types[c] & layer)
+        missing = [c for c in need if c not in found]
+        if missing:
+            out.append(Finding("D28", rel, 0,
+                               f"{label} 에 없는 «층 전용» 코드 {len(missing)}종: "
+                               f"{' · '.join(missing)}",
+                               "그 계열에 걸리는 검사다 — 자기검사 표에 한 줄씩 더한다 "
+                               "(체계 §4.6)"))
+    return out
+
+
 CODE_REGISTRIES = (
     # 🔴 2026-08-14 — §4.6 이 04_format.md 에서 04a_checks.md 로 «파일만» 옮겨졌다(체계 v8.45).
     #    절 번호는 그대로다. 이 경로를 안 고치면 v8.3 이 넣은 「없어도 알린다」가 발화한다.
@@ -3876,6 +3979,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)
     findings += check_code_registry(root)
+    findings += check_layer_codes(root)
     findings += check_step_registry(root)
     return findings
 
@@ -3883,7 +3987,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3921,6 +4025,7 @@ CODE_DESC = {
     "D25": "상위 항목이 사슬에서 멎는다 (받는 아래가 없다)",
     "D26": "시나리오 절이 규격 밖이다",
     "D27": "상위 항목 ID 가 실재하지 않는다",
+    "D28": "층 전용 검사 코드가 그 층의 skill 에 없다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

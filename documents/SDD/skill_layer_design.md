@@ -179,6 +179,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 | `check_all` **6단계** | `check_docs.py --docs skills` — 축을 따로 돈다 |
 | 기준선 | `skills/.doc_warnings.json` — **늘었을 때만** 알린다 |
 | `hook H2` | `WATCHED_TREES` 에 `skills` 가 들어 **편집 순간에** 되먹인다 |
+| `검사 D3` · `D28` | **내용**을 본다 — 검사 코드가 목록에 있나 (`documents/` 축에서 돈다) |
 
 > **둘은 짝이다** — 검사하는 축과 **편집 순간에 말해 주는 축**이 같아야 한다.
 > 2026-08-13 에 6단계를 넣고 `hook H2` 트리를 안 넓혔더니
@@ -186,6 +187,11 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 > 시험이 그 짝을 지킨다 — `tests/test_hook_watched_trees.py`.
 
 **규격 이탈 검출은 요구 [SR-32]<!--r561898453301--> 의 몫이다** — 문서 루트만이 아니라 이 축도 대상이다.
+
+> **축이 둘이라는 것을 헷갈리지 않는다**(2026-08-26 · 체계 `v8.146`) —
+> 6단계는 `skills/` 를 **문서로서** 재고(서식·링크·가독성),
+> `검사 D3`·`D28` 은 `documents/` 축에서 돌면서 그 파일의 **내용**을 읽는다.
+> 그래서 skill 의 자기검사 표가 낡으면 **6단계가 아니라 `D28` 이 운다.**
 
 ---
 

@@ -195,6 +195,8 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>
 | `D8` | `Implementation/` 에 **완료 보고가 있다** |
 | `D10`·`D11` | `implements` 계열 대조 · 가리킨 `DD-` ID 가 절 제목에 있나 |
 | `L2` | 머리글의 `상위` 표기 |
+| `D20` | 계획서가 **자기 진행 상태**를 `source:` 로 걸었다 — `feature_task` 를 걸면 매번 `STALE` |
+| `D27` | `implements` 가 **실재하지 않는 `DD-`** 를 가리킨다 |
 | `W11` | **진행 중인데 끝나 있다** — 링크한 Phase 가 `closed` 인데 §1 에 남았다 |
 | 5단계 | Phase 색인이 실물과 맞나 |
 

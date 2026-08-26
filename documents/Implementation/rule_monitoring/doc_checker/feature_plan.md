@@ -601,6 +601,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26 (4차)** — **[Phase 157](feature_task/phase_157.md)<!--r285576673973-->** — 계열 지도와 `검사 D28`.
+  🔴 **막으려던 드리프트를 장치 자신이 갖고 있었다** — 자동 기본값이 완전성 검사를 헛돌게 했고
+  시험이 그것을 잡았다. `UNIVERSAL_CODES` 46종을 이름으로 적는 형태로 바꿨다.
+  앞 문서화는 [`check_code_layer_map`](../../../Works/check_code_layer_map/work_plan.md)<!--r602299773472-->.
+
 - **2026-08-26 (3차)** — **[Phase 154](feature_task/phase_154.md)<!--r702115429604-->** — `검사 D26`·`D27` 신설 ·
   `D10` 집합 대조 · `D21` 두 갈래 · `D25` 에 `OC` 축.
   🔴 **확장이 숨어 있던 결함 둘을 드러냈다** — `check_chain` 이 여러 줄 `implements` 의

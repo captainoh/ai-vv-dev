@@ -200,6 +200,7 @@ tag: t185390181258
 | Q-123 | `353364568212` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-124 | `467735590545` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-125 | `448731326457` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-126 | `101835051443` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-127 | `405221523373` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-13 | `743369971913` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -989,7 +990,7 @@ tag: t185390181258
 | walkthrough | `185468830616` |  |  | [walkthrough.md](../Works/rename_by_document_kind/walkthrough.md) | (파일) | 5 |
 | walkthrough | `204075159414` |  |  | [walkthrough.md](../Works/marker_rollout/walkthrough.md) | (파일) | 7 |
 | walkthrough | `207916803877` |  |  | [walkthrough.md](../Works/frontmatter_file_anchor/walkthrough.md) | (파일) | 6 |
-| walkthrough | `209493717639` |  |  | [walkthrough.md](../Works/sdd_form_checks/walkthrough.md) | (파일) | 6 |
+| walkthrough | `209493717639` |  |  | [walkthrough.md](../Works/sdd_form_checks/walkthrough.md) | (파일) | 7 |
 | walkthrough | `209713855481` |  |  | [walkthrough.md](../Works/tag_notation_by_position/walkthrough.md) | (파일) | 9 |
 | walkthrough | `216413810685` |  |  | [walkthrough.md](../Works/type_moc_template/walkthrough.md) | (파일) | 4 |
 | walkthrough | `229010749532` |  |  | [walkthrough.md](../Works/regression_test_requirement/walkthrough.md) | (파일) | 5 |
@@ -1491,7 +1492,7 @@ tag: t185390181258
 | 체계 §3.12.1 | `989667223799` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | 체계 §3.12.2 | `242670707620` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.12.2 저장소 루트 `README.md` — **담지 … | 20 |
 | 체계 §3.13 | `212867740441` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13 `Project_Task.md` — 프로젝트 전체 | 10 |
-| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 58 |
+| 체계 §3.13.1 | `498091526149` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 59 |
 | 체계 §3.13.2 | `263143846134` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 48 |
 | 체계 §3.13.3 | `781179298565` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.13.3 `feature_task` 를 Phase 별로 … | 18 |
 | 체계 §3.14 | `358220900784` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.14 `task` 문서의 3층 구조 | 47 |
@@ -1524,7 +1525,7 @@ tag: t185390181258
 | 체계 §4.2 | `703342184161` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2 frontmatter 규격 | 35 |
 | 체계 §4.2.0 | `227778700382` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 39 |
 | 체계 §4.2.1 | `497268568364` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 35 |
-| 체계 §4.2.2 | `724679467044` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 31 |
+| 체계 §4.2.2 | `724679467044` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 32 |
 | 체계 §4.2.3 | `565838243793` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.3 `type` × `status` — 허용 조합 (… | 3 |
 | 체계 §4.2.4 | `105895485722` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.4 `type` × **최상위 구역** — 무엇이 필… | 16 |
 | 체계 §4.2.5 | `619387331328` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.5 `implements` 는 «바로 위» 를 가리킨… | 49 |

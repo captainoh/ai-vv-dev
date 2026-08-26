@@ -878,6 +878,23 @@ def anchor_by_file(base: Path) -> dict:
     return out
 
 
+def _doc_roots(root: Path) -> list[Path]:
+    """`documents/` 를 가진 루트 «전부» — 하나면 그것 하나 ([SR-53]).
+
+    🔴 판정을 **베끼지 않는다** — `check_docs.find_doc_roots` 가 정본이다.
+       그쪽은 git 이 아는 파일만 보고 `node_modules` 안의 `documents` 를 거른다.
+       사본을 두면 두 도구가 «다른 루트 집합» 을 보게 된다.
+    🔴 못 불러와도 «막지 않는다» — 종전처럼 루트 하나로 돈다(SR-27 과 같은 선).
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_docs import find_doc_roots
+        found = [p for p in find_doc_roots(root, DOCS) if (p / DOCS).is_dir()]
+        return sorted(found) or [root]
+    except Exception:
+        return [root]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -902,6 +919,29 @@ def main() -> int:
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
+    #    각자 `documents/` 를 가지면 «루트 목록» 을 받아 루트마다 독립적으로 돈다.
+    #    🔴 목록을 «선언하지» 않는다 — 흡수·제거 때마다 갈라진다(작업 원칙 WP-21).
+    #       판정은 `check_docs.find_doc_roots` 가 갖는다. 사본을 두지 않는다.
+    #    🔴 `--mint` 는 루트를 가리지 않는다 — 번호는 저장소 전체에서 겹치면 안 된다.
+    roots = _doc_roots(root)
+    if len(roots) > 1 and not a.mint:
+        print(f'[gen_tags] 문서 루트 {len(roots)}개 — 루트마다 돈다')
+    rc = 0
+    for r in roots:
+        if len(roots) > 1 and not a.mint:
+            print(f'[gen_tags] ── {r.relative_to(root).as_posix() or "."}')
+        rc |= run_root(r, a)
+    return rc
+
+
+def run_root(root: Path, a) -> int:
+    """루트 «하나» 의 일 — 훑고 맞추고 사전을 쓴다.
+
+    🔴 «루트마다 독립적으로» 돈다 ([SR-53] · 2026-08-26).
+       흡수한 module 은 **단독으로도 서야 하므로**(체계 §1.2) 사전도 자기 것을 갖는다.
+       루트를 넘는 참조는 그 루트에서 «못 찾는다» — 그것이 단독 성립의 결함이라 알린다.
+    """
     base = root / DOCS
     if not base.is_dir():
         print(f"[gen_tags] 문서 루트가 없다: {base}", file=sys.stderr)

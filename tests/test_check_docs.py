@@ -1913,12 +1913,22 @@ class TestHeaderRows(Base):
 
         조건 없이 걸면 빈 선언을 유도한다 — `ADR-DS-0014` 가 금한다.
         """
-        found = self.find(self.head("상위"), rel="documents/SDD/x_design.md",
+        found = self.find(self.head("진입점", "상위"), rel="documents/SDD/x_design.md",
                           type_="sdd", status="reviewed")
         self.assertNotIn("D12", found)
 
+    def test_entry_row_is_required_for_sdd(self):
+        """🔴 「진입점」은 «전 계열» 필수다 (체계 §4.1.1 · 2026-08-26).
+
+        종전에는 `HEADER_ROWS["sdd"]` 가 빈 튜플이라 이 자리가 조용했다 —
+        실측: 설계 6건 중 그 행을 가진 것이 1건뿐이었다.
+        """
+        found = self.find(self.head("상위"), rel="documents/SDD/x_design.md",
+                          type_="sdd", status="reviewed")
+        self.assertIn("D12", found)
+
     def test_id_prefix_required_once_an_item_exists(self):
-        body = ("| 항목 | 내용 |\n|---|---|\n| **상위** | x |\n"
+        body = ("| 항목 | 내용 |\n|---|---|\n| **진입점** | x |\n| **상위** | x |\n"
                 "\n## 2. 무엇 (DD-XX-01)\n" + self.HIST)
         found = self.find(body, rel="documents/SDD/x_design.md",
                           type_="sdd", status="reviewed")

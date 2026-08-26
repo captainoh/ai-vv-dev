@@ -35,6 +35,9 @@ source:
 
 ## 변경이력
 
+- **2026-08-26** — **[Phase 147](feature_task/phase_147.md)<!--r743065763747-->** — 머리글 표의 «금지» 축을 규격에 세웠다(`D24` · 체계 `v8.143`).
+  앞 문서화는 조율형 [`sdd_form_checks`](../../../Works/sdd_form_checks/work_plan.md)<!--r555464291927--> 가 갖는다.
+
 - **2026-08-18** — **Unit 축에 있던 Phase 5건을 받았다** — [85](feature_task/phase_85.md)<!--r887085703068--> ·
   [86](feature_task/phase_86.md)<!--r768042623400--> · [87](feature_task/phase_87.md)<!--r778024786621--> ·
   [88](feature_task/phase_88.md)<!--r906872303782--> · [89](feature_task/phase_89.md)<!--r878499826186-->.

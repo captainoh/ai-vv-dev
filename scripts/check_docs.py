@@ -788,6 +788,13 @@ NEEDS_CHANGELOG = CHAIN_TYPES | {
 }
 NEEDS_GLOSSARY = CHAIN_TYPES | {"feature_plan", "work_plan"}
 GLOSSARY_HEADING = re.compile(r"^#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
+# 🔴 사슬 문서는 «이름» 까지 규격이다 (체계 §4.2.4 · v8.143).
+#    「개정 이력」·「Changelog」로 적으면 위치 규정도 `grep` 도 그 구역을 못 찾는다.
+#    실사고: `typed_manifest_design` 이 `### 개정 이력` 으로 «넉 달» 어겼고
+#    그 구역이 문서 «맨 앞» 에서 36.6% 를 차지하고 있었다.
+#    🔴 사슬 «밖» 은 느슨하게 둔다 — 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §6).
+STRICT_CHANGELOG_TYPES = CHAIN_TYPES | {"sdd_top"}
+STRICT_CHANGELOG = re.compile(r"^#{1,6}\s*변경\s*이력\s*$")
 TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선» 한 줄
 HEAD_TABLE_SCAN = 30            # 머리글 표는 «문서 앞» 에 있다 (체계 §4.1.1)
 
@@ -821,6 +828,14 @@ def check_zones(doc: Doc) -> list[Finding]:
         out.append(Finding("W14", doc.rel, 1, "변경이력 구역이 없다",
                            f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4) — "
                            "한 곳에 모으는 계열은 «구역 + 색인 포인터» 로 둔다"))
+    if t in STRICT_CHANGELOG_TYPES:
+        live = [l for i, l in enumerate(body) if not doc.in_fence[doc.fm_end + 1 + i]]
+        heads = [l for l in live if CHANGELOG_HEADING.match(l)]
+        if heads and not any(STRICT_CHANGELOG.match(l) for l in heads):
+            out.append(Finding("W14", doc.rel, 1,
+                               f"변경이력 구역의 이름이 규격 밖이다 — {heads[0].strip()!r}",
+                               "사슬 문서는 «정확히 「변경이력」» 이다 (체계 §4.2.4) — "
+                               "다른 낱말이면 위치 규정도 grep 도 그 구역을 못 찾는다"))
     if t in NEEDS_GLOSSARY and not any(GLOSSARY_HEADING.match(l) for l in body):
         out.append(Finding("W14", doc.rel, 1, "용어 요약표가 없다",
                            f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4 · 작업 원칙 WP-17)"))
@@ -1885,7 +1900,22 @@ def _mapping_table(doc: Doc) -> dict:
     🔴 서식이 규격이 된 근거가 여기 있다 — 변형이 오면 매핑이 «조용히» 빈다.
     """
     out: dict = {}
-    for line in doc.lines:
+    # 🔴 «자리» 로 한정한다 (체계 §3.4.2 · v8.143). 종전에는 문서 «전체» 를 훑어
+    #    본문의 무관한 표가 이행표 행으로 읽혔다(실측 1건 · `documentation_system_design` L321).
+    #    🔴 §0 이 «없으면» 문서 전체로 물러선다 — 넓지만 살아 있다(조용해지는 것보다 낫다).
+    lo, hi = None, len(doc.lines)
+    for i, line in enumerate(doc.lines):
+        m = HEAD_SEC.match(line)
+        if not m:
+            continue
+        if m.group(1).split(".")[0] == "0":
+            if lo is None:
+                lo = i
+        elif lo is not None:
+            hi = i
+            break
+    scope = doc.lines[lo:hi] if lo is not None else doc.lines
+    for line in scope:
         m = MAP_CELLS.match(line)
         if not m:
             continue
@@ -2817,10 +2847,44 @@ HEADER_ROWS = {
     "decision":        ("성격",),
     "completed":       ("진입점", "성격"),
     "completed_entry": ("구간", "경위", "성격"),
-    "sdd":             (),                       # 「ID 접두」는 조건부 — 아래
+    "sdd":             ("진입점",),               # 「ID 접두」는 조건부 — 아래
     "sdd_top":         ("형태",),
 }
 ROW_LABEL = re.compile(r"^\|\s*\**([^|*]{1,20}?)\**\s*\|")
+
+
+# 🔴 «두면 안 되는» 행 — 축이 `D12` 와 반대다 (체계 §4.1.1 · v8.143).
+#    「수명주기」는 `type` 에서 «유도된다»(§4.2.2). 표에 또 적으면 두 곳이 갈린다 —
+#    실측(v8.58): 판정 가능한 125건 중 29건이 유도값과 어긋나 있었다.
+#    🔴 «낱말 포함» 으로 본다 — `D12` 의 라벨 판정과 같은 규율이다.
+FORBIDDEN_ROWS = ("수명주기",)
+
+
+def check_forbidden_rows(doc: Doc) -> list[Finding]:
+    """D24 머리글 표에 «두면 안 되는» 행이 있다 (체계 §4.1.1 · 2026-08-26).
+
+    🔴 «문서 단위» 다 — 머리글 표만 보므로 파일 하나로 판정된다.
+    🔴 래칫이다 — 실측 137건·20계열을 기준선이 흡수하고 새것만 막는다.
+       고치는 것은 체계 §5.4 의 「손댈 때 함께」가 맡는다.
+    """
+    kind = (doc.frontmatter.get("type") or "").strip()
+    if not kind or kind in LEGACY_TYPE or kind == "stub" or kind not in VALID_TYPE:
+        return []
+    head = doc.lines[doc.fm_end + 1:][:HEAD_TABLE_SCAN]
+    out: list[Finding] = []
+    for off, line in enumerate(head):
+        m = ROW_LABEL.match(line)
+        if not m:
+            continue
+        label = m.group(1).strip()
+        for bad in FORBIDDEN_ROWS:
+            if bad in label:
+                out.append(Finding("D24", doc.rel, doc.fm_end + 2 + off,
+                                   f"머리글 표에 「{label}」 행이 있다",
+                                   "`type` 에서 유도되는 값이다 (체계 §4.1.1 · §4.2.2) — "
+                                   "두 곳에 두면 갈린다"))
+                break
+    return out
 
 
 def check_header_rows(doc: Doc) -> list[Finding]:
@@ -3420,6 +3484,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_upstream(doc)
     out += check_chain(doc)
     out += check_header_rows(doc)
+    out += check_forbidden_rows(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
     out += check_section_refs(doc, root)
@@ -3459,6 +3524,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_chain_existence(doc)
         findings += check_chain(doc)
         findings += check_header_rows(doc)
+        findings += check_forbidden_rows(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
@@ -3487,7 +3553,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3521,6 +3587,7 @@ CODE_DESC = {
     "D16": "기록 행의 절 참조에 열쇠가 없다",
     "D22": "본문의 절 참조에 열쇠가 없다",
     "D23": "ADR 이 닫은 예정 항목이 §2 에 남았다",
+    "D24": "머리글 표에 «두면 안 되는» 행이 있다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

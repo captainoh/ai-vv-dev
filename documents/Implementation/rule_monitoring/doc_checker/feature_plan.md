@@ -601,6 +601,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26** — **[Phase 148](feature_task/phase_148.md)<!--r380290979930-->** — SDD 양식 검사 넷(`D24` 신설 · `W14` 조임 · `D12` 확장 · 이행표 파서).
+  앞 문서화는 조율형 [`sdd_form_checks`](../../../Works/sdd_form_checks/work_plan.md)<!--r555464291927--> 가 갖는다.
+
 - **2026-08-24** — **한 상수가 끄던 판정 셋을 «검사마다» 갈랐다**
   ([Phase 146](feature_task/phase_146.md)<!--r574636738737-->) — 체계 `v8.128`.
   `검사 D15` 의 생성 색인 면제를 걷고, `검사 W2` 에는 **넣었다** —

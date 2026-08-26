@@ -1670,8 +1670,14 @@ class TestChainSeries(Base):
         self.assertIn("D10", self.chain("sdd", "[SDD §2]",
                                         rel="documents/SDD/x_design.md"))
 
+    # 🔴 이행표를 함께 둔다 (2026-08-26 · 체계 v8.144) — `D10` 이 「상위를 선언했는데
+    #    이행표가 없다」도 보게 되어, 없이 두면 «계열 대조» 가 아닌 이유로 울어
+    #    이 시험이 무엇을 재는지 흐려진다. 그 축은 `test_check_d25.py` 가 따로 잰다.
+    IMPL_TABLE = ("\n## 0. 어느 절이 어느 요구를 이행하나\n\n| 요구 | 절 | 이행물 |\n|---|---|---|\n| SR-50 | **§2** | 무엇 |\n")
+
     def test_sdd_pointing_at_a_requirement_is_clean(self):
         self.assertNotIn("D10", self.chain("sdd", "[SR-50, SR-52]",
+                                           body=self.HEAD + self.IMPL_TABLE,
                                            rel="documents/SDD/x_design.md"))
 
     def test_chain_form_without_implements_is_caught(self):

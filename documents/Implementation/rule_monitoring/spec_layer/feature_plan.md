@@ -35,6 +35,9 @@ source:
 
 ## 변경이력
 
+- **2026-08-26 (2차)** — **[Phase 150](feature_task/phase_150.md)<!--r351402997951-->** — 이행표를 «조건부» 로 세우고 끊김 축을 열었다(체계 `v8.144`).
+  앞 문서화는 조율형 [`chain_gap_check`](../../../Works/chain_gap_check/work_plan.md)<!--r407922787353--> 가 갖는다.
+
 - **2026-08-26** — **[Phase 147](feature_task/phase_147.md)<!--r743065763747-->** — 머리글 표의 «금지» 축을 규격에 세웠다(`D24` · 체계 `v8.143`).
   앞 문서화는 조율형 [`sdd_form_checks`](../../../Works/sdd_form_checks/work_plan.md)<!--r555464291927--> 가 갖는다.
 

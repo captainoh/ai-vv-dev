@@ -601,6 +601,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26 (2차)** — **[Phase 151](feature_task/phase_151.md)<!--r507583697830-->** — `검사 D25`(끊김) 신설 · `D10` 확장 · 이행표 범위 표기 펼침.
+  🔴 첫 검출 1건이 «오탐» 이었고 그 진단이 범위 펼침을 낳았다. 앞 문서화는 [`chain_gap_check`](../../../Works/chain_gap_check/work_plan.md)<!--r407922787353-->.
+
 - **2026-08-26** — **[Phase 148](feature_task/phase_148.md)<!--r380290979930-->** — SDD 양식 검사 넷(`D24` 신설 · `W14` 조임 · `D12` 확장 · 이행표 파서).
   앞 문서화는 조율형 [`sdd_form_checks`](../../../Works/sdd_form_checks/work_plan.md)<!--r555464291927--> 가 갖는다.
 

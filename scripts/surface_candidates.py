@@ -21,7 +21,11 @@ from __future__ import annotations
 import re
 
 # ── 축별 정규식 ──────────────────────────────────────────────────
-TIME = re.compile(r"지금은|지금까지|종전에는|이전에는|현재|아직|이제|최근|20\d\d-\d\d-\d\d")
+# 🔴 「지금」을 «조사 없이» 도 문다 (2026-08-26) — 종전에는 `지금은`·`지금까지` 만 보아
+#    *"**지금** 부여된 것은 …"* 을 놓쳤다(검토자가 실동작에서 짚었다).
+#    두 옛 낱말은 `지금` 에 포함되므로 **지웠다** — 남기면 두 벌이 된다.
+#    실측(2026-08-26): C2 후보 363 → 405.
+TIME = re.compile(r"지금|종전에는|이전에는|현재|아직|이제|최근|20\d\d-\d\d-\d\d")
 HEADDATE = re.compile(r"^#{2,6}\s.*20\d\d-\d\d-\d\d")
 QUEUE = re.compile(r"예정\s*\d+")
 
@@ -34,7 +38,9 @@ QUEUE = re.compile(r"예정\s*\d+")
 #       읽는 주체가 가른다([SR-28]). 그래서 「예정 N」 때와 판정이 갈린다.
 #    실측(2026-08-26): 후보 136 → 152 · 7문서. 소급은 하지 않는다.
 CHECK_CODE = re.compile(r"검사\s+[EFWLRD]\d+|hook\s+`?H\d+|`?Phase\s+\d+")
-PATH = re.compile(r"(scripts|hooks|adapters|install)/[\w./-]+\.(py|ps1)")
+# 🔴 `tests/` 를 2026-08-26 에 넣었다 — 설계가 회귀 시험 파일을 부르는데
+#    그 경로만 빠져 있었다(`rule_monitoring_design` L49·L51). 실측: C1 152 → 157.
+PATH = re.compile(r"(scripts|hooks|adapters|install|tests)/[\w./-]+\.(py|ps1)")
 
 #   층마다 «아래» 가 다르다 — 자기 층 ID 는 혼입이 아니다.
 LOWER = {

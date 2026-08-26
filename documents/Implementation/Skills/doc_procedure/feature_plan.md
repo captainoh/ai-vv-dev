@@ -124,6 +124,10 @@ skills/
 
 ## 변경이력
 
+- **2026-08-26 (4차)** — `doc-verify`·`doc-work` 에 **`검사 D29`** 행을 더했다(체계 `v8.147`).
+  별명과 목적지가 어긋난 링크를 잡는다 — 허용 규칙 넷은 체계 §4.6 이 갖는다.
+  경위: [`alias_target_mismatch`](../../../Works/alias_target_mismatch/walkthrough.md)<!--r204320549825-->
+
 - **2026-08-26 (5차)** — **[Phase 160](feature_task/phase_160.md)<!--r829594227331-->** — `존재` 갈래 중
   **기계가 «전부» 재는 물음 셋**을 `doc-ocd` 에서 뺐다(`검사 D26` · `검사 D21` 둘).
   `doc-sdd` 의 `implements` 물음은 **절반만 덮여** 범위를 적고 남겼다.

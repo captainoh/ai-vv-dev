@@ -197,5 +197,55 @@ class TestMeasureNumMaterial(unittest.TestCase):
         hit = [n for n in c2 if "문서 12곳" in text.get(n, "")]
         self.assertFalse(hit, "변경이력 구역은 본문이 아니다")
 
+FRACTION_DOC = """---
+type: sdd
+updated: 2026-08-26
+---
+
+# 시험용 설계
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | 없다 |
+
+## 1. 수치
+
+실측에서 배너는 3 / 10, 용어 요약표는 7 / 10 이다.
+별명 내포형 3,346 대 접두형 15 였다.
+부속 셋은 다섯 스킬만 갖는다.
+그러므로 분모는 열이 아니라 아홉이다.
+이 절은 3.4 를 가리키고 판 번호는 v8.146 이다.
+"""
+
+
+class TestFractionMaterial(unittest.TestCase):
+    """C2 — 단위 없는 «분수·비» 도 시점 표기다 (Q-132)."""
+
+    def _lines(self):
+        c = candidates(FRACTION_DOC, "SDD")
+        return c["C2"], {n: l for n, l in live_lines(FRACTION_DOC)}
+
+    def test_catches_slash_fraction(self):
+        c2, text = self._lines()
+        hit = [n for n in c2 if "3 / 10" in text.get(n, "")]
+        self.assertTrue(hit, "「3 / 10」을 C2 후보가 잡아야 한다")
+
+    def test_catches_ratio_with_dae(self):
+        c2, text = self._lines()
+        hit = [n for n in c2 if "3,346 대 접두형" in text.get(n, "")]
+        self.assertTrue(hit, "「N 대 M」을 C2 후보가 잡아야 한다")
+
+    def test_does_not_catch_hangul_numeral(self):
+        """🔴 한글 수사는 «일부러» 안 넣었다 — 부피 상한 10% 를 못 맞춘다."""
+        c2, text = self._lines()
+        hit = [n for n in c2 if "부속 셋은 다섯" in text.get(n, "")]
+        self.assertFalse(hit, "한글 수사는 C2 후보가 아니다 (Q-132 판정)")
+
+    def test_does_not_catch_section_or_version_number(self):
+        """단위를 요구하는 근거 — 절 번호·판 번호는 수치가 아니다."""
+        c2, text = self._lines()
+        hit = [n for n in c2 if "판 번호는" in text.get(n, "")]
+        self.assertFalse(hit, "절 번호·판 번호는 C2 후보가 아니다")
+
 if __name__ == "__main__":
     unittest.main()

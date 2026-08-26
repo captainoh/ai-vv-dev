@@ -601,6 +601,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26 (5차)** — **[Phase 162](feature_task/phase_162.md)<!--r759276633914-->** — `검사 D29` 신설.
+  🔴 **`frozen_lines` 를 안 본다** — 문서의 92%가 면제 대상이고 실사고가 난
+  `Project_Task.md` 가 거기 든다. 걸면 태어날 때 이미 반쪽이다.
+  🔴 **오탐 0은 정밀도의 값이지 재현율의 값이 아니다** — 지어낸 오배정 여섯으로 하한을 쟀다(6/6).
+  앞 문서화는 [`alias_target_mismatch`](../../../Works/alias_target_mismatch/work_plan.md)<!--r612360649778-->.
+
 - **2026-08-26 (4차)** — **[Phase 157](feature_task/phase_157.md)<!--r285576673973-->** — 계열 지도와 `검사 D28`.
   🔴 **막으려던 드리프트를 장치 자신이 갖고 있었다** — 자동 기본값이 완전성 검사를 헛돌게 했고
   시험이 그것을 잡았다. `UNIVERSAL_CODES` 46종을 이름으로 적는 형태로 바꿨다.

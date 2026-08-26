@@ -1661,7 +1661,7 @@ UNIVERSAL_CODES = (
     "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
     "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
-    "D18", "D19", "D22", "D23", "D24", "D28",
+    "D18", "D19", "D22", "D23", "D24", "D28", "D29",
 )
 
 
@@ -1927,6 +1927,49 @@ def check_source_progress(doc: Doc) -> list[Finding]:
             out.append(Finding("D20", doc.rel, i,
                                f"계획서가 «자기 진행 상태» 를 근거로 걸었다 — {name}",
                                "어느 대기열 항목에서 왔나는 머리글 「대기열」 행이 갖는다 (체계 §4.5.3)"))
+    return out
+
+
+# ── D29 별명과 목적지가 어긋났다 (체계 §4.6 · v8.147) ─────────────
+#   🔴 `--sync-refs` 는 «경로를» 닻에 맞추고 «별명은 절 이름 꼴일 때만» 고친다.
+#      그래서 파일 별명은 어긋난 채 남고 «그럴듯하게» 읽힌다(2026-08-26 실사고 1건).
+#   🔴 `frozen_lines` 를 «안 본다» — 축이 다르다. 기록 행 면제는 «그 줄이 그때의 사실»
+#      이라 거는 것인데, 별명 오배정은 «처음부터 틀린 것» 이다.
+#      실측: 면제를 걸면 분모가 1,036 → 233 이고 실사고가 난 `Project_Task.md` 가 빠진다.
+ALIAS_LINK = re.compile(r"\[([^\]]+)\]\(([^)#]+\.md)(?:#[^)]*)?\)")
+FILEISH_ALIAS = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+
+def check_alias_target(doc: Doc, root: Path) -> list[Finding]:
+    """D29 링크 별명이 그 경로의 «어느 조각과도» 안 맞는다.
+
+    🔴 허용 규칙 넷이 곧 규격이다 (체계 §4.6) — 조상 폴더 · 접두·부분 · 숫자 · 깨진 링크.
+       좁히지 않으면 이 저장소의 관행 615건이 통째로 뜬다(2026-08-26 실측).
+    """
+    base = (root / doc.rel).parent
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1]:
+            continue
+        for alias, target in ALIAS_LINK.findall(line):
+            a = alias.strip().strip("`").strip("*").strip()
+            if not FILEISH_ALIAS.match(a) or a.isdigit():
+                continue           # 자유 별명·Phase 번호는 대조하지 않는다
+            try:
+                if not (base / target).is_file():
+                    continue       # 깨진 링크는 `E3` 의 몫이다
+            except OSError:
+                continue
+            parts = [p for p in target.split("/") if p not in (".", "..", "")]
+            if not parts:
+                continue
+            names = parts[:-1] + [parts[-1][:-3]]
+            if any(a in n or n in a for n in names):
+                continue
+            out.append(Finding("D29", doc.rel, i,
+                               f"별명 «{a}» 이 목적지 «{target}» 의 어느 조각과도 안 맞는다",
+                               "`--sync-refs` 는 경로만 고치고 별명은 그대로 둔다 — "
+                               "둘 중 어느 쪽이 맞는지 사람이 정한다 (체계 §4.6)"))
     return out
 
 
@@ -3915,6 +3958,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_header_rows(doc)
     out += check_forbidden_rows(doc)
     out += check_scenario_form(doc)
+    out += check_alias_target(doc, root)
     out += check_readability(doc, th)
     out += check_references(doc)
     out += check_section_refs(doc, root)
@@ -3956,6 +4000,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_header_rows(doc)
         findings += check_forbidden_rows(doc)
         findings += check_scenario_form(doc)
+        findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
@@ -3987,7 +4032,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -4026,6 +4071,7 @@ CODE_DESC = {
     "D26": "시나리오 절이 규격 밖이다",
     "D27": "상위 항목 ID 가 실재하지 않는다",
     "D28": "층 전용 검사 코드가 그 층의 skill 에 없다",
+    "D29": "별명과 목적지가 어긋났다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

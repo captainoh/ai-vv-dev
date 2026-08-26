@@ -1042,12 +1042,14 @@ def run_root(root: Path, a) -> int:
         dead = dead + nested          # 둘 다 결함이다 — 끝에서 축을 붉힌다
         if moved and a.check:
             for rel in moved:
-                print(f"[gen_tags] 절 이름이 사전과 다르다: {rel}")
+                # 🔴 낱말이 판정보다 «좁으면» 사람이 범위를 잘못 읽는다 (v8.147).
+                #    2026-08-26 에 두 세션이 각각 한 번씩 «절 이름만 본다» 로 오독했다.
+                print(f"[gen_tags] 표기가 사전과 다르다 (절 이름 · 경로): {rel}")
             print("  --sync-refs 로 맞출 것")
             return 1
         if moved:
             for rel in moved:
-                print(f"[gen_tags] 절 이름 반영: {rel}")
+                print(f"[gen_tags] 표기 반영 (절 이름 · 경로): {rel}")
         if dead:
             return 1
         if a.sync_refs and not moved:

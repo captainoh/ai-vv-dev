@@ -55,6 +55,18 @@ SCRIPT_FILE = re.compile(r"[\w.-]+\.(py|ps1)\b")
 #    실측(2026-08-26): C2 후보 517 → 689(본문 줄의 7.1% → 9.5%) · 재현율 33% → 97%.
 MEASURE_NUM = re.compile(r"[0-9][0-9,]*\s*(건|개|곳|줄|자|%|배|초|분|ms)")
 
+# 🔴 «분수·비» 를 2026-08-26 에 넣었다 (Q-132 · 293차) — 「3 / 10」·「3 대 10」 꼴이다.
+#    단위가 없어 `MEASURE_NUM` 이 못 봤다. 검토자가 `skill_layer_design` L83 을 「후보 밖」으로 짚었다.
+#    실측: C2 후보 **+2** (9.6% → 9.6%) — 거의 공짜다.
+#    🔴 «한글 수사» 는 «넣지 않았다» — 변종 셋을 다 재도 부피 상한 10% 를 못 맞춘다.
+#       전부 +591(17.6%) · 볼드 안만 +229(12.7%) · 단정 서술어와 결합 +143(11.5%).
+#       가장 좁은 것조차 넘고, 그것은 표본 하나(L72)를 놓친다.
+#    🔴 상한을 올리지 «않은» 근거 — 이 항목 자신이 「후보 밖」 신호의 산물이다(여섯 번째).
+#       부피를 키우면 그 신호가 죽고, 그러면 «다음 빈자리를 찾을 길» 이 사라진다.
+#    세는 규칙: `documents/Works/unitless_numeral/count_unitless.py`
+#    🔴 그 계측기가 `\b` 를 «안» 쓴다 — 한글에는 낱말 경계가 서지 않아 절반만 세어진다.
+FRACTION = re.compile(r"\d+\s*/\s*\d+|\d+\s*대\s*\d+")
+
 #   층마다 «아래» 가 다르다 — 자기 층 ID 는 혼입이 아니다.
 LOWER = {
     "OCD":  re.compile(r"\b(SR|DD|IT)-\d"),
@@ -148,7 +160,7 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
                       if lower.search(l) or CHECK_CODE.search(l) or SCRIPT_FILE.search(l)})
     c["C2"] = sorted({i for i, l in lines
                       if TIME.search(l) or HEADDATE.match(l.strip()) or QUEUE.search(l)
-                      or MEASURE_NUM.search(l)})
+                      or MEASURE_NUM.search(l) or FRACTION.search(l)})
 
     if layer == "SyRS":
         # 🔴 표 행 «전부» 가 아니라 «셋 중 아무것도 아닌 칸» 이다 (체계 §3.3.2).

@@ -197,6 +197,9 @@ tag: t185390181258
 | Q-12 | `176280844688` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-120 | `251861946139` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-122 | `115789029730` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-123 | `353364568212` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-124 | `467735590545` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-125 | `448731326457` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-13 | `743369971913` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -264,7 +267,7 @@ tag: t185390181258
 | SR-50 | `685513327852` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 30 |
 | SR-51 | `596892647678` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 7 |
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 34 |
-| SR-53 | `500305489772` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 61 |
+| SR-53 | `500305489772` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 62 |
 | SR-54 | `709669863690` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 31 |
 | SR-55 | `788271081410` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 78 |
 | SR-56 | `890533981700` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 22 |
@@ -313,7 +316,7 @@ tag: t185390181258
 | WP-3.8 | `748051812498` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 39 |
-| WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 38 |
+| WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 39 |
 | answer_check_hook_integration | `687848215521` |  |  | [answer_check_hook_integration.md](../Analysis/answer_check_hook_integration.md) | (파일) | 3 |
 | answer_format_readability | `480605756650` |  |  | [answer_format_readability.md](../Analysis/answer_format_readability.md) | (파일) | 6 |
 | antigravity_structure | `314771297109` |  |  | [antigravity_structure.md](../Reference/antigravity_structure.md) | (파일) | 2 |
@@ -613,7 +616,7 @@ tag: t185390181258
 | entry_2026-08-25_source_excludes_progress | `238676722983` |  |  | [entry_2026-08-25_source_excludes_progress.md](../Project_Task/completed_241_270/entry_2026-08-25_source_excludes_progress.md) | (파일) | 1 |
 | entry_2026-08-25_test_runner_of_record | `865171305765` |  |  | [entry_2026-08-25_test_runner_of_record.md](../Project_Task/completed_241_270/entry_2026-08-25_test_runner_of_record.md) | (파일) | 1 |
 | entry_2026-08-25_unverifiable_task_record | `274986607132` |  |  | [entry_2026-08-25_unverifiable_task_record.md](../Project_Task/completed_241_270/entry_2026-08-25_unverifiable_task_record.md) | (파일) | 1 |
-| entry_2026-08-26_gen_tags_multi_root | `330974223558` |  |  | [entry_2026-08-26_gen_tags_multi_root.md](../Project_Task/completed_271_300/entry_2026-08-26_gen_tags_multi_root.md) | (파일) | 1 |
+| entry_2026-08-26_gen_tags_multi_root | `774652055823` |  |  | [entry_2026-08-26_gen_tags_multi_root.md](../Project_Task/completed_271_300/entry_2026-08-26_gen_tags_multi_root.md) | (파일) | 1 |
 | entry_2026-08-26_queue_ref_volatility | `513253038549` |  |  | [entry_2026-08-26_queue_ref_volatility.md](../Project_Task/completed_271_300/entry_2026-08-26_queue_ref_volatility.md) | (파일) | 1 |
 | entry_2026-08-26_queue_tag_anchor | `174095605708` |  |  | [entry_2026-08-26_queue_tag_anchor.md](../Project_Task/completed_271_300/entry_2026-08-26_queue_tag_anchor.md) | (파일) | 1 |
 | entry_2026-08-26_spec_lag_in_code | `810157148528` |  |  | [entry_2026-08-26_spec_lag_in_code.md](../Project_Task/completed_271_300/entry_2026-08-26_spec_lag_in_code.md) | (파일) | 1 |
@@ -1535,7 +1538,7 @@ tag: t185390181258
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 95 |
 | 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 38 |
 | 체계 §5.3 | `667619027834` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 79 |
-| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 121 |
+| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 122 |
 | 체계 §6 | `276227597986` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 6. 추적성 | 67 |
 | 체계 §7 | `498434978342` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §7.1 | `510853750960` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 7.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |

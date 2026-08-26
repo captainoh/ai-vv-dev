@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-26 | `v8.143` | [머리글 표의 «금지» 축을 잰다 (`D24`)](Changelog/change_log_2026-08-26_v8.143_forbidden_header_row.md) | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 신설 |
 | 2026-08-26 | `v8.142` | [루트가 여럿이면 «루트마다» 돈다](Changelog/change_log_2026-08-26_v8.142_tag_per_root.md)<!--r702967452668--> | 04b_reference.md §4.3.1 — 소절 신설 |
 | 2026-08-26 | `v8.141` | [대기열 항목이 «닻» 을 갖는다 (`Q-n`)](Changelog/change_log_2026-08-26_v8.141_queue_items_carry_an_anchor.md)<!--r635778673917--> | 03b_non_chain.md §3.13.1<!--r498091526149--> · 03_documents.md §3.0.1<!--r680459066554--> |
 | 2026-08-25 | `v8.140` | [판정의 근거를 둘로 넓혔다](Changelog/change_log_2026-08-25_v8.140_verdict_has_two_sources.md)<!--r257161105345--> | 03b_non_chain.md §3.13.1 — `v8.138` 소절의 검사 문단 · `검사 D23` |

@@ -416,6 +416,16 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루�
 **1번을 건너뛰지 않는다.** 해시는 *"바뀌었다"* 만 말하고 «무엇이» 바뀌었는지는 안 준다.
 문서만 읽으면 고칠 것을 기억에 의존하게 되고, 그러면 **일부만 고친다.**
 
+**남의 STALE 이 섞여 있으면 `--file` 로 «내 것만» 찍는다** (2026-08-26 · `Q-126`).
+
+```bash
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <내 문서> --update
+```
+
+**«읽은 것만 찍는다»** — 전량 `--update` 는 남의 문서에도 검토 도장을 찍는다.
+**경고 기준선에는 이 모드가 없다** — 그쪽은 **총계**라 한 파일로는 판정이 성립하지 않는다.
+그래서 `check_docs.py --file` 은 기준선을 **아예 안 건드린다.**
+
 | 우회 | 문서를 고쳤나 | 검사는 |
 |---|---|---|
 | **거짓 신선** | ❌ 안 고쳤다 | 통과 |

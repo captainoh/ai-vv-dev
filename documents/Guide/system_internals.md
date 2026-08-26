@@ -598,10 +598,12 @@ then 의 각 항목에 대해
 #### 호출 순서
 
 ```text
-run(root, scan_dirs, baseline_path, update, as_json)
+run(root, scan_dirs, baseline_path, update, as_json, only=None)
   ├─ collect_source_docs(...)      scan 대상의 .md 에서 source: 를 모은다
+  ├─ --file 이면                    그 문서 하나만 남긴다 (대상이 아니면 exit 2)
   ├─ --update 면
-  │     └─ 지금 해시를 통째로 기록하고 exit 0     write_bytes 로 쓴다
+  │     ├─ --file 과 함께면          «기존 기준선을 읽어» 그 문서만 갈아 끼운다
+  │     └─ 아니면                    지금 해시를 통째로 기록한다     write_bytes 로 쓴다
   └─ 아니면 기준선과 대조해 넷으로 가른다
         OK        해시가 같다
         STALE     해시가 다르다 — 근거가 그 뒤에 바뀌었다

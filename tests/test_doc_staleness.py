@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -187,6 +188,74 @@ class TestDirSourceIsNotSelfReferential(unittest.TestCase):
                                       update=False, as_json=False),
                              "기준선을 쓴 직후인데 STALE 이다 — 자기 참조다")
 
+
+DOC2 = """---
+type: sdd
+updated: 2026-08-26
+status: reviewed
+source:
+  - scripts/other.py
+---
+
+# 남의 설계
+
+본문.
+"""
+
+
+class PartialUpdate(unittest.TestCase):
+    """Q-126 — `--file` 부분 갱신이 «남의 것을 안 건드리는가» (294차).
+
+    🔴 이 시험이 지키는 것은 «지우지 않는 것» 이다.
+       부분 갱신을 새로 쓰는 식으로 짜면 «남의 문서가 통째로 날아간다».
+       그때도 그 문서 자신은 초록이라 «고친 쪽만 보면» 안 드러난다.
+    """
+
+    def _two_doc_repo(self, r: "Repo") -> Path:
+        other = r.root / "documents" / "other.md"
+        other.write_bytes(DOC2.encode("utf-8"))
+        (r.root / "scripts" / "other.py").write_bytes(b"y = 1\n")
+        return other
+
+    def test_partial_update_keeps_other_docs(self):
+        with Repo() as r:
+            self._two_doc_repo(r)
+            r.snapshot()
+            before = json.loads(r.baseline.read_text(encoding="utf-8"))
+            self.assertEqual(len(before), 2, "두 문서가 기준선에 올라야 한다")
+
+            r.src.write_bytes(b"x = 2\n")          # 내 근거만 바꾼다
+            S.run(r.root, ["documents"], r.baseline, update=True, as_json=False,
+                  only=str(r.doc))
+
+            after = json.loads(r.baseline.read_text(encoding="utf-8"))
+            self.assertEqual(len(after), 2, "🔴 남의 문서가 사라지면 안 된다")
+            self.assertEqual(before["documents/other.md"], after["documents/other.md"],
+                             "🔴 안 고친 문서의 해시는 그대로여야 한다")
+            self.assertNotEqual(before["documents/design.md"],
+                                after["documents/design.md"],
+                                "고친 문서는 새 해시여야 한다")
+
+    def test_partial_update_clears_only_its_own_stale(self):
+        with Repo() as r:
+            self._two_doc_repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            (r.root / "scripts" / "other.py").write_bytes(b"y = 2\n")
+
+            S.run(r.root, ["documents"], r.baseline, update=True, as_json=False,
+                  only=str(r.doc))
+            self.assertEqual(r.check(), 1, "🔴 남의 STALE 은 남아 있어야 한다")
+
+    def test_file_that_declares_no_source_is_refused(self):
+        """근거를 선언하지 «않은» 문서는 이 기준선의 대상이 아니다."""
+        with Repo() as r:
+            plain = r.root / "documents" / "plain.md"
+            plain.write_bytes(b"---\ntype: sdd\n---\n\n# \xea\xb7\xb8\xeb\x83\xa5\n")
+            r.snapshot()
+            rc = S.run(r.root, ["documents"], r.baseline, update=True,
+                       as_json=False, only=str(plain))
+            self.assertEqual(rc, 2, "대상이 아니면 거절한다")
 
 if __name__ == "__main__":
     unittest.main()

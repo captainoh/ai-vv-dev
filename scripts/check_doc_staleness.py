@@ -238,11 +238,27 @@ def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool)
     return rc
 
 
-def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool, as_json: bool) -> int:
+def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
+        as_json: bool, only: str | None = None) -> int:
     docs = collect_source_docs(root, scan_dirs)
 
+    # 🔴 «부분» 모드 — 그 문서 하나만 본다 (Q-126 · 294차).
+    #    두 세션이 돌면 «남의 문서에 검토 도장을 찍는» 형태가 된다. 읽은 것만 찍게 한다.
+    #    🔴 경고 기준선(.doc_warnings.json)에는 이 모드가 «없다» — 그쪽은 «총계» 라
+    #       한 파일로는 판정 자체가 성립하지 않는다(`check_docs.py` 의 --file 주석).
+    if only:
+        rel = Path(only).resolve().relative_to(root).as_posix()
+        if rel not in docs:
+            print(f"[신선도] --file 대상이 «근거를 선언한 문서» 가 아니다: {rel}")
+            print("  frontmatter 의 `source:` 가 있는 문서만 이 기준선에 오른다")
+            return 2
+        docs = {rel: docs[rel]}
+
     if update:
-        snapshot: dict[str, dict[str, str | None]] = {}
+        # 🔴 부분 모드면 «기존 기준선을 읽어» 그 문서만 갈아 끼운다.
+        #    새로 쓰면 남의 문서 41건이 통째로 날아간다(V2 가 그것을 지킨다).
+        snapshot: dict[str, dict[str, str | None]] = (
+            dict(load_baseline(baseline_path)) if only else {})
         for doc, sources in sorted(docs.items()):
             snapshot[doc] = {s: sha256_of(root / s) for s in sources}
         baseline_path.parent.mkdir(parents=True, exist_ok=True)
@@ -253,7 +269,10 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool, as_
         baseline_path.write_bytes(snap.encode("utf-8"))
         n_docs = len(snapshot)
         n_src = sum(len(v) for v in snapshot.values())
-        print(f"[갱신] 기준선 기록: 문서 {n_docs}개 · 근거 {n_src}개 → {baseline_path.relative_to(root).as_posix()}")
+        head = "부분 갱신" if only else "기준선 기록"
+        tail = f" (바꾼 것: {len(docs)})" if only else ""
+        print(f"[갱신] {head}: 문서 {n_docs}개 · 근거 {n_src}개{tail}"
+              f" → {baseline_path.relative_to(root).as_posix()}")
         return 0
 
     baseline = load_baseline(baseline_path)
@@ -306,6 +325,9 @@ def main() -> int:
     ap.add_argument("--update", action="store_true",
                     help="현재 해시를 기준선에 기록·갱신 — 🔴 문서를 «고친 뒤에만» 돌린다")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
+    ap.add_argument("--file", metavar="경로",
+                    help="이 문서 하나만 본다 — `--update` 와 함께면 «부분 갱신» 이다 "
+                         "(Q-126 · 읽은 것만 찍는다)")
     ap.add_argument("--all-roots", action="store_true",
                     help="흡수한 Unit 의 documents/ 도 «루트마다» 검사 — 기준선도 루트마다")
     ap.add_argument("--who-uses", nargs="+", metavar="경로",
@@ -321,9 +343,13 @@ def main() -> int:
             print("[신선도] --all-roots 는 --baseline 과 함께 쓸 수 없다 "
                   "— 기준선은 루트마다 선다")
             return 2
+        if args.file:
+            # 🔴 섞지 않는다 — 부분 갱신은 «어느 기준선» 인지가 정해져야 한다.
+            print("[신선도] --all-roots 는 --file 과 함께 쓸 수 없다 — 기준선이 루트마다 갈린다")
+            return 2
         return run_all_roots(root, args.scan, args.update, args.json)
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
-    return run(root, args.scan, baseline_path, args.update, args.json)
+    return run(root, args.scan, baseline_path, args.update, args.json, args.file)
 
 
 if __name__ == "__main__":

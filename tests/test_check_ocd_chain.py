@@ -1,0 +1,260 @@
+# -*- coding: utf-8 -*-
+"""`OCD` 축의 사슬 검사 — `D26`·`D27` 신설과 `D10`·`D21`·`D25` 확장 (체계 v8.145).
+
+🔴 **`report()` 를 타는 시험을 함께 둔다** — 280차에서 `CODE_DESC` 를 빠뜨려
+   `check_docs` 가 통째로 죽었는데, 시험이 `run_one` 만 불러 잡히지 않았다.
+"""
+from __future__ import annotations
+
+import io
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import check_docs as C  # noqa: E402
+
+OCD = """---
+type: ocd
+updated: 2026-08-26
+status: draft
+---
+
+# OCD
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | 없다 — 이 문서가 사슬의 꼭대기다 |
+
+## 2. 운용 범위와 제약
+
+| 「밖」의 종류 | 어디가 갖나 |
+|---|---|
+| 안 하기로 정했다 | `SyRS` |
+
+## 3. 운용 시나리오
+
+### OC-0001 · 첫 흐름
+
+1. 사람이 무엇을 한다
+
+**전제**: 무엇이 서 있다.
+**어긋날 때**: 무엇이 벌어진다.
+
+## 변경이력
+
+- 없음
+
+## 용어 요약표
+
+| 용어 | 뜻 |
+|---|---|
+| x | y |
+"""
+
+SYRS = """---
+type: syrs
+updated: 2026-08-26
+status: draft
+implements: [OC-0001]
+---
+
+# SyRS
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | OCD |
+
+## 0.1 어느 요구가 어느 시나리오를 이행하나
+
+| 시나리오 | 이 요구들이 이행한다 |
+|---|---|
+| OC-0001 첫 흐름 | SR-01 |
+
+## 1. 기능 요구
+
+| ID | 요구 | 검증 |
+|---|---|---|
+| **SR-01** | 무엇을 한다 | 관찰 조건 |
+
+## 변경이력
+
+- 없음
+
+## 용어 요약표
+
+| 용어 | 뜻 |
+|---|---|
+| x | y |
+"""
+
+
+def _build(tmp: Path, ocd: str = OCD, syrs: str = SYRS) -> Path:
+    d = tmp / "documents"
+    (d / "OCD").mkdir(parents=True)
+    (d / "SyRS").mkdir(parents=True)
+    (d / "OCD" / "OCD.md").write_bytes(ocd.encode("utf-8"))
+    (d / "SyRS" / "SyRS.md").write_bytes(syrs.encode("utf-8"))
+    return d
+
+
+def _load(tmp: Path, rel: str) -> C.Doc:
+    return C.load(tmp / rel, tmp)
+
+
+# ── D26 시나리오 절 ────────────────────────────────────────────────
+def test_규격을_지킨_시나리오는_조용하다(tmp_path: Path) -> None:
+    _build(tmp_path)
+    doc = _load(tmp_path, "documents/OCD/OCD.md")
+    assert C.check_scenario_form(doc) == []
+
+
+def test_시나리오_절의_표를_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("1. 사람이 무엇을 한다",
+                      "1. 사람이 무엇을 한다\n\n| 갈래 | 어디로 |\n|---|---|\n| a | b |")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "표 3행" in fs[0].message
+
+
+def test_어긋날_때가_없으면_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("**어긋날 때**: 무엇이 벌어진다.\n", "")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "어긋날 때" in fs[0].message
+
+
+def test_변경이력_뒤의_표는_대상이_아니다(tmp_path: Path) -> None:
+    """🔴 시나리오 절은 변경이력 «앞» 에서 끝난다 — 박제 구역을 물면 안 된다."""
+    _build(tmp_path)
+    doc = _load(tmp_path, "documents/OCD/OCD.md")
+    assert C.check_scenario_form(doc) == []      # 용어 요약표가 뒤에 있다
+
+
+def test_ocd_가_아니면_보지_않는다(tmp_path: Path) -> None:
+    _build(tmp_path)
+    doc = _load(tmp_path, "documents/SyRS/SyRS.md")
+    assert C.check_scenario_form(doc) == []
+
+
+# ── D27 dangling ─────────────────────────────────────────────────
+def test_실재하는_상위는_조용하다(tmp_path: Path) -> None:
+    _build(tmp_path)
+    assert C.check_dangling(tmp_path, tmp_path / "documents") == []
+
+
+def test_없는_시나리오를_가리키면_잡는다(tmp_path: Path) -> None:
+    bad = SYRS.replace("implements: [OC-0001]", "implements: [OC-0001, OC-0099]")
+    _build(tmp_path, syrs=bad)
+    fs = C.check_dangling(tmp_path, tmp_path / "documents")
+    assert [f.code for f in fs] == ["D27"]
+    assert "OC-0099" in fs[0].message
+
+
+def test_상위_문서가_없으면_조용하다(tmp_path: Path) -> None:
+    """🔴 `MRS` 를 두지 않은 프로젝트에서 `MRS-…` 를 못 찾았다고 울면 안 된다."""
+    d = tmp_path / "documents"
+    (d / "SyRS").mkdir(parents=True)
+    (d / "SyRS" / "SyRS.md").write_bytes(SYRS.encode("utf-8"))
+    assert C.check_dangling(tmp_path, d) == []
+
+
+# ── D10 집합 대조 ────────────────────────────────────────────────
+def test_목록과_이행표가_같으면_조용하다(tmp_path: Path) -> None:
+    _build(tmp_path)
+    doc = _load(tmp_path, "documents/SyRS/SyRS.md")
+    assert C.check_chain(doc) == []
+
+
+def test_이행표에만_있으면_잡는다(tmp_path: Path) -> None:
+    bad = SYRS.replace("| OC-0001 첫 흐름 | SR-01 |",
+                       "| OC-0001 첫 흐름 | SR-01 |\n| OC-0002 둘째 흐름 | SR-02 |")
+    _build(tmp_path, syrs=bad)
+    fs = C.check_chain(_load(tmp_path, "documents/SyRS/SyRS.md"))
+    assert [f.code for f in fs] == ["D10"]
+    assert "이행표에만 OC-0002" in fs[0].message
+
+
+def test_여러_줄_implements_를_잃지_않는다(tmp_path: Path) -> None:
+    """🔴 `doc.frontmatter` 는 «한 줄 = 한 값» 이라 뒷줄을 잃는다 — `fm_list` 를 쓴다."""
+    two = SYRS.replace("implements: [OC-0001]", "implements: [OC-0001,\n              OC-0002]")
+    two = two.replace("| OC-0001 첫 흐름 | SR-01 |",
+                      "| OC-0001 첫 흐름 | SR-01 |\n| OC-0002 둘째 흐름 | SR-01 |")
+    _build(tmp_path, syrs=two)
+    assert C.check_chain(_load(tmp_path, "documents/SyRS/SyRS.md")) == []
+
+
+# ── D21 넓힌 두 갈래 ─────────────────────────────────────────────
+def test_배정표에_하위_절_번호가_있으면_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("| 안 하기로 정했다 | `SyRS` |", "| 안 하기로 정했다 | `SyRS` §3 |")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_chain_existence(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D21"]
+    assert "배정표" in fs[0].message
+
+
+def test_소재_선언에_하위_절_번호가_있으면_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("**전제**: 무엇이 서 있다.",
+                      "목록은 `SyRS` §5 가 갖는다.\n\n**전제**: 무엇이 서 있다.")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_chain_existence(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D21"]
+    assert "소재 선언" in fs[0].message
+
+
+def test_단순_참조는_대상이_아니다(tmp_path: Path) -> None:
+    """🔴 자르는 축은 «무엇을 말하는 문장인가» 다 — 그냥 가리키면 `R2` 의 몫이다."""
+    bad = OCD.replace("**전제**: 무엇이 서 있다.",
+                      "자세한 것은 `SyRS` §5 에 있다.\n\n**전제**: 무엇이 서 있다.")
+    _build(tmp_path, ocd=bad)
+    assert C.check_chain_existence(_load(tmp_path, "documents/OCD/OCD.md")) == []
+
+
+def test_변경이력의_하위_절_번호는_그대로_둔다(tmp_path: Path) -> None:
+    bad = OCD.replace("- 없음", "- 2026-01-01 — 목록은 `SyRS` §5 가 갖는다고 적었다")
+    _build(tmp_path, ocd=bad)
+    assert C.check_chain_existence(_load(tmp_path, "documents/OCD/OCD.md")) == []
+
+
+# ── D25 두 축 ────────────────────────────────────────────────────
+def test_시나리오를_받는_요구가_있으면_조용하다(tmp_path: Path) -> None:
+    _build(tmp_path)
+    fs = C.check_chain_gap(tmp_path, tmp_path / "documents")
+    assert not [f for f in fs if "시나리오" in f.message]
+
+
+def test_아무_요구도_안_받는_시나리오를_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("## 변경이력",
+                      "### OC-0002 · 둘째 흐름\n\n1. 무엇을 한다\n\n"
+                      "**전제**: x.\n**어긋날 때**: y.\n\n## 변경이력")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_chain_gap(tmp_path, tmp_path / "documents")
+    assert any(f.code == "D25" and "OC-0002" in f.message for f in fs)
+
+
+def test_이행표가_없으면_D25_는_조용하다(tmp_path: Path) -> None:
+    """🔴 «이행표가 없다» 는 `D10` 의 몫이다 — 두 검사가 같은 자리에서 울지 않는다."""
+    bad = SYRS.replace("| OC-0001 첫 흐름 | SR-01 |", "| — | — |")
+    _build(tmp_path, syrs=bad)
+    fs = C.check_chain_gap(tmp_path, tmp_path / "documents")
+    assert not [f for f in fs if "시나리오" in f.message]
+
+
+# ── 출력 경로 — `CODE_DESC` 누락을 잡는다 ─────────────────────────
+def test_출력_경로가_모든_코드를_안다() -> None:
+    missing = [c for c in C.CODE_ORDER if c not in C.CODE_DESC]
+    assert missing == [], f"CODE_DESC 에 없는 코드: {missing}"
+
+
+def test_report_가_죽지_않는다(tmp_path: Path) -> None:
+    _build(tmp_path)
+    fs = [C.Finding(c, "documents/x.md", 1, "무엇", "어떻게") for c in C.CODE_ORDER]
+    buf, old = io.StringIO(), sys.stdout
+    sys.stdout = buf
+    try:
+        C.report(fs, tmp_path, "documents")
+    finally:
+        sys.stdout = old
+    assert "D26" in buf.getvalue() and "D27" in buf.getvalue()

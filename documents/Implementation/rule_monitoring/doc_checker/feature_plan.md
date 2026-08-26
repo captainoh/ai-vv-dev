@@ -601,6 +601,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26 (3차)** — **[Phase 154](feature_task/phase_154.md)<!--r702115429604-->** — `검사 D26`·`D27` 신설 ·
+  `D10` 집합 대조 · `D21` 두 갈래 · `D25` 에 `OC` 축.
+  🔴 **확장이 숨어 있던 결함 둘을 드러냈다** — `check_chain` 이 여러 줄 `implements` 의
+  뒷줄을 잃고 있었고(`fm_list` 를 안 쓰고 있었다), `_section_ids` 는 번호 없는 제목의 `DD-` 를 떨군다.
+  앞 문서화는 [`ocd_chain_checks`](../../../Works/ocd_chain_checks/work_plan.md)<!--r634708307922-->.
+
 - **2026-08-26 (2차)** — **[Phase 151](feature_task/phase_151.md)<!--r507583697830-->** — `검사 D25`(끊김) 신설 · `D10` 확장 · 이행표 범위 표기 펼침.
   🔴 첫 검출 1건이 «오탐» 이었고 그 진단이 범위 펼침을 낳았다. 앞 문서화는 [`chain_gap_check`](../../../Works/chain_gap_check/work_plan.md)<!--r407922787353-->.
 

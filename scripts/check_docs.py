@@ -1834,12 +1834,28 @@ DOWN_ROW = re.compile(r"^\|\s*\*\*하위\*\*\s*\|(.*)\|")
 MD_LINK = re.compile(r"\]\(")
 POINTER = re.compile(r"정본은.*\]\([^)]+\.md\).{0,12}§\d")
 
+# 🔴 넓힌 자리 둘 (v8.145) — 배정표의 칸과 «소재 선언» 문장이다.
+#    자르는 축은 문법이 아니라 «무엇을 말하는 문장인가» 다 — 소유를 선언하며
+#    절 번호를 못 박으면 하위 구조가 바뀔 때 그 선언이 «거짓» 이 된다.
+#    단순 참조는 대상이 아니다(`검사 R2` 의 몫). 실측(2026-08-26): 5건 · 통째로는 10건.
+DOWN_DOCS = {
+    "mrs":      ("OCD", "SyRS"),
+    "ocd":      ("SyRS", "SDD", "Implementation", "Integration_Test"),
+    "syrs":     ("SDD", "Implementation", "Integration_Test"),
+    "sdd":      ("Implementation", "Integration_Test"),
+    "sdd_top":  ("Implementation", "Integration_Test"),
+}
+OWNS = re.compile(r"갖는다|정본|맡는다|답한다|가진다")
+ALLOC_HEAD = "어디가 갖나"
+
 
 def check_chain_existence(doc: Doc) -> list[Finding]:
     """D21 사슬 문서가 «하위 목록» 이나 «절 번호 붙은 정본 포인터» 를 담았다.
 
-    둘 다 층 규율 위반이다 — 하위가 바뀌면 상위가 낡는다.
-    🔴 정본 «선언» 만 본다 — 그냥 절을 가리키는 참조는 `R2` 의 몫이다.
+    자리 셋이다(v8.145) — 머리글 「하위」 행 · 정본 선언 · **배정표와 소재 선언**.
+    전부 층 규율 위반이다 — 하위가 바뀌면 상위가 낡는다.
+    🔴 단순 참조는 대상이 «아니다» — 그냥 절을 가리키는 것은 `R2` 의 몫이다.
+       자르는 축은 «무엇을 말하는 문장인가» 다 (체계 §4.6).
     """
     if (doc.frontmatter.get("type") or "").strip() not in UPSTREAM_CHAIN_TYPES:
         return []
@@ -1851,13 +1867,40 @@ def check_chain_existence(doc: Doc) -> list[Finding]:
             out.append(Finding("D21", doc.rel, doc.fm_end + 1,
                                f"머리글 「하위」 행이 문서 {len(MD_LINK.findall(m.group(1)))}개를 가리킨다",
                                "진입점 하나만 적는다 — 하위가 늘면 이 문서를 고치게 된다 (층 규율)"))
+    kind = (doc.frontmatter.get("type") or "").strip()
+    down = DOWN_DOCS.get(kind, ())
+    hit = re.compile("|".join(re.escape(d) + r".{0,14}§\d" for d in down)) if down else None
+    alloc = False
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
-        if POINTER.search(re.sub(r"<!--.*?-->", "", line)):
+        if STRICT_CHANGELOG.match(line):
+            break                                  # 변경이력은 그때의 사실이다
+        bare = re.sub(r"<!--.*?-->", "", line)
+        if POINTER.search(bare):
             out.append(Finding("D21", doc.rel, i,
                                "정본 포인터에 절 번호가 붙었다",
                                "문서 이름까지만 가리킨다 — 하위 구조가 바뀌면 낡는다"))
+            continue
+        if not hit:
+            continue
+        if line.startswith("|") and ALLOC_HEAD in line:
+            alloc = True
+            continue
+        if alloc and not line.startswith("|"):
+            alloc = False
+        if not hit.search(bare):
+            continue
+        if alloc:
+            out.append(Finding("D21", doc.rel, i,
+                               "배정표 칸에 하위 절 번호가 있다",
+                               "「어디가 갖나」까지만 적는다 — 하위 구조가 바뀌면 낡는다 "
+                               "(체계 §4.6)"))
+        elif OWNS.search(bare):
+            out.append(Finding("D21", doc.rel, i,
+                               "소재 선언에 하위 절 번호가 붙었다",
+                               "*\"저기가 갖는다\"* 는 문서 이름까지다 — 절을 못 박으면 "
+                               "그 선언이 거짓이 된다 (체계 §4.6)"))
     return out
 
 
@@ -2068,11 +2111,52 @@ def _live_reqs(root: Path, docs_dir: Path) -> list:
     return out
 
 
+SCENARIO_HEAD = re.compile(r"^#{2,4}\s+(OC-\d+)")
+
+
+def _scenarios(root: Path, docs_dir: Path) -> list:
+    """`OCD` 의 운용 시나리오 ID — 절 제목이 정의처다 (체계 §3.2).
+
+    🔴 취소선은 뺀다 — 없어진 시나리오는 ID 를 지우지 않고 남긴다(`doc-ocd` §8).
+    """
+    f = docs_dir / "OCD" / "OCD.md"
+    if not f.is_file():
+        return []
+    doc = load(f, root)
+    out = []
+    for i, line in enumerate(doc.lines):
+        if doc.in_fence[i] or "~~" in line:
+            continue
+        m = SCENARIO_HEAD.match(line)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
 def check_chain_gap(root: Path, docs_dir: Path) -> list:
-    """D25 요구가 어느 설계의 이행표에도 없다 (SR-52 · 2026-08-26)."""
+    """D25 상위 항목이 사슬에서 «멎는다» (SR-52 · 2026-08-26 · 축 둘은 v8.145).
+
+    두 축을 한 코드로 본다 — 둘 다 «상위가 섰는데 받는 아래가 없다» 는 한 사실이다.
+      (1) `SR` → `SDD` 이행표
+      (2) `OC` → `SyRS` 이행표
+    🔴 침묵해야 하는 자리 — `boundary` · 철회 · `DD-` 미부여 · **상위 문서가 아예 없을 때**.
+    """
+    out: list = []
+    scen = _scenarios(root, docs_dir)
+    if scen:
+        f = docs_dir / "SyRS" / "SyRS.md"
+        taken = _upper_ids(load(f, root), ("OC-",)) if f.is_file() else set()
+        if taken:                                # 이행표가 없으면 `D10` 의 몫이다
+            orphan = [x for x in dict.fromkeys(scen) if x not in taken]
+            if orphan:
+                out.append(Finding("D25", "documents/OCD/OCD.md", 1,
+                                   f"어느 요구도 받지 않는 시나리오 {len(orphan)}건: "
+                                   f"{' · '.join(orphan)}",
+                                   "그 시나리오가 낳은 요구를 `SyRS` 이행표에 적는다 "
+                                   "(SR-52 · 체계 §3.4.2)"))
     reqs = _live_reqs(root, docs_dir)
     if not reqs:
-        return []
+        return out
     covered = set()
     for f in docs_dir.rglob("*.md"):
         doc = load(f, root)
@@ -2080,12 +2164,109 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
             covered |= set(_mapping_table(doc))
     boundary = _boundary_reqs(root, docs_dir)
     dead = [r for r in dict.fromkeys(reqs) if r not in covered and r not in boundary]
-    if not dead:
+    if dead:
+        out.append(Finding("D25", "documents/SyRS/SyRS.md", 1,
+                           f"어느 설계의 이행표에도 없는 요구 {len(dead)}건: {' · '.join(dead)}",
+                           "그 요구를 받는 설계 절을 이행표에 적는다 — 없으면 설계부터 "
+                           "(SR-52 · SDD §10.5)"))
+    return out
+
+
+# ── D27 상위 항목 ID 가 실재하지 않는다 (체계 §4.6 · v8.145) ──────────
+#   🔴 `D15` 와 축이 다르다 — 저쪽은 Tag 닻, 이쪽은 «추적 ID» 다.
+#   🔴 상위 문서가 아예 없으면 조용하다 — 도구형에 `MRS` 가 없는 것이 정상이다.
+DD_DECL = re.compile(r"DD-[A-Z]+-\d+")
+
+
+def _known_ids(root: Path, docs_dir: Path) -> dict:
+    """추적 ID 의 «정의처» 를 모은다 — 접두별 집합."""
+    out = {"OC-": set(_scenarios(root, docs_dir)), "SR-": set(), "DD-": set()}
+    f = docs_dir / "SyRS" / "SyRS.md"
+    if f.is_file():
+        doc = load(f, root)
+        for i, line in enumerate(doc.lines):
+            if doc.in_fence[i] or not line.startswith("|") or line.count("|") < 3:
+                continue
+            out["SR-"] |= set(REQ_ID.findall(line.split("|")[1]))   # 철회도 «실재» 다
+    # 🔴 `_section_ids` 를 쓰지 «않는다» — 저쪽은 «절 번호가 붙은» 제목만 키로 잡아
+    #    번호 없는 제목의 ID 를 떨군다. 이 검사가 묻는 것은 «사슬이 탈 수 있나» 가 아니라
+    #    «그 ID 가 문서에 있나» 다. 실측(2026-08-26): `DD-RM-16` 이 그 자리라 오탐이 났다.
+    #    `type` 으로 «거르지도» 않는다 — 쪼갠 설계의 하위 파일은 `rule_file` 이라
+    #    걸러 내면 그 파일이 정의한 ID 가 통째로 사라진다(실측: `DD-RM-*` 17건).
+    #    자리는 `SDD/` 아래로 «위치» 가 정한다 (체계 §3.4.1).
+    sdd_dir = docs_dir / "SDD"
+    for g in sdd_dir.rglob("*.md") if sdd_dir.is_dir() else []:
+        d = load(g, root)
+        for i, line in enumerate(d.lines):
+            if not d.in_fence[i] and line.startswith("#"):
+                out["DD-"] |= set(DD_DECL.findall(line))
+    return out
+
+
+def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
+    """D27 `implements` 나 이행표가 가리킨 상위 항목이 그 문서에 없다."""
+    known = _known_ids(root, docs_dir)
+    out: list[Finding] = []
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        kind = (doc.frontmatter.get("type") or "").strip()
+        if kind not in CHAIN_SERIES or doc.frozen_lines:
+            continue
+        pre = CHAIN_SERIES[kind][0]
+        seen: set = set(fm_list(doc, "implements"))
+        if kind in IMPL_TABLE_TYPES:
+            seen |= _upper_ids(doc, pre)
+        bad = []
+        for x in sorted(seen):
+            for k, pool in known.items():
+                if not x.startswith(k) or not pool:      # 상위가 없으면 조용하다
+                    continue
+                if x not in pool:
+                    bad.append(x)
+        if bad:
+            out.append(Finding("D27", doc.rel, 1,
+                               f"실재하지 않는 상위 항목 {' · '.join(bad[:MISMATCH_SHOW])}",
+                               "그 ID 를 가진 절·요구가 상위 문서에 없다 — "
+                               "번호를 맞추거나 상위부터 세운다 (체계 §4.6)"))
+    return out
+
+
+# ── D26 시나리오 절이 규격 밖이다 (체계 §3.2.1 · v8.145) ────────────
+#   🔴 «절반만» 잰다 — 줄의 종류는 보지만 흐름 줄 «안» 의 갈래는 못 본다.
+#      그 몫은 표면 검사 `O1` 이 갖는다 (체계 §3.2.1).
+SCEN_MUST = ("**전제**", "**어긋날 때**")
+
+
+def check_scenario_form(doc: Doc) -> list[Finding]:
+    """D26 시나리오 절에 «규격 밖 줄» 이 있거나 «필수 줄» 이 없다."""
+    if (doc.frontmatter.get("type") or "").strip() != "ocd" or doc.frozen_lines:
         return []
-    return [Finding("D25", "documents/SyRS/SyRS.md", 1,
-                    f"어느 설계의 이행표에도 없는 요구 {len(dead)}건: {' · '.join(dead)}",
-                    "그 요구를 받는 설계 절을 이행표에 적는다 — 없으면 설계부터 "
-                    "(SR-52 · SDD §10.5)")]
+    heads = [i for i, l in enumerate(doc.lines)
+             if not doc.in_fence[i] and SCENARIO_HEAD.match(l)]
+    if not heads:
+        return []
+    end = next((i for i, l in enumerate(doc.lines)
+                if STRICT_CHANGELOG.match(l)), len(doc.lines))
+    bounds = [(a, b) for a, b in zip(heads, heads[1:] + [end])]
+    out: list[Finding] = []
+    for a, b in bounds:
+        body = doc.lines[a:b]
+        name = SCENARIO_HEAD.match(doc.lines[a]).group(1)
+        rows = sum(1 for i, l in enumerate(body, a)
+                   if not doc.in_fence[i] and l.startswith("|"))
+        fences = sum(1 for l in body if re.match(r"^`{3,}", l))
+        if rows or fences:
+            out.append(Finding("D26", doc.rel, a + 1,
+                               f"{name} 절에 규격 밖 줄이 있다 — 표 {rows}행 · 펜스 {fences}",
+                               "오는 줄은 넷뿐이다 — 제목 · 흐름 · 전제 · 어긋날 때 "
+                               "(체계 §3.2.1)"))
+        miss = [k for k in SCEN_MUST if not any(l.startswith(k) for l in body)]
+        if miss:
+            out.append(Finding("D26", doc.rel, a + 1,
+                               f"{name} 절에 {' · '.join(miss)} 가 없다",
+                               "「어긋날 때」가 요구를 낳는다 — 없으면 그 시나리오는 "
+                               "아직 절반이다 (체계 §3.2.1)"))
+    return out
 
 
 def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
@@ -2900,18 +3081,22 @@ CHAIN_SERIES = {
 # 이행표를 «갖는» 계열 — 체계 §3.4.2. `Implementation` 은 `implements` 가 정본이라 뺀다.
 #   🔴 `ocd` 는 «저장소에 MRS 가 있을 때만» 이라 문서 하나로 판정할 수 없다 — 지금은 안 잰다.
 IMPL_TABLE_TYPES = ("syrs", "sdd", "sdd_top")
+MISMATCH_SHOW = 6          # 어긋난 ID 를 몇 개까지 보이나 — 줄이 길어지면 안 읽힌다
 
 
-def _upper_rows(doc: Doc, prefixes: tuple) -> int:
-    """첫 칸에 «상위 계열» ID 가 든 표 행 수 — 이행표의 일반형 (체계 §3.4.2)."""
-    n = 0
+def _upper_ids(doc: Doc, prefixes: tuple) -> set:
+    """첫 칸에 든 «상위 계열» ID 집합 — 이행표의 일반형 (체계 §3.4.2).
+
+    🔴 «행 수» 가 아니라 «집합» 이다(v8.145) — `implements` 와 맞대려면 값이 필요하다.
+       종전 `_upper_rows` 는 세기만 해서 *"표가 있나"* 까지만 답할 수 있었다.
+    """
+    pat = re.compile("|".join(re.escape(p) + r"\d+" for p in prefixes))
+    out: set = set()
     for i, line in enumerate(doc.lines):
         if doc.in_fence[i] or not line.startswith("|") or line.count("|") < 3:
             continue
-        head = line.split("|")[1]
-        if any(re.search(re.escape(p) + r"\d", head) for p in prefixes):
-            n += 1
-    return n
+        out |= set(pat.findall(line.split("|")[1]))
+    return out
 
 
 def check_chain(doc: Doc) -> list[Finding]:
@@ -2927,8 +3112,10 @@ def check_chain(doc: Doc) -> list[Finding]:
     if doc.frozen_lines:
         return []
     kind = (doc.frontmatter.get("type") or "").strip()
-    raw = (doc.frontmatter.get("implements") or "").strip().strip("[]").strip()
-    items = [x.strip() for x in raw.split(",") if x.strip()]
+    # 🔴 `fm_list` 를 쓴다 — `doc.frontmatter` 는 «한 줄 = 한 값» 이라 여러 줄 목록에서
+    #    뒷줄을 잃는다. 실측(2026-08-26): `SyRS` 의 `implements` 9건 중 5건만 읽혀
+    #    이행표 대조가 «없는 어긋남» 을 냈다.
+    items = fm_list(doc, "implements")
     out: list[Finding] = []
     if items and kind in CHAIN_SERIES:
         prefixes, what = CHAIN_SERIES[kind]
@@ -2941,11 +3128,26 @@ def check_chain(doc: Doc) -> list[Finding]:
     # 🔴 상위를 «선언» 했으면 어느 항목이 받는지 표로 밝힌다 (체계 §3.4.2 · v8.144).
     #    형태는 층마다 다르고 공통은 «첫 칸이 상위» 라는 것뿐이다 —
     #    `SDD` 는 `SR- | §N`, `SyRS` 는 `OC- | SR-` 다. 그래서 «첫 칸» 만 본다.
-    if kind in IMPL_TABLE_TYPES and items and not _upper_rows(doc, CHAIN_SERIES[kind][0]):
-        out.append(Finding("D10", doc.rel, 1,
-                           f"`implements` 는 있는데 «이행표» 가 없다 — 첫 칸이 "
-                           f"{' · '.join(CHAIN_SERIES[kind][0])} 인 표 행이 0이다",
-                           "어느 항목이 그 상위를 받는지 표로 밝힌다 (체계 §3.4.2)"))
+    if kind in IMPL_TABLE_TYPES and items:
+        pre = CHAIN_SERIES[kind][0]
+        rows = _upper_ids(doc, pre)
+        mine = {x for x in items if x.startswith(pre)}   # 계열 밖은 위에서 이미 지적했다
+        if not rows:
+            out.append(Finding("D10", doc.rel, 1,
+                               f"`implements` 는 있는데 «이행표» 가 없다 — 첫 칸이 "
+                               f"{' · '.join(pre)} 인 표 행이 0이다",
+                               "어느 항목이 그 상위를 받는지 표로 밝힌다 (체계 §3.4.2)"))
+        elif mine != rows:
+            # 🔴 어느 쪽이 옳은지 판정하지 «않는다» — 다른 것만 알린다 (SR-28 · 체계 §3.4.2).
+            gap = []
+            if mine - rows:
+                gap.append("목록에만 " + " · ".join(sorted(mine - rows)[:MISMATCH_SHOW]))
+            if rows - mine:
+                gap.append("이행표에만 " + " · ".join(sorted(rows - mine)[:MISMATCH_SHOW]))
+            out.append(Finding("D10", doc.rel, 1,
+                               "`implements` 와 이행표 첫 칸이 다르다 — " + " / ".join(gap),
+                               "둘은 같은 사실을 두 형태로 적은 것이다 — 한쪽을 맞춘다 "
+                               "(체계 §3.4.2 · v8.145)"))
     if kind == "sdd_top" and not items:
         form = next((m for m in (FORM_ROW.match(l) for l in doc.lines[:HEADER_LINES]) if m), None)
         if form and "사슬형" in form.group(1):
@@ -3609,6 +3811,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_chain(doc)
     out += check_header_rows(doc)
     out += check_forbidden_rows(doc)
+    out += check_scenario_form(doc)
     out += check_readability(doc, th)
     out += check_references(doc)
     out += check_section_refs(doc, root)
@@ -3649,6 +3852,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_chain(doc)
         findings += check_header_rows(doc)
         findings += check_forbidden_rows(doc)
+        findings += check_scenario_form(doc)
         findings += check_readability(doc, th)
         findings += check_references(doc)
         findings += check_section_refs(doc, root, docs)
@@ -3666,6 +3870,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
     findings += check_chain_gap(root, docs_dir)
+    findings += check_dangling(root, docs_dir)
     findings += check_closed_queue_rows(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
@@ -3678,7 +3883,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -3713,7 +3918,9 @@ CODE_DESC = {
     "D22": "본문의 절 참조에 열쇠가 없다",
     "D23": "ADR 이 닫은 예정 항목이 §2 에 남았다",
     "D24": "머리글 표에 «두면 안 되는» 행이 있다",
-    "D25": "요구가 사슬에서 멎는다 (받는 설계가 없다)",
+    "D25": "상위 항목이 사슬에서 멎는다 (받는 아래가 없다)",
+    "D26": "시나리오 절이 규격 밖이다",
+    "D27": "상위 항목 ID 가 실재하지 않는다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

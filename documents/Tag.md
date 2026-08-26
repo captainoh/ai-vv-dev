@@ -203,6 +203,7 @@ tag: t299259570106
 | Q-136 | `779856244436` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-137 | `893439060247` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-140 | `370456394631` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-141 | `888964794039` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -1039,7 +1040,7 @@ tag: t299259570106
 | walkthrough | `122590050458` |  |  | [walkthrough.md](Works/chain_ownership_rule/walkthrough.md) | (파일) | 4 |
 | walkthrough | `136670355312` |  |  | [walkthrough.md](Works/v865_consistency_sweep/walkthrough.md) | (파일) | 3 |
 | walkthrough | `150137953638` |  |  | [walkthrough.md](Works/memory_rename/walkthrough.md) | (파일) | 1 |
-| walkthrough | `153801566663` |  |  | [walkthrough.md](Works/section_count_check/walkthrough.md) | (파일) | 5 |
+| walkthrough | `153801566663` |  |  | [walkthrough.md](Works/section_count_check/walkthrough.md) | (파일) | 6 |
 | walkthrough | `163712675239` |  |  | [walkthrough.md](Works/skill_layer_fill/walkthrough.md) | (파일) | 3 |
 | walkthrough | `167491509705` |  |  | [walkthrough.md](Works/partial_freshness/walkthrough.md) | (파일) | 4 |
 | walkthrough | `168336112724` |  |  | [walkthrough.md](Works/completed_per_entry/walkthrough.md) | (파일) | 4 |

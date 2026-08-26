@@ -124,6 +124,12 @@ skills/
 
 ## 변경이력
 
+- **2026-08-26 (302차)** — **[Phase 169](feature_task/phase_169.md)<!--r974293470103-->** — §1.7 표 첫 행에
+  **새 절 닻은 `--mint` 로 받는다**를 넣었다. 그 행은 *「조회한다」* 까지만 적어
+  **가리킬 대상이 이미 있는 경우만** 전제하고 있었다.
+  🔴 **생성기 차례에는 안 넣었다** — `--mint` 는 아무것도 안 고치고 예약도 안 한다.
+  앞 문서화는 [`mint_in_procedure`](../../../Works/mint_in_procedure/work_plan.md)<!--r752321179009--> 가 갖는다.
+
 - **2026-08-26 (300차)** — `doc-verify` §3 · `doc-work` §3 에 **`E4`·`D30`** 을 등재했다.
   🔴 `E4` 는 298차 신설인데 두 skill 어디에도 없었다 — `CODE_ORDER` 에서 빠져
   `검사 D3` 가 조용했다. 경위: [`section_count_check`](../../../Works/section_count_check/walkthrough.md)<!--r153801566663-->

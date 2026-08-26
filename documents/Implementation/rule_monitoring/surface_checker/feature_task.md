@@ -29,6 +29,7 @@ tag: t326981465361
 | 8 | [로그가 «판정한 문서» 를 적게 했다](feature_task/phase_08_judged_doc.md)<!--r985215099938--> | 🟢 |
 | 9 | [후보 재료 둘을 넓혔다 (`tests/` · 「지금」)](feature_task/phase_09_materials.md)<!--r697596342564--> | 🟢 |
 | 10 | [재료 둘을 더 넓혔다 (접두 없는 파일명 · 날짜 없는 수치)](feature_task/phase_10_material_gap.md)<!--r896928132243--> | 🟢 |
+| 11 | [물음에서 「기계가 이미 재는 자리」를 뺐다](feature_task/phase_11_question_scope.md)<!--r390328698858--> | 🟢 |
 
 ## Phase 목록
 

@@ -54,8 +54,8 @@
     "skills/doc-place/SKILL.md": "79df771dacfd1ad47274b1e0588ad919dfd02d585819c727d5c8f804017b35a3",
     "skills/doc-trace/SKILL.md": "93511c4e68f9ed397a41250da72436721bbdcc288f4d5c098c78209a4b49136a",
     "skills/doc-ocd/SKILL.md": "5b95e4367277e293c47871483f9b495137bcfde309ffbad2c5758521dca80887",
-    "skills/doc-syrs/SKILL.md": "09f6e26fb7ef49395b90c6e9a174db6e21c9b46529617551f408251c70d0ab28",
-    "skills/doc-sdd/SKILL.md": "88939b78992ff79ba74c1dfaf4378dce94fda4eef5d9af92acefa118671e6628"
+    "skills/doc-syrs/SKILL.md": "a10da24ab312520f1ed81c0f17a7edd4fec8d1fab14e365c9b59bf79304e0354",
+    "skills/doc-sdd/SKILL.md": "18e5c858bc8529e1a9e311f17c0cc744e41844daa6bd0a599ef53c25bed3f0ea"
   },
   "documents/Implementation/Skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "3b0cd01a729faaca9d11ed531f2278e984edbbff0a263404b62da82405cce7c1",
@@ -97,7 +97,7 @@
     "documents/SDD/rule_monitoring_design.md": "c4c59e2aacaf9433a2bab141cf0ede61845b59e174b25d885858b3541165fb69"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
-    "documents/SDD/rule_monitoring/01_categories.md": "b11718c899a7646a38bf6e82685d0adf5d233000b58e9731b1816d043e08e6be",
+    "documents/SDD/rule_monitoring/01_categories.md": "c632a3db034dc99ce594e1d4337c922be14a0ac27e61cc2ab74fb624dac2b3da",
     "documents/SDD/rule_monitoring/03a_hook_doc.md": "0bf7e293ea22d2bac82e0dbe75357ea47f6d06d20439655f8e7263924fa5fcbe"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
@@ -183,7 +183,7 @@
     "scripts/check_docs.py": "201647dec576a452df3fe292a8c292b7e5037ef631093ff288bfb0caffc10b56"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "77caa4435673b042200b73256fda83c92486d214cfd1ff4f9b39276e68744d61",
+    "skills/": "db5782253ede0bdd83436e5744831bf5e534b5cb03de3c1325f7abf47a1c3ef6",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "027538e4032e7d5a49c561183f08f6349f300c6a90cd3c3aa5b86c072d70f66d",
     "documents/Analysis/skill_layer_survey.md": "e11779981c0857216c8d0372c492621e6969dd6adbb36c251e51efb081b06f81"

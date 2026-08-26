@@ -92,9 +92,20 @@ tag: t497064714410
 | `SDD/SDD_Top.md` | 지도형이라 `SyRS` 항목 변화에 안 매인다 |
 | `Integration_Test.md` | 시험 «파일» 목록을 담지 않는다 |
 | `Skills/doc_procedure/feature_plan.md` | Phase 152 변경이력으로 이미 받았다 |
+| `SDD/rule_monitoring` 05·07·10 · `03a_hook_doc` | 임계값·시험·Tag 축이라 이 변경과 안 겹친다 |
+| `SDD/skill_layer_design.md` | 검사 «목록» 을 담지 않는다 |
 
-**고친 STALE** — `Guide/system_internals.md`(계열 범위 `D25` · 저장소 단위 설명) ·
-`SDD/rule_monitoring/02_overview.md`(§2.3 목록).
+**고친 STALE 셋**
+
+| 문서 | 무엇을 |
+|---|---|
+| `Guide/system_internals.md` | 계열 범위 `D25` · 저장소 단위 설명 |
+| `SDD/rule_monitoring/02_overview.md` | §2.3 저장소 단위 목록 |
+| `documentation_system/templates.md` | 🔴 **`SyRS` §0.1 이행표 «예시» 신설** |
+
+**템플릿이 마지막에 걸렸다.** 규격에 `SyRS` 이행표를 넣었는데 **작성예시가 `SDD` 형식뿐**이라,
+다음 사람이 3열을 베껴 쓸 자리였다 — 작업 원칙 [WP-31]<!--r820985017936--> 이 적어 둔 *"규칙보다 옛 예를 따라간다"* 그 형태다.
+**신선도 검사가 그 자리를 짚어 주었다** — `templates.md` 의 근거가 `03a_chain.md` 였기 때문이다.
 
 ## 4. 재개 근거의 «세는 규칙»
 

@@ -195,6 +195,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
 | 🔴 하지 말 것 | 왜 |
 |---|---|
 | 번호를 **짓는다** | 사전(`Tag.md`)에서 **조회**한다. 지어내면 `검사 D15` 가 「닻이 없다」로 운다 |
+| 🔴 번호를 **엉뚱한 절에** 붙인다 | **실재하는 번호라 `검사 D15` 가 침묵**하고 `--sync-refs` 가 **별명을 조용히 고친다** — 문서가 안 쓴 말을 한다 |
 | 파일을 **통째로 다시 쓴다** | frontmatter 의 `tag:` 가 날아가고 **그것을 가리키던 참조가 죽는다** |
 | 지시를 **낱말로** 판정한다 | 본문이 `no_check` 를 **설명**할 수 있다 — `directives()` 로 파싱한다 |
 | 생성기를 **아무 순서로** 돌린다 | 아래 차례가 있다 |
@@ -206,9 +207,19 @@ python scripts/gen_tags.py --root <루트> --plant-anchors  # 심기 — 없는 
 python scripts/gen_work_task_index.py --root <루트>      # Phase 색인
 python scripts/gen_changelog_index.py  --root <루트>      # 변경로그 색인
 python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
+python scripts/gen_tags.py --root <루트> --check          # 🔴 물음 — 지우기 «전» 에 (아래)
 python scripts/gen_tags.py --root <루트> --sync-refs      # 동기화 — 별명·경로
 python scripts/gen_tags.py --root <루트>                  # 사전
 ```
+
+**`--check` 가 `--sync-refs` «앞» 이다**(2026-08-26 · `Q-131` · 288차).
+**§2.7 이 이미 그렇게 정했다** — *«`--sync-refs` 는 검사가 아니라 맞추는 것이다»*.
+이 절만 그 줄이 없어 **어긋남이 지워진 뒤에** `check_all` 이 왔다.
+**`검사 D15` 로는 못 잡는 갈래가 있다** — 번호가 실재하면 침묵하고,
+그 뒤 `--sync-refs` 가 **내 별명을 그 닻의 절 이름으로 고쳐** 문서가 안 쓴 말을 한다.
+**노이즈는 없다**(실측) — 1단계가 사전을 갱신하므로 이 자리에서 「이미 최신」이다.
+**링크를 적기 전에 그 파일의 `tag:` 를 «열어» 확인하는 것이 첫 방어다** —
+실사고 넷이 모두 *«파일을 안 열고 링크를 적을 때»* 났다.
 
 **심기가 «색인 생성» 보다도 먼저다**(2026-08-24 · 체계 `v8.128`).
 두 색인 생성기는 목적지의 파일 닻을 읽어 **링크에 열쇠를 붙인다** —

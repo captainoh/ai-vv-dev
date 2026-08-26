@@ -127,9 +127,14 @@ class TestVerify(unittest.TestCase):
     def test_off_candidate_is_flag_not_reject(self):
         """🔴 후보 밖은 «표시» 다 — 버리면 부른 이유가 사라진다."""
         from surface_candidates import candidates, live_lines
+        from check_surface import _norm
         text = (ROOT / self.REL).read_text(encoding="utf-8")
         cand = set(candidates(text, "OCD")["C1"])
-        inside = {n for n, _ in live_lines(text)}
+        # 🔴 «물을 수 있는» 줄에서 고른다 (2026-08-26) — 종전에는 `live_lines` 전부에서
+        #    골라 **빈 줄**이 뽑혔다. 좌표 실재가 집합 판정으로 조여지자 그 표본이
+        #    「오류」로 떨어졌다. 이 시험이 지키는 것은 «후보 밖은 표시다» 이지
+        #    «빈 줄도 받는다» 가 아니다 — 표본만 고친다.
+        inside = {n for n, l in live_lines(text) if _norm(l)}
         off = next(n for n in sorted(inside) if n not in cand)
         ans = f"ITEM C1\nJUDGE Yes\nLINES L{off}\nWHY x"
         r = verify(ROOT, self.REL, "OCD", ["C1"], ans)

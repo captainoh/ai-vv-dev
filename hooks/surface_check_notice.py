@@ -101,8 +101,12 @@ def main() -> int:
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
     said = []
     for rel in docs:
+        # 🔴 «어긋난 회차» 의 검토자 원문을 남길 자리를 여기서 계산해 넘긴다 (2026-08-26).
+        #    검사기가 작업공간을 알 필요가 없다 — `H5` 의 `--log` 와 같은 방식이다.
+        #    저장소 «밖» 이라 커밋 소음이 없다. 그 자리가 아니면 그냥 거기 생길 뿐 무해하다.
         cmd = [sys.executable, str(here), "--root", str(root),
-               "--file", rel, "--cmd", cfg["cmd"]]
+               "--file", rel, "--cmd", cfg["cmd"],
+               "--log", str(root.parent / ".surface_answers.jsonl")]
         try:
             r = subprocess.run(cmd, capture_output=True, text=True,
                                timeout=cfg.get("timeout", 240),

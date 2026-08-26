@@ -25,6 +25,7 @@ tag: t326981465361
 | 4 | [hook `H10` 과 설정](feature_task/phase_04_hook.md)<!--r298861159047--> | 🟢 |
 | 5 | [규칙 변경 감지와 전수](feature_task/phase_05_scope.md)<!--r861693251293--> | 🟢 |
 | 6 | [후보 재료에 `Phase N` 을 넣었다](feature_task/phase_06_phase_candidate.md)<!--r724246464008--> | 🟢 |
+| 7 | [대조가 헐거웠던 두 곳을 조였다](feature_task/phase_07_evidence.md)<!--r251406535111--> | 🟢 |
 
 ## Phase 목록
 

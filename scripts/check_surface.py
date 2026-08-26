@@ -168,7 +168,18 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
     """(항목, 등급, 말) — 등급은 `오류` · `표시` · `통과`."""
     text = (root / doc_rel).read_text(encoding="utf-8", errors="replace")
     lines = live_lines(text)
-    lo, hi = (lines[0][0], lines[-1][0]) if lines else (0, 0)
+    # 🔴 «범위» 가 아니라 «집합» 으로 잰다 (2026-08-26).
+    #    종전에는 `lo <= n <= hi` 였는데 `live_lines` 가 **빈 줄도 담아**
+    #    빈 줄 좌표가 그대로 통과했다(실측 1건 · `01_categories.md` L76).
+    #    빈 줄은 근거가 될 수 없다 — 「그 문서에 있나」의 답이 «있다» 가 되면 안 된다.
+    #    🔴 `_norm` 을 재사용한다 — 「물을 수 있는 줄」의 정의가 이미 그것이고(아래 `fresh`),
+    #       사본을 두면 «묻는 줄» 과 «받는 줄» 이 갈린다.
+    askable = {n for n, l in lines if _norm(l)}
+    # 🔴 «없는 줄» 과 «물을 수 없는 줄» 을 갈라 적는다 — 둘 다 버리지만 뜻이 다르다.
+    #    앞엣것은 지어내기이고, 뒤엣것은 «검토자가 엉뚱한 자리를 봤다» 는 신호다.
+    #    실측(2026-08-26): 집합 판정은 범위 판정보다 **34% 좁다**(7,313 → 4,824).
+    #    그 몫은 빈 줄·코드 펜스·변경이력이며 전부 이 장치가 «묻지 않은» 자리다.
+    exists = set(range(1, len(text.splitlines()) + 1))
     cand = candidates(text, layer)
     got = {m.group(1): (m.group(2), m.group(3)) for m in BLOCK.finditer(answer)}
     out = []
@@ -179,9 +190,13 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
         nums = [int(x) for x in re.findall(r"L(\d+)", raw)]
         if judge == "Yes" and not nums:
             out.append((item, "오류", "Yes 인데 근거 줄이 없다")); continue
-        bad = [n for n in nums if not (lo <= n <= hi)]
-        if bad:
-            out.append((item, "오류", f"그 문서에 없는 줄 {bad}")); continue
+        gone = [n for n in nums if n not in exists]
+        if gone:
+            out.append((item, "오류", f"그 문서에 없는 줄 {gone}")); continue
+        dead = [n for n in nums if n not in askable]
+        if dead:
+            out.append((item, "오류",
+                        f"물을 수 있는 줄이 아니다 {dead} — 빈 줄·코드 펜스·변경이력")); continue
         if item in cand:
             off = [n for n in nums if n not in cand[item]]
             if off:
@@ -190,6 +205,38 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
                 continue
         out.append((item, "통과", judge))
     return out
+
+
+# ── 어긋난 회차의 원문 보존 (2026-08-26) ────────────────────────
+LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
+
+
+def keep_answer(path: str | None, rel: str, result: list[tuple], answer: str) -> None:
+    """대조가 «어긋났을 때만» 검토자 원문을 남긴다.
+
+    🔴 왜 남기나 — 검토자는 **비결정적**이라 다시 불러도 같은 답이 안 온다.
+       판정이 어긋났을 때 되짚을 근거가 원문뿐인데 종전에는 그것을 버렸다.
+       2026-08-26 에 `C1` 등급이 재현되지 않았고 **원인을 못 짚었다.**
+    🔴 «어긋난 회차만» 이다 — 전량은 부피가 커 아무도 안 읽는다.
+    🔴 자리는 **저장소 밖**(작업공간)이다 — 안에 두면 커밋 소음이 된다.
+       `check_answer.py --log` 와 같은 자리이나 **이유가 다르다** — 저쪽은
+       *"모델에 닿지 않게"* 밖에 두고, 이쪽은 닿아도 된다(재는 대상이 문서다).
+    🔴 막지 않는다 — 남기지 못해도 `exit 0` 이다([SR-27]).
+    """
+    if not path or not any(g != "통과" for _, g, _ in result):
+        return
+    try:
+        f = Path(path)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        row = json.dumps({"doc": rel,
+                          "verdict": [{"item": i, "grade": g, "why": w} for i, g, w in result],
+                          "answer": answer}, ensure_ascii=False)
+        old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
+        keep = (old + [row])[-LOG_MAX:]
+        # 🔴 `write_bytes` 다 — Windows 에서 LF 가 CRLF 로 바뀌어 JSONL 이 두 배가 된다.
+        f.write_bytes(("\n".join(keep) + "\n").encode("utf-8"))
+    except Exception:
+        pass
 
 
 # ── 기동 ─────────────────────────────────────────────────────────
@@ -236,7 +283,7 @@ def chain_docs(root: Path) -> list[str]:
     return out
 
 
-def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool) -> int:
+def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool, log: str | None = None) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
@@ -275,6 +322,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool) -> i
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
     for item, grade, why in bad + yes:
         print(f"  [{grade}] {item} — {why}")
+    keep_answer(log, rel, result, out)
     mark_seen(root, rel, state, digest)
     save_state(root, state)
     print(f"[표면] {rel} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
@@ -289,6 +337,7 @@ def main() -> int:
                     help="사슬 문서 «전수». 🔴 문서마다 수십 초가 든다")
     ap.add_argument("--cmd", help="검토자 명령. 없으면 «건너뛴다»")
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--log", help="«어긋난» 회차의 검토자 원문을 남길 파일 (option)")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
     a = ap.parse_args()
     root = a.root.resolve()
@@ -301,13 +350,13 @@ def main() -> int:
         print(f"[표면] 전수 — 사슬 문서 {len(docs)}건")
         rc = 0
         for rel in docs:
-            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run)
+            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log)
         return rc
 
     if not a.file:
         print("--file 또는 --all 이 필요하다")
         return 2
-    return run_one(root, a.file, a.cmd, a.timeout, a.dry_run)
+    return run_one(root, a.file, a.cmd, a.timeout, a.dry_run, a.log)
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 | 계층 5 skill | skill 이름 + `description` 한 줄 | `SKILL.md` 절차 본문 |
 
 - **결과**: 색인 한 줄이 잘 쓰였는지가 **그 메모리를 펼쳐 볼지**를 결정한다.
-  2단 로딩의 원리와 나이 경고는 [claude_memory_system.md](claude_memory_system.md)<!--r827585985672--> §1·§3 이 정본이다.
+  2단 로딩의 원리와 나이 경고는 [claude_memory_system.md §1·§3](claude_memory_system.md)<!--r827585985672--> §1·§3 이 정본이다.
 - **결과**: skill 은 **있는 줄 알아야 부른다.**
   작업공간 `CLAUDE.md` [WP-3.6]<!--r465709526470--> 이 *"`doc-work` skill 을 쓴다"* 를 한 줄 적어 둔 이유가 이것이다 —
   그 한 줄이 없으면 skill 을 만들어도 호출되지 않는다.

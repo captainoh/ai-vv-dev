@@ -101,7 +101,7 @@ Phase 6 에서 `gen-tags-to-design` 규칙을 만들었고, **Phase 7 에서 그
 | **92** | 옛 자동 부착이 남긴 자국 **63건** |
 | **93** | `SR-60` 이행 — 소스 파일의 Tag 갱신 |
 
-`--auto-anchor`(원문에 닻 심기)도 만들지 않았다 — [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> §7 이 갖는다.
+`--auto-anchor`(원문에 닻 심기)도 만들지 않았다 — [설계 §7](../../SDD/tag_tool_design.md)<!--r400381723350--> §7 이 갖는다.
 
 ## 변경이력
 

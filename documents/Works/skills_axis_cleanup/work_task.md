@@ -28,7 +28,7 @@ tag: t735042236041
 
 - [x] `W9` **54건** — 색 원만 지웠다. 볼드는 남았다
 - [x] `W2` **10건** — `(1)` 꼴로
-- [x] `F1` **3건** — 면제가 아니라 frontmatter 로 → [walkthrough](walkthrough.md)<!--r417737377135--> §3.1
+- [x] `F1` **3건** — 면제가 아니라 frontmatter 로 → [walkthrough §3.1](walkthrough.md)<!--r417737377135--> §3.1
 - [x] 기호 정의 5개 문서에 한 줄씩(`doc-work` §2.6)
 - [x] **범위 밖이던 `documents/` 축 `W9` 31건** — 사용자 판단으로 함께
 

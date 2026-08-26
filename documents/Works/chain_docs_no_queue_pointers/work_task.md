@@ -36,7 +36,7 @@ tag: t116241050589
 
 ## 마감
 
-**A·B 끝났다** — 계획과 달랐던 것은 [walkthrough.md](walkthrough.md)<!--r310884667675--> §1 이 갖는다.
+**A·B 끝났다** — 계획과 달랐던 것은 [walkthrough §1](walkthrough.md)<!--r310884667675--> §1 이 갖는다.
 
 ## 변경이력
 

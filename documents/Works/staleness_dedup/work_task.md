@@ -39,7 +39,7 @@ source:
   `tests/test_change_contract.py` 가 `ModuleNotFoundError` 로 **수집 단계에서 중단**한다.
   **2026-07-31 `check_change_contract.py` 공유 전환의 잔재**이며, 그 테스트는
   **로컬 사본을 import 하고 원본과 바이트 비교**하던 «동기화 검사» 다.
-  → 판단·교훈은 [walkthrough](walkthrough.md)<!--r628951341828--> §2.1. **그 정리는 `md_to_video` 의 별도 작업.**
+  → 판단·교훈은 [walkthrough §2.1](walkthrough.md)<!--r628951341828--> §2.1. **그 정리는 `md_to_video` 의 별도 작업.**
 
 - **2026-08-03** **남은 로컬 호출 grep 0건**(박제 3곳·변경이력 제외).
   **「총 N곳 고쳤다」로 적지 않는다**(`doc-work` §3) — 위 grep 이 재실행 가능한 근거다.

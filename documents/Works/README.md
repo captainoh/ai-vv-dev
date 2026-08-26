@@ -28,6 +28,7 @@ tag: t489237488650
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
 | `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-25 |
+| `alias_section_number_loss` | [별명에서 사라진 번호 복원 (303차)](alias_section_number_loss/walkthrough.md)<!--r907330261368--> | 2026-08-26 |
 | `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md)<!--r204320549825--> | 2026-08-26 |
 | `alias_uniqueness_retraction` | [「별명은 유일하다」를 철회한다](alias_uniqueness_retraction/walkthrough.md)<!--r319937351744--> | 2026-08-21 |
 | `anchor_check` | [앵커 금지를 검사가 잰다](anchor_check/walkthrough.md)<!--r405146184889--> | 2026-08-19 |
@@ -101,6 +102,7 @@ tag: t489237488650
 | `mcp_integration` | [설계 검토: MCP 서버 설치/관리를 ai_agent_skills에 편입할 것인가](mcp_integration/walkthrough.md)<!--r850280749239--> | 2026-08-25 |
 | `measured_requirement_declared` | [재는 요구를 «부르게» 했다](measured_requirement_declared/walkthrough.md)<!--r855942440399--> | 2026-08-25 |
 | `memory_rename` | [`memory` → `directives` 개명 이행 — 계획과 결과](memory_rename/walkthrough.md)<!--r150137953638--> | 2026-08-02 |
+| `mint_in_procedure` | [새 «절 닻» 을 뽑는 길을 절차에 적는다](mint_in_procedure/walkthrough.md)<!--r443198703741--> | 2026-08-26 |
 | `ocd_and_id_scheme` | [ID 체계 정비와 `OCD` 보강](ocd_and_id_scheme/walkthrough.md)<!--r742006396062--> | 2026-08-09 |
 | `ocd_answer_readability` | [`OC-0010` 신설](ocd_answer_readability/walkthrough.md)<!--r688802114715--> | 2026-08-23 |
 | `ocd_chain_checks` | [`OCD` 축의 사슬 검사](ocd_chain_checks/walkthrough.md)<!--r777515044092--> | 2026-08-26 |

@@ -83,7 +83,7 @@ git --version && python3 --version && yq --version
 | **Codex** | junction | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
-> **CLI 자체의 설치는 범위 밖이다** → [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §3            (SR-25[SR-25]<!--r850340688487--> 계열).
+> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742--> §3            (SR-25[SR-25]<!--r850340688487--> 계열).
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
 > Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
 
@@ -125,7 +125,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 |------|-----|
 | `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
 | `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 |
-| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow.md](workflow.md)<!--r812776368279--> §2.1) |
+| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r812776368279--> §2.1) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 
 - macOS / Linux: `bash install/install.sh` (symlink 사용)

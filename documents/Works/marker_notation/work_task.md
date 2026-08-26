@@ -41,7 +41,7 @@ tag: t969922030694
 
 ## 마감
 
-**A~C 끝났다** — 계획과 달랐던 것은 [walkthrough.md](walkthrough.md)<!--r791524608395--> §1 이 갖는다.
+**A~C 끝났다** — 계획과 달랐던 것은 [walkthrough §1](walkthrough.md)<!--r791524608395--> §1 이 갖는다.
 
 ## 변경이력
 

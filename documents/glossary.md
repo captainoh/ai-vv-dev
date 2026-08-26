@@ -33,7 +33,7 @@ tag: t181968203246
 | **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](SDD/typed_manifest_design.md)<!--r993724034032--> |
 | **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
 | **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md)<!--r568284025858--> |
-| **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
+| **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT-05](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 
 ## 2. 다중 CLI 운용
 
@@ -52,9 +52,9 @@ tag: t181968203246
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
 | **프로필(profile)** | 새 장치에 **규약·설정·MCP 를 재현**하기 위한 자산 묶음(`profiles/`) | [walkthrough](Works/workspace_profile_portability/walkthrough.md)<!--r720299963524--> |
-| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기).<br>**구조의 정본은 [설계](SDD/typed_manifest_design.md)<!--r993724034032--> §13** 이다 | [SR-08](SyRS/SyRS.md)<!--r780487409877--> |
+| **적용기 vs 배포기** | `bootstrap_profile.ps1` 은 **적용**(병합·명령 실행), `install.ps1` 은 **배치**(파일 놓기).<br>**구조의 정본은 [설계 §13](SDD/typed_manifest_design.md)<!--r993724034032--> §13** 이다 | [SR-08](SyRS/SyRS.md)<!--r780487409877--> |
 | **플레이스홀더** | 장치마다 다른 값을 비워 두는 표시(`${REPO_ROOT}`·`${WORKSPACE_ROOT}`).<br>**출처를 정정했다** — SR-24[SR-24]<!--r817421952459--> 는 MCP «경계» 이고, 플레이스홀더 요구는 **SR-14**[SR-14]<!--r561515173240--> 다(2026-07-30) | [SR-14](SyRS/SyRS.md)<!--r561515173240--> |
-| **규약 3층** | 작업 원칙이 **전역**(요약·모든 세션) · **작업공간**(전문) · **repo**(프로젝트 고유) 로 나뉘어 로드되는 구조.<br>중복이 아니다 — **로드 시점과 분량이 다르다** | [설계](SDD/typed_manifest_design.md)<!--r993724034032--> §13.3 |
+| **규약 3층** | 작업 원칙이 **전역**(요약·모든 세션) · **작업공간**(전문) · **repo**(프로젝트 고유) 로 나뉘어 로드되는 구조.<br>중복이 아니다 — **로드 시점과 분량이 다르다** | [설계 §13.3](SDD/typed_manifest_design.md)<!--r993724034032--> §13.3 |
 | **간접층** | 값이 최종 소비자에게 닿기 전에 거치는 중간 파일·변환.<br>**읽는 주체가 없으면 오류가 조용히 통과한다** — 치환 안 된 플레이스홀더가 그렇게 살아남았다 | [SR-14](SyRS/SyRS.md)<!--r561515173240--> |
 | **이식성(portability)** | 다른 장치·프로젝트로 옮겨도 **경로를 고치지 않고** 동작하는 성질 | [분석](Analysis/skill_path_portability.md)<!--r582158215024--> |
 

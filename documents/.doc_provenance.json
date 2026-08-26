@@ -38,13 +38,13 @@
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },
   "documents/Implementation/Deploy/asset_sync/feature_plan.md": {
-    "documents/SDD/typed_manifest_design.md": "a0cc4baf1763d353b692adbd7e21ae77d3bc5acb67b00e77de4f0fdc9e16314a",
+    "documents/SDD/typed_manifest_design.md": "b342b5a88719557b68cc4d55cf9fa8a63322f21474e3710aaa0bb596974daf3b",
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },
   "documents/Implementation/Deploy/profile_bootstrap/feature_plan.md": {
-    "documents/SDD/typed_manifest_design.md": "a0cc4baf1763d353b692adbd7e21ae77d3bc5acb67b00e77de4f0fdc9e16314a",
+    "documents/SDD/typed_manifest_design.md": "b342b5a88719557b68cc4d55cf9fa8a63322f21474e3710aaa0bb596974daf3b",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b",
     "profiles/": "8ab115cbd25c34ac38b810d22ec6b59cc10d5831ac687e5804092d96962b2617"
   },
@@ -123,7 +123,7 @@
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },
   "documents/SDD/SDD_Top.md": {
-    "documents/SDD/typed_manifest_design.md": "a0cc4baf1763d353b692adbd7e21ae77d3bc5acb67b00e77de4f0fdc9e16314a",
+    "documents/SDD/typed_manifest_design.md": "b342b5a88719557b68cc4d55cf9fa8a63322f21474e3710aaa0bb596974daf3b",
     "documents/SDD/rule_monitoring_design.md": "c4c59e2aacaf9433a2bab141cf0ede61845b59e174b25d885858b3541165fb69",
     "documents/SDD/skill_layer_design.md": "19a69358d23896c2739d92a1e0087319e421d58f0b2e1942431775ce6202ef2d",
     "documents/SDD/documentation_system_design.md": "bde3fe48c5e8d06076f96d2e16032556dec12d33b30c9830d86241af14565502",
@@ -184,7 +184,7 @@
     "scripts/check_docs.py": "8756a94becb86be468d5bbd06e302727f54998c13db5ef8e05e01fbc13460238"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "9e6a849f0d1ed73372eb85f2b6915ad47bd3bec3893cdffbf0bcf115cbb74d29",
+    "skills/": "ed70b6476bf92d8d71faf11f118ba7a9e76e09a4dd343d2cfd88a744401daf86",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "027538e4032e7d5a49c561183f08f6349f300c6a90cd3c3aa5b86c072d70f66d",
     "documents/Analysis/skill_layer_survey.md": "e11779981c0857216c8d0372c492621e6969dd6adbb36c251e51efb081b06f81"

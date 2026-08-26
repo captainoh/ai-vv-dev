@@ -23,7 +23,7 @@ tag: t106153972687
 - [x] 인용 표지 한 줄 — `spec_layer Phase 88` 꼴(작업 원칙 [WP-29]<!--r890902799592-->)
 - [x] 근거 노트 · 변경로그 `v8.81` · [`documentation_system` Phase 108](../../Implementation/documentation_system/doc_rules/feature_task/phase_108.md)<!--r342484763575-->
 - [x] **곁들여 나온 것 1건** — 짝 문서 §3.14 의 `changelog_entry` 예시가 `status: closed` 였다
-  → 원인과 교훈은 [보고](walkthrough.md)<!--r543739508493--> §4
+  → 원인과 교훈은 [walkthrough §4](walkthrough.md)<!--r543739508493--> §4
 
 ## B단 — Phase 5건 이동·재번호 🟢 (2026-08-18)
 

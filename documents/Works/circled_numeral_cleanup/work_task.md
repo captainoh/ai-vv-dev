@@ -43,12 +43,12 @@ tag: t961218833317
 
 **`updated:` 는 올리지 않았다.** 표기만 바뀌고 내용은 그대로여서
 날짜를 올리면 「최근 검토됨」이라는 거짓 신호가 된다
-→ **근거는 [walkthrough](walkthrough.md)<!--r631229681187--> §3.1**
+→ **근거는 [walkthrough §3.1](walkthrough.md)<!--r631229681187--> §3.1**
 
 ## Phase 3 — 못 고치는 1건 판정 ✅ (2026-08-14)
 
 - [x] `documentation_system/CHANGELOG.md` 1건을 **잔여**로 확정
-      → 근거는 [walkthrough](walkthrough.md)<!--r631229681187--> §5
+      → 근거는 [walkthrough §5](walkthrough.md)<!--r631229681187--> §5
 
 ## Phase 4 — 체계 되먹임 ✅ (2026-08-14 · 체계 v8.42)
 

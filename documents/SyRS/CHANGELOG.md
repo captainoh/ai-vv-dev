@@ -140,19 +140,19 @@ tag: t553425725805
   같은 결함이 **3회** 났고 시험(`tests/test_eol_write.py`·[IT-19]<!--r974738402295-->)까지 있는데 **요구가 없었다.**
   `검사 D13` 이 그 자리를 짚었다 — [IT-19]<!--r974738402295--> 의 「요구」 칸이 비어 있었다.
   🔴 **원인을 재는 요구다** — 출력 줄끝이 아니라 `write_text(` 사용을 금지한다(새 경로까지 걸리게).
-  받는 설계는 [`SDD`](../SDD/rule_monitoring/09_eol.md)<!--r684830691607--> §11 · 경위: [`eol_requirement`](../Works/eol_requirement/work_plan.md)<!--r744376673988-->
+  받는 설계는 [`SDD` §11](../SDD/rule_monitoring/09_eol.md)<!--r684830691607--> §11 · 경위: [`eol_requirement`](../Works/eol_requirement/work_plan.md)<!--r744376673988-->
 
 - **2026-08-17 (2차)** — **[SR-42]<!--r398065835275-->(사슬 대조) 신설** — 규칙 감시 대역.
   [SR-52]<!--r565875248294--> 는 «되짚을 수 있나»(**존재**)를 묻는데 «두 선언이 같나»(**일치**)를 묻는 자리가 없었다.
   **판정이 다르므로 넓히지 않고 신설했다**([체계 §3.3.1]<!--r153137256415-->).
   실측 어긋남 1건이 이미 있다 — [IT-16]<!--r489946152627--> 이 요구를 제목에만 적고 「요구」 칸을 비웠다.
-  받는 설계는 [`SDD`](../SDD/rule_monitoring/08_chain.md)<!--r733520554416--> §10 · 경위: [`chain_consistency_check`](../Works/chain_consistency_check/work_plan.md)<!--r190274841767-->
+  받는 설계는 [`SDD` §10](../SDD/rule_monitoring/08_chain.md)<!--r733520554416--> §10 · 경위: [`chain_consistency_check`](../Works/chain_consistency_check/work_plan.md)<!--r190274841767-->
 
 - **2026-08-17** — **[SR-17]<!--r752303719889-->(회귀 점검) 신설** — 품질 요구.
   실물은 `tests/` **17파일 · 402시험**이 도는데 **요구도 설계도 그 층을 몰랐다.**
   발견은 `v8.74` 4단 — `regression_tests` 의 `implements` 가 옆 Feature 의 값을 베낀 것이었다.
   **대역을 지켰다**(품질 10~16 다음) · **`helper` 를 쓰지 않았다**([체계 §3.4.0]<!--r606469517216--> 승격).
-  받는 설계는 [`SDD`](../SDD/rule_monitoring/07_tests.md)<!--r590367564796--> §9 · 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)<!--r542296923509-->
+  받는 설계는 [`SDD` §9](../SDD/rule_monitoring/07_tests.md)<!--r590367564796--> §9 · 경위: [`regression_test_requirement`](../Works/regression_test_requirement/work_plan.md)<!--r542296923509-->
 
 - **2026-08-15 (20차)** — **[SR-34]<!--r548586679669--> 의 검출 대상을 「문서 루트 전수」로 넓혔다.**
   신선도가 2026-08-15 부터 `--all-roots` 로 루트를 전수로 돌고 **기준선도 루트마다** 서는데,

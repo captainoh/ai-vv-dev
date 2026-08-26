@@ -27,7 +27,7 @@ tag: t365707725053
 
 - [x] `SDD_Top` 3건(`type` + 형태 행) · `SDD` **3건** `implements` · `상위` ID 분리 3건
 - [x] `feature_plan` 6건 대상 이동
-- [ ] **미룸 4건** — 사슬형 2건 `implements` · `typed_manifest_design` 머리글 표 → [보고](walkthrough.md)<!--r400362294122--> §1.1
+- [ ] **미룸 4건** — 사슬형 2건 `implements` · `typed_manifest_design` 머리글 표 → [보고 §1.1](walkthrough.md)<!--r400362294122--> §1.1
 
 ## 4단 — 잠금·검사·마감 🟢
 

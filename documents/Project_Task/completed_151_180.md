@@ -58,7 +58,7 @@ tag: t138632100666
 
 - **2026-08-16 (159차)** **감시 층 도입 완료 — §1 에서 내렸다** — 10단계·검증 `V1`~`V7`·요구 **열한 건**이 모두 닫혀 승격할 미완 **0건** · 🔴 **「`H4` 대기」는 하루 전에 이미 낡은 문장이었다**([ADR-0014](../Decisions/0014_sr38_not_implemented.md)<!--r920417559977-->) · **Feature 는 계속 산다** — 진척은 §3 완료가 Phase 단위로 갖는다 → [Phase 20](../Works/rule_monitoring_introduction/work_task.md)<!--r158006561814-->
 
-- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [`Project_Task`](../Project_Task.md)<!--r589388193006--> · [진척](../Works/rule_monitoring_introduction/walkthrough.md)<!--r958695121968-->
+- **2026-08-15 (158차)** **세션 마감** — 답변-82 의 요구 확장/신설 분석을 **예정 49 로 보존**(안 남기면 답변과 함께 사라진다) · `triangle_game` handoff 갱신 — 🔴 **「분기 0」 전제가 낡았다**(그날 갈라져 `pull` 이 선행이었고 `hosting` 충돌 5건) · **새 handoff 는 만들지 않았다** — 미커밋 0 · 막힌 지점이 `Project_Task` 에 들어갔다 → [예정 49](../Project_Task.md)<!--r589388193006--> · [진척](../Works/rule_monitoring_introduction/walkthrough.md)<!--r958695121968-->
 
 - **2026-08-15 (157차)** **요구가 구현보다 좁았다 — 이틀 연속** — `SyRS` [SR-34]<!--r548586679669--> 에 **「문서 루트 전수」** 를 넣고 이행물 「수동」 표기·시험 건수(5→9)를 고쳤다 · 🔴 **[SR-32]<!--r561898453301--> 가 하루 전 같은 이유로 넓혀졌는데 옆 요구에서 아무 장치도 안 울렸다** — `implements:` 는 «어느 요구인지» 만 말하고 «범위가 바뀌었는지» 는 말하지 않는다 → [Phase 19](../Implementation/rule_monitoring/spec_layer/feature_task/phase_85.md)<!--r887085703068-->
 

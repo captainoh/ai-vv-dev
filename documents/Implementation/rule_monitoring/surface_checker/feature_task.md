@@ -30,6 +30,7 @@ tag: t326981465361
 | 9 | [후보 재료 둘을 넓혔다 (`tests/` · 「지금」)](feature_task/phase_09_materials.md)<!--r697596342564--> | 🟢 |
 | 10 | [재료 둘을 더 넓혔다 (접두 없는 파일명 · 날짜 없는 수치)](feature_task/phase_10_material_gap.md)<!--r896928132243--> | 🟢 |
 | 11 | [물음에서 「기계가 이미 재는 자리」를 뺐다](feature_task/phase_11_question_scope.md)<!--r390328698858--> | 🟢 |
+| 12 | [`존재` 갈래의 「덮는 검사」 대조표를 규격에 세웠다](feature_task/phase_12_existence_map.md)<!--r368661508466--> | 🟢 |
 
 ## Phase 목록
 

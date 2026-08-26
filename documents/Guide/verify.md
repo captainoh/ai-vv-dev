@@ -137,7 +137,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 
 | 증상 | 뜻 · 조치 |
 |---|---|
-| `(skip) … 경로 없음` | 🟢 **정상이다.** 그 프로젝트를 함께 옮기지 않았으면 건너뛰는 것이 맞다 → [SR-10](../SyRS/SyRS.md)<!--r689615740742--> |
+| `(skip) … 경로 없음` | 🟢 **정상이다.** 그 프로젝트를 함께 옮기지 않았으면 건너뛰는 것이 맞다 → [SR-24](../SyRS/SyRS.md)<!--r689615740742--> |
 | `(skip) … enabled=false` | 의도된 비활성. 필요하면 `profiles/mcp/servers.yaml` 에서 켠다 |
 | 등록 실패 경고 | 부트스트랩이 **수동 실행용 명령을 그대로 출력**한다. 복사해 직접 실행 |
 | `claude mcp list` 에서 `failed` | 그 서버의 실행 파일(`npx`·`uvx`·`ffmpeg`)이 있는지 확인 |

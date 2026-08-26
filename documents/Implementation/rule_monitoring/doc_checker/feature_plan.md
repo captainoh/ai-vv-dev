@@ -989,7 +989,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   **증가가 보이지 않던 사각지대**를 닫는다. 경위는 [Phase 50](../hooks/feature_task.md)<!--r680742804093-->.
 
 - **2026-08-06 (2차)** — §1 에 `is_new` 를 적었다. **박제 문서가 서식 검사를 통째로 면제받던
-  구멍**을 신설 시점에만 닫는다. 경위는 [Phase 50](../hooks/feature_task.md)<!--r680742804093--> 가 갖는다.
+  구멍**을 신설 시점에만 닫는다. 경위는 [Phase 49](../hooks/feature_task.md)<!--r680742804093--> 가 갖는다.
 
 - **2026-08-06** — 신설. `Implementation/rule_monitoring/` 을 **Unit / Feature 두 단**으로
   가르면서 만들었다(경위: [분할 작업](../../../Works/rule_monitoring_feature_split/walkthrough.md)<!--r679945860448-->).

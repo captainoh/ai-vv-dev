@@ -537,6 +537,38 @@ def check_fence(doc: Doc) -> list[Finding]:
     return []
 
 
+INLINE_CODE = re.compile(r"`[^`]*`")
+LINK_OPEN = re.compile(r"\]\(")
+
+
+def check_unclosed_links(doc: Doc) -> list[Finding]:
+    """E4 링크 괄호가 닫히지 않았다 (2026-08-26 · 298차).
+
+    🔴 «E3 가 못 보는 자리» 다 — 괄호가 안 닫히면 마크다운이 링크로 «파싱하지 않으므로»
+       목적지 검사의 대상이 아예 아니다. `검사 D15` 도 열쇠의 닻이 실재하면 통과한다.
+       실사고: `0cd4f338`(v8.122)이 링크 2993건을 일괄 부착하며 15줄을 먹었고
+       **사흘간 어느 검사도 울지 않았다**.
+    🔴 «인라인 코드» 를 지우고 본다 — 안 지우면 오탐이 여섯이고 «여섯 다» 백틱 안이다.
+       실측(2026-08-26): 마스킹 전 20건 중 6 오탐 → 마스킹 후 15건 «전부 진짜».
+    🔴 «다음 `](` 까지» 만 본다 — 한 줄에 링크가 여럿이면 뒤 링크의 `)` 를
+       앞 링크의 것으로 오인한다.
+    """
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1]:
+            continue
+        masked = INLINE_CODE.sub(lambda m: " " * len(m.group(0)), line)
+        for m in LINK_OPEN.finditer(masked):
+            rest = masked[m.end():]
+            nxt = LINK_OPEN.search(rest)
+            seg = rest[:nxt.start()] if nxt else rest
+            if ")" not in seg:
+                out.append(Finding("E4", doc.rel, i,
+                                   f"링크 괄호가 닫히지 않았다: {seg.strip()[:40]}",
+                                   "글자 그대로 찍힌다 — 목적지를 잃는다"))
+    return out
+
+
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 
@@ -1673,7 +1705,7 @@ ANY_TYPE: frozenset = frozenset()
 #    기본값을 두면 새 코드가 «조용히» 보편으로 분류되어 완전성 검사가 헛돈다
 #    (2026-08-26: 그렇게 짰다가 시험이 잡았다).
 UNIVERSAL_CODES = (
-    "E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
+    "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
     "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
     "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
@@ -3961,6 +3993,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out: list[Finding] = []
     out += check_fence(doc)
     out += check_tables(doc)
+    out += check_unclosed_links(doc)
     out += check_links(doc, root)
     out += check_ambiguous(doc)
     out += check_frontmatter(doc)
@@ -4001,6 +4034,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         doc = load(path, root)
         findings += check_fence(doc)
         findings += check_tables(doc)
+        findings += check_unclosed_links(doc)
         findings += check_links(doc, root)
         findings += check_ambiguous(doc)
         findings += check_frontmatter(doc)

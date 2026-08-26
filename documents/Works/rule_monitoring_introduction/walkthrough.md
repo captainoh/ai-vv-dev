@@ -115,7 +115,7 @@ tag: t958695121968
   그래서 침묵형 고장 중에서도 가장 늦게 발견된다.
   **대응은 이 층이 아니라 체계 쪽이다** — §1 의 범위를 「끝나는 작업」으로 좁혔다(`v8.56`).
   도입 완료 판정은 [Phase 20](work_task.md)<!--r158006561814--> 이 갖는다.
-  경위: [work_plan](../../Works/running_../running_section_scope/work_plan.md>
+  경위: [`Works/running_section_scope`](../running_section_scope/work_plan.md)<!--r431259347266-->
 
 - **2026-08-06 (23차)** **신선도 층은 «자기 입력» 을 검사하지 못한다.** 사용자 지적에서 나왔다 —
   짝 문서가 `STALE` 로 **네 판 내리** 떴고 매번 「고칠 것 없음」으로 판정했는데,

@@ -29,7 +29,7 @@ tag: t374333725022
 각 요구에 `MRS-nnnn` 고유 ID 를 준다. **ID 가 없으면 추적성이 성립하지 않는다.**
 요구를 철회할 때도 **항목을 지우지 않는다**(항목 상태 `withdrawn` — frontmatter 가 아니다) — 지우면 참조하던 하위 문서의 링크가 끊어진다.
 
-> **작성예시**: [templates](../documetemplates.md565670541--> 「MRS」
+> **작성예시**: [시장 요구 — 항목 · 철회 표기](templates.md)<!--r822565670541--> 「MRS」
 
 ### 3.2 OCD — Operation Concept Description [OCD규격]<!--t567375572245-->
 
@@ -131,7 +131,7 @@ tag: t374333725022
 > **원천에서 «모아 옮기는» 것이 정상이다.** 요구는 대개 없는 것이 아니라 **흩어져 있다** —
 > 계획서·ADR·결함 보고 안에 녹아 있다. 빈 골격을 만들지 말고 그것들을 모은다([체계 §4.6.1]<!--r337233200915-->).
 
-> **작성예시**: [운용 개념 — 역할 · 시나리오 · 시스템 boundary](templates.md)<!--r822565670541--> 「SyRS」
+> **작성예시**: [시스템 요구 — 기능 · 품질 · boundary](templates.md)<!--r822565670541--> 「SyRS」
 
 #### 3.3.1 요구를 «넓히지» 않고 신설한다 (v8.75 · 사용자 결정) [요구신설]<!--t153137256415-->
 
@@ -446,7 +446,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 *"어느 설계가 어느 요구를 받나"* 가 한 단계 멀어진다.
 **쪼개서 생긴 것이 아니면 사슬도 늘지 않는다.**
 
-> **작성예시**: [templates](../documentation_systtemplates.md 「SDD_Top」
+> **작성예시**: [전체 구조 · Unit 목록 · Unit 간 인터페이스](templates.md)<!--r822565670541--> 「SDD_Top」
 
 ### 3.5 Implementation — 계획 (박제 해제) [구현계획]<!--t942332757555-->
 
@@ -494,7 +494,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 | **코드 단위 경계·인터페이스** 변경 | + `SDD` 갱신 + **ADR 신설**(왜 바꿨나) |
 | 새 요구에서 출발 | + `MRS` 항목 추가 |
 
-> **작성예시**: [templates](../documentemplates.md65670541--> 「Implementation plan」
+> **작성예시**: [Feature 구현 계획 — 갱신형](templates.md)<!--r822565670541--> 「Implementation plan」
 
 ### 3.6 Implementation — 진척 (`feature_task.md`) [구현진척]<!--t707445536403-->
 
@@ -505,7 +505,7 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 **계획서와 분리하는 이유**: 계획서는 "지금 이 기능이 어떻게 설계돼 있나"를 담고,
 진척은 "언제 무엇을 했나"를 쌓는다. 갱신과 누적이라 **한 파일에 두면 한쪽이 손상된다**([체계 §5]<!--r694602488538-->).
 
-> **작성예시**: [templates](../docutemplates.md22565670541--> 「Implementation feature_task」
+> **작성예시**: [Feature 진척 — 누적형](templates.md)<!--r822565670541--> 「Implementation feature_task」
 
 > `status_impl` 이 frontmatter 에 있어야 **`Project_Task.md` 가 자동 집계**할 수 있다([체계 §3.14]<!--r358220900784-->).
 
@@ -516,9 +516,9 @@ MRS-003 → OCD S-01 → SyRS-012 → SDD_Top(Unit 배치) → SDD_Sync(내부 �
 | 계획 | `documents/Integration_Test/Integration_Test.md` — **갱신** |
 | 결과 | `documents/Integration_Test/results/YYYY-MM-DD.md` — **박제** |
 
-> **작성예시**: [templates](..templates.md!--r822565670541--> 「Integration_Test」
+> **작성예시**: [시험 계획 — 갱신형](templates.md)<!--r822565670541--> 「Integration_Test」
 
-> **작성예시**: [templates](.templates.md<!--r822565670541--> 「Integration_Test」
+> **작성예시**: [회차 결과 — 박제](templates.md)<!--r822565670541--> 「Integration_Test」
 
 #### 3.7.1 어디에 두나 — `Works/` 와 `Integration_Test/` 를 가르는 법 (v7.8) [시험자리]<!--t735190863423-->
 

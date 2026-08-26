@@ -142,6 +142,7 @@ tag: t489237488650
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
 | `section3_followup` | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264--> | 2026-08-19 |
 | `section3_renumber` | [체계 §3 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
+| `section_count_check` | [구간 색인의 「항목 수」를 기계가 대조한다](section_count_check/walkthrough.md)<!--r153801566663--> | 2026-08-26 |
 | `skeleton_result_pointer` | [골격 완료 보고의 «주소» 를 고쳤다](skeleton_result_pointer/walkthrough.md)<!--r494013555461--> | 2026-08-25 |
 | `skeleton_walkthrough_check` | [골격 완료 보고를 잴 것인가](skeleton_walkthrough_check/walkthrough.md)<!--r935111442651--> | 2026-08-23 |
 | `skill_layer_fill` | [스킬 층 설계 채우기](skill_layer_fill/walkthrough.md)<!--r163712675239--> | 2026-08-14 |
@@ -165,6 +166,7 @@ tag: t489237488650
 | `surface_repeat_verdict` | [되풀이 「후보 밖·Yes」를 어떻게 할까](surface_repeat_verdict/walkthrough.md)<!--r539641987866--> | 2026-08-26 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
 | `syrs_rationale_extract` | [`SyRS` 본문의 «판단 경위» 를 걷었다](syrs_rationale_extract/walkthrough.md)<!--r332896180787--> | 2026-08-26 |
+| `table_pipe_repeat` | [`검사 W1` 이 원인을 말하게 한다 (301차)](table_pipe_repeat/walkthrough.md)<!--r409229800197--> | 2026-08-26 |
 | `tag_alias_bulk` | [`SDD` 정합 + 체계 절 별명 51개](tag_alias_bulk/walkthrough.md)<!--r769471935945--> | 2026-08-18 |
 | `tag_alias_model` | [Tag 별명 모델 개편](tag_alias_model/walkthrough.md)<!--r906416054643--> | 2026-08-21 |
 | `tag_check_axis` | [`검사 D15` 의 축을 촘촘히 한다](tag_check_axis/walkthrough.md)<!--r605033121064--> | 2026-08-21 |

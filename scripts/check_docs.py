@@ -488,6 +488,22 @@ def is_separator(s: str) -> bool:
     return bool(re.fullmatch(r"\|[\s:\-|]+\|", s))
 
 
+def _cell_note(t: str, width: int) -> str:
+    """W1 의 «원인» 을 가려 안내를 바꾼다 (301차 · 2026-08-26).
+
+    🔴 **백틱 안을 지우고 다시 세어 칸이 맞으면 원인이 «인라인 코드 안 파이프» 다.**
+       마크다운 표는 백틱을 모르므로 `` `a|b` `` 의 파이프가 칸을 쪼갠다.
+    🔴 **맞을 때만 바꾼다** — 원인이 다른 W1(헤더·본문 불일치)에 이 문구가 붙으면
+       «틀린 안내» 가 되어 헤더를 두고 본문을 고치는 실수를 부른다(실측 사례가 있다).
+    🟡 실측(2026-08-26): 하루에 넷을 물렸고 **넷 다** 이 원인이었다.
+       반대로 이스케이프해 통과한 표 줄이 **41** 이라 상시로 물리는 자리는 아니다 —
+       그래서 절차에 규칙을 더하지 «않고» 지적받은 자리에서만 말한다(`Q-139`).
+    """
+    if count_cells(INLINE_CODE.sub(lambda m: " " * len(m.group(0)), t)) == width:
+        return "인라인 코드 안 파이프가 칸을 쪼갠다 — 그 자리를 " + chr(92) + "| 로 적는다"
+    return t[:60]
+
+
 def check_tables(doc: Doc) -> list[Finding]:
     """E1 고아 표 행 · W1 칸 수 불일치."""
     out: list[Finding] = []
@@ -510,7 +526,8 @@ def check_tables(doc: Doc) -> list[Finding]:
                 c = count_cells(t)
                 if c != width:
                     out.append(Finding("W1", doc.rel, n,
-                                       f"표 칸 수 불일치 (기대 {width}, 실제 {c})", t[:60]))
+                                       f"표 칸 수 불일치 (기대 {width}, 실제 {c})",
+                                       _cell_note(t, width)))
         block.clear()
 
     for i, line in enumerate(doc.lines, 1):
@@ -1710,7 +1727,7 @@ UNIVERSAL_CODES = (
     "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
     "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
-    "D18", "D19", "D22", "D23", "D24", "D28", "D29",
+    "D18", "D19", "D22", "D23", "D24", "D28", "D29", "D30",
 )
 
 
@@ -3664,6 +3681,55 @@ ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는�
 ADR_HEAD_LINES = 30
 
 
+# ── D30 §3 구간 색인의 «항목 수» 가 실물과 다르다 (체계 §3.13.2) ─────
+#   🔴 «생성기» 로 안 만든 근거 — 그 칸에 사람이 쓴 것이 섞여 있다.
+#      `30 — 찼다` 의 「찼다」는 30 에서 «파생되지 않는다»(같은 30인데 다섯 행에는 없다).
+#      생성기가 쓰면 그 다섯을 말없이 바꾸거나 주석을 잃는다.
+#      체계 §4.5 — *"「기계가 셀 수 있다」가 「생성기가 파일을 써도 된다」를 뜻하지 않는다"*.
+#   🔴 `검사 W12` 와 축이 다르다 — 저쪽은 «문서 단위» 라 진입점을 못 본다.
+SECTION_INDEX_ROW = re.compile(
+    r"^\|[^|]*\|[^|]*\|\s*(\d+)[^|]*\|\s*\[[^\]]*\]\("
+    r"(Project_Task/(completed_\d+_\d+)\.md)\)")
+
+
+def check_section_counts(root: Path, docs_dir: Path) -> list[Finding]:
+    r"""D30 진입점 §3 의 «항목 수» 가 구간 파일과 다르다 (2026-08-26 · 300차).
+
+    🔴 실제로 어긋났다 — 「271~300차」가 **9** 인 채로 **17건**을 잃고 있었다(297차 실측).
+       손으로 세는 수치라 반드시 다시 어긋난다(작업 원칙 WP-21).
+
+    🔴 `completed_000_early` 는 대상 밖이다 — 차수를 매기기 전의 항목이라 셀 것이 없다.
+       파일 이름이 `completed_\d+_\d+` 가 아니어서 위 정규식이 «저절로» 거른다.
+       `검사 W12` 가 같은 구간을 같은 근거로 제외한다.
+    """
+    task = docs_dir / "Project_Task.md"
+    if not task.is_file():
+        return []
+    try:
+        lines = task.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    rel_task = str(task.relative_to(root)).replace("\\", "/")
+    out: list[Finding] = []
+    for i, line in enumerate(lines, 1):
+        m = SECTION_INDEX_ROW.match(line)
+        if not m:
+            continue
+        said, rel, name = int(m.group(1)), m.group(2), m.group(3)
+        f = docs_dir / rel
+        if not f.is_file():
+            continue                      # 깨진 링크는 `검사 E3` 의 몫이다
+        real = len(_nth_numbers(load(f, root)))
+        if said == real:
+            continue
+        out.append(Finding("D30", rel_task, i,
+                           f"구간 색인의 항목 수가 실물과 다르다 — "
+                           f"적힌 것 {said} · {name} 의 차수 {real}",
+                           "손으로 세지 않는다 (작업 원칙 WP-21) — "
+                           "구간 파일의 차수를 세어 그 수로 고친다"))
+    return out
+
+
 def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
     """D23 판정이 난 예정 번호가 §2 에 살아 있다 — 근거 둘 (체계 §3.13.1).
 
@@ -4071,6 +4137,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_chain_gap(root, docs_dir)
     findings += check_dangling(root, docs_dir)
     findings += check_closed_queue_rows(root, docs_dir)
+    findings += check_section_counts(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)
@@ -4123,6 +4190,7 @@ CODE_DESC = {
     "D27": "상위 항목 ID 가 실재하지 않는다",
     "D28": "층 전용 검사 코드가 그 층의 skill 에 없다",
     "D29": "별명과 목적지가 어긋났다",
+    "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",

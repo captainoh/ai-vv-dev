@@ -124,6 +124,10 @@ skills/
 
 ## 변경이력
 
+- **2026-08-26 (300차)** — `doc-verify` §3 · `doc-work` §3 에 **`E4`·`D30`** 을 등재했다.
+  🔴 `E4` 는 298차 신설인데 두 skill 어디에도 없었다 — `CODE_ORDER` 에서 빠져
+  `검사 D3` 가 조용했다. 경위: [`section_count_check`](../../../Works/section_count_check/walkthrough.md)
+
 - **2026-08-26 (297차)** — **[Phase 166](feature_task/phase_166.md)<!--r292794355865-->** — `doc-work` §2.7 과
   `doc-verify` §1 에 **11단계**를 실었다. 개수 대신 **서수**만 더했다 — 총계는 다음 단계가 붙으면 낡는다.
   앞 문서화는 조율형 [`works_index`](../../../Works/works_index/work_plan.md)<!--r150187615195--> 가 갖는다.

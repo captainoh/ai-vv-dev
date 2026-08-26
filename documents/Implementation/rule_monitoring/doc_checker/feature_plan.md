@@ -601,6 +601,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26 (300차)** — **`검사 D30`** — 구간 색인의 「항목 수」를 실물과 대조한다([Phase 168](feature_task/phase_168.md)<!--r263763453850-->).
+  **생성기로 안 만들었다** — 그 칸에 `30 — 찼다` 처럼 사람이 쓴 주석이 섞여 있고 파생값이 아니다.
+  🔴 함께 드러난 것 — **`E4` 가 `CODE_ORDER`·`CODE_DESC` 와 두 skill 에서 빠져 있었다.**
+  `검사 D3` 가 그 목록을 정본으로 삼으므로 **누락을 볼 수 없었다.**
+  앞 문서화는 [`section_count_check`](../../../Works/section_count_check/work_plan.md)<!--r634971001995--> 가 갖는다.
+
 - **2026-08-26 (297차)** — **`Works/` 색인 생성기와 `check_all` 11단계**([Phase 165](feature_task/phase_165.md)<!--r375547496401-->).
   `gen_works_index.py` 신설 — **씨앗이 있어야 돌고**, walkthrough 결손은 **건너뛰고 알린다**.
   앞 문서화는 조율형 [`works_index`](../../../Works/works_index/work_plan.md)<!--r150187615195--> 가 갖는다.

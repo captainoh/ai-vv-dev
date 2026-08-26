@@ -66,6 +66,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_queue_order.py` | `검사 W8` — `Project_Task` §2 예정이 번호순인가 | `SR-32` |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_gen_works_index.py` | `scripts/gen_works_index.py` — **씨앗**·제목 껍질·결손·멱등성 | — |
+| `test_check_d30.py` | `검사 D30` — 구간 색인의 항목 수 ↔ 구간 파일의 차수 개수 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |
 | `test_hook_h8_closing.py` | `hooks/session_close_notice.py` — **마감 되먹임** | `SR-32` |

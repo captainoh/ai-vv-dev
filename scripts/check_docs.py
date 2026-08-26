@@ -1727,7 +1727,7 @@ UNIVERSAL_CODES = (
     "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
     "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
-    "D18", "D19", "D22", "D23", "D24", "D28", "D29", "D30",
+    "D18", "D19", "D22", "D23", "D24", "D28", "D29",
 )
 
 
@@ -1742,6 +1742,7 @@ def _code_types() -> dict:
         "D21": frozenset(UPSTREAM_CHAIN_TYPES),
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
         "D26": frozenset({"ocd"}),
+        "D30": frozenset({"project_task"}),
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES),
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
@@ -4147,13 +4148,14 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5",
+CODE_ORDER = ["E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
+    "E4": "링크 괄호가 닫히지 않았다",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "F4": "type 규격 밖", "F5": "type × status 조합이 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",

@@ -164,7 +164,7 @@ tag: t489237488650
 | `surface_measure_material` | [표면 후보 재료의 빈자리 둘](surface_measure_material/walkthrough.md)<!--r996240543481--> | 2026-08-26 |
 | `surface_repeat_verdict` | [되풀이 「후보 밖·Yes」를 어떻게 할까](surface_repeat_verdict/walkthrough.md)<!--r539641987866--> | 2026-08-26 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
-| `syrs_rationale_extract` | [`SyRS` 의 «판단 경위» 를 본문에서 걷는다](syrs_rationale_extract/walkthrough.md)<!--r305229949952--> | 2026-08-26 |
+| `syrs_rationale_extract` | [`SyRS` 본문의 «판단 경위» 를 걷었다](syrs_rationale_extract/walkthrough.md)<!--r332896180787--> | 2026-08-26 |
 | `tag_alias_bulk` | [`SDD` 정합 + 체계 절 별명 51개](tag_alias_bulk/walkthrough.md)<!--r769471935945--> | 2026-08-18 |
 | `tag_alias_model` | [Tag 별명 모델 개편](tag_alias_model/walkthrough.md)<!--r906416054643--> | 2026-08-21 |
 | `tag_check_axis` | [`검사 D15` 의 축을 촘촘히 한다](tag_check_axis/walkthrough.md)<!--r605033121064--> | 2026-08-21 |

@@ -35,6 +35,11 @@ source:
 
 ## 변경이력
 
+- **2026-08-26 (299차)** — **[Phase 167](feature_task/phase_167.md)<!--r119696266501-->** — `SyRS` 본문의 «판단 경위» 를 걷었다.
+  514 → 445줄. **대부분은 «옮길 것» 이 아니라 «중복» 이었다** — `CHANGELOG.md` 가 이미 갖고 있었다.
+  `Decisions/` 에는 **한 건도 안 갔다** — 실물 관행이 변경이력이다([Q-135]<!--r168730130194--> 등재).
+  앞 문서화는 [`syrs_rationale_extract`](../../../Works/syrs_rationale_extract/work_plan.md)<!--r398487912161--> 가 갖는다.
+
 - **2026-08-26 (297차)** — **[Phase 164](feature_task/phase_164.md)<!--r149291250225-->** — `Works/` 색인을
   규격에 세웠다(체계 `v8.148`) — `type: works_index` · §3.8.9 신설 · §4.2.4 의 「생성 색인」 줄 분리.
   앞 문서화는 조율형 [`works_index`](../../../Works/works_index/work_plan.md)<!--r150187615195--> 가 갖는다.

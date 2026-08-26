@@ -31,6 +31,7 @@ tag: t326981465361
 | 10 | [재료 둘을 더 넓혔다 (접두 없는 파일명 · 날짜 없는 수치)](feature_task/phase_10_material_gap.md)<!--r896928132243--> | 🟢 |
 | 11 | [물음에서 「기계가 이미 재는 자리」를 뺐다](feature_task/phase_11_question_scope.md)<!--r390328698858--> | 🟢 |
 | 12 | [`존재` 갈래의 「덮는 검사」 대조표를 규격에 세웠다](feature_task/phase_12_existence_map.md)<!--r368661508466--> | 🟢 |
+| 13 | [`C2` 재료에 «분수» 를 넣고 «한글 수사» 는 뺐다](feature_task/phase_13_unitless.md)<!--r207795677809--> | 🟢 |
 
 ## Phase 목록
 

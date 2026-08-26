@@ -211,7 +211,6 @@ updated: 2026-08-26
 ## 1. 수치
 
 실측에서 배너는 3 / 10, 용어 요약표는 7 / 10 이다.
-별명 내포형 3,346 대 접두형 15 였다.
 부속 셋은 다섯 스킬만 갖는다.
 그러므로 분모는 열이 아니라 아홉이다.
 이 절은 3.4 를 가리키고 판 번호는 v8.146 이다.
@@ -230,10 +229,10 @@ class TestFractionMaterial(unittest.TestCase):
         hit = [n for n in c2 if "3 / 10" in text.get(n, "")]
         self.assertTrue(hit, "「3 / 10」을 C2 후보가 잡아야 한다")
 
-    def test_catches_ratio_with_dae(self):
+    def test_catches_fraction_in_table(self):
         c2, text = self._lines()
-        hit = [n for n in c2 if "3,346 대 접두형" in text.get(n, "")]
-        self.assertTrue(hit, "「N 대 M」을 C2 후보가 잡아야 한다")
+        hit = [n for n in c2 if "7 / 10" in text.get(n, "")]
+        self.assertTrue(hit, "한 줄에 분수가 둘이어도 잡아야 한다")
 
     def test_does_not_catch_hangul_numeral(self):
         """🔴 한글 수사는 «일부러» 안 넣었다 — 부피 상한 10% 를 못 맞춘다."""

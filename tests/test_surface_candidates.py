@@ -111,5 +111,91 @@ class TestO3Inverted(unittest.TestCase):
         self.assertTrue(hit, "시나리오 절의 역할 표를 O3 후보가 잡아야 한다")
 
 
+MATERIAL_DOC = """---
+type: sdd
+updated: 2026-08-26
+---
+
+# 시험용 설계
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | 없다 |
+
+## 1. 이행표
+
+| 요구 | 어디 | 이행물 |
+|---|---|---|
+| SR-30 문서 사이의 연쇄 | §4 | `check_change_contract.py` · 공통 규칙 |
+| SR-17 회귀 점검 | §9 | `tests/` · `mutate.py` (2026-08-1x) |
+| SR-99 아무것도 아닌 행 | §1 | 개념 이름만 적었다 |
+
+## 2. 수치
+
+경로는 그대로 두었다 — 바깥에서 이 경로를 문서 85곳·코드 54곳이 가리킨다.
+절 사이 참조가 111건이다.
+이 절은 §3.4 를 가리키고 판 번호는 v8.144 다.
+아무 수치도 없는 문장이다.
+
+## 변경이력
+
+- **2026-08-26** — 문서 12곳을 고쳤다.
+"""
+
+
+class TestScriptFileMaterial(unittest.TestCase):
+    """C1 — 폴더 접두가 없어도 스크립트 파일명은 하위층 인용이다 (Q-128)."""
+
+    def _lines(self):
+        c = candidates(MATERIAL_DOC, "SDD")
+        return c["C1"], {n: l for n, l in live_lines(MATERIAL_DOC)}
+
+    def test_catches_bare_filename(self):
+        """종전 `PATH` 가 못 보던 자리 — 접두 없는 `check_change_contract.py`."""
+        c1, text = self._lines()
+        hit = [n for n in c1 if "check_change_contract.py" in text.get(n, "")]
+        self.assertTrue(hit, "접두 없는 파일명을 C1 후보가 잡아야 한다")
+
+    def test_catches_filename_next_to_bare_folder(self):
+        """278차의 `tests/` 넓히기가 반쪽이던 자리 — 폴더만 적히고 파일은 접두가 없다."""
+        c1, text = self._lines()
+        hit = [n for n in c1 if "mutate.py" in text.get(n, "")]
+        self.assertTrue(hit, "`tests/` 옆의 접두 없는 파일명을 잡아야 한다")
+
+    def test_does_not_catch_concept_only_row(self):
+        c1, text = self._lines()
+        hit = [n for n in c1 if "개념 이름만" in text.get(n, "")]
+        self.assertFalse(hit, "파일명이 없는 행은 C1 후보가 아니다")
+
+
+class TestMeasureNumMaterial(unittest.TestCase):
+    """C2 — 날짜 없는 실측 수치도 시점 표기다 (Q-122)."""
+
+    def _lines(self):
+        c = candidates(MATERIAL_DOC, "SDD")
+        return c["C2"], {n: l for n, l in live_lines(MATERIAL_DOC)}
+
+    def test_catches_count_without_date(self):
+        c2, text = self._lines()
+        hit = [n for n in c2 if "문서 85곳" in text.get(n, "")]
+        self.assertTrue(hit, "날짜 없는 실측 수치를 C2 후보가 잡아야 한다")
+
+    def test_catches_count_with_unit_geon(self):
+        c2, text = self._lines()
+        hit = [n for n in c2 if "111건" in text.get(n, "")]
+        self.assertTrue(hit, "「N건」을 C2 후보가 잡아야 한다")
+
+    def test_does_not_catch_section_or_version_number(self):
+        """🔴 단위를 요구하는 근거 — 절 번호·판 번호는 수치가 아니다."""
+        c2, text = self._lines()
+        hit = [n for n in c2 if "판 번호는" in text.get(n, "")]
+        self.assertFalse(hit, "절 번호·판 번호는 C2 후보가 아니다")
+
+    def test_changelog_section_still_excluded(self):
+        """변경이력 구역의 수치는 그때의 사실이라 후보가 아니다."""
+        c2, text = self._lines()
+        hit = [n for n in c2 if "문서 12곳" in text.get(n, "")]
+        self.assertFalse(hit, "변경이력 구역은 본문이 아니다")
+
 if __name__ == "__main__":
     unittest.main()

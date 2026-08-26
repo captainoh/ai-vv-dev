@@ -38,9 +38,22 @@ QUEUE = re.compile(r"예정\s*\d+")
 #       읽는 주체가 가른다([SR-28]). 그래서 「예정 N」 때와 판정이 갈린다.
 #    실측(2026-08-26): 후보 136 → 152 · 7문서. 소급은 하지 않는다.
 CHECK_CODE = re.compile(r"검사\s+[EFWLRD]\d+|hook\s+`?H\d+|`?Phase\s+\d+")
-# 🔴 `tests/` 를 2026-08-26 에 넣었다 — 설계가 회귀 시험 파일을 부르는데
-#    그 경로만 빠져 있었다(`rule_monitoring_design` L49·L51). 실측: C1 152 → 157.
-PATH = re.compile(r"(scripts|hooks|adapters|install|tests)/[\w./-]+\.(py|ps1)")
+# 🔴 «폴더 접두» 요구를 2026-08-26 에 뗐다 (Q-128) — 종전 `PATH` 는 접두를 요구해
+#    **`check_docs.py` 처럼 접두 없이 적은 이름**을 못 봤다.
+#    검토자가 `rule_monitoring_design` L36~L38(이행표의 「이행물」 칸)을 「후보 밖」으로 짚었다.
+#    🔴 **278차의 `tests/` 넓히기가 반쪽이었던 이유가 이것이다** — `tests/` 만 적힌 줄(L49)은
+#       파일 이름이 없어 여전히 안 걸린다. 접두 «목록» 은 계속 새는 자리다.
+#    옛 `PATH` 는 **지웠다** — 실측에서 그것만 잡는 줄이 **0** 이라 두 벌이 된다(274차와 같은 판단).
+#    실측(2026-08-26): C1 후보 178 → 268 · 검토자 좌표 재현율 50% → 80%. 소급은 하지 않는다.
+SCRIPT_FILE = re.compile(r"[\w.-]+\.(py|ps1)\b")
+
+# 🔴 «수치» 를 2026-08-26 에 넣었다 (Q-122) — 검토자가 «날짜 없는 실측 수치» 를 되풀이 짚는데
+#    `TIME` 은 «낱말» 만 본다. 관측이 문서 «둘» 에서 쌓여 한 문서의 버릇이 아님이 드러났다.
+#    🔴 **단위를 요구한다** — 숫자만 보면 절 번호·판 번호까지 딸려 와 후보가 부푼다.
+#    🔴 **날짜로 가르지 않는다** — `TIME` 이 ISO 날짜를 이미 물어 **합집합이 같다**(실측 689 = 689).
+#       항목이 적어 둔 「날짜 없는 것만」 갈래는 그래서 효과가 0 이다.
+#    실측(2026-08-26): C2 후보 517 → 689(본문 줄의 7.1% → 9.5%) · 재현율 33% → 97%.
+MEASURE_NUM = re.compile(r"[0-9][0-9,]*\s*(건|개|곳|줄|자|%|배|초|분|ms)")
 
 #   층마다 «아래» 가 다르다 — 자기 층 ID 는 혼입이 아니다.
 LOWER = {
@@ -132,9 +145,10 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
 
     c: dict[str, list[int]] = {}
     c["C1"] = sorted({i for i, l in lines
-                      if lower.search(l) or CHECK_CODE.search(l) or PATH.search(l)})
+                      if lower.search(l) or CHECK_CODE.search(l) or SCRIPT_FILE.search(l)})
     c["C2"] = sorted({i for i, l in lines
-                      if TIME.search(l) or HEADDATE.match(l.strip()) or QUEUE.search(l)})
+                      if TIME.search(l) or HEADDATE.match(l.strip()) or QUEUE.search(l)
+                      or MEASURE_NUM.search(l)})
 
     if layer == "SyRS":
         # 🔴 표 행 «전부» 가 아니라 «셋 중 아무것도 아닌 칸» 이다 (체계 §3.3.2).

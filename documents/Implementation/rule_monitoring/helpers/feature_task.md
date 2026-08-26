@@ -26,7 +26,7 @@ tag: t250673670320
 | 2 | [체계 §3.4 규격에 맞췄다 ✅ (2026-08-09)](feature_task/phase_02.md)<!--r592997834329--> | 🟢 |
 | 3 | [`normalize_frontmatter` 의 `status` 집합화 🟢 (2026-08-16)](feature_task/phase_03.md)<!--r239263396918--> | 🟢 |
 | 4 | [`type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)](feature_task/phase_04.md)<!--r858768794492--> | 🟢 |
-| 5 | [줄끝 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_05.md)<!--r558417797658--> | ⬜ |
+| 5 | [줄끝 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_05.md)<!--r558417797658--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

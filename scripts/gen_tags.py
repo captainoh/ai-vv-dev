@@ -49,7 +49,12 @@ TAG = re.compile(
     r"(?:\((?P<path>[^)\n]*)\))?"
     r"<!--(?P<kind>[tr])(?P<num>\d{12,})-->")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
-H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 자리
+H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 «옛» 자리 (ADR-DS-0021 이전)
+#   🔴 지금 파일 닻은 frontmatter 의 `tag:` «뿐» 이다 (체계 §4.3.1 · ADR-DS-0021 · 2026-08-23).
+#      본문에 심은 것은 자리가 어디든 «절 닻» 이다.
+#   🔴 아래 `is_file` 갈래는 **죽은 길이다** — 실물 0 건(2026-08-26 실측).
+#      지우지 «않는» 이유는 옛 표기를 가진 문서가 흘러들어올 때 «그때 무엇이었나» 를
+#      되짚을 근거이기 때문이다. 규격으로 읽지 말 것.
 
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
 TAG_IN_TITLE = re.compile(r"\s*\[[^\]\n]+\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
@@ -164,8 +169,9 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
                         "alias": m["alias"], "num": m["num"],
                         "file": rel,
                         "section": _section_of(lines, i),
-                        # 제목 층 하나에 심으면 «파일 닻» 이다(체계 §4.3.1).
-                        #   절 닻과 «자리» 로 갈린다 — 깊으면 절이다.
+                        # 🔴 **본문에 심은 것은 전부 «절 닻» 이다** (체계 §4.3.1 ·
+                        #    ADR-DS-0021). 파일 닻은 frontmatter 에 살고 위에서 따로 담는다.
+                        #    이 갈래가 참을 내는 것은 «옛 표기» 뿐이고 실물은 0 이다.
                         "is_file": bool(H1.match(line)),
                         "path": m["path"],
                     }
@@ -434,7 +440,8 @@ def file_index(anchors: list[dict]) -> dict:
 def attach_index(anchors: list[dict]) -> dict:
     """번호 → 파일 경로. **파일 닻만** 담는다 — «부착» 의 대상이다 (체계 §4.3.1 · v8.111).
 
-    🔴 «자리» 로 가른다 — 제목 층 하나면 파일 닻이다. `Tag.md` 를 읽지 않는다.
+    🔴 «자리» 로 가른다 — frontmatter 면 파일 닻, 본문이면 절 닻이다
+       (체계 §4.3.1 · ADR-DS-0021). `Tag.md` 를 읽지 않는다.
        사전은 생성물이라 읽으면 순환이 되고, 사전이 없는 첫 생성이 성립하지 않는다.
     """
     return {a["num"]: a["file"] for a in anchors if a.get("is_file")}

@@ -55,7 +55,7 @@
     "skills/doc-trace/SKILL.md": "93511c4e68f9ed397a41250da72436721bbdcc288f4d5c098c78209a4b49136a",
     "skills/doc-ocd/SKILL.md": "5b95e4367277e293c47871483f9b495137bcfde309ffbad2c5758521dca80887",
     "skills/doc-syrs/SKILL.md": "a10da24ab312520f1ed81c0f17a7edd4fec8d1fab14e365c9b59bf79304e0354",
-    "skills/doc-sdd/SKILL.md": "18e5c858bc8529e1a9e311f17c0cc744e41844daa6bd0a599ef53c25bed3f0ea"
+    "skills/doc-sdd/SKILL.md": "7d03398948d33eb10e38bccfac4e09fc75ebf7e82782dbbfb9e79abf8590ab65"
   },
   "documents/Implementation/Skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "3b0cd01a729faaca9d11ed531f2278e984edbbff0a263404b62da82405cce7c1",
@@ -183,7 +183,7 @@
     "scripts/check_docs.py": "201647dec576a452df3fe292a8c292b7e5037ef631093ff288bfb0caffc10b56"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "db5782253ede0bdd83436e5744831bf5e534b5cb03de3c1325f7abf47a1c3ef6",
+    "skills/": "2f2789b54e7a96265b0db015ceaa42ffec6b2c169c4eae35f10681c2f6fa209d",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "027538e4032e7d5a49c561183f08f6349f300c6a90cd3c3aa5b86c072d70f66d",
     "documents/Analysis/skill_layer_survey.md": "e11779981c0857216c8d0372c492621e6969dd6adbb36c251e51efb081b06f81"

@@ -1,0 +1,201 @@
+---
+type: works_index
+updated: 2026-08-26
+status: reviewed
+tag: t489237488650
+---
+
+# `Works/` issue 색인 — 이름순
+
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [문서 지도](../README.md)<!--r230848911510--> · 차수 순은 [완료 이력](../Project_Task/) |
+| **성격** | **생성물이다** — 손으로 고치지 말고 아래 명령으로 다시 만든다 |
+| **규격** | [Works색인](../documentation_system/03b_non_chain.md)<!--r837563644203--> |
+
+> **이 색인은 «이름순» 이다.** *"무엇에 관한 issue 가 있었나"* 에 답한다.
+> *"언제 했나"* 는 완료 이력이 **차수 순**으로 답한다 — 축이 다르며 사본이 아니다.
+>
+> ```bash
+> python <ai_agent_skills>/scripts/gen_works_index.py --root <루트>   # --check 로 대조
+> ```
+>
+> **제목은 각 issue 의 `walkthrough.md` 첫 제목 줄이다** — 「보고」 껍질을 벗겨 싣는다.
+> 제목이 어색하면 이 파일이 아니라 **그 walkthrough 의 제목 줄**을 고친다.
+
+| issue | 무엇을 했나 | 마감 |
+|---|---|---|
+| `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
+| `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
+| `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-25 |
+| `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md)<!--r204320549825--> | 2026-08-26 |
+| `alias_uniqueness_retraction` | [「별명은 유일하다」를 철회한다](alias_uniqueness_retraction/walkthrough.md)<!--r319937351744--> | 2026-08-21 |
+| `anchor_check` | [앵커 금지를 검사가 잰다](anchor_check/walkthrough.md)<!--r405146184889--> | 2026-08-19 |
+| `anchor_lookup_timing` | [닻 번호를 «언제» 조회하나](anchor_lookup_timing/walkthrough.md)<!--r363056982653--> | 2026-08-26 |
+| `answer_log_and_req_tests` | [답변 로그와 요구 시험](answer_log_and_req_tests/walkthrough.md)<!--r636409573526--> | 2026-08-15 |
+| `append_region_exemption` | [누적형 면제를 «구역 단위» 로 좁힐까](append_region_exemption/walkthrough.md)<!--r197468450822--> | 2026-08-26 |
+| `baseline_file_scope` | [기준선에 «파일 단위» 가 없다](baseline_file_scope/walkthrough.md)<!--r444697190269--> | 2026-08-26 |
+| `chain_consistency_check` | [사슬 대조](chain_consistency_check/walkthrough.md)<!--r374128058558--> | 2026-08-17 |
+| `chain_docs_no_queue_pointers` | [사슬 문서가 대기열을 가리키지 않게 했다](chain_docs_no_queue_pointers/walkthrough.md)<!--r310884667675--> | 2026-08-22 |
+| `chain_document_grammar` | [사슬 문서 기술법](chain_document_grammar/walkthrough.md)<!--r747206122070--> | 2026-08-25 |
+| `chain_gap_check` | [요구가 사슬에서 «멎는» 자리를 잰다](chain_gap_check/walkthrough.md)<!--r497064714410--> | 2026-08-26 |
+| `chain_header_checks` | [사슬 문서의 머리글·존재 검사](chain_header_checks/walkthrough.md)<!--r235324246224--> | 2026-08-25 |
+| `chain_one_step_up` | [사슬을 «한 칸씩» 잇는다](chain_one_step_up/walkthrough.md)<!--r400362294122--> | 2026-08-17 |
+| `chain_ownership_rule` | [사슬 규칙을 «방향» 에서 «소유» 로](chain_ownership_rule/walkthrough.md)<!--r122590050458--> | 2026-08-23 |
+| `chain_skill_for_implementation` | [사슬의 넷째 층에 skill 을 세웠다](chain_skill_for_implementation/walkthrough.md)<!--r794085478180--> | 2026-08-25 |
+| `chain_skills_alignment` | [사슬 skill 셋 정합과 순서 장치](chain_skills_alignment/walkthrough.md)<!--r772884892354--> | 2026-08-23 |
+| `chain_surface_check` | [사슬 문서의 «문장 표면» 을 외부 검토자로 본다](chain_surface_check/walkthrough.md)<!--r696565473600--> | 2026-08-25 |
+| `chain_timepoint_writing` | [사슬 문서의 시점 서술](chain_timepoint_writing/walkthrough.md)<!--r449968637329--> | 2026-08-25 |
+| `changelog_generator_generalize` | [변경이력 색인 생성기 일반화](changelog_generator_generalize/walkthrough.md)<!--r697885119610--> | 2026-08-08 |
+| `changelog_placement` | [변경이력을 문서 «끝» 으로 옮긴다](changelog_placement/walkthrough.md)<!--r286384347641--> | 2026-08-02 |
+| `check_code_layer_map` | [검사 코드의 계열 지도](check_code_layer_map/walkthrough.md)<!--r289662971448--> | 2026-08-26 |
+| `check_desc_from_code` | [검사 설명을 코드에서 다시 쓴다](check_desc_from_code/walkthrough.md)<!--r921902869894--> | 2026-08-21 |
+| `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
+| `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
+| `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
+| `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-17 |
+| `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |
+| `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |
+| `completed_split_checks` | [완료 구역 «분리 방식» 검사](completed_split_checks/walkthrough.md)<!--r418238854699--> | 2026-08-16 |
+| `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
+| `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
+| `declaration_still_true` | [낡은 선언 넷을 실물에 맞춘다](declaration_still_true/walkthrough.md)<!--r569333214792--> | 2026-08-24 |
+| `deploy_anchor_demotion` | [배포본이 닻을 복제하는 것을 끊는다](deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> | 2026-08-21 |
+| `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
+| `design_item_ids` | [설계 항목에 ID 를 준다](design_item_ids/walkthrough.md)<!--r510868410407--> | 2026-08-17 |
+| `design_item_visibility` | [병기된 설계 항목이 사전에 안 보인다](design_item_visibility/walkthrough.md)<!--r966431350912--> | 2026-08-19 |
+| `design_range_staleness` | [설계 항목 «범위» 표기가 낡는 것을 잰다](design_range_staleness/walkthrough.md)<!--r333222761867--> | 2026-08-23 |
+| `doc_code_consistency_sweep` | [코드↔문서 정합성 보수](doc_code_consistency_sweep/walkthrough.md)<!--r357143241819--> | 2026-08-15 |
+| `doc_consistency_audit` | [문서 정합성 감사 — 2026-07-30 세션 전체 대조](doc_consistency_audit/walkthrough.md)<!--r813158083777--> | 2026-08-02 |
+| `doc_ref_hidden_key` | [`documents/` 의 참조에도 열쇠를 붙인다](doc_ref_hidden_key/walkthrough.md)<!--r681099321047--> | 2026-08-19 |
+| `doc_system_design_layer` | [문서 체계를 설계·구현 층에 올린다](doc_system_design_layer/walkthrough.md)<!--r118128910821--> | 2026-08-09 |
+| `doc_system_migration` | [`ai_agent_skills/documents` 문서 체계 마이그레이션 — 계획서](doc_system_migration/walkthrough.md)<!--r495649912224--> | 2026-08-02 |
+| `doc_system_rationale_extract` | [체계 §3·§4 근거 추출](doc_system_rationale_extract/walkthrough.md)<!--r120315222175--> | 2026-08-05 |
+| `doc_system_refactor` | [문서 체계 v7.12](doc_system_refactor/walkthrough.md)<!--r988797882420--> | 2026-07-30 |
+| `doc_system_relocate` | [체계 폴더 완결](doc_system_relocate/walkthrough.md)<!--r245522556625--> | 2026-08-05 |
+| `doc_system_requirement` | [문서 작성규칙을 요구 사슬에 올린다](doc_system_requirement/walkthrough.md)<!--r582142031823--> | 2026-08-09 |
+| `doc_system_split` | [체계 문서 3분할](doc_system_split/walkthrough.md)<!--r873044251447--> | 2026-08-05 |
+| `document_set_fixation` | [작업 문서 3종 고정 (체계 v7.23·v7.24)](document_set_fixation/walkthrough.md)<!--r122453160231--> | 2026-08-02 |
+| `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |
+| `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
+| `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
+| `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
+| `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |
+| `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §3 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |
+| `format_section_split` | [체계 §4 분할](format_section_split/walkthrough.md)<!--r815210540462--> | 2026-08-14 |
+| `frontmatter_file_anchor` | [파일 닻을 frontmatter 로 옮긴다](frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> | 2026-08-23 |
+| `gen_tags_multi_root` | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067--> | 2026-08-26 |
+| `generated_index_exemption` | [생성 색인 면제를 «검사마다» 갈랐다](generated_index_exemption/walkthrough.md)<!--r691303279120--> | 2026-08-24 |
+| `guide_extraction` | [`Guide/` 추출](guide_extraction/walkthrough.md)<!--r423062868562--> | 2026-07-30 |
+| `guide_system_internals` | [역공학 안내서](guide_system_internals/walkthrough.md)<!--r255055930312--> | 2026-08-13 |
+| `handoff_rule_gaps` | [세션 handoff 규칙 공백 메우기](handoff_rule_gaps/walkthrough.md)<!--r721207181676--> | 2026-08-14 |
+| `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
+| `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
+| `id_width_to_project` | [ID 자릿수를 프로젝트에 넘긴다](id_width_to_project/walkthrough.md)<!--r233464868342--> | 2026-08-09 |
+| `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
+| `mapping_table_parse` | [이행표를 기계가 읽는다](mapping_table_parse/walkthrough.md)<!--r610697760920--> | 2026-08-17 |
+| `markdownlint_table_style` | [markdownlint 표 스타일 고정](markdownlint_table_style/walkthrough.md)<!--r325958388662--> | 2026-08-10 |
+| `marker_notation` | [숨을 수 없는 자리의 표기를 정했다](marker_notation/walkthrough.md)<!--r791524608395--> | 2026-08-22 |
+| `marker_rollout` | [마커를 붙여 보니 대상이 뒤집혔다](marker_rollout/walkthrough.md)<!--r204075159414--> | 2026-08-22 |
+| `mcp_integration` | [설계 검토: MCP 서버 설치/관리를 ai_agent_skills에 편입할 것인가](mcp_integration/walkthrough.md)<!--r850280749239--> | 2026-08-25 |
+| `measured_requirement_declared` | [재는 요구를 «부르게» 했다](measured_requirement_declared/walkthrough.md)<!--r855942440399--> | 2026-08-25 |
+| `memory_rename` | [`memory` → `directives` 개명 이행 — 계획과 결과](memory_rename/walkthrough.md)<!--r150137953638--> | 2026-08-02 |
+| `ocd_and_id_scheme` | [ID 체계 정비와 `OCD` 보강](ocd_and_id_scheme/walkthrough.md)<!--r742006396062--> | 2026-08-09 |
+| `ocd_answer_readability` | [`OC-0010` 신설](ocd_answer_readability/walkthrough.md)<!--r688802114715--> | 2026-08-23 |
+| `ocd_chain_checks` | [`OCD` 축의 사슬 검사](ocd_chain_checks/walkthrough.md)<!--r777515044092--> | 2026-08-26 |
+| `ocd_introduction` | [`OCD` 를 열고 사슬 꼭대기를 올린다](ocd_introduction/walkthrough.md)<!--r323216576290--> | 2026-08-09 |
+| `ocd_scope_and_mapping` | [`OCD` 범위 절 이동과 요구 20건 잇기](ocd_scope_and_mapping/walkthrough.md)<!--r296950231815--> | 2026-08-23 |
+| `partial_freshness` | [「부분 신선」에 이름을 세운다](partial_freshness/walkthrough.md)<!--r167491509705--> | 2026-08-14 |
+| `phase_status_backlog` | [끝난 Phase 열여덟](phase_status_backlog/walkthrough.md)<!--r100617509726--> | 2026-08-26 |
+| `pilot_agent_verification` | [pilot-agent 스킬 검증 결과 보고서](pilot_agent_verification/walkthrough.md)<!--r995146790173--> | 2026-06-14 |
+| `placement_criterion` | [배치 판별을 «유형» 에서 «산출물» 로 옮긴다](placement_criterion/walkthrough.md)<!--r420065699229--> | 2026-08-02 |
+| `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
+| `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |
+| `profile_layer_upstream` | [프로필 적용 층을 상위 문서에 역반영](profile_layer_upstream/walkthrough.md)<!--r474697031886--> | 2026-08-02 |
+| `project_task_changelog_split` | [`Project_Task` 변경이력 분리](project_task_changelog_split/walkthrough.md)<!--r612103750557--> | 2026-08-08 |
+| `project_task_queue_hygiene` | [`Project_Task` §2 예정 표 정리](project_task_queue_hygiene/walkthrough.md)<!--r474081073646--> | 2026-08-09 |
+| `project_task_split` | [`Project_Task.md` cap 초과 분할](project_task_split/walkthrough.md)<!--r775007572991--> | 2026-08-08 |
+| `question_check_overlap` | [사람 물음과 기계 검사가 겹치나](question_check_overlap/walkthrough.md)<!--r685740255341--> | 2026-08-26 |
+| `queue_block_cell_form` | [차단 요소 칸의 값을 셋으로 정했다](queue_block_cell_form/walkthrough.md)<!--r394964442348--> | 2026-08-25 |
+| `queue_plain_ref` | [평문 「예정 N」 참조를 닫는다](queue_plain_ref/walkthrough.md)<!--r889325300038--> | 2026-08-26 |
+| `queue_ref_volatility` | [「예정 N」 지칭의 휘발성](queue_ref_volatility/walkthrough.md)<!--r287741090741--> | 2026-08-26 |
+| `queue_reference_integrity` | [예정 항목 참조 정합성](queue_reference_integrity/walkthrough.md)<!--r452982030767--> | 2026-08-14 |
+| `queue_tag_anchor` | [대기열 항목에 Tag 닻을 붙였다 (`Q-n`)](queue_tag_anchor/walkthrough.md)<!--r895949552665--> | 2026-08-26 |
+| `record_row_key` | [기록 행 추적 열쇠](record_row_key/walkthrough.md)<!--r736974105020--> | 2026-08-22 |
+| `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |
+| `reform_scope_reversal` | [규정이 바뀌면 «그때» 전면 개편한다](reform_scope_reversal/walkthrough.md)<!--r477808439177--> | 2026-08-19 |
+| `register_antigravity_skill` | [최종 결과 보고서: Antigravity 스킬 등록 완료](register_antigravity_skill/walkthrough.md)<!--r389186599788--> | 2026-06-13 |
+| `regression_test_requirement` | [회귀 시험을 요구로 올린다](regression_test_requirement/walkthrough.md)<!--r229010749532--> | 2026-08-17 |
+| `rename_by_document_kind` | [문서 종류에 맞춘 개명](rename_by_document_kind/walkthrough.md)<!--r185468830616--> | 2026-08-16 |
+| `rule_monitoring_feature_split` | [감시 층 Feature 분할](rule_monitoring_feature_split/walkthrough.md)<!--r679945860448--> | 2026-08-06 |
+| `rule_monitoring_introduction` | [규칙 준수를 기계가 감시하게 한다](rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> | 2026-08-18 |
+| `rule_monitoring_plan_narrowing` | [Unit 계획서 좁히기](rule_monitoring_plan_narrowing/walkthrough.md)<!--r261522482137--> | 2026-08-06 |
+| `rule_monitoring_unit_dissolution` | [Unit 층을 해체한다](rule_monitoring_unit_dissolution/walkthrough.md)<!--r543739508493--> | 2026-08-18 |
+| `rules_first_and_ref_sync` | [규칙을 먼저 본다 + 프로필 층 절 참조 동기화](rules_first_and_ref_sync/walkthrough.md)<!--r460399746412--> | 2026-08-19 |
+| `running_section_link_target` | [`Project_Task` §1 행이 «무엇을» 링크하나](running_section_link_target/walkthrough.md)<!--r851344896750--> | 2026-08-16 |
+| `running_section_scope` | [`Project_Task` §1 진행 중의 범위](running_section_scope/walkthrough.md)<!--r172848867245--> | 2026-08-16 |
+| `sdd_alternatives_placement` | [SDD 본문의 「버린 대안」을 옮길까](sdd_alternatives_placement/walkthrough.md)<!--r250938428894--> | 2026-08-26 |
+| `sdd_decomposition` | [SDD 분해](sdd_decomposition/walkthrough.md)<!--r554423333453--> | 2026-07-30 |
+| `sdd_design_principles` | [설계 원칙 둘을 세운다 (Phase-1)](sdd_design_principles/walkthrough.md)<!--r637689442589--> | 2026-08-09 |
+| `sdd_form_checks` | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639--> | 2026-08-26 |
+| `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
+| `section3_followup` | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264--> | 2026-08-19 |
+| `section3_renumber` | [체계 §3 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
+| `skeleton_result_pointer` | [골격 완료 보고의 «주소» 를 고쳤다](skeleton_result_pointer/walkthrough.md)<!--r494013555461--> | 2026-08-25 |
+| `skeleton_walkthrough_check` | [골격 완료 보고를 잴 것인가](skeleton_walkthrough_check/walkthrough.md)<!--r935111442651--> | 2026-08-23 |
+| `skill_layer_fill` | [스킬 층 설계 채우기](skill_layer_fill/walkthrough.md)<!--r163712675239--> | 2026-08-14 |
+| `skill_md_anchor_exclusion` | [`SKILL.md` 를 닻 대상에서 빼고 배포했다](skill_md_anchor_exclusion/walkthrough.md)<!--r102346105670--> | 2026-08-23 |
+| `skill_ref_hidden_key` | [열쇠를 숨은 번호로 뒤집는다](skill_ref_hidden_key/walkthrough.md)<!--r657352265007--> | 2026-08-18 |
+| `skill_section_sync` | [`SKILL.md` 의 참조 절 이름을 사전과 맞춘다](skill_section_sync/walkthrough.md)<!--r599550665349--> | 2026-08-18 |
+| `skillization` | [문서 체계 절차의 skill 화](skillization/walkthrough.md)<!--r784388288558--> | 2026-07-29 |
+| `skills_axis_cleanup` | [`skills/` 축 경고 정리](skills_axis_cleanup/walkthrough.md)<!--r417737377135--> | 2026-08-14 |
+| `source_excludes_progress` | [진행 상태를 근거에서 뺀다](source_excludes_progress/walkthrough.md)<!--r318702495743--> | 2026-08-25 |
+| `source_ref_guard` | [소스에는 마커를 쓰지 않기로 했다](source_ref_guard/walkthrough.md)<!--r867568268881--> | 2026-08-22 |
+| `spec_lag_in_code` | [규격 뒤에 기계가 안 따라온 자리 둘](spec_lag_in_code/walkthrough.md)<!--r802693320816--> | 2026-08-26 |
+| `stale_banner_scope` | [노후 배너의 «범위» 를 한정한다](stale_banner_scope/walkthrough.md)<!--r643500208612--> | 2026-08-02 |
+| `stale_cleanup` | [Subagent Review: stale 배포물 정리 누락 이슈](stale_cleanup/walkthrough.md)<!--r568284025858--> | 2026-06-14 |
+| `staleness_dedup` | [신선도 검사기 공유 전환](staleness_dedup/walkthrough.md)<!--r628951341828--> | 2026-08-03 |
+| `stop_repo_regressions` | [저장소 단위 검사를 Stop 에서도 보게 했다](stop_repo_regressions/walkthrough.md)<!--r506748511373--> | 2026-08-22 |
+| `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
+| `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |
+| `surface_log_judged_doc` | [로그가 «판정한 문서» 를 적게 했다](surface_log_judged_doc/walkthrough.md)<!--r422745128954--> | 2026-08-26 |
+| `surface_material_gaps` | [후보 재료 둘을 넓혔다](surface_material_gaps/walkthrough.md)<!--r931493436298--> | 2026-08-26 |
+| `surface_measure_material` | [표면 후보 재료의 빈자리 둘](surface_measure_material/walkthrough.md)<!--r996240543481--> | 2026-08-26 |
+| `surface_repeat_verdict` | [되풀이 「후보 밖·Yes」를 어떻게 할까](surface_repeat_verdict/walkthrough.md)<!--r539641987866--> | 2026-08-26 |
+| `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
+| `tag_alias_bulk` | [`SDD` 정합 + 체계 절 별명 51개](tag_alias_bulk/walkthrough.md)<!--r769471935945--> | 2026-08-18 |
+| `tag_alias_model` | [Tag 별명 모델 개편](tag_alias_model/walkthrough.md)<!--r906416054643--> | 2026-08-21 |
+| `tag_check_axis` | [`검사 D15` 의 축을 촘촘히 한다](tag_check_axis/walkthrough.md)<!--r605033121064--> | 2026-08-21 |
+| `tag_design_code_sync` | [Tag 설계를 코드에 맞추고 사슬을 잇는다](tag_design_code_sync/walkthrough.md)<!--r488171502475--> | 2026-08-23 |
+| `tag_dictionary_scope` | [Tag 사전이 여럿일 수 있다](tag_dictionary_scope/walkthrough.md)<!--r265828392349--> | 2026-08-18 |
+| `tag_directive_layer` | [기계 지시층 신설](tag_directive_layer/walkthrough.md)<!--r481132755478--> | 2026-08-22 |
+| `tag_id_index` | [추적 ID 를 사전에 담는다](tag_id_index/walkthrough.md)<!--r899041879730--> | 2026-08-18 |
+| `tag_identifiers` | [절을 «이름» 으로 가리킨다](tag_identifiers/walkthrough.md)<!--r682681900397--> | 2026-08-18 |
+| `tag_link_residue` | [링크 안 Tag 의 «남은 몫»](tag_link_residue/walkthrough.md)<!--r406501425319--> | 2026-08-22 |
+| `tag_nest_prevention` | [중첩형을 «만드는» 쪽을 막았다](tag_nest_prevention/walkthrough.md)<!--r732999639198--> | 2026-08-23 |
+| `tag_notation_by_position` | [표기의 개수가 아니라 «자리» 를 규격으로 삼았다](tag_notation_by_position/walkthrough.md)<!--r209713855481--> | 2026-08-22 |
+| `tag_path_rule` | [Tag 경로 규칙 재편](tag_path_rule/walkthrough.md)<!--r712809825131--> | 2026-08-22 |
+| `tag_regex_path_blind` | [Tag 정규식 경로형 대응](tag_regex_path_blind/walkthrough.md)<!--r819789941618--> | 2026-08-22 |
+| `tag_skip_marking` | [남은 28건에 제외 표시](tag_skip_marking/walkthrough.md)<!--r723841559817--> | 2026-08-22 |
+| `task_item_length_metric` | [`검사 W8` 항목 길이 계측](task_item_length_metric/walkthrough.md)<!--r476011999261--> | 2026-08-15 |
+| `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |
+| `test_runner_of_record` | [정본 실행기를 실물에 맞췄다](test_runner_of_record/walkthrough.md)<!--r593827407642--> | 2026-08-25 |
+| `toolform_chain_top` | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](toolform_chain_top/walkthrough.md)<!--r751456658772--> | 2026-08-23 |
+| `tracking_id_anchors` | [추적 ID 에 닻을 심고 작업 원칙을 `WP` 계열로](tracking_id_anchors/walkthrough.md)<!--r496938274283--> | 2026-08-19 |
+| `type_attachment` | [새 `type` 부착](type_attachment/walkthrough.md)<!--r600334636394--> | 2026-08-16 |
+| `type_moc_template` | [진입점·짝 문서의 `type`](type_moc_template/walkthrough.md)<!--r216413810685--> | 2026-08-17 |
+| `type_status_enforcement` | [`type`·`status` 규격 이행](type_status_enforcement/walkthrough.md)<!--r926061867421--> | 2026-08-16 |
+| `typed_manifest_changelog_split` | [`typed_manifest_design` 변경이력 분리](typed_manifest_changelog_split/walkthrough.md)<!--r343729339556--> | 2026-08-08 |
+| `undecided_form_hierarchy` | [「미정」을 적는 형태에 층을 준다](undecided_form_hierarchy/walkthrough.md)<!--r838723266148--> | 2026-08-23 |
+| `unit_module_split` | [`Unit`/`module` 축 분리](unit_module_split/walkthrough.md)<!--r336067693492--> | 2026-08-17 |
+| `unitless_numeral` | [`C2` 재료의 «단위 없는 수치»](unitless_numeral/walkthrough.md)<!--r871811471425--> | 2026-08-26 |
+| `unverifiable_task_record` | [«가릴 수 없다» 를 기록했다](unverifiable_task_record/walkthrough.md)<!--r974472341313--> | 2026-08-25 |
+| `update_manual` | [구현 계획서: manual.md 문서 내 코드 불일치 수정](update_manual/walkthrough.md)<!--r360176528247--> | 2026-08-25 |
+| `v865_consistency_sweep` | [v8.65 파급 보수](v865_consistency_sweep/walkthrough.md)<!--r136670355312--> | 2026-08-16 |
+| `version_entry_check` | [판 번호와 변경로그를 맞댄다](version_entry_check/walkthrough.md)<!--r752262232259--> | 2026-08-17 |
+| `walkthrough_status_unify` | [walkthrough `status` 통일](walkthrough_status_unify/walkthrough.md)<!--r748247549116--> | 2026-08-14 |
+| `walkthrough_type_integrity` | [walkthrough 의 `type` 정합성](walkthrough_type_integrity/walkthrough.md)<!--r794248830586--> | 2026-08-14 |
+| `work_task_foldering` | [`Work_Task` 를 Phase 별 폴더로](work_task_foldering/walkthrough.md)<!--r246601834884--> | 2026-08-09 |
+| `works_index` | [`Works/` 색인을 생성기가 쓴다](works_index/walkthrough.md)<!--r469759654017--> | 2026-08-26 |
+| `works_placement_audit` | [`Works/` 배치 전수 판정](works_placement_audit/walkthrough.md)<!--r548337913971--> | 2026-08-14 |
+| `workspace_profile_portability` | [작업방식 프로필 이식 체계 구축](workspace_profile_portability/walkthrough.md)<!--r720299963524--> | 2026-07-27 |

@@ -601,6 +601,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-26 (297차)** — **`Works/` 색인 생성기와 `check_all` 11단계**([Phase 165](feature_task/phase_165.md)<!--r375547496401-->).
+  `gen_works_index.py` 신설 — **씨앗이 있어야 돌고**, walkthrough 결손은 **건너뛰고 알린다**.
+  앞 문서화는 조율형 [`works_index`](../../../Works/works_index/work_plan.md)<!--r150187615195--> 가 갖는다.
+
 - **2026-08-26 (296차)** — **누적형 면제를 «구역 단위» 로 좁히지 않기로 했다**([Phase 163](feature_task/phase_163.md)<!--r975053973170-->).
   새 지적의 **99%가 고칠 수 없는 기존 줄**(715 중 709)이고,
   「열어야 할 것」 6건 중 **4가 파일 단위 밀도**라 구역을 가르면 **더 크게 운다**.

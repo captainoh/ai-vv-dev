@@ -296,6 +296,7 @@ implements: [Implementation/Deploy/asset_sync,
 | `runbook` | `session_handoff/*.md`([체계 §1.4]<!--r531007037728-->) | 갱신 → 닫히면 **박제** |
 | `stub` | 이동 표지(§4.10) — **어디에나 놓인다** | 갱신 |
 | **`tag_index`** | **`Tag.md`** — 절 이름 사전(§4.3.2) · `gen_tags.py` 가 만든다 | 갱신(생성기) |
+| **`works_index`** | **`Works/README.md`** — issue 색인([Works색인]<!--r837563644203-->) · `gen_works_index.py` 가 만든다 | 갱신(생성기) |
 
 > **`moc` 을 「폴더의 지도」로 넓혔다 (이 문서 v8.69).** 종전에는 `documents/README.md` 하나를 가리켰는데,
 > 실측(2026-08-17)에서 `type: moc` **12건이 전부 `README.md`** 였고 그중 **9건이 문서 루트가 아니었다** —
@@ -451,7 +452,8 @@ status: closed                   # 스칼라도 그대로 받는다
 | `feature_task` · `work_task` · `project_task` · `module_task` | ✅ | ✅ | 선택 |
 | `walkthrough` · `analysis` · `decision` | ✅ | ✅ | 선택 |
 | `phase` · `changelog_entry` · **`completed_entry`** | ✅ | **없다** | 선택 |
-| `changelog` · `changelog_index` · **`completed`** | ✅ | **없다** | 선택 |
+| `changelog` · **`completed`** | ✅ | **없다** | 선택 |
+| **생성 색인** — `changelog_index` · `tag_index` · **`works_index`** | ✅ | **없다** — 매번 통째로 다시 쓴다 | 선택 |
 | `moc` · `reference` · `guide` · **`template`** | ✅ | ✅ | 선택 |
 | `glossary` | ✅ | ✅ **갖는다**(v8.62) — 절 단위로 자라므로 이력이 값을 한다 | **자기가 정본** |
 | `metrics` | ✅ | **없다** — 매번 통째로 다시 쓴다([체계 §4.5]<!--r486376480671-->) | **자기가 정본** |
@@ -459,6 +461,12 @@ status: closed                   # 스칼라도 그대로 받는다
 | `stub` | 없다 | 없다 | 없다 |
 
 **frontmatter 는 언제나 필수**이고, **배너는 조건부**다 — 박제가 낡거나 정정됐을 때다([체계 §5.3]<!--r667619027834-->).
+
+> **「생성 색인」 줄을 갈라 세웠다 (이 문서 v8.148).** 종전에는 `changelog_index` 가
+> `changelog`·`completed` 와 한 줄에 있었고 **`tag_index` 는 이 표에 아예 없었다.**
+> 사람이 쓰는 누적 색인과 **기계가 통째로 다시 쓰는 색인**은 변경이력이 없는 «이유» 가 다르다 —
+> 앞엣것은 본문 자체가 이력이고, 뒤엣것은 **적어 봐야 다음 생성에 지워진다.**
+> 같은 줄에 두면 `works_index` 를 더할 때 어느 쪽 이유로 없는지가 안 보인다.
 
 > **왜 「어느 문서든」이 아닌가 (2026-08-16 실측).**
 > [체계 §4.1]<!--r682374265893--> 은 변경이력을 *"어느 문서든"* 이라 적는데, 실제로는

@@ -21,6 +21,7 @@
                             + 경고가 «늘었나»          기준선 대조 (SDD §5.2)
   4) gen_changelog_index    «생성물» 이 원본과 맞나    체계 변경이력 색인 (--check)
   10) gen_tags              Tag 사전이 실물과 맞나     documents/Tag.md (--check)
+  11) gen_works_index       Works 색인이 issue 와 맞나 documents/Works/README.md (--check)
   7) check_docs             «저장소 밖» 의 문서        session_handoff/ — root 가 «작업공간» 이다
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
@@ -81,6 +82,9 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    바깥이 「check_all 4단계」처럼 «번호로» 인용한다(검사 D4 · doc-work §2.7).
     #    Tag 를 안 쓰는 저장소에서는 생성기가 조용히 0 으로 통과한다.
     ("10) Tag 사전", "gen_tags.py", ["--check", "--root"]),
+    # 🔴 11 도 «뒤에» 붙였다 — 4 옆이 논리적이나 끼워 넣으면 5~10 이 밀린다.
+    #    10 과 같은 근거다. `Works/README.md` 씨앗이 없는 저장소는 조용히 건너뛴다.
+    ("11) Works 색인", "gen_works_index.py", ["--check", "--root"]),
 )
 
 # 🔴 이 단계는 «저장소» 가 아니라 «작업공간» 을 root 로 받는다 (2026-08-14).
@@ -100,6 +104,8 @@ DEPLOY_STEPS = {"3) 서식·규격"}
 SKIP_IF_MISSING = {
     "4) 생성물 대조": "documents/documentation_system/CHANGELOG.md",
     "6) skills 축": "skills",
+    # 씨앗이 «없으면» 그 저장소는 이 색인을 안 쓴다(체계 §3.8.9).
+    "11) Works 색인": "documents/Works/README.md",
 }
 
 # 흡수된 하위 저장소가 «없으면» 뜻이 없는 단계. 문서 루트가 하나뿐이라

@@ -17,6 +17,7 @@ source:
   - scripts/gen_changelog_index.py
   - scripts/gen_work_task_index.py
   - scripts/gen_module_task.py
+  - scripts/gen_works_index.py
 ---
 
 # 개발자용 안내 — 문서 체계와 규칙 감시 층을 뜯어보는 법
@@ -143,9 +144,10 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 8 | `check_docs.py --all-roots` | **흡수된 하위 저장소**(2026-08-15 신설) |
 | 9 | `gen_module_task.py --check` | **module 발췌가 최신인가**(2026-08-16 신설) |
 | 10 | `gen_tags.py --check` | **Tag 사전이 실물과 맞나**(2026-08-18 신설) |
+| 11 | `gen_works_index.py --check` | **`Works/` 색인이 issue 와 맞나**(2026-08-26 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
-- **10 은 번호가 «뒤에» 붙었다** — 4 옆이 논리적이나 끼워 넣으면 5~9 가 밀리고
+- **10·11 은 번호가 «뒤에» 붙었다** — 4 옆이 논리적이나 끼워 넣으면 뒤가 밀리고
   바깥이 「`check_all` 4단계」처럼 **번호로** 인용한다(`검사 D4` · 2026-08-18)
 - `SKIP_IF_MISSING` 은 **단계 이름**을 열쇠로 쓴다. 6이 `check_docs.py` 를 두 번째로 쓰기 때문이다
 - **7 만 root 가 다르다** — `WORKSPACE_STEPS` 가 그것을 정하고 `find_workspace()` 가 위로 올라가며 찾는다.
@@ -241,6 +243,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | `gen_work_task_index.py` | Feature 진척 Phase 색인 | 어긋나면 exit 1 |
 | `gen_module_task.py` | **흡수한 module 의 완료 발췌** | 어긋나면 exit 1 |
 | **`gen_tags.py`** | **절 이름 사전(`Tag.md`)** — 그리고 **참조를 실물에 맞춘다** | 어긋나면 exit 1 |
+| **`gen_works_index.py`** | **`Works/` issue 이름순 색인** — 씨앗이 있어야 돈다 | 어긋나면 exit 1 |
 
 **생성물은 손으로 고치지 않는다** — 다음 실행에 덮인다.
 
@@ -808,6 +811,24 @@ frontmatter 52줄 · 링크 22곳 · 코드 span 562 파일이 실제로 오염�
 열쇠 없이 내면 `--convert-links` 가 뒤에서 붙여 색인이 영영 「어긋난다」로 뜬다.
 **생성기는 규격에 맞는 링크를 낸다** — 그쪽이 `_key_of()` 로 열쇠를 함께 적는다.
 
+#### `gen_works_index.py` — `Works/` issue 이름순 색인
+
+```text
+documents/Works/README.md 가 «있으면» 그 폴더를 대상으로
+  └─ 하위 폴더마다 walkthrough.md
+        ├─ 첫 제목 줄에서 제목 — 「보고」 껍질을 벗긴다
+        ├─ frontmatter tag: 에서 열쇠 · updated 에서 마감일
+        └─ 없거나 못 읽으면 «건너뛰고 stderr 로 알린다»
+  └─ 이름순으로 표 본문을 만들어 «표 머리 아래» 만 갈아 끼운다
+```
+
+**씨앗을 요구하는 것이 이 생성기의 특징이다** — `README.md` 가 없는 저장소에서는
+**대상 0 으로 조용히 통과**한다. `gen_changelog_index` 가 `Changelog/` 와 `CHANGELOG.md` 를
+**둘 다** 요구하는 것과 같은 규약이고, 근거도 같다 — 빈 색인을 세우면 [체계 §1.1]<!--r675127520621--> 을 흉내 낸다.
+
+**결손을 색인이 메우지 않는다** — walkthrough 가 없는 issue 는 행을 만들지 않는다.
+메우면 **결손이 색인 안에서 정상으로 보여** `검사 D2` 의 몫을 가로챈다.
+
 #### `gen_work_task_index.py` — Feature 진척의 Phase 색인
 
 ```text
@@ -935,6 +956,10 @@ Implementation/**/feature_task/ 를 찾는다
 ---
 
 ## 변경이력
+
+- **2026-08-26** — **`gen_works_index.py` 를 넣었다**(§3.5 표 · 11단계 · 깊이 보기).
+  `Works/` 최상위에 파일이 0개였고 173 issue 를 폴더 이름만 보고 찾았다.
+  **씨앗이 있어야 돌고** walkthrough 결손은 **건너뛰고 알린다** — 색인이 메우면 `검사 D2` 를 가로챈다.
 
 - **2026-08-23** — **`gen_tags.py` 의 파일 닻 절을 넣었다**(§4.11) — 심기·전환·보존 세 모드와
   «자리로 가른다» 는 판정. 🔴 **`alias_index` 가 파일 닻을 담으면 관계어가 사라진다** —

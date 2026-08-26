@@ -397,6 +397,12 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 **생성 색인**(`_is_generated()` · `type` 으로 가른다).
 **이름이 아니라 `type` 으로 가른다** — `CHANGELOG.md` 넷 중 생성물은 하나뿐이다.
 
+**목록은 `GENERATED` 하나이고 지금 «셋» 이다** — `changelog_index` · `tag_index` · `works_index`
+(2026-08-26 · 체계 `v8.148`). **새 생성 색인을 만들면 여기도 등재한다** —
+빠뜨리면 두 생성기가 서로 덮는다. `--convert-links` 가 열쇠 없는 링크에 열쇠를 붙이고
+그 색인의 생성기가 다음 실행에 지운다. 실제로 297차에 빠뜨렸고,
+**열쇠 없는 링크가 마침 0이라 안 났다** — 우연이라 시험으로 굳혔다.
+
 ### 붙이는 범위 — `documents/` 전량
 
 **전량이다**([ADR-DS-0021](../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491-->). 종전의 *"자주 움직이는 것부터"* 는

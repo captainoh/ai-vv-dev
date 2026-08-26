@@ -1,0 +1,168 @@
+#!/usr/bin/env python
+"""`Works/` issue «색인» 생성기 — 각 issue 의 walkthrough 에서 README.md 표를 만든다.
+
+왜 생성기인가
+  색인을 손으로 쓰면 issue 가 늘 때마다 빠뜨린다(작업 원칙 WP-21 · 체계 §4.5).
+  기계가 매번 다시 뽑으면 사본이 생기지 않아 낡을 몸이 없다.
+
+왜 «이름순» 인가 (체계 §3.8.9)
+  완료 이력(`Project_Task/completed_<구간>.md`)이 이미 **차수 순**으로 같은 issue 를 센다.
+  🔴 그것과 겹치는 색인을 또 만드는 것이 아니다 — **축이 다르다.**
+  차수 순은 *"언제 했나"* 에 답하고 이름순은 *"무엇에 관한 것인가"* 에 답한다.
+  실측(2026-08-26): 완료 이력은 구간 파일 **11개**에 흩어져 있어 주제로 훑을 수 없었다.
+
+제목을 어디서 읽나
+  그 issue 의 `walkthrough.md` **H1** 이다. 머리글 표가 «아니다» —
+  🔴 실측(2026-08-26 · 173건 전수): 머리글 표에 「교훈」 필드는 **0건**이고
+     `templates.md` 예시의 첫 행(`무엇을 했나`)조차 **92건(53%)** 뿐이다.
+     H1 은 **173/173** 이 갖는다. 있는 자리에서 뽑는다.
+
+사용
+  python scripts/gen_works_index.py --root <저장소 루트>
+  python scripts/gen_works_index.py --root . --check   # 갱신이 필요한지만 본다(exit 1)
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+DOCS = "documents"
+WORKS = "Works"
+INDEX = "README.md"
+REPORT = "walkthrough.md"
+
+# 표 위쪽(머리글 표·주의)은 사람이 쓴다. 생성기는 «표 본문» 만 갈아 끼운다.
+TABLE_HEAD = "| issue | 무엇을 했나 | 마감 |\n|---|---|---|\n"
+
+H1 = re.compile(r"^#\s+(.+?)\s*$", re.M)
+FM_TAG = re.compile(r"^tag: (t\d{12,})$", re.M)
+FM_UPDATED = re.compile(r"^updated: (\d{4}-\d\d-\d\d)$", re.M)
+
+# 제목이 링크의 «표시 글자» 가 되므로 Tag 를 그대로 두면 «링크 안의 Tag» 가 된다
+#   (체계 §4.3.1 · v8.111 이 금지한 모양). 보이는 별명만 남기고 열쇠를 뗀다.
+TAG_IN_TITLE = re.compile(r"\[([^\[\]\n]+)\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
+
+# 「보고」 껍질 — 뜻을 담지 않으므로 벗긴다. 안 벗기면 색인이 「보고」로 정렬된다.
+#   🔴 꼴이 «둘» 이다 (2026-08-26 · 173건 전수: 앞 123 · 뒤 47 · 그 밖 3).
+#      「보고서」는 옛 표기라 `서?` 로 함께 받는다.
+SHELL_HEAD = re.compile(r"^\s*(?:완료|결과|최종)?\s*보고서?\s*[—–-]\s*")
+SHELL_TAIL = re.compile(r"\s*[—–-]\s*(?:완료|결과|최종)?\s*보고서?\s*$")
+
+
+def plain_title(title: str) -> str:
+    """제목에서 Tag 표기를 «별명만» 남기고 편다 (체계 §4.3.1)."""
+    return TAG_IN_TITLE.sub(r"\1", title)
+
+
+def strip_shell(title: str) -> str:
+    """「보고」 껍질을 벗긴다 — 벗겨서 «빈 제목» 이 되면 원본을 돌려준다.
+
+    🔴 빈 제목 방지가 이 함수의 핵심이다. 실측에서는 0건이었으나,
+       규칙이 아니라 «지금 자료» 가 0 이었을 뿐이라 방어를 둔다.
+    """
+    for pat in (SHELL_HEAD, SHELL_TAIL):
+        if pat.search(title):
+            out = pat.sub("", title).strip()
+            return out or title
+    return title
+
+
+def _key_of(path: Path, fm: str) -> str:
+    """그 walkthrough 의 «파일 닻» — 없으면 빈 문자열 (체계 §4.3.1 · v8.128).
+
+    🔴 생성기가 «규격에 맞는» 링크를 내야 한다. 열쇠 없이 내면 아무도 못 붙인다 —
+       색인은 생성물이라 `gen_tags --convert-links` 가 건너뛰고, 손으로 붙이면
+       다음 생성에 지워진다.
+    """
+    m = FM_TAG.search(fm)
+    return f"<!--r{m.group(1)[1:]}-->" if m else ""
+
+
+def parse(path: Path) -> tuple[str, str, str] | None:
+    """`(제목, 마감일, 열쇠)` — H1 이 없으면 None."""
+    text = path.read_text(encoding="utf-8")
+    fm = text[: text.find("\n---\n", 3) + 1] if text.startswith("---\n") else ""
+    body = text[len(fm):] if fm else text
+    m = H1.search(body)
+    if not m:
+        return None
+    d = FM_UPDATED.search(fm)
+    return strip_shell(plain_title(m.group(1))), (d.group(1) if d else "—"), _key_of(path, fm)
+
+
+def find_targets(root: Path) -> list[Path]:
+    """색인을 만들 `Works/` 폴더 — `README.md` 가 **이미 있는** 곳만.
+
+    🔴 씨앗을 요구하는 것이 이 함수의 핵심이다(체계 §3.8.9).
+       색인이 없는 폴더에 색인을 «만들어 주지» 않는다 — `gen_changelog_index` 와 같은 규약이고
+       근거도 같다. 내용 없는 폴더를 기계가 세우면 체계 §1.1 「빈 폴더 금지」를 흉내 낸다.
+    """
+    base = root / DOCS / WORKS
+    return [base] if base.is_dir() and (base / INDEX).is_file() else []
+
+
+def build(works: Path) -> tuple[str, list[str]]:
+    """`(표 본문, 결손 issue 목록)`.
+
+    🔴 결손을 색인에 «빈 행» 으로 넣지 않는다 — 넣으면 결손이 색인에 흡수되어
+       `검사 D2`(작업 문서 3종)의 몫을 가로챈다. 건너뛰고 «알린다».
+    """
+    rows, missing = [], []
+    for d in sorted(p for p in works.iterdir() if p.is_dir()):
+        rep = d / REPORT
+        if not rep.is_file():
+            missing.append(d.name)
+            continue
+        got = parse(rep)
+        if not got:
+            missing.append(f"{d.name} (H1 없음)")
+            continue
+        title, done, key = got
+        rows.append(f"| `{d.name}` | [{title}]({d.name}/{REPORT}){key} | {done} |\n")
+    return TABLE_HEAD + "".join(rows), missing
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
+    a = ap.parse_args()
+    root = Path(a.root).resolve()
+
+    targets = find_targets(root)
+    if not targets:
+        print(f"[gen_works] 대상이 없다: {DOCS}/{WORKS}/{INDEX} 가 있는 루트에서만 돈다",
+              file=sys.stderr)
+        return 0
+
+    works = targets[0]
+    idx = works / INDEX
+    # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — read_text 는 CRLF 를 LF 로 바꿔 읽으므로
+    #    디스크가 CRLF 여도 "이미 최신" 으로 판정되어 영영 안 쓰인다(2026-08-08 실사고).
+    raw = idx.read_bytes()
+    cur = raw.decode("utf-8").replace("\r\n", "\n")
+    head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
+    table, missing = build(works)
+    new = head + table
+
+    for name in missing:
+        print(f"  (skip) {REPORT} 를 못 읽음: {name}", file=sys.stderr)
+
+    rel = idx.relative_to(root).as_posix()
+    if new.encode("utf-8") == raw:
+        print(f"[gen_works] 이미 최신 ({table.count(chr(10)) - 2}건)")
+        return 0
+    if a.check:
+        print(f"[gen_works] 🔴 색인이 issue 와 어긋난다: {rel}")
+        print("  --check 없이 다시 실행할 것")
+        return 1
+    # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+    idx.write_bytes(new.encode("utf-8"))
+    print(f"[gen_works] 색인 갱신: {rel} ({table.count(chr(10)) - 2}건)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

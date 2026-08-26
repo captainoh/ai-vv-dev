@@ -372,6 +372,7 @@ python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <�
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
 python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check            # 9) module 발췌
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
+python <ai_agent_skills>/scripts/gen_works_index.py --root <루트> --check            # 11) Works 색인
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```
 
@@ -399,6 +400,7 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 7 | **작업공간 축** | `session_handoff/` — **저장소 밖**이다 | 재개 문서가 규격 밖으로 흘러도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |
 | 9 | **module 발췌** | 완료 항목이 그 module 로 **옮겨졌나**([체계 §3.14.2]<!--r183608548257-->) | 그 저장소 단독에서 **진척이 조용히 빈다** |
+| 11 | **`Works/` 색인** | issue 색인이 **walkthrough 와 맞나**([Works색인]<!--r837563644203-->) | 새 issue 가 색인에 안 실린다 |
 
 > **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,
 > 값을 하는 자리(**커밋 직전**)에 harness 이벤트가 없다. **여기서 부르는 것이 유일한 자리다.**

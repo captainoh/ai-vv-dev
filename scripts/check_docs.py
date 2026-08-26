@@ -112,6 +112,8 @@ VALID_TYPE = {
     "template",
     # Tag 사전 — 절 이름의 «생성물» 사전 (체계 §4.3.1 · v8.82).
     "tag_index",
+    # `Works/README.md` — issue 이름순 색인의 «생성물» (체계 §3.8.9 · v8.148).
+    "works_index",
 }
 
 # 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
@@ -187,7 +189,11 @@ FOLDER_TYPES = {
     # `reference` 추가 — issue 가 «조회용 산출물» 을 낼 수 있다(대응표·후보 목록 등).
     #    수명주기가 `plan` 과 같은 «갱신» 이라 박제/갱신이 뒤바뀔 위험이 없다.
     #    실측(2026-07-30 triangle_game): 마이그레이션 issue 의 `분류표.md`.
-    "Works": {"reference", "analysis", "work_plan", "work_task", "walkthrough"},
+    "Works": {"reference", "analysis", "work_plan", "work_task", "walkthrough",
+              # 폴더의 «진입점» — 생성기가 쓴다 (체계 §3.8.9 · v8.148).
+              #   🔴 `moc` 을 재사용하지 «않는다» — 그 값은 사람이 쓰는 지도라
+              #      아래 GENERATED_INDEX_TYPES 의 가독성 면제가 안 걸린다.
+              "works_index"},
     "Decisions": {"decision"},
     "Analysis": {"analysis"},
     "Reference": {"reference"},
@@ -198,7 +204,7 @@ FOLDER_TYPES = {
 #   끄는 것: 가독성 지표(W5·W6·W7) · 모호 폭 문자(W2)
 #   🔴 «끄지 않는» 것: `검사 D15` 의 자리 판정(v8.128) — 고칠 자리가 «생성기 안» 에 있다.
 #      한 상수로 전부 끄면 방향이 다른 판정까지 함께 덮인다(2026-08-24 실사고).
-GENERATED_INDEX_TYPES = {"changelog_index", "tag_index"}
+GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "works_index"}
 
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
               # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.12 · §4.5)

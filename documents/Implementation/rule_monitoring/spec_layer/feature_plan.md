@@ -35,6 +35,10 @@ source:
 
 ## 변경이력
 
+- **2026-08-26 (297차)** — **[Phase 164](feature_task/phase_164.md)<!--r149291250225-->** — `Works/` 색인을
+  규격에 세웠다(체계 `v8.148`) — `type: works_index` · §3.8.9 신설 · §4.2.4 의 「생성 색인」 줄 분리.
+  앞 문서화는 조율형 [`works_index`](../../../Works/works_index/work_plan.md)<!--r150187615195--> 가 갖는다.
+
 - **2026-08-26 (2차)** — **[Phase 150](feature_task/phase_150.md)<!--r351402997951-->** — 이행표를 «조건부» 로 세우고 끊김 축을 열었다(체계 `v8.144`).
   앞 문서화는 조율형 [`chain_gap_check`](../../../Works/chain_gap_check/work_plan.md)<!--r407922787353--> 가 갖는다.
 

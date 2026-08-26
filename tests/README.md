@@ -65,6 +65,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_surface_grammar.py` | 문법 셋이 후보를 «좁히나» — 체계 §3.2.1·§3.3.2·§3.3.3 | `SR-43` |
 | `test_queue_order.py` | `검사 W8` — `Project_Task` §2 예정이 번호순인가 | `SR-32` |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
+| `test_gen_works_index.py` | `scripts/gen_works_index.py` — **씨앗**·제목 껍질·결손·멱등성 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |
 | `test_hook_h8_closing.py` | `hooks/session_close_notice.py` — **마감 되먹임** | `SR-32` |

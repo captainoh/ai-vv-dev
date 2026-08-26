@@ -732,6 +732,35 @@ status: closed
 ## 5. 남은 것
 ````
 
+**issue 색인(`Works/README.md`) — 생성물**
+
+> **씨앗만 손으로 쓴다**([Works색인]<!--r837563644203-->). 표 «본문» 은 생성기가 갈아 끼우므로
+> 아래 예시에서 사람이 쓰는 것은 **구분선까지**다. 표 머리 두 줄은 생성기가 찾는 표지라
+> **글자 하나도 바꾸지 않는다** — 바꾸면 생성기가 못 찾아 색인을 «통째로» 다시 쓴다.
+
+````markdown
+---
+type: works_index
+updated: 2026-08-26
+status: reviewed
+---
+
+# `Works/` issue 색인 — 이름순
+
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [문서 지도](../README.md) · 차수 순은 [완료 이력](../Project_Task/) |
+| **성격** | **생성물이다** — 손으로 고치지 말고 아래 명령으로 다시 만든다 |
+
+> ```bash
+> python <ai_agent_skills>/scripts/gen_works_index.py --root <루트>   # --check 로 대조
+> ```
+
+| issue | 무엇을 했나 | 마감 |          ← 여기부터 생성기가 쓴다
+|---|---|---|
+| `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md) | 2026-08-26 |
+````
+
 ## Reference and Guide
 
 **절차서 — 사전 준비 · 설치 · 검증 · 문제 해결**

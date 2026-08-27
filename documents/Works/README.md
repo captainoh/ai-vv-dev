@@ -126,6 +126,7 @@ tag: t489237488650
 | `queue_block_cell_form` | [차단 요소 칸의 값을 셋으로 정했다](queue_block_cell_form/walkthrough.md)<!--r394964442348--> | 2026-08-25 |
 | `queue_plain_ref` | [평문 「예정 N」 참조를 닫는다](queue_plain_ref/walkthrough.md)<!--r889325300038--> | 2026-08-26 |
 | `queue_purpose_column` | [예정 표의 둘째 칸을 «목적» 으로](queue_purpose_column/walkthrough.md)<!--r197991601473--> | 2026-08-27 |
+| `queue_purpose_review` | [목적 칸이 제3자에게 서나](queue_purpose_review/walkthrough.md)<!--r546581847511--> | 2026-08-27 |
 | `queue_ref_volatility` | [「예정 N」 지칭의 휘발성](queue_ref_volatility/walkthrough.md)<!--r287741090741--> | 2026-08-26 |
 | `queue_reference_integrity` | [예정 항목 참조 정합성](queue_reference_integrity/walkthrough.md)<!--r452982030767--> | 2026-08-14 |
 | `queue_tag_anchor` | [대기열 항목에 Tag 닻을 붙였다 (`Q-n`)](queue_tag_anchor/walkthrough.md)<!--r895949552665--> | 2026-08-26 |

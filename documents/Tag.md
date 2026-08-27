@@ -200,7 +200,6 @@ tag: t299259570106
 | Q-135 | `168730130194` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-137 | `893439060247` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-141 | `888964794039` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-142 | `515507642391` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -214,7 +213,7 @@ tag: t299259570106
 | Q-71 | `463260656287` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-8 | `115883964071` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-80 | `140594512530` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-81 | `831618032713` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-81 | `831618032713` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-96 | `411249625605` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | [README.md](README.md) | (파일) | 12 |
 | README | `489237488650` |  |  | [README.md](Works/README.md) | (파일) | 0 |
@@ -519,6 +518,7 @@ tag: t299259570106
 | claude_session_context | `940307286501` |  |  | [claude_session_context.md](Reference/claude_session_context.md) | (파일) | 3 |
 | claude_structure | `423836016114` |  |  | [claude_structure.md](Reference/claude_structure.md) | (파일) | 7 |
 | codex_structure | `543143367129` |  |  | [codex_structure.md](Reference/codex_structure.md) | (파일) | 5 |
+| color_circle_placement_measurement | `426074095333` |  |  | [color_circle_placement_measurement.md](Analysis/color_circle_placement_measurement.md) | (파일) | 1 |
 | completed_000_early | `631815517565` |  |  | [completed_000_early.md](Project_Task/completed_000_early.md) | (파일) | 1 |
 | completed_001_030 | `411780853498` |  |  | [completed_001_030.md](Project_Task/completed_001_030.md) | (파일) | 1 |
 | completed_031_060 | `632052146664` |  |  | [completed_031_060.md](Project_Task/completed_031_060.md) | (파일) | 1 |
@@ -530,7 +530,7 @@ tag: t299259570106
 | completed_211_240 | `406366462049` |  |  | [completed_211_240.md](Project_Task/completed_211_240.md) | (파일) | 31 |
 | completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 31 |
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](Project_Task/completed_271_300.md) | (파일) | 31 |
-| completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 5 |
+| completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 6 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -654,10 +654,11 @@ tag: t299259570106
 | entry_2026-08-26_surface_measure_material | `115789029730` |  |  | [entry_2026-08-26_surface_measure_material.md](Project_Task/completed_271_300/entry_2026-08-26_surface_measure_material.md) | (파일) | 1 |
 | entry_2026-08-26_surface_repeat_verdict | `467735590545` |  |  | [entry_2026-08-26_surface_repeat_verdict.md](Project_Task/completed_271_300/entry_2026-08-26_surface_repeat_verdict.md) | (파일) | 1 |
 | entry_2026-08-26_syrs_rationale_extract | `935941610979` |  |  | [entry_2026-08-26_syrs_rationale_extract.md](Project_Task/completed_271_300/entry_2026-08-26_syrs_rationale_extract.md) | (파일) | 1 |
-| entry_2026-08-26_table_pipe_repeat | `510913649613` |  |  | [entry_2026-08-26_table_pipe_repeat.md](Project_Task/completed_301_330/entry_2026-08-26_table_pipe_repeat.md) | (파일) | 4 |
+| entry_2026-08-26_table_pipe_repeat | `510913649613` |  |  | [entry_2026-08-26_table_pipe_repeat.md](Project_Task/completed_301_330/entry_2026-08-26_table_pipe_repeat.md) | (파일) | 3 |
 | entry_2026-08-26_unitless_numeral | `143816996758` |  |  | [entry_2026-08-26_unitless_numeral.md](Project_Task/completed_271_300/entry_2026-08-26_unitless_numeral.md) | (파일) | 1 |
 | entry_2026-08-26_works_index | `210011721356` |  |  | [entry_2026-08-26_works_index.md](Project_Task/completed_271_300/entry_2026-08-26_works_index.md) | (파일) | 1 |
 | entry_2026-08-27_anchor_succession_verdict | `405221523373` |  |  | [entry_2026-08-27_anchor_succession_verdict.md](Project_Task/completed_301_330/entry_2026-08-27_anchor_succession_verdict.md) | (파일) | 2 |
+| entry_2026-08-27_color_circle_verdict | `515507642391` |  |  | [entry_2026-08-27_color_circle_verdict.md](Project_Task/completed_301_330/entry_2026-08-27_color_circle_verdict.md) | (파일) | 1 |
 | entry_2026-08-27_queue_purpose_column | `241316888115` |  |  | [entry_2026-08-27_queue_purpose_column.md](Project_Task/completed_301_330/entry_2026-08-27_queue_purpose_column.md) | (파일) | 5 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 3 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 3 |

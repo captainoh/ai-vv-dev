@@ -207,13 +207,18 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
     return out
 
 
-# ── 어긋난 회차의 원문 보존 (2026-08-26) ────────────────────────
+# ── 지적 회차의 기록 (2026-08-26 · 두 층으로 2026-08-27) ──────────
 LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
 
 
 def keep_answer(path: str | None, source: str, judged: str,
                 result: list[tuple], answer: str, text: str = "") -> None:
-    """대조가 «어긋났을 때만» 검토자 원문을 남긴다.
+    """지적이 있는 회차를 «두 층» 으로 남긴다 (Q-143 · 2026-08-27).
+
+    | 층 | 언제 | 무엇 |
+    |---|---|---|
+    | 요약 | **지적 1 이상**(화면에 뜬 것) | 판정 · **근거 줄 좌표** |
+    | 원문 | `bad` 가 있을 때 | 검토자 답 전문 |
 
     🔴 왜 남기나 — 검토자는 **비결정적**이라 다시 불러도 같은 답이 안 온다.
        판정이 어긋났을 때 되짚을 근거가 원문뿐인데 종전에는 그것을 버렸다.
@@ -231,15 +236,28 @@ def keep_answer(path: str | None, source: str, judged: str,
        일곱 갈래를 판 뒤에야 드러났다. **둘 다 적는다.**
     🔴 **지문을 함께 남긴다** — *"같은 문서였나"* 를 mtime 으로 «추정» 하지 않는다.
     """
-    if not path or not any(g != "통과" for _, g, _ in result):
+    if not path:
+        return
+    # 🔴 «세는 조건» 과 «남기는 조건» 을 맞춘다 (Q-143 · 2026-08-27).
+    #    종전에는 `bad` 가 있어야 남겼는데 화면의 「지적」은 `bad + yes` 로 센다.
+    #    등급이 모두 「통과」이고 답만 `Yes` 인 회차는 «화면에만 뜨고 사라졌다» —
+    #    실측(2026-08-27): 회차 32 중 로그에 남은 것이 21, **11회(34%)를 잃었다.**
+    #    🔴 되살릴 수 없다 — 검토자가 비결정적이라 다시 물으면 다른 답이 온다(1 → 2 → 1).
+    hard = any(g != "통과" for _, g, _ in result)
+    if not (hard or any(w.strip().startswith("Yes") for _, g, w in result if g == "통과")):
         return
     try:
         f = Path(path)
         f.parent.mkdir(parents=True, exist_ok=True)
+        # 🔴 «좌표» 를 요약층에 담는다 — 원문을 안 남겨도 되짚을 수 있어야 한다.
+        #    `BLOCK` 을 재사용한다(사본을 두면 «묻는 형식» 과 «읽는 형식» 이 갈린다).
+        coord = {m.group(1): m.group(3).strip() for m in BLOCK.finditer(answer)}
         row = json.dumps({"judged": judged, "source": source,
                           "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
-                          "verdict": [{"item": i, "grade": g, "why": w} for i, g, w in result],
-                          "answer": answer}, ensure_ascii=False)
+                          "verdict": [{"item": i, "grade": g, "why": w,
+                                       "lines": coord.get(i, "")} for i, g, w in result],
+                          # 🔴 원문은 «어긋난 회차» 에만 — 전량을 담으면 부피가 커 아무도 안 읽는다
+                          "answer": answer if hard else ""}, ensure_ascii=False)
         old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
         keep = (old + [row])[-LOG_MAX:]
         # 🔴 `write_bytes` 다 — Windows 에서 LF 가 CRLF 로 바뀌어 JSONL 이 두 배가 된다.

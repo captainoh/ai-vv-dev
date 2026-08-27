@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-08-26
+updated: 2026-08-27
 status: reviewed
 tag: t188475928339
 ---
@@ -21,6 +21,7 @@ tag: t188475928339
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 304 | 2026-08-27 | [예정 표의 둘째 칸을 «목적» 으로 바꿨다](completed_301_330/entry_2026-08-27_queue_purpose_column.md)<!--r241316888115--> | — |
 | 303 | 2026-08-26 | [별명에서 사라진 번호를 되돌렸다](completed_301_330/entry_2026-08-26_alias_section_number_loss.md)<!--r779856244436--> | — |
 | 302 | 2026-08-26 | [새 «절 닻» 을 뽑는 길을 절차에 적었다](completed_301_330/entry_2026-08-26_mint_in_procedure.md)<!--r370456394631--> | — |
 | 301 | 2026-08-26 | [`검사 W1` 이 원인을 말하게 한다](completed_301_330/entry_2026-08-26_table_pipe_repeat.md)<!--r510913649613--> | — |

@@ -50,7 +50,7 @@
   },
   "documents/Implementation/Skills/doc_procedure/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "19a69358d23896c2739d92a1e0087319e421d58f0b2e1942431775ce6202ef2d",
-    "skills/doc-work/SKILL.md": "90d6429617680ddd0cf4afb030d9f3f47df355cb8a35660abf4380ee1ccb42d2",
+    "skills/doc-work/SKILL.md": "7ada34b868f8bf87d8af2dcb7f033ab90f0df688b9b798e85c42f878c0ba1d29",
     "skills/doc-verify/SKILL.md": "dafad807ce55b9f257c94f9edf199eba516c5fd75837ffcca58b0bd607ebb183",
     "skills/doc-place/SKILL.md": "79df771dacfd1ad47274b1e0588ad919dfd02d585819c727d5c8f804017b35a3",
     "skills/doc-trace/SKILL.md": "93511c4e68f9ed397a41250da72436721bbdcc288f4d5c098c78209a4b49136a",
@@ -184,7 +184,7 @@
     "scripts/check_docs.py": "8756a94becb86be468d5bbd06e302727f54998c13db5ef8e05e01fbc13460238"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "ed70b6476bf92d8d71faf11f118ba7a9e76e09a4dd343d2cfd88a744401daf86",
+    "skills/": "1a7a336ffa8f6f925ce7259abeb426406f7567cbe7b66c9b01b87a590914ebf2",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "027538e4032e7d5a49c561183f08f6349f300c6a90cd3c3aa5b86c072d70f66d",
     "documents/Analysis/skill_layer_survey.md": "e11779981c0857216c8d0372c492621e6969dd6adbb36c251e51efb081b06f81"
@@ -202,7 +202,7 @@
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/03_documents.md": "c99af87db3566595247c157833873c5bcb96da5b15dcb2a6c7773f6d534ca868",
     "documents/documentation_system/03a_chain.md": "a2576c5deafba28f93e7ed78317a77bed2a0124e3e8d9a1de82a2106e839ab78",
-    "documents/documentation_system/03b_non_chain.md": "c504f525428f7541c4162fbd7748ffef922bccf9c6ef20c3649739f8051f9751",
+    "documents/documentation_system/03b_non_chain.md": "ebd30190c2ad8c2c024c2ebda763c8ffac90cae92fc7ecf2b2c31486326ad687",
     "documents/documentation_system/04_format.md": "865b319e96ab2791c436d6d0a41bd7debcf90dfcb15a8b8ec9d15f973b006ad3"
   }
 }

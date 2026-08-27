@@ -89,6 +89,7 @@ skills/
 | 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](feature_task/phase_03.md)<!--r464957836311--> |
 | 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](feature_task/phase_04.md)<!--r416238182315--> |
 | 2026-08-14 | **`doc-work` §2.7 을 「근거 diff 를 먼저」로** — 「부분 신선」 | [Phase 5](feature_task/phase_05.md)<!--r514755208880--> |
+| 2026-08-27 (2차) | **세 skill 의 규칙 11 을 실물에 맞췄다** — 신설 경위는 «그 문서의 변경이력» | [`Works/requirement_origin_placement`](../../../Works/requirement_origin_placement/walkthrough.md)<!--r871194615260--> |
 | 2026-08-27 | **`doc-work` §2.3 에 「둘째 칸은 목적」 한 줄**(체계 `v8.149`) | [`Works/queue_purpose_column`](../../../Works/queue_purpose_column/walkthrough.md)<!--r197991601473--> |
 | 2026-08-14 | 두 skill 절에 **`check_all` 7단계**(작업공간 축) 등재 | [Phase 6](feature_task/phase_06.md)<!--r955806639440--> |
 

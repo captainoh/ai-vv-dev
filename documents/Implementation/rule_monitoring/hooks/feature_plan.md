@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-15
+updated: 2026-08-27
 status: draft
 tag: t281039382772
 implements: [DD-RM-02]
@@ -191,6 +191,12 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-27** — **`H3` 의 앞 문서화 목록에 `phase` 를 더했다**([Phase 83](feature_task/phase_83.md)<!--r667424333160-->).
+  `Implementation/` 은 계획서가 갱신형이고 **끝나는 것이 Phase** 라 그 Feature 의 앞 문서화는
+  Phase 파일인데, 목록 밖이라 그것을 먼저 쓴 세션이 *«앞 문서화가 하나도 없다»* 로 읽혔다.
+  실측(세션 49 · 턴 2,607 · 고치기 «전» 에 잼): 순서 위반 **18 → 16** · 발화 **149 그대로**.
+  2026-08-06 에 `plan` 하나를 셋으로 넓힌 판정의 **연장**이지 새 판단이 아니다.
 
 - **2026-08-26** — **[Phase 149](feature_task/phase_149.md)<!--r421938241539-->** — 신설 문서에 머리글·구역 계열 넷을 되먹인다(`NEW_DOC_EXTRA`).
   `run_one` 이 이미 계산하고 «버리던» 것이다. 앞 문서화는 조율형 [`sdd_form_checks`](../../../Works/sdd_form_checks/work_plan.md)<!--r555464291927--> 가 갖는다.

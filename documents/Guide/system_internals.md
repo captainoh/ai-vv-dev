@@ -303,7 +303,7 @@ Stop ──▶ session_close_notice.py --mode stop
          ├─ classify() 로 문서/문서 아닌 것 분류
          ├─ H3: 문서 아닌 편집 ≥ 1 → exit 2 로 «관련 문서를 검토하라»
          │      · 어느 문서인지 «지목하지 않는다» (SR-28) — 찾는 절차는 doc-trace 가 갖는다
-         │      · 앞 문서화(plan·syrs·sdd)가 없었으면 SR-33 문구를 함께 낸다
+         │      · 앞 문서화(plan·syrs·sdd·phase)가 없었으면 SR-33 문구를 함께 낸다
          ├─ H7: 세션 전체에서 「폴더 첫 문서」 환기 «개수» ↔ doc-place 호출 «횟수»
          │      남은 것이 있으면 되짚는다          ← 문서만 고친 턴에도 돈다
          └─ H8: Project_Task 를 고쳤나 → 그 저장소 단위 검사를 지금 돌려

@@ -128,6 +128,18 @@ class TestUpfrontDoc(unittest.TestCase):
                 f = r.doc("documents/x.md", "본문\n", type_=t, status="draft")
                 self.assertTrue(H.is_upfront_doc(str(f)))
 
+    def test_phase_counts(self):
+        """🔴 2026-08-27 실발화 오탐 — `Implementation/` 에서 닫히는 단위가 Phase 다.
+
+        그 층은 계획서가 «갱신형» 이라 Phase 파일이 곧 앞 문서화인데(`doc-work` §1.1),
+        목록 밖이라 그것을 먼저 쓴 세션이 «앞 문서화가 하나도 없다» 로 읽혔다.
+        실측(세션 49): 순서 위반 18 → 16 · `H3` 발화 149 그대로 — 한쪽만 줄었다.
+        """
+        with TempRepo() as r:
+            f = r.doc("documents/Implementation/a/feature_task/phase_01.md",
+                      "본문\n", type_="phase", status="draft")
+            self.assertTrue(H.is_upfront_doc(str(f)))
+
     def test_plain_doc_is_not_upfront(self):
         """넓힌 것이 «아무 문서나» 로 새지 않았는가 — 넓힘의 값을 지키는 시험이다."""
         for t in ("guide", "reference", "log", "decision"):

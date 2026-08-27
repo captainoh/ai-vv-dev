@@ -13,7 +13,7 @@
   "documents/Guide/system_internals.md": {
     "hooks/hooks.json": "8d9d1bc57fe18a1267119e6c246ef26b938e86ececd17adc78b990d0893131ed",
     "hooks/doc_check_notice.py": "69165d900c8a0100b102887d70ed1501526797d3f09b085e4ef977b912ca5619",
-    "hooks/session_close_notice.py": "4eab6e5dc806f326e70fce07f528427b11395582735cd464ed5e9ecf8b01563e",
+    "hooks/session_close_notice.py": "9fc64a6201c7e0279d816ddab831608da6b588465de1ef3b668d85a8eb5d2042",
     "hooks/session_handoff_notice.py": "38aa42b8ba1490f72209ac44ea3c2c7f6912d80954880dc081965ef51cc8d33a",
     "scripts/check_all.py": "0b9a5a380965b082928ae3e02ac7e08c6248cf4ba13d751860ac4ecb7677bfef",
     "scripts/check_docs.py": "993115392858c463c65bef106af744c46ea885f530892734ccfa56f17b0306cd",
@@ -84,14 +84,14 @@
   },
   "documents/Implementation/rule_monitoring/hooks/feature_plan.md": {
     "documents/SDD/rule_monitoring/03a_hook_doc.md": "aec2a701099af44b1082ea0d393dfe8ee671cfec8678a36c445267d4f63e0975",
-    "documents/SDD/rule_monitoring/03c_hook_code.md": "c95eb88d870a3d5eac8cfbcd08d76027556847ff0a64b6ceeeacc2e0edfb9bfb",
+    "documents/SDD/rule_monitoring/03c_hook_code.md": "0ed896c869cbe016025c89384c2519a4f15c62746e1f84399c53f22fbef33867",
     "documents/SDD/rule_monitoring/03d_hook_session.md": "5fdbce2acb59e16b4fe2bda8d852415c39e8c9333be21e007ac179acc1b49837"
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
     "documents/SDD/rule_monitoring_design.md": "47d474978946c23042fc3d61b65ad8777c1b9bec706eabe3f69fe36d015a5d0a"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
-    "documents/SDD/rule_monitoring/04_relation.md": "a234eeb3d361eeb76d7f3ba738887a7447e23eb50f883dadbb7ae7d4b16bed98",
+    "documents/SDD/rule_monitoring/04_relation.md": "d0836c98bc167bcd6def8ecd27e151cad1e9258a0bd494b340978fdf3e74ebd1",
     "documents/change_contract.common.yaml": "dba009691f4c02abf47abf90b6f76856befca73c222b417eca5f2b8f70ae6cf6"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
@@ -106,7 +106,7 @@
     "scripts/gen_tags.py": "3777277ceb7a4c6956772467995d21d14241a44cd9c0873d1d9c80b687532e80"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "b9624d6e4f0904cd6c8a8f083ef1ccdff921fb34419c742a11f95a1ea008819e"
+    "tests/": "11d099bd427c01c60f9c81e36e47c4077e8031aa9ef139384e5d79837413142b"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
@@ -151,12 +151,12 @@
     "hooks/hooks.json": "8d9d1bc57fe18a1267119e6c246ef26b938e86ececd17adc78b990d0893131ed"
   },
   "documents/SDD/rule_monitoring/03c_hook_code.md": {
-    "hooks/session_close_notice.py": "4eab6e5dc806f326e70fce07f528427b11395582735cd464ed5e9ecf8b01563e",
+    "hooks/session_close_notice.py": "9fc64a6201c7e0279d816ddab831608da6b588465de1ef3b668d85a8eb5d2042",
     "hooks/hooks.json": "8d9d1bc57fe18a1267119e6c246ef26b938e86ececd17adc78b990d0893131ed"
   },
   "documents/SDD/rule_monitoring/03d_hook_session.md": {
     "hooks/hooks.json": "8d9d1bc57fe18a1267119e6c246ef26b938e86ececd17adc78b990d0893131ed",
-    "hooks/session_close_notice.py": "4eab6e5dc806f326e70fce07f528427b11395582735cd464ed5e9ecf8b01563e",
+    "hooks/session_close_notice.py": "9fc64a6201c7e0279d816ddab831608da6b588465de1ef3b668d85a8eb5d2042",
     "hooks/session_handoff_notice.py": "38aa42b8ba1490f72209ac44ea3c2c7f6912d80954880dc081965ef51cc8d33a"
   },
   "documents/SDD/rule_monitoring/04_relation.md": {
@@ -172,7 +172,7 @@
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7"
   },
   "documents/SDD/rule_monitoring/07_tests.md": {
-    "tests/": "b9624d6e4f0904cd6c8a8f083ef1ccdff921fb34419c742a11f95a1ea008819e"
+    "tests/": "11d099bd427c01c60f9c81e36e47c4077e8031aa9ef139384e5d79837413142b"
   },
   "documents/SDD/rule_monitoring/08_chain.md": {
     "scripts/check_docs.py": "993115392858c463c65bef106af744c46ea885f530892734ccfa56f17b0306cd"

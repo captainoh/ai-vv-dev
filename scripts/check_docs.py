@@ -1820,6 +1820,22 @@ def check_layer_codes(root: Path) -> list[Finding]:
 #    `line`  — 줄 전체를 보고 범위 표기(`D1`~`D6`)를 «펼친다».
 #    🔴 형태를 통일하지 «않는» 것이 싸다 — SDD 는 둘째 칸에 나열하고
 #       Guide 는 범위로 적는다. 문서를 고치는 쪽이 아니라 읽는 쪽을 넓혔다.
+# 🔴 «루트마다 도는» 생성기가 공통으로 부르는 자리다 (Q-125 · 2026-08-27).
+#    종전에는 `gen_tags` 가 자기 안에 사본을 두었고, 나머지 넷은 루트 하나만 봤다.
+#    넷에 각각 사본을 더하면 **다섯 벌**이 되어 «다른 루트 집합» 을 볼 위험이 생긴다.
+#    판정의 정본은 `find_doc_roots` 이고 이 함수는 그것을 «안전하게» 감쌀 뿐이다.
+def doc_roots_or_self(root: Path, docs: str = "documents") -> list[Path]:
+    """`documents/` 를 가진 루트 «전부» — 하나면 그것 하나.
+
+    🔴 못 찾아도 «막지 않는다» — 루트 하나로 돈다([SR-27] 과 같은 선).
+    """
+    try:
+        found = [p for p in find_doc_roots(root, docs) if (p / docs).is_dir()]
+        return sorted(found) or [root]
+    except Exception:
+        return [root]
+
+
 CODE_REGISTRIES = (
     # 🔴 2026-08-14 — §4.6 이 04_format.md 에서 04a_checks.md 로 «파일만» 옮겨졌다(체계 v8.45).
     #    절 번호는 그대로다. 이 경로를 안 고치면 v8.3 이 넣은 「없어도 알린다」가 발화한다.

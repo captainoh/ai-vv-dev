@@ -885,12 +885,14 @@ def _doc_roots(root: Path) -> list[Path]:
        그쪽은 git 이 아는 파일만 보고 `node_modules` 안의 `documents` 를 거른다.
        사본을 두면 두 도구가 «다른 루트 집합» 을 보게 된다.
     🔴 못 불러와도 «막지 않는다» — 종전처럼 루트 하나로 돈다(SR-27 과 같은 선).
+    🔴 **판정도 «안전 처리» 도 베끼지 않는다** (Q-125 · 2026-08-27) —
+       `check_docs.doc_roots_or_self` 로 위임한다. 종전에는 이 함수가 사본이었고,
+       나머지 넷을 고치며 사본이 **다섯 벌**이 될 뻔했다.
     """
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from check_docs import find_doc_roots
-        found = [p for p in find_doc_roots(root, DOCS) if (p / DOCS).is_dir()]
-        return sorted(found) or [root]
+        from check_docs import doc_roots_or_self
+        return doc_roots_or_self(root, DOCS)
     except Exception:
         return [root]
 

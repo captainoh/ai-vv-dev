@@ -124,6 +124,18 @@ def build(root: Path, doc: Path) -> str:
     return "".join(out)
 
 
+# 🔴 «루트마다» 돈다 (Q-125 · 2026-08-27) — 흡수한 하위 저장소의 `documents/` 도 본다.
+#    판정을 **베끼지 않는다** — `check_docs.doc_roots_or_self` 가 정본이다.
+#    사본을 두면 도구마다 «다른 루트 집합» 을 보게 된다.
+def _doc_roots(root: Path) -> list[Path]:
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_docs import doc_roots_or_self
+        return doc_roots_or_self(root, DOCS)
+    except Exception:
+        return [root]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -133,7 +145,8 @@ def main() -> int:
     a = ap.parse_args()
     root = Path(a.root).resolve()
 
-    targets = find_targets(root, a.doc)
+    targets = ([t for r in _doc_roots(root) for t in find_targets(r, None)]
+               if a.doc is None else find_targets(root, a.doc))
     if not targets:
         where = a.doc or f"{DOCS}/**/{LOG_DIR}"
         print(f"[gen_changelog] 대상이 없다: {where} "

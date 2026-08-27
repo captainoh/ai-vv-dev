@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-23
+updated: 2026-08-27
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04,
@@ -55,6 +55,10 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-08-27** — **루트 판정을 공통 자리로 위임했다**(`Q-125` · 312차) — `check_docs.doc_roots_or_self`.
+  자기 사본을 두면 나머지 넷을 고칠 때 **다섯 벌**이 된다.
+  앞 문서화는 [`generators_multi_root`](../../../Works/generators_multi_root/work_plan.md)<!--r223485317569-->.
 
 - **2026-08-26 (297차)** — `GENERATED` 에 **`works_index`** 를 더했다(체계 `v8.148`).
   Phase 를 열지 않았다 — 기능이 아니라 **목록 한 칸**이다.

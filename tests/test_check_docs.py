@@ -716,6 +716,17 @@ class TestCompletedTrace(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertNotIn("D5", self._find(f"- **2026-08-13** 했다 — [근거]({target})"))
 
+    def test_single_file_changelog_is_exempt(self):
+        """🔴 변경이력이 «한 파일» 인 계열도 경위다 (2026-08-28 · 317차).
+
+        폴더형(`/Changelog/`)만 보던 탓에 `SDD/rule_monitoring/CHANGELOG.md` 를
+        가리킨 항목이 «산출물만 링크됐다» 로 잘못 걸렸다.
+        """
+        for target in ("../../SDD/rule_monitoring/CHANGELOG.md",
+                       "../CHANGELOG.md"):
+            with self.subTest(target=target):
+                self.assertNotIn("D5", self._find(f"- **2026-08-28** 했다 — [경위]({target})"))
+
     def test_second_link_rescues(self):
         """링크가 둘이면 «하나라도» 경위면 통과한다 — 오늘 112차를 고친 방식이다."""
         self.assertNotIn("D5", self._find(
@@ -1512,6 +1523,11 @@ class TestEntryFileChecks(unittest.TestCase):
     def test_none_is_allowed(self):
         """🔴 «없음 + 이유» 를 허용한다 — 빈 칸은 «안 적었다» 와 구별되지 않는다."""
         self.assertNotIn("D5", self.codes("| **경위** | 없음 — 그때 폴더를 안 만들었다 |\n"))
+
+    def test_single_file_changelog_row_passes(self):
+        """항목 파일의 「경위」 행도 한 파일형 변경이력을 받는다 (317차)."""
+        self.assertNotIn("D5", self.codes(
+            "| **경위** | [c](../../SDD/rule_monitoring/CHANGELOG.md) |\n"))
 
     def test_product_only_link_fails(self):
         self.assertIn("D5", self.codes("| **경위** | [산출물](../../Reference/x.md) |\n"))

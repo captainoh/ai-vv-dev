@@ -1542,7 +1542,10 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
 #   🔴 «판정» 이 아니라 «대조» 다 — 등재 자체가 「이것은 작업이었다」는 선언이므로,
 #      그 항목이 경위를 못 가리키면 절차가 빠진 것이 거의 확실하다.
 #   🔴 예외 목록이 곧 규칙이 된다. 새 형태가 생기면 오탐이 나므로 한곳에 둔다.
-TRACE_FILES = ("walkthrough.md",) + TASKDOC_NAMES + PLAN_NAMES
+#   🔴 변경이력은 «두 꼴» 이다 — 폴더형(TRACE_DIRS 의 /Changelog/)과 한 파일형(CHANGELOG.md).
+#      폴더형만 보던 탓에 SDD/rule_monitoring/CHANGELOG.md 를 가리킨 항목이
+#      «산출물만 링크됐다» 로 잘못 걸렸다 (2026-08-28 · 317차).
+TRACE_FILES = ("walkthrough.md", "CHANGELOG.md") + TASKDOC_NAMES + PLAN_NAMES
 TRACE_PHASE = re.compile(r"(?:work_task|feature_task)/phase_\d+\.md")
 TRACE_DIRS = ("/Changelog/", "/Decisions/", "/Analysis/")   # 변경이력 · ADR · 조사
 LINK_TARGET = re.compile(r"\]\(([^)]+)\)")

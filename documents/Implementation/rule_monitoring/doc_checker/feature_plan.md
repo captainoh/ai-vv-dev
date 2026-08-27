@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-27
+updated: 2026-08-28
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
@@ -508,7 +508,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 부류 | 무엇 | 판정 |
 |---|---|---|
 | 작업 문서 | `walkthrough`·`Work_Task`·`implementation_plan`·`phase_NN` | 🟢 통과 |
-| 변경이력 로그 | `Changelog/` | 🟢 예외 |
+| 변경이력 로그 | `Changelog/` 폴더 · `CHANGELOG.md` 한 파일 | 🟢 예외 |
 | 결정 기록 | `Decisions/` | 🟢 예외 |
 | 조사 | `Analysis/` | 🟢 예외 — [체계 §3.8.3]<!--r478213905566--> 이 **폴더를 금지**한다 |
 
@@ -603,6 +603,13 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-28 (317차)** — **`검사 D5` 가 「한 파일형 변경이력」을 경위로 안 봤다**([Phase 169](feature_task/phase_169.md)<!--r156355179503-->).
+  **§8.2 의 예외 표가 뿌리다** — 「변경이력 로그」 행에 `Changelog/` **폴더만** 적혀 있어
+  코드가 그대로 좁게 났다. 체계 §4.6 은 예외를 「변경이력」이라고만 정하는데,
+  이 저장소에는 **한 파일형이 다섯** 있다(`documentation_system`·`Project_Task`·
+  `SDD/rule_monitoring`·`SDD/typed_manifest`·`SyRS`).
+  🔴 **규격이 아니라 앞 문서화가 좁았다** — 판을 올리지 않았다. 시험 둘을 더했다.
 
 - **2026-08-26 (300차)** — **`검사 D30`** — 구간 색인의 「항목 수」를 실물과 대조한다([Phase 168](feature_task/phase_168.md)<!--r263763453850-->).
   **생성기로 안 만들었다** — 그 칸에 `30 — 찼다` 처럼 사람이 쓴 주석이 섞여 있고 파생값이 아니다.

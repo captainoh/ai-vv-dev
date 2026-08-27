@@ -17,7 +17,7 @@
     "hooks/session_handoff_notice.py": "38aa42b8ba1490f72209ac44ea3c2c7f6912d80954880dc081965ef51cc8d33a",
     "scripts/check_all.py": "0b9a5a380965b082928ae3e02ac7e08c6248cf4ba13d751860ac4ecb7677bfef",
     "scripts/check_docs.py": "993115392858c463c65bef106af744c46ea885f530892734ccfa56f17b0306cd",
-    "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
+    "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
     "scripts/check_doc_staleness.py": "6946b9737ad401a5b5905212901ca187c7a500a97680e4308d03d5d9c6cfda48",
     "scripts/check_answer.py": "83c70abd2aa43dac6ecfa8486fa02adbcec704b82727491c090672fa59eb8758",
     "scripts/gen_tags.py": "3777277ceb7a4c6956772467995d21d14241a44cd9c0873d1d9c80b687532e80",
@@ -91,8 +91,8 @@
     "documents/SDD/rule_monitoring_design.md": "47d474978946c23042fc3d61b65ad8777c1b9bec706eabe3f69fe36d015a5d0a"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
-    "documents/SDD/rule_monitoring/04_relation.md": "eb3b979cbe0ca2cb2f585ebfb422204f07d6fa564438ddb7c3792f1419b55e76",
-    "documents/change_contract.common.yaml": "c6d88dffd39a83981df7795177c4d74820066e33de9e1ca844ebe2d022a719b8"
+    "documents/SDD/rule_monitoring/04_relation.md": "a234eeb3d361eeb76d7f3ba738887a7447e23eb50f883dadbb7ae7d4b16bed98",
+    "documents/change_contract.common.yaml": "dba009691f4c02abf47abf90b6f76856befca73c222b417eca5f2b8f70ae6cf6"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
     "documents/SDD/rule_monitoring_design.md": "47d474978946c23042fc3d61b65ad8777c1b9bec706eabe3f69fe36d015a5d0a"
@@ -106,11 +106,11 @@
     "scripts/gen_tags.py": "3777277ceb7a4c6956772467995d21d14241a44cd9c0873d1d9c80b687532e80"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "7c5032a1383a9325417d5ba69d474b809e889ccff86b6dbf97aeff644f92a5ee"
+    "tests/": "b9624d6e4f0904cd6c8a8f083ef1ccdff921fb34419c742a11f95a1ea008819e"
   },
   "documents/Reference/change_contract_internals.md": {
-    "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
-    "documents/change_contract.common.yaml": "c6d88dffd39a83981df7795177c4d74820066e33de9e1ca844ebe2d022a719b8",
+    "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
+    "documents/change_contract.common.yaml": "dba009691f4c02abf47abf90b6f76856befca73c222b417eca5f2b8f70ae6cf6",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
   "documents/Reference/claude_memory_system.md": {
@@ -160,9 +160,9 @@
     "hooks/session_handoff_notice.py": "38aa42b8ba1490f72209ac44ea3c2c7f6912d80954880dc081965ef51cc8d33a"
   },
   "documents/SDD/rule_monitoring/04_relation.md": {
-    "scripts/check_change_contract.py": "dafc28392f6e2dd7233c3b687a4673cd17416b0b7526e90846af1a799a55788a",
+    "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
     "scripts/check_doc_staleness.py": "6946b9737ad401a5b5905212901ca187c7a500a97680e4308d03d5d9c6cfda48",
-    "documents/change_contract.common.yaml": "c6d88dffd39a83981df7795177c4d74820066e33de9e1ca844ebe2d022a719b8"
+    "documents/change_contract.common.yaml": "dba009691f4c02abf47abf90b6f76856befca73c222b417eca5f2b8f70ae6cf6"
   },
   "documents/SDD/rule_monitoring/05_thresholds.md": {
     "scripts/check_docs.py": "993115392858c463c65bef106af744c46ea885f530892734ccfa56f17b0306cd"
@@ -172,7 +172,7 @@
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7"
   },
   "documents/SDD/rule_monitoring/07_tests.md": {
-    "tests/": "7c5032a1383a9325417d5ba69d474b809e889ccff86b6dbf97aeff644f92a5ee"
+    "tests/": "b9624d6e4f0904cd6c8a8f083ef1ccdff921fb34419c742a11f95a1ea008819e"
   },
   "documents/SDD/rule_monitoring/08_chain.md": {
     "scripts/check_docs.py": "993115392858c463c65bef106af744c46ea885f530892734ccfa56f17b0306cd"

@@ -49,7 +49,8 @@ except ImportError:  # pragma: no cover
     print("PyYAML 이 필요합니다: pip install pyyaml", file=sys.stderr)
     raise SystemExit(2)
 
-ENGINE_VERSION = "0.2.0"          # 0.2.0 — 공유 배포 + 공통/고유 2층 병합
+ENGINE_VERSION = "0.3.0"          # 0.3.0 — when.removed_re (사라진 것을 «집합 차이» 로 본다)
+#                                   0.2.0 — 공유 배포 + 공통/고유 2층 병합
 DEFAULT_CONTRACT = "documents/change_contract.yaml"
 
 # 공통 규칙은 «엔진 위치» 에서 유도한다 — 절대경로를 적지 않는다(SyRS SR-10·SR-14).
@@ -121,6 +122,34 @@ def changed_text(root: Path, path: str, base: str | None) -> str:
     return "\n".join(out)
 
 
+def removed_captures(root: Path, path: str, base: str | None,
+                     pats: list[re.Pattern]) -> set[str]:
+    """그 파일에서 **정말 «사라진»** 것들을 돌려준다 — 삭제 쪽에만 있는 캡처.
+
+    ⚠ `content_re` 로는 이것을 표현할 수 없다. git 은 «수정» 을 **「삭제 + 추가」** 로 적으므로
+      같은 행이 `-` 와 `+` 양쪽에 다 나온다. 정규식은 그 대응을 볼 수 없어
+      「닫았다」와 「내용만 고쳤다」가 구분되지 않는다.
+      그래서 **집합 차이**(minus - plus)로 판정한다 (2026-08-27 · Phase 88).
+
+    🔴 `changed_text()` 를 쓰지 «않는다» — 그쪽은 `+`/`-` 부호를 떼어 버린다.
+    """
+    rng = [f"{base}...HEAD"] if base else ["HEAD"]
+    diff = _git(root, "diff", "-U0", *rng, "--", path)
+    if not diff:                       # 새 파일 = 아무것도 사라지지 않았다
+        return set()
+    minus: set[str] = set()
+    plus: set[str] = set()
+    for ln in diff.splitlines():
+        if ln[:1] not in "+-" or ln.startswith(("+++", "---")):
+            continue
+        side = minus if ln[0] == "-" else plus
+        for p in pats:
+            for m in p.finditer(ln[1:]):
+                # 캡처가 있으면 그것이 «같은 것인가» 의 열쇠다. 없으면 매치 전체를 쓴다.
+                side.add(m.group(1) if m.groups() else m.group(0))
+    return minus - plus
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 규칙 판정
 # ─────────────────────────────────────────────────────────────────────────────
@@ -171,6 +200,14 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
             #    행 형태를 정규식으로 좁히면 15(38%)이고, 그 15가 곧 «예정을 닫은 커밋» 이다.
             #    기존 `content` 는 손대지 않는다 — 키를 «더한다».
             content_re = [re.compile(p, re.M) for p in (when.get("content_re") or [])]
+            # 🔴 `removed_re` 를 더했다 (2026-08-27 · Phase 88). `content_re` 는 «바뀐 줄» 을
+            #    부호 없이 보므로 「지워졌다」와 「고쳤다」를 못 가른다 — git 이 수정을
+            #    「삭제 + 추가」로 적기 때문이다. 실측(30커밋 · «한 커밋» 단위):
+            #    표기를 맞춘 정규식 25(83%) · 집합 차이 19(63%) — 차이 6건이 「내용만 고침」이다.
+            removed_re = [re.compile(p) for p in (when.get("removed_re") or [])]
+            if removed_re and not any(
+                    removed_captures(root, f, base, removed_re) for f in trig):
+                continue
             if symbols or content or content_re:
                 # 그 파일의 **바뀐 부분**에 단서가 있어야 한다 — 무관한 수정에 매번 뜨면 아무도 안 본다
                 blob = "\n".join(changed_text(root, f, base) for f in trig)

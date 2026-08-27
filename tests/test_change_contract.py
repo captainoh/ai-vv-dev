@@ -485,5 +485,70 @@ class PhaseToFeaturePlan(unittest.TestCase):
                              "함께 고쳤는데도 지적이 남았다")
 
 
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «사라진 것» 을 diff 로 판정한다")
+class QueueItemClosed(unittest.TestCase):
+    """`when.removed_re` — 「닫았다」와 「고쳤다」를 가른다 (Phase 88).
+
+    🔴 **둘째 시험이 이 기능의 존재 이유다.** 같은 것을 `content_re` 로 쓰면
+       30커밋 중 30(100%)이 걸린다 — git 이 «수정» 을 「삭제 + 추가」로 적어
+       같은 행이 양쪽에 다 나오기 때문이다. 그러면 규칙이 노이즈가 되어 죽는다.
+
+    🔴 이 규칙은 실제로 **하루 동안 죽어 있었다** — 2026-08-26 닻 승계 개편이
+       첫 칸을 숫자에서 `[Q-n]` 으로 바꿨고, 커밋 40개 전수에서 0회 발화했다.
+       그래서 이 시험들은 «표기» 를 실제 형태 그대로 쓴다.
+    """
+
+    RULE = "queue-item-closed"
+    PATH = "documents/Project_Task.md"
+
+    HEAD = """# 대기열
+
+## 2. 예정
+
+| 목적 | 차단 요소 |
+|---|---|
+"""
+    ROW7 = "| [Q-7]<!--t111111111111--> | **첫째를 한다** | 없다 |\n"
+    ROW8 = "| [Q-8]<!--t222222222222--> | **둘째를 한다** | 없다 |\n"
+    ROW9 = "| [Q-9]<!--t333333333333--> | **셋째를 한다** | 없다 |\n"
+
+    def _seed(self, r: "_Repo") -> None:
+        r.write(self.PATH, self.HEAD + self.ROW7 + self.ROW8)
+        r.commit()
+
+    def test_row_removed_fires(self):
+        """항목을 닫으면(행이 사라지면) 깨어난다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.PATH, self.HEAD + self.ROW8)
+            self.assertIn(self.RULE, r.fired(), "Q-7 을 지웠는데 깨어나지 않았다")
+
+    def test_row_edited_is_silent(self):
+        """🔴 판정선 — 같은 행의 «내용만» 고치면 침묵한다.
+
+        diff 에는 그 행이 `-` 와 `+` 양쪽에 나온다. 정규식이라면 여기서 걸린다.
+        """
+        with _Repo() as r:
+            self._seed(r)
+            edited = "| [Q-7]<!--t111111111111--> | **첫째를 «다르게» 한다** | 없다 |\n"
+            r.write(self.PATH, self.HEAD + edited + self.ROW8)
+            self.assertNotIn(self.RULE, r.fired(),
+                             "내용만 고쳤는데 깨어났다 — 「닫았다」와 구분되지 않는다")
+
+    def test_row_added_is_silent(self):
+        """새 항목을 «더하기만» 하면 침묵한다 — 닫은 것이 없다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.PATH, self.HEAD + self.ROW7 + self.ROW8 + self.ROW9)
+            self.assertNotIn(self.RULE, r.fired(), "더하기만 했는데 깨어났다")
+
+    def test_close_one_add_another_fires(self):
+        """하나를 닫으며 다른 하나를 더해도 «닫힌 쪽» 이 잡힌다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.PATH, self.HEAD + self.ROW8 + self.ROW9)
+            self.assertIn(self.RULE, r.fired(), "Q-7 이 사라졌는데 깨어나지 않았다")
+
+
 if __name__ == "__main__":
     unittest.main()

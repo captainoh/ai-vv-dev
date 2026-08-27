@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import io
 import unittest
+from unittest import mock
 
 from helpers import TempRepo, codes
 
@@ -596,7 +597,17 @@ class TestAmbiguousWidth(Base):
 
 
 class TestCodeRegistry(unittest.TestCase):
-    """`D3` 검사 코드 전수 목록 — 「목록이 낡는 것」을 잡는다(`SR-35` 가 비워 둔 자리)."""
+    """`D3` 검사 코드 전수 목록 — 「목록이 낡는 것」을 잡는다(`SR-35` 가 비워 둔 자리).
+
+    🔴 **정본을 주입한다** (Q-141 · 2026-08-27) — 전수의 정본이 «소스» 로 바뀌었는데
+       `TempRepo` 에는 `scripts/` 가 없다. 주입하지 않으면 검사가 «판정을 건너뛰어»
+       시험이 아무것도 재지 않은 채 통과한다(거짓 통과).
+    """
+
+    def setUp(self) -> None:
+        self._patch = mock.patch.object(C, "source_codes", lambda root: set(C.CODE_ORDER))
+        self._patch.start()
+        self.addCleanup(self._patch.stop)
 
     def _write(self, root, rel: str, codes) -> None:
         rows = "\n".join(f"| **{c}** 설명 | 왜 | 어떻게 |" for c in codes)
@@ -606,7 +617,7 @@ class TestCodeRegistry(unittest.TestCase):
 
     def test_all_registered_is_clean(self):
         with TempRepo() as r:
-            for rel, _ in C.CODE_REGISTRIES:
+            for rel, _, _mode in C.CODE_REGISTRIES:
                 self._write(r.root, rel, C.CODE_ORDER)
             self.assertEqual(codes(C.check_code_registry(r.root)), [])
 
@@ -615,7 +626,7 @@ class TestCodeRegistry(unittest.TestCase):
         세 목록이 **22·21·20** 으로 갈렸다. 계획서가 *"되풀이하지 않는다"* 고
         적어 둔 자리에서 났다."""
         with TempRepo() as r:
-            for rel, _ in C.CODE_REGISTRIES:
+            for rel, _, _mode in C.CODE_REGISTRIES:
                 self._write(r.root, rel, C.CODE_ORDER)
             self._write(r.root, C.CODE_REGISTRIES[1][0], [c for c in C.CODE_ORDER if c != "W9"])
             found = C.check_code_registry(r.root)
@@ -626,7 +637,7 @@ class TestCodeRegistry(unittest.TestCase):
         """`| **E1·E2·E3** |` 처럼 묶인 칸도 셋 다 등재로 센다 — `doc-work` 가 그렇게 쓴다."""
         with TempRepo() as r:
             rest = [c for c in C.CODE_ORDER if c not in ("E1", "E2", "E3")]
-            for rel, _ in C.CODE_REGISTRIES:
+            for rel, _, _mode in C.CODE_REGISTRIES:
                 f = r.root / rel
                 f.parent.mkdir(parents=True, exist_ok=True)
                 rows = "\n".join(f"| **{c}** | 왜 | 어떻게 |" for c in rest)
@@ -640,14 +651,32 @@ class TestCodeRegistry(unittest.TestCase):
             self.assertEqual(codes(C.check_code_registry(r.root)), [])
 
     def test_body_mention_is_not_registration(self):
-        """본문에 코드가 나오는 것은 등재가 아니다 — 표의 «첫 칸» 만 본다."""
+        """본문에 코드가 나오는 것은 등재가 아니다 — `cell1` 은 표의 «첫 칸» 만 본다.
+
+        🔴 `line` 자리는 세지 «않는다» (Q-141) — 그 모드는 줄 전체를 보므로 본문
+           언급을 가릴 수 «없다». 범위 표기를 읽으려고 일부러 치른 값이며,
+           아래 시험이 그 한계를 못 박는다.
+        """
+        cell1 = [rel for rel, _lab, mode in C.CODE_REGISTRIES if mode == "cell1"]
         with TempRepo() as r:
-            for rel, _ in C.CODE_REGISTRIES:
+            for rel in cell1:
                 self._write(r.root, rel, [c for c in C.CODE_ORDER if c != "W9"])
                 (r.root / rel).write_text(
                     (r.root / rel).read_text(encoding="utf-8") + "\n본문에서 W9 를 언급한다.\n",
                     encoding="utf-8")
-            self.assertEqual(len(C.check_code_registry(r.root)), len(C.CODE_REGISTRIES))
+            self.assertEqual(len(C.check_code_registry(r.root)), len(cell1))
+
+    def test_line_mode_cannot_tell_body_from_table(self):
+        """알려진 한계 — `line` 모드는 본문 언급도 등재로 센다."""
+        line_mode = [rel for rel, _lab, mode in C.CODE_REGISTRIES if mode == "line"]
+        self.assertTrue(line_mode, "`line` 자리가 하나는 있어야 이 시험이 성립한다")
+        with TempRepo() as r:
+            for rel in line_mode:
+                self._write(r.root, rel, [c for c in C.CODE_ORDER if c != "W9"])
+                (r.root / rel).write_text(
+                    (r.root / rel).read_text(encoding="utf-8") + "\n본문에서 W9 를 언급한다.\n",
+                    encoding="utf-8")
+            self.assertEqual(codes(C.check_code_registry(r.root)), [])
 
 
 class TestCompletedTrace(unittest.TestCase):

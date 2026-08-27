@@ -51,6 +51,7 @@ tag: t489237488650
 | `changelog_generator_generalize` | [변경이력 색인 생성기 일반화](changelog_generator_generalize/walkthrough.md)<!--r697885119610--> | 2026-08-08 |
 | `changelog_placement` | [변경이력을 문서 «끝» 으로 옮긴다](changelog_placement/walkthrough.md)<!--r286384347641--> | 2026-08-02 |
 | `check_code_layer_map` | [검사 코드의 계열 지도](check_code_layer_map/walkthrough.md)<!--r289662971448--> | 2026-08-26 |
+| `check_code_registry_source` | [`검사 D3` 의 정본을 소스로](check_code_registry_source/walkthrough.md)<!--r796292089324--> | 2026-08-27 |
 | `check_desc_from_code` | [검사 설명을 코드에서 다시 쓴다](check_desc_from_code/walkthrough.md)<!--r921902869894--> | 2026-08-21 |
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |

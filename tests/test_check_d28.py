@@ -126,7 +126,9 @@ def test_계열_지도는_상수를_가져다_쓴다() -> None:
 
 
 def test_지도에_구멍이_나면_스스로_운다(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setattr(C, "CODE_ORDER", list(C.CODE_ORDER) + ["D99"])
+    # 🔴 기준이 «소스» 로 바뀌었다 (Q-141 · 2026-08-27) — `CODE_ORDER` 를 건드려도
+    #    이 검사는 더 이상 그것을 보지 않는다. 정본을 주입해야 시험이 산다.
+    monkeypatch.setattr(C, "source_codes", lambda root: set(C.CODE_ORDER) | {"D99"})
     fs = C.check_layer_codes(tmp_path)
     assert [f.code for f in fs] == ["D28"]
     assert "D99" in fs[0].message

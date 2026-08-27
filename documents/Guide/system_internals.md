@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-23
+updated: 2026-08-27
 status: reviewed
 tag: t471284716543
 source:
@@ -186,8 +186,11 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 
 ### 3.4 검사 코드 — 등급과 판정 단위
 
-**전수 목록은 세 곳이 갖고 `검사 D3` 가 그 셋을 대조한다** —
-[체계 §4.6]<!--r111260224460--> · [`doc-verify`](../../skills/doc-verify/SKILL.md) §3 · [`doc-work`](../../skills/doc-work/SKILL.md) §4.
+**전수의 정본은 «소스» 다**(체계 `v8.150`) — `Finding("코드"` 가 실제로 나오는 자리를 훑고,
+`검사 D3` 가 그것을 **등재처 전부**와 대조한다.
+[체계 §4.6]<!--r111260224460--> · [`doc-verify`](../../skills/doc-verify/SKILL.md) §3 · [`doc-work`](../../skills/doc-work/SKILL.md) §4 ·
+**아래 코드 표** · 코드 안 목록(`CODE_ORDER`·`CODE_DESC`).
+**개수를 여기 적지 않는다** — 자리는 `CODE_REGISTRIES` 와 `_inline_registries()` 가 갖는다.
 
 | 등급 | 코드 | 뜻 |
 |---|---|---|

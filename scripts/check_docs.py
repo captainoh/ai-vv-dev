@@ -1770,7 +1770,9 @@ def check_layer_codes(root: Path) -> list[Finding]:
     """
     types = _code_types()
     out: list[Finding] = []
-    hole = [c for c in CODE_ORDER if c not in types]
+    # 🔴 기준이 «소스» 다 (Q-141) — CODE_ORDER 를 기준으로 삼으면 그 목록이
+    #    빈 새 코드는 이 검사에게도 존재하지 않는다(`D3` 와 같은 사각지대였다).
+    hole = sorted(source_codes(root) - set(types), key=lambda c: (c[0], int(c[1:])))
     if hole:
         out.append(Finding("D28", "scripts/check_docs.py", 0,
                            f"계열 지도에 없는 코드 {len(hole)}종: {' · '.join(hole)}",
@@ -1813,13 +1815,71 @@ def check_layer_codes(root: Path) -> list[Finding]:
     return out
 
 
+# 🔴 셋째 값은 «추출 방식» 이다 (Q-141 · 2026-08-27).
+#    `cell1` — 표의 첫 칸만 본다. 본문에 코드가 나오는 것은 등재가 아니다.
+#    `line`  — 줄 전체를 보고 범위 표기(`D1`~`D6`)를 «펼친다».
+#    🔴 형태를 통일하지 «않는» 것이 싸다 — SDD 는 둘째 칸에 나열하고
+#       Guide 는 범위로 적는다. 문서를 고치는 쪽이 아니라 읽는 쪽을 넓혔다.
 CODE_REGISTRIES = (
     # 🔴 2026-08-14 — §4.6 이 04_format.md 에서 04a_checks.md 로 «파일만» 옮겨졌다(체계 v8.45).
     #    절 번호는 그대로다. 이 경로를 안 고치면 v8.3 이 넣은 「없어도 알린다」가 발화한다.
-    ("documents/documentation_system/04a_checks.md", "체계 §4.6"),
-    ("skills/doc-verify/SKILL.md", "doc-verify §3"),
-    ("skills/doc-work/SKILL.md", "doc-work §3"),
+    ("documents/documentation_system/04a_checks.md", "체계 §4.6", "cell1"),
+    ("skills/doc-verify/SKILL.md", "doc-verify §3", "cell1"),
+    ("skills/doc-work/SKILL.md", "doc-work §3", "cell1"),
+    # 🔴 SDD §2.3 은 «등재처가 아니다» (2026-08-27 착수 실측) — 그 표의 「문서 단위」
+    #    행은 코드를 나열하지 않고 «서식 · 링크 · 가독성» 처럼 낱말로 묶어 적는다.
+    #    전수로 대조하면 13종이 «항상» 빠진 것으로 남는 원리적 오탐이다.
+    #    그 문서가 지는 몫은 «계열 배정» 이고 그 완전성은 `D28` 이 본다.
+    ("documents/Guide/system_internals.md", "Guide 코드 표", "line"),
 )
+
+# 🔴 «소스» 가 전수의 정본이다 (Q-141 · 2026-08-27 · 298차의 실사고).
+#    종전에는 `CODE_ORDER` 가 정본이었고, 그러면 «그 목록에 없는 코드» 는
+#    이 검사에게 존재하지 «않는다» — E4 를 두 자리에만 넣었을 때 여섯 자리가
+#    빈 채로 조용했고, `CODE_ORDER` 에 넣자마자 기존 시험 여섯이 KeyError 로 잡았다.
+#    실측(2026-08-27): scripts/ 에서 뽑은 59종이 CODE_ORDER 와 «완전히 일치» 했고
+#    tests/ 에만 있는 코드는 0, `Finding(` 호출 104개가 «전부» 리터럴이었다.
+#    🔴 tests/ 는 보지 않는다 — 시험이 나중에 가짜 코드를 픽스처로 쓸 수 있다.
+FINDING_CALL = re.compile(r'Finding\(\s*"([EFWLDR]\d+)"')
+CODE_SPAN = re.compile(r"([EFWLDR])(\d+)\s*~\s*[EFWLDR]?(\d+)")
+
+
+def source_codes(root: Path) -> set[str]:
+    """검사기 소스가 «실제로 내는» 코드 — 전수의 정본이다."""
+    out: set[str] = set()
+    d = root / "scripts"
+    if not d.is_dir():
+        return out
+    for f in sorted(d.glob("*.py")):
+        try:
+            out |= set(FINDING_CALL.findall(f.read_text(encoding="utf-8", errors="replace")))
+        except OSError:
+            continue
+    return out
+
+
+def _inline_registries() -> tuple:
+    """코드 «안» 의 등재처 — 파일을 파싱하지 않고 값을 그대로 읽는다.
+
+    🔴 `_code_types()` 는 여기 «없다» — 그 자리는 `D28` 이 본다(축이 갈린다).
+    """
+    return (("CODE_ORDER", set(CODE_ORDER)),
+            ("CODE_DESC", set(CODE_DESC)))
+
+
+def _codes_in_line(line: str, universe: set[str]) -> set[str]:
+    """줄 하나에서 코드를 거둔다 — 범위 표기를 «펼친다».
+
+    🔴 펼친 것은 `universe`(소스가 내는 코드)로 «거른다» — `D1`~`D6` 에서
+       실재하지 않는 번호를 만들어 내면 그 자리가 영영 「빠졌다」로 남는다.
+    """
+    t = line.replace("`", "")
+    got = set(CELL_CODE.findall(t))
+    for pre, lo, hi in CODE_SPAN.findall(t):
+        a, b = int(lo), int(hi)
+        if a <= b:
+            got |= {f"{pre}{n}" for n in range(a, b + 1)} & universe
+    return got
 # 🔴 `\d+` 다 — 2026-08-07 에 W10 이 생기며 «두 자리» 가 처음 나왔다.
 #    `\d` 였다면 표의 「W10」을 「W1」로 읽어, 등재해 두고도 «빠졌다» 고 보고한다.
 CELL_CODE = re.compile(r"[EFWLDR]\d+")
@@ -2875,8 +2935,22 @@ def check_code_registry(root: Path) -> list[Finding]:
     🔴 표의 «첫 칸» 만 본다. 본문에 코드가 나오는 것은 등재가 아니다.
        거짓 «음성» 은 나올 수 있어도 거짓 «양성» 은 드문 방향으로 잡았다.
     """
+    codes = source_codes(root)
     out: list[Finding] = []
-    for rel, label in CODE_REGISTRIES:
+    if not codes:                       # 소스를 못 읽으면 판정하지 않는다
+        return out
+    order = [c for c in CODE_ORDER if c in codes] + sorted(codes - set(CODE_ORDER))
+
+    # 🔴 코드 «안» 의 등재처가 먼저다 — 여기가 비면 종전 정본이 통째로 빈다.
+    for name, have in _inline_registries():
+        gap = [c for c in order if c not in have]
+        if gap:
+            out.append(Finding("D3", "scripts/check_docs.py", 0,
+                               f"{name} 에 없는 검사 코드 {len(gap)}종: {' · '.join(gap)}",
+                               "검사를 신설하면 «등재처 전부» 에 넣는다 — 자리는 "
+                               "`CODE_REGISTRIES` 와 `_inline_registries()` 가 갖는다"))
+
+    for rel, label, mode in CODE_REGISTRIES:
         f = root / rel
         if not f.is_file():
             # 🔴 «없음» 에는 두 가지가 섞여 있다 (2026-08-05).
@@ -2895,14 +2969,18 @@ def check_code_registry(root: Path) -> list[Finding]:
             continue
         found: set[str] = set()
         for line in lines:
-            if not line.lstrip().startswith("|") or line.count("|") < 2:
-                continue
-            found |= set(CELL_CODE.findall(line.split("|")[1]))
-        missing = [c for c in CODE_ORDER if c not in found]
+            if mode == "cell1":
+                if not line.lstrip().startswith("|") or line.count("|") < 2:
+                    continue
+                found |= set(CELL_CODE.findall(line.split("|")[1]))
+            else:
+                found |= _codes_in_line(line, codes)
+        missing = [c for c in order if c not in found]
         if missing:
             out.append(Finding("D3", rel, 0,
                                f"{label} 에 없는 검사 코드 {len(missing)}종: {' · '.join(missing)}",
-                               "검사를 신설하면 «세 목록 모두» 에 등재한다"))
+                               "검사를 신설하면 «등재처 전부» 에 넣는다 — 자리는 "
+                               "`CODE_REGISTRIES` 와 `_inline_registries()` 가 갖는다"))
     return out
 
 

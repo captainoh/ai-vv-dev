@@ -144,6 +144,17 @@ def sections(text: str) -> dict[str, tuple[int, int]]:
     return out
 
 
+#: `S1` — 버린 대안은 이 낱말들 없이 적히지 않는다 (Q-145 · 2026-08-27).
+#: 🔴 **좁게 잡는다** — 넓으면 「후보 밖」이 안 떠 후보가 없는 것과 같아진다.
+#:    실측(2026-08-27): `S1` 이 범주 표를 짚은 회차가 있었고, 후보가 없어 표시하지 못했다.
+ALT_WORD = re.compile(r"대안|버린|기각|고려한|택하지|채택|물리치|갈래")
+
+#: `Y1` — 요구에 «설계» 가 들어온 자리. 수단을 말하는 낱말로 좁힌다.
+#: 🔴 **판정 자체는 사람이 한다** — 이것은 «그럴 만한 자리» 를 고르는 그물일 뿐이다.
+MEANS_WORD = re.compile(r"junction|copy|merge-block|스크립트|정규식|파일로|경로로|"
+                        r"방식은|로 구현|를 써서|알고리즘|자료구조")
+
+
 def candidates(text: str, layer: str) -> dict[str, list[int]]:
     """항목별 후보 줄. 🔴 후보 규칙이 없는 항목은 키를 두지 않는다."""
     lines = live_lines(text)
@@ -165,11 +176,20 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
 
     if layer == "SyRS":
         # 🔴 표 행 «전부» 가 아니라 «셋 중 아무것도 아닌 칸» 이다 (체계 §3.3.2).
+        # 🔴 `Y1` — 요구에 «설계» 가 들어온 자리 (Q-145 · 2026-08-27).
+        #    수단을 말하는 낱말이 있는 줄로 좁힌다. 요구 표 «전부» 를 후보로 두면
+        #    어디를 짚어도 후보 안이 되어 후보가 없는 것과 같다.
+        c["Y1"] = [i for i, l in lines if MEANS_WORD.search(l)]
         c["Y2"] = [i for i, l in lines if _y2_bad(l)]
         c["Y3"] = _y3_pairs(lines)
         c["Y4"] = sec_lines("미작성")
         c["Y5"] = [i for i, l in lines if "충족" in "".join(
             t for t, (a, b) in secs.items() if a <= i <= b) and any(ch.isdigit() for ch in l)]
+    if layer == "SDD":
+        # 🔴 «절 전체» 가 아니라 「대안」 낱말이 실제로 있는 줄이다 (Q-145).
+        #    버린 대안은 표로 적히든 문장으로 적히든 그 낱말을 쓴다.
+        c["S1"] = [i for i, l in lines if ALT_WORD.search(l)]
+
     if layer == "OCD":
         # 🔴 절 «전체» 가 아니라 «넷이 아닌 줄» 이다 (체계 §3.2.1 · 2026-08-25).
         #    종전에는 229줄이라 어디를 짚어도 되었고 좌표 일치가 0.25 였다.

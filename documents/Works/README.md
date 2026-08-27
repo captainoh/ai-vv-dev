@@ -60,6 +60,7 @@ tag: t489237488650
 | `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |
 | `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |
 | `completed_split_checks` | [완료 구역 «분리 방식» 검사](completed_split_checks/walkthrough.md)<!--r418238854699--> | 2026-08-16 |
+| `concurrent_session_policy` | [한 저장공간에 두 세션을 열지 않는다](concurrent_session_policy/walkthrough.md)<!--r202392253499--> | 2026-08-27 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `declaration_still_true` | [낡은 선언 넷을 실물에 맞춘다](declaration_still_true/walkthrough.md)<!--r569333214792--> | 2026-08-24 |

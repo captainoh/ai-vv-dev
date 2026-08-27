@@ -30,7 +30,7 @@
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
-    "profiles/workspace/CLAUDE.template.md": "c6d1d64e69e409243068ecf501c52d80edcf3df247c4bc979a2c15e8187352b6"
+    "profiles/workspace/CLAUDE.template.md": "c0a6f952e9080a65aa42d7aa52432350a11990cf6ed814d87daf8894c8f32684"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
@@ -83,7 +83,7 @@
     "documents/SDD/rule_monitoring/06_helper.md": "ccba98c7e9d6fdfbb36402f155197af50e7bee874992f3e7e93672f1e75d0cd8"
   },
   "documents/Implementation/rule_monitoring/hooks/feature_plan.md": {
-    "documents/SDD/rule_monitoring/03a_hook_doc.md": "0bf7e293ea22d2bac82e0dbe75357ea47f6d06d20439655f8e7263924fa5fcbe",
+    "documents/SDD/rule_monitoring/03a_hook_doc.md": "94e37c283b87bb322ac4ba3bab89ddcaf4da6315161bf1277a3aca7b5e55c3bd",
     "documents/SDD/rule_monitoring/03c_hook_code.md": "c95eb88d870a3d5eac8cfbcd08d76027556847ff0a64b6ceeeacc2e0edfb9bfb",
     "documents/SDD/rule_monitoring/03d_hook_session.md": "5fdbce2acb59e16b4fe2bda8d852415c39e8c9333be21e007ac179acc1b49837"
   },
@@ -99,7 +99,7 @@
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/rule_monitoring/01_categories.md": "b5024d34971185f27dc10e292b8f2b8c3f8fe66df63c53aefb0d322c781588d4",
-    "documents/SDD/rule_monitoring/03a_hook_doc.md": "0bf7e293ea22d2bac82e0dbe75357ea47f6d06d20439655f8e7263924fa5fcbe"
+    "documents/SDD/rule_monitoring/03a_hook_doc.md": "94e37c283b87bb322ac4ba3bab89ddcaf4da6315161bf1277a3aca7b5e55c3bd"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
     "documents/SDD/tag_tool_design.md": "4f026d5729e819219e484dca9431a06edd7bfb3ad4ed5f0635ceccf9a0856ee8",
@@ -118,7 +118,7 @@
     "documents/Analysis/shared_asset_isolation.md": "73b9c473f2fb737e5693c955efba38ed6ebe6d641afb892beb7a057bd6dcd37e"
   },
   "documents/Reference/claude_session_context.md": {
-    "profiles/workspace/CLAUDE.template.md": "c6d1d64e69e409243068ecf501c52d80edcf3df247c4bc979a2c15e8187352b6",
+    "profiles/workspace/CLAUDE.template.md": "c0a6f952e9080a65aa42d7aa52432350a11990cf6ed814d87daf8894c8f32684",
     "directives/common.md": "a0d4da761a1924186aecfa60726a617554db2be8681a5b035694a69f22bc38a3",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },

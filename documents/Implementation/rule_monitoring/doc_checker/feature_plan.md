@@ -637,6 +637,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   뒷줄을 잃고 있었고(`fm_list` 를 안 쓰고 있었다), `_section_ids` 는 번호 없는 제목의 `DD-` 를 떨군다.
   앞 문서화는 [`ocd_chain_checks`](../../../Works/ocd_chain_checks/work_plan.md)<!--r634708307922-->.
 
+- **2026-08-27** — **`검사 D19` 가 «열쇠 붙은 링크» 범위도 본다** — 그 사이 실물이
+  14 → 19 가 되도록 **통째로 못 보고 있었고** 표면 검사가 먼저 짚었다.
+  넓히자 `SyRS.md` 에서 **새 결함 하나**를 즉시 찾았다.
+  앞 문서화는 [`design_entry_perishables`](../../../Works/design_entry_perishables/work_plan.md)<!--r578527865568-->.
+
 - **2026-08-26 (2차)** — **[Phase 151](feature_task/phase_151.md)<!--r507583697830-->** — `검사 D25`(끊김) 신설 · `D10` 확장 · 이행표 범위 표기 펼침.
   🔴 첫 검출 1건이 «오탐» 이었고 그 진단이 범위 펼침을 낳았다. 앞 문서화는 [`chain_gap_check`](../../../Works/chain_gap_check/work_plan.md)<!--r407922787353-->.
 

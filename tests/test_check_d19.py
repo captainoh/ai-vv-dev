@@ -86,3 +86,20 @@ def test_no_ids_repo_is_quiet(tmp_path: Path) -> None:
 def test_d19_is_registered(tmp_path: Path) -> None:
     """🔴 `검사 D3` 가 재는 것 — 코드가 전수 목록에 있어야 한다."""
     assert "D19" in C.CODE_ORDER and "D19" in C.CODE_DESC
+
+def test_keyed_link_range_is_caught(tmp_path: Path) -> None:
+    """🔴 열쇠 붙은 링크 형태 (2026-08-27 · `Q-144`).
+
+    `[DD-XX-01]<!--r…-->~[DD-XX-02]<!--r…-->` 는 대괄호와 Tag 주석이 사이에 껴
+    종전 정규식이 **통째로 못 봤다.** 그 사이 실물이 14 → 19 가 되도록 조용했다.
+    """
+    body = "상위는 [DD-XX-01]<!--r111111111111-->~[DD-XX-02]<!--r222222222222--> 다.\n"
+    out = _run(tmp_path, body)
+    assert len(out) == 1 and out[0].code == "D19", "열쇠 형태를 못 봤다"
+    assert "02" in out[0].message
+
+
+def test_keyed_link_current_range_is_quiet(tmp_path: Path) -> None:
+    """대조군 — 열쇠가 붙어도 끝 번호가 맞으면 조용하다."""
+    body = "상위는 [DD-XX-01]<!--r111111111111-->~[DD-XX-03]<!--r333333333333--> 다.\n"
+    assert _run(tmp_path, body) == []

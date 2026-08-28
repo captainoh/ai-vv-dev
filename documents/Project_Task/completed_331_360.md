@@ -20,6 +20,7 @@ tag: t142963007434
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 333 | 2026-08-28 | [절 단위 «판정» 을 재고 기각했다](completed_331_360/entry_2026-08-28_surface_section_grain.md)<!--r673376841420--> | — |
 | 332 | 2026-08-28 | [표면 검사의 흔들림은 «외부 모델» 이다](completed_331_360/entry_2026-08-28_surface_reproducibility.md)<!--r656501535211--> | — |
 | 331 | 2026-08-28 | [이행표를 `Traceability.md` §4 로 옮겼다](completed_331_360/entry_2026-08-28_traceability_declaration.md)<!--r644906160244--> | — |
 

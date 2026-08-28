@@ -35,6 +35,7 @@ tag: t326981465361
 | 14 | [「바뀐 자리」를 좌표 없는 문서에도 보내고 «먼저» 보게 한다](feature_task/phase_14_changed_first.md)<!--r324073135890--> | 🟢 |
 | 15 | [전수 회차를 «판정 대상» 단위로 접고 편향을 뺐다](feature_task/phase_15_sweep_mode.md)<!--r681737397718--> | 🟢 |
 | 16 | [결과를 «절로 접어» 보인다 🟢 (2026-08-28)](feature_task/phase_16_fold_display.md)<!--r345664975979--> | 🟢 |
+| 17 | [화면 라벨을 뜻에 맞췄다 🟢 (2026-08-28)](feature_task/phase_17_screen_label.md)<!--r432134893698--> | 🟢 |
 
 ## Phase 목록
 

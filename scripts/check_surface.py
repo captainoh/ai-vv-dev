@@ -207,6 +207,23 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
     return out
 
 
+# ── 화면 라벨 — «내부 등급» 을 그대로 내보내지 않는다 (2026-08-28 · 335차) ──────
+#   🔴 화면에 찍히는 것은 «전부» 지적이다. `run_one` 이 `bad + yes` 만 찍고,
+#      `yes` 는 정의상 `등급 == "통과"` 라 **화면의 `[통과]` 는 언제나 거짓**이었다.
+#      실측: 찍힌 162건 중 **87건(54%)** 이 그 꼴이다.
+#   🔴 «내부 등급은 안 바꾼다» — 로그가 재측정 자료다(332·333차가 거기서 나왔다).
+#      바꾸는 것은 «보이는 낱말» 뿐이고, 두 축이 다르므로 라벨도 달라야 한다.
+SCREEN_LABEL = {
+    "통과": "위반",           # 답변 형식은 타당하고 «문서에» 위반이 있다
+    "표시": "위반·후보밖",     # 위반인데 좌표가 정규식 후보 밖이다
+    "오류": "오류",           # 답변 자체가 규격 밖이다 — 검토자 쪽 문제
+}
+
+
+def screen_label(grade: str) -> str:
+    """내부 등급 → 화면 낱말. 모르는 값은 그대로 보인다(숨기지 않는다)."""
+    return SCREEN_LABEL.get(grade, grade)
+
 # ── 접어 보이기 — 판정은 «줄», 화면은 «절» (2026-08-28 · 334차) ──────────
 #   🔴 판정을 바꾸지 «않는다». 332차 실측: 같은 답을 절로 접어 읽으면
 #      교차율이 52% → 70% 로 오른다. 333차가 «검토자를 절로 답하게» 하는 대안을
@@ -410,7 +427,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     smap = section_map((root / doc).read_text(encoding="utf-8", errors="replace"))
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
-        print(f"  [{grade}] {item}{' ' + at if at else ''} — {why}")
+        print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
     keep_answer(log, rel, doc, result, out,
                 (root / doc).read_text(encoding="utf-8", errors="replace"))
     mark_seen(root, rel, state, digest)

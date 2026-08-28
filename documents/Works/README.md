@@ -175,6 +175,7 @@ tag: t489237488650
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |
 | `surface_finding_log` | [표면 검사의 지적을 요약층으로](surface_finding_log/walkthrough.md)<!--r823104847679--> | 2026-08-27 |
+| `surface_fold_display` | [결과를 절로 접어 보인다](surface_fold_display/walkthrough.md)<!--r685295749754--> | 2026-08-28 |
 | `surface_log_judged_doc` | [로그가 «판정한 문서» 를 적게 했다](surface_log_judged_doc/walkthrough.md)<!--r422745128954--> | 2026-08-26 |
 | `surface_material_gaps` | [후보 재료 둘을 넓혔다](surface_material_gaps/walkthrough.md)<!--r931493436298--> | 2026-08-26 |
 | `surface_measure_material` | [표면 후보 재료의 빈자리 둘](surface_measure_material/walkthrough.md)<!--r996240543481--> | 2026-08-26 |

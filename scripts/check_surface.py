@@ -207,6 +207,48 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
     return out
 
 
+# ── 접어 보이기 — 판정은 «줄», 화면은 «절» (2026-08-28 · 334차) ──────────
+#   🔴 판정을 바꾸지 «않는다». 332차 실측: 같은 답을 절로 접어 읽으면
+#      교차율이 52% → 70% 로 오른다. 333차가 «검토자를 절로 답하게» 하는 대안을
+#      재고 기각했다 — 교차율은 더 오르나 거짓이 배가 된다([ADR-0021] §5).
+#   🔴 로그는 «줄» 그대로다 — 원자료를 버리면 다시 못 잰다. 절은 언제든 계산된다.
+SEC_HEAD = re.compile(r"^#{2,4}\s+§?(\d+(?:\.\d+)*)")
+FOLD_MAX = 3          # 한 줄이 길어지면 안 읽힌다
+
+
+def section_map(text: str) -> dict:
+    """줄 → 그 줄이 속한 절 번호. 절 «밖»(머리글·표지)은 `0` 이다."""
+    out, cur = {}, "0"
+    for i, line in enumerate(text.splitlines(), 1):
+        m = SEC_HEAD.match(line)
+        if m:
+            cur = m.group(1)
+        out[i] = cur
+    return out
+
+
+def _seckey(s: str) -> list:
+    return [int(x) for x in s.split(".") if x.isdigit()]
+
+
+def fold_sections(answer: str, item: str, smap: dict) -> str:
+    """그 항목이 댄 줄을 «절» 로 접는다. 없으면 빈 문자열이다.
+
+    🔴 화면에 좌표가 «없던» 갈래를 살리는 것이 이 함수의 몫이다 —
+       실측(2026-08-28): 지적 162건 중 87건(54%)이 `통과 + Yes` 라
+       `[통과] C1 — Yes` 로만 떠 **어디인지 알 수 없었다.**
+    """
+    for m in BLOCK.finditer(answer):
+        if m.group(1) != item:
+            continue
+        nums = [int(x) for x in re.findall(r"L(\d+)", m.group(3))]
+        secs = sorted({smap.get(n, "0") for n in nums}, key=_seckey)
+        if not secs:
+            return ""
+        head = "·".join("§" + s for s in secs[:FOLD_MAX])
+        return head + ("…" if len(secs) > FOLD_MAX else "")
+    return ""
+
 # ── 지적 회차의 기록 (2026-08-26 · 두 층으로 2026-08-27) ──────────
 LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
 
@@ -363,8 +405,12 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     result = verify(root, doc, layer, asked, out)
     bad = [r for r in result if r[1] != "통과"]
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
+    # 🔴 «절» 을 붙여 보인다 — 판정은 줄이고 화면만 접는다 (334차).
+    #    종전에는 `통과 + Yes` 가 `[통과] C1 — Yes` 로만 떠 «어디인지» 알 수 없었다.
+    smap = section_map((root / doc).read_text(encoding="utf-8", errors="replace"))
     for item, grade, why in bad + yes:
-        print(f"  [{grade}] {item} — {why}")
+        at = fold_sections(out, item, smap)
+        print(f"  [{grade}] {item}{' ' + at if at else ''} — {why}")
     keep_answer(log, rel, doc, result, out,
                 (root / doc).read_text(encoding="utf-8", errors="replace"))
     mark_seen(root, rel, state, digest)

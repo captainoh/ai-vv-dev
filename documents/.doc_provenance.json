@@ -103,7 +103,7 @@
     "documents/SDD/rule_monitoring/03a_hook_doc.md": "1149153339a96f5819007e5ecb15538f8d6575adb7fb3931c2effe23dc3baa0c"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
-    "documents/SDD/tag_tool_design.md": "e1e807b2fec6d016b3aafdda45ff3ba7bea9e8475d82f3452cbe6c2e4f0118ec",
+    "documents/SDD/tag_tool_design.md": "2748fc2719db3f56c1c322d9db196e6f9176e0cb69578d94c1550f351856c5fc",
     "scripts/gen_tags.py": "c67b0b2425a7d4b46efb33ae63b42d2a3fe0b16ed35f3037a73515b12a1852a1"
   },
   "documents/Integration_Test/Integration_Test.md": {
@@ -128,7 +128,7 @@
     "documents/SDD/rule_monitoring_design.md": "21d58ef51ab1af1dcb109aa2bcc2f477de5fa9d807460225539050b9c28d6d3c",
     "documents/SDD/skill_layer_design.md": "f7b7b802356ba8785377738c6c040233b0813788bb20ca2d2f7c88f9b796e102",
     "documents/SDD/documentation_system_design.md": "bde3fe48c5e8d06076f96d2e16032556dec12d33b30c9830d86241af14565502",
-    "documents/SDD/tag_tool_design.md": "e1e807b2fec6d016b3aafdda45ff3ba7bea9e8475d82f3452cbe6c2e4f0118ec",
+    "documents/SDD/tag_tool_design.md": "2748fc2719db3f56c1c322d9db196e6f9176e0cb69578d94c1550f351856c5fc",
     "documents/SyRS/SyRS.md": "49497d94b5e4dcbbf3e98d80765e11b0c31fc99238a6ce5f46ca9f561be53335"
   },
   "documents/SDD/documentation_system_design.md": {

@@ -138,8 +138,6 @@ tag: t180225282494
 | [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** · **[§1](SDD/rule_monitoring_design.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
 | [SR-33]<!--r875951831942--> 작업 순서 | `rule_monitoring_design` | **[§3.3](SDD/rule_monitoring_design.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
 | [SR-34]<!--r548586679669--> 관련 파일 짚기 | `rule_monitoring_design` | **[§4.2](SDD/rule_monitoring_design.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
-| ~~`SR-35`~~ | `rule_monitoring_design` | — | **[SR-31]<!--r987475076542--> 로 통합**(2026-08-03) |
-| [SR-36]<!--r819939602229--> 절차의 skill 화 | `rule_monitoring_design` | **이 설계의 몫이 아니다** | [skill_layer_design](SDD/skill_layer_design.md)<!--r455557823047--> |
 | [SR-37]<!--r955597073367--> 세션 «시작» | `rule_monitoring_design` | **[§3.6](SDD/rule_monitoring_design.md)<!--r882574952911-->** | `hook H1` |
 | [SR-38]<!--r901241810152--> 세션 «종료» | `rule_monitoring_design` | **[§3.5](SDD/rule_monitoring_design.md)<!--r205802159187-->** | `hook H4` |
 | [SR-39]<!--r152053730242--> 답변 가독성 | `rule_monitoring_design` | **[§3.2](SDD/rule_monitoring_design.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
@@ -171,11 +169,9 @@ tag: t180225282494
 | [SR-16]<!--r450574559537--> 잔여 작업 안내 | `typed_manifest_design` | **[§13.2](SDD/typed_manifest_design.md)<!--r592819346003-->** | 종료 시 수동 단계 목록 |
 | [SR-61]<!--r805214130710--> 배포본의 닻 | `typed_manifest_design` | **[§13.7](SDD/typed_manifest_design.md)<!--r633091377038-->** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
 | [SR-10]<!--r837442057675-->~[SR-12]<!--r581489737230--> 품질(하드코딩·미리보기·이른 실패) | `typed_manifest_design` | 🔴 **절이 없다** | **미충족** — 배포기 코드가 지키나 설계에 절이 없다 |
-| [SR-20]<!--r974458169538-->~[SR-26]<!--r363013313210-->·[SR-29]<!--r499982228672--> | `typed_manifest_design` | **[§9](SDD/typed_manifest_design.md)<!--r957727272078-->** | `boundary` — 만들지 않은 것 |
 | [SR-50]<!--r685513327852--> 문서 작성규칙 | `documentation_system_design` | **[§1](SDD/documentation_system_design.md)<!--r378441645391-->**·**[§2](SDD/documentation_system_design.md)<!--r478395455035-->** | `documents/documentation_system/` — 규칙 문서 |
 | [SR-52]<!--r565875248294--> 추적 가능성 | `documentation_system_design` | **[§3](SDD/documentation_system_design.md)<!--r615028356440-->** | [체계 §4.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
 | [SR-53]<!--r500305489772--> 이름 사전의 배치 | `documentation_system_design` | **[§3.1](SDD/documentation_system_design.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
-| ~~`SR-54`~~[SR-54]<!--r709669863690--> 추적 ID 의 정의처 | `documentation_system_design` | ~~**[§3.2](SDD/documentation_system_design.md)<!--r421715615669-->**~~ | **2026-08-20 철회** — 요구가 철회됐다 |
 | [SR-55]<!--r788271081410--> 표기 2종 | `documentation_system_design` | **[§3.4](SDD/documentation_system_design.md)<!--r882914496327-->** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
 | [SR-56]<!--r890533981700--> 사전의 사람 입력 | `documentation_system_design` | **[§3.5](SDD/documentation_system_design.md)<!--r178746036291-->** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
 | [SR-57]<!--r863405538484--> 갱신은 별명만 | `documentation_system_design` | **[§3.6](SDD/documentation_system_design.md)<!--r240012270076-->** | 별명이 「문서명 + 절」을 담는다 |
@@ -198,6 +194,21 @@ tag: t180225282494
 | `SR-55`(표기 2종) · [체계 §4.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `tag_tool_design` | **[§6](SDD/tag_tool_design.md)<!--r559592855795-->** |  |
 | `SR-55`(표기 2종)의 **금지** · [체계 §4.3.1]<!--r813540782699--> 「중첩형」 | `tag_tool_design` | **[§7](SDD/tag_tool_design.md)<!--r991805385003-->** |  |
 | `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `tag_tool_design` | **[§4](SDD/tag_tool_design.md)<!--r525482671308-->**·**[§6](SDD/tag_tool_design.md)<!--r559592855795-->** |  |
+
+
+> **표에 «없는» 것도 뜻이 있다** (2026-08-28 · 337차). 아래 넷은 **이행 선언이 아니라 서술**이라
+> 표에서 뺐다 — 표의 행은 *「그 설계가 받는 요구」* 이고, 아래는 **받지 않는다**는 기록이다.
+> **지운 것이 아니다** 🔴 — 사실은 여기 남는다.
+>
+> | 무엇 | 어느 설계 | 왜 표에 없나 |
+> |---|---|---|
+> | ~~`SR-35`~~ | `rule_monitoring_design` | **철회** — [SR-31]<!--r987475076542--> 로 통합(2026-08-03) |
+> | ~~`SR-54`~~ | `documentation_system_design` | **철회**(2026-08-20) — 요구가 거둬졌다 |
+> | `SR-36` | `rule_monitoring_design` | **남의 몫** — [skill_layer_design](SDD/skill_layer_design.md)<!--r455557823047--> 이 받는다(§4.2 에 그 행이 있다) |
+> | `SR-20`~`SR-26`·`SR-29` | `typed_manifest_design` | **`boundary`** — 「범위 밖」 절이다. 정본은 [SyRS §3](SyRS/SyRS.md)<!--r704091834133--> |
+>
+> **「미충족」은 다르다 — 표에 남는다**([체계 §3.4.2]<!--r399211200371-->).
+> 아직 받는 절이 없을 뿐 **그 설계가 받기로 한 것**이라 `implements` 에도 있어야 한다.
 
 > **「어느 설계」 칸은 이동하며 «신설» 했다** — 넷을 합치면 `§2` 가 어느 문서의 §2 인지
 > 알 수 없다. 값은 진입점 파일 이름(확장자 뺀 것)이고 **기계가 이 칸으로 문서를 가른다**.

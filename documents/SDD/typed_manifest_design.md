@@ -4,7 +4,7 @@ updated: 2026-08-28
 status: reviewed
 tag: t993724034032
 implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
-             SR-13, SR-14, SR-15, SR-16, SR-61]
+             SR-10, SR-11, SR-12, SR-13, SR-14, SR-15, SR-16, SR-61]
 ---
 
 # 설계 문서: AI CLI 통합 Skill/Agent Git 저장소 — 타입형 manifest 아키텍처

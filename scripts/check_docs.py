@@ -2329,6 +2329,107 @@ def _mapping_table(doc: Doc) -> dict:
     return out
 
 
+# ── 이행 «선언» — 정본은 `Traceability.md` §4 다 (체계 §3.4.2 · 2026-08-28 이동) ──
+#   🔴 옮긴 근거는 두 벌이다 — 진입점에 표를 남긴 채 모으면 같은 내용이 두 곳이 되어
+#      한쪽만 고쳐진다. 진입점에는 «포인터» 만 두고 표는 한 자리에만 산다.
+#   🔴 «생성물이 아니다» — 요구·절은 파일이 아니라 «표의 행» 이라 frontmatter 를 붙일
+#      자리가 없다. 모아 올릴 아래가 없으므로 이 표가 사슬의 «가장 아래 선언» 이다.
+SCEN_ID = re.compile(r"OC-\d+")
+DECL_REL = "Traceability.md"      # 문서 루트 기준
+DECL_OC, DECL_SR = "4.1", "4.2"   # 운용 → 요구 · 요구 → 설계
+
+
+@lru_cache(maxsize=8)
+def _declaration(root_s: str, docs: str) -> tuple:
+    """§4 를 읽어 두 축을 돌려준다 — `((oc, (sr,…)),…), ((sr, ((설계, (§N,…)),…)),…)`.
+
+    🔴 파일·절이 없으면 «빈 것» 을 돌려준다 — 부르는 쪽이 옛 자리로 물러선다.
+       이행기 동안 두 자리가 함께 서고, 다 옮긴 뒤 옛 갈래를 걷는다.
+    """
+    root = Path(root_s)
+    f = root / docs / DECL_REL
+    if not f.is_file():
+        return ((), ())
+    doc = load(f, root)
+    oc: dict = {}
+    sr: dict = {}
+    cur = None
+    for i, line in enumerate(doc.lines):
+        m = HEAD_SEC.match(line)
+        if m:
+            cur = m.group(1)
+            continue
+        if doc.in_fence[i] or not line.startswith("|") or line.count("|") < 3:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cur == DECL_OC:
+            ups = SCEN_ID.findall(cells[0])
+            if not ups:
+                continue
+            downs = _expand_req_range(cells[1])
+            for u in ups:
+                oc.setdefault(u, set()).update(downs)
+        elif cur == DECL_SR and len(cells) >= 3:
+            reqs = _expand_req_range(cells[0])
+            if not reqs:
+                continue
+            design = cells[1].strip("`* []")
+            secs = set(SEC_REF.findall(cells[2]))
+            for r in reqs:
+                sr.setdefault(r, {}).setdefault(design, set()).update(secs)
+    return (tuple(sorted((k, tuple(sorted(v))) for k, v in oc.items())),
+            tuple(sorted((k, tuple(sorted((d, tuple(sorted(s)))
+                                          for d, s in v.items())))
+                         for k, v in sr.items())))
+
+
+def decl_scenarios(root: Path, docs: str = "documents") -> dict:
+    """§4.1 — 시나리오 → 그것을 이행하는 요구들."""
+    return {k: list(v) for k, v in _declaration(str(root), docs)[0]}
+
+
+def decl_designs(root: Path, docs: str = "documents") -> dict:
+    """§4.2 — 요구 → {설계 이름: 절 목록}."""
+    return {k: {d: list(s) for d, s in v} for k, v in _declaration(str(root), docs)[1]}
+
+
+def _design_key(doc: Doc) -> str:
+    """설계 진입점의 «이름» — §4.2 둘째 칸이 이 값을 쓴다."""
+    return doc.rel.split("/")[-1][:-3]
+
+
+def decl_mapping(doc: Doc, root: Path, docs: str = "documents") -> dict:
+    """그 문서가 «선언에서» 받는 상위 → 아래 (`_mapping_table` 의 새 자리 판).
+
+    🔴 빈 dict 는 «선언이 아직 안 옮겨졌다» 는 뜻이다 — 부르는 쪽이 옛 자리를 본다.
+    """
+    kind = (doc.frontmatter.get("type") or "").strip()
+    if kind == "syrs":
+        return decl_scenarios(root, docs)
+    if kind in ("sdd", "sdd_top"):
+        me = _design_key(doc)
+        return {r: secs for r, per in decl_designs(root, docs).items()
+                for d, secs in per.items() if d == me}
+    return {}
+
+
+def mapping_of(doc: Doc, root: Path, docs: str = "documents") -> dict:
+    """이행 매핑 — 정본은 `Traceability.md` §4 다.
+
+    🔴 **옛 자리(그 문서의 §0)로 물러서지 «않는다»** — 2026-08-28 회수.
+       이행기에는 물러섰고, 실물 다섯을 다 옮긴 «뒤» 걷었다.
+       남겨 두면 진입점에 표를 되살려도 조용히 도는 «두 벌» 이 생긴다.
+    """
+    return decl_mapping(doc, root, docs)
+
+
+def upper_of(doc: Doc, prefixes: tuple, root: Path, docs: str = "documents") -> set:
+    """상위 ID 집합 — 정본은 `Traceability.md` §4 다 (2026-08-28 회수).
+
+    🔴 `_upper_ids` 는 살아 있다 — `MRS-`·`IT-` 처럼 «이행표가 아닌» 표를 읽는다.
+    """
+    return set(decl_mapping(doc, root, docs))
+
 def _section_ids(root: Path, docs_dir: Path, entry_rel: str) -> dict:
     """절 번호 → 항목 ID — 진입점과 «그 폴더» 의 절 파일을 함께 본다."""
     stem = entry_rel.split("/")[-1][:-3]
@@ -2378,7 +2479,7 @@ def _chain_up(root: Path, docs_dir: Path) -> dict:
         if kind in ("sdd", "sdd_top"):
             reqs = {x for x in items if REQ_ID.fullmatch(x)}
             sec_ids = _section_ids(root, docs_dir, doc.rel)
-            table = _mapping_table(doc)
+            table = mapping_of(doc, root, docs_dir.name)
             if table:                             # 절 단위 — 이행표가 배정한다
                 for r, secs in table.items():
                     if r not in reqs:
@@ -2481,7 +2582,8 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     scen = _scenarios(root, docs_dir)
     if scen:
         f = docs_dir / "SyRS" / "SyRS.md"
-        taken = _upper_ids(load(f, root), ("OC-",)) if f.is_file() else set()
+        taken = (upper_of(load(f, root), ("OC-",), root, docs_dir.name)
+                 if f.is_file() else set())
         if taken:                                # 이행표가 없으면 `D10` 의 몫이다
             orphan = [x for x in dict.fromkeys(scen) if x not in taken]
             if orphan:
@@ -2497,7 +2599,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     for f in docs_dir.rglob("*.md"):
         doc = load(f, root)
         if (doc.frontmatter.get("type") or "").strip() in ("sdd", "sdd_top"):
-            covered |= set(_mapping_table(doc))
+            covered |= set(mapping_of(doc, root, docs_dir.name))
     boundary = _boundary_reqs(root, docs_dir)
     dead = [r for r in dict.fromkeys(reqs) if r not in covered and r not in boundary]
     if dead:
@@ -2570,7 +2672,7 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
         pre = CHAIN_SERIES[kind][0]
         seen: set = set(fm_list(doc, "implements"))
         if kind in IMPL_TABLE_TYPES:
-            seen |= _upper_ids(doc, pre)
+            seen |= upper_of(doc, pre, root, docs_dir.name)
         bad = []
         for x in sorted(seen):
             for k, pool in known.items():
@@ -3472,7 +3574,8 @@ def _upper_ids(doc: Doc, prefixes: tuple) -> set:
     return out
 
 
-def check_chain(doc: Doc) -> list[Finding]:
+def check_chain(doc: Doc, root: Path = None,
+                docs: str = "documents") -> list[Finding]:
     """D10 `implements` 가 사슬 규격과 어긋난다 (체계 §4.2.5 · §3.3.1).
 
     두 갈래를 한 코드로 본다 — 둘 다 «사슬 선언이 규격과 어긋났다» 는 한 사실이다.
@@ -3503,22 +3606,23 @@ def check_chain(doc: Doc) -> list[Finding]:
     #    `SDD` 는 `SR- | §N`, `SyRS` 는 `OC- | SR-` 다. 그래서 «첫 칸» 만 본다.
     if kind in IMPL_TABLE_TYPES and items:
         pre = CHAIN_SERIES[kind][0]
-        rows = _upper_ids(doc, pre)
+        # 🔴 새 자리 우선 — 없으면 그 문서의 표 첫 칸(병행 수용 · 2026-08-28)
+        rows = upper_of(doc, pre, root, docs) if root else _upper_ids(doc, pre)
         mine = {x for x in items if x.startswith(pre)}   # 계열 밖은 위에서 이미 지적했다
         if not rows:
             out.append(Finding("D10", doc.rel, 1,
-                               f"`implements` 는 있는데 «이행표» 가 없다 — 첫 칸이 "
-                               f"{' · '.join(pre)} 인 표 행이 0이다",
-                               "어느 항목이 그 상위를 받는지 표로 밝힌다 (체계 §3.4.2)"))
+                               "`implements` 는 있는데 «이행 선언» 이 없다 — "
+                               "`Traceability.md` §4 에 그 행이 0이다",
+                               "어느 항목이 그 상위를 받는지 §4 에 적는다 (체계 §3.4.2)"))
         elif mine != rows:
             # 🔴 어느 쪽이 옳은지 판정하지 «않는다» — 다른 것만 알린다 (SR-28 · 체계 §3.4.2).
             gap = []
             if mine - rows:
                 gap.append("목록에만 " + " · ".join(sorted(mine - rows)[:MISMATCH_SHOW]))
             if rows - mine:
-                gap.append("이행표에만 " + " · ".join(sorted(rows - mine)[:MISMATCH_SHOW]))
+                gap.append("이행 선언에만 " + " · ".join(sorted(rows - mine)[:MISMATCH_SHOW]))
             out.append(Finding("D10", doc.rel, 1,
-                               "`implements` 와 이행표 첫 칸이 다르다 — " + " / ".join(gap),
+                               "`implements` 와 이행 선언이 다르다 — " + " / ".join(gap),
                                "둘은 같은 사실을 두 형태로 적은 것이다 — 한쪽을 맞춘다 "
                                "(체계 §3.4.2 · v8.145)"))
     if kind == "sdd_top" and not items:
@@ -4386,7 +4490,8 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_type_status(doc)
     out += check_zones(doc)
     out += check_upstream(doc)
-    out += check_chain(doc)
+    # 🔴 `root` 를 넘긴다 — 이행 선언은 `Traceability.md` §4 라 파일 하나로는 못 본다
+    out += check_chain(doc, root)
     out += check_header_rows(doc)
     out += check_forbidden_rows(doc)
     out += check_scenario_form(doc)
@@ -4430,7 +4535,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_upstream(doc)
         findings += check_source_progress(doc)
         findings += check_chain_existence(doc)
-        findings += check_chain(doc)
+        findings += check_chain(doc, root, docs_dir.name)
         findings += check_header_rows(doc)
         findings += check_forbidden_rows(doc)
         findings += check_scenario_form(doc)

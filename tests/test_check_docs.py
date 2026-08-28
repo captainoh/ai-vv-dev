@@ -13,7 +13,7 @@ import io
 import unittest
 from unittest import mock
 
-from helpers import TempRepo, codes
+from helpers import TempRepo, codes, move_impl_tables
 
 import check_docs as C
 
@@ -1697,6 +1697,8 @@ class TestChainSeries(Base):
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(fm + "---\n\n# 제목\n\n" + (body or self.HEAD) + self.HIST,
                          encoding="utf-8")
+            # 🔴 이행 선언은 `Traceability.md` §4 가 갖는다 (2026-08-28 이동)
+            move_impl_tables(r.root / "documents")
             return codes(C.run_one(r.root, f))
 
     def test_feature_plan_pointing_at_a_requirement_is_caught(self):
@@ -1878,6 +1880,7 @@ class TestChainConsistency(unittest.TestCase):
             g.parent.mkdir(parents=True, exist_ok=True)
             g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-01]\n")
                          + self.BODY, encoding="utf-8")
+            move_impl_tables(r.root / "documents")   # 선언은 §4 가 갖는다
             up = C._chain_up(r.root, r.root / "documents")
             self.assertEqual({"SR-01"}, up.get("Implementation/a/b"))
 
@@ -1894,6 +1897,7 @@ class TestChainConsistency(unittest.TestCase):
             g.parent.mkdir(parents=True, exist_ok=True)
             g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-02]\n")
                          + self.BODY, encoding="utf-8")
+            move_impl_tables(r.root / "documents")   # 선언은 §4 가 갖는다
             up = C._chain_up(r.root, r.root / "documents")
             self.assertEqual({"SR-02"}, up.get("Implementation/a/b"))
 
@@ -1911,6 +1915,7 @@ class TestChainConsistency(unittest.TestCase):
             g.parent.mkdir(parents=True, exist_ok=True)
             g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-01]\n")
                          + self.BODY, encoding="utf-8")
+            move_impl_tables(r.root / "documents")   # 선언은 §4 가 갖는다
             up = C._chain_up(r.root, r.root / "documents")
             self.assertEqual({"SR-01"}, up.get("Implementation/a/b"))
 
@@ -1925,6 +1930,7 @@ class TestChainConsistency(unittest.TestCase):
             g.parent.mkdir(parents=True, exist_ok=True)
             g.write_text(self.FM.format(k="feature_plan", extra="implements: [DD-XX-01]\n")
                          + self.BODY, encoding="utf-8")
+            move_impl_tables(r.root / "documents")   # 선언은 §4 가 갖는다
             up = C._chain_up(r.root, r.root / "documents")
             self.assertEqual({"SR-01", "SR-02"}, up.get("Implementation/a/b"))
 

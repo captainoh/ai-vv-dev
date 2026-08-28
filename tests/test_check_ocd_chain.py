@@ -95,6 +95,10 @@ def _build(tmp: Path, ocd: str = OCD, syrs: str = SYRS) -> Path:
     (d / "SyRS").mkdir(parents=True)
     (d / "OCD" / "OCD.md").write_bytes(ocd.encode("utf-8"))
     (d / "SyRS" / "SyRS.md").write_bytes(syrs.encode("utf-8"))
+    # 🔴 이행 선언은 `Traceability.md` §4 가 갖는다 (2026-08-28 이동)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from helpers import move_impl_tables
+    move_impl_tables(d)
     return d
 
 
@@ -165,16 +169,16 @@ def test_상위_문서가_없으면_조용하다(tmp_path: Path) -> None:
 def test_목록과_이행표가_같으면_조용하다(tmp_path: Path) -> None:
     _build(tmp_path)
     doc = _load(tmp_path, "documents/SyRS/SyRS.md")
-    assert C.check_chain(doc) == []
+    assert C.check_chain(doc, tmp_path) == []
 
 
 def test_이행표에만_있으면_잡는다(tmp_path: Path) -> None:
     bad = SYRS.replace("| OC-0001 첫 흐름 | SR-01 |",
                        "| OC-0001 첫 흐름 | SR-01 |\n| OC-0002 둘째 흐름 | SR-02 |")
     _build(tmp_path, syrs=bad)
-    fs = C.check_chain(_load(tmp_path, "documents/SyRS/SyRS.md"))
+    fs = C.check_chain(_load(tmp_path, "documents/SyRS/SyRS.md"), tmp_path)
     assert [f.code for f in fs] == ["D10"]
-    assert "이행표에만 OC-0002" in fs[0].message
+    assert "이행 선언에만 OC-0002" in fs[0].message
 
 
 def test_여러_줄_implements_를_잃지_않는다(tmp_path: Path) -> None:
@@ -183,7 +187,7 @@ def test_여러_줄_implements_를_잃지_않는다(tmp_path: Path) -> None:
     two = two.replace("| OC-0001 첫 흐름 | SR-01 |",
                       "| OC-0001 첫 흐름 | SR-01 |\n| OC-0002 둘째 흐름 | SR-01 |")
     _build(tmp_path, syrs=two)
-    assert C.check_chain(_load(tmp_path, "documents/SyRS/SyRS.md")) == []
+    assert C.check_chain(_load(tmp_path, "documents/SyRS/SyRS.md"), tmp_path) == []
 
 
 # ── D21 넓힌 두 갈래 ─────────────────────────────────────────────

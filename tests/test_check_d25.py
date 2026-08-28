@@ -103,6 +103,9 @@ def _build(tmp: Path, sdd: str = SDD, syrs: str = SYRS) -> Path:
     (d / "SDD").mkdir(parents=True)
     (d / "SyRS" / "SyRS.md").write_bytes(syrs.encode("utf-8"))
     (d / "SDD" / "x_design.md").write_bytes(sdd.encode("utf-8"))
+    # 🔴 이행 선언은 `Traceability.md` §4 가 갖는다 (2026-08-28 이동)
+    from helpers import move_impl_tables
+    move_impl_tables(d)
     return d
 
 

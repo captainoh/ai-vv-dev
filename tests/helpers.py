@@ -127,3 +127,78 @@ class TempRepo:
 def codes(findings) -> list[str]:
     """Finding 목록에서 코드만 — 순서를 지켜 뽑는다."""
     return [f.code for f in findings]
+
+
+# ── 이행 선언을 «옮긴다» — 실물과 같은 모양으로 (2026-08-28 · 체계 §3.4.2) ────
+#   🔴 시험 자료가 옛 자리에 표를 두면 회수된 갈래를 재게 된다.
+#      쓴 문서에서 표를 «떼어» `Traceability.md` §4 로 옮기고 포인터를 남긴다 —
+#      저장소가 실제로 밟은 이행과 같은 절차라 시험이 규격을 따라간다.
+import re as _re
+
+_SEP = _re.compile(r"^\|[\s:|-]+\|\s*$")
+_OC_ROW = _re.compile(r"^\|\s*\[?~*`?OC-")
+_SR_ROW = _re.compile(r"^\|\s*\[?~*`?SR-")
+_PTR = "> 이행 선언은 `Traceability.md` §4 가 갖는다."
+
+
+def _cut_table(lines: list, row_re) -> tuple:
+    """표 «전체» 를 떼어 (본문 행들, 시작, 끝) 로 돌려준다. 없으면 (None, 0, 0)."""
+    idx = [i for i, l in enumerate(lines) if row_re.match(l)]
+    if not idx:
+        return None, 0, 0
+    lo, hi = min(idx), max(idx)
+    while lo > 0 and lines[lo - 1].startswith("|"):
+        lo -= 1
+    while hi + 1 < len(lines) and lines[hi + 1].startswith("|"):
+        hi += 1
+    body = [l for l in lines[lo:hi + 1] if not _SEP.match(l)][1:]
+    return body, lo, hi
+
+
+def move_impl_tables(docs: Path) -> Path:
+    """쓴 문서의 이행표를 `Traceability.md` §4 로 옮기고 포인터를 남긴다."""
+    oc_rows, sr_rows = [], []
+    for f in sorted(docs.rglob("*.md")):
+        if f.name == "Traceability.md":
+            continue
+        text = f.read_text(encoding="utf-8")
+        kind = ""
+        m = _re.match(r"^---\n(.*?)\n---\n", text, _re.S)
+        if m:
+            for l in m.group(1).splitlines():
+                if l.startswith("type:"):
+                    kind = l.split(":", 1)[1].strip()
+        lines = text.split("\n")
+        if kind == "syrs":
+            body, lo, hi = _cut_table(lines, _OC_ROW)
+            if body:
+                oc_rows += body
+                lines[lo:hi + 1] = [_PTR]
+        elif kind in ("sdd", "sdd_top"):
+            body, lo, hi = _cut_table(lines, _SR_ROW)
+            if body:
+                name = f.name[:-3]
+                for l in body:
+                    c = [x.strip() for x in l.strip().strip("|").split("|")]
+                    while len(c) < 3:
+                        c.append("")
+                    sr_rows.append(f"| {c[0]} | `{name}` | {c[1]} | {c[2]} |")
+                lines[lo:hi + 1] = [_PTR]
+        else:
+            continue
+        f.write_bytes("\n".join(lines).encode("utf-8"))
+    out = docs / "Traceability.md"
+    out.write_bytes((
+        "---\ntype: traceability\nupdated: 2026-08-28\nstatus: reviewed\n---\n\n"
+        "# 사슬 집계\n\n## 4. 이행 선언\n\n### 4.1 운용 → 요구\n\n"
+        "| 시나리오 | 이 요구들이 이행한다 |\n|---|---|\n" + "\n".join(oc_rows) +
+        "\n\n### 4.2 요구 → 설계\n\n| 요구 | 어느 설계 | 절 | 이행물 |\n|---|---|---|---|\n"
+        + "\n".join(sr_rows) + "\n").encode("utf-8"))
+    C_clear()
+    return out
+
+
+def C_clear() -> None:
+    """선언 파서의 캐시를 비운다 — 시험마다 다른 자료를 쓴다."""
+    import check_docs as _C
+    _C._declaration.cache_clear()

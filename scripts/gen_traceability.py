@@ -66,7 +66,8 @@ def collect(root: Path, docs: Path) -> dict:
         items["SyRS"] = list(dict.fromkeys(C._live_reqs(root, docs)))
         if "MRS" in items:
             taken["MRS"] = C._upper_ids(syrs, ("MRS-",))
-        taken["OCD"] = C._upper_ids(syrs, ("OC-",))
+        # 🔴 선언은 `Traceability.md` §4 가 갖는다 — 없으면 옛 자리(병행 수용)
+        taken["OCD"] = C.upper_of(syrs, ("OC-",), root, docs.name)
 
     # 🔴 «살아 있는» 것만 센다 — 철회는 사슬이 이어질 필요가 없다.
     #    `검사 D25` 가 침묵시키는 자리와 같은 규칙이다(Q-152 · 2026-08-28).
@@ -77,7 +78,7 @@ def collect(root: Path, docs: Path) -> dict:
     for f in (docs / "SDD").rglob("*.md") if (docs / "SDD").is_dir() else []:
         d = C.load(f, root)
         if (d.frontmatter.get("type") or "").strip() in ("sdd", "sdd_top"):
-            covered |= set(C._mapping_table(d))
+            covered |= set(C.mapping_of(d, root, docs.name))
     taken["SyRS"] = covered | C._boundary_reqs(root, docs)
 
     feats, dd_taken = [], set()

@@ -176,6 +176,7 @@ tag: t489237488650
 | `status_impl_retire` | [`status_impl` 회수](status_impl_retire/walkthrough.md)<!--r970917516123--> | 2026-08-28 |
 | `stop_repo_regressions` | [저장소 단위 검사를 Stop 에서도 보게 했다](stop_repo_regressions/walkthrough.md)<!--r506748511373--> | 2026-08-22 |
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
+| `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |
 | `surface_finding_log` | [표면 검사의 지적을 요약층으로](surface_finding_log/walkthrough.md)<!--r823104847679--> | 2026-08-27 |
 | `surface_fold_display` | [결과를 절로 접어 보인다](surface_fold_display/walkthrough.md)<!--r685295749754--> | 2026-08-28 |

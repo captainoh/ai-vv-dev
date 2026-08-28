@@ -36,6 +36,7 @@ tag: t326981465361
 | 15 | [전수 회차를 «판정 대상» 단위로 접고 편향을 뺐다](feature_task/phase_15_sweep_mode.md)<!--r681737397718--> | 🟢 |
 | 16 | [결과를 «절로 접어» 보인다 🟢 (2026-08-28)](feature_task/phase_16_fold_display.md)<!--r345664975979--> | 🟢 |
 | 17 | [화면 라벨을 뜻에 맞췄다 🟢 (2026-08-28)](feature_task/phase_17_screen_label.md)<!--r432134893698--> | 🟢 |
+| 18 | [`C2` 의 물음을 뒤집었다 🟢 (2026-08-28)](feature_task/phase_18_c2_question.md)<!--r333382572703--> | 🟢 |
 
 ## Phase 목록
 

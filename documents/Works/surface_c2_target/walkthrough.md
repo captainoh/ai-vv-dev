@@ -128,6 +128,7 @@ heredoc 안의 파이썬 문자열에서 `\b` 가 **backspace 로 해석되어**
 🟡 **`surface_candidates.TIME` 이 「여전히」를 안 담는다.**
 실물 1건(`SyRS.md` L17)이 「후보 밖」으로 짚혔다.
 낱말을 더하면 후보 부피가 늘어 다른 신호를 갉으므로 **재 보고 정한다** — 대기열 `Q-160`.
+**341차에 닫혔다** — 넣었다([경위](../candidate_volume_ruler/walkthrough.md)<!--r223464525668-->).
 
 ## 변경이력
 

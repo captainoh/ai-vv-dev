@@ -15,12 +15,14 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 from gen_surface_prompt import surface_items
+from surface_candidates import live_lines as _lines
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ("doc-ocd", "doc-syrs", "doc-sdd")
@@ -85,6 +87,49 @@ class TestSectionSevenAgrees(unittest.TestCase):
         """구획이 파일 끝까지 번지지 않는다 — 넓으면 저절로 통과한다."""
         for skill in SKILLS:
             self.assertLess(len(_criterion_block(skill)), 900, skill)
+
+
+class TestCandidateWordsAgree(unittest.TestCase):
+    """후보 «재료» 도 §7 과 같은 말을 한다 (2026-08-28 · Q-160).
+
+    🔴 물음과 규칙만 맞춰 놓으면 «기계» 가 딴말을 한다.
+       §7 은 과거 서술을 「낡지 않는다」로 못 박았는데 `TIME` 이 그 낱말을 물면,
+       검토자가 옳게 넘긴 줄이 계속 후보로 남아 「후보 밖」 신호가 흐려진다.
+    """
+
+    PAST = ("종전에는", "이전에는", "한때")
+
+    def test_time_has_no_past_words(self):
+        from surface_candidates import TIME
+        for w in self.PAST:
+            self.assertIsNone(TIME.search(w), f"과거 낱말이 후보 재료에 있다: {w}")
+
+    def test_time_still_catches_present(self):
+        """대조군 — 좁히다가 «현재» 까지 잃지 않았다."""
+        from surface_candidates import TIME
+        for w in ("지금", "현재", "아직", "이제", "최근", "여전히", "2026-08-28"):
+            self.assertIsNotNone(TIME.search(w), w)
+
+    def test_seed_line_is_a_candidate(self):
+        """`Q-160` 을 연 실물 — 「여전히」«만»으로 후보가 되는 줄이 있다.
+
+        🔴 「여전히 가 든 줄 중 하나라도 후보면 통과」로 쓰면 안 된다 —
+           그런 줄은 `MEASURE_NUM` 같은 «다른 재료» 로도 후보가 되어
+           낱말을 도로 빼도 **초록으로 남는다.** 실제로 그렇게 짰다가 안 물렸다.
+           그래서 «다른 재료가 하나도 없는» 줄을 골라 그것을 본다.
+        """
+        from surface_candidates import (candidates, TIME, MEASURE_NUM,
+                                        FRACTION, QUEUE, HEADDATE)
+        t = (ROOT / "documents" / "SyRS" / "SyRS.md").read_text(encoding="utf-8")
+        only = [n for n, l in _lines(t)
+                if "여전히" in l
+                and not (MEASURE_NUM.search(l) or FRACTION.search(l)
+                         or QUEUE.search(l) or HEADDATE.match(l.strip()))
+                and not any(w in l for w in ("지금", "현재", "아직", "이제", "최근"))
+                and not re.search(r"20\d\d-\d\d-\d\d", l)]   # 🔴 날짜도 TIME 이 문다
+        self.assertTrue(only, "실물이 사라졌다 — 문서가 바뀌었으면 이 시험을 다시 정한다")
+        cand = set(candidates(t, "SyRS")["C2"])
+        self.assertTrue(set(only) & cand, f"「여전히」만 든 줄이 후보 밖이다: {only}")
 
 
 if __name__ == "__main__":

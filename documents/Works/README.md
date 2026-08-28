@@ -37,6 +37,7 @@ tag: t489237488650
 | `append_region_exemption` | [누적형 면제를 «구역 단위» 로 좁힐까](append_region_exemption/walkthrough.md)<!--r197468450822--> | 2026-08-26 |
 | `baseline_file_scope` | [기준선에 «파일 단위» 가 없다](baseline_file_scope/walkthrough.md)<!--r444697190269--> | 2026-08-26 |
 | `bulk_attach_damage` | [일괄 부착 손상 복원 (298차)](bulk_attach_damage/walkthrough.md)<!--r387913667750--> | 2026-08-26 |
+| `candidate_volume_ruler` | [`C2` 후보의 자와 목록](candidate_volume_ruler/walkthrough.md)<!--r223464525668--> | 2026-08-28 |
 | `chain_consistency_check` | [사슬 대조](chain_consistency_check/walkthrough.md)<!--r374128058558--> | 2026-08-17 |
 | `chain_docs_no_queue_pointers` | [사슬 문서가 대기열을 가리키지 않게 했다](chain_docs_no_queue_pointers/walkthrough.md)<!--r310884667675--> | 2026-08-22 |
 | `chain_document_grammar` | [사슬 문서 기술법](chain_document_grammar/walkthrough.md)<!--r747206122070--> | 2026-08-25 |

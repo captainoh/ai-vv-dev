@@ -27,7 +27,7 @@ tag: t489237488650
 |---|---|---|
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
-| `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-25 |
+| `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-28 |
 | `alias_section_number_loss` | [별명에서 사라진 번호 복원 (303차)](alias_section_number_loss/walkthrough.md)<!--r907330261368--> | 2026-08-26 |
 | `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md)<!--r204320549825--> | 2026-08-26 |
 | `alias_uniqueness_retraction` | [「별명은 유일하다」를 철회한다](alias_uniqueness_retraction/walkthrough.md)<!--r319937351744--> | 2026-08-21 |
@@ -56,7 +56,7 @@ tag: t489237488650
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
-| `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-17 |
+| `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-28 |
 | `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |
 | `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |
 | `completed_split_checks` | [완료 구역 «분리 방식» 검사](completed_split_checks/walkthrough.md)<!--r418238854699--> | 2026-08-16 |
@@ -84,6 +84,7 @@ tag: t489237488650
 | `document_set_fixation` | [작업 문서 3종 고정 (체계 v7.23·v7.24)](document_set_fixation/walkthrough.md)<!--r122453160231--> | 2026-08-02 |
 | `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
+| `escape_damage_repair` | [이스케이프 손상 복구](escape_damage_repair/walkthrough.md)<!--r281799777411--> | 2026-08-28 |
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
 | `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |

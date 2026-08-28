@@ -148,6 +148,7 @@ tag: t489237488650
 | `rules_first_and_ref_sync` | [규칙을 먼저 본다 + 프로필 층 절 참조 동기화](rules_first_and_ref_sync/walkthrough.md)<!--r460399746412--> | 2026-08-19 |
 | `running_section_link_target` | [`Project_Task` §1 행이 «무엇을» 링크하나](running_section_link_target/walkthrough.md)<!--r851344896750--> | 2026-08-16 |
 | `running_section_scope` | [`Project_Task` §1 진행 중의 범위](running_section_scope/walkthrough.md)<!--r172848867245--> | 2026-08-16 |
+| `scoring_sheet_rebase` | [채점표를 «시험» 으로 옮겼다](scoring_sheet_rebase/walkthrough.md)<!--r267757369284--> | 2026-08-28 |
 | `sdd_alternatives_placement` | [SDD 본문의 「버린 대안」을 옮길까](sdd_alternatives_placement/walkthrough.md)<!--r250938428894--> | 2026-08-26 |
 | `sdd_decomposition` | [SDD 분해](sdd_decomposition/walkthrough.md)<!--r554423333453--> | 2026-07-30 |
 | `sdd_design_principles` | [설계 원칙 둘을 세운다 (Phase-1)](sdd_design_principles/walkthrough.md)<!--r637689442589--> | 2026-08-09 |

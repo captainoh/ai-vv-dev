@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-23
+updated: 2026-08-28
 status: reviewed
 tag: t667921356548
 ---
@@ -296,6 +296,7 @@ implements: [Implementation/Deploy/asset_sync,
 | `runbook` | `session_handoff/*.md`([체계 §1.4]<!--r531007037728-->) | 갱신 → 닫히면 **박제** |
 | `stub` | 이동 표지(§4.10) — **어디에나 놓인다** | 갱신 |
 | **`tag_index`** | **`Tag.md`** — 절 이름 사전(§4.3.2) · `gen_tags.py` 가 만든다 | 갱신(생성기) |
+| **`traceability`** | **`Traceability.md`** — 층을 가로지르는 **사슬 집계**(v8.152) · `gen_traceability.py` 가 표를 만든다. 🔴 **판단 구역은 사람이 쓴다** | 갱신(일부 생성기) |
 | **`works_index`** | **`Works/README.md`** — issue 색인([Works색인]<!--r837563644203-->) · `gen_works_index.py` 가 만든다 | 갱신(생성기) |
 
 > **`moc` 을 「폴더의 지도」로 넓혔다 (이 문서 v8.69).** 종전에는 `documents/README.md` 하나를 가리켰는데,
@@ -454,6 +455,7 @@ status: closed                   # 스칼라도 그대로 받는다
 | `phase` · `changelog_entry` · **`completed_entry`** | ✅ | **없다** | 선택 |
 | `changelog` · **`completed`** | ✅ | **없다** | 선택 |
 | **생성 색인** — `changelog_index` · `tag_index` · **`works_index`** | ✅ | **없다** — 매번 통째로 다시 쓴다 | 선택 |
+| **`traceability`** | ✅ | ✅ **갖는다** — 판단 구역은 사람이 쓴다 | 선택 |
 | `moc` · `reference` · `guide` · **`template`** | ✅ | ✅ | 선택 |
 | `glossary` | ✅ | ✅ **갖는다**(v8.62) — 절 단위로 자라므로 이력이 값을 한다 | **자기가 정본** |
 | `metrics` | ✅ | **없다** — 매번 통째로 다시 쓴다([체계 §4.5]<!--r486376480671-->) | **자기가 정본** |

@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-17
+updated: 2026-08-28
 status: reviewed
 tag: t420129203425
 ---
@@ -27,6 +27,7 @@ documents/
 │   ├─ completed_<시작>_<끝>/            새 구간은 «폴더» 다 (v8.63)
 │   │   └─ entry_<날짜>_<slug>.md [박제] 항목 하나 = 파일 하나
 │   └─ CHANGELOG.md            [누적]  이 문서를 어떻게 고쳤나 (§3.13.1)
+├─ Traceability.md              [갱신]  사슬 집계 — 표는 생성기가, 판단은 사람이 (§4.2.0)
 ├─ metrics.md                   [갱신]  자주 바뀌는 수치 — 생성기가 작성
 ├─ glossary.md                  [누적]  용어 정본 — 사람이 추가 (§3.12.1) 🔴 생성기 금지
 ├─ change_contract.common.yaml  [갱신]  변경 계약 — 문서 체계에서 유도된 공통 규칙

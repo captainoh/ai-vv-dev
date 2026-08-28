@@ -114,6 +114,10 @@ VALID_TYPE = {
     "tag_index",
     # `Works/README.md` — issue 이름순 색인의 «생성물» (체계 §3.8.9 · v8.148).
     "works_index",
+    # 층을 가로지르는 사슬 집계 — «생성물» (체계 §4.2.0 · v8.152).
+    #   🔴 `moc` 을 재사용하지 «않는다» — 저쪽은 사람이 쓰는 지도라
+    #      GENERATED_INDEX_TYPES 의 가독성 면제가 안 걸린다(`works_index` 와 같은 판단).
+    "traceability",
 }
 
 # 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
@@ -156,6 +160,8 @@ TYPE_LIFECYCLE = {
     "feature_plan": UPDATE, "feature_task": APPEND,
     "work_task": APPEND, "walkthrough": FROZEN,
     "rule_file": UPDATE, "glossary": APPEND, "metrics": UPDATE,
+    # 사슬 집계 — 생성물이고 «갱신» 이다. 사슬이 바뀌면 다시 쓰인다 (v8.152).
+    "traceability": UPDATE,
     # 짝 문서는 규칙 파일과 같은 «갱신» 이다 — 규칙이 바뀌면 예시도 바뀐다(v8.69).
     "template": UPDATE,
     "changelog": APPEND, "changelog_index": UPDATE, "changelog_entry": FROZEN,
@@ -204,9 +210,11 @@ FOLDER_TYPES = {
 #   끄는 것: 가독성 지표(W5·W6·W7) · 모호 폭 문자(W2)
 #   🔴 «끄지 않는» 것: `검사 D15` 의 자리 판정(v8.128) — 고칠 자리가 «생성기 안» 에 있다.
 #      한 상수로 전부 끄면 방향이 다른 판정까지 함께 덮인다(2026-08-24 실사고).
-GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "works_index"}
+GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "works_index", "traceability"}
 
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
+              # 사슬 집계 — 층을 가로지르므로 루트 «바로 아래» 다 (v8.152).
+              "traceability",
               # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.12 · §4.5)
               "glossary", "metrics"}
 
@@ -235,6 +243,7 @@ FILENAME_TYPES = {
     #    반년을 살았다(2026-08-17 감사). `L1` 은 체계 폴더를 몰라 조용했다.
     "templates.md": {"template"},
     "Tag.md": {"tag_index"},
+    "Traceability.md": {"traceability"},
     # 🔴 `SDD_Top.md` 는 이름이 고정이라 잠글 수 있다(v8.73) — 형태(사슬형/지도형)는
     #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
     #    잠금이 성립하지 않는다(체계 §3.4.1).
@@ -873,6 +882,9 @@ NEEDS_CHANGELOG = CHAIN_TYPES | {
     "project_task", "module_task", "walkthrough", "analysis", "decision",
     "moc", "reference", "guide", "glossary",
     "template",          # 체계 §4.2.4 — `moc`·`reference`·`guide` 와 같은 줄이다(v8.69)
+    # 🔴 사슬 집계는 «생성 색인» 과 다르다 (v8.152) — 표 본문만 생성물이고
+    #    판단 구역은 사람이 쓴다. 그래서 변경이력을 «갖는다».
+    "traceability",
 }
 NEEDS_GLOSSARY = CHAIN_TYPES | {"feature_plan", "work_plan"}
 GLOSSARY_HEADING = re.compile(r"^#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
@@ -3516,6 +3528,8 @@ HEADER_ROWS = {
     "completed_entry": ("구간", "경위", "성격"),
     "sdd":             ("진입점",),               # 「ID 접두」는 조건부 — 아래
     "sdd_top":         ("형태",),
+    # 씨앗과 생성 구역의 경계를 머리글이 밝힌다 (v8.152).
+    "traceability":    ("성격", "생성"),
 }
 ROW_LABEL = re.compile(r"^\|\s*\**([^|*]{1,20}?)\**\s*\|")
 

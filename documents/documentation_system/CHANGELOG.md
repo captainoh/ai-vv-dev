@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-28 | `v8.152` | [사슬 집계를 담을 `type` 을 열었다 (`traceability`)](Changelog/change_log_2026-08-28_v8.152_traceability_type.md)<!--r184251530396--> | 04_format.md §4.2.0<!--r227778700382--> · §4.2.4<!--r105895485722--> · 02_map.md · templates.md |
 | 2026-08-28 | `v8.151` | [문서의 줄끝을 검사가 본다 (`검사 E5`)](Changelog/change_log_2026-08-28_v8.151_doc_line_endings.md)<!--r734699740853--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 신설 · 등재처 넷 |
 | 2026-08-27 | `v8.150` | [`검사 D3` 의 정본을 «소스» 로 옮겼다](Changelog/change_log_2026-08-27_v8.150_code_registry_source.md)<!--r207192966183--> | 04a_checks.md §4.6<!--r111260224460--> · `SDD/rule_monitoring/02_overview.md` §2.4 · 두 skill §4 |
 | 2026-08-27 | `v8.149` | [예정 표의 둘째 칸은 «목적» 이다](Changelog/change_log_2026-08-27_v8.149_queue_purpose_column.md)<!--r590068824602--> | 03b_non_chain.md §3.13.1 — 「목적칸」 소절 신설 · 표기 행 수정 · `templates.md` 예정 표 |

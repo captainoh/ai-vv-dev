@@ -18,6 +18,7 @@ source:
   - scripts/gen_work_task_index.py
   - scripts/gen_module_task.py
   - scripts/gen_works_index.py
+  - scripts/gen_traceability.py
 ---
 
 # 개발자용 안내 — 문서 체계와 규칙 감시 층을 뜯어보는 법
@@ -145,6 +146,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 9 | `gen_module_task.py --check` | **module 발췌가 최신인가**(2026-08-16 신설) |
 | 10 | `gen_tags.py --check` | **Tag 사전이 실물과 맞나**(2026-08-18 신설) |
 | 11 | `gen_works_index.py --check` | **`Works/` 색인이 issue 와 맞나**(2026-08-26 신설) |
+| 12 | `gen_traceability.py --check` | **사슬 집계가 사슬과 맞나**(2026-08-28 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
 - **10·11 은 번호가 «뒤에» 붙었다** — 4 옆이 논리적이나 끼워 넣으면 뒤가 밀리고
@@ -960,6 +962,9 @@ Implementation/**/feature_task/ 를 찾는다
 ---
 
 ## 변경이력
+
+- **2026-08-28** — **`gen_traceability.py` 를 넣었다**(§3.5 표 · **12단계**).
+  `documents/Traceability.md` 의 표 본문이 사슬과 맞나 본다 — 판단 구역은 사람의 것이라 안 본다.
 
 - **2026-08-28 (318차)** — **`E5` 를 코드 표에 넣었다**(`E1`~`E4` → `E1`~`E5`).
   「오류」의 뜻에 **「도구가 조용히 건너뛴다」** 가 더해졌다 — CRLF 는 렌더를 안 깨뜨린다.

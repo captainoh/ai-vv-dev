@@ -71,6 +71,9 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # �
 >
 > **개수를 여기 적지 않는다** — 「넷」이라 적어 두었다가 다섯째가 붙자 세 곳이 한꺼번에 낡았다
 > (2026-08-09 · `작업 원칙 WP-21`[WP-21]<!--r476959438020-->).
+>
+> **열두째가 붙었다 (2026-08-28 · 체계 `v8.152`)** — `gen_traceability.py --check` 다.
+> `documents/Traceability.md` 의 **표 본문**이 사슬과 맞나 본다. 판단 구역은 사람의 것이라 안 본다.
 
 ```bash
 python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>

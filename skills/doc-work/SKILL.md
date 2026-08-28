@@ -374,6 +374,7 @@ python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>      
 python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check            # 9) module 발췌
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
 python <ai_agent_skills>/scripts/gen_works_index.py --root <루트> --check            # 11) Works 색인
+python <ai_agent_skills>/scripts/gen_traceability.py --root <루트> --check           # 12) 사슬 집계
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```
 

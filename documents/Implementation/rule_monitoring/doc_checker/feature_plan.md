@@ -588,6 +588,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 77 | `검사 W8` 계측 | [`task_item_length_metric`](../../../Works/task_item_length_metric/work_plan.md)<!--r987463404563--> |
 | 170 | `검사 E5` — 문서의 CR 바이트 | [`doc_eol_check`](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 | 171 | `검사 D5` — Phase 이름 slug 변종 | [`doc_eol_check` 후속](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
+| 172 | 사슬 집계 생성기 · `check_all` 12단계 | [`traceability_sheet`](../../../Works/traceability_sheet/work_plan.md)<!--r230292853795--> |
 
 **이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
 
@@ -605,6 +606,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-28 (321차)** — **사슬 집계 생성기와 `check_all` 12단계**([Phase 172](feature_task/phase_172.md)<!--r643551531233-->).
+  `traceability` type 을 검사기 여덟 자리에 등재하고 `gen_traceability.py` 를 세웠다.
+  🔴 **계산을 새로 짜지 않았다** — `_known_ids`·`_mapping_table`·`_boundary_reqs` 를 그대로 부른다.
+  따로 짜면 `검사 D25` 와 답이 갈릴 때 **어느 쪽이 옳은지 문서가 답하지 못한다**.
+  시험 여섯 — 그중 하나는 `MRS` fixture 다(실물이 없어 그것으로만 잰다).
 
 - **2026-08-28 (319차)** — **`검사 D5` 가 Phase 이름의 «slug 변종» 을 못 봤다**([Phase 171](feature_task/phase_171.md)<!--r902545846769-->).
   `phase_14_changed_first.md` 꼴이 **324개 중 16개**인데 정규식이 숫자로 끝나는 꼴만 봤다.

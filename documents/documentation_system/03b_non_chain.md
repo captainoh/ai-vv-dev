@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-19
+updated: 2026-08-28
 status: reviewed
 tag: t150836452926
 ---
@@ -870,7 +870,7 @@ feature_plan.md 또는 work_plan.md                    "어떤 순서로 만들�
 
 | 정보 | 정본 | 파생 |
 |------|------|------|
-| 기능별 **진행 상태** | `feature_task` 의 `status_impl` | `Project_Task.md` 현황 표 |
+| 기능별 진행 상태 | `feature_plan` 의 `implements` | 사슬 집계([체계 §4.2.0]<!--r227778700382-->) |
 | **완료 이력** | `Project_Task.md` — 나눴으면 **`Project_Task/`**(§3.13.2) | — |
 | **예정(다음 할 일)** | **`Project_Task.md`** | 세션 런북 등은 **링크만**([체계 §1.4]<!--r531007037728-->) |
 

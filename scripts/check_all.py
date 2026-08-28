@@ -22,6 +22,7 @@
   4) gen_changelog_index    «생성물» 이 원본과 맞나    체계 변경이력 색인 (--check)
   10) gen_tags              Tag 사전이 실물과 맞나     documents/Tag.md (--check)
   11) gen_works_index       Works 색인이 issue 와 맞나 documents/Works/README.md (--check)
+  12) gen_traceability      사슬 집계가 사슬과 맞나  documents/Traceability.md (--check)
   7) check_docs             «저장소 밖» 의 문서        session_handoff/ — root 가 «작업공간» 이다
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
@@ -85,6 +86,7 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     # 🔴 11 도 «뒤에» 붙였다 — 4 옆이 논리적이나 끼워 넣으면 5~10 이 밀린다.
     #    10 과 같은 근거다. `Works/README.md` 씨앗이 없는 저장소는 조용히 건너뛴다.
     ("11) Works 색인", "gen_works_index.py", ["--check", "--root"]),
+    ("12) 사슬 집계", "gen_traceability.py", ["--check", "--root"]),
 )
 
 # 🔴 이 단계는 «저장소» 가 아니라 «작업공간» 을 root 로 받는다 (2026-08-14).
@@ -106,6 +108,7 @@ SKIP_IF_MISSING = {
     "6) skills 축": "skills",
     # 씨앗이 «없으면» 그 저장소는 이 색인을 안 쓴다(체계 §3.8.9).
     "11) Works 색인": "documents/Works/README.md",
+    "12) 사슬 집계": "documents/Traceability.md",
 }
 
 # 흡수된 하위 저장소가 «없으면» 뜻이 없는 단계. 문서 루트가 하나뿐이라

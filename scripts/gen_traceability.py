@@ -1,0 +1,169 @@
+#!/usr/bin/env python
+"""사슬 집계 생성기 — `documents/Traceability.md` 의 «표 본문» 만 갈아 끼운다.
+
+설계: `SDD` §2 · 체계 §4.2.0(`traceability` · v8.152)
+
+왜 생성기인가
+  정본은 이미 기계가 읽는 자리에 있다 — `implements`·`verifies`·이행표.
+  손으로 적으면 사본이 되어 반드시 갈라진다(체계 §4.3 · 작업 원칙 WP-21).
+
+무엇을 «안» 하나
+  🔴 계산을 새로 짜지 «않는다» — `check_docs` 의 것을 그대로 부른다.
+     따로 짜면 `검사 D25` 와 답이 갈릴 때 «둘 중 어느 쪽이 옳은지» 문서가 답하지 못한다.
+
+  🔴 씨앗을 건드리지 «않는다» — 표 머리 두 줄을 찾아 «그 아래 표 행만» 바꾼다.
+     머리글 표·판단·변경이력은 사람의 것이다.
+
+사용
+  python scripts/gen_traceability.py --root .
+  python scripts/gen_traceability.py --root . --check   # 어긋나는지만 본다(exit 1)
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import check_docs as C  # noqa: E402
+
+SHEET = "Traceability.md"
+HEAD_STAGE = "| 단 | 항목 | 이어짐 | 끊김 |\n|---|---:|---:|---:|\n"
+HEAD_BROKEN = "| 항목 | 어디서 멎나 |\n|---|---|\n"
+
+#: 사슬의 «단» — 위에서 아래로. 🔴 한 행이 한 단이라 `MRS` 는 «행 하나» 로 얹힌다.
+#:    체계 §3.1 이 `MRS-nnnn` · `documents/MRS/MRS.md` · 갱신으로 규격화해 두었다.
+#:    도구형에는 `MRS/` 가 없으므로 «없는 것이 정상» 이다 (체계 §1.1).
+STAGES = ("MRS", "OCD", "SyRS", "SDD", "Impl", "Test")
+
+#: 🔴 «아래가 있는» 단만 끊김을 잰다. 마지막 단은 받을 아래가 없으므로
+#:    0 으로 적으면 «다 이어졌다» 로, 전부로 적으면 «다 끊겼다» 로 거짓이 된다.
+#:    간선이 모델에 «없는» 단도 같다 — 「끊김」이 아니라 「안 잰다」다.
+HAS_BELOW = frozenset({"MRS", "OCD", "SyRS", "SDD", "Impl"})
+
+
+def _load(root: Path, rel: str):
+    p = root / rel
+    return C.load(p, root) if p.is_file() else None
+
+
+def collect(root: Path, docs: Path) -> dict:
+    """단별 «항목» 과 «아래가 받은 것». 없는 단은 키를 두지 않는다."""
+    items: dict[str, list] = {}
+    taken: dict[str, set] = {}
+
+    mrs = _load(root, "documents/MRS/MRS.md")
+    if mrs is not None:                       # 🔴 없으면 그 단을 «아예 안 낸다»
+        items["MRS"] = sorted(C._upper_ids(mrs, ("MRS-",)))
+
+    scen = C._scenarios(root, docs)
+    if scen:
+        items["OCD"] = list(dict.fromkeys(scen))
+
+    syrs = _load(root, "documents/SyRS/SyRS.md")
+    if syrs is not None:
+        items["SyRS"] = list(dict.fromkeys(C._live_reqs(root, docs)))
+        if "MRS" in items:
+            taken["MRS"] = C._upper_ids(syrs, ("MRS-",))
+        taken["OCD"] = C._upper_ids(syrs, ("OC-",))
+
+    known = C._known_ids(root, docs)
+    if known.get("DD-"):
+        items["SDD"] = sorted(known["DD-"])
+    covered: set = set()
+    for f in (docs / "SDD").rglob("*.md") if (docs / "SDD").is_dir() else []:
+        d = C.load(f, root)
+        if (d.frontmatter.get("type") or "").strip() in ("sdd", "sdd_top"):
+            covered |= set(C._mapping_table(d))
+    taken["SyRS"] = covered | C._boundary_reqs(root, docs)
+
+    feats, dd_taken = [], set()
+    for f in (docs / "Implementation").rglob("feature_plan.md"):
+        d = C.load(f, root)
+        feats.append(f.parent.relative_to(docs).as_posix())
+        dd_taken |= {x for x in C.fm_list(d, "implements") if str(x).startswith("DD-")}
+    if feats:
+        items["Impl"] = sorted(feats)
+    taken["SDD"] = dd_taken
+
+    test = _load(root, "documents/Integration_Test/Integration_Test.md")
+    if test is not None:
+        items["Test"] = sorted(C._upper_ids(test, ("IT-",)))
+        # 🔴 `implements` 다 — 시험 문서의 그 값이 «어느 Feature 를 도는가» 이고,
+        #    `verifies` 는 «어느 요구를 검증하나»(`검사 D13` 의 축)라 방향이 다르다.
+        taken["Impl"] = {str(x) for x in C.fm_list(test, "implements")}
+
+    return {"items": items, "taken": taken}
+
+
+def tables(data: dict) -> tuple[str, str]:
+    items, taken = data["items"], data["taken"]
+    rows, broken = [], []
+    for s in STAGES:
+        if s not in items:                    # 없는 단 — 빈칸을 두지 «않는다»
+            continue
+        if s not in HAS_BELOW or s not in taken:
+            rows.append(f"| {s} | {len(items[s])} | — | — |\n")
+            continue
+        got = taken[s]
+        cut = [x for x in items[s] if x not in got]
+        rows.append(f"| {s} | {len(items[s])} | {len(items[s]) - len(cut)} | {len(cut)} |\n")
+        for x in cut:
+            broken.append(f"| `{x}` | {s} — 아래가 받지 않았다 |\n")
+    if not broken:
+        broken.append("| — | 끊긴 자리가 없다 |\n")
+    return HEAD_STAGE + "".join(rows), HEAD_BROKEN + "".join(broken)
+
+
+def splice(cur: str, head: str, table: str) -> str:
+    """표 머리 두 줄을 찾아 «그 아래 이어지는 표 행» 만 갈아 끼운다."""
+    if head not in cur:
+        raise SystemExit(f"[gen_trace] 표 머리를 못 찾았다 — 씨앗이 바뀌었나:\n{head}")
+    a = cur.index(head)
+    b = a + len(head)
+    while b < len(cur):
+        nl = cur.find("\n", b)
+        line = cur[b:nl if nl >= 0 else len(cur)]
+        if not line.startswith("|"):
+            break
+        b = (nl + 1) if nl >= 0 else len(cur)
+    return cur[:a] + table + cur[b:]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--root", required=True, type=Path)
+    ap.add_argument("--check", action="store_true", help="어긋나는지만 본다")
+    a = ap.parse_args()
+    root = a.root.resolve()
+
+    # 🔴 `doc_roots_or_self` 는 «저장소 루트» 를 준다 — 문서 폴더는 그 아래다.
+    for base in C.doc_roots_or_self(root):
+        docs = base / "documents"
+        sheet = docs / SHEET
+        if not sheet.is_file():
+            print(f"[gen_trace] {SHEET} 가 없다 — 건너뛴다")
+            continue
+        # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — CRLF 를 접어 읽으면 영영 안 쓰인다.
+        raw = sheet.read_bytes()
+        cur = raw.decode("utf-8").replace("\r\n", "\n")
+        stage, broken = tables(collect(root, docs))
+        new = splice(splice(cur, HEAD_STAGE, stage), HEAD_BROKEN, broken)
+
+        rel = sheet.relative_to(root).as_posix()
+        if new.encode("utf-8") == raw:
+            print(f"[gen_trace] 이미 최신 ({stage.count(chr(10)) - 2}단)")
+            continue
+        if a.check:
+            print(f"[gen_trace] 🔴 집계가 사슬과 어긋난다: {rel}")
+            print("  --check 없이 다시 실행할 것")
+            return 1
+        # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
+        sheet.write_bytes(new.encode("utf-8"))
+        print(f"[gen_trace] 집계 갱신: {rel} ({stage.count(chr(10)) - 2}단)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

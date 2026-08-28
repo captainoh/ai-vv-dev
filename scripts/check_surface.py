@@ -310,7 +310,8 @@ def chain_docs(root: Path) -> list[str]:
     return out
 
 
-def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool, log: str | None = None) -> int:
+def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
+            log: str | None = None, sweep: bool = False) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
@@ -331,7 +332,11 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool, log:
     #    방금 고친 뒷부분이 앞선 셋에 밀려 «구조적으로» 안 뜬다.
     coord = section_coord(root, rel)
     prompt = build_prompt(root, layer, doc)
-    spot = [n for n, _ in fresh][:20]
+    # 🔴 전수 회차에서는 「바뀐 자리」를 보내지 «않는다» (2026-08-28).
+    #    상태를 비우고 돌면 «모든 줄» 이 fresh 라 앞머리 20줄만 실리는데,
+    #    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
+    #    증분 회차의 «최근 편집을 먼저» 가 전수에서는 «앞부분을 먼저» 로 뒤집힌다.
+    spot = [] if sweep else [n for n, _ in fresh][:20]
     if spot:
         head = f"{coord} — " if coord else ""
         prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{head}줄 {spot}\n"
@@ -387,11 +392,16 @@ def main() -> int:
         # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라
         #    매번 도는 자리에 두면 아무도 안 돌린다(체계 §6).
         #    규칙이 늘었을 때·새 기계에서 처음일 때 «사람이» 부른다.
-        docs = chain_docs(root)
-        print(f"[표면] 전수 — 사슬 문서 {len(docs)}건")
+        # 🔴 «판정 대상» 단위로 접는다 (2026-08-28) — 폴더가 된 설계의 절 파일은
+        #    전부 같은 진입점으로 접히므로, 파일 단위로 돌면 같은 문서를 여러 번 묻는다.
+        #    실측: 사슬 파일 21 → 판정 대상 7, 그중 하나는 «14회» 였다.
+        seen: dict[str, str] = {}
+        for rel in chain_docs(root):
+            seen.setdefault(resolve_document(root, rel), rel)
+        print(f"[표면] 전수 — 판정 대상 {len(seen)}건")
         rc = 0
-        for rel in docs:
-            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log)
+        for rel in seen.values():
+            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log, sweep=True)
         return rc
 
     if not a.file:

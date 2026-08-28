@@ -33,6 +33,7 @@ tag: t326981465361
 | 12 | [`존재` 갈래의 「덮는 검사」 대조표를 규격에 세웠다](feature_task/phase_12_existence_map.md)<!--r368661508466--> | 🟢 |
 | 13 | [`C2` 재료에 «분수» 를 넣고 «한글 수사» 는 뺐다](feature_task/phase_13_unitless.md)<!--r207795677809--> | 🟢 |
 | 14 | [「바뀐 자리」를 좌표 없는 문서에도 보내고 «먼저» 보게 한다](feature_task/phase_14_changed_first.md)<!--r324073135890--> | 🟢 |
+| 15 | [전수 회차를 «판정 대상» 단위로 접고 편향을 뺐다](feature_task/phase_15_sweep_mode.md)<!--r681737397718--> | 🟢 |
 
 ## Phase 목록
 

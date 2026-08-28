@@ -134,3 +134,39 @@ def test_says_so_when_the_line_numbers_come_from_another_file(tmp_path: Path, ca
     out = _prompt(root, "documents/SDD/pack/03_part.md", capsys)
     assert "대상 파일: documents/SDD/entry.md" in out
     assert "03_part.md` 의 것이다" in out
+
+# ── 전수 회차 (2026-08-28) ─────────────────────────────────────────
+def test_sweep_folds_to_judgement_targets() -> None:
+    """🔴 «판정 대상» 단위로 접는다 — 파일 단위로 돌면 같은 문서를 여러 번 묻는다.
+
+    실측(2026-08-28): 사슬 파일 21 → 판정 대상 7. 그중 하나가 **14회** 였다.
+    """
+    docs = S.chain_docs(REPO)
+    seen: dict[str, str] = {}
+    for rel in docs:
+        seen.setdefault(S.resolve_document(REPO, rel), rel)
+    assert len(seen) < len(docs)
+    assert len(set(seen)) == len(seen)
+
+
+def test_sweep_sends_no_changed_lines(tmp_path: Path, capsys) -> None:
+    """🔴 전수에서는 「바뀐 자리」를 안 보낸다.
+
+    상태를 비우면 «모든 줄» 이 새것이라 앞머리 20줄만 실리는데,
+    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
+    증분의 «최근 편집을 먼저» 가 전수에서는 «앞부분을 먼저» 로 뒤집힌다.
+    """
+    root = _root(tmp_path, NO_COORD)
+    S.run_one(root, "documents/SyRS/SyRS.md", cmd=None, timeout=10, dry=True, sweep=True)
+    out = capsys.readouterr().out
+    # 🔴 블록만 없다 — 출력 규칙의 문구는 남는다. 그 규칙이
+    #    「없거나 모자라면 파일 순서로 채운다」 로 이어져 스스로 물러선다.
+    assert "## 이번에 바뀐 자리" not in out
+    assert "대상 파일: documents/SyRS/SyRS.md" in out   # 프롬프트 자체는 갔다
+
+
+def test_incremental_still_sends_them(tmp_path: Path, capsys) -> None:
+    """증분 회차는 종전 그대로다 — 전수만 다르다."""
+    root = _root(tmp_path, NO_COORD)
+    S.run_one(root, "documents/SyRS/SyRS.md", cmd=None, timeout=10, dry=True)
+    assert "이번에 바뀐 자리" in capsys.readouterr().out

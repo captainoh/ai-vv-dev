@@ -11,7 +11,7 @@
   1. 규격 밖(한글) 필드를 frontmatter 에서 **본문으로 옮긴다**
   2. `갱신:` YAML 목록 → 본문 `## 변경이력` 절 (§4.1 **Part 2** — 본문 «앞»)
   3. `문서:` → 본문 H1 이 없으면 **H1 으로 승격** (있으면 버린다)
-  4. `상태:`(문장) → `status_impl`(enum) + 문장은 본문 NOTE 로 보존
+  4. `상태:`(문장) → `status`(enum) + 문장은 본문 NOTE 로 보존
   5. `대상 파일:` → `source:` 로 병합
   6. `type` 이 없으면 **폴더에서 유도**한다 (§2 문서 지도)
 
@@ -37,7 +37,7 @@ import sys
 
 # ── 체계 §4.2 규격 필드 — 이 순서로 출력한다 ──────────────────
 SPEC_ORDER = [
-    "type", "id", "updated", "status", "status_impl", "verdict",
+    "type", "id", "updated", "status", "verdict",
     "source", "implements", "verifies", "supersedes", "relates",
     "session", "generated_by",
 ]
@@ -247,20 +247,6 @@ def _status_ok(raw):
     return bool(vals) and all(v in VALID_STATUS for v in vals)
 
 
-def derive_status_impl(sentence, doctype):
-    """한글 상태 문장 → status_impl enum. `plan` 계열만 붙인다."""
-    if doctype != "plan":
-        return None
-    s = sentence
-    if "구현 완료" in s or ("완료" in s and "미완" not in s):
-        return "done_verified"
-    if "구현 착수" in s or "진행 중" in s or "구현 진행" in s:
-        return "in_progress"
-    if "착수 전" in s or "초안" in s or "승인 대기" in s or "계획 수립" in s:
-        return "not_started"
-    return None
-
-
 def latest_date(items):
     ds = []
     for it in items:
@@ -360,13 +346,6 @@ def process(path, apply):
         new["status"] = ["draft" if is_draft else "reviewed"]
         why = f"한글 상태 '{ko_status[:22]}'" if ko_status else "신호 없음 -> 쓰이는 중으로 본다"
         changes.append(f"status <- {new['status'][0]} ({why})")
-
-    doctype = clean_scalar(new.get("type", [])) or None
-    if doctype and ko_status:
-        si = derive_status_impl(ko_status, doctype)
-        if si and "status_impl" not in new:
-            new["status_impl"] = [si]
-            changes.append(f"status_impl <- {si}")
 
     # source 정규화 + `대상 파일:` 병합
     #   🔴 source 경로는 «저장소 루트 기준» 이다 — 신선도 검사기가 그렇게 읽는다

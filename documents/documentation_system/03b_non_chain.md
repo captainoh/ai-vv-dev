@@ -843,7 +843,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 ```text
 documents/Project_Task.md                            "프로젝트가 어디까지 왔나"
    ▲  기능 단위 · 시간순 이력 + 예정 · 한 줄 + 링크
-   │  ← 완료 시 한 줄만 / 현재 현황은 status_impl 집계
+   │  ← 완료 시 한 줄만 / 현재 현황은 §1 「진행 중」 한 줄
 <Feature>/feature_task.md 또는 Works/<issue>/work_task.md  "이것이 어디까지 됐나"
    ▲  세부 단계 체크리스트 · 차단 요소 · 다음 단계
 feature_plan.md 또는 work_plan.md                    "어떤 순서로 만들고 무엇으로 확인하나"

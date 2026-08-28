@@ -78,7 +78,7 @@ SKILL_FILE = "SKILL.md"
 #   2026-07-30 실측: lifecycle(중복 2건) · relates(미등재 6건) 이 그렇게 쌓여 있었다.
 VALID_FIELDS = {
     "type", "updated", "status", "source", "id",
-    "implements", "verifies", "status_impl", "verdict",
+    "implements", "verifies", "verdict",
     "supersedes", "relates", "session", "generated_by",
     # 🔴 «파일 닻» — 기계가 심는 유일한 필드다 (체계 §4.3.1 · ADR-DS-0021).
     #    자리가 종류를 정한다: frontmatter 면 파일 닻, 본문이면 절 닻이다.

@@ -505,7 +505,6 @@ Implementation/Sync/RetryPolicy/
 type: feature_task
 updated: 2026-07-27
 status: draft
-status_impl: in_progress      # not_started | in_progress | done_verified
 ---
 
 # 진척 — Sync Queue · 재시도 정책

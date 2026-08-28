@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-17
+updated: 2026-08-28
 status: reviewed
 tag: t733520554416
 source: [scripts/check_docs.py]
@@ -119,6 +119,11 @@ test.implements → Implementation/<Unit>/<Feature>
 | **`boundary` 요구** | *"하지 않는 것"* 이라 설계가 없다(실측 15건) |
 | **철회 요구** | 취소선이 그은 것은 살아 있는 요구가 아니다 |
 | 🔴 **`DD-` 미부여** | 이행표엔 «있는데» 그 절에 항목 ID 가 없는 것 — 아래 |
+
+**같은 「철회」 규칙이 설계 항목 축에도 선다** (2026-08-28) —
+사슬 집계는 취소선이 그어진 `DD-` 를 **끊김으로 세지 않는다**(`live_design_ids`).
+**`검사 D27` 은 반대다** 🔴 — 저쪽은 *「그 ID 가 문서에 있나」* 라 **철회도 «실재» 로** 센다.
+축이 다르므로 한 함수로 묶지 않는다.
 
 **미부여를 «결함으로 내지 않는» 근거는 정책이다.**
 [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 가 `DD-` 전수 부여를 기각했다 —

@@ -68,9 +68,11 @@ def collect(root: Path, docs: Path) -> dict:
             taken["MRS"] = C._upper_ids(syrs, ("MRS-",))
         taken["OCD"] = C._upper_ids(syrs, ("OC-",))
 
-    known = C._known_ids(root, docs)
-    if known.get("DD-"):
-        items["SDD"] = sorted(known["DD-"])
+    # 🔴 «살아 있는» 것만 센다 — 철회는 사슬이 이어질 필요가 없다.
+    #    `검사 D25` 가 침묵시키는 자리와 같은 규칙이다(Q-152 · 2026-08-28).
+    live_dd = C.live_design_ids(root, docs)
+    if live_dd:
+        items["SDD"] = sorted(live_dd)
     covered: set = set()
     for f in (docs / "SDD").rglob("*.md") if (docs / "SDD").is_dir() else []:
         d = C.load(f, root)

@@ -198,6 +198,7 @@ tag: t489237488650
 | `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |
 | `test_runner_of_record` | [정본 실행기를 실물에 맞췄다](test_runner_of_record/walkthrough.md)<!--r593827407642--> | 2026-08-25 |
 | `toolform_chain_top` | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](toolform_chain_top/walkthrough.md)<!--r751456658772--> | 2026-08-23 |
+| `traceability_judgement` | [사슬 집계의 판단 구역](traceability_judgement/walkthrough.md)<!--r871636256653--> | 2026-08-28 |
 | `traceability_sheet` | [층을 가로지르는 사슬 집계](traceability_sheet/walkthrough.md)<!--r734612373657--> | 2026-08-28 |
 | `tracking_id_anchors` | [추적 ID 에 닻을 심고 작업 원칙을 `WP` 계열로](tracking_id_anchors/walkthrough.md)<!--r496938274283--> | 2026-08-19 |
 | `type_attachment` | [새 `type` 부착](type_attachment/walkthrough.md)<!--r600334636394--> | 2026-08-16 |

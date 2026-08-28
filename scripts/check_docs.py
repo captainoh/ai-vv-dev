@@ -2538,6 +2538,25 @@ def _known_ids(root: Path, docs_dir: Path) -> dict:
     return out
 
 
+
+def live_design_ids(root: Path, docs_dir: Path) -> set:
+    """«살아 있는» 설계 항목 ID — 철회(취소선)는 뺀다.
+
+    🔴 `_known_ids` 와 축이 다르다 — 저쪽은 «그 ID 가 문서에 있나»(`D27` 의 물음)라
+       철회된 것도 «실재» 로 세야 한다. 이쪽은 «사슬이 이어져야 하나» 다.
+    🔴 `_live_reqs`·`_scenarios` 와 같은 규칙이다 — 취소선이면 뺀다.
+       규칙을 두 벌로 두면 「끊김」의 뜻이 자리마다 갈린다(2026-08-28 · Q-152).
+    """
+    out: set = set()
+    sdd = docs_dir / "SDD"
+    for g in sdd.rglob("*.md") if sdd.is_dir() else []:
+        d = load(g, root)
+        for i, line in enumerate(d.lines):
+            if d.in_fence[i] or not line.startswith("#") or "~~" in line:
+                continue
+            out |= set(DD_DECL.findall(line))
+    return out
+
 def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
     """D27 `implements` 나 이행표가 가리킨 상위 항목이 그 문서에 없다."""
     known = _known_ids(root, docs_dir)

@@ -9,7 +9,8 @@ implements: [Implementation/Deploy/asset_sync, Implementation/Deploy/profile_boo
              Implementation/rule_monitoring/relation_checkers,
              Implementation/rule_monitoring/hooks,
              Implementation/rule_monitoring/regression_tests,
-             Implementation/tag_tool/gen_tags]
+             Implementation/tag_tool/gen_tags,
+             Implementation/rule_monitoring/surface_checker]
 verifies: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-13, SR-14,
            SR-18, SR-66,
            SR-17, SR-30, SR-31, SR-32, SR-33, SR-34, SR-39, SR-40, SR-41,

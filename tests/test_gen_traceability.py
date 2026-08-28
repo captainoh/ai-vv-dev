@@ -100,3 +100,25 @@ def test_mrs_stage_appears_when_the_file_exists(tmp_path: Path) -> None:
     assert data["items"].get("MRS") == ["MRS-0001"]
     stage, _ = G.tables(data)
     assert "| MRS | 1 |" in stage
+
+def test_withdrawn_design_item_is_not_counted(tmp_path: Path) -> None:
+    """🔴 철회된 설계 항목은 «끊김» 이 아니다 (Q-152 · 2026-08-28).
+
+    `검사 D25` 가 침묵시키는 자리와 같은 규칙이다. 규칙을 두 벌로 두면
+    「끊김」의 뜻이 자리마다 갈린다 — 실제로 갈려 있었다(`DD-DS-05`).
+    """
+    import sys as _s
+    _s.path.insert(0, str(REPO / "scripts"))
+    import check_docs as C
+
+    docs = tmp_path / "documents"
+    (docs / "SDD").mkdir(parents=True)
+    (docs / "SDD" / "x_design.md").write_bytes(
+        ("---\ntype: sdd\nupdated: 2026-08-28\nstatus: reviewed\n---\n\n"
+         "# 설계\n\n"
+         "## 1. 사는 것 (DD-XX-01)\n\n본문\n\n"
+         "## 2. ~~걷은 것~~ — **철회** (DD-XX-02)\n\n본문\n").encode("utf-8"))
+
+    live = C.live_design_ids(tmp_path, docs)
+    assert live == {"DD-XX-01"}
+    assert "DD-XX-02" in C._known_ids(tmp_path, docs)["DD-"]   # D27 은 여전히 «실재» 로 본다

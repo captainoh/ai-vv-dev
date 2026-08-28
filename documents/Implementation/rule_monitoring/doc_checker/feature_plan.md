@@ -589,6 +589,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 170 | `검사 E5` — 문서의 CR 바이트 | [`doc_eol_check`](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 | 171 | `검사 D5` — Phase 이름 slug 변종 | [`doc_eol_check` 후속](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 | 172 | 사슬 집계 생성기 · `check_all` 12단계 | [`traceability_sheet`](../../../Works/traceability_sheet/work_plan.md)<!--r230292853795--> |
+| 173 | 사슬 집계 — 철회 제외 | [`traceability_judgement`](../../../Works/traceability_judgement/work_plan.md)<!--r491394962067--> |
 
 **이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
 
@@ -606,6 +607,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-28 (327차)** — **`live_design_ids()` 를 갈라 세웠다**([Phase 173](feature_task/phase_173.md)<!--r580905649793-->).
+  사슬 집계가 **철회된 설계 항목을 「끊김」으로** 세고 있었다 — `검사 D25` 는 침묵시키는 자리다.
+  🔴 **`_known_ids` 를 고치지 않았다** — 저쪽은 `검사 D27` 의 물음(「그 ID 가 문서에 있나」)이라
+  **철회도 «실재» 로 세야 한다.** 축이 달라 한쪽을 고치면 다른 쪽이 깨진다.
+  시험이 **둘을 함께** 잰다 — 한쪽만 재면 갈린 것이 안 보인다.
 
 - **2026-08-28 (321차)** — **사슬 집계 생성기와 `check_all` 12단계**([Phase 172](feature_task/phase_172.md)<!--r643551531233-->).
   `traceability` type 을 검사기 여덟 자리에 등재하고 `gen_traceability.py` 를 세웠다.

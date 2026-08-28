@@ -558,6 +558,28 @@ INLINE_CODE = re.compile(r"`[^`]*`")
 LINK_OPEN = re.compile(r"\]\(")
 
 
+CR_BYTE = bytes([13])               # E5 — 이스케이프를 쓰지 않는다(문서로 옮길 때 실제 바이트가 된다)
+
+
+def check_line_endings(path: Path, rel: str) -> list[Finding]:
+    """E5 — 문서에 CR 바이트가 있나 (체계 §4.6 v8.151 · Q-148 · 2026-08-28).
+
+    🔴 `load()` 를 «못 쓴다» — `read_text()` 는 universal newlines 라
+       CRLF 를 조용히 LF 로 접어 준다. 이 검사만 바이트를 그대로 본다.
+    🔴 요구 SR-18 의 «결과» 축이다 — 원인 축(`write_text` 호출 금지)은 저장소 «소스» 만 덮고,
+       세션이 즉석에서 돌린 코드는 소스로 남지 않아 그 그물에 안 걸린다.
+    🔴 «혼합» 도 잡는다 — 실물이 125줄 중 2줄만 CRLF 였다(2026-08-27 실사고).
+    """
+    raw = path.read_bytes()
+    if CR_BYTE not in raw:
+        return []
+    n = raw.count(CR_BYTE)
+    line = raw[:raw.index(CR_BYTE)].count(b"\n") + 1
+    return [Finding("E5", rel, line, f"CR 바이트 {n}개 — 줄끝은 LF 다",
+                    "write_bytes 로 되쓴다 (체계 §4.6 · 요구 SR-18)."
+                    " 손 확인은 od -c 나 파이썬 바이트 세기로 한다")]
+
+
 def check_unclosed_links(doc: Doc) -> list[Finding]:
     """E4 링크 괄호가 닫히지 않았다 (2026-08-26 · 298차).
 
@@ -1725,7 +1747,7 @@ ANY_TYPE: frozenset = frozenset()
 #    기본값을 두면 새 코드가 «조용히» 보편으로 분류되어 완전성 검사가 헛돈다
 #    (2026-08-26: 그렇게 짰다가 시험이 잡았다).
 UNIVERSAL_CODES = (
-    "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4", "F5",
+    "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
     "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
     "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
@@ -4202,6 +4224,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         if docs == WORKSPACE_DOC_DIR and CLOSED_HANDOFF_DIR in path.parts:
             continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거
         doc = load(path, root)
+        findings += check_line_endings(path, doc.rel)
         findings += check_fence(doc)
         findings += check_tables(doc)
         findings += check_unclosed_links(doc)
@@ -4251,14 +4274,14 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     return findings
 
 
-CODE_ORDER = ["E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4", "F5",
+CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
               "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
-    "E4": "링크 괄호가 닫히지 않았다",
+    "E4": "링크 괄호가 닫히지 않았다", "E5": "CR 바이트가 있다 (줄끝은 LF)",
     "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
     "F4": "type 규격 밖", "F5": "type × status 조합이 규격 밖",
     "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",

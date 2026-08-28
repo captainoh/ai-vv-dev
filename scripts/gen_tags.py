@@ -39,6 +39,18 @@ INDEX = "Tag.md"
 NL = chr(10)
 CR = chr(13)
 
+def read_doc(path: Path) -> str:
+    """문서를 읽는다 — CRLF 를 LF 로 접어서 준다 (Q-148 · 2026-08-28).
+
+    🔴 «파싱하는 쪽» 은 전부 이것을 쓴다. 종전에는 자리마다 갈렸고,
+       `anchor_by_file()` 이 `"---" + NL` 로 frontmatter 를 판정하다
+       CRLF 파일을 «통째로» 건너뛰어 Phase 색인의 열쇠가 안 붙었다(2026-08-27 실사고).
+    🔴 바이트를 되비교하는 자리는 이것을 쓰지 «않는다» — 접어서 읽으면
+       「바뀌었나」 판정이 무너진다. 그 자리는 read_bytes() 를 그대로 둔다.
+    """
+    return path.read_bytes().decode("utf-8").replace(CR + NL, NL)
+
+
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
 # 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다(체계 §4.3.1 · v8.103).
 #   이름 있는 그룹을 쓴다: 자리로 세면 경로가 끼어들 때 뒤가 밀린다.
@@ -133,7 +145,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
         if not top.is_dir():
             continue
         for path in sorted(top.rglob("*.md")):
-            raw = path.read_bytes().decode("utf-8").replace(CR + NL, NL)
+            raw = read_doc(path)
             # 🔴 사전 «자신» 의 파일 닻은 거둔다 — 본문은 건너뛰지만
             #    그 파일도 가리킴의 대상이라, 빼면 그 참조가 «죽은 열쇠» 로 오보된다.
             if path.name == INDEX:
@@ -199,7 +211,7 @@ def read_dict(base: Path) -> dict:
     for d in sorted(base.rglob(INDEX), key=lambda p: len(p.parts)):
         if not d.exists():
             continue
-        for line in d.read_bytes().decode("utf-8").split(NL):
+        for line in read_doc(d).split(NL):
             m = DICT_ROW.match(line)
             if not m:
                 continue
@@ -579,8 +591,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
           if mt and mt.group(1) in GENERATED:
               continue                      # 색인도 생성물이다
           seen_paths.add(path)
-          raw = path.read_bytes()
-          text = raw.decode("utf-8").replace(CR + NL, NL)
+          text = read_doc(path)
           lines = text.split(NL)
           live = _live_text(text).split(NL)
           rel = path.relative_to(root).as_posix()
@@ -776,7 +787,7 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
         rel = f.relative_to(root).as_posix()
         if "/module_task/" in rel:
             continue
-        text = f.read_bytes().decode("utf-8")
+        text = read_doc(f)
         while True:
             num = "t" + str(secrets.randbelow(9 * 10 ** 11) + 10 ** 11)
             if num[1:] not in taken:
@@ -830,7 +841,7 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
             rel = f.relative_to(root).as_posix()
             if any(x in "/" + rel for x in SKIP_PARTS):
                 continue
-            raw = f.read_bytes().decode("utf-8")
+            raw = read_doc(f)
             if _is_generated(raw):
                 continue
             lines = raw.split(NL)
@@ -868,7 +879,7 @@ def anchor_by_file(base: Path) -> dict:
     """해석된 파일 경로 → 그 파일의 «파일 닻» 번호."""
     out = {}
     for f in base.rglob("*.md"):
-        raw = f.read_bytes().decode("utf-8")
+        raw = read_doc(f)
         if not raw.startswith("---" + NL):
             continue
         end = raw.find(NL + "---" + NL, 3)

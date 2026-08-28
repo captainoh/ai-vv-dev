@@ -2377,3 +2377,45 @@ class TestTypeSetsAreWithinSpec(unittest.TestCase):
                       "[계획](Works/x/work_plan.md)\n")
                 found = codes(C.check_closed_issues(r.root, r.root / "documents"))
                 self.assertIn("W4", found, f"type: {kind} 에서 W4 가 침묵한다")
+
+class TestLineEndings(unittest.TestCase):
+    """`E5` — 문서에 CR 바이트가 있나 (체계 §4.6 v8.151 · Q-148 · 2026-08-28).
+
+    🔴 `load()` 를 안 쓴다 — `read_text()` 가 CRLF 를 조용히 접어 «안 보이게» 한다.
+       그래서 이 시험은 바이트로 파일을 만든다.
+    """
+
+    BODY = "---\ntype: reference\nupdated: 2026-08-28\nstatus: draft\n---\n\n# 문서\n\n본문\n"
+
+    def _codes(self, raw: bytes) -> list[str]:
+        with TempRepo() as r:
+            p = r.root / "documents" / "x.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(raw)
+            return codes(C.check_line_endings(p, "documents/x.md"))
+
+    def test_lf_is_silent(self):
+        """V1 — 순수 LF 는 침묵한다."""
+        self.assertEqual(self._codes(self.BODY.encode("utf-8")), [])
+
+    def test_crlf_is_caught(self):
+        """V2 — 전량 CRLF."""
+        raw = self.BODY.replace("\n", "\r\n").encode("utf-8")
+        self.assertEqual(self._codes(raw), ["E5"])
+
+    def test_mixed_is_caught(self):
+        """V3 — 🔴 «혼합» 도 잡는다. 실물이 125줄 중 2줄만 CRLF 였다."""
+        raw = self.BODY.encode("utf-8").replace(b"# ", b"\r# ", 1)
+        self.assertEqual(self._codes(raw), ["E5"])
+
+    def test_counts_and_points_at_the_first_line(self):
+        """개수와 «첫 자리» 를 낸다 — 전량 훑지 않고 그 줄부터 본다."""
+        raw = self.BODY.replace("\n", "\r\n").encode("utf-8")
+        with TempRepo() as r:
+            p = r.root / "documents" / "x.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(raw)
+            f = C.check_line_endings(p, "documents/x.md")[0]
+        self.assertEqual(f.line, 1)
+        self.assertIn(str(raw.count(bytes([13]))), f.message)
+

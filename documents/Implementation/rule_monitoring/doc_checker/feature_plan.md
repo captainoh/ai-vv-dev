@@ -586,6 +586,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 73 | `검사 L4` — 파일명 ↔ `type` | [`walkthrough_type_integrity`](../../../Works/walkthrough_type_integrity/work_plan.md)<!--r374091521888--> |
 | 76 | `check_all` 7단계 | **없다** — Feature 하나라 조율이 없었다 |
 | 77 | `검사 W8` 계측 | [`task_item_length_metric`](../../../Works/task_item_length_metric/work_plan.md)<!--r987463404563--> |
+| 170 | `검사 E5` — 문서의 CR 바이트 | [`doc_eol_check`](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 
 **이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
 
@@ -603,6 +604,14 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-28 (318차)** — **`검사 E5`** — 문서에 CR 바이트가 있나([Phase 170](feature_task/phase_170.md)<!--r460117355138-->).
+  요구 `SR-18` 의 **「결과」 축**이다 — 원인 축(소스에서 그 호출 금지)의 대상이 저장소 소스라
+  **세션이 즉석에서 돌린 코드**가 안 걸린다. 넷째 사고가 그 자리에서 났다.
+  **`load()` 를 못 쓴다** — `read_text()` 가 universal newlines 라 CRLF 를 조용히 접는다.
+  🔴 **`E` 의 뜻을 넓혔다** — CRLF 는 렌더를 안 깨뜨리므로 종전 정의로는 오류가 못 된다.
+  피해가 «조용해» 경고로 열면 래칫이 흡수하므로 **「도구가 조용히 건너뛴다」** 를 더했다.
+  등재처 넷 · 시험 넷 · 소급 **1건**(`.md` 1,427개 중).
 
 - **2026-08-28 (317차)** — **`검사 D5` 가 「한 파일형 변경이력」을 경위로 안 봤다**([Phase 169](feature_task/phase_169.md)<!--r156355179503-->).
   **§8.2 의 예외 표가 뿌리다** — 「변경이력 로그」 행에 `Changelog/` **폴더만** 적혀 있어

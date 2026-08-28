@@ -115,3 +115,30 @@ def test_inline_code_span_is_left_alone(tmp_path: Path) -> None:
     docs, src = _repo(tmp_path, "예시는 `[경위](b.md)` 처럼 적는다\n")
     G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
     assert "`[경위](b.md)`" in src.read_text(encoding="utf-8")
+
+# ── 줄끝 ─────────────────────────────────────────────────────────────
+def test_crlf_file_still_yields_its_anchor(tmp_path: Path) -> None:
+    """🔴 CRLF 파일을 «통째로 건너뛰지» 않는다 (Q-148 · 2026-08-28).
+
+    2026-08-27 실사고 — frontmatter 판정이 `"---" + LF` 라
+    CRLF 파일에서 False 를 내고, Phase 색인의 열쇠가 안 붙었다.
+    """
+    docs = tmp_path / "documents"
+    docs.mkdir()
+    body = FM.replace("status: draft\n", "status: draft\ntag: t770415503388\n")
+    (docs / "crlf.md").write_bytes(body.replace("\n", "\r\n").encode("utf-8"))
+
+    got = G.anchor_by_file(docs)
+    assert got == {(docs / "crlf.md").resolve(): "770415503388"}
+
+
+def test_mixed_line_endings_still_yield_the_anchor(tmp_path: Path) -> None:
+    """실물이 «혼합» 이었다 — 125줄 중 2줄만 CRLF 였다."""
+    docs = tmp_path / "documents"
+    docs.mkdir()
+    body = FM.replace("status: draft\n", "status: draft\ntag: t770415503388\n")
+    raw = body.encode("utf-8").replace(b"# \xeb\xac\xb8\xec\x84\x9c", b"# \r\xeb\xac\xb8\xec\x84\x9c")
+    (docs / "mixed.md").write_bytes(raw)
+
+    got = G.anchor_by_file(docs)
+    assert got == {(docs / "mixed.md").resolve(): "770415503388"}

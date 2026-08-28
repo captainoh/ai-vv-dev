@@ -58,7 +58,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 
 ```text
 documents/SDD/
-├─ rule_monitoring_design.md      ← 이 파일. 진입점 · §0 이행표 · 문서맵
+├─ rule_monitoring_design.md      ← 이 파일. 진입점 · 문서맵 (선언은 §4 로 이사)
 └─ rule_monitoring/
     ├─ 01_categories.md      §1              무엇을 감시하는가 — 다섯 범주
     ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
@@ -81,7 +81,7 @@ documents/SDD/
 
 | 절 | 무엇을 정하나 | 파일 (`rule_monitoring/`) |
 |---|---|---|
-| §0 | 요구 → 절 이행표 | **이 파일** 위쪽 |
+| §0 | 이행 선언 **포인터** | `Traceability.md` §4.2 (2026-08-28 이사) |
 | §1 | 다섯 범주 · 검사기와 hook 의 구분 | [01_categories](rule_monitoring/01_categories.md)<!--r475985684991--> |
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**(§2.4) | [02_overview](rule_monitoring/02_overview.md)<!--r341432359681--> |
 | §3.1·§3.7 | `hook H2` — 문서 규격과 신설 환기 | [03a_hook_doc](rule_monitoring/03a_hook_doc.md)<!--r578108176232--> |
@@ -117,7 +117,7 @@ documents/SDD/
 
 | 하려는 것 | 열 파일 |
 |---|---|
-| 어느 요구가 어디서 이행되나 | **이 파일** §0 |
+| 어느 요구가 어디서 이행되나 | `Traceability.md` §4.2 |
 | hook 하나의 동작을 안다 | 위 대응표에서 그 `hook` 파일 하나 |
 | 검사기·기준선을 안다 | 위 대응표의 §2 + §4 |
 | **문서를 «고치는» 도구를 안다** | **§helper** — 검사기는 보고만 한다 |

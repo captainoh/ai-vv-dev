@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-28 | `v8.155` | [이행 선언에 `MRS` 자리와 절 열쇠를 달았다](Changelog/change_log_2026-08-28_v8.155_declaration_seed_and_keys.md)<!--r113484800007--> | Traceability.md §4.0·§4.2 · templates.md — `Traceability` 양식 신설 |
 | 2026-08-28 | `v8.154` | [이행표를 `Traceability.md` §4 로 옮겼다](Changelog/change_log_2026-08-28_v8.154_declaration_moved.md)<!--r690409176780--> | 03a_chain.md §3.4.2<!--r399211200371--> — 자리 규격 재작성 · 진입점 다섯 · 검사 넷 |
 | 2026-08-28 | `v8.153` | [문서가 «없는 코드 심볼» 을 가리키면 알린다 (`검사 R4`)](Changelog/change_log_2026-08-28_v8.153_doc_symbol_liveness.md)<!--r509233231691--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 신설 · 코드 스팬 규격 · 등재처 넷 |
 | 2026-08-28 | `v8.152` | [사슬 집계를 담을 `type` 을 열었다 (`traceability`)](Changelog/change_log_2026-08-28_v8.152_traceability_type.md)<!--r184251530396--> | 04_format.md §4.2.0<!--r227778700382--> · §4.2.4<!--r105895485722--> · 02_map.md · templates.md |

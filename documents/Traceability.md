@@ -94,6 +94,23 @@ tag: t180225282494
 > **생성물이 아니다** — 요구·절은 파일이 아니라 **«표의 행»** 이라 frontmatter 를 붙일
 > 자리가 없다. 모아 올릴 아래가 없으므로 이 표가 사슬의 **가장 아래 선언**이다.
 
+### 4.0 시장 요구 → 운용
+
+**이 프로젝트에는 `MRS` 가 없다** — 도구형이라 시장 요구 층을 두지 않는다([체계 §1.1](documentation_system/01_scope.md)<!--r675127520621-->).
+**그래도 절을 연다** — `MRS` 를 둔 프로젝트가 이 문서를 본보기로 쓸 때
+**어느 자리에 무엇을 적는지** 보이지 않으면 그 층을 통째로 빠뜨린다.
+
+| 시장 요구 | 이 운용들이 이행한다 |
+|---|---|
+| — | **이 프로젝트에는 없다.** `MRS` 를 둔 프로젝트가 여기를 채운다 |
+
+> **씨앗이다 — 채우는 법은 §4.1 과 같다.** 첫 칸에 `MRS-nnnn`, 둘째 칸에
+> 그것을 이행하는 `OC-` 를 나열한다. **비워 두지 말고 「없다」고 적는다** —
+> 빈칸은 *「대응이 없다」* 로 읽히는데 사실은 **「그 층이 없다」** 이다.
+>
+> **집계(§1)에는 «열을 내지 않는다»** 🔴 — 없는 단을 0 으로 세면
+> 도구형 프로젝트마다 없는 결함이 수십 건 뜬다. 이 절과 §1 은 규칙이 다르다.
+
 ### 4.1 운용 → 요구
 
 | 시나리오 | 이 요구들이 이행한다 |
@@ -114,73 +131,73 @@ tag: t180225282494
 
 | 요구 | 어느 설계 | 절 | 이행물 |
 |---|---|---|---|
-| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `rule_monitoring_design` | **§1**(범주 `D`) · **§3.11**·**§3.11.1** | 외부 검토자 · hook · 층 판정 |
-| [SR-30]<!--r880583194675--> 문서 사이의 연쇄 | `rule_monitoring_design` | **§4** (+§1 끝·§2.1) | 변경 계약 · 공통 규칙 |
-| [SR-31]<!--r987475076542--> 코드 변경 «환기» | `rule_monitoring_design` | **§3.4** | `hook H3` — **되먹임**(08-04) |
-| [SR-32]<!--r561898453301--> 문서 규격 이탈 | `rule_monitoring_design` | **§2** 검사기 · **§5** · **§3.9** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
-| [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `rule_monitoring_design` | **§2** · **§1** | (boundary — 만들지 않은 것) |
-| [SR-33]<!--r875951831942--> 작업 순서 | `rule_monitoring_design` | **§3.3** | **`hook H3` 에 흡수**(08-04) |
-| [SR-34]<!--r548586679669--> 관련 파일 짚기 | `rule_monitoring_design` | **§4.2** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
+| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `rule_monitoring_design` | **[§1](SDD/rule_monitoring_design.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/rule_monitoring_design.md)<!--r286005509756-->**·**[§3.11.1](SDD/rule_monitoring_design.md)<!--r507957193423-->** | 외부 검토자 · hook · 층 판정 |
+| [SR-30]<!--r880583194675--> 문서 사이의 연쇄 | `rule_monitoring_design` | **[§4](SDD/rule_monitoring_design.md)<!--r464105706355-->** (+[§1](SDD/rule_monitoring_design.md)<!--r199595199472--> 끝·[§2.1](SDD/rule_monitoring_design.md)<!--r627927397719-->) | 변경 계약 · 공통 규칙 |
+| [SR-31]<!--r987475076542--> 코드 변경 «환기» | `rule_monitoring_design` | **[§3.4](SDD/rule_monitoring_design.md)<!--r656240867854-->** | `hook H3` — **되먹임**(08-04) |
+| [SR-32]<!--r561898453301--> 문서 규격 이탈 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** 검사기 · **[§5](SDD/rule_monitoring_design.md)<!--r297807378910-->** · **[§3.9](SDD/rule_monitoring_design.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
+| [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** · **[§1](SDD/rule_monitoring_design.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
+| [SR-33]<!--r875951831942--> 작업 순서 | `rule_monitoring_design` | **[§3.3](SDD/rule_monitoring_design.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
+| [SR-34]<!--r548586679669--> 관련 파일 짚기 | `rule_monitoring_design` | **[§4.2](SDD/rule_monitoring_design.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
 | ~~`SR-35`~~ | `rule_monitoring_design` | — | **[SR-31]<!--r987475076542--> 로 통합**(2026-08-03) |
 | [SR-36]<!--r819939602229--> 절차의 skill 화 | `rule_monitoring_design` | **이 설계의 몫이 아니다** | [skill_layer_design](SDD/skill_layer_design.md)<!--r455557823047--> |
-| [SR-37]<!--r955597073367--> 세션 «시작» | `rule_monitoring_design` | **§3.6** | `hook H1` |
-| [SR-38]<!--r901241810152--> 세션 «종료» | `rule_monitoring_design` | **§3.5** | `hook H4` |
-| [SR-39]<!--r152053730242--> 답변 가독성 | `rule_monitoring_design` | **§3.2** | 답변 검사 — **1단(알림형)** · 로그는 option |
-| [SR-40]<!--r260158705239--> 문서 신설 «환기» | `rule_monitoring_design` | **§3.7** | `hook H2` 확장 |
-| [SR-41]<!--r659844952337--> 환기의 «이행» | `rule_monitoring_design` | **§3.8** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
-| [SR-17]<!--r752303719889--> 회귀 점검 | `rule_monitoring_design` | **§9** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
-| [SR-42]<!--r398065835275--> 사슬 대조 | `rule_monitoring_design` | **§10** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
-| [SR-18]<!--r838906753666--> 줄끝 — 원인 | `rule_monitoring_design` | **§11** | `write_bytes` 규칙 |
-| [SR-66]<!--r822742061632--> 줄끝 — 결과 | `rule_monitoring_design` | **§2 · §11.1** | `검사 E5` — 문서의 CR 바이트 |
-| [SR-46]<!--r278053714655--> 문서 → 코드 심볼 | `rule_monitoring_design` | **§2** | `검사 R4` — `검사 R3` 의 거울상 |
-| [SR-19]<!--r666153105159--> 검사가 언어에 안 매인다 | `rule_monitoring_design` | **§2** | 언어 표 — 대상 0건이면 알린다 |
-| [SR-55]<!--r788271081410--> Tag 표기의 금지 조항 | `rule_monitoring_design` | **§13.2** | `검사 D15` — 중첩 · 표시 글자 · 열쇠 없는 링크 (2026-08-25) |
-| [SR-62]<!--r382116142892--> 배포본의 이름 위반 알림 | `rule_monitoring_design` | **§13** | `검사 D15` — 배포된 자리까지 잰다 (2026-08-21 신설) |
-| [SR-64]<!--r640388215771--> Tag 판정의 범위 | `rule_monitoring_design` | **§13.3** | `검사 D15` — 닻이 사는 모든 자리 (2026-08-21) |
-| [SR-65]<!--r285730419664--> 닻을 못 거둘 때 | `rule_monitoring_design` | **§13.4** | `검사 D15` — 해소 판정을 유보한다 (2026-08-21) |
+| [SR-37]<!--r955597073367--> 세션 «시작» | `rule_monitoring_design` | **[§3.6](SDD/rule_monitoring_design.md)<!--r882574952911-->** | `hook H1` |
+| [SR-38]<!--r901241810152--> 세션 «종료» | `rule_monitoring_design` | **[§3.5](SDD/rule_monitoring_design.md)<!--r205802159187-->** | `hook H4` |
+| [SR-39]<!--r152053730242--> 답변 가독성 | `rule_monitoring_design` | **[§3.2](SDD/rule_monitoring_design.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
+| [SR-40]<!--r260158705239--> 문서 신설 «환기» | `rule_monitoring_design` | **[§3.7](SDD/rule_monitoring_design.md)<!--r624051512088-->** | `hook H2` 확장 |
+| [SR-41]<!--r659844952337--> 환기의 «이행» | `rule_monitoring_design` | **[§3.8](SDD/rule_monitoring_design.md)<!--r499634772542-->** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
+| [SR-17]<!--r752303719889--> 회귀 점검 | `rule_monitoring_design` | **[§9](SDD/rule_monitoring_design.md)<!--r640768083103-->** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
+| [SR-42]<!--r398065835275--> 사슬 대조 | `rule_monitoring_design` | **[§10](SDD/rule_monitoring_design.md)<!--r199281884634-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
+| [SR-18]<!--r838906753666--> 줄끝 — 원인 | `rule_monitoring_design` | **[§11](SDD/rule_monitoring_design.md)<!--r962239496057-->** | `write_bytes` 규칙 |
+| [SR-66]<!--r822742061632--> 줄끝 — 결과 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262--> · [§11.1](SDD/rule_monitoring_design.md)<!--r712779102028-->** | `검사 E5` — 문서의 CR 바이트 |
+| [SR-46]<!--r278053714655--> 문서 → 코드 심볼 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** | `검사 R4` — `검사 R3` 의 거울상 |
+| [SR-19]<!--r666153105159--> 검사가 언어에 안 매인다 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** | 언어 표 — 대상 0건이면 알린다 |
+| [SR-55]<!--r788271081410--> Tag 표기의 금지 조항 | `rule_monitoring_design` | **[§13.2](SDD/rule_monitoring_design.md)<!--r847302615594-->** | `검사 D15` — 중첩 · 표시 글자 · 열쇠 없는 링크 (2026-08-25) |
+| [SR-62]<!--r382116142892--> 배포본의 이름 위반 알림 | `rule_monitoring_design` | **[§13](SDD/rule_monitoring_design.md)<!--r484801294454-->** | `검사 D15` — 배포된 자리까지 잰다 (2026-08-21 신설) |
+| [SR-64]<!--r640388215771--> Tag 판정의 범위 | `rule_monitoring_design` | **[§13.3](SDD/rule_monitoring_design.md)<!--r897430516228-->** | `검사 D15` — 닻이 사는 모든 자리 (2026-08-21) |
+| [SR-65]<!--r285730419664--> 닻을 못 거둘 때 | `rule_monitoring_design` | **[§13.4](SDD/rule_monitoring_design.md)<!--r352846170933-->** | `검사 D15` — 해소 판정을 유보한다 (2026-08-21) |
 | **요구 대응 없음 — 도구** | `rule_monitoring_design` | **§helper** | helper 도구 — 「고치는 쪽」. 목록은 §helper 이 갖는다 |
-| **요구 대응 없음 — 구성** | `rule_monitoring_design` | **§12** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
-| [SR-01]<!--r510676956053--> 단일 원본 배포 | `typed_manifest_design` | **§3**·**§5** | 저장소 구조 · `install.ps1` |
-| [SR-02]<!--r606710443839--> 선언으로 배포 대상 정의 | `typed_manifest_design` | **§4** | 타입형 `manifest.yaml` |
-| [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `typed_manifest_design` | **§13.4** | merge-block 마커 2종 |
-| [SR-04]<!--r203713749482--> 멱등 | `typed_manifest_design` | **§5.2** | 멱등 장치 2개 |
-| [SR-05]<!--r936106556288--> 새 장치에서 재현 | `typed_manifest_design` | **§13**·**§13.2** | 적용기 5단계 |
-| [SR-06]<!--r522389881670--> stale 정리 | `typed_manifest_design` | **§5.2** | `-Prune`(미리보기 선행) |
-| [SR-07]<!--r435962722164--> 실행 전 계획 제시 | `typed_manifest_design` | **§5.2**·**§13.2** | `-DryRun` |
-| [SR-08]<!--r780487409877-->·[SR-09]<!--r950549017240--> 장치 종속 값 · 3층 규약 | `typed_manifest_design` | **§13.2**·**§13.3** | 플레이스홀더 치환 · 규약 3층 |
-| [SR-13]<!--r848351712714--> 기계 점검 | `typed_manifest_design` | **§13.6** | `-Validate` |
-| [SR-14]<!--r561515173240--> 선언 파일에도 절대경로 금지 | `typed_manifest_design` | **§13.5** | 치환 순서 제약 |
-| [SR-15]<!--r932381583886--> 단계 건너뛰기 | `typed_manifest_design` | **§13.2** | `-SkipMcp` |
-| [SR-16]<!--r450574559537--> 잔여 작업 안내 | `typed_manifest_design` | **§13.2** | 종료 시 수동 단계 목록 |
-| [SR-61]<!--r805214130710--> 배포본의 닻 | `typed_manifest_design` | **§13.7** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
+| **요구 대응 없음 — 구성** | `rule_monitoring_design` | **[§12](SDD/rule_monitoring_design.md)<!--r554792231098-->** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
+| [SR-01]<!--r510676956053--> 단일 원본 배포 | `typed_manifest_design` | **[§3](SDD/typed_manifest_design.md)<!--r950512311144-->**·**[§5](SDD/typed_manifest_design.md)<!--r504749541962-->** | 저장소 구조 · `install.ps1` |
+| [SR-02]<!--r606710443839--> 선언으로 배포 대상 정의 | `typed_manifest_design` | **[§4](SDD/typed_manifest_design.md)<!--r471504244070-->** | 타입형 `manifest.yaml` |
+| [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `typed_manifest_design` | **[§13.4](SDD/typed_manifest_design.md)<!--r949639983795-->** | merge-block 마커 2종 |
+| [SR-04]<!--r203713749482--> 멱등 | `typed_manifest_design` | **[§5.2](SDD/typed_manifest_design.md)<!--r433968925621-->** | 멱등 장치 2개 |
+| [SR-05]<!--r936106556288--> 새 장치에서 재현 | `typed_manifest_design` | **[§13](SDD/typed_manifest_design.md)<!--r924630875732-->**·**[§13.2](SDD/typed_manifest_design.md)<!--r592819346003-->** | 적용기 5단계 |
+| [SR-06]<!--r522389881670--> stale 정리 | `typed_manifest_design` | **[§5.2](SDD/typed_manifest_design.md)<!--r433968925621-->** | `-Prune`(미리보기 선행) |
+| [SR-07]<!--r435962722164--> 실행 전 계획 제시 | `typed_manifest_design` | **[§5.2](SDD/typed_manifest_design.md)<!--r433968925621-->**·**[§13.2](SDD/typed_manifest_design.md)<!--r592819346003-->** | `-DryRun` |
+| [SR-08]<!--r780487409877-->·[SR-09]<!--r950549017240--> 장치 종속 값 · 3층 규약 | `typed_manifest_design` | **[§13.2](SDD/typed_manifest_design.md)<!--r592819346003-->**·**[§13.3](SDD/typed_manifest_design.md)<!--r114306707585-->** | 플레이스홀더 치환 · 규약 3층 |
+| [SR-13]<!--r848351712714--> 기계 점검 | `typed_manifest_design` | **[§13.6](SDD/typed_manifest_design.md)<!--r301070620400-->** | `-Validate` |
+| [SR-14]<!--r561515173240--> 선언 파일에도 절대경로 금지 | `typed_manifest_design` | **[§13.5](SDD/typed_manifest_design.md)<!--r498024843046-->** | 치환 순서 제약 |
+| [SR-15]<!--r932381583886--> 단계 건너뛰기 | `typed_manifest_design` | **[§13.2](SDD/typed_manifest_design.md)<!--r592819346003-->** | `-SkipMcp` |
+| [SR-16]<!--r450574559537--> 잔여 작업 안내 | `typed_manifest_design` | **[§13.2](SDD/typed_manifest_design.md)<!--r592819346003-->** | 종료 시 수동 단계 목록 |
+| [SR-61]<!--r805214130710--> 배포본의 닻 | `typed_manifest_design` | **[§13.7](SDD/typed_manifest_design.md)<!--r633091377038-->** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
 | [SR-10]<!--r837442057675-->~[SR-12]<!--r581489737230--> 품질(하드코딩·미리보기·이른 실패) | `typed_manifest_design` | 🔴 **절이 없다** | **미충족** — 배포기 코드가 지키나 설계에 절이 없다 |
-| [SR-20]<!--r974458169538-->~[SR-26]<!--r363013313210-->·[SR-29]<!--r499982228672--> | `typed_manifest_design` | **§9** | `boundary` — 만들지 않은 것 |
-| [SR-50]<!--r685513327852--> 문서 작성규칙 | `documentation_system_design` | **§1**·**§2** | `documents/documentation_system/` — 규칙 문서 |
-| [SR-52]<!--r565875248294--> 추적 가능성 | `documentation_system_design` | **§3** | [체계 §4.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
-| [SR-53]<!--r500305489772--> 이름 사전의 배치 | `documentation_system_design` | **§3.1** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
-| ~~`SR-54`~~[SR-54]<!--r709669863690--> 추적 ID 의 정의처 | `documentation_system_design` | ~~**§3.2**~~ | **2026-08-20 철회** — 요구가 철회됐다 |
-| [SR-55]<!--r788271081410--> 표기 2종 | `documentation_system_design` | **§3.4** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
-| [SR-56]<!--r890533981700--> 사전의 사람 입력 | `documentation_system_design` | **§3.5** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
-| [SR-57]<!--r863405538484--> 갱신은 별명만 | `documentation_system_design` | **§3.6** | 별명이 「문서명 + 절」을 담는다 |
-| [SR-58]<!--r415299667129--> 원문 변경은 별도 모드 | `documentation_system_design` | **§3.7** | 추론과 조회를 가른다 |
-| [SR-59]<!--r646308525683--> 후보만 내고 판별은 넘긴다 | `documentation_system_design` | **§3.8** | 두 단계 — 출력과 적용 |
-| [SR-60]<!--r482523573845--> 대상은 두 갈래 | `documentation_system_design` | **§3.3** | `.md` 와 소스 — 주석 문법을 파싱하지 않는다 |
-| [SR-61]<!--r805214130710--> 배포본의 닻 | `documentation_system_design` | **§3.9** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
-| [SR-53]<!--r500305489772--> 참조 동기화 범위 | `documentation_system_design` | **§3.3** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §4.3.1]<!--r813540782699--> |
-| [SR-36]<!--r819939602229--> 절차를 skill 로 | `skill_layer_design` | **§1** 층의 `boundary`·구성 · **§2** 묶음 |  |
-| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `skill_layer_design` | **§3** — 상세는 [typed_manifest_design](SDD/typed_manifest_design.md)<!--r993724034032--> 이 갖는다 |  |
-| [SR-32]<!--r561898453301--> 규격 이탈 검출 | `skill_layer_design` | **§4** — `skills/` 축은 `documents/` 밖이다 |  |
-| [SR-10]<!--r837442057675--> 절대경로 금지 | `skill_layer_design` | **§1.2** — 엔진이 어디 살든 인자로 받는다 |  |
-| `SR-53`(사전 배치) · `DD-DS-04` | `tag_tool_design` | **§1**·**§2** |  |
-| `SR-55`(표기 2종) · `DD-DS-07` | `tag_tool_design` | **§1** |  |
-| `SR-56`(사람 입력·왕복) · `DD-DS-08` | `tag_tool_design` | **§1**·**§2** |  |
-| `SR-57`(별명만 갱신) · `DD-DS-09` | `tag_tool_design` | **§2** |  |
-| `SR-58`(모드 분리) · `DD-DS-10` | `tag_tool_design` | **§4** |  |
-| `SR-59`(후보·판별) · `DD-DS-11` | `tag_tool_design` | **§4** |  |
-| `SR-60`(대상 두 갈래) · `DD-DS-06` | `tag_tool_design` | **§3** |  |
-| `SR-55`(표기 2종) · [체계 §4.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `tag_tool_design` | **§6** |  |
-| `SR-55`(표기 2종)의 **금지** · [체계 §4.3.1]<!--r813540782699--> 「중첩형」 | `tag_tool_design` | **§7** |  |
-| `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `tag_tool_design` | **§4**·**§6** |  |
+| [SR-20]<!--r974458169538-->~[SR-26]<!--r363013313210-->·[SR-29]<!--r499982228672--> | `typed_manifest_design` | **[§9](SDD/typed_manifest_design.md)<!--r957727272078-->** | `boundary` — 만들지 않은 것 |
+| [SR-50]<!--r685513327852--> 문서 작성규칙 | `documentation_system_design` | **[§1](SDD/documentation_system_design.md)<!--r378441645391-->**·**[§2](SDD/documentation_system_design.md)<!--r478395455035-->** | `documents/documentation_system/` — 규칙 문서 |
+| [SR-52]<!--r565875248294--> 추적 가능성 | `documentation_system_design` | **[§3](SDD/documentation_system_design.md)<!--r615028356440-->** | [체계 §4.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
+| [SR-53]<!--r500305489772--> 이름 사전의 배치 | `documentation_system_design` | **[§3.1](SDD/documentation_system_design.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
+| ~~`SR-54`~~[SR-54]<!--r709669863690--> 추적 ID 의 정의처 | `documentation_system_design` | ~~**[§3.2](SDD/documentation_system_design.md)<!--r421715615669-->**~~ | **2026-08-20 철회** — 요구가 철회됐다 |
+| [SR-55]<!--r788271081410--> 표기 2종 | `documentation_system_design` | **[§3.4](SDD/documentation_system_design.md)<!--r882914496327-->** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
+| [SR-56]<!--r890533981700--> 사전의 사람 입력 | `documentation_system_design` | **[§3.5](SDD/documentation_system_design.md)<!--r178746036291-->** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
+| [SR-57]<!--r863405538484--> 갱신은 별명만 | `documentation_system_design` | **[§3.6](SDD/documentation_system_design.md)<!--r240012270076-->** | 별명이 「문서명 + 절」을 담는다 |
+| [SR-58]<!--r415299667129--> 원문 변경은 별도 모드 | `documentation_system_design` | **[§3.7](SDD/documentation_system_design.md)<!--r638945300112-->** | 추론과 조회를 가른다 |
+| [SR-59]<!--r646308525683--> 후보만 내고 판별은 넘긴다 | `documentation_system_design` | **[§3.8](SDD/documentation_system_design.md)<!--r549198146629-->** | 두 단계 — 출력과 적용 |
+| [SR-60]<!--r482523573845--> 대상은 두 갈래 | `documentation_system_design` | **[§3.3](SDD/documentation_system_design.md)<!--r455034603227-->** | `.md` 와 소스 — 주석 문법을 파싱하지 않는다 |
+| [SR-61]<!--r805214130710--> 배포본의 닻 | `documentation_system_design` | **[§3.9](SDD/documentation_system_design.md)<!--r790384449790-->** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
+| [SR-53]<!--r500305489772--> 참조 동기화 범위 | `documentation_system_design` | **[§3.3](SDD/documentation_system_design.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §4.3.1]<!--r813540782699--> |
+| [SR-36]<!--r819939602229--> 절차를 skill 로 | `skill_layer_design` | **[§1](SDD/skill_layer_design.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/skill_layer_design.md)<!--r794295322084-->** 묶음 |  |
+| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `skill_layer_design` | **[§3](SDD/skill_layer_design.md)<!--r849380673696-->** — 상세는 [typed_manifest_design](SDD/typed_manifest_design.md)<!--r993724034032--> 이 갖는다 |  |
+| [SR-32]<!--r561898453301--> 규격 이탈 검출 | `skill_layer_design` | **[§4](SDD/skill_layer_design.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
+| [SR-10]<!--r837442057675--> 절대경로 금지 | `skill_layer_design` | **[§1.2](SDD/skill_layer_design.md)<!--r316439777549-->** — 엔진이 어디 살든 인자로 받는다 |  |
+| `SR-53`(사전 배치) · `DD-DS-04` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->**·**[§2](SDD/tag_tool_design.md)<!--r153229120598-->** |  |
+| `SR-55`(표기 2종) · `DD-DS-07` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->** |  |
+| `SR-56`(사람 입력·왕복) · `DD-DS-08` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->**·**[§2](SDD/tag_tool_design.md)<!--r153229120598-->** |  |
+| `SR-57`(별명만 갱신) · `DD-DS-09` | `tag_tool_design` | **[§2](SDD/tag_tool_design.md)<!--r153229120598-->** |  |
+| `SR-58`(모드 분리) · `DD-DS-10` | `tag_tool_design` | **[§4](SDD/tag_tool_design.md)<!--r525482671308-->** |  |
+| `SR-59`(후보·판별) · `DD-DS-11` | `tag_tool_design` | **[§4](SDD/tag_tool_design.md)<!--r525482671308-->** |  |
+| `SR-60`(대상 두 갈래) · `DD-DS-06` | `tag_tool_design` | **[§3](SDD/tag_tool_design.md)<!--r660463774686-->** |  |
+| `SR-55`(표기 2종) · [체계 §4.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `tag_tool_design` | **[§6](SDD/tag_tool_design.md)<!--r559592855795-->** |  |
+| `SR-55`(표기 2종)의 **금지** · [체계 §4.3.1]<!--r813540782699--> 「중첩형」 | `tag_tool_design` | **[§7](SDD/tag_tool_design.md)<!--r991805385003-->** |  |
+| `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `tag_tool_design` | **[§4](SDD/tag_tool_design.md)<!--r525482671308-->**·**[§6](SDD/tag_tool_design.md)<!--r559592855795-->** |  |
 
 > **「어느 설계」 칸은 이동하며 «신설» 했다** — 넷을 합치면 `§2` 가 어느 문서의 §2 인지
 > 알 수 없다. 값은 진입점 파일 이름(확장자 뺀 것)이고 **기계가 이 칸으로 문서를 가른다**.
@@ -198,6 +215,13 @@ tag: t180225282494
 `IT-nn` 별 간선이 없다. 칸 신설은 대기열 `Q-156` 이 갖는다.
 
 ## 변경이력
+
+- **2026-08-28 (4차)** — **§4.0 을 열고 §4.2 절 열에 열쇠를 붙였다**(체계 `v8.155`).
+  🔴 **`MRS` 가 없는데도 §4.0 을 연 근거는 «본보기» 다** — 자리가 안 보이면
+  그 층을 둔 프로젝트가 통째로 빠뜨린다. 표에는 「없다」고 적고
+  **단별 현황에는 열을 내지 않는다** — 없는 단을 0 으로 세면 없는 결함이 뜬다.
+  §4.2 의 절 **80곳**이 이제 그 절로 바로 간다. 붙이려고 **절 닻 25개를 심었다** —
+  절반이 닻이 없었다(96쌍 중 49). 사슬 문서의 절은 **설계 항목일 때만** 닻을 받아 왔다.
 
 - **2026-08-28 (3차)** — **§4 이행 선언을 받았다**(체계 `v8.154`).
   다섯 진입점(`SyRS` §0.1 · `SDD` 넷)의 이행표가 **이사해 왔고** 그쪽에는 포인터만 남았다.

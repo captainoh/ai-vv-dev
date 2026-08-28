@@ -17,6 +17,7 @@
   W7  표 열 과다           100칸에서 열이 많으면 셀 안에서 다시 접힌다 (작업 원칙 WP-28)
   R1  표지 없는 지칭어      번호·기호가 어느 계열인지 알 수 없다 (작업 원칙 WP-29)
   R2  가리키는 절이 없다    표지는 맞는데 그 문서에 그 절이 없다 (§4.3.1) — E3 는 파일까지만 본다
+  R4  없는 코드 심볼       문서가 «지금 있는 것처럼» 적은 이름이 코드에 없다 (SR-46)
   L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
   L2  상위 링크 표기 누락   Works 계획서가 상위/변경 대상/없는 이유를 안 밝혔다 (§4.9)
   L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
@@ -1765,7 +1766,7 @@ UNIVERSAL_CODES = (
     "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
     "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
-    "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5",
+    "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
 )
@@ -4102,6 +4103,64 @@ def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
 
 SRC_DIRS = ("scripts", "hooks", "install")
 
+# ── 언어 표 — 소스를 읽는 검사가 «함께» 쓴다 (SR-19 · SDD §2) ──────────────
+#   🔴 확장자를 코드 «안» 에 흩어 두면 언어가 늘 때마다 찾아 고쳐야 하고,
+#      빠뜨리면 검사가 «조용히 꺼진다». 실물: `install/` 은 SRC_DIRS 에 있는데
+#      `.py` 가 0개라 R3 가 `.ps1` 세 파일을 한 번도 안 봤다(2026-08-28).
+#   🔴 이 표에 없는 언어는 «없다» 가 아니라 «안 본다» 다 — `check_lang_coverage` 가 알린다.
+SOURCE_LANGS = (
+    # 이름            확장자                        선언을 «만드는» 줄
+    ("python", (".py",),
+     (r"^\s*(?:def|class)\s+([A-Za-z_]\w*)",
+      r"^\s*([A-Za-z_]\w*)\s*(?::[^=]+)?=[^=]")),
+    ("powershell", (".ps1", ".psm1", ".psd1"),
+     (r"^\s*function\s+([A-Za-z][\w-]*)",
+      r"^\s*\$([A-Za-z_]\w*)\s*=[^=]")),
+)
+LANG_EXTS = frozenset(e for _, exts, _ in SOURCE_LANGS for e in exts)
+LANG_DECL = tuple(re.compile(p) for _, _, pats in SOURCE_LANGS for p in pats)
+
+
+def source_files(root: Path, subs: tuple = SRC_DIRS) -> list:
+    """`SOURCE_LANGS` 가 아는 확장자만 모은다 — 언어를 코드에 박지 않는다(SR-19)."""
+    out: list = []
+    for sub in subs:
+        d = root / sub
+        if not d.is_dir():
+            continue
+        out += [f for f in sorted(d.rglob("*"))
+                if f.is_file() and f.suffix in LANG_EXTS]
+    return out
+
+
+def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
+    """R4 소스가 있는데 «아는 언어가 하나도 없다» (SR-19).
+
+    🔴 침묵과 통과를 가르는 것이 이 조각의 전부다 — 확장자 목록이 대상 저장소와
+       어긋나면 검사는 0건을 내고, 그 0건은 «깨끗함» 과 구별되지 않는다.
+       2026-08-05 에 `D3` 가 목록 파일 개명으로 같은 꼴로 꺼진 적이 있다.
+    """
+    if docs != "documents":
+        return []                       # 축마다 재면 같은 지적이 세 번 뜬다
+    out: list[Finding] = []
+    for sub in SRC_DIRS:
+        d = root / sub
+        if not d.is_dir():
+            continue
+        seen = known = 0
+        for f in d.rglob("*"):
+            if not f.is_file() or "__pycache__" in f.parts or f.name.startswith("."):
+                continue
+            seen += 1
+            known += f.suffix in LANG_EXTS
+        if seen and not known:
+            out.append(Finding(
+                "R4", f"{sub}/", 0,
+                f"소스 {seen}개가 있는데 «아는 언어» 가 없다 — "
+                f"{' · '.join(n for n, _, _ in SOURCE_LANGS)} 만 읽는다",
+                "SOURCE_LANGS 에 그 언어를 더한다 (SR-19)"))
+    return out
+
 
 def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
     """R3 소스의 절 참조가 «죽은 절» 을 가리킨다 (체계 §4.3.1 · SyRS SR-60).
@@ -4124,22 +4183,117 @@ def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
     if not tgts:
         return []
     out: list[Finding] = []
-    for sub in SRC_DIRS:
-        d = root / sub
-        if not d.is_dir():
-            continue
-        for f in sorted(d.rglob("*.py")):
-            rel = str(f.relative_to(root)).replace(chr(92), "/")
-            for i, line in enumerate(
-                    f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                for m in REF_SEC.finditer(line):
-                    lab, num = m.group(1), m.group(2)
-                    if _section_live(lab, num, tgts, f) is False:
-                        out.append(Finding("R3", rel, i,
-                                           f"소스가 «없는 절» 을 가리킨다 — {lab} §{num}",
-                                           line.strip()[:60]))
+    # 🔴 언어는 `SOURCE_LANGS` 가 갖는다 (2026-08-28 · SR-19) — 종전에는 `.py` 만
+    #    훑어 `install/` 의 `.ps1` 세 파일을 한 번도 안 봤다.
+    for f in source_files(root):
+        rel = str(f.relative_to(root)).replace(chr(92), "/")
+        for i, line in enumerate(
+                f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for m in REF_SEC.finditer(line):
+                lab, num = m.group(1), m.group(2)
+                if _section_live(lab, num, tgts, f) is False:
+                    out.append(Finding("R3", rel, i,
+                                       f"소스가 «없는 절» 을 가리킨다 — {lab} §{num}",
+                                       line.strip()[:60]))
     return out
 
+
+# ── R4: 문서가 «없는 코드 심볼» 을 가리킨다 (SR-46 · SDD §2) ──────────────
+#   🔴 `R3` 의 «거울상» 이다 — 저쪽은 소스 → 문서 절, 이쪽은 문서 → 코드 심볼.
+SYM_SPAN = re.compile(r"`([^`\n]{2,60})`")
+SYM_SHAPES = (
+    re.compile(r"^(_[A-Za-z]\w*)$"),                       # 선행 밑줄 `_is_home`
+    re.compile(r"^([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)$"),      # 전대문자 `ID_PATTERNS`
+    re.compile(r"^([A-Za-z_]\w*)\(\)$"),                   # 호출 표기 `scan_ids()`
+)
+
+
+def _declared_symbols(root: Path) -> set:
+    """소스가 «선언» 하는 이름 — 주석의 «언급» 은 세지 않는다.
+
+    🔴 `grep` 으로 대신할 수 없다 — `SKILL_REF`·`TAG_NEST` 는 주석이
+       *«지웠다»* 라고 말하는 자리에만 남아 있어, 언급을 세면 「있다」가 되고
+       이 검사가 그 자리에서 침묵한다(2026-08-28 실측).
+
+    🔴 `tests/` 를 «포함» 한다 — 문서가 시험 helper 를 정당하게 부른다
+       (`hook_attachment_turn()` 은 `tests/helpers.py` 의 실물이다).
+       `R3` 가 `tests/` 를 빼는 것과 축이 다르다 — 저쪽은 «표기를 고치면 시험이
+       깨진다» 이고 이쪽은 «문서가 가리키는 실물이 거기 있다» 다.
+    """
+    out: set = set()
+    for f in source_files(root, SRC_DIRS + ("tests",)):
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            for rx in LANG_DECL:
+                m = rx.match(line)
+                if m:
+                    out.add(m.group(1))
+    return out
+
+
+def _stdlib_names() -> frozenset:
+    """표준 라이브러리·내장 이름 — 이 저장소가 선언하지 않는다.
+
+    실측(2026-08-28): 이것을 안 빼면 `Path` 의 읽기·쓰기 메서드가 호출 표기
+    지적의 **전건**을 차지한다.
+    🔴 그 이름을 여기 «리터럴로» 적지 않는다 — `SR-18` 의 금지 검사가 문 적이 있다.
+    """
+    import builtins
+    import json
+    import os
+    import pathlib
+    import subprocess
+    names = set(dir(builtins))
+    for obj in (pathlib.Path, str, bytes, dict, list, set, re, json, os, subprocess):
+        names |= {n for n in dir(obj) if not n.startswith("__")}
+    return frozenset(names)
+
+
+def check_doc_symbols(root: Path, docs_dir: Path,
+                      docs: str = "documents") -> list[Finding]:
+    """R4 문서가 «없는 코드 심볼» 을 살아 있는 것처럼 가리킨다 (SR-46).
+
+    🔴 «모양을 좁히는 것» 이 이 검사의 전부다. 백틱 스팬을 다 보면 문서·폴더
+       이름(`check_all`·`Project_Task`·`md_to_video`)이 쏟아진다 —
+       실측 512건이 **전건 오탐**이었고, 파일 이름이 «결코 갖지 않는» 세 꼴만
+       남기면 15건이 된다.
+
+    🔴 역사 서술은 «낱말» 이 아니라 «구역» 으로 뺀다 — *「지웠다」*·*「옛 ~」* 로
+       거르면 변종을 놓친다(작업 원칙 WP-31 이 2026-08-19 에 그 실패를 박제했다).
+       빼는 구역은 셋이다 — 변경이력 · 생성물 · 대기열.
+
+    🔴 박제는 대상이 아니다 — 그때의 사실이다. 실측(2026-08-24): 죽은 심볼 언급
+       8건 중 6건이 `phase`·`closed` 였다.
+    """
+    declared = _declared_symbols(root)
+    if not declared:
+        return []                      # 읽을 소스가 없다 — 판정하지 않는다(R2 와 같은 선)
+    std = _stdlib_names()
+    out: list[Finding] = []
+    for f in sorted(docs_dir.rglob("*.md")):
+        doc = load(f, root)
+        if doc.frozen_lines:
+            continue                                   # 박제·누적
+        ty = (doc.frontmatter.get("type") or "").strip()
+        if ty in GENERATED_INDEX_TYPES or "generated_by" in doc.frontmatter:
+            continue                                   # 생성물
+        if doc.name in TASK_FILES:
+            continue                                   # 대기열 — 사건을 서술한다
+        for i, line in enumerate(doc.lines, 1):
+            if doc.in_fence[i - 1] or doc.in_changelog[i - 1]:
+                continue
+            for m in SYM_SPAN.finditer(line):
+                for rx in SYM_SHAPES:
+                    g = rx.match(m.group(1))
+                    if not g:
+                        continue
+                    sym = g.group(1)
+                    if sym in declared or sym in std:
+                        continue
+                    out.append(Finding(
+                        "R4", doc.rel, i,
+                        f"코드에 없는 심볼 — `{m.group(1)}`",
+                        "이름을 맞추거나, 죽은 이름이면 «백틱을 벗긴다» (체계 §4.6)"))
+    return out
 
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
     """R2 가리키는 절이 그 문서에 없다 (체계 §4.3.1).
@@ -4304,6 +4458,8 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)
+    findings += check_lang_coverage(root, docs)
+    findings += check_doc_symbols(root, docs_dir, docs)
     findings += check_code_registry(root)
     findings += check_layer_codes(root)
     findings += check_step_registry(root)
@@ -4313,7 +4469,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -4356,6 +4512,7 @@ CODE_DESC = {
     "D29": "별명과 목적지가 어긋났다",
     "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
     "R3": "소스가 «없는 절» 을 가리킨다",
+    "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",
     "D19": "설계 항목 범위 표기가 낡았다",

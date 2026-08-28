@@ -74,6 +74,7 @@ tag: t489237488650
 | `doc_consistency_audit` | [문서 정합성 감사 — 2026-07-30 세션 전체 대조](doc_consistency_audit/walkthrough.md)<!--r813158083777--> | 2026-08-02 |
 | `doc_eol_check` | [문서의 줄끝을 검사가 보게 한다](doc_eol_check/walkthrough.md)<!--r808572276769--> | 2026-08-28 |
 | `doc_ref_hidden_key` | [`documents/` 의 참조에도 열쇠를 붙인다](doc_ref_hidden_key/walkthrough.md)<!--r681099321047--> | 2026-08-19 |
+| `doc_symbol_liveness` | [문서가 가리키는 코드 심볼](doc_symbol_liveness/walkthrough.md)<!--r243475014676--> | 2026-08-28 |
 | `doc_system_design_layer` | [문서 체계를 설계·구현 층에 올린다](doc_system_design_layer/walkthrough.md)<!--r118128910821--> | 2026-08-09 |
 | `doc_system_migration` | [`ai_agent_skills/documents` 문서 체계 마이그레이션 — 계획서](doc_system_migration/walkthrough.md)<!--r495649912224--> | 2026-08-02 |
 | `doc_system_rationale_extract` | [체계 §3·§4 근거 추출](doc_system_rationale_extract/walkthrough.md)<!--r120315222175--> | 2026-08-05 |

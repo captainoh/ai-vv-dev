@@ -74,6 +74,13 @@ skills/pandoc-slide-optimizer/
 
 ## 변경이력
 
+- **2026-08-28** — **본문 규격 소급의 «대상이 아니다»** 로 판정됐다(`Q-80` · 343차).
+  설계 [`skill_layer_design`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 이
+  SSOT 배너의 적용 대상을 **「정본이 밖에 있는 스킬」** 로 못 박았는데,
+  `pandoc-slide-optimizer` 는 **자기 완결**이라 가리킬 곳이 없다 — 달면 거짓이 된다.
+  용어 요약표도 안 채웠다 — **영어 단독**이라 다른 스킬이 본뜰 자리가 아니다.
+  경위: [`skill_spec_retrofit`](../../../Works/skill_spec_retrofit/walkthrough.md)<!--r537623677388-->
+
 - **2026-08-01** — 최초 작성. 체계 **v7.22** 에 따라 스킬을 키우는 자리로 신설했다.
   **`Works/register_antigravity_skill` 은 옮기지 않았다**(`closed` 박제).
 

@@ -8,6 +8,11 @@ version: 0.1.0
 
 **한 곳을 고치면 함께 고쳐야 하는 곳을, 바꾼 파일에 맞춰 골라 알려준다.**
 
+> [!IMPORTANT]
+> **규칙의 정본은 여기 없다.** `when.files`·`symbols`·`content`·`exclude` / `then` 의
+> 스키마는 `ai_agent_skills/documents/SDD/rule_monitoring/04_relation.md` **§4.1**(`DD-RM-05`)이 갖는다.
+> 이 문서는 **쓰는 법**을 판정 순서로 다시 세운 것이며, 값이 어긋나면 **정본이 이긴다**.
+
 > 이 문서는 **운영 매뉴얼**(설치·명령·규칙 작성법)이다.
 > **왜 이렇게 만들었는지와 내부 동작**은 `documents/Decisions/0001_change_contract_design.md` 에 있다
 > — hunk 헤더로 심볼을 판정하는 이유, 완료 판정 4상태, 오탐의 성격, 도입 배경이 된 실제 사고 3건.

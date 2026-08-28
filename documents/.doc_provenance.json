@@ -50,7 +50,7 @@
     "profiles/": "8ab115cbd25c34ac38b810d22ec6b59cc10d5831ac687e5804092d96962b2617"
   },
   "documents/Implementation/Skills/doc_procedure/feature_plan.md": {
-    "documents/SDD/skill_layer_design.md": "4f955dfce7cf3e94ccec5c8234de25cac7a2997578e97c340e8ad081bbc0e83a",
+    "documents/SDD/skill_layer_design.md": "55b0254176d1e0d52aeb689da1c6d3c58d77c36876e946ee6e8d35108bc6db62",
     "skills/doc-work/SKILL.md": "36f547205f01d9a1944cef8c84865a2beeaf979779bce0fb1e7e1822f9d74d5d",
     "skills/doc-verify/SKILL.md": "5d77fa848dfe7c5676df29b4089fdd1c68aeaa4eaf52cdfc0d75edb42881964b",
     "skills/doc-place/SKILL.md": "79df771dacfd1ad47274b1e0588ad919dfd02d585819c727d5c8f804017b35a3",
@@ -60,11 +60,11 @@
     "skills/doc-sdd/SKILL.md": "e6c266ab3ade0c897903c5ba8fffe0097198ad7655736728b395d391e7739dc9"
   },
   "documents/Implementation/Skills/pandoc_slide/feature_plan.md": {
-    "documents/SDD/skill_layer_design.md": "4f955dfce7cf3e94ccec5c8234de25cac7a2997578e97c340e8ad081bbc0e83a",
+    "documents/SDD/skill_layer_design.md": "55b0254176d1e0d52aeb689da1c6d3c58d77c36876e946ee6e8d35108bc6db62",
     "skills/pandoc-slide-optimizer/SKILL.md": "a74c2d72594bfdbfcb7bbe6bfd1fd12033b2f7964d4369ed2d6b1c452504ccca"
   },
   "documents/Implementation/Skills/repo_ops/feature_plan.md": {
-    "documents/SDD/skill_layer_design.md": "4f955dfce7cf3e94ccec5c8234de25cac7a2997578e97c340e8ad081bbc0e83a",
+    "documents/SDD/skill_layer_design.md": "55b0254176d1e0d52aeb689da1c6d3c58d77c36876e946ee6e8d35108bc6db62",
     "skills/subtree-absorb/SKILL.md": "832b85b032a083ce2eb94e0ab4ca978cd3abdc42fd5103bfe708ce8ef8f87368",
     "skills/wiki-compile/SKILL.md": "c6feb5da9df4fbbae302d77153424a44845085be29cc94e2ed827072b4589f47",
     "skills/wiki-consult/SKILL.md": "6fadb7ed88308ae92f83c55bb207fcd3bc0e1c6c15629b0eae79d8dbd12117c4"
@@ -126,7 +126,7 @@
   "documents/SDD/SDD_Top.md": {
     "documents/SDD/typed_manifest_design.md": "2a61b4c21444beb25609fa8c61cbf7de700e4c0b1e17ec754109965b663b3cc9",
     "documents/SDD/rule_monitoring_design.md": "3b6ef2751aea32e17f1e60337a08ef7bf9b2cb8fd6df40b9870c0ce14f4b1c0b",
-    "documents/SDD/skill_layer_design.md": "4f955dfce7cf3e94ccec5c8234de25cac7a2997578e97c340e8ad081bbc0e83a",
+    "documents/SDD/skill_layer_design.md": "55b0254176d1e0d52aeb689da1c6d3c58d77c36876e946ee6e8d35108bc6db62",
     "documents/SDD/documentation_system_design.md": "8d1fd5a881de0b9f9e94ed68d097dcb4477c73c441adc7ae855bf3ebf424b121",
     "documents/SDD/tag_tool_design.md": "2a990c8f0a36757218b5ef0bf50017be1469addac609618bb3d5f401f6ff35e2",
     "documents/SyRS/SyRS.md": "7fc4bab7fd9402325b4fba4730ce22b8fc9e9cce492f4035c8bb6f496f8380c2"
@@ -185,10 +185,10 @@
     "scripts/check_docs.py": "eb0c832ac0f396c54e3bc3eb7dfc802fc0231eae10542fa164cedd1e5c23b440"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "3232eeba02b80fb7f1b8dcf3a6f7fe33228a34dcb9cac3f2523a73c25dbe194b",
+    "skills/": "d3c7dfefe576011e5eedb1d82a68974f2e24d13bc7c03623511452d0fbaaa1c4",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "027538e4032e7d5a49c561183f08f6349f300c6a90cd3c3aa5b86c072d70f66d",
-    "documents/Analysis/skill_layer_survey.md": "e11779981c0857216c8d0372c492621e6969dd6adbb36c251e51efb081b06f81"
+    "documents/Analysis/skill_layer_survey.md": "644582060e887f12bdd7ac4c528e4ab6ac4314c1852e15137542ff1549b36d22"
   },
   "documents/SDD/tag_tool_design.md": {
     "scripts/gen_tags.py": "c67b0b2425a7d4b46efb33ae63b42d2a3fe0b16ed35f3037a73515b12a1852a1",

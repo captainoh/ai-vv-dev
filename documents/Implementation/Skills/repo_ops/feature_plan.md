@@ -111,6 +111,13 @@ skills/
 
 ## 변경이력
 
+- **2026-08-28** — **`change-contract` 에 SSOT 배너를 넣었다**(`Q-80` · 343차).
+  그 skill 은 **「규칙 작성법」을 가르치는 문서**인데 스키마 정본은
+  `SDD/rule_monitoring/04_relation.md` §4.1(`DD-RM-05`)이다 — 가리키는 줄이 머리에 없었다.
+  설계 [`skill_layer_design`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 이
+  *「소급하지 않는다」* 를 **«소급한다»** 로 뒤집었고, 이 Feature 가 그 유일한 대상이었다.
+  경위: [`skill_spec_retrofit`](../../../Works/skill_spec_retrofit/walkthrough.md)<!--r537623677388-->
+
 - **2026-08-17** — **`subtree-absorb` 를 `module형` 으로**(체계 `v8.70` · [Phase 03](feature_task/phase_03.md)<!--r333441121145-->).
   이 skill 을 부르는 순간이 **module 이 태어나는 순간**이라, 옛 이름을 두면 실물이 계속 그 이름으로 태어난다.
 

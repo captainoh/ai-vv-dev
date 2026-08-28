@@ -324,11 +324,22 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool, log:
         print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})")
         return 0
 
+    # 🔴 「바뀐 자리」는 «좌표와 무관하게» 보낸다 (Phase 14 · 2026-08-28).
+    #    종전에는 `if coord:` 안에 있어 머리글 「이 파일」 행이 없는 문서
+    #    (SyRS.md 처럼 폴더가 아닌 것)에는 «줄 목록까지» 안 갔다.
+    #    그러면 검토자에게 남는 것은 「파일 순서로 최대 3개」뿐이라
+    #    방금 고친 뒷부분이 앞선 셋에 밀려 «구조적으로» 안 뜬다.
     coord = section_coord(root, rel)
     prompt = build_prompt(root, layer, doc)
-    if coord:
-        spot = [n for n, _ in fresh][:20]
-        prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{coord} — 줄 {spot}\n"
+    spot = [n for n, _ in fresh][:20]
+    if spot:
+        head = f"{coord} — " if coord else ""
+        prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{head}줄 {spot}\n"
+        if rel != doc:
+            # 🔴 줄 번호의 «출처» 가 판정 대상과 다르다 (`SDD` §3.11 —
+            #    「바뀐 줄은 파일에서 오고 판정 범위는 문서에서 온다」).
+            prompt += (f"\n🔴 위 줄 번호는 `{rel}` 의 것이다 — 판정 대상 `{doc}` 의"
+                       " 줄 번호가 «아니다». 좌표가 가리키는 «자리» 로 읽는다.\n")
 
     if dry:
         print(prompt)

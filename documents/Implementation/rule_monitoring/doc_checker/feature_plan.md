@@ -587,6 +587,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 76 | `check_all` 7단계 | **없다** — Feature 하나라 조율이 없었다 |
 | 77 | `검사 W8` 계측 | [`task_item_length_metric`](../../../Works/task_item_length_metric/work_plan.md)<!--r987463404563--> |
 | 170 | `검사 E5` — 문서의 CR 바이트 | [`doc_eol_check`](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
+| 171 | `검사 D5` — Phase 이름 slug 변종 | [`doc_eol_check` 후속](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 
 **이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
 
@@ -604,6 +605,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-28 (319차)** — **`검사 D5` 가 Phase 이름의 «slug 변종» 을 못 봤다**([Phase 171](feature_task/phase_171.md)<!--r902545846769-->).
+  `phase_14_changed_first.md` 꼴이 **324개 중 16개**인데 정규식이 숫자로 끝나는 꼴만 봤다.
+  🔴 **이 회차에 `D5` 가 두 번째로 좁았다**(317차는 변경이력 꼴) —
+  둘 다 **실물의 변종을 세지 않고 짠 정규식**이다.
 
 - **2026-08-28 (318차)** — **`검사 E5`** — 문서에 CR 바이트가 있나([Phase 170](feature_task/phase_170.md)<!--r460117355138-->).
   요구 `SR-18` 의 **「결과」 축**이다 — 원인 축(소스에서 그 호출 금지)의 대상이 저장소 소스라

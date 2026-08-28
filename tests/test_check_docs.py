@@ -727,6 +727,17 @@ class TestCompletedTrace(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertNotIn("D5", self._find(f"- **2026-08-28** 했다 — [경위]({target})"))
 
+    def test_slug_suffixed_phase_is_a_trace(self):
+        """🔴 Phase 파일 이름의 «slug 변종» 도 경위다 (2026-08-28 · 319차).
+
+        실측: `feature_task/` 아래 324개 중 **16개**가 `phase_14_changed_first.md` 꼴이다.
+        숫자로 끝나는 꼴만 보면 그 Feature 의 완료 항목이 통째로 «경위 없음» 이 된다.
+        """
+        for target in ("../../Implementation/u/f/feature_task/phase_14_changed_first.md",
+                       "../../Works/a/work_task/phase_07_skeleton.md"):
+            with self.subTest(target=target):
+                self.assertNotIn("D5", self._find(f"- **2026-08-28** 했다 — [경위]({target})"))
+
     def test_second_link_rescues(self):
         """링크가 둘이면 «하나라도» 경위면 통과한다 — 오늘 112차를 고친 방식이다."""
         self.assertNotIn("D5", self._find(

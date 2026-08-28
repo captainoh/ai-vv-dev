@@ -32,6 +32,7 @@ tag: t326981465361
 | 11 | [물음에서 「기계가 이미 재는 자리」를 뺐다](feature_task/phase_11_question_scope.md)<!--r390328698858--> | 🟢 |
 | 12 | [`존재` 갈래의 「덮는 검사」 대조표를 규격에 세웠다](feature_task/phase_12_existence_map.md)<!--r368661508466--> | 🟢 |
 | 13 | [`C2` 재료에 «분수» 를 넣고 «한글 수사» 는 뺐다](feature_task/phase_13_unitless.md)<!--r207795677809--> | 🟢 |
+| 14 | [「바뀐 자리」를 좌표 없는 문서에도 보내고 «먼저» 보게 한다](feature_task/phase_14_changed_first.md)<!--r324073135890--> | 🟢 |
 
 ## Phase 목록
 

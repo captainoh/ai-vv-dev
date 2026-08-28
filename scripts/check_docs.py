@@ -1568,7 +1568,10 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
 #      폴더형만 보던 탓에 SDD/rule_monitoring/CHANGELOG.md 를 가리킨 항목이
 #      «산출물만 링크됐다» 로 잘못 걸렸다 (2026-08-28 · 317차).
 TRACE_FILES = ("walkthrough.md", "CHANGELOG.md") + TASKDOC_NAMES + PLAN_NAMES
-TRACE_PHASE = re.compile(r"(?:work_task|feature_task)/phase_\d+\.md")
+# 🔴 Phase 파일 이름에는 «slug 변종» 이 있다 — `phase_14_changed_first.md`
+#    (2026-08-28 실측: 324개 중 16개). 숫자로 끝나는 꼴만 보면
+#    그 Feature 의 완료 항목이 통째로 «경위 없음» 이 된다.
+TRACE_PHASE = re.compile(r"(?:work_task|feature_task)/phase_\d+[^/]*\.md")
 TRACE_DIRS = ("/Changelog/", "/Decisions/", "/Analysis/")   # 변경이력 · ADR · 조사
 LINK_TARGET = re.compile(r"\]\(([^)]+)\)")
 

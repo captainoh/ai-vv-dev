@@ -288,6 +288,13 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ## 변경이력
 
 
+- **2026-08-28** — **시험의 «Feature 축» 과 죽어 있던 정규식**([Phase 89](feature_task/phase_89_test_feature_axis.md)<!--r139613014942-->).
+  🔴 **`IT_ROW` 가 0행을 잡고 있었다** — 첫 칸의 닻(`[IT-01]<!--t…-->`)을 못 넘겨
+  `검사 D13` 의 «표» 축이 조용히 꺼져 있었다. **닻 부착이 검사를 껐고 아무도 몰랐다.**
+  Feature 축을 함께 얹었다 — `implements` 가 문서 단위라 **도는 시험이 없어도** 사슬이 이어진다.
+  열은 못 늘려(`MAX_TABLE_COLS` 5) 「검증 대상」 칸에 **병기**한다.
+  경위: [`test_feature_axis`](../../../Works/test_feature_axis/walkthrough.md)<!--r296968019780-->
+
 - **2026-08-27** — **`when.removed_re` 를 열고 죽어 있던 규칙을 되살렸다**([Phase 88](feature_task/phase_88.md)<!--r214679206556-->).
   `queue-item-closed` 가 **커밋 40개 전수에서 0회** 였다 — 2026-08-26 닻 승계 개편이
   예정 첫 칸을 `13` 에서 `[Q-n]` 으로 바꿨는데 정규식이 «숫자» 를 보고 있었다.

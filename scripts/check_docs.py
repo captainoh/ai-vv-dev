@@ -2070,7 +2070,16 @@ def check_design_ranges(root: Path, docs_dir: Path) -> list[Finding]:
 
 # ── D13 사슬 대조 (SDD §10 · SR-42) ──────────────────────────────
 REQ_ID = re.compile(r"SR-\d+")
-IT_ROW = re.compile(r"^\|\s*\**(IT-\d+)\**\s*\|[^|]*\|([^|]*)\|")
+# 🔴 항목 표의 «Feature 칸» — 열을 못 늘려 「검증 대상」에 «병기» 한다(체계 §3.7.1).
+#    `Implementation/` 접두는 있어도 되고 없어도 된다 — 아래에서 붙여 맞춘다.
+FEATURE_CELL = re.compile(
+    r"`(?:Implementation/)?((?:Deploy|Skills|rule_monitoring|tag_tool|documentation_system)/[a-z_]+)`")
+
+
+# 🔴 첫 칸에 «닻» 이 붙는다 — `| **IT-01**[IT-01]<!--t…--> |` (2026-08-28 · 338차).
+#    종전 정규식은 닻을 못 넘겨 **0행**을 잡았고, 그래서 이 검사의 «표» 축이
+#    조용히 죽어 있었다. 닻 부착이 검사를 끈 것을 아무도 몰랐다.
+IT_ROW = re.compile(r"^\|\s*\**(IT-\d+)\**[^|]*\|[^|]*\|([^|]*)\|")
 BOUNDARY_HEAD = re.compile(r"^##+\s+\d+\.\s*`?boundary")
 
 
@@ -2748,6 +2757,22 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         computed: set = set()
         for p in paths:
             computed |= up.get(p, set())
+        # 🔴 «Feature 축» 도 함께 본다 (2026-08-28 · 338차). 종전에는 «요구» 만 봤다.
+        #    `implements` 는 문서 단위라 목록에 한 줄 더하면 사슬이 이어진 것으로 세어지는데,
+        #    그 Feature 를 «도는 시험이 없어도» 아무도 몰랐다 — «거짓 이어짐» 이다.
+        #    항목 표가 그 자리를 적으므로(체계 §3.7.1) 둘을 맞댄다.
+        in_rows: set = set()
+        for line in doc.lines:
+            if IT_ROW.match(line):
+                in_rows |= {"Implementation/" + m
+                            for m in FEATURE_CELL.findall(line)}
+        if in_rows:                              # 안 적는 프로젝트에서는 조용하다
+            ghost = sorted({str(p) for p in paths} - in_rows)
+            if ghost:
+                out.append(Finding("D13", doc.rel, 1,
+                                   f"«도는 시험이 없는» Feature {' · '.join(ghost[:MISMATCH_SHOW])}",
+                                   "목록에만 있고 항목 표가 안 가리킨다 — 사슬이 «거짓으로» "
+                                   "이어진다 (체계 §3.7.1)"))
         if not computed:
             continue                             # 사슬이 아직 없다 — `SR-52` 의 몫이다
         only_declared = sorted(declared - computed - boundary)

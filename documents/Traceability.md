@@ -27,7 +27,7 @@ tag: t180225282494
 | OCD | 11 | 11 | 0 |
 | SyRS | 61 | 61 | 0 |
 | SDD | 41 | 34 | 7 |
-| Impl | 15 | 9 | 6 |
+| Impl | 15 | 10 | 5 |
 | Test | 31 | — | — |
 
 ## 2. 끊긴 자리
@@ -45,7 +45,6 @@ tag: t180225282494
 | `Implementation/Skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/repo_ops` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
-| `Implementation/rule_monitoring/helpers` | Impl — 아래가 받지 않았다 |
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
 
 ## 3. 판단
@@ -223,7 +222,8 @@ tag: t180225282494
 체계 §3.4.2 가 `Implementation` 을 뺀 것과 **같은 근거**다.
 
 **`Impl → Test` 만 「문서 단위」다** 🟡 — 시험 문서가 아홉 Feature 를 통째로 가리켜
-`IT-nn` 별 간선이 없다. 칸 신설은 대기열 `Q-156` 이 갖는다.
+`IT-nn` 별 간선이 없다. **항목 표가 그 자리를 적는다**(2026-08-28 · 338차) —
+열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
 

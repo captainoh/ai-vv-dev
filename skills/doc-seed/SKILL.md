@@ -1,0 +1,157 @@
+---
+name: doc-seed
+description: "문서가 «없는» project 에 documentation_system 이 돌 최소한을 심는다. 유형 셋(제품형·module형·도구형)을 사람에게 제시해 채택 범위를 정하게 하고, 그 범위대로 폴더와 초기 문서를 심은 뒤 생성기를 돌려 색인을 세운다. 🔴 seed 도구는 «설정 파일을 심지 않는다» — 줄끝 고정과 고유 규칙 파일은 사람이 둔다(안 두면 검사 E5 가 오류로 쏟아진다). 사슬 골격을 심으면 «채울 시점» 을 Project_Task 예정에 함께 등록해야 골격이 탐지기를 끄지 않는다. 사용 시점 — 새 project 를 작업공간에 clone 한 직후, 빈 저장소에 이 체계를 들일 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알릴 때, '문서를 어디서부터 만들지' 싶을 때. 🔴 문서를 «이미 가진» project 는 대상이 아니다 — 그쪽은 doc-migrate 가 맡는다."
+version: 0.1.0
+---
+
+# doc-seed — 빈 project 에 씨앗을 심는다
+
+**심는 것은 골격 전량이 아니라 «생성기가 돌 최소한» 이다.**
+
+> [!IMPORTANT]
+> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md` 다.
+> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/adopt_in_new_workspace.md` §2·§4 다.
+> 이 문서는 **그 절차의 실행 순서**이며 서식·명령은 **절 번호로 가리킨다** — 옮겨 적으면 갈라진다(SSOT).
+>
+> 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.
+
+> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
+> **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢
+
+---
+
+## 0. 언제 부르나
+
+| 시점 | 무엇을 하나 |
+|---|---|
+| 새 project 를 작업공간에 clone 한 **직후** | §1 부터 |
+| `check_all` 이 *「seed 를 심으면 이 단계가 살아난다」* 고 알릴 때 | 〃 |
+| *"문서를 어디서부터 만들지"* 싶을 때 | 〃 |
+
+**부르지 않아도 되는 때** — 그 project 에 `documents/` 가 이미 있다.
+**빈 폴더 하나를 만들려고** 부르지 않는다([체계 §1.1]<!--r675127520621--> 빈 골격 금지).
+
+---
+
+## 1. 대상인가 먼저 가른다
+
+| 그 project 에 | 부를 것 |
+|---|---|
+| 문서가 **없다**(greenfield) | **이 skill** |
+| 문서가 **있다**(brownfield) | [`doc-migrate`](../doc-migrate/SKILL.md) — [체계 §10.1]<!--r118440139866--> 이 그렇게 가른다 |
+
+**섞지 않는다** — 빈 project 에 옮김 절차를 밟으면 [체계 §10.2]<!--r978976547801--> 의 2단계(백업 복사)부터 성립하지 않는다.
+
+---
+
+## 2. 유형을 «사람이» 고른다
+
+**기계가 정하지 않는다.** 유형 판별은 판정이고 판정은 사람의 몫이다(`OCD` §1).
+
+```bash
+python <ai_agent_skills>/scripts/seed_docs.py --root <project>
+```
+
+**인자 없이 부르면 심지 않고 유형 셋과 각각이 만들 것을 보여 준다.**
+
+**`doc-migrate` 와 다른 점이 여기다** — 저쪽은 **기존 문서가 근거**라 AI 가 목록을 모아 제시하지만,
+여기는 **고를 자료가 없다.** 정의만 보여 주고 사람이 답한다.
+
+| 유형 | 언제 고르나 |
+|---|---|
+| `product` | 이 project 의 `MRS`(시장 요구)에 **적을 것이 있다** |
+| `module` | 그 요구가 **상위 제품에 있다** — subtree 로 흡수돼 되돌려 보낸다 |
+| `tool` | 애초에 제품이 아니다 — 개발자 자신이 쓰는 도구·설정·규약 |
+
+**판별 순서의 정본은 [체계 §1.1]<!--r675127520621--> 이고 채택 범위 표를 여기 옮겨 적지 않는다**
+(module형은 [체계 §1.3]<!--r639647583761-->).
+
+---
+
+## 3. 🔴 그 순간에 안 떠오르는 함정 — 다섯
+
+**여기 적는 것은 실측된 것뿐이다.** 지어내지 않는다.
+
+| 🔴 하지 말 것 | 왜 |
+|---|---|
+| **설정 파일이 심어졌다고 여긴다** | seed 는 **문서 골격만** 심는다. 설정은 §4 에서 사람이 둔다 |
+| 심고 **바로 `check_all`** 을 본다 | 생성물 둘을 먼저 만들어야 색인 단계가 산다(§5) |
+| 사슬 골격을 심고 **트리거를 안 본다** | 도구가 등록하지만 **그 줄을 지우면 골격이 방치된다**([SR-69]<!--r422909862839-->) |
+| 첫 실행의 오류 수백 건을 **도구 탓으로** 본다 | 그 project 가 아직 규격을 안 맞춘 것이다 |
+| 유형을 **AI 가 고른다** | 고르면 그 project 의 구조가 도구의 기본값으로 굳는다 |
+
+**첫째가 가장 크다** — [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §7 이
+그것을 「알려진 한계」로 적고 있다.
+
+---
+
+## 4. 설정은 «사람이» 둔다 — seed 가 안 심는다
+
+**손으로 둘 것은 둘뿐이고 순서가 있다.** 명령 전문은
+[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §4 가 갖는다.
+
+| # | 무엇 | 없으면 |
+|:-:|---|---|
+| 1 | `.gitattributes`(줄끝 LF) + 재정규화 **단독 커밋** | `검사 E5` 가 **오류**로 쏟아져 진짜 오류가 묻힌다 |
+| 2 | `documents/change_contract.yaml` — **빈 껍데기**(`rules: []`) | 공통 규칙만 돈다 |
+
+**공통 규칙은 복사하지 않는다** — 검사기가 자기 위치에서 찾아 따라온다.
+**`.doccheck.json` 은 만들지 않는다** — 기본값이 곧 현재 동작이다. 지금 값이 무엇인지는 물어서 본다:
+`check_docs.py --root <project> --print-config`([SR-72]<!--r126777639369-->).
+
+---
+
+## 5. 심은 뒤 — 생성물을 만들고 검사한다
+
+```bash
+python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형> --dry-run
+python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형>
+python <ai_agent_skills>/scripts/gen_works_index.py   --root <project>
+python <ai_agent_skills>/scripts/gen_traceability.py  --root <project>
+python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet
+```
+
+- **계획을 먼저 본다** — `--dry-run` 이 심을 것을 그대로 찍는다
+- **이미 있는 파일은 안 건드린다**(멱등) — 여러 번 돌려도 안전하다
+- **건너뜀 문구를 끝까지 읽는다** — *「해당 없음」* 과 *「seed 를 심으면 살아난다」* 는 다른 말이다
+
+---
+
+## 6. Unit 을 열 때 — 도구가 있다
+
+제품형·module형은 나중에 `Implementation/<Unit>/<Feature>/` 를 연다.
+**손으로 만들지 않는다** — 진입점(`feature_task.md`)이 빠지면 색인 생성기가 **조용히 건너뛴다.**
+
+```bash
+python <ai_agent_skills>/scripts/seed_docs.py --root <project> --add-feature <Unit>/<Feature>
+```
+
+**Unit 은 도구가 열지 않는다** — 제품 구성 단위라 판정이 사람의 몫이다([체계 §2]<!--r195714997360-->).
+
+---
+
+## 7. `doc-migrate` 와 가르는 선
+
+| 이 skill | `doc-migrate` |
+|---|---|
+| **없는 것을 만든다** | **있는 것을 다시 쓴다** |
+| 고를 자료가 없다 — 정의만 보인다 | **기존 문서가 근거**다 |
+| 되돌릴 것이 없다 | `pre-doc-migration` 태그를 먼저 박는다 |
+
+**장치 자체를 세우는 것**(clone·배포기·`session_handoff/`)은 **둘 다 아니다** —
+[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1 이 갖는다.
+**장치당 한 번**이라 skill 로 두지 않았다.
+
+---
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| greenfield | 문서가 **없는** 새 project |
+| brownfield | 문서를 **이미 가진** project |
+| seed / seeding | 도구가 돌기 위한 **최소한**의 파일 / 그것을 심는 일 |
+| 채택 범위 | 그 유형이 **어느 폴더·문서를 갖는가**. 유형이 정한다 |
+| 사슬 골격 | 사슬을 잇는 자리의 빈 문서. **채울 시점을 함께 등록**해야 한다 |
+| 멱등(idempotent) | 여러 번 돌려도 결과가 같은 것 |
+| 재정규화 | git 이 작업 트리를 **새 줄끝 규칙으로 다시 읽게** 하는 것 |

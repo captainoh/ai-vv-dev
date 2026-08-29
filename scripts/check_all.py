@@ -114,7 +114,27 @@ SEEDABLE = {"11) Works 색인", "12) 사슬 집계"}
 #    그래서 «그 대가가 값을 하는 작업» 에만 물린다 — 코드를 고친 작업 트리.
 #    조건의 축은 변경 계약(1단계)과 «같다» — 미커밋 변경을 본다.
 TEST_STEP = "13) 회귀 시험"
-TEST_DIRS = ("scripts/", "tests/", "hooks/", "adapters/")
+
+# 🔴 기준은 «코드인가» 가 아니라 «어느 시험이 무엇을 읽나» 다 (2026-08-29 · 곁가지).
+#    처음엔 scripts·tests·hooks·adapters 넷만 두었는데, `test_integration` 이
+#    배포 매트릭스(manifest.yaml)를 읽어 `skills/`·`commands/`·`agents/`·`profiles/`
+#    의 실물과 배포본을 맞댄다. 그것들이 빠지면 **skill 을 새로 만든 그 커밋에서
+#    13단계가 조용하다** — 2026-08-29 오전에 실제로 그 사고가 났고(doc-migrate 배포 누락)
+#    오후에 넣은 이 단계가 그것을 «못 잡는» 상태였다.
+#    🔴 확장자를 자리마다 다르게 둔다 — `skills/` 는 `.md` 가 입력이고 `.py` 가 아니다.
+TEST_DIRS = {
+    "scripts/": (".py",),
+    "tests/": (".py",),
+    "hooks/": (".py", ".json"),
+    "adapters/": (".py", ".ps1"),
+    "skills/": (".md",),          # test_integration — 배포 대상 집합
+    "commands/": (".md",),        # 〃
+    "agents/": (".md",),          # 〃 (codex TOML 로 변환된다)
+    "profiles/": (".md", ".json"),  # 〃 — 플레이스홀더 잔존 검사
+    "packaging/": (".json",),     # 〃
+    "manifest.yaml": ("",),       # 🔴 «파일» 이다 — 매트릭스 자신
+    "install/": (".ps1",),        # 배포기 — 시험이 그 선언을 읽는다
+}
 #    🔴 4 는 여기 없다 — `documentation_system/` 은 «체계를 호스팅하는 저장소» 의 것이라
 #       배포받는 project 에는 없는 것이 정상이다. seed 가 심지 않는다.
 
@@ -165,8 +185,10 @@ def code_changed(root: Path) -> list[str]:
     hit = []
     for line in p.stdout.splitlines():
         rel = line[3:].split(" -> ")[-1].strip().strip('"')
-        if rel.startswith(TEST_DIRS) and rel.endswith((".py", ".ps1", ".psd1")):
-            hit.append(rel)
+        for prefix, exts in TEST_DIRS.items():
+            if rel.startswith(prefix) and any(rel.endswith(e) for e in exts):
+                hit.append(rel)
+                break
     return hit
 
 

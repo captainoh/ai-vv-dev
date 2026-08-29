@@ -131,13 +131,35 @@ class TestRegressionStep(unittest.TestCase):
             (r.root / "documents" / "a.md").write_bytes("# 문서\n".encode("utf-8"))
             self.assertEqual(A.code_changed(r.root), [])
 
-    def test_코드가_아닌_확장자는_안_센다(self) -> None:
-        """대조군 — `scripts/` 아래여도 `.md`·`.json` 은 코드가 아니다."""
+    def test_자리마다_확장자가_다르다(self) -> None:
+        """🔴 `scripts/` 는 `.py` 가 입력이고 `skills/` 는 `.md` 가 입력이다.
+
+        하나의 확장자 집합으로 두면 둘 중 하나가 반드시 샌다.
+        """
         with TempRepo() as r:
             self._repo(r.root)
             (r.root / "scripts").mkdir()
             (r.root / "scripts" / "README.md").write_bytes(b"x\n")
-            self.assertEqual(A.code_changed(r.root), [])
+            self.assertEqual(A.code_changed(r.root), [], "scripts/ 의 .md 를 셌다")
+
+    def test_skill_신설을_잡는다(self) -> None:
+        """🔴 본 시험 — 2026-08-29 오전 사고가 이 갈래다.
+
+        skill 을 새로 만들면 `test_integration` 의 배포 매트릭스가 어긋난다.
+        `skills/` 가 빠져 있으면 그 커밋에서 13단계가 조용하다.
+        """
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "skills" / "doc-x").mkdir(parents=True)
+            (r.root / "skills" / "doc-x" / "SKILL.md").write_bytes(b"# x\n")
+            self.assertEqual(A.code_changed(r.root), ["skills/doc-x/SKILL.md"])
+
+    def test_매트릭스_자신도_잡는다(self) -> None:
+        """대조군 — `manifest.yaml` 은 폴더가 아니라 «파일» 이다."""
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "manifest.yaml").write_bytes(b"version: 1\n")
+            self.assertEqual(A.code_changed(r.root), ["manifest.yaml"])
 
     def test_git_이_아니면_돈다(self) -> None:
         """🔴 실패는 «돈다» 쪽으로 기운다 — 안 도는 쪽으로 깨지면 침묵이 된다(SR-27)."""

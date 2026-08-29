@@ -9,8 +9,8 @@ tag: t195513922869
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | Phase 0 완료 → Phase 1 |
-| **다음 작업** | 갈래 A — `templates.md` 추출 시험 |
+| **현재 단계** | 갈래 A 완료 → 갈래 B |
+| **다음 작업** | 갈래 B — `doc-migrate` skill |
 | **차단 요소** | 없음 |
 
 ## Phase 0 — 사슬 4층 사전 문서화 ✅ (2026-08-29)
@@ -23,11 +23,15 @@ tag: t195513922869
 - [x] `Implementation` — `seed_tool` Feature 신설 · `doc_procedure` Phase 170
 - [x] 이행 선언 — `Traceability.md` §4.1 3행 · §4.2 4행
 
-## Phase 1 — 갈래 A · `seed_docs.py` ⬜
+## Phase 1 — 갈래 A · `seed_docs.py` ✅ (2026-08-29)
 
-- [ ] `templates.md` 추출 시험 — 안 되면 ㄷ 안이 무너진다
-- [ ] 유형 제시 → 선택 → 심기 · `--dry-run` 먼저
-- [ ] V1~V5
+- [x] 추출 시험 — **관문 통과**. 절 제목이 아니라 펜스 «안» 의 `type:` 으로 잡는다(24종)
+- [x] 건너뜀 이유(`SR-68`) — 새 판정이 아니라 **출력**을 연 것이다
+- [x] 유형 제시 → 선택 → 심기 · `--dry-run`
+- [x] 사슬 골격마다 예정 트리거 등록(`SR-69`)
+- [x] V1 **7 → 5** · V2 **1 → 0** · V3 멱등 · V4 **4 = 4** · V5 전수
+- [x] 🔴 **설계 때 못 본 것 하나** — 본보기의 예시 데이터를 그대로 심으면 거짓이 된다.
+      **자리를 갈랐다** — 골격은 남기고 운영 문서는 걷는다 → [Phase 3](../../Implementation/documentation_system/seed_tool/feature_task/phase_03.md)<!--r853920255049-->
 
 ## Phase 2 — 갈래 B · `doc-migrate` skill ⬜
 

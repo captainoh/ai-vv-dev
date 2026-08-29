@@ -22,7 +22,9 @@ tag: t846729299149
 
 | # | Phase | 상태 |
 |--:|---|:--:|
-| 1 | [`templates.md` 추출 시험 (미착수)](feature_task/phase_01_skeleton.md)<!--r616591747041--> | ⬜ |
+| 1 | [`templates.md` 추출이 되나 (2026-08-29)](feature_task/phase_01.md)<!--r130355936051--> | 🟢 |
+| 2 | [건너뛴 단계가 «왜» 를 말한다 (2026-08-29)](feature_task/phase_02.md)<!--r850150259503--> | 🟢 |
+| 3 | [`seed_docs.py` (2026-08-29)](feature_task/phase_03.md)<!--r853920255049--> | 🟢 |
 
 ## 변경이력
 

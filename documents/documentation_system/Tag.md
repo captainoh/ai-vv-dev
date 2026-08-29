@@ -732,7 +732,7 @@ tag: t185390181258
 | entry_2026-08-29_glossary_trigger_promotion | `984433739780` |  |  | [entry_2026-08-29_glossary_trigger_promotion.md](../Project_Task/completed_331_360/entry_2026-08-29_glossary_trigger_promotion.md) | (파일) | 1 |
 | entry_2026-08-29_module_project_task | `536460381294` |  |  | [entry_2026-08-29_module_project_task.md](../Project_Task/completed_331_360/entry_2026-08-29_module_project_task.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](../Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 3 |
-| feature_plan | `265737517530` |  |  | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 2 |
+| feature_plan | `265737517530` |  |  | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 4 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](../Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 3 |
 | feature_plan | `287958951528` |  |  | [feature_plan.md](../Implementation/rule_monitoring/helpers/feature_plan.md) | (파일) | 1 |
 | feature_plan | `318201048385` |  |  | [feature_plan.md](../Implementation/Skills/pandoc_slide/feature_plan.md) | (파일) | 1 |
@@ -772,6 +772,7 @@ tag: t185390181258
 | multi_cli_concurrent_conflict | `740233435815` |  |  | [multi_cli_concurrent_conflict.md](../Analysis/multi_cli_concurrent_conflict.md) | (파일) | 2 |
 | obsidian_plugin_feasibility | `295254362615` |  |  | [obsidian_plugin_feasibility.md](../Analysis/obsidian_plugin_feasibility.md) | (파일) | 2 |
 | output_format_token_cost | `923916503026` |  |  | [output_format_token_cost.md](../Analysis/output_format_token_cost.md) | (파일) | 3 |
+| phase_01 | `130355936051` |  |  | [phase_01.md](../Implementation/documentation_system/seed_tool/feature_task/phase_01.md) | (파일) | 1 |
 | phase_01 | `204938216333` |  |  | [phase_01.md](../Implementation/Skills/pandoc_slide/feature_task/phase_01.md) | (파일) | 2 |
 | phase_01 | `228351193897` |  |  | [phase_01.md](../Implementation/documentation_system/doc_rules/feature_task/phase_01.md) | (파일) | 1 |
 | phase_01 | `516577897042` |  |  | [phase_01.md](../Implementation/Skills/doc_procedure/feature_task/phase_01.md) | (파일) | 2 |
@@ -781,7 +782,6 @@ tag: t185390181258
 | phase_01 | `919390204103` |  |  | [phase_01.md](../Implementation/tag_tool/gen_tags/feature_task/phase_01.md) | (파일) | 3 |
 | phase_01_candidates | `201767624732` |  |  | [phase_01_candidates.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_01_candidates.md) | (파일) | 2 |
 | phase_01_skeleton | `509912078043` |  |  | [phase_01_skeleton.md](../Implementation/Deploy/profile_bootstrap/feature_task/phase_01_skeleton.md) | (파일) | 1 |
-| phase_01_skeleton | `616591747041` |  |  | [phase_01_skeleton.md](../Implementation/documentation_system/seed_tool/feature_task/phase_01_skeleton.md) | (파일) | 1 |
 | phase_01_skeleton | `959536063109` |  |  | [phase_01_skeleton.md](../Implementation/Deploy/asset_sync/feature_task/phase_01_skeleton.md) | (파일) | 1 |
 | phase_02 | `477439109871` |  |  | [phase_02.md](../Implementation/Skills/doc_procedure/feature_task/phase_02.md) | (파일) | 3 |
 | phase_02 | `482025499779` |  |  | [phase_02.md](../Implementation/Deploy/profile_bootstrap/feature_task/phase_02.md) | (파일) | 2 |
@@ -790,12 +790,14 @@ tag: t185390181258
 | phase_02 | `680365220214` |  |  | [phase_02.md](../Implementation/tag_tool/gen_tags/feature_task/phase_02.md) | (파일) | 3 |
 | phase_02 | `788023521099` |  |  | [phase_02.md](../Implementation/Skills/repo_ops/feature_task/phase_02.md) | (파일) | 2 |
 | phase_02 | `830598768817` |  |  | [phase_02.md](../Implementation/rule_monitoring/hooks/feature_task/phase_02.md) | (파일) | 1 |
+| phase_02 | `850150259503` |  |  | [phase_02.md](../Implementation/documentation_system/seed_tool/feature_task/phase_02.md) | (파일) | 1 |
 | phase_02 | `857722796191` |  |  | [phase_02.md](../Implementation/documentation_system/doc_rules/feature_task/phase_02.md) | (파일) | 1 |
 | phase_02_prompt_generator | `635959255660` |  |  | [phase_02_prompt_generator.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_02_prompt_generator.md) | (파일) | 2 |
 | phase_03 | `239263396918` |  |  | [phase_03.md](../Implementation/rule_monitoring/helpers/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `333441121145` |  |  | [phase_03.md](../Implementation/Skills/repo_ops/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `464957836311` |  |  | [phase_03.md](../Implementation/Skills/doc_procedure/feature_task/phase_03.md) | (파일) | 4 |
 | phase_03 | `546097252774` |  |  | [phase_03.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_03.md) | (파일) | 1 |
+| phase_03 | `853920255049` |  |  | [phase_03.md](../Implementation/documentation_system/seed_tool/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `885599444686` |  |  | [phase_03.md](../Implementation/Deploy/profile_bootstrap/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `947083036005` |  |  | [phase_03.md](../Implementation/tag_tool/gen_tags/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `965557606311` |  |  | [phase_03.md](../Implementation/documentation_system/doc_rules/feature_task/phase_03.md) | (파일) | 1 |
@@ -1856,7 +1858,7 @@ tag: t185390181258
 | 체계 §4.1.1 | `561244327749` | 체계 | 자동 | [04_format.md](04_format.md) | 4.1.1 머리글 표 — 무엇을 담나 (v8.24) | 61 |
 | 체계 §4.10 | `591963742349` | 체계 | 자동 | [04_format.md](04_format.md) | 4.10 문서 이동 — 갈래가 둘이다 | 25 |
 | 체계 §4.2 | `703342184161` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2 frontmatter 규격 | 36 |
-| 체계 §4.2.0 | `227778700382` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 46 |
+| 체계 §4.2.0 | `227778700382` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 47 |
 | 체계 §4.2.1 | `497268568364` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.1 `status` 값의 전체 목록 (v7.9 · *… | 37 |
 | 체계 §4.2.2 | `724679467044` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 33 |
 | 체계 §4.2.3 | `565838243793` | 체계 | 자동 | [04_format.md](04_format.md) | 4.2.3 `type` × `status` — 허용 조합 (… | 2 |

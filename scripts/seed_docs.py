@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""문서가 없는 project 에 «생성기가 돌 최소한» 을 심는다 (seeding).
+
+규격: SDD 문서 체계 설계 §3.10(DD-DS-13) · §3.12(DD-DS-15)
+요구: SR-67(심는다) · SR-69(골격에 트리거) · SR-71(본보기 사본 금지)
+
+사용법
+    python <ai_agent_skills>/scripts/seed_docs.py --root <루트>              # 유형 셋을 «제시» 만 한다
+    python <ai_agent_skills>/scripts/seed_docs.py --root <루트> --type tool --dry-run
+    python <ai_agent_skills>/scripts/seed_docs.py --root <루트> --type tool
+    python <ai_agent_skills>/scripts/seed_docs.py --check                     # 본보기 전수 대조
+
+🔴 유형은 «판정» 이라 기계가 고르지 않는다 (OCD §1 · 체계 §1.1).
+   --type 없이 부르면 셋을 보여 주고 끝난다. 고르는 것은 사람이다.
+
+🔴 본보기의 정본은 templates.md 하나다 (SR-71).
+   여기에 본보기 문자열을 «베끼지 않는다» — 그 파일에서 뽑는다.
+
+🔴 이미 있는 파일은 건드리지 않는다 — 멱등이다 (SR-04 와 같은 자).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
+
+# ── 유형별 «채택 범위» ────────────────────────────────────────────────
+# 🔴 여기서 새로 판단하지 않는다 — 체계 §1.1(제품형·도구형)과 §1.3(module형)의 표를 옮긴 것이다.
+#    표가 바뀌면 여기도 바뀐다. 판단의 정본은 그 절이다.
+TYPES = {
+    "product": {
+        "label": "제품형 — 최종 사용자를 위한 기능. 요구→설계→구현→검증이 돈다",
+        "skeletons": [("MRS/MRS.md", "mrs"), ("OCD/OCD.md", "ocd"),
+                      ("SyRS/SyRS.md", "syrs"), ("SDD/SDD_Top.md", "sdd_top")],
+        "dirs": ["Implementation", "Integration_Test", "Decisions", "Analysis",
+                 "Reference", "Guide"],
+    },
+    "module": {
+        "label": "module형 — 제품의 한 Unit 이면서 subtree 로 흡수돼 push-back 된다",
+        # MRS·OCD·SyRS·SDD_Top 은 «대상이 제품이라» 없다(체계 §1.3)
+        "skeletons": [],
+        "dirs": ["SDD/sub", "Implementation", "Decisions", "Analysis", "Reference", "Guide"],
+    },
+    "tool": {
+        "label": "도구형 — 개발자 자신이 쓰는 도구·설정·규약",
+        # OCD 는 «필수»(체계 §1.1 · v8.124) · SyRS·SDD 는 조건부라 심지 않는다
+        "skeletons": [("OCD/OCD.md", "ocd")],
+        "dirs": ["Decisions", "Analysis", "Reference", "Guide"],
+    },
+}
+
+# ── 1층 — 유형과 무관하게 «생성기가 돌 최소한» ────────────────────────
+# 🔴 명세를 새로 만들지 않았다 — check_all.SKIP_IF_MISSING 을 뒤집은 것이다.
+#    «없으면 건너뛴다» 는 곧 «있으면 살아난다» 다.
+BASE = [("README.md", "moc"), ("Project_Task.md", "project_task"),
+        ("Works/README.md", "works_index"), ("Traceability.md", "traceability")]
+
+NEWLINE = chr(10)
+
+BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` §2 가 갖는다"
+          "([체계 §4.6.1] 허용 조건 4).\n")
+
+# 사슬 골격을 «언제» 채우나 — 트리거는 문서마다 다르다(SDD §3.12)
+TRIGGERS = {
+    "mrs": "시장 요구가 실제로 생겼을 때",
+    "ocd": "사용자 역할이 둘 이상이 되거나 `boundary` 가 README 한 줄로 안 담길 때",
+    "syrs": "지켜야 할 것이 생겨 요구로 적어야 할 때",
+    "sdd_top": "설계 판단이 계획서 밖으로 넘칠 때",
+}
+
+
+def templates_by_type() -> dict[str, str]:
+    """templates.md 의 펜스를 그 안의 `type:` 으로 색인한다.
+
+    🔴 절 제목으로 가르지 않는다 — 한 절이 펜스를 여럿 갖는다(`Works` 는 넷).
+       `type:` 은 문서 종류의 정본이므로(체계 §4.2.0) 그것으로 잡는다.
+    """
+    if not TEMPLATES.is_file():
+        return {}
+    text = TEMPLATES.read_text(encoding="utf-8")
+    out: dict[str, str] = {}
+    for block in re.findall(r"^````markdown\n(.*?)^````", text, re.M | re.S):
+        m = re.search(r"^type:\s*(\S+)", block, re.M)
+        if m:
+            out.setdefault(m.group(1), block)
+        # 같은 종류가 여럿이면 «먼저 나온 것» 을 쓴다 — 절 순서가 곧 대표성이다
+    return out
+
+
+def as_skeleton(block: str, doc_type: str) -> str:
+    """본보기를 골격으로 바꾼다 — `status: skeleton` 과 배너를 붙인다."""
+    body = re.sub(r"^status:.*$", "status: skeleton", block, count=1, flags=re.M)
+    if "\n---\n" in body:                       # frontmatter 끝 뒤에 배너를 끼운다
+        head, rest = body.split("\n---\n", 2)[0], body.split("\n---\n", 2)[-1]
+        body = head + "\n---\n" + "\n" + BANNER + rest
+    return body.rstrip("\n") + "\n"
+
+
+def strip_examples(block: str) -> str:
+    """운영 문서의 «예시 데이터 행» 을 걷어낸다.
+
+    🔴 본보기를 그대로 심으면 안 되는 자리가 있다 (2026-08-29 · 실물에서 드러났다).
+       `Project_Task` 본보기에는 예시 예정·완료 행이 들어 있어, 그대로 심으면
+       **없는 작업이 있는 것처럼** 읽힌다. 형식을 배우는 자리와 사실이 담기는 자리는 다르다.
+
+    | 자리 | 예시 데이터를 |
+    |---|---|
+    | 사슬 골격(`OCD`·`SyRS`…) | **남긴다** — 형식을 배우는 곳이고 배너가 골격임을 밝힌다 |
+    | 운영 문서(`Project_Task`·`Traceability`…) | **걷는다** — 거짓 사실이 된다 |
+
+    머리글 표는 남긴다 — 그 행은 project 데이터가 아니라 «이 문서가 무엇인가» 다.
+    """
+    out, seen_section, in_table, kept_header = [], False, False, False
+    for line in block.split("\n"):
+        if line.startswith("## "):
+            seen_section, in_table, kept_header = True, False, False
+        row = line.lstrip().startswith("|")
+        if not row:
+            in_table, kept_header = False, False
+            out.append(line)
+            continue
+        if not seen_section:                     # 머리글 표 — 그대로 둔다
+            out.append(line)
+            continue
+        sep = set(line.replace("|", "").replace(" ", "")) <= set(":-")
+        if not in_table:                         # 표의 첫 줄 = 헤더
+            in_table, kept_header = True, True
+            out.append(line)
+        elif sep and kept_header:                # 구분행
+            out.append(line)
+        # 그 밖의 본문 행은 버린다
+    return "\n".join(out)
+
+
+def dated(block: str) -> str:
+    """`updated:` 를 오늘로 — 본보기의 날짜를 그대로 심으면 처음부터 낡은 채 태어난다."""
+    today = datetime.date.today().isoformat()
+    return re.sub(r"^updated:.*$", f"updated: {today}", block, count=1, flags=re.M)
+
+
+def plan(root: Path, kind: str, tpl: dict[str, str]) -> tuple[list, list, list]:
+    """심을 것을 고른다 — (파일, 폴더, 골격). 이미 있는 것은 빼므로 멱등이다."""
+    docs = root / "documents"
+    files, dirs, skels = [], [], []
+    for rel, t in BASE:
+        p = docs / rel
+        if not p.exists() and t in tpl:
+            files.append((p, t, dated(strip_examples(tpl[t])).rstrip("\n") + "\n"))
+    for rel in TYPES[kind]["dirs"]:
+        d = docs / rel
+        if not d.exists():
+            dirs.append(d)
+    for rel, t in TYPES[kind]["skeletons"]:
+        p = docs / rel
+        if not p.exists() and t in tpl:
+            skels.append((p, t, dated(as_skeleton(tpl[t], t))))
+    return files, dirs, skels
+
+
+def queue_rows(skels: list) -> str:
+    """사슬 골격마다 예정 항목 한 줄 — 입도는 «문서마다» 다(SDD §3.12)."""
+    rows = []
+    for p, t, _ in skels:
+        # 🔴 칸 수를 표 헤더(번호 · 목적 · 차단 요소)에 맞춘다 — 어긋나면 `검사 W1` 이 운다.
+        #    번호의 «닻» 은 여기서 발급하지 않는다 — gen_tags 가 그 일의 정본이다.
+        rows.append(f"| Q-{len(rows) + 1} "
+                    f"| **{p.name} 를 채운다** — 지금은 골격이라 사슬만 이어져 있다 "
+                    f"| **트리거:** {TRIGGERS.get(t, '조건이 찰 때')} |")
+    return "\n".join(rows)
+
+
+def docs_root(root: Path) -> Path:
+    return root / "documents"
+
+
+def register_triggers(docs: Path, skels: list) -> int:
+    """사슬 골격마다 예정 항목 한 줄을 §2 표에 넣는다 (체계 §4.6.1 조건 4).
+
+    🔴 «심는 그 자리에서» 한다 — 나중에 하면 안 한다. 그것이 이 도구의 진짜 일이다.
+    🔴 이미 있는 줄은 다시 넣지 않는다 — 멱등이다.
+    """
+    pt = docs / "Project_Task.md"
+    if not pt.is_file():
+        return 0
+    lines = pt.read_bytes().decode("utf-8").split(NEWLINE)
+    try:
+        i = next(n for n, l in enumerate(lines) if l.startswith("| 번호 |"))
+    except StopIteration:
+        return 0
+    at = i + 2 if i + 1 < len(lines) else i + 1          # 헤더 + 구분행 뒤
+    rows = [r for r in queue_rows(skels).split(NEWLINE) if r and r not in lines]
+    lines[at:at] = rows
+    pt.write_bytes(NEWLINE.join(lines).encode("utf-8"))
+    return len(rows)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="새 project 에 문서 seed 를 심는다")
+    ap.add_argument("--root", default=".", help="project 루트 (절대경로 하드코딩 금지)")
+    ap.add_argument("--type", choices=sorted(TYPES), help="project 유형 — 사람이 고른다")
+    ap.add_argument("--dry-run", action="store_true", help="심지 않고 계획만 보여 준다")
+    ap.add_argument("--check", action="store_true", help="본보기가 전수 있는지만 본다")
+    args = ap.parse_args()
+
+    tpl = templates_by_type()
+    if args.check:
+        need = {t for _, t in BASE} | {t for k in TYPES for _, t in TYPES[k]["skeletons"]}
+        miss = sorted(need - set(tpl))
+        print(f"[seed] 본보기 {len(tpl)}종 · 필요한 {len(need)}종")
+        if miss:
+            print("  🔴 본보기가 없다:", " · ".join(miss))
+            print("     templates.md 의 표기가 바뀌면 이 추출이 «조용히» 꺼진다 — 그 자리다.")
+            return 1
+        print("  🟢 전수 있다.")
+        return 0
+
+    root = Path(args.root).resolve()
+    if not tpl:
+        print(f"[seed] 본보기를 못 읽었다: {TEMPLATES}")
+        return 2
+
+    if not args.type:
+        print("[seed] 유형을 «고르는 것은 사람» 이다 — 체계 §1.1 의 판별 순서가 판정이다.\n")
+        print("  판별 — 위에서부터 물어 내려간다")
+        print("    (1) 이 project 의 MRS 에 적을 것이 있나 → 있으면 product")
+        print("    (2) 그 요구가 «상위 제품» 에 있나 → 그렇다면 module · 아니면 tool\n")
+        for k, v in TYPES.items():
+            files, dirs, skels = plan(root, k, tpl)
+            print(f"  --type {k:8s} {v['label']}")
+            print(f"      새로 만들 것 — 파일 {len(files)} · 폴더 {len(dirs)} · 사슬 골격 {len(skels)}")
+            if skels:
+                print("      골격:", " · ".join(p.name for p, _, _ in skels))
+        print("\n  고른 뒤 --type <값> --dry-run 으로 계획을 먼저 본다.")
+        return 0
+
+    files, dirs, skels = plan(root, args.type, tpl)
+    if not (files or dirs or skels):
+        print("[seed] 심을 것이 없다 — 이미 다 있다(멱등).")
+        return 0
+
+    for p, t, _ in files:
+        print(f"  {'심는다' if not args.dry_run else '심을 것'}  {p.relative_to(root)}  ({t})")
+    for d in dirs:
+        print(f"  {'만든다' if not args.dry_run else '만들 것'}  {d.relative_to(root)}/")
+    for p, t, _ in skels:
+        print(f"  {'골격' if not args.dry_run else '골격 예정'}  {p.relative_to(root)}  ({t})")
+
+    if skels:
+        print("\n  🔴 사슬 골격에는 «채울 시점» 이 따라야 한다(체계 §4.6.1 조건 4).")
+        print("     아래를 Project_Task.md §2 예정에 더한다 — 골격마다 한 줄이다.\n")
+        print(queue_rows(skels))
+
+    if args.dry_run:
+        print("\n[seed] --dry-run 이라 아무것도 쓰지 않았다.")
+        return 0
+
+    for d in dirs:
+        d.mkdir(parents=True, exist_ok=True)
+    for p, _, body in files + skels:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        # 🔴 write_text 를 쓰지 않는다 — Windows 에서 LF 를 CRLF 로 바꾼다(사고 3회)
+        p.write_bytes(body.encode("utf-8"))
+    if skels:
+        n = register_triggers(docs_root(root), skels)
+        print(f"\n[seed] 예정 트리거 {n} 줄을 Project_Task.md §2 에 등록했다 (SR-69).")
+        print("     닻을 붙이려면 gen_tags.py --mint 로 번호를 받아 첫 칸에 넣는다.")
+    print(f"\n[seed] 파일 {len(files) + len(skels)} · 폴더 {len(dirs)} 를 심었다.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

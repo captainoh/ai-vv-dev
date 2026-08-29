@@ -103,6 +103,13 @@ DEPLOY_STEPS = {"3) 서식·규격"}
 # 🔴 열쇠는 «스크립트» 가 아니라 «단계 이름» 이다 (2026-08-13) —
 #    6 이 check_docs.py 를 두 번째로 쓰므로, 스크립트를 열쇠로 두면
 #    skills/ 가 없는 저장소에서 3 까지 함께 건너뛴다. 단계 이름은 유일하다.
+# 🔴 그 «없음» 이 seed 로 메워지나 (2026-08-29 · SDD §3.11).
+#    「해당 없음」과 「아직 안 갖췄다」를 가르는 것이 이 집합의 일이다 —
+#    `skills/` 는 이 저장소의 것이라 남의 project 에는 «없는 것이 정상» 이다.
+SEEDABLE = {"11) Works 색인", "12) 사슬 집계"}
+#    🔴 4 는 여기 없다 — `documentation_system/` 은 «체계를 호스팅하는 저장소» 의 것이라
+#       배포받는 project 에는 없는 것이 정상이다. seed 가 심지 않는다.
+
 SKIP_IF_MISSING = {
     "4) 생성물 대조": "documents/documentation_system/CHANGELOG.md",
     "6) skills 축": "skills",
@@ -175,7 +182,9 @@ def main() -> int:
             root = str(ws)                     # 🔴 이 단계만 저장소 «밖» 을 본다
         need = SKIP_IF_MISSING.get(label)
         if need and not (Path(root) / need).exists():
-            results.append((label, None, f"{need} 이 없다 — 이 저장소에는 해당 없음"))
+            tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE
+                    else "이 저장소에는 해당 없음")
+            results.append((label, None, f"{need} 이 없다 — {tail}"))
             continue
         if label in SUBTREE_STEPS and not has_subtree(Path(root)):
             results.append((label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다"))
@@ -193,13 +202,17 @@ def main() -> int:
     worst = 0
     for label, rc, out in results:
         if rc is None:
-            mark = "건너뜀"
+            # 🔴 «왜» 를 함께 낸다 (2026-08-29 · SR-68 · SDD §3.11).
+            #    이유 없는 건너뜀은 화면에서 통과와 구별되지 않는다 —
+            #    빈 저장소에서 12단계 중 7이 그렇게 사라졌다(실측).
+            why = (out or "").strip().splitlines()
+            mark = "건너뜀" + (f" — {why[0]}" if why else "")
         elif rc == 0:
             mark = "통과"
         else:
             mark = f"지적 있음 (exit {rc})"
             worst = max(worst, rc)
-        print(f"  {label:<10} {mark}")
+        print(f"  {label:<12} {mark}")
 
     print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
     print("     신선도  check_doc_staleness.py --update")

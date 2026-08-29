@@ -26,7 +26,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 다른 장치·새 작업공간 이식 ([Q-96]<!--r411249625605-->) | Phase 0 완료 | [진척](Works/toolchain_portability/work_task.md)<!--r195513922869--> |
+| 다른 장치·새 작업공간 이식 ([Q-96]<!--r411249625605-->) | 갈래 A 완료 | [진척](Works/toolchain_portability/work_task.md)<!--r195513922869--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -9,6 +9,7 @@ source:
   - skills/doc-verify/SKILL.md
   - skills/doc-place/SKILL.md
   - skills/doc-trace/SKILL.md
+  - skills/doc-migrate/SKILL.md
   - skills/doc-ocd/SKILL.md
   - skills/doc-syrs/SKILL.md
   - skills/doc-sdd/SKILL.md
@@ -19,7 +20,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25) |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25) |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -41,6 +42,7 @@ source:
 | `doc-place` | *"이 문서를 어디에 두나"* | 새 문서를 만들 때 |
 | `doc-verify` | *"결함이 있나, 무엇이 오탐인가"* | 커밋 전·마이그레이션 후 |
 | `doc-trace` | *"고친 코드에서 «어느 문서» 를 봐야 하나"* | hook `H3` 발화 · 이름을 바꿨을 때 |
+| `doc-migrate` | *"기존 문서를 어떻게 옮기나"* | 다른 project 에 체계를 들일 때 |
 
 **갈라 두면 한쪽만 고치게 된다.** 체계 v7.17 에서 실제로 났다 —
 `doc-verify` 는 검사 13종, `doc-work` 은 10종이었고 **빠뜨린 3종이 서로 달랐다.**

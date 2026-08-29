@@ -338,7 +338,7 @@ tag: t299259570106
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 41 |
 | WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 57 |
-| WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 2 |
+| WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 3 |
 | Works색인 | `837563644203` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 3 |
 | absence_declaration_census | `611926000753` |  |  | [absence_declaration_census.md](Analysis/absence_declaration_census.md) | (파일) | 2 |
 | anchor_succession_measurement | `876597443688` |  |  | [anchor_succession_measurement.md](Analysis/anchor_succession_measurement.md) | (파일) | 1 |
@@ -562,7 +562,7 @@ tag: t299259570106
 | completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 31 |
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](Project_Task/completed_271_300.md) | (파일) | 31 |
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 30 |
-| completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 18 |
+| completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 19 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 11 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -732,6 +732,7 @@ tag: t299259570106
 | entry_2026-08-29_contract_threshold_fix | `195556319456` |  |  | [entry_2026-08-29_contract_threshold_fix.md](Project_Task/completed_331_360/entry_2026-08-29_contract_threshold_fix.md) | (파일) | 1 |
 | entry_2026-08-29_glossary_trigger_promotion | `984433739780` |  |  | [entry_2026-08-29_glossary_trigger_promotion.md](Project_Task/completed_331_360/entry_2026-08-29_glossary_trigger_promotion.md) | (파일) | 1 |
 | entry_2026-08-29_module_project_task | `536460381294` |  |  | [entry_2026-08-29_module_project_task.md](Project_Task/completed_331_360/entry_2026-08-29_module_project_task.md) | (파일) | 1 |
+| entry_2026-08-29_staleness_triage | `881686319662` |  |  | [entry_2026-08-29_staleness_triage.md](Project_Task/completed_331_360/entry_2026-08-29_staleness_triage.md) | (파일) | 1 |
 | entry_2026-08-29_toolchain_portability | `138073677089` |  |  | [entry_2026-08-29_toolchain_portability.md](Project_Task/completed_331_360/entry_2026-08-29_toolchain_portability.md) | (파일) | 2 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 3 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 4 |
@@ -1303,7 +1304,7 @@ tag: t299259570106
 | walkthrough | `794085478180` |  |  | [walkthrough.md](Works/chain_skill_for_implementation/walkthrough.md) | (파일) | 6 |
 | walkthrough | `794248830586` |  |  | [walkthrough.md](Works/walkthrough_type_integrity/walkthrough.md) | (파일) | 5 |
 | walkthrough | `796292089324` |  |  | [walkthrough.md](Works/check_code_registry_source/walkthrough.md) | (파일) | 5 |
-| walkthrough | `801604968102` |  |  | [walkthrough.md](Works/toolchain_portability/walkthrough.md) | (파일) | 3 |
+| walkthrough | `801604968102` |  |  | [walkthrough.md](Works/toolchain_portability/walkthrough.md) | (파일) | 4 |
 | walkthrough | `802693320816` |  |  | [walkthrough.md](Works/spec_lag_in_code/walkthrough.md) | (파일) | 5 |
 | walkthrough | `804981219022` |  |  | [walkthrough.md](Works/adr_closed_queue_row/walkthrough.md) | (파일) | 5 |
 | walkthrough | `808572276769` |  |  | [walkthrough.md](Works/doc_eol_check/walkthrough.md) | (파일) | 4 |
@@ -1805,7 +1806,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 687 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 688 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 133 |

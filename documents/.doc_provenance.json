@@ -2,7 +2,10 @@
   "documents/Guide/adopt_in_new_workspace.md": {
     "scripts/seed_docs.py": "dd9e3e9403e391576e513181cb439632f49eeb8e6993231129c5b65e8cfb649b",
     "scripts/check_all.py": "1356372b84fd71cdbdf95eb9203da34a06be292f78e864a0bc9fdd27decd9abd",
-    "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8"
+    "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
+    "scripts/check_docs.py": "8e9e2e4d4ccc2a36774a92f4b56da28d4374d164a6f637904cdc3bd1f1ee0fd2",
+    "scripts/check_doc_staleness.py": "6946b9737ad401a5b5905212901ca187c7a500a97680e4308d03d5d9c6cfda48",
+    "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
   "documents/Guide/doc_migration.md": {
     "scripts/normalize_frontmatter.py": "9584435491d66f089668b2bb07c82eb0215748184afa27ce0d8385a5a2676b2e",
@@ -30,7 +33,8 @@
     "scripts/gen_work_task_index.py": "98dfd6c7654ba31c6836689d3bebf8233613bf2bee3886579a0605b7bc7236a3",
     "scripts/gen_module_task.py": "4d1df0d3c75209a1b303ecefbcf977ca0716474d8cc85382a8ee6ddf64b959af",
     "scripts/gen_works_index.py": "6e9ddb158da37762873bd08e68da084d49c622c381d1326d637d647a8b0fc3f6",
-    "scripts/gen_traceability.py": "4ca38c307678b19fa8e6cb6ba19a752e2c28a6c483fd96f8252639d588b27c4b"
+    "scripts/gen_traceability.py": "4ca38c307678b19fa8e6cb6ba19a752e2c28a6c483fd96f8252639d588b27c4b",
+    "scripts/check_surface.py": "7c9124bc68b35bce7ee2d3be138f509e3816a99b8ea74145a3976944429cac60"
   },
   "documents/Guide/verify.md": {
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",

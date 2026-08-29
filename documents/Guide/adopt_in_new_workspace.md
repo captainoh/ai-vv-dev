@@ -7,6 +7,9 @@ source:
   - scripts/seed_docs.py
   - scripts/check_all.py
   - install/install.ps1
+  - scripts/check_docs.py
+  - scripts/check_doc_staleness.py
+  - skills/change-contract/templates/change_contract.yaml
 ---
 
 # 다른 장치·다른 project 에 이 도구 무리를 들이는 절차
@@ -153,7 +156,64 @@ python ...\scripts\check_all.py --root <project> --quiet
 
 ---
 
-## 4. 첫 실행 결과를 읽는 법
+## 4. 설정 파일 — 저장소마다 손으로 두는 것
+
+**seed 는 설정을 심지 않는다**(§7). 문서 골격만 심으므로 이 절은 **갈래 (2)·(3) 둘 다** 밟는다.
+
+**목록 정본은 [`system_internals` §6](system_internals.md)<!--r471284716543--> 이다** — 여기는 **순서**만 적는다.
+손으로 둘 것은 셋뿐이고, 나머지는 도구가 만들거나 이 저장소에서 공유한다.
+
+### 4-1. 줄끝을 «먼저» 고정한다
+
+```powershell
+Set-Content -Path C:\<작업공간>\<project>\.gitattributes -Value "* text=auto eol=lf"
+Set-Location C:\<작업공간>\<project>
+git add --renormalize .
+git commit -m "Docs: normalize line endings to LF"
+```
+
+**이것이 첫 단계인 이유는 등급이다** — 없으면 Windows 체크아웃이 CRLF 로 떨어져
+`검사 E5` 가 **오류**로 대량 발생하고, 진짜 오류가 그 속에 묻힌다.
+
+**재정규화는 «단독 커밋» 이다** — 모든 파일의 모든 줄이 바뀌므로
+파일 이동과 한 커밋에 섞으면 git 이 개명을 추적하지 못한다([`doc_migration`](doc_migration.md)<!--r386066372161--> §3-3 과 같은 이유).
+
+### 4-2. 고유 규칙 파일을 «빈 껍데기» 로 둔다
+
+```powershell
+Copy-Item C:\<작업공간>\ai_agent_skills\skills\change-contract\templates\change_contract.yaml `
+          C:\<작업공간>\<project>\documents\change_contract.yaml
+```
+
+- **공통 규칙은 복사하지 않는다** — 검사기가 자기 위치에서 찾아 **따라온다**
+- **`rules: []` 로 시작한다** — 규칙을 상상으로 채우면 노이즈가 되고 그 순간 장치가 죽는다
+- 없어도 검사는 돈다. 공통 규칙만 도는 상태가 될 뿐이다
+
+### 4-3. 임계값은 «재고 나서» — 대개 두지 않는다
+
+```powershell
+python ...\scripts\check_docs.py --root <project> --metrics
+```
+
+**`.doccheck.json` 은 지금 어느 저장소에도 없다** — 기본값이 곧 현재 동작이라 없어도 같은 판정이 나온다.
+분포가 크게 달라 조여야 할 때만 만든다([`SDD` §5.1](../SDD/rule_monitoring/05_thresholds.md)<!--r214130400267-->).
+
+**만들기로 했으면 자리가 둘이다** — 저장소 루트(문서 검사)와 작업공간 루트(`H5` 답변 검사).
+한쪽에만 두면 문서와 답변이 다른 잣대로 재진다.
+
+### 4-4. 기준선 둘은 «읽은 뒤에» 찍는다
+
+```powershell
+python ...\scripts\check_doc_staleness.py --root <project>            # (1) 먼저 «읽는다»
+python ...\scripts\check_doc_staleness.py --root <project> --update   # (2) 그 뒤에만
+python ...\scripts\check_docs.py --root <project> --update-baseline   # 경고 래칫
+```
+
+순서를 뒤집으면 「거짓 신선」이다 — §5 가 같은 것을 다시 짚는다.
+
+---
+
+## 5. 첫 실행 결과를 읽는 법
 
 | 등급 | 무엇 | 어떻게 |
 |---|---|---|
@@ -170,9 +230,21 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 **남의 project 에서 오류가 수백 건 나오는 것은 정상이다** — 도구가 어긋난 것이 아니라
 그 project 가 아직 규격을 안 맞춘 것이다. 줄이는 일은 그 project 의 몫이다.
 
+**다만 첫 실행의 오류 상당수는 «설정 하나» 로 사라진다.**
+
+| project | `검사 E5` | 갖춘 설정 |
+|---|---:|---|
+| `md_to_video` | **68** | 고유 규칙 파일만 |
+| `triangle_game` | **239** | 〃 (문서 루트 셋) |
+| `supabase2` | **82** | **없다** |
+
+**2026-08-29 스냅샷이다** — 이후 갱신하지 않는다(작업 원칙 [WP-21]<!--r476959438020-->).
+셋 다 `.gitattributes` 가 없어 나는 것이고, 셋 다 `[기준선] 없다` 로 끝난다 —
+**「경고가 늘었는가」를 판정할 수 없는 상태**다. §4 를 먼저 밟으면 둘 다 해소된다.
+
 ---
 
-## 5. 막히면 어디를 보나
+## 6. 막히면 어디를 보나
 
 | 물음 | 부를 것 |
 |---|---|
@@ -184,15 +256,24 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 
 ---
 
-## 6. 알려진 한계
+## 7. 알려진 한계
 
 | 한계 | 내용 |
 |---|---|
 | Unit 을 도구가 열지 않는다 | 제품 구성 단위라 **판정이 사람의 몫**이다([체계 §2]<!--r195714997360-->) |
 | `검사 D31` 의 표기 전제 | 설계↔Unit 대응을 `` `<Unit>/` `` 꼴로 찾는다 — **다른 표기면 오탐**이 난다 |
+| **seed 가 설정을 안 심는다** | 심는 것은 문서 골격뿐이다 — §4 를 **사람이 밟아야** 한다 |
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-08-29 (2차)** — **§4 「설정 파일」을 신설**하고 뒤 절 번호를 하나씩 밀었다(4~6 → 5~7).
+  종전 판은 문서 골격만 다루어 **「무엇을 손으로 두어야 하나」에 답하지 못했다** —
+  `seed_docs.py` 는 설정을 하나도 심지 않는데 그 사실이 어디에도 없었다.
+  순서를 넷으로 적었고 **줄끝 고정이 첫째**다 — 없으면 `검사 E5` 가 오류 등급으로 쏟아져
+  진짜 오류가 묻힌다(실측 68·239·82건을 §5 에 붙였다).
+  **목록은 옮겨 적지 않았다** — 정본은 [`system_internals` §6](system_internals.md)<!--r471284716543--> 이고
+  여기는 순서만 갖는다. §7 에 한계 한 줄을 함께 넣었다.
 
 - **2026-08-29** — 신설. 운용 시나리오 셋을 제3자용 절차로 폈다.
   실측은 빈 git 저장소 하나와 기존 project 셋(`md_to_video`·`triangle_game`·`supabase2`)에서 얻었다.
@@ -209,3 +290,6 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 기준선(baseline) | 경고의 현재 개수를 굳혀 둔 파일 |
 | 거짓 신선 | 문서를 읽지 않고 기준선만 찍어 검사를 통과시키는 것 |
 | 사슬 골격 | 사슬을 잇는 자리의 빈 문서. **채울 시점을 함께 등록**해야 한다 |
+| 줄끝(EOL) | 줄바꿈 바이트. LF 하나냐 CRLF 둘이냐 — `검사 E5` 가 잰다 |
+| 재정규화 | git 이 작업 트리를 **새 줄끝 규칙으로 다시 읽게** 하는 것 |
+| 래칫(ratchet) | 나빠지는 쪽으로만 잠그는 방식. 좋아지면 다시 재서 조인다 |

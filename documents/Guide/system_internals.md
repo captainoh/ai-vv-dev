@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-28
+updated: 2026-08-29
 status: reviewed
 tag: t471284716543
 source:
@@ -19,6 +19,7 @@ source:
   - scripts/gen_module_task.py
   - scripts/gen_works_index.py
   - scripts/gen_traceability.py
+  - scripts/check_surface.py
 ---
 
 # 개발자용 안내 — 문서 체계와 규칙 감시 층을 뜯어보는 법
@@ -896,16 +897,72 @@ Implementation/**/feature_task/ 를 찾는다
 
 ---
 
-## 6. 데이터 파일 — 상태는 어디에 있나
+## 6. 설정과 상태 — 무엇이 어디에 있나
 
-| 파일 | 무엇 | 누가 쓰나 |
+**자리가 곧 갈래다** — 저장소 루트에 있는 것이 사람 몫이고 `documents/` 안에 있는 것이 도구 몫이다.
+가른 근거는 [`SDD` §5.2](../SDD/rule_monitoring/05_thresholds.md)<!--r214130400267--> 다 —
+섞으면 설정을 고칠 때마다 기준선이 딸려 오고 그 반대도 생긴다.
+
+### 6.1 사람이 쓰는 설정 — 다섯
+
+| 파일 | 자리 | 무엇을 정하나 |
 |---|---|---|
-| `documents/.doc_provenance.json` | 근거 파일의 해시 기준선 | `check_doc_staleness --update` |
-| `<docs>/.doc_warnings.json` | 경고 개수 기준선(래칫) | `check_docs --update-baseline` |
-| `<root>/.doccheck.json` | 저장소별 임계값(선택) | 사람이 쓴다 |
-| `change_contract*.yaml` | 규칙 2층(공통 · 고유) | 사람이 쓴다 |
+| `.doccheck.json` | 저장소 루트 | 임계값 다섯 + 닻 자리 둘 — **선택** |
+| `change_contract.yaml` | `documents/` | 그 저장소 **고유** 연쇄 규칙 |
+| `.gitattributes` | 저장소 루트 | 줄끝 LF 고정 |
+| `.markdownlint.jsonc` | 저장소 루트 | 편집기 축 — `MD060` 을 끈다 |
+| `.surface_check.json` | 저장소 루트 | 표면 검사 명령 — **장치별**(git 제외) |
+
+셋째가 값싸고 크다. 없으면 Windows 에서 체크아웃이 CRLF 로 떨어져 **`검사 E5` 가 대량으로 뜨고**,
+오류 등급이라 진짜 오류가 그 속에 묻힌다. 실측(2026-08-29)은 §9 가 갖는다.
+
+**`.doccheck.json` 의 키는 일곱이다** — 규격 정본은
+[`SDD` §5.1](../SDD/rule_monitoring/05_thresholds.md)<!--r214130400267--> 이고 여기 값을 적지 않는다.
+
+| 무엇 | 키 | 대응 검사 |
+|---|---|---|
+| 임계값 | `bold_per10`·`overflow_pct`·`table_cols` | `W5`·`W6`·`W7` |
+| 〃 | `min_lines`·`task_item_chars` | `W5`·`W6` · `W8` |
+| 닻 자리 | `anchor_home`·`anchor_extra` | `D15` · `gen_tags` |
+
+- 우선순위 — 명령 인자 > 이 파일 > 코드 기본값
+- 닻 자리 둘은 **`check_docs` 와 `gen_tags` 가 함께** 읽는다. 한쪽만 읽으면 반쪽이 된다
+- **자리가 둘이다** — 문서 검사는 저장소 루트를, `H5` 는 `${CLAUDE_PROJECT_DIR}`(작업공간)를 본다.
+  한쪽에만 두면 문서와 답변이 다른 잣대로 재진다(§4.10)
+
+### 6.2 도구가 쓰는 생성물 — 손으로 고치지 않는다
+
+| 파일 | 자리 | 만드는 명령 |
+|---|---|---|
+| `.doc_provenance.json` | `documents/` | `check_doc_staleness --update` |
+| `.doc_warnings.json` | **검사 축마다** | `check_docs --update-baseline` |
+| `.surface_state.json` | `documents/` | `check_surface` |
+
+**둘째의 자리가 «축마다» 다** — 이 저장소에는 `documents/` 와 `skills/` 두 벌이 있다.
+`--docs` 로 축을 바꾸면 그 축의 기준선을 읽고 쓴다.
 
 **기준선을 읽지 않고 갱신하면 「거짓 신선」이다** — 가장 싼 우회이고 흔적도 남지 않는다.
+
+### 6.3 복사하지 않는 공유물
+
+| 무엇 | 왜 복사 금지 |
+|---|---|
+| `scripts/*.py` | 엔진은 하나다. 복사하면 갈라진다 |
+| `change_contract.common.yaml` | 스크립트가 `__file__` 기준으로 스스로 찾는다 |
+| `hooks/hooks.json` | CLI 가 plugin 으로 읽는다 — 저장소의 것이 아니다 |
+
+둘째가 다른 project 를 들일 때의 핵심이다. 공통 규칙은 이 저장소의 `documents/` 에 있고
+검사기를 여기서 부르면 **따라온다** — 그래서 새 project 에 둘 것은 **고유 규칙 하나**뿐이다.
+
+### 6.4 파일이 아닌 설정 — 문서 안에 있다
+
+| 무엇 | 어디 | 무엇을 정하나 |
+|---|---|---|
+| `source:` | frontmatter | 신선도의 **근거 파일** |
+| `<!--tag:no_check-->` | 줄 끝 | 그 줄만 검사 면제(`skip` 은 옛 이름) |
+| `type` × `status` | frontmatter | **수명주기를 유도한다**([체계 §4.2.2](../documentation_system/04_format.md)<!--r724679467044-->) |
+
+셋째가 가장 크다 — 갱신형이냐 박제냐가 여기서 갈리므로 값이 틀리면 판정이 통째로 뒤집힌다.
 
 ---
 
@@ -954,6 +1011,7 @@ Implementation/**/feature_task/ 를 찾는다
 | **감시 문구를 문서에 적기** | 그 문서가 감시 대상 안으로 들어온다 — 인용이 실물로 오인될 수 있다 |
 | 🔴 **두 검사가 서로 반대를 요구** | 「못 본다」가 아니라 **「보는데 답이 충돌한다」**다.<br>`Implementation/` 아래 `walkthrough.md` — `L1` 은 그 폴더의 값(`feature_plan`·`feature_task`·`phase` 등)만 받고 `L4` 는 `walkthrough` 를 요구한다.<br>**어느 값을 넣어도 하나가 걸린다**(실측 `triangle_game` 9건). 그래서 `L4` 를 `Works/` 로 좁혔고, **그 자리 자체는 `D8` 이 금지한다**([체계 §3.8.3]<!--r478213905566-->) |
 | **ADR ↔ 결정 지도** | 실물은 있는데 목록에 없는 것을 **아무도 안 센다**.<br>`D3` 는 검사 코드를, `D9` 는 완료 항목을 센다 — **이 계열만 비어 있다**(2026-08-19 실사고) |
+| **설정이 없는 저장소** | 검사기는 **기본값으로 조용히 떨어진다** — 「설정을 안 두었다」를 아무도 알리지 않는다.<br>실측(2026-08-29): 다른 세 project 에 `.gitattributes` 가 없어 `검사 E5` 가 **68·239·82건**이고, `.doc_warnings.json` 은 **0곳**이라 「경고가 늘었는가」를 판정할 수 없다 |
 | **코드 펜스 안의 «가리킴»** | 도구가 펜스를 통째로 건너뛴다 — 폴더 나무·순서도 안의 **진짜 절 참조 38건**이 사각이다.<br>🔴 **열쇠로는 못 고친다** — 펜스 안은 글자가 그대로 보여 숨은 번호가 노출된다.<br>🟢 **판정 자체는 2026-08-22 에 고쳤다** — `check_docs.fence_mask()` 하나로 모았고 인용부호 안 펜스·중첩 펜스를 본다. **사각은 그대로 남는다** — 「건너뛴다」가 이제 사실이다 |
 
 **사각지대를 아는 것이 이 층을 읽는 값의 절반이다.** 경보의 부재는 결함의 부재가 아니다.
@@ -965,6 +1023,14 @@ Implementation/**/feature_task/ 를 찾는다
 ---
 
 ## 변경이력
+
+- **2026-08-29** — **§6 을 「데이터 파일」에서 「설정과 상태」로 넓혔다** — 네 갈래로 갈랐다:
+  사람이 쓰는 설정 다섯 · 도구가 쓰는 생성물 셋 · **복사하지 않는 공유물** 셋 · 파일이 아닌 설정 셋.
+  종전 표는 넷을 한 칸에 담아 **「무엇을 손으로 두어야 하나」에 답하지 못했다** —
+  다른 project 에 들일 때 정작 필요한 물음이 그것이다.
+  더한 것은 `.gitattributes`·`.markdownlint.jsonc`·`.surface_check.json`·`.surface_state.json` 과
+  `.doccheck.json` 의 **키 일곱**, 그리고 **자리가 둘**이라는 사실(`H5` 는 작업공간을 본다).
+  §9 에 사각지대 한 행을 함께 넣었다 — **설정이 없는 것을 아무도 알리지 않는다**(실측 첨부).
 
 - **2026-08-28** — **`gen_traceability.py` 를 넣었다**(§3.5 표 · **12단계**).
   `documents/Traceability.md` 의 표 본문이 사슬과 맞나 본다 — 판단 구역은 사람의 것이라 안 본다.

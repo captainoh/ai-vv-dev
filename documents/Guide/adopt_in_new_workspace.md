@@ -92,6 +92,15 @@ python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
 | *「…이 없다 — seed 를 심으면 이 단계가 살아난다」* | **아직 안 갖췄다** — §2 로 간다 |
 | *「…이 없다 — 이 저장소에는 해당 없음」* | **정상**이다. 할 일이 없다 |
 
+**이어서 «무엇으로 재고 있는지» 를 묻는다.**
+
+```powershell
+python ...\scripts\check_docs.py --root . --print-config
+```
+
+값과 **출처**(인자 · 설정 파일 · 코드 기본값), 그리고 **설정 파일의 자리와 유무**가 함께 나온다.
+전부 「코드 기본값」이면 정상이다 — 아직 아무것도 안 정했다는 뜻이지 결함이 아니다.
+
 ---
 
 ## 2. `OC-0013` — 문서가 «없는» project 에 seed 를 심는다
@@ -192,8 +201,12 @@ Copy-Item C:\<작업공간>\ai_agent_skills\skills\change-contract\templates\cha
 ### 4-3. 임계값은 «재고 나서» — 대개 두지 않는다
 
 ```powershell
-python ...\scripts\check_docs.py --root <project> --metrics
+python ...\scripts\check_docs.py --root <project> --print-config   # (1) 지금 값과 출처
+python ...\scripts\check_docs.py --root <project> --metrics        # (2) 그 저장소의 분포
 ```
+
+**(1) 이 먼저다** — 무엇을 조정할 수 있는지 모르는 채로 분포만 보면 고칠 곳을 못 찾는다.
+그 출력의 첫 줄이 **파일의 자리와 유무**를 알려 준다.
 
 **`.doccheck.json` 은 지금 어느 저장소에도 없다** — 기본값이 곧 현재 동작이라 없어도 같은 판정이 나온다.
 분포가 크게 달라 조여야 할 때만 만든다([`SDD` §5.1](../SDD/rule_monitoring/05_thresholds.md)<!--r214130400267-->).
@@ -266,6 +279,11 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-08-29 (3차)** — **`--print-config` 를 §1-4 와 §4-3 에 걸었다**([SR-72]<!--r126777639369-->).
+  §4 는 *「무엇을 두나」* 에 답했는데 *「지금 무엇으로 재고 있나」* 에는 답하지 못했다.
+  §4-3 에서는 **`--metrics` 앞**에 둔다 — 조정할 수 있는 것을 모르면 분포를 봐도 고칠 곳을 못 찾는다.
+  운용 [OC-0012](../OCD/OCD.md)<!--r673771277108--> 에 6단계가 함께 생겼다.
 
 - **2026-08-29 (2차)** — **§4 「설정 파일」을 신설**하고 뒤 절 번호를 하나씩 밀었다(4~6 → 5~7).
   종전 판은 문서 골격만 다루어 **「무엇을 손으로 두어야 하나」에 답하지 못했다** —

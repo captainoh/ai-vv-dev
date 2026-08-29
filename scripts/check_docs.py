@@ -3350,6 +3350,22 @@ ANCHOR_HOME_DEFAULT = "documents"        # 닻이 사는 «주» 축
 ANCHOR_EXTRA_DEFAULT = ("profiles",)     # 자기 축이 없는 보충 자리
 
 
+def _config_data(root: Path) -> dict:
+    """`<root>/.doccheck.json` 을 읽는다 — 없거나 깨졌으면 빈 dict.
+
+    🔴 «어긴 것을 알리는» 몫은 `Thresholds.load` 가 진다 — 여기서 두 번 알리지 않는다.
+    🔴 두 곳이 같은 파일을 읽으므로 여기 하나로 모은다(작업 원칙 WP-3.7).
+    """
+    cfg = root / CONFIG_NAME
+    if not cfg.is_file():
+        return {}
+    try:
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:
     """닻이 사는 자리 — `<root>/.doccheck.json` 의 `anchor_home`·`anchor_extra` 로 덮는다.
 
@@ -3360,19 +3376,31 @@ def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:
        실행 시점에 정해진다(Phase 133). 목록만 있으면 된다.
     """
     home, extra = ANCHOR_HOME_DEFAULT, ANCHOR_EXTRA_DEFAULT
-    cfg = root / CONFIG_NAME
-    if cfg.is_file():
-        try:
-            data = json.loads(cfg.read_text(encoding="utf-8"))
-            home = str(data.get("anchor_home", home))
-            if isinstance(data.get("anchor_extra"), list):
-                extra = tuple(str(x) for x in data["anchor_extra"])
-        except Exception:
-            pass                      # 깨진 설정은 Thresholds.load 가 알린다
+    data = _config_data(root)         # 깨진 설정은 Thresholds.load 가 알린다
+    home = str(data.get("anchor_home", home))
+    if isinstance(data.get("anchor_extra"), list):
+        extra = tuple(str(x) for x in data["anchor_extra"])
     return home, extra
 
 
+def anchor_origins(root: Path) -> dict[str, str]:
+    """닻 자리 두 키가 «어디서 왔나» (SR-72 · SDD §5.3).
+
+    🔴 `anchor_dirs` 의 반환형을 바꾸지 «않는다» — 부르는 쪽이 둘(여기·`gen_tags`)이라
+       바꾸면 남의 스크립트가 함께 깨진다. 묻는 것이 다르므로 함수를 나눈다.
+    """
+    data = _config_data(root)
+    return {k: (ORIGIN_FILE if k in data else ORIGIN_DEFAULT)
+            for k in ("anchor_home", "anchor_extra")}
+
+
 CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면 기본값을 쓴다
+
+# 값이 «어느 단» 에서 왔나 — `--print-config` 의 출처 열 (SR-72 · SDD §5.3).
+#   🔴 값과 출처를 함께 내지 않으면 «내가 정한 값» 과 «기본값» 이 화면에서 같아 보인다.
+ORIGIN_CLI = "명령 인자"
+ORIGIN_FILE = CONFIG_NAME
+ORIGIN_DEFAULT = "코드 기본값"
 
 
 @dataclass
@@ -3388,6 +3416,14 @@ class Thresholds:
     table_cols: int = MAX_TABLE_COLS
     min_lines: int = MIN_LINES_FOR_METRIC
     task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.12.1)
+    # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · SDD §5.3).
+    #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
+    origin: dict = field(default_factory=dict, compare=False, repr=False)
+
+    @classmethod
+    def value_fields(cls) -> tuple[str, ...]:
+        """설정으로 «받는» 필드 — `origin` 은 값이 아니라 그 값의 내력이다."""
+        return tuple(f for f in cls.__dataclass_fields__ if f != "origin")
 
     @classmethod
     def load(cls, root: Path, cli: dict) -> "Thresholds":
@@ -3399,13 +3435,66 @@ class Thresholds:
             except Exception as e:                      # 설정이 깨졌으면 조용히 넘기지 않는다
                 print(f"[check_docs] {CONFIG_NAME} 를 읽지 못했다 — 기본값을 쓴다: {e}",
                       file=sys.stderr)
-        data.update({k: v for k, v in cli.items() if v is not None})
-        known = {f: data[f] for f in cls.__dataclass_fields__ if f in data}
-        return cls(**known)
+        from_file = set(data)
+        given = {k: v for k, v in cli.items() if v is not None}
+        data.update(given)
+        fields = cls.value_fields()
+        known = {f: data[f] for f in fields if f in data}
+        # 🔴 겹치는 «이 자리» 가 어느 단이 이겼는지 이미 안다 — 버리지 않는다(SR-72).
+        origin = {f: (ORIGIN_CLI if f in given
+                      else ORIGIN_FILE if f in from_file
+                      else ORIGIN_DEFAULT) for f in fields}
+        return cls(**known, origin=origin)
 
     def describe(self) -> str:
         return (f"볼드 {self.bold_per10:g}/10줄 · 폭초과 {self.overflow_pct:g}% · "
                 f"표 {self.table_cols}열 · {self.min_lines}줄 이상만")
+
+def _pad(s: str, width: int) -> str:
+    """«읽는 화면» 기준으로 채운다 — 한글은 두 칸이라 `ljust` 가 어긋난다."""
+    return s + " " * max(1, width - display_width(s))
+
+
+def print_config(root: Path, cli: dict) -> int:
+    """`--print-config` — 실효 설정을 «자리·출처» 와 함께 찍는다 (SR-72 · SDD §5.3).
+
+    🔴 **디스크에 쓰지 않는다.** 값을 파일로 심으면 그 저장소가 «심은 날» 값에 고정되고
+       코드 기본값이 바뀌어도 따라오지 않는다(작업 원칙 WP-21). 답하는 것은
+       «무엇을 조정할 수 있나» 이지 «무엇을 심어 두나» 가 아니다.
+    🔴 **파일이 없으면 «없음» 이라고 적는다** — 빈칸은 「안 적었다」와 구별되지 않는다
+       (체계 §3.13.2 의 「없음 + 이유」와 같은 규율).
+    """
+    th = Thresholds.load(root, cli)
+    home, extra = anchor_dirs(root)
+    origin = dict(th.origin)
+    origin.update(anchor_origins(root))
+    cfg = root / CONFIG_NAME
+    found = cfg.is_file()
+
+    print(f"[설정] {root}")
+    print()
+    print(f"  파일  {CONFIG_NAME}")
+    print(f"        자리  {cfg}")
+    print("        상태  " + ("있음" if found
+                              else "없음 — 전부 코드 기본값으로 돈다 (오류가 아니다)"))
+    print()
+    rows = [
+        ("bold_per10", f"{th.bold_per10:g}"),
+        ("overflow_pct", f"{th.overflow_pct:g}"),
+        ("table_cols", str(th.table_cols)),
+        ("min_lines", str(th.min_lines)),
+        ("task_item_chars", str(th.task_item_chars)),
+        ("anchor_home", home),
+        ("anchor_extra", " · ".join(extra) if extra else "(없다)"),
+    ]
+    print("  " + _pad("키", 20) + _pad("값", 16) + "출처")
+    for key, val in rows:
+        print("  " + _pad(key, 20) + _pad(val, 16) + origin.get(key, ORIGIN_DEFAULT))
+    print()
+    print("  값을 파일로 «심지» 않는다 — 심으면 그 저장소가 «심은 날» 값에 고정된다.")
+    print(f"  답변 검사(H5)는 «작업공간 루트» 의 {CONFIG_NAME} 을 본다 — 자리가 둘이다.")
+    return 0
+
 
 # 지칭어 계열 — 🔴 «자기 설명이 되는 것»(ADR-·SR-·IT-·Phase)은 넣지 않는다.
 #   작업 원칙 WP-29 판정 질문 1 이 그것을 그대로 둔다고 정했다.
@@ -4936,6 +5025,9 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true", help="경고(W·L·F2·D1)도 실패로 본다")
     ap.add_argument("--metrics", action="store_true",
                     help="가독성 지표 분포만 출력 (임계값 판정 없음)")
+    ap.add_argument("--print-config", action="store_true", dest="print_config",
+                    help="실효 설정을 «자리·출처» 와 함께 찍는다 — 파일이 없으면 «없음» "
+                         "(SR-72). 🔴 읽기 전용이다 — 어디에도 쓰지 않는다")
     ap.add_argument("--file", help="이 파일 하나만 검사 (저장소 단위 검사 W4·D1 은 제외)")
     ap.add_argument("--update-baseline", action="store_true",
                     help=f"지금 경고 건수를 {BASELINE_NAME} 에 굳힌다 (SDD §5.2). "
@@ -4962,8 +5054,11 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
-    th = Thresholds.load(root, {k: getattr(args, k) for k in
-                                ("bold_per10", "overflow_pct", "table_cols", "min_lines")})
+    cli = {k: getattr(args, k) for k in
+           ("bold_per10", "overflow_pct", "table_cols", "min_lines")}
+    if args.print_config:
+        return print_config(root, cli)
+    th = Thresholds.load(root, cli)
     if args.metrics:
         report_metrics(root, args.docs, th)
         return 0

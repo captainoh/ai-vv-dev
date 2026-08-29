@@ -4,7 +4,7 @@ updated: 2026-08-28
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
-              DD-RM-19]
+              DD-RM-19, DD-RM-20]
 source:
   - documents/SDD/rule_monitoring/02_overview.md
   - documents/SDD/rule_monitoring/05_thresholds.md

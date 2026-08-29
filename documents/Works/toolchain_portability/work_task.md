@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-08-29
-status: draft
+status: closed
 tag: t195513922869
 ---
 
@@ -9,8 +9,8 @@ tag: t195513922869
 
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 갈래 A 완료 → 갈래 B |
-| **다음 작업** | 갈래 B — `doc-migrate` skill |
+| **현재 단계** | 갈래 A·B 완료 |
+| **다음 작업** | 마감 — walkthrough · 완료 등재 |
 | **차단 요소** | 없음 |
 
 ## Phase 0 — 사슬 4층 사전 문서화 ✅ (2026-08-29)
@@ -33,11 +33,13 @@ tag: t195513922869
 - [x] 🔴 **설계 때 못 본 것 하나** — 본보기의 예시 데이터를 그대로 심으면 거짓이 된다.
       **자리를 갈랐다** — 골격은 남기고 운영 문서는 걷는다 → [Phase 3](../../Implementation/documentation_system/seed_tool/feature_task/phase_03.md)<!--r853920255049-->
 
-## Phase 2 — 갈래 B · `doc-migrate` skill ⬜
+## Phase 2 — 갈래 B · `doc-migrate` skill ✅ (2026-08-29)
 
-- [ ] `SR-36` 이 이미 덮는지 판정
-- [ ] 빈 project 경로를 `체계 §10` 에 더할지 판정
-- [ ] V6
+- [x] 🔴 **`SR-36` 이 이미 덮는다** — [SR-70]<!--r192882004525--> 을 **철회**했다(취소선).
+      같은 약속이 둘이 되면 한쪽이 낡는다
+- [x] `체계 §10` 은 **한 줄**이면 됐다 — 원래 brownfield 전용이었고 그 사실이 안 적혀 있었을 뿐이다(`v8.157`)
+- [x] `skills/doc-migrate/SKILL.md` 신설 — 함정 여섯은 Guide 에서 가져왔다
+- [x] 검사 — `--docs skills` 에서 **경고가 늘지 않았다**
 
 ## 변경이력
 

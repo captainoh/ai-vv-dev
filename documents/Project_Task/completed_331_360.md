@@ -20,6 +20,7 @@ tag: t142963007434
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 347 | 2026-08-29 | [사슬을 먼저 적자 갈래가 스스로 갈렸다](completed_331_360/entry_2026-08-29_toolchain_portability.md)<!--r138073677089--> | — |
 | 346 | 2026-08-29 | [어제 세운 규칙이 첫 사용에서 안 울었다](completed_331_360/entry_2026-08-29_contract_threshold_fix.md)<!--r195556319456--> | — |
 | 345 | 2026-08-29 | [module 에 `Project_Task.md` 를 조건부로 열었다](completed_331_360/entry_2026-08-29_module_project_task.md)<!--r536460381294--> | — |
 | 344 | 2026-08-29 | [세 번 안 밟힌 트리거를 계약으로 옮겼다](completed_331_360/entry_2026-08-29_glossary_trigger_promotion.md)<!--r984433739780--> | — |

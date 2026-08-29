@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-29 | `v8.157` | [§10 이 brownfield 전용임을 밝혔다](Changelog/change_log_2026-08-29_v8.157_greenfield_branch.md)<!--r903387521688--> | 10_adoption.md §10.1<!--r118440139866--> — 안내 한 줄 |
 | 2026-08-29 | `v8.156` | [module 에 `Project_Task.md` 를 조건부로 연다](Changelog/change_log_2026-08-29_v8.156_module_project_task.md)<!--r790996412998--> | 01_scope.md §1.3<!--r639647583761--> — 채택 표 한 행 · 경계 규칙 신설 |
 | 2026-08-28 | `v8.155` | [이행 선언에 `MRS` 자리와 절 열쇠를 달았다](Changelog/change_log_2026-08-28_v8.155_declaration_seed_and_keys.md)<!--r113484800007--> | Traceability.md §4.0·§4.2 · templates.md — `Traceability` 양식 신설 |
 | 2026-08-28 | `v8.154` | [이행표를 `Traceability.md` §4 로 옮겼다](Changelog/change_log_2026-08-28_v8.154_declaration_moved.md)<!--r690409176780--> | 03a_chain.md §3.4.2<!--r399211200371--> — 자리 규격 재작성 · 진입점 다섯 · 검사 넷 |

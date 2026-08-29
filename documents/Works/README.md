@@ -212,6 +212,7 @@ tag: t489237488650
 | `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |
 | `test_feature_axis` | [죽어 있던 검사를 찾았다](test_feature_axis/walkthrough.md)<!--r296968019780--> | 2026-08-28 |
 | `test_runner_of_record` | [정본 실행기를 실물에 맞췄다](test_runner_of_record/walkthrough.md)<!--r593827407642--> | 2026-08-25 |
+| `toolchain_portability` | [다른 장치·새 작업공간에서 도구와 skill 을 그대로 쓴다](toolchain_portability/walkthrough.md)<!--r801604968102--> | 2026-08-29 |
 | `toolform_chain_top` | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](toolform_chain_top/walkthrough.md)<!--r751456658772--> | 2026-08-23 |
 | `traceability_declaration` | [이행표를 `Traceability.md` 로 옮겼다](traceability_declaration/walkthrough.md)<!--r858737721052--> | 2026-08-28 |
 | `traceability_judgement` | [사슬 집계의 판단 구역](traceability_judgement/walkthrough.md)<!--r871636256653--> | 2026-08-28 |

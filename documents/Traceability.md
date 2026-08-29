@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-08-28
+updated: 2026-08-29
 status: reviewed
 tag: t180225282494
 ---
@@ -24,10 +24,10 @@ tag: t180225282494
 
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
-| OCD | 11 | 11 | 0 |
-| SyRS | 61 | 61 | 0 |
-| SDD | 41 | 34 | 7 |
-| Impl | 15 | 10 | 5 |
+| OCD | 14 | 14 | 0 |
+| SyRS | 66 | 66 | 0 |
+| SDD | 44 | 37 | 7 |
+| Impl | 16 | 10 | 6 |
 | Test | 31 | — | — |
 
 ## 2. 끊긴 자리
@@ -45,6 +45,7 @@ tag: t180225282494
 | `Implementation/Skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/repo_ops` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
+| `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
 
 ## 3. 판단
@@ -125,6 +126,9 @@ tag: t180225282494
 | [OC-0009]<!--r331327709630--> 별명 없는 표기를 만난다 | [SR-55]<!--r788271081410--> · [SR-63]<!--r268744601819-->~[SR-65]<!--r285730419664--> |
 | [OC-0010]<!--r863950727441--> AI 의 답변을 사람이 읽는다 | [SR-39]<!--r152053730242--> |
 | [OC-0011]<!--r666798926173--> 문서를 고치면 문장이 검토된다 | [SR-43]<!--r150995637068--> · [SR-44]<!--r587004512699--> · [SR-45]<!--r779814695026--> |
+| [OC-0012]<!--r673771277108--> 새 장치에 작업공간을 세운다 | [SR-05]<!--r936106556288--> · [SR-10]<!--r837442057675--> · [SR-68]<!--r932290108020--> |
+| [OC-0013]<!--r569795094030--> 빈 project 에 seed 를 심는다 | [SR-67]<!--r367911559419--> · [SR-69]<!--r422909862839--> · [SR-71]<!--r203299897369--> |
+| [OC-0014]<!--r576518128301--> 문서를 가진 project 를 옮긴다 | [SR-70]<!--r192882004525--> |
 
 ### 4.2 요구 → 설계
 
@@ -183,6 +187,10 @@ tag: t180225282494
 | [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `skill_layer_design` | **[§3](SDD/skill_layer_design.md)<!--r849380673696-->** — 상세는 [typed_manifest_design](SDD/typed_manifest_design.md)<!--r993724034032--> 이 갖는다 |  |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | `skill_layer_design` | **[§4](SDD/skill_layer_design.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
 | [SR-10]<!--r837442057675--> 절대경로 금지 | `skill_layer_design` | **[§1.2](SDD/skill_layer_design.md)<!--r316439777549-->** — 엔진이 어디 살든 인자로 받는다 |  |
+| [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `documentation_system_design` | **[§3.10](SDD/documentation_system_design.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
+| [SR-68]<!--r932290108020--> 건너뜀에 이유 | `documentation_system_design` | **[§3.11](SDD/documentation_system_design.md)<!--r190707131827-->** | `check_all` — **미구현** |
+| [SR-69]<!--r422909862839--> 골격에 트리거 | `documentation_system_design` | **[§3.12](SDD/documentation_system_design.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
+| [SR-70]<!--r192882004525--> 옮기는 절차 | `skill_layer_design` | **[§5.1](SDD/skill_layer_design.md)<!--r394192543430-->** | `doc-migrate` — **미구현** |
 | `SR-53`(사전 배치) · `DD-DS-04` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->**·**[§2](SDD/tag_tool_design.md)<!--r153229120598-->** |  |
 | `SR-55`(표기 2종) · `DD-DS-07` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->** |  |
 | `SR-56`(사람 입력·왕복) · `DD-DS-08` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->**·**[§2](SDD/tag_tool_design.md)<!--r153229120598-->** |  |

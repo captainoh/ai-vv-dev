@@ -31,7 +31,7 @@
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
-    "profiles/workspace/CLAUDE.template.md": "c0a6f952e9080a65aa42d7aa52432350a11990cf6ed814d87daf8894c8f32684"
+    "profiles/workspace/CLAUDE.template.md": "0334866b1221bca5cbaa768f200db45a5501a0681edfc8b3f98189a729b6fba8"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
@@ -47,7 +47,7 @@
   "documents/Implementation/Deploy/profile_bootstrap/feature_plan.md": {
     "documents/SDD/typed_manifest_design.md": "2a61b4c21444beb25609fa8c61cbf7de700e4c0b1e17ec754109965b663b3cc9",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b",
-    "profiles/": "b1a9020a9eaf144114f8086c8f381952f1064d0b0a86279e52f431b4967a15c7"
+    "profiles/": "0059807d8c3a94316db02648d4eaa17c0a9fd4d1475288e9f9cb693e6ea31c12"
   },
   "documents/Implementation/Skills/doc_procedure/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "28b5970a38e6febfd86da19894d76cb1d177fdba9605709b04570ab517f04a4f",
@@ -77,7 +77,7 @@
     "documents/SDD/rule_monitoring/03b_hook_answer.md": "4632aee148eed689e046622ad8cfe8fc92f35d3d95b17de1ad329fbc88058e8a"
   },
   "documents/Implementation/rule_monitoring/doc_checker/feature_plan.md": {
-    "documents/SDD/rule_monitoring/02_overview.md": "36b7b3a36509c39bbd706ff6bf93251e10d9092b64c73e362d40814870759cc6",
+    "documents/SDD/rule_monitoring/02_overview.md": "a91c63548e0ad3ac90cac33c19b7a940ce1b68b7c662566c7702baf910c8537a",
     "documents/SDD/rule_monitoring/05_thresholds.md": "afe3744efdd368baeba63f96fe0c40853d3b3c8df845243094c91361c4916594",
     "scripts/check_all.py": "1356372b84fd71cdbdf95eb9203da34a06be292f78e864a0bc9fdd27decd9abd"
   },
@@ -120,7 +120,7 @@
     "documents/Analysis/shared_asset_isolation.md": "73b9c473f2fb737e5693c955efba38ed6ebe6d641afb892beb7a057bd6dcd37e"
   },
   "documents/Reference/claude_session_context.md": {
-    "profiles/workspace/CLAUDE.template.md": "c0a6f952e9080a65aa42d7aa52432350a11990cf6ed814d87daf8894c8f32684",
+    "profiles/workspace/CLAUDE.template.md": "0334866b1221bca5cbaa768f200db45a5501a0681edfc8b3f98189a729b6fba8",
     "directives/common.md": "a0d4da761a1924186aecfa60726a617554db2be8681a5b035694a69f22bc38a3",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },
@@ -209,5 +209,10 @@
   },
   "documents/Implementation/documentation_system/seed_tool/feature_plan.md": {
     "documents/SDD/documentation_system_design.md": "66f2fae898cb8be5a9aa1d1fd54262eb032931d329cfcc3c6ac1e62eb6b9a0f9"
+  },
+  "documents/Guide/adopt_in_new_workspace.md": {
+    "scripts/seed_docs.py": "dd9e3e9403e391576e513181cb439632f49eeb8e6993231129c5b65e8cfb649b",
+    "scripts/check_all.py": "1356372b84fd71cdbdf95eb9203da34a06be292f78e864a0bc9fdd27decd9abd",
+    "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8"
   }
 }

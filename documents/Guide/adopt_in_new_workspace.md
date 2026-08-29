@@ -1,0 +1,211 @@
+---
+type: guide
+updated: 2026-08-29
+status: draft
+tag: t915970382932
+source:
+  - scripts/seed_docs.py
+  - scripts/check_all.py
+  - install/install.ps1
+---
+
+# 다른 장치·다른 project 에 이 도구 무리를 들이는 절차
+
+| 항목 | 내용 |
+|------|------|
+| **이 문서가 답하는 것** | *"내 장치에 이것을 clone 했다. 이제 무엇을 어떤 순서로 하나"* |
+| **답하지 않는 것** | **규칙** — 정본은 [문서 체계](../documentation_system/README.md)<!--r788597774391--> 다.<br>**옮기는 절차** — [`doc_migration`](doc_migration.md)<!--r386066372161--> 이 갖는다 |
+| **수명주기** | **갱신** |
+| **바탕** | 운용 시나리오 [OC-0012](../OCD/OCD.md)<!--r673771277108-->~[OC-0014](../OCD/OCD.md)<!--r576518128301--> 를 절차로 편 것 |
+
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
+
+> **판정은 사람이 한다.** 도구는 유형과 Unit 을 **묻고** 고른 대로 심을 뿐이다.
+> 물음에 기계가 답하게 만들면 그 project 의 구조가 도구의 기본값으로 굳는다.
+
+---
+
+## 0. 전체 그림 — 갈래가 셋이다
+
+```text
+(1) 장치를 세운다              ← OC-0012 · 한 번만
+     ↓
+project 마다 하나를 고른다
+     ├─ 문서가 «없다»  ──▶ (2) seeding      ← OC-0013
+     └─ 문서가 «있다»  ──▶ (3) migration    ← OC-0014
+```
+
+**(2)와 (3)을 섞지 않는다.** 문서가 없는 project 에 migration 절차를 밟으면
+[체계 §10.2]<!--r978976547801--> 의 2단계(백업 복사)부터 성립하지 않는다.
+
+---
+
+## 1. `OC-0012` — 장치를 세운다 (한 번만)
+
+### 1-1. 작업공간을 만들고 clone 한다
+
+```powershell
+New-Item -ItemType Directory -Force C:\<작업공간>
+Set-Location C:\<작업공간>
+git clone <이 저장소> ai_agent_skills
+git clone <다른 project> <이름>          # 필요한 만큼
+```
+
+**작업공간은 「여러 project 를 담는 폴더」다** — git 저장소가 아니어도 된다.
+
+### 1-2. 세션 재개 폴더를 만든다
+
+```powershell
+New-Item -ItemType Directory -Force C:\<작업공간>\session_handoff\done
+```
+
+**이것이 «작업공간 표지» 다.** 도구는 이 폴더를 위로 훑어 작업공간을 찾는다
+(절대경로를 어디에도 적지 않는 방식 · `요구 SR-10`). 없으면 작업공간 축 검사가 **건너뛴다.**
+
+### 1-3. 각 CLI 로 배포한다
+
+```powershell
+Set-Location C:\<작업공간>\ai_agent_skills
+Copy-Item local.config.example.yaml local.config.yaml   # 장치별 값은 여기만
+.\install\install.ps1 -DryRun                            # 먼저 계획을 본다
+.\install\install.ps1
+.\install\bootstrap_profile.ps1
+```
+
+- `local.config.yaml` 은 git 미추적이라 **장치별 차이가 공유 설정을 오염시키지 않는다**
+- Antigravity 는 copy 배포라 **저장소를 고친 뒤 다시 돌려야** 반영된다
+
+### 1-4. 도는지 본다
+
+```powershell
+python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
+```
+
+**요약의 마지막 줄까지 읽는다** — 건너뛴 단계는 **왜 건너뛰었는지 함께** 말한다.
+
+| 건너뜀 문구 | 뜻 |
+|---|---|
+| *「…이 없다 — seed 를 심으면 이 단계가 살아난다」* | **아직 안 갖췄다** — §2 로 간다 |
+| *「…이 없다 — 이 저장소에는 해당 없음」* | **정상**이다. 할 일이 없다 |
+
+---
+
+## 2. `OC-0013` — 문서가 «없는» project 에 seed 를 심는다
+
+### 2-1. 유형을 «사람이» 고른다
+
+```powershell
+python ...\scripts\seed_docs.py --root C:\<작업공간>\<project>
+```
+
+인자 없이 부르면 **심지 않고 유형 셋과 각각이 만들 것을 보여 준다.**
+
+| 유형 | 언제 고르나 |
+|---|---|
+| `product` | 이 project 의 `MRS`(시장 요구)에 **적을 것이 있다** |
+| `module` | 그 요구가 **상위 제품에 있다** — subtree 로 흡수돼 되돌려 보낸다 |
+| `tool` | 애초에 제품이 아니다 — 개발자 자신이 쓰는 도구·설정·규약 |
+
+**판별 순서의 정본은 [체계 §1.1]<!--r675127520621--> 이다** — 위에서부터 물어 내려간다.
+
+### 2-2. 계획을 먼저 보고 심는다
+
+```powershell
+python ...\scripts\seed_docs.py --root <project> --type tool --dry-run
+python ...\scripts\seed_docs.py --root <project> --type tool
+```
+
+- 심는 것은 **생성기가 돌 최소한**이다 — 채택하지 않은 폴더는 만들지 않는다
+- 이미 있는 파일은 **건드리지 않는다**(멱등) — 여러 번 돌려도 안전하다
+- **사슬 골격을 심으면 「채울 시점」이 `Project_Task.md` §2 에 함께 등록된다**
+  ([체계 §4.6.1]<!--r337233200915--> 허용 조건 4) — 이 줄을 지우면 골격이 방치된다
+
+### 2-3. 생성물을 만든다
+
+```powershell
+python ...\scripts\gen_works_index.py   --root <project>
+python ...\scripts\gen_traceability.py  --root <project>
+python ...\scripts\check_all.py --root <project> --quiet
+```
+
+**실측(2026-08-29 · 빈 git 저장소)** — seeding 전후가 이렇게 바뀐다.
+
+| 무엇 | 전 | 후 |
+|---|---:|---:|
+| 통과 | 4 | **8** |
+| 오류 | 1 | **0** |
+| 이유 없는 건너뜀 | 7 | **0** |
+
+---
+
+## 3. `OC-0014` — 문서가 «있는» project 를 옮긴다
+
+**절차 전문은 여기 없다.** [`doc_migration`](doc_migration.md)<!--r386066372161--> 이 도구 사용법을,
+[체계 §10]<!--r219492372410--> 이 규칙을 갖는다. 이 절은 **부를 것과 순서**만 적는다.
+
+1. `doc-migrate` skill 을 부른다 — 실행 순서와 **실제로 물린 함정 여섯**을 그것이 갖는다
+2. 유형을 고른다 — 여기서는 **기존 문서가 근거**다. seeding 과 그 점이 다르다
+3. 재분류는 `doc-place` 가 판정한다 — 폴더 이름이 아니라 **내용**이 자리를 정한다
+4. 옮긴 뒤 `check_all` 로 검증한다
+
+**먼저 커밋하고 태그를 붙인다**(`pre-doc-migration`) — 폴더를 지워도 되돌릴 수 있다.
+
+---
+
+## 4. 첫 실행 결과를 읽는 법
+
+| 등급 | 무엇 | 어떻게 |
+|---|---|---|
+| **오류**(`E*`) | 렌더가 깨지거나 목적지를 잃는다 | **즉시 고친다** |
+| 경고(그 밖) | 규격에서 벗어났다 | 기준선을 굳히고 **늘지 않게** 지킨다 |
+
+```powershell
+python ...\scripts\check_docs.py --root <project> --update-baseline
+```
+
+**문서를 실제로 고치기 «전» 에 기준선을 굳히지 않는다** — 그 순간 「거짓 신선」이 된다.
+읽는 법의 정본은 `doc-verify` skill 이다.
+
+**남의 project 에서 오류가 수백 건 나오는 것은 정상이다** — 도구가 어긋난 것이 아니라
+그 project 가 아직 규격을 안 맞춘 것이다. 줄이는 일은 그 project 의 몫이다.
+
+---
+
+## 5. 막히면 어디를 보나
+
+| 물음 | 부를 것 |
+|---|---|
+| *"이 문서를 어디에 두나"* | `doc-place` |
+| *"작업 시작·종료에 무엇을 남기나"* | `doc-work` |
+| *"이 지적이 진짜인가 오탐인가"* | `doc-verify` |
+| *"기존 문서를 어떻게 옮기나"* | `doc-migrate` |
+| *"규칙 원문"* | [문서 체계](../documentation_system/README.md)<!--r788597774391--> |
+
+---
+
+## 6. 알려진 한계
+
+| 한계 | 내용 |
+|---|---|
+| Unit 을 도구가 열지 않는다 | 제품 구성 단위라 **판정이 사람의 몫**이다([체계 §2]<!--r195714997360-->) |
+| `검사 D31` 의 표기 전제 | 설계↔Unit 대응을 `` `<Unit>/` `` 꼴로 찾는다 — **다른 표기면 오탐**이 난다 |
+| 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
+
+## 변경이력
+
+- **2026-08-29** — 신설. 운용 시나리오 셋을 제3자용 절차로 폈다.
+  실측은 빈 git 저장소 하나와 기존 project 셋(`md_to_video`·`triangle_game`·`supabase2`)에서 얻었다.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 작업공간 | 여러 project 를 담는 폴더. **git 저장소가 아니어도 된다** |
+| `seed` / seeding | 도구가 돌기 위한 **최소한**의 파일 / 그것을 심는 일 |
+| greenfield | 문서가 **없는** 새 project |
+| brownfield | 문서를 **이미 가진** project |
+| 멱등(idempotent) | 여러 번 돌려도 결과가 같은 것 |
+| 기준선(baseline) | 경고의 현재 개수를 굳혀 둔 파일 |
+| 거짓 신선 | 문서를 읽지 않고 기준선만 찍어 검사를 통과시키는 것 |
+| 사슬 골격 | 사슬을 잇는 자리의 빈 문서. **채울 시점을 함께 등록**해야 한다 |

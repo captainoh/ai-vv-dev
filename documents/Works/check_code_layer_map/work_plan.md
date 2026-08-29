@@ -99,7 +99,7 @@ is_chain      = type in UPSTREAM_CHAIN_TYPES
 
 | # | 무엇 | 통과 기준 |
 |---|---|---|
-| V1 | `CODE_TYPES` 완전성 | `CODE_ORDER` 전수를 덮는다 |
+| V1 | `CODE_TYPES` 완전성 | `CODE_ORDER` 전수를 덮는다(cover) |
 | V2 | `D28` 첫 실행 | **5건** — §2.3 과 같다 |
 | V3 | 5건을 **한 건씩 연다** | 그 층에 정말 걸리나 |
 | V4 | 등재 후 재실행 | **0건** |

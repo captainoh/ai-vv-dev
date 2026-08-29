@@ -68,7 +68,7 @@ tag: t938464280657
   ← profiles/workspace/CLAUDE.template.md:71 · profiles/workspace/CLAUDE.template.md:71
 ```
 
-**같은 파일 같은 줄이 두 번 세어졌다.** 보충 축 목록이 `profiles/` 를 **언제나** 넣는데,
+**같은 파일 같은 줄이 두 번 세어졌다(count).** 보충 축 목록이 `profiles/` 를 **언제나** 넣는데,
 그 폴더가 판정 축일 때 **자기를 두 번 훑는다.**
 
 **이것이 갈래 (a)의 진짜 선결 조건이다.** 고치지 않고 축을 열면

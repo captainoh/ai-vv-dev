@@ -122,7 +122,7 @@ source:
   `syrs`·`sdd` 도 같은 성질이고, 위 측정이 발화가 늘지 않음을 보여 준다.
 - 경위: [Phase 83](../../Implementation/rule_monitoring/hooks/feature_task/phase_83.md)<!--r667424333160-->
 
-**여기서 「코드」라 부르지 않는다** — 실제로 세는 것에는 `.yaml`·`.json`·이미지가 섞여
+**여기서 「코드」라 부르지 않는다** — 실제로 세는(count) 것에는 `.yaml`·`.json`·이미지가 섞여
 **Source Code 가 아닌 것**이 들어온다. 이 저장소에서 「코드」는 **Source Code 만** 가리킨다.
 코드의 변수명(`other`)이 이미 *"문서도 handoff 도 아닌 나머지"* 라 그 뜻과 맞는다.
 

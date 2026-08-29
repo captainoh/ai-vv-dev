@@ -71,7 +71,7 @@ profiles/
 
 | 단계 | 하는 일 |
 |------|---------|
-| 1 | `~/.claude/settings.json` 에 patch **병합**(덮어쓰지 않음) |
+| 1 | `~/.claude/settings.json` 에 patch **병합**(덮어쓰지(overwrite) 않음) |
 | 2 | `<workspace>/.claude/settings.local.json` 에 출력 스타일 병합 |
 | 3 | `CLAUDE.md`·`GEMINI.md` 에 작업 원칙 **merge-block 주입** |
 | 4 | `claude mcp add` 로 MCP 등록(조건 미충족 시 건너뜀) |

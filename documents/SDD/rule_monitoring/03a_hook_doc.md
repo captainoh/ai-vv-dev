@@ -193,7 +193,7 @@ E·F·L 이 있으면  stderr + exit 2   ← 되먹인다
 #### 판정 — 「신규」를 어떻게 아나
 
 `PostToolUse` 는 도구 실행 **뒤**에 돌므로 그 시점엔 파일이 **이미 있다.**
-`tool_name` 으로는 갈리지 않는다 — `Write` 는 덮어쓰기에도 쓰인다.
+`tool_name` 으로는 갈리지 않는다 — `Write` 는 덮어쓰기에도(overwrite) 쓰인다.
 
 ```text
 git ls-files --error-unmatch <경로>

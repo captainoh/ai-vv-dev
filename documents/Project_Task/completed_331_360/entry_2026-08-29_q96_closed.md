@@ -42,7 +42,7 @@ tag: t411249625605
 
 ## 자기 저장소 의존 둘은 «해당 없음» 이었다
 
-`check_change_contract` 의 공통 계약 자리는 **설계대로**이고(`--contract` 로 덮는다),
+`check_change_contract` 의 공통 계약 자리는 **설계대로**이고(`--contract` 로 덮는다(cover)),
 `replay_hook` 은 이 저장소 전용 개발 도구다.
 
 ## 🟡 남긴 것

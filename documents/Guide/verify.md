@@ -197,7 +197,7 @@ Install-Module powershell-yaml -Scope CurrentUser
     **대조군(`pilot-hello`)을 먼저 불러** 원인을 가른 뒤 `/reload-plugins` 로 넘어간다.
   - **하마터면 맞는 문서를 틀리게 고칠 뻔했다** — 처음에는 *"신규는 reload 두 번이 필요하다"* 로
     적으려 했는데, 대화 기록을 뒤져 보니 **실행 기록이 한 번뿐**이었다.
-    *"사용자가 하겠다고 «말한» 것"* 을 실측으로 셌던 것이다.
+    *"사용자가 하겠다고 «말한» 것"* 을 실측으로 셌던(count) 것이다.
     `typed_manifest_design` §10.4.3 은 **틀리지 않았다.**
 
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.

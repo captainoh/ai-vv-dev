@@ -38,7 +38,7 @@ tag: t740233435815
 | 외부 science 스킬 | — | `science/`(별도 폴더) | — | local-skills와 격리 ✅ |
 
 - Claude는 plugin으로만 로드하고 `install.ps1`이 `claude + junction → skip`을 강제(중복 로드 차단, `install.ps1` rule 적용 루프).
-- Codex는 **per-item junction**이라 `~/.codex/skills/.system`(시스템 스킬)을 덮지 않는다.
+- Codex는 **per-item junction**이라 `~/.codex/skills/.system`(시스템 스킬)을 덮지 않는다(cover).
 - copy 모드는 dest가 링크면 **링크만 삭제 후 복사**해 SoT 역유입을 막는다(`Invoke-CopyItemDir`).
 
 → "세 CLI가 같은 파일을 동시에 덮어써서 깨지는" 류의 충돌은 구조적으로 거의 없다. 진짜 문제는 아래.
@@ -90,7 +90,7 @@ junction은 읽기전용이 아니라 **읽기/쓰기 링크**다. Codex 세션�
 
 ## 6. (일반) 동일 워크스페이스 동시 편집
 
-세 CLI를 **같은 프로젝트 폴더에서 동시에 코딩 에이전트로** 돌리면, 같은 소스 파일·git 인덱스를 서로 모르고 덮어쓰는 일반적 멀티에이전트 경쟁이 발생한다(ai_agent_skills 고유 문제는 아니나 "동시 사용"의 실질 위험). 한 파일을 한 번에 한 CLI만 만지도록 작업 분할 권장. → §7-(2) `common.md`.
+세 CLI를 **같은 프로젝트 폴더에서 동시에 코딩 에이전트로** 돌리면, 같은 소스 파일·git 인덱스를 서로 모르고 덮어쓰는(overwrite) 일반적 멀티에이전트 경쟁이 발생한다(ai_agent_skills 고유 문제는 아니나 "동시 사용"의 실질 위험). 한 파일을 한 번에 한 CLI만 만지도록 작업 분할 권장. → §7-(2) `common.md`.
 
 ### 6.1 (낮음) 메모리 merge-block 중복 주입
 

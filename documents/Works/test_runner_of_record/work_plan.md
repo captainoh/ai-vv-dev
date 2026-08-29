@@ -36,7 +36,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는 규칙** — `tests/test_*.py` 에서 `^def test_`(맨 함수)와
+**세는(count) 규칙** — `tests/test_*.py` 에서 `^def test_`(맨 함수)와
 `^[ \t]+def test_`(클래스 메서드)를 센다.
 
 | 무엇 | 값 |

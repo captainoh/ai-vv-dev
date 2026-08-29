@@ -77,7 +77,7 @@ source:
 
 - **2026-08-26 (297차)** — `GENERATED` 에 **`works_index`** 를 더했다(체계 `v8.148`).
   Phase 를 열지 않았다 — 기능이 아니라 **목록 한 칸**이다.
-  🔴 빠뜨리면 두 생성기가 서로 덮는다 — `--convert-links` 가 붙인 열쇠를
+  🔴 빠뜨리면 두 생성기가 서로 덮는다(cover) — `--convert-links` 가 붙인 열쇠를
   `gen_works_index` 가 다음 실행에 지운다. 297차에 실제로 빠뜨렸고
   **열쇠 없는 링크가 마침 0이라 안 났다.** 시험으로 굳혔다.
   경위: [`works_index`](../../../Works/works_index/walkthrough.md)<!--r469759654017-->

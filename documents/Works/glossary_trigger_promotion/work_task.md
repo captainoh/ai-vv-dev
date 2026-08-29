@@ -23,7 +23,7 @@ tag: t812557222355
 ## Phase 2 — 밀린 용어를 정본에 옮긴다 ✅ (2026-08-29)
 
 - [x] 다섯 용어를 `98_glossary.md` 에 더했다 — `씨앗`·`생성 색인`·`works_index`·`마스킹`·`계열 글자`
-- [x] 확인은 세는 명령으로 남긴다 — 「총 N건」을 적지 않는다
+- [x] 확인은 세는(count) 명령으로 남긴다 — 「총 N건」을 적지 않는다
 
 ```bash
 for t in 씨앗 works_index "생성 색인" 마스킹 "계열 글자"; do   grep -c "$t" documents/documentation_system/98_glossary.md; done

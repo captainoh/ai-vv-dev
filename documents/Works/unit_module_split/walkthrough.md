@@ -38,7 +38,7 @@ tag: t336067693492
 
 ### 3.1 skill 이 5곳이 아니라 18곳이었다
 
-계획은 `Unit형`·`하위 Unit`·`<unit>/` **세 표지**로만 셌다.
+계획은 `Unit형`·`하위 Unit`·`<unit>/` **세 표지**로만 셌다(count).
 실제로는 **`<unit>` 이 슬래시 없이** 쓰인 자리가 많았다 — `cd <unit>` · `pre-absorb-<unit>`.
 `doc-verify` 는 아예 후보에도 없었다.
 

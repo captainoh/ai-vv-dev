@@ -104,4 +104,4 @@ a tool required the "command" permission that headless mode cannot prompt for
 | 후보 규칙 | 「이 항목의 위반이라면 이런 표기가 있다」를 미리 적어 둔 정규식 |
 | 좌표 일치 | 같은 문서를 두 번 볼 때 **같은 줄을 짚는 비율** |
 | 가드 | 검토자에게 «하지 말 것» 을 미리 못 박는 프롬프트 앞머리 |
-| 지문(digest) | 무엇이 바뀌었는지 재는 짧은 값. 덮지 않는 축은 못 본다 |
+| 지문(digest) | 무엇이 바뀌었는지 재는 짧은 값. 덮지 않는(cover) 축은 못 본다 |

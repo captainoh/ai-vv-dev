@@ -84,7 +84,7 @@ skills/<name>/
 > 자기 완결인 스킬에 배너를 달면 **가리킬 곳이 없어 거짓이 된다.**
 >
 > **수치는 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) —
-> `documents/Works/skill_spec_retrofit/count_skill_spec.py` 가 센다.
+> `documents/Works/skill_spec_retrofit/count_skill_spec.py` 가 센다(count).
 > **세는 자를 그 계측기가 갖는다** 🔴 — 낱말 넷(`규칙 전문은`·`규칙(의) 정본은`·`단일 출처`·`SoT`)이다.
 > 문구로 세므로 **새로 쓸 때 그중 하나를 써야** 한다.
 >
@@ -175,7 +175,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 
 | `boundary` | 내용 |
 |---|---|
-| 원본 | `skills/` 뿐이다. 배포본을 고치면 다음 동기화에 덮인다 |
+| 원본 | `skills/` 뿐이다. 배포본을 고치면 다음 동기화에 덮인다(overwrite) |
 | 등록 | `manifest.yaml` — 절차는 [`Guide/workflow`](../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본 |
 | 인식 확인 | `/skills` 목록이 아니라 **직접 호출**로 한다([`Guide/verify`](../Guide/verify.md)<!--r285635143294--> §2-1) |
 

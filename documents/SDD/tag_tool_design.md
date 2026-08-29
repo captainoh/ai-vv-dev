@@ -368,7 +368,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 **닻이 «사는 자리» 는 밖에서 받는다** (2026-08-29).
 종전에는 `documents/`·`profiles/` 를 이 도구가 **리터럴로** 갖고 있었다.
 `check_docs.anchor_dirs()` 하나를 **두 도구가 함께 읽는다** — `<root>/.doccheck.json` 의
-`anchor_home`·`anchor_extra` 로 덮는다. 기본값이 곧 지금 동작이라 설정이 없어도 결과가 같다.
+`anchor_home`·`anchor_extra` 로 덮는다(cover). 기본값이 곧 지금 동작이라 설정이 없어도 결과가 같다.
 
 **한쪽만 고치면 «반쪽» 이 된다** — 한 도구는 설정을 읽고 다른 도구는 리터럴을 갖는다.
 판정을 베끼지 않는 것은 `doc_roots_or_self` 위임과 같은 형태다.

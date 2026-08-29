@@ -62,7 +62,7 @@ ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
    └──▶ ~/.codex/AGENTS.md
 ```
 
-- **마커 구간(`# >>> ai_agent_skills >>>` ~ `# <<< ai_agent_skills <<<`) 을 직접 고치면 다음 배포에 덮인다.**
+- **마커 구간(`# >>> ai_agent_skills >>>` ~ `# <<< ai_agent_skills <<<`) 을 직접 고치면 다음 배포에 덮인다(overwrite).**
 - 계층 1 은 계층 2 의 **요약**이다. 같은 작업공간에서는 사실상 같은 규칙을 두 번 읽지만,
   계층 1 은 **다른 작업공간 세션에서도** 필요하므로 중복이 정당하다(§4.3 *"정당한 중복"*).
 - 계층 2 안에서 **부록 A(마커 밖)가 마커 안보다 우선**한다 — 더 좁은 범위가 이긴다.

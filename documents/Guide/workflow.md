@@ -24,7 +24,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 
 ## 1. 편집 — 즉시 반영되는 것과 안 되는 것
 
-**원본은 이 저장소에서만 고친다.** 배포본을 직접 고치면 다음 배포에 덮인다
+**원본은 이 저장소에서만 고친다.** 배포본을 직접 고치면 다음 배포에 덮인다(overwrite)
 (→ 불변식은 `ai_agent_skills/CLAUDE.md` §1 이 정본).
 
 | CLI | 기존 스킬 **내용** 편집 |

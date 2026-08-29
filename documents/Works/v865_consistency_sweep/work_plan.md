@@ -56,7 +56,7 @@ source:
 | B | `skill` 검사 표 둘 — `L4` 범위 | [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md)<!--r892768180866--> |
 | C | 판정·기록 | **여기**(이 폴더) |
 
-**B 가 따로 선 이유** — `검사 D3` 이 **세 목록의 일치**를 센다.
+**B 가 따로 선 이유** — `검사 D3` 이 **세 목록의 일치**를 센다(count).
 한쪽만 고치면 그 자리에서 걸린다.
 
 ## 5. 검증 계획

@@ -45,7 +45,7 @@ implements: [DD-RM-11]
   ← profiles/workspace/CLAUDE.template.md:71 · profiles/workspace/CLAUDE.template.md:71
 ```
 
-**폴더 비교로는 모자란다** — 한쪽이 다른 쪽 안에 있을 수도 있어 **파일 단위**로 센다.
+**폴더 비교로는 모자란다** — 한쪽이 다른 쪽 안에 있을 수도 있어 **파일 단위**로 센다(count).
 
 ### 실측 (2026-08-21 · 심은 결함 넷)
 

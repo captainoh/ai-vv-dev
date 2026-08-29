@@ -26,7 +26,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는 규칙** — `check_docs.REF_SEC` 로 표지 §번호를 뽑고
+**세는(count) 규칙** — `check_docs.REF_SEC` 로 표지 §번호를 뽑고
 (1) 코드 펜스·백틱 안을 뺀다 (2) 열쇠가 이미 있는 줄을 뺀다
 (3) `check_docs._section_live` 로 **살아 있는 절**만 남긴다.
 

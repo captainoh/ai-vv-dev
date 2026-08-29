@@ -34,7 +34,7 @@ tag: t755231238223
 
 **실측(2026-08-22)** — 별명 내포형 **6,715** · 경로형 **291** · 단독형 **109**.
 단독형 109 중 **104 가 기록 행**(72)과 그 생성 사본(32)이다.
-세는 규칙은 [`tag_notation_by_position`](../../Works/tag_notation_by_position/work_plan.md)<!--r680386023221--> §1 이 갖는다.
+세는(count) 규칙은 [`tag_notation_by_position`](../../Works/tag_notation_by_position/work_plan.md)<!--r680386023221--> §1 이 갖는다.
 
 ## 무엇이 지켜지나
 

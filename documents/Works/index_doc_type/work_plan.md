@@ -75,7 +75,7 @@ v7.17 의 `runbook` 사고와 구조가 같다 — 그때도 두 절이 정면 �
 | **5건 이하** | 변경 로그에 |
 | **6건 이상** | `Analysis/` **새 회차 파일** — v7.9 선례 |
 
-`Analysis/documentation_system_analysis.md` 는 **박제라 덮어쓰지 않는다**([체계 §5.2]<!--r311804512308-->).
+`Analysis/documentation_system_analysis.md` 는 **박제라 덮어쓰지(overwrite) 않는다**([체계 §5.2]<!--r311804512308-->).
 
 ## 4. 설계
 

@@ -113,7 +113,7 @@ tag: t533757567205
 | V3 | 층 대조 | 체계와 문서 지도가 어긋나지 않는다 |
 | V4 | 전체 | `check_all` 10단계 · `검사 D14` 통과 |
 
-**V1 의 세는 규칙** — `documentation_system/*.md` 에서 `꼭대기`·`제품형만`·
+**V1 의 세는(count) 규칙** — `documentation_system/*.md` 에서 `꼭대기`·`제품형만`·
 `상위 링크를 갖지 않` 을 뽑아 문맥을 연다. 박제 폴더 둘(`Decisions/`·`Changelog/`)은 뺀다.
 
 ## 7. 되돌리기

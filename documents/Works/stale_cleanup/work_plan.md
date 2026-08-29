@@ -90,7 +90,7 @@ source:
 ## 5. 결과
 
 **A안·B안 모두 반영 완료**(2026-06-14). 검증 5종 통과.
-상세는 [walkthrough](walkthrough.md)<!--r568284025858--> 최상단 대응 배너가 갖는다.
+상세는(count) [walkthrough](walkthrough.md)<!--r568284025858--> 최상단 대응 배너가 갖는다.
 
 ---
 

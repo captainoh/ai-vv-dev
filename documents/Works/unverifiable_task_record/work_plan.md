@@ -29,7 +29,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는 규칙** — `documents/Works/*/work_task.md` 중 frontmatter `status` 가
+**세는(count) 규칙** — `documents/Works/*/work_task.md` 중 frontmatter `status` 가
 `closed` 인 것에서 `- [ ]` 와 `- [x]` 를 센다.
 
 | 무엇 | 값 |

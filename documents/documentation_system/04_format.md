@@ -719,7 +719,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 > **규격이 없던 탓에 실제로 쌓였다** — 2026-08-03 이 저장소에 처음 켰을 때 `MISSING` **12건**이
 > 나왔다. **박제 7 · 디렉토리 2 · 저장소 밖 1** 은 규격 부재의 결과였고,
 > **나머지 둘만** 이 층이 잡으라고 있는 진짜 결함(삭제·이동된 경로)이었다.
-> 상세는 [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> **§4.2**.
+> 상세는(count) [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> **§4.2**.
 
 ### 4.5 수치는 손으로 적지 않는다 [수치자동]<!--t486376480671-->
 

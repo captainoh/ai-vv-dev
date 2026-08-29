@@ -58,4 +58,4 @@ tag: t138073677089
 
 닻이 사는 자리 목록(`documents`·`profiles`)을 두 파일에서 밖으로 빼는 일과,
 `check_docs.py` 에 박힌 이 저장소 고유 어휘(`completed_` 37 · `Works` 31 · `Implementation` 30)가 남았다.
-신선도 STALE 이 **2 → 15** 로 늘었고 **`--update` 로 덮지 않았다.**
+신선도 STALE 이 **2 → 15** 로 늘었고 **`--update` 로 덮지 않았다(cover).**

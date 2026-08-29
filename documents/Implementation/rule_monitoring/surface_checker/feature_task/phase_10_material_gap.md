@@ -51,7 +51,7 @@ Phase 9 가 「여전히 밖」이라 적은 L49 도 그 안에 있었다.
 | `C1` 검토자 좌표 재현율 | 50% | **80%** |
 | `C2` 검토자 좌표 재현율 | 33% | **97%** |
 
-세는 규칙은 `Works/surface_measure_material/count_material_gap.py` 가 갖는다.
+세는(count) 규칙은 `Works/surface_measure_material/count_material_gap.py` 가 갖는다.
 
 ## 대기열 항목의 축이 무너졌다
 

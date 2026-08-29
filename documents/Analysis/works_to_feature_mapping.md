@@ -54,7 +54,7 @@ tag: t501519728295
 | **`adapters/`** | **없다** | **4** |
 | `agents/` · `commands/` · `directives/` · `overrides/` · `packaging/` | 없다 | **각 1** |
 
-## 4. `scripts/` 는 전수 덮인다
+## 4. `scripts/` 는 전수 덮인다(overwrite)
 
 **아홉 중 여덟이 Feature 소유다.**
 

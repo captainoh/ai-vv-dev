@@ -32,7 +32,7 @@ source:
 
 ## 2. 착수 전 실측 (2026-08-25)
 
-**세는 규칙** — frontmatter 최상위 `source:` 에서 경로를 뽑아 파일명으로 맞춘다.
+**세는(count) 규칙** — frontmatter 최상위 `source:` 에서 경로를 뽑아 파일명으로 맞춘다.
 churn 은 `git log --since="30 days ago" --oneline -- <경로> | wc -l`.
 
 | 무엇 | 값 |

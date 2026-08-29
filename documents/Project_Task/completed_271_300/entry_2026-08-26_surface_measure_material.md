@@ -50,7 +50,7 @@ tag: t115789029730
 | `C1` 검토자 좌표 재현율 | 50% | **80%** |
 | `C2` 검토자 좌표 재현율 | 33% | **97%** |
 
-세는 규칙은 `Works/surface_measure_material/count_material_gap.py` 가 갖는다.
+세는(count) 규칙은 `Works/surface_measure_material/count_material_gap.py` 가 갖는다.
 좌표는 **그때의 파일 판**이라 오차가 있다 — 방향만 읽는다.
 
 시험 **8건** 추가 · 전량 **758** 통과.

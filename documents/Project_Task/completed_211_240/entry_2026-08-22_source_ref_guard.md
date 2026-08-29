@@ -17,7 +17,7 @@ tag: t558326503723
 
 **소스 248곳에 마커를 붙이러 갔다가 결정을 뒤집었다.**
 
-**세는 규칙** — `scripts`·`hooks` 의 `.py` 를 `tokenize`·`ast` 로 갈라 주석·docstring·그 밖을 나누고,
+**세는(count) 규칙** — `scripts`·`hooks` 의 `.py` 를 `tokenize`·`ast` 로 갈라 주석·docstring·그 밖을 나누고,
 절의 생사는 `check_docs._section_live` 가 판정한다.
 
 | 무엇 | 값 |

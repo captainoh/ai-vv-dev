@@ -29,7 +29,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는 규칙** — `documents/Works/*/work_plan.md` 의 머리글 「대기열」 행에서
+**세는(count) 규칙** — `documents/Works/*/work_plan.md` 의 머리글 「대기열」 행에서
 `예정 N` 을 뽑고, 그 계획서의 `status` 가 `closed` 인데 N 이 예정 구역에 살아 있으면 어긋남이다.
 
 | 무엇 | 값 |

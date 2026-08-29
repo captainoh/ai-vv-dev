@@ -30,7 +30,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는 규칙** — `check_docs._live_queue_numbers` 와 같은 방식으로 §2 표 행만 고르고
+**세는(count) 규칙** — `check_docs._live_queue_numbers` 와 같은 방식으로 §2 표 행만 고르고
 **셋째 칸의 첫머리**를 분류한다. 마크업·기호는 벗긴다.
 
 | 첫머리 | 행 |

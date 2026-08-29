@@ -30,7 +30,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는 규칙** — `\b(SR|OC|MRS|IT|DD)-(n+|N+)\b` 를 전수로 뽑고
+**세는(count) 규칙** — `\b(SR|OC|MRS|IT|DD)-(n+|N+)\b` 를 전수로 뽑고
 `check_docs.Doc.lifecycle` 로 **갱신형만** 남긴다.
 
 | 꼴 | 갱신형 | 판정 |

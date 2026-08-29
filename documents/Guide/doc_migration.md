@@ -133,7 +133,7 @@ python …\normalize_frontmatter.py --root documents --apply   # (2) 내용 정�
 > `git log --oneline -- documents/task.md`  (61커밋)
 ```
 
-#### 끊김을 «세는» 방법 — 한글 파일명에 함정이 있다
+#### 끊김을 «세는(count)» 방법 — 한글 파일명에 함정이 있다
 
 ```bash
 # ❌ git ls-files 는 한글 경로를 8진 이스케이프로 인용해 출력한다 → git log 가 못 찾는다

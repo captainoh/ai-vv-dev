@@ -126,7 +126,7 @@ source:
   경위: [`surface_settled_sections`](../../../Works/surface_settled_sections/walkthrough.md)<!--r442595072704-->
 
 - **2026-08-27** — **로그를 «두 층» 으로 갈랐다**(`Q-143` · 309차) — 화면의 「지적」은
-  `bad + yes` 로 세는데 로그는 `bad` 가 있어야 남겨, **회차 32 중 11(34%)을 잃고 있었다.**
+  `bad + yes` 로 세는데(count) 로그는 `bad` 가 있어야 남겨, **회차 32 중 11(34%)을 잃고 있었다.**
   조건을 지적과 맞추고 **요약층에 근거 줄 좌표**를 담는다. 원문은 어긋난 회차에만.
   경위: [`surface_finding_log`](../../../Works/surface_finding_log/walkthrough.md)<!--r823104847679-->
 

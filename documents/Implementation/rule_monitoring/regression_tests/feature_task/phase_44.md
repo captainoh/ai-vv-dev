@@ -20,7 +20,7 @@ tag: t749547885514
   copy 배포라 `install.ps1` 재실행이 필요한데 하지 않았다. **`-DryRun` 으로 확인함**
 - [x] **`sync_all.ps1` 로 배포하고 [IT-02]<!--r431929233478--> 가 초록이 됐다**(사용자 승인 · 67종 전부 통과)
 - [x] **그 실행이 사각지대의 «원인» 을 드러냈다** — 출력에 `로컬 오버라이드 적용: local.config.yaml`.
-  설치기는 `manifest.yaml` 의 `enabled` 를 **그 파일로 덮는다**(`codex` 가 `false` → `true`).
+  설치기는 `manifest.yaml` 의 `enabled` 를 **그 파일로 덮는다(cover)**(`codex` 가 `false` → `true`).
   **시험이 manifest 만 믿어 codex 누락이 통째로 안 보이던 자리**였고, **같은 날 메웠다** —
   두 파일을 함께 읽어 세 CLI 를 모두 본다(확인: `doc-trace` 가 codex·gemini 양쪽에 있다)
 - [x] **[IT-06]<!--r976132010678--> 은 남겼다** — 전후 비교라 **배포를 실제로 돌려야** 한다

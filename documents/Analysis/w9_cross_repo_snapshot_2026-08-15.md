@@ -24,7 +24,7 @@ tag: t622640373498
 | `md_to_video` | 22 | **18** |
 | `triangle_game`(top) | 15 | **15** |
 | `supabase2` → `backend` | 1 | **1** |
-| `firebase_proj` → `hosting` | (안 셌다) | **3** |
+| `firebase_proj` → `hosting` | (안 셌다(count)) | **3** |
 | `ai_agent_skills`(문서·`skills/`) | 0 | **0** |
 | `Dev_Wiki` | (안 셌다) | **0** |
 | **합계** | 38 | **37** |

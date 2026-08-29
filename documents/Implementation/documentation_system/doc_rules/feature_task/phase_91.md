@@ -33,7 +33,7 @@ tag: t741481604155
 
 **문서 간 (8)**
 
-- [x] 1 — `metrics.md` 를 §4.2.0 이 못 덮는다 → **`metrics` 값 신설**
+- [x] 1 — `metrics.md` 를 §4.2.0 이 못 덮는다(cover) → **`metrics` 값 신설**
 - [x] 2 — `rule_file`·`runbook`·`stub` 이 §5.2 (3) 표에 **없다**
 - [x] 3 — §3.14 가 `type: index`·`type: log`·`status: closed` 를 말한다 🔴 **틀린 지시**
 - [x] 4 — `CHANGELOG.md` 머리글이 `type: index`

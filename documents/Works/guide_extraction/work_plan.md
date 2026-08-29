@@ -150,7 +150,7 @@ source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documen
 | 4. 편집 후 배포한다 | ✅ 불변식 2 |
 | 5. 커밋·푸시는 사람이 한다 | ✅ 작업 원칙 [WP-3.11]<!--r251911173712--> |
 
-- **2번은 `CLAUDE.md §1` 에 보충해야 한다** — *"마커 **안 내용**을 로컬에서 고치면 다음 배포에 덮인다"*
+- **2번은 `CLAUDE.md §1` 에 보충해야 한다** — *"마커 **안 내용**을 로컬에서 고치면 다음 배포에 덮인다(overwrite)"*
 - **결과**: 루트 README 에는 *"지켜야 할 것 → `CLAUDE.md §1`"* **링크 한 줄**만 남는다
 
 ### 3.5 새 발견 — `SyRS` 에 없는 `boundary`가 하나 더 있다

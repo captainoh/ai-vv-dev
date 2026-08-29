@@ -262,7 +262,7 @@ tag: t299259570106
 | SR-25 | `850340688487` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-26 | `363013313210` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 16 |
 | SR-27 | `239583953602` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 39 |
-| SR-28 | `760533883870` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 138 |
+| SR-28 | `760533883870` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 139 |
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 11 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 74 |
 | SR-31 | `987475076542` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 80 |
@@ -996,7 +996,7 @@ tag: t299259570106
 | phase_17 | `876242929257` |  |  | [phase_17.md](Implementation/Skills/doc_procedure/feature_task/phase_17.md) | (파일) | 2 |
 | phase_170 | `460117355138` |  |  | [phase_170.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_170.md) | (파일) | 6 |
 | phase_170 | `828443067964` |  |  | [phase_170.md](Implementation/Skills/doc_procedure/feature_task/phase_170.md) | (파일) | 2 |
-| phase_171 | `177355832758` |  |  | [phase_171.md](Implementation/Skills/doc_procedure/feature_task/phase_171.md) | (파일) | 2 |
+| phase_171 | `177355832758` |  |  | [phase_171.md](Implementation/Skills/doc_procedure/feature_task/phase_171.md) | (파일) | 3 |
 | phase_171 | `902545846769` |  |  | [phase_171.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_171.md) | (파일) | 3 |
 | phase_172 | `643551531233` |  |  | [phase_172.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_172.md) | (파일) | 2 |
 | phase_173 | `580905649793` |  |  | [phase_173.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_173.md) | (파일) | 3 |
@@ -1141,7 +1141,7 @@ tag: t299259570106
 | se_document_chain_ocd_syrs_sdd_impl | `977718749634` |  |  | [se_document_chain_ocd_syrs_sdd_impl.md](Reference/se_document_chain_ocd_syrs_sdd_impl.md) | (파일) | 5 |
 | self_reference_marker_policy | `513714290672` |  |  | [self_reference_marker_policy.md](Analysis/self_reference_marker_policy.md) | (파일) | 2 |
 | shared_asset_isolation | `226905524817` |  |  | [shared_asset_isolation.md](Analysis/shared_asset_isolation.md) | (파일) | 9 |
-| skill_layer_design | `455557823047` |  |  | [skill_layer_design.md](SDD/skill_layer_design.md) | (파일) | 22 |
+| skill_layer_design | `455557823047` |  |  | [skill_layer_design.md](SDD/skill_layer_design.md) | (파일) | 23 |
 | skill_layer_survey | `409616123056` |  |  | [skill_layer_survey.md](Analysis/skill_layer_survey.md) | (파일) | 7 |
 | skill_path_portability | `582158215024` |  |  | [skill_path_portability.md](Analysis/skill_path_portability.md) | (파일) | 1 |
 | skill_spec_conformance | `266233974930` |  |  | [skill_spec_conformance.md](Analysis/skill_spec_conformance.md) | (파일) | 2 |
@@ -1835,7 +1835,7 @@ tag: t299259570106
 | 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 703 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
-| 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 135 |
+| 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 136 |
 | 체계 §1.2 | `730113140384` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.2 module 의 문서를 어디에 두나 | 42 |
 | 체계 §1.3 | `639647583761` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 17 |
 | 체계 §1.4 | `531007037728` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 85 |

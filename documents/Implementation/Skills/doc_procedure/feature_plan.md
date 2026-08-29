@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-28
+updated: 2026-08-29
 status: draft
 tag: t682138365086
 source:
@@ -70,11 +70,19 @@ skills/
 ├─ doc-work/SKILL.md      시작·종료 절차 · 3종을 다 만든다(v7.23)
 ├─ doc-place/SKILL.md     내용으로 배치를 판정 (폴더 이름이 아니라)
 ├─ doc-verify/SKILL.md    check_docs.py 실행 + 결과 읽기
-└─ doc-trace/SKILL.md     고친 코드 → 볼 문서 찾기 (역인덱스·변경 계약·grep)
+├─ doc-trace/SKILL.md     고친 코드 → 볼 문서 찾기 (역인덱스·변경 계약·grep)
+├─ doc-ocd/ doc-syrs/ doc-sdd/ doc-impl/   사슬 층별 — 그 층에 무엇을 적나
+├─ doc-migrate/SKILL.md   문서를 «가진» project 를 옮긴다   ┐ 들이기 짝
+└─ doc-seed/SKILL.md      문서가 «없는» project 에 심는다   ┘ 게이트가 서로를 가리킨다
 ```
 
-**넷의 방향이 다르다** — `doc-work` 은 **시간**(앞뒤), `doc-place` 는 **자리**,
+**앞 넷의 방향이 다르다** — `doc-work` 은 **시간**(앞뒤), `doc-place` 는 **자리**,
 `doc-verify` 는 **상태**, `doc-trace` 는 **관계**(코드 → 문서)를 본다.
+
+**사슬 층별 넷은 «어느 층에 적나»** 를 답하고, **들이기 짝 둘은 «남의 project 에 들일 때»** 를 답한다.
+
+> **이 그림이 2026-08-29 까지 «넷» 에 멈춰 있었다** — 그 사이 여섯이 늘었다.
+> 목록이라 자동으로 낡는다. 실물은 `skills/` 가 갖고 여기는 **방향만** 적는 것이 맞다.
 
 **사용법은 각 `SKILL.md` 가 정본이다.** 여기 옮겨 적지 않는다.
 
@@ -90,6 +98,7 @@ skills/
 | 2026-08-09 | 판정 축을 체계에 맞췄다(`doc-place`·`doc-work`) | [Phase 1](feature_task/phase_01.md)<!--r516577897042--> |
 | 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md)<!--r477439109871--> |
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135--> |
+| 2026-08-29 | **`doc-seed` 신설** — 들이기 짝이 갖춰졌다 · §3 그림이 넷에서 열로 | [Phase 171](feature_task/phase_171.md)<!--r177355832758--> |
 | 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](feature_task/phase_03.md)<!--r464957836311--> |
 | 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](feature_task/phase_04.md)<!--r416238182315--> |
 | 2026-08-14 | **`doc-work` §2.7 을 「근거 diff 를 먼저」로** — 「부분 신선」 | [Phase 5](feature_task/phase_05.md)<!--r514755208880--> |

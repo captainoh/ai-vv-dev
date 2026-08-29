@@ -107,6 +107,14 @@ DEPLOY_STEPS = {"3) 서식·규격"}
 #    「해당 없음」과 「아직 안 갖췄다」를 가르는 것이 이 집합의 일이다 —
 #    `skills/` 는 이 저장소의 것이라 남의 project 에는 «없는 것이 정상» 이다.
 SEEDABLE = {"11) Works 색인", "12) 사슬 집계"}
+
+# 🔴 회귀 시험은 «조건부» 다 (2026-08-29 · SR-73 · SDD §2.5 · DD-RM-21).
+#    제약 둘이 부딪힌다 — 커밋 직전에 돌아야 하는데(SR-73) 묶음이 무거워지면
+#    사람이 안 부른다(SDD §3.11.1 의 「20초」). 실측: 17.0s + 36.9s = 54.0s.
+#    그래서 «그 대가가 값을 하는 작업» 에만 물린다 — 코드를 고친 작업 트리.
+#    조건의 축은 변경 계약(1단계)과 «같다» — 미커밋 변경을 본다.
+TEST_STEP = "13) 회귀 시험"
+TEST_DIRS = ("scripts/", "tests/", "hooks/", "adapters/")
 #    🔴 4 는 여기 없다 — `documentation_system/` 은 «체계를 호스팅하는 저장소» 의 것이라
 #       배포받는 project 에는 없는 것이 정상이다. seed 가 심지 않는다.
 
@@ -137,6 +145,37 @@ def has_subtree(root: Path) -> bool:
     except Exception:
         return True
     return bool(p.stdout.strip())
+
+
+def code_changed(root: Path) -> list[str]:
+    """미커밋 변경 중 «코드» 인 것 — 없으면 회귀를 돌리지 않는다 (SR-73 · SDD §2.5).
+
+    🔴 커밋된 것은 안 본다 — 1단계(변경 계약)와 «같은 축» 이다. 값을 하는 자리가
+       커밋 직전이고 그 순간에는 반드시 미커밋 변경이 있다.
+    🔴 실패하면 «돈다» 쪽으로 기운다 — 안 도는 쪽으로 깨지면 침묵이 된다(SR-27).
+    """
+    try:
+        p = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+                           cwd=str(root), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=20)
+    except Exception:
+        return ["(git 을 못 읽었다)"]
+    if p.returncode != 0:
+        return ["(git 저장소가 아니다)"]
+    hit = []
+    for line in p.stdout.splitlines():
+        rel = line[3:].split(" -> ")[-1].strip().strip('"')
+        if rel.startswith(TEST_DIRS) and rel.endswith((".py", ".ps1", ".psd1")):
+            hit.append(rel)
+    return hit
+
+
+def run_tests(root: str) -> tuple[str, int, str]:
+    """`python -m pytest tests -q` — 묶음 안에서 부르는 유일한 «시험» 단계."""
+    p = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q"],
+                       cwd=root, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    return TEST_STEP, p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
 def find_workspace(start: Path) -> Path | None:
@@ -193,6 +232,18 @@ def main() -> int:
             opts = ["--deploy-root", str(ws), *opts]
         results.append(run_one(label, script, opts, root))
 
+    # 🔴 13단계는 «스크립트가 아니라 pytest» 라 CHECKS 루프 밖이다 (SDD §2.5).
+    #    자리는 마지막이다 — 앞 열둘이 문서를 보고, 이것만 «코드» 를 본다.
+    if not (Path(args.root) / "tests").is_dir():
+        results.append((TEST_STEP, None, "tests/ 가 없다 — 이 저장소에는 해당 없음"))
+    else:
+        touched = code_changed(Path(args.root))
+        if not touched:
+            results.append((TEST_STEP, None,
+                            "코드 변경이 없다 — 회귀는 scripts/·tests/ 가 바뀔 때 돈다"))
+        else:
+            results.append(run_tests(args.root))
+
     for label, rc, out in results:
         if not args.quiet and out.strip():
             print(f"\n{'=' * 8} {label} {'=' * 8}")
@@ -212,7 +263,7 @@ def main() -> int:
         else:
             mark = f"지적 있음 (exit {rc})"
             worst = max(worst, rc)
-        print(f"  {label:<12} {mark}")
+        print(f"  {label:<13} {mark}")
 
     print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
     print("     신선도  check_doc_staleness.py --update")

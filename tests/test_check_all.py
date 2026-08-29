@@ -97,6 +97,64 @@ class TestWorkspaceAxis(unittest.TestCase):
             self.assertNotRegex(out, r"7\) 작업공간 축\s+건너뜀")
 
 
+
+class TestRegressionStep(unittest.TestCase):
+    """13단계 — 회귀 시험은 «코드가 바뀐 때만» 돈다 (SR-73 · SDD §2.5 · DD-RM-21).
+
+    🔴 이 단계가 지키는 것은 «돈다» 가 아니라 «안 돌 때 조용하지 않다» 다.
+       무조건 돌리면 묶음이 17초에서 54초가 되어 사람이 안 부른다 — 그러면
+       회귀를 넣은 값 자체가 사라진다.
+    """
+
+    def _git(self, root: Path, *args: str) -> None:
+        subprocess.run(["git", *args], cwd=str(root), capture_output=True, check=False)
+
+    def _repo(self, root: Path) -> None:
+        self._git(root, "init", "-q")
+        self._git(root, "config", "user.email", "t@t")
+        self._git(root, "config", "user.name", "t")
+
+    def test_단계가_CHECKS_밖이다(self) -> None:
+        """🔴 pytest 는 스크립트가 아니라 CHECKS 루프에 넣을 수 없다."""
+        self.assertNotIn(A.TEST_STEP, {label for label, _, _ in A.CHECKS})
+
+    def test_코드가_바뀌면_잡는다(self) -> None:
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "scripts").mkdir()
+            (r.root / "scripts" / "x.py").write_bytes(b"x = 1\n")
+            self.assertEqual(A.code_changed(r.root), ["scripts/x.py"])
+
+    def test_문서만_바뀌면_비어_있다(self) -> None:
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "documents" / "a.md").write_bytes("# 문서\n".encode("utf-8"))
+            self.assertEqual(A.code_changed(r.root), [])
+
+    def test_코드가_아닌_확장자는_안_센다(self) -> None:
+        """대조군 — `scripts/` 아래여도 `.md`·`.json` 은 코드가 아니다."""
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "scripts").mkdir()
+            (r.root / "scripts" / "README.md").write_bytes(b"x\n")
+            self.assertEqual(A.code_changed(r.root), [])
+
+    def test_git_이_아니면_돈다(self) -> None:
+        """🔴 실패는 «돈다» 쪽으로 기운다 — 안 도는 쪽으로 깨지면 침묵이 된다(SR-27)."""
+        with TempRepo() as r:
+            self.assertTrue(A.code_changed(r.root), "git 이 아닌데 조용히 건너뛴다")
+
+    def test_커밋하면_사라진다(self) -> None:
+        """미커밋만 본다 — 1단계(변경 계약)와 «같은 축» 이다."""
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "scripts").mkdir()
+            (r.root / "scripts" / "x.py").write_bytes(b"x = 1\n")
+            self._git(r.root, "add", "-A")
+            self._git(r.root, "commit", "-qm", "x")
+            self.assertEqual(A.code_changed(r.root), [])
+
+
 class TestSubtreeAxis(unittest.TestCase):
     """8단계 — 흡수된 하위 저장소가 «없으면» 건너뛴다 (2026-08-15).
 

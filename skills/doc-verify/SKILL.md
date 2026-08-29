@@ -75,6 +75,11 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # �
 > **열두째가 붙었다 (2026-08-28 · 체계 `v8.152`)** — `gen_traceability.py --check` 다.
 > `documents/Traceability.md` 의 **표 본문**이 사슬과 맞나 본다. 판단 구역은 사람의 것이라 안 본다.
 
+> **열셋째가 붙었다 (2026-08-29 · [SR-73]<!--r198006157012-->)** — `pytest tests` 다.
+> **이것만 «조건부» 다** — `scripts/`·`tests/`·`hooks/` 에 **미커밋 변경이 있을 때만** 돈다.
+> 무조건 돌리면 묶음이 17초에서 54초가 되고, 무거운 묶음은 사람이 안 부른다(`SDD` §2.5).
+> 문서만 고친 작업에서는 건너뛰며 **그 이유를 밝힌다**([SR-68]<!--r932290108020--> 와 같은 자).
+
 ```bash
 python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>
 python <ai_agent_skills>/scripts/check_docs.py --root . --all-roots # 문서 루트 전수 (subtree 포함)

@@ -25,8 +25,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 14 | 14 | 0 |
-| SyRS | 66 | 66 | 0 |
-| SDD | 45 | 38 | 7 |
+| SyRS | 67 | 67 | 0 |
+| SDD | 46 | 39 | 7 |
 | Impl | 16 | 10 | 6 |
 | Test | 31 | — | — |
 
@@ -140,6 +140,7 @@ tag: t180225282494
 | [SR-32]<!--r561898453301--> 문서 규격 이탈 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** 검사기 · **[§5](SDD/rule_monitoring_design.md)<!--r297807378910-->** · **[§3.9](SDD/rule_monitoring_design.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
 | [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** · **[§1](SDD/rule_monitoring_design.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
 | [SR-33]<!--r875951831942--> 작업 순서 | `rule_monitoring_design` | **[§3.3](SDD/rule_monitoring_design.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
+| [SR-73]<!--r198006157012--> 회귀가 «언제» 도나 | `rule_monitoring_design` | **[§2.5](SDD/rule_monitoring/02_overview.md)<!--r933993586605-->** | `check_all` **13단계** — 조건부 |
 | [SR-72]<!--r126777639369--> 실효 설정을 드러낸다 | `rule_monitoring_design` | **[§5.3](SDD/rule_monitoring/05_thresholds.md)<!--r882477268766-->** | `check_docs.py --print-config` — [Phase 177](Implementation/rule_monitoring/doc_checker/feature_task/phase_177.md)<!--r506826483713--> |
 | [SR-34]<!--r548586679669--> 관련 파일 짚기 | `rule_monitoring_design` | **[§4.2](SDD/rule_monitoring_design.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
 | [SR-37]<!--r955597073367--> 세션 «시작» | `rule_monitoring_design` | **[§3.6](SDD/rule_monitoring_design.md)<!--r882574952911-->** | `hook H1` |

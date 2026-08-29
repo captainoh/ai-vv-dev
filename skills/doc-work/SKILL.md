@@ -375,11 +375,16 @@ python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check  
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
 python <ai_agent_skills>/scripts/gen_works_index.py --root <루트> --check            # 11) Works 색인
 python <ai_agent_skills>/scripts/gen_traceability.py --root <루트> --check           # 12) 사슬 집계
+python -m pytest tests -q                                                        # 13) 회귀 시험 — 코드를 고쳤을 때만
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```
 
 **`--sync-refs` 는 검사가 아니라 «맞추는» 것이다** — `--check` 가 어긋남을 알리면 이것으로 고친다.
 `skills/` 와 `documents/` 의 절 참조에 **이름과 숨은 번호**를 붙이고 유지한다([체계 §4.3]<!--r578290112078-->).
+
+**13 만 스크립트가 아니다** — `pytest` 를 부른다. **`scripts/`·`tests/`·`hooks/` 에
+미커밋 변경이 있을 때만** 돌고, 문서만 고친 작업에서는 건너뛰며 그 이유를 밝힌다
+([SR-73]<!--r198006157012--> · `SDD` §2.5). 무조건 돌리면 17초짜리 묶음이 54초가 되어 **아무도 안 부른다.**
 
 **7 만 root 가 다르다** — `session_handoff/` 는 저장소 밖이다([체계 §1.4]<!--r531007037728-->).
 `check_all` 은 위로 올라가며 그 폴더를 찾고, 못 찾으면 조용히 건너뛴다.
@@ -402,6 +407,7 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 7 | **작업공간 축** | `session_handoff/` — **저장소 밖**이다 | 재개 문서가 규격 밖으로 흘러도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |
 | 9 | **module 발췌** | 완료 항목이 그 module 로 **옮겨졌나**([체계 §3.14.2]<!--r183608548257-->) | 그 저장소 단독에서 **진척이 조용히 빈다** |
+| **13** | **회귀 시험** | 검사기·hook 을 고쳤을 때 **시험이 아직 도나** | **깨진 시험이 「원래 그런 것」이 된다** |
 | 11 | **`Works/` 색인** | issue 색인이 **walkthrough 와 맞나**([Works색인]<!--r837563644203-->) | 새 issue 가 색인에 안 실린다 |
 
 > **1·2 는 hook 이 대신해 주지 않는다.** 저장소 전체를 보므로 파일마다 돌 수 없고,

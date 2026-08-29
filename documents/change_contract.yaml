@@ -117,7 +117,10 @@ rules:
       #    (SDD §4.1 「자기 참조 규칙은 만들 수 없다」).
       exclude: ["documents/documentation_system/98_glossary.md"]
       # 낱말을 «쓴» 흔적이 바뀐 줄에 있어야 한다. 서식만 손본 변경을 뺀다.
-      content_re: ['[「«][^」»]{1,12}[」»]']
+      # 🔴 상한은 «넉넉히» 잡는다 (2026-08-29 · 346차). 종전 {1,12} 는 낱말만 보고
+      #    구절을 흘렸다 — 「판단할 것을 줄이는 쪽이 지켜진다」(17자) 가 그것이다.
+      # 🔴 개행을 뺀다 — 안 빼면 여러 줄에 걸쳐 짝을 지어 엉뚱한 곳이 걸린다.
+      content_re: ['[「«][^」»\n]{1,40}[」»]']
     then:
       - path: documents/documentation_system/98_glossary.md
         what: |

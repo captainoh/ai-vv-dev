@@ -184,7 +184,7 @@ tag: t180225282494
 | [SR-61]<!--r805214130710--> 배포본의 닻 | `documentation_system_design` | **[§3.9](SDD/documentation_system_design.md)<!--r790384449790-->** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
 | [SR-53]<!--r500305489772--> 참조 동기화 범위 | `documentation_system_design` | **[§3.3](SDD/documentation_system_design.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §4.3.1]<!--r813540782699--> |
 | [SR-36]<!--r819939602229--> 절차를 skill 로 | `skill_layer_design` | **[§1](SDD/skill_layer_design.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/skill_layer_design.md)<!--r794295322084-->** 묶음 |  |
-| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `skill_layer_design` | **[§3](SDD/skill_layer_design.md)<!--r849380673696-->** — 상세는(count) [typed_manifest_design](SDD/typed_manifest_design.md)<!--r993724034032--> 이 갖는다 |  |
+| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `skill_layer_design` | **[§3](SDD/skill_layer_design.md)<!--r849380673696-->** — 상세는 [typed_manifest_design](SDD/typed_manifest_design.md)<!--r993724034032--> 이 갖는다 |  |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | `skill_layer_design` | **[§4](SDD/skill_layer_design.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
 | [SR-10]<!--r837442057675--> 절대경로 금지 | `skill_layer_design` | **[§1.2](SDD/skill_layer_design.md)<!--r316439777549-->** — 엔진이 어디 살든 인자로 받는다 |  |
 | [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `documentation_system_design` | **[§3.10](SDD/documentation_system_design.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
@@ -250,7 +250,7 @@ tag: t180225282494
   경위: [`traceability_declaration`](Works/traceability_declaration/walkthrough.md)<!--r858737721052-->
 
 - **2026-08-28 (2차)** — **판단 구역을 채우고 「아래」의 뜻을 단마다 밝혔다**(327차).
-  🔴 **철회된 설계 항목이 「끊김」으로 세어지고 있었다** — `DD-DS-05` 다.
+  🔴 **철회된 설계 항목이 「끊김」으로 세어지고(count) 있었다** — `DD-DS-05` 다.
   `검사 D25` 는 철회를 침묵시키는데 생성기가 그 규칙을 안 따랐다.
   `live_design_ids()` 를 세워 **두 곳이 같은 규칙**을 쓰게 했다.
   `surface_checker` 는 시험이 있는데 **선언이 빠져** 있었다 — 시험 문서에 더했다.

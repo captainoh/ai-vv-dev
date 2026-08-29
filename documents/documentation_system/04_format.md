@@ -719,7 +719,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 > **규격이 없던 탓에 실제로 쌓였다** — 2026-08-03 이 저장소에 처음 켰을 때 `MISSING` **12건**이
 > 나왔다. **박제 7 · 디렉토리 2 · 저장소 밖 1** 은 규격 부재의 결과였고,
 > **나머지 둘만** 이 층이 잡으라고 있는 진짜 결함(삭제·이동된 경로)이었다.
-> 상세는(count) [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> **§4.2**.
+> 상세는 [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> **§4.2**.
 
 ### 4.5 수치는 손으로 적지 않는다 [수치자동]<!--t486376480671-->
 
@@ -732,7 +732,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 | **성능 측정치** | 콜드 스타트 2.4s | **시험 결과 문서(박제)** |
 | **위치 참조·과거 기록** | `api.py:768` · "당시 316→331" | **본문 그대로** |
 
-**판별 두 질문** — (1) 기계가 셀 수 있는가? (2) "지금 몇 개"만 의미 있는가?
+**판별 두 질문** — (1) 기계가 셀 수(count) 있는가? (2) "지금 몇 개"만 의미 있는가?
 둘 다 예 → `metrics.md`. 하나라도 아니오 → 다른 곳.
 
 > **"기계가 셀 수 있다"가 "생성기가 파일을 써도 된다"를 뜻하지는 않는다.**

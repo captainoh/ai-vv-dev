@@ -177,6 +177,45 @@ class TestDeployMatrix(unittest.TestCase):
         self.assertEqual(missing, [],
                          f"선언과 배치가 어긋난다 {len(missing)}건 — install.ps1 재실행이 필요할 수 있다")
 
+    def test_copy_deployments_match_the_repo(self):
+        """copy 배포본이 저장소와 «같은가» — 해시로 잰다 (ADR-0024 · SDD §1.3).
+
+        🔴 **어긋날 수 있는 배포는 copy 하나뿐이다.** junction 과 directory 소스는
+           저장소가 곧 실물이라 대조할 것이 없다 — 그래서 mode 로 거른다.
+        🔴 이 시험이 `version:` 을 대신한다. 그 필드는 «사람이 올려야» 잡혔고,
+           올리지 않는 것이 바로 잡으려던 문제였다(순환). 해시는 규율을 요구하지 않는다.
+        🔴 «내용» 만 본다 — 시각·권한은 배포 방식마다 달라 판정에 못 쓴다.
+        """
+        stale, checked = [], 0
+        for rule in self.mf.get("rules") or []:
+            if rule.get("mode") != "copy":
+                continue
+            src_root = REPO / str(rule.get("src", "")).rstrip("/")
+            if not src_root.is_dir():
+                continue
+            # 🔴 배포 단위는 «폴더» 다 — `granularity: per-item` 이 그렇게 정한다.
+            #    루트를 통째로 훑으면 `skills/.doc_warnings.json`(생성물)·`README.md` 처럼
+            #    «배포 대상이 아닌» 파일까지 세어 첫 실행부터 거짓으로 운다(2026-08-29 실측).
+            items = [p for p in sorted(src_root.iterdir()) if p.is_dir()]
+            for cli, rel in (rule.get("map") or {}).items():
+                root = self._cli_root(cli)
+                if root is None:
+                    continue
+                for f in sorted(x for d in items for x in d.rglob("*")):
+                    if not f.is_file() or "__pycache__" in f.parts:
+                        continue
+                    dest = root / str(rel) / f.relative_to(src_root)
+                    checked += 1
+                    if not dest.is_file():
+                        stale.append(f"{rule.get('id')} → {cli}:{dest.name} (없다)")
+                    elif (hashlib.sha256(dest.read_bytes()).hexdigest()
+                          != hashlib.sha256(f.read_bytes()).hexdigest()):
+                        stale.append(f"{rule.get('id')} → {cli}:{f.relative_to(src_root)}")
+        if not checked:
+            self.skipTest("copy 모드로 배포되는 CLI 가 없다")
+        self.assertEqual(stale, [],
+                         f"배포본이 저장소와 다르다 {len(stale)}건 — install.ps1 을 다시 돌린다")
+
     def test_manifest_declares_at_least_one_rule(self):
         """정본이 비면 위 시험이 «전부 통과» 로 보인다."""
         self.assertTrue(self.mf.get("rules"), "manifest.yaml 에 배포 규칙이 없다")

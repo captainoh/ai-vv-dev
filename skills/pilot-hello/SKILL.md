@@ -1,7 +1,6 @@
 ---
 name: pilot-hello
 description: Pilot skill to verify cross-CLI deployment (junction recognition, frontmatter tolerance). Use only for plumbing validation of the ai_agent_skills repo; prints a greeting via scripts/hello.py.
-version: 0.1.0
 ---
 
 # pilot-hello

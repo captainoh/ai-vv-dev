@@ -74,6 +74,10 @@ skills/pandoc-slide-optimizer/
 
 ## 변경이력
 
+- **2026-08-29 (2차)** — **`version:` 이 빠졌다** — 이 묶음만의 판단이 아니라 **전 skill 16개**에 걸친
+  규격 회수다([ADR-0024](../../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->).
+  배포 신선도는 이제 `test_integration` 이 **해시로** 잰다 — 사람이 올리는 값에 안 기댄다.
+
 - **2026-08-29** — **「언제 부르나」와 용어표를 넣었다**([Phase 2](feature_task/phase_02.md)<!--r713997099606-->).
   **2026-08-28 의 「대상이 아니다」를 뒤집은 것이 아니다** — 저쪽은 «소급» 판정이었고
   이번에는 [`skill_when_to_call`](../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> 이 **그 파일을 열었다**([체계 §5.4](../../../documentation_system/05_lifecycle.md)<!--r612884306329--> 「손댈 때 함께」).

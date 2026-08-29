@@ -55,6 +55,7 @@ tag: t299259570106
 | 0021_surface_check_by_external_model | `825763168345` |  |  | [0021_surface_check_by_external_model.md](Decisions/0021_surface_check_by_external_model.md) | (파일) | 13 |
 | 0022_split_by_hook_not_section | `381956320024` |  |  | [0022_split_by_hook_not_section.md](Decisions/0022_split_by_hook_not_section.md) | (파일) | 3 |
 | 0023_reject_externalizing_spec_vocabulary | `266369460375` |  |  | [0023_reject_externalizing_spec_vocabulary.md](Decisions/0023_reject_externalizing_spec_vocabulary.md) | (파일) | 6 |
+| 0024_retire_skill_version_field | `759469513600` |  |  | [0024_retire_skill_version_field.md](Decisions/0024_retire_skill_version_field.md) | (파일) | 7 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](documentation_system/00_notation.md) | (파일) | 1 |
 | 01_categories | `475985684991` |  |  | [01_categories.md](SDD/rule_monitoring/01_categories.md) | (파일) | 3 |
 | 01_scope | `885277681207` |  |  | [01_scope.md](documentation_system/01_scope.md) | (파일) | 4 |
@@ -162,7 +163,7 @@ tag: t299259570106
 | H4종료판정 | `205802159187` |  |  | [03d_hook_session.md](SDD/rule_monitoring/03d_hook_session.md) | 3.5 hook `H4` — handoff 가 필요한가 () | 1 |
 | H7이행되짚기 | `499634772542` |  |  | [03c_hook_code.md](SDD/rule_monitoring/03c_hook_code.md) | 3.8 hook `H7` — 환기를 받고 «밟았는가» () | 1 |
 | IT-01 | `509261811469` |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
-| IT-02 | `431929233478` |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 14 |
+| IT-02 | `431929233478` |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 15 |
 | IT-03 | `126551296575` |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-04 | `196819807327` |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-05 | `492606230102` |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
@@ -192,6 +193,7 @@ tag: t299259570106
 | IT-29 | `376403533206` |  |  | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-30 | `896248919029` |  |  | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-31 | `977556431403` |  |  | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-32 | `837026628020` |  |  | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | Integration_Test | `233517272191` |  |  | [Integration_Test.md](Integration_Test/Integration_Test.md) | (파일) | 11 |
 | OC-0001 | `530278252764` |  | 수동 | [OCD.md](OCD/OCD.md) | OC-0001 · 요구에서 산출물까지 | 4 |
 | OC-0002 | `797636100554` |  | 수동 | [OCD.md](OCD/OCD.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
@@ -216,7 +218,6 @@ tag: t299259570106
 | Q-12 | `176280844688` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-128 | `127424622588` |  |  | [entry_2026-08-26_surface_measure_material.md](Project_Task/completed_271_300/entry_2026-08-26_surface_measure_material.md) | 2. `Q-128` — 접두 없는 스크립트 파일명 (`C1`) | 0 |
 | Q-13 | `743369971913` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-161 | `240304063644` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-162 | `448237194068` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -247,7 +248,7 @@ tag: t299259570106
 | SR-10 | `837442057675` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 15 |
 | SR-11 | `314712644277` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 1 |
 | SR-12 | `581489737230` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 3 |
-| SR-13 | `848351712714` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 12 |
+| SR-13 | `848351712714` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 14 |
 | SR-14 | `561515173240` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 23 |
 | SR-15 | `932381583886` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 8 |
 | SR-16 | `450574559537` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 10 |
@@ -567,7 +568,7 @@ tag: t299259570106
 | completed_241_270 | `361420142971` |  |  | [completed_241_270.md](Project_Task/completed_241_270.md) | (파일) | 31 |
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](Project_Task/completed_271_300.md) | (파일) | 31 |
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 30 |
-| completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 29 |
+| completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 30 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -748,6 +749,7 @@ tag: t299259570106
 | entry_2026-08-29_regression_revived | `184117971971` |  |  | [entry_2026-08-29_regression_revived.md](Project_Task/completed_331_360/entry_2026-08-29_regression_revived.md) | (파일) | 3 |
 | entry_2026-08-29_staleness_triage | `881686319662` |  |  | [entry_2026-08-29_staleness_triage.md](Project_Task/completed_331_360/entry_2026-08-29_staleness_triage.md) | (파일) | 1 |
 | entry_2026-08-29_toolchain_portability | `138073677089` |  |  | [entry_2026-08-29_toolchain_portability.md](Project_Task/completed_331_360/entry_2026-08-29_toolchain_portability.md) | (파일) | 1 |
+| entry_2026-08-29_version_retired | `240304063644` |  |  | [entry_2026-08-29_version_retired.md](Project_Task/completed_331_360/entry_2026-08-29_version_retired.md) | (파일) | 5 |
 | entry_2026-08-29_when_to_call | `936746482905` |  |  | [entry_2026-08-29_when_to_call.md](Project_Task/completed_331_360/entry_2026-08-29_when_to_call.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 5 |
@@ -759,7 +761,7 @@ tag: t299259570106
 | feature_plan | `395295832341` |  |  | [feature_plan.md](Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 2 |
 | feature_plan | `532428285252` |  |  | [feature_plan.md](Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 2 |
 | feature_plan | `580529733832` |  |  | [feature_plan.md](Implementation/Deploy/profile_bootstrap/feature_plan.md) | (파일) | 4 |
-| feature_plan | `682138365086` |  |  | [feature_plan.md](Implementation/Skills/doc_procedure/feature_plan.md) | (파일) | 9 |
+| feature_plan | `682138365086` |  |  | [feature_plan.md](Implementation/Skills/doc_procedure/feature_plan.md) | (파일) | 10 |
 | feature_plan | `709545326309` |  |  | [feature_plan.md](Implementation/Deploy/asset_sync/feature_plan.md) | (파일) | 3 |
 | feature_plan | `768323328709` |  |  | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 1 |
 | feature_plan | `836007015662` |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 4 |
@@ -1003,6 +1005,7 @@ tag: t299259570106
 | phase_171 | `902545846769` |  |  | [phase_171.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_171.md) | (파일) | 3 |
 | phase_172 | `643551531233` |  |  | [phase_172.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_172.md) | (파일) | 2 |
 | phase_172 | `662082184273` |  |  | [phase_172.md](Implementation/Skills/doc_procedure/feature_task/phase_172.md) | (파일) | 4 |
+| phase_173 | `115367189860` |  |  | [phase_173.md](Implementation/Skills/doc_procedure/feature_task/phase_173.md) | (파일) | 3 |
 | phase_173 | `580905649793` |  |  | [phase_173.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_173.md) | (파일) | 3 |
 | phase_174 | `650117568756` |  |  | [phase_174.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_174.md) | (파일) | 3 |
 | phase_175 | `146839130270` |  |  | [phase_175.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_175.md) | (파일) | 2 |
@@ -1145,7 +1148,7 @@ tag: t299259570106
 | se_document_chain_ocd_syrs_sdd_impl | `977718749634` |  |  | [se_document_chain_ocd_syrs_sdd_impl.md](Reference/se_document_chain_ocd_syrs_sdd_impl.md) | (파일) | 5 |
 | self_reference_marker_policy | `513714290672` |  |  | [self_reference_marker_policy.md](Analysis/self_reference_marker_policy.md) | (파일) | 2 |
 | shared_asset_isolation | `226905524817` |  |  | [shared_asset_isolation.md](Analysis/shared_asset_isolation.md) | (파일) | 9 |
-| skill_layer_design | `455557823047` |  |  | [skill_layer_design.md](SDD/skill_layer_design.md) | (파일) | 29 |
+| skill_layer_design | `455557823047` |  |  | [skill_layer_design.md](SDD/skill_layer_design.md) | (파일) | 32 |
 | skill_layer_survey | `409616123056` |  |  | [skill_layer_survey.md](Analysis/skill_layer_survey.md) | (파일) | 7 |
 | skill_path_portability | `582158215024` |  |  | [skill_path_portability.md](Analysis/skill_path_portability.md) | (파일) | 1 |
 | skill_spec_conformance | `266233974930` |  |  | [skill_spec_conformance.md](Analysis/skill_spec_conformance.md) | (파일) | 5 |
@@ -1839,7 +1842,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 707 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 709 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 137 |

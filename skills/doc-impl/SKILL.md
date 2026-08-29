@@ -1,7 +1,6 @@
 ---
 name: doc-impl
 description: "Implementation(구현 층) 문서를 쓰거나 고칠 때 «어디에 무엇을 만들고 무엇은 만들지 않는지» 를 판정한다. 디렉토리 구조(Implementation/<Unit>/<Feature>/) · 2종만 만든다(walkthrough 없음) · feature_task 는 «폴더» 다 · Phase 가 닫힌다(Feature 는 종료되지 않는다) · implements 는 «설계 항목»(DD-) · 색인은 생성기가 만든다 · 조율형을 다룬다. 기계가 잡는 자리(D2·D8·L2·W11·변경 계약)와 사람만 잡는 자리를 갈라 준다. 사용 시점 — 새 Feature 를 열 때, Phase 를 닫을 때, 'Works 인가 Implementation 인가' 싶을 때, 색인이 실물과 어긋날 때."
-version: 0.1.0
 ---
 
 # doc-impl — 구현 층 문서를 쓰는 법

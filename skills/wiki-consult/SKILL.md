@@ -2,7 +2,6 @@
 name: wiki-consult
 description: >-
   Consult the Dev_Wiki archive as a SECONDARY reference. IMPORTANT — project notes (Pass A, Dev_Wiki/wiki/projects/*) were FROZEN on 2026-07-27 and are no longer updated; treat them as a dated snapshot, never as current fact. For current fact, read the project's own documents/ and code FIRST. This skill is still useful for two things: (a) getting a rough map of where things live when you have no idea where to start, and (b) cross-project comparison via Dev_Wiki/wiki/_moc/* (tech stack, deploy, auth), which IS still maintained. Anything you take from a frozen note must be re-verified against code before you act on it. Read-only; the producer counterpart is wiki-compile.
-version: 0.4.0
 user-invocable: true
 ---
 

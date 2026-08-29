@@ -56,6 +56,7 @@ tag: t662879854391
 | 170 | [`doc-migrate` skill (2026-08-29)](feature_task/phase_170.md)<!--r828443067964--> | 🟢 |
 | 171 | [`doc-seed` 를 세우고 기존 skill 의 규격 적합을 쟀다 (2026-08-29)](feature_task/phase_171.md)<!--r177355832758--> | 🟢 |
 | 172 | [`doc-place`·`doc-verify` 에 「언제 부르나」를 넣었다 (2026-08-29)](feature_task/phase_172.md)<!--r662082184273--> | 🟢 |
+| 173 | [`version:` 을 회수하고 배포 신선도를 해시로 옮겼다 (2026-08-29)](feature_task/phase_173.md)<!--r115367189860--> | 🟢 |
 
 ## 관찰 기록
 

@@ -29,4 +29,4 @@ skills/<skill_name>/
 | 인식 확인 | [`Guide/verify`](../documents/Guide/verify.md)<!--r285635143294--> §2-1 — **직접 호출**로 한다 |
 
 > 배포: Antigravity/Codex 는 `install` 이 junction. Claude 는 `.claude-plugin` 패키징으로 로드.
-> 상세는 [`typed_manifest_design`](../documents/SDD/typed_manifest_design.md)<!--r993724034032-->.
+> 상세는(count) [`typed_manifest_design`](../documents/SDD/typed_manifest_design.md)<!--r993724034032-->.

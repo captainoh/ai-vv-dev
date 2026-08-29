@@ -56,7 +56,7 @@ python restore_wiki.py --config ./wiki.config.yaml [--only <name>]   # ★ 모�
 ```
 
 - 잊어도 `sync_wiki.py`가 `[ABORT]`로 막는다(원본 노트 < 사본 노트일 때). 그때는 위 명령으로 복원한 뒤 재개한다.
-- `restore_wiki.py`는 **프로젝트 쪽에 금고에 없는 노트가 있으면 중단**한다(방금 쓴 Pass A 결과를 덮어쓰지 않도록). 버릴 것이면 `--force`.
+- `restore_wiki.py`는 **프로젝트 쪽에 금고에 없는 노트가 있으면 중단**한다(방금 쓴 Pass A 결과를 덮어쓰지(overwrite) 않도록). 버릴 것이면 `--force`.
 - 금고 전용 산출물(`_GENERATED.md`·`_sync_manifest.json`)은 복원하지 않는다.
 
 > 설계 문서 02·03·04·11 본문은 **레이아웃 A**(프로젝트 wiki = 원본)를 전제로 쓰여 있다.

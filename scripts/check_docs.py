@@ -1784,6 +1784,7 @@ def _code_types() -> dict:
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
         "D26": frozenset({"ocd"}),
         "D30": frozenset({"project_task"}),
+        "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES),
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
@@ -2072,8 +2073,38 @@ def check_design_ranges(root: Path, docs_dir: Path) -> list[Finding]:
 REQ_ID = re.compile(r"SR-\d+")
 # 🔴 항목 표의 «Feature 칸» — 열을 못 늘려 「검증 대상」에 «병기» 한다(체계 §3.7.1).
 #    `Implementation/` 접두는 있어도 되고 없어도 된다 — 아래에서 붙여 맞춘다.
-FEATURE_CELL = re.compile(
-    r"`(?:Implementation/)?((?:Deploy|Skills|rule_monitoring|tag_tool|documentation_system)/[a-z_]+)`")
+# 🔴 Unit 이름을 «박지» 않는다 (2026-08-29). 종전에는 이 저장소의 다섯을 정규식에 적어
+#    다른 저장소에서 «0행» 을 잡고 조용했다 — 이 저장소에서는 맞아서 한 번도 안 울었다.
+#    실물에서 거둔다. 폴더 이름이 곧 정답이라 설정보다 갈릴 자리가 적다.
+#    실측(2026-08-29): 박힌 것과 거둔 것이 이 저장소에서 «같은 33행» 을 잡는다.
+_FEATURE_CELL_CACHE: dict = {}
+
+
+def implementation_units(root: Path) -> list[str]:
+    """`documents/Implementation/<Unit>/` 의 Unit 이름 — «분모» 다.
+
+    🔴 없는 것을 세려면 분모가 있어야 한다. 이 목록이 `검사 D13`·`D31` 의 분모다.
+    """
+    base = root / "documents" / "Implementation"
+    if not base.is_dir():
+        return []
+    return sorted(d.name for d in base.iterdir()
+                  if d.is_dir() and not d.name.startswith("."))
+
+
+def feature_cell_re(root: Path) -> re.Pattern:
+    """항목 표의 «Feature 칸» 정규식 — Unit 목록을 실물에서 거둬 만든다.
+
+    🔴 Unit 이 하나도 없으면 «아무것도 안 잡는» 정규식을 준다 — 조용히 0 이 되는 것과
+       구별하려고 `검사 D13` 쪽에서 `in_rows` 가 비면 침묵한다(그 판단은 그대로 둔다).
+    """
+    units = implementation_units(root)
+    key = tuple(units)
+    if key not in _FEATURE_CELL_CACHE:
+        alt = "|".join(re.escape(u) for u in units) or r"(?!)"
+        _FEATURE_CELL_CACHE[key] = re.compile(
+            r"`(?:Implementation/)?((?:" + alt + r")/[a-z_]+)`")
+    return _FEATURE_CELL_CACHE[key]
 
 
 # 🔴 첫 칸에 «닻» 이 붙는다 — `| **IT-01**[IT-01]<!--t…--> |` (2026-08-28 · 338차).
@@ -2765,7 +2796,7 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         for line in doc.lines:
             if IT_ROW.match(line):
                 in_rows |= {"Implementation/" + m
-                            for m in FEATURE_CELL.findall(line)}
+                            for m in feature_cell_re(root).findall(line)}
         if in_rows:                              # 안 적는 프로젝트에서는 조용하다
             ghost = sorted({str(p) for p in paths} - in_rows)
             if ghost:
@@ -2922,10 +2953,11 @@ def check_tags(root: Path, docs_dir: Path,
     # 🔴 닻과 참조가 «다른 축» 에 있을 수 있다 — `skills/` 의 참조가 `documents/` 의 닻을 본다.
     #    닻만 따로 한 번 더 훑는다. 안 그러면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다
     #    (2026-08-18 실측 127건). 참조는 이 축만 본다 — 두 번 세지 않기 위해서다.
-    home = root / "documents"
+    _home_name, _extra_names = anchor_dirs(root)
+    home = root / _home_name
     # 🔴 닻은 `documents/` 밖에도 있다 — `WP`(작업 원칙)의 집은 `profiles/` 다(체계 §4.3.1 · v8.92).
     #    여기 넣지 않으면 그 ID 를 가리키는 참조 «전량» 이 「닻이 없다」로 보고된다.
-    extra_anchor_dirs = [root / "profiles"]
+    extra_anchor_dirs = [root / d for d in _extra_names]
     # 🔴 «본 파일» 을 적어 둔다 — 판정 축과 보충 축이 겹칠 수 있다(2026-08-21).
     #    `--docs profiles` 처럼 판정 축이 보충 축과 같으면 그 폴더를 두 번 훑어
     #    닻이 저마다 «2곳에 있다» 로 뜬다(실측 오탐 33건). 폴더 비교로는 모자라다 —
@@ -3313,6 +3345,32 @@ MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.12.1 · �
                                  #      원문 기준이던 동안 목표 200 은 «도달 불가» 였다:
                                  #      링크 하나가 60자를 먹어 본문이 140자여야 했다.
                                  #      본문 기준 p50 209 · p90 242 라 이제 조일 수 있다.
+
+ANCHOR_HOME_DEFAULT = "documents"        # 닻이 사는 «주» 축
+ANCHOR_EXTRA_DEFAULT = ("profiles",)     # 자기 축이 없는 보충 자리
+
+
+def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:
+    """닻이 사는 자리 — `<root>/.doccheck.json` 의 `anchor_home`·`anchor_extra` 로 덮는다.
+
+    🔴 **두 도구가 이 하나를 읽는다** (2026-08-29). `gen_tags` 가 여기서 가져다 쓴다 —
+       한쪽만 설정을 읽고 한쪽이 리터럴을 가지면 «반쪽» 이 된다.
+    🔴 기본값이 곧 «지금 동작» 이다 — 설정 파일이 없어도 결과가 바뀌지 않아야 한다.
+    🔴 «속성 열» 을 두지 않는다 — 한 폴더의 역할은 검사 축에 따라 바뀌므로
+       실행 시점에 정해진다(Phase 133). 목록만 있으면 된다.
+    """
+    home, extra = ANCHOR_HOME_DEFAULT, ANCHOR_EXTRA_DEFAULT
+    cfg = root / CONFIG_NAME
+    if cfg.is_file():
+        try:
+            data = json.loads(cfg.read_text(encoding="utf-8"))
+            home = str(data.get("anchor_home", home))
+            if isinstance(data.get("anchor_extra"), list):
+                extra = tuple(str(x) for x in data["anchor_extra"])
+        except Exception:
+            pass                      # 깨진 설정은 Thresholds.load 가 알린다
+    return home, extra
+
 
 CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면 기본값을 쓴다
 
@@ -4022,6 +4080,34 @@ def check_section_counts(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
+    """D31 Unit 이 생겼는데 그 Unit 을 받는 설계가 없다 (SR-32 · 2026-08-29).
+
+    🔴 «없는 것» 을 보는 검사다 — 그래서 분모가 필요하고, 그 분모가
+       `implementation_units()` 다. 검사 서른은 대부분 «있는 것» 을 본다.
+
+    🔴 방향은 하나다 — 「폴더에 있는데 지도에 없다」만 본다.
+       반대(지도에 있는데 폴더가 없다)는 «아직 안 만든 것» 이라 결함이 아니다
+       (`검사 D13` 이 방향을 하나로 둔 것과 같은 규율).
+
+    🔴 이름으로 못 맞춘다 — `typed_manifest_design`↔`Deploy` 처럼 다르다.
+       그래서 «지도 표» 가 곧 선언이고, 그 표가 없는 저장소에서는 침묵한다.
+    """
+    top = docs_dir / "SDD" / "SDD_Top.md"
+    units = implementation_units(root)
+    if not units or not top.is_file():
+        return []                        # 안 쓰는 저장소에서는 조용하다
+    text = top.read_text(encoding="utf-8", errors="replace")
+    rel = str(top.relative_to(root)).replace("\\", "/")
+    missing = [u for u in units if f"`{u}/`" not in text]
+    if not missing:
+        return []
+    return [Finding("D31", rel, 1,
+                    f"설계 지도에 없는 Unit {len(missing)}종: {' · '.join(missing)}",
+                    "그 Unit 을 받는 설계를 만들고 지도 표에 «짝 Unit» 으로 적는다 "
+                    "— 없으면 설계부터 (체계 §2)")]
+
+
 def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
     """D23 판정이 난 예정 번호가 §2 에 살아 있다 — 근거 둘 (체계 §3.13.1).
 
@@ -4585,6 +4671,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_dangling(root, docs_dir)
     findings += check_closed_queue_rows(root, docs_dir)
     findings += check_section_counts(root, docs_dir)
+    findings += check_unit_design(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)
@@ -4599,7 +4686,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -4641,6 +4728,7 @@ CODE_DESC = {
     "D28": "층 전용 검사 코드가 그 층의 skill 에 없다",
     "D29": "별명과 목적지가 어긋났다",
     "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
+    "D31": "설계 지도에 없는 Unit 이 있다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",

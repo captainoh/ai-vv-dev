@@ -31,7 +31,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_docs import (RECORD_ROW, directives, fence_mask, strip_code_spans,   # noqa: E402 — 판정의 정본은 저쪽이다
+from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs,
+                        directives, fence_mask, strip_code_spans,   # noqa: E402 — 판정의 정본은 저쪽이다
                         link_text_spans)
 
 DOCS = "documents"
@@ -132,7 +133,12 @@ def _section_of(lines: list[str], i: int) -> str:
 #   🔴 「파일」 열은 «사전 자리 기준» 이라, 밖의 것은 `../` 로 적는다.
 #   🔴 `skills/`·`directives/` 는 넣지 않았다 — 지금 «정의처» 가 없다.
 #      넣으면 참조 수만 늘어 사전이 통째로 바뀐다(그 판단은 실물이 생길 때 한다).
-ANCHOR_DIRS = (DOCS, "profiles")
+# 🔴 자리를 «박지» 않는다 (2026-08-29) — `check_docs.anchor_dirs` 하나를 둘이 읽는다.
+#    한쪽만 설정을 읽고 한쪽이 리터럴을 가지면 «반쪽» 이 된다.
+#    판정을 베끼지 않는 것은 `doc_roots_or_self` 위임(312차)과 같은 형태다.
+def anchor_dirs_of(root: Path) -> tuple[str, ...]:
+    home, extra = check_anchor_dirs(root)
+    return (home, *extra)
 
 
 def scan(root: Path) -> tuple[list[dict], list[dict]]:
@@ -140,7 +146,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     base = root / DOCS
     anchors: list[dict] = []
     refs: list[dict] = []
-    for name in ANCHOR_DIRS:
+    for name in anchor_dirs_of(root):
         top = root / name
         if not top.is_dir():
             continue

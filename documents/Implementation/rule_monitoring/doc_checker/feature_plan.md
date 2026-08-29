@@ -608,6 +608,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-29** — **`검사 D31` 신설 · Unit 목록을 실물에서 거둔다**([Phase 176](feature_task/phase_176.md)<!--r555687887805-->).
+  🔴 `검사 D13` 의 Feature 칸이 Unit 이름을 박고 있어 **남의 저장소에서 0행**을 잡았다 — 여기서는 맞아서 안 울었다.
+  닻 자리도 `.doccheck.json` 으로 뺐다 — `gen_tags` 와 **하나를 함께** 읽는다.
+
 - **2026-08-28 (331차)** — **이행 선언을 읽는 자리를 옮겼다**([Phase 175](feature_task/phase_175.md)<!--r146839130270-->).
   검사 넷과 생성기 둘이 각자 읽던 것을 `decl_mapping()` **한 층**으로 모으고
   자리를 `Traceability.md` §4 로 바꿨다. 🔴 **병행 수용을 낀 뒤 회수했다.**

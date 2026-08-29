@@ -173,6 +173,107 @@ def queue_rows(skels: list) -> str:
     return "\n".join(rows)
 
 
+def drop_meta_quotes(block: str) -> str:
+    """본보기의 «쓰는 법» 인용 줄을 뺀다 — 문서의 내용이 아니라 안내다.
+
+    🔴 남기면 실물 문서가 열쇠 없는 절 참조를 갖게 되어 `검사 D22` 가 운다(2026-08-29 실증).
+       열쇠는 사전 조회가 필요해 이 도구가 붙일 수 없다 — 그 일의 정본은 `gen_tags` 다.
+    🔴 «모든» 인용 줄을 빼지 않는다 — 기호 정의처럼 문서의 일부인 것이 있다.
+       빼는 것은 **열쇠 없는 절 참조를 담은** 줄뿐이다.
+    """
+    keep = []
+    for line in block.split(NEWLINE):
+        s = line.lstrip()
+        if s.startswith(">") and re.search(r"체계 §[0-9.]+(?!<)", s) and "<!--r" not in s:
+            continue
+        keep.append(line)
+    return NEWLINE.join(keep)
+
+
+def blank_header(block: str) -> str:
+    """머리글 표의 «값» 칸을 자리 표시로 바꾼다 — 행(라벨)은 남긴다.
+
+    🔴 본보기의 머리글 표에는 예시 «값» 이 들어 있다(`[SDD_Sync](../SDD/sub/SDD_Sync.md)`).
+       그대로 심으면 **깨진 링크**가 되고 `검사 E3` 가 그 자리에서 운다(2026-08-29 실증).
+       라벨은 `검사 D12`(계열별 필수 행)가 요구하므로 남기고 값만 비운다.
+    """
+    # 🔴 «첫 절 앞» 이 아니라 «첫 표» 로 잡는다 (2026-08-29). 본보기마다 제목 층이 달라
+    #    `phase` 는 `## Phase 1 …` 이 제목이라 「첫 절 앞」 규칙이 그 표를 못 봤다.
+    #    머리글 표는 «문서의 첫 표» 라는 것이 유일하게 공통이다.
+    out, in_first, done = [], False, False
+    for line in block.split(NEWLINE):
+        row = line.startswith("|")
+        if row and not done:
+            in_first = True
+            if line.startswith("| **") and line.count("|") >= 3:
+                cells = line.split("|")
+                cells[2] = " (채운다) "
+                line = "|".join(cells)
+        elif in_first and not row:
+            done = True
+        out.append(line)
+    return NEWLINE.join(out)
+
+
+def units_of(root: Path) -> list[str]:
+    """이 project 의 Unit 목록 — 실물에서 거둔다(`검사 D31` 과 같은 분모)."""
+    base = docs_root(root) / "Implementation"
+    if not base.is_dir():
+        return []
+    return sorted(d.name for d in base.iterdir()
+                  if d.is_dir() and not d.name.startswith("."))
+
+
+def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
+    """`<Unit>/<Feature>` 를 연다 — 2종 + Phase 골격.
+
+    🔴 Unit 은 «묻는다» — 없는 Unit 이면 만들지 않고 목록을 보이고 멈춘다.
+       Unit 은 제품 구성 단위라 판정이 크고, 판정은 사람의 몫이다(OCD §1).
+    🔴 진입점 `feature_task.md` 를 «반드시» 만든다 — 이것이 없으면
+       `gen_work_task_index` 가 그 Feature 를 조용히 건너뛴다(2026-08-29 실사고).
+    """
+    if "/" not in spec:
+        print("[seed] `<Unit>/<Feature>` 꼴로 준다.")
+        return 2
+    unit, feat = spec.split("/", 1)
+    units = units_of(root)
+    if unit not in units:
+        print(f"[seed] «{unit}» 은 이 project 의 Unit 이 아니다.")
+        print("  있는 Unit:", " · ".join(units) or "(없다)")
+        print("  🔴 Unit 을 새로 여는 것은 «판정» 이라 이 도구가 하지 않는다 — 체계 §2.")
+        return 2
+    d = docs_root(root) / "Implementation" / unit / feat
+    plan, task, ph = d / "feature_plan.md", d / "feature_task.md", d / "feature_task"
+    want = [(plan, "feature_plan"), (task, "feature_task")]
+    todo = [(f, t) for f, t in want if not f.exists() and t in tpl]
+    skel = ph / "phase_01_skeleton.md"
+    make_skel = not skel.exists() and "phase" in tpl
+    if not todo and not make_skel:
+        print("[seed] 심을 것이 없다 — 이미 다 있다(멱등).")
+        return 0
+    for f, t in todo:
+        print(f"  {'심을 것' if dry else '심는다'}  {f.relative_to(root)}  ({t})")
+    if make_skel:
+        print(f"  {'골격 예정' if dry else '골격'}  {skel.relative_to(root)}  (phase)")
+    if dry:
+        print("\n[seed] --dry-run 이라 아무것도 쓰지 않았다.")
+        return 0
+    ph.mkdir(parents=True, exist_ok=True)
+    for f, t in todo:
+        body = drop_meta_quotes(blank_header(dated(strip_examples(tpl[t]))))
+        # 🔴 예시 `implements` 를 심지 않는다 — 실재하지 않는 설계 항목이라
+        #    `검사 D11` 이 그 자리에서 운다. 값은 사람이 채운다(체계 §4.2.5).
+        body = re.sub(r"^implements:.*$" + NEWLINE + "?", "", body, count=1, flags=re.M)
+        f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
+    if make_skel:
+        skel.write_bytes(drop_meta_quotes(blank_header(
+            dated(as_skeleton(tpl["phase"], "phase")))).encode("utf-8"))
+    print(f"\n[seed] {unit}/{feat} 를 열었다 — 계획서·진척 진입점·Phase 골격.")
+    print("     🔴 계획서는 «골격일 수 없다» — 지금 내용을 채운다(체계 §3.8.3).")
+    print("     그 뒤 gen_work_task_index.py 로 Phase 색인을 만든다.")
+    return 0
+
+
 def docs_root(root: Path) -> Path:
     return root / "documents"
 
@@ -204,6 +305,8 @@ def main() -> int:
     ap.add_argument("--type", choices=sorted(TYPES), help="project 유형 — 사람이 고른다")
     ap.add_argument("--dry-run", action="store_true", help="심지 않고 계획만 보여 준다")
     ap.add_argument("--check", action="store_true", help="본보기가 전수 있는지만 본다")
+    ap.add_argument("--add-feature", metavar="UNIT/FEATURE",
+                    help="문서가 «있는» project 에 Feature 를 연다 — Unit 은 묻는다")
     args = ap.parse_args()
 
     tpl = templates_by_type()
@@ -222,6 +325,9 @@ def main() -> int:
     if not tpl:
         print(f"[seed] 본보기를 못 읽었다: {TEMPLATES}")
         return 2
+
+    if args.add_feature:
+        return add_feature(root, args.add_feature, tpl, args.dry_run)
 
     if not args.type:
         print("[seed] 유형을 «고르는 것은 사람» 이다 — 체계 §1.1 의 판별 순서가 판정이다.\n")

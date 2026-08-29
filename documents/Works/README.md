@@ -224,6 +224,7 @@ tag: t489237488650
 | `typed_manifest_changelog_split` | [`typed_manifest_design` 변경이력 분리](typed_manifest_changelog_split/walkthrough.md)<!--r343729339556--> | 2026-08-08 |
 | `undecided_form_hierarchy` | [「미정」을 적는 형태에 층을 준다](undecided_form_hierarchy/walkthrough.md)<!--r838723266148--> | 2026-08-23 |
 | `unit_module_split` | [`Unit`/`module` 축 분리](unit_module_split/walkthrough.md)<!--r336067693492--> | 2026-08-17 |
+| `unit_scaffold_and_derive` | [Unit 목록 거두기 · Feature 도구 · `Q-96` 마감](unit_scaffold_and_derive/walkthrough.md)<!--r566028601212--> | 2026-08-29 |
 | `unitless_numeral` | [`C2` 재료의 «단위 없는 수치»](unitless_numeral/walkthrough.md)<!--r871811471425--> | 2026-08-26 |
 | `unverifiable_task_record` | [«가릴 수 없다» 를 기록했다](unverifiable_task_record/walkthrough.md)<!--r974472341313--> | 2026-08-25 |
 | `update_manual` | [구현 계획서: manual.md 문서 내 코드 불일치 수정](update_manual/walkthrough.md)<!--r360176528247--> | 2026-08-25 |

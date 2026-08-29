@@ -48,11 +48,11 @@ source:
 
 | 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> | [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> §3 | 자산을 여러 CLI 로 **배포·적용** |
-| [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> | [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> | 규칙을 **지키게** 하는 검사·hook |
-| [skill_layer_design](skill_layer_design.md)<!--r455557823047--> | [skill_layer_design](skill_layer_design.md)<!--r455557823047--> | 되풀이 절차를 **skill 로** |
-| [documentation_system_design](documentation_system_design.md)<!--r808011663892--> | [documentation_system_design](documentation_system_design.md)<!--r808011663892--> §4 | 문서 **작성규칙** 자체 |
-| [tag_tool_design](tag_tool_design.md)<!--r400381723350--> | [tag_tool_design](tag_tool_design.md)<!--r400381723350--> | Tag 표기를 **읽고 맞추는** 도구 |
+| [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> | `Deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
+| [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> | `rule_monitoring/` | 규칙을 **지키게** 하는 검사·hook |
+| [skill_layer_design](skill_layer_design.md)<!--r455557823047--> | `Skills/` | 되풀이 절차를 **skill 로** |
+| [documentation_system_design](documentation_system_design.md)<!--r808011663892--> | `documentation_system/` §4 | 문서 **작성규칙** 자체 |
+| [tag_tool_design](tag_tool_design.md)<!--r400381723350--> | `tag_tool/` | Tag 표기를 **읽고 맞추는** 도구 |
 
 **둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
 

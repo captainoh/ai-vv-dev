@@ -109,6 +109,24 @@ def find_targets(root: Path, only: str | None = None) -> list[Path]:
             if any((d / pd).is_dir() and (d / ix).is_file() for pd, ix in PHASE_PAIRS)]
 
 
+def skipped_targets(root: Path) -> list[Path]:
+    """Phase 폴더는 있는데 «진입점» 이 없어 건너뛴 Feature — 침묵을 통과로 읽게 두지 않는다.
+
+    🔴 2026-08-29 실사고 — 새 Feature 를 열며 진입점을 빠뜨렸는데 이 도구가
+       «이미 최신» 이라고만 말했다. `검사 D2` 가 나중에 잡지만 빠진 것은 «시점» 이다
+       (SR-68 「건너뛴 검사는 왜를 밝힌다」와 같은 원칙).
+    """
+    base = root / DOCS / IMPL
+    if not base.is_dir():
+        return []
+    out = []
+    for pd, ix in PHASE_PAIRS:
+        for d in base.rglob(pd):
+            if d.is_dir() and not (d.parent / ix).is_file():
+                out.append(d.parent)
+    return sorted(set(out))
+
+
 FM_TAG = re.compile(r"^tag: (t\d{12,})$", re.M)
 
 
@@ -226,6 +244,9 @@ def main() -> int:
             print(f"[gen_work_task] 색인 갱신: {rel}")
     else:
         print(f"[gen_work_task] 이미 최신 (대상 {len(targets)}개)")
+    for d in skipped_targets(root):
+        print(f"[gen_work_task] 🔴 진입점이 없어 건너뛴다: {d.relative_to(root)} "
+              f"— 그 폴더에 진척 진입점을 만든다(검사 D2 와 같은 자리)")
     return 0
 
 

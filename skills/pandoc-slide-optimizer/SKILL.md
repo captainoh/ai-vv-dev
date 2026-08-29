@@ -7,6 +7,20 @@ version: 8.0.0
 
 # Pandoc Slide Optimizer (Version 8)
 
+## When to Use
+
+| Trigger | Where to start |
+|---|---|
+| A Pandoc deck has slides that overflow or run too short | **Quick Start** |
+| You need a `.pptx` from that deck as well | Quick Start — `--reference-doc` is optional |
+| A run produced the wrong grouping | **Arguments** — check `--slide-level` first |
+| Something failed to run at all | **Common Mistakes** — `uv run`, not `python` |
+
+**When not to call it** — the deck's line counts are already inside the range you want.
+This skill rewrites heading structure; it never edits the text itself.
+
+---
+
 ## Overview
 This skill restructures Pandoc Markdown slide decks so each slide's line count falls within a user-specified range. It groups adjacent slide headings (based on `--slide-level`), demotes them to subheadings, and generates a unified slide title while strictly preserving the original text content. Optionally it generates a `.pptx` via Pandoc and post-processes spacing with `python-pptx`.
 
@@ -41,3 +55,13 @@ uv run scripts/optimize_slides.py --input <my_deck.md> --output <my_deck_optimiz
 - **`python` 대신 `uv run` 사용**: 의존성/경로 해석을 위해 `uv run`으로 실행.
 - **min/max 역전**: `--min-lines` ≤ `--max-lines` 보장.
 - **절대경로 하드코딩**: 입출력 경로는 호출 시점 인자로만 전달(이식성).
+
+## Glossary
+
+| Term | Plain meaning |
+|---|---|
+| slide level | The heading depth Pandoc treats as a slide break (`--slide-level`) |
+| grouping | Merging adjacent short slides under one unified heading |
+| demotion | Pushing the merged headings one level down so they become subheadings |
+| reference doc | A `.pptx` whose styles the generated deck inherits |
+| line range | The `--min-lines` / `--max-lines` window each slide must fall inside |

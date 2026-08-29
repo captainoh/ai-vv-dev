@@ -55,6 +55,7 @@ tag: t662879854391
 | 169 | [새 «절 닻» 을 뽑는 길을 §1.7 에 적었다](feature_task/phase_169.md)<!--r974293470103--> | 🟢 |
 | 170 | [`doc-migrate` skill (2026-08-29)](feature_task/phase_170.md)<!--r828443067964--> | 🟢 |
 | 171 | [`doc-seed` 를 세우고 기존 skill 의 규격 적합을 쟀다 (2026-08-29)](feature_task/phase_171.md)<!--r177355832758--> | 🟢 |
+| 172 | [`doc-place`·`doc-verify` 에 「언제 부르나」를 넣었다 (2026-08-29)](feature_task/phase_172.md)<!--r662082184273--> | 🟢 |
 
 ## 관찰 기록
 

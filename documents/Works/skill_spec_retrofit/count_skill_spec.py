@@ -37,7 +37,17 @@ HEAD = 40          # 배너를 찾는 범위 — 머리글 바로 아래다
 # 🔴 «문구» 로 세면 거짓 음성이 난다 (2026-08-28 실측) — `wiki-compile` 은
 #    「설계 단일 출처(SoT)」로 적어 첫 판이 놓쳤다. 표기가 넷으로 갈려 있다.
 BANNER = re.compile(r"규칙 전문은|규칙의?\s*정본은|단일 출처|SoT")
-GLOSS = re.compile(r"용어\s*/?\s*단어?\s*요약표|용어 요약표")
+# 🔴 영어 스킬도 대상이다 (2026-08-29) — `pandoc-slide-optimizer` 는 `## Glossary` 로
+#    적는데 한글 문구만 세면 «없는 것» 이 된다. 규격이 요구하는 것은 «표가 있는가» 이지
+#    «한국어로 적었는가» 가 아니다.
+GLOSS = re.compile(r"용어\s*/?\s*단어?\s*요약표|용어 요약표|^#{1,6}\s*Glossary\b", re.M)
+
+# 🔴 본문의 「언제 부르나」 — `description` 이 아니라 «본문» 을 센다 (2026-08-29).
+#    규격(SDD §1.1)이 「본문이 갖출 것 셋」으로 적었고, 이 열이 없어 8/15 인 것을
+#    손으로 알았다. `description` 은 부르기 «전», 본문은 부른 «뒤» 에 읽힌다.
+#    🔴 절 제목만 본다 — 본문 산문이 그 낱말을 설명해도 세지 않는다.
+WHEN = re.compile(r"^#{1,6}\s*(?:[0-9.]+\s*)?"
+                  r"(?:언제 부르나|언제 쓰나|When to [Uu]se|When to [Cc]all)", re.M)
 VERSION = re.compile(r"^version:\s*(\S+)", re.M)
 OUTSIDE = re.compile(r"documents/documentation_system|Dev_Wiki|documents/Decisions")
 
@@ -69,6 +79,7 @@ def measure(root: Path, rev: str | None = None, only: str | None = None) -> list
             "name": name,
             "banner": bool(BANNER.search(head)),
             "gloss": bool(GLOSS.search(text)),
+            "when": bool(WHEN.search(text)),
             "version": m.group(1) if m else "—",
             "outside": bool(OUTSIDE.search(text)),
         })
@@ -83,17 +94,20 @@ def main() -> int:
     a = ap.parse_args()
     rows = measure(a.root.resolve(), a.rev, a.only)
 
-    print(f"{'스킬':<26}{'배너':<6}{'용어표':<7}{'밖 정본':<8}version")
+    print(f"{'스킬':<26}{'배너':<6}{'용어표':<7}{'언제':<6}{'밖 정본':<8}version")
     for r in rows:
         print(f"{r['name']:<26}{'O' if r['banner'] else '·':<6}"
-              f"{'O' if r['gloss'] else '·':<7}{'O' if r['outside'] else '·':<8}{r['version']}")
+              f"{'O' if r['gloss'] else '·':<7}{'O' if r['when'] else '·':<6}"
+              f"{'O' if r['outside'] else '·':<8}{r['version']}")
     n = len(rows)
     b = sum(r["banner"] for r in rows)
     g = sum(r["gloss"] for r in rows)
+    w = sum(r["when"] for r in rows)
     o = sum(r["outside"] for r in rows)
     v = sum(r["version"] == "0.1.0" for r in rows)
     print()
-    print(f"분모 {n}(전수) · 배너 {b} · 용어표 {g} · 밖 정본 {o} · version 0.1.0 {v}")
+    print(f"분모 {n}(전수) · 배너 {b} · 용어표 {g} · 언제 {w} · "
+          f"밖 정본 {o} · version 0.1.0 {v}")
     print("🔴 «영구 면제» 는 여기서 안 뺀다 — 판정이지 측정이 아니다(ADR-0010).")
     return 0
 

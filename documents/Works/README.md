@@ -168,6 +168,7 @@ tag: t489237488650
 | `skill_ref_hidden_key` | [열쇠를 숨은 번호로 뒤집는다](skill_ref_hidden_key/walkthrough.md)<!--r657352265007--> | 2026-08-18 |
 | `skill_section_sync` | [`SKILL.md` 의 참조 절 이름을 사전과 맞춘다](skill_section_sync/walkthrough.md)<!--r599550665349--> | 2026-08-18 |
 | `skill_spec_retrofit` | [skill 본문 규격 소급](skill_spec_retrofit/walkthrough.md)<!--r537623677388--> | 2026-08-28 |
+| `skill_when_to_call` | [「언제 부르나」 채우기](skill_when_to_call/walkthrough.md)<!--r755058214479--> | 2026-08-29 |
 | `skillization` | [문서 체계 절차의 skill 화](skillization/walkthrough.md)<!--r784388288558--> | 2026-07-29 |
 | `skills_axis_cleanup` | [`skills/` 축 경고 정리](skills_axis_cleanup/walkthrough.md)<!--r417737377135--> | 2026-08-14 |
 | `source_excludes_progress` | [진행 상태를 근거에서 뺀다](source_excludes_progress/walkthrough.md)<!--r318702495743--> | 2026-08-25 |

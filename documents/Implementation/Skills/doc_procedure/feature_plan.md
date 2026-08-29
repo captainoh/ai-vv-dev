@@ -99,6 +99,7 @@ skills/
 | 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md)<!--r477439109871--> |
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135--> |
 | 2026-08-29 | **`doc-seed` 신설** — 들이기 짝이 갖춰졌다 · §3 그림이 넷에서 열로 | [Phase 171](feature_task/phase_171.md)<!--r177355832758--> |
+| 2026-08-29 (2차) | **「언제 부르나」를 `doc-place`·`doc-verify` 에** — 규격 이행 | [Phase 172](feature_task/phase_172.md)<!--r662082184273--> |
 | 2026-08-14 | **걸치는 작업 지목** — `doc-place` 1-b · `doc-work` §1.2(체계 v8.43) | [Phase 3](feature_task/phase_03.md)<!--r464957836311--> |
 | 2026-08-14 | **예정 항목을 닫을 때 볼 것 둘** — 역방향 확인 · 트리거 발동 반영 | [Phase 4](feature_task/phase_04.md)<!--r416238182315--> |
 | 2026-08-14 | **`doc-work` §2.7 을 「근거 diff 를 먼저」로** — 「부분 신선」 | [Phase 5](feature_task/phase_05.md)<!--r514755208880--> |

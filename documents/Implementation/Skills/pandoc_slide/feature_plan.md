@@ -74,6 +74,11 @@ skills/pandoc-slide-optimizer/
 
 ## 변경이력
 
+- **2026-08-29** — **「언제 부르나」와 용어표를 넣었다**([Phase 2](feature_task/phase_02.md)<!--r713997099606-->).
+  **2026-08-28 의 「대상이 아니다」를 뒤집은 것이 아니다** — 저쪽은 «소급» 판정이었고
+  이번에는 [`skill_when_to_call`](../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> 이 **그 파일을 열었다**([체계 §5.4](../../../documentation_system/05_lifecycle.md)<!--r612884306329--> 「손댈 때 함께」).
+  영어 문서라 `## When to Use`·`## Glossary` 다 — 계측기가 그것을 못 읽어 함께 고쳤다.
+
 - **2026-08-28** — **본문 규격 소급의 «대상이 아니다»** 로 판정됐다(`Q-80` · 343차).
   설계 [`skill_layer_design`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 이
   SSOT 배너의 적용 대상을 **「정본이 밖에 있는 스킬」** 로 못 박았는데,

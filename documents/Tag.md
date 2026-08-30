@@ -144,6 +144,7 @@ tag: t299259570106
 | DD-RM-19 | `847302615594` |  |  | [10_tag_integrity.md](SDD/rule_monitoring/10_tag_integrity.md) | 13.2 판정 아홉 — 무엇을 재나 — 이행 (DD-RM-1… | 1 |
 | DD-RM-20 | `882477268766` |  |  | [05_thresholds.md](SDD/rule_monitoring/05_thresholds.md) | 5.3 실효 설정을 «자리·출처» 와 함께 찍는다 — 이행 … | 3 |
 | DD-RM-21 | `933993586605` |  |  | [02_overview.md](SDD/rule_monitoring/02_overview.md) | 2.5 회귀 시험은 «코드가 바뀐 때만» 묶음에 든다 — 이… | 2 |
+| DD-RM-22 | `768867648912` |  |  | [03c_hook_code.md](SDD/rule_monitoring/03c_hook_code.md) | 3.11 hook `H10` — 닫힌 시점에 «등재가 따라왔… | 1 |
 | DD-TM-01 | `504749541962` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 11 |
 | DD-TM-02 | `924630875732` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 9 |
 | DD-TM-03 | `471504244070` |  | 수동 | [typed_manifest_design.md](SDD/typed_manifest_design.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 5 |
@@ -267,7 +268,7 @@ tag: t299259570106
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 11 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 74 |
 | SR-31 | `987475076542` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 83 |
-| SR-32 | `561898453301` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 100 |
+| SR-32 | `561898453301` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 101 |
 | SR-33 | `875951831942` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 80 |
 | SR-34 | `548586679669` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 104 |
 | SR-36 | `819939602229` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 67 |
@@ -275,12 +276,13 @@ tag: t299259570106
 | SR-38 | `901241810152` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 37 |
 | SR-39 | `152053730242` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 56 |
 | SR-40 | `260158705239` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 50 |
-| SR-41 | `659844952337` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 48 |
+| SR-41 | `659844952337` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 51 |
 | SR-42 | `398065835275` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 36 |
 | SR-43 | `150995637068` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
 | SR-44 | `587004512699` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
 | SR-45 | `779814695026` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
 | SR-46 | `278053714655` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 6 |
+| SR-47 | `978710856005` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 5 |
 | SR-50 | `685513327852` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 30 |
 | SR-51 | `596892647678` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 9 |
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 38 |
@@ -311,7 +313,7 @@ tag: t299259570106
 | SyRS §4 미작성 | `467753448781` |  |  | [SyRS.md](SyRS/SyRS.md) | 4. 미작성 — 다음에 채울 것 | 1 |
 | Tag | `185390181258` |  |  | [Tag.md](documentation_system/Tag.md) | (파일) | 1 |
 | Tag | `299259570106` |  |  | [Tag.md](Tag.md) | (파일) | 3 |
-| Traceability | `180225282494` |  |  | [Traceability.md](Traceability.md) | (파일) | 8 |
+| Traceability | `180225282494` |  |  | [Traceability.md](Traceability.md) | (파일) | 9 |
 | WP-12 | `778184272634` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 31 |
 | WP-13 | `152247525682` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 10 |
@@ -342,7 +344,7 @@ tag: t299259570106
 | WP-3.8 | `748051812498` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 44 |
-| WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 70 |
+| WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 71 |
 | WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 3 |
 | Works색인 | `837563644203` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 3 |
 | absence_declaration_census | `611926000753` |  |  | [absence_declaration_census.md](Analysis/absence_declaration_census.md) | (파일) | 2 |
@@ -1182,222 +1184,222 @@ tag: t299259570106
 | unit_layer_necessity | `672624951866` |  |  | [unit_layer_necessity.md](Analysis/unit_layer_necessity.md) | (파일) | 6 |
 | verify | `285635143294` |  |  | [verify.md](Guide/verify.md) | (파일) | 22 |
 | w9_cross_repo_snapshot_2026-08-15 | `622640373498` |  |  | [w9_cross_repo_snapshot_2026-08-15.md](Analysis/w9_cross_repo_snapshot_2026-08-15.md) | (파일) | 1 |
-| walkthrough | `100617509726` |  |  | [walkthrough.md](Works/phase_status_backlog/walkthrough.md) | (파일) | 5 |
-| walkthrough | `102346105670` |  |  | [walkthrough.md](Works/skill_md_anchor_exclusion/walkthrough.md) | (파일) | 4 |
-| walkthrough | `118128910821` |  |  | [walkthrough.md](Works/doc_system_design_layer/walkthrough.md) | (파일) | 5 |
-| walkthrough | `120315222175` |  |  | [walkthrough.md](Works/doc_system_rationale_extract/walkthrough.md) | (파일) | 4 |
-| walkthrough | `122453160231` |  |  | [walkthrough.md](Works/document_set_fixation/walkthrough.md) | (파일) | 3 |
-| walkthrough | `122590050458` |  |  | [walkthrough.md](Works/chain_ownership_rule/walkthrough.md) | (파일) | 4 |
-| walkthrough | `136670355312` |  |  | [walkthrough.md](Works/v865_consistency_sweep/walkthrough.md) | (파일) | 3 |
-| walkthrough | `150137953638` |  |  | [walkthrough.md](Works/memory_rename/walkthrough.md) | (파일) | 1 |
-| walkthrough | `153801566663` |  |  | [walkthrough.md](Works/section_count_check/walkthrough.md) | (파일) | 6 |
-| walkthrough | `161806919866` |  |  | [walkthrough.md](Works/surface_label_truth/walkthrough.md) | (파일) | 5 |
-| walkthrough | `163712675239` |  |  | [walkthrough.md](Works/skill_layer_fill/walkthrough.md) | (파일) | 3 |
-| walkthrough | `167491509705` |  |  | [walkthrough.md](Works/partial_freshness/walkthrough.md) | (파일) | 4 |
-| walkthrough | `168336112724` |  |  | [walkthrough.md](Works/completed_per_entry/walkthrough.md) | (파일) | 4 |
-| walkthrough | `172848867245` |  |  | [walkthrough.md](Works/running_section_scope/walkthrough.md) | (파일) | 5 |
-| walkthrough | `185468830616` |  |  | [walkthrough.md](Works/rename_by_document_kind/walkthrough.md) | (파일) | 6 |
-| walkthrough | `197468450822` |  |  | [walkthrough.md](Works/append_region_exemption/walkthrough.md) | (파일) | 4 |
-| walkthrough | `197991601473` |  |  | [walkthrough.md](Works/queue_purpose_column/walkthrough.md) | (파일) | 7 |
-| walkthrough | `202392253499` |  |  | [walkthrough.md](Works/concurrent_session_policy/walkthrough.md) | (파일) | 6 |
-| walkthrough | `204075159414` |  |  | [walkthrough.md](Works/marker_rollout/walkthrough.md) | (파일) | 8 |
-| walkthrough | `204320549825` |  |  | [walkthrough.md](Works/alias_target_mismatch/walkthrough.md) | (파일) | 8 |
-| walkthrough | `207916803877` |  |  | [walkthrough.md](Works/frontmatter_file_anchor/walkthrough.md) | (파일) | 7 |
-| walkthrough | `209493717639` |  |  | [walkthrough.md](Works/sdd_form_checks/walkthrough.md) | (파일) | 7 |
-| walkthrough | `209713855481` |  |  | [walkthrough.md](Works/tag_notation_by_position/walkthrough.md) | (파일) | 10 |
-| walkthrough | `216413810685` |  |  | [walkthrough.md](Works/type_moc_template/walkthrough.md) | (파일) | 5 |
-| walkthrough | `223464525668` |  |  | [walkthrough.md](Works/candidate_volume_ruler/walkthrough.md) | (파일) | 6 |
-| walkthrough | `227965190663` |  |  | [walkthrough.md](Works/surface_c2_target/walkthrough.md) | (파일) | 7 |
-| walkthrough | `229010749532` |  |  | [walkthrough.md](Works/regression_test_requirement/walkthrough.md) | (파일) | 6 |
-| walkthrough | `233464868342` |  |  | [walkthrough.md](Works/id_width_to_project/walkthrough.md) | (파일) | 6 |
-| walkthrough | `235324246224` |  |  | [walkthrough.md](Works/chain_header_checks/walkthrough.md) | (파일) | 6 |
-| walkthrough | `243325201963` |  |  | [walkthrough.md](Works/syrs_changelog_split/walkthrough.md) | (파일) | 3 |
-| walkthrough | `243457135410` |  |  | [walkthrough.md](Works/index_doc_type/walkthrough.md) | (파일) | 3 |
-| walkthrough | `243475014676` |  |  | [walkthrough.md](Works/doc_symbol_liveness/walkthrough.md) | (파일) | 7 |
-| walkthrough | `245522556625` |  |  | [walkthrough.md](Works/doc_system_relocate/walkthrough.md) | (파일) | 9 |
-| walkthrough | `246601834884` |  |  | [walkthrough.md](Works/work_task_foldering/walkthrough.md) | (파일) | 5 |
-| walkthrough | `248890724964` |  |  | [walkthrough.md](Works/feature_plan_drift/walkthrough.md) | (파일) | 5 |
-| walkthrough | `249458649260` |  |  | [walkthrough.md](Works/closed_queue_row_widened/walkthrough.md) | (파일) | 5 |
-| walkthrough | `250938428894` |  |  | [walkthrough.md](Works/sdd_alternatives_placement/walkthrough.md) | (파일) | 3 |
-| walkthrough | `255055930312` |  |  | [walkthrough.md](Works/guide_system_internals/walkthrough.md) | (파일) | 5 |
-| walkthrough | `261522482137` |  |  | [walkthrough.md](Works/rule_monitoring_plan_narrowing/walkthrough.md) | (파일) | 3 |
-| walkthrough | `265828392349` |  |  | [walkthrough.md](Works/tag_dictionary_scope/walkthrough.md) | (파일) | 4 |
-| walkthrough | `267757369284` |  |  | [walkthrough.md](Works/scoring_sheet_rebase/walkthrough.md) | (파일) | 5 |
-| walkthrough | `271657090754` |  |  | [walkthrough.md](Works/header_row_check/walkthrough.md) | (파일) | 5 |
-| walkthrough | `275576580731` |  |  | [walkthrough.md](Works/generators_multi_root/walkthrough.md) | (파일) | 4 |
-| walkthrough | `281799777411` |  |  | [walkthrough.md](Works/escape_damage_repair/walkthrough.md) | (파일) | 4 |
-| walkthrough | `286384347641` |  |  | [walkthrough.md](Works/changelog_placement/walkthrough.md) | (파일) | 1 |
-| walkthrough | `287741090741` |  |  | [walkthrough.md](Works/queue_ref_volatility/walkthrough.md) | (파일) | 4 |
-| walkthrough | `289662971448` |  |  | [walkthrough.md](Works/check_code_layer_map/walkthrough.md) | (파일) | 7 |
-| walkthrough | `296950231815` |  |  | [walkthrough.md](Works/ocd_scope_and_mapping/walkthrough.md) | (파일) | 4 |
-| walkthrough | `296968019780` |  |  | [walkthrough.md](Works/test_feature_axis/walkthrough.md) | (파일) | 6 |
-| walkthrough | `310884667675` |  |  | [walkthrough.md](Works/chain_docs_no_queue_pointers/walkthrough.md) | (파일) | 7 |
-| walkthrough | `318702495743` |  |  | [walkthrough.md](Works/source_excludes_progress/walkthrough.md) | (파일) | 6 |
-| walkthrough | `319937351744` |  |  | [walkthrough.md](Works/alias_uniqueness_retraction/walkthrough.md) | (파일) | 5 |
-| walkthrough | `323216576290` |  |  | [walkthrough.md](Works/ocd_introduction/walkthrough.md) | (파일) | 5 |
-| walkthrough | `325958388662` |  |  | [walkthrough.md](Works/markdownlint_table_style/walkthrough.md) | (파일) | 5 |
-| walkthrough | `330144527608` |  |  | [walkthrough.md](Works/record_table_column/walkthrough.md) | (파일) | 3 |
-| walkthrough | `332896180787` |  |  | [walkthrough.md](Works/syrs_rationale_extract/walkthrough.md) | (파일) | 6 |
-| walkthrough | `333222761867` |  |  | [walkthrough.md](Works/design_range_staleness/walkthrough.md) | (파일) | 3 |
-| walkthrough | `336067693492` |  |  | [walkthrough.md](Works/unit_module_split/walkthrough.md) | (파일) | 4 |
-| walkthrough | `343729339556` |  |  | [walkthrough.md](Works/typed_manifest_changelog_split/walkthrough.md) | (파일) | 4 |
-| walkthrough | `357143241819` |  |  | [walkthrough.md](Works/doc_code_consistency_sweep/walkthrough.md) | (파일) | 2 |
-| walkthrough | `360176528247` |  |  | [walkthrough.md](Works/update_manual/walkthrough.md) | (파일) | 1 |
-| walkthrough | `363056982653` |  |  | [walkthrough.md](Works/anchor_lookup_timing/walkthrough.md) | (파일) | 4 |
-| walkthrough | `367906119264` |  |  | [walkthrough.md](Works/section3_followup/walkthrough.md) | (파일) | 4 |
-| walkthrough | `374128058558` |  |  | [walkthrough.md](Works/chain_consistency_check/walkthrough.md) | (파일) | 5 |
-| walkthrough | `385479704874` |  |  | [walkthrough.md](Works/section3_renumber/walkthrough.md) | (파일) | 4 |
-| walkthrough | `387913667750` |  |  | [walkthrough.md](Works/bulk_attach_damage/walkthrough.md) | (파일) | 2 |
-| walkthrough | `389186599788` |  |  | [walkthrough.md](Works/register_antigravity_skill/walkthrough.md) | (파일) | 2 |
-| walkthrough | `394964442348` |  |  | [walkthrough.md](Works/queue_block_cell_form/walkthrough.md) | (파일) | 5 |
-| walkthrough | `400362294122` |  |  | [walkthrough.md](Works/chain_one_step_up/walkthrough.md) | (파일) | 8 |
-| walkthrough | `400439845726` |  |  | [walkthrough.md](Works/family_table_copies/walkthrough.md) | (파일) | 7 |
-| walkthrough | `401879944824` |  |  | [walkthrough.md](Works/cross_cutting_work_spec/walkthrough.md) | (파일) | 4 |
-| walkthrough | `405146184889` |  |  | [walkthrough.md](Works/anchor_check/walkthrough.md) | (파일) | 7 |
-| walkthrough | `406501425319` |  |  | [walkthrough.md](Works/tag_link_residue/walkthrough.md) | (파일) | 7 |
-| walkthrough | `408270040566` |  |  | [walkthrough.md](Works/alias_length_cap/walkthrough.md) | (파일) | 6 |
-| walkthrough | `409229800197` |  |  | [walkthrough.md](Works/table_pipe_repeat/walkthrough.md) | (파일) | 2 |
-| walkthrough | `411634284274` |  |  | [walkthrough.md](Works/terminology_notation/walkthrough.md) | (파일) | 1 |
-| walkthrough | `417737377135` |  |  | [walkthrough.md](Works/skills_axis_cleanup/walkthrough.md) | (파일) | 8 |
-| walkthrough | `418238854699` |  |  | [walkthrough.md](Works/completed_split_checks/walkthrough.md) | (파일) | 3 |
-| walkthrough | `419113190217` |  |  | [walkthrough.md](Works/glossary_trigger_promotion/walkthrough.md) | (파일) | 4 |
-| walkthrough | `420065699229` |  |  | [walkthrough.md](Works/placement_criterion/walkthrough.md) | (파일) | 1 |
-| walkthrough | `422745128954` |  |  | [walkthrough.md](Works/surface_log_judged_doc/walkthrough.md) | (파일) | 5 |
-| walkthrough | `423062868562` |  |  | [walkthrough.md](Works/guide_extraction/walkthrough.md) | (파일) | 2 |
-| walkthrough | `439103977117` |  |  | [walkthrough.md](Works/crlf_write_fix/walkthrough.md) | (파일) | 7 |
-| walkthrough | `440571186883` |  |  | [walkthrough.md](Works/sdd_changelog_backfill/walkthrough.md) | (파일) | 7 |
-| walkthrough | `442595072704` |  |  | [walkthrough.md](Works/surface_settled_sections/walkthrough.md) | (파일) | 5 |
-| walkthrough | `443198703741` |  |  | [walkthrough.md](Works/mint_in_procedure/walkthrough.md) | (파일) | 5 |
-| walkthrough | `444697190269` |  |  | [walkthrough.md](Works/baseline_file_scope/walkthrough.md) | (파일) | 5 |
-| walkthrough | `447445888979` |  |  | [walkthrough.md](Works/helper_layer/walkthrough.md) | (파일) | 9 |
-| walkthrough | `449968637329` |  |  | [walkthrough.md](Works/chain_timepoint_writing/walkthrough.md) | (파일) | 6 |
-| walkthrough | `452982030767` |  |  | [walkthrough.md](Works/queue_reference_integrity/walkthrough.md) | (파일) | 4 |
-| walkthrough | `460399746412` |  |  | [walkthrough.md](Works/rules_first_and_ref_sync/walkthrough.md) | (파일) | 4 |
-| walkthrough | `469759654017` |  |  | [walkthrough.md](Works/works_index/walkthrough.md) | (파일) | 9 |
-| walkthrough | `474081073646` |  |  | [walkthrough.md](Works/project_task_queue_hygiene/walkthrough.md) | (파일) | 5 |
-| walkthrough | `474697031886` |  |  | [walkthrough.md](Works/profile_layer_upstream/walkthrough.md) | (파일) | 1 |
-| walkthrough | `476011999261` |  |  | [walkthrough.md](Works/task_item_length_metric/walkthrough.md) | (파일) | 4 |
-| walkthrough | `477808439177` |  |  | [walkthrough.md](Works/reform_scope_reversal/walkthrough.md) | (파일) | 6 |
-| walkthrough | `481132755478` |  |  | [walkthrough.md](Works/tag_directive_layer/walkthrough.md) | (파일) | 4 |
-| walkthrough | `488171502475` |  |  | [walkthrough.md](Works/tag_design_code_sync/walkthrough.md) | (파일) | 4 |
-| walkthrough | `494013555461` |  |  | [walkthrough.md](Works/skeleton_result_pointer/walkthrough.md) | (파일) | 4 |
-| walkthrough | `495649912224` |  |  | [walkthrough.md](Works/doc_system_migration/walkthrough.md) | (파일) | 1 |
-| walkthrough | `496938274283` |  |  | [walkthrough.md](Works/tracking_id_anchors/walkthrough.md) | (파일) | 4 |
-| walkthrough | `497064714410` |  |  | [walkthrough.md](Works/chain_gap_check/walkthrough.md) | (파일) | 6 |
-| walkthrough | `506748511373` |  |  | [walkthrough.md](Works/stop_repo_regressions/walkthrough.md) | (파일) | 7 |
-| walkthrough | `508640090059` |  |  | [walkthrough.md](Works/surface_section_grain/walkthrough.md) | (파일) | 5 |
-| walkthrough | `510057130570` |  |  | [walkthrough.md](Works/deploy_anchor_demotion/walkthrough.md) | (파일) | 3 |
-| walkthrough | `510868410407` |  |  | [walkthrough.md](Works/design_item_ids/walkthrough.md) | (파일) | 4 |
-| walkthrough | `526027968301` |  |  | [walkthrough.md](Works/deploy_chain/walkthrough.md) | (파일) | 4 |
-| walkthrough | `537623677388` |  |  | [walkthrough.md](Works/skill_spec_retrofit/walkthrough.md) | (파일) | 8 |
-| walkthrough | `539641987866` |  |  | [walkthrough.md](Works/surface_repeat_verdict/walkthrough.md) | (파일) | 5 |
-| walkthrough | `543739508493` |  |  | [walkthrough.md](Works/rule_monitoring_unit_dissolution/walkthrough.md) | (파일) | 5 |
-| walkthrough | `546581847511` |  |  | [walkthrough.md](Works/queue_purpose_review/walkthrough.md) | (파일) | 4 |
-| walkthrough | `548337913971` |  |  | [walkthrough.md](Works/works_placement_audit/walkthrough.md) | (파일) | 5 |
-| walkthrough | `554187979791` |  |  | [walkthrough.md](Works/surface_evidence_gap/walkthrough.md) | (파일) | 5 |
-| walkthrough | `554423333453` |  |  | [walkthrough.md](Works/sdd_decomposition/walkthrough.md) | (파일) | 4 |
-| walkthrough | `562391860545` |  |  | [walkthrough.md](Works/closing_enforcement/walkthrough.md) | (파일) | 3 |
-| walkthrough | `566028601212` |  |  | [walkthrough.md](Works/unit_scaffold_and_derive/walkthrough.md) | (파일) | 7 |
-| walkthrough | `568284025858` |  |  | [walkthrough.md](Works/stale_cleanup/walkthrough.md) | (파일) | 9 |
-| walkthrough | `569333214792` |  |  | [walkthrough.md](Works/declaration_still_true/walkthrough.md) | (파일) | 4 |
-| walkthrough | `576540220932` |  |  | [walkthrough.md](Works/plain_section_key_widening/walkthrough.md) | (파일) | 5 |
-| walkthrough | `582142031823` |  |  | [walkthrough.md](Works/doc_system_requirement/walkthrough.md) | (파일) | 5 |
-| walkthrough | `582659611838` |  |  | [walkthrough.md](Works/header_row_impl_family/walkthrough.md) | (파일) | 7 |
-| walkthrough | `593827407642` |  |  | [walkthrough.md](Works/test_runner_of_record/walkthrough.md) | (파일) | 5 |
-| walkthrough | `599550665349` |  |  | [walkthrough.md](Works/skill_section_sync/walkthrough.md) | (파일) | 4 |
-| walkthrough | `600334636394` |  |  | [walkthrough.md](Works/type_attachment/walkthrough.md) | (파일) | 5 |
-| walkthrough | `605033121064` |  |  | [walkthrough.md](Works/tag_check_axis/walkthrough.md) | (파일) | 5 |
-| walkthrough | `610697760920` |  |  | [walkthrough.md](Works/mapping_table_parse/walkthrough.md) | (파일) | 5 |
-| walkthrough | `612103750557` |  |  | [walkthrough.md](Works/project_task_changelog_split/walkthrough.md) | (파일) | 5 |
-| walkthrough | `628951341828` |  |  | [walkthrough.md](Works/staleness_dedup/walkthrough.md) | (파일) | 7 |
-| walkthrough | `631229681187` |  |  | [walkthrough.md](Works/circled_numeral_cleanup/walkthrough.md) | (파일) | 7 |
-| walkthrough | `636409573526` |  |  | [walkthrough.md](Works/answer_log_and_req_tests/walkthrough.md) | (파일) | 5 |
-| walkthrough | `637689442589` |  |  | [walkthrough.md](Works/sdd_design_principles/walkthrough.md) | (파일) | 7 |
-| walkthrough | `643500208612` |  |  | [walkthrough.md](Works/stale_banner_scope/walkthrough.md) | (파일) | 1 |
-| walkthrough | `656291868269` |  |  | [walkthrough.md](Works/eol_requirement/walkthrough.md) | (파일) | 4 |
-| walkthrough | `657352265007` |  |  | [walkthrough.md](Works/skill_ref_hidden_key/walkthrough.md) | (파일) | 4 |
-| walkthrough | `665588908215` |  |  | [walkthrough.md](Works/surface_reproducibility/walkthrough.md) | (파일) | 6 |
-| walkthrough | `667456877834` |  |  | [walkthrough.md](Works/scoring_positive_item/walkthrough.md) | (파일) | 4 |
-| walkthrough | `673028082474` |  |  | [walkthrough.md](Works/fence_mask_unification/walkthrough.md) | (파일) | 10 |
-| walkthrough | `679562722097` |  |  | [walkthrough.md](Works/design_entry_perishables/walkthrough.md) | (파일) | 4 |
-| walkthrough | `679945860448` |  |  | [walkthrough.md](Works/rule_monitoring_feature_split/walkthrough.md) | (파일) | 12 |
-| walkthrough | `681099321047` |  |  | [walkthrough.md](Works/doc_ref_hidden_key/walkthrough.md) | (파일) | 4 |
-| walkthrough | `682681900397` |  |  | [walkthrough.md](Works/tag_identifiers/walkthrough.md) | (파일) | 7 |
-| walkthrough | `685295749754` |  |  | [walkthrough.md](Works/surface_fold_display/walkthrough.md) | (파일) | 5 |
-| walkthrough | `685740255341` |  |  | [walkthrough.md](Works/question_check_overlap/walkthrough.md) | (파일) | 5 |
-| walkthrough | `688802114715` |  |  | [walkthrough.md](Works/ocd_answer_readability/walkthrough.md) | (파일) | 6 |
-| walkthrough | `691303279120` |  |  | [walkthrough.md](Works/generated_index_exemption/walkthrough.md) | (파일) | 4 |
-| walkthrough | `692524747765` |  |  | [walkthrough.md](Works/e3_outside_root_note/walkthrough.md) | (파일) | 6 |
-| walkthrough | `696565473600` |  |  | [walkthrough.md](Works/chain_surface_check/walkthrough.md) | (파일) | 4 |
-| walkthrough | `697885119610` |  |  | [walkthrough.md](Works/changelog_generator_generalize/walkthrough.md) | (파일) | 3 |
-| walkthrough | `712809825131` |  |  | [walkthrough.md](Works/tag_path_rule/walkthrough.md) | (파일) | 6 |
-| walkthrough | `720299963524` |  |  | [walkthrough.md](Works/workspace_profile_portability/walkthrough.md) | (파일) | 7 |
-| walkthrough | `721207181676` |  |  | [walkthrough.md](Works/handoff_rule_gaps/walkthrough.md) | (파일) | 5 |
-| walkthrough | `723841559817` |  |  | [walkthrough.md](Works/tag_skip_marking/walkthrough.md) | (파일) | 4 |
-| walkthrough | `732999639198` |  |  | [walkthrough.md](Works/tag_nest_prevention/walkthrough.md) | (파일) | 6 |
-| walkthrough | `734612373657` |  |  | [walkthrough.md](Works/traceability_sheet/walkthrough.md) | (파일) | 4 |
-| walkthrough | `736974105020` |  |  | [walkthrough.md](Works/record_row_key/walkthrough.md) | (파일) | 5 |
-| walkthrough | `742006396062` |  |  | [walkthrough.md](Works/ocd_and_id_scheme/walkthrough.md) | (파일) | 7 |
-| walkthrough | `747206122070` |  |  | [walkthrough.md](Works/chain_document_grammar/walkthrough.md) | (파일) | 5 |
-| walkthrough | `748247549116` |  |  | [walkthrough.md](Works/walkthrough_status_unify/walkthrough.md) | (파일) | 3 |
-| walkthrough | `751456658772` |  |  | [walkthrough.md](Works/toolform_chain_top/walkthrough.md) | (파일) | 4 |
-| walkthrough | `752262232259` |  |  | [walkthrough.md](Works/version_entry_check/walkthrough.md) | (파일) | 5 |
-| walkthrough | `755058214479` |  |  | [walkthrough.md](Works/skill_when_to_call/walkthrough.md) | (파일) | 4 |
-| walkthrough | `769471935945` |  |  | [walkthrough.md](Works/tag_alias_bulk/walkthrough.md) | (파일) | 4 |
-| walkthrough | `772884892354` |  |  | [walkthrough.md](Works/chain_skills_alignment/walkthrough.md) | (파일) | 6 |
-| walkthrough | `775007572991` |  |  | [walkthrough.md](Works/project_task_split/walkthrough.md) | (파일) | 6 |
-| walkthrough | `775299488357` |  |  | [walkthrough.md](Works/adr_section_marker/walkthrough.md) | (파일) | 3 |
-| walkthrough | `777515044092` |  |  | [walkthrough.md](Works/ocd_chain_checks/walkthrough.md) | (파일) | 10 |
-| walkthrough | `784065687805` |  |  | [walkthrough.md](Works/completed_entry_checks/walkthrough.md) | (파일) | 4 |
-| walkthrough | `784388288558` |  |  | [walkthrough.md](Works/skillization/walkthrough.md) | (파일) | 3 |
-| walkthrough | `791524608395` |  |  | [walkthrough.md](Works/marker_notation/walkthrough.md) | (파일) | 9 |
-| walkthrough | `794085478180` |  |  | [walkthrough.md](Works/chain_skill_for_implementation/walkthrough.md) | (파일) | 6 |
-| walkthrough | `794248830586` |  |  | [walkthrough.md](Works/walkthrough_type_integrity/walkthrough.md) | (파일) | 5 |
-| walkthrough | `796292089324` |  |  | [walkthrough.md](Works/check_code_registry_source/walkthrough.md) | (파일) | 5 |
-| walkthrough | `801604968102` |  |  | [walkthrough.md](Works/toolchain_portability/walkthrough.md) | (파일) | 4 |
-| walkthrough | `802693320816` |  |  | [walkthrough.md](Works/spec_lag_in_code/walkthrough.md) | (파일) | 5 |
-| walkthrough | `804981219022` |  |  | [walkthrough.md](Works/adr_closed_queue_row/walkthrough.md) | (파일) | 5 |
-| walkthrough | `808572276769` |  |  | [walkthrough.md](Works/doc_eol_check/walkthrough.md) | (파일) | 4 |
-| walkthrough | `813158083777` |  |  | [walkthrough.md](Works/doc_consistency_audit/walkthrough.md) | (파일) | 1 |
-| walkthrough | `815210540462` |  |  | [walkthrough.md](Works/format_section_split/walkthrough.md) | (파일) | 4 |
-| walkthrough | `819789941618` |  |  | [walkthrough.md](Works/tag_regex_path_blind/walkthrough.md) | (파일) | 4 |
-| walkthrough | `823104847679` |  |  | [walkthrough.md](Works/surface_finding_log/walkthrough.md) | (파일) | 5 |
-| walkthrough | `838723266148` |  |  | [walkthrough.md](Works/undecided_form_hierarchy/walkthrough.md) | (파일) | 4 |
-| walkthrough | `850280749239` |  |  | [walkthrough.md](Works/mcp_integration/walkthrough.md) | (파일) | 1 |
-| walkthrough | `851344896750` |  |  | [walkthrough.md](Works/running_section_link_target/walkthrough.md) | (파일) | 7 |
-| walkthrough | `851715434699` |  |  | [walkthrough.md](Works/ocd_scenario_form/walkthrough.md) | (파일) | 4 |
-| walkthrough | `855942440399` |  |  | [walkthrough.md](Works/measured_requirement_declared/walkthrough.md) | (파일) | 4 |
-| walkthrough | `858737721052` |  |  | [walkthrough.md](Works/traceability_declaration/walkthrough.md) | (파일) | 6 |
-| walkthrough | `867568268881` |  |  | [walkthrough.md](Works/source_ref_guard/walkthrough.md) | (파일) | 9 |
-| walkthrough | `871194615260` |  |  | [walkthrough.md](Works/requirement_origin_placement/walkthrough.md) | (파일) | 5 |
-| walkthrough | `871636256653` |  |  | [walkthrough.md](Works/traceability_judgement/walkthrough.md) | (파일) | 4 |
-| walkthrough | `871811471425` |  |  | [walkthrough.md](Works/unitless_numeral/walkthrough.md) | (파일) | 5 |
-| walkthrough | `873044251447` |  |  | [walkthrough.md](Works/doc_system_split/walkthrough.md) | (파일) | 5 |
-| walkthrough | `882629775530` |  |  | [walkthrough.md](Works/prefix_ref_retirement/walkthrough.md) | (파일) | 4 |
-| walkthrough | `889325300038` |  |  | [walkthrough.md](Works/queue_plain_ref/walkthrough.md) | (파일) | 3 |
-| walkthrough | `895949552665` |  |  | [walkthrough.md](Works/queue_tag_anchor/walkthrough.md) | (파일) | 6 |
-| walkthrough | `899041879730` |  |  | [walkthrough.md](Works/tag_id_index/walkthrough.md) | (파일) | 5 |
-| walkthrough | `903452242635` |  |  | [walkthrough.md](Works/foldered_doc_spec_relocate/walkthrough.md) | (파일) | 3 |
-| walkthrough | `906416054643` |  |  | [walkthrough.md](Works/tag_alias_model/walkthrough.md) | (파일) | 3 |
-| walkthrough | `907330261368` |  |  | [walkthrough.md](Works/alias_section_number_loss/walkthrough.md) | (파일) | 3 |
-| walkthrough | `921902869894` |  |  | [walkthrough.md](Works/check_desc_from_code/walkthrough.md) | (파일) | 7 |
-| walkthrough | `926061867421` |  |  | [walkthrough.md](Works/type_status_enforcement/walkthrough.md) | (파일) | 3 |
-| walkthrough | `931493436298` |  |  | [walkthrough.md](Works/surface_material_gaps/walkthrough.md) | (파일) | 5 |
-| walkthrough | `934405676416` |  |  | [walkthrough.md](Works/completed_section_rollover/walkthrough.md) | (파일) | 3 |
-| walkthrough | `934678701839` |  |  | [walkthrough.md](Works/foldered_doc_spec/walkthrough.md) | (파일) | 6 |
-| walkthrough | `935111442651` |  |  | [walkthrough.md](Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 3 |
-| walkthrough | `946002229522` |  |  | [walkthrough.md](Works/work_closure_checks/walkthrough.md) | (파일) | 0 |
-| walkthrough | `950149107789` |  |  | [walkthrough.md](Works/declaration_kind_split/walkthrough.md) | (파일) | 4 |
-| walkthrough | `958340960889` |  |  | [walkthrough.md](Works/summary_rows_stale/walkthrough.md) | (파일) | 4 |
-| walkthrough | `958695121968` |  |  | [walkthrough.md](Works/rule_monitoring_introduction/walkthrough.md) | (파일) | 50 |
-| walkthrough | `966431350912` |  |  | [walkthrough.md](Works/design_item_visibility/walkthrough.md) | (파일) | 3 |
-| walkthrough | `970917516123` |  |  | [walkthrough.md](Works/status_impl_retire/walkthrough.md) | (파일) | 4 |
-| walkthrough | `974472341313` |  |  | [walkthrough.md](Works/unverifiable_task_record/walkthrough.md) | (파일) | 5 |
-| walkthrough | `974648776067` |  |  | [walkthrough.md](Works/gen_tags_multi_root/walkthrough.md) | (파일) | 5 |
-| walkthrough | `988797882420` |  |  | [walkthrough.md](Works/doc_system_refactor/walkthrough.md) | (파일) | 3 |
-| walkthrough | `995146790173` |  |  | [walkthrough.md](Works/pilot_agent_verification/walkthrough.md) | (파일) | 5 |
-| walkthrough | `996240543481` |  |  | [walkthrough.md](Works/surface_measure_material/walkthrough.md) | (파일) | 5 |
-| walkthrough | `996738934672` |  |  | [walkthrough.md](Works/sdd_rule_monitoring_split/walkthrough.md) | (파일) | 3 |
+| walkthrough | `100617509726` |  |  | [walkthrough.md](Works/phase_status_backlog/walkthrough.md) | (파일) | 6 |
+| walkthrough | `102346105670` |  |  | [walkthrough.md](Works/skill_md_anchor_exclusion/walkthrough.md) | (파일) | 5 |
+| walkthrough | `118128910821` |  |  | [walkthrough.md](Works/doc_system_design_layer/walkthrough.md) | (파일) | 6 |
+| walkthrough | `120315222175` |  |  | [walkthrough.md](Works/doc_system_rationale_extract/walkthrough.md) | (파일) | 5 |
+| walkthrough | `122453160231` |  |  | [walkthrough.md](Works/document_set_fixation/walkthrough.md) | (파일) | 4 |
+| walkthrough | `122590050458` |  |  | [walkthrough.md](Works/chain_ownership_rule/walkthrough.md) | (파일) | 5 |
+| walkthrough | `136670355312` |  |  | [walkthrough.md](Works/v865_consistency_sweep/walkthrough.md) | (파일) | 4 |
+| walkthrough | `150137953638` |  |  | [walkthrough.md](Works/memory_rename/walkthrough.md) | (파일) | 2 |
+| walkthrough | `153801566663` |  |  | [walkthrough.md](Works/section_count_check/walkthrough.md) | (파일) | 7 |
+| walkthrough | `161806919866` |  |  | [walkthrough.md](Works/surface_label_truth/walkthrough.md) | (파일) | 6 |
+| walkthrough | `163712675239` |  |  | [walkthrough.md](Works/skill_layer_fill/walkthrough.md) | (파일) | 4 |
+| walkthrough | `167491509705` |  |  | [walkthrough.md](Works/partial_freshness/walkthrough.md) | (파일) | 5 |
+| walkthrough | `168336112724` |  |  | [walkthrough.md](Works/completed_per_entry/walkthrough.md) | (파일) | 5 |
+| walkthrough | `172848867245` |  |  | [walkthrough.md](Works/running_section_scope/walkthrough.md) | (파일) | 6 |
+| walkthrough | `185468830616` |  |  | [walkthrough.md](Works/rename_by_document_kind/walkthrough.md) | (파일) | 7 |
+| walkthrough | `197468450822` |  |  | [walkthrough.md](Works/append_region_exemption/walkthrough.md) | (파일) | 5 |
+| walkthrough | `197991601473` |  |  | [walkthrough.md](Works/queue_purpose_column/walkthrough.md) | (파일) | 8 |
+| walkthrough | `202392253499` |  |  | [walkthrough.md](Works/concurrent_session_policy/walkthrough.md) | (파일) | 7 |
+| walkthrough | `204075159414` |  |  | [walkthrough.md](Works/marker_rollout/walkthrough.md) | (파일) | 9 |
+| walkthrough | `204320549825` |  |  | [walkthrough.md](Works/alias_target_mismatch/walkthrough.md) | (파일) | 9 |
+| walkthrough | `207916803877` |  |  | [walkthrough.md](Works/frontmatter_file_anchor/walkthrough.md) | (파일) | 8 |
+| walkthrough | `209493717639` |  |  | [walkthrough.md](Works/sdd_form_checks/walkthrough.md) | (파일) | 8 |
+| walkthrough | `209713855481` |  |  | [walkthrough.md](Works/tag_notation_by_position/walkthrough.md) | (파일) | 11 |
+| walkthrough | `216413810685` |  |  | [walkthrough.md](Works/type_moc_template/walkthrough.md) | (파일) | 6 |
+| walkthrough | `223464525668` |  |  | [walkthrough.md](Works/candidate_volume_ruler/walkthrough.md) | (파일) | 7 |
+| walkthrough | `227965190663` |  |  | [walkthrough.md](Works/surface_c2_target/walkthrough.md) | (파일) | 8 |
+| walkthrough | `229010749532` |  |  | [walkthrough.md](Works/regression_test_requirement/walkthrough.md) | (파일) | 7 |
+| walkthrough | `233464868342` |  |  | [walkthrough.md](Works/id_width_to_project/walkthrough.md) | (파일) | 7 |
+| walkthrough | `235324246224` |  |  | [walkthrough.md](Works/chain_header_checks/walkthrough.md) | (파일) | 7 |
+| walkthrough | `243325201963` |  |  | [walkthrough.md](Works/syrs_changelog_split/walkthrough.md) | (파일) | 4 |
+| walkthrough | `243457135410` |  |  | [walkthrough.md](Works/index_doc_type/walkthrough.md) | (파일) | 4 |
+| walkthrough | `243475014676` |  |  | [walkthrough.md](Works/doc_symbol_liveness/walkthrough.md) | (파일) | 8 |
+| walkthrough | `245522556625` |  |  | [walkthrough.md](Works/doc_system_relocate/walkthrough.md) | (파일) | 10 |
+| walkthrough | `246601834884` |  |  | [walkthrough.md](Works/work_task_foldering/walkthrough.md) | (파일) | 6 |
+| walkthrough | `248890724964` |  |  | [walkthrough.md](Works/feature_plan_drift/walkthrough.md) | (파일) | 6 |
+| walkthrough | `249458649260` |  |  | [walkthrough.md](Works/closed_queue_row_widened/walkthrough.md) | (파일) | 6 |
+| walkthrough | `250938428894` |  |  | [walkthrough.md](Works/sdd_alternatives_placement/walkthrough.md) | (파일) | 4 |
+| walkthrough | `255055930312` |  |  | [walkthrough.md](Works/guide_system_internals/walkthrough.md) | (파일) | 6 |
+| walkthrough | `261522482137` |  |  | [walkthrough.md](Works/rule_monitoring_plan_narrowing/walkthrough.md) | (파일) | 4 |
+| walkthrough | `265828392349` |  |  | [walkthrough.md](Works/tag_dictionary_scope/walkthrough.md) | (파일) | 5 |
+| walkthrough | `267757369284` |  |  | [walkthrough.md](Works/scoring_sheet_rebase/walkthrough.md) | (파일) | 6 |
+| walkthrough | `271657090754` |  |  | [walkthrough.md](Works/header_row_check/walkthrough.md) | (파일) | 6 |
+| walkthrough | `275576580731` |  |  | [walkthrough.md](Works/generators_multi_root/walkthrough.md) | (파일) | 5 |
+| walkthrough | `281799777411` |  |  | [walkthrough.md](Works/escape_damage_repair/walkthrough.md) | (파일) | 5 |
+| walkthrough | `286384347641` |  |  | [walkthrough.md](Works/changelog_placement/walkthrough.md) | (파일) | 2 |
+| walkthrough | `287741090741` |  |  | [walkthrough.md](Works/queue_ref_volatility/walkthrough.md) | (파일) | 5 |
+| walkthrough | `289662971448` |  |  | [walkthrough.md](Works/check_code_layer_map/walkthrough.md) | (파일) | 8 |
+| walkthrough | `296950231815` |  |  | [walkthrough.md](Works/ocd_scope_and_mapping/walkthrough.md) | (파일) | 5 |
+| walkthrough | `296968019780` |  |  | [walkthrough.md](Works/test_feature_axis/walkthrough.md) | (파일) | 7 |
+| walkthrough | `310884667675` |  |  | [walkthrough.md](Works/chain_docs_no_queue_pointers/walkthrough.md) | (파일) | 8 |
+| walkthrough | `318702495743` |  |  | [walkthrough.md](Works/source_excludes_progress/walkthrough.md) | (파일) | 7 |
+| walkthrough | `319937351744` |  |  | [walkthrough.md](Works/alias_uniqueness_retraction/walkthrough.md) | (파일) | 6 |
+| walkthrough | `323216576290` |  |  | [walkthrough.md](Works/ocd_introduction/walkthrough.md) | (파일) | 6 |
+| walkthrough | `325958388662` |  |  | [walkthrough.md](Works/markdownlint_table_style/walkthrough.md) | (파일) | 6 |
+| walkthrough | `330144527608` |  |  | [walkthrough.md](Works/record_table_column/walkthrough.md) | (파일) | 4 |
+| walkthrough | `332896180787` |  |  | [walkthrough.md](Works/syrs_rationale_extract/walkthrough.md) | (파일) | 7 |
+| walkthrough | `333222761867` |  |  | [walkthrough.md](Works/design_range_staleness/walkthrough.md) | (파일) | 4 |
+| walkthrough | `336067693492` |  |  | [walkthrough.md](Works/unit_module_split/walkthrough.md) | (파일) | 5 |
+| walkthrough | `343729339556` |  |  | [walkthrough.md](Works/typed_manifest_changelog_split/walkthrough.md) | (파일) | 5 |
+| walkthrough | `357143241819` |  |  | [walkthrough.md](Works/doc_code_consistency_sweep/walkthrough.md) | (파일) | 3 |
+| walkthrough | `360176528247` |  |  | [walkthrough.md](Works/update_manual/walkthrough.md) | (파일) | 2 |
+| walkthrough | `363056982653` |  |  | [walkthrough.md](Works/anchor_lookup_timing/walkthrough.md) | (파일) | 5 |
+| walkthrough | `367906119264` |  |  | [walkthrough.md](Works/section3_followup/walkthrough.md) | (파일) | 5 |
+| walkthrough | `374128058558` |  |  | [walkthrough.md](Works/chain_consistency_check/walkthrough.md) | (파일) | 6 |
+| walkthrough | `385479704874` |  |  | [walkthrough.md](Works/section3_renumber/walkthrough.md) | (파일) | 5 |
+| walkthrough | `387913667750` |  |  | [walkthrough.md](Works/bulk_attach_damage/walkthrough.md) | (파일) | 3 |
+| walkthrough | `389186599788` |  |  | [walkthrough.md](Works/register_antigravity_skill/walkthrough.md) | (파일) | 3 |
+| walkthrough | `394964442348` |  |  | [walkthrough.md](Works/queue_block_cell_form/walkthrough.md) | (파일) | 6 |
+| walkthrough | `400362294122` |  |  | [walkthrough.md](Works/chain_one_step_up/walkthrough.md) | (파일) | 9 |
+| walkthrough | `400439845726` |  |  | [walkthrough.md](Works/family_table_copies/walkthrough.md) | (파일) | 8 |
+| walkthrough | `401879944824` |  |  | [walkthrough.md](Works/cross_cutting_work_spec/walkthrough.md) | (파일) | 5 |
+| walkthrough | `405146184889` |  |  | [walkthrough.md](Works/anchor_check/walkthrough.md) | (파일) | 8 |
+| walkthrough | `406501425319` |  |  | [walkthrough.md](Works/tag_link_residue/walkthrough.md) | (파일) | 8 |
+| walkthrough | `408270040566` |  |  | [walkthrough.md](Works/alias_length_cap/walkthrough.md) | (파일) | 7 |
+| walkthrough | `409229800197` |  |  | [walkthrough.md](Works/table_pipe_repeat/walkthrough.md) | (파일) | 3 |
+| walkthrough | `411634284274` |  |  | [walkthrough.md](Works/terminology_notation/walkthrough.md) | (파일) | 2 |
+| walkthrough | `417737377135` |  |  | [walkthrough.md](Works/skills_axis_cleanup/walkthrough.md) | (파일) | 9 |
+| walkthrough | `418238854699` |  |  | [walkthrough.md](Works/completed_split_checks/walkthrough.md) | (파일) | 4 |
+| walkthrough | `419113190217` |  |  | [walkthrough.md](Works/glossary_trigger_promotion/walkthrough.md) | (파일) | 5 |
+| walkthrough | `420065699229` |  |  | [walkthrough.md](Works/placement_criterion/walkthrough.md) | (파일) | 2 |
+| walkthrough | `422745128954` |  |  | [walkthrough.md](Works/surface_log_judged_doc/walkthrough.md) | (파일) | 6 |
+| walkthrough | `423062868562` |  |  | [walkthrough.md](Works/guide_extraction/walkthrough.md) | (파일) | 3 |
+| walkthrough | `439103977117` |  |  | [walkthrough.md](Works/crlf_write_fix/walkthrough.md) | (파일) | 8 |
+| walkthrough | `440571186883` |  |  | [walkthrough.md](Works/sdd_changelog_backfill/walkthrough.md) | (파일) | 8 |
+| walkthrough | `442595072704` |  |  | [walkthrough.md](Works/surface_settled_sections/walkthrough.md) | (파일) | 6 |
+| walkthrough | `443198703741` |  |  | [walkthrough.md](Works/mint_in_procedure/walkthrough.md) | (파일) | 6 |
+| walkthrough | `444697190269` |  |  | [walkthrough.md](Works/baseline_file_scope/walkthrough.md) | (파일) | 6 |
+| walkthrough | `447445888979` |  |  | [walkthrough.md](Works/helper_layer/walkthrough.md) | (파일) | 10 |
+| walkthrough | `449968637329` |  |  | [walkthrough.md](Works/chain_timepoint_writing/walkthrough.md) | (파일) | 7 |
+| walkthrough | `452982030767` |  |  | [walkthrough.md](Works/queue_reference_integrity/walkthrough.md) | (파일) | 5 |
+| walkthrough | `460399746412` |  |  | [walkthrough.md](Works/rules_first_and_ref_sync/walkthrough.md) | (파일) | 5 |
+| walkthrough | `469759654017` |  |  | [walkthrough.md](Works/works_index/walkthrough.md) | (파일) | 10 |
+| walkthrough | `474081073646` |  |  | [walkthrough.md](Works/project_task_queue_hygiene/walkthrough.md) | (파일) | 6 |
+| walkthrough | `474697031886` |  |  | [walkthrough.md](Works/profile_layer_upstream/walkthrough.md) | (파일) | 2 |
+| walkthrough | `476011999261` |  |  | [walkthrough.md](Works/task_item_length_metric/walkthrough.md) | (파일) | 5 |
+| walkthrough | `477808439177` |  |  | [walkthrough.md](Works/reform_scope_reversal/walkthrough.md) | (파일) | 7 |
+| walkthrough | `481132755478` |  |  | [walkthrough.md](Works/tag_directive_layer/walkthrough.md) | (파일) | 5 |
+| walkthrough | `488171502475` |  |  | [walkthrough.md](Works/tag_design_code_sync/walkthrough.md) | (파일) | 5 |
+| walkthrough | `494013555461` |  |  | [walkthrough.md](Works/skeleton_result_pointer/walkthrough.md) | (파일) | 5 |
+| walkthrough | `495649912224` |  |  | [walkthrough.md](Works/doc_system_migration/walkthrough.md) | (파일) | 2 |
+| walkthrough | `496938274283` |  |  | [walkthrough.md](Works/tracking_id_anchors/walkthrough.md) | (파일) | 5 |
+| walkthrough | `497064714410` |  |  | [walkthrough.md](Works/chain_gap_check/walkthrough.md) | (파일) | 7 |
+| walkthrough | `506748511373` |  |  | [walkthrough.md](Works/stop_repo_regressions/walkthrough.md) | (파일) | 8 |
+| walkthrough | `508640090059` |  |  | [walkthrough.md](Works/surface_section_grain/walkthrough.md) | (파일) | 6 |
+| walkthrough | `510057130570` |  |  | [walkthrough.md](Works/deploy_anchor_demotion/walkthrough.md) | (파일) | 4 |
+| walkthrough | `510868410407` |  |  | [walkthrough.md](Works/design_item_ids/walkthrough.md) | (파일) | 5 |
+| walkthrough | `526027968301` |  |  | [walkthrough.md](Works/deploy_chain/walkthrough.md) | (파일) | 5 |
+| walkthrough | `537623677388` |  |  | [walkthrough.md](Works/skill_spec_retrofit/walkthrough.md) | (파일) | 9 |
+| walkthrough | `539641987866` |  |  | [walkthrough.md](Works/surface_repeat_verdict/walkthrough.md) | (파일) | 6 |
+| walkthrough | `543739508493` |  |  | [walkthrough.md](Works/rule_monitoring_unit_dissolution/walkthrough.md) | (파일) | 6 |
+| walkthrough | `546581847511` |  |  | [walkthrough.md](Works/queue_purpose_review/walkthrough.md) | (파일) | 5 |
+| walkthrough | `548337913971` |  |  | [walkthrough.md](Works/works_placement_audit/walkthrough.md) | (파일) | 6 |
+| walkthrough | `554187979791` |  |  | [walkthrough.md](Works/surface_evidence_gap/walkthrough.md) | (파일) | 6 |
+| walkthrough | `554423333453` |  |  | [walkthrough.md](Works/sdd_decomposition/walkthrough.md) | (파일) | 5 |
+| walkthrough | `562391860545` |  |  | [walkthrough.md](Works/closing_enforcement/walkthrough.md) | (파일) | 4 |
+| walkthrough | `566028601212` |  |  | [walkthrough.md](Works/unit_scaffold_and_derive/walkthrough.md) | (파일) | 8 |
+| walkthrough | `568284025858` |  |  | [walkthrough.md](Works/stale_cleanup/walkthrough.md) | (파일) | 10 |
+| walkthrough | `569333214792` |  |  | [walkthrough.md](Works/declaration_still_true/walkthrough.md) | (파일) | 5 |
+| walkthrough | `576540220932` |  |  | [walkthrough.md](Works/plain_section_key_widening/walkthrough.md) | (파일) | 6 |
+| walkthrough | `582142031823` |  |  | [walkthrough.md](Works/doc_system_requirement/walkthrough.md) | (파일) | 6 |
+| walkthrough | `582659611838` |  |  | [walkthrough.md](Works/header_row_impl_family/walkthrough.md) | (파일) | 8 |
+| walkthrough | `593827407642` |  |  | [walkthrough.md](Works/test_runner_of_record/walkthrough.md) | (파일) | 6 |
+| walkthrough | `599550665349` |  |  | [walkthrough.md](Works/skill_section_sync/walkthrough.md) | (파일) | 5 |
+| walkthrough | `600334636394` |  |  | [walkthrough.md](Works/type_attachment/walkthrough.md) | (파일) | 6 |
+| walkthrough | `605033121064` |  |  | [walkthrough.md](Works/tag_check_axis/walkthrough.md) | (파일) | 6 |
+| walkthrough | `610697760920` |  |  | [walkthrough.md](Works/mapping_table_parse/walkthrough.md) | (파일) | 6 |
+| walkthrough | `612103750557` |  |  | [walkthrough.md](Works/project_task_changelog_split/walkthrough.md) | (파일) | 6 |
+| walkthrough | `628951341828` |  |  | [walkthrough.md](Works/staleness_dedup/walkthrough.md) | (파일) | 8 |
+| walkthrough | `631229681187` |  |  | [walkthrough.md](Works/circled_numeral_cleanup/walkthrough.md) | (파일) | 8 |
+| walkthrough | `636409573526` |  |  | [walkthrough.md](Works/answer_log_and_req_tests/walkthrough.md) | (파일) | 6 |
+| walkthrough | `637689442589` |  |  | [walkthrough.md](Works/sdd_design_principles/walkthrough.md) | (파일) | 8 |
+| walkthrough | `643500208612` |  |  | [walkthrough.md](Works/stale_banner_scope/walkthrough.md) | (파일) | 2 |
+| walkthrough | `656291868269` |  |  | [walkthrough.md](Works/eol_requirement/walkthrough.md) | (파일) | 5 |
+| walkthrough | `657352265007` |  |  | [walkthrough.md](Works/skill_ref_hidden_key/walkthrough.md) | (파일) | 5 |
+| walkthrough | `665588908215` |  |  | [walkthrough.md](Works/surface_reproducibility/walkthrough.md) | (파일) | 7 |
+| walkthrough | `667456877834` |  |  | [walkthrough.md](Works/scoring_positive_item/walkthrough.md) | (파일) | 5 |
+| walkthrough | `673028082474` |  |  | [walkthrough.md](Works/fence_mask_unification/walkthrough.md) | (파일) | 11 |
+| walkthrough | `679562722097` |  |  | [walkthrough.md](Works/design_entry_perishables/walkthrough.md) | (파일) | 5 |
+| walkthrough | `679945860448` |  |  | [walkthrough.md](Works/rule_monitoring_feature_split/walkthrough.md) | (파일) | 13 |
+| walkthrough | `681099321047` |  |  | [walkthrough.md](Works/doc_ref_hidden_key/walkthrough.md) | (파일) | 5 |
+| walkthrough | `682681900397` |  |  | [walkthrough.md](Works/tag_identifiers/walkthrough.md) | (파일) | 8 |
+| walkthrough | `685295749754` |  |  | [walkthrough.md](Works/surface_fold_display/walkthrough.md) | (파일) | 6 |
+| walkthrough | `685740255341` |  |  | [walkthrough.md](Works/question_check_overlap/walkthrough.md) | (파일) | 6 |
+| walkthrough | `688802114715` |  |  | [walkthrough.md](Works/ocd_answer_readability/walkthrough.md) | (파일) | 7 |
+| walkthrough | `691303279120` |  |  | [walkthrough.md](Works/generated_index_exemption/walkthrough.md) | (파일) | 5 |
+| walkthrough | `692524747765` |  |  | [walkthrough.md](Works/e3_outside_root_note/walkthrough.md) | (파일) | 7 |
+| walkthrough | `696565473600` |  |  | [walkthrough.md](Works/chain_surface_check/walkthrough.md) | (파일) | 5 |
+| walkthrough | `697885119610` |  |  | [walkthrough.md](Works/changelog_generator_generalize/walkthrough.md) | (파일) | 4 |
+| walkthrough | `712809825131` |  |  | [walkthrough.md](Works/tag_path_rule/walkthrough.md) | (파일) | 7 |
+| walkthrough | `720299963524` |  |  | [walkthrough.md](Works/workspace_profile_portability/walkthrough.md) | (파일) | 8 |
+| walkthrough | `721207181676` |  |  | [walkthrough.md](Works/handoff_rule_gaps/walkthrough.md) | (파일) | 6 |
+| walkthrough | `723841559817` |  |  | [walkthrough.md](Works/tag_skip_marking/walkthrough.md) | (파일) | 5 |
+| walkthrough | `732999639198` |  |  | [walkthrough.md](Works/tag_nest_prevention/walkthrough.md) | (파일) | 7 |
+| walkthrough | `734612373657` |  |  | [walkthrough.md](Works/traceability_sheet/walkthrough.md) | (파일) | 5 |
+| walkthrough | `736974105020` |  |  | [walkthrough.md](Works/record_row_key/walkthrough.md) | (파일) | 6 |
+| walkthrough | `742006396062` |  |  | [walkthrough.md](Works/ocd_and_id_scheme/walkthrough.md) | (파일) | 8 |
+| walkthrough | `747206122070` |  |  | [walkthrough.md](Works/chain_document_grammar/walkthrough.md) | (파일) | 6 |
+| walkthrough | `748247549116` |  |  | [walkthrough.md](Works/walkthrough_status_unify/walkthrough.md) | (파일) | 4 |
+| walkthrough | `751456658772` |  |  | [walkthrough.md](Works/toolform_chain_top/walkthrough.md) | (파일) | 5 |
+| walkthrough | `752262232259` |  |  | [walkthrough.md](Works/version_entry_check/walkthrough.md) | (파일) | 6 |
+| walkthrough | `755058214479` |  |  | [walkthrough.md](Works/skill_when_to_call/walkthrough.md) | (파일) | 5 |
+| walkthrough | `769471935945` |  |  | [walkthrough.md](Works/tag_alias_bulk/walkthrough.md) | (파일) | 5 |
+| walkthrough | `772884892354` |  |  | [walkthrough.md](Works/chain_skills_alignment/walkthrough.md) | (파일) | 7 |
+| walkthrough | `775007572991` |  |  | [walkthrough.md](Works/project_task_split/walkthrough.md) | (파일) | 7 |
+| walkthrough | `775299488357` |  |  | [walkthrough.md](Works/adr_section_marker/walkthrough.md) | (파일) | 4 |
+| walkthrough | `777515044092` |  |  | [walkthrough.md](Works/ocd_chain_checks/walkthrough.md) | (파일) | 11 |
+| walkthrough | `784065687805` |  |  | [walkthrough.md](Works/completed_entry_checks/walkthrough.md) | (파일) | 5 |
+| walkthrough | `784388288558` |  |  | [walkthrough.md](Works/skillization/walkthrough.md) | (파일) | 4 |
+| walkthrough | `791524608395` |  |  | [walkthrough.md](Works/marker_notation/walkthrough.md) | (파일) | 10 |
+| walkthrough | `794085478180` |  |  | [walkthrough.md](Works/chain_skill_for_implementation/walkthrough.md) | (파일) | 7 |
+| walkthrough | `794248830586` |  |  | [walkthrough.md](Works/walkthrough_type_integrity/walkthrough.md) | (파일) | 6 |
+| walkthrough | `796292089324` |  |  | [walkthrough.md](Works/check_code_registry_source/walkthrough.md) | (파일) | 6 |
+| walkthrough | `801604968102` |  |  | [walkthrough.md](Works/toolchain_portability/walkthrough.md) | (파일) | 5 |
+| walkthrough | `802693320816` |  |  | [walkthrough.md](Works/spec_lag_in_code/walkthrough.md) | (파일) | 6 |
+| walkthrough | `804981219022` |  |  | [walkthrough.md](Works/adr_closed_queue_row/walkthrough.md) | (파일) | 6 |
+| walkthrough | `808572276769` |  |  | [walkthrough.md](Works/doc_eol_check/walkthrough.md) | (파일) | 5 |
+| walkthrough | `813158083777` |  |  | [walkthrough.md](Works/doc_consistency_audit/walkthrough.md) | (파일) | 2 |
+| walkthrough | `815210540462` |  |  | [walkthrough.md](Works/format_section_split/walkthrough.md) | (파일) | 5 |
+| walkthrough | `819789941618` |  |  | [walkthrough.md](Works/tag_regex_path_blind/walkthrough.md) | (파일) | 5 |
+| walkthrough | `823104847679` |  |  | [walkthrough.md](Works/surface_finding_log/walkthrough.md) | (파일) | 6 |
+| walkthrough | `838723266148` |  |  | [walkthrough.md](Works/undecided_form_hierarchy/walkthrough.md) | (파일) | 5 |
+| walkthrough | `850280749239` |  |  | [walkthrough.md](Works/mcp_integration/walkthrough.md) | (파일) | 2 |
+| walkthrough | `851344896750` |  |  | [walkthrough.md](Works/running_section_link_target/walkthrough.md) | (파일) | 8 |
+| walkthrough | `851715434699` |  |  | [walkthrough.md](Works/ocd_scenario_form/walkthrough.md) | (파일) | 5 |
+| walkthrough | `855942440399` |  |  | [walkthrough.md](Works/measured_requirement_declared/walkthrough.md) | (파일) | 5 |
+| walkthrough | `858737721052` |  |  | [walkthrough.md](Works/traceability_declaration/walkthrough.md) | (파일) | 7 |
+| walkthrough | `867568268881` |  |  | [walkthrough.md](Works/source_ref_guard/walkthrough.md) | (파일) | 10 |
+| walkthrough | `871194615260` |  |  | [walkthrough.md](Works/requirement_origin_placement/walkthrough.md) | (파일) | 6 |
+| walkthrough | `871636256653` |  |  | [walkthrough.md](Works/traceability_judgement/walkthrough.md) | (파일) | 5 |
+| walkthrough | `871811471425` |  |  | [walkthrough.md](Works/unitless_numeral/walkthrough.md) | (파일) | 6 |
+| walkthrough | `873044251447` |  |  | [walkthrough.md](Works/doc_system_split/walkthrough.md) | (파일) | 6 |
+| walkthrough | `882629775530` |  |  | [walkthrough.md](Works/prefix_ref_retirement/walkthrough.md) | (파일) | 5 |
+| walkthrough | `889325300038` |  |  | [walkthrough.md](Works/queue_plain_ref/walkthrough.md) | (파일) | 4 |
+| walkthrough | `895949552665` |  |  | [walkthrough.md](Works/queue_tag_anchor/walkthrough.md) | (파일) | 7 |
+| walkthrough | `899041879730` |  |  | [walkthrough.md](Works/tag_id_index/walkthrough.md) | (파일) | 6 |
+| walkthrough | `903452242635` |  |  | [walkthrough.md](Works/foldered_doc_spec_relocate/walkthrough.md) | (파일) | 4 |
+| walkthrough | `906416054643` |  |  | [walkthrough.md](Works/tag_alias_model/walkthrough.md) | (파일) | 4 |
+| walkthrough | `907330261368` |  |  | [walkthrough.md](Works/alias_section_number_loss/walkthrough.md) | (파일) | 4 |
+| walkthrough | `921902869894` |  |  | [walkthrough.md](Works/check_desc_from_code/walkthrough.md) | (파일) | 8 |
+| walkthrough | `926061867421` |  |  | [walkthrough.md](Works/type_status_enforcement/walkthrough.md) | (파일) | 4 |
+| walkthrough | `931493436298` |  |  | [walkthrough.md](Works/surface_material_gaps/walkthrough.md) | (파일) | 6 |
+| walkthrough | `934405676416` |  |  | [walkthrough.md](Works/completed_section_rollover/walkthrough.md) | (파일) | 4 |
+| walkthrough | `934678701839` |  |  | [walkthrough.md](Works/foldered_doc_spec/walkthrough.md) | (파일) | 7 |
+| walkthrough | `935111442651` |  |  | [walkthrough.md](Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 4 |
+| walkthrough | `946002229522` |  |  | [walkthrough.md](Works/work_closure_checks/walkthrough.md) | (파일) | 1 |
+| walkthrough | `950149107789` |  |  | [walkthrough.md](Works/declaration_kind_split/walkthrough.md) | (파일) | 5 |
+| walkthrough | `958340960889` |  |  | [walkthrough.md](Works/summary_rows_stale/walkthrough.md) | (파일) | 5 |
+| walkthrough | `958695121968` |  |  | [walkthrough.md](Works/rule_monitoring_introduction/walkthrough.md) | (파일) | 51 |
+| walkthrough | `966431350912` |  |  | [walkthrough.md](Works/design_item_visibility/walkthrough.md) | (파일) | 4 |
+| walkthrough | `970917516123` |  |  | [walkthrough.md](Works/status_impl_retire/walkthrough.md) | (파일) | 5 |
+| walkthrough | `974472341313` |  |  | [walkthrough.md](Works/unverifiable_task_record/walkthrough.md) | (파일) | 6 |
+| walkthrough | `974648776067` |  |  | [walkthrough.md](Works/gen_tags_multi_root/walkthrough.md) | (파일) | 6 |
+| walkthrough | `988797882420` |  |  | [walkthrough.md](Works/doc_system_refactor/walkthrough.md) | (파일) | 4 |
+| walkthrough | `995146790173` |  |  | [walkthrough.md](Works/pilot_agent_verification/walkthrough.md) | (파일) | 6 |
+| walkthrough | `996240543481` |  |  | [walkthrough.md](Works/surface_measure_material/walkthrough.md) | (파일) | 6 |
+| walkthrough | `996738934672` |  |  | [walkthrough.md](Works/sdd_rule_monitoring_split/walkthrough.md) | (파일) | 4 |
 | work_plan | `100191148165` |  |  | [work_plan.md](Works/reform_scope_reversal/work_plan.md) | (파일) | 6 |
 | work_plan | `100757078320` |  |  | [work_plan.md](Works/append_region_exemption/work_plan.md) | (파일) | 0 |
 | work_plan | `112206451709` |  |  | [work_plan.md](Works/section3_renumber/work_plan.md) | (파일) | 3 |
@@ -1421,7 +1423,7 @@ tag: t299259570106
 | work_plan | `196404732546` |  |  | [work_plan.md](Works/skillization/work_plan.md) | (파일) | 8 |
 | work_plan | `198435804101` |  |  | [work_plan.md](Works/completed_section_rollover/work_plan.md) | (파일) | 4 |
 | work_plan | `199106827126` |  |  | [work_plan.md](Works/rule_monitoring_unit_dissolution/work_plan.md) | (파일) | 18 |
-| work_plan | `200678564301` |  |  | [work_plan.md](Works/work_closure_checks/work_plan.md) | (파일) | 6 |
+| work_plan | `200678564301` |  |  | [work_plan.md](Works/work_closure_checks/work_plan.md) | (파일) | 8 |
 | work_plan | `203661363634` |  |  | [work_plan.md](Works/baseline_file_scope/work_plan.md) | (파일) | 0 |
 | work_plan | `205349603384` |  |  | [work_plan.md](Works/tag_directive_layer/work_plan.md) | (파일) | 9 |
 | work_plan | `206890570039` |  |  | [work_plan.md](Works/stop_repo_regressions/work_plan.md) | (파일) | 3 |
@@ -1937,7 +1939,7 @@ tag: t299259570106
 | 체계 §4.5 | `486376480671` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5 수치는 손으로 적지 않는다 | 22 |
 | 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 2 |
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
-| 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 53 |
+| 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 54 |
 | 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](documentation_system/04a_checks.md) | 4.6 서식 검사 | 138 |
 | 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](documentation_system/04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 44 |
 | 체계 §4.7 | `329403770371` | 체계 | 자동 | [04_format.md](documentation_system/04_format.md) | 4.7 네이밍 | 6 |

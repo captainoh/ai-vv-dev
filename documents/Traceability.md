@@ -25,8 +25,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 14 | 14 | 0 |
-| SyRS | 67 | 67 | 0 |
-| SDD | 46 | 39 | 7 |
+| SyRS | 68 | 68 | 0 |
+| SDD | 47 | 39 | 8 |
 | Impl | 16 | 10 | 6 |
 | Test | 32 | — | — |
 
@@ -41,6 +41,7 @@ tag: t180225282494
 | `DD-RM-09` | SDD — 아래가 받지 않았다 |
 | `DD-RM-15` | SDD — 아래가 받지 않았다 |
 | `DD-RM-18` | SDD — 아래가 받지 않았다 |
+| `DD-RM-22` | SDD — 아래가 받지 않았다 |
 | `Implementation/Skills/doc_procedure` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/repo_ops` | Impl — 아래가 받지 않았다 |
@@ -148,6 +149,7 @@ tag: t180225282494
 | [SR-39]<!--r152053730242--> 답변 가독성 | `rule_monitoring_design` | **[§3.2](SDD/rule_monitoring_design.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
 | [SR-40]<!--r260158705239--> 문서 신설 «환기» | `rule_monitoring_design` | **[§3.7](SDD/rule_monitoring_design.md)<!--r624051512088-->** | `hook H2` 확장 |
 | [SR-41]<!--r659844952337--> 환기의 «이행» | `rule_monitoring_design` | **[§3.8](SDD/rule_monitoring_design.md)<!--r499634772542-->** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
+| [SR-47]<!--r978710856005--> 마감 «완결성» | `rule_monitoring_design` | **[§3.11](SDD/rule_monitoring_design.md)<!--r768867648912-->** | `hook H10`(`Stop` · `H8` 과 문턱 독립) |
 | [SR-17]<!--r752303719889--> 회귀 점검 | `rule_monitoring_design` | **[§9](SDD/rule_monitoring_design.md)<!--r640768083103-->** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
 | [SR-42]<!--r398065835275--> 사슬 대조 | `rule_monitoring_design` | **[§10](SDD/rule_monitoring_design.md)<!--r199281884634-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
 | [SR-18]<!--r838906753666--> 줄끝 — 원인 | `rule_monitoring_design` | **[§11](SDD/rule_monitoring_design.md)<!--r962239496057-->** | `write_bytes` 규칙 |

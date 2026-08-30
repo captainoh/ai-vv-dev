@@ -224,6 +224,7 @@ tag: t299259570106
 | Q-164 | `753731454025` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-166 | `890879545197` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-167 | `479893449244` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -332,7 +333,7 @@ tag: t299259570106
 | WP-26 | `217174809785` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 27 |
 | WP-27 | `755489042361` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 55 |
 | WP-28 | `774547223735` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 41 |
-| WP-29 | `890902799592` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 69 |
+| WP-29 | `890902799592` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
 | WP-3.10 | `775322864441` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-3.11 | `251911173712` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 16 |
@@ -346,7 +347,7 @@ tag: t299259570106
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 44 |
 | WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 76 |
-| WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 4 |
+| WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 5 |
 | Works색인 | `837563644203` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 3 |
 | absence_declaration_census | `611926000753` |  |  | [absence_declaration_census.md](Analysis/absence_declaration_census.md) | (파일) | 2 |
 | adopt_in_new_workspace | `915970382932` |  |  | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | (파일) | 6 |
@@ -1917,8 +1918,8 @@ tag: t299259570106
 | 체계 §3 | `854400251458` | 체계 | 자동 | [03_documents.md](documentation_system/03_documents.md) | 3. 각 문서 상세 — 어디에 두고 무엇을 담나 | 89 |
 | 체계 §3.0 | `562054827430` | 체계 | 자동 | [03_documents.md](documentation_system/03_documents.md) | 3.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 19 |
 | 체계 §3.1 | `940905576882` | 체계 | 자동 | [03a_chain.md](documentation_system/03a_chain.md) | 3.1 MRS — Market Requirement Spec… | 5 |
-| 체계 §3.10 | `128997024082` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.10 Decisions (ADR) | 27 |
-| 체계 §3.11 | `170247067565` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11 Analysis | 3 |
+| 체계 §3.10 | `128997024082` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.10 Decisions (ADR) | 28 |
+| 체계 §3.11 | `170247067565` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.11 Analysis | 4 |
 | 체계 §3.12 | `782348426187` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12 상시 문서 | 8 |
 | 체계 §3.12.1 | `989667223799` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | 체계 §3.12.2 | `242670707620` | 체계 | 자동 | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 3.12.2 저장소 루트 `README.md` — **담지 … | 20 |
@@ -1979,7 +1980,7 @@ tag: t299259570106
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 95 |
 | 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 38 |
 | 체계 §5.3 | `667619027834` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 93 |
-| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 146 |
+| 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 147 |
 | 체계 §6 | `276227597986` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 69 |
 | 체계 §7 | `498434978342` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 7. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §7.1 | `510853750960` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 7.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |

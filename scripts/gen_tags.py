@@ -540,12 +540,12 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
 #    설계: SDD/tag_tool_design.md §7. 여기는 그 §7.3·§7.4 의 식을 그대로 옮긴다.
 
 def _alias_spans(line: str) -> list[tuple[int, int]]:
-    """정상 Tag 표기의 «별명 구간» `[시작, 끝)` (설계 §7.2)."""
+    """정상 Tag 표기의 «별명 구간» `[시작, 끝)` (`SDD` §7.2)."""
     return [(m.start("alias"), m.end("alias")) for m in TAG.finditer(line)]
 
 
 def keep_edit(pos: int, alias_spans: list, link_spans: list) -> bool:
-    """편집 하나를 남길까 — «시작 자리» 로 판정한다 (설계 §7.4).
+    """편집 하나를 남길까 — «시작 자리» 로 판정한다 (`SDD` §7.4).
 
     🔴 (1)이 (2)보다 «먼저» 다. 정상 표기 `[별명](경로)<!--r번호-->` 의 별명은
        «별명 구간이면서 표시 글자 구간» 이라, 순서를 뒤집으면 정상 갱신이 함께 멈춘다.
@@ -556,7 +556,7 @@ def keep_edit(pos: int, alias_spans: list, link_spans: list) -> bool:
 
 
 def nest_count(line: str) -> int:
-    """줄 하나의 «중첩 수» (설계 §7.3).
+    """줄 하나의 «중첩 수» (`SDD` §7.3).
 
     🔴 Tag 의 «시작» 자리만 본다 — 표기 전체가 드는지로 재면 바깥 링크가 안쪽 표기의
        끝을 살짝 넘기는 자리에서 셈이 흔들린다. 시작은 표기마다 하나뿐이다.
@@ -697,7 +697,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)]
                   edits += _realias(line, by_alias, taken)
               # 🔴 (2) 사전 파악 — 남의 링크 «표시 글자» 안에서 시작하는 편집을 버린다
-              #    (설계 §7.4). 갈래마다 막지 «않는» 이유는 §7.10 대안 A 가 갖는다 —
+              #    (`SDD` §7.4). 갈래마다 막지 «않는» 이유는 §7.10 대안 A 가 갖는다 —
               #    넷이 내는 편집의 «형태가 하나» 라 자리로 한 번에 판정한다.
               if edits:
                   a_sp, l_sp = _alias_spans(line), link_text_spans(line)
@@ -706,7 +706,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
               # 🔴 (4) 사후 파악 — «없던 중첩» 이 생겼으면 그 줄을 통째로 되돌린다
-              #    (설계 §7.5). 되돌리는 단위가 «줄» 인 것은 원본이 그 단위로만 남아서다.
+              #    (`SDD` §7.5). 되돌리는 단위가 «줄» 인 것은 원본이 그 단위로만 남아서다.
               #    «같으면 둔다» — 원래 중첩이던 줄의 별명 갱신은 수를 안 늘린다.
               if edits and (after := nest_count(line)) > before:
                   dead.append(f"중첩:{rel}:{i + 1} — 중첩 {before} -> {after}")
@@ -1042,7 +1042,7 @@ def run_root(root: Path, a) -> int:
         # «아직 없는 것» 은 알림이고 «죽은 열쇠» 는 결함이다 — 앞엣것으로 축을 붉히지 않는다.
         soft = [x for x in dead if x.startswith("문서명이 비었다")]
         # 🔴 «중첩을 만들 뻔했다» 도 결함이다 — 파일은 되돌려 안전하지만 그것은
-        #    «사전 파악이 그 자리를 몰랐다» 는 뜻이다(설계 §7.8). 조용하면 구멍이 안 보인다.
+        #    «사전 파악이 그 자리를 몰랐다» 는 뜻이다(`SDD` §7.8). 조용하면 구멍이 안 보인다.
         nested = [x for x in dead if x.startswith("중첩:")]
         dead = [x for x in dead if x not in soft and x not in nested]
         for item in soft:
@@ -1051,7 +1051,7 @@ def run_root(root: Path, a) -> int:
             print(f"[gen_tags] 중첩을 만들 뻔해 되돌렸다: {item[len('중첩:'):]}",
                   file=sys.stderr)
         if nested:
-            print("  설계 §7 의 «사전 파악» 이 그 자리를 몰랐다 — 그 줄에서 갈래를 찾을 것",
+            print("  SDD §7 의 «사전 파악» 이 그 자리를 몰랐다 — 그 줄에서 갈래를 찾을 것",
                   file=sys.stderr)
         for item in dead:
             print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)

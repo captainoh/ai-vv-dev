@@ -1402,6 +1402,47 @@ def _closed_while_running(root: Path, docs_dir: Path,
     return out
 
 
+
+def _today() -> datetime.date:
+    """오늘 — 시험이 날짜를 고정할 수 있게 함수로 감싼다."""
+    return datetime.date.today()
+
+
+def _stale_while_running(root: Path, docs_dir: Path, rel: str, line_no: int,
+                         line: str, th: "Thresholds") -> list[Finding]:
+    """W15 §1 진행 중인데 그 작업이 «열린 채 오래됐다» (SR-48 · SDD §2.3 · 2026-08-30).
+
+    🔴 `W11` 과 «같은 줄에서» 갈린다 — 저쪽은 `closed` 인 것을, 이쪽은 «그 밖» 을 본다.
+       한쪽이 발화하면 다른 쪽은 침묵하므로 겹쳐 울지 않는다.
+    🔴 `updated` 를 못 읽으면 «침묵한다» — 「없는 것」과 「오래된 것」은 다르다.
+       없는 것은 `F1` 이 본다.
+    🔴 «확인하라» 이지 «틀렸다» 가 아니다 — 오래 걸리는 작업이 정상일 수 있다.
+       그래서 경고이고, 옛것은 기준선이 흡수한다(래칫).
+    🔴 문턱을 여기 박지 않는다 — 저장소마다 작업 호흡이 다르다(체계 §4.5.5).
+    """
+    out: list[Finding] = []
+    for target in LINK.findall(line):
+        if not CLOSING_UNIT.search(target.split("#")[0]):
+            continue
+        f = (docs_dir / target.split("#")[0]).resolve()
+        if not f.is_file():
+            continue                       # 깨진 링크는 E3 가 본다
+        doc = load(f, root)
+        if "closed" in doc.status:
+            continue                       # 닫힌 것은 W11 의 몫이다
+        raw = str(doc.frontmatter.get("updated", "")).strip()
+        try:
+            age = (_today() - datetime.date.fromisoformat(raw)).days
+        except ValueError:
+            continue                       # 날짜를 못 읽으면 묻지 않는다
+        if age < th.task_stale_days:
+            continue
+        out.append(Finding("W15", rel, line_no,
+                           f"진행 중인데 {age}일째 손대지 않았다 — {target}",
+                           f"문턱 {th.task_stale_days}일. 이어갈 것이면 진척서를 갱신하고, "
+                           "끝났으면 완료 구역으로 옮긴다 (체계 §3.14)"))
+    return out
+
 # 차단 요소 칸 — «첫머리» 만 재는 값 셋 (체계 §3.13.1 · v8.139)
 BLOCK_MARKUP = re.compile(r"<[^>]*>|[*`]")
 BLOCK_VALUE = re.compile(r"(차단 없음|차단:|트리거:)")
@@ -1533,6 +1574,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
                                    "진행 중 항목은 «닫히는 단위» 를 링크한다 (§3.13.1)"))
             elif line.startswith("|"):
                 out += _closed_while_running(root, docs_dir, rel, i, line)
+                out += _stale_while_running(root, docs_dir, rel, i, line, th)
         elif sec == 2 and QUEUE_ROW.match(line):
             # 🔴 «번호 오름차순» — 체계 §3.13.1 (v8.131).
             #    번호는 늘 커지므로 «끝에 붙이는 것» 이 곧 번호순 유지다.
@@ -1765,7 +1807,7 @@ ANY_TYPE: frozenset = frozenset()
 UNIVERSAL_CODES = (
     "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
-    "W10", "W11", "W12", "W13", "W14", "L1", "L3", "L4",
+    "W10", "W11", "W12", "W13", "W14", "W15", "L1", "L3", "L4",
     "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
@@ -3339,6 +3381,7 @@ MAX_OVERFLOW_PCT = 40.0          # W6 폭 초과     (목표 10 · 1차 래칫)
 MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
 MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.12.1 · 목표 200 · 1차 래칫)
+MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
                                  #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
                                  #      값은 그대로 300 이다 — 고친 것은 «재는 방식» 이다.
@@ -3416,6 +3459,7 @@ class Thresholds:
     table_cols: int = MAX_TABLE_COLS
     min_lines: int = MIN_LINES_FOR_METRIC
     task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.12.1)
+    task_stale_days: int = MAX_TASK_STALE_DAYS      # W15 — 진행 중 항목의 나이 (SDD §5.1)
     # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · SDD §5.3).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
     origin: dict = field(default_factory=dict, compare=False, repr=False)
@@ -4778,7 +4822,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
-              "W13", "W14",
+              "W13", "W14", "W15",
               "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
@@ -4794,6 +4838,7 @@ CODE_DESC = {
     "W13": "완료 구역을 진입점에 두었다 — 나누지 않았다",
     "D9": "항목 파일이 구간 색인에 없다",
     "W14": "최상위 구역이 빠졌다 (머리글 표 · 변경이력 · 용어 요약표)",
+    "W15": "진행 중 항목이 열린 채 오래됐다",
     "W10": "파일명·폴더명이 영문이 아니다",
     "W11": "진행 중인데 그 작업이 끝나 있다",
     "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",

@@ -590,6 +590,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 171 | `검사 D5` — Phase 이름 slug 변종 | [`doc_eol_check` 후속](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 | 172 | 사슬 집계 생성기 · `check_all` 12단계 | [`traceability_sheet`](../../../Works/traceability_sheet/work_plan.md)<!--r230292853795--> |
 | 173 | 사슬 집계 — 철회 제외 | [`traceability_judgement`](../../../Works/traceability_judgement/work_plan.md)<!--r491394962067--> |
+| 180 | `검사 W15` — 진행 중 항목의 나이 | [`task_staleness_check`](../../../Works/task_staleness_check/work_plan.md)<!--r848056311167--> |
 
 **이 계획서에 남는 몫은 둘이다** — §1「지금 상태」의 갱신과 아래 변경이력 한 줄.
 

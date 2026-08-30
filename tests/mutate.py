@@ -106,6 +106,11 @@ def main() -> int:
            lambda root, docs_dir, rel, line_no, line: [],
            "test_check_docs.TestClosedWhileRunning")
 
+    # (9b) 「열린 채 오래됐다」를 죽인다 — `W11` 과 «반대» 조건이라 저쪽 시험은 초록이다
+    mutate("W15 무력화", "_stale_while_running",
+           lambda root, docs_dir, rel, line_no, line, th: [],
+           "test_check_docs.TestStaleWhileRunning")
+
     # (10)~(12) H7 은 «남의 문자열» 셋에 묶여 있다 — 하나라도 어긋나면 조용히 멎는다.
     #    🔴 2026-08-06 에 `검사 W9` 가 정확히 이렇게 깨졌다 — 문서가 주어를 바꾸자
     #       문구에 결합된 예외가 «조용히» 사라졌다. 같은 종류의 결합이라 셋 다 건다.

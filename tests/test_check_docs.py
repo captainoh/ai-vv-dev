@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import contextlib
+import datetime
 import io
 import unittest
 from unittest import mock
@@ -172,6 +173,84 @@ class TestClosedWhileRunning(unittest.TestCase):
     def test_open_phase_is_clean(self):
         """침묵 — 도는 Phase 는 §1 에 «있어야» 한다. 잡으면 전건 오탐이다."""
         self.assertNotIn("W11", self.phase_codes("draft"))
+
+
+
+
+class TestStaleWhileRunning(unittest.TestCase):
+    """`W15` §1 진행 중인데 «열린 채 오래됐다» — 2026-08-30 신설 (SR-48 · SDD §2.3).
+
+    🔴 `W11` 과 «같은 줄에서» 갈린다 — 저쪽은 `closed`, 이쪽은 «그 밖» 이다.
+       둘이 겹쳐 울면 마감 직전에 같은 행이 두 번 지적된다.
+    🔴 착수 전 실측(2026-08-30) — `triangle_game`·`md_to_video` 에서 각 1건이 **31일째**였다.
+       `hook H1` 이 `session_handoff` 에 던지는 물음인데 진행 중 구역에는 장치가 없었다.
+    """
+
+    ROW = ("| **작업** | 상태 |"
+           " [진척](Works/x/work_task.md) |\n")
+
+    @contextlib.contextmanager
+    def _fixed_today(self, iso: str):
+        """오늘을 고정한다 — 안 하면 시험이 «날짜가 지나면» 깨진다."""
+        keep = C._today
+        C._today = lambda: datetime.date.fromisoformat(iso)
+        try:
+            yield
+        finally:
+            C._today = keep
+
+    def codes(self, updated: str, status: str = "draft", days: int = 7,
+              today: str = "2026-08-30") -> list[str]:
+        with TempRepo() as r:
+            d = r.root / "documents" / "Works" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            fm = "---\ntype: work_task\nstatus: " + status + "\n"
+            if updated:
+                fm += "updated: " + updated + "\n"
+            (d / "work_task.md").write_text(fm + "---\n\n본문\n", encoding="utf-8")
+            body = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n" + self.ROW
+            r.doc("documents/Project_Task.md", body)
+            th = C.Thresholds(task_stale_days=days)
+            with self._fixed_today(today):
+                return codes(C.check_project_task(r.root, r.root / "documents", th))
+
+    def test_over_threshold_is_reported(self):
+        """사고 형태 — 31일째 열려 있다."""
+        self.assertIn("W15", self.codes("2026-07-30"))
+
+    def test_under_threshold_is_silent(self):
+        """정상 — 어제 손댔다."""
+        self.assertNotIn("W15", self.codes("2026-08-29"))
+
+    def test_exactly_at_threshold_is_reported(self):
+        """경계 — 문턱과 «같으면» 잡는다."""
+        self.assertIn("W15", self.codes("2026-08-23"))
+
+    def test_missing_updated_is_silent(self):
+        """🔴 「없는 것」과 「오래된 것」은 다르다 — 없는 것은 `F1` 이 본다."""
+        self.assertNotIn("W15", self.codes(""))
+
+    def test_unparsable_updated_is_silent(self):
+        """날짜가 아니면 묻지 않는다 — 추측해서 세지 않는다."""
+        self.assertNotIn("W15", self.codes("2026년 7월"))
+
+    def test_closed_is_left_to_w11(self):
+        """🔴 닫힌 것은 `W11` 의 몫이다 — 한쪽이 울면 다른 쪽은 침묵한다."""
+        got = self.codes("2026-07-30", status="closed")
+        self.assertIn("W11", got)
+        self.assertNotIn("W15", got)
+
+    def test_threshold_is_configurable(self):
+        """저장소마다 작업 호흡이 다르다 — 값을 검사기에 박지 않는다."""
+        self.assertNotIn("W15", self.codes("2026-07-30", days=60))
+        self.assertIn("W15", self.codes("2026-08-29", days=1))
+
+    def test_empty_running_section_is_silent(self):
+        with TempRepo() as r:
+            r.doc("documents/Project_Task.md",
+                  "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n")
+            found = codes(C.check_project_task(r.root, r.root / "documents", C.Thresholds()))
+            self.assertNotIn("W15", found)
 
 
 class TestDeadQueueReference(unittest.TestCase):

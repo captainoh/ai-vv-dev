@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-30
-status: draft
+status: closed
 tag: t848056311167
 source: [scripts/check_docs.py]
 ---
@@ -78,7 +78,8 @@ source: [scripts/check_docs.py]
 | **D** | 실측 · 마감 | **여기**(이 폴더) |
 
 **A 가 먼저다** — 사슬은 위층부터 연다.
-**C 를 빠뜨리면 `검사 D3` 가 운다** — 등재처가 셋이고 하나라도 빠지면 부분집합이 된다.
+**C 를 빠뜨리면 `검사 D3` 가 운다** — 하나라도 빠지면 부분집합이 된다.
+🔴 **등재처는 «넷» 이다**(2026-08-30 정정) — 착수 때 셋으로 적었으나 `Guide/system_internals.md` 의 코드 표도 대상이었다. **개수를 외우지 않는다** — 자리는 `CODE_REGISTRIES` 와 `_inline_registries()` 가 갖는다.
 
 ## 5. 설계 판단
 

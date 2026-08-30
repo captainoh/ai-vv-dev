@@ -93,7 +93,7 @@ documents/SDD/
 | §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [05_thresholds](rule_monitoring/05_thresholds.md)<!--r214130400267--> |
 | §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [06_helper](rule_monitoring/06_helper.md)<!--r562316895776--> |
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [07_tests](rule_monitoring/07_tests.md)<!--r590367564796--> |
-| §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 · **판정 절차**(§10.5) | [08_chain](rule_monitoring/08_chain.md)<!--r733520554416--> |
+| §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 · **판정 절차**(§10.6) | [08_chain](rule_monitoring/08_chain.md)<!--r733520554416--> |
 | §11 | 줄끝 — 원인을 재는 선택 · 실사고 3회 | [09_eol](rule_monitoring/09_eol.md)<!--r684830691607--> |
 | §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 일곱 · 범위) | [10_tag_integrity](rule_monitoring/10_tag_integrity.md)<!--r354559569485--> |
 

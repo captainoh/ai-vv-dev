@@ -44,6 +44,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_tag_width.py` | Tag 의 «숨은 번호» 가 폭·식별자 계산에서 빠지나 — 체계 §4.3.1 | — |
 | `test_gen_tags.py` | `gen_tags.py` — Tag 사전이 실물을 비추나 · 펜스 제외 · **동기화 범위와 제외 표시** | — |
 | `test_check_d15.py` | `검사 D15` — 자릿수 · 하이픈 · 겹친 닻 · 닻 없는 참조 | — |
+| `test_check_d32.py` | `검사 D32` — 폴더 안 절 번호 유일성 · **범위 좁힘** | — |
 | `test_tag_directive.py` | 기계 지시 `tag:` — 파싱 · `no_check`(검사) · `fixed`(갱신) | — |
 | `test_tag_path_form.py` | Tag 정규식이 «경로형» 을 읽나 — 검출 넷 · **동작** 하나 | — |
 | `test_prefix_retirement.py` | 접두형 → 별명 내포형 이행 · **기록 행·코드 span 대조군** | — |

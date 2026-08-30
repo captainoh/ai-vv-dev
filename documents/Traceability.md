@@ -149,12 +149,12 @@ tag: t180225282494
 | [SR-39]<!--r152053730242--> 답변 가독성 | `rule_monitoring_design` | **[§3.2](SDD/rule_monitoring_design.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
 | [SR-40]<!--r260158705239--> 문서 신설 «환기» | `rule_monitoring_design` | **[§3.7](SDD/rule_monitoring_design.md)<!--r624051512088-->** | `hook H2` 확장 |
 | [SR-41]<!--r659844952337--> 환기의 «이행» | `rule_monitoring_design` | **[§3.8](SDD/rule_monitoring_design.md)<!--r499634772542-->** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
-| [SR-47]<!--r978710856005--> 마감 «완결성» | `rule_monitoring_design` | **[§3.11](SDD/rule_monitoring_design.md)<!--r768867648912-->** | `hook H10`(`Stop` · `H8` 과 문턱 독립) |
+| [SR-47]<!--r978710856005--> 마감 «완결성» | `rule_monitoring_design` | **[§3.13](SDD/rule_monitoring_design.md)<!--r768867648912-->** | `hook H11`(`Stop` · `H8` 과 문턱 독립) |
 | [SR-48]<!--r235692438259--> 진행 중의 «나이» | `rule_monitoring_design` | **[§2.3](SDD/rule_monitoring_design.md)<!--r132571989905-->** | `검사 W15`(상태 검사기 · 문턱 조절) |
 | [SR-17]<!--r752303719889--> 회귀 점검 | `rule_monitoring_design` | **[§9](SDD/rule_monitoring_design.md)<!--r640768083103-->** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
 | [SR-42]<!--r398065835275--> 사슬 대조 | `rule_monitoring_design` | **[§10](SDD/rule_monitoring_design.md)<!--r199281884634-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
 | [SR-18]<!--r838906753666--> 줄끝 — 원인 | `rule_monitoring_design` | **[§11](SDD/rule_monitoring_design.md)<!--r962239496057-->** | `write_bytes` 규칙 |
-| [SR-66]<!--r822742061632--> 줄끝 — 결과 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262--> · [§11.1](SDD/rule_monitoring_design.md)<!--r712779102028-->** | `검사 E5` — 문서의 CR 바이트 |
+| [SR-66]<!--r822742061632--> 줄끝 — 결과 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262--> · [§11.4](SDD/rule_monitoring/09_eol.md)<!--r696778859170-->** | `검사 E5` — 문서의 CR 바이트 |
 | [SR-46]<!--r278053714655--> 문서 → 코드 심볼 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** | `검사 R4` — `검사 R3` 의 거울상 |
 | [SR-19]<!--r666153105159--> 검사가 언어에 안 매인다 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** | 언어 표 — 대상 0건이면 알린다 |
 | [SR-55]<!--r788271081410--> Tag 표기의 금지 조항 | `rule_monitoring_design` | **[§13.2](SDD/rule_monitoring_design.md)<!--r847302615594-->** | `검사 D15` — 중첩 · 표시 글자 · 열쇠 없는 링크 (2026-08-25) |

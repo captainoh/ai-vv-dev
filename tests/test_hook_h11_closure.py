@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""hook `H10` — 닫은 시점에 «완료 등재가 따라왔나» (SR-47 · SDD §3.11 · 2026-08-30).
+"""hook `H11` — 닫은 시점에 «완료 등재가 따라왔나» (SR-47 · SDD §3.13 · 2026-08-30).
 
 🔴 이 층이 메우는 자리는 «뺐는데 넣지 않은 것» 이다.
    `검사 W11` 은 §1 에 «남아» 있는데 닫힌 것을 잡고, `hook H8` 은 문턱이
@@ -140,10 +140,10 @@ class TestNoRefire(unittest.TestCase):
     def test_our_own_output_stops_the_refire(self):
         import json
         with TempRepo() as r:
-            said = json.dumps({"type": "attachment", "content": H.H10_HEAD + " — x"},
+            said = json.dumps({"type": "attachment", "content": H.H11_HEAD + " — x"},
                               ensure_ascii=False)
             t = self._transcript(r.root, said)
-            self.assertTrue(H._said_before(t, H.H10_HEAD))
+            self.assertTrue(H._said_before(t, H.H11_HEAD))
 
     def test_writing_the_marker_is_not_saying_it(self):
         """이 코드를 «편집하는» 세션에서 판정이 스스로 꺼지면 안 된다."""
@@ -151,9 +151,9 @@ class TestNoRefire(unittest.TestCase):
         with TempRepo() as r:
             writing = json.dumps({"type": "assistant", "message": {"content": [
                 {"type": "tool_use", "name": "Edit",
-                 "input": {"new_string": H.H10_HEAD}}]}}, ensure_ascii=False)
+                 "input": {"new_string": H.H11_HEAD}}]}}, ensure_ascii=False)
             t = self._transcript(r.root, writing)
-            self.assertFalse(H._said_before(t, H.H10_HEAD))
+            self.assertFalse(H._said_before(t, H.H11_HEAD))
 
 
 if __name__ == "__main__":

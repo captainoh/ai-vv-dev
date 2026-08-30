@@ -1837,6 +1837,7 @@ def _code_types() -> dict:
         "D26": frozenset({"ocd"}),
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
+        "D32": frozenset({"rule_file"}),  # 폴더가 된 문서의 «조각» 이 대상이다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
@@ -3309,6 +3310,53 @@ def _section_body(lines: list[str], marker: str) -> list[str] | None:
                 break
         body.append(line)
     return body
+
+
+# ── D32 폴더가 된 문서 안에서 절 번호가 겹쳤다 (체계 §3.15 · v8.161) ─────────
+#   🔴 «폴더 하나 = 절 번호 공간 하나» 다. 조각을 열면 그 파일의 번호만 보여
+#      다른 조각과 겹쳤는지는 «구조적으로» 안 보인다 — 열네 파일을 함께 펼쳐야 안다.
+#   🔴 대상을 `rule_file` 로 «좁히는 것» 이 이 검사의 전부다. 문서마다 독립인
+#      `Analysis/`·`Decisions/` 를 함께 세면 각 문서의 §1~§7 이 전부 걸려
+#      실측 3건이 **1,248건**이 된다(2026-08-30).
+#   🔴 코드 펜스 안은 «예시» 라 세지 않는다 — `검사 D14` 와 같은 규율이다.
+SEC_TITLE = re.compile(r"^#{2,6}\s+§?(\d+(?:\.\d+)*)[\s.]")
+
+
+def check_section_numbers(root: Path, docs_dir: Path) -> list[Finding]:
+    """D32 «폴더가 된 문서» 안에서 한 절 번호를 둘 이상이 썼다 (체계 §3.15).
+
+    🔴 «폴더» 로 묶는다 — 파일 하나로 보면 정상이라 아무도 못 본다.
+    🔴 조각 하나뿐인 폴더도 본다 — 한 파일 «안» 의 중복이 실측 2건이었다.
+    """
+    groups: dict[str, list[tuple[str, str, int]]] = {}
+    for path in sorted(docs_dir.rglob("*.md")):
+        try:
+            d = load(path, root)
+        except Exception:
+            continue
+        if (d.frontmatter.get("type") or "").strip() != "rule_file":
+            continue
+        key = d.rel.rsplit("/", 1)[0]
+        for i, line in enumerate(d.lines, 1):
+            if d.in_fence[i - 1]:
+                continue
+            m = SEC_TITLE.match(line)
+            if m:
+                groups.setdefault(key, []).append((m.group(1), d.rel, i))
+    out: list[Finding] = []
+    for key, items in sorted(groups.items()):
+        seen: dict[str, tuple[str, int]] = {}
+        for num, rel, i in items:
+            if num in seen:
+                first = seen[num]
+                out.append(Finding(
+                    "D32", rel, i,
+                    f"절 번호 §{num} 이 이 폴더에서 이미 쓰였다 — {first[0]}:{first[1]}",
+                    "폴더 하나가 절 번호 공간 하나다 (체계 §3.15) — "
+                    "뒤엣것에 빈 번호를 준다. 절 닻을 «먼저» 심으면 참조가 따라온다"))
+            else:
+                seen[num] = (rel, i)
+    return out
 
 
 def check_step_registry(root: Path) -> list[Finding]:
@@ -4834,13 +4882,14 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_code_registry(root)
     findings += check_layer_codes(root)
     findings += check_step_registry(root)
+    findings += check_section_numbers(root, docs_dir)
     return findings
 
 
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -4884,6 +4933,7 @@ CODE_DESC = {
     "D29": "별명과 목적지가 어긋났다",
     "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
     "D31": "설계 지도에 없는 Unit 이 있다",
+    "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",

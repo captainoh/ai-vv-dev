@@ -53,7 +53,7 @@ NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.n
 NEW_DIR_LINE = re.compile(r"^\s*🔴 " + NEW_DIR_MARK, re.M)
 SKILL_MARK = "ai-agent-skills:doc-place"        # ← Skill 도구 호출
 H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
-H10_HEAD = "[H10] 작업을 닫았는데 완료 등재가 없다"        # ← 우리 자신의 출력 (SR-47)
+H11_HEAD = "[H11] 작업을 닫았는데 완료 등재가 없다"        # ← 우리 자신의 출력 (SR-47)
 CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
 #   ↑ 🔴 `check_docs.CLOSING_UNIT` 과 «같은 것» 이다. import 하지 않은 이유는 그 모듈이
 #     무겁고 Stop 은 턴마다 도는 자리이기 때문이다(`is_real_user_turn` 과 같은 판단).
@@ -444,7 +444,7 @@ def _closed_unit(path: str) -> bool:
 
 
 def _registered(root: Path, unit: str) -> bool:
-    """완료 아카이브 어디에 이 단위를 가리키는 링크가 있나 (SDD §3.11).
+    """완료 아카이브 어디에 이 단위를 가리키는 링크가 있나 (SDD §3.13).
 
     🔴 **열쇠가 갈린다** — 경위 링크가 «닫히는 단위» 를 가리키지 않는다(2026-08-30 실측).
        `Works/` 는 `walkthrough.md` 를 걸므로 **그 폴더** 로 맞추고,
@@ -496,7 +496,7 @@ def _covered_by_parent(unit_path: str, running: str) -> bool:
 
 
 def unregistered_closures(root: Path, paths: list[str]) -> list[str]:
-    """H10 — 닫았는데 «진행 중에도 완료에도» 없는 단위 (SR-47 · SDD §3.11).
+    """H11 — 닫았는데 «진행 중에도 완료에도» 없는 단위 (SR-47 · SDD §3.13).
 
     🔴 `검사 W11` 과 «반대» 조건이다 — 저쪽은 §1 에 «남아» 있는데 닫힌 것을 잡는다.
        여기는 §1 에서 «빠졌는데» 등재도 안 된 것, 곧 «사라진» 작업이다.
@@ -672,15 +672,15 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
             say("  «지금» 이 가장 싸다 — 커밋 전이라 절 번호 한 줄로 끝난다.")
             say("  · 목록은 `check_all` 3단계가 갖는다. 여기서는 코드와 증감만 낸다.")
-    # H10 — 닫았는데 완료 등재가 없나 (SR-47 · SDD §3.11 · « 세션 전체»)
+    # H11 — 닫았는데 완료 등재가 없나 (SR-47 · SDD §3.13 · « 세션 전체»)
     #    🔴 문턱이 H8 과 «독립» 이다 — 저쪽은 「Project_Task 를 고쳤나」라
     #       등재를 안 하면 애초에 돌지 않는다. 잡아야 할 쪽에서 침묵하는 것이 신설 근거다.
     if all_paths and transcript is not None:
         gone = unregistered_closures(Path.cwd(), all_paths)
-        if gone and not _said_before(transcript, H10_HEAD):
+        if gone and not _said_before(transcript, H11_HEAD):
             said = True
             head = " · ".join(gone[:3]) + (" 외" if len(gone) > 3 else "")
-            say(f"{H10_HEAD} — {head}")
+            say(f"{H11_HEAD} — {head}")
             say("  진행 중에서 뺐는데 완료 아카이브에도 없다 — 그 작업이 «사라졌다».")
             say("  · 마감 절차는 `doc-work` §2.3 이 갖는다 — 등재 · 닻 승계 · 구간 판정.")
             say("  🔴 «아직 안 끝났다» 면 진행 중에 되돌린다 — 닫힌 채 목록 밖인 것이 문제다.")

@@ -219,5 +219,8 @@
     "documents/documentation_system/03a_chain.md": "71710d364d82eebc9aff718af7db4776b880ebbef94379c192915090844f251d",
     "documents/documentation_system/03b_non_chain.md": "3bbd1065ff95a33fe22f8283407f1d7854bff58a8469a86782941dcd17ac9e76",
     "documents/documentation_system/04_format.md": "0f828bafd0e7524dfe884e3903f794417b727336237bd7f9a54ef5b27da0bca0"
+  },
+  "documents/Works/task_staleness_check/work_plan.md": {
+    "scripts/check_docs.py": "f6b9ce0cc451e1cf5644e26fc61752cbe3eeb294525d02ba3e3582ca67129191"
   }
 }

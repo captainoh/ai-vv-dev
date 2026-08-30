@@ -430,6 +430,7 @@ tag: t489237488650
 | `tag_regex_path_blind` | [Tag 정규식 경로형 대응](tag_regex_path_blind/walkthrough.md)<!--r819789941618--> | 2026-08-22 |
 | `tag_skip_marking` | [남은 28건에 제외 표시](tag_skip_marking/walkthrough.md)<!--r723841559817--> | 2026-08-22 |
 | `task_item_length_metric` | [`검사 W8` 항목 길이 계측](task_item_length_metric/walkthrough.md)<!--r476011999261--> | 2026-08-15 |
+| `task_staleness_check` | [진행 중 항목의 경과 일수](task_staleness_check/walkthrough.md)<!--r516857643824--> | 2026-08-30 |
 | `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |
 | `test_feature_axis` | [죽어 있던 검사를 찾았다](test_feature_axis/walkthrough.md)<!--r296968019780--> | 2026-08-28 |
 | `test_runner_of_record` | [정본 실행기를 실물에 맞췄다](test_runner_of_record/walkthrough.md)<!--r593827407642--> | 2026-08-25 |

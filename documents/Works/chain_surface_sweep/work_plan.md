@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-30
-status: draft
+status: closed
 tag: t699690265776
 source:
   - scripts/check_surface.py

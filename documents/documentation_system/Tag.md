@@ -341,7 +341,7 @@ tag: t185390181258
 | WP-3.8 | `748051812498` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 44 |
-| WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 63 |
+| WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 70 |
 | WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 3 |
 | Works색인 | `837563644203` |  |  | [03b_non_chain.md](03b_non_chain.md) | 3.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 3 |
 | absence_declaration_census | `611926000753` |  |  | [absence_declaration_census.md](../Analysis/absence_declaration_census.md) | (파일) | 2 |
@@ -569,7 +569,7 @@ tag: t185390181258
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](../Project_Task/completed_271_300.md) | (파일) | 31 |
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](../Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](../Project_Task/completed_331_360.md) | (파일) | 31 |
-| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 5 |
+| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 6 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -753,9 +753,10 @@ tag: t185390181258
 | entry_2026-08-29_version_retired | `240304063644` |  |  | [entry_2026-08-29_version_retired.md](../Project_Task/completed_331_360/entry_2026-08-29_version_retired.md) | (파일) | 5 |
 | entry_2026-08-29_when_to_call | `936746482905` |  |  | [entry_2026-08-29_when_to_call.md](../Project_Task/completed_331_360/entry_2026-08-29_when_to_call.md) | (파일) | 1 |
 | entry_2026-08-30_family_table_copies | `697602307781` |  |  | [entry_2026-08-30_family_table_copies.md](../Project_Task/completed_361_390/entry_2026-08-30_family_table_copies.md) | (파일) | 1 |
-| entry_2026-08-30_handoff_skill_rejected | `115883964071` |  |  | [entry_2026-08-30_handoff_skill_rejected.md](../Project_Task/completed_361_390/entry_2026-08-30_handoff_skill_rejected.md) | (파일) | 4 |
+| entry_2026-08-30_handoff_skill_rejected | `115883964071` |  |  | [entry_2026-08-30_handoff_skill_rejected.md](../Project_Task/completed_361_390/entry_2026-08-30_handoff_skill_rejected.md) | (파일) | 5 |
 | entry_2026-08-30_impl_header_rows | `842917892520` |  |  | [entry_2026-08-30_impl_header_rows.md](../Project_Task/completed_331_360/entry_2026-08-30_impl_header_rows.md) | (파일) | 1 |
 | entry_2026-08-30_polysemy_bitten | `339331747934` |  |  | [entry_2026-08-30_polysemy_bitten.md](../Project_Task/completed_361_390/entry_2026-08-30_polysemy_bitten.md) | (파일) | 1 |
+| entry_2026-08-30_prior_work_lookup | `409350041309` |  |  | [entry_2026-08-30_prior_work_lookup.md](../Project_Task/completed_361_390/entry_2026-08-30_prior_work_lookup.md) | (파일) | 1 |
 | entry_2026-08-30_sdd_changelog_backfill | `532081074803` |  |  | [entry_2026-08-30_sdd_changelog_backfill.md](../Project_Task/completed_361_390/entry_2026-08-30_sdd_changelog_backfill.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](../Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 5 |
@@ -1153,6 +1154,7 @@ tag: t185390181258
 | phase_98 | `908401791285` |  |  | [phase_98.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_98.md) | (파일) | 3 |
 | phase_99 | `638818223060` |  |  | [phase_99.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_99.md) | (파일) | 3 |
 | phase_99 | `850641425634` |  |  | [phase_99.md](../Implementation/documentation_system/doc_rules/feature_task/phase_99.md) | (파일) | 4 |
+| prior_work_lookup_tradeoff | `907825541602` |  |  | [prior_work_lookup_tradeoff.md](../Analysis/prior_work_lookup_tradeoff.md) | (파일) | 2 |
 | relation_check_directions | `751032185240` |  |  | [relation_check_directions.md](../Analysis/relation_check_directions.md) | (파일) | 1 |
 | rule_monitoring_design | `141733652089` |  |  | [rule_monitoring_design.md](../SDD/rule_monitoring_design.md) | (파일) | 82 |
 | se_document_chain_ocd_syrs_sdd_impl | `977718749634` |  |  | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | (파일) | 5 |
@@ -1861,7 +1863,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 722 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 723 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 138 |
@@ -1905,7 +1907,7 @@ tag: t185390181258
 | 체계 §3.7.1 | `735190863423` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.7.1 어디에 두나 — `Works/` 와 `Integr… | 23 |
 | 체계 §3.8 | `255637057060` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8 Works — 비기능 작업 | 39 |
 | 체계 §3.8.1 | `437816781805` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.1 두 계획서의 차이 (네 번째 항목 추가) | 17 |
-| 체계 §3.8.2 | `386806687344` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 14 |
+| 체계 §3.8.2 | `386806687344` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.2 `work_task.md` 와 `walkthrou… | 13 |
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 78 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |

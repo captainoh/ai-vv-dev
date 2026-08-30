@@ -72,7 +72,7 @@ source:
 | 1 | **등급 2층 분리** | `--strict` 가 **볼드 밀도 하나로도** 답변을 되돌린다 |
 | 2 | **`stop_hook_active` 처리** | **무한루프** — 되돌린 답변이 또 걸리면 빠져나오지 못한다 |
 
-**2번은 `session_close_notice.py` 에 이미 있고 `check_answer.py` 에만 없다.**
+**2번은 `session_close_notice.py` 에 이미 있고 `check_answer.py` 에만 없다**(2026-08-06 실측)**.**
 같은 `Stop` 이벤트를 쓰는 두 스크립트가 **다른 방어를 갖고 있는 상태**다.
 
 #### 등급 축 — 문서의 축을 그대로 쓸 수 없다

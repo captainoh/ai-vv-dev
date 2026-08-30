@@ -108,7 +108,7 @@ tag: t185390181258
 | ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 19 |
 | ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 14 |
 | CHANGELOG | `553425725805` |  |  | [CHANGELOG.md](../SyRS/CHANGELOG.md) | (파일) | 7 |
-| CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](CHANGELOG.md) | (파일) | 197 |
+| CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](CHANGELOG.md) | (파일) | 198 |
 | CHANGELOG | `652601066923` |  |  | [CHANGELOG.md](../SDD/typed_manifest/CHANGELOG.md) | (파일) | 1 |
 | CHANGELOG | `720285140289` |  |  | [CHANGELOG.md](../SDD/rule_monitoring/CHANGELOG.md) | (파일) | 31 |
 | CHANGELOG | `768947096275` |  |  | [CHANGELOG.md](../Project_Task/CHANGELOG.md) | (파일) | 1 |
@@ -268,11 +268,11 @@ tag: t185390181258
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 11 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 74 |
 | SR-31 | `987475076542` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 83 |
-| SR-32 | `561898453301` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 105 |
+| SR-32 | `561898453301` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 106 |
 | SR-33 | `875951831942` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 80 |
 | SR-34 | `548586679669` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 104 |
 | SR-36 | `819939602229` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 67 |
-| SR-37 | `955597073367` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 44 |
+| SR-37 | `955597073367` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 45 |
 | SR-38 | `901241810152` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 37 |
 | SR-39 | `152053730242` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 56 |
 | SR-40 | `260158705239` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 50 |
@@ -282,7 +282,8 @@ tag: t185390181258
 | SR-44 | `587004512699` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
 | SR-45 | `779814695026` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
 | SR-46 | `278053714655` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 6 |
-| SR-47 | `978710856005` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 8 |
+| SR-47 | `978710856005` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 11 |
+| SR-48 | `235692438259` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 6 |
 | SR-50 | `685513327852` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 30 |
 | SR-51 | `596892647678` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 9 |
 | SR-52 | `565875248294` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 38 |
@@ -554,6 +555,7 @@ tag: t185390181258
 | change_log_2026-08-29_v8.156_module_project_task | `790996412998` |  |  | [change_log_2026-08-29_v8.156_module_project_task.md](Changelog/change_log_2026-08-29_v8.156_module_project_task.md) | (파일) | 2 |
 | change_log_2026-08-29_v8.157_greenfield_branch | `903387521688` |  |  | [change_log_2026-08-29_v8.157_greenfield_branch.md](Changelog/change_log_2026-08-29_v8.157_greenfield_branch.md) | (파일) | 1 |
 | change_log_2026-08-30_v8.158_impl_header_rows | `942619440794` |  |  | [change_log_2026-08-30_v8.158_impl_header_rows.md](Changelog/change_log_2026-08-30_v8.158_impl_header_rows.md) | (파일) | 2 |
+| change_log_2026-08-30_v8.159_task_staleness_check | `329788129834` |  |  | [change_log_2026-08-30_v8.159_task_staleness_check.md](Changelog/change_log_2026-08-30_v8.159_task_staleness_check.md) | (파일) | 1 |
 | claude_memory_system | `827585985672` |  |  | [claude_memory_system.md](../Reference/claude_memory_system.md) | (파일) | 9 |
 | claude_session_context | `940307286501` |  |  | [claude_session_context.md](../Reference/claude_session_context.md) | (파일) | 3 |
 | claude_structure | `423836016114` |  |  | [claude_structure.md](../Reference/claude_structure.md) | (파일) | 7 |
@@ -1011,7 +1013,7 @@ tag: t185390181258
 | phase_168 | `263763453850` |  |  | [phase_168.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_168.md) | (파일) | 2 |
 | phase_168 | `936341832101` |  |  | [phase_168.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_168.md) | (파일) | 2 |
 | phase_169 | `156355179503` |  |  | [phase_169.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_169.md) | (파일) | 3 |
-| phase_169 | `723538240350` |  |  | [phase_169.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_169.md) | (파일) | 2 |
+| phase_169 | `723538240350` |  |  | [phase_169.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_169.md) | (파일) | 3 |
 | phase_169 | `974293470103` |  |  | [phase_169.md](../Implementation/Skills/doc_procedure/feature_task/phase_169.md) | (파일) | 2 |
 | phase_16_fold_display | `345664975979` |  |  | [phase_16_fold_display.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_16_fold_display.md) | (파일) | 2 |
 | phase_17 | `248278085249` |  |  | [phase_17.md](../Implementation/tag_tool/gen_tags/feature_task/phase_17.md) | (파일) | 3 |
@@ -1573,7 +1575,7 @@ tag: t185390181258
 | work_plan | `836940419171` |  |  | [work_plan.md](../Works/doc_code_consistency_sweep/work_plan.md) | (파일) | 6 |
 | work_plan | `838293803200` |  |  | [work_plan.md](../Works/changelog_generator_generalize/work_plan.md) | (파일) | 3 |
 | work_plan | `841278902834` |  |  | [work_plan.md](../Works/generated_index_exemption/work_plan.md) | (파일) | 7 |
-| work_plan | `848056311167` |  |  | [work_plan.md](../Works/task_staleness_check/work_plan.md) | (파일) | 5 |
+| work_plan | `848056311167` |  |  | [work_plan.md](../Works/task_staleness_check/work_plan.md) | (파일) | 7 |
 | work_plan | `853573408802` |  |  | [work_plan.md](../Works/doc_system_migration/work_plan.md) | (파일) | 7 |
 | work_plan | `856403233434` |  |  | [work_plan.md](../Works/stale_cleanup/work_plan.md) | (파일) | 2 |
 | work_plan | `856759950051` |  |  | [work_plan.md](../Works/tag_path_rule/work_plan.md) | (파일) | 5 |
@@ -1863,6 +1865,7 @@ tag: t185390181258
 | 범위밖 | `957727272078` |  |  | [typed_manifest_design.md](../SDD/typed_manifest_design.md) | 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본… | 0 |
 | 보는단위 | `627927397719` |  |  | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2.1 보는 단위가 다르다 — 이것이 층을 가른다 | 1 |
 | 사용자역할 | `192621043237` |  |  | [OCD.md](../OCD/OCD.md) | 1. 사용자 역할 | 1 |
+| 상태검사집합 | `132571989905` |  |  | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2.3 상태 검사기 — 경로가 셋이고, 검사 «집합» 이 다… | 1 |
 | 스킬감시 | `224911059522` |  |  | [skill_layer_design.md](../SDD/skill_layer_design.md) | 4. 이 층은 어떻게 감시되나 | 1 |
 | 스킬묶음 | `794295322084` |  |  | [skill_layer_design.md](../SDD/skill_layer_design.md) | 2. 묶음 — 함께 움직이는 것끼리 | 1 |
 | 스킬배포 | `849380673696` |  |  | [skill_layer_design.md](../SDD/skill_layer_design.md) | 3. 배포 — 여기서 정하지 않는다 | 1 |
@@ -1947,7 +1950,7 @@ tag: t185390181258
 | 체계 §4.5 | `486376480671` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5 수치는 손으로 적지 않는다 | 22 |
 | 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 2 |
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 9 |
-| 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 55 |
+| 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 56 |
 | 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 138 |
 | 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 44 |
 | 체계 §4.7 | `329403770371` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7 네이밍 | 6 |

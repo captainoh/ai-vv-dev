@@ -40,6 +40,7 @@ source:
 | `table_cols` | 표 열 수 상한 | `W7` |
 | `min_lines` | 이보다 짧으면 밀도를 판정하지 않는다 | `W5`·`W6` |
 | `task_item_chars` | `Project_Task` 항목 길이 상한 — **본문 기준** | `W8` |
+| `task_stale_days` | 진행 중 항목이 **열린 채 며칠**인가 — 진척서의 `updated` | `W15` |
 
 > **`task_item_chars` 는 «본문» 을 잰다**(2026-08-15 · 체계 `v8.48`) —
 > 링크를 표시 텍스트로 바꾼 뒤 센다(count). 원문으로 세면 **URL 길이가 값을 좌우해**

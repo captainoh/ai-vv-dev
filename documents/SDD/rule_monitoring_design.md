@@ -5,7 +5,7 @@ status: reviewed
 tag: t141733652089
 implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34,
              SR-37, SR-38, SR-39, SR-40, SR-41, SR-42, SR-43, SR-44, SR-45,
-             SR-46, SR-47, SR-55, SR-62, SR-64, SR-65, SR-72, SR-73]
+             SR-46, SR-47, SR-48, SR-55, SR-62, SR-64, SR-65, SR-72, SR-73]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)

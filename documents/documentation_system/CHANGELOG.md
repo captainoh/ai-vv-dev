@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-08-30 | `v8.159` | [진행 중 항목의 «나이» 를 재는 `W15` 를 열었다](Changelog/change_log_2026-08-30_v8.159_task_staleness_check.md)<!--r329788129834--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 목록에 `W15` 한 행 |
 | 2026-08-30 | `v8.158` | [머리글 필수 행을 `Implementation` 계열까지 열었다](Changelog/change_log_2026-08-30_v8.158_impl_header_rows.md)<!--r942619440794--> | 04_format.md §4.1.1<!--r561244327749--> — 계열 표 2행 · 읽는 규칙 한 줄 |
 | 2026-08-29 | `v8.157` | [§10 이 brownfield 전용임을 밝혔다](Changelog/change_log_2026-08-29_v8.157_greenfield_branch.md)<!--r903387521688--> | 10_adoption.md §10.1<!--r118440139866--> — 안내 한 줄 |
 | 2026-08-29 | `v8.156` | [module 에 `Project_Task.md` 를 조건부로 연다](Changelog/change_log_2026-08-29_v8.156_module_project_task.md)<!--r790996412998--> | 01_scope.md §1.3<!--r639647583761--> — 채택 표 한 행 · 경계 규칙 신설 |

@@ -3,7 +3,10 @@
 """문서 서식·정합성 검사기 (공용).
 
 명세: ai_agent_skills/documents/Works/skillization/work_plan.md §4
-규칙: ai_agent_skills/documents/documentation_system/04_format.md §4.6 · §4.2.1 · §4.2.2 · §4.6.1 · §5.2 · §5.3
+규칙: ai_agent_skills/documents/documentation_system/ — 🔴 한 파일이 아니다 (2026-08-30 정정)
+  04_format.md   §4.1.1 머리글 · §4.2.x frontmatter · §4.3.1 Tag · §4.9 상위 링크
+  04a_checks.md  §4.6 검사 목록 · §4.6.1 골격과 사건 트리거
+  05_lifecycle.md §5.2 구역별 수명주기 · §5.3 정정 · §5.4 손댈 때 함께
 
   E1  고아 표 행          표가 끊겨 파이프가 글자 그대로 찍힌다
   E2  안 닫힌 코드블록     뒷부분이 통째로 코드로 렌더된다
@@ -19,12 +22,16 @@
   R2  가리키는 절이 없다    표지는 맞는데 그 문서에 그 절이 없다 (§4.3.1) — E3 는 파일까지만 본다
   R4  없는 코드 심볼       문서가 «지금 있는 것처럼» 적은 이름이 코드에 없다 (SR-46)
   L1  type ↔ 폴더 불일치   수명주기를 type 에서 유도하므로 뒤바뀐다 (§4.2.2)
-  L2  상위 링크 표기 누락   Works 계획서가 상위/변경 대상/없는 이유를 안 밝혔다 (§4.9)
+  L2  상위 링크 표기 누락   계획서·사슬 문서·phase 가 셋 중 하나를 안 밝혔다 (§4.9 · v8.160)
   L3  정정 배너 누락       status: corrected 인데 배너가 없다 (§5.3)
   F1  frontmatter 누락     type·updated·status
   F2  status 규격 밖       §4.2.1 목록 밖의 값
   F3  frontmatter 필드 규격 밖  §4.2 목록 밖의 «키» (F2 는 값만 본다)
   D1  빈 폴더              체계 §1.1 이 금지
+
+  🔴 위는 «맏이들» 이다 — 전량이 아니다 (2026-08-30 정정).
+     정본은 `CODE_ORDER` 이고 설명은 `CODE_DESC` 가 갖는다. 규격은 `04a_checks.md` §4.6 이다.
+     여기 전량을 적으면 코드가 늘 때마다 이 목록이 낡는다 — 실제로 그렇게 낡았다.
 
 수명주기 판정 (v7.12 · 체계 §4.2.2):
   경로 문자열이 아니라 **type + status** 로 판정한다.
@@ -152,7 +159,7 @@ TYPE_LIFECYCLE = {
     "completed": APPEND, "completed_entry": FROZEN,
     # 🔴 진입점도 여기 넣는다 — 없으면 `.get(t, UPDATE)` 로 «갱신형» 이 되어
     #    §3 완료(누적)의 옛 항목에까지 「기존 줄」 검사가 걸린다.
-    #    `project_task` 는 규격상 «구역별»(§3.12.1)이나, 줄 단위 판정은
+    #    `project_task` 는 규격상 «구역별»(§3.13.1)이나, 줄 단위 판정은
     #    `_completed_zone()` 이 따로 하므로 여기서는 «누적» 으로 둔다.
     "project_task": APPEND, "module_task": APPEND,
     # ── 새 12개 (체계 §4.2.0 셋째 열 · 2026-08-16) ────────────────────
@@ -166,7 +173,8 @@ TYPE_LIFECYCLE = {
     # 짝 문서는 규칙 파일과 같은 «갱신» 이다 — 규칙이 바뀌면 예시도 바뀐다(v8.69).
     "template": UPDATE,
     "changelog": APPEND, "changelog_index": UPDATE, "changelog_entry": FROZEN,
-    # "plan"·"runbook"·"work_plan"·"phase" 는 «전이» 라 status 로 가른다 (아래 lifecycle)
+    # "runbook"·"work_plan"·"phase" 는 «전이» 라 status 로 가른다 (아래 lifecycle)
+#   🔴 옛 값 `plan` 은 2026-08-16 에 회수됐다 — 목록에서 뺐다(2026-08-30 정정).
     #   runbook 은 체계 §4.2 에 처음부터 있었으나 이 표에 없어 .get(t, UPDATE) 로
     #   갱신형이 됐다 — 닫힌 세션 handoff 가 박제로 판정되지 않았다 (2026-07-30 감사).
 }
@@ -228,8 +236,8 @@ ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_i
 #      walkthrough.md          report 46 + 예외 7 (plan 6 · log 1)
 #   그 예외 7건이 이 검사를 만든 계기다 — templates.md 가 `plan` 을 예시로 갖고 있어
 #   하루에 6건이 복제됐다. `L1` 은 Works 가 넷을 다 받으므로 잡지 못했다.
-#   🔴 `type` 값 자체는 아직 옛 것이다 — 새 값(`work_plan` 등)은 예정 51 이 붙인다.
-#      2026-08-16 에 바뀐 것은 «이름» 뿐이라 옛 type 을 그대로 받는다.
+#   🔴 위 실측의 `plan`·`log`·`report` 는 «그때의» type 이다 — 2026-08-16 에 회수됐고
+#      아래 표는 새 값(`work_plan`·`feature_plan`…)을 받는다. 실측 줄은 그때의 사실이라 두었다.
 FILENAME_TYPES = {
     "feature_plan.md": {"feature_plan"},
     "work_plan.md": {"work_plan"},
@@ -265,8 +273,10 @@ LEGACY_NAMES = {
 }
 # 🔴 `walkthrough.md` 만 «Works/ 안» 으로 한정한다 (2026-08-14 · V4 가 잡았다).
 #    `Implementation/` 아래에도 그 이름이 실재하고(triangle_game 9건),
-#    그쪽은 `report` 로 바꿀 수 «없다» — FOLDER_TYPES["Implementation"] 이 {plan, log} 라
-#    고치는 순간 `L1` 이 걸린다. 두 검사가 서로 반대를 요구하게 된다.
+#    그쪽은 `walkthrough` 로 바꿀 수 «없다» — FOLDER_TYPES["Implementation"] 이 그 값을
+#    안 받아 고치는 순간 `L1` 이 걸린다. 두 검사가 서로 반대를 요구하게 된다.
+#    🔴 2026-08-30 정정 — 종전 주석이 그 집합을 `{plan, log}` 로 적고 있었다.
+#       2026-08-16 에 값이 회수돼 지금은 `{feature_plan, feature_task, phase, reference, analysis}` 다.
 #    그 배치가 옳은가는 «다른 판단» 이다(체계는 Implementation 을 2종으로 규정한다).
 #    여기서는 좁게 간다(체계 §4.5.5) — 규격이 확정된 `Works/` 만 본다.
 FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
@@ -408,7 +418,7 @@ class Doc:
             return NAME_LIFECYCLE[self.name]
         t = self.frontmatter.get("type", "")
         if t in TRANSITIONAL:
-            # plan·work_plan — Works/ 는 종료 시 박제, Implementation/ 은 갱신 (§3.4·§3.7.1)
+            # work_plan — Works/ 는 종료 시 박제, Implementation/ 은 갱신 (§3.4·§3.7.1)
             # phase          — 그 Phase 가 닫히면 박제 (체계 §3.13.3)
             # runbook        — 세션 handoff 는 살아 있는 동안 갱신, 닫히면 박제 (§1.4)
             return FROZEN if "closed" in self.status else UPDATE
@@ -746,7 +756,7 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
 
 
 def _is_progress_doc(rel: str) -> bool:
-    """진척·보고 계열인가 — W3 골격 예외의 대상 (체계 §4.6.1 · §3.12.3).
+    """진척·보고 계열인가 — W3 골격 예외의 대상 (체계 §4.6.1 · §3.13.3).
 
     🔴 이름 하나가 아니라 «자리» 로 판정한다. `feature_task` 가 폴더로 나뉘면
        골격이 `feature_task/phase_NN_….md` 로 내려가는데(v8.38), 이름만 보면
@@ -1309,7 +1319,7 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
                 out.append(Finding(
                     "D8", f"{rel}/{f.name}", 0,
                     "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
-                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.8.3 · §3.12.3)"))
+                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §3.8.3 · §3.13.3)"))
         expect = WORK_SET[:2] if in_impl else WORK_SET
         # 🔴 한 «묶음» 안의 이름은 서로 대체한다 (개명 과도기 · Phase 90) —
         #    옛 이름이든 새 이름이든 하나만 있으면 그 몫은 찬 것이다.
@@ -1567,7 +1577,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             queue_prev = None
             if DATE_ITEM.match(line):
                 out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
-                                   "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.12.1)"))
+                                   "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.13.1)"))
             elif (line.startswith("|") and LINK.search(line)
                   and not any(n in line for n in ("work_task", "feature_task"))):
                 out.append(Finding("W8", rel, i, "§1 표 행에 진척서 링크가 없다",
@@ -1599,7 +1609,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
                         "시작한다 — 뒤 문장은 자유다 (체계 §3.13.1)"))
         elif sec == 2 and DATE_ITEM.match(line):
             out.append(Finding("W8", rel, i, "§2 예정에 날짜 목록이 있다",
-                               "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.12.1)"))
+                               "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.13.1)"))
         elif sec == 3 and DATE_ITEM.match(line):
             if not LINK.search(line):
                 out.append(Finding("W8", rel, i, "§3 완료 항목에 링크가 없다",
@@ -1607,7 +1617,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             if item_length(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
                                    f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
-                                   "세부는 링크한 문서가 갖는다 (§3.12.1 — 링크 URL 은 세지 않는다)"))
+                                   "세부는 링크한 문서가 갖는다 (§3.13.1 — 링크 URL 은 세지 않는다)"))
     return out
 
 
@@ -1671,7 +1681,7 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
             if item_length(line) > th.task_item_chars:
                 out.append(Finding("W8", rel, i,
                                    f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
-                                   "세부는 링크한 문서가 갖는다 (§3.12.1 — 링크 URL 은 세지 않는다)"))
+                                   "세부는 링크한 문서가 갖는다 (§3.13.1 — 링크 URL 은 세지 않는다)"))
     out += _entry_files(root, docs_dir)
     return out
 
@@ -3380,7 +3390,7 @@ MAX_BOLD_PER_10 = 8.0            # W5 볼드 과다   (목표 3 · 1차 래칫)
 MAX_OVERFLOW_PCT = 40.0          # W6 폭 초과     (목표 10 · 1차 래칫)
 MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
-MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.12.1 · 목표 200 · 1차 래칫)
+MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.13.1 · 목표 200 · 1차 래칫)
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
                                  #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
@@ -3458,7 +3468,7 @@ class Thresholds:
     overflow_pct: float = MAX_OVERFLOW_PCT
     table_cols: int = MAX_TABLE_COLS
     min_lines: int = MIN_LINES_FOR_METRIC
-    task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.12.1)
+    task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.13.1)
     task_stale_days: int = MAX_TASK_STALE_DAYS      # W15 — 진행 중 항목의 나이 (SDD §5.1)
     # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · SDD §5.3).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).

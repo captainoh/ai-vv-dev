@@ -31,7 +31,10 @@ SKIP_PARTS = {"__pycache__", ".git", "node_modules", ".pytest_cache"}
 
 # ── 계열별 인용 정규식 ────────────────────────────────────────────
 PATTERNS = {
-    "체계 §":  re.compile(r"체계\s*§\s*(\d+(?:\.\d+)*)"),
+    # 🔴 «표지가 한 번만» 붙는다 — `체계 §4.6.1 · §3.12.3` 처럼 둘째부터는 맨 `§` 다.
+    #    표지를 요구하면 그 뒤가 통째로 안 보인다 — 회차 A 에서 7건을 놓쳤다(2026-08-30).
+    #    그래서 «체계 §» 가 한 번이라도 나온 줄» 이면 그 줄의 맨 `§N` 도 함께 거둔다.
+    "체계 §":  re.compile(r"(?:체계\s*)?§\s*(\d+(?:\.\d+)*)"),
     "요구 SR": re.compile(r"\bSR-(\d+)\b"),
     "검사코드": re.compile(r"검사\s*`?([EFWLRD]\d{1,2})`?"),
     "판 v":    re.compile(r"\bv([78]\.\d+)\b"),
@@ -51,6 +54,9 @@ FIXTURE_DIR = "tests/"
 # 🔴 «번호 없는 제목» — 체계 §8·§9 는 파일 전체를 뜻하고 그 파일은 번호 없는 제목을 쓴다.
 #    그 사실을 «주석 스스로» 밝히고 있으면 제외로 표시한다.
 NO_NUMBER = re.compile(r"번호 없는 제목|폐기 번호")
+# 🔴 «다른 표지» — 한 줄에 `체계 §4.3.1 · SDD §2.3` 처럼 계열이 섞인다.
+#    표지가 있는 줄만 본다는 규칙만으로는 뒤엣것을 체계 것으로 오독한다(실측 1건).
+OTHER_MARK = ("SDD", "SyRS", "OCD", "MRS", "ADR", "계획서", "명세", "SyRS_", "이 문서")
 # 🔴 «예시 문자열» — 백틱 안에서 «표기 변환» 을 보이는 자리다. 인용이 아니라 «자료» 다.
 BACKTICKED = re.compile(r"`[^`]*`")
 
@@ -120,9 +126,16 @@ def scan(root: Path) -> tuple[list[dict], collections.Counter]:
     for p in sources(root):
         rel = p.relative_to(root).as_posix()
         for lineno, text in comment_lines(p):
+            has_marker = "체계 §" in text or "체계 §" in text.replace(" ", "")
             for kind, pat in PATTERNS.items():
+                if kind == "체계 §" and not has_marker:
+                    continue          # 맨 `§` 는 `SDD §2.3` 일 수도 있다 — 표지가 있는 줄만
                 for m in pat.finditer(text):
                     val = m.group(1)
+                    if kind == "체계 §":
+                        before = text[max(0, m.start() - 12):m.start()].rstrip()
+                        if any(before.endswith(w) for w in OTHER_MARK):
+                            continue          # 남의 계열이다 — 세지도 않는다
                     seen[kind] += 1
                     if val in truth[kind]:
                         continue

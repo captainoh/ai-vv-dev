@@ -74,7 +74,8 @@ REQUIRED_FM = ("type", "updated", "status")
 
 # ── CLI 규격 frontmatter 를 쓰는 파일 — 문서 체계 규격이 «적용되지 않는다» ──
 #   (2026-08-08 · Phase 58). SKILL.md 는 AI CLI 로더가 읽는 산출물이고
-#   name·description·version 이 그 규격이다. type·updated·status 를 요구하면
+#   name·description 이 그 규격이다(`version` 은 2026-08-29 에 회수됐다 — `ADR-0024`).
+#   type·updated·status 를 요구하면
 #   🔴 «CLI 가 못 읽는 것» 을 강요하게 된다 — 규격이 둘인 것이지 위반이 아니다.
 #   실측: --docs skills 에서 F1 33 + F3 30 = 오탐 63건(전체의 45%).
 #   🔴 면제는 «파일 이름» 이다 — 폴더로 넓히면 `references/` 아래가 통째로 침묵한다.

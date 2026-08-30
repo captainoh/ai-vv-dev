@@ -971,11 +971,14 @@ class TestWarningBaseline(unittest.TestCase):
 class TestSkillFileExempt(unittest.TestCase):
     """`SKILL.md` 는 CLI 규격 frontmatter 를 쓴다 (2026-08-08 · Phase 58).
 
-    🔴 규격이 «둘» 인 것이지 위반이 아니다 — `name`·`description`·`version` 은
+    🔴 규격이 «둘» 인 것이지 위반이 아니다 — `name`·`description` 은
        AI CLI 로더가 읽는다. 실측에서 오탐 63건(전체의 45%)이었고,
        그 탓에 `--docs skills` 손잡이가 있어도 **쓸 수 없는 상태**였다.
     """
 
+    # 🔴 `version:` 은 2026-08-29 에 회수됐다(`ADR-0024`) — 그래도 «고정물에는 남긴다».
+    #    면제가 «파일 이름» 으로 걸리는지를 재는 시험이라, 회수된 키가 섞여도 통과해야 한다.
+    #    실물이 아니라 «면제의 폭» 을 재는 자리다.
     CLI_FM = ("---\nname: doc-work\ndescription: 문서 절차\nversion: 0.3.0\n---\n\n"
               "# doc-work\n")
 
@@ -1307,7 +1310,7 @@ class TestRenameWithdrawn(Base):
 
 
 class TestCompletedEntry(Base):
-    """완료 항목이 «파일 하나» 일 때 (체계 §3.12.2 · v8.63).
+    """완료 항목이 «파일 하나» 일 때 (체계 §3.13.2 · v8.63).
 
     🔴 **`W4` 는 「침묵」 쪽으로 깨진다** — 완료 등재를 못 찾으면 종료된 issue 를
        영영 짚지 않는다. 그래서 「잡는다」쪽 시험을 반드시 함께 둔다.
@@ -1355,7 +1358,7 @@ class TestCompletedEntry(Base):
 
 
 class TestSectionRollover(Base):
-    """`W12` 구간이 찼다 — 파일 이름이 상한을 말한다 (체계 §3.12.2).
+    """`W12` 구간이 찼다 — 파일 이름이 상한을 말한다 (체계 §3.13.2).
 
     🔴 **문서 단위에 둔다.** 판정에 «대조» 가 필요 없으므로 `run_one` 에서 돌고,
        그래야 `hook H2` 가 **항목을 적는 그 자리에서** 잡는다.
@@ -1581,7 +1584,7 @@ class TestNewTypeValues(Base):
 
 
 class TestEntryFileChecks(unittest.TestCase):
-    """항목 파일 계열 — `D5` 「경위」 행 · `D9` 색인 대조 (체계 §3.12.2 · 2026-08-17)."""
+    """항목 파일 계열 — `D5` 「경위」 행 · `D9` 색인 대조 (체계 §3.13.2 · 2026-08-17)."""
 
     ENTRY = ("---\ntype: completed_entry\nupdated: 2026-08-17\nstatus: reviewed\n---\n\n"
              "# 2026-08-17 — 무엇\n\n| 항목 | 내용 |\n|---|---|\n"
@@ -1633,7 +1636,7 @@ class TestNumberlessCompleted(Base):
 
     🔴 규격은 *"`module_task.md` 도 대상이다"* 라고 적는데 `sec == 3` 이
        **참이 될 수 없어** `W13`·`W8` 이 그 파일에서 영영 침묵했다.
-       조건이 성립할 수 없는 검사는 실패하지 않고 «일하는 것처럼» 보인다(체계 §3.12.1).
+       조건이 성립할 수 없는 검사는 실패하지 않고 «일하는 것처럼» 보인다(체계 §3.13.1).
     """
 
     HEAD = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n"
@@ -1683,7 +1686,7 @@ class TestTemplateType(Base):
 
 
 class TestCompletedSplit(Base):
-    """`W13` 완료 구역을 «안 나눴다» (체계 §3.12.2).
+    """`W13` 완료 구역을 «안 나눴다» (체계 §3.13.2).
 
     🔴 규격은 *"만들 때부터 · 조건이 없다"* 인데 **「나누었는가」를 묻는 자리가 없었다.**
        `W8` 은 항목의 «링크와 길이» 만 보므로 진입점에 그대로 쌓아도 조용했다(실측).

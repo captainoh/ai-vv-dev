@@ -103,7 +103,7 @@ pwsh install/install.ps1 -Prune     # 삭제·개명을 pull 했다면
 
 ```text
 skills/<new_skill>/{SKILL.md, scripts/} 생성
-   → frontmatter 에 name·description·version 기재, 🔴 절대경로 금지 (→ SR-10)
+   → frontmatter 에 name·description 기재(`version` 은 2026-08-29 에 회수됐다), 🔴 절대경로 금지 (→ SR-10)
    → install.ps1 재실행 (신규 폴더라 배포 산출물이 없다)
        · Codex   : 신규 폴더의 per-item junction 생성
        · gemini  : 신규 폴더 copy

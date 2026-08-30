@@ -5025,7 +5025,7 @@ def load_baseline(root: Path, docs: str) -> dict[str, int] | None:
 def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
     """기준선과 견준다. 늘었으면 1 (SDD §5.2).
 
-    🔴 여기서 기준선을 «쓰지 않는다» — 자동 갱신은 검증이 아니라 우회다(§4.2 「거짓 신선」).
+    🔴 여기서 기준선을 «쓰지 않는다» — 자동 갱신은 검증이 아니라 우회다(`SDD` §4.2 「거짓 신선」).
     """
     now, base = count_warnings(findings), load_baseline(root, docs)
     if base is None:

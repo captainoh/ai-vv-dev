@@ -222,6 +222,8 @@ tag: t185390181258
 | Q-13 | `743369971913` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-162 | `448237194068` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-164 | `753731454025` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-166 | `890879545197` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-167 | `479893449244` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -1426,7 +1428,7 @@ tag: t185390181258
 | work_plan | `134418051349` |  |  | [work_plan.md](../Works/doc_system_rationale_extract/work_plan.md) | (파일) | 3 |
 | work_plan | `138880152982` |  |  | [work_plan.md](../Works/queue_plain_ref/work_plan.md) | (파일) | 0 |
 | work_plan | `142540867210` |  |  | [work_plan.md](../Works/changelog_placement/work_plan.md) | (파일) | 8 |
-| work_plan | `144251768457` |  |  | [work_plan.md](../Works/comment_code_consistency/work_plan.md) | (파일) | 3 |
+| work_plan | `144251768457` |  |  | [work_plan.md](../Works/comment_code_consistency/work_plan.md) | (파일) | 4 |
 | work_plan | `150187615195` |  |  | [work_plan.md](../Works/works_index/work_plan.md) | (파일) | 3 |
 | work_plan | `156795785076` |  |  | [work_plan.md](../Works/chain_skills_alignment/work_plan.md) | (파일) | 1 |
 | work_plan | `168555378549` |  |  | [work_plan.md](../Works/handoff_rule_gaps/work_plan.md) | (파일) | 4 |

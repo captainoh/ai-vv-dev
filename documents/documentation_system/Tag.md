@@ -54,9 +54,10 @@ tag: t185390181258
 | 0020_reject_skeleton_report_check | `181043695259` |  |  | [0020_reject_skeleton_report_check.md](../Decisions/0020_reject_skeleton_report_check.md) | (파일) | 12 |
 | 0021_surface_check_by_external_model | `825763168345` |  |  | [0021_surface_check_by_external_model.md](../Decisions/0021_surface_check_by_external_model.md) | (파일) | 13 |
 | 0022_split_by_hook_not_section | `381956320024` |  |  | [0022_split_by_hook_not_section.md](../Decisions/0022_split_by_hook_not_section.md) | (파일) | 3 |
-| 0023_reject_externalizing_spec_vocabulary | `266369460375` |  |  | [0023_reject_externalizing_spec_vocabulary.md](../Decisions/0023_reject_externalizing_spec_vocabulary.md) | (파일) | 8 |
+| 0023_reject_externalizing_spec_vocabulary | `266369460375` |  |  | [0023_reject_externalizing_spec_vocabulary.md](../Decisions/0023_reject_externalizing_spec_vocabulary.md) | (파일) | 7 |
 | 0024_retire_skill_version_field | `759469513600` |  |  | [0024_retire_skill_version_field.md](../Decisions/0024_retire_skill_version_field.md) | (파일) | 7 |
 | 0025_reject_prior_work_lookup | `518922650258` |  |  | [0025_reject_prior_work_lookup.md](../Decisions/0025_reject_prior_work_lookup.md) | (파일) | 4 |
+| 0026_keep_rejected_alternatives_in_sdd | `416974915716` |  |  | [0026_keep_rejected_alternatives_in_sdd.md](../Decisions/0026_keep_rejected_alternatives_in_sdd.md) | (파일) | 2 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](00_notation.md) | (파일) | 1 |
 | 01_categories | `475985684991` |  |  | [01_categories.md](../SDD/rule_monitoring/01_categories.md) | (파일) | 3 |
 | 01_scope | `885277681207` |  |  | [01_scope.md](01_scope.md) | (파일) | 4 |
@@ -227,7 +228,6 @@ tag: t185390181258
 | Q-167 | `479893449244` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-169 | `404617984368` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-171 | `535869335791` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -582,7 +582,7 @@ tag: t185390181258
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](../Project_Task/completed_271_300.md) | (파일) | 31 |
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](../Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](../Project_Task/completed_331_360.md) | (파일) | 31 |
-| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 13 |
+| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 14 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -773,6 +773,7 @@ tag: t185390181258
 | entry_2026-08-30_polysemy_bitten | `339331747934` |  |  | [entry_2026-08-30_polysemy_bitten.md](../Project_Task/completed_361_390/entry_2026-08-30_polysemy_bitten.md) | (파일) | 1 |
 | entry_2026-08-30_prior_work_lookup | `409350041309` |  |  | [entry_2026-08-30_prior_work_lookup.md](../Project_Task/completed_361_390/entry_2026-08-30_prior_work_lookup.md) | (파일) | 2 |
 | entry_2026-08-30_prior_work_lookup_rejected | `965356334588` |  |  | [entry_2026-08-30_prior_work_lookup_rejected.md](../Project_Task/completed_361_390/entry_2026-08-30_prior_work_lookup_rejected.md) | (파일) | 3 |
+| entry_2026-08-30_rejected_alternatives_stay | `535869335791` |  |  | [entry_2026-08-30_rejected_alternatives_stay.md](../Project_Task/completed_361_390/entry_2026-08-30_rejected_alternatives_stay.md) | (파일) | 1 |
 | entry_2026-08-30_sdd_changelog_backfill | `532081074803` |  |  | [entry_2026-08-30_sdd_changelog_backfill.md](../Project_Task/completed_361_390/entry_2026-08-30_sdd_changelog_backfill.md) | (파일) | 1 |
 | entry_2026-08-30_section_number_uniqueness | `857835285295` |  |  | [entry_2026-08-30_section_number_uniqueness.md](../Project_Task/completed_361_390/entry_2026-08-30_section_number_uniqueness.md) | (파일) | 1 |
 | entry_2026-08-30_syrs_trigger_ssot | `912343533759` |  |  | [entry_2026-08-30_syrs_trigger_ssot.md](../Project_Task/completed_361_390/entry_2026-08-30_syrs_trigger_ssot.md) | (파일) | 1 |
@@ -1923,7 +1924,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 758 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 759 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 138 |
@@ -1959,7 +1960,7 @@ tag: t185390181258
 | 체계 §3.3.1 | `153137256415` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.3.1 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 19 |
 | 체계 §3.4 | `426141148480` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.4 SDD — System Design Descripti… | 46 |
 | 체계 §3.4.0 | `606469517216` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.4.0 helper — 요구가 없는 기능의 자리 (v7.… | 16 |
-| 체계 §3.4.1 | `750361799249` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.4.1 `SDD_Top` / `SDD_sub` 분리 | 26 |
+| 체계 §3.4.1 | `750361799249` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.4.1 `SDD_Top` / `SDD_sub` 분리 | 28 |
 | 체계 §3.4.2 | `399211200371` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 30 |
 | 체계 §3.5 | `942332757555` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.5 Implementation — 계획 (박제 해제) | 22 |
 | 체계 §3.6 | `707445536403` | 체계 | 자동 | [03a_chain.md](03a_chain.md) | 3.6 Implementation — 진척 (`feature… | 2 |

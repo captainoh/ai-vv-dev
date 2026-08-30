@@ -60,7 +60,7 @@ source: [tests/test_eol_write.py]
 |---|---|
 | 요구 | `SyRS` **[SR-18]<!--r838906753666-->** — 품질 |
 | 설계 | **이 절**([DD-RM-10]<!--r962239496057-->) |
-| 시험 | `tests/test_eol_write.py` · **[IT-19]<!--r974738402295-->** |
+| 시험 | `tests/test_eol_write.py` |
 | 절차 | [`Guide/system_internals`](../../Guide/system_internals.md)<!--r471284716543--> — 신선도 절의 세부 |
 
 **절차 문서에만 있던 규칙이었다** — 2026-08-17 에 요구·설계로 올렸다(승격).

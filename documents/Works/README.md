@@ -457,6 +457,7 @@ tag: t489237488650
 | `unverifiable_task_record` | [«가릴 수 없다» 를 기록했다](unverifiable_task_record/walkthrough.md)<!--r974472341313--> | 2026-08-25 |
 | `update_manual` | [구현 계획서: manual.md 문서 내 코드 불일치 수정](update_manual/walkthrough.md)<!--r360176528247--> | 2026-08-25 |
 | `v865_consistency_sweep` | [v8.65 파급 보수](v865_consistency_sweep/walkthrough.md)<!--r136670355312--> | 2026-08-16 |
+| `verification_cell_mapping` | [이사하고 두고 온 것](verification_cell_mapping/walkthrough.md)<!--r161496848594--> | 2026-08-30 |
 | `version_entry_check` | [판 번호와 변경로그를 맞댄다](version_entry_check/walkthrough.md)<!--r752262232259--> | 2026-08-17 |
 | `walkthrough_status_unify` | [walkthrough `status` 통일](walkthrough_status_unify/walkthrough.md)<!--r748247549116--> | 2026-08-14 |
 | `walkthrough_type_integrity` | [walkthrough 의 `type` 정합성](walkthrough_type_integrity/walkthrough.md)<!--r794248830586--> | 2026-08-14 |

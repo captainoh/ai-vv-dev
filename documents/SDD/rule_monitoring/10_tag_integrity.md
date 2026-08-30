@@ -311,10 +311,14 @@ Tag 규격은 [체계 §4.3.1]<!--r813540782699--> 가, 배포본이 닻을 갖�
 |---|---|
 | 판정 일곱 중 여섯 | `scripts/check_docs.py` — `check_tags` |
 | **배포 자리 판정** | 같은 파일 — `check_deploy_tags`(인자 `--deploy-root`) |
-| 회귀 시험 — 배포 자리 | `tests/test_check_docs.py` — `DeployTagsTest` **5건** |
-| 회귀 시험 — **축 수집** | 같은 파일 — `SupplementAxisTest` **3건** |
-| 회귀 시험 — 별명 겹침 | 같은 파일 — `AliasCollisionIsInfoTest` **4건** |
+| 회귀 시험 — 배포 자리 | `tests/test_check_docs.py` — `DeployTagsTest` |
+| 회귀 시험 — **축 수집** | 같은 파일 — `SupplementAxisTest` |
+| 회귀 시험 — 별명 겹침 | 같은 파일 — `AliasCollisionIsInfoTest` |
 | 자동 배선 | `scripts/check_all.py` — 3단계가 작업공간을 찾으면 인자를 붙인다 |
+
+**건수를 뺐다**(2026-08-30) — 이 표는 «어디에서 확인하나» 를 말하는 **지목**이고,
+시험 개수는 그 목적에 기여하지 않으면서 낡는다(작업 원칙 [WP-21]<!--r476959438020-->).
+실제로 `SupplementAxisTest` 는 **3 → 6** 으로 늘어 있었다.
 
 **대조는 «순서» 까지 본다.** 함수 이름만 맞대면 이 절이 정한 것의 절반을 놓친다 —
 `검사 D15` 의 판정 여럿이 **언제 재느냐**에 매여 있기 때문이다.

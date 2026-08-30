@@ -156,6 +156,7 @@ tag: t489237488650
 | `scoring_positive_item` | [아홉 중 여덟을 걸렀다](scoring_positive_item/walkthrough.md)<!--r667456877834--> | 2026-08-28 |
 | `scoring_sheet_rebase` | [채점표를 «시험» 으로 옮겼다](scoring_sheet_rebase/walkthrough.md)<!--r267757369284--> | 2026-08-28 |
 | `sdd_alternatives_placement` | [SDD 본문의 「버린 대안」을 옮길까](sdd_alternatives_placement/walkthrough.md)<!--r250938428894--> | 2026-08-26 |
+| `sdd_changelog_backfill` | [절반은 «빠진 것» 이 아니라 다른 층에 적혀 있었다](sdd_changelog_backfill/walkthrough.md)<!--r440571186883--> | 2026-08-30 |
 | `sdd_decomposition` | [SDD 분해](sdd_decomposition/walkthrough.md)<!--r554423333453--> | 2026-07-30 |
 | `sdd_design_principles` | [설계 원칙 둘을 세운다 (Phase-1)](sdd_design_principles/walkthrough.md)<!--r637689442589--> | 2026-08-09 |
 | `sdd_form_checks` | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639--> | 2026-08-26 |

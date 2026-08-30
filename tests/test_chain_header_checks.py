@@ -59,6 +59,47 @@ class ChainUpstream(unittest.TestCase):
         self.assertEqual([f for f in check_docs.check_upstream(doc) if f.code == "L2"], [])
 
 
+PHASE = """---
+type: phase
+updated: 2026-08-30
+status: {st}
+---
+
+# Phase 1 — 제목
+
+| 항목 | 내용 |
+|------|------|
+{rows}
+"""
+PHASE_REL = "documents/Implementation/U/F/feature_task/phase_01.md"
+
+
+class PhaseUpstream(unittest.TestCase):
+    """`phase` 도 `검사 L2` 가 잰다 (체계 v8.160 · 2026-08-30).
+
+    🔴 `v8.158` 은 「`검사 L2` 가 이미 잰다」로 적었으나 그때는 «한 건도» 보지 않았다.
+       그 거짓 전제가 규격·시험·대기열 셋으로 번졌다 — 이 묶음이 되돌아오는 것을 막는다.
+    """
+
+    def _l2(self, st: str, rows: str):
+        doc = _load(PHASE_REL, PHASE.format(st=st, rows=rows))
+        return [f for f in check_docs.check_upstream(doc) if f.code == "L2"]
+
+    def test_살아_있는_phase_에_둘_다_없으면_잡는다(self):
+        self.assertEqual(len(self._l2("draft", "| **계기** | 무엇 |")), 1)
+
+    def test_상위가_있으면_조용하다(self):
+        self.assertEqual(self._l2("draft", "| **상위** | [계획서](../feature_plan.md) |"), [])
+
+    def test_변경_대상이_있어도_조용하다(self):
+        """셋 중 하나면 된다 — `검사 D12` 의 AND 로는 못 받는 자리다."""
+        self.assertEqual(self._l2("draft", "| **변경 대상** | `check_docs.py` |"), [])
+
+    def test_박제는_건너뛴다(self):
+        """실물 361건 중 348건이 박제다 — 재면 소급이 되어 체계 §5.4 와 어긋난다."""
+        self.assertEqual(self._l2("closed", "| **계기** | 무엇 |"), [])
+
+
 class HeaderEmptyCell(unittest.TestCase):
     def test_required_row_with_empty_cell_is_flagged(self):
         doc = _load("documents/SDD/SDD_Top.md",

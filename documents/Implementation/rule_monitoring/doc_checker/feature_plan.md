@@ -609,6 +609,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-08-30** — **[Phase 181](feature_task/phase_181.md)<!--r280310280576-->** — `검사 L2` 를 `phase` 계열까지 넓혔다. **Phase 179 가 적은 「겹친다」는 거짓이었다** — 그때 `검사 L2` 는 그 계열을 한 건도 보지 않았다(지적 0 · 미표기 104). `검사 D12` 에 열지 않는 결론은 그대로이며 근거만 **AND** 로 갈았다. 늘어난 지적 8건은 같은 작업에서 없앴다.
+
 - **2026-08-30** — **[Phase 179](feature_task/phase_179.md)<!--r452703887078-->** — `검사 D12` 를 구현 계열(`feature_plan`·`feature_task`)까지 넓혔다. `phase` 는 `검사 L2` 와 겹쳐 «일부러» 뺐다. 계열 표가 **세 벌**이라는 것이 여기서 드러났다.
 
 - **2026-08-29** — **`검사 D31` 신설 · Unit 목록을 실물에서 거둔다**([Phase 176](feature_task/phase_176.md)<!--r555687887805-->).

@@ -2128,9 +2128,14 @@ class TestHeaderRows(Base):
         self.assertNotIn("D12", found)
 
     def test_phase_is_deliberately_not_measured(self):
-        """🔴 `phase` 는 «일부러» 등재하지 않았다.
+        """🔴 `phase` 는 «일부러» 등재하지 않았다 — 근거는 «AND» 다 (체계 v8.160).
 
-        그 계열의 최다 행 「변경 대상」을 `검사 L2` 가 이미 잰다 — 겹치면 두 코드로 운다.
+        그 계열은 「상위」와 「변경 대상」이 «둘 다 옳다». `HEADER_ROWS` 는 AND 로 요구하므로
+        한쪽만 쓴 문서가 오탐이 된다 — 실측(2026-08-30): 상위 52 · 변경 대상 224.
+        셋 중 하나를 받는 `검사 L2` 가 그 자리이며, 2026-08-30 에 그쪽을 `phase` 까지 넓혔다.
+
+        🔴 `v8.158` 은 여기 「`검사 L2` 가 이미 잰다」로 적었고 «거짓» 이었다 —
+           그때 L2 는 그 계열을 한 건도 보지 않았다. 갈래는 `test_chain_header_checks.py` 가 잰다.
         """
         found = self.find(self.head("계기"),
                           rel="documents/Implementation/U/F/feature_task/phase_01.md",

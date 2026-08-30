@@ -1828,7 +1828,7 @@ def _code_types() -> dict:
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         "D27": frozenset(CHAIN_SERIES),
-        "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES),
+        "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
     })
     return m
@@ -3722,7 +3722,7 @@ HEADER_LINES = 40
 
 
 def check_upstream(doc: Doc) -> list[Finding]:
-    """L2 상위 링크 표기 누락 — `Works/<issue>/work_plan.md` 만 대상."""
+    """L2 상위 링크 표기 누락 — 계획서 · 사슬 문서 · `phase` 가 대상이다 (체계 §4.9)."""
     if doc.frozen_lines:
         return []
     parts = doc.rel.split("/")
@@ -3739,8 +3739,15 @@ def check_upstream(doc: Doc) -> list[Finding]:
     #    규격은 「사슬 문서 · Works 계획서 → `상위` 또는 `변경 대상`」인데
     #    재는 자리가 «Works 쪽에만» 있어 진입점급 8건이 어느 검사에도 안 걸렸다.
     #    폴더가 된 설계 조각은 `rule_file` 이라 여기 오지 않는다 — `D12` 가 본다.
-    is_chain = (doc.frontmatter.get("type") or "").strip() in UPSTREAM_CHAIN_TYPES
-    if not is_chain and (doc.name not in PLAN_NAMES or not (is_works or is_tool_impl)):
+    kind = (doc.frontmatter.get("type") or "").strip()
+    is_chain = kind in UPSTREAM_CHAIN_TYPES
+    # 🔴 `phase` 도 본다 (체계 v8.160 · 2026-08-30) — 사슬의 «잎» 이라 그것만 열면 위가 안 보인다.
+    #    🔴 `v8.158` 이 「`검사 L2` 가 이미 잰다」로 적었으나 «거짓» 이었다 — 그때 이 함수는
+    #       그 계열을 한 건도 보지 않았다(실측: 지적 0건 · 두 행이 다 없는 문서 104건).
+    #    `검사 D12` 로 받지 «않는» 이유는 AND 이기 때문이다 — 「상위」와 「변경 대상」이 둘 다 옳다.
+    #    박제를 건너뛰므로 실물 361건 중 «살아 있는» 11건만 받는다 — 늘어난 지적 8건.
+    is_leaf = kind == "phase"
+    if not (is_chain or is_leaf) and (doc.name not in PLAN_NAMES or not (is_works or is_tool_impl)):
         return []
     head = "\n".join(doc.lines[:HEADER_LINES])
     if any(UPSTREAM_LABEL.match(l) for l in doc.lines[:HEADER_LINES]):

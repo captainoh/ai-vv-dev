@@ -1,12 +1,15 @@
 ---
 type: feature_task
-updated: 2026-08-02
+updated: 2026-08-30
 status: draft
 tag: t639630780439
 ---
 # 진척 — Pandoc 슬라이드 최적화 스킬
 
-> **아직 Phase 가 없다** — 이 작업을 다시 열면 `Work_Task/phase_01_skeleton.md` 를 채운다.
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [계획서](feature_plan.md)<!--r318201048385--> — 근거·판단은 그쪽 |
+| **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 
 ## Phase 목록
 

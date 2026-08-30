@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-25
+updated: 2026-08-30
 status: draft
 tag: t326981465361
 ---
@@ -9,7 +9,7 @@ tag: t326981465361
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [feature_plan.md](feature_plan.md)<!--r914266666500--> |
+| **진입점** | [feature_plan.md](feature_plan.md)<!--r914266666500--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]) |
 | **경위** | 조율형 [`chain_surface_check`](../../../Works/chain_surface_check/work_plan.md)<!--r238873886194--> Phase 1 |
 

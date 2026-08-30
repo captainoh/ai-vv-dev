@@ -102,6 +102,7 @@ tag: t489237488650
 | `guide_system_internals` | [역공학 안내서](guide_system_internals/walkthrough.md)<!--r255055930312--> | 2026-08-13 |
 | `handoff_rule_gaps` | [세션 handoff 규칙 공백 메우기](handoff_rule_gaps/walkthrough.md)<!--r721207181676--> | 2026-08-14 |
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
+| `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |
 | `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
 | `id_width_to_project` | [ID 자릿수를 프로젝트에 넘긴다](id_width_to_project/walkthrough.md)<!--r233464868342--> | 2026-08-09 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |

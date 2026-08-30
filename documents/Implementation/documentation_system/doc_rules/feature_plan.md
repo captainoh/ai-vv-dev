@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-19
+updated: 2026-08-30
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03,
@@ -65,6 +65,11 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-08-30** — **계열 표에 구현 계열 둘을 열었다**
+  ([Phase 145](feature_task/phase_145.md)<!--r334315950724-->) — 체계 `v8.158`.
+  `feature_plan` 은 「진척」, `feature_task` 는 「진입점」이다.
+  **읽는 규칙 한 줄이 함께 필요했다** — 「진입점」을 요구하지 «않는» 계열이 있다.
 
 - **2026-08-24** — **생성 색인을 열쇠 규칙의 예외에서 뺐다**
   ([Phase 143](feature_task/phase_143.md)<!--r389736577164--> · [Phase 144](feature_task/phase_144.md)<!--r631177474801-->) — 체계 `v8.128`.

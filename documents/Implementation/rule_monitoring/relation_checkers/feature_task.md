@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-07
+updated: 2026-08-30
 status: draft
 tag: t766860068899
 ---
@@ -9,7 +9,7 @@ tag: t766860068899
 
 | 항목 | 내용 |
 |------|------|
-| **계획** | [feature_plan.md](feature_plan.md)<!--r391690730822--> |
+| **진입점** | [feature_plan.md](feature_plan.md)<!--r391690730822--> |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 | **옛 자리** | `Implementation/rule_monitoring/Work_Task.md` 의 **Phase 10, 12, 14, 20, 21, 22, 27** |
 

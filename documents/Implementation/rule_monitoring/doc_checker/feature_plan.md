@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-28
+updated: 2026-08-30
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
@@ -607,6 +607,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-08-30** — **[Phase 179](feature_task/phase_179.md)<!--r452703887078-->** — `검사 D12` 를 구현 계열(`feature_plan`·`feature_task`)까지 넓혔다. `phase` 는 `검사 L2` 와 겹쳐 «일부러» 뺐다. 계열 표가 **세 벌**이라는 것이 여기서 드러났다.
 
 - **2026-08-29** — **`검사 D31` 신설 · Unit 목록을 실물에서 거둔다**([Phase 176](feature_task/phase_176.md)<!--r555687887805-->).
   🔴 `검사 D13` 의 Feature 칸이 Unit 이름을 박고 있어 **남의 저장소에서 0행**을 잡았다 — 여기서는 맞아서 안 울었다.

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-14
+updated: 2026-08-30
 status: draft
 tag: t318201048385
 source:
@@ -13,8 +13,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 |
+| **진척** | [feature_task.md](feature_task.md)<!--r639630780439--> |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
-| **수명주기** | **[갱신]** — 이 스킬이 살아 있는 동안 |
 | **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

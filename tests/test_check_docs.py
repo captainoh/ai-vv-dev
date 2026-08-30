@@ -1988,7 +1988,7 @@ class TestHeaderRows(Base):
         self.assertNotIn("D12", found)
 
     def test_entry_row_is_required_for_sdd(self):
-        """🔴 「진입점」은 «전 계열» 필수다 (체계 §4.1.1 · 2026-08-26).
+        """🔴 설계 계열은 「진입점」이 필수다 (체계 §4.1.1 · 2026-08-26).
 
         종전에는 `HEADER_ROWS["sdd"]` 가 빈 튜플이라 이 자리가 조용했다 —
         실측: 설계 6건 중 그 행을 가진 것이 1건뿐이었다.
@@ -2008,6 +2008,55 @@ class TestHeaderRows(Base):
         found = self.find(self.head("상위"), rel="documents/SDD/SDD_Top.md",
                           type_="sdd_top", status="reviewed")
         self.assertIn("D12", found)
+
+    # ── Implementation 계열 (체계 v8.158 · 2026-08-30) ──────────────────
+    #    이 검사를 만들게 한 계기가 그 계열이었는데 신설이 그것을 빼고 닫혔다.
+    IMPL_PLAN = "documents/Implementation/U/F/feature_plan.md"
+    IMPL_TASK = "documents/Implementation/U/F/feature_task.md"
+
+    def test_feature_plan_requires_progress_row(self):
+        """계획서에서 진척서로 «내려가는 길» 이 없으면 운다."""
+        found = self.find(self.head("상위"), rel=self.IMPL_PLAN,
+                          type_="feature_plan", status="draft")
+        self.assertIn("D12", found)
+
+    def test_feature_plan_with_progress_row_is_silent(self):
+        found = self.find(self.head("상위", "진척"), rel=self.IMPL_PLAN,
+                          type_="feature_plan", status="draft")
+        self.assertNotIn("D12", found)
+
+    def test_feature_plan_does_not_require_entry_row(self):
+        """🔴 그 자리를 「상위」가 대신하는 계열이다 — 「진입점」을 요구하지 않는다.
+
+        요구하면 실측 16건이 «전건» 위반이 된다(2026-08-30: 「진입점」 0/16).
+        """
+        found = self.find(self.head("진척"), rel=self.IMPL_PLAN,
+                          type_="feature_plan", status="draft")
+        self.assertNotIn("D12", found)
+
+    def test_feature_task_requires_entry_row(self):
+        """진척 진입점에서 계획서로 «올라가는 길» 이 없으면 운다.
+
+        실물은 「계획」 8 · 「진입점」 5 로 갈려 있었다 — 「진입점」으로 통일했다.
+        """
+        found = self.find(self.head("성격"), rel=self.IMPL_TASK,
+                          type_="feature_task", status="draft")
+        self.assertIn("D12", found)
+
+    def test_feature_task_with_entry_row_is_silent(self):
+        found = self.find(self.head("진입점", "성격"), rel=self.IMPL_TASK,
+                          type_="feature_task", status="draft")
+        self.assertNotIn("D12", found)
+
+    def test_phase_is_deliberately_not_measured(self):
+        """🔴 `phase` 는 «일부러» 등재하지 않았다.
+
+        그 계열의 최다 행 「변경 대상」을 `검사 L2` 가 이미 잰다 — 겹치면 두 코드로 운다.
+        """
+        found = self.find(self.head("계기"),
+                          rel="documents/Implementation/U/F/feature_task/phase_01.md",
+                          type_="phase", status="closed")
+        self.assertNotIn("D12", found)
 
     def test_unlisted_family_is_silent(self):
         """표에 없는 계열은 조용하다 — 「어느 문서든」으로 넓히지 않았다."""

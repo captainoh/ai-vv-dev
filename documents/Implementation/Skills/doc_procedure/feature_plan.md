@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-29
+updated: 2026-08-30
 status: draft
 tag: t682138365086
 source:
@@ -21,8 +21,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
 | **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25) |
-| **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 

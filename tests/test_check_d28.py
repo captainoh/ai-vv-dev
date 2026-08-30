@@ -46,7 +46,7 @@ FULL = {
     "doc-ocd":  ["D10", "D21", "D25", "D26", "D27", "L2"],
     "doc-syrs": ["D10", "D21", "D25", "D27", "L2"],
     "doc-sdd":  ["D10", "D12", "D21", "D27", "D31", "L2"],
-    "doc-impl": ["D10", "D20", "D27", "L2"],
+    "doc-impl": ["D10", "D12", "D20", "D27", "L2"],   # D12: 체계 v8.158 에 그 계열이 열렸다
 }
 
 
@@ -105,7 +105,7 @@ def test_한_칸에_둘을_적어도_읽는다(tmp_path: Path) -> None:
     """실물이 한 칸에 코드 둘을 적는다 — 첫 칸에서 둘 다 거둔다."""
     d = tmp_path / "skills" / "doc-impl"
     d.mkdir(parents=True)
-    rows = "| `D10`·`D20` | 무엇 |\n| `D27`·`L2` | 무엇 |\n"
+    rows = "| `D10`·`D12` | 무엇 |\n| `D20`·`D27` | 무엇 |\n| `L2` | 무엇 |\n"
     (d / "SKILL.md").write_bytes((HEAD + rows + TAIL).encode("utf-8"))
     for n in ("doc-ocd", "doc-syrs", "doc-sdd"):
         _skill(tmp_path, n, FULL[n])

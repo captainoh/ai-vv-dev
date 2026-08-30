@@ -1806,7 +1806,7 @@ def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
 #   🔴 «빈 집합» 은 «가리지 않는다» 는 뜻이다 — 모든 계열에 걸리거나, 폴더·진입점 단위라
 #      계열로 답할 수 없는 것이 여기 온다. `검사 D28` 은 «비어 있지 않은» 것만 요구한다.
 #   🔴 기계가 «유도하지 못한다» — 게이트가 상수가 아니라 경로 깊이·타입·박제에 흩어져 있다.
-#      `L2` 가 그 예다(`Works/` · 단층 `Implementation/` · 사슬 `type` 셋을 함께 본다).
+#      `L2` 가 그 예다(`Works/` · 단층 `Implementation/` · 사슬 `type` · `phase` 를 함께 본다).
 #      그래서 손으로 쓰고 «완전성만» 기계가 강제한다.
 ANY_TYPE: frozenset = frozenset()
 

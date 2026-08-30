@@ -354,7 +354,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
 class FoldedWorkTask(unittest.TestCase):
-    """`feature_task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §3.12.3 (v8.38).
+    """`feature_task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §3.13.3 (v8.38).
 
     🔴 조건이 «파일 이름» 으로 걸려 있으면 분할 순간 규칙이 **조용히 죽는다.**
        경보가 없으므로 죽은 줄도 모른다.

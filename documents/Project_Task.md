@@ -26,7 +26,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| — | 없다 | 다음 착수는 §2 대기열에서 고른다 |
+| 주석 ↔ 코드 ↔ 문서 정합성 감사 | 🟡 0단 끝 — 1단 표본 대기 | [work_task](Works/comment_code_consistency/work_task.md)<!--r636557762209--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

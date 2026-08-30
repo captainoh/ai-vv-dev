@@ -1005,7 +1005,7 @@ class TestSkillFileExempt(unittest.TestCase):
 
 
 class FoldedWorkTask(Base):
-    """`feature_task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §3.12.3 (v8.38).
+    """`feature_task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §3.13.3 (v8.38).
 
     🔴 예외가 **이름**으로 걸려 있으면 분할 순간 골격이 오탐으로 뜬다.
        그러면 71개를 만드는 동안 `W3` 이 계속 울려 **아무도 안 보게 된다.**
@@ -1092,7 +1092,7 @@ class ExtraWalkthrough(unittest.TestCase):
 
 
 class PhaseDirIsNotAWorkFolder(unittest.TestCase):
-    """`feature_task/` 를 작업 폴더로 세지 않는가 — 체계 §3.12.3 (v8.38).
+    """`feature_task/` 를 작업 폴더로 세지 않는가 — 체계 §3.13.3 (v8.38).
 
     🔴 **두 방향으로 깨진다.** 실측(2026-08-09 분할 직후) `D2` 가 0 → 14 로 뛰었고,
        동시에 부모 Feature 가 «묶음 폴더» 로 오인되어 **그쪽 3종 검사가 사라졌다.**

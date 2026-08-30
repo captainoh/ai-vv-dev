@@ -88,6 +88,7 @@ tag: t489237488650
 | `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
 | `escape_damage_repair` | [이스케이프 손상 복구](escape_damage_repair/walkthrough.md)<!--r281799777411--> | 2026-08-28 |
+| `family_table_copies` | [사본을 없애는 것이 언제나 옳지는 않다](family_table_copies/walkthrough.md)<!--r400439845726--> | 2026-08-30 |
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
 | `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |

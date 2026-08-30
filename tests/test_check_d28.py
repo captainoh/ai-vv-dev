@@ -4,8 +4,11 @@
 🔴 `검사 D3` 와 «축이 다르다» — 저쪽은 **전수 목록**, 이쪽은 **선별 목록**이다.
    전수를 요구하면 층별 표가 28행이 되어 못 쓴다.
 
-🔴 `FULL` 은 «실물 skill 의 사본» 이라 코드가 늘면 함께 낡는다 — `D31` 이 그랬다(2026-08-29).
-   실물이 아니라 픽스처가 틀린 것이므로 **여기를 고친다**(실물은 `check_all` 3단계가 지킨다).
+🔴 `FULL` 은 «파생» 이다 — 손으로 적지 않는다 (`Q-164` · 2026-08-30).
+   종전에는 실물 skill 의 사본이라 코드가 늘 때마다 함께 낡았다 —
+   `D31`(2026-08-29) · `D12`(2026-08-30) 두 번 다 여기가 먼저 깨졌다.
+   🔴 **파생은 «동어반복» 을 부른다** — 재는 쪽과 재이는 쪽이 같은 근거를 쓴다.
+      그래서 아래 「파생 그 자체」 묶음이 지도가 비거나 규격이 무너진 것을 따로 잡는다.
 
 함께 재는 것
   · 계열 지도(`_code_types`)의 **완전성**
@@ -42,12 +45,16 @@ def _skill(tmp: Path, name: str, codes: list[str]) -> None:
     (d / "SKILL.md").write_bytes((HEAD + rows + TAIL).encode("utf-8"))
 
 
-FULL = {
-    "doc-ocd":  ["D10", "D21", "D25", "D26", "D27", "L2"],
-    "doc-syrs": ["D10", "D21", "D25", "D27", "L2"],
-    "doc-sdd":  ["D10", "D12", "D21", "D27", "D31", "L2"],
-    "doc-impl": ["D10", "D12", "D20", "D27", "L2"],   # D12: 체계 v8.158 에 그 계열이 열렸다
-}
+def _full(layer: frozenset) -> list[str]:
+    """그 층에 «걸리는» 코드 — `check_layer_codes` 의 `need` 와 같은 근거다.
+
+    🔴 손으로 적지 않는다 — 계열이 늘 때마다 낡았다(`Q-164`).
+    """
+    types = C._code_types()
+    return sorted(c for c in C.CODE_ORDER if types.get(c) and types[c] & layer)
+
+
+FULL = {label: _full(layer) for _, label, layer in C.LAYER_SKILLS}
 
 
 def _build(tmp: Path, over: dict | None = None) -> None:
@@ -69,7 +76,7 @@ def test_층_전용을_다_담으면_조용하다(tmp_path: Path) -> None:
 
 
 def test_층_전용이_빠지면_잡는다(tmp_path: Path) -> None:
-    _build(tmp_path, {"doc-ocd": ["D10", "D21", "D25", "D27", "L2"]})   # D26 뺐다
+    _build(tmp_path, {"doc-ocd": [c for c in FULL["doc-ocd"] if c != "D26"]})
     assert _codes(tmp_path) == ["D28"]
     assert "D26" in _msgs(tmp_path)
 
@@ -105,7 +112,9 @@ def test_한_칸에_둘을_적어도_읽는다(tmp_path: Path) -> None:
     """실물이 한 칸에 코드 둘을 적는다 — 첫 칸에서 둘 다 거둔다."""
     d = tmp_path / "skills" / "doc-impl"
     d.mkdir(parents=True)
-    rows = "| `D10`·`D12` | 무엇 |\n| `D20`·`D27` | 무엇 |\n| `L2` | 무엇 |\n"
+    codes = FULL["doc-impl"]
+    pairs = [codes[k:k + 2] for k in range(0, len(codes), 2)]
+    rows = "".join("| " + "·".join(f"`{c}`" for c in g) + " | 무엇 |\n" for g in pairs)
     (d / "SKILL.md").write_bytes((HEAD + rows + TAIL).encode("utf-8"))
     for n in ("doc-ocd", "doc-syrs", "doc-sdd"):
         _skill(tmp_path, n, FULL[n])
@@ -135,6 +144,32 @@ def test_지도에_구멍이_나면_스스로_운다(tmp_path: Path, monkeypatch
     fs = C.check_layer_codes(tmp_path)
     assert [f.code for f in fs] == ["D28"]
     assert "D99" in fs[0].message
+
+
+# ── 파생 그 자체 — 🔴 동어반복을 막는 자리 (`Q-164` · 2026-08-30) ──────
+#    위 시험들은 `FULL` 을 «파생» 으로 쓴다. 지도가 통째로 비면 그 시험들은
+#    «정의상» 통과한다 — 아무것도 요구하지 않는 것이 되기 때문이다.
+#    아래 셋은 «지도의 모양» 을 재므로 그때 운다. 목록을 되풀이 적지는 않는다.
+def test_파생이_층마다_비지_않는다() -> None:
+    for label, codes in FULL.items():
+        assert len(codes) >= 4, f"{label} 이 {len(codes)}종뿐이다 — 지도가 비었을 수 있다"
+
+
+def test_파생이_보편_코드를_담지_않는다() -> None:
+    """🔴 담기 시작하면 층별 표가 28행이 되어 못 쓴다 — 규격이 무너진 신호다."""
+    uni = set(C.UNIVERSAL_CODES)
+    for label, codes in FULL.items():
+        assert not (set(codes) & uni), f"{label} 에 보편 코드가 들었다: {sorted(set(codes) & uni)}"
+
+
+def test_층마다_고유한_코드가_하나씩_있다() -> None:
+    """층이 서로 «구별되는지» 를 잰다 — 넷이 같은 목록이면 배정이 죽은 것이다.
+
+    🔴 목록 전체가 아니라 «닻 하나씩» 만 적는다 — 전체를 적으면 사본이 되살아난다.
+    """
+    anchors = {"doc-ocd": "D26", "doc-syrs": "D25", "doc-sdd": "D31", "doc-impl": "D20"}
+    for label, code in anchors.items():
+        assert code in FULL[label], f"{label} 에 {code} 가 없다 — 계열 배정이 바뀌었나"
 
 
 # ── 출력 경로 ────────────────────────────────────────────────────

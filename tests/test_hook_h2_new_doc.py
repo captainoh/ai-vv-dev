@@ -212,7 +212,7 @@ class TestMain(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_doc_does_not_get_density_warnings(self):
-        """`W5`~`W7`·`R1` 은 신설이어도 내지 않는다 — 좁게 시작한다(체계 §4.5.5)."""
+        """`W5`~`W7`·`R1` 은 신설이어도 내지 않는다 — 좁게 시작한다(체계 §4.6.2)."""
         with TempRepo() as r:
             git(r.root, "init", "-q")
             body = "**아주** **강조가** **많은** **줄이다** — §4 를 본다\n" * 6

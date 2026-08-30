@@ -228,7 +228,7 @@ ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_i
               "glossary", "metrics"}
 
 # L4 파일명 ↔ type (체계 §4.2.2) — `L1` 이 «폴더» 로만 보는 자리를 «이름» 으로 좁힌다.
-#   🔴 «좁게 시작한다»(체계 §4.5.5) — 이름이 규격으로 «고정된» 셋만 본다.
+#   🔴 «좁게 시작한다»(체계 §4.6.2) — 이름이 규격으로 «고정된» 셋만 본다.
 #      그 밖의 파일은 키가 없어 그대로 통과한다.
 #   근거 실측(2026-08-14 · 6개 저장소):
 #      implementation_plan.md  plan   53/53
@@ -278,7 +278,7 @@ LEGACY_NAMES = {
 #    🔴 2026-08-30 정정 — 종전 주석이 그 집합을 `{plan, log}` 로 적고 있었다.
 #       2026-08-16 에 값이 회수돼 지금은 `{feature_plan, feature_task, phase, reference, analysis}` 다.
 #    그 배치가 옳은가는 «다른 판단» 이다(체계는 Implementation 을 2종으로 규정한다).
-#    여기서는 좁게 간다(체계 §4.5.5) — 규격이 확정된 `Works/` 만 본다.
+#    여기서는 좁게 간다(체계 §4.6.2) — 규격이 확정된 `Works/` 만 본다.
 FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
 
 # 접두 → 허용 type (L4). 🔴 «이름이 고정된» 것은 위 FILENAME_TYPES 가 맡는다.
@@ -1159,7 +1159,7 @@ def in_completed_archive(path: Path) -> bool:
 #      CLOSURE_TYPES ⊆ VALID_TYPE (tests: TestClosureTypesAreValid).
 #   🔴 `walkthrough` 는 넣지 «않는다» — type 만으로 박제가 확정되어 W2 오탐이 원리적으로 없다.
 #      실측(2026-08-21): 넣으면 22건이 뜨고 그중 **9건이 골격** 이라 「종료로 바꿔라」가 답이 아니다
-#      (그 9건은 별도 항목이 갖는다). `work_task` 는 넣어도 0건이라 좁게 둔다(체계 §4.5.5).
+#      (그 9건은 별도 항목이 갖는다). `work_task` 는 넣어도 0건이라 좁게 둔다(체계 §4.6.2).
 CLOSURE_TYPES = ("work_plan",)
 
 
@@ -1428,7 +1428,7 @@ def _stale_while_running(root: Path, docs_dir: Path, rel: str, line_no: int,
        없는 것은 `F1` 이 본다.
     🔴 «확인하라» 이지 «틀렸다» 가 아니다 — 오래 걸리는 작업이 정상일 수 있다.
        그래서 경고이고, 옛것은 기준선이 흡수한다(래칫).
-    🔴 문턱을 여기 박지 않는다 — 저장소마다 작업 호흡이 다르다(체계 §4.5.5).
+    🔴 문턱을 여기 박지 않는다 — 저장소마다 작업 호흡이 다르다(체계 §4.6.2).
     """
     out: list[Finding] = []
     for target in LINK.findall(line):

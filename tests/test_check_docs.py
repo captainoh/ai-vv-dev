@@ -1211,7 +1211,7 @@ class TestFilenameType(Base):
             "본문\n", rel="documents/Works/x/work_task.md", type_="work_plan"))
 
     def test_unknown_filename_is_not_judged(self):
-        """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §4.5.5)."""
+        """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §4.6.2)."""
         self.assertNotIn("L4", self.find(
             "본문\n", rel="documents/Works/x/notes.md", type_="report"))
 

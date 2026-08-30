@@ -54,7 +54,7 @@ tag: t299259570106
 | 0020_reject_skeleton_report_check | `181043695259` |  |  | [0020_reject_skeleton_report_check.md](Decisions/0020_reject_skeleton_report_check.md) | (파일) | 12 |
 | 0021_surface_check_by_external_model | `825763168345` |  |  | [0021_surface_check_by_external_model.md](Decisions/0021_surface_check_by_external_model.md) | (파일) | 13 |
 | 0022_split_by_hook_not_section | `381956320024` |  |  | [0022_split_by_hook_not_section.md](Decisions/0022_split_by_hook_not_section.md) | (파일) | 3 |
-| 0023_reject_externalizing_spec_vocabulary | `266369460375` |  |  | [0023_reject_externalizing_spec_vocabulary.md](Decisions/0023_reject_externalizing_spec_vocabulary.md) | (파일) | 6 |
+| 0023_reject_externalizing_spec_vocabulary | `266369460375` |  |  | [0023_reject_externalizing_spec_vocabulary.md](Decisions/0023_reject_externalizing_spec_vocabulary.md) | (파일) | 8 |
 | 0024_retire_skill_version_field | `759469513600` |  |  | [0024_retire_skill_version_field.md](Decisions/0024_retire_skill_version_field.md) | (파일) | 7 |
 | 0025_reject_prior_work_lookup | `518922650258` |  |  | [0025_reject_prior_work_lookup.md](Decisions/0025_reject_prior_work_lookup.md) | (파일) | 4 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](documentation_system/00_notation.md) | (파일) | 1 |
@@ -227,6 +227,7 @@ tag: t299259570106
 | Q-167 | `479893449244` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-169 | `404617984368` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-171 | `535869335791` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -1763,7 +1764,7 @@ tag: t299259570106
 | work_task | `511158617869` |  |  | [work_task.md](Works/tag_alias_bulk/work_task.md) | (파일) | 3 |
 | work_task | `512275866101` |  |  | [work_task.md](Works/chain_header_checks/work_task.md) | (파일) | 2 |
 | work_task | `516795365564` |  |  | [work_task.md](Works/sdd_form_checks/work_task.md) | (파일) | 2 |
-| work_task | `517919606293` |  |  | [work_task.md](Works/chain_surface_sweep/work_task.md) | (파일) | 3 |
+| work_task | `517919606293` |  |  | [work_task.md](Works/chain_surface_sweep/work_task.md) | (파일) | 4 |
 | work_task | `518119720421` |  |  | [work_task.md](Works/requirement_origin_placement/work_task.md) | (파일) | 1 |
 | work_task | `523124803884` |  |  | [work_task.md](Works/doc_system_relocate/work_task.md) | (파일) | 1 |
 | work_task | `528478998093` |  |  | [work_task.md](Works/tag_path_rule/work_task.md) | (파일) | 2 |

@@ -3,7 +3,7 @@ type: work_plan
 updated: 2026-08-30
 status: closed
 tag: t200678564301
-source: [../../hooks/session_close_notice.py, ../../hooks/doc_check_notice.py]
+source: [hooks/session_close_notice.py, hooks/doc_check_notice.py]
 ---
 
 # 작업 마감 시점에 완결성을 검사한다 — 계획

@@ -53,6 +53,11 @@ NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.n
 NEW_DIR_LINE = re.compile(r"^\s*🔴 " + NEW_DIR_MARK, re.M)
 SKILL_MARK = "ai-agent-skills:doc-place"        # ← Skill 도구 호출
 H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
+H10_HEAD = "[H10] 작업을 닫았는데 완료 등재가 없다"        # ← 우리 자신의 출력 (SR-47)
+CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
+#   ↑ 🔴 `check_docs.CLOSING_UNIT` 과 «같은 것» 이다. import 하지 않은 이유는 그 모듈이
+#     무겁고 Stop 은 턴마다 도는 자리이기 때문이다(`is_real_user_turn` 과 같은 판단).
+#     기준이 바뀌면 «둘 다» 본다.
 # 🔴 `.md` 로 끝나는 것만 받는다 (2026-08-08 실전 확인에서 난 결함).
 #    이 hook 의 «소스 코드» 에 `f"[doc_check] {rel} — 새 문서다"` 가 있어,
 #    그 파일을 고친 세션에서 「{rel}」이 문서 경로로 잡혔다.
@@ -399,6 +404,129 @@ def unfollowed_placement(transcript: Path) -> list[str]:
     return rest[calls:] if calls else rest
 
 
+def _said_before(transcript: Path, head: str) -> bool:
+    """이 세션에서 그 말을 «이미 냈나» — 세션 범위 판정의 재발화 방지 (H7 과 같은 수법).
+
+    🔴 `stop_hook_active` 는 같은 Stop 체인의 재진입만 막고 «턴 경계에서 리셋된다».
+       세션 전체를 보는 판정은 스스로 막아야 한다.
+    🔴 «누가 낸 줄인가» 를 본다 — 우리가 «쓴» 것(assistant 의 tool_use)은 세지 않는다.
+       그러지 않으면 이 코드를 편집하는 세션에서 판정이 스스로 꺼진다.
+    """
+    for line in _iter_lines(transcript):
+        if head not in line:
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        if d.get("type") != "assistant":
+            return True
+    return False
+
+
+def _closed_unit(path: str) -> bool:
+    """이 경로가 «닫힌» 단위인가 — 이름이 닫히는 단위이고 `status: closed` 다.
+
+    🔴 판정은 `doc_check_notice.is_closing` 을 쓴다 — 공용은 한 곳에 둔다([체계 §4.5.5] (6)).
+       그쪽은 `walkthrough.md` 도 참이지만, 여기는 이름으로 먼저 걸러 그 갈래를 안 탄다.
+    """
+    if not CLOSING_UNIT.search(path.replace("\\", "/")):
+        return False
+    try:                                           # 못 부르면 관여하지 않는다
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import doc_check_notice as D               # noqa: PLC0415 — 경로 주입 뒤에야 보인다
+    except Exception:
+        return False
+    try:
+        return D.is_closing(Path(path))
+    except Exception:
+        return False
+
+
+def _registered(root: Path, unit: str) -> bool:
+    """완료 아카이브 어디에 이 단위를 가리키는 링크가 있나 (SDD §3.11).
+
+    🔴 **열쇠가 갈린다** — 경위 링크가 «닫히는 단위» 를 가리키지 않는다(2026-08-30 실측).
+       `Works/` 는 `walkthrough.md` 를 걸므로 **그 폴더** 로 맞추고,
+       `Implementation/` 은 Phase 파일을 걸므로 **그 파일** 로 맞춘다.
+       폴더로 맞추면 다른 Phase 의 등재를 자기 것으로 «오인» 한다.
+    """
+    key = unit.split("documents/", 1)[-1]
+    if key.endswith("work_task.md"):
+        key = key.rsplit("/", 1)[0] + "/"
+    arch = root / "documents" / "Project_Task"
+    if not arch.is_dir():
+        # 🔴 «없다» 는 «등재됐다» 가 아니다 (2026-08-30 · 시험이 잡았다).
+        #    진입점이 있는 것은 호출자가 이미 확인했다 — 그런데 완료 아카이브가 없으면
+        #    등재된 것이 하나도 없다는 뜻이다. True 로 두면 잡아야 할 쪽에서 침묵한다.
+        return False
+    for f in arch.rglob("*.md"):
+        try:
+            if key in f.read_text(encoding="utf-8", errors="replace"):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _covered_by_parent(unit_path: str, running: str) -> bool:
+    """이 단위의 «경위» 가 가리키는 상위가 진행 중에 있나 (2026-08-30 실오탐).
+
+    🔴 **조율형은 §1 에 «조율형 work_task» 하나만 건다**([체계 §3.8.8]) — 개별 Phase 는
+       걸지 않고, 등재도 작업 «전체» 가 끝날 때 한다. 그 사이 닫힌 Phase 를
+       「사라졌다」로 보면 조율형 작업마다 오탐이 쏟아진다.
+       실측(2026-08-30): 이 Phase 를 만든 세션에서 곧바로 2건이 났다.
+
+    🔴 **경로를 정규화하지 않고 «폴더 이름» 으로 맞춘다** — 경위 링크의 깊이가 제각각이고
+       가리키는 파일도 갈린다(`work_plan.md` · Feature 진입점). 거칠지만 **침묵 쪽으로**
+       기울이는 실수라 안전하다 — 오탐이 잦으면 그 줄은 통째로 무시된다([체계 §6]).
+    """
+    try:
+        head = Path(unit_path).read_text(encoding="utf-8", errors="replace")[:2000]
+    except OSError:
+        return False
+    for m in re.finditer(r"\]\(([^)]+\.md)\)", head):
+        target = m.group(1).split("#")[0]
+        if "/" not in target:
+            continue
+        parent = target.rsplit("/", 2)[-2]
+        if parent and parent not in ("..", ".") and f"/{parent}/" in running:
+            return True
+    return False
+
+
+def unregistered_closures(root: Path, paths: list[str]) -> list[str]:
+    """H10 — 닫았는데 «진행 중에도 완료에도» 없는 단위 (SR-47 · SDD §3.11).
+
+    🔴 `검사 W11` 과 «반대» 조건이다 — 저쪽은 §1 에 «남아» 있는데 닫힌 것을 잡는다.
+       여기는 §1 에서 «빠졌는데» 등재도 안 된 것, 곧 «사라진» 작업이다.
+       한쪽이 발화하면 다른 쪽은 침묵하므로 겹쳐 울지 않는다.
+
+    🔴 `hook H8` 이 이 자리를 못 채운다 — 그쪽 문턱은 «`Project_Task` 를 고쳤나» 라
+       **등재를 안 하면 애초에 돌지 않는다.** 트리거가 준수자 쪽에 있다.
+    """
+    pt = root / "documents" / "Project_Task.md"
+    try:
+        running = pt.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []                                  # 진입점이 없으면 판정하지 않는다
+    out: list[str] = []
+    seen: set[str] = set()
+    for p in paths:
+        rel = p.replace("\\", "/")
+        if rel in seen or not _closed_unit(p):
+            continue
+        seen.add(rel)
+        key = rel.split("documents/", 1)[-1]
+        if key in running:                         # 아직 진행 중에 있다 — W11 의 몫이다
+            continue
+        if _covered_by_parent(rel, running):       # 상위(조율형·Feature)가 진행 중이다
+            continue
+        if not _registered(root, rel):
+            out.append(key)
+    return out
+
+
 TASK_PREFIX = "documents/Project_Task"     # 진입점 + 완료 아카이브
 
 
@@ -544,6 +672,19 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
             say("  «지금» 이 가장 싸다 — 커밋 전이라 절 번호 한 줄로 끝난다.")
             say("  · 목록은 `check_all` 3단계가 갖는다. 여기서는 코드와 증감만 낸다.")
+    # H10 — 닫았는데 완료 등재가 없나 (SR-47 · SDD §3.11 · « 세션 전체»)
+    #    🔴 문턱이 H8 과 «독립» 이다 — 저쪽은 「Project_Task 를 고쳤나」라
+    #       등재를 안 하면 애초에 돌지 않는다. 잡아야 할 쪽에서 침묵하는 것이 신설 근거다.
+    if all_paths and transcript is not None:
+        gone = unregistered_closures(Path.cwd(), all_paths)
+        if gone and not _said_before(transcript, H10_HEAD):
+            said = True
+            head = " · ".join(gone[:3]) + (" 외" if len(gone) > 3 else "")
+            say(f"{H10_HEAD} — {head}")
+            say("  진행 중에서 뺐는데 완료 아카이브에도 없다 — 그 작업이 «사라졌다».")
+            say("  · 마감 절차는 `doc-work` §2.3 이 갖는다 — 등재 · 닻 승계 · 구간 판정.")
+            say("  🔴 «아직 안 끝났다» 면 진행 중에 되돌린다 — 닫힌 채 목록 밖인 것이 문제다.")
+
     # 🔴 기록을 다 못 읽었으면 그 사실을 남긴다 (Phase 150) — «조용한 실패» 를 없앤다.
     #    H3 은 «이 턴» 범위라 tail 로 완전하지만, H7 은 «세션 전체» 라 부분 판정이 된다.
     #    🔴 조용한 턴은 깨뜨리지 않는다 — 이미 말하는 김에 덧붙인다. 60MB 초과 세션에서

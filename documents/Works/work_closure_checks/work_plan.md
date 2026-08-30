@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-30
-status: draft
+status: closed
 tag: t200678564301
 source: [../../hooks/session_close_notice.py, ../../hooks/doc_check_notice.py]
 ---

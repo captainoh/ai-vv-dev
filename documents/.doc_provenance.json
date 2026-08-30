@@ -166,7 +166,7 @@
     "hooks/hooks.json": "8d9d1bc57fe18a1267119e6c246ef26b938e86ececd17adc78b990d0893131ed"
   },
   "documents/SDD/rule_monitoring/03c_hook_code.md": {
-    "hooks/session_close_notice.py": "4ddd116a5615bddc602277399840e67816d0506077b42fe79566359b0ccc1ca1",
+    "hooks/session_close_notice.py": "47a30bdf6a7415d14d3a1875ad2727297d68272cb982e46d6d640b0cf97114b6",
     "hooks/hooks.json": "8d9d1bc57fe18a1267119e6c246ef26b938e86ececd17adc78b990d0893131ed"
   },
   "documents/SDD/rule_monitoring/03d_hook_session.md": {

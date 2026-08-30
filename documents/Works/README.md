@@ -453,7 +453,7 @@ tag: t489237488650
 | `version_entry_check` | [판 번호와 변경로그를 맞댄다](version_entry_check/walkthrough.md)<!--r752262232259--> | 2026-08-17 |
 | `walkthrough_status_unify` | [walkthrough `status` 통일](walkthrough_status_unify/walkthrough.md)<!--r748247549116--> | 2026-08-14 |
 | `walkthrough_type_integrity` | [walkthrough 의 `type` 정합성](walkthrough_type_integrity/walkthrough.md)<!--r794248830586--> | 2026-08-14 |
-| `work_closure_checks` | [작업 마감 시점 검사](work_closure_checks/walkthrough.md)<!--r946002229522--> | 2026-08-30 |
+| `work_closure_checks` | [작업 마감 시점 검사](work_closure_checks/walkthrough.md)<!--r975642759539--> | 2026-08-30 |
 | `work_task_foldering` | [`Work_Task` 를 Phase 별 폴더로](work_task_foldering/walkthrough.md)<!--r246601834884--> | 2026-08-09 |
 | `works_index` | [`Works/` 색인을 생성기가 쓴다](works_index/walkthrough.md)<!--r469759654017--> | 2026-08-26 |
 | `works_placement_audit` | [`Works/` 배치 전수 판정](works_placement_audit/walkthrough.md)<!--r548337913971--> | 2026-08-14 |

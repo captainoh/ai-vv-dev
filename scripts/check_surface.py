@@ -390,7 +390,12 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    그러면 검토자에게 남는 것은 「파일 순서로 최대 3개」뿐이라
     #    방금 고친 뒷부분이 앞선 셋에 밀려 «구조적으로» 안 뜬다.
     coord = section_coord(root, rel)
-    prompt = build_prompt(root, layer, doc)
+    # 🔴 «읽을 파일» 과 «판정 단위» 를 가른다 (2026-08-30 · `Q-169`).
+    #    종전에는 둘 다 `doc`(진입점)이라, 폴더가 된 설계는 진입점 174줄만 읽히고
+    #    조각 4,980줄이 «검토를 안 받았다» — 이 저장소 사슬 8,669줄의 **57%** 다.
+    #    접기의 목적은 「같은 것을 여러 번 묻지 않는 것」인데, 조각을 각자 읽으면
+    #    그것은 «다른 것» 을 묻는 것이라 되풀이가 아니다.
+    prompt = build_prompt(root, layer, rel)
     # 🔴 전수 회차에서는 「바뀐 자리」를 보내지 «않는다» (2026-08-28).
     #    상태를 비우고 돌면 «모든 줄» 이 fresh 라 앞머리 20줄만 실리는데,
     #    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
@@ -399,11 +404,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if spot:
         head = f"{coord} — " if coord else ""
         prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{head}줄 {spot}\n"
-        if rel != doc:
-            # 🔴 줄 번호의 «출처» 가 판정 대상과 다르다 (`SDD` §3.11 —
-            #    「바뀐 줄은 파일에서 오고 판정 범위는 문서에서 온다」).
-            prompt += (f"\n🔴 위 줄 번호는 `{rel}` 의 것이다 — 판정 대상 `{doc}` 의"
-                       " 줄 번호가 «아니다». 좌표가 가리키는 «자리» 로 읽는다.\n")
+        # 🔴 안내 한 줄을 걷었다 (2026-08-30 · `Q-169`) — 읽을 파일이 `rel` 이 되어
+        #    줄 번호와 대상이 «같은 파일» 이다. 남겨 두면 없는 어긋남을 경고한다.
 
     if dry:
         print(prompt)
@@ -419,17 +421,17 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
-    result = verify(root, doc, layer, asked, out)
+    result = verify(root, rel, layer, asked, out)
     bad = [r for r in result if r[1] != "통과"]
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
     # 🔴 «절» 을 붙여 보인다 — 판정은 줄이고 화면만 접는다 (334차).
     #    종전에는 `통과 + Yes` 가 `[통과] C1 — Yes` 로만 떠 «어디인지» 알 수 없었다.
-    smap = section_map((root / doc).read_text(encoding="utf-8", errors="replace"))
+    smap = section_map((root / rel).read_text(encoding="utf-8", errors="replace"))
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
     keep_answer(log, rel, doc, result, out,
-                (root / doc).read_text(encoding="utf-8", errors="replace"))
+                (root / rel).read_text(encoding="utf-8", errors="replace"))
     mark_seen(root, rel, state, digest)
     save_state(root, state)
     # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).
@@ -455,15 +457,14 @@ def main() -> int:
         # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라
         #    매번 도는 자리에 두면 아무도 안 돌린다(체계 §6).
         #    규칙이 늘었을 때·새 기계에서 처음일 때 «사람이» 부른다.
-        # 🔴 «판정 대상» 단위로 접는다 (2026-08-28) — 폴더가 된 설계의 절 파일은
-        #    전부 같은 진입점으로 접히므로, 파일 단위로 돌면 같은 문서를 여러 번 묻는다.
-        #    실측: 사슬 파일 21 → 판정 대상 7, 그중 하나는 «14회» 였다.
-        seen: dict[str, str] = {}
-        for rel in chain_docs(root):
-            seen.setdefault(resolve_document(root, rel), rel)
-        print(f"[표면] 전수 — 판정 대상 {len(seen)}건")
+        # 🔴 접지 «않는다» (2026-08-30 · `Q-169`) — 2026-08-28 에는 판정 대상으로 접었다.
+        #    그때는 «읽을 파일» 도 진입점이라 열네 번이 «같은 프롬프트» 였다.
+        #    지금은 조각을 각자 읽으므로 열네 번이 «다른 것» 을 묻는 것이라 되풀이가 아니다.
+        #    접은 채로 두면 폴더가 된 설계의 조각 4,980줄이 전수에서 통째로 빠진다.
+        files = chain_docs(root)
+        print(f"[표면] 전수 — 사슬 파일 {len(files)}건")
         rc = 0
-        for rel in seen.values():
+        for rel in files:
             rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log, sweep=True)
         return rc
 

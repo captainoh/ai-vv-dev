@@ -123,30 +123,37 @@ status: reviewed
 """
 
 
-def test_says_so_when_the_line_numbers_come_from_another_file(tmp_path: Path, capsys) -> None:
-    """V4 — 🔴 판정 대상과 줄 출처가 다르면 그 사실을 적는다.
+def test_reads_the_piece_itself_not_the_entry_point(tmp_path: Path, capsys) -> None:
+    """🔴 «읽을 파일» 은 그 조각이다 (2026-08-30 · `Q-169`).
 
-    `SDD` §3.11 이 «바뀐 줄은 파일에서 오고 판정 범위는 문서에서 온다» 로 정한다.
-    말하지 않으면 검토자가 «판정 대상의 줄 번호» 로 읽는다.
+    종전에는 판정 단위(진입점)를 읽게 해서, 폴더가 된 설계의 조각이 통째로
+    검토를 안 받았다 — 실측 4,980줄로 사슬 전체의 **57%** 였다.
+    접기는 «보고» 에만 쓴다.
     """
     root = _root(tmp_path, ENTRY_DOC, "documents/SDD/entry.md")
     _root(root, PART_DOC, "documents/SDD/pack/03_part.md")
     out = _prompt(root, "documents/SDD/pack/03_part.md", capsys)
-    assert "대상 파일: documents/SDD/entry.md" in out
-    assert "03_part.md` 의 것이다" in out
+    assert "대상 파일: documents/SDD/pack/03_part.md" in out
+    # 🔴 줄 번호와 읽을 파일이 «같은 파일» 이라 그 안내는 없어야 한다
+    assert "의 것이다" not in out
 
 # ── 전수 회차 (2026-08-28) ─────────────────────────────────────────
-def test_sweep_folds_to_judgement_targets() -> None:
-    """🔴 «판정 대상» 단위로 접는다 — 파일 단위로 돌면 같은 문서를 여러 번 묻는다.
+def test_sweep_does_not_fold(tmp_path: Path) -> None:
+    """🔴 전수는 «접지 않는다» (2026-08-30 · `Q-169`).
 
-    실측(2026-08-28): 사슬 파일 21 → 판정 대상 7. 그중 하나가 **14회** 였다.
+    2026-08-28 에는 판정 대상으로 접었다 — 그때는 읽을 파일도 진입점이라
+    열네 번이 «같은 프롬프트» 였기 때문이다. 지금은 조각을 각자 읽으므로
+    열네 번이 «다른 것» 을 묻는 것이라 되풀이가 아니다.
+
+    🔴 접는 것과 접지 «않는» 것의 차이가 곧 «안 읽히는 분량» 이다.
     """
     docs = S.chain_docs(REPO)
-    seen: dict[str, str] = {}
-    for rel in docs:
-        seen.setdefault(S.resolve_document(REPO, rel), rel)
-    assert len(seen) < len(docs)
-    assert len(set(seen)) == len(seen)
+    folded = {S.resolve_document(REPO, rel) for rel in docs}
+    assert len(folded) < len(docs), "접으면 줄어든다 — 그 차이가 빠지던 분량이다"
+    src = Path(S.__file__).read_text(encoding="utf-8")
+    body = src.split("if a.all:", 1)[1].split("if not a.file:", 1)[0]
+    assert "for rel in files:" in body, "전수가 파일 전수를 돌아야 한다"
+    assert "resolve_document" not in body, "전수에서 접으면 조각이 빠진다"
 
 
 def test_sweep_sends_no_changed_lines(tmp_path: Path, capsys) -> None:

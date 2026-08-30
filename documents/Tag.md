@@ -1288,6 +1288,7 @@ tag: t299259570106
 | walkthrough | `409229800197` |  |  | [walkthrough.md](Works/table_pipe_repeat/walkthrough.md) | (파일) | 3 |
 | walkthrough | `411634284274` |  |  | [walkthrough.md](Works/terminology_notation/walkthrough.md) | (파일) | 2 |
 | walkthrough | `417737377135` |  |  | [walkthrough.md](Works/skills_axis_cleanup/walkthrough.md) | (파일) | 9 |
+| walkthrough | `417912621300` |  |  | [walkthrough.md](Works/chain_surface_sweep/walkthrough.md) | (파일) | 2 |
 | walkthrough | `418238854699` |  |  | [walkthrough.md](Works/completed_split_checks/walkthrough.md) | (파일) | 4 |
 | walkthrough | `419113190217` |  |  | [walkthrough.md](Works/glossary_trigger_promotion/walkthrough.md) | (파일) | 5 |
 | walkthrough | `420065699229` |  |  | [walkthrough.md](Works/placement_criterion/walkthrough.md) | (파일) | 2 |
@@ -1576,6 +1577,7 @@ tag: t299259570106
 | work_plan | `692001806294` |  |  | [work_plan.md](Works/rules_first_and_ref_sync/work_plan.md) | (파일) | 5 |
 | work_plan | `693300306861` |  |  | [work_plan.md](Works/undecided_form_hierarchy/work_plan.md) | (파일) | 1 |
 | work_plan | `694055303357` |  |  | [work_plan.md](Works/surface_section_grain/work_plan.md) | (파일) | 0 |
+| work_plan | `699690265776` |  |  | [work_plan.md](Works/chain_surface_sweep/work_plan.md) | (파일) | 2 |
 | work_plan | `715989698184` |  |  | [work_plan.md](Works/chain_one_step_up/work_plan.md) | (파일) | 3 |
 | work_plan | `716535836411` |  |  | [work_plan.md](Works/staleness_dedup/work_plan.md) | (파일) | 2 |
 | work_plan | `717379246255` |  |  | [work_plan.md](Works/section_number_uniqueness/work_plan.md) | (파일) | 4 |
@@ -1761,6 +1763,7 @@ tag: t299259570106
 | work_task | `511158617869` |  |  | [work_task.md](Works/tag_alias_bulk/work_task.md) | (파일) | 3 |
 | work_task | `512275866101` |  |  | [work_task.md](Works/chain_header_checks/work_task.md) | (파일) | 2 |
 | work_task | `516795365564` |  |  | [work_task.md](Works/sdd_form_checks/work_task.md) | (파일) | 2 |
+| work_task | `517919606293` |  |  | [work_task.md](Works/chain_surface_sweep/work_task.md) | (파일) | 3 |
 | work_task | `518119720421` |  |  | [work_task.md](Works/requirement_origin_placement/work_task.md) | (파일) | 1 |
 | work_task | `523124803884` |  |  | [work_task.md](Works/doc_system_relocate/work_task.md) | (파일) | 1 |
 | work_task | `528478998093` |  |  | [work_task.md](Works/tag_path_rule/work_task.md) | (파일) | 2 |
@@ -1919,7 +1922,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 756 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 758 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 138 |

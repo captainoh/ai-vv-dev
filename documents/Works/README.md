@@ -265,6 +265,7 @@ tag: t489237488650
 | `chain_skill_for_implementation` | [사슬의 넷째 층에 skill 을 세웠다](chain_skill_for_implementation/walkthrough.md)<!--r794085478180--> | 2026-08-25 |
 | `chain_skills_alignment` | [사슬 skill 셋 정합과 순서 장치](chain_skills_alignment/walkthrough.md)<!--r772884892354--> | 2026-08-23 |
 | `chain_surface_check` | [사슬 문서의 «문장 표면» 을 외부 검토자로 본다](chain_surface_check/walkthrough.md)<!--r696565473600--> | 2026-08-25 |
+| `chain_surface_sweep` | [사슬 문서 표면 전수](chain_surface_sweep/walkthrough.md)<!--r417912621300--> | 2026-08-30 |
 | `chain_timepoint_writing` | [사슬 문서의 시점 서술](chain_timepoint_writing/walkthrough.md)<!--r449968637329--> | 2026-08-25 |
 | `changelog_generator_generalize` | [변경이력 색인 생성기 일반화](changelog_generator_generalize/walkthrough.md)<!--r697885119610--> | 2026-08-08 |
 | `changelog_placement` | [변경이력을 문서 «끝» 으로 옮긴다](changelog_placement/walkthrough.md)<!--r286384347641--> | 2026-08-02 |

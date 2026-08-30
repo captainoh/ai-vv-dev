@@ -34,7 +34,7 @@
     "scripts/gen_module_task.py": "4d1df0d3c75209a1b303ecefbcf977ca0716474d8cc85382a8ee6ddf64b959af",
     "scripts/gen_works_index.py": "6e9ddb158da37762873bd08e68da084d49c622c381d1326d637d647a8b0fc3f6",
     "scripts/gen_traceability.py": "4ca38c307678b19fa8e6cb6ba19a752e2c28a6c483fd96f8252639d588b27c4b",
-    "scripts/check_surface.py": "7c9124bc68b35bce7ee2d3be138f509e3816a99b8ea74145a3976944429cac60"
+    "scripts/check_surface.py": "1639e10b37d845e733c037c602502a3a22db14f48a88c06b659e818d5a58abb7"
   },
   "documents/Guide/verify.md": {
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
@@ -121,7 +121,7 @@
     "scripts/gen_tags.py": "3d035686c3d6c1c7938c35b71175bd4f0792940061a86143a66758750a029bb9"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "5d077032cfe5701fc62e2fe1d701aae6597130d5696774beff1a42916088b09c"
+    "tests/": "83d150c702fd4e4897727883cfc48a32cdfed6be5a7c0c991933cf0d972470ef"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
@@ -187,7 +187,7 @@
     "scripts/relink_docs.py": "76409959472f770f39095eeddeb5af4facdb7ef6125544fe08741cdf6ca7a9b7"
   },
   "documents/SDD/rule_monitoring/07_tests.md": {
-    "tests/": "5d077032cfe5701fc62e2fe1d701aae6597130d5696774beff1a42916088b09c"
+    "tests/": "83d150c702fd4e4897727883cfc48a32cdfed6be5a7c0c991933cf0d972470ef"
   },
   "documents/SDD/rule_monitoring/08_chain.md": {
     "scripts/check_docs.py": "19c9b105eb94121a09eaf0c02c971d74819c45ddbefa40ee2f42fba37ec92261"
@@ -213,6 +213,9 @@
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b"
+  },
+  "documents/Works/chain_surface_sweep/work_plan.md": {
+    "scripts/check_surface.py": "1639e10b37d845e733c037c602502a3a22db14f48a88c06b659e818d5a58abb7"
   },
   "documents/Works/comment_code_consistency/work_plan.md": {
     "scripts/check_docs.py": "19c9b105eb94121a09eaf0c02c971d74819c45ddbefa40ee2f42fba37ec92261"

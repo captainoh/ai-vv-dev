@@ -24,7 +24,11 @@ tag: t588955471862
 - [x] 문서 3종 생성 · Phase 파일 3건 생성
 - [x] 검사 통과 — `검사 W9` 4건 · `검사 R1` 6건 · `검사 D24` 1건을 그 자리에서 고쳤다.
       🔴 **`검사 D24` 는 실물을 본떠서 났다** — 옛 형태에 「수명주기」 행이 남아 있었다(작업 원칙 [WP-31]<!--r820985017936-->)
-- [ ] ⬜ **Phase A** — transcript tail 읽기
+- [x] 🟢 **Phase A** — transcript tail 읽기 (`hooks/session_close_notice.py`)
+      - `_iter_lines()` 공용 헬퍼 · `is_truncated()` 순수 함수 — **전역 상태를 두지 않았다**
+      - 실증: 63.4MB 기록에서 **17건**(종전 동작이면 0건) · 시험 **988 통과**
+      - 🔴 **낡은 시험 하나를 뒤집었다** — `test_oversized_is_skipped` 의 기대가
+        곧 이 Phase 가 없앤 동작이었다
 - [x] 🟢 **Phase B** — `SR-47` 신설 · `SDD` §3.11(`DD-RM-22`) · hook 이름은 `H10`
       - 고친 곳 여섯 — `SyRS` §1.1·§0 · `SyRS/CHANGELOG` · `SDD` 03c · `SDD/CHANGELOG` ·
         `Traceability` §4.2 · `rule_monitoring_design`(`implements`·범위 표기)

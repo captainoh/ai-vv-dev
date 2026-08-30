@@ -102,6 +102,44 @@ def is_real_user_turn(entry: dict) -> bool:
     return False
 
 
+TAIL_BYTES = 8 * 1024 * 1024        # 상한을 넘으면 «뒤에서» 이만큼만 읽는다
+
+
+def is_truncated(transcript: Path) -> bool:
+    """이 기록을 «다 읽지 못했나» — 세션 전체를 보는 판정(H4·H7)이 이것을 알려야 한다.
+
+    🔴 판정을 막지 않는다. tail 로 최근 구간은 그대로 보므로 «부분 판정» 은 선다.
+       알리는 이유는 «조용한 실패» 를 없애기 위해서다 — 안 알리면 «통과» 와 구별되지 않는다.
+    """
+    return transcript.is_file() and transcript.stat().st_size > MAX_BYTES
+
+
+def _iter_lines(transcript: Path):
+    """기록을 줄 단위로 흘린다. 상한을 넘으면 «뒤에서» TAIL_BYTES 만 읽는다 (SR-47 · Phase 150).
+
+    🔴 종전에는 상한을 넘으면 «통째로» 건너뛰었다(빈 목록). 그 세션에서는 H3·H7 이
+       한 번도 발화하지 않았고 «건너뛴 사실조차» 남지 않았다.
+       실측(2026-08-30): 세션 50개 중 1개(2%)가 60MB 를 넘었고 중앙값은 5.5MB 였다.
+    🔴 H3 은 이것으로 «완전해진다» — 보는 범위가 「마지막 사용자 발언 이후」라 파일 끝에 있다.
+       H4·H7 은 세션 전체라 부분 판정이 되며, 그 사실을 is_truncated 가 알린다.
+    🔴 첫 줄은 버린다 — 바이트로 잘라 읽으므로 JSON 이 중간에서 끊긴다.
+    """
+    if not transcript.is_file():
+        return
+    size = transcript.stat().st_size
+    if size <= MAX_BYTES:
+        with transcript.open(encoding="utf-8", errors="replace") as fh:
+            yield from fh
+        return
+    start = max(0, size - TAIL_BYTES)      # 🔴 음수 seek 을 막는다 — 설정이 뒤집혀도 돈다
+    with transcript.open("rb") as fh:
+        fh.seek(start)
+        raw = fh.read()
+    lines = raw.decode("utf-8", errors="replace").splitlines()
+    # 첫 줄은 바이트 경계에서 잘려 있다 — 자르지 «않았으면» 온전하므로 버리지 않는다
+    yield from (lines if start == 0 else lines[1:])
+
+
 def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
     """편집 도구가 건드린 경로를 순서대로 모은다.
 
@@ -111,33 +149,30 @@ def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
        (2026-08-04 실측 — 두 턴 전의 편집 3건을 다시 세고 있었다 · SDD §3.4 「반복」).
     H4 는 세션 전체를 봐야 하므로 기본값 False 를 쓴다.
     """
-    if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
-        return []
     out: list[str] = []
-    with transcript.open(encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            # 값싼 선별 — 편집도 턴 경계도 아닌 줄은 파싱하지 않는다
-            if '"tool_use"' not in line and '"user"' not in line:
+    for line in _iter_lines(transcript):
+        # 값싼 선별 — 편집도 턴 경계도 아닌 줄은 파싱하지 않는다
+        if '"tool_use"' not in line and '"user"' not in line:
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        t = d.get("type")
+        if t == "user":
+            if since_last_user and is_real_user_turn(d):
+                out.clear()                        # 새 턴이 시작됐다 — 앞엣것은 이미 알렸다
+            continue
+        if t != "assistant":
+            continue
+        for b in d.get("message", {}).get("content", []):
+            if not isinstance(b, dict) or b.get("type") != "tool_use":
                 continue
-            try:
-                d = json.loads(line)
-            except Exception:
+            if b.get("name") not in EDIT_TOOLS:
                 continue
-            t = d.get("type")
-            if t == "user":
-                if since_last_user and is_real_user_turn(d):
-                    out.clear()                    # 새 턴이 시작됐다 — 앞엣것은 이미 알렸다
-                continue
-            if t != "assistant":
-                continue
-            for b in d.get("message", {}).get("content", []):
-                if not isinstance(b, dict) or b.get("type") != "tool_use":
-                    continue
-                if b.get("name") not in EDIT_TOOLS:
-                    continue
-                fp = (b.get("input") or {}).get("file_path")
-                if fp:
-                    out.append(str(fp).replace("\\", "/"))
+            fp = (b.get("input") or {}).get("file_path")
+            if fp:
+                out.append(str(fp).replace("\\", "/"))
     return out
 
 
@@ -329,35 +364,32 @@ def unfollowed_placement(transcript: Path) -> list[str]:
        H3 도 같은 이유로 순서를 버렸다 — 한 세션에 작업이 여럿이면 순서가 성립하지 않는다.
        **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다(체계 §6).
     """
-    if not transcript.is_file() or transcript.stat().st_size > MAX_BYTES:
-        return []
     pending: dict[str, None] = {}                  # 환기를 받은 문서 — 순서와 무관하게 모은다
     calls = 0                                      # 이 «세션» 의 skill 호출 «횟수»
-    with transcript.open(encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
-            if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
-                continue
-            try:
-                d = json.loads(line)
-            except Exception:
-                continue
-            t = d.get("type")
-            if _called_skill(d):
-                calls += 1                         # 🔴 «세었다» — 앞엣것을 지우지 않는다(아래)
-            elif H7_HEAD in line and t != "assistant":
-                pending.clear()                    # 이미 말했다
-            if NEW_DIR_MARK in line and t != "assistant":
-                cwd = d.get("cwd")
-                # 🔴 «그 문구가 줄 머리에 있는 덩어리» 안에서만 경로를 뽑는다.
-                #    한 항목에 여러 덩어리가 섞이므로(hook 출력 + 검사기 인용)
-                #    항목 전체에서 findall 하면 남의 경로를 집는다(2026-08-13 실오탐).
-                for text in _texts(d):
-                    if not NEW_DIR_LINE.search(text):
-                        continue
-                    for rel in NOTICE_RE.findall(text):
-                        if _exists(rel, cwd):
-                            pending[rel] = None
+    for line in _iter_lines(transcript):
+        # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
+        if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        t = d.get("type")
+        if _called_skill(d):
+            calls += 1                             # 🔴 «세었다» — 앞엣것을 지우지 않는다(아래)
+        elif H7_HEAD in line and t != "assistant":
+            pending.clear()                        # 이미 말했다
+        if NEW_DIR_MARK in line and t != "assistant":
+            cwd = d.get("cwd")
+            # 🔴 «그 문구가 줄 머리에 있는 덩어리» 안에서만 경로를 뽑는다.
+            #    한 항목에 여러 덩어리가 섞이므로(hook 출력 + 검사기 인용)
+            #    항목 전체에서 findall 하면 남의 경로를 집는다(2026-08-13 실오탐).
+            for text in _texts(d):
+                if not NEW_DIR_LINE.search(text):
+                    continue
+                for rel in NOTICE_RE.findall(text):
+                    if _exists(rel, cwd):
+                        pending[rel] = None
     # 🔴 «개수» 로 가른다 (2026-08-14) — 종전에는 «세션에 한 번이라도» 부르면 전부 해소했다.
     #    그 판정은 «한 세션 = 한 작업» 을 전제한다. 여섯 작업을 한 세션에 하면
     #    둘째부터 무조건 면제된다(2026-08-14 실측: 폴더 5 · 호출 1 · 발화 0).
@@ -512,10 +544,17 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
             say("  «지금» 이 가장 싸다 — 커밋 전이라 절 번호 한 줄로 끝난다.")
             say("  · 목록은 `check_all` 3단계가 갖는다. 여기서는 코드와 증감만 낸다.")
+    # 🔴 기록을 다 못 읽었으면 그 사실을 남긴다 (Phase 150) — «조용한 실패» 를 없앤다.
+    #    H3 은 «이 턴» 범위라 tail 로 완전하지만, H7 은 «세션 전체» 라 부분 판정이 된다.
+    #    🔴 조용한 턴은 깨뜨리지 않는다 — 이미 말하는 김에 덧붙인다. 60MB 초과 세션에서
+    #       매 턴 뜨면 그것이 곧 소음이고, 소음이 되면 통째로 무시된다(체계 §6).
+    if said and transcript is not None and is_truncated(transcript):
+        say("  · 기록이 커서 «뒤쪽만» 읽었다 — 세션 전체를 보는 판정(H7)은 부분이다.")
+
     return 2 if said else 0                        # 되먹임 — 턴을 끝내지 않고 판단하게 한다
 
 
-def mode_end(g: dict, today: str | None = None) -> None:
+def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None:
     """H4 — 세션을 닫을 때 handoff 가 필요한가 (체계 §1.4 (2)).
 
     today 는 «시험이 날짜를 고정하기 위한» 인자다. 실행 시에는 넘기지 않는다.
@@ -527,6 +566,10 @@ def mode_end(g: dict, today: str | None = None) -> None:
        정본에서 옮겨 적을 때 «그럼에도 안 하는 조건» 을 빠뜨리면 판정이 한쪽으로 기운다.
     """
     n_doc, n_other, n_ho = len(g["docs"]), len(g["other"]), len(g["handoff"])
+    if truncated:
+        # 🔴 세션당 «한 번» 도는 자리라 조건을 걸지 않는다 — 여기서 안 알리면
+        #    「편집이 없었다」와 「못 읽었다」가 구별되지 않는다(Phase 150).
+        print("[session] 🔴 기록이 커서 «뒤쪽만» 읽었다 — 아래 집계는 세션 «일부» 다.")
     if not (n_doc or n_other or n_ho):
         return                                     # 아무것도 안 고쳤다 — 물을 것이 없다
     print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 문서 아닌 것 {n_other}건 · handoff {n_ho}건")
@@ -568,7 +611,7 @@ def main() -> int:
     if args.mode == "stop":
         # 🔴 H7 은 기록을 «직접» 읽는다 — 편집 경로가 아니라 hook 출력과 skill 호출을 보기 때문이다
         return mode_stop(g, payload, edited_paths(Path(tp)), Path(tp))   # 0(침묵) 또는 2(되먹임)
-    mode_end(g)
+    mode_end(g, truncated=is_truncated(Path(tp)))
     return 0                                       # H4 는 늘 알림형이다
 
 

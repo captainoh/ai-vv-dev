@@ -26,7 +26,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 작업 마감 시점 검사 | 🟡 착수 — Phase A~D 미착수 | [work_task](Works/work_closure_checks/work_task.md)<!--r588955471862--> |
+| 작업 마감 시점 검사 | 🟡 A·B 완료 — C 남았다 | [work_task](Works/work_closure_checks/work_task.md)<!--r588955471862--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -107,6 +107,77 @@ class TestTurnScope(unittest.TestCase):
         self.assertEqual(H.edited_paths(Path("/does/not/exist.jsonl")), [])
 
 
+class TestBigTranscript(unittest.TestCase):
+    """큰 기록을 «통째로 건너뛰지» 않는다 (Phase 150 · SR-31·SR-41).
+
+    🔴 종전에는 `MAX_BYTES` 를 넘으면 빈 목록을 돌려줬다. 그 세션에서는 H3·H7 이
+       한 번도 발화하지 않았고 «건너뛴 사실조차» 남지 않았다 — 통과와 구별되지 않는
+       «조용한 실패» 다. 실측(2026-08-30): 세션 50개 중 1개(2%)가 60MB 를 넘었다.
+    """
+
+    @contextlib.contextmanager
+    def _small_limits(self, max_bytes: int, tail: int):
+        """상한을 임시로 줄인다 — 시험에서 60MB 파일을 만들 수 없다."""
+        keep = (H.MAX_BYTES, H.TAIL_BYTES)
+        H.MAX_BYTES, H.TAIL_BYTES = max_bytes, tail
+        try:
+            yield
+        finally:
+            H.MAX_BYTES, H.TAIL_BYTES = keep
+
+    def test_under_limit_reads_all(self):
+        """상한 이하면 전량 — 기존 동작이 그대로다."""
+        with TemporaryDirectory() as td:
+            t = write_transcript(Path(td), user_turn(), edit_turn("/x/a.py", "/x/b.py"))
+            self.assertEqual(len(H.edited_paths(t)), 2)
+            self.assertFalse(H.is_truncated(t))
+
+    def test_over_limit_still_sees_the_tail(self):
+        """🔴 상한을 넘어도 «빈 목록이 아니다» — 이것이 이 Phase 의 핵심이다."""
+        with TemporaryDirectory() as td:
+            t = write_transcript(
+                Path(td),
+                user_turn(), edit_turn("/x/old.py"),
+                user_turn(), edit_turn("/x/new.py"),
+            )
+            with self._small_limits(max_bytes=10, tail=200):
+                self.assertTrue(H.is_truncated(t))
+                got = H.edited_paths(t)
+                self.assertIn("/x/new.py", got)     # 뒤쪽은 보인다
+                self.assertNotEqual(got, [])        # 종전에는 [] 였다
+
+    def test_truncated_drops_the_broken_first_line(self):
+        """바이트로 자르면 첫 줄이 깨진다 — 버려야 파싱이 안 죽는다."""
+        with TemporaryDirectory() as td:
+            t = write_transcript(Path(td), user_turn(), edit_turn("/x/tail.py"))
+            size = t.stat().st_size
+            with self._small_limits(max_bytes=1, tail=size // 2):
+                got = H.edited_paths(t)             # 깨진 JSON 이 섞여도 예외가 없다
+                self.assertIsInstance(got, list)
+
+    def test_tail_larger_than_file_does_not_seek_negative(self):
+        """🔴 `TAIL_BYTES` 가 파일보다 커도 돈다 — 설정이 뒤집혀도 죽지 않는다."""
+        with TemporaryDirectory() as td:
+            t = write_transcript(Path(td), user_turn(), edit_turn("/x/a.py"))
+            with self._small_limits(max_bytes=1, tail=10 * 1024 * 1024):
+                self.assertEqual(H.edited_paths(t), ["/x/a.py"])   # 첫 줄도 살아 있다
+
+    def test_empty_and_missing_are_silent(self):
+        with TemporaryDirectory() as td:
+            empty = Path(td) / "e.jsonl"
+            empty.write_text("", encoding="utf-8")
+            self.assertEqual(H.edited_paths(empty), [])
+            self.assertFalse(H.is_truncated(empty))
+            self.assertFalse(H.is_truncated(Path("/does/not/exist.jsonl")))
+
+    def test_mode_end_says_it_read_only_the_tail(self):
+        """🔴 «조용히» 지나가지 않는다 — 안 알리면 「편집이 없었다」와 구별되지 않는다."""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            H.mode_end({"docs": [], "other": ["/x/a.py"], "handoff": []}, truncated=True)
+        self.assertIn("뒤쪽만", buf.getvalue())
+
+
 class TestUpfrontDoc(unittest.TestCase):
     """앞 문서화 판정 — 이름 규칙이 먼저, 없으면 frontmatter (SDD §3.3)."""
 

@@ -181,12 +181,20 @@ class TestUnfollowedPlacement(_Base):
         with self.transcript(new_dir_notice_turn(REL), writing) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])
 
-    def test_oversized_is_skipped(self):
-        """큰 기록은 건너뛴다 — 세션을 늦추지 않는다(MAX_BYTES)."""
+    def test_oversized_reads_the_tail(self):
+        """큰 기록도 «뒤쪽은» 본다 (2026-08-30 · Phase 150 에 뒤집혔다).
+
+        🔴 종전 이름은 `test_oversized_is_skipped` 였고 빈 목록을 기대했다.
+           그 동작이 «조용한 실패» 였다 — 60MB 를 넘는 세션에서 이 판정이 한 번도
+           돌지 않았는데 건너뛴 사실조차 남지 않아 «통과» 와 구별되지 않았다.
+           실측(2026-08-30): 세션 50개 중 1개(2%)가 그 상태였다.
+        **세션을 늦추지 않는 몫은 이제 `TAIL_BYTES` 가 진다** — 읽는 양에 상한이 있다.
+        """
         with self.transcript(new_dir_notice_turn(REL)) as tp:
             original, H.MAX_BYTES = H.MAX_BYTES, 1
             try:
-                self.assertEqual(H.unfollowed_placement(tp), [])
+                self.assertTrue(H.is_truncated(tp))          # 다 못 읽었음을 «알린다»
+                self.assertEqual(H.unfollowed_placement(tp), [REL])   # 그래도 본다
             finally:
                 H.MAX_BYTES = original
 

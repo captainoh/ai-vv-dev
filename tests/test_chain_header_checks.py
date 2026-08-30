@@ -96,7 +96,7 @@ class PhaseUpstream(unittest.TestCase):
         self.assertEqual(self._l2("draft", "| **변경 대상** | `check_docs.py` |"), [])
 
     def test_박제는_건너뛴다(self):
-        """실물 361건 중 348건이 박제다 — 재면 소급이 되어 체계 §5.4 와 어긋난다."""
+        """실물 361건 중 348건이 박제였다(2026-08-30 스냅샷) — 재면 소급이 되어 체계 §5.4 와 어긋난다."""
         self.assertEqual(self._l2("closed", "| **계기** | 무엇 |"), [])
 
 

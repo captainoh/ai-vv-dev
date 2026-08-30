@@ -84,7 +84,7 @@ class TestFeedbackGrades(unittest.TestCase):
         self.assertFalse("R1".startswith(H.FEEDBACK_PREFIX))
 
     def test_w2_only_on_new_docs(self):
-        """`W2` 는 아직 신설 문서에만 — 잔여 1건(생성물)이 남아 있다."""
+        """`W2` 는 아직 신설 문서에만 — 잔여 1건(생성물)이 남아 있었다(2026-08-11 스냅샷)."""
         self.assertFalse("W2".startswith(H.FEEDBACK_PREFIX))
         self.assertIn("W2", H.NEW_DOC_EXTRA)
 

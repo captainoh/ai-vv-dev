@@ -118,7 +118,7 @@ def test_open_plan_is_silent(tmp_path: Path) -> None:
 
 
 def test_partial_work_is_silent(tmp_path: Path) -> None:
-    """한 항목이 여러 작업으로 나뉘면 계획서가 «먼저» 닫힌다 — 실물 1건."""
+    """한 항목이 여러 작업으로 나뉘면 계획서가 «먼저» 닫힌다 — 실물 1건(2026-08-25 스냅샷)."""
     assert _plan(tmp_path, "`예정 98` 의 **선행 실측** — 새 번호를 내지 않는다") == []
 
 

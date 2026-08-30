@@ -581,7 +581,7 @@ tag: t299259570106
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](Project_Task/completed_271_300.md) | (파일) | 31 |
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
-| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 16 |
+| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 17 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -765,6 +765,7 @@ tag: t299259570106
 | entry_2026-08-29_version_retired | `240304063644` |  |  | [entry_2026-08-29_version_retired.md](Project_Task/completed_331_360/entry_2026-08-29_version_retired.md) | (파일) | 5 |
 | entry_2026-08-29_when_to_call | `936746482905` |  |  | [entry_2026-08-29_when_to_call.md](Project_Task/completed_331_360/entry_2026-08-29_when_to_call.md) | (파일) | 1 |
 | entry_2026-08-30_chain_surface_sweep | `404617984368` |  |  | [entry_2026-08-30_chain_surface_sweep.md](Project_Task/completed_361_390/entry_2026-08-30_chain_surface_sweep.md) | (파일) | 1 |
+| entry_2026-08-30_comment_code_consistency | `860646919472` |  |  | [entry_2026-08-30_comment_code_consistency.md](Project_Task/completed_361_390/entry_2026-08-30_comment_code_consistency.md) | (파일) | 1 |
 | entry_2026-08-30_family_table_copies | `697602307781` |  |  | [entry_2026-08-30_family_table_copies.md](Project_Task/completed_361_390/entry_2026-08-30_family_table_copies.md) | (파일) | 1 |
 | entry_2026-08-30_handoff_skill_rejected | `115883964071` |  |  | [entry_2026-08-30_handoff_skill_rejected.md](Project_Task/completed_361_390/entry_2026-08-30_handoff_skill_rejected.md) | (파일) | 5 |
 | entry_2026-08-30_impl_header_rows | `842917892520` |  |  | [entry_2026-08-30_impl_header_rows.md](Project_Task/completed_331_360/entry_2026-08-30_impl_header_rows.md) | (파일) | 1 |
@@ -1276,7 +1277,7 @@ tag: t299259570106
 | walkthrough | `357143241819` |  |  | [walkthrough.md](Works/doc_code_consistency_sweep/walkthrough.md) | (파일) | 3 |
 | walkthrough | `360176528247` |  |  | [walkthrough.md](Works/update_manual/walkthrough.md) | (파일) | 2 |
 | walkthrough | `363056982653` |  |  | [walkthrough.md](Works/anchor_lookup_timing/walkthrough.md) | (파일) | 5 |
-| walkthrough | `366312914997` |  |  | [walkthrough.md](Works/comment_code_consistency/walkthrough.md) | (파일) | 2 |
+| walkthrough | `366312914997` |  |  | [walkthrough.md](Works/comment_code_consistency/walkthrough.md) | (파일) | 4 |
 | walkthrough | `367906119264` |  |  | [walkthrough.md](Works/section3_followup/walkthrough.md) | (파일) | 5 |
 | walkthrough | `374128058558` |  |  | [walkthrough.md](Works/chain_consistency_check/walkthrough.md) | (파일) | 6 |
 | walkthrough | `385479704874` |  |  | [walkthrough.md](Works/section3_renumber/walkthrough.md) | (파일) | 5 |
@@ -1797,7 +1798,7 @@ tag: t299259570106
 | work_task | `623277560380` |  |  | [work_task.md](Works/surface_evidence_gap/work_task.md) | (파일) | 2 |
 | work_task | `626063990612` |  |  | [work_task.md](Works/gen_tags_multi_root/work_task.md) | (파일) | 2 |
 | work_task | `628783521269` |  |  | [work_task.md](Works/document_set_fixation/work_task.md) | (파일) | 2 |
-| work_task | `636557762209` |  |  | [work_task.md](Works/comment_code_consistency/work_task.md) | (파일) | 4 |
+| work_task | `636557762209` |  |  | [work_task.md](Works/comment_code_consistency/work_task.md) | (파일) | 3 |
 | work_task | `644716345083` |  |  | [work_task.md](Works/bulk_attach_damage/work_task.md) | (파일) | 0 |
 | work_task | `647190278971` |  |  | [work_task.md](Works/tag_alias_model/work_task.md) | (파일) | 4 |
 | work_task | `652096178290` |  |  | [work_task.md](Works/alias_uniqueness_retraction/work_task.md) | (파일) | 2 |
@@ -1928,7 +1929,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 763 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 764 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 36 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 138 |

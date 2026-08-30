@@ -242,7 +242,7 @@ def test_sync_is_idempotent(tmp_path: Path) -> None:
 def test_section_without_an_anchor_is_skipped_quietly(tmp_path: Path) -> None:
     """🔴 닻이 없는 절은 «대상이 아니다» — 조용히 건너뛴다.
 
-    폐기 번호(체계 §8·§9)가 실물에 53건 있고 고칠 수 없다.
+    폐기 번호(체계 §8·§9)가 실물에 53건 있었고(2026-08-18 스냅샷) 고칠 수 없다.
     울리면 매 실행이 실패해 체계 §6 의 경보 피로가 된다(2026-08-18).
     """
     root = _with_skill(tmp_path, "옛 번호 (체계 §9.9)\n")

@@ -82,7 +82,7 @@ def test_층_전용이_빠지면_잡는다(tmp_path: Path) -> None:
 
 
 def test_보편_코드는_요구하지_않는다(tmp_path: Path) -> None:
-    """🔴 이 규격의 전부다 — 25종을 요구하면 층별 표가 28행이 되어 못 쓴다."""
+    """🔴 이 규격의 전부다 — 25종을 요구하면 층별 표가 28행이 된다(2026-08-27 스냅샷) — 못 쓴다."""
     _build(tmp_path)
     assert "W5" not in _msgs(tmp_path)
     assert "R1" not in _msgs(tmp_path)

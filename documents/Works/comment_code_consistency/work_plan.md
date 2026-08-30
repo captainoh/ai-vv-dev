@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-08-30
-status: draft
+status: closed
 tag: t144251768457
 source:
   - scripts/check_docs.py

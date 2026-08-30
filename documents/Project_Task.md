@@ -26,7 +26,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 주석 ↔ 코드 ↔ 문서 정합성 감사 | 🟡 회차 F 끝 — 3단 `tests/` 남았다 | [work_task](Works/comment_code_consistency/work_task.md)<!--r636557762209--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -73,7 +72,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **361~390차** | 2026-08-30 ~ | 14 | [completed_361_390](Project_Task/completed_361_390.md)<!--r871804201129--> |
+| **361~390차** | 2026-08-30 ~ | 15 | [completed_361_390](Project_Task/completed_361_390.md)<!--r871804201129--> |
 | **331~360차** | 2026-08-28 ~ | 30 — 찼다 | [completed_331_360](Project_Task/completed_331_360.md)<!--r142963007434--> |
 | **301~330차** | 2026-08-26 ~ | 30 | [completed_301_330](Project_Task/completed_301_330.md)<!--r188475928339--> |
 | **271~300차** | 2026-08-25 ~ | 29 | [completed_271_300](Project_Task/completed_271_300.md)<!--r228198224279--> |

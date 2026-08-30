@@ -68,7 +68,7 @@ def test_한_줄에_둘이면_둘_다_잡는다(tmp_path: Path) -> None:
 
 # ── 통과해야 하는 것 — 허용 규칙 넷 ──────────────────────────────
 def test_관행_별명은_통과한다(tmp_path: Path) -> None:
-    """`[<issue>](…/walkthrough.md)` — 이 관행이 실측 615건 중 대부분이다."""
+    """`[<issue>](…/walkthrough.md)` — 이 관행이 실측 615건 중 대부분이었다(2026-08-21 스냅샷)."""
     body = "[alpha_beta](../alpha_beta/walkthrough.md) 를 가리킨다."
     assert _codes(tmp_path, body) == []
 

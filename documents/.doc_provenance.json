@@ -40,7 +40,7 @@
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
-    "profiles/workspace/CLAUDE.template.md": "f5f4e6de9e43688c53425a742b7084b9c506a83f63ad192007624b0cfb0b12c4"
+    "profiles/workspace/CLAUDE.template.md": "4e77153bb841a22c58cb183cf8eaeefcd1b7cbfa7b4105cc627894e4bfa055ec"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
@@ -56,7 +56,7 @@
   "documents/Implementation/Deploy/profile_bootstrap/feature_plan.md": {
     "documents/SDD/typed_manifest_design.md": "30f0d9cbc979a9a316da1e7b70c10bd144bcd42e82a20859dec56cc2c565aa40",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b",
-    "profiles/": "8f1a2ca864f9045b2953a78949b9530d9dfda0ea452391a1828a3e66282eebf7"
+    "profiles/": "c4fe5c2bbcccbce9d1daef276c247d1277b1a130604491667a6ba12107236c08"
   },
   "documents/Implementation/Skills/doc_procedure/feature_plan.md": {
     "documents/SDD/skill_layer_design.md": "fa0449fdfbdafe92b8254318452ca11c8e8e07d2ef926bb2b9f625bd52598e35",
@@ -133,7 +133,7 @@
     "documents/Analysis/shared_asset_isolation.md": "73b9c473f2fb737e5693c955efba38ed6ebe6d641afb892beb7a057bd6dcd37e"
   },
   "documents/Reference/claude_session_context.md": {
-    "profiles/workspace/CLAUDE.template.md": "f5f4e6de9e43688c53425a742b7084b9c506a83f63ad192007624b0cfb0b12c4",
+    "profiles/workspace/CLAUDE.template.md": "4e77153bb841a22c58cb183cf8eaeefcd1b7cbfa7b4105cc627894e4bfa055ec",
     "directives/common.md": "a0d4da761a1924186aecfa60726a617554db2be8681a5b035694a69f22bc38a3",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a"
   },

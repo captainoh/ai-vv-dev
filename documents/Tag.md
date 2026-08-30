@@ -226,6 +226,7 @@ tag: t299259570106
 | Q-166 | `890879545197` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-167 | `479893449244` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-169 | `404617984368` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -1800,7 +1801,7 @@ tag: t299259570106
 | work_task | `684094764391` |  |  | [work_task.md](Works/stop_repo_regressions/work_task.md) | (파일) | 2 |
 | work_task | `688125301616` |  |  | [work_task.md](Works/unit_module_split/work_task.md) | (파일) | 0 |
 | work_task | `689365587258` |  |  | [work_task.md](Works/header_row_check/work_task.md) | (파일) | 1 |
-| work_task | `693531451026` |  |  | [work_task.md](Works/section_number_uniqueness/work_task.md) | (파일) | 2 |
+| work_task | `693531451026` |  |  | [work_task.md](Works/section_number_uniqueness/work_task.md) | (파일) | 3 |
 | work_task | `693766227857` |  |  | [work_task.md](Works/doc_system_refactor/work_task.md) | (파일) | 0 |
 | work_task | `698885844042` |  |  | [work_task.md](Works/surface_measure_material/work_task.md) | (파일) | 1 |
 | work_task | `703687928335` |  |  | [work_task.md](Works/question_check_overlap/work_task.md) | (파일) | 1 |

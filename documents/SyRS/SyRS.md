@@ -3,7 +3,7 @@ type: syrs
 implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0007, OC-0008, OC-0009, OC-0010, OC-0011,
               OC-0012, OC-0013, OC-0014]
-updated: 2026-08-29
+updated: 2026-08-30
 status: draft
 tag: t689615740742
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
@@ -109,7 +109,8 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 ### 1.1 규칙 준수 감시 [SyRS §1.1 규칙감시]<!--t867804687927-->
 
 **이 저장소의 산출물은 배포기만이 아니다.** 문서 체계를 지키게 하는 도구
-(`check_docs.py` · hook · skill)도 이 저장소가 낸다. 그 층의 요구가 지금까지 **없었다.**
+(`check_docs.py` · hook · skill)도 이 저장소가 낸다. 그 층의 요구가 **2026-07-31 까지 없었고**,
+이 절이 그때 세운 것이다.
 
 | ID | 요구 | 검증 |
 |------|------|------|
@@ -298,12 +299,33 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 **사건 트리거**로 채운다(날짜 아님, [체계 §4.6.1]<!--r337233200915-->).
 
-| 트리거 | 채울 것 |
-|---|---|
-| `manifest.yaml` 스키마를 **다음에 고칠 때** | 배포 규칙의 요구(조건부 배포·granularity) |
-| 새 CLI 를 **붙일 때** | 그 CLI 가 만족해야 할 로드 규약 |
-| `Integration_Test` 항목을 **추가할 때** | 그 시험이 검증하는 요구의 ID |
-| **새 skill 을 만들 때** | 그 skill 이 만족해야 할 것 — 구성·엔진 자리는 [skill_layer_design](../SDD/skill_layer_design.md)<!--r455557823047--> §1.1·§1.2 가 갖는다 |
+**이 표가 트리거의 «정본» 이다** (2026-08-30). `Project_Task` 의 `Q-3` 은 여기를 **가리키기만** 한다 —
+목록을 그쪽에 옮겨 적었더니 **갈라졌다.** 「새 skill」 행이 여기 늘어난 뒤
+그 트리거가 **여섯 번 발동하는 동안** 대기열은 그것을 한 번도 적지 않았다.
+
+| 트리거 | 채울 것 | 마지막 발동 | 판정 |
+|---|---|---|---|
+| `manifest.yaml` 스키마를 **다음에 고칠 때** | 배포 규칙의 요구(조건부 배포·granularity) | 2026-07-30 | 미발동에 가깝다 |
+| 새 CLI 를 **붙일 때** | 그 CLI 가 만족해야 할 로드 규약 | 없다 | 미발동 |
+| `Integration_Test` 항목을 **추가할 때** | 그 시험이 검증하는 요구의 ID | 2026-08-29 | **대응했다** |
+| **새 skill 을 만들 때** | 그 skill 이 만족해야 할 것 | 2026-08-29 | **채울 것 없다** — 아래 |
+
+**발동했는지는 재서 안다.** 위 「마지막 발동」은 아래 명령의 2026-08-30 결과다.
+
+```bash
+git log --oneline -- manifest.yaml | head -3                    # 스키마 — 주석만 바뀐 것은 뺀다
+grep -nE "^\s+(claude|gemini|codex):" manifest.yaml            # CLI — 늘었나
+grep -cE "^\| \*?\*?\[?IT-" documents/Integration_Test/Integration_Test.md
+for d in skills/*/; do git log --diff-filter=A --format="%ad %f" --date=short -1 -- "$d"; done | sort -r
+```
+
+**「새 skill」 은 «빈 요구» 가 아니다** (2026-08-30 판정) — [SR-36]<!--r819939602229--> 이
+*「되풀이되는 절차를 skill 로 제공한다」* 로 그 skill 들을 그대로 받고,
+구성·엔진 자리·감시는 [skill_layer_design](../SDD/skill_layer_design.md)<!--r455557823047--> §1.1·§1.2·§4 가 갖는다.
+`doc-seed` 계열([SR-67]<!--r367911559419-->~[SR-69]<!--r422909862839-->·[SR-71]<!--r203299897369-->·[SR-72]<!--r126777639369-->)에 요구가 붙은 것은
+**새 «기능» 을 가져왔기 때문**이다 — 안내형 skill 은 새 기능이 없다.
+**skill 이름을 딴 요구를 쓰지 않는다** — 상위가 하위 내용을 담게 되어 [체계 §4.9]<!--r333758366061--> 규칙 (1)을 깬다.
+**이 행은 그래서 닫히지 않고 «조건부» 로 남는다** — 새 skill 이 **새 기능**을 가져올 때만 요구를 쓴다.
 
 ---
 

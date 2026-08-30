@@ -83,7 +83,7 @@ ai_agent_skills/
 |------|------|------|
 | `H1` | `SessionStart` · `startup\|resume\|clear` | `session_handoff_notice.py` |
 | `H2`·`H7` 짝 | `PostToolUse` · `Write\|Edit\|MultiEdit\|NotebookEdit` | `doc_check_notice.py` |
-| `H3`·`H7`·`H8`·**`H9`** | `Stop` | `session_close_notice.py --mode stop` |
+| `H3`·`H7`·`H8`·`H9`·**`H10`** | `Stop` | `session_close_notice.py --mode stop` |
 | `H5` | `Stop` | `check_answer.py --quiet` |
 | `H4` | `SessionEnd` | `session_close_notice.py --mode end` |
 

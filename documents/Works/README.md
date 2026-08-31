@@ -260,6 +260,7 @@ tag: t489237488650
 | `chain_document_grammar` | [사슬 문서 기술법](chain_document_grammar/walkthrough.md)<!--r747206122070--> | 2026-08-25 |
 | `chain_gap_check` | [요구가 사슬에서 «멎는» 자리를 잰다](chain_gap_check/walkthrough.md)<!--r497064714410--> | 2026-08-26 |
 | `chain_header_checks` | [사슬 문서의 머리글·존재 검사](chain_header_checks/walkthrough.md)<!--r235324246224--> | 2026-08-25 |
+| `chain_move_residue` | [넘긴 쪽은 끝났고 받은 쪽이 알렸는지가 비어 있었다](chain_move_residue/walkthrough.md)<!--r382254092251--> | 2026-08-31 |
 | `chain_one_step_up` | [사슬을 «한 칸씩» 잇는다](chain_one_step_up/walkthrough.md)<!--r400362294122--> | 2026-08-17 |
 | `chain_ownership_rule` | [사슬 규칙을 «방향» 에서 «소유» 로](chain_ownership_rule/walkthrough.md)<!--r122590050458--> | 2026-08-23 |
 | `chain_skill_for_implementation` | [사슬의 넷째 층에 skill 을 세웠다](chain_skill_for_implementation/walkthrough.md)<!--r794085478180--> | 2026-08-25 |

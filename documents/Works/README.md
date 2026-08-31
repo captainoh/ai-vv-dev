@@ -314,6 +314,7 @@ tag: t489237488650
 | `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §3 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |
 | `format_section_split` | [체계 §4 분할](format_section_split/walkthrough.md)<!--r815210540462--> | 2026-08-14 |
 | `frontmatter_file_anchor` | [파일 닻을 frontmatter 로 옮긴다](frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> | 2026-08-23 |
+| `frontmatter_updated_drift` | [frontmatter 한 줄이 파생 문서 여섯을 흔들었다](frontmatter_updated_drift/walkthrough.md)<!--r375492110798--> | 2026-08-31 |
 | `gen_tags_multi_root` | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067--> | 2026-08-26 |
 | `generated_index_exemption` | [생성 색인 면제를 «검사마다» 갈랐다](generated_index_exemption/walkthrough.md)<!--r691303279120--> | 2026-08-24 |
 | `generators_multi_root` | [생성기가 흡수한 하위 저장소도 보게 한다](generators_multi_root/walkthrough.md)<!--r275576580731--> | 2026-08-27 |

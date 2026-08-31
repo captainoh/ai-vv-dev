@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-28
+updated: 2026-08-29
 status: reviewed
 tag: t999962706614
 ---

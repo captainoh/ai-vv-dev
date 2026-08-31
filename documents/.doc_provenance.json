@@ -146,10 +146,10 @@
     "documents/SyRS/SyRS.md": "05ebaf049c4b6518d36cd9b75b44f0502c68c268b4791e8c510ba9e5f6a062ea"
   },
   "documents/SDD/documentation_system_design.md": {
-    "documents/documentation_system/README.md": "7b94df2784f93014301cf812ed4c992eb2242f2709194b2d042403d28c9c878a",
-    "documents/documentation_system/01_scope.md": "fd5d56c4727f8044d8f979afa6fbda0ff734752d2f239982fde5f14bd6704ad8",
+    "documents/documentation_system/README.md": "1af4208cbf361bf63e6472f1eb35dc92a437cd7ee7a0aee4c94eb6fb5eb446fc",
+    "documents/documentation_system/01_scope.md": "6acd6437e4955c5530af25aa9a3e288fe45e0c8d48a8ee70d782ee17b1c244e3",
     "documents/documentation_system/04_format.md": "a35fd735599f1170362aa5ac7e2da136455a7badbba6ad6294d4b203abef7014",
-    "documents/documentation_system/06_traceability.md": "111342a4176197232b17ec6fa5cee98f1b10131b9835509a45b79e1f7d998e16"
+    "documents/documentation_system/06_traceability.md": "e5eb4c85d5c98835f56b4524bb5f1a2fe23456e11ca7306ffd00d0e545bd97fe"
   },
   "documents/SDD/rule_monitoring/02_overview.md": {
     "scripts/check_docs.py": "076a1a71baf014bd6ead53e39f7673d160f790eb4759c34f6c8d8e46b8ea2040",
@@ -214,13 +214,10 @@
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
     "install/bootstrap_profile.ps1": "1750af06ce75020ba7f9515dda87037f2a2e74db89a836639019de1e31152a1b"
   },
-  "documents/Works/comment_code_consistency/work_plan.md": {
-    "scripts/check_docs.py": "076a1a71baf014bd6ead53e39f7673d160f790eb4759c34f6c8d8e46b8ea2040"
-  },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/03_documents.md": "c99af87db3566595247c157833873c5bcb96da5b15dcb2a6c7773f6d534ca868",
-    "documents/documentation_system/03a_chain.md": "71710d364d82eebc9aff718af7db4776b880ebbef94379c192915090844f251d",
-    "documents/documentation_system/03b_non_chain.md": "0713ed3887bf49e5bde00ad439bc594d84e9672d1132d91e93380f53a8321018",
+    "documents/documentation_system/03_documents.md": "ad882963c4d9135c40bdb28fd719969d4a58bff0b5b6d74a7a5715a785524dd5",
+    "documents/documentation_system/03a_chain.md": "a81954edf71ec9e1c47530058d286554e55180fe3093eac7c5bfed701a158000",
+    "documents/documentation_system/03b_non_chain.md": "d3ab329e82bec8f21a5f13e160a41382f7a1fff02455cccd74d7fdd61bfa3002",
     "documents/documentation_system/04_format.md": "a35fd735599f1170362aa5ac7e2da136455a7badbba6ad6294d4b203abef7014"
   }
 }

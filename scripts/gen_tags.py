@@ -89,7 +89,7 @@ status: reviewed
 | **진입점** | [문서 지도]({readme}) |
 | **성격** | **생성물** — `gen_tags.py` 가 만든다. 손으로 고치지 않는다(체계 §4.5) |
 
-> **규격은 [체계 §4.3.1]({spec}) 가 갖는다.**
+> **규격은 {spec} 가 갖는다.**
 > 여기는 «어디에 무엇이 있나» 만 비춘다.
 >
 > **읽을 때는 검색이면 된다** — 접두 `t` + 번호로 원문 하나, `r` + 번호로 참조 전부.
@@ -259,7 +259,8 @@ def keep_numbers(base: Path, rows: list[dict]) -> None:
 
 
 def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
-          ids: list[dict] | None = None, tag: str = "") -> str:
+          ids: list[dict] | None = None, tag: str = "",
+          base: Path | None = None) -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 문서명 | auto | 파일 | 절 | 참조 |",
@@ -289,8 +290,12 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     def fix(q: str) -> str:
         return posixpath.relpath(q, here) if here else q
 
-    head = HEADER.format(date=date, readme=fix("README.md"),
-                         spec=fix("documentation_system/04_format.md"),
+    # 🔴 규격 문서는 «이 저장소에 없을 수 있다» — 남의 저장소에서 경로를 지어내지 않는다.
+    #    형제 폴더라는 보장이 없다. 지어내면 검사 E3 가 그 자리에서 운다(2026-08-31 · md_to_video).
+    SPEC = "documentation_system/04_format.md"
+    spec = (f"[체계 §4.3.1]({fix(SPEC)})"
+            if base is not None and (base / SPEC).is_file() else "`체계 §4.3.1`")
+    head = HEADER.format(date=date, readme=fix("README.md"), spec=spec,
                          tagline=("tag: " + tag + chr(10)) if tag else "")
     return head + NL + body + NL
 
@@ -1093,7 +1098,7 @@ def run_root(root: Path, a) -> int:
         held = re.search(r"^tag: (t\d{12,})", prev.decode("utf-8"), re.M) if prev else None
         here = idx.parent.relative_to(base).as_posix()
         new = build(anchors, refs, date, here, ids,
-                    tag=held.group(1) if held else "").encode("utf-8")
+                    tag=held.group(1) if held else "", base=base).encode("utf-8")
         if new == prev:
             continue
         rel = idx.relative_to(root).as_posix()

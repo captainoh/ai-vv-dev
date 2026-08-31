@@ -581,7 +581,7 @@ tag: t299259570106
 | completed_271_300 | `228198224279` |  |  | [completed_271_300.md](Project_Task/completed_271_300.md) | (파일) | 31 |
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
-| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 21 |
+| completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 22 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -783,6 +783,7 @@ tag: t299259570106
 | entry_2026-08-30_work_closure_checks | `941351621295` |  |  | [entry_2026-08-30_work_closure_checks.md](Project_Task/completed_361_390/entry_2026-08-30_work_closure_checks.md) | (파일) | 1 |
 | entry_2026-08-31_body_evidence_volume | `944522937101` |  |  | [entry_2026-08-31_body_evidence_volume.md](Project_Task/completed_361_390/entry_2026-08-31_body_evidence_volume.md) | (파일) | 1 |
 | entry_2026-08-31_chain_move_residue | `961055335442` |  |  | [entry_2026-08-31_chain_move_residue.md](Project_Task/completed_361_390/entry_2026-08-31_chain_move_residue.md) | (파일) | 1 |
+| entry_2026-08-31_gen_tags_cross_repo_spec_link | `364361404081` |  |  | [entry_2026-08-31_gen_tags_cross_repo_spec_link.md](Project_Task/completed_361_390/entry_2026-08-31_gen_tags_cross_repo_spec_link.md) | (파일) | 1 |
 | entry_2026-08-31_q164_closed | `753731454025` |  |  | [entry_2026-08-31_q164_closed.md](Project_Task/completed_361_390/entry_2026-08-31_q164_closed.md) | (파일) | 1 |
 | entry_2026-08-31_updated_drift | `590017031182` |  |  | [entry_2026-08-31_updated_drift.md](Project_Task/completed_361_390/entry_2026-08-31_updated_drift.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/Skills/repo_ops/feature_plan.md) | (파일) | 4 |

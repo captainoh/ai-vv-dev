@@ -28,7 +28,7 @@
     "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
     "scripts/check_doc_staleness.py": "6946b9737ad401a5b5905212901ca187c7a500a97680e4308d03d5d9c6cfda48",
     "scripts/check_answer.py": "83c70abd2aa43dac6ecfa8486fa02adbcec704b82727491c090672fa59eb8758",
-    "scripts/gen_tags.py": "3d035686c3d6c1c7938c35b71175bd4f0792940061a86143a66758750a029bb9",
+    "scripts/gen_tags.py": "0e5a61507ee903f1ad07b9bc1295145fbb45c94faecaccf3a0a61c1d4b30c055",
     "scripts/gen_changelog_index.py": "d74b3174d3dadade2300f80f7e7c2c2060205e847d3d95020a744b559d3a06ff",
     "scripts/gen_work_task_index.py": "98dfd6c7654ba31c6836689d3bebf8233613bf2bee3886579a0605b7bc7236a3",
     "scripts/gen_module_task.py": "4d1df0d3c75209a1b303ecefbcf977ca0716474d8cc85382a8ee6ddf64b959af",
@@ -118,7 +118,7 @@
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
     "documents/SDD/tag_tool_design.md": "4200cda2658034dbc06909f33dec9b5cd6ab9a672cbe241c7d95e14d31228296",
-    "scripts/gen_tags.py": "3d035686c3d6c1c7938c35b71175bd4f0792940061a86143a66758750a029bb9"
+    "scripts/gen_tags.py": "0e5a61507ee903f1ad07b9bc1295145fbb45c94faecaccf3a0a61c1d4b30c055"
   },
   "documents/Integration_Test/Integration_Test.md": {
     "tests/": "f6c4d0b4b37fa0ecc09ac130e611f3c5d8df91f09139600d1264db87c983d7a8"
@@ -153,7 +153,7 @@
   },
   "documents/SDD/rule_monitoring/02_overview.md": {
     "scripts/check_docs.py": "076a1a71baf014bd6ead53e39f7673d160f790eb4759c34f6c8d8e46b8ea2040",
-    "scripts/gen_tags.py": "3d035686c3d6c1c7938c35b71175bd4f0792940061a86143a66758750a029bb9",
+    "scripts/gen_tags.py": "0e5a61507ee903f1ad07b9bc1295145fbb45c94faecaccf3a0a61c1d4b30c055",
     "scripts/check_answer.py": "83c70abd2aa43dac6ecfa8486fa02adbcec704b82727491c090672fa59eb8758"
   },
   "documents/SDD/rule_monitoring/03a_hook_doc.md": {
@@ -205,7 +205,7 @@
     "documents/Analysis/skill_layer_survey.md": "d1b3d60c2645a6cd0e0ebe4d1103887bfa4fe858b93e457121e69b15deb33675"
   },
   "documents/SDD/tag_tool_design.md": {
-    "scripts/gen_tags.py": "3d035686c3d6c1c7938c35b71175bd4f0792940061a86143a66758750a029bb9",
+    "scripts/gen_tags.py": "0e5a61507ee903f1ad07b9bc1295145fbb45c94faecaccf3a0a61c1d4b30c055",
     "documents/SDD/documentation_system_design.md": "a7941ff3db98a955c93766e219c3b78371350509dd7e341b21f3f53ecca88de1"
   },
   "documents/SyRS/SyRS.md": {

@@ -251,6 +251,7 @@ tag: t489237488650
 | `anchor_check` | [앵커 금지를 검사가 잰다](anchor_check/walkthrough.md)<!--r405146184889--> | 2026-08-19 |
 | `anchor_lookup_timing` | [닻 번호를 «언제» 조회하나](anchor_lookup_timing/walkthrough.md)<!--r363056982653--> | 2026-08-26 |
 | `answer_log_and_req_tests` | [답변 로그와 요구 시험](answer_log_and_req_tests/walkthrough.md)<!--r636409573526--> | 2026-08-15 |
+| `answer_log_eol` | [답변 로그 줄끝 · 원인 축을 «형태» 로](answer_log_eol/walkthrough.md)<!--r787973084758--> | 2026-09-01 |
 | `append_region_exemption` | [누적형 면제를 «구역 단위» 로 좁힐까](append_region_exemption/walkthrough.md)<!--r197468450822--> | 2026-08-26 |
 | `baseline_file_scope` | [기준선에 «파일 단위» 가 없다](baseline_file_scope/walkthrough.md)<!--r444697190269--> | 2026-08-26 |
 | `bulk_attach_damage` | [일괄 부착 손상 복원 (298차)](bulk_attach_damage/walkthrough.md)<!--r387913667750--> | 2026-08-26 |

@@ -159,6 +159,8 @@ def write_log(path: str, m: dict, feedback: list[str], notice: list[str]) -> Non
 
     🔴 통과한 턴도 남긴다. 발화율은 분모가 있어야 나오므로 걸린 것만 적으면 못 잰다.
     🔴 실패해도 조용히 넘어간다 — 기록이 턴을 막는 일은 만들지 않는다.
+    🔴 `newline=""` 이 없으면 Windows 가 `LF` 를 CRLF 로 바꾼다 — 회전은 `write_bytes`
+       라 한 파일에 줄끝이 섞인다(요구 SR-18 · `Q-181` · 2026-09-01).
     """
     rec = {
         "at": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -172,7 +174,7 @@ def write_log(path: str, m: dict, feedback: list[str], notice: list[str]) -> Non
     try:
         f = Path(path).expanduser()
         f.parent.mkdir(parents=True, exist_ok=True)
-        with f.open("a", encoding="utf-8") as fh:
+        with f.open("a", encoding="utf-8", newline="") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         rotate_log(f)
     except Exception:

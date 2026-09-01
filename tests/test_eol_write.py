@@ -10,9 +10,14 @@
    `write_text(` 를 금지하면 **앞으로 쓸 코드까지** 함께 막힌다.
 
 🔴 `tests/` 는 대상 밖이다 — fixture 는 임시 저장소에만 쓰고 버려진다.
+
+🔴 **다섯째가 2026-09-01 에 났고, 그물이 「낱말 하나」였던 것이 원인이다** (`Q-181`).
+   `write_text(` 는 0건인데 `open(…, "a")` 가 같은 결과를 냈다 — 요구 `SR-18` 은 초록이었다.
+   그래서 아래 두 검출기를 «따로» 둔다: 낱말 축과 **형태 축**이다.
 """
 from __future__ import annotations
 
+import ast
 import subprocess
 import sys
 from pathlib import Path
@@ -83,3 +88,88 @@ def test_staleness_baseline_is_lf(tmp_path: Path):
     base = docs / ".doc_provenance.json"
     assert base.is_file(), "기준선이 만들어지지 않았다"
     assert b"\r\n" not in base.read_bytes(), "기준선이 CRLF 로 쓰였다"
+
+
+# ── 형태 축 — 텍스트 «쓰기» open 은 newline= 을 갖는다 (Q-181 · 2026-09-01) ──
+#   🔴 낱말이 아니라 «그 결과를 내는 형태» 를 잰다.
+#      `write_text(` 만 막으면 `open(…, "a")` 가 그물 밖에 남는다 — 실제로 남았다.
+def _mode_of(call: ast.Call) -> str | None:
+    """`open(...)` 이 어느 모드로 열리나 — 못 찾으면 읽기 모드다."""
+    if isinstance(call.func, ast.Name):
+        pos = call.args[1:2]          # open(경로, 모드)
+    else:
+        pos = call.args[0:1]          # 경로.open(모드)
+    for a in pos:
+        if isinstance(a, ast.Constant) and isinstance(a.value, str):
+            return a.value
+    for kw in call.keywords:
+        if kw.arg == "mode" and isinstance(kw.value, ast.Constant):
+            return str(kw.value.value)
+    return None
+
+
+def _unsafe_lines(src: str) -> list[int]:
+    """줄끝을 바꿀 수 있는 `open` 호출의 줄 번호."""
+    out: list[int] = []
+    for node in ast.walk(ast.parse(src)):
+        if not isinstance(node, ast.Call):
+            continue
+        f = node.func
+        named = ((isinstance(f, ast.Name) and f.id == "open")
+                 or (isinstance(f, ast.Attribute) and f.attr == "open"))
+        if not named:
+            continue
+        mode = _mode_of(node)
+        if not mode or "b" in mode:          # 읽기 · 바이너리는 대상이 아니다
+            continue
+        if not any(c in mode for c in "aw"):
+            continue
+        if any(kw.arg == "newline" for kw in node.keywords):
+            continue
+        out.append(node.lineno)
+    return out
+
+
+def _text_write_offenders(dirs: tuple[str, ...], root: Path = REPO) -> list[str]:
+    out: list[str] = []
+    for d in dirs:
+        base = root / d
+        if not base.is_dir():
+            continue
+        for f in sorted(base.rglob("*.py")):
+            if "__pycache__" in f.parts:
+                continue
+            for line in _unsafe_lines(f.read_text(encoding="utf-8")):
+                out.append(f"{f.relative_to(root).as_posix()}:{line}")
+    return out
+
+
+def test_no_text_write_without_newline():
+    """`scripts/`·`hooks/` 의 텍스트 쓰기는 모두 `newline=` 을 갖는다."""
+    bad = _text_write_offenders(SCAN)
+    assert not bad, (
+        "텍스트 모드 쓰기는 Windows 에서 LF 를 CRLF 로 바꾼다 — "
+        'newline="" 을 더한다: ' + ", ".join(bad)
+    )
+
+
+def test_form_detector_catches_the_real_shape():
+    """🔴 실물이 걸리는가 — 2026-09-01 에 그물 밖이던 바로 그 형태다."""
+    assert _unsafe_lines('with f.open("a", encoding="utf-8") as fh:\n    pass\n') == [1]
+
+
+def test_form_detector_catches_builtin_write():
+    assert _unsafe_lines('open(p, "w", encoding="utf-8")\n') == [1]
+
+
+def test_form_detector_accepts_newline_argument():
+    assert _unsafe_lines('f.open("a", encoding="utf-8", newline="")\n') == []
+
+
+def test_form_detector_ignores_reads():
+    """🔴 읽기는 대상이 아니다 — universal newlines 는 읽을 때 오히려 옳다."""
+    assert _unsafe_lines('open(p, encoding="utf-8")\nf.open("r")\n') == []
+
+
+def test_form_detector_ignores_binary():
+    assert _unsafe_lines('open(p, "wb")\nf.open("ab")\n') == []

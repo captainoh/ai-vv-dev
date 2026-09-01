@@ -636,8 +636,10 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
 #### 두 가지 세부
 
 - **`source:` 는 디렉토리도 받는다** — 그때는 그 폴더 전체의 해시를 낸다(`_sha256_of_dir`)
-- **`write_bytes` 로 기록한다** — `write_text` 는 Windows 에서 `LF` 를 `CRLF` 로 바꾸고,
-  그렇게 쓴 기준선은 checkout 뒤 해시가 어긋나 **「거짓 STALE」** 을 만든다(실사고 있음)
+- **`write_bytes` 로 기록한다** — Windows 의 **텍스트 모드**가 `LF` 를 `CRLF` 로 바꾸고,
+  그렇게 쓴 기준선은 checkout 뒤 해시가 어긋나 **「거짓 STALE」** 을 만든다(실사고 있음).
+  **금지 대상은 `write_text(` 만이 아니다** — `newline=` 없는 텍스트 쓰기 `open` 도 같다.
+  요구 `SR-18` 의 원인 축을 **형태**로 넓힌 2026-09-01 판단이 그것이다
 
 #### `--who-uses` — 역인덱스
 

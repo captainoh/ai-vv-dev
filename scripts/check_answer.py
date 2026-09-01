@@ -48,7 +48,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_docs import (          # noqa: E402  — 지표 정의의 정본은 저쪽이다
-    BOLD, REF_CLASSES, SECTION_MARKS, SECTION_REF, TERM_WIDTH,
+    BOLD, REF_CLASSES, SECTION_MARKS, SECTION_REF, TERM_WIDTH, workspace_marks,
     LOOKBACK, Thresholds, count_cells, display_width, fence_mask, strip_quote, strip_tags,
 )
 
@@ -90,8 +90,18 @@ def last_turn_text(transcript: Path) -> str:
     return "\n".join(blocks)
 
 
-def measure(text: str) -> dict:
-    """check_docs 와 같은 잣대로 답변을 잰다. 코드 펜스는 뺀다."""
+def measure(text: str, root: Path | None = None) -> dict:
+    """check_docs 와 같은 잣대로 답변을 잰다. 코드 펜스는 뺀다.
+
+    🔴 `root`(작업공간)를 주면 저장소들의 표지 낱말을 «합집합» 으로 본다 (SR-77 · SDD §5.6).
+       답변은 저장소에 속하지 않는다 — 한 답변이 여러 저장소를 함께 말하므로
+       한 저장소의 잣대로 재면 «옳게 쓴 답변» 이 걸린다(OC-0015 둘째 「어긋날 때」).
+    """
+    classes, sec_marks = (workspace_marks(root) if root is not None
+                          else (REF_CLASSES, SECTION_MARKS))
+    # 🔴 창이 표지보다 좁으면 넣어도 안 읽힌다 — check_docs 와 같은 규칙이다 (SDD §5.6)
+    back = max([LOOKBACK] + [len(k) + 2 for k in sec_marks]
+               + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
     lines = text.splitlines()
     mask = fence_mask(lines)        # 판정의 정본은 check_docs 하나다 (2026-08-22)
     body = [l for i, l in enumerate(lines) if not mask[i] and l.strip()]
@@ -109,14 +119,14 @@ def measure(text: str) -> dict:
         if s.startswith("|"):                  # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29)
             continue
         clean = re.sub(r"`[^`]*`", "", line)
-        for _name, pat, marks, want in REF_CLASSES:
+        for _name, pat, marks, want in classes:
             for m in pat.finditer(clean):
-                pre = clean[max(0, m.start() - LOOKBACK):m.start()]
+                pre = clean[max(0, m.start() - back):m.start()]
                 if not any(k in pre for k in marks):
                     bare.append(f"{m.group(0)} → {want} 꼴로")
         for m in SECTION_REF.finditer(clean):
-            pre = clean[max(0, m.start() - LOOKBACK):m.start()]
-            if any(k in pre for k in SECTION_MARKS) or ".md" in pre or pre.rstrip().endswith(")"):
+            pre = clean[max(0, m.start() - back):m.start()]
+            if any(k in pre for k in sec_marks) or ".md" in pre or pre.rstrip().endswith(")"):
                 continue
             bare.append(f"{m.group(0)} → 어느 문서의 절인지 밝힌다")
 
@@ -249,7 +259,7 @@ def main() -> int:
         return 0
 
     th = Thresholds.load(Path(args.root).resolve(), {})
-    m = measure(text)
+    m = measure(text, Path(args.root).resolve())
     feedback, notice = judge(m, th)
 
     if args.log:

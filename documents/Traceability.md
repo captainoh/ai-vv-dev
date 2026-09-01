@@ -25,9 +25,9 @@ tag: t180225282494
 
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
-| OCD | 14 | 14 | 0 |
-| SyRS | 72 | 72 | 0 |
-| SDD | 50 | 40 | 10 |
+| OCD | 16 | 16 | 0 |
+| SyRS | 73 | 73 | 0 |
+| SDD | 51 | 40 | 11 |
 | Impl | 16 | 10 | 6 |
 | Test | 32 | — | — |
 
@@ -45,6 +45,7 @@ tag: t180225282494
 | `DD-RM-22` | SDD — 아래가 받지 않았다 |
 | `DD-RM-25` | SDD — 아래가 받지 않았다 |
 | `DD-RM-26` | SDD — 아래가 받지 않았다 |
+| `DD-RM-27` | SDD — 아래가 받지 않았다 |
 | `Implementation/Skills/doc_procedure` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/repo_ops` | Impl — 아래가 받지 않았다 |
@@ -133,6 +134,8 @@ tag: t180225282494
 | [OC-0012]<!--r673771277108--> 새 장치에 작업공간을 세운다 | [SR-05]<!--r936106556288--> · [SR-10]<!--r837442057675--> · [SR-68]<!--r932290108020--> · [SR-72]<!--r126777639369--> |
 | [OC-0013]<!--r569795094030--> 빈 project 에 seed 를 심는다 | [SR-67]<!--r367911559419--> · [SR-69]<!--r422909862839--> · [SR-71]<!--r203299897369--> |
 | [OC-0014]<!--r576518128301--> 문서를 가진 project 를 옮긴다 | [SR-36]<!--r819939602229--> |
+| [OC-0015]<!--r424111690187--> 다중 project 운영 | [SR-77]<!--r782320190186--> |
+| [OC-0016]<!--r812783168718--> 품은 project 운영 | 🔴 **아직 없다** — 기계 넷이 요구 없이 돈다 |
 
 ### 4.2 요구 → 설계
 
@@ -145,6 +148,7 @@ tag: t180225282494
 | [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** · **[§1](SDD/rule_monitoring_design.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
 | [SR-33]<!--r875951831942--> 작업 순서 | `rule_monitoring_design` | **[§3.3](SDD/rule_monitoring_design.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
 | [SR-76]<!--r571424791715--> 갖춰야 할 것이 빠지면 드러난다 | `rule_monitoring_design` | **[§5.5](SDD/rule_monitoring/05_thresholds.md)<!--r806728040674-->** | `검사 D35`(`DD-RM-26`) |
+| [SR-77]<!--r782320190186--> 저장소가 표지 사전을 넓힌다 | `rule_monitoring_design` | **[§5.6](SDD/rule_monitoring/05_thresholds.md)<!--r957812193192-->** | `check_docs.py` · `check_answer.py` |
 | [SR-75]<!--r586499091243--> 검사 범위가 어긋나면 드러난다 | `rule_monitoring_design` | **[§5.4](SDD/rule_monitoring/05_thresholds.md)<!--r159520905471-->** | `.doccheck.json` 의 `src_dirs` + 「목록 밖」 알림(`DD-RM-25`) |
 | [SR-74]<!--r671060399648--> 누구의 편집인가 | `rule_monitoring_design` | **[§3.12](SDD/rule_monitoring/03a_hook_doc.md)<!--r249948547057-->** | `hook H10` — **거르지 않고 표시**(`DD-RM-24`) |
 | [SR-73]<!--r198006157012--> 회귀가 «언제» 도나 | `rule_monitoring_design` | **[§2.5](SDD/rule_monitoring/02_overview.md)<!--r933993586605-->** | `check_all` **13단계** — 조건부 |

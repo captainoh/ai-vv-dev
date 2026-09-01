@@ -3647,7 +3647,10 @@ def print_config(root: Path, cli: dict) -> int:
 #   오탐이 이 스크립트의 최대 적이므로 보수적으로 잡는다.
 REF_CLASSES = [
     ("작업 원칙", re.compile(r"\[\d{1,2}(?:\.\d{1,2})?\](?!\()"), ("작업 원칙", "원칙"), "작업 원칙 WP-28"),
-    ("검사 코드", re.compile(r"(?<![0-9A-Za-z])[EWFLDR]\d(?![0-9A-Za-z])"), ("검사", "코드"), "검사 W2"),
+    # 🔴 뒤에 «점» 이 오면 물지 않는다 (2026-09-02 · SR-32) — 진짜 검사 코드에는 점이 안 붙고,
+    #    `F1.2k`(기능 번호)·`L1.3` 처럼 «점이 이어지는» 것은 남의 저장소 식별자다.
+    #    실측: md_to_video 76 → 29 · triangle_game 변화 없음 · 이 저장소 35 → 35(영향 0).
+    ("검사 코드", re.compile(r"(?<![0-9A-Za-z])[EWFLDR]\d(?![0-9A-Za-z.])"), ("검사", "코드"), "검사 W2"),
     ("hook", re.compile(r"(?<![0-9A-Za-z])H[1-9](?![0-9A-Za-z])"), ("hook", "훅"), "hook H1"),
     ("변종·표본", re.compile(r"(?<![0-9A-Za-z])[VTC]\d(?![0-9A-Za-z])"), ("변종", "표본"), "변종 V1"),
     # 🔴 「이 문서」를 표지로 인정한다 (2026-08-02) — 자기 판 번호 면제를 없애는 대신
@@ -3660,6 +3663,78 @@ SECTION_REF = re.compile(r"§\d+(?:\.\d+)*")
 #    없을 때는 링크 면제로 «우회» 할 수밖에 없어 제목·코드 펜스에서는 쓰지 못했다.
 SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서", "ADR")
 HEADING_NUM = re.compile(r"^#{1,6}\s+(\d+(?:\.\d+)*)")
+
+# ── 표지 사전을 «저장소가» 넓힌다 (SR-77 · SDD §5.6) ─────────────────
+#   🔴 상수(REF_CLASSES·SECTION_MARKS)를 «바꾸지» 않는다 — 부르는 쪽이 둘이라
+#      반환형을 건드리면 남의 스크립트가 함께 깨진다(`anchor_dirs` 가 적은 함정).
+#      상수는 «기본값이자 지금 동작» 이고, 아래 둘이 설정을 얹어 돌려준다.
+#   🔴 «더하기 전용» 이다 — 공용 낱말은 덮이지 않는다. 덮으면 남의 저장소 식별자를
+#      인용할 때의 규율이 그 저장소에서 조용히 사라진다.
+def ref_classes(root: Path) -> list:
+    """`<root>/.doccheck.json` 의 `ref_marks` 를 계열별로 «더해» 돌려준다."""
+    extra = _config_data(root).get("ref_marks")
+    if not isinstance(extra, dict):
+        return REF_CLASSES
+    out = []
+    for name, pat, marks, want in REF_CLASSES:
+        more = extra.get(name)
+        add = tuple(str(x) for x in more) if isinstance(more, list) else ()
+        out.append((name, pat, tuple(marks) + add, want))
+    return out
+
+
+def section_marks(root: Path) -> tuple:
+    """절 표지 아홉 낱말에 그 저장소의 문서 이름을 «더해» 돌려준다."""
+    extra = _config_data(root).get("section_marks")
+    if not isinstance(extra, list):
+        return SECTION_MARKS
+    return SECTION_MARKS + tuple(str(x) for x in extra)
+
+
+def ref_mark_origins(root: Path) -> dict:
+    """두 키가 «어디서 왔나» — `--print-config` 의 출처 열 (SR-72)."""
+    data = _config_data(root)
+    return {k: (ORIGIN_FILE if k in data else ORIGIN_DEFAULT)
+            for k in ("ref_marks", "section_marks")}
+
+
+def workspace_marks(ws: Path) -> tuple[list, tuple]:
+    """작업공간 «한 겹» 을 훑어 저장소들의 표지 낱말을 모은다 — 답변 축 (SDD §5.6).
+
+    🔴 «파일로 안 남긴다» — 합집합은 파생값이다. 저장하면 저장소가 낱말을 더한 순간
+       낡는다(작업 원칙 WP-21). 실측 0.72ms 라 매 턴 모아도 된다
+       (`find_doc_roots` 는 같은 자리에서 791ms 다).
+    🔴 답변은 «저장소에 안 속한다» — 한 답변이 여러 저장소를 함께 말하므로
+       어느 잣대로 잴지 정할 수 없다(OC-0015 둘째 「어긋날 때」).
+    """
+    marks: dict[str, list[str]] = {}
+    secs: list[str] = []
+    seen: list[Path] = [ws]
+    if ws.is_dir():
+        seen += [d for d in sorted(ws.iterdir()) if d.is_dir()]
+    for d in seen:
+        data = _config_data(d)
+        rm = data.get("ref_marks")
+        if isinstance(rm, dict):
+            for k, v in rm.items():
+                if isinstance(v, list):
+                    marks.setdefault(k, []).extend(str(x) for x in v)
+        sm = data.get("section_marks")
+        if isinstance(sm, list):
+            secs.extend(str(x) for x in sm)
+    out = [(n, pat, tuple(m) + tuple(dict.fromkeys(marks.get(n, []))), w)
+           for n, pat, m, w in REF_CLASSES]
+    return out, SECTION_MARKS + tuple(dict.fromkeys(secs))
+
+
+def unknown_ref_classes(root: Path) -> list[str]:
+    """설정이 «없는 계열 이름» 을 적었나 — 오타를 조용히 넘기지 않는다."""
+    extra = _config_data(root).get("ref_marks")
+    if not isinstance(extra, dict):
+        return []
+    known = {n for n, _p, _m, _w in REF_CLASSES}
+    return sorted(k for k in extra if k not in known)
+
 LOOKBACK = 16                    # 앞 16자 안에 표지가 있으면 표기된 것으로 본다
 
 
@@ -4117,7 +4192,7 @@ def check_header_rows(doc: Doc) -> list[Finding]:
     return out
 
 
-def check_references(doc: Doc) -> list[Finding]:
+def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
     """R1 표지 없는 지칭어 (작업 원칙 WP-29).
 
     제외 — 박제·누적 문서 · 코드 펜스 · 변경이력 · 백틱 안 · 자기 절 참조 ·
@@ -4133,6 +4208,14 @@ def check_references(doc: Doc) -> list[Finding]:
         return []
     mine = own_sections(doc)
     defined = own_identifiers(doc)
+    # 🔴 root 가 없으면 상수 그대로다 — 설정을 «안 읽는» 것이 기본 동작이다 (SDD §5.6)
+    classes = ref_classes(root) if root is not None else REF_CLASSES
+    sec_marks = section_marks(root) if root is not None else SECTION_MARKS
+    # 🔴 창이 표지보다 좁으면 «넣어도 안 읽힌다» (2026-09-02) — 저장소가 더한 문서 이름은
+    #    `conti_editor_design`(19자)처럼 기본 16자를 넘는다. 창은 「가까이 있나」를 재는
+    #    것이지 「길이를 제한」하는 것이 아니므로, 더한 낱말이 들어갈 만큼만 넓힌다.
+    back = max([LOOKBACK] + [len(k) + 2 for k in sec_marks]
+               + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
     out: list[Finding] = []
     for i, line in _live_lines(doc):
         # 🔴 숨은 번호는 «보이지 않는» 것이라 표지 거리(LOOKBACK)를 먹으면 안 된다.
@@ -4146,12 +4229,17 @@ def check_references(doc: Doc) -> list[Finding]:
         # 표지를 «읽는» 대상 — 백틱 문자만 지운다. `SDD` 도 표지로 인정한다
         marked = line.replace("`", " ")
         hits: list[str] = []
-        for _name, pat, marks, want in REF_CLASSES:
+        for _name, pat, marks, want in classes:
             for mt in pat.finditer(text):
                 tok = mt.group(0)
                 if tok.strip("[]") in defined or tok in defined:
                     continue                      # 이 문서가 정의하는 식별자 — 자기 참조다
-                pre = marked[max(0, mt.start() - LOOKBACK):mt.start()]
+                # 🔴 `[11.6]` 처럼 «자기 절» 을 대괄호로 적은 것 (2026-09-02 · SR-32).
+                #    § 참조에는 이 예외가 있었는데 대괄호 표기에만 없었다 —
+                #    한 문서가 자기 §11.6 을 가리키는 것을 「작업 원칙」으로 읽었다.
+                if tok.startswith("[") and tok.strip("[]") in mine:
+                    continue
+                pre = marked[max(0, mt.start() - back):mt.start()]
                 if any(k in pre for k in marks):
                     continue
                 hits.append(f"{tok} → {want} 꼴로")
@@ -4159,8 +4247,8 @@ def check_references(doc: Doc) -> list[Finding]:
             num = mt.group(0)[1:]
             if any(s == num or s.startswith(num + ".") for s in mine):
                 continue                          # 자기 절 참조 — 문맥이 종류를 정한다
-            pre = marked[max(0, mt.start() - LOOKBACK):mt.start()]
-            if any(k in pre for k in SECTION_MARKS):
+            pre = marked[max(0, mt.start() - back):mt.start()]
+            if any(k in pre for k in sec_marks):
                 continue
             if ".md" in pre or pre.rstrip().endswith(")"):
                 continue                          # 바로 앞 링크의 문서명이 표지 노릇을 한다
@@ -5052,7 +5140,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_scenario_form(doc)
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
-    out += check_references(doc)
+    out += check_references(doc, root)
     out += check_section_refs(doc, root)
     out += check_circle_emphasis(doc)
     f = name_finding(root, target)          # W10 — 이름은 파일 하나로 판정된다
@@ -5097,7 +5185,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_scenario_form(doc)
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
-        findings += check_references(doc)
+        findings += check_references(doc, root)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
         findings += check_body_section_keys(doc, root, docs)

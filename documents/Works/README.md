@@ -369,6 +369,7 @@ tag: t489237488650
 | `queue_tag_anchor` | [대기열 항목에 Tag 닻을 붙였다 (`Q-n`)](queue_tag_anchor/walkthrough.md)<!--r895949552665--> | 2026-08-26 |
 | `record_row_key` | [기록 행 추적 열쇠](record_row_key/walkthrough.md)<!--r736974105020--> | 2026-08-22 |
 | `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |
+| `ref_marks_per_repo` | [표지 사전을 저장소가 넓히게 한다](ref_marks_per_repo/walkthrough.md)<!--r717878239041--> | 2026-09-02 |
 | `reform_scope_reversal` | [규정이 바뀌면 «그때» 전면 개편한다](reform_scope_reversal/walkthrough.md)<!--r477808439177--> | 2026-08-19 |
 | `register_antigravity_skill` | [최종 결과 보고서: Antigravity 스킬 등록 완료](register_antigravity_skill/walkthrough.md)<!--r389186599788--> | 2026-06-13 |
 | `regression_test_requirement` | [회귀 시험을 요구로 올린다](regression_test_requirement/walkthrough.md)<!--r229010749532--> | 2026-08-17 |

@@ -39,6 +39,7 @@ tag: t326981465361
 | 18 | [`C2` 의 물음을 뒤집었다 🟢 (2026-08-28)](feature_task/phase_18_c2_question.md)<!--r333382572703--> | 🟢 |
 | 19 | [후보의 «자» 를 박고 목록을 §7 에 맞췄다 🟢 (2026-08-28)](feature_task/phase_19_candidate_ruler.md)<!--r461806466879--> | 🟢 |
 | 20 | [판정 규칙을 «엔진 위치» 에서 읽는다 (2026-09-01)](feature_task/phase_20_engine_rules_root.md)<!--r388226469422--> | 🟢 |
+| 21 | [검토 결과에 «누구의 편집인가» 를 붙인다 (2026-09-01)](feature_task/phase_21_session_attribution.md)<!--r978039825763--> | 🟢 |
 
 ## Phase 목록
 

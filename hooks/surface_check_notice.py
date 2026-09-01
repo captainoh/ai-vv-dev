@@ -22,16 +22,51 @@
 
 🔴 막지 않는다([SR-27]) — 어떤 경우에도 `exit 0` 이다.
    막으면 곧 우회되고, 우회가 굳으면 켜 두어도 돌지 않는 장치가 된다.
+
+🔴 «누구의 편집인가» 를 밝힌다 ([SR-45] 이 아니라 [SR-44]의 이웃 — [SR-74] · `SDD` §3.12).
+   작업 트리는 세션끼리 공유라 `git status` 에 **다른 세션의 변경이 섞인다**.
+   **거르지 «않는다»** — 거르면 남이 고친 사슬 문서가 검토를 안 받는다([ADR-0027]).
+   **확실할 때만 말한다** — 기록이 없거나 잘렸으면 아무 표시도 붙이지 않는다.
 """
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 CONFIG = ".surface_check.json"
+FOREIGN = "  ⚠ 위는 «이 세션이 고친 것이 아니다» — 다른 작업의 미커밋 변경이다 ([SR-74])"
 CHAIN = ("documents/OCD/", "documents/SyRS/", "documents/SDD/")
+
+
+def _norm(p) -> str:
+    """장치별 대소문자·구분자 차이를 지운다. Windows 에서 두 경로가 «같은데 달라» 보인다."""
+    return os.path.normcase(str(p)).replace("\\", "/")
+
+
+def session_edits(payload: dict) -> set[str] | None:
+    """이 세션이 «고친» 파일. **판정할 수 없으면 `None`** 이다 ([SR-74]).
+
+    🔴 «못 알아냈다» 와 «안 고쳤다» 를 같게 다루지 않는다.
+       같게 다루면 기록이 없는 회차에서 **자기 편집 전부에** 남의 것이라는 표를 붙인다.
+       거짓 귀속은 무표기보다 나쁘다 — 자기 것을 남의 것으로 읽고 지나간다([ADR-0027] §5).
+
+    🔴 잘린 기록도 `None` 이다 — `_iter_lines` 가 뒤만 읽으므로 「안 고쳤다」가
+       «못 본 것» 일 수 있다. 그 갈래를 「남의 것」으로 단정하지 않는다.
+    """
+    tp = payload.get("transcript_path")
+    if not tp:
+        return None
+    try:                                   # 같은 `hooks/` 안이다 — 새로 짜지 않는다(작업 원칙 WP-3.7)
+        from session_close_notice import edited_paths, is_truncated
+    except Exception:                      # noqa: BLE001 — 못 부르면 표시를 포기할 뿐이다
+        return None
+    t = Path(tp)
+    if not t.is_file() or is_truncated(t):
+        return None
+    return {_norm(x) for x in edited_paths(t)}
 
 
 def find_root(start: Path) -> Path | None:
@@ -76,9 +111,13 @@ def changed_chain_docs(root: Path) -> list[str]:
 
 def main() -> int:
     try:
-        sys.stdin.read()          # Stop hook 은 stdin 을 준다 — 쓰지 않지만 비워야 한다
+        raw = sys.stdin.read()    # Stop hook 이 주는 JSON — `transcript_path` 가 여기 있다
     except Exception:             # noqa: BLE001 — stdin 이 없어도 계속한다
-        pass
+        raw = ""
+    try:
+        payload = json.loads(raw) if raw.strip() else {}
+    except Exception:             # noqa: BLE001 — 깨진 stdin 은 «표시 없음» 으로 떨어진다
+        payload = {}
 
     root = find_root(Path.cwd())
     if root is None:
@@ -99,8 +138,10 @@ def main() -> int:
         return 2
 
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
+    mine = session_edits(payload)          # `None` 이면 귀속을 판정하지 않는다([SR-74])
     said = []
     for rel in docs:
+        before = len(said)
         # 🔴 «어긋난 회차» 의 검토자 원문을 남길 자리를 여기서 계산해 넘긴다 (2026-08-26).
         #    검사기가 작업공간을 알 필요가 없다 — `H5` 의 `--log` 와 같은 방식이다.
         #    저장소 «밖» 이라 커밋 소음이 없다. 그 자리가 아니면 그냥 거기 생길 뿐 무해하다.
@@ -113,6 +154,8 @@ def main() -> int:
                                encoding="utf-8", errors="replace")
         except (OSError, subprocess.TimeoutExpired):
             said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
+            if mine is not None and _norm(root / rel) not in mine:
+                said.append(FOREIGN)
             continue
         lines = [l for l in r.stdout.splitlines()
                  if l.strip() and "건너뛴다" not in l]
@@ -124,8 +167,13 @@ def main() -> int:
             tail = (r.stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
             said.append(f"[표면] {rel} — 검사기가 실패했다(exit {r.returncode}) "
                         f"— {tail[0][:120]}. 검토 없이 지나갔다")
+            if mine is not None and _norm(root / rel) not in mine:
+                said.append(FOREIGN)
             continue
         said.extend(lines)
+        # 🔴 «거르지» 않고 표시만 붙인다 (`SDD` §3.12) — 위 검사는 이미 전부 돌았다.
+        if mine is not None and len(said) > before and _norm(root / rel) not in mine:
+            said.append(FOREIGN)
 
     if said:
         print("\n".join(said), file=sys.stderr)

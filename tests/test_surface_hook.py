@@ -105,6 +105,70 @@ class TestCheckerFailureIsSaid(unittest.TestCase):
         self.assertEqual(said, "")
 
 
+class TestSessionAttribution(unittest.TestCase):
+    """🔴 «거르지» 않고 «표시» 한다 (Phase 21 · [SR-74] · [ADR-0027]).
+
+    작업 트리는 세션끼리 공유라 `git status` 에 **다른 세션의 변경이 섞인다**.
+    2026-09-01 에 아무것도 고치지 않은 세션이 남의 지적을 받았다.
+
+    🔴 **검사 대상은 줄지 않는다** — 거르면 남이 고친 사슬 문서가 검토를 안 받는다.
+    🔴 **«못 알아냈다» 를 «남의 것» 으로 단정하지 않는다** — 거짓 귀속은 무표기보다 나쁘다.
+    """
+
+    REL = "documents/SDD/SDD_Top.md"
+    MARK = "이 세션이 고친 것이 아니다"
+
+    def _run(self, tmp, edited):
+        """`edited` 가 `None` 이면 기록을 주지 않는다 — 판정할 수 없는 회차다."""
+        import io
+        import json
+        import subprocess
+        from contextlib import redirect_stderr
+        from unittest import mock
+
+        root = Path(tmp)
+        payload = {}
+        if edited is not None:
+            tp = root / "t.jsonl"
+            rows = [json.dumps({"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": "Edit",
+                 "input": {"file_path": str(root / e)}}]}}) for e in edited]
+            tp.write_bytes(chr(10).join(rows).encode("utf-8"))
+            payload = {"transcript_path": str(tp)}
+
+        done = subprocess.CompletedProcess([], 0, "[표면] 지적 1", "")
+        buf = io.StringIO()
+        with mock.patch.object(H.sys, "stdin", io.StringIO(json.dumps(payload))),              mock.patch.object(H, "find_root", return_value=root),              mock.patch.object(H, "load_config", return_value={"cmd": "x"}),              mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]),              mock.patch.object(H.subprocess, "run", return_value=done),              redirect_stderr(buf):
+            H.main()
+        return buf.getvalue()
+
+    def test_foreign_edit_is_marked(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            said = self._run(d, edited=["documents/SyRS/SyRS.md"])
+        self.assertIn(self.MARK, said)
+
+    def test_own_edit_is_not_marked(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            said = self._run(d, edited=[self.REL])
+        self.assertNotIn(self.MARK, said)
+
+    def test_unknown_session_is_not_marked(self):
+        """🔴 기록이 없으면 «남의 것» 이 아니라 «모른다» 다."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            said = self._run(d, edited=None)
+        self.assertNotIn(self.MARK, said)
+
+    def test_nothing_is_filtered_out(self):
+        """🔴 표시가 붙어도 검사 «대상» 에서 빠지지 않는다 ([ADR-0027])."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            said = self._run(d, edited=["documents/SyRS/SyRS.md"])
+        self.assertIn("지적 1", said)
+
+
 class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent

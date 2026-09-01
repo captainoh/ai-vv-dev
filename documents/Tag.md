@@ -687,7 +687,7 @@ tag: t299259570106
 | entry_2026-08-26_alias_section_number_loss | `779856244436` |  |  | [entry_2026-08-26_alias_section_number_loss.md](Project_Task/completed_301_330/entry_2026-08-26_alias_section_number_loss.md) | (파일) | 1 |
 | entry_2026-08-26_alias_target_mismatch | `166853113221` |  |  | [entry_2026-08-26_alias_target_mismatch.md](Project_Task/completed_271_300/entry_2026-08-26_alias_target_mismatch.md) | (파일) | 3 |
 | entry_2026-08-26_anchor_lookup_timing | `887439013310` |  |  | [entry_2026-08-26_anchor_lookup_timing.md](Project_Task/completed_271_300/entry_2026-08-26_anchor_lookup_timing.md) | (파일) | 1 |
-| entry_2026-08-26_append_region_exemption | `146650222171` |  |  | [entry_2026-08-26_append_region_exemption.md](Project_Task/completed_271_300/entry_2026-08-26_append_region_exemption.md) | (파일) | 2 |
+| entry_2026-08-26_append_region_exemption | `146650222171` |  |  | [entry_2026-08-26_append_region_exemption.md](Project_Task/completed_271_300/entry_2026-08-26_append_region_exemption.md) | (파일) | 3 |
 | entry_2026-08-26_baseline_file_scope | `101835051443` |  |  | [entry_2026-08-26_baseline_file_scope.md](Project_Task/completed_271_300/entry_2026-08-26_baseline_file_scope.md) | (파일) | 1 |
 | entry_2026-08-26_bulk_attach_damage | `837456689724` |  |  | [entry_2026-08-26_bulk_attach_damage.md](Project_Task/completed_271_300/entry_2026-08-26_bulk_attach_damage.md) | (파일) | 1 |
 | entry_2026-08-26_chain_gap_check | `510115234306` |  |  | [entry_2026-08-26_chain_gap_check.md](Project_Task/completed_271_300/entry_2026-08-26_chain_gap_check.md) | (파일) | 1 |

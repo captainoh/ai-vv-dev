@@ -837,6 +837,27 @@ def _is_generated(text: str) -> bool:
     return bool(m and m.group(1) in GENERATED)
 
 
+def _head_table_end(lines: list, mask: list) -> int | None:
+    """머리글 표의 «마지막 줄 번호» — 표가 없으면 None.
+
+    🔴 «첫 표» 를 머리글 표로 본다 — [체계 §4.1.1] 이 그것을 문서 맨 앞에 두라고 정하므로
+       생성 표는 언제나 그 «뒤» 에 온다. 위치 규약이 곧 경계다.
+    🔴 실측(2026-09-01 · 생성 색인 7파일 전수) — 첫 표 «뒤» 의 열쇠 없는 링크 2,194건이
+       **전부 `Tag.md` 사전 본문**이었다. 그 자리는 열쇠가 없는 것이 맞다(사전이 경로를 나열한다).
+       그래서 「첫 표까지」로 좁혀도 잃는 것이 없다 — 경계 주석을 새로 두는 안은 기각했다.
+    """
+    start = next((i for i, l in enumerate(lines)
+                  if not mask[i] and l.lstrip().startswith("|")), None)
+    if start is None:
+        return None                      # 표가 없다 — 판정이 안 서면 종전 동작이다
+    end = start
+    for i in range(start, len(lines)):
+        if mask[i] or not lines[i].lstrip().startswith("|"):
+            break
+        end = i
+    return end
+
+
 def convert_links(base: Path, root: Path, by_anchor: dict,
                   dry: bool = False) -> tuple[list, list]:
     """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳).
@@ -853,12 +874,21 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
             if any(x in "/" + rel for x in SKIP_PARTS):
                 continue
             raw = read_doc(f)
-            if _is_generated(raw):
-                continue
             lines = raw.split(NL)
             mask = fence_mask(lines)
+            # 🔴 생성 색인은 «통째» 가 아니다 — 머리글 표는 사람이 쓴다 (체계 §4.2.4).
+            #    `검사 D15` 가 2026-08-24(`v8.128`)에 파일 단위 면제를 걷었는데
+            #    이 도구만 파일 단위로 남아, 새 저장소마다 사람이 손으로 붙여야 했다.
+            limit = len(lines)
+            if _is_generated(raw):
+                end = _head_table_end(lines, mask)
+                if end is None:
+                    continue             # 머리글 표가 없다 — 손댈 자리가 없다
+                limit = end
             hit = False
             for i, line in enumerate(lines):
+                if i > limit:
+                    break                # 여기부터는 생성 구역이다
                 # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
                 if mask[i] or "no_check" in directives(line):
                     continue

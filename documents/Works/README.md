@@ -318,6 +318,7 @@ tag: t489237488650
 | `frontmatter_updated_drift` | [frontmatter 한 줄이 파생 문서 여섯을 흔들었다](frontmatter_updated_drift/walkthrough.md)<!--r375492110798--> | 2026-08-31 |
 | `gen_tags_multi_root` | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067--> | 2026-08-26 |
 | `generated_index_exemption` | [생성 색인 면제를 «검사마다» 갈랐다](generated_index_exemption/walkthrough.md)<!--r691303279120--> | 2026-08-24 |
+| `generated_index_head_region` | [생성 색인 머리글 구역](generated_index_head_region/walkthrough.md)<!--r118331990371--> | 2026-09-01 |
 | `generators_multi_root` | [생성기가 흡수한 하위 저장소도 보게 한다](generators_multi_root/walkthrough.md)<!--r275576580731--> | 2026-08-27 |
 | `glossary_trigger_promotion` | [용어 트리거를 상시 규칙으로 승격](glossary_trigger_promotion/walkthrough.md)<!--r419113190217--> | 2026-08-29 |
 | `guide_extraction` | [`Guide/` 추출](guide_extraction/walkthrough.md)<!--r423062868562--> | 2026-07-30 |

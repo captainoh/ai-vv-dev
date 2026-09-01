@@ -142,3 +142,87 @@ def test_mixed_line_endings_still_yield_the_anchor(tmp_path: Path) -> None:
 
     got = G.anchor_by_file(docs)
     assert got == {(docs / "mixed.md").resolve(): "770415503388"}
+
+
+# ── 생성 색인 — «머리글» 은 사람 구역이다 (2026-09-01) ────────────────────
+#   🔴 `검사 D15` 는 2026-08-24 에 파일 단위 면제를 걷었는데 이 도구만 파일 단위였다.
+#      실물 1건이 `md_to_video` 에서 손으로 붙여져 있었고, 새 저장소마다 되풀이됐다.
+GEN_INDEX = """---
+type: works_index
+updated: 2026-09-01
+status: reviewed
+tag: t111111111111
+---
+
+# `Works/` issue 색인
+
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [문서 지도](b.md) |
+
+| issue | 무엇을 했나 | 마감 |
+|---|---|---|
+| `x` | [고쳤다](b.md) | 2026-09-01 |
+"""
+
+
+NO_TABLE = """---
+type: works_index
+updated: 2026-09-01
+status: reviewed
+tag: t111111111111
+---
+
+# 색인
+
+[문서 지도](b.md) 하나뿐이다
+"""
+
+TARGET = """---
+type: reference
+updated: 2026-09-01
+status: draft
+tag: t770415503388
+---
+
+# 목적지
+"""
+
+
+def _target(docs: Path) -> None:
+    (docs / "b.md").write_bytes(TARGET.encode("utf-8"))
+
+
+def _gen_repo(tmp: Path) -> tuple[Path, Path]:
+    docs = tmp / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    src = docs / "README.md"
+    src.write_bytes(GEN_INDEX.encode("utf-8"))
+    _target(docs)
+    return docs, src
+
+
+def test_generated_index_head_gets_a_key(tmp_path: Path) -> None:
+    """머리글 표는 사람이 쓰는 자리다 — 생성기가 덮지 않으므로 열쇠가 산다."""
+    docs, src = _gen_repo(tmp_path)
+    G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
+    assert "[문서 지도](b.md)<!--r770415503388-->" in src.read_text(encoding="utf-8")
+
+
+def test_generated_index_table_body_is_left_alone(tmp_path: Path) -> None:
+    """🔴 대조군 — 생성 표 본문에 붙이면 다음 생성에 지워져 «무한 왕복» 이 된다."""
+    docs, src = _gen_repo(tmp_path)
+    G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
+    out = src.read_text(encoding="utf-8")
+    assert "| `x` | [고쳤다](b.md) | 2026-09-01 |" in out
+
+
+def test_generated_doc_without_a_head_table_is_skipped(tmp_path: Path) -> None:
+    """안전한 기본값 — 표가 없으면 판정이 안 서므로 종전대로 통째로 건너뛴다."""
+    docs = tmp_path / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    src = docs / "README.md"
+    src.write_bytes(NO_TABLE.encode("utf-8"))
+    _target(docs)
+    G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
+    assert "(b.md)<!--" not in src.read_text(encoding="utf-8")

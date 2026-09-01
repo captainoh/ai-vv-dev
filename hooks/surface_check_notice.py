@@ -32,12 +32,30 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 CONFIG = ".surface_check.json"
 FOREIGN = "  ⚠ 위는 «이 세션이 고친 것이 아니다» — 다른 작업의 미커밋 변경이다 ([SR-74])"
+
+# 🔴 «편집 도구» 만으로는 이 세션의 편집을 다 못 본다 (Phase 22 · 2026-09-01).
+#    `session_close_notice` 가 그 사각지대를 이미 적고 있다 — 실측 2026-08-04 에
+#    문서 94개가 바뀐 날 그 집합이 본 것은 **8개** 였다. 쉘로 고친 것이 안 잡힌다.
+#    그래서 «기록에 없다» 를 «안 고쳤다» 로 읽으면 자기 편집에 남의 것이라는 표가 붙는다.
+#    실제로 [SR-74] 첫 회차에 그렇게 났다.
+# 🔴 어느 파일을 고쳤는지는 «알아내지 않는다» — 명령 문자열을 해석하면 판정이 되어
+#    [SR-28] 을 넘는다. 여기서 묻는 것은 «판정할 수 있나» 뿐이고, 답이 아니면 포기한다.
+SHELL_WRITE = re.compile(
+    r"(?:^|[\s;|&(])(?:sed\s+-i|tee\s|cp\s|mv\s|rm\s|touch\s|dd\s|patch\s)"
+    r"|>>?\s*[^\s|&;>]"                       # 리다이렉트
+    r"|<<\s*'?[A-Za-z_]"                        # heredoc — 내용을 볼 수 없다
+    r"|python[0-9.]*[^|;]*\s-c\s"
+    r"|git\s+(?:checkout|restore|apply|revert|reset|stash)"
+    r"|(?:Set|Add|Clear)-Content|Out-File|New-Item|(?:Remove|Copy|Move|Rename)-Item"
+)
+SHELL_TOOLS = ("Bash", "PowerShell")
 CHAIN = ("documents/OCD/", "documents/SyRS/", "documents/SDD/")
 
 
@@ -66,7 +84,38 @@ def session_edits(payload: dict) -> set[str] | None:
     t = Path(tp)
     if not t.is_file() or is_truncated(t):
         return None
+    if _shell_may_write(t):                # 🔴 쉘로 고쳤을 수 있다 — 「없다」가 근거가 못 된다
+        return None
     return {_norm(x) for x in edited_paths(t)}
+
+
+def _shell_may_write(transcript: Path) -> bool:
+    """이 세션이 «편집 도구 밖으로» 파일을 고쳤을 수 있나 ([SR-74] · Phase 22).
+
+    🔴 «고쳤나» 가 아니라 «고쳤을 수 있나» 다. 어느 파일인지는 묻지 않는다 —
+       그것을 알아내려면 명령을 해석해야 하고, 그 순간 [SR-28] 을 넘는다.
+    """
+    try:
+        from session_close_notice import _iter_lines
+    except Exception:                      # noqa: BLE001 — 못 부르면 «모른다» 쪽으로 떨어진다
+        return True
+    for line in _iter_lines(transcript):
+        if not any(f'"{n}"' in line for n in SHELL_TOOLS):
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:                  # noqa: BLE001
+            continue
+        if d.get("type") != "assistant":
+            continue
+        for b in d.get("message", {}).get("content", []):
+            if not isinstance(b, dict) or b.get("type") != "tool_use":
+                continue
+            if b.get("name") not in SHELL_TOOLS:
+                continue
+            if SHELL_WRITE.search(str((b.get("input") or {}).get("command", ""))):
+                return True
+    return False
 
 
 def find_root(start: Path) -> Path | None:

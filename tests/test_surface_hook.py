@@ -169,6 +169,46 @@ class TestSessionAttribution(unittest.TestCase):
         self.assertIn("지적 1", said)
 
 
+class TestShellEditsDefeatAttribution(unittest.TestCase):
+    """🔴 «편집 도구» 만으로는 이 세션의 편집을 다 못 본다 (Phase 22 · 2026-09-01).
+
+    실측 2026-08-04 — 문서 94개가 바뀐 날 편집 도구 집합이 본 것은 **8개** 였다.
+    [SR-74] 첫 회차에 실제로 자기 편집 셋에 «남의 것» 이라는 표가 붙었다.
+    그래서 쉘로 고쳤을 «수 있으면» 판정을 포기한다 — 어느 파일인지는 묻지 않는다([SR-28]).
+    """
+
+    def test_write_shapes_are_caught(self):
+        for cmd in ("python - <<PYEOF", "sed -i s/a/b/ f.md", "echo hi > f.md",
+                    "Set-Content f.md", "git checkout -- f.md"):
+            self.assertTrue(H.SHELL_WRITE.search(cmd), cmd)
+
+    def test_read_only_shapes_are_not_caught(self):
+        """🔴 읽기만 하는 회차까지 포기하면 표시가 «죽는다» — 값이 사라진다."""
+        for cmd in ("cat foo.md", "grep -n x f.py", "git status --porcelain",
+                    "wc -l < f.md", "git log -1"):
+            self.assertFalse(H.SHELL_WRITE.search(cmd), cmd)
+
+    def _transcript(self, tmp, cmd):
+        import json
+        tp = Path(tmp) / "t.jsonl"
+        row = json.dumps({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Bash", "input": {"command": cmd}}]}})
+        tp.write_bytes(row.encode("utf-8"))
+        return tp
+
+    def test_shell_write_gives_up_attribution(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tp = self._transcript(d, "python - <<PYEOF")
+            self.assertIsNone(H.session_edits({"transcript_path": str(tp)}))
+
+    def test_read_only_session_keeps_attribution(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tp = self._transcript(d, "cat foo.md")
+            self.assertEqual(H.session_edits({"transcript_path": str(tp)}), set())
+
+
 class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent

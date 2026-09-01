@@ -228,7 +228,6 @@ tag: t299259570106
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-180 | `116230995584` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-183 | `124717133324` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-185 | `291080457949` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -590,7 +589,7 @@ tag: t299259570106
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
-| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 9 |
+| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 10 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -807,6 +806,7 @@ tag: t299259570106
 | entry_2026-09-01_monetization_assessment | `366343409923` |  |  | [entry_2026-09-01_monetization_assessment.md](Project_Task/completed_361_390/entry_2026-09-01_monetization_assessment.md) | (파일) | 1 |
 | entry_2026-09-01_more_languages | `984387119908` |  |  | [entry_2026-09-01_more_languages.md](Project_Task/completed_391_420/entry_2026-09-01_more_languages.md) | (파일) | 1 |
 | entry_2026-09-01_multilingual | `448237194068` |  |  | [entry_2026-09-01_multilingual.md](Project_Task/completed_391_420/entry_2026-09-01_multilingual.md) | (파일) | 4 |
+| entry_2026-09-01_new_requirement_branch | `291080457949` |  |  | [entry_2026-09-01_new_requirement_branch.md](Project_Task/completed_391_420/entry_2026-09-01_new_requirement_branch.md) | (파일) | 1 |
 | entry_2026-09-01_s1_asks_criterion | `279134278023` |  |  | [entry_2026-09-01_s1_asks_criterion.md](Project_Task/completed_361_390/entry_2026-09-01_s1_asks_criterion.md) | (파일) | 1 |
 | entry_2026-09-01_session_attribution | `639024013336` |  |  | [entry_2026-09-01_session_attribution.md](Project_Task/completed_361_390/entry_2026-09-01_session_attribution.md) | (파일) | 2 |
 | entry_2026-09-01_shell_edit_blind_spot | `389670396958` |  |  | [entry_2026-09-01_shell_edit_blind_spot.md](Project_Task/completed_361_390/entry_2026-09-01_shell_edit_blind_spot.md) | (파일) | 1 |
@@ -823,7 +823,7 @@ tag: t299259570106
 | feature_plan | `395295832341` |  |  | [feature_plan.md](Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 3 |
 | feature_plan | `532428285252` |  |  | [feature_plan.md](Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 3 |
 | feature_plan | `580529733832` |  |  | [feature_plan.md](Implementation/Deploy/profile_bootstrap/feature_plan.md) | (파일) | 7 |
-| feature_plan | `682138365086` |  |  | [feature_plan.md](Implementation/Skills/doc_procedure/feature_plan.md) | (파일) | 11 |
+| feature_plan | `682138365086` |  |  | [feature_plan.md](Implementation/Skills/doc_procedure/feature_plan.md) | (파일) | 12 |
 | feature_plan | `709545326309` |  |  | [feature_plan.md](Implementation/Deploy/asset_sync/feature_plan.md) | (파일) | 5 |
 | feature_plan | `768323328709` |  |  | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 8 |
@@ -1085,6 +1085,7 @@ tag: t299259570106
 | phase_175 | `146839130270` |  |  | [phase_175.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_175.md) | (파일) | 2 |
 | phase_175 | `548656225620` |  |  | [phase_175.md](Implementation/Skills/doc_procedure/feature_task/phase_175.md) | (파일) | 1 |
 | phase_176 | `555687887805` |  |  | [phase_176.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_176.md) | (파일) | 2 |
+| phase_176 | `749502814362` |  |  | [phase_176.md](Implementation/Skills/doc_procedure/feature_task/phase_176.md) | (파일) | 2 |
 | phase_177 | `506826483713` |  |  | [phase_177.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_177.md) | (파일) | 3 |
 | phase_178 | `522856632314` |  |  | [phase_178.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_178.md) | (파일) | 3 |
 | phase_179 | `452703887078` |  |  | [phase_179.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_179.md) | (파일) | 6 |
@@ -2014,7 +2015,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 833 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 835 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 139 |

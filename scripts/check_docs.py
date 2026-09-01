@@ -4642,17 +4642,41 @@ def src_dirs(root: Path) -> tuple:
 #      빠뜨리면 검사가 «조용히 꺼진다». 실물: `install/` 은 SRC_DIRS 에 있는데
 #      `.py` 가 0개라 R3 가 `.ps1` 세 파일을 한 번도 안 봤다(2026-08-28).
 #   🔴 이 표에 없는 언어는 «없다» 가 아니라 «안 본다» 다 — `check_lang_coverage` 가 알린다.
+def _rx(pats: tuple):
+    """정규식 목록으로 심볼을 거두는 기본 구현 (Phase 100 · 2026-09-01).
+
+    🔴 «거두는 것» 을 언어가 «갖게» 하는 것이 이 갈래의 요지다.
+       종전에는 모든 언어의 정규식을 평평하게 모아 «모든 파일에» 적용했다 —
+       지금 두 언어는 서로 배타적이라 결과가 같지만(실측 차이 0),
+       `html` 처럼 «선언이 없는» 언어는 정규식 하나로 표현할 수 없다.
+       그 언어는 자기 `harvest` 를 갖는다 — `<script>` 를 뽑아 js 규칙으로 읽는 식이다.
+    """
+    rxs = tuple(re.compile(x) for x in pats)
+
+    def harvest(text: str) -> set:
+        out: set = set()
+        for line in text.splitlines():
+            for rx in rxs:
+                m = rx.match(line)
+                if m:
+                    out.add(m.group(1))
+        return out
+
+    return harvest
+
+
 SOURCE_LANGS = (
     # 이름            확장자                        선언을 «만드는» 줄
     ("python", (".py",),
-     (r"^\s*(?:def|class)\s+([A-Za-z_]\w*)",
-      r"^\s*([A-Za-z_]\w*)\s*(?::[^=]+)?=[^=]")),
+     _rx((r"^\s*(?:def|class)\s+([A-Za-z_]\w*)",
+      r"^\s*([A-Za-z_]\w*)\s*(?::[^=]+)?=[^=]"))),
     ("powershell", (".ps1", ".psm1", ".psd1"),
-     (r"^\s*function\s+([A-Za-z][\w-]*)",
-      r"^\s*\$([A-Za-z_]\w*)\s*=[^=]")),
+     _rx((r"^\s*function\s+([A-Za-z][\w-]*)",
+      r"^\s*\$([A-Za-z_]\w*)\s*=[^=]"))),
 )
 LANG_EXTS = frozenset(e for _, exts, _ in SOURCE_LANGS for e in exts)
-LANG_DECL = tuple(re.compile(p) for _, _, pats in SOURCE_LANGS for p in pats)
+# 🔴 확장자로 «언어» 를 고르고 그 언어의 규칙만 쓴다 — 평평하게 모으지 않는다
+HARVEST_BY_EXT = {e: h for _, exts, h in SOURCE_LANGS for e in exts}
 
 
 def source_files(root: Path, subs: tuple | None = None) -> list:
@@ -4791,11 +4815,10 @@ def _declared_symbols(root: Path) -> set:
     """
     out: set = set()
     for f in source_files(root, src_dirs(root) + ("tests",)):
-        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
-            for rx in LANG_DECL:
-                m = rx.match(line)
-                if m:
-                    out.add(m.group(1))
+        harvest = HARVEST_BY_EXT.get(f.suffix)
+        if harvest is None:
+            continue                    # 아는 언어가 아니다 — `check_lang_coverage` 가 잰다
+        out |= harvest(f.read_text(encoding="utf-8", errors="replace"))
     return out
 
 

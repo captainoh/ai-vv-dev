@@ -223,7 +223,6 @@ tag: t185390181258
 | Q-12 | `176280844688` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-128 | `127424622588` |  |  | [entry_2026-08-26_surface_measure_material.md](../Project_Task/completed_271_300/entry_2026-08-26_surface_measure_material.md) | 2. `Q-128` — 접두 없는 스크립트 파일명 (`C1`) | 0 |
 | Q-13 | `743369971913` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-162 | `448237194068` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-166 | `890879545197` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-167 | `479893449244` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
@@ -260,7 +259,7 @@ tag: t185390181258
 | SR-16 | `450574559537` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 10 |
 | SR-17 | `752303719889` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 50 |
 | SR-18 | `838906753666` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 45 |
-| SR-19 | `666153105159` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 20 |
+| SR-19 | `666153105159` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 24 |
 | SR-20 | `974458169538` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 31 |
 | SR-21 | `726447997241` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 6 |
 | SR-22 | `173552441202` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 4 |
@@ -285,7 +284,7 @@ tag: t185390181258
 | SR-42 | `398065835275` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 36 |
 | SR-43 | `150995637068` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
 | SR-44 | `587004512699` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
-| SR-45 | `779814695026` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 9 |
+| SR-45 | `779814695026` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 10 |
 | SR-46 | `278053714655` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 6 |
 | SR-47 | `978710856005` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 11 |
 | SR-48 | `235692438259` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 7 |
@@ -314,7 +313,7 @@ tag: t185390181258
 | SR-72 | `126777639369` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 14 |
 | SR-73 | `198006157012` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 16 |
 | SR-74 | `671060399648` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 8 |
-| SR-75 | `586499091243` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 5 |
+| SR-75 | `586499091243` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 6 |
 | SyRS | `689615740742` |  |  | [SyRS.md](../SyRS/SyRS.md) | (파일) | 45 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
 | SyRS §3 경계 | `704091834133` |  |  | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 3 |
@@ -336,7 +335,7 @@ tag: t185390181258
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
 | WP-25 | `216374281733` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
-| WP-26 | `217174809785` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 27 |
+| WP-26 | `217174809785` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 29 |
 | WP-27 | `755489042361` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 55 |
 | WP-28 | `774547223735` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 41 |
 | WP-29 | `890902799592` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
@@ -351,7 +350,7 @@ tag: t185390181258
 | WP-3.7 | `599264244146` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 9 |
 | WP-3.8 | `748051812498` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 44 |
+| WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 45 |
 | WP-31 | `820985017936` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 81 |
 | WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 10 |
 | Works색인 | `837563644203` |  |  | [03b_non_chain.md](03b_non_chain.md) | 3.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 3 |
@@ -589,7 +588,7 @@ tag: t185390181258
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](../Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](../Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 32 |
-| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 5 |
+| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 6 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -766,7 +765,7 @@ tag: t185390181258
 | entry_2026-08-29_polysemy_and_adopt_guide | `633545661533` |  |  | [entry_2026-08-29_polysemy_and_adopt_guide.md](../Project_Task/completed_331_360/entry_2026-08-29_polysemy_and_adopt_guide.md) | (파일) | 1 |
 | entry_2026-08-29_polysemy_annotation | `571939862395` |  |  | [entry_2026-08-29_polysemy_annotation.md](../Project_Task/completed_331_360/entry_2026-08-29_polysemy_annotation.md) | (파일) | 1 |
 | entry_2026-08-29_print_config | `459283456918` |  |  | [entry_2026-08-29_print_config.md](../Project_Task/completed_331_360/entry_2026-08-29_print_config.md) | (파일) | 1 |
-| entry_2026-08-29_q96_closed | `411249625605` |  |  | [entry_2026-08-29_q96_closed.md](../Project_Task/completed_331_360/entry_2026-08-29_q96_closed.md) | (파일) | 4 |
+| entry_2026-08-29_q96_closed | `411249625605` |  |  | [entry_2026-08-29_q96_closed.md](../Project_Task/completed_331_360/entry_2026-08-29_q96_closed.md) | (파일) | 3 |
 | entry_2026-08-29_regression_revived | `184117971971` |  |  | [entry_2026-08-29_regression_revived.md](../Project_Task/completed_331_360/entry_2026-08-29_regression_revived.md) | (파일) | 3 |
 | entry_2026-08-29_staleness_triage | `881686319662` |  |  | [entry_2026-08-29_staleness_triage.md](../Project_Task/completed_331_360/entry_2026-08-29_staleness_triage.md) | (파일) | 1 |
 | entry_2026-08-29_toolchain_portability | `138073677089` |  |  | [entry_2026-08-29_toolchain_portability.md](../Project_Task/completed_331_360/entry_2026-08-29_toolchain_portability.md) | (파일) | 1 |
@@ -802,6 +801,7 @@ tag: t185390181258
 | entry_2026-09-01_log_append | `571542225617` |  |  | [entry_2026-09-01_log_append.md](../Project_Task/completed_391_420/entry_2026-09-01_log_append.md) | (파일) | 5 |
 | entry_2026-09-01_log_names_repo | `427742486489` |  |  | [entry_2026-09-01_log_names_repo.md](../Project_Task/completed_361_390/entry_2026-09-01_log_names_repo.md) | (파일) | 3 |
 | entry_2026-09-01_monetization_assessment | `366343409923` |  |  | [entry_2026-09-01_monetization_assessment.md](../Project_Task/completed_361_390/entry_2026-09-01_monetization_assessment.md) | (파일) | 1 |
+| entry_2026-09-01_multilingual | `448237194068` |  |  | [entry_2026-09-01_multilingual.md](../Project_Task/completed_391_420/entry_2026-09-01_multilingual.md) | (파일) | 4 |
 | entry_2026-09-01_s1_asks_criterion | `279134278023` |  |  | [entry_2026-09-01_s1_asks_criterion.md](../Project_Task/completed_361_390/entry_2026-09-01_s1_asks_criterion.md) | (파일) | 1 |
 | entry_2026-09-01_session_attribution | `639024013336` |  |  | [entry_2026-09-01_session_attribution.md](../Project_Task/completed_361_390/entry_2026-09-01_session_attribution.md) | (파일) | 2 |
 | entry_2026-09-01_shell_edit_blind_spot | `389670396958` |  |  | [entry_2026-09-01_shell_edit_blind_spot.md](../Project_Task/completed_361_390/entry_2026-09-01_shell_edit_blind_spot.md) | (파일) | 1 |
@@ -848,6 +848,7 @@ tag: t185390181258
 | manifest_design_review | `846568812936` |  |  | [manifest_design_review.md](../Analysis/manifest_design_review.md) | (파일) | 2 |
 | monetization_and_oss_assessment | `691285313911` |  |  | [monetization_and_oss_assessment.md](../Analysis/monetization_and_oss_assessment.md) | (파일) | 1 |
 | multi_cli_concurrent_conflict | `740233435815` |  |  | [multi_cli_concurrent_conflict.md](../Analysis/multi_cli_concurrent_conflict.md) | (파일) | 2 |
+| multilingual_feasibility | `400842023288` |  |  | [multilingual_feasibility.md](../Analysis/multilingual_feasibility.md) | (파일) | 1 |
 | obsidian_plugin_feasibility | `295254362615` |  |  | [obsidian_plugin_feasibility.md](../Analysis/obsidian_plugin_feasibility.md) | (파일) | 2 |
 | output_format_token_cost | `923916503026` |  |  | [output_format_token_cost.md](../Analysis/output_format_token_cost.md) | (파일) | 3 |
 | phase_01 | `130355936051` |  |  | [phase_01.md](../Implementation/documentation_system/seed_tool/feature_task/phase_01.md) | (파일) | 1 |
@@ -2004,7 +2005,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 825 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 827 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 139 |

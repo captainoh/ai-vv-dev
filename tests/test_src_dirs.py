@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+"""검사 범위는 «저장소가» 정한다 ([SR-75] · `SDD` §5.4 · 2026-09-01).
+
+🔴 이 시험이 지키는 것 셋.
+
+  기본값이 곧 지금 동작 — 설정이 없어도 이 저장소의 결과가 바뀌지 않는다.
+                          `anchor_dirs` 가 같은 형태로 이미 서 있다.
+
+  읽는 곳이 하나  — `source_files` 를 쓰는 검사가 «모두» 같은 값을 본다.
+                    한쪽만 설정을 읽으면 «반쪽» 이 된다.
+
+  🔴 설정만으로 부족 — `doc-seed` 가 설정 파일을 심지 않으므로 새 project 는
+                       기본이 「설정 없음」이다. 목록 «밖» 에 소스가 있으면 알린다.
+                       실측(2026-09-01): `md_to_video` 의 `R4` 154건 중 87%가 오탐이었다.
+"""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
+
+import check_docs as C
+
+
+def _repo(d, dirs, n=0, extra=None):
+    """임시 저장소 — `dirs` 마다 `.py` 하나, `extra` 에 n 개."""
+    root = Path(d)
+    (root / "documents").mkdir(parents=True, exist_ok=True)
+    for sub in dirs:
+        (root / sub).mkdir(parents=True, exist_ok=True)
+        (root / sub / "a.py").write_bytes(b"x = 1\n")
+    if extra:
+        (root / extra).mkdir(parents=True, exist_ok=True)
+        for i in range(n):
+            (root / extra / ("f%d.py" % i)).write_bytes(b"y = 2\n")
+    return root
+
+
+class TestSrcDirsIsConfigurable(unittest.TestCase):
+    def test_default_is_today_behaviour(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(C.src_dirs(_repo(d, [])), C.SRC_DIRS_DEFAULT)
+
+    def test_config_overrides(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, [])
+            (root / ".doccheck.json").write_bytes(
+                json.dumps({"src_dirs": ["app", "scripts"]}).encode("utf-8"))
+            self.assertEqual(C.src_dirs(root), ("app", "scripts"))
+
+    def test_source_files_follows_config(self):
+        """🔴 «읽는 곳이 하나» — `source_files` 도 같은 값을 본다."""
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["app"])
+            self.assertEqual(C.source_files(root), [])      # 기본값에 app 이 없다
+            (root / ".doccheck.json").write_bytes(
+                json.dumps({"src_dirs": ["app"]}).encode("utf-8"))
+            self.assertEqual(len(C.source_files(root)), 1)
+
+
+class TestOutOfListIsReported(unittest.TestCase):
+    """🔴 설정을 «안 둔» 저장소에서 조용히 꺼지지 않는다."""
+
+    def test_many_sources_outside_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN, extra="app")
+            out = C.check_src_coverage(root)
+        self.assertEqual(len(out), 1)
+        self.assertIn("검사 범위 밖", out[0].message)
+        self.assertIn("app/", out[0].message)
+
+    def test_few_sources_are_silent(self):
+        """주변부 몇 개로 울면 이 저장소부터 시끄럽다 — 실측 3개다."""
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN - 1, extra="app")
+            self.assertEqual(C.check_src_coverage(root), [])
+
+    def test_configured_repo_is_silent(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="app")
+            (root / ".doccheck.json").write_bytes(
+                json.dumps({"src_dirs": ["scripts", "app"]}).encode("utf-8"))
+            self.assertEqual(C.check_src_coverage(root), [])
+
+    def test_tests_and_documents_do_not_count(self):
+        """`tests/` 는 `R4` 가 이미 보고 `documents/` 는 소스가 아니다."""
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="tests")
+            self.assertEqual(C.check_src_coverage(root), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

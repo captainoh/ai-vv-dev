@@ -4618,7 +4618,24 @@ def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
 
 
 
-SRC_DIRS = ("scripts", "hooks", "install")
+SRC_DIRS_DEFAULT = ("scripts", "hooks", "install")
+OUT_OF_LIST_MIN = 10   # 목록 «밖» 소스가 이보다 적으면 알리지 않는다 (SDD §5.4 실측)
+SRC_SKIP = ("node_modules", ".git", "__pycache__", "cache", "output",
+            ".venv", "build", ".dart_tool", "tests", "documents")
+
+
+def src_dirs(root: Path) -> tuple:
+    """소스를 찾는 폴더 — `<root>/.doccheck.json` 의 `src_dirs` 로 덮는다 ([SR-75])。
+
+    🔴 `anchor_dirs` 와 «같은 형태» 다 — 기본값이 곧 지금 동작이라
+       설정 파일이 없어도 이 저장소의 결과가 바뀌지 않는다.
+    🔴 **읽는 곳이 하나여야 한다** — `source_files` 를 쓰는 검사가 모두 이것을 본다.
+       한쪽만 설정을 읽고 한쪽이 리터럴을 가지면 «반쪽» 이 된다(`anchor_dirs` 주석).
+    """
+    v = _config_data(root).get("src_dirs")
+    if isinstance(v, list) and v:
+        return tuple(str(x) for x in v)
+    return SRC_DIRS_DEFAULT
 
 # ── 언어 표 — 소스를 읽는 검사가 «함께» 쓴다 (SR-19 · SDD §2) ──────────────
 #   🔴 확장자를 코드 «안» 에 흩어 두면 언어가 늘 때마다 찾아 고쳐야 하고,
@@ -4638,10 +4655,10 @@ LANG_EXTS = frozenset(e for _, exts, _ in SOURCE_LANGS for e in exts)
 LANG_DECL = tuple(re.compile(p) for _, _, pats in SOURCE_LANGS for p in pats)
 
 
-def source_files(root: Path, subs: tuple = SRC_DIRS) -> list:
+def source_files(root: Path, subs: tuple | None = None) -> list:
     """`SOURCE_LANGS` 가 아는 확장자만 모은다 — 언어를 코드에 박지 않는다(SR-19)."""
     out: list = []
-    for sub in subs:
+    for sub in (subs if subs is not None else src_dirs(root)):
         d = root / sub
         if not d.is_dir():
             continue
@@ -4660,7 +4677,7 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
     out: list[Finding] = []
-    for sub in SRC_DIRS:
+    for sub in src_dirs(root):
         d = root / sub
         if not d.is_dir():
             continue
@@ -4677,6 +4694,41 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
                 f"{' · '.join(n for n, _, _ in SOURCE_LANGS)} 만 읽는다",
                 "SOURCE_LANGS 에 그 언어를 더한다 (SR-19)"))
     return out
+
+
+def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
+    """R4 소스가 «목록 밖» 에 있다 ([SR-75] · `SDD` §5.4).
+
+    🔴 `check_lang_coverage` 가 이 갈래를 못 본다 — 그쪽은 목록 «안» 만 순회하므로
+       목록에 없는 폴더는 **순회조차 되지 않는다.**
+    🔴 나타나는 방향이 반대다 — 저쪽은 «침묵»(0건)이고 이쪽은 «거짓 경보» 다.
+       소스를 못 찾으면 `R4` 가 「심볼이 없다」로 판정해 무더기로 운다
+       (2026-09-01 실측: `md_to_video` 154건 중 87%가 오탐).
+    🔴 문턱을 두는 근거도 실측이다 — 이 저장소의 목록 밖은 **3개**(주변부)이고
+       `md_to_video` 28 · `supabase2` 23 · `triangle_game` 280 이다.
+    """
+    if docs != "documents":
+        return []                       # 축마다 재면 같은 지적이 세 번 뜬다
+    known = set(src_dirs(root))
+    seen: dict = {}
+    for f in root.rglob("*"):
+        if not f.is_file() or f.suffix not in LANG_EXTS:
+            continue
+        rel = f.relative_to(root).parts
+        if not rel or rel[0] in known or rel[0].startswith("."):
+            continue
+        if any(x in rel for x in SRC_SKIP):
+            continue
+        seen[rel[0]] = seen.get(rel[0], 0) + 1
+    total = sum(seen.values())
+    if total < OUT_OF_LIST_MIN:
+        return []
+    top = " · ".join(f"{k}/({v})" for k, v in
+                     sorted(seen.items(), key=lambda kv: -kv[1])[:3])
+    return [Finding(
+        "R4", ".doccheck.json", 0,
+        f"소스 {total}개가 «검사 범위 밖» 에 있다 — {top}",
+        "`.doccheck.json` 의 `src_dirs` 에 그 폴더를 넣는다 ([SR-75])")]
 
 
 def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
@@ -4738,7 +4790,7 @@ def _declared_symbols(root: Path) -> set:
        깨진다» 이고 이쪽은 «문서가 가리키는 실물이 거기 있다» 다.
     """
     out: set = set()
-    for f in source_files(root, SRC_DIRS + ("tests",)):
+    for f in source_files(root, src_dirs(root) + ("tests",)):
         for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
             for rx in LANG_DECL:
                 m = rx.match(line)
@@ -4981,6 +5033,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_tags(root, docs_dir, deploy_root)
     findings += check_source_refs(root, docs)
     findings += check_lang_coverage(root, docs)
+    findings += check_src_coverage(root, docs)
     findings += check_doc_symbols(root, docs_dir, docs)
     findings += check_code_registry(root)
     findings += check_layer_codes(root)

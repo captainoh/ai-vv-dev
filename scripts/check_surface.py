@@ -276,6 +276,29 @@ def fold_sections(answer: str, item: str, smap: dict) -> str:
 LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
 
 
+LOG_CHECK_BYTES = 512 * 1024   # 이보다 작으면 줄을 세지 않는다 — 싼 검사 먼저
+
+
+def rotate_log(f: Path) -> None:
+    """상한을 넘으면 앞부분을 버린다 (Q-178 · 2026-09-01 · `check_answer` 선례).
+
+    🔴 **경합을 «없애는» 것이 아니라 «드물게» 만든다** — 이 자리는 여전히
+       읽고-고쳐-쓰기다. 다만 상한을 넘을 때만 돌아 빈도가 `1/N` 로 줄고,
+       그때 잃는 것은 **가장 오래된 행** 이라 피해가 작다.
+    🔴 날짜별 파일로 나누지 «않는다» — 읽는 자리가 갈리면 「나중에 재는」 일이
+       파일을 모으는 일부터 시작하게 된다.
+    """
+    try:
+        if f.stat().st_size < LOG_CHECK_BYTES:
+            return
+        lines = f.read_text(encoding="utf-8").splitlines()
+        if len(lines) <= LOG_MAX:
+            return
+        f.write_bytes(("\n".join(lines[-LOG_MAX:]) + "\n").encode("utf-8"))
+    except Exception:
+        pass
+
+
 def keep_answer(path: str | None, source: str, judged: str,
                 result: list[tuple], answer: str, text: str = "",
                 repo: str = "") -> None:
@@ -331,10 +354,13 @@ def keep_answer(path: str | None, source: str, judged: str,
                                        "lines": coord.get(i, "")} for i, g, w in result],
                           # 🔴 원문은 «어긋난 회차» 에만 — 전량을 담으면 부피가 커 아무도 안 읽는다
                           "answer": answer if hard else ""}, ensure_ascii=False)
-        old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
-        keep = (old + [row])[-LOG_MAX:]
-        # 🔴 `write_bytes` 다 — Windows 에서 LF 가 CRLF 로 바뀌어 JSONL 이 두 배가 된다.
-        f.write_bytes(("\n".join(keep) + "\n").encode("utf-8"))
+        # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
+        #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
+        # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어
+        #    JSONL 이 조용히 두 배가 된다([SR-18]) — 선례에는 이 인자가 없다.
+        with f.open("a", encoding="utf-8", newline="") as fh:
+            fh.write(row + "\n")
+        rotate_log(f)
     except Exception:
         pass
 
@@ -363,9 +389,13 @@ def keep_failure(path: str | None, source: str, judged: str,
         row = json.dumps({"repo": repo, "judged": judged, "source": source,
                           "failure": reason, "prompt_bytes": prompt_bytes,
                           "fresh": fresh}, ensure_ascii=False)
-        old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
-        keep = (old + [row])[-LOG_MAX:]
-        f.write_bytes(("\n".join(keep) + "\n").encode("utf-8"))
+        # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
+        #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
+        # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어
+        #    JSONL 이 조용히 두 배가 된다([SR-18]) — 선례에는 이 인자가 없다.
+        with f.open("a", encoding="utf-8", newline="") as fh:
+            fh.write(row + "\n")
+        rotate_log(f)
     except Exception:
         pass
 

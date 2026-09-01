@@ -415,6 +415,7 @@ tag: t489237488650
 | `surface_finding_log` | [표면 검사의 지적을 요약층으로](surface_finding_log/walkthrough.md)<!--r823104847679--> | 2026-08-27 |
 | `surface_fold_display` | [결과를 절로 접어 보인다](surface_fold_display/walkthrough.md)<!--r685295749754--> | 2026-08-28 |
 | `surface_label_truth` | [화면 라벨을 뜻에 맞췄다](surface_label_truth/walkthrough.md)<!--r161806919866--> | 2026-08-28 |
+| `surface_log_append` | [표면 로그 append 전환](surface_log_append/walkthrough.md)<!--r748367722694--> | 2026-09-01 |
 | `surface_log_judged_doc` | [로그가 «판정한 문서» 를 적게 했다](surface_log_judged_doc/walkthrough.md)<!--r422745128954--> | 2026-08-26 |
 | `surface_material_gaps` | [후보 재료 둘을 넓혔다](surface_material_gaps/walkthrough.md)<!--r931493436298--> | 2026-08-26 |
 | `surface_measure_material` | [표면 후보 재료의 빈자리 둘](surface_measure_material/walkthrough.md)<!--r996240543481--> | 2026-08-26 |

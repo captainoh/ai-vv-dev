@@ -256,6 +256,7 @@ tag: t489237488650
 | `bulk_attach_damage` | [일괄 부착 손상 복원 (298차)](bulk_attach_damage/walkthrough.md)<!--r387913667750--> | 2026-08-26 |
 | `candidate_volume_ruler` | [`C2` 후보의 자와 목록](candidate_volume_ruler/walkthrough.md)<!--r223464525668--> | 2026-08-28 |
 | `chain_consistency_check` | [사슬 대조](chain_consistency_check/walkthrough.md)<!--r374128058558--> | 2026-08-17 |
+| `chain_declaration_mismatch` | [이행표 ↔ `implements` 대조](chain_declaration_mismatch/walkthrough.md)<!--r238506109861--> | 2026-09-01 |
 | `chain_docs_no_queue_pointers` | [사슬 문서가 대기열을 가리키지 않게 했다](chain_docs_no_queue_pointers/walkthrough.md)<!--r310884667675--> | 2026-08-22 |
 | `chain_document_grammar` | [사슬 문서 기술법](chain_document_grammar/walkthrough.md)<!--r747206122070--> | 2026-08-25 |
 | `chain_gap_check` | [요구가 사슬에서 «멎는» 자리를 잰다](chain_gap_check/walkthrough.md)<!--r497064714410--> | 2026-08-26 |

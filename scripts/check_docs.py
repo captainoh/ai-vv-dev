@@ -1839,6 +1839,7 @@ def _code_types() -> dict:
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         "D32": frozenset({"rule_file"}),  # 폴더가 된 문서의 «조각» 이 대상이다
+        "D33": frozenset({"sdd", "sdd_top"}),  # 선언이 있는 자리에 찍는다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
@@ -2817,6 +2818,47 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
                                f"{name} 절에 {' · '.join(miss)} 가 없다",
                                "「어긋날 때」가 요구를 낳는다 — 없으면 그 시나리오는 "
                                "아직 절반이다 (체계 §3.2.1)"))
+    return out
+
+
+def check_declaration_mismatch(root: Path, docs_dir: Path) -> list[Finding]:
+    """D33 이행표와 설계의 `implements` 가 갈렸다 (`Q-174` · 2026-09-01).
+
+    🔴 **어느 쪽이 옳은지 판정하지 않는다** — 다른 것만 알린다([SR-28] 의 경계).
+
+    🔴 **왜 이 검사가 필요한가 — 어긋남이 «엉뚱한 문서» 로 나타난다.**
+       `_chain_up()` 은 이행표를 훑되 그 설계의 `implements` 에 없는 요구를 **버린다**.
+       그러면 사슬이 조용히 줄고, 그 결과가 `D13` 의 지적으로 **시험 문서**에 찍힌다.
+       실증(2026-09-01): `rule_monitoring_design` 에서 `SR-17` 하나를 빼자
+       사슬이 12 → 11 로 줄고 `Integration_Test.md` 에 「선언에만 있는 요구」가 떴다.
+
+    🔴 **방향을 갈라 적는다** — 성격이 다르다.
+       이행표에만 있으면 «사슬이 준다», 선언에만 있으면 «자리를 안 적었다» 다.
+
+    🔴 침묵해야 하는 자리 둘 — 이행표가 없는 저장소(그 절 미도입) ·
+       `boundary` 요구(이행표에 안 오르는 것이 정상이라 `mapping_of` 가 안 준다).
+    """
+    out: list[Finding] = []
+    for f in sorted((docs_dir / "SDD").rglob("*.md")) if (docs_dir / "SDD").is_dir() else []:
+        doc = load(f, root)
+        if (doc.frontmatter.get("type") or "").strip() not in ("sdd", "sdd_top"):
+            continue
+        table = set(mapping_of(doc, root, docs_dir.name))
+        if not table:
+            continue                     # 이행표가 그 설계를 안 적었다 — 이 검사 밖이다
+        reqs = {x for x in fm_list(doc, "implements") if REQ_ID.fullmatch(x)}
+        gone = sorted(table - reqs)
+        if gone:
+            out.append(Finding("D33", doc.rel, doc.fm_end + 1,
+                               f"이행표에만 있는 요구 {' · '.join(gone[:MISMATCH_SHOW])}",
+                               "`implements` 에 없으면 사슬이 «조용히» 준다 — "
+                               "그 손실은 시험 문서의 지적으로 나타난다 (체계 §3.4.2)"))
+        extra = sorted(reqs - table)
+        if extra:
+            out.append(Finding("D33", doc.rel, doc.fm_end + 1,
+                               f"선언에만 있는 요구 {' · '.join(extra[:MISMATCH_SHOW])}",
+                               "이행표가 그 요구를 «어느 절이 받는지» 안 적었다 — "
+                               "`Traceability.md` §4 에 행을 더한다"))
     return out
 
 
@@ -4870,6 +4912,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_design_ids(root, docs_dir)
     findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
+    findings += check_declaration_mismatch(root, docs_dir)
     findings += check_chain_gap(root, docs_dir)
     findings += check_dangling(root, docs_dir)
     findings += check_closed_queue_rows(root, docs_dir)
@@ -4890,7 +4933,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -4935,6 +4978,7 @@ CODE_DESC = {
     "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
     "D31": "설계 지도에 없는 Unit 이 있다",
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
+    "D33": "이행표와 설계의 implements 가 갈렸다",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",

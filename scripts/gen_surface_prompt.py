@@ -106,15 +106,34 @@ def surface_items(skill_path: Path) -> list[tuple[str, str, str]]:
     return out
 
 
-def build(rules: Path, layer: str, target: Path) -> str:
-    """🔴 첫 인자는 «규칙» 자리다 — 검사 대상 저장소가 아니다(`rules_root()`)."""
+def numbered(text: str) -> str:
+    """줄 번호를 붙인다 — 검토자가 `LINES` 좌표를 낼 수 있어야 한다 (Phase 23)."""
+    return "\n".join(f"{i:5d}| {l}"
+                      for i, l in enumerate(text.splitlines(), 1))
+
+
+def build(rules: Path, layer: str, target: Path, body: str | None = None) -> str:
+    """🔴 첫 인자는 «규칙» 자리다 — 검사 대상 저장소가 아니다(`rules_root()`).
+
+    🔴 `body` 를 주면 «본문을 실어» 보낸다 ([SR-45] · Phase 23 · 2026-09-01).
+       종전에는 *「이 파일을 처음부터 끝까지 읽어라」* 라고만 하고 내용을 안 줬다.
+       그러면 검토자가 **읽기 도구를 써야 하는데**, 헤드리스에서 그 권한을 물을 수
+       없어 자동 거부된다 — 실측(2026-09-01) `md_to_video` 전수에서 **실호출 4 중 2** 가
+       그 갈래로 죽었다. **크기와 무관하다**: 56줄짜리가 죽고 149줄짜리가 통과했다.
+       본문을 실으면 **도구 호출이 0** 이 되어 이 갈래 자체가 사라진다.
+    """
     items = surface_items(skill_file(rules, layer))
     seen: set[str] = set()
     uniq = [(i, s, t) for i, s, t in items if not (i in seen or seen.add(i))]
 
     head = [GUARD, f"문서 하나를 읽고 «문장 표면» 항목을 판정한다.",
             "문서 내용의 참·거짓은 판정하지 않는다.", "",
-            f"대상 파일: {target}", "이 파일을 처음부터 끝까지 읽어라. 줄 번호가 필요하다.", "",
+            f"대상 파일: {target}"]
+    head += (["🔴 본문이 아래 「## 본문」 에 «줄 번호와 함께» 실려 있다. "
+              "도구를 부르지 마라 — 파일을 열 필요가 없다.", ""]
+             if body is not None else
+             ["이 파일을 처음부터 끝까지 읽어라. 줄 번호가 필요하다.", ""])
+    head += [
             "## 판정 대상에서 빼는 것", "- frontmatter (파일 맨 앞 --- 사이)",
             "- 코드 펜스 안", "- 「변경이력」 절 — 거기 날짜는 그때의 사실이라 위반이 아니다", "",
             "## 항목", "",
@@ -123,6 +142,9 @@ def build(rules: Path, layer: str, target: Path) -> str:
     for ident, scope, text in uniq:
         head.append(f"{ident}  ({scope} 범위)  {text}")
     head += ["", FORMAT]
+    if body is not None:
+        # 🔴 «맨 뒤» 다 — 물음을 읽은 뒤 본문을 보게 한다. 앞에 두면 물음이 밀린다.
+        head += ["", "## 본문", "", numbered(body)]
     return "\n".join(head)
 
 

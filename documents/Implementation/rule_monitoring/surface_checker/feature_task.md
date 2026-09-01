@@ -41,6 +41,7 @@ tag: t326981465361
 | 20 | [판정 규칙을 «엔진 위치» 에서 읽는다 (2026-09-01)](feature_task/phase_20_engine_rules_root.md)<!--r388226469422--> | 🟢 |
 | 21 | [검토 결과에 «누구의 편집인가» 를 붙인다 (2026-09-01)](feature_task/phase_21_session_attribution.md)<!--r978039825763--> | 🟢 |
 | 22 | [쉘로 고친 편집은 «모른다» 로 받는다 (2026-09-01)](feature_task/phase_22_shell_edit_blind_spot.md)<!--r895032302405--> | 🟢 |
+| 23 | [본문을 실어 보내고, 돌지 못한 회차를 남긴다 (2026-09-01)](feature_task/phase_23_carry_body.md)<!--r318141080194--> | 🟢 |
 
 ## Phase 목록
 

@@ -331,6 +331,34 @@ def keep_answer(path: str | None, source: str, judged: str,
         pass
 
 
+def keep_failure(path: str | None, source: str, judged: str,
+                 reason: str, prompt_bytes: int, fresh: int) -> None:
+    """검토가 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
+
+    🔴 종전에는 화면에만 떴다. `keep_answer` 는 «지적 1 이상» 일 때만 남기는데
+       실패 회차는 지적이 «없어서» 그 조건에 영영 안 걸린다.
+       실측(2026-09-01): `md_to_video` 사슬 전수 8건에서 **실호출 4 중 2가 실패**했는데
+       로그는 **134줄 그대로**였다 — 실패율 50% 가 어디에도 안 남았다.
+
+    🔴 `verdict` 대신 `failure` 키를 둔다 — 두 종류를 «키로» 가른다.
+       읽는 쪽이 없으므로(사람이 읽는다) 새 행을 더해도 깨지는 것이 없다.
+    🔴 막지 않는다 — 남기지 못해도 넘어간다([SR-27]).
+    """
+    if not path:
+        return
+    try:
+        f = Path(path)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        row = json.dumps({"judged": judged, "source": source,
+                          "failure": reason, "prompt_bytes": prompt_bytes,
+                          "fresh": fresh}, ensure_ascii=False)
+        old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
+        keep = (old + [row])[-LOG_MAX:]
+        f.write_bytes(("\n".join(keep) + "\n").encode("utf-8"))
+    except Exception:
+        pass
+
+
 # ── 기동 ─────────────────────────────────────────────────────────
 def run_external(cmd: list[str], prompt: str, timeout: int,
                  cwd: Path | None = None) -> tuple[bool, str]:
@@ -345,7 +373,10 @@ def run_external(cmd: list[str], prompt: str, timeout: int,
        그것을 성공으로 넘기면 항목마다 「답이 없다」로 흩어져 원인이 사라진다.
     """
     try:
-        r = subprocess.run(cmd + [f"--print={prompt}"], capture_output=True,
+        # 🔴 «stdin» 으로 준다 (Phase 23 · 2026-09-01) — 본문을 실으면서 인자로는 못 넘긴다.
+        #    Windows 명령줄 한계가 32,767자인데 실측에서 프롬프트가 **42,599바이트** 였다.
+        #    stdin 으로 그 크기를 넣어 답이 오는 것을 확인했다(줄 수 651 정답).
+        r = subprocess.run(cmd, input=prompt, capture_output=True,
                            text=True, timeout=timeout, encoding="utf-8",
                            errors="replace", cwd=str(cwd) if cwd else None)
     except (OSError, subprocess.TimeoutExpired) as e:
@@ -392,6 +423,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
         print(f"[표면] 판정 규칙을 찾지 못했다 — {skill} · "
               f"{rel} 이 «검토 없이» 지나갔다")
+        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0)
         return 0
 
     doc = resolve_document(root, rel)
@@ -413,7 +445,10 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    조각 4,980줄이 «검토를 안 받았다» — 이 저장소 사슬 8,669줄의 **57%** 다.
     #    접기의 목적은 「같은 것을 여러 번 묻지 않는 것」인데, 조각을 각자 읽으면
     #    그것은 «다른 것» 을 묻는 것이라 되풀이가 아니다.
-    prompt = build_prompt(rules, layer, rel)
+    # 🔴 본문을 «실어» 보낸다 (Phase 23) — 검토자가 읽기 도구를 쓰지 않아도 된다.
+    #    그 도구는 헤드리스에서 권한을 물을 수 없어 자동 거부된다([SR-45]).
+    text = (root / rel).read_text(encoding="utf-8", errors="replace")
+    prompt = build_prompt(rules, layer, rel, body=text)
     # 🔴 전수 회차에서는 「바뀐 자리」를 보내지 «않는다» (2026-08-28).
     #    상태를 비우고 돌면 «모든 줄» 이 fresh 라 앞머리 20줄만 실리는데,
     #    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
@@ -431,11 +466,14 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not cmd:
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
         print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        keep_failure(log, rel, doc, "검토자가 설정되지 않았다", len(prompt), len(fresh))
         return 0
 
     ok, out = run_external(cmd.split(), prompt, timeout, cwd=root)
     if not ok:
         print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
+        keep_failure(log, rel, doc, out, len(prompt), len(fresh))
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -444,12 +482,11 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
     # 🔴 «절» 을 붙여 보인다 — 판정은 줄이고 화면만 접는다 (334차).
     #    종전에는 `통과 + Yes` 가 `[통과] C1 — Yes` 로만 떠 «어디인지» 알 수 없었다.
-    smap = section_map((root / rel).read_text(encoding="utf-8", errors="replace"))
+    smap = section_map(text)
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, doc, result, out,
-                (root / rel).read_text(encoding="utf-8", errors="replace"))
+    keep_answer(log, rel, doc, result, out, text)
     mark_seen(root, rel, state, digest)
     save_state(root, state)
     # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).

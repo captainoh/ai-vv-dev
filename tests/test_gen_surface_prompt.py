@@ -21,9 +21,48 @@ from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
-from gen_surface_prompt import build, surface_items
+from gen_surface_prompt import build, numbered, surface_items
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestBodyIsCarried(unittest.TestCase):
+    """🔴 본문을 «실어» 보낸다 — 읽기 도구를 쓰지 않게 한다 (Phase 23 · 2026-09-01).
+
+    종전에는 *「이 파일을 처음부터 끝까지 읽어라」* 라고만 했다. 그러면 검토자가
+    읽기 도구를 써야 하는데 헤드리스에서 그 권한을 물을 수 없어 **자동 거부**된다.
+    실측(2026-09-01) `md_to_video` 전수에서 **실호출 4 중 2** 가 그 갈래로 죽었고,
+    🔴 **크기와 무관했다** — 56줄짜리가 죽고 149줄짜리가 통과했다.
+    """
+
+    SKILL = "doc-sdd"
+
+    def _build(self, body):
+        return build(ROOT, "SDD", Path("documents/SDD/x.md"), body=body)
+
+    def test_body_is_embedded(self):
+        out = self._build("첫 줄" + chr(10) + "둘째 줄")
+        self.assertIn("## 본문", out)
+        self.assertIn("첫 줄", out)
+        self.assertIn("둘째 줄", out)
+
+    def test_read_instruction_is_dropped(self):
+        """🔴 본문을 주면서 «읽어라» 를 남기면 도구를 여전히 부른다."""
+        out = self._build("x")
+        self.assertNotIn("처음부터 끝까지 읽어라", out)
+        self.assertIn("도구를 부르지 마라", out)
+
+    def test_without_body_keeps_old_shape(self):
+        """본문을 안 주면 종전 그대로다 — 되돌릴 길을 막지 않는다."""
+        out = build(ROOT, "SDD", Path("documents/SDD/x.md"))
+        self.assertIn("처음부터 끝까지 읽어라", out)
+        self.assertNotIn("## 본문", out)
+
+    def test_line_numbers_are_one_based(self):
+        """`LINES` 좌표가 실제 줄 번호와 맞아야 한다."""
+        out = numbered("가" + chr(10) + "나" + chr(10) + "다")
+        self.assertIn("    1| 가", out)
+        self.assertIn("    3| 다", out)
 
 
 class TestSurfaceItems(unittest.TestCase):

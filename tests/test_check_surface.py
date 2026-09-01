@@ -24,12 +24,64 @@ from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
-from check_surface import (chain_docs, item_digest, mark_seen, new_lines,
-                           resolve_document, resolve_layer, run_external,
+from check_surface import (chain_docs, item_digest, keep_failure, mark_seen,
+                           new_lines, resolve_document, resolve_layer, run_external,
                            run_one, section_coord, verify)
 from gen_surface_prompt import rules_root, skill_file
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestPromptGoesThroughStdin(unittest.TestCase):
+    """🔴 프롬프트를 «인자» 가 아니라 stdin 으로 준다 (Phase 23 · 2026-09-01).
+
+    본문을 실으면서 인자로는 못 넘긴다 — Windows 명령줄 한계가 32,767자인데
+    실측에서 프롬프트가 **42,599바이트** 였다. stdin 으로 그 크기가 통과하는 것을
+    확인했다(줄 수 651 을 정확히 답했다).
+    """
+
+    def test_no_print_argument(self):
+        import subprocess
+        from unittest import mock
+        seen = {}
+
+        def fake(cmd, **kw):
+            seen["cmd"], seen["input"] = cmd, kw.get("input")
+            return subprocess.CompletedProcess(cmd, 0, "ok", "")
+
+        with mock.patch("check_surface.subprocess.run", side_effect=fake):
+            ok, out = run_external(["agy"], "PROMPT", 10)
+        self.assertTrue(ok)
+        self.assertEqual(seen["cmd"], ["agy"])          # 인자가 붙지 않는다
+        self.assertEqual(seen["input"], "PROMPT")       # stdin 으로 간다
+        self.assertFalse(any("--print" in c for c in seen["cmd"]))
+
+
+class TestFailureIsLogged(unittest.TestCase):
+    """🔴 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
+
+    `keep_answer` 는 «지적 1 이상» 일 때만 남기는데 실패 회차는 지적이 «없어서»
+    그 조건에 영영 안 걸린다. 실측(2026-09-01): 전수 8건에서 **실호출 4 중 2가 실패**
+    했는데 로그는 **134줄 그대로**였다 — 실패율 50% 가 어디에도 안 남았다.
+    """
+
+    def test_failure_row_is_written(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "log.jsonl"
+            keep_failure(str(f), "documents/OCD/OCD.md", "documents/OCD/OCD.md",
+                         "read_file 권한이 거부됐다", 3421, 32)
+            rows = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+        self.assertEqual(len(rows), 1)
+        self.assertIn("failure", rows[0])
+        self.assertNotIn("verdict", rows[0])   # 성공 행과 «키로» 갈린다
+        self.assertEqual(rows[0]["prompt_bytes"], 3421)
+        self.assertEqual(rows[0]["fresh"], 32)
+
+    def test_no_path_is_silent(self):
+        """🔴 남기지 못해도 막지 않는다 ([SR-27])."""
+        keep_failure(None, "a", "a", "x", 0, 0)
 
 
 class TestResolve(unittest.TestCase):

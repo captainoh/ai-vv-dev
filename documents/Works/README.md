@@ -242,6 +242,7 @@ tag: t489237488650
 | `workspace_profile_portability`    | [작업방식 프로필 이식 체계 구축](workspace_profile_portability/walkthrough.md)<!--r720299963524-->                     | 2026-07-27 |
 | issue | 무엇을 했나 | 마감 |
 |---|---|---|
+| `absence_declaration_spec` | [「안 만들었다」 선언 규격](absence_declaration_spec/walkthrough.md)<!--r952925789406--> | 2026-09-01 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
 | `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-28 |

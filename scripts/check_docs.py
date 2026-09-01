@@ -1840,6 +1840,7 @@ def _code_types() -> dict:
         "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         "D32": frozenset({"rule_file"}),  # 폴더가 된 문서의 «조각» 이 대상이다
         "D33": frozenset({"sdd", "sdd_top"}),  # 선언이 있는 자리에 찍는다
+        "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
@@ -4020,6 +4021,59 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
     return out
 
 
+# ── D34 「제외」 행의 규격 (체계 §4.1.1 · 2026-09-01) ─────────────
+#   🔴 «있을 때만» 잰다 — 제외할 것이 없는 저장소가 있다.
+#      필수 행으로 두면 그런 저장소에서 «빈 선언» 을 유도한다(`검사 D12` 의 ID 접두와 같은 규율).
+EXCLUSION_LABEL = "제외"
+EXCLUSION_KIND = ("정의상", "범위상", "조건부")
+EXCLUSION_TRIGGER = ("트리거", "조건이 차", "조건이 찬")
+# 선언 안에서 «경로» 로 읽을 것 — 사슬 산출물의 이름이다.
+EXCLUDED_PATH = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*)/?`")
+
+
+def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
+    """D34 「제외」 행이 성격·트리거를 밝혔나 · 그 경로가 실재하지 않나.
+
+    🔴 셋을 한 코드로 묶었다 — 같은 행을 세 번 읽지 않는다.
+    🔴 실재 대조가 이 검사의 값이다 — 2026-08-24 에 `README` 가 `OCD/` 를
+       채택 범위와 제외 «양쪽» 에 적었고, 넷이 다 참이라 아무것도 울지 않았다.
+    🔴 «계열» 로 가른다 — 규격이 정하는 자리는 **문서 지도의 행 하나뿐**이다.
+       낱말로만 보면 「백틱 제외」·「숫자 제외」 같은 «다른 뜻» 의 표 행을 문다
+       (2026-09-01 실측 3건).
+    """
+    if (doc.frontmatter.get("type") or "").strip() != "moc":
+        return []
+    head = doc.lines[doc.fm_end + 1:][:HEAD_TABLE_SCAN]
+    out: list[Finding] = []
+    for off, line in enumerate(head):
+        m = ROW_LABEL.match(line)
+        if not m or EXCLUSION_LABEL not in m.group(1).strip():
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        body = cells[1] if len(cells) >= 2 else ""
+        at = doc.fm_end + 2 + off
+        if not any(k in body for k in EXCLUSION_KIND):
+            out.append(Finding("D34", doc.rel, at,
+                               "「제외」 행에 성격이 없다",
+                               "`정의상`·`범위상`·`조건부` 중 하나를 밝힌다 (체계 §4.1.1)"))
+        elif "조건부" in body and not any(t in body for t in EXCLUSION_TRIGGER):
+            out.append(Finding("D34", doc.rel, at,
+                               "「제외」가 조건부인데 트리거가 없다",
+                               "무엇이 차면 뒤집히는지 함께 적는다 — "
+                               "없으면 영영 안 뒤집힌다 (체계 §4.1.1)"))
+        # 🔴 실재 대조 — 「제외」했다는 것이 있으면 그 선언은 거짓이다.
+        for name in EXCLUDED_PATH.findall(body):
+            for cand in (root / "documents" / name, root / name):
+                if cand.exists():
+                    out.append(Finding("D34", doc.rel, at,
+                                       f"「제외」한 `{name}` 이 실재한다",
+                                       "선언이 거짓이다 — 채택했으면 「제외」에서 빼고 "
+                                       "채택 이력으로 옮긴다 (체계 §4.1.1)"))
+                    break
+        break                                  # 「제외」 행은 하나다
+    return out
+
+
 def check_header_rows(doc: Doc) -> list[Finding]:
     """D12 계열별 «필수 행» 이 빠졌다 (체계 §4.1.1).
 
@@ -4850,6 +4904,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_chain(doc, root)
     out += check_header_rows(doc)
     out += check_forbidden_rows(doc)
+    out += check_exclusion_row(doc, root)
     out += check_scenario_form(doc)
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
@@ -4894,6 +4949,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_chain(doc, root, docs_dir.name)
         findings += check_header_rows(doc)
         findings += check_forbidden_rows(doc)
+        findings += check_exclusion_row(doc, root)
         findings += check_scenario_form(doc)
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
@@ -4933,7 +4989,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -4979,6 +5035,7 @@ CODE_DESC = {
     "D31": "설계 지도에 없는 Unit 이 있다",
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
+    "D34": "「제외」 행의 성격·트리거·실재",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",

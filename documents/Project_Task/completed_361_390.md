@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-08-30
+updated: 2026-09-01
 status: reviewed
 tag: t871804201129
 ---
@@ -27,6 +27,7 @@ tag: t871804201129
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 381 | 2026-09-01 | [사업화·OSS 수익화 타당성을 판정했다](completed_361_390/entry_2026-09-01_monetization_assessment.md)<!--r366343409923--> | — |
 | 380 | 2026-08-31 | [`Tag.md` 머리말이 남의 저장소에서 깨진 링크를 냈다](completed_361_390/entry_2026-08-31_gen_tags_cross_repo_spec_link.md)<!--r364361404081--> | — |
 | 379 | 2026-08-31 | [몸통의 근거를 빼는 값을 쟀다 — 순증이라 이행 안 함](completed_361_390/entry_2026-08-31_body_evidence_volume.md)<!--r944522937101--> | — |
 | 378 | 2026-08-31 | [옮긴 자리에 남은 흔적을 걷었다](completed_361_390/entry_2026-08-31_chain_move_residue.md)<!--r961055335442--> | — |

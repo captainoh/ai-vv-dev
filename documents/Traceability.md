@@ -26,8 +26,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 14 | 14 | 0 |
-| SyRS | 71 | 71 | 0 |
-| SDD | 49 | 40 | 9 |
+| SyRS | 72 | 72 | 0 |
+| SDD | 50 | 40 | 10 |
 | Impl | 16 | 10 | 6 |
 | Test | 32 | — | — |
 
@@ -44,6 +44,7 @@ tag: t180225282494
 | `DD-RM-18` | SDD — 아래가 받지 않았다 |
 | `DD-RM-22` | SDD — 아래가 받지 않았다 |
 | `DD-RM-25` | SDD — 아래가 받지 않았다 |
+| `DD-RM-26` | SDD — 아래가 받지 않았다 |
 | `Implementation/Skills/doc_procedure` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/Skills/repo_ops` | Impl — 아래가 받지 않았다 |
@@ -143,6 +144,7 @@ tag: t180225282494
 | [SR-32]<!--r561898453301--> 문서 규격 이탈 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** 검사기 · **[§5](SDD/rule_monitoring_design.md)<!--r297807378910-->** · **[§3.9](SDD/rule_monitoring_design.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
 | [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `rule_monitoring_design` | **[§2](SDD/rule_monitoring_design.md)<!--r711883871262-->** · **[§1](SDD/rule_monitoring_design.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
 | [SR-33]<!--r875951831942--> 작업 순서 | `rule_monitoring_design` | **[§3.3](SDD/rule_monitoring_design.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
+| [SR-76]<!--r571424791715--> 갖춰야 할 것이 빠지면 드러난다 | `rule_monitoring_design` | **[§5.5](SDD/rule_monitoring/05_thresholds.md)<!--r806728040674-->** | `검사 D35`(`DD-RM-26`) |
 | [SR-75]<!--r586499091243--> 검사 범위가 어긋나면 드러난다 | `rule_monitoring_design` | **[§5.4](SDD/rule_monitoring/05_thresholds.md)<!--r159520905471-->** | `.doccheck.json` 의 `src_dirs` + 「목록 밖」 알림(`DD-RM-25`) |
 | [SR-74]<!--r671060399648--> 누구의 편집인가 | `rule_monitoring_design` | **[§3.12](SDD/rule_monitoring/03a_hook_doc.md)<!--r249948547057-->** | `hook H10` — **거르지 않고 표시**(`DD-RM-24`) |
 | [SR-73]<!--r198006157012--> 회귀가 «언제» 도나 | `rule_monitoring_design` | **[§2.5](SDD/rule_monitoring/02_overview.md)<!--r933993586605-->** | `check_all` **13단계** — 조건부 |

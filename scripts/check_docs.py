@@ -1819,7 +1819,7 @@ UNIVERSAL_CODES = (
     "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
     "W10", "W11", "W12", "W13", "W14", "W15", "L1", "L3", "L4",
-    "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5",
+    "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
 )
@@ -4750,6 +4750,42 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     return out
 
 
+REQUIRED_CONFIGS = (
+    # 자리                              없으면 무엇이 일어나나                      사슬만
+    (".gitattributes",
+     "줄끝이 안 고정돼 `검사 E5` 가 오류를 쏟는다 — 실측 239·85건(2026-09-01)", False),
+    ("documents/change_contract.yaml",
+     "이 저장소 고유 규칙이 없어 «공통 규칙만» 돈다", False),
+    (".surface_check.json",
+     "표면 검토가 안 돈다 — 사슬 문서를 «고칠 때만» 그 사실이 뜬다", True),
+)
+
+
+def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
+    """D35 갖춰야 할 것이 빠졌나 ([SR-76] · `SDD` §5.5 · 2026-09-01).
+
+    🔴 «존재» 만 잰다 — `.gitattributes` 의 옳은 범위는 저장소마다 다르다.
+       이 저장소는 전체이고 `md_to_video` 는 `documents/**` 뿐이다.
+       내용을 판정하면 [SR-28] 을 넘는다.
+    🔴 «셋의 실패 양상이 다르다» — 그래서 메시지를 하나로 묶지 않고 자리마다 적는다.
+       `.gitattributes` 는 «지금 결함이 아니라 예방» 이라 시점을 함께 밝힌다.
+    🔴 `.doccheck.json` 은 «안 본다» — `check_src_coverage`([SR-75]) 가 그 자리를 갖는다.
+    """
+    if docs != "documents":
+        return []                       # 축마다 재면 같은 지적이 세 번 뜬다
+    chain = any((root / docs / d).is_dir() for d in ("OCD", "SyRS", "SDD"))
+    out: list[Finding] = []
+    for rel, why, chain_only in REQUIRED_CONFIGS:
+        if chain_only and not chain:
+            continue                    # 사슬 문서가 없으면 표면 검토가 설 자리도 없다
+        if (root / rel).exists():
+            continue
+        out.append(Finding(
+            "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}",
+            "`doc-seed` 가 무엇을 손으로 두는지 갖는다 ([SR-76])"))
+    return out
+
+
 def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     """R4 소스가 «목록 밖» 에 있다 ([SR-75] · `SDD` §5.4).
 
@@ -5087,6 +5123,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_source_refs(root, docs)
     findings += check_lang_coverage(root, docs)
     findings += check_src_coverage(root, docs)
+    findings += check_config_presence(root, docs)
     findings += check_doc_symbols(root, docs_dir, docs)
     findings += check_code_registry(root)
     findings += check_layer_codes(root)
@@ -5098,7 +5135,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -5145,6 +5182,7 @@ CODE_DESC = {
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
+    "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "D17": "마커의 번호가 닻에 없다",

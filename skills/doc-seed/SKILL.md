@@ -95,8 +95,12 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 | 2 | `documents/change_contract.yaml` — **빈 껍데기**(`rules: []`) | 공통 규칙만 돈다 |
 
 **공통 규칙은 복사하지 않는다** — 검사기가 자기 위치에서 찾아 따라온다.
-**`.doccheck.json` 은 만들지 않는다** — 기본값이 곧 현재 동작이다. 지금 값이 무엇인지는 물어서 본다:
+**`.doccheck.json` 은 «임계값» 만이면 만들지 않는다** — 기본값이 곧 현재 동작이다. 지금 값이 무엇인지는 `check_docs.py --root <project> --print-config`([SR-72]<!--r126777639369-->).
 `check_docs.py --root <project> --print-config`([SR-72]<!--r126777639369-->).
+**그러나 `src_dirs` 는 다르다**(2026-09-01 · `DD-RM-25`) — 소스 폴더는 **저장소마다 다른 «사실»** 이라
+기본값(`scripts`·`hooks`·`install`)이 틀린다. 그 project 의 코드가 다른 자리에 있으면
+**`검사 R4` 가 「없는 심볼」을 무더기로 낸다** — 실측에서 154건 중 **87%가 오탐**이었다.
+`check_src_coverage` 가 목록 밖 소스를 알리므로 **그 알림을 보고 두면 된다.**
 
 ---
 

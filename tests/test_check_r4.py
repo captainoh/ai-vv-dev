@@ -104,7 +104,8 @@ def test_unknown_language_is_reported(tmp_path):
 
     0건은 «깨끗함» 과 구별되지 않는다. 2026-08-05 에 `D3` 가 그 꼴로 꺼졌다.
     """
-    _write(tmp_path / "scripts" / "main.dart", "void main() {}" + LF)
+    # 🔴 `dart` 는 2026-09-01 에 아는 언어가 됐다(Phase 185) — 아직 «모르는» 것으로 바꿨다
+    _write(tmp_path / "scripts" / "main.rb", "def main; end" + LF)
     f = C.check_lang_coverage(tmp_path)
     assert [x.code for x in f] == ["R4"]
 

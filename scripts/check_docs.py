@@ -4642,6 +4642,25 @@ def src_dirs(root: Path) -> tuple:
 #      빠뜨리면 검사가 «조용히 꺼진다». 실물: `install/` 은 SRC_DIRS 에 있는데
 #      `.py` 가 0개라 R3 가 `.ps1` 세 파일을 한 번도 안 봤다(2026-08-28).
 #   🔴 이 표에 없는 언어는 «없다» 가 아니라 «안 본다» 다 — `check_lang_coverage` 가 알린다.
+SCRIPT_BLOCK = re.compile("<script[^>]*>(.*?)</script>", re.S | re.I)
+
+
+def _html_harvest(text: str) -> set:
+    """`<script>` 블록을 뽑아 js 규칙으로 읽는다 (Phase 185 · 2026-09-01).
+
+    🔴 `html` 은 «선언» 이 없다 — `id`·`class` 는 속성이고 함수는 스크립트 안에 있다.
+       정규식 하나로 표현할 수 없어 **절차** 가 필요하고, 그 자리를 Phase 184 가 만들었다.
+    🔴 js 규칙을 «빌려 쓴다» — 같은 패턴을 두 벌 두면 한쪽이 낡는다.
+    """
+    js = HARVEST_BY_EXT.get(".js")
+    if js is None:
+        return set()
+    out: set = set()
+    for m in SCRIPT_BLOCK.finditer(text):
+        out |= js(m.group(1))
+    return out
+
+
 def _rx(pats: tuple):
     """정규식 목록으로 심볼을 거두는 기본 구현 (Phase 100 · 2026-09-01).
 
@@ -4673,6 +4692,17 @@ SOURCE_LANGS = (
     ("powershell", (".ps1", ".psm1", ".psd1"),
      _rx((r"^\s*function\s+([A-Za-z][\w-]*)",
       r"^\s*\$([A-Za-z_]\w*)\s*=[^=]"))),
+    ("dart", (".dart",),
+     _rx((r"^\s*(?:abstract\s+)?class\s+([A-Za-z_]\w*)",
+          r"^\s*(?:final|const|var|late)\s+([A-Za-z_]\w*)\s*=",
+          r"^\s*(?:void|Future<[^>]*>|int|double|bool|String)\s+([A-Za-z_]\w*)\s*\("))),
+    ("sql", (".sql",),
+     _rx((r"(?i)^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|type|policy|trigger)\s+(?:if\s+not\s+exists\s+)?['`]?([A-Za-z_]\w*)",))),
+    ("javascript", (".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx"),
+     _rx((r"^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$]\w*)",
+          r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$]\w*)\s*=[^=]",
+          r"^\s*(?:export\s+)?class\s+([A-Za-z_$]\w*)"))),
+    ("html", (".html", ".htm"), _html_harvest),
 )
 LANG_EXTS = frozenset(e for _, exts, _ in SOURCE_LANGS for e in exts)
 # 🔴 확장자로 «언어» 를 고르고 그 언어의 규칙만 쓴다 — 평평하게 모으지 않는다

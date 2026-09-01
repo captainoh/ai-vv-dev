@@ -69,6 +69,42 @@ class TestChainFilter(unittest.TestCase):
             self.assertTrue(any(rel.startswith(c) for c in H.CHAIN), rel)
 
 
+class TestCheckerFailureIsSaid(unittest.TestCase):
+    """🔴 검사기의 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).
+
+    종전에는 `stdout` 만 읽어, 검사기가 예외로 죽으면 hook 이 **아무 말도 안 했다** —
+    설정을 둔 사용자에게는 「검토를 통과했다」와 구별되지 않는다([SR-45]).
+    실제로 그 갈래가 있었다 — `skills/` 가 없는 저장소에서 `FileNotFoundError` 다.
+    """
+
+    REL = "documents/SDD/SDD_Top.md"
+
+    def _run(self, returncode: int, stdout: str, stderr: str):
+        import io, subprocess
+        from contextlib import redirect_stderr
+        from unittest import mock
+
+        done = subprocess.CompletedProcess([], returncode, stdout, stderr)
+        buf = io.StringIO()
+        with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
+             mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
+             mock.patch.object(H.subprocess, "run", return_value=done), \
+             redirect_stderr(buf):
+            rc = H.main()
+        return rc, buf.getvalue()
+
+    def test_nonzero_exit_is_reported(self):
+        rc, said = self._run(1, "", "Traceback…\nFileNotFoundError: SKILL.md")
+        self.assertEqual(rc, 2)                     # 되먹인다 — 막지 않는다([SR-27])
+        self.assertIn("검사기가 실패했다", said)
+        self.assertIn("FileNotFoundError", said)    # 까닭이 따라온다
+
+    def test_clean_run_is_quiet(self):
+        rc, said = self._run(0, "[표면] 새로 볼 줄이 없다 — 건너뛴다 (x)\n", "")
+        self.assertEqual(rc, 0)
+        self.assertEqual(said, "")
+
+
 class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent

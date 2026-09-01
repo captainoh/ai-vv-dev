@@ -38,6 +38,7 @@ tag: t326981465361
 | 17 | [화면 라벨을 뜻에 맞췄다 🟢 (2026-08-28)](feature_task/phase_17_screen_label.md)<!--r432134893698--> | 🟢 |
 | 18 | [`C2` 의 물음을 뒤집었다 🟢 (2026-08-28)](feature_task/phase_18_c2_question.md)<!--r333382572703--> | 🟢 |
 | 19 | [후보의 «자» 를 박고 목록을 §7 에 맞췄다 🟢 (2026-08-28)](feature_task/phase_19_candidate_ruler.md)<!--r461806466879--> | 🟢 |
+| 20 | [판정 규칙을 «엔진 위치» 에서 읽는다 (2026-09-01)](feature_task/phase_20_engine_rules_root.md)<!--r388226469422--> | 🟢 |
 
 ## Phase 목록
 

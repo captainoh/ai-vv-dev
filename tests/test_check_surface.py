@@ -26,7 +26,8 @@ import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 from check_surface import (chain_docs, item_digest, mark_seen, new_lines,
                            resolve_document, resolve_layer, run_external,
-                           section_coord, verify)
+                           run_one, section_coord, verify)
+from gen_surface_prompt import rules_root, skill_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -171,6 +172,57 @@ class TestExternal(unittest.TestCase):
         ok, why = run_external(["definitely-not-a-real-binary-xyz"], "x", 30)
         self.assertFalse(ok)
         self.assertIn("부르지 못했다", why)
+
+
+class TestPortableRules(unittest.TestCase):
+    """🔴 판정 «규칙» 은 검사 «대상» 저장소에 없어도 된다 (Phase 20 · 2026-09-01).
+
+    종전에는 `<대상>/skills/doc-*/SKILL.md` 를 읽어, `skills/` 가 없는 저장소에서
+    **`FileNotFoundError` 로 죽었다**(`md_to_video` 예정 `Q-20`).
+    막지 않는 장치가 예외를 내면 그 자리에서 작업이 선다([SR-27]).
+    """
+
+    CHAIN = "documents/SDD/SDD_Top.md"
+    BODY = ("---\ntype: sdd\nupdated: 2026-09-01\nstatus: draft\n---\n"
+            "\n# 설계\n\n지금 하나.\n")
+
+    def _repo(self, d: str) -> Path:
+        """`skills/` 가 «없는» 저장소 — 남의 저장소를 흉내 낸다."""
+        root = Path(d)
+        (root / "documents" / "SDD").mkdir(parents=True)
+        (root / self.CHAIN).write_text(self.BODY, encoding="utf-8")
+        return root
+
+    def test_rules_come_from_engine(self):
+        """규칙 자리는 «엔진 위치» 에서 유도된다 — 이 저장소가 그것이다."""
+        self.assertEqual(rules_root(), ROOT)
+        for layer in ("OCD", "SyRS", "SDD"):
+            self.assertTrue(skill_file(ROOT, layer).is_file(), layer)
+
+    def test_runs_where_target_has_no_skills(self):
+        import io, tempfile
+        from contextlib import redirect_stdout
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            self.assertFalse((root / "skills").exists())
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = run_one(root, self.CHAIN, None, 30, True)
+            self.assertEqual(rc, 0)
+            self.assertIn("ITEM", buf.getvalue())      # 프롬프트가 나왔다
+
+    def test_missing_rules_skip_loudly(self):
+        """🔴 규칙이 없는 것은 «통과» 가 아니다 — 그 사실을 남긴다([SR-45])."""
+        import io, tempfile
+        from contextlib import redirect_stdout
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = run_one(root, self.CHAIN, None, 30, False, rules=root)
+            self.assertEqual(rc, 0)                    # 막지 않는다([SR-27])
+            self.assertIn("판정 규칙을 찾지 못했다", buf.getvalue())
+            self.assertIn("검토 없이", buf.getvalue())
 
 
 if __name__ == "__main__":

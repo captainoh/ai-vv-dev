@@ -17,6 +17,8 @@
 
   🔴 표시가 없는 항목은 «조용히 빠진다». 새 항목을 더할 때 표시를 함께 붙인다.
 
+  🔴 그 `SKILL.md` 는 «검사 대상 저장소» 가 아니라 **엔진 위치**에서 온다 — `rules_root()`.
+
 가드가 필수다
   없이 돌리면 검토자가 작업공간 규약(작업 원칙 WP-3.3·WP-3.6)을 따라
   계획서를 먼저 쓰려 한다 — 실측에서 **6회 중 4회가 그 자리에서 멈췄다**([ADR-0021] §2.4).
@@ -30,6 +32,31 @@ from pathlib import Path
 
 LAYER_SKILL = {"OCD": "doc-ocd", "SyRS": "doc-syrs", "SDD": "doc-sdd"}
 MARK = re.compile(r"<!--surface:([^|]+)\|([^|]+)\|([^>]*?)-->")
+
+
+def rules_root() -> Path:
+    """판정 규칙이 사는 곳 — «엔진 위치» 에서 유도한다 (Phase 20 · 2026-09-01).
+
+        <ai_agent_skills>/scripts/이 파일  →  <ai_agent_skills>/skills/doc-*/SKILL.md
+
+    🔴 «검사 대상 저장소»(`--root`) 아래가 아니다. 종전에는 거기서 읽어
+       `skills/` 가 없는 저장소에서 **예외로 죽었다**(`md_to_video` 예정 `Q-20`).
+    🔴 대상 저장소에 있으면 그것을 쓰는 갈래는 «기각했다» — 규칙의 정본은
+       `SKILL.md` 하나이므로([ADR-0021] §3) 저장소마다 판정 기준이 갈리면 안 된다.
+       선례는 `check_change_contract.COMMON_CONTRACT` 다 — 공통 계약을 같은 방식으로 얻고
+       `--contract` 로 덮는다(cover). 여기서는 `--rules-root` 가 그 몫이다.
+    """
+    return Path(__file__).resolve().parent.parent
+
+
+def skill_file(rules: Path, layer: str) -> Path:
+    """그 층의 판정 규칙 파일. 🔴 «있는지» 는 부르는 쪽이 본다.
+
+    없을 때 빈 목록을 돌려주면 **물음이 0개인 프롬프트**가 나가 「검토했다」로 보인다 —
+    그것이 [SR-45] 가 막으려는 조용한 실패다.
+    """
+    return rules / "skills" / LAYER_SKILL[layer] / "SKILL.md"
+
 
 GUARD = """## 이 작업에만 적용되는 우선 규칙
 
@@ -79,9 +106,9 @@ def surface_items(skill_path: Path) -> list[tuple[str, str, str]]:
     return out
 
 
-def build(root: Path, layer: str, target: Path) -> str:
-    skill = root / "skills" / LAYER_SKILL[layer] / "SKILL.md"
-    items = surface_items(skill)
+def build(rules: Path, layer: str, target: Path) -> str:
+    """🔴 첫 인자는 «규칙» 자리다 — 검사 대상 저장소가 아니다(`rules_root()`)."""
+    items = surface_items(skill_file(rules, layer))
     seen: set[str] = set()
     uniq = [(i, s, t) for i, s, t in items if not (i in seen or seen.add(i))]
 
@@ -101,11 +128,14 @@ def build(root: Path, layer: str, target: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--root", required=True, type=Path)
+    # 🔴 옛 `--root`(대상 저장소)는 «없앴다» — 뜻이 뒤바뀌어 조용히 틀리느니
+    #    그 인자를 쓰던 명령이 그 자리에서 실패하는 편이 낫다.
+    ap.add_argument("--rules-root", type=Path, default=None,
+                    help="판정 규칙이 사는 저장소. 없으면 «엔진 위치»")
     ap.add_argument("--layer", required=True, choices=sorted(LAYER_SKILL))
     ap.add_argument("--target", required=True, help="검토할 문서 경로")
     a = ap.parse_args()
-    print(build(a.root, a.layer, a.target))
+    print(build(a.rules_root or rules_root(), a.layer, a.target))
     return 0
 
 

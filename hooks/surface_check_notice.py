@@ -114,9 +114,18 @@ def main() -> int:
         except (OSError, subprocess.TimeoutExpired):
             said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
             continue
-        for line in r.stdout.splitlines():
-            if line.strip() and "건너뛴다" not in line:
-                said.append(line)
+        lines = [l for l in r.stdout.splitlines()
+                 if l.strip() and "건너뛴다" not in l]
+        # 🔴 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).
+        #    종전에는 `stdout` 만 읽어, 검사기가 예외로 죽으면 **아무 말이 없었다** —
+        #    설정을 둔 사용자에게는 「검토를 통과했다」와 구별되지 않는다([SR-45]).
+        #    까닭은 `stderr` 끝줄이 갖는다. 막지는 않는다([SR-27]).
+        if r.returncode != 0 and not lines:
+            tail = (r.stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
+            said.append(f"[표면] {rel} — 검사기가 실패했다(exit {r.returncode}) "
+                        f"— {tail[0][:120]}. 검토 없이 지나갔다")
+            continue
+        said.extend(lines)
 
     if said:
         print("\n".join(said), file=sys.stderr)

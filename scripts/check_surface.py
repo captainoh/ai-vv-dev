@@ -7,6 +7,9 @@
 흐름
     바뀐 줄 → 층·문서 판정 → 항목 고르기 → 프롬프트 → 외부 호출 → 대조 → 보고
 
+🔴 «자리» 가 둘이다 — 검사 «대상» 은 `--root` 이고 판정 «규칙» 은 엔진 위치다.
+   섞으면 `skills/` 가 없는 저장소에서 죽는다(`md_to_video` 예정 `Q-20` · Phase 20).
+
 🔴 기본은 꺼져 있다. 이 저장소에서 처음으로 «밖» 을 부르는 장치라
    연결·인증·몫이 없으면 안 돈다. 다른 검사기는 오프라인에서도 돌고,
    그 성질을 잃으면 «검사를 안 돌리는 습관» 이 생긴다([SR-45]).
@@ -27,7 +30,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_docs import strip_tags                      # noqa: E402
-from gen_surface_prompt import build as build_prompt   # noqa: E402
+from gen_surface_prompt import (                       # noqa: E402
+    build as build_prompt, rules_root, skill_file,
+)
 from surface_candidates import candidates, live_lines  # noqa: E402
 
 STATE = "documents/.surface_state.json"
@@ -106,15 +111,16 @@ def _key(line: str) -> str:
     return hashlib.sha1(_norm(line).encode("utf-8")).hexdigest()[:12]
 
 
-def item_digest(root: Path, layer: str) -> str:
+def item_digest(rules: Path, layer: str) -> str:
     """물어볼 «항목 집합» 의 지문.
 
     🔴 이것이 바뀌면 그 문서는 «전부 새것» 이다 — 규칙이 늘었는데
        문서가 안 바뀌었다고 안 물으면, 기존 문서 전부가 그 항목으로 미검토가 된다.
        사람이 기억할 일로 두지 않는다.
+    🔴 인자는 «규칙» 자리다 — 검사 «대상» 저장소가 아니다(Phase 20 · 2026-09-01).
     """
-    from gen_surface_prompt import surface_items, LAYER_SKILL
-    items = surface_items(root / "skills" / LAYER_SKILL[layer] / "SKILL.md")
+    from gen_surface_prompt import surface_items
+    items = surface_items(skill_file(rules, layer))
     raw = "|".join(f"{i}:{s}:{t}" for i, s, t in sorted(items))
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
@@ -370,15 +376,27 @@ def chain_docs(root: Path) -> list[str]:
 
 
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
-            log: str | None = None, sweep: bool = False) -> int:
+            log: str | None = None, sweep: bool = False,
+            rules: Path | None = None) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
         return 0
 
+    # 🔴 «규칙» 은 엔진 위치에서 오고 «대상» 은 `--root` 다 (Phase 20 · 2026-09-01).
+    #    종전에는 둘이 같아, `skills/` 가 없는 저장소에서 **예외로 죽었다**.
+    #    막지 않는 장치가 예외를 내면 그 자리에서 작업이 선다([SR-27]).
+    rules = rules or rules_root()
+    skill = skill_file(rules, layer)
+    if not skill.is_file():
+        # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
+        print(f"[표면] 판정 규칙을 찾지 못했다 — {skill} · "
+              f"{rel} 이 «검토 없이» 지나갔다")
+        return 0
+
     doc = resolve_document(root, rel)
     state = load_state(root)
-    digest = item_digest(root, layer)
+    digest = item_digest(rules, layer)
     fresh = new_lines(root, rel, state, digest)
     if not fresh:
         print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})")
@@ -395,7 +413,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    조각 4,980줄이 «검토를 안 받았다» — 이 저장소 사슬 8,669줄의 **57%** 다.
     #    접기의 목적은 「같은 것을 여러 번 묻지 않는 것」인데, 조각을 각자 읽으면
     #    그것은 «다른 것» 을 묻는 것이라 되풀이가 아니다.
-    prompt = build_prompt(root, layer, rel)
+    prompt = build_prompt(rules, layer, rel)
     # 🔴 전수 회차에서는 「바뀐 자리」를 보내지 «않는다» (2026-08-28).
     #    상태를 비우고 돌면 «모든 줄» 이 fresh 라 앞머리 20줄만 실리는데,
     #    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
@@ -447,6 +465,9 @@ def main() -> int:
     ap.add_argument("--all", action="store_true",
                     help="사슬 문서 «전수». 🔴 문서마다 수십 초가 든다")
     ap.add_argument("--cmd", help="검토자 명령. 없으면 «건너뛴다»")
+    ap.add_argument("--rules-root", type=Path, default=None,
+                    help="판정 규칙(`skills/doc-*/SKILL.md`)이 사는 저장소. "
+                         "없으면 «엔진 위치» — 검사 대상과 다른 저장소여도 된다")
     ap.add_argument("--timeout", type=int, default=180)
     ap.add_argument("--log", help="«어긋난» 회차의 검토자 원문을 남길 파일 (option)")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
@@ -465,13 +486,15 @@ def main() -> int:
         print(f"[표면] 전수 — 사슬 파일 {len(files)}건")
         rc = 0
         for rel in files:
-            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log, sweep=True)
+            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
+                          sweep=True, rules=a.rules_root)
         return rc
 
     if not a.file:
         print("--file 또는 --all 이 필요하다")
         return 2
-    return run_one(root, a.file, a.cmd, a.timeout, a.dry_run, a.log)
+    return run_one(root, a.file, a.cmd, a.timeout, a.dry_run, a.log,
+                   rules=a.rules_root)
 
 
 if __name__ == "__main__":

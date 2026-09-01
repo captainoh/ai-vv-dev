@@ -24,7 +24,7 @@ from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
-from check_surface import (chain_docs, item_digest, keep_failure, mark_seen,
+from check_surface import (chain_docs, item_digest, keep_answer, keep_failure, mark_seen,
                            new_lines, resolve_document, resolve_layer, run_external,
                            run_one, section_coord, verify)
 from gen_surface_prompt import rules_root, skill_file
@@ -82,6 +82,45 @@ class TestFailureIsLogged(unittest.TestCase):
     def test_no_path_is_silent(self):
         """🔴 남기지 못해도 막지 않는다 ([SR-27])."""
         keep_failure(None, "a", "a", "x", 0, 0)
+
+
+class TestLogNamesItsRepo(unittest.TestCase):
+    """🔴 로그 행이 «어느 저장소» 인지 밝힌다 (`Q-173` · 2026-09-01).
+
+    로그 자리가 작업공간이라 저장소 둘의 회차가 한 파일에 섞이는데 `source` 는
+    저장소 «상대» 경로다. 실물: 두 저장소가 `documents/SDD/SDD_Top.md` 를 같은 경로로
+    갖고 있어 `S1` 집계에서 어느 쪽인지 못 갈랐다.
+    """
+
+    REL = "documents/SDD/SDD_Top.md"
+
+    def _rows(self, f):
+        import json
+        return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+    def test_failure_row_names_the_repo(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "log.jsonl"
+            keep_failure(str(f), self.REL, self.REL, "까닭", 10, 2, "md_to_video")
+            self.assertEqual(self._rows(f)[0]["repo"], "md_to_video")
+
+    def test_answer_row_names_the_repo(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "log.jsonl"
+            ans = "\n".join(["ITEM S1", "JUDGE Yes", "LINES L1", "WHY x"])
+            keep_answer(str(f), self.REL, self.REL,
+                        [("S1", "통과", "Yes")], ans, "본문", "ai_agent_skills")
+            self.assertEqual(self._rows(f)[0]["repo"], "ai_agent_skills")
+
+    def test_omitting_repo_keeps_the_old_shape(self):
+        """🔴 되돌릴 길을 막지 않는다 — 안 주면 빈 값이다(옛 행과 같다)."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "log.jsonl"
+            keep_failure(str(f), self.REL, self.REL, "까닭", 0, 0)
+            self.assertEqual(self._rows(f)[0]["repo"], "")
 
 
 class TestResolve(unittest.TestCase):

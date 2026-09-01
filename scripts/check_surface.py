@@ -277,7 +277,8 @@ LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer
 
 
 def keep_answer(path: str | None, source: str, judged: str,
-                result: list[tuple], answer: str, text: str = "") -> None:
+                result: list[tuple], answer: str, text: str = "",
+                repo: str = "") -> None:
     """지적이 있는 회차를 «두 층» 으로 남긴다 (Q-143 · 2026-08-27).
 
     | 층 | 언제 | 무엇 |
@@ -289,6 +290,13 @@ def keep_answer(path: str | None, source: str, judged: str,
        판정이 어긋났을 때 되짚을 근거가 원문뿐인데 종전에는 그것을 버렸다.
        2026-08-26 에 `C1` 등급이 재현되지 않았고 **원인을 못 짚었다.**
     🔴 «어긋난 회차만» 이다 — 전량은 부피가 커 아무도 안 읽는다.
+    🔴 **행이 «어느 저장소» 인지 밝힌다** (`Q-173` · 2026-09-01).
+       자리가 작업공간이라 저장소 둘의 회차가 한 파일에 섞이는데, `source` 는 저장소
+       «상대» 경로다. 실물이 났다 — 두 저장소가 `documents/SDD/SDD_Top.md` 를 같은 경로로
+       갖고 있어 `S1` 집계에서 **어느 쪽인지 못 갈랐다**.
+       🔴 **옛 행은 채우지 않는다** — 추론되는 것도 있으나 그러면 「모른다」를
+          「남의 것」으로 단정하게 된다(`Phase 21` · [SR-74] 와 같은 판단).
+       🔴 `repo` 를 안 주면 **옛 행과 같은 모양**이다 — 되돌릴 길을 막지 않는다.
     🔴 자리는 **저장소 밖**(작업공간)이다 — 안에 두면 커밋 소음이 된다.
        `check_answer.py --log` 와 같은 자리이나 **이유가 다르다** — 저쪽은
        *"모델에 닿지 않게"* 밖에 두고, 이쪽은 닿아도 된다(재는 대상이 문서다).
@@ -317,7 +325,7 @@ def keep_answer(path: str | None, source: str, judged: str,
         # 🔴 «좌표» 를 요약층에 담는다 — 원문을 안 남겨도 되짚을 수 있어야 한다.
         #    `BLOCK` 을 재사용한다(사본을 두면 «묻는 형식» 과 «읽는 형식» 이 갈린다).
         coord = {m.group(1): m.group(3).strip() for m in BLOCK.finditer(answer)}
-        row = json.dumps({"judged": judged, "source": source,
+        row = json.dumps({"repo": repo, "judged": judged, "source": source,
                           "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
                           "verdict": [{"item": i, "grade": g, "why": w,
                                        "lines": coord.get(i, "")} for i, g, w in result],
@@ -332,7 +340,8 @@ def keep_answer(path: str | None, source: str, judged: str,
 
 
 def keep_failure(path: str | None, source: str, judged: str,
-                 reason: str, prompt_bytes: int, fresh: int) -> None:
+                 reason: str, prompt_bytes: int, fresh: int,
+                 repo: str = "") -> None:
     """검토가 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
 
     🔴 종전에는 화면에만 떴다. `keep_answer` 는 «지적 1 이상» 일 때만 남기는데
@@ -343,13 +352,15 @@ def keep_failure(path: str | None, source: str, judged: str,
     🔴 `verdict` 대신 `failure` 키를 둔다 — 두 종류를 «키로» 가른다.
        읽는 쪽이 없으므로(사람이 읽는다) 새 행을 더해도 깨지는 것이 없다.
     🔴 막지 않는다 — 남기지 못해도 넘어간다([SR-27]).
+    🔴 `repo` 는 `keep_answer` 와 같은 몫이다 (`Q-173`) — 실패 회차도 «어느 저장소» 인지
+       밝혀야 실패율을 저장소별로 셀 수 있다.
     """
     if not path:
         return
     try:
         f = Path(path)
         f.parent.mkdir(parents=True, exist_ok=True)
-        row = json.dumps({"judged": judged, "source": source,
+        row = json.dumps({"repo": repo, "judged": judged, "source": source,
                           "failure": reason, "prompt_bytes": prompt_bytes,
                           "fresh": fresh}, ensure_ascii=False)
         old = f.read_text(encoding="utf-8").splitlines() if f.is_file() else []
@@ -423,7 +434,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
         print(f"[표면] 판정 규칙을 찾지 못했다 — {skill} · "
               f"{rel} 이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0)
+        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, root.name)
         return 0
 
     doc = resolve_document(root, rel)
@@ -466,14 +477,15 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not cmd:
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
         print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, doc, "검토자가 설정되지 않았다", len(prompt), len(fresh))
+        keep_failure(log, rel, doc, "검토자가 설정되지 않았다", len(prompt), len(fresh),
+                     root.name)
         return 0
 
     ok, out = run_external(cmd.split(), prompt, timeout, cwd=root)
     if not ok:
         print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
-        keep_failure(log, rel, doc, out, len(prompt), len(fresh))
+        keep_failure(log, rel, doc, out, len(prompt), len(fresh), root.name)
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -486,7 +498,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, doc, result, out, text)
+    keep_answer(log, rel, doc, result, out, text, root.name)
     mark_seen(root, rel, state, digest)
     save_state(root, state)
     # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).

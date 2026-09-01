@@ -42,6 +42,7 @@ tag: t326981465361
 | 21 | [검토 결과에 «누구의 편집인가» 를 붙인다 (2026-09-01)](feature_task/phase_21_session_attribution.md)<!--r978039825763--> | 🟢 |
 | 22 | [쉘로 고친 편집은 «모른다» 로 받는다 (2026-09-01)](feature_task/phase_22_shell_edit_blind_spot.md)<!--r895032302405--> | 🟢 |
 | 23 | [본문을 실어 보내고, 돌지 못한 회차를 남긴다 (2026-09-01)](feature_task/phase_23_carry_body.md)<!--r318141080194--> | 🟢 |
+| 24 | [로그 행이 «어느 저장소» 인지 밝힌다 (2026-09-01)](feature_task/phase_24_log_names_repo.md)<!--r681951951100--> | 🟢 |
 
 ## Phase 목록
 

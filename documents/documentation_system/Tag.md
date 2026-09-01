@@ -228,6 +228,7 @@ tag: t185390181258
 | Q-168 | `457510443399` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-180 | `116230995584` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-182 | `984387119908` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-183 | `124717133324` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -313,7 +314,7 @@ tag: t185390181258
 | SR-72 | `126777639369` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.2 문서 작성규칙 | 14 |
 | SR-73 | `198006157012` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 16 |
 | SR-74 | `671060399648` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 8 |
-| SR-75 | `586499091243` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 6 |
+| SR-75 | `586499091243` |  |  | [SyRS.md](../SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 7 |
 | SyRS | `689615740742` |  |  | [SyRS.md](../SyRS/SyRS.md) | (파일) | 45 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
 | SyRS §3 경계 | `704091834133` |  |  | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 3 |

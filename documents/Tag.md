@@ -227,7 +227,10 @@ tag: t299259570106
 | Q-166 | `890879545197` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-167 | `479893449244` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
-| Q-173 | `427742486489` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-173 | `427742486489` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-174 | `996970158289` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-175 | `337573209350` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-176 | `675087864415` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -284,7 +287,7 @@ tag: t299259570106
 | SR-42 | `398065835275` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 36 |
 | SR-43 | `150995637068` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
 | SR-44 | `587004512699` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
-| SR-45 | `779814695026` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 7 |
+| SR-45 | `779814695026` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 8 |
 | SR-46 | `278053714655` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 6 |
 | SR-47 | `978710856005` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 11 |
 | SR-48 | `235692438259` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 7 |
@@ -1083,7 +1086,7 @@ tag: t299259570106
 | phase_21_session_attribution | `978039825763` |  |  | [phase_21_session_attribution.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_21_session_attribution.md) | (파일) | 6 |
 | phase_22 | `492190447390` |  |  | [phase_22.md](Implementation/tag_tool/gen_tags/feature_task/phase_22.md) | (파일) | 2 |
 | phase_22 | `559341914499` |  |  | [phase_22.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_22.md) | (파일) | 1 |
-| phase_22_shell_edit_blind_spot | `895032302405` |  |  | [phase_22_shell_edit_blind_spot.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_22_shell_edit_blind_spot.md) | (파일) | 3 |
+| phase_22_shell_edit_blind_spot | `895032302405` |  |  | [phase_22_shell_edit_blind_spot.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_22_shell_edit_blind_spot.md) | (파일) | 4 |
 | phase_23 | `357882092544` |  |  | [phase_23.md](Implementation/tag_tool/gen_tags/feature_task/phase_23.md) | (파일) | 4 |
 | phase_23 | `996189893683` |  |  | [phase_23.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_23.md) | (파일) | 1 |
 | phase_24 | `287280164277` |  |  | [phase_24.md](Implementation/tag_tool/gen_tags/feature_task/phase_24.md) | (파일) | 2 |

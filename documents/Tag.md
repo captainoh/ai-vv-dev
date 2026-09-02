@@ -60,7 +60,7 @@ tag: t299259570106
 | 0026_keep_rejected_alternatives_in_sdd | `416974915716` |  |  | [0026_keep_rejected_alternatives_in_sdd.md](Decisions/0026_keep_rejected_alternatives_in_sdd.md) | (파일) | 12 |
 | 0027_session_attribution_label | `119354164857` |  |  | [0027_session_attribution_label.md](Decisions/0027_session_attribution_label.md) | (파일) | 12 |
 | 0028_surface_s1_asks_the_criterion | `690764124385` |  |  | [0028_surface_s1_asks_the_criterion.md](Decisions/0028_surface_s1_asks_the_criterion.md) | (파일) | 6 |
-| 0029_reject_class_off | `405769171504` |  |  | [0029_reject_class_off.md](Decisions/0029_reject_class_off.md) | (파일) | 1 |
+| 0029_reject_class_off | `405769171504` |  |  | [0029_reject_class_off.md](Decisions/0029_reject_class_off.md) | (파일) | 2 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](documentation_system/00_notation.md) | (파일) | 1 |
 | 01_categories | `475985684991` |  |  | [01_categories.md](SDD/rule_monitoring/01_categories.md) | (파일) | 3 |
 | 01_scope | `885277681207` |  |  | [01_scope.md](documentation_system/01_scope.md) | (파일) | 4 |
@@ -233,8 +233,8 @@ tag: t299259570106
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-180 | `116230995584` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-187 | `843204834877` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-191 | `503064705178` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-192 | `185457645088` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-193 | `170482742866` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -599,7 +599,7 @@ tag: t299259570106
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
-| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 15 |
+| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 16 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -824,6 +824,7 @@ tag: t299259570106
 | entry_2026-09-01_surface_engine_rules | `725476633583` |  |  | [entry_2026-09-01_surface_engine_rules.md](Project_Task/completed_361_390/entry_2026-09-01_surface_engine_rules.md) | (파일) | 1 |
 | entry_2026-09-01_sweep_after_body | `890070047941` |  |  | [entry_2026-09-01_sweep_after_body.md](Project_Task/completed_361_390/entry_2026-09-01_sweep_after_body.md) | (파일) | 1 |
 | entry_2026-09-02_class_off_rejected | `965102596910` |  |  | [entry_2026-09-02_class_off_rejected.md](Project_Task/completed_391_420/entry_2026-09-02_class_off_rejected.md) | (파일) | 2 |
+| entry_2026-09-02_indented_definition_anchor | `503064705178` |  |  | [entry_2026-09-02_indented_definition_anchor.md](Project_Task/completed_391_420/entry_2026-09-02_indented_definition_anchor.md) | (파일) | 1 |
 | entry_2026-09-02_oc0016_requirements | `173946350723` |  |  | [entry_2026-09-02_oc0016_requirements.md](Project_Task/completed_391_420/entry_2026-09-02_oc0016_requirements.md) | (파일) | 1 |
 | entry_2026-09-02_ref_marks | `124717133324` |  |  | [entry_2026-09-02_ref_marks.md](Project_Task/completed_391_420/entry_2026-09-02_ref_marks.md) | (파일) | 1 |
 | entry_2026-09-02_self_defined_in_list | `960492318174` |  |  | [entry_2026-09-02_self_defined_in_list.md](Project_Task/completed_391_420/entry_2026-09-02_self_defined_in_list.md) | (파일) | 1 |
@@ -1444,6 +1445,7 @@ tag: t299259570106
 | walkthrough | `732999639198` |  |  | [walkthrough.md](Works/tag_nest_prevention/walkthrough.md) | (파일) | 7 |
 | walkthrough | `734612373657` |  |  | [walkthrough.md](Works/traceability_sheet/walkthrough.md) | (파일) | 5 |
 | walkthrough | `736974105020` |  |  | [walkthrough.md](Works/record_row_key/walkthrough.md) | (파일) | 6 |
+| walkthrough | `737382640130` |  |  | [walkthrough.md](Works/indented_definition_anchor/walkthrough.md) | (파일) | 6 |
 | walkthrough | `737412044563` |  |  | [walkthrough.md](Works/oc0016_requirements/walkthrough.md) | (파일) | 4 |
 | walkthrough | `742006396062` |  |  | [walkthrough.md](Works/ocd_and_id_scheme/walkthrough.md) | (파일) | 8 |
 | walkthrough | `744670587007` |  |  | [walkthrough.md](Works/section_number_uniqueness/walkthrough.md) | (파일) | 5 |
@@ -1602,6 +1604,7 @@ tag: t299259570106
 | work_plan | `431259347266` |  |  | [work_plan.md](Works/running_section_scope/work_plan.md) | (파일) | 6 |
 | work_plan | `432943685717` |  |  | [work_plan.md](Works/project_task_split/work_plan.md) | (파일) | 6 |
 | work_plan | `433081274933` |  |  | [work_plan.md](Works/time_wording_scope/work_plan.md) | (파일) | 3 |
+| work_plan | `436074584549` |  |  | [work_plan.md](Works/indented_definition_anchor/work_plan.md) | (파일) | 3 |
 | work_plan | `438782385948` |  |  | [work_plan.md](Works/skeleton_walkthrough_check/work_plan.md) | (파일) | 3 |
 | work_plan | `439171541243` |  |  | [work_plan.md](Works/header_row_impl_family/work_plan.md) | (파일) | 6 |
 | work_plan | `447219781817` |  |  | [work_plan.md](Works/queue_ref_volatility/work_plan.md) | (파일) | 1 |
@@ -1787,6 +1790,7 @@ tag: t299259570106
 | work_task | `206765507259` |  |  | [work_task.md](Works/rule_monitoring_plan_narrowing/work_task.md) | (파일) | 1 |
 | work_task | `221425011463` |  |  | [work_task.md](Works/format_section_split/work_task.md) | (파일) | 0 |
 | work_task | `222431242108` |  |  | [work_task.md](Works/adr_closed_queue_row/work_task.md) | (파일) | 1 |
+| work_task | `225746809297` |  |  | [work_task.md](Works/indented_definition_anchor/work_task.md) | (파일) | 2 |
 | work_task | `231056388315` |  |  | [work_task.md](Works/changelog_placement/work_task.md) | (파일) | 0 |
 | work_task | `231363794849` |  |  | [work_task.md](Works/surface_sweep_after_body/work_task.md) | (파일) | 2 |
 | work_task | `232542156306` |  |  | [work_task.md](Works/answer_log_and_req_tests/work_task.md) | (파일) | 0 |
@@ -2042,7 +2046,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 845 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 847 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 139 |

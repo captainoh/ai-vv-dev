@@ -10,9 +10,11 @@
   없는 계열은 알린다  — 오타를 조용히 넘기지 않는다.
   답변은 합집합을 본다 — 답변이 «저장소에 안 속하므로» 한 저장소 잣대로 못 잰다.
 
-또 하나 — 공용 정밀도 셋([SR-32])이 이 저장소를 안 건드리는가 — 점 배제 · 자기 절 대괄호 ·
-**목록 항목의 그 자리 정의**(Q-189).
+또 하나 — 공용 정밀도 넷([SR-32])이 이 저장소를 안 건드리는가 — 점 배제 · 자기 절 대괄호 ·
+**목록 항목의 그 자리 정의**(Q-189) · **들여쓴 정의처**(Q-191).
   실측(2026-09-02): md_to_video 76 → 29 · triangle_game 108 → 95 · 이 저장소 35 → 35.
+  들여쓴 정의처 실측(2026-09-02): 이 저장소 26 → 22 · triangle_game 84 → 81 —
+  네 저장소 전체 검사에서 R1 «밖» 으로는 한 건도 안 움직인다.
 """
 
 from __future__ import annotations
@@ -140,6 +142,37 @@ class 그_자리_정의(unittest.TestCase):
         body = "- 잠금 **L1** 소프트: 마커를 넣는다"
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(_refs(_repo(d, None, body)))
+
+
+class 들여쓴_정의(unittest.TestCase):
+    """정의처가 «들여써져» 있을 때 ([SR-32] · Q-191 · 2026-09-02).
+
+    🔴 목록 항목 «아래» 에 중첩된 표·제목은 들여쓰기가 «옳다» — 빼면 소속이 끊긴다.
+       그래서 문서를 고치는 갈래가 닫히고 검사기가 받아야 한다.
+    🔴 경계는 «공백 셋» 이다 — CommonMark 가 넷부터 코드 블록으로 읽는다.
+    """
+
+    def test_들여쓴_제목도_정의다(self):
+        body = "  ## 1. Android 설정 (ProGuard/R8)\n\nR8 을 다시 부른다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(_refs(_repo(d, None, body)))
+
+    def test_중첩된_표의_첫_칸도_정의다(self):
+        body = ("- [x] **검증 7종 전부 통과**\n\n"
+                "  | # | 무엇 |\n  |:-:|---|\n  | V1 | 실기록 |\n\n"
+                "본문에서 V1 을 다시 부른다")
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(_refs(_repo(d, None, body)))
+
+    def test_공백_넷이면_코드_블록이라_정의가_아니다(self):
+        body = "    ## 1. Android 설정 (ProGuard/R8)\n\nR8 을 다시 부른다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(_refs(_repo(d, None, body)))
+
+    def test_안_들여쓴_것은_그대로다(self):
+        body = "## 1. Android 설정 (ProGuard/R8)\n\nR8 을 다시 부른다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(_refs(_repo(d, None, body)))
 
 
 class 답변_축(unittest.TestCase):

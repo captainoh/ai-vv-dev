@@ -1,10 +1,11 @@
 ---
 type: feature_plan
-updated: 2026-08-30
+updated: 2026-09-02
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03,
-             DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12]
+             DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12,
+             DD-DS-16, DD-DS-17]
 source:
   - documents/SDD/documentation_system_design.md
 ---

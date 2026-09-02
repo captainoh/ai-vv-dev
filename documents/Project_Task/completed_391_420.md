@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-01
+updated: 2026-09-02
 status: reviewed
 tag: t479231018917
 ---
@@ -25,6 +25,7 @@ tag: t479231018917
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 401 | 2026-09-02 | [품은 project 운영이 받을 요구를 세웠다](completed_391_420/entry_2026-09-02_oc0016_requirements.md)<!--r173946350723--> | — |
 | 400 | 2026-09-02 | [표지 사전을 저장소가 넓히게 했다 · `md_to_video` 76 → 20](completed_391_420/entry_2026-09-02_ref_marks.md)<!--r124717133324--> | — |
 | 399 | 2026-09-01 | [상위 링크 판정에 «신설» 로 가는 길을 냈다](completed_391_420/entry_2026-09-01_new_requirement_branch.md)<!--r291080457949--> | — |
 | 398 | 2026-09-01 | [갖춰야 할 설정 파일이 빠졌나를 잰다 · `검사 D35`](completed_391_420/entry_2026-09-01_config_presence.md)<!--r414652450486--> | — |

@@ -26,8 +26,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 16 | 16 | 0 |
-| SyRS | 73 | 73 | 0 |
-| SDD | 51 | 40 | 11 |
+| SyRS | 75 | 75 | 0 |
+| SDD | 53 | 42 | 11 |
 | Impl | 16 | 10 | 6 |
 | Test | 32 | — | — |
 
@@ -135,7 +135,7 @@ tag: t180225282494
 | [OC-0013]<!--r569795094030--> 빈 project 에 seed 를 심는다 | [SR-67]<!--r367911559419--> · [SR-69]<!--r422909862839--> · [SR-71]<!--r203299897369--> |
 | [OC-0014]<!--r576518128301--> 문서를 가진 project 를 옮긴다 | [SR-36]<!--r819939602229--> |
 | [OC-0015]<!--r424111690187--> 다중 project 운영 | [SR-77]<!--r782320190186--> |
-| [OC-0016]<!--r812783168718--> 품은 project 운영 | 🔴 **아직 없다** — 기계 넷이 요구 없이 돈다 |
+| [OC-0016]<!--r812783168718--> 품은 project 운영 | [SR-78]<!--r562298125501--> · [SR-79]<!--r922773592341--> |
 
 ### 4.2 요구 → 설계
 
@@ -205,6 +205,8 @@ tag: t180225282494
 | [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `documentation_system_design` | **[§3.10](SDD/documentation_system_design.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
 | [SR-68]<!--r932290108020--> 건너뜀에 이유 | `documentation_system_design` | **[§3.11](SDD/documentation_system_design.md)<!--r190707131827-->** | `check_all` — **미구현** |
 | [SR-69]<!--r422909862839--> 골격에 트리거 | `documentation_system_design` | **[§3.12](SDD/documentation_system_design.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
+| [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `documentation_system_design` | **[§3.13](SDD/documentation_system_design.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
+| [SR-79]<!--r922773592341--> 걸침의 양방향 | `documentation_system_design` | **[§3.14](SDD/documentation_system_design.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
 | [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `skill_layer_design` | **[§5.1](SDD/skill_layer_design.md)<!--r394192543430-->** | `doc-migrate` |
 | `SR-53`(사전 배치) · `DD-DS-04` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->**·**[§2](SDD/tag_tool_design.md)<!--r153229120598-->** |  |
 | `SR-55`(표기 2종) · `DD-DS-07` | `tag_tool_design` | **[§1](SDD/tag_tool_design.md)<!--r725539448784-->** |  |

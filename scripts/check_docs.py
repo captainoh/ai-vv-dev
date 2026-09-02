@@ -306,8 +306,13 @@ CLOSED_HANDOFF_DIR = "done"
 CORRECTION_BANNER = re.compile(r"^\s*>.*정정")
 
 # 변경이력 구역 — 어느 문서든 이 구역은 누적이다 (체계 §4.1 · §5.2)
-CHANGELOG_HEADING = re.compile(r"^(#{1,6})\s*(변경\s*이력|변경이력|개정\s*이력|Change\s*log|Changelog)", re.I)
-ANY_HEADING = re.compile(r"^(#{1,6})\s")
+# 🔴 이 둘은 «짝» 이다 — 함께 넓히지 않으면 구역이 안 닫힌다 (2026-09-02 · Q-193).
+#    앞엣것이 변경이력 구역을 «열고» 뒤엣것이 다음 제목에서 «닫는다».
+#    앞만 넓히면 들여쓴 변경이력이 문서 «끝까지» 열린 채 남아 뒤 본문이 통째로
+#    검사에서 빠진다. 실측: 그 상태에서 `R1` 지적 한 건이 «사라졌다» —
+#    🔴 지적이 줄어 고쳐진 것처럼 보이는 가장 위험한 형태다.
+CHANGELOG_HEADING = re.compile(r"^ {0,3}(#{1,6})\s*(변경\s*이력|변경이력|개정\s*이력|Change\s*log|Changelog)", re.I)
+ANY_HEADING = re.compile(r"^ {0,3}(#{1,6})\s")
 
 SEVERITY_ERROR = "E"
 
@@ -498,6 +503,16 @@ def strip_quote(s: str) -> str:
     while s.startswith(">"):
         s = s[1:].lstrip()
     return s
+
+
+# 🔴 CommonMark 는 제목·표에 «앞 공백 셋» 까지 허용한다 (2026-09-02 · Q-193).
+#    넷부터는 «코드 블록» 이라 걷어내면 안 된다 — 그래서 `lstrip()` 을 쓰지 «않는다».
+INDENT3 = re.compile(r"^ {1,3}(?=\S)")
+
+
+def flat(s: str) -> str:
+    """앞 공백 셋까지만 걷어낸 줄. 넷 이상은 코드 블록이라 그대로 둔다."""
+    return INDENT3.sub("", s, count=1)
 
 
 def count_cells(s: str) -> int:
@@ -899,14 +914,14 @@ NEEDS_CHANGELOG = CHAIN_TYPES | {
     "traceability",
 }
 NEEDS_GLOSSARY = CHAIN_TYPES | {"feature_plan", "work_plan"}
-GLOSSARY_HEADING = re.compile(r"^#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
+GLOSSARY_HEADING = re.compile(r"^ {0,3}#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
 # 🔴 사슬 문서는 «이름» 까지 규격이다 (체계 §4.2.4 · v8.143).
 #    「개정 이력」·「Changelog」로 적으면 위치 규정도 `grep` 도 그 구역을 못 찾는다.
 #    실사고: `typed_manifest_design` 이 `### 개정 이력` 으로 «넉 달» 어겼고
 #    그 구역이 문서 «맨 앞» 에서 36.6% 를 차지하고 있었다.
 #    🔴 사슬 «밖» 은 느슨하게 둔다 — 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §6).
 STRICT_CHANGELOG_TYPES = CHAIN_TYPES | {"sdd_top"}
-STRICT_CHANGELOG = re.compile(r"^#{1,6}\s*변경\s*이력\s*$")
+STRICT_CHANGELOG = re.compile(r"^ {0,3}#{1,6}\s*변경\s*이력\s*$")
 TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선» 한 줄
 HEAD_TABLE_SCAN = 30            # 머리글 표는 «문서 앞» 에 있다 (체계 §4.1.1)
 
@@ -3662,7 +3677,10 @@ SECTION_REF = re.compile(r"§\d+(?:\.\d+)*")
 # 🔴 `ADR` 은 «식별자가 종류를 말하는» 계열이다 — `ADR-DS-0001 §9.5`(작업 원칙 `WP-29` · 2026-08-18).
 #    없을 때는 링크 면제로 «우회» 할 수밖에 없어 제목·코드 펜스에서는 쓰지 못했다.
 SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서", "ADR")
-HEADING_NUM = re.compile(r"^#{1,6}\s+(\d+(?:\.\d+)*)")
+# 🔴 들여쓴 제목도 절이다 (2026-09-02 · Q-193) — 소비자가 셋이다:
+#    `R1` 자기 절 예외 · `R2` 대상 절 목록 · `D22` 닻 조회. 앞 둘은 지적을 줄이고
+#    `D22` 만 늘리는 쪽인데, 전량 확장 사본에서 네 저장소 `D22` 변화가 0이었다.
+HEADING_NUM = re.compile(r"^ {0,3}#{1,6}\s+(\d+(?:\.\d+)*)")
 
 # ── 표지 사전을 «저장소가» 넓힌다 (SR-77 · SDD §5.6) ─────────────────
 #   🔴 상수(REF_CLASSES·SECTION_MARKS)를 «바꾸지» 않는다 — 부르는 쪽이 둘이라
@@ -3814,9 +3832,9 @@ def own_sections(doc: Doc) -> set[str]:
 #      🔴 `^\s*` 로 쓰지 «않는다» — 공백 넷이면 CommonMark 상 «코드 블록» 이라 정의가 아니다.
 #      실측(2026-09-02): 네 저장소 전체 검사에서 `R1` 만 26→22 · 84→81 로 «줄기만» 한다.
 #
-#   🔴 «자기 절» 앵커(`HEADING_NUM`)는 함께 넓히지 «않았다» — 빠뜨린 것이 아니다.
-#      소비자가 셋인데 `D22` 만 «늘어나는» 쪽이고(닻이 더 보이면 더 운다),
-#      넓혀도 네 저장소 변화가 0이었다. 실물이 나오면 그때 연다.
+#   🔴 «자기 절» 앵커(`HEADING_NUM`)는 405차에 미뤘다가 Q-193 에서 함께 넓혔다.
+#      미룬 근거는 `D22` 가 «늘어나는» 쪽이라는 것이었는데, 전량 확장 사본으로
+#      네 저장소를 재니 `D22` 는 0이었다 — 근거가 측정으로 풀렸다.
 DEFINED_IN_CELL = re.compile(r"^ {0,3}\|\s*\*{0,2}`?([A-Za-z]+[\-.]?\d[\w.\-]*)`?\*{0,2}\s*\|")
 DEFINED_IN_HEAD = re.compile(r"^ {0,3}#{1,6}\s+.*?\b([A-Za-z]+[\-.]?\d[\w.\-]*)\b")
 
@@ -3864,7 +3882,7 @@ def metrics_of(doc: Doc) -> dict:
     over = [i for i, l in live if display_width(strip_tags(l)) > TERM_WIDTH]
     cols = 0
     for _, l in live:
-        s = strip_quote(l)
+        s = flat(strip_quote(l))
         if s.startswith("|"):
             cols = max(cols, count_cells(s) - 1)
     return {

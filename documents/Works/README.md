@@ -333,6 +333,7 @@ tag: t489237488650
 | `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
 | `id_width_to_project` | [ID 자릿수를 프로젝트에 넘긴다](id_width_to_project/walkthrough.md)<!--r233464868342--> | 2026-08-09 |
 | `indented_definition_anchor` | [들여쓴 정의처를 예외로 받는다](indented_definition_anchor/walkthrough.md)<!--r737382640130--> | 2026-09-02 |
+| `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
 | `mapping_table_parse` | [이행표를 기계가 읽는다](mapping_table_parse/walkthrough.md)<!--r610697760920--> | 2026-08-17 |
 | `markdownlint_table_style` | [markdownlint 표 스타일 고정](markdownlint_table_style/walkthrough.md)<!--r325958388662--> | 2026-08-10 |

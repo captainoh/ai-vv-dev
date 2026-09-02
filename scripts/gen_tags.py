@@ -398,6 +398,25 @@ def make_aliases(anchors: list[dict], dead: list) -> None:
         a["alias"] = f"{doc} §{m.group(1)}" if m else doc
 
 
+# 🔴 번호가 «두 자리» 에 살면 그 번호는 사전에 담지 «않는다» (2026-09-02 · Q-192).
+#    닻 승계 중에는 예정 줄과 항목 파일이 «잠깐» 같은 번호를 갖는다. 그때 사전을
+#    「마지막이 이긴다」로 만들면 파일 정렬상 예정 줄이 이겨, 색인 행의 별명과 경로가
+#    그쪽으로 끌려간다 — 실측에서 «링크가 부서졌다»(닫는 괄호와 여는 주석이 사라졌다).
+#    두 갱신이 같은 자리를 고쳐 인덱스가 겹친 자국이다.
+#    🔴 어느 닻이 옳은지는 «맥락» 이라 기계가 못 고른다(SR-28) — 그래서 «안 고친다».
+#    판정은 `검사 D15` 가 이미 낸다(「닻이 2곳에 있다」). 겹침이 풀리면 다음 실행에 붙는다.
+def ambiguous_nums(anchors: list[dict]) -> set[str]:
+    """두 자리 이상에 사는 번호. 이 번호의 참조는 «건드리지 않는다».
+
+    🔴 이름에 `nums` 를 붙인 것은 `check_docs.check_ambiguous` 와 낱말이 겹치기
+       때문이다 — 저쪽은 «모호 폭 문자»(W2) 이고 이쪽은 «모호한 번호» 다.
+    """
+    seen: dict[str, int] = {}
+    for a in anchors:
+        seen[a["num"]] = seen.get(a["num"], 0) + 1
+    return {n for n, k in seen.items() if k > 1}
+
+
 def alias_index(anchors: list[dict]) -> dict:
     """번호 → 별명. **절 닻만** 담는다 — 순수 참조가 이것으로 맞춰진다.
 
@@ -406,7 +425,9 @@ def alias_index(anchors: list[dict]) -> dict:
        담으면 `_realias` 가 파일 참조의 표시 글자를 전부 파일명으로 덮는다 —
        `경위`·`계획서` 같은 «관계어» 가 통째로 사라진다(2026-08-23 실사고).
     """
-    return {a["num"]: a["alias"] for a in anchors if not a.get("is_file")}
+    bad = ambiguous_nums(anchors)
+    return {a["num"]: a["alias"] for a in anchors
+            if not a.get("is_file") and a["num"] not in bad}
 
 
 def _realias(line: str, by_alias: dict, skip: list) -> list:
@@ -457,7 +478,8 @@ def file_index(anchors: list[dict]) -> dict:
        사람이 절 참조에 경로를 붙일 수 있고, 그 경로도 기계가 유지한다(사용자 결정 2026-08-22).
        종전에는 파일 닻만 담아, 절 닻에 붙은 경로가 «죽은 파일 열쇠» 로 오보됐다.
     """
-    return {a["num"]: a["file"] for a in anchors}
+    bad = ambiguous_nums(anchors)
+    return {a["num"]: a["file"] for a in anchors if a["num"] not in bad}
 
 
 def attach_index(anchors: list[dict]) -> dict:
@@ -467,7 +489,9 @@ def attach_index(anchors: list[dict]) -> dict:
        (체계 §4.3.1 · ADR-DS-0021). `Tag.md` 를 읽지 않는다.
        사전은 생성물이라 읽으면 순환이 되고, 사전이 없는 첫 생성이 성립하지 않는다.
     """
-    return {a["num"]: a["file"] for a in anchors if a.get("is_file")}
+    bad = ambiguous_nums(anchors)
+    return {a["num"]: a["file"] for a in anchors
+            if a.get("is_file") and a["num"] not in bad}
 
 
 def _at(want: str, here: str, prefix: str) -> str:
@@ -1060,6 +1084,11 @@ def run_root(root: Path, a) -> int:
     if a.sync_refs or a.check or a.suggest:
         by_file = file_index(anchors)
         by_attach = attach_index(anchors)
+        # 🔴 «안 고친 것» 을 말한다 — 조용히 건너뛰면 사람이 낡았다고 오해한다.
+        _dup = ambiguous_nums(anchors)
+        if _dup:
+            print(f"[gen_tags] 알림: 닻이 겹친 번호 {len(_dup)}개는 «건드리지 않았다» — "
+                  "자리는 검사 D15 가 짚는다", file=sys.stderr)
         cands: list = []
         moved, dead = sync_refs(root, by_sec, by_num,
                                 dry=a.check or a.suggest,
@@ -1080,6 +1109,13 @@ def run_root(root: Path, a) -> int:
         #    «사전 파악이 그 자리를 몰랐다» 는 뜻이다(`SDD` §7.8). 조용하면 구멍이 안 보인다.
         nested = [x for x in dead if x.startswith("중첩:")]
         dead = [x for x in dead if x not in soft and x not in nested]
+        # 🔴 «모호해서 안 고친 것» 은 죽은 열쇠가 아니다 (2026-09-02 · Q-192).
+        #    닻이 둘이라 사전에서 뺐을 뿐이고, 그 자리는 `검사 D15` 가 짚는다.
+        #    죽었다고 적으면 «사라진 절» 을 찾게 되어 엉뚱한 데를 뒤진다.
+        held = [x for x in dead if any(n in x for n in _dup)]
+        dead = [x for x in dead if x not in held]
+        for item in held:
+            print(f"[gen_tags] 닻이 겹쳐 그대로 두었다: {item}", file=sys.stderr)
         for item in soft:
             print(f"[gen_tags] 알림: {item}", file=sys.stderr)
         for item in nested:

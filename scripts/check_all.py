@@ -87,6 +87,13 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    10 과 같은 근거다. `Works/README.md` 씨앗이 없는 저장소는 조용히 건너뛴다.
     ("11) Works 색인", "gen_works_index.py", ["--check", "--root"]),
     ("12) 사슬 집계", "gen_traceability.py", ["--check", "--root"]),
+    # 🔴 14 는 «배포 조각» 을 본다 — profiles/ 는 documents/ 밖이라 3 이 못 본다.
+    #    실측(2026-09-02 · ADR-0034): 축이 닫힌 동안 W9 가 11 → 16 으로 늘었다.
+    #    아무도 고치지 않았는데 늘었다 — 알려 주는 것이 없었기 때문이다.
+    # 🔴 «번호가 실행 순서와 어긋난다» — 13 은 회귀 시험이 갖고 있고 밀 수 없다.
+    #    박제 ADR-0026 §과 Guide 변경이력이 이미 「13단계」로 인용한다(WP-21).
+    #    그래서 10·11 과 같은 근거로 «뒤에» 붙이되, 실행은 무거운 13 앞에 둔다.
+    ("14) 배포 조각 축", "check_docs.py", ["--docs", "profiles", "--root"]),
 )
 
 # 🔴 이 단계는 «저장소» 가 아니라 «작업공간» 을 root 로 받는다 (2026-08-14).
@@ -141,6 +148,8 @@ TEST_DIRS = {
 SKIP_IF_MISSING = {
     "4) 생성물 대조": "documents/documentation_system/CHANGELOG.md",
     "6) skills 축": "skills",
+    # 배포 조각을 가진 저장소가 아직 여기뿐이다 — 없으면 조용히 건너뛴다(ADR-0034).
+    "14) 배포 조각 축": "profiles",
     # 씨앗이 «없으면» 그 저장소는 이 색인을 안 쓴다(체계 §3.8.9).
     "11) Works 색인": "documents/Works/README.md",
     "12) 사슬 집계": "documents/Traceability.md",

@@ -1,3 +1,9 @@
+---
+type: reference
+updated: 2026-09-02
+status: reviewed
+---
+
 # profiles/ — 작업방식 프로필 (cross-harness agent profile)
 
 이 디렉토리는 **배포되지 않는다.**
@@ -77,3 +83,22 @@ CLI 고유 사항은 템플릿이 아니라 각 파일의 **마커 밖 부록**�
 | **요구** — 무엇을 만족해야 하나 · 무엇은 안 하나 | `documents/SyRS/SyRS.md` (SR-08[SR-08]<!--r780487409877-->·09·13~16 · §3) |
 | **절차** — 어떻게 실행하나 | `documents/Guide/install.md` |
 | **경위** — 왜 그렇게 정했나 · 무엇이 틀렸었나 | `documents/Works/workspace_profile_portability/` |
+
+---
+
+## 변경이력
+
+- **2026-09-02** — frontmatter 를 넣었다(`검사 F1`). 이 폴더에 검사 축이 열리면서 규격 대상이 됐다 — 경위는 [profile_shape_exemption](../documents/Works/profile_shape_exemption/walkthrough.md)<!--r551316516259--> 가 갖는다.
+
+- **그 앞** — `git log -- profiles/README.md` 가 갖는다.
+
+---
+
+## 📖 용어 요약표 (작업 원칙 [WP-17]<!--r615032407641-->)
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| 프로필(profile) | 장치를 바꿔도 같은 작업방식이 되게 하는 설정 묶음 |
+| 부트스트랩 | 파일을 두는 것만으로는 적용되지 않는 것을 **실제로 적용하는** 절차 |
+| 마커 구간(merge-block) | 남의 파일 안에서 이 repo 가 관리하는 범위. 그 밖은 손대지 않는다 |
+| 배포 조각 | 다른 파일의 마커 구간에 그대로 끼워지는 본문. frontmatter 를 가질 수 없다 |

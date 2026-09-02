@@ -147,11 +147,14 @@ def main() -> int:
                              if (docs_dir / "Project_Task.md").is_file() else []),
            "test_check_docs.TestProjectTaskFolder")
 
-    # (18) SKILL.md 면제를 지워 본다 — 오탐 63건이 되돌아온다(2026-08-08 · Phase 58)
+    # (18) CLI 규격 면제를 지워 본다 — 오탐 63건이 되돌아온다(2026-08-08 · Phase 58)
     #      🔴 이 뮤테이션은 «시끄러운» 방향이라 눈에 띈다. 그래도 시험을 두는 이유는
     #         오탐이 45% 를 넘으면 검사기 자체를 «안 돌리게» 되기 때문이다.
-    mutate("SKILL.md frontmatter 면제 해제", "SKILL_FILE", "__no_such_file__.md",
-           "test_check_docs.TestSkillFileExempt")
+    #      🔴 대상이 상수에서 «판정 함수» 로 옮겨졌다(2026-09-02 · Q-81) — 종전에는
+    #         `SKILL_FILE` 을 없는 이름으로 바꿨는데, 모양 면제에서는 이름이 판정에
+    #         안 쓰여 그 뮤테이션이 «아무것도 안 바꾸는» 것이 된다.
+    mutate("CLI 규격 frontmatter 면제 해제", "_is_cli_spec", lambda doc: False,
+           "test_check_docs.TestCliSpecExempt")
 
     print()
     holes = [n for n, f in rows if not f]

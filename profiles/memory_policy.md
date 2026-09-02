@@ -1,3 +1,9 @@
+---
+type: reference
+updated: 2026-08-19
+status: reviewed
+---
+
 # 자동 메모리 운영 규칙 (memory policy)
 
 > [!NOTE]
@@ -92,6 +98,14 @@ metadata:
 - **메모리 파일은 옮기지 않는다.** 이 장치의 프로젝트 맥락이라 다른 장치에서는 거짓이 된다.
 - 새 장치의 메모리 디렉토리는 **비어 있는 상태에서 시작**하는 것이 정상이다.
 - 옮기는 것은 이 문서, 즉 **규칙**뿐이다.
+
+---
+
+## 변경이력
+
+- **2026-09-02** — frontmatter 를 넣었다(`검사 F1`). 이 폴더에 검사 축이 열리면서 규격 대상이 됐다 — 경위는 [profile_shape_exemption](../documents/Works/profile_shape_exemption/walkthrough.md)<!--r551316516259--> 가 갖는다.
+
+- **2026-08-19** — 이전 갱신. 그 앞 이력은 `git log` 가 갖는다.
 
 ---
 

@@ -78,9 +78,29 @@ REQUIRED_FM = ("type", "updated", "status")
 #   type·updated·status 를 요구하면
 #   🔴 «CLI 가 못 읽는 것» 을 강요하게 된다 — 규격이 둘인 것이지 위반이 아니다.
 #   실측: --docs skills 에서 F1 33 + F3 30 = 오탐 63건(전체의 45%).
-#   🔴 면제는 «파일 이름» 이다 — 폴더로 넓히면 `references/` 아래가 통째로 침묵한다.
-#      2026-08-14 에 넓히려다 그 시험(`test_sibling_md_is_not_exempt`)에 걸려 되돌렸다.
-SKILL_FILE = "SKILL.md"
+#
+#   🔴 판정을 «이름» 에서 «모양» 으로 옮겼다 (2026-09-02 · Q-81).
+#      이름으로 걸면 같은 규격을 쓰는 다른 산출물이 못 들어온다 —
+#      `profiles/claude/output-styles/*.md` 가 그 자리이고, 그 탓에 그 폴더는
+#      검사 축을 열 수 없어 서식이 흘렀다(W9 11 → 16 · 2026-08-21 → 09-02).
+#      🔴 폴더로 넓히는 것은 «여전히» 금지다 — `references/` 아래가 통째로 침묵한다.
+#         2026-08-14 에 넓히려다 그 시험(`test_sibling_md_is_not_exempt`)에 걸려 되돌렸다.
+#         모양은 그 시험을 통과한다 — 옆 파일은 CLI 규격을 쓰지 않기 때문이다.
+CLI_SPEC_KEYS = ("name", "description")
+DOCS_HOME = "documents"          # 문서 규격이 «서는» 축 — 그 안에서는 모양 면제를 걸지 않는다
+
+
+def _is_cli_spec(doc: "Doc") -> bool:
+    """AI CLI 로더가 읽는 frontmatter 인가 — `name`·`description` 이 있고 `type` 이 없다.
+
+    🔴 `documents/` 안에서는 «언제나 False» 다. 면제에 폴더 구분이 없으면
+       문서가 `type` 을 빼고 `name`·`description` 을 쓰는 것만으로 F1·F3·F4 가
+       통째로 조용해진다 — 검사가 지키려던 바로 그 자리다.
+    """
+    if doc.rel.split("/", 1)[0] == DOCS_HOME:
+        return False
+    fm = doc.frontmatter
+    return "type" not in fm and all(k in fm for k in CLI_SPEC_KEYS)
 
 # ── 체계 §4.2 frontmatter 필드 전체 목록 (F3) ──────────────────
 #   F2 는 status 의 '값'만 본다. 키를 안 보면 규격 밖 필드가 조용히 늘어난다.
@@ -800,10 +820,11 @@ def _status_of(fm: dict) -> frozenset[str]:
 def check_frontmatter(doc: Doc) -> list[Finding]:
     """F1 누락 · F2 status 규격 · W3 골격 문서 (명세 3·5·6).
 
-    🔴 `SKILL.md` 는 통째로 면제다 (2026-08-08 · Phase 58) — 그 파일의 frontmatter 는
+    🔴 CLI 규격 파일은 통째로 면제다 (2026-08-08 · Phase 58) — 그 frontmatter 는
        CLI 로더의 것이라 이 절의 규격이 «적용 대상이 아니다».
+       판정은 이름이 아니라 «모양» 이다(`_is_cli_spec` · 2026-09-02 · Q-81).
     """
-    if doc.path.name == SKILL_FILE:
+    if _is_cli_spec(doc):
         return []
     out: list[Finding] = []
     if not doc.frontmatter:

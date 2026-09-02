@@ -484,6 +484,18 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ---
 
+### 7.6 같은 형태를 `profiles/` 에도 적용했다 (2026-09-02)
+
+**§7 의 판단은 그대로 선다** — 바뀐 것은 «그 형태를 쓰는 자리» 가 하나 늘었다는 것뿐이다.
+
+`check_all` **14단계**(`--docs profiles`) · 기준선 3건 · `SKIP_IF_MISSING` 에 `profiles`.
+§7.4 가 정한 «열쇠는 단계 이름» 규율을 그대로 따랐다.
+
+**§7.1 이 잰 것과 같은 일이 그 폴더에서도 났다** — 축이 닫힌 동안
+`W9` 가 **11 → 16** 으로 늘었다(2026-08-21 → 09-02). 판정은 [ADR-0034](../../../Decisions/0034_open_profiles_doc_axis.md)<!--r960093587746--> 다.
+
+---
+
 ## 8. 검사 `D5` — 완료 등재가 «경위»를 가리키지 않는다 [계획서 §8 D5]<!--t587517201938-->
 
 ### 8.1 계기 — 절차를 안 밟은 것이 등재에만 흔적을 남겼다
@@ -608,6 +620,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-02** — **§7.6 을 더했다** — 같은 형태를 `profiles/` 에 적용했다(`check_all` 14단계 · [ADR-0034](../../../Decisions/0034_open_profiles_doc_axis.md)<!--r960093587746-->).
+  §7 의 판단은 고치지 않았다 — 낡은 것이 아니라 **쓰는 자리가 하나 늘었다.**
+  경위: [`profile_shape_exemption`](../../../Works/profile_shape_exemption/walkthrough.md)<!--r551316516259-->
 
 - **2026-09-02 (3차)** — **`--print-config` 에 «저장소 사실» 셋을 이었다**(Phase 188 · 413차).
   `src_dirs`·`ref_marks`·`section_marks` 가 실효 설정인데 화면에 없어

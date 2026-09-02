@@ -396,6 +396,7 @@ python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check  
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
 python <ai_agent_skills>/scripts/gen_works_index.py --root <루트> --check            # 11) Works 색인
 python <ai_agent_skills>/scripts/gen_traceability.py --root <루트> --check           # 12) 사슬 집계
+python <ai_agent_skills>/scripts/check_docs.py --docs profiles --root <루트>             # 14) 배포 조각 축
 python -m pytest tests -q                                                        # 13) 회귀 시험 — 코드를 고쳤을 때만
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```
@@ -429,6 +430,7 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 7 | **작업공간 축** | `session_handoff/` — **저장소 밖**이다 | 재개 문서가 규격 밖으로 흘러도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |
 | 9 | **module 발췌** | 완료 항목이 그 module 로 **옮겨졌나**([체계 §3.14.2]<!--r183608548257-->) | 그 저장소 단독에서 **진척이 조용히 빈다** |
+| **14** | **배포 조각 축** | `profiles/` — `documents/` 밖이라 3 이 못 본다 | 서식이 흘러도 아무도 모른다 |
 | **13** | **회귀 시험** | 검사기·hook 을 고쳤을 때 **시험이 아직 도나** | **깨진 시험이 「원래 그런 것」이 된다** |
 | 11 | **`Works/` 색인** | issue 색인이 **walkthrough 와 맞나**([Works색인]<!--r837563644203-->) | 새 issue 가 색인에 안 실린다 |
 

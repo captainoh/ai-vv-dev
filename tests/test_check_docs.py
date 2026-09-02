@@ -968,12 +968,15 @@ class TestWarningBaseline(unittest.TestCase):
             self.assertEqual(C.load_baseline(r.root, "documents"), {"W9": 2, "W2": 7})
 
 
-class TestSkillFileExempt(unittest.TestCase):
-    """`SKILL.md` 는 CLI 규격 frontmatter 를 쓴다 (2026-08-08 · Phase 58).
+class TestCliSpecExempt(unittest.TestCase):
+    """CLI 규격 frontmatter 를 쓰는 파일은 면제다 (2026-08-08 · Phase 58).
 
     🔴 규격이 «둘» 인 것이지 위반이 아니다 — `name`·`description` 은
        AI CLI 로더가 읽는다. 실측에서 오탐 63건(전체의 45%)이었고,
        그 탓에 `--docs skills` 손잡이가 있어도 **쓸 수 없는 상태**였다.
+
+    🔴 판정이 «이름» 에서 «모양» 으로 바뀌었다 (2026-09-02 · Q-81) —
+       같은 규격을 쓰는 `profiles/` 의 출력 스타일 파일이 이름으로는 못 들어왔다.
     """
 
     # 🔴 `version:` 은 2026-08-29 에 회수됐다(`ADR-0024`) — 그래도 «고정물에는 남긴다».
@@ -995,11 +998,30 @@ class TestSkillFileExempt(unittest.TestCase):
         self.assertNotIn("F3", found)
 
     def test_sibling_md_is_not_exempt(self):
-        """🔴 면제는 «파일 이름» 이지 «폴더» 가 아니다.
+        """🔴 면제는 «모양» 이지 «폴더» 가 아니다.
 
         폴더로 면제하면 `references/` 아래 문서까지 통째로 빠져 **침묵**이 된다.
+        같은 폴더라도 CLI 규격을 «안 쓰면» 그대로 검사한다.
         """
-        self.assertIn("F1", self._run("skills/doc-work/notes.md", self.CLI_FM))
+        self.assertIn("F1", self._run("skills/doc-work/notes.md", "# 메모\n"))
+        self.assertIn("F1", self._run("skills/doc-work/ref.md",
+                                      "---\ntype: reference\n---\n\n# 참고\n"))
+
+    def test_shape_exempts_beyond_skill_md(self):
+        """🔴 Q-81 의 본체 — 이름이 `SKILL.md` 가 아니어도 모양이면 면제다."""
+        found = self._run("profiles/claude/output-styles/readable.md", self.CLI_FM)
+        self.assertNotIn("F1", found)
+        self.assertNotIn("F3", found)
+
+    def test_documents_is_never_exempt(self):
+        """🔴 `documents/` 안에서는 모양이 맞아도 면제하지 «않는다».
+
+        면제에 폴더 구분이 없으면 문서가 `type` 을 빼는 것만으로 조용해진다 —
+        검사가 지키려던 바로 그 자리다.
+        """
+        found = self._run("documents/Analysis/x.md", self.CLI_FM)
+        self.assertIn("F1", found)
+        self.assertIn("F3", found)
 
     def test_body_checks_still_run(self):
         """면제는 frontmatter 검사에만 걸린다 — 표·링크는 그대로 본다."""

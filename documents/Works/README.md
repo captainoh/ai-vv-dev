@@ -365,6 +365,7 @@ tag: t489237488650
 | `project_task_changelog_split` | [`Project_Task` 변경이력 분리](project_task_changelog_split/walkthrough.md)<!--r612103750557--> | 2026-08-08 |
 | `project_task_queue_hygiene` | [`Project_Task` §2 예정 표 정리](project_task_queue_hygiene/walkthrough.md)<!--r474081073646--> | 2026-08-09 |
 | `project_task_split` | [`Project_Task.md` cap 초과 분할](project_task_split/walkthrough.md)<!--r775007572991--> | 2026-08-08 |
+| `quality_req_upstream` | [품질 절에 갇힌 요구 셋에 상위를 잇는다](quality_req_upstream/walkthrough.md)<!--r454983437130--> | 2026-09-02 |
 | `question_check_overlap` | [사람 물음과 기계 검사가 겹치나](question_check_overlap/walkthrough.md)<!--r685740255341--> | 2026-08-26 |
 | `queue_block_cell_form` | [차단 요소 칸의 값을 셋으로 정했다](queue_block_cell_form/walkthrough.md)<!--r394964442348--> | 2026-08-25 |
 | `queue_plain_ref` | [평문 「예정 N」 참조를 닫는다](queue_plain_ref/walkthrough.md)<!--r889325300038--> | 2026-08-26 |

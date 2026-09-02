@@ -67,7 +67,7 @@
     "skills/doc-migrate/SKILL.md": "1f0340fa98c230257b066f12a56c36d9d90134dd45c7b301d802058680701439",
     "skills/doc-seed/SKILL.md": "41d05e313c21adf701d38a03eee3ee3a9aa368f56c91b84903b022ac4297520a",
     "skills/doc-ocd/SKILL.md": "eaee12a8dd350496c581bfbfa5739a0166617bf9dd561b63656edd4274573c18",
-    "skills/doc-syrs/SKILL.md": "a77bb49070b4c9f4a13c3289f8b439f7a7ee1cee85d9dfe4f8ed4fec71b2832a",
+    "skills/doc-syrs/SKILL.md": "e7cbc39f6f453b49a0c69eee091aacf03b0a3887d299752d0227ffdeb8b0e999",
     "skills/doc-sdd/SKILL.md": "d1b01b633a3ac6822042bf0eb37e09a9b8d9640a857fb6b3af586c1260ebaf6a"
   },
   "documents/Implementation/Skills/pandoc_slide/feature_plan.md": {
@@ -143,7 +143,7 @@
     "documents/SDD/skill_layer_design.md": "ec659572eeebeb2d36b2a4ab58a337990b0cf02d206fa2d44bb03126ecc62a8c",
     "documents/SDD/documentation_system_design.md": "ed58e4812cdccb97471ff724f369dd1e1374dd6f6ff41cd1d7f866be47696373",
     "documents/SDD/tag_tool_design.md": "4700946600e501a9b0a562e6079702fd136e01a2b52bfac802c13bd05062d078",
-    "documents/SyRS/SyRS.md": "032dbbcebfc608b11fbda2e24c8ef70ad6058e6113b13b0d63047deaeb8743aa"
+    "documents/SyRS/SyRS.md": "131eb5b4a52027cc54d466d001e96f5829bb09c28ff12a76b07d2758e412ef74"
   },
   "documents/SDD/documentation_system_design.md": {
     "documents/documentation_system/README.md": "1af4208cbf361bf63e6472f1eb35dc92a437cd7ee7a0aee4c94eb6fb5eb446fc",
@@ -200,7 +200,7 @@
     "scripts/check_docs.py": "011393575482a8788ad800a54839b8a5f69600a7cfeb2f52ed0dbbdbca1d7485"
   },
   "documents/SDD/skill_layer_design.md": {
-    "skills/": "582c8ab6baa4347faccc72914c0f726d5ecb7d18f48e3a8b84a87f9bb38accc3",
+    "skills/": "fa422509b8ffb3152acd5ed6dab27a5452d2193ea6d41f6005b38edc1681463d",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "851fe8c32c50d7510df5394869c1812a401a5dd975e3d3049aabacde6acad472",
     "documents/Analysis/skill_layer_survey.md": "d1b3d60c2645a6cd0e0ebe4d1103887bfa4fe858b93e457121e69b15deb33675"

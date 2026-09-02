@@ -25,6 +25,7 @@ tag: t479231018917
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 410 | 2026-09-02 | [품질 절에 갇힌 요구 셋에 상위를 이었다](completed_391_420/entry_2026-09-02_quality_req_upstream.md)<!--r843204834877--> | — |
 | 409 | 2026-09-02 | [`modules:` 를 frontmatter 규격에 등재했다](completed_391_420/entry_2026-09-02_modules_field.md)<!--r133545348908--> | — |
 | 408 | 2026-09-02 | [두 `Task` 가 한 저장소에 있을 때의 운영 규칙 넷](completed_391_420/entry_2026-09-02_module_task_dual_ownership.md)<!--r687138147892--> | — |
 | 407 | 2026-09-02 | [닻이 겹친 번호는 생성기가 손대지 않는다](completed_391_420/entry_2026-09-02_duplicate_anchor_guard.md)<!--r185457645088--> | — |

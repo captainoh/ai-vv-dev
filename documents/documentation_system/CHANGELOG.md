@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-02 | `v8.167` | [`modules:` 를 frontmatter 규격에 등재한다](Changelog/change_log_2026-09-02_v8.167_modules_field.md)<!--r583959661622--> | 04_format.md §4.2<!--r703342184161--> — 표 한 행 |
 | 2026-09-02 | `v8.166` | [두 `Task` 가 한 저장소에 있을 때의 운영 규칙 넷](Changelog/change_log_2026-09-02_v8.166_module_task_dual_ownership.md)<!--r323713342443--> | 01_scope.md §1.3<!--r639647583761--> · 03b_non_chain.md §3.14.2<!--r183608548257--> |
 | 2026-09-02 | `v8.165` | [닻이 겹친 번호는 생성기가 손대지 않는다](Changelog/change_log_2026-09-02_v8.165_ambiguous_anchor_hold.md)<!--r666903902861--> | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 하나 신설 |
 | 2026-09-01 | `v8.164` | [「안 만들었다」 선언에 규격을 세웠다](Changelog/change_log_2026-09-01_v8.164_absence_declaration_spec.md)<!--r398705380268--> | 04_format.md §4.1.1<!--r561244327749--> — 소절 하나 신설 |

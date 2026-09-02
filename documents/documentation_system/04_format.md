@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-09-01
+updated: 2026-09-02
 status: reviewed
 tag: t667921356548
 ---
@@ -226,6 +226,7 @@ Part 2~. 본문
 | **`relates`** | **관련 있는 요구·문서** — 이행(`implements`)도 검증(`verifies`)도 아닐 때 | `[SR-01, SR-02]` · 주로 **ADR** 이 쓴다 |
 | **`session`** | **세션 handoff 의 매칭 키** — 어느 **프로젝트**의 것인가([체계 §1.4]<!--r531007037728-->) | `ai_agent_skills` · **`type: runbook` 전용** |
 | `generated_by` | **생성기가 쓰는 문서**임을 표시 | `scripts/update_metrics.py` |
+| **`modules`** | **발췌 대상 module** — 완료 항목이 어느 module 로 옮겨지나([체계 §3.14.2]<!--r183608548257-->) | `[backend]` · 걸치면 여럿 |
 
 > **`tag` 는 «기계가 심는» 유일한 필드다** (이 문서 v8.122). 사람이 값을 고르지 않고,
 > 한 번 심으면 **바꾸지 않는다** — 번호가 갈리면 그것을 가리키는 참조가 통째로 죽는다.

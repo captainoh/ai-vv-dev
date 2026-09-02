@@ -2572,3 +2572,34 @@ class TestLineEndings(unittest.TestCase):
         self.assertEqual(f.line, 1)
         self.assertIn(str(raw.count(bytes([13]))), f.message)
 
+
+
+class ModulesField(unittest.TestCase):
+    """`modules:` 가 규격 필드인가 — 체계 §4.2 (v8.167).
+
+    🔴 등재 전에는 **딜레마**였다 — 쓰면 `F3` 이 울고,
+       안 쓰면 `gen_module_task.py` 가 그 항목을 옮기지 못한다.
+       실측(2026-09-02): `triangle_game` 에서 11건이 그 상태로 쌓여 있었다.
+    """
+
+    REL = "documents/Project_Task/completed_000_early/entry_x.md"
+    FM = ("---\n"
+          "type: completed_entry\n"
+          "updated: 2026-09-02\n"
+          "status: reviewed\n"
+          "{field}: [backend]\n"
+          "---\n\n# 항목\n")
+
+    def _codes(self, field: str) -> list[str]:
+        with TempRepo() as r:
+            f = r.root / self.REL
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(self.FM.format(field=field), encoding="utf-8")
+            return codes(C.run_one(r.root, f))
+
+    def test_modules_is_accepted(self):
+        self.assertNotIn("F3", self._codes("modules"))
+
+    def test_unknown_field_still_caught(self):
+        """면제가 넓어지지 않았나 — 규격 밖 키는 그대로 잡힌다."""
+        self.assertIn("F3", self._codes("moduls"))

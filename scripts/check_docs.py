@@ -89,6 +89,9 @@ VALID_FIELDS = {
     "type", "updated", "status", "source", "id",
     "implements", "verifies", "verdict",
     "supersedes", "relates", "session", "generated_by",
+    # 🔴 «발췌 대상» — gen_module_task.py 가 읽는다 (체계 §4.2 · v8.167).
+    #    규격에 없던 동안 쓰면 F3 이 울고 안 쓰면 발췌가 안 서는 딜레마였다.
+    "modules",
     # 🔴 «파일 닻» — 기계가 심는 유일한 필드다 (체계 §4.3.1 · ADR-DS-0021).
     #    자리가 종류를 정한다: frontmatter 면 파일 닻, 본문이면 절 닻이다.
     "tag",

@@ -286,6 +286,7 @@ tag: t489237488650
 | `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |
 | `completed_split_checks` | [완료 구역 «분리 방식» 검사](completed_split_checks/walkthrough.md)<!--r418238854699--> | 2026-08-16 |
 | `concurrent_session_policy` | [한 저장공간에 두 세션을 열지 않는다](concurrent_session_policy/walkthrough.md)<!--r202392253499--> | 2026-08-27 |
+| `config_spec_alignment` | [설정 규정과 판별 기능을 맞춘다](config_spec_alignment/walkthrough.md)<!--r176318718429--> | 2026-09-02 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `declaration_kind_split` | [「받나」로 갈랐다](declaration_kind_split/walkthrough.md)<!--r950149107789--> | 2026-08-28 |

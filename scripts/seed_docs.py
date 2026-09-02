@@ -53,11 +53,27 @@ TYPES = {
     },
 }
 
-# ── 1층 — 유형과 무관하게 «생성기가 돌 최소한» ────────────────────────
-# 🔴 명세를 새로 만들지 않았다 — check_all.SKIP_IF_MISSING 을 뒤집은 것이다.
-#    «없으면 건너뛴다» 는 곧 «있으면 살아난다» 다.
+# ── 1층 — «생성기가 돌 최소한» ────────────────────────────────────────
+# 🔴 뒤 둘은 check_all.SKIP_IF_MISSING 을 뒤집은 것이다 — «없으면 건너뛴다» 는
+#    곧 «있으면 살아난다» 다. 🔴 앞 둘은 «그 목록에 없다» — 규칙이 요구하는 것이라
+#    근거가 다르다(체계 §1.1). 「전부 뒤집은 것」이라 적으면 근거가 하나로 뭉개진다.
 BASE = [("README.md", "moc"), ("Project_Task.md", "project_task"),
         ("Works/README.md", "works_index"), ("Traceability.md", "traceability")]
+
+# 🔴 «유형과 무관하게» 가 아니다 (2026-09-02 · 체계 §1.3 · v8.156).
+#    module형의 `Project_Task.md` 는 «조건부» 다 — 그 module 을 «단독으로 개발할 때» 만 둔다.
+#    흡수 상태의 정본은 top 이라, 심으면 같은 층이 두 벌이 되어 한쪽이 조용히 낡는다.
+#    🔴 그 판정은 사람 몫이다 — 「단독으로 개발하나」는 코드에 안 적혀 있다.
+CONDITIONAL = {"module": {"Project_Task.md"}}
+
+# 조건부라 «안 심고 말로만» 알리는 것 — 유형별로 다르다(체계 §1.3).
+HAND_PLACED = {
+    "module": (
+        "Project_Task.md   — 그 module 을 «단독으로» 개발할 때만 둔다 (체계 §1.3)",
+        "module_task.md    — 단독 저장소로도 «살» 때. 진입점은 «사람이» 쓴다 —"
+        " 생성물은 module_task/ 아래뿐이다 (체계 v8.166)",
+    ),
+}
 
 NEWLINE = chr(10)
 
@@ -146,7 +162,10 @@ def plan(root: Path, kind: str, tpl: dict[str, str]) -> tuple[list, list, list]:
     """심을 것을 고른다 — (파일, 폴더, 골격). 이미 있는 것은 빼므로 멱등이다."""
     docs = root / "documents"
     files, dirs, skels = [], [], []
+    skip = CONDITIONAL.get(kind, frozenset())
     for rel, t in BASE:
+        if rel in skip:
+            continue                    # 조건부 — HAND_PLACED 가 말로 알린다
         p = docs / rel
         if not p.exists() and t in tpl:
             files.append((p, t, dated(strip_examples(tpl[t])).rstrip("\n") + "\n"))
@@ -352,6 +371,14 @@ def main() -> int:
         print(f"  {'심는다' if not args.dry_run else '심을 것'}  {p.relative_to(root)}  ({t})")
     for d in dirs:
         print(f"  {'만든다' if not args.dry_run else '만들 것'}  {d.relative_to(root)}/")
+    hand = HAND_PLACED.get(args.type)
+    if hand:
+        # 🔴 «안 심었다» 는 것을 말로 알린다 — 침묵은 「해당 없음」과 구별되지 않는다(SR-68).
+        print()
+        print("  🔴 이 유형은 «조건부» 문서가 있다 — seed 가 심지 «않는다».")
+        for line in hand:
+            print("     · " + line)
+
     for p, t, _ in skels:
         print(f"  {'골격' if not args.dry_run else '골격 예정'}  {p.relative_to(root)}  ({t})")
 

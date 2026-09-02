@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-29
+updated: 2026-09-02
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15]
@@ -55,6 +55,11 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-09-02** — **module형의 `Project_Task.md` 를 조건부로 돌렸다**(Phase 5 · 411차).
+  `BASE` 가 유형과 무관하게 심어 `체계 §1.3`(v8.156)과 어긋났다 — 흡수 상태의 정본은 top 이다.
+  🔴 **근거 주석도 틀려 있었다** — 「`SKIP_IF_MISSING` 을 뒤집은 것」인데 겹치는 것은 **넷 중 둘**이다.
+  안 심는 것을 **말로 알린다** — 빼기만 하면 필요한 사람이 알 길이 없다.
 
 - **2026-08-29 (3차)** — **`--add-feature` 를 붙였다**([Phase 4](feature_task/phase_04.md)<!--r157686432770-->).
   🔴 심어 보니 **본보기 쪽 결함이 둘**이었다 — `templates.md` 의 `feature_plan` 예시에 필수 구역이 없었다.

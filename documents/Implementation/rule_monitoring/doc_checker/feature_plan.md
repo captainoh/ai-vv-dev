@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-30
+updated: 2026-09-02
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
@@ -608,6 +608,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-02 (2차)** — **`SDD` §5.5 에 게이트 둘 · §5.7 에 «빈칸» 을 적었다**(Phase 187 · 411차).
+  🔴 **어휘 축의 커버리지 장치를 만들려다 착수 중에 반증됐다** — §5.6 의 실측 **241** 은
+  **원시 적중**이고 그 덫의 대부분은 `검사 R1` 이 애초에 안 보는 **박제·표** 안에 있었다.
+  판정: [ADR-0030](../../../Decisions/0030_no_ref_marks_coverage_check.md)<!--r895753515565-->
 
 - **2026-08-30** — **[Phase 181](feature_task/phase_181.md)<!--r280310280576-->** — `검사 L2` 를 `phase` 계열까지 넓혔다. **Phase 179 가 적은 「겹친다」는 거짓이었다** — 그때 `검사 L2` 는 그 계열을 한 건도 보지 않았다(지적 0 · 미표기 104). `검사 D12` 에 열지 않는 결론은 그대로이며 근거만 **AND** 로 갈았다. 늘어난 지적 8건은 같은 작업에서 없앴다.
 

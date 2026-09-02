@@ -26,6 +26,7 @@ tag: t846729299149
 | 2 | [건너뛴 단계가 «왜» 를 말한다 (2026-08-29)](feature_task/phase_02.md)<!--r850150259503--> | 🟢 |
 | 3 | [`seed_docs.py` (2026-08-29)](feature_task/phase_03.md)<!--r853920255049--> | 🟢 |
 | 4 | [`--add-feature` (2026-08-29)](feature_task/phase_04.md)<!--r157686432770--> | 🟢 |
+| 5 | [module형의 `Project_Task` 를 조건부로 돌렸다 (2026-09-02)](feature_task/phase_05.md)<!--r285914043504--> | 🟢 |
 
 ## 변경이력
 

@@ -132,7 +132,7 @@ tag: t185390181258
 | DD-DS-14 | `190707131827` |  |  | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.11 건너뛴 검사는 «왜» 를 함께 낸다 — (DD-DS… | 1 |
 | DD-DS-15 | `120433489555` |  |  | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.12 사슬 골격은 «채울 시점» 과 함께 태어난다 — (… | 2 |
 | DD-DS-16 | `466318796714` |  |  | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.13 자족은 «세 자리» 가 함께 이룬다 — (DD-DS… | 8 |
-| DD-DS-17 | `538504341036` |  |  | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.14 걸침은 «양방향» 이고 기계는 아직 두지 않는다 —… | 8 |
+| DD-DS-17 | `538504341036` |  |  | [documentation_system_design.md](../SDD/documentation_system_design.md) | 3.14 걸침은 «양방향» 이고 기계 검사는 트리거가 찰 때… | 8 |
 | DD-RM-01 | `711883871262` |  | 수동 | [02_overview.md](../SDD/rule_monitoring/02_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 12 |
 | DD-RM-02 | `725022693428` |  | 수동 | [03a_hook_doc.md](../SDD/rule_monitoring/03a_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
 | DD-RM-03 | `198367223677` |  | 수동 | [03b_hook_answer.md](../SDD/rule_monitoring/03b_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 13 |
@@ -2079,7 +2079,7 @@ tag: t185390181258
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 79 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 136 |
+| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 137 |
 | 체계 §3.9 | `467818249513` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 체계 §4 | `492945728626` | 체계 | 자동 | [04_format.md](04_format.md) | 4. 공통 형식 | 30 |
 | 체계 §4.1 | `682374265893` | 체계 | 자동 | [04_format.md](04_format.md) | 4.1 문서 구조 | 68 |

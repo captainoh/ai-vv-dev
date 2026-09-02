@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-08-30
+updated: 2026-09-02
 status: reviewed
 tag: t150836452926
 ---
@@ -987,6 +987,25 @@ Project_Task(등록) → 진척서(종료) → Project_Task(갱신) → module_t
 > — [ADR-DS-0018](Decisions/ADR-DS-0018_extract_whole_entry_and_retire_d7.md)<!--r385920471663-->(이 문서 v8.100 에 뗐다)
 >
 > 경위: [`Works/completed_per_entry`](../Works/completed_per_entry/work_plan.md)<!--r229491535179-->
+
+##### 단독 세션의 한계 — 생성기가 «자기» 를 못 찾는다 (이 문서 v8.166)
+
+`gen_module_task.py` 는 **상위 저장소에서만 돈다.** `module_roots()` 가
+`<이름>/documents/module_task.md` 를 찾으므로, module 을 **단독으로 열면 0개**를 찾는다.
+
+| 어디서 돌리나 | 무엇이 되나 |
+|---|---|
+| 상위 저장소 | 🟢 발췌가 갱신된다 |
+| module 단독 | 🔴 **아무 일도 안 한다** — 자기를 module 로 못 찾는다 |
+
+그래서 `check_all` **9단계도 단독에서는 건너뛴다**(*"흡수된 하위 저장소가 없다"*).
+**발췌의 정합성은 «상위에서만» 검증된다.**
+
+**고쳐서 될 일이 아니다** — 발췌의 입력이 **상위의 항목 파일**이라
+단독 저장소에는 읽을 원본이 없다. 단독 세션에서 `module_task/` 를 손으로 고치면
+상위에서 다음 실행에 **덮인다**(overwrite).
+
+**module 이 자기 `Project_Task.md` 를 가질 때의 경계는 [체계 §1.3]<!--r639647583761--> 이 갖는다.**
 
 ### 3.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 (v8.10) [폴더문서]<!--t684398677296-->
 

@@ -1,6 +1,6 @@
 ---
 type: template
-updated: 2026-08-30
+updated: 2026-09-02
 status: reviewed
 tag: t822565670541
 source:
@@ -1152,7 +1152,8 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **성격** | top `Project_Task` 의 **발췌본** — 이 module 몫만 · **생성물이다** |
+| **성격** | top `Project_Task` 의 **발췌본** — 이 module 몫만 |
+| **누가 쓰나** | 🔴 **이 진입점은 사람이 쓴다** — 생성물은 `module_task/` 아래다(v8.166) |
 | **정본** | 상위 제품의 `documents/Project_Task.md` — **이 저장소에는 없다** |
 
 > **예정과 차수는 담지 않는다**(체계 §3.14.2) — 무엇을 할지는 top 이 갖고,

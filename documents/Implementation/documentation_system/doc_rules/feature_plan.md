@@ -7,19 +7,19 @@ implements: [DD-DS-01, DD-DS-02, DD-DS-03,
              DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12,
              DD-DS-16, DD-DS-17]
 source:
-  - documents/SDD/documentation_system_design.md
+  - documents/SDD/sub/SDD_documentation_system.md
 ---
 
 # 문서 체계 — 구현 계획
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 문서 작성규칙을 **규칙 문서로 만들어 유지**하고 다른 프로젝트에 적용한다 |
-| **상위** | [`SDD` 문서 체계 설계](../../../SDD/documentation_system_design.md)<!--r808011663892--> |
+| **상위** | [`SDD` 문서 체계 설계](../../../SDD/sub/SDD_documentation_system.md)<!--r808011663892--> |
 | **진척** | [feature_task.md](feature_task.md)<!--r208720507971--> |
 | **산출물** | [`documents/documentation_system/`](../../../documentation_system/README.md)<!--r788597774391--> — **제자리**(`SDD` §4) |
 
 > **설계 판단은 여기 두지 않는다** — 정본은
-> [`SDD` 문서 체계 설계](../../../SDD/documentation_system_design.md)<!--r808011663892--> 다.
+> [`SDD` 문서 체계 설계](../../../SDD/sub/SDD_documentation_system.md)<!--r808011663892--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 > **규칙 «본문» 은 더더욱 여기 없다** — `documents/documentation_system/` 이 갖는다.

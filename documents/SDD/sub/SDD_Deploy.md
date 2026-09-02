@@ -11,9 +11,9 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [`SDD_Top`](SDD_Top.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
-| **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
-| **하위** | **Unit `Deploy` — Feature 둘.** 목록은 [`Implementation/Deploy/`](../Implementation/Deploy/) 가 갖는다 |
+| **진입점** | [`SDD_Top`](../SDD_Top.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
+| **상위** | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **하위** | **Unit `Deploy` — Feature 둘.** 목록은 [`Implementation/Deploy/`](../../Implementation/Deploy/) 가 갖는다 |
 | **성격** | **갱신** — 배포 층이 살아 있는 동안 고쳐 나간다 |
 | **상태** | **구현됨** — `install/` 배포기 **3종**이 돌고 Feature 둘이 실재한다(2026-08-17 정정) |
 | **ID 접두** | **`TM`** — 이 설계의 항목은 `DD-TM-NN` 이다([체계 §4.2.5]<!--r619387331328-->) |
@@ -23,28 +23,28 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 > **「설계 골격 · 구현 착수 전 · 승인 대기」를 지웠다 (2026-08-17).**
 > 그 서술은 2026-06-13 의 사실이고 그 뒤 배포기·적용기가 모두 구현됐다 —
 > **문서가 「현재 상태」라 적은 것은 고친 뒤 지운다.**
-> 경위: [`deploy_chain`](../Works/deploy_chain/work_plan.md)<!--r813886507332-->
+> 경위: [`deploy_chain`](../../Works/deploy_chain/work_plan.md)<!--r813886507332-->
 
 ---
 
 ## 0.1 어느 절이 어느 요구를 이행하나
 
-> **이행 선언은 [이행선언](../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
+> **이행 선언은 [이행선언](../../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
 > **여기 표를 두지 않는다** 🔴 — 두면 같은 내용이 두 곳이 되어 한쪽만 고쳐진다
-> ([체계 §3.4.2](../documentation_system/03a_chain.md)<!--r399211200371-->).
+> ([체계 §3.4.2](../../documentation_system/03a_chain.md)<!--r399211200371-->).
 
 > **이 표는 전수를 표방한다** — 요구가 늘었는데 행이 없으면 *"대응이 있다"* 로 잘못 읽힌다.
 > **빈칸을 두지 않는다** — 절이 없으면 **「미충족」** 이라 적는다([체계 §4.9]<!--r333758366061--> 정신).
 >
 > **[SR-03]<!--r252337437180-->·`05`·`06`·`07` 은 본문에 ID 표기가 없었다** — 내용은 다루는데 요구 번호를 적지 않아
 > `검사 D13`(사슬 대조)이 어긋남으로 짚었다. 이 표가 그 자리를 메운다.
-> 경위: [`deploy_chain`](../Works/deploy_chain/work_plan.md)<!--r813886507332-->
+> 경위: [`deploy_chain`](../../Works/deploy_chain/work_plan.md)<!--r813886507332-->
 
 ---
 
 ## 0. 한눈에 보기 (요약)
 
-- **목표**: Claude Code · Antigravity · Codex 3개 AI CLI의 **본인 소유** Skill/Agent/Command/**Directives**(옛 `Memory` — [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->)를 단일 Git 저장소에서 버전관리하고 장치 간 동기화한다.
+- **목표**: Claude Code · Antigravity · Codex 3개 AI CLI의 **본인 소유** Skill/Agent/Command/**Directives**(옛 `Memory` — [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->)를 단일 Git 저장소에서 버전관리하고 장치 간 동기화한다.
 - **실행 경로가 둘이다**: **배포기**(`install.ps1` — 파일을 놓는다) · **적용기**(`bootstrap_profile.ps1` — 병합·치환·명령 실행). 놓기만 해선 반영되지 않는 자산(설정 patch·MCP 선언·작업 원칙)이 있어 나뉜다 → **§13**
 - **채택 구조**: **방식2(공통 디렉터리 / 단일 소스) + 타입형 manifest**. CLI별 복제(방식1)는 드리프트·멀티마스터 문제로 기각.
 - **배포**: 동일 포맷 자산은 **Junction**(즉시 반영, 관리자 권한 불필요), 단일파일 룰은 **merge-block**, 포맷이 다른 자산만 **transform 핸들러**(단방향·온디맨드·git 커밋).
@@ -66,9 +66,9 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 | 설정 | `settings.json`(JSON) | gemini settings | `config.toml`(TOML) |
 
 > **이 행을 «메모리» 라고 부르지 않는다** (2026-07-30 정정).
-> 이 세 파일은 **세션 시작에 자동 로드되는 지침**이지 «기억»이 아니다 — [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 개명한 근거가 그것이다.
+> 이 세 파일은 **세션 시작에 자동 로드되는 지침**이지 «기억»이 아니다 — [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 개명한 근거가 그것이다.
 > Claude 하네스가 스스로 쌓는 **자동 메모리**(`~/.claude/projects/<path>/memory/`)와 **다른 것**이다
-> → 두 뜻의 구별은 [`Reference/claude_memory_system.md`](../Reference/claude_memory_system.md)<!--r827585985672-->.
+> → 두 뜻의 구별은 [`Reference/claude_memory_system.md`](../../Reference/claude_memory_system.md)<!--r827585985672-->.
 > **배포 방식은 §12** 가 갖는다(같은 세 파일을 같은 이름으로 부른다).
 
 **핵심 실측 발견**
@@ -86,17 +86,17 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 
 | 무엇을 정했나 | 정본 |
 |---|---|
-| 단일 저장소 + junction 우선 + 타입형 manifest + Claude 플러그인 패키징 | [ADR-0003](../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> |
-| 외부 검토 7건 처리(백업 타임스탬프 · `generate_only` · DO-NOT-EDIT · `local.config.yaml` · `copy` fallback) | [ADR-0004](../Decisions/0004_external_review_response.md)<!--r230222463273--> |
-| Codex 에이전트 포맷 YAML → **TOML** 정정 | [ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
-| `~/.agents/skills` 단일 경로 통합 **기각** | [ADR-0006](../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> |
+| 단일 저장소 + junction 우선 + 타입형 manifest + Claude 플러그인 패키징 | [ADR-0003](../../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> |
+| 외부 검토 7건 처리(백업 타임스탬프 · `generate_only` · DO-NOT-EDIT · `local.config.yaml` · `copy` fallback) | [ADR-0004](../../Decisions/0004_external_review_response.md)<!--r230222463273--> |
+| Codex 에이전트 포맷 YAML → **TOML** 정정 | [ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
+| `~/.agents/skills` 단일 경로 통합 **기각** | [ADR-0006](../../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> |
 
 **결정이 아닌 것은 다른 정본을 갖는다**
 
 | 무엇 | 정본 |
 |---|---|
 | 글로벌 폴더 직접 편집 금지 — **불변식** | `ai_agent_skills/CLAUDE.md` §1 |
-| 설정 파일 동기화 제외 · 외부 플러그인 비포함 — **`boundary`** | [`SyRS §3`](../SyRS/SyRS.md)<!--r689615740742--> SR-20[SR-20]<!--r974458169538--> · SR-25[SR-25]<!--r850340688487--> |
+| 설정 파일 동기화 제외 · 외부 플러그인 비포함 — **`boundary`** | [`SyRS §3`](../../SyRS/SyRS.md)<!--r689615740742--> SR-20[SR-20]<!--r974458169538--> · SR-25[SR-25]<!--r850340688487--> |
 
 ---
 
@@ -254,18 +254,18 @@ rules:
 
 ## 5. Workflow — 절차는 `Guide/` 가 정본이다 (DD-TM-01) [DD-TM-01]<!--t504749541962-->
 
-**체계 v7.13 이후 절차의 정본은 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> 다.**
+**체계 v7.13 이후 절차의 정본은 [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> 다.**
 이 절에는 **설계 관점에서만 의미가 있는 것**을 남긴다 — 절차를 여기 다시 적으면 두 벌이 된다([체계 §4.3]<!--r578290112078-->).
 
 | 하고 싶은 것 | 정본 |
 |---|---|
-| 사전 준비 · 새 장치 부트스트랩 · 프로필 적용 · Claude 플러그인 등록 | [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> |
-| 일상 편집 → 동기화 · **재배포 트리거** · 신규 스킬/CLI · transform 빌드 | [Guide/workflow.md](../Guide/workflow.md)<!--r812776368279--> |
-| 설치 후 확인 · 문제 해결 | [Guide/verify.md](../Guide/verify.md)<!--r285635143294--> |
+| 사전 준비 · 새 장치 부트스트랩 · 프로필 적용 · Claude 플러그인 등록 | [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> |
+| 일상 편집 → 동기화 · **재배포 트리거** · 신규 스킬/CLI · transform 빌드 | [Guide/workflow.md](../../Guide/workflow.md)<!--r812776368279--> |
+| 설치 후 확인 · 문제 해결 | [Guide/verify.md](../../Guide/verify.md)<!--r285635143294--> |
 
 ### 5.1 필수 패키지의 근거 — 왜 그것이 필요한가
 
-설치 명령·확인 방법은 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> §1 이 갖는다.
+설치 명령·확인 방법은 [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> §1 이 갖는다.
 여기 남기는 것은 **각 패키지가 왜 필수인지의 근거**다(코드 추적용).
 
 | 패키지 | 근거(repo) |
@@ -277,7 +277,7 @@ rules:
 | *(mac/linux)* **bash + yq** | `install.sh`: `command -v yq` |
 | **Pandoc** · **python-pptx** *(선택)* | `pandoc-slide-optimizer/SKILL.md` · `optimize_slides.py` 의 graceful skip |
 
-> **CLI 자체의 설치는 범위 밖이다** → [SR-25 계열](../SyRS/SyRS.md)<!--r689615740742-->.
+> **CLI 자체의 설치는 범위 밖이다** → [SR-25 계열](../../SyRS/SyRS.md)<!--r689615740742-->.
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 배포만 한다.
 
 ### 5.2 `install.ps1` 의 내부 동작 — 설계 [적용기내부]<!--t433968925621-->
@@ -298,18 +298,18 @@ pwsh install/install.ps1
 | `-Prune` | source 에서 삭제·개명된 stale 배포물 제거(안전장치 적용) |
 
 > **최초 1회 `local.config.yaml` 생성**이 필요하다(`local.config.example.yaml` 복사).
-> 절차는 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> §2 가 갖는다.
+> 절차는 [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> §2 가 갖는다.
 
 ### 5.3 transform 은 단방향·온디맨드다 — 설계 원칙
 
 **원칙**: 주기 폴링 ✗ / 양방향 ✗ / **산출물 직접 편집 ✗** — 항상 SoT 에서 재생성한다.
 비결정적 생성을 **결정적 아티팩트로 고정**하려고 `git diff` 리뷰 후 커밋한다.
 
-절차는 [Guide/workflow.md](../Guide/workflow.md)<!--r812776368279--> §5.2 가 갖는다.
+절차는 [Guide/workflow.md](../../Guide/workflow.md)<!--r812776368279--> §5.2 가 갖는다.
 
 ### 5.4 신규 CLI 추가 — 설계상 고려사항
 
-절차는 [Guide/workflow.md](../Guide/workflow.md)<!--r812776368279--> §5.3 이 갖는다.
+절차는 [Guide/workflow.md](../../Guide/workflow.md)<!--r812776368279--> §5.3 이 갖는다.
 여기서는 **설계가 무엇을 허용하는가**만 적는다.
 
 | 새 CLI 가 | 설계상 필요한 것 |
@@ -337,7 +337,7 @@ pwsh install/install.ps1
 
 **그래서 절 참조가 여러 자리를 주면 안 된다** — 어느 것이 원본인지 고를 수 없어
 사본을 고치고 그 수정이 다음 배포에 사라진다.
-운용은 [`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0008` 이 갖는다.
+운용은 [`OCD`](../../OCD/OCD.md)<!--r268616193816--> `OC-0008` 이 갖는다.
 
 ## 6. 버전 관리 전략
 
@@ -372,7 +372,7 @@ pwsh install/install.ps1
 
 ## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다 [범위밖]<!--t957727272078-->
 
-`boundary` 진술은 **요구 문서**가 갖는다 → [`SyRS §3`](../SyRS/SyRS.md)<!--r689615740742--> **SR-20[SR-20]<!--r974458169538--> ~ SR-26[SR-26]<!--r363013313210--> · SR-29**[SR-29]<!--r499982228672-->.
+`boundary` 진술은 **요구 문서**가 갖는다 → [`SyRS §3`](../../SyRS/SyRS.md)<!--r689615740742--> **SR-20[SR-20]<!--r974458169538--> ~ SR-26[SR-26]<!--r363013313210--> · SR-29**[SR-29]<!--r499982228672-->.
 
 여기 다시 적지 않는다 — 2026-07-30 대조에서 이 절의 3항목이 **SR-20[SR-20]<!--r974458169538-->·22·25 와 전부 중복**임이 확인됐다.
 
@@ -381,10 +381,10 @@ pwsh install/install.ps1
 적용 5단계(§7)가 `claude mcp add` **하나만** 부르는 것이 그 결정의 실물이며,
 Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은
 「설정 파일 동기화」로 되돌아간다.
-어느 서버를 어느 CLI 에 넣는지는 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> §4.2 가 목록으로 갖는다.
+어느 서버를 어느 CLI 에 넣는지는 [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> §4.2 가 목록으로 갖는다.
 
 > [SR-27]<!--r239583953602-->·[SR-28]<!--r760533883870--> 이 여기 없는 것도 같은 이유다 — 그 둘은 **감시 층**의 `boundary` 라
-> [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> §0 표가 갖는다.
+> [SDD_rule_monitoring](SDD_rule_monitoring.md)<!--r141733652089--> §0 표가 갖는다.
 
 ---
 
@@ -394,19 +394,19 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | 각 CLI 의 파일 구조·포맷·버전 추적 (**현재값**) | [`Reference/claude_structure.md`](../Reference/claude_structure.md)<!--r423836016114--> · [`antigravity_structure.md`](../Reference/antigravity_structure.md)<!--r314771297109--> · [`codex_structure.md`](../Reference/codex_structure.md)<!--r543143367129--> |
-> | 파일럿 검증 결과 · 잔여 검증 완료 여부 | [`Integration_Test/results/2026-06-14.md`](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
+> | 각 CLI 의 파일 구조·포맷·버전 추적 (**현재값**) | [`Reference/claude_structure.md`](../../Reference/claude_structure.md)<!--r423836016114--> · [`antigravity_structure.md`](../../Reference/antigravity_structure.md)<!--r314771297109--> · [`codex_structure.md`](../../Reference/codex_structure.md)<!--r543143367129--> |
+> | 파일럿 검증 결과 · 잔여 검증 완료 여부 | [`Integration_Test/results/2026-06-14.md`](../../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
 > | 현재 배포 매트릭스 | 아래 **§12.5** |
 >
 > **옛 §10.1(실측 포맷 나열)은 삭제했다** — `Reference/` 가 같은 내용을 갖고 있고,
-> 그 절의 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 가 정정한 낡은 정보**였다.
+> 그 절의 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 가 정정한 낡은 정보**였다.
 
 ### 10.1 본 설계와의 호환성 판정
 
 | CLI | 네이티브 버전관리 | 본 설계와의 관계 |
 |---|---|---|
-| **Claude** | git ref + SHA 핀 + `plugin.json` semver | ✅ **정합** — repo 가 git 이므로 메타파일 2개로 네이티브 UX 를 얻는다([ADR-0003](../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 결정 4) |
-| **Antigravity** | 패키지 버전 ↔ `installed_version.json` 분리 추적 | ⚠️ **동등 표준 없음** — junction 미추적이라 `copy` 배포([ADR-0004](../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.7) |
+| **Claude** | git ref + SHA 핀 + `plugin.json` semver | ✅ **정합** — repo 가 git 이므로 메타파일 2개로 네이티브 UX 를 얻는다([ADR-0003](../../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 결정 4) |
+| **Antigravity** | 패키지 버전 ↔ `installed_version.json` 분리 추적 | ⚠️ **동등 표준 없음** — junction 미추적이라 `copy` 배포([ADR-0004](../../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.7) |
 | **Codex** | 스킬 폴더 존재로 인식 · 심링크 공식 지원 | ✅ **정합** — per-item junction. frontmatter 엄격 시 `skill_fm.strip` fallback |
 
 **공통 판정**: 세 CLI 모두 `SKILL.md` 표준을 공유하므로 **단일 원본 + CLI별 배포 방식**이 성립한다(SR-01[SR-01]<!--r510676956053-->·SR-02[SR-02]<!--r606710443839-->).
@@ -415,7 +415,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ## 11. 외부 검토 반영 — 설계에 남은 것
 
-**처리 결정은 [ADR-0004](../Decisions/0004_external_review_response.md)<!--r230222463273--> 가 정본이다.**
+**처리 결정은 [ADR-0004](../../Decisions/0004_external_review_response.md)<!--r230222463273--> 가 정본이다.**
 여기에는 그 결과로 **설계가 어떻게 바뀌었는지**만 적는다.
 
 ### 11.1 배포 모드 `copy`
@@ -432,7 +432,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 빌드(생성) → git diff 리뷰 → 사용자 커밋 → CI 가 "SoT 재생성 결과 vs 커밋된 산출물" diff 검사
 ```
 
-- 근거는 작업 원칙 [WP-3.11]<!--r251911173712-->(커밋은 사람이 한다)과 **결정성 고정**이다 → [ADR-0004](../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.4
+- 근거는 작업 원칙 [WP-3.11]<!--r251911173712-->(커밋은 사람이 한다)과 **결정성 고정**이다 → [ADR-0004](../../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.4
 
 ---
 
@@ -442,9 +442,9 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | Codex 에이전트 포맷 정정(YAML → TOML) | [ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
-> | `~/.agents/skills` 단일 경로 통합 **기각**과 그 검증 | [ADR-0006](../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> |
-> | 각 CLI 의 스캔 경로·frontmatter 규격 | [`codex_structure.md`](../Reference/codex_structure.md)<!--r543143367129--> |
+> | Codex 에이전트 포맷 정정(YAML → TOML) | [ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
+> | `~/.agents/skills` 단일 경로 통합 **기각**과 그 검증 | [ADR-0006](../../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> |
+> | 각 CLI 의 스캔 경로·frontmatter 규격 | [`codex_structure.md`](../../Reference/codex_structure.md)<!--r543143367129--> |
 
 | 자산 | Claude | Antigravity | Codex |
 |---|---|---|---|
@@ -455,7 +455,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 - **Antigravity 의 `agents` 가 «—» 인 이유**: 정적 에이전트 파일을 폐기하고 **런타임 동적 오케스트레이션**으로 갔다.
   우리 `agents/` 를 Antigravity 대상에서 제외한 설계가 정확하다.
-- **자산명 `directives`**: 옛 이름은 `memory` 였다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
+- **자산명 `directives`**: 옛 이름은 `memory` 였다 → [ADR-0002](../../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
 
 ---
 
@@ -466,9 +466,9 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | **왜** 배포가 아니라 적용인가 | [`profiles/README.md`](../../profiles/README.md) — 여기 옮겨 적지 않는다 |
-> | **무엇을** 만족해야 하나 | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> SR-08[SR-08]<!--r780487409877-->·09·13~16 |
-> | 실행 **절차·명령** | [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> |
+> | **왜** 배포가 아니라 적용인가 | [`profiles/README.md`](../../../profiles/README.md) — 여기 옮겨 적지 않는다 |
+> | **무엇을** 만족해야 하나 | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> SR-08[SR-08]<!--r780487409877-->·09·13~16 |
+> | 실행 **절차·명령** | [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> |
 >
 > 이 절이 갖는 것은 **구조**다 — 무엇이 무엇을 입력으로 받고, 어떤 제약이 설계에 박혀 있는가.
 
@@ -499,13 +499,13 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 | `claude/output-styles/*.md` | **4** | `~/.claude/output-styles/` | **전체 파일 교체**(마커 없음) · **이름만 가리키고 실물이 없으면 조용히 기본값으로 돌아간다** |
 | `mcp/servers.yaml` | **5** | `claude mcp add` **실행** | `enabled: false` 는 **건너뛴다** |
 | `memory_policy.md` | — | **없음** | **읽기 전용 규약** — 사람이 읽는다 |
-| `README.md` | — | **없음** | 「왜 적용인가」의 **정본**([`profiles/README.md`](../../profiles/README.md)) |
+| `README.md` | — | **없음** | 「왜 적용인가」의 **정본**([`profiles/README.md`](../../../profiles/README.md)) |
 
 > **4단계와 2단계는 짝이다 (2026-07-31).** 2단계가 `outputStyle` 에 **이름**을 쓰고
 > 4단계가 그 이름의 **실물**을 놓는다. 둘 중 하나만 돌면 **아무 오류 없이 기본 스타일로 돌아간다** —
 > SR-14[SR-14]<!--r561515173240--> 가 기록한 *"간접층은 실패를 조용히 통과시킨다"* 와 같은 구조라, `-Validate` 가 **실물 존재를 함께 확인**한다.
 
-> **각 파일이 «무엇을 담는가» 는 여기 적지 않는다** → [`profiles/README.md`](../../profiles/README.md) §구성.
+> **각 파일이 «무엇을 담는가» 는 여기 적지 않는다** → [`profiles/README.md`](../../../profiles/README.md) §구성.
 > **축이 다르다** — 그 문서는 **경로** 순으로 *"이 파일이 무엇인가"* 에 답하고,
 > 이 표는 **단계** 순으로 *"입력이 어디로 가나"* 에 답한다. 내용을 여기 옮기면 두 벌이 된다.
 
@@ -570,7 +570,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ### 13.7 배포본의 닻을 낮춘다 — [SR-61]<!--r805214130710--> (DD-TM-04) [DD-TM-04]<!--t633091377038-->
 
-**규칙은 [`documentation_system_design`](documentation_system_design.md)<!--r808011663892--> §3.9([DD-DS-12]<!--r790384449790-->)가 갖는다.**
+**규칙은 [`SDD_documentation_system`](SDD_documentation_system.md)<!--r808011663892--> §3.9([DD-DS-12]<!--r790384449790-->)가 갖는다.**
 여기는 *"그 규칙을 이 적용기가 **어떻게** 지키나"* 만 정한다.
 
 | 성질 | 값 |
@@ -610,7 +610,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 | **V8** | **음성 검증** — 이식하지 않기로 한 것이 넘어가지 않는가 | **미완**(2026-08-04 기준) — 새 장치가 필요하다 |
 | **V9** | 새 장치에서 규약이 실제로 로드되는가 | **미완**(2026-08-04 기준) — 새 장치가 필요하다 |
 
-세부는 [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md)<!--r720299963524--> 가 갖는다.
+세부는 [workspace_profile_portability](../../Works/workspace_profile_portability/walkthrough.md)<!--r720299963524--> 가 갖는다.
 
 ---
 
@@ -619,10 +619,10 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 - **2026-08-25** — **`§0.1` 제목에서 날짜를 걷었다.**
   걷기 전에 사실을 옮긴다 — **`§0.1` 이행표는 2026-08-17 신설**이다.
   근거는 `doc-sdd` §7 10번이며, 경위는
-  [`chain_timepoint_writing`](../Works/chain_timepoint_writing/work_plan.md)<!--r357795266395-->.
+  [`chain_timepoint_writing`](../../Works/chain_timepoint_writing/work_plan.md)<!--r357795266395-->.
 
 
-**[`typed_manifest/CHANGELOG.md`](typed_manifest/CHANGELOG.md)<!--r652601066923--> 로 옮겼다** — 2026-08-08 · 체계 v8.29 「분리만」.
+**[`typed_manifest/CHANGELOG.md`](SDD_Deploy/CHANGELOG.md)<!--r652601066923--> 로 옮겼다** — 2026-08-08 · 체계 v8.29 「분리만」.
 
 분리 전에는 이 문서 **맨 앞**에 `### 개정 이력` 이라는 이름으로 있었다. 체계 v7.20 이 정한 «끝» 을 어긴 채였고,
 규격 낱말(「변경이력」)을 쓰지 않아 `grep` 으로도 걸리지 않았다. 그 구역이 문서의 **36.6%** 였다.

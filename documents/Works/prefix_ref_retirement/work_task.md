@@ -9,7 +9,7 @@ tag: t835128761736
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `scripts/gen_tags.py` · [체계 §5.2.1]<!--r827212297369--> · `SDD/tag_tool_design.md` |
+| **변경 대상** | `scripts/gen_tags.py` · [체계 §5.2.1]<!--r827212297369--> · `SDD/sub/SDD_tag_tool.md` |
 | **계획** | [work_plan.md](work_plan.md)<!--r128164531133--> — 조율표는 그쪽이 갖는다 |
 
 ---

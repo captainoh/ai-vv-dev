@@ -9,7 +9,7 @@ tag: t655980368432
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [감시 설계](../../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.11 · `check_surface.py` 판정 |
+| **변경 대상** | [감시 설계](../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.11 · `check_surface.py` 판정 |
 | **대기열** | `Q-155` |
 | **진척** | [work_task.md](work_task.md)<!--r739617631527--> · 결과는 [walkthrough](walkthrough.md)<!--r665588908215--> |
 

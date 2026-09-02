@@ -4,7 +4,7 @@ updated: 2026-09-01
 status: closed
 tag: t535691575985
 source:
-  - documents/SDD/rule_monitoring/08_chain.md
+  - documents/SDD/sub/SDD_rule_monitoring/08_chain.md
 ---
 
 # 같은 제목의 표 둘을 가르고 절 순서를 바로잡는다 — 계획
@@ -13,7 +13,7 @@ source:
 |------|------|
 | **무엇** | `08_chain.md` 의 「침묵해야 하는 자리 — 셋」 **두 제목을 축이 드러나게** 가르고, 어긋난 **절 순서**를 바로잡는다 |
 | **왜** | 제목이 같아 **드리프트로 오해된다** — 실제로 2026-09-01 에 그렇게 읽혔다 |
-| **변경 대상** | [`SDD` §10.2·§10.4·§10.5](../../SDD/rule_monitoring/08_chain.md)<!--r786231764031--> |
+| **변경 대상** | [`SDD` §10.2·§10.4·§10.5](../../SDD/sub/SDD_rule_monitoring/08_chain.md)<!--r786231764031--> |
 | **진척** | [work_task.md](work_task.md)<!--r134321524797--> · 결과는 [walkthrough](walkthrough.md)<!--r678490220372--> |
 | **대기열** | `Project_Task` §2 의 `Q-179` — 이 작업으로 **닫는다** |
 

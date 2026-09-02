@@ -6,7 +6,7 @@ tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04,
              DD-TT-05, DD-TT-06, DD-TT-07]
 source:
-  - documents/SDD/tag_tool_design.md
+  - documents/SDD/sub/SDD_tag_tool.md
   - scripts/gen_tags.py
 ---
 
@@ -14,11 +14,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md)<!--r400381723350--> — `DD-TT-01`~`07` |
+| **상위** | [`SDD` Tag 도구 설계](../../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`07` |
 | **진척** | [feature_task.md](feature_task.md)<!--r767435030204--> |
 | **산출물** | [`scripts/gen_tags.py`](../../../../scripts/gen_tags.py) |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md)<!--r400381723350--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` Tag 도구 설계](../../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
@@ -142,7 +142,7 @@ source:
   앞 문서화는 조율형 [`tag_directive_layer`](../../../Works/tag_directive_layer/work_plan.md)<!--r205349603384--> 이 갖는다.
 
 - **2026-08-20** — Feature 를 열었다. `helpers` 에서 Phase **12건**을 옮겨 왔다.
-  **설계가 형제로 서면서**([`SDD` Tag 도구 설계](../../../SDD/tag_tool_design.md)<!--r400381723350-->) 짝 Unit 도 형제가 됐다 —
+  **설계가 형제로 서면서**([`SDD` Tag 도구 설계](../../../SDD/sub/SDD_tag_tool.md)<!--r400381723350-->) 짝 Unit 도 형제가 됐다 —
   `SDD_Top` §1 이 **설계 하나 = Unit 하나**를 지킨다.
 
 ## 용어 요약표

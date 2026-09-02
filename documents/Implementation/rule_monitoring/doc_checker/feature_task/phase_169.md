@@ -29,7 +29,7 @@ TRACE_FILES = ("walkthrough.md", "CHANGELOG.md") + TASKDOC_NAMES + PLAN_NAMES  #
 **폴더형 한 꼴만** 본 것이다.
 
 **변경이력은 두 꼴이다.** 체계 문서는 「변경 하나 = 파일 하나 + 색인」으로 갔지만
-`SDD/rule_monitoring/CHANGELOG.md` 는 아직 **한 파일**이고, 그 파일 자신이
+`SDD/sub/SDD_rule_monitoring/CHANGELOG.md` 는 아직 **한 파일**이고, 그 파일 자신이
 *«아직 한 파일이다 — 생성기 일반화가 먼저다»* 라고 적어 두었다.
 
 **규격과 코드가 어긋난 것이지 규격이 바뀐 것이 아니다** — 판을 올리지 않았다.

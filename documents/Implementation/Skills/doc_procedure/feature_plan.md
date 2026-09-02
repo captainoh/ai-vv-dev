@@ -4,7 +4,7 @@ updated: 2026-09-02
 status: draft
 tag: t682138365086
 source:
-  - documents/SDD/skill_layer_design.md
+  - documents/SDD/sub/SDD_Skills.md
   - skills/doc-work/SKILL.md
   - skills/doc-verify/SKILL.md
   - skills/doc-place/SKILL.md
@@ -20,7 +20,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/skill_layer_design.md`](../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **상위** | [`../../../SDD/sub/SDD_Skills.md`](../../../SDD/sub/SDD_Skills.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
 | **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
@@ -59,7 +59,7 @@ source:
 | **규칙 전문을 베끼지 않는다** | 절 번호로 가리킨다. 베끼면 네 번째 파생본이 된다 |
 | **검사 코드 목록은 전수여야 한다** | [체계 §4.6]<!--r111260224460--> 이 정본 — 어느 skill 도 부분집합을 갖지 않는다 |
 | **판정을 만들지 않는다** | `doc-trace` 가 후보만 내고 고르지 않는 근거 — `SyRS` [SR-28]<!--r760533883870--> |
-| **오탐을 믿고 고치지 않는다** | `doc-verify` 가 못 박은 원칙. 그래서 `--fix` 를 만들지 않았다.<br>2026-08-06 에 **경고 기준선**이 그 원칙의 짝을 얻었다 — 늘었을 때 **정탐이면 고치고 오탐이면 기준선을 올린다**([SDD](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §5.2) |
+| **오탐을 믿고 고치지 않는다** | `doc-verify` 가 못 박은 원칙. 그래서 `--fix` 를 만들지 않았다.<br>2026-08-06 에 **경고 기준선**이 그 원칙의 짝을 얻었다 — 늘었을 때 **정탐이면 고치고 오탐이면 기준선을 올린다**([SDD](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §5.2) |
 
 ---
 

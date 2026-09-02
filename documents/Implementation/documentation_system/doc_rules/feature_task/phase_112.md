@@ -9,7 +9,7 @@ tag: t822851752598
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SDD/documentation_system_design.md` — §0 이행표 · frontmatter |
+| **변경 대상** | `SDD/sub/SDD_documentation_system.md` — §0 이행표 · frontmatter |
 | **계기** | 조율형 [`tag_alias_bulk`](../../../../Works/tag_alias_bulk/work_plan.md)<!--r602957998460--> — **Phase A** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** — 상태 표시 전용

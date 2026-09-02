@@ -9,7 +9,7 @@ tag: t465516478408
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `documents/SDD/tag_tool_design.md` — `DD-TT-07` 신설 |
+| **변경 대상** | `documents/SDD/sub/SDD_tag_tool.md` — `DD-TT-07` 신설 |
 | **형태** | 조율형([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이다(§4) |
 | **진척** | [work_task.md](work_task.md)<!--r667522320951--> · 결과는 [walkthrough](walkthrough.md)<!--r732999639198--> |
 | **대기열** | `예정 102` 「중첩형을 만드는 쪽을 막는다」 |

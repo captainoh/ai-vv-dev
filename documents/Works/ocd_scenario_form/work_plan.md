@@ -9,7 +9,7 @@ tag: t863966115560
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `OCD/OCD.md` 시나리오 다섯 · `SDD/tag_tool_design.md` · `SDD/typed_manifest_design.md` |
+| **변경 대상** | `OCD/OCD.md` 시나리오 다섯 · `SDD/sub/SDD_tag_tool.md` · `SDD/sub/SDD_Deploy.md` |
 | **대기열** | `Q-154` |
 | **진척** | [work_task.md](work_task.md)<!--r480650159579--> · 결과는 [walkthrough](walkthrough.md)<!--r851715434699--> |
 

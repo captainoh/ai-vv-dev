@@ -27,7 +27,7 @@ tag: t504088456968
 - [x] `Guide/doc_migration.md` — 절 둘
 - [x] `Guide/system_internals.md`
 - [x] `Implementation/…/relation_checkers/feature_plan.md`
-- [x] `SDD/rule_monitoring/03d_hook_session.md`
+- [x] `SDD/sub/SDD_rule_monitoring/03d_hook_session.md`
 
 ## C · 검사 둘 (doc_checker Phase 144)
 

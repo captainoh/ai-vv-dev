@@ -45,7 +45,7 @@ tag: t926061867421
 
 `W5` 가 `+1` 로 늘어 새로 쓴 `04_format.md` 를 30분 다듬었는데,
 **그 파일은 손대기 전부터 8.5 로 이미 상한 밖**이었다.
-늘어난 하나는 `SDD/rule_monitoring/02_overview.md` 였다.
+늘어난 하나는 `SDD/sub/SDD_rule_monitoring/02_overview.md` 였다.
 
 **「늘었다」는 코드별 «건수» 이지 파일이 아니다** — 목록을 diff 해서야 알았다.
 

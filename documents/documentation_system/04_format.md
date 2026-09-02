@@ -328,7 +328,7 @@ implements: [Implementation/Deploy/asset_sync,
 |---|---|:---:|
 | `mrs` · `ocd` · `syrs` | 그 이름의 문서 | 갱신 |
 | **`sdd_top`** | **`SDD_Top.md`** — 전체 구조·배치. **형태(사슬형/지도형)는 머리글 행**([체계 §3.4.1]<!--r750361799249-->) | 갱신 |
-| `sdd` | `<주제>_design.md` · `sub/SDD_<Unit>.md` — **내부 설계**(둘은 역할이 같다) | 갱신 |
+| `sdd` | **`sub/SDD_<Unit>.md`** — 내부 설계. `Unit` 이 없는 저장소만 `<설계 이름>.md` 단층(`v8.168`) | 갱신 |
 | `test` | `Integration_Test/Integration_Test.md` | 갱신 |
 | `test_result` | `Integration_Test/results/<날짜>.md` | 박제 |
 
@@ -475,7 +475,7 @@ status: closed                   # 스칼라도 그대로 받는다
 > **`glossary`·`rule_file`·`template` 은 어느 폴더에나 온다** — Unit 용어집과
 > 「폴더가 된 문서」의 규칙 파일·짝 문서라 자리가 따라다닌다. `검사 L1` 이 면제한다.
 > **폴더 표에 값을 더하지 않는다** — 그러면 새 폴더가 생길 때마다 또 더해야 한다.
-> 실물이 그것을 요구한다(이 문서 v8.69) — `SDD/rule_monitoring/` 처럼 **등록된 폴더 안에** 폴더가 된 문서가 선다.
+> 실물이 그것을 요구한다(이 문서 v8.69) — `SDD/sub/SDD_rule_monitoring/` 처럼 **등록된 폴더 안에** 폴더가 된 문서가 선다.
 >
 > **`moc` 은 예외 목록에 넣지 않는다** — `README.md` 라는 **이름**으로 이미 면제되고,
 > 실측 12건이 전부 그 이름이다. 값으로 열면 이름이 무엇이든 어디에나 놓을 수 있게 된다.
@@ -782,7 +782,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 > **규격이 없던 탓에 실제로 쌓였다** — 2026-08-03 이 저장소에 처음 켰을 때 `MISSING` **12건**이
 > 나왔다. **박제 7 · 디렉토리 2 · 저장소 밖 1** 은 규격 부재의 결과였고,
 > **나머지 둘만** 이 층이 잡으라고 있는 진짜 결함(삭제·이동된 경로)이었다.
-> 상세는 [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> **§4.2**.
+> 상세는 [SDD_rule_monitoring](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> **§4.2**.
 
 ### 4.5 수치는 손으로 적지 않는다 [수치자동]<!--t486376480671-->
 
@@ -1088,7 +1088,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 **그래서 `변경 대상` 을 적는다**
 
 ```markdown
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/typed_manifest_design.md) §5 |
+| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/sub/SDD_Deploy.md) §5 |
 ```
 
 - **§4.9 탐지기와의 관계**: 그 탐지기는 *"상위 링크 없는 문서 = 근거 없이 만들어진 산물"* 을 찾는다.

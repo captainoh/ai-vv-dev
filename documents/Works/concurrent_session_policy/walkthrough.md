@@ -27,7 +27,7 @@ hook 은 **세션 단위**인데 작업 트리는 **공유**다.
 |:-:|---|---|
 | 1 | 작업 원칙 **`WP-32`** 신설 · **「작업 환경」 절** 신설 | `CLAUDE.template.md`(SSOT) |
 | 2 | 번호 체계 `[12]~[31]` → **`[12]~[32]`** · 용어표 한 행 | 〃 |
-| 3 | **§3.12** — hook 을 고치지 않는 근거 | `SDD/rule_monitoring/03a_hook_doc.md` |
+| 3 | **§3.12** — hook 을 고치지 않는 근거 | `SDD/sub/SDD_rule_monitoring/03a_hook_doc.md` |
 
 ## 3. 설계 판단
 

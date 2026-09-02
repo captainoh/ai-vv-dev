@@ -9,7 +9,7 @@ tag: t936341832101
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SyRS/SyRS.md` §0 원천 · §1.1 · §5 · `SDD/rule_monitoring/03d_hook_session.md` |
+| **변경 대상** | `SyRS/SyRS.md` §0 원천 · §1.1 · §5 · `SDD/sub/SDD_rule_monitoring/03d_hook_session.md` |
 | **경위** | 조율형 [`work_closure_checks`](../../../../Works/work_closure_checks/work_plan.md)<!--r200678564301--> — **B단** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과** · ⬜ **미착수**

@@ -10,7 +10,7 @@ source: [scripts/check_docs.py]
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §10` — [SR-42]<!--r398065835275--> 를 이행한다 |
 | **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
 | **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
@@ -139,7 +139,7 @@ frontmatter 가 갈라진 것이고, **둘 다 사람이 손으로 적는다.**
 축이 다르므로 한 함수로 묶지 않는다.
 
 **미부여를 «결함으로 내지 않는» 근거는 정책이다.**
-[ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 가 `DD-` 전수 부여를 기각했다 —
+[ADR-DS-0014](../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717--> 가 `DD-` 전수 부여를 기각했다 —
 부여는 **사건 트리거**이고 *"이 항목을 가리켜야 할 때"* 가 그 조건이다.
 보고하면 **규격이 금한 것을 검사가 요구**하는 모순이 된다.
 
@@ -147,7 +147,7 @@ frontmatter 가 갈라진 것이고, **둘 다 사람이 손으로 적는다.**
 
 이 검사를 미뤄 둔 근거는 §10.2 의 실측이다 — *"요구 41건 중 설계가 받은 것이 14건(34%)"*(2026-08-17).
 **근거가 수치였으므로 그 수치로 다시 열었다.** 세는 규칙과 값은
-[`chain_gap_check`](../../Works/chain_gap_check/walkthrough.md)<!--r497064714410--> 가 갖는다.
+[`chain_gap_check`](../../../Works/chain_gap_check/walkthrough.md)<!--r497064714410--> 가 갖는다.
 
 ### 10.6 판정 절차 — 무엇을 읽고 무엇으로 가르나 [D13판정절차]<!--t850776771356-->
 
@@ -237,7 +237,7 @@ for r, secs in table.items():
 
 **그래서 갈리면 사슬이 조용히 준다.** 실증(2026-09-01) — `rule_monitoring_design` 의
 선언에서 `SR-17` 하나를 빼자 요구를 얻은 구현 경로가 **12 → 11** 이 됐다
-([경위](../../Works/chain_declaration_mismatch/walkthrough.md)<!--r238506109861--> §3).
+([경위](../../../Works/chain_declaration_mismatch/walkthrough.md)<!--r238506109861--> §3).
 
 | 무엇 | 어디에 찍히나 |
 |---|---|
@@ -282,7 +282,7 @@ for r, secs in table.items():
 **Feature 축을 함께 얹었다** — `implements` 가 문서 단위라 목록에 한 줄 더하면
 **도는 시험이 없어도** 사슬이 이어진다(«거짓 이어짐»). 항목 표가 그 자리를 적으므로 맞댄다.
 열은 `MAX_TABLE_COLS` 가 5라 못 늘리고 「검증 대상」 칸에 **병기**한다.
-경위: [`test_feature_axis`](../../Works/test_feature_axis/walkthrough.md)<!--r296968019780-->
+경위: [`test_feature_axis`](../../../Works/test_feature_axis/walkthrough.md)<!--r296968019780-->
 
 ## 변경이력
 
@@ -290,13 +290,13 @@ for r, secs in table.items():
   `OC` → 요구다(`Traceability.md` §4.1). 둘 다 *"상위가 섰는데 받는 아래가 없다"* 라 한 코드로 본다.
   🔴 **침묵 자리가 하나 늘었다** — 그 선언이 아예 없으면 조용하다.
   그 자리는 `검사 D10` 이 이미 보므로 둘이 같은 곳에서 울지 않게 했다.
-  경위: [`ocd_chain_checks`](../../Works/ocd_chain_checks/walkthrough.md)<!--r777515044092-->.
+  경위: [`ocd_chain_checks`](../../../Works/ocd_chain_checks/walkthrough.md)<!--r777515044092-->.
 
 - **2026-08-26** — **§10.5 신설 — 끊김을 `검사 D25` 로 따로 잰다**(체계 `v8.144`).
-  `검사 D13` 의 침묵 표에서 그 자리를 `D25` 로 넘겼다. 경위: [`chain_gap_check`](../../Works/chain_gap_check/walkthrough.md)<!--r497064714410-->.
+  `검사 D13` 의 침묵 표에서 그 자리를 `D25` 로 넘겼다. 경위: [`chain_gap_check`](../../../Works/chain_gap_check/walkthrough.md)<!--r497064714410-->.
 
 - **2026-08-26** — **이행표를 읽는 «자리» 를 §0 으로 한정했다**(체계 `v8.143`).
-  §0 이 없으면 문서 전체로 물러선다. 경위: [`sdd_form_checks`](../../Works/sdd_form_checks/walkthrough.md)<!--r209493717639-->.
+  §0 이 없으면 문서 전체로 물러선다. 경위: [`sdd_form_checks`](../../../Works/sdd_form_checks/walkthrough.md)<!--r209493717639-->.
 
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§10` 으로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

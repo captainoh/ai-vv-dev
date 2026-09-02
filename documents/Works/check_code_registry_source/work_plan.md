@@ -9,7 +9,7 @@ tag: t316072529133
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `04a_checks.md` §4.6 · `SDD/rule_monitoring/02_overview.md` §2.4 |
+| **변경 대상** | `04a_checks.md` §4.6 · `SDD/sub/SDD_rule_monitoring/02_overview.md` §2.4 |
 | **대기열** | `Q-141` |
 | **진척** | [work_task.md](work_task.md)<!--r605486591966--> · 결과는 [walkthrough](walkthrough.md)<!--r796292089324--> |
 
@@ -53,7 +53,7 @@ tag: t316072529133
 | 4 | `CODE_ORDER` | 코드 — 모듈 전역 |
 | 5 | `CODE_DESC` | 코드 — 모듈 전역(키) |
 | 6 | `UNIVERSAL_CODES` | 코드 — 모듈 전역 |
-| 7 | `SDD/rule_monitoring/02_overview.md` | 표 **둘째 칸에 나열** |
+| 7 | `SDD/sub/SDD_rule_monitoring/02_overview.md` | 표 **둘째 칸에 나열** |
 | 8 | `Guide/system_internals.md` | **범위 표기**(`D1`~`D6`·`D8`~`D30`) |
 
 **7·8 이 이번 작업의 어려운 자리다.** 첫 칸만 보는 지금 방식으로는 못 읽는다.

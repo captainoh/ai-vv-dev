@@ -6,7 +6,7 @@ status: [closed, corrected]
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/SyRS.md
-  - documents/SDD/documentation_system_design.md
+  - documents/SDD/sub/SDD_documentation_system.md
   - documents/documentation_system/04_format.md
   - scripts/gen_tags.py
 ---
@@ -116,7 +116,7 @@ source:
 | SDD | 2 | **1** | **10** |
 
 > **SDD 신설이 5 에서 10 으로 늘었다**(2026-08-20 · 사용자 지적) —
-> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> 을 세웠다(`DD-TT-01`~`05`).
+> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`SDD_tag_tool`](../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> 을 세웠다(`DD-TT-01`~`05`).
 > Phase 3 이 찾은 「구현 층에 안 닿는다」의 **진짜 원인**이 이것이었다.
 
 > **OCD 신설도 1 에서 2 로 늘었다**(2026-08-20 · 사용자 지적) — [OC-0007]<!--r149941077295-->.

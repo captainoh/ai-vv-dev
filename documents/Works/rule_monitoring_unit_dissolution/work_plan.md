@@ -15,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 03b_non_chain.md §3.12.3 · [`SDD_Top`](../../SDD/SDD_Top.md) §1 · [`SDD` 감시 층](../../SDD/rule_monitoring_design.md) §0·§12 |
+| **변경 대상** | 03b_non_chain.md §3.12.3 · [`SDD_Top`](../../SDD/SDD_Top.md) §1 · [`SDD` 감시 층](../../SDD/sub/SDD_rule_monitoring.md) §0·§12 |
 | **진척** | [work_task.md](work_task.md)<!--r106153972687--> · 결과는 [walkthrough](walkthrough.md)<!--r543739508493--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

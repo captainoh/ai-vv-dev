@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../../SDD/tag_tool_design.md)<!--r400381723350--> — `DD-TT-07` |
+| **상위** | [`SDD` Tag 도구 설계](../../../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-07` |
 | **변경 대상** | `scripts/gen_tags.py` · `scripts/check_docs.py` |
 | **경위** | 조율형 [`tag_nest_prevention`](../../../../Works/tag_nest_prevention/work_plan.md)<!--r465516478408--> — **단계 C** |
 

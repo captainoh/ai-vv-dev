@@ -6,8 +6,8 @@ tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
               DD-RM-19, DD-RM-20, DD-RM-21]
 source:
-  - documents/SDD/rule_monitoring/02_overview.md
-  - documents/SDD/rule_monitoring/05_thresholds.md
+  - documents/SDD/sub/SDD_rule_monitoring/02_overview.md
+  - documents/SDD/sub/SDD_rule_monitoring/05_thresholds.md
   - scripts/check_all.py
 ---
 
@@ -16,10 +16,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **결과물의 상태**를 본다 — 서식·frontmatter·링크·밀도. 절차나 판단은 보지 않는다. |
-| **상위** | [`SDD` §2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §2 |
+| **상위** | [`SDD` §2](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §2 |
 | **진척** | [feature_task.md](feature_task.md)<!--r344324237103--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §2](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -34,7 +34,7 @@ source:
   `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
   **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
 - `--file` — hook `H2` 가 그 파일 하나만 본다
-  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [`SDD` §2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §2.3).
+  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [`SDD` §2](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §2.3).
     **검사기는 git 을 모른다** — 판정은 부르는 쪽이 넘긴다
 - `검사 W9` 의 「기호 정의처」 예외는 **주어를 보지 않는다**(2026-08-06)
   - 종전 키가 `"이 문서가 쓰는 기호"` 라 **문서가 주어를 바꾸자 예외가 조용히 깨졌다**
@@ -44,7 +44,7 @@ source:
   뜻이 드러나는 파일 이름을 요구하는 [체계 §4.7.1]<!--r674405830696--> 과 반대로 민다(Phase 77)
 - 임계값은 **저장소마다 다르다** — `<root>/.doccheck.json`
 - **경고 기준선** — `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다
-  (2026-08-06 · [`SDD` §2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §5.2).
+  (2026-08-06 · [`SDD` §2](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §5.2).
   **임계값과 축이 다르다** — 저쪽은 «얼마나 나쁜가», 이쪽은 «나빠졌는가»
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것

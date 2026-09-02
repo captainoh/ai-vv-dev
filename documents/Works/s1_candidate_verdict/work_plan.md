@@ -36,7 +36,7 @@ tag: t576159725764
 
 ```text
 [표면] 전수 — 사슬 파일 21건
-[표면] 새로 볼 줄이 없다 — 건너뛴다 (documents/SDD/rule_monitoring/08_chain.md)
+[표면] 새로 볼 줄이 없다 — 건너뛴다 (documents/SDD/sub/SDD_rule_monitoring/08_chain.md)
 ```
 
 `documents/.surface_state.json` 이 줄 해시를 기준선으로 갖고 **이미 물은 줄은 다시 안 묻는다.**

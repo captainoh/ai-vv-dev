@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [rule_monitoring_design](../../../../SDD/rule_monitoring_design.md)<!--r141733652089--> — `DD-RM-11` |
+| **상위** | [SDD_rule_monitoring](../../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> — `DD-RM-11` |
 | **변경 대상** | `scripts/check_docs.py` |
 | **경위** | 조율형 [work_plan](../../../../Works/frontmatter_file_anchor/work_plan.md)<!--r882890750968--> — **단계 E** |
 

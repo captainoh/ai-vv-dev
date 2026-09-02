@@ -5,7 +5,7 @@ status: closed
 tag: t841278902834
 source:
   - documents/documentation_system/04b_reference.md
-  - documents/SDD/rule_monitoring/10_tag_integrity.md
+  - documents/SDD/sub/SDD_rule_monitoring/10_tag_integrity.md
   - scripts/check_docs.py
   - scripts/gen_changelog_index.py
   - scripts/gen_tags.py

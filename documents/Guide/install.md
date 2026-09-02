@@ -129,7 +129,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 
 - macOS / Linux: `bash install/install.sh` (symlink 사용)
-- 배포 모드별 동작은 [설계 문서](../SDD/typed_manifest_design.md)<!--r993724034032--> §배포 모드 정의가 정본이다
+- 배포 모드별 동작은 [설계 문서](../SDD/sub/SDD_Deploy.md)<!--r993724034032--> §배포 모드 정의가 정본이다
 
 ---
 

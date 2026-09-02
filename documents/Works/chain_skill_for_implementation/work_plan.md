@@ -6,7 +6,7 @@ tag: t597015872490
 source:
   - skills/doc-work/SKILL.md
   - documents/documentation_system/03a_chain.md
-  - documents/SDD/skill_layer_design.md
+  - documents/SDD/sub/SDD_Skills.md
 ---
 
 # 사슬의 넷째 층에 skill 을 세운다 — 표기 통일과 함께

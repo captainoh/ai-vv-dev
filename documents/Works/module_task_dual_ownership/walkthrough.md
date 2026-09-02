@@ -88,7 +88,7 @@ for module in sorted(module_roots(root)):
 
 | 문서 | 판정 |
 |---|---|
-| `SDD/documentation_system_design.md` (2건) | 🟢 **고칠 것 없음** — 도구 구조를 갖고 규칙 문장이 아니다 |
+| `SDD/sub/SDD_documentation_system.md` (2건) | 🟢 **고칠 것 없음** — 도구 구조를 갖고 규칙 문장이 아니다 |
 | `templates.md` | 🔴 고쳤다 — §2.4 |
 
 **근거의 diff 를 먼저 보고 판정했다**([`doc-work`](../../../skills/doc-work/SKILL.md) §2.7).

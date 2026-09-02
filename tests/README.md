@@ -113,7 +113,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
   같은 확인에서 이 hook 의 **소스 코드**가 자기 출력으로 오인된 결함도 함께 나왔다.
 
 > 경위: [`hooks` 진척 Phase 55](../documents/Implementation/rule_monitoring/hooks/feature_task.md) ·
-> 설계 [`SDD §3.8`](../documents/SDD/rule_monitoring/03c_hook_code.md)
+> 설계 [`SDD §3.8`](../documents/SDD/sub/SDD_rule_monitoring/03c_hook_code.md)
 
 ## 쓰는 방식 — 짝으로 둔다
 

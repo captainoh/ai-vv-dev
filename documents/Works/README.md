@@ -401,6 +401,7 @@ tag: t489237488650
 | `sdd_design_principles` | [설계 원칙 둘을 세운다 (Phase-1)](sdd_design_principles/walkthrough.md)<!--r637689442589--> | 2026-08-09 |
 | `sdd_form_checks` | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639--> | 2026-08-26 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
+| `sdd_unit_placement` | [`SDD` 층 기준을 «`Unit`» 으로 옮겼다](sdd_unit_placement/walkthrough.md)<!--r889375625898--> | 2026-09-02 |
 | `section3_followup` | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264--> | 2026-08-19 |
 | `section3_renumber` | [체계 §3 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
 | `section_count_check` | [구간 색인의 「항목 수」를 기계가 대조한다](section_count_check/walkthrough.md)<!--r153801566663--> | 2026-08-26 |

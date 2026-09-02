@@ -38,9 +38,9 @@ documents/
 ├─ MRS/MRS.md                          (1) 시장 요구      [갱신]  제품형만
 ├─ OCD/OCD.md                          (2) 운용 개념      [갱신]  SyRS 를 두면 필수 (§1.1)
 ├─ SyRS/SyRS.md                        (3) 시스템 요구    [갱신]  도구형도 (§1.1)
-├─ SDD/                      (4) 시스템 설계    [갱신]  도구형은 단층
+├─ SDD/                      (4) 시스템 설계    [갱신]  Unit 이 «없을 때만» 단층 (§3.4)
 │   ├─ SDD_Top.md                      전체 구조·Unit 배치·Unit 간 인터페이스
-│   └─ sub/SDD_<Unit>.md               Unit 내부 설계                     🔴
+│   └─ sub/SDD_<Unit>.md               Unit 내부 설계 — 🔴 «유형과 무관하다» (v8.168)
 ├─ Implementation/                     (5) 구현      도구형도 조건부 (§1.1)
 │   └─ <Unit_Name>/<Feature_Name>/
 │       ├─ feature_plan.md             [갱신] 계획·결정 — Feature 생애 동안  🔴
@@ -83,6 +83,9 @@ documents/
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 가 갖는다** — `§2` 로 검색한다.
 변경 하나 = 파일 하나이며 실물은 [`Changelog/`](Changelog/) 안에 있다.
 🔴 **여기 이력을 다시 적지 않는다** — 두 벌이 되면 반드시 어긋난다([체계 §4.3]<!--r578290112078-->).
+
+> **이 문서가 쓰는 기호**([체계 §0.2](00_notation.md)<!--r786734686802-->):
+> 🔴 **가장 자주 틀리는 곳**
 
 ## 용어 요약표
 

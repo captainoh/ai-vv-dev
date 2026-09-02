@@ -58,7 +58,7 @@ tag: t785008495725
 | `gen-tags-to-design` | 값 |
 |---|---|
 | `when:` | `scripts/gen_tags.py` |
-| `then:` | `documents/SDD/tag_tool_design.md` **하나뿐** |
+| `then:` | `documents/SDD/sub/SDD_tag_tool.md` **하나뿐** |
 
 설계는 가리키고 **규격서는 안 가리킨다.**
 그 규칙의 `note:` 가 2026-08-09 에 스스로 적어 둔

@@ -9,7 +9,7 @@ tag: t551813010754
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SDD/rule_monitoring/01_categories.md` — 표면 로그 절 |
+| **변경 대상** | `SDD/sub/SDD_rule_monitoring/01_categories.md` — 표면 로그 절 |
 | **대기열** | `Q-143` |
 | **진척** | [work_task.md](work_task.md)<!--r119442231042--> · 결과는 [walkthrough](walkthrough.md)<!--r823104847679--> |
 

@@ -10,7 +10,7 @@ tag: t318141080194
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SR-45](../../../../SyRS/SyRS.md)<!--r779814695026--> 이행 보강 — *「돌지 못한 편집은 그 사실이 남는다」* |
-| **변경 대상** | `check_surface` · `gen_surface_prompt` · [`SDD` §3.11](../../../../SDD/rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | `check_surface` · `gen_surface_prompt` · [`SDD` §3.11](../../../../SDD/sub/SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
 | **경위** | 예정 `Q-176` — 회차마다 다른 이유로 실패한다 |
 | **성격** | 누적. 0단(재기) → A안(고치기) 순서다 |
 

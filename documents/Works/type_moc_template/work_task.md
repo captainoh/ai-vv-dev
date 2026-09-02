@@ -47,7 +47,7 @@ tag: t601730437030
 | 어디 | 무엇 |
 |---|---|
 | `Guide/system_internals.md` | 회수된 값 이름(`plan`·`log`·`report`)으로 `L1`↔`L4` 충돌을 설명한다 |
-| `SDD/rule_monitoring/02_overview.md` | *"병행 수용"* 이 진행 중인 것처럼 읽힌다 — 이미 끝났다 |
+| `SDD/sub/SDD_rule_monitoring/02_overview.md` | *"병행 수용"* 이 진행 중인 것처럼 읽힌다 — 이미 끝났다 |
 
 **소급하지 않는다** — 그 문서를 손댈 때 함께 고친다([체계 §0.1]<!--r157026667174-->).
 

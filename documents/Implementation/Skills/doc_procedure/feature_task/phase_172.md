@@ -11,7 +11,7 @@ tag: t662082184273
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> |
 | **조율** | [`skill_when_to_call`](../../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> — 갈래 A |
-| **이행** | [skill_layer_design](../../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 |
+| **이행** | [SDD_Skills](../../../../SDD/sub/SDD_Skills.md)<!--r455557823047--> §1.1 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴

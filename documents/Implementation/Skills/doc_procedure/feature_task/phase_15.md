@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` 스킬 층 설계](../../../../SDD/skill_layer_design.md)<!--r455557823047--> §2 — 그 설계는 **항목 ID 를 두지 않는다**([ADR-DS-0014](../../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
+| **상위** | [`SDD` 스킬 층 설계](../../../../SDD/sub/SDD_Skills.md)<!--r455557823047--> §2 — 그 설계는 **항목 ID 를 두지 않는다**([ADR-DS-0014](../../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
 | **변경 대상** | `skills/doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-work` · `change_contract.common.yaml` |
 | **경위** | [`chain_skills_alignment`](../../../../Works/chain_skills_alignment/work_plan.md)<!--r156795785076--> |
 

@@ -5,7 +5,7 @@ status: closed
 tag: t882890750968
 source:
   - documents/documentation_system/04b_reference.md
-  - documents/SDD/tag_tool_design.md
+  - documents/SDD/sub/SDD_tag_tool.md
   - documents/SyRS/SyRS.md
   - scripts/gen_tags.py
   - scripts/check_docs.py

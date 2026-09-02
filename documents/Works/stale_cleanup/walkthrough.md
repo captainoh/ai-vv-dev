@@ -50,7 +50,7 @@ tag: t568284025858
   - 일상 워크플로에서 `install.ps1` 재실행 필요 케이스로 “스킬/커맨드/에이전트 신규 추가·삭제·개명”을 언급한다.
   - 이 표현은 사용자가 삭제·개명까지 `install.ps1`이 자동 반영한다고 이해하기 쉽다.
 
-- `documents/SDD/typed_manifest_design.md`
+- `documents/SDD/sub/SDD_Deploy.md`
   - 동기화 워크플로 설명에서 삭제·개명도 재배포로 처리되는 것처럼 설명한다.
 
 ### 3.2 실제 구현
@@ -181,7 +181,7 @@ Claude가 선택할 수 있는 해결책은 두 가지다.
    - 삭제·개명은 현 상태에서 자동 cleanup되지 않는다고 명시한다.
    - 신규 추가와 내용 변경 반영은 기존 설명을 유지하되, 삭제·개명은 별도 정리 필요로 분리한다.
 
-2. `documents/SDD/typed_manifest_design.md`의 동기화 워크플로 설명을 같은 방향으로 정정한다.
+2. `documents/SDD/sub/SDD_Deploy.md`의 동기화 워크플로 설명을 같은 방향으로 정정한다.
    - “install 재실행 필요”와 “stale target 자동 제거”를 구분한다.
 
 3. 선택 작업으로 `install.ps1` prune 기능 설계를 반영할지 결정한다.

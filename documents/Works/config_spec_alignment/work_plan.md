@@ -4,7 +4,7 @@ updated: 2026-09-02
 status: closed
 tag: t721613735486
 source:
-  - documents/SDD/rule_monitoring/05_thresholds.md
+  - documents/SDD/sub/SDD_rule_monitoring/05_thresholds.md
 ---
 
 # 설정 규정과 판별 기능을 맞춘다 — 계획 (조율형)

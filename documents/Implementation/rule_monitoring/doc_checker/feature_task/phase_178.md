@@ -10,7 +10,7 @@ tag: t522856632314
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
-| **이행** | [SR-73]<!--r198006157012--> · `DD-RM-21`([DD-RM-21](../../../../SDD/rule_monitoring/02_overview.md)<!--r933993586605-->) |
+| **이행** | [SR-73]<!--r198006157012--> · `DD-RM-21`([DD-RM-21](../../../../SDD/sub/SDD_rule_monitoring/02_overview.md)<!--r933993586605-->) |
 | **짝 Phase** | [Phase 66](../../regression_tests/feature_task/phase_66.md)<!--r725761076041--> — 깨진 시험을 그쪽이 닫았다 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):

@@ -5,7 +5,7 @@ status: draft
 tag: t395295832341
 implements: [DD-RM-08]
 source:
-  - documents/SDD/rule_monitoring_design.md
+  - documents/SDD/sub/SDD_rule_monitoring.md
 ---
 
 # 회귀 시험 — `tests/` — 계획
@@ -13,7 +13,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **감시하는 기계를 감시한다.** 약 2,400줄이 매 턴 도는데 안전망이 `py_compile` 뿐이었다. |
-| **상위** | [`SDD` §9 회귀 시험](../../../SDD/rule_monitoring/07_tests.md)<!--r590367564796--> §9 회귀 시험 |
+| **상위** | [`SDD` §9 회귀 시험](../../../SDD/sub/SDD_rule_monitoring/07_tests.md)<!--r590367564796--> §9 회귀 시험 |
 | **진척** | [feature_task.md](feature_task.md)<!--r782192031005--> |
 
 > **사슬을 요구층부터 되돌렸다 (2026-08-17).**
@@ -22,7 +22,7 @@ source:
 > 그 뒤 `SyRS` **[SR-17]<!--r752303719889-->**(회귀 점검)을 신설하고 `SDD` **§9** 이 그것을 받게 했다.
 > 이제 [SR-17]<!--r752303719889--> → [DD-RM-08]<!--r640768083103--> → 이 Feature 로 **세 칸**이 이어진다.
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---

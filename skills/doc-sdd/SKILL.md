@@ -96,13 +96,15 @@ description: "SDD(설계 문서)를 쓰거나 고칠 때 «무엇을 어디에 �
 
 ## 2. 어디에 두나 — 경로와 형태
 
-### 2.1 프로젝트 성격이 먼저다
+### 2.1 `Unit` 이 있나가 먼저다 (`v8.168`)
 
-| 성격 | SDD 경로 | 기본 |
+**«유형» 으로 가르지 않는다** — 유형은 폴더 채택 범위 축이다([체계 §3.4]<!--r426141148480-->).
+
+| `Unit` | SDD 경로 | 기본 |
 |---|---|---|
-| 제품형 | `documents/SDD/SDD_Top.md` (+ `sub/SDD_<Unit>.md`) | 두 층 |
-| 도구형 | `documents/SDD/<주제>_design.md` | **단층** · 조건부 채택(`SyRS/` 짝) |
-| module형 | `<module>/documents/SDD/sub/SDD_<Unit>.md` | 기본 1개 |
+| **있다** | `documents/SDD/sub/SDD_<Unit>.md` | Unit 하나에 하나 — 도구형도 같다 |
+| **없다** | `documents/SDD/<설계 이름>.md` | 단층 |
+| (module형) | `<module>/documents/SDD/sub/SDD_<Unit>.md` | 기본 1개 |
 
 > **도구형에서 `SDD/` 를 만들면 `SyRS/` 도 만든다**([체계 §1.1]<!--r675127520621--> 조건 3).
 > 설계만 있고 요구가 없으면 **이행할 상위가 없어** 사슬이 서지 않는다.
@@ -146,7 +148,7 @@ description: "SDD(설계 문서)를 쓰거나 고칠 때 «무엇을 어디에 �
 > **(2)가 왜 따로 필요한가** — (1)만으로는 판정이 「조건 미달」로 나온다.
 > 설계가 넷이어도 각각은 읽을 만한 크기라 분량에 안 걸리는데, **그 상태에서 이미 대응이 안 보인다.**
 > **2026-08-09 실측**: 이 저장소의 설계 4개 중 2개가 짝 Unit 과 이름이 달라
-> (`typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`)
+> (`typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills` — `v8.168` 에 맞췄다)
 > 진행 계획에 *"짝이 안 보인다"* 고 적혔다. **짝은 처음부터 넷 다 있었다.**
 
 > **성격 분해가 층 분리보다 «먼저» 다**([체계 §1.1]<!--r675127520621--> 조건 2).
@@ -203,7 +205,7 @@ source: [lib/core/sync/]     # 근거 파일 — 신선도 추적의 «유일한
 | `type` | 어느 파일 |
 |---|---|
 | `sdd_top` | `SDD_Top.md` — 전체 구조·배치 |
-| `sdd` | `<주제>_design.md` · `sub/SDD_<Unit>.md` — **둘은 역할이 같다** |
+| `sdd` | `sub/SDD_<Unit>.md` — `Unit` 이 없으면 `<설계 이름>.md` 단층(`v8.168`) |
 
 **`implements` 는 «바로 위» 를 가리킨다** — SDD 의 바로 위는 **`SyRS` 요구**(`[SR-02]`)다.
 요구가 아니라 시험·구현을 가리키면 `검사 D10`(계열 대조)이 잡는다.

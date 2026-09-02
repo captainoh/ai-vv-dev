@@ -5,7 +5,7 @@ status: closed
 tag: t818043910054
 source:
   - tests/README.md
-  - documents/SDD/rule_monitoring/07_tests.md
+  - documents/SDD/sub/SDD_rule_monitoring/07_tests.md
   - documents/SyRS/SyRS.md
 ---
 

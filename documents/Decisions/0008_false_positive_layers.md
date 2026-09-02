@@ -12,7 +12,7 @@ relates: [SR-27, SR-28, SR-33]
 | 항목 | 내용 |
 |------|------|
 | **결정** | 오탐을 만나면 **«무엇을 보면 갈리는가»** 를 먼저 묻는다 — 파일 목록 · 범위 · 내용 |
-| **상위** | [`SDD` rule_monitoring_design.md](../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.3 |
+| **상위** | [`SDD` rule_monitoring_design.md](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.3 |
 | **성격** | **박제** — 그때의 판단이다. 뒤집으려면 새 ADR 을 쓴다 |
 
 > [!NOTE]

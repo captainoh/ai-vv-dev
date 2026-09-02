@@ -45,7 +45,7 @@ relates: [SR-53, DD-TT-01]
 
 | 층 | 무엇 |
 |---|---|
-| 설계 | [`SDD/tag_tool_design.md`](../SDD/tag_tool_design.md)<!--r400381723350--> — `DD-TT-01`~`06` |
+| 설계 | [`SDD/sub/SDD_tag_tool.md`](../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`06` |
 | Unit | `Implementation/tag_tool/` — **형제 Unit** |
 | Feature | `tag_tool/gen_tags/` — Phase 12건을 옮기고 번호를 다시 매겼다 |
 

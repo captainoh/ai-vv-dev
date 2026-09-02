@@ -70,7 +70,7 @@ tag: t540932097869
 
 - [x] 진입점 요구 대응 표에 [SR-64]<!--r640388215771-->·[SR-65]<!--r285730419664--> 두 줄
 - [x] [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> 매핑 — [SR-62]<!--r382116142892--> 도 빠져 있어 함께 넣었다
-- [x] [`tag_tool_design`](../../SDD/tag_tool_design.md)<!--r400381723350--> 의 포인터 정정 — `04_relation` → `SDD §13`
+- [x] [`SDD_tag_tool`](../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> 의 포인터 정정 — `04_relation` → `SDD §13`
 - [x] `04a_checks` 의 `D15` 행 설명을 새 구성으로
 
 ### 사전 — 「문서명 채우기」는 **하지 않기로 했다**
@@ -80,7 +80,7 @@ tag: t540932097869
 자동 별명이 필요 없으므로 문서명도 필요 없다.
 
 **채웠으면 오히려 나빴다** — 표지 사전에 맞추면 문서명이 `SDD` 가 되고,
-[`typed_manifest_design`](../../SDD/typed_manifest_design.md)<!--r993724034032--> 도 `§13` 을 가져
+[`SDD_Deploy`](../../SDD/sub/SDD_Deploy.md)<!--r993724034032--> 도 `§13` 을 가져
 **`SDD §13.7` 이 두 문서에서 겹친다**.
 
 ### 대신 나온 것 — 빈 `auto` 칸 15개
@@ -133,7 +133,7 @@ tag: t540932097869
 세부는 [Phase 133](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_133.md)<!--r979457701285--> 이 갖는다.
 
 **신선도 11건을 근거별로 판정했다** — 근거는 `check_docs.py` 와 `tests/` 둘뿐이다.
-**한 곳을 고쳤다**: [`02_overview`](../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> 가
+**한 곳을 고쳤다**: [`02_overview`](../../SDD/sub/SDD_rule_monitoring/02_overview.md)<!--r341432359681--> 가
 *"판정이 둘이다"* 로 적고 있었다 — 이제 일곱이고 범위도 축에 매이지 않는다.
 🔴 **곁들여 찾은 것** — 그 파일에서 `D13` 의 설명 두 줄이 **`D15` 밑에 붙어 있었다.**
 같은 줄에서 제자리로 옮겼다.
@@ -156,7 +156,7 @@ tag: t540932097869
 
 **신선도 11건 판정** — 근거는 `check_docs.py` 와 `tests/` 둘뿐이다.
 `10_tag_integrity` 는 이 단계에서 함께 고쳤고, 나머지 열은 **해소 판정을 서술하지 않아**
-고칠 것이 없다([`02_overview`](../../SDD/rule_monitoring/02_overview.md)<!--r341432359681--> 의 요약은 `P6` 에서 이미 맞췄다).
+고칠 것이 없다([`02_overview`](../../SDD/sub/SDD_rule_monitoring/02_overview.md)<!--r341432359681--> 의 요약은 `P6` 에서 이미 맞췄다).
 
 ## P8 — 회귀·검사 🟢 (2026-08-21)
 

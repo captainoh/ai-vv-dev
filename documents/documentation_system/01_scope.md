@@ -83,7 +83,8 @@ tag: t885277681207
 > **왜 이렇게 정했는지와 버린 대안** — [ADR-DS-0002](Decisions/ADR-DS-0002_toolform_implementation.md)<!--r161853013236-->
 
 > **도구형도 `SyRS/` 와 `SDD/` 을 가질 수 있다** — 단 **조건이 셋**이다:
-> (1) 실재할 때만 (2) 기본은 단층 (3) `SDD/` 을 만들면 `SyRS/` 도 만든다.
+> (1) 실재할 때만 (2) **`Unit` 이 없을 때만 단층**(`v8.168` — 있으면 `sub/`, [체계 §3.4]<!--r426141148480-->)
+> (3) `SDD/` 을 만들면 `SyRS/` 도 만든다.
 > 커진 설계 문서는 **성격 분해 먼저, 그 뒤에도 크면 층 분리**다.
 > **사슬의 꼭대기는 «어디까지 채택했나» 가 정한다** — 채택한 것 중 **가장 위**가 꼭대기이고
 > 그것만 상위 링크를 갖지 않는다. 도구형은 `MRS/` 가 없으므로 **`OCD/` 가 꼭대기다** —
@@ -163,7 +164,7 @@ module 을 `git subtree` 로 흡수해 두고 **원래 저장소로 되돌려 �
 **두 축은 묻는 것이 다르다** — 앞은 *"여기 문서가 있다"*, 뒤는 *"여기부터 남의 저장소다"* 이다.
 
 > **경위**: [rule_monitoring](../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> §6.2 9단계 ·
-> 설계는 [rule_monitoring_design](../SDD/rule_monitoring_design.md)<!--r141733652089--> §2.2 가 갖는다.
+> 설계는 [SDD_rule_monitoring](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §2.2 가 갖는다.
 
 #### `boundary` 규칙 — 무엇을 어디에 두나
 

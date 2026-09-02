@@ -5,7 +5,7 @@ status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10]
 source:
-  - documents/SDD/rule_monitoring/04_relation.md
+  - documents/SDD/sub/SDD_rule_monitoring/04_relation.md
   - documents/change_contract.common.yaml
 ---
 
@@ -14,10 +14,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **문서 사이**와 **문서↔근거** 를 본다. 상태 검사기가 한 파일 안만 보는 것과 다르다. |
-| **상위** | [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4 |
+| **상위** | [`SDD` §4](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §4 |
 | **진척** | [feature_task.md](feature_task.md)<!--r766860068899--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §4](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -48,7 +48,7 @@ source:
 ### 6.4 [SR-34]<!--r548586679669--> 신선도 추적 이식 (2026-08-03 · 착수 전) [계획서 §6.4 신선도이식]<!--t889017740716-->
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)). 코드를 건드리기 전에 적는다.
-> **구조와 판단은 [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.2 가 갖는다** —
+> **구조와 판단은 [`SDD` §4](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §4.2 가 갖는다** —
 > 여기는 **순서와 확인 기준**만.
 
 ```text
@@ -94,7 +94,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)).
 > 규격의 정본은 [체계 §4.4](../../../documentation_system/04_format.md)<!--r877926471159-->, 구조는
-> [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.2 가 갖는다 — 여기는 **순서와 판단**만.
+> [`SDD` §4](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §4.2 가 갖는다 — 여기는 **순서와 판단**만.
 
 **규격 두 줄** — 이것이 12건을 가른다.
 
@@ -181,7 +181,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ### 6.7 변경 계약 사각지대 — 분할이 「신설」의 표지를 바꿨다 (2026-08-07 · 착수 전) [계획서 §6.7 사각지대]<!--t727614549535-->
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)). 코드를 건드리기 전에 적는다.
-> **엔진 구조는 [`SDD` §4](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §4.1 이 갖는다** —
+> **엔진 구조는 [`SDD` §4](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §4.1 이 갖는다** —
 > 여기는 **순서와 판단**만. 대상: [`Project_Task`](../../../Project_Task.md)<!--r589388193006--> 예정 **17**.
 
 **무엇이 뚫렸나 — 침묵 경로 둘**
@@ -265,7 +265,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 | `symbols` 와 `content` **사이** | **AND**. 🔴 `symbols` **안**도 OR 이다 |
 | **`content_re`**(2026-08-14 신설) | 정규식 — 행 «형태» 를 가른다. 결합 방식은 위와 같다 |
 
-**다층 index 를 규칙으로 덮는 사전 조건**은 [DD-RM-05](../../../SDD/rule_monitoring/04_relation.md)<!--r442485736559--> 이 갖는다 —
+**다층 index 를 규칙으로 덮는 사전 조건**은 [DD-RM-05](../../../SDD/sub/SDD_rule_monitoring/04_relation.md)<!--r442485736559--> 이 갖는다 —
 진입점을 **형제 자리**에 두는 것과 `exclude` 로 층을 자르는 것 넷이다. 여기 옮겨 적지 않는다.
 
 **확인 기준**

@@ -5,7 +5,7 @@ status: draft
 tag: t768323328709
 implements: [DD-RM-03]
 source:
-  - documents/SDD/rule_monitoring/03b_hook_answer.md
+  - documents/SDD/sub/SDD_rule_monitoring/03b_hook_answer.md
 ---
 
 # 답변 검사기 — `check_answer.py` — 계획
@@ -13,10 +13,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **AI 자신의 답변**을 잰다 — 강조 밀도·줄 폭·표 열 수·지칭어 표지. |
-| **상위** | [`SDD` §3.2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> §3.2 |
+| **상위** | [`SDD` §3.2](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.2 |
 | **진척** | [feature_task.md](feature_task.md)<!--r717772834647--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §3.2](../../../SDD/rule_monitoring_design.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §3.2](../../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---

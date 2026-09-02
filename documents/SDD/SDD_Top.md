@@ -4,11 +4,11 @@ updated: 2026-08-28
 status: draft
 tag: t480729162539
 source:
-  - documents/SDD/typed_manifest_design.md
-  - documents/SDD/rule_monitoring_design.md
-  - documents/SDD/skill_layer_design.md
-  - documents/SDD/documentation_system_design.md
-  - documents/SDD/tag_tool_design.md
+  - documents/SDD/sub/SDD_Deploy.md
+  - documents/SDD/sub/SDD_rule_monitoring.md
+  - documents/SDD/sub/SDD_Skills.md
+  - documents/SDD/sub/SDD_documentation_system.md
+  - documents/SDD/sub/SDD_tag_tool.md
   - documents/SyRS/SyRS.md
 ---
 
@@ -17,7 +17,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> — **요구를 이행하지 않는다**(§0) |
-| **형태** | **지도형** — 있던 설계들 위에 얹었다(기준 2) — `sub/` 가 없다 |
+| **형태** | **지도형** — 있던 설계들 위에 얹었다(기준 2).<br>🔴 **`sub/` 유무로 형태를 유도하지 않는다**([체계 §3.4.1]<!--r750361799249--> · `v8.58` 기각) — `v8.168` 부터 `sub/` 가 **있는데도** 지도형이다 |
 | **하위** | 이 저장소의 설계 — **§1 표가 갖는다**.<br>**개수를 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) — 넷이라 적어 둔 뒤 다섯째가 붙어 낡았다(2026-08-24) |
 | **수명주기** | **[갱신]** — 설계가 늘거나 짝이 바뀌면 여기를 고친다 |
 | **성격** | **지도형**이다 — 사슬에 끼지 않는다([체계 §3.4.1]<!--r750361799249-->) |
@@ -48,13 +48,14 @@ source:
 
 | 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [typed_manifest_design](typed_manifest_design.md)<!--r993724034032--> | `Deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
-| [rule_monitoring_design](rule_monitoring_design.md)<!--r141733652089--> | `rule_monitoring/` | 규칙을 **지키게** 하는 검사·hook |
-| [skill_layer_design](skill_layer_design.md)<!--r455557823047--> | `Skills/` | 되풀이 절차를 **skill 로** |
-| [documentation_system_design](documentation_system_design.md)<!--r808011663892--> | `documentation_system/` §4 | 문서 **작성규칙** 자체 |
-| [tag_tool_design](tag_tool_design.md)<!--r400381723350--> | `tag_tool/` | Tag 표기를 **읽고 맞추는** 도구 |
+| [SDD_Deploy](sub/SDD_Deploy.md)<!--r993724034032--> | `Deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
+| [SDD_rule_monitoring](sub/SDD_rule_monitoring.md)<!--r141733652089--> | `rule_monitoring/` | 규칙을 **지키게** 하는 검사·hook |
+| [SDD_Skills](sub/SDD_Skills.md)<!--r455557823047--> | `Skills/` | 되풀이 절차를 **skill 로** |
+| [SDD_documentation_system](sub/SDD_documentation_system.md)<!--r808011663892--> | `documentation_system/` §4 | 문서 **작성규칙** 자체 |
+| [SDD_tag_tool](sub/SDD_tag_tool.md)<!--r400381723350--> | `tag_tool/` | Tag 표기를 **읽고 맞추는** 도구 |
 
-**둘은 이름이 다르다** — `typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`.
+**이름은 `v8.168` 에 Unit 과 맞췄다** — `SDD_Deploy`↔`Deploy` · `SDD_Skills`↔`Skills`.
+그전에는 `typed_manifest_design`↔`Deploy` 처럼 갈려 있었다.
 
 > **그래서 이 표가 필요하다.** 이 대응이 어디에도 없던 동안
 > 진행 계획에 *"이름이 겹치는 것이 하나뿐이라 짝이 안 보인다"* 고 적혔다(2026-08-09).
@@ -108,11 +109,11 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 
 | 설계 | 폴더 | 무엇이 옮겨졌나 |
 |---|---|---|
-| rule_monitoring_design | [`rule_monitoring/`](rule_monitoring/) | **본문**이다([체계 §3.4.1]<!--r750361799249--> 기준 1 — 분량). 진입점만 남았다 |
-| typed_manifest_design | [`typed_manifest/`](typed_manifest/) | **변경이력만**이다(체계 `v8.29` 「분리만」). 본문은 그 파일에 그대로 있다 |
+| `SDD_rule_monitoring` | [`sub/SDD_rule_monitoring/`](sub/SDD_rule_monitoring/) | **본문**이다([체계 §3.4.1]<!--r750361799249--> 기준 1 — 분량). 진입점만 남았다 |
+| `SDD_Deploy` | [`sub/SDD_Deploy/`](sub/SDD_Deploy/) | **변경이력만**이다(체계 `v8.29` 「분리만」). 본문은 그 파일에 그대로 있다 |
 
 **둘을 한 줄로 묶어 「나뉘어 있다」로 적으면 안 된다** — 규칙이 다르다.
-`typed_manifest/` 를 열어 조각을 찾으면 **변경이력 하나만 나온다**(2026-08-24 정정).
+`sub/SDD_Deploy/` 를 열어 조각을 찾으면 **변경이력 하나만 나온다**(2026-08-24 정정).
 
 **그 안까지 여기서 목록하지 않는다** — 각 설계 파일이 자기 조각을 안내한다.
 **이 문서는 한 층만 본다.**

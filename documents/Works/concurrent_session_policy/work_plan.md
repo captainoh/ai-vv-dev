@@ -9,7 +9,7 @@ tag: t588503563539
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `SDD/rule_monitoring/03a_hook_doc.md` |
+| **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `SDD/sub/SDD_rule_monitoring/03a_hook_doc.md` |
 | **대기열** | `Q-137` |
 | **진척** | [work_task.md](work_task.md)<!--r865016484468--> · 결과는 [walkthrough](walkthrough.md)<!--r202392253499--> |
 

@@ -5,7 +5,7 @@ status: closed
 tag: t930429565626
 source:
   - documents/documentation_system/04_format.md
-  - documents/SDD/documentation_system_design.md
+  - documents/SDD/sub/SDD_documentation_system.md
   - scripts/gen_tags.py
   - profiles/workspace/CLAUDE.template.md
 ---

@@ -29,7 +29,7 @@ tag: t646860943709
 
 | 입력 | 층 | 절 좌표 | 판정 단위 |
 |---|---|---|---|
-| `SDD/rule_monitoring/02_overview.md` | `SDD` | `SDD §2` | **진입점으로 올라갔다** |
+| `SDD/sub/SDD_rule_monitoring/02_overview.md` | `SDD` | `SDD §2` | **진입점으로 올라갔다** |
 | `SyRS/SyRS.md` | `SyRS` | — | 자기 자신 |
 | `Works/…/work_task.md` | **없다** | — | 건너뛴다 |
 | `documentation_system/04_format.md` | **없다** | — | 건너뛴다 |

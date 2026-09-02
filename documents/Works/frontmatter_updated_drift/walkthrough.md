@@ -39,7 +39,7 @@ tag: t375492110798
 
 | 파생 문서 | 근거 |
 |---|---|
-| `SDD/documentation_system_design.md` | `README` · `01_scope` · `06_traceability` |
+| `SDD/sub/SDD_documentation_system.md` | `README` · `01_scope` · `06_traceability` |
 | `documentation_system/templates.md` | `03_documents` · `03a_chain` · `03b_non_chain` |
 
 **여섯 문서를 각각 읽지 않고 판정했다** — diff 를 기계로 대조하니 바뀐 줄이

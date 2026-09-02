@@ -9,7 +9,7 @@ tag: t578527865568
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SDD/rule_monitoring_design.md` §0 · §7 · `scripts/check_docs.py`(`검사 D19`) |
+| **변경 대상** | `SDD/sub/SDD_rule_monitoring.md` §0 · §7 · `scripts/check_docs.py`(`검사 D19`) |
 | **대기열** | `Q-144` |
 | **진척** | [work_task.md](work_task.md)<!--r716515660137--> · 결과는 [walkthrough](walkthrough.md)<!--r679562722097--> |
 

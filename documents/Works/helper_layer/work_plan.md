@@ -10,7 +10,7 @@ tag: t320692141171
 | 항목 | 내용 |
 |------|------|
 | **목적** | 어느 Feature 에도 안 닿는 도구가 **`Works/` 로 밀려나던 경로**를 막는다 |
-| **변경 대상** | [`SDD`](../../SDD/rule_monitoring_design.md) §0·§7 · `rule_monitoring/` · `Implementation/rule_monitoring/` |
+| **변경 대상** | [`SDD`](../../SDD/sub/SDD_rule_monitoring.md) §0·§7 · `rule_monitoring/` · `Implementation/rule_monitoring/` |
 | **진입점** | 진척은 [`work_task`](work_task.md)<!--r897248459622--> · 결과는 [walkthrough](walkthrough.md)<!--r447445888979--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**

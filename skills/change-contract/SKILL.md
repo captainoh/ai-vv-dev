@@ -9,7 +9,7 @@ description: "'여기를 고치면 저기도 고쳐야 한다'를 바꾼 파일�
 
 > [!IMPORTANT]
 > **규칙의 정본은 여기 없다.** `when.files`·`symbols`·`content`·`exclude` / `then` 의
-> 스키마는 `ai_agent_skills/documents/SDD/rule_monitoring/04_relation.md` **§4.1**(`DD-RM-05`)이 갖는다.
+> 스키마는 `ai_agent_skills/documents/SDD/sub/SDD_rule_monitoring/04_relation.md` **§4.1**(`DD-RM-05`)이 갖는다.
 > 이 문서는 **쓰는 법**을 판정 순서로 다시 세운 것이며, 값이 어긋나면 **정본이 이긴다**.
 
 > 이 문서는 **운영 매뉴얼**(설치·명령·규칙 작성법)이다.

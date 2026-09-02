@@ -4,7 +4,7 @@ updated: 2026-08-29
 status: reviewed
 tag: t266233974930
 source:
-  - documents/SDD/skill_layer_design.md
+  - documents/SDD/sub/SDD_Skills.md
   - skills/
 ---
 
@@ -13,7 +13,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"skill 15개 중 무엇이 규격에서 벗어나 있고, 그중 무엇이 «열린» 것인가"* |
-| **답하지 않는 것** | 규격 자체 — 정본은 [skill_layer_design](../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 |
+| **답하지 않는 것** | 규격 자체 — 정본은 [SDD_Skills](../SDD/sub/SDD_Skills.md)<!--r455557823047--> §1.1 |
 | **성격** | **박제** — 2026-08-29 의 사실이다. 이후 갱신하지 않는다([WP-21]<!--r476959438020-->) |
 | **계기** | `doc-seed` 를 세우기 전에 *"본보기가 규격에 맞나"* 를 먼저 물었다(사용자 지시) |
 
@@ -27,7 +27,7 @@ source:
 
 ## 1. 규격은 넷을 요구한다
 
-[skill_layer_design](../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 이 정본이다.
+[SDD_Skills](../SDD/sub/SDD_Skills.md)<!--r455557823047--> §1.1 이 정본이다.
 
 | 요구 | 조건 |
 |---|---|

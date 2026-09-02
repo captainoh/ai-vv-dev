@@ -67,7 +67,7 @@ tag: t647190278971
 
 | 파일 | 어느 Phase 가 |
 |---|---|
-| `SDD/documentation_system_design.md` · `SDD/SDD_Top.md` | **Phase 3** |
+| `SDD/sub/SDD_documentation_system.md` · `SDD/SDD_Top.md` | **Phase 3** |
 | `documentation_system/04_format.md` | **Phase 4** |
 | `Implementation/rule_monitoring/helpers/feature_plan.md` | **Phase 5~7** |
 | `Implementation/documentation_system/feature_plan.md` | **Phase 4** 에서 함께 본다 |
@@ -121,7 +121,7 @@ tag: t647190278971
       gen_tags 는 `SR-53`·`SR-55`~`60` 을 **직접 이행**한다
 - [x] **Phase 3 의 내 결론이 증상 처치였다** — *"Phase 파일에 implements 를 걸면 된다"* 는
       원인이 아니라 결과를 만졌다
-- [x] [`SDD/tag_tool_design.md`](../../SDD/tag_tool_design.md)<!--r400381723350--> **신설**(C안 · 사용자 결정) — `DD-TT-01`~`05`
+- [x] [`SDD/sub/SDD_tag_tool.md`](../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> **신설**(C안 · 사용자 결정) — `DD-TT-01`~`05`
 - [x] **C안의 위험을 문서 안에 못 박았다** — 저쪽은 **정책**, 이쪽은 **구조**.
       양쪽 머리글·§5 에 같은 선을 적었다
 - [x] `SDD_Top` §2 등재 · `06_helper` 에 **「gen_tags 는 helper 가 아니다」** 한 줄

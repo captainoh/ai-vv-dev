@@ -6,7 +6,7 @@ tag: t226863974215
 source:
   - documents/SyRS/SyRS.md
   - documents/documentation_system/04b_reference.md
-  - documents/SDD/documentation_system_design.md
+  - documents/SDD/sub/SDD_documentation_system.md
 ---
 
 # 숨을 수 없는 자리의 표기를 정한다 — 계획

@@ -5,7 +5,7 @@ status: draft
 tag: t709545326309
 implements: [DD-TM-01, DD-TM-03]
 source:
-  - documents/SDD/typed_manifest_design.md
+  - documents/SDD/sub/SDD_Deploy.md
   - install/install.ps1
   - install/sync_all.ps1
   - manifest.yaml
@@ -15,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/typed_manifest_design.md`](../../../SDD/typed_manifest_design.md)<!--r993724034032--> — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **상위** | [`../../../SDD/sub/SDD_Deploy.md`](../../../SDD/sub/SDD_Deploy.md)<!--r993724034032--> — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r119602390939--> |
 | **대상** | `install/install.ps1` · `install/sync_all.ps1` — **함께 움직이는 둘** |
 | **만든 경위(박제)** | [`Works/memory_rename`](../../../Works/memory_rename/work_plan.md)<!--r876464385462--> · [`Works/stale_cleanup`](../../../Works/stale_cleanup/walkthrough.md)<!--r568284025858--> · [`Works/mcp_integration`](../../../Works/mcp_integration/work_plan.md)<!--r324274611038--> |

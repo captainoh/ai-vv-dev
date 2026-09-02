@@ -10,7 +10,7 @@ source: [tests/]
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §9` — [SR-17]<!--r752303719889--> 을 이행한다 |
 | **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
 | **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
@@ -35,7 +35,7 @@ source: [tests/]
 | 실행 | `python -m pytest tests` — **정본**([SR-17]<!--r752303719889--> 검증 칸) |
 | **언제** | **`check_all` 13단계**가 «코드를 고쳤을 때» 함께 돌린다 — 규격은 §2.5([SR-73]<!--r198006157012-->) |
 | 🔴 안 되는 것 | `unittest discover` — **맨 함수를 수집하지 않아** 조용히 빠진다(2026-08-25) |
-| 안내 | [`tests/README.md`](../../../tests/README.md) — 무엇이 덮이지 «않았는지» 도 그쪽이 적는다 |
+| 안내 | [`tests/README.md`](../../../../tests/README.md) — 무엇이 덮이지 «않았는지» 도 그쪽이 적는다 |
 
 ### 9.1 무엇을 시험하나 — 경계
 
@@ -57,7 +57,7 @@ source: [tests/]
 
 | 무엇 | 값 |
 |---|---|
-| 도구 | [`tests/mutate.py`](../../../tests/mutate.py) |
+| 도구 | [`tests/mutate.py`](../../../../tests/mutate.py) |
 | 방식 | 코드를 일부러 망가뜨려 **그 자리를 지키던 시험이 붉어지는지** 본다 |
 | 재료 | 뮤테이션 하나 = **과거에 실제로 났던 결함** 하나 |
 | 언제 | 시험을 새로 쓰거나 검사기를 크게 고친 뒤 — 매번은 아니다 |
@@ -158,7 +158,7 @@ source: [tests/]
    그것을 빼먹어 판을 한 번 더 썼다.
 
 **심어 보지 않으면 셋 다 「통과」로 보인다** 🔴. 실물 경위는
-[`surface_c2_target`](../../Works/surface_c2_target/walkthrough.md)<!--r227965190663--> §1.4.
+[`surface_c2_target`](../../../Works/surface_c2_target/walkthrough.md)<!--r227965190663--> §1.4.
 
 ---
 
@@ -187,7 +187,7 @@ source: [tests/]
 손으로 적은 값은 코드와 **다른 근거**로 틀림을 잡아 주는 값이 있다.
 그 값이 실현된 적이 없고 낡기만 했다면 파생시킨다.
 
-경위: [`family_table_copies`](../../Works/family_table_copies/walkthrough.md)<!--r400439845726-->
+경위: [`family_table_copies`](../../../Works/family_table_copies/walkthrough.md)<!--r400439845726-->
 
 ## 변경이력
 

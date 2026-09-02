@@ -38,7 +38,7 @@ tag: t288422277173
 ### 폴더 표가 아니라 예외로 간 근거
 
 `FOLDER_TYPES` 에 값을 더하면 **새 폴더가 생길 때마다 또 더해야 한다**(`rule_file` 선례).
-실물이 그것을 요구한다 — `documents/SDD/rule_monitoring/` 처럼 **등록된 폴더 안에**
+실물이 그것을 요구한다 — `documents/SDD/sub/SDD_rule_monitoring/` 처럼 **등록된 폴더 안에**
 폴더가 된 문서가 선다. 폴더 표로 갔다면 `SDD` 에 값 둘을 더했어야 했다.
 
 ### 실측 — 이 자리가 비어 있어 무슨 일이 났나

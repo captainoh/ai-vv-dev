@@ -228,7 +228,7 @@ python ...\scripts\check_docs.py --root <project> --metrics        # (2) 그 저
 그 출력의 첫 줄이 **파일의 자리와 유무**를 알려 준다.
 
 **임계값만이면 대개 안 만든다** — 기본값이 곧 현재 동작이라 없어도 같은 판정이 나온다.
-분포가 크게 달라 조여야 할 때만 만든다([`SDD` §5.1](../SDD/rule_monitoring/05_thresholds.md)<!--r214130400267-->).
+분포가 크게 달라 조여야 할 때만 만든다([`SDD` §5.1](../SDD/sub/SDD_rule_monitoring/05_thresholds.md)<!--r214130400267-->).
 
 **그러나 열쇠 셋은 «임계값이 아니라 사실» 이라 다르다** — `src_dirs`·`ref_marks`·`section_marks` 다.
 안 두면 기본값이 «틀린다». `src_dirs` 는 [SR-75]<!--r586499091243--> 가, 나머지는 [SR-77]<!--r782320190186--> 이 연 자리다.

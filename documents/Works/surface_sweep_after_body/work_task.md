@@ -34,24 +34,24 @@ tag: t231363794849
 | # | 파일 | 줄 |
 |--:|---|---|
 | 1 | `SyRS/SyRS.md` | L18, L49, L129 |
-| 2 | `SDD/rule_monitoring/01_categories.md` | L126, L147, L209 |
-| 3 | `SDD/rule_monitoring/02_overview.md` | L688 |
-| 4 | `SDD/rule_monitoring/03b_hook_answer.md` | L211 |
-| 5 | `SDD/rule_monitoring/03c_hook_code.md` | L66, L265, L271 |
-| 6 | `SDD/rule_monitoring/03d_hook_session.md` | L65, L81 |
-| 7 | `SDD/rule_monitoring/04_relation.md` | L158, L257, L606 |
-| 8 | `SDD/rule_monitoring/06_helper.md` | L30 |
-| 9 | `SDD/rule_monitoring/07_tests.md` | L44, L45, L46 |
-| 10 | `SDD/rule_monitoring/08_chain.md` | L64, L75, L119 |
-| 11 | `SDD/skill_layer_design.md` | L67, L117, L147 |
-| 12 | `SDD/typed_manifest_design.md` | L371 |
+| 2 | `SDD/sub/SDD_rule_monitoring/01_categories.md` | L126, L147, L209 |
+| 3 | `SDD/sub/SDD_rule_monitoring/02_overview.md` | L688 |
+| 4 | `SDD/sub/SDD_rule_monitoring/03b_hook_answer.md` | L211 |
+| 5 | `SDD/sub/SDD_rule_monitoring/03c_hook_code.md` | L66, L265, L271 |
+| 6 | `SDD/sub/SDD_rule_monitoring/03d_hook_session.md` | L65, L81 |
+| 7 | `SDD/sub/SDD_rule_monitoring/04_relation.md` | L158, L257, L606 |
+| 8 | `SDD/sub/SDD_rule_monitoring/06_helper.md` | L30 |
+| 9 | `SDD/sub/SDD_rule_monitoring/07_tests.md` | L44, L45, L46 |
+| 10 | `SDD/sub/SDD_rule_monitoring/08_chain.md` | L64, L75, L119 |
+| 11 | `SDD/sub/SDD_Skills.md` | L67, L117, L147 |
+| 12 | `SDD/sub/SDD_Deploy.md` | L371 |
 
 ### `C1` 2건
 
 | # | 파일 | 줄 |
 |--:|---|---|
-| 1 | `SDD/rule_monitoring/03d_hook_session.md` | L132, L155, L156 |
-| 2 | `SDD/rule_monitoring/08_chain.md` | L83, L141 |
+| 1 | `SDD/sub/SDD_rule_monitoring/03d_hook_session.md` | L132, L155, L156 |
+| 2 | `SDD/sub/SDD_rule_monitoring/08_chain.md` | L83, L141 |
 
 ## 1단 — `C2` 12건 🟢 (2026-09-01)
 

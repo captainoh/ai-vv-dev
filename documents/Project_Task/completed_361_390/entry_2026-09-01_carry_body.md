@@ -60,7 +60,7 @@ cannot prompt for, so it was auto-denied
 | 1 | `keep_failure()` — 실패 갈래 셋에서 남긴다 | `scripts/check_surface.py` |
 | 2 | 본문을 줄 번호와 함께 싣는다 · 「읽어라」를 뺀다 | `scripts/gen_surface_prompt.py` |
 | 3 | 전달을 **stdin** 으로 — 인자 한계 32,767자를 넘는다 | `scripts/check_surface.py` |
-| 4 | §3.11 에 두 소절 | `SDD/rule_monitoring/03a_hook_doc.md` |
+| 4 | §3.11 에 두 소절 | `SDD/sub/SDD_rule_monitoring/03a_hook_doc.md` |
 | 5 | 시험 9건 | `tests/test_gen_surface_prompt.py` · `test_check_surface.py` |
 
 ## 실증 — 50% → 0%

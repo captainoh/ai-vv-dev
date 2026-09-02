@@ -4,7 +4,7 @@ updated: 2026-08-06
 status: closed
 tag: t171521470971
 source:
-  - documents/SDD/rule_monitoring_design.md
+  - documents/SDD/sub/SDD_rule_monitoring.md
   - scripts/check_answer.py
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD` rule_monitoring_design.md](../../SDD/rule_monitoring_design.md) — 절 구성과 제목 |
+| **변경 대상** | [`SDD` rule_monitoring_design.md](../../SDD/sub/SDD_rule_monitoring.md) — 절 구성과 제목 |
 | **왜** | 2,022줄 · 65.8k 토큰으로 **한 번에 읽히지 않는다**. 나누기 전에 **경계를 먼저 세운다** |
 | **작성자** | Claude (Opus 5, 1M context) |
 

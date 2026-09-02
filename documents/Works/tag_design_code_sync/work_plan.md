@@ -4,7 +4,7 @@ updated: 2026-08-23
 status: closed
 tag: t809232459814
 source:
-  - documents/SDD/tag_tool_design.md
+  - documents/SDD/sub/SDD_tag_tool.md
   - scripts/gen_tags.py
   - documents/documentation_system/04_format.md
 ---

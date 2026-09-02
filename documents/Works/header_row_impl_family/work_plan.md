@@ -71,7 +71,7 @@ source:
 | 대상 | 영향 | 조치 |
 |------|------|------|
 | `scripts/check_docs.py` | `HEADER_ROWS` 2행 | 규격을 **먼저** 고친 뒤 |
-| `documents/SDD/rule_monitoring/02_overview.md` | `검사 D12` 설명의 계열 목록 | 함께 갱신 |
+| `documents/SDD/sub/SDD_rule_monitoring/02_overview.md` | `검사 D12` 설명의 계열 목록 | 함께 갱신 |
 | `tests/test_check_docs.py` | 새 계열 사례 | 회귀에 더한다 |
 | `feature_plan` 4건 · `feature_task` 11건 | 머리글 행 | 실물 정비 |
 

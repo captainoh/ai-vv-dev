@@ -10,7 +10,7 @@ source: [tests/test_eol_write.py]
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §11` — [SR-18]<!--r838906753666--> 을 이행한다 |
 | **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
 | **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
@@ -69,7 +69,7 @@ source: [tests/test_eol_write.py]
 | **2026-09-01** | 답변 로그가 전량 `CRLF` 였다 | **원인을 낱말로 적었다** → §11.1 |
 
 **세 번째에 회귀 시험으로 올렸다** — 고친 도구는 `check_doc_staleness` · `normalize_frontmatter` ·
-`relink_docs` 셋이다. 경위: [`crlf_write_fix`](../../Works/crlf_write_fix/walkthrough.md)<!--r439103977117-->
+`relink_docs` 셋이다. 경위: [`crlf_write_fix`](../../../Works/crlf_write_fix/walkthrough.md)<!--r439103977117-->
 
 ### 11.3 이 규칙이 사는 자리
 
@@ -78,7 +78,7 @@ source: [tests/test_eol_write.py]
 | 요구 | `SyRS` **[SR-18]<!--r838906753666-->** — 품질 |
 | 설계 | **이 절**([DD-RM-10]<!--r962239496057-->) |
 | 시험 | `tests/test_eol_write.py` |
-| 절차 | [`Guide/system_internals`](../../Guide/system_internals.md)<!--r471284716543--> — 신선도 절의 세부 |
+| 절차 | [`Guide/system_internals`](../../../Guide/system_internals.md)<!--r471284716543--> — 신선도 절의 세부 |
 
 **절차 문서에만 있던 규칙이었다** — 2026-08-17 에 요구·설계로 올렸다(승격).
 
@@ -109,7 +109,7 @@ source: [tests/test_eol_write.py]
 2026-08-27 의 **넷째** 사고가 그 자리에서 났다.
 
 **요구를 넓히지 않고 «신설» 했다** 🔴 — [SR-66]<!--r822742061632--> 이다.
-넓히면 원인 축만 지켜져도 그 요구가 채워진 것으로 읽힌다([`doc-syrs`](../../../skills/doc-syrs/SKILL.md) 「넓히지 않고 신설한다」).
+넓히면 원인 축만 지켜져도 그 요구가 채워진 것으로 읽힌다([`doc-syrs`](../../../../skills/doc-syrs/SKILL.md) 「넓히지 않고 신설한다」).
 
 | 축 | 무엇을 재나 | 어디 |
 |---|---|---|
@@ -133,7 +133,7 @@ source: [tests/test_eol_write.py]
   안 걸린다. **넷째 사고가 그 자리에서 났다.**
   🔴 **2026-08-17 판정을 뒤집지 않았다** — *「경로마다 시험이 필요하다」* 는 그대로다.
   결과 축은 **소스 밖에서 들어오는 것**만 맡는다.
-  경위: [318차](../../Project_Task/completed_301_330/entry_2026-08-28_doc_line_endings.md)<!--r175955648063-->
+  경위: [318차](../../../Project_Task/completed_301_330/entry_2026-08-28_doc_line_endings.md)<!--r175955648063-->
 
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§11` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

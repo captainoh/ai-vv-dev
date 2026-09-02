@@ -10,7 +10,7 @@ tag: t115367189860
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> |
-| **변경 대상** | [skill_layer_design](../../../../SDD/skill_layer_design.md)<!--r455557823047--> §1.1 · §1.3 |
+| **변경 대상** | [SDD_Skills](../../../../SDD/sub/SDD_Skills.md)<!--r455557823047--> §1.1 · §1.3 |
 | **판정** | [ADR-0024](../../../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):

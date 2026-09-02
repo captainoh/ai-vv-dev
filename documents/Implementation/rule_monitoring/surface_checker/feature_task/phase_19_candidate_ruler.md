@@ -9,7 +9,7 @@ tag: t461806466879
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `surface_candidates`: `TIME` · `SDD/rule_monitoring/01_categories.md` |
+| **변경 대상** | `surface_candidates`: `TIME` · `SDD/sub/SDD_rule_monitoring/01_categories.md` |
 | **경위** | [`candidate_volume_ruler`](../../../../Works/candidate_volume_ruler/work_plan.md)<!--r664177523638--> |
 | **계측기** | `Works/candidate_volume_ruler/count_c2_volume.py` — `--both` · `--census` |
 

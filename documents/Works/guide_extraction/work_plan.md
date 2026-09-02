@@ -3,7 +3,7 @@ type: work_plan
 updated: 2026-07-30
 status: closed
 tag: t533105971361
-source: [README.md, HANDOVER.md, documents/SDD/typed_manifest_design.md, documents/SyRS/SyRS.md]
+source: [README.md, HANDOVER.md, documents/SDD/sub/SDD_Deploy.md, documents/SyRS/SyRS.md]
 ---
 
 # `Guide/` 추출 — 절차를 한 곳으로 모으고 루트 README 를 링크로 좁힌다 (계획)
@@ -217,7 +217,7 @@ HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 | `documents/Guide/install.md` | **신설** | 1 |
 | `documents/Guide/workflow.md` | **신설** | 1 |
 | `documents/Guide/verify.md` | **신설** | 1 |
-| `documents/SDD/typed_manifest_design.md` | §5.0~§5.5 → Guide 링크 (§5.4 는 한 단락 남김) · 개정 이력 rev.19 | 3 |
+| `documents/SDD/sub/SDD_Deploy.md` | §5.0~§5.5 → Guide 링크 (§5.4 는 한 단락 남김) · 개정 이력 rev.19 | 3 |
 | `ai_agent_skills/CLAUDE.md` | §1 불변식에 *"마커 안 내용"* 보충 | 3 |
 | `README.md` (루트) | **전면 축약** — §3.6 구성으로 | 4 |
 | `HANDOVER.md` | **삭제** | 5 |

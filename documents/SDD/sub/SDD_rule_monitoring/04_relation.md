@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../rule_monitoring_design.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
+| **진입점** | [감시 층 설계](../SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §4` |
 | **먼저 읽을 것** | `SDD §1` 범주 `A+` → [01_categories.md](01_categories.md)<!--r475985684991--> |
 | **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
@@ -137,10 +137,10 @@ source:
   *«고친 경우와 구분하지 못해 매번 같은 화면이 된다»* 였는데,
   **집합 차이**(`-` 쪽에만 있는 캡처)가 그 구분을 한다. 근거가 사라져 판정을 열었다.
   실측(30커밋 · 한 커밋 단위): 정규식 25(83%) · 집합 차이 19(63%).
-  경위: [Phase 88](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_88.md)<!--r214679206556-->
+  경위: [Phase 88](../../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_88.md)<!--r214679206556-->
 - **방향은 양쪽 다 쓴다.** 사슬은 위에서 아래로 내려가지만(상위가 바뀌면 하위가 낡는다),
   **하위를 신설하면 상위의 «머리글» 이 낡으므로** 되돌아 올라가는 줄도 필요하다.
-- 경위: [진척](../../Implementation/rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> `relation_checkers` Phase 14
+- 경위: [진척](../../../Implementation/rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> `relation_checkers` Phase 14
 
 #### 조건은 «대리 지표» 다 — 전제가 깨지면 조용히 틀린다
 
@@ -160,7 +160,7 @@ source:
   설계 문서 어디서나 쓰이는 형태라 구분되지 않아 한계로 둔다.
 - 일반화 — 대리 지표를 쓰는 조건은 그 전제를 `note` 에 적어 둔다.
   적어 두지 않으면 전제가 깨진 것을 **깨진 뒤에도 모른다.**
-- 경위: [계획서 §6.7 사각지대](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r727614549535-->
+- 경위: [계획서 §6.7 사각지대](../../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r727614549535-->
 
 **같은 실패가 2026-08-26 에 두 번째로 났다.** 닻 승계 개편이 예정 항목의 첫 칸을
 `13` 에서 `[Q-146]<!--t번호-->` 로 바꿨고, 규칙 `queue-item-closed` 가
@@ -170,7 +170,7 @@ source:
   **규칙을 세우는 것과 지키게 하는 것이 다르다** — 기계가 못 세는(count) 자리다.
 - 기계로 못 잡는 이유 — *"이 정규식이 어느 표기에 기대나"* 는 정규식을 **읽어야** 안다(요구 [SR-28]<!--r760533883870-->).
 - 대신 둔 것 — 계약 파일에 *«`Project_Task.md` 의 행 표기를 바꾸면 이 줄도 함께 본다»* 를 적었다.
-- 경위: [Phase 88](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_88.md)<!--r214679206556-->
+- 경위: [Phase 88](../../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_88.md)<!--r214679206556-->
 
 #### 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다
 
@@ -343,7 +343,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 - **두 벌을 남긴 근거가 실측으로 무너졌다.** *"`--scan` 기본값이 달라 공유하면 불편해진다"* 였는데,
   `documents` 만으로 돌려도 결과가 **글자 하나 다르지 않았다** — 그 저장소의 `tests`·`app` 에 `source:` 가 **0건**이다.
 - **미루는 동안 실제로 한 번 갈라졌다**(같은 날 · `is_immutable` 정의 누락).
-  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../../Works/staleness_dedup/work_task.md)<!--r830326461694-->.
+  **규율로 막히지 않았고 잡아 준 것은 «실행» 이었다** — 경위: [진척](../../../Works/staleness_dedup/work_task.md)<!--r830326461694-->.
 - **`Dev_Wiki/provenance.py` 는 남는다** — 같은 아이디어의 조상이나 **대상이 위키 노트**라
   다른 도구이고, 위키는 **2026-07-27 동결**이다.
 
@@ -440,7 +440,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
              sha256(scripts/check_answer.py) = 9e30…  ≠ 4f2a…  → STALE
              sha256(hooks/hooks.json)        = b7c1…  = b7c1…  → OK
 
-             ⚠ STALE  documents/SDD/rule_monitoring_design.md
+             ⚠ STALE  documents/SDD/sub/SDD_rule_monitoring.md
                       ← 소스 변경됨: scripts/check_answer.py
 
 (5) 판단   사람·AI 가 그 문서를 열어 §3.2 서술이 아직 맞는지 «읽는다»
@@ -453,7 +453,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 
 ```text
    check_doc_staleness.py --who-uses hooks/session_close_notice.py
-     → documents/SDD/rule_monitoring_design.md
+     → documents/SDD/sub/SDD_rule_monitoring.md
 ```
 
 **방향이 반대다** — 위 (4) 는 *"이 문서의 근거가 바뀌었나"* 를 **문서에서 출발해** 묻고,
@@ -525,7 +525,7 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 이 층이 판정을 하지 않기로 한 선택의 대가다.
 
 **대응은 절차 한 줄뿐이다** — *"«근거» 의 diff 를 «먼저» 본다"*
-([`doc-work`](../../../skills/doc-work/SKILL.md) §2.7). 해시는 *"바뀌었다"* 만 말하고
+([`doc-work`](../../../../skills/doc-work/SKILL.md) §2.7). 해시는 *"바뀌었다"* 만 말하고
 **무엇이 바뀌었는지는 안 주므로**, 문서만 읽으면 고칠 것을 기억에 의존하게 된다.
 
 #### 「변경 계약과 잇는다」 — 무엇을 어떻게 거나
@@ -613,14 +613,14 @@ L2 진입점을 고치면 그것이 다시 L1 규칙에 걸려 L1 진입점을 �
 **커밋 전까지 결과가 같고**, 신선도는 `--update` 전까지 같은 `STALE` 을 낸다.
 **값을 하는 자리(커밋 직전)에 harness 이벤트가 없다** — 그것이 수동인 근본 이유다.
 
-> **그래서 「부를 자리」를 하나로 모았다 (2026-08-03)** — [doc-work](../../../skills/doc-work/SKILL.md) §2.7 이
+> **그래서 「부를 자리」를 하나로 모았다 (2026-08-03)** — [doc-work](../../../../skills/doc-work/SKILL.md) §2.7 이
 > **변경 계약 → 신선도 → 상태 검사기** 를 이 순서로 부른다.
 > **도입 사다리 2단과 다른 것이다** — 2단은 `doc-verify`(검사 «도구» 묶음)에 얹는 것이고,
 > 이쪽은 `doc-work`(작업 «절차»)에 넣은 것이다. **2단은 미도달이다**(2026-08-06 기준)**.**
 
 #### 검증 둘은 1단이 다 채운다 — 「거짓 신선」은 검증이 아니다
 
-[`SyRS §1.1`](../../SyRS/SyRS.md)<!--r689615740742--> 이 [SR-34]<!--r548586679669--> 의 검증을 **둘로** 정한다.
+[`SyRS §1.1`](../../../SyRS/SyRS.md)<!--r689615740742--> 이 [SR-34]<!--r548586679669--> 의 검증을 **둘로** 정한다.
 
 | 검증 | 어느 단이 채우나 |
 |---|---|

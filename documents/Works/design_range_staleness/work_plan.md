@@ -5,7 +5,7 @@ status: closed
 tag: t862625136556
 source:
   - scripts/check_docs.py
-  - documents/SDD/tag_tool_design.md
+  - documents/SDD/sub/SDD_tag_tool.md
 ---
 
 # 설계 항목 «범위» 표기가 낡는 것을 잰다 — 예정 109 · 계획

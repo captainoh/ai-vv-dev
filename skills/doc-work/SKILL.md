@@ -386,7 +386,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <루트>   # 🔴 이 순�
 ```bash
 python <ai_agent_skills>/scripts/check_change_contract.py --root <루트>   # 1) 함께 고칠 곳이 남았나
 python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루트>   # 2) 근거가 바뀐 문서가 있나
-python <ai_agent_skills>/scripts/check_docs.py           --root <루트>   # 3) 서식·규격
+python <ai_agent_skills>/scripts/check_docs.py --axis-dirs profiles --root <루트>  # 3) 서식·규격
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
@@ -400,6 +400,10 @@ python <ai_agent_skills>/scripts/check_docs.py --docs profiles --root <루트>  
 python -m pytest tests -q                                                        # 13) 회귀 시험 — 코드를 고쳤을 때만
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```
+
+**3 의 `--axis-dirs` 는 «자기 축이 열린 폴더» 다**(2026-09-02 · `ADR-0035`) — 안 주면
+그 자리가 **주 축과 자기 축 두 곳에서** 판정된다. `check_all` 로 부르면 자동으로 붙으므로
+**손으로 3단계만 부를 때만** 신경 쓰면 된다. 값은 `check_all.axis_dirs()` 가 정본이다.
 
 **`--sync-refs` 는 검사가 아니라 «맞추는» 것이다** — `--check` 가 어긋남을 알리면 이것으로 고친다.
 `skills/` 와 `documents/` 의 절 참조에 **이름과 숨은 번호**를 붙이고 유지한다([체계 §4.3]<!--r578290112078-->).

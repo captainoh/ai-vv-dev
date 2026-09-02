@@ -3083,7 +3083,8 @@ def directives(line: str) -> set[str]:
 
 
 def check_tags(root: Path, docs_dir: Path,
-               deploy_root: Path | None = None) -> list[Finding]:
+               deploy_root: Path | None = None,
+               axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
     """D15 Tag 표기가 규격 밖이거나 참조가 닻을 못 찾는다 (체계 §4.3.1 · 2026-08-18).
 
     🔴 «사전이 최신인가» 는 보지 않는다 — `check_all` 10단계(`gen_tags.py --check`)의
@@ -3114,10 +3115,16 @@ def check_tags(root: Path, docs_dir: Path,
     #       3단계·6단계·7단계에 세 번 뜬다. 한 자리는 «한 번만» 판정받는다.
     #    🔴 축을 «여는» 것과 다르다 — 넓어지는 것은 이 검사뿐이고 서식 검사는 따라오지
     #       않는다(ADR-0019). 배포 조각은 frontmatter 규격이 맞지 않는다(ADR-0015).
+    #    🔴 «자기 축이 열린» 자리는 뺀다 (2026-09-02 · Q-200 · ADR-0035).
+    #       `profiles/` 가 `check_all` 14단계를 얻자 같은 D15 가 두 축에서 떴다
+    #       (실측: 결함 하나 → 3단계 1건 · 14단계 1건). 축마다 기준선이 따로라
+    #       굳히면 두 곳에 남는다. 목록은 `check_all` 이 자기 CHECKS 에서 뽑아 준다 —
+    #       여기 리터럴로 두면 축을 열고 닫을 때 두 벌이 갈라진다.
     judged = [docs_dir]
     is_main = docs_dir.resolve() == home.resolve() or not home.is_dir()
     if is_main:
-        judged += [d for d in extra_anchor_dirs if d.is_dir()]
+        judged += [d for d in extra_anchor_dirs
+                   if d.is_dir() and d.name not in axis_dirs]
     # 🔴 «파일 닻» 은 frontmatter 에 산다 (체계 §4.3.1 · ADR-DS-0021).
     #    본문만 훑으면 그 번호를 가리키는 참조가 통째로 «닻이 없다» 로 보고된다.
     #    `Tag.md` 도 담는다 — 본문은 건너뛰지만 그 파일 «자신» 은 가리킴의 대상이다.
@@ -5260,7 +5267,8 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
 
 
 def run(root: Path, docs: str, th: Thresholds | None = None,
-        deploy_root: Path | None = None) -> list[Finding]:
+        deploy_root: Path | None = None,
+        axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
     docs_dir = root / docs
     if not docs_dir.is_dir():
         print(f"[check_docs] 문서 디렉토리가 없다: {docs_dir}", file=sys.stderr)
@@ -5317,7 +5325,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_section_counts(root, docs_dir)
     findings += check_unit_design(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
-    findings += check_tags(root, docs_dir, deploy_root)
+    findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
     findings += check_source_refs(root, docs)
     findings += check_lang_coverage(root, docs)
     findings += check_src_coverage(root, docs)
@@ -5584,6 +5592,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="문서 서식·정합성 검사 (읽기 전용)")
     ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
     ap.add_argument("--docs", default="documents", help="문서 디렉토리 이름")
+    # 🔴 «자기 축이 열린» 폴더 — 주 축이 그 자리를 판정하지 않는다 (Q-200 · ADR-0035).
+    #    정본은 `check_all.CHECKS` 다 — 여기 기본값을 두면 두 벌이 갈라진다.
+    ap.add_argument("--axis-dirs", nargs="*", default=[], dest="axis_dirs",
+                    metavar="DIR", help="자기 검사 축이 열린 폴더 (주 축의 보충 판정에서 뺀다)")
     ap.add_argument("--json", action="store_true", help="기계용 출력")
     ap.add_argument("--strict", action="store_true", help="경고(W·L·F2·D1)도 실패로 본다")
     ap.add_argument("--metrics", action="store_true",
@@ -5654,7 +5666,8 @@ def main() -> int:
         return 1 if (errors or (args.strict and findings)) else 0
     else:
         findings = run(root, args.docs, th,
-                       Path(args.deploy_root).resolve() if args.deploy_root else None)
+                       Path(args.deploy_root).resolve() if args.deploy_root else None,
+                       tuple(args.axis_dirs))
 
     if args.json:
         print(json.dumps([f.__dict__ for f in findings], ensure_ascii=False, indent=2))

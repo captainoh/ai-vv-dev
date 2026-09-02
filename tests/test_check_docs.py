@@ -2438,6 +2438,54 @@ class SupplementAxisTest(unittest.TestCase):
         self.assertEqual(len([f for f in main if "2곳에 있다" in f.message]), 1)
         self.assertEqual([f for f in side if "2곳에 있다" in f.message], [])
 
+    def test_an_opened_axis_is_dropped_from_the_main_axis(self):
+        """🔴 Q-200 의 본체 — 그 폴더가 «자기 축» 을 얻으면 주 축은 안 맡는다.
+
+        축마다 기준선이 따로라, 굳히면 같은 위반이 두 곳에 남는다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/x.md", "본문뿐이다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n[짧은번호]<!--t12345-->\n", encoding="utf-8")
+            main = C.check_tags(r.root, r.root / "documents",
+                                axis_dirs=("profiles",))
+            own = C.check_tags(r.root, r.root / "profiles",
+                               axis_dirs=("profiles",))
+        self.assertEqual(main, [], "축이 열린 자리를 주 축이 또 판정했다")
+        self.assertEqual([f.code for f in own], ["D15"], "자기 축이 그 자리를 놓쳤다")
+
+    def test_a_place_without_an_opened_axis_is_still_judged(self):
+        """🔴 SR-64 회귀 — 목록에 없는 보충 자리는 «여전히» 주 축이 맡는다.
+
+        여기가 새면 사각지대가 생긴다. 중복을 없애려다 «침묵» 을 만드는 것이
+        이 변경의 유일한 위험이다.
+        """
+        with TempRepo() as r:
+            r.doc("documents/x.md", "본문뿐이다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n[짧은번호]<!--t12345-->\n", encoding="utf-8")
+            out = C.check_tags(r.root, r.root / "documents",
+                               axis_dirs=("directives",))
+        self.assertEqual([f.code for f in out], ["D15"])
+        self.assertIn("profiles/rule.md", out[0].path)
+
+    def test_anchors_are_still_collected_from_a_dropped_place(self):
+        """🔴 «판정» 만 뺀다 — 닻 «수집» 은 그대로다.
+
+        빼는 것을 잘못 잡으면 그 자리의 닻을 가리키는 참조가 전량
+        「닻이 없다」로 뜬다(2026-08-18 실측 127건과 같은 형태).
+        """
+        with TempRepo() as r:
+            r.doc("documents/x.md", "[가리킴]<!--r500305489772--> 를 본다\n")
+            (r.root / "profiles").mkdir()
+            (r.root / "profiles" / "rule.md").write_text(
+                "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
+            out = C.check_tags(r.root, r.root / "documents",
+                               axis_dirs=("profiles",))
+        self.assertEqual([f for f in out if "닻이 없다" in f.message], [])
+
     def test_supplement_anchor_still_resolves_references(self):
         """보충 축을 앞으로 옮겨도 «미해소 참조» 판정은 그대로 선다."""
         with TempRepo() as r:

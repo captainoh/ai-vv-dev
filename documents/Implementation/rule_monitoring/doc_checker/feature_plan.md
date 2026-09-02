@@ -496,6 +496,18 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ---
 
+### 7.7 축을 열자 «두 축이 같은 자리를 판정했다» (2026-09-02)
+
+§7.6 이 연 14단계가 곧바로 결함을 낳았다 — `anchor_extra` 가
+«닻이 **사는** 자리» 와 «주 축이 **판정을 맡는** 자리» 를 겸했기 때문이다.
+
+**`check_all` 이 자기 `CHECKS` 에서 열린 축을 뽑아 `--axis-dirs` 로 넘긴다.**
+§7.4 가 정한 «열쇠는 단계 이름» 과 같은 형태다 — **정본을 하나로 둔다.**
+
+판정은 [ADR-0035](../../../Decisions/0035_split_anchor_home_from_axis.md)<!--r742487096965--> 다.
+
+---
+
 ## 8. 검사 `D5` — 완료 등재가 «경위»를 가리키지 않는다 [계획서 §8 D5]<!--t587517201938-->
 
 ### 8.1 계기 — 절차를 안 밟은 것이 등재에만 흔적을 남겼다
@@ -620,6 +632,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-02 (2차)** — **§7.7 을 더했다** — 14단계를 연 결과 같은 자리가
+  두 축에서 판정되어 `--axis-dirs` 로 갈랐다([ADR-0035](../../../Decisions/0035_split_anchor_home_from_axis.md)<!--r742487096965-->).
+  경위: [`axis_vs_anchor_home`](../../../Works/axis_vs_anchor_home/walkthrough.md)<!--r793836848430-->
 
 - **2026-09-02** — **§7.6 을 더했다** — 같은 형태를 `profiles/` 에 적용했다(`check_all` 14단계 · [ADR-0034](../../../Decisions/0034_open_profiles_doc_axis.md)<!--r960093587746-->).
   §7 의 판단은 고치지 않았다 — 낡은 것이 아니라 **쓰는 자리가 하나 늘었다.**

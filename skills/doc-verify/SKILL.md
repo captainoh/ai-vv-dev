@@ -90,6 +90,10 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # �
 > **열두째가 붙었다 (2026-08-28 · 체계 `v8.152`)** — `gen_traceability.py --check` 다.
 > `documents/Traceability.md` 의 **표 본문**이 사슬과 맞나 본다. 판단 구역은 사람의 것이라 안 본다.
 
+> **셋째가 «열린 축 목록» 을 받는다 (2026-09-02 · `ADR-0035`)** — `--axis-dirs` 다.
+> 자기 축을 얻은 폴더를 주 축이 **또 판정하지 않게** 한다 — 안 그러면 같은 위반이 두 곳에서 뜨고
+> **축마다 기준선이 따로**라 굳히면 둘 다 남는다. 값은 `check_all` 이 자기 `CHECKS` 에서 뽑는다.
+>
 > **열넷째가 붙었다 (2026-09-02 · `ADR-0034`)** — `check_docs.py --docs profiles` 로
 > **배포 조각**을 본다. `profiles/` 는 `documents/` 밖이라 셋째가 못 본다.
 > **번호가 실행 순서와 어긋난다** — 13 은 회귀 시험이 이미 갖고 있고,

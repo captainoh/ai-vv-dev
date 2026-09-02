@@ -35,6 +35,33 @@ class TestSkipKeys(unittest.TestCase):
         self.assertNotIn("3) 서식·규격", A.SKIP_IF_MISSING)
 
 
+class TestAxisDirs(unittest.TestCase):
+    """축 목록은 `CHECKS` 에서 «뽑는다» (2026-09-02 · Q-200 · ADR-0035).
+
+    🔴 따로 적으면 축을 열고 닫을 때 두 벌이 갈라진다. 주 축이 자기가 판정할
+       자리를 «두 번» 세지 않게 하는 것이 이 목록의 유일한 쓰임이다.
+    """
+
+    def test_it_is_derived_from_checks(self):
+        """열린 축이 목록에 그대로 나온다 — 손으로 적은 값이 아니다."""
+        got = A.axis_dirs()
+        want = [opts[opts.index(chr(45) * 2 + chr(100) + chr(111) + chr(99) + chr(115)) + 1]
+                for _l, _s, opts in A.CHECKS if "--docs" in opts]
+        self.assertEqual(got, want)
+        self.assertIn("profiles", got)
+
+    def test_the_main_axis_is_not_in_it(self):
+        """🔴 주 축(3단계)은 `--docs` 를 안 쓴다 — 들어가면 자기를 빼 버린다."""
+        self.assertNotIn("documents", A.axis_dirs())
+
+    def test_the_step_that_receives_it_is_the_main_axis(self):
+        """받는 단계가 «주 축» 이어야 뜻이 있다 — 보조 축은 애초에 안 더한다."""
+        labels = {label for label, _, _ in A.CHECKS}
+        self.assertTrue(A.AXIS_STEPS <= labels,
+                        f"단계 이름이 아닌 열쇠: {A.AXIS_STEPS - labels}")
+        self.assertEqual(A.AXIS_STEPS, {"3) 서식·규격"})
+
+
 class TestSkillsAxisSkip(unittest.TestCase):
     """`skills/` 가 없는 저장소에서 6만 건너뛰고 3은 돈다."""
 

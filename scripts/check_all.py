@@ -106,6 +106,25 @@ WORKSPACE_MARK = "session_handoff"
 #    7 과 달리 root 는 저장소 그대로다. 배포 자리만 인자로 더한다.
 DEPLOY_STEPS = {"3) 서식·규격"}
 
+# 🔴 «자기 축이 열린 폴더» 를 받는 단계 — 주 축이 그 자리를 두 번 판정하지 않게 한다
+#    (2026-09-02 · Q-200 · ADR-0035). 실측: profiles/ 에 결함 하나를 심자
+#    같은 D15 가 3단계와 14단계에 각각 떴다 — 축마다 기준선이 따로라 굳으면 둘 다 남는다.
+AXIS_STEPS = {"3) 서식·규격"}
+
+
+def axis_dirs() -> list[str]:
+    """`--docs <X>` 로 열린 축의 폴더 이름들 — CHECKS 가 정본이다.
+
+    🔴 목록을 «따로» 적지 않는다. 축을 열거나 닫으면 이 값이 저절로 따라온다 —
+       리터럴을 두면 그때마다 두 벌을 사람이 맞춰야 하고, 한쪽만 고치면 갈라진다.
+    🔴 주 축 자신(`--docs` 없는 3단계)은 여기 안 들어간다 — 뽑는 축이 `--docs` 뿐이다.
+    """
+    out = []
+    for _label, _script, opts in CHECKS:
+        if "--docs" in opts:
+            out.append(opts[opts.index("--docs") + 1])
+    return out
+
 # «그 저장소에 그것이 있을 때만» 뜻이 있는 단계. 없으면 조용히 건너뛴다.
 # 🔴 열쇠는 «스크립트» 가 아니라 «단계 이름» 이다 (2026-08-13) —
 #    6 이 check_docs.py 를 두 번째로 쓰므로, 스크립트를 열쇠로 두면
@@ -261,6 +280,11 @@ def main() -> int:
             continue
         if label in DEPLOY_STEPS and ws is not None:
             opts = ["--deploy-root", str(ws), *opts]
+        if label in AXIS_STEPS:
+            # 🔴 «그 폴더가 실재할 때만» 넘긴다 — 없는 이름을 주면 인자만 길어진다
+            live = [d for d in axis_dirs() if (Path(root) / d).is_dir()]
+            if live:
+                opts = ["--axis-dirs", *live, *opts]
         results.append(run_one(label, script, opts, root))
 
     # 🔴 13단계는 «스크립트가 아니라 pytest» 라 CHECKS 루프 밖이다 (SDD §2.5).

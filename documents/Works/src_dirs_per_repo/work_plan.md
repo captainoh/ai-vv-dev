@@ -1,7 +1,7 @@
 ---
 type: work_plan
-updated: 2026-09-01
-status: draft
+updated: 2026-09-02
+status: closed
 tag: t607255381035
 source:
   - scripts/check_docs.py
@@ -15,7 +15,7 @@ source:
 | **왜** | `md_to_video` 에서 `검사 R4` 154건 중 **87%가 오탐**이었다 — `app/` 27개를 못 본다 |
 | **변경 대상** | `OCD` [OC-0013]<!--r569795094030--> · `SyRS`(신설) · `SDD` · `scripts/check_docs.py` |
 | **진척** | [work_task.md](work_task.md)<!--r416637149092--> · 결과는 [walkthrough](walkthrough.md)<!--r542894215594--> |
-| **대기열** | `md_to_video` 의 `Q-9` — 그 저장소에서 닫는다 |
+| **대기열** | `md_to_video` 의 `Q-9` — 🟢 **저쪽 32차로 닫혔다**(2026-09-01) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
@@ -86,6 +86,8 @@ SRC_DIRS = ("scripts", "hooks", "install")   # check_docs.py:4564 — 하드코�
 ---
 
 ## 변경이력
+
+- **2026-09-02** — 종료. 결과는 [walkthrough](walkthrough.md)<!--r542894215594--> 가 갖는다.
 
 - **2026-09-01** — 착수. C안(설정 + 짝 장치)과 `SR` 신설로 정했다(사용자 결정).
 

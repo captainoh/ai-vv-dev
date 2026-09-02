@@ -321,7 +321,7 @@ tag: t299259570106
 | SR-75 | `586499091243` |  |  | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 12 |
 | SR-76 | `571424791715` |  |  | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 9 |
 | SR-77 | `782320190186` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 13 |
-| SR-78 | `562298125501` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 13 |
+| SR-78 | `562298125501` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 14 |
 | SR-79 | `922773592341` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 11 |
 | SyRS | `689615740742` |  |  | [SyRS.md](SyRS/SyRS.md) | (파일) | 45 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
@@ -339,7 +339,7 @@ tag: t299259570106
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 31 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 433 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 434 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 6 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |

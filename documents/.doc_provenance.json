@@ -81,10 +81,10 @@
     "skills/wiki-consult/SKILL.md": "d9eaa54fba56604d5a354f5b7203a63a3d13941b43bd54f52ea1c2c86bd79ae5"
   },
   "documents/Implementation/documentation_system/doc_rules/feature_plan.md": {
-    "documents/SDD/documentation_system_design.md": "40ba536565ac975d6f3d98761dd5f6abcc7a372055f0f5fdf378dbc49233fa28"
+    "documents/SDD/documentation_system_design.md": "4224a4c4255ba95b46729652e71fc21d2aaa6b84ddb6488f35f7749b1bf2af73"
   },
   "documents/Implementation/documentation_system/seed_tool/feature_plan.md": {
-    "documents/SDD/documentation_system_design.md": "40ba536565ac975d6f3d98761dd5f6abcc7a372055f0f5fdf378dbc49233fa28"
+    "documents/SDD/documentation_system_design.md": "4224a4c4255ba95b46729652e71fc21d2aaa6b84ddb6488f35f7749b1bf2af73"
   },
   "documents/Implementation/rule_monitoring/answer_checker/feature_plan.md": {
     "documents/SDD/rule_monitoring/03b_hook_answer.md": "55ce13adae107e41835ed6f35c3eea18e495b012171581627367f0148b45b42d"
@@ -141,9 +141,9 @@
     "documents/SDD/typed_manifest_design.md": "4ecb5b312c4c9de965bea194193254ae84696af1d984bd7ee2e469ddc1b65017",
     "documents/SDD/rule_monitoring_design.md": "92c84925575e4535c4bf1d1aeaf5cade39758d18fe0e315c2a464d2600615cf8",
     "documents/SDD/skill_layer_design.md": "ec659572eeebeb2d36b2a4ab58a337990b0cf02d206fa2d44bb03126ecc62a8c",
-    "documents/SDD/documentation_system_design.md": "40ba536565ac975d6f3d98761dd5f6abcc7a372055f0f5fdf378dbc49233fa28",
+    "documents/SDD/documentation_system_design.md": "4224a4c4255ba95b46729652e71fc21d2aaa6b84ddb6488f35f7749b1bf2af73",
     "documents/SDD/tag_tool_design.md": "06d2fd5d647ec8eb6b1efa54c64f6e814035c931ba497a50b84b6844c875f9d4",
-    "documents/SyRS/SyRS.md": "b704b6a54fa04638a22918be4373d124e3ed15e2c10f01520ab3e39365b704b6"
+    "documents/SyRS/SyRS.md": "107fab79c48e6608adbd19fb3f77ab6a6682712d500b107640e5fa11f367c318"
   },
   "documents/SDD/documentation_system_design.md": {
     "documents/documentation_system/README.md": "1af4208cbf361bf63e6472f1eb35dc92a437cd7ee7a0aee4c94eb6fb5eb446fc",
@@ -207,7 +207,7 @@
   },
   "documents/SDD/tag_tool_design.md": {
     "scripts/gen_tags.py": "65cc8883dab5ba8eca5d1eae2e65f50a325538d28ad7d8db64661c01b398de4f",
-    "documents/SDD/documentation_system_design.md": "40ba536565ac975d6f3d98761dd5f6abcc7a372055f0f5fdf378dbc49233fa28"
+    "documents/SDD/documentation_system_design.md": "4224a4c4255ba95b46729652e71fc21d2aaa6b84ddb6488f35f7749b1bf2af73"
   },
   "documents/SyRS/SyRS.md": {
     "README.md": "4d18552aed9e3954e033c675c9e12b512efae8e1ca6de7e98a1e3fd2c4a6afd6",

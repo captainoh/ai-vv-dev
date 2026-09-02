@@ -63,6 +63,7 @@ tag: t185390181258
 | 0029_reject_class_off | `405769171504` |  |  | [0029_reject_class_off.md](../Decisions/0029_reject_class_off.md) | (파일) | 2 |
 | 0030_no_ref_marks_coverage_check | `895753515565` |  |  | [0030_no_ref_marks_coverage_check.md](../Decisions/0030_no_ref_marks_coverage_check.md) | (파일) | 11 |
 | 0031_no_stage_column_check | `384581174369` |  |  | [0031_no_stage_column_check.md](../Decisions/0031_no_stage_column_check.md) | (파일) | 8 |
+| 0032_no_doc_system_for_dev_wiki | `152195883490` |  |  | [0032_no_doc_system_for_dev_wiki.md](../Decisions/0032_no_doc_system_for_dev_wiki.md) | (파일) | 3 |
 | 00_notation | `669081998312` |  |  | [00_notation.md](00_notation.md) | (파일) | 1 |
 | 01_categories | `475985684991` |  |  | [01_categories.md](../SDD/rule_monitoring/01_categories.md) | (파일) | 3 |
 | 01_scope | `885277681207` |  |  | [01_scope.md](01_scope.md) | (파일) | 4 |
@@ -239,7 +240,6 @@ tag: t185390181258
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-4 | `808236116966` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-7 | `277227918152` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-81 | `831618032713` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | README | `230848911510` |  |  | [README.md](../README.md) | (파일) | 16 |
 | README | `489237488650` |  |  | [README.md](../Works/README.md) | (파일) | 0 |
@@ -603,8 +603,8 @@ tag: t185390181258
 | completed_301_330 | `188475928339` |  |  | [completed_301_330.md](../Project_Task/completed_301_330.md) | (파일) | 30 |
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](../Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 32 |
-| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 25 |
-| doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 16 |
+| completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 26 |
+| doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
 | documentation_system_design | `808011663892` |  |  | [documentation_system_design.md](../SDD/documentation_system_design.md) | (파일) | 14 |
@@ -829,6 +829,7 @@ tag: t185390181258
 | entry_2026-09-01_sweep_after_body | `890070047941` |  |  | [entry_2026-09-01_sweep_after_body.md](../Project_Task/completed_361_390/entry_2026-09-01_sweep_after_body.md) | (파일) | 1 |
 | entry_2026-09-02_class_off_rejected | `965102596910` |  |  | [entry_2026-09-02_class_off_rejected.md](../Project_Task/completed_391_420/entry_2026-09-02_class_off_rejected.md) | (파일) | 2 |
 | entry_2026-09-02_config_spec_alignment | `716648922236` |  |  | [entry_2026-09-02_config_spec_alignment.md](../Project_Task/completed_391_420/entry_2026-09-02_config_spec_alignment.md) | (파일) | 1 |
+| entry_2026-09-02_dev_wiki_not_adopted | `277227918152` |  |  | [entry_2026-09-02_dev_wiki_not_adopted.md](../Project_Task/completed_391_420/entry_2026-09-02_dev_wiki_not_adopted.md) | (파일) | 2 |
 | entry_2026-09-02_duplicate_anchor_guard | `185457645088` |  |  | [entry_2026-09-02_duplicate_anchor_guard.md](../Project_Task/completed_391_420/entry_2026-09-02_duplicate_anchor_guard.md) | (파일) | 1 |
 | entry_2026-09-02_indented_definition_anchor | `503064705178` |  |  | [entry_2026-09-02_indented_definition_anchor.md](../Project_Task/completed_391_420/entry_2026-09-02_indented_definition_anchor.md) | (파일) | 1 |
 | entry_2026-09-02_indented_zone_anchors | `170482742866` |  |  | [entry_2026-09-02_indented_zone_anchors.md](../Project_Task/completed_391_420/entry_2026-09-02_indented_zone_anchors.md) | (파일) | 1 |
@@ -1397,7 +1398,7 @@ tag: t185390181258
 | walkthrough | `442595072704` |  |  | [walkthrough.md](../Works/surface_settled_sections/walkthrough.md) | (파일) | 6 |
 | walkthrough | `443198703741` |  |  | [walkthrough.md](../Works/mint_in_procedure/walkthrough.md) | (파일) | 6 |
 | walkthrough | `444697190269` |  |  | [walkthrough.md](../Works/baseline_file_scope/walkthrough.md) | (파일) | 6 |
-| walkthrough | `446967784745` |  |  | [walkthrough.md](../Works/s1_candidate_verdict/walkthrough.md) | (파일) | 7 |
+| walkthrough | `446967784745` |  |  | [walkthrough.md](../Works/s1_candidate_verdict/walkthrough.md) | (파일) | 8 |
 | walkthrough | `447445888979` |  |  | [walkthrough.md](../Works/helper_layer/walkthrough.md) | (파일) | 10 |
 | walkthrough | `449968637329` |  |  | [walkthrough.md](../Works/chain_timepoint_writing/walkthrough.md) | (파일) | 7 |
 | walkthrough | `452982030767` |  |  | [walkthrough.md](../Works/queue_reference_integrity/walkthrough.md) | (파일) | 5 |
@@ -2095,7 +2096,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 873 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 874 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 139 |
@@ -2104,7 +2105,7 @@ tag: t185390181258
 | 체계 §1.4 | `531007037728` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.4 작업공간 단위 문서 — 프로젝트 `documents/… | 85 |
 | 체계 §10 | `219492372410` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10. 도입과 마이그레이션 | 6 |
 | 체계 §10.1 | `118440139866` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.1 순서 — 선행 조건을 먼저 치운다 | 4 |
-| 체계 §10.2 | `978976547801` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 18 |
+| 체계 §10.2 | `978976547801` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.2 절차 (프로젝트별 일괄) | 17 |
 | 체계 §10.3 | `162479871438` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.3 재분류 — 단순 이동이 아니다 | 7 |
 | 체계 §10.4 | `963246034778` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.4 검증 | 3 |
 | 체계 §10.5 | `935367514687` | 체계 | 자동 | [10_adoption.md](10_adoption.md) | 10.5 프로젝트별 계획서를 따로 쓴다 | 1 |
@@ -2164,12 +2165,12 @@ tag: t185390181258
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 12 |
 | 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 51 |
 | 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 139 |
-| 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 46 |
+| 체계 §4.6.1 | `337233200915` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 47 |
 | 체계 §4.7 | `329403770371` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7 네이밍 | 6 |
 | 체계 §4.7.1 | `674405830696` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.1 파일명은 영문으로 쓴다 (v8.1) | 25 |
 | 체계 §4.7.2 | `443776816272` | 체계 | 자동 | [04_format.md](04_format.md) | 4.7.2 번호 접두는 두 경우만 (v8.1) | 7 |
 | 체계 §4.8 | `441713911741` | 체계 | 자동 | [04_format.md](04_format.md) | 4.8 가독성 | 1 |
-| 체계 §4.9 | `333758366061` | 체계 | 자동 | [04_format.md](04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 126 |
+| 체계 §4.9 | `333758366061` | 체계 | 자동 | [04_format.md](04_format.md) | 4.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 127 |
 | 체계 §5 | `694602488538` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 54 |
 | 체계 §5.1 | `550035032975` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 95 |

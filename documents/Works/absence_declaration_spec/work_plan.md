@@ -127,7 +127,7 @@ Traceability §4.0      이 프로젝트에는 MRS 가 없다    ← 되풀이
 | 6 | 닻 승계 · 완료 등재 · §2 삭제 | `Project_Task` |
 | 7 | 생성기 차례 · `check_all` 13단계 | — |
 
-**다른 저장소는 이번 몫이 아니다** — `md_to_video` 의 `MRS`·`OCD` 는 [Q-7]<!--r277227918152--> 이 갖고,
+**다른 저장소는 이번 몫이 아니다** — `md_to_video` 의 `MRS`·`OCD` 는 [Q-7](../../Project_Task/completed_391_420/entry_2026-09-02_dev_wiki_not_adopted.md)<!--r277227918152--> 이 갖고,
 `supabase2`·`firebase_proj` 는 규격이 선 뒤 **각자 저장소에서** 맞춘다.
 
 ---

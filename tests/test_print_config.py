@@ -5,7 +5,8 @@
 
   · 세 단(**인자 · 설정 파일 · 코드 기본값**)이 출처 열에서 «갈리는가»
   · 설정 파일의 **자리와 유무**가 함께 나오는가 — 없으면 「없음」이라고 적는가
-  · 키 **일곱이 전수** 나오는가 — 하나 빠지면 그 값은 조정할 수 있는 줄 모른다
+  · 키가 **전수** 나오는가 — 하나 빠지면 그 값은 조정할 수 있는 줄 모른다
+    (🔴 **개수를 적지 않는다** — 열쇠가 늘 때마다 낡는다 · 작업 원칙 WP-21)
   · 🔴 **디스크에 아무것도 쓰지 않는가** — 이것이 통합안을 버린 자리다(SDD §5.3)
 
 🔴 마지막 하나가 이 기능의 «경계» 다. 값을 파일로 심으면 그 저장소가 심은 날 값에
@@ -25,7 +26,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import check_docs as C  # noqa: E402
 
 KEYS = ("bold_per10", "overflow_pct", "table_cols", "min_lines",
-        "task_item_chars", "anchor_home", "anchor_extra")
+        "task_item_chars", "anchor_home", "anchor_extra",
+        # 🔴 «저장소 사실» 축 (2026-09-02 · SR-75·SR-77) — 임계값과 성격이 다르다.
+        #    안 두면 기본값이 «틀리므로» 조정 가능한 것으로 함께 보여야 한다.
+        "src_dirs", "ref_marks", "section_marks")
 
 NO_CLI = {"bold_per10": None, "overflow_pct": None, "table_cols": None, "min_lines": None}
 
@@ -109,7 +113,7 @@ def test_값도_실제로_병합된_것이_나온다(tmp_path: Path) -> None:
 
 # ── 전수 ─────────────────────────────────────────────────────────
 
-def test_키_일곱이_전수_나온다(tmp_path: Path) -> None:
+def test_키가_전수_나온다(tmp_path: Path) -> None:
     out = _run(tmp_path)
     missing = [k for k in KEYS if f"  {k}" not in out]
     assert not missing, f"빠진 키: {missing}"
@@ -144,3 +148,51 @@ def test_깨진_설정에도_돈다(tmp_path: Path) -> None:
     out = _run(tmp_path)
     assert "상태  있음" in out, "파일은 실재하므로 «있음» 이다"
     assert _origin(out, "table_cols") == C.ORIGIN_DEFAULT, "못 읽었으면 기본값으로 떨어진다"
+
+
+# ── «저장소 사실» 축 (2026-09-02 · SR-75·SR-77) ──────────────────
+#
+# 🔴 임계값과 «성격이 다르다» — 저쪽은 안 두면 기본값이 맞고 이쪽은 «틀린다».
+#    그래서 「대개 두지 않는다」가 이 셋에는 통하지 않는다.
+
+def test_저장소_사실_셋도_출처가_갈린다(tmp_path: Path) -> None:
+    facts = {"src_dirs": ["app"],
+             "ref_marks": {"검사 코드": ["기능"]},
+             "section_marks": ["conti_editor_design"]}
+    for key, val in facts.items():
+        with_file = tmp_path / key
+        with_file.mkdir()
+        _cfg(with_file, {key: val})
+        assert _origin(_run(with_file), key) == C.ORIGIN_FILE, key
+        assert _origin(_run(tmp_path), key) == C.ORIGIN_DEFAULT, key
+
+
+def test_안_두면_기본값이_보인다(tmp_path: Path) -> None:
+    # 🔴 «(없다)» 와 «기본값이 있다» 를 가른다 — src_dirs 만 실물 기본값을 갖는다
+    out = _run(tmp_path)
+    assert _row(out, "src_dirs")[0] == " · ".join(C.SRC_DIRS_DEFAULT)
+    assert _row(out, "ref_marks")[0] == "(없다)"
+    assert _row(out, "section_marks")[0] == "(없다)"
+
+
+def test_ref_marks_는_계열과_낱말_수로_줄인다(tmp_path: Path) -> None:
+    # 🔴 낱말을 다 펴면 한 줄이 안 된다 — 무엇을 넓혔나와 몇 낱말인가만 낸다
+    _cfg(tmp_path, {"ref_marks": {"검사 코드": ["기능", "잠금"], "hook": ["훅"]}})
+    val = _row(_run(tmp_path), "ref_marks")[0]
+    assert "검사 코드(2)" in val and "hook(1)" in val
+
+
+def test_긴_값이_출처_열을_밀지_않는다(tmp_path: Path) -> None:
+    """🔴 이것이 이 축을 넣을 때의 «경계» 다 — 고정폭이면 출처가 행마다 어긋난다.
+
+    출처 열이 «갈리는지» 를 눈으로 읽는 것이 SR-72 의 값어치인데,
+    긴 목록 한 줄이 그 열을 밀면 표가 아니라 나열이 된다.
+    """
+    _cfg(tmp_path, {"section_marks": ["a" * 40]})
+    out = _run(tmp_path)
+    def _at(key: str) -> int:
+        for ln in out.splitlines():
+            if ln.startswith("  " + key):
+                return C.display_width(ln[:ln.rindex(_row(out, key)[1])])
+        raise AssertionError(key)
+    assert _at("table_cols") == _at("section_marks"), "출처 열이 행마다 다른 자리에 있다"

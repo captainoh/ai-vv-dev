@@ -362,6 +362,7 @@ tag: t489237488650
 | `placement_criterion` | [배치 판별을 «유형» 에서 «산출물» 로 옮긴다](placement_criterion/walkthrough.md)<!--r420065699229--> | 2026-08-02 |
 | `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
 | `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |
+| `print_config_facts` | [실효 설정 출력에 «저장소 사실» 셋을 잇는다](print_config_facts/walkthrough.md)<!--r924743680334--> | 2026-09-02 |
 | `profile_layer_upstream` | [프로필 적용 층을 상위 문서에 역반영](profile_layer_upstream/walkthrough.md)<!--r474697031886--> | 2026-08-02 |
 | `project_task_changelog_split` | [`Project_Task` 변경이력 분리](project_task_changelog_split/walkthrough.md)<!--r612103750557--> | 2026-08-08 |
 | `project_task_queue_hygiene` | [`Project_Task` §2 예정 표 정리](project_task_queue_hygiene/walkthrough.md)<!--r474081073646--> | 2026-08-09 |

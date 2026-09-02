@@ -3619,6 +3619,23 @@ def _pad(s: str, width: int) -> str:
     return s + " " * max(1, width - display_width(s))
 
 
+def _marks_brief(v: object) -> str:
+    """`ref_marks` 를 «계열(낱말 수)» 로 줄인다 — 낱말을 다 펴면 한 줄이 안 된다.
+
+    🔴 개수를 «함께» 낸다 — 무엇을 넓혔나와 몇 낱말인가가 둘 다 필요하다.
+    """
+    if not isinstance(v, dict) or not v:
+        return "(없다)"
+    return " · ".join(f"{k}({len(x) if isinstance(x, list) else 0})"
+                      for k, x in v.items())
+
+
+def _seclist(root: Path) -> list:
+    """저장소가 «더한» 절 표지만 — 공용 아홉은 뺀다(더하기 전용)."""
+    v = _config_data(root).get("section_marks")
+    return list(v) if isinstance(v, list) else []
+
+
 def print_config(root: Path, cli: dict) -> int:
     """`--print-config` — 실효 설정을 «자리·출처» 와 함께 찍는다 (SR-72 · SDD §5.3).
 
@@ -3632,6 +3649,8 @@ def print_config(root: Path, cli: dict) -> int:
     home, extra = anchor_dirs(root)
     origin = dict(th.origin)
     origin.update(anchor_origins(root))
+    origin.update(ref_mark_origins(root))
+    origin.update(src_dir_origins(root))
     cfg = root / CONFIG_NAME
     found = cfg.is_file()
 
@@ -3650,10 +3669,18 @@ def print_config(root: Path, cli: dict) -> int:
         ("task_item_chars", str(th.task_item_chars)),
         ("anchor_home", home),
         ("anchor_extra", " · ".join(extra) if extra else "(없다)"),
+        # 🔴 «저장소 사실» 축 — 임계값과 성격이 다르다 (2026-09-02 · SR-75·SR-77).
+        #    안 두면 기본값이 «틀린다». 그래서 조정 가능한 것으로 함께 보여야 한다.
+        ("src_dirs", " · ".join(src_dirs(root))),
+        ("ref_marks", _marks_brief(_config_data(root).get("ref_marks"))),
+        ("section_marks", " · ".join(str(x) for x in _seclist(root)) or "(없다)"),
     ]
-    print("  " + _pad("키", 20) + _pad("값", 16) + "출처")
+    # 🔴 «값» 칸을 실물에 맞춘다 (2026-09-02) — 저장소 사실 축은 목록이라 16칸을 넘고,
+    #    고정폭이면 출처 열이 행마다 다른 자리로 밀려 «갈리는지» 를 눈으로 못 읽는다.
+    wide = max([16] + [display_width(v) + 2 for _k, v in rows])
+    print("  " + _pad("키", 20) + _pad("값", wide) + "출처")
     for key, val in rows:
-        print("  " + _pad(key, 20) + _pad(val, 16) + origin.get(key, ORIGIN_DEFAULT))
+        print("  " + _pad(key, 20) + _pad(val, wide) + origin.get(key, ORIGIN_DEFAULT))
     print()
     print("  값을 파일로 «심지» 않는다 — 심으면 그 저장소가 «심은 날» 값에 고정된다.")
     print(f"  답변 검사(H5)는 «작업공간 루트» 의 {CONFIG_NAME} 을 본다 — 자리가 둘이다.")
@@ -4768,6 +4795,16 @@ def src_dirs(root: Path) -> tuple:
     if isinstance(v, list) and v:
         return tuple(str(x) for x in v)
     return SRC_DIRS_DEFAULT
+
+def src_dir_origins(root: Path) -> dict[str, str]:
+    """`src_dirs` 가 «어디서 왔나» — `--print-config` 의 출처 열 (SR-72 · SDD §5.3).
+
+    🔴 `src_dirs` 의 반환형을 바꾸지 «않는다» — `anchor_origins` 와 같은 근거다.
+       읽는 쪽이 여럿이라 반환형을 건드리면 남의 검사가 함께 깨진다.
+    """
+    return {"src_dirs": (ORIGIN_FILE if "src_dirs" in _config_data(root)
+                         else ORIGIN_DEFAULT)}
+
 
 # ── 언어 표 — 소스를 읽는 검사가 «함께» 쓴다 (SR-19 · SDD §2) ──────────────
 #   🔴 확장자를 코드 «안» 에 흩어 두면 언어가 늘 때마다 찾아 고쳐야 하고,

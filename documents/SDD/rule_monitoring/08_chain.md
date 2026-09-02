@@ -236,7 +236,8 @@ for r, secs in table.items():
 ```
 
 **그래서 갈리면 사슬이 조용히 준다.** 실증(2026-09-01) — `rule_monitoring_design` 의
-선언에서 `SR-17` 하나를 빼자 요구를 얻은 구현 경로가 **12 → 11** 이 됐다.
+선언에서 `SR-17` 하나를 빼자 요구를 얻은 구현 경로가 **12 → 11** 이 됐다
+([경위](../../Works/chain_declaration_mismatch/walkthrough.md)<!--r238506109861--> §3).
 
 | 무엇 | 어디에 찍히나 |
 |---|---|

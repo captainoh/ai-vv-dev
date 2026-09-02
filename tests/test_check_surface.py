@@ -89,7 +89,7 @@ class TestLogNamesItsRepo(unittest.TestCase):
 
     로그 자리가 작업공간이라 저장소 둘의 회차가 한 파일에 섞이는데 `source` 는
     저장소 «상대» 경로다. 실물: 두 저장소가 `documents/SDD/SDD_Top.md` 를 같은 경로로
-    갖고 있어 `S1` 집계에서 어느 쪽인지 못 갈랐다.
+    갖고 있어 항목 집계에서 어느 쪽인지 못 갈랐다.
     """
 
     REL = "documents/SDD/SDD_Top.md"
@@ -109,9 +109,9 @@ class TestLogNamesItsRepo(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "log.jsonl"
-            ans = "\n".join(["ITEM S1", "JUDGE Yes", "LINES L1", "WHY x"])
+            ans = "\n".join(["ITEM C1", "JUDGE Yes", "LINES L1", "WHY x"])
             keep_answer(str(f), self.REL, self.REL,
-                        [("S1", "통과", "Yes")], ans, "본문", "ai_agent_skills")
+                        [("C1", "통과", "Yes")], ans, "본문", "ai_agent_skills")
             self.assertEqual(self._rows(f)[0]["repo"], "ai_agent_skills")
 
     def test_omitting_repo_keeps_the_old_shape(self):

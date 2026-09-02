@@ -249,34 +249,20 @@ class TestFractionMaterial(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
-class TestS1AndY1(unittest.TestCase):
-    """`S1`·`Y1` 후보 규칙 (`Q-145` · 2026-08-27).
+class TestY1Candidates(unittest.TestCase):
+    """`Y1` 후보 규칙 (`Q-145` · 2026-08-27).
 
-    🔴 종전에는 이 둘만 후보가 «없어» 늘 「통과」였다 — 검토자가 엉뚱한 자리를 짚어도
-       기계가 «그럴 만한 자리인가» 를 말할 수 없었다.
-       실측: `S1` 이 `01_categories` 의 **범주 표**를 짚은 회차가 있었다.
+    🔴 종전에는 이 항목이 후보가 «없어» 늘 「통과」였다 — 검토자가 엉뚱한 자리를
+       짚어도 기계가 «그럴 만한 자리인가» 를 말할 수 없었다.
+
+    🔴 `S1` 은 **폐기됐다**(2026-09-02 · `ADR-0033`) — 짝이던 시험도 함께 지웠다.
+       정밀도가 세 회차 0 이었고, 후보 규칙(`ALT_WORD`)이 실측이 아니라 «역산» 이었다.
     """
-
-    SDD = ("---\ntype: sdd\nupdated: 2026-08-27\nstatus: draft\n---\n\n"
-           "# 설계\n\n"
-           "## 1. 범주\n\n"
-           "| 범주 | 무엇을 보면 아는가 |\n|---|---|\n| A. 문장 | 파일에 있다 |\n\n"
-           "## 2. 설계 근거 — 고려한 대안\n\n"
-           "| 대안 | 판정 |\n|---|---|\n| A 갈래마다 막는다 | 버린다 |\n")
 
     SYRS = ("---\ntype: syrs\nupdated: 2026-08-27\nstatus: draft\n---\n\n"
             "# 요구\n\n"
             "| SR-01 | 스킬을 배포한다 |\n"
             "| SR-02 | 배포 방식은 CLI 별로 다를 수 있다(junction·copy) |\n")
-
-    def test_s1_picks_only_alternative_lines(self):
-        c = candidates(self.SDD, "SDD")
-        got = {i for i in c.get("S1", [])}
-        lines = self.SDD.splitlines()
-        picked = [lines[i - 1] for i in sorted(got)]
-        self.assertTrue(any("대안" in l for l in picked), "대안 줄을 못 골랐다")
-        self.assertFalse(any("무엇을 보면 아는가" in l for l in picked),
-                         "범주 표를 후보로 잡았다 — 넓으면 후보가 없는 것과 같다")
 
     def test_y1_picks_only_means_lines(self):
         c = candidates(self.SYRS, "SyRS")
@@ -286,8 +272,13 @@ class TestS1AndY1(unittest.TestCase):
         self.assertFalse(any("스킬을 배포한다" in l for l in picked),
                          "약속만 적은 요구를 후보로 잡았다")
 
-    def test_both_items_now_have_candidates(self):
+    def test_item_still_has_candidates(self):
         """🔴 이 시험이 막는 것 — 다시 후보가 사라지는 것."""
-        self.assertIn("S1", candidates(self.SDD, "SDD"))
         self.assertIn("Y1", candidates(self.SYRS, "SyRS"))
 
+    def test_sdd_no_longer_yields_s1(self):
+        """🔴 `S1` 폐기가 되돌아오지 않는지 본다 (`ADR-0033` · 2026-09-02)."""
+        sdd = ("---\ntype: sdd\nupdated: 2026-09-02\nstatus: draft\n---\n\n"
+               "# 설계\n\n## 1. 설계 근거 — 고려한 대안\n\n"
+               "| 대안 | 판정 |\n|---|---|\n| A 갈래마다 막는다 | 버린다 |\n")
+        self.assertNotIn("S1", candidates(sdd, "SDD"))

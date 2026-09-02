@@ -3810,6 +3810,15 @@ def own_sections(doc: Doc) -> set[str]:
 DEFINED_IN_CELL = re.compile(r"^\|\s*\*{0,2}`?([A-Za-z]+[\-.]?\d[\w.\-]*)`?\*{0,2}\s*\|")
 DEFINED_IN_HEAD = re.compile(r"^#{1,6}\s+.*?\b([A-Za-z]+[\-.]?\d[\w.\-]*)\b")
 
+# 🔴 목록 항목의 «그 자리 정의» — `- **잠금 L1 소프트**:` 꼴 (2026-09-02 · Q-189).
+#    표 첫 칸과 제목만 보던 탓에, 갈래를 목록으로 늘어놓는 계획서가 자기 식별자마다 걸렸다.
+#    🔴 **콜론이 조건이다** — 정의는 콜론을 달고 인용은 안 단다.
+#       조건 없이 볼드만 보면 `- **작업 원칙 WP-28** 을 따른다` 같은 인용까지 정의가 된다.
+#    실측(2026-09-02): 이 예외를 켜도 네 저장소의 `R1` 이 그대로다(26·4·84·18) —
+#    실물이 이미 «표지 사전에 낱말을 더하는» 우회로 덮여 있었다. 값은 그 우회를 걷는 데 있다.
+DEFINED_IN_ITEM = re.compile(r"^\s*[-*+]\s+\*\*([^*]+)\*\*\s*:")
+ITEM_ID = re.compile(r"\b([A-Za-z]+[\-.]?\d[\w.\-]*)\b")
+
 
 def own_identifiers(doc: Doc) -> set[str]:
     out: set[str] = set()
@@ -3821,6 +3830,10 @@ def own_identifiers(doc: Doc) -> set[str]:
             m = pat.match(s)
             if m:
                 out.add(m.group(1))
+        # 🔴 볼드 «안» 에 식별자가 여럿일 수 있다 — `- **L1·L2 소프트**:` 는 둘 다 정의다.
+        m = DEFINED_IN_ITEM.match(s)
+        if m:
+            out.update(ITEM_ID.findall(m.group(1)))
     return out
 
 

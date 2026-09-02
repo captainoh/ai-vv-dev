@@ -10,7 +10,8 @@
   없는 계열은 알린다  — 오타를 조용히 넘기지 않는다.
   답변은 합집합을 본다 — 답변이 «저장소에 안 속하므로» 한 저장소 잣대로 못 잰다.
 
-또 하나 — 공용 정밀도 둘([SR-32])이 이 저장소를 안 건드리는가.
+또 하나 — 공용 정밀도 셋([SR-32])이 이 저장소를 안 건드리는가 — 점 배제 · 자기 절 대괄호 ·
+**목록 항목의 그 자리 정의**(Q-189).
   실측(2026-09-02): md_to_video 76 → 29 · triangle_game 108 → 95 · 이 저장소 35 → 35.
 """
 
@@ -106,6 +107,39 @@ class 공용_정밀도(unittest.TestCase):
     def test_남의_절이면_그대로_문다(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(_refs(_repo(d, None, "- [21] 이 정한다")))
+
+
+class 그_자리_정의(unittest.TestCase):
+    """목록 항목의 «그 자리 정의» ([SR-32] · Q-189 · 2026-09-02).
+
+    🔴 **콜론이 조건이다** — 정의는 콜론을 달고 인용은 안 단다.
+       조건을 빼면 인용까지 정의가 되어 «표지 없는 인용» 이 통째로 새어 나간다.
+    """
+
+    def test_목록_정의는_넘긴다(self):
+        body = "- **잠금 L1 소프트**: 주석 마커를 넣는다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(_refs(_repo(d, None, body)))
+
+    def test_볼드_안에_여럿이면_모두_정의다(self):
+        body = "- **L1·L2 소프트**: 둘 다 정한다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(_refs(_repo(d, None, body)))
+
+    def test_정의한_뒤_다시_불러도_넘긴다(self):
+        body = "- **잠금 L1 소프트**: 마커\n\n뒤에서 L1 을 다시 쓴다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(_refs(_repo(d, None, body)))
+
+    def test_콜론이_없으면_인용이라_문다(self):
+        body = "- **작업 원칙 WP-28** 을 따른다. F5 도 본다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(_refs(_repo(d, None, body)))
+
+    def test_볼드_밖_콜론은_정의가_아니다(self):
+        body = "- 잠금 **L1** 소프트: 마커를 넣는다"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(_refs(_repo(d, None, body)))
 
 
 class 답변_축(unittest.TestCase):

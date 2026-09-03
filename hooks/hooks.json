@@ -2,7 +2,7 @@
   "$comment": [
     "plugin 이 함께 배포하는 hook 선언이다. 경위: documents/Works/doc_rule_monitoring/",
     "",
-    "H1 — SessionStart. 체계 §1.4 (1) 「세션을 시작하면 session_handoff/ 를 읽고 판정한다」를",
+    "H1 — SessionStart. 체계 §1.4 (1) 「세션을 시작하면 documents/session_handoff/ 를 읽고 판정한다」를",
     "     기억이 아니라 harness 가 띄우게 한다. 2026-07-31 에 그 절차가 실제로 누락됐다.",
     "",
     "- 알림형이다. 판정하지 않고 목록만 보여 주므로 오탐이 원리적으로 불가능하다.",

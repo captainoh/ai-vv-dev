@@ -390,7 +390,6 @@ python <ai_agent_skills>/scripts/check_docs.py --axis-dirs profiles --root <루�
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
-python <ai_agent_skills>/scripts/check_docs.py --docs session_handoff --root <작업공간>  # 7) 작업공간 축
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
 python <ai_agent_skills>/scripts/gen_module_task.py    --root <루트> --check            # 9) module 발췌
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check            # 10) Tag 사전
@@ -413,8 +412,9 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 (🔴 **코드만이 아니다** — `skills/`·`manifest.yaml` 도 든다. 정본은 `check_all.TEST_DIRS`)
 ([SR-73]<!--r198006157012--> · `SDD` §2.5). 무조건 돌리면 17초짜리 묶음이 54초가 되어 **아무도 안 부른다.**
 
-**7 만 root 가 다르다** — `session_handoff/` 는 저장소 밖이다([체계 §1.4]<!--r531007037728-->).
-`check_all` 은 위로 올라가며 그 폴더를 찾고, 못 찾으면 조용히 건너뛴다.
+**«7) 작업공간 축» 은 `v8.169` 에 회수됐다** — 재개 문서가
+`<project>/documents/session_handoff/` 로 들어와 **3단계(주 축)가 그대로 받는다**
+([체계 §1.4]<!--r531007037728-->). **번호는 당기지 않았다** — 8~14 를 인용한 문서가 어긋난다.
 
 > **묶은 이유는 «둘만 도는» 습관이 실제로 굳었기 때문이다** (2026-08-04).
 > 한 세션에서 변경 계약이 여러 턴 빠졌고 그 사이 `Project_Task` 등재 3건이 밀렸다.
@@ -431,7 +431,6 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
 | 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**([체계 §3.13.3]<!--r781179298565-->) | 색인을 안 돌린 채 지나간다 |
 | 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
-| 7 | **작업공간 축** | `session_handoff/` — **저장소 밖**이다 | 재개 문서가 규격 밖으로 흘러도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |
 | 9 | **module 발췌** | 완료 항목이 그 module 로 **옮겨졌나**([체계 §3.14.2]<!--r183608548257-->) | 그 저장소 단독에서 **진척이 조용히 빈다** |
 | **14** | **배포 조각 축** | `profiles/` — `documents/` 밖이라 3 이 못 본다 | 서식이 흘러도 아무도 모른다 |

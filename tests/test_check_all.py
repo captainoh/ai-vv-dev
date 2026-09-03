@@ -79,11 +79,14 @@ class TestSkillsAxisSkip(unittest.TestCase):
             self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
 
 
-class TestWorkspaceAxis(unittest.TestCase):
-    """7단계만 root 가 «작업공간» 이다 (2026-08-14 · 체계 §1.4).
+class TestWorkspaceDetection(unittest.TestCase):
+    """작업공간은 «배포 쌍» 으로 찾는다 (v8.169 · ADR-DS-0023).
 
-    🔴 이 단계가 저장소 밖을 보는 유일한 것이라, 열쇠가 어긋나면
-       «저장소 루트를 작업공간으로 착각해» 엉뚱한 곳을 검사한다.
+    🔴 종전 표지는 `session_handoff/` 였다 — 그 폴더가 저장소 «안» 으로
+       들어가면서 작업공간 루트에서 사라졌다. 지금은 부트스트랩이 심는
+       `CLAUDE.md` + `GEMINI.md` 쌍이 표지다.
+    🔴 열쇠가 어긋나면 «저장소 루트를 작업공간으로 착각해» 배포본을
+       엉뚱한 곳에서 찾는다(14단계 · SDD §13).
     """
 
     def _run(self, root: Path) -> str:
@@ -92,37 +95,48 @@ class TestWorkspaceAxis(unittest.TestCase):
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         return p.stdout + p.stderr
 
-    def test_keys_are_existing_step_labels(self):
-        labels = {label for label, _, _ in A.CHECKS}
-        self.assertTrue(set(A.WORKSPACE_STEPS) <= labels,
-                        f"단계 이름이 아닌 열쇠: {set(A.WORKSPACE_STEPS) - labels}")
+    def _mark(self, d: Path) -> None:
+        for m in A.WORKSPACE_MARKS:
+            (d / m).write_text("# x" + chr(10), encoding="utf-8")
 
     def test_find_workspace_walks_up(self):
         with TempRepo() as r:
-            (r.root / A.WORKSPACE_MARK).mkdir()
+            self._mark(r.root)
             deep = r.root / "documents" / "Works"
             deep.mkdir(parents=True)
             self.assertEqual(A.find_workspace(deep), r.root.resolve())
 
     def test_find_workspace_returns_none(self):
-        """🔴 «없다» 를 «여기다» 로 대신하지 않는다 — 그러면 엉뚱한 곳을 검사한다."""
+        """🔴 «없다» 를 «여기다» 로 대신하지 않는다 — 그러면 엉뚱한 곳을 본다."""
         with TempRepo() as r:
             self.assertIsNone(A.find_workspace(r.root / "documents"))
 
-    def test_step_skipped_without_workspace(self):
-        with TempRepo() as r:
-            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
-            out = self._run(r.root)
-            self.assertRegex(out, r"7\) 작업공간 축\s+건너뜀")
-            self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+    def test_one_mark_is_not_a_workspace(self):
+        """🔴 심은 결함 — 프로젝트는 `CLAUDE.md` 를 «홀로» 갖는다.
 
-    def test_step_runs_with_workspace(self):
+        하나만 보면 저장소 자신이 작업공간으로 잡힌다(실측: 이 작업공간의
+        프로젝트 넷이 `CLAUDE.md` 를 갖고 `GEMINI.md` 는 루트에만 있다).
+        """
         with TempRepo() as r:
-            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
-            (r.root / A.WORKSPACE_MARK).mkdir()
-            out = self._run(r.root)
-            self.assertNotRegex(out, r"7\) 작업공간 축\s+건너뜀")
+            (r.root / "CLAUDE.md").write_text("# x" + chr(10), encoding="utf-8")
+            self.assertIsNone(A.find_workspace(r.root))
 
+    def test_workspace_axis_step_is_retired(self):
+        """🔴 «없어진 것» 을 박제한다 — 7단계가 되살아나면 여기서 운다.
+
+        재개 문서가 저장소 안으로 왔으므로 3단계(주 축)가 그 자리를 받는다.
+        """
+        labels = {label for label, _, _ in A.CHECKS}
+        self.assertNotIn("7) 작업공간 축", labels)
+        self.assertFalse(any("session_handoff" in a
+                             for _, _, opts in A.CHECKS for a in opts))
+
+    def test_step_numbers_are_not_renumbered(self):
+        """🔴 7 을 빼고 8~14 를 «당기지» 않는다 — 인용한 문서가 어긋난다."""
+        labels = {label for label, _, _ in A.CHECKS}
+        for n in (6, 8, 14):
+            self.assertTrue(any(label.startswith(f"{n})") for label in labels),
+                            f"{n}단계가 사라졌다")
 
 
 class TestRegressionStep(unittest.TestCase):

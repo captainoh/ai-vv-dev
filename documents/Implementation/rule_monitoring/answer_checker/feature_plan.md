@@ -39,6 +39,8 @@ source:
 
 ## 변경이력
 
+- **2026-09-03** — Phase 8 의 「`hook H2` 사각지대 — `session_handoff/`」가 **해소됐다.** Phase 를 새로 열지 않았다 — 재개 문서가 저장소 안으로 오면서 그 항목이 그대로 닫혔다. 경위는 [`handoff_relocation`](../../../Works/handoff_relocation/walkthrough.md)<!--r563530290716--> 가 갖는다.
+
 - **2026-08-22** — **[Phase 81](feature_task/phase_81.md)<!--r131938746520-->** — 펜스 판정을 `check_docs` 에서 가져온다.
   이 파일은 *"지표 정의를 다시 쓰지 않는다"* 고 적어 두고 **펜스 판정만 사본**이었다.
   경위: [`fence_mask_unification`](../../../Works/fence_mask_unification/walkthrough.md)<!--r673028082474-->.

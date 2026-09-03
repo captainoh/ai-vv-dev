@@ -19,7 +19,10 @@ tag: t570874255917
     `session_handoff/` 는 그런 루트가 없어 **`documents/` 밖**으로 판정돼 조용히 빠진다
   - 실측: 이번 세션에 handoff 를 **4회 고쳤으나 hook 이 한 번도 울리지 않았다**.
     규격 밖 `status` 를 넣었어도 그 자리에서는 못 잡는다
-  - **Phase 9 에서 `check_docs.py` 에만 `WORKSPACE_DOC_DIR` 을 넣고 hook 에는 넣지 않았다** —
+  - **Phase 9 에서 `check_docs.py` 에만 전용 상수를 넣고 hook 에는 넣지 않았다** —
     같은 사각지대를 한쪽만 메운 것이다
+  - **2026-09-03 에 해소됐다** — 재개 문서가 `<project>/documents/session_handoff/` 로
+    옮겨져 hook 이 프로젝트 루트를 그대로 찾는다. 그 상수도 함께 회수됐다
+    (체계 `v8.169` · [ADR-DS-0023](../../../../documentation_system/Decisions/ADR-DS-0023_handoff_inside_repo.md)<!--r442051911826-->)
   - **지금 고치지 않는 근거**: 루트 탐색 로직 자체를 바꿔야 하고,
     Phase 9 에서 검사 L1 오탐 3건이 실제로 났던 자리다. 관찰과 함께 판단한다

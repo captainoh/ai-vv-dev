@@ -330,6 +330,7 @@ tag: t489237488650
 | `glossary_trigger_promotion` | [용어 트리거를 상시 규칙으로 승격](glossary_trigger_promotion/walkthrough.md)<!--r419113190217--> | 2026-08-29 |
 | `guide_extraction` | [`Guide/` 추출](guide_extraction/walkthrough.md)<!--r423062868562--> | 2026-07-30 |
 | `guide_system_internals` | [역공학 안내서](guide_system_internals/walkthrough.md)<!--r255055930312--> | 2026-08-13 |
+| `handoff_relocation` | [재개 문서를 각 저장소 안으로](handoff_relocation/walkthrough.md)<!--r563530290716--> | 2026-09-03 |
 | `handoff_rule_gaps` | [세션 handoff 규칙 공백 메우기](handoff_rule_gaps/walkthrough.md)<!--r721207181676--> | 2026-08-14 |
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
 | `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |

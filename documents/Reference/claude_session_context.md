@@ -93,7 +93,7 @@ ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
 
 | 대상 | 지시한 규칙 | 언제 읽어야 하나 |
 |---|---|---|
-| `session_handoff/`(`done/` 제외) | [WP-3.6]<!--r465709526470--> | **세션 시작 시** — 활성 파일이 있으면 완료를 판정해 닫는다 |
+| `documents/session_handoff/`(`done/` 제외) | [WP-3.6]<!--r465709526470--> | **세션 시작 시** — 활성 파일이 있으면 완료를 판정해 닫는다 |
 | 각 repo `CLAUDE.md` | 3층 구조 | 그 저장소에서 작업을 시작할 때 |
 | 프로젝트 `documents/` | 부록 A-3 · 프로젝트 `CLAUDE.md` §0 | 구현·변경·디버깅·질문 답변을 시작하기 전에 |
 
@@ -113,7 +113,7 @@ Get-ChildItem ~/.claude/projects/<슬러그>/memory/ -File | Select-Object Name,
 Get-Content ~/.claude/settings.json, ./.claude/settings.json
 
 # 세션 시작 판정 — 활성 handoff 가 있나
-Get-ChildItem ./session_handoff -File          # done/ 을 제외하려면 -Recurse 를 쓰지 않는다
+Get-ChildItem ./documents/session_handoff -File   # done/ 을 제외하려면 -Recurse 를 쓰지 않는다
 ```
 
 ---

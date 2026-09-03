@@ -4,7 +4,7 @@ updated: 2026-08-02
 status: closed
 tag: t548091604777
 source:
-  - session_handoff/2026-08-01_ai-agent-skills_requirement-implementation.md
+  - documents/session_handoff/done/2026-08-01_requirement-implementation.md
   - profiles/workspace/CLAUDE.template.md
   - documents/SyRS/SyRS.md
 ---
@@ -29,8 +29,8 @@ source:
 ## 0. 무엇을 승격하는가
 
 2026-08-01 사용자 지시다. 원문은
-[재개 문서](../../../../session_handoff/done/2026-08-01_ai-agent-skills_requirement-implementation.md) §2 에 있다.
-(2026-08-03 에 닫혀 `done/` 으로 옮겨졌다 — 경로만 따라 고쳤다.)
+[재개 문서](../../session_handoff/done/2026-08-01_requirement-implementation.md)<!--r150669695297--> §2 에 있다.
+(2026-08-03 에 닫혀 `done/` 으로 · 2026-09-03 에 저장소 안으로 옮겨졌다 — 경로만 따라 고쳤다.)
 
 > **한글로 옮기면 뜻이 갈라지는 말은 영어 그대로 쓴다.**
 

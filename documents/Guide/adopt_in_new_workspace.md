@@ -60,7 +60,7 @@ git clone <다른 project> <이름>          # 필요한 만큼
 ### 1-2. 세션 재개 폴더를 만든다
 
 ```powershell
-New-Item -ItemType Directory -Force C:\<작업공간>\session_handoff\done
+New-Item -ItemType Directory -Force C:\<프로젝트>\documents\session_handoff\done
 ```
 
 **이것이 «작업공간 표지» 다.** 도구는 이 폴더를 위로 훑어 작업공간을 찾는다

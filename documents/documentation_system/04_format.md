@@ -224,7 +224,6 @@ Part 2~. 본문
 | `verdict` | 시험 결과 | `pass` \| `fail` \| `partial` |
 | `supersedes` | ADR 대체 관계 | `[ADR-0003]` |
 | **`relates`** | **관련 있는 요구·문서** — 이행(`implements`)도 검증(`verifies`)도 아닐 때 | `[SR-01, SR-02]` · 주로 **ADR** 이 쓴다 |
-| **`session`** | **세션 handoff 의 매칭 키** — 어느 **프로젝트**의 것인가([체계 §1.4]<!--r531007037728-->) | `ai_agent_skills` · **`type: runbook` 전용** |
 | `generated_by` | **생성기가 쓰는 문서**임을 표시 | `scripts/update_metrics.py` |
 | **`modules`** | **발췌 대상 module** — 완료 항목이 어느 module 로 옮겨지나([체계 §3.14.2]<!--r183608548257-->) | `[backend]` · 걸치면 여럿 |
 
@@ -363,7 +362,7 @@ implements: [Implementation/Deploy/asset_sync,
 |---|---|:---:|
 | `moc` | `README.md` — **폴더의 지도**. 문서 루트 · Unit 폴더 · 폴더가 된 문서의 **진입점**([체계 §3.12]<!--r782348426187--> · §3.14) | 갱신 |
 | **`template`** | **`templates.md`** — 폴더가 된 문서의 **짝 문서**(작성예시 · [체계 §3.15]<!--r684398677296-->) | 갱신 |
-| `runbook` | `session_handoff/*.md`([체계 §1.4]<!--r531007037728-->) | 갱신 → 닫히면 **박제** |
+| `runbook` | `documents/session_handoff/`([체계 §1.4]<!--r531007037728-->) — 활성은 `session_handoff.md` | 갱신 → 닫히면 **박제** |
 | `stub` | 이동 표지(§4.10) — **어디에나 놓인다** | 갱신 |
 | **`tag_index`** | **`Tag.md`** — 절 이름 사전(§4.3.2) · `gen_tags.py` 가 만든다 | 갱신(생성기) |
 | **`traceability`** | **`Traceability.md`** — 층을 가로지르는 **사슬 집계**(v8.152) · `gen_traceability.py` 가 표를 만든다. 🔴 **판단 구역은 사람이 쓴다** | 갱신(일부 생성기) |

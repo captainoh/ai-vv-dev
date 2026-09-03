@@ -26,8 +26,9 @@
    판정으로서의 종료 코드와 예외 폴백은 다른 것이다.
 
 이번 세션에 무엇을 고쳤는지는 **대화 기록의 도구 호출**에서 읽는다.
-git 을 쓰지 않는 이유가 둘이다 — 작업공간 루트는 대개 git 저장소가 아니고(체계 §1.4),
-미커밋 변경은 «이번 세션» 것인지 알 수 없다.
+git 을 쓰지 않는 이유가 있다 — 미커밋 변경은 «이번 세션» 것인지 알 수 없다(작업 원칙 WP-32).
+🔴 «둘째» 이유였던 *"작업공간 루트는 git 이 아니다"* 는 v8.169 에 사라졌다 —
+   재개 문서가 저장소 안으로 왔다. 그래도 첫째 이유만으로 git 을 쓰지 않는다.
 """
 
 from __future__ import annotations
@@ -196,26 +197,26 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
 
 
-# 파일명 앞머리의 날짜 — 체계 §1.4 의 `<YYYY-MM-DD>_<프로젝트>_<주제>.md`
-HANDOFF_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})_")
+# 활성 재개 문서 — 이름이 고정이다 (체계 §1.4 v8.169)
+ACTIVE_HANDOFF = "/session_handoff/session_handoff.md"
 
 
 def handoff_is_new(paths: list[str], today: str) -> bool:
-    """편집한 handoff 중 «오늘 날짜로 시작하는» 것이 하나라도 있나.
+    """편집한 handoff 중 «활성 파일» 이 있나 — `done/` 로 옮긴 것만으로는 아니다.
 
-    🔴 «썼나» 가 아니라 «새로 썼나» 를 묻는다 (2026-08-14 · 체계 §1.4 v8.47).
-       종전에는 session_handoff/ 편집이 1건이라도 있으면 「이미 썼다」로 끝났다 —
-       «어제 파일을 고쳐도» 같은 판정이 났고, 그래서 한 파일이 완료와 진행 중을
-       함께 안은 채 닫히지 못하는 것을 이 층이 한 번도 알리지 못했다.
+    🔴 판정 근거가 «파일명 날짜» 에서 «어느 파일인가» 로 바뀌었다 (v8.169).
+       활성 파일 이름이 `session_handoff.md` 로 고정돼 날짜가 사라졌기 때문이다.
 
-    🔴 판정 근거를 frontmatter `updated:` 가 아니라 «파일명» 으로 잡았다.
-       갱신할 때도 `updated:` 는 오늘로 바뀌므로 둘이 구별되지 않는다.
-       파일명 날짜는 만든 날에 고정되어 «어느 세션의 것인가» 를 그대로 남긴다.
+    🔴 «새로 썼나» 와 «고쳤나» 는 이제 «구별되지 않는다» — 잃은 것을 적어 둔다.
+       종전에는 파일명 날짜가 만든 날에 고정돼 둘을 갈랐고, 그래서 한 파일이
+       완료와 진행 중을 함께 안은 채 닫히지 못하는 것을 이 층이 잡을 수 있었다.
+       그 몫은 «상태의 나이» 가 대신 받는다 — `hook H1` 이 세션 «시작» 에
+       「N일 됐다」를 띄우고, 요구 SR-48·`검사 W15` 가 같은 축을 굴린다.
+       충분한지는 관측한 뒤 정한다(체계 §4.6.2).
+
+    `today` 는 규격을 유지하려고 받되 쓰지 않는다 — 부르는 쪽을 고치지 않는다.
     """
-    return any(
-        (m := HANDOFF_DATE.search(p.rsplit("/", 1)[-1])) and m.group(1) == today
-        for p in paths
-    )
+    return any(p.replace(chr(92), "/").endswith(ACTIVE_HANDOFF) for p in paths)
 
 
 # 🔴 «앞 문서화» 로 세는 type — 2026-08-06 에 plan 하나에서 셋으로 넓혔다(SDD §3.3).

@@ -23,7 +23,6 @@
   10) gen_tags              Tag 사전이 실물과 맞나     documents/Tag.md (--check)
   11) gen_works_index       Works 색인이 issue 와 맞나 documents/Works/README.md (--check)
   12) gen_traceability      사슬 집계가 사슬과 맞나  documents/Traceability.md (--check)
-  7) check_docs             «저장소 밖» 의 문서        session_handoff/ — root 가 «작업공간» 이다
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
    묶으면 「거짓 신선」이 자동이 된다. 보고만 하고 갱신은 사람이 따로 부른다.
@@ -64,10 +63,9 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    실측(2026-08-13): 경고가 81 → 92 로 늘었는데 «늘었다» 를 아무도 못 봤다.
     #    기준선이 있으므로 평소에는 「늘지 않았다」 한 줄로 조용하다.
     ("6) skills 축", "check_docs.py", ["--docs", "skills", "--root"]),
-    # 🔴 7 은 «저장소 밖» 을 본다 — session_handoff/ 는 작업공간 루트에 있다(체계 §1.4).
-    #    그래서 이 단계만 root 가 다르다. 아래 WORKSPACE_STEPS 가 그것을 정한다.
-    #    작업공간을 못 찾으면 조용히 건너뛴다 — 다른 장치에는 이 폴더가 없다.
-    ("7) 작업공간 축", "check_docs.py", ["--docs", "session_handoff", "--root"]),
+    # 🔴 «7) 작업공간 축» 은 v8.169 에 회수됐다 — 재개 문서가 저장소 안으로 와
+    #    3단계(주 축)가 그대로 받는다(체계 §1.4 · ADR-DS-0023).
+    #    🔴 번호를 «당기지» 않는다 — 8~14 를 다시 매기면 그 번호를 인용한 문서가 전부 어긋난다.
     # 🔴 8 은 «흡수된 하위 저장소» 를 본다 — 3 은 root 의 documents/ 하나만 본다.
     #    실측(2026-08-15): triangle_game 을 3 으로만 재면 backend·hosting 의 문서
     #    89개가 통째로 빠진다(그 두 루트에서 W9 6건이 그렇게 숨어 있었다).
@@ -96,11 +94,25 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     ("14) 배포 조각 축", "check_docs.py", ["--docs", "profiles", "--root"]),
 )
 
-# 🔴 이 단계는 «저장소» 가 아니라 «작업공간» 을 root 로 받는다 (2026-08-14).
-#    열쇠가 스크립트가 아니라 «단계 이름» 인 이유는 SKIP_IF_MISSING 과 같다 —
-#    6·7 이 둘 다 check_docs.py 라 스크립트를 열쇠로 두면 6까지 함께 옮겨 간다.
-WORKSPACE_STEPS = {"7) 작업공간 축"}
-WORKSPACE_MARK = "session_handoff"
+# 🔴 작업공간을 «배포 산출물» 로 찾는다 (v8.169).
+#    종전 표지는 `session_handoff/` 였으나 그 폴더가 저장소 안으로 들어가 사라졌다.
+#    부트스트랩은 작업공간 루트에 `CLAUDE.md` «와» `GEMINI.md` 를 «쌍» 으로 심는다 —
+#    프로젝트는 `CLAUDE.md` 만 갖는다(실측 2026-09-03: 쌍은 작업공간 루트 하나뿐).
+#    🔴 절대경로를 박지 않는다 — 장치마다 작업공간 위치가 다르다(요구 SR-10).
+WORKSPACE_MARKS = ("CLAUDE.md", "GEMINI.md")
+
+
+def find_workspace(start: Path) -> Path | None:
+    """배포 쌍을 가진 가장 가까운 상위 디렉터리."""
+    try:
+        start = start.resolve()
+    except OSError:
+        return None
+    for d in [start, *start.parents]:
+        if all((d / m).is_file() for m in WORKSPACE_MARKS):
+            return d
+    return None
+
 
 # 🔴 «배포된 자리» 를 함께 받는 단계 — 저장소 밖의 사본을 잰다(SDD §13).
 #    7 과 달리 root 는 저장소 그대로다. 배포 자리만 인자로 더한다.
@@ -228,22 +240,6 @@ def run_tests(root: str) -> tuple[str, int, str]:
     return TEST_STEP, p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
-def find_workspace(start: Path) -> Path | None:
-    """`session_handoff/` 를 가진 가장 가까운 상위 디렉터리 (hook H1 과 같은 방식).
-
-    🔴 절대경로를 박지 않는다 — 장치마다 작업공간 위치가 다르다(요구 SR-10).
-    🔴 저장소 자신도 후보다. 흡수된 Unit 안에서 돌면 그 위가 잡힌다.
-    """
-    try:
-        start = start.resolve()
-    except OSError:
-        return None
-    for d in [start, *start.parents]:
-        if (d / WORKSPACE_MARK).is_dir():
-            return d
-    return None
-
-
 def run_one(label: str, script: str, args: list[str], root: str) -> tuple[str, int, str]:
     cmd = [sys.executable, str(HERE / script)] + args + [root]
     p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -263,12 +259,6 @@ def main() -> int:
             results.append((label, None, f"{script} 이 없다"))
             continue
         root = args.root
-        if label in WORKSPACE_STEPS:
-            if ws is None:
-                results.append((label, None,
-                                f"{WORKSPACE_MARK}/ 를 가진 작업공간이 없다 — 해당 없음"))
-                continue
-            root = str(ws)                     # 🔴 이 단계만 저장소 «밖» 을 본다
         need = SKIP_IF_MISSING.get(label)
         if need and not (Path(root) / need).exists():
             tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE

@@ -32,7 +32,7 @@
   files:
     task.md: documents/Project_Task.md
     decisions/0001-audio-as-master-clock.md: documents/Decisions/0001_audio_as_master_clock.md
-    handoff/session_handoff.md: ../session_handoff/2026-07-14_proj_topic.md
+    documents/session_handoff/session_handoff.md: ../Works/x/work_plan.md
   dirs:                       # 끝에 / 가 붙은 폴더 참조
     decisions: documents/Decisions
     plans/gui_frontend_strategy: documents/Implementation/GUI/studio_frontend

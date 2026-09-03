@@ -1252,26 +1252,42 @@ class TestFilenameType(Base):
 
 
 class TestClosedHandoffExcluded(Base):
-    """`session_handoff/done/` 은 검사하지 않는다 (2026-08-14 · 체계 §1.4).
+    """`documents/session_handoff/done/` 은 검사하지 않는다 (v8.169 · 체계 §1.4).
 
-    🔴 닫으면서 한 단계 아래로 옮기므로 그 파일의 «상대 링크가 반드시 깨진다» —
-       설계상 필연이고 박제라 고칠 수도 없다. 넣으면 이 축이 통째로 붉게 남아 죽는다.
+    🔴 닫으면서 한 단계 아래로 옮기므로 그 파일의 «상대 링크가 깨진다» —
+       박제라 고칠 수도 없다. 넣으면 이 축이 통째로 붉게 남아 죽는다.
+    🔴 실측(2026-09-03 이관): 제외를 걷으면 이 저장소에서 `E3` 가
+       **1 → 44건**이 되고 다른 코드는 «하나도» 바뀌지 않는다.
     """
 
     def _run(self, r):
-        return [f.code for f in C.run(r.root, "session_handoff")]
+        return [f.code for f in C.run(r.root, "documents")]
 
     def test_active_is_checked(self):
         with TempRepo() as r:
-            r.doc("session_handoff/2026-08-14_p_x.md",
+            r.doc("documents/session_handoff/session_handoff.md",
                   "# 제목\n\n[깨진](../없는곳/a.md)\n", type_="runbook")
             self.assertIn("E3", self._run(r))
 
     def test_done_is_not_checked(self):
         with TempRepo() as r:
-            r.doc("session_handoff/done/2026-08-01_p_x.md",
+            r.doc("documents/session_handoff/done/2026-08-01_x.md",
                   "# 제목\n\n[깨진](../없는곳/a.md)\n", type_="runbook")
             self.assertNotIn("E3", self._run(r))
+
+    def test_folder_type_accepts_runbook(self):
+        """🔴 새 자리가 `L1` 을 통과한다 — 안 그러면 옮긴 문서가 통째로 운다."""
+        with TempRepo() as r:
+            r.doc("documents/session_handoff/session_handoff.md",
+                  "# 제목\n\n본문이다.\n", type_="runbook")
+            self.assertNotIn("L1", self._run(r))
+
+    def test_filename_is_locked(self):
+        """🔴 심은 결함 — 활성 파일 이름은 고정이다(`검사 L4`)."""
+        with TempRepo() as r:
+            r.doc("documents/session_handoff/session_handoff.md",
+                  "# 제목\n\n본문이다.\n", type_="work_plan")
+            self.assertIn("L4", self._run(r))
 
 
 class TestRenameWithdrawn(Base):
@@ -2568,7 +2584,6 @@ class TestTypeSetsAreWithinSpec(unittest.TestCase):
             "ROOT_TYPES": set(C.ROOT_TYPES),
             "GENERATED_INDEX_TYPES": set(C.GENERATED_INDEX_TYPES),
             "DESIGN_TYPES": set(C.DESIGN_TYPES),
-            "WORKSPACE_DOC_TYPES": set(C.WORKSPACE_DOC_TYPES),
             "TYPE_LIFECYCLE": set(C.TYPE_LIFECYCLE),
             "HEADER_ROWS": set(C.HEADER_ROWS),
             "FOLDER_TYPES": flat(C.FOLDER_TYPES),

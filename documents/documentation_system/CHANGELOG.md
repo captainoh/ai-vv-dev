@@ -25,6 +25,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-03 | `v8.169` | [재개 문서를 저장소 «안» 으로 옮기고 Top 개념을 없앤다](Changelog/change_log_2026-09-03_v8.169_handoff_inside_repo.md)<!--r160585424682--> | 01_scope.md §1.4<!--r531007037728--> 전면 · `04_format.md` `session:` 회수 |
 | 2026-09-02 | `v8.168` | [`SDD` 의 층을 «`Unit` 이 있나» 로 가른다](Changelog/change_log_2026-09-02_v8.168_sdd_sub_by_unit.md)<!--r214999817041--> | 03a_chain.md §3.4<!--r426141148480--> — 「경로」 행 교체 · 파생 다섯 절 |
 | 2026-09-02 | `v8.167` | [`modules:` 를 frontmatter 규격에 등재한다](Changelog/change_log_2026-09-02_v8.167_modules_field.md)<!--r583959661622--> | 04_format.md §4.2<!--r703342184161--> — 표 한 행 |
 | 2026-09-02 | `v8.166` | [두 `Task` 가 한 저장소에 있을 때의 운영 규칙 넷](Changelog/change_log_2026-09-02_v8.166_module_task_dual_ownership.md)<!--r323713342443--> | 01_scope.md §1.3<!--r639647583761--> · 03b_non_chain.md §3.14.2<!--r183608548257--> |

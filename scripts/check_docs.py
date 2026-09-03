@@ -237,6 +237,10 @@ FOLDER_TYPES = {
     "Analysis": {"analysis"},
     "Reference": {"reference"},
     "Guide": {"guide"},
+    # 세션 재개 문서 — 저장소 «안» 이다 (체계 §1.4 · v8.169 · ADR-DS-0023).
+    #   🔴 `done/` 까지 함께 받는다 — L1 이 parts[1] 만 보므로
+    #      `documents/session_handoff/done/x.md` 도 같은 값으로 떨어진다.
+    "session_handoff": {"runbook"},
 }
 # 🔴 `project_task`·`module_task` 는 문서 루트 «바로 아래» 진입점이다 (체계 §3.14).
 # 기계가 만드는 색인 — 「사람이 그 줄을 고칠 수 있나」가 «아니오» 인 검사만 끈다.
@@ -281,6 +285,10 @@ FILENAME_TYPES = {
     #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
     #    잠금이 성립하지 않는다(체계 §3.4.1).
     "SDD_Top.md": {"sdd_top"},
+    # 활성 재개 문서 — 이름이 고정이다 (체계 §1.4 · v8.169).
+    #   🔴 `done/` 안의 파일은 «잠그지 않는다» — 날짜·주제가 매번 달라
+    #      이름을 적을 수 없다. 좁게 시작한다(체계 §4.6.2).
+    "session_handoff.md": {"runbook"},
 }
 
 # 폐기된 이름 → 새 이름 (L4). 🔴 «지우기» 가 아니라 «옮기기» 다 —
@@ -313,16 +321,16 @@ PREFIX_TYPES = {
     "completed_": {"completed"},
 }
 
-# 작업공간 단위 문서 (체계 §1.4) — 프로젝트의 documents/ 밖에 있다.
-#   `python check_docs.py --root <작업공간> --docs session_handoff` 로 따로 돌린다.
-WORKSPACE_DOC_DIR = "session_handoff"
-WORKSPACE_DOC_TYPES = {"runbook"}
+# 🔴 `WORKSPACE_DOC_DIR`·`WORKSPACE_DOC_TYPES` 는 v8.169 에 회수됐다 —
+#   재개 문서가 `<project>/documents/session_handoff/` 로 들어와
+#   FOLDER_TYPES 가 그대로 받는다 (체계 §1.4 · ADR-DS-0023).
 
 # 🔴 `done/` 은 검사하지 «않는다» (2026-08-14 · 체계 §1.4).
 #    닫으면서 한 단계 아래로 옮기므로 그 파일의 «상대 링크가 반드시 깨진다» —
 #    설계상 필연이고, 박제라 고칠 수도 없다(체계 §5 는 본문 덮어쓰기를 막는다).
 #    빼지 않으면 E3 가 39건(2026-08-14 실측) 영구히 붉게 남아 이 축이 통째로 죽는다.
 #    hook H1 도 같은 이유로 `done/` 을 목록에서 뺀다 — 판정 대상이 아니다.
+HANDOFF_DIR = "session_handoff"      # <project>/documents/session_handoff/ (체계 §1.4)
 CLOSED_HANDOFF_DIR = "done"
 
 # 정정 배너 — status: corrected 는 배너를 함께 가져야 한다 (체계 §5.3 · L3)
@@ -1154,12 +1162,7 @@ def check_placement(doc: Doc) -> list[Finding]:
     if t in ("rule_file", "template"):
         return []
     parts = doc.rel.split("/")          # 예: documents/Works/<issue>/plan.md
-    # 작업공간 단위 문서 — `session_handoff/` 는 어느 프로젝트의 documents/ 도 아니다(체계 §1.4).
-    #    그 폴더의 문서는 `type: runbook` 이 규격인데, 검사기가 그 폴더를 몰라
-    #    문서 루트 규칙(ROOT_TYPES)으로 떨어져 L1 오탐이 났다(2026-07-31 실측 3건).
-    if parts[0] == WORKSPACE_DOC_DIR:
-        allowed, where = WORKSPACE_DOC_TYPES, f"{WORKSPACE_DOC_DIR}/"
-    elif len(parts) < 3:
+    if len(parts) < 3:
         allowed, where = ROOT_TYPES, "문서 루트"
     else:
         folder = parts[1]
@@ -5277,7 +5280,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings: list[Finding] = []
     anchors = _anchor_numbers(root)          # D17 — 마커의 번호가 닻에 있나
     for path in sorted(docs_dir.rglob("*.md")):
-        if docs == WORKSPACE_DOC_DIR and CLOSED_HANDOFF_DIR in path.parts:
+        if HANDOFF_DIR in path.parts and CLOSED_HANDOFF_DIR in path.parts:
             continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거
         doc = load(path, root)
         findings += check_line_endings(path, doc.rel)
@@ -5566,7 +5569,7 @@ def report(findings: list[Finding], root: Path, docs: str) -> None:
     # 🔴 «검사한» 수를 적는다 — run() 이 거른 것을 세면 보고와 실제가 갈린다.
     total_docs = sum(
         1 for p in (root / docs).rglob("*.md")
-        if not (docs == WORKSPACE_DOC_DIR and CLOSED_HANDOFF_DIR in p.parts)
+        if not (HANDOFF_DIR in p.parts and CLOSED_HANDOFF_DIR in p.parts)
     )
     by_code: dict[str, list[Finding]] = {}
     for f in findings:

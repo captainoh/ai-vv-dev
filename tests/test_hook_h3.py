@@ -395,19 +395,20 @@ class TestModeEnd(unittest.TestCase):
         self.assertIn("오른쪽이 켜져 있으면", out)
 
     def test_new_handoff_short_circuits(self):
-        """새로 썼으면 규격 확인만 안내한다 — 판정 조건을 다시 늘어놓지 않는다.
+        """활성 파일을 썼으면 규격 확인만 안내한다.
 
-        🔴 2026-08-14 에 판정이 «썼나» 에서 «새로 썼나» 로 좁아졌다(체계 §1.4 v8.47).
-           종전 시험은 날짜 없는 이름을 썼고 그것으로도 통과했다 —
-           그때는 경로에 `session_handoff/` 만 들어 있으면 됐기 때문이다.
+        🔴 판정 근거가 «파일명 날짜» 에서 «어느 파일인가» 로 바뀌었다(v8.169) —
+           활성 이름이 `session_handoff.md` 로 고정돼 날짜가 사라졌다.
         """
-        out = self._end(H.classify(["/x/session_handoff/2026-08-14_p_topic.md"]))
+        out = self._end(H.classify(
+            ["/x/documents/session_handoff/session_handoff.md"]))
         self.assertIn("새로 썼다", out)
         self.assertNotIn("[안 쓴다]", out)
 
-    def test_updated_handoff_gets_the_other_branch(self):
-        """어제 파일을 고친 것은 «쓴 것» 이 아니다 — 갈래와 승격을 안내한다."""
-        out = self._end(H.classify(["/x/session_handoff/2026-08-13_p_topic.md"]))
+    def test_done_move_alone_gets_the_other_branch(self):
+        """`done/` 로 치우기만 한 것은 «쓴 것» 이 아니다 — 갈래와 승격을 안내한다."""
+        out = self._end(H.classify(
+            ["/x/documents/session_handoff/done/2026-08-13_topic.md"]))
         self.assertIn("갱신했다", out)
         self.assertIn("승격", out)
         self.assertNotIn("[안 쓴다]", out)

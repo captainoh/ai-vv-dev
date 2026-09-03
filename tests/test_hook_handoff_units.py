@@ -27,29 +27,41 @@ OLD = "2026-07-14"
 
 
 class TestHandoffIsNew(unittest.TestCase):
-    """`H4` — 파일명 날짜로 «새로 썼나» 를 가른다."""
+    """`H4` — «활성 파일을 썼나» 로 가른다 (v8.169).
 
-    def test_new_file_today(self):
-        paths = [f"session_handoff/{TODAY}_ai-agent-skills_topic.md"]
-        self.assertTrue(H4.handoff_is_new(paths, TODAY))
+    🔴 근거가 «파일명 날짜» 에서 «어느 파일인가» 로 바뀌었다 — 활성 이름이
+       `session_handoff.md` 로 고정돼 날짜가 사라졌다.
+    🔴 «새로 썼나»/«고쳤나» 구별은 «잃었다» — 그 몫은 `hook H1` 의 나이 환기와
+       요구 SR-48·`검사 W15` 가 받는다. 아래 시험이 그 손실을 박제한다.
+    """
 
-    def test_yesterday_file_edited_is_not_new(self):
-        """🔴 오늘 실제로 난 형태 — 어제 파일을 고쳐 놓고 「썼다」로 넘어갔다."""
-        paths = [f"session_handoff/{OLD}_ai-agent-skills_topic.md"]
-        self.assertFalse(H4.handoff_is_new(paths, TODAY))
+    ACTIVE = "documents/session_handoff/session_handoff.md"
+    DONE = "documents/session_handoff/done/2026-07-14_topic.md"
 
-    def test_mixed_counts_as_new(self):
-        """하나라도 오늘 것이면 새로 쓴 것이다 — 갱신은 그것대로 정상이다."""
-        paths = [
-            f"session_handoff/{OLD}_a_x.md",
-            f"session_handoff/{TODAY}_b_y.md",
-        ]
-        self.assertTrue(H4.handoff_is_new(paths, TODAY))
+    def test_active_file_counts(self):
+        self.assertTrue(H4.handoff_is_new([self.ACTIVE], TODAY))
 
-    def test_no_date_prefix_is_not_new(self):
-        """규격 밖 이름은 «새것으로 치지 않는다» — 모르면 알리는 쪽이 안전하다."""
-        paths = ["session_handoff/notes.md"]
-        self.assertFalse(H4.handoff_is_new(paths, TODAY))
+    def test_done_move_alone_is_not_new(self):
+        """🔴 옛것을 치우기만 한 것은 «쓴 것» 이 아니다."""
+        self.assertFalse(H4.handoff_is_new([self.DONE], TODAY))
+
+    def test_close_then_write_counts(self):
+        """제대로 닫고 새로 쓴 형태 — 둘 다 편집된다."""
+        self.assertTrue(H4.handoff_is_new([self.DONE, self.ACTIVE], TODAY))
+
+    def test_other_docs_are_not_handoff(self):
+        self.assertFalse(H4.handoff_is_new(["documents/Project_Task.md"], TODAY))
+
+    def test_backslash_path(self):
+        """🔴 Windows 경로도 같은 판정이어야 한다."""
+        win = self.ACTIVE.replace("/", chr(92))
+        self.assertTrue(H4.handoff_is_new([win], TODAY))
+
+    def test_editing_is_indistinguishable_from_writing(self):
+        """🔴 «잃은 것» 을 박제한다 — 이 시험이 깨지면 구별이 돌아온 것이다."""
+        first = H4.handoff_is_new([self.ACTIVE], TODAY)
+        again = H4.handoff_is_new([self.ACTIVE], OLD)
+        self.assertEqual(first, again)
 
 
 class TestAgeDays(unittest.TestCase):

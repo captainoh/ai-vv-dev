@@ -78,7 +78,7 @@ source: [manifest.yaml, directives/, install/install.ps1]
 | **코드·설정** | `manifest.yaml` | 5 |
 | | `directives/` (디렉터리 rename) | 1 |
 | | `install/sync_all.ps1` (주석) | 1 |
-| **갱신형 문서** | `documents/SDD/sub/SDD_Deploy.md` | 6 |
+| **갱신형 문서** | `documents/SDD/sub/SDD_deploy.md` | 6 |
 | | `documents/Reference/claude_memory_system.md` | 5 + §6 재작성 |
 | | `documents/Reference/claude_session_context.md` | 2 |
 | | `README.md` (repo 루트) | 2 |

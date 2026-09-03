@@ -75,7 +75,7 @@ tag: t454983437130
 
 - 원인: *「이 작업으로 끝나나」* 만 묻고 **보조 질문**을 안 했다 —
   *「그것을 «키워 온» 폴더가 있나」*([체계 §3.8.8]<!--r135776853986-->).
-- 실제: `skills/doc-syrs/SKILL.md` 는 `Implementation/Skills/doc_procedure/` 가 키운다.
+- 실제: `skills/doc-syrs/SKILL.md` 는 `Implementation/skills/doc_procedure/` 가 키운다.
   그 `feature_plan` 의 `source:` 에 그 파일이 **적혀 있다.**
 - 무엇이 잡았나: **신선도**다. 그 `feature_plan` 이 `STALE` 로 떴다.
 - 대응: **Phase 178** 을 열고 조율형으로 바꿔 **양방향 링크**를 뒀다.

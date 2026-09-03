@@ -37,7 +37,7 @@ tag: t835863968826
 ## 3단 — 회수 🟢
 
 - [x] **A** 옛 이름 분기 제거 — `LEGACY_NAMES` 로 «옮겼다» · **B** 계약 정리
-- [x] **C** skill 5건 → [`doc_procedure` Phase 08](../../Implementation/Skills/doc_procedure/feature_task/phase_08.md)<!--r316069218889-->
+- [x] **C** skill 5건 → [`doc_procedure` Phase 08](../../Implementation/skills/doc_procedure/feature_task/phase_08.md)<!--r316069218889-->
 - [x] **G** 평문 — 체계 규칙 **87** · 진입점·안내·설계 **73** · 코드 주석 3 (변경이력 구역 제외)
   - [x] **거짓이 된 서술 넷은 2단에서 먼저** 고쳤다 · `CHANGELOG` 색인 4건은 **손대지 않았다**
 - [x] 검증 **V4**(실물·평문 잔재 0) · **V6**(`검사 L4` 가 잡는다 — **마감선**) · 시험 **316건**

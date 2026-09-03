@@ -48,7 +48,7 @@ source:
 - [x] **`W3` 에서 형식 골격 제외** — `Work_Task.md`·`walkthrough.md` 는 사슬 밖이다
 - [x] `py_compile` 통과 · 오류 등급 **0건 유지**
 - [x] **실측** — `D2` **19건** · `W8` **26건** · `W3` **0건**(제외가 작동)
-- [x] 오탐 확인 — `Analysis/`·`Decisions/` **0건** · 묶음 폴더(`Implementation/Skills/`) 안 잡힘
+- [x] 오탐 확인 — `Analysis/`·`Decisions/` **0건** · 묶음 폴더(`Implementation/skills/`) 안 잡힘
 - [x] 🟢 **계획서 부재 2건을 더 무겁게 표시**(`pilot_agent_verification`·`stale_cleanup`)
 
 ## Phase 5 — 전수 읽기 · 충돌 12건 정정 ✅ (2026-08-02 · v7.24)

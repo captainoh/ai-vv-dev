@@ -88,7 +88,7 @@ helper 는 요구를 만족시키는 것이 아니라 **도구**라서 대응 `S
 | 무엇 | 왜 |
 |---|---|
 | `crlf_write_fix` 를 옮기기 | §7 에서 판단이 바뀌었다 — 아래 |
-| `doc-place` skill 수정 | 자리가 `Implementation/Skills/` 다. 예정으로 올린다 |
+| `doc-place` skill 수정 | 자리가 `Implementation/skills/` 다. 예정으로 올린다 |
 | 나머지 20개 `Works/` 폴더 | 소급하지 않는다 — 「손댈 때 함께」 |
 
 ## 7. 🔴 권고에서 하나를 뺐다 — `crlf_write_fix` 이전

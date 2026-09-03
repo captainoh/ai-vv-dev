@@ -74,7 +74,7 @@ tag: t447756304069
 - [x] 머리글 표의 번호 체계 — `` [WP-12]<!--r778184272634-->~[WP-31]<!--r820985017936--> `` → `` [WP-12]<!--r778184272634-->~[WP-31]<!--r820985017936--> ``
 - [x] 사전에 **`WP` 31행** — 닻 88 → **119** · 파일 열은 `../profiles/…`(사전 자리 기준)
 - [x] `gen_tags` 보조 패턴을 새 원문 모양에 맞췄다(제목이 볼드 안에 든다)
-- [x] [Phase 05](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_05.md)<!--r144756945565--> · 계획서 2차
+- [x] [Phase 05](../../Implementation/deploy/profile_bootstrap/feature_task/phase_05.md)<!--r144756945565--> · 계획서 2차
 
 ### 제목을 볼드 «안» 에 둔 이유
 

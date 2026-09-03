@@ -21,7 +21,7 @@ import check_docs as C  # noqa: E402
 
 LF = chr(10)
 
-UNITS = ("Deploy", "tag_tool", "rule_monitoring")
+UNITS = ("deploy", "tag_tool", "rule_monitoring")
 
 
 def _cell(tmp: Path, units: tuple[str, ...] = UNITS):
@@ -40,7 +40,7 @@ def test_닻이_붙어도_행을_잡는다():
 
     2026-08-28 실측: 종전 정규식은 `| **IT-01**[IT-01]<!--t…--> |` 에서 **0행**을 잡았다.
     """
-    row = "| **IT-01**[IT-01]<!--t509261811469--> | 무엇 · `Deploy/asset_sync` | SR-02 | 방법 | 기준 |"
+    row = "| **IT-01**[IT-01]<!--t509261811469--> | 무엇 · `deploy/asset_sync` | SR-02 | 방법 | 기준 |"
     m = C.IT_ROW.match(row)
     assert m and m.group(1) == "IT-01", row
 
@@ -59,8 +59,8 @@ def test_요구_칸을_돌려준다():
 
 def test_Feature_를_뽑는다(tmp_path: Path):
     """본 시험 — 「검증 대상」 칸에 «병기» 한 것을 읽는다(열을 못 늘린다)."""
-    got = _cell(tmp_path).findall("| **IT-01** | 무엇 · `Deploy/asset_sync` | SR-02 | x | y |")
-    assert got == ["Deploy/asset_sync"]
+    got = _cell(tmp_path).findall("| **IT-01** | 무엇 · `deploy/asset_sync` | SR-02 | x | y |")
+    assert got == ["deploy/asset_sync"]
 
 
 def test_접두가_있어도_없어도_같다(tmp_path: Path):
@@ -85,8 +85,8 @@ def test_명령은_안_뽑는다(tmp_path: Path):
 
 def test_실물에_없는_Unit_은_안_잡는다(tmp_path: Path):
     """🔴 본 시험 — «거둔다» 는 성질 자체. 상수 시절에는 잴 수 없던 것이다."""
-    cell = _cell(tmp_path, ("Deploy",))
-    assert cell.findall("| x | `Deploy/asset_sync` |") == ["Deploy/asset_sync"]
+    cell = _cell(tmp_path, ("deploy",))
+    assert cell.findall("| x | `deploy/asset_sync` |") == ["deploy/asset_sync"]
     assert cell.findall("| x | `tag_tool/gen_tags` |") == [], "심지 않은 Unit 을 잡았다"
 
 
@@ -96,4 +96,4 @@ def test_Unit_이_하나도_없으면_아무것도_안_잡는다(tmp_path: Path)
     🔴 이쪽으로 깨지면 남의 저장소에서 오탐이 쏟아진다 — 조용히 0 이 되는 것보다 나쁘다.
     """
     (tmp_path / "documents" / "Implementation").mkdir(parents=True)
-    assert C.feature_cell_re(tmp_path).findall("| x | `Deploy/asset_sync` |") == []
+    assert C.feature_cell_re(tmp_path).findall("| x | `deploy/asset_sync` |") == []

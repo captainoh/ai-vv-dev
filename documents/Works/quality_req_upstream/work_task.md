@@ -58,7 +58,7 @@ tag: t899970214529
 ## 4단 — `doc-syrs` 🟢 (2026-09-02)
 
 - [x] §3.3 절 구성 표 아래에 **자로 가는 링크** 세 줄 — 규칙은 옮겨 적지 않는다
-- [x] 그 편집은 [Phase 178](../../Implementation/Skills/doc_procedure/feature_task/phase_178.md)<!--r659377505012--> 이 닫는다 — 조율형으로 바꿨다
+- [x] 그 편집은 [Phase 178](../../Implementation/skills/doc_procedure/feature_task/phase_178.md)<!--r659377505012--> 이 닫는다 — 조율형으로 바꿨다
 
 ## 5단 — 검사·마감 🟢 (2026-09-02)
 

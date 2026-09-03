@@ -117,9 +117,23 @@ mkdir Decisions      # ❌ Windows 에선 기존 decisions/ 를 가리킨다 (�
 mv decisions __tmp && mv __tmp Decisions   # ✅
 ```
 
-`git config core.ignorecase` 가 **Windows 기본 `true`** 라, 대소문자만 바뀌는 개명은 git 에 **보이지 않는다.**
-파일명까지 함께 바뀌면 git 이 삭제+추가로 인식해 rename 을 검출한다.
-**파일명을 그대로 두고 폴더 대소문자만 바꾸는 경우에는 이 방법이 통하지 않는다** — `git mv --force` 가 필요하다.
+`git config core.ignorecase` 가 **Windows 기본 `true`** 라, 파일시스템 `mv` 로는 git 에 **보이지 않는다.**
+
+**`git mv` 를 두 번 쓰면 된다** (2026-09-03 실측 · `v8.170` 개명에서 확인).
+
+```bash
+git mv documents/Implementation/Deploy documents/Implementation/tmp_deploy
+git mv documents/Implementation/tmp_deploy documents/Implementation/deploy
+git status --porcelain   # R 로 잡히는지 «눈으로» 확인한다
+```
+
+| 갈래 | 결과 |
+|---|---|
+| `git mv Deploy deploy` (한 번에) | `fatal: renaming 'Deploy' failed: Invalid argument` — **소리 내어 실패한다** |
+| `git mv` 두 번 | 🟢 **된다** — 파일명이 그대로여도 `R` 로 기록된다(실측 65건) |
+
+**종전 서술을 정정한다** — *「파일명을 그대로 두면 이 방법이 통하지 않아 `git mv --force` 가 필요하다」*
+고 적혀 있었으나, 두 번 나누면 `--force` 없이 된다.
 
 ### 3-2. `rmdir` 는 첫 실패에서 멈추지 않는다
 

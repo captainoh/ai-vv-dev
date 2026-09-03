@@ -43,8 +43,8 @@ tag: t231363794849
 | 8 | `SDD/sub/SDD_rule_monitoring/06_helper.md` | L30 |
 | 9 | `SDD/sub/SDD_rule_monitoring/07_tests.md` | L44, L45, L46 |
 | 10 | `SDD/sub/SDD_rule_monitoring/08_chain.md` | L64, L75, L119 |
-| 11 | `SDD/sub/SDD_Skills.md` | L67, L117, L147 |
-| 12 | `SDD/sub/SDD_Deploy.md` | L371 |
+| 11 | `SDD/sub/SDD_skills.md` | L67, L117, L147 |
+| 12 | `SDD/sub/SDD_deploy.md` | L371 |
 
 ### `C1` 2건
 

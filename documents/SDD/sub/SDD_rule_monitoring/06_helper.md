@@ -89,7 +89,7 @@ hook 은 *"볼 때다"* 를 내고 멈춘다. `SyRS` [SR-27]<!--r239583953602-->
 
 ### 여기 없는 것 — 두 Unit 에 걸치는 것
 
-`Implementation/` 의 Unit 은 셋이다 — `rule_monitoring` · `Deploy` · `Skills`.
+`Implementation/` 의 Unit 은 셋이다 — `rule_monitoring` · `deploy` · `skills`.
 **이 절은 `rule_monitoring` 것만 담는다.**
 
 둘 이상에 걸치는 helper 가 생기면 `SDD/` 최상위에 공통 층을 연다.

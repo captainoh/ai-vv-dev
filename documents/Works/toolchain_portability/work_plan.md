@@ -70,7 +70,7 @@ tag: t658745035430
 | **이 폴더** | 갈래 둘의 조율 · 사슬 변경의 근거 | — |
 | `OCD`·`SyRS`·`SDD` | 운용·요구·설계 | 각 항목이 이 폴더를 가리킨다 |
 | `Implementation/documentation_system/seed_tool/` | 갈래 A 의 Phase | 계획서 머리글이 이 폴더를 가리킨다 |
-| `Implementation/Skills/doc_procedure/` | 갈래 B 의 Phase | 같은 방식 |
+| `Implementation/skills/doc_procedure/` | 갈래 B 의 Phase | 같은 방식 |
 
 **되돌아 링크를 빠뜨리면 Feature Phase 가 고아가 된다** — 실사고 1건(2026-08-14).
 

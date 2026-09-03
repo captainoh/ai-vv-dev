@@ -70,7 +70,7 @@ documents/Implementation/
 | 무엇 | 값 |
 |---|---|
 | 규격 | `Implementation/<Feature>/` 가 기본이고 **`<Unit>/` 한 단은 선택**이다([체계 §1.1]<!--r675127520621-->) |
-| **이 저장소** | **전수 2단** — `Deploy` · `Skills` · `documentation_system` · `rule_monitoring` · `tag_tool` |
+| **이 저장소** | **전수 2단** — `deploy` · `skills` · `documentation_system` · `rule_monitoring` · `tag_tool` |
 | 언제 `<Unit>` 을 두나 | **산출물 계열이 여럿일 때.** 하나뿐이면 지어내지 않는다 |
 | 이름 | **영문**([체계 §4.7.1]<!--r674405830696--> · `검사 W10` 이 폴더명도 본다) |
 

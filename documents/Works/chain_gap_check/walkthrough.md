@@ -93,7 +93,7 @@ tag: t497064714410
 | `Integration_Test.md` | 시험 «파일» 목록을 담지 않는다 |
 | `Skills/doc_procedure/feature_plan.md` | Phase 152 변경이력으로 이미 받았다 |
 | `SDD/rule_monitoring` 05·07·10 · `03a_hook_doc` | 임계값·시험·Tag 축이라 이 변경과 안 겹친다 |
-| `SDD/sub/SDD_Skills.md` | 검사 «목록» 을 담지 않는다 |
+| `SDD/sub/SDD_skills.md` | 검사 «목록» 을 담지 않는다 |
 
 **고친 STALE 셋**
 

@@ -66,7 +66,7 @@ Project_Task.md  §3           구간 색인          ← 모양이 거의 안 �
 | A | 규격 — [체계 §3.13.2]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md)<!--r708107201905--> |
 | B | 검사기 — type 등재 · 구간 폴더 순회 · **`D7` 폐기** | [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md)<!--r383699410019--> |
 | C | **`gen_module_task.py`** 신설 | [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md)<!--r131876219407--> |
-| D | `skill` 3건 | [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md)<!--r208842608998--> |
+| D | `skill` 3건 | [`doc_procedure` Phase 09](../../Implementation/skills/doc_procedure/feature_task/phase_09.md)<!--r208842608998--> |
 | E | 저장소 셋의 완료 구역 분리 | **여기**(이 폴더) |
 
 ## 5. 순서 — 🔴 감시 공백을 열지 않는다

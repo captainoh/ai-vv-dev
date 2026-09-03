@@ -73,7 +73,7 @@ tag: t367684498541
 **상상으로 늘린 것이 아니라 놓친 것을 보고 늘렸다.**
 
 경위: [`Analysis/skill_staleness_feasibility`](../../Analysis/skill_staleness_feasibility.md)<!--r437830765359--> ·
-[`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task.md)<!--r662879854391--> Phase 1
+[`doc_procedure`](../../Implementation/skills/doc_procedure/feature_task.md)<!--r662879854391--> Phase 1
 
 ## 용어 요약표
 

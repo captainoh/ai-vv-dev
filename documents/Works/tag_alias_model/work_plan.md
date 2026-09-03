@@ -163,7 +163,7 @@ Phase 2 에서 실제 사슬을 밟아 판정한다.
 
 | Unit 폴더 | Feature | Unit 자리에 문서가 |
 |---|--:|---|
-| `Deploy` · `rule_monitoring` · `Skills` | 2 · 7 · 3 | 없다 — 규격대로 |
+| `deploy` · `rule_monitoring` · `skills` | 2 · 7 · 3 | 없다 — 규격대로 |
 | **`documentation_system`** | 1 | 🔴 **Feature 문서가 직접 있다** |
 
 Unit 층 «문서» 를 두지 않는 것이 2026-08-17 판정이고([조사](../../Analysis/unit_layer_necessity.md)<!--r672624951866-->),

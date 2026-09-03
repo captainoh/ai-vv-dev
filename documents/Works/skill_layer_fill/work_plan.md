@@ -11,7 +11,7 @@ tag: t218628221406
 |------|------|
 | **무엇** | `skill_layer_design` 을 실물 기준으로 채우고 `SyRS`·Feature 셋을 맞춘다 |
 | **왜** | 설계가 **묶음 표까지만** 있고 `SKILL.md` 규격·엔진·감시가 한 줄도 없다 |
-| **변경 대상** | `System_Design/skill_layer_design.md` · `SyRS.md` · `Implementation/Skills/` 셋 |
+| **변경 대상** | `System_Design/skill_layer_design.md` · `SyRS.md` · `Implementation/skills/` 셋 |
 | **되는 항목** | 없음 — 설계 변경이라 이행 링크가 맞지 않는다([체계 §4.9]<!--r333758366061-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과·끝남** · 🟡 **부분** · 🔴 **가장 자주 틀리는 곳**
@@ -78,9 +78,9 @@ tag: t218628221406
 | A | 실측 스냅샷 | [`Analysis`](../../Analysis/skill_layer_survey.md)<!--r409616123056--> |
 | B | SDD 기술 | 여기 |
 | C | `SyRS` | 여기 |
-| D1 | 결함 7건 | [`doc_procedure` Phase 06](../../Implementation/Skills/doc_procedure/feature_task/phase_06.md)<!--r955806639440--> |
-| D2 | 구조·경계 | [`repo_ops` Phase 02](../../Implementation/Skills/repo_ops/feature_task/phase_02.md)<!--r788023521099--> |
-| D3 | 골격 → 실물 | [`pandoc_slide` Phase 01](../../Implementation/Skills/pandoc_slide/feature_task/phase_01.md)<!--r204938216333--> |
+| D1 | 결함 7건 | [`doc_procedure` Phase 06](../../Implementation/skills/doc_procedure/feature_task/phase_06.md)<!--r955806639440--> |
+| D2 | 구조·경계 | [`repo_ops` Phase 02](../../Implementation/skills/repo_ops/feature_task/phase_02.md)<!--r788023521099--> |
+| D3 | 골격 → 실물 | [`pandoc_slide` Phase 01](../../Implementation/skills/pandoc_slide/feature_task/phase_01.md)<!--r204938216333--> |
 | E | SDD 규정 | 여기 |
 | F | 마감 | 여기 |
 

@@ -83,7 +83,7 @@ source:
 |:---:|------|------|
 | A | 코드 관용 → 회수 · 회귀 시험 | [`doc_checker` Phase 90](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_90.md)<!--r896181039503--> |
 | B | 변경 계약 2건 | [`relation_checkers` Phase 85](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_85.md)<!--r705568368626--> |
-| C | `skill` 5건 — 3단에서 | [`doc_procedure` Phase 08](../../Implementation/Skills/doc_procedure/feature_task/phase_08.md)<!--r316069218889--> |
+| C | `skill` 5건 — 3단에서 | [`doc_procedure` Phase 08](../../Implementation/skills/doc_procedure/feature_task/phase_08.md)<!--r316069218889--> |
 | D | `ai_agent_skills/documents` | 여기(이 폴더) |
 | E | `triangle_game` — top · prefix · push-back | 여기 |
 | F | `md_to_video` | 여기 |

@@ -10,7 +10,7 @@ tag: t240304063644
 | 항목 | 내용 |
 |------|------|
 | **구간** | [331~360차](../completed_331_360.md)<!--r142963007434--> |
-| **경위** | [Phase 173](../../Implementation/Skills/doc_procedure/feature_task/phase_173.md)<!--r115367189860--> · 판정 [ADR-0024](../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600--> |
+| **경위** | [Phase 173](../../Implementation/skills/doc_procedure/feature_task/phase_173.md)<!--r115367189860--> · 판정 [ADR-0024](../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 | **대기열** | `Q-161` — 그 항목의 닻을 이 문서가 **승계했다**(`doc-work` §2.3) |
 

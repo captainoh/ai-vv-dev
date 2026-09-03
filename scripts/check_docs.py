@@ -313,6 +313,23 @@ LEGACY_NAMES = {
 #    여기서는 좁게 간다(체계 §4.6.2) — 규격이 확정된 `Works/` 만 본다.
 FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
 
+# ── W10 이름 꼴 — 「지도에 있나」 한 축 (체계 §4.7 · v8.170 · ADR-DS-0024) ──────
+#   🔴 «열거» 다. 꼴로 유도하지 않는다 — `SDD` 는 대문자고 `documentation_system` 은
+#      소문자인데 둘 다 옳다. 앞은 V-model 약어고 뒤는 지도가 «제품이 아니다» 로 적는다.
+#   지도가 이름을 정한 것은 이 목록이 받고, 나머지는 아래 기본 꼴이 받는다.
+NAME_VOCAB_FILES = frozenset({
+    "README.md", "CHANGELOG.md", "Tag.md", "Traceability.md", "Project_Task.md",
+    "metrics.md", "glossary.md", "module_task.md", "SDD_Top.md",
+})
+# 부속 구역 — 문서가 아니라 «나누기 위한» 하위 폴더 (체계 §4.7.4).
+#   🔴 `Changelog`·`Decisions` 는 관례 파일·계열 이름이 안쪽에 다시 놓인 것이다.
+CACHE_DIR = "__pycache__"   # 도구 산출물 — 이름 판정 «밖» 이다
+NAME_SUB_DIRS = frozenset({"sub", "done", "results", "feature_task", "Changelog", "Decisions"})
+# 기본 꼴 — 소문자 + 밑줄. `-`·`.` 은 «날짜·판 번호» 때문에 연다 (체계 §4.7.3).
+#   🔴 이 둘을 안 열면 실물 472건이 걸린다(2026-09-03 전수 분류) — 거의 다
+#      `change_log_2026-07-28_v7.1_….md` 꼴이라 규칙이 실물보다 좁았던 것이다.
+NAME_SHAPE = re.compile(r"^[a-z0-9][a-z0-9_.\-]*$")
+
 # 접두 → 허용 type (L4). 🔴 «이름이 고정된» 것은 위 FILENAME_TYPES 가 맡는다.
 #   `entry_*` 는 slug 가 매번 달라 이름을 적을 수 없어 접두로 판정한다.
 #   순서가 있다 — `completed_` 가 `completed_entry` 를 삼키지 않도록 «긴 것부터» 본다.
@@ -1319,7 +1336,7 @@ PHASE_DIR = PHASE_DIRS[0]
 def _work_folders(docs_dir: Path) -> list[Path]:
     """작업 폴더를 찾는다 — Works/<issue>/ · Implementation/**/<Feature>/ (체계 §3.8.3).
 
-    🔴 «md 를 직접 담은 잎 폴더» 만 본다. 상위 묶음 폴더(Implementation/Skills/)는
+    🔴 «md 를 직접 담은 잎 폴더» 만 본다. 상위 묶음 폴더(Implementation/skills/)는
        그 자체가 작업이 아니므로 3종을 물으면 오탐이 된다.
     """
     out: list[Path] = []
@@ -1808,19 +1825,70 @@ def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+def in_doc_axis(root: Path, p: Path) -> bool:
+    """그 자리가 «문서 축» 인가 — 꼴 판정의 범위다 (체계 §4.7 · v8.170).
+
+    🔴 `skills/`·`profiles/` 는 «남이 정한 이름» 이다 — `SKILL.md` 는 CLI 규격이고
+       `CLAUDE.template.md` 는 배포 조각이다. 체계 §4.7 이 겨냥한 것은 «문서» 의 이름이라
+       그 축까지 넓히면 근거 없이 커진다(`검사 W10` 의 «`.md` 와 폴더만» 과 같은 규율).
+    🔴 «영문인가»(§4.7.1)는 축을 가리지 않는다 — git·URL 이 깨지는 것은 어디서나 같다.
+    """
+    try:
+        parts = p.relative_to(root).parts
+    except ValueError:
+        return False
+    return bool(parts) and parts[0] == ANCHOR_HOME_DEFAULT
+
+
+def name_shape_ok(root: Path, p: Path) -> bool:
+    """이름이 체계 §4.7 의 꼴에 맞나 — «지도에 있나» 한 축이다 (v8.170).
+
+    🔴 판정이 «조회» 다. 지도가 이름을 정한 것은 목록이 받고, 나머지는 기본 꼴이 받는다.
+       그래서 제3자는 목록을 외울 필요가 없다 — 지도에 없으면 언제나 소문자다.
+    """
+    if not in_doc_axis(root, p):
+        return True
+    n = p.name
+    if p.is_dir():
+        if n in FOLDER_TYPES or n in NAME_SUB_DIRS:
+            return True
+        if (p.parent / (n + ".md")).is_file():
+            return True                      # 문서가 폴더가 된 것 (체계 §4.7.4)
+    else:
+        if n in NAME_VOCAB_FILES or n.startswith("ADR-"):
+            return True
+        if n[:-3] == p.parent.name:
+            return True                      # 진입점 — 폴더 이름과 같다
+        if n.startswith("SDD_"):
+            n = n[4:]                        # 약어 접두 뒤만 본다 (체계 §4.7.5)
+    for a in abbr_names(root):               # 등록된 약어를 걷는다 (체계 §4.7.6)
+        n = n.replace(a, "x")
+    return bool(NAME_SHAPE.match(n))
+
+
 def name_finding(root: Path, p: Path) -> Finding | None:
-    """W10 이름 하나를 판정한다 — 파일이든 폴더든 같은 잣대다 (체계 §4.7.1).
+    """W10 이름 하나를 판정한다 — 파일이든 폴더든 같은 잣대다 (체계 §4.7).
 
     🔴 «내용» 을 보지 않으므로 파일 하나만으로 판정이 끝난다.
        그래서 저장소 단위 검사와 달리 `run_one`(hook `H2`)에도 넣는다 —
        신설 직후가 이름을 고치기 가장 싼 시점이다.
+    🔴 두 가지를 본다 — «영문인가»(§4.7.1)와 «꼴이 맞나»(§4.7.3~6 · v8.170).
+       종전에는 앞엣것만 봤다. 대소문자를 못 본 이유는 규칙이 「단계 폴더」라는
+       «정의 없는 낱말» 로 대상을 가리켜 코드가 물을 데가 없었기 때문이다.
     """
-    if p.name.isascii():
-        return None
     kind = "폴더명" if p.is_dir() else "파일명"
-    return Finding("W10", str(p.relative_to(root)).replace("\\", "/"), 0,
-                   f"{kind}이 영문이 아니다 — 파일명은 영문으로 쓴다(체계 §4.7.1)",
-                   "뜻은 문서 안에서 밝히고, 한국어 검색은 링크의 «표시 텍스트» 가 받는다")
+    rel = str(p.relative_to(root)).replace("\\", "/")
+    if not p.name.isascii():
+        return Finding("W10", rel, 0,
+                       f"{kind}이 영문이 아니다 — 파일명은 영문으로 쓴다(체계 §4.7.1)",
+                       "뜻은 문서 안에서 밝히고, 한국어 검색은 링크의 «표시 텍스트» 가 받는다")
+    if not name_shape_ok(root, p):
+        return Finding("W10", rel, 0,
+                       f"{kind}의 꼴이 어긋난다 — 지도에 없는 이름은 «소문자 + 밑줄» 이다"
+                       "(체계 §4.7.3)",
+                       "약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 "
+                       "`names.abbr` 에 등록한다 (체계 §4.7.6)")
+    return None
 
 
 def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
@@ -1832,6 +1900,10 @@ def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
     """
     out: list[Finding] = []
     for p in sorted(docs_dir.rglob("*")):
+        # 🔴 도구가 만든 캐시는 «문서가 아니다» — git 도 무시한다.
+        #    꼴 판정을 넓히자 그 자리에서 8건이 떴다(2026-09-03).
+        if CACHE_DIR in p.parts:
+            continue
         if p.is_dir() or p.suffix == ".md":
             f = name_finding(root, p)
             if f:
@@ -3595,6 +3667,20 @@ def _config_data(root: Path) -> dict:
     except Exception:
         return {}
     return data if isinstance(data, dict) else {}
+
+
+def abbr_names(root: Path) -> frozenset[str]:
+    """그 저장소가 등록한 약어 — `<root>/.doccheck.json` 의 `names.abbr` (체계 §4.7.6).
+
+    🔴 «모양» 으로 열지 않는 이유는 판정이 안 되기 때문이다 — `Ad` 가
+       *Advertisement* 의 약어인지 기계가 못 가른다. 모양으로 열면 `AD` 와 `ad` 가
+       둘 다 옳아져 표기가 갈리고, 그것이 이 규칙이 고치려는 실패 자체다.
+    🔴 검사기를 안 고치고 저장소가 «등록» 한다 — 이 파일은 이미 다섯 가지를 받는다.
+    """
+    v = (_config_data(root).get("names") or {}).get("abbr")
+    if not isinstance(v, list):
+        return frozenset()
+    return frozenset(str(x) for x in v if isinstance(x, str) and x)
 
 
 def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:

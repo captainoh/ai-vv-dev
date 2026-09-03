@@ -74,7 +74,7 @@ source: [scripts/check_docs.py]
 |:---:|------|------|
 | **A** | `SR-48` 신설 · `SDD` 절(`DD-RM-23`) · `체계 §4.6` 표 | [`spec_layer` Phase 169](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_169.md)<!--r723538240350--> |
 | **B** | `W15` 구현 + 시험 | [`doc_checker` Phase 180](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_180.md)<!--r807640690650--> |
-| **C** | `doc-verify` §3 · `doc-work` §3 등재 | [`doc_procedure` Phase 174](../../Implementation/Skills/doc_procedure/feature_task/phase_174.md)<!--r735525552206--> |
+| **C** | `doc-verify` §3 · `doc-work` §3 등재 | [`doc_procedure` Phase 174](../../Implementation/skills/doc_procedure/feature_task/phase_174.md)<!--r735525552206--> |
 | **D** | 실측 · 마감 | **여기**(이 폴더) |
 
 **A 가 먼저다** — 사슬은 위층부터 연다.

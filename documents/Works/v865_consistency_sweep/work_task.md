@@ -31,7 +31,7 @@ tag: t508358471222
 
 ## B — skill
 
-- [x] `L4` 범위 → [`doc_procedure` Phase 10](../../Implementation/Skills/doc_procedure/feature_task/phase_10.md)<!--r892768180866-->
+- [x] `L4` 범위 → [`doc_procedure` Phase 10](../../Implementation/skills/doc_procedure/feature_task/phase_10.md)<!--r892768180866-->
 
 ---
 

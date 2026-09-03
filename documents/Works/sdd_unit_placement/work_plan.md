@@ -36,14 +36,14 @@ tag: t336863453420
 | 1 | 규정 개정 · ADR · 변경로그 | `Implementation/documentation_system/doc_rules/phase_150` |
 | 2 | 실물 이동 · 이름 통일 · 링크 | **여기**(`Works/`) |
 | 3 | `_section_ids()` 경로 결합 해제 | `Implementation/rule_monitoring/doc_checker/phase_189` |
-| 4 | `doc-sdd/SKILL.md` 경로 표 | `Implementation/Skills/doc_procedure/phase_180` |
+| 4 | `doc-sdd/SKILL.md` 경로 표 | `Implementation/skills/doc_procedure/phase_180` |
 
 ## 3. 이름 대응
 
 | 지금 | 옮길 자리 |
 |---|---|
-| `typed_manifest_design.md` | `sub/SDD_Deploy.md` |
-| `skill_layer_design.md` | `sub/SDD_Skills.md` |
+| `typed_manifest_design.md` | `sub/SDD_deploy.md` |
+| `skill_layer_design.md` | `sub/SDD_skills.md` |
 | `rule_monitoring_design.md` | `sub/SDD_rule_monitoring.md` |
 | `documentation_system_design.md` | `sub/SDD_documentation_system.md` |
 | `tag_tool_design.md` | `sub/SDD_tag_tool.md` |

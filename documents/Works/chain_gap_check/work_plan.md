@@ -40,7 +40,7 @@ tag: t407922787353
 | A | 규격 — 이행표 조건 · Tag · `D25` 행 · 침묵 한 줄 | [spec_layer Phase 150](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_150.md)<!--r351402997951--> |
 | B | 코드 — `D10` 확장 · `D25` 신설 · 회귀 시험 | [doc_checker Phase 151](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_151.md)<!--r507583697830--> |
 | C | 이행 — `SyRS` §0.1 Tag 1건 · `SR-11` 판정 | 여기(이 폴더) |
-| D | skill 자기검사 표 · 마감 | [doc_procedure Phase 152](../../Implementation/Skills/doc_procedure/feature_task/phase_152.md)<!--r287242986068--> |
+| D | skill 자기검사 표 · 마감 | [doc_procedure Phase 152](../../Implementation/skills/doc_procedure/feature_task/phase_152.md)<!--r287242986068--> |
 
 ## 4. 설계 판단
 

@@ -85,7 +85,7 @@ tag: t354852018361
 |:---:|------|------|
 | **A** | 실증 3건 대조 · 공통 형태 확정 | **여기**(이 폴더) |
 | **B** | [체계 §3.8.8]<!--r135776853986--> 신설 · 판 `v8.43` | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task/phase_08.md)<!--r397148379678--> |
-| **C** | `doc-place`·`doc-work` 에 지칭 한 줄 | [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_03.md)<!--r464957836311--> |
+| **C** | `doc-place`·`doc-work` 에 지칭 한 줄 | [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_task/phase_03.md)<!--r464957836311--> |
 | **D** | 되짚기 — 실증 3건에 규격을 대 본다 | **여기** |
 
 **큰 조사는 `Analysis/` 로 내보내고 Phase 는 링크만 건다** — 실증 1 이 한 방식이다.

@@ -56,6 +56,8 @@ source:
 
 ## 변경이력
 
+- **2026-09-03** — **Feature 이름의 꼴을 «만드는 자리» 에서 막는다** — `add_feature` 가 이름을 그대로 받고 있었다. 🔴 **실패가 난 곳이 정확히 도구가 비어 있던 곳이다** — `Deploy`·`Skills` 는 손으로 지은 이름이고 issue 256개는 형제가 있어 안 갈렸다. 꼴은 `check_docs.NAME_SHAPE` **하나**를 쓴다(작업 원칙 [WP-3.7]<!--r599264244146-->) — 베끼면 도구와 검사가 다른 답을 낸다. 경위는 [`naming_rule_and_rename`](../../../Works/naming_rule_and_rename/walkthrough.md)<!--r389253167992--> 가 갖는다.
+
 - **2026-09-02** — **module형의 `Project_Task.md` 를 조건부로 돌렸다**(Phase 5 · 411차).
   `BASE` 가 유형과 무관하게 심어 `체계 §1.3`(v8.156)과 어긋났다 — 흡수 상태의 정본은 top 이다.
   🔴 **근거 주석도 틀려 있었다** — 「`SKIP_IF_MISSING` 을 뒤집은 것」인데 겹치는 것은 **넷 중 둘**이다.

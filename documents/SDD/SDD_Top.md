@@ -4,9 +4,9 @@ updated: 2026-08-28
 status: draft
 tag: t480729162539
 source:
-  - documents/SDD/sub/SDD_Deploy.md
+  - documents/SDD/sub/SDD_deploy.md
   - documents/SDD/sub/SDD_rule_monitoring.md
-  - documents/SDD/sub/SDD_Skills.md
+  - documents/SDD/sub/SDD_skills.md
   - documents/SDD/sub/SDD_documentation_system.md
   - documents/SDD/sub/SDD_tag_tool.md
   - documents/SyRS/SyRS.md
@@ -48,21 +48,21 @@ source:
 
 | 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [SDD_Deploy](sub/SDD_Deploy.md)<!--r993724034032--> | `Deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
+| [SDD_deploy](sub/SDD_deploy.md)<!--r993724034032--> | `deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
 | [SDD_rule_monitoring](sub/SDD_rule_monitoring.md)<!--r141733652089--> | `rule_monitoring/` | 규칙을 **지키게** 하는 검사·hook |
-| [SDD_Skills](sub/SDD_Skills.md)<!--r455557823047--> | `Skills/` | 되풀이 절차를 **skill 로** |
+| [SDD_skills](sub/SDD_skills.md)<!--r455557823047--> | `skills/` | 되풀이 절차를 **skill 로** |
 | [SDD_documentation_system](sub/SDD_documentation_system.md)<!--r808011663892--> | `documentation_system/` §4 | 문서 **작성규칙** 자체 |
 | [SDD_tag_tool](sub/SDD_tag_tool.md)<!--r400381723350--> | `tag_tool/` | Tag 표기를 **읽고 맞추는** 도구 |
 
-**이름은 `v8.168` 에 Unit 과 맞췄다** — `SDD_Deploy`↔`Deploy` · `SDD_Skills`↔`Skills`.
-그전에는 `typed_manifest_design`↔`Deploy` 처럼 갈려 있었다.
+**이름은 `v8.168` 에 Unit 과 맞췄다** — `SDD_deploy`↔`deploy` · `SDD_skills`↔`skills`.
+그전에는 `typed_manifest_design`↔`deploy` 처럼 갈려 있었다.
 
 > **그래서 이 표가 필요하다.** 이 대응이 어디에도 없던 동안
 > 진행 계획에 *"이름이 겹치는 것이 하나뿐이라 짝이 안 보인다"* 고 적혔다(2026-08-09).
 > **짝의 수는 위 표가 갖는다** — 여기 적지 않는다.
 
 **이름을 통일하지 않은 이유** — 설계 쪽 이름은 *"어떤 구조인가"*(`typed_manifest`)를,
-Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은 것의 다른 면이라
+Unit 쪽 이름은 *"무엇을 만드나"*(`deploy`)를 말한다. 둘은 같은 것의 다른 면이라
 한쪽으로 맞추면 다른 쪽이 부정확해진다. **대신 이 표로 잇는다.**
 
 ## 2. 어느 설계가 어느 요구를 받나 — **여기가 세지 않는다**
@@ -110,10 +110,10 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 | 설계 | 폴더 | 무엇이 옮겨졌나 |
 |---|---|---|
 | `SDD_rule_monitoring` | [`sub/SDD_rule_monitoring/`](sub/SDD_rule_monitoring/) | **본문**이다([체계 §3.4.1]<!--r750361799249--> 기준 1 — 분량). 진입점만 남았다 |
-| `SDD_Deploy` | [`sub/SDD_Deploy/`](sub/SDD_Deploy/) | **변경이력만**이다(체계 `v8.29` 「분리만」). 본문은 그 파일에 그대로 있다 |
+| `SDD_deploy` | [`sub/SDD_deploy/`](sub/SDD_deploy/) | **변경이력만**이다(체계 `v8.29` 「분리만」). 본문은 그 파일에 그대로 있다 |
 
 **둘을 한 줄로 묶어 「나뉘어 있다」로 적으면 안 된다** — 규칙이 다르다.
-`sub/SDD_Deploy/` 를 열어 조각을 찾으면 **변경이력 하나만 나온다**(2026-08-24 정정).
+`sub/SDD_deploy/` 를 열어 조각을 찾으면 **변경이력 하나만 나온다**(2026-08-24 정정).
 
 **그 안까지 여기서 목록하지 않는다** — 각 설계 파일이 자기 조각을 안내한다.
 **이 문서는 한 층만 본다.**
@@ -125,7 +125,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`Deploy`)를 말한다. 둘은 같은
 - **2026-08-18 (3차)** — **§1 둘째 열을 각 설계 문서의 «구성 절» 로 돌렸다**(사용자 결정).
   종전에는 `Implementation/` 의 계획서를 직접 가리켰는데, `rule_monitoring` 이 가리키던 파일이
   **잔재라 사라졌다.** 넷을 한 형태로 맞췄고 헤더에서 `(Implementation/)` 를 뺐다.
-  🟢 **`Skills` 가 이미 그 방식이었다** — 그 행만 「**Feature 셋**」 꼬리를 달고 있어 함께 뗐다(개수는 여기 적지 않는다).
+  🟢 **`skills` 가 이미 그 방식이었다** — 그 행만 「**Feature 셋**」 꼬리를 달고 있어 함께 뗐다(개수는 여기 적지 않는다).
   **이 문서가 답하는 것은 「어느 설계가 어느 산출물을 받나」 뿐이다**(위 IMPORTANT) — Feature 목록은 설계 쪽이 갖는다.
   경위: [Unit 층 해체](../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126--> Phase D
 

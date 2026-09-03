@@ -74,7 +74,7 @@ tag: t421564424393
 
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
-| A | `doc-work` §2.7 | [`Skills/doc_procedure`](../../Implementation/Skills/doc_procedure/feature_plan.md)<!--r682138365086--> **Phase 5** |
+| A | `doc-work` §2.7 | [`Skills/doc_procedure`](../../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> **Phase 5** |
 | B | `SDD` §4.2 · `Guide` §4.9 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> **Phase 74** |
 | C | 마감 | **여기** |
 

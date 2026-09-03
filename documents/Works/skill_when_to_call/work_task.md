@@ -17,9 +17,9 @@ tag: t407222356516
 
 ## 단계
 
-- [x] A — `doc-place` · `doc-verify` → [Phase 172](../../Implementation/Skills/doc_procedure/feature_task/phase_172.md)<!--r662082184273-->
-- [x] B — `subtree-absorb` → [Phase 4](../../Implementation/Skills/repo_ops/feature_task/phase_04.md)<!--r705800297323-->
-- [x] C — `pandoc-slide-optimizer`(+ 용어표) → [Phase 2](../../Implementation/Skills/pandoc_slide/feature_task/phase_02.md)<!--r713997099606-->
+- [x] A — `doc-place` · `doc-verify` → [Phase 172](../../Implementation/skills/doc_procedure/feature_task/phase_172.md)<!--r662082184273-->
+- [x] B — `subtree-absorb` → [Phase 4](../../Implementation/skills/repo_ops/feature_task/phase_04.md)<!--r705800297323-->
+- [x] C — `pandoc-slide-optimizer`(+ 용어표) → [Phase 2](../../Implementation/skills/pandoc_slide/feature_task/phase_02.md)<!--r713997099606-->
 - [x] D — `change-contract` — 아래 §D
 - [x] E — 계측기에 열 하나 — 아래 §E
 - [x] 검증 · 등재

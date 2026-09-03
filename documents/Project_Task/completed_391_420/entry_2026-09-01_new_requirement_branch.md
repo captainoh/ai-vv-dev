@@ -10,7 +10,7 @@ tag: t291080457949
 | 항목 | 내용 |
 |------|------|
 | **구간** | [391~420차](../completed_391_420.md)<!--r479231018917--> |
-| **경위** | [Phase 176](../../Implementation/Skills/doc_procedure/feature_task/phase_176.md)<!--r749502814362--> |
+| **경위** | [Phase 176](../../Implementation/skills/doc_procedure/feature_task/phase_176.md)<!--r749502814362--> |
 | **대기열** | 예정 `Q-185` 를 이 항목으로 닫았다 — 닻을 승계했다 |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 

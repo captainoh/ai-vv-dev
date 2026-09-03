@@ -76,7 +76,7 @@ source:
 | B-3 | `check_doc_staleness.py` | [`relation_checkers` Phase 86](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_86.md)<!--r429832087895--> |
 | F-1 | `SDD/rule_monitoring` 검사 목록 | [`spec_layer` Phase 84](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_84.md)<!--r665879903730--> |
 | F-2 | [체계 §4.2]<!--r703342184161-->.x · §4.6 | [`documentation_system` Phase 97](../../Implementation/documentation_system/doc_rules/feature_task/phase_97.md)<!--r635265189176--> |
-| F-3 | `doc-work`·`doc-verify` 표 | [`doc_procedure` Phase 12](../../Implementation/Skills/doc_procedure/feature_task/phase_12.md)<!--r138902583508--> |
+| F-3 | `doc-work`·`doc-verify` 표 | [`doc_procedure` Phase 12](../../Implementation/skills/doc_procedure/feature_task/phase_12.md)<!--r138902583508--> |
 | G | 판정·기록 | **여기**(이 폴더) |
 
 ## 6. 순서

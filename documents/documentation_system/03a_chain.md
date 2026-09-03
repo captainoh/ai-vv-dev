@@ -414,7 +414,7 @@ SDD/
 설계와 Unit 의 **이름이 다르면 짝인지조차 알 수 없기** 때문이다.
 
 > **2026-08-09 실측**: 이 저장소의 설계 4개 중 **2개가 짝 Unit 과 이름이 달라**
-> (`typed_manifest_design`↔`Deploy` · `skill_layer_design`↔`Skills`)
+> (`typed_manifest_design`↔`deploy` · `skill_layer_design`↔`skills`)
 > 진행 계획에 *"짝이 안 보인다"* 고 적혔다. **대응표가 없어서 생긴 오판이다.**
 >
 > **그 이름들은 `v8.168` 에 `SDD_<Unit>` 으로 맞췄다** — 이 저장소는 더 이상 그 예가 아니다.

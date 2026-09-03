@@ -478,6 +478,71 @@ class TestAsciiNames(Base):
             r.doc("documents/Works/보류/x.md", "본문\n")
             self.assertIn("W10", codes(C.run(r.root, "documents")))
 
+    # ── 꼴 판정 (체계 §4.7.3~6 · v8.170) ──────────────────────────────
+    def test_pascal_unit_folder_is_flagged(self):
+        """🔴 본 시험 — 지도에 없는 이름은 소문자다. `Deploy` 가 이렇게 태어났다."""
+        with TempRepo() as r:
+            r.doc("documents/Implementation/Deploy/x/feature_plan.md", "본문\n")
+            self.assertIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_lowercase_unit_folder_is_clean(self):
+        with TempRepo() as r:
+            r.doc("documents/Implementation/deploy/x/feature_plan.md", "본문\n")
+            self.assertNotIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_map_vocabulary_keeps_its_own_spelling(self):
+        """지도가 열거한 이름은 대문자라도 통과한다 — 꼴이 아니라 «조회» 다."""
+        with TempRepo() as r:
+            r.doc("documents/Integration_Test/x.md", "본문\n")
+            self.assertNotIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_date_and_version_in_a_filename_are_allowed(self):
+        """🔴 초안이 여기서 깨졌다 — 「소문자 + 밑줄」로는 실물 472건이 걸렸다."""
+        rel = "documents/change_log_2026-07-28_v7.1_glossary.md"
+        self.assertNotIn("W10", self.find("본문\n", rel=rel))
+
+    def test_entry_point_may_match_its_folder(self):
+        with TempRepo() as r:
+            r.doc("documents/OCD/OCD.md", "본문\n")
+            self.assertNotIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_registered_abbreviation_passes(self):
+        """🔴 본 시험 — 검사기를 «안 고치고» 저장소가 연다 (체계 §4.7.6)."""
+        with TempRepo() as r:
+            (r.root / ".doccheck.json").write_text(
+                '{"names": {"abbr": ["API"]}}', encoding="utf-8")
+            r.doc("documents/Guide/API_guide.md", "본문\n")
+            self.assertNotIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_unregistered_abbreviation_is_flagged(self):
+        """등록이 «있어야» 열린다 — 모양만으로는 안 열린다."""
+        with TempRepo() as r:
+            r.doc("documents/Guide/API_guide.md", "본문\n")
+            self.assertIn("W10", codes(C.run(r.root, "documents")))
+
+    def test_cli_spec_name_is_out_of_shape_scope(self):
+        """🔴 `SKILL.md` 는 «남이 정한 이름» 이다 — 꼴 판정은 문서 축에만 든다."""
+        with TempRepo() as r:
+            d = r.root / "skills" / "doc-work"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "SKILL.md").write_text("본문\n", encoding="utf-8")
+            self.assertNotIn("W10", codes(C.run(r.root, "skills")))
+
+    def test_non_ascii_still_caught_outside_the_doc_axis(self):
+        """🔴 «영문인가» 는 축을 가리지 않는다 — git·URL 은 어디서나 깨진다."""
+        with TempRepo() as r:
+            d = r.root / "skills" / "doc-work"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "한글.md").write_text("본문\n", encoding="utf-8")
+            self.assertIn("W10", codes(C.run(r.root, "skills")))
+
+    def test_pycache_is_not_a_document(self):
+        """🔴 꼴 판정을 넓히자 그 자리에서 8건이 떴다 — git 도 무시하는 폴더다."""
+        with TempRepo() as r:
+            r.doc("documents/Works/x/work_plan.md", "본문\n")
+            (r.root / "documents/Works/x/__pycache__").mkdir(parents=True, exist_ok=True)
+            self.assertNotIn("W10", codes(C.run(r.root, "documents")))
+
     def test_two_digit_code_is_read_whole(self):
         """🔴 `D3` 의 표 대조는 «두 자리» 를 통째로 읽어야 한다.
 
@@ -1150,7 +1215,7 @@ class PhaseDirIsNotAWorkFolder(unittest.TestCase):
         """면제가 넓어지지 않았는가 — 진짜 하위 작업 폴더는 그대로 묶음으로 만든다."""
         with TempRepo() as r:
             r.doc("documents/Implementation/Skills/doc_procedure/feature_plan.md", "# x\n")
-            self.assertNotIn("Skills", self._folders(r))
+            self.assertNotIn("skills", self._folders(r))
 
 
 

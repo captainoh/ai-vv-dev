@@ -23,9 +23,14 @@ from __future__ import annotations
 import argparse
 import datetime
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»(체계 §4.7.3).
+sys.path.insert(0, str(HERE))
+from check_docs import NAME_SHAPE  # noqa: E402
+
 TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 
 # ── 유형별 «채택 범위» ────────────────────────────────────────────────
@@ -255,6 +260,11 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
         print("[seed] `<Unit>/<Feature>` 꼴로 준다.")
         return 2
     unit, feat = spec.split("/", 1)
+    if not NAME_SHAPE.match(feat):
+        print(f"[seed] Feature 이름 «{feat}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §4.7.4).")
+        print("  🔴 신설 직후가 이름을 고치기 가장 싼 시점이다 — 여기서 멈춘다.")
+        print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §4.7.6).")
+        return 2
     units = units_of(root)
     if unit not in units:
         print(f"[seed] «{unit}» 은 이 project 의 Unit 이 아니다.")

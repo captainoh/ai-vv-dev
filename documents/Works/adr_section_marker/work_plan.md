@@ -54,7 +54,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 표지 사전 둘 — `profiles/` | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
+| A | 표지 사전 둘 — `profiles/` | [`profile_bootstrap`](../../Implementation/deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
 | B | `SECTION_MARKS` · `_ref_targets` · 시험 넷 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | C | 우회 되돌리기 · 검증 · 마감 | 여기(이 폴더) |
 

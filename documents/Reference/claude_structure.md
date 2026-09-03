@@ -18,7 +18,7 @@ tag: t423836016114
 
 - **[갱신 2026-06-22]** §1·§2 (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
-- **관련**: `antigravity_structure.md`, `codex_structure.md`, `../SDD/sub/SDD_Deploy.md`
+- **관련**: `antigravity_structure.md`, `codex_structure.md`, `../SDD/sub/SDD_deploy.md`
 - **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나)
 
 > 아래는 실제 디스크로 확인한 사실과, 그에 대한 Claude Code의 표준 로드/적용 규칙이다.
@@ -63,7 +63,7 @@ tag: t423836016114
   **출력 스타일은 이 문서가 「없다」고 적은 뒤에 생겼다** —
   `install/bootstrap_profile.ps1` 4단계가 배치한다.
   (베이스라인 2026-06-13/22 기술은 「넷 다 없음」이었다.)
-- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요(`../SDD/sub/SDD_Deploy.md` §10.4.3 rev.17).
+- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요(`../SDD/sub/SDD_deploy.md` §10.4.3 rev.17).
 
 ---
 

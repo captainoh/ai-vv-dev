@@ -10,7 +10,7 @@ tag: t339331747934
 | 항목 | 내용 |
 |------|------|
 | **구간** | [361~390차](../completed_361_390.md)<!--r871804201129--> |
-| **경위** | [`profile_bootstrap` Phase 7](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_07.md)<!--r838135875468--> |
+| **경위** | [`profile_bootstrap` Phase 7](../../Implementation/deploy/profile_bootstrap/feature_task/phase_07.md)<!--r838135875468--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 작업 원칙 `WP-30` 의 사례 사전이 **여섯**이 됐다.

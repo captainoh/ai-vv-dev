@@ -30,7 +30,7 @@ tag: t905000646914
 ## 3단 — 회수 🟢
 
 - [x] **B(3단)** `검사 D7` 폐기 — **네 곳에서 함께**
-- [x] **D** skill 3건 → [`doc_procedure` Phase 09](../../Implementation/Skills/doc_procedure/feature_task/phase_09.md)<!--r208842608998-->
+- [x] **D** skill 3건 → [`doc_procedure` Phase 09](../../Implementation/skills/doc_procedure/feature_task/phase_09.md)<!--r208842608998-->
 - [x] 검증 **V5**(`검사 D3` 통과)
 
 ## 4단 — 저장소 셋 🟢

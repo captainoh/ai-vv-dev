@@ -47,12 +47,12 @@ tag: t180225282494
 | `DD-RM-25` | SDD — 아래가 받지 않았다 |
 | `DD-RM-26` | SDD — 아래가 받지 않았다 |
 | `DD-RM-27` | SDD — 아래가 받지 않았다 |
-| `Implementation/Skills/doc_procedure` | Impl — 아래가 받지 않았다 |
-| `Implementation/Skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
-| `Implementation/Skills/repo_ops` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
+| `Implementation/skills/doc_procedure` | Impl — 아래가 받지 않았다 |
+| `Implementation/skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
+| `Implementation/skills/repo_ops` | Impl — 아래가 받지 않았다 |
 
 ## 3. 판단
 
@@ -81,7 +81,7 @@ tag: t180225282494
 ### `Impl` 끊김 — 대부분 «산출물이 문서» 다
 
 남은 여섯 중 다섯은 산출물이 **skill 문서·규칙 문서**다 —
-`Skills/doc_procedure`·`pandoc_slide`·`repo_ops` · `documentation_system/doc_rules` ·
+`skills/doc_procedure`·`pandoc_slide`·`repo_ops` · `documentation_system/doc_rules` ·
 `rule_monitoring/spec_layer`.
 
 **통합 시험이 아니라 문서 검사가 잰다** — `check_all` 3·6단계가 그 자리다.
@@ -174,20 +174,20 @@ tag: t180225282494
 | [SR-65]<!--r285730419664--> 닻을 못 거둘 때 | `SDD_rule_monitoring` | **[§13.4](SDD/sub/SDD_rule_monitoring.md)<!--r352846170933-->** | `검사 D15` — 해소 판정을 유보한다 (2026-08-21) |
 | **요구 대응 없음 — 도구** | `SDD_rule_monitoring` | **§helper** | helper 도구 — 「고치는 쪽」. 목록은 §helper 이 갖는다 |
 | **요구 대응 없음 — 구성** | `SDD_rule_monitoring` | **[§12](SDD/sub/SDD_rule_monitoring.md)<!--r554792231098-->** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
-| [SR-01]<!--r510676956053--> 단일 원본 배포 | `SDD_Deploy` | **[§3](SDD/sub/SDD_Deploy.md)<!--r950512311144-->**·**[§5](SDD/sub/SDD_Deploy.md)<!--r504749541962-->** | 저장소 구조 · `install.ps1` |
-| [SR-02]<!--r606710443839--> 선언으로 배포 대상 정의 | `SDD_Deploy` | **[§4](SDD/sub/SDD_Deploy.md)<!--r471504244070-->** | 타입형 `manifest.yaml` |
-| [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `SDD_Deploy` | **[§13.4](SDD/sub/SDD_Deploy.md)<!--r949639983795-->** | merge-block 마커 2종 |
-| [SR-04]<!--r203713749482--> 멱등 | `SDD_Deploy` | **[§5.2](SDD/sub/SDD_Deploy.md)<!--r433968925621-->** | 멱등 장치 2개 |
-| [SR-05]<!--r936106556288--> 새 장치에서 재현 | `SDD_Deploy` | **[§13](SDD/sub/SDD_Deploy.md)<!--r924630875732-->**·**[§13.2](SDD/sub/SDD_Deploy.md)<!--r592819346003-->** | 적용기 5단계 |
-| [SR-06]<!--r522389881670--> stale 정리 | `SDD_Deploy` | **[§5.2](SDD/sub/SDD_Deploy.md)<!--r433968925621-->** | `-Prune`(미리보기 선행) |
-| [SR-07]<!--r435962722164--> 실행 전 계획 제시 | `SDD_Deploy` | **[§5.2](SDD/sub/SDD_Deploy.md)<!--r433968925621-->**·**[§13.2](SDD/sub/SDD_Deploy.md)<!--r592819346003-->** | `-DryRun` |
-| [SR-08]<!--r780487409877-->·[SR-09]<!--r950549017240--> 장치 종속 값 · 3층 규약 | `SDD_Deploy` | **[§13.2](SDD/sub/SDD_Deploy.md)<!--r592819346003-->**·**[§13.3](SDD/sub/SDD_Deploy.md)<!--r114306707585-->** | 플레이스홀더 치환 · 규약 3층 |
-| [SR-13]<!--r848351712714--> 기계 점검 | `SDD_Deploy` | **[§13.6](SDD/sub/SDD_Deploy.md)<!--r301070620400-->** | `-Validate` |
-| [SR-14]<!--r561515173240--> 선언 파일에도 절대경로 금지 | `SDD_Deploy` | **[§13.5](SDD/sub/SDD_Deploy.md)<!--r498024843046-->** | 치환 순서 제약 |
-| [SR-15]<!--r932381583886--> 단계 건너뛰기 | `SDD_Deploy` | **[§13.2](SDD/sub/SDD_Deploy.md)<!--r592819346003-->** | `-SkipMcp` |
-| [SR-16]<!--r450574559537--> 잔여 작업 안내 | `SDD_Deploy` | **[§13.2](SDD/sub/SDD_Deploy.md)<!--r592819346003-->** | 종료 시 수동 단계 목록 |
-| [SR-61]<!--r805214130710--> 배포본의 닻 | `SDD_Deploy` | **[§13.7](SDD/sub/SDD_Deploy.md)<!--r633091377038-->** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
-| [SR-10]<!--r837442057675-->~[SR-12]<!--r581489737230--> 품질(하드코딩·미리보기·이른 실패) | `SDD_Deploy` | 🔴 **절이 없다** | **미충족** — 배포기 코드가 지키나 설계에 절이 없다 |
+| [SR-01]<!--r510676956053--> 단일 원본 배포 | `SDD_deploy` | **[§3](SDD/sub/SDD_deploy.md)<!--r950512311144-->**·**[§5](SDD/sub/SDD_deploy.md)<!--r504749541962-->** | 저장소 구조 · `install.ps1` |
+| [SR-02]<!--r606710443839--> 선언으로 배포 대상 정의 | `SDD_deploy` | **[§4](SDD/sub/SDD_deploy.md)<!--r471504244070-->** | 타입형 `manifest.yaml` |
+| [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `SDD_deploy` | **[§13.4](SDD/sub/SDD_deploy.md)<!--r949639983795-->** | merge-block 마커 2종 |
+| [SR-04]<!--r203713749482--> 멱등 | `SDD_deploy` | **[§5.2](SDD/sub/SDD_deploy.md)<!--r433968925621-->** | 멱등 장치 2개 |
+| [SR-05]<!--r936106556288--> 새 장치에서 재현 | `SDD_deploy` | **[§13](SDD/sub/SDD_deploy.md)<!--r924630875732-->**·**[§13.2](SDD/sub/SDD_deploy.md)<!--r592819346003-->** | 적용기 5단계 |
+| [SR-06]<!--r522389881670--> stale 정리 | `SDD_deploy` | **[§5.2](SDD/sub/SDD_deploy.md)<!--r433968925621-->** | `-Prune`(미리보기 선행) |
+| [SR-07]<!--r435962722164--> 실행 전 계획 제시 | `SDD_deploy` | **[§5.2](SDD/sub/SDD_deploy.md)<!--r433968925621-->**·**[§13.2](SDD/sub/SDD_deploy.md)<!--r592819346003-->** | `-DryRun` |
+| [SR-08]<!--r780487409877-->·[SR-09]<!--r950549017240--> 장치 종속 값 · 3층 규약 | `SDD_deploy` | **[§13.2](SDD/sub/SDD_deploy.md)<!--r592819346003-->**·**[§13.3](SDD/sub/SDD_deploy.md)<!--r114306707585-->** | 플레이스홀더 치환 · 규약 3층 |
+| [SR-13]<!--r848351712714--> 기계 점검 | `SDD_deploy` | **[§13.6](SDD/sub/SDD_deploy.md)<!--r301070620400-->** | `-Validate` |
+| [SR-14]<!--r561515173240--> 선언 파일에도 절대경로 금지 | `SDD_deploy` | **[§13.5](SDD/sub/SDD_deploy.md)<!--r498024843046-->** | 치환 순서 제약 |
+| [SR-15]<!--r932381583886--> 단계 건너뛰기 | `SDD_deploy` | **[§13.2](SDD/sub/SDD_deploy.md)<!--r592819346003-->** | `-SkipMcp` |
+| [SR-16]<!--r450574559537--> 잔여 작업 안내 | `SDD_deploy` | **[§13.2](SDD/sub/SDD_deploy.md)<!--r592819346003-->** | 종료 시 수동 단계 목록 |
+| [SR-61]<!--r805214130710--> 배포본의 닻 | `SDD_deploy` | **[§13.7](SDD/sub/SDD_deploy.md)<!--r633091377038-->** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
+| [SR-10]<!--r837442057675-->~[SR-12]<!--r581489737230--> 품질(하드코딩·미리보기·이른 실패) | `SDD_deploy` | 🔴 **절이 없다** | **미충족** — 배포기 코드가 지키나 설계에 절이 없다 |
 | [SR-50]<!--r685513327852--> 문서 작성규칙 | `SDD_documentation_system` | **[§1](SDD/sub/SDD_documentation_system.md)<!--r378441645391-->**·**[§2](SDD/sub/SDD_documentation_system.md)<!--r478395455035-->** | `documents/documentation_system/` — 규칙 문서 |
 | [SR-52]<!--r565875248294--> 추적 가능성 | `SDD_documentation_system` | **[§3](SDD/sub/SDD_documentation_system.md)<!--r615028356440-->** | [체계 §4.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
 | [SR-53]<!--r500305489772--> 이름 사전의 배치 | `SDD_documentation_system` | **[§3.1](SDD/sub/SDD_documentation_system.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
@@ -199,16 +199,16 @@ tag: t180225282494
 | [SR-60]<!--r482523573845--> 대상은 두 갈래 | `SDD_documentation_system` | **[§3.3](SDD/sub/SDD_documentation_system.md)<!--r455034603227-->** | `.md` 와 소스 — 주석 문법을 파싱하지 않는다 |
 | [SR-61]<!--r805214130710--> 배포본의 닻 | `SDD_documentation_system` | **[§3.9](SDD/sub/SDD_documentation_system.md)<!--r790384449790-->** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
 | [SR-53]<!--r500305489772--> 참조 동기화 범위 | `SDD_documentation_system` | **[§3.3](SDD/sub/SDD_documentation_system.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §4.3.1]<!--r813540782699--> |
-| [SR-36]<!--r819939602229--> 절차를 skill 로 | `SDD_Skills` | **[§1](SDD/sub/SDD_Skills.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/sub/SDD_Skills.md)<!--r794295322084-->** 묶음 |  |
-| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `SDD_Skills` | **[§3](SDD/sub/SDD_Skills.md)<!--r849380673696-->** — 상세는 [SDD_Deploy](SDD/sub/SDD_Deploy.md)<!--r993724034032--> 이 갖는다 |  |
-| [SR-32]<!--r561898453301--> 규격 이탈 검출 | `SDD_Skills` | **[§4](SDD/sub/SDD_Skills.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
-| [SR-10]<!--r837442057675--> 절대경로 금지 | `SDD_Skills` | **[§1.2](SDD/sub/SDD_Skills.md)<!--r316439777549-->** — 엔진이 어디 살든 인자로 받는다 |  |
+| [SR-36]<!--r819939602229--> 절차를 skill 로 | `SDD_skills` | **[§1](SDD/sub/SDD_skills.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/sub/SDD_skills.md)<!--r794295322084-->** 묶음 |  |
+| [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `SDD_skills` | **[§3](SDD/sub/SDD_skills.md)<!--r849380673696-->** — 상세는 [SDD_deploy](SDD/sub/SDD_deploy.md)<!--r993724034032--> 이 갖는다 |  |
+| [SR-32]<!--r561898453301--> 규격 이탈 검출 | `SDD_skills` | **[§4](SDD/sub/SDD_skills.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
+| [SR-10]<!--r837442057675--> 절대경로 금지 | `SDD_skills` | **[§1.2](SDD/sub/SDD_skills.md)<!--r316439777549-->** — 엔진이 어디 살든 인자로 받는다 |  |
 | [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `SDD_documentation_system` | **[§3.10](SDD/sub/SDD_documentation_system.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
 | [SR-68]<!--r932290108020--> 건너뜀에 이유 | `SDD_documentation_system` | **[§3.11](SDD/sub/SDD_documentation_system.md)<!--r190707131827-->** | `check_all` — **미구현** |
 | [SR-69]<!--r422909862839--> 골격에 트리거 | `SDD_documentation_system` | **[§3.12](SDD/sub/SDD_documentation_system.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
 | [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `SDD_documentation_system` | **[§3.13](SDD/sub/SDD_documentation_system.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
 | [SR-79]<!--r922773592341--> 걸침의 양방향 | `SDD_documentation_system` | **[§3.14](SDD/sub/SDD_documentation_system.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
-| [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `SDD_Skills` | **[§5.1](SDD/sub/SDD_Skills.md)<!--r394192543430-->** | `doc-migrate` |
+| [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `SDD_skills` | **[§5.1](SDD/sub/SDD_skills.md)<!--r394192543430-->** | `doc-migrate` |
 | `SR-53`(사전 배치) · `DD-DS-04` | `SDD_tag_tool` | **[§1](SDD/sub/SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/sub/SDD_tag_tool.md)<!--r153229120598-->** |  |
 | `SR-55`(표기 2종) · `DD-DS-07` | `SDD_tag_tool` | **[§1](SDD/sub/SDD_tag_tool.md)<!--r725539448784-->** |  |
 | `SR-56`(사람 입력·왕복) · `DD-DS-08` | `SDD_tag_tool` | **[§1](SDD/sub/SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/sub/SDD_tag_tool.md)<!--r153229120598-->** |  |
@@ -229,8 +229,8 @@ tag: t180225282494
 > |---|---|---|
 > | ~~`SR-35`~~ | `SDD_rule_monitoring` | **철회** — [SR-31]<!--r987475076542--> 로 통합(2026-08-03) |
 > | ~~`SR-54`~~ | `SDD_documentation_system` | **철회**(2026-08-20) — 요구가 거둬졌다 |
-> | `SR-36` | `SDD_rule_monitoring` | **남의 몫** — [SDD_Skills](SDD/sub/SDD_Skills.md)<!--r455557823047--> 이 받는다(§4.2 에 그 행이 있다) |
-> | `SR-20`~`SR-26`·`SR-29` | `SDD_Deploy` | **`boundary`** — 「범위 밖」 절이다. 정본은 [SyRS §3](SyRS/SyRS.md)<!--r704091834133--> |
+> | `SR-36` | `SDD_rule_monitoring` | **남의 몫** — [SDD_skills](SDD/sub/SDD_skills.md)<!--r455557823047--> 이 받는다(§4.2 에 그 행이 있다) |
+> | `SR-20`~`SR-26`·`SR-29` | `SDD_deploy` | **`boundary`** — 「범위 밖」 절이다. 정본은 [SyRS §3](SyRS/SyRS.md)<!--r704091834133--> |
 >
 > **「미충족」은 다르다 — 표에 남는다**([체계 §3.4.2]<!--r399211200371-->).
 > 아직 받는 절이 없을 뿐 **그 설계가 받기로 한 것**이라 `implements` 에도 있어야 한다.
@@ -238,7 +238,7 @@ tag: t180225282494
 > **「어느 설계」 칸은 이동하며 «신설» 했다** — 넷을 합치면 `§2` 가 어느 문서의 §2 인지
 > 알 수 없다. 값은 진입점 파일 이름(확장자 뺀 것)이고 **기계가 이 칸으로 문서를 가른다**.
 >
-> **`SDD_Skills` 네 행은 「이행물」이 비어 있다** 🟡 — 옮기기 «전» 부터
+> **`SDD_skills` 네 행은 「이행물」이 비어 있다** 🟡 — 옮기기 «전» 부터
 > **2열**이었다(규격은 3열). 이동은 «옮기는 것»이라 채우지 않았다.
 
 ### 4.3 그 아래는 표를 두지 않는다

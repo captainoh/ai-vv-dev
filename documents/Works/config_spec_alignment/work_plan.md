@@ -26,7 +26,7 @@ source:
 
 | 단 | 무엇 | 자리 |
 |---|---|---|
-| 1 | `doc-seed` §4 — 셋째 파일 · 두 갈래 | [`doc_procedure` Phase 179](../../Implementation/Skills/doc_procedure/feature_task/phase_179.md)<!--r835006645050--> |
+| 1 | `doc-seed` §4 — 셋째 파일 · 두 갈래 | [`doc_procedure` Phase 179](../../Implementation/skills/doc_procedure/feature_task/phase_179.md)<!--r835006645050--> |
 | 2 | `Guide` 둘 — 낡은 문장 · 열쇠 목록 | **여기** |
 | 3 | `seed_docs.py` — module형 조건부 | [`seed_tool` Phase 5](../../Implementation/documentation_system/seed_tool/feature_task/phase_05.md)<!--r285914043504--> |
 | 4a | `04a_checks.md` — 게이트 둘 | [`doc_rules` Phase 149](../../Implementation/documentation_system/doc_rules/feature_task/phase_149.md)<!--r197848601763--> |

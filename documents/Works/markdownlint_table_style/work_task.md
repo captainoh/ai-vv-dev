@@ -68,7 +68,7 @@ tag: t783306817818
 
 | 문서 | 왜 안 고치나 |
 |---|---|
-| `Implementation/Skills/doc_procedure/` 계획서 | `doc-work` 을 *"시작·종료 절차"* 로 설명한다 — §2.8 은 그 종료 절차 **안의** 한 단계라 서술이 여전히 참이다 |
+| `Implementation/skills/doc_procedure/` 계획서 | `doc-work` 을 *"시작·종료 절차"* 로 설명한다 — §2.8 은 그 종료 절차 **안의** 한 단계라 서술이 여전히 참이다 |
 | `System_Design/skill_layer_design.md` | 묶음·방향·**규칙 비복사** 원칙을 말한다. §2.8 이 담은 것은 체계 규칙이 아니라 **환경 사실**이고 정본을 링크로 걸었다 |
 | `Implementation/rule_monitoring/` 계획서 | `doc-work` 언급 둘 다 **앞으로 할 일**(3단계·9단계)이고, 「검사 명령」은 `check_*.py` 를 가리킨다 — `git diff` 는 검사기가 아니다 |
 

@@ -100,8 +100,8 @@ tag: t320809675545
 | P3 | `SDD` — 항목 셋 | 여기(이 폴더) |
 | P4 | 🚧 **설계 검증 게이트** | 여기(이 폴더) |
 | P5 | 규격 — [체계 §4.3.1]<!--r813540782699--> + 변경로그 | 여기(이 폴더) |
-| P6 | Implementation 문서 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_plan.md)<!--r580529733832--> · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> |
-| P7 | 구현 (A) 배포기 | [`profile_bootstrap` Phase 06](../../Implementation/Deploy/profile_bootstrap/feature_task/phase_06.md)<!--r613987935317--> |
+| P6 | Implementation 문서 | [`profile_bootstrap`](../../Implementation/deploy/profile_bootstrap/feature_plan.md)<!--r580529733832--> · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> |
+| P7 | 구현 (A) 배포기 | [`profile_bootstrap` Phase 06](../../Implementation/deploy/profile_bootstrap/feature_task/phase_06.md)<!--r613987935317--> |
 | P8 | 구현 (B) 검사기 | [`doc_checker` Phase 131](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_131.md)<!--r971265537061--> |
 | P9 | 시험 · 전수 검증 | 여기(이 폴더) |
 | P10 | walkthrough · 마감 | 여기(이 폴더) |

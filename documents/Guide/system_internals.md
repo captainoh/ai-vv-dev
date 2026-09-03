@@ -529,7 +529,7 @@ check_readability 볼드 밀도 · 폭 · 표 열 수    W5·W6·W7
 check_references 지칭어 표지                  R1
 check_section_refs 가리키는 절이 있나          R2
 check_circle_emphasis 색 원이 줄 머리에        W9
-name_finding     파일명이 영문인가             W10
+name_finding     이름이 규격에 맞나            W10  ← 영문(전 축) + 꼴(문서 축)
 check_section_numbers 폴더 안 절 번호 유일성   D32  ← rule_file 만 · 폴더로 묶는다
 check_declaration_mismatch 이행표 ↔ implements   D33  ← sdd·sdd_top 만 · 두 방향
 check_exclusion_row        「제외」 행의 규격      D34  ← moc 만 · 있을 때만 돈다

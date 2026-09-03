@@ -10,7 +10,7 @@ tag: t895709626405
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 규격이 요구하는 본문 셋 중 「언제 부르나」가 **8/15** 에 그쳤다. 실물을 채운다 |
-| **상위** | [SDD_Skills](../../SDD/sub/SDD_Skills.md)<!--r455557823047--> §1.1 이행 · [SR-36]<!--r819939602229--> |
+| **상위** | [SDD_skills](../../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.1 이행 · [SR-36]<!--r819939602229--> |
 | **성격** | **조율형** — 몫이 세 Feature 와 Feature 없는 곳 하나로 갈린다([체계 §3.8.8]<!--r135776853986-->) |
 | **근거 조사** | [`skill_spec_conformance`](../../Analysis/skill_spec_conformance.md)<!--r266233974930--> — 박제 |
 | **진척** | [work_task.md](work_task.md)<!--r407222356516--> |
@@ -22,7 +22,7 @@ tag: t895709626405
 
 ## 1. 왜 조율형인가
 
-다섯이 **세 묶음**에 흩어져 있고 하나는 **Feature 가 없다**([SDD_Skills](../../SDD/sub/SDD_Skills.md)<!--r455557823047--> §2).
+다섯이 **세 묶음**에 흩어져 있고 하나는 **Feature 가 없다**([SDD_skills](../../SDD/sub/SDD_skills.md)<!--r455557823047--> §2).
 
 | skill | 묶음 | 자리 |
 |---|---|---|
@@ -38,9 +38,9 @@ tag: t895709626405
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | `doc-place` · `doc-verify` | [`doc_procedure` Phase 172](../../Implementation/Skills/doc_procedure/feature_task/phase_172.md)<!--r662082184273--> |
-| B | `subtree-absorb` | [`repo_ops` Phase 4](../../Implementation/Skills/repo_ops/feature_task/phase_04.md)<!--r705800297323--> |
-| C | `pandoc-slide-optimizer` | [`pandoc_slide` Phase 2](../../Implementation/Skills/pandoc_slide/feature_task/phase_02.md)<!--r713997099606--> |
+| A | `doc-place` · `doc-verify` | [`doc_procedure` Phase 172](../../Implementation/skills/doc_procedure/feature_task/phase_172.md)<!--r662082184273--> |
+| B | `subtree-absorb` | [`repo_ops` Phase 4](../../Implementation/skills/repo_ops/feature_task/phase_04.md)<!--r705800297323--> |
+| C | `pandoc-slide-optimizer` | [`pandoc_slide` Phase 2](../../Implementation/skills/pandoc_slide/feature_task/phase_02.md)<!--r713997099606--> |
 | D | `change-contract` | **이 폴더** — §5 |
 | E | 계측기에 열 하나 | 이 폴더 — §6 |
 

@@ -11,7 +11,7 @@ tag: t452982030767
 |------|------|
 | 무엇을 했나 | `검사 D6` 신설(체계 `v8.44`) · `doc-work` 에 절차 두 줄 |
 | 결과 | 기준선 **0건** · 실물 주입 시 **잡는다** |
-| 자리 | 여기 · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_69.md)<!--r664693154897--> · [`doc_procedure`](../../Implementation/Skills/doc_procedure/feature_task/phase_04.md)<!--r416238182315--> |
+| 자리 | 여기 · [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_69.md)<!--r664693154897--> · [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_task/phase_04.md)<!--r416238182315--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 

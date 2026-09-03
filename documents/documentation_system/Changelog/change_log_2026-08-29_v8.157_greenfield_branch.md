@@ -33,7 +33,7 @@ tag: t903387521688
 ## 경위
 
 `Q-96` 을 넓힌 판의 갈래 B 착수 판정에서 나왔다 →
-[Phase 170](../../Implementation/Skills/doc_procedure/feature_task/phase_170.md)<!--r828443067964-->
+[Phase 170](../../Implementation/skills/doc_procedure/feature_task/phase_170.md)<!--r828443067964-->
 
 ## 용어 요약표
 

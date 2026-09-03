@@ -16,7 +16,7 @@ tag: t740233435815
 - **작성일**: 2026-06-18 / **갱신일**: 2026-06-22
 - **작성자**: Claude Code (Opus 4.8)
 - **[갱신 2026-06-22]** §1·§2의 Claude "plugin 캐시 스냅샷 → marketplace update+재설치" 기술을 **"directory 소스 라이브 로딩 → `/reload-plugins`(재설치 불필요)"**로 정정(근거: `typed_manifest_design.md` §10.4.3 rev.17). 버전 스큐 분석의 골자(편집 후 각 CLI가 갱신 전까지 옛 상태 실행)는 유지되나, Claude의 갱신 비용이 "재설치"→"reload"로 낮아짐.
-- **대상**: `ai_agent_skills` repo (`manifest.yaml`, `install/install.ps1`, `documents/SDD/sub/SDD_Deploy.md`, `README.md`, `local.config.yaml`)
+- **대상**: `ai_agent_skills` repo (`manifest.yaml`, `install/install.ps1`, `documents/SDD/sub/SDD_deploy.md`, `README.md`, `local.config.yaml`)
 - **질문**: 세 AI CLI를 동시에 함께 운영할 때 충돌이 발생할 수 있는 부분이 있는가?
 - **연계**: 본 분석의 완화책 구현은 §7과 `CHANGELOG.md [Unreleased]` 참조.
 

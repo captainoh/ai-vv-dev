@@ -69,7 +69,7 @@ tag: t210011721356
 |---|---|
 | 체계 §3.8.9 · §4.2.0 · §4.2.4 | 규격 — [Phase 164](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_164.md)<!--r149291250225--> |
 | `gen_works_index.py` · `check_all` 11단계 | 장치 — [Phase 165](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md)<!--r375547496401--> |
-| `doc-work` §2.7 · `doc-verify` §1 | 절차 — [Phase 166](../../Implementation/Skills/doc_procedure/feature_task/phase_166.md)<!--r292794355865--> |
+| `doc-work` §2.7 · `doc-verify` §1 | 절차 — [Phase 166](../../Implementation/skills/doc_procedure/feature_task/phase_166.md)<!--r292794355865--> |
 
 **다른 저장소는 안 켰다** — 씨앗(`Works/README.md`)을 두지 않으면 조용히 건너뛴다.
 `triangle_game` 9건 · `md_to_video` 2건에 walkthrough 가 없어, 먼저 그것이 정리되어야 한다.

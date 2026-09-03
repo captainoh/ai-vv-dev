@@ -60,7 +60,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `gen_tags --sync-skills` · 시험 다섯 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
-| B | 126곳 적용 | [`SDD_Skills`](../../SDD/sub/SDD_Skills.md)<!--r455557823047--> 산출물 — `skills/` |
+| B | 126곳 적용 | [`SDD_skills`](../../SDD/sub/SDD_skills.md)<!--r455557823047--> 산출물 — `skills/` |
 | C | 검증 · 마감 | 여기(이 폴더) |
 
 ## 5. A단 — 도구

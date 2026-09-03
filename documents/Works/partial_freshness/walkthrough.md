@@ -11,7 +11,7 @@ tag: t167491509705
 |------|------|
 | 무엇을 했나 | 신선도 절차를 「근거의 diff 를 먼저」로 · 사고에 **이름**을 줬다 |
 | 결과 | 세 문서가 같은 것을 말한다. **기계는 안 만들었다** |
-| 자리 | 여기 · [`doc_procedure` Phase 5](../../Implementation/Skills/doc_procedure/feature_task/phase_05.md)<!--r514755208880--> · [`relation_checkers` Phase 74](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_74.md)<!--r896879702794--> |
+| 자리 | 여기 · [`doc_procedure` Phase 5](../../Implementation/skills/doc_procedure/feature_task/phase_05.md)<!--r514755208880--> · [`relation_checkers` Phase 74](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_74.md)<!--r896879702794--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** · 🔴 **가장 자주 틀리는 곳**
 

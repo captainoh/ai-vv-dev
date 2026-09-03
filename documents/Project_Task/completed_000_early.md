@@ -35,7 +35,7 @@ tag: t631815517565
 
 - **2026-08-02** **작업 원칙 [WP-30]<!--r893727172931--> 신설 — 뜻이 갈라지는 말은 영어 그대로** — 재개 문서에만 있던 사용자 지시를 승격했다(`warning` 을 「경계」로 옮기지 않는다) · **[WP-26]<!--r217174809785--> 확장이 아니라 새 번호인 근거**는 [WP-26]<!--r217174809785--> 이 스스로 «음차 표기만 금지» 로 범위를 닫고 있다는 것 · 기계 검사는 두지 않는다 → [경위](../Works/terminology_notation/work_plan.md)<!--r548091604777-->
 
-- **2026-08-01** **산출물 Unit 신설** — 체계 v7.22 적용. `Implementation/Skills/` · `Implementation/Deploy/` 신설 · 짝 조건으로 **`System_Design/skill_layer_design`** · `SyRS` **SR-36**[SR-36]<!--r819939602229--> 신설 · **`Works/` 건은 옮기지 않았다**(전부 `closed` 박제라 수명주기가 어긋난다) → [계획](../Implementation/Skills/doc_procedure/feature_plan.md)<!--r682138365086-->
+- **2026-08-01** **산출물 Unit 신설** — 체계 v7.22 적용. `Implementation/skills/` · `Implementation/deploy/` 신설 · 짝 조건으로 **`System_Design/skill_layer_design`** · `SyRS` **SR-36**[SR-36]<!--r819939602229--> 신설 · **`Works/` 건은 옮기지 않았다**(전부 `closed` 박제라 수명주기가 어긋난다) → [계획](../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086-->
 
 - **2026-08-01** **`SyRS` 누락 3건 정정 + §5 충족 현황 신설** — 셋 다 «같은 날 만든 것»이 반영되지 않은 것이었다 · 🔴 **변경 계약이 셋 다 놓쳤다** — 한 파일 «안»의 두 절이 어긋난 것이라 파일 사이를 보는 장치로는 안 잡힌다 · 남은 요구는 [SR-33]<!--r875951831942-->·[SR-34]<!--r548586679669-->·`SR-35` 셋 → [SyRS](../SyRS/SyRS.md)<!--r689615740742--> §5
 

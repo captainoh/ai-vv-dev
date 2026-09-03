@@ -70,7 +70,7 @@ source:
 | 초안 셋 | 낡은 규칙 12 · `E3` 9 · 서식 65 | 단계 A·B·D |
 | `doc-work` | 절 둘 신설 | 단계 C |
 | `change_contract.common.yaml` | 규칙 하나 | 단계 C′ |
-| `Implementation/Skills/doc_procedure` | 세 skill 이 사슬 밖이다 | 단계 E |
+| `Implementation/skills/doc_procedure` | 세 skill 이 사슬 밖이다 | 단계 E |
 
 ## 5. 검증 계획
 

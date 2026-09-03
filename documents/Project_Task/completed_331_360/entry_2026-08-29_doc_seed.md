@@ -10,7 +10,7 @@ tag: t678774438480
 | 항목 | 내용 |
 |------|------|
 | **구간** | [331~360차](../completed_331_360.md)<!--r142963007434--> |
-| **경위** | [Phase 171](../../Implementation/Skills/doc_procedure/feature_task/phase_171.md)<!--r177355832758--> · 선행 조사 [`skill_spec_conformance`](../../Analysis/skill_spec_conformance.md)<!--r266233974930--> |
+| **경위** | [Phase 171](../../Implementation/skills/doc_procedure/feature_task/phase_171.md)<!--r177355832758--> · 선행 조사 [`skill_spec_conformance`](../../Analysis/skill_spec_conformance.md)<!--r266233974930--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 **시나리오 셋 중 «하나만» skill 로 만들었다.**

@@ -31,7 +31,7 @@ source:
 | B·D | 시험 · 체계 규격 · 등재 | 여기(이 폴더) |
 
 **되돌아 링크**: [Phase 30](../../Implementation/tag_tool/gen_tags/feature_task/phase_30.md)<!--r676513781941-->
-· [Phase 177](../../Implementation/Skills/doc_procedure/feature_task/phase_177.md)<!--r450575597860-->
+· [Phase 177](../../Implementation/skills/doc_procedure/feature_task/phase_177.md)<!--r450575597860-->
 — `gen_tags.py` 와 `doc-work` 는 **계속 사는** 산출물이라 그 변경은 각자의 Feature 가 갖는다([체계 §3.8.8](../../documentation_system/03b_non_chain.md)<!--r135776853986-->).
 
 ---

@@ -27,7 +27,7 @@ source:
 | 단 | 무엇 | 자리 |
 |---|---|---|
 | 1~3 | 사슬 문서 셋의 상위 잇기 | **여기** |
-| 4 | 자로 가는 길 — `doc-syrs` §3.3 | [`doc_procedure` Phase 178](../../Implementation/Skills/doc_procedure/feature_task/phase_178.md)<!--r659377505012--> |
+| 4 | 자로 가는 길 — `doc-syrs` §3.3 | [`doc_procedure` Phase 178](../../Implementation/skills/doc_procedure/feature_task/phase_178.md)<!--r659377505012--> |
 
 🔴 **`skills/doc-syrs/SKILL.md` 는 살아 있는 Feature 가 키운다** — 그 편집은
 `Works/` 가 아니라 **Phase 로 닫힌다**([체계 §3.8.8]<!--r135776853986-->).

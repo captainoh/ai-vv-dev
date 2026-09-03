@@ -52,7 +52,7 @@ description: "이 문서를 어느 폴더에 둘지 내용으로 판정한다. �
 
 > **도구형 `Implementation/` 은 ❌ 가 아니다 (v7.19 · v7.22).**
 > 조건이 셋이다 — (1) 대상이 **계속 사는가** (2) `SDD` 짝을 함께 만든다 (3) 실재할 때만.
-> **이 저장소가 그 예다** — `Skills`·`Deploy`·`rule_monitoring`·`documentation_system` 넷이 실재한다.
+> **이 저장소가 그 예다** — `skills`·`deploy`·`rule_monitoring`·`documentation_system` 넷이 실재한다.
 
 > **도구형 `SDD/` 도 여럿이 될 수 있다 (v8.36).**
 > 기본은 단층이나, **설계가 여럿이면 `SDD_Top` 을 진입점으로 둔다** — 분량이 아니라

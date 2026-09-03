@@ -61,7 +61,7 @@ source:
 | A | 규격 — 닻 도입 · `MRS` · `WP` 계열 · 박제 부착 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
 | B | `gen_tags` — 닻 우선 · `WP` 정의처 · 범위 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
 | C | 검사 — 없는 인용 · 닻 없는 ID | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
-| D | 작업 원칙 원문 31곳 | [`profile_bootstrap`](../../Implementation/Deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
+| D | 작업 원칙 원문 31곳 | [`profile_bootstrap`](../../Implementation/deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
 | E·F | 닻 120 · 인용 836 · 배포 · 마감 | 여기(이 폴더) |
 
 ## 5. 도구에서 손댈 곳 넷

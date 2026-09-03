@@ -104,7 +104,7 @@ tag: t150187615195
 |---|---|---|
 | A | 규격 등재 — 체계 §3.8.9 · §4.2.0 · §4.2.4 · `templates.md` | [spec_layer Phase 164](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_164.md)<!--r149291250225--> |
 | B | 검사기 상수 · 생성기 · `check_all` 11단계 | [doc_checker Phase 165](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md)<!--r375547496401--> |
-| C | 절차 — `doc-work` §2.7 · `doc-verify` §1 | [doc_procedure Phase 166](../../Implementation/Skills/doc_procedure/feature_task/phase_166.md)<!--r292794355865--> |
+| C | 절차 — `doc-work` §2.7 · `doc-verify` §1 | [doc_procedure Phase 166](../../Implementation/skills/doc_procedure/feature_task/phase_166.md)<!--r292794355865--> |
 | D | 착수 측정 · 판정 · 이 보고 | **여기(이 폴더)** |
 
 ## 6. 검증 계획

@@ -63,7 +63,7 @@ source:
 | 1~3 | 부착 실행 · 판정 · 5루트 대조 | **여기**(이 폴더) |
 | 4 | 옛 값 회수 · `NAME_LIFECYCLE` 폐기 | [`doc_checker` Phase 96](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_96.md)<!--r937082262623--> |
 | 4 | 이행 노트 마감 · 폴더 허용 | [`documentation_system` Phase 98](../../Implementation/documentation_system/doc_rules/feature_task/phase_98.md)<!--r461086099362--> |
-| 4 | 새 문서는 새 값으로 | [`doc_procedure` Phase 13](../../Implementation/Skills/doc_procedure/feature_task/phase_13.md)<!--r319505049682--> |
+| 4 | 새 문서는 새 값으로 | [`doc_procedure` Phase 13](../../Implementation/skills/doc_procedure/feature_task/phase_13.md)<!--r319505049682--> |
 
 ## 5. 순서 — 회수가 «맨 뒤»다
 

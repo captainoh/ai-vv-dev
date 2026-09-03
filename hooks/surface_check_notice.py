@@ -12,7 +12,7 @@
 
    `<root>/.surface_check.json` 에 검토자를 둔다(`.doccheck.json` 선례).
 
-       {"cmd": "…/agy.exe --sandbox --model gemini-3.7-flash --effort high"}
+       {"cmd": "…/agy.exe --sandbox --model gemini-3.8-flash --effort medium"}
 
    경로와 몫이 «장치마다» 달라 설정이 필요한 것이지, 켜고 끄려는 것이 아니다.
 

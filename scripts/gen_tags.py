@@ -32,8 +32,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs,
-                        directives, fence_mask, strip_code_spans,   # noqa: E402 — 판정의 정본은 저쪽이다
-                        link_text_spans)
+                        directives, directive_spans, fence_mask,   # noqa: E402 — 판정의 정본은 저쪽이다
+                        link_text_spans, mask_spans, strip_code_spans)
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -321,23 +321,12 @@ SKILLS = "skills"
 #   숨은 번호가 없으면 절이 이사한 뒤 조용히 다른 절을 가리킨다.
 #   🔴 배포된 «사본» 은 대상이 아니다(작업공간 CLAUDE.md 등) — 원본이 따로 있다.
 SYNC_DIRS = (DOCS, SKILLS, "profiles", "directives")
-# 🔴 사람이 붙이는 «기계 지시» — 그 줄 전체를 건너뛴다(체계 §4.3.1 · v8.114).
-#   규칙을 «가르치는» 문서의 본보기는 가리킴이 아니라 예시다.
-#   🔴 기계가 «뜻» 을 못 가르므로 자동 판별을 만들지 않았다(`DD-DS-06` 기각 대안).
-TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
 
 
-def directives(line: str) -> set[str]:
-    """그 줄에 걸린 기계 지시 — 없으면 빈 집합 (체계 §4.3.1 · v8.114).
-
-    🔴 이 도구가 보는 것은 `fixed` 하나다 — «갱신» 축이기 때문이다.
-       `no_check` 는 검사 축이라 `check_docs.py` 가 본다.
-    """
-    out: set[str] = set()
-    for m in TAG_DIRECTIVE.finditer(line):
-        for word in m.group(1).split(","):
-            out.add(word)
-    return out
+# 🔴 지시 «바로 앞» 의 링크·별명 토큰 — 공백 없이 붙어야 인접이다 (Q-104).
+DIRECTIVE_ADJ = re.compile(r"\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\](?:\([^)\n]*\))?\Z")
+# 표에서는 닫는 파이프가 뒤에 와 «줄 맨끝» 이 될 수 없다 — 칸 끝이 같은 자리다(체계 v8.93).
+DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
 
 
 # 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
@@ -639,8 +628,10 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
           for i, line in enumerate(lines):
               if i <= fm_end and fm_end:
                   continue                      # frontmatter
-              if not live[i] or RECORD_ROW.match(line) or "fixed" in directives(line):
+              _sp = directive_spans(line, "fixed")
+              if not live[i] or RECORD_ROW.match(line) or _sp is None:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
+              line = mask_spans(line, _sp)      # 인접 — 그 구간만 가린다 (Q-104)
               edits = []
               # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §4.3.1 · v8.103).
               #   `here` 는 그 «참조하는 파일» 이 놓인 폴더다.
@@ -912,8 +903,10 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
                 if i > limit:
                     break                # 여기부터는 생성 구역이다
                 # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
-                if mask[i] or "no_check" in directives(line):
+                _sp = directive_spans(line, "no_check")
+                if mask[i] or _sp is None:
                     continue
+                line = mask_spans(line, _sp)   # 인접 — 그 구간만 가린다 (Q-104)
                 if RECORD_ROW.search(line):
                     continue                 # 「대상」 기록 행 — 그때의 사실이다
                 bare = strip_code_spans(line)

@@ -3186,6 +3186,54 @@ def directives(line: str) -> set[str]:
     return out
 
 
+# 🔴 지시 «바로 앞» 의 링크·별명 토큰 — 공백 없이 붙어야 인접이다 (Q-104).
+DIRECTIVE_ADJ = re.compile(r"\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\](?:\([^)\n]*\))?\Z")
+# 표에서는 닫는 파이프가 뒤에 와 «줄 맨끝» 이 될 수 없다 — 칸 끝이 같은 자리다(체계 v8.93).
+DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
+
+
+def directive_spans(line: str, word: str) -> list[tuple[int, int]] | None:
+    """그 지시가 걸리는 «범위» (체계 §4.3.1 · Q-104).
+
+    `None` = 줄 전체 · `[]` = 안 걸림 · `[(시작, 끝)…]` = 그 구간만.
+
+    🔴 판정 순서가 곧 규칙이다 — 줄 끝 · 칸 끝 · 인접 · 미정의.
+       앞의 둘이 «우선순위 최상» 이라 인접보다 «먼저» 본다.
+    🔴 미정의는 «줄 전체» 로 받는다 — 역호환이 먼저다.
+       경고를 내면 실물 3건이 그 자리에서 소음이 된다.
+    """
+    spans: list[tuple[int, int]] = []
+    for m in TAG_DIRECTIVE.finditer(line):
+        if word not in m.group(1).split(","):
+            continue
+        after = line[m.end():]
+        if after.strip() == "" or DIRECTIVE_CELL_END.match(after):
+            return None                       # 줄 끝 · 칸 끝
+        # 🔴 백틱 «안» 은 인용이지 부착이 아니다 — 줄 전체로 받는다(역호환).
+        #    종전 `directives()` 도 백틱을 안 보아 그 줄을 통째로 건너뛰었다.
+        if any(s.start() <= m.start() < s.end() for s in INLINE_SPAN.finditer(line)):
+            return None
+        adj = DIRECTIVE_ADJ.search(line[:m.start()])
+        if adj is None:
+            return None                       # 미정의
+        spans.append((adj.start(), adj.end()))
+    return spans
+
+
+def mask_spans(line: str, spans: list[tuple[int, int]]) -> str:
+    """그 구간들을 «길이를 지키며» 가린다 (Q-104).
+
+    🔴 자리를 밀지 않는다 — 같은 길이의 공백으로 덮으므로 인덱스가 원문과 같다.
+    """
+    if not spans:
+        return line
+    out = list(line)
+    for a, b in spans:
+        for k in range(a, min(b, len(out))):
+            out[k] = " "
+    return "".join(out)
+
+
 def check_tags(root: Path, docs_dir: Path,
                deploy_root: Path | None = None,
                axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
@@ -3262,8 +3310,10 @@ def check_tags(root: Path, docs_dir: Path,
                 continue
             # 🔴 사람이 «보지 마라» 고 적었다 (체계 §4.3.1 · v8.114).
             #    닻·참조 수집까지 건너뛴다 — 일부러 틀린 예가 사전을 더럽히면 안 된다.
-            if "no_check" in directives(line):
-                continue
+            _sp = directive_spans(line, "no_check")
+            if _sp is None:
+                continue                  # 줄 끝·칸 끝·미정의 — 줄 전체
+            line = mask_spans(line, _sp)  # 인접 — 그 구간만 가린다
             # 🔴 별명에 `[` 가 든 표기 — 링크를 삼킨다(v8.106)
             # 🔴 «괄호 균형» 으로 잰다 — 중첩 패턴으로 재면 링크의 표시 글자 안에 든
             #    정상 표기를 함께 잡는다(2026-08-21 실측 오탐 47/63).

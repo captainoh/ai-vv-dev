@@ -9,10 +9,10 @@ tag: t946712176509
 
 | 항목 | 내용 |
 |------|------|
-| **무엇** | [Q-104](../../Project_Task.md)<!--r810606046004--> — 지시를 줄 단위로 걸지 링크 단위로 걸지 |
+| **무엇** | [Q-104](../../Project_Task/completed_421_450/entry_2026-09-03_tag_directive_scope_impl.md)<!--r810606046004--> — 지시를 줄 단위로 걸지 링크 단위로 걸지 |
 | **변경 대상** | `Project_Task.md` §2 의 항목 성격 · (구현 시) `04b_reference.md` §4.3.1<!--r813540782699--> · `check_docs.py` |
 | **진척** | [work_task.md](work_task.md)<!--r957148300871--> · 결과는 [walkthrough](walkthrough.md)<!--r599834143700--> |
-| **대기열** | `Project_Task` §2 의 [Q-104](../../Project_Task.md)<!--r810606046004--> — **«일부» 다.** 규칙안만 굳혔고 **시행은 남는다** |
+| **대기열** | `Project_Task` §2 의 [Q-104](../../Project_Task/completed_421_450/entry_2026-09-03_tag_directive_scope_impl.md)<!--r810606046004--> — **«일부» 다.** 규칙안만 굳혔고 **시행은 남는다** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳**은 볼드로 적는다 · 🟢 **되고 있음** · ⬜ **아직**

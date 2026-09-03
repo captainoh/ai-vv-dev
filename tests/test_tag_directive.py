@@ -40,6 +40,82 @@ def test_no_directive_is_empty() -> None:
     assert C.directives("글 <!--tag: fixed-->") == set()
 
 
+# ── 적용 «범위» ──────────────────────────────────────────────────────
+# 🔴 판정 순서가 규칙이다 (체계 §4.3.1 · Q-104) — 줄 끝 · 칸 끝 · 인접 · 미정의.
+#    앞의 둘이 «우선순위 최상» 이라 인접보다 먼저 본다.
+#    None = 줄 전체 · [] = 안 걸림 · [(a,b)…] = 그 구간만.
+LINE_END = "본문 [별명](x.md) 가 있다  <!--tag:no_check,fixed-->"
+CELL_END = "| 칸 | [별명](x.md)<!--tag:no_check,fixed--> |"
+ADJACENT = "앞 [별명](x.md)<!--tag:no_check,fixed--> 뒤에 글이 이어진다"
+UNDEFINED = "앞 04a_checks.md §4.6<!--tag:no_check,fixed--> · 뒤에 더 있다"
+
+
+def test_scope_line_end_is_whole_line() -> None:
+    for M in (C, G):
+        assert M.directive_spans(LINE_END, "no_check") is None
+
+
+def test_scope_cell_end_is_whole_line() -> None:
+    """표에서는 닫는 파이프가 뒤에 와 «줄 맨끝» 이 될 수 없다 — 칸 끝이 같은 자리다."""
+    for M in (C, G):
+        assert M.directive_spans(CELL_END, "no_check") is None
+
+
+def test_scope_adjacent_is_that_token_only() -> None:
+    for M in (C, G):
+        sp = M.directive_spans(ADJACENT, "no_check")
+        assert sp is not None and len(sp) == 1
+        a, b = sp[0]
+        assert ADJACENT[a:b] == "[별명](x.md)"
+
+
+def test_scope_cell_end_beats_adjacent() -> None:
+    """🔴 «우선순위 최상» — 링크에 붙어 있어도 칸 끝이면 줄 전체다."""
+    for M in (C, G):
+        assert M.directive_spans(CELL_END, "no_check") is None
+
+
+def test_scope_undefined_falls_back_to_whole_line() -> None:
+    """미정의는 «줄 전체» 로 받는다 — 역호환이 먼저다."""
+    for M in (C, G):
+        assert M.directive_spans(UNDEFINED, "no_check") is None
+
+
+def test_scope_inside_backtick_is_whole_line() -> None:
+    """백틱 «안» 은 인용이지 부착이 아니다 — 줄 전체로 받는다.
+
+    🔴 이 형태가 시험 표본에 없어 첫 구현이 역호환을 깼다(2026-09-03 실사고 3건).
+       종전 `directives()` 도 백틱을 안 보아 그 줄을 통째로 건너뛰었다.
+    """
+    quoted = "예시: `[별명](경로)<!--tag:fixed-->` 를 쓰면 검사까지 꺼졌다"
+    for M in (C, G):
+        assert M.directive_spans(quoted, "fixed") is None
+
+
+def test_scope_absent_directive_is_empty_list() -> None:
+    for M in (C, G):
+        assert M.directive_spans("표시가 없는 줄", "no_check") == []
+
+
+def test_scope_other_word_is_empty_list() -> None:
+    """그 낱말이 안 걸린 줄은 «빈 목록» 이다 — None(줄 전체)과 다르다."""
+    for M in (C, G):
+        assert M.directive_spans("글 <!--tag:fixed-->", "no_check") == []
+
+
+def test_scope_backward_compatible_on_live_shapes() -> None:
+    """🔴 지금 저장소에 있는 스무 줄의 «모양» 이 전부 줄 전체로 남는다 (Q-104).
+
+    구간 한정 경로는 실물이 0건이라 «안 도는 길» 이다 — 이 시험이 그 자리를 지킨다.
+    """
+    live = [LINE_END, CELL_END, UNDEFINED,
+            "> **조율표는 [계획서 §4](work_plan.md) 가 갖는다**  <!--tag:no_check,fixed-->",
+            "| **변경 대상** | 04a_checks.md §2<!--tag:no_check,fixed--> |"]
+    for M in (C, G):
+        for line in live:
+            assert M.directive_spans(line, "no_check") is None, line
+
+
 # ── 검사 축 ──────────────────────────────────────────────────────────
 # 🔴 «목적지» 에 닻이 있어야 판정이 선다 (체계 §4.3.1 · v8.122).
 #    링크 판정 축이 목적지로 바뀌어, 닻 없는 목적지는 규격상 «바닥» 이라 조용하다.

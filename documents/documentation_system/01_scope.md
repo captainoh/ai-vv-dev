@@ -517,6 +517,18 @@ tag: t123456789012     # 저장소 안이므로 닻이 산다 (ADR-DS-0021)
 그 순간 그 파일은 **모두가 끝나야 닫히는 파일**이 되어 닫을 세션이 없어진다.
 예정 목록의 정본은 각 프로젝트의 `Project_Task.md` 다(위 「영속 가치」).
 
+**흡수한 module 도 「각 저장소」다** — 그 module 을 단독으로 열어 작업했으면
+`<module>/documents/session_handoff/` 에 쓴다. push-back 하면 따라간다([체계 §1.2]<!--r730113140384-->).
+
+| 어디서 일했나 | 재개 문서 자리 |
+|---|---|
+| top 에서 module 을 함께 | top 의 `documents/session_handoff/` |
+| **module 을 단독으로** | **그 module 의 `documents/session_handoff/`** |
+
+**검사가 대칭이 아니다** — top 의 것은 3단계(주 축)가 기준선까지 보지만,
+module 의 것은 **8단계(`--all-roots`)만** 본다. 8단계는 **루트마다 기준선이 갈려 대조를 끈다** —
+오류는 잡히고 **「경고가 늘었는지」는 안 잡힌다**([SR-32]<!--r561898453301--> · `SDD` §5.2).
+
 > **Top 을 기각한 근거 — 실제로 그렇게 썩은 파일이 있었다**
 > — [ADR-DS-0023](Decisions/ADR-DS-0023_handoff_inside_repo.md)<!--r442051911826--> §3
 

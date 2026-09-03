@@ -56,6 +56,11 @@ documents/
 │   ├─ work_task.md                    [누적]  항상 만든다 (§3.8.3)
 │   └─ walkthrough.md                  [박제]  완료 보고
 │
+│  ── 세션 (모든 프로젝트) ─────────────────
+├─ session_handoff/                    재개 문서 — «환경» 이지 제품이 아니다 (§1.4 · v8.169)
+│   ├─ session_handoff.md              [갱신] 활성 하나 — 🔴 이름이 고정이다
+│   └─ done/<날짜>_<slug>.md           [박제] 닫을 때 개명해 옮긴다 · 🔴 검사 «밖» 이다
+│
 │  ── 성격별 (모든 프로젝트) ───────────────
 ├─ Decisions/NNNN_<slug>.md     [박제] ADR
 ├─ Analysis/<topic>.md          [박제] 본문 · 배너만 갱신

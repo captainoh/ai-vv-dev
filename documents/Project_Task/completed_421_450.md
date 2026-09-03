@@ -22,3 +22,4 @@ tag: t504423574835
 | 424 | 2026-09-03 | [module 재개 문서의 기준선 항목을 `triangle_game` 으로 이관했다](completed_421_450/entry_2026-09-03_handoff_baseline_transfer.md)<!--r528201162936--> | — |
 | 425 | 2026-09-03 | [표면 검토자를 3.8 Flash / `medium` 으로 바꿨다](completed_421_450/entry_2026-09-03_surface_effort_switch.md)<!--r470913628554--> | — |
 | 426 | 2026-09-03 | [이름 규칙을 「지도에 있나」 한 축으로 정하고 다섯을 개명했다](completed_421_450/entry_2026-09-03_naming_rule_and_rename.md)<!--r280294779804--> | — |
+| 427 | 2026-09-03 | [표면 검사 hook 이 «개명» 을 못 읽던 것을 고쳤다](completed_421_450/entry_2026-09-03_hook_rename_parse.md)<!--r142998808509--> | — |

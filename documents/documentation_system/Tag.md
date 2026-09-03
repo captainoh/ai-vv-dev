@@ -297,7 +297,7 @@ tag: t185390181258
 | SR-24 | `817421952459` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 3 |
 | SR-25 | `850340688487` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-26 | `363013313210` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 16 |
-| SR-27 | `239583953602` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 42 |
+| SR-27 | `239583953602` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 43 |
 | SR-28 | `760533883870` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 157 |
 | SR-29 | `499982228672` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 3. `boundary` — 하지 않는 것 | 11 |
 | SR-30 | `880583194675` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 75 |
@@ -312,7 +312,7 @@ tag: t185390181258
 | SR-40 | `260158705239` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 50 |
 | SR-41 | `659844952337` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 51 |
 | SR-42 | `398065835275` |  | 수동 | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 36 |
-| SR-43 | `150995637068` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 2 |
+| SR-43 | `150995637068` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 3 |
 | SR-44 | `587004512699` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 1 |
 | SR-45 | `779814695026` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 11 |
 | SR-46 | `278053714655` |  |  | [SyRS.md](../SyRS/SyRS.md) | 1.1 규칙 준수 감시 | 6 |
@@ -383,7 +383,7 @@ tag: t185390181258
 | WP-3.4 | `925927900801` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
 | WP-3.5 | `287516671264` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-3.6 | `465709526470` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 11 |
-| WP-3.7 | `599264244146` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 10 |
+| WP-3.7 | `599264244146` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 13 |
 | WP-3.8 | `748051812498` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 45 |
@@ -631,7 +631,7 @@ tag: t185390181258
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](../Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 31 |
-| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 7 |
+| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 8 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](../Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -876,6 +876,7 @@ tag: t185390181258
 | entry_2026-09-02_time_wording_scope | `888594447026` |  |  | [entry_2026-09-02_time_wording_scope.md](../Project_Task/completed_391_420/entry_2026-09-02_time_wording_scope.md) | (파일) | 1 |
 | entry_2026-09-03_handoff_baseline_transfer | `528201162936` |  |  | [entry_2026-09-03_handoff_baseline_transfer.md](../Project_Task/completed_421_450/entry_2026-09-03_handoff_baseline_transfer.md) | (파일) | 5 |
 | entry_2026-09-03_handoff_relocation | `937809512294` |  |  | [entry_2026-09-03_handoff_relocation.md](../Project_Task/completed_391_420/entry_2026-09-03_handoff_relocation.md) | (파일) | 1 |
+| entry_2026-09-03_hook_rename_parse | `142998808509` |  |  | [entry_2026-09-03_hook_rename_parse.md](../Project_Task/completed_421_450/entry_2026-09-03_hook_rename_parse.md) | (파일) | 1 |
 | entry_2026-09-03_naming_rule_and_rename | `280294779804` |  |  | [entry_2026-09-03_naming_rule_and_rename.md](../Project_Task/completed_421_450/entry_2026-09-03_naming_rule_and_rename.md) | (파일) | 1 |
 | entry_2026-09-03_surface_effort_switch | `470913628554` |  |  | [entry_2026-09-03_surface_effort_switch.md](../Project_Task/completed_421_450/entry_2026-09-03_surface_effort_switch.md) | (파일) | 1 |
 | entry_2026-09-03_surface_model_38 | `583026914772` |  |  | [entry_2026-09-03_surface_model_38.md](../Project_Task/completed_421_450/entry_2026-09-03_surface_model_38.md) | (파일) | 2 |
@@ -1113,6 +1114,7 @@ tag: t185390181258
 | phase_151 | `507583697830` |  |  | [phase_151.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_151.md) | (파일) | 3 |
 | phase_151 | `645375774900` |  |  | [phase_151.md](../Implementation/rule_monitoring/hooks/feature_task/phase_151.md) | (파일) | 3 |
 | phase_152 | `287242986068` |  |  | [phase_152.md](../Implementation/skills/doc_procedure/feature_task/phase_152.md) | (파일) | 3 |
+| phase_152 | `312695558187` |  |  | [phase_152.md](../Implementation/rule_monitoring/hooks/feature_task/phase_152.md) | (파일) | 1 |
 | phase_153 | `721959597176` |  |  | [phase_153.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_153.md) | (파일) | 1 |
 | phase_154 | `702115429604` |  |  | [phase_154.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_154.md) | (파일) | 2 |
 | phase_155 | `236105938441` |  |  | [phase_155.md](../Implementation/skills/doc_procedure/feature_task/phase_155.md) | (파일) | 2 |
@@ -1415,7 +1417,7 @@ tag: t185390181258
 | walkthrough | `385479704874` |  |  | [walkthrough.md](../Works/section3_renumber/walkthrough.md) | (파일) | 5 |
 | walkthrough | `387913667750` |  |  | [walkthrough.md](../Works/bulk_attach_damage/walkthrough.md) | (파일) | 3 |
 | walkthrough | `389186599788` |  |  | [walkthrough.md](../Works/register_antigravity_skill/walkthrough.md) | (파일) | 3 |
-| walkthrough | `389253167992` |  |  | [walkthrough.md](../Works/naming_rule_and_rename/walkthrough.md) | (파일) | 7 |
+| walkthrough | `389253167992` |  |  | [walkthrough.md](../Works/naming_rule_and_rename/walkthrough.md) | (파일) | 8 |
 | walkthrough | `394964442348` |  |  | [walkthrough.md](../Works/queue_block_cell_form/walkthrough.md) | (파일) | 6 |
 | walkthrough | `400362294122` |  |  | [walkthrough.md](../Works/chain_one_step_up/walkthrough.md) | (파일) | 9 |
 | walkthrough | `400439845726` |  |  | [walkthrough.md](../Works/family_table_copies/walkthrough.md) | (파일) | 8 |
@@ -2164,7 +2166,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 912 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 913 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 139 |
@@ -2229,7 +2231,7 @@ tag: t185390181258
 | 체계 §4.3.1 | `813540782699` | 체계 | 자동 | [04b_reference.md](04b_reference.md) | 4.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 133 |
 | 체계 §4.4 | `877926471159` | 체계 | 자동 | [04_format.md](04_format.md) | 4.4 신선도(staleness) 추적 | 28 |
 | 체계 §4.5 | `486376480671` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5 수치는 손으로 적지 않는다 | 22 |
-| 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 2 |
+| 체계 §4.5.3 | `378925760456` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.3 갱신 트리거 — 정본도 낡는다 | 3 |
 | 체계 §4.5.4 | `179541641369` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 12 |
 | 체계 §4.5.5 | `569348331303` | 체계 | 자동 | [04_format.md](04_format.md) | 4.5.5 생성기를 만들 때 — 지켜야 할 것 | 51 |
 | 체계 §4.6 | `111260224460` | 체계 | 자동 | [04a_checks.md](04a_checks.md) | 4.6 서식 검사 | 139 |

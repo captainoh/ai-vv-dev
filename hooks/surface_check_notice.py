@@ -152,7 +152,11 @@ def changed_chain_docs(root: Path) -> list[str]:
         return []
     out = []
     for line in r.stdout.splitlines():
-        rel = line[3:].strip().strip('"')
+        # 🔴 개명은 `R  옛 -> 새` 다 — «간 자리» 를 본다.
+        #    통째로 쓰면 그 문자열이 경로가 되어 검사기가 OSError 로 죽고,
+        #    hook 은 «검토 없이 지나갔다» 만 남긴다(2026-09-03 실사고 3건).
+        #    `check_all.changed_test_inputs()` 가 같은 꼴을 쓴다(작업 원칙 WP-3.7).
+        rel = line[3:].split(" -> ")[-1].strip().strip('"')
         if rel.endswith(".md") and any(rel.startswith(c) for c in CHAIN):
             out.append(rel)
     return out

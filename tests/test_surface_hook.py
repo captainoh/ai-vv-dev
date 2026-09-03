@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -68,6 +69,34 @@ class TestChainFilter(unittest.TestCase):
                     "documents/SDD/rule_monitoring/02_overview.md"):
             self.assertTrue(any(rel.startswith(c) for c in H.CHAIN), rel)
 
+
+class TestRenamedPathIsRead(unittest.TestCase):
+    """🔴 개명은 `R  옛 -> 새` 로 온다 — «간 자리» 를 봐야 한다 (2026-09-03 실사고).
+
+    통째로 쓰면 그 문자열이 경로가 되어 검사기가 `OSError` 로 죽고,
+    hook 은 «검토 없이 지나갔다» 만 남긴다 — 설정을 둔 사용자에게는
+    「통과」와 구별되지 않는다([SR-45]).
+    """
+
+    def _docs(self, porcelain: str) -> list[str]:
+        from unittest import mock
+        done = subprocess.CompletedProcess([], 0, stdout=porcelain, stderr="")
+        with mock.patch.object(H.subprocess, "run", return_value=done):
+            return H.changed_chain_docs(Path("."))
+
+    def test_rename_yields_the_destination(self):
+        got = self._docs("R  documents/SDD/sub/SDD_Deploy.md -> "
+                          "documents/SDD/sub/SDD_deploy.md")
+        self.assertEqual(got, ["documents/SDD/sub/SDD_deploy.md"])
+
+    def test_plain_modification_is_unchanged(self):
+        self.assertEqual(self._docs(" M documents/SDD/SDD_Top.md"),
+                         ["documents/SDD/SDD_Top.md"])
+
+    def test_rename_out_of_the_chain_is_still_excluded(self):
+        """«간 자리» 로 판정한다 — 사슬 밖으로 옮겼으면 안 부른다."""
+        self.assertEqual(
+            self._docs("R  documents/SDD/x.md -> documents/Works/x/x.md"), [])
 
 class TestCheckerFailureIsSaid(unittest.TestCase):
     """🔴 검사기의 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).

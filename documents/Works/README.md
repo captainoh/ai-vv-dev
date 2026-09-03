@@ -447,6 +447,7 @@ tag: t489237488650
 | `surface_settled_sections` | [표면 검사의 되풀이와 후보 없는 항목](surface_settled_sections/walkthrough.md)<!--r442595072704--> | 2026-08-27 |
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
+| `syrs_layer_leak` | [요구 §1.1 의 하위층 참조를 걷는다](syrs_layer_leak/walkthrough.md)<!--r545047633186--> | 2026-09-03 |
 | `syrs_rationale_extract` | [`SyRS` 본문의 «판단 경위» 를 걷었다](syrs_rationale_extract/walkthrough.md)<!--r332896180787--> | 2026-08-26 |
 | `syrs_trigger_ssot` | [여섯 번 울린 종을 아무도 못 들었다](syrs_trigger_ssot/walkthrough.md)<!--r221122372840--> | 2026-08-30 |
 | `table_pipe_repeat` | [`검사 W1` 이 원인을 말하게 한다 (301차)](table_pipe_repeat/walkthrough.md)<!--r409229800197--> | 2026-08-26 |

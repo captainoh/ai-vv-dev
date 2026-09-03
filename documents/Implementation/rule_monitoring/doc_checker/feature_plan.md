@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-03** — **`검사 D21` 을 «재기 전에 정규화» 하게 고쳤다** — 링크를 표시 텍스트로 접고 숨은 열쇠를 걷은 뒤 잰다. 창 14칸은 「읽는 사람이 보는 거리」를 재려던 값인데 소스 글자를 세고 있었다. 판정을 표 «칸» 단위로 좁혀 다른 칸끼리 짝지어지는 오탐도 막았다. 경위는 [`syrs_layer_leak`](../../../Works/syrs_layer_leak/walkthrough.md)<!--r545047633186--> 가 갖는다.
+
 - **2026-09-02 (2차)** — **§7.7 을 더했다** — 14단계를 연 결과 같은 자리가
   두 축에서 판정되어 `--axis-dirs` 로 갈랐다([ADR-0035](../../../Decisions/0035_split_anchor_home_from_axis.md)<!--r742487096965-->).
   경위: [`axis_vs_anchor_home`](../../../Works/axis_vs_anchor_home/walkthrough.md)<!--r793836848430-->

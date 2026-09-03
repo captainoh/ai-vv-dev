@@ -166,6 +166,46 @@ class ChainExistence(unittest.TestCase):
             t="ocd", rows="", body="정본은 [`SyRS`](../SyRS/SyRS.md) 가 갖는다"))
         self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])
 
+    def test_link_and_hidden_key_do_not_push_the_section_out_of_range(self):
+        """🔴 심은 결함 — 링크·열쇠가 «창» 을 밀어내 소유 선언이 새던 자리 (Q-202).
+
+        창 14칸은 «읽는 사람이 보는 거리» 를 재려던 값인데 소스 글자를 세고 있었다.
+        `_visible()` 이 링크를 표시 텍스트로 접고 열쇠를 걷은 뒤 재야 잡힌다.
+        """
+        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+            t="syrs", rows="",
+            body=("설계는 [SDD_rule_monitoring](../SDD/sub/SDD_rule_monitoring.md)"
+                  "<!--r141733652089--> §4 가 갖는다")))
+        got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
+        self.assertEqual(len(got), 1, got)
+
+    def test_unit_suffixed_design_name_is_still_matched(self):
+        """🔴 `v8.168` 이 설계를 `SDD_<Unit>` 으로 쪼갠 뒤 이름이 창을 먹었다."""
+        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+            t="syrs", rows="", body="`SDD_rule_monitoring` §2.3 이 갖는다"))
+        got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
+        self.assertEqual(len(got), 1, got)
+
+    def test_other_cell_of_the_same_row_does_not_pair(self):
+        """🔴 심은 오탐 — 한 표 «행» 안의 «다른 칸» 끼리 짝지으면 안 된다.
+
+        실측(2026-09-03): 요구 칸의 「갖는다」와 검증 칸의 인용 `§5.2` 가 붙어
+        소유 선언으로 오판됐다. 칸을 가르면 그 짝이 성립하지 않는다.
+        """
+        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+            t="syrs", rows="",
+            body="| SR-99 | 목록은 `SDD_x` 가 갖는다 | 근거는 (2026-08-06 · `SDD_x` §5.2) |"))
+        self.assertEqual(
+            [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])
+
+    def test_same_cell_still_flags(self):
+        """🔴 위 시험이 «눈을 멀게» 하지 않았나 — 한 칸 안이면 그대로 잡는다."""
+        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+            t="syrs", rows="",
+            body="| SR-99 | 목록은 `SDD_x` §5.2 가 갖는다 | 검증 |"))
+        got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
+        self.assertEqual(len(got), 1, got)
+
     def test_plain_section_reference_is_not_a_pointer(self):
         """🔴 정본 선언이 아닌 절 참조는 대상이 아니다 — 그것은 `R2` 의 몫이다."""
         doc = _load("documents/OCD/OCD.md", HEAD2.format(

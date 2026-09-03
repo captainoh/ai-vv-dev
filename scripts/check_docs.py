@@ -2322,6 +2322,32 @@ DOWN_DOCS = {
 OWNS = re.compile(r"갖는다|정본|맡는다|답한다|가진다")
 ALLOC_HEAD = "어디가 갖나"
 
+# 🔴 재기 «전» 에 보이지 않는 글자를 걷는다 (2026-09-03 · Q-202).
+#    창 14칸은 «읽는 사람이 보는 거리» 를 재려던 값인데 소스 글자를 세고 있었다 —
+#    링크 경로와 숨은 열쇠가 끼면 같은 문장이 60칸이 된다.
+#    `strip_tags()` 가 폭 계산에서 쓰는 원리와 같다(체계 §4.3.1). D21 만 안 받고 있었다.
+#    🔴 이름 토큰도 넓힌다 — `v8.168` 이 설계를 `SDD_<Unit>` 으로 쪼갠 뒤
+#       `SDD` 뒤 14칸 안에 `§N` 이 오는 일이 «구조적으로» 없어졌다.
+#    실측(2026-09-03): 잡는 것 1 → 3 · 진짜 0 → 2. 창을 60 으로 넓히면 3건에 진짜 1 뿐이다.
+# 🔴 이름을 `LINK_TEXT` 로 두지 «않는다» — 그 이름은 아래에서 이미 쓴다(닫는 괄호를 안 문다).
+#    같은 이름을 두면 «나중 정의가 이긴다» — 2026-09-03 에 실제로 그렇게 조용히 어긋났다.
+MD_LINK_WHOLE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def _visible(line: str) -> str:
+    """링크를 «표시 텍스트» 로 접고 숨은 열쇠를 걷는다 — 읽는 화면만 남긴다."""
+    return MD_LINK_WHOLE.sub(r"\1", re.sub(r"<!--.*?-->", "", line))
+
+
+def _cells(line: str) -> list[str]:
+    """표 행이면 «칸» 으로 쪼갠다 — 아니면 통째로 하나다.
+
+    🔴 한 행이 한 «줄» 이라 다른 칸의 낱말끼리 짝지어진다(2026-09-03 실측).
+       요구 표에서 «요구» 칸의 「갖는다」와 «검증» 칸의 인용 `§5.2` 가 붙어
+       소유 선언으로 오판됐다. 칸을 가르면 그 짝이 성립하지 않는다.
+    """
+    return line.split("|") if line.lstrip().startswith("|") else [line]
+
 
 def check_chain_existence(doc: Doc) -> list[Finding]:
     """D21 사슬 문서가 «하위 목록» 이나 «절 번호 붙은 정본 포인터» 를 담았다.
@@ -2343,14 +2369,18 @@ def check_chain_existence(doc: Doc) -> list[Finding]:
                                "진입점 하나만 적는다 — 하위가 늘면 이 문서를 고치게 된다 (층 규율)"))
     kind = (doc.frontmatter.get("type") or "").strip()
     down = DOWN_DOCS.get(kind, ())
-    hit = re.compile("|".join(re.escape(d) + r".{0,14}§\d" for d in down)) if down else None
+    hit = (re.compile("|".join(re.escape(d) + r"[\w]*.{0,14}§\d" for d in down))
+           if down else None)
     alloc = False
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
         if STRICT_CHANGELOG.match(line):
             break                                  # 변경이력은 그때의 사실이다
-        bare = re.sub(r"<!--.*?-->", "", line)
+        # 🔴 정규화가 «둘» 이다 — `POINTER` 는 링크 «모양» 을 보므로 접으면 못 본다.
+        #    2026-09-03 에 하나로 합쳤다가 그 시험이 깨져 갈랐다.
+        bare = re.sub(r"<!--.*?-->", "", line)   # 열쇠만 걷는다 — POINTER 용
+        vis = _visible(line)                     # 링크까지 접는다 — 거리 판정용
         if POINTER.search(bare):
             out.append(Finding("D21", doc.rel, i,
                                "정본 포인터에 절 번호가 붙었다",
@@ -2363,14 +2393,15 @@ def check_chain_existence(doc: Doc) -> list[Finding]:
             continue
         if alloc and not line.startswith("|"):
             alloc = False
-        if not hit.search(bare):
+        if not any(hit.search(c) and OWNS.search(c) for c in _cells(vis)) \
+                and not (alloc and hit.search(vis)):
             continue
         if alloc:
             out.append(Finding("D21", doc.rel, i,
                                "배정표 칸에 하위 절 번호가 있다",
                                "「어디가 갖나」까지만 적는다 — 하위 구조가 바뀌면 낡는다 "
                                "(체계 §4.6)"))
-        elif OWNS.search(bare):
+        elif OWNS.search(vis):
             out.append(Finding("D21", doc.rel, i,
                                "소재 선언에 하위 절 번호가 붙었다",
                                "*\"저기가 갖는다\"* 는 문서 이름까지다 — 절을 못 박으면 "

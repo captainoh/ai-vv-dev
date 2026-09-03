@@ -459,6 +459,7 @@ tag: t489237488650
 | `tag_design_code_sync` | [Tag 설계를 코드에 맞추고 사슬을 잇는다](tag_design_code_sync/walkthrough.md)<!--r488171502475--> | 2026-08-23 |
 | `tag_dictionary_scope` | [Tag 사전이 여럿일 수 있다](tag_dictionary_scope/walkthrough.md)<!--r265828392349--> | 2026-08-18 |
 | `tag_directive_layer` | [기계 지시층 신설](tag_directive_layer/walkthrough.md)<!--r481132755478--> | 2026-08-22 |
+| `tag_directive_scope_rule` | [기계 지시의 적용 범위 규칙안](tag_directive_scope_rule/walkthrough.md)<!--r599834143700--> | 2026-09-03 |
 | `tag_id_index` | [추적 ID 를 사전에 담는다](tag_id_index/walkthrough.md)<!--r899041879730--> | 2026-08-18 |
 | `tag_identifiers` | [절을 «이름» 으로 가리킨다](tag_identifiers/walkthrough.md)<!--r682681900397--> | 2026-08-18 |
 | `tag_link_residue` | [링크 안 Tag 의 «남은 몫»](tag_link_residue/walkthrough.md)<!--r406501425319--> | 2026-08-22 |

@@ -10,7 +10,7 @@ tag: t142998808509
 | 항목 | 내용 |
 |------|------|
 | **구간** | [421~450차](../completed_421_450.md)<!--r504423574835--> |
-| **경위** | [Phase 152](../../Implementation/rule_monitoring/hooks/feature_task/phase_152.md)<!--rt142998808509--> |
+| **경위** | [Phase 152](../../Implementation/rule_monitoring/hooks/feature_task/phase_152.md)<!--r312695558187--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

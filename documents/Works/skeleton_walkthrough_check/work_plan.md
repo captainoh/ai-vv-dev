@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | Project_Task.md §2<!--tag:skip--> · Decisions/ 신설 |
+| **변경 대상** | Project_Task.md §2<!--tag:no_check,fixed--> · Decisions/ 신설 |
 | **진척** | [work_task.md](work_task.md)<!--r652312215950--> · 결과는 [walkthrough](walkthrough.md)<!--r935111442651--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

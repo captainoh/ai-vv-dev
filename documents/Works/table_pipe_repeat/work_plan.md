@@ -12,8 +12,8 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **목적** | `검사 W1` 이 «백틱 안 파이프» 가 원인일 때 그것을 말하게 한다 |
-| **대기열** | [Q-139](../../Project_Task.md)<!--tag:skip--> |
-| **변경 대상** | `check_docs.py` · 04a_checks.md §2<!--tag:skip--> |
+| **대기열** | [Q-139](../../Project_Task.md)<!--tag:no_check,fixed--> |
+| **변경 대상** | `check_docs.py` · 04a_checks.md §2<!--tag:no_check,fixed--> |
 | **차수** | 301차 |
 
 > **이 문서가 쓰는 기호**: 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과** · 🟡 **추정·미검증**

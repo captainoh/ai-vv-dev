@@ -3085,8 +3085,6 @@ LINK_TEXT = re.compile(r"\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\]\(")
 PATHED_REF = re.compile(r"\]\([^)\n]*\)<!--r")   # 경로가 붙은 참조 — 별명이 아니다
 PLAIN_MD_LINK = re.compile(r"\]\(([^)\n]+\.md)\)(?!<!--[tr]\d)")
 TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
-# 옛 이름 — 회수하지 «않는다». 54건이 있고 상당수가 박제라 일괄 치환이 성립하지 않는다.
-DIRECTIVE_ALIAS = {"skip": ("no_check", "fixed")}
 
 
 def strip_code_spans(line: str) -> str:
@@ -3112,7 +3110,7 @@ def directives(line: str) -> set[str]:
     out: set[str] = set()
     for m in TAG_DIRECTIVE.finditer(line):
         for word in m.group(1).split(","):
-            out.update(DIRECTIVE_ALIAS.get(word, (word,)))
+            out.add(word)
     return out
 
 

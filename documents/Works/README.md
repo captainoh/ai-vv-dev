@@ -465,6 +465,7 @@ tag: t489237488650
 | `tag_path_rule` | [Tag 경로 규칙 재편](tag_path_rule/walkthrough.md)<!--r712809825131--> | 2026-08-22 |
 | `tag_regex_path_blind` | [Tag 정규식 경로형 대응](tag_regex_path_blind/walkthrough.md)<!--r819789941618--> | 2026-08-22 |
 | `tag_skip_marking` | [남은 28건에 제외 표시](tag_skip_marking/walkthrough.md)<!--r723841559817--> | 2026-08-22 |
+| `tag_skip_retraction` | [기계 지시의 옛 이름 `tag:skip` 회수](tag_skip_retraction/walkthrough.md)<!--r435711442356--> | 2026-09-03 |
 | `task_item_length_metric` | [`검사 W8` 항목 길이 계측](task_item_length_metric/walkthrough.md)<!--r476011999261--> | 2026-08-15 |
 | `task_staleness_check` | [진행 중 항목의 경과 일수](task_staleness_check/walkthrough.md)<!--r905003033854--> | 2026-08-30 |
 | `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |

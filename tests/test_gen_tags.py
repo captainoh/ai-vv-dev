@@ -346,7 +346,7 @@ def test_skip_mark_leaves_the_line_alone(tmp_path: Path) -> None:
     규칙을 «가르치는» 문서의 본보기에 열쇠가 붙으면 그 예시가 규격과 어긋난다.
     실제로 `v8.91` 을 쓰는 동안 그 일이 났다(2026-08-19).
     """
-    line = "| 다른 문서의 절 | `체계 §3.7.3` |   <!--tag:skip-->"
+    line = "| 다른 문서의 절 | `체계 §3.7.3` |   <!--tag:no_check,fixed-->"
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL})
     (root / "profiles").mkdir()
     (root / "profiles" / "style.md").write_bytes((line + NL).encode("utf-8"))
@@ -359,7 +359,7 @@ def test_skip_mark_leaves_the_line_alone(tmp_path: Path) -> None:
 
 def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
     """제외는 «그 줄» 뿐이다 — 같은 파일의 다른 줄은 그대로 맞춘다."""
-    body = ("예시: `체계 §3.7.3`   <!--tag:skip-->" + NL
+    body = ("예시: `체계 §3.7.3`   <!--tag:no_check,fixed-->" + NL
             + "가리킴: 체계 §3.7.3 을 본다." + NL)
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL})
     (root / "profiles").mkdir()
@@ -368,7 +368,7 @@ def test_skip_mark_is_line_scoped(tmp_path: Path) -> None:
     _run(root, "--sync-refs", "--auto-key")
 
     out = (root / "profiles" / "mixed.md").read_text(encoding="utf-8").split(NL)
-    assert out[0].endswith("<!--tag:skip-->") and "[구성]" not in out[0], out[0]
+    assert out[0].endswith("<!--tag:no_check,fixed-->") and "[구성]" not in out[0], out[0]
     assert "[구성]<!--r478213905566-->" in out[1], out[1]
 
 

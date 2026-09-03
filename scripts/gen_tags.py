@@ -325,8 +325,6 @@ SYNC_DIRS = (DOCS, SKILLS, "profiles", "directives")
 #   규칙을 «가르치는» 문서의 본보기는 가리킴이 아니라 예시다.
 #   🔴 기계가 «뜻» 을 못 가르므로 자동 판별을 만들지 않았다(`DD-DS-06` 기각 대안).
 TAG_DIRECTIVE = re.compile(r"<!--tag:([a-z_]+(?:,[a-z_]+)*)-->")
-# 옛 이름 — 회수하지 «않는다». 박제에 남아 있어 일괄 치환이 성립하지 않는다.
-DIRECTIVE_ALIAS = {"skip": ("no_check", "fixed")}
 
 
 def directives(line: str) -> set[str]:
@@ -338,7 +336,7 @@ def directives(line: str) -> set[str]:
     out: set[str] = set()
     for m in TAG_DIRECTIVE.finditer(line):
         for word in m.group(1).split(","):
-            out.update(DIRECTIVE_ALIAS.get(word, (word,)))
+            out.add(word)
     return out
 
 

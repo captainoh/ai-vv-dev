@@ -28,10 +28,10 @@ def test_two_directives_in_one_token() -> None:
     assert C.directives("글 <!--tag:no_check,fixed-->") == {"no_check", "fixed"}
 
 
-def test_old_name_expands_to_both() -> None:
-    """옛 이름은 «회수하지 않는다» — 두 지시로 풀린다."""
-    assert C.directives("글 <!--tag:skip-->") == {"no_check", "fixed"}
-    assert G.directives("글 <!--tag:skip-->") == {"no_check", "fixed"}
+def test_old_name_is_retracted() -> None:
+    """옛 이름 `skip` 은 회수됐다 — 별명으로 풀리지 않는다(Q-201)."""
+    assert C.directives("글 <!--tag:skip-->") == {"skip"}
+    assert G.directives("글 <!--tag:skip-->") == {"skip"}
 
 
 def test_no_directive_is_empty() -> None:

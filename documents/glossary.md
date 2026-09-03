@@ -1,6 +1,6 @@
 ---
 type: glossary
-updated: 2026-07-29
+updated: 2026-09-03
 status: reviewed
 tag: t181968203246
 ---
@@ -77,6 +77,7 @@ tag: t181968203246
 | **접점(interface)** | 두 부분이 맞물리는 자리. **문자열·경로로 맞물리면 컴파일러가 못 잡는다** | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **되풀이되는 시험** | 배포·변경마다 다시 도는 시험 → `Integration_Test/` | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **관행 추출** | 규칙을 발명하지 않고 **기존 이력에서 실제 쓰이는 방식을 뽑아내는** 접근 | 작업 원칙 [WP-3.11]<!--r251911173712--> |
+| **별명층(alias layer)** | 한 뜻에 **이름을 둘 이상** 허용하는 층. 갈래가 열려 있어 같은 뜻이 두 이름으로 쓰인다 | [422차](Project_Task/completed_421_450/entry_2026-09-03_tag_skip_retraction.md)<!--r809939585985--> |
 
 ---
 

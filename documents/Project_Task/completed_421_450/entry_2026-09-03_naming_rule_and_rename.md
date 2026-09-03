@@ -2,7 +2,7 @@
 type: completed_entry
 updated: 2026-09-03
 status: reviewed
-tag: t280294779804
+tag: t809618533028
 ---
 
 # 426차 — 이름 규칙을 「지도에 있나」 한 축으로 정하고 다섯을 개명했다 (2026-09-03)
@@ -12,6 +12,7 @@ tag: t280294779804
 | **구간** | [421~450차](../completed_421_450.md)<!--r504423574835--> |
 | **경위** | [`naming_rule_and_rename`](../../Works/naming_rule_and_rename/walkthrough.md)<!--r389253167992--> |
 | **판정** | [ADR-DS-0024](../../documentation_system/Decisions/ADR-DS-0024_naming_by_map_lookup.md)<!--r859320587471--> · 체계 `v8.170` |
+| **대기열** | 예정 `Q-198` 을 이 항목으로 닫았다 — **닻을 승계했다** |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---
@@ -33,6 +34,19 @@ tag: t280294779804
 
 **규칙의 독자가 사람이 아니라는 것이 근거다** — 도입 저장소 셋 중
 **규칙서를 가진 곳이 0곳**이다. 닿는 것은 검사의 메시지와 도구의 기본 동작뿐이다.
+
+## `Q-198` 을 어떻게 채웠나
+
+그 항목의 **세는 규칙**은 `documents/Implementation/` 바로 아래 폴더 이름이었다.
+
+| 시점 | 다섯 |
+|---|---|
+| 등록(2026-09-02) | `Deploy`·`Skills` 대문자 · 나머지 셋 snake |
+| **지금** | 🟢 **5/5 snake** — `deploy`·`documentation_system`·`rule_monitoring`·`skills`·`tag_tool` |
+
+**차단이었던 «어느 꼴로 맞출지» 는 사용자 판정으로 풀렸다**(A + C + D 안).
+항목이 경고한 파급 — `SDD/sub/`·`Traceability`·`SDD_Top` 지도·`검사 D13`·`D31` 의 분모 —
+은 모두 같은 차수에서 함께 옮겼다.
 
 ## 곁가지
 

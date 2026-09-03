@@ -252,7 +252,6 @@ tag: t299259570106
 | Q-166 | `890879545197` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-167 | `479893449244` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
-| Q-198 | `809618533028` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-199 | `127612012637` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -877,7 +876,7 @@ tag: t299259570106
 | entry_2026-09-03_handoff_baseline_transfer | `528201162936` |  |  | [entry_2026-09-03_handoff_baseline_transfer.md](Project_Task/completed_421_450/entry_2026-09-03_handoff_baseline_transfer.md) | (파일) | 5 |
 | entry_2026-09-03_handoff_relocation | `937809512294` |  |  | [entry_2026-09-03_handoff_relocation.md](Project_Task/completed_391_420/entry_2026-09-03_handoff_relocation.md) | (파일) | 1 |
 | entry_2026-09-03_hook_rename_parse | `142998808509` |  |  | [entry_2026-09-03_hook_rename_parse.md](Project_Task/completed_421_450/entry_2026-09-03_hook_rename_parse.md) | (파일) | 1 |
-| entry_2026-09-03_naming_rule_and_rename | `280294779804` |  |  | [entry_2026-09-03_naming_rule_and_rename.md](Project_Task/completed_421_450/entry_2026-09-03_naming_rule_and_rename.md) | (파일) | 1 |
+| entry_2026-09-03_naming_rule_and_rename | `809618533028` |  |  | [entry_2026-09-03_naming_rule_and_rename.md](Project_Task/completed_421_450/entry_2026-09-03_naming_rule_and_rename.md) | (파일) | 1 |
 | entry_2026-09-03_surface_effort_switch | `470913628554` |  |  | [entry_2026-09-03_surface_effort_switch.md](Project_Task/completed_421_450/entry_2026-09-03_surface_effort_switch.md) | (파일) | 1 |
 | entry_2026-09-03_surface_model_38 | `583026914772` |  |  | [entry_2026-09-03_surface_model_38.md](Project_Task/completed_421_450/entry_2026-09-03_surface_model_38.md) | (파일) | 2 |
 | entry_2026-09-03_syrs_layer_leak | `730806248384` |  |  | [entry_2026-09-03_syrs_layer_leak.md](Project_Task/completed_421_450/entry_2026-09-03_syrs_layer_leak.md) | (파일) | 3 |

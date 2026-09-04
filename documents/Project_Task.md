@@ -26,7 +26,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 저장소 밖 Tag 참조를 2층으로 푼다 | **A·B단계 끝남** — 규격·설계·구현·시험. 🟡 배포 동기화만 남았다 | [work_task](Works/tag_cross_repo_reference/work_task.md)<!--r820049444451--> |
+| 저장소 밖 Tag 참조를 2층으로 푼다 | **A·B·C 끝남** — 사슬 다섯 층 · 구현 · 시험 여섯 · 배포. 🟡 **D 남았다** — `triangle_game` 3루트 닻 심기(subtree 는 사용자) | [work_task](Works/tag_cross_repo_reference/work_task.md)<!--r820049444451--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

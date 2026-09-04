@@ -684,7 +684,7 @@ source:
 | 작성 **예시** | [`templates.md`](../../documentation_system/templates.md)<!--r822565670541--> |
 | **왜 그 규칙인가**(개별) | [`Decisions/`](../../documentation_system/Decisions/README.md)<!--r806028383998--> **13건** |
 | 도입·마이그레이션 절차 | [`10_adoption.md`](../../documentation_system/10_adoption.md)<!--r151825951950--> |
-| **도구의 «내부 구조»** | [`SDD_tag_tool`](SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`07` |
+| **도구의 «내부 구조»** | [`SDD_tag_tool`](SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`08` |
 
 ---
 

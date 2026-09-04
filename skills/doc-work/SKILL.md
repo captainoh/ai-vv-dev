@@ -225,10 +225,16 @@ python scripts/gen_tags.py --root <루트> --plant-anchors  # 심기 — 없는 
 python scripts/gen_work_task_index.py --root <루트>      # Phase 색인
 python scripts/gen_changelog_index.py  --root <루트>      # 변경로그 색인
 python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
+python scripts/gen_tags.py --root <루트> --fuse-anchors   # 접기 — 한 줄의 닻 여럿을 하나로
 python scripts/gen_tags.py --root <루트> --check          # 🔴 물음 — 지우기 «전» 에 (아래)
 python scripts/gen_tags.py --root <루트> --sync-refs      # 동기화 — 별명·경로
 python scripts/gen_tags.py --root <루트>                  # 사전
 ```
+
+**접기가 전환 «뒤» · 물음 «앞» 이다**(2026-09-04 · 체계 `v8.172`).
+닻이 제자리에 있어야 접을 것이 정해지고, 접은 뒤라야 `--check` 가 남은 어긋남을 잰다.
+**대상이 없으면 아무것도 안 하므로 늘 두어도 해가 없다** — 「합류 뒤에만」으로 두면
+합류가 드물어 그 절차가 잊힌다. 접히지 않고 남은 것은 `검사 D36` 이 짚는다.
 
 **`--check` 가 `--sync-refs` «앞» 이다**(2026-08-26 · `Q-131` · 288차).
 **§2.7 이 이미 그렇게 정했다** — *«`--sync-refs` 는 검사가 아니라 맞추는 것이다»*.

@@ -1953,6 +1953,8 @@ def _code_types() -> dict:
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         "D32": frozenset({"rule_file"}),  # 폴더가 된 문서의 «조각» 이 대상이다
+        # 🔴 «전 계열» 이다 — 닻은 어느 문서에나 산다(체계 §4.3.1)
+        "D36": frozenset(),
         "D33": frozenset({"sdd", "sdd_top"}),  # 선언이 있는 자리에 찍는다
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
@@ -3562,6 +3564,38 @@ def _section_body(lines: list[str], marker: str) -> list[str] | None:
                 break
         body.append(line)
     return body
+
+
+# ── D36 한 줄에 닻이 여럿인데 접히지 않았다 (체계 §4.3.1 「다중 닻」 · ADR-DS-0025) ──
+#   🔴 «검사 D15 와 축이 반대다» — 저쪽은 «한 번호가 두 자리»(겹친 닻)를 세고
+#      이쪽은 «한 자리에 번호 둘» 을 센다. 낱말이 같아 한 검사로 묶으면 판정이 갈린다.
+#   🔴 «규격 밖» 이라 우는 것이 아니다 — 규격 «안» 이되 통과 상태라, 굳었음을 알린다.
+#   🔴 코드 펜스 안은 «예시» 다 — `검사 D14`·`D32` 와 같은 규율이다.
+MULTI_ANCHOR = re.compile(r"\[[^\[\]\n]+\](?:\([^)\n]*\))?<!--t\d{12,}-->")
+
+
+def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
+    """D36 한 줄에 닻이 둘 이상 남아 있다 — 합류가 남긴 통과 상태다."""
+    out: list[Finding] = []
+    for path in sorted(docs_dir.rglob("*.md")):
+        try:
+            d = load(path, root)
+        except Exception:
+            continue
+        if path.name == "Tag.md":
+            continue                      # 사전은 생성물이다
+        for i, line in enumerate(d.lines, 1):
+            if d.in_fence[i - 1]:
+                continue
+            hits = MULTI_ANCHOR.findall(line)
+            if len(hits) < 2:
+                continue
+            out.append(Finding(
+                "D36", d.rel, i,
+                f"한 줄에 닻이 {len(hits)}개 있다 — 접히지 않은 «통과 상태» 다",
+                "`gen_tags.py --fuse-anchors` 로 접는다 — 참조도 함께 옮겨진다 "
+                "(체계 §4.3.1 「다중 닻」)"))
+    return out
 
 
 # ── D32 폴더가 된 문서 안에서 절 번호가 겹쳤다 (체계 §3.15 · v8.161) ─────────
@@ -5494,6 +5528,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_unit_design(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
+    findings += check_multi_anchor(root, docs_dir)
     findings += check_source_refs(root, docs)
     findings += check_lang_coverage(root, docs)
     findings += check_src_coverage(root, docs)
@@ -5509,7 +5544,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -5554,6 +5589,7 @@ CODE_DESC = {
     "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
     "D31": "설계 지도에 없는 Unit 이 있다",
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
+    "D36": "한 줄에 닻이 여럿인데 접히지 않았다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

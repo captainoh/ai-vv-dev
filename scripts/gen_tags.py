@@ -931,6 +931,113 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
     return done, ask
 
 
+# ── 접기 — 한 줄에 여럿인 닻을 하나로 되돌린다 (체계 §4.3.1 「다중 닻」 · ADR-DS-0025) ──
+#    🔴 «통과 상태» 를 없애는 일이다 — 합류가 남긴 것이지 사람이 두려던 것이 아니다.
+
+
+def _git_out(root: Path, *args) -> str:
+    """`git` 을 부르고 성공했을 때만 표준출력을 낸다 — 실패는 빈 문자열이다."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", str(root), *args],
+                           capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return r.stdout if r.returncode == 0 else ""
+
+
+def remote_nums(root: Path, rel: str) -> set:
+    """그 파일의 «들어온 쪽» 닻 번호 — 못 가르면 빈 집합이다.
+
+    🔴 «못 가르는 것이 정상» 이다 — 합류 맥락이 아니면 2단(참조 수)으로 물러선다.
+       충돌 «중» 은 `MERGE_HEAD`, 커밋 «뒤» 는 마지막 합류의 두 번째 부모다.
+    """
+    text = _git_out(root, "show", "MERGE_HEAD:" + rel)
+    if not text:
+        head = _git_out(root, "log", "--merges", "-1", "--format=%H").strip()
+        if head:
+            text = _git_out(root, "show", head + "^2:" + rel)
+    if not text:
+        return set()
+    return {m["num"] for m in TAG.finditer(text) if m["kind"] == "t"}
+
+
+def _fuse_pick(nums: list, remote: set, used: dict) -> str:
+    """남길 닻 하나 — 2단이다 (`SDD_tag_tool` §10.3).
+
+    🔴 판정에 «저장소 상태» 를 안 쓴다 — 쓰면 양쪽 실행이 갈린다.
+       1단은 그 파일의 git 사실이고, 2단은 그 저장소 안에서 되풀이된다.
+    """
+    cand = [n for n in nums if n in remote] or list(nums)
+    return sorted(cand, key=lambda n: (-used.get(n, 0), n))[0]
+
+
+def fuse_anchors(root: Path, refs: list, dry: bool = False) -> tuple:
+    """한 줄의 닻 여럿을 하나로 접고 그 번호의 참조를 옮긴다.
+
+    반환은 (접은 자리, 옮긴 참조 자리). **접을 것이 없으면 아무것도 안 한다.**
+    🔴 «번호만 버리지 않는다» — 참조를 데려가지 않는 접기는 «하나 죽이기» 다.
+    """
+    from collections import Counter
+    used = Counter(r["num"] for r in refs)
+    axes = [d for d in (root / n for n in SYNC_DIRS) if d.is_dir()]
+    moved: dict = {}                      # 접힌 번호 → 남은 번호
+    fused: list = []
+    for top in axes:
+        for f in sorted(top.rglob("*.md")):
+            rel = f.relative_to(root).as_posix()
+            if f.name == INDEX or any(x in "/" + rel for x in SKIP_PARTS):
+                continue
+            lines = read_doc(f).split(NL)
+            mask = fence_mask(lines)
+            hit = False
+            remote: set = set()
+            for i, line in enumerate(lines):
+                if mask[i]:
+                    continue
+                spans = [m for m in TAG.finditer(line) if m["kind"] == "t"]
+                if len(spans) < 2:
+                    continue
+                if not remote:
+                    remote = remote_nums(root, rel)
+                nums = [m["num"] for m in spans]
+                keep = _fuse_pick(nums, remote, used)
+                out, at = [], 0
+                for m in spans:
+                    if m["num"] == keep:
+                        continue
+                    out.append(line[at:m.start()])
+                    at = m.end()
+                    moved[m["num"]] = keep
+                out.append(line[at:])
+                lines[i] = "".join(out)
+                fused.append(rel + ":" + str(i + 1) + " — " +
+                             " · ".join(n for n in nums if n != keep) +
+                             " → " + keep)
+                hit = True
+            if hit and not dry:
+                f.write_bytes(NL.join(lines).encode("utf-8"))
+    if not moved:
+        return [], []
+    # 참조를 데려간다 — 접힌 번호를 가리키던 자리를 남은 번호로
+    carried: list = []
+    for top in axes:
+        for f in sorted(top.rglob("*.md")):
+            rel = f.relative_to(root).as_posix()
+            if f.name == INDEX or any(x in "/" + rel for x in SKIP_PARTS):
+                continue
+            raw = read_doc(f)
+            out = raw
+            for old, new in moved.items():
+                out = out.replace("<!--r" + old + "-->", "<!--r" + new + "-->")
+            if out != raw:
+                carried.append(rel)
+                if not dry:
+                    f.write_bytes(out.encode("utf-8"))
+    return fused, carried
+
+
 def anchor_by_file(base: Path) -> dict:
     """해석된 파일 경로 → 그 파일의 «파일 닻» 번호."""
     out = {}
@@ -981,6 +1088,9 @@ def main() -> int:
                     help="붙일 «후보» 만 낸다 — 쓰지 않는다(파일 · 줄 · 제안 표기)")
     ap.add_argument("--convert-links", action="store_true", dest="convert",
                     help="열쇠 없는 .md 링크에 열쇠를 붙인다(조회)")
+    ap.add_argument("--fuse-anchors", action="store_true", dest="fuse",
+                    help="한 줄에 여럿인 닻을 하나로 접고 참조를 옮긴다"
+                         "(`--check` 와 함께 부르면 쓰지 않고 찍기만 한다)")
     ap.add_argument("--plant-anchors", action="store_true", dest="plant",
                     help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
     ap.add_argument("--mint", type=int, default=0, metavar="N",
@@ -1050,6 +1160,18 @@ def run_root(root: Path, a) -> int:
         for item in ask:
             print(f"[gen_tags] 사람 판단: {item}", file=sys.stderr)
         if done and not a.check:
+            anchors, refs = scan(root)
+
+    # 🔴 «접기» 는 전환 «뒤» · 물음 «앞» 이다 (체계 §4.3.1 「다중 닻」 · ADR-DS-0025).
+    #    닻이 제자리에 있어야 접을 것이 정해지고, 접은 뒤라야 `--check` 가 남은 어긋남을 잰다.
+    #    🔴 «대상이 없으면 아무것도 안 한다» — 그래서 차례에 늘 두어도 해가 없다.
+    if a.fuse:
+        fused, carried = fuse_anchors(root, refs, dry=a.check)
+        for item in fused:
+            print(f"[gen_tags] 접었다: {item}")
+        print(f"[gen_tags] 접기: {len(fused)}자리 · 참조를 옮긴 파일 {len(carried)}개"
+              if fused else "[gen_tags] 접기: 접을 것이 없다")
+        if fused and not a.check:
             anchors, refs = scan(root)
 
     # 추적 ID 는 «수동 별명» 이다 — 선언 모양을 따로 훑지 않는다(ADR-DS-0020).

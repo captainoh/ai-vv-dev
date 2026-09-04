@@ -133,7 +133,7 @@ tag: t299259570106
 | ADR-DS-0022_sdd_sub_by_unit | `113328883545` |  |  | [ADR-DS-0022_sdd_sub_by_unit.md](documentation_system/Decisions/ADR-DS-0022_sdd_sub_by_unit.md) | (파일) | 7 |
 | ADR-DS-0023_handoff_inside_repo | `442051911826` |  |  | [ADR-DS-0023_handoff_inside_repo.md](documentation_system/Decisions/ADR-DS-0023_handoff_inside_repo.md) | (파일) | 11 |
 | ADR-DS-0024_naming_by_map_lookup | `859320587471` |  |  | [ADR-DS-0024_naming_by_map_lookup.md](documentation_system/Decisions/ADR-DS-0024_naming_by_map_lookup.md) | (파일) | 4 |
-| ADR-DS-0025_multi_anchor_transient | `480121563960` |  |  | [ADR-DS-0025_multi_anchor_transient.md](documentation_system/Decisions/ADR-DS-0025_multi_anchor_transient.md) | (파일) | 2 |
+| ADR-DS-0025_multi_anchor_transient | `480121563960` |  |  | [ADR-DS-0025_multi_anchor_transient.md](documentation_system/Decisions/ADR-DS-0025_multi_anchor_transient.md) | (파일) | 3 |
 | CHANGELOG | `553425725805` |  |  | [CHANGELOG.md](SyRS/CHANGELOG.md) | (파일) | 7 |
 | CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 211 |
 | CHANGELOG | `652601066923` |  |  | [CHANGELOG.md](SDD/sub/SDD_deploy/CHANGELOG.md) | (파일) | 1 |
@@ -272,7 +272,7 @@ tag: t299259570106
 | SDD_documentation_system | `808011663892` |  |  | [SDD_documentation_system.md](SDD/sub/SDD_documentation_system.md) | (파일) | 14 |
 | SDD_rule_monitoring | `141733652089` |  |  | [SDD_rule_monitoring.md](SDD/sub/SDD_rule_monitoring.md) | (파일) | 81 |
 | SDD_skills | `455557823047` |  |  | [SDD_skills.md](SDD/sub/SDD_skills.md) | (파일) | 33 |
-| SDD_tag_tool | `400381723350` |  |  | [SDD_tag_tool.md](SDD/sub/SDD_tag_tool.md) | (파일) | 26 |
+| SDD_tag_tool | `400381723350` |  |  | [SDD_tag_tool.md](SDD/sub/SDD_tag_tool.md) | (파일) | 27 |
 | SR-01 | `510676956053` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 23 |
 | SR-02 | `606710443839` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 17 |
 | SR-03 | `252337437180` |  | 수동 | [SyRS.md](SyRS/SyRS.md) | 1. 기능 요구 — 무엇을 해야 하나 | 11 |
@@ -638,7 +638,7 @@ tag: t299259570106
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
-| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 10 |
+| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 11 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
 | documentation_system_analysis | `998281511099` |  |  | [documentation_system_analysis.md](Analysis/documentation_system_analysis.md) | (파일) | 1 |
@@ -891,6 +891,7 @@ tag: t299259570106
 | entry_2026-09-03_tag_directive_scope_impl | `810606046004` |  |  | [entry_2026-09-03_tag_directive_scope_impl.md](Project_Task/completed_421_450/entry_2026-09-03_tag_directive_scope_impl.md) | (파일) | 7 |
 | entry_2026-09-03_tag_directive_scope_rule | `532691017015` |  |  | [entry_2026-09-03_tag_directive_scope_rule.md](Project_Task/completed_421_450/entry_2026-09-03_tag_directive_scope_rule.md) | (파일) | 1 |
 | entry_2026-09-03_tag_skip_retraction | `809939585985` |  |  | [entry_2026-09-03_tag_skip_retraction.md](Project_Task/completed_421_450/entry_2026-09-03_tag_skip_retraction.md) | (파일) | 4 |
+| entry_2026-09-04_multi_anchor_rule | `644026757290` |  |  | [entry_2026-09-04_multi_anchor_rule.md](Project_Task/completed_421_450/entry_2026-09-04_multi_anchor_rule.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 7 |
@@ -1340,8 +1341,8 @@ tag: t299259570106
 | surface_s1_precision_census | `291205657676` |  |  | [surface_s1_precision_census.md](Analysis/surface_s1_precision_census.md) | (파일) | 10 |
 | surface_sweep_denominator | `884107911408` |  |  | [surface_sweep_denominator.md](Analysis/surface_sweep_denominator.md) | (파일) | 2 |
 | system_internals | `471284716543` |  |  | [system_internals.md](Guide/system_internals.md) | (파일) | 16 |
-| tag_anchor_merge | `778221123997` |  |  | [tag_anchor_merge.md](Analysis/tag_anchor_merge.md) | (파일) | 9 |
-| tag_anchor_merge_appendix | `656461586961` |  |  | [tag_anchor_merge_appendix.md](Analysis/tag_anchor_merge_appendix.md) | (파일) | 3 |
+| tag_anchor_merge | `778221123997` |  |  | [tag_anchor_merge.md](Analysis/tag_anchor_merge.md) | (파일) | 10 |
+| tag_anchor_merge_appendix | `656461586961` |  |  | [tag_anchor_merge_appendix.md](Analysis/tag_anchor_merge_appendix.md) | (파일) | 4 |
 | tag_notation_probe | `120082191430` |  |  | [tag_notation_probe.md](Analysis/tag_notation_probe.md) | (파일) | 6 |
 | task_item_length_metric | `539127527268` |  |  | [task_item_length_metric.md](Analysis/task_item_length_metric.md) | (파일) | 5 |
 | templates | `822565670541` |  |  | [templates.md](documentation_system/templates.md) | (파일) | 30 |
@@ -1409,7 +1410,7 @@ tag: t299259570106
 | walkthrough | `296950231815` |  |  | [walkthrough.md](Works/ocd_scope_and_mapping/walkthrough.md) | (파일) | 5 |
 | walkthrough | `296968019780` |  |  | [walkthrough.md](Works/test_feature_axis/walkthrough.md) | (파일) | 7 |
 | walkthrough | `302558217588` |  |  | [walkthrough.md](Works/time_wording_scope/walkthrough.md) | (파일) | 6 |
-| walkthrough | `308167603464` |  |  | [walkthrough.md](Works/multi_anchor_rule/walkthrough.md) | (파일) | 2 |
+| walkthrough | `308167603464` |  |  | [walkthrough.md](Works/multi_anchor_rule/walkthrough.md) | (파일) | 3 |
 | walkthrough | `310884667675` |  |  | [walkthrough.md](Works/chain_docs_no_queue_pointers/walkthrough.md) | (파일) | 8 |
 | walkthrough | `318702495743` |  |  | [walkthrough.md](Works/source_excludes_progress/walkthrough.md) | (파일) | 7 |
 | walkthrough | `319937351744` |  |  | [walkthrough.md](Works/alias_uniqueness_retraction/walkthrough.md) | (파일) | 6 |
@@ -2072,7 +2073,7 @@ tag: t299259570106
 | work_task | `768547238858` |  |  | [work_task.md](Works/append_region_exemption/work_task.md) | (파일) | 1 |
 | work_task | `769169086280` |  |  | [work_task.md](Works/queue_tag_anchor/work_task.md) | (파일) | 2 |
 | work_task | `770039544831` |  |  | [work_task.md](Works/test_runner_of_record/work_task.md) | (파일) | 1 |
-| work_task | `778038566700` |  |  | [work_task.md](Works/multi_anchor_rule/work_task.md) | (파일) | 2 |
+| work_task | `778038566700` |  |  | [work_task.md](Works/multi_anchor_rule/work_task.md) | (파일) | 1 |
 | work_task | `778173101600` |  |  | [work_task.md](Works/skill_ref_hidden_key/work_task.md) | (파일) | 2 |
 | work_task | `781172073847` |  |  | [work_task.md](Works/ocd_answer_readability/work_task.md) | (파일) | 1 |
 | work_task | `783306817818` |  |  | [work_task.md](Works/markdownlint_table_style/work_task.md) | (파일) | 2 |
@@ -2189,7 +2190,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](documentation_system/03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 924 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 925 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](documentation_system/00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](documentation_system/01_scope.md) | 1.1 🟢 적용 범위 | 139 |

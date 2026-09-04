@@ -144,6 +144,8 @@ VALID_TYPE = {
     "template",
     # Tag 사전 — 절 이름의 «생성물» 사전 (체계 §4.3.1 · v8.82).
     "tag_index",
+    # 밖 이름 «캐시» — 다른 저장소의 번호. 🔴 git 미추적이다 (체계 §4.3.1 · v8.174).
+    "tag_external",
     # `Works/README.md` — issue 이름순 색인의 «생성물» (체계 §3.8.9 · v8.148).
     "works_index",
     # 층을 가로지르는 사슬 집계 — «생성물» (체계 §4.2.0 · v8.152).
@@ -247,9 +249,12 @@ FOLDER_TYPES = {
 #   끄는 것: 가독성 지표(W5·W6·W7) · 모호 폭 문자(W2)
 #   🔴 «끄지 않는» 것: `검사 D15` 의 자리 판정(v8.128) — 고칠 자리가 «생성기 안» 에 있다.
 #      한 상수로 전부 끄면 방향이 다른 판정까지 함께 덮인다(2026-08-24 실사고).
-GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "works_index", "traceability"}
+GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "tag_external",
+                         "works_index", "traceability"}
 
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
+              # 밖 이름 캐시 — 사전과 같은 자리다 (체계 §4.3.1 · v8.174)
+              "tag_external",
               # 사슬 집계 — 층을 가로지르므로 루트 «바로 아래» 다 (v8.152).
               "traceability",
               # 문서 루트에 실재하는 것 — `glossary.md`·`metrics.md` (체계 §3.12 · §4.5)
@@ -280,6 +285,7 @@ FILENAME_TYPES = {
     #    반년을 살았다(2026-08-17 감사). `L1` 은 체계 폴더를 몰라 조용했다.
     "templates.md": {"template"},
     "Tag.md": {"tag_index"},
+    "Tag_external.md": {"tag_external"},
     "Traceability.md": {"traceability"},
     # 🔴 `SDD_Top.md` 는 이름이 고정이라 잠글 수 있다(v8.73) — 형태(사슬형/지도형)는
     #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
@@ -318,7 +324,8 @@ FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
 #      소문자인데 둘 다 옳다. 앞은 V-model 약어고 뒤는 지도가 «제품이 아니다» 로 적는다.
 #   지도가 이름을 정한 것은 이 목록이 받고, 나머지는 아래 기본 꼴이 받는다.
 NAME_VOCAB_FILES = frozenset({
-    "README.md", "CHANGELOG.md", "Tag.md", "Traceability.md", "Project_Task.md",
+    "README.md", "CHANGELOG.md", "Tag.md", "Tag_external.md",
+    "Traceability.md", "Project_Task.md",
     "metrics.md", "glossary.md", "module_task.md", "SDD_Top.md",
 })
 # 부속 구역 — 문서가 아니라 «나누기 위한» 하위 폴더 (체계 §4.7.4).
@@ -1955,6 +1962,7 @@ def _code_types() -> dict:
         "D32": frozenset({"rule_file"}),  # 폴더가 된 문서의 «조각» 이 대상이다
         # 🔴 «전 계열» 이다 — 닻은 어느 문서에나 산다(체계 §4.3.1)
         "D36": frozenset(),
+        "D37": frozenset(),
         "D33": frozenset({"sdd", "sdd_top"}),  # 선언이 있는 자리에 찍는다
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
@@ -3236,6 +3244,35 @@ def mask_spans(line: str, spans: list[tuple[int, int]]) -> str:
     return "".join(out)
 
 
+
+# ── 저장소 «밖» 참조를 푸는 두 층 (체계 §4.3.1 · ADR-DS-0026 · `검사 D37`) ──
+#   🔴 `gen_tags` 를 부르지 «않는다» — 저쪽이 이 파일을 부르므로 순환이 된다.
+#      읽는 일은 표 한 줄 파싱이라 여기서 다시 해도 두 벌이 되지 않는다.
+_DICT_NUM = re.compile(r"^\|\s*[^|]+?\s*\|\s*`(\d{12,})`\s*\|")
+
+
+def _external_index(root: Path) -> set:
+    """밖에서 풀리는 번호 — 1층 규격 사전 + 2층 캐시.
+
+    🔴 1층은 «도구 자기 자리» 에서 얻는다 — 설정을 두지 않는다([SR-84]).
+       그 저장소가 없으면 이 파일 자체가 없으므로 «없을 때» 를 다루지 않는다.
+    """
+    nums: set = set()
+    spec = Path(__file__).resolve().parent.parent / "documents" / "Tag.md"
+    for src in (spec, root / "documents" / "Tag_external.md"):
+        if not src.is_file():
+            continue
+        try:
+            text = src.read_bytes().decode("utf-8")
+        except OSError:
+            continue
+        for line in text.replace(chr(13) + chr(10), chr(10)).split(chr(10)):
+            m = _DICT_NUM.match(line)
+            if m:
+                nums.add(m.group(1))
+    return nums
+
+
 def check_tags(root: Path, docs_dir: Path,
                deploy_root: Path | None = None,
                axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
@@ -3429,10 +3466,18 @@ def check_tags(root: Path, docs_dir: Path,
     #    🔴 «닻이 0 인가» 가 아니라 «거둘 자리가 있었나» 로 잰다. 앞엣것으로 재면
     #       닻을 아직 안 심은 저장소에서 오타 난 참조까지 함께 조용해진다.
     if [d for d in (home, *extra_anchor_dirs) if d.is_dir()]:
+        # 🔴 «밖» 을 두 층으로 먼저 푼다 (체계 §4.3.1 「저장소 «밖» 참조」 · ADR-DS-0026).
+        #    1층 규격 저장소는 도구와 함께 오므로 «없을 수 없다».
+        #    2층 캐시는 있을 수도 없을 수도 있다 — 없으면 조용히 빈 dict 다.
+        #    풀리면 «살아 있는 참조» 이므로 아무 지적도 내지 않는다.
+        outside = _external_index(root)
         for num, rel, i in refs:
-            if num not in anchors:
-                out.append(Finding("D15", rel, i, f"참조 `r{num}` 의 닻이 없다",
-                                   "가리킬 원문이 없으면 그 이름은 아무 데도 닿지 않는다"))
+            if num in anchors or num in outside:
+                continue
+            out.append(Finding("D37", rel, i,
+                               f"참조 `r{num}` 을 어느 층에서도 못 풀었다",
+                               "이 루트에도 규격 사전에도 캐시에도 없다 — "
+                               "밖의 것이면 `gen_tags.py --root . --external` 로 캐시를 만든다"))
     elif refs:
         out.append(Finding("D15", docs_dir.name, 1,
                            f"닻을 «거둘 자리» 가 없어 해소를 판정하지 않았다 — 참조 {len(refs)}건",
@@ -5544,7 +5589,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -5590,6 +5635,7 @@ CODE_DESC = {
     "D31": "설계 지도에 없는 Unit 이 있다",
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
     "D36": "한 줄에 닻이 여럿인데 접히지 않았다",
+    "D37": "저장소 «밖» 참조를 어느 층에서도 못 풀었다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

@@ -315,6 +315,170 @@ def find_dicts(base: Path) -> list[Path]:
     return found
 
 
+
+# ── 저장소 «밖» 참조 — 2층 해소 (SDD_tag_tool §11 · DD-TT-09) ────────────
+#   1층 규격 저장소는 «직접 조회» 한다 — 도구가 그 안에 살아 없을 수 없다.
+#   2층 그 밖 저장소는 «캐시» 로 받는다 — 작업공간 구성이 자리마다 다르다.
+#   🔴 캐시에 담을지는 «항목» 으로 가른다 — 사전이 «어디서 왔나» 를 묻지 않는다.
+#      파일로 가르면 한 항목이 사전 전체의 판정을 뒤집어 자기 항목까지 실린다.
+EXT_INDEX = "Tag_external.md"
+
+# 사전 한 행 — 별명 · 번호 · (문서명 · auto) · 파일 링크 · 절
+DICT_FULL = re.compile(
+    r"^\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|"
+    r"[^|]*\|[^|]*\|\s*\[[^\]]*\]\((?P<path>[^)\s]+)\)\s*\|\s*(?P<sec>[^|]*?)\s*\|")
+
+
+def spec_dict() -> Path:
+    """규격 저장소의 사전 — 도구 «자기 자리» 에서 얻는다 (`SDD_tag_tool` §11.3 A).
+
+    🔴 설정을 두지 않는다 — 이 도구가 규격 저장소 «안» 에 살고 `scripts/` 는
+       배포되지 않으므로, 그 저장소가 없으면 이 도구 자체가 없다(`SR-84`).
+    """
+    return Path(__file__).resolve().parent.parent / DOCS / INDEX
+
+
+def dict_rows(path: Path) -> list[dict]:
+    """사전 한 벌을 읽어 행 목록으로 낸다. 「경로」는 «그 사전 자리» 기준이다."""
+    out: list[dict] = []
+    if not path.is_file():
+        return out
+    for line in read_doc(path).split(NL):
+        m = DICT_FULL.match(line)
+        if m:
+            out.append({"alias": m["alias"].strip(), "num": m["num"],
+                        "path": m["path"].strip(), "section": m["sec"].strip()})
+    return out
+
+
+def workspace_dicts(root: Path) -> list[Path]:
+    """작업공간에서 사전을 «발견» 한다 — 목록을 선언하지 않는다(체계 §4.3.1).
+
+    작업공간은 «내 루트의 부모» 다. 그 아래 project 폴더마다 `documents/` 를 훑는다.
+    """
+    ws = root.resolve().parent
+    if not ws.is_dir():
+        return []
+    seen: dict = {}
+    for p in ws.glob("*/" + DOCS + "/**/" + INDEX):
+        seen[p.resolve()] = None
+    return sorted(seen)
+
+
+def external_entries(root: Path) -> list[dict]:
+    """캐시에 담을 항목 — «이 루트 밖» 을 가리키는 것만 (`SDD_tag_tool` §11.6).
+
+    🔴 경계는 «이 루트» 다 — `documents` 가 아니다. 사전이 하위 폴더에 있거나
+       닻이 `documents/` 밖에 살면 경로가 `..` 로 나가는데 그것은 자기 저장소 «안» 이다
+       (2026-09-04 실측 — 그 경계로 잡으면 오탐 1,901건).
+    """
+    mine = root.resolve()
+    ws = mine.parent
+    out: list[dict] = []
+    seen: set = set()
+    for d in workspace_dicts(root):
+        try:
+            origin = d.relative_to(ws).parts[0]
+        except ValueError:
+            continue
+        for r in dict_rows(d):
+            try:
+                target = (d.parent / r["path"]).resolve()
+            except (OSError, ValueError):
+                continue
+            try:
+                target.relative_to(mine)
+                continue                      # 내 루트 «안» — 여기서 이미 풀린다
+            except ValueError:
+                pass
+            if r["num"] in seen:
+                continue
+            seen.add(r["num"])
+            try:
+                shown = target.relative_to(ws / origin).as_posix()
+            except ValueError:
+                shown = target.name
+            out.append({"alias": r["alias"], "num": r["num"], "origin": origin,
+                        "file": shown, "section": r["section"] or "—"})
+    return sorted(out, key=lambda x: (x["origin"], x["alias"], x["num"]))
+
+
+EXT_HEADER = """---
+type: tag_external
+updated: {date}
+status: reviewed
+---
+
+# Tag — 밖 이름 캐시
+
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [문서 지도](README.md) |
+| **성격** | **생성물** — `gen_tags.py --external` 이 만든다. 손으로 고치지 않는다 |
+
+> **다른 저장소의 번호를 담는다.** 이 루트 «밖» 을 가리키는 항목만 실린다.
+> **git 이 관리하지 않는다** — 이 파일이 «없는 자리» 가 있어야 루트가 혼자 서는지 잴 수 있다.
+> **번호에 접두를 붙이지 않는다** — 붙이면 「접두 `t` + 번호 → 원문 한 곳」이 두 곳을 준다.
+
+---
+"""
+
+
+def build_external(root: Path, date: str) -> tuple[Path, int, bool]:
+    """캐시를 «통째로» 다시 만든다. 반환은 (파일, 항목 수, 바뀌었나)."""
+    items = external_entries(root)
+    rows = ["| 별명 | 번호 | 출처 | 파일 | 절 |", "|---|---|---|---|---|"]
+    for a in items:
+        sec = a["section"]
+        if len(sec) > 34:
+            sec = sec[:33] + chr(8230)
+        rows.append(f"| {a['alias']} | `{a['num']}` | {a['origin']} | "
+                    f"{a['file']} | {sec} |")
+    body = NL.join(rows) if items else "**담을 밖 번호가 없다.**"
+    text = EXT_HEADER.format(date=date) + NL + body + NL
+    out = root / DOCS / EXT_INDEX
+    old = read_doc(out) if out.is_file() else ""
+    changed = old != text
+    if changed:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(text.encode("utf-8"))
+    return out, len(items), changed
+
+
+def read_external(root: Path) -> dict:
+    """캐시를 읽어 번호 → (별명, 출처, 파일, 절) 로 낸다. 없으면 빈 dict."""
+    p = root / DOCS / EXT_INDEX
+    idx: dict = {}
+    if not p.is_file():
+        return idx
+    row = re.compile(r"^\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|"
+                     r"\s*(?P<origin>[^|]*?)\s*\|\s*(?P<file>[^|]*?)\s*\|\s*(?P<sec>[^|]*?)\s*\|")
+    for line in read_doc(p).split(NL):
+        m = row.match(line)
+        if m:
+            idx[m["num"]] = {"alias": m["alias"].strip(), "origin": m["origin"].strip(),
+                             "file": m["file"].strip(), "section": m["sec"].strip()}
+    return idx
+
+
+def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
+    """번호 하나를 넷의 차례로 푼다 (`SDD_tag_tool` §11.5).
+
+    반환은 (어디서 풀었나, 값). 못 풀면 ("미해소", {}).
+    """
+    for a in anchors:
+        if a["num"] == num:
+            return "이 루트", {"alias": a["alias"], "origin": root.name,
+                             "file": a["file"], "section": a["section"]}
+    for r in dict_rows(spec_dict()):
+        if r["num"] == num:
+            return "규격 저장소", {"alias": r["alias"], "origin": spec_dict().parents[1].name,
+                                "file": r["path"], "section": r["section"]}
+    hit = read_external(root).get(num)
+    if hit:
+        return "캐시", hit
+    return "미해소", {}
+
 SKILLS = "skills"
 # 동기화 대상 — 판정은 «배포되는가» 다(체계 §4.3.1 · `DD-DS-06`).
 #   배포된 자리에는 사전이 없다. 그래서 표기가 «자기를 설명해야» 한다 —
@@ -335,7 +499,8 @@ DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
 #    그 자리의 열쇠는 **생성기가 낸다**(체계 §4.3.1 · v8.128) — 이 도구의 몫이 아니다.
 # 🔴 아래 `_is_generated()` 와 «같은 목록» 이어야 한다 — 갈리면 `--sync-refs` 와
 #    `--convert-links` 가 서로 다른 것을 생성물로 본다. 옛 값 `index` 는 회수됐다.
-GENERATED = ("changelog_index", "tag_index", "works_index", "traceability")
+GENERATED = ("changelog_index", "tag_index", "tag_external",
+             "works_index", "traceability")
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
 
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
@@ -1095,6 +1260,10 @@ def main() -> int:
                     help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
     ap.add_argument("--mint", type=int, default=0, metavar="N",
                     help="«절 닻» 에 쓸 새 번호 N 개를 뽑는다 — 쓰지 않고 찍기만 한다")
+    ap.add_argument("--external", action="store_true", dest="external",
+                    help="밖 이름 캐시(`Tag_external.md`)를 통째로 다시 만든다")
+    ap.add_argument("--resolve", default="", metavar="r<번호>",
+                    help="번호 하나를 넷의 차례로 풀어 찍는다 — 아무것도 고치지 않는다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
     root = Path(a.root).resolve()
@@ -1142,6 +1311,30 @@ def run_root(root: Path, a) -> int:
                 out.append(num)
         for num in out:
             print(f"t{num}")
+        return 0
+    # 🔴 «조회» 는 아무것도 고치지 않는다 (`SDD_tag_tool` §11.9).
+    #    AI 가 문서를 읽지 않고 밖 번호를 처리하게 하는 것이 이 모드의 목적이다.
+    if a.resolve:
+        num = a.resolve.lstrip("tr")
+        where, v = resolve_one(root, num, anchors)
+        if where == "미해소":
+            print(f"[gen_tags] {num} — 미해소 (이 루트·규격 사전·캐시 어디에도 없다)")
+            return 1
+        print(f"[gen_tags] {num} — {where}")
+        print(f"  별명 {v['alias']} · 출처 {v['origin']}")
+        print(f"  파일 {v['file']} · 절 {v['section']}")
+        return 0
+    # 🔴 «캐시» 는 그 파일 «하나» 만 쓴다 — 내 루트의 문서를 고치지 않는다.
+    if a.external:
+        prev = root / DOCS / EXT_INDEX
+        keep = re.search(r"^updated: (\S+)", read_doc(prev), re.M) if prev.is_file() else None
+        date = a.date or (keep.group(1) if keep else "2026-09-04")
+        out, n, changed = build_external(root, date)
+        rel = out.relative_to(root).as_posix()
+        print(f"[gen_tags] 밖 캐시 {'갱신' if changed else '이미 최신'}: {rel} ({n}건)")
+        if n == 0:
+            print("  담을 밖 번호가 없다 — 작업공간에 다른 project 가 없거나 "
+                  "그 사전이 이 루트 안만 가리킨다")
         return 0
     # 🔴 «심기» 는 훑기 «뒤», 나머지 일 «앞» 이다 (체계 §4.3.1 · ADR-DS-0021).
     #    이미 쓰인 번호를 알아야 겹치지 않고, 심은 뒤에는 사전이 그것을 담아야 한다.

@@ -16,7 +16,9 @@ import check_docs as C  # noqa: E402
 import gen_tags as G  # noqa: E402
 
 FM = "---\ntype: reference\nupdated: 2026-08-22\nstatus: draft\n---\n\n# 문서\n\n"
-BAD = "[[체계 §3.15]<!--r684398677296-->](x.md) 는 규격 밖이다"
+# 🔴 번호는 «어디에도 없는» 것이어야 한다 — 실재하면 1층이 풀어
+#    고아 지적이 안 나고 대조군이 반쪽이 된다(v8.174).
+BAD = "[[체계 §3.15]<!--r999000999000-->](x.md) 는 규격 밖이다"
 
 
 # ── 파싱 ─────────────────────────────────────────────────────────────
@@ -141,7 +143,7 @@ def test_without_directive_it_still_fires(tmp_path: Path) -> None:
     out = _codes(tmp_path, BAD + "\n")
     assert len(out) >= 2
     assert any("표시 글자" in f.message for f in out)
-    assert any("닻이 없다" in f.message for f in out)
+    assert any("못 풀었다" in f.message for f in out)
 
 
 def test_fixed_alone_does_not_silence_checks(tmp_path: Path) -> None:

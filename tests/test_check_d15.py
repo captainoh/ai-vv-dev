@@ -52,7 +52,7 @@ def test_duplicate_anchor_is_caught(tmp_path: Path) -> None:
 
 def test_reference_without_anchor_is_caught(tmp_path: Path) -> None:
     out = _codes(tmp_path, "참조만 [없음]<!--r111222333444-->\n")
-    assert len(out) == 1 and "닻이 없다" in out[0].message
+    assert len(out) == 1 and "못 풀었다" in out[0].message
 
 
 def test_fenced_example_is_quiet(tmp_path: Path) -> None:
@@ -86,7 +86,7 @@ def test_reference_finds_its_anchor_across_axes(tmp_path: Path) -> None:
     sk.mkdir(parents=True, exist_ok=True)
     (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §1[구성]<!--r478213905566-->)\n").encode("utf-8"))
     out = C.check_tags(tmp_path, tmp_path / "skills")
-    assert [f for f in out if "닻이 없다" in f.message] == []
+    assert [f for f in out if "못 풀었다" in f.message] == []
 
 
 def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
@@ -98,7 +98,7 @@ def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
     sk.mkdir(parents=True, exist_ok=True)
     (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §1[구성]<!--r999999999999-->)\n").encode("utf-8"))
     out = C.check_tags(tmp_path, tmp_path / "skills")
-    assert [f for f in out if "닻이 없다" in f.message] != []
+    assert [f for f in out if "못 풀었다" in f.message] != []
 
 
 def test_anchor_in_profiles_is_seen(tmp_path: Path) -> None:
@@ -130,7 +130,7 @@ def test_reference_without_any_anchor_still_reported(tmp_path: Path) -> None:
 
     found = C.check_tags(tmp_path, docs)
 
-    assert any("닻이 없다" in f.message for f in found), [f.message for f in found]
+    assert any("못 풀었다" in f.message for f in found), [f.message for f in found]
 
 
 

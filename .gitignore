@@ -34,3 +34,7 @@ __pycache__/
 # 표면 검사기 — 장치별 설정과 증분 상태 (SDD §3.11)
 .surface_check.json
 documents/.surface_state.json
+
+# 밖 이름 캐시 — 만든 기계에만 산다 (체계 §4.3.1 · ADR-DS-0026)
+#   커밋하면 「캐시가 없는 자리」가 사라져 단독 성립을 잴 수 없다.
+Tag_external.md

@@ -26,7 +26,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 저장소 밖 Tag 참조를 2층으로 푼다 | **A·B·C 끝남** — 사슬 다섯 층 · 구현 · 시험 여섯 · 배포. 🟡 **D 남았다** — `triangle_game` 3루트 닻 심기(subtree 는 사용자) | [work_task](Works/tag_cross_repo_reference/work_task.md)<!--r820049444451--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -72,7 +71,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **421~450차** | 2026-09-03 ~ | 11 | [completed_421_450](Project_Task/completed_421_450.md)<!--r504423574835--> |
+| **421~450차** | 2026-09-03 ~ | 12 | [completed_421_450](Project_Task/completed_421_450.md)<!--r504423574835--> |
 | **391~420차** | 2026-09-01 ~ 09-03 | 30 — 찼다 | [completed_391_420](Project_Task/completed_391_420.md)<!--r479231018917--> |
 | **361~390차** | 2026-08-30 ~ | 30 — 찼다 | [completed_361_390](Project_Task/completed_361_390.md)<!--r871804201129--> |
 | **331~360차** | 2026-08-28 ~ | 30 — 찼다 | [completed_331_360](Project_Task/completed_331_360.md)<!--r142963007434--> |

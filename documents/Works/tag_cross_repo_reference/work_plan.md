@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-04
-status: draft
+status: closed
 tag: t955849238197
 relates:
   - documents/Analysis/tag_cross_repo_reference.md
@@ -15,8 +15,12 @@ relates:
 | **변경 대상** | `OCD.md` · `SyRS.md` · `SDD_tag_tool.md` · `04b_reference.md` §4.3.1<!--r813540782699--> · `04_format.md` · `04a_checks.md` |
 | **진척** | [work_task.md](work_task.md)<!--r820049444451--> · 결과는 [walkthrough](walkthrough.md)<!--r999322966761--> |
 | **근거** | [분석](../../Analysis/tag_cross_repo_reference.md)<!--r920694659742--> — 판정·기각 갈래 · 원문은 그 부록 |
-| **대기열** | 없다 — **사용자 지시로 열었다**. `Q-204`(별명 드리프트)와는 축이 다르다 |
+| **대기열** | 없다 — **사용자 지시로 열었다** |
 | **작성자** | Claude (Opus 5, 1M context) |
+
+> **별명 드리프트와는 축이 다르다** — 그쪽(`Project_Task` 예정 204)은 규격이 절을 옮겼을 때
+> **별명이 낡는** 문제이고, 이 작업은 **닻이 다른 저장소에 있는** 문제다.
+> 이 작업이 끝나도 그 항목은 남는다.
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음** · ⬜ **아직**

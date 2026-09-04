@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-04
-status: draft
+status: closed
 tag: t820049444451
 ---
 
@@ -40,11 +40,18 @@ tag: t820049444451
 | B5 | `.gitignore` · `GENERATED` · `type`·이름 잠금 | 🟢 |
 | B6 | 시험 **여섯** | 🟢 |
 | C1 | `doc-verify`·`doc-work` 에 `검사 D37` 행 · 배포 동기화 | 🟢 |
-| D1 | `triangle_game` 3루트 닻 심기 — subtree 는 사용자 | ⬜ |
+| D1 | `triangle_game` 3루트 닻 심기 · `backend` 왕복 | 🟢 |
 
 ---
 
 ## 변경이력
+
+- **2026-09-04 (27차)** — **D1 끝남**(사용자가 이 세션에 한해 git 실행을 허락했다).
+  `triangle_game` 3루트에 닻을 심고 사전 셋을 세웠다 —
+  🟢 **밖 참조 지적이 17 → 0** 이다. `검사 D37` 로 «옮겨 간» 것이 아니라
+  **1층(규격 사전)이 풀어서 조용해졌다** — 이 설계가 노린 결과다.
+  `backend` 왕복도 끝나 `supabase2` 가 자기 사전을 갖는다(닻 88 · 오류 0).
+  **walkthrough 를 쓰고 이 작업을 닫는다.**
 
 - **2026-09-04 (26차)** — **남은 셋을 다 밟았다**(사용자 승인).
   (1) 변경 계약 `gen-tags-to-design` 의 **옛 경로**를 고쳤다 —

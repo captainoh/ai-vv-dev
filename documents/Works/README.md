@@ -349,6 +349,7 @@ tag: t489237488650
 | `measured_requirement_declared` | [재는 요구를 «부르게» 했다](measured_requirement_declared/walkthrough.md)<!--r855942440399--> | 2026-08-25 |
 | `memory_rename` | [`memory` → `directives` 개명 이행 — 계획과 결과](memory_rename/walkthrough.md)<!--r150137953638--> | 2026-08-02 |
 | `mint_in_procedure` | [새 «절 닻» 을 뽑는 길을 절차에 적는다](mint_in_procedure/walkthrough.md)<!--r443198703741--> | 2026-08-26 |
+| `module_chain_gaps` | [품은 module 사슬의 두 결손 — 경위](module_chain_gaps/walkthrough.md)<!--r447517062898--> | 2026-09-05 |
 | `module_field_spec` | [`modules:` frontmatter 규격 등재](module_field_spec/walkthrough.md)<!--r621662618731--> | 2026-09-02 |
 | `module_task_dual_ownership` | [module 이 «자기» `Project_Task` 를 가질 때의 운영 규칙](module_task_dual_ownership/walkthrough.md)<!--r169439783479--> | 2026-09-02 |
 | `multi_anchor_rule` | [다중 닻과 접기](multi_anchor_rule/walkthrough.md)<!--r308167603464--> | 2026-09-04 |

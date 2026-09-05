@@ -4,7 +4,8 @@ updated: 2026-09-02
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
-              DD-RM-19, DD-RM-20, DD-RM-21]
+              DD-RM-19, DD-RM-20, DD-RM-21,
+              DD-DS-16]
 source:
   - documents/SDD/sub/SDD_rule_monitoring/02_overview.md
   - documents/SDD/sub/SDD_rule_monitoring/05_thresholds.md
@@ -632,6 +633,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-05 (2차)** — **`implements` 에 `DD-DS-16` 을 더했다**([Phase 194](feature_task/phase_194.md)<!--r569324972220-->).
+  그 설계는 **규격·생성기·대조 세 자리**로 이루어지는데 규격 몫만 선언되어 있었다 —
+  생성기(`gen_module_task.py`)와 대조(`check_all` 9단계)는 여기가 만들었다.
+  **한 설계 항목을 Feature 둘이 나눠 받는 형태다.**
 
 - **2026-09-05** — **`검사 D15` 에 열째 갈래를 넣었다** — 강조가 별명과 열쇠 사이에 끼면
   화면은 별명형인데 **기계가 못 본다**([Phase 193](feature_task/phase_193.md)<!--r928117400365-->).

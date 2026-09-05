@@ -103,7 +103,7 @@
     "skills/doc-migrate/SKILL.md": "1f0340fa98c230257b066f12a56c36d9d90134dd45c7b301d802058680701439",
     "skills/doc-seed/SKILL.md": "a00292f1bce974d7782fd55e76e4b3447486f873aa82dbbb818c3f72edd0997f",
     "skills/doc-ocd/SKILL.md": "7434261d6f4ef395be23ef32929f3ab8f57098681a132f9602a30c64135cbfba",
-    "skills/doc-syrs/SKILL.md": "f06ac984cf150dc7acfc302dbba48be1e040dfef6486837d9554369003f0f230",
+    "skills/doc-syrs/SKILL.md": "600b515c9d0d1b19c973a10f3b5c8b5c772a369875afe8a7ee9306508fffa755",
     "skills/doc-sdd/SKILL.md": "6661ff601a197de8da948f66501413152b5aba7c998d45188a6e94e4442c5c06"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
@@ -143,7 +143,7 @@
     "documents/SDD/sub/SDD_skills.md": "addc1fc9b83016a40e011db0d47110feb2ecfe97fa98c4e6e6ae26b66333a46b",
     "documents/SDD/sub/SDD_documentation_system.md": "2a052ff18eeb9510aaed9aab050c1417d2dfc49587cac6b0095034901c9debe0",
     "documents/SDD/sub/SDD_tag_tool.md": "565a8a0a0b8e320017941f34bb4dd03ce1915ac2bd26de8b7820fe739e3e8468",
-    "documents/SyRS/SyRS.md": "4b142b039a6d1ab59be2e6a890f274b14d67544c583fe6331780086226f709cd"
+    "documents/SyRS/SyRS.md": "6978ac2ccf06693ff01e9f2929b889b92e6afd8411ee4c346ec872ff9a8759d0"
   },
   "documents/SDD/sub/SDD_documentation_system.md": {
     "documents/documentation_system/README.md": "1af4208cbf361bf63e6472f1eb35dc92a437cd7ee7a0aee4c94eb6fb5eb446fc",
@@ -200,7 +200,7 @@
     "scripts/check_docs.py": "c2ba1686d3a8b1ee587f50df64543ee810d10f65771413bf83398ca26e36cbf9"
   },
   "documents/SDD/sub/SDD_skills.md": {
-    "skills/": "7e36bed3bd7b4bfcb3019912a01edaa698bcb5b63087db40c6f7b2ab0d5bda02",
+    "skills/": "b3355a0b898ef1fe845797b4d696363a737cbbca0bfaf7a46c413864ec684513",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "29f058f705e2f20d60bdce21e5d92e0ccd2b3b1e593f3204e7b24895f8e2e3b9",
     "documents/Analysis/skill_layer_survey.md": "3e8e1dc64fc812188239b3088c0bde5656aa655d5f21de5aec9f89b11c9ed4ae"

@@ -402,6 +402,7 @@ tag: t489237488650
 | `running_section_scope` | [`Project_Task` §1 진행 중의 범위](running_section_scope/walkthrough.md)<!--r172848867245--> | 2026-08-16 |
 | `s1_candidate_verdict` | [`S1` 첫 후보 판정](s1_candidate_verdict/walkthrough.md)<!--r446967784745--> | 2026-09-02 |
 | `s1_removal` | [`S1` 폐기](s1_removal/walkthrough.md)<!--r957446619946--> | 2026-09-02 |
+| `scenario_flow_and_sibling_alias` | [「흐름」 라벨과 형제 루트 별명 — 경위](scenario_flow_and_sibling_alias/walkthrough.md)<!--r663322146803--> | 2026-09-05 |
 | `scoring_positive_item` | [아홉 중 여덟을 걸렀다](scoring_positive_item/walkthrough.md)<!--r667456877834--> | 2026-08-28 |
 | `scoring_sheet_rebase` | [채점표를 «시험» 으로 옮겼다](scoring_sheet_rebase/walkthrough.md)<!--r267757369284--> | 2026-08-28 |
 | `sdd_alternatives_placement` | [SDD 본문의 「버린 대안」을 옮길까](sdd_alternatives_placement/walkthrough.md)<!--r250938428894--> | 2026-08-26 |

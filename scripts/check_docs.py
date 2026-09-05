@@ -2964,11 +2964,13 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
 #      그 몫은 표면 검사 `O1` 이 갖는다 (체계 §3.2.1).
 #   🔴 세는 단위는 «항목» 이다 — 라벨 하나가 이끄는 덩어리이고 «길이를 묻지 않는다»
 #      (체계 v8.175). 그래서 여러 줄에 걸친 전제도 하나로 센다.
-SCEN_MUST = ("**행위자**", "**Trigger**", "**전제**", "**어긋날 때**")
+# 🔴 «흐름» 도 라벨이다 (2026-09-05 · 체계 `v8.178`) — 종전에는 번호 목록으로만
+#    짐작해, 여섯 중 하나만 «이름이 없는» 항목이었다.
+SCEN_MUST = ("**행위자**", "**Trigger**", "**전제**", "**흐름**", "**어긋날 때**")
 SCEN_SKIP = ("**case**", "**예시항목**")
-#   항목이 시작되는 자리 — 위 여섯 라벨과 번호 매긴 흐름
+#   항목이 시작되는 자리 — 위 일곱 라벨과 번호 매긴 흐름
 SCEN_LABEL = re.compile(
-    r"^(?:\*\*(?:행위자|Trigger|전제|어긋날\s*때|case|예시항목)\*\*|\d+\.\s)")
+    r"^(?:\*\*(?:행위자|Trigger|전제|흐름|어긋날\s*때|case|예시항목)\*\*|\d+\.\s)")
 
 
 def _scen_skip_mask(body: list[str]) -> list[bool]:
@@ -3017,7 +3019,7 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
         if miss:
             out.append(Finding("D26", doc.rel, a + 1,
                                f"{name} 절에 {' · '.join(miss)} 가 없다",
-                               "필수 넷이다 — 「어긋날 때」가 요구를 낳고 「Trigger」는 "
+                               "필수 다섯이다 — 「어긋날 때」가 요구를 낳고 「Trigger」는 "
                                "흐름 1번의 «앞» 이다 (체계 §3.2.1)"))
     return out
 

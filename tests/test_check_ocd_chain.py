@@ -39,6 +39,8 @@ status: draft
 **행위자**: 사람 · 도구
 **Trigger**: 사람에게 무엇이 필요해진다
 
+**흐름**:
+
 1. 사람이 무엇을 한다
 
 **전제**: 무엇이 서 있다.
@@ -155,6 +157,25 @@ def test_Trigger가_없으면_잡는다(tmp_path: Path) -> None:
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
     assert "Trigger" in fs[0].message
+
+
+def test_흐름_라벨이_없으면_잡는다(tmp_path: Path) -> None:
+    """체계 v8.178 — 여섯 중 하나만 «이름이 없는» 항목이던 자리를 메웠다."""
+    bad = OCD.replace("**흐름**:\n\n", "")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "흐름" in fs[0].message
+
+
+def test_흐름_라벨은_다음_라벨에서_끝난다(tmp_path: Path) -> None:
+    """🔴 대조군 — 흐름은 `SCEN_SKIP` 이 «아니라» 그 안의 표는 그대로 걸려야 한다."""
+    bad = OCD.replace("1. 사람이 무엇을 한다",
+                      "1. 사람이 무엇을 한다\n\n| 갈래 | 어디로 |\n|---|---|\n| a | b |")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "표 3행" in fs[0].message
 
 
 def test_case_라벨을_단_표는_건너뛴다(tmp_path: Path) -> None:

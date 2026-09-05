@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-05
-status: draft
+status: closed
 tag: t207000702618
 ---
 
@@ -88,7 +88,7 @@ tag: t207000702618
 | **D** | `SR-87` 신설 | 여기 — **관문 2** |
 | **E** | `SDD_tag_tool` §11.12 확장 · §11.8 · `implements` | 여기 — **관문 3** |
 | **F** | `ADR-DS-0027` · [체계 §4.3.1]<!--r813540782699--> 교체 · `v8.178` 변경로그 | 여기 — **관문 4** |
-| **G** | 코드 — sibling_alias_index() · `run_root(siblings=…)` | [Phase 34](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
+| **G** | 코드 — `sibling_alias_index()` · `run_root(siblings=…)` | [Phase 34](../../Implementation/tag_tool/gen_tags/feature_task/phase_34.md)<!--r724702229824--> |
 | **H** | 시험 6건 | 〃 |
 | **I** | 마감 — `walkthrough` · 완료 등재 · `check_all` 14단 | 여기 |
 

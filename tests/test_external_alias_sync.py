@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """밖 참조의 «별명» 을 기계가 갱신하는가 (체계 §4.3.1 · `Q-204` · `DD-TT-09`).
 
-조회는 세 층이지만(`resolve_one`) **갱신은 2층에서 멈춘다.**
+조회는 세 층을 다 보지만(`resolve_one`) **갱신은 «원본을 열어 볼 수 있는» 것만 쓴다**
+(`ADR-DS-0027`) — 이 루트([SR-87]) · 형제 루트([SR-88]) · 규격 저장소([SR-89]).
+**캐시는 사본뿐이라 재료가 아니다**([SR-90]).
 
 🔴 «대조군» 이 이 묶음의 핵심이다 — 캐시(3층)에만 있는 번호는 **안 바뀌어야** 한다.
    캐시는 git 미추적이라 낡을 수 있고, 낡은 값으로 고치면
@@ -182,6 +184,115 @@ class ExternalAliasSync(unittest.TestCase):
                 idx = gen_tags.external_alias_index(
                     mine, [{"num": "444444444444", "alias": "내 이름"}])
             self.assertNotIn("444444444444", idx)
+
+
+# ── 형제 루트 ([SR-88] · `OC-0022` · `SDD_tag_tool` §11.12) ────────────
+HEAD = ("---" + chr(10) + "type: reference" + chr(10) + "updated: 2026-09-05"
+        + chr(10) + "status: draft" + chr(10) + "---" + chr(10) + chr(10))
+
+
+def _top(ws: Path, mod_body: str, top_body: str, top_fm: str = "") -> tuple:
+    """Top 저장소와 그 안 module 폴더. **실물 문서로 세운다** — 사전은 도구가 만든다.
+
+    🔴 사전을 손으로 써 두면 `run_root(top)` 이 «닻 0» 으로 다시 써서 지운다.
+       그 자리가 첫 회차에 실제로 물렸다.
+    """
+    top = ws / "top"; mod = top / "hosting"
+    (top / "documents").mkdir(parents=True, exist_ok=True)
+    (mod / "documents").mkdir(parents=True, exist_ok=True)
+    (top / "documents" / "Tag.md").write_bytes(DICT_HEAD.encode("utf-8"))
+    (mod / "documents" / "Tag.md").write_bytes(DICT_HEAD.encode("utf-8"))
+    (top / "documents" / "x.md").write_bytes(
+        (("---" + chr(10) + "type: reference" + chr(10) + "updated: 2026-09-05"
+          + chr(10) + "status: draft" + chr(10) + top_fm + "---" + chr(10) + chr(10)
+          + "# 상위 문서" + chr(10) + chr(10)) + top_body + chr(10)).encode("utf-8"))
+    (mod / "documents" / "guide.md").write_bytes(
+        (HEAD + "# module 안내" + chr(10) + chr(10) + mod_body + chr(10)).encode("utf-8"))
+    return top, mod
+
+
+def _guide(mod: Path) -> str:
+    return (mod / "documents" / "guide.md").read_text(encoding="utf-8")
+
+
+class SiblingRootAlias(unittest.TestCase):
+
+    def _run(self, top: Path, spec: Path):
+        """Top 을 루트로 돌린다 — `main()` 과 같이 루트 목록을 넘긴다."""
+        import check_docs as C
+        roots = C.doc_roots_or_self(top, "documents")
+        with mock.patch.object(gen_tags, "spec_dict", lambda: spec):
+            for r in roots:
+                gen_tags.run_root(r, _args(sync_refs=True), roots)
+        return roots
+
+    def test_형제_루트의_절_이름이_바뀌면_따라_바뀐다(self):
+        """[SR-88] 의 본체 — Top 안에서 고치면 module 문서가 맞춰진다."""
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            spec = _spec(ws, [])
+            top, mod = _top(ws, "[Top §4.1]<!--r555000000001--> 를 따른다.",
+                            "## 4.2 새 이름 [Top §4.2]<!--t555000000001-->")
+            roots = self._run(top, spec)
+            self.assertEqual(len(roots), 2, [q.name for q in roots])
+            self.assertIn("[Top §4.2]<!--r555000000001-->", _guide(mod))
+
+    def test_module_만_루트로_돌리면_안_바뀐다(self):
+        """🔴 대조군 — 갱신 범위가 «그 실행의 루트 목록» 이라는 증거다."""
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            spec = _spec(ws, [])
+            top, mod = _top(ws, "[Top §4.1]<!--r555000000001--> 를 따른다.",
+                            "## 4.2 새 이름 [Top §4.2]<!--t555000000001-->")
+            with mock.patch.object(gen_tags, "spec_dict", lambda: spec):
+                gen_tags.run_root(mod, _args(sync_refs=True), [mod])
+            self.assertIn("[Top §4.1]<!--r555000000001-->", _guide(mod))
+
+    def test_형제의_파일_닻은_안_바뀐다(self):
+        """파일 닻은 별명을 갖지 않는다 — `alias_index` 와 같은 근거."""
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            spec = _spec(ws, [])
+            top, mod = _top(ws, "[경위](../x.md)<!--r555000000003--> 를 본다.",
+                            "본문뿐이다.", top_fm="tag: t555000000003" + chr(10))
+            self._run(top, spec)
+            self.assertIn("[경위]", _guide(mod))
+
+    def test_형제에서_겹친_번호는_안_건드린다(self):
+        """어느 쪽인지 못 가른다 — `ambiguous_nums` 와 같은 판정."""
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            spec = _spec(ws, [])
+            top, mod = _top(ws, "[옛 이름]<!--r555000000004--> 를 따른다.",
+                            "## 1.1 가 [이름 가]<!--t555000000004-->" + chr(10) * 2
+                            + "## 1.2 나 [이름 나]<!--t555000000004-->")
+            self._run(top, spec)
+            self.assertIn("[옛 이름]<!--r555000000004-->", _guide(mod))
+
+    def test_형제가_없으면_조용하다(self):
+        """루트가 하나뿐인 저장소 — 알리지 않고 `exit 0` 이다."""
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            spec = _spec(ws, [])
+            mine = _mine(ws, "본문은 [옛 이름]<!--r555000000005--> 를 가리킨다.")
+            with mock.patch.object(gen_tags, "spec_dict", lambda: spec):
+                rc = gen_tags.run_root(mine, _args(sync_refs=True), [mine])
+            self.assertEqual(rc, 0)
+            self.assertIn("[옛 이름]<!--r555000000005-->", _note(mine))
+
+    def test_이_루트가_형제를_이긴다(self):
+        """가까운 것이 뒤에 와서 덮는다 ([SR-87])."""
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            spec = _spec(ws, [])
+            top, mod = _top(ws, "x", "## 4.2 형제 이름 [형제 이름]<!--t555000000006-->")
+            self._run(top, spec)
+            with mock.patch.object(gen_tags, "spec_dict", lambda: spec):
+                free = gen_tags.sibling_alias_index(mod, [top, mod], [])
+                mine = gen_tags.sibling_alias_index(
+                    mod, [top, mod], [{"num": "555000000006", "alias": "내 이름"}])
+            self.assertIn("555000000006", free)      # 형제에서 온다
+            self.assertNotIn("555000000006", mine)   # 🔴 내 닻이 있으면 안 온다
 
 
 if __name__ == "__main__":

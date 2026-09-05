@@ -28,7 +28,7 @@
     "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
     "scripts/check_doc_staleness.py": "6946b9737ad401a5b5905212901ca187c7a500a97680e4308d03d5d9c6cfda48",
     "scripts/check_answer.py": "675d222f65d9c65384c2f7b11969cb89d82ea5b862623cae607dccdf36838a41",
-    "scripts/gen_tags.py": "3eb496812329cea6db8cd8d20ae5ed15ff5f92ed534157db58bebe33240433b5",
+    "scripts/gen_tags.py": "02a82580b1395e827a22766a599c51a336b1697b717701571f5fbbe3205ac598",
     "scripts/gen_changelog_index.py": "d74b3174d3dadade2300f80f7e7c2c2060205e847d3d95020a744b559d3a06ff",
     "scripts/gen_work_task_index.py": "98dfd6c7654ba31c6836689d3bebf8233613bf2bee3886579a0605b7bc7236a3",
     "scripts/gen_module_task.py": "4d1df0d3c75209a1b303ecefbcf977ca0716474d8cc85382a8ee6ddf64b959af",
@@ -117,11 +117,11 @@
     "skills/wiki-consult/SKILL.md": "d9eaa54fba56604d5a354f5b7203a63a3d13941b43bd54f52ea1c2c86bd79ae5"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
-    "documents/SDD/sub/SDD_tag_tool.md": "4c01d3178163ad42fbc82995b8eda872f50ce6e7d2ee6e94da73f0d37760955e",
-    "scripts/gen_tags.py": "3eb496812329cea6db8cd8d20ae5ed15ff5f92ed534157db58bebe33240433b5"
+    "documents/SDD/sub/SDD_tag_tool.md": "565a8a0a0b8e320017941f34bb4dd03ce1915ac2bd26de8b7820fe739e3e8468",
+    "scripts/gen_tags.py": "02a82580b1395e827a22766a599c51a336b1697b717701571f5fbbe3205ac598"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "8d27269a73cb4d730d332d9bb679cf99fd513ba05bf4d6a840b5ad31fe5faeda"
+    "tests/": "07c7ad27a7db48f65e9a48821659a5381d6cf49f3113ee800be8ff9fa41b30a7"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
@@ -142,8 +142,8 @@
     "documents/SDD/sub/SDD_rule_monitoring.md": "8f85ea353347fd9d301e9aac7f811361ec5fe42bbcb11a9bf4462d74e30a8b6a",
     "documents/SDD/sub/SDD_skills.md": "addc1fc9b83016a40e011db0d47110feb2ecfe97fa98c4e6e6ae26b66333a46b",
     "documents/SDD/sub/SDD_documentation_system.md": "2a052ff18eeb9510aaed9aab050c1417d2dfc49587cac6b0095034901c9debe0",
-    "documents/SDD/sub/SDD_tag_tool.md": "4c01d3178163ad42fbc82995b8eda872f50ce6e7d2ee6e94da73f0d37760955e",
-    "documents/SyRS/SyRS.md": "f632682c3aef09ee8dc83c7ab19512b1c3b580d49727dad2788c0248621fbeec"
+    "documents/SDD/sub/SDD_tag_tool.md": "565a8a0a0b8e320017941f34bb4dd03ce1915ac2bd26de8b7820fe739e3e8468",
+    "documents/SyRS/SyRS.md": "4b142b039a6d1ab59be2e6a890f274b14d67544c583fe6331780086226f709cd"
   },
   "documents/SDD/sub/SDD_documentation_system.md": {
     "documents/documentation_system/README.md": "1af4208cbf361bf63e6472f1eb35dc92a437cd7ee7a0aee4c94eb6fb5eb446fc",
@@ -154,7 +154,7 @@
   },
   "documents/SDD/sub/SDD_rule_monitoring/02_overview.md": {
     "scripts/check_docs.py": "710e2b9e11b7f61ab5f3606e8338ed6cfe9498240bfe1065ac7eaeedd3bd60b2",
-    "scripts/gen_tags.py": "3eb496812329cea6db8cd8d20ae5ed15ff5f92ed534157db58bebe33240433b5",
+    "scripts/gen_tags.py": "02a82580b1395e827a22766a599c51a336b1697b717701571f5fbbe3205ac598",
     "scripts/check_answer.py": "675d222f65d9c65384c2f7b11969cb89d82ea5b862623cae607dccdf36838a41"
   },
   "documents/SDD/sub/SDD_rule_monitoring/03a_hook_doc.md": {
@@ -188,7 +188,7 @@
     "scripts/relink_docs.py": "c693615784eba583697ae7c2dcf7ebe19bb70defba4e4364243de20ed2a99295"
   },
   "documents/SDD/sub/SDD_rule_monitoring/07_tests.md": {
-    "tests/": "8d27269a73cb4d730d332d9bb679cf99fd513ba05bf4d6a840b5ad31fe5faeda"
+    "tests/": "07c7ad27a7db48f65e9a48821659a5381d6cf49f3113ee800be8ff9fa41b30a7"
   },
   "documents/SDD/sub/SDD_rule_monitoring/08_chain.md": {
     "scripts/check_docs.py": "710e2b9e11b7f61ab5f3606e8338ed6cfe9498240bfe1065ac7eaeedd3bd60b2"
@@ -206,7 +206,7 @@
     "documents/Analysis/skill_layer_survey.md": "3e8e1dc64fc812188239b3088c0bde5656aa655d5f21de5aec9f89b11c9ed4ae"
   },
   "documents/SDD/sub/SDD_tag_tool.md": {
-    "scripts/gen_tags.py": "3eb496812329cea6db8cd8d20ae5ed15ff5f92ed534157db58bebe33240433b5",
+    "scripts/gen_tags.py": "02a82580b1395e827a22766a599c51a336b1697b717701571f5fbbe3205ac598",
     "documents/SDD/sub/SDD_documentation_system.md": "2a052ff18eeb9510aaed9aab050c1417d2dfc49587cac6b0095034901c9debe0"
   },
   "documents/SyRS/SyRS.md": {

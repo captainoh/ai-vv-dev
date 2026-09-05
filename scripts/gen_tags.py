@@ -584,6 +584,42 @@ def alias_index(anchors: list[dict]) -> dict:
             if not a.get("is_file") and a["num"] not in bad}
 
 
+def _alias_from_dicts(paths: list[Path], mine: set) -> dict:
+    """사전 여럿에서 번호 → 별명을 거둔다. 갱신 «재료» 를 만드는 공통 자리.
+
+    🔴 빼는 것이 셋이다 (`SDD_tag_tool` §11.12) —
+       이 루트에 이미 있는 번호(1층이 이긴다) · **파일 닻**(별명을 갖지 않는다) ·
+       **겹친 번호**(어느 쪽인지 못 가른다 — `alias_index` 의 `ambiguous_nums` 와 같은 판정).
+    """
+    seen: dict = {}
+    out: dict = {}
+    for path in paths:
+        for r in dict_rows(path):
+            if r["num"] in mine or r["section"] == FILE_SEC:
+                continue
+            seen[r["num"]] = seen.get(r["num"], 0) + 1
+            out[r["num"]] = r["alias"]
+    return {n: a for n, a in out.items() if seen[n] == 1}
+
+
+def sibling_alias_index(root: Path, siblings: list[Path],
+                        anchors: list[dict]) -> dict:
+    """«형제 루트» 의 사전에서 번호 → 별명 ([SR-88] · `SDD_tag_tool` §11.12).
+
+    형제 루트란 **같은 작업 트리** 안의 다른 문서 루트다 — 흡수한 module 과
+    그것을 품은 저장소가 서로 그렇다. 같은 트리라 **원본이 없을 수 없어** 재료가 된다.
+
+    🔴 «루트 목록» 을 받는다 — 여기서 새로 찾지 «않는다». 찾으면 「어느 루트를 보나」가
+       두 곳에서 정해져 갈라진다. 목록은 `main()` 의 `_doc_roots` 하나가 정한다.
+    🔴 그래서 **갱신 범위가 그 실행의 루트 목록이다** — `--root <module>` 로 부르면
+       형제가 없어 아무것도 안 바뀐다. 그것이 맞다([OC-0022]).
+    """
+    mine = {a["num"] for a in anchors}
+    here = root.resolve()
+    paths = [q / DOCS / INDEX for q in siblings if q.resolve() != here]
+    return _alias_from_dicts([q for q in paths if q.is_file()], mine)
+
+
 def external_alias_index(root: Path, anchors: list[dict]) -> dict:
     """밖 번호 → 별명. **규격 저장소(2층)까지만** 담는다 (`SDD_tag_tool` §11.7).
 
@@ -603,16 +639,7 @@ def external_alias_index(root: Path, anchors: list[dict]) -> dict:
         return {}                       # 내가 규격 저장소다
     except ValueError:
         pass
-    mine = {a["num"] for a in anchors}
-    seen: dict = {}
-    out: dict = {}
-    for r in dict_rows(spec):
-        if r["num"] in mine or r["section"] == FILE_SEC:
-            continue
-        seen[r["num"]] = seen.get(r["num"], 0) + 1
-        out[r["num"]] = r["alias"]
-    # 겹친 번호는 «건드리지 않는다» — `alias_index` 의 `ambiguous_nums` 와 같은 판정이다.
-    return {n: a for n, a in out.items() if seen[n] == 1}
+    return _alias_from_dicts([spec], {a["num"] for a in anchors})
 
 
 def _realias(line: str, by_alias: dict, skip: list) -> list:
@@ -1312,11 +1339,13 @@ def main() -> int:
     for r in roots:
         if len(roots) > 1 and not a.mint:
             print(f'[gen_tags] ── {r.relative_to(root).as_posix() or "."}')
-        rc |= run_root(r, a)
+        # 🔴 루트 목록을 «그대로» 넘긴다 ([SR-88]) — 형제 루트를 갱신 재료로 쓰되
+        #    「어느 루트를 보나」는 여기 한 곳에서만 정해진다.
+        rc |= run_root(r, a, roots)
     return rc
 
 
-def run_root(root: Path, a) -> int:
+def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     """루트 «하나» 의 일 — 훑고 맞추고 사전을 쓴다.
 
     🔴 «루트마다 독립적으로» 돈다 ([SR-53] · 2026-08-26).
@@ -1429,19 +1458,20 @@ def run_root(root: Path, a) -> int:
             print(f"[gen_tags] 알림: 닻이 겹친 번호 {len(_dup)}개는 «건드리지 않았다» — "
                   "자리는 검사 D15 가 짚는다", file=sys.stderr)
         cands: list = []
-        # 🔴 «밖» 별명도 갱신 재료로 받는다 (Q-204 · 2026-09-05).
-        #    종전에는 밖 번호를 조용히 건너뛰어, 규격 저장소의 절 번호가 옮겨지면
-        #    채택처가 «옛 별명» 을 그대로 들고 아무도 그것을 알리지 않았다.
-        #    🔴 이 루트가 이긴다 — 층 순서(`resolve_one`)가 곧 우선순위다.
-        _ext = external_alias_index(root, anchors)
-        if _ext:
-            print(f"[gen_tags] 알림: 밖 별명 {len(_ext)}개를 규격 저장소 사전에서 받았다 "
-                  "(캐시는 «갱신» 에 쓰지 않는다)", file=sys.stderr)
+        # 🔴 갱신 재료는 «원본을 열어 볼 수 있나» 로 가른다 (`ADR-DS-0027`).
+        #    층 번호가 축이 아니다 — 그것은 조회의 «차례» 이지 «권한» 이 아니다.
+        #    캐시는 사본뿐이라 재료가 «아니다»([SR-90]) — 원본을 못 본 채 이름을 바꾼다.
+        #    🔴 가까운 것이 뒤에 와서 덮는다 — 이 루트가 이긴다([SR-87]).
+        _spec = external_alias_index(root, anchors)
+        _sib = sibling_alias_index(root, siblings or [], anchors)
+        if _spec or _sib:
+            print(f"[gen_tags] 알림: 갱신 재료 — 규격 저장소 {len(_spec)}개 · "
+                  f"형제 루트 {len(_sib)}개 (캐시는 쓰지 않는다)", file=sys.stderr)
         moved, dead = sync_refs(root, by_sec, by_num,
                                 dry=a.check or a.suggest,
                                 by_file=by_file,
                                 by_attach=by_attach,
-                                by_alias={**_ext, **alias_index(anchors)},
+                                by_alias={**_spec, **_sib, **alias_index(anchors)},
                                 infer=a.auto_key, cands=cands)
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).

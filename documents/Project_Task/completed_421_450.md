@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-03
+updated: 2026-09-05
 status: reviewed
 tag: t504423574835
 ---
@@ -37,3 +37,4 @@ tag: t504423574835
 | 439 | 2026-09-05 | [강조가 낀 별명형을 `검사 D15` 가 짚게 했다](completed_421_450/entry_2026-09-05_wrapped_alias_form.md)<!--r247017325056--> | — |
 | 440 | 2026-09-05 | [`SyRS` 요구 행의 «그때의 사실» 을 재고 판정을 세웠다](completed_421_450/entry_2026-09-05_syrs_observation_move.md)<!--r654669095836--> | — |
 | 441 | 2026-09-05 | [표면 검사 요약을 지적보다 «먼저» 찍게 했다](completed_421_450/entry_2026-09-05_surface_summary_first.md)<!--r630969958438--> | — |
+| 442 | 2026-09-05 | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 올렸다](completed_421_450/entry_2026-09-05_third_party_readability.md)<!--r534843943855--> | — |

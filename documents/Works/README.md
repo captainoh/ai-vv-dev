@@ -483,6 +483,7 @@ tag: t489237488650
 | `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |
 | `test_feature_axis` | [죽어 있던 검사를 찾았다](test_feature_axis/walkthrough.md)<!--r296968019780--> | 2026-08-28 |
 | `test_runner_of_record` | [정본 실행기를 실물에 맞췄다](test_runner_of_record/walkthrough.md)<!--r593827407642--> | 2026-08-25 |
+| `third_party_readability` | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 — 경위](third_party_readability/walkthrough.md)<!--r279014996370--> | 2026-09-05 |
 | `time_wording_scope` | [시점 낱말을 어디까지 고치나](time_wording_scope/walkthrough.md)<!--r302558217588--> | 2026-09-02 |
 | `toolchain_portability` | [다른 장치·새 작업공간에서 도구와 skill 을 그대로 쓴다](toolchain_portability/walkthrough.md)<!--r801604968102--> | 2026-08-29 |
 | `toolform_chain_top` | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](toolform_chain_top/walkthrough.md)<!--r751456658772--> | 2026-08-23 |

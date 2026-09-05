@@ -51,7 +51,7 @@ docs_vault/0.Project_Documents/ai_agent_skills
 `phase_100.md` 를 **두 세션이 각각** 지웠고 원인이 하나다 —
 Phase 번호를 `ls … | tail` 로 골라 **글자순**으로 최대를 오판했다(`phase_99 > phase_183`).
 
-**2026-09-01 에 그 교훈이 이미 적혔다**([Phase 184](../Implementation/rule_monitoring/doc_checker/feature_task/phase_184.md) §6) —
+**2026-09-01 에 그 교훈이 이미 적혔다**([Phase 184](../Implementation/rule_monitoring/doc_checker/feature_task/phase_184.md)<!--r132092577132--> §6) —
 *"번호를 셀 때 `sort -n` 을 쓴다."* 🔴 **규칙이 있었는데 그 순간에 떠오르지 않았다.**
 
 **두 번 다 `검사 D15` 가 잡았다** — 그것이 이 체계가 실제로 작동한 증거다.

@@ -26,6 +26,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 시나리오 «항목» 규격을 skill·검사기·실물로 잇는다 (`v8.175` 파급) | 착수 | [work_task](Works/ocd_scenario_item_rollout/work_task.md)<!--r183777187910--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

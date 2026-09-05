@@ -206,3 +206,18 @@ def test_backtick_example_is_quiet(tmp_path: Path) -> None:
             "종전 표기는 `[[구성]<!--r478213905566-->](b.md)` 였다\n"
             "그리고 `[체계 §4.6](b.md)` 도 더 쓰지 않는다\n")
     assert _codes(tmp_path, body) == []
+
+def test_강조가_별명과_열쇠_사이에_끼면_잡는다(tmp_path: Path) -> None:
+    """`Q-209` 실측 — 화면엔 별명형인데 `TAG` 가 안 맞아 «기계가 못 본다»."""
+    body = ("## 절 [구성]<!--t478213905566-->" + chr(10) * 2
+            + "| **[구성]**<!--r478213905566--> | 무엇 |" + chr(10))
+    fs = _codes(tmp_path, body)
+    assert [f.code for f in fs] == ["D15"]
+    assert "기계가 못 본다" in fs[0].message
+
+
+def test_강조가_열쇠_밖이면_조용하다(tmp_path: Path) -> None:
+    """🔴 대조군 — 고치는 법이 그것이다. 볼드는 열쇠 «밖» 으로 옮긴다."""
+    body = ("## 절 [구성]<!--t478213905566-->" + chr(10) * 2
+            + "| **[구성]<!--r478213905566-->** | 무엇 |" + chr(10))
+    assert _codes(tmp_path, body) == []

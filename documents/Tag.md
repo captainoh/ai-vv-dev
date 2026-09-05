@@ -267,6 +267,8 @@ tag: t299259570106
 | Q-199 | `127612012637` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-208 | `534843943855` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-209 | `484083881034` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-210 | `630969958438` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-211 | `654669095836` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -355,7 +357,7 @@ tag: t299259570106
 | SR-72 | `126777639369` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 25 |
 | SR-73 | `198006157012` |  |  | [SyRS.md](SyRS/SyRS.md) | 2. 품질 요구 — 어떻게 해야 하나 | 19 |
 | SR-74 | `671060399648` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 18 |
-| SR-75 | `586499091243` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 37 |
+| SR-75 | `586499091243` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 39 |
 | SR-76 | `571424791715` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 21 |
 | SR-77 | `782320190186` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 37 |
 | SR-78 | `562298125501` |  |  | [SyRS.md](SyRS/SyRS.md) | 1.2 문서 작성규칙 | 14 |
@@ -663,7 +665,7 @@ tag: t299259570106
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
-| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 19 |
+| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 20 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -926,6 +928,7 @@ tag: t299259570106
 | entry_2026-09-05_scenario_flow_and_sibling_alias | `123304935944` |  |  | [entry_2026-09-05_scenario_flow_and_sibling_alias.md](Project_Task/completed_421_450/entry_2026-09-05_scenario_flow_and_sibling_alias.md) | (파일) | 1 |
 | entry_2026-09-05_scenario_item_spec | `220872748485` |  |  | [entry_2026-09-05_scenario_item_spec.md](Project_Task/completed_421_450/entry_2026-09-05_scenario_item_spec.md) | (파일) | 1 |
 | entry_2026-09-05_subtree_anchor_conflict | `616280418832` |  |  | [entry_2026-09-05_subtree_anchor_conflict.md](Project_Task/completed_421_450/entry_2026-09-05_subtree_anchor_conflict.md) | (파일) | 1 |
+| entry_2026-09-05_wrapped_alias_form | `247017325056` |  |  | [entry_2026-09-05_wrapped_alias_form.md](Project_Task/completed_421_450/entry_2026-09-05_wrapped_alias_form.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 7 |
@@ -941,7 +944,7 @@ tag: t299259570106
 | feature_plan | `768323328709` |  |  | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 10 |
 | feature_plan | `914266666500` |  |  | [feature_plan.md](Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 2 |
-| feature_plan | `923254708673` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 20 |
+| feature_plan | `923254708673` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 21 |
 | feature_plan_coverage | `200769091492` |  |  | [feature_plan_coverage.md](Analysis/feature_plan_coverage.md) | (파일) | 6 |
 | feature_plan_coverage_survey | `219261787412` |  |  | [feature_plan_coverage_survey.md](Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | [feature_task.md](Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
@@ -1228,6 +1231,7 @@ tag: t299259570106
 | phase_190 | `324421767317` |  |  | [phase_190.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_190.md) | (파일) | 3 |
 | phase_191 | `250102019709` |  |  | [phase_191.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_191.md) | (파일) | 2 |
 | phase_192 | `592918690708` |  |  | [phase_192.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_192.md) | (파일) | 4 |
+| phase_193 | `928117400365` |  |  | [phase_193.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_193.md) | (파일) | 3 |
 | phase_19_candidate_ruler | `461806466879` |  |  | [phase_19_candidate_ruler.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_19_candidate_ruler.md) | (파일) | 3 |
 | phase_20 | `154988983288` |  |  | [phase_20.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_20.md) | (파일) | 1 |
 | phase_20 | `980470566635` |  |  | [phase_20.md](Implementation/tag_tool/gen_tags/feature_task/phase_20.md) | (파일) | 3 |
@@ -1546,7 +1550,7 @@ tag: t299259570106
 | walkthrough | `605033121064` |  |  | [walkthrough.md](Works/tag_check_axis/walkthrough.md) | (파일) | 6 |
 | walkthrough | `610697760920` |  |  | [walkthrough.md](Works/mapping_table_parse/walkthrough.md) | (파일) | 6 |
 | walkthrough | `612103750557` |  |  | [walkthrough.md](Works/project_task_changelog_split/walkthrough.md) | (파일) | 6 |
-| walkthrough | `613345222229` |  |  | [walkthrough.md](Works/external_alias_sync/walkthrough.md) | (파일) | 7 |
+| walkthrough | `613345222229` |  |  | [walkthrough.md](Works/external_alias_sync/walkthrough.md) | (파일) | 6 |
 | walkthrough | `621662618731` |  |  | [walkthrough.md](Works/module_field_spec/walkthrough.md) | (파일) | 4 |
 | walkthrough | `628951341828` |  |  | [walkthrough.md](Works/staleness_dedup/walkthrough.md) | (파일) | 8 |
 | walkthrough | `631229681187` |  |  | [walkthrough.md](Works/circled_numeral_cleanup/walkthrough.md) | (파일) | 8 |
@@ -2329,7 +2333,7 @@ tag: t299259570106
 | 체계 §5 | `694602488538` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5. 수명주기 — 3분류로 단순화 | 58 |
 | 체계 §5.1 | `550035032975` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §5.2 | `311804512308` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 96 |
-| 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 38 |
+| 체계 §5.2.1 | `827212297369` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 40 |
 | 체계 §5.3 | `667619027834` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 95 |
 | 체계 §5.4 | `612884306329` | 체계 | 자동 | [05_lifecycle.md](documentation_system/05_lifecycle.md) | 5.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 175 |
 | 체계 §6 | `276227597986` | 체계 | 자동 | [06_traceability.md](documentation_system/06_traceability.md) | 6. 추적성 | 73 |

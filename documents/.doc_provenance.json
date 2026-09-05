@@ -96,7 +96,7 @@
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
     "documents/SDD/sub/SDD_skills.md": "addc1fc9b83016a40e011db0d47110feb2ecfe97fa98c4e6e6ae26b66333a46b",
-    "skills/doc-work/SKILL.md": "3d9ad23a94047614f55f6962de55ee7ab09e9024ec48fe8b70ec2902d3ef84df",
+    "skills/doc-work/SKILL.md": "1a668aea301ee1e7610be1d368ac19250d10db2cd2898a0d2be0e2d29503b782",
     "skills/doc-verify/SKILL.md": "48cf2c1d17efcfe6b67b37cc02526e37c68b1d98f98dee17345ceeb7bd00a084",
     "skills/doc-place/SKILL.md": "c8a01e05e9257d42c61dfbaa9053d7cab360a0f938502c16ade519c083d2bedd",
     "skills/doc-trace/SKILL.md": "5cc511550e4805cc7cae82e6cd1e40920b85a8e0b01df414c6c61e8771477796",
@@ -200,7 +200,7 @@
     "scripts/check_docs.py": "4433b3df4bf32df5f2260060e4de8c27a56e9943570ab107c7c5c892ab92b2e6"
   },
   "documents/SDD/sub/SDD_skills.md": {
-    "skills/": "cf191bf218881216e7e8dbd6f8e2cbdf7708b7d25a02b5ca153c8e0901c38522",
+    "skills/": "fb2e85ec3ff1d2aca5791bb290748f59c868e9ffd0262467ecbbbf01fa625803",
     "manifest.yaml": "b75367b98e174eaf1f28b0188d06910143fec9cd2d80fc8f2255e42a1b74d21a",
     "documents/Guide/workflow.md": "29f058f705e2f20d60bdce21e5d92e0ccd2b3b1e593f3204e7b24895f8e2e3b9",
     "documents/Analysis/skill_layer_survey.md": "3e8e1dc64fc812188239b3088c0bde5656aa655d5f21de5aec9f89b11c9ed4ae"

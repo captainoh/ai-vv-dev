@@ -315,6 +315,7 @@ tag: t489237488650
 | `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
 | `escape_damage_repair` | [이스케이프 손상 복구](escape_damage_repair/walkthrough.md)<!--r281799777411--> | 2026-08-28 |
+| `external_alias_sync` | [밖 참조 별명 갱신 — 경위](external_alias_sync/walkthrough.md)<!--r613345222229--> | 2026-09-05 |
 | `family_table_copies` | [사본을 없애는 것이 언제나 옳지는 않다](family_table_copies/walkthrough.md)<!--r400439845726--> | 2026-08-30 |
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
@@ -383,6 +384,7 @@ tag: t489237488650
 | `queue_ref_volatility` | [「예정 N」 지칭의 휘발성](queue_ref_volatility/walkthrough.md)<!--r287741090741--> | 2026-08-26 |
 | `queue_reference_integrity` | [예정 항목 참조 정합성](queue_reference_integrity/walkthrough.md)<!--r452982030767--> | 2026-08-14 |
 | `queue_tag_anchor` | [대기열 항목에 Tag 닻을 붙였다 (`Q-n`)](queue_tag_anchor/walkthrough.md)<!--r895949552665--> | 2026-08-26 |
+| `recall_gaps` | [«안 만든 것» 을 만났을 때 먼저 보게 한다 — 경위](recall_gaps/walkthrough.md)<!--r215832105293--> | 2026-09-05 |
 | `record_row_key` | [기록 행 추적 열쇠](record_row_key/walkthrough.md)<!--r736974105020--> | 2026-08-22 |
 | `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |
 | `ref_marks_per_repo` | [표지 사전을 저장소가 넓히게 한다](ref_marks_per_repo/walkthrough.md)<!--r717878239041--> | 2026-09-02 |

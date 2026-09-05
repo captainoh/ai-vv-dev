@@ -267,7 +267,6 @@ tag: t299259570106
 | Q-199 | `127612012637` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-208 | `534843943855` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-209 | `484083881034` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-210 | `630969958438` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -664,7 +663,7 @@ tag: t299259570106
 | completed_331_360 | `142963007434` |  |  | [completed_331_360.md](Project_Task/completed_331_360.md) | (파일) | 31 |
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
-| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 21 |
+| completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 22 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -927,6 +926,7 @@ tag: t299259570106
 | entry_2026-09-05_scenario_flow_and_sibling_alias | `123304935944` |  |  | [entry_2026-09-05_scenario_flow_and_sibling_alias.md](Project_Task/completed_421_450/entry_2026-09-05_scenario_flow_and_sibling_alias.md) | (파일) | 1 |
 | entry_2026-09-05_scenario_item_spec | `220872748485` |  |  | [entry_2026-09-05_scenario_item_spec.md](Project_Task/completed_421_450/entry_2026-09-05_scenario_item_spec.md) | (파일) | 1 |
 | entry_2026-09-05_subtree_anchor_conflict | `616280418832` |  |  | [entry_2026-09-05_subtree_anchor_conflict.md](Project_Task/completed_421_450/entry_2026-09-05_subtree_anchor_conflict.md) | (파일) | 1 |
+| entry_2026-09-05_surface_summary_first | `630969958438` |  |  | [entry_2026-09-05_surface_summary_first.md](Project_Task/completed_421_450/entry_2026-09-05_surface_summary_first.md) | (파일) | 1 |
 | entry_2026-09-05_syrs_observation_move | `654669095836` |  |  | [entry_2026-09-05_syrs_observation_move.md](Project_Task/completed_421_450/entry_2026-09-05_syrs_observation_move.md) | (파일) | 1 |
 | entry_2026-09-05_wrapped_alias_form | `247017325056` |  |  | [entry_2026-09-05_wrapped_alias_form.md](Project_Task/completed_421_450/entry_2026-09-05_wrapped_alias_form.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
@@ -943,7 +943,7 @@ tag: t299259570106
 | feature_plan | `709545326309` |  |  | [feature_plan.md](Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 5 |
 | feature_plan | `768323328709` |  |  | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 10 |
-| feature_plan | `914266666500` |  |  | [feature_plan.md](Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 2 |
+| feature_plan | `914266666500` |  |  | [feature_plan.md](Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 3 |
 | feature_plan | `923254708673` |  |  | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 21 |
 | feature_plan_coverage | `200769091492` |  |  | [feature_plan_coverage.md](Analysis/feature_plan_coverage.md) | (파일) | 6 |
 | feature_plan_coverage_survey | `219261787412` |  |  | [feature_plan_coverage_survey.md](Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
@@ -1248,6 +1248,7 @@ tag: t299259570106
 | phase_24 | `287280164277` |  |  | [phase_24.md](Implementation/tag_tool/gen_tags/feature_task/phase_24.md) | (파일) | 2 |
 | phase_24 | `741796195175` |  |  | [phase_24.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_24.md) | (파일) | 1 |
 | phase_24_log_names_repo | `681951951100` |  |  | [phase_24_log_names_repo.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_24_log_names_repo.md) | (파일) | 3 |
+| phase_25 | `691049953650` |  |  | [phase_25.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_25.md) | (파일) | 3 |
 | phase_25 | `834586603782` |  |  | [phase_25.md](Implementation/tag_tool/gen_tags/feature_task/phase_25.md) | (파일) | 2 |
 | phase_25 | `954903886107` |  |  | [phase_25.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_25.md) | (파일) | 1 |
 | phase_26 | `241850707336` |  |  | [phase_26.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_26.md) | (파일) | 1 |

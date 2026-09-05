@@ -525,15 +525,20 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     # 🔴 «절» 을 붙여 보인다 — 판정은 줄이고 화면만 접는다 (334차).
     #    종전에는 `통과 + Yes` 가 `[통과] C1 — Yes` 로만 떠 «어디인지» 알 수 없었다.
     smap = section_map(text)
+    # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).
+    where = rel if doc == rel else f"{rel} → {doc}"
+    # 🔴 요약이 지적보다 «먼저» 다 (`Q-210` · 2026-09-05).
+    #    아래 지적의 절 좌표는 «깨운 파일»(`rel`) 기준인데, 종전에는 그 이름이 «뒤» 에 와서
+    #    읽는 시점에 어느 파일인지 알 수 없었다. 회차가 여럿 이어지면 지적과 파일이 섞인다
+    #    (실측 2026-09-05: 네 회차가 한 화면에 나와 좌표를 «판정 대상» 기준으로 오독했다).
+    #    🔴 정보가 없던 것이 아니라 «늦게» 왔다 — 순서만 바꾼다.
+    print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
     keep_answer(log, rel, doc, result, out, text, root.name)
     mark_seen(root, rel, state, digest)
     save_state(root, state)
-    # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).
-    where = rel if doc == rel else f"{rel} → {doc}"
-    print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
     return 0
 
 

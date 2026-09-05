@@ -315,6 +315,30 @@ class TestPortableRules(unittest.TestCase):
             self.assertIn("판정 규칙을 찾지 못했다", buf.getvalue())
             self.assertIn("검토 없이", buf.getvalue())
 
+    def test_요약이_지적보다_먼저_나온다(self):
+        """`Q-210` — 지적의 절 좌표는 «깨운 파일» 기준이라 그 이름이 먼저 와야 한다."""
+        import io, tempfile
+        from contextlib import redirect_stdout
+        from unittest import mock
+        import check_surface as S
+        answer = "ITEM C1 JUDGE Yes LINES L8"
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            buf = io.StringIO()
+            with mock.patch.object(S, "run_external",
+                                   lambda *a, **k: (True, answer)):
+                with redirect_stdout(buf):
+                    S.run_one(root, self.CHAIN, "echo", 30, False)
+            out = [l for l in buf.getvalue().splitlines() if l.strip()]
+            self.assertTrue(out, buf.getvalue())
+            # 🔴 첫 줄이 «어느 파일인가» 여야 한다
+            self.assertTrue(out[0].startswith("[표면]"), out)
+            self.assertIn(self.CHAIN, out[0])
+            # 지적은 그 «뒤» 에 온다 — 있으면
+            for l in out[1:]:
+                self.assertFalse(l.startswith("[표면]"), out)
+
+
 
 if __name__ == "__main__":
     unittest.main()

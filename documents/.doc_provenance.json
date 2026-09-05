@@ -34,7 +34,7 @@
     "scripts/gen_module_task.py": "4d1df0d3c75209a1b303ecefbcf977ca0716474d8cc85382a8ee6ddf64b959af",
     "scripts/gen_works_index.py": "6e9ddb158da37762873bd08e68da084d49c622c381d1326d637d647a8b0fc3f6",
     "scripts/gen_traceability.py": "4ca38c307678b19fa8e6cb6ba19a752e2c28a6c483fd96f8252639d588b27c4b",
-    "scripts/check_surface.py": "1d94be76760cd190b453bd98d48c74613d2e6d31b002b03b5f2fae1e79241b8d"
+    "scripts/check_surface.py": "f6352ecf539d90d9dc7155e5ec21b06e5377aa5331796bfa3aa32aba1abc10e0"
   },
   "documents/Guide/verify.md": {
     "install/install.ps1": "7fd5058518e9d2d5dc2889ad5066efd757faaef98ae049bacf3ca99f21e9def8",
@@ -91,7 +91,7 @@
     "documents/SDD/sub/SDD_rule_monitoring.md": "8f85ea353347fd9d301e9aac7f811361ec5fe42bbcb11a9bf4462d74e30a8b6a"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
-    "documents/SDD/sub/SDD_rule_monitoring/01_categories.md": "7399c0d42629f66b79b5b5d94924083be783f8cb160121f8cc4d5e612ec3d312",
+    "documents/SDD/sub/SDD_rule_monitoring/01_categories.md": "792a417400b43c2044fe905ec190c3c096e56b6d9168e80caedae612225433c8",
     "documents/SDD/sub/SDD_rule_monitoring/03a_hook_doc.md": "ff428c977b9b088249847318391e343a96a68219dd20f93dab70ba118f420b09"
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
@@ -121,7 +121,7 @@
     "scripts/gen_tags.py": "02a82580b1395e827a22766a599c51a336b1697b717701571f5fbbe3205ac598"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "bb405b57cceb15807fdc44eb2dfaabfb9b47ef229c04c6973abc872b974fb589"
+    "tests/": "9e0722885f61480c2d961fef13423748dd0480a950aa45a0fd70f212c5effc82"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "ef6c98455fb8e762535b113315c9b617556f15e5c6af661595f987a933155b02",
@@ -188,7 +188,7 @@
     "scripts/relink_docs.py": "c693615784eba583697ae7c2dcf7ebe19bb70defba4e4364243de20ed2a99295"
   },
   "documents/SDD/sub/SDD_rule_monitoring/07_tests.md": {
-    "tests/": "bb405b57cceb15807fdc44eb2dfaabfb9b47ef229c04c6973abc872b974fb589"
+    "tests/": "9e0722885f61480c2d961fef13423748dd0480a950aa45a0fd70f212c5effc82"
   },
   "documents/SDD/sub/SDD_rule_monitoring/08_chain.md": {
     "scripts/check_docs.py": "c2ba1686d3a8b1ee587f50df64543ee810d10f65771413bf83398ca26e36cbf9"

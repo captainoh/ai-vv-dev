@@ -742,6 +742,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   시험이 그것을 잡았다. `UNIVERSAL_CODES` 46종을 이름으로 적는 형태로 바꿨다.
   앞 문서화는 [`check_code_layer_map`](../../../Works/check_code_layer_map/work_plan.md)<!--r602299773472-->.
 
+- **2026-09-05** — **[Phase 192](feature_task/phase_192.md)<!--r592918690708-->** — `검사 D26` 을
+  **항목·라벨 기준**으로 다시 쓰고 **오류로 올렸다**(체계 `v8.175`·`v8.176`).
+  `ERROR_CODES` 를 신설해 **등급을 «접두 밖» 으로 열었다** — 종전에는 `code.startswith("E")` 하나가 정했다.
+  🔴 **코드 이름을 바꾸지 않은 근거는 인용처다** — `D26` 지칭이 열한 곳에 있다.
+
 - **2026-08-26 (3차)** — **[Phase 154](feature_task/phase_154.md)<!--r702115429604-->** — `검사 D26`·`D27` 신설 ·
   `D10` 집합 대조 · `D21` 두 갈래 · `D25` 에 `OC` 축.
   🔴 **확장이 숨어 있던 결함 둘을 드러냈다** — `check_chain` 이 여러 줄 `implements` 의

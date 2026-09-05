@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-05
-status: draft
+status: closed
 tag: t183777187910
 ---
 
@@ -29,35 +29,49 @@ tag: t183777187910
 
 ## 1. 단계
 
-### A. 문서 층 — 규격을 말하는 자리
+### Phase A — 규격을 말하는 자리
 
-- [ ] A1 `04a_checks.md` §4.6 의 `D26` 행
-- [ ] A2 `doc-ocd` §4.2 — 인용을 링크로 · 요소 표 아홉
-- [ ] A3 `doc-ocd` §4.3 — 낡은 관찰 처리
-- [ ] A4 `doc-ocd` §4.5 — 「증상」 표 · `OC-0005` 실측 갱신
-- [ ] A5 `doc-ocd` §9 · `doc-verify` · `doc-work` 의 `D26` 행
-- [ ] A6 `Guide/system_internals.md` — 언급 성격 판정
+- [x] A1 `04a_checks.md` §4.6 의 `D26` 행 — 규격과 **등급**
+- [x] A2 `doc-ocd` §4.2 — 인용을 링크로 · 요소 표 아홉
+- [x] A3 `doc-ocd` §4.3 — 낡은 관찰 처리
+- [x] A4 `doc-ocd` §4.5 — 「증상」 표 · `OC-0005` 실측 갱신
+- [x] A5 `doc-ocd` §9 · `doc-verify` · `doc-work` 의 `D26` 행
+- [x] A6 `Guide/system_internals.md` — 언급 성격 판정
 
-### B. 실물 층
+### Phase B — 이 저장소 실물 소급
 
-- [ ] B1 `OCD.md` `OC-0005` 에 `**case**:` 라벨
+- [x] B1 `OCD.md` **20절**에 행위자·Trigger (40항목)
+- [x] B2 `OC-0005` 에 `**case**:` 라벨
 
-### C. 도구 층 — 조율 대상
+### Phase C — 다른 두 저장소 소급
 
-- [ ] C1 `doc_checker` Phase 를 연다 (되돌아 링크 포함)
-- [ ] C2 `check_scenario_form()` 재작성 — 필수 넷 · 라벨 범위
-- [ ] C3 시험 추가 — 라벨 있음/없음 대조군
-- [ ] C4 이 저장소 기준선 한 번 올림
+- [x] C1 `triangle_game` **8절** (16항목)
+- [x] C2 `md_to_video` **4절** (8항목)
 
-### D. 마감
+### Phase D — 검사기 (조율 대상 · B·C **뒤**)
 
-- [ ] D1 예정 `Q-205`·`Q-206` 을 `Project_Task` 에서 닫는다 (닻 승계)
-- [ ] D2 `walkthrough.md` 작성
-- [ ] D3 `check_all.py` 14단
+- [x] D1 `doc_checker` Phase 를 연다 (되돌아 링크 포함)
+- [x] D2 `check_scenario_form()` 재작성 — 필수 넷 · 라벨 범위
+- [x] D3 **등급을 오류로 상향**
+- [x] D4 시험 추가 — 라벨 있음/없음 대조군
+
+### Phase E — 마감
+
+- [x] E1 예정 `Q-205`·`Q-206` 을 `Project_Task` 에서 닫는다 (닻 승계)
+- [x] E2 `walkthrough.md` 작성
+- [x] E3 `check_all.py` 14단 — **세 저장소 오류 0건**
 
 ---
 
 ## 변경이력
+
+- **2026-09-05 (3차)** — **Phase A~E 를 모두 마쳤다.**
+  세 저장소 **32절 소급** · `검사 D26` **오류 상향** · 회귀 **1,193건 통과**.
+  경위는 [walkthrough](walkthrough.md)<!--r729263319416--> 가 갖는다.
+
+- **2026-09-05 (2차)** — 체계 `v8.176` 을 받아 단계를 **다섯 Phase** 로 다시 짰다.
+  **Phase C**(다른 두 저장소 소급)를 신설하고, 검사기 **등급 상향**을 `D3` 로 넣었다.
+  **D 는 B·C 뒤다** — 오류는 기준선이 흡수하지 않아 소급 전에 올리면 세 저장소가 동시에 막힌다.
 
 - **2026-09-05** — 착수. 계획서·진척·walkthrough 골격을 만들고 `Project_Task` §1 에 등록했다.
   착수 실측에서 예정 `Q-206` 이 **이미 0건**임을 확인했다 — `v8.175` 반영 작업이 함께 걷었다.

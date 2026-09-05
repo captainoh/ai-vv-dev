@@ -36,6 +36,9 @@ status: draft
 
 ### OC-0001 · 첫 흐름
 
+**행위자**: 사람 · 도구
+**Trigger**: 사람에게 무엇이 필요해진다
+
 1. 사람이 무엇을 한다
 
 **전제**: 무엇이 서 있다.
@@ -135,6 +138,68 @@ def test_변경이력_뒤의_표는_대상이_아니다(tmp_path: Path) -> None:
     _build(tmp_path)
     doc = _load(tmp_path, "documents/OCD/OCD.md")
     assert C.check_scenario_form(doc) == []      # 용어 요약표가 뒤에 있다
+
+
+# ── D26 필수 여섯·라벨 범위 (체계 v8.175·v8.176) ──────────────────
+def test_행위자가_없으면_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("**행위자**: 사람 · 도구\n", "")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "행위자" in fs[0].message
+
+
+def test_Trigger가_없으면_잡는다(tmp_path: Path) -> None:
+    bad = OCD.replace("**Trigger**: 사람에게 무엇이 필요해진다\n", "")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "Trigger" in fs[0].message
+
+
+def test_case_라벨을_단_표는_건너뛴다(tmp_path: Path) -> None:
+    """🔴 대조군 — 같은 표가 라벨 유무로만 갈린다."""
+    tbl = "| 언제 | 어떤 모습 |\n|---|---|\n| a | b |"
+    ok = OCD.replace("1. 사람이 무엇을 한다",
+                     f"**case**: 상황이 둘이다.\n\n{tbl}\n\n1. 사람이 무엇을 한다")
+    _build(tmp_path, ocd=ok)
+    assert C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md")) == []
+
+
+def test_라벨이_없으면_같은_표가_걸린다(tmp_path: Path) -> None:
+    """🔴 위 시험의 대조군 — 라벨만 뺀다."""
+    tbl = "| 언제 | 어떤 모습 |\n|---|---|\n| a | b |"
+    bad = OCD.replace("1. 사람이 무엇을 한다", f"{tbl}\n\n1. 사람이 무엇을 한다")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert [f.code for f in fs] == ["D26"]
+    assert "표 3행" in fs[0].message
+
+
+def test_예시항목_라벨은_흐름_안에서도_건너뛴다(tmp_path: Path) -> None:
+    ok = OCD.replace("1. 사람이 무엇을 한다",
+                     "1. 사람이 무엇을 한다\n\n**예시항목**: 이렇게 생겼다.\n\n"
+                     "| 값 | 뜻 |\n|---|---|\n| a | b |")
+    _build(tmp_path, ocd=ok)
+    assert C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md")) == []
+
+
+def test_전제가_여러_줄이어도_하나로_센다(tmp_path: Path) -> None:
+    """🔴 세는 단위가 «항목» 이라 길이를 묻지 않는다(체계 v8.175)."""
+    ok = OCD.replace("**전제**: 무엇이 서 있다.",
+                     "**전제**: 무엇이 서 있다.\n그리고 뜻이 바뀌어 줄을 바꿨다.")
+    _build(tmp_path, ocd=ok)
+    assert C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md")) == []
+
+
+def test_D26은_오류_등급이다(tmp_path: Path) -> None:
+    """🔴 체계 v8.176 — 접두가 «E» 가 아닌데도 오류다."""
+    assert C.is_error_code("D26") is True
+    assert C.is_error_code("D25") is False
+    bad = OCD.replace("**행위자**: 사람 · 도구\n", "")
+    _build(tmp_path, ocd=bad)
+    fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert fs[0].is_error is True
 
 
 def test_ocd_가_아니면_보지_않는다(tmp_path: Path) -> None:

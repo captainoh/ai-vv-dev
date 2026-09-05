@@ -371,6 +371,18 @@ ANY_HEADING = re.compile(r"^ {0,3}(#{1,6})\s")
 
 SEVERITY_ERROR = "E"
 
+# 🔴 접두가 «E» 가 아닌데도 «오류» 인 코드 (체계 v8.176)
+#    D26 의 필수 넷은 «있고 없음» 이라 판정이 아니다 — SR-28 의 경계를 넘지 않는다.
+#    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
+#    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
+ERROR_CODES = frozenset({"D26"})
+
+
+def is_error_code(code: str) -> bool:
+    """등급 판정 — 접두가 «E» 이거나 `ERROR_CODES` 에 든 것."""
+    return code.startswith(SEVERITY_ERROR) or code in ERROR_CODES
+
+
 # 코드 펜스 여는·닫는 줄 — 인용 접두(`>`)와 펜스 문자·길이를 함께 거둔다
 FENCE_LINE = re.compile(r"^(?P<quote>(?:\s*>)*)\s*(?P<ticks>`{3,}|~{3,})")
 
@@ -438,7 +450,7 @@ class Finding:
 
     @property
     def is_error(self) -> bool:
-        return self.code.startswith(SEVERITY_ERROR)
+        return is_error_code(self.code)
 
 
 @dataclass
@@ -2950,11 +2962,34 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
 # ── D26 시나리오 절이 규격 밖이다 (체계 §3.2.1 · v8.145) ────────────
 #   🔴 «절반만» 잰다 — 줄의 종류는 보지만 흐름 줄 «안» 의 갈래는 못 본다.
 #      그 몫은 표면 검사 `O1` 이 갖는다 (체계 §3.2.1).
-SCEN_MUST = ("**전제**", "**어긋날 때**")
+#   🔴 세는 단위는 «항목» 이다 — 라벨 하나가 이끄는 덩어리이고 «길이를 묻지 않는다»
+#      (체계 v8.175). 그래서 여러 줄에 걸친 전제도 하나로 센다.
+SCEN_MUST = ("**행위자**", "**Trigger**", "**전제**", "**어긋날 때**")
+SCEN_SKIP = ("**case**", "**예시항목**")
+#   항목이 시작되는 자리 — 위 여섯 라벨과 번호 매긴 흐름
+SCEN_LABEL = re.compile(
+    r"^(?:\*\*(?:행위자|Trigger|전제|어긋날\s*때|case|예시항목)\*\*|\d+\.\s)")
+
+
+def _scen_skip_mask(body: list[str]) -> list[bool]:
+    """`**case**:`·`**예시항목**:` 항목의 «범위» 를 True 로 칠한다.
+
+    🔴 라벨부터 «다음 라벨 직전» 까지다 — 빈 줄은 항목을 끊지 않는다(체계 §3.2.1).
+       그 구간의 표·펜스는 규격이 허용한 것이라 검사에서 뺀다.
+    """
+    mask, cur = [], False
+    for line in body:
+        if SCEN_LABEL.match(line):
+            cur = line.startswith(SCEN_SKIP)
+        mask.append(cur)
+    return mask
 
 
 def check_scenario_form(doc: Doc) -> list[Finding]:
-    """D26 시나리오 절에 «규격 밖 줄» 이 있거나 «필수 줄» 이 없다."""
+    """D26 시나리오 절에 «규격 밖 항목» 이 있거나 «필수 항목» 이 없다.
+
+    🔴 «오류» 등급이다(체계 v8.176) — 필수 넷은 있고 없음이라 판정이 아니다.
+    """
     if (doc.frontmatter.get("type") or "").strip() != "ocd" or doc.frozen_lines:
         return []
     heads = [i for i, l in enumerate(doc.lines)
@@ -2968,20 +3003,22 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
     for a, b in bounds:
         body = doc.lines[a:b]
         name = SCENARIO_HEAD.match(doc.lines[a]).group(1)
-        rows = sum(1 for i, l in enumerate(body, a)
-                   if not doc.in_fence[i] and l.startswith("|"))
-        fences = sum(1 for l in body if re.match(r"^`{3,}", l))
+        skip = _scen_skip_mask(body)
+        rows = sum(1 for i, l in enumerate(body)
+                   if not skip[i] and not doc.in_fence[a + i] and l.startswith("|"))
+        fences = sum(1 for i, l in enumerate(body)
+                     if not skip[i] and re.match(r"^`{3,}", l))
         if rows or fences:
             out.append(Finding("D26", doc.rel, a + 1,
-                               f"{name} 절에 규격 밖 줄이 있다 — 표 {rows}행 · 펜스 {fences}",
-                               "오는 줄은 넷뿐이다 — 제목 · 흐름 · 전제 · 어긋날 때 "
-                               "(체계 §3.2.1)"))
+                               f"{name} 절에 라벨 없는 표·펜스가 있다 — 표 {rows}행 · 펜스 {fences}",
+                               "상황을 가르면 `**case**:`, 설명이면 `**예시항목**:` 을 앞에 "
+                               "붙인다 (체계 §3.2.1)"))
         miss = [k for k in SCEN_MUST if not any(l.startswith(k) for l in body)]
         if miss:
             out.append(Finding("D26", doc.rel, a + 1,
                                f"{name} 절에 {' · '.join(miss)} 가 없다",
-                               "「어긋날 때」가 요구를 낳는다 — 없으면 그 시나리오는 "
-                               "아직 절반이다 (체계 §3.2.1)"))
+                               "필수 넷이다 — 「어긋날 때」가 요구를 낳고 「Trigger」는 "
+                               "흐름 1번의 «앞» 이다 (체계 §3.2.1)"))
     return out
 
 
@@ -5830,7 +5867,7 @@ def report(findings: list[Finding], root: Path, docs: str) -> None:
         items = by_code.get(code)
         if not items:
             continue
-        kind = "오류" if code.startswith(SEVERITY_ERROR) else "경고"
+        kind = "오류" if is_error_code(code) else "경고"
         print(f"\n  [{code}] {CODE_DESC[code]} — {len(items)}건 ({kind})")
         for f in items:
             loc = f"{f.path}:{f.line}" if f.line else f.path

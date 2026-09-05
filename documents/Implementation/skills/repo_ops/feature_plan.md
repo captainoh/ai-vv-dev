@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-17
+updated: 2026-09-05
 status: draft
 tag: t181589982462
 source:
@@ -110,6 +110,12 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-05** — **`subtree-absorb` 에 함정 9「합류에서 절 닻이 갈린다」를 넣었다**.
+  `OC-0017` 의 4~9단계는 **git 충돌 화면에서 사람이 하는 편집**이라 생성기 차례로 덮이지 않는다 —
+  앞뒤(닻 심기·접기 · subtree Pull/Push)만 절차에 실려 있었다.
+  함께 「함정 8건」이 세 자리(description · §0 표 · §3 제목)에서 낡아 셋 다 고쳤다.
+  경위: [`subtree_anchor_conflict`](../../../Works/subtree_anchor_conflict/walkthrough.md)<!--r999895436484-->
 
 - **2026-08-29 (2차)** — **`version:` 이 빠졌다** — 이 묶음만의 판단이 아니라 **전 skill 16개**에 걸친
   규격 회수다([ADR-0024](../../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->).

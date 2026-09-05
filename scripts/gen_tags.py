@@ -37,6 +37,8 @@ from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs,
 
 DOCS = "documents"
 INDEX = "Tag.md"
+# 사전 「절」 칸에서 «파일 닻» 을 나타내는 값. 별명이 아니라 표시다.
+FILE_SEC = "(파일)"
 NL = chr(10)
 CR = chr(13)
 
@@ -162,7 +164,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
                         "alias": path.stem, "num": _fm.group(1)[1:],
                         "file": (path.relative_to(base).as_posix() if name == DOCS
                                  else posixpath.join("..", path.relative_to(root).as_posix())),
-                        "section": "(파일)", "is_file": True, "path": None,
+                        "section": FILE_SEC, "is_file": True, "path": None,
                     })
                 continue
             lines = _live_text(raw).split(NL)
@@ -179,7 +181,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
                 #    글자까지 따라와, 박제 제목이면 사전에서 «고칠 수 없는 경고» 가 된다.
                 anchors.append({
                     "alias": path.stem, "num": fm.group(1)[1:], "file": rel,
-                    "section": "(파일)", "is_file": True, "path": None,
+                    "section": FILE_SEC, "is_file": True, "path": None,
                 })
             for i, line in enumerate(lines):
                 for m in TAG.finditer(line):
@@ -580,6 +582,37 @@ def alias_index(anchors: list[dict]) -> dict:
     bad = ambiguous_nums(anchors)
     return {a["num"]: a["alias"] for a in anchors
             if not a.get("is_file") and a["num"] not in bad}
+
+
+def external_alias_index(root: Path, anchors: list[dict]) -> dict:
+    """밖 번호 → 별명. **규격 저장소(2층)까지만** 담는다 (`SDD_tag_tool` §11.7).
+
+    조회는 세 층인데(`resolve_one`) **갱신은 2층에서 멈춘다.**
+
+    🔴 «캐시»(3층)를 갱신 재료로 쓰지 않는다 — git 미추적이라 낡을 수 있고,
+       낡은 값으로 고치면 «틀린 별명으로 조용히 고치는» 사고가 된다.
+       조회에서 캐시가 하는 일은 «끊기지 않았다» 를 보이는 것뿐이고
+       이름의 «정확성» 은 보장하지 않는다.
+    🔴 «파일 닻» 은 담지 않는다 — 별명을 갖지 않는다(`alias_index` 와 같은 근거).
+    🔴 이 루트 «안» 의 번호는 담지 않는다 — 1층이 이미 푼다. 층 순서가 곧 우선순위다.
+    🔴 이 루트가 «규격 저장소» 면 빈 dict 다 — 밖이 없다.
+    """
+    spec = spec_dict()
+    try:
+        spec.resolve().relative_to(root.resolve())
+        return {}                       # 내가 규격 저장소다
+    except ValueError:
+        pass
+    mine = {a["num"] for a in anchors}
+    seen: dict = {}
+    out: dict = {}
+    for r in dict_rows(spec):
+        if r["num"] in mine or r["section"] == FILE_SEC:
+            continue
+        seen[r["num"]] = seen.get(r["num"], 0) + 1
+        out[r["num"]] = r["alias"]
+    # 겹친 번호는 «건드리지 않는다» — `alias_index` 의 `ambiguous_nums` 와 같은 판정이다.
+    return {n: a for n, a in out.items() if seen[n] == 1}
 
 
 def _realias(line: str, by_alias: dict, skip: list) -> list:
@@ -1396,11 +1429,19 @@ def run_root(root: Path, a) -> int:
             print(f"[gen_tags] 알림: 닻이 겹친 번호 {len(_dup)}개는 «건드리지 않았다» — "
                   "자리는 검사 D15 가 짚는다", file=sys.stderr)
         cands: list = []
+        # 🔴 «밖» 별명도 갱신 재료로 받는다 (Q-204 · 2026-09-05).
+        #    종전에는 밖 번호를 조용히 건너뛰어, 규격 저장소의 절 번호가 옮겨지면
+        #    채택처가 «옛 별명» 을 그대로 들고 아무도 그것을 알리지 않았다.
+        #    🔴 이 루트가 이긴다 — 층 순서(`resolve_one`)가 곧 우선순위다.
+        _ext = external_alias_index(root, anchors)
+        if _ext:
+            print(f"[gen_tags] 알림: 밖 별명 {len(_ext)}개를 규격 저장소 사전에서 받았다 "
+                  "(캐시는 «갱신» 에 쓰지 않는다)", file=sys.stderr)
         moved, dead = sync_refs(root, by_sec, by_num,
                                 dry=a.check or a.suggest,
                                 by_file=by_file,
                                 by_attach=by_attach,
-                                by_alias=alias_index(anchors),
+                                by_alias={**_ext, **alias_index(anchors)},
                                 infer=a.auto_key, cands=cands)
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).

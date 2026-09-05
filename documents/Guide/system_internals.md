@@ -793,6 +793,7 @@ scan(root)          ANCHOR_DIRS = documents/ · profiles/
 build(...)          → Tag.md   | 별명 | 번호 | 파일 | 절 | 참조 수 |
 sync_refs(root)     SYNC_DIRS = documents/ · skills/ · profiles/ · directives/
   └─ 숨은 번호로 조회해 «절 번호와 이름» 을 지금 실물에 맞춘다
+  └─ 밖 번호는 «규격 저장소 사전» 까지만 재료로 쓴다 — 캐시는 안 쓴다(2026-09-05)
 ```
 
 **닻이 «유일한» 입력이다** — 추적 ID 의 정의처를 선언 모양으로 찾던 경로는

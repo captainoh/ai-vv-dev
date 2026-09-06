@@ -952,7 +952,7 @@ tag: t185390181258
 | feature_plan | `768323328709` |  |  | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 13 |
 | feature_plan | `914266666500` |  |  | [feature_plan.md](../Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 3 |
-| feature_plan | `923254708673` |  |  | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 22 |
+| feature_plan | `923254708673` |  |  | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 23 |
 | feature_plan_coverage | `200769091492` |  |  | [feature_plan_coverage.md](../Analysis/feature_plan_coverage.md) | (파일) | 6 |
 | feature_plan_coverage_survey | `219261787412` |  |  | [feature_plan_coverage_survey.md](../Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | [feature_task.md](../Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
@@ -1246,6 +1246,7 @@ tag: t185390181258
 | phase_192 | `592918690708` |  |  | [phase_192.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_192.md) | (파일) | 4 |
 | phase_193 | `928117400365` |  |  | [phase_193.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_193.md) | (파일) | 3 |
 | phase_194 | `569324972220` |  |  | [phase_194.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_194.md) | (파일) | 2 |
+| phase_195 | `900513797764` |  |  | [phase_195.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md) | (파일) | 1 |
 | phase_19_candidate_ruler | `461806466879` |  |  | [phase_19_candidate_ruler.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_19_candidate_ruler.md) | (파일) | 3 |
 | phase_20 | `154988983288` |  |  | [phase_20.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_20.md) | (파일) | 1 |
 | phase_20 | `980470566635` |  |  | [phase_20.md](../Implementation/tag_tool/gen_tags/feature_task/phase_20.md) | (파일) | 3 |
@@ -1878,7 +1879,7 @@ tag: t185390181258
 | work_plan | `792756285873` |  |  | [work_plan.md](../Works/module_field_spec/work_plan.md) | (파일) | 3 |
 | work_plan | `795704121347` |  |  | [work_plan.md](../Works/absence_declaration_spec/work_plan.md) | (파일) | 1 |
 | work_plan | `797268351384` |  |  | [work_plan.md](../Works/surface_repeat_verdict/work_plan.md) | (파일) | 0 |
-| work_plan | `802616511092` |  |  | [work_plan.md](../Works/entrypoint_declaration/work_plan.md) | (파일) | 9 |
+| work_plan | `802616511092` |  |  | [work_plan.md](../Works/entrypoint_declaration/work_plan.md) | (파일) | 11 |
 | work_plan | `808648086028` |  |  | [work_plan.md](../Works/unverifiable_task_record/work_plan.md) | (파일) | 2 |
 | work_plan | `808767779330` |  |  | [work_plan.md](../Works/ocd_answer_readability/work_plan.md) | (파일) | 1 |
 | work_plan | `809232459814` |  |  | [work_plan.md](../Works/tag_design_code_sync/work_plan.md) | (파일) | 3 |

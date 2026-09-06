@@ -1,5 +1,5 @@
 ---
-type: sdd_top
+type: sdd
 updated: 2026-08-28
 status: draft
 entrypoint: file

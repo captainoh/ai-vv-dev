@@ -1878,10 +1878,15 @@ class TestChainSeries(Base):
     HIST = "\n## 변경이력\n\n- x\n"
 
     def chain(self, kind: str, implements: "str | None",
-              body: str = "", rel: str = "documents/SDD/SDD_Top.md") -> list:
-        fm = f"---\ntype: {kind}\nupdated: 2026-08-17\nstatus: reviewed\n"
+              body: str = "", rel: str = "documents/SDD/SDD_Top.md",
+              entry: bool = True) -> list:
+        fm = f"---{chr(10)}type: {kind}{chr(10)}updated: 2026-08-17{chr(10)}status: reviewed{chr(10)}"
+        # 🔴 「형태」와 사슬 판정은 «진입점 선언» 이 연다 (v8.184)
+        if entry:
+            fm += "entrypoint: file" + chr(10)
         if implements is not None:
-            fm += f"implements: {implements}\n"
+            fm += f"implements: {implements}" + chr(10)
+        
         with TempRepo() as r:
             f = r.root / rel
             f.parent.mkdir(parents=True, exist_ok=True)
@@ -1933,7 +1938,7 @@ class TestChainSeries(Base):
     def test_chain_form_without_implements_is_caught(self):
         """형태 행이 근거다 — `sub/` 유무로 유도하지 «않는다»(v8.58 기각)."""
         body = self.HEAD + "| **형태** | **사슬형** — `sub/` 4개로 쪼갰다 |\n"
-        self.assertIn("D10", self.chain("sdd_top", None, body=body))
+        self.assertIn("D10", self.chain("sdd", None, body=body))
 
     def test_map_form_without_implements_is_clean(self):
         """지도형은 요구를 «직접 받지 않는다» — 「없으면 지적」이면 오탐이 된다."""
@@ -1948,8 +1953,10 @@ class TestChainSeries(Base):
         """
         self.assertNotIn("L4", self.chain("sdd", "[SR-01]"))
 
-    def test_sdd_top_lifecycle_is_update(self):
-        self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])
+    def test_sdd_top_value_is_retired(self):
+        """🔴 `sdd_top` 을 회수했다 (v8.184) — 하던 일 셋을 `entrypoint` 가 받는다."""
+        self.assertNotIn("sdd_top", C.VALID_TYPE)
+        self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd"])
 
 
 class TestVersionEntries(unittest.TestCase):
@@ -2198,9 +2205,10 @@ class TestHeaderRows(Base):
                           type_="sdd", status="reviewed")
         self.assertIn("D12", found)
 
-    def test_form_row_is_required_for_sdd_top(self):
+    def test_form_row_is_required_for_the_series_entry(self):
+        """🔴 「형태」는 «계열의 진입점» 이 밝힌다 (v8.184) — 종전에는 `type: sdd_top` 이었다."""
         found = self.find(self.head("상위"), rel="documents/SDD/SDD_Top.md",
-                          type_="sdd_top", status="reviewed")
+                          type_="sdd", status="reviewed", entrypoint="file")
         self.assertIn("D12", found)
 
     # ── Implementation 계열 (체계 v8.158 · 2026-08-30) ──────────────────

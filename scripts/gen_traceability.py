@@ -77,7 +77,7 @@ def collect(root: Path, docs: Path) -> dict:
     covered: set = set()
     for f in (docs / "SDD").rglob("*.md") if (docs / "SDD").is_dir() else []:
         d = C.load(f, root)
-        if (d.frontmatter.get("type") or "").strip() in ("sdd", "sdd_top"):
+        if (d.frontmatter.get("type") or "").strip() == "sdd":
             covered |= set(C.mapping_of(d, root, docs.name))
     taken["SyRS"] = covered | C._boundary_reqs(root, docs)
 

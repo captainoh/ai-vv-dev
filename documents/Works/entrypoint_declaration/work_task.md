@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-06
-status: draft
+status: closed
 tag: t330044044420
 ---
 
@@ -10,8 +10,8 @@ tag: t330044044420
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [계획서](work_plan.md)<!--r802616511092--> |
-| **현재 단계** | Phase 5 완료 — **G5 검토 대기** |
-| **다음 작업** | **G5 승인 뒤** Phase 6(`sdd_top` 회수) |
+| **현재 단계** | **끝났다** — Phase 1~6 (2026-09-06 · 444차) |
+| **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r155645890667--> |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
@@ -93,7 +93,7 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - [x] 시험 **다섯**을 새 계약으로 옮겼다
 - **G4 — 사용자 검토**: V3·V6 전후 대조 결과 → 진척은 [Phase 195](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md)
 
-## Phase 5 — 이름 규칙 회수 🟡 (2026-09-06 · `v8.183` · G5 대기)
+## Phase 5 — 이름 규칙 회수 ✅ (2026-09-06 · `v8.183` · G5 승인)
 
 - [x] 체계 §4.7.5 「진입점」 행 회수
 - [x] `FILENAME_TYPES` 의 `SDD_Top.md` 잠금 정리
@@ -102,14 +102,14 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - [x] 등재처 **다섯**에 넣었다 — `검사 D3` 가 자리를 알려 줬다
 - **G5 — 사용자 검토**: 새 검사 셋의 초기 지적 수(**0**) → 진척은 [Phase 196](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_196.md) · [Phase 183](../../Implementation/skills/doc_procedure/feature_task/phase_183.md)
 
-## Phase 6 — `sdd_top` 회수 ⬜
+## Phase 6 — `sdd_top` 회수 ✅ (2026-09-06 · `v8.184`)
 
-- [ ] `HEADER_ROWS` 의 「형태」 요구를 `entrypoint` 조건으로
-- [ ] 검사 D10 형태 대조 · D31 지적 자리를 선언 기준으로
-- [ ] `VALID_TYPE`·`CHAIN_SERIES`·`DOWN_DOCS` 등에서 `sdd_top` 제거
-- [ ] 실물 3건을 `type: sdd` 로
-- [ ] V7·V8 확인 — **`triangle_game` 의 W14 한 건이 뜨는 것이 통과 조건**
-- [ ] `walkthrough.md` 작성 · `Project_Task` §3 이동 · 예정 `Q-199` 닫기
+- [x] `HEADER_ROWS` 의 「형태」 요구를 `entrypoint` 조건으로
+- [x] 검사 D10 형태 대조 · D31 지적 자리를 선언 기준으로
+- [x] `VALID_TYPE`·`CHAIN_SERIES`·`DOWN_DOCS` 등에서 `sdd_top` 제거
+- [x] 실물 3건을 `type: sdd` 로
+- [x] V7·V8 확인 — **`triangle_game` 의 W14 한 건이 뜨는 것이 통과 조건**
+- [x] `walkthrough.md` 작성 · `Project_Task` §3 이동 · 예정 `Q-199` 닫기
 - **G6 — 사용자 검토**: 마감과 완료 등재
 
 ## 범위 밖 — 별도로 등록한다
@@ -118,6 +118,9 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - 파일 번호와 절 번호 어긋남 **4건** — 예정 `Q-212`
 
 ## 변경이력
+
+- **2026-09-06 (14차)** — **끝났다**(444차). Phase 6 에서 `sdd_top` 을 걷었고,
+  예정 `Q-199` 는 잴 규칙이 사라져 닫혔다 — 닻을 완료 항목이 승계했다.
 
 - **2026-09-06 (13차)** — Phase 5 를 마쳤다(체계 `v8.183`). 이름 규칙을 걷고
   `검사 D38`·`D39`·`D40` 을 세웠다. 예정 `Q-214`(표면 전수 검사)를 등록했다. `G5` 대기.

@@ -126,7 +126,7 @@ VALID_FIELDS = {
 #   2026-07-30 감사: 규격 밖 type 을 써도 조용히 통과했고,
 #   TYPE_LIFECYCLE 에 없는 값은 .get(t, UPDATE) 로 갱신형이 되어 박제 판정이 뒤집힌다.
 VALID_TYPE = {
-    "mrs", "ocd", "syrs", "sdd", "sdd_top", "test", "test_result",
+    "mrs", "ocd", "syrs", "sdd", "test", "test_result",
     "decision", "analysis", "reference", "guide",
     "runbook", "moc", "stub",
     # 완료 이력 — 항목 하나 = 파일 하나 (체계 §3.13.2 · v8.63)
@@ -179,7 +179,6 @@ TYPE_LIFECYCLE = {
     #   🔴 사슬형/지도형은 «머리글 형태 행» 이 가른다 — `type` 을 둘로 쪼개지 않았다:
     #      같은 파일 이름이 두 값을 가지면 `L4` 이름 잠금을 걸 수 없고, 설계를 쪼개면
     #      형태가 «바뀌어» 값이 조용히 낡는다(체계 §3.4.1).
-    "sdd_top": UPDATE,
     "stub": UPDATE,
     # 색인은 «생성물» 이라 매번 통째로 덮어써진다 — 누적(기존 항목 불변)과 정반대다.
     #   옛 `index` 가 한때 `log` 였고, 그러면 frozen_lines 가 True 가 되어
@@ -224,7 +223,7 @@ CHANGELOG_DIR = "Changelog"
 # 폴더 → 허용 type (L1). 'stub' 은 어디에나 놓일 수 있다 (체계 §4.10)
 FOLDER_TYPES = {
     "MRS": {"mrs"}, "OCD": {"ocd"}, "SyRS": {"syrs"},
-    "SDD": {"sdd", "sdd_top"},
+    "SDD": {"sdd"},
     # 🔴 «3종 밖 산출물» 이 실재한다 (2026-08-16 · 예정 51 실측 38건) —
     #    설계 메모·이슈 기록이 Feature 폴더 안에 산다. 옮기면 링크가 깨지고 맥락이 끊기므로
     #    `reference`(조회용)·`analysis`(그때의 사실)를 함께 받는다.
@@ -994,7 +993,8 @@ GLOSSARY_HEADING = re.compile(r"^ {0,3}#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
 #    실사고: `typed_manifest_design` 이 `### 개정 이력` 으로 «넉 달» 어겼고
 #    그 구역이 문서 «맨 앞» 에서 36.6% 를 차지하고 있었다.
 #    🔴 사슬 «밖» 은 느슨하게 둔다 — 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §6).
-STRICT_CHANGELOG_TYPES = CHAIN_TYPES | {"sdd_top"}
+# 🔴 `sdd_top` 을 회수하며 `sdd` 를 `CHAIN_TYPES` 로 올렸다 (v8.184).
+STRICT_CHANGELOG_TYPES = CHAIN_TYPES
 STRICT_CHANGELOG = re.compile(r"^ {0,3}#{1,6}\s*변경\s*이력\s*$")
 TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선» 한 줄
 HEAD_TABLE_SCAN = 30            # 머리글 표는 «문서 앞» 에 있다 (체계 §4.1.1)
@@ -2004,7 +2004,7 @@ def _code_types() -> dict:
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
         "D26": frozenset({"ocd"}),
         "D30": frozenset({"project_task"}),
-        "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
+        "D31": frozenset({"sdd"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         # 🔴 «조각» 이 대상이나 계열은 하나가 아니다 — 규칙서는 `rule_file`,
         #    설계는 `sdd` 다. 분모는 «선언» 이 정한다(v8.181).
         "D32": frozenset({"rule_file", "sdd"}),
@@ -2015,7 +2015,7 @@ def _code_types() -> dict:
         "D38": frozenset(),
         "D39": frozenset(),
         "D40": frozenset(),
-        "D33": frozenset({"sdd", "sdd_top"}),  # 선언이 있는 자리에 찍는다
+        "D33": frozenset({"sdd"}),  # 선언이 있는 자리에 찍는다
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
@@ -2029,7 +2029,7 @@ def _code_types() -> dict:
 LAYER_SKILLS = (
     ("skills/doc-ocd/SKILL.md",  "doc-ocd",  frozenset({"ocd"})),
     ("skills/doc-syrs/SKILL.md", "doc-syrs", frozenset({"syrs"})),
-    ("skills/doc-sdd/SKILL.md",  "doc-sdd",  frozenset({"sdd", "sdd_top"})),
+    ("skills/doc-sdd/SKILL.md",  "doc-sdd",  frozenset({"sdd"})),
     ("skills/doc-impl/SKILL.md", "doc-impl", frozenset({"feature_plan"})),
 )
 SELFCHECK_HEAD = re.compile(r"^#{2,3}\s.*자기검사")
@@ -2176,7 +2176,8 @@ CELL_CODE = re.compile(r"[EFWLDR]\d+")
 
 
 DESIGN_ID = re.compile(r"\bDD-[A-Z][A-Z0-9]*-\d+\b")
-DESIGN_TYPES = ("sdd", "sdd_top")
+# 🔴 값이 «하나» 로 돌아왔다 (v8.184) — `sdd_top` 이 하던 일 셋은 `entrypoint` 가 받는다.
+DESIGN_TYPES = ("sdd",)
 
 
 def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
@@ -2516,7 +2517,6 @@ DOWN_DOCS = {
     "ocd":      ("SyRS", "SDD", "Implementation", "Integration_Test"),
     "syrs":     ("SDD", "Implementation", "Integration_Test"),
     "sdd":      ("Implementation", "Integration_Test"),
-    "sdd_top":  ("Implementation", "Integration_Test"),
 }
 OWNS = re.compile(r"갖는다|정본|맡는다|답한다|가진다")
 ALLOC_HEAD = "어디가 갖나"
@@ -2774,7 +2774,7 @@ def decl_mapping(doc: Doc, root: Path, docs: str = "documents") -> dict:
     kind = (doc.frontmatter.get("type") or "").strip()
     if kind == "syrs":
         return decl_scenarios(root, docs)
-    if kind in ("sdd", "sdd_top"):
+    if kind == "sdd":
         me = _design_key(doc)
         return {r: secs for r, per in decl_designs(root, docs).items()
                 for d, secs in per.items() if d == me}
@@ -2852,7 +2852,7 @@ def _chain_up(root: Path, docs_dir: Path) -> dict:
         doc = load(f, root)
         kind = (doc.frontmatter.get("type") or "").strip()
         items = fm_list(doc, "implements")
-        if kind in ("sdd", "sdd_top"):
+        if kind == "sdd":
             reqs = {x for x in items if REQ_ID.fullmatch(x)}
             sec_ids = _section_ids(root, docs_dir, doc.rel)
             table = mapping_of(doc, root, docs_dir.name)
@@ -2974,7 +2974,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     covered = set()
     for f in docs_dir.rglob("*.md"):
         doc = load(f, root)
-        if (doc.frontmatter.get("type") or "").strip() in ("sdd", "sdd_top"):
+        if (doc.frontmatter.get("type") or "").strip() == "sdd":
             covered |= set(mapping_of(doc, root, docs_dir.name))
     boundary = _boundary_reqs(root, docs_dir)
     dead = [r for r in dict.fromkeys(reqs) if r not in covered and r not in boundary]
@@ -3149,7 +3149,7 @@ def check_declaration_mismatch(root: Path, docs_dir: Path) -> list[Finding]:
     out: list[Finding] = []
     for f in sorted((docs_dir / "SDD").rglob("*.md")) if (docs_dir / "SDD").is_dir() else []:
         doc = load(f, root)
-        if (doc.frontmatter.get("type") or "").strip() not in ("sdd", "sdd_top"):
+        if (doc.frontmatter.get("type") or "").strip() != "sdd":
             continue
         table = set(mapping_of(doc, root, docs_dir.name))
         if not table:
@@ -4409,9 +4409,14 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
 #   🔴 머리글 구역(앞 40줄)의 «라벨»만 인정한다. 본문 낱말을 세면 오탐이 난다 —
 #      실측에서 「상위 버전 대기」·「상위 링크는 E3 예외」가 잡혔다.
 UPSTREAM_LABEL = re.compile(r"^[|>].*\*\*(상위|변경 대상)\*\*")
-UPSTREAM_CHAIN_TYPES = frozenset({"mrs", "ocd", "syrs", "sdd", "sdd_top"})
+UPSTREAM_CHAIN_TYPES = frozenset({"mrs", "ocd", "syrs", "sdd"})
 UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없|불필요|해당 없)")
 HEADER_LINES = 40
+
+
+def _is_entry(doc: Doc) -> bool:
+    """그 문서가 «진입점» 을 선언했나 — `sdd_top` 이 하던 일을 받는다 (v8.184)."""
+    return (doc.frontmatter.get("entrypoint") or "").strip() in ("file", "directory")
 
 
 def _is_fragment(root: Path | None, doc: Doc) -> bool:
@@ -4475,7 +4480,6 @@ CHAIN_SERIES = {
     "ocd":          (("MRS-",),            "`MRS` 항목"),
     "syrs":         (("OC-", "MRS-"),      "`OCD` 시나리오 (없으면 `MRS`)"),
     "sdd":          (("SR-",),             "`SyRS` 요구"),
-    "sdd_top":      (("SR-",),             "`SyRS` 요구"),
     # 🔴 과도기 `SDD` 를 «뺐다» (v8.74 · 5단) — 실물 10건이 붙은 뒤에 좁혔다.
     #    되돌릴 때는 `"SDD"` 를 다시 넣는다. 순서를 뒤집으면 `feature_plan` 6건이 그 자리에서 운다.
     "feature_plan": (("DD-",),             "설계 항목 — `DD-<약칭>-NN`"),
@@ -4485,7 +4489,7 @@ CHAIN_SERIES = {
 
 # 이행표를 «갖는» 계열 — 체계 §3.4.2. `Implementation` 은 `implements` 가 정본이라 뺀다.
 #   🔴 `ocd` 는 «저장소에 MRS 가 있을 때만» 이라 문서 하나로 판정할 수 없다 — 지금은 안 잰다.
-IMPL_TABLE_TYPES = ("syrs", "sdd", "sdd_top")
+IMPL_TABLE_TYPES = ("syrs", "sdd")
 MISMATCH_SHOW = 6          # 어긋난 ID 를 몇 개까지 보이나 — 줄이 길어지면 안 읽힌다
 
 
@@ -4555,7 +4559,8 @@ def check_chain(doc: Doc, root: Path = None,
                                "`implements` 와 이행 선언이 다르다 — " + " / ".join(gap),
                                "둘은 같은 사실을 두 형태로 적은 것이다 — 한쪽을 맞춘다 "
                                "(체계 §3.4.2 · v8.145)"))
-    if kind == "sdd_top" and not items:
+    # 🔴 「형태」 판정은 «진입점 선언» 이 연다 (v8.184) — 종전에는 `type: sdd_top` 이었다.
+    if kind == "sdd" and _is_entry(doc) and not items:
         form = next((m for m in (FORM_ROW.match(l) for l in doc.lines[:HEADER_LINES]) if m), None)
         if form and "사슬형" in form.group(1):
             out.append(Finding("D10", doc.rel, 1,
@@ -4585,7 +4590,6 @@ HEADER_ROWS = {
     # 🔴 `phase` 는 «일부러» 없다 — 그 계열의 최다 행 「변경 대상」을 L2 가 이미 잰다.
     "feature_plan":    ("진척",),                 # 진척서로 내려가는 길
     "feature_task":    ("진입점",),               # 계획서로 올라가는 길
-    "sdd_top":         ("형태",),
     # 씨앗과 생성 구역의 경계를 머리글이 밝힌다 (v8.152).
     "traceability":    ("성격", "생성"),
 }
@@ -4697,9 +4701,16 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
     head = doc.lines[doc.fm_end + 1:][:HEAD_TABLE_SCAN]
     labels = [m.group(1).strip() for m in (ROW_LABEL.match(l) for l in head) if m]
     need = list(HEADER_ROWS[kind])
+    # 🔴 자기가 «진입점» 이면 「진입점」 행 대신 「형태」다 (v8.184 · 체계 §4.1.1).
+    #    가리킬 위가 없고, 사슬형/지도형을 그 행이 가른다(체계 §3.4.1).
+    #    종전에는 `type: sdd_top` 이 이 갈림을 담았다.
+    #    🔴 `file` 만이다 — 「형태」는 «계열의 진입점»(사슬형/지도형)이 밝히는 것이고,
+    #       `directory`(폴더가 된 설계의 진입점)는 그 갈림을 갖지 않는다.
+    if kind == "sdd" and (doc.frontmatter.get("entrypoint") or "").strip() == "file":
+        need = ["형태"]
     # 🔴 «절 노드» 의 조각은 「ID 접두」를 진입점에 위임한다 (v8.181 · ADR-DS-0028).
     #    조각마다 선언을 두면 정본이 열넷으로 갈린다 — 용어표를 위임한 것과 같은 축이다.
-    if kind in ("sdd", "sdd_top") and not _is_fragment(root, doc)             and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
+    if kind == "sdd" and not _is_fragment(root, doc)             and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
         need.append("ID 접두")                    # 항목을 부여한 설계만
     out: list[Finding] = []
     # 🔴 라벨만 보면 «있는데 빈» 행을 통과시킨다 (2026-08-25).

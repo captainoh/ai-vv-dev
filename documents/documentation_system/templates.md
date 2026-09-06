@@ -408,7 +408,8 @@ source: [lib/core/sync/]
 
 ````markdown
 ---
-type: sdd_top
+type: sdd
+entrypoint: file
 updated: 2026-07-27
 status: reviewed
 implements: [SR-01, SR-02, SR-03]

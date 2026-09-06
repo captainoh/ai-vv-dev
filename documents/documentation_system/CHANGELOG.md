@@ -26,6 +26,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-06 | `v8.185` | [낱말 `SDD_Top` 과 파일명을 가른다](Changelog/change_log_2026-09-06_v8.185_word_vs_filename.md)<!--r320838829112--> | `04_format.md` §4.7.5 · `98_glossary.md` · `doc-sdd/SKILL.md` |
 | 2026-09-06 | `v8.184` | [`type: sdd_top` 을 회수한다](Changelog/change_log_2026-09-06_v8.184_sdd_top_retired.md)<!--r417314319106--> | `04_format.md` §4.1.1·§4.2.0·§4.2.4 · `05_lifecycle.md` · `check_docs.py` · skill 둘 |
 | 2026-09-06 | `v8.183` | [진입점의 «이름 규칙» 을 회수하고 검사 셋을 세운다](Changelog/change_log_2026-09-06_v8.183_name_lock_retired.md)<!--r504403724244--> | `04_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |
 | 2026-09-06 | `v8.182` | [번호 접두를 세 자리로 하고 `×10` 관행을 적는다](Changelog/change_log_2026-09-06_v8.182_number_prefix.md)<!--r717398145312--> | `04_format.md` §4.7.2 재작성 · §4.7.5 · §4.2 표기 정리 |

@@ -1,6 +1,6 @@
 ---
 type: template
-updated: 2026-09-02
+updated: 2026-09-06
 status: reviewed
 tag: t822565670541
 source:
@@ -393,11 +393,11 @@ source: [lib/core/sync/]
 > 접두는 **읽기 표지**다([파일이름]<!--r374691477882-->).
 > **`SDD_Top` 이라는 낱말은 «종류» 로 계속 쓴다** — 파일을 가리킬 때만 실제 이름으로 적는다.
 
-> **형태를 머리글 「형태」 행이 가른다**([체계 §3.4.1]<!--r750361799249--> · v8.73) — `type` 은 둘 다 `sdd_top` 이다.
+> **형태를 머리글 「형태」 행이 가른다**([체계 §3.4.1]<!--r750361799249--> · v8.73) — `type` 은 둘 다 `sdd` 이고, **진입점 선언**이 이것을 가른다(`v8.184`).
 >
 > | 형태 | 이 예시 | 지도형은 |
 > |---|---|---|
-> | 언제 | 큰 설계를 `sub/` 로 **쪼갰다**(기준 1) | 있던 설계들 **위에 얹었다**(기준 2) |
+> | 언제 | 큰 설계를 **여러 파일로 쪼갰다**(기준 1) | 있던 설계들 **위에 얹었다**(기준 2) |
 > | `implements` | 🟢 **갖는다** | ❌ 갖지 않는다 |
 > | `## 2` | Unit 목록 | **설계 ↔ Unit 대응표** |
 >
@@ -418,7 +418,7 @@ source: [lib/core/]
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) — 사슬은 **머리글 표**에 적는다(체계 §4.9 (2)) |
-| **형태** | **사슬형** — 큰 설계를 `sub/` 로 쪼갰다(체계 §3.4.1 기준 1) |
+| **형태** | **사슬형** — 큰 설계를 여러 파일로 쪼갰다(체계 §3.4.1 기준 1) |
 | **ID 접두** | **`SYNC`** — 이 설계의 항목은 `DD-SYNC-NN` (체계 §4.2.5) |
 
 ## 0. 이행 선언은 어디 있나
@@ -428,8 +428,8 @@ source: [lib/core/]
 
 ## 1. 전체 구조
 ```text
-[UI] ─ [App Service] ─┬─ [Storage Unit]  → sub/SDD_Storage.md
-                      └─ [Sync Unit]     → sub/SDD_Sync.md
+[UI] ─ [App Service] ─┬─ [Storage Unit]  → 020_SDD_storage.md
+                      └─ [Sync Unit]     → 010_SDD_sync.md
 ```
 
 ## 2. Unit 목록
@@ -1132,7 +1132,7 @@ status: reviewed
 | 정보 | 정본 |
 |------|------|
 | 요구 목록 | `MRS/MRS.md` |
-| 현재 설계 | `SDD/000_SDD_ai_agent_skills.md` (+ `sub/`) |
+| 현재 설계 | `SDD/000_SDD_ai_agent_skills.md` (+ `NNN_SDD_<이름>.md`) |
 | 완료 이력 | `Project_Task.md` |
 | 기능별 진행 상태 | 각 `Implementation/**/feature_task.md` frontmatter |
 | 자주 바뀌는 수치 | `metrics.md`(생성기가 작성) |

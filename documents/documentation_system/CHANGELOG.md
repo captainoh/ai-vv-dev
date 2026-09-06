@@ -26,6 +26,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-06 | `v8.187` | [`sub/` 한 단을 회수하고 개명 절차를 세웠다](Changelog/change_log_2026-09-06_v8.187_sub_retired.md)<!--r571443027732--> | 체계 조각 **6** · `templates.md` · `doc-sdd` · `doc-work` |
 | 2026-09-06 | `v8.186` | [개명을 마쳤다 · 「개명 전까지」 표기를 없앤다](Changelog/change_log_2026-09-06_v8.186_rename_done.md)<!--r878192820901--> | 체계 조각 **14** · 설계 **6** · 폴더 **2** · 참조 · 시험 5 |
 | 2026-09-06 | `v8.185` | [낱말 `SDD_Top` 과 파일명을 가른다](Changelog/change_log_2026-09-06_v8.185_word_vs_filename.md)<!--r320838829112--> | `040_format.md` §4.7.5 · `980_glossary.md` · `doc-sdd/SKILL.md` |
 | 2026-09-06 | `v8.184` | [`type: sdd_top` 을 회수한다](Changelog/change_log_2026-09-06_v8.184_sdd_top_retired.md)<!--r417314319106--> | `040_format.md` §4.1.1·§4.2.0·§4.2.4 · `050_lifecycle.md` · `check_docs.py` · skill 둘 |

@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-06
-status: draft
+status: closed
 tag: t471176198946
 ---
 
@@ -23,7 +23,7 @@ tag: t471176198946
 
 - [x] `gen-tags-to-design` 의 `then` 경로를 `050_SDD_tag_tool.md` 로
 - [x] 주석 **다섯**의 옛 경로를 실물로 — 셋이라 적었으나 둘이 더 있었다
-- [x] 세는 명령을 [Phase 198](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_198.md) 에 남겼다 · 검사 신설은 예정 `Q-215`
+- [x] 세는 명령을 [Phase 198](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_198.md)<!--r989537452956--> 에 남겼다 · 검사 신설은 예정 `Q-215`
 - [x] V5 확인 — 죽은 트리거·`then` 경로 0
 - [x] **시험 고정값도 낡아 있었다** — `test_change_contract.py` 경로 갱신
 - **G1 — 사용자 검토**: 죽은 자리 목록과 교정 · 예정 `Q-215` 등록
@@ -34,7 +34,7 @@ tag: t471176198946
 - [x] 참조·별명·`source:`·시험 경로 갱신
 - [x] V2·V3 확인
 - [x] **코드 네 자리가 `SyRS/SyRS.md` 를 박고 있었다** — 선언으로 옮겼다
-- **G2 — 사용자 검토**: 이동 뒤 오류 0 · 멈출 뻔한 검사 넷 → [Phase 199](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_199.md)
+- **G2 — 사용자 검토**: 이동 뒤 오류 0 · 멈출 뻔한 검사 넷 → [Phase 199](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_199.md)<!--r335443307968-->
 
 ## Phase 3 — `sub/` 제거와 조각 개명 🟡 (2026-09-06 · G3 대기)
 
@@ -42,13 +42,15 @@ tag: t471176198946
 - [x] `sub/` 의 파일 5 · 폴더 2 를 `SDD/` 로
 - [x] 조각 15 를 `NNN_<이름>.md` 로 — 절 번호 `×10`(`Q-212`)
 - [x] V2·V3·V4 확인
-- **G3 — 사용자 검토**: 분모(846·615)와 이동 결과 → [Phase 200](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_200.md)
+- **G3 — 사용자 검토**: 분모(846·615)와 이동 결과 → [Phase 200](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_200.md)<!--r546423717934-->
 
-## Phase 4 — 규격 갱신과 마감 ⬜
+## Phase 4 — 규격 갱신과 마감 🟢
 
-- [ ] 체계 §1.2·§1.3·§3.4·§4.7.5 에서 `sub/` 서술 회수
-- [ ] 변경로그 · 예정 `Q-212` 닫기(닻 승계)
-- [ ] `walkthrough.md` 작성 · `Project_Task` §3 이동
+- [x] `sub/` 서술 회수 — **7문서 15자리**(계획의 4절보다 넓었다)
+- [x] **곁들여** — 회수된 `sdd_top` 잔존 1 을 `templates.md` 에서 걷었다
+- [x] **수용된 권고** — 개명 절차를 [체계 §4.3.1]<!--r813540782699--> 과 `doc-work` §1.7 에 세웠다
+- [x] 변경로그 `v8.187` · 예정 `Q-212` 닫기(닻 `t726255004540` 승계)
+- [x] `walkthrough.md` 작성 · `Project_Task` §3 **447차**
 - **G4 — 사용자 검토**: 마감
 
 ## 범위 밖
@@ -58,6 +60,10 @@ tag: t471176198946
 - 다른 저장소의 개명
 
 ## 변경이력
+
+- **2026-09-06 (5차)** — Phase 4 를 마쳤다. `sub/` 서술이 **계획의 4절이 아니라 7문서 15자리**였다 —
+  절 번호로 범위를 잡은 것이 좁았다. 사용자가 수용한 권고에 따라
+  **개명 절차**를 규격에 세웠다. 447차로 마감.
 
 - **2026-09-06 (4차)** — Phase 3 을 마쳤다. `sub/` 를 걷고 조각 14 를 `×10` 로 옮겨
   예정 `Q-212` 의 어긋남 넷이 함께 풀렸다. `G3` 대기.

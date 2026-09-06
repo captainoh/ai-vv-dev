@@ -26,7 +26,7 @@ tag: t330044044420
 - [x] 버린 대안을 남긴다 — 0028 에 여섯, 0029 에 셋 — `type` 다중값 · `entry` 낱말 · `none` 명시 · 원래 type 물려받기
 - [x] `relates` 를 단다 — `ADR-DS-0016`·`ADR-DS-0010`·`ADR-DS-0022`
 - [x] `Decisions/README.md` 지도에 두 줄
-- **G1 — 사용자 검토**: ADR 둘의 결정문과 버린 대안 → 진척은 [Phase 152](../../Implementation/documentation_system/doc_rules/feature_task/phase_152.md)
+- **G1 — 사용자 검토**: ADR 둘의 결정문과 버린 대안 → 진척은 [Phase 152](../../Implementation/documentation_system/doc_rules/feature_task/phase_152.md)<!--r671300511259-->
 
 ## Phase 2 — 체계 개정 ✅ (2026-09-06 · `v8.181`·`v8.182` · G2 승인)
 
@@ -40,9 +40,9 @@ tag: t330044044420
 - [x] 체계 §4.7.2 에 **밀 때의 Tag 절차**와 **하위 폴더 갈래** 추가 — `000_SDD_<project>` · `NNN_SDD_<Unit>`
 - [ ] 체계 §4.2.0 에서 `sdd_top` 회수를 **예고**한다(회수는 Phase 6)
 - [x] 변경로그 `Changelog/change_log_2026-09-06_v8.181_entrypoint.md`
-- [x] `doc-place`·`doc-sdd`·`doc-work` 갱신 → [Phase 182](../../Implementation/skills/doc_procedure/feature_task/phase_182.md) — **`doc-verify` 는 Phase 5**
+- [x] `doc-place`·`doc-sdd`·`doc-work` 갱신 → [Phase 182](../../Implementation/skills/doc_procedure/feature_task/phase_182.md)<!--r707646838818--> — **`doc-verify` 는 Phase 5**
 - **§4.7.5 의 「진입점」 행은 여기서 안 지운다** — Phase 5 다
-- **G2 — 사용자 검토**: 개정 초안과 변경로그 → 진척은 [Phase 153](../../Implementation/documentation_system/doc_rules/feature_task/phase_153.md)
+- **G2 — 사용자 검토**: 개정 초안과 변경로그 → 진척은 [Phase 153](../../Implementation/documentation_system/doc_rules/feature_task/phase_153.md)<!--r832247749361-->
 
 ## Phase 3 — 부착 ✅ (2026-09-06 · G3 승인)
 
@@ -91,7 +91,7 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - [x] V3·V5·V6 확인 — **전후 비교로 잰다**
 - [x] 조각 **위임 면제 셋**(`W14`·`D12`·`L2`)을 함께 세웠다
 - [x] 시험 **다섯**을 새 계약으로 옮겼다
-- **G4 — 사용자 검토**: V3·V6 전후 대조 결과 → 진척은 [Phase 195](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md)
+- **G4 — 사용자 검토**: V3·V6 전후 대조 결과 → 진척은 [Phase 195](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md)<!--r900513797764-->
 
 ## Phase 5 — 이름 규칙 회수 ✅ (2026-09-06 · `v8.183` · G5 승인)
 
@@ -100,7 +100,7 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - [x] 새 검사 셋 — `file` 중복 · `directory` 짝 없음 · 짝 있는데 선언 없음
 - [x] V4 확인 후 기준선 갱신
 - [x] 등재처 **다섯**에 넣었다 — `검사 D3` 가 자리를 알려 줬다
-- **G5 — 사용자 검토**: 새 검사 셋의 초기 지적 수(**0**) → 진척은 [Phase 196](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_196.md) · [Phase 183](../../Implementation/skills/doc_procedure/feature_task/phase_183.md)
+- **G5 — 사용자 검토**: 새 검사 셋의 초기 지적 수(**0**) → 진척은 [Phase 196](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_196.md)<!--r972410997927--> · [Phase 183](../../Implementation/skills/doc_procedure/feature_task/phase_183.md)<!--r548642234459-->
 
 ## Phase 6 — `sdd_top` 회수 ✅ (2026-09-06 · `v8.184`)
 

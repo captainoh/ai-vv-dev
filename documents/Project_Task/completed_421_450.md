@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-05
+updated: 2026-09-06
 status: reviewed
 entrypoint: directory
 tag: t504423574835
@@ -40,6 +40,7 @@ tag: t504423574835
 | 441 | 2026-09-05 | [표면 검사 요약을 지적보다 «먼저» 찍게 했다](completed_421_450/entry_2026-09-05_surface_summary_first.md)<!--r630969958438--> | — |
 | 442 | 2026-09-05 | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 올렸다](completed_421_450/entry_2026-09-05_third_party_readability.md)<!--r534843943855--> | — |
 | 443 | 2026-09-05 | [품은 module 사슬의 두 결손을 메웠다](completed_421_450/entry_2026-09-05_module_chain_gaps.md)<!--r123475417160--> | — |
-| 444 | 2026-09-06 | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](completed_421_450/entry_2026-09-06_entrypoint_declaration.md) | — |
-| 445 | 2026-09-06 | [낱말 `SDD_Top` 과 파일명을 갈랐다](completed_421_450/entry_2026-09-06_word_vs_filename.md) | — |
-| 446 | 2026-09-06 | [개명을 마치고 「개명 전까지」 표기를 없앴다](completed_421_450/entry_2026-09-06_rename_done.md) | — |
+| 444 | 2026-09-06 | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](completed_421_450/entry_2026-09-06_entrypoint_declaration.md)<!--r127612012637--> | — |
+| 445 | 2026-09-06 | [낱말 `SDD_Top` 과 파일명을 갈랐다](completed_421_450/entry_2026-09-06_word_vs_filename.md)<!--r192596863415--> | — |
+| 446 | 2026-09-06 | [개명을 마치고 「개명 전까지」 표기를 없앴다](completed_421_450/entry_2026-09-06_rename_done.md)<!--r875159653758--> | — |
+| 447 | 2026-09-06 | [사슬 진입점을 옮기고 `sub/` 한 단을 걷었다](completed_421_450/entry_2026-09-06_chain_entry_rename.md)<!--r726255004540--> | — |

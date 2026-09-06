@@ -66,7 +66,7 @@ tag: t291205657676
 
 | 자리 | 문장 |
 |---|---|
-| `03a_hook_doc.md` L339 | 「대상 저장소에 있으면 그것을 쓰는 갈래는 기각했다」 |
+| `031_hook_doc.md` L339 | 「대상 저장소에 있으면 그것을 쓰는 갈래는 기각했다」 |
 | `tag_tool_design.md` L301 | 「경계 주석을 새로 두는 안은 그래서 기각했다」 |
 | `typed_manifest_design.md` L321 | 「§2.4 에서 기각한 평면 경로표는 매번 고쳐야 했다」 |
 
@@ -82,7 +82,7 @@ grep -rnE "^#{3,5}.*(버린 대안|기각)" documents/SDD/
 ```
 
 **절이 셋뿐이고 셋 다 그 ADR 이 이미 「`SDD` 가 맞다」로 판정한 자리다** —
-`documentation_system_design.md` §기각 · `02_overview.md` §버린 대안 · `03c_hook_code.md` §3.4.
+`documentation_system_design.md` §기각 · `020_overview.md` §버린 대안 · `033_hook_code.md` §3.4.
 
 ## 6. 한계
 

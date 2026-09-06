@@ -5,9 +5,9 @@ status: draft
 tag: t281039382772
 implements: [DD-RM-02]
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md
-  - documents/SDD/sub/020_SDD_rule_monitoring/03c_hook_code.md
-  - documents/SDD/sub/020_SDD_rule_monitoring/03d_hook_session.md
+  - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
+  - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
+  - documents/SDD/020_SDD_rule_monitoring/034_hook_session.md
 ---
 
 # hook 층 — `H1`~`H11` — 계획
@@ -15,10 +15,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **정해진 시점에 harness 가 자동으로 부르는 다섯**이다. 판정하지 않고 «알리거나 되먹인다». |
-| **상위** | [`SDD` §3](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3 |
+| **상위** | [`SDD` §3](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §3 |
 | **진척** | [feature_task.md](feature_task.md)<!--r680742804093--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §3](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §3](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -99,7 +99,7 @@ source:
 ### 6.3 트랙 B 10단계 — hook `H5` 등재 (2026-08-02 · 착수 전) [계획서 §6.3 hook등재]<!--t218229159571-->
 
 > **이 절은 «앞 문서화» 다**(작업 원칙 [WP-27]<!--r755489042361--> (1)). 코드를 건드리기 전에 적는다.
-> **구조는 [`SDD` §3](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.2 가 갖는다** — 여기는 **순서와 확인 기준**만.
+> **구조는 [`SDD` §3](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.2 가 갖는다** — 여기는 **순서와 확인 기준**만.
 
 ```text
 10단계  check_answer.py 두 가지 보강        stop_hook_active · judge() 2층 분리
@@ -136,7 +136,7 @@ source:
 
 **결과 (2026-08-02)** — 1단까지 도달했고 **2단은 실측으로 막혔다.**
 발화율 **83%**(42턴 중 35턴 · 전부 `R1`)이라 되먹임으로 올리면 대화가 성립하지 않는다.
-수치와 판단 근거는 [`SDD` §3](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.2 ·
+수치와 판단 근거는 [`SDD` §3](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.2 ·
 경위는 [feature_task.md](feature_task.md)<!--r680742804093--> Phase 16 이 갖는다.
 
 ### 6.7 4단계 `H3` — 되먹임 전환과 발화율 실측 (2026-08-04 · 완료)
@@ -174,7 +174,7 @@ source:
 
 > **옛 번호를 잇지 않는다** — §3 의 `6.x` 는 옛 Unit 계획서에서 옮겨 온 것이고
 > 이것은 새로 만든 것이다. 없는 계보를 만들면 인용이 엉킨다.
-> **구조는 [`SDD` §3](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.7 이 갖는다** — 여기는 **순서와 확인 기준**만.
+> **구조는 [`SDD` §3](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.7 이 갖는다** — 여기는 **순서와 확인 기준**만.
 
 ```text
 1단계  SyRS 에 SR-40 등재                 §0 원천 · §1.1 요구 · §5 미충족
@@ -204,7 +204,7 @@ source:
 
 ## 변경이력
 
-- **2026-09-03** — **Phase 152: hook `H10` 이 «개명» 을 읽게 했다** — `git status --porcelain` 의 `R  옛 -> 새` 를 통째로 경로로 써서 `OSError` 로 죽었고, hook 은 막지 않으므로 **「검토 없이 지나갔다」만** 남겼다. 같은 저장소의 `check_all.changed_test_inputs()` 가 이미 옳은 꼴을 쓰고 있었다 — 한쪽만 고쳐져 있던 것이다(작업 원칙 [WP-3.7]<!--r599264244146-->). 함께 `07_tests.md` 의 시험 경계 표에서 빠져 있던 `H10` 을 채웠다.
+- **2026-09-03** — **Phase 152: hook `H10` 이 «개명» 을 읽게 했다** — `git status --porcelain` 의 `R  옛 -> 새` 를 통째로 경로로 써서 `OSError` 로 죽었고, hook 은 막지 않으므로 **「검토 없이 지나갔다」만** 남겼다. 같은 저장소의 `check_all.changed_test_inputs()` 가 이미 옳은 꼴을 쓰고 있었다 — 한쪽만 고쳐져 있던 것이다(작업 원칙 [WP-3.7]<!--r599264244146-->). 함께 `090_tests.md` 의 시험 경계 표에서 빠져 있던 `H10` 을 채웠다.
 
 - **2026-09-03** — `H1` 을 «작업공간» 이 아니라 «그 프로젝트» 에서 찾게 바꿨고, `H4` 의 「새로 썼나」 근거를 파일명 날짜에서 «어느 파일인가» 로 옮겼다(체계 `v8.169`). 🔴 **«새로 썼나»/«고쳤나» 구별은 잃었다** — 그 몫은 나이 환기가 받는다. 경위는 [`handoff_relocation`](../../../Works/handoff_relocation/walkthrough.md)<!--r563530290716--> 가 갖는다.
 

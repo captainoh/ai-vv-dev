@@ -269,7 +269,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
 **`--external` 은 아래 생성기 차례에 «없다»** 🔴 — 캐시를 통째로 다시 만드는 것이라
 매번 돌 일이 아니다. **`검사 D37` 이 울 때만** 돈다.
 
-**정확한 인자와 차례는 [`SDD_tag_tool`](../../documents/SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> 이 갖는다**
+**정확한 인자와 차례는 [`SDD_tag_tool`](../../documents/SDD/050_SDD_tag_tool.md)<!--r400381723350--> 이 갖는다**
 (2026-09-05 신설 · [경위](../../documents/Works/recall_gaps/walkthrough.md)<!--r215832105293-->).
 
 **생성기 차례**

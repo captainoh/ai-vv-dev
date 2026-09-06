@@ -31,8 +31,8 @@ tag: t878192820901
 | 전 | 후 |
 |---|---|
 | `SDD/SDD_Top.md` | **`SDD/000_SDD_ai_agent_skills.md`** |
-| `sub/SDD_deploy.md` + 폴더 | **`sub/010_SDD_deploy.md`** + 폴더 |
-| `sub/SDD_rule_monitoring.md` + 폴더 | **`sub/020_SDD_rule_monitoring.md`** + 폴더 |
+| `sub/SDD_deploy.md` + 폴더 | **`010_SDD_deploy.md`** + 폴더 |
+| `sub/SDD_rule_monitoring.md` + 폴더 | **`020_SDD_rule_monitoring.md`** + 폴더 |
 | `sub/SDD_skills` · `_documentation_system` · `_tag_tool` | **`030_`·`040_`·`050_`** |
 
 ## 왜 지금인가

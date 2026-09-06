@@ -10,7 +10,7 @@ tag: t318141080194
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SR-45](../../../../SyRS/000_SyRS_ai_agent_skills.md)<!--r779814695026--> 이행 보강 — *「돌지 못한 편집은 그 사실이 남는다」* |
-| **변경 대상** | `check_surface` · `gen_surface_prompt` · [`SDD` §3.11](../../../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | `check_surface` · `gen_surface_prompt` · [`SDD` §3.11](../../../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756--> |
 | **경위** | 예정 `Q-176` — 회차마다 다른 이유로 실패한다 |
 | **성격** | 누적. 0단(재기) → A안(고치기) 순서다 |
 
@@ -34,9 +34,9 @@ cannot prompt for, so it was auto-denied
 | 결과 | 파일 | 줄 수 |
 |---|---|---:|
 | 실패 | `OCD/OCD.md` | **56** |
-| 실패 | `SDD/sub/SDD_Core.md` | 254 |
-| 성공 | `SDD/sub/SDD_installer.md` → `SDD_Top` | 149 |
-| 성공 | `SDD/sub/030_SDD_skills.md` → `SDD_Top` | 149 |
+| 실패 | `SDD/SDD_Core.md` | 254 |
+| 성공 | `SDD/SDD_installer.md` → `SDD_Top` | 149 |
+| 성공 | `SDD/030_SDD_skills.md` → `SDD_Top` | 149 |
 
 **56줄짜리가 죽고 149줄짜리가 통과했다.** 같은 실행 안에서 갈렸으므로 **비결정적**이다.
 **세는 규칙**: 「새로 볼 줄이 없다」 4건은 검토자를 부르지 않았으므로 분모에서 뺀다 —
@@ -78,7 +78,7 @@ Windows 명령줄 한계는 **32,767자**다. 인자에 실으면 그 자리에�
 | 파일 | 앞 회차 | 이번 |
 |---|---|---|
 | `OCD/OCD.md` | 🔴 `read_file` 권한 거부 | 🟢 **물음 5 · 지적 0** |
-| `SDD/sub/SDD_Core.md` | 🔴 `read_file` 권한 거부 | 🟢 **물음 3 · 지적 2** |
+| `SDD/SDD_Core.md` | 🔴 `read_file` 권한 거부 | 🟢 **물음 3 · 지적 2** |
 
 **실호출 2 중 실패 0** — 앞 회차의 50% 가 **0%** 가 됐다.
 

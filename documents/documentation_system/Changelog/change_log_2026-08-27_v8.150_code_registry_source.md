@@ -9,7 +9,7 @@ tag: t207192966183
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 041_checks.md §4.6<!--r111260224460--> · `SDD/sub/020_SDD_rule_monitoring/02_overview.md` §2.4 · 두 skill §4 |
+| **대상** | 041_checks.md §4.6<!--r111260224460--> · `SDD/020_SDD_rule_monitoring/020_overview.md` §2.4 · 두 skill §4 |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 2026-08-27 의 판단이다 |
 

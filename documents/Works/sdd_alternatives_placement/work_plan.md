@@ -10,7 +10,7 @@ tag: t927326050059
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 이 작업으로 닫혔다 — 완료 항목은 282차 |
-| **변경 대상** | `SDD/sub/050_SDD_tag_tool.md` §7.10 · `SDD/sub/020_SDD_rule_monitoring/03c_hook_code.md` |
+| **변경 대상** | `SDD/050_SDD_tag_tool.md` §7.10 · `SDD/020_SDD_rule_monitoring/033_hook_code.md` |
 | **진척** | [work_task.md](work_task.md)<!--r904546762909--> · 결과는 [walkthrough](walkthrough.md)<!--r250938428894--> |
 
 ## 1. 배경·목적
@@ -44,8 +44,8 @@ tag: t927326050059
 
 | 대상 | 영향 | 조치 |
 |------|------|------|
-| `SDD/sub/050_SDD_tag_tool.md` | 한 줄 추가 | 판정 근거 |
-| `SDD/sub/020_SDD_rule_monitoring/03c_hook_code.md` | 한 줄 추가 | 판정 근거 |
+| `SDD/050_SDD_tag_tool.md` | 한 줄 추가 | 판정 근거 |
+| `SDD/020_SDD_rule_monitoring/033_hook_code.md` | 한 줄 추가 | 판정 근거 |
 | `Project_Task.md` | 항목 마감 | 닻 승계 |
 
 ## 5. 검증 계획

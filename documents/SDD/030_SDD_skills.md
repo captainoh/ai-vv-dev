@@ -15,8 +15,8 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
-| **하위** | [`Implementation/skills/`](../../Implementation/) — 각 스킬 묶음의 계획서 |
+| **상위** | [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **하위** | [`Implementation/skills/`](../Implementation/) — 각 스킬 묶음의 계획서 |
 | **성격** | 「스킬 층이 지금 어떤 구조인가」. **사용법은 각 `SKILL.md` 가 갖는다**(SSOT) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -29,9 +29,9 @@ source:
 
 ## 0. 어느 절이 어느 요구를 이행하나
 
-> **이행 선언은 [이행선언](../../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
+> **이행 선언은 [이행선언](../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
 > **여기 표를 두지 않는다** 🔴 — 두면 같은 내용이 두 곳이 되어 한쪽만 고쳐진다
-> ([체계 §3.4.2](../../documentation_system/031_chain.md)<!--r399211200371-->).
+> ([체계 §3.4.2](../documentation_system/031_chain.md)<!--r399211200371-->).
 
 ---
 
@@ -41,7 +41,7 @@ source:
 |---|---|
 | **실행 순서** — 무엇을 어떤 차례로 | **규칙 전문** — 절 번호로 가리킨다 |
 | **판정 질문** — 갈림길에서 무엇을 묻나 | 배경·근거 — `Decisions/`·`Analysis/` |
-| 명령어 사용법 | 설치·검증 절차 — [`Guide/`](../../Guide/install.md)<!--r701349874799--> |
+| 명령어 사용법 | 설치·검증 절차 — [`Guide/`](../Guide/install.md)<!--r701349874799--> |
 
 **규칙을 베끼지 않는 이유가 이 층의 핵심 제약이다.**
 베끼는 순간 **네 번째 파생본**이 되고, 정본이 바뀌면 조용히 갈라진다.
@@ -64,7 +64,7 @@ skills/<name>/
 | `description` | 🔴 **모델이 이것을 보고 부를지 정한다** — *"언제 쓰나"* 를 담는다 |
 | `allowed-tools` | Claude 전용. 다른 CLI 는 `skill_fm` 규칙이 처리한다(§3) |
 
-**부속 셋은 다섯 스킬만 갖는다**(2026-08-23 실측) — 실측은 [`Analysis`](../../Analysis/skill_layer_survey.md)<!--r409616123056--> §3.
+**부속 셋은 다섯 스킬만 갖는다**(2026-08-23 실측) — 실측은 [`Analysis`](../Analysis/skill_layer_survey.md)<!--r409616123056--> §3.
 없는 것이 정상이다. `SKILL.md` 하나로 끝나는 것이 다수다.
 
 **본문이 갖출 것은 셋이다.** 절 이름까지 맞추지는 않는다.
@@ -103,7 +103,7 @@ skills/<name>/
 **`pilot-hello` 는 이 셋에서 «영구 면제» 다** — 「손댈 때 함께」가 아니다.
 **제품이 아니라 대조군**이고(§2) 담을 용어가 0 개라, 손대는 날이 와도 판단이 같다.
 **그러므로 그 하나는 분모에서 뺀다.** 개수는 실측이 갖는다 — 여기 적지 않는다.
-근거와 버린 대안: [ADR-0010](../../Decisions/0010_pilot_hello_spec_exemption.md)<!--r340398109046-->
+근거와 버린 대안: [ADR-0010](../Decisions/0010_pilot_hello_spec_exemption.md)<!--r340398109046-->
 
 ### 1.2 🔴 엔진은 어디 사나 — 「공유하는가」가 가른다 [엔진자리]<!--t316439777549-->
 
@@ -136,7 +136,7 @@ skills/<name>/
 
 **어긋날 수 있는 갈래는 copy 하나뿐이다** — 나머지 둘은 저장소가 곧 실물이다.
 
-> **`version:` 은 2026-08-29 에 «회수» 됐다** — [ADR-0024](../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->.
+> **`version:` 은 2026-08-29 에 «회수» 됐다** — [ADR-0024](../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->.
 > 종전 근거는 *「어느 CLI 가 구버전인지 볼 방법이 이것뿐이다」* 였는데 **「이것뿐」이 틀렸다.**
 > **순환이었다** — 그 필드가 값을 하려면 「바뀌면 올린다」가 지켜져야 하는데,
 > 안 지켜지는 것이 바로 잡으려던 문제다. 실측: 같은 날 여섯을 고치고 하나도 안 올렸다.
@@ -164,7 +164,7 @@ skills/<name>/
 **한 체계의 층**이라 규칙이 바뀌면 셋이 함께 낡는다. 실증: 체계 `v8.124`·`v8.126` 이
 이틀 사이에 셋 다 낡게 만들었고 **12곳을 한 번에** 고쳤다.
 
-**순서는 [`doc-work`](../../../skills/doc-work/SKILL.md) §1.6 이 갖는다** — 어느 층을 먼저 여나는 절차이지 설계가 아니다.
+**순서는 [`doc-work`](../../skills/doc-work/SKILL.md) §1.6 이 갖는다** — 어느 층을 먼저 여나는 절차이지 설계가 아니다.
 
 **묶음이 `Implementation/skills/<묶음>/` 의 단위다.** 스킬 하나마다 폴더를 만들지 않는다 —
 함께 바뀌는 것을 갈라 두면 **한쪽만 고치는 일이 생긴다.**
@@ -173,9 +173,9 @@ skills/<name>/
 
 | 묶음 | Feature |
 |---|---|
-| 문서 절차 | [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> |
-| **저장소 운용** | [`repo_ops`](../../Implementation/skills/repo_ops/feature_plan.md)<!--r181589982462--> **(2026-08-09 신설)** |
-| 변환 | [`pandoc_slide`](../../Implementation/skills/pandoc_slide/feature_plan.md)<!--r318201048385--> |
+| 문서 절차 | [`doc_procedure`](../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> |
+| **저장소 운용** | [`repo_ops`](../Implementation/skills/repo_ops/feature_plan.md)<!--r181589982462--> **(2026-08-09 신설)** |
+| 변환 | [`pandoc_slide`](../Implementation/skills/pandoc_slide/feature_plan.md)<!--r318201048385--> |
 | 문서 도구 · 파일럿 | **없다** — `change-contract` 는 `boundary` 가 다르고 `pilot-hello` 는 제품이 아니다 |
 
 ---
@@ -188,8 +188,8 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 | `boundary` | 내용 |
 |---|---|
 | 원본 | `skills/` 뿐이다. 배포본을 고치면 다음 동기화에 덮인다(overwrite) |
-| 등록 | `manifest.yaml` — 절차는 [`Guide/workflow`](../../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본 |
-| 인식 확인 | `/skills` 목록이 아니라 **직접 호출**로 한다([`Guide/verify`](../../Guide/verify.md)<!--r285635143294--> §2-1) |
+| 등록 | `manifest.yaml` — 절차는 [`Guide/workflow`](../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본 |
+| 인식 확인 | `/skills` 목록이 아니라 **직접 호출**로 한다([`Guide/verify`](../Guide/verify.md)<!--r285635143294--> §2-1) |
 
 ---
 
@@ -232,8 +232,8 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 
 ## 5.1 들이는 절차는 «부를 수 있는 형태» 여야 한다 — [SR-36]<!--r819939602229--> [옮김절차]<!--t394192543430-->
 
-**절차는 이미 있다.** [체계 §10](../../documentation_system/100_adoption.md)<!--r219492372410--> 이 규칙을,
-[Guide/doc_migration](../../Guide/doc_migration.md)<!--r386066372161--> 이 도구 사용법을 갖는다.
+**절차는 이미 있다.** [체계 §10](../documentation_system/100_adoption.md)<!--r219492372410--> 이 규칙을,
+[Guide/doc_migration](../Guide/doc_migration.md)<!--r386066372161--> 이 도구 사용법을 갖는다.
 **없는 것은 절차가 아니라 그것을 부르는 자리**다 — [SR-36]<!--r819939602229--> 이 진단한 그대로다.
 
 | 담는다 | 안 담는다 |
@@ -266,7 +266,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 | **설정은 사람이 둔다**는 것 | 설정 목록 — `Guide/system_internals` §6 |
 
 **함정 첫째가 이 skill 을 만든 이유다** — `seed_docs.py` 는 **설정을 하나도 심지 않는데**
-그 사실이 도구 출력 어디에도 없다. [`adopt_in_new_workspace`](../../Guide/adopt_in_new_workspace.md)<!--r915970382932--> §7 이 「알려진 한계」로만 적고 있었다.
+그 사실이 도구 출력 어디에도 없다. [`adopt_in_new_workspace`](../Guide/adopt_in_new_workspace.md)<!--r915970382932--> §7 이 「알려진 한계」로만 적고 있었다.
 
 ### 셋 중 «둘만» skill 이다
 
@@ -280,7 +280,7 @@ CLI 별 배포 방식(junction · copy · merge-block · transform)은
 skill 은 *「AI 가 무엇을 되풀이하나」* 로 갈린다 — [SR-36]<!--r819939602229--> 이 「되풀이」를 조건으로 적은 그대로다.
 
 `OC-0012` 는 사람이 clone 하고 배포기를 돌리는 일이고, 두 스크립트가 `-DryRun` 과
-「남은 작업」 출력을 스스로 갖는다. skill 로 두면 [Guide/adopt_in_new_workspace](../../Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1 을 옮겨 적는 것이 된다.
+「남은 작업」 출력을 스스로 갖는다. skill 로 두면 [Guide/adopt_in_new_workspace](../Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1 을 옮겨 적는 것이 된다.
 
 ---
 
@@ -289,15 +289,15 @@ skill 은 *「AI 가 무엇을 되풀이하나」* 로 갈린다 — [SR-36]<!--
 | 무엇 | 어디에 |
 |---|---|
 | 각 스킬의 사용법 | 그 스킬의 `SKILL.md` |
-| 왜 그렇게 정했나 | [`Decisions/`](../../Decisions/0001_change_contract_design.md)<!--r664921806324--> · 각 계획서 |
-| 만든 경위(박제) | [`Works/skillization`](../../Works/skillization/work_plan.md)<!--r196404732546--> · [`Works/register_antigravity_skill`](../../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
-| 설치·검증 절차 | [`Guide/`](../../Guide/install.md)<!--r701349874799--> |
+| 왜 그렇게 정했나 | [`Decisions/`](../Decisions/0001_change_contract_design.md)<!--r664921806324--> · 각 계획서 |
+| 만든 경위(박제) | [`Works/skillization`](../Works/skillization/work_plan.md)<!--r196404732546--> · [`Works/register_antigravity_skill`](../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
+| 설치·검증 절차 | [`Guide/`](../Guide/install.md)<!--r701349874799--> |
 
 ---
 
 ## 변경이력
 
-- **2026-08-29 (3차)** — **`version:` 을 회수했다**([ADR-0024](../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->) —
+- **2026-08-29 (3차)** — **`version:` 을 회수했다**([ADR-0024](../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->) —
   §1.1 필드 표에서 빼고 §1.3 을 **「배포 신선도 — 해시로 잰다」** 로 교체했다.
   🔴 **약속은 옳았고 「이것뿐이다」가 틀렸다** — 어긋날 수 있는 배포는 copy 하나이고,
   그마저 «사람이 올려야» 잡히는데 그 규율이 없는 것이 문제였다(순환).
@@ -305,7 +305,7 @@ skill 은 *「AI 가 무엇을 되풀이하나」* 로 갈린다 — [SR-36]<!--
 
 - **2026-08-29 (2차)** — **§1.1 에 「계측기가 셋 중 둘을 잰다」를 적었다.**
   「언제 부르나」 열이 붙기 전까지 **8/15 인 것을 손으로 알아야** 했다.
-  경위: [`skill_when_to_call`](../../Works/skill_when_to_call/walkthrough.md)<!--r755058214479-->.
+  경위: [`skill_when_to_call`](../Works/skill_when_to_call/walkthrough.md)<!--r755058214479-->.
 
 - **2026-08-29** — **§5.2 신설**(`doc-seed`) · §2 묶음 표에 **들이기 짝**을 열었다.
   **`doc-migrate` 가 묶음 표에 없었다** — 구현 계획서는 아홉을 적는데 이 설계가 여덟이었다.
@@ -319,21 +319,21 @@ skill 은 *「AI 가 무엇을 되풀이하나」* 로 갈린다 — [SR-36]<!--
   **근거로 삼던 수치가 어긋나 있었다** — 박제의 배너·용어표·`version` **셋 다**이며
   `version` 은 그 문서 안에서 검산된다(§1 은 스킬 10, §5 는 합이 11).
   §1.3 의 `version:` 은 **소급하지 않는다** — 값이라 예를 만들지 않는다.
-  경위: [`skill_spec_retrofit`](../../Works/skill_spec_retrofit/walkthrough.md)<!--r537623677388-->
+  경위: [`skill_spec_retrofit`](../Works/skill_spec_retrofit/walkthrough.md)<!--r537623677388-->
 
 - **2026-08-23** — **사슬 층별 skill 셋을 「문서 절차」 묶음에 더했다**(§2) —
   `doc-ocd`·`doc-syrs`·`doc-sdd`·`doc-impl`. **한 체계의 층이라 함께 낡는다** —
   체계 `v8.124`·`v8.126` 이 이틀 사이에 셋 다 낡게 만들었고 12곳을 한 번에 고쳤다.
-  경위: [`chain_skills_alignment`](../../Works/chain_skills_alignment/walkthrough.md)<!--r772884892354-->
+  경위: [`chain_skills_alignment`](../Works/chain_skills_alignment/walkthrough.md)<!--r772884892354-->
 
 
 - **2026-08-14** — **실물 기준으로 채웠다** — §1.1(구성·본문 셋) · §1.2(엔진 위치) ·
   §1.3(`version:`) · §1.4(분량 상한 없음) · **§4 감시** · **§5 정본 자리** 신설.
   종전 §4 「여기 없는 것」은 **§6** 으로 밀렸다(인바운드 참조는 §1·§2 뿐이라 무해하다).
   **가장 큰 발견은 §1.2 다** — 엔진이 두 자리에 살고 가르는 축이 **「공유하는가」**인데
-  설계에 한 줄도 없었다. 수치는 [`Analysis`](../../Analysis/skill_layer_survey.md)<!--r409616123056--> 가 갖는다(작업 원칙 [WP-21]<!--r476959438020-->).
+  설계에 한 줄도 없었다. 수치는 [`Analysis`](../Analysis/skill_layer_survey.md)<!--r409616123056--> 가 갖는다(작업 원칙 [WP-21]<!--r476959438020-->).
   **규정 넷은 소급하지 않는다** — 절 규격·`version:` 은 「손댈 때 함께」다.
-  경위: [`Works/skill_layer_fill`](../../Works/skill_layer_fill/work_plan.md)<!--r218628221406-->.
+  경위: [`Works/skill_layer_fill`](../Works/skill_layer_fill/work_plan.md)<!--r218628221406-->.
 
 - **2026-08-04** — **`doc-trace` 를 문서 절차 묶음에 더했다**(§2). 사용자 승인.
   `SyRS` [SR-36]<!--r819939602229--> 이 비워 둔 자리 하나를 채운다 — hook `H3` 가 *"검토할 때다"* 까지만 말하고

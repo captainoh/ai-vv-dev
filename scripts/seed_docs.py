@@ -227,7 +227,7 @@ def drop_meta_quotes(block: str) -> str:
 def blank_header(block: str) -> str:
     """머리글 표의 «값» 칸을 자리 표시로 바꾼다 — 행(라벨)은 남긴다.
 
-    🔴 본보기의 머리글 표에는 예시 «값» 이 들어 있다(`[SDD_Sync](../SDD/sub/SDD_Sync.md)`).
+    🔴 본보기의 머리글 표에는 예시 «값» 이 들어 있다(`[SDD_Sync](../SDD/SDD_Sync.md)`).
        그대로 심으면 **깨진 링크**가 되고 `검사 E3` 가 그 자리에서 운다(2026-08-29 실증).
        라벨은 `검사 D12`(계열별 필수 행)가 요구하므로 남기고 값만 비운다.
     """

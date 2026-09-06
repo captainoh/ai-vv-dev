@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [SDD_tag_tool](../../../../SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-06` |
+| **상위** | [SDD_tag_tool](../../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-06` |
 | **변경 대상** | `scripts/gen_tags.py` |
 | **경위** | 조율형 [work_plan](../../../../Works/frontmatter_file_anchor/work_plan.md)<!--r882890750968--> — **단계 B~D** |
 

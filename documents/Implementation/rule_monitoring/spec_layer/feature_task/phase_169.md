@@ -9,7 +9,7 @@ tag: t723538240350
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` · `SDD/sub/020_SDD_rule_monitoring/` · `documentation_system/041_checks.md` |
+| **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` · `SDD/020_SDD_rule_monitoring/` · `documentation_system/041_checks.md` |
 | **경위** | 조율형 [`task_staleness_check`](../../../../Works/task_staleness_check/work_plan.md)<!--r848056311167--> — **A단** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 · ⬜ **미착수**

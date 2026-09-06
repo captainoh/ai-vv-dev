@@ -18,7 +18,7 @@ skills/<skill_name>/
 
 > **규격의 정본은 여기가 아니다** (2026-08-14).
 > 구성·frontmatter·엔진이 사는 자리·`version:` 은
-> **[`SDD_skills`](../documents/SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.1~§1.4** 가 갖는다.
+> **[`SDD_skills`](../documents/SDD/030_SDD_skills.md)<!--r455557823047--> §1.1~§1.4** 가 갖는다.
 > 여기 옮겨 적으면 두 벌이 되어 반드시 갈라진다(SSOT).
 
 | 알고 싶은 것 | 어디로 |
@@ -29,4 +29,4 @@ skills/<skill_name>/
 | 인식 확인 | [`Guide/verify`](../documents/Guide/verify.md)<!--r285635143294--> §2-1 — **직접 호출**로 한다 |
 
 > 배포: Antigravity/Codex 는 `install` 이 junction. Claude 는 `.claude-plugin` 패키징으로 로드.
-> 상세는 [`SDD_deploy`](../documents/SDD/sub/010_SDD_deploy.md)<!--r993724034032-->.
+> 상세는 [`SDD_deploy`](../documents/SDD/010_SDD_deploy.md)<!--r993724034032-->.

@@ -15,7 +15,7 @@ tag: t865016484468
 
 ## Phase 1 — 규칙 (2026-08-27 완료)
 - [x] `CLAUDE.template.md` 에 `WP-32` · 번호 체계 행 · 용어표
-- [x] `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` 에 판정 기록
+- [x] `SDD/020_SDD_rule_monitoring/031_hook_doc.md` 에 판정 기록
 
 ## Phase 2 — 마감 (2026-08-27 완료)
 - [x] `Q-137` 을 308차로 닫는다 — 닻 승계

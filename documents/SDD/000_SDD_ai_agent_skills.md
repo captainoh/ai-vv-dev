@@ -5,11 +5,11 @@ status: draft
 entrypoint: file
 tag: t480729162539
 source:
-  - documents/SDD/sub/010_SDD_deploy.md
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
-  - documents/SDD/sub/030_SDD_skills.md
-  - documents/SDD/sub/040_SDD_documentation_system.md
-  - documents/SDD/sub/050_SDD_tag_tool.md
+  - documents/SDD/010_SDD_deploy.md
+  - documents/SDD/020_SDD_rule_monitoring.md
+  - documents/SDD/030_SDD_skills.md
+  - documents/SDD/040_SDD_documentation_system.md
+  - documents/SDD/050_SDD_tag_tool.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
@@ -49,11 +49,11 @@ source:
 
 | 설계 (`SDD/`) | 짝 Unit | 무엇을 다루나 |
 |---|---|---|
-| [SDD_deploy](sub/010_SDD_deploy.md)<!--r993724034032--> | `deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
-| [SDD_rule_monitoring](sub/020_SDD_rule_monitoring.md)<!--r141733652089--> | `rule_monitoring/` | 규칙을 **지키게** 하는 검사·hook |
-| [SDD_skills](sub/030_SDD_skills.md)<!--r455557823047--> | `skills/` | 되풀이 절차를 **skill 로** |
-| [SDD_documentation_system](sub/040_SDD_documentation_system.md)<!--r808011663892--> | `documentation_system/` §4 | 문서 **작성규칙** 자체 |
-| [SDD_tag_tool](sub/050_SDD_tag_tool.md)<!--r400381723350--> | `tag_tool/` | Tag 표기를 **읽고 맞추는** 도구 |
+| [SDD_deploy](010_SDD_deploy.md)<!--r993724034032--> | `deploy/` §3 | 자산을 여러 CLI 로 **배포·적용** |
+| [SDD_rule_monitoring](020_SDD_rule_monitoring.md)<!--r141733652089--> | `rule_monitoring/` | 규칙을 **지키게** 하는 검사·hook |
+| [SDD_skills](030_SDD_skills.md)<!--r455557823047--> | `skills/` | 되풀이 절차를 **skill 로** |
+| [SDD_documentation_system](040_SDD_documentation_system.md)<!--r808011663892--> | `documentation_system/` §4 | 문서 **작성규칙** 자체 |
+| [SDD_tag_tool](050_SDD_tag_tool.md)<!--r400381723350--> | `tag_tool/` | Tag 표기를 **읽고 맞추는** 도구 |
 
 **이름은 `v8.168` 에 Unit 과 맞췄다** — `SDD_deploy`↔`deploy` · `SDD_skills`↔`skills`.
 그전에는 `typed_manifest_design`↔`deploy` 처럼 갈려 있었다.
@@ -110,11 +110,11 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`deploy`)를 말한다. 둘은 같은
 
 | 설계 | 폴더 | 무엇이 옮겨졌나 |
 |---|---|---|
-| `SDD_rule_monitoring` | [`sub/020_SDD_rule_monitoring/`](sub/020_SDD_rule_monitoring/) | **본문**이다([체계 §3.4.1]<!--r750361799249--> 기준 1 — 분량). 진입점만 남았다 |
-| `SDD_deploy` | [`sub/010_SDD_deploy/`](sub/010_SDD_deploy/) | **변경이력만**이다(체계 `v8.29` 「분리만」). 본문은 그 파일에 그대로 있다 |
+| `SDD_rule_monitoring` | [`020_SDD_rule_monitoring/`](020_SDD_rule_monitoring/) | **본문**이다([체계 §3.4.1]<!--r750361799249--> 기준 1 — 분량). 진입점만 남았다 |
+| `SDD_deploy` | [`010_SDD_deploy/`](010_SDD_deploy/) | **변경이력만**이다(체계 `v8.29` 「분리만」). 본문은 그 파일에 그대로 있다 |
 
 **둘을 한 줄로 묶어 「나뉘어 있다」로 적으면 안 된다** — 규칙이 다르다.
-`sub/010_SDD_deploy/` 를 열어 조각을 찾으면 **변경이력 하나만 나온다**(2026-08-24 정정).
+`010_SDD_deploy/` 를 열어 조각을 찾으면 **변경이력 하나만 나온다**(2026-08-24 정정).
 
 **그 안까지 여기서 목록하지 않는다** — 각 설계 파일이 자기 조각을 안내한다.
 **이 문서는 한 층만 본다.**

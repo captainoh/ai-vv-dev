@@ -4,7 +4,7 @@ updated: 2026-09-02
 status: closed
 tag: t433081274933
 source:
-  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system.md
   - documents/documentation_system/050_lifecycle.md
 ---
 

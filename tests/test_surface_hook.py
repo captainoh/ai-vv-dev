@@ -85,9 +85,9 @@ class TestRenamedPathIsRead(unittest.TestCase):
             return H.changed_chain_docs(Path("."))
 
     def test_rename_yields_the_destination(self):
-        got = self._docs("R  documents/SDD/sub/SDD_Deploy.md -> "
-                          "documents/SDD/sub/SDD_deploy.md")
-        self.assertEqual(got, ["documents/SDD/sub/SDD_deploy.md"])
+        got = self._docs("R  documents/SDD/SDD_Deploy.md -> "
+                          "documents/SDD/SDD_deploy.md")
+        self.assertEqual(got, ["documents/SDD/SDD_deploy.md"])
 
     def test_plain_modification_is_unchanged(self):
         self.assertEqual(self._docs(" M documents/SDD/000_SDD_ai_agent_skills.md"),

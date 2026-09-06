@@ -14,7 +14,7 @@ source:
 |------|------|
 | **무엇** | `keep_answer`·`keep_failure` 의 **읽고-고쳐-쓰기**를 `check_answer` 의 **append + 조건부 회전**으로 바꾼다 |
 | **왜** | 두 세션이 같은 로그를 쓰면 **나중 쓰기가 앞 행을 덮는다** — 실제로 2026-09-01 에 두 세션이 함께 돌았다 |
-| **변경 대상** | `scripts/check_surface.py` · [`SDD` §3.11](../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | `scripts/check_surface.py` · [`SDD` §3.11](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756--> |
 | **진척** | [work_task.md](work_task.md)<!--r913891144656--> · 결과는 [walkthrough](walkthrough.md)<!--r748367722694--> |
 | **대기열** | `Project_Task` §2 의 `Q-178` — 이 작업으로 **닫는다** |
 

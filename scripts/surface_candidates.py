@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """표면 후보 규칙 — 「이 항목의 위반이라면 이런 표기가 있다」를 미리 뽑는다.
 
-설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/sub/020_SDD_rule_monitoring/`
+설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/020_SDD_rule_monitoring/`
 
 무엇을 하나
   바뀐 사슬 문서에서 항목별 «후보 줄» 을 낸다. 외부 검토자가 답한 좌표를

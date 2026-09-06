@@ -61,7 +61,7 @@ relates:
 
 ■ 3. 트랙 (1) — 외부 사전 (경로 없는 참조)
 문서: A1 `OC-0018` 신설(또는 `OC-0015` 확장 — §6 미결) / A2 `SR-84`·`SR-85` 신설
-      (`SyRS` 최대가 `SR-83`, 둘 다 비어 있다) / A3 `SDD/sub/050_SDD_tag_tool.md` 새 절
+      (`SyRS` 최대가 `SR-83`, 둘 다 비어 있다) / A3 `SDD/050_SDD_tag_tool.md` 새 절
       (최대가 `DD-TT-08`, `DD-TT-09` 가 빈다) / A4 규격 + `ADR`
 코드: B1 `.doccheck.json` 에 외부 사전 열쇠 / B2 `검사 D15` 가 그 사전을 조회 /
       B3 `--sync-refs` 가 «별명만» 맞춘다 / B4 시험 넷

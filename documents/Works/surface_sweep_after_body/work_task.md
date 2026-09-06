@@ -34,24 +34,24 @@ tag: t231363794849
 | # | 파일 | 줄 |
 |--:|---|---|
 | 1 | `SyRS/000_SyRS_ai_agent_skills.md` | L18, L49, L129 |
-| 2 | `SDD/sub/020_SDD_rule_monitoring/01_categories.md` | L126, L147, L209 |
-| 3 | `SDD/sub/020_SDD_rule_monitoring/02_overview.md` | L688 |
-| 4 | `SDD/sub/020_SDD_rule_monitoring/03b_hook_answer.md` | L211 |
-| 5 | `SDD/sub/020_SDD_rule_monitoring/03c_hook_code.md` | L66, L265, L271 |
-| 6 | `SDD/sub/020_SDD_rule_monitoring/03d_hook_session.md` | L65, L81 |
-| 7 | `SDD/sub/020_SDD_rule_monitoring/04_relation.md` | L158, L257, L606 |
-| 8 | `SDD/sub/020_SDD_rule_monitoring/06_helper.md` | L30 |
-| 9 | `SDD/sub/020_SDD_rule_monitoring/07_tests.md` | L44, L45, L46 |
-| 10 | `SDD/sub/020_SDD_rule_monitoring/08_chain.md` | L64, L75, L119 |
-| 11 | `SDD/sub/030_SDD_skills.md` | L67, L117, L147 |
-| 12 | `SDD/sub/010_SDD_deploy.md` | L371 |
+| 2 | `SDD/020_SDD_rule_monitoring/010_categories.md` | L126, L147, L209 |
+| 3 | `SDD/020_SDD_rule_monitoring/020_overview.md` | L688 |
+| 4 | `SDD/020_SDD_rule_monitoring/032_hook_answer.md` | L211 |
+| 5 | `SDD/020_SDD_rule_monitoring/033_hook_code.md` | L66, L265, L271 |
+| 6 | `SDD/020_SDD_rule_monitoring/034_hook_session.md` | L65, L81 |
+| 7 | `SDD/020_SDD_rule_monitoring/040_relation.md` | L158, L257, L606 |
+| 8 | `SDD/020_SDD_rule_monitoring/060_helper.md` | L30 |
+| 9 | `SDD/020_SDD_rule_monitoring/090_tests.md` | L44, L45, L46 |
+| 10 | `SDD/020_SDD_rule_monitoring/100_chain.md` | L64, L75, L119 |
+| 11 | `SDD/030_SDD_skills.md` | L67, L117, L147 |
+| 12 | `SDD/010_SDD_deploy.md` | L371 |
 
 ### `C1` 2건
 
 | # | 파일 | 줄 |
 |--:|---|---|
-| 1 | `SDD/sub/020_SDD_rule_monitoring/03d_hook_session.md` | L132, L155, L156 |
-| 2 | `SDD/sub/020_SDD_rule_monitoring/08_chain.md` | L83, L141 |
+| 1 | `SDD/020_SDD_rule_monitoring/034_hook_session.md` | L132, L155, L156 |
+| 2 | `SDD/020_SDD_rule_monitoring/100_chain.md` | L83, L141 |
 
 ## 1단 — `C2` 12건 🟢 (2026-09-01)
 
@@ -92,8 +92,8 @@ tag: t231363794849
 
 | 어디 | 무엇을 인용하나 | 왜 오탐인가 |
 |---|---|---|
-| `03d_hook_session.md` L132·L155·L156 | 구현 파일 이름 | **설계 성질(범주)을 설명**하려고 쓴다 |
-| `08_chain.md` L83·L141 | 시험 ID(`IT-19`·`IT-16`) | **근거**로 인용한다 — 대응 선언이 아니다 |
+| `034_hook_session.md` L132·L155·L156 | 구현 파일 이름 | **설계 성질(범주)을 설명**하려고 쓴다 |
+| `100_chain.md` L83·L141 | 시험 ID(`IT-19`·`IT-16`) | **근거**로 인용한다 — 대응 선언이 아니다 |
 
 **가르는 줄은 [체계 §4.9](../../documentation_system/040_format.md)<!--r333758366061--> 그대로다** —
 *「위층이 자기를 설명하려고 아래층 항목을 가져다 쓰는 것은 문장의 성분이지 매핑이 아니다」*.

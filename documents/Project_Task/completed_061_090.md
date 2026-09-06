@@ -69,8 +69,8 @@ tag: t345408685740
 
 - **2026-08-07 (64차)** **머리글 표를 규격으로 세웠다**(v8.24) — 26곳이 같은 표를 다는데 **[체계 §4.1]<!--r682374265893--> 에 자리가 없었다** · **필수는 「진입점」 한 행뿐** — 계열마다 3~5행이라 넷을 강제하면 절반이 위반이 된다 · 근거는 [ADR-DS-0013](../documentation_system/Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645--> → [로그](../documentation_system/Changelog/change_log_2026-08-07_v8.24_header_table_spec.md)<!--r573421286522-->
 
-- **2026-08-06 (63차)** **감시 층 `SDD` 를 파일 10개로 나눴다** — 81k 토큰이라 한 번에 안 읽혔다 · **경계를 「절 번호」가 아니라 「hook 실물」로 잡았다** — 번호 순이면 `H2`·`H3` 가 각각 두 파일로 찢어진다 · 진입점 경로 유지(바깥 참조 139곳) → [진입점](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> · [계획 §7](../Works/sdd_rule_monitoring_split/work_plan.md)<!--r171521470971--> §7
+- **2026-08-06 (63차)** **감시 층 `SDD` 를 파일 10개로 나눴다** — 81k 토큰이라 한 번에 안 읽혔다 · **경계를 「절 번호」가 아니라 「hook 실물」로 잡았다** — 번호 순이면 `H2`·`H3` 가 각각 두 파일로 찢어진다 · 진입점 경로 유지(바깥 참조 139곳) → [진입점](../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> · [계획 §7](../Works/sdd_rule_monitoring_split/work_plan.md)<!--r171521470971--> §7
 
 - **2026-08-06 (62차)** **체계 전수 정합성 점검 — 결함 9건 수정**(v8.23) — 🔴 가장 위험한 것은 **용어 요약표가 규칙이 명시적으로 부정한 정의**(박제=「아무것도 못 고침」)를 갖고 있던 것 · 색 원 규칙을 **정의하는 문장 자체**가 985건 일괄 치환의 흘림으로 깨져 있었다 → [로그](../documentation_system/Changelog/change_log_2026-08-06_v8.23_consistency_audit_fixes.md)<!--r720190689970-->
 
-- **2026-08-06 (61차)** **경고 기준선 — 「늘어난 것만」 본다** — 경고가 요약에서 「통과」로 접혀 **«늘 있던 것» 과 «방금 늘린 것» 이 같아 보였다** · **설정**(`.doccheck.json`)과 **생성물**(`.doc_warnings.json`)은 자리를 가른다 → [진입점](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §5.2 · [Phase 50](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
+- **2026-08-06 (61차)** **경고 기준선 — 「늘어난 것만」 본다** — 경고가 요약에서 「통과」로 접혀 **«늘 있던 것» 과 «방금 늘린 것» 이 같아 보였다** · **설정**(`.doccheck.json`)과 **생성물**(`.doc_warnings.json`)은 자리를 가른다 → [진입점](../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §5.2 · [Phase 50](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->

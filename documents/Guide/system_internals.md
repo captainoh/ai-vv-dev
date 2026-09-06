@@ -932,7 +932,7 @@ Implementation/**/feature_task/ 를 찾는다
 ## 6. 설정과 상태 — 무엇이 어디에 있나
 
 **자리가 곧 갈래다** — 저장소 루트에 있는 것이 사람 몫이고 `documents/` 안에 있는 것이 도구 몫이다.
-가른 근거는 [`SDD` §5.2](../SDD/sub/020_SDD_rule_monitoring/05_thresholds.md)<!--r214130400267--> 다 —
+가른 근거는 [`SDD` §5.2](../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> 다 —
 섞으면 설정을 고칠 때마다 기준선이 딸려 오고 그 반대도 생긴다.
 
 ### 6.1 사람이 쓰는 설정 — 다섯
@@ -953,7 +953,7 @@ Implementation/**/feature_task/ 를 찾는다
 그래서 `skills/` 를 갖지 않은 저장소에서도 돈다 — `--rules-root` 로 덮을 수 있다(cover).
 
 **`.doccheck.json` 의 키는 두 갈래다** — 규격 정본은
-[`SDD` §5.1](../SDD/sub/020_SDD_rule_monitoring/05_thresholds.md)<!--r214130400267--> 이고 여기 값을 적지 않는다.
+[`SDD` §5.1](../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> 이고 여기 값을 적지 않는다.
 
 | 갈래 | 키 | 대응 검사 |
 |---|---|---|
@@ -979,7 +979,7 @@ python scripts/check_docs.py --root <루트> --print-config
 
 값 · **출처**(인자 · 설정 파일 · 코드 기본값) · **파일의 자리와 유무**를 함께 낸다.
 파일이 없으면 **「없음」이라고 적는다** — 없는 것은 오류가 아니라 기본값으로 도는 정상 상태다.
-**읽기 전용이다** — 어디에도 쓰지 않는다([DD-RM-20](../SDD/sub/020_SDD_rule_monitoring/05_thresholds.md)<!--r882477268766-->).
+**읽기 전용이다** — 어디에도 쓰지 않는다([DD-RM-20](../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r882477268766-->).
 
 - 우선순위 — 명령 인자 > 이 파일 > 코드 기본값
 - 닻 자리 둘은 **`check_docs` 와 `gen_tags` 가 함께** 읽는다. 한쪽만 읽으면 반쪽이 된다
@@ -1038,7 +1038,7 @@ python scripts/check_docs.py --root <루트> --print-config
 | [SR-32]<!--r561898453301-->(다른 시점) | 규격 이탈을 **마감 순간에** 되먹인다 | `H8` — 검사기는 그대로, **시점만 다르다** |
 
 전문과 검증 방법은 [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> 가 갖는다. 설계 근거는
-[`SDD`](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
+[`SDD`](../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
 
 ---
 

@@ -150,16 +150,16 @@ class TestResolve(unittest.TestCase):
         self.assertFalse([d for d in docs if d.endswith("CHANGELOG.md")])
 
     def test_folder_piece_resolves_to_entry(self):
-        rel = "documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md"
+        rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"
         self.assertEqual(resolve_document(ROOT, rel),
-                         "documents/SDD/sub/020_SDD_rule_monitoring.md")
+                         "documents/SDD/020_SDD_rule_monitoring.md")
 
     def test_single_file_resolves_to_itself(self):
         rel = "documents/SyRS/000_SyRS_ai_agent_skills.md"
         self.assertEqual(resolve_document(ROOT, rel), rel)
 
     def test_section_coordinate(self):
-        rel = "documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md"
+        rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"
         self.assertEqual(section_coord(ROOT, rel), "SDD §2")
 
 

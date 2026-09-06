@@ -42,11 +42,11 @@ tag: t336863453420
 
 | 지금 | 옮길 자리 |
 |---|---|
-| `typed_manifest_design.md` | `sub/010_SDD_deploy.md` |
-| `skill_layer_design.md` | `sub/030_SDD_skills.md` |
-| `rule_monitoring_design.md` | `sub/020_SDD_rule_monitoring.md` |
-| `documentation_system_design.md` | `sub/040_SDD_documentation_system.md` |
-| `tag_tool_design.md` | `sub/050_SDD_tag_tool.md` |
+| `typed_manifest_design.md` | `010_SDD_deploy.md` |
+| `skill_layer_design.md` | `030_SDD_skills.md` |
+| `rule_monitoring_design.md` | `020_SDD_rule_monitoring.md` |
+| `documentation_system_design.md` | `040_SDD_documentation_system.md` |
+| `tag_tool_design.md` | `050_SDD_tag_tool.md` |
 
 분할 폴더는 **진입점 옆**으로 따라간다.
 

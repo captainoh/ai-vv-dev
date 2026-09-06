@@ -121,7 +121,7 @@ if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
 | 지금 | 바뀔 꼴 |
 |---|---|
 | `SDD/000_SDD_ai_agent_skills.md` | **`000_SDD_<project>.md`** |
-| `SDD/sub/SDD_<Unit>.md` | **`NNN_SDD_<Unit>.md`** — [ADR-DS-0029](ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601--> §4.1 |
+| `SDD/SDD_<Unit>.md` | **`NNN_SDD_<Unit>.md`** — [ADR-DS-0029](ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601--> §4.1 |
 
 **`00_` 이 「진입점 후보」를 사람·AI 에게 알린다.** 정본은 여전히 `entrypoint` 선언이고
 접두는 **읽기 표지**다 — 둘이 어긋나면 검사가 짚는다.

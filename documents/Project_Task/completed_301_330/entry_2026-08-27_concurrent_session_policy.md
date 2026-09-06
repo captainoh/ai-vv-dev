@@ -34,7 +34,7 @@ tag: t893439060247
 |:-:|---|
 | 1 | 작업 원칙 **`WP-32`** 신설 — `CLAUDE.template.md`(SSOT) · 「작업 환경」 절 신설 |
 | 2 | 번호 체계 `[12]~[31]` → **`[12]~[32]`** |
-| 3 | `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` **§3.12** — hook 을 고치지 않는 근거 |
+| 3 | `SDD/020_SDD_rule_monitoring/031_hook_doc.md` **§3.12** — hook 을 고치지 않는 근거 |
 
 **hook 코드는 건드리지 않았다.**
 

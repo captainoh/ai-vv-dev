@@ -10,7 +10,7 @@ tag: t320692141171
 | 항목 | 내용 |
 |------|------|
 | **목적** | 어느 Feature 에도 안 닿는 도구가 **`Works/` 로 밀려나던 경로**를 막는다 |
-| **변경 대상** | [`SDD`](../../SDD/sub/020_SDD_rule_monitoring.md) §0·§7 · `rule_monitoring/` · `Implementation/rule_monitoring/` |
+| **변경 대상** | [`SDD`](../../SDD/020_SDD_rule_monitoring.md) §0·§7 · `rule_monitoring/` · `Implementation/rule_monitoring/` |
 | **진입점** | 진척은 [`work_task`](work_task.md)<!--r897248459622--> · 결과는 [walkthrough](walkthrough.md)<!--r447445888979--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
@@ -66,9 +66,9 @@ tag: t320692141171
 
 | 파일 | 절 |
 |---|---|
-| `05_thresholds.md` | §5 **·§6** |
+| `050_thresholds.md` | §5 **·§6** |
 | 진입점 `rule_monitoring_design.md` | §0 **·§7**(파일 지도) |
-| **`06_helper.md`(신설)** | **§8** |
+| **`060_helper.md`(신설)** | **§8** |
 
 - 근거: **§7 이 파일 지도로 이미 쓰였다.** 다음 빈 번호가 §8 이다
 - 접두 `06` 은 **읽는 순서**이고 절 번호는 **인용 주소**다.

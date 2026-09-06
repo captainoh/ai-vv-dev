@@ -435,8 +435,8 @@ source: [lib/core/]
 ## 2. Unit 목록
 | Unit | 책임 | 하지 않는 것 | 상세 |
 |------|------|-------------|------|
-| Storage | 로컬 영속화·조회 | 네트워크 접근 | [SDD_Storage](sub/SDD_Storage.md) |
-| Sync | 대기열 관리·재시도 | 충돌 해소 판단 | [SDD_Sync](sub/SDD_Sync.md) |
+| Storage | 로컬 영속화·조회 | 네트워크 접근 | [SDD_Storage](SDD_Storage.md) |
+| Sync | 대기열 관리·재시도 | 충돌 해소 판단 | [SDD_Sync](SDD_Sync.md) |
 
 ## 3. Unit 간 인터페이스
 ```dart
@@ -475,7 +475,7 @@ source: [lib/core/sync/retry_policy.dart]
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [SDD_Sync](../SDD/sub/SDD_Sync.md) |
+| **상위** | [SDD_Sync](../SDD/SDD_Sync.md) |
 > **`implements` 는 «항목», `상위` 는 «문서» 다**(체계 §4.2.5).
 > **절 번호 표기는 회수됐다**(`v8.74`) — 가리킬 설계에 ID 가 없으면
 > **그 설계의 절 제목에 먼저 부여한다**(체계 §4.2.5).

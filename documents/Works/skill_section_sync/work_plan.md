@@ -6,7 +6,7 @@ tag: t897384974515
 source:
   - scripts/gen_tags.py
   - documents/Tag.md
-  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system.md
 ---
 
 # `SKILL.md` 의 참조 절 이름을 사전과 맞춘다 — 계획
@@ -60,7 +60,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `gen_tags --sync-skills` · 시험 다섯 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
-| B | 126곳 적용 | [`SDD_skills`](../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> 산출물 — `skills/` |
+| B | 126곳 적용 | [`SDD_skills`](../../SDD/030_SDD_skills.md)<!--r455557823047--> 산출물 — `skills/` |
 | C | 검증 · 마감 | 여기(이 폴더) |
 
 ## 5. A단 — 도구

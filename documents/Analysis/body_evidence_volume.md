@@ -20,7 +20,7 @@ tag: t461294118408
 
 ## 1. 세는(count) 규칙
 
-`documentation_system/*.md` 에서 생성물 셋(`Tag.md`·`CHANGELOG.md`·`98_glossary.md`)을 뺀
+`documentation_system/*.md` 에서 생성물 셋(`Tag.md`·`CHANGELOG.md`·`980_glossary.md`)을 뺀
 **14문서**를 대상으로 했다.
 
 1. `>` 로 시작하는 연속 줄을 **인용 블록** 하나로 묶는다

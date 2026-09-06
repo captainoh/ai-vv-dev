@@ -55,7 +55,7 @@ tag: t672904663886
 
 규칙서를 받는 프로젝트는 이 저장소의 `SDD` 를 열지 않는다.
 그래서 원칙의 정본은 `README` 머리글이고,
-[`SDD_documentation_system`](../../SDD/sub/040_SDD_documentation_system.md)<!--r808011663892--> §1 은
+[`SDD_documentation_system`](../../SDD/040_SDD_documentation_system.md)<!--r808011663892--> §1 은
 그것을 **설계 관점으로 묶은 표**다.
 
 **Phase-1 이 만든 임시 갈라짐이 이것으로 닫혔다** —

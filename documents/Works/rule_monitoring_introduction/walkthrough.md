@@ -490,7 +490,7 @@ tag: t958695121968
 | 무엇 | 어디 |
 |---|---|
 | 앞으로의 Phase | `Implementation/rule_monitoring/<Feature>/feature_task/` |
-| 어떤 Feature 가 있나 | [`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> |
+| 어떤 Feature 가 있나 | [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> |
 | 오탐률 능동 측정 | 운영의 일 — `Project_Task.md` 예정 8 이 같은 성질을 담는다 |
 
 ---

@@ -9,7 +9,7 @@ tag: t938464280657
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD §13`]<!--r484801294454--> · `scripts/check_docs.py` · `check_all.py` · [`SDD_tag_tool`](../../SDD/sub/050_SDD_tag_tool.md) |
+| **변경 대상** | [`SDD §13`]<!--r484801294454--> · `scripts/check_docs.py` · `check_all.py` · [`SDD_tag_tool`](../../SDD/050_SDD_tag_tool.md) |
 | **진척** | [work_task.md](work_task.md)<!--r540932097869--> · 결과는 [walkthrough](walkthrough.md)<!--r605033121064--> |
 | **성격** | **조율형이다**([체계 §3.8.8]<!--r135776853986-->) — 자리가 둘이라 §5 조율표가 나눈다 |
 | **작성자** | Claude (Opus 5, 1M context) |

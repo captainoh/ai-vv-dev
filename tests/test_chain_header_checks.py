@@ -175,7 +175,7 @@ class ChainExistence(unittest.TestCase):
         """
         doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs", rows="",
-            body=("설계는 [SDD_rule_monitoring](../SDD/sub/SDD_rule_monitoring.md)"
+            body=("설계는 [SDD_rule_monitoring](../SDD/SDD_rule_monitoring.md)"
                   "<!--r141733652089--> §4 가 갖는다")))
         got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
         self.assertEqual(len(got), 1, got)

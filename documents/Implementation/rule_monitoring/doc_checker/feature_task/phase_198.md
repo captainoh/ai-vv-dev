@@ -27,7 +27,7 @@ tag: t989537452956
 | 심어서 확인 | `D31`·`D32`·`D38` **셋 다 운다** |
 
 **죽은 것은 하나였다** — `gen-tags-to-design` 의 `then` 경로가
-`SDD/sub/SDD_tag_tool.md` 를 가리켰다(실물은 `050_SDD_tag_tool.md`).
+`SDD/SDD_tag_tool.md` 를 가리켰다(실물은 `050_SDD_tag_tool.md`).
 
 ## 같은 사고가 두 번째다
 

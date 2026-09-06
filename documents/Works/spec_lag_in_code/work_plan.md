@@ -10,7 +10,7 @@ tag: t882767372352
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 없다 — 사용자 지시(2026-08-26)에서 왔다 |
-| **변경 대상** | SDD/rule_monitoring §3.11 후보 규칙 표 · `SDD` [SDD_tag_tool](../../SDD/sub/050_SDD_tag_tool.md)<!--r559592855795--> `DD-TT-01` |
+| **변경 대상** | SDD/rule_monitoring §3.11 후보 규칙 표 · `SDD` [SDD_tag_tool](../../SDD/050_SDD_tag_tool.md)<!--r559592855795--> `DD-TT-01` |
 | **진척** | [work_task.md](work_task.md)<!--r415951825664--> · 결과는 [walkthrough](walkthrough.md)<!--r802693320816--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**

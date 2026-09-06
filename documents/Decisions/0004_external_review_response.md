@@ -76,7 +76,7 @@ relates: [SR-04, SR-10, SR-11]
 - transform 정책: **`generate_only: true`** · DO-NOT-EDIT 헤더 강제
 - **`local.config.yaml`** 이 장치별 오버라이드의 정본이 된다
 - 후속: Codex 포맷 정정 → [ADR-0005](0005_codex_agent_toml.md)<!--r855065486632-->
-- 설계 반영 위치는 [설계](../SDD/sub/010_SDD_deploy.md)<!--r993724034032--> §4 스키마 · §6 버전관리
+- 설계 반영 위치는 [설계](../SDD/010_SDD_deploy.md)<!--r993724034032--> §4 스키마 · §6 버전관리
 
 ---
 

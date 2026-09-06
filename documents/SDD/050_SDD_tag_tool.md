@@ -12,17 +12,17 @@ implements: [SR-53, SR-55, SR-56, SR-57,
              SR-84, SR-85, SR-86]
 source:
   - scripts/gen_tags.py
-  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system.md
 ---
 
 # Tag 도구 — 설계 (무엇으로 이루어져 있나)
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |
+| **상위** | [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |
 | **ID 접두** | **`TT`** — 이 설계의 항목은 `DD-TT-NN` 이다 |
-| **하위** | **Unit [`tag_tool/`](../../Implementation/) `/gen_tags`** — Phase 5 가 만든다 |
-| **산출물** | [`scripts/gen_tags.py`](../../../scripts/gen_tags.py) |
+| **하위** | **Unit [`tag_tool/`](../Implementation/) `/gen_tags`** — Phase 5 가 만든다 |
+| **산출물** | [`scripts/gen_tags.py`](../../scripts/gen_tags.py) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!IMPORTANT]
@@ -31,7 +31,7 @@ source:
 > **이미 지운 색인을 「앞으로 지운다」로 적고 있었다**(2026-08-23 실측).
 >
 > **짝 Unit 은 `tag_tool` 이다**(2026-08-20 확정) — 설계 문서 하나가 Unit 하나와 짝을 이룬다
-> ([`SDD_Top`](../000_SDD_ai_agent_skills.md)<!--r480729162539--> §1). 그 안의 Feature 는 **`gen_tags`** 다.
+> ([`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> §1). 그 안의 Feature 는 **`gen_tags`** 다.
 
 > [!IMPORTANT]
 > **`documentation_system_design` 과 겹치지 않는다 — 선이 이것이다.**
@@ -48,9 +48,9 @@ source:
 
 ## 0. 어느 요구·설계를 이행하나
 
-> **이행 선언은 [이행선언](../../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
+> **이행 선언은 [이행선언](../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
 > **여기 표를 두지 않는다** 🔴 — 두면 같은 내용이 두 곳이 되어 한쪽만 고쳐진다
-> ([체계 §3.4.2](../../documentation_system/031_chain.md)<!--r399211200371-->).
+> ([체계 §3.4.2](../documentation_system/031_chain.md)<!--r399211200371-->).
 
 ---
 
@@ -80,7 +80,7 @@ source:
 | 왜 고르지 않나 | 어느 닻이 옳은지는 맥락이다 — [SR-28]<!--r760533883870--> |
 
 **뺀 것을 말한다** — 조용히 건너뛰면 다음 단계가 그것을 «죽은 열쇠» 로 읽는다.
-규격은 [체계 §4.3.1](../../documentation_system/042_reference.md)<!--r813540782699--> 이 갖는다.
+규격은 [체계 §4.3.1](../documentation_system/042_reference.md)<!--r813540782699--> 이 갖는다.
 
 ### 사전 한 행의 열
 
@@ -101,7 +101,7 @@ source:
 > **옛 판을 «칸 수» 로 가른다**(`DICT_COLS_V2 = 7`). 5열 사전에는 사람 입력 칸이 없으므로
 > 위치로 읽으면 「파일·절」을 문서명으로 오인해 **행이 통째로 겹쳐 쓰인다**(2026-08-20 실사고).
 
-> **`by_id`(ID 글자 → 번호)는 없다** — [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> 이 그 색인을 회수했다.
+> **`by_id`(ID 글자 → 번호)는 없다** — [ADR-DS-0020](../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> 이 그 색인을 회수했다.
 > **`by_sec` 는 남는다** — 맨몸 참조의 추론·제안이 쓴다(§4).
 
 ---
@@ -145,7 +145,7 @@ frontmatter 를 `"---" + LF` 로 판정하면 **CRLF 파일에서 False 를 내 
 
 **(4)의 멱등이 그 예외의 근거다** — 쓰기 전에 바이트로 견주는 자리는
 접어서 읽으면 «달라졌다» 를 잘못 낸다.
-결과 축 검사는 [줄끝결과](020_SDD_rule_monitoring/09_eol.md)<!--r696778859170--> 가 갖는다.
+결과 축 검사는 [줄끝결과](020_SDD_rule_monitoring/110_eol.md)<!--r696778859170--> 가 갖는다.
 
 ### 별명 생성
 
@@ -273,7 +273,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 **[SR-60]<!--r482523573845--> 은 이 방식으로 선다** —
 표기에서 파생값을 빼면 **훑을 이유 자체가 사라진다.** 표기의 정본은 [SR-55]<!--r788271081410--> 다.
 
-운용은 [`OCD`](../../OCD/OCD.md)<!--r268616193816--> `OC-0005` 가 갖는다.
+운용은 [`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0005` 가 갖는다.
 
 ## 4. 모드 — 인자를 어떻게 가르나 (DD-TT-04) [DD-TT-04]<!--t525482671308-->
 
@@ -281,7 +281,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 두 동작을 두지 않는다."* 이 절은 **그것을 인자로 어떻게 이루나**만 적는다.
 
 **닻은 이름의 «원본» 이라 잘못 심으면 그것을 가리키는 참조가 모두 함께 어긋난다**
-([`OCD`](../../OCD/OCD.md)<!--r268616193816--> `OC-0007`). 그래서 원문을 고치는 모드가 가장 비싸다.
+([`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0007`). 그래서 원문을 고치는 모드가 가장 비싸다.
 
 **후보 출력은 기계가 읽을 수 있는 형식이다** — 그래야 고른 결과를 되돌려 적용할 수 있다(`DD-DS-11`).
 
@@ -351,12 +351,12 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 조용히 엉뚱한 절을 가리키게 되고, 그것이 이 설계가 애초에 막으려던 실패다.
 
 **별명 겹침을 재는 것은 `검사 D15` 다** — 이 도구가 아니다.
-[ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> 이 ID 색인을 회수하면서
+[ADR-DS-0020](../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932--> 이 ID 색인을 회수하면서
 정의처 탐색이 사라졌고, 그 판정이 **재는 쪽으로 넘어갔다**([DD-RM-11]<!--r484801294454-->).
 
 **별명 겹침을 「알림」에 둔 근거**(2026-08-21 · 체계 `v8.109`) — 별명은 **겹칠 수 있다.**
 `subtree` 합류로 추적 ID 가 충돌하는 것이 정상 상황이고, 그것을 가르라고 둔 것이
-**숨은 번호**다([ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->). 그러니 겹침 자체는 위반이 아니다.
+**숨은 번호**다([ADR-DS-0020](../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->). 그러니 겹침 자체는 위반이 아니다.
 **둘이 같은 것을 뜻하는지 다른 것을 뜻하는지는 앞뒤 맥락을 읽어야 갈린다** —
 기계는 자리를 가리키고 판정은 사람·AI 가 한다([SR-59]<!--r646308525683--> 와 같은 선).
 
@@ -390,7 +390,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 **절 번호 갱신이 멈췄고**, `--auto-key` 는 그 위에 열쇠를 덧씌워 이중 표기를 만들었다.
 
 **판정 열쇠는 «닻의 자리» 다** — frontmatter 에 있으면 파일 닻, 본문에 있으면 절 닻이다
-([ADR-DS-0021](../../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491-->). `Tag.md` 를 읽지 않는다 —
+([ADR-DS-0021](../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491-->). `Tag.md` 를 읽지 않는다 —
 사전은 생성물이라 읽으면 순환이 되고, 사전이 없는 첫 생성이 성립하지 않는다.
 
 **종전에는 «제목 층» 으로 갈랐다** — `#` 하나면 파일, 그보다 깊으면 절.
@@ -486,7 +486,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 
 ### 붙이는 범위 — `documents/` 전량
 
-**전량이다**([ADR-DS-0021](../../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491-->). 종전의 *"자주 움직이는 것부터"* 는
+**전량이다**([ADR-DS-0021](../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491-->). 종전의 *"자주 움직이는 것부터"* 는
 이 저장소에서 범위를 좁히지 못했다 — 실측에서 `documents/` 의 이동·개명이 **434건**이고
 링크 목적지 790개 중 **288개(36%)** 가 이미 움직였다.
 
@@ -683,7 +683,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 > 설계가 바뀌면 이 표도 함께 바뀌므로 [체계 §3.4]<!--r426141148480--> 의 판정 한 줄이
 > **`SDD` 쪽**을 가리킨다. `Decisions/` 로 옮기지 않는다(`Q-123` · 282차).
 > IEEE 1016 도 「설계 근거」를 `SDD` **필수 내용**으로 꼽는다 —
-> [사슬 문서 작성법](../../Reference/se_document_chain_ocd_syrs_sdd_impl.md)<!--r977718749634--> `SDD §4`.
+> [사슬 문서 작성법](../Reference/se_document_chain_ocd_syrs_sdd_impl.md)<!--r977718749634--> `SDD §4`.
 
 | 대안 | 어떻게 | 판정 |
 |---|---|---|
@@ -717,7 +717,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 
 **같은 물음이 코드 펜스와 소스 주석에도 온다** — 거기서는 평문조차 낡으므로 답이 다르다.
 **파생값을 애초에 담지 않는다**(§6).
-운용은 [`OCD`](../../OCD/OCD.md)<!--r268616193816--> `OC-0009` 가 갖는다.
+운용은 [`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0009` 가 갖는다.
 
 ## 8. 아직 이 문서에 없는 것 — 코드와 대조한 결과
 
@@ -745,8 +745,8 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 |---|---|
 | **왜 그렇게 정했나**(정책) | [`SDD_documentation_system`](040_SDD_documentation_system.md)<!--r808011663892--> §3.1~3.8 |
 | 표기 **규격** | [체계 §4.3.1]<!--r813540782699--> |
-| 운용 시나리오 | [`OCD`](../../OCD/OCD.md)<!--r268616193816--> `OC-0005`~`OC-0007` |
-| **어떤 순서로 만드나** | [`tag_alias_model`](../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — 시간이 있는 것은 계획서다 |
+| 운용 시나리오 | [`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0005`~`OC-0007` |
+| **어떤 순서로 만드나** | [`tag_alias_model`](../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — 시간이 있는 것은 계획서다 |
 | 검사 규격(`D15`) | [DD-RM-11]<!--r484801294454--> — `rule_monitoring/10_tag_integrity.md` |
 
 ---
@@ -757,7 +757,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 알리기는 검사가 맡으며, 되돌리기는 새 모드가 맡는다.
 
 **번호가 §10 인 것은 §8·§9 를 못 밀어서다** — 박제 계획서 둘이 그 번호를 가리킨다
-([`tag_design_code_sync`](../../Works/tag_design_code_sync/work_plan.md)<!--r809232459814-->).
+([`tag_design_code_sync`](../Works/tag_design_code_sync/work_plan.md)<!--r809232459814-->).
 
 ### 10.1 받아들이기 — 훑기가 이미 여럿을 거둔다
 
@@ -858,7 +858,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 
 ### 11.2 무엇이 «없어서» 못 푸나 — 세 상황
 
-운용 시나리오 셋이 이 셋에 대응한다([`OCD`](../../OCD/OCD.md)<!--r268616193816--> `OC-0018`~`OC-0020`).
+운용 시나리오 셋이 이 셋에 대응한다([`OCD`](../OCD/OCD.md)<!--r268616193816--> `OC-0018`~`OC-0020`).
 
 | # | 어디서 | 어디를 가리키나 | 그 사전이 |
 |:-:|---|---|---|
@@ -1051,7 +1051,7 @@ resolve(번호):
 | G 소속을 **`documents` 밖**으로 가른다 | 경로가 `..` 로 나가나 | 🔴 **기각** — 오탐 **1,901건**(§11.6 실측) |
 | **H 항목이 «내 루트 밖» 을 가리키나** | 경로 정규화 하나 | **채택** — 출처를 안 묻고 셋을 다 가른다(§11.6) |
 
-**A~D 를 버린 경위와 실측은 [분석](../../Analysis/tag_cross_repo_reference.md)<!--r920694659742--> 이 갖는다.**
+**A~D 를 버린 경위와 실측은 [분석](../Analysis/tag_cross_repo_reference.md)<!--r920694659742--> 이 갖는다.**
 
 ### 11.12 갱신 재료는 «원본이 곁에 있나» 로 정한다 (`Q-204` · 사용자 판정)
 
@@ -1116,14 +1116,14 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   **종전에는 경계를 «층 번호» 로 그었다** 🔴 — 그러면 형제 루트가 3층처럼 보여 함께 막혔다.
   실제 축은 **원본을 열어 볼 수 있나**이고, 형제 루트는 **같은 작업 트리**라 늘 볼 수 있다.
   [SR-87]<!--r866522242026-->~[SR-90]<!--r285873312318--> 을 §11.8 대응표에 넣고 `implements` 에 더했다.
-  경위: [`scenario_flow_and_sibling_alias`](../../Works/scenario_flow_and_sibling_alias/work_plan.md)<!--r207000702618-->
+  경위: [`scenario_flow_and_sibling_alias`](../Works/scenario_flow_and_sibling_alias/work_plan.md)<!--r207000702618-->
 
 - **2026-09-05** — **§11.12 신설** — 조회는 세 층인데 **갱신은 2층에서 멈춘다**(`Q-204`).
   `external_alias_index()` 가 규격 사전을 `sync_refs()` 의 `by_alias` 로 넘긴다.
   🔴 **캐시(3층)를 뺀 것이 판정이다** — git 미추적이라 낡은 값으로 고칠 수 있다.
   **고친 자리가 함수 안이 아니라 «넘겨 주는 재료» 였다** — 밖 참조는 전부 순수 참조라
   `_realias()` 를 지나는데 그 재료에 없으면 안 고친다.
-  경위: [`external_alias_sync`](../../Works/external_alias_sync/walkthrough.md)<!--r613345222229-->
+  경위: [`external_alias_sync`](../Works/external_alias_sync/walkthrough.md)<!--r613345222229-->
 
 - **2026-09-04 (2차)** — **§11 을 «상황별 해법» 으로 다시 썼다**(사용자 지시).
   종전은 «층» 으로만 갈라 **어느 운용 상황을 무엇이 푸는지** 가 안 보였다.
@@ -1139,7 +1139,7 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   🔴 **두 층을 가르는 것은 «반드시 있나» 다** — 1층은 검사기와 함께 오므로 없을 수 없고,
   2층은 작업공간 구성에 따라 있을 수도 없을 수도 있다. 그래서 저쪽은 조회, 이쪽은 캐시다.
   `implements` 에 [SR-84]<!--r447547107633-->·[SR-85]<!--r769602524761--> 를 더했다.
-  경위: [tag_cross_repo_reference](../../Analysis/tag_cross_repo_reference.md)<!--r920694659742-->
+  경위: [tag_cross_repo_reference](../Analysis/tag_cross_repo_reference.md)<!--r920694659742-->
 
 - **2026-09-04** — **§10 `DD-TT-08` 을 신설했다** — 다중 닻의 수용·알림·되돌리기다.
   [SR-81]<!--r423187611162-->·[SR-82]<!--r396489440025-->·[SR-83]<!--r895737402851--> 을 받는다.
@@ -1147,11 +1147,11 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   밀면 그 참조가 **엉뚱한 절**을 짚는데, 박제라 고칠 수 없다([체계 §5.4]<!--r612884306329-->).
   **셋을 한 항목으로 묶은 근거는 «같은 코드가 받는다»** 는 것이다 —
   수용은 훑기, 알림은 검사, 되돌리기는 모드지만 셋 다 `gen_tags` 안에 산다.
-  경위: [`multi_anchor_rule`](../../Works/multi_anchor_rule/work_plan.md)<!--r859555921639-->
+  경위: [`multi_anchor_rule`](../Works/multi_anchor_rule/work_plan.md)<!--r859555921639-->
 
 - **2026-09-02** — `DD-TT-01` 에 소절 하나. 번호가 두 자리에 살면 세 색인이 다 뺀다.
   `DD-DS-05` 철회 근거와 **같은 실패가 번호 축에서 재현**됐다.
-  경위: [duplicate_anchor_guard](../../Works/duplicate_anchor_guard/walkthrough.md)<!--r169308424875-->
+  경위: [duplicate_anchor_guard](../Works/duplicate_anchor_guard/walkthrough.md)<!--r169308424875-->
 
 - **2026-09-02** — **경계 표의 항목 칸을 «개별 참조» 로 바꿨다** — `DD-DS-04`~`15` → 일곱 개.
   🔴 **그 범위는 처음부터 넓었다** — 같은 행이 가리키는 것은 `documentation_system_design` §3.1~3.8 인데
@@ -1171,12 +1171,12 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   `DD-TT-06` 에만 반영되고 **모드 표를 안 열었다.**
   🔴 **파급은 문서 사이만이 아니라 한 문서의 «절 사이» 에도 있다.**
   `§1` 의 색인 이름을 실물로(`section_index`·`alias_index`·`file_index`),
-  「`by_id` 가 아직 있다」를 지웠다 — **이미 회수된 것**이었다([ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->).
+  「`by_id` 가 아직 있다」를 지웠다 — **이미 회수된 것**이었다([ADR-DS-0020](../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->).
   `keep_numbers`·`--rename` 은 **「흡수」와 「없앰」이 다르다**로 갈랐다 — 이름이 남아 있다.
   **절 안의 「지금은」 줄을 없앴다** — 셋 중 하나는 사실이라 «성질» 로 다시 적고,
   하나는 규격이 바뀌어 낡았고, 하나는 판정이 검사기로 넘어갔다.
   `implements` 에 **상위 설계 항목**을 더했다(체계 `v8.125`).
-  경위: [`tag_design_code_sync`](../../Works/tag_design_code_sync/work_plan.md)<!--r809232459814-->
+  경위: [`tag_design_code_sync`](../Works/tag_design_code_sync/work_plan.md)<!--r809232459814-->
 
 
 - **2026-08-23** — **`DD-TT-06` 의 판정 축을 «제목 층» 에서 «frontmatter» 로 바꿨다.**
@@ -1184,7 +1184,7 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   🔴 **보존이 부여보다 먼저다** — `HEADER` 가 통짜 템플릿이라 심은 닻이 다음 실행에 사라진다.
   종전 축(`#` 하나면 파일)은 heuristic 이라 제목을 손대면 흔들렸고, **별명을 사람이 짓게 했다** —
   목적지 790개가 그 비용이었다.
-  판단: [ADR-DS-0021](../../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> ·
+  판단: [ADR-DS-0021](../documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> ·
   요구: [SR-55]<!--r788271081410--> (6)
 
 - **2026-08-23** — **`DD-TT-07`(규격 밖 표기의 생성 차단) 신설**.
@@ -1203,7 +1203,7 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   이름표를 함께 달고 있어 찾아갈 수 있으므로 고치지 않는다([WP-21]<!--r476959438020-->).
   함께 고친 것 — 머리글 표의 범위가 `DD-TT-01`~`05` 에 멈춰 있어 **`06` 이 빠져 있었다.**
   `01`~`07` 로 넓혔다. 같은 누락이 `feature_plan` 의 `implements` 에도 있었다.
-  경위: [`tag_nest_prevention`](../../Works/tag_nest_prevention/work_plan.md)<!--r465516478408--> — 단계 B.
+  경위: [`tag_nest_prevention`](../Works/tag_nest_prevention/work_plan.md)<!--r465516478408--> — 단계 B.
 
 - **2026-08-20 (5차)** — **§4 에 모드의 «실물» 을 반영**했다(Phase 9).
   추적 ID 기계를 지우고(`ADR-DS-0020`) 추론을 `--auto-key` 로 뺐다.
@@ -1237,7 +1237,7 @@ Top 을 루트로 돌려야 맞춰지고, 그 결과가 push-back 으로 단독 
   형제 설계로 세운 근거는 사용자 결정(C안)이며, **가장 큰 위험은 저쪽 §3 과의 선이 모호해지는 것**이라
   머리글에 그 선을 못 박았다 — 저쪽은 **정책**, 여기는 **구조**.
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802--> — 쓰는 문서가 정의한다):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802--> — 쓰는 문서가 정의한다):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과** · ⬜ **아직**
 
 ## 용어 요약표

@@ -25,7 +25,7 @@ tag: t875159653758
 | `00_notation` ~ `99_appendix_a` | `000_notation` ~ `990_appendix_a` |
 | `03a_chain`·`04a_checks` | `031_chain`·`041_checks` — **사이값** |
 | `SDD/SDD_Top.md` | `SDD/000_SDD_ai_agent_skills.md` |
-| `sub/SDD_<Unit>.md` | `sub/010`~`050_SDD_*.md` |
+| `sub/SDD_<Unit>.md` | `010`~`050_SDD_*.md` |
 
 ## 왜
 

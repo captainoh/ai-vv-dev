@@ -34,7 +34,7 @@ tag: t622640373498
 | 저장소 | 문서 | 건수 |
 |---|---|---:|
 | `md_to_video` | `Works/doc_system_migration/implementation_plan.md` | **9** |
-| `md_to_video` | `System_Design/sub/SDD_installer.md` | 3 |
+| `md_to_video` | `System_Design/SDD_installer.md` | 3 |
 | `triangle_game` | `Guide/subtree_roundtrip.md` | **8** |
 | `triangle_game` | `documents/README.md` · `System_Design/SDD_Top.md` | 각 2 |
 

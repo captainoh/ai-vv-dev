@@ -66,9 +66,9 @@ entry_2026-09-03_handoff_relocation.md
 |---|---|---|
 | Unit | `Implementation/Deploy` | `deploy` |
 | Unit | `Implementation/Skills` | `skills` |
-| 설계 | `SDD/sub/SDD_Deploy.md` | `SDD_deploy.md` |
-| 설계 | `SDD/sub/SDD_Skills.md` | `SDD_skills.md` |
-| 설계 폴더 | `SDD/sub/SDD_Deploy/` | `SDD_deploy/` |
+| 설계 | `SDD/SDD_Deploy.md` | `SDD_deploy.md` |
+| 설계 | `SDD/SDD_Skills.md` | `SDD_skills.md` |
+| 설계 폴더 | `SDD/SDD_Deploy/` | `SDD_deploy/` |
 
 **참조 514 등장 중 손볼 것은 83줄이다** — 나머지는 생성물과 열쇠 링크가 받는다.
 

@@ -28,9 +28,9 @@ tag: t675087864415
 | 결과 | 파일 | 줄 수 |
 |---|---|---:|
 | 실패 | `OCD/OCD.md` | **56** |
-| 실패 | `SDD/sub/SDD_Core.md` | 254 |
-| 성공 | `SDD/sub/SDD_installer.md` | 149 |
-| 성공 | `SDD/sub/030_SDD_skills.md` | 149 |
+| 실패 | `SDD/SDD_Core.md` | 254 |
+| 성공 | `SDD/SDD_installer.md` | 149 |
+| 성공 | `SDD/030_SDD_skills.md` | 149 |
 
 **세는 규칙**: 「새로 볼 줄이 없다」 4건은 검토자를 부르지 않았으므로 뺀다 — **실호출 4 중 실패 2 = 50%**.
 
@@ -60,7 +60,7 @@ cannot prompt for, so it was auto-denied
 | 1 | `keep_failure()` — 실패 갈래 셋에서 남긴다 | `scripts/check_surface.py` |
 | 2 | 본문을 줄 번호와 함께 싣는다 · 「읽어라」를 뺀다 | `scripts/gen_surface_prompt.py` |
 | 3 | 전달을 **stdin** 으로 — 인자 한계 32,767자를 넘는다 | `scripts/check_surface.py` |
-| 4 | §3.11 에 두 소절 | `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` |
+| 4 | §3.11 에 두 소절 | `SDD/020_SDD_rule_monitoring/031_hook_doc.md` |
 | 5 | 시험 9건 | `tests/test_gen_surface_prompt.py` · `test_check_surface.py` |
 
 ## 실증 — 50% → 0%
@@ -70,7 +70,7 @@ cannot prompt for, so it was auto-denied
 | 파일 | 앞 회차 | 이번 |
 |---|---|---|
 | `OCD/OCD.md` | 권한 거부 | 🟢 물음 5 · 지적 0 |
-| `SDD/sub/SDD_Core.md` | 권한 거부 | 🟢 물음 3 · **지적 2** |
+| `SDD/SDD_Core.md` | 권한 거부 | 🟢 물음 3 · **지적 2** |
 
 🔴 **「통과」가 아니라 「판정했다」가 증거다** — `C2`(후보 밖 세 줄)·`S1` 좌표가 실제로 나왔다.
 본문을 읽지 못했으면 줄 번호를 낼 수 없다.

@@ -155,11 +155,11 @@ relates:
 |:-:|---|---|---|
 | 1 | 운용 | `OCD/OCD.md` | **`OC-0018`** |
 | 2 | 요구 | `SyRS/000_SyRS_ai_agent_skills.md` | **`SR-84`·`SR-85`** |
-| 3 | 설계 | `SDD/sub/050_SDD_tag_tool.md` §11 | **`DD-TT-09`** |
+| 3 | 설계 | `SDD/050_SDD_tag_tool.md` §11 | **`DD-TT-09`** |
 | 4 | 규격 | `04b_reference.md` §4.3.1<!--r813540782699--> | 「저장소 밖 참조」 소절 |
 | 5 | 규격 | `04_format.md` · `04a_checks.md` | `tag_external` · **`검사 D37`** |
 | 6 | 판단 | `Decisions/ADR-DS-0026_*.md` | 기각 갈래 여섯 |
-| 7 | 용어 | `98_glossary.md` · `CHANGELOG.md` | 낱말 넷 · 판 올림 |
+| 7 | 용어 | `980_glossary.md` · `CHANGELOG.md` | 낱말 넷 · 판 올림 |
 
 **`OC-0018` 을 «신설» 하는 근거는 대칭이다.**
 

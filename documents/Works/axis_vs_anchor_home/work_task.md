@@ -80,7 +80,7 @@ tag: t451256323688
 | 7) 작업공간 축 | ⬜ **이 작업 대상이 아니다** — `session_handoff/` 의 옛 문서다 |
 
 **신선도 STALE 16건은 전부 내 변경이 근거였다.** 낡은 서술 **셋**을 찾아 고친 뒤 찍었다 —
-`system_internals.md` §3.1 · `05_thresholds.md` 범위 절 · `doc_checker/feature_plan.md` §7.7.
+`system_internals.md` §3.1 · `050_thresholds.md` 범위 절 · `doc_checker/feature_plan.md` §7.7.
 
 🔴 **마감 직후 표면 검사가 `C2` 를 «두 번» 짚었다 — 둘 다 옳았다.**
 

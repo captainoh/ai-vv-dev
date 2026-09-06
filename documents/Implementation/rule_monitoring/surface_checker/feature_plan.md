@@ -5,8 +5,8 @@ status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24]
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring/01_categories.md
-  - documents/SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md
+  - documents/SDD/020_SDD_rule_monitoring/010_categories.md
+  - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
 ---
 
 # 표면 검사기 — 외부 검토자로 «문장» 을 본다 — 계획
@@ -14,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 판정 로직이 **밖에 있는** 첫 장치다. 문장을 다른 모델이 읽고 답한다 |
-| **상위** | [`SDD`](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §1(범주 `D`) · §3.11 · §3.12 |
+| **상위** | [`SDD`](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §1(범주 `D`) · §3.11 · §3.12 |
 | **진척** | [feature_task.md](feature_task.md)<!--r326981465361--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

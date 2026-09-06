@@ -66,8 +66,8 @@ tag: t297939156096
 | 자리 | 무엇 |
 |---|---|
 | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> [SR-56]<!--r890533981700--> | 검증 칸 `exit 1` → `exit 0` |
-| [`SDD_tag_tool`](../../SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> | 등급 표 — 결함 → 알림 |
-| [`SDD_documentation_system`](../../SDD/sub/040_SDD_documentation_system.md)<!--r808011663892--> | `DD-DS-08` 에 등급을 적었다 |
+| [`SDD_tag_tool`](../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> | 등급 표 — 결함 → 알림 |
+| [`SDD_documentation_system`](../../SDD/040_SDD_documentation_system.md)<!--r808011663892--> | `DD-DS-08` 에 등급을 적었다 |
 | [DD-RM-11]<!--r484801294454--> | 흐름도의 「별명 유일」 표기 |
 | `scripts/check_docs.py` | 주석 셋 · 경고문 |
 

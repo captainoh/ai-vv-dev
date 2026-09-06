@@ -7,8 +7,8 @@ implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-1
               DD-RM-19, DD-RM-20, DD-RM-21,
               DD-DS-16]
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md
-  - documents/SDD/sub/020_SDD_rule_monitoring/05_thresholds.md
+  - documents/SDD/020_SDD_rule_monitoring/020_overview.md
+  - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
   - scripts/check_all.py
 ---
 
@@ -17,10 +17,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **결과물의 상태**를 본다 — 서식·frontmatter·링크·밀도. 절차나 판단은 보지 않는다. |
-| **상위** | [`SDD` §2](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §2 |
+| **상위** | [`SDD` §2](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §2 |
 | **진척** | [feature_task.md](feature_task.md)<!--r344324237103--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §2](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD` §2](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---
@@ -35,7 +35,7 @@ source:
   `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
   **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
 - `--file` — hook `H2` 가 그 파일 하나만 본다
-  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [`SDD` §2](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §2.3).
+  - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [`SDD` §2](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §2.3).
     **검사기는 git 을 모른다** — 판정은 부르는 쪽이 넘긴다
 - `검사 W9` 의 「기호 정의처」 예외는 **주어를 보지 않는다**(2026-08-06)
   - 종전 키가 `"이 문서가 쓰는 기호"` 라 **문서가 주어를 바꾸자 예외가 조용히 깨졌다**
@@ -45,7 +45,7 @@ source:
   뜻이 드러나는 파일 이름을 요구하는 [체계 §4.7.1]<!--r674405830696--> 과 반대로 민다(Phase 77)
 - 임계값은 **저장소마다 다르다** — `<root>/.doccheck.json`
 - **경고 기준선** — `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다
-  (2026-08-06 · [`SDD` §2](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §5.2).
+  (2026-08-06 · [`SDD` §2](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §5.2).
   **임계값과 축이 다르다** — 저쪽은 «얼마나 나쁜가», 이쪽은 «나빠졌는가»
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
@@ -634,6 +634,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-06 (6차)** — **`sub/` 를 걷고 조각 14 를 절 번호 `×10` 로** 옮겼다(Phase 200).
+  예정 `Q-212` 의 어긋남 넷(`07_tests`→`§9` 등)이 함께 풀렸다.
+  깊이가 한 단 얕아져 상대 링크 **323건**을 해석해서 고쳤다 — 치환으로는 못 고치는 자리다.
+
 - **2026-09-06 (5차)** — **`SyRS` 개명이 멈출 뻔한 검사 넷을 선언으로** 옮겼다(Phase 199).
   `_boundary_reqs`·`check_chain_gap`(둘)·`glob` 이 `SyRS/SyRS.md` 를 박고 있었다.
   🔴 **전수 스캔이 못 봤다** — 조각으로 이어 붙인 꼴이라 «따옴표 안 전체 경로» 검색에 안 걸린다.
@@ -677,7 +681,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
   한 줄에 닻이 둘 이상 남아 있으면 짚는다 — 접히지 않은 **통과 상태**다.
   🔴 **`검사 D15` 와 축이 반대다** — 저쪽은 «한 번호가 두 자리», 이쪽은 «한 자리에 번호 둘».
   🔴 **등재처가 넷이었다** — 규칙서 · skill 둘 · `Guide`. 계열 지도(`_code_types`)도 따로.
-  상위: [DD-TT-08](../../../SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> · 요구 `SR-82`
+  상위: [DD-TT-08](../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> · 요구 `SR-82`
 
 - **2026-09-03 (2차)** — **`검사 W10` 에 «꼴 판정» 을 붙였다** — 종전에는 영문 여부만 봤다. 못 본 이유는 규칙이 「단계 폴더」라는 **정의 없는 낱말**로 대상을 가리켜 코드가 물을 데가 없었기 때문이다. 판정은 **조회**다 — 지도 어휘는 목록이, 나머지는 `NAME_SHAPE` 가 받는다. 범위는 **문서 축만**(`in_doc_axis`) — `SKILL.md` 는 CLI 가 정한 이름이다. 약어는 `.doccheck.json` 의 `names.abbr` 가 연다. 경위는 [`naming_rule_and_rename`](../../../Works/naming_rule_and_rename/walkthrough.md)<!--r389253167992--> 가 갖는다.
 

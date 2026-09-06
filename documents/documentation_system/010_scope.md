@@ -164,7 +164,7 @@ module 을 `git subtree` 로 흡수해 두고 **원래 저장소로 되돌려 �
 **두 축은 묻는 것이 다르다** — 앞은 *"여기 문서가 있다"*, 뒤는 *"여기부터 남의 저장소다"* 이다.
 
 > **경위**: [rule_monitoring](../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> §6.2 9단계 ·
-> 설계는 [SDD_rule_monitoring](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §2.2 가 갖는다.
+> 설계는 [SDD_rule_monitoring](../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §2.2 가 갖는다.
 
 #### `boundary` 규칙 — 무엇을 어디에 두나
 
@@ -173,7 +173,7 @@ module 을 `git subtree` 로 흡수해 두고 **원래 저장소로 되돌려 �
 | 문서 | 위치 |
 |------|------|
 | `MRS/` · `OCD/` · **`SyRS/`** · `SDD/000_SDD_ai_agent_skills.md` | **top** — 제품 단위 |
-| `SDD/sub/NNN_SDD_<이름>.md` · `Implementation/<Feature>/` | **sub** — 그 Unit 의 것 |
+| `SDD/NNN_SDD_<이름>.md` · `Implementation/<Feature>/` | **sub** — 그 Unit 의 것 |
 | **`Integration_Test/`** | **접점이 Unit 안에 닫히면 sub, 제품을 가로지르면 top**(v7.8 · [체계 §3.7.1]<!--r735190863423-->) |
 | `Works/` · `Decisions/` · `Analysis/` · `Reference/` · `Guide/` | **닫히면 sub, 걸치면 top** |
 
@@ -220,7 +220,7 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 | `session_handoff` | ❌ | **작업공간 단위 문서**다 — `documents/` 에 두지 않는다(§1.4) |
 | `MRS/` · `OCD/` · **`SyRS/`** | ❌ | 제품 단위 — 요구는 **상위 제품에 있다**(v7.7) |
 | `SDD/000_SDD_ai_agent_skills.md` | ❌ | 제품 전체 구조 |
-| **`SDD/sub/NNN_SDD_<이름>.md`** | ✅ | 그 Unit 의 내부 설계 — **기본 1개**.<br>그 Unit 안이 복잡해 커지면 **§1.1 조건 2 의 순서**를 따른다 — 성격 분해 먼저, 그 뒤에도 크면 `sub/SDD_<영역>.md` 로 나눈다(v7.14) |
+| **`SDD/NNN_SDD_<이름>.md`** | ✅ | 그 Unit 의 내부 설계 — **기본 1개**.<br>그 Unit 안이 복잡해 커지면 **§1.1 조건 2 의 순서**를 따른다 — 성격 분해 먼저, 그 뒤에도 크면 `sub/SDD_<영역>.md` 로 나눈다(v7.14) |
 | **`Implementation/<Feature>/`** | ✅ | 그 Unit 의 Feature 들 |
 | **`Integration_Test/`** | **조건부** | **그 Unit 안에 닫히는 접점만**(v7.8). 제품을 가로지르는 접점은 **제품의 것**이다. 판정은 [체계 §3.7.1]<!--r735190863423--> |
 | `Works/<issue>/` | ✅ | 범위가 Unit 안에 닫히는 작업 |
@@ -291,7 +291,7 @@ module 의 `Project_Task.md` 도 따라 들어온다([체계 §1.2]<!--r73011314
     ├─ Project_Task.md                       [조건부] 단독 개발의 이력·예정 (아래 경계 규칙)
     ├─ module_task.md                        [갱신] 완료 발췌 진입점 — 구간 색인 (§3.14.2)
     ├─ module_task/                          🔴 «생성물» — gen_module_task.py 가 쓴다
-    ├─ SDD/sub/NNN_SDD_<이름>.md       [갱신] Unit 내부 설계
+    ├─ SDD/NNN_SDD_<이름>.md       [갱신] Unit 내부 설계
     ├─ Implementation/<Feature>/
     │   ├─ feature_plan.md                   [갱신]
     │   └─ feature_task/                     [누적] Phase 조각
@@ -301,8 +301,8 @@ module 의 `Project_Task.md` 도 따라 들어온다([체계 §1.2]<!--r73011314
 ```
 
 > **`SDD_Top` 이 갈림을 흡수한다.** Unit 목록에 흡수 Unit 을 제품 자체 Unit 과 나란히 올리되,
-> 각 Unit 의 `SDD_sub` **위치를 함께 적는다** — 제품 자체 Unit 은 `documents/SDD/sub/`,
-> 흡수한 module 은 `<module>/documents/SDD/sub/` 로 갈리기 때문이다.
+> 각 Unit 의 `SDD_sub` **위치를 함께 적는다** — 제품 자체 Unit 은 `documents/SDD/`,
+> 흡수한 module 은 `<module>/documents/SDD/` 로 갈리기 때문이다.
 >
 > 이 갈림이 **정당한 이유**: 근거가 *"예전에 저장소가 달랐다"* 는 **과거 이력**이 아니라
 > *"이 디렉토리는 통째로 다른 저장소로 나간다"* 는 **현행 제약**이기 때문이다.

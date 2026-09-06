@@ -4,7 +4,7 @@ updated: 2026-08-18
 status: closed
 tag: t598669239247
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
+  - documents/SDD/020_SDD_rule_monitoring.md
   - documents/documentation_system/README.md
   - scripts/check_docs.py
   - skills/doc-work/SKILL.md
@@ -17,7 +17,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **상위** | [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [work_task.md](work_task.md)<!--r158006561814--> · 결과는 [walkthrough](walkthrough.md)<!--r958695121968--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -41,8 +41,8 @@ source:
 | 무엇 | 어디 |
 |---|---|
 | **그때의 진단과 판단**(범주 구분 · 대안 12건) | [ADR-0007](../../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> |
-| **지금 어떤 구조인가** | [`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §1·§2 |
-| **지금 무엇을 하지 않는가** | [`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §6 |
+| **지금 어떤 구조인가** | [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §1·§2 |
+| **지금 무엇을 하지 않는가** | [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §6 |
 
 ### 1.1 이 계획서의 출처
 
@@ -65,7 +65,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 | 조정 | 내용 |
 |---|---|
-| `H6` 폐기 | 2026-08-04 — [SR-33]<!--r875951831942--> 을 `H3` 발화에 흡수했다([`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.3) |
+| `H6` 폐기 | 2026-08-04 — [SR-33]<!--r875951831942--> 을 `H3` 발화에 흡수했다([`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.3) |
 | 감사 subagent 취소 | C 범주 위반 실측 **0건** |
 | 회귀 시험 추가 | 2026-08-04 — 착수 때는 없던 항목이다. **감시하는 기계가 감시받지 않는다**가 드러나 넓혔다 |
 
@@ -117,7 +117,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 
 **본문에 과거를 남기지 않는다**([체계 §3.5]<!--r942332757555-->) — 배너를 달아 두면 **«경고» 가 «면허» 가 된다.**
 판단이 바뀐 경위(`H6` 폐기 · subagent 취소 · `H3` 되먹임 전환)는
-[work_task.md](work_task.md)<!--r158006561814-->과 [`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> 가 갖는다.
+[work_task.md](work_task.md)<!--r158006561814-->과 [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> 가 갖는다.
 
 ### 3.1 위험 다섯
 
@@ -140,7 +140,7 @@ Claude Code hook **7개**(plugin 배포 · `H1`~`H5`·`H7`·`H8` · `H6` 폐기)
 | `manifest.yaml` | hook·agent 등록 필요 여부 | [Guide/workflow §5.1](../../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본 |
 | `install/sync_all.ps1` | **영향 없음(예상)** | plugin 은 directory 소스 라이브라 install 대상이 아니다 — 1단계에서 실검증 |
 | `documents/Reference/claude_structure.md` | hook 실측이 추가되면 갱신 | 4단계 이후 |
-| [`SDD` 감시 층](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
+| [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> **§2·§2.1** | **«변경 대상» 이다** — §2 가 검사기를 *"**한 저장소**의 문서를 전수로 본다"* 로, §2.1 이 보는 단위를 *"저장소 전체"* 로 정의한다. 다중 루트가 들어오면 **둘 다 거짓이 된다** | 9단계에서 **구현과 동시에** 고친다 |
 | `skills/doc-verify/SKILL.md` | 절차에 「문서 루트를 전수로 돈다」 한 줄 | 9단계 |
 | `documents/Guide/verify.md` · `skills/doc-work/SKILL.md` | 검사 명령이 적혀 있으면 | 9단계에서 확인 |
 | **[체계 §1.2]<!--r730113140384-->** | **검사·수정 범위 정책**이 없다 — 판단 10 을 규격으로 올린다 | 9단계 |

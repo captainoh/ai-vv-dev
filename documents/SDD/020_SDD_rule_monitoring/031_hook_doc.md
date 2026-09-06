@@ -15,8 +15,8 @@ source:
 |------|------|
 | **진입점** | [감시 층 설계](../020_SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
 | **이 파일** | `SDD §3` 도입 · `§3.1` · `§3.7` |
-| **먼저 읽을 것** | `SDD §2` 등급 축(알림형·되먹임형) · 상태 검사기 → [02_overview.md](02_overview.md)<!--r341432359681--> |
-| **용어** | [용어 요약표](98_glossary.md)<!--r161695956710--> 가 정본이다 |
+| **먼저 읽을 것** | `SDD §2` 등급 축(알림형·되먹임형) · 상태 검사기 → [02_overview.md](020_overview.md)<!--r341432359681--> |
+| **용어** | [용어 요약표](980_glossary.md)<!--r161695956710--> 가 정본이다 |
 | **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
 ---
@@ -149,7 +149,7 @@ E·F·L 이 있으면  stderr + exit 2   ← 되먹인다
 - **매처에 `Bash` 를 더할 수 없다** — 그 도구는 stdin 에 **명령 문자열**만 주고
   **무슨 파일을 고쳤는지 말하지 않는다.** 알아내려면 명령을 해석해야 하고, 그것은 판정이다([SR-28]<!--r760533883870-->).
 -  **그래서 견딜 만하다** — 대량 치환은 **사람이 의도해서** 하는 일이고,
-  그 자리에는 이미 **커밋 전 수동 검사**가 있다([doc-work](../../../../skills/doc-work/SKILL.md) §2.7 · `doc-verify`).
+  그 자리에는 이미 **커밋 전 수동 검사**가 있다([doc-work](../../../skills/doc-work/SKILL.md) §2.7 · `doc-verify`).
   실제로 2026-08-04 의 `E1` 5건도 **그 수동 검사가 잡았다.**
 -  **그래서 §3.1 첫머리의 «간격을 0 으로 만든다» 에는 조건이 붙는다** —
   **편집 도구를 쓸 때만** 그렇다.
@@ -228,7 +228,7 @@ git ls-files --error-unmatch <경로>
 ### 3.7.1 마감 환기 — 종료 절차를 그 자리에서 상기시킨다
 
 **겨냥은 «기계가 못 보는 넷» 이다** →
-[`Analysis`](../../../Analysis/doc_work_uncheckable_rules.md)<!--r439762827303--> — 예정 구역의 끝난 줄 삭제 · 진행 중 칸의 입도 ·
+[`Analysis`](../../Analysis/doc_work_uncheckable_rules.md)<!--r439762827303--> — 예정 구역의 끝난 줄 삭제 · 진행 중 칸의 입도 ·
 번호 재사용 금지 · 지우기 전 보존 확인. 넷 다 **뜻을 읽어야** 판정되어 검사로 올릴 수 없다.
 
 | 항목 | 값 |
@@ -413,7 +413,7 @@ Windows 에서 `open("a")` 가 **CRLF 를 만들고 있었다**(2026-09-01 실�
 
 **그 선례는 같은 날 고쳐졌다**(`Q-181`) — 요구 [SR-18]<!--r838906753666--> 의 원인 축이
 `write_text(` **한 낱말**이라 이 형태를 못 잡던 것이 함께 드러났고,
-그물을 **형태**로 넓혔다(`SDD` 의 [줄끝원인](09_eol.md)<!--r712779102028--> 절).
+그물을 **형태**로 넓혔다(`SDD` 의 [줄끝원인](110_eol.md)<!--r712779102028--> 절).
 **줄끝이 실제로 섞이지는 않았다** — 회전 문턱(512KB)에 못 미쳐
 `write_bytes` 경로를 한 번도 지나지 않았고, 로그는 **전량 CRLF** 였다.
 섞임의 방아쇠는 회전이 아니라 **인자를 고치는 그 순간**이라, 고칠 때
@@ -535,7 +535,7 @@ Windows 에서 `open("a")` 가 **CRLF 를 만들고 있었다**(2026-09-01 실�
 **아직 안 켰다**(2026-08-28) 🟡 — 판을 셋으로 늘리면 외부 호출이 3배다.
 **어느 자리에서 교차할지**(hook 마다 · 커밋 직전 · 전수 회차)는 판정이 남았다.
 **표본은 문서 하나다** 🔴 (`000_SyRS_ai_agent_skills.md`) — 다른 층에서 같은지는 안 쟀다.
-경위: [`surface_reproducibility`](../../../Works/surface_reproducibility/walkthrough.md)<!--r665588908215-->
+경위: [`surface_reproducibility`](../../Works/surface_reproducibility/walkthrough.md)<!--r665588908215-->
 
 **줄 번호의 출처가 판정 대상과 다르면 그 사실을 적는다.**
 위 「판정 단위를 «문서» 로 올리는 이유」의 짝이다 — 절 파일이 바뀌면
@@ -694,8 +694,8 @@ Windows 에서 `open("a")` 가 **CRLF 를 만들고 있었다**(2026-09-01 실�
 작업 원칙 `WP-32` 가 **첫째 방어**로 남는다 — *한 저장공간에 두 세션을 열지 않는다.*
 이 절은 그것이 **지켜지지 않은 회차**를 둘째로 받는다. 대체가 아니라 겹쳐 쌓는 것이다.
 
-**판정 경위**: [`concurrent_session_policy`](../../../Works/concurrent_session_policy/walkthrough.md)<!--r202392253499--> ·
-[`ADR-0027`](../../../Decisions/0027_session_attribution_label.md)<!--r119354164857-->
+**판정 경위**: [`concurrent_session_policy`](../../Works/concurrent_session_policy/walkthrough.md)<!--r202392253499--> ·
+[`ADR-0027`](../../Decisions/0027_session_attribution_label.md)<!--r119354164857-->
 
 
 ## 변경이력
@@ -703,29 +703,29 @@ Windows 에서 `open("a")` 가 **CRLF 를 만들고 있었다**(2026-09-01 실�
 - **2026-09-01 (4차)** — **표면 로그를 append 전용으로 바꿨다**(`Q-178`).
   읽고-고쳐-쓰기라 두 세션이 쓰면 앞 행이 덮였다. 회전은 **상한 초과 시에만** 돈다.
   🔴 **선례(`check_answer`)에 없는 `newline=""` 를 더했다** — 없으면 Windows 에서 CRLF 가 된다.
-  경위: [`surface_log_append`](../../../Works/surface_log_append/walkthrough.md)<!--r748367722694-->
+  경위: [`surface_log_append`](../../Works/surface_log_append/walkthrough.md)<!--r748367722694-->
 
 - **2026-09-01 (3차)** — **§3.11 에 두 소절을 더했다** — 본문을 실어 보내고, 돌지 못한 회차를 남긴다.
   🔴 **원인은 크기가 아니라 «읽기 도구 권한» 이었다** — 헤드리스에서 물을 수 없어 자동 거부된다.
   실측에서 56줄짜리가 죽고 149줄짜리가 통과해 **크기 가설이 반증**됐다.
-  경위: [Phase 23](../../../Implementation/rule_monitoring/surface_checker/feature_task/phase_23_carry_body.md)<!--r318141080194-->
+  경위: [Phase 23](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_23_carry_body.md)<!--r318141080194-->
 
 - **2026-09-01 (2차)** — **§3.12 의 「모른다」 조건을 넓혔다** — 쉘로 고쳤을 수 있으면 표시하지 않는다.
   🔴 **[SR-74] 첫 회차에 라벨이 «거짓으로» 붙었다** — 이 세션이 고친 파일 셋에 남의 것이라는 표가 갔다.
   원인은 `edited_paths` 가 편집 «도구» 만 센다는 것이고, 그 사각지대는 코드 주석에 이미 적혀 있었다.
-  경위: [Phase 22](../../../Implementation/rule_monitoring/surface_checker/feature_task/phase_22_shell_edit_blind_spot.md)<!--r895032302405-->
+  경위: [Phase 22](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_22_shell_edit_blind_spot.md)<!--r895032302405-->
 
 - **2026-09-01** — **§3.12 를 «좁혔다»** — 「고치지 않기로 했다」에서 **「거르지 않고 표시한다」**로
   ([SR-74] · `DD-RM-24`). 🔴 **2026-08-27 판정을 뒤집지 않는다** — 운용(`WP-32`)이 첫째 방어로 남고
   표시가 둘째가 된다. 계기는 **전제가 깨진 것**이다 — 동시 작업을 안 하기로 했는데 실제로 일어났고,
   `H10` 이 아무것도 고치지 않은 세션에 남의 지적을 냈다.
-  경위: [`ADR-0027`](../../../Decisions/0027_session_attribution_label.md)<!--r119354164857-->
+  경위: [`ADR-0027`](../../Decisions/0027_session_attribution_label.md)<!--r119354164857-->
 
 - **2026-08-27** — **§3.12 신설** — hook 이 「누가 고쳤나」를 모르는 것을 **고치지 않기로** 했다.
-  운용 규칙(`WP-32`)으로 막는다. 경위: [`concurrent_session_policy`](../../../Works/concurrent_session_policy/walkthrough.md)<!--r202392253499-->
+  운용 규칙(`WP-32`)으로 막는다. 경위: [`concurrent_session_policy`](../../Works/concurrent_session_policy/walkthrough.md)<!--r202392253499-->
 
 - **2026-08-26** — **신설 문서 되먹임에 넷을 더했다** — `D10`·`D12`·`D24`·`W14`.
-  `FEEDBACK_PREFIX` 는 그대로다. 경위: [`sdd_form_checks`](../../../Works/sdd_form_checks/walkthrough.md)<!--r209493717639-->.
+  `FEEDBACK_PREFIX` 는 그대로다. 경위: [`sdd_form_checks`](../../Works/sdd_form_checks/walkthrough.md)<!--r209493717639-->.
 
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§3`·`§3.1`·`§3.7` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

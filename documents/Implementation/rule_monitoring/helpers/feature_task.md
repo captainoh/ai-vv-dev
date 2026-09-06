@@ -10,7 +10,7 @@ tag: t250673670320
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [계획서](feature_plan.md)<!--r287958951528--> · 설계는 [`SDD §helper`](../../../SDD/sub/020_SDD_rule_monitoring/06_helper.md)<!--r562316895776--> |
+| **진입점** | [계획서](feature_plan.md)<!--r287958951528--> · 설계는 [`SDD §helper`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> |
 | **현재 상태** | 도구 **2건** · 이력 **1건** · 계획된 다음 작업 **없음**(사건 구동) |
 | **옮긴 것** | `gen_tags` Phase **12건** → [`tag_tool/gen_tags`](../../tag_tool/gen_tags/feature_task.md)<!--r767435030204-->(2026-08-20) |
 

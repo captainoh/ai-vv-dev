@@ -10,7 +10,7 @@ tag: t539046380554
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 이 작업으로 둘 다 닫혔다 — 완료 항목은 283차 |
-| **변경 대상** | `scripts/surface_candidates.py` · `SDD/sub/020_SDD_rule_monitoring/01_categories.md` §3.11 |
+| **변경 대상** | `scripts/surface_candidates.py` · `SDD/020_SDD_rule_monitoring/010_categories.md` §3.11 |
 | **진척** | [work_task.md](work_task.md)<!--r698885844042--> · 결과는 [walkthrough](walkthrough.md)<!--r996240543481--> |
 
 ## 1. 배경·목적
@@ -51,7 +51,7 @@ tag: t539046380554
 | `scripts/surface_candidates.py` | 정규식 2건 신설 | 왜 넣었나·실측값을 그 자리 주석에 |
 | `scripts/check_surface.py` | 없음 | 후보를 받아 쓰기만 한다 |
 | `tests/test_surface_candidates.py` | 시험 추가 | 관측 표본이 잡히는가 |
-| `SDD/sub/020_SDD_rule_monitoring/01_categories.md` | 재료 계열 서술 | 규격이 코드보다 좁아지지 않게 |
+| `SDD/020_SDD_rule_monitoring/010_categories.md` | 재료 계열 서술 | 규격이 코드보다 좁아지지 않게 |
 
 ## 5. 검증 계획
 

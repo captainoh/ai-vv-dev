@@ -58,7 +58,7 @@ E단은 그 표에 의존하므로 순서(D → E)는 그대로 성립한다.
 - [x] `SDD_Top.md` §1 — 헤더에서 `(Implementation/)` 삭제 · 둘째 열 **네 줄**을 절 앵커로 ·
       `Skills` 행의 「Feature 셋」 꼬리 제거
 - [x] Feature 문서 **13곳**의 「Unit」 행 삭제 — 짝 문서 §3.4·§3.5 에 없는 행이었다
-- [x] 변경이력 둘 — `SDD/sub/020_SDD_rule_monitoring/CHANGELOG.md` 46차 · `SDD_Top.md` 3차
+- [x] 변경이력 둘 — `SDD/020_SDD_rule_monitoring/CHANGELOG.md` 46차 · `SDD_Top.md` 3차
 
 **신선도 `STALE` 5건은 「고칠 것 없음」으로 판정했다** — 다섯 다 `feature_plan` 이고
 그 「상위」는 `SDD` 의 **각 절**을 가리킨다. §12 는 **역방향 지도**라 그 링크를 바꾸지 않는다.
@@ -71,7 +71,7 @@ E단은 그 표에 의존하므로 순서(D → E)는 그대로 성립한다.
 - [x] **Phase 번호를 품은 6건은 따로 판정** — 이관표로 임자 Feature 를 찾았다
       · Phase 4 → `hooks` · 10·14 → `relation_checkers` · 13 → `doc_checker` · 8 → `answer_checker` · 20 → 도입 5단
 - [x] **`source:` 8파일** — 기계 필드라 새 경로로 돌렸다(신선도 근거)
-- [x] `04_relation.md` 그림 안 예시 경로 1건
+- [x] `040_relation.md` 그림 안 예시 경로 1건
 - [x] 잔여 **0건** — 남은 셋은 새 issue 가 *"원래 자리는 …였다"* 로 적은 **평문**이다
 
 **표지를 함께 붙였다** — 옛 전역 번호는 겹치므로 `relation_checkers Phase 14` 꼴로 적었다(작업 원칙 [WP-29]<!--r890902799592-->).

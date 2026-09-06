@@ -31,8 +31,8 @@ if coord:                                # 여기서 갈린다
 
 | 문서 | `section_coord` | 「바뀐 자리」 |
 |---|---|---|
-| `SDD/sub/020_SDD_rule_monitoring/09_eol.md` | 「`SDD` §11 — …」 | 간다 |
-| `SDD/sub/020_SDD_rule_monitoring.md` | 「진입점이다 — …」 | 간다 |
+| `SDD/020_SDD_rule_monitoring/110_eol.md` | 「`SDD` §11 — …」 | 간다 |
+| `SDD/020_SDD_rule_monitoring.md` | 「진입점이다 — …」 | 간다 |
 | **`SyRS/000_SyRS_ai_agent_skills.md`** | **`None`** | **안 간다** |
 
 **둘이 한 덩어리로 묶일 이유가 없다** — 좌표는 «어느 절인가» 이고 줄 목록은 «어디가 바뀌었나» 다.

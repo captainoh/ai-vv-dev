@@ -5,7 +5,7 @@ status: draft
 tag: t580529733832
 implements: [DD-TM-02, DD-TM-04]
 source:
-  - documents/SDD/sub/010_SDD_deploy.md
+  - documents/SDD/010_SDD_deploy.md
   - install/bootstrap_profile.ps1
   - profiles/
 ---
@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/sub/010_SDD_deploy.md`](../../../SDD/sub/010_SDD_deploy.md)<!--r993724034032--> — 그 위는 설계가 가리킨다(`SyRS` **SR-05**[SR-05]<!--r936106556288-->) |
+| **상위** | [`../../../SDD/010_SDD_deploy.md`](../../../SDD/010_SDD_deploy.md)<!--r993724034032--> — 그 위는 설계가 가리킨다(`SyRS` **SR-05**[SR-05]<!--r936106556288-->) |
 | **진척** | [feature_task.md](feature_task.md)<!--r444593284832--> |
 | **대상** | `install/bootstrap_profile.ps1` · `profiles/` — **새 장치에서 규약·설정을 재현**하는 층 |
 | **만든 경위(박제)** | [`Works/workspace_profile_portability`](../../../Works/workspace_profile_portability/work_plan.md)<!--r966536980818--> · [`Works/profile_layer_upstream`](../../../Works/profile_layer_upstream/work_plan.md)<!--r367122708126--> |

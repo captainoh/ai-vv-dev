@@ -1611,7 +1611,7 @@ class TestZones(Base):
         """
         body = (self.HEAD + "\n## 변경이력\n\n"
                 "**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다**\n")
-        found = self.find(body, rel="documents/SDD/sub/02_x.md",
+        found = self.find(body, rel="documents/SDD/02_x.md",
                           type_="rule_file", status="reviewed")
         self.assertNotIn("W14", found)
 
@@ -1623,7 +1623,7 @@ class TestZones(Base):
         """
         head = ("| 항목 | 내용 |\n|---|---|\n"
                 "| **변경이력** | [`CHANGELOG.md`](CHANGELOG.md) — 이 파일은 갖지 않는다 |\n")
-        found = self.find(head, rel="documents/SDD/sub/02_x.md",
+        found = self.find(head, rel="documents/SDD/02_x.md",
                           type_="rule_file", status="reviewed")
         self.assertIn("W14", found)
 
@@ -2323,7 +2323,7 @@ class TestDesignItemIds(unittest.TestCase):
         """
         found = self.run_ids("## 2. 무엇 (DD-RM-01)" + chr(10), "[DD-RM-01]",
                              design_type="sdd",
-                             design_rel="documents/SDD/sub/SDD_rm/02_overview.md")
+                             design_rel="documents/SDD/SDD_rm/02_overview.md")
         self.assertNotIn("D11", found)
 
     def test_no_ids_at_all_is_silent(self):

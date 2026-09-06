@@ -53,7 +53,7 @@ tag: t682495367112
 | 바꿨다 (축 2) | 두었다 (축 1) |
 |---|---|
 | `Unit형` → `module형` | `Implementation/<Unit>/` |
-| `하위 Unit` → `module` | `SDD/sub/SDD_<Unit>.md` |
+| `하위 Unit` → `module` | `SDD/SDD_<Unit>.md` |
 | `<unit>/` → `<module>/` | `Unit 간 인터페이스` · `Unit 목록` |
 
 **검증을 양방향으로 했다** — 「줄어든 것」과 **「그대로여야 하는 것」**을 함께 셌다.

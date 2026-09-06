@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """표면 검사기 — 바뀐 문장을 외부 검토자에게 묻고 답을 대조한다.
 
-설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/sub/020_SDD_rule_monitoring/`
+설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/020_SDD_rule_monitoring/`
 판정 기록: `Decisions/0021_surface_check_by_external_model.md`
 
 흐름
@@ -176,7 +176,7 @@ def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) 
     lines = live_lines(text)
     # 🔴 «범위» 가 아니라 «집합» 으로 잰다 (2026-08-26).
     #    종전에는 `lo <= n <= hi` 였는데 `live_lines` 가 **빈 줄도 담아**
-    #    빈 줄 좌표가 그대로 통과했다(실측 1건 · `01_categories.md` L76).
+    #    빈 줄 좌표가 그대로 통과했다(실측 1건 · `010_categories.md` L76).
     #    빈 줄은 근거가 될 수 없다 — 「그 문서에 있나」의 답이 «있다» 가 되면 안 된다.
     #    🔴 `_norm` 을 재사용한다 — 「물을 수 있는 줄」의 정의가 이미 그것이고(아래 `fresh`),
     #       사본을 두면 «묻는 줄» 과 «받는 줄» 이 갈린다.

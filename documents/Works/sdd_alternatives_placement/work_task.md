@@ -26,7 +26,7 @@ tag: t904546762909
 - [x] 근거가 셋으로 쌓였다 → **[walkthrough §3](walkthrough.md)**
 
 ## 단계 3 — 이행 ✅ (2026-08-26)
-- [x] `tag_tool_design.md` §7.10 · `03c_hook_code.md` 에 판정 근거 한 줄
+- [x] `tag_tool_design.md` §7.10 · `033_hook_code.md` 에 판정 근거 한 줄
 - [x] V3 — 남긴 자리마다 흔적이 있다
 
 ## 단계 4 — 마감 ✅ (2026-08-26)

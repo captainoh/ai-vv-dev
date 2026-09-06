@@ -4,7 +4,7 @@ updated: 2026-08-06
 status: closed
 tag: t171521470971
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
+  - documents/SDD/020_SDD_rule_monitoring.md
   - scripts/check_answer.py
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD` rule_monitoring_design.md](../../SDD/sub/020_SDD_rule_monitoring.md) — 절 구성과 제목 |
+| **변경 대상** | [`SDD` rule_monitoring_design.md](../../SDD/020_SDD_rule_monitoring.md) — 절 구성과 제목 |
 | **왜** | 2,022줄 · 65.8k 토큰으로 **한 번에 읽히지 않는다**. 나누기 전에 **경계를 먼저 세운다** |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -166,7 +166,7 @@ documents/SDD/
 **진입점에 `SDD §0` 이행표를 남긴다** — 전 절을 가리키는 **길잡이**이지 본문이 아니다.
 옮기면 *"어느 절이 무엇을 이행하나"* 에 파일 두 개를 열어야 한다.
 
-> **`SDD §1` 범주 표는 실행 중에 계획을 바꿔 `01_categories.md` 로 보냈다.**
+> **`SDD §1` 범주 표는 실행 중에 계획을 바꿔 `010_categories.md` 로 보냈다.**
 > 그 표는 절 81줄의 **일부**여서, 진입점에 두면 절이 두 파일로 갈리거나 **표가 두 벌**이 된다.
 > `SDD §0` 은 절 전체가 표라 그런 문제가 없다.
 

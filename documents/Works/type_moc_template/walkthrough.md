@@ -95,7 +95,7 @@ if name == "README.md" and t == "moc":
 | 어디 | 무엇이 낡았나 |
 |---|---|
 | `Guide/system_internals.md` | 회수된 값(`plan`·`log`·`report`)으로 `L1`↔`L4` 충돌을 설명 |
-| `SDD/sub/020_SDD_rule_monitoring/02_overview.md` | *"병행 수용"* 이 진행 중인 것처럼 읽힘 |
+| `SDD/020_SDD_rule_monitoring/020_overview.md` | *"병행 수용"* 이 진행 중인 것처럼 읽힘 |
 
 **같은 저장소에서 두 방식의 결과가 나란히 보였다** — 의미만 적은 곳은 안 낡았고,
 값 이름을 적어 둔 곳은 값이 회수되자 그대로 낡았다.

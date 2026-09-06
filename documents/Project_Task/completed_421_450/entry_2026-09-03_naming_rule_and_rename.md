@@ -45,7 +45,7 @@ tag: t809618533028
 | **지금** | 🟢 **5/5 snake** — `deploy`·`documentation_system`·`rule_monitoring`·`skills`·`tag_tool` |
 
 **차단이었던 «어느 꼴로 맞출지» 는 사용자 판정으로 풀렸다**(A + C + D 안).
-항목이 경고한 파급 — `SDD/sub/`·`Traceability`·`SDD_Top` 지도·`검사 D13`·`D31` 의 분모 —
+항목이 경고한 파급 — `SDD/`·`Traceability`·`SDD_Top` 지도·`검사 D13`·`D31` 의 분모 —
 은 모두 같은 차수에서 함께 옮겼다.
 
 ## 곁가지

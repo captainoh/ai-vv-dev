@@ -5,7 +5,7 @@ status: closed
 tag: t385778921938
 source:
   - documents/documentation_system/040_format.md
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
+  - documents/SDD/020_SDD_rule_monitoring.md
   - scripts/check_docs.py
 ---
 

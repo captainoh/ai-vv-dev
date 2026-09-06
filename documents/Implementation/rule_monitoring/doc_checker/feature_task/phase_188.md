@@ -11,7 +11,7 @@ tag: t840068355688
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
 | **조율** | [`print_config_facts`](../../../../Works/print_config_facts/work_plan.md)<!--r230917445416--> |
-| **변경 대상** | `scripts/check_docs.py` · [`SDD` §5.3](../../../../SDD/sub/020_SDD_rule_monitoring/05_thresholds.md)<!--r882477268766--> |
+| **변경 대상** | `scripts/check_docs.py` · [`SDD` §5.3](../../../../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r882477268766--> |
 | **대기열** | `Q-196`(413차로 닫음) |
 
 > **이 문서가 쓰는 기호**: 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**

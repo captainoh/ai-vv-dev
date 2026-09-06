@@ -6,7 +6,7 @@ tag: t226863974215
 source:
   - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/documentation_system/042_reference.md
-  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system.md
 ---
 
 # 숨을 수 없는 자리의 표기를 정한다 — 계획

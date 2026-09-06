@@ -10,7 +10,7 @@ source:
   - documents/Works/rule_monitoring_introduction/work_task.md
 relates:
   - documents/Analysis/self_reference_marker_policy.md
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
+  - documents/SDD/020_SDD_rule_monitoring.md
 ---
 
 # 답변 검사기를 Stop hook 에 걸 것인가 — 2층 분리가 선행 조건이다

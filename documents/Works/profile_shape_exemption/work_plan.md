@@ -10,7 +10,7 @@ tag: t852400450545
 | 항목 | 내용 |
 |------|------|
 | **무엇** | [Q-81](../../Project_Task/completed_391_420/entry_2026-09-02_profile_shape_exemption.md)<!--r831618032713--> — 배포 조각 폴더에도 문서 검사를 걸 수 있게 한다 |
-| **변경 대상** | `02_overview.md` §2.3<!--r132571989905--> 축 표 · `10_tag_integrity.md` 의 「자기 축이 없는 자리」 |
+| **변경 대상** | `020_overview.md` §2.3<!--r132571989905--> 축 표 · `130_tag_integrity.md` 의 「자기 축이 없는 자리」 |
 | **진척** | [work_task.md](work_task.md)<!--r855168992643--> · 결과는 [walkthrough](walkthrough.md)<!--r551316516259--> |
 | **대기열** | `Project_Task` §2 의 [Q-81](../../Project_Task/completed_391_420/entry_2026-09-02_profile_shape_exemption.md)<!--r831618032713--> — 🟢 **418차로 닫았다**(닻 승계) |
 

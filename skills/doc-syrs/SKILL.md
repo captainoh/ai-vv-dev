@@ -664,7 +664,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>
 
 ## 용어 요약표
 
-> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 다.
+> 체계 전체의 용어 정본은 [`980_glossary.md`](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 다.
 > 아래는 **이 파일에서 자주 쓰는 말**이다.
 
 | 용어 | 쉬운 설명 |

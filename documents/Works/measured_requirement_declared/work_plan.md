@@ -4,8 +4,8 @@ updated: 2026-08-25
 status: closed
 tag: t418414460346
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring/10_tag_integrity.md
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
+  - documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md
+  - documents/SDD/020_SDD_rule_monitoring.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
@@ -32,7 +32,7 @@ source:
 
 ## 2. 실측 (2026-08-25)
 
-**세는(count) 규칙** — `10_tag_integrity.md` 에서 `SR-\d+` 를 전수로 뽑고
+**세는(count) 규칙** — `130_tag_integrity.md` 에서 `SR-\d+` 를 전수로 뽑고
 절 제목에 붙은 것과 본문 인용을 가른다.
 
 | 어디 | 부르는 요구 |

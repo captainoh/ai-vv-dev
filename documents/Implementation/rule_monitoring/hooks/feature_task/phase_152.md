@@ -22,7 +22,7 @@ hook 이 `line[3:]` 을 통째로 경로로 써서 **그 문자열 전체가 파
 
 ```text
 OSError: [Errno 22] Invalid argument:
-  '…/documents/SDD/sub/SDD_Deploy.md -> documents/SDD/sub/010_SDD_deploy.md'
+  '…/documents/SDD/SDD_Deploy.md -> documents/SDD/010_SDD_deploy.md'
 ```
 
 Windows 는 `>` 를 경로에 못 쓰므로 **`Errno 22` 로 죽는다.**

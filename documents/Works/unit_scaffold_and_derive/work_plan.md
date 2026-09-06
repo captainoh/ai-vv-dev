@@ -11,7 +11,7 @@ tag: t418585226780
 |------|------|
 | **대기열** | `Q-96` — **남은 축을 여기서 마저 닫는다** |
 | **상위** | `요구 SR-32`(문서 규격 이탈을 기계가 검출한다) — **신설 없이 이행**한다 |
-| **변경 대상** | 04a_checks.md<!--r618060243775--> 검사 표 · SDD/sub/040_SDD_documentation_system.md<!--r808011663892--> |
+| **변경 대상** | 04a_checks.md<!--r618060243775--> 검사 표 · SDD/040_SDD_documentation_system.md<!--r808011663892--> |
 | **진척** | [work_task.md](work_task.md)<!--r553282236392--> · 결과는 [walkthrough](walkthrough.md)<!--r566028601212--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):

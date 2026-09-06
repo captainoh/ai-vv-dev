@@ -29,7 +29,7 @@ tag: t545047633186
 
 ```text
 넣으려던 것 : 목록과 단계 번호는 SDD_rule_monitoring 이 갖는다
-실제로 나온 것: 목록과 단계 번호는 ../SDD/sub/020_SDD_rule_monitoring.md) 이 갖는다
+실제로 나온 것: 목록과 단계 번호는 ../SDD/020_SDD_rule_monitoring.md) 이 갖는다
 ```
 
 **구문 오류도 시험 실패도 나지 않았다** — 그냥 다르게 돌았다.

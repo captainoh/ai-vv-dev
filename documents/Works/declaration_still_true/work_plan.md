@@ -83,13 +83,13 @@ source:
 **결함 1 은 «규칙이 없어서» 가 아니라 «규칙이 한쪽만 가리켜서» 났다.**
 
 변경 계약에 `gen-tags-to-design` 이 이미 있다. 그 규칙은
-`scripts/gen_tags.py` 를 고치면 `SDD/sub/050_SDD_tag_tool.md` 를 보라고 한다 —
+`scripts/gen_tags.py` 를 고치면 `SDD/050_SDD_tag_tool.md` 를 보라고 한다 —
 **설계는 가리키는데 규격서는 안 가리킨다.** 2026-08-20 에 설계와 코드가 따라간 것도,
 규격서만 남은 것도 그 구멍의 모양 그대로다.
 
 | 지금 `then:` | 더할 것 |
 |---|---|
-| `documents/SDD/sub/050_SDD_tag_tool.md` | `documents/documentation_system/042_reference.md` |
+| `documents/SDD/050_SDD_tag_tool.md` | `documents/documentation_system/042_reference.md` |
 
 **실사고가 난 하나만 연다** — 그 규칙의 `when:` 주석이 *"파일 목록을 넓히지 않는다"* 로
 정한 것과 같은 절제다. 다른 코드는 그쪽에서 사고가 날 때 연다.

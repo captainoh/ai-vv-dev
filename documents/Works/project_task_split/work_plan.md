@@ -4,7 +4,7 @@ updated: 2026-08-08
 status: closed
 tag: t432943685717
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md
+  - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - scripts/check_docs.py
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD §2`](../../SDD/sub/020_SDD_rule_monitoring/02_overview.md) — 검사 `W8`·`W4` 의 「한 곳만 본다」 서술 |
+| **변경 대상** | [`SDD §2`](../../SDD/020_SDD_rule_monitoring/020_overview.md) — 검사 `W8`·`W4` 의 「한 곳만 본다」 서술 |
 | **진척** | [work_task.md](work_task.md)<!--r946237095880--> |
 | **보고서** | [walkthrough.md](walkthrough.md)<!--r775007572991--> |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다([체계 §3.8.1]<!--r437816781805-->) |
@@ -165,12 +165,12 @@ documents/Project_Task/completed_061_090.md
 
 | 파일 | 자리 | 무엇 |
 |---|---|---|
-| `02_overview.md` | `W8` 설명 | 🔴 *"그 문서 **한 곳**만 보므로"* 가 거짓이 된다 |
-| `02_overview.md` | `W4` 설명 | 🟡 「완료 목록」이 여러 파일임을 밝힌다 |
-| `04_relation.md` | 변경 계약 흐름도 | 🟡 `then[].path` 가 진입점만인지 아카이브 포함인지 |
-| `03d_hook_session.md` | `hook H1` 판정 | 🟡 색인을 거치는 절차가 한 단계 는다 |
+| `020_overview.md` | `W8` 설명 | 🔴 *"그 문서 **한 곳**만 보므로"* 가 거짓이 된다 |
+| `020_overview.md` | `W4` 설명 | 🟡 「완료 목록」이 여러 파일임을 밝힌다 |
+| `040_relation.md` | 변경 계약 흐름도 | 🟡 `then[].path` 가 진입점만인지 아카이브 포함인지 |
+| `034_hook_session.md` | `hook H1` 판정 | 🟡 색인을 거치는 절차가 한 단계 는다 |
 
-**`05_thresholds.md` 의 `task_item_chars` 는 손대지 않는다** — 항목 길이 규칙은 그대로다.
+**`050_thresholds.md` 의 `task_item_chars` 는 손대지 않는다** — 항목 길이 규칙은 그대로다.
 
 ### Phase 4. 검증
 
@@ -228,7 +228,7 @@ documents/Project_Task/completed_061_090.md
   🔴 **분할의 «대상» 을 «근거» 로 걸면 작업하는 내내 자기가 자기를 낡게 만든다.**
   신선도 검사가 말한 *"같은 문서가 되풀이 뜨면 근거가 잘못 걸렸을 수 있다"* 가 이 경우다.
   **본문은 고치지 않았다** — §1 은 이미 「착수 시점 스냅샷」으로 못 박혀 갱신 대상이 아니다.
-  남긴 근거 둘(`02_overview.md` · `check_docs.py`)은 **바뀌면 계획이 실제로 낡는 것**이다.
+  남긴 근거 둘(`020_overview.md` · `check_docs.py`)은 **바뀌면 계획이 실제로 낡는 것**이다.
 
 - **2026-08-08** — 착수. 사용자 지시로 계획을 세웠다.
   🔴 **Phase 0(체계 전부 읽기)을 넣은 근거는 체계 v8.26 의 「두 「고친다」가 겹치면 전부가 이긴다」** 이다.

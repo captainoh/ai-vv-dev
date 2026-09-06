@@ -28,7 +28,7 @@ tag: t198756804916
 | 파일 | 건수 |
 |---|--:|
 | `031_chain.md` · `032_non_chain.md` · `040_format.md` | 12 |
-| `SDD/sub/020_SDD_rule_monitoring/` · `SDD/sub/030_SDD_skills.md` | 5 |
+| `SDD/020_SDD_rule_monitoring/` · `SDD/030_SDD_skills.md` | 5 |
 | `Implementation/**/feature_plan.md` 다섯 | 5 |
 | `scripts/check_docs.py` docstring | 2 |
 

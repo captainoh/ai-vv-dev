@@ -9,7 +9,7 @@ tag: t551813010754
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SDD/sub/020_SDD_rule_monitoring/01_categories.md` — 표면 로그 절 |
+| **변경 대상** | `SDD/020_SDD_rule_monitoring/010_categories.md` — 표면 로그 절 |
 | **대기열** | `Q-143` |
 | **진척** | [work_task.md](work_task.md)<!--r119442231042--> · 결과는 [walkthrough](walkthrough.md)<!--r823104847679--> |
 
@@ -69,7 +69,7 @@ tag: t551813010754
 | `check_surface.py` `keep_answer` | 조건 · 담는 것 | 두 층으로 |
 | 〃 `_lines_by_item` | 신설 | `BLOCK` 을 재사용한다 |
 | `tests/` | 새 시험 | 통과뿐인데 `Yes` 인 회차가 남나 |
-| `SDD` `01_categories.md` | 설계 반영 | 두 층과 그 근거 |
+| `SDD` `010_categories.md` | 설계 반영 | 두 층과 그 근거 |
 
 ## 5. 검증 계획
 

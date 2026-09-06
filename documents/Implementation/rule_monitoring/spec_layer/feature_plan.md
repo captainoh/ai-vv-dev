@@ -4,7 +4,7 @@ updated: 2026-08-06
 status: draft
 tag: t324600648514
 source:
-  - documents/SDD/sub/020_SDD_rule_monitoring.md
+  - documents/SDD/020_SDD_rule_monitoring.md
 ---
 
 # 요구·설계 정비와 감사 — 계획
@@ -15,7 +15,7 @@ source:
 | **상위** | **상위 링크가 없다** — 설계·요구를 «이행» 하지 않고 **고친다**([체계 §4.9]<!--r333758366061--> 둘째 경우). 무엇을 고쳤는지는 아래 진척이 갖는다 |
 | **진척** | [feature_task.md](feature_task.md)<!--r840375084452--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD`](../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 ---

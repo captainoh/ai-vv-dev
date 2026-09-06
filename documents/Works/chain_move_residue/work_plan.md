@@ -11,7 +11,7 @@ tag: t610319108496
 |------|------|
 | **무엇** | SDD **3문서** §0 의 잔재 문장을 걷고, `OCD` 의 「열린 질문」을 **판정 결과**로 고친다 |
 | **왜** | 옮기기는 끝났는데 **옛 안내문이 남아** 다음 사람을 되돌린다 |
-| **변경 대상** | `SDD/sub/040_SDD_documentation_system.md` · `SDD/sub/020_SDD_rule_monitoring.md` · `SDD/sub/050_SDD_tag_tool.md` 의 §0 · `OCD/OCD.md`<!--r268616193816--> `OC-0005` 끝 |
+| **변경 대상** | `SDD/040_SDD_documentation_system.md` · `SDD/020_SDD_rule_monitoring.md` · `SDD/050_SDD_tag_tool.md` 의 §0 · `OCD/OCD.md`<!--r268616193816--> `OC-0005` 끝 |
 | **진척** | [work_task.md](work_task.md)<!--r854709403986--> · 결과는 [walkthrough](walkthrough.md)<!--r382254092251--> |
 | **대기열** | 없음 — 사용자 지시로 착수했다(2026-08-31) |
 

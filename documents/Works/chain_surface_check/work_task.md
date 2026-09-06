@@ -893,7 +893,7 @@ Codex 는 junction, Claude 는 plugin 이라 바로 반영된다.
 - [x] **판정선 측정 — 통과하지 못했다**
 - [x] 자리: [Feature Phase 3](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_03_checker.md)<!--r646860943709-->
 
-**판정 셋이 실물에서 맞았다** — `02_overview.md` 가 층 `SDD` · 좌표 `SDD §2` ·
+**판정 셋이 실물에서 맞았다** — `020_overview.md` 가 층 `SDD` · 좌표 `SDD §2` ·
 판정 단위는 **진입점으로 올라갔다**. 체계 규칙서는 층이 없어 건너뛴다.
 
 ### 판정선 — 「증분이 10초대인가」에 «아니오»

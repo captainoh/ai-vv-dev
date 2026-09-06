@@ -6,8 +6,8 @@ tag: t680386023221
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
-  - documents/SDD/sub/040_SDD_documentation_system.md
-  - documents/SDD/sub/050_SDD_tag_tool.md
+  - documents/SDD/040_SDD_documentation_system.md
+  - documents/SDD/050_SDD_tag_tool.md
 ---
 
 # 표기의 개수가 아니라 «자리» 를 규격으로 삼는다 — 계획

@@ -11,7 +11,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"고친 것을 어떻게 각 CLI 에 반영하나"* |
-| **답하지 않는 것** | **왜 CLI 마다 방식이 다른가** — [설계 문서](../SDD/sub/010_SDD_deploy.md)<!--r993724034032--> 가 정본 |
+| **답하지 않는 것** | **왜 CLI 마다 방식이 다른가** — [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> 가 정본 |
 | **앞 문서** | 최초 설치는 [install.md](install.md)<!--r701349874799--> · 확인은 [verify.md](verify.md)<!--r285635143294--> |
 | **수명주기** | **갱신** |
 
@@ -57,7 +57,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 - **Claude 는 이 목록의 대상이 아니다** — directory 소스 라이브라 `/reload-plugins` 만으로 반영된다
   (최초 1회 `marketplace add`+`install` 은 예외 → [install.md](install.md)<!--r701349874799--> §3)
 
-> **이 표가 이 문서의 정본이다.** [설계 문서](../SDD/sub/010_SDD_deploy.md)<!--r993724034032--> 는 여기를 링크한다 —
+> **이 표가 이 문서의 정본이다.** [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> 는 여기를 링크한다 —
 > 같은 목록을 두 곳에 적으면 반드시 어긋난다([체계 §4.3]<!--r578290112078-->).
 
 ### 2.1 ⚠️ 삭제·개명은 일반 `install` 로 정리되지 않는다
@@ -131,7 +131,7 @@ SoT(예: agents/foo.md) 수정
 3. 포맷이 다르면 → adapters/<handler> 추가 + transform rule 1개 추가
 ```
 
-> **설계상 고려사항**은 [설계 문서](../SDD/sub/010_SDD_deploy.md)<!--r993724034032--> §5.4 가 갖는다 —
+> **설계상 고려사항**은 [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> §5.4 가 갖는다 —
 > 이 절차는 *"어떻게"* 만 담는다.
 
 ---
@@ -142,7 +142,7 @@ SoT(예: agents/foo.md) 수정
 |---|---|
 | 반영됐는지 확인 | [verify.md](verify.md)<!--r285635143294--> |
 | 반영이 안 될 때 | [verify.md](verify.md)<!--r285635143294--> §문제 해결 |
-| 배포 구조가 왜 이런가 | [설계 문서](../SDD/sub/010_SDD_deploy.md)<!--r993724034032--> |
+| 배포 구조가 왜 이런가 | [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> |
 | **문서를 쓰거나 고칠 때** | **`doc-work` skill** — 시작·종료 절차와 4단 검사 |
 | **문서를 어디에 둘까** | **`doc-place` skill** |
 | **검사 결과를 읽는 법** | **`doc-verify` skill** · 고친 코드의 문서 찾기는 `doc-trace` |

@@ -529,7 +529,7 @@ status: closed                   # 스칼라도 그대로 받는다
 > **`glossary`·`rule_file`·`template` 은 어느 폴더에나 온다** — Unit 용어집과
 > 「폴더가 된 문서」의 규칙 파일·짝 문서라 자리가 따라다닌다. `검사 L1` 이 면제한다.
 > **폴더 표에 값을 더하지 않는다** — 그러면 새 폴더가 생길 때마다 또 더해야 한다.
-> 실물이 그것을 요구한다(이 문서 v8.69) — `SDD/sub/020_SDD_rule_monitoring/` 처럼 **등록된 폴더 안에** 폴더가 된 문서가 선다.
+> 실물이 그것을 요구한다(이 문서 v8.69) — `SDD/020_SDD_rule_monitoring/` 처럼 **등록된 폴더 안에** 폴더가 된 문서가 선다.
 >
 > **`moc` 은 예외 목록에 넣지 않는다** — `README.md` 라는 **이름**으로 이미 면제되고,
 > 실측 12건이 전부 그 이름이다. 값으로 열면 이름이 무엇이든 어디에나 놓을 수 있게 된다.
@@ -836,7 +836,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 > **규격이 없던 탓에 실제로 쌓였다** — 2026-08-03 이 저장소에 처음 켰을 때 `MISSING` **12건**이
 > 나왔다. **박제 7 · 디렉토리 2 · 저장소 밖 1** 은 규격 부재의 결과였고,
 > **나머지 둘만** 이 층이 잡으라고 있는 진짜 결함(삭제·이동된 경로)이었다.
-> 상세는 [SDD_rule_monitoring](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> **§4.2**.
+> 상세는 [SDD_rule_monitoring](../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> **§4.2**.
 
 ### 4.5 수치는 손으로 적지 않는다 [수치자동]<!--t486376480671-->
 
@@ -1303,7 +1303,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 **그래서 `변경 대상` 을 적는다**
 
 ```markdown
-| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/sub/010_SDD_deploy.md) §5 |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/010_SDD_deploy.md) §5 |
 ```
 
 - **§4.9 탐지기와의 관계**: 그 탐지기는 *"상위 링크 없는 문서 = 근거 없이 만들어진 산물"* 을 찾는다.
@@ -1350,7 +1350,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 **표기 예** — `backend/documents/Implementation/Auth/feature_plan.md` 의 머리글 표에:
 
 ```markdown
-| 상위 | [SDD_Backend](../../SDD/sub/SDD_Backend.md) → [SyRS](../../../../documents/SyRS/000_SyRS_ai_agent_skills.md) → [OCD](../../../../documents/OCD/OCD.md) |
+| 상위 | [SDD_Backend](../../SDD/SDD_Backend.md) → [SyRS](../../../../documents/SyRS/000_SyRS_ai_agent_skills.md) → [OCD](../../../../documents/OCD/OCD.md) |
 ```
 
 #### 부산물 — 그래프를 **빠진 곳 탐지기**로 쓴다
@@ -1386,7 +1386,7 @@ updated: 2026-07-28
 
 # (이동됨) 매치 결과 반영 설계
 
-이 문서는 **[backend/documents/SDD/sub/SDD_Backend.md](../../../backend/documents/SDD/sub/SDD_Backend.md)** 로 옮겼다.
+이 문서는 **[backend/documents/SDD/SDD_Backend.md](../../../backend/documents/SDD/SDD_Backend.md)** 로 옮겼다.
 ```
 
 #### 갈래가 둘이다 — 어디로 옮기나 (이 문서 v8.103)

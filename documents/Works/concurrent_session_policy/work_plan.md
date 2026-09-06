@@ -9,7 +9,7 @@ tag: t588503563539
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` |
+| **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `SDD/020_SDD_rule_monitoring/031_hook_doc.md` |
 | **대기열** | `Q-137` |
 | **진척** | [work_task.md](work_task.md)<!--r865016484468--> · 결과는 [walkthrough](walkthrough.md)<!--r202392253499--> |
 
@@ -60,7 +60,7 @@ hook 은 **세션 단위**인데 작업 트리는 **공유**다.
 | # | 항목 | 통과 기준 |
 |---|------|-----------|
 | V1 | 규칙이 SSOT 에 있다 | `CLAUDE.template.md` 에 `WP-32` · 번호 체계 행 갱신 |
-| V2 | hook 설계가 판정을 안다 | `03a_hook_doc.md` 에 «고치지 않는 근거» |
+| V2 | hook 설계가 판정을 안다 | `031_hook_doc.md` 에 «고치지 않는 근거» |
 | V3 | 검사 | `check_all` 이 「경고가 늘지 않았다」 |
 
 ## 6. 되돌리기

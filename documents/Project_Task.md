@@ -27,6 +27,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **사슬 진입점을 새 이름 규격으로 옮기고 `sub/` 를 걷는다** — `SyRS` 개명 · `SDD/sub/` 제거 · 조각 개명(`Q-212`) · 멈춘 검사기 교정 | Phase 1 대기 · **G1** | [진척](Works/chain_entry_rename/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

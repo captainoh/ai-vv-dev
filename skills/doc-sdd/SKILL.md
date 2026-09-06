@@ -106,11 +106,15 @@ description: "SDD(설계 문서)를 쓰거나 고칠 때 «무엇을 어디에 �
 
 **«유형» 으로 가르지 않는다** — 유형은 폴더 채택 범위 축이다([체계 §3.4]<!--r426141148480-->).
 
-| `Unit` | SDD 경로 | 기본 |
+| 설계가 | SDD 경로 | 기본 |
 |---|---|---|
-| **있다** | `documents/SDD/sub/SDD_<Unit>.md` | Unit 하나에 하나 — 도구형도 같다 |
-| **없다** | `documents/SDD/<설계 이름>.md` | 단층 |
-| (module형) | `<module>/documents/SDD/sub/SDD_<Unit>.md` | 기본 1개 |
+| **여럿** | `documents/SDD/sub/NNN_SDD_<이름>.md` | 진입점은 `000_SDD_<project>.md` |
+| **하나** | `documents/SDD/<설계 이름>.md` | 단층 |
+| (module형) | `<module>/documents/SDD/sub/…` | 같은 규칙이다 |
+
+**`Unit` 별로 쓰는 것은 «관행» 이다**(`v8.181` · [ADR-DS-0029](../../documents/documentation_system/Decisions/ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601-->) —
+규격이 강제하지 않는다. `030_SDD_call_sequence.md` 처럼 **주제로 지어도 된다**.
+**`검사 D31` 은 그대로 산다** — 지도 표로 재므로 이 완화와 무관하다.
 
 > **도구형에서 `SDD/` 를 만들면 `SyRS/` 도 만든다**([체계 §1.1]<!--r675127520621--> 조건 3).
 > 설계만 있고 요구가 없으면 **이행할 상위가 없어** 사슬이 서지 않는다.
@@ -211,7 +215,7 @@ source: [lib/core/sync/]     # 근거 파일 — 신선도 추적의 «유일한
 | `type` | 어느 파일 |
 |---|---|
 | `sdd_top` | `SDD_Top.md` — 전체 구조·배치 |
-| `sdd` | `sub/SDD_<Unit>.md` — `Unit` 이 없으면 `<설계 이름>.md` 단층(`v8.168`) |
+| `sdd` | `sub/NNN_SDD_<이름>.md` — 설계가 하나면 `<설계 이름>.md` 단층(`v8.181`) |
 
 **`implements` 는 «바로 위» 를 가리킨다** — SDD 의 바로 위는 **`SyRS` 요구**(`[SR-02]`)다.
 요구가 아니라 시험·구현을 가리키면 `검사 D10`(계열 대조)이 잡는다.

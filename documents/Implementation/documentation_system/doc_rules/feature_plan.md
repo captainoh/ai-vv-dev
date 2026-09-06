@@ -67,6 +67,10 @@ source:
 
 ## 변경이력
 
+- **2026-09-06 (2차)** — **진입점 선언을 규격에 세웠다**(체계 `v8.181` · Phase 153).
+  §4.2 에 `entrypoint`(`file`·`directory`)를 열고, §4.1.1·§4.7.2·§4.7.5·§3.4·§3.15 를 함께 고쳤다.
+  **§4.7.5 의 「진입점」 행과 `sdd_top` 값은 안 걷었다** — 각각 Phase 5·6 이다.
+
 - **2026-09-06** — **진입점 선언과 `Unit` 종속 해제를 ADR 둘로 세웠다**(Phase 152).
   [ADR-DS-0028](../../../documentation_system/Decisions/ADR-DS-0028_entrypoint_declared.md)<!--r374689345904--> 은
   진입점 판정을 이름에서 선언으로 옮기고, [ADR-DS-0029](../../../documentation_system/Decisions/ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601--> 는

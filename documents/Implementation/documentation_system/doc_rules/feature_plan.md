@@ -67,6 +67,13 @@ source:
 
 ## 변경이력
 
+- **2026-09-06** — **진입점 선언과 `Unit` 종속 해제를 ADR 둘로 세웠다**(Phase 152).
+  [ADR-DS-0028](../../../documentation_system/Decisions/ADR-DS-0028_entrypoint_declared.md)<!--r374689345904--> 은
+  진입점 판정을 이름에서 선언으로 옮기고, [ADR-DS-0029](../../../documentation_system/Decisions/ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601--> 는
+  SDD 문서 단위의 `Unit` 종속을 관행으로 내린다.
+  **규격은 아직 안 고쳤다** — 체계 개정은 Phase 153 이다.
+  조율은 [`entrypoint_declaration`](../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> 가 갖는다.
+
 - **2026-09-05 (2차)** — **「제3자가 읽고 파악하게」를 §4.0 으로 올렸다**(체계 `v8.180`).
   종전에는 시나리오 절 «안» 에만 있어 다른 문서를 쓸 때 걸리지 않았다.
   층마다 「된다」의 뜻이 달라 **층별 판정선 표**를 함께 두었다 —

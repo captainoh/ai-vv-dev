@@ -1150,7 +1150,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 | 대상 | 꼴 | 예 |
 |---|---|---|
 | **기본** | 소문자 + 밑줄 | `work_plan.md`·`feature_plan.md` |
-| 진입점 | **그 폴더 이름과 같게** | `OCD/OCD.md`·`SyRS/SyRS.md` |
+| 진입점 | **이름이 정하지 않는다** — `entrypoint` 선언이다([체계 §4.2]<!--r703342184161--> · `v8.183`) | `000_SDD_<project>.md` |
 | 지도가 이름을 정한 단일 문서 | 지도 표기 | `Project_Task.md`·`Traceability.md`·`Tag.md` |
 | 관례 파일 | 전대문자 | `README.md`·`CHANGELOG.md` |
 | 식별자가 곧 이름 | 그 식별자 | `ADR-DS-0023_handoff_inside_repo.md` |

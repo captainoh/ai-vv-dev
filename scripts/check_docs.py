@@ -291,10 +291,9 @@ FILENAME_TYPES = {
     "Tag.md": {"tag_index"},
     "Tag_external.md": {"tag_external"},
     "Traceability.md": {"traceability"},
-    # 🔴 `SDD_Top.md` 는 이름이 고정이라 잠글 수 있다(v8.73) — 형태(사슬형/지도형)는
-    #    이름이 아니라 «머리글 행» 이 밝힌다. 형태로 값을 쪼개면 쪼갤 때 이름이 안 바뀌어
-    #    잠금이 성립하지 않는다(체계 §3.4.1).
-    "SDD_Top.md": {"sdd_top"},
+    # 🔴 `SDD_Top.md` 잠금은 «회수했다» (v8.183) — 이름이 더는 고정이 아니다.
+    #    그 잠금이 막던 것(«그 자리에 다른 설계가 오는 것»)은 `검사 D38` 이 받는다 —
+    #    폴더마다 진입점은 하나라는 규칙이 이름보다 넓게 덮는다(ADR-DS-0028).
     # 활성 재개 문서 — 이름이 고정이다 (체계 §1.4 · v8.169).
     #   🔴 `done/` 안의 파일은 «잠그지 않는다» — 날짜·주제가 매번 달라
     #      이름을 적을 수 없다. 좁게 시작한다(체계 §4.6.2).
@@ -330,7 +329,9 @@ FILENAME_TYPES_WORKS_ONLY = {"walkthrough.md"}
 NAME_VOCAB_FILES = frozenset({
     "README.md", "CHANGELOG.md", "Tag.md", "Tag_external.md",
     "Traceability.md", "Project_Task.md",
-    "metrics.md", "glossary.md", "module_task.md", "SDD_Top.md",
+    "metrics.md", "glossary.md", "module_task.md",
+    # 🔴 `SDD_Top.md` 를 뺐다 (v8.183) — 진입점은 «선언» 이 면제를 준다.
+
 })
 # 부속 구역 — 문서가 아니라 «나누기 위한» 하위 폴더 (체계 §4.7.4).
 #   🔴 `Changelog`·`Decisions` 는 관례 파일·계열 이름이 안쪽에 다시 놓인 것이다.
@@ -379,7 +380,8 @@ SEVERITY_ERROR = "E"
 #    D26 의 필수 넷은 «있고 없음» 이라 판정이 아니다 — SR-28 의 경계를 넘지 않는다.
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
-ERROR_CODES = frozenset({"D26"})
+# 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
+ERROR_CODES = frozenset({"D26", "D38", "D39"})
 
 
 def is_error_code(code: str) -> bool:
@@ -2009,6 +2011,10 @@ def _code_types() -> dict:
         # 🔴 «전 계열» 이다 — 닻은 어느 문서에나 산다(체계 §4.3.1)
         "D36": frozenset(),
         "D37": frozenset(),
+        # 🔴 «전 계열» 이다 — 진입점은 어느 종류에나 선다(v8.181)
+        "D38": frozenset(),
+        "D39": frozenset(),
+        "D40": frozenset(),
         "D33": frozenset({"sdd", "sdd_top"}),  # 선언이 있는 자리에 찍는다
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
@@ -4996,6 +5002,68 @@ def check_section_counts(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
+def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
+    """D38·D39·D40 진입점 «선언» 의 무결성 (체계 §4.2 · v8.181 · ADR-DS-0028).
+
+    | 코드 | 무엇 | 등급 |
+    |---|---|---|
+    | `D38` | 한 폴더에 `file` 이 **둘 이상** | 오류 |
+    | `D39` | `directory` 인데 **짝 폴더가 없다** | 오류 |
+    | `D40` | 짝 폴더가 있는데 **선언이 없다** | 경고 |
+
+    🔴 «폴더에 진입점이 없다» 는 만들지 «않는다» — 계열 폴더(`Analysis/` 43 ·
+       `Decisions/` 35 · `Guide/` 6)와 못 갈라 **293건짜리 오탐**이 된다.
+       그것을 선언할 축이 생기기 전에는 열지 않는다(체계 §4.6.2 좁게 시작한다).
+    """
+    out: list[Finding] = []
+    files: dict[Path, list] = {}
+    declared: set = set()
+    for f in sorted(docs_dir.rglob("*.md")):
+        if CACHE_DIR in f.parts:
+            continue
+        try:
+            doc = load(f, root)
+        except Exception:
+            continue
+        v = (doc.frontmatter.get("entrypoint") or "").strip()
+        if v == "file":
+            files.setdefault(f.parent, []).append(doc)
+        elif v == "directory":
+            pair = f.parent / f.name[:-3]
+            if pair.is_dir():
+                declared.add(pair)
+            else:
+                out.append(Finding("D39", doc.rel, 1,
+                                   f"`entrypoint: directory` 인데 짝 폴더가 없다 — {f.name[:-3]}/",
+                                   "짝 이름은 규격이다 (체계 §4.7.5) — 폴더를 만들거나 "
+                                   "`file` 로 고친다"))
+    for folder, docs in sorted(files.items()):
+        if len(docs) > 1:
+            names = " · ".join(sorted(d.rel.rsplit("/", 1)[-1] for d in docs))
+            out.append(Finding("D38", sorted(d.rel for d in docs)[0], 1,
+                               f"한 폴더에 `entrypoint: file` 이 {len(docs)}개다 — {names}",
+                               "폴더 하나에 진입점은 하나다 (체계 §4.2) — "
+                               "나머지는 선언을 뺀다"))
+    # 짝 폴더가 있는데 아무도 «자기 것» 이라 선언하지 않았다
+    for f in sorted(docs_dir.rglob("*.md")):
+        if CACHE_DIR in f.parts:
+            continue
+        pair = f.parent / f.name[:-3]
+        if not pair.is_dir() or pair in declared:
+            continue
+        try:
+            doc = load(f, root)
+        except Exception:
+            continue
+        if (doc.frontmatter.get("entrypoint") or "").strip():
+            continue
+        out.append(Finding("D40", doc.rel, 1,
+                           f"짝 폴더가 있는데 선언이 없다 — {pair.name}/",
+                           "`entrypoint: directory` 를 적는다 (체계 §4.2) — "
+                           "짝이 아니면 폴더 이름을 바꾼다"))
+    return out
+
+
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
     """D31 Unit 이 생겼는데 그 Unit 을 받는 설계가 없다 (SR-32 · 2026-08-29).
 
@@ -5746,6 +5814,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_closed_queue_rows(root, docs_dir)
     findings += check_section_counts(root, docs_dir)
     findings += check_unit_design(root, docs_dir)
+    findings += check_entrypoint_integrity(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
     findings += check_multi_anchor(root, docs_dir)
@@ -5764,7 +5833,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -5811,6 +5880,9 @@ CODE_DESC = {
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
     "D36": "한 줄에 닻이 여럿인데 접히지 않았다",
     "D37": "저장소 «밖» 참조를 어느 층에서도 못 풀었다",
+    "D38": "한 폴더에 진입점 선언이 둘 이상이다",
+    "D39": "`entrypoint: directory` 인데 짝 폴더가 없다",
+    "D40": "짝 폴더가 있는데 진입점 선언이 없다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

@@ -26,6 +26,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-06 | `v8.183` | [진입점의 «이름 규칙» 을 회수하고 검사 셋을 세운다](Changelog/change_log_2026-09-06_v8.183_name_lock_retired.md)<!--r504403724244--> | `04_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |
 | 2026-09-06 | `v8.182` | [번호 접두를 세 자리로 하고 `×10` 관행을 적는다](Changelog/change_log_2026-09-06_v8.182_number_prefix.md)<!--r717398145312--> | `04_format.md` §4.7.2 재작성 · §4.7.5 · §4.2 표기 정리 |
 | 2026-09-06 | `v8.181` | [진입점을 선언으로 옮기고 `Unit` 종속을 관행으로 내린다](Changelog/change_log_2026-09-06_v8.181_entrypoint.md)<!--r463704523797--> | `04_format.md` §4.2·§4.2.0·§4.1.1·§4.7.2·§4.7.5 · `03a_chain.md` §3.4 · `03b_non_chain.md` §3.15 |
 | 2026-09-05 | `v8.180` | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 올린다](Changelog/change_log_2026-09-05_v8.180_third_party_readability.md)<!--r514956392737--> | `04_format.md` §4.0 신설 · `03a_chain.md` §3.2.1 · skill 9개 |

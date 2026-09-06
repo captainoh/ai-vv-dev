@@ -10,8 +10,8 @@ tag: t330044044420
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [계획서](work_plan.md)<!--r802616511092--> |
-| **현재 단계** | Phase 4 완료 — **G4 검토 대기** |
-| **다음 작업** | **G4 승인 뒤** Phase 5(이름 규칙 회수) |
+| **현재 단계** | Phase 5 완료 — **G5 검토 대기** |
+| **다음 작업** | **G5 승인 뒤** Phase 6(`sdd_top` 회수) |
 | **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
@@ -78,7 +78,7 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 
 - **G3 — 사용자 검토**: 부착 수와 형태별 내역 · **`updated` 판단**
 
-## Phase 4 — 코드 전환 🟡 (2026-09-06 · G4 대기)
+## Phase 4 — 코드 전환 ✅ (2026-09-06 · G4 승인)
 
 - [x] `name_shape_ok()` 면제를 선언으로
 - [x] `_section_ids()` — **안 고쳤다**. 짝 이름이 규격이라 이름으로 찾는 것이 맞다(ADR-DS-0028 판단 5)
@@ -93,13 +93,14 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - [x] 시험 **다섯**을 새 계약으로 옮겼다
 - **G4 — 사용자 검토**: V3·V6 전후 대조 결과 → 진척은 [Phase 195](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md)
 
-## Phase 5 — 이름 규칙 회수 ⬜
+## Phase 5 — 이름 규칙 회수 🟡 (2026-09-06 · `v8.183` · G5 대기)
 
-- [ ] 체계 §4.7.5 「진입점」 행 회수
-- [ ] `FILENAME_TYPES` 의 `SDD_Top.md` 잠금 정리
-- [ ] 새 검사 셋 — `file` 중복 · `directory` 짝 없음 · 짝 있는데 선언 없음
-- [ ] V4 확인 후 기준선 갱신
-- **G5 — 사용자 검토**: 새 검사 셋의 초기 지적 수
+- [x] 체계 §4.7.5 「진입점」 행 회수
+- [x] `FILENAME_TYPES` 의 `SDD_Top.md` 잠금 정리
+- [x] 새 검사 셋 — `file` 중복 · `directory` 짝 없음 · 짝 있는데 선언 없음
+- [x] V4 확인 후 기준선 갱신
+- [x] 등재처 **다섯**에 넣었다 — `검사 D3` 가 자리를 알려 줬다
+- **G5 — 사용자 검토**: 새 검사 셋의 초기 지적 수(**0**) → 진척은 [Phase 196](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_196.md) · [Phase 183](../../Implementation/skills/doc_procedure/feature_task/phase_183.md)
 
 ## Phase 6 — `sdd_top` 회수 ⬜
 
@@ -117,6 +118,9 @@ grep -rl "^entrypoint:" <repo>/documents --include=*.md | wc -l
 - 파일 번호와 절 번호 어긋남 **4건** — 예정 `Q-212`
 
 ## 변경이력
+
+- **2026-09-06 (13차)** — Phase 5 를 마쳤다(체계 `v8.183`). 이름 규칙을 걷고
+  `검사 D38`·`D39`·`D40` 을 세웠다. 예정 `Q-214`(표면 전수 검사)를 등록했다. `G5` 대기.
 
 - **2026-09-06 (12차)** — 표면 검사가 같은 파일을 다시 깨워 **전수로 쟀다**.
   후보가 둘뿐이라 하나를 고치고 하나는 설계 성질로 판정해 이 축을 닫았다.

@@ -1940,9 +1940,13 @@ class TestChainSeries(Base):
         body = self.HEAD + "| **형태** | **지도형** — 있던 설계들 위에 얹었다 |\n"
         self.assertNotIn("D10", self.chain("sdd_top", None, body=body))
 
-    def test_sdd_top_name_locks_the_type(self):
-        """이름이 고정이라 잠글 수 있다 — 형태는 이름이 아니라 «행» 이 밝힌다."""
-        self.assertIn("L4", self.chain("sdd", "[SR-01]"))
+    def test_sdd_top_name_no_longer_locks_the_type(self):
+        """🔴 이름 잠금을 «회수했다» (v8.183 · ADR-DS-0028).
+
+        그 잠금이 막던 것(«그 자리에 다른 설계가 오는 것»)은 `검사 D38` 이 받는다 —
+        폴더마다 진입점은 하나라는 규칙이 이름보다 넓게 덮는다.
+        """
+        self.assertNotIn("L4", self.chain("sdd", "[SR-01]"))
 
     def test_sdd_top_lifecycle_is_update(self):
         self.assertEqual(C.UPDATE, C.TYPE_LIFECYCLE["sdd_top"])

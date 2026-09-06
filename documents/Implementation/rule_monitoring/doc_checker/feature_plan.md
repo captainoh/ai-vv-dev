@@ -634,6 +634,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-06 (2차)** — **이름 규칙을 회수하고 진입점 검사 셋을 세웠다**(체계 `v8.183` · Phase 196).
+  `검사 D38`·`D39`(오류)·`D40`(경고). `SDD_Top.md` 이름 잠금과 어휘를 걷었고,
+  그 몫은 **폴더마다 진입점은 하나**라는 넓은 규칙이 받는다.
+  조율은 [`entrypoint_declaration`](../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> 가 갖는다.
+
 - **2026-09-06** — **진입점 판정을 이름에서 선언으로 옮겼다**(체계 `v8.181` · Phase 195).
   헬퍼 셋을 세우고 `검사 D31`·`D32` 와 이름 꼴 판정을 그 위로 옮겼으며,
   `_design_id_census` 의 **경로 의존 한 줄을 걷었다**. SDD 조각 13건이 `type: sdd` 로 돌아왔다.

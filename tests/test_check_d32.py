@@ -25,10 +25,28 @@ status: reviewed
 """
 
 
-def _mk(root: Path, rel: str, kind: str, body: str) -> None:
+def _mk(root: Path, rel: str, kind: str, body: str, entry: bool = True) -> None:
     p = root / "documents" / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes((HEAD.format(t=kind) + body).encode("utf-8"))
+    if entry:
+        _entry(root, p.parent)
+
+
+def _entry(root: Path, folder: Path) -> None:
+    """🔴 분모가 «선언» 이다 (v8.181) — 진입점이 없으면 그 폴더는 절 노드가 아니다.
+
+    🔴 대응표 행은 첫 칸이 `§N` 이고 **그 폴더의 조각으로 가는 링크**를 가져야 한다 —
+       첫 칸만 보면 `SDD_Top` 의 점검 표가 걸려 독립 설계를 한 공간으로 묶는다
+       (2026-09-06 · `triangle_game` 오탐 2건).
+    """
+    e = folder.parent / (folder.name + ".md")
+    if e.exists():
+        return
+    e.write_bytes(("---\ntype: sdd\nupdated: 2026-01-01\nstatus: draft\n"
+                   "entrypoint: directory\n---\n\n"
+                   "| 절 | 파일 |\n|---|---|\n| §1 | [a]({f}/a.md) |\n"
+                   ).format(f=folder.name).encode("utf-8"))
 
 
 def _codes(root: Path) -> list[str]:
@@ -60,12 +78,15 @@ def test_폴더가_다르면_겹친_것이_아니다(tmp_path: Path) -> None:
     assert _codes(tmp_path) == []
 
 
-def test_rule_file_이_아니면_보지_않는다(tmp_path: Path) -> None:
-    """🔴 이 좁힘이 없으면 ADR·분석이 저마다 갖는 §1~§7 이 전부 걸린다."""
-    _mk(tmp_path, "Decisions/0001_a.md", "decision", "## 1. 배경\n")
-    _mk(tmp_path, "Decisions/0002_b.md", "decision", "## 1. 배경\n")
-    _mk(tmp_path, "Analysis/a.md", "analysis", "## 1. 무엇\n")
-    _mk(tmp_path, "Analysis/b.md", "analysis", "## 1. 무엇\n")
+def test_절_노드가_아니면_보지_않는다(tmp_path: Path) -> None:
+    """🔴 이 좁힘이 없으면 ADR·분석이 저마다 갖는 §1~§7 이 전부 걸린다.
+
+    🔴 좁히는 축이 «선언» 으로 바뀌었다 (v8.181) — 종전에는 `type: rule_file` 이었다.
+       그 값이 규칙서와 설계 «두 종류» 를 덮어 조각의 종류를 지웠다.
+    """
+    for rel, kind in (("Decisions/0001_a.md", "decision"), ("Decisions/0002_b.md", "decision"),
+                      ("Analysis/a.md", "analysis"), ("Analysis/b.md", "analysis")):
+        _mk(tmp_path, rel, kind, "## 1. 배경" + chr(92) + "n", entry=False)
     assert _codes(tmp_path) == []
 
 
@@ -85,4 +106,4 @@ def test_등재가_끝났다() -> None:
     """🔴 코드를 늘리고 목록을 안 고치면 «조용히» 검사 밖으로 나간다(`검사 D3` 와 같다)."""
     assert "D32" in C.CODE_ORDER
     assert "D32" in C.CODE_DESC
-    assert C._code_types()["D32"] == frozenset({"rule_file"})
+    assert C._code_types()["D32"] == frozenset({"rule_file", "sdd"})

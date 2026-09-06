@@ -634,6 +634,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-06** — **진입점 판정을 이름에서 선언으로 옮겼다**(체계 `v8.181` · Phase 195).
+  헬퍼 셋을 세우고 `검사 D31`·`D32` 와 이름 꼴 판정을 그 위로 옮겼으며,
+  `_design_id_census` 의 **경로 의존 한 줄을 걷었다**. SDD 조각 13건이 `type: sdd` 로 돌아왔다.
+  조각의 위임 면제 셋(`W14`·`D12`·`L2`)을 함께 세웠다.
+  조율은 [`entrypoint_declaration`](../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> 가 갖는다.
+
 - **2026-09-05 (2차)** — **`implements` 에 `DD-DS-16` 을 더했다**([Phase 194](feature_task/phase_194.md)<!--r569324972220-->).
   그 설계는 **규격·생성기·대조 세 자리**로 이루어지는데 규격 몫만 선언되어 있었다 —
   생성기(`gen_module_task.py`)와 대조(`check_all` 9단계)는 여기가 만들었다.

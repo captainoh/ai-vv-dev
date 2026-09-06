@@ -112,9 +112,19 @@ def templates_by_type() -> dict[str, str]:
     return out
 
 
+# 골격이 «진입점» 이면 그것을 선언한다 (체계 §4.2 · v8.181 · ADR-DS-0028).
+#   🔴 이름으로 유도하지 않는다 — `SDD/` 의 진입점은 `SDD.md` 가 아니다.
+#      심는 자리에서 안 붙이면 새 저장소가 그 사각지대를 그대로 물려받는다.
+ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd_top": "file"}
+
+
 def as_skeleton(block: str, doc_type: str) -> str:
     """본보기를 골격으로 바꾼다 — `status: skeleton` 과 배너를 붙인다."""
     body = re.sub(r"^status:.*$", "status: skeleton", block, count=1, flags=re.M)
+    v = ENTRYPOINTS.get(doc_type)
+    if v and not re.search(r"^entrypoint:", body, flags=re.M):
+        body = body.replace("status: skeleton",
+                            "status: skeleton" + chr(10) + "entrypoint: " + v, 1)
     if "\n---\n" in body:                       # frontmatter 끝 뒤에 배너를 끼운다
         head, rest = body.split("\n---\n", 2)[0], body.split("\n---\n", 2)[-1]
         body = head + "\n---\n" + "\n" + BANNER + rest

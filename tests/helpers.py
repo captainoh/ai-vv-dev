@@ -99,12 +99,24 @@ status: {status}
 """
 
 
+NL = chr(10)
+
+
 def write_doc(root: Path, rel: str, body: str,
-              type_: str = "guide", status: str = "reviewed") -> Path:
-    """`root` 아래에 문서 하나. frontmatter 는 통과하는 값으로 채운다."""
+              type_: str = "guide", status: str = "reviewed",
+              entrypoint: str | None = None) -> Path:
+    """`root` 아래에 문서 하나. frontmatter 는 통과하는 값으로 채운다.
+
+    🔴 `entrypoint` 는 «무엇의» 진입점인가다 (v8.181 · 체계 §4.2) —
+       `file`(자기 폴더) · `directory`(옆 폴더). 안 주면 진입점이 아니다.
+    """
     f = root / rel
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(FM.format(type=type_, status=status) + body, encoding="utf-8")
+    fm = FM.format(type=type_, status=status)
+    if entrypoint:
+        fm = fm.replace("status: " + status,
+                        "status: " + status + NL + "entrypoint: " + entrypoint, 1)
+    f.write_text(fm + body, encoding="utf-8")
     return f
 
 

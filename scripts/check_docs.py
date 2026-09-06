@@ -998,7 +998,7 @@ TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선
 HEAD_TABLE_SCAN = 30            # 머리글 표는 «문서 앞» 에 있다 (체계 §4.1.1)
 
 
-def check_zones(doc: Doc) -> list[Finding]:
+def check_zones(doc: Doc, root: Path | None = None) -> list[Finding]:
     """W14 최상위 구역이 빠졌다 (체계 §4.2.4 · 2026-08-16).
 
     🔴 «래칫» 이다 — 새 임계값을 만들지 않고 **기존 경고 기준선**이 그 일을 한다.
@@ -1035,7 +1035,16 @@ def check_zones(doc: Doc) -> list[Finding]:
                                f"변경이력 구역의 이름이 규격 밖이다 — {heads[0].strip()!r}",
                                "사슬 문서는 «정확히 「변경이력」» 이다 (체계 §4.2.4) — "
                                "다른 낱말이면 위치 규정도 grep 도 그 구역을 못 찾는다"))
-    if t in NEEDS_GLOSSARY and not any(GLOSSARY_HEADING.match(l) for l in body):
+    # 🔴 «절 노드» 의 조각은 용어표를 진입점에 위임한다 (v8.181 · ADR-DS-0028).
+    #    체계 §4.2.4 가 `rule_file` 에 선택으로 둔 근거가 그대로 적용된다 —
+    #    조각마다 표를 두면 정본이 열넷으로 갈린다. 판정은 «선언» 이 한다.
+    fragment = False
+    if root is not None:
+        try:
+            fragment = in_section_node(root, root / doc.rel.split("/")[0], doc)
+        except Exception:
+            fragment = False
+    if t in NEEDS_GLOSSARY and not fragment and not any(GLOSSARY_HEADING.match(l) for l in body):
         out.append(Finding("W14", doc.rel, 1, "용어 요약표가 없다",
                            f"`type: {t}` 는 이 구역을 갖는다 (체계 §4.2.4 · 작업 원칙 WP-17)"))
     return out
@@ -1863,6 +1872,24 @@ def in_doc_axis(root: Path, p: Path) -> bool:
     return bool(parts) and parts[0] == ANCHOR_HOME_DEFAULT
 
 
+# 번호 접두 — 두 자리(옛것)와 세 자리(v8.182 관행)를 함께 받는다.
+NUM_PREFIX = re.compile(r"^\d{2,3}[a-z]?_")
+
+
+def _declares_entrypoint(p: Path) -> bool:
+    """그 파일이 `entrypoint` 를 선언했나 — 머리 400바이트만 읽는다.
+
+    🔴 이름으로 «유도하지» 않는다 (v8.181 · ADR-DS-0028).
+       종전에는 `n[:-3] == p.parent.name` 한 줄이었는데, 실측(2026-09-06)에서
+       그 유도가 파일 둘 이상인 폴더 **325개 중 32개**만 덮었다.
+    """
+    try:
+        head = p.read_bytes()[:400].decode("utf-8", "replace")
+    except OSError:
+        return False
+    return bool(re.search(r"^entrypoint:\s*(file|directory)\s*$", head, re.M))
+
+
 def name_shape_ok(root: Path, p: Path) -> bool:
     """이름이 체계 §4.7 의 꼴에 맞나 — «지도에 있나» 한 축이다 (v8.170).
 
@@ -1880,8 +1907,9 @@ def name_shape_ok(root: Path, p: Path) -> bool:
     else:
         if n in NAME_VOCAB_FILES or n.startswith("ADR-"):
             return True
-        if n[:-3] == p.parent.name:
-            return True                      # 진입점 — 폴더 이름과 같다
+        if _declares_entrypoint(p):
+            return True                      # 진입점 — «선언» 이 정한다 (v8.181)
+        n = NUM_PREFIX.sub("", n)            # 번호 접두 뒤만 본다 (체계 §4.7.2)
         if n.startswith("SDD_"):
             n = n[4:]                        # 약어 접두 뒤만 본다 (체계 §4.7.5)
     for a in abbr_names(root):               # 등록된 약어를 걷는다 (체계 §4.7.6)
@@ -1975,7 +2003,9 @@ def _code_types() -> dict:
         "D26": frozenset({"ocd"}),
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd_top"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
-        "D32": frozenset({"rule_file"}),  # 폴더가 된 문서의 «조각» 이 대상이다
+        # 🔴 «조각» 이 대상이나 계열은 하나가 아니다 — 규칙서는 `rule_file`,
+        #    설계는 `sdd` 다. 분모는 «선언» 이 정한다(v8.181).
+        "D32": frozenset({"rule_file", "sdd"}),
         # 🔴 «전 계열» 이다 — 닻은 어느 문서에나 산다(체계 §4.3.1)
         "D36": frozenset(),
         "D37": frozenset(),
@@ -2186,10 +2216,12 @@ def _design_id_census(root: Path, docs_dir: Path) -> dict[str, list[str]]:
     for f in docs_dir.rglob("*.md"):
         doc = load(f, root)
         kind = (doc.frontmatter.get("type") or "").strip()
-        # 🔴 `type` 만으로는 못 거둔다 — «폴더가 된 설계» 의 절 파일은 `type: rule_file` 이고
-        #    ID 는 그쪽 절 제목에 붙는다(실측: `DD-RM-01`~`07` 이 전부 그 자리다).
-        #    그래서 «설계 폴더 안인가» 를 함께 본다. 폴더 이름은 체계가 고정한다(§1.1).
-        if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
+        # 🔴 «경로 의존» 을 걷었다 (2026-09-06 · v8.181 · ADR-DS-0028 §5).
+        #    종전에는 `"SDD" not in doc.rel` 을 함께 봤다 — 폴더가 된 설계의 조각이
+        #    `type: rule_file` 이라 종류가 지워졌고, 그것을 되찾으려고 경로를 봤다.
+        #    ADR-DS-0016 §4 가 기각한 「`type` + 경로」 조합이 그렇게 되살아나 있었다.
+        #    조각이 `sdd` 로 돌아오면서 값 하나로 판정된다.
+        if kind not in DESIGN_TYPES:
             continue
         for n, line in enumerate(doc.lines, 1):
             if line.startswith("#"):
@@ -2274,6 +2306,69 @@ REQ_ID = re.compile(r"SR-\d+")
 #    실물에서 거둔다. 폴더 이름이 곧 정답이라 설정보다 갈릴 자리가 적다.
 #    실측(2026-08-29): 박힌 것과 거둔 것이 이 저장소에서 «같은 33행» 을 잡는다.
 _FEATURE_CELL_CACHE: dict = {}
+
+# ── entrypoint 선언 — «무엇의» 진입점인가 (체계 §4.2 · v8.181 · ADR-DS-0028) ──────
+#   🔴 이름으로 «유도하지» 않는다 — 실측(2026-09-06)에서 그 유도가 열에 하나만 덮었다
+#      (파일 둘 이상 폴더 325 중 32). 선언이라야 나머지가 판정 대상이 된다.
+# 진입점 대응표의 «절 노드» 행 — 첫 칸이 `§N` 이고 **그 폴더의 조각으로 가는 링크**를 갖는다.
+#   🔴 링크를 함께 요구한다 (2026-09-06 · triangle_game 오탐 2건).
+#      첫 칸만 보면 `SDD_Top` 의 «점검 표»(`| §1 계층 | lib/ | ls lib/ |`)가 걸려
+#      독립 설계 둘을 한 절 번호 공간으로 묶는다.
+SECTION_ROW = re.compile(r"^\|\s*\**§\d[^|]*\|.*\]\([^)]+\.md")
+_ENTRY_CACHE: dict = {}
+
+
+def entry_dirs(root: Path, docs_dir: Path) -> dict:
+    """폴더 → 그 폴더의 진입점 문서. 선언이 정한다 — 이름으로 유도하지 않는다.
+
+    | 선언 | 어느 폴더의 진입점인가 |
+    |---|---|
+    | `file` | **자기가 든** 폴더 |
+    | `directory` | **옆** 폴더 — 이름이 같은 것 |
+
+    🔴 짝 이름은 «규격» 이다(ADR-DS-0028 판단 5) — 한 폴더에 `directory` 가
+       둘일 수 있어 「옆 폴더 하나」로 좁힐 수 없다.
+    """
+    key = str(docs_dir)
+    if key in _ENTRY_CACHE:
+        return _ENTRY_CACHE[key]
+    out: dict = {}
+    for f in docs_dir.rglob("*.md"):
+        if CACHE_DIR in f.parts:
+            continue
+        try:
+            doc = load(f, root)
+        except Exception:
+            continue
+        v = (doc.frontmatter.get("entrypoint") or "").strip()
+        if v == "file":
+            out[f.parent] = doc
+        elif v == "directory":
+            pair = f.parent / f.name[:-3]
+            if pair.is_dir():
+                out[pair] = doc
+    _ENTRY_CACHE[key] = out
+    return out
+
+
+def section_node_dirs(root: Path, docs_dir: Path) -> set:
+    """«절 노드» 폴더 — 한 문서가 쪼개져 절 번호 공간 «하나» 를 나눠 갖는 자리.
+
+    🔴 «목록 노드» 와 가른다 — `Project_Task/` 는 독립 항목의 모음이라
+       저마다 `§1` 을 갖는다. 가르는 열쇠는 진입점 대응표의 «첫 칸» 이다
+       (체계 §3.15 · ADR-DS-0028 판단 6) — `§N` 꼴이면 절 노드다.
+    """
+    return {d for d, doc in entry_dirs(root, docs_dir).items()
+            if any(SECTION_ROW.match(l) for l in doc.lines)}
+
+
+def in_section_node(root: Path, docs_dir: Path, doc: Doc) -> bool:
+    """그 문서가 «절 노드» 폴더의 조각인가 — 진입점 자신은 아니다."""
+    parent = (root / doc.rel).parent
+    if parent not in section_node_dirs(root, docs_dir):
+        return False
+    entry = entry_dirs(root, docs_dir).get(parent)
+    return entry is None or entry.rel != doc.rel
 
 
 def implementation_units(root: Path) -> list[str]:
@@ -3721,7 +3816,12 @@ def check_section_numbers(root: Path, docs_dir: Path) -> list[Finding]:
             d = load(path, root)
         except Exception:
             continue
-        if (d.frontmatter.get("type") or "").strip() != "rule_file":
+        # 🔴 분모가 «선언» 으로 옮겨졌다 (v8.181 · ADR-DS-0028 판단 6).
+        #    종전에는 `type: rule_file` 이 분모였는데, 그 값이 규칙서와 설계
+        #    «두 종류» 를 덮고 있었다(실측 26건 = 13 + 13). 조각의 종류가
+        #    제 것으로 돌아가면 이 검사가 눈을 감으므로 축을 바꿨다 —
+        #    가르는 열쇠는 진입점 대응표의 첫 칸이 `§N` 꼴인가다.
+        if not in_section_node(root, docs_dir, d):
             continue
         key = d.rel.rsplit("/", 1)[0]
         for i, line in enumerate(d.lines, 1):
@@ -3782,7 +3882,7 @@ def check_step_registry(root: Path) -> list[Finding]:
                                f"{label} 의 절 표지 「{marker}」 를 못 찾았다 — 제목이 바뀌었나?",
                                "STEP_REGISTRIES 의 표지를 고친다 — 못 찾은 것을 통과로 두지 않는다"))
             continue
-        text = "\n".join(body)
+        text = chr(10).join(body)
         # 🔴 «확장자를 뗀 이름» 으로 찾는다 (2026-08-13 실측으로 완화).
         #    doc-verify §1 은 앞의 셋을 `check_change_contract` 처럼 .py 없이 적는다.
         #    파일명 그대로 찾으면 «등재돼 있는데 빠졌다» 고 보고한다 — 거짓 양성이다.
@@ -4308,9 +4408,23 @@ UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없
 HEADER_LINES = 40
 
 
-def check_upstream(doc: Doc) -> list[Finding]:
+def _is_fragment(root: Path | None, doc: Doc) -> bool:
+    """«절 노드» 폴더의 조각인가 — 위임 면제의 공통 열쇠다 (v8.181)."""
+    if root is None:
+        return False
+    try:
+        return in_section_node(root, root / doc.rel.split("/")[0], doc)
+    except Exception:
+        return False
+
+
+def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
     """L2 상위 링크 표기 누락 — 계획서 · 사슬 문서 · `phase` 가 대상이다 (체계 §4.9)."""
     if doc.frozen_lines:
+        return []
+    # 🔴 «절 노드» 의 조각은 상위를 진입점에 위임한다 (v8.181) — 조각마다 적으면
+    #    같은 상위가 열넷에 복제되고, 상위가 바뀔 때 한쪽만 고쳐진다.
+    if _is_fragment(root, doc):
         return []
     parts = doc.rel.split("/")
     # v7.19 — 도구형의 `Implementation/<기능>/`(단층)도 본다. 사슬을 잇는 것이 그쪽이기 때문이다.
@@ -4562,7 +4676,7 @@ def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
     return out
 
 
-def check_header_rows(doc: Doc) -> list[Finding]:
+def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
     """D12 계열별 «필수 행» 이 빠졌다 (체계 §4.1.1).
 
     🔴 «문서 단위» 다 — 머리글 표만 보므로 파일 하나로 판정된다.
@@ -4577,7 +4691,9 @@ def check_header_rows(doc: Doc) -> list[Finding]:
     head = doc.lines[doc.fm_end + 1:][:HEAD_TABLE_SCAN]
     labels = [m.group(1).strip() for m in (ROW_LABEL.match(l) for l in head) if m]
     need = list(HEADER_ROWS[kind])
-    if kind in ("sdd", "sdd_top") and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
+    # 🔴 «절 노드» 의 조각은 「ID 접두」를 진입점에 위임한다 (v8.181 · ADR-DS-0028).
+    #    조각마다 선언을 두면 정본이 열넷으로 갈린다 — 용어표를 위임한 것과 같은 축이다.
+    if kind in ("sdd", "sdd_top") and not _is_fragment(root, doc)             and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
         need.append("ID 접두")                    # 항목을 부여한 설계만
     out: list[Finding] = []
     # 🔴 라벨만 보면 «있는데 빈» 행을 통과시킨다 (2026-08-25).
@@ -4893,12 +5009,15 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 이름으로 못 맞춘다 — 저장소마다 갈릴 수 있다(이 저장소는 `v8.168` 에 `SDD_<Unit>` 으로 맞췄다).
        그래서 «지도 표» 가 곧 선언이고, 그 표가 없는 저장소에서는 침묵한다.
     """
-    top = docs_dir / "SDD" / "SDD_Top.md"
+    # 🔴 파일 «이름» 을 박지 않는다 (v8.181 · ADR-DS-0028) — 진입점은 선언이 정한다.
+    #    종전에는 `SDD/SDD_Top.md` 를 박아 두어, 이름을 바꾸면 이 검사가
+    #    «오류 없이» 꺼졌다(파일이 없으면 `return []` 이다).
+    entry = entry_dirs(root, docs_dir).get(docs_dir / "SDD")
     units = implementation_units(root)
-    if not units or not top.is_file():
+    if not units or entry is None:
         return []                        # 안 쓰는 저장소에서는 조용하다
-    text = top.read_text(encoding="utf-8", errors="replace")
-    rel = str(top.relative_to(root)).replace("\\", "/")
+    text = chr(10).join(entry.lines)
+    rel = entry.rel
     missing = [u for u in units if f"`{u}/`" not in text]
     if not missing:
         return []
@@ -5550,11 +5669,11 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_section_rollover(doc)
     out += check_completed_split(doc)
     out += check_type_status(doc)
-    out += check_zones(doc)
-    out += check_upstream(doc)
+    out += check_zones(doc, root)
+    out += check_upstream(doc, root)
     # 🔴 `root` 를 넘긴다 — 이행 선언은 `Traceability.md` §4 라 파일 하나로는 못 본다
     out += check_chain(doc, root)
-    out += check_header_rows(doc)
+    out += check_header_rows(doc, root)
     out += check_forbidden_rows(doc)
     out += check_exclusion_row(doc, root)
     out += check_scenario_form(doc)
@@ -5595,12 +5714,12 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_section_rollover(doc)
         findings += check_completed_split(doc)
         findings += check_type_status(doc)
-        findings += check_zones(doc)
-        findings += check_upstream(doc)
+        findings += check_zones(doc, root)
+        findings += check_upstream(doc, root)
         findings += check_source_progress(doc)
         findings += check_chain_existence(doc)
         findings += check_chain(doc, root, docs_dir.name)
-        findings += check_header_rows(doc)
+        findings += check_header_rows(doc, root)
         findings += check_forbidden_rows(doc)
         findings += check_exclusion_row(doc, root)
         findings += check_scenario_form(doc)

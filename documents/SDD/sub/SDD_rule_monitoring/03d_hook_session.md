@@ -1,5 +1,5 @@
 ---
-type: rule_file
+type: sdd
 updated: 2026-08-14
 status: reviewed
 tag: t116360415916

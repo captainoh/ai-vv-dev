@@ -501,9 +501,14 @@ class TestAsciiNames(Base):
         rel = "documents/change_log_2026-07-28_v7.1_glossary.md"
         self.assertNotIn("W10", self.find("본문\n", rel=rel))
 
-    def test_entry_point_may_match_its_folder(self):
+    def test_entry_point_is_exempt_by_declaration(self):
+        """🔴 이름이 아니라 «선언» 이 면제를 준다 (v8.181 · ADR-DS-0028).
+
+        종전에는 「파일 이름 == 폴더 이름」이 열쇠였는데, 실측(2026-09-06)에서
+        그 유도가 파일 둘 이상인 폴더 **325개 중 32개**만 덮었다.
+        """
         with TempRepo() as r:
-            r.doc("documents/OCD/OCD.md", "본문\n")
+            r.doc("documents/OCD/OCD.md", "본문" + chr(10), entrypoint="file")
             self.assertNotIn("W10", codes(C.run(r.root, "documents")))
 
     def test_registered_abbreviation_passes(self):
@@ -2297,13 +2302,15 @@ class TestDesignItemIds(unittest.TestCase):
         self.assertIn("D11", self.run_ids(design, "[DD-XX-01]"))
 
     def test_section_file_in_the_design_folder_counts(self):
-        """«폴더가 된 설계» 의 절 파일은 `type: rule_file` 이고 ID 는 그쪽에 붙는다.
+        """«폴더가 된 설계» 의 절 파일도 `type: sdd` 다 — 값 하나로 판정된다.
 
-        실측(2026-08-17): `DD-RM-01`~`07` 이 전부 그 자리라, `type` 만 보면 7건이 전건 오탐이었다.
+        🔴 종전에는 그 조각이 `rule_file` 이라 종류가 지워졌고, 그것을 되찾으려고
+           «경로» 를 함께 봤다. `v8.181` 에 그 경로 의존을 걷었다(ADR-DS-0028 §5).
+        실측(2026-08-17): `DD-RM-01`~`07` 이 전부 그 자리다.
         """
-        found = self.run_ids("## 2. 무엇 (DD-RM-01)\n", "[DD-RM-01]",
-                             design_type="rule_file",
-                             design_rel="documents/SDD/rule_monitoring/02_overview.md")
+        found = self.run_ids("## 2. 무엇 (DD-RM-01)" + chr(10), "[DD-RM-01]",
+                             design_type="sdd",
+                             design_rel="documents/SDD/sub/SDD_rm/02_overview.md")
         self.assertNotIn("D11", found)
 
     def test_no_ids_at_all_is_silent(self):

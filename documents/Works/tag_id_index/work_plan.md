@@ -5,8 +5,8 @@ updated: 2026-08-21
 status: [closed, corrected]
 source:
   - documents/SyRS/SyRS.md
-  - documents/SDD/sub/SDD_documentation_system.md
-  - documents/documentation_system/04_format.md
+  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/documentation_system/040_format.md
   - scripts/gen_tags.py
 ---
 
@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) `SR-54` · [`SDD`](../../SDD/sub/SDD_documentation_system.md) `DD-DS-05` · 체계 §4.3.2 |
+| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) `SR-54` · [`SDD`](../../SDD/sub/040_SDD_documentation_system.md) `DD-DS-05` · 체계 §4.3.2 |
 | **진척** | [work_task.md](work_task.md)<!--r318820485411--> · 결과는 [walkthrough](walkthrough.md)<!--r899041879730--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

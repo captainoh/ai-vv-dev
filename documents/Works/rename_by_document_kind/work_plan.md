@@ -4,7 +4,7 @@ updated: 2026-08-16
 status: closed
 tag: t757328101927
 source:
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
   - scripts/check_docs.py
   - scripts/relink_docs.py
 ---

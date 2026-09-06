@@ -14,7 +14,7 @@ tag: t664177523638
 | **계측기** | [`count_c2_volume.py`](count_c2_volume.py) — `--both` 로 두 자를 함께 본다 |
 | **진척** | [work_task.md](work_task.md)<!--r985398965191--> · 결과는 [walkthrough](walkthrough.md)<!--r223464525668--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **확인된 사실** 은 🟢 · **아직 안 된 것** 은 🟡
 
 ---

@@ -58,7 +58,7 @@ E단은 그 표에 의존하므로 순서(D → E)는 그대로 성립한다.
 - [x] `SDD_Top.md` §1 — 헤더에서 `(Implementation/)` 삭제 · 둘째 열 **네 줄**을 절 앵커로 ·
       `Skills` 행의 「Feature 셋」 꼬리 제거
 - [x] Feature 문서 **13곳**의 「Unit」 행 삭제 — 짝 문서 §3.4·§3.5 에 없는 행이었다
-- [x] 변경이력 둘 — `SDD/sub/SDD_rule_monitoring/CHANGELOG.md` 46차 · `SDD_Top.md` 3차
+- [x] 변경이력 둘 — `SDD/sub/020_SDD_rule_monitoring/CHANGELOG.md` 46차 · `SDD_Top.md` 3차
 
 **신선도 `STALE` 5건은 「고칠 것 없음」으로 판정했다** — 다섯 다 `feature_plan` 이고
 그 「상위」는 `SDD` 의 **각 절**을 가리킨다. §12 는 **역방향 지도**라 그 링크를 바꾸지 않는다.

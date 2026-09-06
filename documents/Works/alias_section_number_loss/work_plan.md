@@ -4,7 +4,7 @@ updated: 2026-08-26
 status: closed
 tag: t619097435613
 source:
-  - documents/documentation_system/04b_reference.md
+  - documents/documentation_system/042_reference.md
 ---
 
 # 일괄 부착이 별명에서 «번호» 를 지웠다 — 86건

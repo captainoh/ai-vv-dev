@@ -25,7 +25,7 @@ tag: t230848911510
 |-------------|-------|
 | **누가 · 어떤 시나리오로 쓰나** | [OCD](OCD/OCD.md)<!--r268616193816--> |
 | **무엇을 만족해야 하나 · 무엇은 안 하나** | [SyRS](SyRS/SyRS.md)<!--r689615740742--> |
-| **어떤 구조인가** | **[SDD_Top](SDD/SDD_Top.md)<!--r480729162539-->** — 어느 설계가 어느 Unit 을 받는지 먼저 본다.<br>**개수를 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) |
+| **어떤 구조인가** | **[SDD_Top](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539-->** — 어느 설계가 어느 Unit 을 받는지 먼저 본다.<br>**개수를 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) |
 | **왜 그렇게 정했나** (박제 — 현재 코드와 다를 수 있다) | [Decisions/](Decisions/) |
 | **접점이 맞는지 어떻게 확인하나** | [Integration_Test](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **지금 어디까지 왔나** | **[Project_Task.md](Project_Task.md)<!--r589388193006-->** |
@@ -43,15 +43,15 @@ tag: t230848911510
 |------|------|
 | 운용 개념 — 역할·시나리오·경계 | `OCD/OCD.md` |
 | 시스템 요구·`boundary` | `SyRS/SyRS.md` |
-| 현재 아키텍처 | `SDD/sub/SDD_deploy.md` |
+| 현재 아키텍처 | `SDD/sub/010_SDD_deploy.md` |
 | 배포 시험 항목 | `Integration_Test/Integration_Test.md` |
 | 완료 이력·예정 | `Project_Task.md` — **완료 이력은 `Project_Task/` 아카이브**([체계 §3.13.2]<!--r263143846134-->) |
 | 용어 | `glossary.md` |
 | **명령어 사용법** | 각 **스킬의 `SKILL.md`** — 문서에 옮겨 적지 않는다 |
 | **설치·동기화·검증 절차** | **`Guide/`** — [Guide/](Guide/install.md)<!--r701349874799--> · [workflow](Guide/workflow.md)<!--r812776368279--> · [verify](Guide/verify.md)<!--r285635143294-->.<br>저장소 루트 `README.md` 는 **Quick Start 3줄 + 링크**만 갖는다([체계 §3.12.2]<!--r242670707620-->) |
 | **`boundary`**(*"무엇은 하지 않는다"*) | **`SyRS/SyRS.md` §3** — 루트 README·Guide 는 링크만.<br>🔴 **번호 범위를 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) — 대역이 이어지지 않아(`SR-51`·`SR-63`) 범위 표기가 반드시 낡는다 |
-| **배포 매트릭스** | **`SDD/sub/SDD_deploy.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
-| **적용기 구조**(4단계·규약 3층·마커 2종) | **`SDD/sub/SDD_deploy.md` §13** |
+| **배포 매트릭스** | **`SDD/sub/010_SDD_deploy.md` §12** — 한때 3곳에 있었다(2026-07-30 정리) |
+| **적용기 구조**(4단계·규약 3층·마커 2종) | **`SDD/sub/010_SDD_deploy.md` §13** |
 | **왜** 프로필은 배포가 아니라 «적용» 인가 | **저장소 `profiles/README.md`** — 설계 문서는 **링크만** 건다 |
 | **설계 결정·버린 대안** | **`Decisions/`** — SDD 에 쓰지 않는다([체계 §3.4]<!--r426141148480-->) |
 | **마이그레이션 절차**(도구 3종을 어떤 순서로) | **`Guide/doc_migration.md`** — 규칙은 [체계 §10]<!--r219492372410-->, **어느 문서를 어디로**는 그 프로젝트의 계획서(§10.5) |
@@ -124,7 +124,7 @@ documents/
 | `relink_docs.py` | 옮긴 뒤 저장소 전체 경로 갱신 | 〃 |
 
 > **검사 종수를 여기 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) — 바뀌는 값이라
-> [체계 §4.6](documentation_system/04a_checks.md)<!--r111260224460--> 이 정본이다. 예전에 「14개 코드」로 적혀 있었고 낡아 있었다.
+> [체계 §4.6](documentation_system/041_checks.md)<!--r111260224460--> 이 정본이다. 예전에 「14개 코드」로 적혀 있었고 낡아 있었다.
 > **앞의 넷은 «공유» 다** — 다른 저장소에서도 이 경로를 부른다. 복사본을 만들지 않는다.
 > 뒤의 둘은 **일회성 도구**이며 절차는 [`Guide/doc_migration.md`](Guide/doc_migration.md)<!--r386066372161--> 가 갖는다.
 
@@ -133,7 +133,7 @@ documents/
 ```text
 Works/<issue>/work_plan.md
    ▲ 상위 링크
-SDD/sub/SDD_deploy.md
+SDD/sub/010_SDD_deploy.md
    ▲
 SyRS/SyRS.md
    ▲

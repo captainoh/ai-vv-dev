@@ -70,7 +70,7 @@ class 규칙과_어긋나지_않는가(unittest.TestCase):
     def test_체계가_module_Project_Task_를_조건부로_적는다(self) -> None:
         # 🔴 코드가 규칙보다 앞서 가지 않는지 본다 — 규칙이 정본이다
         txt = (ROOT / "documents" / "documentation_system"
-               / "01_scope.md").read_text(encoding="utf-8")
+               / "010_scope.md").read_text(encoding="utf-8")
         row = [l for l in txt.split("\n")
                if l.startswith("| **`Project_Task.md`**")]
         self.assertEqual(len(row), 1, "module 채택 표의 그 행이 하나여야 한다")

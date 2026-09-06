@@ -4,8 +4,8 @@ updated: 2026-08-17
 status: closed
 tag: t813886507332
 source:
-  - documents/SDD/sub/SDD_deploy.md
-  - documents/SDD/SDD_Top.md
+  - documents/SDD/sub/010_SDD_deploy.md
+  - documents/SDD/000_SDD_ai_agent_skills.md
 ---
 
 # 배포 층 사슬 잇기 — 계획
@@ -14,7 +14,7 @@ source:
 |------|------|
 | 무엇 | 설계 현대화 · §0 이행표 · [DD-TM-01]<!--r504749541962-->·`02` · Feature 2건 `implements` |
 | 왜 | `검사 D13` 어긋남 **9건이 전부 배포 요구**다 — 원인은 설계 문서 하나다 |
-| **변경 대상** | [`SDD_deploy`](../../SDD/sub/SDD_deploy.md) · `Deploy` Feature 2건 |
+| **변경 대상** | [`SDD_deploy`](../../SDD/sub/010_SDD_deploy.md) · `Deploy` Feature 2건 |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **신규**(예정 항목이 아니었다) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

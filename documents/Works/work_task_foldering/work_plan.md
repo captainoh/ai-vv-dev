@@ -4,7 +4,7 @@ updated: 2026-08-09
 status: closed
 tag: t966584073201
 source:
-  - documents/documentation_system/03_documents.md
+  - documents/documentation_system/030_documents.md
   - scripts/check_docs.py
   - documents/change_contract.common.yaml
 ---

@@ -5,8 +5,8 @@ status: closed
 tag: t651766066071
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/04_format.md
-  - documents/documentation_system/04a_checks.md
+  - documents/documentation_system/040_format.md
+  - documents/documentation_system/041_checks.md
 ---
 
 # 앵커 금지를 검사가 잰다 — 계획

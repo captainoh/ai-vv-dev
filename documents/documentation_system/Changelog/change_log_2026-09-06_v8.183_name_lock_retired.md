@@ -9,7 +9,7 @@ tag: t504403724244
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | `04_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |
+| **대상** | `040_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **경위** | [`entrypoint_declaration`](../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 5 |
 | **성격** | **박제** — 2026-09-06 의 판단이다 |

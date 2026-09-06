@@ -69,13 +69,13 @@ subtree Pull/Push 는 `subtree-absorb`.
 두 자리에서 동시에 나야 한다), 나면 접지 않고 **local 쪽 파일 이름을 바꾼다.**
 
 **규칙을 읽은 쪽이 틀렸으므로 표기 문제다.** 「절 닻」·「파일 닻」으로 갈라 적고
-[98_glossary.md](../../documentation_system/98_glossary.md)<!--r702221710856--> 에 두 행을 등재했다.
+[980_glossary.md](../../documentation_system/980_glossary.md)<!--r702221710856--> 에 두 행을 등재했다.
 
 | 고친 자리 | 무엇을 |
 |---|---|
 | `OCD.md` `OC-0017` 4·8단계 | 「닻 둘」 · **frontmatter 가 아니다** |
 | `subtree-absorb` 함정 9 | 제목을 「**절 닻이 갈린다**」로 · 파일 닻 처방 |
-| [04b_reference.md](../../documentation_system/04b_reference.md)<!--r804344619145--> | 파일 닻 충돌 처방 · `tag:` 표기 금지 |
+| [042_reference.md](../../documentation_system/042_reference.md)<!--r804344619145--> | 파일 닻 충돌 처방 · `tag:` 표기 금지 |
 
 ## 2. 기계는 «사후» 에만 잡는다 — 그것이 이 함정의 근거다
 

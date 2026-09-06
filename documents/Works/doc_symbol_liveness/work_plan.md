@@ -9,11 +9,11 @@ tag: t860044662276
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [SyRS](../../SyRS/SyRS.md)<!--r689615740742--> §1.1·§2 · [체계 §4.6](../../documentation_system/04a_checks.md)<!--r111260224460--> · `check_docs.py` |
+| **변경 대상** | [SyRS](../../SyRS/SyRS.md)<!--r689615740742--> §1.1·§2 · [체계 §4.6](../../documentation_system/041_checks.md)<!--r111260224460--> · `check_docs.py` |
 | **대기열** | `Q-115` |
 | **진척** | [work_task.md](work_task.md)<!--r101496045445--> · 결과는 [walkthrough](walkthrough.md)<!--r243475014676--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---
@@ -58,7 +58,7 @@ tag: t860044662276
 | E | 찾은 지적을 고친다 |
 | F | 등재처 셋 |
 
-## 4.1 조율표 ([체계 §3.8.8](../../documentation_system/03b_non_chain.md)<!--r135776853986-->)
+## 4.1 조율표 ([체계 §3.8.8](../../documentation_system/032_non_chain.md)<!--r135776853986-->)
 
 | Phase | 무엇 | 자리 |
 |:-:|------|------|

@@ -15,7 +15,7 @@ tag: t859555921639
 | **대기열** | 없다 — 사용자 지시로 열었다(2026-09-04) |
 | **조율** | 구현은 [`Implementation/tag_tool/gen_tags/`](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> 가 받는다 — §6 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---

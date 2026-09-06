@@ -10,11 +10,11 @@ tag: t334315950724
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
-| **변경 대상** | 04_format.md §4.1.1<!--r561244327749--> · templates.md<!--r822565670541--> |
+| **변경 대상** | 040_format.md §4.1.1<!--r561244327749--> · templates.md<!--r822565670541--> |
 | **짝 Phase** | [`doc_checker` Phase 179](../../../rule_monitoring/doc_checker/feature_task/phase_179.md)<!--r452703887078--> — 검사기가 그것을 잰다 |
 | **경위** | 조율형 [`header_row_impl_family`](../../../../Works/header_row_impl_family/work_plan.md)<!--r439171541243--> Phase A |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---

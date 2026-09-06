@@ -4,8 +4,8 @@ updated: 2026-08-25
 status: closed
 tag: t418414460346
 source:
-  - documents/SDD/sub/SDD_rule_monitoring/10_tag_integrity.md
-  - documents/SDD/sub/SDD_rule_monitoring.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/10_tag_integrity.md
+  - documents/SDD/sub/020_SDD_rule_monitoring.md
   - documents/SyRS/SyRS.md
 ---
 

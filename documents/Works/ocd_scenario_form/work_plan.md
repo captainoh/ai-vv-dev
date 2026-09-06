@@ -9,11 +9,11 @@ tag: t863966115560
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `OCD/OCD.md` 시나리오 다섯 · `SDD/sub/SDD_tag_tool.md` · `SDD/sub/SDD_deploy.md` |
+| **변경 대상** | `OCD/OCD.md` 시나리오 다섯 · `SDD/sub/050_SDD_tag_tool.md` · `SDD/sub/010_SDD_deploy.md` |
 | **대기열** | `Q-154` |
 | **진척** | [work_task.md](work_task.md)<!--r480650159579--> · 결과는 [walkthrough](walkthrough.md)<!--r851715434699--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음** · 🟡 **추정·미검증**
 
 ---

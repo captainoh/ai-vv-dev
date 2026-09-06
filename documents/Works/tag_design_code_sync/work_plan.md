@@ -4,9 +4,9 @@ updated: 2026-08-23
 status: closed
 tag: t809232459814
 source:
-  - documents/SDD/sub/SDD_tag_tool.md
+  - documents/SDD/sub/050_SDD_tag_tool.md
   - scripts/gen_tags.py
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
 ---
 
 # Tag 설계를 코드에 맞추고 사슬을 잇는다 — 계획

@@ -184,7 +184,7 @@ gen_tags.py --root . --check                  # 가리킬 닻을 잃은 참조�
 | 문서 | Unit 채택 | 근거 |
 |---|:---:|---|
 | **`documents/README.md`** | ✅ **필수** | push-back 된 저장소의 **문서** 진입점. **상위 문서 위치를 여기서 안내**한다<br>저장소 **루트** README 는 별개다([체계 §3.12.2]<!--r242670707620-->) |
-| `SDD/sub/SDD_<Unit>.md` | ✅ | 그 Unit 의 내부 설계 — **1개** |
+| `SDD/sub/NNN_SDD_<이름>.md` | ✅ | 그 Unit 의 내부 설계 — **1개** |
 | `Implementation/<Feature>/` | ✅ | 그 Unit 의 Feature 들 |
 | `Integration_Test/` | 🟡 **조건부** | **접점이 그 Unit 안에 닫힐 때만.** 제품을 가로지르는 것은 제품의 것이다 |
 | `Works`·`Decisions`·`Analysis`·`Reference`·`Guide` | ✅ | 닫히면 sub, 걸치면 top |

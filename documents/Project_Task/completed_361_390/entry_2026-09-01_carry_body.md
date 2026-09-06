@@ -16,7 +16,7 @@ tag: t675087864415
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 사용자 물음에서 시작했다 — *«ai_agent_skills 에서는 왜 안 나고 md_to_video 에서는 나나»*.
@@ -30,7 +30,7 @@ tag: t675087864415
 | 실패 | `OCD/OCD.md` | **56** |
 | 실패 | `SDD/sub/SDD_Core.md` | 254 |
 | 성공 | `SDD/sub/SDD_installer.md` | 149 |
-| 성공 | `SDD/sub/SDD_skills.md` | 149 |
+| 성공 | `SDD/sub/030_SDD_skills.md` | 149 |
 
 **세는 규칙**: 「새로 볼 줄이 없다」 4건은 검토자를 부르지 않았으므로 뺀다 — **실호출 4 중 실패 2 = 50%**.
 
@@ -60,7 +60,7 @@ cannot prompt for, so it was auto-denied
 | 1 | `keep_failure()` — 실패 갈래 셋에서 남긴다 | `scripts/check_surface.py` |
 | 2 | 본문을 줄 번호와 함께 싣는다 · 「읽어라」를 뺀다 | `scripts/gen_surface_prompt.py` |
 | 3 | 전달을 **stdin** 으로 — 인자 한계 32,767자를 넘는다 | `scripts/check_surface.py` |
-| 4 | §3.11 에 두 소절 | `SDD/sub/SDD_rule_monitoring/03a_hook_doc.md` |
+| 4 | §3.11 에 두 소절 | `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` |
 | 5 | 시험 9건 | `tests/test_gen_surface_prompt.py` · `test_check_surface.py` |
 
 ## 실증 — 50% → 0%

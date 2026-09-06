@@ -37,7 +37,7 @@ relates: [ADR-DS-0016, ADR-DS-0010]
 🔴 **이름 유도로는 그 둘을 가를 수 없다.** 덮지 못하는 자리는 위반으로도 안 보인다.
 
 **그리고 이름이 판정 열쇠라 바꿀 수 없다.** top 과 흡수된 module 이 둘 다
-`documents/SDD/SDD_Top.md` 를 갖는데, 표면 검사가 같은 상대 경로 때문에
+`documents/SDD/000_SDD_ai_agent_skills.md` 를 갖는데, 표면 검사가 같은 상대 경로 때문에
 어느 쪽인지 못 갈랐다(`Q-173`).
 
 **형태는 셋이고 규격은 세 자리에 흩어져 적는다.**
@@ -120,7 +120,7 @@ if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
 
 | 지금 | 바뀔 꼴 |
 |---|---|
-| `SDD/SDD_Top.md` | **`000_SDD_<project>.md`** |
+| `SDD/000_SDD_ai_agent_skills.md` | **`000_SDD_<project>.md`** |
 | `SDD/sub/SDD_<Unit>.md` | **`NNN_SDD_<Unit>.md`** — [ADR-DS-0029](ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601--> §4.1 |
 
 **`00_` 이 「진입점 후보」를 사람·AI 에게 알린다.** 정본은 여전히 `entrypoint` 선언이고
@@ -137,7 +137,7 @@ if kind not in DESIGN_TYPES and "SDD" not in doc.rel.split("/"):
 | `name_shape_ok()` 의 `SDD_` 면제 | 접두가 붙으면 `startswith("SDD_")` 가 **안 걸린다** |
 
 🔴 **`00_` 이 지금은 두 뜻이다 — 다만 «임시로» 받는다.**
-`documentation_system/00_notation.md` 는 **절 0** 이고 그 폴더의 진입점은 `README.md` 다.
+`documentation_system/000_notation.md` 는 **절 0** 이고 그 폴더의 진입점은 `README.md` 다.
 같은 접두가 한쪽에서는 「진입점」, 다른 쪽에서는 「절 0」을 뜻한다.
 **기계는 안 헷갈린다**(정본이 선언이다) — 헷갈리는 것은 **사람뿐**이다.
 

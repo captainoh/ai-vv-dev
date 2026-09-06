@@ -9,11 +9,11 @@ tag: t299562301591
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `check_surface.run_one()` 출력 라벨 · [SDD §3.11](../../SDD/sub/SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | `check_surface.run_one()` 출력 라벨 · [SDD §3.11](../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
 | **대기열** | 사용자 결정 (2026-08-28) — 오독 재발 방지 |
 | **진척** | [work_task.md](work_task.md)<!--r104804380612--> · 결과는 [walkthrough](walkthrough.md)<!--r161806919866--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---

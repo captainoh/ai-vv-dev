@@ -10,7 +10,7 @@ tag: t543143367129
 - **작성일**: 2026-06-13
 - **작성자**: Claude Code (Opus 4.8)
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + 인터넷 자료(하단 출처). 표기: **[실측]** / **[문서]**
-- **관련**: `claude_structure.md`, `antigravity_structure.md`, `../SDD/sub/SDD_deploy.md`
+- **관련**: `claude_structure.md`, `antigravity_structure.md`, `../SDD/sub/010_SDD_deploy.md`
 - **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나) · ★ **주목할 점**
 
 ---

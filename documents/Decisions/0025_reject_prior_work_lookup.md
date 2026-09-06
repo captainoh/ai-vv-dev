@@ -15,7 +15,7 @@ tag: t518922650258
 | **성격** | **박제** — 2026-08-30 의 판단이다. 뒤집으려면 §5 의 조건을 먼저 본다 |
 | **경위** | 실측 [`prior_work_lookup_tradeoff`](../Analysis/prior_work_lookup_tradeoff.md)<!--r907825541602--> · 재판정 [366차](../Project_Task/completed_361_390/entry_2026-08-30_prior_work_lookup_rejected.md)<!--r965356334588--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---

@@ -6,7 +6,7 @@ tag: t516618478316
 implements: [DD-DS-16, DD-DS-17]
 source:
   - documents/OCD/OCD.md
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/032_non_chain.md
 ---
 
 # [OC-0016] 이 받을 요구를 세운다 — 계획
@@ -19,7 +19,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r330417848873--> · 결과는 [walkthrough](walkthrough.md)<!--r737412044563--> |
 | **대기열** | `Project_Task` §2 의 `Q-186` — 이 작업으로 **닫는다** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -38,7 +38,7 @@ source:
 
 ## 2. 요구 수는 「어긋날 때」가 정한다
 
-- 근거: [체계 §3.2](../../documentation_system/03a_chain.md)<!--r567375572245--> 이
+- 근거: [체계 §3.2](../../documentation_system/031_chain.md)<!--r567375572245--> 이
   「어긋날 때」를 시나리오의 **필수 줄**로 두고, 그 줄은 *「흐름이 깨지면 무엇을 잃나」* 를 담는다.
 - 🔴 **판정**: 잃는 것 하나가 요구 하나다. **규격이 그 말까지 하지는 않는다** — 이 작업이 정했다.
 - 사실: [OC-0016]<!--r812783168718--> 의 「어긋날 때」가 **둘**이다 — 발췌 누락 · 고아.
@@ -56,7 +56,7 @@ source:
 **`subtree-absorb` 를 빼는 판정은 이미 서 있었다** —
 `SyRS` §4 미작성 표의 「새 skill」 행이 2026-08-30 에 내렸다.
 안내형 skill 은 새 «기능» 이 없어 **skill 이름을 딴 요구를 쓰지 않는다**
-([체계 §4.9](../../documentation_system/04_format.md)<!--r333758366061--> 규칙 (1)).
+([체계 §4.9](../../documentation_system/040_format.md)<!--r333758366061--> 규칙 (1)).
 
 ---
 
@@ -95,7 +95,7 @@ source:
 |---|---|
 | 조율형 **기계 검사** | 실물이 적어 분모가 없다 — [DD-DS-17]<!--r538504341036--> 에 트리거를 적었다 |
 | `subtree-absorb` 요구 | [SR-36]<!--r819939602229--> 이 받는다(§2.1) |
-| [체계 §3.14.2](../../documentation_system/03b_non_chain.md)<!--r183608548257--> 개편 | 규칙은 그대로다 — 설계가 뒤늦게 붙는 것뿐이다 |
+| [체계 §3.14.2](../../documentation_system/032_non_chain.md)<!--r183608548257--> 개편 | 규칙은 그대로다 — 설계가 뒤늦게 붙는 것뿐이다 |
 
 ---
 

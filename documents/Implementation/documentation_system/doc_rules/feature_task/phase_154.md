@@ -11,7 +11,7 @@ tag: t939410286678
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 6 |
-| **변경 대상** | `04_format.md` §4.1.1·§4.2.0·§4.2.4·§4.9 · `05_lifecycle.md` |
+| **변경 대상** | `040_format.md` §4.1.1·§4.2.0·§4.2.4·§4.9 · `050_lifecycle.md` |
 
 ---
 

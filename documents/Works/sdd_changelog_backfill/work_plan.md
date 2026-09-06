@@ -4,7 +4,7 @@ updated: 2026-08-30
 status: closed
 tag: t538402963374
 source:
-  - documents/SDD/sub/SDD_rule_monitoring/CHANGELOG.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/CHANGELOG.md
 ---
 
 # 감시 층 설계 이력의 7일 공백 — 계획
@@ -13,7 +13,7 @@ source:
 |------|------|
 | **무엇** | 2026-08-10 ~ 08-16 의 설계 변경을 **주제별 다섯 항목**으로 소급 기재한다 |
 | **왜** | 그 기간 이력이 비어 *"왜 그렇게 바뀌었나"* 를 되짚을 자리가 없다 |
-| **변경 대상** | SDD/sub/SDD_rule_monitoring/CHANGELOG.md<!--r720285140289--> |
+| **변경 대상** | SDD/sub/020_SDD_rule_monitoring/CHANGELOG.md<!--r720285140289--> |
 | **진척** | [work_task.md](work_task.md)<!--r669093085793--> · 결과는 [walkthrough](walkthrough.md)<!--r440571186883--> |
 | **대기열** | `Q-63` — 이 작업으로 **닫는다** |
 

@@ -13,7 +13,7 @@ tag: t727443723809
 | **경위** | [`comment_code_consistency`](../Works/comment_code_consistency/work_plan.md)<!--r144251768457--> 0단 |
 | **재는 도구** | 같은 폴더의 `count_comment_refs.py` — 일회용 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 ---

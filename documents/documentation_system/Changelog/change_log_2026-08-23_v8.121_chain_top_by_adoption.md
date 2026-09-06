@@ -9,7 +9,7 @@ tag: t853697050563
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 01_scope.md §1.1 · 02_map.md · 03a_chain.md §3.3 · 04_format.md §4.2.5 · 10_adoption.md · templates.md |
+| **대상** | 010_scope.md §1.1 · 020_map.md · 031_chain.md §3.3 · 040_format.md §4.2.5 · 100_adoption.md · templates.md |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 | **경위** | [`toolform_chain_top`](../../Works/toolform_chain_top/work_plan.md)<!--r533757567205--> |

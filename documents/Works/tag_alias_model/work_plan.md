@@ -6,8 +6,8 @@ status: [closed, corrected]
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/SyRS.md
-  - documents/SDD/sub/SDD_documentation_system.md
-  - documents/documentation_system/04_format.md
+  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/documentation_system/040_format.md
   - scripts/gen_tags.py
 ---
 
@@ -116,7 +116,7 @@ source:
 | SDD | 2 | **1** | **10** |
 
 > **SDD 신설이 5 에서 10 으로 늘었다**(2026-08-20 · 사용자 지적) —
-> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`SDD_tag_tool`](../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> 을 세웠다(`DD-TT-01`~`05`).
+> `gen_tags.py` 에 **설계 문서가 없다**는 것이 드러나 [`SDD_tag_tool`](../../SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> 을 세웠다(`DD-TT-01`~`05`).
 > Phase 3 이 찾은 「구현 층에 안 닿는다」의 **진짜 원인**이 이것이었다.
 
 > **OCD 신설도 1 에서 2 로 늘었다**(2026-08-20 · 사용자 지적) — [OC-0007]<!--r149941077295-->.
@@ -175,7 +175,7 @@ Unit 층 «문서» 를 두지 않는 것이 2026-08-17 판정이고([조사](..
 | `helpers` 의 gen_tags Phase **12건** | **`tag_tool/gen_tags/`** — **별개 Unit** 이다(아래) |
 
 **`tag_tool` 은 `documentation_system` 안이 아니라 «형제 Unit» 이다**(2026-08-20 정정).
-[`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> §1 이 **설계 하나 = Unit 하나**를 5/5 로 유지한다 —
+[`SDD_Top`](../../SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> §1 이 **설계 하나 = Unit 하나**를 5/5 로 유지한다 —
 `tag_tool_design` 을 형제 설계로 세운 순간 짝 Unit 도 형제여야 한다.
 아래 두면 설계는 둘인데 Unit 이 하나가 되어 그 표가 **전수를 표방하지 못한다.**
 

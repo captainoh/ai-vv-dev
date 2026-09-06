@@ -88,11 +88,11 @@ class TestLogNamesItsRepo(unittest.TestCase):
     """🔴 로그 행이 «어느 저장소» 인지 밝힌다 (`Q-173` · 2026-09-01).
 
     로그 자리가 작업공간이라 저장소 둘의 회차가 한 파일에 섞이는데 `source` 는
-    저장소 «상대» 경로다. 실물: 두 저장소가 `documents/SDD/SDD_Top.md` 를 같은 경로로
+    저장소 «상대» 경로다. 실물: 두 저장소가 `documents/SDD/000_SDD_ai_agent_skills.md` 를 같은 경로로
     갖고 있어 항목 집계에서 어느 쪽인지 못 갈랐다.
     """
 
-    REL = "documents/SDD/SDD_Top.md"
+    REL = "documents/SDD/000_SDD_ai_agent_skills.md"
 
     def _rows(self, f):
         import json
@@ -150,16 +150,16 @@ class TestResolve(unittest.TestCase):
         self.assertFalse([d for d in docs if d.endswith("CHANGELOG.md")])
 
     def test_folder_piece_resolves_to_entry(self):
-        rel = "documents/SDD/sub/SDD_rule_monitoring/02_overview.md"
+        rel = "documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md"
         self.assertEqual(resolve_document(ROOT, rel),
-                         "documents/SDD/sub/SDD_rule_monitoring.md")
+                         "documents/SDD/sub/020_SDD_rule_monitoring.md")
 
     def test_single_file_resolves_to_itself(self):
         rel = "documents/SyRS/SyRS.md"
         self.assertEqual(resolve_document(ROOT, rel), rel)
 
     def test_section_coordinate(self):
-        rel = "documents/SDD/sub/SDD_rule_monitoring/02_overview.md"
+        rel = "documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md"
         self.assertEqual(section_coord(ROOT, rel), "SDD §2")
 
 
@@ -273,7 +273,7 @@ class TestPortableRules(unittest.TestCase):
     막지 않는 장치가 예외를 내면 그 자리에서 작업이 선다([SR-27]).
     """
 
-    CHAIN = "documents/SDD/SDD_Top.md"
+    CHAIN = "documents/SDD/000_SDD_ai_agent_skills.md"
     BODY = ("---\ntype: sdd\nupdated: 2026-09-01\nstatus: draft\n---\n"
             "\n# 설계\n\n지금 하나.\n")
 

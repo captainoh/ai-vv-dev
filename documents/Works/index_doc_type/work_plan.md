@@ -4,8 +4,8 @@ updated: 2026-08-06
 status: closed
 tag: t911587891842
 source:
-  - documents/documentation_system/04_format.md
-  - documents/documentation_system/05_lifecycle.md
+  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_lifecycle.md
 ---
 
 # `type: index` 를 신설한다 — 계획

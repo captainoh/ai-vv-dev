@@ -25,7 +25,7 @@ tag: t364361404081
 
 ```text
 documents/Tag.md:14
-  깨진 링크: documentation_system/04_format.md
+  깨진 링크: documentation_system/040_format.md
 ```
 
 **손으로 고칠 수 없다** — `Tag.md` 는 생성물이라 다음 실행에 덮인다.

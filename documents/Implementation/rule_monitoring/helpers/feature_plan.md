@@ -5,7 +5,7 @@ status: draft
 tag: t287958951528
 implements: [DD-RM-10]
 source:
-  - documents/SDD/sub/SDD_rule_monitoring/06_helper.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/06_helper.md
 ---
 
 # helper 도구 — 계획
@@ -13,10 +13,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 감시 층이 **보고만** 하는 자리 밖에서 **문서를 맞추는** 도구들 |
-| **상위** | [`SDD §helper/normalize_frontmatter`](../../../SDD/sub/SDD_rule_monitoring/06_helper.md)<!--r562316895776--> · [`SDD §helper/normalize_frontmatter`](../../../SDD/sub/SDD_rule_monitoring/06_helper.md)<!--r562316895776--> — 도구마다 갈린다([체계 §3.4]<!--r426141148480-->) |
+| **상위** | [`SDD §helper/normalize_frontmatter`](../../../SDD/sub/020_SDD_rule_monitoring/06_helper.md)<!--r562316895776--> · [`SDD §helper/normalize_frontmatter`](../../../SDD/sub/020_SDD_rule_monitoring/06_helper.md)<!--r562316895776--> — 도구마다 갈린다([체계 §3.4]<!--r426141148480-->) |
 | **진척** | [feature_task.md](feature_task.md)<!--r250673670320--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper/normalize_frontmatter`](../../../SDD/sub/SDD_rule_monitoring/06_helper.md)<!--r562316895776--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper/normalize_frontmatter`](../../../SDD/sub/020_SDD_rule_monitoring/06_helper.md)<!--r562316895776--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §4.3]<!--r578290112078-->).
 
 > **`implements` 와 `상위` 가 가리키는 것이 다르다** (2026-08-17).
@@ -72,7 +72,7 @@ source:
 > **그때의 번호**다. 그 12건은 [`tag_tool/gen_tags`](../../tag_tool/gen_tags/feature_task.md)<!--r767435030204--> 로 옮겨
 > 거기서 **`01`~`12`** 가 됐다(`06`→`01` … `17`→`12`).
 > **본문은 고치지 않는다** — 기록이므로 이 줄이 대조표 노릇을 한다(작업 원칙 `WP-21`).
-> 옮긴 이유: `gen_tags` 는 **helper 가 아니다**([`SDD §helper/normalize_frontmatter`](../../../SDD/sub/SDD_rule_monitoring/06_helper.md)<!--r562316895776-->).
+> 옮긴 이유: `gen_tags` 는 **helper 가 아니다**([`SDD §helper/normalize_frontmatter`](../../../SDD/sub/020_SDD_rule_monitoring/06_helper.md)<!--r562316895776-->).
 
 - **2026-08-19 (5차)** — **코드 span 안의 절 번호도 따라간다**([Phase 17](../../tag_tool/gen_tags/feature_task/phase_12.md)<!--r137185580718-->).
   `v8.95` 가 열쇠를 span 밖으로 뺀 뒤 **161건**이 «번호를 못 고치는» 상태였다.

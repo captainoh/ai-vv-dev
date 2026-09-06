@@ -121,7 +121,7 @@ tag: t111111111111
 
 | 조건 | 지금 상태 |
 | repo_id 가 필요하다 | .doccheck.json 에 한 줄. module 루트에는 아직 그 파일이 없다 |
-| 같은 경로가 세 저장소에 산다 | documents/SDD/SDD_Top.md — 섞지 않으면 셋이 같은 번호가 된다 |
+| 같은 경로가 세 저장소에 산다 | documents/SDD/000_SDD_ai_agent_skills.md — 섞지 않으면 셋이 같은 번호가 된다 |
 
 「열쇠가 정본」과 부딪히지 않는다 — 경로를 쓰는 것은 출생 시 한 번뿐이고,
 그 뒤 파일이 이사해도 번호는 그대로다. 파생 관계가 남지 않는다.
@@ -1575,7 +1575,7 @@ plant_all 이 그 자리를 뺀다. 그러니 「사본 = 루트 밖」이 아�
 같은 파일이 셋 중 여럿에 걸릴 수 있다.
 
 | 자리 | 루트 | 원본 | 놓은 이 |
-| documents/SDD/SDD_Top.md | 안 | 원문 | 저장소 |
+| documents/SDD/000_SDD_ai_agent_skills.md | 안 | 원문 | 저장소 |
 | module_task/… | 안 | 사본 | 저장소 |
 | ../CLAUDE.md | 밖 | 사본 | 배포처 |
 | ../triangle_game/documents/… | 밖 | 원문 | 다른 저장소 |

@@ -90,8 +90,8 @@ class TestRenamedPathIsRead(unittest.TestCase):
         self.assertEqual(got, ["documents/SDD/sub/SDD_deploy.md"])
 
     def test_plain_modification_is_unchanged(self):
-        self.assertEqual(self._docs(" M documents/SDD/SDD_Top.md"),
-                         ["documents/SDD/SDD_Top.md"])
+        self.assertEqual(self._docs(" M documents/SDD/000_SDD_ai_agent_skills.md"),
+                         ["documents/SDD/000_SDD_ai_agent_skills.md"])
 
     def test_rename_out_of_the_chain_is_still_excluded(self):
         """«간 자리» 로 판정한다 — 사슬 밖으로 옮겼으면 안 부른다."""
@@ -106,7 +106,7 @@ class TestCheckerFailureIsSaid(unittest.TestCase):
     실제로 그 갈래가 있었다 — `skills/` 가 없는 저장소에서 `FileNotFoundError` 다.
     """
 
-    REL = "documents/SDD/SDD_Top.md"
+    REL = "documents/SDD/000_SDD_ai_agent_skills.md"
 
     def _run(self, returncode: int, stdout: str, stderr: str):
         import io, subprocess
@@ -144,7 +144,7 @@ class TestSessionAttribution(unittest.TestCase):
     🔴 **«못 알아냈다» 를 «남의 것» 으로 단정하지 않는다** — 거짓 귀속은 무표기보다 나쁘다.
     """
 
-    REL = "documents/SDD/SDD_Top.md"
+    REL = "documents/SDD/000_SDD_ai_agent_skills.md"
     MARK = "이 세션이 고친 것이 아니다"
 
     def _run(self, tmp, edited):

@@ -14,7 +14,7 @@ tag: t537623677388
 | **계획** | [계획서](work_plan.md)<!--r960102915022--> |
 | **계측기** | [`count_skill_spec.py`](count_skill_spec.py) — `--rev` 로 옛 판도 센다(count) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남긴 것** 은 🟡
 
 ---

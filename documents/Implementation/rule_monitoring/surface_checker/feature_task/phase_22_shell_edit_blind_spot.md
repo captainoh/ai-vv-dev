@@ -10,11 +10,11 @@ tag: t895032302405
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SR-74](../../../../SyRS/SyRS.md)<!--r671060399648--> — 같은 요구의 판정 조건을 넓혔다 |
-| **변경 대상** | `surface_check_notice` · [`SDD` §3.12](../../../../SDD/sub/SDD_rule_monitoring/03a_hook_doc.md)<!--r249948547057--> |
+| **변경 대상** | `surface_check_notice` · [`SDD` §3.12](../../../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r249948547057--> |
 | **경위** | [Phase 21](phase_21_session_attribution.md)<!--r978039825763--> 의 **첫 회차에 라벨이 거짓으로 붙었다** |
 | **성격** | 누적. Phase 21 을 되돌리지 않고 판정 조건만 좁힌다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

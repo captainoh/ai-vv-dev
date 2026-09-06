@@ -5,14 +5,14 @@ status: closed
 tag: t716535836411
 source:
   - scripts/check_doc_staleness.py
-  - documents/SDD/sub/SDD_rule_monitoring/04_relation.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/04_relation.md
 ---
 
 # 신선도 검사기 두 벌을 공유로 합친다 — 계획
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` §4.2 「복사」](../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §4.2 「복사」 — 그 절이 적어 둔 **해소 조건을 이행**한다 |
+| **상위** | [`SDD` §4.2 「복사」](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §4.2 「복사」 — 그 절이 적어 둔 **해소 조건을 이행**한다 |
 | **왜** | **복사본은 반드시 갈라진다.** 이식 당일에 **실제로 한 번 어긋났다**(§1) |
 | **바꾸는 것** | `md_to_video` 의 로컬 사본을 **지우고** `ai_agent_skills` 것을 **경로로 부른다** |
 | **규모** | 파일 삭제 1 · 호출부 7곳 · 두 저장소 |

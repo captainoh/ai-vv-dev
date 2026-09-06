@@ -4,8 +4,8 @@ updated: 2026-08-19
 status: reviewed
 tag: t589527764011
 source:
-  - documents/documentation_system/04_format.md
-  - documents/documentation_system/04a_checks.md
+  - documents/documentation_system/040_format.md
+  - documents/documentation_system/041_checks.md
   - scripts/gen_tags.py
   - scripts/check_docs.py
 ---

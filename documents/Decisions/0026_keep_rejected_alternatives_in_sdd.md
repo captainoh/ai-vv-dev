@@ -13,7 +13,7 @@ tag: t416974915716
 | **경위** | [`chain_surface_sweep`](../Works/chain_surface_sweep/work_task.md)<!--r517919606293--> 회차 2 — 표면 물음 `S1` |
 | **판정** | **옮기지 않는다.** 세 자리 모두 `SDD` 가 맞다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---
@@ -27,7 +27,7 @@ tag: t416974915716
 
 ## 2. 판정 한 줄에 대 봤다
 
-[체계 §3.4.1](../documentation_system/03a_chain.md)<!--r750361799249--> 가 이렇게 가른다 —
+[체계 §3.4.1](../documentation_system/031_chain.md)<!--r750361799249--> 가 이렇게 가른다 —
 **«설계가 바뀌면 그 문장도 함께 바뀌는가».**
 
 | 답 | 자리 |

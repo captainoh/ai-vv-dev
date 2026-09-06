@@ -46,7 +46,7 @@ tag: t797268351384
 |------|------|------|
 | `skills/doc-sdd/SKILL.md` | `C1` 한 줄 | 🔴 peer 가 286차에 만졌다 — **최신을 읽고 시작한다** |
 | `skills/doc-syrs/SKILL.md` | `C1` 한 줄 | 같음 |
-| `SDD/sub/SDD_rule_monitoring/01_categories.md` | 규격 한 줄 | 「기계가 보는 것을 사람에게 묻지 않는다」 |
+| `SDD/sub/020_SDD_rule_monitoring/01_categories.md` | 규격 한 줄 | 「기계가 보는 것을 사람에게 묻지 않는다」 |
 | `scripts/` | **없다** | 물음은 skill 이 갖는다 |
 
 ## 5. 검증 계획

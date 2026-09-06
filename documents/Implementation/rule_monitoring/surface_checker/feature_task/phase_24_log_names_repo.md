@@ -13,7 +13,7 @@ tag: t681951951100
 | **조율** | [`surface_s1_precision`](../../../../Works/surface_s1_precision/work_plan.md)<!--r125630853975--> — 그 작업의 1단계다 |
 | **변경 대상** | `keep_answer` · `keep_failure` · `run_one` 호출부 넷 · `SDD` §3.11 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---
@@ -25,7 +25,7 @@ tag: t681951951100
 | 증거 | 무엇 |
 |---|---|
 | `sub/SDD_Core.md` | `md_to_video` **전용** 파일인데 로그에 섞여 있다 |
-| `documents/SDD/SDD_Top.md` | 🔴 **두 저장소가 같은 경로**로 갖는다 — 7건이 어느 쪽인지 모른다 |
+| `documents/SDD/000_SDD_ai_agent_skills.md` | 🔴 **두 저장소가 같은 경로**로 갖는다 — 7건이 어느 쪽인지 모른다 |
 
 그래서 `S1` 정밀도 집계(`Q-177`)의 1단계가 그 자리에서 섰다.
 

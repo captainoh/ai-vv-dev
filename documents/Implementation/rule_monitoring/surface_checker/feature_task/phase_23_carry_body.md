@@ -10,11 +10,11 @@ tag: t318141080194
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SR-45](../../../../SyRS/SyRS.md)<!--r779814695026--> 이행 보강 — *「돌지 못한 편집은 그 사실이 남는다」* |
-| **변경 대상** | `check_surface` · `gen_surface_prompt` · [`SDD` §3.11](../../../../SDD/sub/SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | `check_surface` · `gen_surface_prompt` · [`SDD` §3.11](../../../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
 | **경위** | 예정 `Q-176` — 회차마다 다른 이유로 실패한다 |
 | **성격** | 누적. 0단(재기) → A안(고치기) 순서다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---
@@ -36,7 +36,7 @@ cannot prompt for, so it was auto-denied
 | 실패 | `OCD/OCD.md` | **56** |
 | 실패 | `SDD/sub/SDD_Core.md` | 254 |
 | 성공 | `SDD/sub/SDD_installer.md` → `SDD_Top` | 149 |
-| 성공 | `SDD/sub/SDD_skills.md` → `SDD_Top` | 149 |
+| 성공 | `SDD/sub/030_SDD_skills.md` → `SDD_Top` | 149 |
 
 **56줄짜리가 죽고 149줄짜리가 통과했다.** 같은 실행 안에서 갈렸으므로 **비결정적**이다.
 **세는 규칙**: 「새로 볼 줄이 없다」 4건은 검토자를 부르지 않았으므로 분모에서 뺀다 —

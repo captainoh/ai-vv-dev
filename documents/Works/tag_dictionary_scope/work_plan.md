@@ -6,8 +6,8 @@ tag: t171210506247
 source:
   - documents/OCD/OCD.md
   - documents/SyRS/SyRS.md
-  - documents/SDD/sub/SDD_documentation_system.md
-  - documents/documentation_system/04_format.md
+  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/documentation_system/040_format.md
   - scripts/gen_tags.py
 ---
 
@@ -15,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`OCD`](../../OCD/OCD.md) `OC-0005` · [`SyRS`](../../SyRS/SyRS.md) `SR-53` · [`SDD`](../../SDD/sub/SDD_documentation_system.md) `DD-DS-04` · 체계 §4.3.2 |
+| **변경 대상** | [`OCD`](../../OCD/OCD.md) `OC-0005` · [`SyRS`](../../SyRS/SyRS.md) `SR-53` · [`SDD`](../../SDD/sub/040_SDD_documentation_system.md) `DD-DS-04` · 체계 §4.3.2 |
 | **진척** | [work_task.md](work_task.md)<!--r282361524866--> · 결과는 [walkthrough](walkthrough.md)<!--r265828392349--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

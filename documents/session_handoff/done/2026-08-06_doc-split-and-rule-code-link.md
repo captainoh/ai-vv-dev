@@ -202,8 +202,8 @@ cap 의 실측값이 처음 확인된 것이므로 여기 남긴다 — 종전�
 
 | 무엇 | 어디 |
 |---|---|
-| 체계 **§3.14** 폴더가 된 문서의 구조 | [체계 §3](../ai_agent_skills/documents/documentation_system/03_documents.md) |
-| 검사 **`R2`** — 가리키는 절이 실재하는가 | [체계 §4.6](../ai_agent_skills/documents/documentation_system/04_format.md) |
+| 체계 **§3.14** 폴더가 된 문서의 구조 | [체계 §3](../ai_agent_skills/documents/documentation_system/030_documents.md) |
+| 검사 **`R2`** — 가리키는 절이 실재하는가 | [체계 §4.6](../ai_agent_skills/documents/documentation_system/040_format.md) |
 | ADR **`ADR-DS-0004`~`0008`** | [결정 지도](../ai_agent_skills/documents/documentation_system/Decisions/README.md) |
 | 🔴 **`write_text()` 금지** — 치환은 `write_bytes()` | 예정 15번 · 자동 메모리 |
 

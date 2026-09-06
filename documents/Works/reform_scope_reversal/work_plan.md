@@ -4,9 +4,9 @@ updated: 2026-08-19
 status: closed
 tag: t100191148165
 source:
-  - documents/documentation_system/05_lifecycle.md
-  - documents/documentation_system/00_notation.md
-  - documents/documentation_system/10_adoption.md
+  - documents/documentation_system/050_lifecycle.md
+  - documents/documentation_system/000_notation.md
+  - documents/documentation_system/100_adoption.md
 ---
 
 # 규정이 바뀌면 «그때» 전면 개편한다 — 계획

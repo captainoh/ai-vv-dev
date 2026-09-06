@@ -11,7 +11,7 @@ tag: t705800297323
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r181589982462--> |
 | **조율** | [`skill_when_to_call`](../../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> — 갈래 B |
-| **이행** | [SDD_skills](../../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.1 |
+| **이행** | [SDD_skills](../../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.1 |
 
 ---
 

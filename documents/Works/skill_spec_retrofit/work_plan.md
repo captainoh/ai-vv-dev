@@ -14,7 +14,7 @@ tag: t960102915022
 | **계측기** | [`count_skill_spec.py`](count_skill_spec.py) — `--rev` 로 옛 판도 센다(count) |
 | **진척** | [work_task.md](work_task.md)<!--r198882983157--> · 결과는 [walkthrough](walkthrough.md)<!--r537623677388--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **확인된 사실** 은 🟢 · **아직 안 된 것** 은 🟡
 
 ---

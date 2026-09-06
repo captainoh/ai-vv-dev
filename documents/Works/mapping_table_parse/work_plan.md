@@ -4,7 +4,7 @@ updated: 2026-08-17
 status: closed
 tag: t960195363484
 source:
-  - documents/SDD/sub/SDD_rule_monitoring.md
+  - documents/SDD/sub/020_SDD_rule_monitoring.md
   - scripts/check_docs.py
 ---
 
@@ -14,7 +14,7 @@ source:
 |------|------|
 | 무엇 | [체계 §3.4.2]<!--r399211200371--> 이행표 규격 · 파서 · `검사 D13` 계산값을 **절 단위**로 |
 | 왜 | 계산값이 **문서 단위**라 두 항목 ID 가 같은 요구 집합을 갖는다 |
-| **변경 대상** | [체계 §3.3](../../documentation_system/03a_chain.md) · `check_docs.py`  <!--tag:no_check,fixed--> |
+| **변경 대상** | [체계 §3.3](../../documentation_system/031_chain.md) · `check_docs.py`  <!--tag:no_check,fixed--> |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 66** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

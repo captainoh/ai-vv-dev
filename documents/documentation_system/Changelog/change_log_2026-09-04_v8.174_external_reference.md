@@ -9,7 +9,7 @@ tag: t206606214204
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 04b_reference.md §4.3.1<!--r813540782699--> 「저장소 «밖» 참조」 3소절 신설 · 04_format.md `tag_external` 등재 · 04a_checks.md `D37` |
+| **대상** | 042_reference.md §4.3.1<!--r813540782699--> 「저장소 «밖» 참조」 3소절 신설 · 040_format.md `tag_external` 등재 · 041_checks.md `D37` |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **경위** | [`tag_cross_repo_reference`](../../Works/tag_cross_repo_reference/work_plan.md)<!--r955849238197--> |
 | **성격** | **박제** — 2026-09-04 의 판단이다 |

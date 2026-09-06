@@ -9,14 +9,14 @@ tag: t336863453420
 
 | 항목 | 내용 |
 |------|------|
-| **성격** | **조율형**([체계 §3.8.8](../../documentation_system/03b_non_chain.md)) — 몫이 넷으로 갈린다 |
+| **성격** | **조율형**([체계 §3.8.8](../../documentation_system/032_non_chain.md)) — 몫이 넷으로 갈린다 |
 | **변경 대상** | 03a_chain.md §3.4 · 01_scope.md §1.1 · 02_map.md §2 · 04_format.md §4.2 · 05_lifecycle.md |
 | **판정** | [ADR-DS-0022](../../documentation_system/Decisions/ADR-DS-0022_sdd_sub_by_unit.md)<!--r113328883545--> |
 | **계기** | 사용자 지적 — *「기준은 sub unit 이 있는가이다」*(2026-09-02) |
 | **진척** | [work_task.md](work_task.md)<!--r674117621381--> · **결과** [walkthrough.md](walkthrough.md)<!--r889375625898--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 ---
@@ -42,11 +42,11 @@ tag: t336863453420
 
 | 지금 | 옮길 자리 |
 |---|---|
-| `typed_manifest_design.md` | `sub/SDD_deploy.md` |
-| `skill_layer_design.md` | `sub/SDD_skills.md` |
-| `rule_monitoring_design.md` | `sub/SDD_rule_monitoring.md` |
-| `documentation_system_design.md` | `sub/SDD_documentation_system.md` |
-| `tag_tool_design.md` | `sub/SDD_tag_tool.md` |
+| `typed_manifest_design.md` | `sub/010_SDD_deploy.md` |
+| `skill_layer_design.md` | `sub/030_SDD_skills.md` |
+| `rule_monitoring_design.md` | `sub/020_SDD_rule_monitoring.md` |
+| `documentation_system_design.md` | `sub/040_SDD_documentation_system.md` |
+| `tag_tool_design.md` | `sub/050_SDD_tag_tool.md` |
 
 분할 폴더는 **진입점 옆**으로 따라간다.
 

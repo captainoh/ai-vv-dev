@@ -4,8 +4,8 @@ updated: 2026-08-19
 status: closed
 tag: t310384798581
 source:
-  - documents/documentation_system/04_format.md
-  - documents/documentation_system/05_lifecycle.md
+  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_lifecycle.md
   - scripts/gen_tags.py
 ---
 

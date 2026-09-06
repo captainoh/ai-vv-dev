@@ -304,7 +304,7 @@ rules:
           🔴 아직 못 적었으면 «아직 없는 것» 목록(그 문서 §7)에 남긴다 —
              빈칸이 곧 다음에 할 일이다(`SR-52`).
       # 🔴 2026-08-24 에 «둘째» 경로를 열었다 — 규격서다. 아래 note 를 볼 것.
-      - path: documents/documentation_system/04b_reference.md
+      - path: documents/documentation_system/042_reference.md
         what: |
           그 동작을 **규격이 뭐라고 적고 있나** — §4.3.1 추적 ID 소절이다.
           🔴 설계가 따라간 것으로 «끝났다» 고 보지 않는다. 규격은 사람이 먼저 읽는 자리라

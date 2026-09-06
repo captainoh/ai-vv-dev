@@ -78,7 +78,7 @@ tag: t197991601473
 |---|---|
 | `templates.md` | 고쳤다 — 예정 표 예시를 함께 바꿨다 |
 | `Skills/doc_procedure/feature_plan.md` | 고쳤다 — skill 변경 이력에 한 줄 |
-| `SDD/sub/SDD_skills.md` | **고칠 것 없음** — 층 구조를 다루지 절차 문구를 담지 않는다 |
+| `SDD/sub/030_SDD_skills.md` | **고칠 것 없음** — 층 구조를 다루지 절차 문구를 담지 않는다 |
 | `Deploy/profile_bootstrap/feature_plan.md` | **남겼다** — 근거는 `profiles/` 이고 이 작업이 건드리지 않았다 |
 
 ## 변경이력

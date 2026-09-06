@@ -14,16 +14,16 @@ tag: t706567716863
 | **다음 작업** | 없음. `Q-70` 을 닫았다 |
 | **차단 요소** | 없음 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🟢 **끝남** · 🔴 **예상 밖이었던 것**
 
 ---
 
 ## 1단 — 규격 🟢 (2026-08-30)
 
-- [x] [체계 §4.1.1](../../documentation_system/04_format.md)<!--r561244327749--> 계열 표에 `phase` 행
+- [x] [체계 §4.1.1](../../documentation_system/040_format.md)<!--r561244327749--> 계열 표에 `phase` 행
 - [x] 거짓 근거를 **AND 근거 + 실측**으로 갈아 끼웠다
-- [x] [체계 §4.9](../../documentation_system/04_format.md)<!--r333758366061--> 에 「어디까지 재나」 절 신설
+- [x] [체계 §4.9](../../documentation_system/040_format.md)<!--r333758366061--> 에 「어디까지 재나」 절 신설
 - [x] `04a_checks.md` 의 `검사 L2` 설명 두 자리
 - [x] 판 `v8.160` · `Changelog/` 한 건 → [`doc_rules` Phase 146](../../Implementation/documentation_system/doc_rules/feature_task/phase_146.md)<!--r332687806286-->
 - [x] `v8.158` 박제에 **노후 표시**를 덧붙였다(본문은 그대로)

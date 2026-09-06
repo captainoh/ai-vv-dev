@@ -14,7 +14,7 @@ tag: t373925455401
 | **진척** | [work_task.md](work_task.md)<!--r181878976761--> · 결과는 [walkthrough](walkthrough.md)<!--r545047633186--> |
 | **대기열** | `Project_Task` §2 의 [Q-202](../../Project_Task/completed_421_450/entry_2026-09-03_syrs_layer_leak.md)<!--r730806248384--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남·남긴다** · ⬜ **아직**
 
 ---

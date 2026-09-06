@@ -5,7 +5,7 @@ status: closed
 tag: t226393266759
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
 ---
 
 # 평문 절 참조를 «갱신형 본문» 까지 잰다 — 닻이 있을 때만

@@ -4,7 +4,7 @@ updated: 2026-09-05
 status: draft
 tag: t181589982462
 source:
-  - documents/SDD/sub/SDD_skills.md
+  - documents/SDD/sub/030_SDD_skills.md
   - skills/subtree-absorb/SKILL.md
   - skills/wiki-compile/SKILL.md
   - skills/wiki-consult/SKILL.md
@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/sub/SDD_skills.md`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §2 「저장소 운용」 |
+| **상위** | [`../../../SDD/sub/030_SDD_skills.md`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §2 「저장소 운용」 |
 | **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
 | **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **진척** | [feature_task.md](feature_task.md)<!--r684575233783--> |
@@ -29,7 +29,7 @@ source:
 
 ## 1. 왜 이 셋이 한 묶음인가
 
-**설계가 이미 정했다** — [`../../../SDD/sub/SDD_skills.md`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §2.
+**설계가 이미 정했다** — [`../../../SDD/sub/030_SDD_skills.md`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §2.
 *"묶음이 `Implementation/skills/<묶음>/` 의 단위다. 스킬 하나마다 폴더를 만들지 않는다."*
 
 | 스킬 | 무엇을 하나 |
@@ -55,7 +55,7 @@ skills/
 | `wiki-*` | `restore_wiki.py` · `sync_wiki.py` 등 | 🔴 **`Dev_Wiki` 저장소** |
 
 **이 묶음만 남의 저장소 도구를 부른다.**
-[`../../../SDD/sub/SDD_skills.md`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.2 가 정한 두 자리
+[`../../../SDD/sub/030_SDD_skills.md`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.2 가 정한 두 자리
 (저장소 `scripts/` · skill 안 `scripts/`) **어느 쪽도 아니다.**
 
 - 결과: **이 저장소만으로 검증할 수 없다** — `Dev_Wiki` 가 있어야 한다.
@@ -126,8 +126,8 @@ skills/
 
 - **2026-08-28** — **`change-contract` 에 SSOT 배너를 넣었다**(`Q-80` · 343차).
   그 skill 은 **「규칙 작성법」을 가르치는 문서**인데 스키마 정본은
-  `SDD/sub/SDD_rule_monitoring/04_relation.md` §4.1(`DD-RM-05`)이다 — 가리키는 줄이 머리에 없었다.
-  설계 [`SDD_skills`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.1 이
+  `SDD/sub/020_SDD_rule_monitoring/04_relation.md` §4.1(`DD-RM-05`)이다 — 가리키는 줄이 머리에 없었다.
+  설계 [`SDD_skills`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.1 이
   *「소급하지 않는다」* 를 **«소급한다»** 로 뒤집었고, 이 Feature 가 그 유일한 대상이었다.
   경위: [`skill_spec_retrofit`](../../../Works/skill_spec_retrofit/walkthrough.md)<!--r537623677388-->
 

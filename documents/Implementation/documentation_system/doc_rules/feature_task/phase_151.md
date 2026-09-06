@@ -11,7 +11,7 @@ tag: t643481241992
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`third_party_readability`](../../../../Works/third_party_readability/work_plan.md)<!--r174458832968--> Phase A |
-| **변경 대상** | `04_format.md` §4.0 신설 · `03a_chain.md` §3.2.1 |
+| **변경 대상** | `040_format.md` §4.0 신설 · `031_chain.md` §3.2.1 |
 
 ---
 

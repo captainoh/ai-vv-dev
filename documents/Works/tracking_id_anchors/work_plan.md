@@ -4,8 +4,8 @@ updated: 2026-08-19
 status: closed
 tag: t930429565626
 source:
-  - documents/documentation_system/04_format.md
-  - documents/SDD/sub/SDD_documentation_system.md
+  - documents/documentation_system/040_format.md
+  - documents/SDD/sub/040_SDD_documentation_system.md
   - scripts/gen_tags.py
   - profiles/workspace/CLAUDE.template.md
 ---

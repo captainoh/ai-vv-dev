@@ -4,7 +4,7 @@ updated: 2026-08-24
 status: closed
 tag: t185558978317
 source:
-  - documents/SDD/SDD_Top.md
+  - documents/SDD/000_SDD_ai_agent_skills.md
   - documents/Reference/change_contract_internals.md
   - documents/SyRS/SyRS.md
 ---

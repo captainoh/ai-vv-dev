@@ -5,7 +5,7 @@ status: closed
 tag: t922231679564
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/032_non_chain.md
 ---
 
 # `검사 D23` 을 «이행 완료» 축까지 넓힌다

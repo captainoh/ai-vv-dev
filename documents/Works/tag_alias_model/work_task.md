@@ -67,8 +67,8 @@ tag: t647190278971
 
 | 파일 | 어느 Phase 가 |
 |---|---|
-| `SDD/sub/SDD_documentation_system.md` · `SDD/SDD_Top.md` | **Phase 3** |
-| `documentation_system/04_format.md` | **Phase 4** |
+| `SDD/sub/040_SDD_documentation_system.md` · `SDD/000_SDD_ai_agent_skills.md` | **Phase 3** |
+| `documentation_system/040_format.md` | **Phase 4** |
 | `Implementation/rule_monitoring/helpers/feature_plan.md` | **Phase 5~7** |
 | `Implementation/documentation_system/feature_plan.md` | **Phase 4** 에서 함께 본다 |
 
@@ -121,7 +121,7 @@ tag: t647190278971
       gen_tags 는 `SR-53`·`SR-55`~`60` 을 **직접 이행**한다
 - [x] **Phase 3 의 내 결론이 증상 처치였다** — *"Phase 파일에 implements 를 걸면 된다"* 는
       원인이 아니라 결과를 만졌다
-- [x] [`SDD/sub/SDD_tag_tool.md`](../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> **신설**(C안 · 사용자 결정) — `DD-TT-01`~`05`
+- [x] [`SDD/sub/050_SDD_tag_tool.md`](../../SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> **신설**(C안 · 사용자 결정) — `DD-TT-01`~`05`
 - [x] **C안의 위험을 문서 안에 못 박았다** — 저쪽은 **정책**, 이쪽은 **구조**.
       양쪽 머리글·§5 에 같은 선을 적었다
 - [x] `SDD_Top` §2 등재 · `06_helper` 에 **「gen_tags 는 helper 가 아니다」** 한 줄
@@ -139,7 +139,7 @@ tag: t647190278971
       셋(`Deploy`·`rule_monitoring`·`Skills`)은 묶음 폴더인데 **하나만 Feature 문서를 직접 갖는다**
 - [x] **63 Phase 를 내리는 것까지 포함** · Feature 이름은 **`doc_rules`**
 - [x] **`tag_tool` 은 «형제 Unit» 이다**(2026-08-20 · 사용자 지적) — `documentation_system` 아래가 아니다.
-      근거는 [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539--> §1 이 **설계 하나 = Unit 하나**를 지킨다는 것 —
+      근거는 [`SDD_Top`](../../SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> §1 이 **설계 하나 = Unit 하나**를 지킨다는 것 —
       실측 4/4 였고 이번에 5/5 가 됐다. Feature 이름은 **`gen_tags`**(관행이 도구 이름이다)
 - [x] **내가 `SDD_Top` §1 을 빠뜨렸다** — 설계를 만들고 §2(요구 대응)에만 넣었다.
       §1 이 **본체**인데 비워 두어 *"Unit 인가 Feature 인가"* 를 되묻게 만들었다.

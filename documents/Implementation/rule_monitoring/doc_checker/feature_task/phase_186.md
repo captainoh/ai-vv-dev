@@ -10,11 +10,11 @@ tag: t382235227382
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SR-76](../../../../SyRS/SyRS.md)<!--r571424791715--> — 갖춰야 할 것이 빠지면 드러난다 |
-| **변경 대상** | [`SDD` §5.5](../../../../SDD/sub/SDD_rule_monitoring/05_thresholds.md)<!--r806728040674--> · `scripts/check_docs.py` · `skills/doc-seed/SKILL.md` |
+| **변경 대상** | [`SDD` §5.5](../../../../SDD/sub/020_SDD_rule_monitoring/05_thresholds.md)<!--r806728040674--> · `scripts/check_docs.py` · `skills/doc-seed/SKILL.md` |
 | **대기열** | 예정 `Q-184` — 이 Phase 로 닫는다 |
 | **성격** | 누적 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **끝남** 은 🟢
 
 ---

@@ -4,11 +4,11 @@ updated: 2026-08-23
 status: closed
 tag: t328669258554
 source:
-  - documents/documentation_system/04_format.md
-  - documents/documentation_system/01_scope.md
+  - documents/documentation_system/040_format.md
+  - documents/documentation_system/010_scope.md
   - documents/SyRS/SyRS.md
   - documents/OCD/OCD.md
-  - documents/SDD/SDD_Top.md
+  - documents/SDD/000_SDD_ai_agent_skills.md
 ---
 
 # 사슬 규칙을 «방향» 에서 «소유» 로 — 계획

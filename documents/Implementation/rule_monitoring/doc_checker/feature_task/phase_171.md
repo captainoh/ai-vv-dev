@@ -12,7 +12,7 @@ tag: t902545846769
 | **변경 대상** | `scripts/check_docs.py` — `TRACE_PHASE` |
 | **경위** | [319차](../../../../Project_Task/completed_301_330/entry_2026-08-28_surface_changed_first.md)<!--r492294963609--> 마감 중 `검사 D5` 가 **26 → 27** 로 늘어 드러났다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

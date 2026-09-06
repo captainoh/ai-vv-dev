@@ -42,7 +42,7 @@ tag: t973178915654
 |---|---|
 | 루트 `README.md` | *"두 가지 기능"* · 「옮기지 않는 것」 |
 | `documentation_system/README.md` | 목적 · 적용 대상 · **원 초안은 사용자 작성** |
-| `documentation_system/01_scope.md` | 왜 생애주기 축인가 · 적용 범위 |
+| `documentation_system/010_scope.md` | 왜 생애주기 축인가 · 적용 범위 |
 | `Decisions/ADR-DS-0003`[ADR-DS-0003](../../documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> | 도구형도 `SyRS`·`SDD` 를 연다 — 조건 셋 |
 | `Guide/doc_migration.md` | 다른 프로젝트에 적용하는 절차 |
 | `SyRS §0` | **언급 0건** — 부재가 증거 |

@@ -13,13 +13,13 @@ description: "SyRS(시스템 요구 명세)를 쓰거나 고칠 때 «무엇이 
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | SyRS 규격 · ID · `boundary` | [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.3 |
-> | **넓히지 않고 신설** | [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.3.1 · [ADR-DS-0019](../../documents/documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md)<!--r519473062814--> |
-> | 채택 범위(도구형 조건) | [체계](../../documents/documentation_system/01_scope.md)<!--r885277681207--> §1.1 · [ADR-DS-0003](../../documents/documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> |
-> | frontmatter · 머리글 표 · `implements` | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.1.1 · §4.2 · §4.2.5 |
-> | **골격보다 최소 실물 · 사건 트리거** | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6.1 |
-> | 추적성 링크 | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.9 |
-> | 검사 코드 | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6 |
+> | SyRS 규격 · ID · `boundary` | [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.3 |
+> | **넓히지 않고 신설** | [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.3.1 · [ADR-DS-0019](../../documents/documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md)<!--r519473062814--> |
+> | 채택 범위(도구형 조건) | [체계](../../documents/documentation_system/010_scope.md)<!--r885277681207--> §1.1 · [ADR-DS-0003](../../documents/documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> |
+> | frontmatter · 머리글 표 · `implements` | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.1.1 · §4.2 · §4.2.5 |
+> | **골격보다 최소 실물 · 사건 트리거** | [체계](../../documents/documentation_system/041_checks.md)<!--r480613817871--> §4.6.1 |
+> | 추적성 링크 | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.9 |
+> | 검사 코드 | [체계](../../documents/documentation_system/041_checks.md)<!--r480613817871--> §4.6 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「SyRS」 |
 >
 > **짝 skill**: 설계 쪽은 [`doc-sdd`](../doc-sdd/SKILL.md), 구현 쪽은
@@ -176,7 +176,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`OCD`](../OCD/OCD.md) — 도구형이면 *"없다. 사슬의 꼭대기다"* |
-| **하위** | [`SDD_Top`](../SDD/SDD_Top.md) — 🔴 **진입점 하나만.** 설계 목록을 나열하지 않는다 |
+| **하위** | [`SDD_Top`](../SDD/000_SDD_ai_agent_skills.md) — 🔴 **진입점 하나만.** 설계 목록을 나열하지 않는다 |
 | **성격** | **골격이 아니라 최소 실물이다** — 아래 원천에서 모아 옮겼다 |
 ```
 
@@ -294,7 +294,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 
 > **검증 칸에 오는 것은 셋뿐이다** — 측정값과 비교 · 재현 절차 · 분석 문서 링크.
 > 셋 중 아무것도 아니면 아직 넓다. 규격은
-> [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.3.2 이다.
+> [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.3.2 이다.
 **너무 넓거나**(§4.3), **설계를 요구로 적었거나**(§1).
 
 ### 4.3 구체적으로 · 서로 겹치지 않게 🔴
@@ -335,7 +335,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 | 3 | 두 요구가 **같은 낱말**을 쓰는데 대상이 다른가? | 겹친 것이 아니다 — 🔴 **무엇이 다른지 본문에 적는다** |
 
 > **겹침은 «같은 대역 안» 에서 본다** — 대역이 주제를 지키므로 겹칠 수 있는 것은 이웃뿐이다.
-> 규격은 [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.3.3 이다.
+> 규격은 [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.3.3 이다.
 
 **3번이 가장 중요하다.** 비슷해 보이는 두 요구는 **합치는 것이 아니라 «가르는 문장» 을 붙이는 것**이 답이다.
 
@@ -664,7 +664,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>
 
 ## 용어 요약표
 
-> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/98_glossary.md)<!--r702221710856--> 다.
+> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 다.
 > 아래는 **이 파일에서 자주 쓰는 말**이다.
 
 | 용어 | 쉬운 설명 |

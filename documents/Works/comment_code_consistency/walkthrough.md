@@ -15,7 +15,7 @@ tag: t366312914997
 | **실측 박제** | [`comment_citation_census.md`](../../Analysis/comment_citation_census.md)<!--r727443723809--> |
 | **범위** | `ai_agent_skills` 의 `.py`·`.ps1` **99파일 · 인용 1,079건** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **예상 밖이었던 것** · 🟢 **되고 있음**
 
 ---

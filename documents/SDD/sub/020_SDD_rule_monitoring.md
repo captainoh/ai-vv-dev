@@ -1,0 +1,165 @@
+---
+type: sdd
+updated: 2026-09-01
+status: reviewed
+entrypoint: directory
+tag: t141733652089
+implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34,
+             SR-37, SR-38, SR-39, SR-40, SR-41, SR-42, SR-43, SR-44, SR-45,
+             SR-46, SR-47, SR-48, SR-55, SR-62, SR-64, SR-65, SR-72, SR-73,
+             SR-74, SR-75, SR-76, SR-77]
+---
+
+# 규칙 준수 감시 — 설계 (진입점 · 문서맵)
+
+| 항목 | 내용 |
+|---|---|
+| **상위** | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> §1.1 · §3(boundary) — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **ID 접두** | **`RM`** — 이 설계의 항목은 `DD-RM-NN` 이다([체계 §4.2.5]<!--r619387331328--> · [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
+| **하위** | **Feature 일곱** — 이 문서 §12 가 목록과 이관표를 갖는다 |
+| **수명주기** | **[갱신]** — 구조가 바뀌면 여기를 고친다 |
+| **성격** | 「**지금 어떤 구조인가 · 판단내용**」([체계 §3.0]<!--r562054827430-->). 「어떻게 도입했나」는 하위 계획서 |
+| **박제는 어디** | 「**그때** 왜 그렇게 정했나」는 [`Decisions/`](../../Decisions/0001_change_contract_design.md)<!--r664921806324-->([체계 §3.4]<!--r426141148480-->) |
+| **이 파일** | **진입점이다** — 규칙 본문은 [`SDD_rule_monitoring/`](020_SDD_rule_monitoring/) 이 갖는다(§7) |
+| **작성자** | Claude (Opus 5, 1M context) |
+
+> **이 문서가 없어서 문제가 났다.** 2026-07-31 까지 감시 층에는 설계를 둘 자리가 없었고,
+> 그래서 계획서가 설계를 겸했다. 계획서는 종료 시 박제되는데 감시 구조는 계속 바뀌므로
+> 갱신 압력이 `SyRS` 쪽으로 새기 시작했다. 체계 **v7.19** 가 그 진단으로 나왔다.
+>
+> **2026-08-06 에 파일을 나눴다**(2,408줄 · 약 81k 토큰 → 한 번에 안 읽혔다).
+> **경로는 그대로 두었다** — 바깥에서 이 경로를 문서 85곳·코드 54곳이 가리켰다(2026-08-06 실측).
+> 경위: [`Works/sdd_rule_monitoring_split/`](../../Works/sdd_rule_monitoring_split/work_plan.md)<!--r171521470971--> §7
+
+## 0. 어느 절이 어느 요구를 이행하나
+
+> **이행 선언은 [이행선언](../../Traceability.md)<!--r122822553334--> §4.2 가 갖는다** (2026-08-28 이동).
+> **여기 표를 두지 않는다** 🔴 — 두면 같은 내용이 두 곳이 되어 한쪽만 고쳐진다
+> ([체계 §3.4.2](../../documentation_system/031_chain.md)<!--r399211200371-->).
+
+> **어느 구현이 이행하나는 §12** 가 갖는다.
+> **절 번호가 어느 파일인지는 §7 대응표가 알려 준다.**
+
+> **설계 항목 ID 는 «절 제목» 에 있다**([체계 §4.2.5]<!--r619387331328-->) — 이 설계의 접두는 `RM` 이고
+> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-27`** 다(2026-09-02 실측). **가리켜지는 절만** 갖는다.
+
+---
+
+## 7. 파일 지도
+
+**절 번호는 분할 전 그대로다.** 코드·설정 54곳이 `SDD §3.x` 로 가리키고 있어 밀지 않았다(2026-08-06 실측).
+
+```text
+documents/SDD/
+├─ rule_monitoring_design.md      ← 이 파일. 진입점 · 문서맵 (선언은 §4 로 이사)
+└─ rule_monitoring/
+    ├─ 01_categories.md      §1              무엇을 감시하는가 — 다섯 범주
+    ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
+    ├─ 03a_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
+    ├─ 03b_hook_answer.md    §3.2            hook H5 — 답변 검사기
+    ├─ 03c_hook_code.md      §3.3·§3.4·§3.8·§3.9 hook H3·H7·H8 — Stop 시점의 세 판정
+    ├─ 03d_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
+    ├─ 04_relation.md        §4              관계 검사기 — 변경 계약 · 신선도
+    ├─ 05_thresholds.md      §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
+    ├─ 06_helper.md          §helper         helper 도구 — 고치는 쪽 (감시의 짝)
+    ├─ 07_tests.md           §9              회귀 시험 — 감시 기계를 감시한다
+    ├─ 08_chain.md           §10             사슬 대조 — 선언과 계산값을 맞댄다
+    ├─ 09_eol.md             §11             줄끝 — 도구가 파일을 되쓸 때
+    ├─ 10_tag_integrity.md   §13             Tag 표기·참조 무결성 — 목적·판정 일곱·범위
+    ├─ 98_glossary.md        용어 요약표 (정본)
+    └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
+```
+
+### 절 → 파일 대응
+
+| 절 | 무엇을 정하나 | 파일 (`rule_monitoring/`) |
+|---|---|---|
+| §0 | 이행 선언 **포인터** | `Traceability.md` §4.2 (2026-08-28 이사) |
+| §1 | 다섯 범주 · 검사기와 hook 의 구분 | [01_categories](020_SDD_rule_monitoring/01_categories.md)<!--r475985684991--> |
+| §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**(§2.4) | [02_overview](020_SDD_rule_monitoring/02_overview.md)<!--r341432359681--> |
+| §3.1·§3.7 | `hook H2` — 문서 규격과 신설 환기 | [03a_hook_doc](020_SDD_rule_monitoring/03a_hook_doc.md)<!--r578108176232--> |
+| §3.2 | `hook H5` — 답변 가독성 | [03b_hook_answer](020_SDD_rule_monitoring/03b_hook_answer.md)<!--r686620836061--> |
+| §3.3·§3.4·§3.8·§3.9 | `hook H3`·`H7`·`H8` — `Stop` 시점의 세 판정 | [03c_hook_code](020_SDD_rule_monitoring/03c_hook_code.md)<!--r640646983620--> |
+| §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [03d_hook_session](020_SDD_rule_monitoring/03d_hook_session.md)<!--r116360415916--> |
+| §4 | 변경 계약 · 신선도 추적 | [04_relation](020_SDD_rule_monitoring/04_relation.md)<!--r902514521578--> |
+| §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [05_thresholds](020_SDD_rule_monitoring/05_thresholds.md)<!--r214130400267--> |
+| §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [06_helper](020_SDD_rule_monitoring/06_helper.md)<!--r562316895776--> |
+| §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [07_tests](020_SDD_rule_monitoring/07_tests.md)<!--r590367564796--> |
+| §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 · **판정 절차**(§10.6) | [08_chain](020_SDD_rule_monitoring/08_chain.md)<!--r733520554416--> |
+| §11 | 줄끝 — 원인을 재는 선택 · 실사고 3회 | [09_eol](020_SDD_rule_monitoring/09_eol.md)<!--r684830691607--> |
+| §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 일곱 · 범위) | [10_tag_integrity](020_SDD_rule_monitoring/10_tag_integrity.md)<!--r354559569485--> |
+
+> **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
+> 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다([체계 §4.7.1]<!--r674405830696-->).
+
+### 파일 경계를 절 번호가 아니라 **hook 실물**로 잡았다
+
+| 절 | 실물 |
+|---|---|
+| `SDD §3.1` + `§3.7` | **같은 `hook H2`** — 뒤가 앞의 확장이다 |
+| `SDD §3.3` + `§3.4` | **같은 `hook H3`** — 앞이 뒤에 흡수됐다 |
+| `SDD §3.8` | **같은 `mode_stop`** — `H7` 은 `H3` 옆에 산다(2026-08-08) |
+| `SDD §3.9` | **같은 `mode_stop`** — `H8` 도 그렇다(2026-08-14). 🔴 **요구는 [SR-32]<!--r561898453301--> 로 갈린다** |
+
+**한 파일 안에서 번호가 불연속이다**(`§3.1` 다음 `§3.7`).
+
+**버린 대안과 가른 기준은 [ADR-0022](../../Decisions/0022_split_by_hook_not_section.md)<!--r381956320024--> 가 갖는다** —
+번호 순으로 자르기 · 요구로 가르기 · *"머리글 한 줄로 복구되는가"*.
+
+### 어디를 볼 것인가
+
+| 하려는 것 | 열 파일 |
+|---|---|
+| 어느 요구가 어디서 이행되나 | `Traceability.md` §4.2 |
+| hook 하나의 동작을 안다 | 위 대응표에서 그 `hook` 파일 하나 |
+| 검사기·기준선을 안다 | 위 대응표의 §2 + §4 |
+| **문서를 «고치는» 도구를 안다** | **§helper** — 검사기는 보고만 한다 |
+| **이 설계를 고친다 · 판정한다** | **전부** — 절 사이 참조가 많다(2026-08-06 에 111건) |
+| **어느 Feature 가 이것을 구현하나** | **§12** — 아래 |
+
+## 12. Feature 구성 — 이 설계를 누가 이행하나 [Feature구성]<!--t554792231098-->
+
+**§7 과 축이 다르다** — 저쪽은 **이 설계의 절**이 어느 파일에 있나이고,
+여기는 **이 설계의 구현**이 어느 Feature 에 있나다.
+
+| Feature | 무엇 | 옛 Phase |
+|---|---|---|
+| [`hooks`](../../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093--> | `H1`~`H5` | 1·2·4·16·19·28·30·33·36·37·40·42 |
+| [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> | `check_docs.py` | 6·13·38·43 |
+| [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> | 변경 계약 · 신선도 | 10·12·14·20·21·22·27 |
+| [`answer_checker`](../../Implementation/rule_monitoring/answer_checker/feature_task.md)<!--r717772834647--> | `check_answer.py` | 5·7·8 |
+| [`regression_tests`](../../Implementation/rule_monitoring/regression_tests/feature_task.md)<!--r782192031005--> | `tests/` | 41·44 |
+| [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> | 요구·설계 정비와 감사 | 11·15·17·23·24·25·26·29·31·32·34·35·39 |
+| [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> | 문서를 **고치는** 도구 — §helper | — (2026-08-09 신설) |
+
+> **「옛 Phase」 는 이관표다.** 2026-08-06 Feature 분할 전에는 번호가 **Unit 전역**이었고,
+> 바깥이 그 번호로 인용하고 있어 **번호를 새로 매기지 않았다**([체계 §3.15]<!--r684398677296--> 가 절을 옮길 때 쓰는 방식).
+> 지금 규격은 **Feature 별 유일**이다([체계 §3.13.3]<!--r781179298565--> · `v8.81`).
+
+> **2026-08-15~17 에 만들어진 `19`·`21`~`24` 는 위 표의 번호가 아니다.**
+> 분할 뒤인데 Unit 축에 잘못 놓인 것들이고, 2026-08-18 에 `spec_layer` **85~89** 로 옮겼다.
+> 각 파일이 머리글에 「옛 번호」 행을 갖는다.
+> 경위: [Unit 층 해체](../../Works/rule_monitoring_unit_dissolution/work_plan.md)<!--r199106827126-->
+
+**도입이 어떻게 끝났나는 [`Works/rule_monitoring_introduction/`](../../Works/rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> 가 갖는다.**
+Feature 는 계속 살고, 도입은 2026-08-16 에 종료됐다([체계 §3.8.7]<!--r336404081098-->).
+
+---
+
+## 변경이력
+
+**이 파일은 변경이력을 갖지 않는다** — [`CHANGELOG.md`](020_SDD_rule_monitoring/CHANGELOG.md)<!--r720285140289--> 가 정본이다.
+🔴 여기 다시 적으면 두 벌이 되어 반드시 어긋난다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->).
+
+---
+
+## 용어 요약표 ([WP-17]<!--r615032407641-->)
+
+> 이 설계의 용어 정본은 [용어 요약표](020_SDD_rule_monitoring/98_glossary.md)<!--r161695956710--> 다.
+> 아래는 **이 파일에만** 나오는 말이다.
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 진입점 | 문서 뭉치를 열 때 먼저 보는 파일. **경로가 바뀌면 바깥 참조가 다 깨진다** |
+| 문서맵 | 어느 내용이 어느 파일에 있는지 알려 주는 표. 내용을 **요약하지 않는다** |
+| 파일 경계 | 어디서 자르나. 여기서는 절 번호가 아니라 **hook 실물**이 정했다 |

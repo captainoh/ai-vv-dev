@@ -4,8 +4,8 @@ updated: 2026-08-17
 status: closed
 tag: t385778921938
 source:
-  - documents/documentation_system/04_format.md
-  - documents/SDD/sub/SDD_rule_monitoring.md
+  - documents/documentation_system/040_format.md
+  - documents/SDD/sub/020_SDD_rule_monitoring.md
   - scripts/check_docs.py
 ---
 

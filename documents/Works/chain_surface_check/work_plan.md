@@ -6,7 +6,7 @@ tag: t238873886194
 source:
   - documents/Project_Task.md
   - documents/SyRS/SyRS.md
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/032_non_chain.md
   - skills/doc-sdd/SKILL.md
   - skills/doc-syrs/SKILL.md
   - skills/doc-ocd/SKILL.md

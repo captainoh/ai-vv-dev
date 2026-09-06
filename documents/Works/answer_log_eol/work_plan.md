@@ -14,11 +14,11 @@ source:
 |------|------|
 | **무엇** | `check_answer.write_log` 에 `newline=""` 을 더하고, 요구 `SR-18` 의 원인 축 그물을 **낱말 하나에서 형태 전부로** 넓힌다 |
 | **왜** | 그 그물이 `write_text(` **한 낱말**이라, 같은 결과를 내는 `open(…, "a")` 가 걸리지 않았다 — 요구가 **초록인 채로** CRLF 로그가 1,172줄 쌓였다 |
-| **변경 대상** | [`SyRS` §4](../../SyRS/SyRS.md)<!--r838906753666--> `SR-18` 검증 칸 · [`SDD` §11.1](../../SDD/sub/SDD_rule_monitoring/09_eol.md)<!--r712779102028--> · [`SDD` §3.11](../../SDD/sub/SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | [`SyRS` §4](../../SyRS/SyRS.md)<!--r838906753666--> `SR-18` 검증 칸 · [`SDD` §11.1](../../SDD/sub/020_SDD_rule_monitoring/09_eol.md)<!--r712779102028--> · [`SDD` §3.11](../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
 | **진척** | [work_task.md](work_task.md)<!--r892411267165--> · 결과는 [walkthrough](walkthrough.md)<!--r787973084758--> |
 | **대기열** | `Project_Task` §2 의 `Q-181` — 이 작업으로 **닫는다** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -48,8 +48,8 @@ source:
 
 ### 2.2 「네 번째다」 — 다섯째다
 
-`SDD` 의 [DD-RM-10](../../SDD/sub/SDD_rule_monitoring/09_eol.md)<!--r962239496057--> 절이 셋을 적고,
-같은 문서의 [줄끝결과](../../SDD/sub/SDD_rule_monitoring/09_eol.md)<!--r696778859170--> 절이 2026-08-27 을 **넷째**로 세어
+`SDD` 의 [DD-RM-10](../../SDD/sub/020_SDD_rule_monitoring/09_eol.md)<!--r962239496057--> 절이 셋을 적고,
+같은 문서의 [줄끝결과](../../SDD/sub/020_SDD_rule_monitoring/09_eol.md)<!--r696778859170--> 절이 2026-08-27 을 **넷째**로 세어
 요구 `SR-66` 을 신설했다. 이번이 다섯째다.
 
 ---
@@ -61,7 +61,7 @@ source:
 실물이 낸 CRLF        open("a", encoding=...)    ← 같은 결과, 안 걸린다
 ```
 
-`SDD` 의 [줄끝원인](../../SDD/sub/SDD_rule_monitoring/09_eol.md)<!--r712779102028--> 절은
+`SDD` 의 [줄끝원인](../../SDD/sub/020_SDD_rule_monitoring/09_eol.md)<!--r712779102028--> 절은
 *「결과가 아니라 원인을 잰다」* 를 옳게 골랐다. 무너진 것은 그 선택이 아니라 **원인의 표본**이다 —
 2026-08-17 에 실제로 물린 호출이 `write_text(` 하나뿐이라 **그 낱말이 곧 원인이 됐고**,
 같은 결과를 내는 형제 호출은 그물 밖에 남았다.

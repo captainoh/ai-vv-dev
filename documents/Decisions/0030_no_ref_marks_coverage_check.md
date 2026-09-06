@@ -15,7 +15,7 @@ tag: t895753515565
 | **성격** | **박제** — 2026-09-02 의 판단이다. 뒤집으려면 §4 의 조건을 먼저 본다 |
 | **경위** | [`config_spec_alignment`](../Works/config_spec_alignment/walkthrough.md)<!--r176318718429--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **아직** 은 ⬜
 
 ---

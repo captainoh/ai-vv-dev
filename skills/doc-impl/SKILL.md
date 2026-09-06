@@ -13,12 +13,12 @@ description: "Implementation(구현 층) 문서를 쓰거나 고칠 때 «어디
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | 계획서·진척 규격 | [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.5 · §3.6 |
-> | 배치와 경로 · 단 수 | [체계](../../documents/documentation_system/01_scope.md)<!--r885277681207--> §1.1 |
-> | 작업 문서 3종 · **끝나는 때** | [체계](../../documents/documentation_system/03b_non_chain.md)<!--r150836452926--> §3.8.3 · §3.8.7 · §3.8.8 |
-> | `feature_task` 는 폴더 · 색인 | [체계](../../documents/documentation_system/03b_non_chain.md)<!--r150836452926--> §3.13.3 |
-> | frontmatter · `implements` | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.2 · §4.2.5 |
-> | 검사 코드 | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6 |
+> | 계획서·진척 규격 | [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.5 · §3.6 |
+> | 배치와 경로 · 단 수 | [체계](../../documents/documentation_system/010_scope.md)<!--r885277681207--> §1.1 |
+> | 작업 문서 3종 · **끝나는 때** | [체계](../../documents/documentation_system/032_non_chain.md)<!--r150836452926--> §3.8.3 · §3.8.7 · §3.8.8 |
+> | `feature_task` 는 폴더 · 색인 | [체계](../../documents/documentation_system/032_non_chain.md)<!--r150836452926--> §3.13.3 |
+> | frontmatter · `implements` | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.2 · §4.2.5 |
+> | 검사 코드 | [체계](../../documents/documentation_system/041_checks.md)<!--r480613817871--> §4.6 |
 
 > **짝 skill**: 위층은 [`doc-sdd`](../doc-sdd/SKILL.md) · 작업의 앞뒤는 [`doc-work`](../doc-work/SKILL.md).
 
@@ -230,7 +230,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>
 
 ## 📖 용어 요약표
 
-> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/98_glossary.md)<!--r702221710856--> 다.
+> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 다.
 
 | 용어 | 쉬운 설명 |
 |---|---|

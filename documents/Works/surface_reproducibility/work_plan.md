@@ -9,11 +9,11 @@ tag: t655980368432
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [감시 설계](../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.11 · `check_surface.py` 판정 |
+| **변경 대상** | [감시 설계](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.11 · `check_surface.py` 판정 |
 | **대기열** | `Q-155` |
 | **진척** | [work_task.md](work_task.md)<!--r739617631527--> · 결과는 [walkthrough](walkthrough.md)<!--r665588908215--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---

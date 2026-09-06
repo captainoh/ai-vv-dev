@@ -11,7 +11,7 @@ tag: t832247749361
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 2 |
-| **변경 대상** | `04_format.md` §4.2·§4.2.0·§4.1.1·§4.7.2·§4.7.5 · `03a_chain.md` §3.4 · `03b_non_chain.md` §3.15 |
+| **변경 대상** | `040_format.md` §4.2·§4.2.0·§4.1.1·§4.7.2·§4.7.5 · `031_chain.md` §3.4 · `032_non_chain.md` §3.15 |
 
 ---
 

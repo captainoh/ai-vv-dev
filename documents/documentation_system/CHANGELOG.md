@@ -20,87 +20,88 @@ tag: t562333878984
 > `python <ai_agent_skills>/scripts/gen_changelog_index.py --root <루트>` (`--check` 로 어긋남만 확인)
 >
 > **로그의 머리글 표에서 「대상」 행을 빠뜨리지 않는다** — 생성기가 그 행에서 절 태그를 뽑는다.
-> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §3.15](03b_non_chain.md)<!--r684398677296-->.
+> 빠져도 **아무 경보가 나지 않는다.** 규격은 [체계 §3.15](032_non_chain.md)<!--r684398677296-->.
 
 ---
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
-| 2026-09-06 | `v8.185` | [낱말 `SDD_Top` 과 파일명을 가른다](Changelog/change_log_2026-09-06_v8.185_word_vs_filename.md)<!--r320838829112--> | `04_format.md` §4.7.5 · `98_glossary.md` · `doc-sdd/SKILL.md` |
-| 2026-09-06 | `v8.184` | [`type: sdd_top` 을 회수한다](Changelog/change_log_2026-09-06_v8.184_sdd_top_retired.md)<!--r417314319106--> | `04_format.md` §4.1.1·§4.2.0·§4.2.4 · `05_lifecycle.md` · `check_docs.py` · skill 둘 |
-| 2026-09-06 | `v8.183` | [진입점의 «이름 규칙» 을 회수하고 검사 셋을 세운다](Changelog/change_log_2026-09-06_v8.183_name_lock_retired.md)<!--r504403724244--> | `04_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |
-| 2026-09-06 | `v8.182` | [번호 접두를 세 자리로 하고 `×10` 관행을 적는다](Changelog/change_log_2026-09-06_v8.182_number_prefix.md)<!--r717398145312--> | `04_format.md` §4.7.2 재작성 · §4.7.5 · §4.2 표기 정리 |
-| 2026-09-06 | `v8.181` | [진입점을 선언으로 옮기고 `Unit` 종속을 관행으로 내린다](Changelog/change_log_2026-09-06_v8.181_entrypoint.md)<!--r463704523797--> | `04_format.md` §4.2·§4.2.0·§4.1.1·§4.7.2·§4.7.5 · `03a_chain.md` §3.4 · `03b_non_chain.md` §3.15 |
-| 2026-09-05 | `v8.180` | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 올린다](Changelog/change_log_2026-09-05_v8.180_third_party_readability.md)<!--r514956392737--> | `04_format.md` §4.0 신설 · `03a_chain.md` §3.2.1 · skill 9개 |
-| 2026-09-05 | `v8.179` | [갱신 재료를 «원본이 곁에 있나» 로 가른다](Changelog/change_log_2026-09-05_v8.179_update_source_axis.md)<!--r153887348882--> | 04b_reference.md §4.3.1<!--r813540782699--> 「밖 참조도 «자리가 형태를 정한다»」 — 「2층까지」 문단 교체 |
-| 2026-09-05 | `v8.178` | [시나리오의 「흐름」에도 라벨을 붙인다](Changelog/change_log_2026-09-05_v8.178_flow_label.md)<!--r809717265366--> | 03a_chain.md<!--r374333725022--> §3.2.1 「오는 항목」 표 — 흐름 행 · `templates.md` 예시 · `04a_checks.md` `검사 D26` 설명 |
-| 2026-09-05 | `v8.177` | [밖 참조의 «별명» 도 기계가 갱신한다](Changelog/change_log_2026-09-05_v8.177_external_alias_sync.md)<!--r306145317485--> | 04b_reference.md §4.3.1<!--r813540782699--> 「밖 참조도 «자리가 형태를 정한다»」 소절 신설 · 「별명이 «문서명 + 절» 을 담는다」에 «절 번호를 옮기지 않는다» 추가 |
-| 2026-09-05 | `v8.176` | [시나리오 규격을 «소급» 으로 뒤집고 `D26` 을 오류로 올린다](Changelog/change_log_2026-09-05_v8.176_scenario_backfill.md)<!--r475164945956--> | 03a_chain.md<!--r374333725022--> §3.2.1 「소급하지 않는다」 → 「소급한다」 |
-| 2026-09-05 | `v8.175` | [시나리오 규격을 «줄» 에서 «항목» 으로 옮긴다](Changelog/change_log_2026-09-05_v8.175_ocd_scenario_items.md)<!--r728614659236--> | 03a_chain.md<!--r374333725022--> §3.2.1 전면 재작성 |
-| 2026-09-04 | `v8.174` | [저장소 «밖» 참조를 2층으로 푼다](Changelog/change_log_2026-09-04_v8.174_external_reference.md)<!--r206606214204--> | 04b_reference.md §4.3.1<!--r813540782699--> 「저장소 «밖» 참조」 3소절 신설 · 04_format.md `tag_external` 등재 · 04a_checks.md `D37` |
-| 2026-09-04 | `v8.173` | [이름 사전 둘을 규격에 세웠다 («안» 과 «밖»)](Changelog/change_log_2026-09-04_v8.173_tag_dictionaries.md)<!--r518364373738--> | 03b_non_chain.md §3.12<!--r782348426187--> 상시 문서 표 2행 · **§3.12.3 신설** |
-| 2026-09-04 | `v8.172` | [한 줄에 닻이 여럿일 수 있다 (통과 상태)](Changelog/change_log_2026-09-04_v8.172_multi_anchor.md)<!--r151597574611--> | 04b_reference.md §4.3.1<!--r813540782699--> 「다중 닻」 소절 신설 · 04a_checks.md `D36` 등재 |
-| 2026-09-03 | `v8.171` | [기계 지시의 «적용 범위» 를 자리로 정한다](Changelog/change_log_2026-09-03_v8.171_directive_scope.md)<!--r220795530545--> | 04b_reference.md §4.3.1<!--r813540782699--> 「기계 지시」 — 「범위」 행·소절 신설 |
-| 2026-09-03 | `v8.170` | [이름 규칙을 「지도에 있나」 한 축으로 정한다](Changelog/change_log_2026-09-03_v8.170_naming_by_map.md)<!--r461946114535--> | 04_format.md §4.7<!--r329403770371--> 전면 · `4.7.3`~`4.7.6` 신설 |
-| 2026-09-03 | `v8.169` | [재개 문서를 저장소 «안» 으로 옮기고 Top 개념을 없앤다](Changelog/change_log_2026-09-03_v8.169_handoff_inside_repo.md)<!--r160585424682--> | 01_scope.md §1.4<!--r531007037728--> 전면 · `04_format.md` `session:` 회수 |
-| 2026-09-02 | `v8.168` | [`SDD` 의 층을 «`Unit` 이 있나» 로 가른다](Changelog/change_log_2026-09-02_v8.168_sdd_sub_by_unit.md)<!--r214999817041--> | 03a_chain.md §3.4<!--r426141148480--> — 「경로」 행 교체 · 파생 다섯 절 |
-| 2026-09-02 | `v8.167` | [`modules:` 를 frontmatter 규격에 등재한다](Changelog/change_log_2026-09-02_v8.167_modules_field.md)<!--r583959661622--> | 04_format.md §4.2<!--r703342184161--> — 표 한 행 |
-| 2026-09-02 | `v8.166` | [두 `Task` 가 한 저장소에 있을 때의 운영 규칙 넷](Changelog/change_log_2026-09-02_v8.166_module_task_dual_ownership.md)<!--r323713342443--> | 01_scope.md §1.3<!--r639647583761--> · 03b_non_chain.md §3.14.2<!--r183608548257--> |
-| 2026-09-02 | `v8.165` | [닻이 겹친 번호는 생성기가 손대지 않는다](Changelog/change_log_2026-09-02_v8.165_ambiguous_anchor_hold.md)<!--r666903902861--> | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 하나 신설 |
-| 2026-09-01 | `v8.164` | [「안 만들었다」 선언에 규격을 세웠다](Changelog/change_log_2026-09-01_v8.164_absence_declaration_spec.md)<!--r398705380268--> | 04_format.md §4.1.1<!--r561244327749--> — 소절 하나 신설 |
-| 2026-09-01 | `v8.163` | [생성 색인의 「통째로」를 「표 본문」으로 고쳤다](Changelog/change_log_2026-09-01_v8.163_generated_index_head_region.md)<!--r368856159670--> | 04_format.md §4.2.4<!--r105895485722--> — 표 한 칸 · 인용 한 문단 |
-| 2026-08-30 | `v8.162` | [「좁게 시작한다」에 규격 자리를 주었다](Changelog/change_log_2026-08-30_v8.162_narrow_start.md)<!--r960548683361--> | 04a_checks.md §4.6.2<!--r502275761147--> — 절 하나 신설 |
-| 2026-08-30 | `v8.161` | [절 번호는 폴더 안에서 유일하다](Changelog/change_log_2026-08-30_v8.161_section_number_uniqueness.md)<!--r505112564611--> | 03b_non_chain.md §3.15<!--r684398677296--> — 절 한 개 신설 · 머리글 표 1행 |
-| 2026-08-30 | `v8.160` | [`phase` 계열을 `검사 L2` 가 재게 했다](Changelog/change_log_2026-08-30_v8.160_phase_upstream_link.md)<!--r826675451738--> | 04_format.md §4.1.1<!--r561244327749--> · §4.9<!--r333758366061--> · 04a_checks.md<!--r111260224460--> |
-| 2026-08-30 | `v8.159` | [진행 중 항목의 «나이» 를 재는 `W15` 를 열었다](Changelog/change_log_2026-08-30_v8.159_task_staleness_check.md)<!--r329788129834--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 목록에 `W15` 한 행 |
-| 2026-08-30 | `v8.158` | [머리글 필수 행을 `Implementation` 계열까지 열었다](Changelog/change_log_2026-08-30_v8.158_impl_header_rows.md)<!--r942619440794--> | 04_format.md §4.1.1<!--r561244327749--> — 계열 표 2행 · 읽는 규칙 한 줄 |
-| 2026-08-29 | `v8.157` | [§10 이 brownfield 전용임을 밝혔다](Changelog/change_log_2026-08-29_v8.157_greenfield_branch.md)<!--r903387521688--> | 10_adoption.md §10.1<!--r118440139866--> — 안내 한 줄 |
-| 2026-08-29 | `v8.156` | [module 에 `Project_Task.md` 를 조건부로 연다](Changelog/change_log_2026-08-29_v8.156_module_project_task.md)<!--r790996412998--> | 01_scope.md §1.3<!--r639647583761--> — 채택 표 한 행 · 경계 규칙 신설 |
+| 2026-09-06 | `v8.186` | [개명을 마쳤다 · 「개명 전까지」 표기를 없앤다](Changelog/change_log_2026-09-06_v8.186_rename_done.md)<!--r878192820901--> | 체계 조각 **14** · 설계 **6** · 폴더 **2** · 참조 · 시험 5 |
+| 2026-09-06 | `v8.185` | [낱말 `SDD_Top` 과 파일명을 가른다](Changelog/change_log_2026-09-06_v8.185_word_vs_filename.md)<!--r320838829112--> | `040_format.md` §4.7.5 · `980_glossary.md` · `doc-sdd/SKILL.md` |
+| 2026-09-06 | `v8.184` | [`type: sdd_top` 을 회수한다](Changelog/change_log_2026-09-06_v8.184_sdd_top_retired.md)<!--r417314319106--> | `040_format.md` §4.1.1·§4.2.0·§4.2.4 · `050_lifecycle.md` · `check_docs.py` · skill 둘 |
+| 2026-09-06 | `v8.183` | [진입점의 «이름 규칙» 을 회수하고 검사 셋을 세운다](Changelog/change_log_2026-09-06_v8.183_name_lock_retired.md)<!--r504403724244--> | `040_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |
+| 2026-09-06 | `v8.182` | [번호 접두를 세 자리로 하고 `×10` 관행을 적는다](Changelog/change_log_2026-09-06_v8.182_number_prefix.md)<!--r717398145312--> | `040_format.md` §4.7.2 재작성 · §4.7.5 · §4.2 표기 정리 |
+| 2026-09-06 | `v8.181` | [진입점을 선언으로 옮기고 `Unit` 종속을 관행으로 내린다](Changelog/change_log_2026-09-06_v8.181_entrypoint.md)<!--r463704523797--> | `040_format.md` §4.2·§4.2.0·§4.1.1·§4.7.2·§4.7.5 · `031_chain.md` §3.4 · `032_non_chain.md` §3.15 |
+| 2026-09-05 | `v8.180` | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 올린다](Changelog/change_log_2026-09-05_v8.180_third_party_readability.md)<!--r514956392737--> | `040_format.md` §4.0 신설 · `031_chain.md` §3.2.1 · skill 9개 |
+| 2026-09-05 | `v8.179` | [갱신 재료를 «원본이 곁에 있나» 로 가른다](Changelog/change_log_2026-09-05_v8.179_update_source_axis.md)<!--r153887348882--> | 042_reference.md §4.3.1<!--r813540782699--> 「밖 참조도 «자리가 형태를 정한다»」 — 「2층까지」 문단 교체 |
+| 2026-09-05 | `v8.178` | [시나리오의 「흐름」에도 라벨을 붙인다](Changelog/change_log_2026-09-05_v8.178_flow_label.md)<!--r809717265366--> | 031_chain.md<!--r374333725022--> §3.2.1 「오는 항목」 표 — 흐름 행 · `templates.md` 예시 · `041_checks.md` `검사 D26` 설명 |
+| 2026-09-05 | `v8.177` | [밖 참조의 «별명» 도 기계가 갱신한다](Changelog/change_log_2026-09-05_v8.177_external_alias_sync.md)<!--r306145317485--> | 042_reference.md §4.3.1<!--r813540782699--> 「밖 참조도 «자리가 형태를 정한다»」 소절 신설 · 「별명이 «문서명 + 절» 을 담는다」에 «절 번호를 옮기지 않는다» 추가 |
+| 2026-09-05 | `v8.176` | [시나리오 규격을 «소급» 으로 뒤집고 `D26` 을 오류로 올린다](Changelog/change_log_2026-09-05_v8.176_scenario_backfill.md)<!--r475164945956--> | 031_chain.md<!--r374333725022--> §3.2.1 「소급하지 않는다」 → 「소급한다」 |
+| 2026-09-05 | `v8.175` | [시나리오 규격을 «줄» 에서 «항목» 으로 옮긴다](Changelog/change_log_2026-09-05_v8.175_ocd_scenario_items.md)<!--r728614659236--> | 031_chain.md<!--r374333725022--> §3.2.1 전면 재작성 |
+| 2026-09-04 | `v8.174` | [저장소 «밖» 참조를 2층으로 푼다](Changelog/change_log_2026-09-04_v8.174_external_reference.md)<!--r206606214204--> | 042_reference.md §4.3.1<!--r813540782699--> 「저장소 «밖» 참조」 3소절 신설 · 040_format.md `tag_external` 등재 · 041_checks.md `D37` |
+| 2026-09-04 | `v8.173` | [이름 사전 둘을 규격에 세웠다 («안» 과 «밖»)](Changelog/change_log_2026-09-04_v8.173_tag_dictionaries.md)<!--r518364373738--> | 032_non_chain.md §3.12<!--r782348426187--> 상시 문서 표 2행 · **§3.12.3 신설** |
+| 2026-09-04 | `v8.172` | [한 줄에 닻이 여럿일 수 있다 (통과 상태)](Changelog/change_log_2026-09-04_v8.172_multi_anchor.md)<!--r151597574611--> | 042_reference.md §4.3.1<!--r813540782699--> 「다중 닻」 소절 신설 · 041_checks.md `D36` 등재 |
+| 2026-09-03 | `v8.171` | [기계 지시의 «적용 범위» 를 자리로 정한다](Changelog/change_log_2026-09-03_v8.171_directive_scope.md)<!--r220795530545--> | 042_reference.md §4.3.1<!--r813540782699--> 「기계 지시」 — 「범위」 행·소절 신설 |
+| 2026-09-03 | `v8.170` | [이름 규칙을 「지도에 있나」 한 축으로 정한다](Changelog/change_log_2026-09-03_v8.170_naming_by_map.md)<!--r461946114535--> | 040_format.md §4.7<!--r329403770371--> 전면 · `4.7.3`~`4.7.6` 신설 |
+| 2026-09-03 | `v8.169` | [재개 문서를 저장소 «안» 으로 옮기고 Top 개념을 없앤다](Changelog/change_log_2026-09-03_v8.169_handoff_inside_repo.md)<!--r160585424682--> | 010_scope.md §1.4<!--r531007037728--> 전면 · `040_format.md` `session:` 회수 |
+| 2026-09-02 | `v8.168` | [`SDD` 의 층을 «`Unit` 이 있나» 로 가른다](Changelog/change_log_2026-09-02_v8.168_sdd_sub_by_unit.md)<!--r214999817041--> | 031_chain.md §3.4<!--r426141148480--> — 「경로」 행 교체 · 파생 다섯 절 |
+| 2026-09-02 | `v8.167` | [`modules:` 를 frontmatter 규격에 등재한다](Changelog/change_log_2026-09-02_v8.167_modules_field.md)<!--r583959661622--> | 040_format.md §4.2<!--r703342184161--> — 표 한 행 |
+| 2026-09-02 | `v8.166` | [두 `Task` 가 한 저장소에 있을 때의 운영 규칙 넷](Changelog/change_log_2026-09-02_v8.166_module_task_dual_ownership.md)<!--r323713342443--> | 010_scope.md §1.3<!--r639647583761--> · 032_non_chain.md §3.14.2<!--r183608548257--> |
+| 2026-09-02 | `v8.165` | [닻이 겹친 번호는 생성기가 손대지 않는다](Changelog/change_log_2026-09-02_v8.165_ambiguous_anchor_hold.md)<!--r666903902861--> | 042_reference.md §4.3.1<!--r813540782699--> — 소절 하나 신설 |
+| 2026-09-01 | `v8.164` | [「안 만들었다」 선언에 규격을 세웠다](Changelog/change_log_2026-09-01_v8.164_absence_declaration_spec.md)<!--r398705380268--> | 040_format.md §4.1.1<!--r561244327749--> — 소절 하나 신설 |
+| 2026-09-01 | `v8.163` | [생성 색인의 「통째로」를 「표 본문」으로 고쳤다](Changelog/change_log_2026-09-01_v8.163_generated_index_head_region.md)<!--r368856159670--> | 040_format.md §4.2.4<!--r105895485722--> — 표 한 칸 · 인용 한 문단 |
+| 2026-08-30 | `v8.162` | [「좁게 시작한다」에 규격 자리를 주었다](Changelog/change_log_2026-08-30_v8.162_narrow_start.md)<!--r960548683361--> | 041_checks.md §4.6.2<!--r502275761147--> — 절 하나 신설 |
+| 2026-08-30 | `v8.161` | [절 번호는 폴더 안에서 유일하다](Changelog/change_log_2026-08-30_v8.161_section_number_uniqueness.md)<!--r505112564611--> | 032_non_chain.md §3.15<!--r684398677296--> — 절 한 개 신설 · 머리글 표 1행 |
+| 2026-08-30 | `v8.160` | [`phase` 계열을 `검사 L2` 가 재게 했다](Changelog/change_log_2026-08-30_v8.160_phase_upstream_link.md)<!--r826675451738--> | 040_format.md §4.1.1<!--r561244327749--> · §4.9<!--r333758366061--> · 041_checks.md<!--r111260224460--> |
+| 2026-08-30 | `v8.159` | [진행 중 항목의 «나이» 를 재는 `W15` 를 열었다](Changelog/change_log_2026-08-30_v8.159_task_staleness_check.md)<!--r329788129834--> | 041_checks.md §4.6<!--r111260224460--> — 검사 목록에 `W15` 한 행 |
+| 2026-08-30 | `v8.158` | [머리글 필수 행을 `Implementation` 계열까지 열었다](Changelog/change_log_2026-08-30_v8.158_impl_header_rows.md)<!--r942619440794--> | 040_format.md §4.1.1<!--r561244327749--> — 계열 표 2행 · 읽는 규칙 한 줄 |
+| 2026-08-29 | `v8.157` | [§10 이 brownfield 전용임을 밝혔다](Changelog/change_log_2026-08-29_v8.157_greenfield_branch.md)<!--r903387521688--> | 100_adoption.md §10.1<!--r118440139866--> — 안내 한 줄 |
+| 2026-08-29 | `v8.156` | [module 에 `Project_Task.md` 를 조건부로 연다](Changelog/change_log_2026-08-29_v8.156_module_project_task.md)<!--r790996412998--> | 010_scope.md §1.3<!--r639647583761--> — 채택 표 한 행 · 경계 규칙 신설 |
 | 2026-08-28 | `v8.155` | [이행 선언에 `MRS` 자리와 절 열쇠를 달았다](Changelog/change_log_2026-08-28_v8.155_declaration_seed_and_keys.md)<!--r113484800007--> | Traceability.md §4.0·§4.2 · templates.md — `Traceability` 양식 신설 |
-| 2026-08-28 | `v8.154` | [이행표를 `Traceability.md` §4 로 옮겼다](Changelog/change_log_2026-08-28_v8.154_declaration_moved.md)<!--r690409176780--> | 03a_chain.md §3.4.2<!--r399211200371--> — 자리 규격 재작성 · 진입점 다섯 · 검사 넷 |
-| 2026-08-28 | `v8.153` | [문서가 «없는 코드 심볼» 을 가리키면 알린다 (`검사 R4`)](Changelog/change_log_2026-08-28_v8.153_doc_symbol_liveness.md)<!--r509233231691--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 신설 · 코드 스팬 규격 · 등재처 넷 |
-| 2026-08-28 | `v8.152` | [사슬 집계를 담을 `type` 을 열었다 (`traceability`)](Changelog/change_log_2026-08-28_v8.152_traceability_type.md)<!--r184251530396--> | 04_format.md §4.2.0<!--r227778700382--> · §4.2.4<!--r105895485722--> · 02_map.md · templates.md |
-| 2026-08-28 | `v8.151` | [문서의 줄끝을 검사가 본다 (`검사 E5`)](Changelog/change_log_2026-08-28_v8.151_doc_line_endings.md)<!--r734699740853--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 신설 · 등재처 넷 |
-| 2026-08-27 | `v8.150` | [`검사 D3` 의 정본을 «소스» 로 옮겼다](Changelog/change_log_2026-08-27_v8.150_code_registry_source.md)<!--r207192966183--> | 04a_checks.md §4.6<!--r111260224460--> · `SDD/sub/SDD_rule_monitoring/02_overview.md` §2.4 · 두 skill §4 |
-| 2026-08-27 | `v8.149` | [예정 표의 둘째 칸은 «목적» 이다](Changelog/change_log_2026-08-27_v8.149_queue_purpose_column.md)<!--r590068824602--> | 03b_non_chain.md §3.13.1 — 「목적칸」 소절 신설 · 표기 행 수정 · `templates.md` 예정 표 |
-| 2026-08-26 | `v8.148` | [`Works/` 색인을 생성기가 쓴다 (`works_index`)](Changelog/change_log_2026-08-26_v8.148_works_index.md)<!--r463232119743--> | 03b_non_chain.md §3.8.9<!--r837563644203--> 신설 · 04_format.md §4.2.0<!--r227778700382--> · §4.2.4<!--r105895485722--> |
-| 2026-08-26 | `v8.147` | [별명과 목적지가 어긋난 링크를 잡는다 (`D29`)](Changelog/change_log_2026-08-26_v8.147_alias_target_mismatch.md)<!--r797249269225--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 · 「허용」 절 |
-| 2026-08-26 | `v8.146` | [검사 코드의 «계열 지도» 를 세운다 (`D28`)](Changelog/change_log_2026-08-26_v8.146_layer_code_map.md)<!--r210521510459--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 · 「층 전용 · 보편」 절 |
-| 2026-08-26 | `v8.145` | [`OCD` 축을 재는 장치를 세운다 (`D26`·`D27`)](Changelog/change_log_2026-08-26_v8.145_ocd_chain_checks.md)<!--r647864802167--> | 03a_chain.md §3.2<!--r567375572245--> §3.2.1 · §3.4.2<!--r399211200371--> · 04a_checks.md §4.6<!--r111260224460--> |
-| 2026-08-26 | `v8.144` | [이행표를 «조건부» 로 세우고 끊김을 잰다 (`D25`)](Changelog/change_log_2026-08-26_v8.144_impl_table_conditional.md)<!--r127793077437--> | 03a_chain.md §3.4.2<!--r399211200371--> — 소절 둘 · 04a_checks.md §4.6<!--r111260224460--> — 검사 행 |
-| 2026-08-26 | `v8.143` | [머리글 표의 «금지» 축을 잰다 (`D24`)](Changelog/change_log_2026-08-26_v8.143_forbidden_header_row.md)<!--r670653318461--> | 04a_checks.md §4.6<!--r111260224460--> — 검사 행 신설 |
-| 2026-08-26 | `v8.142` | [루트가 여럿이면 «루트마다» 돈다](Changelog/change_log_2026-08-26_v8.142_tag_per_root.md)<!--r702967452668--> | 04b_reference.md §4.3.1 — 소절 신설 |
-| 2026-08-26 | `v8.141` | [대기열 항목이 «닻» 을 갖는다 (`Q-n`)](Changelog/change_log_2026-08-26_v8.141_queue_items_carry_an_anchor.md)<!--r635778673917--> | 03b_non_chain.md §3.13.1<!--r498091526149--> · 03_documents.md §3.0.1<!--r680459066554--> |
-| 2026-08-25 | `v8.140` | [판정의 근거를 둘로 넓혔다](Changelog/change_log_2026-08-25_v8.140_verdict_has_two_sources.md)<!--r257161105345--> | 03b_non_chain.md §3.13.1 — `v8.138` 소절의 검사 문단 · `검사 D23` |
-| 2026-08-25 | `v8.139` | [차단 요소 칸은 세 값으로 시작한다](Changelog/change_log_2026-08-25_v8.139_block_cell_has_three_values.md)<!--r905865548217--> | 03b_non_chain.md §3.13.1 — 소절 신설 · `검사 W8` 확장 |
-| 2026-08-25 | `v8.138` | [판정이 나면 §2 의 줄을 지운다](Changelog/change_log_2026-08-25_v8.138_delete_the_queue_row_after_a_verdict.md)<!--r446670312265--> | 03b_non_chain.md §3.13.1 — 소절 신설 · **`검사 D23`** |
-| 2026-08-25 | `v8.137` | [자리표시는 `nnnn` 으로 적는다](Changelog/change_log_2026-08-25_v8.137_placeholder_is_nnnn.md)<!--r933592405102--> | 03a_chain.md §3.3 — 소절 신설 · 갱신형 16곳 치환 |
-| 2026-08-25 | `v8.136` | [갱신형 본문의 절 참조도 열쇠를 갖는다](Changelog/change_log_2026-08-25_v8.136_body_section_refs_get_keys.md)<!--r611147879714--> | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · `검사 D22` 신설 |
-| 2026-08-25 | `v8.135` | [별명 길이에 상한을 두지 않는다](Changelog/change_log_2026-08-25_v8.135_alias_has_no_length_cap.md)<!--r766349532824--> | 04b_reference.md §4.3.1 — 별명 규칙 표에 한 행 · 소절 신설 |
-| 2026-08-25 | `v8.134` | [`검사 E3` 의 root 밖 단서는 근거를 갖는다](Changelog/change_log_2026-08-25_v8.134_e3_note_needs_evidence.md)<!--r800462913478--> | 04a_checks.md §4.6 — `E3` 행 |
-| 2026-08-25 | `v8.133` | [작업 문서는 자기 진행 상태를 근거로 걸지 않는다](Changelog/change_log_2026-08-25_v8.133_source_excludes_progress.md)<!--r443786438669--> | 04_format.md §4.5.3 — `source:` 규격 표에 한 행 · 소절 신설 |
-| 2026-08-25 | `v8.132` | [사슬 문서의 «절 하나» 문법 셋](Changelog/change_log_2026-08-25_v8.132_chain_section_grammar.md)<!--r554788471650--> | 03a_chain.md §3.2.1 · §3.3.2 · §3.3.3 — 신설 |
-| 2026-08-25 | `v8.131` | [예정 항목은 «마지막 줄» 에 더한다](Changelog/change_log_2026-08-25_v8.131_queue_items_go_last.md)<!--r192799423877--> | 03b_non_chain.md §3.13.1 — 「세는(count) 규칙」 소절의 형제로 신설 |
-| 2026-08-24 | `v8.130` | [수치는 «세는(count) 법» 을 데리고 다닌다](Changelog/change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md)<!--r331904263766--> | 04b_reference.md §4.3.1<!--r813540782699--> — 「소급하지 않는다」 문단 |
-| 2026-08-24 | `v8.129` | [뒤집힌 결정을 규격이 뒤늦게 따라간다](Changelog/change_log_2026-08-24_v8.129_spec_follows_the_reversal.md)<!--r785008495725--> | 04b_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |
-| 2026-08-24 | `v8.128` | [생성 색인은 열쇠 규칙의 예외가 아니다](Changelog/change_log_2026-08-24_v8.128_generated_index_not_exempt.md)<!--r954434465534--> | 04b_reference.md §4.3.1<!--r813540782699--> · 04a_checks.md §4.6<!--r111260224460--> 검사 `W2` 행 |
-| 2026-08-23 | `v8.127` | [`SKILL.md` 에는 닻을 심지 않는다](Changelog/change_log_2026-08-23_v8.127_skill_md_no_anchor.md)<!--r855686421145--> | 04b_reference.md §4.3.1<!--r813540782699--> |
-| 2026-08-23 | `v8.126` | [모든 항목이 상위를 갖는 것은 아니다](Changelog/change_log_2026-08-23_v8.126_not_every_item_has_a_parent.md)<!--r880098509924--> | 04_format.md §4.2.5<!--r619387331328--> |
-| 2026-08-23 | `v8.125` | [설계가 설계를 이행할 수 있다](Changelog/change_log_2026-08-23_v8.125_design_implements_design.md)<!--r272116604885--> | 04_format.md §4.2.5<!--r619387331328--> |
-| 2026-08-23 | `v8.124` | [사슬 규칙을 «방향» 에서 «소유» 로](Changelog/change_log_2026-08-23_v8.124_chain_ownership_rule.md)<!--r174257079118--> | 04_format.md §4.9<!--r333758366061--> · 01_scope.md §1.1<!--r675127520621--> · 02_map.md · 03a_chain.md · 10_adoption.md · templates.md |
-| 2026-08-23 | `v8.123` | [「미정」을 적는 형태에 층을 준다](Changelog/change_log_2026-08-23_v8.123_undecided_form_hierarchy.md)<!--r889422904932--> | 03_documents.md §3.0.1<!--r680459066554--> · OCD.md |
-| 2026-08-23 | `v8.122` | [파일 닻이 frontmatter 로 간다](Changelog/change_log_2026-08-23_v8.122_file_anchor_in_frontmatter.md)<!--r607480002033--> | 04b_reference.md §4.3.1<!--r813540782699--> · 04_format.md §4.2<!--r703342184161--> · 04a_checks.md §4.6<!--r111260224460--> · templates.md |
-| 2026-08-23 | `v8.121` | [사슬 꼭대기는 «채택 범위» 가 정한다](Changelog/change_log_2026-08-23_v8.121_chain_top_by_adoption.md)<!--r853697050563--> | 01_scope.md §1.1 · 02_map.md · 03a_chain.md §3.3 · 04_format.md §4.2.5 · 10_adoption.md · templates.md |
-| 2026-08-22 | `v8.120` | [숨을 수 없는 자리에는 마커를 쓴다](Changelog/change_log_2026-08-22_v8.120_marker_for_places_that_cannot_hide.md)<!--r363398813126--> | 04b_reference.md §4.3.1<!--r813540782699--> — 「마커」 소절 신설 · 자리 표에 5행 |
-| 2026-08-22 | `v8.119` | [사슬 문서는 대기열을 가리키지 않는다](Changelog/change_log_2026-08-22_v8.119_chain_docs_do_not_point_at_the_queue.md)<!--r454615261099--> | 03_documents.md §3.0.1 신설 — §3.0 바로 뒤 |
-| 2026-08-22 | `v8.118` | [자리가 형태를 정한다](Changelog/change_log_2026-08-22_v8.118_position_defines_the_form.md)<!--r755231238223--> | 04b_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · 머리표 교체 |
-| 2026-08-22 | `v8.117` | [예정 항목의 숫자는 세는(count) 규칙을 데리고 다닌다](Changelog/change_log_2026-08-22_v8.117_queue_numbers_carry_their_rule.md)<!--r938103560083--> | 03b_non_chain.md §3.14<!--r358220900784--> — 「진행 중」 소절 앞에 신설 |
-| 2026-08-22 | `v8.116` | [기록 행은 평문을 두고 열쇠만 덧붙인다](Changelog/change_log_2026-08-22_v8.116_record_row_keeps_the_key.md)<!--r932646769267--> | 05_lifecycle.md §5.2.1<!--r827212297369--> — `v8.115` 소절을 대신한다 |
+| 2026-08-28 | `v8.154` | [이행표를 `Traceability.md` §4 로 옮겼다](Changelog/change_log_2026-08-28_v8.154_declaration_moved.md)<!--r690409176780--> | 031_chain.md §3.4.2<!--r399211200371--> — 자리 규격 재작성 · 진입점 다섯 · 검사 넷 |
+| 2026-08-28 | `v8.153` | [문서가 «없는 코드 심볼» 을 가리키면 알린다 (`검사 R4`)](Changelog/change_log_2026-08-28_v8.153_doc_symbol_liveness.md)<!--r509233231691--> | 041_checks.md §4.6<!--r111260224460--> — 검사 행 신설 · 코드 스팬 규격 · 등재처 넷 |
+| 2026-08-28 | `v8.152` | [사슬 집계를 담을 `type` 을 열었다 (`traceability`)](Changelog/change_log_2026-08-28_v8.152_traceability_type.md)<!--r184251530396--> | 040_format.md §4.2.0<!--r227778700382--> · §4.2.4<!--r105895485722--> · 020_map.md · templates.md |
+| 2026-08-28 | `v8.151` | [문서의 줄끝을 검사가 본다 (`검사 E5`)](Changelog/change_log_2026-08-28_v8.151_doc_line_endings.md)<!--r734699740853--> | 041_checks.md §4.6<!--r111260224460--> — 검사 행 신설 · 등재처 넷 |
+| 2026-08-27 | `v8.150` | [`검사 D3` 의 정본을 «소스» 로 옮겼다](Changelog/change_log_2026-08-27_v8.150_code_registry_source.md)<!--r207192966183--> | 041_checks.md §4.6<!--r111260224460--> · `SDD/sub/020_SDD_rule_monitoring/02_overview.md` §2.4 · 두 skill §4 |
+| 2026-08-27 | `v8.149` | [예정 표의 둘째 칸은 «목적» 이다](Changelog/change_log_2026-08-27_v8.149_queue_purpose_column.md)<!--r590068824602--> | 032_non_chain.md §3.13.1 — 「목적칸」 소절 신설 · 표기 행 수정 · `templates.md` 예정 표 |
+| 2026-08-26 | `v8.148` | [`Works/` 색인을 생성기가 쓴다 (`works_index`)](Changelog/change_log_2026-08-26_v8.148_works_index.md)<!--r463232119743--> | 032_non_chain.md §3.8.9<!--r837563644203--> 신설 · 040_format.md §4.2.0<!--r227778700382--> · §4.2.4<!--r105895485722--> |
+| 2026-08-26 | `v8.147` | [별명과 목적지가 어긋난 링크를 잡는다 (`D29`)](Changelog/change_log_2026-08-26_v8.147_alias_target_mismatch.md)<!--r797249269225--> | 041_checks.md §4.6<!--r111260224460--> — 검사 행 · 「허용」 절 |
+| 2026-08-26 | `v8.146` | [검사 코드의 «계열 지도» 를 세운다 (`D28`)](Changelog/change_log_2026-08-26_v8.146_layer_code_map.md)<!--r210521510459--> | 041_checks.md §4.6<!--r111260224460--> — 검사 행 · 「층 전용 · 보편」 절 |
+| 2026-08-26 | `v8.145` | [`OCD` 축을 재는 장치를 세운다 (`D26`·`D27`)](Changelog/change_log_2026-08-26_v8.145_ocd_chain_checks.md)<!--r647864802167--> | 031_chain.md §3.2<!--r567375572245--> §3.2.1 · §3.4.2<!--r399211200371--> · 041_checks.md §4.6<!--r111260224460--> |
+| 2026-08-26 | `v8.144` | [이행표를 «조건부» 로 세우고 끊김을 잰다 (`D25`)](Changelog/change_log_2026-08-26_v8.144_impl_table_conditional.md)<!--r127793077437--> | 031_chain.md §3.4.2<!--r399211200371--> — 소절 둘 · 041_checks.md §4.6<!--r111260224460--> — 검사 행 |
+| 2026-08-26 | `v8.143` | [머리글 표의 «금지» 축을 잰다 (`D24`)](Changelog/change_log_2026-08-26_v8.143_forbidden_header_row.md)<!--r670653318461--> | 041_checks.md §4.6<!--r111260224460--> — 검사 행 신설 |
+| 2026-08-26 | `v8.142` | [루트가 여럿이면 «루트마다» 돈다](Changelog/change_log_2026-08-26_v8.142_tag_per_root.md)<!--r702967452668--> | 042_reference.md §4.3.1 — 소절 신설 |
+| 2026-08-26 | `v8.141` | [대기열 항목이 «닻» 을 갖는다 (`Q-n`)](Changelog/change_log_2026-08-26_v8.141_queue_items_carry_an_anchor.md)<!--r635778673917--> | 032_non_chain.md §3.13.1<!--r498091526149--> · 030_documents.md §3.0.1<!--r680459066554--> |
+| 2026-08-25 | `v8.140` | [판정의 근거를 둘로 넓혔다](Changelog/change_log_2026-08-25_v8.140_verdict_has_two_sources.md)<!--r257161105345--> | 032_non_chain.md §3.13.1 — `v8.138` 소절의 검사 문단 · `검사 D23` |
+| 2026-08-25 | `v8.139` | [차단 요소 칸은 세 값으로 시작한다](Changelog/change_log_2026-08-25_v8.139_block_cell_has_three_values.md)<!--r905865548217--> | 032_non_chain.md §3.13.1 — 소절 신설 · `검사 W8` 확장 |
+| 2026-08-25 | `v8.138` | [판정이 나면 §2 의 줄을 지운다](Changelog/change_log_2026-08-25_v8.138_delete_the_queue_row_after_a_verdict.md)<!--r446670312265--> | 032_non_chain.md §3.13.1 — 소절 신설 · **`검사 D23`** |
+| 2026-08-25 | `v8.137` | [자리표시는 `nnnn` 으로 적는다](Changelog/change_log_2026-08-25_v8.137_placeholder_is_nnnn.md)<!--r933592405102--> | 031_chain.md §3.3 — 소절 신설 · 갱신형 16곳 치환 |
+| 2026-08-25 | `v8.136` | [갱신형 본문의 절 참조도 열쇠를 갖는다](Changelog/change_log_2026-08-25_v8.136_body_section_refs_get_keys.md)<!--r611147879714--> | 042_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · `검사 D22` 신설 |
+| 2026-08-25 | `v8.135` | [별명 길이에 상한을 두지 않는다](Changelog/change_log_2026-08-25_v8.135_alias_has_no_length_cap.md)<!--r766349532824--> | 042_reference.md §4.3.1 — 별명 규칙 표에 한 행 · 소절 신설 |
+| 2026-08-25 | `v8.134` | [`검사 E3` 의 root 밖 단서는 근거를 갖는다](Changelog/change_log_2026-08-25_v8.134_e3_note_needs_evidence.md)<!--r800462913478--> | 041_checks.md §4.6 — `E3` 행 |
+| 2026-08-25 | `v8.133` | [작업 문서는 자기 진행 상태를 근거로 걸지 않는다](Changelog/change_log_2026-08-25_v8.133_source_excludes_progress.md)<!--r443786438669--> | 040_format.md §4.5.3 — `source:` 규격 표에 한 행 · 소절 신설 |
+| 2026-08-25 | `v8.132` | [사슬 문서의 «절 하나» 문법 셋](Changelog/change_log_2026-08-25_v8.132_chain_section_grammar.md)<!--r554788471650--> | 031_chain.md §3.2.1 · §3.3.2 · §3.3.3 — 신설 |
+| 2026-08-25 | `v8.131` | [예정 항목은 «마지막 줄» 에 더한다](Changelog/change_log_2026-08-25_v8.131_queue_items_go_last.md)<!--r192799423877--> | 032_non_chain.md §3.13.1 — 「세는(count) 규칙」 소절의 형제로 신설 |
+| 2026-08-24 | `v8.130` | [수치는 «세는(count) 법» 을 데리고 다닌다](Changelog/change_log_2026-08-24_v8.130_numbers_carry_how_they_were_counted.md)<!--r331904263766--> | 042_reference.md §4.3.1<!--r813540782699--> — 「소급하지 않는다」 문단 |
+| 2026-08-24 | `v8.129` | [뒤집힌 결정을 규격이 뒤늦게 따라간다](Changelog/change_log_2026-08-24_v8.129_spec_follows_the_reversal.md)<!--r785008495725--> | 042_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |
+| 2026-08-24 | `v8.128` | [생성 색인은 열쇠 규칙의 예외가 아니다](Changelog/change_log_2026-08-24_v8.128_generated_index_not_exempt.md)<!--r954434465534--> | 042_reference.md §4.3.1<!--r813540782699--> · 041_checks.md §4.6<!--r111260224460--> 검사 `W2` 행 |
+| 2026-08-23 | `v8.127` | [`SKILL.md` 에는 닻을 심지 않는다](Changelog/change_log_2026-08-23_v8.127_skill_md_no_anchor.md)<!--r855686421145--> | 042_reference.md §4.3.1<!--r813540782699--> |
+| 2026-08-23 | `v8.126` | [모든 항목이 상위를 갖는 것은 아니다](Changelog/change_log_2026-08-23_v8.126_not_every_item_has_a_parent.md)<!--r880098509924--> | 040_format.md §4.2.5<!--r619387331328--> |
+| 2026-08-23 | `v8.125` | [설계가 설계를 이행할 수 있다](Changelog/change_log_2026-08-23_v8.125_design_implements_design.md)<!--r272116604885--> | 040_format.md §4.2.5<!--r619387331328--> |
+| 2026-08-23 | `v8.124` | [사슬 규칙을 «방향» 에서 «소유» 로](Changelog/change_log_2026-08-23_v8.124_chain_ownership_rule.md)<!--r174257079118--> | 040_format.md §4.9<!--r333758366061--> · 010_scope.md §1.1<!--r675127520621--> · 020_map.md · 031_chain.md · 100_adoption.md · templates.md |
+| 2026-08-23 | `v8.123` | [「미정」을 적는 형태에 층을 준다](Changelog/change_log_2026-08-23_v8.123_undecided_form_hierarchy.md)<!--r889422904932--> | 030_documents.md §3.0.1<!--r680459066554--> · OCD.md |
+| 2026-08-23 | `v8.122` | [파일 닻이 frontmatter 로 간다](Changelog/change_log_2026-08-23_v8.122_file_anchor_in_frontmatter.md)<!--r607480002033--> | 042_reference.md §4.3.1<!--r813540782699--> · 040_format.md §4.2<!--r703342184161--> · 041_checks.md §4.6<!--r111260224460--> · templates.md |
+| 2026-08-23 | `v8.121` | [사슬 꼭대기는 «채택 범위» 가 정한다](Changelog/change_log_2026-08-23_v8.121_chain_top_by_adoption.md)<!--r853697050563--> | 010_scope.md §1.1 · 020_map.md · 031_chain.md §3.3 · 040_format.md §4.2.5 · 100_adoption.md · templates.md |
+| 2026-08-22 | `v8.120` | [숨을 수 없는 자리에는 마커를 쓴다](Changelog/change_log_2026-08-22_v8.120_marker_for_places_that_cannot_hide.md)<!--r363398813126--> | 042_reference.md §4.3.1<!--r813540782699--> — 「마커」 소절 신설 · 자리 표에 5행 |
+| 2026-08-22 | `v8.119` | [사슬 문서는 대기열을 가리키지 않는다](Changelog/change_log_2026-08-22_v8.119_chain_docs_do_not_point_at_the_queue.md)<!--r454615261099--> | 030_documents.md §3.0.1 신설 — §3.0 바로 뒤 |
+| 2026-08-22 | `v8.118` | [자리가 형태를 정한다](Changelog/change_log_2026-08-22_v8.118_position_defines_the_form.md)<!--r755231238223--> | 042_reference.md §4.3.1<!--r813540782699--> — 소절 신설 · 머리표 교체 |
+| 2026-08-22 | `v8.117` | [예정 항목의 숫자는 세는(count) 규칙을 데리고 다닌다](Changelog/change_log_2026-08-22_v8.117_queue_numbers_carry_their_rule.md)<!--r938103560083--> | 032_non_chain.md §3.14<!--r358220900784--> — 「진행 중」 소절 앞에 신설 |
+| 2026-08-22 | `v8.116` | [기록 행은 평문을 두고 열쇠만 덧붙인다](Changelog/change_log_2026-08-22_v8.116_record_row_keeps_the_key.md)<!--r932646769267--> | 050_lifecycle.md §5.2.1<!--r827212297369--> — `v8.115` 소절을 대신한다 |
 | 2026-08-22 | `v8.115` | [「대상」 기록 행은 접두형을 지킨다](Changelog/change_log_2026-08-22_v8.115_record_row_keeps_the_prefix.md)<!--r596491606519--> | §5.2.1 — 「기계 지시 표시도 링크 보수다」 아래에 소절 신설 |
 | 2026-08-22 | `v8.114` | [기계 지시층을 열었다](Changelog/change_log_2026-08-22_v8.114_tag_directive_layer.md)<!--r656906825304--> | §4.3.1 — 「제외 표시」 아래에 **지시층 소절** 신설 |
 | 2026-08-22 | `v8.113` | [「유지」는 조항이 아니었다](Changelog/change_log_2026-08-22_v8.113_keep_is_not_a_clause.md)<!--r530928735984--> | §4.3.1 — 「경로는 «파생값» 이다」 소절의 표에서 **「유지」 행을 지웠다** |
 | 2026-08-22 | `v8.112` | [기계 지시 표시도 링크 보수다](Changelog/change_log_2026-08-22_v8.112_machine_directive_is_link_repair.md)<!--r532062311040--> | §5.2.1 — 「Tag 부착·갱신도 링크 보수다」 아래에 소절 신설 |
-| 2026-08-22 | `v8.111` | [가리킴 규격을 새 파일로 떼고, §4.3.1 을 §4.3.2 로 흡수했다](Changelog/change_log_2026-08-22_v8.111_reference_split_and_path_rule.md)<!--r714029648971--> | [체계 §4.3]<!--r578290112078--> 묶음 전체 — `04_format.md` → `04b_reference.md` |
+| 2026-08-22 | `v8.111` | [가리킴 규격을 새 파일로 떼고, §4.3.1 을 §4.3.2 로 흡수했다](Changelog/change_log_2026-08-22_v8.111_reference_split_and_path_rule.md)<!--r714029648971--> | [체계 §4.3]<!--r578290112078--> 묶음 전체 — `040_format.md` → `042_reference.md` |
 | 2026-08-21 | `v8.110` | [검사 표는 «약속» 만 적는다 · 검사 범위를 다섯 축으로 고쳤다](Changelog/change_log_2026-08-21_v8.110_check_promise_not_procedure.md)<!--r505400732852--> | §4.6 — 검사 아홉의 행 · 「검사 범위」 인용 블록 · 「수명주기 판정」 인용 블록 |
 | 2026-08-21 | `v8.109` | [「별명은 유일하다」를 철회했다](Changelog/change_log_2026-08-21_v8.109_alias_is_not_unique.md)<!--r297939156096--> | §4.3.2 — 표기 표 「별명」 행 · 「별명은 «유일하다»」 소절 · 사전 절 |
 | 2026-08-21 | `v8.108` | [낱말을 셋으로 가르고, 배포본 규정을 넣었다](Changelog/change_log_2026-08-21_v8.108_tag_word_and_deploy.md)<!--r631326378989--> | §4.3.2 — 낱말 구분 표 신설 · 「배포본은 닻을 갖지 않는다」 신설 |
@@ -152,7 +153,7 @@ tag: t562333878984
 | 2026-08-16 | `v8.62` | [`glossary` 도 변경이력을 갖는다](Changelog/change_log_2026-08-16_v8.62_glossary_keeps_changelog.md)<!--r666119839879--> | 체계 §4.2.4<!--r105895485722--> — `type` × 최상위 구역 표 |
 | 2026-08-16 | `v8.61` | [전수 정독이 찾은 13건을 보수했다](Changelog/change_log_2026-08-16_v8.61_full_read_repair.md)<!--r103428416525--> | 규칙 파일 **13개** 말미 · 체계 §5.2<!--r311804512308--> · §4.2.4 · §3.0 · §2 · `98_glossary` · `CHANGELOG` |
 | 2026-08-16 | `v8.60` | [`v8.58`·`v8.59` 의 파급을 보수했다](Changelog/change_log_2026-08-16_v8.60_propagation_repair.md)<!--r706032679676--> | 체계 §4.1.1<!--r561244327749--> · §4.2.0 · §4.2.1 · §4.2.2 · §4.2.3 · §4.2.4 · §5.2 · §3.14 · §4.6 예시 · §2 · §3.0 · §11 · `templates.md` |
-| 2026-08-16 | `v8.59` | [「특수 구역」을 정의하고 구역을 두 층으로 나눴다](Changelog/change_log_2026-08-16_v8.59_zone_two_layers.md)<!--r302617034343--> | 체계 §5.2<!--r311804512308--> · §4.2.4 이름 · `98_glossary.md` |
+| 2026-08-16 | `v8.59` | [「특수 구역」을 정의하고 구역을 두 층으로 나눴다](Changelog/change_log_2026-08-16_v8.59_zone_two_layers.md)<!--r302617034343--> | 체계 §5.2<!--r311804512308--> · §4.2.4 이름 · `980_glossary.md` |
 | 2026-08-16 | `v8.58` | [`type` 을 문서 종류로, `status` 를 축으로 갈랐다](Changelog/change_log_2026-08-16_v8.58_type_by_document_kind.md)<!--r423047531037--> | 체계 §4.2<!--r703342184161--> · **§4.2.0 신설** · §4.2.1 · §4.2.2 · **§4.2.3·§4.2.4 신설** · §4.1.1 · §5.2 · `templates.md` |
 | 2026-08-16 | `v8.57` | [`§1 진행 중` 의 축을 「닫히는가」로 바로잡았다](Changelog/change_log_2026-08-16_v8.57_running_section_link_target.md)<!--r674675317809--> | 체계 §3.12.1<!--r989667223799--> — `Project_Task` 「진행 중」 행의 링크 대상 |
 | 2026-08-16 | `v8.56` | [`§1 진행 중` 에는 「끝나는 작업」만 둔다](Changelog/change_log_2026-08-16_v8.56_running_section_finite_only.md)<!--r185193894211--> | 체계 §3.12.1<!--r989667223799--> — `Project_Task` 양식 표의 §1 행 |
@@ -165,8 +166,8 @@ tag: t562333878984
 | 2026-08-15 | `v8.49` | [문서 지도에 규칙 데이터와 체계 폴더를 넣었다](Changelog/change_log_2026-08-15_v8.49_map_adds_rule_data.md)<!--r579067580746--> | 체계 §2 문서 지도에 **세 줄** |
 | 2026-08-15 | `v8.48` | [항목 길이는 «본문» 으로 센다(count)](Changelog/change_log_2026-08-15_v8.48_task_item_length_metric.md)<!--r106458612620--> | 체계 §3.12.1<!--r989667223799--> (4) 계측 명시 · §3.12.2 (4) **정정** |
 | 2026-08-14 | `v8.47` | [세션 handoff 가 닫히지 않던 규칙 공백을 메웠다](Changelog/change_log_2026-08-14_v8.47_handoff_rule_gaps.md)<!--r970390662107--> | 체계 §1.4<!--r531007037728--> 세 곳 · `ADR-DS-0011` §1.1 · `templates.md` §1.4 |
-| 2026-08-14 | `v8.46` | [체계 §3 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)](Changelog/change_log_2026-08-14_v8.46_split_section_3.md)<!--r868039344559--> | 체계 §3 → `03_documents.md`(입구) · `03a_chain.md` · `03b_non_chain.md` |
-| 2026-08-14 | `v8.45` | [§4.6 을 떼어 `04_format.md` 를 cap 안으로 넣었다](Changelog/change_log_2026-08-14_v8.45_split_section_4_6.md)<!--r272752239602--> | 체계 §4.6 → `04a_checks.md` · 진입점 대응표 한 행 |
+| 2026-08-14 | `v8.46` | [체계 §3 을 셋으로 갈랐다 (입구 · 사슬 · 사슬 밖)](Changelog/change_log_2026-08-14_v8.46_split_section_3.md)<!--r868039344559--> | 체계 §3 → `030_documents.md`(입구) · `031_chain.md` · `032_non_chain.md` |
+| 2026-08-14 | `v8.45` | [§4.6 을 떼어 `040_format.md` 를 cap 안으로 넣었다](Changelog/change_log_2026-08-14_v8.45_split_section_4_6.md)<!--r272752239602--> | 체계 §4.6 → `041_checks.md` · 진입점 대응표 한 행 |
 | 2026-08-14 | `v8.44` | [닫힌 예정 번호를 가리키는 것을 검사가 본다](Changelog/change_log_2026-08-14_v8.44_check_d6_queue_reference.md)<!--r543538668408--> | 체계 §4.6 검사 표에 **`D6`** 한 행 |
 | 2026-08-14 | `v8.43` | [산출물이 둘 이상의 자리에 걸칠 때를 정했다](Changelog/change_log_2026-08-14_v8.43_cross_cutting_work.md)<!--r223959153374--> | 체계 §3.7.8 신설 |
 | 2026-08-14 | `v8.42` | [「손댈 때 함께」가 닿지 않는 자리를 규칙이 스스로 말하게 했다](Changelog/change_log_2026-08-14_v8.42_fix_when_touched_blind_spot.md)<!--r572651912756--> | 체계 §0.1<!--r157026667174--> — 「일괄 치환하지 않는다」 문단에 사각지대 한 덩어리 |

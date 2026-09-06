@@ -13,7 +13,7 @@ tag: t291926886576
 | **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r734612373657--> |
 | **차단 요소** | 없음 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > ✅ **끝남** · ⬜ **아직**
 
 ## Phase A — `traceability` type 등록 ✅ (2026-08-28)

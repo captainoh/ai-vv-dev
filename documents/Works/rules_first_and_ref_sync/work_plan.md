@@ -7,7 +7,7 @@ source:
   - profiles/workspace/CLAUDE.template.md
   - directives/common.md
   - scripts/gen_tags.py
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
 ---
 
 # 규칙을 먼저 본다 + 프로필 층 절 참조 동기화 — 계획

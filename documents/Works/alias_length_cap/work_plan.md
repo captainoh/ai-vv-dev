@@ -6,7 +6,7 @@ tag: t960048721898
 source:
   - scripts/gen_tags.py
   - scripts/check_docs.py
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
 ---
 
 # 별명 길이 상한을 걷는다 — 침묵으로 벌하지 않는다

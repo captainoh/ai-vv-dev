@@ -4,7 +4,7 @@ updated: 2026-08-30
 status: draft
 tag: t318201048385
 source:
-  - documents/SDD/sub/SDD_skills.md
+  - documents/SDD/sub/030_SDD_skills.md
   - skills/pandoc-slide-optimizer/SKILL.md
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/sub/SDD_skills.md`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §2 |
+| **상위** | [`../../../SDD/sub/030_SDD_skills.md`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §2 |
 | **진척** | [feature_task.md](feature_task.md)<!--r639630780439--> |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
 | **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
@@ -50,7 +50,7 @@ skills/pandoc-slide-optimizer/
 
 ### 2.1 이 저장소에서 **전용 엔진**을 가진 둘 중 하나다
 
-[`../../../SDD/sub/SDD_skills.md`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
+[`../../../SDD/sub/030_SDD_skills.md`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
 문서 체계와 무관한 독립 도구라 저장소 `scripts/` 로 올릴 이유가 없다.
 
 | 무엇 | 이 스킬 |
@@ -80,11 +80,11 @@ skills/pandoc-slide-optimizer/
 
 - **2026-08-29** — **「언제 부르나」와 용어표를 넣었다**([Phase 2](feature_task/phase_02.md)<!--r713997099606-->).
   **2026-08-28 의 「대상이 아니다」를 뒤집은 것이 아니다** — 저쪽은 «소급» 판정이었고
-  이번에는 [`skill_when_to_call`](../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> 이 **그 파일을 열었다**([체계 §5.4](../../../documentation_system/05_lifecycle.md)<!--r612884306329--> 「손댈 때 함께」).
+  이번에는 [`skill_when_to_call`](../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> 이 **그 파일을 열었다**([체계 §5.4](../../../documentation_system/050_lifecycle.md)<!--r612884306329--> 「손댈 때 함께」).
   영어 문서라 `## When to Use`·`## Glossary` 다 — 계측기가 그것을 못 읽어 함께 고쳤다.
 
 - **2026-08-28** — **본문 규격 소급의 «대상이 아니다»** 로 판정됐다(`Q-80` · 343차).
-  설계 [`SDD_skills`](../../../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.1 이
+  설계 [`SDD_skills`](../../../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.1 이
   SSOT 배너의 적용 대상을 **「정본이 밖에 있는 스킬」** 로 못 박았는데,
   `pandoc-slide-optimizer` 는 **자기 완결**이라 가리킬 곳이 없다 — 달면 거짓이 된다.
   용어 요약표도 안 채웠다 — **영어 단독**이라 다른 스킬이 본뜰 자리가 아니다.

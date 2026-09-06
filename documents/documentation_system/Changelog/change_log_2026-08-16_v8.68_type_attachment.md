@@ -73,7 +73,7 @@ tag: t695631552477
 
 `glossary_candidates.md` 가 `glossary` 로 잡혔다 — 이름을 `startswith` 로 봤기 때문이다.
 **그것은 용어 «후보 목록» 이지 용어집이 아니다.** `reference` 로 되돌리고
-`검사 L1` 의 면제도 **정확한 이름 둘**(`glossary.md`·`98_glossary.md`)로 좁혔다.
+`검사 L1` 의 면제도 **정확한 이름 둘**(`glossary.md`·`980_glossary.md`)로 좁혔다.
 
 ## 6. 폴더 허용이 늘었다
 

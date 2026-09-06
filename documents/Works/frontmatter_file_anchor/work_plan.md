@@ -4,8 +4,8 @@ updated: 2026-08-23
 status: closed
 tag: t882890750968
 source:
-  - documents/documentation_system/04b_reference.md
-  - documents/SDD/sub/SDD_tag_tool.md
+  - documents/documentation_system/042_reference.md
+  - documents/SDD/sub/050_SDD_tag_tool.md
   - documents/SyRS/SyRS.md
   - scripts/gen_tags.py
   - scripts/check_docs.py

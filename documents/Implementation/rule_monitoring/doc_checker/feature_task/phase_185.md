@@ -9,12 +9,12 @@ tag: t547809194316
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD` §2.3](../../../../SDD/sub/SDD_rule_monitoring/02_overview.md)<!--r132571989905--> · `scripts/check_docs.py` |
+| **변경 대상** | [`SDD` §2.3](../../../../SDD/sub/020_SDD_rule_monitoring/02_overview.md)<!--r132571989905--> · `scripts/check_docs.py` |
 | **대기열** | 예정 `Q-182` — 이 Phase 로 닫는다 |
 | **경위** | [Phase 184](phase_184.md)<!--r132092577132--> 가 만든 구조 위에 언어를 얹는다 |
 | **성격** | 누적 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **끝남** 은 🟢
 
 ---

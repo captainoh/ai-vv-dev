@@ -4,8 +4,8 @@ updated: 2026-08-05
 status: closed
 tag: t134418051349
 source:
-  - documents/documentation_system/03_documents.md
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/030_documents.md
+  - documents/documentation_system/040_format.md
 ---
 
 # [체계 §3]<!--r854400251458-->·§4 의 결정 근거를 `Decisions/` 로 뽑는다 — 계획

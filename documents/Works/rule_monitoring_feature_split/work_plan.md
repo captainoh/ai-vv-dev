@@ -5,7 +5,7 @@ status: closed
 tag: t979725360626
 source:
   - documents/Works/rule_monitoring_introduction/work_task.md
-  - documents/documentation_system/03_documents.md
+  - documents/documentation_system/030_documents.md
 ---
 
 # 감시 층을 `<Unit>/<Feature>/` 두 단으로 가른다 — 계획

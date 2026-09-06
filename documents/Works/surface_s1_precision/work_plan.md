@@ -50,7 +50,7 @@ tag: t125630853975
 | 걸림돌 | 무엇 |
 |---|---|
 | 회차 단위 | 같은 자리를 여러 번 물은 것이 섞였다 — **「자리」로 접어야** 비교된다 |
-| 🔴 저장소가 안 갈린다 | 두 저장소가 **같은 경로**로 `documents/SDD/SDD_Top.md` 를 갖는다 |
+| 🔴 저장소가 안 갈린다 | 두 저장소가 **같은 경로**로 `documents/SDD/000_SDD_ai_agent_skills.md` 를 갖는다 |
 
 둘째가 [Q-173](../../Project_Task/completed_361_390/entry_2026-09-01_log_names_repo.md)<!--r427742486489--> 이 예고한 오염이고, **이제 실물이 생겼다** —
 `sub/SDD_Core.md` 는 `md_to_video` 전용인데 로그에 섞여 있다.

@@ -9,7 +9,7 @@ tag: t153887348882
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 04b_reference.md §4.3.1<!--r813540782699--> 「밖 참조도 «자리가 형태를 정한다»」 — 「2층까지」 문단 교체 |
+| **대상** | 042_reference.md §4.3.1<!--r813540782699--> 「밖 참조도 «자리가 형태를 정한다»」 — 「2층까지」 문단 교체 |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **근거** | [ADR-DS-0027](../Decisions/ADR-DS-0027_update_source_at_hand.md)<!--r810818916526--> |
 | **경위** | [`scenario_flow_and_sibling_alias`](../../Works/scenario_flow_and_sibling_alias/work_plan.md)<!--r207000702618--> |

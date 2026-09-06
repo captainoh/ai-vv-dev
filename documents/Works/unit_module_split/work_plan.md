@@ -4,7 +4,7 @@ updated: 2026-08-17
 status: closed
 tag: t180447203959
 source:
-  - documents/documentation_system/01_scope.md
+  - documents/documentation_system/010_scope.md
 ---
 
 # `Unit` 과 `module` 을 축으로 가른다 — 계획
@@ -13,7 +13,7 @@ source:
 |------|------|
 | 무엇 | 저장소 축은 **`module`**, 제품 구조 축은 **`Unit`** 으로 못 박는다 |
 | 왜 | 한 낱말이 두 뜻이라 같은 나무를 `<unit>/` 과 `<module>/` 로 **두 번 그리고 있다** |
-| **변경 대상** | [체계 §1](../../documentation_system/01_scope.md) 외 7파일 · skill 3종  <!--tag:no_check,fixed--> |
+| **변경 대상** | [체계 §1](../../documentation_system/010_scope.md) 외 7파일 · skill 3종  <!--tag:no_check,fixed--> |
 | 되는 항목 | `Project_Task.md` §1 진행 중 |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

@@ -12,7 +12,7 @@ tag: t748367722694
 | 무엇을 했나 | `keep_answer`·`keep_failure` 를 **덧붙여 쓰기**로 바꾸고 회전을 상한 초과 시에만 돌게 했다 |
 | 결과 | 시험 5건 신설 · `pytest tests` **1055 passed · 1 xfailed** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

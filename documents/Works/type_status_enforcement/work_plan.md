@@ -5,7 +5,7 @@ status: closed
 tag: t261064129284
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
 ---
 
 # `type`·`status` 규격을 코드가 받게 한다 — 계획

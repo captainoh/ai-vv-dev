@@ -4,8 +4,8 @@ updated: 2026-08-06
 status: closed
 tag: t575743170288
 source:
-  - documents/documentation_system/03_documents.md
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/030_documents.md
+  - documents/documentation_system/040_format.md
   - documents/documentation_system/templates.md
 ---
 

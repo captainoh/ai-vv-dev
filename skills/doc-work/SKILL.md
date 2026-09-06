@@ -147,7 +147,7 @@ description: "작업을 시작할 때와 끝냈을 때 문서 절차를 빠짐�
 > **`source:` 에 «자기 진행 상태» 를 걸지 않는다** — `Project_Task.md`·`work_task.md`·
 > `module_task.md` 다. 걸면 단을 올릴 때마다 자기가 `STALE` 로 뜬다.
 > 어느 대기열 항목에서 왔나는 **머리글 「대기열」 행**이 갖는다.
-> 규격은 [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.5.3 이다.
+> 규격은 [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.5.3 이다.
 
 **작성예시는 짝 문서에 있다** — `documents/documentation_system/templates.md` **§3.7 Works**(계획서·진척·`walkthrough` 세 예시)를 그대로 쓴다.
 [체계 §3.8.4]<!--r790833472978-->~3.7.6 은 이제 그 링크만 갖는다(v7.12 분리).
@@ -269,7 +269,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
 **`--external` 은 아래 생성기 차례에 «없다»** 🔴 — 캐시를 통째로 다시 만드는 것이라
 매번 돌 일이 아니다. **`검사 D37` 이 울 때만** 돈다.
 
-**정확한 인자와 차례는 [`SDD_tag_tool`](../../documents/SDD/sub/SDD_tag_tool.md)<!--r400381723350--> 이 갖는다**
+**정확한 인자와 차례는 [`SDD_tag_tool`](../../documents/SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> 이 갖는다**
 (2026-09-05 신설 · [경위](../../documents/Works/recall_gaps/walkthrough.md)<!--r215832105293-->).
 
 **생성기 차례**

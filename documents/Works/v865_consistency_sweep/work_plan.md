@@ -4,9 +4,9 @@ updated: 2026-08-16
 status: closed
 tag: t584807798586
 source:
-  - documents/documentation_system/03b_non_chain.md
-  - documents/documentation_system/05_lifecycle.md
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/050_lifecycle.md
+  - documents/documentation_system/040_format.md
 ---
 
 # `v8.63`·`v8.64` 의 파급을 보수한다 — 계획

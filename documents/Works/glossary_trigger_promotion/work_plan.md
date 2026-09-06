@@ -14,7 +14,7 @@ tag: t644792372003
 | **설계** | `SDD` §4.1 — 규칙을 «더하는» 것이라 설계를 고치지 않는다 |
 | **진척** | [work_task.md](work_task.md)<!--r812557222355--> · 결과는 [walkthrough](walkthrough.md)<!--r419113190217--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
 
 ---
@@ -77,7 +77,7 @@ tag: t644792372003
 | 대상 | 영향 | 조치 |
 |------|------|------|
 | `documents/change_contract.yaml` | 규칙 1건 추가(예정) | 발화율·정밀도를 먼저 잰다 |
-| `documents/documentation_system/98_glossary.md` | 용어 5행 추가 | 절 단위로 자란다 — 변경이력을 갖는다 |
+| `documents/documentation_system/980_glossary.md` | 용어 5행 추가 | 절 단위로 자란다 — 변경이력을 갖는다 |
 | `documents/Project_Task.md` | `Q-48` 을 §3 으로 옮긴다 | 🔴 **닻 `t984433739780` 을 승계**한 뒤에 지운다 |
 | `session_handoff/2026-08-26_…recovery.md` | `status: closed` 로 | 그 문서가 스스로 이 조건을 적었다 |
 

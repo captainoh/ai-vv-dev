@@ -18,11 +18,11 @@ rules:
   - id: sdd-split-file-to-entry
     title: 감시 층 SDD 의 절 파일을 신설·개편했다
     when:
-      files: ["documents/SDD/rule_monitoring/*.md", "documents/SDD/rule_monitoring/*.md"]
+      files: ["documents/SDD/sub/020_SDD_rule_monitoring/*.md", "documents/SDD/sub/020_SDD_rule_monitoring/*.md"]
       # 절 파일의 머리글 첫 행이 「진입점」이다. 본문만 고친 변경은 뺀다.
       content: ["| **진입점** |"]
     then:
-      - path: documents/SDD/rule_monitoring_design.md
+      - path: documents/SDD/sub/020_SDD_rule_monitoring.md
         what: |
           §0 이행표에 그 요구의 행이 있는가 · 절→파일 대응표에 그 파일 행이 있는가.
           🔴 §0 은 «전수» 를 표방한다 — 행이 빠지면 «대응이 없다» 가 아니라
@@ -49,8 +49,8 @@ rules:
     title: 문서 체계의 «배치 판정 축» 을 고쳤다
     when:
       files:
-        - documents/documentation_system/01_scope.md
-        - documents/documentation_system/03_documents.md
+        - documents/documentation_system/010_scope.md
+        - documents/documentation_system/030_documents.md
       # 축을 건드린 변경에만 반응한다 — 색 원 규칙·서식만 손본 것은 뺀다
       content: ["도구형", "제품형", "판별", "산출물"]
     then:
@@ -115,16 +115,16 @@ rules:
       files: ["documents/documentation_system/[0-9][0-9]*_*.md"]
       # 🔴 정본 자신을 뺀다 — then 이 when 안에 있으면 엔진이 «완료» 로 접어 규칙이 죽는다
       #    (SDD §4.1 「자기 참조 규칙은 만들 수 없다」).
-      exclude: ["documents/documentation_system/98_glossary.md"]
+      exclude: ["documents/documentation_system/980_glossary.md"]
       # 낱말을 «쓴» 흔적이 바뀐 줄에 있어야 한다. 서식만 손본 변경을 뺀다.
       # 🔴 상한은 «넉넉히» 잡는다 (2026-08-29 · 346차). 종전 {1,12} 는 낱말만 보고
       #    구절을 흘렸다 — 「판단할 것을 줄이는 쪽이 지켜진다」(17자) 가 그것이다.
       # 🔴 개행을 뺀다 — 안 빼면 여러 줄에 걸쳐 짝을 지어 엉뚱한 곳이 걸린다.
       content_re: ['[「«][^」»\n]{1,40}[」»]']
     then:
-      - path: documents/documentation_system/98_glossary.md
+      - path: documents/documentation_system/980_glossary.md
         what: |
-          이번에 «새로 쓴» 낱말이 정본에 있는가 — `grep -c '<낱말>' 98_glossary.md` 로 확인한다.
+          이번에 «새로 쓴» 낱말이 정본에 있는가 — `grep -c '<낱말>' 980_glossary.md` 로 확인한다.
           🔴 전수 대조를 하지 않는다. **이번 변경에서 새로 쓴 것만** 본다 —
              전수는 분모를 못 세어 이미 기각됐다(669 오탐).
     note: |
@@ -134,7 +134,7 @@ rules:
       착수할 때 여는 것은 «닫으려는 항목» 하나뿐이다.
 
       🔴 **구조적 원인은 «위임» 이다** — 규칙 파일들은 자기 용어 요약표를 갖지 않고
-      *"정본은 98_glossary.md 다"* 로 넘긴다. 넘긴 쪽에 **받아 적는 절차가 없어**
+      *"정본은 980_glossary.md 다"* 로 넘긴다. 넘긴 쪽에 **받아 적는 절차가 없어**
       새 낱말이 내려앉을 자리가 아예 없다. 위임은 책임을 옮기지만 행동을 옮기지 않는다.
 
       **실측(2026-08-29 · 최근 80커밋 · «한 커밋» 단위)**
@@ -177,7 +177,7 @@ rules:
       # 값 첫 글자를 한글로 좁히면 14/14 로 정확히 그 표만 남는다.
       content_re: ['^\s+"[a-z_]+":\s+\("[가-힣]']
     then:
-      - path: documents/documentation_system/04_format.md
+      - path: documents/documentation_system/040_format.md
         what: |
           §4.1.1 계열 표에 그 계열의 행이 있는가 · 필수 행 이름이 코드와 같은가.
           🔴 표는 «사람이 읽는 이름» 으로도 계열을 적는다(「진입점 · 색인 · 지도」) —
@@ -196,9 +196,9 @@ rules:
   - id: header-rows-spec-to-code
     title: 계열 표(체계 §4.1.1)에 type 을 밝힌 행을 고쳤다
     when:
-      files: ["documents/documentation_system/04_format.md"]
+      files: ["documents/documentation_system/040_format.md"]
       # 계열 표의 «type 을 밝힌» 행만 — 셋째 칸이 「이 절」이거나 체계 링크다.
-      # 실측(2026-08-30): 04_format.md 안에서 이 형태는 그 표의 3행뿐이다(오탐 0).
+      # 실측(2026-08-30): 040_format.md 안에서 이 형태는 그 표의 3행뿐이다(오탐 0).
       content_re: ['^\| \*\*`[a-z_]+`\*\* \|[^|]*\| (이 절|\[체계)']
     then:
       - path: scripts/check_docs.py

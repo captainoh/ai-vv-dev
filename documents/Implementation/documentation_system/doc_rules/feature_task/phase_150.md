@@ -11,7 +11,7 @@ tag: t162543199604
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`sdd_unit_placement`](../../../../Works/sdd_unit_placement/work_plan.md)<!--r336863453420--> |
-| **변경 대상** | 03a_chain.md §3.4 · 01_scope.md §1.1 · 02_map.md §2 · 04_format.md §4.2 · 05_lifecycle.md · 98_glossary.md |
+| **변경 대상** | 031_chain.md §3.4 · 010_scope.md §1.1 · 020_map.md §2 · 040_format.md §4.2 · 050_lifecycle.md · 980_glossary.md |
 | **판정** | [ADR-DS-0022](../../../../documentation_system/Decisions/ADR-DS-0022_sdd_sub_by_unit.md)<!--r113328883545--> |
 
 > **이 문서가 쓰는 기호**: 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
@@ -32,7 +32,7 @@ tag: t162543199604
 
 ## 함께 고친 곳
 
-`02_map.md` 가 🔴 를 네 번 쓰면서 **기호 정의가 없었다**([체계 §0.2]). 한 줄 넣었다 —
+`020_map.md` 가 🔴 를 네 번 쓰면서 **기호 정의가 없었다**([체계 §0.2]). 한 줄 넣었다 —
 `sub/` 줄의 🔴 가 「필수」로 읽히던 것이 이번 물음의 출발점이었다.
 
 ## 용어 요약표

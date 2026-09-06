@@ -14,7 +14,7 @@ tag: t223464525668
 | **계획** | [계획서](work_plan.md)<!--r664177523638--> |
 | **Feature Phase** | [Phase 19](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_19_candidate_ruler.md)<!--r461806466879--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남긴 것** 은 🟡
 
 ---
@@ -69,7 +69,7 @@ tag: t223464525668
 | 3 | 날짜까지 뺀 줄만 | 🟢 붉어졌다 |
 
 **`TIME` 자신이 날짜를 문다** — 「다른 재료」를 셀 때 그것을 빠뜨렸다.
-설계 [`07_tests` §9.7](../../SDD/sub/SDD_rule_monitoring/07_tests.md)<!--r590367564796--> 이 340차에 세운 규칙이
+설계 [`07_tests` §9.7](../../SDD/sub/020_SDD_rule_monitoring/07_tests.md)<!--r590367564796--> 이 340차에 세운 규칙이
 **이번에도 그대로 들어맞았다** — 단언의 범위가 넓으면 저절로 통과한다.
 
 ### 1.5 `Project_Task` §1 에 등록하지 않고 진행했다
@@ -100,7 +100,7 @@ tag: t223464525668
 ### 2.3 census 는 «후보군» 을 주지 «판정» 을 주지 않는다
 
 전수로 세면 분모가 정확해지지만, 그 줄이 **정말 위반인지**는 읽어야 안다.
-설계 [`07_tests` §9.6](../../SDD/sub/SDD_rule_monitoring/07_tests.md)<!--r590367564796--> 이
+설계 [`07_tests` §9.6](../../SDD/sub/020_SDD_rule_monitoring/07_tests.md)<!--r590367564796--> 이
 *「허용·금지를 정하는 쪽에서는 전수를 먼저 센다」* 고 한 것의 뒷면이다 —
 **세는 것으로 끝나지 않는다.**
 

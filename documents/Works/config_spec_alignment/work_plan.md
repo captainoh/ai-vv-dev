@@ -4,7 +4,7 @@ updated: 2026-09-02
 status: closed
 tag: t721613735486
 source:
-  - documents/SDD/sub/SDD_rule_monitoring/05_thresholds.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/05_thresholds.md
 ---
 
 # 설정 규정과 판별 기능을 맞춘다 — 계획 (조율형)
@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r484605314090--> · 결과는 [walkthrough](walkthrough.md)<!--r176318718429--> |
 | **대기열** | 없다 — 이 세션의 조사에서 나왔다(2026-09-02) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---

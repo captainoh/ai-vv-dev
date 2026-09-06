@@ -13,7 +13,7 @@ tag: t146253396407
 | **조율** | [`chain_declaration_mismatch`](../../../../Works/chain_declaration_mismatch/work_plan.md)<!--r181994288817--> |
 | **변경 대상** | `check_declaration_mismatch()` 신설 · `SDD` 08_chain.md §10.7<!--r733520554416--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

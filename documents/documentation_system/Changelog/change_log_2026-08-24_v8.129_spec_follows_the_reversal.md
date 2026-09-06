@@ -9,7 +9,7 @@ tag: t785008495725
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 04b_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |
+| **대상** | 042_reference.md §4.3.1<!--r813540782699--> — 추적 ID 소절 세 자리 |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 | **경위** | [`declaration_still_true`](../../Works/declaration_still_true/work_plan.md)<!--r114497340530--> |
@@ -58,7 +58,7 @@ tag: t785008495725
 | `gen-tags-to-design` | 값 |
 |---|---|
 | `when:` | `scripts/gen_tags.py` |
-| `then:` | `documents/SDD/sub/SDD_tag_tool.md` **하나뿐** |
+| `then:` | `documents/SDD/sub/050_SDD_tag_tool.md` **하나뿐** |
 
 설계는 가리키고 **규격서는 안 가리킨다.**
 그 규칙의 `note:` 가 2026-08-09 에 스스로 적어 둔

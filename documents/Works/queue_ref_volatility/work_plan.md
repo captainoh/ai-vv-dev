@@ -50,8 +50,8 @@ tag: t447219781817
 
 | 대상 | 영향 | 조치 |
 |------|------|------|
-| `documents/documentation_system/04_format.md` | 지시형 3건 | 완료 이력 링크로 바꾼다 |
-| `documents/documentation_system/04a_checks.md` | 지시형 1건 | 같다 |
+| `documents/documentation_system/040_format.md` | 지시형 3건 | 완료 이력 링크로 바꾼다 |
+| `documents/documentation_system/041_checks.md` | 지시형 1건 | 같다 |
 | `scripts/check_docs.py` | 없을 수 있다 | 단계 D 의 판정 결과에 달렸다 |
 
 ## 5. 검증 계획

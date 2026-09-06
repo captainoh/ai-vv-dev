@@ -12,7 +12,7 @@ tag: t580905649793
 | **변경 대상** | `check_docs.live_design_ids()` 신설 · `gen_traceability.py` |
 | **경위** | 조율형 [`traceability_judgement`](../../../../Works/traceability_judgement/work_plan.md)<!--r491394962067--> — **Phase A** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

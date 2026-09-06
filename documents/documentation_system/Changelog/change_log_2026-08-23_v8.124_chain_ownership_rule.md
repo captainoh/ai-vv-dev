@@ -9,7 +9,7 @@ tag: t174257079118
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 04_format.md §4.9<!--r333758366061--> · 01_scope.md §1.1<!--r675127520621--> · 02_map.md · 03a_chain.md · 10_adoption.md · templates.md |
+| **대상** | 040_format.md §4.9<!--r333758366061--> · 010_scope.md §1.1<!--r675127520621--> · 020_map.md · 031_chain.md · 100_adoption.md · templates.md |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 | **경위** | [`chain_ownership_rule`](../../Works/chain_ownership_rule/work_plan.md)<!--r328669258554--> |

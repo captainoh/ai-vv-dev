@@ -13,7 +13,7 @@ tag: t324073135890
 | **변경 대상** | `scripts/check_surface.py` — `run_one` · `scripts/gen_surface_prompt.py` — `FORMAT` · `SDD` §3.11 |
 | **경위** | 사용자 지적(2026-08-28) — *"요구 표의 요구 칸을 외부 검토자가 검토할 수 있어야 한다"* |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 볼드 — **가장 자주 틀리는 곳** · 🟢 **통과**
 
 ---
@@ -31,8 +31,8 @@ if coord:                                # 여기서 갈린다
 
 | 문서 | `section_coord` | 「바뀐 자리」 |
 |---|---|---|
-| `SDD/sub/SDD_rule_monitoring/09_eol.md` | 「`SDD` §11 — …」 | 간다 |
-| `SDD/sub/SDD_rule_monitoring.md` | 「진입점이다 — …」 | 간다 |
+| `SDD/sub/020_SDD_rule_monitoring/09_eol.md` | 「`SDD` §11 — …」 | 간다 |
+| `SDD/sub/020_SDD_rule_monitoring.md` | 「진입점이다 — …」 | 간다 |
 | **`SyRS/SyRS.md`** | **`None`** | **안 간다** |
 
 **둘이 한 덩어리로 묶일 이유가 없다** — 좌표는 «어느 절인가» 이고 줄 목록은 «어디가 바뀌었나» 다.

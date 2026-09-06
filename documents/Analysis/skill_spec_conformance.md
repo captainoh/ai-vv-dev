@@ -4,7 +4,7 @@ updated: 2026-08-29
 status: reviewed
 tag: t266233974930
 source:
-  - documents/SDD/sub/SDD_skills.md
+  - documents/SDD/sub/030_SDD_skills.md
   - skills/
 ---
 
@@ -13,11 +13,11 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"skill 15개 중 무엇이 규격에서 벗어나 있고, 그중 무엇이 «열린» 것인가"* |
-| **답하지 않는 것** | 규격 자체 — 정본은 [SDD_skills](../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.1 |
+| **답하지 않는 것** | 규격 자체 — 정본은 [SDD_skills](../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.1 |
 | **성격** | **박제** — 2026-08-29 의 사실이다. 이후 갱신하지 않는다([WP-21]<!--r476959438020-->) |
 | **계기** | `doc-seed` 를 세우기 전에 *"본보기가 규격에 맞나"* 를 먼저 물었다(사용자 지시) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢
 
 **계측기를 새로 만들지 않았다** — `documents/Works/skill_spec_retrofit/count_skill_spec.py` 와
@@ -27,7 +27,7 @@ source:
 
 ## 1. 규격은 넷을 요구한다
 
-[SDD_skills](../SDD/sub/SDD_skills.md)<!--r455557823047--> §1.1 이 정본이다.
+[SDD_skills](../SDD/sub/030_SDD_skills.md)<!--r455557823047--> §1.1 이 정본이다.
 
 | 요구 | 조건 |
 |---|---|

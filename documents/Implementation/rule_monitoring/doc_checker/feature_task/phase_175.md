@@ -12,7 +12,7 @@ tag: t146839130270
 | **변경 대상** | `check_docs`: `_declaration` · `decl_mapping` · `mapping_of` · `upper_of` · 검사 넷 |
 | **경위** | 조율형 [`traceability_declaration`](../../../../Works/traceability_declaration/work_plan.md)<!--r988707464915--> — **Phase B·E** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

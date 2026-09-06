@@ -4,8 +4,8 @@ updated: 2026-09-02
 status: closed
 tag: t433081274933
 source:
-  - documents/SDD/sub/SDD_documentation_system.md
-  - documents/documentation_system/05_lifecycle.md
+  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/documentation_system/050_lifecycle.md
 ---
 
 # 시점 낱말을 어디까지 고치나 — 계획
@@ -14,11 +14,11 @@ source:
 |------|------|
 | **무엇** | 표면 `C2` 가 짚은 두 절을 **살아 있는 절**과 **철회 절**로 가른다 |
 | **왜** | 앞은 낡아 거짓이 되고, 뒤는 고치면 **이력이 거짓이 된다** — 반대 방향이다 |
-| 상위 링크가 없는 이유 | 요구를 이행하는 것도 규격을 고치는 것도 아니다 — 있는 규칙을 **그 자리에 적용**한다([체계 §4.9](../../documentation_system/04_format.md)<!--r333758366061-->) |
+| 상위 링크가 없는 이유 | 요구를 이행하는 것도 규격을 고치는 것도 아니다 — 있는 규칙을 **그 자리에 적용**한다([체계 §4.9](../../documentation_system/040_format.md)<!--r333758366061-->) |
 | **진척** | [work_task.md](work_task.md)<!--r484847947437--> · 결과는 [walkthrough](walkthrough.md)<!--r302558217588--> |
 | **대기열** | `Project_Task` §2 의 `Q-190` — 이 작업으로 **닫는다** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -66,7 +66,7 @@ source:
 
 | 무엇 | 왜 |
 |---|---|
-| §3.2 본문의 낱말·수치 | 박제의 사실 서술 — [체계 §5.4](../../documentation_system/05_lifecycle.md)<!--r612884306329--> |
+| §3.2 본문의 낱말·수치 | 박제의 사실 서술 — [체계 §5.4](../../documentation_system/050_lifecycle.md)<!--r612884306329--> |
 | 배너의 「이제」 | 두 줄 위에 `2026-08-20` 이 있어 **닻이 서 있다** |
 | §3.2 에 노후 표시 | **틀린 내용이 아니다** — 장치를 오용하는 것이 된다 |
 | `S1` 지적 (§3.2·§3.3) | [Q-180](../../Project_Task/completed_391_420/entry_2026-09-02_s1_candidate_verdict.md)<!--r116230995584--> 이 *「지금 고치지 않는다」* 로 이미 정했다 |

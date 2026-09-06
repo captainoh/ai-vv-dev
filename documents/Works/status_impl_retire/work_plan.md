@@ -9,11 +9,11 @@ tag: t997371939812
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계 §4.2](../../documentation_system/04_format.md)<!--r703342184161--> · `templates.md` · `98_glossary.md` · `check_docs.VALID_KEY` |
+| **변경 대상** | [체계 §4.2](../../documentation_system/040_format.md)<!--r703342184161--> · `templates.md` · `98_glossary.md` · `check_docs.VALID_KEY` |
 | **대기열** | `Q-153` |
 | **진척** | [work_task.md](work_task.md)<!--r748453924100--> · 결과는 [walkthrough](walkthrough.md)<!--r970917516123--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---

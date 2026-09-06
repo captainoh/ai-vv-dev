@@ -13,7 +13,7 @@ tag: t690764124385
 | **경위** | [`surface_s1_precision`](../Works/surface_s1_precision/work_plan.md)<!--r125630853975--> · 실측은 [census](../Analysis/surface_s1_precision_census.md)<!--r291205657676--> |
 | **판정** | **물음을 바꾼다.** 낱말이 아니라 기준을 묻는다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳**
 
 ---

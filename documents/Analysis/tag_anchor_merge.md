@@ -9,7 +9,7 @@ source:
   - install/bootstrap_profile.ps1
 relates:
   - documents/documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md
-  - documents/documentation_system/05_lifecycle.md
+  - documents/documentation_system/050_lifecycle.md
 ---
 
 # 합류에서 Tag 닻이 갈릴 때 — 다중 닻과 접기
@@ -113,7 +113,7 @@ relates:
 | 왜 접었나 |
 |---|
 | `repo_id` 를 새로 심어야 한다 — module 루트에 `.doccheck.json` 이 없다 |
-| 같은 상대경로가 세 저장소에 산다(`documents/SDD/SDD_Top.md`) |
+| 같은 상대경로가 세 저장소에 산다(`documents/SDD/000_SDD_ai_agent_skills.md`) |
 | **다중 닻이 같은 문제를 규정 한 줄로 푼다** — 코드가 안 든다 |
 
 **완전히 죽은 갈래는 아니다.** 다중 닻이 못 받는 자리가 생기면 다시 볼 값이 있다.

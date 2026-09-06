@@ -14,7 +14,7 @@ tag: t111244405115
 | **진척** | [work_task.md](work_task.md)<!--r515566349990--> · 결과는 [walkthrough](walkthrough.md)<!--r435711442356--> |
 | **대기열** | `Project_Task` §2 의 [Q-201](../../Project_Task/completed_421_450/entry_2026-09-03_tag_skip_retraction.md)<!--r809939585985--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남·통과** · ⬜ **아직**
 
 ---
@@ -28,7 +28,7 @@ DIRECTIVE_ALIAS 가 그것을 받아 준다. 고장이 아니라 **갈래가 열
 
 **그 자리를 보는 검사가 없다.** 배포 조각 축(`check_all` 14단계)도 이 자리에서 침묵한다.
 그래서 «언제 갈렸나» 를 기계가 못 알린다 — 실제로 정본
-[04b_reference.md](../../documentation_system/04_format.md)<!--r667921356548--> 는
+[042_reference.md](../../documentation_system/040_format.md)<!--r667921356548--> 는
 같은 표 행을 이미 새 이름으로 쓰는데 배포 조각 둘만 옛 이름에 남았다.
 
 **세는 규칙** — `<!--tag:skip-->` 을 품은 줄 중 그 마커가 **백틱 «밖»** 에 있는 것.
@@ -37,12 +37,12 @@ DIRECTIVE_ALIAS 가 그것을 받아 준다. 고장이 아니라 **갈래가 열
 ## 2. 왜 회수가 성립하는가 — 정본이 이미 답을 갖고 있다
 
 **종전 판정은 «박제에 남아 있어 일괄 치환이 성립하지 않는다»였다**
-(`gen_tags.py` 328행 주석 · [04b_reference.md](../../documentation_system/04_format.md)<!--r667921356548--> §4.3.1).
+(`gen_tags.py` 328행 주석 · [042_reference.md](../../documentation_system/040_format.md)<!--r667921356548--> §4.3.1).
 
 **그 판정은 «일괄» 을 전제했다.** 갈라 치면 성립한다.
 
 **근거는 체계가 이미 세워 두었다** —
-[체계 §5](../../documentation_system/05_lifecycle.md)<!--r694602488538--> 가
+[체계 §5](../../documentation_system/050_lifecycle.md)<!--r694602488538--> 가
 `v8.112` 에 이렇게 적었다.
 
 > `<!--tag:skip-->` 같은 표시는 **내용이 아니라 도구에 주는 신호**다.

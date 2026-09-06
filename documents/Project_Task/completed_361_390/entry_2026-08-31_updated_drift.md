@@ -15,7 +15,7 @@ tag: t590017031182
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 **`documentation_system/` 12문서의 `updated` 를 실제 갱신일로 맞추고,

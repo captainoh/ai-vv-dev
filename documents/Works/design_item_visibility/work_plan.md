@@ -4,10 +4,10 @@ updated: 2026-08-19
 status: closed
 tag: t918808340074
 source:
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
   - scripts/gen_tags.py
-  - documents/SDD/sub/SDD_rule_monitoring/03b_hook_answer.md
-  - documents/SDD/sub/SDD_rule_monitoring/03c_hook_code.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/03b_hook_answer.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/03c_hook_code.md
 ---
 
 # 병기된 설계 항목이 사전에 안 보인다 — 계획
@@ -30,8 +30,8 @@ source:
 
 | ID | 부여된 자리 |
 |---|---|
-| [DD-RM-03]<!--r198367223677--> | `SDD/sub/SDD_rule_monitoring/03b_hook_answer.md` §3.2 |
-| [DD-RM-04]<!--r782887839036--> | `SDD/sub/SDD_rule_monitoring/03c_hook_code.md` §3.9 |
+| [DD-RM-03]<!--r198367223677--> | `SDD/sub/020_SDD_rule_monitoring/03b_hook_answer.md` §3.2 |
+| [DD-RM-04]<!--r782887839036--> | `SDD/sub/020_SDD_rule_monitoring/03c_hook_code.md` §3.9 |
 
 **도구가 못 봤다.** 「절 제목」 패턴이 `\((DD-…)\)` 라 **여는 괄호 바로 뒤**의 ID 만 잡는데,
 실물은 요구 ID 와 **병기**되어 있다.

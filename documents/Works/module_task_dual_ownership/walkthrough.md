@@ -13,7 +13,7 @@ tag: t169439783479
 | **진척** | [work_task.md](work_task.md)<!--r235335027927--> |
 | **판** | 체계 `v8.166` |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 ---
@@ -88,7 +88,7 @@ for module in sorted(module_roots(root)):
 
 | 문서 | 판정 |
 |---|---|
-| `SDD/sub/SDD_documentation_system.md` (2건) | 🟢 **고칠 것 없음** — 도구 구조를 갖고 규칙 문장이 아니다 |
+| `SDD/sub/040_SDD_documentation_system.md` (2건) | 🟢 **고칠 것 없음** — 도구 구조를 갖고 규칙 문장이 아니다 |
 | `templates.md` | 🔴 고쳤다 — §2.4 |
 
 **근거의 diff 를 먼저 보고 판정했다**([`doc-work`](../../../skills/doc-work/SKILL.md) §2.7).

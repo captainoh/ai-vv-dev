@@ -14,7 +14,7 @@ tag: t452703887078
 | **짝 Phase** | [`doc_rules` Phase 145](../../../documentation_system/doc_rules/feature_task/phase_145.md)<!--r334315950724--> — 규격이 먼저다 |
 | **경위** | 조율형 [`header_row_impl_family`](../../../../Works/header_row_impl_family/work_plan.md)<!--r439171541243--> Phase B |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢
 
 ---

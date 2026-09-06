@@ -5,7 +5,7 @@ status: closed
 tag: t563552129705
 source:
   - documents/documentation_system/Decisions/ADR-DS-0014_design_item_ids.md
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/032_non_chain.md
   - scripts/check_docs.py
   - scripts/check_answer.py
 ---

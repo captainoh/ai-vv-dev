@@ -35,9 +35,9 @@ tag: t788597774391
 
 | 하려는 것 | 열 파일 |
 |---|---|
-| 문서를 **찾는다** | [`10_adoption.md`](10_adoption.md)<!--r151825951950--> 의 발췌만 |
-| 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`04_format.md`](04_format.md)<!--r667921356548--> |
-| **`Project_Task`·진척서** 를 고친다 | [`03b_non_chain.md`](03b_non_chain.md)<!--r150836452926--> §3.13·§3.14 **+ [`05_lifecycle.md`](05_lifecycle.md)<!--r427323050634--> §5.2** |
+| 문서를 **찾는다** | [`100_adoption.md`](100_adoption.md)<!--r151825951950--> 의 발췌만 |
+| 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`040_format.md`](040_format.md)<!--r667921356548--> |
+| **`Project_Task`·진척서** 를 고친다 | [`032_non_chain.md`](032_non_chain.md)<!--r150836452926--> §3.13·§3.14 **+ [`050_lifecycle.md`](050_lifecycle.md)<!--r427323050634--> §5.2** |
 | **왜 이 규칙인가**를 안다 | [`Decisions/`](Decisions/) |
 | **언제 무엇이 바뀌었나** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> |
 | **체계에 비추어 «판정한다»** | 규칙 파일 **전부**(아래) |
@@ -72,20 +72,20 @@ tag: t788597774391
 documents/
 └─ documentation_system/
     ├─ README.md             ← 이 파일. 진입점 · 문서맵
-    ├─ 00_notation.md        체계 §0   표기 규칙 · 기호 · 색 원
-    ├─ 01_scope.md           체계 §1   적용 범위 · module 배치
-    ├─ 02_map.md             체계 §2   문서 지도
-    ├─ 03_documents.md       체계 §3   입구 표 — 네 문서가 답하는 질문
-    ├─ 03a_chain.md          체계 §3.1~3.7.1  사슬 문서 — MRS 부터 시험까지
-    ├─ 03b_non_chain.md      체계 §3.8~3.15   사슬 밖 — 작업 · 상시 · task 3층
-    ├─ 04_format.md          체계 §4   공통 형식 · frontmatter · 링크
-    ├─ 04a_checks.md         체계 §4.6 서식 검사 — 검사 코드 전수
-    ├─ 04b_reference.md      체계 §4.3 가리킴 — SSOT · Tag
-    ├─ 05_lifecycle.md       체계 §5   수명주기
-    ├─ 06_traceability.md    체계 §6·§7 추적성 · 공존
-    ├─ 10_adoption.md        체계 §10·§11 도입 · 발췌
-    ├─ 98_glossary.md        용어 요약표 (정본)
-    ├─ 99_appendix_a.md      부록 A — 이 작업공간 적용 사례
+    ├─ 000_notation.md        체계 §0   표기 규칙 · 기호 · 색 원
+    ├─ 010_scope.md           체계 §1   적용 범위 · module 배치
+    ├─ 020_map.md             체계 §2   문서 지도
+    ├─ 030_documents.md       체계 §3   입구 표 — 네 문서가 답하는 질문
+    ├─ 031_chain.md          체계 §3.1~3.7.1  사슬 문서 — MRS 부터 시험까지
+    ├─ 032_non_chain.md      체계 §3.8~3.15   사슬 밖 — 작업 · 상시 · task 3층
+    ├─ 040_format.md          체계 §4   공통 형식 · frontmatter · 링크
+    ├─ 041_checks.md         체계 §4.6 서식 검사 — 검사 코드 전수
+    ├─ 042_reference.md      체계 §4.3 가리킴 — SSOT · Tag
+    ├─ 050_lifecycle.md       체계 §5   수명주기
+    ├─ 060_traceability.md    체계 §6·§7 추적성 · 공존
+    ├─ 100_adoption.md        체계 §10·§11 도입 · 발췌
+    ├─ 980_glossary.md        용어 요약표 (정본)
+    ├─ 990_appendix_a.md      부록 A — 이 작업공간 적용 사례
     ├─ templates.md          작성예시 — 체계 §3 의 짝 문서
     ├─ CHANGELOG.md          변경이력 색인 (누적 · 생성물)
     ├─ Changelog/            변경 하나 = 파일 하나 (박제)
@@ -102,23 +102,23 @@ documents/
 
 | 절 | 무엇을 정하나 | 파일 |
 |---|---|---|
-| §0 | 표기 규칙 · 기호 · 색 원 | [`00_notation.md`](00_notation.md)<!--r669081998312--> |
-| §1 | 적용 범위 · module 배치 · 작업공간 문서 | [`01_scope.md`](01_scope.md)<!--r885277681207--> |
-| §2 | 문서 지도(폴더 나무) | [`02_map.md`](02_map.md)<!--r420129203425--> |
-| §3 | 각 문서 상세 — **입구 표** | [`03_documents.md`](03_documents.md)<!--r660008067751--> |
-| §3.1 · §3.2 · §3.3 · §3.4 · §3.5 · §3.6 · §3.7 | **사슬 문서** — MRS 부터 시험까지 | [`03a_chain.md`](03a_chain.md)<!--r374333725022--> |
-| §3.8 · §3.9 · §3.10 · §3.11 · §3.12 · §3.13 · §3.14 · §3.15 | **사슬 밖** — 작업 · 상시 · task 3층 | [`03b_non_chain.md`](03b_non_chain.md)<!--r150836452926--> |
-| §3.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`03b_non_chain.md`](03b_non_chain.md)<!--r150836452926--> |
+| §0 | 표기 규칙 · 기호 · 색 원 | [`000_notation.md`](000_notation.md)<!--r669081998312--> |
+| §1 | 적용 범위 · module 배치 · 작업공간 문서 | [`010_scope.md`](010_scope.md)<!--r885277681207--> |
+| §2 | 문서 지도(폴더 나무) | [`020_map.md`](020_map.md)<!--r420129203425--> |
+| §3 | 각 문서 상세 — **입구 표** | [`030_documents.md`](030_documents.md)<!--r660008067751--> |
+| §3.1 · §3.2 · §3.3 · §3.4 · §3.5 · §3.6 · §3.7 | **사슬 문서** — MRS 부터 시험까지 | [`031_chain.md`](031_chain.md)<!--r374333725022--> |
+| §3.8 · §3.9 · §3.10 · §3.11 · §3.12 · §3.13 · §3.14 · §3.15 | **사슬 밖** — 작업 · 상시 · task 3층 | [`032_non_chain.md`](032_non_chain.md)<!--r150836452926--> |
+| §3.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`032_non_chain.md`](032_non_chain.md)<!--r150836452926--> |
 | §3 짝 | 각 문서의 **작성예시** | [documentation_system/templates.md](templates.md)<!--r822565670541--> |
-| §4 | frontmatter · 서식 · 링크 | [`04_format.md`](04_format.md)<!--r667921356548--> |
-| §4.3 | **가리킴 — SSOT · Tag** | [`04b_reference.md`](04b_reference.md)<!--r804344619145--> |
-| §4.6 | **서식 검사 — 검사 코드 전수** | [`04a_checks.md`](04a_checks.md)<!--r480613817871--> |
-| §5 | 수명주기(갱신·누적·박제) | [`05_lifecycle.md`](05_lifecycle.md)<!--r427323050634--> |
-| §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`06_traceability.md`](06_traceability.md)<!--r999962706614--> |
+| §4 | frontmatter · 서식 · 링크 | [`040_format.md`](040_format.md)<!--r667921356548--> |
+| §4.3 | **가리킴 — SSOT · Tag** | [`042_reference.md`](042_reference.md)<!--r804344619145--> |
+| §4.6 | **서식 검사 — 검사 코드 전수** | [`041_checks.md`](041_checks.md)<!--r480613817871--> |
+| §5 | 수명주기(갱신·누적·박제) | [`050_lifecycle.md`](050_lifecycle.md)<!--r427323050634--> |
+| §6 · §7 | 추적성 · 기존 규칙과의 공존 | [`060_traceability.md`](060_traceability.md)<!--r999962706614--> |
 | §8 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md)<!--r806028383998--> |
 | §9 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](Decisions/ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> |
-| §10 · §11 | 도입 절차 · 자동 로드 발췌 | [`10_adoption.md`](10_adoption.md)<!--r151825951950--> |
-| 부록 A | 이 작업공간 적용 사례 | [`99_appendix_a.md`](99_appendix_a.md)<!--r915552584563--> |
+| §10 · §11 | 도입 절차 · 자동 로드 발췌 | [`100_adoption.md`](100_adoption.md)<!--r151825951950--> |
+| 부록 A | 이 작업공간 적용 사례 | [`990_appendix_a.md`](990_appendix_a.md)<!--r915552584563--> |
 | (생성물) | Tag 사전 — 번호를 «쓸 때» 찾는 창구 | [`Tag.md`](Tag.md)<!--r185390181258--> |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이므로 「공통형식」으로 `grep` 해도
@@ -156,7 +156,7 @@ documents/
 
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)
 
-> 체계 전체의 용어 정본은 [용어 요약표](98_glossary.md)<!--r702221710856--> 다.
+> 체계 전체의 용어 정본은 [용어 요약표](980_glossary.md)<!--r702221710856--> 다.
 > 아래는 **이 파일에만** 나오는 말이다.
 
 | 용어 | 쉬운 설명 |

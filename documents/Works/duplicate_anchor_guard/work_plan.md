@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r297290563497--> · 결과는 [walkthrough](walkthrough.md)<!--r169308424875--> |
 | **대기열** | `Project_Task` §2 의 `Q-192` — 이 작업으로 **닫는다** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -32,7 +32,7 @@ source:
 
 **되돌아 링크**: [Phase 30](../../Implementation/tag_tool/gen_tags/feature_task/phase_30.md)<!--r676513781941-->
 · [Phase 177](../../Implementation/skills/doc_procedure/feature_task/phase_177.md)<!--r450575597860-->
-— `gen_tags.py` 와 `doc-work` 는 **계속 사는** 산출물이라 그 변경은 각자의 Feature 가 갖는다([체계 §3.8.8](../../documentation_system/03b_non_chain.md)<!--r135776853986-->).
+— `gen_tags.py` 와 `doc-work` 는 **계속 사는** 산출물이라 그 변경은 각자의 Feature 가 갖는다([체계 §3.8.8](../../documentation_system/032_non_chain.md)<!--r135776853986-->).
 
 ---
 

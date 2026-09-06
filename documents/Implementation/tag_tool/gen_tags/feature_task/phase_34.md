@@ -32,7 +32,7 @@ tag: t724702229824
 by_alias = {**_spec, **_sib, **alias_index(anchors)}   # 가까운 것이 뒤에서 덮는다
 ```
 
-**설계는 [`SDD_tag_tool`](../../../../SDD/sub/SDD_tag_tool.md)<!--r400381723350--> §11.12 가 갖는다.**
+**설계는 [`SDD_tag_tool`](../../../../SDD/sub/050_SDD_tag_tool.md)<!--r400381723350--> §11.12 가 갖는다.**
 
 ## 🔴 예상 밖
 

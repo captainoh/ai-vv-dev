@@ -14,7 +14,7 @@ tag: t842253062457
 | **진척** | [work_task.md](work_task.md)<!--r565476757123--> · 결과는 [walkthrough](walkthrough.md)<!--r789877787728--> |
 | **대기열** | `Project_Task` §2 의 [Q-195](../../Project_Task/completed_391_420/entry_2026-09-02_stage_drift_verdict.md)<!--r435750587392--> — 🟢 **412차로 닫았다**(닻 승계) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---

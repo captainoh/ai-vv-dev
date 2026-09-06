@@ -9,11 +9,11 @@ tag: t461806466879
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `surface_candidates`: `TIME` · `SDD/sub/SDD_rule_monitoring/01_categories.md` |
+| **변경 대상** | `surface_candidates`: `TIME` · `SDD/sub/020_SDD_rule_monitoring/01_categories.md` |
 | **경위** | [`candidate_volume_ruler`](../../../../Works/candidate_volume_ruler/work_plan.md)<!--r664177523638--> |
 | **계측기** | `Works/candidate_volume_ruler/count_c2_volume.py` — `--both` · `--census` |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

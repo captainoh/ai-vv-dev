@@ -4,8 +4,8 @@ updated: 2026-08-19
 status: closed
 tag: t112206451709
 source:
-  - documents/documentation_system/03a_chain.md
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/031_chain.md
+  - documents/documentation_system/032_non_chain.md
   - scripts/gen_tags.py
 ---
 

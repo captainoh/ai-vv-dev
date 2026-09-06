@@ -4,9 +4,9 @@
 
 명세: ai_agent_skills/documents/Works/skillization/work_plan.md §4
 규칙: ai_agent_skills/documents/documentation_system/ — 🔴 한 파일이 아니다 (2026-08-30 정정)
-  04_format.md   §4.1.1 머리글 · §4.2.x frontmatter · §4.3.1 Tag · §4.9 상위 링크
-  04a_checks.md  §4.6 검사 목록 · §4.6.1 골격과 사건 트리거
-  05_lifecycle.md §5.2 구역별 수명주기 · §5.3 정정 · §5.4 손댈 때 함께
+  040_format.md  §4.1.1 머리글 · §4.2.x frontmatter · §4.3.1 Tag · §4.9 상위 링크
+  041_checks.md  §4.6 검사 목록 · §4.6.1 골격과 사건 트리거
+  050_lifecycle.md §5.2 구역별 수명주기 · §5.3 정정 · §5.4 손댈 때 함께
 
   E1  고아 표 행          표가 끊겨 파이프가 글자 그대로 찍힌다
   E2  안 닫힌 코드블록     뒷부분이 통째로 코드로 렌더된다
@@ -30,7 +30,7 @@
   D1  빈 폴더              체계 §1.1 이 금지
 
   🔴 위는 «맏이들» 이다 — 전량이 아니다 (2026-08-30 정정).
-     정본은 `CODE_ORDER` 이고 설명은 `CODE_DESC` 가 갖는다. 규격은 `04a_checks.md` §4.6 이다.
+     정본은 `CODE_ORDER` 이고 설명은 `CODE_DESC` 가 갖는다. 규격은 `041_checks.md` §4.6 이다.
      여기 전량을 적으면 코드가 늘 때마다 이 목록이 낡는다 — 실제로 그렇게 낡았다.
 
 수명주기 판정 (v7.12 · 체계 §4.2.2):
@@ -1206,9 +1206,11 @@ def check_placement(doc: Doc) -> list[Finding]:
     #    폴더 표에 값마다 더하면 새 폴더가 생길 때마다 또 더해야 한다 — 예외로 둔다.
     #    🔴 실물이 그것을 요구한다 — `documents/SDD/sub/SDD_rule_monitoring/` 처럼 «등록된 폴더 안» 에
     #       폴더가 된 문서가 선다. 폴더 표로 갔다면 SDD 에 `rule_file`·`template` 을 더해야 했다.
+    #    🔴 두 꼴을 함께 받는다 — 체계 조각은 `980_`(v8.182 관행)이고
+    #       SDD 조각은 아직 `98_` 다(개명은 예정 `Q-212`).
     #    🔴 이름을 «정확히» 본다 — `startswith` 로 넓히면 `glossary_candidates.md`
     #       같은 «후보 목록» 이 용어집으로 잡힌다(실측 1건).
-    if t == "glossary" and name in ("glossary.md", "98_glossary.md"):
+    if t == "glossary" and name in ("glossary.md", "980_glossary.md", "98_glossary.md"):
         return []
     if t in ("rule_file", "template"):
         return []
@@ -2111,9 +2113,9 @@ def doc_roots_or_self(root: Path, docs: str = "documents") -> list[Path]:
 
 
 CODE_REGISTRIES = (
-    # 🔴 2026-08-14 — §4.6 이 04_format.md 에서 04a_checks.md 로 «파일만» 옮겨졌다(체계 v8.45).
+    # 🔴 2026-08-14 — §4.6 이 040_format.md 에서 041_checks.md 로 «파일만» 옮겨졌다(체계 v8.45).
     #    절 번호는 그대로다. 이 경로를 안 고치면 v8.3 이 넣은 「없어도 알린다」가 발화한다.
-    ("documents/documentation_system/04a_checks.md", "체계 §4.6", "cell1"),
+    ("documents/documentation_system/041_checks.md", "체계 §4.6", "cell1"),
     ("skills/doc-verify/SKILL.md", "doc-verify §3", "cell1"),
     ("skills/doc-work/SKILL.md", "doc-work §3", "cell1"),
     # 🔴 SDD §2.3 은 «등재처가 아니다» (2026-08-27 착수 실측) — 그 표의 「문서 단위」

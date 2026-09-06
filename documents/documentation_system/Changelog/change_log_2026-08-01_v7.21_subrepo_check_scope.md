@@ -28,4 +28,4 @@ tag: t619849367369
   구현 중 **`quotepath` 함정**에 걸렸다 — git 이 한글 경로를 `"..."` 로 인용해 내보내
   `"backend` 같은 조각이 나왔다. `-z` + `core.quotepath=false` 로 해소.
   경위: [rule_monitoring](../../Works/rule_monitoring_introduction/work_plan.md)<!--r598669239247--> 체계 §6.2 9단계 ·
-  설계 [SDD_rule_monitoring](../../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> 체계 §2.2
+  설계 [SDD_rule_monitoring](../../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> 체계 §2.2

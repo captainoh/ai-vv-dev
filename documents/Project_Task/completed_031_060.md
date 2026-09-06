@@ -15,15 +15,15 @@ tag: t632052146664
 
 ---
 
-- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
+- **2026-08-06 (60차)** **신설 문서에는 `frozen_lines` 면제를 끈다** — 박제·누적이 `W2`·`W9` 를 통째로 면제받아, 갓 만든 [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 이 「문제 없음」인데 원문자 11건이었다 · 🔴 **검사기는 git 을 부르지 않는다** — `is_new` 를 인자로 받는다 → [`SDD`](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §2.3 · [Phase 49](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
 
 - **2026-08-06 (59차)** **[SR-40]<!--r260158705239--> 실전 확인 통과 · [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> 신설** — 새 문서를 만들어 환기가 뜨는 것을 확인하고, **환기가 시킨 대로 `doc-place` 를 실제로 불렀다** · 오탐의 세 층(목록·범위·내용)을 박제했다 → [ADR-0008](../Decisions/0008_false_positive_layers.md)<!--r905988907648--> · [Phase 48](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
 
-- **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.3 · [Phase 47](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
+- **2026-08-06 (58차)** **`H3` 가 「순서」를 버렸다 — 「세션에 앞 문서화가 하나라도 있나」로** — 한 세션에 작업이 여럿이면 「첫 편집」이 남의 것이다(실측 166건 중 50번째) · 🔴 `SDD` §3.3 의 흐름도와 침묵 조건 표가 **서로 달랐고 구현은 흐름도만 따랐다** → [`SDD`](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.3 · [Phase 47](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
 
-- **2026-08-06 (57차)** **`H3` 순서 판정을 「앞 문서화」로 넓혔다**(`plan`·`syrs`·`sdd`) — `SyRS` → `SDD` → 코드 순으로 간 세션이 위반으로 읽혔다 · **`작업 원칙 WP-27`[WP-27]<!--r755489042361--> (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다** → [`SDD`](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.3 · [Phase 46](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
+- **2026-08-06 (57차)** **`H3` 순서 판정을 「앞 문서화」로 넓혔다**(`plan`·`syrs`·`sdd`) — `SyRS` → `SDD` → 코드 순으로 간 세션이 위반으로 읽혔다 · **`작업 원칙 WP-27`[WP-27]<!--r755489042361--> (1)이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다** → [`SDD`](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.3 · [Phase 46](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
 
-- **2026-08-06 (56차)** **[SR-40]<!--r260158705239--> 신설 — 문서가 «새로» 생기면 배치·양식을 환기한다** — 「양식」은 hook `H2` 가 이미 잡고 있었고 새것은 **「위치」와 「환기」** 다 · 위치 적합성은 본문을 읽어야 갈린다([SR-28]<!--r760533883870-->) → [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §1.1 · [`SDD`](../SDD/sub/SDD_rule_monitoring.md)<!--r141733652089--> §3.7 · [Phase 45](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
+- **2026-08-06 (56차)** **[SR-40]<!--r260158705239--> 신설 — 문서가 «새로» 생기면 배치·양식을 환기한다** — 「양식」은 hook `H2` 가 이미 잡고 있었고 새것은 **「위치」와 「환기」** 다 · 위치 적합성은 본문을 읽어야 갈린다([SR-28]<!--r760533883870-->) → [`SyRS`](../SyRS/SyRS.md)<!--r689615740742--> §1.1 · [`SDD`](../SDD/sub/020_SDD_rule_monitoring.md)<!--r141733652089--> §3.7 · [Phase 45](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093-->
 
 - **2026-08-06 (55차)** **「갱신 내용」 구역 폐지 · 계획서 §1~§3 을 [ADR-0007](../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> 로**(v8.22) — 그 구역은 **[체계 §4.1]<!--r682374265893--> 구조에 없는 자리**였고 담기던 것이 **진척서와 두 벌**이었다(뒤로 옮기면 두 벌이 남는다) · 🔴 **v8.21 판정 정정** — `SyRS` §0 에 *"원천을 `Decisions/` 로 옮긴"* 선례가 **두 줄 위에** 있었다 · 연쇄 둘(`SDD` §6 · `SyRS` §0)을 함께 고쳤다 · 계획서 **762 → 347줄(−54%)** → [로그](../documentation_system/Changelog/change_log_2026-08-06_v8.22_drop_update_section.md)<!--r737198279831-->
 

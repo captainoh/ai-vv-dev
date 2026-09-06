@@ -5,7 +5,7 @@ status: closed
 tag: t409347820236
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/04_format.md
+  - documents/documentation_system/040_format.md
 ---
 
 # 사슬 문서의 머리글·존재 검사를 세운다

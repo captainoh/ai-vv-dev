@@ -12,7 +12,7 @@ tag: t432134893698
 | **변경 대상** | `check_surface`: `SCREEN_LABEL` · `screen_label()` · `run_one` 출력 |
 | **경위** | [`surface_label_truth`](../../../../Works/surface_label_truth/work_plan.md)<!--r299562301591--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

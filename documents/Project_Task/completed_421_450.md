@@ -42,3 +42,4 @@ tag: t504423574835
 | 443 | 2026-09-05 | [품은 module 사슬의 두 결손을 메웠다](completed_421_450/entry_2026-09-05_module_chain_gaps.md)<!--r123475417160--> | — |
 | 444 | 2026-09-06 | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](completed_421_450/entry_2026-09-06_entrypoint_declaration.md) | — |
 | 445 | 2026-09-06 | [낱말 `SDD_Top` 과 파일명을 갈랐다](completed_421_450/entry_2026-09-06_word_vs_filename.md) | — |
+| 446 | 2026-09-06 | [개명을 마치고 「개명 전까지」 표기를 없앴다](completed_421_450/entry_2026-09-06_rename_done.md) | — |

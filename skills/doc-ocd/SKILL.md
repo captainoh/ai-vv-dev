@@ -13,12 +13,12 @@ description: "OCD(운용 개념)를 쓰거나 고칠 때 «누가 어떤 흐름�
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | OCD 규격 · 시나리오 ID · 「안」과 「밖」 | [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.2 |
-> | **채택 조건**(`SyRS` 를 두면 필수) | [체계](../../documents/documentation_system/01_scope.md)<!--r885277681207--> §1.1 |
-> | 상위 `MRS` 규격 | [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.1 |
-> | frontmatter · 머리글 표 · `implements` | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.1.1 · §4.2 · §4.2.5 |
-> | 추적성 링크 | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.9 |
-> | 골격보다 최소 실물 | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6.1 |
+> | OCD 규격 · 시나리오 ID · 「안」과 「밖」 | [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.2 |
+> | **채택 조건**(`SyRS` 를 두면 필수) | [체계](../../documents/documentation_system/010_scope.md)<!--r885277681207--> §1.1 |
+> | 상위 `MRS` 규격 | [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.1 |
+> | frontmatter · 머리글 표 · `implements` | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.1.1 · §4.2 · §4.2.5 |
+> | 추적성 링크 | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.9 |
+> | 골격보다 최소 실물 | [체계](../../documents/documentation_system/041_checks.md)<!--r480613817871--> §4.6.1 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「OCD」 |
 >
 > **짝 skill**: 요구는 [`doc-syrs`](../doc-syrs/SKILL.md) · 설계는 [`doc-sdd`](../doc-sdd/SKILL.md) ·
@@ -243,7 +243,7 @@ implements: [MRS-003]          # MRS 가 없으면 «필드째» 뺀다
 
 **여기서 끝이다.** *"이 시나리오가 요구한 것: `SR-31`…"* 같은 줄을 **붙이지 않는다** — §4.4.
 
-> **규격은 [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.2.1 이 갖는다** —
+> **규격은 [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.2.1 이 갖는다** —
 > 세는 단위는 «항목» 이고 **길이를 묻지 않는다.** 여기 옮겨 적지 않는다(SSOT).
 > 아래 표는 그 규격을 **판정 순서로 다시 세운 것**이고, 어디로 보내는지는 §4.5 가 갖는다.
 
@@ -601,7 +601,7 @@ OCD 가 오염되는 방식은 언제나 **섞임**이지 빠뜨림이 아니다
 
 ## 용어 요약표
 
-> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/98_glossary.md)<!--r702221710856--> 다.
+> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 다.
 > 아래는 **이 파일에서 자주 쓰는 말**이다.
 
 | 용어 | 쉬운 설명 |

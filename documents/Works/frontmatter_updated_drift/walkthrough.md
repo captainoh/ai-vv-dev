@@ -13,7 +13,7 @@ tag: t375492110798
 | **무엇을 했나** | `updated` **12건**을 실제 갱신일로 맞추고 `04b_reference.md` 를 `reviewed` 로 |
 | **결과** | 본문 **0줄** 변경 · 기준선 회복 · 신선도 6건은 «고칠 것 없음» 판정 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **끝남** 은 🟢
 
 ---
@@ -39,7 +39,7 @@ tag: t375492110798
 
 | 파생 문서 | 근거 |
 |---|---|
-| `SDD/sub/SDD_documentation_system.md` | `README` · `01_scope` · `06_traceability` |
+| `SDD/sub/040_SDD_documentation_system.md` | `README` · `01_scope` · `06_traceability` |
 | `documentation_system/templates.md` | `03_documents` · `03a_chain` · `03b_non_chain` |
 
 **여섯 문서를 각각 읽지 않고 판정했다** — diff 를 기계로 대조하니 바뀐 줄이

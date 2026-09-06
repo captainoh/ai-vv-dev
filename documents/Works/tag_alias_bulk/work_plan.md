@@ -4,8 +4,8 @@ updated: 2026-08-18
 status: closed
 tag: t602957998460
 source:
-  - documents/SDD/sub/SDD_documentation_system.md
-  - documents/documentation_system/04_format.md
+  - documents/SDD/sub/040_SDD_documentation_system.md
+  - documents/documentation_system/040_format.md
   - documents/Tag.md
 ---
 
@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD`](../../SDD/sub/SDD_documentation_system.md) §0·frontmatter · 체계 문서 8파일의 절 제목 |
+| **변경 대상** | [`SDD`](../../SDD/sub/040_SDD_documentation_system.md) §0·frontmatter · 체계 문서 8파일의 절 제목 |
 | **진척** | [work_task.md](work_task.md)<!--r511158617869--> · 결과는 `walkthrough.md`(마감 때) |
 | **작성자** | Claude (Opus 5, 1M context) |
 

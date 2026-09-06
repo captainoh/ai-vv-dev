@@ -47,4 +47,4 @@ tag: t636395385549
 
 저장소 전체의 「손댈 때 함께」 인용 정리는 조율형
 [`reform_scope_reversal`](../../Works/reform_scope_reversal/work_task.md)<!--r274467098001--> **C단**이 한다.
-이 판이 고친 것은 **`00_notation.md` 한 파일**이다.
+이 판이 고친 것은 **`000_notation.md` 한 파일**이다.

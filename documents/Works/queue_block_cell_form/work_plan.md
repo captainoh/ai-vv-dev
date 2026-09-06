@@ -4,7 +4,7 @@ updated: 2026-08-25
 status: closed
 tag: t455756865616
 source:
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/032_non_chain.md
   - scripts/check_docs.py
 ---
 

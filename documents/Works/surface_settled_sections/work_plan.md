@@ -9,7 +9,7 @@ tag: t272078336211
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `scripts/surface_candidates.py` · `SDD/sub/SDD_rule_monitoring/01_categories.md` |
+| **변경 대상** | `scripts/surface_candidates.py` · `SDD/sub/020_SDD_rule_monitoring/01_categories.md` |
 | **대기열** | `Q-145` |
 | **진척** | [work_task.md](work_task.md)<!--r102029706027--> · 결과는 [walkthrough](walkthrough.md)<!--r442595072704--> |
 

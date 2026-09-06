@@ -6,7 +6,7 @@ tag: t376199846841
 source:
   - scripts/check_docs.py
   - scripts/gen_module_task.py
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/032_non_chain.md
 ---
 
 # 완료 구역 «분리 방식» 을 검사가 보게 한다 — 계획

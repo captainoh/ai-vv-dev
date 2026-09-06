@@ -13,12 +13,12 @@ description: "SDD(설계 문서)를 쓰거나 고칠 때 «무엇을 어디에 �
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | SDD 규격 · 형태 · helper · 이행표 | [체계](../../documents/documentation_system/03a_chain.md)<!--r374333725022--> §3.4 · §3.4.0 · §3.4.1 · §3.4.2 |
-> | 채택 범위(제품형·도구형·module형) | [체계](../../documents/documentation_system/01_scope.md)<!--r885277681207--> §1.1 |
-> | frontmatter · 머리글 표 · `implements` · 항목 ID | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.1.1 · §4.2 · §4.2.5 |
-> | 추적성 링크 | [체계](../../documents/documentation_system/04_format.md)<!--r667921356548--> §4.9 |
-> | 수명주기 · 개편 범위 | [체계](../../documents/documentation_system/05_lifecycle.md)<!--r427323050634--> §5 · §5.4 |
-> | 검사 코드 | [체계](../../documents/documentation_system/04a_checks.md)<!--r480613817871--> §4.6 |
+> | SDD 규격 · 형태 · helper · 이행표 | [체계](../../documents/documentation_system/031_chain.md)<!--r374333725022--> §3.4 · §3.4.0 · §3.4.1 · §3.4.2 |
+> | 채택 범위(제품형·도구형·module형) | [체계](../../documents/documentation_system/010_scope.md)<!--r885277681207--> §1.1 |
+> | frontmatter · 머리글 표 · `implements` · 항목 ID | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.1.1 · §4.2 · §4.2.5 |
+> | 추적성 링크 | [체계](../../documents/documentation_system/040_format.md)<!--r667921356548--> §4.9 |
+> | 수명주기 · 개편 범위 | [체계](../../documents/documentation_system/050_lifecycle.md)<!--r427323050634--> §5 · §5.4 |
+> | 검사 코드 | [체계](../../documents/documentation_system/041_checks.md)<!--r480613817871--> §4.6 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「SDD_Top」 |
 
 > **짝 skill**: 요구는 [`doc-syrs`](../doc-syrs/SKILL.md) · 운용 개념은 [`doc-ocd`](../doc-ocd/SKILL.md) ·
@@ -554,7 +554,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>
 > **`검사 D21` 이 그 자리를 이미 잰다**(둘 이상을 가리키면 운다). 실측에서 두 문서 다
 > **재고 통과**했는데 검토자가 되풀이 짚어(각 3회) **오탐이 신호를 갉았다.**
 > **셋째 칸은 남긴다** — `검사 D10` 은 이행표의 **첫 칸만** 본다(실측).
-> 규격은 [체계 §3.4.2](../../documents/documentation_system/03a_chain.md)<!--r399211200371--> `v8.144` 다 —
+> 규격은 [체계 §3.4.2](../../documents/documentation_system/031_chain.md)<!--r399211200371--> `v8.144` 다 —
 > *"그 절이 내놓는 것의 「이름」. 구현 파일 경로·시험 ID 를 적지 않는다."*
 > **규격은 섰는데 재는 코드가 «0» 이다**(2026-08-26 실측) — **이 물음이 유일한 장치다.**
 
@@ -582,7 +582,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>
 
 ## 용어 요약표
 
-> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/98_glossary.md)<!--r702221710856--> 다.
+> 체계 전체의 용어 정본은 [`98_glossary.md`](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 다.
 > 아래는 **이 파일에서 자주 쓰는 말**이다.
 
 | 용어 | 쉬운 설명 |

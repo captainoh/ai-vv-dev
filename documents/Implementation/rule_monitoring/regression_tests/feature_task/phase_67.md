@@ -13,7 +13,7 @@ tag: t807930796900
 | **변경 대상** | `tests/test_check_d28.py` |
 | **경위** | 조율형 [`family_table_copies`](../../../../Works/family_table_copies/work_plan.md)<!--r825358184853--> Phase A |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢
 
 ---

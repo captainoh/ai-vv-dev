@@ -14,7 +14,7 @@ tag: t576159725764
 | **진척** | [work_task.md](work_task.md)<!--r719508949003--> · 결과는 [walkthrough](walkthrough.md)<!--r446967784745--> |
 | **대기열** | `Project_Task` §2 의 [Q-180](../../Project_Task/completed_391_420/entry_2026-09-02_s1_candidate_verdict.md)<!--r116230995584--> — 🟢 **414차로 닫았다**(닻 승계) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -36,7 +36,7 @@ tag: t576159725764
 
 ```text
 [표면] 전수 — 사슬 파일 21건
-[표면] 새로 볼 줄이 없다 — 건너뛴다 (documents/SDD/sub/SDD_rule_monitoring/08_chain.md)
+[표면] 새로 볼 줄이 없다 — 건너뛴다 (documents/SDD/sub/020_SDD_rule_monitoring/08_chain.md)
 ```
 
 `documents/.surface_state.json` 이 줄 해시를 기준선으로 갖고 **이미 물은 줄은 다시 안 묻는다.**

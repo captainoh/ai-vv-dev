@@ -14,7 +14,7 @@ tag: t201451571012
 | **진척** | [work_task.md](work_task.md)<!--r720031809763--> · 결과는 [walkthrough](walkthrough.md)<!--r819895533648--> |
 | **대기열** | `Project_Task` §2 의 [Q-203](../../Project_Task/completed_421_450/entry_2026-09-03_handoff_baseline_transfer.md)<!--r528201162936--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳**은 🔴 · **되고 있음·통과**는 🟢 · **아직**은 ⬜
 
 ---

@@ -4,7 +4,7 @@ updated: 2026-08-08
 status: closed
 tag: t432943685717
 source:
-  - documents/SDD/sub/SDD_rule_monitoring/02_overview.md
+  - documents/SDD/sub/020_SDD_rule_monitoring/02_overview.md
   - scripts/check_docs.py
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SDD §2`](../../SDD/sub/SDD_rule_monitoring/02_overview.md) — 검사 `W8`·`W4` 의 「한 곳만 본다」 서술 |
+| **변경 대상** | [`SDD §2`](../../SDD/sub/020_SDD_rule_monitoring/02_overview.md) — 검사 `W8`·`W4` 의 「한 곳만 본다」 서술 |
 | **진척** | [work_task.md](work_task.md)<!--r946237095880--> |
 | **보고서** | [walkthrough.md](walkthrough.md)<!--r775007572991--> |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다([체계 §3.8.1]<!--r437816781805-->) |

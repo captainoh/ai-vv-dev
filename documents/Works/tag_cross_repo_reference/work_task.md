@@ -26,7 +26,7 @@ tag: t820049444451
 | A1 | `OCD/OCD.md` — `OC-0018`·`OC-0019`·`OC-0020` | 🟢 |
 | A1b | `03b_non_chain.md` §3.12 · **§3.12.3 신설** · 체계 `v8.173` | 🟢 |
 | A2 | `SyRS/SyRS.md` — `SR-84`·`SR-85`·**`SR-86`** (사용자 정의로 재작성) | 🟢 |
-| A3 | `SDD/sub/SDD_tag_tool.md` §11 — `DD-TT-09` | 🟢 |
+| A3 | `SDD/sub/050_SDD_tag_tool.md` §11 — `DD-TT-09` | 🟢 |
 | A4 | `04b_reference.md` §4.3.1<!--r813540782699--> — 「저장소 밖 참조」 3소절 | 🟢 |
 | A5 | `04_format.md` — `tag_external` 등재(값 표 · 구역 표) | 🟢 |
 | A6 | `04a_checks.md` — `검사 D37` 등재 | 🟢 |
@@ -55,7 +55,7 @@ tag: t820049444451
 
 - **2026-09-04 (26차)** — **남은 셋을 다 밟았다**(사용자 승인).
   (1) 변경 계약 `gen-tags-to-design` 의 **옛 경로**를 고쳤다 —
-      `SDD/tag_tool_design.md` 는 `sub/SDD_tag_tool.md` 로 옮겨졌는데 규칙이 안 따라와
+      `SDD/tag_tool_design.md` 는 `sub/050_SDD_tag_tool.md` 로 옮겨졌는데 규칙이 안 따라와
       **없는 경로라 «언제나» 울고 있었다**(고칠 수 없는 지적 = 경보 피로).
   (2) 신선도 **24건 → 0** (25차의 판정 뒤).
   (3) **배포 동기화** — `install/sync_all.ps1`. 스킬 16개 점검 통과.

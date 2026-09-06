@@ -15,7 +15,7 @@ tag: t389670396958
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 [383차](entry_2026-09-01_session_attribution.md)<!--r639024013336--> 를 마감한 **그 `Stop` 에서** 결함이 드러났다.
@@ -39,7 +39,7 @@ tag: t389670396958
 | # | 무엇 | 자리 |
 |:-:|---|---|
 | 1 | `SHELL_WRITE` · `_shell_may_write()` — 쓰기 낌새면 판정 포기 | `hooks/surface_check_notice.py` |
-| 2 | §3.12 「모른다」 조건에 한 행 | `SDD/sub/SDD_rule_monitoring/03a_hook_doc.md` |
+| 2 | §3.12 「모른다」 조건에 한 행 | `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` |
 | 3 | 시험 4건 — 쓰기 5종 · 읽기 5종 · 포기 · 유지 | `tests/test_surface_hook.py` |
 
 🔴 **어느 파일을 고쳤는지는 알아내지 않는다** — 해석하면 판정이 되어 [SR-28](../../SyRS/SyRS.md)<!--r760533883870--> 을 넘는다.

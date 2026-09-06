@@ -12,7 +12,7 @@ tag: t156355179503
 | **변경 대상** | `scripts/check_docs.py` — `TRACE_FILES` |
 | **경위** | [317차](../../../../Project_Task/completed_301_330/entry_2026-08-28_split_requirement_table.md)<!--r232964118601--> 마감 중 `검사 D5` 가 **26 → 27** 로 늘어 드러났다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
 ---
@@ -29,7 +29,7 @@ TRACE_FILES = ("walkthrough.md", "CHANGELOG.md") + TASKDOC_NAMES + PLAN_NAMES  #
 **폴더형 한 꼴만** 본 것이다.
 
 **변경이력은 두 꼴이다.** 체계 문서는 「변경 하나 = 파일 하나 + 색인」으로 갔지만
-`SDD/sub/SDD_rule_monitoring/CHANGELOG.md` 는 아직 **한 파일**이고, 그 파일 자신이
+`SDD/sub/020_SDD_rule_monitoring/CHANGELOG.md` 는 아직 **한 파일**이고, 그 파일 자신이
 *«아직 한 파일이다 — 생성기 일반화가 먼저다»* 라고 적어 두었다.
 
 **규격과 코드가 어긋난 것이지 규격이 바뀐 것이 아니다** — 판을 올리지 않았다.

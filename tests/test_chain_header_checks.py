@@ -103,7 +103,7 @@ class PhaseUpstream(unittest.TestCase):
 
 class HeaderEmptyCell(unittest.TestCase):
     def test_required_row_with_empty_cell_is_flagged(self):
-        doc = _load("documents/SDD/SDD_Top.md",
+        doc = _load("documents/SDD/000_SDD_ai_agent_skills.md",
                     HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/SyRS.md) |\n| **형태** |  |"))
         got = [f for f in check_docs.check_header_rows(doc) if f.code == "D12"]
         self.assertEqual(len(got), 1, got)
@@ -111,7 +111,7 @@ class HeaderEmptyCell(unittest.TestCase):
 
     def test_dash_means_not_applicable_and_is_clean(self):
         """🔴 `—` 는 «해당 없음» 을 밝힌 것이라 빈 칸이 아니다."""
-        doc = _load("documents/SDD/SDD_Top.md",
+        doc = _load("documents/SDD/000_SDD_ai_agent_skills.md",
                     HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/SyRS.md) |\n| **형태** | — |"))
         self.assertEqual([f for f in check_docs.check_header_rows(doc) if f.code == "D12"], [])
 
@@ -210,5 +210,5 @@ class ChainExistence(unittest.TestCase):
     def test_plain_section_reference_is_not_a_pointer(self):
         """🔴 정본 선언이 아닌 절 참조는 대상이 아니다 — 그것은 `R2` 의 몫이다."""
         doc = _load("documents/OCD/OCD.md", HEAD2.format(
-            t="ocd", rows="", body="규격은 [체계](../documentation_system/03a_chain.md) §3.2 이다"))
+            t="ocd", rows="", body="규격은 [체계](../documentation_system/031_chain.md) §3.2 이다"))
         self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])

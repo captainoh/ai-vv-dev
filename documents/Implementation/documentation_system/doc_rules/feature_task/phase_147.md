@@ -10,18 +10,18 @@ tag: t154769143046
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
-| **변경 대상** | 03b_non_chain.md §3.15<!--r684398677296--> · 04a_checks.md<!--r111260224460--> |
+| **변경 대상** | 032_non_chain.md §3.15<!--r684398677296--> · 041_checks.md<!--r111260224460--> |
 | **짝 Phase** | [`doc_checker` Phase 182](../../../rule_monitoring/doc_checker/feature_task/phase_182.md)<!--r489105736388--> — 검사기가 그것을 잰다 |
 | **경위** | 조율형 [`section_number_uniqueness`](../../../../Works/section_number_uniqueness/work_plan.md)<!--r717379246255--> Phase A |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---
 
 ## 1. 무엇을 세웠나
 
-[체계 §3.15](../../../../documentation_system/03b_non_chain.md)<!--r684398677296--> 에 절 하나와 머리글 표 1행을 더했다 —
+[체계 §3.15](../../../../documentation_system/032_non_chain.md)<!--r684398677296--> 에 절 하나와 머리글 표 1행을 더했다 —
 **폴더 하나가 절 번호 공간 하나다.** 판은 `v8.161` 이다.
 
 ## 2. 규격이 없었다
@@ -32,7 +32,7 @@ tag: t154769143046
 | 실측 (2026-08-30) | 값 |
 |---|--:|
 | 전량의 중복 | **3** |
-| 그중 `SDD/sub/SDD_rule_monitoring/` | **3** |
+| 그중 `SDD/sub/020_SDD_rule_monitoring/` | **3** |
 | 대상을 안 좁혔을 때 | 1,248 |
 
 ## 3. 좁힘을 규격에 적었다

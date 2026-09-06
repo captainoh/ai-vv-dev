@@ -10,7 +10,7 @@ tag: t940566239994
 | 항목 | 내용 |
 |------|------|
 | **구간** | [181~210차](../completed_181_210.md)<!--r696984145547--> |
-| **경위** | [체계 §4.2.5](../../documentation_system/04_format.md)<!--r619387331328--> · [ADR-DS-0013](../../documentation_system/Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645--> |
+| **경위** | [체계 §4.2.5](../../documentation_system/040_format.md)<!--r619387331328--> · [ADR-DS-0013](../../documentation_system/Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645--> |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

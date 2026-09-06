@@ -9,7 +9,7 @@ tag: t969567190616
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §4.6 표(`04a_checks.md`) · §3.13.2 · `doc-work` · `doc-verify` |
+| **변경 대상** | 체계 §4.6 표(`041_checks.md`) · §3.13.2 · `doc-work` · `doc-verify` |
 | **계기** | 조율형 [`completed_section_rollover`](../../../../Works/completed_section_rollover/work_plan.md)<!--r198435804101--> — **Phase B** |
 | **성격** | 새 검사 코드는 **세 목록에 함께** 들어가야 한다(`검사 D3`) |
 
@@ -19,7 +19,7 @@ tag: t969567190616
 
 ### 할 것
 
-- [x] `04a_checks.md` — `W12` 행
+- [x] `041_checks.md` — `W12` 행
 - [x] `doc-work` 검사 표 · `doc-verify` 검사 표 — 🔴 **셋이 부분집합이 되면 안 된다**
 - [x] §3.13.2 — *"부모 구간이 하나여도 진입점은 **색인**이다"* 한 줄
 - [x] 변경 로그 `v8.64`

@@ -13,7 +13,7 @@ tag: t962060401758
 | **조율** | [`generated_index_head_region`](../../../../Works/generated_index_head_region/work_plan.md)<!--r253332678824--> |
 | **변경 대상** | `convert_links()` · `_head_table_end()` 신설 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

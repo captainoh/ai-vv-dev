@@ -6,7 +6,7 @@ tag: t672624951866
 source:
   - documents/Works/rule_monitoring_introduction/work_task.md
   - documents/Implementation/rule_monitoring/spec_layer/feature_plan.md
-  - documents/SDD/SDD_Top.md
+  - documents/SDD/000_SDD_ai_agent_skills.md
 ---
 
 # `Implementation` 에 «Unit 층» 문서가 필요한가 — 조사

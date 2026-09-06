@@ -5,8 +5,8 @@ status: closed
 tag: t597015872490
 source:
   - skills/doc-work/SKILL.md
-  - documents/documentation_system/03a_chain.md
-  - documents/SDD/sub/SDD_skills.md
+  - documents/documentation_system/031_chain.md
+  - documents/SDD/sub/030_SDD_skills.md
 ---
 
 # 사슬의 넷째 층에 skill 을 세운다 — 표기 통일과 함께

@@ -73,7 +73,7 @@ tag: t793443466813
 이 판으로 낡았다. 정리는 [`Project_Task`](../../Project_Task.md)<!--r589388193006--> **예정 26**.
 
 경위: [`Implementation/documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> Phase 3 ·
-산출물 [`SDD_Top`](../../SDD/SDD_Top.md)<!--r480729162539-->
+산출물 [`SDD_Top`](../../SDD/000_SDD_ai_agent_skills.md)<!--r480729162539-->
 
 ## 용어 요약표
 

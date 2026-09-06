@@ -8,7 +8,7 @@ tag: t846568812936
 # AI CLI 통합 Skill/Agent Git 저장소 설계 개선 사항
 
 - **최종 검토일**: 2026-06-13
-- **검토 대상 문서**: `documents/SDD/sub/SDD_deploy.md` (타입형 manifest 아키텍처)
+- **검토 대상 문서**: `documents/SDD/sub/010_SDD_deploy.md` (타입형 manifest 아키텍처)
 - **상태**: 분석 및 검토 완료 (개선 사항 반영 대기)
 
 ---

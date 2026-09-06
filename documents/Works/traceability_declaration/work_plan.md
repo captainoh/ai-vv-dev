@@ -9,11 +9,11 @@ tag: t988707464915
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계 §3.4.2](../../documentation_system/03a_chain.md)<!--r399211200371--> · [Traceability](../../Traceability.md)<!--r180225282494--> · `SyRS` · `SDD` 4문서 · `check_docs.py` |
+| **변경 대상** | [체계 §3.4.2](../../documentation_system/031_chain.md)<!--r399211200371--> · [Traceability](../../Traceability.md)<!--r180225282494--> · `SyRS` · `SDD` 4문서 · `check_docs.py` |
 | **대기열** | 사용자 요청 (2026-08-28) |
 | **진척** | [work_task.md](work_task.md)<!--r398590690202--> · 결과는 [walkthrough](walkthrough.md)<!--r858737721052--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/00_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---

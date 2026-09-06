@@ -4,7 +4,7 @@ updated: 2026-08-22
 status: closed
 tag: t168734909517
 source:
-  - documents/documentation_system/03_documents.md
+  - documents/documentation_system/030_documents.md
 ---
 
 # 사슬 문서가 대기열을 가리키지 않게 한다 — 계획

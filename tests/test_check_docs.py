@@ -1878,7 +1878,7 @@ class TestChainSeries(Base):
     HIST = "\n## 변경이력\n\n- x\n"
 
     def chain(self, kind: str, implements: "str | None",
-              body: str = "", rel: str = "documents/SDD/SDD_Top.md",
+              body: str = "", rel: str = "documents/SDD/000_SDD_ai_agent_skills.md",
               entry: bool = True) -> list:
         fm = f"---{chr(10)}type: {kind}{chr(10)}updated: 2026-08-17{chr(10)}status: reviewed{chr(10)}"
         # 🔴 「형태」와 사슬 판정은 «진입점 선언» 이 연다 (v8.184)
@@ -2207,7 +2207,7 @@ class TestHeaderRows(Base):
 
     def test_form_row_is_required_for_the_series_entry(self):
         """🔴 「형태」는 «계열의 진입점» 이 밝힌다 (v8.184) — 종전에는 `type: sdd_top` 이었다."""
-        found = self.find(self.head("상위"), rel="documents/SDD/SDD_Top.md",
+        found = self.find(self.head("상위"), rel="documents/SDD/000_SDD_ai_agent_skills.md",
                           type_="sdd", status="reviewed", entrypoint="file")
         self.assertIn("D12", found)
 

@@ -4,7 +4,7 @@ updated: 2026-08-23
 status: closed
 tag: t693300306861
 source:
-  - documents/documentation_system/03_documents.md
+  - documents/documentation_system/030_documents.md
   - documents/OCD/OCD.md
 ---
 
@@ -52,7 +52,7 @@ source:
 | 대상 | 영향 | 조치 |
 |------|------|------|
 | `OCD.md` §2 | 행 1 형태 1곳 | 범위 형태로 |
-| `SDD/sub/SDD_tag_tool.md` | 행 1 형태 1곳 | **그대로 둔다** — 주인도 작업도 없다 |
+| `SDD/sub/050_SDD_tag_tool.md` | 행 1 형태 1곳 | **그대로 둔다** — 주인도 작업도 없다 |
 | 검사기 | 없음 | 「뜻」이라 기계가 못 가른다(`v8.119` 판단) |
 
 ## 5. 검증 계획

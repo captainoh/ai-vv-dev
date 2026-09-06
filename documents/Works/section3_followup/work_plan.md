@@ -5,8 +5,8 @@ status: closed
 tag: t175097183947
 source:
   - documents/documentation_system/templates.md
-  - documents/documentation_system/03a_chain.md
-  - documents/documentation_system/03b_non_chain.md
+  - documents/documentation_system/031_chain.md
+  - documents/documentation_system/032_non_chain.md
 ---
 
 # §3 재번호의 파급 정리 — 계획

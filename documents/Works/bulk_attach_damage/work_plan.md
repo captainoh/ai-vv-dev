@@ -4,7 +4,7 @@ updated: 2026-08-26
 status: closed
 tag: t889289479632
 source:
-  - documents/documentation_system/04a_checks.md
+  - documents/documentation_system/041_checks.md
   - scripts/check_docs.py
 ---
 

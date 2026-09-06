@@ -10,7 +10,7 @@ source: [scripts/check_docs.py]
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §4.6([`04a_checks.md`](../../documentation_system/04a_checks.md)) · `SDD §2.4`·§10 · `SyRS §3` |
+| **변경 대상** | 체계 §4.6([`041_checks.md`](../../documentation_system/041_checks.md)) · `SDD §2.4`·§10 · `SyRS §3` |
 | **진척** | [work_task.md](work_task.md)<!--r545506895892--> · 결과는 [walkthrough](walkthrough.md)<!--r921902869894--> |
 | **흡수** | `Project_Task` **예정 56**(`검사 W3` 설명 구체화) |
 

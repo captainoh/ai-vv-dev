@@ -44,7 +44,7 @@ tag: t692524747765
 ### 2.2 새 단서가 또 다른 면죄부가 될 뻔했다
 
 첫 판은 *"상위에 같은 경로가 산다"* 로만 적었다.
-확인해 보니 그 「상위」가 **남의 저장소**였다 — `firebase_proj` 의 `documents/SDD/SDD_Top.md` 는
+확인해 보니 그 「상위」가 **남의 저장소**였다 — `firebase_proj` 의 `documents/SDD/000_SDD_ai_agent_skills.md` 는
 `ai_agent_skills/` 에 있는 파일이다.
 
 **자리를 안 밝히면 「괜찮다」로 읽힌다.** 그래서 `` `triangle_game/` `` 처럼 **어디인지** 적게 했다.

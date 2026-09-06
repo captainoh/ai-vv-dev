@@ -13,7 +13,7 @@ tag: t727443723809
 | **경위** | [`comment_code_consistency`](../Works/comment_code_consistency/work_plan.md)<!--r144251768457--> 0단 |
 | **재는 도구** | 같은 폴더의 `count_comment_refs.py` — 일회용 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 ---
@@ -60,7 +60,7 @@ python documents/Works/comment_code_consistency/count_comment_refs.py --root . -
 |---|---|--:|
 | 자릿수밖 | `SR-99`·`SR-0001`·`SR-2` — **자릿수 규약을 설명**하는 자리 | 3 |
 | 역사서술 | *「검사 `D7` 을 대체한다」* — **지금 없어도 맞는** 문장 | 4 |
-| 번호없는제목 | `체계 §8`·`§9` — 그 파일이 **번호 없는 제목**을 쓴다고 주석이 스스로 밝힌다 | 3 |
+| 번호없는제목 | `체계 §9`·`§9` — 그 파일이 **번호 없는 제목**을 쓴다고 주석이 스스로 밝힌다 | 3 |
 | 예시문자열 | 백틱 안에서 **표기 변환**을 보이는 자리 | 2 |
 
 🔴 **「시험 자리」는 제외가 «아니다».** 처음에 `tests/` 를 제외로 두었더니
@@ -70,7 +70,7 @@ python documents/Works/comment_code_consistency/count_comment_refs.py --root . -
 
 | 어디 | 인용 | 실제 |
 |---|---|---|
-| `tests/test_change_contract.py:356` | `체계 §3.12.3` | **`§3.13.3`** |
+| `tests/test_change_contract.py:356` | `체계 §4.12.3` | **`§3.13.3`** |
 | `tests/test_check_docs.py:1007` | 같음 | 같음 |
 | `tests/test_check_docs.py:1094` | 같음 | 같음 |
 
@@ -105,7 +105,7 @@ python documents/Works/comment_code_consistency/count_comment_refs.py --root . -
 
 | 용어 | 쉬운 설명 |
 |---|---|
-| 인용 | 주석이 **문서의 무엇을 가리키는** 표기(`체계 §4.1.1` 등) |
+| 인용 | 주석이 **문서의 무엇을 가리키는** 표기(`체계 §5.1.1` 등) |
 | 정본밖 | 인용한 것이 **실제 문서에 없는** 상태 |
 | 제외 규칙 | 기계가 짚은 것 중 **결함이 아닌 것**을 골라내는 조건 |
 | 정밀도 | 기계가 짚은 것 중 **진짜인 비율** |

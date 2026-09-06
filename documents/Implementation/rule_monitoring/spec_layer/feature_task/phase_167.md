@@ -13,7 +13,7 @@ tag: t119696266501
 | **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` · `SyRS/CHANGELOG.md` |
 | **경위** | [`syrs_rationale_extract`](../../../../Works/syrs_rationale_extract/walkthrough.md)<!--r332896180787--> — `Q-89` |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
 
 ---
 

@@ -6,7 +6,7 @@ tag: t376199846841
 source:
   - scripts/check_docs.py
   - scripts/gen_module_task.py
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/042_non_chain.md
 ---
 
 # 완료 구역 «분리 방식» 을 검사가 보게 한다 — 계획
@@ -15,10 +15,10 @@ source:
 |------|------|
 | 무엇 | 「나누었는가」를 묻는 `검사 W13` 신설 · `검사 W12` 판정 원천 확장 · 생성기 원천 확보 |
 | 왜 | 🔴 **규격은 있고 장치가 없다** — 진입점에 항목을 쌓아도, 발췌를 지워도 통과한다 |
-| 상위 링크가 없는 이유 | 규격을 이행하는 것이 아니라 **그 장치를 만드는** 작업이다([체계 §4.9]<!--r333758366061-->) |
+| 상위 링크가 없는 이유 | 규격을 이행하는 것이 아니라 **그 장치를 만드는** 작업이다([체계 §5.9]<!--r333758366061-->) |
 | 되는 항목 | `Project_Task.md` §1 진행 중 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
 
 ---
 
@@ -48,14 +48,14 @@ source:
 | `검사 W12` 원천 확장 · `검사 W13` 신설 · 생성기 구간 인식 | 구간 색인 ↔ 항목 파일 **대조**(예정 53) |
 | `triangle_game` 초기 구간의 **항목 파일 승격** | `ai_agent_skills`·`md_to_video` — **module 이 없다** |
 
-**소급 예외는 한 곳만 연다** — module 을 가진 저장소의 초기 구간이다([체계 §0.1]<!--r157026667174-->).
+**소급 예외는 한 곳만 연다** — module 을 가진 저장소의 초기 구간이다([체계 §1.1]<!--r157026667174-->).
 
 ## 4. 조율표 — 이 작업의 자리
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | A | `검사 W12`·`W13` · 생성기 구간 인식 | [`doc_checker` Phase 94](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_94.md)<!--r460530328204--> |
-| B | [체계 §3.13.2]<!--r263143846134--> · §4.6 검사 표 | [`documentation_system` Phase 96](../../Implementation/documentation_system/doc_rules/feature_task/phase_96.md)<!--r248963016326--> |
+| B | [체계 §4.13.2]<!--r263143846134--> · §4.6 검사 표 | [`documentation_system` Phase 96](../../Implementation/documentation_system/doc_rules/feature_task/phase_96.md)<!--r248963016326--> |
 | C | `doc-work`·`doc-verify` 검사 표 | [`doc_procedure` Phase 11](../../Implementation/skills/doc_procedure/feature_task/phase_11.md)<!--r586340073387--> |
 | D | 초기 구간 10건 승격 · 발췌 재생성 | **여기**(이 폴더) |
 | E | 판정·기록 | **여기** |

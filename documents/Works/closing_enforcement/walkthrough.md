@@ -13,7 +13,7 @@ tag: t562391860545
 | 결과 | 마감 시점 되먹임이 생겼다 — 실물 주입에서 **`D5`·`W8` 증가를 그 자리에서** 잡았다 |
 | 자리 | 여기 · [`hooks`](../../Implementation/rule_monitoring/hooks/feature_task/phase_71.md)<!--r160621845226--> · [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_72.md)<!--r597995148419--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의**(상태 표시 전용)
 
 ---
 

@@ -40,7 +40,7 @@ tag: t972410997927
 
 ## 등재처 넷을 함께 고쳤다
 
-`CODE_ORDER` · `04a_checks.md`(체계 §4.6) · `doc-verify` 의 검사 표 · `doc-work` 의 검사 표 ·
+`CODE_ORDER` · `04a_checks.md`(체계 §5.6) · `doc-verify` 의 검사 표 · `doc-work` 의 검사 표 ·
 `Guide/system_internals.md` 의 검사 코드 범위(검사 `D8`~`D40`).
 
 **`검사 D3` 가 다섯을 한꺼번에 짚어 자리를 알려 줬다** —

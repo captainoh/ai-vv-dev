@@ -275,7 +275,7 @@ class DesignHeaderToSyrs(unittest.TestCase):
 class SrIdWidth(unittest.TestCase):
     """`SR` ID 자릿수가 바뀌어도 계약이 도는가 — 체계 v8.33.
 
-    새로 시작하는 프로젝트는 `SR-0001` 4자리를 쓴다(체계 §3.2.1).
+    새로 시작하는 프로젝트는 `SR-0001` 4자리를 쓴다(체계 §4.2.1).
     🔴 이 저장소는 2자리라 **여기서 재지 않으면 4자리는 아무도 확인하지 않는다.**
     """
 
@@ -315,7 +315,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
     WORK = "# doc-work\n\n## 1.2 자리\n"
 
     def _seed(self, r):
-        r.write("documents/documentation_system/010_scope.md", self.SCOPE)
+        r.write("documents/documentation_system/020_scope.md", self.SCOPE)
         r.write("skills/doc-place/SKILL.md", self.PLACE)
         r.write("skills/doc-work/SKILL.md", self.WORK)
         r.commit()
@@ -324,7 +324,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
         """축을 고치고 skill 을 안 고치면 «남아 있는» 지적이어야 한다."""
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/documentation_system/010_scope.md",
+            r.write("documents/documentation_system/020_scope.md",
                     self.SCOPE + "\n판별 기준을 산출물로 바꾼다. 도구형도 같다.\n")
             self.assertIn("doc-system-axis-to-skill", r.pending(),
                           "v7.22 형태의 변경을 규칙이 짚지 못했다")
@@ -333,7 +333,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
         """skill 을 함께 고치면 접힌다 — 과잉 지적을 막는다."""
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/documentation_system/010_scope.md",
+            r.write("documents/documentation_system/020_scope.md",
                     self.SCOPE + "\n판별 기준을 산출물로 바꾼다. 도구형도 같다.\n")
             r.write("skills/doc-place/SKILL.md", self.PLACE + "\n산출물로 가른다\n")
             r.write("skills/doc-work/SKILL.md", self.WORK + "\n산출물로 가른다\n")
@@ -347,7 +347,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
         """
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/documentation_system/010_scope.md",
+            r.write("documents/documentation_system/020_scope.md",
                     self.SCOPE + "\n색 원은 상태 전용이다.\n")
             self.assertNotIn("doc-system-axis-to-skill", r.fired(),
                              "축과 무관한 변경에서 규칙이 깨어났다")
@@ -355,7 +355,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
 class FoldedWorkTask(unittest.TestCase):
-    """`feature_task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §3.13.3 (v8.38).
+    """`feature_task` 가 폴더로 나뉘어도 계약이 도나 — 체계 §4.13.3 (v8.38).
 
     🔴 조건이 «파일 이름» 으로 걸려 있으면 분할 순간 규칙이 **조용히 죽는다.**
        경보가 없으므로 죽은 줄도 모른다.
@@ -442,7 +442,7 @@ class PhaseToFeaturePlan(unittest.TestCase):
     """`phase-to-feature-plan` — Phase 를 더하면 그 Feature 계획서를 보라 (2026-08-15).
 
     🔴 **침묵 쪽이 판정선이다.** `Works/*/work_task.md` 에서 발화하면
-       그쪽에는 Feature 계획서가 없어 지적이 전부 노이즈가 되고, 곧 무시된다(체계 §6).
+       그쪽에는 Feature 계획서가 없어 지적이 전부 노이즈가 되고, 곧 무시된다(체계 §7).
 
     계기: `doc_checker` 의 Phase 17개 중 계획서가 아는 것이 **7개**였다
           (`documents/Analysis/feature_plan_coverage.md`).

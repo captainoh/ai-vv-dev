@@ -12,7 +12,7 @@ tag: t691303279120
 | 무엇을 했나 | 한 상수가 끄던 판정 셋을 **검사마다 따로** 물어 갈랐다 |
 | 결과 | 체계 `v8.128` · 색인 **169행**에 열쇠 · 시험 617 → **621 전부 통과** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다
 
 ---
 
@@ -55,7 +55,7 @@ tag: t691303279120
 
 | 단계 | 자리 | 한 것 |
 |---|---|---|
-| A | [Phase 143](../../Implementation/documentation_system/doc_rules/feature_task/phase_143.md)<!--r389736577164--> | 체계 §4.3.1 소절 · `SDD §13.2` · `검사 W2` 행 |
+| A | [Phase 143](../../Implementation/documentation_system/doc_rules/feature_task/phase_143.md)<!--r389736577164--> | 체계 §5.3.1 소절 · `SDD §13.2` · `검사 W2` 행 |
 | B | [Phase 144](../../Implementation/documentation_system/doc_rules/feature_task/phase_144.md)<!--r631177474801--> | `_key_of()` · 재생성 · 머리글 표 1건 |
 | C | [Phase 146](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_146.md)<!--r574636738737--> | 면제 갈래 · 죽은 목록 정리 · 시험 넷 |
 

@@ -14,7 +14,7 @@ tag: t940883431707
 | **차단 요소** | 없음 |
 | **진입점** | [계획](work_plan.md)<!--r581297573198--> · 결과는 [walkthrough](walkthrough.md)<!--r851344896750--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 
 > **조율표는 [계획 §4](work_plan.md)<!--r581297573198--> §4 가 갖는다** — 여기 옮겨 적지 않는다.
 
@@ -32,7 +32,7 @@ tag: t940883431707
 - [x] `CLOSING_UNIT` 정규식 — `Work_Task.md` 또는 `Work_Task/phase_NN.md`
 - [x] `SDD` 02 · `doc-verify`·`doc-work` 의 `W11` 행 → [Phase 89](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md)<!--r373613996262-->
 
-## Phase A — [체계 §3.13.1]<!--r498091526149--> 정정 ✅ (2026-08-16 · v8.57)
+## Phase A — [체계 §4.13.1]<!--r498091526149--> 정정 ✅ (2026-08-16 · v8.57)
 
 - [x] 축을 「닫히는가」로 · 판 `v8.57` · `Changelog/` 한 파일 · `templates` 예시
 - [x] [Phase 88](../../Implementation/documentation_system/doc_rules/feature_task/phase_88.md)<!--r435803299210--> 에 정정 배너 → [Phase 89](../../Implementation/documentation_system/doc_rules/feature_task/phase_89.md)<!--r255324896133-->
@@ -40,7 +40,7 @@ tag: t940883431707
 ## Phase C — 이행·정정 ✅ (2026-08-16)
 
 - [x] `Project_Task.md` 「진행 중」 안내 문구 교체
-- [x] 박제 정정 3건([체계 §5.3]<!--r667619027834--> (c)) — `v8.56` 로그 · Phase 88 · 앞 조율형 2문서
+- [x] 박제 정정 3건([체계 §6.3]<!--r667619027834--> (c)) — `v8.56` 로그 · Phase 88 · 앞 조율형 2문서
 - [x] **161차** 등재
 
 ## Phase D — 검사·마감 ✅ (2026-08-16)

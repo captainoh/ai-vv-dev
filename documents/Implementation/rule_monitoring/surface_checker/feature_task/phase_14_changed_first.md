@@ -13,7 +13,7 @@ tag: t324073135890
 | **변경 대상** | `scripts/check_surface.py` — `run_one` · `scripts/gen_surface_prompt.py` — `FORMAT` · `SDD` §3.11 |
 | **경위** | 사용자 지적(2026-08-28) — *"요구 표의 요구 칸을 외부 검토자가 검토할 수 있어야 한다"* |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 볼드 — **가장 자주 틀리는 곳** · 🟢 **통과**
 
 ---

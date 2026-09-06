@@ -14,7 +14,7 @@ tag: t366429586384
 | 차수 | 429차 |
 | 계획 | [work_plan.md](work_plan.md)<!--r549883323358--> · [work_task.md](work_task.md)<!--r487087804047--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **예상 밖**은 볼드로 적는다 · 🟢 **끝남·통과**
 
 ---

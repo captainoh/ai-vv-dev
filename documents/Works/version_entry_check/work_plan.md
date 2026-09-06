@@ -4,7 +4,7 @@ updated: 2026-08-17
 status: closed
 tag: t363000501693
 source:
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
   - scripts/check_docs.py
 ---
 
@@ -17,7 +17,7 @@ source:
 | **변경 대상** | 04_format.md §4.2.5<!--r619387331328--> · `Changelog/` · `check_docs.py` |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 68** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용
 
 ---
 

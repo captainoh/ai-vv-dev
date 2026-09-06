@@ -18,6 +18,7 @@ OCD = """---
 type: ocd
 updated: 2026-08-26
 status: draft
+entrypoint: file
 ---
 
 # OCD

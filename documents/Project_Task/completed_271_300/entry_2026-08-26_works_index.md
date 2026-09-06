@@ -67,7 +67,7 @@ tag: t210011721356
 
 | 어디 | 무엇 |
 |---|---|
-| 체계 §3.8.9 · §4.2.0 · §4.2.4 | 규격 — [Phase 164](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_164.md)<!--r149291250225--> |
+| 체계 §4.8.9 · §4.2.0 · §4.2.4 | 규격 — [Phase 164](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_164.md)<!--r149291250225--> |
 | `gen_works_index.py` · `check_all` 11단계 | 장치 — [Phase 165](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md)<!--r375547496401--> |
 | `doc-work` §2.7 · `doc-verify` §1 | 절차 — [Phase 166](../../Implementation/skills/doc_procedure/feature_task/phase_166.md)<!--r292794355865--> |
 

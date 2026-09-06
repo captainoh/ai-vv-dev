@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """SessionStart hook — 세션을 시작할 때 `session_handoff/` 를 보여 준다.
 
-체계 §1.4 (1) 은 *"세션을 시작하면 session_handoff/ 를 읽고 · 판정하고 · 닫는다"* 로 정한다.
+체계 §2.4 (1) 은 *"세션을 시작하면 session_handoff/ 를 읽고 · 판정하고 · 닫는다"* 로 정한다.
 🔴 그런데 2026-07-31 세션에서 그 절차가 발동하지 않았다 —
    규칙은 작업공간 CLAUDE.md WP-3.6 에 적혀 있었는데도 지켜지지 않았다.
 
@@ -35,16 +35,16 @@ from pathlib import Path
 
 DOCS_DIR = "documents"
 HANDOFF_DIR = "session_handoff"      # <project>/documents/session_handoff/
-ACTIVE_FILE = "session_handoff.md"   # 활성 파일 — 이름이 고정이다 (체계 §1.4 v8.169)
+ACTIVE_FILE = "session_handoff.md"   # 활성 파일 — 이름이 고정이다 (체계 §2.4 v8.169)
 MAX_SHOW = 10          # 이보다 많으면 접는다. 목록이 길면 그것대로 안 읽힌다
 
-# 이만큼 지난 활성 파일은 «오래됐다» 고 덧붙인다 (체계 §1.4 v8.47).
+# 이만큼 지난 활성 파일은 «오래됐다» 고 덧붙인다 (체계 §2.4 v8.47).
 #   🔴 여전히 판정하지 않는다 — 「N일 됐다」 만 적고 «닫으라고 하지 않는다».
 #      §1.4 (1) 은 «자기 프로젝트» 것만 판정하게 하므로, 다른 프로젝트 것은
 #      이 hook 도 사람도 닫을 «권한이 없다». 알리는 것이 할 수 있는 전부다.
 #   실측(2026-08-14): 닫힌 9건은 평균 1.8일 살았는데 활성 3건 중 둘이 31일·15일이었다.
 #      31일짜리는 그 프로젝트를 안 열어서 «판정 대상이 된 적이 없다».
-#   🔴 14 는 첫 값이라 근거가 얇다. 관측한 뒤 조정한다(체계 §4.6.2).
+#   🔴 14 는 첫 값이라 근거가 얇다. 관측한 뒤 조정한다(체계 §5.6.2).
 STALE_DAYS = 14
 DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 
@@ -117,7 +117,7 @@ def main() -> int:
         return 0                                   # 남은 것이 없으면 아무 말도 하지 않는다
 
     fm = read_frontmatter(active)
-    print("[session_handoff] 열려 있는 재개 문서가 있다 — 체계 §1.4 (1) 을 밟을 것")
+    print("[session_handoff] 열려 있는 재개 문서가 있다 — 체계 §2.4 (1) 을 밟을 것")
     print("  세션 시작 절차: 읽는다 → Project_Task 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
     print("    · 그 §3 이 «색인 표» 면 Project_Task/ 아카이브를 연다 — 최근 것이 가장 높은 구간 위쪽에 있다")
     bits = [f"{k}: {fm[k]}" for k in ("status", "updated") if k in fm]
@@ -126,7 +126,7 @@ def main() -> int:
         bits.append(f"{n}일 됐다")
     tail = f"   ({' · '.join(bits)})" if bits else ""
     print(f"  - {DOCS_DIR}/{HANDOFF_DIR}/{ACTIVE_FILE}{tail}")
-    print("  🔴 이 저장소의 것이다 — 판정도 마감도 이 세션의 몫이다(체계 §1.4).")
+    print("  🔴 이 저장소의 것이다 — 판정도 마감도 이 세션의 몫이다(체계 §2.4).")
     if n is not None and n >= STALE_DAYS:
         print(f"  {STALE_DAYS}일이 넘었다 — 작업을 시작하기 «전» 에 판정할 것.")
         print("    닫으라는 뜻이 아니다. 판정은 Project_Task 가 근거를 준다.")

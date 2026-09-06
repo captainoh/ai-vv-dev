@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r693531451026--> · 결과는 [walkthrough](walkthrough.md)<!--r744670587007--> |
 | **대기열** | 없음 — 주석 감사가 곁가지로 찾아냈다([`comment_code_consistency`](../comment_code_consistency/work_plan.md)<!--r144251768457-->) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---
@@ -47,7 +47,7 @@ source:
 ## 3. `H10` — 마감 쪽을 옮긴 근거
 
 - **번호는 순서다** — 표면이 08-25 에 먼저 받았다. 08-30 것은 `H11` 이 맞다.
-- **늘린 쪽이 고친다**([체계 §5.4](../../documentation_system/050_lifecycle.md)<!--r612884306329-->).
+- **늘린 쪽이 고친다**([체계 §6.4](../../documentation_system/060_lifecycle.md)<!--r612884306329-->).
 - 고칠 파일이 적다 — 갱신 2 + 코드 2 = **4**(표면 쪽은 5).
 
 **박제 8건은 그대로 둔다** — 「그때 `H10` 이라 불렀다」는 그때의 사실이다.

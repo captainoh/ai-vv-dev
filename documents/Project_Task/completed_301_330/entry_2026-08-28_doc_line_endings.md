@@ -15,7 +15,7 @@ tag: t175955648063
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **통과**
 
 **`Q-148` 을 「넣는다」로 닫았다. 닻은 이 파일이 승계했다**(`t175955648063`).
@@ -34,7 +34,7 @@ CRLF 로 뒤집히는 사고가 **네 번** 났다. 요구 `SR-18` 이 세 번�
 
 | 무엇 | 자리 |
 |---|---|
-| `검사 E5` — 문서에 CR 바이트가 있나 | 체계 §4.6 `v8.151` · [Phase 170](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_170.md)<!--r460117355138--> |
+| `검사 E5` — 문서에 CR 바이트가 있나 | 체계 §5.6 `v8.151` · [Phase 170](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_170.md)<!--r460117355138--> |
 | `read_doc()` — 읽기를 한 자리로 | [Phase 27](../../Implementation/tag_tool/gen_tags/feature_task/phase_27.md)<!--r426608920880--> |
 
 **원인 제거가 검사보다 먼저였다** — 반대로 하면 검사가 울 때 생성기는 이미 멎은 뒤다.
@@ -50,7 +50,7 @@ CRLF 로 뒤집히는 사고가 **네 번** 났다. 요구 `SR-18` 이 세 번�
 | 무엇 | 값 |
 |---|---|
 | 소급 부담 | `.md` **1,427개 중 1개** — 125줄 중 **2줄** |
-| 등재처 | **넷** — 체계 §4.6 · `doc-verify` · `doc-work` · Guide 코드 표 |
+| 등재처 | **넷** — 체계 §5.6 · `doc-verify` · `doc-work` · Guide 코드 표 |
 | 시험 | **+6**(생성기 2 · 검사 4) → 전체 **888 통과 · 1 xfail** |
 | `검사 E5` | 저장소 전량 🟢 **0건** |
 

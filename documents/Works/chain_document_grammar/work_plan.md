@@ -5,7 +5,7 @@ status: closed
 tag: t603044293875
 source:
   - documents/Project_Task.md
-  - documents/documentation_system/031_chain.md
+  - documents/documentation_system/041_chain.md
   - scripts/surface_candidates.py
 ---
 
@@ -13,7 +13,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `체계 §3.2`·`§3.3` — 층별 «절 하나» 의 문법 |
+| **변경 대상** | `체계 §4.2`·`§3.3` — 층별 «절 하나» 의 문법 |
 | **진척** | [work_task.md](work_task.md)<!--r923967435733--> · 결과는 [walkthrough](walkthrough.md)<!--r747206122070--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 | **대기열** | `예정 91` — 새 번호를 내지 않는다 |

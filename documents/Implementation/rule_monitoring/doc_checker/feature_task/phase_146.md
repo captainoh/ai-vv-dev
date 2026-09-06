@@ -12,7 +12,7 @@ tag: t574636738737
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_docs.py` |
 | **경위** | 조율형 [`generated_index_exemption`](../../../../Works/generated_index_exemption/work_plan.md)<!--r841278902834--> — **단계 C** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **통과**
 
 ---
 

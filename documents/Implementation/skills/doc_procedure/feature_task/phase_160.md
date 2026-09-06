@@ -13,7 +13,7 @@ tag: t829594227331
 | **변경 대상** | `skills/doc-ocd/SKILL.md`(셋 제거) · `skills/doc-sdd/SKILL.md`(범위 표기) |
 | **경위** | [`question_check_overlap`](../../../../Works/question_check_overlap/walkthrough.md)<!--r685740255341--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
 
 ---
 

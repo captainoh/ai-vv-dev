@@ -13,7 +13,7 @@ tag: t985215099938
 | **변경 대상** | `scripts/check_surface.py` — `keep_answer` · `run_one` 출력 |
 | **경위** | [`surface_log_judged_doc`](../../../../Works/surface_log_judged_doc/walkthrough.md)<!--r422745128954--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
 
 ---
 

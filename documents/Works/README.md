@@ -12,7 +12,7 @@ tag: t489237488650
 |------|------|
 | **진입점** | [문서 지도](../README.md)<!--r230848911510--> · 차수 순은 [완료 이력](../Project_Task/) |
 | **성격** | **생성물이다** — 손으로 고치지 말고 아래 명령으로 다시 만든다 |
-| **규격** | [Works색인](../documentation_system/032_non_chain.md)<!--r837563644203--> |
+| **규격** | [Works색인](../documentation_system/042_non_chain.md)<!--r837563644203--> |
 
 > **이 색인은 «이름순» 이다.** *"무엇에 관한 issue 가 있었나"* 에 답한다.
 > *"언제 했나"* 는 완료 이력이 **차수 순**으로 답한다 — 축이 다르며 사본이 아니다.
@@ -80,7 +80,7 @@ tag: t489237488650
 | `doc_symbol_liveness`              | [문서가 가리키는 코드 심볼](doc_symbol_liveness/walkthrough.md)<!--r243475014676-->                                  | 2026-08-28 |
 | `doc_system_design_layer`          | [문서 체계를 설계·구현 층에 올린다](doc_system_design_layer/walkthrough.md)<!--r118128910821-->                         | 2026-08-09 |
 | `doc_system_migration`             | [`ai_agent_skills/documents` 문서 체계 마이그레이션 — 계획서](doc_system_migration/walkthrough.md)<!--r495649912224--> | 2026-08-02 |
-| `doc_system_rationale_extract`     | [체계 §3·§4 근거 추출](doc_system_rationale_extract/walkthrough.md)<!--r120315222175-->                         | 2026-08-05 |
+| `doc_system_rationale_extract`     | [체계 §4·§4 근거 추출](doc_system_rationale_extract/walkthrough.md)<!--r120315222175-->                         | 2026-08-05 |
 | `doc_system_refactor`              | [문서 체계 v7.12](doc_system_refactor/walkthrough.md)<!--r988797882420-->                                     | 2026-07-30 |
 | `doc_system_relocate`              | [체계 폴더 완결](doc_system_relocate/walkthrough.md)<!--r245522556625-->                                        | 2026-08-05 |
 | `doc_system_requirement`           | [문서 작성규칙을 요구 사슬에 올린다](doc_system_requirement/walkthrough.md)<!--r582142031823-->                          | 2026-08-09 |
@@ -93,8 +93,8 @@ tag: t489237488650
 | `feature_plan_drift`               | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964-->                           | 2026-08-15 |
 | `fence_mask_unification`           | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474-->                            | 2026-08-22 |
 | `foldered_doc_spec`                | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839-->                                      | 2026-08-06 |
-| `foldered_doc_spec_relocate`       | [폴더가 된 문서 규격을 체계 §3 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635-->                | 2026-08-06 |
-| `format_section_split`             | [체계 §4 분할](format_section_split/walkthrough.md)<!--r815210540462-->                                       | 2026-08-14 |
+| `foldered_doc_spec_relocate`       | [폴더가 된 문서 규격을 체계 §4 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635-->                | 2026-08-06 |
+| `format_section_split`             | [체계 §5 분할](format_section_split/walkthrough.md)<!--r815210540462-->                                       | 2026-08-14 |
 | `frontmatter_file_anchor`          | [파일 닻을 frontmatter 로 옮긴다](frontmatter_file_anchor/walkthrough.md)<!--r207916803877-->                     | 2026-08-23 |
 | `gen_tags_multi_root`              | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067-->                            | 2026-08-26 |
 | `generated_index_exemption`        | [생성 색인 면제를 «검사마다» 갈랐다](generated_index_exemption/walkthrough.md)<!--r691303279120-->                      | 2026-08-24 |
@@ -163,7 +163,7 @@ tag: t489237488650
 | `sdd_form_checks`                  | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639-->                                 | 2026-08-26 |
 | `sdd_rule_monitoring_split`        | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672-->                            | 2026-08-07 |
 | `section3_followup`                | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264-->                                     | 2026-08-19 |
-| `section3_renumber`                | [체계 §3 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874-->                           | 2026-08-19 |
+| `section3_renumber`                | [체계 §4 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874-->                           | 2026-08-19 |
 | `section_count_check`              | [구간 색인의 「항목 수」를 기계가 대조한다](section_count_check/walkthrough.md)<!--r153801566663-->                         | 2026-08-26 |
 | `skeleton_result_pointer`          | [골격 완료 보고의 «주소» 를 고쳤다](skeleton_result_pointer/walkthrough.md)<!--r494013555461-->                        | 2026-08-25 |
 | `skeleton_walkthrough_check`       | [골격 완료 보고를 잴 것인가](skeleton_walkthrough_check/walkthrough.md)<!--r935111442651-->                          | 2026-08-23 |
@@ -307,7 +307,7 @@ tag: t489237488650
 | `doc_symbol_liveness` | [문서가 가리키는 코드 심볼](doc_symbol_liveness/walkthrough.md)<!--r243475014676--> | 2026-08-28 |
 | `doc_system_design_layer` | [문서 체계를 설계·구현 층에 올린다](doc_system_design_layer/walkthrough.md)<!--r118128910821--> | 2026-08-09 |
 | `doc_system_migration` | [`ai_agent_skills/documents` 문서 체계 마이그레이션 — 계획서](doc_system_migration/walkthrough.md)<!--r495649912224--> | 2026-08-02 |
-| `doc_system_rationale_extract` | [체계 §3·§4 근거 추출](doc_system_rationale_extract/walkthrough.md)<!--r120315222175--> | 2026-08-05 |
+| `doc_system_rationale_extract` | [체계 §4·§4 근거 추출](doc_system_rationale_extract/walkthrough.md)<!--r120315222175--> | 2026-08-05 |
 | `doc_system_refactor` | [문서 체계 v7.12](doc_system_refactor/walkthrough.md)<!--r988797882420--> | 2026-07-30 |
 | `doc_system_relocate` | [체계 폴더 완결](doc_system_relocate/walkthrough.md)<!--r245522556625--> | 2026-08-05 |
 | `doc_system_requirement` | [문서 작성규칙을 요구 사슬에 올린다](doc_system_requirement/walkthrough.md)<!--r582142031823--> | 2026-08-09 |
@@ -315,6 +315,7 @@ tag: t489237488650
 | `document_set_fixation` | [작업 문서 3종 고정 (체계 v7.23·v7.24)](document_set_fixation/walkthrough.md)<!--r122453160231--> | 2026-08-02 |
 | `duplicate_anchor_guard` | [닻이 겹친 번호는 생성기가 손대지 않는다](duplicate_anchor_guard/walkthrough.md)<!--r169308424875--> | 2026-09-02 |
 | `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |
+| `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
 | `escape_damage_repair` | [이스케이프 손상 복구](escape_damage_repair/walkthrough.md)<!--r281799777411--> | 2026-08-28 |
@@ -323,8 +324,8 @@ tag: t489237488650
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
 | `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |
-| `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §3 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |
-| `format_section_split` | [체계 §4 분할](format_section_split/walkthrough.md)<!--r815210540462--> | 2026-08-14 |
+| `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §4 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |
+| `format_section_split` | [체계 §5 분할](format_section_split/walkthrough.md)<!--r815210540462--> | 2026-08-14 |
 | `frontmatter_file_anchor` | [파일 닻을 frontmatter 로 옮긴다](frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> | 2026-08-23 |
 | `frontmatter_updated_drift` | [frontmatter 한 줄이 파생 문서 여섯을 흔들었다](frontmatter_updated_drift/walkthrough.md)<!--r375492110798--> | 2026-08-31 |
 | `gen_tags_multi_root` | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067--> | 2026-08-26 |
@@ -417,7 +418,7 @@ tag: t489237488650
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
 | `sdd_unit_placement` | [`SDD` 층 기준을 «`Unit`» 으로 옮겼다](sdd_unit_placement/walkthrough.md)<!--r889375625898--> | 2026-09-02 |
 | `section3_followup` | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264--> | 2026-08-19 |
-| `section3_renumber` | [체계 §3 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
+| `section3_renumber` | [체계 §4 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
 | `section_count_check` | [구간 색인의 「항목 수」를 기계가 대조한다](section_count_check/walkthrough.md)<!--r153801566663--> | 2026-08-26 |
 | `section_number_uniqueness` | [아무도 안 가리킨 절이 겹친다](section_number_uniqueness/walkthrough.md)<!--r744670587007--> | 2026-08-30 |
 | `self_defined_in_list` | [목록 항목의 「그 자리 정의」를 예외로 받는다](self_defined_in_list/walkthrough.md)<!--r475604036336--> | 2026-09-02 |

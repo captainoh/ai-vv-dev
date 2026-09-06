@@ -14,7 +14,7 @@ implements: [DD-DS-01]
 | **계기** | 조율형 [`check_desc_from_code`](../../../../Works/check_desc_from_code/work_plan.md)<!--r939321341941--> — **B** |
 | **판** | `v8.110` · 변경로그는 [`Changelog/`](../../../../documentation_system/Changelog/change_log_2026-08-21_v8.110_check_promise_not_procedure.md)<!--r505400732852--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
 ---
 

@@ -65,7 +65,7 @@ class TestChainFilter(unittest.TestCase):
             self.assertFalse(any(rel.startswith(c) for c in H.CHAIN), rel)
 
     def test_chain_paths_included(self):
-        for rel in ("documents/OCD/OCD.md", "documents/SyRS/000_SyRS_ai_agent_skills.md",
+        for rel in ("documents/OCD/000_OCD_ai_agent_skills.md", "documents/SyRS/000_SyRS_ai_agent_skills.md",
                     "documents/SDD/rule_monitoring/02_overview.md"):
             self.assertTrue(any(rel.startswith(c) for c in H.CHAIN), rel)
 

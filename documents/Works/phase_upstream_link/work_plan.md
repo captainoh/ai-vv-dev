@@ -4,7 +4,7 @@ updated: 2026-08-30
 status: closed
 tag: t473814445352
 source:
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
   - scripts/check_docs.py
 ---
 
@@ -18,7 +18,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r706567716863--> · 결과는 [walkthrough](walkthrough.md)<!--r105457846145--> |
 | **대기열** | `Q-70` — **닫았다**(368차가 닻을 승계했다) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -76,12 +76,12 @@ source:
 | 포함 | 제외 |
 |------|------|
 | §4.1.1 계열 표 · §4.9 대상 · `check_upstream` · 시험 · 실물 8건 | `검사 D12` 에 `phase` 를 여는 것 |
-| 거짓 전제 세 자리 정정 | 박제 348건 — 소급하지 않는다([체계 §5.4](../../documentation_system/050_lifecycle.md)<!--r612884306329-->) |
+| 거짓 전제 세 자리 정정 | 박제 348건 — 소급하지 않는다([체계 §6.4](../../documentation_system/060_lifecycle.md)<!--r612884306329-->) |
 | | 변경 계약 규칙 신설 — 축이 달라 별도 항목으로 낸다 |
 
 ## 5. 자리 — 조율형이다
 
-고칠 자리가 둘이라 [체계 §3.8.8](../../documentation_system/032_non_chain.md)<!--r135776853986--> 의 조율형을 쓴다.
+고칠 자리가 둘이라 [체계 §4.8.8](../../documentation_system/042_non_chain.md)<!--r135776853986--> 의 조율형을 쓴다.
 
 | Phase | 어디 | 무엇 |
 |---|---|---|

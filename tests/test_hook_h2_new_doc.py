@@ -3,7 +3,7 @@
 
 🔴 이 층의 위험은 «안 뜨는 것» 이 아니라 «너무 뜨는 것» 이다.
    결함이 없어도 뜨는 유일한 발화라, 조건이 헐거우면 매 편집마다 울려
-   곧 무시된다(체계 §6). 그래서 침묵 조건에 시험을 더 많이 걸었다.
+   곧 무시된다(체계 §7). 그래서 침묵 조건에 시험을 더 많이 걸었다.
 
 `is_tracked` 는 실제 git 을 부른다 — 없으면 그 시험만 건너뛴다.
 """
@@ -212,7 +212,7 @@ class TestMain(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_doc_does_not_get_density_warnings(self):
-        """`W5`~`W7`·`R1` 은 신설이어도 내지 않는다 — 좁게 시작한다(체계 §4.6.2)."""
+        """`W5`~`W7`·`R1` 은 신설이어도 내지 않는다 — 좁게 시작한다(체계 §5.6.2)."""
         with TempRepo() as r:
             git(r.root, "init", "-q")
             body = "**아주** **강조가** **많은** **줄이다** — §4 를 본다\n" * 6

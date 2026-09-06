@@ -4,7 +4,7 @@ updated: 2026-08-30
 status: closed
 tag: t439171541243
 source:
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
   - scripts/check_docs.py
 ---
 
@@ -12,19 +12,19 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **무엇** | [체계 §4.1.1]<!--r561244327749--> 계열 표에 **두 계열**을 더하고 `검사 D12` 를 그만큼 넓힌다 |
+| **무엇** | [체계 §5.1.1]<!--r561244327749--> 계열 표에 **두 계열**을 더하고 `검사 D12` 를 그만큼 넓힌다 |
 | **왜** | 그 검사를 만들게 한 계기가 이 계열인데 **정작 빠진 채 닫혔다** |
 | **변경 대상** | 04_format.md §4.1.1<!--r561244327749--> · `scripts/check_docs.py` |
 | **진척** | [work_task.md](work_task.md)<!--r764064246879--> · 결과는 [walkthrough](walkthrough.md)<!--r582659611838--> |
 | **대기열** | `Q-70` — **부분 완료**로 갱신한다(§2) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
 
 ## 1. 배경 — 실측 (2026-08-30 스냅샷)
 
-`검사 D12` 는 2026-08-17 에 신설됐고 [체계 §4.1.1]<!--r561244327749--> 이 그 자리에서
+`검사 D12` 는 2026-08-17 에 신설됐고 [체계 §5.1.1]<!--r561244327749--> 이 그 자리에서
 *"다만 그 검사는 이 계열을 아직 재지 않는다 — `HEADER_ROWS` 에 이 계열이 없다"* 를 적어 두었다.
 
 | 계열 | 문서 | 후보 행과 실측 | 이번 판정 |
@@ -62,7 +62,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | [체계 §4.1.1]<!--r561244327749--> 계열 표 · `templates.md` | [`doc_rules` Phase 145](../../Implementation/documentation_system/doc_rules/feature_task/phase_145.md)<!--r334315950724--> |
+| A | [체계 §5.1.1]<!--r561244327749--> 계열 표 · `templates.md` | [`doc_rules` Phase 145](../../Implementation/documentation_system/doc_rules/feature_task/phase_145.md)<!--r334315950724--> |
 | B | `HEADER_ROWS` · `SDD` §2.4 · 회귀 | [`doc_checker` Phase 179](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_179.md)<!--r452703887078--> |
 | C | 실물 19건 · 기준선 · 마감 | **여기**(이 폴더) |
 

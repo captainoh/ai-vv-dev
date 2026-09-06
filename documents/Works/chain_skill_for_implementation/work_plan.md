@@ -5,7 +5,7 @@ status: closed
 tag: t597015872490
 source:
   - skills/doc-work/SKILL.md
-  - documents/documentation_system/031_chain.md
+  - documents/documentation_system/041_chain.md
   - documents/SDD/030_SDD_skills.md
 ---
 
@@ -55,7 +55,7 @@ source:
 
 | 무엇 | 값 |
 |---|---|
-| 규격 | `Implementation/<Feature>/` 가 기본, `<Unit>/` 한 단은 **선택**([체계 §1.1]<!--r675127520621-->) |
+| 규격 | `Implementation/<Feature>/` 가 기본, `<Unit>/` 한 단은 **선택**([체계 §2.1]<!--r675127520621-->) |
 | **이 저장소** | **전수 2단** — `Implementation/<Unit>/<Feature>/` |
 
 ## 4. 손대지 않는 둘

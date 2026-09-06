@@ -49,8 +49,8 @@ rules:
     title: 문서 체계의 «배치 판정 축» 을 고쳤다
     when:
       files:
-        - documents/documentation_system/010_scope.md
-        - documents/documentation_system/030_documents.md
+        - documents/documentation_system/020_scope.md
+        - documents/documentation_system/040_documents.md
       # 축을 건드린 변경에만 반응한다 — 색 원 규칙·서식만 손본 것은 뺀다
       content: ["도구형", "제품형", "판별", "산출물"]
     then:
@@ -72,7 +72,7 @@ rules:
       경위: documents/Analysis/skill_staleness_feasibility.md
 
       🔴 **「산출물」은 첫 실전에서 더했다** — 낱말 셋(도구형·제품형·판별)만으로는
-      2026-08-09 의 체계 §3.8 개정을 **놓쳤다**. 그 개정이 「판별」이 아니라 「판정」을 썼기 때문이다.
+      2026-08-09 의 체계 §4.8 개정을 **놓쳤다**. 그 개정이 「판별」이 아니라 「판정」을 썼기 때문이다.
       발화는 3 → 4 로 하나만 늘었다. **상상이 아니라 놓친 것을 보고 늘렸다.**
 
       🔴 **공통이 아니라 고유에 둔 근거** — skills/ 원본은 이 저장소에만 있다.
@@ -177,7 +177,7 @@ rules:
       # 값 첫 글자를 한글로 좁히면 14/14 로 정확히 그 표만 남는다.
       content_re: ['^\s+"[a-z_]+":\s+\("[가-힣]']
     then:
-      - path: documents/documentation_system/040_format.md
+      - path: documents/documentation_system/050_format.md
         what: |
           §4.1.1 계열 표에 그 계열의 행이 있는가 · 필수 행 이름이 코드와 같은가.
           🔴 표는 «사람이 읽는 이름» 으로도 계열을 적는다(「진입점 · 색인 · 지도」) —
@@ -194,11 +194,11 @@ rules:
       **사람에게 설명하는 자리**다. 계열이 또 갈릴 때 다시 본다.
 
   - id: header-rows-spec-to-code
-    title: 계열 표(체계 §4.1.1)에 type 을 밝힌 행을 고쳤다
+    title: 계열 표(체계 §5.1.1)에 type 을 밝힌 행을 고쳤다
     when:
-      files: ["documents/documentation_system/040_format.md"]
+      files: ["documents/documentation_system/050_format.md"]
       # 계열 표의 «type 을 밝힌» 행만 — 셋째 칸이 「이 절」이거나 체계 링크다.
-      # 실측(2026-08-30): 040_format.md 안에서 이 형태는 그 표의 3행뿐이다(오탐 0).
+      # 실측(2026-08-30): 050_format.md 안에서 이 형태는 그 표의 3행뿐이다(오탐 0).
       content_re: ['^\| \*\*`[a-z_]+`\*\* \|[^|]*\| (이 절|\[체계)']
     then:
       - path: scripts/check_docs.py

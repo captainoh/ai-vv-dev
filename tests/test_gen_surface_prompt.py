@@ -84,7 +84,7 @@ class TestSurfaceItems(unittest.TestCase):
 
 class TestBuild(unittest.TestCase):
     def setUp(self):
-        self.text = build(ROOT, "OCD", "documents/OCD/OCD.md")
+        self.text = build(ROOT, "OCD", "documents/OCD/000_OCD_ai_agent_skills.md")
 
     def test_guard_present(self):
         self.assertIn("파일을 만들거나 고치지 않는다", self.text)

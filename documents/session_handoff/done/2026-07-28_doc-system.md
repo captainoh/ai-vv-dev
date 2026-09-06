@@ -14,7 +14,7 @@ tag: t931676317867
 > (규칙: `ai_agent_skills/documents/documentation_system.md` §1.4).
 
 > [!NOTE]
-> **2026-07-29 완료 판정 — 닫는다** (체계 §1.4 · v7.11 절차의 **첫 적용**)
+> **2026-07-29 완료 판정 — 닫는다** (체계 §2.4 · v7.11 절차의 **첫 적용**)
 >
 > | 남긴 일 | 판정 근거 | 판정 |
 > |---|---|---|
@@ -102,7 +102,7 @@ claude --resume        # 또는 --continue
 | `ai_agent_skills` | `765b82a` v7.4: workspace-scoped session handoff; skillization plan | **0** |
 | `Dev_Wiki` | `f6a1466` Exclude firebase_proj (absorbed into triangle_game) | **0** |
 
-> **이 런북 자신은 git 밖이다** — 작업공간 루트는 저장소가 아니다(체계 §1.4).
+> **이 런북 자신은 git 밖이다** — 작업공간 루트는 저장소가 아니다(체계 §2.4).
 > 그래서 여기에 영속 가치가 있는 것을 담지 않는다. 정본은 §3 이 가리킨다.
 
 ### 되돌릴 지점

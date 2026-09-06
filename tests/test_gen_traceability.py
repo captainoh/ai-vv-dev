@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """사슬 집계 생성기 — 표 본문만 갈아 끼우고 «없는 단» 은 내지 않는다 (v8.152).
 
-🔴 `MRS` 는 실물이 «없다» — 도구형에는 그 층이 없기 때문이다(체계 §1.1).
+🔴 `MRS` 는 실물이 «없다» — 도구형에는 그 층이 없기 때문이다(체계 §2.1).
    그래서 「확장 가능하다」는 fixture 로만 잴 수 있다. 안 재면 미검증 주장이다.
 """
 from __future__ import annotations
@@ -92,7 +92,7 @@ def test_mrs_stage_appears_when_the_file_exists(tmp_path: Path) -> None:
     docs = tmp_path / "documents"
     (docs / "MRS").mkdir(parents=True)
     (docs / "MRS" / "MRS.md").write_bytes(
-        ("---\ntype: mrs\nupdated: 2026-08-28\nstatus: reviewed\n---\n\n"
+        ("---\ntype: mrs\nupdated: 2026-08-28\nstatus: reviewed\nentrypoint: file\n---\n\n"
          "# 시장 요구\n\n| ID | 요구 | 검증 |\n|---|---|---|\n"
          "| **MRS-0001** | 무엇을 판다 | 관찰 가능한 것 |\n").encode("utf-8"))
 

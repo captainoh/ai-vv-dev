@@ -1,4 +1,4 @@
-"""사슬 문서의 머리글 검사 — `검사 L2` 확장과 `검사 D12` 의 «빈 칸» (체계 §4.1.1).
+"""사슬 문서의 머리글 검사 — `검사 L2` 확장과 `검사 D12` 의 «빈 칸» (체계 §5.1.1).
 
 🔴 규격은 있었고 «재는 자리» 가 없었다 — 사슬 문서 8건을 아무 검사도 안 봤다.
 """
@@ -97,7 +97,7 @@ class PhaseUpstream(unittest.TestCase):
         self.assertEqual(self._l2("draft", "| **변경 대상** | `check_docs.py` |"), [])
 
     def test_박제는_건너뛴다(self):
-        """실물 361건 중 348건이 박제였다(2026-08-30 스냅샷) — 재면 소급이 되어 체계 §5.4 와 어긋난다."""
+        """실물 361건 중 348건이 박제였다(2026-08-30 스냅샷) — 재면 소급이 되어 체계 §6.4 와 어긋난다."""
         self.assertEqual(self._l2("closed", "| **계기** | 무엇 |"), [])
 
 
@@ -210,5 +210,5 @@ class ChainExistence(unittest.TestCase):
     def test_plain_section_reference_is_not_a_pointer(self):
         """🔴 정본 선언이 아닌 절 참조는 대상이 아니다 — 그것은 `R2` 의 몫이다."""
         doc = _load("documents/OCD/OCD.md", HEAD2.format(
-            t="ocd", rows="", body="규격은 [체계](../documentation_system/031_chain.md) §3.2 이다"))
+            t="ocd", rows="", body="규격은 [체계](../documentation_system/041_chain.md) §3.2 이다"))
         self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])

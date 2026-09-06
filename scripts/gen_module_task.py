@@ -3,7 +3,7 @@
 
 왜 생성기인가
   종전에는 **사람이 옮겨 적고** 검사 `D7` 이 뒤늦게 짚었다(실측 누락 4건).
-  옮기는 일 자체를 기계가 하면 «빠뜨렸나» 를 물을 필요가 없다(체계 §3.14.2 · v8.63).
+  옮기는 일 자체를 기계가 하면 «빠뜨렸나» 를 물을 필요가 없다(체계 §4.14.2 · v8.63).
 
   🔴 **copy 가 아니다.** 단순 복사로는 셋을 못 한다 —
      (1) 링크가 top 을 가리켜 깨진다 (2) 사라진 항목이 남는다 (3) 어긋남을 못 잡는다.
@@ -14,7 +14,7 @@
 
 어디에 쓰나
   `<module>/documents/module_task/completed_<구간>/entry_*.md`
-  구간 색인 `…/module_task/completed_<구간>.md` 는 **폴더 옆**에 선다(체계 §3.13.2).
+  구간 색인 `…/module_task/completed_<구간>.md` 는 **폴더 옆**에 선다(체계 §4.13.2).
 
 링크는 어떻게 하나
   그 저장소 «안» 을 가리키면 상대경로를 다시 쓰고,
@@ -228,7 +228,7 @@ def run(root: Path, apply: bool) -> int:
         if apply:
             for d in sorted((p for p in base.rglob("*") if p.is_dir()), reverse=True):
                 if not any(d.iterdir()):
-                    d.rmdir()                         # 빈 폴더 금지 (체계 §1.1)
+                    d.rmdir()                         # 빈 폴더 금지 (체계 §2.1)
 
     if stale:
         for rel in stale:
@@ -261,7 +261,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
     a = ap.parse_args()
     root = Path(a.root).resolve()
-    # 🔴 루트마다 돈다 — 발췌본은 «그 module 것» 이다(체계 §3.14.2)
+    # 🔴 루트마다 돈다 — 발췌본은 «그 module 것» 이다(체계 §4.14.2)
     codes = [run(r, apply=not a.check) for r in _doc_roots(root)]
     return max(codes) if codes else 0
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""`검사 D15` — Tag 표기와 참조 무결성 (체계 §4.3.1).
+"""`검사 D15` — Tag 표기와 참조 무결성 (체계 §5.3.1).
 
 🔴 «심은 결함» 으로 잰다. 안 걸리는 것을 확인해야 검사가 산다 —
    정상 표기가 조용한지도 함께 본다(대조군).
@@ -84,7 +84,7 @@ def test_reference_finds_its_anchor_across_axes(tmp_path: Path) -> None:
     (docs / "a.md").write_bytes((FM + "## 1. 절 [구성]<!--t478213905566-->\n").encode("utf-8"))
     sk = tmp_path / "skills" / "x"
     sk.mkdir(parents=True, exist_ok=True)
-    (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §1[구성]<!--r478213905566-->)\n").encode("utf-8"))
+    (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §2[구성]<!--r478213905566-->)\n").encode("utf-8"))
     out = C.check_tags(tmp_path, tmp_path / "skills")
     assert [f for f in out if "못 풀었다" in f.message] == []
 
@@ -96,13 +96,13 @@ def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
     (docs / "a.md").write_bytes((FM + "빈 문서\n").encode("utf-8"))
     sk = tmp_path / "skills" / "x"
     sk.mkdir(parents=True, exist_ok=True)
-    (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §1[구성]<!--r999999999999-->)\n").encode("utf-8"))
+    (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §2[구성]<!--r999999999999-->)\n").encode("utf-8"))
     out = C.check_tags(tmp_path, tmp_path / "skills")
     assert [f for f in out if "못 풀었다" in f.message] != []
 
 
 def test_anchor_in_profiles_is_seen(tmp_path: Path) -> None:
-    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §4.3.1 · v8.92).
+    """🔴 닻은 `documents/` 밖에도 있다 — `WP` 의 집은 `profiles/` 다(체계 §5.3.1 · v8.92).
 
     여기 넣지 않으면 그 ID 를 가리키는 참조 **전량**이 「닻이 없다」로 보고된다.
     """
@@ -134,7 +134,7 @@ def test_reference_without_any_anchor_still_reported(tmp_path: Path) -> None:
 
 
 
-# ── 자리 판정 — 링크와 Tag 가 겹치는 자리 (체계 §4.3.1 · v8.111) ──────────
+# ── 자리 판정 — 링크와 Tag 가 겹치는 자리 (체계 §5.3.1 · v8.111) ──────────
 
 
 def test_tag_inside_link_text_is_caught(tmp_path: Path) -> None:
@@ -160,14 +160,14 @@ ANCHORED = ("---\ntype: reference\nupdated: 2026-08-23\n"
 
 
 def test_link_to_anchored_md_without_key_is_caught(tmp_path: Path) -> None:
-    """심은 결함 — 목적지가 `.md` 인데 열쇠가 없다 (체계 §4.3.1 · v8.122).
+    """심은 결함 — 목적지가 `.md` 인데 열쇠가 없다 (체계 §5.3.1 · v8.122).
 
     🔴 판정 축은 «목적지» 다. 종전의 「표지 낱말 + §번호」는 표기의 «모양» 을 재어
        문서명을 백틱으로 감싸면 그대로 빠져나갔다(2026-08-23 실측 19건).
     """
     (tmp_path / "documents").mkdir(parents=True, exist_ok=True)
     (tmp_path / "documents" / "b.md").write_bytes(ANCHORED.encode("utf-8"))
-    out = _codes(tmp_path, "규격은 [체계 §4.6](b.md) 가 갖는다\n")
+    out = _codes(tmp_path, "규격은 [체계 §5.6](b.md) 가 갖는다\n")
     assert any("목적지가" in f.message for f in out)
 
 
@@ -185,7 +185,7 @@ def test_link_to_unanchored_md_is_quiet(tmp_path: Path) -> None:
     (tmp_path / "documents" / "b.md").write_bytes(
         "---\ntype: reference\nupdated: 2026-08-23\nstatus: draft\n---\n\n# 목적지\n"
         .encode("utf-8"))
-    assert _codes(tmp_path, "규격은 [체계 §4.6](b.md) 가 갖는다\n") == []
+    assert _codes(tmp_path, "규격은 [체계 §5.6](b.md) 가 갖는다\n") == []
 
 
 def test_link_with_key_is_quiet(tmp_path: Path) -> None:
@@ -201,10 +201,10 @@ def test_marker_outside_dictionary_is_quiet(tmp_path: Path) -> None:
 
 
 def test_backtick_example_is_quiet(tmp_path: Path) -> None:
-    """대조군 — 인라인 백틱 안의 «옛 표기 본보기» 는 잡지 않는다 (체계 §4.3.1 · v8.95)."""
+    """대조군 — 인라인 백틱 안의 «옛 표기 본보기» 는 잡지 않는다 (체계 §5.3.1 · v8.95)."""
     body = ("## 절 [구성]<!--t478213905566-->\n\n"
             "종전 표기는 `[[구성]<!--r478213905566-->](b.md)` 였다\n"
-            "그리고 `[체계 §4.6](b.md)` 도 더 쓰지 않는다\n")
+            "그리고 `[체계 §5.6](b.md)` 도 더 쓰지 않는다\n")
     assert _codes(tmp_path, body) == []
 
 def test_강조가_별명과_열쇠_사이에_끼면_잡는다(tmp_path: Path) -> None:

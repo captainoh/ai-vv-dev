@@ -16,7 +16,7 @@ tag: t414652450486
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢
 
 `doc-seed` 가 *「손으로 둘 것은 둘」* 이라 안내하는데 **따랐는지 아무도 재지 않았다.**
@@ -60,7 +60,7 @@ tag: t414652450486
 
 ## 등재할 자리가 다섯이었다
 
-`UNIVERSAL_CODES` → `CODE_DESC` → `CODE_ORDER` → 문서 셋(체계 §4.6 · `doc-verify` · `doc-work`)
+`UNIVERSAL_CODES` → `CODE_DESC` → `CODE_ORDER` → 문서 셋(체계 §5.6 · `doc-verify` · `doc-work`)
 → `system_internals` 의 범위 표기.
 
 **`검사 D3` 이 문서 쪽 셋을 잡아 줬고**, 코드 쪽 둘은 **출력이 안 나와서** 알았다.

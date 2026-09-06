@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r583579576765--> · 결과는 [walkthrough](walkthrough.md)<!--r475604036336--> |
 | **대기열** | `Project_Task` §2 의 `Q-189` — 이 작업으로 **닫는다** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -94,7 +94,7 @@ source:
 |---|---|---|
 | A | `own_identifiers` 에 목록 정의 패턴 | `scripts/check_docs.py` |
 | B | 시험 5건 | `tests/test_ref_marks.py` |
-| C | 예외 목록 (6) 추가 · **계수 삭제** | 체계 §4.6 |
+| C | 예외 목록 (6) 추가 · **계수 삭제** | 체계 §5.6 |
 | D | `doc-verify` 갱신 · 재배포 | `skills/` |
 | E | 우회 제거 | `md_to_video` |
 | F | 검사 묶음 · 회귀 시험 · 마감 | 13단계 |

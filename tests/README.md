@@ -41,7 +41,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
 | `test_change_contract.py` | `scripts/check_change_contract.py` — 공통 + **고유** 규칙 | `SR-30` |
 | `test_eol_write.py` | `scripts/`·`hooks/` 의 파일 쓰기 — **줄끝** | — |
-| `test_tag_width.py` | Tag 의 «숨은 번호» 가 폭·식별자 계산에서 빠지나 — 체계 §4.3.1 | — |
+| `test_tag_width.py` | Tag 의 «숨은 번호» 가 폭·식별자 계산에서 빠지나 — 체계 §5.3.1 | — |
 | `test_gen_tags.py` | `gen_tags.py` — Tag 사전이 실물을 비추나 · 펜스 제외 · **동기화 범위와 제외 표시** | — |
 | `test_check_d15.py` | `검사 D15` — 자릿수 · 하이픈 · 겹친 닻 · 닻 없는 참조 | — |
 | `test_ref_marks.py` | [SR-77]<!--r782320190186--> — 표지 사전을 저장소가 넓힌다 · **공용 정밀도**(개수를 적지 않는다) | — |
@@ -66,7 +66,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_gen_surface_prompt.py` | `gen_surface_prompt.py` — 표면 항목만 · 가드 · 방향 · **근거 순서** | `SR-44` |
 | `test_check_surface.py` | `check_surface.py` — 층·문서·절 판정 · 증분 · 지문 · 등급 · **규칙 자리** | `SR-44` |
 | `test_surface_hook.py` | hook `H10` — **스위치가 아니라 `cmd` 가 문지기다** · 비정상 종료 | `SR-45` |
-| `test_surface_grammar.py` | 문법 셋이 후보를 «좁히나» — 체계 §3.2.1·§3.3.2·§3.3.3 | `SR-43` |
+| `test_surface_grammar.py` | 문법 셋이 후보를 «좁히나» — 체계 §4.2.1·§3.3.2·§3.3.3 | `SR-43` |
 | `test_queue_order.py` | `검사 W8` — `Project_Task` §2 예정이 번호순인가 | `SR-32` |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |
 | `test_gen_works_index.py` | `scripts/gen_works_index.py` — **씨앗**·제목 껍질·결손·멱등성 | — |

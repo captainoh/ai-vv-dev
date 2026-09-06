@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """사슬 집계 생성기 — `documents/Traceability.md` 의 «표 본문» 만 갈아 끼운다.
 
-설계: `SDD` §2 · 체계 §4.2.0(`traceability` · v8.152)
+설계: `SDD` §2 · 체계 §5.2.0(`traceability` · v8.152)
 
 왜 생성기인가
   정본은 이미 기계가 읽는 자리에 있다 — `implements`·`verifies`·이행표.
-  손으로 적으면 사본이 되어 반드시 갈라진다(체계 §4.3 · 작업 원칙 WP-21).
+  손으로 적으면 사본이 되어 반드시 갈라진다(체계 §5.3 · 작업 원칙 WP-21).
 
 무엇을 «안» 하나
   🔴 계산을 새로 짜지 «않는다» — `check_docs` 의 것을 그대로 부른다.
@@ -33,8 +33,8 @@ HEAD_STAGE = "| 단 | 항목 | 이어짐 | 끊김 |\n|---|---:|---:|---:|\n"
 HEAD_BROKEN = "| 항목 | 어디서 멎나 |\n|---|---|\n"
 
 #: 사슬의 «단» — 위에서 아래로. 🔴 한 행이 한 단이라 `MRS` 는 «행 하나» 로 얹힌다.
-#:    체계 §3.1 이 `MRS-nnnn` · `documents/MRS/MRS.md` · 갱신으로 규격화해 두었다.
-#:    도구형에는 `MRS/` 가 없으므로 «없는 것이 정상» 이다 (체계 §1.1).
+#:    체계 §4.1 이 `MRS-nnnn` · `documents/MRS/MRS.md` · 갱신으로 규격화해 두었다.
+#:    도구형에는 `MRS/` 가 없으므로 «없는 것이 정상» 이다 (체계 §2.1).
 STAGES = ("MRS", "OCD", "SyRS", "SDD", "Impl", "Test")
 
 #: 🔴 «아래가 있는» 단만 끊김을 잰다. 마지막 단은 받을 아래가 없으므로
@@ -53,7 +53,9 @@ def collect(root: Path, docs: Path) -> dict:
     items: dict[str, list] = {}
     taken: dict[str, set] = {}
 
-    mrs = _load(root, "documents/MRS/MRS.md")
+    # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
+    #    박아 두면 개명이 이 단을 «조용히» 지운다.
+    mrs = C.entry_dirs(root, docs).get(docs / "MRS")
     if mrs is not None:                       # 🔴 없으면 그 단을 «아예 안 낸다»
         items["MRS"] = sorted(C._upper_ids(mrs, ("MRS-",)))
 
@@ -61,7 +63,7 @@ def collect(root: Path, docs: Path) -> dict:
     if scen:
         items["OCD"] = list(dict.fromkeys(scen))
 
-    syrs = _load(root, "documents/SyRS/000_SyRS_ai_agent_skills.md")
+    syrs = C.entry_dirs(root, docs).get(docs / "SyRS")
     if syrs is not None:
         items["SyRS"] = list(dict.fromkeys(C._live_reqs(root, docs)))
         if "MRS" in items:

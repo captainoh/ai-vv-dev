@@ -5,19 +5,19 @@ status: closed
 tag: t651766066071
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/040_format.md
-  - documents/documentation_system/041_checks.md
+  - documents/documentation_system/050_format.md
+  - documents/documentation_system/051_checks.md
 ---
 
 # 앵커 금지를 검사가 잰다 — 계획
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `검사 E3` 확장 — 체계 §4.3.1[절참조링크]<!--r686728186292--> 의 앵커 금지를 재는 장치 |
+| **변경 대상** | `검사 E3` 확장 — 체계 §5.3.1[절참조링크]<!--r686728186292--> 의 앵커 금지를 재는 장치 |
 | **진척** | [work_task.md](work_task.md)<!--r374247090265--> · 결과는 [walkthrough](walkthrough.md)<!--r405146184889--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
 > 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---
@@ -36,7 +36,7 @@ source:
 | 안 | 비용 |
 |---|---|
 | **`E3` 확장**(택함) | 같은 링크를 이미 파싱한다 — 조각을 «버리지 않으면» 된다 |
-| 새 코드 신설 | `검사 D3` 의 **세 목록 전수 등재** · [체계 §4.6]<!--r111260224460--> 표 · 기준선 |
+| 새 코드 신설 | `검사 D3` 의 **세 목록 전수 등재** · [체계 §5.6]<!--r111260224460--> 표 · 기준선 |
 
 **한 코드가 여러 사유를 내는 선례가 있다** — `검사 D15` 가 겹침·자릿수·하이픈·닻 없음을 한 코드로 낸다.
 
@@ -44,7 +44,7 @@ source:
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| A | 규격 — [체계 §4.6]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행에 검사 연결 | [documentation_system Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)<!--r142892337442--> |
+| A | 규격 — [체계 §5.6]<!--r111260224460--> `E3` 행 · §4.3.1 앵커 행에 검사 연결 | [documentation_system Phase 127](../../Implementation/documentation_system/doc_rules/feature_task/phase_127.md)<!--r142892337442--> |
 | B | 코드 — `check_links()` 확장 · 회귀 시험 4 | [doc_checker Phase 128](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_128.md)<!--r465709440938--> |
 | C | skill 문서 둘(`doc-verify`·`doc-work`) · 마감 | 여기(이 폴더) |
 
@@ -85,5 +85,5 @@ source:
 |------|-----------|
 | 앵커(anchor) | `#제목` 꼴의 링크 목적지. 제목에서 자동 생성되므로 제목이 바뀌면 조용히 깨진다 |
 | 조각(fragment) | URL 의 `#` 뒤 부분. 종전 코드는 이것을 버렸다 |
-| 조율형 | 산출물이 **둘 이상의 자리**에 걸치는 작업 폴더([체계 §3.8.8]<!--r135776853986-->) |
+| 조율형 | 산출물이 **둘 이상의 자리**에 걸치는 작업 폴더([체계 §4.8.8]<!--r135776853986-->) |
 | 기준선(baseline) | 지금 경고를 굳혀 «늘어난 것만» 보고하게 하는 장치 |

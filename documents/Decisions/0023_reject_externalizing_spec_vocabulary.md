@@ -18,7 +18,7 @@ source:
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢
 
 ## 무엇을 물었나
@@ -48,8 +48,8 @@ source:
 
 ## 🔴 규격 어휘를 빼면 «같은 규격이 이름 둘» 을 갖는다
 
-`Works/<issue>/` 와 `Implementation/<Unit>/` 는 [체계 §3.8.3](../documentation_system/032_non_chain.md)<!--r478213905566--> 과
-[체계 §3.13.3](../documentation_system/032_non_chain.md)<!--r781179298565--> 이 **이름까지 정한다.**
+`Works/<issue>/` 와 `Implementation/<Unit>/` 는 [체계 §4.8.3](../documentation_system/042_non_chain.md)<!--r478213905566--> 과
+[체계 §4.13.3](../documentation_system/042_non_chain.md)<!--r781179298565--> 이 **이름까지 정한다.**
 채택한 project 는 그 이름을 쓰므로 **project 마다 다를 이유가 없다.**
 
 인자로 빼면 *「우리는 `Tasks/` 로 부른다」* 가 가능해지고,

@@ -13,7 +13,7 @@ tag: t662082184273
 | **조율** | [`skill_when_to_call`](../../../../Works/skill_when_to_call/work_plan.md)<!--r895709626405--> — 갈래 A |
 | **이행** | [SDD_skills](../../../../SDD/030_SDD_skills.md)<!--r455557823047--> §1.1 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---

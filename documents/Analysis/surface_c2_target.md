@@ -14,7 +14,7 @@ tag: t380131209114
 | **어떻게** | 로그 80회차의 좌표를 **그때의 본문**(git 복원)에 대고 갈랐다 |
 | **계측기** | [`count_c2_target.py`](../Works/surface_c2_target/count_c2_target.py) — `--upto 82` 로 이 수치가 재현된다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **확인된 사실** 은 🟢
 
 ---

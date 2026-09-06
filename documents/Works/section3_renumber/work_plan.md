@@ -4,20 +4,20 @@ updated: 2026-08-19
 status: closed
 tag: t112206451709
 source:
-  - documents/documentation_system/031_chain.md
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/041_chain.md
+  - documents/documentation_system/042_non_chain.md
   - scripts/gen_tags.py
 ---
 
-# [체계 §3]<!--r854400251458--> 절 번호를 V-model 순서로 — 계획
+# [체계 §4]<!--r854400251458--> 절 번호를 V-model 순서로 — 계획
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §3 계열 **38개 절** · 인용 **1,159건** · `gen_tags.py` |
+| **변경 대상** | 체계 §4 계열 **38개 절** · 인용 **1,159건** · `gen_tags.py` |
 | **진척** | [work_task.md](work_task.md)<!--r432881527664--> · 결과는 [walkthrough](walkthrough.md)<!--r385479704874--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
 > 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---
@@ -28,7 +28,7 @@ source:
 V-model 순서(MRS → OCD → SyRS → SDD)를 번호가 반영하면 그 노트가 필요 없어진다.
 
 **종전에는 못 했다** — 인용이 끊어지기 때문이다(그때 계산 545건 · 박제 466건).
-**Tag 가 그 전제를 바꿨다** — 절 번호는 **파생값**이고 도구가 고친다([체계 §4.3.1]<!--r813540782699-->).
+**Tag 가 그 전제를 바꿨다** — 절 번호는 **파생값**이고 도구가 고친다([체계 §5.3.1]<!--r813540782699-->).
 
 ## 2. 실측 (2026-08-19 스냅샷)
 

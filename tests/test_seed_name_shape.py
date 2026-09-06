@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""seed 가 «규격 밖 이름» 을 그대로 만들지 않는가 (체계 §4.7.4 · v8.170).
+"""seed 가 «규격 밖 이름» 을 그대로 만들지 않는가 (체계 §5.7.4 · v8.170).
 
 🔴 이 자리가 «비어 있었다» — 실패가 난 곳이 정확히 도구가 비어 있는 곳이다.
    `Deploy`·`Skills` 는 손으로 지은 이름이고, issue 256개는 형제가 있어 안 갈렸다.
@@ -46,7 +46,7 @@ class TestSeedNameShape(unittest.TestCase):
         self.assertIn("규격 밖", out)
 
     def test_refusal_names_the_escape_hatch(self) -> None:
-        """막기만 하면 안 된다 — 어떻게 빠져나가는지 말한다(체계 §4.7.6)."""
+        """막기만 하면 안 된다 — 어떻게 빠져나가는지 말한다(체계 §5.7.6)."""
         _rc, out = _run(self.tmp, "deploy/Bad_Name")
         self.assertIn("names.abbr", out)
 
@@ -58,6 +58,67 @@ class TestSeedNameShape(unittest.TestCase):
     def test_shape_comes_from_the_checker(self) -> None:
         """🔴 이 시험이 «갈림» 을 막는다 — 상수를 베끼면 여기서 깨진다."""
         self.assertIs(S.NAME_SHAPE, C.NAME_SHAPE)
+
+
+class TestSeedProjectName(unittest.TestCase):
+    """진입점 이름에 들어갈 project 이름 — 폴더 이름을 그대로 쓰면 «파일명» 이 된다.
+
+    🔴 2026-09-06 실측: `My-App 2026` 폴더에서 `000_OCD_My-App 2026.md` 가 나왔다.
+       공백이 든 파일명은 링크가 깨지고, 대문자는 `검사 W10` 에 걸린다.
+    """
+
+    def setUp(self) -> None:
+        import tempfile
+        self._td = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._td.name)
+
+    def tearDown(self) -> None:
+        self._td.cleanup()
+
+    def _seed(self, name: str, *extra: str) -> tuple[int, str]:
+        d = self.tmp / name
+        d.mkdir(parents=True, exist_ok=True)
+        argv = sys.argv
+        sys.argv = ["seed_docs", "--root", str(d), "--type", "tool",
+                    "--dry-run", *extra]
+        buf = io.StringIO()
+        try:
+            with redirect_stdout(buf):
+                rc = S.main()
+        finally:
+            sys.argv = argv
+        return rc, buf.getvalue()
+
+    def test_규격_밖_폴더_이름을_거부한다(self) -> None:
+        rc, out = self._seed("My-App 2026")
+        self.assertEqual(rc, 2)
+        self.assertIn("규격 밖", out)
+
+    def test_거부는_탈출구를_알린다(self) -> None:
+        _, out = self._seed("My-App 2026")
+        self.assertIn("--project-name", out)
+
+    def test_이름을_주면_그것을_쓴다(self) -> None:
+        rc, out = self._seed("My-App 2026", "--project-name", "my_app")
+        self.assertEqual(rc, 0)
+        self.assertIn("000_OCD_my_app.md", out)
+
+    def test_깨끗하면_폴더_이름을_쓴다(self) -> None:
+        rc, out = self._seed("clean_tool")
+        self.assertEqual(rc, 0)
+        self.assertIn("000_OCD_clean_tool.md", out)
+
+    def test_이_저장소_이름이_박혀_있지_않다(self) -> None:
+        """🔴 2026-09-06 실사고 — 앞 작업의 일괄 치환이 seed 골격을 물었다."""
+        for kind in S.TYPES:
+            for rel, _ in S.TYPES[kind]["skeletons"]:
+                self.assertNotIn("ai_agent_skills", rel)
+
+    def test_회수된_type_값을_쓰지_않는다(self) -> None:
+        """🔴 `sdd_top` 은 v8.184 에 회수됐다 — 회수 파급이 여기 안 왔었다."""
+        for kind in S.TYPES:
+            for _, t in S.TYPES[kind]["skeletons"]:
+                self.assertIn(t, C.VALID_TYPE, f"{kind}: {t}")
 
 
 if __name__ == "__main__":

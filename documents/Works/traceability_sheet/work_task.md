@@ -13,11 +13,11 @@ tag: t291926886576
 | **다음 작업** | 없다 — 결과는 [walkthrough](walkthrough.md)<!--r734612373657--> |
 | **차단 요소** | 없음 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > ✅ **끝남** · ⬜ **아직**
 
 ## Phase A — `traceability` type 등록 ✅ (2026-08-28)
-- [x] 문서 여섯 — 체계 §4.2.0 · §4.2.2 · §4.2.3 · §4.2.4 · 배치 근거 · `templates.md`
+- [x] 문서 여섯 — 체계 §5.2.0 · §4.2.2 · §4.2.3 · §4.2.4 · 배치 근거 · `templates.md`
 - [x] 코드 여덟 — `TYPES`·`LIFECYCLE`·루트 진입점·`FILENAME_TYPES`·`GENERATED_INDEX_TYPES`·`HEADER_ROWS`·`gen_tags.GENERATED`·`_code_types()`
 - [x] 판 번호 `v8.152` + 변경로그
 

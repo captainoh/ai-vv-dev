@@ -3,7 +3,7 @@
 """Stop / SessionEnd hook — 이번 세션에 무엇을 고쳤는지 보고 다음 할 일을 짚는다.
 
   --mode stop   H3. 문서 아닌 편집이 문턱을 넘으면 «관련 문서를 검토하라» 고 되먹인다 (SR-31)
-  --mode end    H4. 세션을 닫을 때 handoff 필요 판정 조건을 제시 (체계 §1.4 (2))
+  --mode end    H4. 세션을 닫을 때 handoff 필요 판정 조건을 제시 (체계 §2.4 (2))
 
 🔴 둘의 «형태»가 다르다 (2026-08-04 · SDD §3.4·§3.5).
    H3 은 «되먹임형»이다 — exit 2 로 stderr 를 모델에게 넘긴다.
@@ -197,7 +197,7 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
 
 
-# 활성 재개 문서 — 이름이 고정이다 (체계 §1.4 v8.169)
+# 활성 재개 문서 — 이름이 고정이다 (체계 §2.4 v8.169)
 ACTIVE_HANDOFF = "/session_handoff/session_handoff.md"
 
 
@@ -212,7 +212,7 @@ def handoff_is_new(paths: list[str], today: str) -> bool:
        완료와 진행 중을 함께 안은 채 닫히지 못하는 것을 이 층이 잡을 수 있었다.
        그 몫은 «상태의 나이» 가 대신 받는다 — `hook H1` 이 세션 «시작» 에
        「N일 됐다」를 띄우고, 요구 SR-48·`검사 W15` 가 같은 축을 굴린다.
-       충분한지는 관측한 뒤 정한다(체계 §4.6.2).
+       충분한지는 관측한 뒤 정한다(체계 §5.6.2).
 
     `today` 는 규격을 유지하려고 받되 쓰지 않는다 — 부르는 쪽을 고치지 않는다.
     """
@@ -368,7 +368,7 @@ def unfollowed_placement(transcript: Path) -> list[str]:
        | **(3) 세션에 한 번이라도** | 채택 — H3 가 2026-08-06 에 간 길과 같다(SDD §3.3) |
 
        H3 도 같은 이유로 순서를 버렸다 — 한 세션에 작업이 여럿이면 순서가 성립하지 않는다.
-       **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다(체계 §6).
+       **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다(체계 §7).
     """
     pending: dict[str, None] = {}                  # 환기를 받은 문서 — 순서와 무관하게 모은다
     calls = 0                                      # 이 «세션» 의 skill 호출 «횟수»
@@ -428,7 +428,7 @@ def _said_before(transcript: Path, head: str) -> bool:
 def _closed_unit(path: str) -> bool:
     """이 경로가 «닫힌» 단위인가 — 이름이 닫히는 단위이고 `status: closed` 다.
 
-    🔴 판정은 `doc_check_notice.is_closing` 을 쓴다 — 공용은 한 곳에 둔다([체계 §4.5.5] (6)).
+    🔴 판정은 `doc_check_notice.is_closing` 을 쓴다 — 공용은 한 곳에 둔다([체계 §5.5.5] (6)).
        그쪽은 `walkthrough.md` 도 참이지만, 여기는 이름으로 먼저 걸러 그 갈래를 안 탄다.
     """
     if not CLOSING_UNIT.search(path.replace("\\", "/")):
@@ -473,14 +473,14 @@ def _registered(root: Path, unit: str) -> bool:
 def _covered_by_parent(unit_path: str, running: str) -> bool:
     """이 단위의 «경위» 가 가리키는 상위가 진행 중에 있나 (2026-08-30 실오탐).
 
-    🔴 **조율형은 §1 에 «조율형 work_task» 하나만 건다**([체계 §3.8.8]) — 개별 Phase 는
+    🔴 **조율형은 §1 에 «조율형 work_task» 하나만 건다**([체계 §4.8.8]) — 개별 Phase 는
        걸지 않고, 등재도 작업 «전체» 가 끝날 때 한다. 그 사이 닫힌 Phase 를
        「사라졌다」로 보면 조율형 작업마다 오탐이 쏟아진다.
        실측(2026-08-30): 이 Phase 를 만든 세션에서 곧바로 2건이 났다.
 
     🔴 **경로를 정규화하지 않고 «폴더 이름» 으로 맞춘다** — 경위 링크의 깊이가 제각각이고
        가리키는 파일도 갈린다(`work_plan.md` · Feature 진입점). 거칠지만 **침묵 쪽으로**
-       기울이는 실수라 안전하다 — 오탐이 잦으면 그 줄은 통째로 무시된다([체계 §6]).
+       기울이는 실수라 안전하다 — 오탐이 잦으면 그 줄은 통째로 무시된다([체계 §7]).
     """
     try:
         head = Path(unit_path).read_text(encoding="utf-8", errors="replace")[:2000]
@@ -539,7 +539,7 @@ def queue_regressions(root: Path) -> list[str]:
        사람이 `check_all` 을 돌려야 안다. 그 사이가 이 hook 의 자리다.
 
     🔴 «늘어난 것만» 낸다. 지금 그대로 내면 37건(`D5` 26 · `W8` 11)이 매번 뜬다 —
-       그것은 노이즈이고 체계 §6 이 경고하는 상태다. 기준선은 검사기의 것을 그대로 쓴다.
+       그것은 노이즈이고 체계 §7 이 경고하는 상태다. 기준선은 검사기의 것을 그대로 쓴다.
 
     🔴 «되먹임» 인 근거는 «시점» 이다. 같은 `W8` 이 평소엔 삼킬 것인데
        마감 순간에는 **한 문장 다듬기**로 끝난다 — 그 자리를 지나면 커밋되고 박제가 된다.
@@ -575,7 +575,7 @@ def queue_regressions(root: Path) -> list[str]:
 # ── H9 (SR-32) — 저장소 단위 검사가 늘었나 · Stop ─────────────────────────────
 #    🔴 `check_all` 을 통째로 부르지 않는다. 그 출력은 824줄·60,692자이고(2026-08-22 실측)
 #       `exit 2` 의 짝은 stderr 라 «전부 모델 맥락으로» 간다. 대부분은 기준선이 이미
-#       흡수한 옛 경고다 — 매 턴 실어 보내면 체계 §6 이 경고한 상태가 그대로 된다.
+#       흡수한 옛 경고다 — 매 턴 실어 보내면 체계 §7 이 경고한 상태가 그대로 된다.
 #    🔴 그래서 «값싼 저장소 단위 검사» 만 고른다. `check_source_refs` 는 0.01초다.
 def repo_regressions(root: Path) -> list[str]:
     """H9 — 저장소 단위 검사가 «기준선보다 늘었나» (SR-32 · SDD §3.10).
@@ -650,7 +650,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             said = True
             head = ", ".join(left[:3]) + (" 외" if len(left) > 3 else "")
             say(f"{H7_HEAD} — {head}")
-            say("  체계 §1.1 이 «그 폴더가 있어도 되는 것인지» 를 정한다. 그 판정이 아직 없다.")
+            say("  체계 §2.1 이 «그 폴더가 있어도 되는 것인지» 를 정한다. 그 판정이 아직 없다.")
             say("  🔴 「제자리였다」로 끝나도 정상이다 — 묻는 것은 결론이 아니라 «밟았는가» 다.")
 
     # H8 — 마감 규격이 «기준선보다 늘었나» (« 세션 전체»)
@@ -689,7 +689,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     # 🔴 기록을 다 못 읽었으면 그 사실을 남긴다 (Phase 150) — «조용한 실패» 를 없앤다.
     #    H3 은 «이 턴» 범위라 tail 로 완전하지만, H7 은 «세션 전체» 라 부분 판정이 된다.
     #    🔴 조용한 턴은 깨뜨리지 않는다 — 이미 말하는 김에 덧붙인다. 60MB 초과 세션에서
-    #       매 턴 뜨면 그것이 곧 소음이고, 소음이 되면 통째로 무시된다(체계 §6).
+    #       매 턴 뜨면 그것이 곧 소음이고, 소음이 되면 통째로 무시된다(체계 §7).
     if said and transcript is not None and is_truncated(transcript):
         say("  · 기록이 커서 «뒤쪽만» 읽었다 — 세션 전체를 보는 판정(H7)은 부분이다.")
 
@@ -697,7 +697,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
 
 
 def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None:
-    """H4 — 세션을 닫을 때 handoff 가 필요한가 (체계 §1.4 (2)).
+    """H4 — 세션을 닫을 때 handoff 가 필요한가 (체계 §2.4 (2)).
 
     today 는 «시험이 날짜를 고정하기 위한» 인자다. 실행 시에는 넘기지 않는다.
 
@@ -717,15 +717,15 @@ def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None
     print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 문서 아닌 것 {n_other}건 · handoff {n_ho}건")
     if n_ho:
         if handoff_is_new(g["handoff"], today or _dt.date.today().isoformat()):
-            print("  handoff 를 새로 썼다. 체계 §1.4 규격(session·status·done/)을 지켰는지만 확인하면 된다.")
+            print("  handoff 를 새로 썼다. 체계 §2.4 규격(session·status·done/)을 지켰는지만 확인하면 된다.")
             return
-        print("  🔴 «기존» handoff 를 갱신했다 — 새로 쓴 것이 아니다(체계 §1.4 v8.47).")
+        print("  🔴 «기존» handoff 를 갱신했다 — 새로 쓴 것이 아니다(체계 §2.4 v8.47).")
         print("    [이었다]     그 작업의 연장이면 덧붙이는 것이 맞다")
         print("    [다른 작업]  기존을 먼저 판정하고, 못 닫으면 «둘째 파일» 을 만든다")
         print("  🔴 닫기 전에 미완 항목을 Project_Task.md §2 로 «승격» 한다.")
         print("     못 올리는 것이면 그 파일은 닫히지 않는다 — 완료와 진행 중이 그렇게 섞인다.")
         return
-    print("  체계 §1.4 (2) — «두 열을 대조» 한다. 프로젝트마다 하나씩 쓴다.")
+    print("  체계 §2.4 (2) — «두 열을 대조» 한다. 프로젝트마다 하나씩 쓴다.")
     print("    [쓴다]    미완료 작업 · 막힌 지점/결정 대기 · 미커밋 · 맥락 없이는 못 이어감")
     print("    [안 쓴다] 다음 할 일이 Project_Task 에 있음 · 작업 완결 · 상태 깨끗 · 문서만으로 이어감")
     print("  🔴 왼쪽이 켜져도 «오른쪽이 켜져 있으면 만들지 않는다».")

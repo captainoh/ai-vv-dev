@@ -5,7 +5,7 @@ status: closed
 tag: t922231679564
 source:
   - scripts/check_docs.py
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/042_non_chain.md
 ---
 
 # `검사 D23` 을 «이행 완료» 축까지 넓힌다
@@ -66,7 +66,7 @@ source:
 | 대상 | 영향 | 조치 |
 |------|------|------|
 | `check_docs.py` | 함수 하나 확장 + 개명 | 시험 먼저 |
-| [체계 §3.13.1]<!--r498091526149--> 소절 | ADR 만 적혀 있다 | 근거 둘로 |
+| [체계 §4.13.1]<!--r498091526149--> 소절 | ADR 만 적혀 있다 | 근거 둘로 |
 | 세 목록 · `SDD §2` | `D23` 설명 | 함께 |
 
 ## 6. 검증 계획

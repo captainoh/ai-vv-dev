@@ -15,7 +15,7 @@ tag: t881686319662
 
 ---
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남긴 것** 은 🟡
 
 **16행 · 문서 12개를 근거 일곱 덩어리로 묶어 읽었다.** 고친 것은 **셋**이다.
@@ -28,7 +28,7 @@ tag: t881686319662
 | `Skills/doc_procedure/feature_plan` | **고쳤다** — `doc-migrate` 가 세 목록에서 빠져 있었다 |
 | `Deploy/profile_bootstrap/feature_plan` | **고쳤다** — `WP-32` 만 변경이력에 없었다 |
 | `SDD_Top` (근거 넷) | 고칠 것 없음 — **요구 목록을 일부러 두지 않는다**. 정본은 `Traceability.md` §4.2 |
-| `SDD/documentation_system_design` | 고칠 것 없음 — 체계 §1.1·§1.3 을 **가리키기만** 한다 |
+| `SDD/documentation_system_design` | 고칠 것 없음 — 체계 §2.1·§1.3 을 **가리키기만** 한다 |
 | `SDD/skill_layer_design` | 고칠 것 없음 — 아래 |
 | `SDD/tag_tool_design` | 347차에 이미 고쳤다(`검사 D19` 가 잡았다) |
 | `doc_checker`·`doc_rules`·`gen_tags`·`pandoc_slide`·`repo_ops` 계획서 | 고칠 것 없음 — 인용한 절이 안 바뀌었다 |

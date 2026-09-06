@@ -4,7 +4,7 @@ updated: 2026-08-23
 status: closed
 tag: t693300306861
 source:
-  - documents/documentation_system/030_documents.md
+  - documents/documentation_system/040_documents.md
   - documents/OCD/OCD.md
 ---
 
@@ -20,7 +20,7 @@ source:
 
 ## 1. 배경·목적
 
-`체계 §3.0.1` 이 「쓸 수 있다」 칸에 **두 형태**를 나란히 둔다.
+`체계 §4.0.1` 이 「쓸 수 있다」 칸에 **두 형태**를 나란히 둔다.
 
 | 행 | 형태 | 무엇을 말하나 | 낡나 |
 |:-:|---|---|---|

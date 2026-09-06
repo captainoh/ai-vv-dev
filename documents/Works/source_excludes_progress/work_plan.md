@@ -4,7 +4,7 @@ updated: 2026-08-25
 status: closed
 tag: t392733498481
 source:
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
   - scripts/check_doc_staleness.py
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `체계 §4.5.3` — `source:` 에 적을 수 있는 것 |
+| **변경 대상** | `체계 §5.5.3` — `source:` 에 적을 수 있는 것 |
 | **진척** | [work_task.md](work_task.md)<!--r944882426125--> · 결과는 [walkthrough](walkthrough.md)<!--r318702495743--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 | **대기열** | `예정 119` — 새 번호를 내지 않는다 |
@@ -58,7 +58,7 @@ churn 은 `git log --since="30 days ago" --oneline -- <경로> | wc -l`.
 
 | # | 단계 |
 |:-:|---|
-| 1 | 체계 §4.5.3 에 규칙 한 줄 · 판 번호 · 변경로그 |
+| 1 | 체계 §5.5.3 에 규칙 한 줄 · 판 번호 · 변경로그 |
 | 2 | `doc-work` §1.3 이 그 절을 가리킨다 |
 | 3 | **검사 신설** — 작업 문서가 진행 상태 파일을 걸었나 |
 | 4 | 마감 — 소급 판정과 등재 |

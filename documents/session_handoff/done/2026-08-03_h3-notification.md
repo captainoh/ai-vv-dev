@@ -27,10 +27,10 @@ tag: t379326728303
 | **검사** | 🟢 오류 **0건** · 경고 기준선 유지(`W2` 28 · `W5` 3 · `W8` 21 · `R1` 43) · 신선도 **STALE 0** |
 | **정본** | 진척 → [Work_Task](../ai_agent_skills/documents/Implementation/rule_monitoring/Work_Task.md) **Phase 31** |
 
-> **이 문서가 쓰는 기호**(체계 §0.2):
+> **이 문서가 쓰는 기호**(체계 §1.2):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과** · 🟡 **일부만·대기** · ⬜ **아직 안 한 것**
 
-> 🔴 **여기 세부를 담지 않는다**(체계 §1.4). 무엇을 왜 했는지는
+> 🔴 **여기 세부를 담지 않는다**(체계 §2.4). 무엇을 왜 했는지는
 > `Work_Task.md` **Phase 30** 과 [SDD §3.4](../ai_agent_skills/documents/System_Design/rule_monitoring_design.md)
 > 가 갖는다. 이 파일은 **다음에 무엇부터 볼지**만 말한다.
 

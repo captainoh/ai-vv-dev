@@ -9,11 +9,11 @@ tag: t997371939812
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계 §4.2](../../documentation_system/040_format.md)<!--r703342184161--> · `templates.md` · `980_glossary.md` · `check_docs.VALID_KEY` |
+| **변경 대상** | [체계 §5.2](../../documentation_system/050_format.md)<!--r703342184161--> · `templates.md` · `980_glossary.md` · `check_docs.VALID_KEY` |
 | **대기열** | `Q-153` |
 | **진척** | [work_task.md](work_task.md)<!--r748453924100--> · 결과는 [walkthrough](walkthrough.md)<!--r970917516123--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---
@@ -51,8 +51,8 @@ frontmatter 필드」 한정이다. 328차의 「표기 손상 한정」과 **�
 | Phase | 무엇 |
 |:-:|------|
 | A | 실물 3건 — 필드를 걷고 배너 한 줄 |
-| B | 예시(`templates.md`) · 거짓 서술(체계 §3.14 그림) |
-| C | 규격 — 체계 §4.2 필드 표 · 회수 기록 · `980_glossary.md` |
+| B | 예시(`templates.md`) · 거짓 서술(체계 §4.14 그림) |
+| C | 규격 — 체계 §5.2 필드 표 · 회수 기록 · `980_glossary.md` |
 | D | 코드 — `normalize_frontmatter` · `check_docs.VALID_KEY` |
 
 ## 5. 영향 범위

@@ -11,9 +11,9 @@ tag: t643551531233
 |------|------|
 | **변경 대상** | `scripts/gen_traceability.py` 신설 · `check_all.py` 12단계 · `check_docs.py` type 등록 |
 | **경위** | 조율형 [`traceability_sheet`](../../../../Works/traceability_sheet/work_plan.md)<!--r230292853795--> — **Phase B** |
-| **상위** | [체계 §4.2.0]<!--r227778700382--> `v8.152` — `traceability` |
+| **상위** | [체계 §5.2.0]<!--r227778700382--> `v8.152` — `traceability` |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

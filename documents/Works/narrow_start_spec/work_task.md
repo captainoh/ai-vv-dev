@@ -14,7 +14,7 @@ tag: t317538346207
 | **다음 작업** | 없음. `Q-170` 을 닫았다 |
 | **차단 요소** | 없음 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🟢 **끝남** · 🔴 **예상 밖이었던 것**
 
 ---
@@ -26,7 +26,7 @@ tag: t317538346207
 
 ## 1단 — 규격 🟢
 
-- [x] [좁게시작](../../documentation_system/041_checks.md)<!--r502275761147--> 신설 · 절 닻 심기
+- [x] [좁게시작](../../documentation_system/051_checks.md)<!--r502275761147--> 신설 · 절 닻 심기
 - [x] 판 `v8.162` · `Changelog/` 한 건 → [Phase 148](../../Implementation/documentation_system/doc_rules/feature_task/phase_148.md)<!--r748925966031-->
 
 ## 2단 — 인용 🟢

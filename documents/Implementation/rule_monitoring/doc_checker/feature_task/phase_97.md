@@ -13,7 +13,7 @@ tag: t288422277173
 | **계기** | 조율형 [`type_moc_template`](../../../../Works/type_moc_template/work_plan.md)<!--r679324046182--> — **Phase B** |
 | **성격** | 규격(체계 `v8.69`)이 먼저 섰다 — 코드가 그것을 받는다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** — 상태 표시 전용
 
 ---
 
@@ -21,7 +21,7 @@ tag: t288422277173
 
 - [x] `VALID_TYPE` 에 `template`
 - [x] `TYPE_LIFECYCLE` 에 `template: UPDATE`
-- [x] `NEEDS_CHANGELOG` 에 `template`([체계 §4.2.4]<!--r105895485722--> — `moc`·`reference`·`guide` 와 같은 줄)
+- [x] `NEEDS_CHANGELOG` 에 `template`([체계 §5.2.4]<!--r105895485722--> — `moc`·`reference`·`guide` 와 같은 줄)
 - [x] `검사 L1` 예외를 `rule_file` 에서 **둘**로 — `("rule_file", "template")`
 - [x] `검사 L4` 이름 표에 `templates.md → template`
 - [x] 시험 셋 신설 · `TestNewTypeValues.NEW` 에 값 추가

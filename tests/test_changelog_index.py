@@ -135,7 +135,7 @@ class TestGenerate(Base):
 
 
 class TestIdempotentAndNewline(Base):
-    """체계 §4.5.5 (2) — 생성 → 검사 → 재생성 → 검사 넷이 모두 통과해야 한다."""
+    """체계 §5.5.5 (2) — 생성 → 검사 → 재생성 → 검사 넷이 모두 통과해야 한다."""
 
     def test_round_trip(self):
         with self.repo() as r:

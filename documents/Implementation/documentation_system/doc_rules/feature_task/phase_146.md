@@ -14,7 +14,7 @@ tag: t332687806286
 | **짝 Phase** | [`doc_checker` Phase 181](../../../rule_monitoring/doc_checker/feature_task/phase_181.md)<!--r280310280576--> — 검사기가 그것을 잰다 |
 | **경위** | 조율형 [`phase_upstream_link`](../../../../Works/phase_upstream_link/work_plan.md)<!--r473814445352--> Phase A |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---

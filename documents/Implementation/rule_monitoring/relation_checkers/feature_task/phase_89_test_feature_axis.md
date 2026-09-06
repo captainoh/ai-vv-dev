@@ -12,7 +12,7 @@ tag: t139613014942
 | **변경 대상** | `check_docs`: `IT_ROW` · `FEATURE_CELL` · `검사 D13` |
 | **경위** | [`test_feature_axis`](../../../../Works/test_feature_axis/work_plan.md)<!--r945839126082--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

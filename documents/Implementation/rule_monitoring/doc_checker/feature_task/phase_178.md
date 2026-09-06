@@ -13,7 +13,7 @@ tag: t522856632314
 | **이행** | [SR-73]<!--r198006157012--> · `DD-RM-21`([DD-RM-21](../../../../SDD/020_SDD_rule_monitoring/020_overview.md)<!--r933993586605-->) |
 | **짝 Phase** | [Phase 66](../../regression_tests/feature_task/phase_66.md)<!--r725761076041--> — 깨진 시험을 그쪽이 닫았다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢
 
 ---

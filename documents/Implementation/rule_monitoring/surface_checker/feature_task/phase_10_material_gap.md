@@ -13,7 +13,7 @@ tag: t896928132243
 | **변경 대상** | `scripts/surface_candidates.py` — `SCRIPT_FILE` 신설·`PATH` 삭제 · `MEASURE_NUM` 신설 |
 | **경위** | [`surface_measure_material`](../../../../Works/surface_measure_material/walkthrough.md)<!--r996240543481--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
 
 ---
 

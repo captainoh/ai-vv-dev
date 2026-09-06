@@ -4,8 +4,8 @@ updated: 2026-08-23
 status: closed
 tag: t328669258554
 source:
-  - documents/documentation_system/040_format.md
-  - documents/documentation_system/010_scope.md
+  - documents/documentation_system/050_format.md
+  - documents/documentation_system/020_scope.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/OCD/OCD.md
   - documents/SDD/000_SDD_ai_agent_skills.md
@@ -23,7 +23,7 @@ source:
 
 ## 1. 배경·목적
 
-`체계 §4.9` 규칙 (1)이 **링크 방향**(상향 단일)을 정하고 이유(SSOT)를 옆에 붙인다.
+`체계 §5.9` 규칙 (1)이 **링크 방향**(상향 단일)을 정하고 이유(SSOT)를 옆에 붙인다.
 그러면 링크 하나를 놓고 *"이게 상향인가"* 를 물어야 하고, 답하려면 **두 문서의 층**을 알아야 한다.
 
 **규칙을 «소유» 로 옮긴다** — 상위 문서는 하위의 내용을 담지 않는다.
@@ -40,7 +40,7 @@ source:
 
 ### 왜 뒤집혔나
 
-`체계 §4.9` 규칙 (1)이 아직 *"도구형: … → `SyRS`(꼭대기, **상위 없음**)"* 이라 적는다.
+`체계 §5.9` 규칙 (1)이 아직 *"도구형: … → `SyRS`(꼭대기, **상위 없음**)"* 이라 적는다.
 `OCD` 는 **2026-08-09** 에 들어왔고 그 줄은 `v7.19` 시점 그대로다.
 **규칙이 「`SyRS` 는 상위가 없다」고 하니 `implements` 를 쓸 자리가 없었고**,
 이을 데가 없으니 링크가 반대쪽으로 났다.
@@ -67,8 +67,8 @@ source:
 
 | 대상 | 영향 | 조치 |
 |------|------|------|
-| `체계 §4.9` | 규칙 (1) · 정당한 하향 | 단계 A |
-| `체계 §1.1` 외 3 | `OCD` 조건부 → 필수 | 단계 B |
+| `체계 §5.9` | 규칙 (1) · 정당한 하향 | 단계 A |
+| `체계 §2.1` 외 3 | `OCD` 조건부 → 필수 | 단계 B |
 | `SyRS` | `implements` · §0.1 | 단계 C |
 | `OCD` | 「요구한 것」 8줄 | 단계 D |
 | `SDD_Top` §2 · `skill_layer_design` | 사본 · 드리프트 | 단계 E |

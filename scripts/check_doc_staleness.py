@@ -102,7 +102,7 @@ def _sha256_of_dir(path: Path) -> str:
     #    기준선을 `documents/` 안에 쓰므로, `source: documents/` 인 문서는
     #    쓰는 순간 폴더 해시가 바뀌어 **방금 만든 기준선이 무효**가 된다 —
     #    --update 를 몇 번 돌려도 STALE 이 안 꺼진다(실측 triangle_game 4건).
-    #    꺼지지 않는 경보는 곧 무시된다(체계 §6).
+    #    꺼지지 않는 경보는 곧 무시된다(체계 §7).
     skip_names = {".doc_provenance.json", ".doc_warnings.json"}
     for f in sorted(p for p in path.rglob("*") if p.is_file()):
         if skip & set(f.parts) or f.name in skip_names:
@@ -118,7 +118,7 @@ IMMUTABLE_TYPES = {"decision", "analysis", "test_result", "report"}
 
 
 def is_immutable(fm: list[str]) -> bool:
-    """박제 문서인가 — 🔴 체계 §4.2.2 의 유도 규칙을 «그대로» 쓴다.
+    """박제 문서인가 — 🔴 체계 §5.2.2 의 유도 규칙을 «그대로» 쓴다.
 
     박제는 «다시 읽고 고치지 않는» 문서다. STALE 이 떠도 할 일이 없어 «할 일 없는 경보» 가 된다.
     🔴 여기서 다른 기준을 세우면 같은 문서가 두 층에서 달리 판정된다 — 새 기준을 만들지 않는다.
@@ -132,7 +132,7 @@ def is_immutable(fm: list[str]) -> bool:
         m = re.match(r"^status:\s*(.+)$", ln)
         if m:
             st = m.group(1).strip().strip("'\"")
-    # 🔴 `status` 는 «목록» 일 수 있다 — `[closed, corrected]`(체계 §4.2.1 축 4).
+    # 🔴 `status` 는 «목록» 일 수 있다 — `[closed, corrected]`(체계 §5.2.1 축 4).
     #    등호로 비교하면 «침묵» 쪽으로 깨진다: 박제인데 추적 대상이 되어
     #    영영 STALE 로 뜨고, 그 소음이 진짜 STALE 을 덮는다.
     closed = "closed" in {v.strip() for v in st.strip("[]").split(",")}
@@ -168,7 +168,7 @@ def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]
                 continue
             if not fm:
                 continue
-            if is_immutable(fm):          # 🔴 박제는 추적하지 않는다(체계 §4.2.2)
+            if is_immutable(fm):          # 🔴 박제는 추적하지 않는다(체계 §5.2.2)
                 continue
             src = parse_source(fm)
             if not src:
@@ -214,7 +214,7 @@ def load_baseline(path: Path) -> dict:
 
 
 def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool) -> int:
-    """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 (체계 §1.2 · 예정 42(b)).
+    """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 (체계 §2.2 · 예정 42(b)).
 
     🔴 **기준선은 루트마다 갖는다.** `source:` 가 루트 상대이고, push-back 하면
        sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.
@@ -310,7 +310,7 @@ def _print_report(f: dict) -> None:
     for doc, s in f["untracked"]:
         print(f"  · UNTRACKED {doc} ← {s} (기준선에 없음: --update 로 등록)")
     if f["stale"]:
-        # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다(체계 §6).
+        # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다(체계 §7).
         # 개별 줄마다가 아니라 블록 한 번인 이유도 같다.
         print("\n  🔴 볼 것이 둘이다 — «본문» 과 «source:».")
         print("     같은 문서가 되풀이 뜨면 근거가 잘못 걸렸을 수 있다.")

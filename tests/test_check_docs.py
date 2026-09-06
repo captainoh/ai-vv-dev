@@ -105,7 +105,7 @@ class TestCircleEmphasis(Base):
 
 
 class TestClosedWhileRunning(unittest.TestCase):
-    """`W11` §1 진행 중인데 그 작업이 끝나 있다 — 2026-08-07 신설 (체계 §3.13).
+    """`W11` §1 진행 중인데 그 작업이 끝나 있다 — 2026-08-07 신설 (체계 §4.13).
 
     🔴 실사고를 그대로 옮긴 것이다 — 감시 층 `SDD` 분할이 끝났는데
        `Project_Task` §1 에 「⬜ 2단계 미착수」로 남아 있었다.
@@ -291,7 +291,7 @@ class TestDeadQueueReference(unittest.TestCase):
         self.assertNotIn("D6", self._run(body))
 
     def test_taken_over_number_must_be_in_the_first_cell(self):
-        """면제는 «첫 칸» 에서만 — 규격이 그 자리를 「작업」 으로 정한다(체계 §3.13.1).
+        """면제는 «첫 칸» 에서만 — 규격이 그 자리를 「작업」 으로 정한다(체계 §4.13.1).
 
         행 전체를 보면 §1 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
         """
@@ -306,7 +306,7 @@ class TestDeadQueueReference(unittest.TestCase):
 
 
 class TestProjectTaskFolder(unittest.TestCase):
-    """`Project_Task` 가 «폴더로 나뉘어도» 세 검사가 온전한가 (2026-08-08 · 체계 §3.14).
+    """`Project_Task` 가 «폴더로 나뉘어도» 세 검사가 온전한가 (2026-08-08 · 체계 §4.14).
 
     🔴 이 셋은 파일명에 묶여 있어, 나누는 «순간» 조용히 반쪽만 보게 된다.
        그중 `W4` 는 오탐이 아니라 **침묵** 쪽으로 깨진다 — 가장 나쁜 방향이다.
@@ -347,7 +347,7 @@ class TestProjectTaskFolder(unittest.TestCase):
             self.assertIn("W4", found)
 
     def test_archive_is_wholly_a_completed_zone(self):
-        """아카이브는 절 머리가 없다 — 전체가 면제 구역이어야 한다(체계 §5.2)."""
+        """아카이브는 절 머리가 없다 — 전체가 면제 구역이어야 한다(체계 §6.2)."""
         with TempRepo() as r:
             p = r.doc(self.ARCHIVE, "- **2026-08-07** 옛 항목 W2 ①\n", type_="log")
             doc = C.load(p, r.root)
@@ -374,7 +374,7 @@ class TestProjectTaskFolder(unittest.TestCase):
         """W8 길이는 «본문» 이다 — 링크 URL 은 세지 않는다 (2026-08-15).
 
         🔴 침묵 쪽이 판정선이다. 원문으로 세면 긴 파일 이름에 벌점이 붙어
-           «뜻이 드러나는 이름» 을 요구하는 체계 §4.7.1 과 반대로 민다.
+           «뜻이 드러나는 이름» 을 요구하는 체계 §5.7.1 과 반대로 민다.
         """
         with TempRepo() as r:
             r.doc("documents/Project_Task.md", "## 3. 완료\n")
@@ -395,7 +395,7 @@ class TestProjectTaskFolder(unittest.TestCase):
             self.assertIn("W8", found)
 
 
-# 🔴 `TestUnitProjection`(검사 D7)을 뺐다 (2026-08-16 · 체계 §3.13.2 v8.63).
+# 🔴 `TestUnitProjection`(검사 D7)을 뺐다 (2026-08-16 · 체계 §4.13.2 v8.63).
 #    그 검사는 «사람이 옮겼나» 를 물었는데, 옮기는 일 자체를 생성기가 맡으면서
 #    물음이 «생성물이 최신인가» 로 바뀌었다 — 시험은 tests/test_gen_module_task.py 다.
 #    🔴 순서를 지켰다: 생성기가 check_all 9단계에 «들어간 뒤» 지웠다.
@@ -403,7 +403,7 @@ class TestProjectTaskFolder(unittest.TestCase):
 
 
 class TestUnitTaskAxis(unittest.TestCase):
-    """`module_task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §3.13.2 · v8.51).
+    """`module_task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §4.13.2 · v8.51).
 
     🔴 **침묵 쪽이 더 위험하다.** 규격만 정하고 검사기를 안 고치면
        `W8`·`D5`·`W4`·`W11`·`D6` 여섯이 그 파일에서 **통째로 안 돈다** —
@@ -455,7 +455,7 @@ class TestUnitTaskAxis(unittest.TestCase):
 
 
 class TestAsciiNames(Base):
-    """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §4.7.1)."""
+    """`W10` 파일명·폴더명은 영문으로 — 2026-08-07 신설 (체계 §5.7.1)."""
 
     def test_korean_file_name(self):
         self.assertIn("W10", self.find("본문\n", rel="documents/타당성_분석.md"))
@@ -478,7 +478,7 @@ class TestAsciiNames(Base):
             r.doc("documents/Works/보류/x.md", "본문\n")
             self.assertIn("W10", codes(C.run(r.root, "documents")))
 
-    # ── 꼴 판정 (체계 §4.7.3~6 · v8.170) ──────────────────────────────
+    # ── 꼴 판정 (체계 §5.7.3~6 · v8.170) ──────────────────────────────
     def test_pascal_unit_folder_is_flagged(self):
         """🔴 본 시험 — 지도에 없는 이름은 소문자다. `Deploy` 가 이렇게 태어났다."""
         with TempRepo() as r:
@@ -508,11 +508,11 @@ class TestAsciiNames(Base):
         그 유도가 파일 둘 이상인 폴더 **325개 중 32개**만 덮었다.
         """
         with TempRepo() as r:
-            r.doc("documents/OCD/OCD.md", "본문" + chr(10), entrypoint="file")
+            r.doc("documents/OCD/000_OCD_ai_agent_skills.md", "본문" + chr(10), entrypoint="file")
             self.assertNotIn("W10", codes(C.run(r.root, "documents")))
 
     def test_registered_abbreviation_passes(self):
-        """🔴 본 시험 — 검사기를 «안 고치고» 저장소가 연다 (체계 §4.7.6)."""
+        """🔴 본 시험 — 검사기를 «안 고치고» 저장소가 연다 (체계 §5.7.6)."""
         with TempRepo() as r:
             (r.root / ".doccheck.json").write_text(
                 '{"names": {"abbr": ["API"]}}', encoding="utf-8")
@@ -564,7 +564,7 @@ class TestReferences(Base):
         self.assertIn("R1", self.find("자세한 것은 §4.6 을 보라.\n"))
 
     def test_labelled_reference_is_clean(self):
-        self.assertNotIn("R1", self.find("자세한 것은 체계 §4.6 을 보라.\n"))
+        self.assertNotIn("R1", self.find("자세한 것은 체계 §5.6 을 보라.\n"))
 
     def test_own_section_is_exempt(self):
         """자기 절 참조 — 문맥이 종류를 정하므로 표지가 필요 없다."""
@@ -614,28 +614,28 @@ class TestSectionRefs(Base):
 
     def test_dead_section_is_caught(self):
         """옮겨진 절을 «옛 번호» 로 가리키면 잡는다 — 이 검사의 존재 이유다."""
-        self.assertIn("R2", self.probe("규격은 체계 §4.1.1 이 갖는다.\n"))
+        self.assertIn("R2", self.probe("규격은 체계 §4.1.99 가 갖는다.\n"))
 
     def test_live_section_is_clean(self):
         """살아 있는 절은 잡지 않는다 — 한쪽만 두면 넓히다가 오탐이 늘어도 초록이다."""
-        self.assertNotIn("R2", self.probe("규격은 체계 §4.6 이 갖는다.\n"))
+        self.assertNotIn("R2", self.probe("규격은 체계 §5.6 이 갖는다.\n"))
 
     def test_top_level_number_is_not_judged(self):
         """🔴 「§N = 그 파일 전체」는 «지도» 가 정한다 — 제목 번호를 요구하면 오탐이다.
 
-        체계 §8 은 `Decisions/README.md` 전체를 뜻하고 그 파일은 번호 없는 제목을 쓴다.
+        체계 §9 은 `Decisions/README.md` 전체를 뜻하고 그 파일은 번호 없는 제목을 쓴다.
         첫 실행에서 실제로 이 오탐이 났다(2026-08-06).
         """
-        self.assertNotIn("R2", self.probe("근거는 체계 §8 이 갖는다.\n"))
+        self.assertNotIn("R2", self.probe("근거는 체계 §9 이 갖는다.\n"))
 
     def test_backtick_is_not_checked(self):
         """백틱 안은 «옛 번호를 밝히는» 표기다 — 판정하지 않는다."""
-        self.assertNotIn("R2", self.probe("v8.10 이전에는 `체계 §4.1.1` 이었다.\n"))
+        self.assertNotIn("R2", self.probe("v8.10 이전에는 `체계 §5.1.1` 이었다.\n"))
 
     def test_unmapped_number_is_not_judged(self):
         """지도에 없는 최상위 번호는 판정하지 않는다.
 
-        체계 문서가 없는 저장소에서 전량 경고를 내면 체계 §6 이 경고한
+        체계 문서가 없는 저장소에서 전량 경고를 내면 체계 §7 이 경고한
         «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
         """
         self.assertNotIn("R2", self.probe("체계 §99.1 을 보라.\n"))
@@ -713,7 +713,7 @@ class TestLinks(Base):
         self.assertNotIn("E3", self.find("```md\n[예시](./nope.md)\n```\n"))
 
     def test_anchor_link_is_caught(self):
-        """🔴 앵커는 «파일이 살아 있어도» 잡는다 — 제목이 바뀌면 조용히 깨진다(체계 §4.3.1)."""
+        """🔴 앵커는 «파일이 살아 있어도» 잡는다 — 제목이 바뀌면 조용히 깨진다(체계 §5.3.1)."""
         with TempRepo() as r:
             r.doc("documents/target.md", "## 3. 어떤 절\n")
             f = r.doc("documents/x.md", "[대상](./target.md#3-어떤-절)\n")
@@ -858,7 +858,7 @@ class TestCompletedTrace(unittest.TestCase):
     def test_trace_dirs_are_exempt(self):
         """🔴 변경이력·ADR·조사는 «경위» 다 — 예외가 살아 있나.
 
-        특히 `Analysis/` 는 체계 §3.7.3 이 **폴더를 금지**하므로 걸리면 안 된다.
+        특히 `Analysis/` 는 체계 §4.7.3 이 **폴더를 금지**하므로 걸리면 안 된다.
         """
         for target in ("../documentation_system/Changelog/change_log_x.md",
                        "../Decisions/0009_x.md", "../Analysis/x.md"):
@@ -1100,7 +1100,7 @@ class TestCliSpecExempt(unittest.TestCase):
 
 
 class FoldedWorkTask(Base):
-    """`feature_task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §3.13.3 (v8.38).
+    """`feature_task` 가 폴더로 나뉘어도 골격 예외가 따라가나 — 체계 §4.13.3 (v8.38).
 
     🔴 예외가 **이름**으로 걸려 있으면 분할 순간 골격이 오탐으로 뜬다.
        그러면 71개를 만드는 동안 `W3` 이 계속 울려 **아무도 안 보게 된다.**
@@ -1131,7 +1131,7 @@ class FoldedWorkTask(Base):
 
 
 class ExtraWalkthrough(unittest.TestCase):
-    """D8 — `Implementation/` 에 완료 보고를 두지 않는다 (체계 §3.7.3).
+    """D8 — `Implementation/` 에 완료 보고를 두지 않는다 (체계 §4.7.3).
 
     🔴 **`D2` 와 방향이 반대다.** `D2` 는 «빠진 것» 을 세고 이것은 «있으면 안 되는 것» 을 본다.
        그 틈으로 `triangle_game` 의 9건이 조용히 살아남았다(2026-08-15 실측) —
@@ -1187,7 +1187,7 @@ class ExtraWalkthrough(unittest.TestCase):
 
 
 class PhaseDirIsNotAWorkFolder(unittest.TestCase):
-    """`feature_task/` 를 작업 폴더로 세지 않는가 — 체계 §3.13.3 (v8.38).
+    """`feature_task/` 를 작업 폴더로 세지 않는가 — 체계 §4.13.3 (v8.38).
 
     🔴 **두 방향으로 깨진다.** 실측(2026-08-09 분할 직후) `D2` 가 0 → 14 로 뛰었고,
        동시에 부모 Feature 가 «묶음 폴더» 로 오인되어 **그쪽 3종 검사가 사라졌다.**
@@ -1264,17 +1264,17 @@ class TestSectionRefsAxis(unittest.TestCase):
 
     def test_dead_section_is_caught_on_another_axis(self):
         """skills 축에서도 없는 절을 잡는다 — fallback 이 하는 일이다."""
-        self.assertIn("R2", self.probe("규격은 체계 §4.1.1 이 갖는다.\n"))
+        self.assertIn("R2", self.probe("규격은 체계 §4.1.99 가 갖는다.\n"))
 
     def test_live_section_is_clean_on_another_axis(self):
-        self.assertNotIn("R2", self.probe("규격은 체계 §4.6 이 갖는다.\n"))
+        self.assertNotIn("R2", self.probe("규격은 체계 §5.6 이 갖는다.\n"))
 
     def test_repo_without_the_system_stays_quiet(self):
-        """🔴 체계를 «안 쓰는» 저장소는 조용해야 한다 — 여기서 울면 경보 피로다(체계 §6).
+        """🔴 체계를 «안 쓰는» 저장소는 조용해야 한다 — 여기서 울면 경보 피로다(체계 §7).
 
         이 시험이 없으면 fallback 을 무조건 켜는 수정도 통과한다.
         """
-        self.assertNotIn("R2", self.probe("규격은 체계 §4.1.1 이 갖는다.\n", with_system=False))
+        self.assertNotIn("R2", self.probe("규격은 체계 §4.1.99 가 갖는다.\n", with_system=False))
 
 
 if __name__ == "__main__":
@@ -1306,7 +1306,7 @@ class TestFilenameType(Base):
             "본문\n", rel="documents/Works/x/work_task.md", type_="work_plan"))
 
     def test_unknown_filename_is_not_judged(self):
-        """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §4.6.2)."""
+        """이름이 규격에 없으면 판정하지 않는다 — 좁게 시작한다(체계 §5.6.2)."""
         self.assertNotIn("L4", self.find(
             "본문\n", rel="documents/Works/x/notes.md", type_="report"))
 
@@ -1322,7 +1322,7 @@ class TestFilenameType(Base):
 
 
 class TestClosedHandoffExcluded(Base):
-    """`documents/session_handoff/done/` 은 검사하지 않는다 (v8.169 · 체계 §1.4).
+    """`documents/session_handoff/done/` 은 검사하지 않는다 (v8.169 · 체계 §2.4).
 
     🔴 닫으면서 한 단계 아래로 옮기므로 그 파일의 «상대 링크가 깨진다» —
        박제라 고칠 수도 없다. 넣으면 이 축이 통째로 붉게 남아 죽는다.
@@ -1418,7 +1418,7 @@ class TestRenameWithdrawn(Base):
 
 
 class TestCompletedEntry(Base):
-    """완료 항목이 «파일 하나» 일 때 (체계 §3.13.2 · v8.63).
+    """완료 항목이 «파일 하나» 일 때 (체계 §4.13.2 · v8.63).
 
     🔴 **`W4` 는 「침묵」 쪽으로 깨진다** — 완료 등재를 못 찾으면 종료된 issue 를
        영영 짚지 않는다. 그래서 「잡는다」쪽 시험을 반드시 함께 둔다.
@@ -1466,7 +1466,7 @@ class TestCompletedEntry(Base):
 
 
 class TestSectionRollover(Base):
-    """`W12` 구간이 찼다 — 파일 이름이 상한을 말한다 (체계 §3.13.2).
+    """`W12` 구간이 찼다 — 파일 이름이 상한을 말한다 (체계 §4.13.2).
 
     🔴 **문서 단위에 둔다.** 판정에 «대조» 가 필요 없으므로 `run_one` 에서 돌고,
        그래야 `hook H2` 가 **항목을 적는 그 자리에서** 잡는다.
@@ -1521,7 +1521,7 @@ class TestSectionRollover(Base):
 
 
 class TestStatusSet(Base):
-    """`status` 목록 표기 (체계 §4.2.1 축 4 · 2026-08-16).
+    """`status` 목록 표기 (체계 §5.2.1 축 4 · 2026-08-16).
 
     🔴 규격이 `[closed, corrected]` 를 허용하는데 코드가 **등호로 비교**해
        열 자리가 전부 어긋나 있었다. 파서가 아니라 **읽는 쪽**을 고쳤다.
@@ -1555,7 +1555,7 @@ class TestStatusSet(Base):
 
 
 class TestTypeStatus(Base):
-    """`F5` type × status (체계 §4.2.3).
+    """`F5` type × status (체계 §5.2.3).
 
     🔴 «모르는 것은 판정하지 않는다» — 옛 값은 건너뛴다. `log` 하나가 다섯 종류를
        덮으므로 그 문서가 작업 문서인지 알 수 없다(병행 수용 · 2026-08-16).
@@ -1591,7 +1591,7 @@ class TestTypeStatus(Base):
 
 
 class TestZones(Base):
-    """`W14` 최상위 구역 (체계 §4.2.4) — **래칫**이라 새 임계값을 만들지 않는다."""
+    """`W14` 최상위 구역 (체계 §5.2.4) — **래칫**이라 새 임계값을 만들지 않는다."""
 
     HEAD = "| 항목 | 내용 |\n|---|---|\n| x | y |\n"
 
@@ -1605,9 +1605,9 @@ class TestZones(Base):
                                           type_="sdd", status="reviewed"))
 
     def test_pointer_section_is_silent(self):
-        """한 곳에 모으는 계열은 «구역 + 색인 포인터» 다 (체계 §4.2.4 · v8.58).
+        """한 곳에 모으는 계열은 «구역 + 색인 포인터» 다 (체계 §5.2.4 · v8.58).
 
-        구역 제목이 있어야 `grep '^## 변경이력'` 이 찾는다(체계 §4.1).
+        구역 제목이 있어야 `grep '^## 변경이력'` 이 찾는다(체계 §5.1).
         """
         body = (self.HEAD + "\n## 변경이력\n\n"
                 "**이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다**\n")
@@ -1641,7 +1641,7 @@ class TestZones(Base):
                                           type_="stub", status="draft"))
 
     def test_phase_needs_no_changelog(self):
-        """그 자체가 이력이라 구역을 요구하지 않는다(체계 §4.2.4)."""
+        """그 자체가 이력이라 구역을 요구하지 않는다(체계 §5.2.4)."""
         found = self.find(self.HEAD,
                           rel="documents/Implementation/U/F/feature_task/phase_01.md",
                           type_="phase", status="closed")
@@ -1692,7 +1692,7 @@ class TestNewTypeValues(Base):
 
 
 class TestEntryFileChecks(unittest.TestCase):
-    """항목 파일 계열 — `D5` 「경위」 행 · `D9` 색인 대조 (체계 §3.13.2 · 2026-08-17)."""
+    """항목 파일 계열 — `D5` 「경위」 행 · `D9` 색인 대조 (체계 §4.13.2 · 2026-08-17)."""
 
     ENTRY = ("---\ntype: completed_entry\nupdated: 2026-08-17\nstatus: reviewed\n---\n\n"
              "# 2026-08-17 — 무엇\n\n| 항목 | 내용 |\n|---|---|\n"
@@ -1744,7 +1744,7 @@ class TestNumberlessCompleted(Base):
 
     🔴 규격은 *"`module_task.md` 도 대상이다"* 라고 적는데 `sec == 3` 이
        **참이 될 수 없어** `W13`·`W8` 이 그 파일에서 영영 침묵했다.
-       조건이 성립할 수 없는 검사는 실패하지 않고 «일하는 것처럼» 보인다(체계 §3.13.1).
+       조건이 성립할 수 없는 검사는 실패하지 않고 «일하는 것처럼» 보인다(체계 §4.13.1).
     """
 
     HEAD = "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n"
@@ -1794,7 +1794,7 @@ class TestTemplateType(Base):
 
 
 class TestCompletedSplit(Base):
-    """`W13` 완료 구역을 «안 나눴다» (체계 §3.13.2).
+    """`W13` 완료 구역을 «안 나눴다» (체계 §4.13.2).
 
     🔴 규격은 *"만들 때부터 · 조건이 없다"* 인데 **「나누었는가」를 묻는 자리가 없었다.**
        `W8` 은 항목의 «링크와 길이» 만 보므로 진입점에 그대로 쌓아도 조용했다(실측).
@@ -1814,7 +1814,7 @@ class TestCompletedSplit(Base):
                                           type_="project_task"))
 
     def test_module_task_is_also_subject(self):
-        """부모 구간이 하나여도 진입점은 «색인» 이다 (체계 §3.13.2)."""
+        """부모 구간이 하나여도 진입점은 «색인» 이다 (체계 §4.13.2)."""
         self.assertIn("W13", self.find(self.INLINE, rel="documents/module_task.md",
                                        type_="module_task"))
 
@@ -1835,7 +1835,7 @@ class TestCompletedSplit(Base):
 
 
 class TestTaskEntryTypes(Base):
-    """진입점 `type` 이 규격에 등록돼 있나 (체계 §4.2.0).
+    """진입점 `type` 이 규격에 등록돼 있나 (체계 §5.2.0).
 
     🔴 **규격에 값을 더한 것과 코드가 그 값을 받는 것은 다른 일이다.**
        `v8.63` 이 `project_task`·`module_task` 를 정했는데 `VALID_TYPE` 에 없어
@@ -1868,7 +1868,7 @@ class TestTaskEntryTypes(Base):
 
 
 class TestChainSeries(Base):
-    """`D10` — `implements` 가 «한 칸 위» 를 가리키나 (체계 §4.2.5 · v8.73).
+    """`D10` — `implements` 가 «한 칸 위» 를 가리키나 (체계 §5.2.5 · v8.73).
 
     🔴 두 갈래를 함께 시험한다 — 계열 대조는 «값이 있을 때» 만 돌고,
        형태 대조는 «값이 없을 때» 만 돈다. 하나만 두면 다른 쪽이 조용히 빈다.
@@ -1926,7 +1926,7 @@ class TestChainSeries(Base):
     # 🔴 이행표를 함께 둔다 (2026-08-26 · 체계 v8.144) — `D10` 이 「상위를 선언했는데
     #    이행표가 없다」도 보게 되어, 없이 두면 «계열 대조» 가 아닌 이유로 울어
     #    이 시험이 무엇을 재는지 흐려진다. 그 축은 `test_check_d25.py` 가 따로 잰다.
-    # 🔴 `implements` 와 «같은 집합» 이어야 한다 (체계 §3.4.2 · v8.145) —
+    # 🔴 `implements` 와 «같은 집합» 이어야 한다 (체계 §4.4.2 · v8.145) —
     #    종전에는 `SR-50` 한 행만 두었는데, 집합 대조가 서면서 그것이 어긋남이 됐다.
     IMPL_TABLE = ("\n## 0. 어느 절이 어느 요구를 이행하나\n\n| 요구 | 절 | 이행물 |\n|---|---|---|\n| SR-50 | **§2** | 무엇 |\n| SR-52 | **§3** | 다른 것 |\n")
 
@@ -2064,7 +2064,7 @@ class TestChainConsistency(unittest.TestCase):
             self.assertIn("D13", found)
 
     def test_mapping_table_sets_the_granularity(self):
-        """계산값의 입도는 «이행표» 가 정한다 (체계 §3.3.2 · v8.79).
+        """계산값의 입도는 «이행표» 가 정한다 (체계 §4.3.2 · v8.79).
 
         🔴 표가 없으면 한 설계의 모든 항목이 그 문서의 요구 «전체» 를 물려받아
            `DD-XX-01` 과 `DD-XX-02` 가 같은 집합이 된다 — 놓치는 방향이다.
@@ -2149,7 +2149,7 @@ class TestChainConsistency(unittest.TestCase):
 
 
 class TestHeaderRows(Base):
-    """`D12` 계열별 «필수 행» (체계 §4.1.1 · v8.77).
+    """`D12` 계열별 «필수 행» (체계 §5.1.1 · v8.77).
 
     🔴 라벨은 «낱말 포함» 으로 본다 — 실측(2026-08-17)에서 같은 `rule_file` 계열이
        「이 절의 변경 이력」 **12** · 「변경이력」 **10** 으로 갈려 있었다.
@@ -2190,7 +2190,7 @@ class TestHeaderRows(Base):
         self.assertNotIn("D12", found)
 
     def test_entry_row_is_required_for_sdd(self):
-        """🔴 설계 계열은 「진입점」이 필수다 (체계 §4.1.1 · 2026-08-26).
+        """🔴 설계 계열은 「진입점」이 필수다 (체계 §5.1.1 · 2026-08-26).
 
         종전에는 `HEADER_ROWS["sdd"]` 가 빈 튜플이라 이 자리가 조용했다 —
         실측: 설계 6건 중 그 행을 가진 것이 1건뿐이었다.
@@ -2274,7 +2274,7 @@ class TestHeaderRows(Base):
 
 
 class TestDesignItemIds(unittest.TestCase):
-    """`D11` — 설계 항목 ID 가 «있는가» · «유일한가» (체계 §4.2.5 · v8.74).
+    """`D11` — 설계 항목 ID 가 «있는가» · «유일한가» (체계 §5.2.5 · v8.74).
 
     🔴 저장소 «단위» 라 `run_one` 이 아니라 폴더를 짓고 부른다 — 상대 설계 문서를 읽어야
        판정된다. `D10` 과 갈라 둔 근거가 이것이다.
@@ -2327,7 +2327,7 @@ class TestDesignItemIds(unittest.TestCase):
         self.assertNotIn("D11", found)
 
     def test_no_ids_at_all_is_silent(self):
-        """아직 도입하지 않은 저장소에서 조용하다 — 소급하지 않는다(체계 §0.1)."""
+        """아직 도입하지 않은 저장소에서 조용하다 — 소급하지 않는다(체계 §1.1)."""
         self.assertNotIn("D11", self.run_ids("## 2. 무엇\n", "[SR-01]"))
 
 
@@ -2379,7 +2379,7 @@ class DeployTagsTest(unittest.TestCase):
 
 
 class AliasCollisionIsInfoTest(unittest.TestCase):
-    """D15 별명 겹침은 «알림» 이다 — 위반이 아니다 (체계 §4.3.1 · v8.109).
+    """D15 별명 겹침은 «알림» 이다 — 위반이 아니다 (체계 §5.3.1 · v8.109).
 
     🔴 `subtree` 합류로 추적 ID 가 겹치는 것은 «정상 상황» 이다. 가르라고 둔 것이
        숨은 번호이므로 겹침 자체는 결함이 아니다(ADR-DS-0020).
@@ -2418,7 +2418,7 @@ class AliasCollisionIsInfoTest(unittest.TestCase):
 
 
 class GeneratedIndexKeyTest(unittest.TestCase):
-    """D15 생성 색인도 «열쇠» 규칙을 받는다 (체계 §4.3.1 · v8.128).
+    """D15 생성 색인도 «열쇠» 규칙을 받는다 (체계 §5.3.1 · v8.128).
 
     🔴 종전에는 `type` 으로 통째 면제했다 — 근거는 *"원본이 박제라 못 고친다"* 였는데
        「대상」 열에만 맞았다. 제목 열은 생성기가 «만드는» 값이라 고칠 자리가
@@ -2649,7 +2649,7 @@ class TestTypeSetsAreWithinSpec(unittest.TestCase):
 
     2026-08-21 실사고(예정 97): `W4` 가 판정 대상을 **회수된 type 값**으로 좁히고 있었다.
     그 값이 실물에 0건이라 **한 건도 판정하지 않는데 아무도 몰랐다** —
-    실패하지 않는 검사는 「일하고 있는 것처럼」 보인다(체계 §3.13.1).
+    실패하지 않는 검사는 「일하고 있는 것처럼」 보인다(체계 §4.13.1).
 
     🔴 **시험도 그 죽음을 가렸다** — fixture 가 같은 화석 값을 써서 초록이었다.
        그래서 이 시험은 fixture 를 쓰지 «않는다». 상수와 규격 목록만 맞댄다.
@@ -2683,7 +2683,7 @@ class TestTypeSetsAreWithinSpec(unittest.TestCase):
             with self.subTest(constant=name):
                 self.assertEqual(
                     sorted(values - C.VALID_TYPE), [],
-                    f"{name} 이 체계 §4.2 목록 밖의 type 을 가리킨다 — "
+                    f"{name} 이 체계 §5.2 목록 밖의 type 을 가리킨다 — "
                     "그 값이 회수됐다면 이 상수도 함께 고친다")
 
     def test_w4_target_type_exists_in_the_repo_spec(self):
@@ -2703,7 +2703,7 @@ class TestTypeSetsAreWithinSpec(unittest.TestCase):
                 self.assertIn("W4", found, f"type: {kind} 에서 W4 가 침묵한다")
 
 class TestLineEndings(unittest.TestCase):
-    """`E5` — 문서에 CR 바이트가 있나 (체계 §4.6 v8.151 · Q-148 · 2026-08-28).
+    """`E5` — 문서에 CR 바이트가 있나 (체계 §5.6 v8.151 · Q-148 · 2026-08-28).
 
     🔴 `load()` 를 안 쓴다 — `read_text()` 가 CRLF 를 조용히 접어 «안 보이게» 한다.
        그래서 이 시험은 바이트로 파일을 만든다.
@@ -2746,7 +2746,7 @@ class TestLineEndings(unittest.TestCase):
 
 
 class ModulesField(unittest.TestCase):
-    """`modules:` 가 규격 필드인가 — 체계 §4.2 (v8.167).
+    """`modules:` 가 규격 필드인가 — 체계 §5.2 (v8.167).
 
     🔴 등재 전에는 **딜레마**였다 — 쓰면 `F3` 이 울고,
        안 쓰면 `gen_module_task.py` 가 그 항목을 옮기지 못한다.

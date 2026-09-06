@@ -15,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/010_SDD_deploy.md`](../../../SDD/010_SDD_deploy.md)<!--r993724034032--> — 그 위는 설계가 가리킨다([체계 §4.9]<!--r333758366061--> 상향 단일) |
+| **상위** | [`../../../SDD/010_SDD_deploy.md`](../../../SDD/010_SDD_deploy.md)<!--r993724034032--> — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r119602390939--> |
 | **대상** | `install/install.ps1` · `install/sync_all.ps1` — **함께 움직이는 둘** |
 | **만든 경위(박제)** | [`Works/memory_rename`](../../../Works/memory_rename/work_plan.md)<!--r876464385462--> · [`Works/stale_cleanup`](../../../Works/stale_cleanup/walkthrough.md)<!--r568284025858--> · [`Works/mcp_integration`](../../../Works/mcp_integration/work_plan.md)<!--r324274611038--> |
@@ -23,7 +23,7 @@ source:
 
 > [!NOTE]
 > **이 폴더는 «앞으로» 를 담는다.** 각 개선의 경위는 위 `Works/` 가 **박제로** 갖는다 —
-> 옮기지 않았다([체계 §5.4]<!--r612884306329--> · v7.22 소급 금지).
+> 옮기지 않았다([체계 §6.4]<!--r612884306329--> · v7.22 소급 금지).
 
 ---
 

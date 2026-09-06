@@ -4,7 +4,7 @@ updated: 2026-08-23
 status: closed
 tag: t994365358793
 source:
-  - documents/documentation_system/042_reference.md
+  - documents/documentation_system/052_reference.md
   - install/install.ps1
 ---
 
@@ -24,7 +24,7 @@ source:
 
 | 규칙 | 이유 | 사실인가 |
 |---|---|---|
-| `체계 §4.2` | CLI 로더가 읽는 파일이라 규격 밖 | 🟢 |
+| `체계 §5.2` | CLI 로더가 읽는 파일이라 규격 밖 | 🟢 |
 | `§4.3.1` 링크 규칙 | 「닻을 **못 심는** 대상」 | 🔴 **아니다** |
 | `ADR-DS-0021` | 범위가 `documents/` | 🟢 |
 

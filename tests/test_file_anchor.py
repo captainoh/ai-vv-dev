@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""파일 닻 — frontmatter 에 심고 · 보존하고 · 링크를 전환한다 (체계 §4.3.1 · ADR-DS-0021).
+"""파일 닻 — frontmatter 에 심고 · 보존하고 · 링크를 전환한다 (체계 §5.3.1 · ADR-DS-0021).
 
 🔴 세 동작을 «따로» 잰다 — 심기·보존·전환이다.
    묶으면 한쪽이 죽어도 안 보인다. 특히 «보존» 은 두 번 돌려야 드러난다.
@@ -92,7 +92,7 @@ def test_leaves_unanchored_target_alone(tmp_path: Path) -> None:
 
 def test_asks_when_display_text_says_a_section(tmp_path: Path) -> None:
     """🔴 표시 글자가 절을 말하면 «사람» 이 가른다 — 파일인지 절인지 기계가 모른다."""
-    docs, src = _repo(tmp_path, "규격은 [체계 §4.6](b.md) 가 갖는다\n")
+    docs, src = _repo(tmp_path, "규격은 [체계 §5.6](b.md) 가 갖는다\n")
     done, ask = G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
     assert not done and ask
 

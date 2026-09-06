@@ -13,7 +13,7 @@ tag: t697596342564
 | **변경 대상** | `scripts/surface_candidates.py` — `PATH` · `TIME` |
 | **경위** | [`surface_material_gaps`](../../../../Works/surface_material_gaps/walkthrough.md)<!--r931493436298--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
 
 ---
 

@@ -13,7 +13,7 @@ tag: t333382572703
 | **경위** | [`surface_c2_target`](../../../../Works/surface_c2_target/work_plan.md)<!--r119006272484--> |
 | **판정** | [ADR-0021](../../../../Decisions/0021_surface_check_by_external_model.md)<!--r825763168345--> §7 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

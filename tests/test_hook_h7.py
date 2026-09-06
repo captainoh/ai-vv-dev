@@ -77,7 +77,7 @@ class TestUnfollowedPlacement(_Base):
             self.assertEqual(H.unfollowed_placement(tp), [REL])
 
     def test_plain_new_doc_notice_is_ignored(self):
-        """폴더 신설이 «아닌» 신설 문서는 대상이 아니다 — 넓히면 곧 무시된다(체계 §6)."""
+        """폴더 신설이 «아닌» 신설 문서는 대상이 아니다 — 넓히면 곧 무시된다(체계 §7)."""
         plain = tool_result_turn(f"[doc_check] {REL} — 새 문서다. **배치와 양식을 확인하라.**")
         with self.transcript(plain) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
@@ -141,7 +141,7 @@ class TestUnfollowedPlacement(_Base):
     def test_real_notice_beside_a_quote_still_fires(self):
         """🔴 좁힌 뒤에도 «정탐» 이 살아 있는지 본다 — 침묵 쪽으로 깨지면 최악이다."""
         blob = (f"[doc_check] {REL} — 새 문서다. **배치와 양식을 확인하라.**\n"
-                "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §1.1).\n"
+                "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §2.1).\n"
                 '  (본문 인용: *"이 폴더의 첫 문서다"* 는 문장 중간이다)\n')
         with self.transcript(tool_result_turn(blob)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])
@@ -289,7 +289,7 @@ class TestMessage(_Base):
             _, err = self.stop(tp)
         self.assertIn(REL, err)
         self.assertIn("밟았는가", err)
-        self.assertIn("체계 §1.1", err)
+        self.assertIn("체계 §2.1", err)
 
     def test_truncates_long_list(self):
         turns = [new_dir_notice_turn(f"documents/Works/w{i}/plan.md") for i in range(5)]

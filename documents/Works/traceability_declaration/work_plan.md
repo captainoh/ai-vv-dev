@@ -9,11 +9,11 @@ tag: t988707464915
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [체계 §3.4.2](../../documentation_system/031_chain.md)<!--r399211200371--> · [Traceability](../../Traceability.md)<!--r180225282494--> · `SyRS` · `SDD` 4문서 · `check_docs.py` |
+| **변경 대상** | [체계 §4.4.2](../../documentation_system/041_chain.md)<!--r399211200371--> · [Traceability](../../Traceability.md)<!--r180225282494--> · `SyRS` · `SDD` 4문서 · `check_docs.py` |
 | **대기열** | 사용자 요청 (2026-08-28) |
 | **진척** | [work_task.md](work_task.md)<!--r398590690202--> · 결과는 [walkthrough](walkthrough.md)<!--r858737721052--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남은 것** 은 🟡
 
 ---
@@ -32,7 +32,7 @@ frontmatter 를 **따로 열어야** 한다. 그 물음이 바로 `OC-0004` 다.
 | 포함 | 제외 |
 |------|------|
 | `SyRS` §0.1 · `SDD` 4문서 §0 이행표 | 박제(`work_plan`·`walkthrough`·`decision`)의 표 |
-| [체계 §3.4.2]<!--r399211200371--> 재작성 | `Impl → Test` 칸 신설 — `Q-156` |
+| [체계 §4.4.2]<!--r399211200371--> 재작성 | `Impl → Test` 칸 신설 — `Q-156` |
 | 검사 여섯 재배선 · 생성기 셋 | `Implementation` 의 `implements` — 이미 정본이다 |
 
 ## 3. 설계 판단
@@ -58,7 +58,7 @@ frontmatter 를 **따로 열어야** 한다. 그 물음이 바로 `OC-0004` 다.
 | C | `Traceability.md` §4 신설 + 실물 이동 |
 | D | 진입점 다섯에 **Reference Tag** |
 | E | 종전 자리 **회수** |
-| F | [체계 §3.4.2]<!--r399211200371--> 재작성 · skill · `Guide` |
+| F | [체계 §4.4.2]<!--r399211200371--> 재작성 · skill · `Guide` |
 | G | 시험 · 등재 · 변경이력 |
 
 **E 가 F 보다 앞이다** — 규격을 먼저 고치면 코드가 아직 옛 자리를 읽어 **규격이 거짓**이 된다.

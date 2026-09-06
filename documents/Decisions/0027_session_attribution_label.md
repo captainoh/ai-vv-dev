@@ -13,7 +13,7 @@ tag: t119354164857
 | **경위** | [Phase 21](../Implementation/rule_monitoring/surface_checker/feature_task/phase_21_session_attribution.md)<!--r978039825763--> |
 | **판정** | [2026-08-27 판정](../Works/concurrent_session_policy/walkthrough.md)<!--r202392253499--> 을 **뒤집지 않고 좁힌다** — 운용이 첫째 방어로 남고 표시가 둘째가 된다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳**
 
 ---

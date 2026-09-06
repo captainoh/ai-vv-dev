@@ -13,7 +13,7 @@ tag: t548656225620
 | **조율** | [`surface_s1_precision`](../../../../Works/surface_s1_precision/work_plan.md)<!--r125630853975--> |
 | **변경 대상** | `skills/doc-sdd/SKILL.md` — 체크리스트 한 줄 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남**
 
 ---

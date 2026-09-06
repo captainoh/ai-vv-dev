@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""도구가 «중첩형» 을 만들지 않는가 (체계 §4.3.1 · 요구 SR-55 · 예정 102).
+"""도구가 «중첩형» 을 만들지 않는가 (체계 §5.3.1 · 요구 SR-55 · 예정 102).
 
 중첩형은 링크의 «표시 글자» 안에 Tag 가 든 형태이고 규격 밖이다.
 `검사 D15` 가 그것을 «재고» 있는데, 정작 그것을 만든 것이 사람이 아니라 도구였다 —
-체계 §4.3.1 이 *"사람이 건 링크 위에 도구가 Tag 를 덧씌워 생겼다"* 고 적는다.
+체계 §5.3.1 이 *"사람이 건 링크 위에 도구가 Tag 를 덧씌워 생겼다"* 고 적는다.
 
 🔴 세 갈래를 2026-08-22 에 재현했고 2026-08-23 에 이 시험으로 굳혔다.
    갈래 하나(정규식이 경로를 못 읽던 것)는 `Phase 18` 에서 이미 막혔다.
@@ -37,7 +37,7 @@ class NestGuard(unittest.TestCase):
             docs = Path(td) / "documents"
             (docs / "documentation_system").mkdir(parents=True)
             (docs / "documentation_system" / "03b.md").write_bytes(
-                f"## 9.9 새 이름 [체계 §9.9]<!--t{SEC}-->\n".encode("utf-8"))
+                f"## 9.9 새 이름 [체계 §10.9]<!--t{SEC}-->\n".encode("utf-8"))
             (docs / "guide.md").write_bytes(
                 f"# 안내 [안내]<!--t{FILE}-->\n".encode("utf-8"))
             target = docs / "a.md"
@@ -52,10 +52,10 @@ class NestGuard(unittest.TestCase):
     def test_infer_does_not_nest_inside_link_text(self) -> None:
         """갈래 1 — 추론이 표시 글자 안 평문 절 번호를 치환해 «없던» 중첩을 만든다.
 
-        `[체계 §9.9 를 본다](…)` → `[[체계 §9.9]<!--r…--> 를 본다](…)`
+        `[체계 §10.9 를 본다](…)` → `[[체계 §10.9]<!--r…--> 를 본다](…)`
         🔴 원본에는 중첩이 «없었다» — 도구가 만든 것이다.
         """
-        line = "[체계 §9.9 를 본다](documentation_system/03b.md) 다"
+        line = "[체계 §10.9 를 본다](documentation_system/03b.md) 다"
         self.assertEqual(self.sync(line, "--auto-key"), line)
 
     def test_attach_does_not_touch_inside_link_text(self) -> None:
@@ -70,10 +70,10 @@ class NestGuard(unittest.TestCase):
     def test_prefix_migration_does_not_touch_inside_link_text(self) -> None:
         """갈래 3 — 옛 접두형이 링크 «안» 에 있으면 이행이 그것을 다시 쓴다.
 
-        접두형 이행은 옳은 동작이지만(체계 §4.3.1 v8.105), 표시 글자 «안» 에서는
+        접두형 이행은 옳은 동작이지만(체계 §5.3.1 v8.105), 표시 글자 «안» 에서는
         중첩을 갱신하는 셈이 되어 규격 밖 형태가 **살아남는다.**
         """
-        line = f"[체계 §1.1[구성]<!--r{SEC}--> 참고](documentation_system/03b.md) 다"
+        line = f"[체계 §2.1[구성]<!--r{SEC}--> 참고](documentation_system/03b.md) 다"
         self.assertEqual(self.sync(line), line)
 
     # ── 대조군 — 표시 글자 «밖» 은 종전대로 돈다 (계획서 V4) ────────
@@ -85,9 +85,9 @@ class NestGuard(unittest.TestCase):
 
     def test_section_number_still_follows_outside_link_text(self) -> None:
         """대조군 — 경로형의 절 번호 갱신(`Phase 18` 이 살린 것)이 죽지 않는다."""
-        got = self.sync(f"[체계 §1.1](documentation_system/03b.md)<!--r{SEC}--> 다")
+        got = self.sync(f"[체계 §2.1](documentation_system/03b.md)<!--r{SEC}--> 다")
         self.assertEqual(
-            got, f"[체계 §9.9](documentation_system/03b.md)<!--r{SEC}--> 다")
+            got, f"[체계 §10.9](documentation_system/03b.md)<!--r{SEC}--> 다")
 
 
 if __name__ == "__main__":

@@ -46,7 +46,7 @@ def new_dir_notice_turn(rel: str) -> dict:
     return tool_result_turn(
         f"[doc_check] {rel} — 새 문서다. **배치와 양식을 확인하라.**\n"
         "  · 어디에 둘까 — `doc-place`  «내용» 이 위치를 정한다(폴더 이름이 아니라)\n"
-        "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §1.1)."
+        "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §2.1)."
     )
 
 
@@ -61,7 +61,7 @@ def hook_attachment_turn(rel: str) -> dict:
         "blockingError": (
             f'[python "…/doc_check_notice.py"]: [doc_check] {rel} — 새 문서다. '
             "**배치와 양식을 확인하라.**\n"
-            "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §1.1)."
+            "  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §2.1)."
         ),
     }}
 
@@ -107,7 +107,7 @@ def write_doc(root: Path, rel: str, body: str,
               entrypoint: str | None = None) -> Path:
     """`root` 아래에 문서 하나. frontmatter 는 통과하는 값으로 채운다.
 
-    🔴 `entrypoint` 는 «무엇의» 진입점인가다 (v8.181 · 체계 §4.2) —
+    🔴 `entrypoint` 는 «무엇의» 진입점인가다 (v8.181 · 체계 §5.2) —
        `file`(자기 폴더) · `directory`(옆 폴더). 안 주면 진입점이 아니다.
     """
     f = root / rel
@@ -141,7 +141,7 @@ def codes(findings) -> list[str]:
     return [f.code for f in findings]
 
 
-# ── 이행 선언을 «옮긴다» — 실물과 같은 모양으로 (2026-08-28 · 체계 §3.4.2) ────
+# ── 이행 선언을 «옮긴다» — 실물과 같은 모양으로 (2026-08-28 · 체계 §4.4.2) ────
 #   🔴 시험 자료가 옛 자리에 표를 두면 회수된 갈래를 재게 된다.
 #      쓴 문서에서 표를 «떼어» `Traceability.md` §4 로 옮기고 포인터를 남긴다 —
 #      저장소가 실제로 밟은 이행과 같은 절차라 시험이 규격을 따라간다.

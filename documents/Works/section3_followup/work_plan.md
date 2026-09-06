@@ -5,8 +5,8 @@ status: closed
 tag: t175097183947
 source:
   - documents/documentation_system/templates.md
-  - documents/documentation_system/031_chain.md
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/041_chain.md
+  - documents/documentation_system/042_non_chain.md
 ---
 
 # §3 재번호의 파급 정리 — 계획
@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r299094772176--> · 결과는 [walkthrough](walkthrough.md)<!--r367906119264--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
 > 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---

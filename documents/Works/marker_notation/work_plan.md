@@ -5,7 +5,7 @@ status: closed
 tag: t226863974215
 source:
   - documents/SyRS/000_SyRS_ai_agent_skills.md
-  - documents/documentation_system/042_reference.md
+  - documents/documentation_system/052_reference.md
   - documents/SDD/040_SDD_documentation_system.md
 ---
 
@@ -14,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | SyRS.md §1.2 · 04b_reference.md §4.3.1<!--r813540782699--> · SDD §3.3·§3.4 |
-| **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
+| **형태** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 자리가 셋이다(§4) |
 | **진척** | [work_task.md](work_task.md)<!--r969922030694--> · 결과는 [walkthrough](walkthrough.md)<!--r791524608395--> |
 
 ## 1. 배경·목적
@@ -84,7 +84,7 @@ source:
 
 ## 용어 요약표
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
 
 | 용어 | 쉬운 설명 |
 |------|-----------|

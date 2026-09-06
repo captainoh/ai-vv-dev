@@ -14,7 +14,7 @@ tag: t693531451026
 | **다음 작업** | 없음 |
 | **차단 요소** | 배포 동기화 1건 — **사용자가 돌린다**(`install/sync_all.ps1`) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🟢 **끝남** · 🔴 **예상 밖이었던 것**
 
 ---
@@ -26,13 +26,13 @@ tag: t693531451026
 
 ## 1단 — 규격 🟢
 
-- [x] [체계 §3.15](../../documentation_system/032_non_chain.md)<!--r684398677296--> 에 절 하나 · 머리글 표 1행
+- [x] [체계 §4.15](../../documentation_system/042_non_chain.md)<!--r684398677296--> 에 절 하나 · 머리글 표 1행
 - [x] 판 `v8.161` · `Changelog/` 한 건 → `doc_rules` [Phase 147](../../Implementation/documentation_system/doc_rules/feature_task/phase_147.md)<!--r154769143046-->
 
 ## 2단 — 검사기 🟢
 
 - [x] `check_section_numbers` 신설 · `CODE_ORDER`·`CODE_DESC`·`_code_types`
-- [x] 등재 **4곳** — 체계 §4.6 · `doc-verify` §3 · `doc-work` §3 · Guide 코드 표
+- [x] 등재 **4곳** — 체계 §5.6 · `doc-verify` §3 · `doc-work` §3 · Guide 코드 표
 - [x] `tests/test_check_d32.py` **8건** — 범위 밖 0건을 박았다
 - [x] `SDD` §2.4 판정 · `tests/README` → `doc_checker` [Phase 182](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_182.md)<!--r489105736388-->
 

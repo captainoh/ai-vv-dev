@@ -88,12 +88,12 @@ LOWER = {
 }
 
 
-# ── 문법 셋 — 체계 §3.2.1 · §3.3.2 · §3.3.3 (2026-08-25) ─────────
+# ── 문법 셋 — 체계 §4.2.1 · §3.3.2 · §3.3.3 (2026-08-25) ─────────
 #   🔴 «좁히는» 규칙이다. 넓히면 오탐이 늘어 검사가 죽는다(ADR-0021).
 FLOW = re.compile(r"^\d+\.\s")                      # 번호 매긴 흐름
 PREMISE = re.compile(r"^\*\*(전제|어긋날 때)\*\*")   # 전제 · 어긋날 때
 HEADING = re.compile(r"^#{2,6}\s")
-#   흐름 줄도 «갈래·기준» 을 안으면 그 줄이 위반이다 (체계 §3.2.1).
+#   흐름 줄도 «갈래·기준» 을 안으면 그 줄이 위반이다 (체계 §4.2.1).
 CRIT = re.compile(r"[,·]|이면|경우|이내|이상|이하|아니면|둘 다|각각")
 
 MEASURE = re.compile(r"\d.*(≤|<|>|=|이하|이상|미만|초과|건|ms|초|분|%|배|자)")
@@ -103,7 +103,7 @@ VAGUE = re.compile(r"적절히|잘\s|충분히|가능한\s한|되도록")
 TEST_ID = re.compile(r"\bIT-\d")
 WORD = re.compile(r"[가-힣]{2,}")
 SR_ROW = re.compile(r"\bSR-(\d+)")
-BAND = 10          # 대역 폭 — 「대역이 주제를 지킨다」(체계 §3.3.3)
+BAND = 10          # 대역 폭 — 「대역이 주제를 지킨다」(체계 §4.3.3)
 SHARE = 3          # 낱말을 이만큼 나눠 가지면 겹쳐 «보인다»
 
 
@@ -182,7 +182,7 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
                       or MEASURE_NUM.search(l) or FRACTION.search(l)})
 
     if layer == "SyRS":
-        # 🔴 표 행 «전부» 가 아니라 «셋 중 아무것도 아닌 칸» 이다 (체계 §3.3.2).
+        # 🔴 표 행 «전부» 가 아니라 «셋 중 아무것도 아닌 칸» 이다 (체계 §4.3.2).
         # 🔴 `Y1` — 요구에 «설계» 가 들어온 자리 (Q-145 · 2026-08-27).
         #    수단을 말하는 낱말이 있는 줄로 좁힌다. 요구 표 «전부» 를 후보로 두면
         #    어디를 짚어도 후보 안이 되어 후보가 없는 것과 같다.
@@ -193,7 +193,7 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
         c["Y5"] = [i for i, l in lines if "충족" in "".join(
             t for t, (a, b) in secs.items() if a <= i <= b) and any(ch.isdigit() for ch in l)]
     if layer == "OCD":
-        # 🔴 절 «전체» 가 아니라 «넷이 아닌 줄» 이다 (체계 §3.2.1 · 2026-08-25).
+        # 🔴 절 «전체» 가 아니라 «넷이 아닌 줄» 이다 (체계 §4.2.1 · 2026-08-25).
         #    종전에는 229줄이라 어디를 짚어도 되었고 좌표 일치가 0.25 였다.
         scene = sec_lines("운용 시나리오") or sec_lines("시나리오")
         text_of = {i: l for i, l in lines}
@@ -230,7 +230,7 @@ def _y2_bad(line: str) -> bool:
 
 
 def _y3_pairs(lines: list[tuple[int, str]]) -> list[int]:
-    """같은 대역 안에서 낱말을 나눠 갖는 쌍의 «행» (체계 §3.3.3).
+    """같은 대역 안에서 낱말을 나눠 갖는 쌍의 «행» (체계 §4.3.3).
 
     🔴 쌍이 있는 것 자체는 위반이 아니다 — 「가르는 문장」이 있는지는 사람이 본다.
     """

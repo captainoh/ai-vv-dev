@@ -6,7 +6,7 @@ status: [closed, corrected]
 source:
   - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/SDD/040_SDD_documentation_system.md
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
   - scripts/gen_tags.py
 ---
 
@@ -14,11 +14,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) `SR-54` · [`SDD`](../../SDD/040_SDD_documentation_system.md) `DD-DS-05` · 체계 §4.3.2 |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) `SR-54` · [`SDD`](../../SDD/040_SDD_documentation_system.md) `DD-DS-05` · 체계 §5.3.2 |
 | **진척** | [work_task.md](work_task.md)<!--r318820485411--> · 결과는 [walkthrough](walkthrough.md)<!--r899041879730--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 > **정정 (2026-08-21)** — 이 계획이 전제로 삼은 *"ID 는 그 자체가 유일한 이름"* 은 틀렸다.
 > `subtree` 합류로 추적 ID 는 겹친다 — [ADR-DS-0020](../../documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md)<!--r786641911932-->
@@ -50,7 +50,7 @@ source:
 | 사람 | *"[SR-53]<!--r500305489772--> 이 어디 정의돼 있나"* |
 | `검사 D13`(사슬 대조) | 요구→설계→구현→시험을 되짚을 때 정의처가 필요하다 |
 
-**플러그인은 미래다**(`Project_Task` 예정 73) — 그것이 없어도 **빈 골격이 아니다**([체계 §1.1]<!--r675127520621-->).
+**플러그인은 미래다**(`Project_Task` 예정 73) — 그것이 없어도 **빈 골격이 아니다**([체계 §2.1]<!--r675127520621-->).
 
 ### 2.2 닻을 심지 않는다 (사용자 결정)
 
@@ -95,7 +95,7 @@ source:
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `SyRS` [SR-54]<!--r709669863690--> | 여기(이 폴더) |
-| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §4.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | `SDD` [DD-DS-05]<!--r421715615669--> · [체계 §5.3.1]<!--r813540782699--> | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
 | C | `gen_tags` — 정의처 넷 · ID 참조 세기 | [`helpers`](../../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> |
 | D | `검사 D15` 가 ID 행을 어떻게 보나 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | E | 체계 절 Tag **97개** 부여 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
@@ -133,7 +133,7 @@ source:
 
 ## 변경이력
 
-- **2026-08-21** — **정정.** 「ID 는 유일하다」 전제를 바로잡았다([체계 §5.3]<!--r667619027834--> (c)).
+- **2026-08-21** — **정정.** 「ID 는 유일하다」 전제를 바로잡았다([체계 §6.3]<!--r667619027834--> (c)).
   진척이 이미 닫혀 있어 `status` 를 `corrected` 로 올렸다.
 
 - **2026-08-18** — 착수. 닻을 안 심는 것은 같은 날 사용자 결정이다.

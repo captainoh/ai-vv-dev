@@ -9,7 +9,7 @@ source:
   - install/bootstrap_profile.ps1
 relates:
   - documents/documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md
-  - documents/documentation_system/050_lifecycle.md
+  - documents/documentation_system/060_lifecycle.md
 ---
 
 # 합류에서 Tag 닻이 갈릴 때 — 다중 닻과 접기
@@ -136,7 +136,7 @@ relates:
 
 겹침이 0이라 좋아 보였으나 **별명은 바뀌는 값**이다 —
 `gen_tags.rename()` 과 `make_aliases()` 가 그 증거다.
-실측: 문서에 `기호정의`로 적힌 별명이 `make_aliases` 뒤 **`체계 §0.2`** 가 된다.
+실측: 문서에 `기호정의`로 적힌 별명이 `make_aliases` 뒤 **`체계 §1.2`** 가 된다.
 
 **추적 ID(`SR-53`·`Q-1`)는 다르다** — 지은 이름이 아니라 매긴 번호다.
 다만 이 갈래는 `ADR-DS-0020`(ID 글자를 조회 열쇠로 쓰지 않는다)과

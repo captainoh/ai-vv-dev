@@ -13,7 +13,7 @@ tag: t251406535111
 | **변경 대상** | `scripts/check_surface.py` · `hooks/surface_check_notice.py` |
 | **경위** | [`surface_evidence_gap`](../../../../Works/surface_evidence_gap/walkthrough.md)<!--r554187979791--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**
 
 ---
 

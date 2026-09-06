@@ -14,7 +14,7 @@ tag: t489105736388
 | **짝 Phase** | [`doc_rules` Phase 147](../../../documentation_system/doc_rules/feature_task/phase_147.md)<!--r154769143046--> — 규격이 먼저다 |
 | **경위** | 조율형 [`section_number_uniqueness`](../../../../Works/section_number_uniqueness/work_plan.md)<!--r717379246255--> Phase B |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢
 
 ---
@@ -36,7 +36,7 @@ tag: t489105736388
 
 ## 3. 등재 4곳
 
-체계 §4.6 · `doc-verify` §3 · `doc-work` §3 · Guide 코드 표.
+체계 §5.6 · `doc-verify` §3 · `doc-work` §3 · Guide 코드 표.
 `검사 D3` 이 그 넷을 전부 대조하므로 하나만 빠져도 그 자리에서 울었다.
 
 ## 4. 만들자마자 자기가 만든 결함을 잡았다

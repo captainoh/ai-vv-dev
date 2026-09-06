@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tag 정규식이 «경로형» `[별명](경로)<!--r번호-->` 를 읽나 (체계 §4.3.1 · v8.113).
+"""Tag 정규식이 «경로형» `[별명](경로)<!--r번호-->` 를 읽나 (체계 §5.3.1 · v8.113).
 
 🔴 «평이형 대조군» 을 함께 둔다 — 경로형만 재면 종전에 되던 것이 깨져도 안 보인다.
 🔴 성격이 둘이다 — 못 잡는 것(검출)과 잘못 하는 것(동작). 뒤엣것이 문서를 낡게 한다.
@@ -29,8 +29,8 @@ def test_tag_twice_sees_the_path_form() -> None:
 
 def test_tag_alias_strips_the_path_form() -> None:
     """별명을 떼는 데 쓴다 — 못 떼면 `검사 R1` 판정에 글자가 남는다."""
-    plain = f"[체계 §4.6]<!--r{NUM}-->"
-    path = f"[체계 §4.6](04a_checks.md)<!--r{NUM}-->"
+    plain = f"[체계 §5.6]<!--r{NUM}-->"
+    path = f"[체계 §5.6](04a_checks.md)<!--r{NUM}-->"
     assert C.TAG_ALIAS.sub("", plain) == ""   # 대조군
     assert C.TAG_ALIAS.sub("", path) == ""
 
@@ -56,7 +56,7 @@ def _repo(tmp: Path, ref: str) -> Path:
     docs = tmp / "documents"
     (docs / "documentation_system").mkdir(parents=True)
     (docs / "documentation_system" / "03b.md").write_bytes(
-        f"## 9.9 새 이름 [체계 §9.9]<!--t{NUM}-->\n".encode("utf-8"))
+        f"## 9.9 새 이름 [체계 §10.9]<!--t{NUM}-->\n".encode("utf-8"))
     (docs / "a.md").write_bytes((ref + "\n").encode("utf-8"))
     return docs / "a.md"
 
@@ -70,20 +70,20 @@ def _sync(root: Path, *args: str) -> None:
 def test_section_number_follows_on_the_path_form(tmp_path: Path) -> None:
     """🔴 «동작» 결함이다 — 경로를 붙이면 절 번호 갱신이 멈췄다.
 
-    체계 §4.3.1 `v8.113` 의 「갱신」 조항이 *"닻 종류를 가리지 않는다"* 고 정한다.
+    체계 §5.3.1 `v8.113` 의 「갱신」 조항이 *"닻 종류를 가리지 않는다"* 고 정한다.
     """
-    f = _repo(tmp_path, f"체계 §1.1[구성](documentation_system/03b.md)<!--r{NUM}--> 다")
+    f = _repo(tmp_path, f"체계 §2.1[구성](documentation_system/03b.md)<!--r{NUM}--> 다")
     _sync(tmp_path)
     got = f.read_text(encoding="utf-8")
     # 🔴 절 번호는 «별명 안» 으로 따라온다(v8.105) — 접두는 떨어진다.
-    assert f"[체계 §9.9](documentation_system/03b.md)<!--r{NUM}-->" in got, got
+    assert f"[체계 §10.9](documentation_system/03b.md)<!--r{NUM}-->" in got, got
 
 
 def test_plain_form_still_follows(tmp_path: Path) -> None:
     """대조군 — 경로 없는 형태는 종전대로 따라온다."""
-    f = _repo(tmp_path, f"체계 §1.1[구성]<!--r{NUM}--> 다")
+    f = _repo(tmp_path, f"체계 §2.1[구성]<!--r{NUM}--> 다")
     _sync(tmp_path)
-    assert f"[체계 §9.9]<!--r{NUM}-->" in f.read_text(encoding="utf-8")
+    assert f"[체계 §10.9]<!--r{NUM}-->" in f.read_text(encoding="utf-8")
 
 
 def test_auto_key_does_not_double_up_on_the_path_form(tmp_path: Path) -> None:
@@ -92,7 +92,7 @@ def test_auto_key_does_not_double_up_on_the_path_form(tmp_path: Path) -> None:
     🔴 절 번호를 «닻이 있는» 것으로 둔다 — 없는 번호면 추론이 그냥 물러서서
        이 시험이 «맞는 이유로» 통과하지 않는다.
     """
-    f = _repo(tmp_path, f"체계 §9.9[구성](documentation_system/03b.md)<!--r{NUM}--> 다")
+    f = _repo(tmp_path, f"체계 §10.9[구성](documentation_system/03b.md)<!--r{NUM}--> 다")
     _sync(tmp_path, "--auto-key")
     got = f.read_text(encoding="utf-8")
     assert got.count("<!--r") == 1, got

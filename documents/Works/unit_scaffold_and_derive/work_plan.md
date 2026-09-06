@@ -14,7 +14,7 @@ tag: t418585226780
 | **변경 대상** | 04a_checks.md<!--r618060243775--> 검사 표 · SDD/040_SDD_documentation_system.md<!--r808011663892--> |
 | **진척** | [work_task.md](work_task.md)<!--r553282236392--> · 결과는 [walkthrough](walkthrough.md)<!--r566028601212--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
 
 ---

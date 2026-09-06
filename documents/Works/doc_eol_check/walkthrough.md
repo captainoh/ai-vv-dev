@@ -12,7 +12,7 @@ tag: t808572276769
 | 무엇을 했나 | 요구 `SR-18` 에 「결과」 축을 더하고 `검사 E5` 를 세웠다. 생성기의 취약한 읽기 자리를 없앴다 |
 | 결과 | `검사 E5` 저장소 전량 **0건** · 시험 **888 통과 · 1 xfail** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
 
 ---
@@ -30,7 +30,7 @@ CRLF 로 뒤집히는 사고가 **네 번** 났다. 요구 `SR-18` 이 세 번�
 | 무엇 | 어디 |
 |---|---|
 | `SR-18` 의 「결과」 축 | `SyRS` — 넓혔다. 새 요구를 만들지 않았다 |
-| `검사 E5` | 체계 §4.6 `v8.151` · [Phase 170](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_170.md)<!--r460117355138--> |
+| `검사 E5` | 체계 §5.6 `v8.151` · [Phase 170](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_170.md)<!--r460117355138--> |
 | `read_doc()` — 읽기 한 자리 | [Phase 27](../../Implementation/tag_tool/gen_tags/feature_task/phase_27.md)<!--r426608920880--> |
 
 ## 3. 설계 판단 — 값을 한 것 셋

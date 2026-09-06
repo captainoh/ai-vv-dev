@@ -4,7 +4,7 @@ updated: 2026-08-19
 status: closed
 tag: t930429565626
 source:
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
   - documents/SDD/040_SDD_documentation_system.md
   - scripts/gen_tags.py
   - profiles/workspace/CLAUDE.template.md
@@ -14,11 +14,11 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §4.3.2[Tag규격]<!--r813540782699-->·§5.2.1 · `SDD` `DD-DS-05` · `gen_tags.py` · `profiles/` · 인용 836건 |
+| **변경 대상** | 체계 §5.3.2[Tag규격]<!--r813540782699-->·§5.2.1 · `SDD` `DD-DS-05` · `gen_tags.py` · `profiles/` · 인용 836건 |
 | **진척** | [work_task.md](work_task.md)<!--r447756304069--> · 결과는 [walkthrough](walkthrough.md)<!--r496938274283--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
 > 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---

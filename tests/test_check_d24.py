@@ -78,7 +78,7 @@ def test_규격_이름이면_조용하다(tmp_path: Path) -> None:
 
 
 def test_사슬_밖은_느슨하게_둔다(tmp_path: Path) -> None:
-    """🔴 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §6)."""
+    """🔴 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §7)."""
     d = tmp_path / "documents" / "Analysis"
     d.mkdir(parents=True)
     f = d / "g.md"
@@ -106,7 +106,7 @@ def test_이행표는_영번_절_안만_읽는다(tmp_path: Path) -> None:
 
 
 def test_영번_절이_없으면_문서_전체로_물러선다(tmp_path: Path) -> None:
-    """넓지만 살아 있다 — 조용해지는 것보다 낫다(체계 §3.4.2)."""
+    """넓지만 살아 있다 — 조용해지는 것보다 낫다(체계 §4.4.2)."""
     body = MAP_DOC.replace("## 0. 어느 절이 어느 요구를 이행하나", "## 1. 머리")
     f = _write(tmp_path, "i_design.md", body + "\n## 변경이력\n\n- 없음\n")
     tbl = C._mapping_table(C.load(f, tmp_path))

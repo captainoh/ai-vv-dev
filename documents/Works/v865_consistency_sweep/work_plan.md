@@ -4,9 +4,9 @@ updated: 2026-08-16
 status: closed
 tag: t584807798586
 source:
-  - documents/documentation_system/032_non_chain.md
-  - documents/documentation_system/050_lifecycle.md
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/042_non_chain.md
+  - documents/documentation_system/060_lifecycle.md
+  - documents/documentation_system/050_format.md
 ---
 
 # `v8.63`·`v8.64` 의 파급을 보수한다 — 계획
@@ -15,10 +15,10 @@ source:
 |------|------|
 | 무엇 | 전수 정독이 찾은 부정합 **1~4급**을 한 판(`v8.65`)으로 묶어 보수한다 |
 | 왜 | 🔴 **§3.12 와 §5.2 가 같은 문서의 수명주기를 반대로 말한다** |
-| 상위 링크가 없는 이유 | 규격을 이행하는 것이 아니라 **그 규격 자신을 고치는** 작업이다([체계 §4.9]<!--r333758366061-->) |
+| 상위 링크가 없는 이유 | 규격을 이행하는 것이 아니라 **그 규격 자신을 고치는** 작업이다([체계 §5.9]<!--r333758366061-->) |
 | 되는 항목 | `Project_Task.md` §1 진행 중 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **통과** · ⚠ **주의** — 상태 표시 전용
 
 ---
 

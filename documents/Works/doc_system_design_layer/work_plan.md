@@ -13,7 +13,7 @@ tag: t363338010473
 | **변경 대상** | `System_Design/documentation_system_design.md`(신설) · `Implementation/documentation_system/`(신설) · `SyRS` |
 | **진입점** | 진척은 [`work_task`](work_task.md)<!--r234997942493--> · 결과는 [walkthrough](walkthrough.md)<!--r118128910821--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
 
 ---
 
@@ -76,7 +76,7 @@ tag: t363338010473
 **`Implementation/documentation_system/` 한 단**으로 연다.
 
 - 이름은 **산출물 폴더와 같게** — `rule_monitoring` 과 같은 소문자 형태다
-- [체계 §1.1]<!--r675127520621--> 이 도구형에 *"기본이 `Implementation/<기능>/` 한 단"* 이라 정한다
+- [체계 §2.1]<!--r675127520621--> 이 도구형에 *"기본이 `Implementation/<기능>/` 한 단"* 이라 정한다
 - Feature 로 나누는 것은 **산출물 계열이 여럿일 때**다. 지금은 규칙서 하나다
 
 ## 7. 범위 밖

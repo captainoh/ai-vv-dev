@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """frontmatter 정규화기 (마이그레이션 전용 · 공용).
 
-규칙: ai_agent_skills/documents/documentation_system/04_format.md (체계 §4.1 · §4.2 · §4.2.1 · §4.2.2)
-      ai_agent_skills/documents/documentation_system/10_adoption.md (체계 §10)
+규칙: ai_agent_skills/documents/documentation_system/04_format.md (체계 §5.1 · §4.2 · §4.2.1 · §4.2.2)
+      ai_agent_skills/documents/documentation_system/10_adoption.md (체계 §11)
 절차: ai_agent_skills/documents/Guide/doc_migration.md
 
 무엇을 하나 — 옛 문서를 체계 규격으로 옮긴다. 🔴 **버리는 것이 없다.**
@@ -35,7 +35,7 @@ import re
 import subprocess
 import sys
 
-# ── 체계 §4.2 규격 필드 — 이 순서로 출력한다 ──────────────────
+# ── 체계 §5.2 규격 필드 — 이 순서로 출력한다 ──────────────────
 SPEC_ORDER = [
     "type", "id", "updated", "status", "verdict",
     "source", "implements", "verifies", "supersedes", "relates",
@@ -43,14 +43,14 @@ SPEC_ORDER = [
 ]
 SPEC = set(SPEC_ORDER)
 
-# ── 체계 §4.2.1 status 값의 전체 목록 ────────────────────────
+# ── 체계 §5.2.1 status 값의 전체 목록 ────────────────────────
 VALID_STATUS = {
     "draft", "reviewed", "stale", "skeleton",
     "accepted", "proposed", "superseded",
     "closed", "corrected",       # `withdrawn` 은 v8.58 이 삭제했다
 }
 
-# ── 체계 §4.2 type 값의 전체 목록 — `concept`·`design` 은 없다(F4) ──
+# ── 체계 §5.2 type 값의 전체 목록 — `concept`·`design` 은 없다(F4) ──
 VALID_TYPE = {
     "mrs", "ocd", "syrs", "sdd", "plan", "test", "test_result",
     "decision", "analysis", "reference", "guide", "log", "report",
@@ -138,7 +138,7 @@ BY_TOP = {
 
 
 def type_from_path(rel):
-    """🔴 type 은 «파일 이름» 이 정한다 — 폴더가 아니다 (체계 §4.2.0 · v8.58).
+    """🔴 type 은 «파일 이름» 이 정한다 — 폴더가 아니다 (체계 §5.2.0 · v8.58).
 
     종전에는 폴더로 유도해 `plan`·`log`·`report` 를 내놓았다.
     그 넷은 2026-08-16 에 **회수됐다**(예정 51) — 고치지 않았다면 이 도구를 한 번
@@ -159,7 +159,7 @@ def type_from_path(rel):
         return "changelog_entry"
     if re.match(r"^phase_\d+", name) and "feature_task" in parts:
         return "phase"
-    # 「폴더가 된 문서」의 규칙 파일 — `00_notation.md` 류(체계 §3.15).
+    # 「폴더가 된 문서」의 규칙 파일 — `00_notation.md` 류(체계 §4.15).
     #   🔴 이름이 폴더를 이긴다. 안 그러면 `SDD/020_SDD_rule_monitoring/*` 10건이 `sdd` 로 되돌아간다.
     if re.match(r"^\d\d[a-z]?_", name) and len(parts) > 2:
         return "rule_file"
@@ -235,7 +235,7 @@ def as_items(vals):
 
 
 def _status_ok(raw):
-    """`status` 값이 규격 안인가 — 🔴 «목록» 이면 원소마다 본다(체계 §4.2.1 축 4).
+    """`status` 값이 규격 안인가 — 🔴 «목록» 이면 원소마다 본다(체계 §5.2.1 축 4).
 
     통째로 비교하면 규격이 허용한 `[closed, corrected]` 가 그 자리에서 걸리고,
     이 도구는 그것을 «규격 밖 값» 으로 보아 **본문으로 옮겨 버린다.**
@@ -395,7 +395,7 @@ def process(path, apply):
         head.append("")
         changes.append(f"{len(related)}건 관련 문서 -> 본문")
 
-    # 🔴 변경이력은 «말미» 다 — 본문 뒤, 용어 요약표 앞(체계 §4.1 · v7.20).
+    # 🔴 변경이력은 «말미» 다 — 본문 뒤, 용어 요약표 앞(체계 §5.1 · v7.20).
     #    앞에 두면 grep 결과를 «선점» 해 본문 매치가 안 보인다(작업 원칙 WP-14).
     #    실측 2026-08-01: 체계 문서에서 낱말 하나를 찾자 결과 40건이 전부 변경이력 구간이었다.
     tail = []

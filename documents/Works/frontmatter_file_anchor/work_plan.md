@@ -4,7 +4,7 @@ updated: 2026-08-23
 status: closed
 tag: t882890750968
 source:
-  - documents/documentation_system/042_reference.md
+  - documents/documentation_system/052_reference.md
   - documents/SDD/050_SDD_tag_tool.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
   - scripts/gen_tags.py
@@ -17,7 +17,7 @@ source:
 |------|------|
 | **변경 대상** | SyRS.md SR-55<!--r788271081410--> · tag_tool_design.md DD-TT-06<!--r559592855795--> · 04b_reference.md §4.3.1<!--r813540782699--> · 04_format.md §4.2<!--r703342184161--> |
 | **진척** | [work_task.md](work_task.md)<!--r284319585816--> · 결과는 [walkthrough](walkthrough.md)<!--r207916803877--> |
-| **성격** | **조율형** — 자리가 일곱이다([체계 §3.8.8]<!--r135776853986-->) |
+| **성격** | **조율형** — 자리가 일곱이다([체계 §4.8.8]<!--r135776853986-->) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **단계 A 는 사용자 검증을 받는다.** 규정이 선 뒤에 도구·이행으로 넘어간다.

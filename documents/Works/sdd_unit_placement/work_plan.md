@@ -9,21 +9,21 @@ tag: t336863453420
 
 | 항목 | 내용 |
 |------|------|
-| **성격** | **조율형**([체계 §3.8.8](../../documentation_system/032_non_chain.md)) — 몫이 넷으로 갈린다 |
+| **성격** | **조율형**([체계 §4.8.8](../../documentation_system/042_non_chain.md)) — 몫이 넷으로 갈린다 |
 | **변경 대상** | 03a_chain.md §3.4 · 01_scope.md §1.1 · 02_map.md §2 · 04_format.md §4.2 · 05_lifecycle.md |
 | **판정** | [ADR-DS-0022](../../documentation_system/Decisions/ADR-DS-0022_sdd_sub_by_unit.md)<!--r113328883545--> |
 | **계기** | 사용자 지적 — *「기준은 sub unit 이 있는가이다」*(2026-09-02) |
 | **진척** | [work_task.md](work_task.md)<!--r674117621381--> · **결과** [walkthrough.md](walkthrough.md)<!--r889375625898--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음**
 
 ---
 
 ## 1. 왜 하나
 
-체계 §3.4 가 `SDD` 경로를 **유형별로** 갈랐는데, 세 줄이 전부
+체계 §4.4 가 `SDD` 경로를 **유형별로** 갈랐는데, 세 줄이 전부
 **「`Unit` 이 있으면 `sub/`」로 설명된다.** 유형은 대리 변수였고 이 저장소에서 근사가 깨졌다 —
 도구형인데 `Implementation/` 에 Unit 이 **다섯**이다.
 

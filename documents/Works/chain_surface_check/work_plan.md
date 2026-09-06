@@ -6,7 +6,7 @@ tag: t238873886194
 source:
   - documents/Project_Task.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/042_non_chain.md
   - skills/doc-sdd/SKILL.md
   - skills/doc-syrs/SKILL.md
   - skills/doc-ocd/SKILL.md
@@ -54,7 +54,7 @@ source:
 
 **지금은 `Works` 다. 자리가 하나이기 때문이다.**
 
-`체계 §3.8.1` 의 판정 한 줄은 *"이 작업으로 그것이 종료되는가"* 다.
+`체계 §4.8.1` 의 판정 한 줄은 *"이 작업으로 그것이 종료되는가"* 다.
 
 | 단 | 무엇이 남나 | 자리 |
 |:-:|---|---|
@@ -62,13 +62,13 @@ source:
 | 6 | 검사 층 · 껍데기 | 계속 산다 → `Implementation` |
 
 6단은 4단 결과에 따라 **하지 않을 수 있다.** 그래서 지금 자리는 하나이고,
-`체계 §3.8.8` 이 *"자리가 하나면 조율형을 만들지 않는다"* 고 정한다.
+`체계 §4.8.8` 이 *"자리가 하나면 조율형을 만들지 않는다"* 고 정한다.
 
 미리 `Implementation` Feature 를 열면 **빈 폴더**가 된다 —
-`체계 §1.1` 이 금지하는 것이고, `예정 32` 가 같은 이유로 열려 있다.
+`체계 §2.1` 이 금지하는 것이고, `예정 32` 가 같은 이유로 열려 있다.
 
 **2026-08-25 에 조율형으로 바꿨다** — 4b 를 통과해 6단이 확정됐고 자리가 둘이 됐다
-([체계 §3.8.8]).
+([체계 §4.8.8]).
 
 ### 3.1 조율표
 

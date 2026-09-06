@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""`검사 D3` — 전수 목록의 정본은 «소스» 다 (Q-141 · 체계 §4.6).
+"""`검사 D3` — 전수 목록의 정본은 «소스» 다 (Q-141 · 체계 §5.6).
 
 🔴 종전에는 `CODE_ORDER` 가 정본이었다. 그러면 «그 목록에 없는 코드» 는
    이 검사에게 존재하지 않는다 — 2026-08-26 에 `E4` 를 두 자리에만 넣었을 때
@@ -37,7 +37,7 @@ def test_new_code_in_source_only_is_caught(tmp_path: Path, monkeypatch) -> None:
     where = {f.message.split(" 에 없는")[0] for f in out}
     # 코드 «안» 둘과 문서 등재처가 모두 울어야 한다
     assert "CODE_ORDER" in where and "CODE_DESC" in where
-    assert any("체계 §4.6" in w or "doc-" in w for w in where)
+    assert any("체계 §5.6" in w or "doc-" in w for w in where)
     assert all("D99" in f.message for f in out)
 
 

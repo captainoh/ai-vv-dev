@@ -5,7 +5,7 @@ status: closed
 tag: t438782385948
 source:
   - documents/Project_Task.md
-  - documents/documentation_system/041_checks.md
+  - documents/documentation_system/051_checks.md
 ---
 
 # 골격 완료 보고를 잴 것인가 — 예정 98 판정 · 계획

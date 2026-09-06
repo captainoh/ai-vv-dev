@@ -4,20 +4,20 @@ updated: 2026-08-19
 status: closed
 tag: t100191148165
 source:
-  - documents/documentation_system/050_lifecycle.md
-  - documents/documentation_system/000_notation.md
-  - documents/documentation_system/100_adoption.md
+  - documents/documentation_system/060_lifecycle.md
+  - documents/documentation_system/010_notation.md
+  - documents/documentation_system/110_adoption.md
 ---
 
 # 규정이 바뀌면 «그때» 전면 개편한다 — 계획
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 체계 §5.4[개편범위]<!--r612884306329-->(신설 🟢) · 체계 §0.1[원문자]<!--r157026667174--> 인용 블록 · 파급 대상 문서 |
+| **변경 대상** | 체계 §6.4[개편범위]<!--r612884306329-->(신설 🟢) · 체계 §1.1[원문자]<!--r157026667174--> 인용 블록 · 파급 대상 문서 |
 | **진척** | [work_task.md](work_task.md)<!--r274467098001--> · 결과는 [walkthrough](walkthrough.md)<!--r477808439177--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** ·
 > 🟢 **끝남·통과** · ⬜ **아직** — 상태 표시 전용
 
 ---
@@ -29,8 +29,8 @@ source:
 실례가 2026-08-18 에 있었다 — Unit 층을 해체할 때 「Unit」 행이 **13곳**으로 번져 있었다.
 규칙은 이미 바뀌어 있었는데도 그랬다.
 
-**지금 규칙은 자기 절이 없다** — [체계 §0.1]<!--r157026667174--> 의 **인용 블록 안**에
-곁들여 있고, 나머지 문서는 *"[체계 §0.1]<!--r157026667174--> 과 같은 방식"* 으로 유추 인용한다.
+**지금 규칙은 자기 절이 없다** — [체계 §1.1]<!--r157026667174--> 의 **인용 블록 안**에
+곁들여 있고, 나머지 문서는 *"[체계 §1.1]<!--r157026667174--> 과 같은 방식"* 으로 유추 인용한다.
 
 ## 2. 사용자가 정한 판정 기준 (2026-08-19)
 
@@ -61,17 +61,17 @@ source:
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| A | 🟢 [체계 §5.4]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
-| B | 🟢 [체계 §0.1]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| A | 🟢 [체계 §6.4]<!--r612884306329--> 신설 · `v8.87` · Phase 115 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| B | 🟢 [체계 §1.1]<!--r157026667174-->·§0.2·§0.2.1 정리 · `v8.88` · Phase 116 | [`documentation_system`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
 | C‑2 | 검사·hook 설명 문구 (조건부) | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
 | C·D·E | 대상 선별 · 전면 정리 · 충돌 조정 · 마감 | 여기(이 폴더) |
 
 **C단은 열리지 않을 수도 있다** — `check_docs.py` 4곳과 `hooks/doc_check_notice.py` 1곳이
-[체계 §0.1]<!--r157026667174--> 을 근거로 인용하는데, 절 번호만 바뀌는지 설명까지 바뀌는지는 A단 뒤에 갈린다.
+[체계 §1.1]<!--r157026667174--> 을 근거로 인용하는데, 절 번호만 바뀌는지 설명까지 바뀌는지는 A단 뒤에 갈린다.
 
 ## 5. 대상 실측 (2026-08-19 스냅샷)
 
-**손으로 세지 않는다** — 명령과 결과를 함께 남긴다([체계 §4.5]<!--r486376480671-->).
+**손으로 세지 않는다** — 명령과 결과를 함께 남긴다([체계 §5.5]<!--r486376480671-->).
 
 ```bash
 grep -rn "§0\.1" documents skills scripts hooks | wc -l                       # 161
@@ -92,8 +92,8 @@ grep -rn "손댈 때 함께\|소급하지 않는다\|일괄 치환하지 않는�
 | # | 무엇 | 판정 |
 |:-:|---|---|
 | V1 | 새 절이 인용되는가 | 사전(`Tag.md`)의 `[개편범위]` 참조 수 |
-| V2 | [체계 §0.1]<!--r157026667174--> 이 원문자 전용으로 남았나 | 그 절에 점진 개편 문장이 0건 |
-| V3 | 예외 문단이 살아 있나 | 🟢 `Reference/` 실증 문단을 [체계 §5.4]<!--r612884306329--> 가 갖는다 |
+| V2 | [체계 §1.1]<!--r157026667174--> 이 원문자 전용으로 남았나 | 그 절에 점진 개편 문장이 0건 |
+| V3 | 예외 문단이 살아 있나 | 🟢 `Reference/` 실증 문단을 [체계 §6.4]<!--r612884306329--> 가 갖는다 |
 | V4 | 파급을 다 봤나 | 5절 명령 재실행 · 남은 것의 근거를 적는다 |
 
 ## 7. 범위 밖

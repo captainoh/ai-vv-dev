@@ -70,7 +70,7 @@ class TestFailureIsLogged(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "log.jsonl"
-            keep_failure(str(f), "documents/OCD/OCD.md", "documents/OCD/OCD.md",
+            keep_failure(str(f), "documents/OCD/000_OCD_ai_agent_skills.md", "documents/OCD/000_OCD_ai_agent_skills.md",
                          "read_file 권한이 거부됐다", 3421, 32)
             rows = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertEqual(len(rows), 1)
@@ -125,7 +125,7 @@ class TestLogNamesItsRepo(unittest.TestCase):
 
 class TestResolve(unittest.TestCase):
     def test_layer_from_path(self):
-        self.assertEqual(resolve_layer("documents/OCD/OCD.md"), "OCD")
+        self.assertEqual(resolve_layer("documents/OCD/000_OCD_ai_agent_skills.md"), "OCD")
         self.assertEqual(resolve_layer("documents/SyRS/000_SyRS_ai_agent_skills.md"), "SyRS")
         self.assertEqual(resolve_layer("documents/SDD/rule_monitoring/02_overview.md"), "SDD")
 
@@ -165,7 +165,7 @@ class TestResolve(unittest.TestCase):
 
 class TestIncremental(unittest.TestCase):
     def setUp(self):
-        self.rel = "documents/OCD/OCD.md"
+        self.rel = "documents/OCD/000_OCD_ai_agent_skills.md"
         self.digest = item_digest(ROOT, "OCD")
 
     def test_everything_new_when_state_empty(self):
@@ -200,7 +200,7 @@ class TestIncremental(unittest.TestCase):
 
 
 class TestVerify(unittest.TestCase):
-    REL = "documents/OCD/OCD.md"
+    REL = "documents/OCD/000_OCD_ai_agent_skills.md"
 
     def test_invented_line_is_error(self):
         ans = "ITEM C1\nJUDGE Yes\nLINES L99999\nWHY x"

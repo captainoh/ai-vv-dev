@@ -105,7 +105,7 @@ class SourceChanged(unittest.TestCase):
 
 
 class MultiRoot(unittest.TestCase):
-    """예정 42(b) — 흡수한 Unit 의 `documents/` 도 본다 (체계 §1.2).
+    """예정 42(b) — 흡수한 Unit 의 `documents/` 도 본다 (체계 §2.2).
 
     🔴 **침묵 쪽 고장이다.** sub 의 `source:` 를 안 보면 경고가 «느는» 것이 아니라
        그 문서가 **영영 검사 밖**에 남는다. 실측(2026-08-15): `hosting` 에 1건 있었다.
@@ -172,7 +172,7 @@ class TestDirSourceIsNotSelfReferential(unittest.TestCase):
     🔴 실측(2026-08-16 · triangle_game): `source: documents/` 인 문서 4건이
        --update 를 돌려도 STALE 로 남았다. 기준선을 «그 폴더 안에» 쓰므로
        쓰는 순간 폴더 해시가 바뀌어 방금 만든 기준선이 무효가 된다.
-       경보가 꺼지지 않으면 곧 무시된다(체계 §6).
+       경보가 꺼지지 않으면 곧 무시된다(체계 §7).
     """
 
     DOC_DIR_SRC = (

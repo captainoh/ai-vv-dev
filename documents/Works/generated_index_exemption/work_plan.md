@@ -4,7 +4,7 @@ updated: 2026-08-24
 status: closed
 tag: t841278902834
 source:
-  - documents/documentation_system/042_reference.md
+  - documents/documentation_system/052_reference.md
   - documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md
   - scripts/check_docs.py
   - scripts/gen_changelog_index.py
@@ -16,18 +16,18 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 04b_reference.md §4.3.1<!--r813540782699--> · 10_tag_integrity.md §13.2<!--r484801294454--> · 04a_checks.md §4.6<!--r111260224460--> |
-| **형태** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 넷이다(§4) |
+| **형태** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 자리가 넷이다(§4) |
 | **진척** | [work_task.md](work_task.md)<!--r296050391742--> · 결과는 [walkthrough](walkthrough.md)<!--r691303279120--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다
 
 ---
 
 ## 1. 배경·목적
 
 **체계 변경이력 색인의 제목 열 168행이 열쇠 없이 링크만으로 걸려 있다.**
-`체계 §4.3.1` 이 *"목적지가 `.md` 면 열쇠가 반드시 있다"* 로 정하는데 아무도 울지 않았다.
+`체계 §5.3.1` 이 *"목적지가 `.md` 면 열쇠가 반드시 있다"* 로 정하는데 아무도 울지 않았다.
 
 ### 1.1 방어선이 넷인데 넷 다 비었다
 

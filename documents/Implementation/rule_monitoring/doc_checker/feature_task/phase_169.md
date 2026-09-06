@@ -12,7 +12,7 @@ tag: t156355179503
 | **변경 대상** | `scripts/check_docs.py` — `TRACE_FILES` |
 | **경위** | [317차](../../../../Project_Task/completed_301_330/entry_2026-08-28_split_requirement_table.md)<!--r232964118601--> 마감 중 `검사 D5` 가 **26 → 27** 로 늘어 드러났다 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 볼드로 적는다 · 🟢 **통과**
 
 ---
@@ -24,7 +24,7 @@ TRACE_FILES = ("walkthrough.md",) + TASKDOC_NAMES + PLAN_NAMES                 #
 TRACE_FILES = ("walkthrough.md", "CHANGELOG.md") + TASKDOC_NAMES + PLAN_NAMES  # 지금
 ```
 
-체계 §4.6 은 `검사 D5` 의 예외를 **변경이력·ADR·`Analysis`** 셋으로 정한다.
+체계 §5.6 은 `검사 D5` 의 예외를 **변경이력·ADR·`Analysis`** 셋으로 정한다.
 그런데 코드는 변경이력을 **`TRACE_DIRS` 의 `/Changelog/`** 로만 알아봤다 —
 **폴더형 한 꼴만** 본 것이다.
 

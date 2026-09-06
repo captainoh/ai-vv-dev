@@ -18,7 +18,7 @@ source:
 | **변경 대상** | `skills/doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-work` · `change_contract.common.yaml` |
 | **경위** | [`chain_skills_alignment`](../../../../Works/chain_skills_alignment/work_plan.md)<!--r156795785076--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과** · 자주 틀리는 곳은 볼드로 적는다
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **통과** · 자주 틀리는 곳은 볼드로 적는다
 
 ---
 

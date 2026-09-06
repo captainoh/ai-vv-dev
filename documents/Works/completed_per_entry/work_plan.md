@@ -4,7 +4,7 @@ updated: 2026-08-16
 status: closed
 tag: t229491535179
 source:
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/042_non_chain.md
   - scripts/check_docs.py
 ---
 
@@ -14,10 +14,10 @@ source:
 |------|------|
 | 무엇 | 완료 항목 하나 = 파일 하나 · `module_task` 를 **생성물**로 바꾼다 |
 | 왜 | 공유 아카이브는 subtree 왕복마다 충돌한다 — 실측 오늘 3건 · 158차 5건 |
-| 상위 링크가 없는 이유 | 문서 체계를 이행하는 것이 아니라 그 규격을 **고치는** 작업이다([체계 §4.9]<!--r333758366061-->) |
+| 상위 링크가 없는 이유 | 문서 체계를 이행하는 것이 아니라 그 규격을 **고치는** 작업이다([체계 §5.9]<!--r333758366061-->) |
 | 되는 항목 | `Project_Task.md` §1 진행 중 |
 
-> **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과·되고 있음** · ⚠ **주의** — 상태 표시 전용
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **통과·되고 있음** · ⚠ **주의** — 상태 표시 전용
 
 ---
 
@@ -38,12 +38,12 @@ source:
 | # | 바꾸는 것 |
 |:-:|---|
 | 1 | `type` 둘 신설 — `completed` · `completed_entry`(`changelog` 계열을 본뜬다) |
-| 2 | [체계 §3.14.2]<!--r183608548257--> 의 `Unit` → `module` — 🔴 **그 절 안으로만** |
+| 2 | [체계 §4.14.2]<!--r183608548257--> 의 `Unit` → `module` — 🔴 **그 절 안으로만** |
 | 3 | 구간을 **폴더**로 · 항목 하나 = 파일 하나 |
 | 4 | 발췌 단위를 「조율표의 행」에서 **「관련 있는 항목 전체」**로 |
 | 5 | **`gen_module_task.py`** 신설 · `검사 D7` 폐기 |
 
-**소급하지 않는다** — 옛 아카이브 6개는 그대로 둔다([체계 §0.1]<!--r157026667174-->).
+**소급하지 않는다** — 옛 아카이브 6개는 그대로 둔다([체계 §1.1]<!--r157026667174-->).
 
 ## 3. 파일 배치
 
@@ -63,7 +63,7 @@ Project_Task.md  §3           구간 색인          ← 모양이 거의 안 �
 
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
-| A | 규격 — [체계 §3.13.2]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md)<!--r708107201905--> |
+| A | 규격 — [체계 §4.13.2]<!--r263143846134--> · §3.13.2 · §4.2 · `templates.md` | [`documentation_system` Phase 93](../../Implementation/documentation_system/doc_rules/feature_task/phase_93.md)<!--r708107201905--> |
 | B | 검사기 — type 등재 · 구간 폴더 순회 · **`D7` 폐기** | [`doc_checker` Phase 91](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_91.md)<!--r383699410019--> |
 | C | **`gen_module_task.py`** 신설 | [`doc_checker` Phase 92](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_92.md)<!--r131876219407--> |
 | D | `skill` 3건 | [`doc_procedure` Phase 09](../../Implementation/skills/doc_procedure/feature_task/phase_09.md)<!--r208842608998--> |
@@ -86,7 +86,7 @@ Project_Task.md  §3           구간 색인          ← 모양이 거의 안 �
 | # | 항목 | 통과 기준 |
 |:-:|------|-----------|
 | V1 | 깨진 링크 | `검사 E3` 0건 — `--all-roots` · 세 저장소 |
-| V2 | 낱말 빈도 | 분리 전후 대조([체계 §3.13.2]<!--r263143846134--> 규칙 3) |
+| V2 | 낱말 빈도 | 분리 전후 대조([체계 §4.13.2]<!--r263143846134--> 규칙 3) |
 | V3 | 생성물 대조 | `gen_module_task --check` 통과 |
 | V4 | **감시 공백 없음** | `D7` 폐기 시점에 생성기가 **이미 돌고 있다** |
 | V5 | 검사 코드 전수 | `검사 D3` 통과 — 네 곳에서 함께 사라졌다 |

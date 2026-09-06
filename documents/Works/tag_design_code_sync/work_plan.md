@@ -6,7 +6,7 @@ tag: t809232459814
 source:
   - documents/SDD/050_SDD_tag_tool.md
   - scripts/gen_tags.py
-  - documents/documentation_system/040_format.md
+  - documents/documentation_system/050_format.md
 ---
 
 # Tag 설계를 코드에 맞추고 사슬을 잇는다 — 계획
@@ -49,7 +49,7 @@ source:
 | 설계를 코드에 맞춘다 | 코드를 설계에 | 코드가 도는 것이 사실이다 |
 | **「지금은」 줄을 지운다** | 갱신 | 해소된 것을 앞으로 할 일로 적고 있었다 |
 | `implements` 에 **설계 항목**을 더한다 | 이관 | `tag_tool_design` 이 이미 `DD-DS-*` 를 받는다 |
-| `체계 §4.2.5` 에 층을 연다 | 그대로 | **규격이 실물보다 좁다** |
+| `체계 §5.2.5` 에 층을 연다 | 그대로 | **규격이 실물보다 좁다** |
 
 ## 4. 영향 범위 (연관 코드)
 
@@ -57,7 +57,7 @@ source:
 |------|------|------|
 | `tag_tool_design` §1·§2·§4·§8 | 서술이 코드와 다르다 | 단계 0 |
 | `doc_rules/feature_plan` | `DD-DS-04`~`12` 고아 | 단계 A |
-| `체계 §4.2.5` | 설계→설계 층이 없다 | 단계 B |
+| `체계 §5.2.5` | 설계→설계 층이 없다 | 단계 B |
 | `DD-TT-04` | `DD-DS-10` 과 제목이 같다 | 단계 C |
 
 ## 5. 검증 계획

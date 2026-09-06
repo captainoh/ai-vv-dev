@@ -370,7 +370,7 @@ class TestModeStop(unittest.TestCase):
 
 
 class TestModeEnd(unittest.TestCase):
-    """`H4` — 세션 종료 판정 조건 제시 (`SR-38` · 체계 §1.4 (2))."""
+    """`H4` — 세션 종료 판정 조건 제시 (`SR-38` · 체계 §2.4 (2))."""
 
     def _end(self, g: dict, today: str = "2026-08-14") -> str:
         buf = io.StringIO()

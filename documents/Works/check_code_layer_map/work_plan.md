@@ -12,7 +12,7 @@ tag: t602299773472
 | **변경 대상** | 04a_checks.md §4.6<!--r111260224460--> · `check_docs.py` · `doc-ocd` · `doc-sdd` · `doc-impl` |
 | **대기열** | [Q-129](../../Project_Task/completed_271_300/entry_2026-08-26_check_code_layer_map.md)<!--r219077204280--> — 닫으며 닻을 완료 항목으로 승계했다 |
 | **진척** | [work_task.md](work_task.md)<!--r920082241214--> · 결과는 [walkthrough](walkthrough.md)<!--r289662971448--> |
-| **성격** | **조율형**([체계 §3.8.8]<!--r135776853986-->) — 자리가 셋이다 |
+| **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 자리가 셋이다 |
 
 ## 1. 배경·목적
 
@@ -87,7 +87,7 @@ is_chain      = type in UPSTREAM_CHAIN_TYPES
 
 | 단계 | 무엇 | Phase |
 |---:|---|---|
-| 1 | 체계 §4.6 에 `D28` · 「층 전용」 정의 | `spec_layer` |
+| 1 | 체계 §5.6 에 `D28` · 「층 전용」 정의 | `spec_layer` |
 | 2 | `CODE_TYPES` 작성 + 완전성 검사 | `doc_checker` |
 | 3 | `검사 D28` 신설 | `doc_checker` |
 | 4 | 빠짐 5건 등재 · 시험 | 양쪽 |

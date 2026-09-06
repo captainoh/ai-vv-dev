@@ -14,14 +14,14 @@ tag: t154769143046
 | **짝 Phase** | [`doc_checker` Phase 182](../../../rule_monitoring/doc_checker/feature_task/phase_182.md)<!--r489105736388--> — 검사기가 그것을 잰다 |
 | **경위** | 조율형 [`section_number_uniqueness`](../../../../Works/section_number_uniqueness/work_plan.md)<!--r717379246255--> Phase A |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴
 
 ---
 
 ## 1. 무엇을 세웠나
 
-[체계 §3.15](../../../../documentation_system/032_non_chain.md)<!--r684398677296--> 에 절 하나와 머리글 표 1행을 더했다 —
+[체계 §4.15](../../../../documentation_system/042_non_chain.md)<!--r684398677296--> 에 절 하나와 머리글 표 1행을 더했다 —
 **폴더 하나가 절 번호 공간 하나다.** 판은 `v8.161` 이다.
 
 ## 2. 규격이 없었다

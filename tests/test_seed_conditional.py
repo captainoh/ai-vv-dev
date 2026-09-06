@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""seed 가 «조건부» 문서를 안 심는가 (체계 §1.3 · v8.156 · 2026-09-02).
+"""seed 가 «조건부» 문서를 안 심는가 (체계 §2.3 · v8.156 · 2026-09-02).
 
 이 시험이 지키는 것은 셋이다.
 
@@ -70,7 +70,7 @@ class 규칙과_어긋나지_않는가(unittest.TestCase):
     def test_체계가_module_Project_Task_를_조건부로_적는다(self) -> None:
         # 🔴 코드가 규칙보다 앞서 가지 않는지 본다 — 규칙이 정본이다
         txt = (ROOT / "documents" / "documentation_system"
-               / "010_scope.md").read_text(encoding="utf-8")
+               / "020_scope.md").read_text(encoding="utf-8")
         row = [l for l in txt.split("\n")
                if l.startswith("| **`Project_Task.md`**")]
         self.assertEqual(len(row), 1, "module 채택 표의 그 행이 하나여야 한다")

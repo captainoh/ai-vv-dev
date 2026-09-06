@@ -14,7 +14,7 @@ tag: t223464525668
 | **계획** | [계획서](work_plan.md)<!--r664177523638--> |
 | **Feature Phase** | [Phase 19](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_19_candidate_ruler.md)<!--r461806466879--> |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** 은 🔴 · **되고 있음** 은 🟢 · **남긴 것** 은 🟡
 
 ---

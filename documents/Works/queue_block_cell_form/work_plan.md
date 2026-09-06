@@ -4,7 +4,7 @@ updated: 2026-08-25
 status: closed
 tag: t455756865616
 source:
-  - documents/documentation_system/032_non_chain.md
+  - documents/documentation_system/042_non_chain.md
   - scripts/check_docs.py
 ---
 
@@ -24,7 +24,7 @@ source:
 항목은 *"검사가 필요한가"* 로 물었다. 그렇게 물으면 답이
 *"내용은 못 잰다 → 만들지 말자"* 로 기운다.
 
-**실제로 막힌 지점은 다른 데 있다** — [체계 §3.13.1]<!--r498091526149--> 은
+**실제로 막힌 지점은 다른 데 있다** — [체계 §4.13.1]<!--r498091526149--> 은
 「차단 요소 칸이 있어야 한다」까지만 정하고 **그 값을 정한 적이 없다.**
 값이 없으니 표기가 자랐고, 표기가 갈리니 검사가 무엇을 기준으로 울지도 정할 수 없었다.
 

@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r484605314090--> · 결과는 [walkthrough](walkthrough.md)<!--r176318718429--> |
 | **대기열** | 없다 — 이 세션의 조사에서 나왔다(2026-09-02) |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -33,7 +33,7 @@ source:
 | 4b·5 | `SDD` §5.5·§5.7 | [`doc_checker` Phase 187](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_187.md)<!--r965128461297--> |
 
 **`Guide/` 만 Feature 가 없다** — 어느 `feature_plan` 의 `source:` 에도 없어 **여기가 갖는다.**
-🔴 **되돌아 링크를 빠뜨리면 그 Phase 가 고아가 된다**([체계 §3.8.8]<!--r135776853986-->).
+🔴 **되돌아 링크를 빠뜨리면 그 Phase 가 고아가 된다**([체계 §4.8.8]<!--r135776853986-->).
 
 ## 1. 무엇이 갈라져 있었나
 

@@ -12,7 +12,7 @@ tag: t734612373657
 | 무엇을 했나 | `traceability` type 을 열고 `Traceability.md` 를 생성물로 세웠다 |
 | 결과 | `check_all` **12단계** 신설 · 시험 **899 통과 · 1 xfail** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음** · 🟡 **남은 것**
 
 ---

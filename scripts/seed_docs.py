@@ -10,7 +10,7 @@
     python <ai_agent_skills>/scripts/seed_docs.py --root <루트> --type tool
     python <ai_agent_skills>/scripts/seed_docs.py --check                     # 본보기 전수 대조
 
-🔴 유형은 «판정» 이라 기계가 고르지 않는다 (OCD §1 · 체계 §1.1).
+🔴 유형은 «판정» 이라 기계가 고르지 않는다 (OCD §1 · 체계 §2.1).
    --type 없이 부르면 셋을 보여 주고 끝난다. 고르는 것은 사람이다.
 
 🔴 본보기의 정본은 templates.md 하나다 (SR-71).
@@ -27,33 +27,37 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»(체계 §4.7.3).
+# 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»(체계 §5.7.3).
 sys.path.insert(0, str(HERE))
 from check_docs import NAME_SHAPE  # noqa: E402
 
 TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 
 # ── 유형별 «채택 범위» ────────────────────────────────────────────────
-# 🔴 여기서 새로 판단하지 않는다 — 체계 §1.1(제품형·도구형)과 §1.3(module형)의 표를 옮긴 것이다.
+# 🔴 여기서 새로 판단하지 않는다 — 체계 §2.1(제품형·도구형)과 §1.3(module형)의 표를 옮긴 것이다.
 #    표가 바뀌면 여기도 바뀐다. 판단의 정본은 그 절이다.
 TYPES = {
     "product": {
         "label": "제품형 — 최종 사용자를 위한 기능. 요구→설계→구현→검증이 돈다",
-        "skeletons": [("MRS/MRS.md", "mrs"), ("OCD/OCD.md", "ocd"),
-                      ("SyRS/000_SyRS_ai_agent_skills.md", "syrs"), ("SDD/SDD_Top.md", "sdd_top")],
+        # 🔴 `{project}` 는 «심는 저장소» 이름으로 치환된다 — 여기 박으면 남의 이름이 따라간다.
+        #    이름 규격은 체계 §5.7.5 — 진입점은 `000_<종류>_<project>.md` 다.
+        "skeletons": [("MRS/000_MRS_{project}.md", "mrs"),
+                      ("OCD/000_OCD_{project}.md", "ocd"),
+                      ("SyRS/000_SyRS_{project}.md", "syrs"),
+                      ("SDD/000_SDD_{project}.md", "sdd")],
         "dirs": ["Implementation", "Integration_Test", "Decisions", "Analysis",
                  "Reference", "Guide"],
     },
     "module": {
         "label": "module형 — 제품의 한 Unit 이면서 subtree 로 흡수돼 push-back 된다",
-        # MRS·OCD·SyRS·SDD_Top 은 «대상이 제품이라» 없다(체계 §1.3)
+        # MRS·OCD·SyRS·SDD 진입점은 «대상이 제품이라» 없다(체계 §2.3)
         "skeletons": [],
-        "dirs": ["SDD/sub", "Implementation", "Decisions", "Analysis", "Reference", "Guide"],
+        "dirs": ["SDD", "Implementation", "Decisions", "Analysis", "Reference", "Guide"],
     },
     "tool": {
         "label": "도구형 — 개발자 자신이 쓰는 도구·설정·규약",
-        # OCD 는 «필수»(체계 §1.1 · v8.124) · SyRS·SDD 는 조건부라 심지 않는다
-        "skeletons": [("OCD/OCD.md", "ocd")],
+        # OCD 는 «필수»(체계 §2.1 · v8.124) · SyRS·SDD 는 조건부라 심지 않는다
+        "skeletons": [("OCD/000_OCD_{project}.md", "ocd")],
         "dirs": ["Decisions", "Analysis", "Reference", "Guide"],
     },
 }
@@ -61,20 +65,20 @@ TYPES = {
 # ── 1층 — «생성기가 돌 최소한» ────────────────────────────────────────
 # 🔴 뒤 둘은 check_all.SKIP_IF_MISSING 을 뒤집은 것이다 — «없으면 건너뛴다» 는
 #    곧 «있으면 살아난다» 다. 🔴 앞 둘은 «그 목록에 없다» — 규칙이 요구하는 것이라
-#    근거가 다르다(체계 §1.1). 「전부 뒤집은 것」이라 적으면 근거가 하나로 뭉개진다.
+#    근거가 다르다(체계 §2.1). 「전부 뒤집은 것」이라 적으면 근거가 하나로 뭉개진다.
 BASE = [("README.md", "moc"), ("Project_Task.md", "project_task"),
         ("Works/README.md", "works_index"), ("Traceability.md", "traceability")]
 
-# 🔴 «유형과 무관하게» 가 아니다 (2026-09-02 · 체계 §1.3 · v8.156).
+# 🔴 «유형과 무관하게» 가 아니다 (2026-09-02 · 체계 §2.3 · v8.156).
 #    module형의 `Project_Task.md` 는 «조건부» 다 — 그 module 을 «단독으로 개발할 때» 만 둔다.
 #    흡수 상태의 정본은 top 이라, 심으면 같은 층이 두 벌이 되어 한쪽이 조용히 낡는다.
 #    🔴 그 판정은 사람 몫이다 — 「단독으로 개발하나」는 코드에 안 적혀 있다.
 CONDITIONAL = {"module": {"Project_Task.md"}}
 
-# 조건부라 «안 심고 말로만» 알리는 것 — 유형별로 다르다(체계 §1.3).
+# 조건부라 «안 심고 말로만» 알리는 것 — 유형별로 다르다(체계 §2.3).
 HAND_PLACED = {
     "module": (
-        "Project_Task.md   — 그 module 을 «단독으로» 개발할 때만 둔다 (체계 §1.3)",
+        "Project_Task.md   — 그 module 을 «단독으로» 개발할 때만 둔다 (체계 §2.3)",
         "module_task.md    — 단독 저장소로도 «살» 때. 진입점은 «사람이» 쓴다 —"
         " 생성물은 module_task/ 아래뿐이다 (체계 v8.166)",
     ),
@@ -83,7 +87,7 @@ HAND_PLACED = {
 NEWLINE = chr(10)
 
 BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` §2 가 갖는다"
-          "([체계 §4.6.1] 허용 조건 4).\n")
+          "([체계 §5.6.1] 허용 조건 4).\n")
 
 # 사슬 골격을 «언제» 채우나 — 트리거는 문서마다 다르다(SDD §3.12)
 TRIGGERS = {
@@ -98,7 +102,7 @@ def templates_by_type() -> dict[str, str]:
     """templates.md 의 펜스를 그 안의 `type:` 으로 색인한다.
 
     🔴 절 제목으로 가르지 않는다 — 한 절이 펜스를 여럿 갖는다(`Works` 는 넷).
-       `type:` 은 문서 종류의 정본이므로(체계 §4.2.0) 그것으로 잡는다.
+       `type:` 은 문서 종류의 정본이므로(체계 §5.2.0) 그것으로 잡는다.
     """
     if not TEMPLATES.is_file():
         return {}
@@ -112,7 +116,7 @@ def templates_by_type() -> dict[str, str]:
     return out
 
 
-# 골격이 «진입점» 이면 그것을 선언한다 (체계 §4.2 · v8.181 · ADR-DS-0028).
+# 골격이 «진입점» 이면 그것을 선언한다 (체계 §5.2 · v8.181 · ADR-DS-0028).
 #   🔴 이름으로 유도하지 않는다 — `SDD/` 의 진입점은 `SDD.md` 가 아니다.
 #      심는 자리에서 안 붙이면 새 저장소가 그 사각지대를 그대로 물려받는다.
 ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd_top": "file"}
@@ -173,8 +177,13 @@ def dated(block: str) -> str:
     return re.sub(r"^updated:.*$", f"updated: {today}", block, count=1, flags=re.M)
 
 
-def plan(root: Path, kind: str, tpl: dict[str, str]) -> tuple[list, list, list]:
-    """심을 것을 고른다 — (파일, 폴더, 골격). 이미 있는 것은 빼므로 멱등이다."""
+def plan(root: Path, kind: str, tpl: dict[str, str],
+         project: str | None = None) -> tuple[list, list, list]:
+    """심을 것을 고른다 — (파일, 폴더, 골격). 이미 있는 것은 빼므로 멱등이다.
+
+    🔴 `project` 는 진입점 이름에 들어간다 — 안 주면 폴더 이름을 쓴다.
+       `main()` 이 규격을 재고 거르므로 여기서 다시 재지 않는다.
+    """
     docs = root / "documents"
     files, dirs, skels = [], [], []
     skip = CONDITIONAL.get(kind, frozenset())
@@ -189,7 +198,7 @@ def plan(root: Path, kind: str, tpl: dict[str, str]) -> tuple[list, list, list]:
         if not d.exists():
             dirs.append(d)
     for rel, t in TYPES[kind]["skeletons"]:
-        p = docs / rel
+        p = docs / rel.format(project=project or root.name)
         if not p.exists() and t in tpl:
             skels.append((p, t, dated(as_skeleton(tpl[t], t))))
     return files, dirs, skels
@@ -271,15 +280,15 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
         return 2
     unit, feat = spec.split("/", 1)
     if not NAME_SHAPE.match(feat):
-        print(f"[seed] Feature 이름 «{feat}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §4.7.4).")
+        print(f"[seed] Feature 이름 «{feat}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §5.7.4).")
         print("  🔴 신설 직후가 이름을 고치기 가장 싼 시점이다 — 여기서 멈춘다.")
-        print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §4.7.6).")
+        print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §5.7.6).")
         return 2
     units = units_of(root)
     if unit not in units:
         print(f"[seed] «{unit}» 은 이 project 의 Unit 이 아니다.")
         print("  있는 Unit:", " · ".join(units) or "(없다)")
-        print("  🔴 Unit 을 새로 여는 것은 «판정» 이라 이 도구가 하지 않는다 — 체계 §2.")
+        print("  🔴 Unit 을 새로 여는 것은 «판정» 이라 이 도구가 하지 않는다 — 체계 §3.")
         return 2
     d = docs_root(root) / "Implementation" / unit / feat
     plan, task, ph = d / "feature_plan.md", d / "feature_task.md", d / "feature_task"
@@ -301,14 +310,14 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     for f, t in todo:
         body = drop_meta_quotes(blank_header(dated(strip_examples(tpl[t]))))
         # 🔴 예시 `implements` 를 심지 않는다 — 실재하지 않는 설계 항목이라
-        #    `검사 D11` 이 그 자리에서 운다. 값은 사람이 채운다(체계 §4.2.5).
+        #    `검사 D11` 이 그 자리에서 운다. 값은 사람이 채운다(체계 §5.2.5).
         body = re.sub(r"^implements:.*$" + NEWLINE + "?", "", body, count=1, flags=re.M)
         f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
     if make_skel:
         skel.write_bytes(drop_meta_quotes(blank_header(
             dated(as_skeleton(tpl["phase"], "phase")))).encode("utf-8"))
     print(f"\n[seed] {unit}/{feat} 를 열었다 — 계획서·진척 진입점·Phase 골격.")
-    print("     🔴 계획서는 «골격일 수 없다» — 지금 내용을 채운다(체계 §3.8.3).")
+    print("     🔴 계획서는 «골격일 수 없다» — 지금 내용을 채운다(체계 §4.8.3).")
     print("     그 뒤 gen_work_task_index.py 로 Phase 색인을 만든다.")
     return 0
 
@@ -318,7 +327,7 @@ def docs_root(root: Path) -> Path:
 
 
 def register_triggers(docs: Path, skels: list) -> int:
-    """사슬 골격마다 예정 항목 한 줄을 §2 표에 넣는다 (체계 §4.6.1 조건 4).
+    """사슬 골격마다 예정 항목 한 줄을 §2 표에 넣는다 (체계 §5.6.1 조건 4).
 
     🔴 «심는 그 자리에서» 한다 — 나중에 하면 안 한다. 그것이 이 도구의 진짜 일이다.
     🔴 이미 있는 줄은 다시 넣지 않는다 — 멱등이다.
@@ -342,6 +351,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="새 project 에 문서 seed 를 심는다")
     ap.add_argument("--root", default=".", help="project 루트 (절대경로 하드코딩 금지)")
     ap.add_argument("--type", choices=sorted(TYPES), help="project 유형 — 사람이 고른다")
+    ap.add_argument("--project-name", metavar="NAME",
+                    help="진입점 이름에 넣을 project 이름 — 안 주면 폴더 이름을 쓴다")
     ap.add_argument("--dry-run", action="store_true", help="심지 않고 계획만 보여 준다")
     ap.add_argument("--check", action="store_true", help="본보기가 전수 있는지만 본다")
     ap.add_argument("--add-feature", metavar="UNIT/FEATURE",
@@ -368,13 +379,23 @@ def main() -> int:
     if args.add_feature:
         return add_feature(root, args.add_feature, tpl, args.dry_run)
 
+    # 🔴 진입점 이름에 들어갈 값이라 «심기 전에» 잰다 — 심고 나서 알면 개명 비용이 붙는다.
+    #    폴더 이름을 그대로 쓰면 공백·대문자가 그대로 파일명이 된다(`My-App 2026` 실측).
+    proj = args.project_name or root.name
+    if not NAME_SHAPE.match(proj):
+        print(f"[seed] project 이름 «{proj}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §5.7.4).")
+        print("  🔴 폴더 이름을 그대로 쓰면 공백·대문자가 «파일명» 이 된다 — 여기서 멈춘다.")
+        print("  --project-name 으로 쓸 이름을 준다.")
+        print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §5.7.6).")
+        return 2
+
     if not args.type:
-        print("[seed] 유형을 «고르는 것은 사람» 이다 — 체계 §1.1 의 판별 순서가 판정이다.\n")
+        print("[seed] 유형을 «고르는 것은 사람» 이다 — 체계 §2.1 의 판별 순서가 판정이다.\n")
         print("  판별 — 위에서부터 물어 내려간다")
         print("    (1) 이 project 의 MRS 에 적을 것이 있나 → 있으면 product")
         print("    (2) 그 요구가 «상위 제품» 에 있나 → 그렇다면 module · 아니면 tool\n")
         for k, v in TYPES.items():
-            files, dirs, skels = plan(root, k, tpl)
+            files, dirs, skels = plan(root, k, tpl, proj)
             print(f"  --type {k:8s} {v['label']}")
             print(f"      새로 만들 것 — 파일 {len(files)} · 폴더 {len(dirs)} · 사슬 골격 {len(skels)}")
             if skels:
@@ -382,7 +403,7 @@ def main() -> int:
         print("\n  고른 뒤 --type <값> --dry-run 으로 계획을 먼저 본다.")
         return 0
 
-    files, dirs, skels = plan(root, args.type, tpl)
+    files, dirs, skels = plan(root, args.type, tpl, proj)
     if not (files or dirs or skels):
         print("[seed] 심을 것이 없다 — 이미 다 있다(멱등).")
         return 0
@@ -403,7 +424,7 @@ def main() -> int:
         print(f"  {'골격' if not args.dry_run else '골격 예정'}  {p.relative_to(root)}  ({t})")
 
     if skels:
-        print("\n  🔴 사슬 골격에는 «채울 시점» 이 따라야 한다(체계 §4.6.1 조건 4).")
+        print("\n  🔴 사슬 골격에는 «채울 시점» 이 따라야 한다(체계 §5.6.1 조건 4).")
         print("     아래를 Project_Task.md §2 예정에 더한다 — 골격마다 한 줄이다.\n")
         print(queue_rows(skels))
 

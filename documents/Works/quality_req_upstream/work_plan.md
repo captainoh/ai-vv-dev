@@ -17,7 +17,7 @@ source:
 | **진척** | [work_task.md](work_task.md)<!--r899970214529--> · 결과는 [walkthrough](walkthrough.md)<!--r454983437130--> |
 | **대기열** | `Project_Task` §2 의 `Q-187` — 이 작업으로 **닫는다** |
 
-> **이 문서가 쓰는 기호**([체계 §0.2](../../documentation_system/000_notation.md)<!--r786734686802-->):
+> **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직**
 
 ---
@@ -30,7 +30,7 @@ source:
 | 4 | 자로 가는 길 — `doc-syrs` §3.3 | [`doc_procedure` Phase 178](../../Implementation/skills/doc_procedure/feature_task/phase_178.md)<!--r659377505012--> |
 
 🔴 **`skills/doc-syrs/SKILL.md` 는 살아 있는 Feature 가 키운다** — 그 편집은
-`Works/` 가 아니라 **Phase 로 닫힌다**([체계 §3.8.8]<!--r135776853986-->).
+`Works/` 가 아니라 **Phase 로 닫힌다**([체계 §4.8.8]<!--r135776853986-->).
 **되돌아 링크를 빠뜨리면 그 Phase 가 고아가 된다.**
 
 ## 1. 배경 — 대기열이 적은 전제가 절반 틀렸다

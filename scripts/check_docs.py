@@ -2417,11 +2417,14 @@ BOUNDARY_HEAD = re.compile(r"^##+\s+\d+\.\s*`?boundary")
 def _boundary_reqs(root: Path, docs_dir: Path) -> set:
     """`boundary` 요구 — 설계·시험이 없는 것이 «정상» 이다 (SDD §10.2)."""
     out: set = set()
-    f = docs_dir / "SyRS" / "SyRS.md"
-    if not f.is_file():
+    # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
+    #    종전에는 `SyRS/SyRS.md` 를 박아 두어, 이름을 바꾸면 이 함수가
+    #    «빈 집합» 을 내고 `검사 D25` 가 `boundary` 요구를 오탐으로 짚었다.
+    entry = entry_dirs(root, docs_dir).get(docs_dir / "SyRS")
+    if entry is None:
         return out
     inside = False
-    for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+    for line in entry.lines:
         if line.startswith("##"):
             inside = bool(BOUNDARY_HEAD.match(line))
         elif inside:
@@ -2897,8 +2900,9 @@ def _live_reqs(root: Path, docs_dir: Path) -> list:
        문서 전체를 훑으면 그쪽이 섞인다. 경계를 못 찾으면 «빈 목록» 을 낸다
        (넓게 잡아 오탐을 내느니 조용한 편이 낫다 · SR-28 의 경계).
     """
-    f = docs_dir / "SyRS" / "SyRS.md"
-    if not f.is_file():
+    # 🔴 진입점은 «선언» 이 정한다 (2026-09-06) — 이름을 박으면 개명이 검사를 끈다.
+    f = (lambda e: (root / e.rel) if e else None)(entry_dirs(root, docs_dir).get(docs_dir / "SyRS"))
+    if f is None or not f.is_file():
         return []
     doc = load(f, root)
     lo = hi = None
@@ -2959,9 +2963,11 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     out: list = []
     scen = _scenarios(root, docs_dir)
     if scen:
-        f = docs_dir / "SyRS" / "SyRS.md"
-        taken = (upper_of(load(f, root), ("OC-",), root, docs_dir.name)
-                 if f.is_file() else set())
+        # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
+        #    박아 두면 개명이 이 검사를 «오류 없이» 끈다.
+        syrs = entry_dirs(root, docs_dir).get(docs_dir / "SyRS")
+        taken = (upper_of(syrs, ("OC-",), root, docs_dir.name)
+                 if syrs is not None else set())
         if taken:                                # 이행표가 없으면 `D10` 의 몫이다
             orphan = [x for x in dict.fromkeys(scen) if x not in taken]
             if orphan:
@@ -2981,7 +2987,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     boundary = _boundary_reqs(root, docs_dir)
     dead = [r for r in dict.fromkeys(reqs) if r not in covered and r not in boundary]
     if dead:
-        out.append(Finding("D25", "documents/SyRS/SyRS.md", 1,
+        out.append(Finding("D25", "documents/SyRS/000_SyRS_ai_agent_skills.md", 1,
                            f"어느 설계의 이행표에도 없는 요구 {len(dead)}건: {' · '.join(dead)}",
                            "그 요구를 받는 설계 절을 이행표에 적는다 — 없으면 설계부터 "
                            "(SR-52 · SDD §10.5)"))
@@ -2997,8 +3003,9 @@ DD_DECL = re.compile(r"DD-[A-Z]+-\d+")
 def _known_ids(root: Path, docs_dir: Path) -> dict:
     """추적 ID 의 «정의처» 를 모은다 — 접두별 집합."""
     out = {"OC-": set(_scenarios(root, docs_dir)), "SR-": set(), "DD-": set()}
-    f = docs_dir / "SyRS" / "SyRS.md"
-    if f.is_file():
+    # 🔴 진입점은 «선언» 이 정한다 (2026-09-06)
+    f = (lambda e: (root / e.rel) if e else None)(entry_dirs(root, docs_dir).get(docs_dir / "SyRS"))
+    if f is not None and f.is_file():
         doc = load(f, root)
         for i, line in enumerate(doc.lines):
             if doc.in_fence[i] or not line.startswith("|") or line.count("|") < 3:
@@ -4870,7 +4877,7 @@ def _ref_targets(root_str: str, docs: str) -> dict:
                     sysmap.setdefault(num, tgt)     # 「§3 짝」 은 위 정규식에서 걸러진다
             elif "짝" in cells[0]:
                 pair = tgt
-    syrs = sorted((root / docs).glob("SyRS/SyRS*.md"))
+    syrs = sorted((root / docs).glob("SyRS/*SyRS*.md"))   # 개명 뒤 `000_SyRS_…` 도 문다
     return {"체계": sysmap, "짝 문서": pair,
             "SyRS": str(syrs[0]) if len(syrs) == 1 else None}
 

@@ -13,7 +13,7 @@ tag: t150669695297
 | **함께 지킬 것** | ✅ **용어 표기 지침 — 작업 원칙 `[30]` 으로 승격 완료**(2026-08-02 · 아래 §2) |
 | **끝난 것** | `SyRS` §5 충족 현황 · 누락 3건 · 변경 계약 `design-header-to-syrs` · 설계 §4.1 |
 | **진척 정본** | [Work_Task](../ai_agent_skills/documents/Implementation/rule_monitoring/Work_Task.md) Phase 1~14 |
-| **요구 정본** | [SyRS](../ai_agent_skills/documents/SyRS/SyRS.md) **§5 충족 현황** |
+| **요구 정본** | [SyRS](../ai_agent_skills/documents/SyRS/000_SyRS_ai_agent_skills.md) **§5 충족 현황** |
 | **설계 정본** | [rule_monitoring_design](../ai_agent_skills/documents/System_Design/rule_monitoring_design.md) |
 
 > 🔴 **Phase 번호는 15 다.** 사용자는 *"Phase 14 로 이어가고자 함"* 이라 했으나

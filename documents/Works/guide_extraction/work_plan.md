@@ -3,7 +3,7 @@ type: work_plan
 updated: 2026-07-30
 status: closed
 tag: t533105971361
-source: [README.md, HANDOVER.md, documents/SDD/sub/010_SDD_deploy.md, documents/SyRS/SyRS.md]
+source: [README.md, HANDOVER.md, documents/SDD/sub/010_SDD_deploy.md, documents/SyRS/000_SyRS_ai_agent_skills.md]
 ---
 
 # `Guide/` 추출 — 절차를 한 곳으로 모으고 루트 README 를 링크로 좁힌다 (계획)
@@ -213,7 +213,7 @@ HANDOVER §2 「못 받는 것」과 `SyRS §3` 을 대조했다.
 
 | 대상 | 무엇이 바뀌나 | 단계 |
 |---|---|:---:|
-| `documents/SyRS/SyRS.md` | SR-20[SR-20]<!--r974458169538--> 에 `installLocation` · **SR-26[SR-26]<!--r363013313210--> 신설** | 0 |
+| `documents/SyRS/000_SyRS_ai_agent_skills.md` | SR-20[SR-20]<!--r974458169538--> 에 `installLocation` · **SR-26[SR-26]<!--r363013313210--> 신설** | 0 |
 | `documents/Guide/install.md` | **신설** | 1 |
 | `documents/Guide/workflow.md` | **신설** | 1 |
 | `documents/Guide/verify.md` | **신설** | 1 |

@@ -6,7 +6,7 @@ tag: t818043910054
 source:
   - tests/README.md
   - documents/SDD/sub/020_SDD_rule_monitoring/07_tests.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # 정본 실행기를 실물에 맞춘다 — 한 표 안에 모순이 있었다

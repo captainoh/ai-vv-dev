@@ -37,6 +37,7 @@ HAVE_GIT = shutil.which("git") is not None
 
 SYRS = """---
 type: syrs
+entrypoint: file
 updated: 2026-08-07
 status: reviewed
 ---
@@ -77,7 +78,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |---|---|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.1 |
+| **상위** | [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md) §1.1 |
 
 ## 0. 어느 절이 어느 요구를 이행하나
 
@@ -97,7 +98,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |---|---|
-| **상위** | [`SyRS`](../SyRS/SyRS.md) §1.1 |
+| **상위** | [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md) §1.1 |
 
 본문.
 """
@@ -217,10 +218,10 @@ class DesignHeaderToSyrs(unittest.TestCase):
         깨어나는 것과 «뜨는 것» 은 다르다 — 대상을 이미 고쳤으면 접힌다.
         """
         with _Repo() as r:
-            r.write("documents/SyRS/SyRS.md", SYRS)
+            r.write("documents/SyRS/000_SyRS_ai_agent_skills.md", SYRS)
             r.commit()
             r.write("documents/SDD/some_design.md", PLAIN)
-            r.write("documents/SyRS/SyRS.md", SYRS + "\n| SR-99 | 새 요구 |\n")
+            r.write("documents/SyRS/000_SyRS_ai_agent_skills.md", SYRS + "\n| SR-99 | 새 요구 |\n")
             self.assertIn(RULE, r.fired(), "깨어나기는 해야 한다")
             self.assertNotIn(RULE, r.pending(), "함께 고쳤는데 남았다 — 완료 판정이 안 된다")
 
@@ -281,9 +282,9 @@ class SrIdWidth(unittest.TestCase):
     def test_four_digit_sr_fires_syrs_to_design(self):
         """`| **SR-0001** |` 도 깨운다 — 규칙은 `**SR-` **접두만** 본다."""
         with _Repo() as r:
-            r.write("documents/SyRS/SyRS.md", SYRS)
+            r.write("documents/SyRS/000_SyRS_ai_agent_skills.md", SYRS)
             r.commit()
-            r.write("documents/SyRS/SyRS.md",
+            r.write("documents/SyRS/000_SyRS_ai_agent_skills.md",
                     SYRS + "\n| **SR-0001** | 4자리 요구 |\n")
             self.assertIn("syrs-to-design", r.fired(),
                           "4자리 SR 에서 규칙이 깨어나지 않았다")
@@ -291,9 +292,9 @@ class SrIdWidth(unittest.TestCase):
     def test_two_digit_sr_still_fires(self):
         """🔴 시험 자신을 확인한다 — 2자리도 여전히 깨워야 한다."""
         with _Repo() as r:
-            r.write("documents/SyRS/SyRS.md", SYRS)
+            r.write("documents/SyRS/000_SyRS_ai_agent_skills.md", SYRS)
             r.commit()
-            r.write("documents/SyRS/SyRS.md",
+            r.write("documents/SyRS/000_SyRS_ai_agent_skills.md",
                     SYRS + "\n| **SR-99** | 2자리 요구 |\n")
             self.assertIn("syrs-to-design", r.fired(),
                           "2자리 SR 에서 규칙이 깨어나지 않았다")

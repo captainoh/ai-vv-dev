@@ -15,7 +15,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **상위** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
 | **하위** | [`Implementation/skills/`](../../Implementation/) — 각 스킬 묶음의 계획서 |
 | **성격** | 「스킬 층이 지금 어떤 구조인가」. **사용법은 각 `SKILL.md` 가 갖는다**(SSOT) |
 | **작성자** | Claude (Opus 5, 1M context) |

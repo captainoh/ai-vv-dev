@@ -38,6 +38,7 @@ type: ocd
 
 SYRS = """---
 type: syrs
+entrypoint: file
 ---
 
 # SyRS

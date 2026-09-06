@@ -6,7 +6,7 @@ tag: t185558978317
 source:
   - documents/SDD/000_SDD_ai_agent_skills.md
   - documents/Reference/change_contract_internals.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # 요약 자리 넷을 실물에 맞춘다 — 계획

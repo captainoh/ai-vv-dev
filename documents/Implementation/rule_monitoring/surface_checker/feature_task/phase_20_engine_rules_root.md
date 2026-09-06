@@ -71,10 +71,10 @@ hook 은 `r.stdout` 만 읽고 `returncode` 를 보지 않아, 검사기가 죽�
 ### 4. 실증 — 남의 저장소에서 «끝까지» 돌았다
 
 ```bash
-python ai_agent_skills/scripts/check_surface.py --root md_to_video        --file documents/SyRS/SyRS.md --cmd "<검토자>"
+python ai_agent_skills/scripts/check_surface.py --root md_to_video        --file documents/SyRS/000_SyRS_ai_agent_skills.md --cmd "<검토자>"
 # [위반·후보밖] Y2 §1 — 후보 밖 [53] — 정규식이 못 본 자리일 수 있다
 # [위반] C2 §0 — Yes
-# [표면] documents/SyRS/SyRS.md — 물음 7 · 지적 2
+# [표면] documents/SyRS/000_SyRS_ai_agent_skills.md — 물음 7 · 지적 2
 ```
 
 🔴 **`--dry-run` 으로는 부족하다** — 프롬프트만 확인하면 대조·상태 저장·로그가 안 돈다.

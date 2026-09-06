@@ -18,7 +18,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
+| **상위** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §4.2.5]<!--r619387331328-->) |
 | **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다([체계 §4.2.5]<!--r619387331328--> · [ADR-DS-0014](../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
 | **하위** | [doc_rules계획](../../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**([체계 §4.3.1]<!--r813540782699-->) |
 | **산출물** | [`documents/documentation_system/`](../../documentation_system/README.md)<!--r788597774391--> — **제자리에 둔다**(§4) |
@@ -229,7 +229,7 @@ source:
 
 > **[SR-26]<!--r363013313210--> 밖이 아니다** — 그 조항은 저장소가 소스를 «담지» 않는다는 뜻이고,
 > 표기를 «고치는» 것은 저장소가 소스를 담게 만들지 않는다.
-> 판정은 [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> §3 이 갖는다.
+> 판정은 [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §3 이 갖는다.
 
 > **닻 쪽은 §3.9([DD-DS-12]<!--r790384449790-->)가 받는다** — 이 절은 «참조» 만 다룬다.
 
@@ -264,7 +264,7 @@ source:
 
 
 추적 ID(`SR`·`OC`·`DD`·`IT`·`ADR`)는 **여러 파일에 흩어져** 나온다.
-사람은 `SyRS.md` 의 표 행이 정의처임을 알지만 그것은 **계열마다 다른 관습**이다.
+사람은 `000_SyRS_ai_agent_skills.md` 의 표 행이 정의처임을 알지만 그것은 **계열마다 다른 관습**이다.
 
 | 계열 | 정의처 모양 |
 |---|---|

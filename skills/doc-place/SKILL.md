@@ -231,7 +231,7 @@ updated: <날짜>
 | `typed_manifest_design.md` | `SDD/` | rev.17까지 개정된 **살아 있는 아키텍처 정본** |
 | `unified_structure_report.md` (폐기됨) | `Analysis/…_deprecated.md` — **남긴다** | *"왜 이 방식을 안 쓰나"* 의 근거다. 지우면 같은 안이 다시 제안된다 |
 | `mcp_integration_design_review.md` (미결) | `Works/mcp_integration/work_plan.md` | 🔴 `Decisions/` 는 **박제**다. **결정되지 않은 것을 박제하면 안 된다** |
-| **신규 `SyRS.md`** | **최소 실물** — 골격 아님 | `README` §범위 밖에서 **경계 요구 6건**을 그대로 옮겼다 |
+| **신규 `000_SyRS_ai_agent_skills.md`** | **최소 실물** — 골격 아님 | `README` §범위 밖에서 **경계 요구 6건**을 그대로 옮겼다 |
 
 ---
 

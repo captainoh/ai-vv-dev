@@ -19,7 +19,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SyRS`](../../SyRS/SyRS.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |
+| **상위** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |
 | **ID 접두** | **`TT`** — 이 설계의 항목은 `DD-TT-NN` 이다 |
 | **하위** | **Unit [`tag_tool/`](../../Implementation/) `/gen_tags`** — Phase 5 가 만든다 |
 | **산출물** | [`scripts/gen_tags.py`](../../../scripts/gen_tags.py) |

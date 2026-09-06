@@ -4,7 +4,7 @@ updated: 2026-08-17
 status: closed
 tag: t542296923509
 source:
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/SDD/sub/020_SDD_rule_monitoring.md
 ---
 
@@ -14,7 +14,7 @@ source:
 |------|------|
 | 무엇 | [SR-17]<!--r752303719889--> 신설 · 설계 `§9` 신설 · [DD-RM-08]<!--r640768083103--> · 사슬 복원 · 완료 구간 개설 |
 | 왜 | 402개가 도는데 **요구도 설계도 그 층을 모른다** |
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) §2·§5 · [`SDD`](../../SDD/sub/020_SDD_rule_monitoring.md) §0·§7 |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) §2·§5 · [`SDD`](../../SDD/sub/020_SDD_rule_monitoring.md) §0·§7 |
 | 되는 항목 | `Project_Task.md` §1 진행 중 — **예정 62** |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **끝남** · ⬜ **아직** — 상태 표시 전용

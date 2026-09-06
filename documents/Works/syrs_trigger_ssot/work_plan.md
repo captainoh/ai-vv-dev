@@ -4,14 +4,14 @@ updated: 2026-08-30
 status: closed
 tag: t248961704632
 source:
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # `SyRS` 미작성 트리거의 정본을 하나로 — 계획
 
 | 항목 | 내용 |
 |------|------|
-| **무엇** | 트리거 목록의 정본을 [SyRS §4 미작성](../../SyRS/SyRS.md)<!--r467753448781--> 하나로 두고 대기열은 **가리키기만** 한다 |
+| **무엇** | 트리거 목록의 정본을 [SyRS §4 미작성](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r467753448781--> 하나로 두고 대기열은 **가리키기만** 한다 |
 | **왜** | 두 곳에 있어 **이미 갈라졌다** — 여섯 번 발동한 트리거를 대기열이 못 봤다 |
 | **변경 대상** | SyRS.md §4<!--r467753448781--> · `Project_Task.md` §2 의 `Q-3` |
 | **진척** | [work_task.md](work_task.md)<!--r158516792348--> · 결과는 [walkthrough](walkthrough.md)<!--r221122372840--> |

@@ -42,7 +42,7 @@ source:
 체계 §1.1              도구형에는 MRS 가 없다        ← 유형 규칙 (이미 정본)
 README.md 제외          MRS/(시장이 없다)             ← 저장소 사실
 OCD/OCD.md 상위         MRS 는 두지 않는다 …          ← 되풀이
-SyRS/SyRS.md 상위       MRS 는 두지 않는다 …          ← 되풀이
+SyRS/000_SyRS_ai_agent_skills.md 상위       MRS 는 두지 않는다 …          ← 되풀이
 Traceability §4.0      이 프로젝트에는 MRS 가 없다    ← 되풀이
 ```
 

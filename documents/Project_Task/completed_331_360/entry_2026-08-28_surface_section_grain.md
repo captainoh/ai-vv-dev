@@ -59,4 +59,4 @@ tag: t673376841420
 | 되돌린 것 | `gen_surface_prompt.py` · `check_surface.py` · 시험 7 |
 | 남긴 것 | `ADR-0021` §5 · 이 항목 · 경위 문서 |
 | 🟡 다음 | **접어 읽기를 아직 안 켰다** — hook 출력은 여전히 줄이다 |
-| 표본 | 🔴 문서 하나(`SyRS.md`) · 판 5 · 참 4개 |
+| 표본 | 🔴 문서 하나(`000_SyRS_ai_agent_skills.md`) · 판 5 · 참 4개 |

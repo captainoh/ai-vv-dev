@@ -5,7 +5,7 @@ status: closed
 tag: t238873886194
 source:
   - documents/Project_Task.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/documentation_system/032_non_chain.md
   - skills/doc-sdd/SKILL.md
   - skills/doc-syrs/SKILL.md
@@ -158,7 +158,7 @@ source:
 
 | 대상 | 왜 |
 |---|---|
-| `SyRS/SyRS.md` | 표 비율 39% · 후보가 많다 |
+| `SyRS/000_SyRS_ai_agent_skills.md` | 표 비율 39% · 후보가 많다 |
 | `OCD/OCD.md` | 표 13% · 변경이력 68줄 · 성격이 다르다 |
 
 각 파일을 **두 번** 돌려 항목별 일치도를 낸다.

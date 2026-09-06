@@ -477,7 +477,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
 
     # 🔴 「바뀐 자리」는 «좌표와 무관하게» 보낸다 (Phase 14 · 2026-08-28).
     #    종전에는 `if coord:` 안에 있어 머리글 「이 파일」 행이 없는 문서
-    #    (SyRS.md 처럼 폴더가 아닌 것)에는 «줄 목록까지» 안 갔다.
+    #    (000_SyRS_ai_agent_skills.md 처럼 폴더가 아닌 것)에는 «줄 목록까지» 안 갔다.
     #    그러면 검토자에게 남는 것은 「파일 순서로 최대 3개」뿐이라
     #    방금 고친 뒷부분이 앞선 셋에 밀려 «구조적으로» 안 뜬다.
     coord = section_coord(root, rel)

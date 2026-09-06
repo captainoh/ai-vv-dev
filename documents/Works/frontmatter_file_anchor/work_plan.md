@@ -6,7 +6,7 @@ tag: t882890750968
 source:
   - documents/documentation_system/042_reference.md
   - documents/SDD/sub/050_SDD_tag_tool.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - scripts/gen_tags.py
   - scripts/check_docs.py
 ---

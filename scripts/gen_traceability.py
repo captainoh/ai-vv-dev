@@ -61,7 +61,7 @@ def collect(root: Path, docs: Path) -> dict:
     if scen:
         items["OCD"] = list(dict.fromkeys(scen))
 
-    syrs = _load(root, "documents/SyRS/SyRS.md")
+    syrs = _load(root, "documents/SyRS/000_SyRS_ai_agent_skills.md")
     if syrs is not None:
         items["SyRS"] = list(dict.fromkeys(C._live_reqs(root, docs)))
         if "MRS" in items:

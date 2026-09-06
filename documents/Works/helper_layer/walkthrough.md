@@ -50,7 +50,7 @@ tag: t447445888979
 
 ### (3) 변경계약이 절 파일 신설에도 발화했다 — 「고칠 것 없음」
 
-`[design-header-to-syrs]` 가 `SyRS/SyRS.md` 확인을 요구했다. 읽고 판정했다.
+`[design-header-to-syrs]` 가 `SyRS/000_SyRS_ai_agent_skills.md` 확인을 요구했다. 읽고 판정했다.
 
 - SyRS 머리글 「하위」에 `rule_monitoring_design.md` 가 **이미 있다**
 - `06_helper.md` 는 **새 설계가 아니라 그 설계의 절 파일**이다

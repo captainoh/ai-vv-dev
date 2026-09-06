@@ -5,7 +5,7 @@ updated: 2026-08-21
 status: [closed, corrected]
 source:
   - documents/OCD/OCD.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/SDD/sub/040_SDD_documentation_system.md
   - documents/documentation_system/040_format.md
   - scripts/gen_tags.py

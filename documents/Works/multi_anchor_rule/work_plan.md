@@ -10,7 +10,7 @@ tag: t859555921639
 | 항목 | 내용 |
 |------|------|
 | **무엇** | 합류가 닻을 가르면 한쪽을 버려야 하고, 버린 번호의 참조가 죽는다 |
-| **변경 대상** | `OCD.md` §3 · `SyRS.md` · `SDD_tag_tool.md` · `04b_reference.md` §4.3.1<!--r813540782699--> · `gen_tags.py` |
+| **변경 대상** | `OCD.md` §3 · `000_SyRS_ai_agent_skills.md` · `SDD_tag_tool.md` · `04b_reference.md` §4.3.1<!--r813540782699--> · `gen_tags.py` |
 | **진척** | [work_task.md](work_task.md)<!--r778038566700--> · 결과는 [walkthrough](walkthrough.md)<!--r308167603464--> |
 | **대기열** | 없다 — 사용자 지시로 열었다(2026-09-04) |
 | **조율** | 구현은 [`Implementation/tag_tool/gen_tags/`](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> 가 받는다 — §6 |

@@ -14,7 +14,7 @@ source:
 |------|------|
 | **무엇** | `check_answer.write_log` 에 `newline=""` 을 더하고, 요구 `SR-18` 의 원인 축 그물을 **낱말 하나에서 형태 전부로** 넓힌다 |
 | **왜** | 그 그물이 `write_text(` **한 낱말**이라, 같은 결과를 내는 `open(…, "a")` 가 걸리지 않았다 — 요구가 **초록인 채로** CRLF 로그가 1,172줄 쌓였다 |
-| **변경 대상** | [`SyRS` §4](../../SyRS/SyRS.md)<!--r838906753666--> `SR-18` 검증 칸 · [`SDD` §11.1](../../SDD/sub/020_SDD_rule_monitoring/09_eol.md)<!--r712779102028--> · [`SDD` §3.11](../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
+| **변경 대상** | [`SyRS` §4](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r838906753666--> `SR-18` 검증 칸 · [`SDD` §11.1](../../SDD/sub/020_SDD_rule_monitoring/09_eol.md)<!--r712779102028--> · [`SDD` §3.11](../../SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md)<!--r286005509756--> |
 | **진척** | [work_task.md](work_task.md)<!--r892411267165--> · 결과는 [walkthrough](walkthrough.md)<!--r787973084758--> |
 | **대기열** | `Project_Task` §2 의 `Q-181` — 이 작업으로 **닫는다** |
 
@@ -113,7 +113,7 @@ source:
 | 1 | **시험 먼저** — 검출기를 형태로 넓힌다 | `tests/test_eol_write.py` |
 | 2 | `newline=""` 한 인자 | `scripts/check_answer.py` |
 | 3 | 기존 로그 1회 정규화 | 저장소 **밖** 파일 |
-| 4 | 요구 `SR-18` 검증 칸 · 첫 문장 정합 | `SyRS/SyRS.md` |
+| 4 | 요구 `SR-18` 검증 칸 · 첫 문장 정합 | `SyRS/000_SyRS_ai_agent_skills.md` |
 | 5 | `SDD` §11.1 표 · §11.3 이행 Feature | `09_eol.md` |
 | 6 | 「섞인다」 서술 정정 | `03a_hook_doc.md` |
 | 7 | 닻 승계 · 완료 등재 · §2 줄 삭제 | `Project_Task` |

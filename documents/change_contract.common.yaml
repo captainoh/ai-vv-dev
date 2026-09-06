@@ -140,7 +140,7 @@ rules:
       symbols: ["✅"]
       content: ["SR-"]
     then:
-      - path: documents/SyRS/SyRS.md
+      - path: documents/SyRS/000_SyRS_ai_agent_skills.md
         what: |
           그 요구의 «충족 여부» 서술이 지금 사실과 맞는가.
           🔴 본문 노트만 고친다 — 변경이력은 그때의 사실이므로 손대지 않는다(작업 원칙 WP-21).
@@ -172,7 +172,7 @@ rules:
   - id: syrs-to-design
     title: 시스템 요구(SyRS)의 요구 표를 고쳤다
     when:
-      files: ["documents/SyRS/SyRS.md"]
+      files: ["documents/SyRS/000_SyRS_ai_agent_skills.md"]
       # 요구 «표» 가 바뀐 변경에만 반응한다 — 본문 문구나 변경이력만 손본 것은 뺀다
       content: ["**SR-"]
     then:
@@ -194,7 +194,7 @@ rules:
   - id: requirement-to-scenario
     title: 시스템 요구(SyRS)에 요구를 신설했다
     when:
-      files: ["documents/SyRS/SyRS.md"]
+      files: ["documents/SyRS/000_SyRS_ai_agent_skills.md"]
       # 요구 «표» 가 바뀐 변경에만 반응한다 — `syrs-to-design` 과 같은 조건이다
       content: ["**SR-"]
     then:
@@ -227,7 +227,7 @@ rules:
       #    「상위」만으로는 신설이 통째로 침묵했다(2026-08-07 실측 · 아래 note).
       content: ["| **상위** |", "| **진입점** |"]
     then:
-      - path: documents/SyRS/SyRS.md
+      - path: documents/SyRS/000_SyRS_ai_agent_skills.md
         what: |
           머리글 「하위」에 그 설계가 있는가 · §0 원천 표에 그 요구의 원천이 있는가.
           🔴 설계를 새로 만들면 요구 문서의 «머리글» 이 조용히 낡는다 —

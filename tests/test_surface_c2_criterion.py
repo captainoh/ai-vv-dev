@@ -120,7 +120,7 @@ class TestCandidateWordsAgree(unittest.TestCase):
         """
         from surface_candidates import (candidates, TIME, MEASURE_NUM,
                                         FRACTION, QUEUE, HEADDATE)
-        t = (ROOT / "documents" / "SyRS" / "SyRS.md").read_text(encoding="utf-8")
+        t = (ROOT / "documents" / "SyRS" / "000_SyRS_ai_agent_skills.md").read_text(encoding="utf-8")
         only = [n for n, l in _lines(t)
                 if "여전히" in l
                 and not (MEASURE_NUM.search(l) or FRACTION.search(l)

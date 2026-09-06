@@ -2021,7 +2021,8 @@ class TestChainConsistency(unittest.TestCase):
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(self.FM.format(k=kind, extra=extra) + (body or self.BODY),
                          encoding="utf-8")
-        w("documents/SyRS/SyRS.md", "syrs",
+        w("documents/SyRS/000_SyRS_ai_agent_skills.md", "syrs",
+              "entrypoint: file" + chr(10),
           body="# 요구\n\n## 3. `boundary` — 하지 않는 것\n\n| ID | 요구 |\n|---|---|\n"
                f"| {boundary or 'SR-99'} | x |\n" + self.BODY)
         w("documents/SDD/x_design.md", "sdd", f"implements: {design_reqs}\n",
@@ -2390,7 +2391,7 @@ class AliasCollisionIsInfoTest(unittest.TestCase):
 
     def _run(self, body):
         with TempRepo() as r:
-            r.doc("documents/SyRS/SyRS.md", body, type_="syrs")
+            r.doc("documents/SyRS/000_SyRS_ai_agent_skills.md", body, type_="syrs", entrypoint="file")
             return C.check_tags(r.root, r.root / "documents")
 
     def test_collision_is_reported(self):
@@ -2469,7 +2470,7 @@ class SupplementAxisTest(unittest.TestCase):
 
     def _run(self):
         with TempRepo() as r:
-            r.doc("documents/SyRS/SyRS.md", self.ANCHOR, type_="syrs")
+            r.doc("documents/SyRS/000_SyRS_ai_agent_skills.md", self.ANCHOR, type_="syrs", entrypoint="file")
             (r.root / "profiles").mkdir()
             (r.root / "profiles" / "rule.md").write_text(
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
@@ -2527,7 +2528,7 @@ class SupplementAxisTest(unittest.TestCase):
         `skills` 축에서 내면 그 자리 중 어느 것도 그 축에 없는데도 보고된다.
         """
         with TempRepo() as r:
-            r.doc("documents/SyRS/SyRS.md", self.ANCHOR, type_="syrs")
+            r.doc("documents/SyRS/000_SyRS_ai_agent_skills.md", self.ANCHOR, type_="syrs", entrypoint="file")
             (r.root / "profiles").mkdir()
             (r.root / "profiles" / "rule.md").write_text(
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")

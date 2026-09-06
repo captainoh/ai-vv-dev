@@ -6,7 +6,7 @@ tag: t418414460346
 source:
   - documents/SDD/sub/020_SDD_rule_monitoring/10_tag_integrity.md
   - documents/SDD/sub/020_SDD_rule_monitoring.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # 재는 요구를 «부르게» 한다 — `SDD §13` 이 `SR-55` 를 말하지 않는다

@@ -22,7 +22,7 @@ tag: t389670396958
 
 ## 자기 편집 셋에 «남의 것» 이라는 표가 갔다
 
-`OCD.md` · `SyRS.md` · `rule_monitoring_design.md` — 전부 그 세션이 고친 것이다.
+`OCD.md` · `000_SyRS_ai_agent_skills.md` · `rule_monitoring_design.md` — 전부 그 세션이 고친 것이다.
 [`ADR-0027`](../../Decisions/0027_session_attribution_label.md)<!--r119354164857--> §7 의 「뒤집는 조건」이 **첫 회차에** 발동했다.
 
 ## 🔴 사각지대가 코드 주석에 이미 적혀 있었다
@@ -42,7 +42,7 @@ tag: t389670396958
 | 2 | §3.12 「모른다」 조건에 한 행 | `SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md` |
 | 3 | 시험 4건 — 쓰기 5종 · 읽기 5종 · 포기 · 유지 | `tests/test_surface_hook.py` |
 
-🔴 **어느 파일을 고쳤는지는 알아내지 않는다** — 해석하면 판정이 되어 [SR-28](../../SyRS/SyRS.md)<!--r760533883870--> 을 넘는다.
+🔴 **어느 파일을 고쳤는지는 알아내지 않는다** — 해석하면 판정이 되어 [SR-28](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r760533883870--> 을 넘는다.
 
 🔴 **전부 포기하지도 않는다** — `cat`·`grep`·`git status` 만 쓴 회차에서는 표시가 산다.
 

@@ -9,7 +9,7 @@ tag: t367122708126
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) 기능·품질 요구 신설 · [`SDD`](../../SDD/sub/010_SDD_deploy.md) §3·§4 정정 + **§13 신설** · 저장소 루트 `README.md` |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) 기능·품질 요구 신설 · [`SDD`](../../SDD/sub/010_SDD_deploy.md) §3·§4 정정 + **§13 신설** · 저장소 루트 `README.md` |
 | **원천** | [workspace_profile_portability](../workspace_profile_portability/walkthrough.md)<!--r720299963524--> · `install/bootstrap_profile.ps1`(411행) · `profiles/`(6파일) · `manifest.yaml` §profiles |
 | **규모** | **중** — 한 세션, 설계 판단 있음([체계 §3.8.3]<!--r478213905566-->) → 계획서 하나 + 「결과」 절 |
 | **수명주기** | **[갱신]** → issue 종료 시 **박제**([체계 §3.8.1]<!--r437816781805-->) |
@@ -89,7 +89,7 @@ tag: t367122708126
 | # | 무엇 | 대상 |
 |---|---|---|
 | **0** | 원천 확정 · 정본 판정 | (이 문서) |
-| **1** | `SyRS` 에 프로필 층 요구 신설 | `SyRS/SyRS.md` |
+| **1** | `SyRS` 에 프로필 층 요구 신설 | `SyRS/000_SyRS_ai_agent_skills.md` |
 | **2** | `SDD` §3·§4 결함 3건 정정 | `System_Design/typed_manifest_design.md` |
 | **3** | `SDD` **§13 신설** — 적용기 아키텍처 | 〃 |
 | **4** | 루트 `README` Overview 에 대등 기능으로 반영 | `README.md` |
@@ -161,7 +161,7 @@ tag: t367122708126
 
 | 파일 | 무엇을 했나 |
 |---|---|
-| `SyRS/SyRS.md` | 기능 **SR-08[SR-08]<!--r780487409877-->·09** · 품질 **SR-14[SR-14]<!--r561515173240-->~16** 신설 · **SR-13[SR-13]<!--r848351712714--> 확장**(적용기 `-Validate`) · §0 원천 3행 추가 |
+| `SyRS/000_SyRS_ai_agent_skills.md` | 기능 **SR-08[SR-08]<!--r780487409877-->·09** · 품질 **SR-14[SR-14]<!--r561515173240-->~16** 신설 · **SR-13[SR-13]<!--r848351712714--> 확장**(적용기 `-Validate`) · §0 원천 3행 추가 |
 | `System_Design/typed_manifest_design.md` | **§13 신설**(6개 하위절) · §3 항목 8개 보충 · §4 `profiles` 규칙 + **`none` 모드** · §0 `Memory`→`Directives` |
 | 루트 `README.md` | 「한눈에」 **두 기능**으로 재구성 · 다이어그램 **두 경로** · 「현재 상태」에 미검증 명시 · 문서 표 §13 |
 | `profiles/README.md` | 「이식하지 않는 것」 **링크로 축약**(SyRS §3) · 관련 문서 표로 전환 |

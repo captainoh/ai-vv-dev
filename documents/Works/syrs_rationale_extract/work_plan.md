@@ -9,7 +9,7 @@ tag: t398487912161
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `SyRS/SyRS.md` · `SyRS/CHANGELOG.md` |
+| **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` · `SyRS/CHANGELOG.md` |
 | **대기열** | `Q-89` |
 | **진척** | [work_task.md](work_task.md)<!--r731642861722--> · 결과는 [walkthrough](walkthrough.md)<!--r332896180787--> |
 
@@ -51,7 +51,7 @@ tag: t398487912161
 | 어디 | 항목 | 최신 |
 |---|---:|---|
 | `SyRS/CHANGELOG.md`(`type: changelog`) | **42** | 2026-08-23 |
-| `SyRS.md` 인라인 `## 변경이력` | **3** | **2026-08-26** |
+| `000_SyRS_ai_agent_skills.md` 인라인 `## 변경이력` | **3** | **2026-08-26** |
 
 [체계 §4.1]<!--r682374265893--> 은 `SyRS` 를 **「분리만」 형태**로 규정한다 — 본문 구역은 **포인터**여야 한다.
 목적지 셋 중 하나가 어느 쪽인지 안 정해진 채로는 옮길 수 없다. **이것을 먼저 한다.**
@@ -90,14 +90,14 @@ tag: t398487912161
 
 | # | 항목 | 통과 기준 |
 |---|------|-----------|
-| V1 | 변경이력 | `SyRS.md` 구역이 **포인터** · `CHANGELOG.md` **45건** |
+| V1 | 변경이력 | `000_SyRS_ai_agent_skills.md` 구역이 **포인터** · `CHANGELOG.md` **45건** |
 | V2 | 중복 제거 | 본문에 남는 것은 **Tag 참조 한 줄** |
 | V3 | 사슬 | `검사 D10`·`D25`·`L2` 통과 — `implements` 불변 |
 | V4 | 규격 | `check_all` 11단계 · 기준선 늘지 않음 |
 
 ## 7. 되돌리기
 
-본문 삭제가 대부분이라 `git checkout -- documents/SyRS/SyRS.md` 로 원복한다.
+본문 삭제가 대부분이라 `git checkout -- documents/SyRS/000_SyRS_ai_agent_skills.md` 로 원복한다.
 신설 `Decisions/` 파일은 삭제로 원복한다.
 
 ---

@@ -12,7 +12,7 @@ relates:
 | 항목 | 내용 |
 |------|------|
 | **무엇** | 참조의 닻이 **다른 저장소**에 있을 때 검사기가 그것을 풀게 한다 |
-| **변경 대상** | `OCD.md` · `SyRS.md` · `SDD_tag_tool.md` · `04b_reference.md` §4.3.1<!--r813540782699--> · `04_format.md` · `04a_checks.md` |
+| **변경 대상** | `OCD.md` · `000_SyRS_ai_agent_skills.md` · `SDD_tag_tool.md` · `04b_reference.md` §4.3.1<!--r813540782699--> · `04_format.md` · `04a_checks.md` |
 | **진척** | [work_task.md](work_task.md)<!--r820049444451--> · 결과는 [walkthrough](walkthrough.md)<!--r999322966761--> |
 | **근거** | [분석](../../Analysis/tag_cross_repo_reference.md)<!--r920694659742--> — 판정·기각 갈래 · 원문은 그 부록 |
 | **대기열** | 없다 — **사용자 지시로 열었다** |
@@ -154,7 +154,7 @@ relates:
 | # | 층 | 문서 | 항목 |
 |:-:|---|---|---|
 | 1 | 운용 | `OCD/OCD.md` | **`OC-0018`** |
-| 2 | 요구 | `SyRS/SyRS.md` | **`SR-84`·`SR-85`** |
+| 2 | 요구 | `SyRS/000_SyRS_ai_agent_skills.md` | **`SR-84`·`SR-85`** |
 | 3 | 설계 | `SDD/sub/050_SDD_tag_tool.md` §11 | **`DD-TT-09`** |
 | 4 | 규격 | `04b_reference.md` §4.3.1<!--r813540782699--> | 「저장소 밖 참조」 소절 |
 | 5 | 규격 | `04_format.md` · `04a_checks.md` | `tag_external` · **`검사 D37`** |

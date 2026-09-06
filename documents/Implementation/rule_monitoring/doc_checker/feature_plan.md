@@ -634,6 +634,11 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-06 (5차)** — **`SyRS` 개명이 멈출 뻔한 검사 넷을 선언으로** 옮겼다(Phase 199).
+  `_boundary_reqs`·`check_chain_gap`(둘)·`glob` 이 `SyRS/SyRS.md` 를 박고 있었다.
+  🔴 **전수 스캔이 못 봤다** — 조각으로 이어 붙인 꼴이라 «따옴표 안 전체 경로» 검색에 안 걸린다.
+  **시험이 일곱 건으로 알렸다** — 정적 탐색과 시험이 서로 다른 자리를 덮는다.
+
 - **2026-09-06 (4차)** — **개명이 멈춘 자리를 찾아 고쳤다**(Phase 198).
   코드 경로 18·이름 조각·분모를 전수로 훑고 `D31`·`D32`·`D38` 을 **심어서** 확인했다.
   죽은 것은 계약 규칙 하나였고, 그 자리에 *「옛 경로를 고쳤다」* 주석이 이미 붙어 있었다 —
@@ -786,7 +791,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 - **2026-08-27** — **`검사 D19` 가 «열쇠 붙은 링크» 범위도 본다** — 그 사이 실물이
   14 → 19 가 되도록 **통째로 못 보고 있었고** 표면 검사가 먼저 짚었다.
-  넓히자 `SyRS.md` 에서 **새 결함 하나**를 즉시 찾았다.
+  넓히자 `000_SyRS_ai_agent_skills.md` 에서 **새 결함 하나**를 즉시 찾았다.
   앞 문서화는 [`design_entry_perishables`](../../../Works/design_entry_perishables/work_plan.md)<!--r578527865568-->.
 
 - **2026-08-26 (2차)** — **[Phase 151](feature_task/phase_151.md)<!--r507583697830-->** — `검사 D25`(끊김) 신설 · `D10` 확장 · 이행표 범위 표기 펼침.

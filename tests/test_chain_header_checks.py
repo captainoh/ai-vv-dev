@@ -38,12 +38,12 @@ status: draft
 class ChainUpstream(unittest.TestCase):
     def test_chain_doc_without_upstream_is_flagged(self):
         doc = _load("documents/OCD/OCD.md",
-                    HEAD.format(t="ocd", rows="| **하위** | [SyRS](../SyRS/SyRS.md) |"))
+                    HEAD.format(t="ocd", rows="| **하위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) |"))
         got = [f for f in check_docs.check_upstream(doc) if f.code == "L2"]
         self.assertEqual(len(got), 1, got)
 
     def test_chain_doc_with_upstream_is_clean(self):
-        doc = _load("documents/SyRS/SyRS.md",
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md",
                     HEAD.format(t="syrs", rows="| **상위** | [OCD](../OCD/OCD.md) |"))
         self.assertEqual([f for f in check_docs.check_upstream(doc) if f.code == "L2"], [])
 
@@ -104,7 +104,7 @@ class PhaseUpstream(unittest.TestCase):
 class HeaderEmptyCell(unittest.TestCase):
     def test_required_row_with_empty_cell_is_flagged(self):
         doc = _load("documents/SDD/000_SDD_ai_agent_skills.md",
-                    HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/SyRS.md) |\n| **형태** |  |"))
+                    HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) |\n| **형태** |  |"))
         got = [f for f in check_docs.check_header_rows(doc) if f.code == "D12"]
         self.assertEqual(len(got), 1, got)
         self.assertIn("비었다", got[0].message)
@@ -112,7 +112,7 @@ class HeaderEmptyCell(unittest.TestCase):
     def test_dash_means_not_applicable_and_is_clean(self):
         """🔴 `—` 는 «해당 없음» 을 밝힌 것이라 빈 칸이 아니다."""
         doc = _load("documents/SDD/000_SDD_ai_agent_skills.md",
-                    HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/SyRS.md) |\n| **형태** | — |"))
+                    HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) |\n| **형태** | — |"))
         self.assertEqual([f for f in check_docs.check_header_rows(doc) if f.code == "D12"], [])
 
 
@@ -141,7 +141,7 @@ status: draft
 
 class ChainExistence(unittest.TestCase):
     def test_downstream_row_with_many_links_is_flagged(self):
-        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs",
             rows="| **하위** | [A](../SDD/a.md)<br>[B](../SDD/b.md) |",
             body="본문"))
@@ -150,21 +150,21 @@ class ChainExistence(unittest.TestCase):
         self.assertIn("하위", got[0].message)
 
     def test_downstream_row_with_one_link_is_clean(self):
-        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs", rows="| **하위** | [SDD_Top](../SDD/SDD_Top.md) |", body="본문"))
         self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])
 
     def test_canonical_pointer_with_section_number_is_flagged(self):
         doc = _load("documents/OCD/OCD.md", HEAD2.format(
             t="ocd", rows="",
-            body="정본은 [`SyRS`](../SyRS/SyRS.md) §3 이다"))
+            body="정본은 [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md) §3 이다"))
         got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
         self.assertEqual(len(got), 1, got)
         self.assertIn("정본", got[0].message)
 
     def test_canonical_pointer_without_section_is_clean(self):
         doc = _load("documents/OCD/OCD.md", HEAD2.format(
-            t="ocd", rows="", body="정본은 [`SyRS`](../SyRS/SyRS.md) 가 갖는다"))
+            t="ocd", rows="", body="정본은 [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md) 가 갖는다"))
         self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])
 
     def test_link_and_hidden_key_do_not_push_the_section_out_of_range(self):
@@ -173,7 +173,7 @@ class ChainExistence(unittest.TestCase):
         창 14칸은 «읽는 사람이 보는 거리» 를 재려던 값인데 소스 글자를 세고 있었다.
         `_visible()` 이 링크를 표시 텍스트로 접고 열쇠를 걷은 뒤 재야 잡힌다.
         """
-        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs", rows="",
             body=("설계는 [SDD_rule_monitoring](../SDD/sub/SDD_rule_monitoring.md)"
                   "<!--r141733652089--> §4 가 갖는다")))
@@ -182,7 +182,7 @@ class ChainExistence(unittest.TestCase):
 
     def test_unit_suffixed_design_name_is_still_matched(self):
         """🔴 `v8.168` 이 설계를 `SDD_<Unit>` 으로 쪼갠 뒤 이름이 창을 먹었다."""
-        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs", rows="", body="`SDD_rule_monitoring` §2.3 이 갖는다"))
         got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
         self.assertEqual(len(got), 1, got)
@@ -193,7 +193,7 @@ class ChainExistence(unittest.TestCase):
         실측(2026-09-03): 요구 칸의 「갖는다」와 검증 칸의 인용 `§5.2` 가 붙어
         소유 선언으로 오판됐다. 칸을 가르면 그 짝이 성립하지 않는다.
         """
-        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs", rows="",
             body="| SR-99 | 목록은 `SDD_x` 가 갖는다 | 근거는 (2026-08-06 · `SDD_x` §5.2) |"))
         self.assertEqual(
@@ -201,7 +201,7 @@ class ChainExistence(unittest.TestCase):
 
     def test_same_cell_still_flags(self):
         """🔴 위 시험이 «눈을 멀게» 하지 않았나 — 한 칸 안이면 그대로 잡는다."""
-        doc = _load("documents/SyRS/SyRS.md", HEAD2.format(
+        doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
             t="syrs", rows="",
             body="| SR-99 | 목록은 `SDD_x` §5.2 가 갖는다 | 검증 |"))
         got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]

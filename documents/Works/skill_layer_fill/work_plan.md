@@ -11,7 +11,7 @@ tag: t218628221406
 |------|------|
 | **무엇** | `skill_layer_design` 을 실물 기준으로 채우고 `SyRS`·Feature 셋을 맞춘다 |
 | **왜** | 설계가 **묶음 표까지만** 있고 `SKILL.md` 규격·엔진·감시가 한 줄도 없다 |
-| **변경 대상** | `System_Design/skill_layer_design.md` · `SyRS.md` · `Implementation/skills/` 셋 |
+| **변경 대상** | `System_Design/skill_layer_design.md` · `000_SyRS_ai_agent_skills.md` · `Implementation/skills/` 셋 |
 | **되는 항목** | 없음 — 설계 변경이라 이행 링크가 맞지 않는다([체계 §4.9]<!--r333758366061-->) |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🟢 **통과·끝남** · 🟡 **부분** · 🔴 **가장 자주 틀리는 곳**

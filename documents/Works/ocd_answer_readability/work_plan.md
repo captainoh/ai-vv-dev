@@ -5,7 +5,7 @@ status: [closed, corrected]
 tag: t808767779330
 source:
   - documents/OCD/OCD.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # `OC-0010` — AI 답변 가독성의 운용을 적는다 · 계획

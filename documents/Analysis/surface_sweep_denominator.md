@@ -53,7 +53,7 @@ tag: t884107911408
 | 문서 | 건수 |
 |---|---:|
 | `OCD/OCD.md` | **7** |
-| `SyRS/SyRS.md` · `SDD_Top.md` · `skill_layer_design.md` · `tag_tool_design.md` · `documentation_system_design.md` | 각 **3** |
+| `SyRS/000_SyRS_ai_agent_skills.md` · `SDD_Top.md` · `skill_layer_design.md` · `tag_tool_design.md` · `documentation_system_design.md` | 각 **3** |
 | `rule_monitoring_design.md` | 1 |
 
 **`OCD` 가 가장 많다** — 예정 `Q-150` 이 처음에 담지 않았던 문서다.

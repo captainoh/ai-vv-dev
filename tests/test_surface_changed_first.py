@@ -2,7 +2,7 @@
 """「바뀐 자리」를 좌표 없는 문서에도 보내고 «먼저» 보게 한다 (Phase 14 · 2026-08-28).
 
 🔴 종전에는 그 블록이 `if coord:` 안에 있었다. 좌표는 머리글 「이 파일」 행에서 오는데
-   그 행은 «폴더가 된 문서의 조각» 만 갖는다. `SyRS.md` 는 폴더가 아니라 그 행이 없고,
+   그 행은 «폴더가 된 문서의 조각» 만 갖는다. `000_SyRS_ai_agent_skills.md` 는 폴더가 아니라 그 행이 없고,
    그래서 검토자에게 «줄 목록까지» 안 갔다.
 
 🔴 실해는 «순서» 다 — 남는 규칙이 「파일 순서로 최대 3개」뿐이라
@@ -24,6 +24,7 @@ import gen_surface_prompt as G  # noqa: E402
 
 NO_COORD = """---
 type: syrs
+entrypoint: file
 updated: 2026-08-28
 status: reviewed
 ---
@@ -46,7 +47,7 @@ WITH_COORD = NO_COORD.replace(
     "| **상위** | 없다 |\n| **이 파일** | `SyRS §1` — 기능 요구 |")
 
 
-def _root(tmp: Path, body: str, rel: str = "documents/SyRS/SyRS.md") -> Path:
+def _root(tmp: Path, body: str, rel: str = "documents/SyRS/000_SyRS_ai_agent_skills.md") -> Path:
     p = tmp / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(body.encode("utf-8"))
@@ -65,7 +66,7 @@ def _prompt(tmp: Path, rel: str, capsys) -> str:
 def test_block_goes_even_without_a_coordinate(tmp_path: Path, capsys) -> None:
     """V1 — 🔴 좌표가 없어도 «줄 목록» 은 간다."""
     root = _root(tmp_path, NO_COORD)
-    out = _prompt(root, "documents/SyRS/SyRS.md", capsys)
+    out = _prompt(root, "documents/SyRS/000_SyRS_ai_agent_skills.md", capsys)
     assert "## 이번에 바뀐 자리" in out
     assert "줄 [" in out
 
@@ -73,7 +74,7 @@ def test_block_goes_even_without_a_coordinate(tmp_path: Path, capsys) -> None:
 def test_coordinate_is_kept_when_present(tmp_path: Path, capsys) -> None:
     """V2 — 좌표가 있으면 종전처럼 앞에 붙는다."""
     root = _root(tmp_path, WITH_COORD)
-    out = _prompt(root, "documents/SyRS/SyRS.md", capsys)
+    out = _prompt(root, "documents/SyRS/000_SyRS_ai_agent_skills.md", capsys)
     assert "SyRS §1" in out and "줄 [" in out
 
 
@@ -164,16 +165,16 @@ def test_sweep_sends_no_changed_lines(tmp_path: Path, capsys) -> None:
     증분의 «최근 편집을 먼저» 가 전수에서는 «앞부분을 먼저» 로 뒤집힌다.
     """
     root = _root(tmp_path, NO_COORD)
-    S.run_one(root, "documents/SyRS/SyRS.md", cmd=None, timeout=10, dry=True, sweep=True)
+    S.run_one(root, "documents/SyRS/000_SyRS_ai_agent_skills.md", cmd=None, timeout=10, dry=True, sweep=True)
     out = capsys.readouterr().out
     # 🔴 블록만 없다 — 출력 규칙의 문구는 남는다. 그 규칙이
     #    「없거나 모자라면 파일 순서로 채운다」 로 이어져 스스로 물러선다.
     assert "## 이번에 바뀐 자리" not in out
-    assert "대상 파일: documents/SyRS/SyRS.md" in out   # 프롬프트 자체는 갔다
+    assert "대상 파일: documents/SyRS/000_SyRS_ai_agent_skills.md" in out   # 프롬프트 자체는 갔다
 
 
 def test_incremental_still_sends_them(tmp_path: Path, capsys) -> None:
     """증분 회차는 종전 그대로다 — 전수만 다르다."""
     root = _root(tmp_path, NO_COORD)
-    S.run_one(root, "documents/SyRS/SyRS.md", cmd=None, timeout=10, dry=True)
+    S.run_one(root, "documents/SyRS/000_SyRS_ai_agent_skills.md", cmd=None, timeout=10, dry=True)
     assert "이번에 바뀐 자리" in capsys.readouterr().out

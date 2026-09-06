@@ -126,7 +126,7 @@ relates:
 | 자리 | 그 절 안의 닻 |
 |---|--:|
 | `Integration_Test.md` §2 | 32 |
-| `SyRS.md` §1.2 | 27 |
+| `000_SyRS_ai_agent_skills.md` §1.2 | 27 |
 | `Project_Task.md` §2 | 13 |
 
 원인은 **절 닻이 제목행에만 살지 않는다**는 것이다 — 353건 중 제목행은 224건(63%)이고

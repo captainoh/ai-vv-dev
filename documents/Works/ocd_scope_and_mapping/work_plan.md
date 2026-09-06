@@ -5,7 +5,7 @@ status: closed
 tag: t960781664083
 source:
   - documents/OCD/OCD.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/Reference/se_document_chain_ocd_syrs_sdd_impl.md
 ---
 

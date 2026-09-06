@@ -6,7 +6,7 @@ tag: t548091604777
 source:
   - documents/session_handoff/done/2026-08-01_requirement-implementation.md
   - profiles/workspace/CLAUDE.template.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # 뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획
@@ -40,7 +40,7 @@ source:
 | 영어로 널리 쓰이는 말 | 영어 그대로 |
 
 **실제 충돌 사례가 있다.** 「경계」는 한글에서 *boundary* · *vigilance* · *warning* 을
-모두 뜻하는데, 이 저장소는 [SyRS](../../SyRS/SyRS.md)<!--r689615740742--> §3 에서 **boundary** 뜻으로 쓰고 있다.
+모두 뜻하는데, 이 저장소는 [SyRS](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §3 에서 **boundary** 뜻으로 쓰고 있다.
 같은 낱말을 warning 뜻으로 쓰면 **같은 문서 안에서 두 뜻이 된다.**
 
 ## 1. 왜 지금 하는가 — 잃을 자리에 있다

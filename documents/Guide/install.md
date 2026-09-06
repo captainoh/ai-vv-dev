@@ -83,7 +83,7 @@ git --version && python3 --version && yq --version
 | **Codex** | junction | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
-> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742--> §3            (SR-25[SR-25]<!--r850340688487--> 계열).
+> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 `boundary`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §3            (SR-25[SR-25]<!--r850340688487--> 계열).
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
 > Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
 
@@ -174,14 +174,14 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - `CLAUDE.md`·`GEMINI.md` 는 **merge-block** 으로 주입한다 — 마커 **안**(작업 원칙)만 교체하고
   마커 **밖**(변경이력·부록 A·CLI 고유 메모)은 손대지 않는다.
   원칙을 고치려면 `profiles/workspace/CLAUDE.template.md`(SSOT)를 고치고 다시 실행한다.
-- **권한 목록(`permissions.allow`)은 이식하지 않는다** → [SR-21](../SyRS/SyRS.md)<!--r689615740742-->
-- **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/SyRS.md)<!--r689615740742-->.
+- **권한 목록(`permissions.allow`)은 이식하지 않는다** → [SR-21](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->
+- **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->.
   프로젝트 소스를 함께 옮기지 않은 장치에서는 그것이 **정상이다**.
 
 ### 4.2 MCP 서버 — **Claude 만 자동, 나머지는 직접 설치한다**
 
 **부트스트랩이 등록하는 것은 Claude 뿐이다**(`claude mcp add` 경유).
-Codex·Antigravity 는 **범위 밖**이다 → [SR-29](../SyRS/SyRS.md)<!--r689615740742-->.
+Codex·Antigravity 는 **범위 밖**이다 → [SR-29](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->.
 
 | CLI | 어떻게 | 설정이 놓이는 곳 |
 |---|---|---|
@@ -212,7 +212,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 | **제대로 됐는지 확인** | [verify.md](verify.md)<!--r285635143294--> |
 | 안 될 때 | [verify.md](verify.md)<!--r285635143294--> §문제 해결 |
 | 일상 편집 → 동기화 | [workflow.md](workflow.md)<!--r812776368279--> |
-| 무엇을 안 받는지 | [`SyRS` §3 `boundary`](../SyRS/SyRS.md)<!--r689615740742--> §3            |
+| 무엇을 안 받는지 | [`SyRS` §3 `boundary`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §3            |
 
 ---
 

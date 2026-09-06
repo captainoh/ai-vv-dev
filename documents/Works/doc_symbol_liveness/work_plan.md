@@ -9,7 +9,7 @@ tag: t860044662276
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [SyRS](../../SyRS/SyRS.md)<!--r689615740742--> §1.1·§2 · [체계 §4.6](../../documentation_system/041_checks.md)<!--r111260224460--> · `check_docs.py` |
+| **변경 대상** | [SyRS](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.1·§2 · [체계 §4.6](../../documentation_system/041_checks.md)<!--r111260224460--> · `check_docs.py` |
 | **대기열** | `Q-115` |
 | **진척** | [work_task.md](work_task.md)<!--r101496045445--> · 결과는 [walkthrough](walkthrough.md)<!--r243475014676--> |
 

@@ -33,7 +33,7 @@ tag: t231363794849
 
 | # | 파일 | 줄 |
 |--:|---|---|
-| 1 | `SyRS/SyRS.md` | L18, L49, L129 |
+| 1 | `SyRS/000_SyRS_ai_agent_skills.md` | L18, L49, L129 |
 | 2 | `SDD/sub/020_SDD_rule_monitoring/01_categories.md` | L126, L147, L209 |
 | 3 | `SDD/sub/020_SDD_rule_monitoring/02_overview.md` | L688 |
 | 4 | `SDD/sub/020_SDD_rule_monitoring/03b_hook_answer.md` | L211 |

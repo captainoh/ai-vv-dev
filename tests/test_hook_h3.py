@@ -248,7 +248,7 @@ class TestMissingUpfrontDoc(unittest.TestCase):
     def test_syrs_and_sdd_count(self):
         """🔴 2026-08-06 실발화 ① 재현 — 요구 → 설계 → 코드가 위반으로 읽혔다."""
         with TempRepo() as r:
-            syrs = r.doc("documents/SyRS/SyRS.md", "본문\n", type_="syrs")
+            syrs = r.doc("documents/SyRS/000_SyRS_ai_agent_skills.md", "본문\n", type_="syrs")
             sdd = r.doc("documents/SDD/d.md", "본문\n", type_="sdd")
             self.assertFalse(H.missing_upfront_doc([str(syrs), str(sdd), "/x/hooks/a.py"]))
 

@@ -10,7 +10,7 @@ tag: t554832985825
 | 항목 | 내용 |
 |------|------|
 | **목적** | *"누가 어떤 시나리오로 쓰는가"* 를 담을 자리가 없었다. 사용자 초안이 그 조건을 세웠다 |
-| **변경 대상** | [`OCD`](../../OCD/OCD.md) 신설 · [`SyRS`](../../SyRS/SyRS.md) · [`documents/README`](../../README.md) · `Decisions/` |
+| **변경 대상** | [`OCD`](../../OCD/OCD.md) 신설 · [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) · [`documents/README`](../../README.md) · `Decisions/` |
 | **진입점** | 진척은 [`work_task`](work_task.md)<!--r113199867643--> · 결과는 [walkthrough](walkthrough.md)<!--r323216576290--> |
 
 > **이 문서가 쓰는 기호**([체계 §0.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **확인됨**
@@ -59,7 +59,7 @@ tag: t554832985825
 ## 4. 🔴 사슬 꼭대기가 바뀐다
 
 `documents/README.md` 가 지금 *"도구형 — `SyRS` 가 꼭대기"* ·
-*"`SyRS/SyRS.md` (상위 없음 — 사슬의 끝)"* 라 적는다.
+*"`SyRS/000_SyRS_ai_agent_skills.md` (상위 없음 — 사슬의 끝)"* 라 적는다.
 
 `OCD` 가 생기면 그 위에 한 칸이 붙는다. **세 곳을 함께 고쳐야 사실과 맞는다** —
 `SyRS` 머리글 「상위」 · `SyRS` §0 원천 표 · `documents/README` 사슬 그림.

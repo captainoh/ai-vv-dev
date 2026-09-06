@@ -126,7 +126,7 @@ class TestLogNamesItsRepo(unittest.TestCase):
 class TestResolve(unittest.TestCase):
     def test_layer_from_path(self):
         self.assertEqual(resolve_layer("documents/OCD/OCD.md"), "OCD")
-        self.assertEqual(resolve_layer("documents/SyRS/SyRS.md"), "SyRS")
+        self.assertEqual(resolve_layer("documents/SyRS/000_SyRS_ai_agent_skills.md"), "SyRS")
         self.assertEqual(resolve_layer("documents/SDD/rule_monitoring/02_overview.md"), "SDD")
 
     def test_non_chain_is_none(self):
@@ -142,7 +142,7 @@ class TestResolve(unittest.TestCase):
         변경이력의 날짜는 «그때의 사실» 이라 시점 서술로 물으면 전량 오탐이다.
         """
         self.assertIsNone(resolve_layer("documents/SyRS/CHANGELOG.md", ROOT))
-        self.assertEqual(resolve_layer("documents/SyRS/SyRS.md", ROOT), "SyRS")
+        self.assertEqual(resolve_layer("documents/SyRS/000_SyRS_ai_agent_skills.md", ROOT), "SyRS")
 
     def test_chain_docs_excludes_changelog(self):
         docs = chain_docs(ROOT)
@@ -155,7 +155,7 @@ class TestResolve(unittest.TestCase):
                          "documents/SDD/sub/020_SDD_rule_monitoring.md")
 
     def test_single_file_resolves_to_itself(self):
-        rel = "documents/SyRS/SyRS.md"
+        rel = "documents/SyRS/000_SyRS_ai_agent_skills.md"
         self.assertEqual(resolve_document(ROOT, rel), rel)
 
     def test_section_coordinate(self):

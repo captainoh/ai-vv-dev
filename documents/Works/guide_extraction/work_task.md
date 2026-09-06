@@ -44,7 +44,7 @@ tag: t434160181449
 
 ## 0단계 상세 (2026-07-30 완료)
 
-**바꾼 것 4곳** — 모두 `documents/SyRS/SyRS.md`
+**바꾼 것 4곳** — 모두 `documents/SyRS/000_SyRS_ai_agent_skills.md`
 
 | 무엇 | 내용 |
 |---|---|

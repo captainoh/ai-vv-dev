@@ -53,9 +53,9 @@ PY
 |---|---|---|
 | `ai_agent_skills` | `README.md` 제외 | `MRS/` |
 | `ai_agent_skills` | `OCD/OCD.md` 상위 | `MRS` |
-| `ai_agent_skills` | `SyRS/SyRS.md` 상위 | `MRS` |
+| `ai_agent_skills` | `SyRS/000_SyRS_ai_agent_skills.md` 상위 | `MRS` |
 | `supabase2` | `README.md` 제외 | `MRS`·`OCD`·`SyRS`·`SDD_Top` |
-| `md_to_video` | `SyRS/SyRS.md` 상위 | `MRS`·`OCD` — **「아직」** |
+| `md_to_video` | `SyRS/000_SyRS_ai_agent_skills.md` 상위 | `MRS`·`OCD` — **「아직」** |
 
 **`Traceability.md` §4.0 도 같은 말을 한다** — 머리글 표가 아니라 본문이라 위 다섯에 안 들었다.
 그래서 `ai_agent_skills` 의 「`MRS` 가 없다」는 **네 곳**에 있다.
@@ -94,7 +94,7 @@ PY
 ```text
 documents/README.md:14        제외 | `MRS/`(시장이 없다)
 documents/OCD/OCD.md:12       상위 | … `MRS` 는 두지 않는다
-documents/SyRS/SyRS.md:15     상위 | … `MRS` 는 두지 않는다
+documents/SyRS/000_SyRS_ai_agent_skills.md:15     상위 | … `MRS` 는 두지 않는다
 documents/Traceability.md     §4.0  이 프로젝트에는 `MRS` 가 없다
 ```
 

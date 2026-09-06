@@ -396,7 +396,7 @@ def test_anchor_wins_over_declaration_shape(tmp_path: Path) -> None:
     """
     row = "| **SR-53**[SR-53]<!--t500305489772--> | 다중 사전을 처리한다 |"
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + NL,
-                            "SyRS/SyRS.md": row + NL})
+                            "SyRS/000_SyRS_ai_agent_skills.md": row + NL})
     _run(root)
     d = _dict_of(root).read_text(encoding="utf-8")
     assert d.count("| SR-53 |") == 1, d
@@ -661,7 +661,7 @@ def test_plain_id_citation_gets_no_key(tmp_path: Path) -> None:
     멀쩡한 참조까지 덮어썼다 — 그래서 그 갈래를 통째로 지웠다.
     """
     root = _repo(tmp_path, {
-        "SyRS/SyRS.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}",
+        "SyRS/000_SyRS_ai_agent_skills.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}",
         "b.md": f"# 다른 문서{NL}{NL}자세한 것은 SR-53 이 갖는다.{NL}",
     })
     _run(root, "--sync-refs")
@@ -674,7 +674,7 @@ def test_existing_id_reference_is_preserved(tmp_path: Path) -> None:
     """이미 열쇠가 붙은 ID 참조는 «그대로» 유지된다 — 별명이 ID 자체다."""
     ref = "[SR-53]<!--r500305489772-->"
     root = _repo(tmp_path, {
-        "SyRS/SyRS.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}",
+        "SyRS/000_SyRS_ai_agent_skills.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}",
         "b.md": f"# 다른 문서{NL}{NL}보라 — {ref} 다.{NL}",
     })
     _run(root, "--sync-refs")
@@ -683,7 +683,7 @@ def test_existing_id_reference_is_preserved(tmp_path: Path) -> None:
 
 def test_id_anchor_is_still_collected(tmp_path: Path) -> None:
     """ID 의 «닻» 은 그대로 사전에 든다 — 지운 것은 «선언 모양 탐색» 이다."""
-    root = _repo(tmp_path, {"SyRS/SyRS.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}"})
+    root = _repo(tmp_path, {"SyRS/000_SyRS_ai_agent_skills.md": f"# 요구{NL}{NL}{ID_ANCHOR_ROW}{NL}"})
     _run(root)
     assert "SR-53" in _dict_of(root).read_text(encoding="utf-8")
 

@@ -34,7 +34,7 @@ tag: t629716409356
 | 문서 | 08-07 | 08-08 | 비고 |
 |---|---:|---:|---|
 | `Project_Task.md` | 68.1k | **66.8k** | 완료 구역이 계속 자란다 |
-| `SyRS/SyRS.md` | 67.1k | **65.5k** | |
+| `SyRS/000_SyRS_ai_agent_skills.md` | 67.1k | **65.5k** | |
 | `System_Design/typed_manifest_design.md` | 56.0k | **54.7k** | |
 | ~~`Implementation/rule_monitoring/Work_Task.md`~~ | 36.0k | — | 🟢 **이미 줄었다**(종전 표는 59.0k) |
 | ~~`Implementation/rule_monitoring/implementation_plan.md`~~ | 26.9k | — | 🟢 Feature 두 단 분리로 줄었다 |

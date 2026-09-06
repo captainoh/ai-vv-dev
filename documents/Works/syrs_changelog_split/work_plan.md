@@ -4,7 +4,7 @@ updated: 2026-08-08
 status: closed
 tag: t861446767089
 source:
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - scripts/gen_changelog_index.py
 ---
 
@@ -12,7 +12,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) — 변경이력 구역을 폴더로 뺀다 |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) — 변경이력 구역을 폴더로 뺀다 |
 | **진척** | [work_task.md](work_task.md)<!--r133477889835--> |
 | **보고서** | [walkthrough.md](walkthrough.md)<!--r243325201963--> |
 | **성격** | **[갱신]** — 종료 시 `closed` 로 박제된다([체계 §3.8.1]<!--r437816781805-->) |
@@ -29,7 +29,7 @@ source:
 
 ## 1. 무엇이 문제인가
 
-`SyRS.md` 가 **cap 의 112%** 다(41,844자 · 추정 28,036 토큰 · cap 25,000).
+`000_SyRS_ai_agent_skills.md` 가 **cap 의 112%** 다(41,844자 · 추정 28,036 토큰 · cap 25,000).
 한 번에 안 읽히는데 **요구 문서라 통째로 읽어야 하는 일이 잦다**.
 
 **커진 원인은 한 구역이다.**

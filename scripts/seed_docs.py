@@ -40,7 +40,7 @@ TYPES = {
     "product": {
         "label": "제품형 — 최종 사용자를 위한 기능. 요구→설계→구현→검증이 돈다",
         "skeletons": [("MRS/MRS.md", "mrs"), ("OCD/OCD.md", "ocd"),
-                      ("SyRS/SyRS.md", "syrs"), ("SDD/SDD_Top.md", "sdd_top")],
+                      ("SyRS/000_SyRS_ai_agent_skills.md", "syrs"), ("SDD/SDD_Top.md", "sdd_top")],
         "dirs": ["Implementation", "Integration_Test", "Decisions", "Analysis",
                  "Reference", "Guide"],
     },

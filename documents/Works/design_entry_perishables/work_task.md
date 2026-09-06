@@ -29,7 +29,7 @@ tag: t716515660137
 
 ## 완료 (2026-08-27)
 
-넓힌 `검사 D19` 가 **새 결함 하나를 즉시 찾았다**(`SyRS.md`). 계획에서 벗어난 것 둘은 **[walkthrough §6](walkthrough.md)** 가 갖는다.
+넓힌 `검사 D19` 가 **새 결함 하나를 즉시 찾았다**(`000_SyRS_ai_agent_skills.md`). 계획에서 벗어난 것 둘은 **[walkthrough §6](walkthrough.md)** 가 갖는다.
 
 ## 변경이력
 

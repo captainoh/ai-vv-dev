@@ -33,7 +33,7 @@ tag: t391312922518
 
 ### 세는 규칙 (2026-08-25 고정)
 
-대상은 `documents/OCD/` · `documents/SyRS/SyRS.md` · `documents/SDD/`(20파일)다.
+대상은 `documents/OCD/` · `documents/SyRS/000_SyRS_ai_agent_skills.md` · `documents/SDD/`(20파일)다.
 `CHANGELOG` · `Decisions/` 는 뺀다.
 
 **본문만 센다** — frontmatter · 코드 펜스 · 변경이력 구역을 뺀다.
@@ -307,7 +307,7 @@ WHY   §4 는 전부 사건 트리거로 적혀 있다
 
 | 항목 | 값 |
 |---|---|
-| 대상 | `SyRS/SyRS.md` · `OCD/OCD.md` |
+| 대상 | `SyRS/000_SyRS_ai_agent_skills.md` · `OCD/OCD.md` |
 | 회수 | 각 **2회** — 같은 입력, 다른 실행 |
 | 입력 | 파일 전문 + 그 층의 항목 + 판정 기준 |
 | 재는 것 | 항목별 `JUDGE` 일치 · `LINES` 집합 일치 |
@@ -694,7 +694,7 @@ Codex 인증이 갱신되어 빠졌던 둘을 채웠고, 슬래시 호출과 격
 
 ### 4.10 4b 2차 — `SyRS` × 3.7 Flash/high × 2회 (2026-08-25)
 
-1차를 통과한 조합으로 큰 문서를 돌렸다. `SyRS/SyRS.md` · 항목 7개 · 45~62초.
+1차를 통과한 조합으로 큰 문서를 돌렸다. `SyRS/000_SyRS_ai_agent_skills.md` · 항목 7개 · 45~62초.
 
 | 항목 | Gemini 1 | Gemini 2 | 자기일치 | Claude(4단) | 좌표 일치 |
 |---|:-:|:-:|:-:|:-:|---:|

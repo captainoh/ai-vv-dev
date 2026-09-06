@@ -4,7 +4,7 @@ updated: 2026-09-02
 status: closed
 tag: t880565041948
 source:
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
 # 품질 절에 갇힌 요구 셋에 상위를 잇는다 — 계획 (조율형)
@@ -83,7 +83,7 @@ source:
 
 | 단 | 무엇 | 자리 |
 |---|---|---|
-| 1 | 셋을 §2 → §1.2 로 옮긴다 · 가르는 자를 §0 에 표로 | `SyRS.md` |
+| 1 | 셋을 §2 → §1.2 로 옮긴다 · 가르는 자를 §0 에 표로 | `000_SyRS_ai_agent_skills.md` |
 | 2 | §4.1 의 두 행에 셋을 더한다 | `Traceability.md` |
 | 3 | 「어긋날 때」 두 갈래를 [OC-0015]<!--r424111690187--> 로 | `OCD.md` |
 | 4 | 자를 **부르는 자리**에서도 닿게 한다 | `doc-syrs` §3.3 |

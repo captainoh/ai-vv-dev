@@ -6,7 +6,7 @@ tag: t328669258554
 source:
   - documents/documentation_system/040_format.md
   - documents/documentation_system/010_scope.md
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/OCD/OCD.md
   - documents/SDD/000_SDD_ai_agent_skills.md
 ---

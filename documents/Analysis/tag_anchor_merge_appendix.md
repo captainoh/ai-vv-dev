@@ -239,7 +239,7 @@ gen_tags.scan() 을 실제로 돌려 (파일, 절) 짝을 셌다.
 둘째 읽기의 값을 재 봤다.
 
 | 파일 | 절 닻 | 그것을 가리키는 참조 |
-| SyRS/SyRS.md | 82 | 2,135 |
+| SyRS/000_SyRS_ai_agent_skills.md | 82 | 2,135 |
 | CLAUDE.template.md | 32 | 1,173 |
 
 파일 닻은 실제로 날아간다 — doc-work §1.7 이 그 사고를 적어 두고 있다

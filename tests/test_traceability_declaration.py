@@ -36,7 +36,7 @@ def _build(tmp: Path, decl: str = DECL) -> Path:
     (d / "SyRS").mkdir(parents=True)
     (d / "Traceability.md").write_bytes(decl.encode("utf-8"))
     (d / "SDD" / "x_design.md").write_bytes(SDD.encode("utf-8"))
-    (d / "SyRS" / "SyRS.md").write_bytes(SYRS.encode("utf-8"))
+    (d / "SyRS" / "000_SyRS_ai_agent_skills.md").write_bytes(SYRS.encode("utf-8"))
     C_clear()
     return d
 

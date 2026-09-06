@@ -133,7 +133,7 @@ tag: t379326728303
 
 ```powershell
 cd <workspace>\ai_agent_skills
-git add documents/System_Design/rule_monitoring_design.md documents/SyRS/SyRS.md `
+git add documents/System_Design/rule_monitoring_design.md documents/SyRS/000_SyRS_ai_agent_skills.md `
         documents/Implementation/rule_monitoring/ documents/Project_Task.md `
         documents/.doc_provenance.json hooks/ scripts/check_answer.py
 git commit -m "H3: switch to feedback (exit 2); H5 non-reach is by design; add B+ category and --log"

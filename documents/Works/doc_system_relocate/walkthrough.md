@@ -38,7 +38,7 @@ $reBegin = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerBegin))[ \t]*$"
 **그 CRLF 는 내가 만들었다.** 참조를 일괄 치환하면서 파이썬 `io.open(f,'w')` 를 썼는데,
 윈도우 텍스트 모드는 `\n` 을 **`\r\n` 으로 번역**한다. 손댄 파일이 전부 LF → CRLF 가 되었다.
 
-- 대조 증거: `SyRS.md`(안 건드림) **CRLF 0**, `Project_Task.md`(치환함) **전부 CRLF**.
+- 대조 증거: `000_SyRS_ai_agent_skills.md`(안 건드림) **CRLF 0**, `Project_Task.md`(치환함) **전부 CRLF**.
 - 복구: 중복 블록을 잘라내고(226줄·225줄), **180개 파일을 LF 로 재정규화**했다.
 - 확인: `-DryRun` 재실행에서 **「이미 최신」** — 마커 인식이 돌아왔다.
 

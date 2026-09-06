@@ -139,7 +139,7 @@ documents/README.md                          ← 지도. 여기부터
 documents/Project_Task.md                    지금 어디까지 왔나 — 진행 중 · 예정 · 완료 색인
 documents/MRS/                               시장 요구 (제품형만)
 documents/OCD/OCD.md                         운용 개념 (SyRS 를 두면 필수 · §1.1)
-documents/SyRS/SyRS.md                       시스템 요구 — 설계의 입력 (도구형도)
+documents/SyRS/000_SyRS_ai_agent_skills.md                       시스템 요구 — 설계의 입력 (도구형도)
 documents/SDD/000_SDD_ai_agent_skills.md           전체 구조 · Unit 목록 · Unit 간 인터페이스
 documents/SDD/sub/NNN_SDD_<이름>.md    Unit 내부 설계 (Unit 이 없으면 SDD/<설계 이름>.md 단층)
 documents/Implementation/<Unit>/<Feature>/   구현 계획(갱신) · 진척(누적)

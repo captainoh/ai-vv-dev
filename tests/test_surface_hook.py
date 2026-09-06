@@ -65,7 +65,7 @@ class TestChainFilter(unittest.TestCase):
             self.assertFalse(any(rel.startswith(c) for c in H.CHAIN), rel)
 
     def test_chain_paths_included(self):
-        for rel in ("documents/OCD/OCD.md", "documents/SyRS/SyRS.md",
+        for rel in ("documents/OCD/OCD.md", "documents/SyRS/000_SyRS_ai_agent_skills.md",
                     "documents/SDD/rule_monitoring/02_overview.md"):
             self.assertTrue(any(rel.startswith(c) for c in H.CHAIN), rel)
 
@@ -174,7 +174,7 @@ class TestSessionAttribution(unittest.TestCase):
     def test_foreign_edit_is_marked(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            said = self._run(d, edited=["documents/SyRS/SyRS.md"])
+            said = self._run(d, edited=["documents/SyRS/000_SyRS_ai_agent_skills.md"])
         self.assertIn(self.MARK, said)
 
     def test_own_edit_is_not_marked(self):
@@ -194,7 +194,7 @@ class TestSessionAttribution(unittest.TestCase):
         """🔴 표시가 붙어도 검사 «대상» 에서 빠지지 않는다 ([ADR-0027])."""
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            said = self._run(d, edited=["documents/SyRS/SyRS.md"])
+            said = self._run(d, edited=["documents/SyRS/000_SyRS_ai_agent_skills.md"])
         self.assertIn("지적 1", said)
 
 

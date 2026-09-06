@@ -129,7 +129,7 @@ description: "SDD(설계 문서)를 쓰거나 고칠 때 «무엇을 어디에 �
 **`MRS` 는 어느 쪽이든 없다** — 시장 요구가 없다는 것이 도구형의 정의다.
 
 > **이 저장소가 «두었다» 쪽이다.** 역할이 둘(사람 · AI)이라 2026-08-09 에 `OCD` 를 세웠고,
-> `documents/OCD/OCD.md` 가 *"이 문서가 사슬의 꼭대기다"* 라고, `documents/SyRS/SyRS.md` 가
+> `documents/OCD/OCD.md` 가 *"이 문서가 사슬의 꼭대기다"* 라고, `documents/SyRS/000_SyRS_ai_agent_skills.md` 가
 > `상위: OCD` 라고 적고 있다.
 >
 > **체계가 2026-08-23 에 그것을 따라잡았다**(`v8.121`·`v8.124`) — 꼭대기는
@@ -254,7 +254,7 @@ source: [lib/core/sync/]     # 근거 파일 — 신선도 추적의 «유일한
 ```markdown
 | 항목 | 내용 |
 |------|------|
-| **상위** | [SyRS](../SyRS/SyRS.md) |
+| **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) |
 | **형태** | **사슬형** — 큰 설계를 `sub/` 로 쪼갰다(기준 1) |
 | **ID 접두** | **`SYNC`** — 이 설계의 항목은 `DD-SYNC-NN` |
 ```

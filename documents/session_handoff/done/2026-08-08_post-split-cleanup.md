@@ -32,7 +32,7 @@ tag: t650581736716
 | 문서 | 차수 | 결과 |
 |---|---|---|
 | `Project_Task.md` | 76 · 82 | cap **34% → 27%** |
-| `SyRS/SyRS.md` | 79 | cap **112% → 69%** |
+| `SyRS/000_SyRS_ai_agent_skills.md` | 79 | cap **112% → 69%** |
 | `System_Design/typed_manifest_design.md` | 81 | cap **101% → 65%** |
 
 **넷 다 「누적 구역」이 키웠다.** 본문이 커서 나눈 것은 감시 층 `SDD` 하나뿐이었고,

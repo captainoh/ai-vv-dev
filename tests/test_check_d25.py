@@ -19,6 +19,7 @@ import check_docs as C  # noqa: E402
 
 SYRS = """---
 type: syrs
+entrypoint: file
 updated: 2026-08-26
 status: draft
 implements: [OC-0001]
@@ -101,7 +102,7 @@ def _build(tmp: Path, sdd: str = SDD, syrs: str = SYRS) -> Path:
     d = tmp / "documents"
     (d / "SyRS").mkdir(parents=True)
     (d / "SDD").mkdir(parents=True)
-    (d / "SyRS" / "SyRS.md").write_bytes(syrs.encode("utf-8"))
+    (d / "SyRS" / "000_SyRS_ai_agent_skills.md").write_bytes(syrs.encode("utf-8"))
     (d / "SDD" / "x_design.md").write_bytes(sdd.encode("utf-8"))
     # 🔴 이행 선언은 `Traceability.md` §4 가 갖는다 (2026-08-28 이동)
     from helpers import move_impl_tables

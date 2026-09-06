@@ -4,7 +4,7 @@ tag: t675973835632
 updated: 2026-08-21
 status: [closed, corrected]
 source:
-  - documents/SyRS/SyRS.md
+  - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/SDD/sub/040_SDD_documentation_system.md
   - documents/documentation_system/040_format.md
   - scripts/gen_tags.py
@@ -14,7 +14,7 @@ source:
 
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) `SR-54` · [`SDD`](../../SDD/sub/040_SDD_documentation_system.md) `DD-DS-05` · 체계 §4.3.2 |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) `SR-54` · [`SDD`](../../SDD/sub/040_SDD_documentation_system.md) `DD-DS-05` · 체계 §4.3.2 |
 | **진척** | [work_task.md](work_task.md)<!--r318820485411--> · 결과는 [walkthrough](walkthrough.md)<!--r899041879730--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -30,7 +30,7 @@ source:
 ## 1. 배경 — 정의처를 기계가 모른다
 
 추적 ID(`SR`·`OC`·`DD`·`IT`·`ADR`)는 **여러 파일에 흩어져** 나온다.
-사람은 `SyRS.md` 의 표 행이 정의처임을 알지만 그것은 **계열마다 다른 관습**이다.
+사람은 `000_SyRS_ai_agent_skills.md` 의 표 행이 정의처임을 알지만 그것은 **계열마다 다른 관습**이다.
 
 | 계열 | 정의처 모양 | 개수 |
 |---|---|--:|

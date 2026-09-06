@@ -23,7 +23,7 @@ tag: t116241050589
 ## B · 이행 — 현재 서술 10곳
 
 - [x] `OCD.md` 2 — 소스 갈래 · [OC-0009]<!--r331327709630-->
-- [x] `SyRS.md` 3 — [SR-60]<!--r482523573845--> · [SR-52]<!--r565875248294--> 검증 · 검증 경위
+- [x] `000_SyRS_ai_agent_skills.md` 3 — [SR-60]<!--r482523573845--> · [SR-52]<!--r565875248294--> 검증 · 검증 경위
 - [x] `SDD` 5 — `SDD_Top` · `documentation_system_design` · `tag_tool_design` 2 · `rule_monitoring/02_overview`
 - [x] `04b_reference.md` 2 — 다섯째 자리 · 블록 지시
 

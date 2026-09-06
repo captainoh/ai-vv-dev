@@ -1303,7 +1303,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 **그래서 `변경 대상` 을 적는다**
 
 ```markdown
-| **변경 대상** | [`SyRS`](../../SyRS/SyRS.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/sub/010_SDD_deploy.md) §5 |
+| **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) SR-20 정정 · SR-26 신설 · [`SDD`](../../SDD/sub/010_SDD_deploy.md) §5 |
 ```
 
 - **§4.9 탐지기와의 관계**: 그 탐지기는 *"상위 링크 없는 문서 = 근거 없이 만들어진 산물"* 을 찾는다.
@@ -1350,7 +1350,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 **표기 예** — `backend/documents/Implementation/Auth/feature_plan.md` 의 머리글 표에:
 
 ```markdown
-| 상위 | [SDD_Backend](../../SDD/sub/SDD_Backend.md) → [SyRS](../../../../documents/SyRS/SyRS.md) → [OCD](../../../../documents/OCD/OCD.md) |
+| 상위 | [SDD_Backend](../../SDD/sub/SDD_Backend.md) → [SyRS](../../../../documents/SyRS/000_SyRS_ai_agent_skills.md) → [OCD](../../../../documents/OCD/OCD.md) |
 ```
 
 #### 부산물 — 그래프를 **빠진 곳 탐지기**로 쓴다

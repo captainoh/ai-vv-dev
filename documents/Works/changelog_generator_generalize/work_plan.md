@@ -47,7 +47,7 @@ REL_INDEX = "documents/documentation_system/CHANGELOG.md"
 |---|---|---|
 | 체계 `CHANGELOG.md` | 한 파일 · 29k자 | 통째로 읽을 일이 없다 |
 | `Project_Task.md` 변경이력 | **115줄 · 진입점의 59%** | 완료 구역을 뺀 뒤 **최대 구역**이 됐다 |
-| `SyRS.md` 변경이력 | **310줄 · 39%** | 이것만 빼면 cap 112% → **68%** |
+| `000_SyRS_ai_agent_skills.md` 변경이력 | **310줄 · 39%** | 이것만 빼면 cap 112% → **68%** |
 
 **셋이 같은 생성기를 쓴다** — 한 번 일반화하면 셋이 함께 풀린다.
 

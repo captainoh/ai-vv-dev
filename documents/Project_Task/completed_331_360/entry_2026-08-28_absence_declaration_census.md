@@ -38,7 +38,7 @@ tag: t864571291773
 ```text
 documents/README.md:14        제외 | `MRS/`(시장이 없다)
 documents/OCD/OCD.md:12       상위 | … `MRS` 는 두지 않는다
-documents/SyRS/SyRS.md:15     상위 | … `MRS` 는 두지 않는다
+documents/SyRS/000_SyRS_ai_agent_skills.md:15     상위 | … `MRS` 는 두지 않는다
 documents/Traceability.md     §4.0  이 프로젝트에는 `MRS` 가 없다
 ```
 

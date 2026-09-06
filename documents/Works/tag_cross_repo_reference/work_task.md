@@ -25,7 +25,7 @@ tag: t820049444451
 |:-:|---|:-:|
 | A1 | `OCD/OCD.md` — `OC-0018`·`OC-0019`·`OC-0020` | 🟢 |
 | A1b | `03b_non_chain.md` §3.12 · **§3.12.3 신설** · 체계 `v8.173` | 🟢 |
-| A2 | `SyRS/SyRS.md` — `SR-84`·`SR-85`·**`SR-86`** (사용자 정의로 재작성) | 🟢 |
+| A2 | `SyRS/000_SyRS_ai_agent_skills.md` — `SR-84`·`SR-85`·**`SR-86`** (사용자 정의로 재작성) | 🟢 |
 | A3 | `SDD/sub/050_SDD_tag_tool.md` §11 — `DD-TT-09` | 🟢 |
 | A4 | `04b_reference.md` §4.3.1<!--r813540782699--> — 「저장소 밖 참조」 3소절 | 🟢 |
 | A5 | `04_format.md` — `tag_external` 등재(값 표 · 구역 표) | 🟢 |

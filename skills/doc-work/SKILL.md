@@ -180,7 +180,7 @@ description: "작업을 시작할 때와 끝냈을 때 문서 절차를 빠짐�
 > 요구를 **신설해야 하는** 작업은 「변경 대상」에 흡수되고, 아예 안 쓰기로 하면 셋째에서 닫힌다.
 > **닫히면 그 뒤에 아무 문서도 안 열린다.**
 >
-> **커밋 직전의 계약도 못 받는다** — `requirement-to-scenario` 는 `SyRS.md` 가 **실제로 바뀌어야**
+> **커밋 직전의 계약도 못 받는다** — `requirement-to-scenario` 는 `000_SyRS_ai_agent_skills.md` 가 **실제로 바뀌어야**
 > 발동하므로 **안 쓴 경우에는 침묵한다**(`change_contract.common.yaml`).
 >
 > **실측 둘** — (1) `rule_monitoring` 이 *"상위 요구 없음"* 으로 착수했다가 나중에

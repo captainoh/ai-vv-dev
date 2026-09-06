@@ -122,6 +122,35 @@ def templates_by_type() -> dict[str, str]:
 ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd_top": "file"}
 
 
+# 링크 꼴 — 별명과 목적지를 따로 잡는다.
+SKEL_LINK = re.compile(r"\[([^\]\n]*)\]\(([^)\s]+)\)")
+
+
+def demote_dead_links(block: str, here: Path, alive) -> str:
+    """골격의 «깨질» 링크를 백틱으로 낮춘다 — 뜻은 남기고 링크만 죽인다.
+
+    🔴 `strip_examples()` 와 짝이며 **대상이 다르다** — 저쪽은 운영 문서의 «행»,
+       이쪽은 사슬 골격의 «링크» 다. 본보기의 예시 텍스트는 그대로 둔다
+       (2026-08-29 판단 — 형식을 배우는 자리다).
+
+    🔴 **본보기(`templates.md`)를 고치지 않는다** — 거기서는 살아 있는 링크가
+       값어치다. 사람이 읽고 형식을 배우는 자리이기 때문이다.
+
+    남기는 것은 **이 seed 가 실제로 심는 파일**뿐이다(`alive`).
+    나머지는 본보기가 가리키던 «남의 저장소» 파일이라 심는 순간 깨진다.
+    """
+    def one(m):
+        label, tgt = m.group(1), m.group(2)
+        if tgt.startswith(("http://", "https://", "#")):
+            return m.group(0)
+        try:
+            hit = (here / tgt).resolve() in alive
+        except (OSError, ValueError):           # `<project>` 같은 꼴은 경로가 아니다
+            hit = False
+        return m.group(0) if hit else f"`{label}`"
+    return SKEL_LINK.sub(one, block)
+
+
 def as_skeleton(block: str, doc_type: str) -> str:
     """본보기를 골격으로 바꾼다 — `status: skeleton` 과 배너를 붙인다."""
     body = re.sub(r"^status:.*$", "status: skeleton", block, count=1, flags=re.M)
@@ -192,15 +221,28 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
             continue                    # 조건부 — HAND_PLACED 가 말로 알린다
         p = docs / rel
         if not p.exists() and t in tpl:
-            files.append((p, t, dated(strip_examples(tpl[t])).rstrip("\n") + "\n"))
+            files.append((p, t, strip_examples(tpl[t])))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
     for rel in TYPES[kind]["dirs"]:
         d = docs / rel
         if not d.exists():
             dirs.append(d)
+    # 🔴 «이 seed 뒤에 실재할» 파일 집합 — 골격의 링크를 낮출지 가르는 분모다.
+    #    본보기의 링크는 이 저장소의 실물을 가리키므로 그대로 심으면 전부 깨진다.
+    planned = {q.resolve() for q, _, _ in files}
+    for rel, _t in TYPES[kind]["skeletons"]:
+        planned.add((docs / rel.format(project=project or root.name)).resolve())
     for rel, t in TYPES[kind]["skeletons"]:
         p = docs / rel.format(project=project or root.name)
         if not p.exists() and t in tpl:
-            skels.append((p, t, dated(as_skeleton(tpl[t], t))))
+            alive = planned | {q.resolve() for q in docs.rglob("*.md")}
+            body = demote_dead_links(as_skeleton(tpl[t], t), p.parent, alive)
+            skels.append((p, t, dated(body)))
+    # 🔴 운영 문서도 같은 병을 앓는다 — 본보기의 링크가 이 저장소 실물을 가리킨다.
+    #    분모(`alive`)가 선 «뒤에» 해야 하므로 골격 루프 다음에 온다.
+    alive = planned | {q.resolve() for q in docs.rglob("*.md")}
+    files = [(q, t, dated(demote_dead_links(b, q.parent, alive)).rstrip(chr(10)) + chr(10))
+             for q, t, b in files]
+
     return files, dirs, skels
 
 

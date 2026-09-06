@@ -189,7 +189,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 스크립트 | 판정 방식 | 기준선 파일 |
 |---|---|---|
 | `check_docs.py` | 문서를 읽어 규격 위반을 코드로 낸다 | `<docs>/.doc_warnings.json` |
-| `check_change_contract.py` | `git diff` 로 바뀐 파일 → YAML 규칙 대조 | 없음(그때의 변경만 본다) |
+| `check_change_contract.py` | `git diff` 로 바뀐 파일 → YAML 규칙 대조 · **계약 자신의 건강**(`contract_health`) | 없음 — 건강은 **변경과 무관하게** 잰다 |
 | `check_doc_staleness.py` | frontmatter `source:` 의 해시 대조 | `documents/.doc_provenance.json` — **루트마다** |
 
 **세 검사기가 보는 축이 다르다** — 한 문서의 상태 · 파일 사이의 약속 · 근거의 변화.

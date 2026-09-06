@@ -29,6 +29,7 @@ from pathlib import Path
 
 import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
 from check_change_contract import COMMON_CONTRACT, evaluate, load_rules, changed_files
+from check_change_contract import contract_health
 
 RULE = "design-header-to-syrs"
 SPLIT_RULE = "sdd-split-file-to-entry"          # 고유 계약 파일의 규칙(2026-08-07 신설)
@@ -549,6 +550,82 @@ class QueueItemClosed(unittest.TestCase):
             self._seed(r)
             r.write(self.PATH, self.HEAD + self.ROW8 + self.ROW9)
             self.assertIn(self.RULE, r.fired(), "Q-7 이 사라졌는데 깨어나지 않았다")
+
+
+class ContractHealth(unittest.TestCase):
+    """계약이 «발동할 수 있는 상태인가» — 축 둘 (예정 Q-215 · 2026-09-06).
+
+    🔴 **축을 가르는 것은 «어느 파일에 있나» 다.**
+       고유 계약은 그 저장소의 것이라 «안 무는 트리거» 가 결함이고,
+       공통 계약은 남의 저장소 것일 수 있어 «안 물어도» 정상이다.
+       종전에 하나로 묶어서 규칙을 세울 수 없었다.
+
+    🔴 **「잡는가」와 「안 잡는가」를 짝으로 둔다**(tests/README.md) —
+       한쪽만 두면 조건을 넓히다 오탐이 늘어도 초록이다.
+    """
+
+    OWN_DEAD_PATH = 'rules:\n  - id: t\n    when:\n      files: ["src/nope.py"]\n'
+    OWN_DEAD_GLOB = 'rules:\n  - id: t\n    when:\n      files: ["src/**/*.zz"]\n'
+    OWN_LIVE = 'rules:\n  - id: t\n    when:\n      files: ["documents"]\n'
+    COMMON_PINNED_WHEN = ('rules:\n  - id: t\n    when:\n'
+                          '      files: ["documents/SyRS/000_SyRS_ai_agent_skills.md"]\n')
+    COMMON_PINNED_THEN = ('rules:\n  - id: t\n    then:\n'
+                          '      - path: documents/SyRS/000_SyRS_demo.md\n')
+    COMMON_SHAPES = ('rules:\n  - id: t\n    when:\n'
+                     '      files: [".claude/skills/**", "documents/SDD/*.md"]\n')
+
+    def _probe(self, own=None, common=None):
+        d = tempfile.mkdtemp()
+        try:
+            r = Path(d)
+            (r / "documents").mkdir()
+            o = c = None
+            if own is not None:
+                o = r / "documents" / "change_contract.yaml"
+                o.write_text(own, encoding="utf-8")
+            if common is not None:
+                c = r / "common.yaml"
+                c.write_text(common, encoding="utf-8")
+            return contract_health(r, o, c)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    # ── 축 A — 고유 계약 ────────────────────────────────────────────────
+    def test_고유_계약의_없는_경로를_잡는다(self):
+        out = self._probe(own=self.OWN_DEAD_PATH)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("없는 경로", out[0])
+
+    def test_고유_계약의_안_무는_glob_을_잡는다(self):
+        out = self._probe(own=self.OWN_DEAD_GLOB)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("아무것도 안 문다", out[0])
+
+    def test_고유_계약의_실재하는_경로는_안_잡는다(self):
+        """🔴 짝 — 이것이 없으면 조건을 넓히다 전량 발화해도 초록이다."""
+        self.assertEqual(self._probe(own=self.OWN_LIVE), [])
+
+    # ── 축 B — 공통 계약 ────────────────────────────────────────────────
+    def test_공통_계약의_박힌_이름을_잡는다(self):
+        """🔴 3차 사고 재현 — 이 저장소에서 «실재해서» 축 A 로는 안 잡힌다."""
+        out = self._probe(common=self.COMMON_PINNED_WHEN)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("박힌 이름", out[0])
+
+    def test_공통_계약의_then_경로도_본다(self):
+        self.assertEqual(len(self._probe(common=self.COMMON_PINNED_THEN)), 1)
+
+    def test_공통_계약의_모양은_안_잡는다(self):
+        """🔴 짝 — 남의 저장소에 없는 트리거는 «정상» 이다."""
+        self.assertEqual(self._probe(common=self.COMMON_SHAPES), [])
+
+    # ── 실물 ────────────────────────────────────────────────────────────
+    def test_이_저장소의_계약이_건강하다(self):
+        """🔴 본 시험 — 개명이 계약을 조용히 죽이면 여기서 깨진다."""
+        root = Path(__file__).resolve().parent.parent
+        out = contract_health(root, root / "documents" / "change_contract.yaml",
+                              COMMON_CONTRACT)
+        self.assertEqual(out, [], "계약에 발동할 수 없는 자리가 있다")
 
 
 if __name__ == "__main__":

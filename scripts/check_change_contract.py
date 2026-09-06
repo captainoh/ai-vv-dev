@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import glob
 import json
 import re
 import subprocess
@@ -76,6 +77,57 @@ def load_rules(paths: list[Path]) -> dict:
                 order.append(rid)
             merged[rid] = rule
     return {"rules": [merged[r] for r in order]}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 계약 자신의 건강 — «조용히 죽은» 규칙을 잡는다 (Q-215 · 2026-09-06)
+# ─────────────────────────────────────────────────────────────────────────────
+#  🔴 축이 «둘» 이고, 가르는 것은 «어느 파일에 있나» 다.
+#     종전에 「죽은 자리」 하나로 묶어서 규칙을 세울 수 없었다 —
+#     공통 계약의 정상적인 미발화와 진짜 결함이 같은 바구니에 들어갔다.
+#
+#     A. 고유 계약  트리거가 아무것도 안 물거나 `then` 경로가 없다  → 결함
+#     B. 공통 계약  저장소마다 «다른 이름» 이 박혀 있다             → 결함
+#
+#     공통 계약에서 A 를 재지 «않는다» — 남의 저장소 것이 정상이다(`.claude/skills/**`).
+#     고유 계약에서 B 를 재지 «않는다» — 그 저장소의 이름을 적는 것이 정상이다.
+
+# `000_<종류>_<project>.md` 관행 — `<project>` 는 저장소마다 다르다 (체계 §5.7.5).
+PINNED_NAME = re.compile(r"\d{3}_[A-Za-z]+_[a-z0-9_]+\.md")
+
+
+def _rule_paths(rule: dict) -> list[tuple[str, str]]:
+    """그 규칙이 거는 경로 — (어디, 경로). 판정에서 뺄 꼴은 여기서 거른다."""
+    out = []
+    for g in (rule.get("when") or {}).get("files") or []:
+        out.append(("when.files", str(g).replace("\\", "/")))
+    for t in rule.get("then") or []:
+        pth = str(t.get("path") or "").replace("\\", "/")
+        if pth and not pth.startswith("("):        # `(해당 문서)` 는 경로가 아니다
+            out.append(("then.path", pth))
+    return out
+
+
+def contract_health(root: Path, own: Path | None, common: Path | None) -> list[str]:
+    """계약이 «발동할 수 있는 상태인가». 지적 문자열 목록을 낸다."""
+    out: list[str] = []
+    if own is not None and own.is_file():
+        for rule in (yaml.safe_load(own.read_text(encoding="utf-8")) or {}).get("rules") or []:
+            for where, g in _rule_paths(rule):
+                if g.startswith("."):              # 숨은 폴더 — 이 저장소에 없어도 정상이다
+                    continue
+                if "*" in g:
+                    if not glob.glob(str(root / g), recursive=True):
+                        out.append(f"[{rule.get('id')}] {where} 가 아무것도 안 문다: {g}")
+                elif not (root / g).exists():
+                    out.append(f"[{rule.get('id')}] {where} 가 «없는 경로» 다: {g}")
+    if common is not None and common.is_file():
+        for rule in (yaml.safe_load(common.read_text(encoding="utf-8")) or {}).get("rules") or []:
+            for where, g in _rule_paths(rule):
+                if PINNED_NAME.search(g):
+                    out.append(f"[{rule.get('id')}] 공통 계약에 «박힌 이름» 이 있다 — "
+                               f"{where}: {g}")
+    return out
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -317,6 +369,12 @@ def main() -> int:
             return 2
     contract = load_rules(paths)
 
+    # 🔴 «바뀐 파일이 없어도» 잰다 — 계약 자신의 건강은 변경과 무관하다(Q-215).
+    #    여기서 안 재면 규칙이 조용히 죽은 채로 다음 개명까지 간다.
+    own = root / DEFAULT_CONTRACT if not a.contract else None
+    common = COMMON_CONTRACT if not a.contract else None
+    health = contract_health(root, own, common)
+
     files = changed_files(root, a.base) if not a.all else []
     results = evaluate(root, contract, files, a.base, force_all=a.all)
 
@@ -332,7 +390,16 @@ def main() -> int:
                 print(f"      - {i['path']}{g}")
             print()
         return 0
-    return report(results, files, a.show_done, [p.name for p in paths])
+    rc = report(results, files, a.show_done, [p.name for p in paths])
+    if health:
+        print()
+        print(f"  🔴 계약이 «발동할 수 없는» 자리 {len(health)}건 — 규칙이 조용히 죽는다")
+        for h in health:
+            print(f"     {h}")
+        print("     고유 계약은 «안 무는 트리거» 가 결함이고, 공통 계약은 «박힌 이름» 이 결함이다.")
+        print("     규격: Reference/change_contract_internals.md §3")
+        rc = rc or 1
+    return rc
 
 
 if __name__ == "__main__":

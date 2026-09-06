@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """hook `H10` 껍데기 — 사슬 문서를 고쳤으면 표면 검사기를 부른다.
 
-설계: `SDD` §3.11 — `documents/SDD/rule_monitoring/03a_hook_doc.md`
+설계: `SDD` §3.11 — `documents/SDD/sub/020_SDD_rule_monitoring/03a_hook_doc.md`
 
 🔴 판정 로직이 «없다» — 껍데기다(`SDD` §1.2).
    바뀐 파일을 골라 `check_surface.py` 에 넘기는 것이 전부다.

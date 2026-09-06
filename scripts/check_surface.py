@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """표면 검사기 — 바뀐 문장을 외부 검토자에게 묻고 답을 대조한다.
 
-설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/rule_monitoring/`
+설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/sub/020_SDD_rule_monitoring/`
 판정 기록: `Decisions/0021_surface_check_by_external_model.md`
 
 흐름

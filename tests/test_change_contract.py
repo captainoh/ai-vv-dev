@@ -161,9 +161,9 @@ class DesignHeaderToSyrs(unittest.TestCase):
         지금은 침묵한다 — 새 파일이라 blob 이 전체인데도 「상위」가 **어디에도 없다**.
         """
         with _Repo() as r:
-            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring.md", ENTRY)
             r.commit()
-            r.write("documents/SDD/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring/06_new.md", SPLIT_FILE)
             self.assertIn(RULE, r.fired(),
                           "분할 파일 신설이 잡히지 않았다 — 「진입점」 머리글이 조건 밖이다")
 
@@ -183,9 +183,9 @@ class DesignHeaderToSyrs(unittest.TestCase):
         `unexpected success` 로 알려 준다 — 그때 이 시험을 보통 시험으로 되돌린다.
         """
         with _Repo() as r:
-            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring.md", ENTRY)
             r.commit()
-            r.write("documents/SDD/rule_monitoring_design.md",
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring.md",
                     ENTRY + "| SR-31 | §3 |\n")
             self.assertIn(RULE, r.fired(),
                           "이행표 행 추가가 잡히지 않았다 — 머리글이 바뀌지 않으면 조건 밖이다")
@@ -195,7 +195,7 @@ class DesignHeaderToSyrs(unittest.TestCase):
     def test_plain_design_creation(self):
         """머리글에 「상위」가 있는 **보통 설계 신설**은 지금도 잡힌다(회귀 방지)."""
         with _Repo() as r:
-            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring.md", ENTRY)
             r.commit()
             r.write("documents/SDD/some_design.md", PLAIN)
             self.assertIn(RULE, r.fired())
@@ -241,19 +241,19 @@ class DesignHeaderToSyrs(unittest.TestCase):
         공통 규칙은 `SyRS` 를 가리키는데, 분할 뒤 **먼저 낡는 것은 진입점**이다.
         """
         with _Repo() as r:
-            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring.md", ENTRY)
             r.commit()
-            r.write("documents/SDD/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring/06_new.md", SPLIT_FILE)
             self.assertIn(SPLIT_RULE, r.pending(),
                           "절 파일을 신설했는데 진입점을 짚지 않았다")
 
     def test_split_body_only_silent(self):
         """절 파일 **본문만** 고치면 고유 규칙도 침묵해야 한다."""
         with _Repo() as r:
-            r.write("documents/SDD/rule_monitoring_design.md", ENTRY)
-            r.write("documents/SDD/rule_monitoring/06_new.md", SPLIT_FILE)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring.md", ENTRY)
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring/06_new.md", SPLIT_FILE)
             r.commit()
-            r.write("documents/SDD/rule_monitoring/06_new.md",
+            r.write("documents/SDD/sub/020_SDD_rule_monitoring/06_new.md",
                     SPLIT_FILE + "\n한 줄 더.\n")
             self.assertNotIn(SPLIT_RULE, r.fired(),
                              "본문만 고쳤는데 떴다 — 조건이 너무 넓다")
@@ -266,8 +266,8 @@ class DesignHeaderToSyrs(unittest.TestCase):
         """
         import fnmatch
         self.assertFalse(
-            fnmatch.fnmatch("documents/SDD/rule_monitoring_design.md",
-                            "documents/SDD/rule_monitoring/*.md"),
+            fnmatch.fnmatch("documents/SDD/sub/020_SDD_rule_monitoring.md",
+                            "documents/SDD/sub/020_SDD_rule_monitoring/*.md"),
             "진입점이 트리거 범위 안에 들어왔다 — 형제 자리로 되돌린다")
 
 
@@ -314,7 +314,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
     WORK = "# doc-work\n\n## 1.2 자리\n"
 
     def _seed(self, r):
-        r.write("documents/documentation_system/01_scope.md", self.SCOPE)
+        r.write("documents/documentation_system/010_scope.md", self.SCOPE)
         r.write("skills/doc-place/SKILL.md", self.PLACE)
         r.write("skills/doc-work/SKILL.md", self.WORK)
         r.commit()
@@ -323,7 +323,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
         """축을 고치고 skill 을 안 고치면 «남아 있는» 지적이어야 한다."""
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/documentation_system/01_scope.md",
+            r.write("documents/documentation_system/010_scope.md",
                     self.SCOPE + "\n판별 기준을 산출물로 바꾼다. 도구형도 같다.\n")
             self.assertIn("doc-system-axis-to-skill", r.pending(),
                           "v7.22 형태의 변경을 규칙이 짚지 못했다")
@@ -332,7 +332,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
         """skill 을 함께 고치면 접힌다 — 과잉 지적을 막는다."""
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/documentation_system/01_scope.md",
+            r.write("documents/documentation_system/010_scope.md",
                     self.SCOPE + "\n판별 기준을 산출물로 바꾼다. 도구형도 같다.\n")
             r.write("skills/doc-place/SKILL.md", self.PLACE + "\n산출물로 가른다\n")
             r.write("skills/doc-work/SKILL.md", self.WORK + "\n산출물로 가른다\n")
@@ -346,7 +346,7 @@ class DocSystemAxisToSkill(unittest.TestCase):
         """
         with _Repo() as r:
             self._seed(r)
-            r.write("documents/documentation_system/01_scope.md",
+            r.write("documents/documentation_system/010_scope.md",
                     self.SCOPE + "\n색 원은 상태 전용이다.\n")
             self.assertNotIn("doc-system-axis-to-skill", r.fired(),
                              "축과 무관한 변경에서 규칙이 깨어났다")

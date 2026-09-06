@@ -1204,7 +1204,7 @@ def check_placement(doc: Doc) -> list[Finding]:
     #    rule_file — 「폴더가 된 문서」의 규칙 파일이라 그 폴더가 어디든 따라간다(체계 §3.15).
     #    template  — 그 짝 문서다. 규칙 파일과 «같은 자리» 에 사므로 같이 따라간다.
     #    폴더 표에 값마다 더하면 새 폴더가 생길 때마다 또 더해야 한다 — 예외로 둔다.
-    #    🔴 실물이 그것을 요구한다 — `documents/SDD/sub/SDD_rule_monitoring/` 처럼 «등록된 폴더 안» 에
+    #    🔴 실물이 그것을 요구한다 — `documents/SDD/sub/020_SDD_rule_monitoring/` 처럼 «등록된 폴더 안» 에
     #       폴더가 된 문서가 선다. 폴더 표로 갔다면 SDD 에 `rule_file`·`template` 을 더해야 했다.
     #    🔴 두 꼴을 함께 받는다 — 체계 조각은 `980_`(v8.182 관행)이고
     #       SDD 조각은 아직 `98_` 다(개명은 예정 `Q-212`).
@@ -1726,7 +1726,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
 #      그 항목이 경위를 못 가리키면 절차가 빠진 것이 거의 확실하다.
 #   🔴 예외 목록이 곧 규칙이 된다. 새 형태가 생기면 오탐이 나므로 한곳에 둔다.
 #   🔴 변경이력은 «두 꼴» 이다 — 폴더형(TRACE_DIRS 의 /Changelog/)과 한 파일형(CHANGELOG.md).
-#      폴더형만 보던 탓에 SDD/sub/SDD_rule_monitoring/CHANGELOG.md 를 가리킨 항목이
+#      폴더형만 보던 탓에 SDD/sub/020_SDD_rule_monitoring/CHANGELOG.md 를 가리킨 항목이
 #      «산출물만 링크됐다» 로 잘못 걸렸다 (2026-08-28 · 317차).
 TRACE_FILES = ("walkthrough.md", "CHANGELOG.md") + TASKDOC_NAMES + PLAN_NAMES
 # 🔴 Phase 파일 이름에는 «slug 변종» 이 있다 — `phase_14_changed_first.md`

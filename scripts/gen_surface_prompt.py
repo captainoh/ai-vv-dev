@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """표면 검토 프롬프트 생성기 — `SKILL.md` 에서 뽑아 만든다.
 
-설계: `SDD` §1(범주 `D`) · §3.11 — `documents/SDD/rule_monitoring/`
+설계: `SDD` §1(범주 `D`) · §3.11 — `documents/SDD/sub/020_SDD_rule_monitoring/`
 
 왜 생성기인가
   규칙의 정본은 `SKILL.md` 다([ADR-0021] §3). 프롬프트에 규칙을 손으로 옮겨 적으면

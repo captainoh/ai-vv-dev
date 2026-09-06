@@ -297,7 +297,7 @@ rules:
       #    와일드카드로는 **한 번도 울지 않았을 것**이다. 그래서 «정확한 경로» 다.
       # 🔴 2026-09-04 에 «옛 경로» 를 고쳤다 — 그 설계는 `sub/SDD_tag_tool.md` 로 옮겨졌고
       #    없는 경로라 이 규칙이 «언제나» 울고 있었다(고칠 수 없는 지적 = 경보 피로).
-      - path: documents/SDD/sub/SDD_tag_tool.md
+      - path: documents/SDD/sub/050_SDD_tag_tool.md
         what: |
           그 기능이 **절로** 서 있는가 — 하위절로만 적으면 항목 ID 가 없고
           §0 이행 표에서 빠진다. 그 표는 **전수를 표방한다**.

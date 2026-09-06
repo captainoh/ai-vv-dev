@@ -1413,6 +1413,7 @@ tag: t185390181258
 | walkthrough | `136670355312` |  |  | [walkthrough.md](../Works/v865_consistency_sweep/walkthrough.md) | (파일) | 4 |
 | walkthrough | `150137953638` |  |  | [walkthrough.md](../Works/memory_rename/walkthrough.md) | (파일) | 2 |
 | walkthrough | `153801566663` |  |  | [walkthrough.md](../Works/section_count_check/walkthrough.md) | (파일) | 7 |
+| walkthrough | `155645890667` |  |  | [walkthrough.md](../Works/entrypoint_declaration/walkthrough.md) | (파일) | 2 |
 | walkthrough | `161496848594` |  |  | [walkthrough.md](../Works/verification_cell_mapping/walkthrough.md) | (파일) | 4 |
 | walkthrough | `161806919866` |  |  | [walkthrough.md](../Works/surface_label_truth/walkthrough.md) | (파일) | 6 |
 | walkthrough | `163712675239` |  |  | [walkthrough.md](../Works/skill_layer_fill/walkthrough.md) | (파일) | 4 |
@@ -1868,6 +1869,7 @@ tag: t185390181258
 | work_plan | `792756285873` |  |  | [work_plan.md](../Works/module_field_spec/work_plan.md) | (파일) | 3 |
 | work_plan | `795704121347` |  |  | [work_plan.md](../Works/absence_declaration_spec/work_plan.md) | (파일) | 1 |
 | work_plan | `797268351384` |  |  | [work_plan.md](../Works/surface_repeat_verdict/work_plan.md) | (파일) | 0 |
+| work_plan | `802616511092` |  |  | [work_plan.md](../Works/entrypoint_declaration/work_plan.md) | (파일) | 2 |
 | work_plan | `808648086028` |  |  | [work_plan.md](../Works/unverifiable_task_record/work_plan.md) | (파일) | 2 |
 | work_plan | `808767779330` |  |  | [work_plan.md](../Works/ocd_answer_readability/work_plan.md) | (파일) | 1 |
 | work_plan | `809232459814` |  |  | [work_plan.md](../Works/tag_design_code_sync/work_plan.md) | (파일) | 3 |
@@ -2007,6 +2009,7 @@ tag: t185390181258
 | work_task | `317538346207` |  |  | [work_task.md](../Works/narrow_start_spec/work_task.md) | (파일) | 2 |
 | work_task | `318820485411` |  |  | [work_task.md](../Works/tag_id_index/work_task.md) | (파일) | 2 |
 | work_task | `328914863827` |  |  | [work_task.md](../Works/running_section_scope/work_task.md) | (파일) | 0 |
+| work_task | `330044044420` |  |  | [work_task.md](../Works/entrypoint_declaration/work_task.md) | (파일) | 2 |
 | work_task | `330417848873` |  |  | [work_task.md](../Works/oc0016_requirements/work_task.md) | (파일) | 2 |
 | work_task | `335190491511` |  |  | [work_task.md](../Works/walkthrough_type_integrity/work_task.md) | (파일) | 0 |
 | work_task | `344021250954` |  |  | [work_task.md](../Works/doc_code_consistency_sweep/work_task.md) | (파일) | 1 |
@@ -2270,7 +2273,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [03b_non_chain.md](03b_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §0 | `591111603429` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0. 표기 규칙 | 9 |
 | 체계 §0.1 | `157026667174` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 944 |
+| 체계 §0.2 | `786734686802` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2 기호를 쓰면 그 문서 안에서 정의한다 | 946 |
 | 체계 §0.2.1 | `136815639996` | 체계 | 자동 | [00_notation.md](00_notation.md) | 0.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §1 | `215021908251` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1. 왜 생애주기 축인가 | 11 |
 | 체계 §1.1 | `675127520621` | 체계 | 자동 | [01_scope.md](01_scope.md) | 1.1 🟢 적용 범위 | 142 |
@@ -2318,7 +2321,7 @@ tag: t185390181258
 | 체계 §3.8.3 | `478213905566` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 80 |
 | 체계 §3.8.4 | `790833472978` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §3.8.7 | `336404081098` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 152 |
+| 체계 §3.8.8 | `135776853986` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 153 |
 | 체계 §3.9 | `467818249513` | 체계 | 자동 | [03b_non_chain.md](03b_non_chain.md) | 3.9 Reference / Guide | 7 |
 | 체계 §4 | `492945728626` | 체계 | 자동 | [04_format.md](04_format.md) | 4. 공통 형식 | 31 |
 | 체계 §4.0 | `724535839762` | 체계 | 자동 | [04_format.md](04_format.md) | 4.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 8 |
@@ -2358,7 +2361,7 @@ tag: t185390181258
 | 체계 §7.2 | `738893163210` | 체계 | 자동 | [06_traceability.md](06_traceability.md) | 7.2 기존 가이드 문서를 어떻게 정리하나 | 16 |
 | 체계 링크규칙 | `686728186292` | 체계 | 수동 | [04b_reference.md](04b_reference.md) | 링크는 Tag 의 «경로» 로만 건다 (이 문서 v8.111) | 25 |
 | 치환순서 | `498024843046` |  |  | [SDD_deploy.md](../SDD/sub/SDD_deploy.md) | 13.5 치환 순서 제약 — 형식마다 다르다 | 1 |
-| 파일이름 | `374691477882` |  |  | [04_format.md](04_format.md) | 4.7.5 파일 (v8.170) | 0 |
+| 파일이름 | `374691477882` |  |  | [04_format.md](04_format.md) | 4.7.5 파일 (v8.170) | 1 |
 | 판정두층 | `693817795199` |  |  | [OCD.md](../OCD/OCD.md) | 판정에는 두 층이 있다 (2026-08-20) | 1 |
 | 판정후삭제 | `612974380513` |  |  | [03b_non_chain.md](03b_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 0 |
 | 표지사전 | `957812193192` |  |  | [05_thresholds.md](../SDD/sub/SDD_rule_monitoring/05_thresholds.md) | 5.6 표지 사전은 «저장소가» 넓힌다 — 이행 (DD-RM… | 4 |

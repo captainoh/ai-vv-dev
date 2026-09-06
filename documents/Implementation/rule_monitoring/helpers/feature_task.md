@@ -2,6 +2,7 @@
 type: feature_task
 updated: 2026-08-30
 status: draft
+entrypoint: directory
 tag: t250673670320
 ---
 

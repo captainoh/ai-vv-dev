@@ -2,6 +2,7 @@
 type: moc
 updated: 2026-08-15
 status: reviewed
+entrypoint: file
 tag: t230848911510
 ---
 

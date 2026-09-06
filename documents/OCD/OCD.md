@@ -2,6 +2,7 @@
 type: ocd
 updated: 2026-09-05
 status: draft
+entrypoint: file
 tag: t268616193816
 ---
 

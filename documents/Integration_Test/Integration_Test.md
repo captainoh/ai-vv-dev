@@ -2,6 +2,7 @@
 type: test
 updated: 2026-08-28
 status: draft
+entrypoint: file
 tag: t233517272191
 implements: [Implementation/deploy/asset_sync, Implementation/deploy/profile_bootstrap,
              Implementation/rule_monitoring/doc_checker,

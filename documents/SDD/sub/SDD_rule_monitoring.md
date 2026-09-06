@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-09-01
 status: reviewed
+entrypoint: directory
 tag: t141733652089
 implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-33, SR-34,
              SR-37, SR-38, SR-39, SR-40, SR-41, SR-42, SR-43, SR-44, SR-45,

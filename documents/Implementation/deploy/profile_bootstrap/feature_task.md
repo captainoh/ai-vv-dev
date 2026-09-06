@@ -2,6 +2,7 @@
 type: feature_task
 updated: 2026-08-30
 status: draft
+entrypoint: directory
 tag: t444593284832
 ---
 # 진척 — 작업방식 프로필 부트스트랩

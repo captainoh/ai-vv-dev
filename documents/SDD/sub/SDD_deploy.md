@@ -2,6 +2,7 @@
 type: sdd
 updated: 2026-08-28
 status: reviewed
+entrypoint: directory
 tag: t993724034032
 implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
              SR-10, SR-11, SR-12, SR-13, SR-14, SR-15, SR-16, SR-61]

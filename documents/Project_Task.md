@@ -2,6 +2,7 @@
 type: project_task
 updated: 2026-09-02
 status: reviewed
+entrypoint: directory
 tag: t589388193006
 ---
 
@@ -26,7 +27,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **진입점을 «이름» 이 아니라 «선언» 이 말하게 한다** — `entrypoint` 필드를 세우고 이름 제약을 걷는다 | Phase 2 완료 · **G2 검토 대기** | [진척](Works/entrypoint_declaration/work_task.md) |
+| **진입점을 «이름» 이 아니라 «선언» 이 말하게 한다** — `entrypoint` 필드를 세우고 이름 제약을 걷는다 | Phase 3 완료 · **G3 검토 대기** | [진척](Works/entrypoint_declaration/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §3.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

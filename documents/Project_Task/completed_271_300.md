@@ -2,6 +2,7 @@
 type: completed
 updated: 2026-08-25
 status: reviewed
+entrypoint: directory
 tag: t228198224279
 ---
 

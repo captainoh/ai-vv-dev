@@ -7,6 +7,7 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0021, OC-0022, OC-0023]
 updated: 2026-09-05
 status: draft
+entrypoint: file
 tag: t689615740742
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---

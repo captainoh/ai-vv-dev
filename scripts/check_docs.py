@@ -107,6 +107,10 @@ def _is_cli_spec(doc: "Doc") -> bool:
 #   2026-07-30 실측: lifecycle(중복 2건) · relates(미등재 6건) 이 그렇게 쌓여 있었다.
 VALID_FIELDS = {
     "type", "updated", "status", "source", "id",
+    # 🔴 «무엇의» 진입점인가 — `type` 과 축이 다르다 (체계 §4.2 · v8.181 · ADR-DS-0028).
+    #    값은 `file`(자기 폴더) · `directory`(옆 폴더). 없으면 진입점이 «아니다» —
+    #    `none` 을 두지 않는 것이 규격이다(적으면 부착이 76 → 2,674건).
+    "entrypoint",
     "implements", "verifies", "verdict",
     "supersedes", "relates", "session", "generated_by",
     # 🔴 «발췌 대상» — gen_module_task.py 가 읽는다 (체계 §4.2 · v8.167).

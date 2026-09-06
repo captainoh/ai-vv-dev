@@ -2,6 +2,7 @@
 type: feature_task
 updated: 2026-08-30
 status: draft
+entrypoint: directory
 tag: t119602390939
 ---
 # 진척 — 자산 배포·동기화

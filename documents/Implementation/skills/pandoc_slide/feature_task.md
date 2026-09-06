@@ -2,6 +2,7 @@
 type: feature_task
 updated: 2026-08-30
 status: draft
+entrypoint: directory
 tag: t639630780439
 ---
 # 진척 — Pandoc 슬라이드 최적화 스킬

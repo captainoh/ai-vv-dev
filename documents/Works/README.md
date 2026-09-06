@@ -2,6 +2,7 @@
 type: works_index
 updated: 2026-08-26
 status: reviewed
+entrypoint: file
 tag: t489237488650
 ---
 

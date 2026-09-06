@@ -2,6 +2,7 @@
 type: changelog_index
 updated: 2026-08-16
 status: reviewed
+entrypoint: directory
 tag: t562333878984
 ---
 

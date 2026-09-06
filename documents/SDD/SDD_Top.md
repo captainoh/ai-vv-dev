@@ -2,6 +2,7 @@
 type: sdd_top
 updated: 2026-08-28
 status: draft
+entrypoint: file
 tag: t480729162539
 source:
   - documents/SDD/sub/SDD_deploy.md

@@ -376,7 +376,7 @@ ANY_HEADING = re.compile(r"^ {0,3}(#{1,6})\s")
 SEVERITY_ERROR = "E"
 
 # 🔴 접두가 «E» 가 아닌데도 «오류» 인 코드 (체계 v8.176)
-#    D26 의 필수 넷은 «있고 없음» 이라 판정이 아니다 — SR-28 의 경계를 넘지 않는다.
+#    D26 의 필수 여섯은 «있고 없음» 이라 판정이 아니다 — SR-28 의 경계를 넘지 않는다.
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
 # 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
@@ -3086,6 +3086,10 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
 # 🔴 «흐름» 도 라벨이다 (2026-09-05 · 체계 `v8.178`) — 종전에는 번호 목록으로만
 #    짐작해, 여섯 중 하나만 «이름이 없는» 항목이었다.
 SCEN_MUST = ("**행위자**", "**Trigger**", "**전제**", "**흐름**", "**어긋날 때**")
+# 🔴 배경만 «꼴» 이 다르다 (v8.190) — 본문이 아니라 «읽기 전에 두는 틀» 이라
+#    인용 블록으로 쓴다. 인용 표시가 없어도 받는다 — 있는데 «꼴» 로 거절하면
+#    빠진 것과 구별이 안 된다. 꼴 판정은 표면 검사 `O1` 의 몫이다.
+SCEN_CTX = re.compile(r"^>?\s*\*\*어떤\s*상황인가")
 SCEN_SKIP = ("**case**", "**예시항목**")
 #   항목이 시작되는 자리 — 위 일곱 라벨과 번호 매긴 흐름
 SCEN_LABEL = re.compile(
@@ -3109,7 +3113,8 @@ def _scen_skip_mask(body: list[str]) -> list[bool]:
 def check_scenario_form(doc: Doc) -> list[Finding]:
     """D26 시나리오 절에 «규격 밖 항목» 이 있거나 «필수 항목» 이 없다.
 
-    🔴 «오류» 등급이다(체계 v8.176) — 필수 넷은 있고 없음이라 판정이 아니다.
+    🔴 «오류» 등급이다(체계 v8.176) — 필수 여섯은 있고 없음이라 판정이 아니다.
+    🔴 「어떤 상황인가」는 v8.190 에 올랐다 — 나머지와 «꼴» 이 다르다(인용 블록).
     """
     if (doc.frontmatter.get("type") or "").strip() != "ocd" or doc.frozen_lines:
         return []
@@ -3135,10 +3140,13 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
                                "상황을 가르면 `**case**:`, 설명이면 `**예시항목**:` 을 앞에 "
                                "붙인다 (체계 §4.2.1)"))
         miss = [k for k in SCEN_MUST if not any(l.startswith(k) for l in body)]
+        if not any(SCEN_CTX.match(l) for l in body):
+            miss.insert(0, "**어떤 상황인가**")   # 차례대로 — 배경이 맨 앞이다
         if miss:
             out.append(Finding("D26", doc.rel, a + 1,
                                f"{name} 절에 {' · '.join(miss)} 가 없다",
-                               "필수 다섯이다 — 「어긋날 때」가 요구를 낳고 「Trigger」는 "
+                               "필수 여섯이다 — 「어떤 상황인가」가 «왜 이 일이 생기나» 를 "
+                               "답하고, 「어긋날 때」가 요구를 낳으며 「Trigger」는 "
                                "흐름 1번의 «앞» 이다 (체계 §4.2.1)"))
     return out
 

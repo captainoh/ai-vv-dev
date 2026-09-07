@@ -56,12 +56,12 @@ class SeedOutput(unittest.TestCase):
     def test_도구형_산출물에_오류가_없다(self):
         bad = self._errors(self._seed("tool"))
         self.assertEqual(bad, [], f"갓 심은 도구형에 오류 {len(bad)}건: "
-                                  f"{[(f.code, f.detail) for f in bad[:4]]}")
+                                  f"{[(f.code, f.message) for f in bad[:4]]}")
 
     def test_제품형_산출물에_오류가_없다(self):
         bad = self._errors(self._seed("product"))
         self.assertEqual(bad, [], f"갓 심은 제품형에 오류 {len(bad)}건: "
-                                  f"{[(f.code, f.detail) for f in bad[:4]]}")
+                                  f"{[(f.code, f.message) for f in bad[:4]]}")
 
     def test_저장소_이름이_산출물을_따라간다(self):
         """🔴 박힌 이름 사고의 짝 — 이름이 seed 대상에서 온다."""

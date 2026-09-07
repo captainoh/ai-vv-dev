@@ -37,6 +37,8 @@ entrypoint: file
 
 ### OC-0001 · 첫 흐름
 
+> **어떤 상황인가.** 무엇이 없어서 이 일이 생긴다.
+
 **행위자**: 사람 · 도구
 **Trigger**: 사람에게 무엇이 필요해진다
 
@@ -350,3 +352,50 @@ def test_report_가_죽지_않는다(tmp_path: Path) -> None:
     finally:
         sys.stdout = old
     assert "D26" in buf.getvalue() and "D27" in buf.getvalue()
+
+
+# ── D26 「어떤 상황인가」 승격 (v8.190) ──────────────────────────────
+CTX_LINE = "> **어떤 상황인가.** 무엇이 없어서 이 일이 생긴다."
+
+
+def _drop_ctx(text: str) -> str:
+    """배경 줄과 그 뒤 빈 줄을 걷는다 — 문자열에 «탈출 문자» 를 쓰지 않는다."""
+    keep, skip = [], False
+    for line in text.split(chr(10)):
+        if line == CTX_LINE:
+            skip = True
+            continue
+        if skip and line == "":
+            skip = False
+            continue
+        skip = False
+        keep.append(line)
+    return chr(10).join(keep)
+
+
+def test_배경이_없으면_잡는다(tmp_path: Path) -> None:
+    """🔴 v8.190 이전에는 조용했다 — 필수 다섯에 없었기 때문이다."""
+    _build(tmp_path, ocd=_drop_ctx(OCD))
+    got = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert len(got) == 1
+    assert "어떤 상황인가" in got[0].message
+
+
+def test_배경은_차례가_맨_앞이다(tmp_path: Path) -> None:
+    """지적 문장이 문서의 차례를 따라야 어디를 채울지 바로 보인다."""
+    bad = _drop_ctx(OCD).replace("**행위자**: 사람 · 도구", "")
+    _build(tmp_path, ocd=bad)
+    got = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert got[0].message.index("어떤 상황인가") < got[0].message.index("행위자")
+
+
+def test_인용_표시가_없어도_받는다(tmp_path: Path) -> None:
+    """🔴 있는데 «꼴» 로 거절하면 빠진 것과 구별이 안 된다 — 꼴은 표면 검사가 본다."""
+    plain = OCD.replace(CTX_LINE, CTX_LINE[2:])
+    _build(tmp_path, ocd=plain)
+    assert C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md")) == []
+
+
+def test_배경_누락은_오류_등급이다() -> None:
+    """경고면 기준선이 흡수해 «늘지 않았다» 로 조용해진다 (체계 §4.2.1)."""
+    assert "D26" in C.ERROR_CODES

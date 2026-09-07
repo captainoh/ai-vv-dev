@@ -189,6 +189,9 @@ SKIP_IF_MISSING = {
     # 씨앗이 «없으면» 그 저장소는 이 색인을 안 쓴다(체계 §4.8.9).
     "11) Works 색인": "documents/Works/README.md",
     "12) 사슬 집계": "documents/Traceability.md",
+    # 🔴 이행표는 «규격 저장소» 에만 있다 (2026-09-07) — 따르는 쪽은 «읽기만» 한다.
+    #    없는 자리에서 울리면 그 저장소는 만들 수 없는 것을 요구받는다.
+    "15) 이행표 대조": "documents/documentation_system/migration_table.md",
 }
 
 # 흡수된 하위 저장소가 «없으면» 뜻이 없는 단계. 문서 루트가 하나뿐이라

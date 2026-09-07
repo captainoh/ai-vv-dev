@@ -117,12 +117,13 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 **임계값만이면 만들지 않는다** — 기본값이 곧 현재 동작이다. 지금 값이 무엇인지는
 `check_docs.py --root <project> --print-config`([SR-72]<!--r126777639369-->).
 
-**그러나 열쇠 셋은 «임계값이 아니라 사실» 이라 다르다.**
+**그러나 열쇠 넷은 «임계값이 아니라 사실·상태» 라 다르다.**
 
 | 열쇠 | 무엇 | 안 두면 |
 |---|---|---|
 | `src_dirs` | 그 project 의 **소스 폴더** | `검사 R4` 가 「없는 심볼」을 무더기로 낸다 |
 | `ref_marks` | 그 저장소의 **식별자 어휘** | 그 계열이 자기 식별자를 무는 **덫**이 된다 |
+| `section_marks` | 절 참조에 **더할 문서 이름** | 그 이름이 표지로 안 쳐져 `검사 R1` 이 문다 |
 | `doc_system_version` | 따라온 **규격버전** | 이행 구간을 뽑을 수 없다 — §4 의 4번 |
 
 - `src_dirs`(2026-09-01 · `DD-RM-25`): 기본값은 `scripts`·`hooks`·`install` 이다.
@@ -141,10 +142,13 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형> -
 python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형>
 python <ai_agent_skills>/scripts/gen_works_index.py   --root <project>
 python <ai_agent_skills>/scripts/gen_traceability.py  --root <project>
+python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재 규격버전>
 python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet
 ```
 
 - **계획을 먼저 본다** — `--dry-run` 이 심을 것을 그대로 찍는다
+- **규격버전은 `--done` 으로 «사람이» 적는다**(2026-09-07) — `--next` 는 **첫 값을 못 만든다.**
+  열쇠가 없으면 현황만 찍고 끝난다. 안 적으면 새 project 가 태어나자마자 `검사 D35` 가 운다
 - **이미 있는 파일은 안 건드린다**(멱등) — 여러 번 돌려도 안전하다
 - **건너뜀 문구를 끝까지 읽는다** — *「해당 없음」* 과 *「seed 를 심으면 살아난다」* 는 다른 말이다
 

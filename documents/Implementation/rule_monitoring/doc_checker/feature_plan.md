@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-02
+updated: 2026-09-07
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
@@ -633,6 +633,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-07** — **설정 열쇠를 «유도» 하게 했다**([Phase 204](feature_task/phase_204.md)<!--r814505833525--> · 조율형).
+  🔴 **같은 실패가 세 번째였다** — `rows` 를 손으로 적어 `task_stale_days` 와
+  `doc_system_version` 이 빠진 채 [SR-72]<!--r126777639369--> 가 절반만 이행돼 있었다.
+  🔴 **시험도 같은 결함을 가졌다** — 오라클이 손으로 적은 목록이라
+  열쇠 둘이 빠진 채로 **시험 열다섯이 전부 통과**했다. 이제 둘이 한 목록을 본다.
 
 - **2026-09-06 (…)** — **seed 산출물을 검사기에 넣었다**([Phase 203](feature_task/phase_203.md)<!--r391062695921--> · 예정 `Q-216`).
   🔴 **갓 심은 저장소가 «오류 상태» 로 태어나고 있었다** — 도구형 `E3` 7 · 제품형 18.

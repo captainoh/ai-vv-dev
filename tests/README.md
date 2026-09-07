@@ -77,7 +77,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_hook_handoff_units.py` | handoff 단위 함수 — `is_new`·`age_days` | `SR-37`·`SR-38` |
 | `test_check_answer.py` | `scripts/check_answer.py` — 측정·**로그**·등급 2층 | `SR-39` |
 | `test_doc_staleness.py` | `scripts/check_doc_staleness.py` — 근거 해시 | `SR-34` |
-| `test_print_config.py` | `--print-config` — 출처 세 단 · 자리와 «없음» · **디스크에 안 쓴다** | `SR-72` |
+| `test_print_config.py` | `--print-config` — 출처 **네 값** · 자리와 «없음» · 열쇠를 **유도**하는가 · **디스크에 안 쓴다** | `SR-72` |
 | `mutate.py` | **시험 자신** | — |
 | `helpers.py` | 경로 주입 · 합성 자료 | — |
 

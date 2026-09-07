@@ -89,8 +89,12 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 
 1. 외부 참조를 갱신한다 — `README.md`·`CLAUDE.md`·wiki `source:`([체계 §11.2]<!--r978976547801--> 5단계)
 2. `documents_backup/` 을 **지운다** — 남기면 *"어느 쪽이 정본인가"* 가 된다. git 이력에 있다
-3. `check_all.py` 를 돌린다 — 읽는 법은 `doc-verify` 가 갖는다
-4. **작업 기록은 `doc-work` 가 맡는다** — 이 skill 은 옮기는 절차만 갖는다
+3. **설정을 «사람이» 둔다**(2026-09-07) — 옮기는 것만으로는 안 선다.
+   무엇을 두는지는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §4 가 갖고,
+   `doc-seed` §4 와 **같은 목록**이다 — 기존 문서를 가진 project 도 이 단계를 밟는다.
+   안 두면 `검사 D35` 가 **나중에** 알린다 — 그때는 이미 옮기기가 끝나 있다
+4. `check_all.py` 를 돌린다 — 읽는 법은 `doc-verify` 가 갖는다
+5. **작업 기록은 `doc-work` 가 맡는다** — 이 skill 은 옮기는 절차만 갖는다
 
 ## 6. `subtree-absorb` 와 가르는 선
 

@@ -4034,6 +4034,9 @@ EDITION_KEY = "doc_system_version"
 ORIGIN_CLI = "명령 인자"
 ORIGIN_FILE = CONFIG_NAME
 ORIGIN_DEFAULT = "코드 기본값"
+#   🔴 «상태» 열쇠에는 기본값이 «아예 없다» — 안 두면 «모름» 이지 최신이 아니다.
+#      「코드 기본값」이라 적으면 안 둔 저장소가 «맞춰진 것» 처럼 보인다.
+ORIGIN_ABSENT = "없다 — 모름"
 
 
 @dataclass
@@ -4106,6 +4109,31 @@ def _seclist(root: Path) -> list:
     return list(v) if isinstance(v, list) else []
 
 
+# ── «이 파일이 받는 열쇠» — 한 곳에서만 센다 (SR-72 · SDD §5.3 · Phase 204) ────
+#   🔴 손으로 적으면 열쇠를 더할 때마다 출력이 «뒤처진다» — 실제로 세 번 그랬다
+#      (09-02 저장소 사실 셋 · `task_stale_days` · 09-07 `doc_system_version`).
+#      임계값 절반은 `Thresholds` 가 이미 알므로 «나머지만» 여기 둔다.
+#   🔴 시험도 이 함수를 부른다 — 오라클을 따로 적으면 «같은 자리에서 함께» 낡는다.
+CONFIG_EXTRA_KEYS = ("anchor_home", "anchor_extra",
+                     "src_dirs", "ref_marks", "section_marks", EDITION_KEY)
+
+
+def config_keys() -> tuple:
+    """`.doccheck.json` 이 받는 열쇠 «전수» — 출력과 시험이 «함께» 쓴다 (SR-72)."""
+    return Thresholds.value_fields() + CONFIG_EXTRA_KEYS
+
+
+def edition_origin(root: Path) -> dict[str, str]:
+    """`doc_system_version` 이 «어디서 왔나» — 인자로 안 받으므로 두 단뿐이다."""
+    return {EDITION_KEY: (ORIGIN_FILE if EDITION_KEY in _config_data(root)
+                          else ORIGIN_ABSENT)}
+
+
+def _fmt_value(v: object) -> str:
+    """임계값을 화면 문자열로 — `:g` 가 `8.0` 을 `8` 로 줄인다."""
+    return f"{v:g}" if isinstance(v, (int, float)) else str(v)
+
+
 def print_config(root: Path, cli: dict) -> int:
     """`--print-config` — 실효 설정을 «자리·출처» 와 함께 찍는다 (SR-72 · SDD §5.3).
 
@@ -4121,6 +4149,7 @@ def print_config(root: Path, cli: dict) -> int:
     origin.update(anchor_origins(root))
     origin.update(ref_mark_origins(root))
     origin.update(src_dir_origins(root))
+    origin.update(edition_origin(root))
     cfg = root / CONFIG_NAME
     found = cfg.is_file()
 
@@ -4131,20 +4160,22 @@ def print_config(root: Path, cli: dict) -> int:
     print("        상태  " + ("있음" if found
                               else "없음 — 전부 코드 기본값으로 돈다 (오류가 아니다)"))
     print()
-    rows = [
-        ("bold_per10", f"{th.bold_per10:g}"),
-        ("overflow_pct", f"{th.overflow_pct:g}"),
-        ("table_cols", str(th.table_cols)),
-        ("min_lines", str(th.min_lines)),
-        ("task_item_chars", str(th.task_item_chars)),
-        ("anchor_home", home),
-        ("anchor_extra", " · ".join(extra) if extra else "(없다)"),
+    data = _config_data(root)
+    # 🔴 여기 두는 것은 «값 내는 법» 뿐이다 — «무엇을 내나» 는 `config_keys()` 가 정한다.
+    #    임계값은 `Thresholds` 에서 그대로 꺼내므로 이 표에 적지 않는다.
+    shown = {
+        "anchor_home": home,
+        "anchor_extra": " · ".join(extra) if extra else "(없다)",
         # 🔴 «저장소 사실» 축 — 임계값과 성격이 다르다 (2026-09-02 · SR-75·SR-77).
         #    안 두면 기본값이 «틀린다». 그래서 조정 가능한 것으로 함께 보여야 한다.
-        ("src_dirs", " · ".join(src_dirs(root))),
-        ("ref_marks", _marks_brief(_config_data(root).get("ref_marks"))),
-        ("section_marks", " · ".join(str(x) for x in _seclist(root)) or "(없다)"),
-    ]
+        "src_dirs": " · ".join(src_dirs(root)),
+        "ref_marks": _marks_brief(data.get("ref_marks")),
+        "section_marks": " · ".join(str(x) for x in _seclist(root)) or "(없다)",
+        # 🔴 «저장소 상태» 축 — 기본값이 아예 없다 (2026-09-07 · SR-91 · Phase 204).
+        EDITION_KEY: str(data.get(EDITION_KEY, "")).strip() or "(없다)",
+    }
+    rows = [(k, shown[k] if k in shown else _fmt_value(getattr(th, k)))
+            for k in config_keys()]
     # 🔴 «값» 칸을 실물에 맞춘다 (2026-09-02) — 저장소 사실 축은 목록이라 16칸을 넘고,
     #    고정폭이면 출처 열이 행마다 다른 자리로 밀려 «갈리는지» 를 눈으로 못 읽는다.
     wide = max([16] + [display_width(v) + 2 for _k, v in rows])

@@ -25,11 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
 
-KEYS = ("bold_per10", "overflow_pct", "table_cols", "min_lines",
-        "task_item_chars", "anchor_home", "anchor_extra",
-        # 🔴 «저장소 사실» 축 (2026-09-02 · SR-75·SR-77) — 임계값과 성격이 다르다.
-        #    안 두면 기본값이 «틀리므로» 조정 가능한 것으로 함께 보여야 한다.
-        "src_dirs", "ref_marks", "section_marks")
+# 🔴 손으로 «적지 않는다» (2026-09-07 · Phase 204) — 오라클을 따로 적으면
+#    코드와 «같은 자리에서 함께» 낡는다. 실제로 열쇠 둘(`task_stale_days` ·
+#    `doc_system_version`)이 빠진 채 이 파일의 시험 열다섯이 «전부 통과» 했다.
+#    이제 출력과 시험이 «한 목록» 을 본다.
+KEYS = C.config_keys()
 
 NO_CLI = {"bold_per10": None, "overflow_pct": None, "table_cols": None, "min_lines": None}
 
@@ -85,8 +85,13 @@ def test_파일이_있으면_있음이라고_적는다(tmp_path: Path) -> None:
 # ── 출처 세 단 ───────────────────────────────────────────────────
 
 def test_기본값만이면_전부_코드_기본값이다(tmp_path: Path) -> None:
+    # 🔴 «상태» 축 하나만 갈린다 (2026-09-07 · Phase 204) — 기본값이 아예 없어
+    #    「모름」이다. 「코드 기본값」이라 적으면 안 둔 저장소가 맞춰진 것처럼 보인다.
     out = _run(tmp_path)
-    assert all(_origin(out, k) == C.ORIGIN_DEFAULT for k in KEYS)
+    bad = [k for k in KEYS
+           if k != C.EDITION_KEY and _origin(out, k) != C.ORIGIN_DEFAULT]
+    assert not bad, f"기본값이 아닌 열쇠: {bad}"
+    assert _origin(out, C.EDITION_KEY) == C.ORIGIN_ABSENT
 
 
 def test_파일이_준_키만_출처가_갈린다(tmp_path: Path) -> None:
@@ -196,3 +201,20 @@ def test_긴_값이_출처_열을_밀지_않는다(tmp_path: Path) -> None:
                 return C.display_width(ln[:ln.rindex(_row(out, key)[1])])
         raise AssertionError(key)
     assert _at("table_cols") == _at("section_marks"), "출처 열이 행마다 다른 자리에 있다"
+
+
+# ── 🔴 «상태» 축 — 기본값이 아예 없다 (2026-09-07 · Phase 204) ──────────
+
+def test_상태_열쇠는_기본값이_없다(tmp_path: Path) -> None:
+    """안 두면 «모름» 이다 — 「코드 기본값」이라 적으면 맞춰진 것처럼 보인다."""
+    assert _origin(_run(tmp_path), C.EDITION_KEY) == C.ORIGIN_ABSENT
+    _cfg(tmp_path, {C.EDITION_KEY: "v8.190"})
+    assert _row(_run(tmp_path), C.EDITION_KEY) == ("v8.190", C.ORIGIN_FILE)
+
+
+def test_열쇠_목록을_손으로_적지_않는다() -> None:
+    """출력과 시험이 «한 목록» 을 본다 — 따로 적으면 함께 낡는다."""
+    keys = C.config_keys()
+    assert set(C.Thresholds.value_fields()) <= set(keys)
+    assert "task_stale_days" in keys, "임계값 축이 «전수» 가 아니다"
+    assert C.EDITION_KEY in keys, "«상태» 축이 빠졌다"

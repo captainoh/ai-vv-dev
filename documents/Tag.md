@@ -85,7 +85,7 @@ tag: t299259570106
 | 040_SDD_documentation_system | `808011663892` |  |  | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | (파일) | 14 |
 | 040_documents | `660008067751` |  |  | [040_documents.md](documentation_system/040_documents.md) | (파일) | 3 |
 | 040_relation | `902514521578` |  |  | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md) | (파일) | 2 |
-| 041_chain | `374333725022` |  |  | [041_chain.md](documentation_system/041_chain.md) | (파일) | 6 |
+| 041_chain | `374333725022` |  |  | [041_chain.md](documentation_system/041_chain.md) | (파일) | 7 |
 | 042_non_chain | `150836452926` |  |  | [042_non_chain.md](documentation_system/042_non_chain.md) | (파일) | 6 |
 | 050_SDD_tag_tool | `400381723350` |  |  | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | (파일) | 36 |
 | 050_format | `667921356548` |  |  | [050_format.md](documentation_system/050_format.md) | (파일) | 7 |
@@ -264,9 +264,9 @@ tag: t299259570106
 | OC-0021 | `815817857745` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0021 · 자기 루트 안에서 절이 이사한다 | 2 |
 | OC-0022 | `114099798263` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0022 · 형제 루트의 절이 이사한다 | 5 |
 | OC-0023 | `882732763019` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0023 · 규격 저장소의 절이 이사한다 | 2 |
-| OC-0024 | `558018616921` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 3 |
-| OC-0025 | `171016481964` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 4 |
-| OC-0026 | `432672906778` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 4 |
+| OC-0024 | `558018616921` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 5 |
+| OC-0025 | `171016481964` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 5 |
+| OC-0026 | `432672906778` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 6 |
 | Project_Task | `589388193006` |  |  | [Project_Task.md](Project_Task.md) | (파일) | 35 |
 | Q-1 | `852319586767` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-114 | `456630641282` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -322,7 +322,7 @@ tag: t299259570106
 | SR-32 | `561898453301` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 119 |
 | SR-33 | `875951831942` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 80 |
 | SR-34 | `548586679669` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 105 |
-| SR-36 | `819939602229` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 78 |
+| SR-36 | `819939602229` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 79 |
 | SR-37 | `955597073367` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 48 |
 | SR-38 | `901241810152` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 37 |
 | SR-39 | `152053730242` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 58 |
@@ -335,7 +335,7 @@ tag: t299259570106
 | SR-46 | `278053714655` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 6 |
 | SR-47 | `978710856005` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 11 |
 | SR-48 | `235692438259` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 11 |
-| SR-50 | `685513327852` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 33 |
+| SR-50 | `685513327852` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 35 |
 | SR-51 | `596892647678` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 3. `boundary` — 하지 않는 것 | 9 |
 | SR-52 | `565875248294` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 42 |
 | SR-53 | `500305489772` |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 68 |
@@ -355,7 +355,7 @@ tag: t299259570106
 | SR-67 | `367911559419` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
 | SR-68 | `932290108020` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 10 |
 | SR-69 | `422909862839` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 6 |
-| SR-70 | `192882004525` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
+| SR-70 | `192882004525` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 8 |
 | SR-71 | `203299897369` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 3. `boundary` — 하지 않는 것 | 8 |
 | SR-72 | `126777639369` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 25 |
 | SR-73 | `198006157012` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 2. 품질 요구 — 어떻게 해야 하나 | 19 |
@@ -369,13 +369,18 @@ tag: t299259570106
 | SR-81 | `423187611162` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 5 |
 | SR-82 | `396489440025` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 3 |
 | SR-83 | `895737402851` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 5 |
-| SR-84 | `447547107633` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
-| SR-85 | `769602524761` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 9 |
+| SR-84 | `447547107633` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 8 |
+| SR-85 | `769602524761` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
 | SR-86 | `400571398637` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 6 |
 | SR-87 | `866522242026` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
 | SR-88 | `621344577922` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 5 |
 | SR-89 | `482523507459` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 6 |
 | SR-90 | `285873312318` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 4 |
+| SR-91 | `920698034488` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 10 |
+| SR-92 | `928440498860` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 2 |
+| SR-93 | `929525379669` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 4 |
+| SR-94 | `243804936609` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 4 |
+| SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 6 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 2 |
 | SyRS §3 경계 | `704091834133` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 3. `boundary` — 하지 않는 것 | 3 |
 | SyRS §4 미작성 | `467753448781` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 4. 미작성 — 다음에 채울 것 | 2 |
@@ -1739,7 +1744,7 @@ tag: t299259570106
 | work_plan | `171521470971` |  |  | [work_plan.md](Works/sdd_rule_monitoring_split/work_plan.md) | (파일) | 5 |
 | work_plan | `174458832968` |  |  | [work_plan.md](Works/third_party_readability/work_plan.md) | (파일) | 7 |
 | work_plan | `175097183947` |  |  | [work_plan.md](Works/section3_followup/work_plan.md) | (파일) | 2 |
-| work_plan | `177629613740` |  |  | [work_plan.md](Works/doc_system_edition_upgrade/work_plan.md) | (파일) | 3 |
+| work_plan | `177629613740` |  |  | [work_plan.md](Works/doc_system_edition_upgrade/work_plan.md) | (파일) | 4 |
 | work_plan | `179796810129` |  |  | [work_plan.md](Works/subtree_anchor_conflict/work_plan.md) | (파일) | 2 |
 | work_plan | `180447203959` |  |  | [work_plan.md](Works/unit_module_split/work_plan.md) | (파일) | 4 |
 | work_plan | `181994288817` |  |  | [work_plan.md](Works/chain_declaration_mismatch/work_plan.md) | (파일) | 3 |

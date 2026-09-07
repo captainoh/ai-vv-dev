@@ -27,6 +27,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **문서 체계의 판 이행을 기계가 받게 한다** — 다른 저장소가 체계를 못 따라와 규정 차이가 쌓인다 | Phase 1 진행 중 | [진척](Works/doc_system_edition_upgrade/work_task.md)<!--r717319248644--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

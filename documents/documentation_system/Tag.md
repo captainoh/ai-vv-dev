@@ -1593,7 +1593,7 @@ tag: t185390181258
 | walkthrough | `495649912224` |  |  | [walkthrough.md](../Works/doc_system_migration/walkthrough.md) | (파일) | 2 |
 | walkthrough | `496938274283` |  |  | [walkthrough.md](../Works/tracking_id_anchors/walkthrough.md) | (파일) | 5 |
 | walkthrough | `497064714410` |  |  | [walkthrough.md](../Works/chain_gap_check/walkthrough.md) | (파일) | 7 |
-| walkthrough | `498327510185` |  |  | [walkthrough.md](../Works/tg_chain_entry_rename/walkthrough.md) | (파일) | 1 |
+| walkthrough | `498327510185` |  |  | [walkthrough.md](../Works/tg_chain_entry_rename/walkthrough.md) | (파일) | 2 |
 | walkthrough | `506748511373` |  |  | [walkthrough.md](../Works/stop_repo_regressions/walkthrough.md) | (파일) | 8 |
 | walkthrough | `507547059772` |  |  | [walkthrough.md](../Works/edition_guard_crossrepo/walkthrough.md) | (파일) | 3 |
 | walkthrough | `508640090059` |  |  | [walkthrough.md](../Works/surface_section_grain/walkthrough.md) | (파일) | 6 |

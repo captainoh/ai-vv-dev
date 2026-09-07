@@ -138,7 +138,7 @@ tag: t185390181258
 | ADR-DS-0019_new_requirement_not_widened | `519473062814` |  | 수동 | [ADR-DS-0019_new_requirement_not_widened.md](Decisions/ADR-DS-0019_new_requirement_not_widened.md) | (파일) | 6 |
 | ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 19 |
 | ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | [ADR-DS-0021_file_anchor_in_frontmatter.md](Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 14 |
-| ADR-DS-0022_sdd_sub_by_unit | `113328883545` |  |  | [ADR-DS-0022_sdd_sub_by_unit.md](Decisions/ADR-DS-0022_sdd_sub_by_unit.md) | (파일) | 9 |
+| ADR-DS-0022_sdd_sub_by_unit | `113328883545` |  |  | [ADR-DS-0022_sdd_sub_by_unit.md](Decisions/ADR-DS-0022_sdd_sub_by_unit.md) | (파일) | 10 |
 | ADR-DS-0023_handoff_inside_repo | `442051911826` |  |  | [ADR-DS-0023_handoff_inside_repo.md](Decisions/ADR-DS-0023_handoff_inside_repo.md) | (파일) | 11 |
 | ADR-DS-0024_naming_by_map_lookup | `859320587471` |  |  | [ADR-DS-0024_naming_by_map_lookup.md](Decisions/ADR-DS-0024_naming_by_map_lookup.md) | (파일) | 4 |
 | ADR-DS-0025_multi_anchor_transient | `480121563960` |  |  | [ADR-DS-0025_multi_anchor_transient.md](Decisions/ADR-DS-0025_multi_anchor_transient.md) | (파일) | 3 |

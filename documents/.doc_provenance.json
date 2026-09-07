@@ -81,14 +81,14 @@
     "documents/SDD/020_SDD_rule_monitoring/034_hook_session.md": "2739330e839c7ea231ecf80b41d07f2773693e9757ed2b40fd2c9c1a42ef403f"
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "4e290ae832387c6188fb447d9dc0196e9492e747d77c624042562549d5be6b6b"
+    "documents/SDD/020_SDD_rule_monitoring.md": "df4c890e9a8c17c69937b4788f2c4b1608d76e34205433e4eb172189272ae486"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "95a53f10a8f07ac7cd56a88d142670b32e2b6e5015be05004e6f98395cbfbe83",
     "documents/change_contract.common.yaml": "994f817f87f23e0496bd6fbc720d40997e472a55a61dab2c77a579ea9b22fdb0"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "4e290ae832387c6188fb447d9dc0196e9492e747d77c624042562549d5be6b6b"
+    "documents/SDD/020_SDD_rule_monitoring.md": "df4c890e9a8c17c69937b4788f2c4b1608d76e34205433e4eb172189272ae486"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "31a15a02d9b350121ee3b50b589ec1739e3a2c6db33c4ec7615321b9583a2d86",
@@ -139,7 +139,7 @@
   },
   "documents/SDD/000_SDD_ai_agent_skills.md": {
     "documents/SDD/010_SDD_deploy.md": "442b89c94b17afc7e6e815f78f831f29a7326c23dc59b0ab9bfb2f4a8f12889c",
-    "documents/SDD/020_SDD_rule_monitoring.md": "4e290ae832387c6188fb447d9dc0196e9492e747d77c624042562549d5be6b6b",
+    "documents/SDD/020_SDD_rule_monitoring.md": "df4c890e9a8c17c69937b4788f2c4b1608d76e34205433e4eb172189272ae486",
     "documents/SDD/030_SDD_skills.md": "8b72e1dbe6fa5713ad084916178586e143cd3dfacae6a9d6794c2f4d7ac1818e",
     "documents/SDD/040_SDD_documentation_system.md": "dcbd989ffc216994cbfd9383abf362dd89f5a1f18c50e7b3b0db57b2ad3a0e88",
     "documents/SDD/050_SDD_tag_tool.md": "f5f08a38d971cb4106a50d10814d0c2921111d5889cadc79f803d07903d64f28",

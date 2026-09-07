@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-01
+updated: 2026-09-07
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -51,22 +51,22 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 
 ```text
 documents/SDD/
-├─ rule_monitoring_design.md      ← 이 파일. 진입점 · 문서맵 (선언은 §4 로 이사)
-└─ rule_monitoring/
-    ├─ 01_categories.md      §1              무엇을 감시하는가 — 다섯 범주
-    ├─ 02_overview.md        §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
-    ├─ 03a_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
-    ├─ 03b_hook_answer.md    §3.2            hook H5 — 답변 검사기
-    ├─ 03c_hook_code.md      §3.3·§3.4·§3.8·§3.9 hook H3·H7·H8 — Stop 시점의 세 판정
-    ├─ 03d_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
-    ├─ 04_relation.md        §4              관계 검사기 — 변경 계약 · 신선도
-    ├─ 05_thresholds.md      §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
-    ├─ 06_helper.md          §helper         helper 도구 — 고치는 쪽 (감시의 짝)
-    ├─ 07_tests.md           §9              회귀 시험 — 감시 기계를 감시한다
-    ├─ 08_chain.md           §10             사슬 대조 — 선언과 계산값을 맞댄다
-    ├─ 09_eol.md             §11             줄끝 — 도구가 파일을 되쓸 때
-    ├─ 10_tag_integrity.md   §13             Tag 표기·참조 무결성 — 목적·판정 일곱·범위
-    ├─ 98_glossary.md        용어 요약표 (정본)
+├─ 020_SDD_rule_monitoring.md     ← 이 파일. 진입점 · 문서맵 (선언은 §4 로 이사)
+└─ 020_SDD_rule_monitoring/
+    ├─ 010_categories.md     §1              무엇을 감시하는가 — 다섯 범주
+    ├─ 020_overview.md       §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
+    ├─ 031_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
+    ├─ 032_hook_answer.md    §3.2            hook H5 — 답변 검사기
+    ├─ 033_hook_code.md      §3.3·§3.4·§3.8·§3.9 hook H3·H7·H8 — Stop 시점의 세 판정
+    ├─ 034_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
+    ├─ 040_relation.md       §4              관계 검사기 — 변경 계약 · 신선도
+    ├─ 050_thresholds.md     §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
+    ├─ 060_helper.md         §helper         helper 도구 — 고치는 쪽 (감시의 짝)
+    ├─ 090_tests.md          §9              회귀 시험 — 감시 기계를 감시한다
+    ├─ 100_chain.md          §10             사슬 대조 — 선언과 계산값을 맞댄다
+    ├─ 110_eol.md            §11             줄끝 — 도구가 파일을 되쓸 때
+    ├─ 130_tag_integrity.md  §13             Tag 표기·참조 무결성 — 목적·판정 일곱·범위
+    ├─ 980_glossary.md       용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
 

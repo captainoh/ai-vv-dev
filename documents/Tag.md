@@ -173,7 +173,7 @@ tag: t299259570106
 | DD-DS-19 | `901636723580` |  |  | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.16 이행표의 줄은 «변경로그» 에서 기계가 세운다 — … | 5 |
 | DD-DS-20 | `557608713267` |  |  | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.17 구간은 «번호 순서» 만으로 뽑는다 — (DD-DS… | 3 |
 | DD-DS-21 | `534190083239` |  |  | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.18 원자성은 git 이 갖는다 — (DD-DS-21) | 3 |
-| DD-DS-22 | `580151477129` |  |  | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.19 견주기는 왕복 «앞» 에 서고 멈추기만 한다 — (… | 8 |
+| DD-DS-22 | `580151477129` |  |  | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.19 견주기는 왕복 «앞» 에 서고 멈추기만 한다 — (… | 9 |
 | DD-RM-01 | `711883871262` |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 12 |
 | DD-RM-02 | `725022693428` |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
 | DD-RM-03 | `198367223677` |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 13 |
@@ -283,7 +283,7 @@ tag: t299259570106
 | Q-168 | `457510443399` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-209 | `484083881034` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-214 | `777592486213` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-217 | `781012871524` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 6 |
+| Q-217 | `781012871524` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 7 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -689,7 +689,7 @@ tag: t299259570106
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 31 |
-| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 3 |
+| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 4 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -965,6 +965,7 @@ tag: t299259570106
 | entry_2026-09-06_seed_output_check | `273655178528` |  |  | [entry_2026-09-06_seed_output_check.md](Project_Task/completed_421_450/entry_2026-09-06_seed_output_check.md) | (파일) | 1 |
 | entry_2026-09-06_word_vs_filename | `192596863415` |  |  | [entry_2026-09-06_word_vs_filename.md](Project_Task/completed_421_450/entry_2026-09-06_word_vs_filename.md) | (파일) | 1 |
 | entry_2026-09-07_doc_system_edition | `368633738638` |  |  | [entry_2026-09-07_doc_system_edition.md](Project_Task/completed_451_480/entry_2026-09-07_doc_system_edition.md) | (파일) | 1 |
+| entry_2026-09-07_edition_guard_crossrepo | `223313314537` |  |  | [entry_2026-09-07_edition_guard_crossrepo.md](Project_Task/completed_451_480/entry_2026-09-07_edition_guard_crossrepo.md) | (파일) | 1 |
 | entry_2026-09-07_edition_step_tool | `320538531867` |  |  | [entry_2026-09-07_edition_step_tool.md](Project_Task/completed_451_480/entry_2026-09-07_edition_step_tool.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
@@ -1592,7 +1593,7 @@ tag: t299259570106
 | walkthrough | `496938274283` |  |  | [walkthrough.md](Works/tracking_id_anchors/walkthrough.md) | (파일) | 5 |
 | walkthrough | `497064714410` |  |  | [walkthrough.md](Works/chain_gap_check/walkthrough.md) | (파일) | 7 |
 | walkthrough | `506748511373` |  |  | [walkthrough.md](Works/stop_repo_regressions/walkthrough.md) | (파일) | 8 |
-| walkthrough | `507547059772` |  |  | [walkthrough.md](Works/edition_guard_crossrepo/walkthrough.md) | (파일) | 2 |
+| walkthrough | `507547059772` |  |  | [walkthrough.md](Works/edition_guard_crossrepo/walkthrough.md) | (파일) | 3 |
 | walkthrough | `508640090059` |  |  | [walkthrough.md](Works/surface_section_grain/walkthrough.md) | (파일) | 6 |
 | walkthrough | `510057130570` |  |  | [walkthrough.md](Works/deploy_anchor_demotion/walkthrough.md) | (파일) | 4 |
 | walkthrough | `510868410407` |  |  | [walkthrough.md](Works/design_item_ids/walkthrough.md) | (파일) | 5 |
@@ -2351,7 +2352,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 9 |
 | 체계 §1.1 | `157026667174` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 976 |
+| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 978 |
 | 체계 §1.2.1 | `136815639996` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §11 | `219492372410` | 체계 | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 6 |
 | 체계 §11.1 | `118440139866` | 체계 | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 4 |

@@ -4015,6 +4015,9 @@ def anchor_origins(root: Path) -> dict[str, str]:
 
 
 CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면 기본값을 쓴다
+# 그 저장소가 «따라온» 문서 규격 버전 — 임계값이 아니라 «상태» 다 (v8.189 · [SR-91]).
+#   🔴 기본값을 두지 않는다 — 모르는 것을 최신으로 접으면 밀린 저장소가 영영 안 드러난다.
+EDITION_KEY = "doc_system_version"
 
 # 값이 «어느 단» 에서 왔나 — `--print-config` 의 출처 열 (SR-72 · SDD §5.3).
 #   🔴 값과 출처를 함께 내지 않으면 «내가 정한 값» 과 «기본값» 이 화면에서 같아 보인다.
@@ -5487,7 +5490,11 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
        내용을 판정하면 [SR-28] 을 넘는다.
     🔴 «셋의 실패 양상이 다르다» — 그래서 메시지를 하나로 묶지 않고 자리마다 적는다.
        `.gitattributes` 는 «지금 결함이 아니라 예방» 이라 시점을 함께 밝힌다.
-    🔴 `.doccheck.json` 은 «안 본다» — `check_src_coverage`([SR-75]) 가 그 자리를 갖는다.
+    🔴 `.doccheck.json` 의 «파일» 은 안 본다 — 선택 사항이라 없어도 오류가 아니고,
+       `check_src_coverage`([SR-75]) 가 그 자리를 갖는다.
+    🔴 그러나 «열쇠» `doc_system_version` 은 «본다» (v8.189 · [SR-91]).
+       임계값은 안 두면 기본값이 맞지만 «어디까지 따라왔나» 는 대신할 값이 없다 —
+       없으면 «모름» 이지 «최신» 이 아니다.
     """
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
@@ -5501,6 +5508,11 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
         out.append(Finding(
             "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}",
             "`doc-seed` 가 무엇을 손으로 두는지 갖는다 ([SR-76])"))
+    if not str(_config_data(root).get(EDITION_KEY, "")).strip():
+        out.append(Finding(
+            "D35", CONFIG_NAME, 0,
+            f"갖춰야 할 것이 없다 — `{EDITION_KEY}` 가 없어 «어디까지 따라왔나» 를 모른다",
+            "이행 구간을 뽑을 수 없다 — 없는 것은 «최신» 이 아니라 «모름» 이다 ([SR-91])"))
     return out
 
 

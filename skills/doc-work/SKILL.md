@@ -456,6 +456,7 @@ python <ai_agent_skills>/scripts/check_change_contract.py --root <루트>   # 1)
 python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루트>   # 2) 근거가 바뀐 문서가 있나
 python <ai_agent_skills>/scripts/check_docs.py --axis-dirs profiles --root <루트>  # 3) 서식·규격
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
+python <ai_agent_skills>/scripts/gen_migration_table.py  --root <루트> --check   # 15) 이행표 대조
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
@@ -497,6 +498,7 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 2 | **신선도** | 근거가 **그 뒤에 바뀐** 문서 | 낡은 채로 「최신」이 된다 |
 | 3 | 상태 검사기 | 서식 · frontmatter · 링크 · 배치 | 렌더가 깨진다 |
 | 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
+| 15 | **이행표 대조** | 규격버전 이행표의 **빈 칸과 끊김** | 밀린 저장소가 밟을 것을 못 찾는다 |
 | 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**([체계 §4.13.3]<!--r781179298565-->) | 색인을 안 돌린 채 지나간다 |
 | 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |

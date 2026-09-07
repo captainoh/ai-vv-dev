@@ -27,8 +27,8 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 26 | 26 | 0 |
 | SyRS | 91 | 90 | 1 |
-| SDD | 60 | 42 | 18 |
-| Impl | 16 | 10 | 6 |
+| SDD | 60 | 47 | 13 |
+| Impl | 17 | 10 | 7 |
 | Test | 32 | — | — |
 
 ## 2. 끊긴 자리
@@ -40,11 +40,6 @@ tag: t180225282494
 | `DD-DS-09` | SDD — 아래가 받지 않았다 |
 | `DD-DS-10` | SDD — 아래가 받지 않았다 |
 | `DD-DS-11` | SDD — 아래가 받지 않았다 |
-| `DD-DS-18` | SDD — 아래가 받지 않았다 |
-| `DD-DS-19` | SDD — 아래가 받지 않았다 |
-| `DD-DS-20` | SDD — 아래가 받지 않았다 |
-| `DD-DS-21` | SDD — 아래가 받지 않았다 |
-| `DD-DS-22` | SDD — 아래가 받지 않았다 |
 | `DD-RM-09` | SDD — 아래가 받지 않았다 |
 | `DD-RM-15` | SDD — 아래가 받지 않았다 |
 | `DD-RM-18` | SDD — 아래가 받지 않았다 |
@@ -55,6 +50,7 @@ tag: t180225282494
 | `DD-TT-08` | SDD — 아래가 받지 않았다 |
 | `DD-TT-09` | SDD — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
+| `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/doc_procedure` | Impl — 아래가 받지 않았다 |

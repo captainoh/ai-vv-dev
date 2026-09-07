@@ -20,6 +20,7 @@
   3) check_docs             한 문서의 «상태»          서식 · frontmatter · 배치 · 가독성
                             + 경고가 «늘었나»          기준선 대조 (SDD §5.2)
   4) gen_changelog_index    «생성물» 이 원본과 맞나    체계 변경이력 색인 (--check)
+  15) gen_migration_table   이행표의 «빈 칸» 과 «끊김»    규격버전 이행표 (--check)
   10) gen_tags              Tag 사전이 실물과 맞나     documents/Tag.md (--check)
   11) gen_works_index       Works 색인이 issue 와 맞나 documents/Works/README.md (--check)
   12) gen_traceability      사슬 집계가 사슬과 맞나  documents/Traceability.md (--check)
@@ -55,6 +56,10 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    «후검증» 이다 — 배포하지 않은 자리에서 우는 것이 오히려 결함이다.
     ("3) 서식·규격", "check_docs.py", ["--root"]),
     ("4) 생성물 대조", "gen_changelog_index.py", ["--check", "--root"]),
+    # 🔴 15 는 «생성물 대조» 계열이라 4 곁에 두지만 번호는 «끝» 을 받는다 (v8.189).
+    #    4 뒤에 15 를 끼워 번호를 당기면 8~14 를 인용한 문서가 전부 어긋난다.
+    #    이행표는 줄을 기계가 세우고 «칸» 을 사람이 채우므로, 빈 칸과 끊김을 함께 잰다(DD-DS-19).
+    ("15) 이행표 대조", "gen_migration_table.py", ["--check", "--root"]),
     # 🔴 5 는 «분할된 feature_task 가 있을 때만» 뜻이 있다 (v8.38 · 체계 §4.13.3).
     #    아직 나뉘지 않았으면 대상 0 으로 조용히 통과한다 — 그래서 지금 넣어도 무해하다.
     #    빠뜨리면 Phase 파일을 고치고 색인을 안 돌린 상태가 «검사 없이» 지나간다.

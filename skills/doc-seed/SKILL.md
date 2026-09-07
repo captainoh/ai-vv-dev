@@ -90,7 +90,7 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 
 ## 4. 설정은 «사람이» 둔다 — seed 가 안 심는다
 
-**손으로 둘 것은 셋이고 순서가 있다.** 명령 전문은
+**손으로 둘 것은 넷이고 순서가 있다.** 명령 전문은
 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §4 가 갖는다.
 
 | # | 무엇 | 없으면 |
@@ -98,10 +98,14 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 | 1 | `.gitattributes`(줄끝 LF) + 재정규화 **단독 커밋** | `검사 E5` 가 **오류**로 쏟아져 진짜 오류가 묻힌다 |
 | 2 | `documents/change_contract.yaml` — **빈 껍데기**(`rules: []`) | 공통 규칙만 돈다 |
 | 3 | `.surface_check.json` — **사슬 문서를 둔 저장소만** | 표면 검토가 **안 돈다** |
+| 4 | `.doccheck.json` 의 **`doc_system_version`** — 따라온 규격버전 | 밀린 것을 **밀린 줄 모른다** |
 
-**셋 다 `검사 D35` 가 존재를 잰다** — 그래서 이 표가 **그 검사의 정본**이다.
+**넷 다 `검사 D35` 가 존재를 잰다** — 그래서 이 표가 **그 검사의 정본**이다.
 **3번은 사슬 조건이 붙는다** — `OCD`·`SyRS`·`SDD` 가 하나도 없으면 검토할 문장이 없어
 `검사 D35` 도 묻지 않는다.
+**4번만 «파일» 이 아니라 «열쇠» 다**(2026-09-07 · [SR-91]<!--r920698034488-->) —
+파일은 선택 사항이라 없어도 되지만, **그 열쇠가 없으면 이행 구간을 뽑을 수 없다**.
+값은 seed 시점의 규격버전을 적는다 — 그 뒤로는 이행이 올린다.
 
 **3번에는 템플릿이 없다** — `{"cmd": "<검토기 실행 명령>"}` 한 줄이고 **장치마다 다르다.**
 그 저장소만 검토 대상이면 `--add-dir` 를 붙인다. 실물은 이 저장소의 `.surface_check.json` 을 본다.
@@ -113,12 +117,13 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 **임계값만이면 만들지 않는다** — 기본값이 곧 현재 동작이다. 지금 값이 무엇인지는
 `check_docs.py --root <project> --print-config`([SR-72]<!--r126777639369-->).
 
-**그러나 열쇠 둘은 «임계값이 아니라 사실» 이라 다르다.**
+**그러나 열쇠 셋은 «임계값이 아니라 사실» 이라 다르다.**
 
 | 열쇠 | 무엇 | 안 두면 |
 |---|---|---|
 | `src_dirs` | 그 project 의 **소스 폴더** | `검사 R4` 가 「없는 심볼」을 무더기로 낸다 |
 | `ref_marks` | 그 저장소의 **식별자 어휘** | 그 계열이 자기 식별자를 무는 **덫**이 된다 |
+| `doc_system_version` | 따라온 **규격버전** | 이행 구간을 뽑을 수 없다 — §4 의 4번 |
 
 - `src_dirs`(2026-09-01 · `DD-RM-25`): 기본값은 `scripts`·`hooks`·`install` 이다.
   실측에서 **154건 중 87%가 오탐**이었다. `check_src_coverage` 가 목록 밖 소스를 알리므로

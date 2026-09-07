@@ -26,8 +26,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 26 | 26 | 0 |
-| SyRS | 91 | 85 | 6 |
-| SDD | 55 | 42 | 13 |
+| SyRS | 91 | 90 | 1 |
+| SDD | 60 | 42 | 18 |
 | Impl | 16 | 10 | 6 |
 | Test | 32 | — | — |
 
@@ -36,15 +36,15 @@ tag: t180225282494
 | 항목 | 어디서 멎나 |
 |---|---|
 | `SR-80` | SyRS — 아래가 받지 않았다 |
-| `SR-91` | SyRS — 아래가 받지 않았다 |
-| `SR-92` | SyRS — 아래가 받지 않았다 |
-| `SR-93` | SyRS — 아래가 받지 않았다 |
-| `SR-94` | SyRS — 아래가 받지 않았다 |
-| `SR-95` | SyRS — 아래가 받지 않았다 |
 | `DD-DS-08` | SDD — 아래가 받지 않았다 |
 | `DD-DS-09` | SDD — 아래가 받지 않았다 |
 | `DD-DS-10` | SDD — 아래가 받지 않았다 |
 | `DD-DS-11` | SDD — 아래가 받지 않았다 |
+| `DD-DS-18` | SDD — 아래가 받지 않았다 |
+| `DD-DS-19` | SDD — 아래가 받지 않았다 |
+| `DD-DS-20` | SDD — 아래가 받지 않았다 |
+| `DD-DS-21` | SDD — 아래가 받지 않았다 |
+| `DD-DS-22` | SDD — 아래가 받지 않았다 |
 | `DD-RM-09` | SDD — 아래가 받지 않았다 |
 | `DD-RM-15` | SDD — 아래가 받지 않았다 |
 | `DD-RM-18` | SDD — 아래가 받지 않았다 |
@@ -226,7 +226,11 @@ tag: t180225282494
 | [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
 | [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
 | [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `030_SDD_skills` | **[§5.1](SDD/030_SDD_skills.md)<!--r394192543430-->** | `doc-migrate` |
-| [SR-91]<!--r920698034488-->~[SR-95]<!--r200851714892--> 규격버전 이행 | 🔴 **없다** | — | **미충족** — 요구만 섰다. 어느 설계가 받을지는 이 작업의 Phase 3 이 정한다 |
+| [SR-91]<!--r920698034488--> 규격버전 기록 | `040_SDD_documentation_system` | **[§3.15](SDD/040_SDD_documentation_system.md)<!--r816493811618-->** | 설정 파일의 버전 칸 · 「모름」 상태 |
+| [SR-92]<!--r928440498860--> 이행표 | `040_SDD_documentation_system` | **[§3.16](SDD/040_SDD_documentation_system.md)<!--r901636723580-->** | 이행표 생성기 · 빈 칸 대조 |
+| [SR-93]<!--r929525379669--> 구간 뽑기 | `040_SDD_documentation_system` | **[§3.17](SDD/040_SDD_documentation_system.md)<!--r557608713267-->** | 전순서 구간 추출 |
+| [SR-94]<!--r243804936609--> 원자성 | `040_SDD_documentation_system` | **[§3.18](SDD/040_SDD_documentation_system.md)<!--r534190083239-->** | 깨끗한 트리 전제 · 버전당 커밋 |
+| [SR-95]<!--r200851714892--> 견주기 | `040_SDD_documentation_system` | **[§3.19](SDD/040_SDD_documentation_system.md)<!--r580151477129-->** | 왕복 전제 검사의 확장 |
 | `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |
 | `SR-55`(표기 2종) · `DD-DS-07` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->** |  |
 | `SR-56`(사람 입력·왕복) · `DD-DS-08` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |

@@ -1210,7 +1210,9 @@ def check_placement(doc: Doc) -> list[Finding]:
     #       SDD 조각은 아직 `98_` 다(개명은 예정 `Q-212`).
     #    🔴 이름을 «정확히» 본다 — `startswith` 로 넓히면 `glossary_candidates.md`
     #       같은 «후보 목록» 이 용어집으로 잡힌다(실측 1건).
-    if t == "glossary" and name in ("glossary.md", "980_glossary.md", "98_glossary.md"):
+    #   옛 이름 `98_glossary.md` 는 «안 옮긴» 저장소를 받으려고 남긴다(SR-55 예외).
+    if t == "glossary" and name in ("glossary.md", "980_glossary.md",
+                                    "98_glossary.md"):   # 옛 이름 — 안 옮긴 저장소
         return []
     if t in ("rule_file", "template"):
         return []

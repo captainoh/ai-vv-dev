@@ -102,7 +102,7 @@ status: reviewed
 >
 > **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §5.3.1 · `v8.105`).
 > 나머지는 기계가 다시 뽑지만 **이 둘은 읽어서 보존한다** — 여기에 적으면 남는다.
-> **「문서명」** 은 참조에 보일 표지다(`04_format.md` → **체계**).
+> **「문서명」** 은 참조에 보일 표지다(`<파일>.md` → **체계**).
 > **「auto」** 는 별명을 자동으로 만들까다 — 절은 `자동`, 추적 ID 는 `수동`.
 >
 > **사람 입력의 정본은 «최상위» 사전 하나다.** 사전이 여럿이면 위쪽이 이긴다(`SR-53`).
@@ -294,9 +294,14 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
 
     # 🔴 규격 문서는 «이 저장소에 없을 수 있다» — 남의 저장소에서 경로를 지어내지 않는다.
     #    형제 폴더라는 보장이 없다. 지어내면 검사 E3 가 그 자리에서 운다(2026-08-31 · md_to_video).
-    SPEC = "documentation_system/04_format.md"
-    spec = (f"[체계 §5.3.1]({fix(SPEC)})"
-            if base is not None and (base / SPEC).is_file() else "`체계 §5.3.1`")
+    # 🔴 이름을 «박지» 않는다 (SR-55 · 2026-09-07) — 사전이 준다.
+    #    종전에 `04_format.md` 를 박아 두었는데 그 조각이 개명돼 어느 저장소에서도
+    #    참이 되지 않았고, fallback 이 «평문» 으로 떨어뜨려 «조용히» 깨져 있었다.
+    SPEC_KEY = "813540782699"          # 체계 §5.3.1 — Tag 규격이 사는 절
+    spec_rel = next((a["file"] for a in anchors if a.get("num") == SPEC_KEY), "")
+    spec = (f"[체계 §5.3.1]({fix(spec_rel)})"
+            if spec_rel and base is not None and (base / spec_rel).is_file()
+            else "`체계 §5.3.1`")
     head = HEADER.format(date=date, readme=fix("README.md"), spec=spec,
                          tagline=("tag: " + tag + chr(10)) if tag else "")
     return head + NL + body + NL

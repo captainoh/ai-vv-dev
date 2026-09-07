@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """frontmatter 정규화기 (마이그레이션 전용 · 공용).
 
-규칙: ai_agent_skills/documents/documentation_system/04_format.md (체계 §5.1 · §4.2 · §4.2.1 · §4.2.2)
-      ai_agent_skills/documents/documentation_system/10_adoption.md (체계 §11)
+규칙: ai_agent_skills/documents/documentation_system/050_format.md (체계 §5.1 · §4.2 · §4.2.1 · §4.2.2)
+      ai_agent_skills/documents/documentation_system/110_adoption.md (체계 §11)
 절차: ai_agent_skills/documents/Guide/doc_migration.md
 
 무엇을 하나 — 옛 문서를 체계 규격으로 옮긴다. 🔴 **버리는 것이 없다.**
@@ -129,7 +129,10 @@ BY_NAME = {
     "README.md": "moc", "glossary.md": "glossary", "metrics.md": "metrics",
     "feature_plan.md": "feature_plan", "work_plan.md": "work_plan",
     "feature_task.md": "feature_task", "work_task.md": "work_task",
-    "walkthrough.md": "walkthrough", "98_glossary.md": "glossary",
+    "walkthrough.md": "walkthrough",
+    # 🔴 세 자리 접두가 지금 규격이다 — 옛 이름은 «안 옮긴» 저장소를 위해 남긴다
+    "980_glossary.md": "glossary",
+    "98_glossary.md": "glossary",   # 옛 이름 — 안 옮긴 저장소를 받는다
 }
 BY_TOP = {
     "Decisions": "decision", "Analysis": "analysis", "Reference": "reference",
@@ -159,9 +162,11 @@ def type_from_path(rel):
         return "changelog_entry"
     if re.match(r"^phase_\d+", name) and "feature_task" in parts:
         return "phase"
-    # 「폴더가 된 문서」의 규칙 파일 — `00_notation.md` 류(체계 §4.15).
+    # 「폴더가 된 문서」의 규칙 파일 — `010_notation.md` 류(체계 §4.15).
+    #   🔴 «두 자리와 세 자리» 를 다 받는다 (2026-09-07) — 종전 `\d\d` 는
+    #      세 자리 접두를 못 물어 개명 뒤 이 갈래가 «조용히» 안 잡혔다.
     #   🔴 이름이 폴더를 이긴다. 안 그러면 `SDD/020_SDD_rule_monitoring/*` 10건이 `sdd` 로 되돌아간다.
-    if re.match(r"^\d\d[a-z]?_", name) and len(parts) > 2:
+    if re.match(r"^\d{2,3}[a-z]?_", name) and len(parts) > 2:
         return "rule_file"
     if top in BY_TOP:
         return BY_TOP[top]

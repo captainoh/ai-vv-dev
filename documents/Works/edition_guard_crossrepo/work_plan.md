@@ -81,7 +81,7 @@ source:
 
 ## 6. 범위 밖
 
-- **223판 소급** — 예정 [Q-217]<!--r781012871524-->
+- **223판 소급** — 예정 [Q-217](../../Project_Task/completed_451_480/entry_2026-09-07_edition_table_backfill.md)<!--r781012871524-->
 - `md_to_video` 의 규격버전 — module 이 없어 견주기 대상이 아니다
 - `triangle_game` 을 실제로 최신 규격으로 **이행하는 것** — 가드를 세운 뒤의 일
 

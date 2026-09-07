@@ -18,6 +18,7 @@ tag: t745327132159
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
 | 451 | 2026-09-07 | [문서 체계의 규격버전 이행을 기계가 받게 했다](completed_451_480/entry_2026-09-07_doc_system_edition.md)<!--r368633738638--> | — |
+| 455 | 2026-09-07 | [`triangle_game` 세 루트를 규격 이름으로 옮기고 되돌려 보냈다](completed_451_480/entry_2026-09-07_tg_chain_entry_rename.md)<!--r724121916443--> | triangle_game |
 | 454 | 2026-09-07 | [도구의 죽은 문서 이름을 걷고 이행표를 소급했다](completed_451_480/entry_2026-09-07_edition_table_backfill.md)<!--r781012871524--> | — |
 | 453 | 2026-09-07 | [왕복 앞에서 규격버전을 견주게 했다 (조율형)](completed_451_480/entry_2026-09-07_edition_guard_crossrepo.md)<!--r223313314537--> | triangle_game |
 | 452 | 2026-09-07 | [규격버전을 «한 판씩» 밟게 하는 진행 관리자를 만들었다](completed_451_480/entry_2026-09-07_edition_step_tool.md)<!--r320538531867--> | — |

@@ -261,7 +261,7 @@ tag: t185390181258
 | OC-0013 | `569795094030` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0013 · 빈 project 에 seed 를 심는다 | 25 |
 | OC-0014 | `576518128301` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0014 · 문서를 가진 project 를 체계로 옮긴다 | 9 |
 | OC-0015 | `424111690187` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0015 · 다중 project 운영 — 나란히 둔 저… | 31 |
-| OC-0016 | `812783168718` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 29 |
+| OC-0016 | `812783168718` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 31 |
 | OC-0017 | `178794841090` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0017 · module을 품은 저장소와 module … | 21 |
 | OC-0018 | `645030123654` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0018 · 일반 project 가 규격 저장소의 절을… | 4 |
 | OC-0019 | `488470910633` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0019 · Top 에서 고친 module 문서를 단독… | 5 |
@@ -283,7 +283,7 @@ tag: t185390181258
 | Q-168 | `457510443399` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-209 | `484083881034` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-214 | `777592486213` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-218 | `676467091438` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-218 | `676467091438` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -376,7 +376,7 @@ tag: t185390181258
 | SR-82 | `396489440025` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 3 |
 | SR-83 | `895737402851` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 5 |
 | SR-84 | `447547107633` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 8 |
-| SR-85 | `769602524761` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 12 |
+| SR-85 | `769602524761` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 14 |
 | SR-86 | `400571398637` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 6 |
 | SR-87 | `866522242026` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
 | SR-88 | `621344577922` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 5 |
@@ -689,7 +689,7 @@ tag: t185390181258
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 31 |
-| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 5 |
+| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 6 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -968,6 +968,7 @@ tag: t185390181258
 | entry_2026-09-07_edition_guard_crossrepo | `223313314537` |  |  | [entry_2026-09-07_edition_guard_crossrepo.md](../Project_Task/completed_451_480/entry_2026-09-07_edition_guard_crossrepo.md) | (파일) | 1 |
 | entry_2026-09-07_edition_step_tool | `320538531867` |  |  | [entry_2026-09-07_edition_step_tool.md](../Project_Task/completed_451_480/entry_2026-09-07_edition_step_tool.md) | (파일) | 1 |
 | entry_2026-09-07_edition_table_backfill | `781012871524` |  |  | [entry_2026-09-07_edition_table_backfill.md](../Project_Task/completed_451_480/entry_2026-09-07_edition_table_backfill.md) | (파일) | 9 |
+| entry_2026-09-07_tg_chain_entry_rename | `724121916443` |  |  | [entry_2026-09-07_tg_chain_entry_rename.md](../Project_Task/completed_451_480/entry_2026-09-07_tg_chain_entry_rename.md) | (파일) | 1 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](../Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
 | feature_plan | `281039382772` |  |  | [feature_plan.md](../Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 7 |
@@ -1593,7 +1594,7 @@ tag: t185390181258
 | walkthrough | `495649912224` |  |  | [walkthrough.md](../Works/doc_system_migration/walkthrough.md) | (파일) | 2 |
 | walkthrough | `496938274283` |  |  | [walkthrough.md](../Works/tracking_id_anchors/walkthrough.md) | (파일) | 5 |
 | walkthrough | `497064714410` |  |  | [walkthrough.md](../Works/chain_gap_check/walkthrough.md) | (파일) | 7 |
-| walkthrough | `498327510185` |  |  | [walkthrough.md](../Works/tg_chain_entry_rename/walkthrough.md) | (파일) | 2 |
+| walkthrough | `498327510185` |  |  | [walkthrough.md](../Works/tg_chain_entry_rename/walkthrough.md) | (파일) | 3 |
 | walkthrough | `506748511373` |  |  | [walkthrough.md](../Works/stop_repo_regressions/walkthrough.md) | (파일) | 8 |
 | walkthrough | `507547059772` |  |  | [walkthrough.md](../Works/edition_guard_crossrepo/walkthrough.md) | (파일) | 3 |
 | walkthrough | `508640090059` |  |  | [walkthrough.md](../Works/surface_section_grain/walkthrough.md) | (파일) | 6 |
@@ -2210,7 +2211,7 @@ tag: t185390181258
 | work_task | `684094764391` |  |  | [work_task.md](../Works/stop_repo_regressions/work_task.md) | (파일) | 2 |
 | work_task | `688125301616` |  |  | [work_task.md](../Works/unit_module_split/work_task.md) | (파일) | 0 |
 | work_task | `689365587258` |  |  | [work_task.md](../Works/header_row_check/work_task.md) | (파일) | 1 |
-| work_task | `692753272059` |  |  | [work_task.md](../Works/tg_chain_entry_rename/work_task.md) | (파일) | 3 |
+| work_task | `692753272059` |  |  | [work_task.md](../Works/tg_chain_entry_rename/work_task.md) | (파일) | 2 |
 | work_task | `693531451026` |  |  | [work_task.md](../Works/section_number_uniqueness/work_task.md) | (파일) | 2 |
 | work_task | `693766227857` |  |  | [work_task.md](../Works/doc_system_refactor/work_task.md) | (파일) | 0 |
 | work_task | `694919872140` |  |  | [work_task.md](../Works/subtree_anchor_conflict/work_task.md) | (파일) | 2 |
@@ -2359,7 +2360,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [042_non_chain.md](042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 9 |
 | 체계 §1.1 | `157026667174` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 984 |
+| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 986 |
 | 체계 §1.2.1 | `136815639996` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §11 | `219492372410` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 6 |
 | 체계 §11.1 | `118440139866` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 4 |

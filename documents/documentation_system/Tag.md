@@ -173,7 +173,7 @@ tag: t185390181258
 | DD-DS-19 | `901636723580` |  |  | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 3.16 이행표의 줄은 «변경로그» 에서 기계가 세운다 — … | 5 |
 | DD-DS-20 | `557608713267` |  |  | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 3.17 구간은 «번호 순서» 만으로 뽑는다 — (DD-DS… | 3 |
 | DD-DS-21 | `534190083239` |  |  | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 3.18 원자성은 git 이 갖는다 — (DD-DS-21) | 3 |
-| DD-DS-22 | `580151477129` |  |  | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 3.19 견주기는 왕복 «앞» 에 서고 멈추기만 한다 — (… | 4 |
+| DD-DS-22 | `580151477129` |  |  | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 3.19 견주기는 왕복 «앞» 에 서고 멈추기만 한다 — (… | 8 |
 | DD-RM-01 | `711883871262` |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 12 |
 | DD-RM-02 | `725022693428` |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 1 |
 | DD-RM-03 | `198367223677` |  | 수동 | [032_hook_answer.md](../SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 13 |
@@ -283,7 +283,7 @@ tag: t185390181258
 | Q-168 | `457510443399` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-209 | `484083881034` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-214 | `777592486213` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-217 | `781012871524` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 5 |
+| Q-217 | `781012871524` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 6 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -386,7 +386,7 @@ tag: t185390181258
 | SR-92 | `928440498860` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 6 |
 | SR-93 | `929525379669` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 8 |
 | SR-94 | `243804936609` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 10 |
-| SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
+| SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 13 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 2 |
 | SyRS §3 경계 | `704091834133` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 3. `boundary` — 하지 않는 것 | 3 |
 | SyRS §4 미작성 | `467753448781` |  |  | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 4. 미작성 — 다음에 채울 것 | 2 |
@@ -415,7 +415,7 @@ tag: t185390181258
 | WP-29 | `890902799592` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 71 |
 | WP-3.1 | `430401378836` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
 | WP-3.10 | `775322864441` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-3.11 | `251911173712` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 18 |
+| WP-3.11 | `251911173712` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 19 |
 | WP-3.2 | `497227328934` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
 | WP-3.3 | `842229349227` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
 | WP-3.4 | `925927900801` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
@@ -975,7 +975,7 @@ tag: t185390181258
 | feature_plan | `391690730822` |  |  | [feature_plan.md](../Implementation/rule_monitoring/relation_checkers/feature_plan.md) | (파일) | 6 |
 | feature_plan | `395295832341` |  |  | [feature_plan.md](../Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 3 |
 | feature_plan | `532428285252` |  |  | [feature_plan.md](../Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 9 |
-| feature_plan | `549921881512` |  |  | [feature_plan.md](../Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 3 |
+| feature_plan | `549921881512` |  |  | [feature_plan.md](../Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 4 |
 | feature_plan | `580529733832` |  |  | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 7 |
 | feature_plan | `682138365086` |  |  | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 19 |
 | feature_plan | `709545326309` |  |  | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 5 |
@@ -988,7 +988,7 @@ tag: t185390181258
 | feature_task | `119602390939` |  |  | [feature_task.md](../Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
 | feature_task | `208720507971` |  |  | [feature_task.md](../Implementation/documentation_system/doc_rules/feature_task.md) | (파일) | 21 |
 | feature_task | `250673670320` |  |  | [feature_task.md](../Implementation/rule_monitoring/helpers/feature_task.md) | (파일) | 14 |
-| feature_task | `324476485786` |  |  | [feature_task.md](../Implementation/documentation_system/edition_migration/feature_task.md) | (파일) | 1 |
+| feature_task | `324476485786` |  |  | [feature_task.md](../Implementation/documentation_system/edition_migration/feature_task.md) | (파일) | 2 |
 | feature_task | `326981465361` |  |  | [feature_task.md](../Implementation/rule_monitoring/surface_checker/feature_task.md) | (파일) | 19 |
 | feature_task | `344324237103` |  |  | [feature_task.md](../Implementation/rule_monitoring/doc_checker/feature_task.md) | (파일) | 35 |
 | feature_task | `444593284832` |  |  | [feature_task.md](../Implementation/deploy/profile_bootstrap/feature_task.md) | (파일) | 4 |
@@ -1039,6 +1039,7 @@ tag: t185390181258
 | phase_03 | `239263396918` |  |  | [phase_03.md](../Implementation/rule_monitoring/helpers/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `333441121145` |  |  | [phase_03.md](../Implementation/skills/repo_ops/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `464957836311` |  |  | [phase_03.md](../Implementation/skills/doc_procedure/feature_task/phase_03.md) | (파일) | 4 |
+| phase_03 | `496988226043` |  |  | [phase_03.md](../Implementation/documentation_system/edition_migration/feature_task/phase_03.md) | (파일) | 1 |
 | phase_03 | `546097252774` |  |  | [phase_03.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_03.md) | (파일) | 1 |
 | phase_03 | `853920255049` |  |  | [phase_03.md](../Implementation/documentation_system/seed_tool/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `885599444686` |  |  | [phase_03.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_03.md) | (파일) | 2 |
@@ -1591,6 +1592,7 @@ tag: t185390181258
 | walkthrough | `496938274283` |  |  | [walkthrough.md](../Works/tracking_id_anchors/walkthrough.md) | (파일) | 5 |
 | walkthrough | `497064714410` |  |  | [walkthrough.md](../Works/chain_gap_check/walkthrough.md) | (파일) | 7 |
 | walkthrough | `506748511373` |  |  | [walkthrough.md](../Works/stop_repo_regressions/walkthrough.md) | (파일) | 8 |
+| walkthrough | `507547059772` |  |  | [walkthrough.md](../Works/edition_guard_crossrepo/walkthrough.md) | (파일) | 2 |
 | walkthrough | `508640090059` |  |  | [walkthrough.md](../Works/surface_section_grain/walkthrough.md) | (파일) | 6 |
 | walkthrough | `510057130570` |  |  | [walkthrough.md](../Works/deploy_anchor_demotion/walkthrough.md) | (파일) | 4 |
 | walkthrough | `510868410407` |  |  | [walkthrough.md](../Works/design_item_ids/walkthrough.md) | (파일) | 5 |
@@ -1855,6 +1857,7 @@ tag: t185390181258
 | work_plan | `475919976478` |  |  | [work_plan.md](../Works/queue_reference_integrity/work_plan.md) | (파일) | 5 |
 | work_plan | `483548400271` |  |  | [work_plan.md](../Works/verification_cell_mapping/work_plan.md) | (파일) | 2 |
 | work_plan | `485802899175` |  |  | [work_plan.md](../Works/module_task_dual_ownership/work_plan.md) | (파일) | 3 |
+| work_plan | `487308648506` |  |  | [work_plan.md](../Works/edition_guard_crossrepo/work_plan.md) | (파일) | 3 |
 | work_plan | `491394962067` |  |  | [work_plan.md](../Works/traceability_judgement/work_plan.md) | (파일) | 2 |
 | work_plan | `497829441677` |  |  | [work_plan.md](../Works/works_placement_audit/work_plan.md) | (파일) | 1 |
 | work_plan | `499099222458` |  |  | [work_plan.md](../Works/walkthrough_status_unify/work_plan.md) | (파일) | 4 |
@@ -2023,6 +2026,7 @@ tag: t185390181258
 | work_task | `116241050589` |  |  | [work_task.md](../Works/chain_docs_no_queue_pointers/work_task.md) | (파일) | 3 |
 | work_task | `116451335343` |  |  | [work_task.md](../Works/table_pipe_repeat/work_task.md) | (파일) | 0 |
 | work_task | `119442231042` |  |  | [work_task.md](../Works/surface_finding_log/work_task.md) | (파일) | 1 |
+| work_task | `133287511035` |  |  | [work_task.md](../Works/edition_guard_crossrepo/work_task.md) | (파일) | 2 |
 | work_task | `133477889835` |  |  | [work_task.md](../Works/syrs_changelog_split/work_task.md) | (파일) | 3 |
 | work_task | `134321524797` |  |  | [work_task.md](../Works/chain_silence_table_titles/work_task.md) | (파일) | 1 |
 | work_task | `134694183269` |  |  | [work_task.md](../Works/scenario_flow_and_sibling_alias/work_task.md) | (파일) | 2 |
@@ -2347,7 +2351,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [042_non_chain.md](042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 9 |
 | 체계 §1.1 | `157026667174` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 974 |
+| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 976 |
 | 체계 §1.2.1 | `136815639996` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §11 | `219492372410` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 6 |
 | 체계 §11.1 | `118440139866` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 4 |

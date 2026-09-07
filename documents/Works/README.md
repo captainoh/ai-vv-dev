@@ -317,6 +317,7 @@ tag: t489237488650
 | `document_set_fixation` | [작업 문서 3종 고정 (체계 v7.23·v7.24)](document_set_fixation/walkthrough.md)<!--r122453160231--> | 2026-08-02 |
 | `duplicate_anchor_guard` | [닻이 겹친 번호는 생성기가 손대지 않는다](duplicate_anchor_guard/walkthrough.md)<!--r169308424875--> | 2026-09-02 |
 | `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |
+| `edition_guard_crossrepo` | [왕복 앞의 규격버전 견주기](edition_guard_crossrepo/walkthrough.md)<!--r507547059772--> | 2026-09-07 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |

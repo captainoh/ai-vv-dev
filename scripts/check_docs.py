@@ -1993,7 +1993,7 @@ UNIVERSAL_CODES = (
     "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
-    "D41", "D42",   # 선언 검사 — 문서 계열을 가리지 않는다
+    "D41", "D42", "D43",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
 )
 
 
@@ -4033,6 +4033,55 @@ def check_deploy_declarations(root: Path) -> list[Finding]:
     return out
 
 
+# ── D43 소스 머리말이 «죽은 문서» 를 가리킨다 (`SR-96` · `SDD` §14.4) ──────────
+#   🔴 «슬롯» 만 훑는다 — 머리말의 정해진 낱말 뒤만 본다. 경로형 문자열을 전수로
+#      훑으면 오탐이 진탐을 덮는다(2026-09-07 실측 15:2 · `SR-98`).
+#      같은 날 슬롯 훑기는 13건 중 진탐 3 · **오탐 0** 이었다.
+#   🔴 `R3` 의 «짝» 이다 — 저쪽은 소스가 가리키는 «절», 이쪽은 «파일» 이다.
+HEAD_SLOT = re.compile(
+    r"(설계|규칙|절차|경위|엔진)\s*:\s*`?([A-Za-z0-9_./-]+\.(?:md|py|ps1|sh|yaml|json))")
+
+
+def _slot_target(root: Path, rel: str) -> bool:
+    """그 경로가 «어느 기준으로든» 실물을 가리키나.
+
+    🔴 기준이 하나가 아니다 — 머리말은 저장소 루트 · `documents/` · 저장소명 접두를
+       섞어 쓴다. 하나만 재면 나머지가 «죽었다» 로 잘못 뜬다.
+    """
+    cands = [root / rel, root / "documents" / rel]
+    if "/" in rel:                       # `<저장소명>/documents/...` 꼴을 받는다
+        tail = rel.split("/", 1)[1]
+        cands += [root / tail, root / "documents" / tail]
+    return any(c.exists() for c in cands)
+
+
+def check_head_slots(root: Path, docs: str = "documents") -> list[Finding]:
+    """D43 소스 머리말의 «문서 참조» 가 죽었다 (`SR-96`).
+
+    🔴 «경고» 다 — 머리말은 다른 저장소를 가리킬 수 있고(`<이름>/` 꼴),
+       그 자리는 여기서 판정할 수 없다. 판정할 수 없으면 침묵한다(`R2`·`R3` 와 같은 선).
+    🔴 판정 못 하는 꼴은 «정규식이» 거른다 — `<...>` 플레이스홀더는 안 걸린다.
+    """
+    if docs != "documents":
+        return []                        # 축마다 재면 같은 지적이 세 번 뜬다
+    out: list[Finding] = []
+    for f in source_files(root):
+        rel = str(f.relative_to(root)).replace(chr(92), "/")
+        try:
+            lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for i, line in enumerate(lines, 1):
+            for m in HEAD_SLOT.finditer(line):
+                slot, target = m.group(1), m.group(2)
+                if not _slot_target(root, target):
+                    out.append(Finding("D43", rel, i,
+                                       f"머리말의 「{slot}」 이 «없는 문서» 를 가리킨다 — {target}",
+                                       "옮겼거나 이름이 바뀌었다면 이 줄도 고친다 — "
+                                       "링크 검사는 소스에 닿지 않는다"))
+    return out
+
+
 # ── 가독성 지표(W5·W6·W7)와 지칭어 표지(R1) ────────────────────
 #   근거: documents/Analysis/answer_format_readability.md (2026-07-31 박제)
 #   규칙: 작업 원칙 WP-28(강조 예산·폭 규율) · WP-29(지칭어 표지)
@@ -6014,6 +6063,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_step_registry(root)
     findings += check_hook_commands(root)
     findings += check_deploy_declarations(root)
+    findings += check_head_slots(root, docs)
     findings += check_section_numbers(root, docs_dir)
     return findings
 
@@ -6021,7 +6071,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6073,6 +6123,7 @@ CODE_DESC = {
     "D40": "짝 폴더가 있는데 진입점 선언이 없다",
     "D41": "hook 선언이 없는 script 를 부른다",
     "D42": "배포 선언이 없는 실물을 가리킨다",
+    "D43": "소스 머리말이 죽은 문서를 가리킨다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

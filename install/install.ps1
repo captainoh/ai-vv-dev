@@ -3,7 +3,7 @@
 .SYNOPSIS
   ai_agent_skills 배포기 (Windows). manifest.yaml을 읽어 각 AI CLI 글로벌 경로로 멱등 배포한다.
 .DESCRIPTION
-  설계: documents/SDD/typed_manifest_design.md (rev.4)
+  설계: documents/SDD/010_SDD_deploy.md (rev.4)
   모드: junction | merge-block | transform | copy(fallback)
   배포 모드: junction | merge-block | transform
   - repo = 단일 실체. 글로벌엔 Junction/병합블록/변환산출물만 생성.

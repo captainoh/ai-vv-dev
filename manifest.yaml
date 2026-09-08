@@ -1,5 +1,5 @@
 # ai_agent_skills — 타입형 배포 매니페스트 (Single Declaration Point)
-# 설계: documents/SDD/typed_manifest_design.md (rev.2)
+# 설계: documents/SDD/010_SDD_deploy.md (rev.2)
 # "무엇을(src) → 어디로(map) → 어떻게(mode/handler)" 를 선언한다. 설치기(install.ps1)가 이를 읽어 멱등 배포.
 version: 1
 

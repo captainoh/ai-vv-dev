@@ -783,7 +783,7 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
 
 
 # ── DD-TT-07 «만들지 않는다» — 중첩을 전후로 파악한다 ──────────────
-#    설계: SDD/tag_tool_design.md §7. 여기는 그 §7.3·§7.4 의 식을 그대로 옮긴다.
+#    설계: documents/SDD/050_SDD_tag_tool.md §7. 여기는 그 §7.3·§7.4 의 식을 그대로 옮긴다.
 
 def _alias_spans(line: str) -> list[tuple[int, int]]:
     """정상 Tag 표기의 «별명 구간» `[시작, 끝)` (`SDD` §7.2)."""

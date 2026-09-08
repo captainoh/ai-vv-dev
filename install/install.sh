@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ai_agent_skills 배포기 (macOS / Linux). manifest.yaml을 읽어 각 AI CLI 글로벌 경로로 멱등 배포.
-# 설계: documents/unified_skill_git_project/typed_manifest_design.md (rev.2)
+# 설계: documents/SDD/010_SDD_deploy.md (rev.2)
 # Windows는 install.ps1(Junction) 사용. 본 스크립트는 symlink 사용.
 #
 # 의존: yq (https://github.com/mikefarah/yq) — YAML 파서.

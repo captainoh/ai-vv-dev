@@ -92,12 +92,13 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 ### 경로-2:  skill 이 없어 **도구로 직행**하는 것
 
-|사람이 말하는 것|부르는 도구|skill|
-|---|---|---|
-|_「지금 뭘로 재고 있어」_|`check_docs.py --print-config`|⬜ 없다|
-|_「이 저장소 분포 보여 줘」_|`check_docs.py --metrics`|⬜ 없다|
-|_「닻 번호 뽑아」_|`gen_tags.py --mint`|(`doc-work` §1.7 이 안내)|
-|_「배포해」_|`install/sync_all.ps1`|🔴 **없다**|
+| 사람이 말하는 것         | 부르는 도구                         | skill                  |
+| ----------------- | ------------------------------ | ---------------------- |
+| _「지금 뭘로 재고 있어」_   | `check_docs.py --print-config` | ⬜ 없다                   |
+| _「이 저장소 분포 보여 줘」_ | `check_docs.py --metrics`      | ⬜ 없다                   |
+| _「닻 번호 뽑아」_       | `gen_tags.py --mint`           | (`doc-work` §1.7 이 안내) |
+| _「배포해」_           | `install/sync_all.ps1`         | 🔴 **없다**              |
+| _「규격 저장소를 이어 줘」_ | `install.ps1 -LinkSpecRepoInto` | ([`Guide/adopt`](adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 안내) |
 
 **마지막 줄이 빈자리입니다** — `OC-0008`(배포)은 **시나리오는 있는데 안내할 skill 이 없습니다.** 절차를 `Guide/` 가 대신 갖고 있습니다.
 
@@ -135,7 +136,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 | 사건                  | 도는 것                        | 무엇을 알리나             |
 | ------------------- | --------------------------- | ------------------- |
-| `SessionStart`      | `session_handoff_notice.py` | 이어갈 작업이 있나          |
+| `SessionStart`      | `session_handoff_notice.py` | 이어갈 작업이 있나 · **끊긴 링크가 있나**          |
 | `PostToolUse`       | `doc_check_notice.py`       | 방금 고친 문서가 규격에 맞나    |
 | `Stop`              | `surface_check_notice.py`   | 고친 **문장**을 검토기에 묻는다 |
 | `Stop`              | `check_answer.py`           | **이 답변**이 형식 규약에 맞나 |
@@ -157,7 +158,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 다중·품은 | `OC-0015`~`0020` | 🟢 `subtree-absorb` + `sync_subtree.ps1` |
 | 절 이사 | `OC-0021`~`0023` | `gen_tags --sync-refs` |
 | 규격버전 | `OC-0024`~`0026`·`0028` | 🟢 `doc-edition` + `edition_step.py` · `검사 D46` |
-| 경로 무결성 | `OC-0027` | `검사 D41`~`D45` |
+| 경로 무결성 | `OC-0027` | 🟢 `검사 D41`~`D43` |
 | 작업공간 위상 | `OC-0029` | 🟢 `hook H1`(끊긴 링크) · `install.ps1 -LinkSpecRepoInto` |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
@@ -232,7 +233,11 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점|상태|
 |---|---|---|
-|`OC-0027` script 가 이름을 따라간다|`검사 D41`~`D45`|🔴 **지금 만들어지는 중**|
+|`OC-0027` script 가 이름을 따라간다|`검사 D41`~`D43`|🟢 **돈다**(2026-09-07)|
+
+> **`D44`·`D45` 는 «만들지 않았다»** — `D44` 는 대상 셋이 다 사라졌고, `D45` 는
+> `check_change_contract.contract_health()` 가 **이미 하고 있었다**(2026-09-07 실측).
+> 판정은 [`SDD §14.4`](../SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> 가 갖는다.
 
 ### 묶음 10 · 작업공간 위상
 
@@ -280,7 +285,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | script                      | 언제          | 시나리오         |
 | --------------------------- | ----------- | ------------ |
 | `doc_check_notice.py`       | 파일을 고친 그 자리 | `OC-0002` 계열 |
-| `session_handoff_notice.py` | 세션 시작       | `OC-0002`    |
+| `session_handoff_notice.py` | 세션 시작       | `OC-0002`·**`OC-0029`**    |
 | `session_close_notice.py`   | 세션 종료       | `OC-0002`    |
 | `surface_check_notice.py`   | 문서를 고친 뒤    | `OC-0011`    |
 | `check_answer.py`           | 매 턴         | `OC-0010`    |
@@ -357,7 +362,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 | 사건 | 도는 것 | 무엇을 알리나 |
 |---|---|---|
-| `SessionStart` | `session_handoff_notice.py` | 이어갈 작업이 있나 |
+| `SessionStart` | `session_handoff_notice.py` | 이어갈 작업이 있나 · **끊긴 링크가 있나** |
 | `PostToolUse` | `doc_check_notice.py` | 방금 고친 문서가 규격에 맞나 |
 | `Stop` | `surface_check_notice.py` | 고친 **문장**을 검토기에 묻는다 |
 | `Stop` | `check_answer.py` | **이 답변**이 형식 규약에 맞나 |
@@ -441,6 +446,14 @@ Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ---
 
 ## 변경이력
+
+- **2026-09-08 (4차)** — **`hook H1` 의 몫이 둘임을 세 표에 반영했다** — 경로-4 · §4.3 · §7.
+  종전에는 세 곳이 다 「이어갈 작업이 있나」 하나만 적어, **끊긴 링크 알림이 지도에 없었다.**
+  경로-2 에 *「규격 저장소를 이어 줘」* 한 줄을 열었다 — 안내는 skill 이 아니라 `Guide` 가 한다.
+  🔴 **묶음 9 가 «없는 검사» 를 가리키고 있었다** — `검사 D44`·`D45` 는 만들지 않았는데
+  요약 표와 상세부가 `D41`~`D45` 로 적고 상태도 「지금 만들어지는 중」에 멎어 있었다.
+  판정 근거를 [`SDD §14.4`](../SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> 로 걸었다.
+  경위: [`spec_repo_link`](../Works/spec_repo_link/walkthrough.md)<!--r623790629797-->
 
 - **2026-09-08 (3차)** — **묶음 10 의 진입점이 «⬜» 에서 둘로 찼다.**
   `hook H1` 이 끊긴 링크를 알리고, `install.ps1 -LinkSpecRepoInto` 가 링크를 만든다.

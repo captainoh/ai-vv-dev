@@ -261,17 +261,18 @@ tag: t185390181258
 | OC-0013 | `569795094030` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0013 · 빈 project 에 seed 를 심는다 | 25 |
 | OC-0014 | `576518128301` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0014 · 문서를 가진 project 를 체계로 옮긴다 | 9 |
 | OC-0015 | `424111690187` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0015 · 다중 project 운영 — 나란히 둔 저… | 31 |
-| OC-0016 | `812783168718` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 31 |
+| OC-0016 | `812783168718` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 32 |
 | OC-0017 | `178794841090` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0017 · module을 품은 저장소와 module … | 21 |
 | OC-0018 | `645030123654` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0018 · 일반 project 가 규격 저장소의 절을… | 4 |
 | OC-0019 | `488470910633` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0019 · Top 에서 고친 module 문서를 단독… | 5 |
 | OC-0020 | `340484080144` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0020 · module 이 «자기 자신» 을 가리킨 … | 2 |
-| OC-0021 | `815817857745` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0021 · 자기 루트 안에서 절이 이사한다 | 2 |
+| OC-0021 | `815817857745` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0021 · 자기 루트 안에서 절이 이사한다 | 4 |
 | OC-0022 | `114099798263` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0022 · 형제 루트의 절이 이사한다 | 5 |
-| OC-0023 | `882732763019` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0023 · 규격 저장소의 절이 이사한다 | 2 |
-| OC-0024 | `558018616921` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 7 |
-| OC-0025 | `171016481964` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 6 |
-| OC-0026 | `432672906778` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 8 |
+| OC-0023 | `882732763019` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0023 · 규격 저장소의 절이 이사한다 | 3 |
+| OC-0024 | `558018616921` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 9 |
+| OC-0025 | `171016481964` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 7 |
+| OC-0026 | `432672906778` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 10 |
+| OC-0027 | `601150230046` |  |  | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0027 · 문서가 이사하고 script 가 그 이름을… | 3 |
 | Project_Task | `589388193006` |  |  | [Project_Task.md](../Project_Task.md) | (파일) | 36 |
 | Q-1 | `852319586767` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-114 | `456630641282` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |

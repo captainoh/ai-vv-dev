@@ -108,6 +108,7 @@ skills/
 | 2026-08-27 (2차) | **세 skill 의 규칙 11 을 실물에 맞췄다** — 신설 경위는 «그 문서의 변경이력» | [`Works/requirement_origin_placement`](../../../Works/requirement_origin_placement/walkthrough.md)<!--r871194615260--> |
 | 2026-08-27 | **`doc-work` §2.3 에 「둘째 칸은 목적」 한 줄**(체계 `v8.149`) | [`Works/queue_purpose_column`](../../../Works/queue_purpose_column/walkthrough.md)<!--r197991601473--> |
 | 2026-08-14 | 두 skill 절에 **`check_all` 7단계**(작업공간 축) 등재 | [Phase 6](feature_task/phase_06.md)<!--r955806639440--> |
+| 2026-09-08 (3차) | **`doc-work` 종료 모드에 `### 2.0` 신설** — 사슬을 «맨 앞» 에서 묻는다. `OCD` 행과 「부를 skill」 열을 더했다 | [Phase 185](feature_task/phase_185.md)<!--r767311718616--> |
 
 **2026-08-01 항목이 이 폴더가 생긴 이유다.** 스킬을 고쳤는데 적을 자리가 없어
 **감시 층 폴더에 얹었다.** 앞으로 같은 변경은 여기 적는다.

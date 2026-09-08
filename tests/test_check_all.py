@@ -17,6 +17,23 @@ from helpers import REPO, TempRepo
 import check_all as A
 
 
+
+class TestSpecRepoRole(unittest.TestCase):
+    """「없음」은 저장소 역할로 갈린다 (2026-09-07 · `SR-97` · `SDD` §14.3).
+
+    🔴 같은 「없음」이 배포받는 저장소에서는 «정상» 이고 규격 저장소에서는 «개명» 이다.
+       한쪽으로만 보면 전자는 매번 울고 후자는 통과와 구별되지 않는다.
+    """
+
+    def test_the_spec_repo_is_the_one_hosting_the_rules(self):
+        with TempRepo() as r:
+            self.assertFalse(A.is_spec_repo(Path(r.root)))
+            (Path(r.root) / "documents" / "documentation_system").mkdir(parents=True)
+            self.assertTrue(A.is_spec_repo(Path(r.root)))
+
+    def test_this_repo_hosts_the_rules(self):
+        self.assertTrue(A.is_spec_repo(REPO))
+
 class TestSkipKeys(unittest.TestCase):
     """`SKIP_IF_MISSING` 의 열쇠는 «단계 이름» 이다 (2026-08-13)."""
 

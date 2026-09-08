@@ -199,6 +199,19 @@ SKIP_IF_MISSING = {
 SUBTREE_STEPS = {"8) 다중 루트", "9) module 발췌"}
 
 
+# 🔴 «없음» 은 저장소 역할에 따라 뜻이 갈린다 ([SR-97] · `SDD` §14.3).
+#    배포받는 저장소에 그 축이 없는 것은 «정상» 이고, 규격 저장소에서 없는 것은
+#    «옮겼거나 없어졌다» 다. 한쪽으로만 보면 전자는 매번 울고 후자는 통과와
+#    구별되지 않는다 — 2026-09-08 까지 뒤엣것이었다.
+def is_spec_repo(root: Path) -> bool:
+    """규격 저장소인가 — 체계를 «호스팅하는» 쪽이다 ([SR-84]).
+
+    🔴 판정을 `documentation_system/` 하나로 한다 — 그 폴더가 곧 규격 실물이고,
+       `SKIP_IF_MISSING` 이 가리키는 것 대부분이 그 저장소의 것이다.
+    """
+    return (root / "documents" / "documentation_system").is_dir()
+
+
 def has_subtree(root: Path) -> bool:
     """`git subtree add` 가 남긴 트레일러가 있나.
 
@@ -269,6 +282,13 @@ def main() -> int:
         root = args.root
         need = SKIP_IF_MISSING.get(label)
         if need and not (Path(root) / need).exists():
+            if is_spec_repo(Path(root)):
+                # 🔴 규격 저장소에는 그것이 «있어야 한다» — 없으면 개명·이동이다.
+                #    건너뛰면 그 단계가 꺼진 것과 통과가 화면에서 같아진다 ([SR-97]).
+                results.append((label, 1,
+                                f"{need} 이 없다 — 규격 저장소인데 없다. "
+                                "옮겼거나 이름이 바뀌었나? SKIP_IF_MISSING 의 경로를 새 자리로 고친다"))
+                continue
             tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE
                     else "이 저장소에는 해당 없음")
             results.append((label, None, f"{need} 이 없다 — {tail}"))

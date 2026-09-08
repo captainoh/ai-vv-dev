@@ -5624,6 +5624,12 @@ SOURCE_LANGS = (
           r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$]\w*)\s*=[^=]",
           r"^\s*(?:export\s+)?class\s+([A-Za-z_$]\w*)"))),
     ("html", (".html", ".htm"), _html_harvest),
+    # 🔴 2026-09-08 에 넣었다 ([SR-19]) — `install/install.sh` 가 목록 밖이라
+    #    그 파일의 «두 세대 전» 머리말을 `D43` 이 못 봤다. 언어가 목록에 없으면
+    #    그 파일을 읽는 검사가 통째로 «조용히 꺼진다».
+    ("shell", (".sh", ".bash"),
+     _rx((r"^\s*(?:function\s+)?([A-Za-z_]\w*)\s*\(\)",
+          r"^\s*(?:export\s+|readonly\s+)?([A-Za-z_]\w*)=[^=]"))),
 )
 LANG_EXTS = frozenset(e for _, exts, _ in SOURCE_LANGS for e in exts)
 # 🔴 확장자로 «언어» 를 고르고 그 언어의 규칙만 쓴다 — 평평하게 모으지 않는다

@@ -73,6 +73,11 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 문서가 **없다** | `doc-seed`    | `seed_docs.py` · `edition_step.py`            |
 | 문서가 **있다** | `doc-migrate` | `normalize_frontmatter.py` · `relink_docs.py` |
 
++ skill doc-seed 의 절차를 따라가다 보면 생긴다. (`edition_step.py --done` 이 `.doccheck.json`을 생성함. )
+ + `seed_docs.py` 는 문서가 없는 project 에 «생성기가 돌 최소한» 을 심습니다. 
+	 + 심는 것은 **문서 골격과 폴더뿐**입니다 — **설정 파일은 하나도 안 만듭니다**. 
+	 + 유형(제품형·module형·도구형)은 **사람이 고르고**, 도구는 그 범위대로 심기만 합니다.
+
 #### 2.5 저장소를 합친다
 
 | 사람이 말하는 것                             | skill            | 도구                            |

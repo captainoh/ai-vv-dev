@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-07
+updated: 2026-09-08
 status: reviewed
 entrypoint: directory
 tag: t745327132159
@@ -17,6 +17,7 @@ tag: t745327132159
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 460 | 2026-09-08 | [진입점 선언을 «크기» 가 아니라 «경계» 로 찾는다](completed_451_480/entry_2026-09-08_entrypoint_boundary.md)<!--r139488829707--> | — |
 | 451 | 2026-09-07 | [문서 체계의 규격버전 이행을 기계가 받게 했다](completed_451_480/entry_2026-09-07_doc_system_edition.md)<!--r368633738638--> | — |
 | 459 | 2026-09-08 | [규격버전이 밀리면 기계가 알린다](completed_451_480/entry_2026-09-08_edition_drift_alarm.md)<!--r401610439185--> | — |
 | 458 | 2026-09-07 | [설정 열쇠를 «유도» 하게 하고 문서 셋을 맞췄다](completed_451_480/entry_2026-09-07_config_key_enumeration.md)<!--r149463574057--> | — |

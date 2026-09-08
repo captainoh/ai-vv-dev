@@ -1882,18 +1882,36 @@ def in_doc_axis(root: Path, p: Path) -> bool:
 NUM_PREFIX = re.compile(r"^\d{2,3}[a-z]?_")
 
 
+ENTRYPOINT_LINE = re.compile(r"^entrypoint:\s*(file|directory)\s*$")
+FM_FENCE = "---"
+
+
 def _declares_entrypoint(p: Path) -> bool:
-    """그 파일이 `entrypoint` 를 선언했나 — 머리 400바이트만 읽는다.
+    """그 파일이 `entrypoint` 를 선언했나 — frontmatter «끝» 까지만 읽는다.
 
     🔴 이름으로 «유도하지» 않는다 (v8.181 · ADR-DS-0028).
        종전에는 `n[:-3] == p.parent.name` 한 줄이었는데, 실측(2026-09-06)에서
        그 유도가 파일 둘 이상인 폴더 **325개 중 32개**만 덮었다.
+
+    🔴 «크기» 가 아니라 «경계» 로 끊는다 (2026-09-08 · Q-221 · Phase 209).
+       종전에는 머리 400바이트만 읽었는데, frontmatter 가 자라면 선언이 창 밖으로
+       밀려 `검사 W10` 이 **엉뚱하게 파일명을 짚었다** — 2026-09-07·09-08 두 번 났다.
+       frontmatter 에는 이미 끝이 있으므로 닫는 `---` 까지만 읽으면 크기 물음이 사라진다.
+       상한을 다시 두지 않는다 — 안 닫힌 frontmatter 는 `검사 F1` 의 자리다.
     """
     try:
-        head = p.read_bytes()[:400].decode("utf-8", "replace")
+        with p.open(encoding="utf-8", errors="replace") as f:
+            if f.readline().rstrip("\r\n") != FM_FENCE:
+                return False              # frontmatter 가 없다 — 첫 줄에서 끝난다
+            for line in f:
+                line = line.rstrip("\r\n")
+                if line == FM_FENCE:
+                    return False          # 경계에 닿았다 — 본문은 안 본다
+                if ENTRYPOINT_LINE.match(line):
+                    return True
     except OSError:
-        return False
-    return bool(re.search(r"^entrypoint:\s*(file|directory)\s*$", head, re.M))
+        pass
+    return False
 
 
 def name_shape_ok(root: Path, p: Path) -> bool:

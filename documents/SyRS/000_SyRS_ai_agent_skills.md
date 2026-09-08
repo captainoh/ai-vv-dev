@@ -1,6 +1,5 @@
 ---
 type: syrs
-entrypoint: file
 implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0007, OC-0008, OC-0009, OC-0010, OC-0011,
               OC-0012, OC-0013, OC-0014, OC-0015, OC-0016,
@@ -10,6 +9,7 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0028]
 updated: 2026-09-08
 status: draft
+entrypoint: file
 tag: t689615740742
 source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
@@ -380,6 +380,11 @@ for d in skills/*/; do git log --diff-filter=A --format="%ad %f" --date=short -1
 경위: [320차](../Project_Task/completed_301_330/entry_2026-08-28_traceability_aggregate.md)<!--r463260656287-->
 
 ## 변경이력
+
+- **2026-09-08 (2차)** — frontmatter 의 `entrypoint: file` 을 **규격 차례(`status` 뒤)로
+  되돌렸다.** 09-07·09-08 두 번 다 이 줄을 **위로 밀어** 검사기의 400바이트 창을 피했는데,
+  그 창이 [Phase 209](../Implementation/rule_monitoring/doc_checker/feature_task/phase_209.md)<!--r594276032484--> 에서
+  **경계로 바뀌어** 피할 이유가 사라졌다. 그 줄이 끝나는 자리는 이제 **414바이트**다.
 
 - **2026-09-08** — **[SR-99]<!--r716963547236--> 신설** — [OC-0028]<!--r268253177679--> 이 낳은 요구다.
   **[SR-95]<!--r200851714892--> 를 «넓히지» 않았다** — 저쪽은 *「주고받기 직전에 두 저장소를」*

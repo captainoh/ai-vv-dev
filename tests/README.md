@@ -78,7 +78,8 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_check_answer.py` | `scripts/check_answer.py` — 측정·**로그**·등급 2층 | `SR-39` |
 | `test_doc_staleness.py` | `scripts/check_doc_staleness.py` — 근거 해시 | `SR-34` |
 | `test_print_config.py` | `--print-config` — 출처 **네 값** · 자리와 «없음» · 열쇠를 **유도**하는가 · **디스크에 안 쓴다** | `SR-72` |
-| `test_check_d44.py` | `검사 D46` — 밀림 발화 · 최신 침묵 · **`D35` 와 겹치지 않는가** | `SR-99` |
+| `test_check_d46.py` | `검사 D46` — 밀림 발화 · 최신 침묵 · **`D35` 와 겹치지 않는가** | `SR-99` |
+| `test_declares_entrypoint.py` | 진입점 선언을 **경계로** 찾나 — 재발 · 펜스 · frontmatter 없음 | `SR-32` |
 | `mutate.py` | **시험 자신** | — |
 | `helpers.py` | 경로 주입 · 합성 자료 | — |
 

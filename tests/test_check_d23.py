@@ -124,3 +124,31 @@ def test_partial_work_is_silent(tmp_path: Path) -> None:
 
 def test_plan_without_a_queue_row_is_silent(tmp_path: Path) -> None:
     assert _plan(tmp_path, "없다 — 사용자 지시(2026-08-25)") == []
+
+
+# ── ADR 갈래의 창을 frontmatter «뒤» 부터 센다 (Q-226 · 2026-09-08) ──
+LONG_FM = "---\n" + "".join(f"k{i}: v\n" for i in range(24)) + "---\n\n"
+
+
+def test_verdict_survives_a_long_frontmatter(tmp_path: Path) -> None:
+    """🔴 종전에는 원시 줄 30개라 frontmatter 가 자라면 판정이 창 밖으로 밀렸다.
+
+    그러면 그 ADR 이 «기각이 아닌 것» 으로 조용히 분류되어 지적이 «사라진다».
+    """
+    adr = LONG_FM + "# 0020 — 검사를 두지 않는다\n\n| **결정** | **두지 않는다.** 예정 98 |\n"
+    out = _codes(tmp_path, adr)
+    assert len(out) == 1 and out[0].code == "D23", out
+    assert "98" in out[0].message
+
+
+def test_verdict_in_prose_is_still_caught(tmp_path: Path) -> None:
+    """🔴 «좁아지지 않았나» 를 재는 자리다 — 이것이 이 변경의 진짜 방어다.
+
+    461차는 같은 병을 «머리글 표 구역» 으로 고쳤는데 여기 그 처방을 쓰면
+    `## 결정` 절의 산문을 놓쳐 탐지가 좁아진다(실측 12건). 표로 좁히면 이 시험이 운다.
+    """
+    adr = (HEAD + "# 0020 — 어떤 결정\n\n| 항목 | 내용 |\n|---|---|\n| **성격** | 박제 |\n"
+           "\n## 결정\n\n예정 98 이 낸 후보를 **만들지 않는다**.\n")
+    out = _codes(tmp_path, adr)
+    assert len(out) == 1 and out[0].code == "D23", out
+    assert "98" in out[0].message

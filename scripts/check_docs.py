@@ -5437,8 +5437,16 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
     seen: set[str] = set()
     for adr in sorted(docs_dir.rglob("Decisions/*.md")):
         a = load(adr, root)
-        head = [l for j, l in enumerate(a.lines[:ADR_HEAD_LINES])
-                if not a.in_fence[j]]
+        # 🔴 «크기» 를 frontmatter «뒤» 부터 센다 (Q-226 · 2026-09-08).
+        #    종전에는 원시 줄이라 frontmatter 가 자라면 판정 낱말이 창 밖으로 밀려
+        #    그 ADR 이 «기각이 아닌 것» 으로 조용히 분류됐다.
+        #    🔴 «머리글 표» 로 좁히지 «않는다» — 461차가 그 처방을 썼으나 여기는 대상이 다르다.
+        #       저쪽이 찾는 것은 표의 «한 행» 이고 이쪽은 판정 낱말 «아무 데나» 라,
+        #       표로 좁히면 `## 결정` 절의 산문을 놓쳐 탐지가 «좁아진다»(실측 12건).
+        #    이 꼴이 `HEAD_TABLE_SCAN` 을 쓰는 다른 다섯 자리와 같다 — 새 규칙이 아니라 합류다.
+        off = a.fm_end + 1
+        head = [l for j, l in enumerate(a.lines[off:off + ADR_HEAD_LINES])
+                if not a.in_fence[off + j]]
         text = chr(10).join(head)
         if not ADR_VERDICT.search(text):
             continue

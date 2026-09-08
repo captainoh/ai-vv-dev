@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import stat
 import sys
 from datetime import date
 from pathlib import Path
@@ -63,6 +64,47 @@ def age_days(fm: dict[str, str], name: str, today: date) -> int | None:
         except ValueError:
             continue
     return None
+
+
+REPARSE = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+
+
+def link_state(p: Path) -> str:
+    """그 자리가 «무엇인가» — 넷으로 가른다 (`SDD` §15.2.2 · DD-RM-33).
+
+    🔴 `exists()`·`is_dir()`·`is_symlink()` 로는 «못» 가른다 — 끊어진 junction 에서
+       셋 다 거짓이고, **junction 은 symlink 가 아니다**. reparse 비트만 「링크였다」를 남긴다.
+    🔴 POSIX 는 그 비트가 없어 `S_ISLNK` 로 떨어진다 — 링크를 «재는» 쪽은 그것으로 족하다.
+       «만드는» 쪽은 아직 정하지 않았다(`SDD` §15.3.1).
+    """
+    try:
+        st = os.lstat(p)
+    except OSError:
+        return "없다"
+    attrs = getattr(st, "st_file_attributes", None)
+    linked = bool(attrs & REPARSE) if attrs is not None else stat.S_ISLNK(st.st_mode)
+    if not linked:
+        return "실물"
+    return "산 링크" if p.exists() else "끊긴 링크"
+
+
+def dead_links(start: Path) -> list[Path]:
+    """작업공간의 «끊긴 링크» — 조용히 「없음」으로 읽히는 것을 짚는다 (`SDD` §15.2).
+
+    🔴 훑는 자리는 «두 층» 이다 — 세션이 작업공간 루트에 있을 수도, 그 아래
+       project 에 있을 수도 있다. 깊이 들어가지 않는다 — 링크는 project 층에 선다.
+    🔴 이름 목록을 선언하지 않는다([체계 §5.3.1]) — 끊긴 링크는 무엇이든 짚는다.
+    """
+    seen: dict[Path, None] = {}
+    for base in (start, start.parent):
+        try:
+            children = sorted(base.iterdir())
+        except OSError:
+            continue
+        for c in children:
+            if link_state(c) == "끊긴 링크":
+                seen[c] = None
+    return list(seen)
 
 
 def find_project(start: Path) -> Path | None:
@@ -108,6 +150,16 @@ def main() -> int:
         payload = {}
 
     start = Path(payload.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or ".").resolve()
+
+    # 🔴 재개 문서보다 «먼저» 본다 — 링크가 죽으면 그 뒤 판정이 전부 조용해진다.
+    #    재개 문서가 없는 프로젝트에서도 돌아야 하므로 아래 이른 반환보다 위에 둔다.
+    for d in dead_links(start):
+        print(f"[link] 끊긴 링크가 있다 — {d}")
+        print("  가리키던 곳이 사라졌다. 「이 저장소에 해당 없음」과 «다르다»(SR-101).")
+        print("  규격 저장소로 가는 링크라면 검사기·사전이 이 작업공간에서 «없는 것» 이 된다.")
+        print("  새 자리로 다시 걸거나, 안 쓰는 것이면 링크만 지운다 —")
+        print("    🔴 지울 때 -Recurse 를 쓰지 않는다. 가리키던 원본까지 지운다.")
+
     proj = find_project(start)
     if proj is None:
         return 0                                   # 이 프로젝트에는 재개 문서가 없다

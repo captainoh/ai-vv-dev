@@ -13,6 +13,9 @@
   frontmatter 스키마 / 중복 name / 댕글링 junction 점검.
 .PARAMETER ManifestPath
   manifest.yaml 경로(기본: repo 루트).
+.PARAMETER LinkSpecRepoInto
+  규격 저장소를 그 «작업공간» 안으로 링크한다(SR-103 · SDD §15.3). 자리는 «반드시» 준다 — 도구가 고르지 않는다.
+  멱등: 이미 같은 곳을 가리키면 아무것도 하지 않는다. 위험 셋을 먼저 본다(백업 폴더 · 저장소 추적 · 대상 실재).
 .PARAMETER Prune
   source에서 삭제·개명되어 사라진 stale 배포물을 target에서 제거(명시 옵션, 기본 비활성).
   안전장치: junction=링크만 제거(실폴더 보존) · copy=managed 전용경로 실폴더 제거 · transform=DO-NOT-EDIT 헤더의 SoT가 사라진 산출물만 제거.
@@ -29,7 +32,8 @@ param(
   [switch]$DryRun,
   [switch]$Validate,
   [string]$ManifestPath,
-  [switch]$Prune
+  [switch]$Prune,
+  [string]$LinkSpecRepoInto
 )
 
 Set-StrictMode -Version Latest
@@ -41,6 +45,55 @@ if (-not $ManifestPath) { $ManifestPath = Join-Path $RepoRoot 'manifest.yaml' }
 function Write-Step($m) { Write-Host "[ai-skills] $m" -ForegroundColor Green }
 function Write-Plan($m) { Write-Host "    - $m"      -ForegroundColor Cyan }
 function Write-Skip($m) { Write-Host "    (skip) $m" -ForegroundColor DarkGray }
+
+# --- 0a. 규격 저장소 링크 (SR-103 · SDD §15.3) ---
+# 🔴 이 모드는 manifest 를 읽지 않는다 — 배포가 아니라 «작업공간 위상» 이다. 마치면 곧장 끝낸다.
+if ($LinkSpecRepoInto) {
+  Write-Step "규격 저장소 링크: $RepoRoot -> $LinkSpecRepoInto"
+  $ws = $LinkSpecRepoInto
+  if (-not (Test-Path -LiteralPath $ws -PathType Container)) {
+    Write-Error "작업공간이 없다: $ws — 자리는 «사람이» 준다(SR-102)."
+  }
+  $ws = (Resolve-Path -LiteralPath $ws).Path
+  $link = Join-Path $ws (Split-Path -Leaf $RepoRoot)
+
+  # 위험 1 — 백업이 도는 폴더인가. 막지 않고 «묻는다» (자리는 사람의 몫이다).
+  if ($ws -match '(?i)OneDrive|Dropbox|Google ?Drive|iCloud') {
+    Write-Warning "백업이 도는 폴더로 보인다 — 링크를 두면 저장소가 통째로 올라갈 수 있다: $ws"
+  }
+  # 위험 2 — 저장소 추적에 드는가.
+  $gi = Join-Path $ws '.gitignore'
+  $leaf = Split-Path -Leaf $RepoRoot
+  if ((Test-Path (Join-Path $ws '.git')) -and
+      -not ((Test-Path $gi) -and ((Get-Content -Raw $gi) -match [regex]::Escape($leaf)))) {
+    Write-Warning "그 작업공간이 git 저장소인데 .gitignore 에 '$leaf' 가 없다 — 링크 내용이 추적된다."
+  }
+  # 위험 3 — 대상이 실재하는가. (자기 자신이므로 사실상 참이나 선언으로 남긴다)
+  if (-not (Test-Path -LiteralPath $RepoRoot -PathType Container)) {
+    Write-Error "가리킬 원본이 없다: $RepoRoot"
+  }
+
+  $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+  if ($existing) {
+    if ($existing.LinkType -ne 'Junction') {
+      Write-Error "그 자리에 «실물» 이 있다 — 덮지 않는다: $link"
+    }
+    # 🔴 StrictMode 가드 — Target 이 배열일 수도 문자열일 수도 있고, 못 풀면 $null 이 온다.
+    $tgt = @($existing.Target) | Select-Object -First 1
+    $tgtResolved = if ($tgt) { Resolve-Path -LiteralPath $tgt -ErrorAction SilentlyContinue } else { $null }
+    if ($tgtResolved -and $tgtResolved.Path -eq $RepoRoot) {
+      Write-Skip "이미 같은 곳을 가리킨다 (멱등): $link"   # 아무것도 하지 않는다
+      return
+    }
+    Write-Error "다른 곳을 가리키는 링크가 있다 — 사람이 판정한다: $link -> $($existing.Target)"
+  }
+
+  if ($DryRun) { Write-Plan "junction 생성 예정: $link -> $RepoRoot"; return }
+  New-Item -ItemType Junction -Path $link -Target $RepoRoot | Out-Null
+  Write-Plan "junction 생성: $link -> $RepoRoot"
+  Write-Plan '지울 때는 «링크만» 뗀다 — [System.IO.Directory]::Delete(<링크경로>) · -Recurse 를 쓰지 않는다'
+  return
+}
 
 # --- 0. YAML 모듈 ---
 if (-not (Get-Module -ListAvailable -Name 'powershell-yaml')) {

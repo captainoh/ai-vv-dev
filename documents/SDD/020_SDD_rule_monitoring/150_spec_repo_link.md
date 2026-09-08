@@ -122,7 +122,9 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 
 ### 15.3.1 여기서 정하지 않는 것
 
-- **POSIX** 는 symlink 다 — 판정 비트가 다르다. 그 장치를 쓸 때 정한다.
+- **POSIX 는 «재는» 쪽만 덮였다**(2026-09-08 정정) — reparse 비트가 없는 자리에서
+  표준 라이브러리 stat 의 S_ISLNK 로 떨어지므로 판정은 그대로 선다.
+  **만드는 쪽은 그 장치를 쓸 때 정한다**(사건 트리거) — `install.ps1` 은 PowerShell 이다.
 - **자동 탐지**는 하지 않는다 — 규격 저장소를 «찾아서» 걸어 주지 않는다([SR-102]<!--r558065856281-->).
 
 ---

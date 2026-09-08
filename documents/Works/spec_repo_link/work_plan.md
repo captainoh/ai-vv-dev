@@ -105,11 +105,14 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 
 | Phase | 무엇 | 자리 |
 |-------|------|------|
-| 1 | `OCD` 시나리오 신설 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> |
-| 2 | `SyRS` 요구 신설 · [SR-84]<!--r447547107633--> 개정 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> |
-| 3 | `SDD` 설계 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> |
-| 4 | 끊어진 링크 점검 구현 | [`hooks`](../../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093--> |
+| 1~3 | `OCD`·`SyRS`·`SDD` — 사슬 셋 | [`spec_layer` Phase 170](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_170.md)<!--r595326159127--> |
+| 4a | 끊긴 링크 점검 | [`hooks` Phase 153](../../Implementation/rule_monitoring/hooks/feature_task/phase_153.md)<!--r684799421510--> |
+| 4b | 링크를 **만드는 수단** | [`asset_sync` Phase 03](../../Implementation/deploy/asset_sync/feature_task/phase_03.md)<!--r715599507293--> |
 | 5 | `ADR` 박제 · 절차 문서 · `Q-223` 마감 | **여기(이 폴더)** |
+
+> **자리가 «넷» 이다** — 착수 때는 둘로 봤다. `install.ps1` 은 `deploy` Unit 의
+> [`asset_sync`](../../Implementation/deploy/asset_sync/feature_plan.md)<!--r709545326309--> 가 갖는 파일이라,
+> [SR-103]<!--r438116348378--> 을 넣으면서 셋째 자리가 열렸다.
 
 ## 5. 영향 범위 (연관 코드)
 
@@ -143,7 +146,7 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 | 게이트 | 무엇을 보나 |
 |:-:|---|
 | 1 | `OCD` — 흐름과 「어긋날 때」가 실제 실패를 담았나 |
-| 2 | `SyRS` — [SR-84]<!--r447547107633--> 를 **개정할 것인가 신설할 것인가** |
+| 2 | `SyRS` — **신설로 판정됐다**(`doc-syrs` §4.4 가 넓히기를 금한다) |
 | 3 | `SDD` — 재는 **자리**(hook · `check_all`)와 **등급** |
 | 4 | 구현 — 시험이 **네 상태를 다 덮나** |
 

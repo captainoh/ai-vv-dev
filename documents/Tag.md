@@ -400,7 +400,7 @@ tag: t299259570106
 | SR-94 | `243804936609` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 12 |
 | SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 19 |
 | SR-96 | `867273117757` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 9 |
-| SR-97 | `469274701523` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 15 |
+| SR-97 | `469274701523` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 14 |
 | SR-98 | `544005793947` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 3. `boundary` — 하지 않는 것 | 5 |
 | SR-99 | `716963547236` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 10 |
 | SyRS §1.1 규칙감시 | `867804687927` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.1 규칙 준수 감시 | 2 |

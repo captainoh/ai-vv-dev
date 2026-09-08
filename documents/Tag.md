@@ -41,7 +41,7 @@ tag: t299259570106
 | 0007_rule_monitoring_kickoff | `878035809022` |  | 수동 | [0007_rule_monitoring_kickoff.md](Decisions/0007_rule_monitoring_kickoff.md) | (파일) | 11 |
 | 0008_false_positive_layers | `905988907648` |  | 수동 | [0008_false_positive_layers.md](Decisions/0008_false_positive_layers.md) | (파일) | 13 |
 | 0009_vv_process_as_collaboration_model | `379897924270` |  | 수동 | [0009_vv_process_as_collaboration_model.md](Decisions/0009_vv_process_as_collaboration_model.md) | (파일) | 7 |
-| 000_OCD_ai_agent_skills | `268616193816` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | (파일) | 24 |
+| 000_OCD_ai_agent_skills | `268616193816` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | (파일) | 25 |
 | 000_SDD_ai_agent_skills | `480729162539` |  |  | [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md) | (파일) | 13 |
 | 000_SyRS_ai_agent_skills | `689615740742` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 46 |
 | 0010_pilot_hello_spec_exemption | `340398109046` |  | 수동 | [0010_pilot_hello_spec_exemption.md](Decisions/0010_pilot_hello_spec_exemption.md) | (파일) | 5 |
@@ -373,7 +373,7 @@ tag: t299259570106
 | SR-73 | `198006157012` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 2. 품질 요구 — 어떻게 해야 하나 | 19 |
 | SR-74 | `671060399648` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 18 |
 | SR-75 | `586499091243` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 39 |
-| SR-76 | `571424791715` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 21 |
+| SR-76 | `571424791715` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 22 |
 | SR-77 | `782320190186` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 37 |
 | SR-78 | `562298125501` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 16 |
 | SR-79 | `922773592341` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
@@ -388,11 +388,11 @@ tag: t299259570106
 | SR-88 | `621344577922` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 5 |
 | SR-89 | `482523507459` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
 | SR-90 | `285873312318` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 4 |
-| SR-91 | `920698034488` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 23 |
+| SR-91 | `920698034488` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 24 |
 | SR-92 | `928440498860` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
-| SR-93 | `929525379669` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 8 |
+| SR-93 | `929525379669` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 9 |
 | SR-94 | `243804936609` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
-| SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 13 |
+| SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 14 |
 | SR-96 | `867273117757` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 9 |
 | SR-97 | `469274701523` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
 | SR-98 | `544005793947` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 3. `boundary` — 하지 않는 것 | 5 |
@@ -1594,6 +1594,7 @@ tag: t299259570106
 | walkthrough | `442595072704` |  |  | [walkthrough.md](Works/surface_settled_sections/walkthrough.md) | (파일) | 6 |
 | walkthrough | `443198703741` |  |  | [walkthrough.md](Works/mint_in_procedure/walkthrough.md) | (파일) | 6 |
 | walkthrough | `444697190269` |  |  | [walkthrough.md](Works/baseline_file_scope/walkthrough.md) | (파일) | 6 |
+| walkthrough | `446240713488` |  |  | [walkthrough.md](Works/edition_drift_alarm/walkthrough.md) | (파일) | 3 |
 | walkthrough | `446967784745` |  |  | [walkthrough.md](Works/s1_candidate_verdict/walkthrough.md) | (파일) | 8 |
 | walkthrough | `447445888979` |  |  | [walkthrough.md](Works/helper_layer/walkthrough.md) | (파일) | 10 |
 | walkthrough | `447517062898` |  |  | [walkthrough.md](Works/module_chain_gaps/walkthrough.md) | (파일) | 4 |
@@ -1773,6 +1774,7 @@ tag: t299259570106
 | work_plan | `114496613023` |  |  | [work_plan.md](Works/completed_entry_checks/work_plan.md) | (파일) | 3 |
 | work_plan | `114497340530` |  |  | [work_plan.md](Works/declaration_still_true/work_plan.md) | (파일) | 4 |
 | work_plan | `119006272484` |  |  | [work_plan.md](Works/surface_c2_target/work_plan.md) | (파일) | 2 |
+| work_plan | `124300303612` |  |  | [work_plan.md](Works/edition_drift_alarm/work_plan.md) | (파일) | 2 |
 | work_plan | `125630853975` |  |  | [work_plan.md](Works/surface_s1_precision/work_plan.md) | (파일) | 8 |
 | work_plan | `128164531133` |  |  | [work_plan.md](Works/prefix_ref_retirement/work_plan.md) | (파일) | 6 |
 | work_plan | `134418051349` |  |  | [work_plan.md](Works/doc_system_rationale_extract/work_plan.md) | (파일) | 3 |
@@ -2250,6 +2252,7 @@ tag: t299259570106
 | work_task | `719508949003` |  |  | [work_task.md](Works/s1_candidate_verdict/work_task.md) | (파일) | 2 |
 | work_task | `720031809763` |  |  | [work_task.md](Works/handoff_baseline_transfer/work_task.md) | (파일) | 2 |
 | work_task | `728394951693` |  |  | [work_task.md](Works/alias_section_number_loss/work_task.md) | (파일) | 0 |
+| work_task | `729179697830` |  |  | [work_task.md](Works/edition_drift_alarm/work_task.md) | (파일) | 3 |
 | work_task | `731642861722` |  |  | [work_task.md](Works/syrs_rationale_extract/work_task.md) | (파일) | 1 |
 | work_task | `735042236041` |  |  | [work_task.md](Works/skills_axis_cleanup/work_task.md) | (파일) | 0 |
 | work_task | `739617631527` |  |  | [work_task.md](Works/surface_reproducibility/work_task.md) | (파일) | 1 |
@@ -2385,7 +2388,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` |  |  | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 9 |
 | 체계 §1.1 | `157026667174` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 996 |
+| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 997 |
 | 체계 §1.2.1 | `136815639996` | 체계 | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §11 | `219492372410` | 체계 | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 6 |
 | 체계 §11.1 | `118440139866` | 체계 | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 4 |
@@ -2433,7 +2436,7 @@ tag: t299259570106
 | 체계 §4.8.3 | `478213905566` | 체계 | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 80 |
 | 체계 §4.8.4 | `790833472978` | 체계 | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.4 `Works/work_plan.md` 예시 | 1 |
 | 체계 §4.8.7 | `336404081098` | 체계 | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.7 작업의 «마감 시점» (이 문서 v8.41) | 20 |
-| 체계 §4.8.8 | `135776853986` | 체계 | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 159 |
+| 체계 §4.8.8 | `135776853986` | 체계 | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 160 |
 | 체계 §4.9 | `467818249513` | 체계 | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.9 Reference / Guide | 7 |
 | 체계 §5 | `492945728626` | 체계 | 자동 | [050_format.md](documentation_system/050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 | 자동 | [050_format.md](documentation_system/050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 8 |

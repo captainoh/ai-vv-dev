@@ -27,6 +27,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 규격버전이 밀리면 드러나게 한다 (조율형) | 0단 착수 | [work_task](Works/edition_drift_alarm/work_task.md)<!--r729179697830--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -2,7 +2,7 @@
   "documents/Guide/adopt_in_new_workspace.md": {
     "scripts/seed_docs.py": "279a1c28cf6fc3983344a019ade48e1bd10e61a77169060edb1e885a1e9b7f4c",
     "scripts/check_all.py": "b4ba7673017bd850ce4d7e6c3a0d759ce99b75357d3cf409670b15c0a5d3f0f7",
-    "install/install.ps1": "c9643ee729fedf824970aba46843651283e12ad0cbe6633944d1c7dc1e8f2ea7",
+    "install/install.ps1": "e2697804d2d99df6203cc4e9cbd2588e0cfc04c3a8723ad8440ec9b746a5a806",
     "scripts/check_docs.py": "d02f3c960db06c7bfd27e1fed2bbf730ad2b2e7027f9e0a4307187a4340cf3a1",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
@@ -13,7 +13,7 @@
     "scripts/check_docs.py": "d02f3c960db06c7bfd27e1fed2bbf730ad2b2e7027f9e0a4307187a4340cf3a1"
   },
   "documents/Guide/install.md": {
-    "install/install.ps1": "c9643ee729fedf824970aba46843651283e12ad0cbe6633944d1c7dc1e8f2ea7",
+    "install/install.ps1": "e2697804d2d99df6203cc4e9cbd2588e0cfc04c3a8723ad8440ec9b746a5a806",
     "install/bootstrap_profile.ps1": "3c34b63f6579f2f55cb6085c3ca4309401d22b391700c039b64316fd2d35d47b",
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
     "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"

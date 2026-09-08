@@ -33,11 +33,15 @@ source: [hooks/hooks.json, hooks/session_handoff_notice.py, scripts/gen_tags.py,
 
 ### 15.1 그런데 «정체가 하나» 는 우연히 서 있다 🔴
 
-`workspace_dicts()` 가 `seen[p.resolve()]` 로 모으므로 링크로 온 사전과 실물로 온 사전이 **하나로 접힌다.**
-`external_entries()` 는 그 결과를 `d.relative_to(ws)` 에 넣어 **`ValueError` 로 걸러낸다.**
+**2026-09-08 확인** — `workspace_dicts()` 가 `seen[p.resolve()]` 로 모아 링크로 온 사전과
+실물로 온 사전을 **하나로 접고**, `external_entries()` 가 그 결과를 `d.relative_to(ws)` 에 넣어
+**`ValueError` 로 걸러낸다.**
 
 **그래서 1층(규격 사전)과 2층(밖 캐시)이 겹치지 않는다 — 다만 «설계» 가 아니라 «결과» 다.**
 `resolve()` 를 빼는 순간 겹친다.
+
+> **이 절은 «지금 그렇다» 를 적은 자리라 낡는다** — 위 두 함수가 바뀌면 근거가 사라진다.
+> 그래서 아래 시험이 **그 성질을 문장이 아니라 코드로** 붙든다.
 
 **대응: 시험으로 못 박는다.** 코드를 고치지 않고 **그 성질을 고정**한다 —
 링크를 건 임시 작업공간에서 사전이 **한 벌**로 잡히는지 잰다.
@@ -92,14 +96,19 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 
 ### 15.2.4 어디에 붙이나
 
-`hooks/session_handoff_notice.py` 옆이다 — `hook H1` 이 이미 세션 시작에 돌고,
-그 hook 이 작업공간을 훑는다. **새 hook 을 만들지 않는다** — 발화 집합이 부분집합이 된다.
+`hooks/session_handoff_notice.py` 옆이다 — **`hook H1` 이 세션 시작에 돌고 작업공간을 훑는다**
+(2026-09-08 확인 · `hooks.json` 의 `SessionStart` 선언).
+**새 hook 을 만들지 않는다** — 발화 집합이 부분집합이 된다.
 
 ---
 
 ## 15.3 링크를 만드는 수단 — [SR-103]<!--r438116348378--> 이행 (DD-RM-34) [DD-RM-34]<!--t606918594742-->
 
-**`install.ps1` 이 이미 junction 을 만들고 댕글링을 점검한다**(L348). **인자를 하나 여는 일이다.**
+**`install.ps1` 이 junction 을 만들고 댕글링을 점검한다** — **인자를 하나 여는 일이다.**
+
+> **2026-09-08 확인** — `Invoke-CopyItemDir` 옆의 junction 배포와,
+> `LinkType -eq 'Junction' -and -not (Test-Path $it.Target)` 로 재는 점검이 있다.
+> **줄 번호를 적지 않는다** — 밀린다. 찾을 때는 그 조건식으로 검색한다.
 
 | 무엇 | 규격 |
 |---|---|

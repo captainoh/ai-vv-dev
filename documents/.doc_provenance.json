@@ -19,8 +19,8 @@
     "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"
   },
   "documents/Guide/invocation_map.md": {
-    "documents/OCD/000_OCD_ai_agent_skills.md": "585cc633dd50f4fba74b1bfb694ffe5828218ba49293b567455998af1d277ac4",
-    "documents/Traceability.md": "6e8f9cdd6b35464ed0effbc501751ba9953ff710ef2de075dced6e919f0005f6",
+    "documents/OCD/000_OCD_ai_agent_skills.md": "7567e19fcaed179febaaf07e5fc19fabdd67fe86eb782ded7accaf78f4dc7927",
+    "documents/Traceability.md": "69f111ce0d58d703f3fb24242df4d27df6d1935afcc9ec0f39772e3126aed4bb",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "b4ba7673017bd850ce4d7e6c3a0d759ce99b75357d3cf409670b15c0a5d3f0f7",
     "skills/doc-work/SKILL.md": "e57d7dda41f7c57b8e283d792f260b83efd2c862a02a86ce8a464cba27e97c57"
@@ -92,14 +92,14 @@
     "documents/SDD/020_SDD_rule_monitoring/034_hook_session.md": "2739330e839c7ea231ecf80b41d07f2773693e9757ed2b40fd2c9c1a42ef403f"
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "57aba0648537e5309f0512691914519edda3ae673e212913768b42adc0189b3a"
+    "documents/SDD/020_SDD_rule_monitoring.md": "39413cfc1d853964541a91ab8bd31c6f79784d217dfd4a4dcda93da894e3bad9"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "e9c9051457c5ed11c70cb6d2d26408e6a7d23bddf20e3e63d7079fd5db389ae9",
     "documents/change_contract.common.yaml": "994f817f87f23e0496bd6fbc720d40997e472a55a61dab2c77a579ea9b22fdb0"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "57aba0648537e5309f0512691914519edda3ae673e212913768b42adc0189b3a"
+    "documents/SDD/020_SDD_rule_monitoring.md": "39413cfc1d853964541a91ab8bd31c6f79784d217dfd4a4dcda93da894e3bad9"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "31a15a02d9b350121ee3b50b589ec1739e3a2c6db33c4ec7615321b9583a2d86",
@@ -151,11 +151,11 @@
   },
   "documents/SDD/000_SDD_ai_agent_skills.md": {
     "documents/SDD/010_SDD_deploy.md": "442b89c94b17afc7e6e815f78f831f29a7326c23dc59b0ab9bfb2f4a8f12889c",
-    "documents/SDD/020_SDD_rule_monitoring.md": "57aba0648537e5309f0512691914519edda3ae673e212913768b42adc0189b3a",
+    "documents/SDD/020_SDD_rule_monitoring.md": "39413cfc1d853964541a91ab8bd31c6f79784d217dfd4a4dcda93da894e3bad9",
     "documents/SDD/030_SDD_skills.md": "6e47a578ef00e8086e80285b6dd2a1b7afa1b0049185291b4b0ed7d9d3556c13",
     "documents/SDD/040_SDD_documentation_system.md": "affdc6583f7d8f3cd439993a46d6a5e20f82a067eba8ea883263bb0283fa3a15",
     "documents/SDD/050_SDD_tag_tool.md": "0862cd713a83a401a0cbda91d86e4d0e30db546f45aceb8b4164ade8715ecf14",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "5b9e4f4410dda0110a9675f793f34ef78fc8fa6d13af3c33e2fdaa2747193ac3"
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "0b4d43a979472b7990adf42c4936190b53f686506dc89e3a4fac449009c56bc5"
   },
   "documents/SDD/020_SDD_rule_monitoring/020_overview.md": {
     "scripts/check_docs.py": "d02f3c960db06c7bfd27e1fed2bbf730ad2b2e7027f9e0a4307187a4340cf3a1",
@@ -239,5 +239,11 @@
     "documents/documentation_system/041_chain.md": "82cd994a3e06540afcb5a0262c685b0e957726762191a317c9eb90b4fe536304",
     "documents/documentation_system/042_non_chain.md": "7141196ccf9b3e86aa6ace113809a3a5f62ad6d4fbabf75e6e4a423b0c11051e",
     "documents/documentation_system/050_format.md": "0654b2c6650c085dbffb610af1ba36a936c9c08bb689e8c7bab43cb7ced2a6e6"
+  },
+  "documents/SDD/020_SDD_rule_monitoring/150_spec_repo_link.md": {
+    "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
+    "hooks/session_handoff_notice.py": "37bf1efc560c70915414b1b40f0bfb50412bd03c9de9c780bd9f2980c9c00738",
+    "scripts/gen_tags.py": "1452c8cd773b8ace7ca8116038f296524fc5ab0841b1a0dfd1adf4ef644f6e6d",
+    "install/install.ps1": "c9643ee729fedf824970aba46843651283e12ad0cbe6633944d1c7dc1e8f2ea7"
   }
 }

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-02
+updated: 2026-09-07
 status: draft
 tag: t682138365086
 source:
@@ -170,6 +170,15 @@ skills/
   경위: [`recall_gaps`](../../../Works/recall_gaps/walkthrough.md)<!--r215832105293-->
   같은 날 그 표의 합류 행을 **「절 닻 둘을 나란히 남긴다」**로 고쳤다 —
   `tag:` 라고 적으면 frontmatter 의 **파일 닻**으로 읽힌다(그 오독이 실제로 났다).
+
+- **2026-09-07** — **`검사 D41`·`D42`·`D43` 을 두 skill 의 검사 표에 등재했다**
+  (`doc-work` §3 · `doc-verify` §3). 셋 다 «선언이 없는 실물을 가리킨다» 를 잰다 —
+  hook 선언 · 배포 선언 · 소스 머리말이다.
+  🔴 **등재 누락을 `검사 D3` 가 그 자리에서 짚었다** — 등재처 넷 중 셋을 이름으로 냈다.
+  손으로 세지 않아도 되는 자리라 이 이력은 «무엇을 넣었나» 만 적는다.
+  상위: [DD-RM-28](../../../SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> ·
+  [Phase 205](../../rule_monitoring/doc_checker/feature_task/phase_205.md)<!--r573145764430--> ·
+  [Phase 206](../../rule_monitoring/doc_checker/feature_task/phase_206.md)<!--r287889905599-->
 
 - **2026-09-04** — **`검사 D36` 을 두 skill 의 검사 표에 등재하고**
   `doc-work` §1.7 생성기 차례에 **`--fuse-anchors`** 를 넣었다.

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-07
+updated: 2026-09-08
 status: reviewed
 tag: t888072314972
 source:
@@ -79,17 +79,24 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | ------------------------------------- | ---------------- | ----------------------------- |
 | *「subtree 로 흡수해」*·*「push-back 이 안 돼」* | `subtree-absorb` | `sync_subtree.ps1`·`gen_tags` |
 
+#### 2.6 규격을 따라간다
+
+| 사람이 말하는 것 | skill | 부르는 도구 |
+|---|---|---|
+| *「규격버전 올려」*·*「밀렸다는데 뭘 하지」* | `doc-edition` | `edition_step.py --next`·`--done` · `check_all` |
+
 ### 경로-2:  skill 이 없어 **도구로 직행**하는 것
 
 |사람이 말하는 것|부르는 도구|skill|
 |---|---|---|
-|_「규격버전 올려」_|`edition_step.py --next`·`--done`|🔴 **없다**|
 |_「지금 뭘로 재고 있어」_|`check_docs.py --print-config`|⬜ 없다|
 |_「이 저장소 분포 보여 줘」_|`check_docs.py --metrics`|⬜ 없다|
 |_「닻 번호 뽑아」_|`gen_tags.py --mint`|(`doc-work` §1.7 이 안내)|
 |_「배포해」_|`install/sync_all.ps1`|🔴 **없다**|
 
-**첫 줄과 마지막 줄이 빈자리입니다** — `OC-0025`(규격버전 이행)와 `OC-0008`(배포)는 **시나리오는 있는데 안내할 skill 이 없습니다.** 절차를 `Guide/` 가 대신 갖고 있습니다.
+**마지막 줄이 빈자리입니다** — `OC-0008`(배포)은 **시나리오는 있는데 안내할 skill 이 없습니다.** 절차를 `Guide/` 가 대신 갖고 있습니다.
+
+**규격버전 자리는 2026-09-08 에 메워졌습니다** — 위 §2.6 의 `doc-edition` 이 그 자리입니다.
 
 ### 경로-3 : 사람이 **직접** 하는 것
 
@@ -144,8 +151,9 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 채택 | `OC-0012`~`0014` | 🟢 `doc-seed` · `doc-migrate` + `seed_docs.py` |
 | 다중·품은 | `OC-0015`~`0020` | 🟢 `subtree-absorb` + `sync_subtree.ps1` |
 | 절 이사 | `OC-0021`~`0023` | `gen_tags --sync-refs` |
-| 규격버전 | `OC-0024`~`0026` | `edition_step.py` · `gen_migration_table` |
-| 경로 무결성 | `OC-0027` | `검사 D41`~`D45` |### 묶음 1 · 조회 — 사람이 묻는다
+| 규격버전 | `OC-0024`~`0026`·`0028` | 🟢 `doc-edition` + `edition_step.py` · `검사 D46` |
+| 경로 무결성 | `OC-0027` | `검사 D41`~`D45` |
+
 ### 묶음 1 · 조회 — 사람이 묻는다
 
 |OC|무엇을 묻나|진입점|
@@ -191,6 +199,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |---|---|---|
 |`OC-0015` 나란한 저장소|—|`check_docs --all-roots` · `검사 D35`|
 |`OC-0016` 품은 module|🟢 **`subtree-absorb`**|`gen_module_task` · `check_all` 9단계|
+| 〃         | `doc-edition`                             | `OC-0025`·`0028`        |
 |`OC-0017` 닻 충돌|`subtree-absorb`|`gen_tags` · `sync_subtree.ps1`|
 |`OC-0018` 규격 저장소 절|—|`gen_tags --external` · `검사 D37`|
 |`OC-0019` push-back|`subtree-absorb`|`gen_tags` · `sync_subtree.ps1`|
@@ -209,8 +218,9 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |OC|진입점|
 |---|---|
 |`OC-0024` 판이 오른다|`gen_changelog_index` · `gen_migration_table`|
-|`OC-0025` 단독 저장소를 올린다|**`edition_step.py`**|
+|`OC-0025` 단독 저장소를 올린다|🟢 **`doc-edition`** + `edition_step.py`|
 |`OC-0026` 양방향|`edition_step` · `sync_subtree.ps1`|
+|`OC-0028` 밀린 것을 알린다|`검사 D46` → 🟢 **`doc-edition`**|
 
 ### 묶음 9 · 경로 무결성
 
@@ -233,6 +243,8 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 〃         | `change-contract`                         | 장치를 들일 때                |
 | **미매핑**   | `wiki-compile`·`wiki-consult`             | ⬜ `OCD`·`SyRS` **0건**   |
 | 〃         | `pandoc-slide-optimizer`·`pilot-hello`    | ⬜ 〃                     |
+
+**`doc-edition` 은 시나리오형 자리에 있으나 «새 기능» 을 안 가져왔다** — 새 기능은 `검사 D46` 쪽이고 skill 은 절차만 안내한다. 그래서 요구도 [SR-36]<!--r819939602229--> 이 그대로 받는다.
 
 **상시형이 `OCD` 에 안 나오는 이유가 문서에 적혀 있습니다** — `SyRS` 가 _「skill 이름을 딴 요구를 쓰지 않는다 … 안내형 skill 은 새 기능이 없다」_ 로 정하고, [SR-36] <!--r819939602229-->하나가 그것들을 통째로 받습니다.
 ### 4.2 도구 — 넓이 순
@@ -296,7 +308,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 - 상시형 열셋은 [SR-36]<!--r819939602229--> **한 줄**이 통째로 받는다
 - 결과: 상시형에 대해서는 *「무엇을 약속했나」* 를 **개별로 물을 수 없다**
 
-## 6. skill 열여섯 — 「사용 시점」이 곧 라우팅 표
+## 6. skill 목록 — 「사용 시점」이 곧 라우팅 표
 
 **AI 는 `description` 의 이 한 줄만 보고 고른다.** 그래서 이것이 진입점 선언이다.
 
@@ -314,6 +326,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | `doc-migrate` | 다른 project 에 체계를 들일 때 · 흡수 뒤 재배치할 때 |
 | `subtree-absorb` | 흡수할 때 · 되돌려 보낼 때 · 「push-back 이 안 된다」 |
 | `change-contract` | 장치를 처음 들일 때 · 규칙을 추가할 때 |
+| `doc-edition` | `검사 D46` 이 「밀렸다」고 알렸을 때 · 규격 판을 올린 뒤 · 새 project 에 첫 값을 적을 때 |
 
 **`doc-seed` 와 `doc-migrate` 는 서로를 가리킨다** —
 각자의 한 줄 끝에 *「대상이 아니다 — 그쪽은 …가 맡는다」* 가 붙어 있다.
@@ -381,15 +394,16 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 반대로 **세션이 둘일 때 이 도구를 돌리면 남의 작업까지 훑는다** —
 저장소 전체를 대상으로 하기 때문이다.
 
-## 10. 빈자리 셋
+## 10. 빈자리 — 둘 남았다
 
 | 빈자리 | 지금 어떻게 메우나 |
 |---|---|
-| 규격버전 이행 skill | [`Guide`](adopt_in_new_workspace.md)<!--r915970382932--> + `edition_step.py` 직접 |
 | 배포 skill | [`Guide/install`](install.md)<!--r701349874799--> + `sync_all.ps1` 직접 |
 | `pandoc-slide-optimizer` | 🔴 반대 — **skill 은 있는데 요구·시나리오가 없다** |
 
-**앞 둘이 하필 자주 하는 일이다.** 자주 하는 일일수록
+**규격버전 이행 자리는 2026-09-08 에 메워졌다** — `doc-edition` 이 섰다.
+
+**남은 배포 자리가 하필 자주 하는 일이다.** 자주 하는 일일수록
 *「알고 있으니 skill 이 필요 없다」* 로 미뤄지는데, 이 저장소의 규칙 문서들이
 반복해 경고하는 것이 정확히 그 반대다 —
 **아는 것과 그 순간에 떠오르는 것은 다르다.**
@@ -411,6 +425,13 @@ Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ---
 
 ## 변경이력
+
+- **2026-09-08** — **`검사 D46` 과 `doc-edition` 을 반영했다.** 「규격버전 올려」가
+  경로-2(도구 직행)에서 **경로-1(§2.6)** 으로 옮겨졌고, 빈자리가 셋에서 둘로 줄었다.
+  함께 고친 것 — 묶음 8 에 `OC-0028` · §4.1 에 `doc-edition` · §6 표에 한 줄.
+  **§6 제목에서 개수를 뺐다** — §11 이 *「개수를 본문에 박지 않는다」* 로 이미 정하고 있었다.
+  🔴 **`doc-edition` 은 시나리오형 자리에 있으나 새 기능이 없다** — 새 기능은 검사 쪽이다.
+  경위: [`edition_drift_alarm`](../Works/edition_drift_alarm/walkthrough.md)<!--r446240713488-->
 
 - **2026-09-07** — 최초 작성. 두 관점(사람 → AI → skill·도구 · 시나리오 → 진입점)을
   한 문서로 묶었다. **요약부와 상세부를 나눈 것**은 읽는 목적이 갈리기 때문이다 —

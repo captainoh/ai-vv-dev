@@ -128,6 +128,10 @@ python <ai_agent_skills>/scripts/check_change_contract.py --root .
 
 ```bash
 python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --update
+
+# 근거 하나만 읽었으면 그 하나만 찍는다 — 남의 것과 섞였을 때도 같다
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root . \
+       --file <내 문서> --source <읽은 근거> --update
 ```
 
 > **문서를 «실제로 고친 뒤에만» 돌린다.** 읽지 않고 갱신하면 **거짓 신선**이 된다 —

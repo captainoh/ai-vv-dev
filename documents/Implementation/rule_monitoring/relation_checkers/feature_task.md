@@ -46,6 +46,7 @@ tag: t766860068899
 | 87 | [신선도 기준선에 «부분 갱신» 을 열었다](feature_task/phase_87.md)<!--r801969577718--> | 🟢 |
 | 88 | [「사라진 것」을 계산해 같은 파일 안을 연다](feature_task/phase_88.md)<!--r214679206556--> | 🟢 |
 | 89 | [Phase — 시험의 «Feature 축» 과 죽어 있던 정규식 🟢 (2026-08-28)](feature_task/phase_89_test_feature_axis.md)<!--r139613014942--> | 🟢 |
+| 90 | [부분 갱신의 단위를 «근거» 로 좁힌다 (2026-09-08)](feature_task/phase_90_source_scope.md)<!--r835361210280--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

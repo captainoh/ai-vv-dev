@@ -33,7 +33,7 @@ tag: t401610439185
 | `OCD` | [OC-0028]<!--r268253177679--> — 기계가 시작하는 편은 이것이 **둘째**다 |
 | `SyRS` | [SR-99]<!--r716963547236--> — [SR-95]<!--r200851714892--> 를 **넓히지 않고 신설**했다 |
 | `SDD` | `020` §5.8(`DD-RM-31`) — `040` 이 아니다 |
-| 구현 | `검사 D46`(Phase 208) · `doc-edition`(Phase 184) |
+| 구현 | `검사 D46` — [Phase 208](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_208.md)<!--r711492282138--> · `doc-edition` — [Phase 184](../../Implementation/skills/doc_procedure/feature_task/phase_184.md)<!--r857902425538--> |
 
 ## 가장 값진 것 — 「비어 있음」과 「풀려 있음」은 다르다
 

@@ -527,9 +527,15 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루�
 
 ```bash
 python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <내 문서> --update
+
+# 🔴 그 문서의 근거가 «둘 이상» 바뀌었는데 하나만 읽었다면 — 그 하나만 찍는다
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> \
+       --file <내 문서> --source <읽은 근거> --update
 ```
 
 **«읽은 것만 찍는다»** — 전량 `--update` 는 남의 문서에도 검토 도장을 찍는다.
+**`--file` 만으로는 반쪽이다** — 읽은 것은 **문서**인데 찍히는 것은 **근거**다.
+근거가 둘 이상 함께 바뀌면 도구가 **그 자리에서 알린다** — 그때 `--source` 로 좁힌다.
 **경고 기준선에는 이 모드가 없다** — 그쪽은 **총계**라 한 파일로는 판정이 성립하지 않는다.
 그래서 `check_docs.py --file` 은 기준선을 **아예 안 건드린다.**
 

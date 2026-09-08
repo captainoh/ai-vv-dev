@@ -16,6 +16,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -256,6 +258,119 @@ class PartialUpdate(unittest.TestCase):
             rc = S.run(r.root, ["documents"], r.baseline, update=True,
                        as_json=False, only=str(plain))
             self.assertEqual(rc, 2, "대상이 아니면 거절한다")
+
+
+class SourceScope(unittest.TestCase):
+    """Q-219 — 부분 갱신의 «단위» 가 문서가 아니라 «근거» 인가 (Phase 90).
+
+    🔴 이 시험이 지키는 것은 «안 읽은 것을 안 찍는 것» 이다.
+       종전에는 `--file X --update` 가 X 의 근거를 «통째로» 다시 찍어,
+       근거 둘이 함께 바뀐 문서에서 읽지 않은 근거까지 신선해졌다.
+       `SR-34` 의 검증 칸(*「안 고친 것은 안 뜨는가」*)을 그 자리에서 깬다.
+
+    🔴 조용한 결함이라 짝으로 둔다 — 안 바뀐 근거는 다시 찍어도 «해시가 같아»
+       흔적이 없다. 그래서 «둘이 함께 바뀐» 조건을 시험이 직접 만든다.
+    """
+
+    TWO = """---
+type: sdd
+updated: 2026-09-08
+status: reviewed
+source:
+  - scripts/engine.py
+  - scripts/second.py
+---
+
+# 근거가 둘인 설계
+
+본문.
+"""
+
+    def _two_source_repo(self, r: "Repo") -> Path:
+        """`design.md` 를 근거 «둘» 짜리로 바꾸고 둘째 근거를 만든다."""
+        r.doc.write_bytes(self.TWO.encode("utf-8"))
+        second = r.root / "scripts" / "second.py"
+        second.write_bytes(b"z = 1\n")
+        return second
+
+    def _stamp(self, r: "Repo", sources: list[str] | None):
+        return S.run(r.root, ["documents"], r.baseline, update=True, as_json=False,
+                     only=str(r.doc), only_sources=sources)
+
+    def test_named_source_is_stamped_and_the_other_stays_stale(self):
+        """🔴 이 결함 자체 — 하나만 읽었으면 하나만 찍힌다."""
+        with Repo() as r:
+            second = self._two_source_repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")            # 근거 둘이 «함께» 바뀐다
+            second.write_bytes(b"z = 2\n")
+
+            self._stamp(r, ["scripts/engine.py"])
+
+            base = json.loads(r.baseline.read_text(encoding="utf-8"))["documents/design.md"]
+            self.assertEqual(base["scripts/engine.py"], S.sha256_of(r.src),
+                             "읽은 근거는 찍혀야 한다")
+            self.assertNotEqual(base["scripts/second.py"], S.sha256_of(second),
+                                "🔴 안 읽은 근거가 함께 찍히면 «거짓 신선» 이다")
+            self.assertEqual(r.check(), 1, "🔴 남은 근거는 여전히 STALE 이어야 한다")
+
+    def test_without_source_scope_the_old_behaviour_stands(self):
+        """종전 명령(`--file` 만)은 그대로 돈다 — 옛 절차를 세우지 않는다."""
+        with Repo() as r:
+            second = self._two_source_repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            second.write_bytes(b"z = 2\n")
+
+            self._stamp(r, None)
+            self.assertEqual(r.check(), 0, "둘 다 찍혀 조용해진다")
+
+    def test_other_docs_survive_source_scope(self):
+        """Q-126 이 세운 것을 안 깨뜨린다 — 남의 문서가 날아가지 않는다."""
+        with Repo() as r:
+            other = r.root / "documents" / "other.md"
+            other.write_bytes(DOC2.encode("utf-8"))
+            (r.root / "scripts" / "other.py").write_bytes(b"y = 1\n")
+            self._two_source_repo(r)
+            r.snapshot()
+            before = json.loads(r.baseline.read_text(encoding="utf-8"))
+
+            r.src.write_bytes(b"x = 2\n")
+            self._stamp(r, ["scripts/engine.py"])
+
+            after = json.loads(r.baseline.read_text(encoding="utf-8"))
+            self.assertEqual(len(after), 2, "🔴 남의 문서가 사라지면 안 된다")
+            self.assertEqual(before["documents/other.md"], after["documents/other.md"])
+
+    def test_source_that_is_not_declared_is_refused(self):
+        """맞지 않는 근거를 «조용히» 넘기지 않는다 — 안 찍고 안 알리면 찍은 줄 안다."""
+        with Repo() as r:
+            self._two_source_repo(r)
+            r.snapshot()
+            rc = self._stamp(r, ["scripts/없는것.py"])
+            self.assertEqual(rc, 2, "그 문서의 근거가 아니면 거절한다")
+
+    def test_it_warns_when_two_changed_sources_are_stamped_together(self):
+        """알림 — 좁히지 «않았는데» 바뀐 근거가 둘 이상이면 그 자리에서 말한다."""
+        with Repo() as r:
+            second = self._two_source_repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            second.write_bytes(b"z = 2\n")
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self._stamp(r, None)
+            self.assertIn("거짓 신선", buf.getvalue(), "🔴 함께 찍었다는 것을 밝혀야 한다")
+
+            # 좁혔으면 그 알림은 «뜨지 않는다» — 늘 뜨면 신호가 갉힌다
+            r.src.write_bytes(b"x = 3\n")
+            second.write_bytes(b"z = 3\n")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self._stamp(r, ["scripts/engine.py"])
+            self.assertNotIn("거짓 신선", buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

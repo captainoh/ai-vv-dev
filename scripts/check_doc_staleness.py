@@ -239,7 +239,8 @@ def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool)
 
 
 def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
-        as_json: bool, only: str | None = None) -> int:
+        as_json: bool, only: str | None = None,
+        only_sources: list[str] | None = None) -> int:
     docs = collect_source_docs(root, scan_dirs)
 
     # 🔴 «부분» 모드 — 그 문서 하나만 본다 (Q-126 · 294차).
@@ -254,13 +255,36 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
             return 2
         docs = {rel: docs[rel]}
 
+        # 🔴 «맞지 않는 근거» 를 조용히 넘기지 않는다 (Q-219).
+        #    빈 채로 지나가면 「찍었다」고 읽히는데 아무것도 안 찍힌다.
+        if only_sources:
+            known = set(docs[rel])
+            unknown = [x for x in only_sources if x not in known]
+            if unknown:
+                print(f"[신선도] --source 가 그 문서의 근거가 아니다: {', '.join(unknown)}")
+                print(f"  {rel} 이 선언한 근거: {', '.join(sorted(known))}")
+                return 2
+
+    baseline = load_baseline(baseline_path)
+
     if update:
         # 🔴 부분 모드면 «기존 기준선을 읽어» 그 문서만 갈아 끼운다.
         #    새로 쓰면 남의 문서 41건이 통째로 날아간다(V2 가 그것을 지킨다).
         snapshot: dict[str, dict[str, str | None]] = (
             dict(load_baseline(baseline_path)) if only else {})
+        stamped: list[tuple[str, str]] = []
         for doc, sources in sorted(docs.items()):
-            snapshot[doc] = {s: sha256_of(root / s) for s in sources}
+            # 🔴 «근거» 단위로 갈아 끼운다 (2026-09-08 · Q-219 · Phase 90).
+            #    종전에는 그 문서의 근거를 «통째로» 다시 썼다 — 읽은 것은 문서인데
+            #    찍히는 것은 근거라 한 칸이 어긋났고, 근거 둘이 함께 바뀐 문서에서
+            #    «읽지 않은 근거까지» 신선해졌다([SR-34] 의 검증 칸을 깬다).
+            #    안 바뀐 근거는 해시가 같아 흔적이 없어 오래 안 보였다.
+            picked = [x for x in sources if x in only_sources] if only_sources else sources
+            base = dict(snapshot.get(doc) or {}) if only_sources else {}
+            for x in picked:
+                base[x] = sha256_of(root / x)
+                stamped.append((doc, x))
+            snapshot[doc] = base
         baseline_path.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
         #    CRLF 로 기록한 기준선은 checkout 뒤 해시가 어긋나 «거짓 STALE» 이 된다.
@@ -273,9 +297,10 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         tail = f" (바꾼 것: {len(docs)})" if only else ""
         print(f"[갱신] {head}: 문서 {n_docs}개 · 근거 {n_src}개{tail}"
               f" → {baseline_path.relative_to(root).as_posix()}")
+        if only:
+            _report_stamped(root, baseline, stamped, bool(only_sources))
         return 0
 
-    baseline = load_baseline(baseline_path)
     findings = {"ok": [], "stale": [], "missing": [], "untracked": []}
     for doc, sources in sorted(docs.items()):
         base_doc = baseline.get(doc, {})
@@ -296,6 +321,24 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         _print_report(findings)
 
     return 1 if (findings["stale"] or findings["missing"]) else 0
+
+
+def _report_stamped(root: Path, baseline: dict, stamped: list[tuple[str, str]],
+                    narrowed: bool) -> None:
+    """무엇을 «실제로» 찍었는지 밝힌다 — 안 밝히면 되돌릴 것을 못 고른다 (Q-219).
+
+    🔴 막지 «않는다» — 막으면 이 절차를 따르던 자리가 그 자리에서 선다([SR-27]).
+       늘 뜨는 줄(찍은 것)과 «물릴 때만» 뜨는 줄(함께 찍힘)을 갈라 둔다.
+    """
+    changed = [(d, x) for d, x in stamped
+               if (baseline.get(d) or {}).get(x) != sha256_of(root / x)]
+    for doc, src in stamped:
+        mark = "*" if (doc, src) in changed else " "
+        print(f"   {mark} {doc}  ←  {src}")
+    if not narrowed and len(changed) > 1:
+        print(f"  🔴 «바뀐» 근거 {len(changed)}개를 함께 찍었다 — 읽은 것이 그중 하나면"
+              " «거짓 신선» 이다")
+        print("     그 하나만 찍으려면: --source <근거 경로> (여러 번 줄 수 있다)")
 
 
 def _print_report(f: dict) -> None:
@@ -325,6 +368,9 @@ def main() -> int:
     ap.add_argument("--update", action="store_true",
                     help="현재 해시를 기준선에 기록·갱신 — 🔴 문서를 «고친 뒤에만» 돌린다")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
+    ap.add_argument("--source", metavar="경로", action="append",
+                    help="그 문서의 «이 근거만» 찍는다 — `--file` 과 함께 쓴다 "
+                         "(여러 번 줄 수 있다 · Q-219)")
     ap.add_argument("--file", metavar="경로",
                     help="이 문서 하나만 본다 — `--update` 와 함께면 «부분 갱신» 이다 "
                          "(Q-126 · 읽은 것만 찍는다)")
@@ -349,7 +395,11 @@ def main() -> int:
             return 2
         return run_all_roots(root, args.scan, args.update, args.json)
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
-    return run(root, args.scan, baseline_path, args.update, args.json, args.file)
+    if args.source and not args.file:
+        print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다")
+        return 2
+    return run(root, args.scan, baseline_path, args.update, args.json,
+               args.file, args.source)
 
 
 if __name__ == "__main__":

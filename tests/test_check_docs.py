@@ -1593,7 +1593,8 @@ class TestTypeStatus(Base):
 class TestZones(Base):
     """`W14` 최상위 구역 (체계 §5.2.4) — **래칫**이라 새 임계값을 만들지 않는다."""
 
-    HEAD = "| 항목 | 내용 |\n|---|---|\n| x | y |\n"
+    # 🔴 제목이 있어야 머리글 표다 (Q-228) — 종전 fixture 는 제목을 뺐다
+    HEAD = "# 제목\n\n| 항목 | 내용 |\n|---|---|\n| x | y |\n"
 
     def test_missing_changelog_is_caught(self):
         self.assertIn("W14", self.find(self.HEAD, rel="documents/SDD/x.md",
@@ -2159,7 +2160,7 @@ class TestHeaderRows(Base):
     HIST = "\n## 변경이력\n\n- x\n\n## 용어 요약표\n\n| a | b |\n|---|---|\n| x | y |\n"
 
     def head(self, *rows: str) -> str:
-        body = "| 항목 | 내용 |\n|---|---|\n"
+        body = "# 제목\n\n| 항목 | 내용 |\n|---|---|\n"
         for r in rows:
             body += f"| **{r}** | x |\n"
         return body + self.HIST

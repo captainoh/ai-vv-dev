@@ -57,10 +57,13 @@ class TestSpan:
     def test_no_title_returns_none(self) -> None:
         assert C.head_table_span(["본문뿐이다", "| a | b |"]) is None
 
-    def test_lines_fall_back_to_old_window(self) -> None:
-        """머리글 표가 없으면 «종전 창» 이다 — 판정이 사라지지 않는다."""
+    def test_lines_are_empty_without_a_head_table(self) -> None:
+        """🔴 종전에는 30줄 창으로 떨어졌다 — 그 창이 본문 표를 집어 누락을 가렸다.
+
+        「머리글 표가 없다」가 답인 자리이므로 감추지 않는다(Q-228 · 실물 25건).
+        """
         doc = _doc("\n본문뿐이고 표가 없다\n")
-        assert C.head_table_lines(doc) == list(range(C.HEAD_TABLE_SCAN))
+        assert C.head_table_lines(doc) == []
 
 
 TASK = """---
@@ -122,3 +125,37 @@ class TestSurface:
     def test_section_coord_still_reads_this_file_row(self) -> None:
         rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"
         assert section_coord(ROOT, rel) == "SDD §2"
+
+
+# ── 규칙을 «제목 구역» 으로 넓혔다 (Q-228 · 2026-09-09) ──────────────
+class TestHeadingBlock:
+    def test_finds_table_under_a_level_two_title(self) -> None:
+        """🔴 `## Phase 16` 처럼 «두 단계» 로 시작하는 문서가 235건이다.
+
+        종전 규칙은 `# ` 만 시작점으로 삼아 그 전부에서 `None` 을 냈다.
+        fallback 이 덮고 있어 아무것도 «안 깨진 채로» 절반만 고쳐져 있었다.
+        """
+        doc = _doc("\n## Phase 16 — 어떤 일 (2026-08-22)\n\n"
+                   "| 항목 | 내용 |\n|---|---|\n| **경위** | 조율형 어디 |\n")
+        span = C.head_table_span(doc.lines, doc.in_fence)
+        assert span is not None
+        assert any("경위" in doc.lines[i] for i in range(*span))
+
+    def test_body_table_is_not_mistaken(self) -> None:
+        """🔴 오인 방어 — 본문이 «목록으로» 시작하면 그 아래 표는 본문의 것이다.
+
+        「첫 제목 ~ 다음 제목」으로만 끊으면 제목이 안 나와 목록 안까지 내려간다.
+        실물이 `phase_19.md` 다 — 머리글 표가 «없고» 첫 표가 목록 항목 안에 있다.
+        이 표본이 없으면 그 규칙도 초록으로 통과한다.
+        """
+        doc = _doc("\n## Phase 19 — 어떤 일\n\n"
+                   "- [x] **무엇을 했다**\n"
+                   "  - 잔가지\n\n"
+                   "  | 무엇 | 왜 |\n  |---|---|\n  | 가 | 나 |\n")
+        assert C.head_table_span(doc.lines, doc.in_fence) is None
+
+    def test_quote_banner_is_passed_over(self) -> None:
+        """`> [!WARNING]` 배너가 제목과 표 사이에 흔하다 — 인용은 본문 시작이 아니다."""
+        doc = _doc("\n# 제목\n\n> [!WARNING]\n> **형식 골격이다.**\n\n"
+                   "| 항목 | 내용 |\n|---|---|\n| **상태** | 미작성 |\n")
+        assert C.head_table_span(doc.lines, doc.in_fence) is not None

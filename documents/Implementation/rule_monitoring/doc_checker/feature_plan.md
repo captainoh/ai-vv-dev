@@ -636,6 +636,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-09** — [Phase 212](feature_task/phase_212.md)<!--r833308694623--> — 머리글 표의 경계를
+  **«제목 구역»** 으로 넓히고 `HEAD_TABLE_SCAN` 을 회수했다. `##` 로 시작하는 문서 **235건**이
+  종전 규칙에서 `None` 이었다. 예정 `Q-228` 을 닫았다(467차).
+
 - **2026-09-08 (4차)** — [Phase 211](feature_task/phase_211.md)<!--r456607535167--> — `검사 D23` 의
   ADR 갈래도 창을 frontmatter «뒤» 부터 센다. 🔴 **Phase 210 의 처방을 쓰지 «않았다»** —
   머리글 표로 좁히면 `## 결정` 절 산문을 놓쳐 **탐지가 12건 좁아진다**(실측).

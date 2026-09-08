@@ -5,7 +5,8 @@ status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
               DD-RM-19, DD-RM-20, DD-RM-21,
-              DD-DS-16]
+              DD-DS-16,
+              DD-RM-28, DD-RM-29, DD-RM-30]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md

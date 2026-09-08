@@ -380,7 +380,7 @@ SEVERITY_ERROR = "E"
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
 # 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
-ERROR_CODES = frozenset({"D26", "D38", "D39"})
+ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42"})
 
 
 def is_error_code(code: str) -> bool:
@@ -1993,6 +1993,7 @@ UNIVERSAL_CODES = (
     "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
+    "D41", "D42",   # 선언 검사 — 문서 계열을 가리지 않는다
 )
 
 
@@ -3920,6 +3921,115 @@ def check_step_registry(root: Path) -> list[Finding]:
             out.append(Finding("D4", rel, 0,
                                f"{label} 에 없는 check_all 단계 {len(missing)}종: {' · '.join(missing)}",
                                "단계를 늘리면 «두 skill 절 모두» 에 등재한다"))
+    return out
+
+
+# ── D41·D42 선언이 «없는 실물» 을 가리킨다 (`SR-96`·`SR-97` · `SDD` §14.4) ──────
+#   🔴 「없음」을 갈라 본다 (`SR-97`) — 그 축이 없으면 침묵하고, 부모 폴더가 있으면
+#      알린다. 열쇠가 없는 자리라 「옮겼다」와 「없어졌다」는 갈리지 «않는다»
+#      (`SDD` §14.3 넷째 줄). 잣대는 `D3` 가 이미 쓰는 것과 같다.
+#   🔴 «선언 슬롯» 만 본다 — 주석이 «이야기하는» 이름은 세지 않는다.
+#      경로형 문자열 전수 훑기는 오탐이 진탐을 덮는다(2026-09-07 실측 15:2 · `SR-98`).
+HOOK_DECL = "hooks/hooks.json"
+MANIFEST_DECL = "manifest.yaml"
+PLUGIN_PATH = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([A-Za-z0-9_./-]+)")
+
+
+def _hook_commands(node) -> list:
+    """`hooks` 트리의 `command` 값만 걷는다 — `$comment` 는 보지 않는다."""
+    out: list = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == "command" and isinstance(v, str):
+                out.append(v)
+            else:
+                out += _hook_commands(v)
+    elif isinstance(node, list):
+        for v in node:
+            out += _hook_commands(v)
+    return out
+
+
+def check_hook_commands(root: Path) -> list[Finding]:
+    """D41 hook 선언이 «없는» script 를 부른다 (`SR-96` · `SDD` §14.4).
+
+    🔴 이 파일의 명령 경로를 읽는 검사가 2026-09-07 실측에서 «하나도» 없었다.
+       hook 이 죽으면 감시 장치 «전체» 가 말없이 꺼진다 — 파급이 가장 크다.
+    🔴 `$comment` 를 보지 않는다 — 그 배열은 script 이름을 «이야기» 한다.
+       세면 되돌리기 안내가 전부 지적이 된다(`SR-98` 의 「추측 금지」와 같은 자).
+    """
+    f = root / HOOK_DECL
+    if not f.is_file():
+        if f.parent.is_dir():          # 축은 있는데 파일만 없다 (`SR-97` (2)·(3))
+            return [Finding("D41", HOOK_DECL, 0,
+                            "hook 선언이 그 자리에 없다 — 옮겼거나 이름이 바뀌었나?",
+                            "`HOOK_DECL` 의 경로를 새 자리로 고친다")]
+        return []                      # 그 축이 없는 저장소다 (`SR-97` (1))
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [Finding("D41", HOOK_DECL, 0, f"hook 선언을 읽을 수 없다 — {exc}",
+                        "JSON 이 깨지면 hook 이 통째로 안 돈다 — 침묵으로 두지 않는다")]
+    out: list[Finding] = []
+    for cmd in _hook_commands(data.get("hooks")):
+        for rel in PLUGIN_PATH.findall(cmd):
+            if not (root / rel).exists():
+                out.append(Finding("D41", HOOK_DECL, 0,
+                                   f"hook 이 «없는» 것을 부른다 — {rel}",
+                                   "그 script 를 옮겼거나 이름을 바꿨다면 이 선언도 고친다"))
+    return out
+
+
+def _manifest_paths(rules) -> list:
+    """배포 규칙이 «저장소 안» 을 가리키는 자리 — (열쇠, 경로).
+
+    🔴 `map` 의 목적지는 걷지 않는다 — 저장소 «밖» 이라 여기서 판정할 수 없다.
+    """
+    out: list = []
+    for r in rules or []:
+        if not isinstance(r, dict):
+            continue
+        for key in ("src", "handler"):
+            v = r.get(key)
+            if isinstance(v, str) and v.strip():
+                out.append((key, v.strip().rstrip("/")))
+        ov = r.get("overlay")
+        if isinstance(ov, dict):
+            for v in ov.values():
+                if isinstance(v, str) and v.strip():
+                    out.append(("overlay", v.strip()))
+    return out
+
+
+def check_deploy_declarations(root: Path) -> list[Finding]:
+    """D42 배포 선언의 `src`·`handler`·`overlay` 가 실물을 안 가리킨다 (`SR-96`).
+
+    🔴 배포기는 «없으면 스킵» 한다 — 한 줄을 찍고 정상 종료하므로, 개명이
+       배포처에 옛 이름을 남긴 채 조용히 지나간다.
+    🔴 `handler` 는 «폴더» 로 본다 — 그 안의 `handler.ps1` 이 없는 것은
+       배포기가 「미구현(스킵)」으로 받는 정상 상태다.
+    """
+    f = root / MANIFEST_DECL
+    if not f.is_file():
+        return []                      # 배포 매니페스트가 없는 저장소다 (`SR-97` (1))
+    try:
+        import yaml                    # 이 축이 없는 저장소도 있어 여기서 부른다
+    except ImportError:
+        return [Finding("D42", MANIFEST_DECL, 0,
+                        "배포 선언을 읽을 수 없다 — `pyyaml` 이 없다",
+                        "판정을 «침묵» 으로 떨어뜨리지 않는다 — 못 읽었다는 사실을 낸다")]
+    try:
+        data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError) as exc:
+        return [Finding("D42", MANIFEST_DECL, 0,
+                        f"배포 선언을 읽을 수 없다 — {exc}", "")]
+    out: list[Finding] = []
+    for key, rel in _manifest_paths(data.get("rules")):
+        if not (root / rel).exists():
+            out.append(Finding("D42", MANIFEST_DECL, 0,
+                               f"배포 선언의 `{key}` 가 «없는» 것을 가리킨다 — {rel}",
+                               "옮겼거나 이름이 바뀌었다면 이 선언도 고친다 — "
+                               "배포기는 스킵 한 줄만 찍고 지나간다"))
     return out
 
 
@@ -5902,6 +6012,8 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_code_registry(root)
     findings += check_layer_codes(root)
     findings += check_step_registry(root)
+    findings += check_hook_commands(root)
+    findings += check_deploy_declarations(root)
     findings += check_section_numbers(root, docs_dir)
     return findings
 
@@ -5909,7 +6021,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -5959,6 +6071,8 @@ CODE_DESC = {
     "D38": "한 폴더에 진입점 선언이 둘 이상이다",
     "D39": "`entrypoint: directory` 인데 짝 폴더가 없다",
     "D40": "짝 폴더가 있는데 진입점 선언이 없다",
+    "D41": "hook 선언이 없는 script 를 부른다",
+    "D42": "배포 선언이 없는 실물을 가리킨다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

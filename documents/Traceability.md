@@ -27,7 +27,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 27 | 27 | 0 |
 | SyRS | 94 | 93 | 1 |
-| SDD | 63 | 47 | 16 |
+| SDD | 63 | 50 | 13 |
 | Impl | 17 | 10 | 7 |
 | Test | 32 | — | — |
 
@@ -47,9 +47,6 @@ tag: t180225282494
 | `DD-RM-25` | SDD — 아래가 받지 않았다 |
 | `DD-RM-26` | SDD — 아래가 받지 않았다 |
 | `DD-RM-27` | SDD — 아래가 받지 않았다 |
-| `DD-RM-28` | SDD — 아래가 받지 않았다 |
-| `DD-RM-29` | SDD — 아래가 받지 않았다 |
-| `DD-RM-30` | SDD — 아래가 받지 않았다 |
 | `DD-TT-08` | SDD — 아래가 받지 않았다 |
 | `DD-TT-09` | SDD — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |

@@ -101,7 +101,7 @@ tag: t185390181258
 | 110_adoption | `151825951950` |  |  | [110_adoption.md](110_adoption.md) | (파일) | 3 |
 | 110_eol | `684830691607` |  |  | [110_eol.md](../SDD/020_SDD_rule_monitoring/110_eol.md) | (파일) | 2 |
 | 130_tag_integrity | `354559569485` |  |  | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | (파일) | 4 |
-| 140_path_integrity | `236557190545` |  |  | [140_path_integrity.md](../SDD/020_SDD_rule_monitoring/140_path_integrity.md) | (파일) | 7 |
+| 140_path_integrity | `236557190545` |  |  | [140_path_integrity.md](../SDD/020_SDD_rule_monitoring/140_path_integrity.md) | (파일) | 9 |
 | 150_spec_repo_link | `171282400865` |  |  | [150_spec_repo_link.md](../SDD/020_SDD_rule_monitoring/150_spec_repo_link.md) | (파일) | 10 |
 | 2026-06-14 | `257430676829` |  |  | [2026-06-14.md](../Integration_Test/results/2026-06-14.md) | (파일) | 4 |
 | 2026-07-28_doc-system | `931676317867` |  |  | [2026-07-28_doc-system.md](../session_handoff/done/2026-07-28_doc-system.md) | (파일) | 0 |
@@ -453,7 +453,7 @@ tag: t185390181258
 | WP-32 | `681156734430` |  |  | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 16 |
 | Works색인 | `837563644203` |  |  | [042_non_chain.md](042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 3 |
 | absence_declaration_census | `611926000753` |  |  | [absence_declaration_census.md](../Analysis/absence_declaration_census.md) | (파일) | 4 |
-| adopt_in_new_workspace | `915970382932` |  |  | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | (파일) | 8 |
+| adopt_in_new_workspace | `915970382932` |  |  | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | (파일) | 9 |
 | anchor_succession_measurement | `876597443688` |  |  | [anchor_succession_measurement.md](../Analysis/anchor_succession_measurement.md) | (파일) | 1 |
 | answer_check_hook_integration | `687848215521` |  |  | [answer_check_hook_integration.md](../Analysis/answer_check_hook_integration.md) | (파일) | 3 |
 | answer_format_readability | `480605756650` |  |  | [answer_format_readability.md](../Analysis/answer_format_readability.md) | (파일) | 6 |
@@ -1685,7 +1685,7 @@ tag: t185390181258
 | walkthrough | `612103750557` |  |  | [walkthrough.md](../Works/project_task_changelog_split/walkthrough.md) | (파일) | 6 |
 | walkthrough | `613345222229` |  |  | [walkthrough.md](../Works/external_alias_sync/walkthrough.md) | (파일) | 6 |
 | walkthrough | `621662618731` |  |  | [walkthrough.md](../Works/module_field_spec/walkthrough.md) | (파일) | 4 |
-| walkthrough | `623790629797` |  |  | [walkthrough.md](../Works/spec_repo_link/walkthrough.md) | (파일) | 6 |
+| walkthrough | `623790629797` |  |  | [walkthrough.md](../Works/spec_repo_link/walkthrough.md) | (파일) | 7 |
 | walkthrough | `628951341828` |  |  | [walkthrough.md](../Works/staleness_dedup/walkthrough.md) | (파일) | 8 |
 | walkthrough | `631229681187` |  |  | [walkthrough.md](../Works/circled_numeral_cleanup/walkthrough.md) | (파일) | 8 |
 | walkthrough | `636409573526` |  |  | [walkthrough.md](../Works/answer_log_and_req_tests/walkthrough.md) | (파일) | 6 |

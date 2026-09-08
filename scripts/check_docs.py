@@ -998,6 +998,61 @@ STRICT_CHANGELOG_TYPES = CHAIN_TYPES
 STRICT_CHANGELOG = re.compile(r"^ {0,3}#{1,6}\s*변경\s*이력\s*$")
 TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선» 한 줄
 HEAD_TABLE_SCAN = 30            # 머리글 표는 «문서 앞» 에 있다 (체계 §5.1.1)
+DOC_TITLE = re.compile(r"^#\s")                             # `# 제목` — 머리글 표의 «시작»
+SUB_HEAD = re.compile(r"^##\s")                            # 첫 `## ` — 머리글 표의 «끝»
+
+
+def head_table_span(lines: list[str],
+                    in_fence: list[bool] | None = None) -> tuple[int, int] | None:
+    """머리글 표의 줄 범위 — `# ` 제목과 첫 `## ` 사이의 «첫 표» (체계 §5.1.1).
+
+    🔴 «크기» 가 아니라 «경계» 다 — frontmatter 가 자라도 창이 안 먹힌다.
+       460차가 frontmatter 를 닫는 `---` 로 끊은 것과 같은 꼴이나, 머리글 표에는
+       종결 기호가 없어 **«다음 구역의 시작» 에서 끝을 빌려 온다.**
+    🔴 창을 «걷는» 것이 아니다 — 그 30줄 창은 «못 찾는 것을 막는» 몫만이 아니라
+       **«잘못 무는 것을 막는» 몫**도 겸했다. 구역이 그 몫을 그대로 승계한다 —
+       용어 요약표의 같은 라벨은 첫 `## ` 뒤라 여전히 밖이다(예정 `Q-225` 실증).
+    🔴 못 찾으면 `None` — 부르는 쪽이 종전 동작으로 떨어진다(안전한 기본값).
+    """
+    def live(i: int) -> bool:
+        return in_fence is None or i >= len(in_fence) or not in_fence[i]
+
+    start = end = None
+    for i, line in enumerate(lines):
+        if not live(i):
+            continue
+        if start is None:
+            if DOC_TITLE.match(line):
+                start = i
+        elif SUB_HEAD.match(line):
+            end = i
+            break
+    if start is None:
+        return None
+    if end is None:
+        end = len(lines)
+    for i in range(start, end):
+        if not (live(i) and TABLE_RULE.match(lines[i])):
+            continue
+        a = i - 1
+        while a > start and lines[a - 1].strip().startswith("|"):
+            a -= 1
+        b = i + 1
+        while b < end and lines[b].strip().startswith("|"):
+            b += 1
+        return a, b
+    return None
+
+
+def head_table_lines(doc: "Doc") -> list[int]:
+    """`Doc` 의 머리글 표 줄 번호 — 펜스 밖만.
+
+    🔴 못 찾으면 «종전 창» 으로 떨어진다 — 머리글 표가 없는 문서에서
+       판정이 사라지면 결함이 조용해진다. 안전한 기본값은 «종전대로» 다.
+    """
+    span = head_table_span(doc.lines, doc.in_fence)
+    rng = range(*span) if span else range(min(len(doc.lines), HEAD_TABLE_SCAN))
+    return [i for i in rng if not doc.in_fence[i]]
 
 
 def check_zones(doc: Doc, root: Path | None = None) -> list[Finding]:
@@ -1805,8 +1860,8 @@ def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
         rel = str(path.relative_to(root)).replace("\\", "/")
         doc = load(path, root)
         row = None
-        for line in doc.lines[:HEAD_TABLE_SCAN]:
-            m = TRACE_ROW.match(line)
+        for j in head_table_lines(doc):
+            m = TRACE_ROW.match(doc.lines[j])
             if m:
                 row = m.group(1)
                 break
@@ -5401,8 +5456,9 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
         d = load(plan, root)
         if "closed" not in (d.frontmatter.get("status") or ""):
             continue
-        for j, line in enumerate(d.lines[:30]):
-            if d.in_fence[j] or not QUEUE_CELL.match(line.strip()):
+        for j in head_table_lines(d):
+            line = d.lines[j]
+            if not QUEUE_CELL.match(line.strip()):
                 continue
             cell = line.strip().strip("|").split("|")[1]
             if PARTIAL.search(cell):

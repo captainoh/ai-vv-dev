@@ -29,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_docs import strip_tags                      # noqa: E402
+from check_docs import head_table_span, strip_tags    # noqa: E402
 from gen_surface_prompt import (                       # noqa: E402
     build as build_prompt, rules_root, skill_file,
 )
@@ -73,12 +73,24 @@ def resolve_layer(rel: str, root: Path | None = None) -> str | None:
     return layer
 
 
+def head_rows(p: Path) -> list[str]:
+    """머리글 표의 줄 — «크기» 가 아니라 «구역» 으로 끊는다 (예정 `Q-225`).
+
+    🔴 종전에는 첫 30줄이었다 — frontmatter 가 자라면 그 표가 창 밖으로 밀려
+       판정이 **조용히 사라진다.** 못 찾을 때만 그 창으로 떨어진다.
+    """
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    span = head_table_span(lines)
+    rng = range(*span) if span else range(min(len(lines), 30))
+    return [lines[i] for i in rng]
+
+
 def resolve_document(root: Path, rel: str) -> str:
     """판정 단위 — 폴더가 된 문서의 조각이면 «진입점» 을 따라 올라간다."""
     p = root / rel
     if not p.exists():
         return rel
-    for line in p.read_text(encoding="utf-8", errors="replace").splitlines()[:30]:
+    for line in head_rows(p):
         m = ENTRY.match(line.strip())
         if m:
             target = (p.parent / m.group(1)).resolve()
@@ -94,7 +106,7 @@ def section_coord(root: Path, rel: str) -> str | None:
     p = root / rel
     if not p.exists():
         return None
-    for line in p.read_text(encoding="utf-8", errors="replace").splitlines()[:30]:
+    for line in head_rows(p):
         m = THIS_FILE.match(line.strip())
         if m:
             return re.sub(r"[`*]", "", strip_tags(m.group(1))).strip()

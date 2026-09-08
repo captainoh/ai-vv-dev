@@ -1,0 +1,417 @@
+---
+type: guide
+updated: 2026-09-07
+status: reviewed
+tag: t888072314972
+source:
+  - documents/OCD/000_OCD_ai_agent_skills.md
+  - documents/Traceability.md
+  - hooks/hooks.json
+  - scripts/check_all.py
+  - skills/doc-work/SKILL.md
+---
+
+# 진입점 지도 — 무엇이 어디서 시작되나
+
+| 항목 | 내용 |
+|------|------|
+| **목적** | 사람이 일을 시작할 때 **무엇이 불리는지**를 한 장에 놓는다 |
+| **두 관점** | (1) 사람이 작업 종류를 말한다 (2) 운용 시나리오가 돈다 |
+| **구성** | **§1~§4 요약** — 표로 본다 · **§5~§11 상세** — 왜 그런지 |
+| **정본이 아닌 것** | 절차·명령 전문은 각 skill 과 [`Guide`](install.md)<!--r701349874799--> 가 갖는다 |
+
+> **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
+> **가장 자주 틀리는 곳**은 🔴 · **있다·통과**는 🟢 · **없다**는 ⬜
+
+---
+
+# Part 1 — 요약
+
+## 1. 네 경로 — 사람이 무엇을 하나
+
+```text
+사람이 작업 종류를 말한다
+   |
+   +- (1) AI 가 skill 을 고른다  ->  skill 이 도구를 부른다      <- 가장 흔하다
+   +- (2) AI 가 «도구를 바로» 부른다 (해당 skill 이 없다)
+   +- (3) 사람이 «직접» 친다 (AI 를 안 거친다)
+   +- (4) 사람이 아무 말 안 해도 돈다 (hook — 진입점이 사람이 아니다)
+```
+
+**슬래시 명령은 이 저장소에 없다** — `commands/` 에 실물이 **0개**이고 `README.md` 뿐이다.
+skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
+
+### 경로-1 : 작업 종류 → skill → 도구
+#### 2.1 작업의 앞뒤
+
+| 사람이 말하는 것             | skill        | 부르는 도구                                       |
+| --------------------- | ------------ | -------------------------------------------- |
+| *「새 작업 시작할게」*·*「끝냈어」* | `doc-work`   | `gen_tags`·`gen_work_task_index`·`check_all` |
+| *「검사 결과가 이상해」*        | `doc-verify` | `check_all`(도구 열 개)                          |
+
+#### 2.2 문서를 쓴다 — 층이 정한다
+
+| 사람이 말하는 것        | skill       | 도구                                 |
+| ---------------- | ----------- | ---------------------------------- |
+| *「이 문서 어디 두지」*   | `doc-place` | ⬜ 없다 — 판정만 한다                      |
+| *「운용 시나리오를 쓴다」*  | `doc-ocd`   | `검사 D26`                           |
+| *「요구를 적는다」*      | `doc-syrs`  | `검사 W3`·`D10`·`D13`                |
+| *「설계를 적는다」*      | `doc-sdd`   | `검사 D10`~`D13`·`W14`               |
+| *「Feature 를 연다」* | `doc-impl`  | `gen_work_task_index`·`검사 D2`·`D8` |
+
+#### 2.3 코드를 고쳤다
+
+| 사람이 말하는 것         | skill             | 도구                         |
+| ----------------- | ----------------- | -------------------------- |
+| *「어느 문서를 봐야 하나」*  | `doc-trace`       | `grep` · 역인덱스 · 변경 계약      |
+| *「함께 고칠 곳을 알려 줘」* | `change-contract` | `check_change_contract.py` |
+
+#### 2.4 project 를 들인다 — 조건이 가른다
+
+| 조건         | skill         | 도구                                            |
+| ---------- | ------------- | --------------------------------------------- |
+| 문서가 **없다** | `doc-seed`    | `seed_docs.py` · `edition_step.py`            |
+| 문서가 **있다** | `doc-migrate` | `normalize_frontmatter.py` · `relink_docs.py` |
+
+#### 2.5 저장소를 합친다
+
+| 사람이 말하는 것                             | skill            | 도구                            |
+| ------------------------------------- | ---------------- | ----------------------------- |
+| *「subtree 로 흡수해」*·*「push-back 이 안 돼」* | `subtree-absorb` | `sync_subtree.ps1`·`gen_tags` |
+
+### 경로-2:  skill 이 없어 **도구로 직행**하는 것
+
+|사람이 말하는 것|부르는 도구|skill|
+|---|---|---|
+|_「규격버전 올려」_|`edition_step.py --next`·`--done`|🔴 **없다**|
+|_「지금 뭘로 재고 있어」_|`check_docs.py --print-config`|⬜ 없다|
+|_「이 저장소 분포 보여 줘」_|`check_docs.py --metrics`|⬜ 없다|
+|_「닻 번호 뽑아」_|`gen_tags.py --mint`|(`doc-work` §1.7 이 안내)|
+|_「배포해」_|`install/sync_all.ps1`|🔴 **없다**|
+
+**첫 줄과 마지막 줄이 빈자리입니다** — `OC-0025`(규격버전 이행)와 `OC-0008`(배포)는 **시나리오는 있는데 안내할 skill 이 없습니다.** 절차를 `Guide/` 가 대신 갖고 있습니다.
+
+### 경로-3 : 사람이 **직접** 하는 것
+
+|무엇|왜 AI 가 안 하나|
+|---|---|
+|`git commit`·`push`|작업 원칙 [WP-3.11] — **AI 는 메시지 권고안만** 낸다|
+|유형 판정(제품형·module형·도구형)|_「이 project 가 무엇인가」_ 는 **코드에 답이 없다**|
+|설정 파일 셋|`.gitattributes`·`change_contract.yaml`·`.surface_check.json`|
+|검토기 지적의 **채택 여부**|_「충분히 고쳤나」_ 는 읽어야 안다([SR-28])|
+### 경로-4 : 사람이 **지정하지 않아도** 도는 것
+
+진입점이 사람이 아니라 **harness 사건 (hook)**입니다.
+
+| 사건                  | 도는 것                        | 무엇을 알리나             |
+| ------------------- | --------------------------- | ------------------- |
+| `SessionStart`      | `session_handoff_notice.py` | 이어갈 작업이 있나          |
+| `PostToolUse`       | `doc_check_notice.py`       | 방금 고친 문서가 규격에 맞나    |
+| `Stop`              | `surface_check_notice.py`   | 고친 **문장**을 검토기에 묻는다 |
+| `Stop`              | `check_answer.py`           | **이 답변**이 형식 규약에 맞나 |
+| `Stop`·`SessionEnd` | `session_close_notice.py`   | 남긴 것이 있나            |
+
+ **사람이 이 층을 못 끕니다** — 그래서 _「나중에 하겠다」_ 가 성립하지 않습니다.
+
+## 2. 시나리오 → 진입점
+
+[`OCD`](../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> 의 운용 시나리오를 묶음으로 본다.
+
+| 묶음 | 시나리오 | 진입점 |
+|---|---|---|
+| 조회 | `OC-0001`~`0004` | `gen_traceability` · `hook H1`·`H4` · `검사 D13`·`L2` |
+| 이름·참조 | `OC-0005`~`0007`·`0009` | `gen_tags` 넷(사전·전환·심기·조회) |
+| 배포 | `OC-0008` | `install.ps1` · `sync_all.ps1` |
+| 문장 검토 | `OC-0010`·`0011` | `check_answer.py` · `check_surface` 계열 |
+| 채택 | `OC-0012`~`0014` | 🟢 `doc-seed` · `doc-migrate` + `seed_docs.py` |
+| 다중·품은 | `OC-0015`~`0020` | 🟢 `subtree-absorb` + `sync_subtree.ps1` |
+| 절 이사 | `OC-0021`~`0023` | `gen_tags --sync-refs` |
+| 규격버전 | `OC-0024`~`0026` | `edition_step.py` · `gen_migration_table` |
+| 경로 무결성 | `OC-0027` | `검사 D41`~`D45` |### 묶음 1 · 조회 — 사람이 묻는다
+### 묶음 1 · 조회 — 사람이 묻는다
+
+|OC|무엇을 묻나|진입점|
+|---|---|---|
+|`OC-0001`|요구에서 산출물까지|`gen_traceability` · 층별 skill 넷|
+|`OC-0002`|지금 어디까지 왔나|`hook H1`(시작) · `hook H4`(종료)|
+|`OC-0003`|그때 왜 그렇게 했나|`check_doc_staleness`|
+|`OC-0004`|내 요구가 어디까지 갔나|`gen_traceability` · `검사 D13` · `검사 L2`|
+
+### 묶음 2 · 이름과 참조 — `gen_tags` 하나가 다 받는다
+
+|OC|무엇|진입점|
+|---|---|---|
+|`OC-0005`|다중 `Tag.md`|`gen_tags`(사전)|
+|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links`|
+|`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs`|
+|`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
+
+### 묶음 3 · 배포
+
+|OC|진입점|
+|---|---|
+|`OC-0008`|`install.ps1` · `sync_all.ps1` · `bootstrap_profile.ps1`|
+
+### 묶음 4 · 문장을 그 자리에서 검토한다
+
+|OC|진입점|
+|---|---|
+|`OC-0010` AI 답변|`check_answer.py`(`hook H5`)|
+|`OC-0011` 문서 문장|`surface_check_notice.py` → `check_surface` · `surface_candidates` · `gen_surface_prompt`|
+
+### 묶음 5 · 채택 — 🟢 **skill 이 주역인 유일한 구간**
+
+|OC|진입점 skill|도구|
+|---|---|---|
+|`OC-0012` 새 장치|—|`install.ps1` · `check_all` · `check_docs --print-config`|
+|`OC-0013` seed|🟢 **`doc-seed`**|`seed_docs.py` · `edition_step.py`|
+|`OC-0014` 옮기기|🟢 **`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
+
+### 묶음 6 · 다중·품은 project
+
+|OC|진입점 skill|도구|
+|---|---|---|
+|`OC-0015` 나란한 저장소|—|`check_docs --all-roots` · `검사 D35`|
+|`OC-0016` 품은 module|🟢 **`subtree-absorb`**|`gen_module_task` · `check_all` 9단계|
+|`OC-0017` 닻 충돌|`subtree-absorb`|`gen_tags` · `sync_subtree.ps1`|
+|`OC-0018` 규격 저장소 절|—|`gen_tags --external` · `검사 D37`|
+|`OC-0019` push-back|`subtree-absorb`|`gen_tags` · `sync_subtree.ps1`|
+|`OC-0020` 자기 참조|—|`sync_subtree.ps1`|
+
+### 묶음 7 · 절이 이사한다 — 셋 다 같은 도구
+
+|OC|어디서|진입점|
+|---|---|---|
+|`OC-0021`|자기 루트|`gen_tags --sync-refs`|
+|`OC-0022`|형제 루트|〃|
+|`OC-0023`|규격 저장소|〃 + `--external`|
+
+### 묶음 8 · 규격버전 이행
+
+|OC|진입점|
+|---|---|
+|`OC-0024` 판이 오른다|`gen_changelog_index` · `gen_migration_table`|
+|`OC-0025` 단독 저장소를 올린다|**`edition_step.py`**|
+|`OC-0026` 양방향|`edition_step` · `sync_subtree.ps1`|
+
+### 묶음 9 · 경로 무결성
+
+|OC|진입점|상태|
+|---|---|---|
+|`OC-0027` script 가 이름을 따라간다|`검사 D41`~`D45`|🔴 **지금 만들어지는 중**|
+
+## 3. 역방향 — 무엇이 어디서 불리나
+
+### 4.1 skill — 두 부류
+
+| 부류        | skill                                     | 진입점                     |
+| --------- | ----------------------------------------- | ----------------------- |
+| **시나리오형** | `doc-seed`                                | `OC-0013`               |
+| 〃         | `doc-migrate`                             | `OC-0014`               |
+| 〃         | `subtree-absorb`                          | `OC-0016`·`0017`·`0019` |
+| **상시형**   | `doc-work` · `doc-verify`                 | 모든 작업의 **앞뒤**           |
+| 〃         | `doc-place` · `doc-trace`                 | 문서를 둘 때 · 코드를 고친 뒤      |
+| 〃         | `doc-ocd`·`doc-syrs`·`doc-sdd`·`doc-impl` | **층마다**                 |
+| 〃         | `change-contract`                         | 장치를 들일 때                |
+| **미매핑**   | `wiki-compile`·`wiki-consult`             | ⬜ `OCD`·`SyRS` **0건**   |
+| 〃         | `pandoc-slide-optimizer`·`pilot-hello`    | ⬜ 〃                     |
+
+**상시형이 `OCD` 에 안 나오는 이유가 문서에 적혀 있습니다** — `SyRS` 가 _「skill 이름을 딴 요구를 쓰지 않는다 … 안내형 skill 은 새 기능이 없다」_ 로 정하고, [SR-36] <!--r819939602229-->하나가 그것들을 통째로 받습니다.
+### 4.2 도구 — 넓이 순
+
+| 도구 | 걸리는 시나리오 | 넓이 |
+|---|---|:-:|
+| **`gen_tags.py`** | `OC-0005`~`0007`·`0009`·`0017`~`0019`·`0021`~`0023` | **10** |
+| `check_docs.py` | `OC-0012`·`0015`·`0018` + 사실상 전부 | 넓다 |
+| `sync_subtree.ps1` | `OC-0017`·`0019`·`0020`·`0026` | 4 |
+| `check_all.py` | `OC-0012`·`0015`·`0016` | 3 |
+| `edition_step.py` | `OC-0025`·`0026` | 2 |
+| `seed_docs.py` · `check_answer.py` · `check_surface.py` | 각각 하나 | 1 |
+### 4.3 hook — **사람이 안 부르는 진입점**
+
+`hooks.json` 이 부르는 실물은 **다섯**입니다.
+
+| script                      | 언제          | 시나리오         |
+| --------------------------- | ----------- | ------------ |
+| `doc_check_notice.py`       | 파일을 고친 그 자리 | `OC-0002` 계열 |
+| `session_handoff_notice.py` | 세션 시작       | `OC-0002`    |
+| `session_close_notice.py`   | 세션 종료       | `OC-0002`    |
+| `surface_check_notice.py`   | 문서를 고친 뒤    | `OC-0011`    |
+| `check_answer.py`           | 매 턴         | `OC-0010`    |
+
+### 4.4 `check_all.py` — **도구를 부르는 도구**
+
+혼자 열 개를 순서대로 부릅니다.
+
+```
+check_change_contract · check_doc_staleness · check_docs
+gen_changelog_index · gen_migration_table · gen_work_task_index
+gen_module_task · gen_tags · gen_works_index · gen_traceability
+```
+
+그래서 `check_all` 을 부르는 자리는 **`doc-work` 종료 모드 §2.7** 하나로 모입니다.
+
+---
+
+# Part 2 — 상세
+
+## 5. 왜 `OCD` 에 skill 이 거의 안 나오나
+
+전수 조사가 이렇게 나온다(2026-09-07 스냅샷 · 재현은 §11).
+
+| 무엇 | 시나리오 27개 중 |
+|---|---|
+| 도구 이름을 적은 것 | **11개** |
+| skill 이름을 적은 것 | **1개**(`doc-work`) |
+
+**결함이 아니라 층 규율이다.** `doc-ocd` skill 이
+*「하위층(설계·구현) 내용을 담지 않는다」* 로 정하고, 도구 이름은 구현 사실이다.
+
+**더 깊은 근거가 [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> 에 적혀 있다.**
+
+> *「**skill 이름을 딴 요구를 쓰지 않는다** — 상위가 하위 내용을 담게 되어
+> 규칙 (1)을 깬다. … **안내형 skill 은 새 기능이 없다**」*
+
+그래서 비대칭이 생긴다.
+
+- 시나리오형 셋은 **새 기능을 가져왔기** 때문에 요구와 시나리오를 얻었다
+- 상시형 열셋은 [SR-36]<!--r819939602229--> **한 줄**이 통째로 받는다
+- 결과: 상시형에 대해서는 *「무엇을 약속했나」* 를 **개별로 물을 수 없다**
+
+## 6. skill 열여섯 — 「사용 시점」이 곧 라우팅 표
+
+**AI 는 `description` 의 이 한 줄만 보고 고른다.** 그래서 이것이 진입점 선언이다.
+
+| skill | 사용 시점(요약) |
+|---|---|
+| `doc-work` | 새 작업을 시작할 때 · 끝냈을 때 · 진척이 어디 적혔는지 모를 때 |
+| `doc-verify` | 작업을 끝냈을 때 · 커밋 전에 · 링크가 깨졌나 싶을 때 |
+| `doc-place` | 새 문서를 만들 때 · 재분류할 때 · 「이걸 어디 두지」 |
+| `doc-trace` | `hook H3` 이 알렸을 때 · 이름을 바꿨을 때 · 파일을 옮겼을 때 |
+| `doc-ocd` | 운용 시나리오를 추가·수정할 때 · 시스템 경계를 적을 때 |
+| `doc-syrs` | 요구를 새로 적을 때 · 넓히려 할 때 · 철회할 때 |
+| `doc-sdd` | 새 설계를 만들 때 · 설계를 고쳤을 때 |
+| `doc-impl` | 새 Feature 를 열 때 · Phase 를 닫을 때 |
+| `doc-seed` | 새 project 를 clone 한 직후 · 빈 저장소에 체계를 들일 때 |
+| `doc-migrate` | 다른 project 에 체계를 들일 때 · 흡수 뒤 재배치할 때 |
+| `subtree-absorb` | 흡수할 때 · 되돌려 보낼 때 · 「push-back 이 안 된다」 |
+| `change-contract` | 장치를 처음 들일 때 · 규칙을 추가할 때 |
+
+**`doc-seed` 와 `doc-migrate` 는 서로를 가리킨다** —
+각자의 한 줄 끝에 *「대상이 아니다 — 그쪽은 …가 맡는다」* 가 붙어 있다.
+**한 줄 안에서 라우팅을 마무리하려는 장치**다.
+
+**나머지 넷은 이 표에 없다** — `wiki-compile`·`wiki-consult` 는 위키가 2026-07-27 에
+동결됐고, `pandoc-slide-optimizer`·`pilot-hello` 는 문서 체계와 축이 다르다.
+
+## 7. hook 다섯 — 사람이 못 끄는 층
+
+진입점이 사람이 아니라 **harness 사건**이다. 정본은 `hooks/hooks.json` 이다.
+
+| 사건 | 도는 것 | 무엇을 알리나 |
+|---|---|---|
+| `SessionStart` | `session_handoff_notice.py` | 이어갈 작업이 있나 |
+| `PostToolUse` | `doc_check_notice.py` | 방금 고친 문서가 규격에 맞나 |
+| `Stop` | `surface_check_notice.py` | 고친 **문장**을 검토기에 묻는다 |
+| `Stop` | `check_answer.py` | **이 답변**이 형식 규약에 맞나 |
+| `Stop`·`SessionEnd` | `session_close_notice.py` | 남긴 것이 있나 |
+
+**이 층의 값어치는 «잊어도 돈다»는 것**이다. 사람이 *「나중에 하겠다」* 라고 해도
+사건이 나면 그 자리에서 뜬다.
+
+**대신 세션 단위라 저장소를 공유하면 남의 변경을 짚는다** —
+작업 원칙 [WP-32]<!--r681156734430--> 가 그것을 다룬다.
+
+## 8. `check_all.py` — 도구를 부르는 도구
+
+혼자 열 개를 **정해진 차례로** 부른다.
+
+```text
+1) check_change_contract   2) check_doc_staleness   3) check_docs
+4) gen_changelog_index    15) gen_migration_table   5) gen_work_task_index
+6) check_docs --docs skills                         8) check_docs --all-roots
+9) gen_module_task        10) gen_tags             11) gen_works_index
+12) gen_traceability      14) check_docs --docs profiles
+13) pytest (조건부)
+```
+
+**차례에 뜻이 있다** — 1·2 는 *「더 고칠 것이 있나」* 를 묻고,
+3 은 *「고친 것이 규격에 맞나」* 를 묻는다. 3 을 먼저 돌리면 두 번 돌게 된다.
+
+그래서 이 도구를 부르는 자리는 **`doc-work` 종료 모드 하나**로 모인다.
+
+## 9. `gen_tags.py` — 가장 넓은 도구
+
+시나리오 **열 개**를 받는다. 이름·참조·이사·합류가 전부 **한 자료(닻)** 위에서
+일어나기 때문이다.
+
+| 갈래 | 인자 | 언제 |
+|---|---|---|
+| 뽑기 | `--mint <개수>` | 새 닻 번호가 필요할 때 |
+| 심기 | `--plant-anchors` | 닻이 없는 문서에 |
+| 전환 | `--convert-links` | 열쇠 없는 링크에 |
+| 접기 | `--fuse-anchors` | 한 줄에 닻이 여럿일 때 |
+| 물음 | `--check` | 어긋남을 재기만 한다 |
+| 맞추기 | `--sync-refs` | 별명·경로를 고친다 |
+| 조회 | `--resolve r<번호>` | 이 번호가 무엇인가 |
+| 캐시 | `--external` | 밖 저장소 참조가 안 풀릴 때 |
+
+**차례가 있다** — 심기 → 색인 → 전환 → 접기 → 물음 → 맞추기 → 사전.
+전문은 [`doc-work`](../../skills/doc-work/SKILL.md) §1.7 이 갖는다.
+
+**이 도구가 멈추면 열 갈래가 동시에 멈춘다.**
+반대로 **세션이 둘일 때 이 도구를 돌리면 남의 작업까지 훑는다** —
+저장소 전체를 대상으로 하기 때문이다.
+
+## 10. 빈자리 셋
+
+| 빈자리 | 지금 어떻게 메우나 |
+|---|---|
+| 규격버전 이행 skill | [`Guide`](adopt_in_new_workspace.md)<!--r915970382932--> + `edition_step.py` 직접 |
+| 배포 skill | [`Guide/install`](install.md)<!--r701349874799--> + `sync_all.ps1` 직접 |
+| `pandoc-slide-optimizer` | 🔴 반대 — **skill 은 있는데 요구·시나리오가 없다** |
+
+**앞 둘이 하필 자주 하는 일이다.** 자주 하는 일일수록
+*「알고 있으니 skill 이 필요 없다」* 로 미뤄지는데, 이 저장소의 규칙 문서들이
+반복해 경고하는 것이 정확히 그 반대다 —
+**아는 것과 그 순간에 떠오르는 것은 다르다.**
+
+## 11. 재현 방법 — 수치를 손으로 세지 않는다
+
+이 문서의 수치는 전부 아래로 다시 뽑을 수 있다(작업 원칙 [WP-21]<!--r476959438020-->).
+
+```powershell
+Select-String -Path documents\OCD\000_OCD_ai_agent_skills.md -Pattern "### OC-"
+Select-String -Path skills\*\SKILL.md -Pattern "사용 시점"
+Get-Content hooks\hooks.json
+Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
+```
+
+**개수를 본문에 박지 않는다** — 걸리는 시나리오 수는 바뀐다.
+바뀌면 위 명령으로 다시 뽑고 이 문서를 고친다.
+
+---
+
+## 변경이력
+
+- **2026-09-07** — 최초 작성. 두 관점(사람 → AI → skill·도구 · 시나리오 → 진입점)을
+  한 문서로 묶었다. **요약부와 상세부를 나눈 것**은 읽는 목적이 갈리기 때문이다 —
+  일하다 확인하는 사람은 표만 보고, 구조를 알려는 사람은 상세부를 읽는다.
+  🔴 **`OCD` 에 skill 이 안 나오는 것이 층 규율임을 밝혔다** — 처음에는 누락으로 보였다.
+
+---
+
+## 📖 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| 진입점 | 그 일이 **시작되는 자리**. 사람이 부르는 명령이거나 hook 이다 |
+| 라우팅 | 사람의 말을 보고 **어느 skill 로 갈지** 정하는 것 |
+| 사용 시점 | skill `description` 안의 한 줄. **AI 가 보는 라우팅 표**다 |
+| 시나리오형 skill | 운용 시나리오 하나에 대응하는 skill. **새 기능**을 가져온 것 |
+| 상시형 skill | 시나리오와 무관하게 **모든 작업에 걸리는** 안내형 skill |
+| hook | 사람이 안 불러도 **정해진 사건에** 자동으로 도는 장치 |
+| harness 사건 | `SessionStart`·`Stop` 처럼 **CLI 가 내는** 신호 |
+| 도구 직행 | 안내할 skill 이 없어 **AI 가 스크립트를 바로** 부르는 것 |
+| 빈자리 | 시나리오는 있는데 **안내할 skill 이 없는** 자리 |
+| 층 규율 | 상위 문서가 **하위층 내용을 담지 않는** 규칙 |

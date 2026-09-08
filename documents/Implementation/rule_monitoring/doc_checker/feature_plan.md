@@ -6,7 +6,8 @@ tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14,
               DD-RM-19, DD-RM-20, DD-RM-21,
               DD-DS-16,
-              DD-RM-28, DD-RM-29, DD-RM-30]
+              DD-RM-28, DD-RM-29, DD-RM-30,
+              DD-RM-31]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -634,6 +635,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-08** — **밀린 규격버전을 알리는 검사를 넣었다**([Phase 208](feature_task/phase_208.md)<!--r711492282138--> · 조율형).
+  이행표 대조는 규격 저장소 «안» 에서만 돌아 **따르는 쪽에는 알리는 자리가 없었다**.
+  `검사 D35` 와 겹치지 않게 **열쇠가 없으면 침묵**한다 — 두 번 울면 신호가 갉힌다.
 
 - **2026-09-07** — **설정 열쇠를 «유도» 하게 했다**([Phase 204](feature_task/phase_204.md)<!--r814505833525--> · 조율형).
   🔴 **같은 실패가 세 번째였다** — `rows` 를 손으로 적어 `task_stale_days` 와

@@ -1994,6 +1994,7 @@ UNIVERSAL_CODES = (
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
     "D41", "D42", "D43",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
+    "D46",                 # 저장소 «상태» — 문서 계열과 무관하다
 )
 
 
@@ -5722,6 +5723,63 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
     return out
 
 
+# ── D46 규격버전이 «밀렸나» (SR-99 · SDD §5.8 · DD-RM-31 · 2026-09-08) ────────
+#   🔴 설정을 두지 않는다 — 이 검사기가 규격 저장소 «안» 에 살고 `scripts/` 는
+#      배포되지 않으므로, 그 저장소가 없으면 이 검사 자체가 없다(SR-84 와 같은 방식).
+SPEC_LOG_REL = "documents/documentation_system/Changelog"
+SPEC_VER = re.compile(r"_v(\d+)\.(\d+)_")
+EDITION_SHAPE = re.compile(r"v(\d+)\.(\d+)$")
+
+
+def spec_versions() -> list:
+    """규격이 가진 판을 «차례대로» 낸다 — 변경로그 파일 이름이 재료다."""
+    d = Path(__file__).resolve().parent.parent / SPEC_LOG_REL
+    if not d.is_dir():
+        return []
+    out = set()
+    for f in d.glob("*.md"):
+        m = SPEC_VER.search(f.name)
+        if m:
+            out.add((int(m.group(1)), int(m.group(2))))
+    return sorted(out)
+
+
+def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
+    """D46 규격버전이 «밀렸나» (SR-99 · SDD §5.8 · DD-RM-31).
+
+    🔴 «열쇠가 없으면 침묵한다» — 그 자리는 `D35` 가 짚는다(SR-91).
+       두 번 울면 신호가 갉힌다.
+    🔴 «알리기만 한다» — 올리는 것은 SR-93·SR-94 의 몫이라 경고 등급이다.
+       밀린 것은 결함이 아니라 «상태» 이고, 오류로 올리면 그 저장소가 그 자리에서 선다.
+    🔴 규격의 판을 못 읽으면 «조용히 통과시키지 않는다» — 견줄 대상이 없다는 것은
+       «최신이다» 가 아니라 «모른다» 다.
+    """
+    if docs != "documents":
+        return []                       # 축마다 재면 같은 지적이 세 번 뜬다
+    cur = str(_config_data(root).get(EDITION_KEY, "")).strip()
+    if not cur:
+        return []                       # `D35` 의 자리다 — 겹쳐 울지 않는다
+    m = EDITION_SHAPE.match(cur)
+    if not m:
+        return [Finding("D46", CONFIG_NAME, 0,
+                        f"규격버전 표기가 «vN.N» 꼴이 아니다 — `{cur}`",
+                        "견줄 수 없으므로 밀렸는지도 모른다 (SR-99)")]
+    vs = spec_versions()
+    if not vs:
+        return [Finding("D46", CONFIG_NAME, 0,
+                        "규격의 판을 읽지 못했다 — 견줄 대상이 없다",
+                        "«최신이다» 가 아니라 «모른다» 다 (SR-91 과 같은 축)")]
+    have = (int(m.group(1)), int(m.group(2)))
+    rest = [v for v in vs if v > have]
+    if not rest:
+        return []
+    top = vs[-1]
+    return [Finding("D46", CONFIG_NAME, 0,
+                    f"규격버전이 밀렸다 — 적힌 것 `{cur}` · 규격 `v{top[0]}.{top[1]}`"
+                    f" · 남은 판 {len(rest)}개",
+                    "`edition_step.py --root . --next` 가 다음 한 판을 낸다 (SR-99)")]
+
+
 def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     """R4 소스가 «목록 밖» 에 있다 ([SR-75] · `SDD` §5.4).
 
@@ -6063,6 +6121,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_lang_coverage(root, docs)
     findings += check_src_coverage(root, docs)
     findings += check_config_presence(root, docs)
+    findings += check_edition_drift(root, docs)
     findings += check_doc_symbols(root, docs_dir, docs)
     findings += check_code_registry(root)
     findings += check_layer_codes(root)
@@ -6077,7 +6136,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D46"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6130,6 +6189,7 @@ CODE_DESC = {
     "D41": "hook 선언이 없는 script 를 부른다",
     "D42": "배포 선언이 없는 실물을 가리킨다",
     "D43": "소스 머리말이 죽은 문서를 가리킨다",
+    "D46": "규격버전이 밀렸다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

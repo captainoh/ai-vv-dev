@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-08
-status: draft
+status: closed
 tag: t729179697830
 ---
 
@@ -25,10 +25,10 @@ tag: t729179697830
 | 0 | 착수 — 이 폴더와 등록 | `doc-work` | 🟢 |
 | 1 | `OCD` 판정·보강 | `doc-ocd` | 🟢 |
 | 2 | `SyRS` — `SR-99` 신설 | `doc-syrs` | 🟢 |
-| 3 | `SDD` — 자리 판정·절 신설 | `doc-sdd` | ⬜ |
-| 4 | 검사 구현·시험·등재 | `doc-impl` | ⬜ |
-| 5 | skill 신설·등록·배포 | `doc-impl` | ⬜ |
-| 6 | 마감 — 검사·닻 승계 | `doc-work` | ⬜ |
+| 3 | `SDD` — 자리 판정·절 신설 | `doc-sdd` | 🟢 |
+| 4 | 검사 구현·시험·등재 | `doc-impl` | 🟢 |
+| 5 | skill 신설·등록·배포 | `doc-impl` | 🟢 |
+| 6 | 마감 — 검사·닻 승계 | `doc-work` | 🟢 |
 
 ## 0단 — 착수 🟢 (2026-09-08)
 
@@ -53,6 +53,43 @@ tag: t729179697830
   `implements` 가 한 줄 늘자 `entrypoint` 가 창 밖으로 밀렸다(398바이트).
   `검사 W10` 이 **엉뚱하게** 「파일명 꼴」을 짚었다. frontmatter 자리를 올려 닫았다 — 자세한 것은 walkthrough
 - ⬜ `검사 D25` 가 *「SR-99 를 받는 설계가 없다」* 로 운다 — **3단에서 닫힌다**
+
+## 3단 — `SDD` 🟢 (2026-09-08)
+
+- **판정: `020_SDD_rule_monitoring`** — `040` 이 아니다
+- 근거: **`검사 Dxx` 가 되는 것은 020 이 받는다** — `검사 D35`·`D41`~`D45` 가 그 선례다.
+  `040` 의 규격버전 계열(`DD-DS-18`~`DD-DS-22`)은 **절차와 도구**만 받는다
+- §5.8 신설(`DD-RM-31`) — `검사 D35` 와 겹치지 않는 축을 본문에 박았다
+- `Traceability` §4.2 에 이행 선언 한 줄 — 이행물은 **미구현**으로 적었다
+- 🟢 `검사 D25` 가 닫혔다 — 남은 `SR-80` 은 남의 것
+- 🔴 곁가지 둘을 그 자리에서 닫았다 — `검사 D33`(`implements` 누락) · `검사 D19`(범위 끝 30 → 31)
+
+## 4단 — 검사 구현 🟢 (2026-09-08)
+
+- `검사 D46` 신설 — `check_edition_drift` · `spec_versions` (`scripts/check_docs.py`)
+- [Phase 208](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_208.md)<!--r711492282138--> 을 열고 닫았다
+- 시험 `tests/test_check_d44.py` **11개 통과** · 전수 **1294 통과**
+- 🔴 **등재처가 넷이었다** — `검사 D3` 이 하나씩 짚어 줬다:
+  규격 `051_checks.md` · `doc-verify` · `doc-work` · `Guide` 코드 표
+- 🔴 **skill 둘을 고쳐 배포가 어긋났다** — `install/sync_all.ps1` 로 재배포했다
+- `Traceability` 이행물을 「미구현」 → `검사 D46` 로 · `feature_plan` 에 `DD-RM-31`
+- 🔴 **번호를 `D44` → `D46` 으로 바꿨다** — `SDD` §14.4 가 `D44`·`D45` 를 «지운 것» 으로
+  기록하고 있었다. `D7` 도 폐기 뒤 **빈 번호로 남아 있다** — 재사용하지 않는 것이 선례다
+
+## 5단 — skill 🟢 (2026-09-08)
+
+- **`doc-edition`** 을 만들었다(이름은 2026-09-08 사용자 결정)
+- [Phase 184](../../Implementation/skills/doc_procedure/feature_task/phase_184.md)<!--r857902425538--> 를 열고 닫았다
+- **요구를 새로 세우지 않았다** — 안내형이라 [SR-36]<!--r819939602229--> 이 그대로 받는다
+- 🟢 **등록이 자동이었다** — `manifest.yaml` 이 `skills/` 를 폴더 단위로 배포한다
+- 배포 뒤 **skill 17개** 점검 통과 — Codex junction · gemini copy
+
+## 6단 — 마감 🟢 (2026-09-08)
+
+- [walkthrough](walkthrough.md)<!--r446240713488--> 를 채웠다 — 계획에 없던 것 **다섯**
+- `Q-220` 의 닻 `t401610439185` 를 **승계**하고 §2 의 줄을 지웠다 — 순서를 지켰다
+- `Project_Task` §3 **459차** 등재 · 구간 항목 수 8 → 9 · §1 진행 중에서 뺐다
+- 계획서·진척서 `status: closed`
 
 ---
 

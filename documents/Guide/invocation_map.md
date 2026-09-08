@@ -249,7 +249,7 @@ gen_changelog_index · gen_migration_table · gen_work_task_index
 gen_module_task · gen_tags · gen_works_index · gen_traceability
 ```
 
-그래서 `check_all` 을 부르는 자리는 **`doc-work` 종료 모드 §2.7** 하나로 모입니다.
+그래서 `check_all` 을 부르는 자리는 [`doc-work`](../../skills/doc-work/SKILL.md) **종료 모드 §2.7** 하나로 모입니다.
 
 ---
 

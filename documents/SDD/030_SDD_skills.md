@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-08-29
+updated: 2026-09-08
 status: draft
 tag: t455557823047
 implements: [SR-01, SR-02, SR-10, SR-32, SR-36]
@@ -154,7 +154,7 @@ skills/<name>/
 
 | 묶음 | 스킬 | 왜 한 묶음인가 |
 |---|---|---|
-| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별(2026-08-23 · 넷째는 08-25)<br>**`doc-migrate` · `doc-seed`** — 들이기 짝(2026-08-28 · 08-29) | 같은 체계를 가리키고 **같이 바뀐다** |
+| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별(2026-08-23 · 넷째는 08-25)<br>**`doc-migrate` · `doc-seed`** — 들이기 짝(2026-08-28 · 08-29) | 같은 체계를 가리키고 **같이 바뀐다**<br>**`doc-edition`** — 규격버전 이행(2026-09-08). 축이 다르다: 층별 넷은 «한 문서를 쓰는 법» 이고 이것은 «저장소가 규격을 따라가는 법» 이다 |
 | **문서 도구** | `change-contract` | 다른 저장소에도 설치된다 — `boundary`가 다르다 |
 | **저장소 운용** | `subtree-absorb` · `wiki-compile` · `wiki-consult` | git·위키 운용 |
 | **변환** | `pandoc-slide-optimizer` | 문서 체계와 무관한 독립 도구 |

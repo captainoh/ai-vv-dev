@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-07
+updated: 2026-09-08
 status: draft
 tag: t682138365086
 source:
@@ -14,6 +14,7 @@ source:
   - skills/doc-ocd/SKILL.md
   - skills/doc-syrs/SKILL.md
   - skills/doc-sdd/SKILL.md
+  - skills/doc-edition/SKILL.md
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -22,7 +23,7 @@ source:
 |------|------|
 | **상위** | [`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2 — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25) |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -141,6 +142,10 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-08** — **`doc-edition` 을 더했다**([Phase 184](feature_task/phase_184.md)<!--r857902425538-->).
+  규격버전 이행이 **자주 하는 일인데 부를 것이 없었다** — 절차의 정본이 `--help` 와
+  이행표뿐이었다. `검사 D46` 과 **짝**이다: 검사가 트리거이고 skill 이 절차다.
 
 - **2026-09-06 (2차)** — **진입점 검사 셋을 skill 둘에 등재했다**(체계 `v8.183` · Phase 183).
   Phase 182 가 *「적을 코드가 아직 없다」* 로 미룬 `doc-verify` 몫을 마쳤다.

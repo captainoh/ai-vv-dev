@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-08
-status: draft
+status: closed
 tag: t124300303612
 source:
   - scripts/edition_step.py
@@ -17,7 +17,7 @@ source:
 | **변경 대상** | `OCD` §3 · `SyRS` §1 · `SDD` — 자리는 §4 판정 |
 | **조율** | `doc_checker` Phase 208 · `doc_procedure` Phase 184 — **4·5단에 연다** |
 | **진척** | [work_task.md](work_task.md)<!--r729179697830--> · 결과는 [walkthrough](walkthrough.md)<!--r446240713488--> |
-| **대기열** | `Project_Task` §2 의 `Q-220` — 이 작업으로 **닫는다** |
+| **대기열** | `Q-220` — 이 작업으로 **닫았다**. **닫힌 뒤 자리는** [459차](../../Project_Task/completed_451_480/entry_2026-09-08_edition_drift_alarm.md)<!--r401610439185--> |
 
 > **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳**은 🔴 · **끝남**은 🟢 · **아직**은 ⬜
@@ -28,9 +28,9 @@ source:
 
 | 자리 | 무엇을 하나 | 상태 |
 |---|---|:-:|
-| 이 `Works` | `OCD`·`SyRS`·`SDD` 를 고친다 | ⬜ |
-| `doc_checker` Phase 208 | 검사 하나를 만든다 | ⬜ |
-| `doc_procedure` Phase 184 | skill 하나를 만든다 | ⬜ |
+| 이 `Works` | `OCD`·`SyRS`·`SDD` 를 고친다 | 🟢 |
+| [Phase 208](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_208.md)<!--r711492282138--> | 검사 하나를 만든다 | 🟢 |
+| [Phase 184](../../Implementation/skills/doc_procedure/feature_task/phase_184.md)<!--r857902425538--> | skill 하나를 만든다 | 🟢 |
 
 **되돌아 링크를 빠뜨리면 Phase 가 고아가 된다**([체계 §4.8.8]<!--r135776853986-->).
 
@@ -150,7 +150,17 @@ source:
 
 ## 6. 결과
 
-진행 중 — [walkthrough](walkthrough.md)<!--r446240713488--> 가 갖는다.
+🟢 **끝났다**(2026-09-08) — `검사 D46` 과 `doc-edition` 이 **짝**으로 섰다.
+
+| 자리 | 무엇 |
+|---|---|
+| `OCD` | [OC-0028]<!--r268253177679--> |
+| `SyRS` | [SR-99]<!--r716963547236--> |
+| `SDD` | `020` §5.8(`DD-RM-31`) |
+| 구현 | `검사 D46`(Phase 208) · `doc-edition`(Phase 184) |
+
+계획에 없던 것 **다섯**은 [walkthrough](walkthrough.md)<!--r446240713488--> §1 이 갖는다.
+그중 하나(**400바이트 창**)는 `Q-221` 로 돌렸다.
 
 ---
 

@@ -292,6 +292,8 @@ tag: t185390181258
 | Q-222 | `578906755868` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-223 | `259109601267` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-224 | `997660360914` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-226 | `875643398590` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-227 | `452836164890` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -416,7 +418,7 @@ tag: t185390181258
 | WP-18 | `490051484420` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 32 |
 | WP-19 | `687213954525` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
-| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 468 |
+| WP-21 | `476959438020` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 469 |
 | WP-22 | `502378883474` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
 | WP-23 | `901196516176` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
@@ -702,7 +704,7 @@ tag: t185390181258
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 31 |
-| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 13 |
+| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 14 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 15 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -987,7 +989,8 @@ tag: t185390181258
 | entry_2026-09-07_tg_chain_entry_rename | `724121916443` |  |  | [entry_2026-09-07_tg_chain_entry_rename.md](../Project_Task/completed_451_480/entry_2026-09-07_tg_chain_entry_rename.md) | (파일) | 1 |
 | entry_2026-09-08_edition_drift_alarm | `401610439185` |  |  | [entry_2026-09-08_edition_drift_alarm.md](../Project_Task/completed_451_480/entry_2026-09-08_edition_drift_alarm.md) | (파일) | 4 |
 | entry_2026-09-08_entrypoint_boundary | `139488829707` |  |  | [entry_2026-09-08_entrypoint_boundary.md](../Project_Task/completed_451_480/entry_2026-09-08_entrypoint_boundary.md) | (파일) | 4 |
-| entry_2026-09-08_head_table_region | `788179732973` |  |  | [entry_2026-09-08_head_table_region.md](../Project_Task/completed_451_480/entry_2026-09-08_head_table_region.md) | (파일) | 1 |
+| entry_2026-09-08_hardcoding_audit | `572191149168` |  |  | [entry_2026-09-08_hardcoding_audit.md](../Project_Task/completed_451_480/entry_2026-09-08_hardcoding_audit.md) | (파일) | 1 |
+| entry_2026-09-08_head_table_region | `788179732973` |  |  | [entry_2026-09-08_head_table_region.md](../Project_Task/completed_451_480/entry_2026-09-08_head_table_region.md) | (파일) | 2 |
 | entry_2026-09-08_staleness_source_scope | `948608974561` |  |  | [entry_2026-09-08_staleness_source_scope.md](../Project_Task/completed_451_480/entry_2026-09-08_staleness_source_scope.md) | (파일) | 2 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](../Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
@@ -1027,6 +1030,7 @@ tag: t185390181258
 | feature_task | `846729299149` |  |  | [feature_task.md](../Implementation/documentation_system/seed_tool/feature_task.md) | (파일) | 1 |
 | fence_reference_notation | `589527764011` |  |  | [fence_reference_notation.md](../Analysis/fence_reference_notation.md) | (파일) | 2 |
 | glossary | `181968203246` |  |  | [glossary.md](../glossary.md) | (파일) | 3 |
+| hardcoding_audit | `239298267164` |  |  | [hardcoding_audit.md](../Analysis/hardcoding_audit.md) | (파일) | 4 |
 | install | `701349874799` |  |  | [install.md](../Guide/install.md) | (파일) | 26 |
 | invocation_map | `888072314972` |  |  | [invocation_map.md](../Guide/invocation_map.md) | (파일) | 1 |
 | manifest_design_review | `846568812936` |  |  | [manifest_design_review.md](../Analysis/manifest_design_review.md) | (파일) | 2 |
@@ -2405,7 +2409,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [042_non_chain.md](042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 9 |
 | 체계 §1.1 | `157026667174` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1006 |
+| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1008 |
 | 체계 §1.2.1 | `136815639996` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §11 | `219492372410` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 6 |
 | 체계 §11.1 | `118440139866` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 4 |

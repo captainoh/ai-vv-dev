@@ -93,12 +93,30 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 ### 경로-3 : 사람이 **직접** 하는 것
 
-|무엇|왜 AI 가 안 하나|
-|---|---|
-|`git commit`·`push`|작업 원칙 [WP-3.11] — **AI 는 메시지 권고안만** 낸다|
-|유형 판정(제품형·module형·도구형)|_「이 project 가 무엇인가」_ 는 **코드에 답이 없다**|
-|설정 파일 셋|`.gitattributes`·`change_contract.yaml`·`.surface_check.json`|
-|검토기 지적의 **채택 여부**|_「충분히 고쳤나」_ 는 읽어야 안다([SR-28])|
+| 무엇                     | 왜 AI 가 안 하나                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| `git commit`·`push`    | 작업 원칙 [WP-3.11] — **AI 는 메시지 권고안만** 낸다                        |
+| 유형 판정(제품형·module형·도구형) | _「이 project 가 무엇인가」_ 는 **코드에 답이 없다**                          |
+| 설정 파일 셋                | `.gitattributes`·`change_contract.yaml`·`.surface_check.json` |
+| 검토기 지적의 **채택 여부**      | _「충분히 고쳤나」_ 는 읽어야 안다([SR-28])                                 |
+####   documentation_system 설정 파일들
+확인은 `scripts/check_docs.py --print-config`
+
+| 파일                               | 기본값이 있나            | 담당          |
+| -------------------------------- | ------------------ | ----------- |
+| `documents/change_contract.yaml` | 있다 — `rules: []`   | 사람          |
+| `.markdownlint.jsonc`            | 있다 — `MD060` 만 끈다  | Tool에 의해 생성 |
+| `.doccheck.json`                 | 열쇠 하나만             | Tool에 의해 생성 |
+| `.gitattributes`                 | 없다 — 범위가 저장소마다 다르다 | 사람          |
+| `.surface_check.json`            | 없다 — 장치 절대경로다      | 사람          |
+####   .doccheck.json 으로 바꾸는 것
+
+| 열쇠             | 기본값                         | 안 두면                  |
+| -------------- | --------------------------- | --------------------- |
+| `src_dirs`     | `scripts`·`hooks`·`install` | `검사 R4` 가 오탐을 무더기로 낸다 |
+| `anchor_home`  | `documents`                 | 닻을 엉뚱한 자리에서 찾는다       |
+| `anchor_extra` | `profiles`                  | 자기 축 없는 폴더가 안 잡힌다     |
+
 ### 경로-4 : 사람이 **지정하지 않아도** 도는 것
 
 진입점이 사람이 아니라 **harness 사건 (hook)**입니다.

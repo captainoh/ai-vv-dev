@@ -79,7 +79,7 @@
     "documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md": "4b5ae1833960cd90c4848226ca87c73611b37c454fddf512965d185529f4109d"
   },
   "documents/Implementation/rule_monitoring/doc_checker/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring/020_overview.md": "5f753b388b05dadf1315ced1709e581f6fc8ae41b0b0119ed6272f8c821a80b9",
+    "documents/SDD/020_SDD_rule_monitoring/020_overview.md": "3b1f3044491250422166b41823a924d4508e13b54ae370b42735f86f079a3354",
     "documents/SDD/020_SDD_rule_monitoring/050_thresholds.md": "a81cfda6ed2b57218d7c2d64450af90c7e39e36df773930989c61da7867e0dc6",
     "scripts/check_all.py": "b4ba7673017bd850ce4d7e6c3a0d759ce99b75357d3cf409670b15c0a5d3f0f7"
   },

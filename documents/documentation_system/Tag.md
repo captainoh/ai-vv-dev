@@ -131,7 +131,7 @@ tag: t185390181258
 | ADR-DS-0011_handoff_closed_at_session_start | `775665494132` |  | 수동 | [ADR-DS-0011_handoff_closed_at_session_start.md](Decisions/ADR-DS-0011_handoff_closed_at_session_start.md) | (파일) | 22 |
 | ADR-DS-0012_three_strands_and_read_scope | `729549787659` |  | 수동 | [ADR-DS-0012_three_strands_and_read_scope.md](Decisions/ADR-DS-0012_three_strands_and_read_scope.md) | (파일) | 12 |
 | ADR-DS-0013_header_table_not_frontmatter | `222376063645` |  | 수동 | [ADR-DS-0013_header_table_not_frontmatter.md](Decisions/ADR-DS-0013_header_table_not_frontmatter.md) | (파일) | 9 |
-| ADR-DS-0014_design_item_ids | `712152315717` |  | 수동 | [ADR-DS-0014_design_item_ids.md](Decisions/ADR-DS-0014_design_item_ids.md) | (파일) | 47 |
+| ADR-DS-0014_design_item_ids | `712152315717` |  | 수동 | [ADR-DS-0014_design_item_ids.md](Decisions/ADR-DS-0014_design_item_ids.md) | (파일) | 48 |
 | ADR-DS-0015_section_tags | `938984474022` |  | 수동 | [ADR-DS-0015_section_tags.md](Decisions/ADR-DS-0015_section_tags.md) | (파일) | 9 |
 | ADR-DS-0016_type_is_document_kind | `604812337951` |  | 수동 | [ADR-DS-0016_type_is_document_kind.md](Decisions/ADR-DS-0016_type_is_document_kind.md) | (파일) | 8 |
 | ADR-DS-0017_reform_scope_reversal | `771205468823` |  | 수동 | [ADR-DS-0017_reform_scope_reversal.md](Decisions/ADR-DS-0017_reform_scope_reversal.md) | (파일) | 3 |
@@ -293,6 +293,8 @@ tag: t185390181258
 | Q-223 | `259109601267` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-224 | `997660360914` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-227 | `452836164890` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-228 | `451130788527` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-229 | `729901694892` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -2486,7 +2488,7 @@ tag: t185390181258
 | 체계 §5.7.2 | `443776816272` | 체계 | 자동 | [050_format.md](050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 14 |
 | 체계 §5.8 | `441713911741` | 체계 | 자동 | [050_format.md](050_format.md) | 5.8 가독성 | 1 |
 | 체계 §5.9 | `333758366061` | 체계 | 자동 | [050_format.md](050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 128 |
-| 체계 §6 | `694602488538` | 체계 | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6. 수명주기 — 3분류로 단순화 | 58 |
+| 체계 §6 | `694602488538` | 체계 | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6. 수명주기 — 3분류로 단순화 | 59 |
 | 체계 §6.1 | `550035032975` | 체계 | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §6.2 | `311804512308` | 체계 | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 97 |
 | 체계 §6.2.1 | `827212297369` | 체계 | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 40 |

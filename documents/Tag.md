@@ -275,7 +275,7 @@ tag: t299259570106
 | OC-0023 | `882732763019` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0023 · 규격 저장소의 절이 이사한다 | 3 |
 | OC-0024 | `558018616921` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 9 |
 | OC-0025 | `171016481964` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 7 |
-| OC-0026 | `432672906778` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 10 |
+| OC-0026 | `432672906778` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 11 |
 | OC-0027 | `601150230046` |  |  | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0027 · 문서가 이사하고 script 가 그 이름을… | 8 |
 | Project_Task | `589388193006` |  |  | [Project_Task.md](Project_Task.md) | (파일) | 36 |
 | Q-1 | `852319586767` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
@@ -289,6 +289,7 @@ tag: t299259570106
 | Q-209 | `484083881034` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-214 | `777592486213` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-219 | `948608974561` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-220 | `401610439185` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` |  |  | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -390,7 +391,7 @@ tag: t299259570106
 | SR-91 | `920698034488` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 23 |
 | SR-92 | `928440498860` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 7 |
 | SR-93 | `929525379669` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 8 |
-| SR-94 | `243804936609` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 10 |
+| SR-94 | `243804936609` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
 | SR-95 | `200851714892` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 13 |
 | SR-96 | `867273117757` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 9 |
 | SR-97 | `469274701523` |  |  | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.2 문서 작성규칙 | 11 |
@@ -1020,7 +1021,7 @@ tag: t299259570106
 | fence_reference_notation | `589527764011` |  |  | [fence_reference_notation.md](Analysis/fence_reference_notation.md) | (파일) | 2 |
 | glossary | `181968203246` |  |  | [glossary.md](glossary.md) | (파일) | 3 |
 | install | `701349874799` |  |  | [install.md](Guide/install.md) | (파일) | 26 |
-| invocation_map | `888072314972` |  |  | [invocation_map.md](Guide/invocation_map.md) | (파일) | 1 |
+| invocation_map | `888072314972` |  |  | [invocation_map.md](Guide/invocation_map.md) | (파일) | 2 |
 | manifest_design_review | `846568812936` |  |  | [manifest_design_review.md](Analysis/manifest_design_review.md) | (파일) | 2 |
 | migration_table | `300343585831` |  |  | [migration_table.md](documentation_system/migration_table.md) | (파일) | 0 |
 | monetization_and_oss_assessment | `691285313911` |  |  | [monetization_and_oss_assessment.md](Analysis/monetization_and_oss_assessment.md) | (파일) | 1 |

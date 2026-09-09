@@ -38,7 +38,7 @@ tag: t267721784041
 
 | 참조 형태 | 전체 | **갱신형** |
 |---|--:|--:|
-| `` `doc-work` §2.7 `` | 307 | **13** |
+| `` `doc-work` §2.7<!--r633340905776--> `` | 307 | **13** |
 | 링크 꼴 | 4 | **3** |
 | 통째 백틱 · 평문 | 13 | **0** |
 | **합계** | 324 | 🔴 **16** |
@@ -97,10 +97,10 @@ tag: t267721784041
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | **A** | `SDD` — [SR-105]<!--r554094902454-->·[SR-106]<!--r149034712051--> 을 받는 설계 | [`spec_layer`](../../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> |
-| **B** | 배포기 **닻→참조 변환** · 배포 검사 범위 | [`asset_sync`](../../Implementation/deploy/asset_sync/feature_task.md)<!--r119602390939--> |
-| **C** | 스위치 · 라벨 확장 · 검사 `D47` | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> |
-| **D** | 죽은 지목 1건 · 검사 등재 | [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_task.md)<!--r662879854391--> |
-| **D'** | 죽은 지목 2건 — 위키 둘 | [`repo_ops`](../../Implementation/skills/repo_ops/feature_task.md)<!--r684575233783--> |
+| **B** | 배포기 **닻→참조 변환** · 배포 검사 범위 | [`asset_sync` **Phase 04**](../../Implementation/deploy/asset_sync/feature_task/phase_04.md)<!--r888503771997--> |
+| **C** | 스위치 · 라벨 확장 · 검사 `D47` | [`doc_checker` **Phase 217**](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_217.md)<!--r320660484934--> |
+| **D** | 죽은 지목 1건 · 검사 등재 | [`doc_procedure` **Phase 188**](../../Implementation/skills/doc_procedure/feature_task/phase_188.md)<!--r734618058428--> |
+| **D'** | 죽은 지목 2건 — 위키 둘 | [`repo_ops` **Phase 05**](../../Implementation/skills/repo_ops/feature_task/phase_05.md)<!--r176945522566--> |
 | **E** | `Q-230` 마감 · `walkthrough` | **여기**(이 폴더) |
 
 **「자리」 칸은 지금 «진입점» 을 가리킨다** — 그 Phase 의 `phase_NN.md` 가 생기면 **그 파일로 좁힌다**.

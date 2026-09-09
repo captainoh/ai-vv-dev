@@ -8,7 +8,7 @@ description: "이 문서를 어느 폴더에 둘지 내용으로 판정한다. �
 **폴더 이름이 아니라 내용이 위치를 정한다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md` 다.
+> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
 > 이 문서는 **판정 순서**이며, 각 폴더의 정의·서식은 **절 번호로 가리킨다**(SSOT).
 
 > **가장 흔한 오해**: *"기존 폴더가 issue 이름이니 전부 `Works/` 로 옮기면 되겠다."*

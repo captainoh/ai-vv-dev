@@ -2079,6 +2079,7 @@ UNIVERSAL_CODES = (
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
     "D41", "D42", "D43", "D44",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
     "D46",                 # 저장소 «상태» — 문서 계열과 무관하다
+    "D47",                 # 배포되는 «자리» 로 거른다 — 문서 계열이 아니다
 )
 
 
@@ -3782,11 +3783,18 @@ def check_deploy_tags(root: Path, deploy_root: Path | None) -> list[Finding]:
        교차로 재면 사본에만 «손으로» 적어 넣은 닻이 번호가 달라 빠져나간다.
     🔴 «후검증» 이다 — 배포가 이루어진 뒤 그 산출물을 잰다. 배포 전 자산은 대상이 아니다.
     🔴 비재귀다 — 아래는 남의 저장소다. 재귀하면 이 검사가 남의 문서를 판정한다.
+    🔴 자리를 «하나 더» 연다 — 배포된 `skills/` 아래다 (2026-09-09 · SDD §16.3.2 · DD-RM-36).
+       종전에는 배포 루트만 봐서 **skill 사본이 범위 밖**이었다. 재귀로 바꾸지 «않는다» —
+       비재귀의 근거(남의 저장소)는 그대로 살리고 **아는 자리 하나를 더 훑는다**.
     """
     if deploy_root is None or not deploy_root.is_dir():
         return []                                  # 안 주거나 자리가 없으면 조용하다
+    targets = sorted(deploy_root.glob("*.md"))     # 비재귀
+    skills_dir = deploy_root / "skills"
+    if skills_dir.is_dir():
+        targets += sorted(skills_dir.rglob("*.md"))   # 배포된 skill 폴더 «만»
     out: list[Finding] = []
-    for f in sorted(deploy_root.glob("*.md")):     # 비재귀
+    for f in targets:
         try:
             # 🔴 배포 자리는 root «밖» 이라 relative_to 가 서지 않는다 — 자기 폴더 기준으로
             #    읽고 rel 만 저장소 기준으로 고쳐 «../» 가 보이게 한다(SDD §13.4).
@@ -5207,6 +5215,46 @@ LINK_URL = re.compile(r"\]\(([^)#]+)")
 REF_SEC = re.compile(r"(체계|짝 문서|SyRS|이 문서)\s*§(\d+(?:\.\d+)*)")
 
 
+# 🔴 라벨을 «박지» 않는다 (2026-09-09 · SDD §16 · DD-RM-35).
+#    skill 이름은 «폴더 이름» 이라 파일시스템에서 얻는다 — 표를 두면 skill 이 늘 때 낡는다.
+@lru_cache(maxsize=None)
+def _skill_labels(root_str: str) -> tuple:
+    d = Path(root_str) / "skills"
+    if not d.is_dir():
+        return ()
+    return tuple(sorted(p.parent.name for p in d.glob("*/SKILL.md")))
+
+
+def unwrap_ref_labels(line: str, root_str: str) -> str:
+    """코드 스팬을 지우되 «라벨만 든» 스팬은 살린다 (2026-09-09 · DD-RM-35).
+
+    🔴 지배적 표기가 ``​`doc-work`​ §2.7`` 라, 통째로 지우면 **라벨만 사라져**
+       짝을 못 찾는다. 그렇다고 안 지우면 코드 예시가 지칭으로 잡힌다.
+    그래서 «안이 라벨 하나뿐인» 스팬만 벗긴다 — 나머지는 종전처럼 지운다.
+    """
+    labs = set(("체계", "짝 문서", "SyRS", "이 문서")) | set(_skill_labels(root_str))
+
+    def rep(m: "re.Match") -> str:
+        inner = m.group(0)[1:-1]
+        return inner if inner.strip() in labs else " " * len(m.group(0))
+
+    return re.sub(r"`[^`]*`", rep, line)
+
+
+@lru_cache(maxsize=None)
+def ref_sec_re(root_str: str) -> "re.Pattern":
+    """표지 + `§번호` — 라벨이 «백틱 안» 에 있어도 읽는다.
+
+    🔴 종전에는 코드 스팬을 공백으로 지우고 봤다. 그런데 지배적 표기가
+       ``​`doc-work`​ §2.7`` 라 **라벨만 지워져** 짝을 못 찾았다 —
+       백틱이 문제가 아니라 «라벨» 이 넷으로 박혀 있던 것이 먼저다.
+    라벨 양옆의 백틱 «하나» 를 선택으로 둔다. 코드 펜스 «안» 은 부르는 쪽이 이미 뺀다.
+    """
+    labs = ("체계", "짝 문서", "SyRS", "이 문서") + _skill_labels(root_str)
+    alt = "|".join(re.escape(x) for x in labs)
+    return re.compile("`?(" + alt + ")`?" + r"\s*§(\d+(?:\.\d+)*)")
+
+
 @lru_cache(maxsize=None)
 def _section_index(path_str: str) -> frozenset[str] | None:
     """그 파일이 «번호 붙은 제목» 으로 갖는 절 번호. 파일이 없으면 None."""
@@ -5259,8 +5307,12 @@ def _ref_targets(root_str: str, docs: str) -> dict:
             elif "짝" in cells[0]:
                 pair = tgt
     syrs = sorted((root / docs).glob("SyRS/*SyRS*.md"))   # 개명 뒤 `000_SyRS_…` 도 문다
-    return {"체계": sysmap, "짝 문서": pair,
-            "SyRS": str(syrs[0]) if len(syrs) == 1 else None}
+    out = {"체계": sysmap, "짝 문서": pair,
+           "SyRS": str(syrs[0]) if len(syrs) == 1 else None}
+    # 🔴 skill 은 «이름이 곧 자리» 다 (2026-09-09 · DD-RM-35) — 대응표를 두지 않는다.
+    for name in _skill_labels(str(root)):
+        out.setdefault(name, str(root / "skills" / name / "SKILL.md"))
+    return out
 
 
 def _completed_zone(doc: Doc) -> list[bool]:
@@ -5331,8 +5383,8 @@ def check_record_row_keys(doc: Doc, root: Path,
             continue
         if TAG_HIDDEN.search(line):
             continue                      # 이미 열쇠가 있다 (별명이 있든 없든)
-        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
-        for mt in REF_SEC.finditer(text):
+        text = unwrap_ref_labels(line, str(root))
+        for mt in ref_sec_re(str(root)).finditer(text):
             if _section_live(mt.group(1), mt.group(2), tgts, doc.path) is True:
                 out.append(Finding(
                     "D16", doc.rel, i,
@@ -5619,6 +5671,61 @@ def _section_anchored(lab: str, num: str, tgts: dict, path: Path) -> bool:
     return False
 
 
+# ── D47 배포되는 자산이 «파일» 을 열쇠 없이 가리킨다 (SDD §16.4 · DD-RM-37) ─────
+#   🔴 «절» 지목은 `검사 D22` 가 받는다 — 겹쳐 재면 같은 자리가 두 번 울어
+#      사람이 하나를 오탐으로 판정한다. 여기는 «파일» 지목만 본다.
+#   🔴 링크 꼴은 대상이 아니다 — `--convert-links` 가 열쇠를 붙이고 `검사 E3` 가 지킨다.
+#      남는 것은 «링크가 아닌 표기» 이고 그것이 이 검사의 자리다.
+ASSET_DIRS = ("skills/", "profiles/")
+DOC_PATH = re.compile(r"(?<![\w/.-])(?:([\w.-]+)/)?(documents/[\w./-]+)")
+
+
+def check_asset_doc_paths(doc: Doc, root: Path,
+                          docs: str = "documents") -> list[Finding]:
+    """D47 배포되는 자산의 «파일» 지목이 열쇠가 없거나 죽었다 (SR-106 · DD-RM-37).
+
+    🔴 침묵해야 하는 자리가 넷이다(SDD §16.4.1) —
+       폴더 지목 · 플레이스홀더 · 밖 저장소 · 닻이 없는 파일.
+       넷을 안 거르면 오탐이 대상을 넘어서 검사가 그 자리에서 죽는다.
+    🔴 «경고» 다 — 약속은 「조용히 지나가지 않는다」이지 「막는다」가 아니다.
+    """
+    if not doc.rel.startswith(ASSET_DIRS):
+        return []
+    out: list[Finding] = []
+    for i, line in _live_lines(doc):
+        for m in DOC_PATH.finditer(line):
+            head, rel = m.group(1), m.group(2)
+            if head is not None and head != root.name:
+                continue                       # 밖 저장소 — 이 루트가 판정할 수 없다
+            if not rel.endswith(".md"):
+                continue                       # 폴더 지목 — 붙일 닻이 없다
+            if "<" in rel or ">" in rel:
+                continue                       # 플레이스홀더 — 실물이 아니다
+            start = m.start()
+            if line.rfind("](", 0, start) > line.rfind(")", 0, start):
+                continue                       # 링크 «안» — E3 가 본다
+            tgt = root / rel
+            if not tgt.is_file():
+                out.append(Finding(
+                    "D47", doc.rel, i,
+                    f"가리키는 실물이 없다: {rel}",
+                    "이름을 맞추거나, 옮겼으면 새 경로로 고친다 — 배포된 자리에서는 "
+                    "이 이름이 유일한 단서다 (SR-106)"))
+                continue
+            # 🔴 열쇠는 코드 스팬 «밖» 에 붙는다 — 안에 넣으면 경로의 일부가 된다.
+            tail = line[m.end():m.end() + 8]
+            if tail.startswith("<!--r") or tail.startswith("`<!--r"):
+                continue                       # 이미 열쇠가 있다
+            if not str(load(tgt, root).frontmatter.get("tag", "")).strip():
+                continue                       # 닻이 없는 파일 — 붙일 번호가 없다
+            out.append(Finding(
+                "D47", doc.rel, i,
+                f"배포되는 자산이 열쇠 없이 가리킨다: {rel}",
+                "링크로 바꾸고 `--convert-links` 를 돌리거나, 그 자리에 "
+                "`<!--r번호-->` 를 덧붙인다 (SR-106 · SDD §16.4)"))
+    return out
+
+
 def check_body_section_keys(doc: Doc, root: Path,
                             docs: str = "documents") -> list[Finding]:
     """D22 갱신형 본문의 평문 절 참조에 열쇠가 없다 (체계 §5.3.1 · 예정 99).
@@ -5638,8 +5745,8 @@ def check_body_section_keys(doc: Doc, root: Path,
     for i, line in _live_lines(doc):
         if TAG_HIDDEN.search(line):
             continue                      # 이미 열쇠가 있다
-        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
-        for mt in REF_SEC.finditer(text):
+        text = unwrap_ref_labels(line, str(root))
+        for mt in ref_sec_re(str(root)).finditer(text):
             lab, num = mt.group(1), mt.group(2)
             if _section_live(lab, num, tgts, doc.path) is not True:
                 continue
@@ -6025,7 +6132,7 @@ def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
         rel = str(f.relative_to(root)).replace(chr(92), "/")
         for i, line in enumerate(
                 f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            for m in REF_SEC.finditer(line):
+            for m in ref_sec_re(str(root)).finditer(line):
                 lab, num = m.group(1), m.group(2)
                 if _section_live(lab, num, tgts, f) is False:
                     out.append(Finding("R3", rel, i,
@@ -6152,9 +6259,9 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
         #    `gen_tags` 가 같은 행을 이미 기록으로 다루고, 여기서도 같게 본다.
         if RECORD_HEAD.match(line.strip()):
             continue
-        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
         bad: list[str] = []
-        for mt in REF_SEC.finditer(text):
+        text = unwrap_ref_labels(line, str(root))
+        for mt in ref_sec_re(str(root)).finditer(text):
             lab, num = mt.group(1), mt.group(2)
             if lab == "이 문서":
                 idx = _section_index(str(doc.path))
@@ -6281,6 +6388,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
         findings += check_body_section_keys(doc, root, docs)
+        findings += check_asset_doc_paths(doc, root, docs)
         findings += check_circle_emphasis(doc)
         findings += check_markers(doc, anchors)
     findings += check_closed_issues(root, docs_dir)
@@ -6321,7 +6429,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6376,6 +6484,7 @@ CODE_DESC = {
     "D43": "소스 머리말이 죽은 문서를 가리킨다",
     "D44": "머리글 표 선언이 없거나 추론과 갈렸다",
     "D46": "규격버전이 밀렸다",
+    "D47": "배포되는 자산의 파일 지목이 열쇠가 없거나 죽었다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

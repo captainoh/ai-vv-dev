@@ -8,8 +8,8 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 **옮기는 것이 아니라 «다시 쓰는» 일이다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/100_adoption.md` 다.
-> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/doc_migration.md` 다.
+> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/110_adoption.md`<!--r151825951950--> 다.
+> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/doc_migration.md`<!--r386066372161--> 다.
 > 이 문서는 **그 절차의 실행 순서**이며 서식·명령은 **절 번호로 가리킨다** — 옮겨 적으면 갈라진다(SSOT).
 >
 > 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.

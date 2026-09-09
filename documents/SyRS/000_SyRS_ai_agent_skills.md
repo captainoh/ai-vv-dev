@@ -31,7 +31,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 ---
 
-## 0. 어디서 모았나
+## 0. 어디서 모았나 [SyRS §0 원천]<!--t605496512559-->
 
 **새로 지어낸 요구는 없다.** 아래에 흩어져 있던 것을 ID 를 붙여 모았다.
 
@@ -112,7 +112,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 ---
 
-## 1. 기능 요구 — 무엇을 해야 하나
+## 1. 기능 요구 — 무엇을 해야 하나 [SyRS §1 기능]<!--t939432998281-->
 
 | ID | 요구 | 검증 |
 |---|---|---|

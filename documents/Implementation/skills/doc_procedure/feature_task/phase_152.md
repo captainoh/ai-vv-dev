@@ -10,7 +10,7 @@ tag: t287242986068
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `doc-syrs` §3.2·§3.3·§9 · `doc-sdd` §9 · `doc-verify` · `doc-work` |
+| **변경 대상** | `doc-syrs` §3.2<!--r841888320866-->·§3.3·§9 · `doc-sdd` §9 · `doc-verify` · `doc-work` |
 | **계기** | 조율형 [`chain_gap_check`](../../../../Works/chain_gap_check/work_plan.md)<!--r407922787353--> — **Phase D** |
 | **성격** | 규격이 늘면 skill 의 「기계가 잡는 자리」도 늘어야 한다 |
 

@@ -2365,6 +2365,31 @@ class DeployTagsTest(unittest.TestCase):
         """참조는 사본에서도 «가리킴» 이라 유효하다."""
         self.assertEqual(self._run(self.REF), [])
 
+    def _run_skill(self, body):
+        """배포된 `skills/` «아래» 에 둔다 — 종전에는 범위 밖이었다(SDD §16.3.2)."""
+        with TempRepo() as r:
+            ws = r.root.parent / "ws_probe_skill"
+            d = ws / "skills" / "doc-work"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "SKILL.md").write_text("# skill\n\n" + body, encoding="utf-8")
+            try:
+                return C.check_deploy_tags(r.root, ws)
+            finally:
+                (d / "SKILL.md").unlink()
+                d.rmdir()
+                (ws / "skills").rmdir()
+                ws.rmdir()
+
+    def test_anchor_in_a_deployed_skill_is_caught(self):
+        """🔴 배포 루트만 보면 skill 사본이 통째로 «범위 밖» 이다."""
+        out = self._run_skill(self.ANCHOR)
+        self.assertEqual([f.code for f in out], ["D15"])
+        self.assertIn("971675815917", out[0].message)
+
+    def test_reference_in_a_deployed_skill_is_clean(self):
+        """넓힌 범위가 «참조» 까지 물면 배포마다 운다."""
+        self.assertEqual(self._run_skill(self.REF), [])
+
     def test_without_the_deploy_root_it_is_silent(self):
         """안 주면 조용하다 — 배포하지 않은 자리에서 우는 것이 오히려 결함이다."""
         self.assertEqual(self._run(self.ANCHOR, give_root=False), [])

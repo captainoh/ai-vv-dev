@@ -8,7 +8,7 @@ description: "규격버전 이행을 «한 판씩» 밟게 한다. 도구는 «�
 **도구는 절차를 «밟지» 않는다. 양쪽 끝만 잡고 가운데는 사람과 AI 의 몫이다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 이행표는 `documents/documentation_system/migration_table.md` 가,
+> **규칙 전문은 여기 없다.** 이행표는 `documents/documentation_system/migration_table.md`<!--r300343585831--> 가,
 > 규격은 [체계](../../documents/documentation_system/README.md)<!--r788597774391--> 가 갖는다 —
 > 옮겨 적으면 반드시 갈라진다(SSOT).
 >
@@ -154,7 +154,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <대상 저장소>
 
 | 무엇 | 어디에 |
 |---|---|
-| 이행표의 «할 일» 전문 | `documents/documentation_system/migration_table.md` |
+| 이행표의 «할 일» 전문 | `documents/documentation_system/migration_table.md`<!--r300343585831--> |
 | 판을 **올리는** 쪽 절차 | `doc-work` · 이행표 생성기 |
 | 검사 결과 읽는 법 | [`doc-verify`](../doc-verify/SKILL.md) |
 | 설치·배포 절차 | [`Guide`](../../documents/Guide/install.md)<!--r701349874799--> |

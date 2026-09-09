@@ -1,3 +1,4 @@
 {
-  "doc_system_version": "v8.192"
+  "doc_system_version": "v8.192",
+  "anchor_extra": ["profiles", "skills"]
 }

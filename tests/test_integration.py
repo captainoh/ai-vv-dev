@@ -113,6 +113,20 @@ class TestPlaceholders(unittest.TestCase):
         self.assertTrue(found, "profiles/ 원본에 플레이스홀더가 하나도 없다 — 규약이 바뀌었나")
 
 
+def _norm_hash(p: Path) -> str:
+    """«선언된 변환» 을 걷어 낸 뒤의 해시 (2026-09-09 · SDD §16.3 · DD-RM-36).
+
+    배포기가 사본에서 **닻을 참조로 낮춘다.** 그래서 원본과 사본은 이제
+    바이트로 같지 않다 — 「같다」의 뜻이 «변환을 걷어 내면 같다» 로 바뀌었다.
+
+    🔴 **양쪽에 같은 정규화를 건다** — 그래서 이 시험은 «사본에 닻이 남았나» 는
+       못 본다. 그 축은 `검사 D15`(`check_deploy_tags`)가 갖는다.
+       한 시험에 둘을 물리면 어느 쪽이 깨졌는지 못 가른다.
+    """
+    raw = p.read_bytes().replace(b"<!--t", b"<!--r")
+    return hashlib.sha256(raw).hexdigest()
+
+
 class TestDeployMatrix(unittest.TestCase):
     """`IT-02` — 선언한 대로 배치됐는가 (`SR-01`·`SR-02`).
 
@@ -208,8 +222,7 @@ class TestDeployMatrix(unittest.TestCase):
                     checked += 1
                     if not dest.is_file():
                         stale.append(f"{rule.get('id')} → {cli}:{dest.name} (없다)")
-                    elif (hashlib.sha256(dest.read_bytes()).hexdigest()
-                          != hashlib.sha256(f.read_bytes()).hexdigest()):
+                    elif _norm_hash(dest) != _norm_hash(f):
                         stale.append(f"{rule.get('id')} → {cli}:{f.relative_to(src_root)}")
         if not checked:
             self.skipTest("copy 모드로 배포되는 CLI 가 없다")

@@ -11,7 +11,7 @@ tag: t801969577718
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r766860068899--> |
-| **변경 대상** | `scripts/check_doc_staleness.py` — `--file` · `doc-work` §2.7 |
+| **변경 대상** | `scripts/check_doc_staleness.py` — `--file` · `doc-work` §2.7<!--r633340905776--> |
 | **경위** | [`baseline_file_scope`](../../../../Works/baseline_file_scope/walkthrough.md)<!--r444697190269--> |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 볼드 — **가장 자주 틀리는 곳**

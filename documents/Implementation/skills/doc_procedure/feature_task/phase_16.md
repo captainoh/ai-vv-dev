@@ -14,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SDD` 스킬 층 설계](../../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2 |
-| **변경 대상** | `skills/doc-impl`(신설) · `doc-work` §1.6 · 짝 skill 셋 |
+| **변경 대상** | `skills/doc-impl`(신설) · `doc-work` §1.6<!--r194771593753--> · 짝 skill 셋 |
 | **경위** | [`chain_skill_for_implementation`](../../../../Works/chain_skill_for_implementation/walkthrough.md)<!--r794085478180--> |
 
 ---

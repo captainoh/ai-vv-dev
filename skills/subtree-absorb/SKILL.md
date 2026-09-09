@@ -8,7 +8,7 @@ description: "별도 git 저장소를 상위 제품의 하위 module 로 흡수�
 **흡수 명령은 세 줄이다. 나머지가 이 문서다.**
 
 > [!IMPORTANT]
-> 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md` **§1.2 · §1.3 · §4.10** 이다.
+> 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> **§1.2 · §1.3 · §4.10** 이다.
 > 이 문서는 **절차와 함정**이며, 규칙을 옮겨 적지 않는다(SSOT).
 
 > **선례가 남긴 한 줄** — *"이 다섯 가지가 이 작업의 진짜 산출물이다.
@@ -183,7 +183,7 @@ gen_tags.py --root . --check                  # 가리킬 닻을 잃은 참조�
 
 | 문서 | Unit 채택 | 근거 |
 |---|:---:|---|
-| **`documents/README.md`** | ✅ **필수** | push-back 된 저장소의 **문서** 진입점. **상위 문서 위치를 여기서 안내**한다<br>저장소 **루트** README 는 별개다([체계 §4.12.2]<!--r242670707620-->) |
+| **`documents/README.md`<!--r230848911510-->** | ✅ **필수** | push-back 된 저장소의 **문서** 진입점. **상위 문서 위치를 여기서 안내**한다<br>저장소 **루트** README 는 별개다([체계 §4.12.2]<!--r242670707620-->) |
 | `SDD/NNN_SDD_<이름>.md` | ✅ | 그 Unit 의 내부 설계 — **1개** |
 | `Implementation/<Feature>/` | ✅ | 그 Unit 의 Feature 들 |
 | `Integration_Test/` | 🟡 **조건부** | **접점이 그 Unit 안에 닫힐 때만.** 제품을 가로지르는 것은 제품의 것이다 |

@@ -107,7 +107,7 @@ description: "SyRS(시스템 요구 명세)를 쓰거나 고칠 때 «무엇이 
 
 | 항목 | 값 |
 |---|---|
-| 경로 | `documents/SyRS/000_SyRS_ai_agent_skills.md` |
+| 경로 | `documents/SyRS/000_SyRS_ai_agent_skills.md`<!--r689615740742--> |
 | `type` | `syrs` |
 | 수명주기 | **갱신** |
 | 변경이력 | 구역은 **필수**. 커지면 **「분리만」 형태**로 `SyRS/CHANGELOG.md` 에 뗀다 — 전부 누적이라 로그로 쪼개지 않는다 |
@@ -129,7 +129,7 @@ description: "SyRS(시스템 요구 명세)를 쓰거나 고칠 때 «무엇이 
 
 **`MRS` 는 도구형에 없다** — 시장 요구가 없다는 것이 도구형의 정의다.
 
-> **이 저장소가 «두었다» 쪽이다** — `documents/SyRS/000_SyRS_ai_agent_skills.md` 가 `상위: OCD` 를 갖는다.
+> **이 저장소가 «두었다» 쪽이다** — `documents/SyRS/000_SyRS_ai_agent_skills.md`<!--r689615740742--> 가 `상위: OCD` 를 갖는다.
 > **체계가 2026-08-23 에 그것을 따라잡았다**(`v8.121`·`v8.124`) — 꼭대기는
 > **채택 범위가 정하고**, `SyRS/` 를 두면 `OCD/` 도 두므로 도구형에서는 `OCD` 가 꼭대기다.
 > 조건을 담은 것은 [체계 §5.2.5]<!--r619387331328--> 표 한 줄뿐이다 —
@@ -170,7 +170,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 > **규격 표에 없는 필드를 쓰지 않는다** — `검사 F3` 이 보고한다.
 > **`withdrawn` 은 frontmatter 값이 «아니다»** — 체계 `v8.58` 에 삭제됐다(§4.5).
 
-### 3.2 머리글 표
+### 3.2 머리글 표 [doc-syrs §3.2]<!--t841888320866-->
 
 ```markdown
 | 항목 | 내용 |
@@ -493,7 +493,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 
 ---
 
-## 7. 쓰지 않는 것 — 열하나
+## 7. 쓰지 않는 것 — 열하나 [doc-syrs §7]<!--t337852477275-->
 
 | # | 쓰지 않는 것 | 어디로 | 왜 |
 |:--:|---|---|---|

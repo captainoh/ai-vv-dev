@@ -13,7 +13,7 @@ source: [hooks/session_close_notice.py, hooks/doc_check_notice.py]
 |------|------|
 | **무엇** | 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는지 본다 · transcript 사각지대를 없앤다 |
 | **왜** | 마감 순간이 가장 싸다 — 지나가면 커밋되고 완료 아카이브는 박제라 되돌릴 수 없다 |
-| **변경 대상** | `session_close_notice.py` · `doc_check_notice.py` · `SyRS` §1.1 · `SDD` §3 계열 |
+| **변경 대상** | `session_close_notice.py` · `doc_check_notice.py` · `SyRS` §1.1<!--r867804687927--> · `SDD` §3 계열 |
 | **계기** | 사용자 검토(2026-08-30) — 새 기록 층 대신 **현 구조 확장**으로 판정했다 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **통과**

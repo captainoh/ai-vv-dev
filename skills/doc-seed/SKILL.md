@@ -8,8 +8,8 @@ description: "문서가 «없는» project 에 documentation_system 이 돌 최�
 **심는 것은 골격 전량이 아니라 «생성기가 돌 최소한» 이다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md` 다.
-> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/adopt_in_new_workspace.md` §2·§4 다.
+> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
+> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/adopt_in_new_workspace.md`<!--r915970382932--> §2·§4 다.
 > 이 문서는 **그 절차의 실행 순서**이며 서식·명령은 **절 번호로 가리킨다** — 옮겨 적으면 갈라진다(SSOT).
 >
 > 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.

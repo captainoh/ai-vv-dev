@@ -235,6 +235,23 @@ function Remove-FrontmatterKeys([string]$content, [string[]]$keys) {
   }
   return ($out -join "`n")
 }
+# --- helper: 사본에서 «닻» 을 참조로 낮춘다 (SDD §16.3 · DD-RM-36) ---
+#   🔴 «copy 모드에서만» 돈다 — 부르는 곳이 Invoke-CopyItemDir 하나다.
+#      junction·plugin 은 배포본이 «곧 저장소 파일» 이라, 거기서 낮추면 원본이 사라진다.
+#      그래서 조건을 설정으로 두지 않는다 — 자리가 곧 조건이다.
+#   🔴 frontmatter 는 건드리지 않는다 — 그쪽은 skill_fm/strip 의 몫이고 여기는 «본문» 이다.
+function Convert-AnchorsToRefs([string]$content) {
+  $lines = $content -split "`r?`n"
+  $start = 0
+  if ($lines.Count -ge 3 -and $lines[0].Trim() -eq '---') {
+    for ($i=1; $i -lt $lines.Count; $i++) { if ($lines[$i].Trim() -eq '---') { $start = $i + 1; break } }
+  }
+  for ($i=$start; $i -lt $lines.Count; $i++) {
+    $lines[$i] = [regex]::Replace($lines[$i], '<!--t(\d{12,})-->', '<!--r$1-->')
+  }
+  return ($lines -join "`n")
+}
+
 function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripKeys) {
   if (-not (Test-Path $srcDir)) { Write-Plan "copy src 없음(스킵): $srcDir"; return }
   Write-Plan "copy: $srcDir -> $destDir (strip: $($stripKeys -join ','))"
@@ -249,6 +266,12 @@ function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripK
   }
   if (-not (Test-Path $destDir)) { New-Item -ItemType Directory -Force -Path $destDir | Out-Null }
   Copy-Item -Path (Join-Path $srcDir '*') -Destination $destDir -Recurse -Force
+  # 🔴 «사본» 이므로 닻을 참조로 낮춘다 (SR-61 · SDD §16.3 · DD-RM-36).
+  Get-ChildItem -Path $destDir -Recurse -Filter '*.md' | ForEach-Object {
+    $raw = Get-Content -Raw -Path $_.FullName
+    $new = Convert-AnchorsToRefs $raw
+    if ($new -ne $raw) { Set-Content -Path $_.FullName -Value $new -Encoding UTF8 }
+  }
   if ($stripKeys -and $stripKeys.Count -gt 0) {   # $null 가드: 빈 배열이 함수 반환서 $null 로 언롤되는 StrictMode 크래시 방지
     Get-ChildItem -Path $destDir -Recurse -Filter 'SKILL.md' | ForEach-Object {
       Set-Content -Path $_.FullName -Value (Remove-FrontmatterKeys (Get-Content -Raw -Path $_.FullName) $stripKeys) -Encoding UTF8

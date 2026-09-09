@@ -1461,7 +1461,13 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     # 🔴 머리글 표 선언은 «파일 닻 뒤 · 전환 앞» 이다 — 줄을 하나 끼우므로
     #    뒤 단계가 읽는 줄 번호가 밀린다. 심고 나서 다시 훑는다.
     if a.plant_head:
-        marked = plant_head_tables(base, root)
+        # 🔴 «세 축» 이다 (체계 v8.191) — 선언은 `documents/` 만의 규격이 아니다.
+        #    `검사 D44` 가 세 축을 다 보므로 심는 자리도 같아야 한다.
+        marked = []
+        for ax in (DOCS, SKILLS, "profiles"):
+            axis = root / ax
+            if axis.is_dir():
+                marked += plant_head_tables(axis, root)
         print(f"[gen_tags] 머리글 표 선언: {len(marked)}곳 심었다"
               if marked else "[gen_tags] 머리글 표 선언: 심을 것이 없다 — 이미 전량이다")
         anchors, refs = scan(root)

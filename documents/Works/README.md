@@ -346,6 +346,7 @@ tag: t489237488650
 | `handoff_relocation` | [재개 문서를 각 저장소 안으로](handoff_relocation/walkthrough.md)<!--r563530290716--> | 2026-09-03 |
 | `handoff_rule_gaps` | [세션 handoff 규칙 공백 메우기](handoff_rule_gaps/walkthrough.md)<!--r721207181676--> | 2026-08-14 |
 | `handoff_stale_knob` | [재개 문서의 낡음 문턱에 손잡이를 단다](handoff_stale_knob/walkthrough.md)<!--r613952877213--> | 2026-09-09 |
+| `head_table_declaration` | [머리글 표 «선언» 을 규격으로 올린다](head_table_declaration/walkthrough.md)<!--r169145793922--> | 2026-09-09 |
 | `head_table_marker` | [머리글 표를 «선언» 으로도 갖는다](head_table_marker/walkthrough.md)<!--r369643201363--> | 2026-09-09 |
 | `head_table_region` | [머리글 표를 «구역» 으로 찾는다](head_table_region/walkthrough.md)<!--r543828842393--> | 2026-09-08 |
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |

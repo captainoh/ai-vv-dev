@@ -380,7 +380,7 @@ SEVERITY_ERROR = "E"
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
 # 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
-ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42"})
+ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44"})
 
 
 def is_error_code(code: str) -> bool:
@@ -3476,6 +3476,12 @@ def directive_spans(line: str, word: str) -> list[tuple[int, int]] | None:
         if word not in m.group(1).split(","):
             continue
         after = line[m.end():]
+        before = line[:m.start()]
+        # 🔴 «홀로 선 줄» 은 다음 요소를 가리킨다 (체계 §5.3.1 · v8.191).
+        #    앞뒤가 다 비었으면 「줄 전체」로 받아도 뜻이 없다 — 그 줄에 지시밖에 없다.
+        #    🔴 이 갈래를 «줄 끝» 보다 먼저 본다 — 뒤에 두면 1 이 먼저 걸려 영영 안 돈다.
+        if before.strip() == "" and after.strip() == "":
+            return []                         # 그 줄에는 안 걸린다 — 소비자가 다음 블록을 본다
         if after.strip() == "" or DIRECTIVE_CELL_END.match(after):
             return None                       # 줄 끝 · 칸 끝
         # 🔴 백틱 «안» 은 인용이지 부착이 아니다 — 줄 전체로 받는다(역호환).
@@ -4922,6 +4928,10 @@ def _declares_head_table(line: str) -> bool:
             continue
         if any(s.start() <= m.start() < s.end() for s in INLINE_SPAN.finditer(line)):
             continue                       # 인용이다
+        # 🔴 «홀로 선 줄» 이어야 선언이다 (체계 §5.3.1 범위 4 · v8.191).
+        #    줄 안에 다른 내용이 있으면 그것은 «그 줄» 을 말하는 것이라 선언이 아니다.
+        if line[:m.start()].strip() or line[m.end():].strip():
+            continue
         return True
     return False
 
@@ -4940,14 +4950,21 @@ def check_head_table_mark(doc: Doc) -> list[Finding]:
     """
     marks = [i for i, l in enumerate(doc.lines)
              if not doc.in_fence[i] and _declares_head_table(l)]
-    if not marks:
-        return []                          # 선언이 없다 — 이 검사의 대상이 아니다
+    span = head_table_span(doc.lines, doc.in_fence)
     out: list[Finding] = []
+    if not marks:
+        # 🔴 «없다» 도 잡는다 — 오류다 (사용자 결정 2026-09-09 · 체계 v8.191).
+        #    선언이 «원칙» 이 된 이상 없는 것은 결함이지 «아직 안 한 것» 이 아니다.
+        #    🔴 «생성물» 은 뺀다 — 다시 만들면 사라져 붙일 수 없다(체계 §5.1.1).
+        if span is None or (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
+            return []
+        return [Finding("D44", doc.rel, span[0] + 1,
+                        "머리글 표에 선언이 없다 — `<!--tag:head_table-->`",
+                        "표 «바로 위» 한 줄에 둔다 — 사람·AI 가 붙인다 (체계 §5.1.1)")]
     if len(marks) > 1:
         out.append(Finding("D44", doc.rel, marks[1] + 1,
                            f"머리글 표 선언이 {len(marks)}곳에 있다",
                            "한 문서에 머리글 표는 하나다 — 나머지를 지운다 (체계 §5.1.1)"))
-    span = head_table_span(doc.lines, doc.in_fence)
     if span is None:
         out.append(Finding("D44", doc.rel, marks[0] + 1,
                            "선언은 있는데 추론이 머리글 표를 «못 찾는다»",
@@ -6341,7 +6358,7 @@ CODE_DESC = {
     "D41": "hook 선언이 없는 script 를 부른다",
     "D42": "배포 선언이 없는 실물을 가리킨다",
     "D43": "소스 머리말이 죽은 문서를 가리킨다",
-    "D44": "머리글 표 선언과 추론이 갈렸다",
+    "D44": "머리글 표 선언이 없거나 추론과 갈렸다",
     "D46": "규격버전이 밀렸다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

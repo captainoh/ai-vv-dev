@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-09 | `v8.191` | [머리글 표를 «선언» 으로 밝힌다](Changelog/change_log_2026-09-09_v8.191_head_table_declaration.md)<!--r904531424748--> | `050_format.md` §5.1.1 · `052_reference.md` §5.3.1 · `templates.md` · `980_glossary.md` |
 | 2026-09-07 | `v8.190` | [시나리오의 「어떤 상황인가」를 필수로 올린다](Changelog/change_log_2026-09-07_v8.190_scenario_context.md)<!--r311607889106--> | `041_chain.md` §4.2.1 · `check_docs.py` · skill 셋 · 실물 시나리오 |
 | 2026-09-07 | `v8.189` | [`검사 D35` 가 «파일» 말고 «열쇠» 하나를 함께 잰다](Changelog/change_log_2026-09-07_v8.189_version_key_check.md)<!--r905982403672--> | `051_checks.md` §5.6 — `검사 D35` 한 줄 |
 | 2026-09-06 | `v8.188` | [절 번호를 한 칸 밀어 `000_` 을 진입점 전용으로 만들었다](Changelog/change_log_2026-09-06_v8.188_section_shift.md)<!--r152458783298--> | 체계 조각 **12** 개명 · 절 **93** 이동 · 참조 **7,000여** |

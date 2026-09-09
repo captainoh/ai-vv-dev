@@ -637,6 +637,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-09 (4차)** — [Phase 215](feature_task/phase_215.md)<!--r977975439748--> — `검사 D44` 를
+  **「없다」까지 넓히고 오류로** 올렸다(사용자 결정). 생성물은 면제다.
+  🔴 **「없다」와 「갈렸다」는 성질이 다르다** — 없음은 전수 판정이라 이행이 **선행 조건**이 된다.
+
 - **2026-09-09 (3차)** — [Phase 214](feature_task/phase_214.md)<!--r836885667853--> — `Thresholds` 에
   `handoff_stale_days` 를 더했다. **필드 하나로 조회·우선순위·`--print-config` 가 따라온다.**
   hook 이 설정을 직접 읽는 갈래를 버린 근거는 *«손잡이가 있어도 아무도 모른다»* 이다.

@@ -8,6 +8,7 @@ description: >-
 
 ## When to Use
 
+<!--tag:head_table-->
 | Trigger | Where to start |
 |---|---|
 | A Pandoc deck has slides that overflow or run too short | **Quick Start** |

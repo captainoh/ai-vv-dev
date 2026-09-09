@@ -21,6 +21,7 @@ skills/<skill_name>/
 > **[`SDD_skills`](../documents/SDD/030_SDD_skills.md)<!--r455557823047--> §1.1~§1.4** 가 갖는다.
 > 여기 옮겨 적으면 두 벌이 되어 반드시 갈라진다(SSOT).
 
+<!--tag:head_table-->
 | 알고 싶은 것 | 어디로 |
 |---|---|
 | 폴더·frontmatter 규격 | `SDD` §1.1 |

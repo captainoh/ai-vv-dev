@@ -13,6 +13,7 @@ source:
 
 # Unit 층을 해체한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 03b_non_chain.md §3.12.3 · [`SDD_Top`](../../SDD/000_SDD_ai_agent_skills.md) §1 · [`SDD` 감시 층](../../SDD/020_SDD_rule_monitoring.md) §0·§12 |

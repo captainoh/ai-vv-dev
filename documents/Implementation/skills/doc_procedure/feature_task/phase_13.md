@@ -7,6 +7,7 @@ tag: t319505049682
 
 ## Phase 13 — 새 문서는 새 `type` 으로 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-work/SKILL.md` |

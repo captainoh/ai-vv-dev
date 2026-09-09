@@ -7,6 +7,7 @@ tag: t919390204103
 
 ## Phase 01 — Tag 사전 생성기를 만들었다 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py`(신설) · `check_all.py` **10단계** · `check_docs.py` type 등재 |

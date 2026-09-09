@@ -7,6 +7,7 @@ tag: t574636738737
 
 ## Phase 146 — 생성 색인 면제를 «검사마다» 갈랐다 🟢 (2026-08-24)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_docs.py` |

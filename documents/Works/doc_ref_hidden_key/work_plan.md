@@ -11,6 +11,7 @@ source:
 
 # `documents/` 의 참조에도 열쇠를 붙인다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §5.3.2·§5.2.1 · `scripts/gen_tags.py` · `documents/**` · `tests/` |

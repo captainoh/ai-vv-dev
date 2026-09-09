@@ -7,6 +7,7 @@ tag: t316069218889
 
 ## Phase 08 — skill 이 새 파일 이름을 말하게 한다 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `doc-work` · `doc-place` · `doc-verify` · `doc-trace` · `subtree-absorb` |

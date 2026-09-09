@@ -7,6 +7,7 @@ tag: t938464280657
 
 # `검사 D15` 의 축을 촘촘히 한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD §13`]<!--r484801294454--> · `scripts/check_docs.py` · `check_all.py` · [`SDD_tag_tool`](../../SDD/050_SDD_tag_tool.md) |

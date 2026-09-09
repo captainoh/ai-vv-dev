@@ -8,6 +8,7 @@ source: [scripts/check_docs.py, scripts/gen_tags.py, scripts/check_all.py, manif
 
 # §14 — 경로 무결성 (`검사 D41`~`D45`)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [감시 층 설계](../020_SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |

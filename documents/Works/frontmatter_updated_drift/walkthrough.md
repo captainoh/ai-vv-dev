@@ -7,6 +7,7 @@ tag: t375492110798
 
 # frontmatter 한 줄이 파생 문서 여섯을 흔들었다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r586984594344--> · 진척은 [work_task.md](work_task.md)<!--r603113184962--> |

@@ -10,6 +10,7 @@ source:
 
 # 감시 층을 `<Unit>/<Feature>/` 두 단으로 가른다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `Implementation/rule_monitoring/` 한 단을 **Unit / Feature 두 단**으로 재배치한다 |

@@ -7,6 +7,7 @@ tag: t660720307950
 
 ## Phase 18 — 경로형에서 절 번호 갱신이 멈추던 것을 고쳤다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `SKILL_REF` · `SPAN_KEY` · `TAG_IN_TITLE` |

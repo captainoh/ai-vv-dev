@@ -9,6 +9,7 @@ relates: [SR-36, SR-32]
 ---
 
 # ADR-0010 · `pilot-hello` 를 `SKILL.md` 본문 규격에서 **영구 면제**한다
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **결정** | `pilot-hello` 는 `SDD` §1.1 「본문이 갖출 것 셋」의 **영구 면제** 대상이다 |

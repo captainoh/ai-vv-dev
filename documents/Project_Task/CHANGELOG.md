@@ -7,6 +7,7 @@ tag: t768947096275
 
 # `Project_Task` 변경이력
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [`Project_Task`](../Project_Task.md)<!--r589388193006--> — 지금의 상황은 그쪽이 갖는다 |

@@ -7,6 +7,7 @@ tag: t543739508493
 
 # 결과 보고 — Unit 층을 해체한다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | `Implementation/rule_monitoring/` 의 Unit 축 문서를 없애고 몫을 셋으로 갈랐다 |

@@ -7,6 +7,7 @@ tag: t383699410019
 
 ## Phase 91 — 항목 파일을 검사가 본다 · `D7` 폐기 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` — `VALID_TYPE` · `FILENAME_TYPES` · `project_task_files()` · `D7` |

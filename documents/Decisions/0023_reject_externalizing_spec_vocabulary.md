@@ -9,6 +9,7 @@ source:
 
 # 0023 — 체계 «어휘» 는 인자로 빼지 않는다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **결정** | `Works`·`Implementation`·`Project_Task`·`completed_` 는 **규격이 정한 이름**이라 설정으로 빼지 않는다 |

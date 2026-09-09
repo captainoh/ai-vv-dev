@@ -7,6 +7,7 @@ tag: t547809194316
 
 ## Phase 185 — dart · sql · js · html 을 아는 언어로 더한다 (2026-09-01)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD` §2.3](../../../../SDD/020_SDD_rule_monitoring/020_overview.md)<!--r132571989905--> · `scripts/check_docs.py` |

@@ -7,6 +7,7 @@ tag: t132092577132
 
 ## Phase 184 — 언어별로 심볼을 거둔다 (2026-09-01)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD` §2.3](../../../../SDD/020_SDD_rule_monitoring/020_overview.md)<!--r132571989905--> · `scripts/check_docs.py` |

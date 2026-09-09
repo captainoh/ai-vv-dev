@@ -7,6 +7,7 @@ tag: t385379900770
 
 ## Phase 88 — `project_task_files()` docstring · `SDD` 02 서술 ✅ (2026-08-15)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **되는 항목** | 코드↔문서 정합성 보수 — 조율표 **Phase 1** |

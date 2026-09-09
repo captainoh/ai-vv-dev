@@ -7,6 +7,7 @@ tag: t889375625898
 
 # `SDD` 층 기준을 «`Unit`» 으로 옮겼다 — 보고서
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r336863453420--> · **진척** [work_task.md](work_task.md)<!--r674117621381--> |

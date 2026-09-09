@@ -7,6 +7,7 @@ tag: t119696266501
 
 # Phase 167 — `SyRS` 본문의 «판단 경위» 를 걷었다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r840375084452--> |

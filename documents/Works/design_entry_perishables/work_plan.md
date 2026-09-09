@@ -7,6 +7,7 @@ tag: t578527865568
 
 # 감시 층 진입점에서 «낡을 것» 을 걷어낸다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD/020_SDD_rule_monitoring.md` §0 · §7 · `scripts/check_docs.py`(`검사 D19`) |

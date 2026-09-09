@@ -7,6 +7,7 @@ tag: t201767624732
 
 # Phase 1 — 후보 규칙과 그 결함 둘
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

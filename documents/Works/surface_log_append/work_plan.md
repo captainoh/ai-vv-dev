@@ -10,6 +10,7 @@ source:
 
 # 표면 로그를 append 전용으로 — 동시 쓰기 손실을 막는다 · 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `keep_answer`·`keep_failure` 의 **읽고-고쳐-쓰기**를 `check_answer` 의 **append + 조건부 회전**으로 바꾼다 |

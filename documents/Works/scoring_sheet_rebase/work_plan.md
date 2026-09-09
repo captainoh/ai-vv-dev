@@ -7,6 +7,7 @@ tag: t275516188351
 
 # 채점표를 다시 세운다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [ADR-0021](../../Decisions/0021_surface_check_by_external_model.md)<!--r825763168345--> §6 · [Integration_Test](../../Integration_Test/Integration_Test.md)<!--r233517272191--> · `OCD` 절 닻 |

@@ -7,6 +7,7 @@ tag: t692753272059
 
 # 진척 — `triangle_game` 사슬 진입점 개명
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r693439242363--> |

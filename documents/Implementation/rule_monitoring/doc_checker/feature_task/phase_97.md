@@ -7,6 +7,7 @@ tag: t288422277173
 
 ## Phase 97 — `template` 값을 받고, 자리는 열고 이름은 잠근다 🟢 (2026-08-17)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `tests/test_check_docs.py` |

@@ -10,6 +10,7 @@ source:
 
 # 설계 항목 «범위» 표기가 낡는 것을 잰다 — 예정 109 · 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | check_docs.py — 검사 D19 신설 · 04a_checks.md · doc-verify · doc-work |

@@ -10,6 +10,7 @@ source:
 
 # `Project_Task.md` cap 초과 분할 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD §2`](../../SDD/020_SDD_rule_monitoring/020_overview.md) — 검사 `W8`·`W4` 의 「한 곳만 본다」 서술 |

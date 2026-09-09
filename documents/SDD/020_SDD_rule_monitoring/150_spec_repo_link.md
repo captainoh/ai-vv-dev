@@ -8,6 +8,7 @@ source: [hooks/hooks.json, hooks/session_handoff_notice.py, scripts/gen_tags.py,
 
 # §15 — 규격 저장소 링크
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [감시 층 설계](../020_SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |

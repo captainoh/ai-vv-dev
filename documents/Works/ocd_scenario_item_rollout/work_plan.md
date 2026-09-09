@@ -7,6 +7,7 @@ tag: t671613080108
 
 # 시나리오 «항목» 규격을 실물·도구·skill 로 잇는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-ocd/SKILL.md` · `scripts/check_docs.py` `검사 D26` · `04a_checks.md`<!--r111260224460--> §4.6 · 세 저장소의 `OCD.md` |

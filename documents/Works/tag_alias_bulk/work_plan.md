@@ -11,6 +11,7 @@ source:
 
 # `SDD` 정합 + 체계 절 별명 51개 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD`](../../SDD/040_SDD_documentation_system.md) §0·frontmatter · 체계 문서 8파일의 절 제목 |

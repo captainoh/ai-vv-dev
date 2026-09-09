@@ -7,6 +7,7 @@ tag: t807640690650
 
 ## Phase 180 — 검사 `W15` 구현 (진행 중 항목의 경과 일수) 🟢 (2026-08-30)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `Thresholds` · `check_project_task` |

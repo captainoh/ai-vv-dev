@@ -9,6 +9,7 @@ relates: [SR-02, SR-03]
 ---
 
 # ADR-0002 · `memory/` 자산을 `directives/` 로 개명한다
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **결정** | manifest 자산 `memory` 와 디렉터리 `memory/` 를 **`directives`** 로 바꾼다 |

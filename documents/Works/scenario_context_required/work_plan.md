@@ -10,6 +10,7 @@ source:
 
 # 시나리오의 「어떤 상황인가」를 필수로 올린다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 041_chain.md §4.2.1<!--r567375572245--> · `scripts/check_docs.py` · `skills/doc-ocd/SKILL.md` |

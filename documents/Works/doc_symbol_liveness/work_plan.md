@@ -7,6 +7,7 @@ tag: t860044662276
 
 # 문서가 설명하는 코드 심볼이 실재하는지 잰다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [SyRS](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.1·§2 · [체계 §5.6](../../documentation_system/051_checks.md)<!--r111260224460--> · `check_docs.py` |

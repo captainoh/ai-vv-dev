@@ -7,6 +7,7 @@ tag: t739452043450
 
 ## Phase 14 — `doc-place`·`doc-work` 의 유형 이름을 `module형` 으로 🟢 (2026-08-17)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-place/SKILL.md` §0 · `skills/doc-work/SKILL.md` §6 |

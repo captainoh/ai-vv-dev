@@ -8,6 +8,7 @@ implements: [DD-TT-04]
 
 ## Phase 15 — 추적 ID 기계를 지우고 추론을 모드로 뺐다 🟢 (2026-08-20)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` — 삭제 9묶음 · 인자 2개 |

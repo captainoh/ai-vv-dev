@@ -7,6 +7,7 @@ tag: t702115429604
 
 ## Phase 154 — `D26`·`D27` 을 세우고 `D10`·`D21`·`D25` 를 넓힌다 🟢 (2026-08-26)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_ocd_chain.py` |

@@ -7,6 +7,7 @@ tag: t822851752598
 
 ## Phase 112 — 설계가 자기 이행표를 못 지키고 있었다 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD/040_SDD_documentation_system.md` — §0 이행표 · frontmatter |

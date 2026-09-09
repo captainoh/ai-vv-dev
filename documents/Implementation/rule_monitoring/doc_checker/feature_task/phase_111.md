@@ -7,6 +7,7 @@ tag: t440002224385
 
 ## Phase 111 — 숨은 번호를 분량에서 뺐다 ✅ (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `item_length()` |

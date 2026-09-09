@@ -10,6 +10,7 @@ source:
 
 # 감시 층 SDD 를 정리하고 나눈다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SDD` rule_monitoring_design.md](../../SDD/020_SDD_rule_monitoring.md) — 절 구성과 제목 |

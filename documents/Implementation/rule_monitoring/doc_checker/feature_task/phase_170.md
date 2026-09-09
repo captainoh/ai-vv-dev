@@ -7,6 +7,7 @@ tag: t460117355138
 
 ## Phase 170 — `검사 E5` — 문서에 CR 바이트가 있나 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_line_endings()` 신설 · 등재처 넷 |

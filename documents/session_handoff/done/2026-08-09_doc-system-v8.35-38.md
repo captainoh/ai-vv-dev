@@ -16,6 +16,7 @@ tag: t265535671881
 > **무엇을 했나·다음에 무엇을 하나**는 프로젝트가 갖는다 →
 > [`Project_Task.md`](../ai_agent_skills/documents/Project_Task.md) §2 예정 · §3 완료(**91~104차**)
 
+<!--tag:head_table-->
 | 항목 | 값 |
 |---|---|
 | 프로젝트 | `ai_agent_skills` |

@@ -2077,7 +2077,7 @@ UNIVERSAL_CODES = (
     "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
-    "D41", "D42", "D43",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
+    "D41", "D42", "D43", "D44",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
     "D46",                 # 저장소 «상태» — 문서 계열과 무관하다
 )
 
@@ -4903,6 +4903,59 @@ ROW_LABEL = re.compile(r"^\|\s*\**([^|*]{1,20}?)\**\s*\|")
 FORBIDDEN_ROWS = ("수명주기",)
 
 
+HEAD_TABLE_MARK = "head_table"          # `<!--tag:head_table-->` — 머리글 표 «선언»
+
+
+def _declares_head_table(line: str) -> bool:
+    """그 줄이 머리글 표를 «선언» 하나 — 백틱 «안» 은 인용이지 선언이 아니다.
+
+    🔴 실물에서 바로 물렸다 — `Project_Task` 의 `Q-229` 칸이 이 표기를 «설명» 하고 있어
+       거르지 않으면 그 줄이 선언으로 잡힌다(2026-09-09 착수 당일 · 3건).
+       `directive_spans` 가 같은 이유로 `INLINE_SPAN` 을 본다.
+    """
+    for m in TAG_DIRECTIVE.finditer(line):
+        if HEAD_TABLE_MARK not in m.group(1).split(","):
+            continue
+        if any(s.start() <= m.start() < s.end() for s in INLINE_SPAN.finditer(line)):
+            continue                       # 인용이다
+        return True
+    return False
+
+
+def check_head_table_mark(doc: Doc) -> list[Finding]:
+    """D44 머리글 표 «선언» 과 «추론» 이 다른 표를 가리킨다 (Q-229 · 2026-09-09).
+
+    🔴 «대체» 가 아니라 «대조» 다 — 선언이 추론을 밀어내면 그 판정이 굳어
+       **되물을 수 없게 된다.** 둘을 나란히 두고 갈릴 때만 짚는다.
+       `검사 D33`(이행표와 설계 선언)이 같은 꼴이다.
+    🔴 어느 쪽이 옳은지는 «판정하지 않는다» — 사람이 읽는다([SR-28]).
+       추론이 틀렸으면 규칙을 고치고, 선언이 틀렸으면 그 한 줄을 옮긴다.
+       **고치는 단위가 «규칙» 에서 «문서» 로 내려가는 것**이 이 검사의 값이다.
+    🔴 «선언이 없다» 는 안 잰다 — 심는 것은 생성기 몫이고
+       밖 저장소·새 문서에는 없는 것이 정상이다. 있는데 어긋날 때만 운다.
+    """
+    marks = [i for i, l in enumerate(doc.lines)
+             if not doc.in_fence[i] and _declares_head_table(l)]
+    if not marks:
+        return []                          # 선언이 없다 — 이 검사의 대상이 아니다
+    out: list[Finding] = []
+    if len(marks) > 1:
+        out.append(Finding("D44", doc.rel, marks[1] + 1,
+                           f"머리글 표 선언이 {len(marks)}곳에 있다",
+                           "한 문서에 머리글 표는 하나다 — 나머지를 지운다 (체계 §5.1.1)"))
+    span = head_table_span(doc.lines, doc.in_fence)
+    if span is None:
+        out.append(Finding("D44", doc.rel, marks[0] + 1,
+                           "선언은 있는데 추론이 머리글 표를 «못 찾는다»",
+                           "둘 중 하나가 틀렸다 — 읽고 판단한다 (Q-229 · 대조형)"))
+        return out
+    if marks[0] != span[0] - 1:
+        out.append(Finding("D44", doc.rel, marks[0] + 1,
+                           f"선언과 추론이 «다른 표» 를 가리킨다 — 추론은 {span[0] + 1}행",
+                           "둘 중 하나가 틀렸다 — 읽고 판단한다 (Q-229 · 대조형)"))
+    return out
+
+
 def check_forbidden_rows(doc: Doc) -> list[Finding]:
     """D24 머리글 표에 «두면 안 되는» 행이 있다 (체계 §5.1.1 · 2026-08-26).
 
@@ -6135,6 +6188,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_chain(doc, root)
     out += check_header_rows(doc, root)
     out += check_forbidden_rows(doc)
+    out += check_head_table_mark(doc)
     out += check_exclusion_row(doc, root)
     out += check_scenario_form(doc)
     out += check_alias_target(doc, root)
@@ -6181,6 +6235,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_chain(doc, root, docs_dir.name)
         findings += check_header_rows(doc, root)
         findings += check_forbidden_rows(doc)
+        findings += check_head_table_mark(doc)
         findings += check_exclusion_row(doc, root)
         findings += check_scenario_form(doc)
         findings += check_alias_target(doc, root)
@@ -6229,7 +6284,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D46"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6282,6 +6337,7 @@ CODE_DESC = {
     "D41": "hook 선언이 없는 script 를 부른다",
     "D42": "배포 선언이 없는 실물을 가리킨다",
     "D43": "소스 머리말이 죽은 문서를 가리킨다",
+    "D44": "머리글 표 선언과 추론이 갈렸다",
     "D46": "규격버전이 밀렸다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

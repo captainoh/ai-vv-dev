@@ -8,6 +8,7 @@ source: [hooks/session_close_notice.py, hooks/doc_check_notice.py]
 
 # 작업 마감 시점에 완결성을 검사한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는지 본다 · transcript 사각지대를 없앤다 |

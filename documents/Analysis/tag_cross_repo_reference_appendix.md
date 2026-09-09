@@ -9,6 +9,7 @@ relates:
 
 # 부록 — 물음과 답 원문 (2026-09-04 세션 · 답변-7~14)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | [tag_cross_repo_reference](tag_cross_repo_reference.md)<!--r920694659742--> 의 판정이 나온 **대화 원문** |

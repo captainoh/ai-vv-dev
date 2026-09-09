@@ -7,6 +7,7 @@ tag: t650117568756
 
 ## Phase 174 — 문서가 «없는 코드 심볼» 을 가리키면 알린다 (`검사 R4`) 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs`: `SOURCE_LANGS` · `source_files()` · `check_lang_coverage()` · `check_doc_symbols()` |

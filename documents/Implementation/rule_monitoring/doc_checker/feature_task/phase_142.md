@@ -7,6 +7,7 @@ tag: t798332494416
 
 ## Phase 142 — `검사 D16` 신설 · `RECORD_ROW` 일원화 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_tags.py` |

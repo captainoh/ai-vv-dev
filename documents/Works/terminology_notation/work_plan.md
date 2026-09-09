@@ -11,6 +11,7 @@ source:
 
 # 뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md`(SSOT) — 작업 원칙 구간 |

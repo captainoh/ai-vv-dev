@@ -7,6 +7,7 @@ tag: t885599444686
 
 ## Phase 03 — 표지 사전에 `ADR` 을 열었다 🟢 (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `profiles/claude/output-styles/readable-explanatory.md` |

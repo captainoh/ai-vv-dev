@@ -7,6 +7,7 @@ tag: t735525552206
 
 ## Phase 174 — `W15` 를 skill 두 곳에 등재 🟢 (2026-08-30)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-verify/SKILL.md` §3 · `skills/doc-work/SKILL.md` §3 |

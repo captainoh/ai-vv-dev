@@ -7,6 +7,7 @@ tag: t491394962067
 
 # 사슬 집계의 판단 구역을 채운다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `Traceability.md` §3 · `Integration_Test.md` `implements` · `check_docs` |

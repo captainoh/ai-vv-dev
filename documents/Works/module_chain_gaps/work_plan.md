@@ -7,6 +7,7 @@ tag: t101377881665
 
 # 품은 module 사슬의 두 결손을 메운다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `OCD.md` [OC-0016]<!--r812783168718--> · `doc_checker/feature_plan.md` frontmatter |

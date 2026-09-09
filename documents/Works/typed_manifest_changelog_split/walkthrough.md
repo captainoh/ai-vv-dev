@@ -7,6 +7,7 @@ tag: t343729339556
 
 # 보고서 — `typed_manifest_design` 변경이력 분리
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [계획서](work_plan.md)<!--r721810943940--> · 진척은 [`work_task`](work_task.md)<!--r825002744301--> |

@@ -7,6 +7,7 @@ tag: t555464291927
 
 # SDD 양식 검사의 빈자리를 메운다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 04a_checks.md §4.6<!--r111260224460--> · `check_docs.py` · `doc_check_notice.py` |

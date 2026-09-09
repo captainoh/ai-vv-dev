@@ -7,6 +7,7 @@ tag: t504403724244
 
 # 2026-09-06 · v8.183 — 진입점의 «이름 규칙» 을 회수하고 검사 셋을 세운다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대상** | `040_format.md` §4.7.5 · `check_docs.py`(`FILENAME_TYPES`·`NAME_VOCAB_FILES`·검사 셋) |

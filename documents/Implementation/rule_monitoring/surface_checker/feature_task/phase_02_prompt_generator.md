@@ -7,6 +7,7 @@ tag: t635959255660
 
 # Phase 2 — `SKILL.md` 표시와 프롬프트 생성기
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

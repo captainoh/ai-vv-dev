@@ -11,6 +11,7 @@ source:
 
 # `Implementation` 에 «Unit 층» 문서가 필요한가 — 조사
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **물음** | `Implementation/<Unit>/` 에 계획·진척 한 벌을 두어야 하나 |

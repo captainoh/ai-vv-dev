@@ -10,6 +10,7 @@ source:
 
 ## Phase 22 — 파일 닻을 frontmatter 로 옮기고 전량 심었다 🟢 (2026-08-23)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SDD_tag_tool](../../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-06` |

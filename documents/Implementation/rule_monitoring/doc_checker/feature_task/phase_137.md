@@ -7,6 +7,7 @@ tag: t679917608474
 
 ## Phase 137 — `검사 D15` 에 «자리 판정» 둘을 넣는다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 계열 · `tests/test_check_docs.py` |

@@ -7,6 +7,7 @@ tag: t921404898290
 
 ## Phase 109 — `ADR` 표지와 `검사 R2` 의 축 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `SECTION_MARKS` · `_ref_targets` |

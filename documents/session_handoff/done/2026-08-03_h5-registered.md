@@ -14,6 +14,7 @@ tag: t500791203247
 > [Work_Task](../../ai_agent_skills/documents/Implementation/rule_monitoring/Work_Task.md) Phase 19.
 > **이어지는 작업은 `2026-08-03_ai-agent-skills_h3-notification.md` 가 받는다.**
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇을 했나** | hook `H5`(답변 검사기) **1단 등재** · `SR-33`·`SR-34` **설계** · 체계 **v7.25** |

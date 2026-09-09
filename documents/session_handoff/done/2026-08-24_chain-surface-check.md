@@ -7,6 +7,7 @@ tag: t251820966219
 
 # 세션 재개 — `ai_agent_skills` 사슬 문서 «문장 표면» 점검 판정
 
+<!--tag:head_table-->
 | 항목 | 값 |
 |---|---|
 | 프로젝트 | `ai_agent_skills` |

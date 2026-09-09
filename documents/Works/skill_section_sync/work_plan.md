@@ -11,6 +11,7 @@ source:
 
 # `SKILL.md` 의 참조 절 이름을 사전과 맞춘다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `skills/**/*.md` · `tests/` |

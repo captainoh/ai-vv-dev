@@ -8,6 +8,7 @@ tag: t250673670320
 
 # 진척 — helper 도구
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [계획서](feature_plan.md)<!--r287958951528--> · 설계는 [`SDD §helper`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> |

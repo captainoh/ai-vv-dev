@@ -10,6 +10,7 @@ source:
 
 # `type: index` 를 신설한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | 색인 문서(`CHANGELOG.md` 꼴)를 위한 **`type: index`** 를 신설한다 |

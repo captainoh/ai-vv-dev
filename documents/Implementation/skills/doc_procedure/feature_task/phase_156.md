@@ -7,6 +7,7 @@ tag: t593797795160
 
 # Phase 156 — `C1` 물음에서 「머리글 `하위` 목록」을 뺐다 (`doc-sdd`·`doc-syrs`)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r662879854391--> |

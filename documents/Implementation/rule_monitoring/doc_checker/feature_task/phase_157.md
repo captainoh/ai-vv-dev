@@ -7,6 +7,7 @@ tag: t285576673973
 
 ## Phase 157 — 계열 지도와 `검사 D28` 🟢 (2026-08-26)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_d28.py` |

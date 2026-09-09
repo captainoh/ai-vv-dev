@@ -12,6 +12,7 @@ source:
 
 # 낡은 선언 넷을 실물에 맞춘다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 04b_reference.md §4.3.1<!--r813540782699--> · Guide/system_internals.md · documents/README.md |

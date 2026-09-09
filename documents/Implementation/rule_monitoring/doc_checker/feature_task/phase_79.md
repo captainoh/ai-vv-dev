@@ -7,6 +7,7 @@ tag: t177797834885
 
 ## Phase 79 — 계획서 §9: 「여기서 끝났다」를 적는다 ✅ (2026-08-15)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **경위** | 조율형 [`feature_plan_drift`](../../../../Works/feature_plan_drift/work_plan.md)<!--r891161348684--> Phase B |

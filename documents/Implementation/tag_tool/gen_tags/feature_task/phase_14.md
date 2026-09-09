@@ -13,6 +13,7 @@ implements: [DD-TT-01, DD-TT-02]
 > git 에 되돌릴 판이 없어 **문맥으로 다시 썼다.**
 > **사실·판단·수치는 건드리지 않았다** — 박제의 「덮어쓰지(overwrite) 않는다」는 «사실» 을 말한다.
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `make_aliases`·`alias_index`·`_realias` · 시험 5건 |

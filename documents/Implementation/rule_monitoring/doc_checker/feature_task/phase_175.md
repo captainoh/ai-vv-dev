@@ -7,6 +7,7 @@ tag: t146839130270
 
 ## Phase 175 — 이행 선언을 읽는 자리를 옮겼다 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs`: `_declaration` · `decl_mapping` · `mapping_of` · `upper_of` · 검사 넷 |

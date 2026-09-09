@@ -13,6 +13,7 @@ source:
 
 # 파일 닻을 frontmatter 로 옮긴다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | SyRS.md SR-55<!--r788271081410--> · tag_tool_design.md DD-TT-06<!--r559592855795--> · 04b_reference.md §4.3.1<!--r813540782699--> · 04_format.md §4.2<!--r703342184161--> |

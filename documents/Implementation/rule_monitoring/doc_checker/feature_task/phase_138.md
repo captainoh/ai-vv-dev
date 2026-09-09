@@ -7,6 +7,7 @@ tag: t282359685426
 
 ## Phase 138 — 자리 판정이 인라인 백틱을 거른다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 자리 판정 둘 · `tests/test_check_d15.py` |

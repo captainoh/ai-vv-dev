@@ -7,6 +7,7 @@ tag: t204246057054
 
 ## Phase 158 — 층 전용 코드 다섯을 skill 에 등재한다 🟢 (2026-08-26)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `doc-ocd` · `doc-sdd` · `doc-impl` · `doc-verify` · `doc-work` |

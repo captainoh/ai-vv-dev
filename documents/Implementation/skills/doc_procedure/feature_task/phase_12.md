@@ -7,6 +7,7 @@ tag: t138902583508
 
 ## Phase 12 — 두 skill 검사 표에 `F5`·`W14` 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-work/SKILL.md` · `skills/doc-verify/SKILL.md` |

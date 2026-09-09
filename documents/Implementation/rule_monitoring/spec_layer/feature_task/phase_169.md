@@ -7,6 +7,7 @@ tag: t723538240350
 
 ## Phase 169 — `SR-48` 신설 · `W15` 규격 등재 🟢 (2026-08-30)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` · `SDD/020_SDD_rule_monitoring/` · `documentation_system/041_checks.md` |

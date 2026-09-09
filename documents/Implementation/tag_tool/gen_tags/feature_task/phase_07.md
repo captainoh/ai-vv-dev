@@ -7,6 +7,7 @@ tag: t253807689126
 
 ## Phase 07 — `--sync-refs` 로 넓혔다 ✅ (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — 대상에 `documents/` · 예외 셋 |

@@ -23,6 +23,7 @@ source: [tests/]
 
 # Integration Test 계획 — 배포 파이프라인 접점
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> |

@@ -7,6 +7,7 @@ tag: t683423344485
 
 ## Phase 06 — 열쇠를 숨은 번호로 뒤집었다 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `section_index()` · `sync_skills()` |

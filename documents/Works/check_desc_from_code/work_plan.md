@@ -8,6 +8,7 @@ source: [scripts/check_docs.py]
 
 # 검사 설명을 코드에서 다시 쓴다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §5.6([`051_checks.md`](../../documentation_system/051_checks.md)) · `SDD §2.4`·§10 · `SyRS §3` |

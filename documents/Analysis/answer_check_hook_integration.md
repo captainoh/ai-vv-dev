@@ -15,6 +15,7 @@ relates:
 
 # 답변 검사기를 Stop hook 에 걸 것인가 — 2층 분리가 선행 조건이다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **묻는 것** | `check_answer.py` 를 hook `H3`(Stop) 에 함께 등재해 쓸 수 있는가 |

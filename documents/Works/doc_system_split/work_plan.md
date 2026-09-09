@@ -9,6 +9,7 @@ source:
 
 # 체계 문서를 규칙 · 결정근거 · 변경이력 셋으로 가른다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계](../../documentation_system/README.md) **전체 구조** — 한 파일 → 진입점 + 규칙 파일 9개 + `Decisions/` + `CHANGELOG` |

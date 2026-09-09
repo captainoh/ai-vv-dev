@@ -12,6 +12,7 @@ source:
 
 # 추적 ID 를 사전에 담는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) `SR-54` · [`SDD`](../../SDD/040_SDD_documentation_system.md) `DD-DS-05` · 체계 §5.3.2 |

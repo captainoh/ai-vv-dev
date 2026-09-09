@@ -7,6 +7,7 @@ tag: t586984594344
 
 # `updated` 가 실제 갱신을 안 따라간 12곳을 맞춘다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `documentation_system/` **12문서**의 `updated` 를 실제 갱신일로 맞추고, `04b_reference.md` 의 `status` 를 판정한다 |

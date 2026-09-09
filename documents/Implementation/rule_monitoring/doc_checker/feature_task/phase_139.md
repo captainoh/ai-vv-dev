@@ -7,6 +7,7 @@ tag: t292547049806
 
 ## Phase 139 — `no_check` 가 `검사 D15` 를 통째로 끈다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `TAG_SKIP` 상수를 지시 판정으로 바꿨다 |

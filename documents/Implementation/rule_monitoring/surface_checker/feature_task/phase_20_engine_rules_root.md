@@ -7,6 +7,7 @@ tag: t388226469422
 
 ## Phase 20 — 판정 규칙을 «엔진 위치» 에서 읽는다 (2026-09-01)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_surface`·`gen_surface_prompt`·`surface_check_notice` · `SDD` 03a_hook_doc.md §3.11.1<!--r507957193423--> |

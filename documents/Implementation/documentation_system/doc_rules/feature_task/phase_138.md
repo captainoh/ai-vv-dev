@@ -7,6 +7,7 @@ tag: t859985455563
 
 ## Phase 138 — 기계 지시층 `tag:` 을 규격에 세웠다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `documents/documentation_system/042_reference.md` — §4.3.1 소절 신설 |

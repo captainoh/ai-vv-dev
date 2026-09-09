@@ -16,6 +16,7 @@ source:
 
 # 문서 상태 검사기 — `check_docs.py` — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | **결과물의 상태**를 본다 — 서식·frontmatter·링크·밀도. 절차나 판단은 보지 않는다. |
@@ -635,6 +636,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-09 (2차)** — [Phase 213](feature_task/phase_213.md)<!--r632993195314--> — `검사 D44` 신설.
+  선언과 추론이 **다른 표**를 가리키면 짚는다(대조형 · `검사 D33` 과 같은 꼴).
+  🔴 **착수 당일 백틱 «안» 을 물었다** — `Project_Task` 가 그 표기를 설명하고 있었다.
+  `directives()` 가 인용을 못 가르므로 `INLINE_SPAN` 으로 거른다.
+  예정 `Q-229` 를 닫았다(468차).
 
 - **2026-09-09** — [Phase 212](feature_task/phase_212.md)<!--r833308694623--> — 머리글 표의 경계를
   **«제목 구역»** 으로 넓히고 `HEAD_TABLE_SCAN` 을 회수했다. `##` 로 시작하는 문서 **235건**이

@@ -7,6 +7,7 @@ tag: t298861159047
 
 # Phase 4 — hook `H10` 과 설정
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

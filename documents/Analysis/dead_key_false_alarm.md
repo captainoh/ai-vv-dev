@@ -8,6 +8,7 @@ source: [documents/Implementation/rule_monitoring/doc_checker/feature_task/phase
 
 # 죽은 열쇠 `r713347084023` 은 왜 «죽은 것으로» 보고됐나
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **물음** | 닻이 실재하는데 왜 「어디에도 없다」로 등록됐나 |

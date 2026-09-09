@@ -62,7 +62,8 @@ def _args(**kw) -> SimpleNamespace:
     """`run_root` 가 읽는 값 전부. 기본은 «아무것도 안 하는» 회차다."""
     base = dict(root=".", check=False, sync_refs=False, rename=False,
                 auto_key=False, suggest=False, convert=False, fuse=False,
-                plant=False, mint=0, external=False, resolve="", date="2026-09-05")
+                plant=False, plant_head=False, mint=0, external=False,
+                resolve="", date="2026-09-05")
     base.update(kw)
     return SimpleNamespace(**base)
 

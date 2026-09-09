@@ -9,6 +9,7 @@ source:
 
 # Feature 계획서가 Phase 를 얼마나 아는가 — 2026-08-15 스냅샷
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `doc_checker` 의 Phase **17개**를 계획서와 대조했다 |

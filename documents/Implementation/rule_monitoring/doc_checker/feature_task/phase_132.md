@@ -8,6 +8,7 @@ implements: [DD-RM-11]
 
 ## Phase 132 — 보충 축의 «수집 시점» 과 «자기 중복» 을 고쳤다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_tags` 의 축 수집 |

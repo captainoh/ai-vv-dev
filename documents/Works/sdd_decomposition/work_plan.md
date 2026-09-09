@@ -8,6 +8,7 @@ source: [documents/SDD/010_SDD_deploy.md, documents/Analysis/manifest_design_rev
 
 # SDD 분해 — `typed_manifest_design.md` 에 섞인 5종을 가른다 (계획)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **목적** | SDD(605행)에서 **설계가 아닌 것**을 각자의 정본으로 보내고, SDD 를 **구조 문서**로 되돌린다 |

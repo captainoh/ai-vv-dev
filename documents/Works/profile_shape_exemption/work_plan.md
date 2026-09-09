@@ -7,6 +7,7 @@ tag: t852400450545
 
 # CLI 규격 면제를 «모양» 으로 바꾸고 `profiles/` 축을 재판정한다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | [Q-81](../../Project_Task/completed_391_420/entry_2026-09-02_profile_shape_exemption.md)<!--r831618032713--> — 배포 조각 폴더에도 문서 검사를 걸 수 있게 한다 |

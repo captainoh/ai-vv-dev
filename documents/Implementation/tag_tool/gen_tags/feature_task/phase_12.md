@@ -7,6 +7,7 @@ tag: t137185580718
 
 ## Phase 12 — 코드 span 안의 절 번호도 따라간다 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `SPAN_KEY` · span 안 번호 갱신 |

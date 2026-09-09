@@ -10,6 +10,7 @@ relates: [SR-53]
 
 # ADR-0034 · 「`profiles/` 에 문서 서식 검사 축을 연다」— **연다**
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **결정** | `check_all` 에 `--docs profiles` 축을 **연다** |

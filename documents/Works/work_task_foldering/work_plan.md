@@ -11,6 +11,7 @@ source:
 
 # `Work_Task` 를 Phase 별 폴더로 — 계획서
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **목적** | `Implementation/` 의 `Work_Task.md` 가 누적으로 커진다 — **부피를 색인 밖으로** |

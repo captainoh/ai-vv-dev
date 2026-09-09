@@ -7,6 +7,7 @@ tag: t697596342564
 
 # Phase 9 — 후보 재료 둘을 넓혔다 (`tests/` · 「지금」)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

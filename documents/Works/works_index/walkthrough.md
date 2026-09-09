@@ -7,6 +7,7 @@ tag: t469759654017
 
 # 결과 보고 — `Works/` 색인을 생성기가 쓴다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | `Works/README.md` 를 **이름순 색인**으로 세우고 `gen_works_index.py` 가 쓰게 했다 |

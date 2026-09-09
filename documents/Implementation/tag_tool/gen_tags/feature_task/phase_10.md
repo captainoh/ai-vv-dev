@@ -7,6 +7,7 @@ tag: t294056346963
 
 ## Phase 10 — ID 인용에 열쇠를 붙이는 동기화 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` `_key_ids()` · `build()` 집계 · `tests/test_gen_tags.py` |

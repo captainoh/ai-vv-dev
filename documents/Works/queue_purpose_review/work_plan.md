@@ -7,6 +7,7 @@ tag: t922081452252
 
 # 목적 칸이 제3자에게 서나 — 세 판 대조 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 판정에 따라 — `scripts/check_surface.py` · `skills/doc-work/SKILL.md` |

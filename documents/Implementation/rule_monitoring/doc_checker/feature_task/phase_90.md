@@ -7,6 +7,7 @@ tag: t896181039503
 
 ## Phase 90 — 개명 과도기: 두 이름을 다 받고, 끝나면 회수한다 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `gen_work_task_index.py` · `normalize_frontmatter.py` · `hooks/session_close_notice.py` |

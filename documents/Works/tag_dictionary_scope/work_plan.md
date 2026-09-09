@@ -13,6 +13,7 @@ source:
 
 # Tag 사전이 여럿일 수 있다 — 사슬에 넣는 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`OCD`](../../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> `OC-0005` · [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) `SR-53` · [`SDD`](../../SDD/040_SDD_documentation_system.md) `DD-DS-04` · 체계 §5.3.2 |

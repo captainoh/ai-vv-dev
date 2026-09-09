@@ -8,6 +8,7 @@ implements: [DD-RM-02]
 
 ## Phase 130 — `D15` 의 「닫히지 않은 대괄호」를 «균형» 으로 잰다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `_unbalanced` · `INLINE_SPAN` |

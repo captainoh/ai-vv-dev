@@ -7,6 +7,7 @@ tag: t342403225562
 
 ## Phase 136 — 색인 생성기가 제목의 «열쇠» 를 뗀다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_changelog_index.py` · `scripts/gen_work_task_index.py` |

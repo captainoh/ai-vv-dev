@@ -7,6 +7,7 @@ tag: t913154476383
 
 ## Phase 141 — 판정 정규식이 «경로형» 을 읽는다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `TAG_TWICE` · `TAG_ALIAS` · `TAG_NEST` 제거 |

@@ -7,6 +7,7 @@ tag: t243457135410
 
 # `type: index` 신설 — 완료 보고
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r911587891842--> |

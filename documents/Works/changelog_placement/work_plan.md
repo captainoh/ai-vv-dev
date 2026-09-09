@@ -10,6 +10,7 @@ source:
 
 # 변경이력을 문서 «끝» 으로 옮긴다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계](../../documentation_system/README.md) **§4.1 문서 구조** · 배치가 어긋난 문서 **3개** · [`change_contract.common.yaml`](../../change_contract.common.yaml) |

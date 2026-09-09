@@ -7,6 +7,7 @@ tag: t320772121896
 
 # 문서 정합성 감사 — 2026-07-30 세션 전체 대조
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계](../../documentation_system/README.md) §4.2·§4.2.1·§4.2.2·§4.6 · `scripts/check_docs.py` · [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) · [`SDD`](../../SDD/010_SDD_deploy.md) · [`Guide/`](../../Guide/install.md) · [`Integration_Test`](../../Integration_Test/Integration_Test.md) · `doc-work` SKILL |

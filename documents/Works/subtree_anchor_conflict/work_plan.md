@@ -7,6 +7,7 @@ tag: t179796810129
 
 # 합류에서 갈린 «절 닻» 을 다루는 절차를 skill 에 심는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/subtree-absorb/SKILL.md` 함정 9 · `skills/doc-work/SKILL.md` §1.0 |

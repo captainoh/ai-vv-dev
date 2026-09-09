@@ -7,6 +7,7 @@ tag: t253719103272
 
 ## Phase 11 — 병기된 설계 항목을 보게 하고 정의처를 지켰다 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` 「절 제목」 패턴 · `_key_ids()` · `tests/test_gen_tags.py` |

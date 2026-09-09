@@ -7,6 +7,7 @@ tag: t345664975979
 
 ## Phase 16 — 결과를 «절로 접어» 보인다 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_surface`: `section_map()` · `fold_sections()` · `run_one` 출력 |

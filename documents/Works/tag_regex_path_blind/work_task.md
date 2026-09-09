@@ -7,6 +7,7 @@ tag: t541132336021
 
 # Tag 정규식 경로형 대응 — 진척
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_tags.py` |

@@ -8,6 +8,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 
 # 설치 — 사전 준비부터 새 장치 부트스트랩까지
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"새 장치에서 어떻게 설치하나"* |

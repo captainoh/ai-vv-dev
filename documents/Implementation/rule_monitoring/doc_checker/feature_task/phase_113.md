@@ -7,6 +7,7 @@ tag: t889035898811
 
 ## Phase 113 — `검사 D15` 가 «문서 밖» 닻도 본다 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` `check_tags()` · `tests/test_check_d15.py` |

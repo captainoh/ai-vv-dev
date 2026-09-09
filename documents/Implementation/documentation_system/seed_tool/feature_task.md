@@ -8,6 +8,7 @@ tag: t846729299149
 
 # 진척 — seed 도구
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [계획서](feature_plan.md)<!--r265737517530--> · 설계는 [DD-DS-13](../../../SDD/040_SDD_documentation_system.md)<!--r612952399365--> |

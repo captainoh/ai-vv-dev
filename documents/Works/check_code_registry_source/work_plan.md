@@ -7,6 +7,7 @@ tag: t316072529133
 
 # `검사 D3` 의 정본을 «소스» 로 바꾸고 등재처를 여덟으로 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `04a_checks.md` §4.6 · `SDD/020_SDD_rule_monitoring/020_overview.md` §2.4 |

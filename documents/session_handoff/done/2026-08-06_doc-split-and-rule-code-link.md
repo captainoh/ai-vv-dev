@@ -7,6 +7,7 @@ tag: t629716409356
 
 # 재개 — cap 초과 문서 분할 (규칙↔검사 코드 잇기는 **보류**)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇을 받았나** | [`h3-notification`](done/2026-08-03_ai-agent-skills_h3-notification.md) 을 닫고 이어받았다 |

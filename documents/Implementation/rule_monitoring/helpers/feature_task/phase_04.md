@@ -7,6 +7,7 @@ tag: t858768794492
 
 ## Phase 04 — `type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `normalize_frontmatter.py` · `Guide/doc_migration.md` |

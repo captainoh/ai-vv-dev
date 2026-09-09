@@ -7,6 +7,7 @@ tag: t678876659137
 
 ## Phase 137 — 「기계 지시 표시도 링크 보수다」를 세웠다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `documents/documentation_system/050_lifecycle.md` — §5.2.1 소절 신설 |

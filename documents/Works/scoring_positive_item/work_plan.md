@@ -7,6 +7,7 @@ tag: t387341707797
 
 # 채점표에 «양성» 문항을 더한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [Integration_Test](../../Integration_Test/Integration_Test.md)<!--r233517272191--> `IT-31` |

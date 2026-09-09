@@ -7,6 +7,7 @@ tag: t375547496401
 
 # Phase 165 — `Works/` 색인 생성기와 `check_all` 11단계
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r344324237103--> |

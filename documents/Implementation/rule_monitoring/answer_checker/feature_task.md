@@ -8,6 +8,7 @@ tag: t717772834647
 
 # 답변 검사기 (check_answer.py) — 진척
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_plan.md](feature_plan.md)<!--r768323328709--> |

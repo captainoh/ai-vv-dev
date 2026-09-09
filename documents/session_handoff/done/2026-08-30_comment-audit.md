@@ -10,6 +10,7 @@ tag: t680919394101
 > **여기는 «환경과 함정» 만 담는다.**
 > **무엇을 했나·다음에 무엇을 하나**는 저장소가 갖는다 → `documents/Project_Task.md`
 
+<!--tag:head_table-->
 | 항목 | 값 |
 |---|---|
 | 저장소 | `ai_agent_skills` (브랜치 `main`) |

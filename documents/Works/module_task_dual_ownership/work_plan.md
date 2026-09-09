@@ -9,6 +9,7 @@ source:
 
 # module 이 «자기» `Project_Task` 를 가질 때의 운영 규칙 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `Project_Task` 둘과 `module_task` 가 한 저장소에 모일 때의 경계를 못 박는다 |

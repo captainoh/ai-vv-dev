@@ -7,6 +7,7 @@ tag: t988707464915
 
 # 이행표를 `Traceability.md` 로 옮긴다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계 §4.4.2](../../documentation_system/041_chain.md)<!--r399211200371--> · [Traceability](../../Traceability.md)<!--r180225282494--> · `SyRS` · `SDD` 4문서 · `check_docs.py` |

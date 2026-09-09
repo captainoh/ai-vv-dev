@@ -7,6 +7,7 @@ tag: t997371939812
 
 # `status_impl` 필드를 걷는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [체계 §5.2](../../documentation_system/050_format.md)<!--r703342184161--> · `templates.md` · `980_glossary.md` · `check_docs.VALID_KEY` |

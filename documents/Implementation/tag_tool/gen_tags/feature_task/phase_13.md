@@ -8,6 +8,7 @@ implements: [DD-TT-01]
 
 ## Phase 13 — 사전이 «사람이 정하는 값» 을 담는다 🟢 (2026-08-20)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `read_dict`·`apply_dict`·`build` 열 둘·머리글 · 시험 4건 |

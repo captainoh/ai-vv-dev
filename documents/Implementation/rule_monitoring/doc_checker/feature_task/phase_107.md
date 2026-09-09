@@ -7,6 +7,7 @@ tag: t695219293014
 
 ## Phase 107 — 폭 계산에서 Tag 의 «숨은 번호» 를 뺐다 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py`(`strip_tags` 신설 · 적용 2곳) · `check_answer.py` · `SDD` §5 |

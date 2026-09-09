@@ -17,6 +17,7 @@ source:
 
 # Tag 도구 — 설계 (무엇으로 이루어져 있나)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다 |

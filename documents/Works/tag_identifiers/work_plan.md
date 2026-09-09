@@ -12,6 +12,7 @@ source:
 
 # 절을 «이름» 으로 가리킨다 — Tag 도입 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 체계 §5 계열(Tag 규격 신설) · [`check_docs.py`](../../../scripts/check_docs.py) · [`check_answer.py`](../../../scripts/check_answer.py) |

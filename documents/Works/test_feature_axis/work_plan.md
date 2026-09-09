@@ -7,6 +7,7 @@ tag: t945839126082
 
 # 시험이 «어느 Feature 를 도는지» 를 적는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [Integration_Test](../../Integration_Test/Integration_Test.md)<!--r233517272191--> 31행 · `check_docs` 의 `검사 D13` |

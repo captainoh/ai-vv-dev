@@ -7,6 +7,7 @@ tag: t248890724964
 
 # 완료 보고 — Phase → Feature 계획서 방향
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **작업** | 변경 계약 `phase-to-feature-plan` 신설 · `doc_checker` 계획서 §9 |

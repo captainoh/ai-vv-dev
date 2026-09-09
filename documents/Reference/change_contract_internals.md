@@ -8,6 +8,7 @@ source: [scripts/check_change_contract.py, documents/change_contract.common.yaml
 
 # change-contract — 내부 동작과 규칙 스키마 (조회용)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | *"여기를 고치면 저기도 고쳐야 한다"* 를 **바꾼 파일에 맞춰** 알려주는 장치 |

@@ -7,6 +7,7 @@ tag: t634971001995
 
 # 구간 색인의 「항목 수」를 기계가 대조한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `04a_checks.md` §4.6 · `doc-verify` · `doc-work` |

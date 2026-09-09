@@ -16,6 +16,7 @@ source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profil
 
 # SyRS — 시스템 요구 명세
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`OCD`](../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> — 운용 개념 **(2026-08-09 신설)**. `MRS` 를 안 두는 까닭은 [문서 지도](../README.md)<!--r230848911510--> 「제외」 행이 갖는다 |

@@ -7,6 +7,7 @@ tag: t417314319106
 
 # 2026-09-06 · v8.184 — `type: sdd_top` 을 회수한다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대상** | `040_format.md` §4.1.1·§4.2.0·§4.2.4 · `050_lifecycle.md` · `check_docs.py` · skill 둘 |

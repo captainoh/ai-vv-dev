@@ -9,6 +9,7 @@ source:
 
 # 실효 설정 출력에 «저장소 사실» 셋을 잇는다 — 계획 (조율형)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `--print-config` 가 `src_dirs`·`ref_marks`·`section_marks` 를 **함께 낸다** |

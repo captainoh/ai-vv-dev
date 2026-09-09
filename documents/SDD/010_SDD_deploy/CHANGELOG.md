@@ -7,6 +7,7 @@ tag: t652601066923
 
 # `typed_manifest_design` 변경이력
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [`SDD_deploy`](../010_SDD_deploy.md)<!--r993724034032--> — 설계 본문은 그쪽이 갖는다 |

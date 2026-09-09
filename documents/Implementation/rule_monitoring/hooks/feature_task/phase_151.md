@@ -7,6 +7,7 @@ tag: t645375774900
 
 ## Phase 151 — 마감 완결성 검사 (닫은 시점에 본다) 🟢 (2026-08-30)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `hooks/session_close_notice.py` — `mode_stop()` 에 판정 하나 |

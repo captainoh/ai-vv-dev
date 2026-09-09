@@ -7,6 +7,7 @@ tag: t358574652939
 
 # Tag 정규식이 «경로형» 을 못 읽는 것을 고친다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_tags.py` — 상수 여섯 |

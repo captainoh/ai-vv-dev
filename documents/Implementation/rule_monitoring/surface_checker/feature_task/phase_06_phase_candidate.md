@@ -7,6 +7,7 @@ tag: t724246464008
 
 # Phase 6 — 후보 재료에 `Phase N` 을 넣었다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

@@ -17,6 +17,7 @@ source:
 
 # 문서 체계 — 설계 (왜 이 구조인가)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §1.2 — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |

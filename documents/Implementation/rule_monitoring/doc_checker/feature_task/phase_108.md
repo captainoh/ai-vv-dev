@@ -7,6 +7,7 @@ tag: t835760462342
 
 ## Phase 108 — `검사 D15` 신설: Tag 표기와 참조 무결성 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py`(`check_tags` 신설) · 체계 §5.6 · `doc-verify` · `doc-work` |

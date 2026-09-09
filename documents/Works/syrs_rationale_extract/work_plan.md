@@ -7,6 +7,7 @@ tag: t398487912161
 
 # `SyRS` 의 «판단 경위» 를 본문에서 걷는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` · `SyRS/CHANGELOG.md` |

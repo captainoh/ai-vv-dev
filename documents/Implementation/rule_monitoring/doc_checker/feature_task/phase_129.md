@@ -8,6 +8,7 @@ implements: [DD-RM-02]
 
 ## Phase 129 — 검사 `D15` 를 새 Tag 규격에 맞췄다 🟢 (2026-08-20)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 세 갈래 · 체계 §5.3.2 `v8.106` |

@@ -9,6 +9,7 @@ source:
 
 # `검사 E3` 의 「root 밖」 단서를 근거로 뒷받침한다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` 의 `check_links` 단서 조건 · `체계 §5.6` 의 `E3` 행 |

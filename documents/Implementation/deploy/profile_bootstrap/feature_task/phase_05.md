@@ -7,6 +7,7 @@ tag: t144756945565
 
 ## Phase 05 — 작업 원칙에 닻을 심고 `WP` 표기로 바꿨다 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md` — 원문 **31곳** · 머리글 표 |

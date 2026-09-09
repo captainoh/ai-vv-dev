@@ -8,6 +8,7 @@ implements: [DD-TT-01, DD-TT-03]
 
 ## Phase 133 — 파일 참조도 Tag 로 가리킨다 🟢 (2026-08-20)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` · 체계 §5.3.2·§4.10 · `v8.103` |

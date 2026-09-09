@@ -27,6 +27,7 @@ source:
 > | 근거 | [walkthrough](walkthrough.md)<!--r568284025858-->(2026-06-14 · Codex 작성) · `Project_Task.md` §2 |
 > | 재구성일 | 2026-08-02 |
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇을** | `install.ps1` 이 **stale 배포물을 지우지 않는데** 문서는 지운다고 안내하는 불일치를 없앤다 |

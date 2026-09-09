@@ -7,6 +7,7 @@ tag: t831747313923
 
 ## Phase 95 — `type` 12개 등재 · `status` 집합화 · `F5`·`W14` 신설 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `gen_work_task_index.py` |

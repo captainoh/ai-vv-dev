@@ -12,6 +12,7 @@ source:
 
 # 규칙을 먼저 본다 + 프로필 층 절 참조 동기화 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/` · `directives/` · `scripts/gen_tags.py` · 체계 §5.3.2[Tag규격]<!--r813540782699--> · `check_all` 축 |

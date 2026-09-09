@@ -7,6 +7,7 @@ tag: t131876219407
 
 ## Phase 92 — `gen_module_task.py` 신설 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_module_task.py`(신설) · `check_all.py` 단계 추가 |

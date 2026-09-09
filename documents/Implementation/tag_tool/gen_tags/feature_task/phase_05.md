@@ -7,6 +7,7 @@ tag: t660907552309
 
 ## Phase 05 — `SKILL.md` 의 절 이름을 사전이 채운다 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `--sync-skills` · `section_aliases` |

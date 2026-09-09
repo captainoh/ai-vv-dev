@@ -7,6 +7,7 @@ tag: t621662618731
 
 # 완료 보고 — `modules:` frontmatter 규격 등재
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r792756285873--> |

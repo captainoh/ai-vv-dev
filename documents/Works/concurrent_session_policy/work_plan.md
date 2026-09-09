@@ -7,6 +7,7 @@ tag: t588503563539
 
 # 한 저장공간에 두 세션을 열지 않는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/CLAUDE.template.md` · `SDD/020_SDD_rule_monitoring/031_hook_doc.md` |

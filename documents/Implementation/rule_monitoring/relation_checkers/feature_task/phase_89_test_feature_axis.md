@@ -7,6 +7,7 @@ tag: t139613014942
 
 ## Phase — 시험의 «Feature 축» 과 죽어 있던 정규식 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs`: `IT_ROW` · `FEATURE_CELL` · `검사 D13` |

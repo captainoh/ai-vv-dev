@@ -7,6 +7,7 @@ tag: t908401791285
 
 ## Phase 98 — 완료 절을 «번호 없이도» 읽는다 🟢 (2026-08-17)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` `task_section_of()` · `tests/test_check_docs.py` · 체계 §5.6 `W13` 행 |

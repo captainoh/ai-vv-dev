@@ -7,6 +7,7 @@ tag: t374091521888
 
 # 계획 — walkthrough 의 `type` 정합성
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | 무엇을 | `walkthrough.md` 7건의 `type` 정정 · 템플릿 원인 제거 · 검사 `L4` 신설 |

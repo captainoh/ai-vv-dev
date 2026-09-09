@@ -8,6 +8,7 @@ tag: t489237488650
 
 # `Works/` issue 색인 — 이름순
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [문서 지도](../README.md)<!--r230848911510--> · 차수 순은 [완료 이력](../Project_Task/) |
@@ -344,6 +345,7 @@ tag: t489237488650
 | `handoff_baseline_transfer` | [module 재개 문서 기준선 항목 이관](handoff_baseline_transfer/walkthrough.md)<!--r819895533648--> | 2026-09-03 |
 | `handoff_relocation` | [재개 문서를 각 저장소 안으로](handoff_relocation/walkthrough.md)<!--r563530290716--> | 2026-09-03 |
 | `handoff_rule_gaps` | [세션 handoff 규칙 공백 메우기](handoff_rule_gaps/walkthrough.md)<!--r721207181676--> | 2026-08-14 |
+| `head_table_marker` | [머리글 표를 «선언» 으로도 갖는다](head_table_marker/walkthrough.md)<!--r369643201363--> | 2026-09-09 |
 | `head_table_region` | [머리글 표를 «구역» 으로 찾는다](head_table_region/walkthrough.md)<!--r543828842393--> | 2026-09-08 |
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
 | `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |

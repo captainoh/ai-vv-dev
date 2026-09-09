@@ -29,6 +29,7 @@ tag: t792852511253
 > **작성자**: Claude (Opus 5, 1M context)
 > **계획서**: [work_plan.md](work_plan.md)<!--r966536980818-->
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | **Phase 1~3 완료** |

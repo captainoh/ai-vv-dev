@@ -7,6 +7,7 @@ tag: t580087358389
 
 ## Phase 08 — 동기화 범위를 넓히고 제외 표시를 붙였다 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` |

@@ -8,6 +8,7 @@ source: [README.md, HANDOVER.md, documents/SDD/010_SDD_deploy.md, documents/SyRS
 
 # `Guide/` 추출 — 절차를 한 곳으로 모으고 루트 README 를 링크로 좁힌다 (계획)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **목적** | 세 곳에 흩어진 절차를 **`documents/Guide/`** 로 모으고, 저장소 루트 `README.md` 를 **§3.11.2 규정대로** 좁힌다 |

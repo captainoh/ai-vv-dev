@@ -7,6 +7,7 @@ tag: t503949067075
 
 ## Phase 110 — 숨은 번호가 검사 둘을 방해했다 ✅ (2026-08-18)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_references` · `check_tags` |

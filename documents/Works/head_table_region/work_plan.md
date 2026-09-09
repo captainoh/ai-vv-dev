@@ -7,6 +7,7 @@ tag: t236463084642
 
 # 머리글 표를 «줄 수» 가 아니라 «구역» 으로 찾는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.py` · `check_surface.py` · `SDD` 020_overview.md §2.4 |

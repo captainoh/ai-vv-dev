@@ -7,6 +7,7 @@ tag: t333441121145
 
 ## Phase 03 — `subtree-absorb` 의 프로파일 이름을 `module형` 으로 🟢 (2026-08-17)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/subtree-absorb/SKILL.md` — Phase 2 · §4 제목 · 유형 표 |

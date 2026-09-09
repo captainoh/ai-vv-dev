@@ -7,6 +7,7 @@ tag: t429832087895
 
 ## Phase 86 — 박제 판정이 `status` 목록을 받는다 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_doc_staleness.py` |

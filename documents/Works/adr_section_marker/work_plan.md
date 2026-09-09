@@ -11,6 +11,7 @@ source:
 
 # `ADR` 표지 + `검사 R2` 를 skills 축으로 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `profiles/workspace/` · `profiles/claude/` · `scripts/check_docs.py` · `tests/` |

@@ -8,6 +8,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 
 # 일상 워크플로 — 편집에서 동기화까지
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"고친 것을 어떻게 각 CLI 에 반영하나"* |

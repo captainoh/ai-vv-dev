@@ -7,6 +7,7 @@ tag: t607908824667
 
 ## Phase 02 — 설계 항목을 가리킨다 🟢 (2026-08-17)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 이 Feature 의 계획서 frontmatter — `implements: [DD-TM-01]` |

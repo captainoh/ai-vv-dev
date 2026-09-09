@@ -8,6 +8,7 @@ source: [manifest.yaml, directives/, install/install.ps1]
 
 # `memory` → `directives` 개명 이행 — 계획과 결과
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | manifest 자산 `memory` 와 디렉터리 `memory/` 를 `directives` 로 개명 |

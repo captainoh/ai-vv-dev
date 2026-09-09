@@ -7,6 +7,7 @@ tag: t650581736716
 
 # 재개 — 분할이 끝난 뒤의 정리
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇을 받았나** | [`doc-split-and-rule-code-link`](done/2026-08-06_ai-agent-skills_doc-split-and-rule-code-link.md) 을 **닫고** 이어받았다 |

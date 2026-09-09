@@ -7,6 +7,7 @@ tag: t320838829112
 
 # 2026-09-06 · v8.185 — 낱말 `SDD_Top` 과 파일명을 가른다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대상** | `040_format.md` §4.7.5 · `980_glossary.md` · `doc-sdd/SKILL.md` |

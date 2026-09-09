@@ -7,6 +7,7 @@ tag: t694055303357
 
 # 외부 검토자를 «절 단위» 로 바꾼다 — 계획 (🔴 게이트에서 기각됐다)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `gen_surface_prompt.py` · `check_surface.verify()` · [ADR-0021](../../Decisions/0021_surface_check_by_external_model.md)<!--r825763168345--> 를 뒤집는 새 ADR |

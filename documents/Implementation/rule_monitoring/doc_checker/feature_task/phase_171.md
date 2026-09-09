@@ -7,6 +7,7 @@ tag: t902545846769
 
 ## Phase 171 — `검사 D5` 가 Phase 이름의 «slug 변종» 을 못 봤다 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `TRACE_PHASE` |

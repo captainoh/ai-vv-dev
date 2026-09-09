@@ -7,6 +7,7 @@ tag: t980470566635
 
 ## Phase 20 — 펜스 판정을 `check_docs` 에서 가져온다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `_live_text()` |

@@ -7,6 +7,7 @@ tag: t201451571012
 
 # module 재개 문서의 경고 기준선 항목을 `triangle_game` 으로 이관한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | [Q-203](../../Project_Task/completed_421_450/entry_2026-09-03_handoff_baseline_transfer.md)<!--r528201162936--> — 트리거가 **이 저장소에서 찰 수 없다** |

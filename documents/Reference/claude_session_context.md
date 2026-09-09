@@ -8,6 +8,7 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 
 # 레퍼런스: Claude Code 세션이 시작할 때 무엇을 읽는가 (조회용)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **답하는 질문** | 세션 첫 턴에 **실제로 context 에 들어오는 것**은 무엇이고, 어디서 오나 |

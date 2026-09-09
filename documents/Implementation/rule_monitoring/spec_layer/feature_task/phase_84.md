@@ -7,6 +7,7 @@ tag: t665879903730
 
 ## Phase 84 — `SDD` 검사 목록에 `F5`·`W14` 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SDD/020_SDD_rule_monitoring/020_overview.md` |

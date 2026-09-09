@@ -7,6 +7,7 @@ tag: t913066566384
 
 ## Phase 16 — 경로를 «부착» 과 «갱신» 두 축으로 가른다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` — `file_index`·`_relink` · `tests/test_gen_tags.py` |

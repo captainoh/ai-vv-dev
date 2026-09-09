@@ -7,6 +7,7 @@ tag: t272078336211
 
 # 표면 검사의 되풀이와 «후보 없는 항목» — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/surface_candidates.py` · `SDD/020_SDD_rule_monitoring/010_categories.md` |

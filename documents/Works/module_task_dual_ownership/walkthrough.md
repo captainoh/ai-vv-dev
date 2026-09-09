@@ -7,6 +7,7 @@ tag: t169439783479
 
 # 완료 보고 — module 이 «자기» `Project_Task` 를 가질 때의 운영 규칙
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r485802899175--> |

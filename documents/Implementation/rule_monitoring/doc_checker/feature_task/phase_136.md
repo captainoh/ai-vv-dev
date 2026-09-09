@@ -8,6 +8,7 @@ implements: [DD-RM-14]
 
 ## Phase 136 — 죽어 있던 `검사 W4` 를 되살렸다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `W4` 판정 계열 · `tests/test_check_docs.py` |

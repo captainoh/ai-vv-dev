@@ -7,6 +7,7 @@ tag: t638624755578
 
 # Phase 159 — `doc-work` §1.7 에 「언제 조회하나」와 `--check` 를 넣었다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r662879854391--> |

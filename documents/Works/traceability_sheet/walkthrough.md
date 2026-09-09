@@ -7,6 +7,7 @@ tag: t734612373657
 
 # 결과 보고 — 층을 가로지르는 사슬 집계
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | `traceability` type 을 열고 `Traceability.md` 를 생성물로 세웠다 |

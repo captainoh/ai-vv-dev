@@ -11,6 +11,7 @@ source:
 
 # 요약 자리 넷을 실물에 맞춘다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | SDD_Top.md · change_contract_internals.md · SyRS.md §1.2·§5 |

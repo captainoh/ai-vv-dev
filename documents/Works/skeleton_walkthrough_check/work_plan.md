@@ -10,6 +10,7 @@ source:
 
 # 골격 완료 보고를 잴 것인가 — 예정 98 판정 · 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | Project_Task.md §2<!--tag:no_check,fixed--> · Decisions/ 신설 |

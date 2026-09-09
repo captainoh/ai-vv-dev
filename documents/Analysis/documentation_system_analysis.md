@@ -8,6 +8,7 @@ source: [documents/documentation_system.md]
 
 # 문서 관리 체계 (documentation_system.md v7.8) 구조 및 논리 분석 보고서
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **목적** | `documentation_system.md`(v7.8) 체계 문서의 논리적 허점·모순 분석 및 보강안 제시 |

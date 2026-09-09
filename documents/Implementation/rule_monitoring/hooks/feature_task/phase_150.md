@@ -7,6 +7,7 @@ tag: t844545237076
 
 ## Phase 150 — transcript 를 tail 로 읽는다 (60MB 사각지대) 🟢 (2026-08-30)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `hooks/session_close_notice.py` — `edited_paths()` · `unfollowed_placement()` |

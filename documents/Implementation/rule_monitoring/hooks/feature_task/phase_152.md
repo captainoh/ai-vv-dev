@@ -7,6 +7,7 @@ tag: t312695558187
 
 ## Phase 152 — hook `H10` 이 «개명» 을 읽게 한다 🟢 (2026-09-03)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `hooks/surface_check_notice.py` — `changed_chain_docs()` 한 줄 |

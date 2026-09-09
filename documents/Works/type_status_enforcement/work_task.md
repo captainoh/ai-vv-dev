@@ -7,6 +7,7 @@ tag: t232668325682
 
 # `type`·`status` 규격 이행 — 진척
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | 계획서 | [`work_plan.md`](work_plan.md)<!--r261064129284--> |

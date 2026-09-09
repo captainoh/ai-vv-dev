@@ -10,6 +10,7 @@ source:
 
 ## Phase 100 — `검사 D15` 의 판정 축을 «목적지» 로 바꿨다 🟢 (2026-08-23)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [SDD_rule_monitoring](../../../../SDD/020_SDD_rule_monitoring.md)<!--r141733652089--> — `DD-RM-11` |

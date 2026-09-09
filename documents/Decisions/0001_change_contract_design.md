@@ -14,6 +14,7 @@ relates: []
 > 장치가 **지금 어떻게 동작하는지**는 [`Reference/change_contract_internals.md`](../Reference/change_contract_internals.md)<!--r259437139087--> 가 갖는다(갱신형).
 > 명령어 사용법의 정본은 `skills/change-contract/SKILL.md` 다.
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **결정일** | 2026-07-19 |

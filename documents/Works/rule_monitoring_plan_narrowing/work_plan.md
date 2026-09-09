@@ -9,6 +9,7 @@ source:
 
 # Unit 계획서를 좁힌다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇** | `rule_monitoring/implementation_plan.md` 의 **§6 하위를 Feature 계획서로** 옮긴다 |

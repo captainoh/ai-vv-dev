@@ -8,6 +8,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 
 # 검증과 문제 해결 — 무엇이 보이면 성공인가
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **이 문서가 답하는 것** | *"제대로 됐는지 어떻게 아나"* · *"안 될 때 무엇을 보나"* |

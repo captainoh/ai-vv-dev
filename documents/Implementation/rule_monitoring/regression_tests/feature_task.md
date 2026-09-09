@@ -8,6 +8,7 @@ tag: t782192031005
 
 # 회귀 시험 (tests/) — 진척
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_plan.md](feature_plan.md)<!--r395295832341--> |

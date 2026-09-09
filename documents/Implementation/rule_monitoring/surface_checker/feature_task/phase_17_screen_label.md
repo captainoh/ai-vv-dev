@@ -7,6 +7,7 @@ tag: t432134893698
 
 ## Phase 17 — 화면 라벨을 뜻에 맞췄다 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_surface`: `SCREEN_LABEL` · `screen_label()` · `run_one` 출력 |

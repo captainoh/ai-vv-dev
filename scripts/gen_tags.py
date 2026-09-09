@@ -1055,6 +1055,50 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
     return done
 
 
+# ── 머리글 표 «선언» 심기 (Q-229 · 2026-09-09) ─────────────────────────
+HEAD_TABLE_MARK = "<!--tag:head_table-->"
+
+
+def plant_head_tables(base: Path, root: Path) -> list[str]:
+    """머리글 표 «바로 위» 에 선언을 심는다 — 판정은 `check_docs` 가 한다.
+
+    🔴 «대체» 가 아니라 «대조» 다 — 추론(규칙 `E`)은 그대로 돌고
+       둘이 갈리면 `검사 D44` 가 짚는다. 마커가 추론을 가리면 그 판정이 굳어
+       **되물을 수 없게 된다**(계획서 §3).
+    🔴 «순환» 을 이렇게 푼다 — 어느 표가 머리글 표인지는 지금 푸는 문제 자체다.
+       규칙 `E` 로 **한 번** 판정해 심고, 그 뒤로는 조회한다(`--plant-anchors` 와 같은 꼴).
+    🔴 멱등이다 — 이미 있으면 건드리지 않는다. 표를 못 찾으면 아무것도 안 한다.
+    🔴 번호가 «없다» — 이름의 원본이 아니라 도구 신호라 배포본에 실려도 된다
+       ([SR-61] 밖 · 체계 「기계 지시 표시도 링크 보수다」).
+    """
+    from check_docs import head_table_span, load
+
+    done = []
+    for f in sorted(base.rglob("*.md")):
+        rel = f.relative_to(root).as_posix()
+        if "/module_task/" in rel:
+            continue                       # 발췌 사본 — 원본이 따로 있다
+        # 🔴 «생성물» 은 건너뛴다 — 붙여도 다음 생성 때 사라져 «무한 왕복» 이 된다.
+        #    착수 당일 실측: `Tag.md` 둘이 매 실행마다 다시 심겼다(예정 `Q-114` 가 예고한 자리다).
+        if _is_generated(read_doc(f)):
+            continue
+        doc = load(f, root)
+        span = head_table_span(doc.lines, doc.in_fence)
+        if span is None:
+            continue                       # 머리글 표가 없다 — 심을 자리가 아니다
+        a = span[0]
+        if a > 0 and doc.lines[a - 1].strip() == HEAD_TABLE_MARK:
+            continue                       # 이미 있다
+        lines = list(doc.lines)
+        lines.insert(a, HEAD_TABLE_MARK)
+        text = "\n".join(lines)
+        if f.read_bytes().endswith(b"\n"):
+            text += "\n"
+        f.write_bytes(text.encode("utf-8"))
+        done.append(rel)
+    return done
+
+
 # ── 전환 — 열쇠 «없는» .md 링크에 열쇠를 붙인다 (체계 §5.3.1 · SR-55) ──────────
 # 🔴 «추론» 이 아니라 «조회» 다 — 링크의 경로가 목적지를 하나로 확정한다.
 #    절 참조의 `--auto-key` 가 기본에서 꺼진 근거(겹칠 수 있는 값으로 고른다)는
@@ -1323,6 +1367,8 @@ def main() -> int:
                          "(`--check` 와 함께 부르면 쓰지 않고 찍기만 한다)")
     ap.add_argument("--plant-anchors", action="store_true", dest="plant",
                     help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
+    ap.add_argument("--plant-head-table", action="store_true", dest="plant_head",
+                    help="머리글 표 위에 `<!--tag:head_table-->` 를 심는다(멱등 · 대조용)")
     ap.add_argument("--mint", type=int, default=0, metavar="N",
                     help="«절 닻» 에 쓸 새 번호 N 개를 뽑는다 — 쓰지 않고 찍기만 한다")
     ap.add_argument("--external", action="store_true", dest="external",
@@ -1410,6 +1456,14 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         planted = plant_all(base, root, taken)
         print(f"[gen_tags] 파일 닻: {len(planted)}개 심었다"
               if planted else "[gen_tags] 파일 닻: 심을 것이 없다 — 이미 전량이다")
+        anchors, refs = scan(root)
+
+    # 🔴 머리글 표 선언은 «파일 닻 뒤 · 전환 앞» 이다 — 줄을 하나 끼우므로
+    #    뒤 단계가 읽는 줄 번호가 밀린다. 심고 나서 다시 훑는다.
+    if a.plant_head:
+        marked = plant_head_tables(base, root)
+        print(f"[gen_tags] 머리글 표 선언: {len(marked)}곳 심었다"
+              if marked else "[gen_tags] 머리글 표 선언: 심을 것이 없다 — 이미 전량이다")
         anchors, refs = scan(root)
 
     # 🔴 «전환» 은 심기 «뒤» 다 — 목적지에 닻이 있어야 붙일 번호가 나온다.

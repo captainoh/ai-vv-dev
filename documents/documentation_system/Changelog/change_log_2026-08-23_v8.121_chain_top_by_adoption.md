@@ -7,6 +7,7 @@ tag: t853697050563
 
 # 2026-08-23 · v8.121 — 사슬 꼭대기는 «채택 범위» 가 정한다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대상** | 010_scope.md §1.1 · 020_map.md · 031_chain.md §3.3 · 040_format.md §4.2.5 · 100_adoption.md · templates.md |

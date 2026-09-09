@@ -7,6 +7,7 @@ tag: t299562301591
 
 # 화면 라벨을 뜻에 맞춘다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_surface.run_one()` 출력 라벨 · [SDD §3.11](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756--> |

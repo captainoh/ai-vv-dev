@@ -7,6 +7,7 @@ tag: t294588050619
 
 ## Phase 09 — 닻을 «문서 밖» 에서도 읽고 ID 와 겹치지 않게 했다 🟢 (2026-08-19)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` |

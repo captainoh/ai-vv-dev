@@ -7,6 +7,7 @@ tag: t863966115560
 
 # `OCD` 시나리오에서 표를 걷는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `OCD/OCD.md` 시나리오 다섯 · `SDD/050_SDD_tag_tool.md` · `SDD/010_SDD_deploy.md` |

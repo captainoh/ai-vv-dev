@@ -7,6 +7,7 @@ tag: t255055930312
 
 # 완료 보고 — 역공학 안내서
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **무엇을 했나** | [`Guide/system_internals.md`](../../Guide/system_internals.md)<!--r471284716543--> 신설 — 355줄 · 10개 절 |

@@ -9,6 +9,7 @@ source:
 
 # 사슬 문서가 대기열을 가리키지 않게 한다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 03_documents.md §3.0.1 신설 · OCD.md · SyRS.md · SDD 넷 · 04b_reference.md |

@@ -7,6 +7,7 @@ tag: t354798456752
 
 # 이행 선언에서 «선언이 아닌 행» 을 가른다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [Traceability](../../Traceability.md)<!--r180225282494--> §4.2 · `SDD` frontmatter |

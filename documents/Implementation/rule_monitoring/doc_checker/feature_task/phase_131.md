@@ -8,6 +8,7 @@ implements: [DD-RM-11]
 
 ## Phase 131 — `D15` 가 배포 자리를 «국소» 로 잰다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `D15` 검사 함수 · 인자 |

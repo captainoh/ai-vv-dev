@@ -7,6 +7,7 @@ tag: t193106831568
 
 # `type: index` 신설 — 진척
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r911587891842--> |

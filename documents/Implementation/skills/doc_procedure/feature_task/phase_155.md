@@ -7,6 +7,7 @@ tag: t236105938441
 
 ## Phase 155 — `doc-ocd` 의 낡은 서술을 걷고 새 코드를 등재한다 🟢 (2026-08-26)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-verify` · `doc-work` |

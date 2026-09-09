@@ -7,6 +7,7 @@ tag: t239263396918
 
 ## Phase 03 — `normalize_frontmatter` 의 `status` 집합화 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `normalize_frontmatter.py` |

@@ -7,6 +7,7 @@ tag: t312502896950
 
 # 링크 안 Tag 의 «남은 몫» — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `scripts/gen_changelog_index.py` · `scripts/gen_work_task_index.py` |

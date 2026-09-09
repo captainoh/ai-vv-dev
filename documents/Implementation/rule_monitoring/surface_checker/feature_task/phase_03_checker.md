@@ -7,6 +7,7 @@ tag: t646860943709
 
 # Phase 3 — 검사기 본체와 증분
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

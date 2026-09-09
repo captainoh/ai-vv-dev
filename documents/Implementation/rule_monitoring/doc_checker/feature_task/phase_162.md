@@ -7,6 +7,7 @@ tag: t759276633914
 
 ## Phase 162 — `검사 D29` 신설 🟢 (2026-08-26)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_d29.py` |

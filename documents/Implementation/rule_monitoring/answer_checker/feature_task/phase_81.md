@@ -7,6 +7,7 @@ tag: t131938746520
 
 ## Phase 81 — 답변 측정도 같은 펜스 판정을 쓴다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_answer.py` — `measure()` |

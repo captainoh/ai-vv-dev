@@ -7,6 +7,7 @@ tag: t936341832101
 
 ## Phase 168 — `SR-47` 신설 (마감 완결성 감시) 🟢 (2026-08-30)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SyRS/000_SyRS_ai_agent_skills.md` §0 원천 · §1.1 · §5 · `SDD/020_SDD_rule_monitoring/034_hook_session.md` |

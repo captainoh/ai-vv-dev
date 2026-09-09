@@ -7,6 +7,7 @@ tag: t315683024842
 
 ## Phase 15 — [체계 §4.13]<!--r212867740441-->: 항목 길이는 «본문» 으로 센다(count) ✅ (2026-08-15)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **경위** | 조율형 [`task_item_length_metric`](../../../../Works/task_item_length_metric/work_plan.md)<!--r987463404563--> Phase B |

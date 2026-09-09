@@ -11,6 +11,7 @@ source:
 
 # 열쇠를 숨은 번호로 뒤집는다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_tags.py` · `scripts/check_docs.py` · `skills/**` · `tests/` |

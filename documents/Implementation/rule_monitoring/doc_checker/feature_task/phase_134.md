@@ -8,6 +8,7 @@ implements: [DD-RM-13]
 
 ## Phase 134 — 닻을 «거둘 자리» 가 없으면 해소를 판정하지 않는다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_tags` 의 해소 판정 |

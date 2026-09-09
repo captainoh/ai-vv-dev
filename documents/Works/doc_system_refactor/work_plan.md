@@ -8,6 +8,7 @@ source: [documents/documentation_system.md, scripts/check_docs.py]
 
 # 문서 체계 개정 — 수명주기 구역화 · 박제 정정 절차 · 예시 분리 (계획)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **목적** | `documentation_system.md` 의 **수명주기 규정을 구역 단위로 정합**하고, **박제 문서의 오류 정정 절차를 신설**하며, 규칙과 작성예시를 **분리**한다 |

@@ -7,6 +7,7 @@ tag: t580905649793
 
 ## Phase 173 — 사슬 집계가 «철회» 를 끊김으로 세고 있었다 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `check_docs.live_design_ids()` 신설 · `gen_traceability.py` |

@@ -8,6 +8,7 @@ implements: [DD-RM-12]
 
 ## Phase 133 — `검사 D15` 가 «자기 축이 없는 자리» 도 판정한다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `check_tags` 의 판정 범위 |

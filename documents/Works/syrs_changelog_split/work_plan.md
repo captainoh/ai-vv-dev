@@ -10,6 +10,7 @@ source:
 
 # `SyRS` 변경이력 분리 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) — 변경이력 구역을 폴더로 뺀다 |

@@ -7,6 +7,7 @@ tag: t567317536179
 
 # 끝난 Phase 열여덟이 색인에서 «아직» 으로 보인다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `Implementation/**/feature_task/phase_*.md` 18건 · 그 색인 |

@@ -7,6 +7,7 @@ tag: t174436630855
 
 ## Phase 140 — `LINK_ONLY` 가 «기계 지시» 를 열쇠로 세고 있었다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` — `LINK_ONLY` 의 뒤보기(lookahead) |

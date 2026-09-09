@@ -7,6 +7,7 @@ tag: t759346800970
 
 # 2026-08-06 · v8.17 — `STALE` 이 「`source:` 도 보라」고 함께 말한다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대상** | `체계 §5.4` · `SDD` §4.2 · `scripts/check_doc_staleness.py` |

@@ -13,6 +13,7 @@ source:
 
 # 사슬 skill 셋을 지금 규칙에 맞추고 순서를 장치로 만든다 — 계획
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | skills/doc-ocd·doc-syrs·doc-sdd·doc-work · change_contract.common.yaml |

@@ -7,6 +7,7 @@ tag: t461806466879
 
 ## Phase 19 — 후보의 «자» 를 박고 목록을 §7 에 맞췄다 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `surface_candidates`: `TIME` · `SDD/020_SDD_rule_monitoring/010_categories.md` |

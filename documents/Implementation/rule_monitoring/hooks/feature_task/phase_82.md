@@ -7,6 +7,7 @@ tag: t320014503145
 
 ## Phase 82 — hook `H9` 신설 (Stop 에서 저장소 단위 검사) 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `hooks/session_close_notice.py` — `repo_regressions()` · `mode_stop` 블록 |

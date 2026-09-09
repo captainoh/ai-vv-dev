@@ -8,6 +8,7 @@ tag: t680742804093
 
 # hook 층 (H1~H5) — 진척
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_plan.md](feature_plan.md)<!--r281039382772--> |

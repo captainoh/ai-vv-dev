@@ -12,6 +12,7 @@ tag: t934678701839
 > 3종이 다 생기기 전까지는 **누가 먼저든 난다** — 순서 문제가 아니다.
 > 근거: [foldered_doc_spec_relocate 진척](../foldered_doc_spec_relocate/work_task.md)<!--r842699901163-->
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r992239331962--> |

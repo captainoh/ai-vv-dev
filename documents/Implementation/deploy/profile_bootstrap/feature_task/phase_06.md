@@ -8,6 +8,7 @@ implements: [DD-TM-04]
 
 ## Phase 06 — 배포본의 닻을 낮춘다 🟢 (2026-08-21)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `install/bootstrap_profile.ps1` — 마커 주입 직전 |

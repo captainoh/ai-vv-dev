@@ -7,6 +7,7 @@ tag: t861693251293
 
 # Phase 5 — 규칙 변경 감지와 전수
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r326981465361--> |

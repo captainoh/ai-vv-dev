@@ -7,6 +7,7 @@ tag: t113484800007
 
 # 2026-08-28 · v8.155 — 이행 선언에 `MRS` 자리와 절 열쇠를 달았다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대상** | Traceability.md §4.0·§4.2 · templates.md — `Traceability` 양식 신설 |

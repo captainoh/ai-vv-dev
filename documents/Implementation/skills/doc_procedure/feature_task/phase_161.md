@@ -7,6 +7,7 @@ tag: t936234743918
 
 # Phase 161 — `doc-work` §2.7 에 「내 것만 찍는다」를 넣었다
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r662879854391--> |

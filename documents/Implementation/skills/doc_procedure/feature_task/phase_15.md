@@ -12,6 +12,7 @@ source:
 
 ## Phase 15 — 사슬 층별 skill 셋을 들이고 순서를 장치로 만들었다 🟢 (2026-08-23)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [`SDD` 스킬 층 설계](../../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2 — 그 설계는 **항목 ID 를 두지 않는다**([ADR-DS-0014](../../../../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |

@@ -7,6 +7,7 @@ tag: t586340073387
 
 ## Phase 11 — 두 skill 검사 표에 `W13` 🟢 (2026-08-16)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `skills/doc-work/SKILL.md` §4 · `skills/doc-verify/SKILL.md` §3 |

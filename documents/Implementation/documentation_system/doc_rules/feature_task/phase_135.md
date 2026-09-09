@@ -7,6 +7,7 @@ tag: t160462487290
 
 ## Phase 135 — Tag 경로 규격을 한 절로 모은다 🟢 (2026-08-22)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `documents/documentation_system/040_format.md` → `042_reference.md` 신설 · `SyRS` [SR-55]<!--r788271081410--> |

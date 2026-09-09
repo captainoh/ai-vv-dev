@@ -7,6 +7,7 @@ tag: t149291250225
 
 # Phase 164 — `Works/` 색인을 규격에 세웠다 (`works_index`)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [feature_task.md](../feature_task.md)<!--r840375084452--> |

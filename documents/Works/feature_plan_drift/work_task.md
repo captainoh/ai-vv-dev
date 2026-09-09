@@ -7,6 +7,7 @@ tag: t487343473943
 
 # 진척 — Phase → Feature 계획서 방향
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r891161348684--> — 조율표는 그 §4 |

@@ -7,6 +7,7 @@ tag: t373613996262
 
 ## Phase 89 — `검사 W11` 이 Phase 파일을 본다 ✅ (2026-08-16 · 체계 v8.57)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/check_docs.py` `_closed_while_running` · 시험 2건 · `SDD` 02 · skill 2건 |

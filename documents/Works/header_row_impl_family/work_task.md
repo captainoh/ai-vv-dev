@@ -7,6 +7,7 @@ tag: t764064246879
 
 # 진척 — `Implementation` 계열의 머리글 필수 행
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r439171541243--> |

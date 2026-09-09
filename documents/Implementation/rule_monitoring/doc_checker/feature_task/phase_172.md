@@ -7,6 +7,7 @@ tag: t643551531233
 
 ## Phase 172 — 사슬 집계 생성기와 `check_all` 12단계 🟢 (2026-08-28)
 
+<!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `scripts/gen_traceability.py` 신설 · `check_all.py` 12단계 · `check_docs.py` type 등록 |

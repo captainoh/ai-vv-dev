@@ -342,6 +342,9 @@ implements: [Implementation/deploy/asset_sync,
 > `type`·`updated`·`status` 를 요구하면 **CLI 가 못 읽는 것을 강요**하게 된다.
 > **규격이 둘인 것이지 위반이 아니다.**
 >
+> 이것은 **frontmatter 이야기다** (이 문서 v8.192) — 본문 제목에 박는 절 닻은 별개이고,
+> 그쪽은 심는다([체계 §5.3.1]<!--r813540782699--> 「`SKILL.md` 의 닻」).
+>
 > 검사 `F1`·`F3` 이 **frontmatter 의 «모양»** 으로 면제한다 —
 > `name`·`description` 이 있고 `type` 이 **없으면** CLI 규격이다
 > (2026-09-02 · `ADR-0034`. 종전에는 파일 «이름» 이었다).

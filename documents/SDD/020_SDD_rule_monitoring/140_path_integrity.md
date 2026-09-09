@@ -34,9 +34,18 @@ source: [scripts/check_docs.py, scripts/gen_tags.py, scripts/check_all.py, manif
 **형식이 막는 것이 아니다** — 2026-09-07 실측에서 소스 주석에 그 표기가 살고 있었다
 (`gen_migration_table.py` · `check_docs.py`). 막는 것은 위 셋이다.
 
-첫 줄이 «조건부» 인 근거는 `SKILL.md` 의 frontmatter 스키마를 **CLI 가 소유**한다는 것이다.
-`manifest.yaml` 이 *「공식 허용은 name/description」* 이라 적고, 비표준 열쇠를 거부하면
-`skill_fm: strip` 으로 떨어뜨리게 되어 있다.
+첫 줄이 «조건부» 인 것은 **규칙이 막아서가 아니다**(2026-09-09 정정 ·
+[ADR-DS-0030](../../documentation_system/Decisions/ADR-DS-0030_skill_md_anchor_reopened.md)<!--r434525276952-->).
+
+종전에는 근거로 `SKILL.md` 의 frontmatter 스키마를 **CLI 가 소유**한다는 것을 들었다 —
+`manifest.yaml` 이 *「공식 허용은 name/description」* 이라 적고 비표준 열쇠를 거부하면
+`skill_fm: strip` 으로 떨어진다.
+**그 근거는 «파일 닻» 을 막지 «절 닻» 을 막지 않는다** — 절 닻은 **제목 줄의 주석**이라
+frontmatter 를 지나간다. **막는 것과 막히는 것이 다른 층에 있었다.**
+
+지금 조건부인 실물 근거는 **아직 켜지 않았다**는 것뿐이다 —
+닻 자리 설정에 `skills` 가 없어 도구가 심지 않는다(2026-09-09 실측: skill 절 **244**개 중 닻 **0**).
+켜는 것은 별도 판단이다.
 
 둘째 줄은 `gen_tags.SYNC_DIRS` 가 정한다 — 2026-09-07 실측으로 그 목록은
 `documents` · `skills` · `profiles` · `directives` 넷이다.

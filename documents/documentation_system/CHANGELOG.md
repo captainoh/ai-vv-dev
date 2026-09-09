@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-09 | `v8.192` | [`SKILL.md` 의 «절» 에는 닻을 심는다](Changelog/change_log_2026-09-09_v8.192_skill_md_anchor_reopened.md)<!--r267349661843--> | [체계 §5.3.1]<!--r813540782699--> · [체계 §6]<!--r694602488538--> · [체계 §5.2]<!--r703342184161--> · `SDD` §14 |
 | 2026-09-09 | `v8.191` | [머리글 표를 «선언» 으로 밝힌다](Changelog/change_log_2026-09-09_v8.191_head_table_declaration.md)<!--r904531424748--> | `050_format.md` §5.1.1 · `052_reference.md` §5.3.1 · `templates.md` · `980_glossary.md` |
 | 2026-09-07 | `v8.190` | [시나리오의 「어떤 상황인가」를 필수로 올린다](Changelog/change_log_2026-09-07_v8.190_scenario_context.md)<!--r311607889106--> | `041_chain.md` §4.2.1 · `check_docs.py` · skill 셋 · 실물 시나리오 |
 | 2026-09-07 | `v8.189` | [`검사 D35` 가 «파일» 말고 «열쇠» 하나를 함께 잰다](Changelog/change_log_2026-09-07_v8.189_version_key_check.md)<!--r905982403672--> | `051_checks.md` §5.6 — `검사 D35` 한 줄 |

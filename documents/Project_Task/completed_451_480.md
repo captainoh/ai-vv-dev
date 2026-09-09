@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-08
+updated: 2026-09-09
 status: reviewed
 entrypoint: directory
 tag: t745327132159
@@ -18,6 +18,7 @@ tag: t745327132159
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 471 | 2026-09-09 | [skill 을 Tag 층 안으로 들이고 `SR-63` 을 두 축으로 좁혔다](completed_451_480/entry_2026-09-09_deployed_asset_reach.md)<!--r578906755868--> | — |
 | 470 | 2026-09-09 | [머리글 표 «선언» 을 규격으로 올리고 오류로 지킨다](completed_451_480/entry_2026-09-09_head_table_declaration.md)<!--r455271744472--> | — |
 | 469 | 2026-09-09 | [재개 문서의 낡음 문턱에 손잡이를 달았다](completed_451_480/entry_2026-09-09_handoff_stale_knob.md)<!--r452836164890--> | — |
 | 468 | 2026-09-09 | [머리글 표를 «선언» 으로도 갖고 추론과 대조한다](completed_451_480/entry_2026-09-09_head_table_marker.md)<!--r729901694892--> | — |

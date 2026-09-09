@@ -399,7 +399,9 @@ def test_anchor_wins_over_declaration_shape(tmp_path: Path) -> None:
                             "SyRS/000_SyRS_ai_agent_skills.md": row + NL})
     _run(root)
     d = _dict_of(root).read_text(encoding="utf-8")
-    assert d.count("| SR-53 |") == 1, d
+    # 🔴 «줄» 을 센다 — 앞머리가 옮겨 심겨 한 줄에 같은 글자가 두 번 온다(v8.194).
+    rows = [l for l in d.split(NL) if l.startswith("| SR-53 |")]
+    assert len(rows) == 1, d
 
 
 def test_section_number_inside_code_span_is_updated(tmp_path: Path) -> None:
@@ -513,13 +515,18 @@ def _row_of(path: Path, alias: str) -> list[str]:
     raise AssertionError(f"{alias} 행이 없다")
 
 
-def test_dictionary_has_two_human_columns(tmp_path: Path) -> None:
-    """열이 일곱이고 사람 칸 둘은 «빈 채로» 태어난다 — 지어내지 않는다."""
+def test_dictionary_has_three_human_columns(tmp_path: Path) -> None:
+    """열이 «여덟» 이고, 앞머리는 닻의 대괄호에서 «옮겨 심긴다» (v8.194).
+
+    🔴 옮겨 심기가 없으면 손글씨 이름이 «첫 실행에» 사라진다 — 시험 34건이 잡았다.
+       옮겨 심은 뒤로는 사전이 원천이다(`SR-107`).
+    """
     root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
     _run(root)
     cells = _row_of(_dict_of(root), "구성")
-    assert len(cells) == 7
-    assert cells[2] == "" and cells[3] == ""
+    assert len(cells) == 8, cells
+    assert cells[2] == "구성", f"앞머리를 안 옮겨 심었다: {cells[2]!r}"
+    assert cells[3] == "" and cells[4] == "", cells
 
 
 def test_human_columns_survive_regeneration(tmp_path: Path) -> None:
@@ -527,14 +534,11 @@ def test_human_columns_survive_regeneration(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
     _run(root)
     d = _dict_of(root)
-    d.write_bytes(d.read_text(encoding="utf-8")
-                  .replace("| 구성 | `478213905566` |  |  |",
-                           "| 구성 | `478213905566` | 체계 | 자동 |")
-                  .encode("utf-8"))
+    _set_human(root, "구성", "체계", "자동")
     _run(root)
-    # 별명이 「문서명 + 절」로 바뀐다 — 사람이 쓴 두 열은 «번호» 로 따라온다
+    # 별명이 「앞머리 + 절번호」로 바뀐다 — 사람이 쓴 열은 «번호» 로 따라온다
     cells = _row_of(d, "체계 §3.7")
-    assert cells[2] == "체계" and cells[3] == "자동"
+    assert cells[2] == "체계" and cells[4] == "자동", cells
 
 
 def test_human_columns_flow_to_the_second_dictionary(tmp_path: Path) -> None:
@@ -542,11 +546,7 @@ def test_human_columns_flow_to_the_second_dictionary(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"sub/a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
     second = _second(root, "sub/Tag.md")
     _run(root)
-    d = _dict_of(root)
-    d.write_bytes(d.read_text(encoding="utf-8")
-                  .replace("| 구성 | `478213905566` |  |  |",
-                           "| 구성 | `478213905566` | 체계 | 자동 |")
-                  .encode("utf-8"))
+    _set_human(root, "구성", "체계", "자동")
     _run(root)
     assert _row_of(second, "체계 §3.7")[2] == "체계"
 
@@ -567,9 +567,11 @@ def test_old_five_column_dictionary_is_not_misread(tmp_path: Path) -> None:
                    ).encode("utf-8"))
     _run(root)
     cells = _row_of(d, "구성")
-    assert cells[2] == "", f"파일 열을 문서명으로 읽었다: {cells[2]!r}"
-    assert cells[3] == "", f"절 열을 auto 로 읽었다: {cells[3]!r}"
-    assert "](" in cells[4], "파일 열이 제자리에 없다"
+    # 🔴 옛 판은 «칸이 없는» 것이라 앞머리를 옮겨 심는다 — 별명이 살아남는다.
+    assert cells[2] == "구성", f"파일 열을 문서명으로 읽었다: {cells[2]!r}"
+    assert cells[3] == "", f"절 열을 꼬리로 읽었다: {cells[3]!r}"
+    assert cells[4] == "", f"절 열을 auto 로 읽었다: {cells[4]!r}"
+    assert "](" in cells[5], "파일 열이 제자리에 없다"
 
 # ── 별명 생성기 (체계 §4.3.1 · v8.105 · DD-DS-09) ──────────────────────
 
@@ -579,7 +581,8 @@ def _set_human(root: Path, alias: str, doc: str, auto: str) -> None:
     hit = [l for l in txt.split(NL) if l.startswith(f"| {alias} |")]
     assert hit, f"{alias} 행이 없다"
     parts = hit[0].split("|")
-    parts[3], parts[4] = f" {doc} ", f" {auto} "
+    # 여덟 열이다 — 1 별명 · 2 번호 · 3 문서명 · 4 Tail_Nickname · 5 auto (v8.194)
+    parts[3], parts[5] = f" {doc} ", f" {auto} "
     d.write_bytes(txt.replace(hit[0], "|".join(parts)).encode("utf-8"))
 
 
@@ -592,23 +595,31 @@ def test_auto_alias_is_docname_plus_section(tmp_path: Path) -> None:
     assert _row_of(_dict_of(root), "체계 §3.7")[2] == "체계"
 
 
-def test_manual_alias_is_left_alone(tmp_path: Path) -> None:
-    """«수동» 은 손대지 않는다 — 추적 ID 가 그것이다."""
+def test_manual_means_no_section_number(tmp_path: Path) -> None:
+    """«수동» 은 절번호를 «안 붙인다» — 앞머리는 그대로 앞머리다 (v8.194).
+
+    🔴 종전 문안은 *「수동은 손대지 않는다」* 였다 — `auto` 가 이제
+       «절번호를 붙일까» 만 정하므로 앞머리는 언제나 사전에서 온다.
+    """
     root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
     _run(root)
     _set_human(root, "구성", "체계", "수동")
     _run(root)
-    assert _row_of(_dict_of(root), "구성")[2] == "체계", "수동인데 별명이 바뀌었다"
+    assert _row_of(_dict_of(root), "체계")[2] == "체계", "절번호가 붙었다"
 
 
-def test_empty_docname_is_reported_not_invented(tmp_path: Path) -> None:
-    """문서명이 비면 «만들지 않고 알린다» — 지어내지 않는다."""
+def test_empty_docname_falls_back_to_the_filename(tmp_path: Path) -> None:
+    """앞머리를 «비우면» 파일명이 맡고, 그 사실을 알린다 (v8.194 · `SR-57`).
+
+    🔴 «비운 것» 과 «아직 못 본 것» 은 다르다 — 행이 이미 있는데 비었으면
+       사람이 비운 것이라 fallback 이 맞고, 처음 보는 닻은 옮겨 심는다.
+    """
     root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
     _run(root)
     _set_human(root, "구성", "", "자동")
     r = _run(root, "--sync-refs")
-    assert "문서명이 비었다" in (r.stdout + r.stderr)
-    assert _row_of(_dict_of(root), "구성")[3] == "자동", "별명이 바뀌면 안 된다"
+    assert "문서명이 비어 파일명을 썼다" in (r.stdout + r.stderr)
+    assert _row_of(_dict_of(root), "a §3.7")[4] == "자동"
 
 
 def test_plain_reference_alias_follows_the_dictionary(tmp_path: Path) -> None:
@@ -625,12 +636,87 @@ def test_plain_reference_alias_follows_the_dictionary(tmp_path: Path) -> None:
 
 
 def test_file_anchor_alias_has_no_section(tmp_path: Path) -> None:
-    """파일 닻은 절 번호가 없다 — 문서명만 쓴다."""
+    """파일 닻은 절 번호가 없다 — 앞머리만 쓴다.
+
+    🔴 파일 닻에는 «옮겨 심기» 가 없다 — 문서명을 갖지 «않는» 것이 규격이라
+       첫 실행의 별명이 곧 «파일명» 이다(`SR-108`).
+    """
     root = _repo(tmp_path, {"a.md": f"# 문서 {ANCHOR}{NL}"})
     _run(root)
-    _set_human(root, "구성", "체계", "자동")
+    _set_human(root, "a", "체계", "자동")
     _run(root)
     assert _row_of(_dict_of(root), "체계")[2] == "체계"
+
+
+# ── 별명의 «세 조각» (체계 §5.3.1 · v8.194 · SR-57·SR-107·SR-108) ──────
+
+def _set_tail(root: Path, alias: str, tail: str) -> None:
+    d = _dict_of(root)
+    txt = d.read_text(encoding="utf-8")
+    hit = [l for l in txt.split(NL) if l.startswith(f"| {alias} |")]
+    assert hit, f"{alias} 행이 없다"
+    parts = hit[0].split("|")
+    parts[4] = f" {tail} "
+    d.write_bytes(txt.replace(hit[0], "|".join(parts)).encode("utf-8"))
+
+
+def test_tail_nickname_is_appended_to_the_alias(tmp_path: Path) -> None:
+    """꼬리는 «절 이름과 자리로 안 드러나는 말» 을 담는다 — 별명 끝에 붙는다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 7 어디서 모았나 {ANCHOR}{NL}"})
+    _run(root)
+    _set_human(root, "구성", "SyRS", "자동")
+    _run(root)
+    _set_tail(root, "SyRS §7", "원천")
+    _run(root)
+    assert _row_of(_dict_of(root), "SyRS §7 원천")[3] == "원천"
+
+
+def test_tail_nickname_survives_regeneration(tmp_path: Path) -> None:
+    """사람이 쓴 꼬리는 다시 만들어도 «살아남는다» (`SR-56`)."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 7 절 {ANCHOR}{NL}"})
+    _run(root)
+    _set_tail(root, "구성", "원천")
+    _run(root)
+    _run(root)
+    assert _row_of(_dict_of(root), "구성 원천")[3] == "원천", "꼬리를 잃었다"
+
+
+def test_tail_alone_makes_the_alias_without_a_section_number(tmp_path: Path) -> None:
+    """`auto` 가 «자동» 이 아니면 절번호가 안 붙는다 — 꼬리는 그래도 붙는다."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 7 절 {ANCHOR}{NL}"})
+    _run(root)
+    _set_human(root, "구성", "체계", "수동")
+    _run(root)
+    _set_tail(root, "체계", "링크규칙")
+    _run(root)
+    assert _row_of(_dict_of(root), "체계 링크규칙")[2] == "체계"
+
+
+def test_file_reference_display_text_is_not_overwritten(tmp_path: Path) -> None:
+    """🔴 파일 참조의 «표시 글자» 를 파일명으로 덮지 않는다 (`SR-108`).
+
+    같은 파일이 자리마다 `경위`·`계획서` 로 불린다 — «이 문장에서 하는 구실» 이라
+    한 이름으로 정해지지 않는다. 2026-08-23 에 이것을 어겨 실사고가 났다.
+    """
+    root = _repo(tmp_path, {
+        "a.md": f"---{NL}type: reference{NL}tag: t478213905566{NL}---{NL}{NL}# 문서{NL}",
+        "b.md": f"# 다른 문서{NL}{NL}[경위](a.md)<!--r478213905566--> 를 본다.{NL}",
+    })
+    _run(root, "--sync-refs")
+    got = (root / "documents" / "b.md").read_text(encoding="utf-8")
+    assert "[경위](a.md)<!--r478213905566-->" in got, got
+
+
+def test_seeding_happens_once_then_the_dictionary_wins(tmp_path: Path) -> None:
+    """옮겨 심기는 «한 번» 이다 — 그 뒤로는 사전이 원천이다 (`SR-107`)."""
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}"})
+    _run(root)
+    assert _row_of(_dict_of(root), "구성")[2] == "구성", "옮겨 심지 않았다"
+    _set_human(root, "구성", "체계", "자동")
+    _run(root)
+    # 닻의 대괄호는 아직 «구성» 인데 사전이 이겼다
+    assert (root / "documents" / "a.md").read_text(encoding="utf-8").count("구성") == 1
+    assert _row_of(_dict_of(root), "체계 §3.7")[2] == "체계"
 
 
 def test_nested_brackets_are_not_swallowed(tmp_path: Path) -> None:

@@ -89,7 +89,7 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [문서 지도]({readme}) |
-| **성격** | **생성물** — `gen_tags.py` 가 만든다. 손으로 고치지 않는다(체계 §5.5) |
+| **성격** | **생성물** — `gen_tags.py` 가 만든다. **사람 칸 셋만** 손으로 쓴다(체계 §5.5) |
 
 > **규격은 {spec} 가 갖는다.**
 > 여기는 «어디에 무엇이 있나» 만 비춘다.
@@ -100,10 +100,14 @@ status: reviewed
 > **「절」 칸이 무엇을 가리키는지 말한다** — 파일만으로는 그 안 어디인지 모른다.
 > **「참조」 는 그 번호를 가리키는 곳의 수**다. `0` 이면 아직 아무도 안 쓴다.
 >
-> **「문서명」·「auto」 두 열은 «사람» 이 쓴다**(체계 §5.3.1 · `v8.105`).
-> 나머지는 기계가 다시 뽑지만 **이 둘은 읽어서 보존한다** — 여기에 적으면 남는다.
-> **「문서명」** 은 참조에 보일 표지다(`<파일>.md` → **체계**).
-> **「auto」** 는 별명을 자동으로 만들까다 — 절은 `자동`, 추적 ID 는 `수동`.
+> **「문서명」·「Tail_Nickname」·「auto」 세 열은 «사람» 이 쓴다**(체계 §5.3.1 · `v8.194`).
+> 나머지는 기계가 다시 뽑지만 **이 셋은 읽어서 보존한다** — 여기에 적으면 남는다.
+> **「번호」** 는 보존되지만 **고치지 않는다** — 닻과 사전을 잇는 열쇠다.
+>
+> **별명은 «세 조각» 이다** — `앞머리 + [§절번호] + [꼬리]`.
+> **「문서명」** 이 앞머리이고, 비면 **확장자 뺀 파일명**이 대신한다.
+> **「auto」** 는 «절번호를 붙일까» 다 — 절은 `자동`, 추적 ID 는 `수동`.
+> **「Tail_Nickname」** 은 절 이름과 자리로 안 드러나는 말이다 — `원천` 처럼 한두 낱말.
 >
 > **사람 입력의 정본은 «최상위» 사전 하나다.** 사전이 여럿이면 위쪽이 이긴다(`SR-53`).
 
@@ -205,6 +209,8 @@ DICT_ROW = re.compile(r"\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|")
 # 🔴 «칸 수» 로 옛 판을 가른다 — 5열 사전에서는 3·4번 칸이 「파일·절」이다.
 #    위치로만 읽으면 그 둘을 사람 입력으로 오인해 **행이 통째로 겹쳐 쓰인다**(2026-08-20 실사고).
 DICT_COLS_V2 = 7
+# 🔴 v3 은 «꼬리» 가 늘어 여덟이다 (체계 v8.194) — 칸 수로 판을 가르는 규율은 같다.
+DICT_COLS_V3 = 8
 AUTO_ON, AUTO_OFF = "자동", "수동"
 
 
@@ -226,12 +232,18 @@ def read_dict(base: Path) -> dict:
             cells = [c.strip() for c in line.split("|")[1:-1]]
             # 🔴 옛 판(5열)에는 사람 입력 칸이 «없다» — 빈 값으로 둔다.
             #    지어내면 「파일·절」이 문서명으로 둔갑한다(2026-08-20 실사고).
-            has = len(cells) >= DICT_COLS_V2
-            row = {
-                "num": m["num"],
-                "docname": cells[2] if has else "",
-                "auto": cells[3] if has else "",
-            }
+            n = len(cells)
+            if n >= DICT_COLS_V3:            # v3 — 문서명 · 꼬리 · auto
+                row = {"num": m["num"], "docname": cells[2],
+                       "tail": cells[3], "auto": cells[4]}
+            elif n >= DICT_COLS_V2:          # v2 — 꼬리가 «없다». 지어내지 않는다
+                row = {"num": m["num"], "docname": cells[2],
+                       "tail": "", "auto": cells[3]}
+            else:                            # 옛 판(5열) — 사람 칸이 «없다»
+                # 🔴 «비어 있다» 가 아니라 «칸이 없다» 다 — 처음 보는 닻과 같이
+                #    다뤄 앞머리를 옮겨 심는다. 아니면 옛 저장소의 별명이 사라진다.
+                row = {"num": m["num"], "docname": "", "tail": "",
+                       "auto": "", "v1": True}
             # 열쇠는 «숨은 번호» 다 — 별명은 파생값이라 자동 생성으로 바뀐다(v8.105).
             #   별명으로만 찾으면 별명이 바뀐 다음 실행에서 «사람 입력을 잃는다».
             known.setdefault(m["num"], row)
@@ -239,18 +251,37 @@ def read_dict(base: Path) -> dict:
     return known
 
 
+# 별명 끝의 「§1.2」 — 앞머리와 절번호를 가르는 데 쓴다.
+ALIAS_SEC = re.compile(r"^(.*?)\s*§\d+(?:\.\d+)*\s*$")
+
+
 def apply_dict(rows: list[dict], known: dict) -> None:
     """읽어 둔 값을 실물 행에 얹는다. 번호는 없으면 새로 뽑는다.
 
-    🔴 «잃지 않는 것» 이 이 함수의 일이다 — 사람이 쓴 두 열은 기계가 다시 뽑지 않는다.
+    🔴 «잃지 않는 것» 이 이 함수의 일이다 — 사람이 쓴 세 열은 기계가 다시 뽑지 않는다.
+    🔴 **사전에 앞머리가 «없으면» 닻의 대괄호에서 한 번 «옮겨 심는다»**(체계 v8.194).
+       별명의 원천은 사전이지만(`SR-107`), 사전이 «생기기 전» 에 쓰던 이름까지
+       버리면 그 손글씨가 첫 실행에 사라진다 — 시험 34건이 그것을 잡았다.
+       **옮겨 심기는 «한 번» 이다** — 다음 실행부터는 사전 값이 이긴다.
     """
     for r in rows:
         # 번호로 «먼저» 찾는다 — 별명은 바뀔 수 있다(위)
         prev = known.get(r.get("num")) or known.get(r["alias"]) or {}
         r["num"] = r.get("num") or prev.get("num") \
             or str(secrets.randbelow(9 * 10**11) + 10**11)
-        r.setdefault("docname", prev.get("docname", ""))
-        r.setdefault("auto", prev.get("auto", ""))
+        doc, auto = prev.get("docname", ""), prev.get("auto", "")
+        # 🔴 «처음 보는» 닻일 때만 옮겨 심는다 — 행이 이미 있는데 앞머리가
+        #    비었다면 그것은 사람이 «비운» 것이라 파일명 fallback 이 맞다.
+        if (not prev or prev.get("v1")) and not doc \
+                and not r.get("is_file") and r.get("alias"):
+            m = ALIAS_SEC.match(r["alias"])
+            doc = (m.group(1) if m else r["alias"]).strip()
+            # 별명이 「… §N」이었으면 그 절번호를 «되붙이도록» auto 를 켠다.
+            if m and not auto:
+                auto = AUTO_ON
+        r.setdefault("docname", doc)
+        r.setdefault("tail", prev.get("tail", ""))
+        r.setdefault("auto", auto)
 
 
 def keep_numbers(base: Path, rows: list[dict]) -> None:
@@ -265,8 +296,8 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
           base: Path | None = None) -> str:
     from collections import Counter
     cnt = Counter(r["num"] for r in refs)
-    rows = ["| 별명 | 번호 | 문서명 | auto | 파일 | 절 | 참조 |",
-            "|---|---|---|---|---|---|--:|"]
+    rows = ["| 별명 | 번호 | 문서명 | Tail_Nickname | auto | 파일 | 절 | 참조 |",
+            "|---|---|---|---|---|---|---|--:|"]
     # 한 표에 두 계열이 든다 — 열이 그대로 대응한다(체계 §5.3.1 · DD-DS-05).
     #   절 Tag 를 먼저, ID 를 뒤에 둔다. 계열은 `^[A-Z]+-` 로 갈린다.
     items = sorted(anchors, key=lambda x: (x["alias"], x["num"])) + list(ids or [])
@@ -284,7 +315,8 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
         used = cnt.get(a["num"], 0)
         # 🔴 사람이 쓰는 두 열 — 비어 있으면 «비운 채» 둔다. 지어내지 않는다.
         rows.append(f"| {a['alias']} | `{a['num']}` | "
-                    f"{a.get('docname', '')} | {a.get('auto', '')} | "
+                    f"{a.get('docname', '')} | {a.get('tail', '')} | "
+                    f"{a.get('auto', '')} | "
                     f"[{shown}]({rel}) | {sec} | {used} |")
     body = NL.join(rows) if items else "**아직 심은 Tag 가 없다.**"
     # 🔴 머리글의 링크도 «그 사전 자리» 기준이다 — 표만 고치면
@@ -333,7 +365,8 @@ EXT_INDEX = "Tag_external.md"
 # 사전 한 행 — 별명 · 번호 · (문서명 · auto) · 파일 링크 · 절
 DICT_FULL = re.compile(
     r"^\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|"
-    r"[^|]*\|[^|]*\|\s*\[[^\]]*\]\((?P<path>[^)\s]+)\)\s*\|\s*(?P<sec>[^|]*?)\s*\|")
+    # 🔴 사람 칸이 «둘»(v2)일 수도 «셋»(v3)일 수도 있다 — 개수를 박지 않는다.
+    r"(?:[^|]*\|){2,3}?\s*\[[^\]]*\]\((?P<path>[^)\s]+)\)\s*\|\s*(?P<sec>[^|]*?)\s*\|")
 
 
 def spec_dict() -> Path:
@@ -535,26 +568,40 @@ SEC_NO = re.compile(r"^(\d+(?:\.\d+)*)")
 
 
 def make_aliases(anchors: list[dict], dead: list) -> None:
-    """`auto` 가 «자동» 인 행의 별명을 「문서명 + 절」로 만든다 (체계 §5.3.1 · v8.105).
+    """별명을 «세 조각» 으로 짓는다 — 앞머리 + [절번호] + [꼬리] (체계 §5.3.1 · v8.194).
 
-    🔴 문서명이 비면 **만들지 않고 알린다** — 없는 이름을 지어내지 않는다.
-    🔴 «수동» 은 손대지 않는다 — 추적 ID 가 그것이다.
-    파일 닻은 절 번호가 없으므로 **문서명만** 쓴다(§4.3.1 「파일을 가리킬 때」).
+    ```text
+    별명 = 앞머리  +  [§절번호]  +  [꼬리]
+           │           │            └ Tail_Nickname 이 있을 때만
+           │           └ 절번호가 있고 auto 가 «자동» 일 때만
+           └ 문서명. 비면 «확장자 뺀 파일명»
+    ```
+
+    🔴 «세 조각이 다 사전에서 온다»(`SR-107`) — 본문의 대괄호는 그 결과를 «비추는»
+       자리다. 종전에는 문서명이 비면 아무것도 만들지 않아, 그 자리의 별명이
+       **본문에서** 왔다 — 파생 방향이 거꾸로 섰다(2026-09-09 실측).
+    🔴 `auto` 빈칸은 «자동» 이 «아니다» — 규칙을 적힌 대로 읽는다.
+    🔴 파일 닻에는 절 번호가 없으므로 앞머리(+꼬리)만이다.
+       그 값은 «찾기 위한 파생값» 이지 문서로 미는 별명이 아니다(`SR-108` · `alias_index`).
     """
     for a in anchors:
-        if (a.get("auto") or "") != AUTO_ON:
-            continue                        # 수동이거나 아직 안 정했다
         doc = (a.get("docname") or "").strip()
-        if not doc:
-            what = f"문서명이 비었다: {a['alias']} ({a['file']})"
+        tail = (a.get("tail") or "").strip()
+        if not doc and not a.get("is_file"):
+            # 앞머리 fallback — 이름이 없다고 «멎지 않는다». 다만 알린다.
+            # 🔴 파일 닻은 «알리지 않는다» — 문서명을 갖지 «않는» 것이 규격이다(SR-108).
+            what = f"문서명이 비어 파일명을 썼다: {a['alias']} ({a['file']})"
             if what not in dead:
                 dead.append(what)
-            continue
-        if a.get("is_file"):
-            a["alias"] = doc
-            continue
-        m = SEC_NO.match(a["section"])
-        a["alias"] = f"{doc} §{m.group(1)}" if m else doc
+        head = doc or a["file"].rsplit("/", 1)[-1].removesuffix(".md")
+        parts = [head]
+        if not a.get("is_file") and (a.get("auto") or "") == AUTO_ON:
+            m = SEC_NO.match(a["section"])
+            if m:
+                parts.append(f"§{m.group(1)}")
+        if tail:
+            parts.append(tail)
+        a["alias"] = " ".join(parts)
 
 
 # 🔴 번호가 «두 자리» 에 살면 그 번호는 사전에 담지 «않는다» (2026-09-02 · Q-192).

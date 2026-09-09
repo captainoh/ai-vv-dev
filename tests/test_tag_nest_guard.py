@@ -87,7 +87,8 @@ class NestGuard(unittest.TestCase):
         """대조군 — 경로형의 절 번호 갱신(`Phase 18` 이 살린 것)이 죽지 않는다."""
         got = self.sync(f"[체계 §2.1](documentation_system/03b.md)<!--r{SEC}--> 다")
         self.assertEqual(
-            got, f"[체계 §10.9](documentation_system/03b.md)<!--r{SEC}--> 다")
+            # 🔴 «§9.9» 다 — 별명이 대괄호가 아니라 «실제 절 번호» 에서 나온다(v8.194).
+            got, f"[체계 §9.9](documentation_system/03b.md)<!--r{SEC}--> 다")
 
 
 if __name__ == "__main__":

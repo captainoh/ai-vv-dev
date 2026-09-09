@@ -484,6 +484,7 @@ tag: t489237488650
 | `syrs_trigger_ssot` | [여섯 번 울린 종을 아무도 못 들었다](syrs_trigger_ssot/walkthrough.md)<!--r221122372840--> | 2026-08-30 |
 | `table_pipe_repeat` | [`검사 W1` 이 원인을 말하게 한다 (301차)](table_pipe_repeat/walkthrough.md)<!--r409229800197--> | 2026-08-26 |
 | `tag_alias_bulk` | [`SDD` 정합 + 체계 절 별명 51개](tag_alias_bulk/walkthrough.md)<!--r769471935945--> | 2026-08-18 |
+| `tag_alias_derivation` | [별명을 «사전에서만» 파생시킨다](tag_alias_derivation/walkthrough.md)<!--r184424068495--> | 2026-09-09 |
 | `tag_alias_model` | [Tag 별명 모델 개편](tag_alias_model/walkthrough.md)<!--r906416054643--> | 2026-08-21 |
 | `tag_check_axis` | [`검사 D15` 의 축을 촘촘히 한다](tag_check_axis/walkthrough.md)<!--r605033121064--> | 2026-08-21 |
 | `tag_cross_repo_reference` | [저장소 밖 Tag 참조를 2층으로 푼다 — 경위](tag_cross_repo_reference/walkthrough.md)<!--r999322966761--> | 2026-09-04 |

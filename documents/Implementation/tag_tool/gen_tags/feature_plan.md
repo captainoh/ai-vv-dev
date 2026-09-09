@@ -15,7 +15,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`09` |
+| **상위** | [`SDD` Tag 도구 설계](../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`10` |
 | **진척** | [feature_task.md](feature_task.md)<!--r767435030204--> |
 | **산출물** | [`scripts/gen_tags.py`](../../../../scripts/gen_tags.py) |
 

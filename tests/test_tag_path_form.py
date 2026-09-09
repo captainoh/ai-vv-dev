@@ -76,14 +76,18 @@ def test_section_number_follows_on_the_path_form(tmp_path: Path) -> None:
     _sync(tmp_path)
     got = f.read_text(encoding="utf-8")
     # 🔴 절 번호는 «별명 안» 으로 따라온다(v8.105) — 접두는 떨어진다.
-    assert f"[체계 §10.9](documentation_system/03b.md)<!--r{NUM}-->" in got, got
+    # 🔴 «§9.9» 다 — 닻의 대괄호는 «§10.9» 지만 제목은 «9.9» 다(v8.194).
+    #    별명이 이제 대괄호가 아니라 «실제 절 번호» 에서 나온다(`SR-107`).
+    assert f"[체계 §9.9](documentation_system/03b.md)<!--r{NUM}-->" in got, got
 
 
 def test_plain_form_still_follows(tmp_path: Path) -> None:
     """대조군 — 경로 없는 형태는 종전대로 따라온다."""
     f = _repo(tmp_path, f"체계 §2.1[구성]<!--r{NUM}--> 다")
     _sync(tmp_path)
-    assert f"[체계 §10.9]<!--r{NUM}-->" in f.read_text(encoding="utf-8")
+    # 🔴 «§9.9» 다 — 닻의 대괄호는 «§10.9» 지만 제목은 «9.9» 다(v8.194).
+    #    별명이 이제 대괄호가 아니라 «실제 절 번호» 에서 나온다(`SR-107`).
+    assert f"[체계 §9.9]<!--r{NUM}-->" in f.read_text(encoding="utf-8")
 
 
 def test_auto_key_does_not_double_up_on_the_path_form(tmp_path: Path) -> None:

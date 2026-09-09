@@ -791,7 +791,8 @@ copy 로는 셋을 못 한다: 링크가 깨지고, 사라진 항목이 남고, 
 scan(root)          ANCHOR_DIRS = documents/ · profiles/
   └─ 닻   [별명]<!--tNNNNNNNNNNNN-->     ← 정의처. 12자리 이상
   └─ 참조 [별명]<!--rNNNNNNNNNNNN-->     ← 가리키는 자리
-build(...)          → Tag.md   | 별명 | 번호 | 파일 | 절 | 참조 수 |
+build(...)          → Tag.md   | 별명 | 번호 | 문서명 | Tail_Nickname | auto | 파일 | 절 | 참조 |
+  └─ 별명 = 앞머리 + [§절번호] + [꼬리]   앞머리는 문서명, 비면 «파일명»(v8.194)
 sync_refs(root)     SYNC_DIRS = documents/ · skills/ · profiles/ · directives/
   └─ 숨은 번호로 조회해 «절 번호와 이름» 을 지금 실물에 맞춘다
   └─ 밖 번호는 «원본이 곁에 있는» 것만 재료로 쓴다 — 형제 루트·규격 저장소. 캐시는 안 쓴다

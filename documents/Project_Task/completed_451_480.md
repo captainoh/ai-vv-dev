@@ -18,6 +18,8 @@ tag: t745327132159
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 478 | 2026-09-09 | [`SyRS` 요구를 «소제목 절» 로 옮기고 양식을 기계가 잰다](completed_451_480/entry_2026-09-09_syrs_item_sections.md)<!--r963842273560--> | — |
+| 477 | 2026-09-09 | [임의의 git 저장소에 적용 가능한지를 쟀다](completed_451_480/entry_2026-09-09_arbitrary_repo_applicability.md)<!--r910514434650--> | — |
 | 476 | 2026-09-09 | [줄끝 규율이 «언어» 를 건너게 했다](completed_451_480/entry_2026-09-09_eol_across_languages.md)<!--r206532499168--> | — |
 | 475 | 2026-09-09 | [skill 을 Tag 층 안으로 들였다](completed_451_480/entry_2026-09-09_skill_tag_layer.md)<!--r669057239487--> | — |
 | 474 | 2026-09-09 | [`boundary` 를 «언급» 이 아니라 «정의» 로 센다](completed_451_480/entry_2026-09-09_boundary_definition_only.md)<!--r106294666576--> | — |

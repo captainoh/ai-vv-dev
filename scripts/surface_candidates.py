@@ -196,7 +196,7 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
         #    수단을 말하는 낱말이 있는 줄로 좁힌다. 요구 표 «전부» 를 후보로 두면
         #    어디를 짚어도 후보 안이 되어 후보가 없는 것과 같다.
         c["Y1"] = [i for i, l in lines if MEANS_WORD.search(l)]
-        c["Y2"] = [i for i, l in lines if _y2_bad(l)]
+        c["Y2"] = sorted({v for _, _, _, v, chk in _syrs_items(lines) if _y2_bad(chk)})
         c["Y3"] = _y3_pairs(lines)
         c["Y4"] = sec_lines("미작성")
         c["Y5"] = [i for i, l in lines if "충족" in "".join(
@@ -223,14 +223,59 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
     return {k: v for k, v in c.items() if v}
 
 
-def _y2_bad(line: str) -> bool:
-    """검증 칸이 «측정값 · 재현 절차 · 분석 링크» 셋 중 아무것도 아닌가."""
-    if not line.startswith("|") or line.count("|") < 4:
-        return False
-    cells = _cells(line)
-    if len(cells) < 3 or not SR_ROW.search(cells[0]):
-        return False
-    check = cells[-1]
+# ── `SyRS` 요구 한 건 — 표 행과 «소제목» 을 둘 다 받는다 (체계 v8.193) ──────
+#   🔴 이 helper 를 안 두면 소제목으로 옮긴 저장소에서 `Y2`·`Y3` 후보가 «0» 이 된다.
+#      오류가 아니라 침묵이라, 검토자만 보고 기계는 눈이 먼 채로 돈다.
+#      실제로 그렇게 됐다(2026-09-09) — `check_docs.py` 의 파서 셋은 고치고 이쪽을 놓쳤다.
+#   🔴 표 갈래를 회수하지 «않는다» — 따르는 저장소가 아직 표 꼴이다.
+ITEM_HEAD = re.compile(r"^#{3,4}\s+(?:~~)?\*{0,2}(SR-(\d+))")
+REQ_LABEL = "**요구**"
+VER_LABEL = ("**검증**", "**근거**")
+
+
+def _syrs_items(lines: list[tuple[int, str]]) -> list[tuple]:
+    """요구 한 건 — `(닻 줄, 번호, 요구 글, 검증 줄, 검증 글)`.
+
+    🔴 라벨 «다음 줄» 들도 그 칸에 담는다 — 표 셀이 `<br>` 로 품던 문단이
+       소제목에서는 별개 줄이 된다. 첫 줄만 담으면 `Y3` 의 낱말 집합이 얕아져
+       이행 전후로 값이 갈린다(실측: 74 → 68).
+    """
+    out: list[list] = []
+    cur: list | None = None
+    slot: int | None = None
+    for i, l in lines:
+        m = ITEM_HEAD.match(l)
+        if m:
+            if cur is not None:
+                out.append(cur)
+            cur, slot = [i, int(m.group(2)), "", i, ""], None
+            continue
+        if cur is None:
+            continue
+        if l.startswith(REQ_LABEL):
+            slot = 2
+        elif l.startswith(VER_LABEL):
+            slot, cur[3] = 4, i
+        elif l.startswith("#"):          # 다른 제목 — 이 항목 밖이다
+            slot = None
+        if slot is not None:
+            cur[slot] += " " + l
+    if cur is not None:
+        out.append(cur)
+    for i, l in lines:                   # 표 꼴 — 아직 그렇게 적은 저장소가 있다
+        if not l.startswith("|") or l.count("|") < 3:
+            continue
+        cells = _cells(l)
+        m = SR_ROW.search(cells[0]) if cells else None
+        if not m or len(cells) < 2:
+            continue
+        out.append([i, int(m.group(1)), cells[1], i, cells[-1] if len(cells) > 2 else ""])
+    return [tuple(x) for x in out]
+
+
+def _y2_bad(check: str) -> bool:
+    """검증이 «측정값 · 재현 절차 · 분석 링크» 셋 중 아무것도 아닌가."""
+    check = check.strip()
     if not check or check == "—":
         return True
     if VAGUE.search(check) or TEST_ID.search(check):
@@ -239,19 +284,11 @@ def _y2_bad(line: str) -> bool:
 
 
 def _y3_pairs(lines: list[tuple[int, str]]) -> list[int]:
-    """같은 대역 안에서 낱말을 나눠 갖는 쌍의 «행» (체계 §4.3.3).
+    """같은 대역 안에서 낱말을 나눠 갖는 쌍의 «자리» (체계 §4.3.3).
 
     🔴 쌍이 있는 것 자체는 위반이 아니다 — 「가르는 문장」이 있는지는 사람이 본다.
     """
-    rows = []
-    for i, l in lines:
-        if not l.startswith("|") or l.count("|") < 3:
-            continue
-        cells = _cells(l)
-        m = SR_ROW.search(cells[0]) if cells else None
-        if not m or len(cells) < 2:
-            continue
-        rows.append((i, int(m.group(1)) // BAND, set(WORD.findall(cells[1]))))
+    rows = [(a, n // BAND, set(WORD.findall(req))) for a, n, req, _, _ in _syrs_items(lines)]
     out = set()
     for a in range(len(rows)):
         for b in range(a + 1, len(rows)):

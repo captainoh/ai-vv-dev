@@ -380,7 +380,7 @@ SEVERITY_ERROR = "E"
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
 # 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
-ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44"})
+ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44", "D48"})
 
 
 def is_error_code(code: str) -> bool:
@@ -2094,6 +2094,7 @@ def _code_types() -> dict:
         "D21": frozenset(UPSTREAM_CHAIN_TYPES),
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
         "D26": frozenset({"ocd"}),
+        "D48": frozenset({"syrs"}),   # 요구 소제목의 필수 항목 — D26 의 짝이다
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         # 🔴 «조각» 이 대상이나 계열은 하나가 아니다 — 규칙서는 `rule_file`,
@@ -2502,6 +2503,25 @@ def feature_cell_re(root: Path) -> re.Pattern:
 IT_ROW = re.compile(r"^\|\s*\**(IT-\d+)\**[^|]*\|[^|]*\|([^|]*)\|")
 BOUNDARY_HEAD = re.compile(r"^##+\s+\d+\.\s*`?boundary")
 
+# ── `SyRS` 요구 한 건을 «소제목» 으로도 읽는다 (체계 v8.193) ──────────────
+#   🔴 표 갈래를 «회수하지 않는다» — 따르는 저장소가 아직 표 꼴이라 둘 다 영구히 받는다.
+#      과도기가 아니므로 뒤에 지울 것으로 적지 않는다.
+#   🔴 이 helper 를 «먼저» 세운 뒤에 문서를 옮긴다 — 순서가 반대면
+#      `_live_reqs()` 가 «빈 목록» 을 내고 그것이 「요구가 없다」로 읽힌다.
+#      사슬 집계가 0 이 되는데 아무 검사도 울지 않는다(조용한 파괴).
+SYRS_ITEM_HEAD = re.compile(r"^#{3,4}\s+(~~)?\*{0,2}(SR-\d+)")
+
+
+def _syrs_head(line: str) -> tuple[str, bool] | None:
+    """소제목 꼴의 요구 한 건 — `(ID, 철회인가)`. 아니면 `None`.
+
+    `### SR-30 · 제목 [SR-30]<!--t번호-->` 를 받는다.
+    철회는 `### ~~SR-104~~ · …` 처럼 **ID 를 취소선으로** 감싼다 —
+    표 꼴에서 첫 칸이 `~~` 로 시작하던 것과 같은 규칙이다.
+    """
+    m = SYRS_ITEM_HEAD.match(line)
+    return (m.group(2), bool(m.group(1))) if m else None
+
 
 def _boundary_reqs(root: Path, docs_dir: Path) -> set:
     """`boundary` 요구 — 설계·시험이 없는 것이 «정상» 이다 (SDD §10.2).
@@ -2523,10 +2543,18 @@ def _boundary_reqs(root: Path, docs_dir: Path) -> set:
         return out
     inside = False
     for line in entry.lines:
-        if line.startswith("##"):
+        # 🔴 요구 소제목은 «절 제목이 아니다» — 여기서 걸러 내지 않으면
+        #    `### SR-20 …` 이 `inside` 를 꺼 버려 boundary 가 통째로 빈다.
+        if line.startswith("##") and _syrs_head(line) is None:
             inside = bool(BOUNDARY_HEAD.match(line))
             continue
-        if not inside or not line.startswith("|"):
+        if not inside:
+            continue
+        got = _syrs_head(line)
+        if got:
+            out.add(got[0])          # 철회도 함께 — 아래 표 갈래와 같은 규칙이다
+            continue
+        if not line.startswith("|"):
             continue
         # 🔴 `_live_reqs()` 와 «같은 모양» 이다 — 행 머리만 본다.
         #    철회 행(`~~SR-nn~~`)도 여기서 잡히나, 살아 있는 요구 목록에
@@ -3024,6 +3052,11 @@ def _live_reqs(root: Path, docs_dir: Path) -> list:
         return []
     out = []
     for line in doc.lines[lo:hi or len(doc.lines)]:
+        got = _syrs_head(line)               # 소제목 꼴 (체계 v8.193)
+        if got:
+            if not got[1]:                   # 철회 — 지우지 않고 남긴 것이다
+                out.append(got[0])
+            continue
         if not line.startswith("|") or line.count("|") < 4:
             continue
         head = line.split("|")[1].strip()
@@ -3116,7 +3149,13 @@ def _known_ids(root: Path, docs_dir: Path) -> dict:
     if f is not None and f.is_file():
         doc = load(f, root)
         for i, line in enumerate(doc.lines):
-            if doc.in_fence[i] or not line.startswith("|") or line.count("|") < 3:
+            if doc.in_fence[i]:
+                continue
+            got = _syrs_head(line)                                  # 소제목 꼴 (v8.193)
+            if got:
+                out["SR-"].add(got[0])                              # 철회도 «실재» 다
+                continue
+            if not line.startswith("|") or line.count("|") < 3:
                 continue
             out["SR-"] |= set(REQ_ID.findall(line.split("|")[1]))   # 철회도 «실재» 다
     # 🔴 `_section_ids` 를 쓰지 «않는다» — 저쪽은 «절 번호가 붙은» 제목만 키로 잡아
@@ -3251,6 +3290,49 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
                                "필수 여섯이다 — 「어떤 상황인가」가 «왜 이 일이 생기나» 를 "
                                "답하고, 「어긋날 때」가 요구를 낳으며 「Trigger」는 "
                                "흐름 1번의 «앞» 이다 (체계 §4.2.1)"))
+    return out
+
+
+SYRS_MUST = ("**요구**",)
+# 🔴 「검증」이 아니라 「근거」를 갖는 계열이 있다 — `boundary` 는 «왜 안 하나» 를 적는다.
+#    한쪽만 요구하면 §3 이 통째로 걸려, 없는 검증 절차를 지어내게 만든다.
+SYRS_EITHER = ("**검증**", "**근거**")
+
+
+def check_req_form(doc: Doc) -> list[Finding]:
+    """D48 요구 소제목에 «필수 항목» 이 없다 (체계 v8.193).
+
+    필수는 `**요구**` 하나이고, 그 다음은 `**검증**` 이거나 `**근거**` 다.
+
+    🔴 «오류» 등급이다 — 필수 둘은 있고 없음이라 판정이 아니다(`검사 D26` 과 같은 선).
+    🔴 **표 꼴은 대상이 아니다** — 아직 표로 적은 저장소가 있고, 그 꼴에서는
+       열 자체가 항목이라 빠질 수가 없다. 옮긴 자리만 잰다.
+    🔴 **철회는 건너뛴다** — 철회 항목에는 검증이 없는 것이 «정상» 이다.
+       표 꼴에서 그 칸을 `—` 로 두던 것과 같다.
+    """
+    if (doc.frontmatter.get("type") or "").strip() != "syrs" or doc.frozen_lines:
+        return []
+    heads = [i for i, l in enumerate(doc.lines)
+             if not doc.in_fence[i] and _syrs_head(l)]
+    if not heads:
+        return []
+    end = next((i for i, l in enumerate(doc.lines) if STRICT_CHANGELOG.match(l)),
+               len(doc.lines))
+    heads = [i for i in heads if i < end]
+    out: list[Finding] = []
+    for a, b in zip(heads, heads[1:] + [end]):
+        name, withdrawn = _syrs_head(doc.lines[a])
+        if withdrawn:
+            continue
+        body = doc.lines[a:b]
+        miss = [k for k in SYRS_MUST if not any(l.startswith(k) for l in body)]
+        if not any(l.startswith(k) for k in SYRS_EITHER for l in body):
+            miss.append(" 또는 ".join(SYRS_EITHER))
+        if miss:
+            out.append(Finding("D48", doc.rel, a + 1,
+                               f"{name} 절에 {' · '.join(miss)} 가 없다",
+                               "「요구」는 늘 있어야 하고, 그 다음은 «검증» 이거나 "
+                               "«근거» 다 — `boundary` 는 왜 안 하는지를 적는다 (체계 §4.3)"))
     return out
 
 
@@ -6335,6 +6417,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_head_table_mark(doc)
     out += check_exclusion_row(doc, root)
     out += check_scenario_form(doc)
+    out += check_req_form(doc)
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
     out += check_references(doc, root)
@@ -6382,6 +6465,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_head_table_mark(doc)
         findings += check_exclusion_row(doc, root)
         findings += check_scenario_form(doc)
+        findings += check_req_form(doc)
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
         findings += check_references(doc, root)
@@ -6429,7 +6513,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6485,6 +6569,7 @@ CODE_DESC = {
     "D44": "머리글 표 선언이 없거나 추론과 갈렸다",
     "D46": "규격버전이 밀렸다",
     "D47": "배포되는 자산의 파일 지목이 열쇠가 없거나 죽었다",
+    "D48": "요구 소제목에 필수 항목이 없다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

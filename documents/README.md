@@ -36,6 +36,8 @@ tag: t230848911510
 | **코드·hook·skill 이 어떻게 맞물리나** | [Guide/system_internals.md](Guide/system_internals.md)<!--r471284716543--> — 호출 순서·발화 조건 |
 | **무엇을 말하면 무엇이 불리나** | [Guide/invocation_map.md](Guide/invocation_map.md)<!--r888072314972--> — 진입점 지도(요약 + 상세) |
 | **다른 장치·다른 project 에 이것을 들이려면** | [Guide/adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md)<!--r915970382932--> |
+| **무엇이 따라오고 무엇이 «안 오나»** | [Guide/environment_portability.md](Guide/environment_portability.md)<!--r563313518715--> — 재현 vs 이식 · 경계 일곱 |
+| **어느 층에서 무엇이 정해지나** | [Guide/application_scope.md](Guide/application_scope.md)<!--r389222983588--> — 전역·작업공간·project |
 | 비기능 작업의 산물 | [Works/](Works/) |
 | 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md)<!--r181968203246--> |
 
@@ -110,6 +112,7 @@ documents/
 ├─ Analysis/<topic>.md           [박제] 본문 · 배너만 갱신
 ├─ Guide/                        [갱신] 절차 정본 — install · workflow · verify · adopt_in_new_workspace · doc_migration · invocation_map
 │                                       + system_internals(코드·hook·skill 의 맞물림)
+│                                       + environment_portability(무엇이 따라오나) · application_scope(어느 층인가)
 └─ Reference/                    [갱신] 조회용
 ```
 

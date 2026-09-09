@@ -27,8 +27,8 @@
     "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"
   },
   "documents/Guide/invocation_map.md": {
-    "documents/OCD/000_OCD_ai_agent_skills.md": "a6b711c73eccaf77d7aefd3811e83fdc860aade77de509a0b59ca5e6ee9184b9",
-    "documents/Traceability.md": "c0e55be559a4b42db94b1d77edee56bb36edc4a5bc82141f3a7289138809083f",
+    "documents/OCD/000_OCD_ai_agent_skills.md": "d8c61396a5b489fe4614e07281c654f4d14a469467cce1a16d61beb147fed64b",
+    "documents/Traceability.md": "f9e2ebcf74a235d27e3720989bf721734c0bf140d73ed092b95259fcea45cbd3",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "b4ba7673017bd850ce4d7e6c3a0d759ce99b75357d3cf409670b15c0a5d3f0f7",
     "skills/doc-work/SKILL.md": "20db0a866ac348cd8ab9340e9e7ab62c7af7947471e09f31e0f33e0bcd4f73a6"
@@ -253,5 +253,11 @@
     "documents/documentation_system/041_chain.md": "b08effd814a3a459b5587f6f780a30d4406a40427c612818b9af89c71fca1c3d",
     "documents/documentation_system/042_non_chain.md": "4f68de592f20b1910ad3378f61541a9792a7bee3b6a43c21786679d9de2a7973",
     "documents/documentation_system/050_format.md": "a7dcc080798d4a3de03cc94445015f8e260535886a767285f89b6e05a28fd84d"
+  },
+  "documents/Guide/application_scope.md": {
+    "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
+    "install/bootstrap_profile.ps1": "3c34b63f6579f2f55cb6085c3ca4309401d22b391700c039b64316fd2d35d47b",
+    "scripts/check_docs.py": "71a15102fe233fd73403223ed511ea333be9018195f3ebd87809cd67f7b19b01",
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "0a787861a4d6b22677eb83448a44cc807bf63ea7136ee3f6519a1d11a1ecf544"
   }
 }

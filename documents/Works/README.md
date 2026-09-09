@@ -299,6 +299,7 @@ tag: t489237488650
 | `declaration_still_true` | [낡은 선언 넷을 실물에 맞춘다](declaration_still_true/walkthrough.md)<!--r569333214792--> | 2026-08-24 |
 | `deploy_anchor_demotion` | [배포본이 닻을 복제하는 것을 끊는다](deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> | 2026-08-21 |
 | `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
+| `deployed_asset_reach` | [배포 자산의 «열쇠 없는» 문서 지목](deployed_asset_reach/walkthrough.md)<!--r957257166187--> | 2026-09-09 |
 | `design_entry_perishables` | [감시 층 진입점에서 낡을 것을 걷어낸다](design_entry_perishables/walkthrough.md)<!--r679562722097--> | 2026-08-27 |
 | `design_item_ids` | [설계 항목에 ID 를 준다](design_item_ids/walkthrough.md)<!--r510868410407--> | 2026-08-17 |
 | `design_item_visibility` | [병기된 설계 항목이 사전에 안 보인다](design_item_visibility/walkthrough.md)<!--r966431350912--> | 2026-08-19 |

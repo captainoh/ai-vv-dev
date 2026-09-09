@@ -119,6 +119,15 @@ if (Test-Path $localCfgPath) {
   }
 }
 
+
+# 텍스트를 «있는 그대로» 쓴다 (UTF-8, BOM 없음) — [SR-18]<!--r838906753666--> 이행.
+#   🔴 `Set-Content` 를 쓰지 «않는다» — 값 끝에 개행을 자동으로 덧붙여 줄 끝이 CRLF 가 된다.
+#      2026-09-09 실측: 배포된 CLI 규약 파일 셋이 그렇게 CRLF 를 하나씩 갖고 있었다.
+#   🔴 이름을 `bootstrap_profile.ps1` 과 «같게» 둔다 — 형제 호출이 그물 밖에 남지 않게 한다.
+function Write-TextExact([string]$path, [string]$content) {
+  [System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding($false)))
+}
+
 function Resolve-Home([string]$p) { return ($p -replace '^~', $env:USERPROFILE) }
 function Resolve-Abs([string]$p)  { return [System.IO.Path]::GetFullPath($p) }
 
@@ -189,7 +198,7 @@ function Invoke-MergeBlock([string]$srcFile, [string]$destFile, [string]$begin, 
   if (-not $DryRun) {
     $d = Split-Path -Parent $destFile
     if ($d -and -not (Test-Path $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
-    Set-Content -Path $destFile -Value $result -Encoding UTF8
+    Write-TextExact $destFile $result
   }
 }
 
@@ -270,16 +279,11 @@ function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripK
   Get-ChildItem -Path $destDir -Recurse -Filter '*.md' | ForEach-Object {
     $raw = Get-Content -Raw -Path $_.FullName
     $new = Convert-AnchorsToRefs $raw
-    # 🔴 `Set-Content` 를 쓰지 «않는다» — 줄 끝 하나를 CRLF 로 바꿔 놓는다(SDD §11).
-    #    2026-09-09 실측: 사본이 원본과 한 바이트 달라 배포 대조가 울었다.
-    if ($new -ne $raw) {
-      [System.IO.File]::WriteAllText($_.FullName, $new,
-        (New-Object System.Text.UTF8Encoding $false))
-    }
+    if ($new -ne $raw) { Write-TextExact $_.FullName $new }
   }
   if ($stripKeys -and $stripKeys.Count -gt 0) {   # $null 가드: 빈 배열이 함수 반환서 $null 로 언롤되는 StrictMode 크래시 방지
     Get-ChildItem -Path $destDir -Recurse -Filter 'SKILL.md' | ForEach-Object {
-      Set-Content -Path $_.FullName -Value (Remove-FrontmatterKeys (Get-Content -Raw -Path $_.FullName) $stripKeys) -Encoding UTF8
+      Write-TextExact $_.FullName (Remove-FrontmatterKeys (Get-Content -Raw -Path $_.FullName) $stripKeys)
     }
   }
 }

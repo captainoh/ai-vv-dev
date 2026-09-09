@@ -38,6 +38,15 @@ function ConvertFrom-AgentMd([string]$raw) {
 }
 
 # TOML basic-string escape (백슬래시 먼저, 그다음 따옴표)
+
+# 텍스트를 «있는 그대로» 쓴다 (UTF-8, BOM 없음) — [SR-18]<!--r838906753666--> 이행.
+#   🔴 `Set-Content` 를 쓰지 «않는다» — 값 끝에 개행을 자동으로 덧붙여 줄 끝이 CRLF 가 된다.
+#      2026-09-09 실측: 배포된 CLI 규약 파일 셋이 그렇게 CRLF 를 하나씩 갖고 있었다.
+#   🔴 이름을 `bootstrap_profile.ps1` 과 «같게» 둔다 — 형제 호출이 그물 밖에 남지 않게 한다.
+function Write-TextExact([string]$path, [string]$content) {
+  [System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding($false)))
+}
+
 function Escape-TomlBasic([string]$s) { return (($s -replace '\\','\\') -replace '"','\"') }
 # TOML multiline basic-string escape (백슬래시, 그리고 종결자 """ 만)
 function Escape-TomlMultiline([string]$s) { return (($s -replace '\\','\\') -replace '"""','""\"') }
@@ -65,6 +74,6 @@ $(Escape-TomlMultiline $a.body)
 """
 "@
   $out = Join-Path $Dest "$name.toml"
-  Set-Content -Path $out -Value $toml -Encoding UTF8
+  Write-TextExact $out $toml
   Write-Host "[handler] generated: $out"
 }

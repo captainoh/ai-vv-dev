@@ -161,7 +161,7 @@ function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
       $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss')
       Copy-Item -LiteralPath $destFile -Destination "${destFile}.bak-pre-aiskills_$stamp"
     }
-    Set-Content -LiteralPath $destFile -Value $after -Encoding utf8NoBOM
+    Write-TextExact $destFile $after
   }
 }
 

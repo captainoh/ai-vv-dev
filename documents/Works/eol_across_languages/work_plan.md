@@ -79,9 +79,9 @@ tag: t139505918740
 | Phase | 무엇 | 자리 |
 |:---:|------|------|
 | **A** | [SR-18]<!--r838906753666--> 의 자리·형태 정정 | [`spec_layer` **Phase 171**](../../Implementation/rule_monitoring/spec_layer/feature_task/phase_171.md)<!--r611905607898--> |
-| **B** | `install.ps1` ×2 · `handler.ps1` ×1 | [`asset_sync`](../../Implementation/deploy/asset_sync/feature_task.md)<!--r119602390939--> |
-| **C** | `bootstrap_profile.ps1` ×1 | [`profile_bootstrap`](../../Implementation/deploy/profile_bootstrap/feature_task.md)<!--r444593284832--> |
-| **D** | 시험 — **언어 축** | [`regression_tests`](../../Implementation/rule_monitoring/regression_tests/feature_task.md)<!--r782192031005--> |
+| **B** | `install.ps1` ×2 · `handler.ps1` ×1 | [`asset_sync` **Phase 05**](../../Implementation/deploy/asset_sync/feature_task/phase_05.md)<!--r621034924149--> |
+| **C** | `bootstrap_profile.ps1` ×1 | [`profile_bootstrap` **Phase 08**](../../Implementation/deploy/profile_bootstrap/feature_task/phase_08.md)<!--r810372828323--> |
+| **D** | 시험 — **언어 축** | [`regression_tests` **Phase 68**](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_68.md)<!--r168297798009--> |
 | **E** | 마감 · `walkthrough` | **여기**(이 폴더) |
 
 **「자리」 칸은 지금 «진입점» 을 가리킨다** — Phase 파일이 생기면 그것으로 좁힌다.

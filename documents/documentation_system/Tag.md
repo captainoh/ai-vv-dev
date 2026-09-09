@@ -150,7 +150,7 @@ tag: t185390181258
 | ADR-DS-0027_update_source_at_hand | `810818916526` |  |  | [ADR-DS-0027_update_source_at_hand.md](Decisions/ADR-DS-0027_update_source_at_hand.md) | (파일) | 4 |
 | ADR-DS-0028_entrypoint_declared | `374689345904` |  |  | [ADR-DS-0028_entrypoint_declared.md](Decisions/ADR-DS-0028_entrypoint_declared.md) | (파일) | 11 |
 | ADR-DS-0029_sdd_unit_independence | `569434934601` |  |  | [ADR-DS-0029_sdd_unit_independence.md](Decisions/ADR-DS-0029_sdd_unit_independence.md) | (파일) | 9 |
-| ADR-DS-0030_skill_md_anchor_reopened | `434525276952` |  |  | [ADR-DS-0030_skill_md_anchor_reopened.md](Decisions/ADR-DS-0030_skill_md_anchor_reopened.md) | (파일) | 5 |
+| ADR-DS-0030_skill_md_anchor_reopened | `434525276952` |  |  | [ADR-DS-0030_skill_md_anchor_reopened.md](Decisions/ADR-DS-0030_skill_md_anchor_reopened.md) | (파일) | 6 |
 | CHANGELOG | `553425725805` |  |  | [CHANGELOG.md](../SyRS/CHANGELOG.md) | (파일) | 7 |
 | CHANGELOG | `562333878984` |  |  | [CHANGELOG.md](CHANGELOG.md) | (파일) | 232 |
 | CHANGELOG | `652601066923` |  |  | [CHANGELOG.md](../SDD/010_SDD_deploy/CHANGELOG.md) | (파일) | 1 |
@@ -298,8 +298,7 @@ tag: t185390181258
 | Q-168 | `457510443399` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-209 | `484083881034` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-214 | `777592486213` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
-| Q-230 | `669057239487` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
-| Q-231 | `410452920174` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
+| Q-230 | `669057239487` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-232 | `106294666576` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-25 | `487210364970` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` |  |  | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -721,7 +720,7 @@ tag: t185390181258
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](../Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 31 |
-| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 22 |
+| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 23 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](../Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -1012,11 +1011,12 @@ tag: t185390181258
 | entry_2026-09-08_head_table_region | `788179732973` |  |  | [entry_2026-09-08_head_table_region.md](../Project_Task/completed_451_480/entry_2026-09-08_head_table_region.md) | (파일) | 3 |
 | entry_2026-09-08_spec_repo_link | `259109601267` |  |  | [entry_2026-09-08_spec_repo_link.md](../Project_Task/completed_451_480/entry_2026-09-08_spec_repo_link.md) | (파일) | 2 |
 | entry_2026-09-08_staleness_source_scope | `948608974561` |  |  | [entry_2026-09-08_staleness_source_scope.md](../Project_Task/completed_451_480/entry_2026-09-08_staleness_source_scope.md) | (파일) | 2 |
-| entry_2026-09-09_deployed_asset_reach | `578906755868` |  |  | [entry_2026-09-09_deployed_asset_reach.md](../Project_Task/completed_451_480/entry_2026-09-09_deployed_asset_reach.md) | (파일) | 4 |
+| entry_2026-09-09_deployed_asset_reach | `578906755868` |  |  | [entry_2026-09-09_deployed_asset_reach.md](../Project_Task/completed_451_480/entry_2026-09-09_deployed_asset_reach.md) | (파일) | 3 |
 | entry_2026-09-09_handoff_stale_knob | `452836164890` |  |  | [entry_2026-09-09_handoff_stale_knob.md](../Project_Task/completed_451_480/entry_2026-09-09_handoff_stale_knob.md) | (파일) | 1 |
 | entry_2026-09-09_head_table_declaration | `455271744472` |  |  | [entry_2026-09-09_head_table_declaration.md](../Project_Task/completed_451_480/entry_2026-09-09_head_table_declaration.md) | (파일) | 1 |
 | entry_2026-09-09_head_table_heading_block | `451130788527` |  |  | [entry_2026-09-09_head_table_heading_block.md](../Project_Task/completed_451_480/entry_2026-09-09_head_table_heading_block.md) | (파일) | 1 |
 | entry_2026-09-09_head_table_marker | `729901694892` |  |  | [entry_2026-09-09_head_table_marker.md](../Project_Task/completed_451_480/entry_2026-09-09_head_table_marker.md) | (파일) | 1 |
+| entry_2026-09-09_skill_md_anchor_reopened | `410452920174` |  |  | [entry_2026-09-09_skill_md_anchor_reopened.md](../Project_Task/completed_451_480/entry_2026-09-09_skill_md_anchor_reopened.md) | (파일) | 3 |
 | environment_portability | `563313518715` |  |  | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 10 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](../Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
@@ -1283,7 +1283,7 @@ tag: t185390181258
 | phase_16 | `103674767569` |  |  | [phase_16.md](../Implementation/skills/doc_procedure/feature_task/phase_16.md) | (파일) | 1 |
 | phase_16 | `273535257018` |  |  | [phase_16.md](../Implementation/rule_monitoring/hooks/feature_task/phase_16.md) | (파일) | 1 |
 | phase_16 | `913066566384` |  |  | [phase_16.md](../Implementation/tag_tool/gen_tags/feature_task/phase_16.md) | (파일) | 3 |
-| phase_160 | `198060582333` |  |  | [phase_160.md](../Implementation/documentation_system/doc_rules/feature_task/phase_160.md) | (파일) | 2 |
+| phase_160 | `198060582333` |  |  | [phase_160.md](../Implementation/documentation_system/doc_rules/feature_task/phase_160.md) | (파일) | 3 |
 | phase_160 | `829594227331` |  |  | [phase_160.md](../Implementation/skills/doc_procedure/feature_task/phase_160.md) | (파일) | 2 |
 | phase_161 | `756087416814` |  |  | [phase_161.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_161.md) | (파일) | 1 |
 | phase_161 | `936234743918` |  |  | [phase_161.md](../Implementation/skills/doc_procedure/feature_task/phase_161.md) | (파일) | 2 |
@@ -2467,7 +2467,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` |  |  | [042_non_chain.md](042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 9 |
 | 체계 §1.1 | `157026667174` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 113 |
-| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1042 |
+| 체계 §1.2 | `786734686802` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1043 |
 | 체계 §1.2.1 | `136815639996` | 체계 | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 38 |
 | 체계 §11 | `219492372410` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 6 |
 | 체계 §11.1 | `118440139866` | 체계 | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 4 |

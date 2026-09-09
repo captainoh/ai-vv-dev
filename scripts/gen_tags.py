@@ -106,7 +106,8 @@ status: reviewed
 >
 > **별명은 «세 조각» 이다** — `앞머리 + [§절번호] + [꼬리]`.
 > **「문서명」** 이 앞머리이고, 비면 **확장자 뺀 파일명**이 대신한다.
-> **「auto」** 는 «절번호를 붙일까» 다 — 절은 `자동`, 추적 ID 는 `수동`.
+> **「auto」** 는 «절번호를 붙일까» 다 — 절은 `자동`, 추적 ID 는 `수동`. **빈칸을 두지 않는다**.
+> **「문서명」에 절번호를 넣지 않는다** — 넣으면 파생이 멈춰 절이 이사해도 안 따라온다.
 > **「Tail_Nickname」** 은 절 이름과 자리로 안 드러나는 말이다 — `원천` 처럼 한두 낱말.
 >
 > **사람 입력의 정본은 «최상위» 사전 하나다.** 사전이 여럿이면 위쪽이 이긴다(`SR-53`).
@@ -251,8 +252,12 @@ def read_dict(base: Path) -> dict:
     return known
 
 
-# 별명 끝의 「§1.2」 — 앞머리와 절번호를 가르는 데 쓴다.
-ALIAS_SEC = re.compile(r"^(.*?)\s*§\d+(?:\.\d+)*\s*$")
+# 별명을 «세 조각» 으로 가른다 — 앞머리 · 절번호 · 꼬리.
+# 🔴 절번호가 «끝» 에 있다고 보면 안 된다 — 뒤에 꼬리가 온다.
+#    2026-09-09 에 끝만 보다가 «계획서 §4 W10» 을 통째로 앞머리에 넣었다(15건).
+#    그러면 절번호가 사람 칸에 얼어붙어 절이 이사해도 안 따라온다.
+ALIAS_SEC = re.compile(
+    r"^(?P<head>.*?)\s*§(?P<sec>\d+(?:\.\d+)*)\s*(?P<tail>.*)$")
 
 
 def apply_dict(rows: list[dict], known: dict) -> None:
@@ -269,19 +274,27 @@ def apply_dict(rows: list[dict], known: dict) -> None:
         prev = known.get(r.get("num")) or known.get(r["alias"]) or {}
         r["num"] = r.get("num") or prev.get("num") \
             or str(secrets.randbelow(9 * 10**11) + 10**11)
-        doc, auto = prev.get("docname", ""), prev.get("auto", "")
+        doc = prev.get("docname", "")
+        tail, auto = prev.get("tail", ""), prev.get("auto", "")
         # 🔴 «처음 보는» 닻일 때만 옮겨 심는다 — 행이 이미 있는데 앞머리가
         #    비었다면 그것은 사람이 «비운» 것이라 파일명 fallback 이 맞다.
         if (not prev or prev.get("v1")) and not doc \
                 and not r.get("is_file") and r.get("alias"):
             m = ALIAS_SEC.match(r["alias"])
-            doc = (m.group(1) if m else r["alias"]).strip()
-            # 별명이 「… §N」이었으면 그 절번호를 «되붙이도록» auto 를 켠다.
-            if m and not auto:
-                auto = AUTO_ON
+            if m:
+                # 세 조각으로 «갈라» 심는다 — 절번호는 사람 칸에 두지 않는다.
+                doc = m["head"].strip()
+                tail = tail or m["tail"].strip()
+                if not auto:
+                    auto = AUTO_ON
+            else:
+                doc = r["alias"].strip()
         r.setdefault("docname", doc)
-        r.setdefault("tail", prev.get("tail", ""))
-        r.setdefault("auto", auto)
+        r.setdefault("tail", tail)
+        # 🔴 «빈칸» 을 남기지 않는다 — 읽는 사람이 「안 정한 것」과
+        #    「절번호를 안 붙인다」를 못 가른다(2026-09-09 사용자 지적).
+        #    규칙상 빈칸은 «자동이 아님» 이라 뜻이 이미 «수동» 이다.
+        r.setdefault("auto", auto or AUTO_OFF)
 
 
 def keep_numbers(base: Path, rows: list[dict]) -> None:

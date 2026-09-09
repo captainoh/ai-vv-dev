@@ -526,7 +526,9 @@ def test_dictionary_has_three_human_columns(tmp_path: Path) -> None:
     cells = _row_of(_dict_of(root), "구성")
     assert len(cells) == 8, cells
     assert cells[2] == "구성", f"앞머리를 안 옮겨 심었다: {cells[2]!r}"
-    assert cells[3] == "" and cells[4] == "", cells
+    # 🔴 `auto` 는 «빈칸으로 두지 않는다» — 안 정한 것과 «절번호를 안 붙인다» 를
+    #    읽는 사람이 못 가른다(2026-09-09 사용자 지적).
+    assert cells[3] == "" and cells[4] == "수동", cells
 
 
 def test_human_columns_survive_regeneration(tmp_path: Path) -> None:
@@ -570,7 +572,7 @@ def test_old_five_column_dictionary_is_not_misread(tmp_path: Path) -> None:
     # 🔴 옛 판은 «칸이 없는» 것이라 앞머리를 옮겨 심는다 — 별명이 살아남는다.
     assert cells[2] == "구성", f"파일 열을 문서명으로 읽었다: {cells[2]!r}"
     assert cells[3] == "", f"절 열을 꼬리로 읽었다: {cells[3]!r}"
-    assert cells[4] == "", f"절 열을 auto 로 읽었다: {cells[4]!r}"
+    assert cells[4] == "수동", f"절 열을 auto 로 읽었다: {cells[4]!r}"
     assert "](" in cells[5], "파일 열이 제자리에 없다"
 
 # ── 별명 생성기 (체계 §4.3.1 · v8.105 · DD-DS-09) ──────────────────────
@@ -690,6 +692,32 @@ def test_tail_alone_makes_the_alias_without_a_section_number(tmp_path: Path) -> 
     _set_tail(root, "체계", "링크규칙")
     _run(root)
     assert _row_of(_dict_of(root), "체계 링크규칙")[2] == "체계"
+
+
+def test_seeding_splits_the_alias_into_three_parts(tmp_path: Path) -> None:
+    """🔴 옮겨 심을 때 «절번호를 사람 칸에 넣지 않는다» (2026-09-09 결함).
+
+    절번호가 «끝» 에 있다고 보면 꼬리가 붙은 별명(`계획서 §4 W10`)이
+    통째로 앞머리에 들어간다. 그러면 절이 이사해도 **안 따라온다**.
+    """
+    root = _repo(tmp_path, {
+        "a.md": f"# 문서{NL}{NL}## 4 검사 [계획서 §4 W10]<!--t478213905566-->{NL}"})
+    _run(root)
+    cells = _row_of(_dict_of(root), "계획서 §4 W10")
+    assert cells[2] == "계획서", f"절번호가 앞머리에 얼어붙었다: {cells[2]!r}"
+    assert cells[3] == "W10", f"꼬리를 못 갈랐다: {cells[3]!r}"
+    assert cells[4] == "자동", cells
+
+
+def test_section_number_follows_after_the_split(tmp_path: Path) -> None:
+    """가른 뒤에는 절이 이사하면 별명이 «따라온다»."""
+    root = _repo(tmp_path, {
+        "a.md": f"# 문서{NL}{NL}## 4 검사 [계획서 §4 W10]<!--t478213905566-->{NL}"})
+    _run(root)
+    (root / "documents" / "a.md").write_bytes(
+        f"# 문서{NL}{NL}## 9 검사 [계획서 §4 W10]<!--t478213905566-->{NL}".encode("utf-8"))
+    _run(root)
+    assert _row_of(_dict_of(root), "계획서 §9 W10")[2] == "계획서"
 
 
 def test_file_reference_display_text_is_not_overwritten(tmp_path: Path) -> None:

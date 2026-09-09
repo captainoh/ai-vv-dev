@@ -18,6 +18,7 @@ tag: t745327132159
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 475 | 2026-09-09 | [skill 을 Tag 층 안으로 들였다](completed_451_480/entry_2026-09-09_skill_tag_layer.md)<!--r669057239487--> | — |
 | 474 | 2026-09-09 | [`boundary` 를 «언급» 이 아니라 «정의» 로 센다](completed_451_480/entry_2026-09-09_boundary_definition_only.md)<!--r106294666576--> | — |
 | 473 | 2026-09-09 | [에디터 제품화안을 기각하고 경쟁·수익을 실측했다](completed_451_480/entry_2026-09-09_market_competition_survey.md)<!--r501411646558--> | — |
 | 472 | 2026-09-09 | [`SKILL.md` 를 닻 자리로 다시 열었다 (`v8.192`)](completed_451_480/entry_2026-09-09_skill_md_anchor_reopened.md)<!--r410452920174--> | — |

@@ -56,7 +56,7 @@ tag: t578906755868
 
 | 어디 | 무엇 |
 |---|---|
-| [Q-230]<!--r669057239487--> | `SDD` · 검사 `D47` · 죽은 지목 3건 · `anchor_extra` · 240건 |
+| [Q-230](entry_2026-09-09_skill_tag_layer.md)<!--r669057239487--> | `SDD` · 검사 `D47` · 죽은 지목 3건 · `anchor_extra` · 240건 |
 | [Q-231](entry_2026-09-09_skill_md_anchor_reopened.md)<!--r410452920174--> | 체계가 **「`SKILL.md` 는 닻을 안 심는다」**로 서 있다 |
 | [Q-232](entry_2026-09-09_boundary_definition_only.md)<!--r106294666576--> | `_boundary_reqs()` 가 «언급» 을 «정의» 로 센다 |
 

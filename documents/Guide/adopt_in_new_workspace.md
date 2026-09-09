@@ -100,11 +100,13 @@ Set-Location C:\<작업공간>\ai_agent_skills
 Copy-Item local.config.example.yaml local.config.yaml   # 장치별 값은 여기만
 .\install\install.ps1 -DryRun                            # 먼저 계획을 본다
 .\install\install.ps1
-.\install\bootstrap_profile.ps1
+.\install\bootstrap_profile.ps1 -WorkspaceRoot C:\<작업공간>
 ```
 
 - `local.config.yaml` 은 git 미추적이라 **장치별 차이가 공유 설정을 오염시키지 않는다**
 - Antigravity 는 copy 배포라 **저장소를 고친 뒤 다시 돌려야** 반영된다
+- **`-WorkspaceRoot` 는 필수다** — 없으면 그 자리에서 멈춘다([환경 이동성](environment_portability.md)<!--r563313518715--> §6)
+- **무엇이 따라오고 무엇이 안 오나**는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다
 
 ### 1-4. 도는지 본다
 

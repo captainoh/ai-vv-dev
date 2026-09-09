@@ -100,6 +100,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | _「닻 번호 뽑아」_       | `gen_tags.py --mint`           | (`doc-work` §1.7 이 안내) |
 | _「배포해」_           | `install/sync_all.ps1`         | 🔴 **없다**              |
 | _「규격 저장소를 이어 줘」_ | `install.ps1 -LinkSpecRepoInto` | ([`Guide/adopt`](adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 안내) |
+| _「새 장치에 세워 줘」_ | `bootstrap_profile.ps1 -WorkspaceRoot` | ([환경 이동성](environment_portability.md)<!--r563313518715--> 이 안내) |
 
 **마지막 줄이 빈자리입니다** — `OC-0008`(배포)은 **시나리오는 있는데 안내할 skill 이 없습니다.** 절차를 `Guide/` 가 대신 갖고 있습니다.
 
@@ -197,9 +198,12 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점 skill|도구|
 |---|---|---|
-|`OC-0012` 새 장치|—|`install.ps1` · `check_all` · `check_docs --print-config`|
+|`OC-0012` 새 장치|—|`install.ps1`(배포기) · **`bootstrap_profile.ps1`(적용기)** · `check_all`|
 |`OC-0013` seed|🟢 **`doc-seed`**|`seed_docs.py` · `edition_step.py`|
 |`OC-0014` 옮기기|🟢 **`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
+
+> **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계 일곱이 거기 있다.
+> **이 저장소는 「재현」만 한다** — 지금 장치의 상태를 떠서 보내지 «않는다».
 
 ### 묶음 6 · 다중·품은 project
 
@@ -420,7 +424,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 | 빈자리 | 지금 어떻게 메우나 |
 |---|---|
-| 배포 skill | [`Guide/install`](install.md)<!--r701349874799--> + `sync_all.ps1` 직접 |
+| 배포 skill | [`Guide/install`](install.md)<!--r701349874799--> · [환경 이동성](environment_portability.md)<!--r563313518715--> · `sync_all.ps1` 직접 |
 | `pandoc-slide-optimizer` | 🔴 반대 — **skill 은 있는데 요구·시나리오가 없다** |
 
 **규격버전 이행 자리는 2026-09-08 에 메워졌다** — `doc-edition` 이 섰다.
@@ -447,6 +451,12 @@ Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ---
 
 ## 변경이력
+
+- **2026-09-09** — **[환경 이동성](environment_portability.md)<!--r563313518715--> 을 세 자리에 반영했다.**
+  경로-2 에 *「새 장치에 세워 줘」* · 묶음 5 의 `OC-0012` 행에 **적용기** · §10 빈자리에 그 문서.
+  **「배포기 vs 적용기」가 이 지도에 처음 들어왔다** — 종전에는 `install.ps1` 만 적혀
+  `bootstrap_profile.ps1` 이 **무슨 축인지** 보이지 않았다.
+  **이 저장소가 「재현」만 한다는 사실도 지도에 없었다** — 그 경계는 `SyRS §3` 에만 있었다.
 
 - **2026-09-08 (4차)** — **`hook H1` 의 몫이 둘임을 세 표에 반영했다** — 경로-4 · §4.3 · §7.
   종전에는 세 곳이 다 「이어갈 작업이 있나」 하나만 적어, **끊긴 링크 알림이 지도에 없었다.**

@@ -179,6 +179,8 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - **권한 목록(`permissions.allow`)은 이식하지 않는다** → [SR-21](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->
 - **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->.
   프로젝트 소스를 함께 옮기지 않은 장치에서는 그것이 **정상이다**.
+- **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계 일곱과
+  「재현 vs 이식」의 갈래가 거기 있다. 여기는 **명령과 옵션**만 갖는다.
 
 ### 4.2 MCP 서버 — **Claude 만 자동, 나머지는 직접 설치한다**
 

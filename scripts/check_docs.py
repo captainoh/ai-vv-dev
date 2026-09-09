@@ -2503,7 +2503,16 @@ BOUNDARY_HEAD = re.compile(r"^##+\s+\d+\.\s*`?boundary")
 
 
 def _boundary_reqs(root: Path, docs_dir: Path) -> set:
-    """`boundary` 요구 — 설계·시험이 없는 것이 «정상» 이다 (SDD §10.2)."""
+    """`boundary` 요구 — 설계·시험이 없는 것이 «정상» 이다 (SDD §10.2).
+
+    🔴 «정의» 만 센다 — 행 머리(표의 첫 칸)에 있는 것만이다 (2026-09-09 · Q-232).
+       종전에는 줄 «전체» 를 긁어, `boundary` 절이 다른 요구를 **가리키기만 해도**
+       그것까지 boundary 로 셌다. 그러면 받는 설계가 없는 요구가
+       «이어짐» 으로 세어져 `검사 D25` 가 조용해진다.
+       실측(2026-09-09): 22 를 냈고 실제 정의는 15 다 — `SDD` §10 이 적어 둔 값과 같다.
+       🔴 «틀린 답을 낸 적이 없어» 오래 살아남았다 — 섞여 든 일곱 중 다섯은
+       어차피 설계가 받고 있었다. 침묵을 재는 시험은 «과잉 침묵» 을 못 본다.
+    """
     out: set = set()
     # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
     #    종전에는 `SyRS/SyRS.md` 를 박아 두어, 이름을 바꾸면 이 함수가
@@ -2515,8 +2524,15 @@ def _boundary_reqs(root: Path, docs_dir: Path) -> set:
     for line in entry.lines:
         if line.startswith("##"):
             inside = bool(BOUNDARY_HEAD.match(line))
-        elif inside:
-            out |= set(REQ_ID.findall(line))
+            continue
+        if not inside or not line.startswith("|"):
+            continue
+        # 🔴 `_live_reqs()` 와 «같은 모양» 이다 — 행 머리만 본다.
+        #    철회 행(`~~SR-nn~~`)도 여기서 잡히나, 살아 있는 요구 목록에
+        #    애초에 없으므로 `검사 D25` 의 판정에는 영향이 없다.
+        m = REQ_ID.search(line.split("|")[1].strip())
+        if m:
+            out.add(m.group(0))
     return out
 
 

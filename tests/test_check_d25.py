@@ -138,6 +138,30 @@ def test_boundary_는_침묵한다(tmp_path: Path) -> None:
     assert "SR-90" not in _msg(tmp_path)
 
 
+def test_boundary_가_남을_가리키기만_하면_세지_않는다(tmp_path: Path) -> None:
+    """🔴 «과잉 침묵» 을 재는 시험이다 (2026-09-09 · Q-232).
+
+    `boundary` 절이 다른 요구를 **가리키기만** 해도 그것까지 boundary 로 세면,
+    받는 설계가 없는 요구가 «이어짐» 이 되어 `검사 D25` 가 조용해진다.
+    🔴 종전의 `test_boundary_는_침묵한다` 로는 못 잡는다 —
+       침묵을 재는 시험은 «침묵하면 안 되는 것까지 침묵하는 것» 을 못 본다.
+    """
+    syrs = SYRS.replace(
+        "| **SR-90** | 안 한다 | 범위 밖 |",
+        "| **SR-90** | 안 한다 | 범위 밖 — 그 몫은 SR-02 가 갖는다 |")
+    _build(tmp_path, syrs=syrs)
+    assert "SR-02" in _msg(tmp_path), "boundary 행이 «가리킨» 요구까지 면제되면 안 된다"
+
+
+def test_boundary_로_세는_수가_정의_수와_같다(tmp_path: Path) -> None:
+    """행 머리에 있는 것만 센다 — 언급은 세지 않는다."""
+    syrs = SYRS.replace(
+        "| **SR-90** | 안 한다 | 범위 밖 |",
+        "| **SR-90** | 안 한다 | 범위 밖 — SR-01 · SR-02 와 다르다 |")
+    _build(tmp_path, syrs=syrs)
+    assert C._boundary_reqs(tmp_path, tmp_path / "documents") == {"SR-90"}
+
+
 def test_철회는_침묵한다(tmp_path: Path) -> None:
     """취소선이 그은 것은 살아 있는 요구가 아니다."""
     _build(tmp_path)

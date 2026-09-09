@@ -46,7 +46,25 @@ MAX_SHOW = 10          # 이보다 많으면 접는다. 목록이 길면 그것�
 #   실측(2026-08-14): 닫힌 9건은 평균 1.8일 살았는데 활성 3건 중 둘이 31일·15일이었다.
 #      31일짜리는 그 프로젝트를 안 열어서 «판정 대상이 된 적이 없다».
 #   🔴 14 는 첫 값이라 근거가 얇다. 관측한 뒤 조정한다(체계 §5.6.2).
-STALE_DAYS = 14
+STALE_DAYS = 14                        # 기본값 — `.doccheck.json` 의 `handoff_stale_days` 가 덮는다
+
+
+def stale_days(proj) -> int:
+    """이 저장소의 문턱 — 없거나 못 읽으면 기본값 (Q-227 · 2026-09-09).
+
+    🔴 «지연 import» 다 — `check_docs` 를 읽는 데 56ms 가 든다(실측).
+       이 hook 은 재개 문서가 «없으면» 두 번 일찍 돌아가므로, 그 뒤에 부르면
+       대부분의 세션에서 비용이 0 이다. `session_close_notice` 가 같은 꼴이다.
+    🔴 «어느 루트인가» 는 `find_project()` 가 이미 답했다 — 재개 문서를 가진
+       저장소가 곧 `.doccheck.json` 이 사는 자리다(체계 v8.169).
+    🔴 어떤 이유로도 세션 시작을 막지 않는다 — 실패하면 기본값으로 간다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        from check_docs import Thresholds            # noqa: PLC0415 — 경로 주입 뒤에야 보인다
+        return int(Thresholds.load(proj, {}).handoff_stale_days)
+    except Exception:
+        return STALE_DAYS
 DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 
 
@@ -169,18 +187,19 @@ def main() -> int:
         return 0                                   # 남은 것이 없으면 아무 말도 하지 않는다
 
     fm = read_frontmatter(active)
+    limit = stale_days(proj)                       # 여기서야 부른다 — 위 두 갈래는 이미 돌아갔다
     print("[session_handoff] 열려 있는 재개 문서가 있다 — 체계 §2.4 (1) 을 밟을 것")
     print("  세션 시작 절차: 읽는다 → Project_Task 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
     print("    · 그 §3 이 «색인 표» 면 Project_Task/ 아카이브를 연다 — 최근 것이 가장 높은 구간 위쪽에 있다")
     bits = [f"{k}: {fm[k]}" for k in ("status", "updated") if k in fm]
     n = age_days(fm, active.name, date.today())
-    if n is not None and n >= STALE_DAYS:
+    if n is not None and n >= limit:
         bits.append(f"{n}일 됐다")
     tail = f"   ({' · '.join(bits)})" if bits else ""
     print(f"  - {DOCS_DIR}/{HANDOFF_DIR}/{ACTIVE_FILE}{tail}")
     print("  🔴 이 저장소의 것이다 — 판정도 마감도 이 세션의 몫이다(체계 §2.4).")
-    if n is not None and n >= STALE_DAYS:
-        print(f"  {STALE_DAYS}일이 넘었다 — 작업을 시작하기 «전» 에 판정할 것.")
+    if n is not None and n >= limit:
+        print(f"  {limit}일이 넘었다 — 작업을 시작하기 «전» 에 판정할 것.")
         print("    닫으라는 뜻이 아니다. 판정은 Project_Task 가 근거를 준다.")
     return 0
 

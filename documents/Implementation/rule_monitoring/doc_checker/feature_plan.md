@@ -637,6 +637,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-09 (3차)** — [Phase 214](feature_task/phase_214.md)<!--r836885667853--> — `Thresholds` 에
+  `handoff_stale_days` 를 더했다. **필드 하나로 조회·우선순위·`--print-config` 가 따라온다.**
+  hook 이 설정을 직접 읽는 갈래를 버린 근거는 *«손잡이가 있어도 아무도 모른다»* 이다.
+  🔴 **`check_docs` 는 이 값을 읽지 않는다** — 스키마만 갖고 쓰는 것은 hook 이다.
+  예정 `Q-227` 을 닫았다(469차).
+
 - **2026-09-09 (2차)** — [Phase 213](feature_task/phase_213.md)<!--r632993195314--> — `검사 D44` 신설.
   선언과 추론이 **다른 표**를 가리키면 짚는다(대조형 · `검사 D33` 과 같은 꼴).
   🔴 **착수 당일 백틱 «안» 을 물었다** — `Project_Task` 가 그 표기를 설명하고 있었다.

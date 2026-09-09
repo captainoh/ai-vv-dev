@@ -4199,6 +4199,7 @@ MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
 MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.13.1 · 목표 200 · 1차 래칫)
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
+HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H8` (Q-227)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
                                  #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
                                  #      값은 그대로 300 이다 — 고친 것은 «재는 방식» 이다.
@@ -4297,6 +4298,9 @@ class Thresholds:
     min_lines: int = MIN_LINES_FOR_METRIC
     task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.13.1)
     task_stale_days: int = MAX_TASK_STALE_DAYS      # W15 — 진행 중 항목의 나이 (SDD §5.1)
+    # 🔴 `task_stale_days` 와 «축이 다르다» — 저쪽은 진행 중 «항목», 이쪽은 «재개 문서» 다.
+    #    재는 대상이 다르므로 값이 갈려도 된다. 쓰는 쪽은 검사기가 아니라 hook 이다.
+    handoff_stale_days: int = HANDOFF_STALE_DAYS    # 재개 문서의 나이 (Q-227 · SDD §5.1)
     # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · SDD §5.3).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
     origin: dict = field(default_factory=dict, compare=False, repr=False)

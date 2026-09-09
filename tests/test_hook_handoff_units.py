@@ -13,8 +13,14 @@
 
 from __future__ import annotations
 
+import io
+import json
+import sys
+import tempfile
 import unittest
+from unittest import mock
 from datetime import date, timedelta
+from pathlib import Path
 
 import helpers  # noqa: F401 — hooks/ 를 sys.path 에 넣는다. 아래 import 보다 «먼저» 와야 한다
 
@@ -89,6 +95,56 @@ class TestAgeDays(unittest.TestCase):
         """문턱 그 날은 «넘은 것» 으로 센다 — 경계를 시험이 못 박는다."""
         d = (self.today - timedelta(days=H1.STALE_DAYS)).isoformat()
         self.assertEqual(H1.age_days({"updated": d}, "x.md", self.today), H1.STALE_DAYS)
+
+
+class TestStaleDaysKnob(unittest.TestCase):
+    """`hook H1` 의 문턱을 `.doccheck.json` 이 덮는다 (Q-227 · 2026-09-09).
+
+    🔴 저자가 «관측한 뒤 조정한다» 고 적어 두고도 **돌릴 자리가 없었다.**
+       같은 축의 `task_stale_days` 는 이미 설정으로 빠져 있었다 —
+       어긋난 것은 값이 아니라 **손잡이의 유무**다.
+    """
+
+    def _repo(self, d, cfg=None):
+        r = Path(d) / "repo"
+        (r / "documents" / "session_handoff").mkdir(parents=True)
+        if cfg is not None:
+            (r / ".doccheck.json").write_text(cfg, encoding="utf-8")
+        return r
+
+    def test_default_when_there_is_no_config(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(H1.stale_days(self._repo(d)), H1.STALE_DAYS)
+
+    def test_config_wins(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = self._repo(d, '{"handoff_stale_days": 3}')
+            self.assertEqual(H1.stale_days(r), 3)
+
+    def test_broken_config_falls_back(self):
+        """🔴 어떤 이유로도 세션 시작을 막지 않는다 — 깨진 설정이면 기본값이다."""
+        with tempfile.TemporaryDirectory() as d:
+            r = self._repo(d, "{not json")
+            self.assertEqual(H1.stale_days(r), H1.STALE_DAYS)
+
+    def test_no_handoff_means_no_import(self):
+        """🔴 이 설계의 방어선이다 — 지연 import 를 깨면 «매 세션» 56ms 를 문다.
+
+        재개 문서가 없으면 hook 은 두 번 일찍 돌아간다(`find_project`·`is_file`).
+        그 앞에서 문턱을 읽으면 아무 값도 안 쓰면서 `check_docs` 를 통째로 읽는다.
+        """
+        called = []
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d) / "repo"            # `session_handoff/` 가 «없다»
+            r.mkdir(parents=True)
+            with mock.patch.object(H1, "stale_days", lambda p: called.append(p) or 14),                  mock.patch.object(sys, "stdin", io.StringIO(json.dumps({"cwd": str(r)}))):
+                H1.main()
+        self.assertEqual(called, [])
+
+    def test_the_key_is_declared(self):
+        """🔴 «손잡이가 있어도 아무도 모르는» 것을 막는다 — `--print-config` 가 보여야 한다."""
+        import check_docs as C
+        self.assertIn("handoff_stale_days", C.config_keys())
 
 
 if __name__ == "__main__":

@@ -270,7 +270,12 @@ function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripK
   Get-ChildItem -Path $destDir -Recurse -Filter '*.md' | ForEach-Object {
     $raw = Get-Content -Raw -Path $_.FullName
     $new = Convert-AnchorsToRefs $raw
-    if ($new -ne $raw) { Set-Content -Path $_.FullName -Value $new -Encoding UTF8 }
+    # 🔴 `Set-Content` 를 쓰지 «않는다» — 줄 끝 하나를 CRLF 로 바꿔 놓는다(SDD §11).
+    #    2026-09-09 실측: 사본이 원본과 한 바이트 달라 배포 대조가 울었다.
+    if ($new -ne $raw) {
+      [System.IO.File]::WriteAllText($_.FullName, $new,
+        (New-Object System.Text.UTF8Encoding $false))
+    }
   }
   if ($stripKeys -and $stripKeys.Count -gt 0) {   # $null 가드: 빈 배열이 함수 반환서 $null 로 언롤되는 StrictMode 크래시 방지
     Get-ChildItem -Path $destDir -Recurse -Filter 'SKILL.md' | ForEach-Object {

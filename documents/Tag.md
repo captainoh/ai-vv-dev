@@ -720,7 +720,7 @@ tag: t299259570106
 | completed_361_390 | `871804201129` |  |  | [completed_361_390.md](Project_Task/completed_361_390.md) | (파일) | 32 |
 | completed_391_420 | `479231018917` |  |  | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 31 |
-| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 23 |
+| completed_451_480 | `745327132159` |  |  | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 24 |
 | dead_key_false_alarm | `418623416421` |  |  | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc_migration | `386066372161` |  |  | [doc_migration.md](Guide/doc_migration.md) | (파일) | 16 |
 | doc_work_uncheckable_rules | `439762827303` |  |  | [doc_work_uncheckable_rules.md](Analysis/doc_work_uncheckable_rules.md) | (파일) | 5 |
@@ -1016,6 +1016,7 @@ tag: t299259570106
 | entry_2026-09-09_head_table_declaration | `455271744472` |  |  | [entry_2026-09-09_head_table_declaration.md](Project_Task/completed_451_480/entry_2026-09-09_head_table_declaration.md) | (파일) | 1 |
 | entry_2026-09-09_head_table_heading_block | `451130788527` |  |  | [entry_2026-09-09_head_table_heading_block.md](Project_Task/completed_451_480/entry_2026-09-09_head_table_heading_block.md) | (파일) | 1 |
 | entry_2026-09-09_head_table_marker | `729901694892` |  |  | [entry_2026-09-09_head_table_marker.md](Project_Task/completed_451_480/entry_2026-09-09_head_table_marker.md) | (파일) | 1 |
+| entry_2026-09-09_market_competition_survey | `501411646558` |  |  | [entry_2026-09-09_market_competition_survey.md](Project_Task/completed_451_480/entry_2026-09-09_market_competition_survey.md) | (파일) | 1 |
 | entry_2026-09-09_skill_md_anchor_reopened | `410452920174` |  |  | [entry_2026-09-09_skill_md_anchor_reopened.md](Project_Task/completed_451_480/entry_2026-09-09_skill_md_anchor_reopened.md) | (파일) | 3 |
 | environment_portability | `563313518715` |  |  | [environment_portability.md](Guide/environment_portability.md) | (파일) | 10 |
 | feature_plan | `181589982462` |  |  | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
@@ -1061,7 +1062,7 @@ tag: t299259570106
 | invocation_map | `888072314972` |  |  | [invocation_map.md](Guide/invocation_map.md) | (파일) | 3 |
 | manifest_design_review | `846568812936` |  |  | [manifest_design_review.md](Analysis/manifest_design_review.md) | (파일) | 2 |
 | migration_table | `300343585831` |  |  | [migration_table.md](documentation_system/migration_table.md) | (파일) | 0 |
-| monetization_and_oss_assessment | `691285313911` |  |  | [monetization_and_oss_assessment.md](Analysis/monetization_and_oss_assessment.md) | (파일) | 1 |
+| monetization_and_oss_assessment | `691285313911` |  |  | [monetization_and_oss_assessment.md](Analysis/monetization_and_oss_assessment.md) | (파일) | 2 |
 | multi_cli_concurrent_conflict | `740233435815` |  |  | [multi_cli_concurrent_conflict.md](Analysis/multi_cli_concurrent_conflict.md) | (파일) | 2 |
 | multilingual_feasibility | `400842023288` |  |  | [multilingual_feasibility.md](Analysis/multilingual_feasibility.md) | (파일) | 1 |
 | obsidian_plugin_feasibility | `295254362615` |  |  | [obsidian_plugin_feasibility.md](Analysis/obsidian_plugin_feasibility.md) | (파일) | 2 |
@@ -2547,7 +2548,7 @@ tag: t299259570106
 | 체계 §6.1 | `550035032975` | 체계 | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §6.2 | `311804512308` | 체계 | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 98 |
 | 체계 §6.2.1 | `827212297369` | 체계 | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 40 |
-| 체계 §6.3 | `667619027834` | 체계 | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 96 |
+| 체계 §6.3 | `667619027834` | 체계 | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 98 |
 | 체계 §6.4 | `612884306329` | 체계 | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 177 |
 | 체계 §7 | `276227597986` | 체계 | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 7. 추적성 | 73 |
 | 체계 §8 | `498434978342` | 체계 | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 8. 이미 있던 규칙과 어떻게 공존하나 | 1 |

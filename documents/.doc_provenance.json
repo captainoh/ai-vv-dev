@@ -163,7 +163,7 @@
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",
     "documents/SDD/040_SDD_documentation_system.md": "ffe03d9a551b66a42678ee4bf1dca7bd189d6684e081b8103cf5d56ac2e6e2a4",
     "documents/SDD/050_SDD_tag_tool.md": "6ac1540cc52e6dd93a551f58251d1409ab6c5135a97917933468f938309f4a3a",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "eaeb1c4a13b8f99d1091602dc16b08abe13775dc60822ef2dd3c79baf706374b"
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "4490d0fc65c4ceaec14d2c9f200edcf9088d6f0cb4bde840f14ff4733deccdd5"
   },
   "documents/SDD/020_SDD_rule_monitoring/020_overview.md": {
     "scripts/check_docs.py": "336c92dc4275c83f2b51825af5645d89cf9cc9e6f9e998798db7c1e49509d818",
@@ -258,7 +258,7 @@
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
     "install/bootstrap_profile.ps1": "3c34b63f6579f2f55cb6085c3ca4309401d22b391700c039b64316fd2d35d47b",
     "scripts/check_docs.py": "336c92dc4275c83f2b51825af5645d89cf9cc9e6f9e998798db7c1e49509d818",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "eaeb1c4a13b8f99d1091602dc16b08abe13775dc60822ef2dd3c79baf706374b"
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "4490d0fc65c4ceaec14d2c9f200edcf9088d6f0cb4bde840f14ff4733deccdd5"
   },
   "documents/SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md": {
     "scripts/check_docs.py": "336c92dc4275c83f2b51825af5645d89cf9cc9e6f9e998798db7c1e49509d818",

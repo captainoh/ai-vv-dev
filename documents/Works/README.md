@@ -325,6 +325,7 @@ tag: t489237488650
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
+| `eol_across_languages` | [줄끝 규율이 «언어» 를 건너게 한다](eol_across_languages/walkthrough.md)<!--r414885187171--> | 2026-09-09 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
 | `escape_damage_repair` | [이스케이프 손상 복구](escape_damage_repair/walkthrough.md)<!--r281799777411--> | 2026-08-28 |
 | `external_alias_sync` | [밖 참조 별명 갱신 — 경위](external_alias_sync/walkthrough.md)<!--r613345222229--> | 2026-09-05 |

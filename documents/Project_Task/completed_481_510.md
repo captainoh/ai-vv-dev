@@ -1,0 +1,21 @@
+---
+type: completed
+updated: 2026-09-10
+status: reviewed
+tag: t763117701959
+entrypoint: directory
+---
+
+# 완료 이력 — 481~510차
+
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`Project_Task`](../Project_Task.md)<!--r589388193006--> — 지금의 상황은 그쪽이 갖는다 |
+| **성격** | **누적** — 새 항목만 더하고 기존 줄은 고치지 않는다 |
+
+---
+
+| 차수 | 날짜 | 항목 | module |
+|---:|---|---|---|
+| 481 | 2026-09-10 | [요구에서 «수단» 을 걷고 검증을 관찰 가능하게 바꿨다](completed_481_510/entry_2026-09-10_syrs_means_and_verification.md)<!--r228382755580--> | — |

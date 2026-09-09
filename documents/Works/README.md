@@ -479,6 +479,7 @@ tag: t489237488650
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
 | `syrs_item_sections` | [`SyRS` 요구를 «소제목 절» 로 옮긴다](syrs_item_sections/walkthrough.md)<!--r580353892280--> | 2026-09-09 |
 | `syrs_layer_leak` | [요구 §1.1 의 하위층 참조를 걷는다](syrs_layer_leak/walkthrough.md)<!--r545047633186--> | 2026-09-03 |
+| `syrs_means_and_verification` | [요구에서 «수단» 을 걷고 검증을 시험에 잇는다](syrs_means_and_verification/walkthrough.md)<!--r625579830458--> | 2026-09-10 |
 | `syrs_observation_move` | [`SyRS` 요구 행의 «그때의 사실» — 경위](syrs_observation_move/walkthrough.md)<!--r322060879838--> | 2026-09-05 |
 | `syrs_rationale_extract` | [`SyRS` 본문의 «판단 경위» 를 걷었다](syrs_rationale_extract/walkthrough.md)<!--r332896180787--> | 2026-08-26 |
 | `syrs_trigger_ssot` | [여섯 번 울린 종을 아무도 못 들었다](syrs_trigger_ssot/walkthrough.md)<!--r221122372840--> | 2026-08-30 |

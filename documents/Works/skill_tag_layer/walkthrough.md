@@ -137,7 +137,7 @@ PowerShell 쪽 `Set-Content` 에는 그 교훈이 안 왔다.
 
 | 어디 | 무엇 |
 |---|---|
-| [Q-233](../../Project_Task.md)<!--r206532499168--> | `Remove-FrontmatterKeys` 의 같은 줄끝 결함 |
+| [Q-233](../../Project_Task/completed_451_480/entry_2026-09-09_eol_across_languages.md)<!--r206532499168--> | `Remove-FrontmatterKeys` 의 같은 줄끝 결함 |
 
 ---
 

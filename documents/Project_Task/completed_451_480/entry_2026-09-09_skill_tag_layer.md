@@ -62,7 +62,7 @@ tag: t669057239487
 
 | 어디 | 무엇 |
 |---|---|
-| [Q-233]<!--r206532499168--> | `Remove-FrontmatterKeys` 의 **같은** 줄끝 결함 — 지금은 안 도는 길이다 |
+| [Q-233](entry_2026-09-09_eol_across_languages.md)<!--r206532499168--> | `Remove-FrontmatterKeys` 의 **같은** 줄끝 결함 — 지금은 안 도는 길이다 |
 
 ---
 

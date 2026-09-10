@@ -41,12 +41,12 @@
   },
   "documents/Guide/system_internals.md": {
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
-    "hooks/doc_check_notice.py": "7a7b50270dd6c49d099cc13ccd4993ff6be00393ea9c86dd70d6bfaa02fd99f6",
+    "hooks/doc_check_notice.py": "9f430a26f495d38b85ebe5007012e66528695ee56437781a32bf543f9347a14d",
     "hooks/session_close_notice.py": "bc34ca2a716369d93b973cf0a1615bd529723fac330529e4dbf2611075c71ba8",
     "hooks/session_handoff_notice.py": "7d24d67fd1b78a47e148d509cd83a7d48ae01193e93040ad188d0b66e4c0b08c",
     "scripts/check_all.py": "b4ba7673017bd850ce4d7e6c3a0d759ce99b75357d3cf409670b15c0a5d3f0f7",
     "scripts/check_docs.py": "e45d5988ea065748637b1d927b96b3644b59397190c15499e28d2f69480a7cd5",
-    "scripts/check_change_contract.py": "5c57430ab929d3fe75dadf3f5a47ab5c21eec4e03a4ff78b7684879fd852ce5b",
+    "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "scripts/check_answer.py": "c415918cc69d9a2f9e550fdfc83f789ca0ee2c2f74ad4ed7e18be799daec289f",
     "scripts/gen_tags.py": "7c5a112a5b1dc1631aa21f4afd80c70c25810d130c74e9da589be8cb85433adc",
@@ -101,7 +101,7 @@
     "documents/SDD/020_SDD_rule_monitoring/060_helper.md": "76b2aba2b507a6b91e1681ea434edb8a6b69f84d0ce0f59602234586cfa3bcf1"
   },
   "documents/Implementation/rule_monitoring/hooks/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "b06230302b721236a3c10616b3bcc6b1e58e2bdd6d7771c0360e6e48cd343f77",
+    "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "61aa490838bf63008574b10ff70b0fec7d769e26033efc32bdc6d72250114d09",
     "documents/SDD/020_SDD_rule_monitoring/033_hook_code.md": "51c0c933617bd3ce0661f46f0099382f2f418f461e8d883350e2c2e7740d982b",
     "documents/SDD/020_SDD_rule_monitoring/034_hook_session.md": "7ae9f5e80ebf00aafefa3d764e2fb79fc1a2a3005c493c383a5d144372f3a5f3"
   },
@@ -109,7 +109,7 @@
     "documents/SDD/020_SDD_rule_monitoring.md": "13153e97b289fabf09e6f5134e70dced1dc2a7d11280060f74e7909f117b7a13"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "05f7c2eacb57fddcea1db1d3023ce44bf77a2773c04d107e273274e4bffc8d38",
+    "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "84465d837ea798b7a304b1868dec52fa43861a9768c1441676838109242c9c69",
     "documents/change_contract.common.yaml": "aea1b34cd8fac3f75f8acfb7af937dba895321861ed67d1e12200f3835ee1db0"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
@@ -150,7 +150,7 @@
     "tests/": "7651ba8de736637df326e0693997a5a1bc286498e0f3f6e2b6da5873e6ed387c"
   },
   "documents/Reference/change_contract_internals.md": {
-    "scripts/check_change_contract.py": "5c57430ab929d3fe75dadf3f5a47ab5c21eec4e03a4ff78b7684879fd852ce5b",
+    "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
     "documents/change_contract.common.yaml": "aea1b34cd8fac3f75f8acfb7af937dba895321861ed67d1e12200f3835ee1db0",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
@@ -177,7 +177,7 @@
     "scripts/check_answer.py": "c415918cc69d9a2f9e550fdfc83f789ca0ee2c2f74ad4ed7e18be799daec289f"
   },
   "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": {
-    "hooks/doc_check_notice.py": "7a7b50270dd6c49d099cc13ccd4993ff6be00393ea9c86dd70d6bfaa02fd99f6",
+    "hooks/doc_check_notice.py": "9f430a26f495d38b85ebe5007012e66528695ee56437781a32bf543f9347a14d",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_docs.py": "e45d5988ea065748637b1d927b96b3644b59397190c15499e28d2f69480a7cd5"
   },
@@ -195,7 +195,7 @@
     "hooks/session_handoff_notice.py": "7d24d67fd1b78a47e148d509cd83a7d48ae01193e93040ad188d0b66e4c0b08c"
   },
   "documents/SDD/020_SDD_rule_monitoring/040_relation.md": {
-    "scripts/check_change_contract.py": "5c57430ab929d3fe75dadf3f5a47ab5c21eec4e03a4ff78b7684879fd852ce5b",
+    "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "documents/change_contract.common.yaml": "aea1b34cd8fac3f75f8acfb7af937dba895321861ed67d1e12200f3835ee1db0"
   },

@@ -704,6 +704,68 @@ class EditionBumpAlert(unittest.TestCase):
             r.write("documents/Works/x/work_task.md", "# 진척 — 고쳤다.")
             self.assertNotIn(CODE_RULE, r.fired())
 
+    # ── answered_by — 「안 올린다」도 판단이다 (2026-09-10 · SR-110) ────────────
+    #    🔴 then 만으로는 이 갈래가 «영영 안 접힌다» — 안 올리기로 정하면 고칠 문서가 없다.
+
+    def test_안_올린다고_적으면_침묵한다(self):
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/Works/x/work_task.md", "# 진척\n")
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write("documents/Works/x/work_task.md",
+                    "# 진척\n판을 올리지 않는다 — 표기 정리라 따르는 쪽이 달라지지 않는다.\n")
+            self.assertNotIn(SPEC_RULE, r.fired())      # 깨어나지도 «않는다»
+
+    def test_코드_규칙도_안_올린다로_닫힌다(self):
+        with _Repo() as r:
+            r.write("scripts/check_docs.py", "X = 1\n")
+            r.write("documents/Works/x/walkthrough.md", "# 보고\n")
+            r.commit()
+            r.write("scripts/check_docs.py", "X = 2\n")
+            r.write("documents/Works/x/walkthrough.md", "# 보고\n판 올림 없음 — 동작이 같다.\n")
+            self.assertNotIn(CODE_RULE, r.fired())
+
+    def test_Implementation_의_Phase_에_적어도_닫힌다(self):
+        """작업 단위가 `Works` 만이 아니다 — Feature 는 Phase 가 닫힌다(체계 §4.8.7)."""
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/Implementation/u/f/feature_task/phase_01.md", "# P1\n")
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write("documents/Implementation/u/f/feature_task/phase_01.md",
+                    "# P1\n판을 올리지 않는다 — 내부 표기만 바뀌었다.\n")
+            self.assertNotIn(SPEC_RULE, r.fired())
+
+    def test_작업_문서를_고쳐도_판정이_없으면_뜬다(self):
+        """🔴 «파일을 고쳤나» 가 아니라 «그 판정을 적었나» 다 — 오탐의 반대쪽."""
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/Works/x/work_task.md", "# 진척\n")
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write("documents/Works/x/work_task.md", "# 진척\n- [x] 1단계 끝\n")
+            self.assertIn(SPEC_RULE, r.pending())
+
+    def test_작업_문서_밖에_적으면_안_닫힌다(self):
+        """판정은 «작업 문서» 에 남긴다 — 아무 데나 적어서 닫히면 흔적을 못 찾는다."""
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/Reference/memo.md", "# 메모\n")
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write("documents/Reference/memo.md", "# 메모\n판을 올리지 않는다.\n")
+            self.assertIn(SPEC_RULE, r.pending())
+
+    def test_기존_규칙은_answered_by_에_영향받지_않는다(self):
+        """🔴 새 키는 «선택» 이다 — 안 쓴 규칙의 동작이 바뀌면 안 된다."""
+        with _Repo() as r:
+            r.write("documents/Works/x/work_task.md", "# 진척\n")
+            r.commit()
+            r.write("documents/Works/x/work_task.md",
+                    "# 진척\n판을 올리지 않는다.\n- [x] 끝\n")
+            self.assertIn("work-task-updated", r.fired())
+
 
 if __name__ == "__main__":
     unittest.main()

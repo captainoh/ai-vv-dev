@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-10 | `v8.197` | [계약이 «이미 답했다» 를 볼 수 있게 한다 (`answered_by`)](Changelog/change_log_2026-09-10_v8.197_answered_by.md)<!--r828982061629--> | `check_change_contract.py` — `when.answered_by` **신설(선택)** · `doc_check_notice.py` |
 | 2026-09-10 | `v8.196` | [판을 «언제» 올리나를 규격이 정한다](Changelog/change_log_2026-09-10_v8.196_edition_bump_rule.md)<!--r895973372305--> | **[체계 §13]<!--r795932179997--> 신설** · `130_edition.md` · `README.md` 지도 · `980_glossary.md` |
 | 2026-09-09 | `v8.195` | [절번호를 사람 칸에 두지 않고, `auto` 를 빈칸으로 남기지 않는다](Changelog/change_log_2026-09-09_v8.195_no_blank_auto.md)<!--r727028073866--> | [체계 §5.3.1]<!--r813540782699--> · `042_non_chain.md` |
 | 2026-09-09 | `v8.194` | [별명이 «세 조각» 이 되고 원천이 사전 하나로 모인다](Changelog/change_log_2026-09-09_v8.194_alias_three_parts.md)<!--r499565761087--> | [체계 §5.3.1]<!--r813540782699--> · `templates.md` · `migration_table.md` |

@@ -280,6 +280,15 @@ rules:
     title: 규격 조각을 고쳤다 — 판을 올릴지 «판정» 했나
     when:
       files: ["documents/documentation_system/*.md"]
+      answered_by:
+        # 「안 올린다」도 판단이다(체계 §13.5). 그 한 줄이 작업 문서에 있으면 침묵한다 — SR-110.
+        # then 은 이행표 하나뿐이라, 안 올리기로 정하면 «고칠 문서가 없어» 영영 안 접힌다.
+        files:
+          - 'documents/Works/**'
+          - 'documents/Implementation/**'
+        content_re:
+          - '판(을|은)?\s*(안\s*올린다|올리지\s*않는다|올리지\s*않음|올리지\s*않기로)'
+          - '판\s*올림\s*(없음|안\s*함|보류|하지\s*않는다)'
     then:
       - path: documents/documentation_system/migration_table.md
         what: |
@@ -311,6 +320,15 @@ rules:
       files:
         - "scripts/*.py"
         - "hooks/*.py"
+      answered_by:
+        # 「안 올린다」도 판단이다(체계 §13.5). 그 한 줄이 작업 문서에 있으면 침묵한다 — SR-110.
+        # then 은 이행표 하나뿐이라, 안 올리기로 정하면 «고칠 문서가 없어» 영영 안 접힌다.
+        files:
+          - 'documents/Works/**'
+          - 'documents/Implementation/**'
+        content_re:
+          - '판(을|은)?\s*(안\s*올린다|올리지\s*않는다|올리지\s*않음|올리지\s*않기로)'
+          - '판\s*올림\s*(없음|안\s*함|보류|하지\s*않는다)'
     then:
       - path: documents/documentation_system/migration_table.md
         what: |

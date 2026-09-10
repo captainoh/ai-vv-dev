@@ -269,6 +269,18 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
                     continue
                 if content_re and not any(p.search(blob) for p in content_re):
                     continue
+            # answered_by 를 더했다 (2026-09-10 · SR-110). 물음에 답하는 길이 «둘» 인데
+            #    then 은 «모두» 충족이라 「둘 중 하나」를 못 쓴다. exclude 는 트리거를 빼고
+            #    content_re 는 «트리거 파일» 만 보므로, 다른 파일에 적힌 답을 못 본다.
+            #    판 올림 환기가 그 형태다 — 「안 올린다」로 정하면 고칠 문서가 «없어서»
+            #    then 만으로는 영영 안 접힌다. 그 판정을 작업 문서에 한 줄 적으면 침묵한다.
+            #    when 에 둔 근거는 뜻이다 — then 은 「아직 할 일」이고 이것은 「이미 답했다」다.
+            if ans := when.get("answered_by"):
+                pats = [re.compile(x, re.M) for x in (ans.get("content_re") or [])]
+                hit = _matches(ans.get("files") or [], files)
+                if pats and hit and any(
+                        q.search(changed_text(root, f, base)) for f in hit for q in pats):
+                    continue
         # 트리거 파일 중 가장 최근 수정 시각 — git 이 못 보는 경로의 판정 기준
         trig_mtime = max((_mtime(root, f) for f in trig), default=0.0)
         items = []

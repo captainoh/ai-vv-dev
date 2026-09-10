@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-08
+updated: 2026-09-10
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -58,7 +58,7 @@ documents/SDD/
 └─ 020_SDD_rule_monitoring/
     ├─ 010_categories.md     §1              무엇을 감시하는가 — 다섯 범주
     ├─ 020_overview.md       §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
-    ├─ 031_hook_doc.md       §3 도입·3.1·3.7  hook H2 와 신설 환기 확장
+    ├─ 031_hook_doc.md       §3 도입·3.1·3.7  hook H2 — 신설 환기 · 마감 환기(§3.7.1)
     ├─ 032_hook_answer.md    §3.2            hook H5 — 답변 검사기
     ├─ 033_hook_code.md      §3.3·§3.4·§3.8·§3.9 hook H3·H7·H8 — Stop 시점의 세 판정
     ├─ 034_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
@@ -83,7 +83,7 @@ documents/SDD/
 | §0 | 이행 선언 **포인터** | `Traceability.md` §4.2 (2026-08-28 이사) |
 | §1 | 다섯 범주 · 검사기와 hook 의 구분 | [010_categories](020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> |
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**(§2.4) | [020_overview](020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> |
-| §3.1·§3.7·§3.11·§3.12 | `hook H2`·`H10` — 문서 규격 · 신설 환기 · **문장 검토** · 「누가 고쳤나」 | [031_hook_doc](020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> |
+| §3.1·§3.7·§3.11·§3.12 | `hook H2`·`H10` — 문서 규격 · 신설 환기 · **마감 환기**(§3.7.1) · 문장 검토 · 「누가 고쳤나」 | [031_hook_doc](020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> |
 | §3.2 | `hook H5` — 답변 가독성 | [032_hook_answer](020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> |
 | §3.3·§3.4·§3.8·§3.9·§3.10·§3.13 | `hook H3`·`H7`·`H8`·`H9`·`H11` — `Stop` 시점의 판정 · **저장소 단위 검사**(`H9`) · **닫힌 시점 등재**(`H11`) | [033_hook_code](020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> |
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [034_hook_session](020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> |

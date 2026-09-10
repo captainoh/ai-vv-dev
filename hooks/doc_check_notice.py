@@ -205,6 +205,43 @@ def closing_notice(rel: str) -> list[str]:
             "  (밟았으면 그대로 두면 된다 — «지적» 이 아니라 «환기» 다)"]
 
 
+EDITION_RULES = ("spec-changed-edition-judgment", "code-changed-edition")
+
+
+def edition_notice(root: Path) -> list[str]:
+    """마감 흔적을 보고 «판을 올릴지 정했나» 를 묻는다 (SR-110 · SDD §3.7.1).
+
+    🔴 `check_all` 을 부르지 «않는다». 계약 두 규칙만 in-process 로 본다 —
+       `H9` 가 `check_docs` 에 쓴 것과 같은 수법이다(SDD §3.10).
+    🔴 출력이 «한 줄» 인 이유: `exit 2` 의 짝은 stderr 라 전부 모델 맥락으로 간다.
+       계약 출력 전문은 규칙 하나에 29줄이다(2026-09-10 실측). 근거는 `check_all` 1단계가 갖는다.
+    🔴 침묵 조건 둘은 «엔진» 이 판정한다 — 이행표를 함께 고쳤거나(then) 안 올린다고
+       적었거나(answered_by). 여기서 다시 판정하면 두 벌이 되어 갈라진다.
+    """
+    try:                                           # 검사기를 못 찾으면 관여하지 않는다
+        import check_change_contract as CC         # noqa: PLC0415 — 경로 주입 뒤에야 보인다
+    except Exception:
+        return []
+    paths = [q for q in (CC.COMMON_CONTRACT, root / CC.DEFAULT_CONTRACT) if q.is_file()]
+    if not paths:
+        return []
+    try:
+        contract = CC.load_rules(paths)
+        files = CC.changed_files(root, None)
+        hit = [r for r in CC.evaluate(root, contract, files, None)
+               if r.get("id") in EDITION_RULES and not all(i["done"] for i in r["items"])]
+    except Exception:
+        return []                                  # 판정할 수 없으면 조용히 물러난다
+    if not hit:
+        return []
+    ids = " · ".join(r["id"] for r in hit)
+    return [f"[판올림] 규격이나 검사 코드를 고친 채 작업을 닫는다 — 판을 올릴지 «판정» 했나 ({ids})",
+            "  체계 §13.2 의 네 갈래로 본다 — «따르는 저장소에서 무엇이 달라지나».",
+            "  올린다면 §13.4 의 셋을 함께 — 변경로그 · 본문 판 표기 · 이행표 줄.",
+            "  «안 올린다» 도 판단이다(§13.5) — 작업 문서에 한 줄 남기면 이 물음이 닫힌다.",
+            "  · 근거와 목록은 `check_all` 1단계가 갖는다."]
+
+
 def new_doc_notice(rel: str, target: Path) -> list[str]:
     """환기 문구. 🔴 적합 «여부» 를 말하지 않는다 — 볼 곳과 부를 것만 말한다.
 
@@ -285,6 +322,8 @@ def main() -> int:
             print(line, file=sys.stderr)
     if closing:
         for line in closing_notice(rel):
+            print(line, file=sys.stderr)
+        for line in edition_notice(root):          # SR-110 — 판을 올릴지 정했나
             print(line, file=sys.stderr)
     if hits:
         print(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건", file=sys.stderr)

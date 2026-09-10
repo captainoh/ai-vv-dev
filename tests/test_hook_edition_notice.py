@@ -136,6 +136,30 @@ class EditionNotice(unittest.TestCase):
             r.write("documents/documentation_system/050_format.md", SPEC)
             self.assertEqual(r.say(), [])
 
+    def test_절차를_가진_skill_을_이름으로_부른다(self):
+        """🔴 절 번호만 주면 «떠오를 수가» 없다 (SDD §5.3 · SR-36).
+
+        H3 의 실측이 그 근거다 — 알림 90회 발화에 `doc-trace` 호출 1회였고,
+        이름을 넣은 뒤에야 불렸다. 이 시험은 그 이름이 «사라지지 않게» 고정한다.
+        """
+        with _Repo() as r:
+            r.write("documents/documentation_system/migration_table.md", MIG)
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC)
+            out = r.say()
+            self.assertTrue(any(D.EDITION_SKILL in x for x in out),
+                            f"환기가 skill 을 지목하지 않는다: {out}")
+
+    def test_판정_결과를_말하지_않는다(self):
+        """🔴 SR-28 — 기계는 뜻을 못 읽는다. 주는 것은 «절차» 이지 «어느 판정» 이 아니다."""
+        with _Repo() as r:
+            r.write("documents/documentation_system/migration_table.md", MIG)
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC)
+            blob = "".join(r.say())
+            for banned in ("올려야 한다", "올리는 것이 맞", "올릴 필요가 없"):
+                self.assertNotIn(banned, blob)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -328,6 +328,7 @@ tag: t489237488650
 | `edition_drift_alarm` | [규격버전이 밀리면 드러나게 한다](edition_drift_alarm/walkthrough.md)<!--r446240713488--> | 2026-09-08 |
 | `edition_guard_crossrepo` | [왕복 앞의 규격버전 견주기](edition_guard_crossrepo/walkthrough.md)<!--r507547059772--> | 2026-09-07 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
+| `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
 | `eol_across_languages` | [줄끝 규율이 «언어» 를 건너게 한다](eol_across_languages/walkthrough.md)<!--r414885187171--> | 2026-09-09 |

@@ -77,7 +77,7 @@ tag: t299259570106
 | 0035_split_anchor_home_from_axis | `742487096965` |  |  | 수동 | [0035_split_anchor_home_from_axis.md](Decisions/0035_split_anchor_home_from_axis.md) | (파일) | 6 |
 | 0036_link_spec_repo_into_workspace | `506130074308` |  |  | 수동 | [0036_link_spec_repo_into_workspace.md](Decisions/0036_link_spec_repo_into_workspace.md) | (파일) | 5 |
 | 0037_doc_work_rule_measurements | `538761210856` |  |  | 수동 | [0037_doc_work_rule_measurements.md](Decisions/0037_doc_work_rule_measurements.md) | (파일) | 11 |
-| 0038_reject_surface_full_sweep_cadence | `587301608604` |  |  | 수동 | [0038_reject_surface_full_sweep_cadence.md](Decisions/0038_reject_surface_full_sweep_cadence.md) | (파일) | 4 |
+| 0038_reject_surface_full_sweep_cadence | `587301608604` |  |  | 수동 | [0038_reject_surface_full_sweep_cadence.md](Decisions/0038_reject_surface_full_sweep_cadence.md) | (파일) | 3 |
 | 010_SDD_deploy | `993724034032` |  |  | 수동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | (파일) | 24 |
 | 010_categories | `475985684991` |  |  | 수동 | [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md) | (파일) | 3 |
 | 010_notation | `669081998312` |  |  | 수동 | [010_notation.md](documentation_system/010_notation.md) | (파일) | 1 |
@@ -317,7 +317,7 @@ tag: t299259570106
 | Q-167 | `479893449244` | Q-167 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-168 | `457510443399` | Q-168 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-209 | `484083881034` | Q-209 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-214 | `777592486213` | Q-214 |  | 수동 | [entry_2026-09-10_reject_surface_sweep.md](Project_Task/completed_481_510/entry_2026-09-10_reject_surface_sweep.md) | (파일) | 8 |
+| Q-214 | `777592486213` | Q-214 |  | 수동 | [entry_2026-09-10_reject_surface_sweep.md](Project_Task/completed_481_510/entry_2026-09-10_reject_surface_sweep.md) | (파일) | 7 |
 | Q-234 | `228382755580` | Q-234 |  | 수동 | [entry_2026-09-10_syrs_means_and_verification.md](Project_Task/completed_481_510/entry_2026-09-10_syrs_means_and_verification.md) | (파일) | 1 |
 | Q-235 | `718344667063` | Q-235 |  | 수동 | [entry_2026-09-09_tag_alias_derivation.md](Project_Task/completed_451_480/entry_2026-09-09_tag_alias_derivation.md) | (파일) | 1 |
 | Q-236 | `616379102456` | Q-236 |  | 수동 | [entry_2026-09-10_withdraw_y3_candidates.md](Project_Task/completed_481_510/entry_2026-09-10_withdraw_y3_candidates.md) | (파일) | 1 |
@@ -356,7 +356,7 @@ tag: t299259570106
 | SR-108 | `157682536615` | SR-108 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-108 · 별명이 미치는 자리는 «절 닻» 뿐이다 | 5 |
 | SR-109 | `807820605152` | SR-109 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-109 · 판을 올릴지는 «규칙» 이 정한다 — 기억이… | 9 |
 | SR-11 | `314712644277` | SR-11 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-11 · 파괴적 동작 전에는 미리보기를 강제 | 2 |
-| SR-110 | `775485948922` | SR-110 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-110 · 규격을 고친 채 작업을 닫으면 «판을 올릴 … | 31 |
+| SR-110 | `775485948922` | SR-110 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-110 · 규격을 고친 채 작업을 닫으면 «판을 올릴 … | 32 |
 | SR-111 | `581879800610` | SR-111 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-111 · 규격이 든 «예시» 가 그 규격의 판정을 통… | 5 |
 | SR-12 | `581489737230` | SR-12 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-12 · 실패는 이른 시점에 분명하게 드러난다 | 3 |
 | SR-13 | `848351712714` | SR-13 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-13 · 배포·적용 결과를 기계가 점검할 수 있다 | 14 |
@@ -768,7 +768,7 @@ tag: t299259570106
 | completed_391_420 | `479231018917` |  |  | 수동 | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 31 |
-| completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](Project_Task/completed_481_510.md) | (파일) | 15 |
+| completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](Project_Task/completed_481_510.md) | (파일) | 16 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-syrs §3.2 | `841888320866` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 3.2 머리글 표 | 0 |
 | doc-syrs §7 | `337852477275` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 7. 쓰지 않는 것 — 열하나 | 0 |
@@ -1091,6 +1091,7 @@ tag: t299259570106
 | entry_2026-09-10_edition_bump_skill | `378307230963` |  |  | 수동 | [entry_2026-09-10_edition_bump_skill.md](Project_Task/completed_481_510/entry_2026-09-10_edition_bump_skill.md) | (파일) | 1 |
 | entry_2026-09-10_edition_commit_delegation | `968790496087` |  |  | 수동 | [entry_2026-09-10_edition_commit_delegation.md](Project_Task/completed_481_510/entry_2026-09-10_edition_commit_delegation.md) | (파일) | 1 |
 | entry_2026-09-10_edition_sync_refs | `414562495169` |  |  | 수동 | [entry_2026-09-10_edition_sync_refs.md](Project_Task/completed_481_510/entry_2026-09-10_edition_sync_refs.md) | (파일) | 2 |
+| entry_2026-09-10_edition_trigger_generated | `127173838457` |  |  | 수동 | [entry_2026-09-10_edition_trigger_generated.md](Project_Task/completed_481_510/entry_2026-09-10_edition_trigger_generated.md) | (파일) | 1 |
 | entry_2026-09-10_spec_example_check | `430298894535` |  |  | 수동 | [entry_2026-09-10_spec_example_check.md](Project_Task/completed_481_510/entry_2026-09-10_spec_example_check.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](Guide/environment_portability.md) | (파일) | 10 |
 | feature_plan | `181589982462` |  |  | 수동 | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
@@ -1722,6 +1723,7 @@ tag: t299259570106
 | walkthrough | `330144527608` |  |  | 수동 | [walkthrough.md](Works/record_table_column/walkthrough.md) | (파일) | 4 |
 | walkthrough | `332896180787` |  |  | 수동 | [walkthrough.md](Works/syrs_rationale_extract/walkthrough.md) | (파일) | 7 |
 | walkthrough | `333222761867` |  |  | 수동 | [walkthrough.md](Works/design_range_staleness/walkthrough.md) | (파일) | 4 |
+| walkthrough | `334426063042` |  |  | 수동 | [walkthrough.md](Works/edition_trigger_generated/walkthrough.md) | (파일) | 3 |
 | walkthrough | `336067693492` |  |  | 수동 | [walkthrough.md](Works/unit_module_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `343729339556` |  |  | 수동 | [walkthrough.md](Works/typed_manifest_changelog_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `357143241819` |  |  | 수동 | [walkthrough.md](Works/doc_code_consistency_sweep/walkthrough.md) | (파일) | 3 |
@@ -2067,6 +2069,7 @@ tag: t299259570106
 | work_plan | `450986077310` |  |  | 수동 | [work_plan.md](Works/naming_rule_and_rename/work_plan.md) | (파일) | 2 |
 | work_plan | `455756865616` |  |  | 수동 | [work_plan.md](Works/queue_block_cell_form/work_plan.md) | (파일) | 2 |
 | work_plan | `455944366838` |  |  | 수동 | [work_plan.md](Works/handoff_stale_knob/work_plan.md) | (파일) | 5 |
+| work_plan | `458273192670` |  |  | 수동 | [work_plan.md](Works/edition_trigger_generated/work_plan.md) | (파일) | 2 |
 | work_plan | `459516726439` |  |  | 수동 | [work_plan.md](Works/surface_fold_display/work_plan.md) | (파일) | 1 |
 | work_plan | `465516478408` |  |  | 수동 | [work_plan.md](Works/tag_nest_prevention/work_plan.md) | (파일) | 4 |
 | work_plan | `466326868214` |  |  | 수동 | [work_plan.md](Works/tag_alias_model/work_plan.md) | (파일) | 21 |
@@ -2485,6 +2488,7 @@ tag: t299259570106
 | work_task | `823930029903` |  |  | 수동 | [work_task.md](Works/works_placement_audit/work_task.md) | (파일) | 1 |
 | work_task | `825002744301` |  |  | 수동 | [work_task.md](Works/typed_manifest_changelog_split/work_task.md) | (파일) | 3 |
 | work_task | `830326461694` |  |  | 수동 | [work_task.md](Works/staleness_dedup/work_task.md) | (파일) | 2 |
+| work_task | `830373027746` |  |  | 수동 | [work_task.md](Works/edition_trigger_generated/work_task.md) | (파일) | 2 |
 | work_task | `833355429501` |  |  | 수동 | [work_task.md](Works/syrs_item_sections/work_task.md) | (파일) | 1 |
 | work_task | `834939326334` |  |  | 수동 | [work_task.md](Works/naming_rule_and_rename/work_task.md) | (파일) | 2 |
 | work_task | `835128761736` |  |  | 수동 | [work_task.md](Works/prefix_ref_retirement/work_task.md) | (파일) | 2 |

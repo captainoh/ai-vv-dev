@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 495 | 2026-09-10 | [판 올림 환기가 «생성물» 에 울지 않게 했다](completed_481_510/entry_2026-09-10_edition_trigger_generated.md)<!--r127173838457--> | — |
 | 494 | 2026-09-10 | [규격버전 이행 구간에서는 AI 가 커밋한다](completed_481_510/entry_2026-09-10_edition_commit_delegation.md)<!--r968790496087--> | — |
 | 494 | 2026-09-10 | [판 도구가 «다중 루트» 를 알게 했다](completed_481_510/entry_2026-09-10_edition_multi_root.md)<!--r251125752874--> | — |
 | 493 | 2026-09-10 | [생성물도 머리글 표 «선언» 을 갖게 했다](completed_481_510/entry_2026-09-10_module_task_head_table.md)<!--r377223143142--> | — |

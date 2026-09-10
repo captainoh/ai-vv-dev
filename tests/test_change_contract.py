@@ -766,6 +766,43 @@ class EditionBumpAlert(unittest.TestCase):
                     "# 진척\n판을 올리지 않는다.\n- [x] 끝\n")
             self.assertIn("work-task-updated", r.fired())
 
+    def test_생성물만_바뀌면_판올림을_안_묻는다(self):
+        """🔴 생성물은 «규격을 고친 것» 이 아니다 (Q-241).
+
+        실측(2026-09-10 · 최근 60일): 이 규칙이 발동할 커밋 572 중
+        «판을 안 올렸는데 트리거가 생성물뿐» 인 것이 278(49%) 이었다.
+        절반이 소음이면 그 규칙은 곧 무시된다.
+        """
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/documentation_system/Tag.md", "# Tag\n")
+            r.commit()
+            r.write("documents/documentation_system/Tag.md", "# Tag\n| a | b |\n")
+            self.assertNotIn(SPEC_RULE, r.fired())
+
+    def test_규격_조각과_함께면_그대로_묻는다(self):
+        """🔴 exclude 는 «트리거를 빼는» 것이지 규칙을 끄는 것이 아니다."""
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/documentation_system/Tag.md", "# Tag\n")
+            r.commit()
+            r.write("documents/documentation_system/Tag.md", "# Tag\n| a | b |\n")
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            self.assertIn(SPEC_RULE, r.pending())
+
+    def test_ADR_에_적어도_닫힌다(self):
+        """🔴 ADR 하나로 닫는 «기각» 은 작업 폴더를 안 만든다(doc-work §1.1).
+
+        그 자리가 없으면 「안 올린다」를 적을 곳이 없어 규칙이 영영 안 접힌다.
+        """
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/Decisions/0001_x.md", "# ADR\n")
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write("documents/Decisions/0001_x.md", "# ADR\n판을 올리지 않는다.\n")
+            self.assertNotIn(SPEC_RULE, r.pending())
+
 
 if __name__ == "__main__":
     unittest.main()

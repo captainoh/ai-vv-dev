@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 491 | 2026-09-10 | [«사슬을 여나» 를 먼저 묻고, 열면 «층마다 검토» 를 받는다](completed_481_510/entry_2026-09-10_chain_open_and_review.md)<!--r907219668167--> | — |
 | 490 | 2026-09-10 | [규격의 «작성예시» 를 그 규격의 판정기에 먹인다](completed_481_510/entry_2026-09-10_spec_example_check.md)<!--r430298894535--> | — |
 | 489 | 2026-09-10 | [문서가 말한 규약을 코드가 지키는지 «어떻게 재나» 를 조사했다](../Analysis/doc_code_contract_drift.md)<!--r517822143010--> | — |
 | 488 | 2026-09-10 | [`doc-work` §1 을 «밟는 차례» 로 세우고 §4 의 75종 중복을 걷었다](completed_481_510/entry_2026-09-10_doc_work_section_order.md) | — |

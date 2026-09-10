@@ -43,7 +43,7 @@ for m in SPEC_VERIFY.finditer(text):
 | `**검증**: …` | `_y2_bad` | 잴 수 없는 검증 |
 | `**요구**: …` | `MEANS_WORD` | 요구에 든 수단 |
 
-**대상 문서는 `SPEC_EXAMPLE_DOCS` 가 갖는다** — 지금은 `documentation_system/templates.md` 하나다.
+**대상 문서는 `SPEC_EXAMPLE_DOCS` 가 갖는다** — 2026-09-10 기준 `documentation_system/templates.md` 하나다.
 **넓히는 것은 「그 규칙을 재는 판정기가 있나」가 정한다**(§17.1) — 없으면 먹일 것이 없다.
 
 ## 17.3 «시간» 이 들어가지 않는다 (DD-RM-40) [DD-RM-40]<!--t524879907437-->

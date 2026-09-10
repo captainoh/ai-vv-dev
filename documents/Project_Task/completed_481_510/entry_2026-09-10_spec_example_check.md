@@ -12,7 +12,7 @@ tag: t430298894535
 |------|------|
 | **구간** | [481~510차](../completed_481_510.md)<!--r763117701959--> — 색인은 그 문서가 갖는다 |
 | **무엇** | 규격이 든 예시가 **자기 규칙을 통과하나**를 잰다 — 판정 로직은 **빌린다** |
-| **경위** | [Phase 220](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_220.md)<!--r195618830783--> · 조사는 [489차](entry_2026-09-10_doc_code_contract_drift.md) |
+| **경위** | [Phase 220](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_220.md)<!--r195618830783--> · 조사는 [489차](../../Analysis/doc_code_contract_drift.md)<!--r517822143010--> |
 | **성격** | **박제** — 2026-09-10 의 사실이다 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**

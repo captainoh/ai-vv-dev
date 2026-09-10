@@ -637,6 +637,12 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-10** — [Phase 219](feature_task/phase_219.md)<!--r286328893399--> — 열네 단계를 «흩어» 돌린다.
+  실행은 스레드로 던지고 결과를 **자리에 꽂아** `CHECKS` 차례를 지킨다.
+  **「순서에 뜻이 있다」는 «읽는 순서» 였다** — 단계끼리 서로의 결과를 읽지 않는다.
+  문서만 42.8 → **29.6초**. 앞 문서화는 조율형
+  [`check_parallelism`](../../../Works/check_parallelism/work_plan.md)<!--r635290969455--> 이 갖는다.
+
 - **2026-09-09 (5차)** — [Phase 218](feature_task/phase_218.md)<!--r538827955771--> — `SyRS` 요구를
   **소제목으로도 읽고** `검사 D48` 로 그 양식을 잰다(체계 `v8.193`).
   🔴 **파서를 «먼저» 고쳤다** — `_live_reqs()` 는 경계를 못 찾으면 **빈 목록**을 내고

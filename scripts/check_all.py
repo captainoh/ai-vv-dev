@@ -15,6 +15,12 @@
    1·2 는 *"더 고칠 것이 있나"* 를 묻고 3 은 *"고친 것이 규격에 맞나"* 를 묻는다.
    **3 을 먼저 돌리면 뒤에 더 고치게 되어 두 번 돌린다.**
 
+🔴 **그 차례는 «읽는 순서» 다 — 실행은 병렬이다** (2026-09-10 · `Works/check_parallelism`).
+   단계끼리 서로의 결과를 읽지 않고 **전부 읽기 전용**이라, 동시에 돌려도 같은 것을 낸다.
+   **출력과 요약은 위 차례 그대로** 내므로 사람이 읽는 순서는 달라지지 않는다.
+   **실측(2026-09-10)**: 순차 128초 → 병렬 68초. 한 단계씩 돌리면 코어 32개 중 1개만 쓴다.
+   비교·디버깅이 필요하면 `--serial` 로 종전 동작을 낸다.
+
   1) check_change_contract  파일 «사이» 의 약속        여기를 고쳤으면 저기도 봐라
   2) check_doc_staleness    문서가 «근거로 삼은 것»    그 근거가 바뀌었나
   3) check_docs             한 문서의 «상태»          서식 · frontmatter · 배치 · 가독성
@@ -39,8 +45,10 @@
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -253,12 +261,71 @@ def code_changed(root: Path) -> list[str]:
     return hit
 
 
+# 🔴 조각 수의 상한 — 조각마다 pytest 가 새로 뜨는 값(대략 1초)이 있어
+#    무한정 늘리면 그 값이 이득을 먹는다. 실측(2026-09-10)에서 8 이면 충분했다.
+TEST_SHARDS_MAX = 8
+SHARD_GAP = chr(10) * 2          # 조각 출력 사이의 빈 줄
+TALLY = re.compile(r"(\d+) (passed|failed|skipped|xfailed|xpassed|error(?:s)?)")
+
+
+def test_files(root: str) -> list[str]:
+    """`tests/` 의 시험 파일 — 조각을 나누는 단위다.
+
+    🔴 `test_*.py` 만 센다 — `helpers.py`·`mutate.py` 는 수집 대상이 아니다.
+    """
+    d = Path(root) / "tests"
+    return sorted(str(f.relative_to(root)).replace("\\", "/")
+                  for f in d.glob("test_*.py"))
+
+
 def run_tests(root: str) -> tuple[str, int, str]:
-    """`python -m pytest tests -q` — 묶음 안에서 부르는 유일한 «시험» 단계."""
-    p = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q"],
-                       cwd=root, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
-    return TEST_STEP, p.returncode, (p.stdout or "") + (p.stderr or "")
+    """`pytest` — 시험 파일을 «조각으로 나눠 동시에» 돌린다 (2026-09-10).
+
+    🔴 `pytest-xdist` 를 쓰지 «않는다» — 이 저장소는 **선언된 의존성이 없고**
+       `check_all` 은 다른 project 에서도 불린다(`doc-work` §2.7). 하나를 들이면
+       그 저장소 전부가 그것을 갖춰야 하고, 안 갖춘 곳에서는 이 단계가 죽는다.
+       표준 라이브러리로 같은 것을 얻으므로 그 대가를 치를 이유가 없다.
+
+    🔴 `-p no:cacheprovider` 가 «필수» 다 — 조각들이 `.pytest_cache` 를
+       동시에 쓰면 다툰다. 캐시는 이 자리에서 쓰이지도 않는다.
+
+    경위: `Works/check_parallelism` Phase C
+    """
+    files = test_files(root)
+    if len(files) < 2:                      # 조각을 나눌 것이 없다 — 종전대로
+        p = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q"],
+                           cwd=root, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        return TEST_STEP, p.returncode, (p.stdout or "") + (p.stderr or "")
+
+    n = min(TEST_SHARDS_MAX, len(files))
+    # 🔴 라운드로빈으로 나눈다 — 파일 크기가 고르지 않아 앞뒤로 자르면 한 조각만 길어진다.
+    shards = [files[i::n] for i in range(n)]
+
+    def one(shard: list[str]) -> tuple[int, str]:
+        p = subprocess.run([sys.executable, "-m", "pytest", *shard, "-q",
+                            "-p", "no:cacheprovider"],
+                           cwd=root, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+
+    with ThreadPoolExecutor(max_workers=n) as ex:
+        got = list(ex.map(one, shards))
+
+    rc = max(r for r, _ in got)
+    tally: dict[str, int] = {}
+    for _, out in got:
+        for num, kind in TALLY.findall(out):
+            tally[kind] = tally.get(kind, 0) + int(num)
+    line = " · ".join(f"{v} {k}" for k, v in sorted(tally.items())) or "집계 없음"
+    head = f"조각 {n}개로 나눠 돌렸다 — {line}"
+
+    # 🔴 통과하면 «합계 한 줄» 만 낸다 — 조각마다 점 무더기를 내면 화면이 여덟 배가 된다.
+    #    깨진 조각은 «전문» 을 낸다. 어느 조각인지 몰라 다시 돌리는 일이 없게 한다.
+    if rc == 0:
+        return TEST_STEP, rc, head
+    bad = SHARD_GAP.join(out.rstrip() for r, out in got if r != 0)
+    return TEST_STEP, rc, head + SHARD_GAP + bad
 
 
 def run_one(label: str, script: str, args: list[str], root: str) -> tuple[str, int, str]:
@@ -271,13 +338,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="문서 검사 셋을 한 번에 돌린다")
     ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
     ap.add_argument("--quiet", action="store_true", help="요약만 — 각 검사의 본문을 숨긴다")
+    ap.add_argument("--serial", action="store_true",
+                    help="한 단계씩 순차로 — 병렬과 결과를 맞대 볼 때만 쓴다")
     args = ap.parse_args()
 
     ws = find_workspace(Path(args.root))
-    results = []
-    for label, script, opts in CHECKS:
+    # 🔴 «자리» 를 먼저 잡고 결과를 그 자리에 꽂는다 — 끝난 순서와 무관하게
+    #    출력이 CHECKS 차례를 지킨다. 13단계 몫으로 한 칸을 더 둔다.
+    slots: list[tuple[str, int | None, str] | None] = [None] * (len(CHECKS) + 1)
+    jobs: list[tuple[int, str, str, list[str], str]] = []
+    for idx, (label, script, opts) in enumerate(CHECKS):
         if not (HERE / script).is_file():
-            results.append((label, None, f"{script} 이 없다"))
+            slots[idx] = (label, None, f"{script} 이 없다")
             continue
         root = args.root
         need = SKIP_IF_MISSING.get(label)
@@ -285,16 +357,16 @@ def main() -> int:
             if is_spec_repo(Path(root)):
                 # 🔴 규격 저장소에는 그것이 «있어야 한다» — 없으면 개명·이동이다.
                 #    건너뛰면 그 단계가 꺼진 것과 통과가 화면에서 같아진다 ([SR-97]).
-                results.append((label, 1,
-                                f"{need} 이 없다 — 규격 저장소인데 없다. "
-                                "옮겼거나 이름이 바뀌었나? SKIP_IF_MISSING 의 경로를 새 자리로 고친다"))
+                slots[idx] = (label, 1,
+                              f"{need} 이 없다 — 규격 저장소인데 없다. "
+                              "옮겼거나 이름이 바뀌었나? SKIP_IF_MISSING 의 경로를 새 자리로 고친다")
                 continue
             tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE
                     else "이 저장소에는 해당 없음")
-            results.append((label, None, f"{need} 이 없다 — {tail}"))
+            slots[idx] = (label, None, f"{need} 이 없다 — {tail}")
             continue
         if label in SUBTREE_STEPS and not has_subtree(Path(root)):
-            results.append((label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다"))
+            slots[idx] = (label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다")
             continue
         if label in DEPLOY_STEPS and ws is not None:
             opts = ["--deploy-root", str(ws), *opts]
@@ -303,19 +375,44 @@ def main() -> int:
             live = [d for d in axis_dirs() if (Path(root) / d).is_dir()]
             if live:
                 opts = ["--axis-dirs", *live, *opts]
-        results.append(run_one(label, script, opts, root))
+        jobs.append((idx, label, script, opts, root))
 
     # 🔴 13단계는 «스크립트가 아니라 pytest» 라 CHECKS 루프 밖이다 (SDD §2.5).
     #    자리는 마지막이다 — 앞 열둘이 문서를 보고, 이것만 «코드» 를 본다.
+    #    🔴 그러나 실행은 «함께 던진다» (2026-09-10) — 이것이 가장 무거워
+    #       뒤에 붙여 두면 나머지 열넷이 그 시간 안에 숨지 못한다.
+    #       요약에서의 자리는 그대로 마지막이다.
+    test_idx = len(CHECKS)
+    run_test = False
     if not (Path(args.root) / "tests").is_dir():
-        results.append((TEST_STEP, None, "tests/ 가 없다 — 이 저장소에는 해당 없음"))
+        slots[test_idx] = (TEST_STEP, None, "tests/ 가 없다 — 이 저장소에는 해당 없음")
     else:
         touched = code_changed(Path(args.root))
         if not touched:
-            results.append((TEST_STEP, None,
-                            "코드 변경이 없다 — 회귀는 scripts/·tests/ 가 바뀔 때 돈다"))
+            slots[test_idx] = (TEST_STEP, None,
+                               "코드 변경이 없다 — 회귀는 scripts/·tests/ 가 바뀔 때 돈다")
         else:
-            results.append(run_tests(args.root))
+            run_test = True
+
+    if args.serial:
+        for idx, label, script, opts, root in jobs:
+            slots[idx] = run_one(label, script, opts, root)
+        if run_test:
+            slots[test_idx] = run_tests(args.root)
+    else:
+        # 🔴 스레드로 충분하다 — 각 단계가 이미 «별 프로세스» 라 여기서 하는 일은
+        #    그것이 끝나기를 기다리는 것뿐이다. 프로세스 풀을 쓰면 인자를 절이는
+        #    비용만 더 든다.
+        with ThreadPoolExecutor(max_workers=max(len(jobs) + 1, 2)) as ex:
+            futs = {ex.submit(run_one, label, script, opts, root): idx
+                    for idx, label, script, opts, root in jobs}
+            if run_test:
+                futs[ex.submit(run_tests, args.root)] = test_idx
+            for f in as_completed(futs):
+                slots[futs[f]] = f.result()
+
+    # 🔴 자리 순서 그대로 거둔다 — 건너뛴 칸은 빠지고 «차례» 는 남는다.
+    results = [s for s in slots if s is not None]
 
     for label, rc, out in results:
         if not args.quiet and out.strip():

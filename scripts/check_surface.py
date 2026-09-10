@@ -25,6 +25,7 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,6 +37,9 @@ from gen_surface_prompt import (                       # noqa: E402
 from surface_candidates import candidates, live_lines  # noqa: E402
 
 STATE = "documents/.surface_state.json"
+# 🔴 전수 fan-out 에서 자식이 «물었다» 를 부모에게 알리는 표지 (2026-09-10).
+#    rc 로는 갈리지 않는다 — 건너뜀도 0 을 낸다.
+STATE_MARK = "[표면:물었다]"
 LAYER_DIR = {"OCD": "OCD", "SyRS": "SyRS", "SDD": "SDD"}
 
 # 🔴 층은 «경로» 가 정하고 `type` 은 «제외» 를 정한다 (`SDD` §3.11.1).
@@ -459,9 +463,87 @@ def chain_docs(root: Path) -> list[str]:
     return out
 
 
+# 🔴 동시에 부를 «검토자» 수의 기본값 — 밖을 부르는 장치라 상한이 필요하다.
+#    24건을 한꺼번에 던지면 그쪽이 거절할 수 있다. `--jobs` 로 올린다.
+SWEEP_JOBS = 6
+
+
+def sweep_parallel(root: Path, files: list[str], a) -> int:
+    """전수를 «문서별 별 프로세스» 로 동시에 돌린다 (2026-09-10).
+
+    🔴 스레드가 아니라 «프로세스» 다 — 셋이 걸려 있다.
+       (1) 출력이 섞이지 않는다 — 자식마다 자기 stdout 을 갖는다.
+       (2) 상태 파일을 자식이 쓰지 않는다 — 표지로 알리고 부모가 한 번에 쓴다.
+       (3) 로그를 조각으로 갈라 쓴 뒤 부모가 이어 붙인다.
+
+    🔴 «출력은 `files` 차례» 다 — 끝난 순서로 내면 회차와 파일이 섞인다.
+       그 오독이 2026-09-05 에 실제로 났다(`Q-210`).
+
+    경위: `Works/check_parallelism` Phase D
+    """
+    me = str(Path(__file__).resolve())
+    base = [sys.executable, me, "--root", str(root),
+            "--timeout", str(a.timeout), "--defer-state", "--sweep"]
+    if a.cmd:
+        base += ["--cmd", a.cmd]
+    if a.rules_root:
+        base += ["--rules-root", str(a.rules_root)]
+
+    def one(pair: tuple[int, str]) -> tuple[str, int, str, str | None]:
+        i, rel = pair
+        cmd = [*base, "--file", rel]
+        part = f"{a.log}.part{i:03d}" if a.log else None
+        if part:
+            cmd += ["--log", part]
+        p = subprocess.run(cmd, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        return rel, p.returncode, (p.stdout or "") + (p.stderr or ""), part
+
+    jobs = max(1, min(len(files), a.jobs))
+    print(f"[표면] 동시 {jobs}건씩 흩는다")
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        got = list(ex.map(one, enumerate(files)))
+
+    rc = 0
+    asked = []
+    for rel, code, out, _part in got:
+        rc |= code
+        body = []
+        for line in out.splitlines():
+            if line.startswith(STATE_MARK):
+                asked.append(line[len(STATE_MARK):].strip())
+            else:
+                body.append(line)
+        text = chr(10).join(body).rstrip()
+        if text:
+            print(text)
+
+    # 🔴 상태는 «여기서 한 번» 쓴다 — 물은 것만 표시한다(건너뜀은 rc 로 갈리지 않는다).
+    if asked:
+        state = load_state(root)
+        for rel in asked:
+            layer = resolve_layer(rel, root)
+            if layer:
+                mark_seen(root, rel, state, item_digest(a.rules_root or rules_root(), layer))
+        save_state(root, state)
+        print(f"[표면] 상태 갱신 {len(asked)}건")
+
+    # 🔴 로그 조각을 «차례대로» 이어 붙인다 — 조각을 남기면 다음 회차가 헷갈린다.
+    if a.log:
+        main_log = Path(a.log)
+        with main_log.open("ab") as f:
+            for _rel, _code, _out, part in got:
+                q = Path(part) if part else None
+                if q and q.is_file():
+                    f.write(q.read_bytes())
+                    q.unlink()
+        rotate_log(main_log)
+    return rc
+
+
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log: str | None = None, sweep: bool = False,
-            rules: Path | None = None) -> int:
+            rules: Path | None = None, defer_state: bool = False) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
@@ -549,8 +631,15 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
     keep_answer(log, rel, doc, result, out, text, root.name)
-    mark_seen(root, rel, state, digest)
-    save_state(root, state)
+    if defer_state:
+        # 🔴 전수 fan-off 회차에서는 «부모가» 한 번에 쓴다 (2026-09-10).
+        #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —
+        #    각자 자기 시점에 읽은 것을 되쓰기 때문이다.
+        #    표지로 알리고 저장은 넘긴다. 경위: `Works/check_parallelism` Phase D
+        print(f"{STATE_MARK} {rel}")
+    else:
+        mark_seen(root, rel, state, digest)
+        save_state(root, state)
     return 0
 
 
@@ -567,6 +656,14 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=180)
     ap.add_argument("--log", help="«어긋난» 회차의 검토자 원문을 남길 파일 (option)")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
+    ap.add_argument("--jobs", type=int, default=SWEEP_JOBS,
+                    help=f"전수에서 동시에 부를 검토자 수 (기본 {SWEEP_JOBS})")
+    ap.add_argument("--serial", action="store_true",
+                    help="전수를 한 건씩 — 병렬과 맞대 볼 때만 쓴다")
+    ap.add_argument("--sweep", action="store_true",
+                    help="전수 회차다 — 「바뀐 자리」를 보내지 않는다. 부모가 자식에게 준다")
+    ap.add_argument("--defer-state", action="store_true",
+                    help="상태를 «쓰지 않고» 표지로 알린다. 전수 fan-out 의 자식이 쓴다")
     a = ap.parse_args()
     root = a.root.resolve()
 
@@ -580,17 +677,21 @@ def main() -> int:
         #    접은 채로 두면 폴더가 된 설계의 조각 4,980줄이 전수에서 통째로 빠진다.
         files = chain_docs(root)
         print(f"[표면] 전수 — 사슬 파일 {len(files)}건")
-        rc = 0
-        for rel in files:
-            rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
-                          sweep=True, rules=a.rules_root)
-        return rc
+        # 🔴 «순차» 로 남기는 자리가 둘이다 (2026-09-10) — `--dry-run` 은 프롬프트를
+        #    차례로 읽어야 하고, 파일이 하나면 흩을 것이 없다. `--serial` 은 대조용이다.
+        if a.serial or a.dry_run or len(files) < 2:
+            rc = 0
+            for rel in files:
+                rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
+                              sweep=True, rules=a.rules_root)
+            return rc
+        return sweep_parallel(root, files, a)
 
     if not a.file:
         print("--file 또는 --all 이 필요하다")
         return 2
     return run_one(root, a.file, a.cmd, a.timeout, a.dry_run, a.log,
-                   rules=a.rules_root)
+                   sweep=a.sweep, rules=a.rules_root, defer_state=a.defer_state)
 
 
 if __name__ == "__main__":

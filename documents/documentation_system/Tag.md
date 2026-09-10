@@ -323,6 +323,8 @@ tag: t185390181258
 | Q-236 | `616379102456` | Q-236 |  | 수동 | [entry_2026-09-10_withdraw_y3_candidates.md](../Project_Task/completed_481_510/entry_2026-09-10_withdraw_y3_candidates.md) | (파일) | 1 |
 | Q-237 | `106305042779` | Q-237 |  | 수동 | [entry_2026-09-10_doc_work_section_order.md](../Project_Task/completed_481_510/entry_2026-09-10_doc_work_section_order.md) | (파일) | 1 |
 | Q-238 | `608684730927` | Q-238 |  | 수동 | [entry_2026-09-10_edition_bump_reach.md](../Project_Task/completed_481_510/entry_2026-09-10_edition_bump_reach.md) | (파일) | 2 |
+| Q-242 | `251125752874` | Q-242 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-243 | `377223143142` | Q-243 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-25 | `487210364970` | Q-25 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |

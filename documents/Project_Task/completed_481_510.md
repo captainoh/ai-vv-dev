@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 489 | 2026-09-10 | [문서가 말한 규약을 코드가 지키는지 «어떻게 재나» 를 조사했다](../Analysis/doc_code_contract_drift.md)<!--r517822143010--> | — |
 | 488 | 2026-09-10 | [`doc-work` §1 을 «밟는 차례» 로 세우고 §4 의 75종 중복을 걷었다](completed_481_510/entry_2026-09-10_doc_work_section_order.md) | — |
 | 487 | 2026-09-10 | [판을 밟은 뒤 «밖 참조를 맞춘다» 를 걸음으로 세웠다](completed_481_510/entry_2026-09-10_edition_sync_refs.md)<!--r414562495169--> | — |
 | 486 | 2026-09-10 | [검사 실행을 «흩어» 돌리고 낡은 근거 숫자를 바로잡았다](completed_481_510/entry_2026-09-10_check_parallel_run.md)<!--r646121869842--> | — |

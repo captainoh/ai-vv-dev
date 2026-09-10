@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-10 | `v8.200` | [판을 밟은 뒤 «밖 참조를 맞춘다»](Changelog/change_log_2026-09-10_v8.200_edition_sync_refs.md)<!--r631127434483--> | `skills/doc-edition/SKILL.md` §7·§11 · `SDD` §5.3 한 행 |
 | 2026-09-10 | `v8.199` | [검사 묶음과 표면 전수를 «흩어» 돌린다](Changelog/change_log_2026-09-10_v8.199_check_parallel_run.md)<!--r885324454652--> | `scripts/check_all.py` · `scripts/check_surface.py` |
 | 2026-09-10 | `v8.198` | [`doc-edition` 이 판을 «내는 쪽» 도 맡는다](Changelog/change_log_2026-09-10_v8.198_edition_skill_both_sides.md)<!--r483230555960--> | `skills/doc-edition/SKILL.md` **재구성** · `doc-work` §2.0.1<!--r112445614290--> 축소 · 판 올림 환기 문구 |
 | 2026-09-10 | `v8.197` | [계약이 «이미 답했다» 를 볼 수 있게 한다 (`answered_by`)](Changelog/change_log_2026-09-10_v8.197_answered_by.md)<!--r828982061629--> | `check_change_contract.py` — `when.answered_by` **신설(선택)** · `doc_check_notice.py` |

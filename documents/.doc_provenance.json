@@ -120,7 +120,7 @@
     "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "0a552f3ccc4625bfd1816f01bf2e9180f281ec1908c489486f53409348ed26be"
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "24edcdee21442fd3a243749ece4428433301200483dd2719b48ca73496da1119",
+    "documents/SDD/030_SDD_skills.md": "28a8beb03713d335d0466222ec783b5ad2bc535bd28ff694081d33f4353bdd46",
     "skills/doc-work/SKILL.md": "29550e34f4551bda8289b604c81c79a6df1e5b6a9524df889c9dab56d22bac12",
     "skills/doc-verify/SKILL.md": "87b1a687e6f6337f4218710e920c8ae3d90f1d256c38e78419ece99e9e0d46ec",
     "skills/doc-place/SKILL.md": "82876cec306f2a9837757aca50d5002a58dd967a45034ce202fbc030143321ba",
@@ -130,7 +130,7 @@
     "skills/doc-ocd/SKILL.md": "539f9ce90cc42ff094564726f148c9ab08ad9b4493eb7d43d6c8906cbd5c47b2",
     "skills/doc-syrs/SKILL.md": "4dae4bae0f496266a0b0e688d3ba39bc89afebcff55c237f46f9b90206ac1710",
     "skills/doc-sdd/SKILL.md": "9701c3e1f3e9ec9ac6d2144b1babb83cd780e579920429ac8b8eff219bb65081",
-    "skills/doc-edition/SKILL.md": "25952d35461aca1507b6af07f1cc97df35b681cdb64b11ba817c40941cff4108"
+    "skills/doc-edition/SKILL.md": "056f592c51d2e8980cc02b7beee0580eae4f99b4f79531ff14af6087cd1285d7"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",

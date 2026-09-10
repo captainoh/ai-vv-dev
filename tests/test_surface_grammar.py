@@ -88,15 +88,6 @@ def test_y2_flags_only_rows_whose_check_cell_is_none_of_three():
     assert not any("SR-03" in l for l in got)  # 분석 링크
 
 
-def test_y3_flags_pairs_inside_one_band():
-    c = sc.candidates(SYRS, "SyRS")
-    lines = {i: l for i, l in sc.live_lines(SYRS)}
-    got = {lines[i] for i in c.get("Y3", [])}
-    assert any("SR-11" in l for l in got)
-    assert any("SR-12" in l for l in got)
-    assert not any("SR-01" in l for l in got)   # 대역이 다르다
-
-
 def test_o1_keeps_flow_lines_that_carry_a_rule():
     """흐름 줄도 «갈래·기준» 을 안으면 후보다 — 실측이 낸 구멍이다(OCD L201)."""
     text = OCD.replace(

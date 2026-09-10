@@ -112,6 +112,8 @@ VAGUE = re.compile(r"적절히|잘\s|충분히|가능한\s한|되도록")
 TEST_ID = re.compile(r"\bIT-\d")
 WORD = re.compile(r"[가-힣]{2,}")
 SR_ROW = re.compile(r"\bSR-(\d+)")
+# 🔴 아래 둘은 `Y3` 회수(2026-09-10)로 «쓰이지 않는다» — 지우지 않고 남긴다.
+#    되살릴 때 그때의 값을 알아야 하고, 값이 사라지면 무엇이 바뀌었는지 못 잰다.
 BAND = 10          # 대역 폭 — 「대역이 주제를 지킨다」(체계 §4.3.3)
 SHARE = 3          # 낱말을 이만큼 나눠 가지면 겹쳐 «보인다»
 
@@ -197,7 +199,14 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
         #    어디를 짚어도 후보 안이 되어 후보가 없는 것과 같다.
         c["Y1"] = [i for i, l in lines if MEANS_WORD.search(l)]
         c["Y2"] = sorted({v for _, _, _, v, chk in _syrs_items(lines) if _y2_bad(chk)})
-        c["Y3"] = _y3_pairs(lines)
+        # 🔴 `Y3` 는 후보를 두지 «않는다» (2026-09-10 회수 · 사용자 판정).
+        #    겹침은 «뜻» 이라 글자로 못 잰다 — 사람·AI 가 문맥으로 판정한다.
+        #    실측(2026-09-10 · SyRS 110건): 사람이 「~와 다르다」로 밝힌 24쌍을
+        #    정답지로 삼으면 **정밀도 4% · 재현율 29%** 였고, 겹침을 만든 낱말
+        #    1위가 「않는다」 2위가 「다르다」 3위가 「저쪽은」 이었다 —
+        #    🔴 «가르는 문장» 을 쓴 요구들이 그 낱말로 서로를 짚었다(자기부정).
+        #    사람 쌍 24 중 17 이 «대역 밖» 이라 대역 제한도 재현율을 깎았다.
+        #    되살리려면 «낱말» 이 아닌 축이 필요하다 — 경위는 Phase 28.
         c["Y4"] = sec_lines("미작성")
         c["Y5"] = [i for i, l in lines if "충족" in "".join(
             t for t, (a, b) in secs.items() if a <= i <= b) and any(ch.isdigit() for ch in l)]
@@ -281,20 +290,3 @@ def _y2_bad(check: str) -> bool:
     if VAGUE.search(check) or TEST_ID.search(check):
         return True
     return not (MEASURE.search(check) or REPRO.search(check) or LINKED.search(check))
-
-
-def _y3_pairs(lines: list[tuple[int, str]]) -> list[int]:
-    """같은 대역 안에서 낱말을 나눠 갖는 쌍의 «자리» (체계 §4.3.3).
-
-    🔴 쌍이 있는 것 자체는 위반이 아니다 — 「가르는 문장」이 있는지는 사람이 본다.
-    """
-    rows = [(a, n // BAND, set(WORD.findall(req))) for a, n, req, _, _ in _syrs_items(lines)]
-    out = set()
-    for a in range(len(rows)):
-        for b in range(a + 1, len(rows)):
-            if rows[a][1] != rows[b][1]:
-                continue
-            if len(rows[a][2] & rows[b][2]) >= SHARE:
-                out.add(rows[a][0])
-                out.add(rows[b][0])
-    return sorted(out)

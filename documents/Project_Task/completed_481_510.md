@@ -18,4 +18,5 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 482 | 2026-09-10 | [표면 검사 `Y3` 의 후보 규칙을 회수했다](completed_481_510/entry_2026-09-10_withdraw_y3_candidates.md)<!--r616379102456--> | — |
 | 481 | 2026-09-10 | [요구에서 «수단» 을 걷고 검증을 관찰 가능하게 바꿨다](completed_481_510/entry_2026-09-10_syrs_means_and_verification.md)<!--r228382755580--> | — |

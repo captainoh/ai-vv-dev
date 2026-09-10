@@ -2095,6 +2095,9 @@ def _code_types() -> dict:
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
         "D26": frozenset({"ocd"}),
         "D48": frozenset({"syrs"}),   # 요구 소제목의 필수 항목 — D26 의 짝이다
+        # 🔴 `D49` 는 «계열이 없다» — 규격 문서 하나를 재므로 층에 안 매인다.
+        #    빈 집합을 두면 `D28` 이 «어느 층 skill 에도 요구하지 않는다» 로 읽는다.
+        "D49": frozenset(),          # 규격의 작성예시 — 층 밖이다
         "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         # 🔴 «조각» 이 대상이나 계열은 하나가 아니다 — 규칙서는 `rule_file`,
@@ -6509,13 +6512,59 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_deploy_declarations(root)
     findings += check_head_slots(root, docs)
     findings += check_section_numbers(root, docs_dir)
+    findings += check_spec_examples(root, docs)
     return findings
+
+
+# ── D49 «자기 예시» — 규격이 든 예시를 그 규격의 판정기에 먹인다 ────────────
+#   🔴 **새 판정 로직을 두지 않는다.** 예시를 떼어 «이미 있는» 판정기에 넘긴다.
+#      두 벌을 만들면 규칙이 바뀔 때 예시 쪽만 낡아, 막으려던 것을 그대로 낳는다.
+#   🔴 계기는 실사고 셋이다 (2026-09-09~10 · `Analysis/doc_code_contract_drift.md`) —
+#      규칙은 옳게 적혀 있는데 **그 규칙이 든 예시가 규칙을 어기고** 있었다.
+#      본보기는 파급이 가장 크다 — 낡으면 사본 하나가 아니라 «앞으로 쓸 모든 문서» 가 틀린다.
+#   🔴 변경 계약도 신선도도 이것을 못 잡았다 — 둘 다 «함께 고쳤나» 를 묻고
+#      «무엇으로 고쳤나» 는 안 묻는다. **이 검사만 시간이 안 들어간다.**
+SPEC_EXAMPLE_DOCS = ("documentation_system/templates.md",)
+SPEC_VERIFY = re.compile(r"^\*\*검증\*\*:\s*(.+?)\s*$", re.M)
+SPEC_REQUIRE = re.compile(r"^\*\*요구\*\*:\s*(.+?)\s*$", re.M)
+
+
+def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
+    """D49 규격이 든 «작성예시» 가 그 규격의 판정을 통과하나.
+
+    🔴 판정기를 «빌려 온다» — `surface_candidates` 가 정본이다.
+       없으면 조용히 건너뛴다 — 그 축이 없는 저장소가 있다(`SR-97` 과 같은 자).
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from surface_candidates import MEANS_WORD, _y2_bad
+    except ImportError:
+        return []
+    out: list[Finding] = []
+    for rel in SPEC_EXAMPLE_DOCS:
+        f = root / docs / rel
+        if not f.is_file():
+            continue
+        text = f.read_text(encoding="utf-8")
+        for pat, judge, why, fix in (
+            (SPEC_VERIFY, _y2_bad, "작성예시의 «검증» 이 잴 수 없다",
+             "측정값·재현 절차·분석 링크 중 하나로 (체계 §4.3.2)"),
+            (SPEC_REQUIRE, lambda v: bool(MEANS_WORD.search(v)),
+             "작성예시의 «요구» 에 수단이 들어왔다",
+             "「어떻게」는 설계가 갖는다 — 예시가 본보기가 된다"),
+        ):
+            for m in pat.finditer(text):
+                if judge(m.group(1)):
+                    n = text.count(chr(10), 0, m.start()) + 1
+                    out.append(Finding("D49", f"{docs}/{rel}", n,
+                                       f"{why} — {m.group(1)[:40]}", fix))
+    return out
 
 
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6572,6 +6621,7 @@ CODE_DESC = {
     "D46": "규격버전이 밀렸다",
     "D47": "배포되는 자산의 파일 지목이 열쇠가 없거나 죽었다",
     "D48": "요구 소제목에 필수 항목이 없다",
+    "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",

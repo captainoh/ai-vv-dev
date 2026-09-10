@@ -163,6 +163,10 @@ def index_of(module: str, section: str, files: dict[str, str]) -> str:
             f"updated: {max((n.split('_')[1] for n in names), default='')}\n"
             f"status: reviewed\n---\n\n"
             f"# 완료 이력 — {section_title(section)} · `{module}` 몫\n\n"
+            # 🔴 머리글 표 «선언» — `검사 D44` 가 오류로 잰다. 이 산출물의 `type` 은
+            #    `completed` 라 «손으로 쓰는» 완료 항목과 같아
+            #    `_is_generated()` 의 면제를 못 받는다 — 찍는 쪽이 넣는 것이 맞다.
+            f"<!--tag:head_table-->\n"
             f"| 항목 | 내용 |\n|------|------|\n"
             f"| **진입점** | [`module_task`](../{MODULE_ENTRY}) |\n"
             f"| **성격** | **생성물**이다 — 상위의 항목 파일에서 만들어진다 |\n\n"

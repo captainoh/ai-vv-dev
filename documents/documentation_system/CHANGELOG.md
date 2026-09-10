@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-10 | `v8.203` | [생성물도 머리글 표 «선언» 을 갖는다](Changelog/change_log_2026-09-10_v8.203_module_task_head_table.md)<!--r874215741230--> | `gen_module_task.py` — 산출물에 `<!--tag:head_table-->` 를 찍는다 |
 | 2026-09-10 | `v8.202` | [사슬을 «여나» 를 먼저 묻고, 열면 «층마다 검토» 를 받는다](Changelog/change_log_2026-09-10_v8.202_chain_open_and_review.md)<!--r974455298559--> | `skills/doc-work/SKILL.md` §1.3 재작성 · §1.4 첫 줄 · §2.0 되짚기 |
 | 2026-09-10 | `v8.201` | [`doc-work` §1 이 «밟는 차례» 를 따른다](Changelog/change_log_2026-09-10_v8.201_doc_work_section_order.md)<!--r682575198714--> | `skills/doc-work/SKILL.md` §1 재배치 · §4 지목화 · `CODE_REGISTRIES` |
 | 2026-09-10 | `v8.200` | [판을 밟은 뒤 «밖 참조를 맞춘다»](Changelog/change_log_2026-09-10_v8.200_edition_sync_refs.md)<!--r631127434483--> | `skills/doc-edition/SKILL.md` §7·§11 · `SDD` §5.3 한 행 |

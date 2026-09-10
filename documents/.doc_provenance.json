@@ -52,7 +52,7 @@
     "scripts/gen_tags.py": "7c5a112a5b1dc1631aa21f4afd80c70c25810d130c74e9da589be8cb85433adc",
     "scripts/gen_changelog_index.py": "4f07ba2eaa61727e16b9cde5e101b7ced9177b7898e1cbc1f52530bb14aa820d",
     "scripts/gen_work_task_index.py": "97685927421437e20b4015636bc881159a14e9a400de0260b0d2d91c3b65fcb0",
-    "scripts/gen_module_task.py": "803ed3aba7007567c76c375e26fbc9144d28bcb3e34c4fa6fd4bc49c52a4cef2",
+    "scripts/gen_module_task.py": "09c7b173f3af14fd32cd1b542276e0fe0969c76da08c3b22f959192c0a2d40b2",
     "scripts/gen_works_index.py": "02071bff3fc4bd86abf52bd52f8dd21307e69304fe511aa0b659e8c226c66f63",
     "scripts/gen_traceability.py": "2a0de7663b68d3f3ee3b7f641c8205912c2a108a5b8135b54e9bfaeb3a943813",
     "scripts/check_surface.py": "67a88a0c3155d87cf036721f10bbeb63385c019cca6abf4f56e6cdf1816943b9"

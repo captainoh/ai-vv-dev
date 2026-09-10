@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-10 | `v8.205` | [판 도구가 «다중 루트» 를 알린다](Changelog/change_log_2026-09-10_v8.205_edition_multi_root.md)<!--r440293877856--> | `edition_step.py` · skill `doc-edition`(함정 5 · §10.1) · `SDD` §3.15 |
 | 2026-09-10 | `v8.204` | [규격버전 이행 구간에서는 «AI 가» 커밋한다](Changelog/change_log_2026-09-10_v8.204_edition_commit_delegation.md)<!--r367397722672--> | `skills/doc-edition/SKILL.md` §6·§7·§7.1·§11 · `OCD` OC-0025<!--r171016481964--> · `directives/common.md` · `CLAUDE.template.md` |
 | 2026-09-10 | `v8.203` | [생성물도 머리글 표 «선언» 을 갖는다](Changelog/change_log_2026-09-10_v8.203_module_task_head_table.md)<!--r874215741230--> | `gen_module_task.py` — 산출물에 `<!--tag:head_table-->` 를 찍는다 |
 | 2026-09-10 | `v8.202` | [사슬을 «여나» 를 먼저 묻고, 열면 «층마다 검토» 를 받는다](Changelog/change_log_2026-09-10_v8.202_chain_open_and_review.md)<!--r974455298559--> | `skills/doc-work/SKILL.md` §1.3 재작성 · §1.4 첫 줄 · §2.0 되짚기 |

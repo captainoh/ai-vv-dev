@@ -35,7 +35,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_migration_table as M            # noqa: E402  구간·이행표 — SSOT
-from check_docs import CONFIG_NAME, EDITION_KEY, _config_data   # noqa: E402
+from check_docs import (CONFIG_NAME, EDITION_KEY, _config_data,   # noqa: E402
+                        doc_roots_or_self)
 
 
 def spec_root() -> Path:
@@ -79,6 +80,44 @@ def remaining(root: Path) -> list[str]:
     return M.span(spec_root(), cur) if cur else []
 
 
+def other_roots(root: Path) -> list[tuple[Path, str, int]]:
+    """이 저장소의 «다른» 문서 루트 — (경로, 저장된 판, 남은 판 수).
+
+    🔴 «알리기만» 한다 — 밟지 않는다. 루트마다 이행 여부가 갈리기 때문이다
+       (실측: `v8.193` 은 `SyRS` 가 없는 subtree 에 해당이 없었다).
+       한 번에 찍으면 «안 밟은 것을 밟았다» 고 기록하게 된다.
+    🔴 판정은 `check_docs.doc_roots_or_self()` 를 그대로 쓴다 — 새 규칙을 만들지 않는다.
+    """
+    try:
+        roots = doc_roots_or_self(root)
+    except Exception:
+        return []
+    me = root.resolve()
+    return [(r, stored(r), len(remaining(r)))
+            for r in roots if r.resolve() != me]
+
+
+def _behind(others: list[tuple[Path, str, int]]) -> list[tuple[Path, str, int]]:
+    """밀린 루트만 — 판이 «없는» 것도 든다(「모름」은 「최신」이 아니다)."""
+    return [x for x in others if x[2] or not x[1]]
+
+
+def print_roots(root: Path, others: list[tuple[Path, str, int]]) -> None:
+    """루트가 여럿일 때만 찍는다 — 하나뿐인 저장소의 화면을 늘리지 않는다."""
+    if not others:
+        return
+    behind = _behind(others)
+    n = len(others) + 1
+    print(f"  🔴 문서 루트 {n}개 — 루트마다 «따로» 밟는다" if behind
+          else f"  문서 루트 {n}개 — 전부 최신이다")
+    for r, v, rest in others:
+        try:
+            name = str(r.relative_to(root))
+        except ValueError:
+            name = r.name
+        mark = f"   ← 남은 판 {rest}개" if rest else ("   ← 🔴 모름" if not v else "")
+        print(f"     {name:<12} {v or '(없다)'}{mark}")
+
 def procedure(version: str) -> str:
     """이행표에서 그 판의 실행 절차 칸."""
     return M.existing(spec_root() / M.TABLE_REL).get(version, "").strip()
@@ -92,13 +131,29 @@ def show(root: Path) -> int:
         print("     없는 것은 «최신» 이 아니라 «모름» 이다 — 밟을 구간을 뽑을 수 없다")
         return 1
     rest = remaining(root)
+    others = other_roots(root)
     print(f"  저장된 규격버전  {cur}")
-    print(f"  남은 판          {len(rest)}개" + (f" — 다음은 {rest[0]}" if rest else " (최신이다)"))
+    # 🔴 「최신이다」는 «모든 루트» 가 최신일 때만 말한다 — 주 루트만 보고 끝냈다가
+    #    subtree 둘이 열두 판 밀린 채 남은 적이 있다(2026-09-10 · `triangle_game`).
+    if rest:
+        tail = f" — 다음은 {rest[0]}"
+    elif _behind(others):
+        tail = " — 🔴 그러나 «이 루트만» 이다"
+    else:
+        tail = " (최신이다)"
+    print(f"  남은 판          {len(rest)}개" + tail)
     d = dirty(root)
     print("  작업 트리        " + ("(git 을 못 읽었다)" if d is None
                                    else "깨끗하다" if not d else f"미커밋 {len(d)}건"))
+    print_roots(root, others)
     return 0
 
+
+def warn_other_roots(root: Path) -> None:
+    """다른 루트가 밀렸으면 한 줄 알린다 — 막지 «않는다»([SR-27])."""
+    behind = _behind(other_roots(root))
+    if behind:
+        print(f"  🔴 다른 문서 루트 {len(behind)}개가 밀렸다 — `--root` 로 «따로» 밟는다")
 
 def nxt(root: Path) -> int:
     cur = stored(root)
@@ -112,6 +167,7 @@ def nxt(root: Path) -> int:
     rest = remaining(root)
     if not rest:
         print(f"[edition] 밟을 것이 없다 — 이미 최신이다 ({cur})")
+        warn_other_roots(root)
         return 0
     v = rest[0]                              # 🔴 «하나만» 낸다 — 몰아 밟으면 한 커밋이 커진다
     print(f"[edition] 다음 판 {v}   (남은 {len(rest)}개 중 하나)")
@@ -119,6 +175,7 @@ def nxt(root: Path) -> int:
     print(f"  실행 절차: {proc}" if proc else
           "  🔴 실행 절차 칸이 비었다 — 이행표를 먼저 채운다")
     print(f"  마치면:    edition_step.py --root {root} --done {v}")
+    warn_other_roots(root)
     return 0
 
 
@@ -131,6 +188,7 @@ def done(root: Path, version: str) -> int:
     print(f"[edition] 규격버전을 적었다: {version} → {CONFIG_NAME}")
     rest = remaining(root)
     print(f"  남은 판 {len(rest)}개" + (f" — 다음은 {rest[0]}" if rest else " (최신이다)"))
+    warn_other_roots(root)
     print("  🔴 지금이 커밋할 때다 — 절차·버전 기록·검사가 «한 커밋» 에 든다(SR-94)")
     return 0
 

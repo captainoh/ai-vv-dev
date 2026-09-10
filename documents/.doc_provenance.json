@@ -83,7 +83,7 @@
     "documents/SDD/040_SDD_documentation_system.md": "64a0fd76e18a799c91524f8ada1230b3327c25facc88e6b3a75e731286e4e61b"
   },
   "documents/Implementation/documentation_system/edition_migration/feature_plan.md": {
-    "documents/SDD/040_SDD_documentation_system.md": "64a0fd76e18a799c91524f8ada1230b3327c25facc88e6b3a75e731286e4e61b",
+    "documents/SDD/040_SDD_documentation_system.md": "5fccc2073dc9ee2935e9c72cd0fa0684bce5b558c11a405c14865142a09ac961",
     "scripts/gen_migration_table.py": "4cc662c00e0850dd703dd0d4998c29fb4b6d2d0fac6492b5c7454b749d59093d"
   },
   "documents/Implementation/documentation_system/seed_tool/feature_plan.md": {

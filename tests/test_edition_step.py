@@ -99,6 +99,57 @@ class EditionStep(unittest.TestCase):
         latest = M.fmt(M.versions(E.spec_root())[-1])
         self.assertTrue(E.procedure(latest))      # 이행표의 그 칸이 채워져 있다
 
+    # ── 다중 루트 — 「알리기」만 한다 (Q-242 · v8.205) ────────────────────────
+
+    def _multi(self, main_v: str, sub_v: str | None) -> Path:
+        """문서 루트 둘짜리 저장소 — 주 루트와 `sub/` 가 각자 판을 갖는다.
+
+        🔴 `find_doc_roots` 는 `git ls-files` 를 본다 — 커밋해야 루트로 잡힌다.
+        """
+        d = _target({E.EDITION_KEY: main_v})
+        for rel in ("documents", "sub/documents"):
+            (d / rel).mkdir(parents=True, exist_ok=True)
+            (d / rel / "README.md").write_bytes(b"# x\n")
+        if sub_v is not None:
+            (d / "sub" / E.CONFIG_NAME).write_bytes(
+                (json.dumps({E.EDITION_KEY: sub_v}, ensure_ascii=False, indent=2)
+                 + "\n").encode("utf-8"))
+        subprocess.run(["git", "add", "-A"], cwd=str(d), check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t",
+                        "commit", "-qm", "roots"], cwd=str(d), check=True)
+        return d
+
+    def test_single_root_reports_no_sibling(self):
+        """루트가 하나뿐인 저장소의 화면을 늘리지 않는다."""
+        r = _target({E.EDITION_KEY: M.fmt(M.versions(E.spec_root())[-1])})
+        self.assertEqual(E.other_roots(r), [])
+
+    def test_other_root_behind_is_seen(self):
+        """🔴 주 루트가 최신이어도 «다른 루트» 가 밀렸으면 그것이 보여야 한다."""
+        vs = [M.fmt(v) for v in M.versions(E.spec_root())]
+        d = self._multi(vs[-1], vs[-4])
+        others = E.other_roots(d)
+        self.assertEqual(len(others), 1)
+        self.assertEqual(others[0][1], vs[-4])
+        self.assertGreater(others[0][2], 0)       # 남은 판이 있다
+        self.assertTrue(E._behind(others))
+
+    def test_missing_key_counts_as_behind(self):
+        """🔴 판이 «없는» 것은 「최신」이 아니라 「모름」이다 — 밀린 것으로 센다."""
+        d = self._multi(M.fmt(M.versions(E.spec_root())[-1]), None)
+        self.assertTrue(E._behind(E.other_roots(d)))
+
+    def test_done_does_not_touch_other_roots(self):
+        """🔴 루트마다 이행 여부가 갈리므로 «한 번에» 적지 않는다.
+
+        실측 근거 — `v8.193`(SyRS 소제목)은 SyRS 가 없는 subtree 에 해당이 없었다.
+        """
+        vs = [M.fmt(v) for v in M.versions(E.spec_root())]
+        d = self._multi(vs[-4], vs[-4])
+        E.done(d, vs[-1])
+        self.assertEqual(E.stored(d), vs[-1])          # 준 루트만 바뀌고
+        self.assertEqual(E.stored(d / "sub"), vs[-4])  # 다른 루트는 그대로다
+
 
 if __name__ == "__main__":
     unittest.main()

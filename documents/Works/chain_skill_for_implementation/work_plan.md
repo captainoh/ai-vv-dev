@@ -45,7 +45,7 @@ source:
 
 ## 3. `doc-impl` — 왜 필요한가
 
-[`doc-work`](../../../skills/doc-work/SKILL.md) §1.6 의 층 표가 마지막 칸에서 **자기를 가리킨다** —
+[`doc-work`](../../../skills/doc-work/SKILL.md) §1.6<!--r194771593753--> 의 층 표가 마지막 칸에서 **자기를 가리킨다** —
 *"`Implementation` → **이 문서**"*.
 
 - 근거: `doc-work` 는 **작업의 앞뒤**를, 층별 skill 은 **그 문서를 어떻게 쓰나**를 맡는다.

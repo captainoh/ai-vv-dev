@@ -2207,7 +2207,9 @@ CODE_REGISTRIES = (
     #    절 번호는 그대로다. 이 경로를 안 고치면 v8.3 이 넣은 「없어도 알린다」가 발화한다.
     ("documents/documentation_system/051_checks.md", "체계 §5.6", "cell1"),
     ("skills/doc-verify/SKILL.md", "doc-verify §3", "cell1"),
-    ("skills/doc-work/SKILL.md", "doc-work §3", "cell1"),
+    # 🔴 `doc-work` 는 2026-09-10 에 «뺐다»(v8.201) — §4 가 전수 표를 걷고
+    #    `doc-verify` §3 을 지목한다. 남겨 두면 여기서만 75종을 요구해 D3 이 쏟는다.
+    #    라벨이 「doc-work §3」이었던 것도 드리프트였다 — 표는 §4 에 있었다.
     # 🔴 SDD §2.3 은 «등재처가 아니다» (2026-08-27 착수 실측) — 그 표의 「문서 단위」
     #    행은 코드를 나열하지 않고 «서식 · 링크 · 가독성» 처럼 낱말로 묶어 적는다.
     #    전수로 대조하면 13종이 «항상» 빠진 것으로 남는 원리적 오탐이다.

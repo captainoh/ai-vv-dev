@@ -19,14 +19,14 @@ source:
 
 ---
 
-**`doc-work` §1.6 의 층 표가 마지막 칸에서 «자기를 가리키고» 있었다** —
+**`doc-work` §1.6<!--r194771593753--> 의 층 표가 마지막 칸에서 «자기를 가리키고» 있었다** —
 *"`Implementation` → 이 문서"*. 사슬은 넷인데 skill 이 셋이었다.
 
 | 무엇 | 값 |
 |---|---|
 | 신설 | `skills/doc-impl/SKILL.md` |
 | 담은 것 | 디렉토리 구조 · 2종만 만든다 · **Phase 가 닫힌다** · `implements` 는 설계 항목 · 조율형 |
-| 등재 | `doc-work` §1.6 · 짝 skill 셋 · `skill_layer_design` 두 곳 · 이 Feature 계획서 |
+| 등재 | `doc-work` §1.6<!--r194771593753--> · 짝 skill 셋 · `skill_layer_design` 두 곳 · 이 Feature 계획서 |
 
 **디렉토리 구조를 그 skill 이 갖는다**(사용자 지시) —
 규격은 `Implementation/<Feature>/` 가 기본이고 `<Unit>/` 한 단이 **선택**인데,

@@ -45,7 +45,7 @@
     "hooks/session_close_notice.py": "bc34ca2a716369d93b973cf0a1615bd529723fac330529e4dbf2611075c71ba8",
     "hooks/session_handoff_notice.py": "7d24d67fd1b78a47e148d509cd83a7d48ae01193e93040ad188d0b66e4c0b08c",
     "scripts/check_all.py": "c464f7dd8b0b041be9ea0158425895bf6d2bf32b06f00b3131e10f6ea78dca75",
-    "scripts/check_docs.py": "e45d5988ea065748637b1d927b96b3644b59397190c15499e28d2f69480a7cd5",
+    "scripts/check_docs.py": "28ac3c9f8b76c9a3d9e1802107f8e87fb90a22b2ee1e5125c9939520d71759f2",
     "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "scripts/check_answer.py": "c415918cc69d9a2f9e550fdfc83f789ca0ee2c2f74ad4ed7e18be799daec289f",
@@ -121,7 +121,7 @@
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "28a8beb03713d335d0466222ec783b5ad2bc535bd28ff694081d33f4353bdd46",
-    "skills/doc-work/SKILL.md": "29550e34f4551bda8289b604c81c79a6df1e5b6a9524df889c9dab56d22bac12",
+    "skills/doc-work/SKILL.md": "975cb8933633dbcec2b693679db4ec0c71915f7c5835c134e68d0304a8281aa7",
     "skills/doc-verify/SKILL.md": "87b1a687e6f6337f4218710e920c8ae3d90f1d256c38e78419ece99e9e0d46ec",
     "skills/doc-place/SKILL.md": "82876cec306f2a9837757aca50d5002a58dd967a45034ce202fbc030143321ba",
     "skills/doc-trace/SKILL.md": "79ff19229366ed8a1a0bd4580ec383e3690bee59a42eda832f5972d8427d3f47",

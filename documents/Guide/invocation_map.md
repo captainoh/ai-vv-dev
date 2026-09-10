@@ -97,7 +97,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | ----------------- | ------------------------------ | ---------------------- |
 | _「지금 뭘로 재고 있어」_   | `check_docs.py --print-config` | ⬜ 없다                   |
 | _「이 저장소 분포 보여 줘」_ | `check_docs.py --metrics`      | ⬜ 없다                   |
-| _「닻 번호 뽑아」_       | `gen_tags.py --mint`           | (`doc-work` §1.7 이 안내) |
+| _「닻 번호 뽑아」_       | `gen_tags.py --mint`           | (`doc-work` §1.7<!--r155400701074--> 이 안내) |
 | _「배포해」_           | `install/sync_all.ps1`         | 🔴 **없다**              |
 | _「규격 저장소를 이어 줘」_ | `install.ps1 -LinkSpecRepoInto` | ([`Guide/adopt`](adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 안내) |
 | _「새 장치에 세워 줘」_ | `bootstrap_profile.ps1 -WorkspaceRoot` | ([환경 이동성](environment_portability.md)<!--r563313518715--> 이 안내) |

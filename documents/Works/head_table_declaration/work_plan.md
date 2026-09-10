@@ -78,7 +78,7 @@ tag: t208970626981
 | 자리 | 무엇 | Phase |
 |---|---|---|
 | `documentation_system/doc_rules` | 규격 넷 | [Phase 159](../../Implementation/documentation_system/doc_rules/feature_task/phase_159.md)<!--r761977946357--> |
-| `skills/doc_procedure` | `doc-work` §1.3 | [Phase 187](../../Implementation/skills/doc_procedure/feature_task/phase_187.md)<!--r983978233153--> |
+| `skills/doc_procedure` | `doc-work` §1.3<!--r450158098393--> | [Phase 187](../../Implementation/skills/doc_procedure/feature_task/phase_187.md)<!--r983978233153--> |
 | `rule_monitoring/doc_checker` | `검사 D44` 오류·「없다」 | [Phase 215](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_215.md)<!--r977975439748--> |
 | `tag_tool/gen_tags` | 축 확대 · 생성물 면제 | [Phase 36](../../Implementation/tag_tool/gen_tags/feature_task/phase_36.md)<!--r362714803160--> |
 

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 488 | 2026-09-10 | [`doc-work` §1 을 «밟는 차례» 로 세우고 §4 의 75종 중복을 걷었다](completed_481_510/entry_2026-09-10_doc_work_section_order.md) | — |
 | 487 | 2026-09-10 | [판을 밟은 뒤 «밖 참조를 맞춘다» 를 걸음으로 세웠다](completed_481_510/entry_2026-09-10_edition_sync_refs.md)<!--r414562495169--> | — |
 | 486 | 2026-09-10 | [검사 실행을 «흩어» 돌리고 낡은 근거 숫자를 바로잡았다](completed_481_510/entry_2026-09-10_check_parallel_run.md)<!--r646121869842--> | — |
 | 485 | 2026-09-10 | [판을 «내는 쪽» 절차를 부를 수 있게 했다](completed_481_510/entry_2026-09-10_edition_bump_skill.md)<!--r378307230963--> | — |

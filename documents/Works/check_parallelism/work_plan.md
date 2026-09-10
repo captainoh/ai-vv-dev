@@ -22,7 +22,7 @@ source:
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > **단계 A 가 나머지를 가른다.** 근거 숫자를 바로잡기 전에 코드를 고치면
-> 요구가 바뀌었을 때 되돌린다([`doc-work`](../../../skills/doc-work/SKILL.md) §1.6).
+> 요구가 바뀌었을 때 되돌린다([`doc-work`](../../../skills/doc-work/SKILL.md) §1.6<!--r194771593753-->).
 
 ---
 

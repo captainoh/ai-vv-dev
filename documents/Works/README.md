@@ -324,6 +324,7 @@ tag: t489237488650
 | `edition_bump_reach` | [판 올림 환기가 «스스로» 오게 한다](edition_bump_reach/walkthrough.md)<!--r962479207778--> | 2026-09-10 |
 | `edition_bump_rule` | [판을 올릴지 «판정하게» 한다](edition_bump_rule/walkthrough.md)<!--r485148884776--> | 2026-09-10 |
 | `edition_bump_skill` | [판을 «내는 쪽» 절차를 부를 수 있게 했다](edition_bump_skill/walkthrough.md)<!--r995021007360--> | 2026-09-10 |
+| `edition_commit_delegation` | [규격버전 이행에서는 AI 가 커밋한다](edition_commit_delegation/walkthrough.md)<!--r159725889171--> | 2026-09-10 |
 | `edition_drift_alarm` | [규격버전이 밀리면 드러나게 한다](edition_drift_alarm/walkthrough.md)<!--r446240713488--> | 2026-09-08 |
 | `edition_guard_crossrepo` | [왕복 앞의 규격버전 견주기](edition_guard_crossrepo/walkthrough.md)<!--r507547059772--> | 2026-09-07 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |

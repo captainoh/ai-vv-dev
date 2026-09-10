@@ -22,7 +22,7 @@
     "install/bootstrap_profile.ps1": "b98a92819fcd9522e6bfb413a8ff6079c22eb8a875e6a3c6996356702423d689",
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba",
     "profiles/mcp/servers.yaml": "0fee1fb9ef41a9bc3eae0fb6453d93ba3f93c3bd7fa957e1cb186385e033755c",
-    "profiles/workspace/CLAUDE.template.md": "db933aec9dd3f81f04d22bd04f27a30dea25cd5f4acd9cbbef3ca9023655474b",
+    "profiles/workspace/CLAUDE.template.md": "6fd725b039d7a486ad89644772140fd50d5e7cba18fd7b6d8c462ab00f5d843e",
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
     ".gitignore": "54531ed6811cb923ff106cd028eafa4e612105c2e9807a5a911841325b55c33a"
   },
@@ -33,7 +33,7 @@
     "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"
   },
   "documents/Guide/invocation_map.md": {
-    "documents/OCD/000_OCD_ai_agent_skills.md": "91851f40371ac30ff77255b577f8c0d75eb13d5f5fe35d2a6e8e5f843cf102c2",
+    "documents/OCD/000_OCD_ai_agent_skills.md": "793cd8256d31d80b2d5a6dada0044e54edc2da31d52e479637b0413141ebeea6",
     "documents/Traceability.md": "2087130d2340ac789edaedf84ef83404107260991a4dad6d5866f9d4072a84a8",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "c464f7dd8b0b041be9ea0158425895bf6d2bf32b06f00b3131e10f6ea78dca75",
@@ -61,7 +61,7 @@
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba",
     "install/bootstrap_profile.ps1": "b98a92819fcd9522e6bfb413a8ff6079c22eb8a875e6a3c6996356702423d689",
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
-    "profiles/workspace/CLAUDE.template.md": "db933aec9dd3f81f04d22bd04f27a30dea25cd5f4acd9cbbef3ca9023655474b"
+    "profiles/workspace/CLAUDE.template.md": "6fd725b039d7a486ad89644772140fd50d5e7cba18fd7b6d8c462ab00f5d843e"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "f8705cc9acba8057db957e602eb2d0cb0fbf78fb09983cdd45643cb3c8397d59",
@@ -77,7 +77,7 @@
   "documents/Implementation/deploy/profile_bootstrap/feature_plan.md": {
     "documents/SDD/010_SDD_deploy.md": "e8293882c3f4d2434ce0d329f96841ed2ea13dd87869975fc0b4d8ccebf5b307",
     "install/bootstrap_profile.ps1": "b98a92819fcd9522e6bfb413a8ff6079c22eb8a875e6a3c6996356702423d689",
-    "profiles/": "dafc3906caeaeb7b4591c6c6dae8df8075faa9bc591fb12966a7131adb3682f7"
+    "profiles/": "b6a7e418baddd8355fb742895ed9078a45534aaa2471014cbb14b13024fcd10f"
   },
   "documents/Implementation/documentation_system/doc_rules/feature_plan.md": {
     "documents/SDD/040_SDD_documentation_system.md": "64a0fd76e18a799c91524f8ada1230b3327c25facc88e6b3a75e731286e4e61b"
@@ -130,7 +130,7 @@
     "skills/doc-ocd/SKILL.md": "539f9ce90cc42ff094564726f148c9ab08ad9b4493eb7d43d6c8906cbd5c47b2",
     "skills/doc-syrs/SKILL.md": "4dae4bae0f496266a0b0e688d3ba39bc89afebcff55c237f46f9b90206ac1710",
     "skills/doc-sdd/SKILL.md": "9701c3e1f3e9ec9ac6d2144b1babb83cd780e579920429ac8b8eff219bb65081",
-    "skills/doc-edition/SKILL.md": "056f592c51d2e8980cc02b7beee0580eae4f99b4f79531ff14af6087cd1285d7"
+    "skills/doc-edition/SKILL.md": "17eae325e8adc7fde88a00ac094236cb013081f10bd30715b4997d86878270c9"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",
@@ -159,8 +159,8 @@
     "documents/Analysis/shared_asset_isolation.md": "c061c7622ea25b9900b681318efa3254c0298fa390c8ef6865566364be8137a9"
   },
   "documents/Reference/claude_session_context.md": {
-    "profiles/workspace/CLAUDE.template.md": "db933aec9dd3f81f04d22bd04f27a30dea25cd5f4acd9cbbef3ca9023655474b",
-    "directives/common.md": "a0d4da761a1924186aecfa60726a617554db2be8681a5b035694a69f22bc38a3",
+    "profiles/workspace/CLAUDE.template.md": "6fd725b039d7a486ad89644772140fd50d5e7cba18fd7b6d8c462ab00f5d843e",
+    "directives/common.md": "2742fb7f92a54fc653737dcf296c24330b954f2000aa4ad8ba99cb9c055095a2",
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09"
   },
   "documents/SDD/000_SDD_ai_agent_skills.md": {
@@ -238,7 +238,7 @@
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "4847eec5c61be608407cfafd136f9deea641db3e464049aa8b36a2937ec4f801",
+    "skills/": "6d6e6f482d7c6bee5df27296c76da691d9ae84baf0ca14b7c1ec813396817081",
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
     "documents/Guide/workflow.md": "86b63d3e0ac62c194d37320b44be26e9ff8b33d76397d7ba5a983957238985e1",
     "documents/Analysis/skill_layer_survey.md": "a8b6572ed8ec6bd604ac8089d26dcaa8ecd4d36cf162b654a06fca4512f2de5c"

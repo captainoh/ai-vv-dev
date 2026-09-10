@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 494 | 2026-09-10 | [규격버전 이행 구간에서는 AI 가 커밋한다](completed_481_510/entry_2026-09-10_edition_commit_delegation.md)<!--r968790496087--> | — |
 | 493 | 2026-09-10 | [생성물도 머리글 표 «선언» 을 갖게 했다](completed_481_510/entry_2026-09-10_module_task_head_table.md)<!--r377223143142--> | — |
 | 492 | 2026-09-10 | [표면 검사를 «전수로 돌릴지» 를 기각했다](completed_481_510/entry_2026-09-10_reject_surface_sweep.md)<!--r777592486213--> | — |
 | 491 | 2026-09-10 | [«사슬을 여나» 를 먼저 묻고, 열면 «층마다 검토» 를 받는다](completed_481_510/entry_2026-09-10_chain_open_and_review.md)<!--r907219668167--> | — |

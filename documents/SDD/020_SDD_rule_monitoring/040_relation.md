@@ -7,6 +7,8 @@ source:
   - scripts/check_change_contract.py
   - scripts/check_doc_staleness.py
   - documents/change_contract.common.yaml
+  - scripts/check_docs.py
+  - scripts/check_answer.py
 ---
 
 # §4 — 관계 검사기 · 변경 계약과 신선도

@@ -305,6 +305,7 @@ tag: t489237488650
 | `design_item_ids` | [설계 항목에 ID 를 준다](design_item_ids/walkthrough.md)<!--r510868410407--> | 2026-08-17 |
 | `design_item_visibility` | [병기된 설계 항목이 사전에 안 보인다](design_item_visibility/walkthrough.md)<!--r966431350912--> | 2026-08-19 |
 | `design_range_staleness` | [설계 항목 «범위» 표기가 낡는 것을 잰다](design_range_staleness/walkthrough.md)<!--r333222761867--> | 2026-08-23 |
+| `doc_code_consistency_fixes` | [감사가 찾은 문서·코드 어긋남을 닫는다](doc_code_consistency_fixes/walkthrough.md)<!--r334691502091--> | 2026-09-10 |
 | `doc_code_consistency_sweep` | [코드↔문서 정합성 보수](doc_code_consistency_sweep/walkthrough.md)<!--r357143241819--> | 2026-08-15 |
 | `doc_consistency_audit` | [문서 정합성 감사 — 2026-07-30 세션 전체 대조](doc_consistency_audit/walkthrough.md)<!--r813158083777--> | 2026-08-02 |
 | `doc_eol_check` | [문서의 줄끝을 검사가 보게 한다](doc_eol_check/walkthrough.md)<!--r808572276769--> | 2026-08-28 |

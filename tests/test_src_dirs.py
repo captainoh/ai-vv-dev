@@ -70,6 +70,7 @@ class TestOutOfListIsReported(unittest.TestCase):
             root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN, extra="app")
             out = C.check_src_coverage(root)
         self.assertEqual(len(out), 1)
+        self.assertEqual(out[0].code, "R6")   # 2026-09-10 에 `R4` 에서 갈랐다
         self.assertIn("검사 범위 밖", out[0].message)
         self.assertIn("app/", out[0].message)
 

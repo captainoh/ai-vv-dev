@@ -2074,7 +2074,7 @@ UNIVERSAL_CODES = (
     "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
     "W10", "W11", "W12", "W13", "W14", "W15", "L1", "L3", "L4",
-    "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D35",
+    "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
     "D41", "D42", "D43", "D44",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
@@ -4316,7 +4316,7 @@ MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
 MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.13.1 · 목표 200 · 1차 래칫)
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
-HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H8` (Q-227)
+HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H1` (Q-227)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
                                  #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
                                  #      값은 그대로 300 이다 — 고친 것은 «재는 방식» 이다.
@@ -4350,7 +4350,7 @@ def abbr_names(root: Path) -> frozenset[str]:
     🔴 «모양» 으로 열지 않는 이유는 판정이 안 되기 때문이다 — `Ad` 가
        *Advertisement* 의 약어인지 기계가 못 가른다. 모양으로 열면 `AD` 와 `ad` 가
        둘 다 옳아져 표기가 갈리고, 그것이 이 규칙이 고치려는 실패 자체다.
-    🔴 검사기를 안 고치고 저장소가 «등록» 한다 — 이 파일은 이미 다섯 가지를 받는다.
+    🔴 검사기를 안 고치고 저장소가 «등록» 한다 — 받는 열쇠 전수는 `config_keys()` 가 갖는다.
     """
     v = (_config_data(root).get("names") or {}).get("abbr")
     if not isinstance(v, list):
@@ -4479,13 +4479,24 @@ def _seclist(root: Path) -> list:
 #      (09-02 저장소 사실 셋 · `task_stale_days` · 09-07 `doc_system_version`).
 #      임계값 절반은 `Thresholds` 가 이미 알므로 «나머지만» 여기 둔다.
 #   🔴 시험도 이 함수를 부른다 — 오라클을 따로 적으면 «같은 자리에서 함께» 낡는다.
+#   🔴 `names.abbr` 만 «2단» 이다 — 점 표기로 적고 `abbr_origins` 가 그 자리를 본다.
+#      2026-09-10 까지 빠져 있었다: 코드가 «읽는» 열쇠인데 화면에 안 나와,
+#      [SR-72] 가 말한 «전수» 가 아니었다(`SDD` §5.1).
+ABBR_KEY = "names.abbr"
 CONFIG_EXTRA_KEYS = ("anchor_home", "anchor_extra",
-                     "src_dirs", "ref_marks", "section_marks", EDITION_KEY)
+                     "src_dirs", "ref_marks", "section_marks",
+                     ABBR_KEY, EDITION_KEY)
 
 
 def config_keys() -> tuple:
     """`.doccheck.json` 이 받는 열쇠 «전수» — 출력과 시험이 «함께» 쓴다 (SR-72)."""
     return Thresholds.value_fields() + CONFIG_EXTRA_KEYS
+
+
+def abbr_origins(root: Path) -> dict[str, str]:
+    """`names.abbr` 이 «어디서 왔나» — 2단이라 바깥 열쇠부터 본다 (SR-72)."""
+    v = (_config_data(root).get("names") or {}).get("abbr")
+    return {ABBR_KEY: (ORIGIN_FILE if isinstance(v, list) else ORIGIN_DEFAULT)}
 
 
 def edition_origin(root: Path) -> dict[str, str]:
@@ -4514,6 +4525,7 @@ def print_config(root: Path, cli: dict) -> int:
     origin.update(anchor_origins(root))
     origin.update(ref_mark_origins(root))
     origin.update(src_dir_origins(root))
+    origin.update(abbr_origins(root))
     origin.update(edition_origin(root))
     cfg = root / CONFIG_NAME
     found = cfg.is_file()
@@ -4536,6 +4548,8 @@ def print_config(root: Path, cli: dict) -> int:
         "src_dirs": " · ".join(src_dirs(root)),
         "ref_marks": _marks_brief(data.get("ref_marks")),
         "section_marks": " · ".join(str(x) for x in _seclist(root)) or "(없다)",
+        # 🔴 «2단» 열쇠 — 나머지와 읽는 법이 다르다 (2026-09-10 · SR-72).
+        ABBR_KEY: " · ".join(sorted(abbr_names(root))) or "(없다)",
         # 🔴 «저장소 상태» 축 — 기본값이 아예 없다 (2026-09-07 · SR-91 · Phase 204).
         EDITION_KEY: str(data.get(EDITION_KEY, "")).strip() or "(없다)",
     }
@@ -6027,11 +6041,14 @@ def source_files(root: Path, subs: tuple | None = None) -> list:
 
 
 def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
-    """R4 소스가 있는데 «아는 언어가 하나도 없다» (SR-19).
+    """R5 소스가 있는데 «아는 언어가 하나도 없다» (SR-19).
 
     🔴 침묵과 통과를 가르는 것이 이 조각의 전부다 — 확장자 목록이 대상 저장소와
        어긋나면 검사는 0건을 내고, 그 0건은 «깨끗함» 과 구별되지 않는다.
        2026-08-05 에 `D3` 가 목록 파일 개명으로 같은 꼴로 꺼진 적이 있다.
+    🔴 2026-09-10 까지 `R4` 로 냈다 — 한 코드가 «뜻이 다른 셋» 을 싣고 있었고
+       등재처는 심볼 쪽만 정의해, 화면의 코드를 규격에서 찾으면 다른 설명이 나왔다.
+       래칫이 셋을 «합산» 하던 것이 더 조용한 갈래다(`SDD` §2.3).
     """
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
@@ -6048,7 +6065,7 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
             known += f.suffix in LANG_EXTS
         if seen and not known:
             out.append(Finding(
-                "R4", f"{sub}/", 0,
+                "R5", f"{sub}/", 0,
                 f"소스 {seen}개가 있는데 «아는 언어» 가 없다 — "
                 f"{' · '.join(n for n, _, _ in SOURCE_LANGS)} 만 읽는다",
                 "SOURCE_LANGS 에 그 언어를 더한다 (SR-19)"))
@@ -6158,7 +6175,9 @@ def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
 
 
 def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
-    """R4 소스가 «목록 밖» 에 있다 ([SR-75] · `SDD` §5.4).
+    """R6 소스가 «목록 밖» 에 있다 ([SR-75] · `SDD` §5.4).
+
+    🔴 2026-09-10 까지 `R4` 로 냈다 — 갈라 낸 근거는 `check_lang_coverage` 와 같다.
 
     🔴 `check_lang_coverage` 가 이 갈래를 못 본다 — 그쪽은 목록 «안» 만 순회하므로
        목록에 없는 폴더는 **순회조차 되지 않는다.**
@@ -6187,7 +6206,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     top = " · ".join(f"{k}/({v})" for k, v in
                      sorted(seen.items(), key=lambda kv: -kv[1])[:3])
     return [Finding(
-        "R4", ".doccheck.json", 0,
+        "R6", ".doccheck.json", 0,
         f"소스 {total}개가 «검사 범위 밖» 에 있다 — {top}",
         "`.doccheck.json` 의 `src_dirs` 에 그 폴더를 넣는다 ([SR-75])")]
 
@@ -6564,7 +6583,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6627,6 +6646,8 @@ CODE_DESC = {
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",
     "R3": "소스가 «없는 절» 을 가리킨다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
+    "R5": "소스가 있는데 «아는 언어» 가 없다",
+    "R6": "소스가 «검사 범위 밖» 에 있다",
     "D17": "마커의 번호가 닻에 없다",
     "D18": "마커에 정의 줄이 없다",
     "D19": "설계 항목 범위 표기가 낡았다",

@@ -12,6 +12,7 @@ source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
   - scripts/check_all.py
+  - scripts/check_docs.py
 ---
 
 # 문서 상태 검사기 — `check_docs.py` — 계획

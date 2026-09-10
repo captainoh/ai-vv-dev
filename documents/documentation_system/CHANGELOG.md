@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-10 | `v8.206` | [한 검사 코드가 싣던 «뜻 셋» 을 갈랐다](Changelog/change_log_2026-09-10_v8.206_check_code_split.md)<!--r348868479183--> | 체계 §5.6 에 `R5`·`R6` 신설 · `scripts/check_docs.py` · `SDD` §2.3·§5.1 |
 | 2026-09-10 | `v8.205` | [판 도구가 «다중 루트» 를 알린다](Changelog/change_log_2026-09-10_v8.205_edition_multi_root.md)<!--r440293877856--> | `edition_step.py` · skill `doc-edition`(함정 5 · §10.1) · `SDD` §3.15 |
 | 2026-09-10 | `v8.204` | [규격버전 이행 구간에서는 «AI 가» 커밋한다](Changelog/change_log_2026-09-10_v8.204_edition_commit_delegation.md)<!--r367397722672--> | `skills/doc-edition/SKILL.md` §6·§7·§7.1·§11 · `OCD` OC-0025<!--r171016481964--> · `directives/common.md` · `CLAUDE.template.md` |
 | 2026-09-10 | `v8.203` | [생성물도 머리글 표 «선언» 을 갖는다](Changelog/change_log_2026-09-10_v8.203_module_task_head_table.md)<!--r874215741230--> | `gen_module_task.py` — 산출물에 `<!--tag:head_table-->` 를 찍는다 |

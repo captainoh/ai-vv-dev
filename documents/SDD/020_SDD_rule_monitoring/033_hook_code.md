@@ -6,6 +6,7 @@ tag: t640646983620
 source:
   - hooks/session_close_notice.py
   - hooks/hooks.json
+  - scripts/replay_hook.py
 ---
 
 # §3.3 · §3.4 · §3.8 · §3.9 · §3.10 · §3.13 — `Stop` 시점의 다섯 판정 (hook H3 · H7 · H8 · H9 · H10)

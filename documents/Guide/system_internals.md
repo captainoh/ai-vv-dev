@@ -20,6 +20,7 @@ source:
   - scripts/gen_works_index.py
   - scripts/gen_traceability.py
   - scripts/check_surface.py
+  - hooks/surface_check_notice.py
 ---
 
 # 개발자용 안내 — 문서 체계와 규칙 감시 층을 뜯어보는 법
@@ -228,7 +229,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | **F** frontmatter | `F1`~`F5` | 누락 · `status` · 필드 · `type` · **`type` × `status`** |
 | **W** 경고 | `W1`~`W15` | 서식 · 폭 · 밀도 · 이름 · `Project_Task` 양식 · **완료 구역** · **최상위 구역** · **진행 중의 나이** |
 | **L** 배치 | `L1`~`L4` | `type` ↔ 폴더 · 상위 링크 · 정정 배너 · **파일명 ↔ `type`** |
-| **R** 참조 | `R1`~`R4` | 지칭어 표지 · 없는 절 가리키기 · **소스가 없는 절**(`R3`) · **문서가 없는 코드 심볼**(`R4`) |
+| **R** 참조 | `R1`~`R6` | 지칭어 표지 · 없는 절 가리키기 · **소스가 없는 절**(`R3`) · **문서가 없는 코드 심볼**(`R4`) · **아는 언어 없음**(`R5`) · **검사 범위 밖**(`R6`) |
 | **D** 대조 | `D1`~`D6`·`D8`~`D44`·`D46`~`D49` | 빈 폴더 · 작업 문서 3종 · 검사 코드 전수 · `check_all` 단계 · 완료 등재의 경위 · 닫힌 예정 번호 · **Implementation 의 완료 보고**<br>🔴 **`D7`(Unit 발췌)은 `v8.63` 에서 폐기했다** — 생성기가 그 자리를 맡는다 |
 
 > **`D14`(판 번호 ↔ 변경로그)도 저장소 단위다** — `Changelog/` 폴더와 본문을 맞댄다.
@@ -319,7 +320,7 @@ Write/Edit ──▶ doc_check_notice.py                    (H2·SR-40 · H7 의
                │     ├─ is_closing()          walkthrough 작성 · status: closed
                │     ├─ already_touched()     파일당 1회로 누른다
                │     └─ 변경 계약 두 규칙      발화한 것만 «한 줄»
-               └─ E·F·L (신설이면 +W2·W9) 이 있으면 exit 2 로 stderr 되먹임
+               └─ E·F·L·W9 (신설이면 +W2·D10·D12·D24·W14) 면 exit 2 로 stderr 되먹임
 ```
 
 **문자열 결합이 여기 있다.** `H7` 은 이 hook 이 낸 *"이 폴더의 첫 문서다"* 를

@@ -218,3 +218,30 @@ def test_열쇠_목록을_손으로_적지_않는다() -> None:
     assert set(C.Thresholds.value_fields()) <= set(keys)
     assert "task_stale_days" in keys, "임계값 축이 «전수» 가 아니다"
     assert C.EDITION_KEY in keys, "«상태» 축이 빠졌다"
+
+
+# ── 🔴 «2단» 열쇠 — 나머지와 읽는 법이 다르다 (2026-09-10 · SR-72) ────────
+
+def test_2단_열쇠도_전수에_든다(tmp_path: Path) -> None:
+    """🔴 본 시험 — 코드가 «읽는» 열쇠인데 화면에 없으면 «전수» 가 아니다.
+
+    `names.abbr` 은 `abbr_names()` 가 실제로 읽는데 2026-09-10 까지
+    `config_keys()` 에 없어 `--print-config` 에 안 나왔다. 조정할 수 있는 값이
+    보이지 않으면 사람은 그 손잡이가 «없다» 고 읽는다.
+    """
+    assert C.ABBR_KEY in C.config_keys(), "«2단» 축이 빠졌다"
+    assert _origin(_run(tmp_path), C.ABBR_KEY) == C.ORIGIN_DEFAULT
+
+
+def test_2단_열쇠의_출처가_갈린다(tmp_path: Path) -> None:
+    """바깥 열쇠(`names`)가 아니라 «안쪽»(`abbr`)이 있어야 파일 출처다."""
+    _cfg(tmp_path, {"names": {"abbr": ["OCD", "SyRS"]}})
+    val, org = _row(_run(tmp_path), C.ABBR_KEY)
+    assert org == C.ORIGIN_FILE
+    assert "OCD" in val and "SyRS" in val
+
+
+def test_바깥_열쇠만_있으면_기본값이다(tmp_path: Path) -> None:
+    """🔴 `names` 만 두고 `abbr` 을 안 두면 «안 적은 것» 이다 — 빈칸과 가른다."""
+    _cfg(tmp_path, {"names": {}})
+    assert _origin(_run(tmp_path), C.ABBR_KEY) == C.ORIGIN_DEFAULT

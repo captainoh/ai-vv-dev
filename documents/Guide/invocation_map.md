@@ -8,6 +8,8 @@ source:
   - documents/Traceability.md
   - hooks/hooks.json
   - scripts/check_all.py
+  - scripts/edition_step.py
+  - scripts/seed_docs.py
   - skills/doc-work/SKILL.md
 ---
 

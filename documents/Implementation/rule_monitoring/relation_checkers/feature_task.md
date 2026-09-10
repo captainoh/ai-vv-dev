@@ -48,6 +48,7 @@ tag: t766860068899
 | 88 | [「사라진 것」을 계산해 같은 파일 안을 연다](feature_task/phase_88.md)<!--r214679206556--> | 🟢 |
 | 89 | [Phase — 시험의 «Feature 축» 과 죽어 있던 정규식 🟢 (2026-08-28)](feature_task/phase_89_test_feature_axis.md)<!--r139613014942--> | 🟢 |
 | 90 | [부분 갱신의 단위를 «근거» 로 좁힌다 (2026-09-08)](feature_task/phase_90_source_scope.md)<!--r835361210280--> | 🟢 |
+| 91 | [판 올림 판정을 «작업 마감» 에 환기한다 🟢 (2026-09-10)](feature_task/phase_91.md)<!--r146986510892--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

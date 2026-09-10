@@ -628,5 +628,82 @@ class ContractHealth(unittest.TestCase):
         self.assertEqual(out, [], "계약에 발동할 수 없는 자리가 있다")
 
 
+
+
+# ── 판 올림 환기 — `SR-110` · `DD-RM-38` (체계 §13) ─────────────────
+#   🔴 «뜨는가» 와 «침묵하는가» 를 짝으로 둔다(tests/README.md) —
+#      한쪽만 두면 조건을 넓히다 오탐이 늘어도 시험이 안 잡는다.
+#   🔴 `fired()` 와 `pending()` 은 다르다 — 접힘은 «깨어난 뒤 done 이 되는 것» 이라
+#      `fired()` 로는 잴 수 없다. 처음에 그렇게 써서 빨갛게 났다.
+SPEC_RULE = "spec-changed-edition-judgment"
+CODE_RULE = "code-changed-edition"
+
+SPEC_FRAGMENT = "---\ntype: rule_file\n---\n\n# 어떤 규격 조각\n\n한 줄 고쳤다.\n"
+MIGRATION = "| 버전 | 이전 버전에서 이 버전으로 갈 때 |\n|---|---|\n| v8.1 | 이행 없음 |\n"
+MIGRATION2 = MIGRATION + "| v8.2 | 이행 없음 |\n"
+MIG_PATH = "documents/documentation_system/migration_table.md"
+
+
+@unittest.skipUnless(HAVE_GIT, "git 이 없다")
+class EditionBumpAlert(unittest.TestCase):
+    """규격이나 script 를 고친 채 닫으려 하면 «판을 올릴지» 를 묻는다."""
+
+    def test_규격을_고치고_이행표를_안_고치면_뜬다(self):
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            self.assertIn(SPEC_RULE, r.pending())
+
+    def test_이행표를_함께_고치면_접힌다(self):
+        """🔴 침묵을 «따로 구현하지 않는다» — then.path 가 정확한 경로라 git 이 접는다."""
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write(MIG_PATH, MIGRATION2)
+            self.assertIn(SPEC_RULE, r.fired())         # 깨어나기는 한다
+            self.assertNotIn(SPEC_RULE, r.pending())    # 화면에는 안 뜬다
+
+    def test_규격_조각이_아니면_침묵한다(self):
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.commit()
+            r.write("documents/Works/x/work_task.md", "# 진척 — 고쳤다.")
+            self.assertNotIn(SPEC_RULE, r.fired())
+
+    def test_생성기를_고쳐도_뜬다(self):
+        """🔴 코드 표만 보지 «않는다» — 생성기가 바뀌면 생성물 꼴이 달라진다."""
+        with _Repo() as r:
+            r.write("scripts/gen_migration_table.py", "HEADER = 1\n")
+            r.commit()
+            r.write("scripts/gen_migration_table.py", "HEADER = 2\n")
+            self.assertIn(CODE_RULE, r.pending())
+
+    def test_hook_을_고쳐도_뜬다(self):
+        with _Repo() as r:
+            r.write("hooks/doc_check_notice.py", "X = 1\n")
+            r.commit()
+            r.write("hooks/doc_check_notice.py", "X = 2\n")
+            self.assertIn(CODE_RULE, r.pending())
+
+    def test_코드_규칙도_이행표로_접힌다(self):
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("scripts/check_docs.py", "X = 1\n")
+            r.commit()
+            r.write("scripts/check_docs.py", "X = 2\n")
+            r.write(MIG_PATH, MIGRATION2)
+            self.assertIn(CODE_RULE, r.fired())
+            self.assertNotIn(CODE_RULE, r.pending())
+
+    def test_script_가_아니면_침묵한다(self):
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.commit()
+            r.write("documents/Works/x/work_task.md", "# 진척 — 고쳤다.")
+            self.assertNotIn(CODE_RULE, r.fired())
+
+
 if __name__ == "__main__":
     unittest.main()

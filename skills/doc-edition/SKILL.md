@@ -28,7 +28,7 @@ description: "규격버전 이행을 «한 판씩» 밟게 한다. 도구는 «�
 | 도중에 멈췄다 | 어디까지 갔는지는 **설정 파일이 갖는다** |
 
 **부르지 않아도 되는 때**: 규격을 **내는** 쪽 작업(판을 올리고 이행표를 채우는 것).
-그쪽은 `doc-work` 와 이행표 생성기가 맡는다.
+그쪽은 **체계 §13**<!--r795932179997--> 이 정하고 [`doc-work`](../doc-work/SKILL.md) 의 마감 절차가 그리로 보낸다.
 
 ---
 
@@ -155,7 +155,7 @@ python <ai_agent_skills>/scripts/check_all.py --root <대상 저장소>
 | 무엇 | 어디에 |
 |---|---|
 | 이행표의 «할 일» 전문 | `documents/documentation_system/migration_table.md`<!--r300343585831--> |
-| 판을 **올리는** 쪽 절차 | `doc-work` · 이행표 생성기 |
+| 판을 **올리는** 쪽 절차 | **체계 §13**<!--r795932179997--> — 언제 올리나 · 함께 하는 셋 · 안 올린 판단 |
 | 검사 결과 읽는 법 | [`doc-verify`](../doc-verify/SKILL.md) |
 | 설치·배포 절차 | [`Guide`](../../documents/Guide/install.md)<!--r701349874799--> |
 | subtree 왕복 | [`subtree-absorb`](../subtree-absorb/SKILL.md) |

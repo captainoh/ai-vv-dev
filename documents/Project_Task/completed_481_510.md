@@ -18,5 +18,6 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 483 | 2026-09-10 | [판을 «언제» 올리나를 규격이 정하고 마감에 그것을 묻는다](completed_481_510/entry_2026-09-10_edition_bump_rule.md)<!--r633583884999--> | — |
 | 482 | 2026-09-10 | [표면 검사 `Y3` 의 후보 규칙을 회수했다](completed_481_510/entry_2026-09-10_withdraw_y3_candidates.md)<!--r616379102456--> | — |
 | 481 | 2026-09-10 | [요구에서 «수단» 을 걷고 검증을 관찰 가능하게 바꿨다](completed_481_510/entry_2026-09-10_syrs_means_and_verification.md)<!--r228382755580--> | — |

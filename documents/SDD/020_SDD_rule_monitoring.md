@@ -9,7 +9,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-46, SR-47, SR-48, SR-55, SR-62, SR-64, SR-65, SR-72, SR-73,
              SR-74, SR-75, SR-76, SR-77, SR-96, SR-97, SR-98,
              SR-99, SR-100, SR-101, SR-103,
-             SR-105, SR-106]
+             SR-105, SR-106, SR-110]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -44,7 +44,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 > **절 번호가 어느 파일인지는 §7 대응표가 알려 준다.**
 
 > **설계 항목 ID 는 «절 제목» 에 있다**([체계 §5.2.5]<!--r619387331328-->) — 이 설계의 접두는 `RM` 이고
-> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-37`** 다(2026-09-09 실측). **가리켜지는 절만** 갖는다.
+> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-38`** 다(2026-09-09 실측). **가리켜지는 절만** 갖는다.
 
 ---
 
@@ -83,11 +83,11 @@ documents/SDD/
 | §0 | 이행 선언 **포인터** | `Traceability.md` §4.2 (2026-08-28 이사) |
 | §1 | 다섯 범주 · 검사기와 hook 의 구분 | [010_categories](020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> |
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**(§2.4) | [020_overview](020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> |
-| §3.1·§3.7 | `hook H2` — 문서 규격과 신설 환기 | [031_hook_doc](020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> |
+| §3.1·§3.7·§3.11·§3.12 | `hook H2`·`H10` — 문서 규격 · 신설 환기 · **문장 검토** · 「누가 고쳤나」 | [031_hook_doc](020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> |
 | §3.2 | `hook H5` — 답변 가독성 | [032_hook_answer](020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> |
-| §3.3·§3.4·§3.8·§3.9 | `hook H3`·`H7`·`H8` — `Stop` 시점의 세 판정 | [033_hook_code](020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> |
+| §3.3·§3.4·§3.8·§3.9·§3.10·§3.13 | `hook H3`·`H7`·`H8`·`H9`·`H11` — `Stop` 시점의 판정 · **저장소 단위 검사**(`H9`) · **닫힌 시점 등재**(`H11`) | [033_hook_code](020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> |
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [034_hook_session](020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> |
-| §4 | 변경 계약 · 신선도 추적 | [040_relation](020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> |
+| §4 | 변경 계약 · 신선도 추적 · **판 올림 환기**(§4.3) | [040_relation](020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> |
 | §5·§6 | 임계값 · 경고 기준선 · 만들지 않은 것 | [050_thresholds](020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> |
 | §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [060_helper](020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> |
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [090_tests](020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> |

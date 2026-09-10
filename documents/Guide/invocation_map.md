@@ -230,6 +230,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점|
 |---|---|
+|`OC-0032` 판을 올릴지 정한다|**변경 계약** → 체계 §13.2 — 판정은 사람·AI|
 |`OC-0024` 판이 오른다|`gen_changelog_index` · `gen_migration_table`|
 |`OC-0025` 단독 저장소를 올린다|🟢 **`doc-edition`** + `edition_step.py`|
 |`OC-0026` 양방향|`edition_step` · `sync_subtree.ps1`|

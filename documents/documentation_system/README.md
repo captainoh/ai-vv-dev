@@ -119,6 +119,7 @@ documents/
 | §9 | 설계 근거 표 | [`Decisions/README.md`](Decisions/README.md)<!--r806028383998--> |
 | §10 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](Decisions/ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> |
 | §11 · §12 | 도입 절차 · 자동 로드 발췌 | [`110_adoption.md`](110_adoption.md)<!--r151825951950--> |
+| **§13** | **판을 올린다 — 규격을 «만든 쪽»** | [`130_edition.md`](130_edition.md)<!--r702702128390--> |
 | 부록 A | 이 작업공간 적용 사례 | [`990_appendix_a.md`](990_appendix_a.md)<!--r915552584563--> |
 | (생성물) | Tag 사전 — 번호를 «쓸 때» 찾는 창구 | [`Tag.md`](Tag.md)<!--r185390181258--> |
 

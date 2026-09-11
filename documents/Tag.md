@@ -500,7 +500,7 @@ tag: t299259570106
 | WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 18 |
 | Works색인 | `837563644203` | Works색인 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 5 |
 | absence_declaration_census | `611926000753` |  |  | 수동 | [absence_declaration_census.md](Analysis/absence_declaration_census.md) | (파일) | 4 |
-| adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | (파일) | 19 |
+| adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | (파일) | 20 |
 | anchor_succession_measurement | `876597443688` |  |  | 수동 | [anchor_succession_measurement.md](Analysis/anchor_succession_measurement.md) | (파일) | 1 |
 | answer_check_hook_integration | `687848215521` |  |  | 수동 | [answer_check_hook_integration.md](Analysis/answer_check_hook_integration.md) | (파일) | 3 |
 | answer_format_readability | `480605756650` |  |  | 수동 | [answer_format_readability.md](Analysis/answer_format_readability.md) | (파일) | 6 |
@@ -2752,7 +2752,7 @@ tag: t299259570106
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 7 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 0 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 22 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 23 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 1 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 0 |

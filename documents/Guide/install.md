@@ -126,6 +126,14 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 |------|-----|
 | `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
 | `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 |
+
+> **hook 선언도 함께 배포된다**(2026-09-11 · `SDD` §18.5.2).
+> `hooks/hooks.json` 을 Codex 꼴로 **변환해** `~/.codex/hooks.json` 에 심는다 —
+> 두 harness 는 읽는 자리가 다르고 **같은 내용을 넣을 수도 없다**.
+> **산출물을 손으로 고치지 않는다** — 다음 배포에 덮인다. 고칠 곳은 `hooks/hooks.json` 이다.
+>
+> **심는다고 «도는» 것은 아니다** — Codex 는 새·바뀐 hook 을 **사람이 한 번 승인**해야 돌린다.
+> 그 절차는 [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> §1-3 이 갖는다.
 | `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r812776368279--> §2.1) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 | `-LinkSpecRepoInto` | 규격 저장소를 **그 작업공간 안으로 링크**한다. 배포가 아니라 «위상» 이라 다른 옵션과 섞이지 않는다 — [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> §1-1 |

@@ -108,6 +108,24 @@ Copy-Item local.config.example.yaml local.config.yaml   # 장치별 값은 여�
 - **`-WorkspaceRoot` 는 필수다** — 없으면 그 자리에서 멈춘다([환경 이동성](environment_portability.md)<!--r563313518715--> §6)
 - **무엇이 따라오고 무엇이 안 오나**는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다
 
+#### Codex 는 hook 을 «승인» 해야 돈다 (2026-09-11)
+
+배포기가 `~/.codex/hooks.json` 을 심지만, **심는 것과 도는 것은 다르다.**
+
+```powershell
+codex          # 첫 화면에 "New hook - review required" 가 뜬다
+               # → "Trust all and continue" 를 고른다
+```
+
+| 무엇 | 값 |
+|---|---|
+| 언제 뜨나 | `hooks.json` **내용이 바뀔 때마다** — 배포가 갱신하면 다시 뜬다 |
+| 안 고르면 | **감시가 조용히 꺼진다** — 화면 밖에서는 안 보인다 |
+| 스크립트만 바뀌면 | **안 뜬다** — 신뢰 해시는 «선언» 만 덮는다 |
+
+**승인 전까지는 그 기계의 Codex 에서 문서 감시가 돌지 않는다.**
+근거와 실측은 `SDD` §18.5 가 갖는다.
+
 ### 1-4. 도는지 본다
 
 ```powershell

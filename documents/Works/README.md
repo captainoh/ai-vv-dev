@@ -416,7 +416,7 @@ tag: t489237488650
 | `recall_gaps` | [«안 만든 것» 을 만났을 때 먼저 보게 한다 — 경위](recall_gaps/walkthrough.md)<!--r215832105293--> | 2026-09-05 |
 | `record_row_key` | [기록 행 추적 열쇠](record_row_key/walkthrough.md)<!--r736974105020--> | 2026-08-22 |
 | `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |
-| `ref_marks_gap_and_stock` | [어휘 축의 짝을 세우고 남은 재고를 걷는다](ref_marks_gap_and_stock/walkthrough.md)<!--r212800368675--> | 2026-09-11 |
+| `ref_marks_gap_and_stock` | [어휘 축의 짝을 세우고 남은 재고를 걷었다](ref_marks_gap_and_stock/walkthrough.md)<!--r212800368675--> | 2026-09-11 |
 | `ref_marks_per_repo` | [표지 사전을 저장소가 넓히게 한다](ref_marks_per_repo/walkthrough.md)<!--r717878239041--> | 2026-09-02 |
 | `reform_scope_reversal` | [규정이 바뀌면 «그때» 전면 개편한다](reform_scope_reversal/walkthrough.md)<!--r477808439177--> | 2026-08-19 |
 | `register_antigravity_skill` | [최종 결과 보고서: Antigravity 스킬 등록 완료](register_antigravity_skill/walkthrough.md)<!--r389186599788--> | 2026-06-13 |

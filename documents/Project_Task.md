@@ -28,7 +28,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 어휘 축의 짝을 세우고 남은 재고를 걷는다(조율형) | Phase 0 — 착수 | [work_task](Works/ref_marks_gap_and_stock/work_task.md)<!--r878316000226--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

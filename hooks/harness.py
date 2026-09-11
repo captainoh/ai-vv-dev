@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -102,5 +103,42 @@ def edits(transcript: Path, *, harness: str | None = None,
     if h == CLAUDE and claude_reader is not None:
         return list(claude_reader(transcript, **kw)), OK
     if h == CODEX:
-        return [], UNSUPPORTED
+        return _codex_edits(transcript, since_last_user=bool(kw.get("since_last_user"))), OK
     return [], UNSUPPORTED
+
+
+# 🔴 Codex 의 편집은 «셸» 이 아니라 `apply_patch` 다 (2026-09-11 표본).
+#    `response_item` · `payload.type == "custom_tool_call"` · `name == "apply_patch"` 이고
+#    `input` 이 patch 텍스트다. 그 안의 `*** <동사> File: <경로>` 줄이 대상을 말한다.
+#    `exec_command`(셸)에서 경로를 짐작하지 «않는다» — 정밀도가 낮아 엉뚱한 환기를 낸다.
+PATCH_FILE = re.compile(r"^\*\*\* (?:Update|Add|Delete) File: (.+?)\s*$", re.M)
+
+
+def _codex_edits(transcript: Path, *, since_last_user: bool = False) -> list[str]:
+    """Codex 전사에서 편집 경로를 순서대로 모은다.
+
+    `since_last_user` 면 **마지막 사용자 발언 이후**만 남긴다 — Claude 갈래와 같은 뜻이다.
+    """
+    out: list[str] = []
+    try:
+        lines = transcript.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        return out
+    for line in lines:
+        if '"custom_tool_call"' not in line and '"message"' not in line:
+            continue                       # 값싼 선별 — 나머지는 파싱하지 않는다
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        if d.get("type") != "response_item":
+            continue
+        p = d.get("payload") or {}
+        t = p.get("type")
+        if t == "message":
+            if since_last_user and p.get("role") == "user":
+                out.clear()                # 새 턴이 시작됐다 — 앞엣것은 이미 알렸다
+            continue
+        if t == "custom_tool_call" and p.get("name") == "apply_patch":
+            out += PATCH_FILE.findall(str(p.get("input") or ""))
+    return out

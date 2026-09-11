@@ -61,6 +61,10 @@ source:
     **기각했다.** `요구 SR-41`[SR-41]<!--r659844952337--> 이 *"좁힌다 · 넓히지 않는다"* 를 요구 본문에 갖고 있고,
     붙일 쌍이 **0개**다(`doc-verify` 지목 제거 · `doc-work` 구조상 불가 · `doc-trace` 는
     **호출 ≠ 이행**) → [ADR-0012](../../../Decisions/0012_reject_h7_generalization.md)<!--r829770068011-->
+- **2026-09-11 (3차)** — **Codex 전사 갈래를 채웠다**(Phase 86).
+  편집은 `custom_tool_call`·`apply_patch` 에 있었다 — `function_call` 만 세어 못 봤던 자리다.
+  쓰기 권한을 준 한 턴으로 표본을 만들어 풀었다. 시험 17건(전체 1,500건 통과).
+
 - **2026-09-11 (2차)** — **되먹임과 전사를 어댑터로 배선했다**(Phase 85).
   `mode_stop` 이 줄을 모아 `harness.feedback()` 으로 내고, `main` 이 `harness.edits()` 로 읽는다.
   Claude 거동은 그대로다(시험 1,496건 통과).

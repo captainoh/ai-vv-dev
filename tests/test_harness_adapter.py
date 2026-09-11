@@ -101,12 +101,68 @@ def test_claude_는_읽는다():
     assert paths == ["a.md", "b.py"] and state == H.OK
 
 
-def test_codex_는_아직_못_읽는다고_알린다():
-    """🔴 빈 목록만 돌려주면 「편집이 없었다」로 읽혀 조용히 틀린다."""
-    paths, state = H.edits(Path("x.jsonl"), harness=H.CODEX)
-    assert paths == [] and state == H.UNSUPPORTED
+def test_없는_파일은_빈_목록이되_상태는_ok():
+    """읽을 수 없는 파일은 «편집이 없었다» 로 본다 — Claude 갈래와 같은 관용이다."""
+    paths, state = H.edits(Path("없는파일.jsonl"), harness=H.CODEX)
+    assert paths == [] and state == H.OK
 
 
 def test_모르는_harness_도_상태로_알린다():
     paths, state = H.edits(Path("x.jsonl"), harness=H.UNKNOWN)
     assert state == H.UNSUPPORTED
+
+
+# ── Codex 전사 갈래 (2026-09-11 실물 표본에서 온 꼴) ─────────────────
+
+def _codex_line(payload: dict) -> str:
+    return json.dumps({"timestamp": "t", "ordinal": 0,
+                       "type": "response_item", "payload": payload}, ensure_ascii=False)
+
+
+PATCH = ("*** Begin Patch\n"
+         "*** Update File: note.md\n@@\n-한 줄.\n+두 줄.\n"
+         "*** Add File: hello.txt\n+sample\n"
+         "*** End Patch\n")
+
+
+def test_codex_는_apply_patch_에서_경로를_뽑는다(tmp_path):
+    f = tmp_path / "rollout.jsonl"
+    f.write_text("\n".join([
+        _codex_line({"type": "message", "role": "user", "content": "x"}),
+        _codex_line({"type": "custom_tool_call", "name": "apply_patch", "input": PATCH}),
+    ]), encoding="utf-8")
+    paths, state = H.edits(f, harness=H.CODEX)
+    assert state == H.OK
+    assert paths == ["note.md", "hello.txt"]
+
+
+def test_codex_는_셸_명령에서_짐작하지_않는다(tmp_path):
+    """🔴 `exec_command` 안의 경로를 뽑으면 정밀도가 낮아 엉뚱한 환기를 낸다."""
+    f = tmp_path / "rollout.jsonl"
+    f.write_text(_codex_line({
+        "type": "function_call", "name": "exec_command",
+        "arguments": json.dumps({"cmd": "Set-Content .\a.md 'x'"})}), encoding="utf-8")
+    paths, state = H.edits(f, harness=H.CODEX)
+    assert paths == [] and state == H.OK      # «없다» 이지 «못 읽었다» 가 아니다
+
+
+def test_codex_도_사용자_턴_경계를_지킨다(tmp_path):
+    f = tmp_path / "rollout.jsonl"
+    f.write_text("\n".join([
+        _codex_line({"type": "custom_tool_call", "name": "apply_patch",
+                     "input": "*** Begin Patch\n*** Update File: old.md\n*** End Patch\n"}),
+        _codex_line({"type": "message", "role": "user", "content": "새 턴"}),
+        _codex_line({"type": "custom_tool_call", "name": "apply_patch", "input": PATCH}),
+    ]), encoding="utf-8")
+    # 경계를 «안» 쓰면 앞 턴 것도 남는다 — H4 가 세션 전체를 볼 때의 꼴이다
+    assert H.edits(f, harness=H.CODEX)[0] == ["old.md", "note.md", "hello.txt"]
+    # 🔴 경계를 쓰면 마지막 사용자 발언 «뒤» 만 남는다 — H3 발화의 범위다
+    assert H.edits(f, harness=H.CODEX, since_last_user=True)[0] == ["note.md", "hello.txt"]
+
+
+def test_삭제도_편집이다(tmp_path):
+    f = tmp_path / "rollout.jsonl"
+    f.write_text(_codex_line({
+        "type": "custom_tool_call", "name": "apply_patch",
+        "input": "*** Begin Patch\n*** Delete File: gone.md\n*** End Patch\n"}), encoding="utf-8")
+    assert H.edits(f, harness=H.CODEX)[0] == ["gone.md"]

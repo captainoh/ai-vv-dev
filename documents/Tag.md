@@ -401,7 +401,7 @@ tag: t299259570106
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 37 |
 | SR-43 | `150995637068` | SR-43 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-43 · 사슬 문서의 «문장» 이 규칙을 어겼는지 검토… | 4 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 1 |
-| SR-45 | `779814695026` | SR-45 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 14 |
+| SR-45 | `779814695026` | SR-45 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 16 |
 | SR-46 | `278053714655` | SR-46 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 10 |
 | SR-47 | `978710856005` | SR-47 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-47 · 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는… | 11 |
 | SR-48 | `235692438259` | SR-48 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-48 · 진행 중 작업이 «얼마나 오래» 열려 있는지 … | 11 |
@@ -1608,6 +1608,7 @@ tag: t299259570106
 | phase_84 | `665879903730` |  |  | 수동 | [phase_84.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_84.md) | (파일) | 3 |
 | phase_84 | `771811440173` |  |  | 수동 | [phase_84.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_84.md) | (파일) | 3 |
 | phase_85 | `254065605944` |  |  | 수동 | [phase_85.md](Implementation/documentation_system/doc_rules/feature_task/phase_85.md) | (파일) | 3 |
+| phase_85 | `658374658769` |  |  | 수동 | [phase_85.md](Implementation/rule_monitoring/hooks/feature_task/phase_85.md) | (파일) | 1 |
 | phase_85 | `705568368626` |  |  | 수동 | [phase_85.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_85.md) | (파일) | 5 |
 | phase_85 | `826361701272` |  |  | 수동 | [phase_85.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_85.md) | (파일) | 3 |
 | phase_85 | `887085703068` |  |  | 수동 | [phase_85.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_85.md) | (파일) | 3 |
@@ -2019,7 +2020,7 @@ tag: t299259570106
 | work_plan | `198435804101` |  |  | 수동 | [work_plan.md](Works/completed_section_rollover/work_plan.md) | (파일) | 4 |
 | work_plan | `199106827126` |  |  | 수동 | [work_plan.md](Works/rule_monitoring_unit_dissolution/work_plan.md) | (파일) | 18 |
 | work_plan | `200678564301` |  |  | 수동 | [work_plan.md](Works/work_closure_checks/work_plan.md) | (파일) | 7 |
-| work_plan | `201212741867` |  |  | 수동 | [work_plan.md](Works/codex_hook_port/work_plan.md) | (파일) | 1 |
+| work_plan | `201212741867` |  |  | 수동 | [work_plan.md](Works/codex_hook_port/work_plan.md) | (파일) | 2 |
 | work_plan | `201451571012` |  |  | 수동 | [work_plan.md](Works/handoff_baseline_transfer/work_plan.md) | (파일) | 2 |
 | work_plan | `203661363634` |  |  | 수동 | [work_plan.md](Works/baseline_file_scope/work_plan.md) | (파일) | 0 |
 | work_plan | `205349603384` |  |  | 수동 | [work_plan.md](Works/tag_directive_layer/work_plan.md) | (파일) | 9 |
@@ -2652,7 +2653,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1161 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1162 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 7 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

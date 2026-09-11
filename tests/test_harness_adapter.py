@@ -76,6 +76,17 @@ def test_codex_는_말하지_않을_때도_유효_json(capsys):
     assert json.loads(cap.out) == {}      # 빈 출력이 아니라 «빈 객체» 여야 한다
 
 
+def test_codex_는_block_이_아니어도_할_말이_있으면_낸다(capsys):
+    """🔴 `block` 은 Claude 의 «종료코드» 축이다 — Codex 에서는 말할 것이 있으면 낸다.
+
+    감시가 «꺼졌다» 는 알림이 그 자리다 — 삼키면 조용히 꺼진 것과 구별되지 않는다.
+    """
+    code = H.feedback("전사를 못 읽는다", block=False, harness=H.CODEX)
+    cap = capsys.readouterr()
+    assert code == 0
+    assert json.loads(cap.out)["systemMessage"] == "전사를 못 읽는다"
+
+
 def test_claude_는_말하지_않을_때_아무것도_안_낸다(capsys):
     H.silent(harness=H.CLAUDE)
     cap = capsys.readouterr()

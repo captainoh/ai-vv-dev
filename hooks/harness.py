@@ -62,7 +62,8 @@ def feedback(text: str, *, block: bool = False, harness: str | None = None) -> i
     """
     h = harness or which()
     if h == CODEX:
-        out = {"systemMessage": text} if (block and text) else {}
+        # 🔴 `block` 은 Claude 의 «종료코드» 축이다 — Codex 는 말할 것이 있으면 낸다.
+        out = {"systemMessage": text} if text else {}
         sys.stdout.write(json.dumps(out, ensure_ascii=False))
         sys.stdout.flush()
         return 0                       # 🔴 Codex 는 «막기» 를 종료코드로 하지 않는다

@@ -81,9 +81,9 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 **편집 판정 축이 다르다** — Claude 는 «편집 도구» 로 가르는데 **Codex 는 셸 명령에 편집이 섞인다.**
 `edited_paths()` 는 **harness 별 갈래**를 갖고, 그 위에 기존 판정을 그대로 얹는다.
 
-### 18.4.1 Codex 갈래는 «아직 못 채운다» — 표본이 없다
+### 18.4.1 Codex 갈래는 «못 채운다» — 표본이 없다 (2026-09-11)
 
-**그 전사에 편집 «도구» 가 없다.** 도구 이름을 전수로 세니 이랬다.
+**그 전사에 편집 «도구» 가 없다.** 2026-09-11 에 그 기기의 모든 세션에서 도구 이름을 전수로 세니 이랬다.
 
 | 이름 | 건수 |
 |---|---:|
@@ -91,7 +91,7 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 | `exec_command` | 20 |
 | `spawn_agent`·`wait_agent`·`close_agent` | 각 1 |
 
-**편집 도구가 하나도 없다** — 편집은 그 셸 명령 **안**에 섞인다.
+**그날 표본에 편집 도구가 하나도 없다** — 편집은 그 셸 명령 **안**에 섞인다.
 `apply_patch`·`Set-Content` 같은 낱말도 인자에서 **0건**이었다.
 
 **짐작으로 구현하지 않는다** — 인자에서 경로를 뽑으면 정밀도가 낮고,

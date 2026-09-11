@@ -40,6 +40,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 SDD §18.3 이 갖는다
+
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 
 # ── H7 (SR-41) — 폴더 신설 환기의 «이행» 을 되짚는 표지들 ─────────────────────
@@ -623,7 +626,10 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     """
     if payload.get("stop_hook_active"):
         return 0                                   # 이미 한 번 말했다. 되풀이하지 않는다
-    say = lambda s: print(s, file=sys.stderr)      # noqa: E731 — exit 2 의 짝은 stderr 다
+    # 🔴 바로 찍지 «않고» 모은다 — 되먹임 «꼴» 이 harness 마다 다르다(SDD §18.3).
+    #    Claude 는 stderr+exit 2 이고 Codex 는 stdout JSON 이다. 그 갈래는 어댑터가 안다.
+    _lines: list[str] = []
+    say = _lines.append
     said = False
 
     # H3 — 문서 아닌 편집이 문턱을 넘었나 («이 턴»)
@@ -694,7 +700,12 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     if said and transcript is not None and is_truncated(transcript):
         say("  · 기록이 커서 «뒤쪽만» 읽었다 — 세션 전체를 보는 판정(H7)은 부분이다.")
 
-    return 2 if said else 0                        # 되먹임 — 턴을 끝내지 않고 판단하게 한다
+    # 되먹임 — 턴을 끝내지 않고 판단하게 한다.
+    # 🔴 Codex 는 «말하지 않을 때도» 유효 JSON 을 내야 한다 — `silent()` 가 그 자리다.
+    h = harness.which(payload)
+    if said:
+        return harness.feedback(chr(10).join(_lines), block=True, harness=h)
+    return harness.silent(harness=h)
 
 
 def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None:
@@ -750,7 +761,16 @@ def main() -> int:
 
     # 🔴 범위가 모드마다 다르다 — H3 발화는 «이 턴», H4 와 순서 판정은 «이 세션»
     #    (SDD §3.4 「반복」 · §3.3 「보는 범위」)
-    g = classify(edited_paths(Path(tp), since_last_user=(args.mode == "stop")))
+    h = harness.which(payload)
+    paths, state = harness.edits(Path(tp), harness=h, claude_reader=edited_paths,
+                                 since_last_user=(args.mode == "stop"))
+    if state != harness.OK:
+        # 🔴 «못 읽었다» 를 «편집이 없었다» 로 삼키지 않는다(SDD §18.4.1).
+        #    삼키면 그 harness 에서 감시가 «조용히» 꺼진다 — [SR-45] 가 막는 자리다.
+        return harness.feedback(
+            "[harness] 이 harness 의 전사를 아직 못 읽는다 — 문서 검토 환기가 꺼져 있다.",
+            block=False, harness=h)
+    g = classify(paths)
     if args.mode == "stop":
         # 🔴 H7 은 기록을 «직접» 읽는다 — 편집 경로가 아니라 hook 출력과 skill 호출을 보기 때문이다
         return mode_stop(g, payload, edited_paths(Path(tp)), Path(tp))   # 0(침묵) 또는 2(되먹임)

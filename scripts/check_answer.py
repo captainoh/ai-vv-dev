@@ -164,6 +164,10 @@ def judge(m: dict, th: Thresholds) -> tuple[list[str], list[str]]:
     return feedback, notice
 
 
+_H = ""                        # 이번 실행의 harness — 껍데기가 계약을 지키는 데 쓴다
+_OUT = sys.stdout              # 사람용 출력이 갈 자리
+
+
 def _harness(payload: dict | None) -> str:
     """어느 harness 인가 — 어댑터가 있으면 그것에 묻는다.
 
@@ -235,7 +239,7 @@ def rotate_log(f: Path) -> None:
         pass
 
 
-def main() -> int:
+def _run() -> tuple[int, dict]:
     ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 WP-28·WP-29)")
     ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path")
     ap.add_argument("--root", default="", help="임계값 설정(.doccheck.json)을 찾을 루트. "
@@ -261,22 +265,27 @@ def main() -> int:
 
     # 🔴 이미 이 hook 때문에 되돌아온 턴이면 관여하지 않는다 — 없으면 무한루프가 된다.
     #    되돌린 답변이 또 걸리고, 그 답변이 또 걸린다. session_close_notice.py 와 같은 방어다.
-    if payload.get("stop_hook_active"):
-        return 0
+    global _H, _OUT
+    _H = _harness(payload)
+    # 🔴 Codex·Antigravity 는 stdout 에 «유효 JSON» 만 있어야 한다(SDD §18.3).
+    #    이 검사기의 사람용 출력은 그 자리에서 stderr 로 간다 — 모델에는 닿지 않는다(SDD §3.2).
+    _OUT = sys.stderr if _H in ("codex", "antigravity") else sys.stdout
+    if payload.get("stop_hook_active") or _reentered(payload, _H):
+        return 0, payload
 
     path = args.transcript or payload.get("transcript_path")
     if not path:
         print("[check_answer] 대화 기록 경로가 없다 (--transcript 또는 stdin JSON)", file=sys.stderr)
-        return 0                                   # 🔴 알 수 없으면 조용히 통과한다. 막지 않는다
+        return 0, payload                          # 🔴 알 수 없으면 조용히 통과한다. 막지 않는다
 
     p = Path(path)
     if not p.is_file():
         print(f"[check_answer] 대화 기록을 찾지 못했다: {p}", file=sys.stderr)
-        return 0
+        return 0, payload
 
     text = last_turn_text(p)
     if not text.strip():
-        return 0
+        return 0, payload
 
     # 🔴 harness 변수에 기대지 «않는다» (SDD §18.5) — payload 가 `cwd` 를 준다.
     #    `${CLAUDE_PROJECT_DIR}` 의 짝이 Codex 에는 없고, 배포 «시점» 에는
@@ -297,13 +306,13 @@ def main() -> int:
     if not feedback and not notice:
         if not args.quiet:
             print(f"[check_answer] 통과 — {m['lines']}줄 · 볼드 {m['bold_per10']:.1f}/10줄 · "
-                  f"폭초과 {m['overflow_pct']:.1f}% · 표 {m['max_cols']}열")
-        return 0
+                  f"폭초과 {m['overflow_pct']:.1f}% · 표 {m['max_cols']}열", file=_OUT)
+        return 0, payload
 
     # 🔴 --strict 여도 되먹임 등급이 «비어 있으면» 막지 않는다.
     #    볼드 밀도 하나로 답변을 되돌리면 곧 우회 대상이 된다(SDD §3.2).
     blocking = bool(args.strict and feedback)
-    where = sys.stderr if blocking else sys.stdout
+    where = sys.stderr if blocking else _OUT
 
     print(f"[check_answer] 답변 {m['lines']}줄 — 손볼 것 {len(feedback) + len(notice)}건", file=where)
     for s in feedback:
@@ -312,7 +321,31 @@ def main() -> int:
         print(f"  {s}", file=where)
     if blocking:
         print("  ↑ 표지를 붙여 다시 답한다 — 밀도·폭·열은 이번에 고치지 않아도 된다", file=where)
-    return 2 if blocking else 0
+    return (2 if blocking else 0), payload
+
+
+def _reentered(payload: dict, h: str) -> bool:
+    """Antigravity 에는 `stop_hook_active` 가 없다 — `executionNum` 이 그 자리다."""
+    if h != "antigravity":
+        return False
+    try:
+        return int(payload.get("executionNum") or 0) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def main() -> int:
+    """harness 계약을 지키는 껍데기 — 그 자리가 요구하면 stdout 에 JSON 을 남긴다."""
+    code, payload = _run()
+    if _H in ("codex", "antigravity"):
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+            import harness as _h
+            return _h.silent(harness=_H, payload=payload)   # 🔴 «말하지 않아도» JSON 을 낸다
+        except Exception:                                   # noqa: BLE001
+            sys.stdout.write("{}")
+            return 0
+    return code
 
 
 if __name__ == "__main__":

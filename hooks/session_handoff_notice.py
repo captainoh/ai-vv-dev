@@ -34,6 +34,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 SDD §18.3 이 갖는다
+
+NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
+_lines: list[str] = []
+say = _lines.append            # 🔴 바로 찍지 «않고» 모은다 — 꼴이 harness 마다 다르다
+
 DOCS_DIR = "documents"
 HANDOFF_DIR = "session_handoff"      # <project>/documents/session_handoff/
 ACTIVE_FILE = "session_handoff.md"   # 활성 파일 — 이름이 고정이다 (체계 §2.4 v8.169)
@@ -155,6 +162,11 @@ def read_frontmatter(path: Path) -> dict[str, str]:
     return fm
 
 
+def _emit(payload: dict) -> int:
+    """모은 것을 그 harness 의 꼴로 낸다 — 알림형이라 막지 않는다."""
+    return harness.feedback(NL.join(_lines), block=False, payload=payload)
+
+
 def main() -> int:
     raw = ""
     if not sys.stdin.isatty():
@@ -167,41 +179,48 @@ def main() -> int:
     except Exception:
         payload = {}
 
-    start = Path(payload.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or ".").resolve()
+    # 🔴 그 harness 는 hook 을 «hooks.json 이 있는 폴더» 에서 돌린다 — `cwd` 를 곧바로 못 쓴다
+    start = Path(harness.project_root(payload)
+                 or os.environ.get("CLAUDE_PROJECT_DIR") or ".").resolve()
+
+    # 🔴 Antigravity 에는 `SessionStart` 가 «없다» — `PreInvocation` 의 «첫 호출» 로 근사한다.
+    #    안 거르면 모델을 부를 때마다 발화해 소음이 된다(SDD §18.7).
+    if harness.which(payload) == harness.ANTIGRAVITY and payload.get("invocationNum"):
+        return harness.silent(payload=payload)
 
     # 🔴 재개 문서보다 «먼저» 본다 — 링크가 죽으면 그 뒤 판정이 전부 조용해진다.
     #    재개 문서가 없는 프로젝트에서도 돌아야 하므로 아래 이른 반환보다 위에 둔다.
     for d in dead_links(start):
-        print(f"[link] 끊긴 링크가 있다 — {d}")
-        print("  가리키던 곳이 사라졌다. 「이 저장소에 해당 없음」과 «다르다»(SR-101).")
-        print("  규격 저장소로 가는 링크라면 검사기·사전이 이 작업공간에서 «없는 것» 이 된다.")
-        print("  새 자리로 다시 걸거나, 안 쓰는 것이면 링크만 지운다 —")
-        print("    🔴 지울 때 -Recurse 를 쓰지 않는다. 가리키던 원본까지 지운다.")
+        say(f"[link] 끊긴 링크가 있다 — {d}")
+        say("  가리키던 곳이 사라졌다. 「이 저장소에 해당 없음」과 «다르다»(SR-101).")
+        say("  규격 저장소로 가는 링크라면 검사기·사전이 이 작업공간에서 «없는 것» 이 된다.")
+        say("  새 자리로 다시 걸거나, 안 쓰는 것이면 링크만 지운다 —")
+        say("    🔴 지울 때 -Recurse 를 쓰지 않는다. 가리키던 원본까지 지운다.")
 
     proj = find_project(start)
     if proj is None:
-        return 0                                   # 이 프로젝트에는 재개 문서가 없다
+        return _emit(payload)                                   # 이 프로젝트에는 재개 문서가 없다
 
     active = proj / DOCS_DIR / HANDOFF_DIR / ACTIVE_FILE
     if not active.is_file():
-        return 0                                   # 남은 것이 없으면 아무 말도 하지 않는다
+        return _emit(payload)                                   # 남은 것이 없으면 아무 말도 하지 않는다
 
     fm = read_frontmatter(active)
     limit = stale_days(proj)                       # 여기서야 부른다 — 위 두 갈래는 이미 돌아갔다
-    print("[session_handoff] 열려 있는 재개 문서가 있다 — 체계 §2.4 (1) 을 밟을 것")
-    print("  세션 시작 절차: 읽는다 → Project_Task 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
-    print("    · 그 §3 이 «색인 표» 면 Project_Task/ 아카이브를 연다 — 최근 것이 가장 높은 구간 위쪽에 있다")
+    say("[session_handoff] 열려 있는 재개 문서가 있다 — 체계 §2.4 (1) 을 밟을 것")
+    say("  세션 시작 절차: 읽는다 → Project_Task 로 완료를 판정한다 → 전부 완료면 done/ 으로 옮긴다")
+    say("    · 그 §3 이 «색인 표» 면 Project_Task/ 아카이브를 연다 — 최근 것이 가장 높은 구간 위쪽에 있다")
     bits = [f"{k}: {fm[k]}" for k in ("status", "updated") if k in fm]
     n = age_days(fm, active.name, date.today())
     if n is not None and n >= limit:
         bits.append(f"{n}일 됐다")
     tail = f"   ({' · '.join(bits)})" if bits else ""
-    print(f"  - {DOCS_DIR}/{HANDOFF_DIR}/{ACTIVE_FILE}{tail}")
-    print("  🔴 이 저장소의 것이다 — 판정도 마감도 이 세션의 몫이다(체계 §2.4).")
+    say(f"  - {DOCS_DIR}/{HANDOFF_DIR}/{ACTIVE_FILE}{tail}")
+    say("  🔴 이 저장소의 것이다 — 판정도 마감도 이 세션의 몫이다(체계 §2.4).")
     if n is not None and n >= limit:
-        print(f"  {limit}일이 넘었다 — 작업을 시작하기 «전» 에 판정할 것.")
-        print("    닫으라는 뜻이 아니다. 판정은 Project_Task 가 근거를 준다.")
-    return 0
+        say(f"  {limit}일이 넘었다 — 작업을 시작하기 «전» 에 판정할 것.")
+        say("    닫으라는 뜻이 아니다. 판정은 Project_Task 가 근거를 준다.")
+    return _emit(payload)
 
 
 if __name__ == "__main__":

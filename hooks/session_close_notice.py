@@ -624,7 +624,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
        실제로 2026-08-08 세션이 그랬다: 문서만 고쳐 H3 은 한 번도 안 떴고,
        그 사이 환기를 건너뛴 것을 아무도 짚지 않았다. 그래서 «독립» 으로 둔다.
     """
-    if payload.get("stop_hook_active"):
+    if harness.reentered(payload):
         return 0                                   # 이미 한 번 말했다. 되풀이하지 않는다
     # 🔴 바로 찍지 «않고» 모은다 — 되먹임 «꼴» 이 harness 마다 다르다(SDD §18.3).
     #    Claude 는 stderr+exit 2 이고 Codex 는 stdout JSON 이다. 그 갈래는 어댑터가 안다.
@@ -704,8 +704,8 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     # 🔴 Codex 는 «말하지 않을 때도» 유효 JSON 을 내야 한다 — `silent()` 가 그 자리다.
     h = harness.which(payload)
     if said:
-        return harness.feedback(chr(10).join(_lines), block=True, harness=h)
-    return harness.silent(harness=h)
+        return harness.feedback(chr(10).join(_lines), block=True, harness=h, payload=payload)
+    return harness.silent(harness=h, payload=payload)
 
 
 def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None:
@@ -755,7 +755,7 @@ def main() -> int:
         payload = json.loads(raw) if raw.strip() else {}
     except Exception:
         return 0
-    tp = payload.get("transcript_path")
+    tp = harness.transcript_path(payload)
     if not tp:
         return 0
 
@@ -769,7 +769,7 @@ def main() -> int:
         #    삼키면 그 harness 에서 감시가 «조용히» 꺼진다 — [SR-45] 가 막는 자리다.
         return harness.feedback(
             "[harness] 이 harness 의 전사를 아직 못 읽는다 — 문서 검토 환기가 꺼져 있다.",
-            block=False, harness=h)
+            block=False, harness=h, payload=payload)
     g = classify(paths)
     if args.mode == "stop":
         # 🔴 H7 은 기록을 «직접» 읽는다 — 편집 경로가 아니라 hook 출력과 skill 호출을 보기 때문이다

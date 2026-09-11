@@ -37,6 +37,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 SDD §18.3 이 갖는다
+
+NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
+
 CONFIG = ".surface_check.json"
 FOREIGN = "  ⚠ 위는 «이 세션이 고친 것이 아니다» — 다른 작업의 미커밋 변경이다 ([SR-74])"
 
@@ -74,7 +79,7 @@ def session_edits(payload: dict) -> set[str] | None:
     🔴 잘린 기록도 `None` 이다 — `_iter_lines` 가 뒤만 읽으므로 「안 고쳤다」가
        «못 본 것» 일 수 있다. 그 갈래를 「남의 것」으로 단정하지 않는다.
     """
-    tp = payload.get("transcript_path")
+    tp = harness.transcript_path(payload)
     if not tp:
         return None
     try:                                   # 같은 `hooks/` 안이다 — 새로 짜지 않는다(작업 원칙 WP-3.7)
@@ -172,23 +177,25 @@ def main() -> int:
     except Exception:             # noqa: BLE001 — 깨진 stdin 은 «표시 없음» 으로 떨어진다
         payload = {}
 
-    root = find_root(Path.cwd())
+    h = harness.which(payload)
+    # 🔴 `cwd` 를 곧바로 쓰지 않는다 — Antigravity 는 hook 을 «hooks.json 이 있는 폴더» 에서 돌린다
+    root = find_root(Path(harness.project_root(payload) or Path.cwd()))
     if root is None:
-        return 0
+        return harness.silent(harness=h, payload=payload)
     try:
         cfg = load_config(root)
     except ValueError as e:
-        print(f"[표면] {e}", file=sys.stderr)
-        return 2                  # 깨진 설정은 «없음» 이 아니다 — 알린다
+        # 깨진 설정은 «없음» 이 아니다 — 알린다
+        return harness.feedback(f"[표면] {e}", block=True, harness=h, payload=payload)
     docs = changed_chain_docs(root)
     if not docs:
-        return 0                  # 사슬을 안 고쳤다 — 조용한 것이 맞다
+        return harness.silent(harness=h, payload=payload)   # 사슬을 안 고쳤다 — 조용한 것이 맞다
 
     if not cfg.get("cmd"):
         # 🔴 스위치가 아니라 «부를 것이 없다» 는 사실이다 ([SR-45]).
-        print(f"[표면] 검토자가 설정되지 않았다 — 사슬 문서 {len(docs)}건이 «검토 없이» 지나간다. "
-              f"`{CONFIG}` 에 `cmd` 를 둔다", file=sys.stderr)
-        return 2
+        return harness.feedback(
+            f"[표면] 검토자가 설정되지 않았다 — 사슬 문서 {len(docs)}건이 «검토 없이» 지나간다. "
+            f"`{CONFIG}` 에 `cmd` 를 둔다", block=True, harness=h, payload=payload)
 
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
     mine = session_edits(payload)          # `None` 이면 귀속을 판정하지 않는다([SR-74])
@@ -229,9 +236,9 @@ def main() -> int:
             said.append(FOREIGN)
 
     if said:
-        print("\n".join(said), file=sys.stderr)
-        return 2                  # 되먹인다 — 막는 것이 아니다
-    return 0
+        # 🔴 되먹임 «꼴» 이 harness 마다 다르다(SDD §18.3) — 직접 찍지 않는다.
+        return harness.feedback(NL.join(said), block=True, harness=h, payload=payload)
+    return harness.silent(harness=h, payload=payload)
 
 
 if __name__ == "__main__":

@@ -17,10 +17,12 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 CLAUDE = "claude"
 CODEX = "codex"
+ANTIGRAVITY = "antigravity"
 UNKNOWN = "unknown"
 
 # 판정 상태 — 🔴 «빈 목록» 과 «못 읽었다» 를 가른다.
@@ -36,32 +38,120 @@ def which(payload: dict | None = None) -> str:
        거의 같다(2026-09-11 실측). 그래서 «자리» 를 본다.
     """
     env = (os.environ.get("AGENT_HARNESS") or "").strip().lower()
-    if env in (CLAUDE, CODEX):
+    if env in (CLAUDE, CODEX, ANTIGRAVITY):
         return env
+    if os.environ.get("ANTIGRAVITY_CONVERSATION_ID"):
+        return ANTIGRAVITY          # 2026-09-11 실측 — 그 harness 만 이 변수를 준다
     if os.environ.get("CLAUDE_PLUGIN_ROOT") or os.environ.get("CLAUDE_PROJECT_DIR"):
         return CLAUDE
-    p = (payload or {}).get("transcript_path") or ""
+    d = payload or {}
+    if "transcriptPath" in d or "conversationId" in d:
+        return ANTIGRAVITY          # camelCase 는 그 harness 뿐이다(SDD §18.1)
+    p = d.get("transcript_path") or ""
     s = str(p).replace("\\", "/").lower()
     if "/.codex/" in s:
         return CODEX
+    if "/antigravity" in s:
+        return ANTIGRAVITY
     if "/.claude/" in s:
         return CLAUDE
     return UNKNOWN
 
 
-def feedback(text: str, *, block: bool = False, harness: str | None = None) -> int:
+# ── payload 필드 어댑터 ──────────────────────────────────────────────
+#   🔴 **표기가 갈린다** — Claude·Codex 는 snake_case, Antigravity 는 camelCase 다.
+#      hook 껍데기가 날 것의 키를 읽으면 harness 마다 갈래가 생긴다. 여기서 흡수한다.
+
+def transcript_path(payload: dict | None) -> str:
+    """전사 파일 경로 — 없으면 빈 문자열."""
+    d = payload or {}
+    return str(d.get("transcript_path") or d.get("transcriptPath") or "")
+
+
+def project_root(payload: dict | None) -> str:
+    """작업 뿌리 — 없으면 빈 문자열.
+
+    🔴 **Antigravity 의 `cwd` 는 쓸 수 없다** — 그 harness 는 hook 을
+       `hooks.json` 이 «있는 폴더» 에서 돌린다(2026-09-11 실측). `workspacePaths` 를 본다.
+    🔴 **그것마저 빌 수 있다** — `--add-dir` 없이 돈 턴에서 `[]` 였다.
+       비면 부르는 쪽이 `os.getcwd()` 로 떨어진다.
+    """
+    d = payload or {}
+    cwd = d.get("cwd")
+    if cwd:
+        return str(cwd)
+    wp = d.get("workspacePaths") or []
+    return str(wp[0]) if wp else ""
+
+
+def reentered(payload: dict | None, *, harness: str | None = None) -> bool:
+    """**같은 종료 흐름에 두 번째로 들어왔나** — 무한루프를 막는 표지.
+
+    | harness | 표지 |
+    |---|---|
+    | Claude · Codex | `stop_hook_active` |
+    | Antigravity | **`executionNum > 0`** — 2026-09-11 실측(0 → 1) |
+    """
+    d = payload or {}
+    if (harness or which(d)) == ANTIGRAVITY:
+        try:
+            return int(d.get("executionNum") or 0) > 0
+        except (TypeError, ValueError):
+            return False
+    return bool(d.get("stop_hook_active"))
+
+
+# ── Antigravity 의 되먹임은 «이벤트마다» 꼴이 다르다 (2026-09-11 실측) ────────
+#   🔴 **`PostToolUse` 에서 말하면 도구가 «깨진다»** — `injectSteps` 를 냈더니
+#      그 도구 호출이 「후크 오류」로 실패해 파일을 못 읽었다. 거기서는 `{}` 만 낸다.
+AGY_TOOL, AGY_STOP, AGY_INVOCATION = "tool", "stop", "invocation"
+
+
+def agy_kind(payload: dict | None) -> str:
+    """payload 모양으로 «어느 이벤트인가» 를 가른다 — 인자로 넘길 필요가 없다."""
+    d = payload or {}
+    if "toolCall" in d:
+        return AGY_TOOL
+    if "terminationReason" in d or "executionNum" in d:
+        return AGY_STOP
+    return AGY_INVOCATION
+
+
+def _agy_out(text: str, payload: dict | None) -> dict:
+    kind = agy_kind(payload)
+    if kind == AGY_TOOL:
+        return {}                       # 🔴 여기서는 어떤 것도 내지 않는다
+    if not text:
+        return {}
+    if kind == AGY_STOP:
+        # `continue` 가 멈춤을 막고 루프를 다시 돈다 — Claude 의 `exit 2` 와 같은 뜻이다.
+        return {"decision": "continue", "reason": text}
+    return {"injectSteps": [{"ephemeralMessage": text}]}
+
+
+def feedback(text: str, *, block: bool = False, harness: str | None = None,
+             payload: dict | None = None) -> int:
     """되먹임을 그 harness 의 꼴로 낸다. **종료코드를 돌려준다**(부르는 쪽이 나간다).
 
     | harness | 말한다 | 조용하다 |
     |---|---|---|
     | Claude | stderr + `2` | stdout + `0` |
     | Codex  | stdout JSON + `0` | **stdout `{}`** + `0` |
+    | Antigravity | **이벤트마다 다르다** — 아래 | stdout `{}` + `0` |
 
     🔴 **Codex 의 되먹임 «키» 는 아직 미검증이다**(2026-09-11) — 실측에서 확인한 것은
        *「유효 JSON 이어야 한다」* 까지다. `systemMessage` 는 바이너리 문자열에서 읽은 이름이라
        실제로 모델에 닿는지는 **재 봐야 안다**. 닿지 않으면 `additionalContext` 로 바꾼다.
+
+    🔴 **Antigravity 는 `payload` 를 줘야 한다** — 이벤트를 그것으로 가른다.
+       안 주면 「말할 수 있는 자리」로 보고 `injectSteps` 를 내는데,
+       그 자리가 `PostToolUse` 였으면 **도구가 깨진다**.
     """
-    h = harness or which()
+    h = harness or which(payload)
+    if h == ANTIGRAVITY:
+        sys.stdout.write(json.dumps(_agy_out(text, payload), ensure_ascii=False))
+        sys.stdout.flush()
+        return 0                       # 🔴 막기는 `decision` 이 하지 종료코드가 하지 않는다
     if h == CODEX:
         # 🔴 `block` 은 Claude 의 «종료코드» 축이다 — Codex 는 말할 것이 있으면 낸다.
         out = {"systemMessage": text} if text else {}
@@ -77,9 +167,47 @@ def feedback(text: str, *, block: bool = False, harness: str | None = None) -> i
     return 0
 
 
-def silent(harness: str | None = None) -> int:
-    """할 말이 없을 때 — Codex 에서는 그래도 `{}` 를 내야 한다."""
-    return feedback("", block=False, harness=harness)
+def silent(harness: str | None = None, payload: dict | None = None) -> int:
+    """할 말이 없을 때 — Codex·Antigravity 에서는 그래도 `{}` 를 내야 한다."""
+    return feedback("", block=False, harness=harness, payload=payload)
+
+
+# ── 미루기 — «말 못 하는 자리» 에서 모아 둔다 (Antigravity 전용) ──────────
+#   🔴 `PostToolUse` 에서 말하면 **도구가 깨진다**(2026-09-11 실측). 그런데 우리 H2 는
+#      바로 그 자리에서 발화한다. 그래서 거기서는 모아 두고, **같은 invocation 의**
+#      `PostInvocation` 이 꺼내 말한다 — 사람이 보기에 시점은 그대로다.
+
+def spool(payload: dict | None = None) -> Path:
+    """대화마다 하나 — 세션 둘이 섞이지 않게 `conversationId` 로 가른다."""
+    cid = str((payload or {}).get("conversationId") or "unknown")
+    safe = re.sub(r"[^A-Za-z0-9_-]", "_", cid)[:64]
+    return Path(tempfile.gettempdir()) / ("agy_notice_%s.txt" % safe)
+
+
+def defer(text: str, payload: dict | None = None) -> int:
+    """지금은 못 말한다 — 다음 «말할 수 있는» 자리로 미룬다. 종료코드를 돌려준다."""
+    if text:
+        try:
+            # 🔴 `newline=""` — 없으면 Windows 가 LF 를 CRLF 로 바꾼다(tests/test_eol_write.py)
+            with spool(payload).open("a", encoding="utf-8", newline="") as fh:
+                fh.write(text.rstrip("\n") + "\n")
+        except Exception:
+            pass                       # 🔴 미루기 실패로 작업을 멈추지 않는다
+    return silent(harness=ANTIGRAVITY, payload=payload)
+
+
+def drain(payload: dict | None = None) -> str:
+    """모아 둔 것을 꺼내고 **비운다** — 두 번 말하지 않는다."""
+    f = spool(payload)
+    try:
+        text = f.read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    try:
+        f.unlink()
+    except Exception:
+        pass
+    return text.strip()
 
 
 # ── 전사 ────────────────────────────────────────────────────────────
@@ -104,6 +232,8 @@ def edits(transcript: Path, *, harness: str | None = None,
         return list(claude_reader(transcript, **kw)), OK
     if h == CODEX:
         return _codex_edits(transcript, since_last_user=bool(kw.get("since_last_user"))), OK
+    if h == ANTIGRAVITY:
+        return _agy_edits(transcript, since_last_user=bool(kw.get("since_last_user"))), OK
     return [], UNSUPPORTED
 
 
@@ -144,6 +274,56 @@ def _codex_edits(transcript: Path, *, since_last_user: bool = False) -> list[str
     return out
 
 
+# 🔴 Antigravity 의 편집 도구 — 이름이 Claude·Codex 와 «하나도» 겹치지 않는다.
+#    `replace_file_content` 만 2026-09-11 에 실물로 봤고 나머지 넷은 바이너리에서 읽었다.
+#    빠뜨리면 `검사` 가 도는 대신 «조용히 침묵» 한다(SDD §18.5.2 와 같은 실패).
+AGY_EDIT_TOOLS = frozenset({
+    "replace_file_content", "write_to_file", "create_file", "edit_notebook", "delete_file",
+})
+
+# 인자 키가 «PascalCase» 다. `TargetFile` 만 실측이고 나머지는 후보다 —
+#    여럿을 차례로 보므로 이름이 하나 틀려도 나머지가 받는다.
+AGY_PATH_KEYS = ("TargetFile", "AbsolutePath", "FilePath", "NotebookPath", "Path")
+
+
+def _agy_path(args: dict) -> str:
+    for k in AGY_PATH_KEYS:
+        v = args.get(k)
+        if v:
+            return str(v)
+    return ""
+
+
+def _agy_edits(transcript: Path, *, since_last_user: bool = False) -> list[str]:
+    """Antigravity 전사에서 편집 경로를 모은다.
+
+    🔴 **전사는 payload 와 표기가 다르다** — 이쪽은 **snake_case** 다
+       (`step_index`·`tool_calls`·`created_at`). 2026-09-11 실측.
+    """
+    out: list[str] = []
+    try:
+        lines = transcript.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        return out
+    for line in lines:
+        if '"tool_calls"' not in line and '"USER_INPUT"' not in line:
+            continue                       # 값싼 선별 — 나머지는 파싱하지 않는다
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        if d.get("type") == "USER_INPUT" and d.get("source") == "USER_EXPLICIT":
+            if since_last_user:
+                out.clear()                # 새 턴이 시작됐다 — 앞엣것은 이미 알렸다
+            continue
+        for tc in d.get("tool_calls") or []:
+            if (tc or {}).get("name") in AGY_EDIT_TOOLS:
+                fp = _agy_path(tc.get("args") or {})
+                if fp:
+                    out.append(fp)
+    return out
+
+
 def tool_paths(payload: dict, *, harness: str | None = None) -> list[str]:
     """`PostToolUse` payload 에서 «건드린 경로» 를 뽑는다 — harness 마다 꼴이 다르다.
 
@@ -151,11 +331,18 @@ def tool_paths(payload: dict, *, harness: str | None = None) -> list[str]:
     |---|---|---|
     | Claude | `Write`·`Edit`·`MultiEdit`·`NotebookEdit` | `tool_input.file_path` — **하나** |
     | Codex  | **`apply_patch`** | `tool_input.input` 의 patch 텍스트 — **여럿일 수 있다** |
+    | Antigravity | `replace_file_content` 등 | **`toolCall.args.TargetFile`** — PascalCase |
 
     🔴 **Claude 의 도구 이름을 그대로 두면 Codex 에서 «조용히» 침묵한다** —
        그런 도구가 없어 아무것도 안 걸리고 오류도 안 난다(`SDD` §18.5.2).
     """
     h = harness or which(payload)
+    if h == ANTIGRAVITY:
+        tc = payload.get("toolCall") or {}
+        if tc.get("name") not in AGY_EDIT_TOOLS:
+            return []
+        fp = _agy_path(tc.get("args") or {})
+        return [fp] if fp else []
     name = payload.get("tool_name") or ""
     ti = payload.get("tool_input") or {}
     if h == CODEX:

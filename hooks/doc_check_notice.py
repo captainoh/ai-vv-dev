@@ -39,6 +39,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402  harness 어댑터 — 도구 이름·경로 꼴은 SDD §18.5.2 가 갖는다
 
+SEP = chr(10)                  # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한다(SR-40)
@@ -135,7 +137,7 @@ def already_touched(payload: dict, target: Path) -> bool:
        git 은 «추적되지 않는다» 만 알 뿐 «방금 만들었다» 를 모르기 때문이다.
     transcript 를 못 읽으면 False 를 준다 — 한 번 더 말하는 쪽이 안전하다.
     """
-    tp = payload.get("transcript_path")
+    tp = harness.transcript_path(payload)
     if not tp:
         return False
     try:
@@ -297,12 +299,12 @@ def main() -> int:
     #    Claude 이름을 그대로 두면 Codex 에서 조용히 침묵한다 — 그런 도구가 없다.
     paths = harness.tool_paths(payload)
     if not paths:
-        return 0
+        return harness.silent(payload=payload)
     fp = paths[0]                                  # 🔴 여럿이면 첫 것만 — 아래가 «한 파일» 검사다
 
     target = Path(fp)
     if not target.is_absolute():
-        target = Path(payload.get("cwd") or os.getcwd()) / target
+        target = Path(harness.project_root(payload) or os.getcwd()) / target
     target = target.resolve()
 
     if target.suffix != ".md" or not target.is_file():
@@ -326,27 +328,36 @@ def main() -> int:
     hits = [f for f in findings if f.code.startswith(wanted)]
     closing = not touched and is_closing(target)    # 예정 38 — 파일당 1회
     if not hits and not is_new and not closing:
-        return 0
+        return harness.silent(payload=payload)
 
+    # 🔴 바로 찍지 «않고» 모은다 — 되먹임 «꼴» 이 harness 마다 다르다(SDD §18.3).
+    lines: list[str] = []
+    say = lines.append
     rel = target.relative_to(root).as_posix()
     if is_new:
         for line in new_doc_notice(rel, target):
-            print(line, file=sys.stderr)
+            say(line)
     if closing:
         for line in closing_notice(rel):
-            print(line, file=sys.stderr)
+            say(line)
         for line in edition_notice(root):          # SR-110 — 판을 올릴지 정했나
-            print(line, file=sys.stderr)
+            say(line)
     if hits:
-        print(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건", file=sys.stderr)
+        say(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건")
         for f in hits:
             loc = f":{f.line}" if f.line else ""
-            print(f"  [{f.code}] {rel}{loc} — {f.message}", file=sys.stderr)
+            say(f"  [{f.code}] {rel}{loc} — {f.message}")
             if f.note:
-                print(f"           {f.note}", file=sys.stderr)
+                say(f"           {f.note}")
         rest = "밀도·폭·지칭어" if is_new else "밀도·폭·지칭어·표기"
-        print(f"  ({rest} 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)", file=sys.stderr)
-    return 2                                       # stderr 를 모델에게 되먹인다. 파일은 그대로다
+        say(f"  ({rest} 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)")
+
+    h = harness.which(payload)
+    text = SEP.join(lines)
+    if h == harness.ANTIGRAVITY:
+        # 🔴 그 harness 는 이 자리에서 «말하면 도구가 깨진다» — 미뤘다가 같은 invocation 끝에 낸다
+        return harness.defer(text, payload=payload)
+    return harness.feedback(text, block=True, harness=h, payload=payload)
 
 
 if __name__ == "__main__":

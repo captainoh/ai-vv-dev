@@ -380,7 +380,7 @@ SEVERITY_ERROR = "E"
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
 # 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
-ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44", "D48"})
+ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44", "D48", "D50"})
 
 
 def is_error_code(code: str) -> bool:
@@ -2095,6 +2095,7 @@ def _code_types() -> dict:
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
         "D26": frozenset({"ocd"}),
         "D48": frozenset({"syrs"}),   # 요구 소제목의 필수 항목 — D26 의 짝이다
+        "D50": frozenset({"syrs"}),   # 요구를 표 행으로 적었다 — D48 의 짝이다
         # 🔴 `D49` 는 «계열이 없다» — 규격 문서 하나를 재므로 층에 안 매인다.
         #    빈 집합을 두면 `D28` 이 «어느 층 skill 에도 요구하지 않는다» 로 읽는다.
         "D49": frozenset(),          # 규격의 작성예시 — 층 밖이다
@@ -3338,6 +3339,52 @@ def check_req_form(doc: Doc) -> list[Finding]:
                                f"{name} 절에 {' · '.join(miss)} 가 없다",
                                "「요구」는 늘 있어야 하고, 그 다음은 «검증» 이거나 "
                                "«근거» 다 — `boundary` 는 왜 안 하는지를 적는다 (체계 §4.3)"))
+    return out
+
+
+def check_req_table_form(doc: Doc) -> list[Finding]:
+    """D50 요구를 «표 행» 으로 적었다 (체계 v8.207).
+
+    요구 한 건은 **소제목 절**이다(체계 §4.3). `ID · 요구 · 검증` 3열은
+    `v8.193`~`v8.206` 동안 함께 받았으나 `v8.207` 에 규격 밖이 됐다.
+
+    🔴 «오류» 등급이다 — `검사 D48` 과 같은 선이다. 두 꼴이 함께 살면
+       읽는 쪽이 «어느 쪽이 정본인가» 를 매번 되묻는다.
+    🔴 **`§1`~`§3` 만 본다** — `§5 충족 현황`에도 첫 칸이 `SR-` 인 표가 있어
+       문서 전체를 훑으면 그쪽이 걸린다(`_live_reqs()` 와 같은 경계다).
+    🔴 **철회도 대상이다** — 표 꼴로 남은 철회 행은 옮길 때 함께 옮긴다.
+       `검사 D48` 이 철회를 건너뛰는 것은 «검증이 없는 것이 정상» 이기 때문이고,
+       이 검사가 묻는 것은 «꼴» 이라 축이 다르다.
+    """
+    if (doc.frontmatter.get("type") or "").strip() != "syrs" or doc.frozen_lines:
+        return []
+    lo = hi = None
+    for i, line in enumerate(doc.lines):
+        if doc.in_fence[i]:
+            continue
+        m = SYRS_REQ_SEC.match(line)
+        if not m:
+            continue
+        if m.group(1) == "1" and lo is None:
+            lo = i
+        elif lo is not None and int(m.group(1)) >= 4:
+            hi = i
+            break
+    if lo is None:
+        return []
+    out: list[Finding] = []
+    for i in range(lo, hi or len(doc.lines)):
+        line = doc.lines[i]
+        if doc.in_fence[i] or not line.startswith("|") or line.count("|") < 4:
+            continue
+        head = line.split("|")[1].strip().strip("*").strip("~").strip("*")
+        m = REQ_ID.match(head)
+        if not m:
+            continue
+        out.append(Finding("D50", doc.rel, i + 1,
+                           f"{m.group(0)} 를 «표 행» 으로 적었다",
+                           "요구 한 건은 소제목 절이다 — 표 행의 닻을 «그대로» "
+                           "제목으로 옮긴다 (체계 §4.3)"))
     return out
 
 
@@ -6442,6 +6489,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_exclusion_row(doc, root)
     out += check_scenario_form(doc)
     out += check_req_form(doc)
+    out += check_req_table_form(doc)
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
     out += check_references(doc, root)
@@ -6490,6 +6538,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_exclusion_row(doc, root)
         findings += check_scenario_form(doc)
         findings += check_req_form(doc)
+        findings += check_req_table_form(doc)
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
         findings += check_references(doc, root)
@@ -6548,6 +6597,44 @@ SPEC_VERIFY = re.compile(r"^\*\*검증\*\*:\s*(.+?)\s*$", re.M)
 SPEC_REQUIRE = re.compile(r"^\*\*요구\*\*:\s*(.+?)\s*$", re.M)
 
 
+# 🔴 «예시 블록» 을 떼어 이미 있는 판정기에 먹인다 (체계 v8.207).
+#    frontmatter 의 `type` 이 여는 계열만 잰다 — 발췌라 구역 검사는 먹이지 않는다
+#    (예시에 변경이력이 없는 것이 결함인지는 «규격» 이 정하지 사각형이 정하지 않는다).
+EXAMPLE_FENCE = re.compile(r"^(`{3,})\s*\w*\s*$")
+EXAMPLE_JUDGES = {"syrs": ("check_req_form", "check_req_table_form")}
+
+
+def _example_blocks_judged(text: str, rel: str) -> list[Finding]:
+    """작성예시 블록을 그 계열의 판정기에 먹인다 — `검사 D49` 의 한 갈래."""
+    lines = text.splitlines()
+    out: list[Finding] = []
+    i = 0
+    while i < len(lines):
+        m = EXAMPLE_FENCE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        fence, j = m.group(1), i + 1
+        while j < len(lines) and lines[j].rstrip() != fence:
+            j += 1
+        body, start = lines[i + 1:j], i + 1
+        i = j + 1
+        fm = re.search(r"^type:\s*(\S+)", chr(10).join(body[:12]), re.M)
+        if not fm or fm.group(1) not in EXAMPLE_JUDGES:
+            continue
+        doc = Doc(path=Path(rel), rel=rel, lines=body)
+        doc.in_fence = fence_mask(body)
+        doc.in_changelog = [False] * len(body)
+        doc.frontmatter = {"type": fm.group(1)}
+        for fname in EXAMPLE_JUDGES[fm.group(1)]:
+            for g in globals()[fname](doc):
+                out.append(Finding(
+                    "D49", rel, start + g.line,
+                    f"작성예시가 «{g.code}» 에 걸린다 — {g.message}",
+                    f"{g.note} · 본보기가 낡으면 앞으로 쓸 모든 문서가 그것을 베낀다"))
+    return out
+
+
 def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
     """D49 규격이 든 «작성예시» 가 그 규격의 판정을 통과하나.
 
@@ -6565,6 +6652,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
         if not f.is_file():
             continue
         text = f.read_text(encoding="utf-8")
+        out += _example_blocks_judged(text, f"{docs}/{rel}")
         for pat, judge, why, fix in (
             (SPEC_VERIFY, _y2_bad, "작성예시의 «검증» 이 잴 수 없다",
              "측정값·재현 절차·분석 링크 중 하나로 (체계 §4.3.2)"),
@@ -6583,7 +6671,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6640,6 +6728,7 @@ CODE_DESC = {
     "D46": "규격버전이 밀렸다",
     "D47": "배포되는 자산의 파일 지목이 열쇠가 없거나 죽었다",
     "D48": "요구 소제목에 필수 항목이 없다",
+    "D50": "요구를 표 행으로 적었다 (소제목 절이다)",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

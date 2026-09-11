@@ -26,9 +26,14 @@ source:
 > 예시는 **골격**이다. 그대로 복사해 채우면 된다.
 > 내용(오프라인 앱)은 **설명용 가상 사례**이며 이 저장소의 실제 문서가 아니다.
 
-> **`tag:` 는 예시에 없다 — 사람이 쓰는 값이 아니다** (이 문서 v8.122).
-> 파일 닻은 **기계가 심는다**([체계 §5.3.1](052_reference.md)<!--r813540782699-->).
-> 새 문서를 만들 때 손으로 적지 않고, 생성기가 뒤에 붙인다.
+> **`tag:` 를 예시에 «자리표시» 로 보인다** (이 문서 v8.207 — `v8.122` 의 「예시에 없다」를 뒤집었다).
+> 값을 손으로 짓지 않는다 — 파일 닻은 기계가 심는다([체계 §5.3.1](052_reference.md)<!--r813540782699-->).
+> 예시의 `t123456789012` 와 절 닻의 `<!--t번호-->` 는 그 자리에 무엇이 오는지만 보이는 값이고,
+> 실제 번호는 `gen_tags.py --root <루트> --plant-anchors` 가 붙인다.
+>
+> 뒤집은 까닭은 모양이다 — 값이 없으면 예시가 실물과 달라 보여,
+> 베낀 사람이 *「이 종류는 닻을 안 갖는구나」* 로 읽는다(실물은 2,200건 전부 갖는다).
+> 「사람이 쓰는 값이 아니다」는 여전히 맞고, 그것은 값이 아니라 자리표시로 지킨다.
 >
 > **`.md` 링크의 열쇠는 이행 중이다** — 어디까지 됐고 이 예시들을 언제 고치는지는
 > 조율형 [`frontmatter_file_anchor`](../Works/frontmatter_file_anchor/work_plan.md)<!--r882890750968--> 가 갖는다.
@@ -188,6 +193,7 @@ tag: t123456789012
 
 # 세션 재개 — `ai_agent_skills` <주제>
 
+<!--tag:head_table-->
 | 항목 | 값 |
 |---|---|
 | 브랜치 | `main` |
@@ -231,6 +237,7 @@ tag: t123456789012
 type: mrs
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 ---
 
 # MRS — 시장 요구 명세
@@ -243,7 +250,7 @@ status: reviewed
 
 ## 1. 요구 목록
 
-### MRS-003 · 오프라인 동작
+### MRS-003 · 오프라인 동작 [MRS-003]<!--t번호-->
 | 항목 | 내용 |
 |------|------|
 | 요구 | 네트워크 없이 핵심 기능(조회·작성)이 동작해야 한다 |
@@ -252,11 +259,21 @@ status: reviewed
 | 상태 | active |
 | 검증 방법 | 기내 모드에서 시나리오 S-01 수행 |
 
-### MRS-005 · 다국어 ~~(철회)~~
+### MRS-005 · 다국어 ~~(철회)~~ [MRS-005]<!--t번호-->
 | 항목 | 내용 |
 |------|------|
 | 상태 | **withdrawn** (2026-07-25) |
 | 철회 사유 | 1차 출시가 국내 한정. 2차에서 재검토 |
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
 ## OCD
@@ -268,6 +285,7 @@ status: reviewed
 type: ocd
 updated: 2026-07-27
 status: draft
+tag: t123456789012
 implements: [MRS-001, MRS-003]
 ---
 
@@ -298,7 +316,7 @@ implements: [MRS-001, MRS-003]
 
 ## 3. 운용 시나리오
 
-### OC-0001 · 지하철에서 작성 (→ MRS-003)
+### OC-0001 · 지하철에서 작성 (→ MRS-003) [OC-0001]<!--t번호-->
 
 > **어떤 상황인가.** 이동 중에는 네트워크가 끊겼다 이어졌다 한다.
 > 서버가 있어야 목록이 보이는 앱은 그때 **아무것도 못 하는 상태**가 되고,
@@ -318,6 +336,15 @@ implements: [MRS-001, MRS-003]
 **전제**: 이전에 한 번 이상 온라인으로 앱을 연 적이 있다.
 **어긋날 때**: 동기화 실패는 배지로만 알리고 작성 내용은 잃지 않는다.
 
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
 ## SyRS
@@ -336,6 +363,8 @@ implements: [MRS-001, MRS-003]
 type: syrs
 updated: 2026-07-27
 status: reviewed
+entrypoint: file
+tag: t123456789012
 implements: [OC-0001]
 source: [lib/core/sync/]
 ---
@@ -348,38 +377,21 @@ source: [lib/core/sync/]
 | **상위** | [OCD](../OCD/000_OCD_<project>.md) — `SyRS` 를 두면 `OCD` 도 둔다([체계 §1.1]<!--r675127520621-->) |
 | **하위** | [SDD_Top](../SDD/000_SDD_ai_agent_skills.md) |
 
-## 0. 어디서 모았나
-| 원천 | 무엇을 |
-|------|--------|
-| [OCD](../OCD/000_OCD_<project>.md) OC-0001 | 오프라인 작성 시나리오 → SR-0001·02 |
-| [ADR-0007](../Decisions/0007_local_sqlite.md) | 결정 안에 녹아 있던 요구 → SR-0003 |
-
-## 0.1 이행 선언은 어디 있나
-
-> **이행 선언은 [사슬 집계](../Traceability.md) §4.1 이 갖는다**(체계 §4.4.2).
-> **여기 표를 두지 않는다** 🔴 — 두면 같은 내용이 두 곳이 되어 한쪽만 고쳐진다.
-
-> **§4.2 와 «열이 다르다»**(체계 §4.4.2) — 저쪽은 `요구 · 어느 설계 · 절 · 이행물` 4열이고
-> 이쪽은 가리킬 「절」이 아니라 **항목**을 가지므로 2열이다. 공통은 **첫 칸이 상위**라는 것뿐이다.
-> 실물에서는 두 칸의 ID 에 **숨은 열쇠**를 단다 — `[SR-0001]<!--r번호-->`.
-> 🔴 **첫 칸의 집합은 frontmatter `implements` 와 «같아야» 한다**(체계 §4.4.2 · `v8.145`) —
-> 여기 `OC-0001` 하나뿐인 것은 위 `implements: [OC-0001]` 과 맞춘 것이다.
-
 ## 1. 기능 요구 — 무엇을 해야 하나
 
-### SR-0001 · 네트워크 없이 조회·작성이 동작한다
+### SR-0001 · 네트워크 없이 조회·작성이 동작한다 [SR-0001]<!--t번호-->
 
 **요구**: 네트워크 없이 **조회·작성**이 동작한다.
 
 **검증**: 기내 모드로 돌린 뒤 다시 연결하면 큐에 쌓인 것이 순서대로 올라간다 — 유실 0건.
 
-### SR-0002 · 복구 시 대기열을 FIFO 로 반영한다
+### SR-0002 · 복구 시 대기열을 FIFO 로 반영한다 [SR-0002]<!--t번호-->
 
 **요구**: 복구 시 대기열을 **FIFO 로** 반영한다.
 
 **검증**: 100건 투입 시 순서 동일.
 
-### SR-0003 · 로컬 저장은 멱등이다
+### SR-0003 · 로컬 저장은 멱등이다 [SR-0003]<!--t번호-->
 
 **요구**: 로컬 저장은 **멱등**이다 — 같은 id 재전송이 중복을 만들지 않는다.
 
@@ -391,7 +403,7 @@ source: [lib/core/sync/]
 
 ## 2. 품질 요구 — 어떻게 해야 하나
 
-### SR-0010 · 목록 조회 지연 중앙값 50ms 이하
+### SR-0010 · 목록 조회 지연 중앙값 50ms 이하 [SR-0010]<!--t번호-->
 
 **요구**: 목록 조회 지연 **중앙값 ≤ 50ms**(1만 건).
 
@@ -400,13 +412,13 @@ source: [lib/core/sync/]
 ## 3. `boundary` — 하지 않는 것
 > **무엇을 안 하는지가 무엇을 하는지만큼 중요하다.** 없으면 범위가 계속 넓어진다.
 
-### SR-0020 · 충돌 해소 판단
+### SR-0020 · 충돌 해소 판단 [SR-0020]<!--t번호-->
 
 **요구**: **충돌 해소 판단** — 하지 않는다.
 
 **근거**: 서버가 정본이다. 앱이 정하면 두 곳이 규칙을 갖게 된다.
 
-### ~~SR-0021~~ · 다국어 (2026-07-25 철회)
+### ~~SR-0021~~ · 다국어 (2026-07-25 철회) [SR-0021]<!--t번호-->
 
 **요구**: ~~**다국어**~~ — **항목 상태 `withdrawn`** 이다. 지우지 않는다.
 
@@ -420,10 +432,37 @@ frontmatter 값이 «아니다»(체계 §5.2.1 · v8.58).
 | 다중 기기 동기화 | 2차 출시 범위. 요구가 확정되지 않았다 |
 
 ## 5. 충족 현황 — 무엇이 남았나
-| ID | 상태 | 근거 |
-|---|:---:|---|
-| SR-0001 | 🟢 | [IT-03 결과](../Integration_Test/results/2026-07-27.md) |
-| SR-0003 | 🔴 | 중복 id 2건 거부 — 멱등 키 추가 예정 |
+
+**정본은 [사슬 집계](../Traceability.md) 다.** 이 절은 그것을 가리키기만 한다.
+수치도 상태 기호도 여기 두지 않는다 — 손으로 적으면 이행표와 **두 벌**이 되어 갈라진다.
+
+## 6. 어느 요구가 어느 시나리오를 이행하나
+
+| 시나리오 | 이 요구들이 이행한다 |
+|---|---|
+| [OCD](../OCD/000_OCD_<project>.md) OC-0001 | SR-0001 · SR-0002 |
+
+> **이행 선언은 [사슬 집계](../Traceability.md) §4.1 이 갖는다.**
+> **여기 표를 두지 않는다** — 두면 같은 내용이 두 곳이 되어 한쪽만 고쳐진다.
+> 첫 칸의 집합은 frontmatter `implements` 와 **같아야** 한다.
+
+## 7. 어디서 모았나
+
+| 원천 | 무엇을 |
+|------|--------|
+| [OCD](../OCD/000_OCD_<project>.md) OC-0001 | 오프라인 작성 시나리오 → SR-0001·02 |
+| [ADR-0007](../Decisions/0007_local_sqlite.md) | 결정 안에 녹아 있던 요구 → SR-0003 |
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| `boundary` | 할 수 있지만 **하지 않기로** 정한 것 |
+| 멱등 | 같은 입력으로 여러 번 해도 결과가 같은 성질 |
 ````
 
 > **구현을 적지 않는다.** *"SQLite 를 쓴다"* 는 설계이고 `SDD` 의 것이다.
@@ -453,6 +492,7 @@ type: sdd
 entrypoint: file
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 implements: [SR-01, SR-02, SR-03]
 source: [lib/core/]
 ---
@@ -498,9 +538,22 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 **가리켜지는 항목만** 부여한다 — 절마다 붙이면 낡는다.
 
 ## 5. 주요 결정
-| 항목 | 결정 | 근거 |
-|------|------|------|
-| 저장 계층 | 로컬 SQLite | [ADR-0007](../Decisions/0007_local_sqlite.md) |
+
+### 저장 계층 [저장계층]<!--t번호-->
+
+**결정**: 로컬 SQLite 를 쓴다.
+
+**근거**: [ADR-0007](../Decisions/0007_local_sqlite.md) — 본문은 그쪽이 갖는다.
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
 ## Implementation plan
@@ -512,6 +565,7 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 type: feature_plan
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 implements: [DD-SYNC-02]
 source: [lib/core/sync/retry_policy.dart]
 ---
@@ -583,6 +637,8 @@ Implementation/Sync/RetryPolicy/
 type: feature_task
 updated: 2026-07-27
 status: draft
+entrypoint: directory
+tag: t123456789012
 ---
 
 # 진척 — Sync Queue · 재시도 정책
@@ -616,6 +672,7 @@ status: draft
 type: phase
 updated: 2026-07-27
 status: closed
+tag: t123456789012
 ---
 
 ## Phase 1 — 대기열 스키마 ✅ (2026-07-27)
@@ -651,6 +708,7 @@ status: closed
 type: traceability
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 ---
 
 # 사슬 집계 — 어디까지 이어졌나
@@ -704,6 +762,10 @@ status: reviewed
 ### 4.3 그 아래는 표를 두지 않는다
 
 `implements` 가 **항목 단위**로 정본을 갖는다 — 표를 두면 두 벌이 된다.
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 > **`MRS` 가 없는 프로젝트도 §4.0 을 «연다»** — 자리를 안 보이면 그 층을 통째로
@@ -725,6 +787,7 @@ status: reviewed
 type: test
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 implements: [Implementation/Sync/RetryPolicy]
 verifies: [SR-01, SR-03]
 ---
@@ -749,6 +812,16 @@ verifies: [SR-01, SR-03]
 | 2026-07-27 | ⚠ partial | [결과](results/2026-07-27.md) |
 
 > 결과 본문은 여기 옮겨 적지 않는다 — 두 벌이 되면 반드시 어긋난다.
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
 **회차 결과 — 박제**
@@ -758,6 +831,7 @@ verifies: [SR-01, SR-03]
 type: test_result
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 implements: [Implementation/Sync/RetryPolicy]
 verifies: [SR-01, SR-03]
 verdict: partial              # pass | fail | partial
@@ -783,6 +857,10 @@ verdict: partial              # pass | fail | partial
 → 후속: [Sync Queue 계획](../../Implementation/Sync/RetryPolicy/feature_plan.md) 에 멱등 키 추가
 
 > 이 문서는 **박제**다. 후속 조치로 해결되어도 이 결과는 고치지 않는다.
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 ## Tag 사전 (`Tag.md`) — 생성물 · 사람 칸 셋
@@ -797,6 +875,7 @@ verdict: partial              # pass | fail | partial
 type: tag_index
 updated: 2026-09-04
 status: reviewed
+tag: t123456789012
 ---
 
 # Tag — 절 이름 사전
@@ -823,6 +902,7 @@ status: reviewed
 type: tag_external
 updated: 2026-09-04
 status: reviewed
+tag: t123456789012
 ---
 
 # Tag — 밖 이름 캐시
@@ -851,6 +931,7 @@ status: reviewed
 type: traceability
 updated: 2026-08-28
 status: reviewed
+tag: t123456789012
 ---
 
 # 사슬 집계 — 어디까지 이어졌나
@@ -894,6 +975,7 @@ status: reviewed
 type: work_plan
 updated: 2026-07-27
 status: draft
+tag: t123456789012
 ---
 
 # 배포 스크립트 멱등성 확보 — 계획
@@ -933,6 +1015,16 @@ status: draft
 
 ## 6. 되돌리기
 전량 신설이므로 파일 삭제로 원복.
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
 **issue 진척(`work_task.md`) — 누적형**
@@ -942,6 +1034,7 @@ status: draft
 type: work_task
 updated: 2026-07-27
 status: draft
+tag: t123456789012
 ---
 
 # 진척 — 배포 스크립트 멱등성 확보
@@ -962,6 +1055,10 @@ status: draft
 
 ## Phase 3 — 문서화 ⬜
 - [ ] README 갱신
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 **완료 보고(`walkthrough.md`) — 박제**
@@ -976,6 +1073,7 @@ status: draft
 type: walkthrough
 updated: 2026-07-27
 status: closed
+tag: t123456789012
 ---
 
 # 결과 보고 — 배포 스크립트 멱등성 확보
@@ -998,6 +1096,10 @@ status: closed
 | 4 | merge-block 이 매번 갱신 | 정규식 `\s*` 가 개행까지 삼킴 | `[ \t]*` 로 좁힌다 |
 
 ## 5. 남은 것
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 **issue 색인(`Works/README.md`) — 생성물**
@@ -1011,6 +1113,8 @@ status: closed
 type: works_index
 updated: 2026-08-26
 status: reviewed
+entrypoint: file
+tag: t123456789012
 ---
 
 # `Works/` issue 색인 — 이름순
@@ -1039,6 +1143,7 @@ status: reviewed
 type: guide
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 source: [install/setup.ps1]
 ---
 # 설치 절차
@@ -1052,6 +1157,10 @@ source: [install/setup.ps1]
 ## 설치
 ## 검증 — 무엇이 보이면 성공인가
 ## 문제 해결 — 증상 → 원인 → 조치
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 ## Decisions ADR
@@ -1064,6 +1173,7 @@ type: decision
 id: ADR-0007
 updated: 2026-07-27
 status: accepted            # proposed | accepted | superseded
+tag: t123456789012
 supersedes: []
 relates: [MRS-003]
 ---
@@ -1096,6 +1206,10 @@ MRS-003(오프라인 동작)을 만족하려면 로컬 영속화가 필요하다
 ## 결과
 - `LocalStore` 를 SQLite 구현으로 채운다.
 - 마이그레이션 관리가 필요해진다 → 후속 [ADR-0008](0008_migration_policy.md)
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 ## Analysis
@@ -1107,6 +1221,7 @@ MRS-003(오프라인 동작)을 만족하려면 로컬 영속화가 필요하다
 type: analysis
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 ---
 
 > ⚠ 이 문서는 **2026-07-05 시점 분석**이다. 현재 설계는 [SDD_Top](../SDD/000_SDD_ai_agent_skills.md) 참조.
@@ -1138,6 +1253,10 @@ JSON 은 1만건에서 **선형으로 악화**된다.
 - 단말 1종(Pixel 7)에서만 측정했다.
 
 > 이 문서의 **수치는 2026-07-05 의 사실**이다. 이후 갱신하지 않는다([21]).
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 ## glossary and README
@@ -1149,6 +1268,7 @@ JSON 은 1만건에서 **선형으로 악화**된다.
 type: glossary
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 ---
 # 용어집 (누적 — 항목을 지우지 않는다)
 
@@ -1160,6 +1280,16 @@ status: reviewed
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
 | 콜드 스타트 | 앱이 메모리에 없는 상태에서 처음 실행되는 것 | [MRS-001](MRS/MRS.md) |
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
 **문서 지도(README) — 무엇을 찾나 · 정본 표**
@@ -1169,6 +1299,8 @@ status: reviewed
 type: moc
 updated: 2026-07-27
 status: reviewed
+entrypoint: file
+tag: t123456789012
 ---
 # 문서 지도
 
@@ -1200,6 +1332,10 @@ status: reviewed
 | 완료 이력 | `Project_Task.md` |
 | 기능별 진행 상태 | 각 `Implementation/**/feature_task.md` frontmatter |
 | 자주 바뀌는 수치 | `metrics.md`(생성기가 작성) |
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 ## Project_Task
@@ -1211,6 +1347,7 @@ status: reviewed
 type: project_task
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 ---
 
 # Task — 진행/완료 현황
@@ -1250,6 +1387,10 @@ status: reviewed
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
 | **1~30차** | 2026-07-18 ~ | 3 | [completed_001_030](Project_Task/completed_001_030.md) |
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 > **세 절의 형태가 다르고 섞이지 않는다** ([체계 §4.13.1]<!--r498091526149--> · 검사 `W8`).
@@ -1277,6 +1418,7 @@ status: reviewed
 type: module_task
 updated: 2026-08-16
 status: reviewed
+tag: t123456789012
 ---
 
 # module_task — `backend` Unit 의 완료 이력
@@ -1297,6 +1439,10 @@ status: reviewed
 
 - **2026-08-15** 퀴즈 테이블 스키마 정리 → [walkthrough](Works/quizzes_table/walkthrough.md)
 - **2026-07-30** 업로드 래퍼 문서화 → [Reference](Reference/uploader.md)
+
+## 변경이력
+
+- **2026-08-16** — 최초 작성.
 ````
 
 > **링크는 «이 저장소 안» 상대경로다.** top 을 가리키면 sub 단독에서 깨진다.
@@ -1340,6 +1486,7 @@ status: reviewed
 type: completed
 updated: 2026-08-08
 status: reviewed
+tag: t123456789012
 ---
 
 # 완료 이력 — 61차 ~ 90차
@@ -1367,6 +1514,7 @@ status: reviewed
 type: completed
 updated: 2026-08-16
 status: reviewed
+tag: t123456789012
 ---
 
 # 완료 이력 — 151차 ~ 180차 · 항목 색인
@@ -1392,6 +1540,7 @@ status: reviewed
 type: completed_entry
 updated: 2026-08-16
 status: reviewed
+tag: t123456789012
 modules: [backend]
 ---
 
@@ -1428,6 +1577,8 @@ RLS 정책을 뷰에서 테이블로 내렸다 · 마이그레이션 3건 · 로
 type: moc
 updated: 2026-07-27
 status: reviewed
+entrypoint: file
+tag: t123456789012
 ---
 
 # 동기화 설계 — 문서맵
@@ -1470,6 +1621,7 @@ status: reviewed
 type: changelog_entry
 updated: 2026-07-27
 status: reviewed
+tag: t123456789012
 ---
 
 # 2026-07-27 · v3.2 — 백오프를 지수에서 지터로 바꿨다
@@ -1504,6 +1656,7 @@ type: decision
 id: ADR-DS-0004
 updated: 2026-07-27
 status: accepted
+tag: t123456789012
 supersedes: []
 relates: []
 ---
@@ -1524,6 +1677,10 @@ relates: []
 ---
 
 (옮겨 온 근거 원문)
+
+## 변경이력
+
+- **2026-07-27** — 최초 작성.
 ````
 
 > **색인 `CHANGELOG.md` 의 예시는 두지 않는다** — **생성물**이라 손으로 쓰지 않는다.

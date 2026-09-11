@@ -485,6 +485,7 @@ tag: t489237488650
 | `surface_settled_sections` | [표면 검사의 되풀이와 후보 없는 항목](surface_settled_sections/walkthrough.md)<!--r442595072704--> | 2026-08-27 |
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
+| `syrs_flat_form_and_template_sync` | [`SyRS` 평면 형식 고정과 작성예시 정비](syrs_flat_form_and_template_sync/walkthrough.md)<!--r666715996646--> | 2026-09-11 |
 | `syrs_item_sections` | [`SyRS` 요구를 «소제목 절» 로 옮긴다](syrs_item_sections/walkthrough.md)<!--r580353892280--> | 2026-09-09 |
 | `syrs_layer_leak` | [요구 §1.1 의 하위층 참조를 걷는다](syrs_layer_leak/walkthrough.md)<!--r545047633186--> | 2026-09-03 |
 | `syrs_means_and_verification` | [요구에서 «수단» 을 걷고 검증을 시험에 잇는다](syrs_means_and_verification/walkthrough.md)<!--r625579830458--> | 2026-09-10 |

@@ -17,7 +17,6 @@ source:
 |------|------|
 | **상위** | [`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2 「저장소 운용」 |
 | **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
-| **수명주기** | **[갱신]** — 이들이 살아 있는 동안 계속 고친다 |
 | **진척** | [feature_task.md](feature_task.md)<!--r684575233783--> |
 | **작성자** | Claude (Opus 5, 1M context) |
 

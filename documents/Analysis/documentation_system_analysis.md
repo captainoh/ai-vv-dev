@@ -14,7 +14,6 @@ source: [documents/documentation_system.md]
 | **목적** | `documentation_system.md`(v7.8) 체계 문서의 논리적 허점·모순 분석 및 보강안 제시 |
 | **분석 대상** | `ai_agent_skills/documents/documentation_system.md` (2026-07-29 v7.8 정본) |
 | **작성자** | AI pair programming assistant |
-| **수명주기** | **본문 박제** (`Analysis` 구역 규칙 — 본문은 2026-07-29 시점의 분석 스냅샷) |
 ## 1. 개요
 
 이 문서는 `documentation_system.md` (v7.8 정본)의 내용 및 구조를 검토하여, 규칙 간 논리적 충돌이나 실무 적용 시 발생할 수 있는 모순점을 식별하고 체계의 완결성을 높이기 위한 보강 방향을 제시합니다.

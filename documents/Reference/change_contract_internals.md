@@ -12,7 +12,6 @@ source: [scripts/check_change_contract.py, documents/change_contract.common.yaml
 | 항목 | 내용 |
 |------|------|
 | **무엇** | *"여기를 고치면 저기도 고쳐야 한다"* 를 **바꾼 파일에 맞춰** 알려주는 장치 |
-| **수명주기** | **[갱신]** — 구현이 바뀌면 이 문서를 고친다 |
 | **명령어 사용법 정본** | `skills/change-contract/SKILL.md` — **여기서 반복하지 않는다**(SSOT) |
 | **왜 이렇게 만들었나** | [ADR-0001](../Decisions/0001_change_contract_design.md)<!--r664921806324--> **[박제]** |
 | **성격** | **경보이지 차단이 아니다.** 오탐이 나므로 무시할 수 있어야 한다 |

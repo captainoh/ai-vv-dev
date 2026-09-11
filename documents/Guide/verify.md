@@ -13,7 +13,6 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 |------|------|
 | **이 문서가 답하는 것** | *"제대로 됐는지 어떻게 아나"* · *"안 될 때 무엇을 보나"* |
 | **답하지 않는 것** | 설치 절차([install.md](install.md)<!--r701349874799-->) · 일상 동기화([workflow.md](workflow.md)<!--r812776368279-->) |
-| **수명주기** | **갱신** |
 
 > **가장 중요한 확인은 §3 이다.** 명령이 통과해도 규약이 로드되지 않았을 수 있다.
 

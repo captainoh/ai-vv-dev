@@ -14,7 +14,6 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 | **이 문서가 답하는 것** | *"고친 것을 어떻게 각 CLI 에 반영하나"* |
 | **답하지 않는 것** | **왜 CLI 마다 방식이 다른가** — [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> 가 정본 |
 | **앞 문서** | 최초 설치는 [install.md](install.md)<!--r701349874799--> · 확인은 [verify.md](verify.md)<!--r285635143294--> |
-| **수명주기** | **갱신** |
 
 > **권장 — 원클릭 동기화.**
 > `pwsh install/sync_all.ps1` 한 번이면 (1) 배포 → (2) `-Validate` 검증 → (3) Claude 후속 안내까지 한 사이클로 처리한다.

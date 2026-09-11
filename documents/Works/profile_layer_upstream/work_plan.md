@@ -13,7 +13,6 @@ tag: t367122708126
 | **변경 대상** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md) 기능·품질 요구 신설 · [`SDD`](../../SDD/010_SDD_deploy.md) §3·§4 정정 + **§13 신설** · 저장소 루트 `README.md` |
 | **원천** | [workspace_profile_portability](../workspace_profile_portability/walkthrough.md)<!--r720299963524--> · `install/bootstrap_profile.ps1`(411행) · `profiles/`(6파일) · `manifest.yaml` §profiles |
 | **규모** | **중** — 한 세션, 설계 판단 있음([체계 §4.8.3]<!--r478213905566-->) → 계획서 하나 + 「결과」 절 |
-| **수명주기** | **[갱신]** → issue 종료 시 **박제**([체계 §4.8.1]<!--r437816781805-->) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
 > [!NOTE]

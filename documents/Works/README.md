@@ -422,6 +422,7 @@ tag: t489237488650
 | `regression_test_requirement` | [회귀 시험을 요구로 올린다](regression_test_requirement/walkthrough.md)<!--r229010749532--> | 2026-08-17 |
 | `rename_by_document_kind` | [문서 종류에 맞춘 개명](rename_by_document_kind/walkthrough.md)<!--r185468830616--> | 2026-08-16 |
 | `requirement_origin_placement` | [신설 경위는 그 문서의 변경이력](requirement_origin_placement/walkthrough.md)<!--r871194615260--> | 2026-08-27 |
+| `roundtrip_guard_ahead` | [왕복 견줌이 «갈린 것» 과 «앞선 것» 을 가른다](roundtrip_guard_ahead/walkthrough.md)<!--r667580038982--> | 2026-09-11 |
 | `rule_monitoring_feature_split` | [감시 층 Feature 분할](rule_monitoring_feature_split/walkthrough.md)<!--r679945860448--> | 2026-08-06 |
 | `rule_monitoring_introduction` | [규칙 준수를 기계가 감시하게 한다](rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> | 2026-08-18 |
 | `rule_monitoring_plan_narrowing` | [Unit 계획서 좁히기](rule_monitoring_plan_narrowing/walkthrough.md)<!--r261522482137--> | 2026-08-06 |

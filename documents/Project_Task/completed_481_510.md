@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 508 | 2026-09-11 | [왕복 견줌이 «갈린 것» 과 «앞선 것» 을 가르게 요구·설계를 세웠다](completed_481_510/entry_2026-09-11_roundtrip_guard_ahead.md)<!--r667323997644--> | — |
 | 507 | 2026-09-11 | [문서 정합성 감사의 결손을 메웠다](completed_481_510/entry_2026-09-11_doc_consistency_sweep.md)<!--r643773326096--> | — |
 | 506 | 2026-09-11 | [감시 hook 을 Antigravity 로 넓혔다](completed_481_510/entry_2026-09-11_antigravity_hook_port.md)<!--r773733466459--> | — |
 | 505 | 2026-09-11 | [감시 hook 을 Codex 로 넓혔다](completed_481_510/entry_2026-09-11_codex_hook_port.md)<!--r306709496757--> | — |

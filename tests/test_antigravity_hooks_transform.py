@@ -1,0 +1,88 @@
+"""Antigravity hook 선언 변환기 — 산출물의 «꼴» 을 잠근다.
+
+🔴 **이 시험이 막는 것은 2026-09-11 의 실사고다** — PowerShell 변수는 대소문자를
+   가리지 «않아서» 지역 변수 `$grouped` 가 배열 `$GROUPED` 를 통째로 덮어썼다.
+   그 결과 `PostToolUse` 가 `matcher` 없이 «평면» 으로 나왔는데,
+   그 harness 는 그것을 **오류 없이 받고 아무것도 안 건다** — 조용한 침묵이다.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HANDLER = ROOT / "adapters" / "claude_hooks_to_antigravity" / "handler.ps1"
+
+PWSH = shutil.which("pwsh") or shutil.which("powershell")
+pytestmark = pytest.mark.skipif(PWSH is None, reason="PowerShell 이 없다")
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory) -> dict:
+    out = tmp_path_factory.mktemp("agy")
+    r = subprocess.run(
+        [PWSH, "-NoProfile", "-NonInteractive", "-File", str(HANDLER),
+         "-Src", str(ROOT / "hooks"), "-Dest", str(out), "-RepoRoot", str(ROOT)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    assert r.returncode == 0, r.stderr
+    return json.loads((out / "hooks.json").read_text(encoding="utf-8"))
+
+
+def test_최상위는_hook_이름이다(built):
+    """🔴 이벤트가 아니다 — Claude·Codex 와 한 단이 다르다."""
+    assert set(built) == {"_comment", "ai-agent-skills"}
+    assert "DO-NOT-EDIT" in built["_comment"]
+
+
+def test_도구_이벤트는_matcher_묶음이다(built):
+    ptu = built["ai-agent-skills"]["PostToolUse"]
+    assert isinstance(ptu, list) and set(ptu[0]) == {"matcher", "hooks"}
+
+
+def test_matcher_가_그_harness_의_편집도구를_가리킨다(built):
+    """Claude 이름을 그대로 두면 «아무것도 안 걸리고 오류도 안 난다»."""
+    m = built["ai-agent-skills"]["PostToolUse"][0]["matcher"]
+    assert "replace_file_content" in m
+    assert "Write" not in m and "MultiEdit" not in m
+
+
+def test_stop_은_평면이다(built):
+    """🔴 묶음을 씌우면 그 harness 가 못 읽는다."""
+    for ev in ("Stop", "PreInvocation", "PostInvocation"):
+        items = built["ai-agent-skills"][ev]
+        assert items and all("matcher" not in x for x in items), ev
+        assert all(x.get("type") == "command" for x in items), ev
+
+
+def test_sessionstart_는_preinvocation_으로_간다(built):
+    cmds = [x["command"] for x in built["ai-agent-skills"]["PreInvocation"]]
+    assert any("session_handoff_notice" in c for c in cmds)
+
+
+def test_sessionend_는_버려진다(built):
+    """자리가 «없다» — 조용히 빠지지 않고 SyRS §4 가 그 사실을 갖는다."""
+    assert "SessionEnd" not in built["ai-agent-skills"]
+
+
+def test_미룬_환기를_꺼내는_자리가_있다(built):
+    cmds = [x["command"] for x in built["ai-agent-skills"]["PostInvocation"]]
+    assert any("agy_notice_drain" in c for c in cmds)
+
+
+def test_harness_변수를_남기지_않는다(built):
+    """배포 시점에 박는다 — 그 harness 에는 그 변수가 없다(SDD §18.5.1)."""
+    blob = json.dumps(built, ensure_ascii=False)
+    assert "CLAUDE_PLUGIN_ROOT" not in blob
+    assert "CLAUDE_PROJECT_DIR" not in blob
+
+
+def test_cmd_를_두_번_감싸지_않는다(built):
+    """그 harness 가 이미 `cmd /c` 로 감싼다(실측) — 우리가 또 감싸면 깨진다."""
+    blob = json.dumps(built, ensure_ascii=False)
+    assert "cmd.exe /c" not in blob

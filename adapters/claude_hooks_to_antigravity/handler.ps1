@@ -1,0 +1,118 @@
+#requires -Version 5.1
+<#
+.SYNOPSIS
+  transform 핸들러: Claude hook 선언(hooks/hooks.json) → Antigravity hook 선언(~/.gemini/config/hooks.json).
+.DESCRIPTION
+  설계: SDD §18.5.2 (documents/SDD/020_SDD_rule_monitoring/180_harness_port.md)
+  계약: 결정적 변환 · 생성만 · DO-NOT-EDIT 표시 · 역방향 금지 (claude_hooks_to_codex 와 같은 계약)
+
+  Codex 쪽과 «네 군데» 가 다르다 — 전부 2026-09-11 실측이다.
+   1) 최상위가 이벤트가 «아니라» hook 이름이다. 그 아래에 이벤트가 온다.
+   2) PreInvocation·PostInvocation·Stop 은 «평면» 이다 — matcher/hooks 묶음이 없다.
+   3) 명령을 harness 가 cmd /c 로 «감싸 준다» — 우리가 감싸면 두 번 감긴다.
+   4) SessionStart·SessionEnd 가 «없다». 앞엣것은 PreInvocation 으로 근사하고 뒤엣것은 버린다.
+.PARAMETER Src   hooks/ 디렉터리 (SoT)
+.PARAMETER Dest  출력 루트 (예: ~/.gemini/config)
+#>
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory)][string]$Src,
+  [Parameter(Mandatory)][string]$Dest,
+  [string]$Format = 'json',
+  [string]$RepoRoot
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$HOOK_NAME = 'ai-agent-skills'
+
+# Claude 이벤트 → Antigravity 이벤트. $null 이면 «그 harness 에 자리가 없다».
+$EVENT_MAP = @{
+  'SessionStart' = 'PreInvocation'    # 세션 시작이 없다 — 첫 호출로 근사한다(hook 이 스스로 거른다)
+  'PostToolUse'  = 'PostToolUse'
+  'Stop'         = 'Stop'
+  'SessionEnd'   = $null              # 자리가 없다 — SyRS §4 미작성이 갖는다
+}
+
+# 묶음(matcher+hooks)을 쓰는 이벤트는 둘뿐이다. 나머지는 평면이다.
+# 🔴 이름을 `$GROUPED_EVENTS` 로 «길게» 둔다 — PowerShell 변수는 대소문자를 가리지 «않아서»
+#    지역 변수 `$grouped` 가 이 배열을 통째로 덮어썼다(2026-09-11 실사고).
+$GROUPED_EVENTS = @('PreToolUse','PostToolUse')
+
+# 🔴 「편집 직후」의 뜻을 옮긴다 — Claude 도구 이름은 그 harness 에 «하나도» 없다.
+#    빠뜨리면 아무것도 안 걸리고 오류도 안 난다(조용한 침묵).
+$MATCHER_MAP = @{
+  'Write|Edit|MultiEdit|NotebookEdit' =
+    'replace_file_content|write_to_file|create_file|edit_notebook|delete_file'
+}
+
+function Convert-Command([string]$cmd, [string]$root) {
+  # ${CLAUDE_PLUGIN_ROOT} → 저장소 절대경로
+  # 🔴 `-replace` 를 쓰지 «않는다» — 치환값의 역슬래시가 정규식으로 해석돼 경로가 깨진다.
+  $out = $cmd.Replace('${CLAUDE_PLUGIN_ROOT}', $root)
+  # ${CLAUDE_PROJECT_DIR} 를 쓰는 «인자» 를 통째로 뺀다 — payload 의 workspacePaths 가 대신한다
+  $out = $out -replace '\s--root\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
+  $out = $out -replace '\s--log\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
+  # 🔴 cmd.exe /c 를 «붙이지 않는다» — 그 harness 가 이미 감싼다(실측). 인용도 그대로 둔다.
+  return $out.Trim()
+}
+
+$srcFile = Join-Path $Src 'hooks.json'
+if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
+if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
+
+$sot = Get-Content $srcFile -Raw | ConvertFrom-Json
+$outEvents = [ordered]@{}
+$dropped = @()
+
+foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
+  if (-not $EVENT_MAP.ContainsKey($ev)) { $dropped += "$ev (모르는 이벤트)"; continue }
+  $target = $EVENT_MAP[$ev]
+  if (-not $target) { $dropped += "$ev (그 harness 에 자리가 없다)"; continue }
+
+  $isGrouped = $GROUPED_EVENTS -contains $target
+  $acc = @()
+  foreach ($g in $sot.hooks.$ev) {
+    $handlers = @()
+    foreach ($h in $g.hooks) {
+      $handlers += [ordered]@{ type = 'command'; command = (Convert-Command $h.command $RepoRoot); timeout = 60 }
+    }
+    if ($isGrouped) {
+      $entry = [ordered]@{}
+      $m = '*'
+      if ($g.PSObject.Properties.Name -contains 'matcher' -and $g.matcher) {
+        $m = if ($MATCHER_MAP.ContainsKey($g.matcher)) { $MATCHER_MAP[$g.matcher] } else { $g.matcher }
+      }
+      $entry['matcher'] = $m
+      $entry['hooks']   = $handlers
+      $acc += $entry
+    } else {
+      $acc += $handlers            # 평면 — 묶음 없이 핸들러를 바로 나열한다
+    }
+  }
+  if ($outEvents.Contains($target)) { $outEvents[$target] = @($outEvents[$target]) + @($acc) }
+  else { $outEvents[$target] = @($acc) }
+}
+
+# 🔴 «미뤄 둔 환기» 를 꺼내는 자리 — 그 harness 에만 있다.
+#    PostToolUse 에서 말하면 도구가 깨지므로 H2 는 모아 두고 여기서 낸다(SDD §18.3).
+$drain = Join-Path $RepoRoot 'hooks/agy_notice_drain.py'
+if (Test-Path $drain) {
+  $cmd = 'python "' + $drain + '"'
+  $entry = [ordered]@{ type = 'command'; command = $cmd; timeout = 60 }
+  if ($outEvents.Contains('PostInvocation')) { $outEvents['PostInvocation'] = @($outEvents['PostInvocation']) + @($entry) }
+  else { $outEvents['PostInvocation'] = @($entry) }
+}
+
+$named = [ordered]@{}
+$named['_comment'] = 'DO-NOT-EDIT — ai_agent_skills 가 hooks/hooks.json 에서 생성한다. 고칠 곳은 그쪽이다.'
+$named[$HOOK_NAME] = $outEvents
+
+$destFile = Join-Path $Dest 'hooks.json'
+New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+$json = ($named | ConvertTo-Json -Depth 12)
+# 🔴 줄끝은 LF 로 고정한다 — 검사 E5 와 같은 선이다
+[System.IO.File]::WriteAllText($destFile, ($json -replace "`r`n", "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
+
+Write-Host "[hooks->antigravity] 생성: $destFile (이벤트 $($outEvents.Keys.Count)개)"
+if ($dropped.Count) { Write-Warning "[hooks->antigravity] 옮기지 못한 것: $($dropped -join ', ')" }

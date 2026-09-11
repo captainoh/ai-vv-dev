@@ -82,7 +82,7 @@ rules:
   #   네 축이 갈린다: 자리 · 최상위 열쇠($comment 는 Codex 에서 파싱 오류) ·
   #   matcher 의 도구 이름(Write|Edit → apply_patch) · 명령 꼴(cmd.exe /c + 절대경로).
   #   🔴 claude 는 «제외» 다 — plugin 번들이 저장소의 원본을 그대로 읽는다(변환 불필요).
-  #   🔴 gemini 도 제외 — Antigravity 는 이벤트·표기가 또 달라 Q-245 가 맡는다.
+  #   🔴 gemini 는 제외 — 그쪽은 아래 hooks-as-antigravity-json 이 맡는다(선언 꼴이 또 다르다).
   - id: hooks-as-codex-json
     src: hooks/
     map: { codex: "" }                     # → ~/.codex/hooks.json
@@ -92,6 +92,22 @@ rules:
     direction: one-way                      # SoT(hooks/hooks.json) → 파생물. 역방향 금지
     generate_only: true                     # 산출물 '생성만'. 사용자 리뷰 후 커밋
     warn_header: true                       # description 에 DO-NOT-EDIT 를 박는다(JSON 은 주석이 없다)
+
+  # [포맷 상이] Claude hook 선언(hooks/hooks.json) → Antigravity hook 선언(~/.gemini/config/hooks.json).
+  #   근거: SDD §18.5.2 — Codex 와도 또 다르다. 2026-09-11 실측으로 네 축이 갈렸다:
+  #   최상위가 이벤트가 «아니라» hook 이름 · Stop 계열은 «평면»(matcher 묶음이 없다) ·
+  #   harness 가 cmd /c 를 «해 준다» · SessionStart·SessionEnd 가 «없다».
+  #   🔴 map 값이 `../..` 인 까닭 — 이 CLI 의 root 는 skill 배포 자리(plugins/local-skills)인데
+  #      hook 선언은 그 «두 단 위» 인 ~/.gemini/config 가 읽는다. root 를 바꾸면 skill 배포가 깨진다.
+  - id: hooks-as-antigravity-json
+    src: hooks/
+    map: { gemini: "../.." }               # → ~/.gemini/config/hooks.json
+    mode: transform
+    handler: adapters/claude_hooks_to_antigravity
+    output_format: json
+    direction: one-way                      # SoT(hooks/hooks.json) → 파생물. 역방향 금지
+    generate_only: true                     # 산출물 '생성만'. 사용자 리뷰 후 커밋
+    warn_header: true                       # _comment 에 DO-NOT-EDIT 를 박는다(JSON 은 주석이 없다)
 
   # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존.
   - id: directives

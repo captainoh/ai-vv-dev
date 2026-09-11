@@ -24,16 +24,16 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 ## 18.1 무엇이 같고 무엇이 다른가
 
 **실측으로 얻은 표다**(2026-09-11 · [경위](../../Works/codex_hook_port/work_task.md)<!--r312617203084-->).
-**Antigravity 칸은 공식 문서 기준이고 2026-09-11 까지 실측이 없다.**
+**세 칸이 다 실측이다** — Antigravity 칸도 2026-09-11 에 `agy 1.2.1` 로 쟀다(`Q-245`).
 
 | 축 | Claude | Codex | Antigravity |
 |---|---|---|---|
-| 선언 | plugin `hooks/hooks.json` | `~/.codex/hooks.json` — **plugin 번들은 회수됐다**(`0.154.0`) | `.agents/hooks.json` |
-| 이벤트 이름 | `SessionStart`·`PostToolUse`·`Stop`·`SessionEnd` | **같다** | `PostToolUse`·`Stop` **만** 겹친다 |
-| 호출 | 명령 문자열 | **직접 spawn — `cmd` 래핑이 필요하다** | 문서에 없다 |
-| 되먹임 | **`exit 2` + stderr** | **stdout 에 유효 JSON** | JSON `injectSteps` |
+| 선언 | plugin `hooks/hooks.json` | `~/.codex/hooks.json` — **plugin 번들은 회수됐다**(`0.154.0`) | `~/.gemini/config/hooks.json` · 작업공간 `.agents/hooks.json` |
+| 이벤트 이름 | `SessionStart`·`PostToolUse`·`Stop`·`SessionEnd` | **같다** | `PostToolUse`·`Stop` **만** 겹친다 — 그 밖에 `PreToolUse`·`PreInvocation`·`PostInvocation` |
+| 호출 | 명령 문자열 | **직접 spawn — `cmd` 래핑이 필요하다** | harness 가 `cmd /c` 로 **감싸 준다**. 🔴 **인용하면 조용히 실패한다** |
+| 되먹임 | **`exit 2` + stderr** | **stdout 에 유효 JSON** | **이벤트마다 다르다** — §18.3 |
 | payload | snake_case | **거의 같다** + 넷 더 | camelCase — **겹치지 않는다** |
-| 전사 | `{type, message}` | `{timestamp, ordinal, type, payload}` | 명세 없음 |
+| 전사 | `{type, message}` | `{timestamp, ordinal, type, payload}` | `{step_index, type, source, tool_calls}` — 🔴 **snake_case 다**(payload 와 반대) |
 
 **가장 깊은 차이는 «되먹임» 이다** — 이벤트 이름이 아니다.
 우리 `H3`·`H7` 이 **Claude 의 `exit 2` 관용에 기대어** 쓰였기 때문이다.
@@ -57,13 +57,43 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 |---|---|---|
 | Claude | `exit 2` + **stderr** | `exit 0` |
 | **Codex** | stdout 에 **JSON** — 최소 `{}` | 같은 JSON. **`Stop` 은 JSON 이 «필수»** |
-| Antigravity | `injectSteps` 에 `userMessage`·`ephemeralMessage` | `{}` |
+| **Antigravity** | **자리마다 다르다** — 아래 §18.3.1 | `{}` |
 
 **Codex 는 «말하지 않을 때도» JSON 을 내야 한다** — `{}` 를 안 내면
 「invalid stop hook JSON output」으로 **실패한다**(실측).
 **Claude 의 「아무것도 안 하면 조용하다」가 여기서는 성립하지 않는다.**
 
 **그래서 출력층은 «둘» 을 구별해야 한다** — *「할 말이 없다」* 와 *「출력이 없다」* 는 다르다.
+
+### 18.3.1 Antigravity 는 «말할 수 있는 자리» 가 정해져 있다 (DD-RM-47) [DD-RM-47]<!--t798789102530-->
+
+**이벤트마다 출력 계약이 다르고, 어기면 조용히 깨진다.** 전부 2026-09-11 실측이다.
+
+| 이벤트 | 출력 | 어기면 |
+|---|---|---|
+| `PostToolUse` | **`{}` 만** | 🔴 **그 도구 호출이 실패한다** — 모델이 파일을 못 읽는다 |
+| `PreInvocation`·`PostInvocation` | `injectSteps` | — |
+| `Stop` | `decision: "continue"` + `reason` | 다른 값이면 그냥 멈춘다 |
+
+**그래서 `hook H2` 는 «미룬다»** — 편집 직후에 말할 수 없으므로 그 자리에서는 모아 두고
+**같은 invocation 의 `PostInvocation`** 이 꺼내 말한다(`harness.defer` → `agy_notice_drain`).
+**사람이 보기에 시점은 그대로다** — 그 둘은 같은 invocation 안에서 잇따라 돈다.
+
+**재발화 방어는 `executionNum` 이다** — `stop_hook_active` 의 짝이다.
+`decision: "continue"` 로 되돌린 뒤의 `Stop` 은 `1` 로 온다(0 → 1 실측).
+
+### 18.3.2 «조용한 실패» 셋 — 이 harness 가 가장 위험한 자리 [조용한실패셋]<!--t560182962547-->
+
+**셋 다 오류를 내지 않는다.** 로그도 남지 않는다 — 그래서 실물로 재기 전에는 안 보인다.
+
+| 무엇 | 무슨 일이 나나 |
+|---|---|
+| 최상위에 **hook 이름이 아닌 키**(설명용 문자열 따위) | **파일 전체가 파싱에 실패**해 «남의 hook 까지» 전부 죽는다 |
+| 명령 경로를 **따옴표로 감쌈** | 그 hook 만 발화하지 않는다 |
+| `matcher` 에 **다른 harness 의 도구 이름** | 아무것도 안 걸린다 |
+
+**첫째가 가장 넓다** — 우리 산출물 하나가 그 사용자의 **모든** hook 을 끈다.
+그래서 DO-NOT-EDIT 표시를 **비활성 hook 의 «이름»** 으로 둔다(값이 유효한 hook 명세다).
 
 ## 18.4 전사 어댑터 (DD-RM-43) [DD-RM-43]<!--t505484942006-->
 
@@ -237,21 +267,26 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
 |:-:|---|---|
 | 1 | **`PostToolUse`** | 문서 검사·신설 환기. **세 harness 에 다 있다** |
 | 2 | **`Stop`** | 문서 검토·순서·이행 환기. **세 harness 에 다 있다** |
-| 3 | `SessionStart` | 값어치가 낮다(2026-09-11 사용자 판정) |
-| 4 | `SessionEnd` | **거의 안 쓰인다.** Antigravity 에는 **없다** |
+| 3 | `SessionStart` | 값어치가 낮다(2026-09-11 사용자 판정). Antigravity 에서는 `PreInvocation` 첫 호출로 **근사했다** |
+| 4 | `SessionEnd` | **거의 안 쓰인다.** Antigravity 에는 **없다** — `SyRS §4.1` 이 그 사실을 갖는다 |
 
 **핵심 둘이 세 harness 에 다 있다** — 그래서 Antigravity 도 «구조가 달라 어렵다» 가 아니라
-**«표기가 달라 어댑터가 필요하다»** 다.
+**«표기가 달라 어댑터가 필요하다»** 였다. **2026-09-11 에 실제로 그렇게 얹혔다.**
 
 ## 18.8 여기서 정하지 않는 것
 
-- **Antigravity 의 실측** — 2026-09-11 까지 없다. 이 표의 그 칸은 **공식 문서 기준**이다(`Q-245`).
 - **어느 harness 를 채택하나** — 정본은 `manifest.yaml` 의 `clis:` 다.
 - **`H5`(답변 검사기)를 옮기나** — §18.6 의 물음이 풀린 뒤에 정한다.
 
 ---
 
 ## 변경이력
+
+- **2026-09-11 (2차)** — Antigravity 를 **실측으로 채웠다**(`Q-245`).
+  §18.3.1(`DD-RM-47` — 말할 수 있는 자리)와 §18.3.2(조용한 실패 셋)를 신설하고,
+  §18.1 의 그 칸을 「공식 문서 기준」에서 **실측**으로 올렸다.
+  🔴 **가장 비싼 발견은 「최상위 키 하나가 그 사용자의 모든 hook 을 끈다」** 는 것이다.
+  경위: [`antigravity_hook_port`](../../Works/antigravity_hook_port/work_task.md)<!--r872630238862-->
 
 **이 절의 이력은 [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> 가 갖는다** — `§18` 로 검색한다.
 여기 다시 적으면 두 벌이 되어 갈라진다(작업 원칙 [WP-21]<!--r476959438020-->).

@@ -110,13 +110,17 @@ tag: t314771297109
 ### (8) Hooks
 | | 내용 |
 |---|---|
-| 자리 | **[문서 2026-09-11]** `<project>/.agents/hooks.json` · `~/.gemini/config/hooks.json` — **종전의 「불명확」을 갱신했다** |
-| 이벤트 | **`PreToolUse`·`PostToolUse`·`PreInvocation`·`PostInvocation`·`Stop`** — 다섯뿐이다 |
+| 자리 | **[실측]** `~/.gemini/config/hooks.json`(전역) · `.agents/hooks.json`(작업공간) |
+| 이벤트 | **[실측]** 다섯이 **전부 발화**했다 — `Pre/PostToolUse`·`Pre/PostInvocation`·`Stop` |
 | 🔴 없는 것 | **`SessionStart`·`SessionEnd`** — 세션 «경계» 이벤트가 없다 |
-| stdin | **camelCase** — `conversationId`·`workspacePaths`·`transcriptPath`·`modelName`·`toolCall.name`/`.args` |
-| 되먹임 | `exit 2` 가 아니라 **`injectSteps`** — `toolCall`·`userMessage`·`ephemeralMessage` |
+| stdin | **[실측] camelCase** — `conversationId`·`workspacePaths`·`transcriptPath`·`modelName`·`toolCall.name`/`.args`. ★ **`args` 의 «키» 는 PascalCase 다**(`TargetFile`) |
+| 되먹임 | **[실측] 이벤트마다 다르다** — `PostToolUse` 는 `{}` 만(말하면 도구가 깨진다) · `Pre/PostInvocation` 은 `injectSteps` · `Stop` 은 `decision: continue` + `reason` |
 | Gemini CLI 와 | 🔴 **다르다.** 그쪽은 `SessionStart`(`startup\|resume\|clear`)까지 Claude 와 같다 — **그 문서를 근거로 삼으면 틀린다** |
-| 실측 | **없다** — 이 표는 공식 문서 기준이다(`Q-245` 가 맡는다) |
+| 선언 꼴 | **[실측]** 최상위 키가 **hook 이름**이다. 도구 이벤트만 `matcher` 묶음, 나머지는 평면 |
+| 전사 | **[실측]** `brain/<uuid>/.system_generated/logs/transcript_full.jsonl` — **snake_case** |
+| 편집 도구 | **[실측]** `replace_file_content`·`write_to_file`·`create_file` 계열 |
+| ⚠ 함정 | 경로를 **따옴표로 감싸면 조용히 실패** · 최상위에 딴 키를 두면 **파일 전체가 죽는다** |
+| 실측 | **2026-09-11 · `agy 1.2.1`** — 경위는 `Works/antigravity_hook_port/` |
 
 ### (9) Artifacts (Antigravity 고유)
 | | 내용 |

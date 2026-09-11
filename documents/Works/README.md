@@ -255,6 +255,7 @@ tag: t489237488650
 | `anchor_lookup_timing` | [닻 번호를 «언제» 조회하나](anchor_lookup_timing/walkthrough.md)<!--r363056982653--> | 2026-08-26 |
 | `answer_log_and_req_tests` | [답변 로그와 요구 시험](answer_log_and_req_tests/walkthrough.md)<!--r636409573526--> | 2026-08-15 |
 | `answer_log_eol` | [답변 로그 줄끝 · 원인 축을 «형태» 로](answer_log_eol/walkthrough.md)<!--r787973084758--> | 2026-09-01 |
+| `antigravity_hook_port` | [감시 hook 을 Antigravity 로 넓혔다](antigravity_hook_port/walkthrough.md)<!--r880407384922--> | 2026-09-11 |
 | `append_region_exemption` | [누적형 면제를 «구역 단위» 로 좁힐까](append_region_exemption/walkthrough.md)<!--r197468450822--> | 2026-08-26 |
 | `axis_vs_anchor_home` | [닻 자리와 판정 축을 가른다](axis_vs_anchor_home/walkthrough.md)<!--r793836848430--> | 2026-09-02 |
 | `baseline_file_scope` | [기준선에 «파일 단위» 가 없다](baseline_file_scope/walkthrough.md)<!--r444697190269--> | 2026-08-26 |

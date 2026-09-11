@@ -522,6 +522,7 @@ tag: t489237488650
 | `time_wording_scope` | [시점 낱말을 어디까지 고치나](time_wording_scope/walkthrough.md)<!--r302558217588--> | 2026-09-02 |
 | `toolchain_portability` | [다른 장치·새 작업공간에서 도구와 skill 을 그대로 쓴다](toolchain_portability/walkthrough.md)<!--r801604968102--> | 2026-08-29 |
 | `toolform_chain_top` | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](toolform_chain_top/walkthrough.md)<!--r751456658772--> | 2026-08-23 |
+| `trace_id_anchor_alias` | [추적 ID 별명과 항목 닻 규격화](trace_id_anchor_alias/walkthrough.md)<!--r395519899682--> | 2026-09-11 |
 | `traceability_declaration` | [이행표를 `Traceability.md` 로 옮겼다](traceability_declaration/walkthrough.md)<!--r858737721052--> | 2026-08-28 |
 | `traceability_judgement` | [사슬 집계의 판단 구역](traceability_judgement/walkthrough.md)<!--r871636256653--> | 2026-08-28 |
 | `traceability_sheet` | [층을 가로지르는 사슬 집계](traceability_sheet/walkthrough.md)<!--r734612373657--> | 2026-08-28 |

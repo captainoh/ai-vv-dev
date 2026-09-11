@@ -131,9 +131,9 @@
     "skills/doc-trace/SKILL.md": "79ff19229366ed8a1a0bd4580ec383e3690bee59a42eda832f5972d8427d3f47",
     "skills/doc-migrate/SKILL.md": "d9042d9dacbddb570aa8f428b468a87feeb5b385953ede5eea9fcfdfe7f04f30",
     "skills/doc-seed/SKILL.md": "93b9898af41fcd5df72259b6f38c4b461ac8a67dc9274b6dee6ad4afb06b3543",
-    "skills/doc-ocd/SKILL.md": "539f9ce90cc42ff094564726f148c9ab08ad9b4493eb7d43d6c8906cbd5c47b2",
+    "skills/doc-ocd/SKILL.md": "fe3d84a57f61f86e0454089875c02eb61cfce37a8b2cea5ba11202f8b1b720c3",
     "skills/doc-syrs/SKILL.md": "2deec317d155d2f06dceddac4c0e29c6d73dcdfdf0c384b1b8bfbf1e2b8fa528",
-    "skills/doc-sdd/SKILL.md": "9701c3e1f3e9ec9ac6d2144b1babb83cd780e579920429ac8b8eff219bb65081",
+    "skills/doc-sdd/SKILL.md": "df1c807f3a75657c787488fefcbecbbc0cc5577adb709e708501110a32e74d51",
     "skills/doc-edition/SKILL.md": "b645147771c33ae30aad6124b2952f4a59ff8415722abe1ef30e79f97f412ef0"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
@@ -246,7 +246,7 @@
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "00a9b8f69e4ce0d66b62f282250e05cdcb65c05b8f73efafac9c26be2c799d89",
+    "skills/": "7e1a3342d8896af3c5eb56205acbee2f42e9adce2ea828be0973dad9a286c850",
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
     "documents/Guide/workflow.md": "86b63d3e0ac62c194d37320b44be26e9ff8b33d76397d7ba5a983957238985e1",
     "documents/Analysis/skill_layer_survey.md": "a8b6572ed8ec6bd604ac8089d26dcaa8ecd4d36cf162b654a06fca4512f2de5c"
@@ -270,7 +270,7 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "a5793c3faa121f6d5aa95274a5ff6aa72c7f2e4a8a2f7945fa18ff130c88ba57",
-    "documents/documentation_system/041_chain.md": "5c062dc000c3845490b30952db61b408a2c691b089f12eff036ca67996bea825",
+    "documents/documentation_system/041_chain.md": "68eddbf5fab57f4a476d1b0993b9a54070ae73e0166d76f549c753d5803709f9",
     "documents/documentation_system/042_non_chain.md": "45bb10f9a24587bc439c4f7fc78da43f1b35f4f0488b67d76e6b8f15dd454fa2",
     "documents/documentation_system/050_format.md": "5189b8d5ea166bbc34bf3b299c700b5c200676691d5765179b265ba262fc1b50"
   }

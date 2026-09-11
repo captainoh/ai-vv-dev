@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-11
-status: draft
+status: closed
 tag: t201212741867
 ---
 
@@ -12,7 +12,7 @@ tag: t201212741867
 |------|------|
 | **변경 대상** | `SyRS`·`OCD`(Phase 1 판정) · `SDD` hook 장 · `manifest.yaml` · `hooks/` · `Reference/` 둘 |
 | **대기열** | 없다 — 사용자 지시(2026-09-11) |
-| **진척** | [work_task.md](work_task.md)<!--r312617203084--> · 결과는 [walkthrough](walkthrough.md)<!--r785979989578--> |
+| **진척** | [work_task.md](work_task.md)<!--r312617203084--> · 결과는 [walkthrough](walkthrough.md)<!--r299567057134--> |
 | **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — hook 실물은 `rule_monitoring/hooks` Feature 가 맡는다 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): **가장 자주 틀리는 곳**은 볼드로 적는다

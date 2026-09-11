@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-11
-status: draft
+status: closed
 tag: t312617203084
 ---
 
@@ -10,8 +10,8 @@ tag: t312617203084
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | **Phase 2 첫 조각 완료** — 어댑터 층이 섰다 |
-| **다음 작업** | 호출부 배선 · `manifest.yaml` hook 규칙 |
+| **현재 단계** | **Phase 0~4 완료** — 배포까지 마쳤다 |
+| **다음 작업** | 없다 — walkthrough 를 쓰고 닫는다 |
 | **차단 요소** | 없다 |
 
 ## Phase 0 — 실측 (2026-09-11)
@@ -752,10 +752,26 @@ Codex 에는 그런 도구가 없어 **`PostToolUse` 가 조용히 침묵**했�
 
 **그것이 어디에도 없었다** — 배포만 하고 승인을 안 하면 **꺼진 줄 모른다.**
 
-## Phase 4 — 대기
+## Phase 4 — 뒤 문서화 (2026-09-11)
 
-- [ ] `Reference` 둘 정정
-- [ ] `Q-245` 등록 — Antigravity
+- [x] `Reference/codex_structure.md` — **`(8) Hooks` 를 신설**했다
+- [x] `Reference/antigravity_structure.md` — 「불명확」을 확정 내용으로 갈았다
+- [x] `Q-245` 예정 등록 — Antigravity
+
+### 4.1 «없던 항목» 이 판단을 틀어지게 했다
+
+`codex_structure.md` 에는 **hook 항목이 아예 없었다.**
+그 결손이 *「Codex 는 hook 이 없다」* 로 읽혀 **이식 판단이 한 번 틀어졌다.**
+
+**없는 것은 「아니다」가 아니다** — 조사되지 않은 것일 뿐이다.
+그래서 새 항목 머리에 **그 사실을 적어 두었다.**
+
+### 4.2 Antigravity 칸은 «실측이 없다» 를 밝혔다
+
+그 표는 공식 문서 기준이다. Gemini CLI 문서를 근거로 삼으면 **틀린다** —
+그쪽은 `SessionStart` 까지 Claude 와 같은데 **Antigravity 는 그것을 안 물려받았다.**
+
+`Q-245` 의 첫 걸음을 **probe 한 번**으로 잡아 두었다 — Codex 때와 같은 방식이다.
 
 - [ ] 배선 · 배포 규칙 · 검증
 - [ ] `Reference` 둘 정정

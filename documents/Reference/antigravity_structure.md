@@ -110,7 +110,13 @@ tag: t314771297109
 ### (8) Hooks
 | | 내용 |
 |---|---|
-| 정의 | **[문서]** JSON으로 정의, 라이프사이클(도구 호출 전/파일 편집 후/세션 시작)에 개입. 정확한 파일 경로는 자료마다 불명확(설정 내 선언 추정) |
+| 자리 | **[문서 2026-09-11]** `<project>/.agents/hooks.json` · `~/.gemini/config/hooks.json` — **종전의 「불명확」을 갱신했다** |
+| 이벤트 | **`PreToolUse`·`PostToolUse`·`PreInvocation`·`PostInvocation`·`Stop`** — 다섯뿐이다 |
+| 🔴 없는 것 | **`SessionStart`·`SessionEnd`** — 세션 «경계» 이벤트가 없다 |
+| stdin | **camelCase** — `conversationId`·`workspacePaths`·`transcriptPath`·`modelName`·`toolCall.name`/`.args` |
+| 되먹임 | `exit 2` 가 아니라 **`injectSteps`** — `toolCall`·`userMessage`·`ephemeralMessage` |
+| Gemini CLI 와 | 🔴 **다르다.** 그쪽은 `SessionStart`(`startup\|resume\|clear`)까지 Claude 와 같다 — **그 문서를 근거로 삼으면 틀린다** |
+| 실측 | **없다** — 이 표는 공식 문서 기준이다(`Q-245` 가 맡는다) |
 
 ### (9) Artifacts (Antigravity 고유)
 | | 내용 |

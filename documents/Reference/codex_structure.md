@@ -96,6 +96,25 @@ tag: t543143367129
 |---|---|
 | 생성 | **[실측]** 시스템 스킬 `plugin-creator`가 `.codex-plugin/plugin.json` 스캐폴딩 + 개인 마켓플레이스 엔트리 지원 |
 
+### (8) Hooks — **[실측 2026-09-11 · `0.154.0`]**
+
+**이 항목은 종전에 «없었다».** 그 결손이 *「Codex 는 hook 이 없다」* 로 읽혀 이식 판단이 한 번 틀어졌다.
+
+| | 내용 |
+|---|---|
+| 자리 | `~/.codex/hooks.json` · `<repo>/.codex/hooks.json` · `config.toml` 의 `[hooks]` |
+| 최상위 | **`description` + `hooks` 만 받는다** — 다른 열쇠는 파싱 오류다 |
+| 이벤트 | `SessionStart`·`PostToolUse`·`Stop`·`SessionEnd`·`PreToolUse`·`UserPromptSubmit`·`PermissionRequest`·`PreCompact`·`PostCompact`·`SubagentStart`·`SubagentStop`·`Interrupt` |
+| stdin | `session_id`·`turn_id`·`transcript_path`·`cwd`·`hook_event_name`·`model`·`permission_mode`(+`source`·`stop_hook_active`·`last_assistant_message`) |
+| 되먹임 | **stdout 에 유효 JSON** — `Stop` 은 **필수**다. 안 내면 「invalid stop hook JSON output」 |
+| 호출 | **직접 spawn** — 인용이 든 명령은 실패했다. `cmd.exe /c` 로 감싸면 선다 |
+| 신뢰 | **새·바뀐 선언은 TUI 에서 사람이 한 번 승인**한다. 해시는 «선언» 만 덮는다 |
+| plugin 번들 | 🔴 **회수됐다** — `codex features list` 가 `plugin_hooks = removed` 라 한다 |
+| 편집 기록 | 전사에 `custom_tool_call` · `name = apply_patch` 로 남는다(`function_call` 이 **아니다**) |
+
+**공식 문서는 아직 plugin 번들과 PLUGIN_ROOT 환경변수를 적는다** — **실물이 이긴다.**
+경위와 여섯 회차 실측: [`codex_hook_port`](../Works/codex_hook_port/work_task.md)<!--r312617203084-->
+
 ---
 
 ## 3. "찾기 → 적용" 흐름 요약

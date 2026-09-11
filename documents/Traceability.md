@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 33 | 33 | 0 |
-| SyRS | 108 | 107 | 1 |
-| SDD | 83 | 83 | 0 |
+| SyRS | 108 | 108 | 0 |
+| SDD | 84 | 84 | 0 |
 | Impl | 17 | 10 | 7 |
 | Test | 32 | — | — |
 
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-80` | SyRS — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |
@@ -251,6 +250,7 @@ tag: t180225282494
 | [SR-105]<!--r554094902454--> skill 도 Tag 층에 든다 · [SR-106]<!--r149034712051--> 결손을 알린다 | `020_SDD_rule_monitoring` | **[§16](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515-->** | 닻 자리 · 사본 변환 · 검사 `D47` |
 | [SR-111]<!--r581879800610--> 규격이 든 예시가 그 규격을 통과한다 | `020_SDD_rule_monitoring` | **[§17](SDD/020_SDD_rule_monitoring/170_spec_example.md)<!--r242861919969-->** | 검사 `D49` |
 | [SR-112]<!--r619101777141--> 감시는 채택한 harness 전부에서 돈다 | `020_SDD_rule_monitoring` | **[§18](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288-->** | 어댑터 셋 · 못 하는 것은 `SyRS §4.1` |
+| [SR-80]<!--r346598904280--> 표지 사전이 실물과 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.7](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267-->** | 검사 `D51` — 후보 제안형 |
 
 
 > **표에 «없는» 것도 뜻이 있다** (2026-08-28 · 337차). 아래 넷은 **이행 선언이 아니라 서술**이라

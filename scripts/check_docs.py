@@ -2096,6 +2096,8 @@ def _code_types() -> dict:
         "D26": frozenset({"ocd"}),
         "D48": frozenset({"syrs"}),   # 요구 소제목의 필수 항목 — D26 의 짝이다
         "D50": frozenset({"syrs"}),   # 요구를 표 행으로 적었다 — D48 의 짝이다
+        # 🔴 저장소 «전체» 를 보고 문서 지도에 찍는다 — 계열로 답할 수 없다
+        "D51": ANY_TYPE,
         # 🔴 `D49` 는 «계열이 없다» — 규격 문서 하나를 재므로 층에 안 매인다.
         #    빈 집합을 두면 `D28` 이 «어느 층 skill 에도 요구하지 않는다» 로 읽는다.
         "D49": frozenset(),          # 규격의 작성예시 — 층 밖이다
@@ -5387,6 +5389,71 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
     return out
 
 
+# ── D51 표지 사전에 없는 «되풀이 앞말» (SR-80 · SDD §5.7 · v8.210) ──────
+#   🔴 `R1` 과 «같은 순회» 를 쓴다 — 저쪽이 안 보는 자리(박제·표·백틱)를 여기도 안 본다.
+#      다르게 훑으면 「검사가 짚은 자리」와 「후보를 센 자리」가 갈려 답을 맞댈 수 없다.
+#   🔴 **판정하지 않는다**(SR-28) — «이 저장소 어휘» 인지 «표지 누락» 인지는 사람이 읽는다.
+#      내는 것은 후보 낱말과 그 횟수뿐이다.
+PREV_WORD = re.compile(r"([가-힣A-Za-z_][가-힣A-Za-z0-9_]*)\W*$")
+CAND_MIN = 3            # 🔴 «되풀이» 의 문턱 — 2 는 우연이 흔하다(좁게 시작한다)
+CAND_TOP = 4            # 계열마다 몇 개까지 보일까 — 줄이 길어지면 안 읽힌다
+
+
+def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
+    """D51 표지 사전에 없는 «되풀이 앞말» 이 있다 (SR-80).
+
+    되풀이되는 앞말은 **그 저장소의 어휘**일 때가 많다 — 2026-09-11 실측에서
+    두 저장소가 손으로 선언한 낱말 여덟이 이 신호로 전부 떠올랐다(오탐 0).
+    흩어진 앞말은 **표지 누락**이며 그 자리는 `검사 R1` 이 이미 짚는다.
+    """
+    classes = ref_classes(root)
+    sec = section_marks(root)
+    back = max([LOOKBACK] + [len(k) + 2 for k in sec]
+               + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
+    pre_of: dict = {}
+    for f in docs_dir.rglob("*.md"):
+        doc = load(f, root)
+        if doc.frozen_lines:
+            continue                              # `R1` 과 같다 — 박제는 안 본다
+        mine, defined = own_sections(doc), own_identifiers(doc)
+        for _i, line in _live_lines(doc):
+            line = strip_tags(line)
+            if strip_quote(line).startswith("|"):
+                continue                          # 표는 헤더가 표지 노릇을 한다
+            text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+            marked = line.replace("`", " ")
+            for name, pat, marks, _w in classes:
+                for mt in pat.finditer(text):
+                    tok = mt.group(0)
+                    if tok.strip("[]") in defined or tok in defined:
+                        continue
+                    if tok.startswith("[") and tok.strip("[]") in mine:
+                        continue
+                    pre = marked[max(0, mt.start() - back):mt.start()]
+                    if any(k in pre for k in marks):
+                        continue                  # 이미 표지가 붙었다 — 후보가 아니다
+                    m = PREV_WORD.search(pre)
+                    if m is None:
+                        continue                  # 앞말이 없다 — 되풀이를 셀 수 없다
+                    pre_of.setdefault(name, {}).setdefault(m.group(1), 0)
+                    pre_of[name][m.group(1)] += 1
+    said = []
+    for name in sorted(pre_of):
+        top = sorted(pre_of[name].items(), key=lambda x: (-x[1], x[0]))
+        rep = [(w, n) for w, n in top if n >= CAND_MIN][:CAND_TOP]
+        if rep:
+            said.append(f"{name}: " + " · ".join(f"{w}({n}회)" for w, n in rep))
+    if not said:
+        return []
+    ent = entry_dirs(root, docs_dir).get(docs_dir)
+    where = ent.rel if ent else f"{docs_dir.name}"
+    return [Finding("D51", where, 1,
+                    f"표지 사전에 없는 «되풀이 앞말» {len(said)}계열 — " + " / ".join(said),
+                    "이 저장소의 어휘면 `.doccheck.json` 의 `ref_marks` 에 더하고, "
+                    "표지를 안 붙인 것이면 그 자리를 고친다 — 어느 쪽인지는 사람이 읽는다 "
+                    "(SR-80 · SDD §5.7)")]
+
+
 # ── R2: 가리키는 절이 실재하는가 ────────────────────────────────
 #
 # 🔴 E3 는 «그 경로에 파일이 있나» 까지만 본다. 절이 옮겨지면 링크는 살아 있는 채로
@@ -6597,6 +6664,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_chain_consistency(root, docs_dir)
     findings += check_declaration_mismatch(root, docs_dir)
     findings += check_chain_gap(root, docs_dir)
+    findings += check_ref_mark_gap(root, docs_dir)
     findings += check_dangling(root, docs_dir)
     findings += check_closed_queue_rows(root, docs_dir)
     findings += check_section_counts(root, docs_dir)
@@ -6709,7 +6777,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -6767,6 +6835,7 @@ CODE_DESC = {
     "D47": "배포되는 자산의 파일 지목이 열쇠가 없거나 죽었다",
     "D48": "요구 소제목에 필수 항목이 없다",
     "D50": "요구를 표 행으로 적었다 (소제목 절이다)",
+    "D51": "표지 사전에 없는 «되풀이 앞말» 이 있다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

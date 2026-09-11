@@ -142,3 +142,30 @@ def _codex_edits(transcript: Path, *, since_last_user: bool = False) -> list[str
         if t == "custom_tool_call" and p.get("name") == "apply_patch":
             out += PATCH_FILE.findall(str(p.get("input") or ""))
     return out
+
+
+def tool_paths(payload: dict, *, harness: str | None = None) -> list[str]:
+    """`PostToolUse` payload 에서 «건드린 경로» 를 뽑는다 — harness 마다 꼴이 다르다.
+
+    | harness | 도구 이름 | 경로가 어디 |
+    |---|---|---|
+    | Claude | `Write`·`Edit`·`MultiEdit`·`NotebookEdit` | `tool_input.file_path` — **하나** |
+    | Codex  | **`apply_patch`** | `tool_input.input` 의 patch 텍스트 — **여럿일 수 있다** |
+
+    🔴 **Claude 의 도구 이름을 그대로 두면 Codex 에서 «조용히» 침묵한다** —
+       그런 도구가 없어 아무것도 안 걸리고 오류도 안 난다(`SDD` §18.5.2).
+    """
+    h = harness or which(payload)
+    name = payload.get("tool_name") or ""
+    ti = payload.get("tool_input") or {}
+    if h == CODEX:
+        if name != "apply_patch":
+            return []
+        return PATCH_FILE.findall(str(ti.get("input") or ""))
+    if name not in CLAUDE_EDIT_TOOLS:
+        return []
+    fp = ti.get("file_path")
+    return [str(fp)] if fp else []
+
+
+CLAUDE_EDIT_TOOLS = frozenset({"Write", "Edit", "MultiEdit", "NotebookEdit"})

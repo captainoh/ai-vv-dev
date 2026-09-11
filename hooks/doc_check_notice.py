@@ -36,6 +36,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness  # noqa: E402  harness 어댑터 — 도구 이름·경로 꼴은 SDD §18.5.2 가 갖는다
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한다(SR-40)
@@ -290,11 +293,12 @@ def main() -> int:
     except Exception:
         return 0
 
-    if payload.get("tool_name") not in WATCHED_TOOLS:
+    # 🔴 도구 이름과 «경로가 어디 있나» 가 harness 마다 다르다(SDD §18.5.2).
+    #    Claude 이름을 그대로 두면 Codex 에서 조용히 침묵한다 — 그런 도구가 없다.
+    paths = harness.tool_paths(payload)
+    if not paths:
         return 0
-    fp = (payload.get("tool_input") or {}).get("file_path")
-    if not fp:
-        return 0
+    fp = paths[0]                                  # 🔴 여럿이면 첫 것만 — 아래가 «한 파일» 검사다
 
     target = Path(fp)
     if not target.is_absolute():

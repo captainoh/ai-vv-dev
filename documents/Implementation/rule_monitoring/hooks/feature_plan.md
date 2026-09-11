@@ -61,6 +61,11 @@ source:
     **기각했다.** `요구 SR-41`[SR-41]<!--r659844952337--> 이 *"좁힌다 · 넓히지 않는다"* 를 요구 본문에 갖고 있고,
     붙일 쌍이 **0개**다(`doc-verify` 지목 제거 · `doc-work` 구조상 불가 · `doc-trace` 는
     **호출 ≠ 이행**) → [ADR-0012](../../../Decisions/0012_reject_h7_generalization.md)<!--r829770068011-->
+- **2026-09-11 (5차)** — **변환 handler 를 만들고 Codex 에 심었다**(Phase 88).
+  `hooks/hooks.json` → `~/.codex/hooks.json` 을 `mode: transform` 으로 배포한다.
+  심고 나서 `WATCHED_TOOLS` 가 Claude 이름이라 Codex 에서 침묵할 것을 찾아 `harness.tool_paths()` 로 받았다.
+  선언만 옮기면 안 되고 **스크립트 안의 가정도 옮겨야 한다**. 시험 24건(전체 1,503건 통과).
+
 - **2026-09-11 (4차)** — **로그를 필드로 가르고 harness 변수 의존을 끊었다**(Phase 87).
   `write_log` 가 `harness` 를 적고, `--root`·`--log` 를 안 주면 payload 의 `cwd` 를 쓴다.
   `${CLAUDE_PROJECT_DIR}` 은 Codex 에 짝이 없고 배포 시점에 값도 모른다 — 그래서 «받는다».

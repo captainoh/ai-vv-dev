@@ -452,7 +452,7 @@ tag: t299259570106
 | SR-94 | `243804936609` | SR-94 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-94 · 이행은 버전 하나를 단위로 밟고, 그 단위가 … | 16 |
 | SR-95 | `200851714892` | SR-95 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-95 · 문서 루트를 주고받는 두 저장소 사이에서, 주… | 24 |
 | SR-96 | `867273117757` | SR-96 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-96 · script 가 참조한 문서 이름이 «조용히»… | 19 |
-| SR-97 | `469274701523` | SR-97 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-97 · 「그 이름이 없다」를 셋으로 가른다 | 22 |
+| SR-97 | `469274701523` | SR-97 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-97 · 「그 이름이 없다」를 셋으로 가른다 | 23 |
 | SR-98 | `544005793947` | SR-98 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-98 · 닻이 없는 이름을 «추측» 으로 고치지 않는다 | 7 |
 | SR-99 | `716963547236` | SR-99 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-99 · 그 저장소가 규격보다 낮은 판에 머물러 있으면… | 15 |
 | SyRS §1 기능 | `939432998281` | SyRS | 기능 | 자동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1. 기능 요구 — 무엇을 해야 하나 | 0 |
@@ -1625,6 +1625,7 @@ tag: t299259570106
 | phase_88 | `214679206556` |  |  | 수동 | [phase_88.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_88.md) | (파일) | 7 |
 | phase_88 | `385379900770` |  |  | 수동 | [phase_88.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_88.md) | (파일) | 3 |
 | phase_88 | `435803299210` |  |  | 수동 | [phase_88.md](Implementation/documentation_system/doc_rules/feature_task/phase_88.md) | (파일) | 9 |
+| phase_88 | `639090863733` |  |  | 수동 | [phase_88.md](Implementation/rule_monitoring/hooks/feature_task/phase_88.md) | (파일) | 1 |
 | phase_88 | `906872303782` |  |  | 수동 | [phase_88.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_88.md) | (파일) | 3 |
 | phase_89 | `255324896133` |  |  | 수동 | [phase_89.md](Implementation/documentation_system/doc_rules/feature_task/phase_89.md) | (파일) | 7 |
 | phase_89 | `373613996262` |  |  | 수동 | [phase_89.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_89.md) | (파일) | 7 |
@@ -2022,7 +2023,7 @@ tag: t299259570106
 | work_plan | `198435804101` |  |  | 수동 | [work_plan.md](Works/completed_section_rollover/work_plan.md) | (파일) | 4 |
 | work_plan | `199106827126` |  |  | 수동 | [work_plan.md](Works/rule_monitoring_unit_dissolution/work_plan.md) | (파일) | 18 |
 | work_plan | `200678564301` |  |  | 수동 | [work_plan.md](Works/work_closure_checks/work_plan.md) | (파일) | 7 |
-| work_plan | `201212741867` |  |  | 수동 | [work_plan.md](Works/codex_hook_port/work_plan.md) | (파일) | 4 |
+| work_plan | `201212741867` |  |  | 수동 | [work_plan.md](Works/codex_hook_port/work_plan.md) | (파일) | 5 |
 | work_plan | `201451571012` |  |  | 수동 | [work_plan.md](Works/handoff_baseline_transfer/work_plan.md) | (파일) | 2 |
 | work_plan | `203661363634` |  |  | 수동 | [work_plan.md](Works/baseline_file_scope/work_plan.md) | (파일) | 0 |
 | work_plan | `205349603384` |  |  | 수동 | [work_plan.md](Works/tag_directive_layer/work_plan.md) | (파일) | 9 |
@@ -2655,7 +2656,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1164 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1165 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 7 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

@@ -77,6 +77,22 @@ rules:
     generate_only: true                     # 개선 2.4: 산출물 '생성만'(자동 git 커밋 없음). 사용자 리뷰 후 커밋, CI가 diff-check
     warn_header: true                       # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제(핸들러 계약)
 
+  # [포맷 상이] Claude hook 선언(hooks/hooks.json) → Codex hook 선언(~/.codex/hooks.json).
+  #   근거: SDD §18.5.2 — 두 harness 는 «읽는 자리» 가 다르고 같은 내용을 넣을 수도 없다.
+  #   네 축이 갈린다: 자리 · 최상위 열쇠($comment 는 Codex 에서 파싱 오류) ·
+  #   matcher 의 도구 이름(Write|Edit → apply_patch) · 명령 꼴(cmd.exe /c + 절대경로).
+  #   🔴 claude 는 «제외» 다 — plugin 번들이 저장소의 원본을 그대로 읽는다(변환 불필요).
+  #   🔴 gemini 도 제외 — Antigravity 는 이벤트·표기가 또 달라 Q-245 가 맡는다.
+  - id: hooks-as-codex-json
+    src: hooks/
+    map: { codex: "" }                     # → ~/.codex/hooks.json
+    mode: transform
+    handler: adapters/claude_hooks_to_codex
+    output_format: json
+    direction: one-way                      # SoT(hooks/hooks.json) → 파생물. 역방향 금지
+    generate_only: true                     # 산출물 '생성만'. 사용자 리뷰 후 커밋
+    warn_header: true                       # description 에 DO-NOT-EDIT 를 박는다(JSON 은 주석이 없다)
+
   # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존.
   - id: directives
     src: directives/common.md

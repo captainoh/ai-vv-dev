@@ -219,3 +219,30 @@ def test_root_를_안_주면_payload_의_cwd_를_쓴다(tmp_path, monkeypatch, c
     CA.main()
     # 🔴 `--log` 를 안 줘도 «cwd 의 부모» 에 쌓인다 — 작업공간 가정 그대로다
     assert (tmp_path / ".answer_metrics.jsonl").is_file()
+
+
+# ── PostToolUse 의 «도구 이름·경로» (`SDD` §18.5.2) ──────────────────
+
+def test_claude_는_file_path_하나를_준다():
+    got = H.tool_paths({"tool_name": "Write", "tool_input": {"file_path": "a.md"}},
+                       harness=H.CLAUDE)
+    assert got == ["a.md"]
+
+
+def test_codex_는_apply_patch_에서_여럿을_준다():
+    """🔴 Claude 이름을 그대로 두면 Codex 에서 «조용히» 침묵한다 — 그런 도구가 없다."""
+    got = H.tool_paths({"tool_name": "apply_patch",
+                        "tool_input": {"input": PATCH}}, harness=H.CODEX)
+    assert got == ["note.md", "hello.txt"]
+
+
+def test_codex_의_셸은_대상이_아니다():
+    got = H.tool_paths({"tool_name": "shell_command", "tool_input": {"cmd": "x"}},
+                       harness=H.CODEX)
+    assert got == []
+
+
+def test_claude_의_편집_아닌_도구는_대상이_아니다():
+    got = H.tool_paths({"tool_name": "Bash", "tool_input": {"command": "ls"}},
+                       harness=H.CLAUDE)
+    assert got == []

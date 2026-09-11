@@ -1,0 +1,85 @@
+#requires -Version 5.1
+<#
+.SYNOPSIS
+  transform 핸들러: Claude hook 선언(hooks/hooks.json) → Codex hook 선언(~/.codex/hooks.json).
+.DESCRIPTION
+  설계: SDD §18.5.2 (documents/SDD/020_SDD_rule_monitoring/180_harness_port.md)
+  계약: 결정적 변환 · 생성만 · DO-NOT-EDIT 표시 · 역방향 금지 (agents_to_codex_toml 과 같은 계약)
+
+  네 축을 옮긴다 —
+   1) 최상위: $comment 를 버리고 description 을 넣는다. Codex 는 그 둘만 받는다(실측).
+   2) matcher: Claude 도구 이름은 Codex 에 없다. 「편집 직후」를 apply_patch 로 옮긴다.
+   3) 명령: ${CLAUDE_PLUGIN_ROOT} 를 절대경로로 박고 cmd.exe /c 로 감싼다(직접 spawn 회피).
+   4) ${CLAUDE_PROJECT_DIR} 를 쓰는 인자는 «뺀다» — payload 의 cwd 가 대신한다(§18.5.1).
+.PARAMETER Src   hooks/ 디렉터리 (SoT)
+.PARAMETER Dest  출력 루트 (예: ~/.codex)
+#>
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory)][string]$Src,
+  [Parameter(Mandatory)][string]$Dest,
+  [string]$Format = 'json',
+  [string]$RepoRoot
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+# Codex 가 받는 이벤트만 옮긴다. 그 밖의 이름은 조용히 버리지 «않고» 알린다.
+$KNOWN = @('SessionStart','PostToolUse','Stop','SessionEnd','UserPromptSubmit','PreToolUse')
+
+# 🔴 「편집 직후」의 뜻을 옮긴다 — Claude 도구 이름을 그대로 두면 아무것도 안 걸린다.
+$MATCHER_MAP = @{ 'Write|Edit|MultiEdit|NotebookEdit' = 'apply_patch' }
+
+function Convert-Command([string]$cmd, [string]$root) {
+  # ${CLAUDE_PLUGIN_ROOT} → 저장소 절대경로
+  # 🔴 `-replace` 를 쓰지 «않는다» — 치환값의 역슬래시가 정규식으로 해석돼 경로가 깨진다.
+  $out = $cmd.Replace('${CLAUDE_PLUGIN_ROOT}', $root)
+  # ${CLAUDE_PROJECT_DIR} 를 쓰는 «인자» 를 통째로 뺀다 — payload 의 cwd 가 대신한다
+  $out = $out -replace '\s--root\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
+  $out = $out -replace '\s--log\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
+  # 인용을 없앤다 — Codex 는 직접 spawn 이라 인용이 실패의 원인이 됐다(실측 2026-09-11)
+  $out = $out.Replace('"', '')
+  return "cmd.exe /c $out"
+}
+
+$srcFile = Join-Path $Src 'hooks.json'
+if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
+if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
+
+$sot = Get-Content $srcFile -Raw | ConvertFrom-Json
+$outHooks = [ordered]@{}
+$skipped = @()
+
+foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
+  if ($KNOWN -notcontains $ev) { $skipped += $ev; continue }
+  $groups = @()
+  foreach ($g in $sot.hooks.$ev) {
+    $entry = [ordered]@{}
+    if ($g.PSObject.Properties.Name -contains 'matcher' -and $g.matcher) {
+      $m = if ($MATCHER_MAP.ContainsKey($g.matcher)) { $MATCHER_MAP[$g.matcher] } else { $g.matcher }
+      $entry['matcher'] = $m
+    }
+    $hs = @()
+    foreach ($h in $g.hooks) {
+      $c = Convert-Command $h.command $RepoRoot
+      $hs += [ordered]@{ type = 'command'; command = $c; commandWindows = $c }
+    }
+    $entry['hooks'] = $hs
+    $groups += $entry
+  }
+  $outHooks[$ev] = $groups
+}
+
+$doc = [ordered]@{
+  description = 'DO-NOT-EDIT — ai_agent_skills 가 hooks/hooks.json 에서 생성한다. 고칠 곳은 그쪽이다.'
+  hooks       = $outHooks
+}
+
+$destFile = Join-Path $Dest 'hooks.json'
+New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+$json = ($doc | ConvertTo-Json -Depth 12)
+# 🔴 줄끝은 LF 로 고정한다 — 검사 E5 와 같은 선이다
+[System.IO.File]::WriteAllText($destFile, ($json -replace "`r`n", "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
+
+Write-Host "[hooks->codex] 생성: $destFile (이벤트 $($outHooks.Keys.Count)개)"
+if ($skipped.Count) { Write-Warning "[hooks->codex] Codex 가 모르는 이벤트를 건너뛰었다: $($skipped -join ', ')" }

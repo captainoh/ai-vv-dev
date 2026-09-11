@@ -147,6 +147,54 @@ response_item · payload.type = "custom_tool_call" · name = "apply_patch"
 
 **남는 변수는 `${CLAUDE_PLUGIN_ROOT}` 하나뿐이고, 그것은 배포기가 박는다.**
 
+### 18.5.2 선언은 «공통으로 못 쓴다» — 하나의 원본, harness 마다 생성물 (2026-09-11)
+
+두 harness 가 **읽는 자리가 다르고**, 같은 내용을 넣을 수도 없다.
+
+| 축 | Claude | Codex | 같이 쓰나 |
+|---|---|---|:--:|
+| 자리 | plugin 번들(저장소 안) | `~/.codex/hooks.json`(전역) | ❌ |
+| 최상위 | `$comment` + `hooks` | **`description` + `hooks` 만** | ❌ |
+| `matcher` | `Write\|Edit\|MultiEdit` | 도구가 **`shell_command`·`apply_patch`** | ❌ |
+| 명령 | `python "${CLAUDE_PLUGIN_ROOT}/…"` | `cmd.exe /c` + 절대경로 + `commandWindows` | ❌ |
+
+**최상위는 실측이다** — Codex 가 *「unknown field … expected `description` or `hooks`」* 로 거부했다.
+**우리 파일의 `$comment` 는 그대로 넣으면 파싱 오류다.**
+
+**`matcher` 가 특히 «조용히» 틀린다** — `Write|Edit|MultiEdit` 는 Codex 에 그런 도구가 없어
+**아무것도 안 걸리고 오류도 안 난다.** 영영 침묵한다. 그래서 변환이 **뜻으로** 옮긴다 —
+「편집 직후」는 Codex 에서 **`apply_patch`** 다.
+
+**그러므로 꼴은 이렇다.**
+
+```text
+hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
+      └─ 변환 handler ─▶  ~/.codex/hooks.json  (생성물 · DO-NOT-EDIT)
+```
+
+**선례가 이미 있다** — `agents/*.md` → `~/.codex/agents/*.toml`.
+`manifest.yaml` 이 `mode: transform` · `direction: one-way` · `warn_header` 로 그 계약을 박아 둔다.
+
+### 18.5.3 Codex 의 선언은 «전역» 이다 (2026-09-11)
+
+`~/.codex/hooks.json` 은 **그 기계의 모든 저장소**에 걸린다.
+우리 감시는 **문서 체계를 채택한 저장소**에서만 뜻이 있다.
+
+| 길 | 무엇 | 대가 |
+|---|---|---|
+| **전역 + 스스로 침묵**(택함) | `documents/` 가 없으면 hook 이 조용히 넘어간다 | 그 방어가 **`v8.208` 시점에 이미 서 있다**([SR-97]<!--r469274701523--> 계열) |
+| 저장소마다 심기 | `<repo>/.codex/hooks.json` | 저장소마다 심어야 하고 **커밋 소음** |
+
+**Claude 의 plugin 도 전역이다** — 같은 방어를 쓰므로 새 장치를 만들지 않는다.
+
+### 18.5.4 동시에 쓸 때 (2026-09-11)
+
+| 무엇 | 어떻게 되나 |
+|---|---|
+| 두 harness 의 hook | **각자 제 자리에서 각자 돈다** — 충돌하지 않는다 |
+| 답변 로그 | **한 파일에 섞인다** — `harness` 필드가 가른다(§18.6.1) |
+| 판정 로직 | `scripts/` 하나를 공유한다 — 중복이 없다 |
+
 ## 18.6 쓰기 자리 (DD-RM-45) [DD-RM-45]<!--t291712787125-->
 
 **hook 은 workspace «밖» 에도 쓴다** (2026-09-11 실측 · 이 절을 그날 두 번 고쳤다).

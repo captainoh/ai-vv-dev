@@ -804,5 +804,75 @@ class EditionBumpAlert(unittest.TestCase):
             self.assertNotIn(SPEC_RULE, r.pending())
 
 
+
+# ── 억제 «표기» 를 넓혔다 (2026-09-11 · Q-244 · Phase 223) ──────────────────
+#    🔴 재현 6/18 → 17/19. 좁게 쓰면 «현재형» 만 봤는데, 사람은 마감에 적으므로
+#       과거형이 자연스럽다. 놓치던 까닭 넷을 각각 시험으로 박는다.
+
+class TestEditionAnsweredByForms(unittest.TestCase):
+    """판정이 «어떤 말투로» 적혀도 읽는다 (Q-244)."""
+
+    def _silent(self, sentence: str) -> bool:
+        with _Repo() as r:
+            r.write(MIG_PATH, MIGRATION)
+            r.write("documents/Works/x/work_task.md", "# 진척" + chr(10))
+            r.commit()
+            r.write("documents/documentation_system/050_format.md", SPEC_FRAGMENT)
+            r.write("documents/Works/x/work_task.md", "# 진척" + chr(10) + sentence + chr(10))
+            return SPEC_RULE not in r.fired()
+
+    # ── 재현 — 실제로 저장소에 있던 말투다 ──────────────────────────
+
+    def test_과거형을_읽는다(self):
+        """🔴 본 시험 — 놓치던 것의 «아홉» 이 이 꼴이었다."""
+        self.assertTrue(self._silent("판을 올리지 않았다 — 규격이 바뀐 것이 아니다."))
+
+    def test_판_번호는_꼴을_읽는다(self):
+        """삽입어(`번호`)와 조사 `는` 이 함께 낀 꼴."""
+        self.assertTrue(self._silent("판 번호는 올리지 않았다 — 이미 하던 것의 명시다."))
+
+    def test_강조_표기를_읽는다(self):
+        """🔴 Phase 222 가 물린 자리 — 겹화살괄호가 낱말 사이에 낀다."""
+        self.assertTrue(self._silent("## 판을 «안 올린다»"))
+
+    def test_표_칸이_갈리면_못_읽는다(self):
+        """🔴 «알려진 한계» 다 — 고치지 «않기로» 정했다 (2026-09-11 실측).
+
+        「판을 올리나」와 「안 올린다」가 다른 칸에 있으면 사이가 길어 못 읽는다.
+        사이를 24자까지 열면 재현이 19/19 가 되지만 **오탐이 둘 생긴다** —
+        억제의 오탐은 «울어야 할 때 침묵하는 것» 이라 방향이 더 나쁘다.
+        표로 적었으면 **꾸밈 없는 문장을 한 줄 더** 적는 것이 지금의 길이다.
+        """
+        self.assertFalse(self._silent("| 규격 판을 올리나 | **안 올린다** | 아래 |"))
+
+    def test_종전_현재형도_그대로_읽는다(self):
+        """회귀 — 넓히면서 옛 꼴을 잃지 않는다."""
+        self.assertTrue(self._silent("판을 올리지 않는다 — 표기 정리다."))
+
+    # ── 침묵하면 «안» 되는 자리 ─────────────────────────────────────
+
+    def test_판정이_아니면_그대로_운다(self):
+        """🔴 「판 올림」이 나온다고 판정이 아니다 — 맥락을 말하는 문장이다."""
+        self.assertFalse(self._silent("생성기 차례는 판 올림 맥락에는 없다."))
+
+    def test_판정을_안_적으면_그대로_운다(self):
+        """대조군 — 아무 말도 없으면 물음이 살아 있어야 한다."""
+        self.assertFalse(self._silent("- [x] 표기를 정리했다."))
+
+
+class TestEditionAnsweredByTwins(unittest.TestCase):
+    """🔴 두 규칙이 이 목록을 «각자» 갖는다 — 한쪽만 고치면 조용히 갈린다."""
+
+    def test_두_규칙의_억제_표기가_같다(self):
+        import yaml
+        root = Path(__file__).resolve().parent.parent
+        data = yaml.safe_load(
+            (root / "documents" / "change_contract.yaml").read_text(encoding="utf-8"))
+        got = {r["id"]: r["when"]["answered_by"]["content_re"]
+               for r in data["rules"] if "answered_by" in r.get("when", {})}
+        self.assertEqual(set(got), {SPEC_RULE, CODE_RULE}, "억제를 가진 규칙이 둘이 아니다")
+        self.assertEqual(got[SPEC_RULE], got[CODE_RULE],
+                         "두 규칙의 억제 표기가 갈렸다 — 한쪽만 고쳤다")
+
 if __name__ == "__main__":
     unittest.main()

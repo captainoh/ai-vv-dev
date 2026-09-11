@@ -29,6 +29,17 @@ ASSERT = re.compile(r"(이다|뿐이다|이고|있다|없다|그대로다)")
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
 LIMIT = 10.0            # 283차가 세운 부피 상한(%)
 
+# 🔴 «채택된» 변종 — 2026-09-11 에 `C2` 에 들어갔다 (Q-239 · 497차).
+#    축이 다르다 — 위 셋은 「수사가 있나」를 묻고 이것은 «세는 대상이 시스템 재고인가» 를 묻는다.
+#    실측(2026-09-11): +22 → 9.07%(상한 안) · 재현 3/4 · 오탐 0/4.
+#    🔴 정본은 `scripts/surface_candidates.HANGUL_COUNT` 다 — 여기 것은 «재는» 사본이다.
+#       두 벌이 갈리면 이 계측기가 거짓을 낸다. 저쪽을 고치면 여기도 함께 고친다.
+ADOPTED = re.compile(
+    r"(hook|검사 코드|검사기|요구|시험|생성기|skill|단계|규칙)"
+    r"\s*(?:은|는|이|가)?\s*"
+    r"(하나|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|열하나|열둘|열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)"
+    r"(?!의)")
+
 
 def layer_of(rel: str) -> str | None:
     for k in ("OCD", "SyRS", "SDD"):
@@ -52,6 +63,8 @@ def main() -> int:
         "한글 수사 + 단정": lambda l: HANGUL_NUM.search(l) and ASSERT.search(l),
         # 🔴 «볼드 안» 만 — 강조된 수사는 산문이 아니라 «주장» 이다 (2026-08-26 착상)
         "한글 수사 (볼드 안)": lambda l: any(HANGUL_NUM.search(m) for m in BOLD.findall(l)),
+        # 🔴 이것만 «채택됐다» — 나머지 넷은 상한을 넘어 기각된 기록이다
+        "재고 + 수사 (채택 — 이미 C2 안)": lambda l: ADOPTED.search(l),
     }
     tot = cur = 0
     add = {k: 0 for k in variants}

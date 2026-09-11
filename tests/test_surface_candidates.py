@@ -235,19 +235,21 @@ class TestFractionMaterial(unittest.TestCase):
         self.assertTrue(hit, "한 줄에 분수가 둘이어도 잡아야 한다")
 
     def test_does_not_catch_hangul_numeral(self):
-        """🔴 한글 수사는 «일부러» 안 넣었다 — 부피 상한 10% 를 못 맞춘다."""
+        """🔴 «대상 없는» 한글 수사는 여전히 안 넣는다 — 부피 상한 10% 를 못 맞춘다.
+
+        2026-09-11 에 `HANGUL_COUNT` 가 들어왔으나 그것은 «세는 대상이 시스템
+        재고일 때» 만 본다(Q-239). 「부속 셋」의 「부속」은 재고가 아니다 —
+        이 시험은 그 «좁힘» 이 살아 있는지를 지킨다.
+        """
         c2, text = self._lines()
         hit = [n for n in c2 if "부속 셋은 다섯" in text.get(n, "")]
-        self.assertFalse(hit, "한글 수사는 C2 후보가 아니다 (Q-132 판정)")
+        self.assertFalse(hit, "대상 없는 한글 수사는 C2 후보가 아니다 (Q-132·Q-239)")
 
     def test_does_not_catch_section_or_version_number(self):
         """단위를 요구하는 근거 — 절 번호·판 번호는 수치가 아니다."""
         c2, text = self._lines()
         hit = [n for n in c2 if "판 번호는" in text.get(n, "")]
         self.assertFalse(hit, "절 번호·판 번호는 C2 후보가 아니다")
-
-if __name__ == "__main__":
-    unittest.main()
 
 class TestY1Candidates(unittest.TestCase):
     """`Y1` 후보 규칙 (`Q-145` · 2026-08-27).
@@ -282,3 +284,81 @@ class TestY1Candidates(unittest.TestCase):
                "# 설계\n\n## 1. 설계 근거 — 고려한 대안\n\n"
                "| 대안 | 판정 |\n|---|---|\n| A 갈래마다 막는다 | 버린다 |\n")
         self.assertNotIn("S1", candidates(sdd, "SDD"))
+
+
+HANGUL_DOC = """---
+type: sdd
+updated: 2026-09-11
+---
+
+# 시험용 설계
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | 없다 |
+
+## 1. 재고를 센 자리
+
+hook 열하나는 성질이 넷으로 갈린다.
+그 층은 hook 다섯이 이룬다.
+이 저장소의 검사 코드는 여든이다.
+
+## 2. 세면 안 되는 자리
+
+넷으로 갈린다 — 알림형 · 되먹임형 · 차단형 · 보류.
+hook 하나의 동작을 알려면 그 파일 하나를 연다.
+그 함정 다섯은 지어내지 않았다.
+한 층을 건너뛰지 않는다.
+"""
+
+
+class TestHangulCountMaterial(unittest.TestCase):
+    """`C2` — «시스템 재고» 를 한글 수사로 센 자리 (Q-239 · 2026-09-11).
+
+    🔴 축이 「수사가 있나」가 아니라 **「세는 대상이 시스템 재고인가」** 다.
+       2026-08-26 에 앞의 축으로 세 변종을 재 보고 전부 기각했다 — 부피 상한을 넘었다.
+    """
+
+    def _lines(self):
+        c = candidates(HANGUL_DOC, "SDD")
+        return c["C2"], {n: l for n, l in live_lines(HANGUL_DOC)}
+
+    def _hit(self, frag):
+        c2, text = self._lines()
+        return [n for n in c2 if frag in text.get(n, "")]
+
+    # ── 재현 — 실제로 낡았던 꼴이다 ──────────────────────────────
+
+    def test_catches_stale_hook_count(self):
+        """🔴 본 시험 — 2026-09-10 의 실사고다. 「hook 다섯」이 낡아 열하나였다."""
+        self.assertTrue(self._hit("hook 다섯이 이룬다"), "「hook 다섯」을 잡아야 한다")
+
+    def test_catches_updated_but_still_wrong(self):
+        """숫자만 갱신한 것도 잡는다 — 애초에 적으면 안 되는 자리다(WP-21)."""
+        self.assertTrue(self._hit("hook 열하나는"), "「hook 열하나」를 잡아야 한다")
+
+    def test_catches_wide_numeral(self):
+        """수사를 «아흔» 까지 넓혔다 — 종전 계측기는 스물에서 끊겼다."""
+        self.assertTrue(self._hit("검사 코드는 여든"), "「검사 코드는 여든」을 잡아야 한다")
+
+    # ── 오탐 — 넓히면 «어디를 짚어도 후보 안» 이 된다 ─────────────
+
+    def test_silent_when_list_is_on_the_line(self):
+        """세는 대상이 «그 줄에» 있으면 낡지 않는다."""
+        self.assertFalse(self._hit("알림형 · 되먹임형"), "같은 줄의 목록은 후보가 아니다")
+
+    def test_silent_on_singular_reference(self):
+        """🔴 「hook 하나의 동작」은 개수가 아니라 «단수 지시» 다."""
+        self.assertFalse(self._hit("hook 하나의 동작"), "「N 의」는 후보가 아니다")
+
+    def test_silent_when_countee_is_doc_local(self):
+        """「함정」은 그 문서가 스스로 열거한다 — 밖에 실물이 없다."""
+        self.assertFalse(self._hit("함정 다섯은"), "문서가 여는 목록은 후보가 아니다")
+
+    def test_silent_on_plain_prose(self):
+        """대조군 — 수사가 없으면 조용하다."""
+        self.assertFalse(self._hit("한 층을 건너뛰지"), "수사가 없으면 후보가 아니다")
+
+
+if __name__ == "__main__":
+    unittest.main()

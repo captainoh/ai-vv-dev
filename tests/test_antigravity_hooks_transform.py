@@ -36,8 +36,20 @@ def built(tmp_path_factory) -> dict:
 
 def test_최상위는_hook_이름이다(built):
     """🔴 이벤트가 아니다 — Claude·Codex 와 한 단이 다르다."""
-    assert set(built) == {"_comment", "ai-agent-skills"}
-    assert "DO-NOT-EDIT" in built["_comment"]
+    assert "ai-agent-skills" in built
+    warn = [k for k in built if "DO-NOT-EDIT" in k]
+    assert warn, "경고 표시가 없다"
+    # 🔴 경고는 «비활성 hook» 이어야 한다 — 값이 문자열이면 파일 전체가 파싱에 실패한다
+    assert built[warn[0]] == {"enabled": False}
+    assert all(isinstance(v, dict) for v in built.values()), "값은 전부 hook 명세여야 한다"
+
+
+def test_명령에_인용부호가_없다(built):
+    """🔴 따옴표로 감싼 경로는 그 harness 에서 «조용히 실패» 한다(2026-09-11 실측)."""
+    for ev, items in built["ai-agent-skills"].items():
+        flat = [h for x in items for h in (x.get("hooks") or [x])]
+        for h in flat:
+            assert chr(34) not in h["command"], (ev, h["command"])
 
 
 def test_도구_이벤트는_matcher_묶음이다(built):

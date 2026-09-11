@@ -53,8 +53,11 @@ function Convert-Command([string]$cmd, [string]$root) {
   # ${CLAUDE_PROJECT_DIR} 를 쓰는 «인자» 를 통째로 뺀다 — payload 의 workspacePaths 가 대신한다
   $out = $out -replace '\s--root\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
   $out = $out -replace '\s--log\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
-  # 🔴 cmd.exe /c 를 «붙이지 않는다» — 그 harness 가 이미 감싼다(실측). 인용도 그대로 둔다.
-  return $out.Trim()
+  # 🔴 cmd.exe /c 를 «붙이지 않는다» — 그 harness 가 이미 감싼다(실측).
+  # 🔴 인용을 «없앤다» — 따옴표로 감싼 경로는 **조용히 실패한다**(2026-09-11 실측).
+  #    같은 선언 안에서 인용만 다른 둘을 나란히 걸었더니 인용 없는 쪽만 발화했다.
+  #    대가: 경로에 «빈칸» 이 있으면 깨진다 — 그 자리는 SyRS §4 미작성이 갖는다.
+  return $out.Replace('"', '').Trim()
 }
 
 $srcFile = Join-Path $Src 'hooks.json'
@@ -98,14 +101,18 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
 #    PostToolUse 에서 말하면 도구가 깨지므로 H2 는 모아 두고 여기서 낸다(SDD §18.3).
 $drain = Join-Path $RepoRoot 'hooks/agy_notice_drain.py'
 if (Test-Path $drain) {
-  $cmd = 'python "' + $drain + '"'
+  $cmd = 'python ' + $drain      # 🔴 인용하지 않는다 — 위 Convert-Command 와 같은 까닭이다
   $entry = [ordered]@{ type = 'command'; command = $cmd; timeout = 60 }
   if ($outEvents.Contains('PostInvocation')) { $outEvents['PostInvocation'] = @($outEvents['PostInvocation']) + @($entry) }
   else { $outEvents['PostInvocation'] = @($entry) }
 }
 
+# 🔴 경고를 «비활성 hook 의 이름» 으로 둔다 — 최상위 키는 hook «이름» 자리라
+#    `_comment: "문자열"` 을 두면 값이 hook 명세가 아니어서 파일 전체가 파싱에 실패한다.
+#    그러면 우리 hook 도 남의 hook 도 «전부» 조용히 죽는다(2026-09-11 실사고).
+$WARN = 'DO-NOT-EDIT--generated-by-ai_agent_skills-from-hooks-hooks.json'
 $named = [ordered]@{}
-$named['_comment'] = 'DO-NOT-EDIT — ai_agent_skills 가 hooks/hooks.json 에서 생성한다. 고칠 곳은 그쪽이다.'
+$named[$WARN] = [ordered]@{ enabled = $false }
 $named[$HOOK_NAME] = $outEvents
 
 $destFile = Join-Path $Dest 'hooks.json'

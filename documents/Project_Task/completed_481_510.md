@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 504 | 2026-09-11 | [세 harness 의 hook 기전을 공식 문서로 조사했다](completed_481_510/entry_2026-09-11_cli_hook_survey.md)<!--r106785526508--> | — |
 | 503 | 2026-09-11 | [skill 을 «절차대로 실행했나» 를 잴 수 있는지 재고 조사까지만 남겼다](completed_481_510/entry_2026-09-11_follow_through_measurement.md)<!--r156549958070--> | — |
 | 502 | 2026-09-11 | [`doc-trace` 가 불리는지 재고 «그대로 둔다» 로 정했다](completed_481_510/entry_2026-09-11_doc_trace_invocation.md)<!--r194625864150--> | — |
 | 501 | 2026-09-11 | [판 올림 억제 문구가 «적힌 판단» 을 읽게 했다](completed_481_510/entry_2026-09-11_answered_by_forms.md)<!--r184949997369--> | — |

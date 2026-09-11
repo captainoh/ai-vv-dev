@@ -28,6 +28,10 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 | 저장소를 흡수한 뒤 **문서를 재배치**할 때 | 〃 — `subtree-absorb` 다음이다(§6) |
 | *"기존 문서를 어떻게 옮기지"* 싶을 때 | 〃 |
 
+> **먼저 — 이 작업공간에 규격 저장소가 있나.** 없으면 **directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
+> 링크가 없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 **상대 링크**도 서지 않는다.
+> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 갖는다** — 여기 옮겨 적지 않는다.
+
 **부르지 않아도 되는 때** — 그 project 에 `documents/` 가 없다. 그쪽은 [`doc-seed`](../doc-seed/SKILL.md) 다.
 
 ---

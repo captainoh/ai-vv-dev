@@ -31,6 +31,10 @@ description: "문서가 «없는» project 에 documentation_system 이 돌 최�
 | `check_all` 이 *「seed 를 심으면 이 단계가 살아난다」* 고 알릴 때 | 〃 |
 | *"문서를 어디서부터 만들지"* 싶을 때 | 〃 |
 
+> **먼저 — 이 작업공간에 규격 저장소가 있나.** 없으면 **directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
+> 링크가 없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 **상대 링크**도 서지 않는다.
+> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 갖는다** — 여기 옮겨 적지 않는다.
+
 **부르지 않아도 되는 때** — 그 project 에 `documents/` 가 이미 있다.
 **빈 폴더 하나를 만들려고** 부르지 않는다([체계 §2.1]<!--r675127520621--> 빈 골격 금지).
 

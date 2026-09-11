@@ -126,15 +126,15 @@
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "07e1b5adec4ed78962ca3c0025cc6c60164abde9a2805cd5a06a7fd7f9019028",
     "skills/doc-work/SKILL.md": "f0999c9016dd6e0ec9898b6c402586f085309e3440ff2d26441af3af4431e814",
-    "skills/doc-verify/SKILL.md": "0a7f26c5680943f778ef4f689da701938dad071f841a8ea05aae942d73056cb9",
+    "skills/doc-verify/SKILL.md": "29d06f19a5991a6d0fab33b1b74d618dea1b50a2cc83a76779e9e2995ea55ad1",
     "skills/doc-place/SKILL.md": "96fe9eb288e7503d59d1af3047d6fb385287d4a32e096ddebb2c3206bdd0795b",
     "skills/doc-trace/SKILL.md": "79ff19229366ed8a1a0bd4580ec383e3690bee59a42eda832f5972d8427d3f47",
-    "skills/doc-migrate/SKILL.md": "d9042d9dacbddb570aa8f428b468a87feeb5b385953ede5eea9fcfdfe7f04f30",
-    "skills/doc-seed/SKILL.md": "93b9898af41fcd5df72259b6f38c4b461ac8a67dc9274b6dee6ad4afb06b3543",
+    "skills/doc-migrate/SKILL.md": "66b179750d5925edad8bd8d223022208ad6839a5ab55509721ef77afb8421d60",
+    "skills/doc-seed/SKILL.md": "6b8b580579b30ef92dd1a30571370cefde3dfad7f801154a6d15203b83a5e3c4",
     "skills/doc-ocd/SKILL.md": "fe3d84a57f61f86e0454089875c02eb61cfce37a8b2cea5ba11202f8b1b720c3",
     "skills/doc-syrs/SKILL.md": "2deec317d155d2f06dceddac4c0e29c6d73dcdfdf0c384b1b8bfbf1e2b8fa528",
     "skills/doc-sdd/SKILL.md": "df1c807f3a75657c787488fefcbecbbc0cc5577adb709e708501110a32e74d51",
-    "skills/doc-edition/SKILL.md": "b645147771c33ae30aad6124b2952f4a59ff8415722abe1ef30e79f97f412ef0"
+    "skills/doc-edition/SKILL.md": "b78e6eaa51e6dfaa05c66ff8c7618e1388089902cd13d9609b90875eb2ea77bb"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",
@@ -246,7 +246,7 @@
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "7e1a3342d8896af3c5eb56205acbee2f42e9adce2ea828be0973dad9a286c850",
+    "skills/": "53eccce46cee534a9a414c51ed99b51522f1427f821abcb64c493a78ea12b225",
     "manifest.yaml": "bb07257752e567cfdd4df8328e0d79f7550a7c8dd2e4b3cab6e094462b74fb09",
     "documents/Guide/workflow.md": "86b63d3e0ac62c194d37320b44be26e9ff8b33d76397d7ba5a983957238985e1",
     "documents/Analysis/skill_layer_survey.md": "a8b6572ed8ec6bd604ac8089d26dcaa8ecd4d36cf162b654a06fca4512f2de5c"

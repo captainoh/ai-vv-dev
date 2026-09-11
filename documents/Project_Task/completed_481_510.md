@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 500 | 2026-09-11 | [규격 저장소 «링크» 로 가는 길을 skill 에 냈다](completed_481_510/entry_2026-09-11_spec_repo_link_in_skills.md)<!--r815557285923--> | — |
 | 499 | 2026-09-11 | [«시스템 재고» 를 한글 수사로 센 자리를 후보에 넣었다](completed_481_510/entry_2026-09-11_hangul_count_candidate.md)<!--r754146079223--> | — |
 | 498 | 2026-09-11 | [추적 ID 를 «별명» 으로 세우고 항목 닻을 규격화했다](completed_481_510/entry_2026-09-11_trace_id_anchors.md)<!--r793051238459--> | — |
 | 497 | 2026-09-11 | [`SyRS` 표 꼴을 걷고 작성예시를 실물에 맞췄다](completed_481_510/entry_2026-09-11_syrs_flat_form.md)<!--r896968813517--> | — |

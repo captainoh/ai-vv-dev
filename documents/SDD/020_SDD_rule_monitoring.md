@@ -44,7 +44,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 > **절 번호가 어느 파일인지는 §7 대응표가 알려 준다.**
 
 > **설계 항목 ID 는 «절 제목» 에 있다**([체계 §5.2.5]<!--r619387331328-->) — 이 설계의 접두는 `RM` 이고
-> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-40`** 다(2026-09-09 실측). **가리켜지는 절만** 갖는다.
+> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-46`** 다(2026-09-09 실측). **가리켜지는 절만** 갖는다.
 
 ---
 
@@ -73,6 +73,7 @@ documents/SDD/
     ├─ 150_spec_repo_link.md §15             규격 저장소 링크 — 실물처럼 지나기 · 끊어짐 알림 · 만드는 수단
     ├─ 160_skill_tag_layer.md §16             skill 의 Tag 층 — 닻 자리·사본 변환·검사 `D47`
     ├─ 170_spec_example.md §17               규격의 «자기 예시» — 판정기를 빌린다 · 검사 `D49`
+    ├─ 180_harness_port.md §18               감시를 여러 harness 로 — 어댑터 셋 · 되먹임 사상 · 차례
     ├─ 980_glossary.md       용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
@@ -97,6 +98,9 @@ documents/SDD/
 | §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 일곱 · 범위) | [130_tag_integrity](020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> |
 | §14 | 경로 무결성 — script 가 참조한 문서 이름 · 수단 셋 · 「없음」 세 갈래 | [140_path_integrity](020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> |
 | §15 | 규격 저장소 링크 — 실물처럼 지나기 · 끊어짐은 **hook 만** 잰다 · 만드는 수단 | [150_spec_repo_link](020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865--> |
+| §16 | skill 의 Tag 층 — 닻 자리 · 사본 변환 · 검사 `D47` | [160_skill_tag_layer](020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515--> |
+| §17 | 규격의 «자기 예시» — 판정기를 빌린다 · 검사 `D49` | [170_spec_example](020_SDD_rule_monitoring/170_spec_example.md)<!--r242861919969--> |
+| §18 | 감시를 여러 harness 로 — 어댑터 셋 · **되먹임 사상** · 쓰기 자리 · 차례 | [180_harness_port](020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다([체계 §5.7.1]<!--r674405830696-->).

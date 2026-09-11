@@ -1526,6 +1526,7 @@ for d in skills/*/; do git log --diff-filter=A --format="%ad %f" --date=short -1
 | `README.md` §**범위 밖** | **`boundary` 조건** — 무엇을 하지 않는가 (SR-20[SR-20]<!--r974458169538--> 계열) |
 | ~~`HANDOVER.md` §2 「못 받는 것」~~ | **`boundary` 조건** — 같은 성질이나 **최초 작성 때 원천 목록에서 빠졌다**(SR-26[SR-26]<!--r363013313210--> 이 그 결과).<br>**그 파일은 2026-07-30 삭제됐다** — 내용은 루트 `README`·`Guide/`·이 문서로 분산됐다. `source:` 에서도 제외했다 |
 | `manifest.yaml` · `install/install.ps1` | 배포 대상·모드 (SR-01[SR-01]<!--r510676956053-->~04) |
+| [`codex_hook_port`](../Works/codex_hook_port/work_task.md)<!--r312617203084--> · [`cli_hook_mechanisms`](../Analysis/cli_hook_mechanisms.md)<!--r468533849519--> | **harness 사이의 감시 범위** — 요구와 설계가 *「harness 가 한다」* 로만 적혀 CLI 를 말하지 않던 자리 ([SR-112]<!--r619101777141-->) |
 | `install/bootstrap_profile.ps1` | 프로필 적용 (SR-05[SR-05]<!--r936106556288--> · SR-08[SR-08]<!--r780487409877-->·09·13·15·16) |
 | `profiles/` (2026-08-19 실측 6파일) · `profiles/README.md` | **선언에 절대경로를 적지 않는다**는 규율 (SR-14[SR-14]<!--r561515173240-->) |
 | [workspace_profile_portability](../Works/workspace_profile_portability/walkthrough.md)<!--r720299963524--> | **결함에서 나온 요구** — 잔존 플레이스홀더 검출(SR-14[SR-14]<!--r561515173240-->) · 수동 잔여 안내(SR-16[SR-16]<!--r450574559537-->) |

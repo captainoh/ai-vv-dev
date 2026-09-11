@@ -1,7 +1,8 @@
 ---
 type: feature_plan
-updated: 2026-08-06
+updated: 2026-09-11
 status: draft
+implements: [DD-RM-32]
 tag: t324600648514
 source:
   - documents/SDD/020_SDD_rule_monitoring.md

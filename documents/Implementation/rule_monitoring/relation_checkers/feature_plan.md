@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-08-27
+updated: 2026-09-11
 status: draft
 tag: t391690730822
-implements: [DD-RM-05, DD-RM-06, DD-RM-10]
+implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38]
 source:
   - documents/SDD/020_SDD_rule_monitoring/040_relation.md
   - documents/change_contract.common.yaml

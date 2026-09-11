@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-08-30
+updated: 2026-09-11
 status: draft
 tag: t709545326309
-implements: [DD-TM-01, DD-TM-03]
+implements: [DD-TM-01, DD-TM-03, DD-RM-34, DD-RM-36]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/install.ps1

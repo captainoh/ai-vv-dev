@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-08-27
+updated: 2026-09-11
 status: draft
 tag: t281039382772
-implements: [DD-RM-02]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md

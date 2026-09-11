@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-08-28
+updated: 2026-09-11
 status: reviewed
 tag: t733520554416
 source: [scripts/check_docs.py]

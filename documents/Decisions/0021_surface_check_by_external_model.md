@@ -1,6 +1,6 @@
 ---
 type: decision
-updated: 2026-08-25
+updated: 2026-09-03
 status: accepted
 tag: t825763168345
 source:

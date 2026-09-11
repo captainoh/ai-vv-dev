@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-04
+updated: 2026-08-25
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]

@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-08-19
+updated: 2026-08-23
 status: reviewed
 tag: t768947096275
 ---

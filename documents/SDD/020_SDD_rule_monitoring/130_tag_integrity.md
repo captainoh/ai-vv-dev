@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-08-28
+updated: 2026-09-04
 status: draft
 tag: t354559569485
 source: [scripts/check_docs.py]

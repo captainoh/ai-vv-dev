@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-17
+updated: 2026-08-19
 status: draft
 tag: t287958951528
 implements: [DD-RM-10]

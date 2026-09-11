@@ -60,3 +60,7 @@ tag: t766860068899
   `write_text()` 가 Windows 에서 CRLF 로 써 **거짓 STALE** 을 만들던 자리다.
   세 도구에 걸친 작업이라 이 Feature 에 닫히지 않아 `Works/` 로 갔다 →
   [crlf_write_fix](../../../Works/crlf_write_fix/work_task.md)<!--r882243522054-->
+
+## 변경이력
+
+- **2026-09-11** — 변경이력 구역을 뒤늦게 열었다(소급 · `v8.210`).

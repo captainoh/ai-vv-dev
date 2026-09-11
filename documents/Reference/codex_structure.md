@@ -7,6 +7,12 @@ tag: t543143367129
 
 # 레퍼런스: Codex(OpenAI CLI)의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [문서 지도](../README.md)<!--r230848911510--> — 어느 문서가 어디 있나 |
+| **성격** | **박제** — 2026-06-13 의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
+
 - **작성일**: 2026-06-13
 - **작성자**: Claude Code (Opus 4.8)
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + 인터넷 자료(하단 출처). 표기: **[실측]** / **[문서]**
@@ -163,3 +169,7 @@ tag: t543143367129
 - OpenAI Developers — *Features – Codex CLI*: https://developers.openai.com/codex/cli/features
 - Shipyard — *Codex CLI Cheatsheet*: https://shipyard.build/blog/codex-cli-cheat-sheet/
 - feiskyer/codex-settings (GitHub): https://github.com/feiskyer/codex-settings
+
+## 변경이력
+
+- **2026-09-11** — 변경이력 구역을 뒤늦게 열었다(소급 · `v8.210`).

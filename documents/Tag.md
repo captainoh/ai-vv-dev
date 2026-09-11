@@ -345,7 +345,7 @@ tag: t299259570106
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 19 |
+| README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 29 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `788597774391` |  |  | 수동 | [README.md](documentation_system/README.md) | (파일) | 80 |
 | README | `806028383998` |  |  | 수동 | [README.md](documentation_system/Decisions/README.md) | (파일) | 33 |
@@ -481,7 +481,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 33 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 14 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 537 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 554 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
@@ -2064,7 +2064,7 @@ tag: t299259570106
 | work_plan | `253332678824` |  |  | 수동 | [work_plan.md](Works/generated_index_head_region/work_plan.md) | (파일) | 3 |
 | work_plan | `254612347802` |  |  | 수동 | [work_plan.md](Works/record_table_column/work_plan.md) | (파일) | 0 |
 | work_plan | `261064129284` |  |  | 수동 | [work_plan.md](Works/type_status_enforcement/work_plan.md) | (파일) | 8 |
-| work_plan | `266458547918` |  |  | 수동 | [work_plan.md](Works/register_antigravity_skill/work_plan.md) | (파일) | 2 |
+| work_plan | `266458547918` |  |  | 수동 | [work_plan.md](Works/register_antigravity_skill/work_plan.md) | (파일) | 4 |
 | work_plan | `267721784041` |  |  | 수동 | [work_plan.md](Works/skill_tag_layer/work_plan.md) | (파일) | 6 |
 | work_plan | `272078336211` |  |  | 수동 | [work_plan.md](Works/surface_settled_sections/work_plan.md) | (파일) | 0 |
 | work_plan | `273973139951` |  |  | 수동 | [work_plan.md](Works/marker_rollout/work_plan.md) | (파일) | 3 |
@@ -2160,7 +2160,7 @@ tag: t299259570106
 | work_plan | `554832985825` |  |  | 수동 | [work_plan.md](Works/ocd_introduction/work_plan.md) | (파일) | 2 |
 | work_plan | `554853168100` |  |  | 수동 | [work_plan.md](Works/format_section_split/work_plan.md) | (파일) | 5 |
 | work_plan | `555464291927` |  |  | 수동 | [work_plan.md](Works/sdd_form_checks/work_plan.md) | (파일) | 8 |
-| work_plan | `555984471499` |  |  | 수동 | [work_plan.md](Works/pilot_agent_verification/work_plan.md) | (파일) | 2 |
+| work_plan | `555984471499` |  |  | 수동 | [work_plan.md](Works/pilot_agent_verification/work_plan.md) | (파일) | 3 |
 | work_plan | `561733460529` |  |  | 수동 | [work_plan.md](Works/head_table_marker/work_plan.md) | (파일) | 4 |
 | work_plan | `563552129705` |  |  | 수동 | [work_plan.md](Works/tag_identifiers/work_plan.md) | (파일) | 11 |
 | work_plan | `563738811718` |  |  | 수동 | [work_plan.md](Works/doc_code_consistency_fixes/work_plan.md) | (파일) | 5 |
@@ -2182,7 +2182,7 @@ tag: t299259570106
 | work_plan | `607255381035` |  |  | 수동 | [work_plan.md](Works/src_dirs_per_repo/work_plan.md) | (파일) | 3 |
 | work_plan | `610319108496` |  |  | 수동 | [work_plan.md](Works/chain_move_residue/work_plan.md) | (파일) | 2 |
 | work_plan | `612360649778` |  |  | 수동 | [work_plan.md](Works/alias_target_mismatch/work_plan.md) | (파일) | 6 |
-| work_plan | `616262437888` |  |  | 수동 | [work_plan.md](Works/update_manual/work_plan.md) | (파일) | 3 |
+| work_plan | `616262437888` |  |  | 수동 | [work_plan.md](Works/update_manual/work_plan.md) | (파일) | 4 |
 | work_plan | `618981102177` |  |  | 수동 | [work_plan.md](Works/s1_removal/work_plan.md) | (파일) | 2 |
 | work_plan | `619097435613` |  |  | 수동 | [work_plan.md](Works/alias_section_number_loss/work_plan.md) | (파일) | 2 |
 | work_plan | `620186946781` |  |  | 수동 | [work_plan.md](Works/config_key_enumeration/work_plan.md) | (파일) | 3 |
@@ -2249,7 +2249,7 @@ tag: t299259570106
 | work_plan | `848056311167` |  |  | 수동 | [work_plan.md](Works/task_staleness_check/work_plan.md) | (파일) | 8 |
 | work_plan | `852400450545` |  |  | 수동 | [work_plan.md](Works/profile_shape_exemption/work_plan.md) | (파일) | 2 |
 | work_plan | `853573408802` |  |  | 수동 | [work_plan.md](Works/doc_system_migration/work_plan.md) | (파일) | 8 |
-| work_plan | `856403233434` |  |  | 수동 | [work_plan.md](Works/stale_cleanup/work_plan.md) | (파일) | 2 |
+| work_plan | `856403233434` |  |  | 수동 | [work_plan.md](Works/stale_cleanup/work_plan.md) | (파일) | 3 |
 | work_plan | `856759950051` |  |  | 수동 | [work_plan.md](Works/tag_path_rule/work_plan.md) | (파일) | 5 |
 | work_plan | `859555921639` |  |  | 수동 | [work_plan.md](Works/multi_anchor_rule/work_plan.md) | (파일) | 9 |
 | work_plan | `860044662276` |  |  | 수동 | [work_plan.md](Works/doc_symbol_liveness/work_plan.md) | (파일) | 2 |
@@ -2369,7 +2369,7 @@ tag: t299259570106
 | work_task | `282361524866` |  |  | 수동 | [work_task.md](Works/tag_dictionary_scope/work_task.md) | (파일) | 1 |
 | work_task | `284319585816` |  |  | 수동 | [work_task.md](Works/frontmatter_file_anchor/work_task.md) | (파일) | 2 |
 | work_task | `288632977464` |  |  | 수동 | [work_task.md](Works/completed_split_checks/work_task.md) | (파일) | 1 |
-| work_task | `289359624703` |  |  | 수동 | [work_task.md](Works/mcp_integration/work_task.md) | (파일) | 0 |
+| work_task | `289359624703` |  |  | 수동 | [work_task.md](Works/mcp_integration/work_task.md) | (파일) | 1 |
 | work_task | `291926886576` |  |  | 수동 | [work_task.md](Works/traceability_sheet/work_task.md) | (파일) | 1 |
 | work_task | `295226416225` |  |  | 수동 | [work_task.md](Works/doc_system_rationale_extract/work_task.md) | (파일) | 1 |
 | work_task | `296050391742` |  |  | 수동 | [work_task.md](Works/generated_index_exemption/work_task.md) | (파일) | 1 |
@@ -2577,7 +2577,7 @@ tag: t299259570106
 | work_task | `882243522054` |  |  | 수동 | [work_task.md](Works/crlf_write_fix/work_task.md) | (파일) | 4 |
 | work_task | `884101526667` |  |  | 수동 | [work_task.md](Works/alias_length_cap/work_task.md) | (파일) | 2 |
 | work_task | `885050398595` |  |  | 수동 | [work_task.md](Works/design_item_ids/work_task.md) | (파일) | 1 |
-| work_task | `887016870651` |  |  | 수동 | [work_task.md](Works/update_manual/work_task.md) | (파일) | 1 |
+| work_task | `887016870651` |  |  | 수동 | [work_task.md](Works/update_manual/work_task.md) | (파일) | 2 |
 | work_task | `892411267165` |  |  | 수동 | [work_task.md](Works/answer_log_eol/work_task.md) | (파일) | 1 |
 | work_task | `892920114239` |  |  | 수동 | [work_task.md](Works/plain_section_key_widening/work_task.md) | (파일) | 1 |
 | work_task | `893757727814` |  |  | 수동 | [work_task.md](Works/queue_ref_volatility/work_task.md) | (파일) | 2 |
@@ -2611,7 +2611,7 @@ tag: t299259570106
 | work_task | `968019878853` |  |  | 수동 | [work_task.md](Works/edition_bump_skill/work_task.md) | (파일) | 2 |
 | work_task | `969922030694` |  |  | 수동 | [work_task.md](Works/marker_notation/work_task.md) | (파일) | 3 |
 | work_task | `971477100945` |  |  | 수동 | [work_task.md](Works/stale_cleanup/work_task.md) | (파일) | 0 |
-| work_task | `972260697581` |  |  | 수동 | [work_task.md](Works/register_antigravity_skill/work_task.md) | (파일) | 0 |
+| work_task | `972260697581` |  |  | 수동 | [work_task.md](Works/register_antigravity_skill/work_task.md) | (파일) | 1 |
 | work_task | `974505611723` |  |  | 수동 | [work_task.md](Works/skeleton_result_pointer/work_task.md) | (파일) | 1 |
 | work_task | `985398965191` |  |  | 수동 | [work_task.md](Works/candidate_volume_ruler/work_task.md) | (파일) | 1 |
 | work_task | `987960050035` |  |  | 수동 | [work_task.md](Works/handoff_relocation/work_task.md) | (파일) | 2 |

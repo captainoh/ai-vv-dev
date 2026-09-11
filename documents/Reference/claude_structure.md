@@ -7,6 +7,12 @@ tag: t423836016114
 
 # 레퍼런스: Claude Code의 Agent / Skill / 설정 / System Prompt 파일 구조와 로드 방식
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [문서 지도](../README.md)<!--r230848911510--> — 어느 문서가 어디 있나 |
+| **성격** | **박제** — 2026-08-13 의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
+
 - **작성일**: 2026-06-13 / **갱신일**: 2026-08-13
 - **작성자**: Claude Code (Opus 5)
 - **[갱신 2026-08-13]** §1 의 「개인 `skills`·`output-styles` 폴더 없음」과
@@ -159,3 +165,7 @@ tag: t423836016114
 - alexop.dev — *Claude Code Customization: CLAUDE.md, Slash Commands, Skills, Subagents*: https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/
 - boringbot — *Skills, Subagents, Hooks, Plugins, Harnesses*: https://boringbot.substack.com/p/claude-code-skills-subagents-hooks
 - Level Up Coding — *A Mental Model for Claude Code: Skills, Subagents, Plugins*: https://levelup.gitconnected.com/a-mental-model-for-claude-code-skills-subagents-and-plugins-3dea9924bf05
+
+## 변경이력
+
+- **2026-09-11** — 변경이력 구역을 뒤늦게 열었다(소급 · `v8.210`).

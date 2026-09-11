@@ -25,6 +25,7 @@ source:
 | **하위** | [doc_rules계획](../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**([체계 §5.3.1]<!--r813540782699-->) |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md)<!--r788597774391--> — **제자리에 둔다**(§4) |
 | **작성자** | Claude (Opus 5, 1M context) |
+| **진입점** | [`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
 
 > [!IMPORTANT]
 > **`documentation_system/README.md` 와 겹치지 않는다 — 선이 이것이다.**

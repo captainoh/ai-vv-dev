@@ -4,7 +4,6 @@ updated: 2026-08-25
 status: closed
 tag: t603044293875
 source:
-  - documents/Project_Task.md
   - documents/documentation_system/041_chain.md
   - scripts/surface_candidates.py
 ---

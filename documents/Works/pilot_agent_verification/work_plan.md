@@ -5,7 +5,6 @@ status: closed
 tag: t555984471499
 source:
   - documents/Works/pilot_agent_verification/walkthrough.md
-  - documents/Project_Task.md
 ---
 
 # `pilot-agent` 스킬 배포·동작 검증 — 계획 (역구성)

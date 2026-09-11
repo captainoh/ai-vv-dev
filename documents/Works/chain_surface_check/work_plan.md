@@ -4,7 +4,6 @@ updated: 2026-08-24
 status: closed
 tag: t238873886194
 source:
-  - documents/Project_Task.md
   - documents/SyRS/000_SyRS_ai_agent_skills.md
   - documents/documentation_system/042_non_chain.md
   - skills/doc-sdd/SKILL.md

@@ -5,7 +5,6 @@ status: closed
 tag: t199106827126
 source:
   - documents/Analysis/unit_layer_necessity.md
-  - documents/Works/rule_monitoring_introduction/work_task.md
   - documents/Works/rule_monitoring_introduction/work_plan.md
   - documents/documentation_system/templates.md
   - documents/SDD/000_SDD_ai_agent_skills.md

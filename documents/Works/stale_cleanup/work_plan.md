@@ -5,7 +5,6 @@ status: closed
 tag: t856403233434
 source:
   - documents/Works/stale_cleanup/walkthrough.md
-  - documents/Project_Task.md
 ---
 
 # stale 배포물 정리 — 문서·구현 불일치 대응 계획 (역구성)

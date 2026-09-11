@@ -4,7 +4,6 @@ updated: 2026-08-25
 status: closed
 tag: t357795266395
 source:
-  - documents/Project_Task.md
   - skills/doc-sdd/SKILL.md
   - scripts/surface_candidates.py
 ---

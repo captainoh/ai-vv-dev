@@ -20,6 +20,7 @@ source:
 | **하위** | [`Implementation/skills/`](../Implementation/) — 각 스킬 묶음의 계획서 |
 | **성격** | 「스킬 층이 지금 어떤 구조인가」. **사용법은 각 `SKILL.md` 가 갖는다**(SSOT) |
 | **작성자** | Claude (Opus 5, 1M context) |
+| **진입점** | [`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
 
 > **이 문서가 없어서 스킬을 키울 자리가 없었다.** 2026-08-01 실측 —
 > 스킬 9개를 만든 작업이 전부 `Works/`(박제)에 있었고,

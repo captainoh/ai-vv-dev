@@ -26,6 +26,7 @@ source:
 | **하위** | **Unit [`tag_tool/`](../Implementation/) `/gen_tags`** — Phase 5 가 만든다 |
 | **산출물** | [`scripts/gen_tags.py`](../../scripts/gen_tags.py) |
 | **작성자** | Claude (Opus 5, 1M context) |
+| **진입점** | [`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
 
 > [!IMPORTANT]
 > **이 문서는 «지금 코드가 하는 것» 을 적는다.** 아직 없는 것은 **§8** 이 모아 갖는다.

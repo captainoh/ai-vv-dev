@@ -24,6 +24,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 | **박제는 어디** | 「**그때** 왜 그렇게 정했나」는 [`Decisions/`](../Decisions/0001_change_contract_design.md)<!--r664921806324-->([체계 §4.4]<!--r426141148480-->) |
 | **이 파일** | **진입점이다** — 규칙 본문은 [`SDD_rule_monitoring/`](020_SDD_rule_monitoring/) 이 갖는다(§7) |
 | **작성자** | Claude (Opus 5, 1M context) |
+| **진입점** | [`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
 
 > **이 문서가 없어서 문제가 났다.** 2026-07-31 까지 감시 층에는 설계를 둘 자리가 없었고,
 > 그래서 계획서가 설계를 겸했다. 계획서는 종료 시 박제되는데 감시 구조는 계속 바뀌므로

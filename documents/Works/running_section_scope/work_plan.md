@@ -5,7 +5,6 @@ status: closed
 tag: t431259347266
 source:
   - documents/documentation_system/042_non_chain.md
-  - documents/Project_Task.md
   - documents/Works/rule_monitoring_introduction/work_plan.md
   - scripts/check_docs.py
 ---

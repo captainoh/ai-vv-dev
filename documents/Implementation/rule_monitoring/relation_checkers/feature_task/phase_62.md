@@ -7,6 +7,12 @@ tag: t210587518486
 
 ## Phase 62 — 검사 묶음이 바뀌면 skill 을 짚는다 ✅ (2026-08-09)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r766860068899--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-09 의 사실이다 |
+
 - [x] 🟢 **고유 규칙 `checker-to-skill` 신설** — `files: scripts/check_all.py`
 - [x] 🔴 **방향이 셋인데 둘만 덮여(overwrite) 있었다** — 「체계 문서 → skill」과 「skill → 문서」는
   있었으나 **「검사기 코드 → skill」이 비어 있었다.** 있는 쪽이 없는 쪽을 가렸다

@@ -7,6 +7,12 @@ tag: t552558522156
 
 ## Phase 68 — `skills/` 를 고치는 동안 아무 말도 안 하고 있었다 ✅ (2026-08-14)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r680742804093--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-14 의 사실이다 |
+
 - [x] 🟢 **`find_root` 에 감시 트리 개념 도입** — `WATCHED_TREES = (documents, skills)`
 - [x] 🟢 넓히지 «않은» 것도 고정 — 루트 `README.md` · `install/*.md` 는 여전히 침묵
 - [x] 🟢 회귀 시험 **7건** — `tests/test_hook_watched_trees.py`

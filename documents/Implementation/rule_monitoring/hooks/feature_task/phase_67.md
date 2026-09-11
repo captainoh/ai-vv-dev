@@ -7,6 +7,12 @@ tag: t492178467777
 
 ## Phase 67 — `H2` 마감 환기 ✅ (2026-08-13 · 예정 38)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r680742804093--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-13 의 사실이다 |
+
 - [x] 🟢 **`is_closing()` 신설** — `walkthrough.md` 작성 · frontmatter `status: closed`.
       **편집 «후» 파일을 읽는다** — `tool_input` 은 Write·Edit·MultiEdit 마다 필드가 다르다
 - [x] 🟢 **완료 등재는 트리거에서 뺐다** — `검사 D5` 가 사후 대조하고,

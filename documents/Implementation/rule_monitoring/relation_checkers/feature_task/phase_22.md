@@ -7,6 +7,12 @@ tag: t559341914499
 
 ## Phase 22 — 「거짓 신선」 규칙 등재 ✅ (2026-08-03) · 사다리 3단
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r766860068899--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-09 의 사실이다 |
+
 - [x] 🟢 **`provenance-baseline-updated` 를 공통 규칙에 넣었다** — 트리거 `documents/.doc_provenance.json`,
       대상 `documents/*.md`. 선행 조건(**기준선 커밋**)은 이식 때 충족됐다
 - [x] **패턴을 한 번 틀렸다** — 처음 `documents/**/*.md` 로 적었는데

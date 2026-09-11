@@ -7,6 +7,12 @@ tag: t162733014527
 
 ## Phase 12 — `templates.md` walkthrough 예시의 `type` 정정 ✅ (2026-08-14)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r208720507971--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-14 의 사실이다 |
+
 - [x] 🟢 `type: plan` → **`report`** · `status: reviewed` → **`closed`**
 - [x] 🟢 왜 그런지 **예시 위에 한 문단** — 값만 고치면 다시 틀린다
 

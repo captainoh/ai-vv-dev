@@ -7,6 +7,12 @@ tag: t703865589053
 
 ## Phase 1 — H1(`SessionStart`) ✅ 실전 확인 통과 (2026-07-31)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r680742804093--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-09 의 사실이다 |
+
 - [x] `hooks/hooks.json` + `hooks/session_handoff_notice.py` 신설
 - [x] **검증 6건 통과**
   - V1 목록 출력 — 이번 세션에 실제로 누락됐던 **2건이 정확히 나온다**

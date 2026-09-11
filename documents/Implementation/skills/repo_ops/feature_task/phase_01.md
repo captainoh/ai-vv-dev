@@ -7,6 +7,12 @@ tag: t734298775074
 
 ## Phase 1 — 자리를 열었다 ✅ (2026-08-09)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r684575233783--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-09 의 사실이다 |
+
 - [x] 🟢 **이 Feature 신설** — `subtree-absorb`·`wiki-compile`·`wiki-consult` 셋
 - [x] **계기는 신선도 커버리지 점검이다** — 셋이 `skill_layer_design` 의
       `source: skills/`(**디렉토리 통째**)에만 걸려 있어, 무엇이 바뀌었는지 알 수 없었다

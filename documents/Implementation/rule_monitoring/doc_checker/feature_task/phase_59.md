@@ -7,6 +7,12 @@ tag: t621222976968
 
 ## Phase 59 — `Work_Task` 분할에 대비했다 ✅ (2026-08-09 · 체계 v8.38)
 
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`feature_task`](../feature_task.md)<!--r344324237103--> — Phase 색인은 그쪽이 갖는다 |
+| **성격** | **박제** — 2026-08-09 의 사실이다 |
+
 - [x] 🟢 **`gen_work_task_index.py` 신설** — Phase 파일에서 진입점 색인을 만든다.
   `gen_changelog_index.py` 를 본떴다 — **같은 규율**(둘 다 가진 폴더만 · `write_bytes`)
 - [x] 🟢 **`W3` 골격 예외를 «이름» 이 아니라 «자리» 로** — `_is_progress_doc()` 신설.

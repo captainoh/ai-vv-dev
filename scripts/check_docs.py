@@ -3138,7 +3138,45 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
                            f"어느 설계의 이행표에도 없는 요구 {len(dead)}건: {' · '.join(dead)}",
                            "그 요구를 받는 설계 절을 이행표에 적는다 — 없으면 설계부터 "
                            "(SR-52 · SDD §10.5)"))
+    out += _design_gap(root, docs_dir)
     return out
+
+
+def _design_gap(root: Path, docs_dir: Path) -> list:
+    """D25 셋째 축 — «설계 항목이 섰는데 받는 구현이 없다» (v8.209 · SDD §10.5).
+
+    🔴 **정본은 `feature_plan` 의 frontmatter `implements` 하나다** —
+       `사슬집계 §4.3` 이 그렇게 정했다. `phase` 의 「상위」 행은 세지 «않는다»:
+       정본이 둘이 되면 답이 갈리고, 어느 쪽이 옳은지 문서가 답하지 못한다.
+
+    🔴 **선언이 하나도 없으면 통째로 침묵한다** — `Implementation/` 을 안 쓰는
+       저장소가 있다. 울리면 «빈 선언» 을 유도하게 된다(`D12` 의 ID 접두와 같은 규율).
+
+    🔴 **철회된 설계 항목은 세지 않는다** — `live_design_ids` 가 그 규칙을 갖는다.
+    """
+    items = live_design_ids(root, docs_dir)
+    if not items:
+        return []                              # `SDD` 가 없거나 항목이 안 붙은 저장소
+    impl = docs_dir / "Implementation"
+    claimed: set = set()
+    saw_decl = False
+    for f in impl.rglob("feature_plan.md") if impl.is_dir() else []:
+        got = set(fm_list(load(f, root), "implements"))
+        if got:
+            saw_decl = True
+            claimed |= got
+    if not saw_decl:
+        return []                              # 그 계열을 안 쓰는 저장소 — 조용하다
+    dead = sorted(items - claimed, key=lambda x: (x[:-len(x.split("-")[-1])], int(x.split("-")[-1])))
+    if not dead:
+        return []
+    ent = entry_dirs(root, docs_dir).get(docs_dir / "Implementation")
+    where = ent.rel if ent else f"{docs_dir.name}/Implementation"
+    return [Finding("D25", where, 1,
+                    f"어느 구현도 받지 않는 설계 항목 {len(dead)}건: {' · '.join(dead)}",
+                    "그 항목을 이행한 Feature 의 `feature_plan` frontmatter "
+                    "`implements` 에 더한다 — 모르면 비워 두고 그 사실을 적는다 "
+                    "(SR-52 · SDD §10.5)")]
 
 
 # ── D27 상위 항목 ID 가 실재하지 않는다 (체계 §5.6 · v8.145) ──────────

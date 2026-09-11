@@ -1966,7 +1966,7 @@ tag: t299259570106
 | walkthrough | `921902869894` |  |  | 수동 | [walkthrough.md](Works/check_desc_from_code/walkthrough.md) | (파일) | 8 |
 | walkthrough | `924743680334` |  |  | 수동 | [walkthrough.md](Works/print_config_facts/walkthrough.md) | (파일) | 8 |
 | walkthrough | `926061867421` |  |  | 수동 | [walkthrough.md](Works/type_status_enforcement/walkthrough.md) | (파일) | 4 |
-| walkthrough | `931047404365` |  |  | 수동 | [walkthrough.md](Works/doc_consistency_sweep/walkthrough.md) | (파일) | 2 |
+| walkthrough | `931047404365` |  |  | 수동 | [walkthrough.md](Works/doc_consistency_sweep/walkthrough.md) | (파일) | 4 |
 | walkthrough | `931493436298` |  |  | 수동 | [walkthrough.md](Works/surface_material_gaps/walkthrough.md) | (파일) | 6 |
 | walkthrough | `934405676416` |  |  | 수동 | [walkthrough.md](Works/completed_section_rollover/walkthrough.md) | (파일) | 4 |
 | walkthrough | `934678701839` |  |  | 수동 | [walkthrough.md](Works/foldered_doc_spec/walkthrough.md) | (파일) | 7 |

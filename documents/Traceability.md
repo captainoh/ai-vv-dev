@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 33 | 33 | 0 |
 | SyRS | 107 | 106 | 1 |
-| SDD | 82 | 51 | 31 |
+| SDD | 82 | 82 | 0 |
 | Impl | 17 | 10 | 7 |
 | Test | 32 | — | — |
 
@@ -37,37 +37,6 @@ tag: t180225282494
 | 항목 | 어디서 멎나 |
 |---|---|
 | `SR-80` | SyRS — 아래가 받지 않았다 |
-| `DD-DS-08` | SDD — 아래가 받지 않았다 |
-| `DD-DS-09` | SDD — 아래가 받지 않았다 |
-| `DD-DS-10` | SDD — 아래가 받지 않았다 |
-| `DD-DS-11` | SDD — 아래가 받지 않았다 |
-| `DD-DS-23` | SDD — 아래가 받지 않았다 |
-| `DD-RM-09` | SDD — 아래가 받지 않았다 |
-| `DD-RM-15` | SDD — 아래가 받지 않았다 |
-| `DD-RM-18` | SDD — 아래가 받지 않았다 |
-| `DD-RM-22` | SDD — 아래가 받지 않았다 |
-| `DD-RM-25` | SDD — 아래가 받지 않았다 |
-| `DD-RM-26` | SDD — 아래가 받지 않았다 |
-| `DD-RM-27` | SDD — 아래가 받지 않았다 |
-| `DD-RM-32` | SDD — 아래가 받지 않았다 |
-| `DD-RM-33` | SDD — 아래가 받지 않았다 |
-| `DD-RM-34` | SDD — 아래가 받지 않았다 |
-| `DD-RM-35` | SDD — 아래가 받지 않았다 |
-| `DD-RM-36` | SDD — 아래가 받지 않았다 |
-| `DD-RM-37` | SDD — 아래가 받지 않았다 |
-| `DD-RM-38` | SDD — 아래가 받지 않았다 |
-| `DD-RM-39` | SDD — 아래가 받지 않았다 |
-| `DD-RM-40` | SDD — 아래가 받지 않았다 |
-| `DD-RM-41` | SDD — 아래가 받지 않았다 |
-| `DD-RM-42` | SDD — 아래가 받지 않았다 |
-| `DD-RM-43` | SDD — 아래가 받지 않았다 |
-| `DD-RM-44` | SDD — 아래가 받지 않았다 |
-| `DD-RM-45` | SDD — 아래가 받지 않았다 |
-| `DD-RM-46` | SDD — 아래가 받지 않았다 |
-| `DD-RM-47` | SDD — 아래가 받지 않았다 |
-| `DD-TT-08` | SDD — 아래가 받지 않았다 |
-| `DD-TT-09` | SDD — 아래가 받지 않았다 |
-| `DD-TT-10` | SDD — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |

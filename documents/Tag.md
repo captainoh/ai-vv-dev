@@ -787,7 +787,7 @@ tag: t299259570106
 | completed_391_420 | `479231018917` |  |  | 수동 | [completed_391_420.md](Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 31 |
-| completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](Project_Task/completed_481_510.md) | (파일) | 27 |
+| completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](Project_Task/completed_481_510.md) | (파일) | 28 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-syrs §3.2 | `841888320866` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 3.2 머리글 표 | 0 |
 | doc-syrs §7 | `337852477275` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 7. 쓰지 않는 것 — 열하나 | 0 |
@@ -1117,6 +1117,7 @@ tag: t299259570106
 | entry_2026-09-10_spec_example_check | `430298894535` |  |  | 수동 | [entry_2026-09-10_spec_example_check.md](Project_Task/completed_481_510/entry_2026-09-10_spec_example_check.md) | (파일) | 1 |
 | entry_2026-09-11_cli_hook_survey | `106785526508` |  |  | 수동 | [entry_2026-09-11_cli_hook_survey.md](Project_Task/completed_481_510/entry_2026-09-11_cli_hook_survey.md) | (파일) | 1 |
 | entry_2026-09-11_codex_hook_port | `306709496757` |  |  | 수동 | [entry_2026-09-11_codex_hook_port.md](Project_Task/completed_481_510/entry_2026-09-11_codex_hook_port.md) | (파일) | 1 |
+| entry_2026-09-11_doc_consistency_sweep | `643773326096` |  |  | 수동 | [entry_2026-09-11_doc_consistency_sweep.md](Project_Task/completed_481_510/entry_2026-09-11_doc_consistency_sweep.md) | (파일) | 1 |
 | entry_2026-09-11_doc_trace_invocation | `194625864150` |  |  | 수동 | [entry_2026-09-11_doc_trace_invocation.md](Project_Task/completed_481_510/entry_2026-09-11_doc_trace_invocation.md) | (파일) | 2 |
 | entry_2026-09-11_follow_through_measurement | `156549958070` |  |  | 수동 | [entry_2026-09-11_follow_through_measurement.md](Project_Task/completed_481_510/entry_2026-09-11_follow_through_measurement.md) | (파일) | 1 |
 | entry_2026-09-11_spec_repo_link_in_skills | `815557285923` |  |  | 수동 | [entry_2026-09-11_spec_repo_link_in_skills.md](Project_Task/completed_481_510/entry_2026-09-11_spec_repo_link_in_skills.md) | (파일) | 1 |
@@ -1966,7 +1967,7 @@ tag: t299259570106
 | walkthrough | `921902869894` |  |  | 수동 | [walkthrough.md](Works/check_desc_from_code/walkthrough.md) | (파일) | 8 |
 | walkthrough | `924743680334` |  |  | 수동 | [walkthrough.md](Works/print_config_facts/walkthrough.md) | (파일) | 8 |
 | walkthrough | `926061867421` |  |  | 수동 | [walkthrough.md](Works/type_status_enforcement/walkthrough.md) | (파일) | 4 |
-| walkthrough | `931047404365` |  |  | 수동 | [walkthrough.md](Works/doc_consistency_sweep/walkthrough.md) | (파일) | 4 |
+| walkthrough | `931047404365` |  |  | 수동 | [walkthrough.md](Works/doc_consistency_sweep/walkthrough.md) | (파일) | 8 |
 | walkthrough | `931493436298` |  |  | 수동 | [walkthrough.md](Works/surface_material_gaps/walkthrough.md) | (파일) | 6 |
 | walkthrough | `934405676416` |  |  | 수동 | [walkthrough.md](Works/completed_section_rollover/walkthrough.md) | (파일) | 4 |
 | walkthrough | `934678701839` |  |  | 수동 | [walkthrough.md](Works/foldered_doc_spec/walkthrough.md) | (파일) | 7 |
@@ -2481,7 +2482,7 @@ tag: t299259570106
 | work_task | `626063990612` |  |  | 수동 | [work_task.md](Works/gen_tags_multi_root/work_task.md) | (파일) | 2 |
 | work_task | `627015467201` |  |  | 수동 | [work_task.md](Works/module_field_spec/work_task.md) | (파일) | 2 |
 | work_task | `628783521269` |  |  | 수동 | [work_task.md](Works/document_set_fixation/work_task.md) | (파일) | 2 |
-| work_task | `632118580199` |  |  | 수동 | [work_task.md](Works/doc_consistency_sweep/work_task.md) | (파일) | 3 |
+| work_task | `632118580199` |  |  | 수동 | [work_task.md](Works/doc_consistency_sweep/work_task.md) | (파일) | 2 |
 | work_task | `636557762209` |  |  | 수동 | [work_task.md](Works/comment_code_consistency/work_task.md) | (파일) | 3 |
 | work_task | `641819221981` |  |  | 수동 | [work_task.md](Works/seed_output_check/work_task.md) | (파일) | 2 |
 | work_task | `644716345083` |  |  | 수동 | [work_task.md](Works/bulk_attach_damage/work_task.md) | (파일) | 0 |
@@ -2671,7 +2672,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1173 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1174 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 7 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

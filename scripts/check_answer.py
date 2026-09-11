@@ -164,16 +164,35 @@ def judge(m: dict, th: Thresholds) -> tuple[list[str], list[str]]:
     return feedback, notice
 
 
-def write_log(path: str, m: dict, feedback: list[str], notice: list[str]) -> None:
+def _harness(payload: dict | None) -> str:
+    """어느 harness 인가 — 어댑터가 있으면 그것에 묻는다.
+
+    🔴 **없으면 조용히 «모름» 이다** — 이 검사기는 `hooks/` 없이도 도는 도구다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        return _h.which(payload or {})
+    except Exception:
+        return ""
+
+
+def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
+              harness: str = "") -> None:
     """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 (SDD §3.2).
 
     🔴 통과한 턴도 남긴다. 발화율은 분모가 있어야 나오므로 걸린 것만 적으면 못 잰다.
+    🔴 **한 파일에 harness 가 섞인다** — 그래서 `harness` 필드를 적는다(`SDD` §18.6).
+       자리를 나누면 회전이 따로 돌고 조회할 곳이 둘이 된다.
     🔴 실패해도 조용히 넘어간다 — 기록이 턴을 막는 일은 만들지 않는다.
     🔴 `newline=""` 이 없으면 Windows 가 `LF` 를 CRLF 로 바꾼다 — 회전은 `write_bytes`
        라 한 파일에 줄끝이 섞인다(요구 SR-18 · `Q-181` · 2026-09-01).
     """
     rec = {
         "at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        # 🔴 자리를 harness 마다 나누지 «않는다» — 조회할 곳이 둘이 되면
+        #    사람이 「어디를 보나」를 매번 묻는다. 가르는 것은 «필드» 다 (SDD §18.6).
+        "harness": harness or "unknown",
         "lines": m["lines"],
         "bold_per10": round(m["bold_per10"], 2),
         "overflow_pct": round(m["overflow_pct"], 1),
@@ -219,7 +238,8 @@ def rotate_log(f: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 WP-28·WP-29)")
     ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path")
-    ap.add_argument("--root", default=".", help="임계값 설정(.doccheck.json)을 찾을 루트")
+    ap.add_argument("--root", default="", help="임계값 설정(.doccheck.json)을 찾을 루트. "
+                    "안 주면 hook payload 의 `cwd`, 그것도 없으면 현재 폴더")
     ap.add_argument("--strict", action="store_true",
                     help="상한을 넘으면 exit 2 — 🔴 Stop hook 에서 답변을 되돌린다")
     ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
@@ -258,12 +278,21 @@ def main() -> int:
     if not text.strip():
         return 0
 
-    th = Thresholds.load(Path(args.root).resolve(), {})
-    m = measure(text, Path(args.root).resolve())
+    # 🔴 harness 변수에 기대지 «않는다» (SDD §18.5) — payload 가 `cwd` 를 준다.
+    #    `${CLAUDE_PROJECT_DIR}` 의 짝이 Codex 에는 없고, 배포 «시점» 에는
+    #    어느 저장소에서 돌지 알 수 없다. 그래서 그 값을 «받아서» 쓴다.
+    root = Path(args.root or payload.get("cwd") or ".").resolve()
+    th = Thresholds.load(root, {})
+    m = measure(text, root)
     feedback, notice = judge(m, th)
 
     if args.log:
-        write_log(args.log, m, feedback, notice)   # 🔴 통과·미통과를 가리지 않고 남긴다
+        # 🔴 통과·미통과를 가리지 않고 남긴다. harness 는 «필드» 로 가른다(SDD §18.6)
+        write_log(args.log, m, feedback, notice, harness=_harness(payload))
+    elif payload.get("cwd"):
+        # 🔴 `--log` 도 harness 변수 없이 선다 — 작업공간은 «cwd 의 부모» 다(종전 가정 그대로).
+        write_log(str(root.parent / ".answer_metrics.jsonl"), m, feedback, notice,
+                  harness=_harness(payload))
 
     if not feedback and not notice:
         if not args.quiet:

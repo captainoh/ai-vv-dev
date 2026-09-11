@@ -166,3 +166,56 @@ def test_삭제도_편집이다(tmp_path):
         "type": "custom_tool_call", "name": "apply_patch",
         "input": "*** Begin Patch\n*** Delete File: gone.md\n*** End Patch\n"}), encoding="utf-8")
     assert H.edits(f, harness=H.CODEX)[0] == ["gone.md"]
+
+
+# ── B′ — 자리를 나누지 않고 «필드» 로 가른다 (`SDD` §18.6) ───────────
+
+def test_로그_레코드에_harness_가_적힌다(tmp_path):
+    """🔴 자리를 나누면 조회할 곳이 둘이 된다 — 가르는 것은 필드다."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import check_answer as CA
+
+    log = tmp_path / "metrics.jsonl"
+    m = {"lines": 10, "bold_per10": 1.0, "overflow_pct": 0.0,
+         "max_cols": 3, "bare_refs": []}
+    CA.write_log(str(log), m, [], [], harness="codex")
+    rec = json.loads(log.read_text(encoding="utf-8").strip())
+    assert rec["harness"] == "codex"
+
+
+def test_harness_를_모르면_unknown_이다(tmp_path):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import check_answer as CA
+
+    log = tmp_path / "metrics.jsonl"
+    m = {"lines": 1, "bold_per10": 0.0, "overflow_pct": 0.0,
+         "max_cols": 0, "bare_refs": []}
+    CA.write_log(str(log), m, [], [])
+    assert json.loads(log.read_text(encoding="utf-8").strip())["harness"] == "unknown"
+
+
+# ── harness 변수에 기대지 않는다 (`SDD` §18.5) ───────────────────────
+
+def test_root_를_안_주면_payload_의_cwd_를_쓴다(tmp_path, monkeypatch, capsys):
+    """🔴 `${CLAUDE_PROJECT_DIR}` 의 짝이 Codex 에는 «없다».
+
+    배포 시점에는 어느 저장소에서 돌지도 모른다 — 그래서 «받아서» 쓴다.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import check_answer as CA
+
+    tr = tmp_path / "t.jsonl"
+    tr.write_text(json.dumps({"type": "user", "message": {"content": "q"}}) + "\n"
+                  + json.dumps({"type": "assistant",
+                                "message": {"content": [{"type": "text", "text": "답"}]}}) + "\n",
+                  encoding="utf-8")
+    proj = tmp_path / "repo"
+    proj.mkdir()
+    payload = {"transcript_path": str(tr), "cwd": str(proj)}
+    monkeypatch.setattr(sys, "argv", ["check_answer.py", "--quiet"])
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: False)
+    monkeypatch.setattr(sys.stdin, "read", lambda: json.dumps(payload))
+
+    CA.main()
+    # 🔴 `--log` 를 안 줘도 «cwd 의 부모» 에 쌓인다 — 작업공간 가정 그대로다
+    assert (tmp_path / ".answer_metrics.jsonl").is_file()

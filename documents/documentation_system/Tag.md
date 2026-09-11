@@ -1618,6 +1618,7 @@ tag: t185390181258
 | phase_86 | `499624365597` |  |  | 수동 | [phase_86.md](../Implementation/documentation_system/doc_rules/feature_task/phase_86.md) | (파일) | 3 |
 | phase_86 | `768042623400` |  |  | 수동 | [phase_86.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_86.md) | (파일) | 3 |
 | phase_87 | `270742111910` |  |  | 수동 | [phase_87.md](../Implementation/documentation_system/doc_rules/feature_task/phase_87.md) | (파일) | 2 |
+| phase_87 | `604690015023` |  |  | 수동 | [phase_87.md](../Implementation/rule_monitoring/hooks/feature_task/phase_87.md) | (파일) | 1 |
 | phase_87 | `694774984682` |  |  | 수동 | [phase_87.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_87.md) | (파일) | 3 |
 | phase_87 | `778024786621` |  |  | 수동 | [phase_87.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_87.md) | (파일) | 5 |
 | phase_87 | `801969577718` |  |  | 수동 | [phase_87.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_87.md) | (파일) | 2 |
@@ -2021,7 +2022,7 @@ tag: t185390181258
 | work_plan | `198435804101` |  |  | 수동 | [work_plan.md](../Works/completed_section_rollover/work_plan.md) | (파일) | 4 |
 | work_plan | `199106827126` |  |  | 수동 | [work_plan.md](../Works/rule_monitoring_unit_dissolution/work_plan.md) | (파일) | 18 |
 | work_plan | `200678564301` |  |  | 수동 | [work_plan.md](../Works/work_closure_checks/work_plan.md) | (파일) | 7 |
-| work_plan | `201212741867` |  |  | 수동 | [work_plan.md](../Works/codex_hook_port/work_plan.md) | (파일) | 3 |
+| work_plan | `201212741867` |  |  | 수동 | [work_plan.md](../Works/codex_hook_port/work_plan.md) | (파일) | 4 |
 | work_plan | `201451571012` |  |  | 수동 | [work_plan.md](../Works/handoff_baseline_transfer/work_plan.md) | (파일) | 2 |
 | work_plan | `203661363634` |  |  | 수동 | [work_plan.md](../Works/baseline_file_scope/work_plan.md) | (파일) | 0 |
 | work_plan | `205349603384` |  |  | 수동 | [work_plan.md](../Works/tag_directive_layer/work_plan.md) | (파일) | 9 |
@@ -2654,7 +2655,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1163 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1164 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 7 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

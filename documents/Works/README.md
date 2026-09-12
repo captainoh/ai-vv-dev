@@ -397,6 +397,7 @@ tag: t489237488650
 | `phase_upstream_link` | [닫으려던 근거가 거짓이었다](phase_upstream_link/walkthrough.md)<!--r105457846145--> | 2026-08-30 |
 | `pilot_agent_verification` | [pilot-agent 스킬 검증 결과 보고서](pilot_agent_verification/walkthrough.md)<!--r995146790173--> | 2026-06-14 |
 | `placement_criterion` | [배치 판별을 «유형» 에서 «산출물» 로 옮긴다](placement_criterion/walkthrough.md)<!--r420065699229--> | 2026-08-02 |
+| `plain_ref_check` | [밖 참조의 «평문형» 을 기계가 짚게 한다 — 결과](plain_ref_check/walkthrough.md)<!--r865220421415--> | 2026-09-12 |
 | `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
 | `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |
 | `print_config_facts` | [실효 설정 출력에 «저장소 사실» 셋을 잇는다](print_config_facts/walkthrough.md)<!--r924743680334--> | 2026-09-02 |

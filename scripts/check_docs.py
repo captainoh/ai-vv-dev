@@ -3578,6 +3578,12 @@ TAG_BAD = re.compile(
 TAG_WRAPPED = re.compile(
     r"\[[^\[\]\n]+\](\*{1,2}|_{1,2}|`)<!--[tr]\d{12,}-->")
 
+# 🔴 «별명이 아예 없는» 평문형 (2026-09-12 · `Q-209` 마감 · `SDD` §13.2 판정 11).
+#    위 볼드 낌과 «같은 실패» 다 — `TAG` 가 매치되지 않아 `--sync-refs` 가 건너뛴다.
+#    대상은 «밖 참조» 뿐이다 — 안의 열쇠 없음은 `검사 D22` 가 갖는다.
+#    「대상」 기록 행에서는 평문형이 «규격» 이라 그 행을 먼저 뺀다(체계 §6.2.1).
+BARE_REF = re.compile(r"(?<!\])(?<!\))<!--r(\d{12,})-->")
+
 INLINE_SPAN = re.compile(r"`[^`\n]*`")   # 인라인 코드 span — 그 안은 «글자» 다
 
 
@@ -3741,6 +3747,7 @@ def check_tags(root: Path, docs_dir: Path,
     out: list[Finding] = []
     anchors: dict[str, list[str]] = {}
     refs: list[tuple[str, str, int]] = []
+    plain_refs: list[tuple[str, str, int]] = []   # 별명 없는 참조 — 밖의 것만 판정한다(판정 11)
     by_alias: dict[str, set] = {}       # 별명 → 번호 집합 (v8.109 — 겹치면 «알린다»)
     # 🔴 닻과 참조가 «다른 축» 에 있을 수 있다 — `skills/` 의 참조가 `documents/` 의 닻을 본다.
     #    닻만 따로 한 번 더 훑는다. 안 그러면 그 축에서 참조 전량이 «닻이 없다» 로 보고된다
@@ -3835,6 +3842,15 @@ def check_tags(root: Path, docs_dir: Path,
                 # 🔴 인라인 코드 span 안은 «글자» 다 — 규격 문서가 옛 표기를 본보기로 적는다
                 #    (체계 §5.3.1 · v8.95). 안 거르면 그 본보기가 위반으로 잡힌다.
                 bare = strip_code_spans(line)
+                # 🔴 「대상」 기록 행은 «평문형이 규격» 이다 — 그때의 사실이라 갱신하지 않는다.
+                #    `--sync-refs` 가 쓰는 것과 «같은 판정» 이다(사본을 두면 갈라진다).
+                if not RECORD_ROW.match(line.strip()):
+                    # 판정 10 이 이미 무는 자리는 «두 번» 울지 않는다 — 신호가 갉힌다.
+                    _wr = [(w.start(), w.end()) for w in TAG_WRAPPED.finditer(bare)]
+                    for m in BARE_REF.finditer(bare):
+                        if any(a <= m.start() < b for a, b in _wr):
+                            continue
+                        plain_refs.append((m.group(1), doc.rel, i))
                 for a, b in link_text_spans(line):
                     if TAG_OK.search(bare[a:b]):
                         out.append(Finding("D15", doc.rel, i,
@@ -3945,6 +3961,17 @@ def check_tags(root: Path, docs_dir: Path,
                            f"닻을 «거둘 자리» 가 없어 해소를 판정하지 않았다 — 참조 {len(refs)}건",
                            "이 루트에는 닻이 사는 폴더가 없다 — 저장소 밖 축이면 정상이다"
                            "(SR-65). 재려면 닻이 사는 자리와 «같은 루트» 에서 돌린다"))
+    # 🔴 판정 11 — «밖» 참조가 별명 없이 적혔다 (SDD §13.2 · v8.212).
+    #    안의 것은 대상이 아니다 — 그 자리는 `검사 D22` 가 갖는다.
+    #    밖 판정은 «이 루트의 닻에 없다» 하나로 선다(경로는 규격상 안 붙는다).
+    for num, rel, i in plain_refs:
+        if num in anchors:
+            continue
+        out.append(Finding("D15", rel, i,
+                           f"밖 참조 `r{num}` 에 별명이 없다 — 기계가 못 본다",
+                           "`--sync-refs` 는 `[별명]<!--r번호-->` 만 본다 — "
+                           "평문형은 별명이 영영 안 따라온다. `[별명]<!--r번호-->` 로 편다"
+                           "(체계 §5.3.1). 「대상」 기록 행은 대상이 아니다"))
     out += check_deploy_tags(root, deploy_root)
     return out
 

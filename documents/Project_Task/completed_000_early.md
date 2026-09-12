@@ -21,7 +21,7 @@ tag: t631815517565
 
 - **2026-08-02** **hook `H5`(답변 검사기) 등재 — 1단 알림형**([SR-32]<!--r561898453301-->) — 검증 7종 통과 후 `Stop` 에 걸었다. **소음 실측이 2단을 막았다** — 42턴 중 **83% 가 `R1`**, 완화해도 69% 라 **오탐이 아니라 규칙 미준수**다 → [경위](../Works/rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> Phase 16
 
-- **2026-08-02** 문서 체계 **v7.25** — **§0.2 신설: 기호를 쓰면 그 문서 안에서 정의한다**(사용자 지시) · 🔴 **정의와 용법이 갈라져 있었다** — 체계는 🟢 를 「무시해도 되는 시점 표시」로 적었는데 실제 **140건이 「통과」 뜻**이었고 정의가 한 곳뿐이라 아무도 못 봤다 · `doc-work` §1.3<!--r450158098393-->·§2.6 반영 → [체계](../documentation_system/README.md)<!--r788597774391--> §0.2
+- **2026-08-02** 문서 체계 **v7.25** — **§0.2 신설: 기호를 쓰면 그 문서 안에서 정의한다**(사용자 지시) · 🔴 **정의와 용법이 갈라져 있었다** — 체계는 🟢 를 「무시해도 되는 시점 표시」로 적었는데 실제 **140건이 「통과」 뜻**이었고 정의가 한 곳뿐이라 아무도 못 봤다 · `doc-work` §1.3<!--r450158098393-->·§2.6 반영 → [체계](../documentation_system/README.md)<!--r788597774391--> §0.2 · 경위: [v7.25 로그](../documentation_system/Changelog/change_log_2026-08-02_v7.25_symbol_define_in_doc.md)<!--r392885588346-->
 
 - **2026-08-02** **저장소 전체에서 「🆕」를 제거했다**(**325건 / 33파일** · 문서·skill·프로필·코드 주석) — 🔴 **박제 문서도 포함**했다 — 표기는 «그때의 사실» 이 아니라 지워도 기록이 안 바뀐다. 🔴 **일괄 치환이 blockquote 를 깨뜨려 즉시 복구**했다 — **지우기와 다듬기를 한 정규식에 넣지 말 것.** 검사 `R1` **49 → 44** → [경위](../Works/rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> Phase 15
 
@@ -67,15 +67,15 @@ tag: t631815517565
 
 - **2026-07-30** 루트 `README.md` **`## Overview` 절 신설** — 요약 문단 + 「한눈에」 표 + 하위 5절(푸는 문제·할 수 있게 되는 것·동작 방식·무엇이 아닌가·현재 상태) · 디렉터리 구조 **표 전환** · 링크 **15 → 33개** · 구조 목록 누락 4건 보충 → [루트 README](../README.md)<!--r230848911510-->
 
-- **2026-07-30** 문서 체계 **v7.16** — §4.9 상위 링크 판정에 **«설계 변경» 제3의 경우** 신설 · **`변경 대상`** 항목 · 판정 표 2행 → 3행 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-30** 문서 체계 **v7.16** — §4.9 상위 링크 판정에 **«설계 변경» 제3의 경우** 신설 · **`변경 대상`** 항목 · 판정 표 2행 → 3행 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.16 로그](../documentation_system/Changelog/change_log_2026-07-30_v7.16_uplink_design_change.md)<!--r870792252583-->
 
-- **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-30** 문서 체계 **v7.15** — frontmatter 필드 규격에 **`relates` 등재** · 규격 밖 «키»를 잡는 **검사 F3 신설** · `lifecycle` 중복 2건 제거 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.15 로그](../documentation_system/Changelog/change_log_2026-07-30_v7.15_frontmatter_relates.md)<!--r963163946005-->
 
 - **2026-07-30** **SDD 분해 완료** — 5종을 가름 · **ADR-0003[ADR-0003](../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933-->~0006 신설** · `typed_manifest_design.md` **605 → 386행**(-36%) · 층 분리는 **불필요 판정** → [walkthrough](../Works/sdd_decomposition/walkthrough.md)<!--r554423333453-->
 
-- **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-30** 문서 체계 **v7.14** — §1.1 조건 2 **«단층 강제» → «기본은 단층»** 완화 · **나누는 순서 신설**(성격 분해 먼저 → 층 분리) · §1.3·§3.3·§3.3.1 일반화 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.14 로그](../documentation_system/Changelog/change_log_2026-07-30_v7.14_single_layer_default.md)<!--r508855311122-->
 
-- **2026-07-30** 문서 체계 **v7.13** — 두 `README` 역할 분리(§3.11 상시 문서 표 · **§3.11.2 저장소 진입점** 신설 · H1 제목 규격) · 검사 범위를 `documents/` 로 명시 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-30** 문서 체계 **v7.13** — 두 `README` 역할 분리(§3.11 상시 문서 표 · **§3.11.2 저장소 진입점** 신설 · H1 제목 규격) · 검사 범위를 `documents/` 로 명시 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.13 로그](../documentation_system/Changelog/change_log_2026-07-30_v7.13_readme_name_split.md)<!--r634216480889-->
 
 - **2026-07-30** **`Guide/` 추출 완료** — 절차를 `Guide/` 3문서로 통합 · 중복 4건 소멸 · 루트 README 137→93행 · `HANDOVER.md` 삭제 → [walkthrough](../Works/guide_extraction/walkthrough.md)<!--r423062868562-->
 
@@ -91,21 +91,21 @@ tag: t631815517565
 
 - **2026-07-29** 문서 체계 **마이그레이션** — 도구형 부분 적용으로 재작성(이동 23 · 분해 1 · 신규 6) → [walkthrough 대신 계획서 §11](../Works/doc_system_migration/work_plan.md)<!--r853573408802--> §11
 
-- **2026-07-29** 문서 체계 **v7.10** — `Works` 상향 링크 규칙을 *"이행하는 작업이면"* 으로 좁혔다 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-29** 문서 체계 **v7.10** — `Works` 상향 링크 규칙을 *"이행하는 작업이면"* 으로 좁혔다 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.10 로그](../documentation_system/Changelog/change_log_2026-07-29_v7.10_narrow_v79_rule.md)<!--r155646381641-->
 
 - **2026-07-29** 문서 체계 **v7.9** — 전체 감사 후 일괄 정정(규격 충돌 2 · 파급 누락 9 · 서식 3 · 외부 감사 4 · 보강 3) → [체계](../documentation_system/README.md)<!--r788597774391--> · [감사 보고](../Analysis/documentation_system_analysis.md)<!--r998281511099-->
 
-- **2026-07-29** 문서 체계 **v7.8** — `Integration_Test/` 를 도구형·Unit형에 조건부 개방, `Works/` 와 가르는 판정 순서 신설 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-29** 문서 체계 **v7.8** — `Integration_Test/` 를 도구형·Unit형에 조건부 개방, `Works/` 와 가르는 판정 순서 신설 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.8 로그](../documentation_system/Changelog/change_log_2026-07-29_v7.8_integration_test_scope.md)<!--r447650175965-->
 
-- **2026-07-29** 문서 체계 **v7.7** — `SyRS`(시스템 요구) 층을 전 유형에 도입, 골격 문서 규칙 + W3 검사 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-29** 문서 체계 **v7.7** — `SyRS`(시스템 요구) 층을 전 유형에 도입, 골격 문서 규칙 + W3 검사 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.7 로그](../documentation_system/Changelog/change_log_2026-07-29_v7.7_syrs_all_types.md)<!--r206895742139-->
 
-- **2026-07-29** 문서 체계 **v7.6** — 도구형에 `System_Design/` 조건부 개방 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-29** 문서 체계 **v7.6** — 도구형에 `System_Design/` 조건부 개방 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.6 로그](../documentation_system/Changelog/change_log_2026-07-29_v7.6_toolform_system_design.md)<!--r118781148656-->
 
-- **2026-07-29** 문서 체계 **v7.5** — 단계 번호에서 원문자(`①`) 제거, W2 검사 추가 → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-29** 문서 체계 **v7.5** — 단계 번호에서 원문자(`①`) 제거, W2 검사 추가 → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.5 로그](../documentation_system/Changelog/change_log_2026-07-29_v7.5_drop_circled_numerals.md)<!--r403752327472-->
 
 - **2026-07-29** 출력 형식 규칙 확정 — 원칙 [WP-28]<!--r774547223735--> 신설 → [측정](../Analysis/output_format_token_cost.md)<!--r923916503026-->
 
-- **2026-07-28** 문서 체계 **v7~v7.4** 확정 (일반 가이드화 · glossary/metrics 생성 규정 · task 3층 · 작업공간 단위 문서) → [체계](../documentation_system/README.md)<!--r788597774391-->
+- **2026-07-28** 문서 체계 **v7~v7.4** 확정 (일반 가이드화 · glossary/metrics 생성 규정 · task 3층 · 작업공간 단위 문서) → [체계](../documentation_system/README.md)<!--r788597774391--> · 경위: [v7.4 로그](../documentation_system/Changelog/change_log_2026-07-28_v7.4_layer_by_name.md)<!--r112122705502-->
 
 - **2026-07-27** 작업방식 프로필 이식 체계 구축 → [walkthrough](../Works/workspace_profile_portability/walkthrough.md)<!--r720299963524-->
 

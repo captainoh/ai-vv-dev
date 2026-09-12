@@ -1,16 +1,9 @@
 ---
 type: sdd
-updated: 2026-09-09
+updated: 2026-09-12
 status: draft
 tag: t400381723350
-implements: [SR-53, SR-55, SR-56, SR-57,
-             SR-87, SR-88, SR-89, SR-90,
-             SR-58, SR-59, SR-60,
-             SR-81, SR-82, SR-83,
-             DD-DS-04, DD-DS-06, DD-DS-07,
-             DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11,
-             SR-84, SR-85, SR-86,
-             SR-107, SR-108]
+implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108]
 source:
   - scripts/gen_tags.py
   - documents/SDD/040_SDD_documentation_system.md

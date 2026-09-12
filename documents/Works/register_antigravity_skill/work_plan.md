@@ -44,3 +44,11 @@ tag: t266458547918
 ## 변경이력
 
 - **2026-09-11** — 변경이력 구역을 뒤늦게 열었다(소급 · `v8.210`).
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| `SKILL.md` | skill 한 편의 본문. frontmatter 의 `name`·`description` 으로 불린다 |
+| Antigravity | 이 작업공간이 쓰는 AI CLI 의 하나. plugin 폴더 스캔으로 skill 을 읽는다 |
+| plugin | 여러 skill 을 묶어 CLI 에 등록하는 단위 |

@@ -206,7 +206,7 @@ python ...\scripts\seed_docs.py --root <project> --type tool
 python ...\scripts\seed_docs.py --root <project> --type tool --project-name my_app
 ```
 
-🔴 **`My-App 2026` 같은 폴더 이름은 그대로 두면 «파일명» 에 공백이 든다**(2026-09-06 실측).
+**`My-App 2026` 같은 폴더 이름은 그대로 두면 «파일명» 에 공백이 든다**(2026-09-06 실측).
 `--project-name` 을 주면 그 이름을 쓴다. **신설 직후가 이름을 고치기 가장 싼 시점이다.**
 - **«조건부» 문서는 안 심고 «말로» 알린다**(2026-09-02) — `module` 유형이 그렇다.
   `Project_Task.md` 는 그 module 을 **단독으로 개발할 때만**, `module_task.md` 는

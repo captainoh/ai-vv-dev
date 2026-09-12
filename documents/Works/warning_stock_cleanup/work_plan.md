@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-12
-status: draft
+status: closed
 tag: t947814046216
 ---
 
@@ -147,6 +147,8 @@ bullet 으로 풀 수 없고 볼드가 열쇠 노릇을 한다([WP-28]<!--r77454
 계열별로 커밋을 나누므로 `git revert` 가 계열 단위로 선다.
 
 ## 변경이력
+
+- **2026-09-12 (2차)** — 전 Phase 완료. 계획대로 되지 않은 것은 [walkthrough §4](walkthrough.md)<!--r330808783074--> 가 갖는다.
 
 - **2026-09-12** — 최초 작성.
 

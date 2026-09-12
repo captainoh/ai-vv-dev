@@ -28,7 +28,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 남은 경고 재고 81건을 갈라 걷는다 | Phase 0 — 착수 | [work_task](Works/warning_stock_cleanup/work_task.md)<!--r677574672169--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -71,7 +70,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **481~510차** | 2026-09-10 ~ | 28 | [completed_481_510](Project_Task/completed_481_510.md)<!--r763117701959--> |
+| **481~510차** | 2026-09-10 ~ | 30 | [completed_481_510](Project_Task/completed_481_510.md)<!--r763117701959--> |
 | **451~480차** | 2026-09-07 ~ | 30 — 찼다 | [completed_451_480](Project_Task/completed_451_480.md)<!--r745327132159--> |
 | **421~450차** | 2026-09-03 ~ 09-06 | 30 — 찼다 | [completed_421_450](Project_Task/completed_421_450.md)<!--r504423574835--> |
 | **391~420차** | 2026-09-01 ~ 09-03 | 30 — 찼다 | [completed_391_420](Project_Task/completed_391_420.md)<!--r479231018917--> |

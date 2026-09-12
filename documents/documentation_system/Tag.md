@@ -487,7 +487,7 @@ tag: t185390181258
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-25 | `216374281733` | WP-25 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-26 | `217174809785` | WP-26 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 30 |
-| WP-27 | `755489042361` | WP-27 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 66 |
+| WP-27 | `755489042361` | WP-27 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 67 |
 | WP-28 | `774547223735` | WP-28 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 43 |
 | WP-29 | `890902799592` | WP-29 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 72 |
 | WP-3.1 | `430401378836` | WP-3.1 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
@@ -792,7 +792,7 @@ tag: t185390181258
 | completed_391_420 | `479231018917` |  |  | 수동 | [completed_391_420.md](../Project_Task/completed_391_420.md) | (파일) | 31 |
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 31 |
-| completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 30 |
+| completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-syrs §3.2 | `841888320866` | doc-syrs |  | 자동 | [SKILL.md](../../skills/doc-syrs/SKILL.md) | 3.2 머리글 표 | 0 |
 | doc-syrs §7 | `337852477275` | doc-syrs |  | 자동 | [SKILL.md](../../skills/doc-syrs/SKILL.md) | 7. 쓰지 않는 것 — 열하나 | 0 |
@@ -1129,6 +1129,7 @@ tag: t185390181258
 | entry_2026-09-11_spec_repo_link_in_skills | `815557285923` |  |  | 수동 | [entry_2026-09-11_spec_repo_link_in_skills.md](../Project_Task/completed_481_510/entry_2026-09-11_spec_repo_link_in_skills.md) | (파일) | 1 |
 | entry_2026-09-11_syrs_flat_form | `896968813517` |  |  | 수동 | [entry_2026-09-11_syrs_flat_form.md](../Project_Task/completed_481_510/entry_2026-09-11_syrs_flat_form.md) | (파일) | 1 |
 | entry_2026-09-11_trace_id_anchors | `793051238459` |  |  | 수동 | [entry_2026-09-11_trace_id_anchors.md](../Project_Task/completed_481_510/entry_2026-09-11_trace_id_anchors.md) | (파일) | 1 |
+| entry_2026-09-12_warning_stock_cleanup | `382090061370` |  |  | 수동 | [entry_2026-09-12_warning_stock_cleanup.md](../Project_Task/completed_481_510/entry_2026-09-12_warning_stock_cleanup.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 10 |
 | feature_plan | `181589982462` |  |  | 수동 | [feature_plan.md](../Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
 | feature_plan | `265737517530` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 6 |
@@ -1772,7 +1773,7 @@ tag: t185390181258
 | walkthrough | `323216576290` |  |  | 수동 | [walkthrough.md](../Works/ocd_introduction/walkthrough.md) | (파일) | 6 |
 | walkthrough | `325958388662` |  |  | 수동 | [walkthrough.md](../Works/markdownlint_table_style/walkthrough.md) | (파일) | 6 |
 | walkthrough | `330144527608` |  |  | 수동 | [walkthrough.md](../Works/record_table_column/walkthrough.md) | (파일) | 4 |
-| walkthrough | `330808783074` |  |  | 수동 | [walkthrough.md](../Works/warning_stock_cleanup/walkthrough.md) | (파일) | 2 |
+| walkthrough | `330808783074` |  |  | 수동 | [walkthrough.md](../Works/warning_stock_cleanup/walkthrough.md) | (파일) | 6 |
 | walkthrough | `332896180787` |  |  | 수동 | [walkthrough.md](../Works/syrs_rationale_extract/walkthrough.md) | (파일) | 7 |
 | walkthrough | `333222761867` |  |  | 수동 | [walkthrough.md](../Works/design_range_staleness/walkthrough.md) | (파일) | 4 |
 | walkthrough | `334426063042` |  |  | 수동 | [walkthrough.md](../Works/edition_trigger_generated/walkthrough.md) | (파일) | 3 |
@@ -2513,7 +2514,7 @@ tag: t185390181258
 | work_task | `669981173704` |  |  | 수동 | [work_task.md](../Works/chain_consistency_check/work_task.md) | (파일) | 1 |
 | work_task | `672597908986` |  |  | 수동 | [work_task.md](../Works/pilot_agent_verification/work_task.md) | (파일) | 0 |
 | work_task | `674117621381` |  |  | 수동 | [work_task.md](../Works/sdd_unit_placement/work_task.md) | (파일) | 2 |
-| work_task | `677574672169` |  |  | 수동 | [work_task.md](../Works/warning_stock_cleanup/work_task.md) | (파일) | 2 |
+| work_task | `677574672169` |  |  | 수동 | [work_task.md](../Works/warning_stock_cleanup/work_task.md) | (파일) | 1 |
 | work_task | `681940664592` |  |  | 수동 | [work_task.md](../Works/print_config_facts/work_task.md) | (파일) | 2 |
 | work_task | `684094764391` |  |  | 수동 | [work_task.md](../Works/stop_repo_regressions/work_task.md) | (파일) | 2 |
 | work_task | `688125301616` |  |  | 수동 | [work_task.md](../Works/unit_module_split/work_task.md) | (파일) | 0 |
@@ -2689,7 +2690,7 @@ tag: t185390181258
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1183 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1184 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 7 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

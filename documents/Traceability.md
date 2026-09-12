@@ -29,13 +29,14 @@ tag: t180225282494
 | OCD | 33 | 33 | 0 |
 | SyRS | 108 | 108 | 0 |
 | SDD | 84 | 84 | 0 |
-| Impl | 17 | 10 | 7 |
+| Impl | 18 | 10 | 8 |
 | Test | 32 | — | — |
 
 ## 2. 끊긴 자리
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |

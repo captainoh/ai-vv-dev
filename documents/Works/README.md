@@ -331,6 +331,7 @@ tag: t489237488650
 | `edition_commit_delegation` | [규격버전 이행에서는 AI 가 커밋한다](edition_commit_delegation/walkthrough.md)<!--r159725889171--> | 2026-09-10 |
 | `edition_drift_alarm` | [규격버전이 밀리면 드러나게 한다](edition_drift_alarm/walkthrough.md)<!--r446240713488--> | 2026-09-08 |
 | `edition_guard_crossrepo` | [왕복 앞의 규격버전 견주기](edition_guard_crossrepo/walkthrough.md)<!--r507547059772--> | 2026-09-07 |
+| `edition_pushback_notice` | [판을 올린 뒤 «단독 저장소로 보냈나» 를 묻게 한다 — 결과](edition_pushback_notice/walkthrough.md)<!--r278100849229--> | 2026-09-12 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
 | `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |

@@ -18,5 +18,6 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 513 | 2026-09-12 | [`metrics` 를 열쇠 부착 면제에 넣었다](completed_511_540/entry_2026-09-12_metrics_exemption.md)<!--r456630641282--> | — |
 | 512 | 2026-09-12 | [밖 참조가 «별명 없이» 적히면 짚게 했다](completed_511_540/entry_2026-09-12_plain_outside_ref.md)<!--r484083881034--> | — |
 | 511 | 2026-09-12 | [판을 올린 뒤 «단독 저장소로 보냈나» 를 묻게 했다](completed_511_540/entry_2026-09-12_edition_pushback_notice.md)<!--r232501420376--> | — |

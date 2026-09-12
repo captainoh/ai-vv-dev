@@ -253,7 +253,13 @@ FOLDER_TYPES = {
 #   🔴 «끄지 않는» 것: `검사 D15` 의 자리 판정(v8.128) — 고칠 자리가 «생성기 안» 에 있다.
 #      한 상수로 전부 끄면 방향이 다른 판정까지 함께 덮인다(2026-08-24 실사고).
 GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "tag_external",
-                         "works_index", "traceability"}
+                         "works_index", "traceability",
+                         # 🔴 `metrics` 는 «매번 통째로» 다시 쓰인다 (체계 §5.5 · v8.213).
+                         #    붙인 열쇠·닻·머리글표 선언이 다음 생성에 사라져 «왕복» 이 난다
+                         #    — 실측(2026-09-12 · `triangle_game`): 다섯이 되돌아갔다.
+                         #    🔴 `module_task` 는 «넣지 않는다» — 같은 실측에서
+                         #       `gen_module_task.py --check` 가 「이미 최신」이었다.
+                         "metrics"}
 
 ROOT_TYPES = {"moc", "reference", "guide", "project_task", "module_task", "tag_index",
               # 밖 이름 캐시 — 사전과 같은 자리다 (체계 §5.3.1 · v8.174)

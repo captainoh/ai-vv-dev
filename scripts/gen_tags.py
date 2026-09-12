@@ -553,7 +553,8 @@ DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
 # 🔴 아래 `_is_generated()` 와 «같은 목록» 이어야 한다 — 갈리면 `--sync-refs` 와
 #    `--convert-links` 가 서로 다른 것을 생성물로 본다. 옛 값 `index` 는 회수됐다.
 GENERATED = ("changelog_index", "tag_index", "tag_external",
-             "works_index", "traceability")
+             "works_index", "traceability",
+             "metrics")      # 체계 §5.5 — 매번 통째로 다시 쓴다 (v8.213)
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
 
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.

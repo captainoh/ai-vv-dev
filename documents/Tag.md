@@ -488,7 +488,7 @@ tag: t299259570106
 | WP-25 | `216374281733` | WP-25 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-26 | `217174809785` | WP-26 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 30 |
 | WP-27 | `755489042361` | WP-27 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 66 |
-| WP-28 | `774547223735` | WP-28 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 41 |
+| WP-28 | `774547223735` | WP-28 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 42 |
 | WP-29 | `890902799592` | WP-29 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 72 |
 | WP-3.1 | `430401378836` | WP-3.1 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
 | WP-3.10 | `775322864441` | WP-3.10 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
@@ -1771,6 +1771,7 @@ tag: t299259570106
 | walkthrough | `323216576290` |  |  | 수동 | [walkthrough.md](Works/ocd_introduction/walkthrough.md) | (파일) | 6 |
 | walkthrough | `325958388662` |  |  | 수동 | [walkthrough.md](Works/markdownlint_table_style/walkthrough.md) | (파일) | 6 |
 | walkthrough | `330144527608` |  |  | 수동 | [walkthrough.md](Works/record_table_column/walkthrough.md) | (파일) | 4 |
+| walkthrough | `330808783074` |  |  | 수동 | [walkthrough.md](Works/warning_stock_cleanup/walkthrough.md) | (파일) | 1 |
 | walkthrough | `332896180787` |  |  | 수동 | [walkthrough.md](Works/syrs_rationale_extract/walkthrough.md) | (파일) | 7 |
 | walkthrough | `333222761867` |  |  | 수동 | [walkthrough.md](Works/design_range_staleness/walkthrough.md) | (파일) | 4 |
 | walkthrough | `334426063042` |  |  | 수동 | [walkthrough.md](Works/edition_trigger_generated/walkthrough.md) | (파일) | 3 |
@@ -2287,6 +2288,7 @@ tag: t299259570106
 | work_plan | `939321341941` |  |  | 수동 | [work_plan.md](Works/check_desc_from_code/work_plan.md) | (파일) | 8 |
 | work_plan | `945839126082` |  |  | 수동 | [work_plan.md](Works/test_feature_axis/work_plan.md) | (파일) | 1 |
 | work_plan | `946712176509` |  |  | 수동 | [work_plan.md](Works/tag_directive_scope_rule/work_plan.md) | (파일) | 3 |
+| work_plan | `947814046216` |  |  | 수동 | [work_plan.md](Works/warning_stock_cleanup/work_plan.md) | (파일) | 1 |
 | work_plan | `955849238197` |  |  | 수동 | [work_plan.md](Works/tag_cross_repo_reference/work_plan.md) | (파일) | 6 |
 | work_plan | `960048721898` |  |  | 수동 | [work_plan.md](Works/alias_length_cap/work_plan.md) | (파일) | 2 |
 | work_plan | `960102915022` |  |  | 수동 | [work_plan.md](Works/skill_spec_retrofit/work_plan.md) | (파일) | 1 |
@@ -2510,6 +2512,7 @@ tag: t299259570106
 | work_task | `669981173704` |  |  | 수동 | [work_task.md](Works/chain_consistency_check/work_task.md) | (파일) | 1 |
 | work_task | `672597908986` |  |  | 수동 | [work_task.md](Works/pilot_agent_verification/work_task.md) | (파일) | 0 |
 | work_task | `674117621381` |  |  | 수동 | [work_task.md](Works/sdd_unit_placement/work_task.md) | (파일) | 2 |
+| work_task | `677574672169` |  |  | 수동 | [work_task.md](Works/warning_stock_cleanup/work_task.md) | (파일) | 2 |
 | work_task | `681940664592` |  |  | 수동 | [work_task.md](Works/print_config_facts/work_task.md) | (파일) | 2 |
 | work_task | `684094764391` |  |  | 수동 | [work_task.md](Works/stop_repo_regressions/work_task.md) | (파일) | 2 |
 | work_task | `688125301616` |  |  | 수동 | [work_task.md](Works/unit_module_split/work_task.md) | (파일) | 0 |
@@ -2684,7 +2687,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1181 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1182 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 7 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |
@@ -2776,7 +2779,7 @@ tag: t299259570106
 | 파일이름 | `374691477882` | 파일이름 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 5.7.5 파일 (v8.170) | 12 |
 | 판번호 | `453924440080` | 판번호 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.3 번호를 어떻게 매기나 | 3 |
 | 판올림 | `795932179997` | 판올림 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13. 판을 올린다 (이 문서 v8.196) | 8 |
-| 판올림기각 | `270071254259` | 판올림기각 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.5 «안 올린다» 도 판단이다 | 4 |
+| 판올림기각 | `270071254259` | 판올림기각 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.5 «안 올린다» 도 판단이다 | 5 |
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 7 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 0 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.6 누가 판정하나 | 0 |

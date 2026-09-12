@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 남은 경고 재고 81건을 갈라 걷는다 | Phase 0 — 착수 | [work_task](Works/warning_stock_cleanup/work_task.md)<!--r677574672169--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

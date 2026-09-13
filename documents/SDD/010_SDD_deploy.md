@@ -309,7 +309,7 @@ pwsh install/install.ps1
 
 절차는 [workflow §5.2](../Guide/workflow.md)<!--r632889912168--> 가 갖는다.
 
-### 5.4 신규 CLI 추가 — 설계상 고려사항
+### 5.4 신규 CLI 추가 — 설계상 고려사항 [SDD_deploy §5.4]<!--t674045653667-->
 
 절차는 [workflow §5.3](../Guide/workflow.md)<!--r540927048433--> 이 갖는다.
 여기서는 **설계가 무엇을 허용하는가**만 적는다.

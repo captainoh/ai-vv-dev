@@ -153,7 +153,7 @@ tag: t543143367129
 ---
 
 ## 5. 우리 `ai_agent_skills` 프로젝트에의 시사점
-> **[실구동 검증 반영 2026-06-14]** 아래 3·4번이 검증으로 확정/정정됨(상세: `../Integration_Test/results/2026-06-14.md` §0).
+> **[실구동 검증 반영 2026-06-14]** 아래 3·4번이 검증으로 확정/정정됨(상세: [시험결과 2026-06-14 §0](../Integration_Test/results/2026-06-14.md)<!--r254561284371-->).
 1. **[중요] Codex 에이전트 변환 정정**: Claude agent(md) → Codex **`~/.codex/agents/<name>.toml`**(name/description/developer_instructions). 기존 "agents→codex skill(yaml)" 매핑은 오류 → TOML 핸들러로 교체.
 2. **Codex 스킬 junction 유효**: 공식 문서가 **심링크 지원**을 명시 → 우리 per-item junction 방식 정당.
 3. **frontmatter version** — **[정정]**: 실구동서 Codex가 `version` 키를 **수용**(거부 없음) 확인 → **strip 불필요**, `skill_fm: passthrough` 유지. (엄격 거부가 나중에 확인되면 그때만 copy+strip fallback)

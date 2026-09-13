@@ -15,15 +15,15 @@ tag: t423836016114
 
 - **작성일**: 2026-06-13 / **갱신일**: 2026-08-13
 - **작성자**: Claude Code (Opus 5)
-- **[갱신 2026-08-13]** §1 의 「개인 `skills`·`output-styles` 폴더 없음」과
-  §1·§2 Settings 절의 「settings.json = theme」 기술을 실측으로 갱신.
+- **[갱신 2026-08-13]** [claude_structure §1]<!--r216860693768--> 의 「개인 `skills`·`output-styles` 폴더 없음」과
+  [claude_structure §1]<!--r216860693768-->·[claude_structure §2]<!--r867169029520--> Settings 절의 「settings.json = theme」 기술을 실측으로 갱신.
   두 폴더는 **생겼고**(스킬 8종 · 출력 스타일 1개),
   settings.json 에 `model`·`permissions` 가 늘었다.
   **계기는 `/doctor` 진단이다** — 설정을 고친 뒤
   hook H3 이 관련 문서를 짚었고, 그 과정에서 드리프트가 드러났다.
 
-- **[갱신 2026-06-22]** §1·§2 (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
-- **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서(§4·§5)
+- **[갱신 2026-06-22]** [claude_structure §1]<!--r216860693768-->·[claude_structure §2]<!--r867169029520--> (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
+- **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서([claude_structure §4]<!--r457459932029-->·[claude_structure §5]<!--r179262913446-->)
 - **관련**: `antigravity_structure.md`, `codex_structure.md`, `../SDD/010_SDD_deploy.md`
 - **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나)
 
@@ -31,7 +31,7 @@ tag: t423836016114
 
 ---
 
-## 1. 전체 디렉터리 맵 (실측)
+## 1. 전체 디렉터리 맵 (실측) [claude_structure §1]<!--t216860693768-->
 
 ```
 [사용자 레벨]  C:\Users\<user>\.claude\
@@ -73,7 +73,7 @@ tag: t423836016114
 
 ---
 
-## 2. 컴포넌트별 — 위치 · 포맷 · 찾는 법 · 적용 법
+## 2. 컴포넌트별 — 위치 · 포맷 · 찾는 법 · 적용 법 [claude_structure §2]<!--t867169029520-->
 
 ### (1) Skill (모델이 자율 호출)
 | | 내용 |
@@ -149,7 +149,7 @@ tag: t423836016114
 
 ---
 
-## 4. 인터넷 자료 보강 (공식 문서 + 커뮤니티)
+## 4. 인터넷 자료 보강 (공식 문서 + 커뮤니티) [claude_structure §4]<!--t457459932029-->
 - **Agent Skills 오픈 표준**: Claude 스킬은 *여러 AI 툴에 공통*인 Agent Skills 개방 표준을 따름 → Codex·Antigravity와 SKILL.md 호환의 근거.
 - **Skill = 온디맨드 로드**: 스킬은 호출 시점에만 본문이 로드되며(사전 로드 X), frontmatter로 "사용자/Claude 중 누가 호출하는지" 제어. **이제 구 Command가 Skill에 통합**됨.
 - **Subagent**: `.claude/agents/`(프로젝트) 또는 `~/.claude/agents/`(개인)의 **마크다운(frontmatter+시스템 지침)**. 메인 세션 컨텍스트를 보호하는 격리 워커.
@@ -157,9 +157,9 @@ tag: t423836016114
 - **7개 기능 범주**: CLAUDE.md / Skills(구 Commands 포함) / Subagents / **Agent Teams** / Plugins / Hooks / MCP Servers.
 - 공식 문서: code.claude.com/docs.
 
-> 디스크 실측(§1~3)과 모순 없음. 보강점: (1) Skill에 Command 통합, (2) Agent Teams 범주, (3) `.claude/agent-memory/` 누적 메모리, (4) Agent Skills가 *크로스 CLI 개방 표준*이라는 점(우리 통합 설계의 핵심 근거).
+> 디스크 실측([claude_structure §1]<!--r216860693768-->~3)과 모순 없음. 보강점: (1) Skill에 Command 통합, (2) Agent Teams 범주, (3) `.claude/agent-memory/` 누적 메모리, (4) Agent Skills가 *크로스 CLI 개방 표준*이라는 점(우리 통합 설계의 핵심 근거).
 
-## 5. 출처 (인터넷)
+## 5. 출처 (인터넷) [claude_structure §5]<!--t179262913446-->
 - Claude Code Docs — *Extend Claude with skills*: https://code.claude.com/docs/en/skills
 - Claude API Docs — *Subagents in the SDK*: https://platform.claude.com/docs/en/agent-sdk/subagents
 - alexop.dev — *Claude Code Customization: CLAUDE.md, Slash Commands, Skills, Subagents*: https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/

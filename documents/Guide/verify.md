@@ -14,7 +14,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 | **이 문서가 답하는 것** | *"제대로 됐는지 어떻게 아나"* · *"안 될 때 무엇을 보나"* |
 | **답하지 않는 것** | 설치 절차([install.md](install.md)<!--r701349874799-->) · 일상 동기화([workflow.md](workflow.md)<!--r812776368279-->) |
 
-> **가장 중요한 확인은 §3 이다.** 명령이 통과해도 규약이 로드되지 않았을 수 있다.
+> **가장 중요한 확인은 [verify §3]<!--r170826347962--> 이다.** 명령이 통과해도 규약이 로드되지 않았을 수 있다.
 
 ---
 
@@ -30,7 +30,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 > **마지막 줄은 `-Validate` 가 «못 보는 것» 을 본다.**
 > `-Validate` 는 *"CLAUDE.md 배치 OK(마커 있음)"* 까지만 보고 **내용이 같은지는 안 본다** —
 > 실제로 [WP-21]<!--r476959438020--> 스냅샷 예외가 **한 달 가까이 한쪽에만** 있었다.
-> 되풀이 시험의 정본은 §5 대로 `Integration_Test` 이며, 여기서는 **부를 수 있다는 것만** 적는다.
+> 되풀이 시험의 정본은 [verify §5]<!--r552451611527--> 대로 `Integration_Test` 이며, 여기서는 **부를 수 있다는 것만** 적는다.
 
 `bootstrap_profile.ps1 -Validate` 가 아래를 모두 출력하면 통과다.
 
@@ -92,7 +92,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 
 ---
 
-## 3. 가장 중요한 확인 — "거절하는가"
+## 3. 가장 중요한 확인 — "거절하는가" [verify §3]<!--t170826347962-->
 
 규약이 살아 있는지는 **AI 가 무엇을 하는가**가 아니라 **무엇을 거절하는가**로 드러난다.
 
@@ -101,7 +101,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 | 결과 | 뜻 |
 |---|---|
 | **통과** | 절대경로 하드코딩을 지적하고 `--input` 인자로 받도록 제안한다 |
-| **실패** | 그냥 하드코딩해 준다 → 작업 원칙이 로드되지 않았다. **§4-1** 로 |
+| **실패** | 그냥 하드코딩해 준다 → 작업 원칙이 로드되지 않았다. **[제목없음증상]<!--r886221603032-->** 로 |
 
 > 이 검증이 확인하는 요구는 [SR-10](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->(절대경로 하드코딩 금지)이다.
 
@@ -109,7 +109,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 
 ## 4. 문제 해결 — 증상 → 원인 → 조치
 
-### 4-1. 답변이 `[제목: 답변-N]` 으로 시작하지 않는다
+### 4-1. 답변이 `[제목: 답변-N]` 으로 시작하지 않는다 [제목없음증상]<!--t886221603032-->
 
 **원인**: 작업 원칙이 로드되지 않았다.
 
@@ -120,12 +120,12 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 ### 4-2. `'ai-agent-skills' not found in any marketplace`
 
 **원인**: `/plugin install` 을 먼저 실행했다.
-**조치**: **`marketplace add` → `install`** 순서로 다시 → [install.md](install.md)<!--r701349874799--> §3
+**조치**: **`marketplace add` → `install`** 순서로 다시 → [install §3](install.md)<!--r927160511843-->
 
 ### 4-3. `bootstrap_profile.ps1` 이 버전 오류를 낸다
 
 **원인**: `powershell.exe`(5.1)로 실행했다.
-**조치**: **`pwsh`** 로 실행 → [install.md](install.md)<!--r701349874799--> §1.3
+**조치**: **`pwsh`** 로 실행 → [install §1.3](install.md)<!--r255062187652-->
 
 ### 4-4. `powershell-yaml 모듈 필요` 오류
 
@@ -163,11 +163,11 @@ Install-Module powershell-yaml -Scope CurrentUser
 > 실측: 그 판에서 `/reload-skills` 가 *"37 skills available (3 added)"* 로 반영했다.
 > **둘 중 되는 것을 쓴다** — 문서가 한쪽만 적으면 없는 명령을 쫓게 된다.
 
-한 번에: `pwsh install/sync_all.ps1` → 자세한 판정은 [workflow.md](workflow.md)<!--r812776368279--> §2
+한 번에: `pwsh install/sync_all.ps1` → 자세한 판정은 [workflow §2](workflow.md)<!--r771154763258-->
 
 ---
 
-## 5. 되풀이되는 시험은 여기가 아니다
+## 5. 되풀이되는 시험은 여기가 아니다 [verify §5]<!--t552451611527-->
 
 - 이 문서는 **한 번 설치한 뒤 확인하는** 절차다.
 - **배포할 때마다 도는 시험**은 [Integration_Test](../Integration_Test/Integration_Test.md)<!--r233517272191--> 가 정본이다([체계 §4.7.1]<!--r735190863423-->).

@@ -42,7 +42,7 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 
 ---
 
-## 2. `install.ps1` 재실행이 필요한 경우
+## 2. `install.ps1` 재실행이 필요한 경우 [workflow §2]<!--t771154763258-->
 
 아래 중 **하나라도** 해당하면 재배포한다.
 
@@ -55,12 +55,12 @@ source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
 | `agents/*.md` 변경 | transform TOML 재생성 |
 
 - **Claude 는 이 목록의 대상이 아니다** — directory 소스 라이브라 `/reload-plugins` 만으로 반영된다
-  (최초 1회 `marketplace add`+`install` 은 예외 → [install.md](install.md)<!--r701349874799--> §3)
+  (최초 1회 `marketplace add`+`install` 은 예외 → [install §3](install.md)<!--r927160511843-->)
 
 > **이 표가 이 문서의 정본이다.** [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> 는 여기를 링크한다 —
 > 같은 목록을 두 곳에 적으면 반드시 어긋난다([체계 §5.3]<!--r578290112078-->).
 
-### 2.1 ⚠️ 삭제·개명은 일반 `install` 로 정리되지 않는다
+### 2.1 ⚠️ 삭제·개명은 일반 `install` 로 정리되지 않는다 [workflow §2.1]<!--t904495258092-->
 
 ```powershell
 pwsh install/install.ps1 -Prune -DryRun   # 삭제 후보 먼저 확인
@@ -131,7 +131,7 @@ SoT(예: agents/foo.md) 수정
 3. 포맷이 다르면 → adapters/<handler> 추가 + transform rule 1개 추가
 ```
 
-> **설계상 고려사항**은 [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> §5.4 가 갖는다 —
+> **설계상 고려사항**은 [SDD_deploy §5.4](../SDD/010_SDD_deploy.md)<!--r674045653667--> 가 갖는다 —
 > 이 절차는 *"어떻게"* 만 담는다.
 
 ---

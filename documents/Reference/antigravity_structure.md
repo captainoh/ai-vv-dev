@@ -165,7 +165,7 @@ tag: t314771297109
 ---
 
 ## 5. 우리 `ai_agent_skills` 프로젝트에의 시사점
-> **[실구동 검증 반영 2026-06-14]** (상세: `../Integration_Test/results/2026-06-14.md` §0)
+> **[실구동 검증 반영 2026-06-14]** (상세: [시험결과 2026-06-14 §0](../Integration_Test/results/2026-06-14.md)<!--r254561284371-->)
 > - **gemini 스킬은 `copy`(실폴더)로 배포해야 함**: Antigravity(Go) 스캐너가 **symlink/junction 디렉터리를 미추적** → junction이면 미인식. manifest `skills-gemini` 규칙을 `mode: copy`로 확정(즉시 반영 불가 → `install.ps1` 재배포 필요).
 > - **`~/.agents/skills` 통합 기각**: `pilot-agent` 격리 검증서 **Antigravity 미스캔**(Codex만 스캔) → 단일 경로 통합 불가. `plugins/local-skills` 경로 유지.
 1. **gemini 스킬 배포 경로**: `plugins/local-skills/skills/`(Extension 방식, 실로드 PASS) 확정. ~~`~/.gemini/skills` 공용 대안·`.agents/skills` 통합~~ → 위 검증으로 정리(local-skills 유지).

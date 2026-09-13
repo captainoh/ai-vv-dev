@@ -67,7 +67,7 @@ brew install git python yq
 git --version && python3 --version && yq --version
 ```
 
-### 1.3 PowerShell 버전 주의
+### 1.3 PowerShell 버전 주의 [install §1.3]<!--t255062187652-->
 
 - `install.ps1` 은 **5.1 에서도** 돈다.
 - `bootstrap_profile.ps1` 은 **7.0 이상**이 필요하다 — 설정 병합에 `ConvertFrom-Json -AsHashtable`(6.0+ 전용)을 쓴다.
@@ -83,7 +83,7 @@ git --version && python3 --version && yq --version
 | **Codex** | junction | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
-> **CLI 자체의 설치는 범위 밖이다** → [`SyRS` §3 `boundary`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §3            (SR-25[SR-25]<!--r850340688487--> 계열).
+> **CLI 자체의 설치는 범위 밖이다** → [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills.md)<!--r704091834133-->            (SR-25[SR-25]<!--r850340688487--> 계열).
 > 이 저장소는 **이미 설치된** CLI 의 글로벌 경로에 자산을 배포만 한다.
 > Node.js 선행 설치 — Windows `winget install --id OpenJS.NodeJS.LTS -e` / macOS `brew install node`.
 
@@ -125,9 +125,9 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 |------|-----|
 | `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
 | `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 |
-| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r812776368279--> §2.1) |
+| `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r904495258092-->) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
-| `-LinkSpecRepoInto` | 규격 저장소를 **그 작업공간 안으로 링크**한다. 배포가 아니라 «위상» 이라 다른 옵션과 섞이지 않는다 — [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> §1-1 |
+| `-LinkSpecRepoInto` | 규격 저장소를 **그 작업공간 안으로 링크**한다. 배포가 아니라 «위상» 이라 다른 옵션과 섞이지 않는다 — [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> |
 
 > **hook 선언도 함께 배포된다**(2026-09-11 · `SDD` §18.5.2).
 > `hooks/hooks.json` 하나를 **harness 꼴마다 변환해** 심는다 —
@@ -140,7 +140,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 > | Antigravity | `~/.gemini/config/hooks.json` | 바로 돈다 |
 >
 > **산출물을 손으로 고치지 않는다** — 다음 배포에 덮인다. 고칠 곳은 `hooks/hooks.json` 이다.
-> Codex 의 승인 절차는 [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> §1-3 이 갖는다.
+> Codex 의 승인 절차는 [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> 의 [CLI배포](adopt_in_new_workspace.md)<!--r617824947187--> 가 갖는다.
 >
 > **Antigravity 에서 «안 도는» 것 같으면 그 파일에 남의 hook 이 섞였는지 본다** —
 > 최상위 키는 **hook 이름** 자리라, 거기 문자열을 하나 두면 **파일 전체가 죽는다**(`SDD` §18.3.2).
@@ -150,7 +150,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 
 ---
 
-## 3. Claude — 플러그인 등록 (최초 1회)
+## 3. Claude — 플러그인 등록 (최초 1회) [install §3]<!--t927160511843-->
 
 **반드시 `marketplace add` → `install` 순서**다. 1단계를 건너뛰면
 `'ai-agent-skills' not found in any marketplace` 오류가 난다.
@@ -231,7 +231,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 | **제대로 됐는지 확인** | [verify.md](verify.md)<!--r285635143294--> |
 | 안 될 때 | [verify.md](verify.md)<!--r285635143294--> §문제 해결 |
 | 일상 편집 → 동기화 | [workflow.md](workflow.md)<!--r812776368279--> |
-| 무엇을 안 받는지 | [`SyRS` §3 `boundary`](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> §3            |
+| 무엇을 안 받는지 | [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills.md)<!--r704091834133-->            |
 
 ---
 

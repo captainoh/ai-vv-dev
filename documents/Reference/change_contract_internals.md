@@ -217,7 +217,7 @@ rules:
 
 **진입점 이름이 저장소마다 다르다** — `000_<종류>_<project>.md` 꼴이라
 **이름이 아니라 «모양» 으로 건다**([파일이름]<!--r374691477882-->).
-저장소 고유 규칙은 `change_contract.yaml` 쪽이 갖는다(§4).
+저장소 고유 규칙은 `change_contract.yaml` 쪽이 갖는다([change_contract_internals §4]<!--r402471176997-->).
 
 ### 계약 자신의 건강 — 기계가 잰다 (2026-09-06)
 
@@ -255,7 +255,7 @@ $ python scripts/check_change_contract.py --all
 
 ---
 
-## 4. 이식 구조 — 사본을 두지 않는다
+## 4. 이식 구조 — 사본을 두지 않는다 [change_contract_internals §4]<!--t402471176997-->
 
 ```text
 엔진   ai_agent_skills/scripts/check_change_contract.py   <- 하나뿐. 모두가 이것을 부른다

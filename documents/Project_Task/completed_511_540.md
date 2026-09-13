@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-12
+updated: 2026-09-13
 status: reviewed
 tag: t612568973250
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 515 | 2026-09-13 | [절이 옮겨도 참조가 조용히 틀리지 않게 할 요구와 설계를 세웠다](completed_511_540/entry_2026-09-13_section_ref_recurrence.md)<!--r595393381531--> | — |
 | 514 | 2026-09-12 | [어댑터 계열에 구현 문서 자리를 열었다](completed_511_540/entry_2026-09-12_adapters_feature.md)<!--r446556921799--> | — |
 | 513 | 2026-09-12 | [`metrics` 를 열쇠 부착 면제에 넣었다](completed_511_540/entry_2026-09-12_metrics_exemption.md)<!--r456630641282--> | — |
 | 512 | 2026-09-12 | [밖 참조가 «별명 없이» 적히면 짚게 했다](completed_511_540/entry_2026-09-12_plain_outside_ref.md)<!--r484083881034--> | — |

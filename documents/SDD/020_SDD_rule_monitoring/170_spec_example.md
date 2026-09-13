@@ -51,7 +51,7 @@ for m in SPEC_VERIFY.finditer(text):
 정상인 계열이 있다. 먹이면 «원리적 오탐» 이 되어 `SDD §2.3` 이 기각한 꼴과 같아진다.
 
 **대상 문서는 `SPEC_EXAMPLE_DOCS` 가 갖는다** — 2026-09-10 기준 `documentation_system/templates.md` 하나다.
-**넓히는 것은 「그 규칙을 재는 판정기가 있나」가 정한다**(§17.1) — 없으면 먹일 것이 없다.
+**넓히는 것은 「그 규칙을 재는 판정기가 있나」가 정한다**([DD-RM-39]<!--r799927496205-->) — 없으면 먹일 것이 없다.
 
 ## 17.3 «시간» 이 들어가지 않는다 (DD-RM-40) [DD-RM-40]<!--t524879907437-->
 
@@ -62,7 +62,7 @@ for m in SPEC_VERIFY.finditer(text):
 | **이 검사** | **지금 통과하나** | — |
 
 **앞 둘은 실사고 셋을 다 통과시켰다**(2026-09-09~10). 근거는
-[`doc_code_contract_drift`](../../Analysis/doc_code_contract_drift.md)<!--r517822143010--> §2 다.
+[doc_code_contract_drift §2](../../Analysis/doc_code_contract_drift.md)<!--r581942682252--> 다.
 **처음부터 어긋나 있던 것**은 시간 축으로 못 잡는다.
 
 ## 17.4 검사 `D49` — 등재는 «넷» 이다

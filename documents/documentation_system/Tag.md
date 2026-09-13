@@ -96,7 +96,7 @@ tag: t185390181258
 | 040_relation | `902514521578` |  |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | (파일) | 2 |
 | 041_chain | `374333725022` |  |  | 수동 | [041_chain.md](041_chain.md) | (파일) | 7 |
 | 042_non_chain | `150836452926` |  |  | 수동 | [042_non_chain.md](042_non_chain.md) | (파일) | 5 |
-| 050_SDD_tag_tool | `400381723350` |  |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | (파일) | 37 |
+| 050_SDD_tag_tool | `400381723350` |  |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | (파일) | 35 |
 | 050_format | `667921356548` |  |  | 수동 | [050_format.md](050_format.md) | (파일) | 7 |
 | 050_thresholds | `214130400267` |  |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | (파일) | 6 |
 | 051_checks | `480613817871` |  |  | 수동 | [051_checks.md](051_checks.md) | (파일) | 5 |
@@ -234,8 +234,8 @@ tag: t185390181258
 | DD-RM-09 | `199281884634` | DD-RM-09 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10. 사슬 대조 — 이행 (DD-RM-09) | 11 |
 | DD-RM-10 | `962239496057` | DD-RM-10 |  | 수동 | [110_eol.md](../SDD/020_SDD_rule_monitoring/110_eol.md) | 11. 줄끝을 바꾸지 않는다 — 이행 (DD-RM-10) | 21 |
 | DD-RM-11 | `484801294454` | DD-RM-11 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 26 |
-| DD-RM-12 | `897430516228` | DD-RM-12 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 6 |
-| DD-RM-13 | `352846170933` | DD-RM-13 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 5 |
+| DD-RM-12 | `897430516228` | DD-RM-12 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 9 |
+| DD-RM-13 | `352846170933` | DD-RM-13 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 7 |
 | DD-RM-14 | `566646774720` | DD-RM-14 |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | 2.4 상태 검사기 — 코드별 «판정 절차» (DD-RM-1… | 25 |
 | DD-RM-15 | `376157824924` | DD-RM-15 |  | 수동 | [033_hook_code.md](../SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.10 hook `H9` — Stop 에서 «저장소 단위»… | 2 |
 | DD-RM-19 | `847302615594` | DD-RM-19 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.2 판정 열하나 — 무엇을 재나 — 이행 (DD-RM-… | 2 |
@@ -249,18 +249,18 @@ tag: t185390181258
 | DD-RM-33 | `705461800697` | DD-RM-33 |  | 수동 | [150_spec_repo_link.md](../SDD/020_SDD_rule_monitoring/150_spec_repo_link.md) | 15.2 끊어진 링크는 **hook 만** 잴 수 있다 — … | 0 |
 | DD-RM-34 | `606918594742` | DD-RM-34 |  | 수동 | [150_spec_repo_link.md](../SDD/020_SDD_rule_monitoring/150_spec_repo_link.md) | 15.3 링크를 만드는 수단 — 이행 (DD-RM-34) | 0 |
 | DD-RM-35 | `266441506876` | DD-RM-35 |  | 수동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16. 닻 자리를 켜고 라벨을 넓힌다 — 이행 (DD-RM-… | 0 |
-| DD-RM-36 | `393626415454` | DD-RM-36 |  | 수동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.3 사본에서만 닻을 참조로 바꾼다 — 이행 (DD-RM… | 0 |
+| DD-RM-36 | `393626415454` | DD-RM-36 |  | 수동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.3 사본에서만 닻을 참조로 바꾼다 — 이행 (DD-RM… | 1 |
 | DD-RM-37 | `248945495204` | DD-RM-37 |  | 수동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.4 결손을 알린다 — 검사 `D47` · 이행 (DD-… | 0 |
 | DD-RM-38 | `983605047019` | DD-RM-38 |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | 4.3 판 올림 판정을 «작업 마감» 에 환기한다 — 이행 … | 4 |
-| DD-RM-39 | `799927496205` | DD-RM-39 |  | 수동 | [170_spec_example.md](../SDD/020_SDD_rule_monitoring/170_spec_example.md) | 17.1 판정기를 «빌린다» (DD-RM-39) | 1 |
+| DD-RM-39 | `799927496205` | DD-RM-39 |  | 수동 | [170_spec_example.md](../SDD/020_SDD_rule_monitoring/170_spec_example.md) | 17.1 판정기를 «빌린다» (DD-RM-39) | 2 |
 | DD-RM-40 | `524879907437` | DD-RM-40 |  | 수동 | [170_spec_example.md](../SDD/020_SDD_rule_monitoring/170_spec_example.md) | 17.3 «시간» 이 들어가지 않는다 (DD-RM-40) | 0 |
 | DD-RM-41 | `674983987327` | DD-RM-41 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.2 어댑터는 «셋» 으로 가른다 (DD-RM-41) | 1 |
-| DD-RM-42 | `684526218737` | DD-RM-42 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3 되먹임 사상 (DD-RM-42) | 1 |
+| DD-RM-42 | `684526218737` | DD-RM-42 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3 되먹임 사상 (DD-RM-42) | 2 |
 | DD-RM-43 | `505484942006` | DD-RM-43 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.4 전사 어댑터 (DD-RM-43) | 0 |
 | DD-RM-44 | `836101048345` | DD-RM-44 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5 선언 배포와 «승인» (DD-RM-44) | 0 |
-| DD-RM-45 | `291712787125` | DD-RM-45 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.6 쓰기 자리 (DD-RM-45) | 0 |
+| DD-RM-45 | `291712787125` | DD-RM-45 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.6 쓰기 자리 (DD-RM-45) | 1 |
 | DD-RM-46 | `182485228233` | DD-RM-46 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.7 차례 — 무게가 큰 것부터 (DD-RM-46) | 1 |
-| DD-RM-47 | `798789102530` | DD-RM-47 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.1 Antigravity 는 «말할 수 있는 자리»… | 0 |
+| DD-RM-47 | `798789102530` | DD-RM-47 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.1 Antigravity 는 «말할 수 있는 자리»… | 1 |
 | DD-RM-49 | `960543003900` | DD-RM-49 |  | 수동 | [190_doc_plain_ref.md](../SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19. 평문을 «한 판독기» 로 읽고 두 검사가 나눠 운다 … | 6 |
 | DD-RM-50 | `247489389278` | DD-RM-50 |  | 수동 | [190_doc_plain_ref.md](../SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.7 쓴 그 작업 안에서 — 새로 쓴 줄만 — 이행 (D… | 6 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 11 |
@@ -274,8 +274,8 @@ tag: t185390181258
 | DD-TT-05 | `285117405848` | DD-TT-05 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 5. 실패는 등급으로 가른다 (DD-TT-05) | 0 |
 | DD-TT-06 | `559592855795` | DD-TT-06 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 6. 파일 참조 — 경로를 열쇠로 «만든다» (DD-TT-0… | 8 |
 | DD-TT-07 | `991805385003` | DD-TT-07 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 7. 규격 밖 표기를 «만들지 않는다» (DD-TT-07) | 3 |
-| DD-TT-08 | `756793678699` | DD-TT-08 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 10. 다중 닻 — 받아들이고 · 알리고 · 되돌린다 (DD… | 1 |
-| DD-TT-09 | `672172461866` | DD-TT-09 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 11. 저장소 «밖» 참조 — 세 상황을 무엇으로 푸나 (D… | 8 |
+| DD-TT-08 | `756793678699` | DD-TT-08 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 10. 다중 닻 — 받아들이고 · 알리고 · 되돌린다 (DD… | 2 |
+| DD-TT-09 | `672172461866` | DD-TT-09 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 11. 저장소 «밖» 참조 — 세 상황을 무엇으로 푸나 (D… | 9 |
 | DD-TT-10 | `675280059343` | DD-TT-10 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 12. 사전을 «채운 뒤» 켠다 — 이행 (DD-TT-10) | 3 |
 | DD-TT-11 | `155865516680` | DD-TT-11 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 13. 자기 절 참조의 별명 — 앞머리를 «비운 채» 둔다 … | 8 |
 | Feature구성 | `554792231098` | Feature구성 |  | 수동 | [020_SDD_rule_monitoring.md](../SDD/020_SDD_rule_monitoring.md) | 12. Feature 구성 — 이 설계를 누가 이행하나 | 4 |
@@ -394,7 +394,13 @@ tag: t185390181258
 | SDD_RM §10.2.1 | `936442499336` | SDD_RM |  | 자동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.2.1 방향은 «하나» 다 | 1 |
 | SDD_RM §10.3 | `440678969953` | SDD_RM |  | 자동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.3 등급 — 경고 + 래칫 | 1 |
 | SDD_RM §10.4 | `763078541426` | SDD_RM |  | 자동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.4 첫 사례는 이미 있다 | 1 |
+| SDD_RM §13.10 | `990942549765` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.10 전체 흐름 — 한 번 도는 동안 무엇이 일어나나 | 2 |
 | SDD_RM §13.12 | `718614984227` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.12 `검사 D36` — 접히지 않은 다중 닻 (202… | 1 |
+| SDD_RM §13.5 | `253160146951` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.5 배포 자리는 «입력» 으로 받는다 | 1 |
+| SDD_RM §13.8 | `311674558902` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.8 실패와 예외 | 1 |
+| SDD_RM §16.1 | `764761138990` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.1 라벨이 백틱 «안» 에 있다 | 1 |
+| SDD_RM §18.6.1 | `239110941611` | SDD_RM |  | 자동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.6.1 섞이는 것은 «필드» 로 가른다 (B′) | 1 |
+| SDD_RM §19.2 | `923014578080` | SDD_RM |  | 자동 | [190_doc_plain_ref.md](../SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.2 자기 번호 공간 | 1 |
 | SDD_RM §3.1 | `538582104184` | SDD_RM |  | 자동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.1 hook H2  (검사대상: 고친 파일 **하나** … | 6 |
 | SDD_RM §3.7.1 | `928192092251` | SDD_RM |  | 자동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.7.1 마감 환기 — 종료 절차를 그 자리에서 상기시킨다 | 3 |
 | SDD_RM §7 | `765196615220` | SDD_RM |  | 자동 | [020_SDD_rule_monitoring.md](../SDD/020_SDD_rule_monitoring.md) | 7. 파일 지도 | 4 |
@@ -921,7 +927,8 @@ tag: t185390181258
 | doc-work §2.6 | `817155182176` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.6 손댄 문서에 기호 정의가 있나 () | 2 |
 | doc-work §2.7 | `633340905776` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.7 검사 실행 — **이 순서로** | 11 |
 | doc-work §4 | `117155417855` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 4. 검사 결과 읽는 법 | 1 |
-| doc_code_contract_drift | `517822143010` |  |  | 수동 | [doc_code_contract_drift.md](../Analysis/doc_code_contract_drift.md) | (파일) | 8 |
+| doc_code_contract_drift | `517822143010` |  |  | 수동 | [doc_code_contract_drift.md](../Analysis/doc_code_contract_drift.md) | (파일) | 7 |
+| doc_code_contract_drift §2 | `581942682252` | doc_code_contract_drift |  | 자동 | [doc_code_contract_drift.md](../Analysis/doc_code_contract_drift.md) | 2. 왜 기존 검사가 못 잡았나 | 1 |
 | doc_consistency_audit | `849013617914` |  |  | 수동 | [doc_consistency_audit.md](../Analysis/doc_consistency_audit.md) | (파일) | 2 |
 | doc_migration | `386066372161` |  |  | 수동 | [doc_migration.md](../Guide/doc_migration.md) | (파일) | 16 |
 | doc_system_semantic_consistency | `520767785912` |  |  | 수동 | [doc_system_semantic_consistency.md](../Analysis/doc_system_semantic_consistency.md) | (파일) | 6 |

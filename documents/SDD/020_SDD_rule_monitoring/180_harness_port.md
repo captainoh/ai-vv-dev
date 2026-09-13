@@ -31,7 +31,7 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 | 선언 | plugin `hooks/hooks.json` | `~/.codex/hooks.json` — **plugin 번들은 회수됐다**(`0.154.0`) | `~/.gemini/config/hooks.json` · 작업공간 `.agents/hooks.json` |
 | 이벤트 이름 | `SessionStart`·`PostToolUse`·`Stop`·`SessionEnd` | **같다** | `PostToolUse`·`Stop` **만** 겹친다 — 그 밖에 `PreToolUse`·`PreInvocation`·`PostInvocation` |
 | 호출 | 명령 문자열 | **직접 spawn — `cmd` 래핑이 필요하다** | harness 가 `cmd /c` 로 **감싸 준다**. 🔴 **인용하면 조용히 실패한다** |
-| 되먹임 | **`exit 2` + stderr** | **stdout 에 유효 JSON** | **이벤트마다 다르다** — §18.3 |
+| 되먹임 | **`exit 2` + stderr** | **stdout 에 유효 JSON** | **이벤트마다 다르다** — [DD-RM-42]<!--r684526218737--> |
 | payload | snake_case | **거의 같다** + 넷 더 | camelCase — **겹치지 않는다** |
 | 전사 | `{type, message}` | `{timestamp, ordinal, type, payload}` | `{step_index, type, source, tool_calls}` — 🔴 **snake_case 다**(payload 와 반대) |
 
@@ -57,7 +57,7 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 |---|---|---|
 | Claude | `exit 2` + **stderr** | `exit 0` |
 | **Codex** | stdout 에 **JSON** — 최소 `{}` | 같은 JSON. **`Stop` 은 JSON 이 «필수»** |
-| **Antigravity** | **자리마다 다르다** — 아래 §18.3.1 | `{}` |
+| **Antigravity** | **자리마다 다르다** — 아래 [DD-RM-47]<!--r798789102530--> | `{}` |
 
 **Codex 는 «말하지 않을 때도» JSON 을 내야 한다** — `{}` 를 안 내면
 「invalid stop hook JSON output」으로 **실패한다**(실측).
@@ -222,7 +222,7 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
 | 무엇 | 어떻게 되나 |
 |---|---|
 | 두 harness 의 hook | **각자 제 자리에서 각자 돈다** — 충돌하지 않는다 |
-| 답변 로그 | **한 파일에 섞인다** — `harness` 필드가 가른다(§18.6.1) |
+| 답변 로그 | **한 파일에 섞인다** — `harness` 필드가 가른다([SDD_RM §18.6.1]<!--r239110941611-->) |
 | 판정 로직 | `scripts/` 하나를 공유한다 — 중복이 없다 |
 
 ## 18.6 쓰기 자리 (DD-RM-45) [DD-RM-45]<!--t291712787125-->
@@ -245,7 +245,7 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
 > **그 자리를 고른 근거는 그대로다** — 저장소 «안» 에 두면 AI 가 언제든 읽어
 > *「모델에 닿지 않는다」* 가 헐거워지고 커밋 소음도 생긴다.
 
-### 18.6.1 섞이는 것은 «필드» 로 가른다 (B′)
+### 18.6.1 섞이는 것은 «필드» 로 가른다 (B′) [SDD_RM §18.6.1]<!--t239110941611-->
 
 한 파일에 harness 가 섞인다. **자리를 나누는 대신 레코드에 `harness` 를 적는다.**
 
@@ -276,7 +276,7 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
 ## 18.8 여기서 정하지 않는 것
 
 - **어느 harness 를 채택하나** — 정본은 `manifest.yaml` 의 `clis:` 다.
-- **`H5`(답변 검사기)를 옮기나** — §18.6 의 물음이 풀린 뒤에 정한다.
+- **`H5`(답변 검사기)를 옮기나** — [DD-RM-45]<!--r291712787125--> 의 물음이 풀린 뒤에 정한다.
 
 ---
 

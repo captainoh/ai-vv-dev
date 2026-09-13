@@ -944,7 +944,7 @@ Implementation/**/feature_task/ 를 찾는다
 
 ---
 
-## 6. 설정과 상태 — 무엇이 어디에 있나
+## 6. 설정과 상태 — 무엇이 어디에 있나 [system_internals §6]<!--t942569657480-->
 
 **자리가 곧 갈래다** — 저장소 루트에 있는 것이 사람 몫이고 `documents/` 안에 있는 것이 도구 몫이다.
 가른 근거는 [`SDD` §5.2](../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> 다 —

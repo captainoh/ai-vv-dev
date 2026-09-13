@@ -47,11 +47,11 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 ## 0. 한눈에 보기 (요약)
 
 - **목표**: Claude Code · Antigravity · Codex 3개 AI CLI의 **본인 소유** Skill/Agent/Command/**Directives**(옛 `Memory` — [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->)를 단일 Git 저장소에서 버전관리하고 장치 간 동기화한다.
-- **실행 경로가 둘이다**: **배포기**(`install.ps1` — 파일을 놓는다) · **적용기**(`bootstrap_profile.ps1` — 병합·치환·명령 실행). 놓기만 해선 반영되지 않는 자산(설정 patch·MCP 선언·작업 원칙)이 있어 나뉜다 → **§13**
+- **실행 경로가 둘이다**: **배포기**(`install.ps1` — 파일을 놓는다) · **적용기**(`bootstrap_profile.ps1` — 병합·치환·명령 실행). 놓기만 해선 반영되지 않는 자산(설정 patch·MCP 선언·작업 원칙)이 있어 나뉜다 → **[DD-TM-02]<!--r924630875732-->**
 - **채택 구조**: **방식2(공통 디렉터리 / 단일 소스) + 타입형 manifest**. CLI별 복제(방식1)는 드리프트·멀티마스터 문제로 기각.
 - **배포**: 동일 포맷 자산은 **Junction**(즉시 반영, 관리자 권한 불필요), 단일파일 룰은 **merge-block**, 포맷이 다른 자산만 **transform 핸들러**(단방향·온디맨드·git 커밋).
 - **manifest**: 평면 경로표가 아닌 **`경로 + mode + handler + 조건 + 필드정책`** 타입형 선언. 차이의 약 80%를 선언만으로 흡수, 나머지는 핸들러 위임.
-- **버전관리 호환**: 3개 CLI 모두 git/패키지 기반이라 본 설계와 충돌 없음(§10). **Claude 플러그인 패키징 채택** — repo에 `.claude-plugin/plugin.json` + `marketplace.json`(plugin `source: "./"` 자기참조; rev.7 정정 · [§6]<!--r442098046017-->)을 두어 Claude 네이티브 버전관리 UX까지 동시 충족. 버전 핀은 마켓플레이스 git 추가 단계(ref/sha) + `plugin.json` semver로 수행.
+- **버전관리 호환**: 3개 CLI 모두 git/패키지 기반이라 본 설계와 충돌 없음([SDD_deploy §10]<!--r509615461419-->). **Claude 플러그인 패키징 채택** — repo에 `.claude-plugin/plugin.json` + `marketplace.json`(plugin `source: "./"` 자기참조; rev.7 정정 · [§6]<!--r442098046017-->)을 두어 Claude 네이티브 버전관리 UX까지 동시 충족. 버전 핀은 마켓플레이스 git 추가 단계(ref/sha) + `plugin.json` semver로 수행.
 - **저장소 위치**: `<workspace>\ai_agent_skills` (OneDrive 비동기화 경로 → Junction 안전). remote: `github.com/captainoh/ai_agent_skills`.
 
 ---
@@ -71,7 +71,7 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 > 이 세 파일은 **세션 시작에 자동 로드되는 지침**이지 «기억»이 아니다 — [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724--> 가 개명한 근거가 그것이다.
 > Claude 하네스가 스스로 쌓는 **자동 메모리**(`~/.claude/projects/<path>/memory/`)와 **다른 것**이다
 > → 두 뜻의 구별은 [`Reference/claude_memory_system.md`](../Reference/claude_memory_system.md)<!--r827585985672-->.
-> **배포 방식은 §12** 가 갖는다(같은 세 파일을 같은 이름으로 부른다).
+> **배포 방식은 [배포매트릭스]<!--r759838578601-->** 가 갖는다(같은 세 파일을 같은 이름으로 부른다).
 
 **핵심 실측 발견**
 1. Claude · Antigravity · (추정)Codex가 **동일한 `SKILL.md` 표준**(YAML frontmatter + `scripts/`)을 공유 → 스킬 원본 1벌로 3개 CLI 커버 가능. 차이는 "로드 경로"가 대부분.
@@ -245,7 +245,7 @@ rules:
 | `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
 | `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
 | `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
-| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **§13**) | 불필요 |
+| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **[DD-TM-02]<!--r924630875732-->**) | 불필요 |
 
 > **`none` 은 «선언하지 않은 것» 과 다르다.**
 > 선언에서 빼면 *"등록을 잊었나"* 와 구별되지 않는다.
@@ -267,7 +267,7 @@ rules:
 
 ### 5.1 필수 패키지의 근거 — 왜 그것이 필요한가
 
-설치 명령·확인 방법은 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> §1 이 갖는다.
+설치 명령·확인 방법은 [install §1](../Guide/install.md)<!--r614660224842--> 이 갖는다.
 여기 남기는 것은 **각 패키지가 왜 필수인지의 근거**다(코드 추적용).
 
 | 패키지 | 근거(repo) |
@@ -300,18 +300,18 @@ pwsh install/install.ps1
 | `-Prune` | source 에서 삭제·개명된 stale 배포물 제거(안전장치 적용) |
 
 > **최초 1회 `local.config.yaml` 생성**이 필요하다(`local.config.example.yaml` 복사).
-> 절차는 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> §2 가 갖는다.
+> 절차는 [install §2](../Guide/install.md)<!--r823653478601--> 가 갖는다.
 
-### 5.3 transform 은 단방향·온디맨드다 — 설계 원칙
+### 5.3 transform 은 단방향·온디맨드다 — 설계 원칙 [SDD_deploy §5.3]<!--t989512209874-->
 
 **원칙**: 주기 폴링 ✗ / 양방향 ✗ / **산출물 직접 편집 ✗** — 항상 SoT 에서 재생성한다.
 비결정적 생성을 **결정적 아티팩트로 고정**하려고 `git diff` 리뷰 후 커밋한다.
 
-절차는 [Guide/workflow.md](../Guide/workflow.md)<!--r812776368279--> §5.2 가 갖는다.
+절차는 [workflow §5.2](../Guide/workflow.md)<!--r632889912168--> 가 갖는다.
 
 ### 5.4 신규 CLI 추가 — 설계상 고려사항
 
-절차는 [Guide/workflow.md](../Guide/workflow.md)<!--r812776368279--> §5.3 이 갖는다.
+절차는 [workflow §5.3](../Guide/workflow.md)<!--r540927048433--> 이 갖는다.
 여기서는 **설계가 무엇을 허용하는가**만 적는다.
 
 | 새 CLI 가 | 설계상 필요한 것 |
@@ -353,7 +353,7 @@ pwsh install/install.ps1
 
 ## 7. 마이그레이션 단계
 
-1. repo 스캐폴딩: §3 구조 + `.gitignore` + `manifest.yaml` 골격 + `install.ps1` 골격.
+1. repo 스캐폴딩: [저장소구조]<!--r950512311144--> 구조 + `.gitignore` + `manifest.yaml` 골격 + `install.ps1` 골격.
 2. **파일럿 스킬 1개**로 Claude + Antigravity + Codex 동시 junction 검증 + **Codex의 `SKILL.md` 지원 여부 실측**.
 3. 검증 성공 시 본인 소유 스킬/에이전트/커맨드를 순차 이관(외부 플러그인 제외).
 4. **directives** 조각(`common.md` + CLI별 partial) 구성 및 merge-block 검증.
@@ -383,14 +383,14 @@ pwsh install/install.ps1
 적용 5단계(§7)가 `claude mcp add` **하나만** 부르는 것이 그 결정의 실물이며,
 Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은
 「설정 파일 동기화」로 되돌아간다.
-어느 서버를 어느 CLI 에 넣는지는 [`documents/Guide/`](../Guide/install.md)<!--r701349874799--> §4.2 가 목록으로 갖는다.
+어느 서버를 어느 CLI 에 넣는지는 [install §4.2](../Guide/install.md)<!--r434246425512--> 가 목록으로 갖는다.
 
 > [SR-27]<!--r239583953602-->·[SR-28]<!--r760533883870--> 이 여기 없는 것도 같은 이유다 — 그 둘은 **감시 층**의 `boundary` 라
-> [SDD_rule_monitoring](020_SDD_rule_monitoring.md)<!--r141733652089--> §0 표가 갖는다.
+> [Traceability §4.2](../Traceability.md)<!--r770347958625--> 의 감시 층 행이 갖는다(2026-08-28 에 감시 층 `SDD` 의 `§0` 표에서 옮겨 갔다).
 
 ---
 
-## 10. CLI별 호환성 판정
+## 10. CLI별 호환성 판정 [SDD_deploy §10]<!--t509615461419-->
 
 > **실측 자료와 검증 결과는 여기 없다** (2026-07-30 정리).
 >
@@ -400,7 +400,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 > | 파일럿 검증 결과 · 잔여 검증 완료 여부 | [`Integration_Test/results/2026-06-14.md`](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
 > | 현재 배포 매트릭스 | 아래 **[§12]<!--r759838578601-->** |
 >
-> **옛 §10.1(실측 포맷 나열)은 삭제했다** — `Reference/` 가 같은 내용을 갖고 있고,
+> **옛 `§10.1`(실측 포맷 나열)은 삭제했다** — `Reference/` 가 같은 내용을 갖고 있고,
 > 그 절의 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 가 정정한 낡은 정보**였다.
 
 ### 10.1 본 설계와의 호환성 판정
@@ -463,7 +463,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ## 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (DD-TM-02) [DD-TM-02]<!--t924630875732-->
 
-> **이 절이 없어서 설계도가 절반이었다.** §1~§12 는 전부 **배포기**(`install.ps1`) 이야기다.
+> **이 절이 없어서 설계도가 절반이었다.** `§1`~`§12` 는 전부 **배포기**(`install.ps1`) 이야기다.
 > 이 저장소에는 실행 경로가 **둘** 있다.
 >
 > | 무엇 | 정본 |
@@ -554,7 +554,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ### 13.5 치환 순서 제약 — 형식마다 다르다 [치환순서]<!--t498024843046-->
 
-**§5.3(transform 은 단방향)과 같은 층의 설계 원칙이다.** 코드 주석에만 두면 다음 형식을 추가할 때 다시 밟는다.
+**[SDD_deploy §5.3]<!--r989512209874-->(transform 은 단방향)과 같은 층의 설계 원칙이다.** 코드 주석에만 두면 다음 형식을 추가할 때 다시 밟는다.
 
 | 대상 | 치환 시점 | 왜 |
 |---|---|---|
@@ -572,7 +572,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ### 13.7 배포본의 닻을 낮춘다 — [SR-61]<!--r805214130710--> (DD-TM-04) [DD-TM-04]<!--t633091377038-->
 
-**규칙은 [`SDD_documentation_system`](040_SDD_documentation_system.md)<!--r808011663892--> §3.9([DD-DS-12]<!--r790384449790-->)가 갖는다.**
+**규칙은 [`SDD_documentation_system`](040_SDD_documentation_system.md)<!--r808011663892--> 의 [DD-DS-12](040_SDD_documentation_system.md)<!--r790384449790--> 가 갖는다.**
 여기는 *"그 규칙을 이 적용기가 **어떻게** 지키나"* 만 정한다.
 
 | 성질 | 값 |
@@ -598,7 +598,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 #### 멱등성에 영향이 없다
 
-마커 구간은 **매 실행 통째로 갈아 끼운다**(§13). 변환은 그 구간을 만드는 도중에 걸리므로
+마커 구간은 **매 실행 통째로 갈아 끼운다**([DD-TM-02]<!--r924630875732-->). 변환은 그 구간을 만드는 도중에 걸리므로
 같은 입력이면 **사본의 상태와 무관하게 같은 결과**가 나온다.
 
 **마커 밖은 그대로다.** 변환 대상은 블록 문자열뿐이라 부록 A·변경이력에 닿지 않는다.

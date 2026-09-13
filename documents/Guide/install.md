@@ -20,7 +20,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 
 ---
 
-## 1. 사전 준비 — 하나라도 없으면 멈춘다
+## 1. 사전 준비 — 하나라도 없으면 멈춘다 [install §1]<!--t614660224842-->
 
 ### 1.1 확인 명령
 
@@ -109,7 +109,7 @@ pip3 install python-pptx
 
 ---
 
-## 2. 스킬·에이전트·명령 배포
+## 2. 스킬·에이전트·명령 배포 [install §2]<!--t823653478601-->
 
 ```powershell
 git clone https://github.com/captainoh/ai_agent_skills.git
@@ -197,7 +197,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계 일곱과
   「재현 vs 이식」의 갈래가 거기 있다. 여기는 **명령과 옵션**만 갖는다.
 
-### 4.2 MCP 서버 — **Claude 만 자동, 나머지는 직접 설치한다**
+### 4.2 MCP 서버 — **Claude 만 자동, 나머지는 직접 설치한다** [install §4.2]<!--t434246425512-->
 
 **부트스트랩이 등록하는 것은 Claude 뿐이다**(`claude mcp add` 경유).
 Codex·Antigravity 는 **범위 밖**이다 → [SR-29](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->.

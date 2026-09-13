@@ -112,7 +112,7 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 
 - 스킬 등록 시 **`manifest.yaml` 도 함께 본다** — 등록 절차는 각 `SKILL.md` 가 정본이다
 
-### 5.2 포맷이 다른 자산(transform) 빌드 — 단방향·온디맨드
+### 5.2 포맷이 다른 자산(transform) 빌드 — 단방향·온디맨드 [workflow §5.2]<!--t632889912168-->
 
 ```text
 SoT(예: agents/foo.md) 수정
@@ -123,7 +123,7 @@ SoT(예: agents/foo.md) 수정
 
 - **원칙**: 주기 폴링 ✗ / 양방향 ✗ / **산출물 직접 편집 ✗** — 항상 SoT 에서 재생성한다
 
-### 5.3 신규 CLI 추가
+### 5.3 신규 CLI 추가 [workflow §5.3]<!--t540927048433-->
 
 ```text
 1. clis: 에 <new_cli> 항목 추가 (root, skill_fm)

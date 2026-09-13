@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-11
+updated: 2026-09-13
 status: draft
 tag: t914266666500
-implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18]
+implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
 source:
   - documents/SDD/020_SDD_rule_monitoring/010_categories.md
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
@@ -48,6 +48,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-13** — [Phase 223](feature_task/phase_223.md)<!--r417370261731--> — 검토자가 자기 Stop hook 으로 검토를 다시 부르는 **순환을 끊고**, 몫 소진(`429`)을 첫 줄에서 알아채 초기화까지 부르지 않는다(`Q-247` · [검토자순환차단]<!--r518019415053-->).
 
 - **2026-09-11** — **Phase 222** — «시스템 재고» 를 한글 수사로 센 자리를 `C2` 후보에 넣었다(`Q-239`). 축을 「수사가 있나」에서 **「세는 대상이 재고인가」** 로 바꿔 부피 상한을 맞췄다.
 

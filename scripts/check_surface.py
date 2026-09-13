@@ -22,10 +22,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
+import shutil
+import signal
 import subprocess
 import sys
+import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -402,9 +409,13 @@ def keep_failure(path: str | None, source: str, judged: str,
     try:
         f = Path(path)
         f.parent.mkdir(parents=True, exist_ok=True)
+        # 🔴 «시각» 을 남긴다 (`Q-247` · 2026-09-13) — 실패율이 «언제부터» 올랐는지를
+        #    이 로그로 못 쟀다. 검토자의 대화 저장소를 뒤져 겨우 맞췄다.
         row = json.dumps({"repo": repo, "judged": judged, "source": source,
                           "failure": reason, "prompt_bytes": prompt_bytes,
-                          "fresh": fresh}, ensure_ascii=False)
+                          "fresh": fresh,
+                          "at": datetime.now().isoformat(timespec="seconds")},
+                         ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
         #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
         # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어
@@ -418,7 +429,8 @@ def keep_failure(path: str | None, source: str, judged: str,
 
 # ── 기동 ─────────────────────────────────────────────────────────
 def run_external(cmd: list[str], prompt: str, timeout: int,
-                 cwd: Path | None = None) -> tuple[bool, str]:
+                 cwd: Path | None = None, log_arg: str | None = None,
+                 poll: float = 1.0) -> tuple[bool, str]:
     """못 돌면 (False, 사유) — 막지 않는다([SR-27]).
 
     🔴 «저장소 안» 에서 부른다. 검토자는 대상 문서를 읽어야 하는데
@@ -428,7 +440,12 @@ def run_external(cmd: list[str], prompt: str, timeout: int,
     🔴 «빈 출력» 은 성공이 아니다 (2026-08-25).
        exit 0 인데 아무 말도 안 하는 경우가 실제로 있었다 —
        그것을 성공으로 넘기면 항목마다 「답이 없다」로 흩어져 원인이 사라진다.
+
+    🔴 `log_arg` 가 있으면 검토자의 로그를 «지켜본다» (`Q-247` · 2026-09-13) — 아래 `_run_watched`.
+       없으면 종전 그대로다. 로그 인자도 도구마다 달라 «설정» 이 준다(위와 같은 까닭).
     """
+    if log_arg:
+        return _run_watched(cmd, prompt, timeout, cwd, log_arg, poll)
     try:
         # 🔴 «stdin» 으로 준다 (Phase 23 · 2026-09-01) — 본문을 실으면서 인자로는 못 넘긴다.
         #    Windows 명령줄 한계가 32,767자인데 실측에서 프롬프트가 **42,599바이트** 였다.
@@ -436,14 +453,235 @@ def run_external(cmd: list[str], prompt: str, timeout: int,
         r = subprocess.run(cmd, input=prompt, capture_output=True,
                            text=True, timeout=timeout, encoding="utf-8",
                            errors="replace", cwd=str(cwd) if cwd else None)
-    except (OSError, subprocess.TimeoutExpired) as e:
+    except subprocess.TimeoutExpired:
+        # 🔴 «부르지 못했다» 와 가른다 (`Q-247`) — 한데 묶였을 때 몫 소진이 «느리다» 로 읽혔다.
+        return False, f"시간 초과 — {timeout}초에 끊었다"
+    except OSError as e:
         return False, f"부르지 못했다 — {type(e).__name__}"
-    if r.returncode != 0:
-        return False, f"검토자가 실패했다 — exit {r.returncode}"
-    if not r.stdout.strip():
-        tail = (r.stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
+    return _judge_output(r.returncode, r.stdout, r.stderr)
+
+
+def _judge_output(code: int, stdout: str, stderr: str) -> tuple[bool, str]:
+    if code != 0:
+        return False, f"검토자가 실패했다 — exit {code}"
+    if not (stdout or "").strip():
+        tail = (stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
         return False, f"검토자가 아무것도 답하지 않았다 — {tail[0][:120]}"
-    return True, r.stdout
+    return True, stdout
+
+
+# ── 검토자 보호 — 순환 · 몫 소진 (`Q-247` · 2026-09-13) ─────────────
+#
+# 🔴 실측이 원인을 바꿨다 — «큰 문서라 느리다» 가 아니었다.
+#    (1) 검토자(`agy`)가 «자기» Stop hook 으로 이 검사기를 다시 불러 사슬이 이어졌다.
+#        2026-09-13 16:07~16:35 에 표면 검토 289건 · 한 문서가 60번.
+#    (2) 그 사슬이 몫을 다 써 `429` 로 거절당했고, `agy` 는 그것을 밖에 알리지 않고
+#        4초 → 6초 → … → 87초로 재시도하다 빈 출력으로 끝났다. 우리 쪽에는 «시간 초과» 로 보였다.
+#    경위: `documents/Works/surface_review_timeout/`
+#
+# 🔴 표지는 저장소 «밖» 에 둔다 — 커밋 소음이 없고, 몫은 저장소가 아니라 «계정» 의 것이다.
+GUARD_DIR = Path(tempfile.gettempdir()) / "ai_agent_skills_surface"
+QUOTA = re.compile(r"RESOURCE_EXHAUSTED|code 429")
+RESETS = re.compile(r"Resets in\s+((?:\d+h)?(?:\d+m)?(?:[\d.]+s)?)")
+QUOTA_DEFAULT = 15 * 60     # 초기화 시각을 못 읽었을 때 쉬는 시간
+LOCK_MAX_AGE = 30 * 60      # 잠금 표지가 이보다 오래면 죽은 것으로 본다 — 끊긴 회차가 남긴 것
+
+
+def _root_key(root: Path) -> str:
+    return hashlib.sha1(os.path.normcase(str(Path(root).resolve())).encode("utf-8")).hexdigest()[:12]
+
+
+def _pid_alive(pid: int) -> bool:
+    """그 프로세스가 살아 있나. 🔴 Windows 에서 `os.kill(pid, 0)` 을 쓰지 않는다 — 죽인다."""
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, pid)          # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        try:
+            code = ctypes.c_ulong()
+            return bool(k.GetExitCodeProcess(h, ctypes.byref(code))) and code.value == 259
+        finally:
+            k.CloseHandle(h)
+    try:
+        os.kill(pid, 0)
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def _lock_dir(root: Path) -> Path:
+    return GUARD_DIR / "reviewing" / _root_key(root)
+
+
+def reviewing_now(root: Path) -> bool:
+    """이 저장소에서 «지금» 검토자를 부르는 중인가 — 그렇다면 나는 그 검토자 «안» 의 hook 일 수 있다.
+
+    🔴 환경 변수가 아니라 «표지 파일» 이다 — 검토자가 hook 에 환경을 넘기는지는
+       한도가 막힌 동안 확인할 수 없었고, 파일은 검토자의 동작과 무관하게 선다.
+    🔴 죽은 표지는 치운다 — 끊긴 회차가 남긴 표지가 검토를 영영 막으면 안 된다.
+    """
+    d = _lock_dir(root)
+    if not d.is_dir():
+        return False
+    alive, now = False, time.time()
+    for f in d.glob("*.pid"):
+        try:
+            pid, age = int(f.stem), now - f.stat().st_mtime
+        except (ValueError, OSError):
+            continue
+        if age < LOCK_MAX_AGE and pid != os.getpid() and _pid_alive(pid):
+            alive = True
+        elif pid != os.getpid():
+            try:
+                f.unlink()
+            except OSError:
+                pass
+    return alive
+
+
+@contextmanager
+def reviewing(root: Path):
+    """검토자를 부르는 동안 표지를 둔다 — 프로세스마다 한 파일이라 전수 병렬의 형제끼리 다투지 않는다."""
+    f = _lock_dir(root) / f"{os.getpid()}.pid"
+    try:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(str(os.getpid()).encode("utf-8"))
+    except OSError:
+        f = None                                        # 표지를 못 둬도 막지 않는다([SR-27])
+    try:
+        yield
+    finally:
+        if f is not None:
+            try:
+                f.unlink()
+                f.parent.rmdir()                        # 비었을 때만 지워진다 — 형제가 있으면 남는다
+            except OSError:
+                pass
+
+
+def parse_reset(text: str) -> int | None:
+    """`Resets in 1h0m42s` → 초. 여럿이면 «마지막» 이 가장 최근이다."""
+    last = None
+    for m in RESETS.finditer(text):
+        last = m
+    if not last:
+        return None
+    unit = {"h": 3600, "m": 60, "s": 1}
+    total = sum(float(n) * unit[u] for n, u in re.findall(r"([\d.]+)([hms])", last.group(1)))
+    return int(total) if total > 0 else None
+
+
+def _quota_file(cmd: str) -> Path:
+    key = hashlib.sha1(" ".join(cmd.split()).encode("utf-8")).hexdigest()[:12]
+    return GUARD_DIR / "quota" / f"{key}.json"
+
+
+def quota_until(cmd: str, now: float | None = None) -> float | None:
+    """그 검토자의 몫이 소진 중이면 «풀리는 시각» — 아니면 `None`."""
+    p = _quota_file(cmd)
+    try:
+        until = float(json.loads(p.read_text(encoding="utf-8"))["until"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if until <= (time.time() if now is None else now):
+        try:
+            p.unlink()
+        except OSError:
+            pass
+        return None
+    return until
+
+
+def mark_quota(cmd: str, seconds: int, now: float | None = None) -> float:
+    until = (time.time() if now is None else now) + seconds
+    p = _quota_file(cmd)
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(json.dumps({"until": until}).encode("utf-8"))
+    except OSError:
+        pass
+    return until
+
+
+def hhmm(ts: float) -> str:
+    return datetime.fromtimestamp(ts).strftime("%H:%M")
+
+
+def _kill_tree(proc: subprocess.Popen) -> None:
+    """🔴 «트리» 로 끊는다 — `agy` 는 language server 자식을 띄운다. 자식만 남으면 계속 몫을 쓴다."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                           capture_output=True, timeout=20)
+        else:
+            os.killpg(proc.pid, signal.SIGKILL)
+    except Exception:                                   # noqa: BLE001 — 끝까지 끊으려 한다
+        try:
+            proc.kill()
+        except Exception:                               # noqa: BLE001
+            pass
+    try:
+        proc.wait(timeout=10)
+    except Exception:                                   # noqa: BLE001
+        pass
+
+
+def _read_tail(p: Path, size: int = 64 * 1024) -> str:
+    try:
+        with p.open("rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - size))
+            return f.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def _run_watched(cmd: list[str], prompt: str, timeout: int, cwd: Path | None,
+                 log_arg: str, poll: float) -> tuple[bool, str]:
+    """검토자의 로그를 지켜보다가 «첫 `429`» 에서 끊는다.
+
+    🔴 기다리지 않는다 — `agy` 는 몫이 없으면 3분 넘게 재시도한 뒤 빈 출력으로 끝난다.
+       그 시간 동안 Stop 이 막히고, 우리 로그에는 까닭 대신 «시간 초과» 만 남는다.
+    🔴 파이프가 아니라 «파일» 로 주고받는다 — 기다리는 동안 로그를 읽어야 해서
+       `subprocess.run` 을 못 쓰고, 파이프는 출력이 크면 막힌다.
+    """
+    work = Path(tempfile.mkdtemp(prefix="surface_"))
+    log, inp = work / "reviewer.log", work / "prompt.txt"
+    out_f, err_f = work / "stdout.txt", work / "stderr.txt"
+    group = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
+             else {"start_new_session": True})
+    try:
+        inp.write_bytes(prompt.encode("utf-8"))
+        with inp.open("rb") as i, out_f.open("wb") as o, err_f.open("wb") as e:
+            try:
+                proc = subprocess.Popen([*cmd, log_arg, str(log)], stdin=i, stdout=o, stderr=e,
+                                        cwd=str(cwd) if cwd else None, **group)
+            except OSError as ex:
+                return False, f"부르지 못했다 — {type(ex).__name__}"
+            t0 = time.monotonic()
+            while True:
+                code = proc.poll()
+                seen = _read_tail(log)
+                if QUOTA.search(seen):
+                    _kill_tree(proc)
+                    until = mark_quota(" ".join(cmd), parse_reset(seen) or QUOTA_DEFAULT)
+                    return False, f"몫 소진 — 초기화 {hhmm(until)}"
+                if code is not None:
+                    break
+                if time.monotonic() - t0 > timeout:
+                    _kill_tree(proc)
+                    return False, f"시간 초과 — {timeout}초에 끊었다"
+                time.sleep(poll)
+        return _judge_output(code, out_f.read_text(encoding="utf-8", errors="replace"),
+                             err_f.read_text(encoding="utf-8", errors="replace"))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 CHAIN_DIRS = ("documents/OCD", "documents/SyRS", "documents/SDD")
@@ -488,6 +726,9 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
         base += ["--cmd", a.cmd]
     if a.rules_root:
         base += ["--rules-root", str(a.rules_root)]
+    if getattr(a, "log_file_arg", None):
+        # 🔴 `=` 로 붙인다 — 값이 `--` 로 시작하면 따로 넘길 때 argparse 가 거절한다
+        base += [f"--log-file-arg={a.log_file_arg}"]
 
     def one(pair: tuple[int, str]) -> tuple[str, int, str, str | None]:
         i, rel = pair
@@ -543,7 +784,8 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
 
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log: str | None = None, sweep: bool = False,
-            rules: Path | None = None, defer_state: bool = False) -> int:
+            rules: Path | None = None, defer_state: bool = False,
+            log_arg: str | None = None) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
@@ -605,7 +847,24 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
                      root.name)
         return 0
 
-    ok, out = run_external(cmd.split(), prompt, timeout, cwd=root)
+    # 🔴 검토자 «안» 의 hook 이면 부르지 않는다 (`Q-247` · 2026-09-13) — 사슬을 끊는다.
+    #    «조용히» 끝낸다 — 되먹임을 내면 검토자 쪽 Stop hook 이 턴을 늘려 몫을 더 쓴다.
+    #    그래도 [SR-45] 대로 «건너뛰었다» 는 로그에 남긴다. 상태는 안 찍으니 다음에 다시 묻는다.
+    #    🔴 전수 회차는 묻지 않는다 — 형제 프로세스가 각자 표지를 두므로 서로를 막게 된다.
+    if not sweep and reviewing_now(root):
+        keep_failure(log, rel, doc, "다른 검토가 도는 중 — 검토자 안의 hook 일 수 있다",
+                     len(prompt), len(fresh), root.name)
+        return 0
+    # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
+    until = quota_until(cmd)
+    if until:
+        why = f"몫 소진 중 — 초기화 {hhmm(until)} 까지 부르지 않는다"
+        print(f"[표면] {why} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        keep_failure(log, rel, doc, why, len(prompt), len(fresh), root.name)
+        return 0
+
+    with reviewing(root):
+        ok, out = run_external(cmd.split(), prompt, timeout, cwd=root, log_arg=log_arg)
     if not ok:
         print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
@@ -664,6 +923,9 @@ def main() -> int:
                     help="전수 회차다 — 「바뀐 자리」를 보내지 않는다. 부모가 자식에게 준다")
     ap.add_argument("--defer-state", action="store_true",
                     help="상태를 «쓰지 않고» 표지로 알린다. 전수 fan-out 의 자식이 쓴다")
+    ap.add_argument("--log-file-arg",
+                    help="검토자에게 로그 파일을 주는 인자(예: agy 의 `--log-file`). "
+                         "주면 로그를 지켜보다 몫 소진에서 곧바로 끊는다 (`Q-247`)")
     a = ap.parse_args()
     root = a.root.resolve()
 
@@ -683,7 +945,7 @@ def main() -> int:
             rc = 0
             for rel in files:
                 rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
-                              sweep=True, rules=a.rules_root)
+                              sweep=True, rules=a.rules_root, log_arg=a.log_file_arg)
             return rc
         return sweep_parallel(root, files, a)
 
@@ -691,7 +953,8 @@ def main() -> int:
         print("--file 또는 --all 이 필요하다")
         return 2
     return run_one(root, a.file, a.cmd, a.timeout, a.dry_run, a.log,
-                   sweep=a.sweep, rules=a.rules_root, defer_state=a.defer_state)
+                   sweep=a.sweep, rules=a.rules_root, defer_state=a.defer_state,
+                   log_arg=a.log_file_arg)
 
 
 if __name__ == "__main__":

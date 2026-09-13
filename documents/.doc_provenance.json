@@ -57,8 +57,8 @@
     "scripts/gen_module_task.py": "09c7b173f3af14fd32cd1b542276e0fe0969c76da08c3b22f959192c0a2d40b2",
     "scripts/gen_works_index.py": "02071bff3fc4bd86abf52bd52f8dd21307e69304fe511aa0b659e8c226c66f63",
     "scripts/gen_traceability.py": "2a0de7663b68d3f3ee3b7f641c8205912c2a108a5b8135b54e9bfaeb3a943813",
-    "scripts/check_surface.py": "67a88a0c3155d87cf036721f10bbeb63385c019cca6abf4f56e6cdf1816943b9",
-    "hooks/surface_check_notice.py": "e7daa77f0467d3e1c1074e06ed7f9a5ed2b3b41f1680944dd37b2e50f77922e8"
+    "scripts/check_surface.py": "f50c7a612a54dd4e61495ca80bcdc2178f709b8735eadd2433c84bd776cac6a6",
+    "hooks/surface_check_notice.py": "27e344ba0b9f08abe51ace2360ae0038f269dff423d496eb5727f4176d91572a"
   },
   "documents/Guide/verify.md": {
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba",

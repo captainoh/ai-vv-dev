@@ -12,9 +12,11 @@
 
    `<root>/.surface_check.json` 에 검토자를 둔다(`.doccheck.json` 선례).
 
-       {"cmd": "…/agy.exe --sandbox --model gemini-3.8-flash --effort medium"}
+       {"cmd": "…/agy.exe --sandbox --model gemini-3.8-flash --effort medium",
+        "log_file_arg": "--log-file"}
 
    경로와 몫이 «장치마다» 달라 설정이 필요한 것이지, 켜고 끄려는 것이 아니다.
+   `log_file_arg` 는 선택이다 — 있으면 몫 소진을 곧바로 알아챈다(`Q-247`).
 
 🔴 설정이 없어도 «조용히» 넘어가지 않는다 ([SR-45]).
    사슬 문서가 바뀌었는데 부를 것이 없으면 그 사실을 알린다 —
@@ -178,6 +180,13 @@ def main() -> int:
         payload = {}
 
     h = harness.which(payload)
+    # 🔴 같은 Stop 흐름에 «다시» 들어왔으면 말하지 않는다 (`Q-247` · 2026-09-13).
+    #    첫 Stop 이 이미 말했고 건너뛴 사실도 로그에 남겼다. 다시 막으면 같은 되먹임이 되풀이된다.
+    #    종전에는 검토가 3분씩 걸려 느리게 돌았는데, 몫 소진 중 건너뛰기가 0.1초가 되자
+    #    «같은 알림 → 턴 → 같은 알림» 이 곧바로 되풀이됐다(실측 2026-09-13 19:33).
+    #    `session_close_notice` 가 같은 방어를 이미 갖는다(작업 원칙 WP-3.7).
+    if harness.reentered(payload, harness=h):
+        return harness.silent(harness=h, payload=payload)
     # 🔴 `cwd` 를 곧바로 쓰지 않는다 — Antigravity 는 hook 을 «hooks.json 이 있는 폴더» 에서 돌린다
     root = find_root(Path(harness.project_root(payload) or Path.cwd()))
     if root is None:
@@ -208,6 +217,12 @@ def main() -> int:
         cmd = [sys.executable, str(here), "--root", str(root),
                "--file", rel, "--cmd", cfg["cmd"],
                "--log", str(root.parent / ".surface_answers.jsonl")]
+        # 🔴 로그 인자는 «설정» 이 준다 (`Q-247` · 2026-09-13) — 도구마다 달라 코드에 박지 않는다.
+        #    주면 검사기가 검토자의 로그를 지켜보다 몫 소진(`429`)에서 곧바로 끊는다.
+        #    🔴 `=` 로 붙인다 — 값이 `--log-file` 처럼 `--` 로 시작해 따로 넘기면
+        #       argparse 가 «옵션» 으로 읽고 거절한다(2026-09-13 실호출에서 드러났다).
+        if cfg.get("log_file_arg"):
+            cmd += [f"--log-file-arg={cfg['log_file_arg']}"]
         try:
             r = subprocess.run(cmd, capture_output=True, text=True,
                                timeout=cfg.get("timeout", 240),

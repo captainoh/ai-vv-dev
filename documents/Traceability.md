@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 33 | 33 | 0 |
 | SyRS | 111 | 111 | 0 |
-| SDD | 87 | 87 | 0 |
+| SDD | 88 | 88 | 0 |
 | Impl | 18 | 10 | 8 |
 | Test | 32 | — | — |
 
@@ -150,7 +150,7 @@ tag: t180225282494
 
 | 요구 | 어느 설계 | 절 | 이행물 |
 |---|---|---|---|
-| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `020_SDD_rule_monitoring` | **[§1](SDD/020_SDD_rule_monitoring.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/020_SDD_rule_monitoring.md)<!--r286005509756-->**·**[§3.11.1](SDD/020_SDD_rule_monitoring.md)<!--r507957193423-->** | 외부 검토자 · hook · 층 판정 |
+| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `020_SDD_rule_monitoring` | **[§1](SDD/020_SDD_rule_monitoring.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/020_SDD_rule_monitoring.md)<!--r286005509756-->**·**[§3.11.1](SDD/020_SDD_rule_monitoring.md)<!--r507957193423-->**·**[§3.11.2](SDD/020_SDD_rule_monitoring.md)<!--r518019415053-->** | 외부 검토자 · hook · 층 판정 |
 | [SR-30]<!--r880583194675--> 문서 사이의 연쇄 | `020_SDD_rule_monitoring` | **[§4](SDD/020_SDD_rule_monitoring.md)<!--r464105706355-->** (+[§1](SDD/020_SDD_rule_monitoring.md)<!--r199595199472--> 끝·[§2.1](SDD/020_SDD_rule_monitoring.md)<!--r627927397719-->) | 변경 계약 · 공통 규칙 |
 | [SR-31]<!--r987475076542--> 코드 변경 «환기» | `020_SDD_rule_monitoring` | **[§3.4](SDD/020_SDD_rule_monitoring.md)<!--r656240867854-->** | `hook H3` — **되먹임**(08-04) |
 | [SR-32]<!--r561898453301--> 문서 규격 이탈 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring.md)<!--r711883871262-->** 검사기 · **[§5](SDD/020_SDD_rule_monitoring.md)<!--r297807378910-->** · **[§3.9](SDD/020_SDD_rule_monitoring.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |

@@ -452,6 +452,7 @@ tag: t489237488650
 | `section3_renumber` | [체계 §4 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
 | `section_count_check` | [구간 색인의 「항목 수」를 기계가 대조한다](section_count_check/walkthrough.md)<!--r153801566663--> | 2026-08-26 |
 | `section_number_uniqueness` | [아무도 안 가리킨 절이 겹친다](section_number_uniqueness/walkthrough.md)<!--r744670587007--> | 2026-08-30 |
+| `section_ref_alerts` | [문서의 평문 절 참조를 알리고, 쓰는 순간 되먹이게 만든다 — 결과](section_ref_alerts/walkthrough.md)<!--r460391064645--> | 2026-09-13 |
 | `section_ref_recurrence` | [절이 이사해도 참조가 조용히 틀리지 않게 한다 — 결과](section_ref_recurrence/walkthrough.md)<!--r206632758990--> | 2026-09-13 |
 | `seed_output_check` | [seed 산출물 규격 검사](seed_output_check/walkthrough.md)<!--r122654047377--> | 2026-09-06 |
 | `self_defined_in_list` | [목록 항목의 「그 자리 정의」를 예외로 받는다](self_defined_in_list/walkthrough.md)<!--r475604036336--> | 2026-09-02 |

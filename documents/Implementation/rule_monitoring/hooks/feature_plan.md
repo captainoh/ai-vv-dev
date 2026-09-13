@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-11
+updated: 2026-09-13
 status: draft
 tag: t281039382772
-implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
@@ -233,6 +233,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-13** — [Phase 157](feature_task/phase_157.md)<!--r505865785949--> — `hook H2` 가 평문 절 참조(`R2`·`D22`)를 **새로 쓴 줄만** 되먹인다(`DD-RM-50` 이행).
 
 - **2026-09-10 (2차)** — [Phase 156](feature_task/phase_156.md)<!--r883742407419--> — **판 올림 환기가 «절차를 가진 skill» 을 부른다**
   ([SR-36]<!--r819939602229--> 이행). [Phase 155](feature_task/phase_155.md)<!--r386344527276--> 가 세운 환기는

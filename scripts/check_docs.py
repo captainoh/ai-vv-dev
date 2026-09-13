@@ -6012,38 +6012,304 @@ def check_asset_doc_paths(doc: Doc, root: Path,
     return out
 
 
+# ── 평문 절 참조 판독기 (SDD §19 · DD-RM-49 · 2026-09-13) ─────────────────────
+# 🔴 `검사 R2`(가리킨 절이 있나)와 `검사 D22`(숨은번호가 붙었나)가 «같은» 판독기를 쓴다.
+#    한쪽만 넓히면 다른 쪽이 그 꼴을 못 본다 — `R2` 가 표지 사전의 낱말 뒤만 읽어
+#    파일 링크 뒤의 죽은 번호를 못 본 것이 바로 그 갈래였다(2026-09-13 실측).
+# 🔴 «못 풀면 침묵» 이 뼈대다 — 파일명 모양의 낱말이 풀리지 않으면 그 뒤 `§N` 을
+#    자기 절로 넘기지 «않는다». 넘기면 `SDD_tag_tool §13` 이 «자기 §13» 으로 읽혀
+#    새 검사가 가장 먼저 내는 알림이 틀린 알림이 된다.
+
+#: 종류 표지 → «자기 문서의 종류» 로 인정하는 `type`. 비어 있으면 늘 침묵한다.
+#: 🔴 사전 «문서명» 을 이름 출처로 쓰지 않는다 — 닻마다 붙는 사람 칸이라 종류 표지가
+#:    섞인다(실측 2026-09-13: 문서명 `SDD` 한 닻이 283건을 «한 파일» 로 보이게 했다).
+KIND_TYPES = {"SDD": ("sdd",), "OCD": ("ocd",), "MRS": ("mrs",),
+              "계획서": ("work_plan", "feature_plan"), "ADR": ("decision",), "명세": ()}
+
+PLAIN_SEC = re.compile(r"§(\d+(?:\.\d+)*)")
+_KEYED_SPAN = re.compile(r"\[[^\[\]\n]*\](?:\([^)\n]*\))?<!--r\d{12,}-->")
+_KEY_AFTER = re.compile(r"`?<!--r\d{12,}-->")
+_LINK_TAIL = re.compile(r"\]\(([^)#\s]+\.md)\)(?:<!--r\d{12,}-->)?[`*]{0,2}\s*\(?[`*]{0,2}$")
+_KIND_TAIL = re.compile(r"(?<![\w가-힣])[`*]{0,2}(SDD|OCD|MRS|ADR|계획서|명세)[`*]{0,2}\s*\(?[`*]{0,2}$")
+_NAME_TAIL = re.compile(r"(?<![\w.\-/])[`*]{0,2}((?:\.{1,2}/)*[A-Za-z0-9_][\w.\-/]*)[`*]{0,2}\s*\(?[`*]{0,2}$")
+# 🔴 «칸 전체가 절 번호뿐» 인 표 칸 — 열 머리가 표지 노릇을 한다(작업 원칙 WP-29 예외 2).
+#    실측(2026-09-13): 이행 선언 표의 「절」 칸 `§1.1` 을 자기 절로 읽어 «없는 절» 로 짚었다.
+_SEC_ONLY_CELL = re.compile(r"^§\d+(?:\.\d+)*(?:\s*[·,/~]\s*§?\d+(?:\.\d+)*)*(?:\s*\([^()]*\))?$")
+_CONT_SEG = re.compile(r"^[`*]{0,2}(?:\s*\([^()\n]{0,40}\))?\s*(?:[·,~/–\-]|및|와|과|또는)?\s*[`*]{0,2}$")
+_HEADING_LINE = re.compile(r"^ {0,3}#")
+
+
+@dataclass
+class PlainRef:
+    """숨은번호 없이 적은 절 참조 하나. `files` 가 `None` 이면 «판정할 수 없다»."""
+    line: int
+    shown: str
+    num: str
+    files: tuple | None
+    form: str = ""          # 표지 · 링크 · 이름 · 종류 · 자기 — 실측과 알림이 쓴다
+
+
+@lru_cache(maxsize=None)
+def _label_tail(root_str: str) -> "re.Pattern":
+    labs = sorted(("체계", "짝 문서", "SyRS", "이 문서") + _skill_labels(root_str),
+                  key=len, reverse=True)
+    alt = "|".join(re.escape(x) for x in labs)
+    return re.compile(r"(?<![\w가-힣])[`*]{0,2}(" + alt + r")[`*]{0,2}\s*\(?[`*]{0,2}$")
+
+
+@lru_cache(maxsize=None)
+def _name_index(root_str: str) -> dict:
+    """파일 이름·확장자 뺀 이름 → 그 이름의 파일들. «하나일 때만» 풀린다."""
+    root = Path(root_str)
+    out: dict = {}
+    for sub in ("documents", "skills", "profiles"):
+        d = root / sub
+        if not d.is_dir():
+            continue
+        for f in d.rglob("*.md"):
+            if CACHE_DIR in f.parts:
+                continue
+            out.setdefault(f.name, set()).add(str(f))
+            out.setdefault(f.stem, set()).add(str(f))
+            # 🔴 숫자 접두를 뗀 이름도 같은 칸에 넣는다 (2026-09-13 사용자 결정) — `SDD_Quiz` → `020_SDD_Quiz.md`.
+            #    실측: 저장소 셋에서 겹침 없이 95건이 풀렸다. 겹치면 칸에 둘이 들어 «여럿» 이 되어 침묵한다.
+            bare = re.sub(r"^\d+_", "", f.stem)
+            if bare != f.stem:
+                out.setdefault(bare, set()).add(str(f))
+                out.setdefault(bare + ".md", set()).add(str(f))
+    return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
+@lru_cache(maxsize=None)
+def _anchored_nums(path_str: str) -> frozenset:
+    """그 파일에서 «닻을 가진» 번호 붙은 제목의 번호."""
+    p = Path(path_str)
+    if not p.is_file():
+        return frozenset()
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    mask = fence_mask(lines)
+    out = set()
+    for i, line in enumerate(lines):
+        if mask[i]:
+            continue
+        m = HEADING_NUM.match(line)
+        if m and SEC_ANCHOR.search(line):
+            out.add(m.group(1))
+    return frozenset(out)
+
+
+@lru_cache(maxsize=None)
+def _node_folders(root_str: str, docs: str) -> dict:
+    """절 노드 폴더(풀린 경로) → 그 진입점(풀린 경로 · 없으면 None)."""
+    root = Path(root_str)
+    docs_dir = root / docs
+    try:
+        nodes = section_node_dirs(root, docs_dir)
+        entries = entry_dirs(root, docs_dir)
+    except Exception:
+        return {}
+    out: dict = {}
+    for d in nodes:
+        e = entries.get(d)
+        out[str(Path(d).resolve())] = str((root / e.rel).resolve()) if e is not None else None
+    return out
+
+
+def _space_of_path(root: Path, docs: str, here: Path) -> tuple:
+    """그 파일의 번호 공간 — 한 파일, 또는 «절 노드» 폴더의 진입점과 조각 전부 (SDD §19.2)."""
+    here = Path(here).resolve()
+    nodes = _node_folders(str(root), docs)
+    folder = None
+    if str(here.parent) in nodes:
+        folder = here.parent
+    else:
+        pair = here.parent / here.name[:-3]
+        if nodes.get(str(pair)) == str(here):
+            folder = pair
+    if folder is None:
+        return (str(here),)
+    files = {str(x.resolve()) for x in folder.glob("*.md")}
+    if nodes.get(str(folder)):
+        files.add(nodes[str(folder)])
+    return tuple(sorted(files))
+
+
+def _number_space(root: Path, docs: str, doc: Doc) -> tuple:
+    """자기 번호 공간 — `_space_of_path` 의 «자기» 판."""
+    return _space_of_path(root, docs, root / doc.rel)
+
+
+@lru_cache(maxsize=None)
+def _doc_type(path_str: str) -> str:
+    """frontmatter 의 `type` — 머리만 읽는다."""
+    try:
+        head = Path(path_str).read_bytes()[:800].decode("utf-8", "replace")
+    except OSError:
+        return ""
+    m = re.search(r"^type:\s*(\S+)", head, re.M)
+    return m.group(1) if m else ""
+
+
+def _ref_live(files: tuple, num: str) -> bool | None:
+    idx: set = set()
+    for f in files:
+        idx |= set(_section_index(f) or ())
+    if not idx:
+        return None
+    return any(s == num or s.startswith(num + ".") for s in idx)
+
+
+def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[PlainRef]:
+    """숨은번호 없이 절을 가리킨 참조 — 적은 꼴과 무관하게 (SDD §19.1 · 체계 §5.3.1).
+
+    읽는 꼴: 표지 뒤 · 파일 링크 뒤 · 파일 이름 뒤 · 종류 표지 뒤 · 표지 없는 자기 절 · `이 문서` 뒤.
+    조용한 자리: 기록 행 · 제목 줄 · 번호까지 백틱 안 · 링크 표시 글자 안 · `no_check` · 이미 열쇠가 있다.
+    """
+    rs = str(root)
+    tgts = _ref_targets(rs, docs)
+    label_tail = _label_tail(rs)
+    names = _name_index(rs)
+    dtype = (doc.frontmatter.get("type") or "").strip()
+    here = root / doc.rel
+    root_res = root.resolve()
+    space: tuple | None = None
+
+    def self_space() -> tuple:
+        nonlocal space
+        if space is None:
+            space = _number_space(root, docs, doc)
+        return space
+
+    def resolve(kind: str, key: str, num: str) -> tuple | None:
+        if kind == "self":
+            return self_space()
+        if kind == "file":
+            # 🔴 진입점을 가리키면 «그 설계» 다 — 조각은 그 파일만 본다(링크가 틀린 조각이면 알린다)
+            nodes = _node_folders(rs, docs)
+            return _space_of_path(root, docs, Path(key)) if key in nodes.values() else (key,)
+        if kind == "label":
+            if key == "이 문서":
+                return self_space()
+            if key == "체계":
+                parts, t, head = num.split("."), None, ""
+                for k in range(len(parts), 0, -1):
+                    head = ".".join(parts[:k])
+                    t = tgts["체계"].get(head)
+                    if t:
+                        break
+                if not t or num == head:
+                    return None          # 「§N = 그 파일 전체」 — 판정하지 않는다
+                return (t,)
+            t = tgts.get(key)
+            return (t,) if t else None
+        return None                      # silent
+
+    out: list[PlainRef] = []
+    for i, raw in _live_lines(doc):
+        if RECORD_ROW.match(raw.strip()) or _HEADING_LINE.match(raw):
+            continue
+        sp = directive_spans(raw, "no_check")
+        if sp is None:
+            continue
+        line = mask_spans(raw, sp)
+        if "§" not in line:
+            continue
+        codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
+        keyed = [(m.start(), m.end()) for m in _KEYED_SPAN.finditer(line)]
+        texts = link_text_spans(line)
+        prev: tuple | None = None        # (kind, key, 보이는 표지, 끝 위치)
+        for m in PLAIN_SEC.finditer(line):
+            a, num = m.start(), m.group(1)
+            inside = lambda spans: any(s <= a < e for s, e in spans)  # noqa: E731
+            if inside(codes) or inside(texts):
+                prev = None
+                continue
+            if raw.lstrip().startswith("|"):
+                left, right = line.rfind("|", 0, a), line.find("|", a)
+                cell = re.sub(r"[*`]", "", line[left + 1:right if right >= 0 else len(line)]).strip()
+                if _SEC_ONLY_CELL.match(cell):
+                    prev = None
+                    continue
+            if inside(keyed) or _KEY_AFTER.match(line, m.end()):
+                # 🔴 열쇠 붙은 참조도 «앞 참조» 가 된다 — `[체계 §5.2]<!--r…-->·§4.4` 의 둘째는 체계다
+                #    (재표본 2026-09-13 · 종전에는 이어짐이 끊겨 자기 절로 넘겼다).
+                sp_end = next((e for s2, e in keyed if s2 <= a < e), m.end())
+                lm2 = label_tail.search(line[:a])
+                prev = ("label", lm2.group(1), lm2.group(1), sp_end, "표지") if lm2 else None
+                continue
+            pre = line[:a]
+            if prev is not None and _CONT_SEG.match(line[prev[3]:a]):
+                kind, key, lab, form = prev[0], prev[1], prev[2], prev[4]
+            elif (lm := label_tail.search(pre)):
+                kind, key, lab, form = "label", lm.group(1), lm.group(1), "표지"
+            elif (km := _LINK_TAIL.search(pre)):
+                f = (here.parent / km.group(1)).resolve()
+                form = "링크"
+                kind, key, lab = ("file", str(f), km.group(1).rsplit("/", 1)[-1]) \
+                    if f.is_file() and f.is_relative_to(root_res) else ("silent", "", km.group(1))
+            elif (km := _KIND_TAIL.search(pre)):
+                ok = dtype in KIND_TYPES.get(km.group(1), ())
+                kind, key, lab, form = ("self" if ok else "silent"), "", km.group(1), "종류"
+            elif (nm := _NAME_TAIL.search(pre)):
+                form = "이름"
+                tok = nm.group(1)
+                cand = None
+                if "/" in tok:
+                    p = (here.parent / (tok if tok.endswith(".md") else tok + ".md")).resolve()
+                    cand = (str(p),) if p.is_file() else names.get(tok.rsplit("/", 1)[-1])
+                else:
+                    cand = names.get(tok)
+                ok1 = bool(cand) and len(cand) == 1 and Path(cand[0]).resolve().is_relative_to(root_res)
+                kind, key, lab = (("file", str(Path(cand[0]).resolve()), tok) if ok1
+                                  else ("silent", "", tok))
+                lab = lab.rsplit("/", 1)[-1]      # 알림에는 파일 이름만 — 긴 경로가 번호를 잘라 먹는다
+            else:
+                kind, key, lab, form = "self", "", "", "자기"
+            prev = (kind, key, lab, m.end(), form)
+            shown = f"{lab} §{num}".strip()
+            out.append(PlainRef(i, shown, num, resolve(kind, key, num), form))
+    return out
+
+
 def check_body_section_keys(doc: Doc, root: Path,
                             docs: str = "documents") -> list[Finding]:
-    """D22 갱신형 본문의 평문 절 참조에 열쇠가 없다 (체계 §5.3.1 · 예정 99).
+    """D22 갱신형 본문의 절 참조에 열쇠가 없다 (체계 §5.3.1 · SDD §19 · DD-RM-49).
 
     `D16` 과 «근거» 가 다르다 — 저쪽은 기록 행이라 번호를 고칠 수 «없어» 다리를 남기고,
     이쪽은 고칠 수 있지만 `--sync-refs` 의 자동 유지 «밖» 에 남는 것이 문제다.
     그래서 기준선을 나눈다 — 섞으면 어느 쪽이 늘었는지 못 가른다.
 
-    🔴 조용해야 하는 자리가 셋이다 — 닻이 없는 절 · 자기 절 참조 · 생성물.
+    🔴 2026-09-13 에 조용한 자리 둘을 걷었다 — **닻 없는 절**과 **자기 절 참조**다.
+       닻은 `--mint` 로 번호를 받아 심을 수 있고, 자기 절은 문서 «안» 에서 번호가 바뀌면 틀린다.
+    🔴 가리킨 절이 **없으면** 조용하다 — `R2` 의 몫이다. 두 번 울면 하나를 오탐으로 판정한다.
     """
     if doc.lifecycle != UPDATE:
         return []                         # 박제·누적은 「손댈 때 함께」(체계 §6.4)
     if (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
         return []                         # 손으로 고치는 자리가 아니다
-    tgts = _ref_targets(str(root), docs)
+    groups: dict = {}
+    for r in plain_section_refs(doc, root, docs):
+        if r.files is None or _ref_live(r.files, r.num) is not True:
+            continue
+        if not any(r.num in (_section_index(f) or ()) for f in r.files):
+            continue                      # 그 번호의 제목이 없다 — 붙일 자리가 없다
+        if any(_doc_type(f) in GENERATED_INDEX_TYPES for f in r.files):
+            continue                      # 생성물의 닻은 다음 생성에 지워진다 — 붙일 수 없다
+        anchored = any(r.num in _anchored_nums(f) for f in r.files)
+        groups.setdefault((r.line, anchored), []).append(r.shown)
     out: list[Finding] = []
-    for i, line in _live_lines(doc):
-        if TAG_HIDDEN.search(line):
-            continue                      # 이미 열쇠가 있다
-        text = unwrap_ref_labels(line, str(root))
-        for mt in ref_sec_re(str(root)).finditer(text):
-            lab, num = mt.group(1), mt.group(2)
-            if _section_live(lab, num, tgts, doc.path) is not True:
-                continue
-            if not _section_anchored(lab, num, tgts, doc.path):
-                continue                  # 붙일 닻이 없다 — 조용하다
+    for (i, anchored), shown in sorted(groups.items()):
+        what = " · ".join(list(dict.fromkeys(shown))[:4])
+        if anchored:
             out.append(Finding(
-                "D22", doc.rel, i,
-                f"본문의 절 참조에 열쇠가 없다: {lab} §{num}",
-                "평문 뒤에 `<!--r번호-->` 를 붙인다 — `--sync-refs` 가 이름·번호를 "
-                "맞춰 준다 (체계 §5.3.1)"))
-            break
+                "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다: {what}",
+                "맞는 절인지 읽고 `<!--r번호-->` 를 붙인다 — 자기 절이면 `[§N]<!--r번호-->`. "
+                "`--sync-refs` 가 이름·번호를 맞춰 준다 (체계 §5.3.1)"))
+        else:
+            out.append(Finding(
+                "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다 — 그 절에 닻이 없다: {what}",
+                "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다. "
+                "맞는 절인지 먼저 읽는다 (체계 §5.3.1)"))
     return out
 
 
@@ -6529,64 +6795,32 @@ def check_doc_symbols(root: Path, docs_dir: Path,
     return out
 
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
-    """R2 가리키는 절이 그 문서에 없다 (체계 §5.3.1).
+    """R2 가리키는 절이 그 문서에 없다 (체계 §5.3.1 · SDD §19 · DD-RM-49).
 
     제외 — 박제 문서 · 변경이력 구역 · 코드 펜스 · 백틱 안 ·
            변경이력 «색인»(생성물이자 로그의 사본) · `Project_Task` 완료 구역.
 
     🔴 «대상을 못 찾으면 판정하지 않는다.» 체계 문서가 없는 저장소에서 전량 경고를 내면
        체계 §7 이 경고한 «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
+    🔴 2026-09-13 부터 `검사 D22` 와 «같은 판독기» 를 쓴다 — 표지 뒤만이 아니라
+       파일 링크·파일 이름 뒤 · 자기 문서의 종류 표지 뒤 · 표지 없는 자기 절도 읽는다.
+       못 푼 이름 뒤는 판정하지 않는다.
     """
     if doc.frozen_lines or doc.name == "CHANGELOG.md":
         return []
-    tgts = _ref_targets(str(root), docs)
     done = _completed_zone(doc)
-    out: list[Finding] = []
-    for i, line in _live_lines(doc):
-        if done[i - 1]:
+    bad: dict = {}
+    for r in plain_section_refs(doc, root, docs):
+        if done[r.line - 1] or r.files is None:
             continue
-        # 🔴 「대상」 머리글 행은 «그때 무엇을 고쳤나» 의 기록이다(v8.96).
-        #    절이 옮겨 가면 그 번호는 죽지만 **고치면 이력이 거짓**이 된다 —
-        #    `gen_tags` 가 같은 행을 이미 기록으로 다루고, 여기서도 같게 본다.
-        if RECORD_HEAD.match(line.strip()):
-            continue
-        bad: list[str] = []
-        text = unwrap_ref_labels(line, str(root))
-        for mt in ref_sec_re(str(root)).finditer(text):
-            lab, num = mt.group(1), mt.group(2)
-            if lab == "이 문서":
-                idx = _section_index(str(doc.path))
-            elif lab == "체계":
-                # 🔴 «긴 열쇠부터» 찾는다 (2026-08-14 · 체계 v8.45).
-                #    하위 절이 다른 파일로 떨어질 수 있다 — §4.6 이 04a_checks.md 로 갔다.
-                #    최상위만 보면 그 절을 가리키는 모든 참조가 «없는 절» 로 보고된다(실측 11건).
-                parts = num.split(".")
-                head, t = parts[0], None
-                for k in range(len(parts), 0, -1):
-                    key = ".".join(parts[:k])
-                    t = tgts["체계"].get(key)
-                    if t:
-                        head = key
-                        break
-                if not t or num == head:
-                    # 🔴 「§N = 그 파일 전체」 — 진입점 표가 그렇게 정한다.
-                    #    체계 §9·§9 처럼 «번호 없는 제목» 을 쓰는 목적지가 있어
-                    #    최상위 번호까지 제목으로 요구하면 오탐이 된다(2026-08-06 실측 1건).
-                    continue
-                idx = _section_index(t)
-            else:
-                t = tgts.get(lab)
-                idx = _section_index(t) if t else None
-            if not idx:
-                continue        # 대상 부재 · «번호 없는 목적지»(Decisions 등) — 판정하지 않는다
-            if any(s == num or s.startswith(num + ".") for s in idx):
-                continue
-            bad.append(f"{lab} §{num}")
-        if bad:
-            out.append(Finding("R2", doc.rel, i,
-                               "가리키는 절이 없다: " + " · ".join(dict.fromkeys(bad))[:60],
-                               line.strip()[:60]))
-    return out
+        if r.form == "종류":
+            continue                      # 🔴 남의 설계를 가리킨 `SDD §N` 이 흔하다 — 없으면 판정 불가다
+        if _ref_live(r.files, r.num) is False:
+            bad.setdefault(r.line, []).append(r.shown)
+    return [Finding("R2", doc.rel, i,
+                    "가리키는 절이 없다: " + " · ".join(list(dict.fromkeys(shown))[:4]),
+                    doc.lines[i - 1].strip()[:60])
+            for i, shown in sorted(bad.items())]
 
 
 # ── 실행 ───────────────────────────────────────────────────────
@@ -6632,6 +6866,9 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_readability(doc, th)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
+    # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · SDD §19.7 · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
+    #    종전에는 저장소 전체 검사에서만 돌아 쓴 그 순간에 알 길이 없었다.
+    out += check_body_section_keys(doc, root)
     out += check_circle_emphasis(doc)
     f = name_finding(root, target)          # W10 — 이름은 파일 하나로 판정된다
     if f:

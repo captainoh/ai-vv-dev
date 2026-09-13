@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-12
+updated: 2026-09-13
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23]
@@ -65,6 +65,9 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-13** — [Phase 161](feature_task/phase_161.md)<!--r299568772599--> — 갱신형 본문의 절 참조 규격을 넓혔다 — **자기 절**과 **닻 없는 절**도 대상이고, 자기 절 참조는 **앞머리를 비운다**.
+  조율형 작업 `section_ref_alerts` 의 단계 B 다. 판은 그 작업의 끝에서 올린다.
 
 - **2026-09-09** — [Phase 159](feature_task/phase_159.md)<!--r761977946357--> — 머리글 표 «선언» 을
   규격으로 올렸다(`v8.191`). **원칙은 사람·AI** 이고 생성기는 **일괄 이행 전용**이다.

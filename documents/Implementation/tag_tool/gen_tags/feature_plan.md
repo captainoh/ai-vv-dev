@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-13
 status: draft
 tag: t532428285252
-implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11]
+implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11]
 source:
   - documents/SDD/050_SDD_tag_tool.md
   - scripts/gen_tags.py
@@ -55,6 +55,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-09-13 (2차)** — [Phase 40](feature_task/phase_40.md)<!--r229478892394--> — 자기 절 참조의 별명 앞머리를 비운 채 둔다(`DD-TT-11` 이행).
 
 - **2026-09-13** — 머리글 「상위」 행에서 `DD-TT-01`~`10` 범위를 걷었다 — 설계에 `DD-TT-11` 이 생겨 `검사 D19` 가 울었는데, 이 Feature 는 아직 그것을 이행하지 않는다. 이행 항목은 frontmatter `implements` 가 갖는다.
 

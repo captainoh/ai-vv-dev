@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-10
+updated: 2026-09-13
 status: reviewed
 tag: t471284716543
 source:
@@ -523,6 +523,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 - 평소에는 `W*` 를 통째로 삼킨다 — 밀도·폭 경고를 편집마다 내면 곧 무시된다
 - **신설 문서에는 `W2` 를 더 낸다** — 방금 쓴 줄이라 그 자리에서 3초면 고친다
 - 삼킨 것은 *"모아 보려면 `doc-verify`"* 로 안내한다
+- **평문 절 참조(`R2`·`D22`)는 «새로 쓴 줄» 에 걸린 것만 낸다**(2026-09-13) — 커밋된 판에 같은 글자의 줄이 없는 줄이다. git 이 모르면 내지 않는다
 
 #### `run_one()` 이 도는 검사 — 열셋
 
@@ -539,7 +540,8 @@ check_filename_type 파일명 ↔ type           L4   ← walkthrough 는 Works/
 check_upstream   상위 링크 표기               L2   ← 계획서·사슬 문서에 더해 phase 도(v8.160)
 check_readability 볼드 밀도 · 폭 · 표 열 수    W5·W6·W7
 check_references 지칭어 표지                  R1
-check_section_refs 가리키는 절이 있나          R2
+check_section_refs 가리키는 절이 있나          R2   ← 평문 절 참조 판독기(SDD §19)
+check_body_section_keys 평문 절 참조에 열쇠   D22  ← 같은 판독기 · 2026-09-13 부터 이 묶음에도
 check_circle_emphasis 색 원이 줄 머리에        W9
 name_finding     이름이 규격에 맞나            W10  ← 영문(전 축) + 꼴(문서 축)
 check_section_numbers 폴더 안 절 번호 유일성   D32  ← 진입점 «선언» 이 분모 · 폴더로 묶는다

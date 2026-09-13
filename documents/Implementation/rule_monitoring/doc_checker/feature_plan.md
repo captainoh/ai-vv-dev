@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-11
+updated: 2026-09-13
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-13** — [Phase 224](feature_task/phase_224.md)<!--r280948008730--> — 평문 절 참조를 «한 판독기» 로 읽어 `검사 R2`·`D22` 가 함께 쓴다. 닻 없는 절·자기 절도 운다(`DD-RM-49` 이행).
 
 - **2026-09-12 (2차)** — [Phase 223](feature_task/phase_223.md)<!--r598132812239--> — **`metrics` 를 생성물 면제에 넣었다**(`v8.213`). `검사 D44` 가 그 파일에 침묵한다.
   🔴 **`module_task` 는 안 넣었다** — 실측에서 왕복이 없었다.

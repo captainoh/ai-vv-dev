@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-13 | `v8.214` | [숨은번호 없는 절 참조를 «어떤 꼴이든» 알린다](Changelog/change_log_2026-09-13_v8.214_plain_section_refs.md)<!--r887981703289--> | 규격 `052_reference`·`051_checks`·`980_glossary` · `check_docs.py` · `gen_tags.py` · `hooks/doc_check_notice.py` |
 | 2026-09-12 | `v8.213` | [`metrics` 를 열쇠 부착 면제에 넣었다](Changelog/change_log_2026-09-12_v8.213_metrics_exempt.md)<!--r914535440057--> | `gen_tags.py` · `check_docs.py` — 면제 목록 **둘** |
 | 2026-09-12 | `v8.212` | [밖 참조가 «별명 없이» 적히면 짚는다](Changelog/change_log_2026-09-12_v8.212_plain_outside_ref.md)<!--r120756194755--> | `SDD` §13.2 판정 표 · `check_docs.py`(`검사 D15`) |
 | 2026-09-12 | `v8.211` | [완료 이력에 «경위 링크를 더하는 것» 은 고침이 아니다](Changelog/change_log_2026-09-12_v8.211_provenance_link_not_edit.md)<!--r901745289959--> | [체계 §4.8.7]<!--r336404081098--> 아래 「경위 보강」 소절 신설 |

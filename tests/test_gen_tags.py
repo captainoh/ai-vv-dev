@@ -824,3 +824,69 @@ def test_auto_key_opts_into_inference(tmp_path: Path) -> None:
     root = _with_skill(tmp_path, "규모를 재지 않는다 (체계 §3.7.3)" + NL)
     _run(root, "--sync-refs", "--auto-key")
     assert "[구성]<!--r478213905566-->" in _skill_text(root)
+
+
+# ── 자기 절 참조는 앞머리를 «비운 채» (SDD_tag_tool §13 · DD-TT-11 · SR-117) ──────
+
+SELF_REF = "[§3.7]<!--r478213905566-->"
+
+
+def _self_repo(tmp: Path, body_after: str, extra: dict | None = None) -> Path:
+    files = {"a.md": f"# 문서{NL}{NL}## 3.7 절 {ANCHOR}{NL}{NL}{body_after}{NL}"}
+    files.update(extra or {})
+    root = _repo(tmp, files)
+    _run(root)
+    _set_human(root, "구성", "체계", "자동")
+    _run(root)                              # 사람 칸을 읽어 별명을 다시 짓는다
+    return root
+
+
+def _text(root: Path, rel: str) -> str:
+    return (root / "documents" / rel).read_text(encoding="utf-8")
+
+
+def test_self_reference_keeps_an_empty_prefix(tmp_path: Path) -> None:
+    """자기 절을 `§N` 으로 적고 숨은번호를 붙이면 동기화 뒤에도 `§N` 이다."""
+    root = _self_repo(tmp_path, f"앞은 {SELF_REF} 이 갖는다.")
+    _run(root, "--sync-refs")
+    assert SELF_REF in _text(root, "a.md"), _text(root, "a.md")
+
+
+def test_self_reference_follows_a_renumbered_section(tmp_path: Path) -> None:
+    """번호가 바뀌면 `§새번호` 가 되고 앞머리는 여전히 비어 있다."""
+    root = _self_repo(tmp_path, f"앞은 {SELF_REF} 이 갖는다.")
+    f = root / "documents" / "a.md"
+    f.write_bytes(_text(root, "a.md").replace("## 3.7 절", "## 3.8 절").encode("utf-8"))
+    _run(root, "--sync-refs")
+    assert "[§3.8]<!--r478213905566-->" in _text(root, "a.md"), _text(root, "a.md")
+
+
+def test_self_reference_takes_the_tail(tmp_path: Path) -> None:
+    root = _self_repo(tmp_path, f"앞은 {SELF_REF} 이 갖는다.")
+    _set_tail(root, "체계 §3.7", "원천")
+    _run(root)
+    _run(root, "--sync-refs")
+    assert "[§3.7 원천]<!--r478213905566-->" in _text(root, "a.md"), _text(root, "a.md")
+
+
+def test_empty_prefix_in_another_document_is_filled(tmp_path: Path) -> None:
+    """다른 번호 공간이면 앞머리를 채운다 — 비운 채면 어느 문서인지 모른다."""
+    root = _self_repo(tmp_path, "", extra={"b.md": f"# 다른 문서{NL}{NL}앞은 {SELF_REF} 이 갖는다.{NL}"})
+    _run(root, "--sync-refs")
+    assert "[체계 §3.7]<!--r478213905566-->" in _text(root, "b.md"), _text(root, "b.md")
+
+
+def test_prefixed_self_reference_is_left_as_written(tmp_path: Path) -> None:
+    """🔴 «비웠나» 는 지금 글자로 가른다 — 앞머리를 적어 둔 자기 절 참조는 그대로다."""
+    root = _self_repo(tmp_path, "앞은 [체계 §3.7]<!--r478213905566--> 이 갖는다.")
+    _run(root, "--sync-refs")
+    assert "[체계 §3.7]<!--r478213905566-->" in _text(root, "a.md"), _text(root, "a.md")
+
+
+def test_self_reference_is_already_in_sync_for_check(tmp_path: Path) -> None:
+    """`--check` 도 같은 갈래를 쓴다 — 비운 앞머리를 «사전과 다르다» 로 짚지 않는다."""
+    root = _self_repo(tmp_path, f"앞은 {SELF_REF} 이 갖는다.")
+    _run(root, "--sync-refs")
+    _run(root)
+    r = _run(root, "--check")
+    assert "표기가 사전과 다르다" not in (r.stdout + r.stderr), r.stdout + r.stderr

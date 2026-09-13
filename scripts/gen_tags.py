@@ -33,7 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs,
                         directives, directive_spans, fence_mask,   # noqa: E402 — 판정의 정본은 저쪽이다
-                        link_text_spans, mask_spans, strip_code_spans)
+                        link_text_spans, mask_spans, strip_code_spans,
+                        load as cd_load, _number_space as cd_number_space)
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -708,11 +709,43 @@ def external_alias_index(root: Path, anchors: list[dict]) -> dict:
     return _alias_from_dicts([spec], {a["num"] for a in anchors})
 
 
-def _realias(line: str, by_alias: dict, skip: list) -> list:
+def self_alias_index(root: Path, anchors: list[dict]) -> dict:
+    """번호 → (그 닻이 사는 파일, 앞머리를 비운 별명) — 자기 절 참조에만 쓴다 (SDD_tag_tool §13 · DD-TT-11).
+
+    🔴 절 번호는 사전의 «절» 칸에서 온다 — `auto` 와 무관하다. 추적 ID 로 이름 붙은 절도
+       자기 절에서는 `§N` 으로 보인다([SR-117]). 번호 없는 제목이면 `None` 이라 종전대로 둔다.
+    """
+    bad = ambiguous_nums(anchors)
+    out: dict = {}
+    for a in anchors:
+        if a.get("is_file") or a["num"] in bad:
+            continue
+        m = SEC_NO.match(a.get("section") or "")
+        tail = (a.get("tail") or "").strip()
+        short = (f"§{m.group(1)}" + (f" {tail}" if tail else "")) if m else None
+        out[a["num"]] = (str((root / DOCS / a["file"]).resolve()), short)
+    return out
+
+
+def _space_of(root: Path, path: Path, rel: str) -> set:
+    """참조하는 파일의 번호 공간 — 판정의 정본은 검사기다(§7.9 와 같은 규율)."""
+    axis = DOCS if rel.startswith(DOCS + "/") else rel.split("/", 1)[0]
+    try:
+        return {str(Path(p).resolve()) for p in cd_number_space(root, axis, cd_load(path, root))}
+    except Exception:
+        return set()
+
+
+def _realias(line: str, by_alias: dict, skip: list,
+             by_self: dict | None = None, space=None) -> list:
     """한 줄의 «순수 참조» 별명을 사전에 맞춘다. 반환은 edits.
 
     🔴 `skip` 구간은 건드리지 않는다 — 접두가 붙은 참조는 그쪽이 통째로 다시 쓴다.
        두 곳이 같은 자리를 고치면 인덱스가 겹쳐 글이 깨진다.
+    🔴 자기 절 참조는 앞머리를 «비운 채» 둔다 (2026-09-13 · DD-TT-11 · [SR-117]).
+       «비웠나» 는 참조의 «지금 글자» 로 가른다 — 사람·AI 가 붙일 때 고른 꼴을 뒤집지 않는다.
+       그래서 이미 앞머리를 단 자기 절 참조(실측 509건)는 그대로다.
+       다른 번호 공간이면 사전 별명 전체로 «채운다» — 비운 채면 어느 문서인지 모른다.
     """
     edits = []
     for m in TAG.finditer(line):
@@ -721,7 +754,13 @@ def _realias(line: str, by_alias: dict, skip: list) -> list:
         if any(a <= m.start() < b for a, b in skip):
             continue
         want = (by_alias or {}).get(m["num"])
-        if not want or want == m["alias"]:
+        if not want:
+            continue
+        if by_self is not None and space is not None and m["alias"].startswith("§"):
+            info = by_self.get(m["num"])
+            if info and info[1] and info[0] in space():
+                want = info[1]
+        if want == m["alias"]:
             continue
         edits.append((m.start("alias"), m.end("alias"), want))
     return edits
@@ -879,7 +918,8 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               by_attach: dict | None = None,
               by_alias: dict | None = None,   # 번호 → 별명 (제안·부착에 쓴다)
               infer: bool = False,
-              cands: list | None = None) -> tuple[list[str], list[str]]:
+              cands: list | None = None,
+              by_self: dict | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
@@ -909,6 +949,12 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
           live = _live_text(text).split(NL)
           rel = path.relative_to(root).as_posix()
           hit = False
+          _sp_cache: dict = {}
+
+          def space(_c=_sp_cache, _p=path, _r=rel) -> set:
+              if "s" not in _c:                 # 앞머리 빈 참조를 만났을 때만 잰다
+                  _c["s"] = _space_of(root, _p, _r)
+              return _c["s"]
           # 🔴 frontmatter 는 «기계가 읽는 값» 이다 — 열쇠를 넣으면 `implements` 가 깨진다.
           fm_end = 0
           if lines and lines[0].strip() == "---":
@@ -1004,7 +1050,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   # 순수 참조 — 접두가 붙은 자리는 위에서 통째로 다시 쓰므로 피한다.
                   #   이 갈래가 `--rename` 을 흡수한다(4개 폴더 전부가 대상이다).
                   taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)]
-                  edits += _realias(line, by_alias, taken)
+                  edits += _realias(line, by_alias, taken, by_self, space)
               # 🔴 (2) 사전 파악 — 남의 링크 «표시 글자» 안에서 시작하는 편집을 버린다
               #    (`SDD` §7.4). 갈래마다 막지 «않는» 이유는 §7.10 대안 A 가 갖는다 —
               #    넷이 내는 편집의 «형태가 하나» 라 자리로 한 번에 판정한다.
@@ -1598,7 +1644,8 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
                                 by_file=by_file,
                                 by_attach=by_attach,
                                 by_alias={**_spec, **_sib, **alias_index(anchors)},
-                                infer=a.auto_key, cands=cands)
+                                infer=a.auto_key, cands=cands,
+                                by_self=self_alias_index(root, anchors))
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
             for rel, ln, before, after in cands:

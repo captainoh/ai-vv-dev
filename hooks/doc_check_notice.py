@@ -88,6 +88,14 @@ FEEDBACK_PREFIX = ("E", "F", "L", "W9")
 #    `doc-sdd` §0 이 *"태어날 때 틀린 자리는 소급하지 않는다"* 로 신설을 가장 위험한 순간이라 못 박는다.
 NEW_DOC_EXTRA = ("W2", "W9", "D10", "D12", "D24", "W14")
 
+# 🔴 평문 절 참조(`R2`·`D22`)는 «새로 쓴 줄» 에 걸린 것만 되먹인다 (2026-09-13 · SDD §19.7 · DD-RM-50).
+#    `D` 계열을 삼킨 근거는 *«누적이 편집마다 쏟아져 곧 무시된다»* 였다 — 새로 쓴 줄만 보면
+#    누적이 정의상 0 이라 그 근거가 서지 않는다(`W9` 를 올린 조건과 같은 자리).
+#    «새로 쓴 줄» 은 «커밋된 판에 같은 글자의 줄이 없는 줄» 이다 — 편집 도구가 넘기는 글자는
+#    harness 마다 모양이 달라 쓰지 않는다(SR-112). git 이 답하지 못하면 되먹이지 않는다.
+#    오탐률은 먼저 쟀다 — 저장소 셋 표본 114건에서 약 14%, 그 절반 가까이가 표지를 빠뜨린 진짜 결함이다.
+REF_CODES = ("R2", "D22")
+
 GIT_TIMEOUT = 5          # git 이 느려도 편집을 붙잡지 않는다
 
 
@@ -128,6 +136,41 @@ def is_tracked(root: Path, target: Path) -> bool | None:
     if r.returncode == 1:
         return False                               # 추적되지 않는다 = 신규
     return None                                    # 128(저장소가 아니다) 등
+
+
+def committed_lines(root: Path, target: Path, tracked: bool | None) -> set[str] | None:
+    """커밋된 판의 줄 글자(앞뒤 공백을 걷은 것). 새 파일이면 빈 집합, 판정할 수 없으면 None.
+
+    🔴 `HEAD:./경로` 로 묻는다 — `root` 가 subtree 안이어도 그 자리 기준으로 풀린다.
+    """
+    if tracked is None:
+        return None
+    if tracked is False:
+        return set()                               # 추적되지 않는다 — 줄 전부가 새로 쓴 줄이다
+    try:
+        rel = os.path.relpath(str(target), str(root)).replace(os.sep, "/")
+        r = subprocess.run(["git", "show", f"HEAD:./{rel}"], cwd=str(root),
+                           capture_output=True, timeout=GIT_TIMEOUT)
+    except Exception:
+        return None
+    if r.returncode != 0:
+        return set()                               # 추적되지만 HEAD 에 없다 — 방금 add 만 한 파일이다
+    text = r.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+    return {line.strip() for line in text.split("\n") if line.strip()}
+
+
+def new_line_refs(findings: list, lines: list[str], old: set[str] | None) -> list:
+    """`R2`·`D22` 가운데 «새로 쓴 줄» 에 걸린 것만. 판정할 수 없으면 아무것도 내지 않는다."""
+    if old is None:
+        return []
+    out = []
+    for f in findings:
+        if f.code not in REF_CODES or not f.line or f.line > len(lines):
+            continue
+        if lines[f.line - 1].strip() in old:
+            continue                               # 커밋된 판에 같은 글자가 있다 — 옮기기만 한 줄이다
+        out.append(f)
+    return out
 
 
 def already_touched(payload: dict, target: Path) -> bool:
@@ -316,7 +359,8 @@ def main() -> int:
     # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
     #    🔴 검사보다 «먼저» 구한다 — 신설이면 검사 집합 자체가 달라진다(SDD §2.3)
     touched = already_touched(payload, target)     # 같은 억제를 둘이 나눠 쓴다
-    is_new = is_tracked(root, target) is False and not touched
+    tracked = is_tracked(root, target)
+    is_new = tracked is False and not touched
 
     try:
         findings = run_one(root, target, Thresholds.load(root, {}), is_new=is_new)
@@ -326,6 +370,12 @@ def main() -> int:
 
     wanted = FEEDBACK_PREFIX + (NEW_DOC_EXTRA if is_new else ())
     hits = [f for f in findings if f.code.startswith(wanted)]
+    if any(f.code in REF_CODES for f in findings):
+        try:
+            hits += new_line_refs(findings, load(target, root).lines,
+                                  committed_lines(root, target, tracked))
+        except Exception as e:                     # 🔴 이 갈래가 실패해도 나머지 되먹임은 선다
+            print(f"[doc_check] 새로 쓴 줄 판정이 실패했으나 넘어간다: {e}", file=sys.stderr)
     closing = not touched and is_closing(target)    # 예정 38 — 파일당 1회
     if not hits and not is_new and not closing:
         return harness.silent(payload=payload)

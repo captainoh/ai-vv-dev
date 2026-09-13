@@ -34,13 +34,13 @@ tag: t788597774391
 
 ---
 
-## 1. 어디를 볼 것인가
+## 1. 어디를 볼 것인가 [체계 진입점 §1]<!--t633659866866-->
 
 | 하려는 것 | 열 파일 |
 |---|---|
-| 문서를 **찾는다** | [`100_adoption.md`](110_adoption.md)<!--r151825951950--> 의 발췌만 |
-| 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`040_format.md`](050_format.md)<!--r667921356548--> |
-| **`Project_Task`·진척서** 를 고친다 | [`032_non_chain.md`](042_non_chain.md)<!--r150836452926--> §3.13·§3.14 **+ [`050_lifecycle.md`](060_lifecycle.md)<!--r427323050634--> §5.2** |
+| 문서를 **찾는다** | [`110_adoption.md`](110_adoption.md)<!--r151825951950--> 의 발췌만 |
+| 문서를 **쓴다·고친다** — «이 체계 밖» | 해당 규칙 파일 + [`050_format.md`](050_format.md)<!--r667921356548--> |
+| **`Project_Task`·진척서** 를 고친다 | [체계 §4.13]<!--r212867740441-->·[체계 §4.14]<!--r358220900784--> **+ [체계 §6.2]<!--r311804512308-->** |
 | **왜 이 규칙인가**를 안다 | [`Decisions/`](Decisions/) |
 | **언제 무엇이 바뀌었나** | [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> |
 | **체계에 비추어 «판정한다»** | 규칙 파일 **전부**(아래) |
@@ -75,21 +75,24 @@ tag: t788597774391
 documents/
 └─ documentation_system/
     ├─ README.md             ← 이 파일. 진입점 · 문서맵
-    ├─ 000_notation.md        체계 §1   표기 규칙 · 기호 · 색 원
-    ├─ 010_scope.md           체계 §2   적용 범위 · module 배치
-    ├─ 020_map.md             체계 §3   문서 지도
-    ├─ 030_documents.md       체계 §4   입구 표 — 네 문서가 답하는 질문
-    ├─ 031_chain.md          체계 §4.1~3.7.1  사슬 문서 — MRS 부터 시험까지
-    ├─ 032_non_chain.md      체계 §4.8~3.15   사슬 밖 — 작업 · 상시 · task 3층
-    ├─ 040_format.md          체계 §5   공통 형식 · frontmatter · 링크
-    ├─ 041_checks.md         체계 §5.6 서식 검사 — 검사 코드 전수
-    ├─ 042_reference.md      체계 §5.3 가리킴 — SSOT · Tag
-    ├─ 050_lifecycle.md       체계 §6   수명주기
-    ├─ 060_traceability.md    체계 §7·§7 추적성 · 공존
-    ├─ 100_adoption.md        체계 §11·§11 도입 · 발췌
+    ├─ 010_notation.md        체계 §1        표기 규칙 · 기호 · 색 원
+    ├─ 020_scope.md           체계 §2        적용 범위 · module 배치
+    ├─ 030_map.md             체계 §3        문서 지도
+    ├─ 040_documents.md       체계 §4        입구 표 — 네 문서가 답하는 질문
+    ├─ 041_chain.md           체계 §4.1~4.7  사슬 문서 — MRS 부터 시험까지
+    ├─ 042_non_chain.md       체계 §4.8~4.15 사슬 밖 — 작업 · 상시 · task 3층
+    ├─ 050_format.md          체계 §5        공통 형식 · frontmatter · 링크
+    ├─ 051_checks.md          체계 §5.6      서식 검사 — 검사 코드 전수
+    ├─ 052_reference.md       체계 §5.3      가리킴 — SSOT · Tag
+    ├─ 060_lifecycle.md       체계 §6        수명주기
+    ├─ 070_traceability.md    체계 §7·§8     추적성 · 공존
+    ├─ 110_adoption.md        체계 §11·§12   도입 · 발췌
+    ├─ 130_edition.md         체계 §13       판 올림
     ├─ 980_glossary.md        용어 요약표 (정본)
     ├─ 990_appendix_a.md      부록 A — 이 작업공간 적용 사례
-    ├─ templates.md          작성예시 — 체계 §4 의 짝 문서
+    ├─ templates.md           작성예시 — 체계 §4 의 짝 문서
+    ├─ migration_table.md     규격버전 이행표 (줄은 생성물 · 칸은 사람이 채운다)
+    ├─ Tag.md                 이름 사전 (생성물)
     ├─ CHANGELOG.md          변경이력 색인 (누적 · 생성물)
     ├─ Changelog/            변경 하나 = 파일 하나 (박제)
     └─ Decisions/            결정 근거 (박제) — 왜 그렇게 정했나
@@ -130,7 +133,7 @@ documents/
 
 ---
 
-## 3. 세 갈래로 갈라 둔 이유
+## 3. 세 갈래로 갈라 둔 이유 [체계 진입점 §3]<!--t506280693822-->
 
 | 갈래 | 답하는 것 | 수명주기 | 자리 |
 |---|---|---|---|
@@ -142,7 +145,7 @@ documents/
 [`CHANGELOG.md`](CHANGELOG.md)<!--r562333878984--> 머리글이 갖는다. 여기 옮겨 적지 않는다([체계 §5.3]<!--r578290112078--> SSOT).
 
 > **왜 갈랐나 — 성장 속도가 다르다**
-> — [ADR-DS-0012](Decisions/ADR-DS-0012_three_strands_and_read_scope.md)<!--r729549787659--> §1
+> — [ADR-DS-0012 §1]<!--r623005451021-->
 >
 > 경위: [`Works/doc_system_split/`](../Works/doc_system_split/work_plan.md)<!--r767254015810-->
 

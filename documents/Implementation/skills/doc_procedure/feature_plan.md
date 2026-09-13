@@ -98,7 +98,7 @@ skills/
 | 2026-08-01 | `doc-verify` 에 `--all-roots` + 「고치지는 않는다」 경고 | [`doc_checker`](../../rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> Phase 13 |
 | 2026-08-04 | **`doc-trace` 신설** — [SR-36]<!--r819939602229--> 이 비워 둔 「찾는 절차」 | [`hooks`](../../rule_monitoring/hooks/feature_task.md)<!--r680742804093--> Phase 4 |
 | 2026-08-09 | 판정 축을 체계에 맞췄다(`doc-place`·`doc-work`) | [Phase 1](feature_task/phase_01.md)<!--r516577897042--> |
-| 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — §1.5 금지문 · §2.3 예정 줄 삭제 · §5 한 행 | [Phase 2](feature_task/phase_02.md)<!--r477439109871--> |
+| 2026-08-13 | **`doc-work` 에 「너무 많다」 쪽** — `§1.5` 금지문 · `§2.3` 예정 줄 삭제 · `§5` 한 행 | [Phase 2](feature_task/phase_02.md)<!--r477439109871--> |
 | 2026-08-14 | 표기 정리(`W9`·`W2`) · 기호 정의 한 줄 — **내용은 안 바뀌었다** | [`Works/skills_axis_cleanup`](../../../Works/skills_axis_cleanup/walkthrough.md)<!--r417737377135--> |
 | 2026-08-29 | **`doc-seed` 신설** — 들이기 짝이 갖춰졌다 · §3 그림이 넷에서 열로 | [Phase 171](feature_task/phase_171.md)<!--r177355832758--> |
 | 2026-08-29 (2차) | **「언제 부르나」를 `doc-place`·`doc-verify` 에** — 규격 이행 | [Phase 172](feature_task/phase_172.md)<!--r662082184273--> |

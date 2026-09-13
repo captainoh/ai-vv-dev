@@ -913,7 +913,7 @@ Implementation/**/feature_task/ 를 찾는다
 
 | skill | 언제 | 코드와의 접점 |
 |---|---|---|
-| `doc-work` | 작업 시작·종료 | §2.7 이 `check_all.py` 를 부른다 |
+| `doc-work` | 작업 시작·종료 | [doc-work §2.7]<!--r633340905776--> 이 `check_all.py` 를 부른다 |
 | `doc-verify` | 검사 결과를 읽을 때 | `check_docs.py` 손잡이 전부를 안내 |
 | `doc-place` | 문서를 어디 둘지 | `H2`·`H7` 이 이름을 지목한다 |
 | `doc-trace` | 코드를 고친 뒤 | `check_doc_staleness.py --who-uses` |

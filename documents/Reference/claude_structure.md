@@ -69,7 +69,7 @@ tag: t423836016114
   **출력 스타일은 이 문서가 「없다」고 적은 뒤에 생겼다** —
   `install/bootstrap_profile.ps1` 4단계가 배치한다.
   (베이스라인 2026-06-13/22 기술은 「넷 다 없음」이었다.)
-- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요(`../SDD/010_SDD_deploy.md` §10.4.3 rev.17).
+- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요([버전관리전략]<!--r442098046017--> · SDD rev.17).
 
 ---
 

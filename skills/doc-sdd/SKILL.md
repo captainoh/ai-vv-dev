@@ -13,11 +13,11 @@ description: "SDD(설계 문서)를 쓰거나 고칠 때 «무엇을 어디에 �
 >
 > | 무엇 | 정본 |
 > |---|---|
-> | SDD 규격 · 형태 · helper · 이행표 | [체계](../../documents/documentation_system/041_chain.md)<!--r374333725022--> §4.4 · §3.4.0 · §3.4.1 · §3.4.2 |
+> | SDD 규격 · 형태 · helper · 이행표 | [체계 §4.4]<!--r426141148480--> · [체계 §4.4.0]<!--r606469517216--> · [체계 §4.4.1]<!--r750361799249--> · [체계 §4.4.2]<!--r399211200371--> |
 > | 채택 범위(제품형·도구형·module형) | [체계](../../documents/documentation_system/020_scope.md)<!--r885277681207--> §2.1 |
-> | frontmatter · 머리글 표 · `implements` · 항목 ID | [체계](../../documents/documentation_system/050_format.md)<!--r667921356548--> §5.1.1 · §4.2 · §4.2.5 |
+> | frontmatter · 머리글 표 · `implements` · 항목 ID | [체계 §5.1.1]<!--r561244327749--> · [체계 §5.2]<!--r703342184161--> · [체계 §5.2.5]<!--r619387331328--> |
 > | 추적성 링크 | [체계](../../documents/documentation_system/050_format.md)<!--r667921356548--> §5.9 |
-> | 수명주기 · 개편 범위 | [체계](../../documents/documentation_system/060_lifecycle.md)<!--r427323050634--> §6 · §5.4 |
+> | 수명주기 · 개편 범위 | [체계 §6]<!--r694602488538--> · [체계 §6.4]<!--r612884306329--> |
 > | 검사 코드 | [체계](../../documents/documentation_system/051_checks.md)<!--r480613817871--> §5.6 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「SDD_Top」 |
 

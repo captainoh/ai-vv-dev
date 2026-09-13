@@ -16,7 +16,7 @@ description: "OCD(운용 개념)를 쓰거나 고칠 때 «누가 어떤 흐름�
 > | OCD 규격 · 시나리오 ID · 「안」과 「밖」 | [체계](../../documents/documentation_system/041_chain.md)<!--r374333725022--> §4.2 |
 > | **채택 조건**(`SyRS` 를 두면 필수) | [체계](../../documents/documentation_system/020_scope.md)<!--r885277681207--> §2.1 |
 > | 상위 `MRS` 규격 | [체계](../../documents/documentation_system/041_chain.md)<!--r374333725022--> §4.1 |
-> | frontmatter · 머리글 표 · `implements` | [체계](../../documents/documentation_system/050_format.md)<!--r667921356548--> §5.1.1 · §4.2 · §4.2.5 |
+> | frontmatter · 머리글 표 · `implements` | [체계 §5.1.1]<!--r561244327749--> · [체계 §5.2]<!--r703342184161--> · [체계 §5.2.5]<!--r619387331328--> |
 > | 추적성 링크 | [체계](../../documents/documentation_system/050_format.md)<!--r667921356548--> §5.9 |
 > | 골격보다 최소 실물 | [체계](../../documents/documentation_system/051_checks.md)<!--r480613817871--> §5.6.1 |
 > | 작성예시 | [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> 「OCD」 |
@@ -319,7 +319,7 @@ implements: [MRS-003]          # MRS 가 없으면 «필드째» 뺀다
 **남아 있는 한 줄은 위반이 아니다** — *"이 시나리오가 요구할 것: …(Phase 2 에서 신설한다)"* 는
 **미정 서술**이고 §4.5 가 ✅ 로 든 자리다. 번호를 걸지 않았기 때문이다.
 
-### 4.5 시나리오가 길어지면 설계가 흘러든다 🔴
+### 4.5 시나리오가 길어지면 설계가 흘러든다 🔴 [doc-ocd §4.5]<!--t625743867562-->
 
 **시나리오는 흐름이지 처리 규칙이 아니다.** 길어지는 것 자체가 신호다.
 

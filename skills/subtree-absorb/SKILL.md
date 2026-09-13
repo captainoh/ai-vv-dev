@@ -8,7 +8,7 @@ description: "별도 git 저장소를 상위 제품의 하위 module 로 흡수�
 **흡수 명령은 세 줄이다. 나머지가 이 문서다.**
 
 > [!IMPORTANT]
-> 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> **§1.2 · §1.3 · §4.10** 이다.
+> 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> **[체계 §2.2]<!--r730113140384--> · [체계 §2.3]<!--r639647583761--> · [체계 §5.10]<!--r591963742349-->** 이다.
 > 이 문서는 **절차와 함정**이며, 규칙을 옮겨 적지 않는다(SSOT).
 
 > **선례가 남긴 한 줄** — *"이 다섯 가지가 이 작업의 진짜 산출물이다.

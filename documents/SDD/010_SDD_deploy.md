@@ -51,7 +51,7 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
 - **채택 구조**: **방식2(공통 디렉터리 / 단일 소스) + 타입형 manifest**. CLI별 복제(방식1)는 드리프트·멀티마스터 문제로 기각.
 - **배포**: 동일 포맷 자산은 **Junction**(즉시 반영, 관리자 권한 불필요), 단일파일 룰은 **merge-block**, 포맷이 다른 자산만 **transform 핸들러**(단방향·온디맨드·git 커밋).
 - **manifest**: 평면 경로표가 아닌 **`경로 + mode + handler + 조건 + 필드정책`** 타입형 선언. 차이의 약 80%를 선언만으로 흡수, 나머지는 핸들러 위임.
-- **버전관리 호환**: 3개 CLI 모두 git/패키지 기반이라 본 설계와 충돌 없음(§10). **Claude 플러그인 패키징 채택** — repo에 `.claude-plugin/plugin.json` + `marketplace.json`(plugin `source: "./"` 자기참조; rev.7 정정, §10.4.3)을 두어 Claude 네이티브 버전관리 UX까지 동시 충족. 버전 핀은 마켓플레이스 git 추가 단계(ref/sha) + `plugin.json` semver로 수행.
+- **버전관리 호환**: 3개 CLI 모두 git/패키지 기반이라 본 설계와 충돌 없음(§10). **Claude 플러그인 패키징 채택** — repo에 `.claude-plugin/plugin.json` + `marketplace.json`(plugin `source: "./"` 자기참조; rev.7 정정 · [§6]<!--r442098046017-->)을 두어 Claude 네이티브 버전관리 UX까지 동시 충족. 버전 핀은 마켓플레이스 git 추가 단계(ref/sha) + `plugin.json` semver로 수행.
 - **저장소 위치**: `<workspace>\ai_agent_skills` (OneDrive 비동기화 경로 → Junction 안전). remote: `github.com/captainoh/ai_agent_skills`.
 
 ---
@@ -320,7 +320,7 @@ pwsh install/install.ps1
 | 포맷이 다르다 | `adapters/<handler>` + `transform` rule 1개 — **스키마는 바뀌지 않는다** |
 
 > **이것이 타입형 manifest 의 검증 기준이다.** 새 CLI 를 붙일 때
-> **manifest 스키마를 고치지 않아도 되는가** — §2.4 에서 기각한 평면 경로표는 매번 고쳐야 했다.
+> **manifest 스키마를 고치지 않아도 되는가** — [ADR-0003](../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 이 기각한 평면 경로표는 매번 고쳐야 했다.
 
 ---
 
@@ -341,10 +341,10 @@ pwsh install/install.ps1
 사본을 고치고 그 수정이 다음 배포에 사라진다.
 운용은 [`OCD`](../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> `OC-0008` 이 갖는다.
 
-## 6. 버전 관리 전략
+## 6. 버전 관리 전략 [버전관리전략]<!--t442098046017-->
 
 - **저장소 레벨**: semver Git 태그(`v1.3.0`) + `CHANGELOG.md`(최신이 위, 규칙 WP-12[WP-12]<!--r778184272634-->).
-- **Claude 네이티브 레벨 (rev.2, rev.7, rev.17 정정)**: `.claude-plugin/plugin.json`의 semver `version` + `marketplace.json`의 plugin `source: "./"`(자기참조). 버전 핀은 **마켓플레이스를 git URL로 추가하는 단계의 `ref`/`sha`**로 수행(플러그인 source 자체는 상대경로). **로컬 경로(`directory`) 추가 시엔 라이브 로딩**이라 편집/신규가 `/reload-plugins`로 반영된다(§10.4.3 rev.17 — 과거 "cache 스냅샷·릴리스 단위" 기술은 오류). 원격 git URL 추가 시에만 `ref`/`sha` 핀 기반의 "릴리스 단위" 스냅샷 모델이 적용된다. **repo 태그 push 시 `plugin.json.version`도 함께 올린다**(단일 버전 정책).
+- **Claude 네이티브 레벨 (rev.2, rev.7, rev.17 정정)**: `.claude-plugin/plugin.json`의 semver `version` + `marketplace.json`의 plugin `source: "./"`(자기참조). 버전 핀은 **마켓플레이스를 git URL로 추가하는 단계의 `ref`/`sha`**로 수행(플러그인 source 자체는 상대경로). **로컬 경로(`directory`) 추가 시엔 라이브 로딩**이라 편집/신규가 `/reload-plugins`로 반영된다(`§10.4.3` rev.17 — 과거 "cache 스냅샷·릴리스 단위" 기술은 오류). 원격 git URL 추가 시에만 `ref`/`sha` 핀 기반의 "릴리스 단위" 스냅샷 모델이 적용된다. **repo 태그 push 시 `plugin.json.version`도 함께 올린다**(단일 버전 정책).
 - **스킬 레벨**: 각 `SKILL.md` frontmatter `version:` 필드로 개별 추적(Claude 인식, 타 CLI 무시 → 안전).
 - **이식성 1순위 규칙**: 스크립트에 절대경로(`C:/Users/...`, `<data>/...`) 금지. 데이터 경로는 `--input`/`--output` 런타임 인자로만 받는다. (과거 `SKILL_v8`의 이중 하드코딩이 동기화 최대 걸림돌이었음)
 - **CI(후속, GitHub Actions)**: frontmatter 스키마 검사 + 스크립트 lint + `install.ps1 -DryRun` 검증.
@@ -370,7 +370,7 @@ pwsh install/install.ps1
 | CLI 업데이터의 글로벌 폴더 덮어쓰기 | Antigravity가 `plugins/` 관리 | CLI 기본관리 폴더와 분리된 `plugins/local-skills`에 junction |
 | frontmatter 엄격검증 CLI | 추가 키 거부 가능성 | `skill_fm.strip` 정책으로 필터(copy 모드) |
 | transform 비결정성 | LLM 핸들러 산출물 변동 | 단방향·git 커밋·diff 리뷰로 고정 |
-| Codex `/subagents` 커스텀 에이전트 미표시 | `~/.codex/agents/*.toml` 배포는 정상이나 `/subagents` UI에 미노출(원인 미진단, §10.4.5) | 현재는 `Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml"`로 확인. 진단 보류(트랙2) |
+| Codex `/subagents` 커스텀 에이전트 미표시 | `~/.codex/agents/*.toml` 배포는 정상이나 `/subagents` UI에 미노출(원인 미진단 — [ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 「결과」) | 현재는 `Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml"`로 확인. 진단 보류(트랙2) |
 
 ## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다 [범위밖]<!--t957727272078-->
 
@@ -398,7 +398,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 > |---|---|
 > | 각 CLI 의 파일 구조·포맷·버전 추적 (**현재값**) | [`Reference/claude_structure.md`](../Reference/claude_structure.md)<!--r423836016114--> · [`antigravity_structure.md`](../Reference/antigravity_structure.md)<!--r314771297109--> · [`codex_structure.md`](../Reference/codex_structure.md)<!--r543143367129--> |
 > | 파일럿 검증 결과 · 잔여 검증 완료 여부 | [`Integration_Test/results/2026-06-14.md`](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
-> | 현재 배포 매트릭스 | 아래 **§12.5** |
+> | 현재 배포 매트릭스 | 아래 **[§12]<!--r759838578601-->** |
 >
 > **옛 §10.1(실측 포맷 나열)은 삭제했다** — `Reference/` 가 같은 내용을 갖고 있고,
 > 그 절의 Codex 항목(*"에이전트 = YAML"*)은 **[ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 가 정정한 낡은 정보**였다.
@@ -438,7 +438,7 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ---
 
-## 12. 배포 매트릭스 — 현재 설계
+## 12. 배포 매트릭스 — 현재 설계 [배포매트릭스]<!--t759838578601-->
 
 > **조사 기록·기각된 대안은 여기 없다** (2026-07-30 정리).
 >

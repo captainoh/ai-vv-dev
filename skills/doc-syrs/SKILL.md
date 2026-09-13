@@ -16,7 +16,7 @@ description: "SyRS(시스템 요구 명세)를 쓰거나 고칠 때 «무엇이 
 > | SyRS 규격 · ID · `boundary` | [체계](../../documents/documentation_system/041_chain.md)<!--r374333725022--> §4.3 |
 > | **넓히지 않고 신설** | [체계](../../documents/documentation_system/041_chain.md)<!--r374333725022--> §4.3.1 · [ADR-DS-0019](../../documents/documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md)<!--r519473062814--> |
 > | 채택 범위(도구형 조건) | [체계](../../documents/documentation_system/020_scope.md)<!--r885277681207--> §2.1 · [ADR-DS-0003](../../documents/documentation_system/Decisions/ADR-DS-0003_toolform_syrs.md)<!--r653901354896--> |
-> | frontmatter · 머리글 표 · `implements` | [체계](../../documents/documentation_system/050_format.md)<!--r667921356548--> §5.1.1 · §4.2 · §4.2.5 |
+> | frontmatter · 머리글 표 · `implements` | [체계 §5.1.1]<!--r561244327749--> · [체계 §5.2]<!--r703342184161--> · [체계 §5.2.5]<!--r619387331328--> |
 > | **골격보다 최소 실물 · 사건 트리거** | [체계](../../documents/documentation_system/051_checks.md)<!--r480613817871--> §5.6.1 |
 > | 추적성 링크 | [체계](../../documents/documentation_system/050_format.md)<!--r667921356548--> §5.9 |
 > | 검사 코드 | [체계](../../documents/documentation_system/051_checks.md)<!--r480613817871--> §5.6 |
@@ -51,7 +51,7 @@ description: "SyRS(시스템 요구 명세)를 쓰거나 고칠 때 «무엇이 
 
 ---
 
-## 0. 언제 부르나
+## 0. 언제 부르나 [doc-syrs §0]<!--t457232371623-->
 
 | 시점 | 왜 |
 |---|---|
@@ -320,7 +320,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 > [체계](../../documents/documentation_system/041_chain.md)<!--r374333725022--> §4.3.2 이다.
 **너무 넓거나**(§4.3), **설계를 요구로 적었거나**(§1).
 
-### 4.3 구체적으로 · 서로 겹치지 않게 🔴
+### 4.3 구체적으로 · 서로 겹치지 않게 🔴 [doc-syrs §4.3]<!--t329175635634-->
 
 **요구 집합이 갖춰야 할 성질은 둘이다 — «각각이 구체적인가» 와 «서로 겹치지 않는가».**
 둘은 한 뿌리다. 넓은 요구는 반드시 다른 요구를 **덮어** 겹친다.
@@ -469,7 +469,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 > **실물 `OCD` §3 은 「밖」 4행 요약표를 두고 `SR` ID 를 병기하고 있다** — 이 절의 **부분집합 사본**이다.
 > **그 표를 근거로 삼지 않는다.** 요구를 넓히거나 철회할 때 그 표를 함께 고치려 들면 층 규율이 깨진다.
 
-> **체계 §4.2 와 §3.3 이 같은 축을 양쪽에 배정하고 있다** — 앞은 *"OCD 표는 「안 하기로 정했다」만 담는다"*,
+> **[체계 §4.2]<!--r567375572245--> 와 [체계 §4.3]<!--r792946692768--> 이 같은 축을 양쪽에 배정하고 있다** — 앞은 *"OCD 표는 「안 하기로 정했다」만 담는다"*,
 > 뒤는 *"`SyRS` 의 것은 「할 수 있지만 하지 않기로 정한 것」이며 OCD 의 것과 다르다"*.
 > **다르다고 선언해 놓고 같은 것을 둘 다에 두었다.** 층 규율이 그것을 가른다 — 판정은 사람의 몫이다.
 
@@ -493,7 +493,7 @@ source: [README.md, manifest.yaml, install/install.ps1]
 | | 골격 | **최소 실물** |
 |---|---|---|
 | 말하는 것 | *"여기에 무언가 있어야 한다"* | *"여기까지는 확인됐다"* |
-| §4.9 탐지기에 | 🔴 **속임수가 된다** | 정상 |
+| 탐지기에 | 🔴 **속임수가 된다** | 정상 |
 | 원천이 있을 때 | ❌ 쓰지 않는다 | ✅ 쓴다 |
 
 > **골격이 왜 위험한가 — 탐지기를 스스로 끄는 짓이다.**

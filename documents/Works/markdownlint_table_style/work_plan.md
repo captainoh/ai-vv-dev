@@ -120,7 +120,7 @@ tag: t605083661444
 
 **남은 유력 후보는 Obsidian 이었고, Phase 0 이 그것을 확정했다** — 다만 예상과 달랐다.
 
-### 4.1.1 원인 확정 — Obsidian 코어가 아니라 플러그인이다
+### 4.1.1 원인 확정 — Obsidian 코어가 아니라 플러그인이다 [markdownlint_table_style 계획서 §4.1.1]<!--t151073458540-->
 
 **범인은 `Advanced Tables`(`table-editor-obsidian`) 0.23.2 다**(2026-08-10 실증).
 

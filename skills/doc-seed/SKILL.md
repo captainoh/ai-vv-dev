@@ -9,7 +9,7 @@ description: "문서가 «없는» project 에 documentation_system 이 돌 최�
 
 > [!IMPORTANT]
 > **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
-> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/adopt_in_new_workspace.md`<!--r915970382932--> §2·§4 다.
+> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/adopt_in_new_workspace.md`<!--r915970382932--> 의 [seed심기](../../documents/Guide/adopt_in_new_workspace.md)<!--r225416841694--> · [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 절이다.
 > 이 문서는 **그 절차의 실행 순서**이며 서식·명령은 **절 번호로 가리킨다** — 옮겨 적으면 갈라진다(SSOT).
 >
 > 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.
@@ -27,20 +27,20 @@ description: "문서가 «없는» project 에 documentation_system 이 돌 최�
 
 | 시점 | 무엇을 하나 |
 |---|---|
-| 새 project 를 작업공간에 clone 한 **직후** | §1 부터 |
+| 새 project 를 작업공간에 clone 한 **직후** | [doc-seed §1]<!--r266027912267--> 부터 |
 | `check_all` 이 *「seed 를 심으면 이 단계가 살아난다」* 고 알릴 때 | 〃 |
 | *"문서를 어디서부터 만들지"* 싶을 때 | 〃 |
 
 > **먼저 — 이 작업공간에 규격 저장소가 있나.** 없으면 **directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
 > 링크가 없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 **상대 링크**도 서지 않는다.
-> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 갖는다** — 여기 옮겨 적지 않는다.
+> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](../../documents/Guide/adopt_in_new_workspace.md)<!--r279462950301--> 이 갖는다** — 여기 옮겨 적지 않는다.
 
 **부르지 않아도 되는 때** — 그 project 에 `documents/` 가 이미 있다.
 **빈 폴더 하나를 만들려고** 부르지 않는다([체계 §2.1]<!--r675127520621--> 빈 골격 금지).
 
 ---
 
-## 1. 대상인가 먼저 가른다
+## 1. 대상인가 먼저 가른다 [doc-seed §1]<!--t266027912267-->
 
 | 그 project 에 | 부를 것 |
 |---|---|
@@ -81,21 +81,21 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 
 | 🔴 하지 말 것 | 왜 |
 |---|---|
-| **설정 파일이 심어졌다고 여긴다** | seed 는 **문서 골격만** 심는다. 설정은 §4 에서 사람이 둔다 |
-| 심고 **바로 `check_all`** 을 본다 | 생성물 둘을 먼저 만들어야 색인 단계가 산다(§5) |
+| **설정 파일이 심어졌다고 여긴다** | seed 는 **문서 골격만** 심는다. 설정은 [doc-seed §4]<!--r212442170744--> 에서 사람이 둔다 |
+| 심고 **바로 `check_all`** 을 본다 | 생성물 둘을 먼저 만들어야 색인 단계가 산다([doc-seed §5]<!--r574593728217-->) |
 | 사슬 골격을 심고 **트리거를 안 본다** | 도구가 등록하지만 **그 줄을 지우면 골격이 방치된다**([SR-69]<!--r422909862839-->) |
 | 첫 실행의 오류 수백 건을 **도구 탓으로** 본다 | 그 project 가 아직 규격을 안 맞춘 것이다 |
 | 유형을 **AI 가 고른다** | 고르면 그 project 의 구조가 도구의 기본값으로 굳는다 |
 
-**첫째가 가장 크다** — [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §7 이
+**첫째가 가장 크다** — [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [도입한계](../../documents/Guide/adopt_in_new_workspace.md)<!--r338372841596--> 가
 그것을 「알려진 한계」로 적고 있다.
 
 ---
 
-## 4. 설정은 «사람이» 둔다 — seed 가 안 심는다
+## 4. 설정은 «사람이» 둔다 — seed 가 안 심는다 [doc-seed §4]<!--t212442170744-->
 
 **갖출 것은 넷이고 순서가 있다 — 그중 «손으로» 두는 것은 셋이다.** 명령 전문은
-[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §4 가 갖는다.
+[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 이 갖는다.
 
 | # | 무엇 | 없으면 |
 |:-:|---|---|
@@ -111,11 +111,11 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 파일은 선택 사항이라 없어도 되지만, **그 열쇠가 없으면 이행 구간을 뽑을 수 없다**.
 값은 seed 시점의 규격버전을 적는다 — 그 뒤로는 이행이 올린다.
 
-**4번은 손으로 «만들지» 않는다**(2026-09-07 실측) — §5 의 `edition_step.py --done` 이
+**4번은 손으로 «만들지» 않는다**(2026-09-07 실측) — [doc-seed §5]<!--r574593728217--> 의 `edition_step.py --done` 이
 **파일이 없으면 그 열쇠 하나로 새로 만든다.** 사람이 정하는 것은 **값(어느 판인가)** 뿐이다.
 이미 있으면 **그 열쇠만 바꾸므로** 다른 설정을 잃지 않는다.
 그래서 이 절의 제목(*「사람이 둔다」*)은 **1~3번에 걸린다** —
-[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §4 도 「셋」이라 적는다.
+[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 도 「셋」이라 적는다.
 
 **3번에는 템플릿이 없다** — `{"cmd": "<검토기 실행 명령>"}` 한 줄이고 **장치마다 다르다.**
 그 저장소만 검토 대상이면 `--add-dir` 를 붙인다. 실물은 이 저장소의 `.surface_check.json` 을 본다.
@@ -134,7 +134,7 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 | `src_dirs` | 그 project 의 **소스 폴더** | `검사 R4` 가 「없는 심볼」을 무더기로 낸다 |
 | `ref_marks` | 그 저장소의 **식별자 어휘** | 그 계열이 자기 식별자를 무는 **덫**이 된다 |
 | `section_marks` | 절 참조에 **더할 문서 이름** | 그 이름이 표지로 안 쳐져 `검사 R1` 이 문다 |
-| `doc_system_version` | 따라온 **규격버전** | 이행 구간을 뽑을 수 없다 — §4 의 4번 |
+| `doc_system_version` | 따라온 **규격버전** | 이행 구간을 뽑을 수 없다 — [doc-seed §4]<!--r212442170744--> 의 4번 |
 
 - `src_dirs`(2026-09-01 · `DD-RM-25`): 기본값은 `scripts`·`hooks`·`install` 이다.
   실측에서 **154건 중 87%가 오탐**이었다. `check_src_coverage` 가 목록 밖 소스를 알리므로
@@ -145,7 +145,7 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 
 ---
 
-## 5. 심은 뒤 — 생성물을 만들고 검사한다
+## 5. 심은 뒤 — 생성물을 만들고 검사한다 [doc-seed §5]<!--t574593728217-->
 
 ```bash
 python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형> --dry-run
@@ -186,7 +186,7 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project> --add-feature <Un
 | 되돌릴 것이 없다 | `pre-doc-migration` 태그를 먼저 박는다 |
 
 **장치 자체를 세우는 것**(clone·배포기·`session_handoff/`)은 **둘 다 아니다** —
-[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1 이 갖는다.
+[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [장치세우기](../../documents/Guide/adopt_in_new_workspace.md)<!--r508007576606--> 가 갖는다.
 **장치당 한 번**이라 skill 로 두지 않았다.
 
 ---

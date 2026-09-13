@@ -99,7 +99,7 @@ pwsh install/install.ps1 -Prune     # 삭제·개명을 pull 했다면
 
 ## 5. 자산 종류별 절차
 
-### 5.1 신규 스킬 추가
+### 5.1 신규 스킬 추가 [신규스킬추가]<!--t306856030345-->
 
 ```text
 skills/<new_skill>/{SKILL.md, scripts/} 생성

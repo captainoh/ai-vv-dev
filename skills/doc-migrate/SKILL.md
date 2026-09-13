@@ -24,13 +24,13 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 
 | 시점 | 무엇을 하나 |
 |---|---|
-| 문서를 **가진** project 를 이 체계로 들일 때 | §1 부터 |
-| 저장소를 흡수한 뒤 **문서를 재배치**할 때 | 〃 — `subtree-absorb` 다음이다(§6) |
+| 문서를 **가진** project 를 이 체계로 들일 때 | [doc-migrate §1]<!--r659214571794--> 부터 |
+| 저장소를 흡수한 뒤 **문서를 재배치**할 때 | 〃 — `subtree-absorb` 다음이다([doc-migrate §6]<!--r336775625986-->) |
 | *"기존 문서를 어떻게 옮기지"* 싶을 때 | 〃 |
 
 > **먼저 — 이 작업공간에 규격 저장소가 있나.** 없으면 **directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
 > 링크가 없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 **상대 링크**도 서지 않는다.
-> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §1-1 이 갖는다** — 여기 옮겨 적지 않는다.
+> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](../../documents/Guide/adopt_in_new_workspace.md)<!--r279462950301--> 이 갖는다** — 여기 옮겨 적지 않는다.
 
 **부르지 않아도 되는 때** — 그 project 에 `documents/` 가 없다. 그쪽은 [`doc-seed`](../doc-seed/SKILL.md) 다.
 
@@ -45,7 +45,7 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 
 **빈 project 에 이 절차를 밟지 않는다** — [체계 §11.2]<!--r978976547801--> 의 2단계(백업 복사)부터 성립하지 않는다.
 
-## 1. 유형을 «사람이» 고른다
+## 1. 유형을 «사람이» 고른다 [doc-migrate §1]<!--t659214571794-->
 
 **기계가 정하지 않는다.** 유형 판별은 판정이고 판정은 사람의 몫이다(`OCD` §1).
 
@@ -94,13 +94,13 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 1. 외부 참조를 갱신한다 — `README.md`·`CLAUDE.md`·wiki `source:`([체계 §11.2]<!--r978976547801--> 5단계)
 2. `documents_backup/` 을 **지운다** — 남기면 *"어느 쪽이 정본인가"* 가 된다. git 이력에 있다
 3. **설정을 «사람이» 둔다**(2026-09-07) — 옮기는 것만으로는 안 선다.
-   무엇을 두는지는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> §4 가 갖고,
-   `doc-seed` §4 와 **같은 목록**이다 — 기존 문서를 가진 project 도 이 단계를 밟는다.
+   무엇을 두는지는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 이 갖고,
+   [doc-seed §4]<!--r212442170744--> 와 **같은 목록**이다 — 기존 문서를 가진 project 도 이 단계를 밟는다.
    안 두면 `검사 D35` 가 **나중에** 알린다 — 그때는 이미 옮기기가 끝나 있다
 4. `check_all.py` 를 돌린다 — 읽는 법은 `doc-verify` 가 갖는다
 5. **작업 기록은 `doc-work` 가 맡는다** — 이 skill 은 옮기는 절차만 갖는다
 
-## 6. `subtree-absorb` 와 가르는 선
+## 6. `subtree-absorb` 와 가르는 선 [doc-migrate §6]<!--t336775625986-->
 
 | skill | 무엇을 하나 |
 |---|---|

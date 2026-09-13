@@ -44,9 +44,9 @@ project 마다 하나를 고른다
 
 ---
 
-## 1. `OC-0012` — 장치를 세운다 (한 번만)
+## 1. `OC-0012` — 장치를 세운다 (한 번만) [장치세우기]<!--t508007576606-->
 
-### 1-1. 작업공간을 만들고 clone 한다
+### 1-1. 작업공간을 만들고 clone 한다 [작업공간clone]<!--t279462950301-->
 
 ```powershell
 New-Item -ItemType Directory -Force C:\<작업공간>
@@ -165,7 +165,7 @@ python ...\scripts\check_docs.py --root . --print-config
 
 ---
 
-## 2. `OC-0013` — 문서가 «없는» project 에 seed 를 심는다
+## 2. `OC-0013` — 문서가 «없는» project 에 seed 를 심는다 [seed심기]<!--t225416841694-->
 
 ### 2-1. 유형을 «사람이» 고른다
 
@@ -245,7 +245,7 @@ python ...\scripts\check_all.py --root <project> --quiet
 
 ---
 
-## 4. 설정 파일 — 저장소마다 손으로 두는 것
+## 4. 설정 파일 — 저장소마다 손으로 두는 것 [저장소설정]<!--t515235086224-->
 
 **seed 는 설정을 심지 않는다**(§7). 문서 골격만 심으므로 이 절은 **갈래 (2)·(3) 둘 다** 밟는다.
 
@@ -383,7 +383,7 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 
 ---
 
-## 7. 알려진 한계
+## 7. 알려진 한계 [도입한계]<!--t338372841596-->
 
 | 한계 | 내용 |
 |---|---|

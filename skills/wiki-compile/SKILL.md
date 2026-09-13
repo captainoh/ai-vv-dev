@@ -39,7 +39,7 @@ Dev_Wiki 최상위 횡단 층(Pass B)을 운영하는 스킬. 노트 작성·합
 - 모든 명령은 Dev_Wiki에서 `--config ./wiki.config.yaml`로 실행(절대경로 하드코딩 금지). 워크스페이스가 다르면 `--workspace <경로>`.
 - 대상은 `wiki.config.yaml`의 `projects:`에 등록돼 있어야 한다.
 
-## 0-A. ⚠️ 레이아웃 B — 원본은 Dev_Wiki다. 무엇을 하든 **복원부터**
+## 0-A. ⚠️ 레이아웃 B — 원본은 Dev_Wiki다. 무엇을 하든 **복원부터** [레이아웃B복원]<!--t151643249843-->
 
 이 워크스페이스는 **레이아웃 B(스냅샷형)**를 쓴다.
 
@@ -64,7 +64,7 @@ python restore_wiki.py --config ./wiki.config.yaml [--only <name>]   # ★ 모�
 ## 1. 불변 규칙 (반드시 준수)
 - **Diátaxis 분류**: 각 노트 `type`은 `concept|guide|decision|reference|moc` 중 하나. 주제가 아니라 "독자 의도"로 분류(04 §2).
 - **provenance**: 모든 노트 frontmatter에 `source:`(실제 코드/문서 경로). 확인 못 한 내용은 쓰지 말거나 `status: draft`. 추정은 "추정" 명시(환각 방지, 04 §6).
-- **작업 전 복원(레이아웃 B)**: 어떤 시나리오든 `restore_wiki.py`가 **0단계**다(§0-A). 건너뛰면 커밋된 노트가 지워진다.
+- **작업 전 복원(레이아웃 B)**: 어떤 시나리오든 `restore_wiki.py`가 **0단계**다([레이아웃B복원]<!--r151643249843-->). 건너뛰면 커밋된 노트가 지워진다.
 - **편집 방향**: `Dev_Wiki/wiki/projects/*`는 **직접 편집 금지**(다음 sync가 "사본 오염"으로 차단). 편집은 **복원 → 프로젝트 `wiki/`에서 수정 → sync** 순서로. 금고는 *저장소*이지 *편집 대상*이 아니다.
 - **교차 링크**: 통합 vault에서 프로젝트 노트 인용은 전체경로 `[[projects/<name>/...]]`. 일반명(index 등)도 전체경로.
 - **커밋은 사람**. 스킬/LLM은 파일 생성·동기화·리포트까지.
@@ -125,7 +125,7 @@ python sync_wiki.py --config ./wiki.config.yaml --only <name> --check-drift
 ## 참고
 - **채택 레이아웃·운영 사이클·안전장치: `Dev_Wiki/README.md`** (충돌 시 최우선).
 - 상세 절차/트러블슈팅: `Dev_Wiki/documents/architecture_design/11_Workflow.md`(§0-A가 레이아웃 B를 명시).
-- 작성 규칙: 04 / staleness: 10 / 구현: 03. (본문은 레이아웃 A 전제 — §0-A 참고)
+- 작성 규칙: 04 / staleness: 10 / 구현: 03. (본문은 레이아웃 A 전제 — [레이아웃B복원]<!--r151643249843--> 참고)
 
 ## 변경 이력
 - **0.2.0 (2026-07-12)** — 레이아웃 B 명문화 + `restore_wiki.py` 반영.

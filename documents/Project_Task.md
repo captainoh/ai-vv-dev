@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **절 참조 판독기와 태그 도구가 옳은 표기를 틀리게 읽는 여섯 자리를 고친다**(`Q-251`) | 🟡 진행 중 | [work_task](Works/ref_reader_misreads/work_task.md)<!--r163086665015--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -28,7 +28,7 @@ source:
 
 ---
 
-## 1. 왜 둘을 한 묶음으로 두나
+## 1. 왜 둘을 한 묶음으로 두나 [asset_sync 계획서 §1]<!--t793076428541-->
 
 **`sync_all.ps1` 이 `install.ps1` 을 부르는 래퍼**다.
 
@@ -88,11 +88,11 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 
 ## 5. 다음에 손댈 때 함께 볼 것
 
-- `install.ps1` 을 고치면 **`sync_all.ps1` 의 검증·안내가 따라오는지** 본다(§1).
+- `install.ps1` 을 고치면 **`sync_all.ps1` 의 검증·안내가 따라오는지** 본다([asset_sync 계획서 §1]<!--r793076428541-->).
 - 배포 대상을 늘리면 **`manifest.yaml` 등록**을 함께 본다
-  ([`Guide/workflow`](../../../Guide/workflow.md)<!--r812776368279--> §5.1 이 정본).
+  ([신규스킬추가](../../../Guide/workflow.md)<!--r306856030345--> 이 정본).
 - 반영 확인은 **직접 호출**로 한다 — `/skills` 목록은 근거가 못 된다
-  ([`Guide/verify`](../../../Guide/verify.md)<!--r285635143294--> §2-1).
+  ([`Guide/verify`](../../../Guide/verify.md)<!--r285635143294--> 의 [호출로확인](../../../Guide/verify.md)<!--r648752998348-->).
 - **`profiles/` 를 건드리면** [`profile_bootstrap`](../profile_bootstrap/feature_plan.md)<!--r580529733832--> 도 본다 —
   같은 `deploy` Unit 이고 배포 경로가 겹친다.
 

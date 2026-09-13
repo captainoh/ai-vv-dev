@@ -13,7 +13,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2 |
+| **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> |
 | **진척** | [feature_task.md](feature_task.md)<!--r639630780439--> |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
 | **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
@@ -51,7 +51,7 @@ skills/pandoc-slide-optimizer/
 
 ### 2.1 이 저장소에서 **전용 엔진**을 가진 둘 중 하나다
 
-[`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §1.2 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
+[엔진자리](../../../SDD/030_SDD_skills.md)<!--r316439777549--> 가 가르는 축은 **「공유하는가」**다. 이 스킬의 엔진은 **아무도 안 쓴다** —
 문서 체계와 무관한 독립 도구라 저장소 `scripts/` 로 올릴 이유가 없다.
 
 | 무엇 | 이 스킬 |
@@ -68,8 +68,8 @@ skills/pandoc-slide-optimizer/
 ## 3. 다음에 손댈 때 함께 볼 것
 
 - CLI 인식 확인은 **직접 호출**로 한다(`/skills` 목록이 아니라 —
-  [`Guide/verify`](../../../Guide/verify.md)<!--r285635143294--> §2-1).
-- 스킬을 고치면 `manifest.yaml` 등록도 본다([`Guide/workflow`](../../../Guide/workflow.md)<!--r812776368279--> §5.1).
+  [`Guide/verify`](../../../Guide/verify.md)<!--r285635143294--> 의 [호출로확인](../../../Guide/verify.md)<!--r648752998348-->).
+- 스킬을 고치면 `manifest.yaml` 등록도 본다([신규스킬추가](../../../Guide/workflow.md)<!--r306856030345-->).
 
 ---
 

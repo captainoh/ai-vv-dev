@@ -30,7 +30,7 @@ source:
 **포맷이 다른 자산을 옮길 때 그 변환을 맡는다.**
 `manifest.yaml` 의 `transform` rule 이 `handler:` 로 이 폴더를 가리킨다.
 
-**설계는 [SDD_deploy](../../../SDD/010_SDD_deploy.md)<!--r993724034032--> §4(`DD-TM-03`)가 갖는다** —
+**설계는 [DD-TM-03](../../../SDD/010_SDD_deploy.md)<!--r471504244070-->(`DD-TM-03`)가 갖는다** —
 *「포맷이 다르다 → `adapters/<handler>` + `transform` rule 1개 · **스키마는 바뀌지 않는다**」*.
 그것이 타입형 manifest 의 **검증 기준**이다.
 

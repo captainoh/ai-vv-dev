@@ -15,7 +15,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2 「저장소 운용」 |
+| **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> 「저장소 운용」 |
 | **대상** | `subtree-absorb` · `wiki-compile` · `wiki-consult` — **git·위키 운용** |
 | **진척** | [feature_task.md](feature_task.md)<!--r684575233783--> |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -29,7 +29,7 @@ source:
 
 ## 1. 왜 이 셋이 한 묶음인가
 
-**설계가 이미 정했다** — [`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §2.
+**설계가 이미 정했다** — [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084-->.
 *"묶음이 `Implementation/skills/<묶음>/` 의 단위다. 스킬 하나마다 폴더를 만들지 않는다."*
 
 | 스킬 | 무엇을 하나 |
@@ -55,7 +55,7 @@ skills/
 | `wiki-*` | `restore_wiki.py` · `sync_wiki.py` 등 | 🔴 **`Dev_Wiki` 저장소** |
 
 **이 묶음만 남의 저장소 도구를 부른다.**
-[`../../../SDD/030_SDD_skills.md`](../../../SDD/030_SDD_skills.md)<!--r455557823047--> §1.2 가 정한 두 자리
+[엔진자리](../../../SDD/030_SDD_skills.md)<!--r316439777549--> 가 정한 두 자리
 (저장소 `scripts/` · skill 안 `scripts/`) **어느 쪽도 아니다.**
 
 - 결과: **이 저장소만으로 검증할 수 없다** — `Dev_Wiki` 가 있어야 한다.

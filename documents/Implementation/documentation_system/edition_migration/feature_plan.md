@@ -15,7 +15,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 규격이 오를 때 **채택 저장소가 따라오게** 하는 도구 묶음 |
-| **상위** | [`SDD` 문서 체계 설계](../../../SDD/040_SDD_documentation_system.md)<!--r808011663892--> §3.15~§3.19 |
+| **상위** | [DD-DS-18](../../../SDD/040_SDD_documentation_system.md)<!--r816493811618-->~[DD-DS-22](../../../SDD/040_SDD_documentation_system.md)<!--r580151477129--> |
 | **진척** | [feature_task](feature_task.md)<!--r324476485786--> |
 | **산출물** | `gen_migration_table.py` · `edition_step.py` · `check_docs.py` 의 `검사 D35` · `migration_table.md` |
 | **작성자** | Claude (Opus 5, 1M context) |

@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
+import check_answer as A  # noqa: E402
 import check_docs as C  # noqa: E402
 import gen_tags as G  # noqa: E402
 
@@ -102,6 +103,25 @@ def test_r1_still_catches_the_same_words_without_a_key(tmp_path: Path) -> None:
 def test_r1_marks_inside_an_alias_still_cover_the_next_number(tmp_path: Path) -> None:
     """대조군 — 별명 안의 표지는 «읽는 쪽» 에는 남는다. `[체계 §5.2]<!--r…-->·§4.4` 의 둘째."""
     assert _r1(tmp_path, "형식은 [체계 §5.2]<!--r123456789012-->·§4.4 가 갖는다.\n") == []
+
+
+def test_answer_check_is_silent_inside_keyed_aliases() -> None:
+    """답변도 같다 — 작업 원칙 `WP-29` 가 문서와 답변을 한 규칙으로 말한다(C 에서 넓힌 범위)."""
+    for text in ("절차는 [doc-work §2.7]<!--r123456789012--> 이 갖는다.",
+                 "절차는 [doc-work §2.7](../skills/doc-work/SKILL.md)<!--r123456789012--> 이 갖는다.",
+                 "환기는 [H3코드환기]<!--r123456789012--> 가 낸다."):
+        assert A.measure(text)["bare_refs"] == [], text
+
+
+def test_answer_check_does_not_let_a_hidden_number_eat_the_mark_distance() -> None:
+    """숨은번호는 화면에 없다 — `[체계 §5.2]<!--r…-->·§4.4` 의 둘째가 표지를 잃으면 안 된다."""
+    assert A.measure("형식은 [체계 §5.2]<!--r123456789012-->·§4.4 가 갖는다.")["bare_refs"] == []
+
+
+def test_answer_check_still_catches_the_same_words_without_a_key() -> None:
+    """대조군 — 답변에서도 열쇠가 없으면 운다."""
+    got = A.measure("절차는 doc-work §2.7 이 갖고 환기는 H3 가 낸다.")["bare_refs"]
+    assert len(got) == 2, got
 
 
 # ── 2. `D15` — 앞머리 빈 자기 절 별명은 겹침으로 세지 않는다 ─────────────────

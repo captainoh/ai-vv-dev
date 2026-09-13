@@ -273,5 +273,9 @@
     "documents/documentation_system/041_chain.md": "68eddbf5fab57f4a476d1b0993b9a54070ae73e0166d76f549c753d5803709f9",
     "documents/documentation_system/042_non_chain.md": "45bb10f9a24587bc439c4f7fc78da43f1b35f4f0488b67d76e6b8f15dd454fa2",
     "documents/documentation_system/050_format.md": "5189b8d5ea166bbc34bf3b299c700b5c200676691d5765179b265ba262fc1b50"
+  },
+  "documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md": {
+    "scripts/check_docs.py": "b17a5606e8f450393609df04d0f65dd7a087024612d3bee0455ea58a461c04fe",
+    "hooks/doc_check_notice.py": "a444d8db222eab5eab905871027fb7816dc4517ff6b1243e45c0d2659ae25848"
   }
 }

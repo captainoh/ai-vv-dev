@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **절이 이사해도 참조가 조용히 틀리지 않게 한다** — 설계 | 🟡 진행 중 | [work_task](Works/section_ref_recurrence/work_task.md)<!--r626286780964--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

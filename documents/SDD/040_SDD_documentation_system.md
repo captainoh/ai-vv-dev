@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-07
+updated: 2026-09-13
 status: reviewed
 tag: t808011663892
 implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
@@ -944,11 +944,13 @@ subtree 둘이 열두 판 밀린 채 남은 적이 있다(2026-09-10).
 | 작성 **예시** | [`templates.md`](../documentation_system/templates.md)<!--r822565670541--> |
 | **왜 그 규칙인가**(개별) | [`Decisions/`](../documentation_system/Decisions/README.md)<!--r806028383998--> **13건** |
 | 도입·마이그레이션 절차 | [`110_adoption.md`](../documentation_system/110_adoption.md)<!--r151825951950--> |
-| **도구의 «내부 구조»** | [`SDD_tag_tool`](050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`10` |
+| **도구의 «내부 구조»** | [`SDD_tag_tool`](050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`11` |
 
 ---
 
 ## 변경이력
+
+- **2026-09-13** — 도구 내부 구조 포인터의 범위를 `DD-TT-01`~`11` 로 고쳤다 — `SDD_tag_tool` §13 신설(`DD-TT-11`).
 
 - **2026-09-07 (3차)** — **§3.16 의 첫 알림을 「이행 도구 자신」에서 «`검사 D35` + 이행 도구» 로 고쳤다**(사용자 결정).
   🔴 **파일과 열쇠를 안 갈랐던 것이 잘못이었다** — 「선택 사항인 파일을 울리면 규율이 깨진다」는

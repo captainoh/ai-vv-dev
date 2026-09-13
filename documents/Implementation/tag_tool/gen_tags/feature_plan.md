@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-12
+updated: 2026-09-13
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11]
@@ -14,7 +14,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [`SDD` Tag 도구 설계](../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`10` |
+| **상위** | [`SDD` Tag 도구 설계](../../../SDD/050_SDD_tag_tool.md)<!--r400381723350--> — 이행하는 항목은 frontmatter `implements` 가 갖는다 |
 | **진척** | [feature_task.md](feature_task.md)<!--r767435030204--> |
 | **산출물** | [`scripts/gen_tags.py`](../../../../scripts/gen_tags.py) |
 
@@ -55,6 +55,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-09-13** — 머리글 「상위」 행에서 `DD-TT-01`~`10` 범위를 걷었다 — 설계에 `DD-TT-11` 이 생겨 `검사 D19` 가 울었는데, 이 Feature 는 아직 그것을 이행하지 않는다. 이행 항목은 frontmatter `implements` 가 갖는다.
 
 - **2026-09-12** — [Phase 39](feature_task/phase_39.md)<!--r456634008383--> — **`metrics` 를 생성물 목록에 넣었다**(`v8.213`). `Q-114` 를 닫았다.
   음성 대조로 갈랐다 — 면제가 있으면 안 붙고 없으면 붙는다.

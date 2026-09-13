@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-10
+updated: 2026-09-13
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -9,7 +9,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-46, SR-47, SR-48, SR-55, SR-62, SR-64, SR-65, SR-72, SR-73,
              SR-74, SR-75, SR-76, SR-77, SR-96, SR-97, SR-98,
              SR-99, SR-100, SR-101, SR-103,
-             SR-105, SR-106, SR-110, SR-111, SR-112, SR-80]
+             SR-105, SR-106, SR-110, SR-111, SR-112, SR-80, SR-115, SR-116]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -44,7 +44,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 > **절 번호가 어느 파일인지는 §7 대응표가 알려 준다.**
 
 > **설계 항목 ID 는 «절 제목» 에 있다**([체계 §5.2.5]<!--r619387331328-->) — 이 설계의 접두는 `RM` 이고
-> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-48`** 다(2026-09-09 실측). **가리켜지는 절만** 갖는다.
+> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-50`** 다(2026-09-13 실측). **가리켜지는 절만** 갖는다.
 
 ---
 
@@ -74,6 +74,7 @@ documents/SDD/
     ├─ 160_skill_tag_layer.md §16             skill 의 Tag 층 — 닻 자리·사본 변환·검사 `D47`
     ├─ 170_spec_example.md §17               규격의 «자기 예시» — 판정기를 빌린다 · 검사 `D49`
     ├─ 180_harness_port.md §18               감시를 여러 harness 로 — 어댑터 셋 · 되먹임 사상 · 차례
+    ├─ 190_doc_plain_ref.md §19              문서의 평문 절 참조 — 한 판독기 · 할 일 셋 · 새로 쓴 줄
     ├─ 980_glossary.md       용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
@@ -101,6 +102,7 @@ documents/SDD/
 | §16 | skill 의 Tag 층 — 닻 자리 · 사본 변환 · 검사 `D47` | [160_skill_tag_layer](020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515--> |
 | §17 | 규격의 «자기 예시» — 판정기를 빌린다 · 검사 `D49` | [170_spec_example](020_SDD_rule_monitoring/170_spec_example.md)<!--r242861919969--> |
 | §18 | 감시를 여러 harness 로 — 어댑터 셋 · **되먹임 사상** · 쓰기 자리 · 차례 | [180_harness_port](020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> |
+| §19 | 문서의 평문 절 참조 — **한 판독기**로 `검사 R2`·`D22` 를 넓힌다 · 할 일 셋 · **새로 쓴 줄만** 되먹인다 | [190_doc_plain_ref](020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다([체계 §5.7.1]<!--r674405830696-->).

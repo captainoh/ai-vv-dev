@@ -88,7 +88,7 @@ python -m py_compile scripts/check_answer.py
 
 ---
 
-## 7. 2단계 — 파일 분할 (2026-08-06 착수)
+## 7. 2단계 — 파일 분할 (2026-08-06 착수) [sdd_rule_monitoring_split 계획서 §7]<!--t564994713743-->
 
 ### 7.1 실측 — 착수 시점
 

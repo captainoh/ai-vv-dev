@@ -422,6 +422,7 @@ tag: t489237488650
 | `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |
 | `ref_marks_gap_and_stock` | [어휘 축의 짝을 세우고 남은 재고를 걷었다](ref_marks_gap_and_stock/walkthrough.md)<!--r212800368675--> | 2026-09-11 |
 | `ref_marks_per_repo` | [표지 사전을 저장소가 넓히게 한다](ref_marks_per_repo/walkthrough.md)<!--r717878239041--> | 2026-09-02 |
+| `ref_reader_misreads` | [절 참조 판독기와 태그 도구가 옳은 표기를 틀리게 읽는 여섯 자리를 고친다 — 결과](ref_reader_misreads/walkthrough.md)<!--r252732197084--> | 2026-09-14 |
 | `reform_scope_reversal` | [규정이 바뀌면 «그때» 전면 개편한다](reform_scope_reversal/walkthrough.md)<!--r477808439177--> | 2026-08-19 |
 | `register_antigravity_skill` | [최종 결과 보고서: Antigravity 스킬 등록 완료](register_antigravity_skill/walkthrough.md)<!--r389186599788--> | 2026-06-13 |
 | `regression_test_requirement` | [회귀 시험을 요구로 올린다](regression_test_requirement/walkthrough.md)<!--r229010749532--> | 2026-08-17 |

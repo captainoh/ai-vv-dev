@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-06
+updated: 2026-09-14
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15]
@@ -56,6 +56,8 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-09-14** — [Phase 6](feature_task/phase_06.md)<!--r733457348617--> — 규칙 파일 빈 껍데기를 심고 예시 닻을 옮기지 않는다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 
 - **2026-09-06** — **본보기의 «링크» 도 심으면 깨진다**(예정 `Q-216` ·
   [`doc_checker` Phase 203](../../rule_monitoring/doc_checker/feature_task/phase_203.md)<!--r391062695921-->).

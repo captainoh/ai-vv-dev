@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-13
+updated: 2026-09-14
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
@@ -48,6 +48,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-14** — [Phase 224](feature_task/phase_224.md)<!--r437573962771--> — 로그 인자 없이 시간 초과로 끝나면 그 열쇠를 안내한다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 
 - **2026-09-13** — [Phase 223](feature_task/phase_223.md)<!--r417370261731--> — 검토자가 자기 Stop hook 으로 검토를 다시 부르는 **순환을 끊고**, 몫 소진(`429`)을 첫 줄에서 알아채 초기화까지 부르지 않는다(`Q-247` · [검토자순환차단]<!--r518019415053-->).
 

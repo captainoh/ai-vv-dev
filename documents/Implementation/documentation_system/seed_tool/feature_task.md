@@ -29,6 +29,7 @@ tag: t846729299149
 | 3 | [`seed_docs.py` (2026-08-29)](feature_task/phase_03.md)<!--r853920255049--> | 🟢 |
 | 4 | [`--add-feature` (2026-08-29)](feature_task/phase_04.md)<!--r157686432770--> | 🟢 |
 | 5 | [module형의 `Project_Task` 를 조건부로 돌렸다 (2026-09-02)](feature_task/phase_05.md)<!--r285914043504--> | 🟢 |
+| 6 | [규칙 파일 빈 껍데기를 심고, 예시 닻을 옮기지 않는다 (2026-09-14)](feature_task/phase_06.md)<!--r733457348617--> | 🟢 |
 
 ## 변경이력
 

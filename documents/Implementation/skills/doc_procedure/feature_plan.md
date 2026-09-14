@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-11
+updated: 2026-09-14
 status: draft
 tag: t682138365086
 source:
@@ -145,6 +145,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-14** — [Phase 199](feature_task/phase_199.md)<!--r107670069296--> — 설정과 Tag 명령을 `doc-seed`·`doc-migrate` 실행 순서 안으로 들이고 `doc-work` §1.7 에 사람 칸 걸음을 더했다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 
 - **2026-09-10 (4차)** — [Phase 194](feature_task/phase_194.md)<!--r238977784240--> — **이행 구간의 커밋을 AI 에게 위임한다.**
   `doc-edition` §7.1 을 신설하고 §6 흐름도·§7 7번·§11·`description` 을 맞췄다.

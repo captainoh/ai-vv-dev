@@ -114,18 +114,18 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | ---------------------- | ------------------------------------------------------------- |
 | `git commit`·`push`    | 작업 원칙 [WP-3.11] — **AI 는 메시지 권고안만** 낸다                        |
 | 유형 판정(제품형·module형·도구형) | _「이 project 가 무엇인가」_ 는 **코드에 답이 없다**                          |
-| 설정 파일 셋                | `.gitattributes`·`change_contract.yaml`·`.surface_check.json` |
+| 표면 검토기 **명령의 값**      | 검토기와 그 경로가 장치마다 다르다 — 자리와 차례는 [doc-seed §5]<!--r574593728217--> 가 갖고 **값은 그 장치의 사람이** 정한다(2026-09-14) |
 | 검토기 지적의 **채택 여부**      | _「충분히 고쳤나」_ 는 읽어야 안다([SR-28])                                 |
 ####   documentation_system 설정 파일들
 확인은 `scripts/check_docs.py --print-config`
 
 | 파일                               | 기본값이 있나            | 담당          |
 | -------------------------------- | ------------------ | ----------- |
-| `documents/change_contract.yaml` | 있다 — `rules: []`   | 사람          |
+| `documents/change_contract.yaml` | 있다 — `rules: []`   | `seed_docs.py` · 옮기기는 `doc-migrate` 순서 |
 | `.markdownlint.jsonc`            | 있다 — `MD060` 만 끈다  | Tool에 의해 생성 |
 | `.doccheck.json`                 | 열쇠 하나만             | Tool에 의해 생성 |
-| `.gitattributes`                 | 없다 — 범위가 저장소마다 다르다 | 사람          |
-| `.surface_check.json`            | 없다 — 장치 절대경로다      | 사람          |
+| `.gitattributes`                 | 없다 — 범위가 저장소마다 다르다 | `doc-seed`·`doc-migrate` 순서 — 맨 먼저 · 단독 커밋 |
+| `.surface_check.json`            | 없다 — 장치 절대경로다      | `doc-seed` 순서 — 값은 그 장치의 사람 · git 제외 |
 ####   .doccheck.json 으로 바꾸는 것
 
 | 열쇠             | 기본값                         | 안 두면                  |

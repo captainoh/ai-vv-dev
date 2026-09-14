@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-14
-status: draft
+status: closed
 tag: t286114324414
 ---
 
@@ -10,9 +10,10 @@ tag: t286114324414
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Project_Task` 예정의 `Q-250` — 이 작업으로 닫는다. 곁가지 `Q-253`(`--rename` 이 사람 칸을 지운다)은 **등록만** 한다 |
+| **대기열** | `Project_Task` 예정의 `Q-250` — 이 작업으로 닫는다. 곁가지 둘은 **등록만** 한다(아래 «범위») |
 | **변경 대상** | 031_hook_doc.md §3.11.2<!--r518019415053--> · 040_SDD_documentation_system.md §3.10<!--r612952399365--> · §3.11<!--r190707131827--> · 030_SDD_skills.md §5.1<!--r394192543430--> · §5.2<!--r230790445721--> · skill 여섯 · Guide 둘 · `seed_docs.py` · `check_surface.py` · `check_all.py` |
 | **판 올림** | 마감 때 판정한다 — 따르는 쪽 할 일은 이미 `v8.215` 행에 있다 |
+| **성격** | **조율형** — 자리가 다섯이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 아래 «조율표» 절 · 마감 때 바로잡았다 |
 | **진척** | [work_task.md](work_task.md)<!--r669693405082--> · 결과는 [walkthrough](walkthrough.md)<!--r923299276981--> |
 
 ---
@@ -82,6 +83,18 @@ Guide 에만 있는 명령은 실험에서 아무도 안 돌렸고, [doc-seed §
 **기준선 둘은 (b) 가 맞다** — `adopt_in_new_workspace` 가 «읽은 뒤에 찍는다» 로 정하고, seed 시점에는 읽을 것이 없다.
 **`change_contract.yaml` 은 (a)·(b) 둘 다 선다** — 이 판단을 설계 층 검토에서 받는다.
 
+## 4.2 조율표 ([체계 §4.8.8]<!--r135776853986-->)
+
+| 단계 | 무엇 | 자리 |
+|:-:|---|---|
+| **C·E** | seed 예시 닻 · 규칙 파일 빈 껍데기 | [`seed_tool` Phase 6](../../Implementation/documentation_system/seed_tool/feature_task/phase_06.md)<!--r733457348617--> |
+| **E** | `check_all` 4단계 모양 · 요약 `검사 D35` · `discover()` | [`doc_checker` Phase 226](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_226.md)<!--r511195781241--> |
+| **E** | 시간 초과의 로그 열쇠 안내 | [`surface_checker` Phase 224](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_224.md)<!--r437573962771--> |
+| **F** | skill 실행 순서 · 사람 칸 · ID 문서명 | [`doc_procedure` Phase 199](../../Implementation/skills/doc_procedure/feature_task/phase_199.md)<!--r107670069296--> |
+| A·B·D·G | 착수 · 설계 층 · Guide · 재실험 · 마감 | **여기**(이 폴더) |
+
+**마감 때 세웠다** — 착수에서 자리를 «하나» 로 봤다(walkthrough §3.6).
+
 ## 5. 단계
 
 | Phase | 무엇 | 멈춤 |
@@ -117,7 +130,17 @@ python scripts/check_all.py --root .
 
 Phase 마다 한 커밋이다. 도구 두 줄은 그 커밋만 되돌리면 종전 문구로 돌아간다.
 
+## 9. 결과
+
+**빈 project 에서 `doc-seed` 순서만 밟아 설정 넷과 Tag 가 섰다** — §5 의 판정 기준을 채웠다.
+계획과 달라진 것은 셋이다 — `SDD` §3.10 이 도구와 이미 갈라져 있었고, `CHANGELOG.md` 가 이름만 같은 두 종류였으며,
+Tag 사람 칸의 auto 를 「수동」 으로 두는 것을 계획이 빠뜨렸다. 원인과 교훈은 [walkthrough](walkthrough.md)<!--r923299276981--> 가 갖는다.
+
+**판을 올리지 않는다** — 따르는 저장소 넷에서 오늘 달라지는 것이 없다(근거는 walkthrough §5).
+
 ## 변경이력
+
+- **2026-09-14** — 마감. 「결과」 절을 더하고 `closed` 로 바꿨다.
 
 - **2026-09-14** — 신설. `Q-250` 에 답변-78·79 의 발견을 합쳐 착수했다.
 

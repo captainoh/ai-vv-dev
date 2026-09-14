@@ -77,7 +77,7 @@ B 에 섞인 사슬 문서도 같은 규칙으로 나눈다.
 |---|---|
 | `triangle_game` · `md_to_video` 의 정정 | 각자 `v8.214`·`v8.215` 를 밟은 뒤 |
 | 박제(`Changelog` · `Decisions` · `Analysis` · `walkthrough`) | 알림도 오지 않고 고치지 않는다 |
-| 표면 검토 설정 안내 | [Q-250]<!--r839037694176--> |
+| 표면 검토 설정 안내 | [Q-250](../../Project_Task/completed_511_540/entry_2026-09-14_new_repo_settings.md)<!--r839037694176--> |
 
 ## 6. 결과 (2026-09-13)
 

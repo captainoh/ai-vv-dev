@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-13
+updated: 2026-09-14
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-14 (2차)** — [Phase 226](feature_task/phase_226.md)<!--r511195781241--> — `check_all` 4단계를 «모양» 으로 건너뛰고 요약에 `검사 D35` 한 줄. 그 코드가 `check_all.py` 에 살아 `DD-DS-14` 를 `implements` 에 더했다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 
 - **2026-09-14** — [Phase 225](feature_task/phase_225.md)<!--r621374691736--> — 옳은 표기를 틀리게 읽던 판독 넷을 고쳤다 — `검사 R1`·`D51` 이 열쇠 붙은 별명 안을 안 찾고 · `D15` 겹침이 `[§N]` 을 안 세고 · 판독기가 «열쇠가 먼저» 문서를 정하고 · `R2` 가 생성물을 안 보고 · 제목 번호 뒤에 점·공백이 와야 절이다(`Q-251`).
 

@@ -10,7 +10,7 @@ tag: t634557332341
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | `documentation_system/templates.md` · `documentation_system/980_glossary.md` · `profiles/workspace/CLAUDE.template.md` 작업 원칙 WP-3.6<!--r465709526470--> · `scripts/check_docs.py` · `scripts/normalize_frontmatter.py` · `doc_checker` 계획서 |
+| **변경 대상** | `documentation_system/templates.md` · `documentation_system/980_glossary.md` · `profiles/workspace/CLAUDE.template.md` 작업 원칙 WP-3.6<!--r465709526470--> · `scripts/check_docs.py` · `scripts/normalize_frontmatter.py` · `doc_checker` 계획서 · `skills/doc-work` §2.3<!--r546520212205--> |
 | **대기열** | [Q-252]<!--r334231163307--> |
 | **진척** | [work_task.md](work_task.md)<!--r230542356056--> · 결과는 [walkthrough](walkthrough.md)<!--r377822185255--> |
 | **성격** | **조율형** — 자리가 넷이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 아래 «조율표» 절 |
@@ -56,6 +56,7 @@ tag: t634557332341
 | **D** | 작업 원칙 WP-3.6 템플릿 · 부트스트랩 | `profile_bootstrap` Phase 10 |
 | **E** | `check_docs.py` 허용 키 · 머리 주석 · 문서 문자열 · 계획서 제목 번호 | `doc_checker` Phase 227 |
 | **E** | `normalize_frontmatter.py` 허용 키 | `helpers` Phase 6 |
+| **E** | [doc-work §2.3]<!--r546520212205--> «흡수한 module» 문단 — B 에서 더했다 | `doc_procedure` Phase 201 |
 | A·B·F·G·H | 착수 · 판정 · 실측 · 판 판정 · 마감 | **여기**(이 폴더) |
 
 **Phase 번호는 착수 때 각 Feature 의 최신 번호 + 1 로 확인했다**(2026-09-14).
@@ -95,6 +96,8 @@ tag: t634557332341
 ---
 
 ## 변경이력
+
+- **2026-09-14 (2차)** — B 판정 검토를 받아 범위를 넓혔다 — `doc-work` §2.3 의 같은 옛 규칙(`doc_procedure` Phase 201) · 용어집 `done/` 행. `검사 R3` 결손은 대기열로 보낸다.
 
 - **2026-09-14** — 계획을 세웠다.
 

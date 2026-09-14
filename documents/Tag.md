@@ -228,7 +228,7 @@ tag: t299259570106
 | DD-DS-23 | `248439000725` | DD-DS-23 |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.20 판을 올릴지는 «규격» 이 정한다 — (DD-DS-… | 1 |
 | DD-DS-24 | `767947235580` | DD-DS-24 |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.21 «왜 다른가» 는 합류가 필요한지로 가른다 — (D… | 11 |
 | DD-DS-25 | `137970784710` | DD-DS-25 |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.22 «담김» 은 split 기준 공통 조상에서 «내용»… | 3 |
-| DD-DS-26 | `417703353842` | DD-DS-26 |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.23 보낸 뒤 «기준점» 을 옮긴다 — (DD-DS-26) | 4 |
+| DD-DS-26 | `417703353842` | DD-DS-26 |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 3.23 보낸 뒤 «기준점» 을 옮긴다 — (DD-DS-26) | 5 |
 | DD-RM-01 | `711883871262` | DD-RM-01 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 24 |
 | DD-RM-02 | `725022693428` | DD-RM-02 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 3 |
 | DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 36 |
@@ -344,7 +344,7 @@ tag: t299259570106
 | OC-0013 | `569795094030` | OC-0013 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0013 · 빈 project 에 seed 를 심는다 | 25 |
 | OC-0014 | `576518128301` | OC-0014 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0014 · 문서를 가진 project 를 체계로 옮긴다 | 9 |
 | OC-0015 | `424111690187` | OC-0015 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0015 · 다중 project 운영 — 나란히 둔 저… | 31 |
-| OC-0016 | `812783168718` | OC-0016 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 38 |
+| OC-0016 | `812783168718` | OC-0016 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 39 |
 | OC-0017 | `178794841090` | OC-0017 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0017 · module을 품은 저장소와 module … | 22 |
 | OC-0018 | `645030123654` | OC-0018 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0018 · 일반 project 가 규격 저장소의 절을… | 10 |
 | OC-0019 | `488470910633` | OC-0019 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0019 · Top 에서 고친 module 문서를 단독… | 5 |
@@ -494,7 +494,7 @@ tag: t299259570106
 | SR-118 | `253011835071` | SR-118 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-118 · 소스 주석의 절 참조도 «숨은번호 없이» 적… | 26 |
 | SR-119 | `150145352779` | SR-119 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-119 · 소스에 새로 쓴 숨은번호 없는 절 참조는 «… | 13 |
 | SR-12 | `581489737230` | SR-12 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-12 · 실패는 이른 시점에 분명하게 드러난다 | 3 |
-| SR-120 | `795137169398` | SR-120 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-120 · 견줌은 «이미 담긴 갈림» 을 가른다 | 10 |
+| SR-120 | `795137169398` | SR-120 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-120 · 견줌은 «이미 담긴 갈림» 을 가른다 | 14 |
 | SR-121 | `609022699875` | SR-121 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-121 · 되돌려 보낸 변경은 다음 합류에서 «상대의 … | 6 |
 | SR-13 | `848351712714` | SR-13 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-13 · 배포·적용 결과를 기계가 점검할 수 있다 | 14 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 23 |
@@ -1378,9 +1378,9 @@ tag: t299259570106
 | feature_task | `344324237103` |  |  | 수동 | [feature_task.md](Implementation/rule_monitoring/doc_checker/feature_task.md) | (파일) | 52 |
 | feature_task | `444593284832` |  |  | 수동 | [feature_task.md](Implementation/deploy/profile_bootstrap/feature_task.md) | (파일) | 4 |
 | feature_task | `639630780439` |  |  | 수동 | [feature_task.md](Implementation/skills/pandoc_slide/feature_task.md) | (파일) | 1 |
-| feature_task | `662879854391` |  |  | 수동 | [feature_task.md](Implementation/skills/doc_procedure/feature_task.md) | (파일) | 18 |
+| feature_task | `662879854391` |  |  | 수동 | [feature_task.md](Implementation/skills/doc_procedure/feature_task.md) | (파일) | 17 |
 | feature_task | `680742804093` |  |  | 수동 | [feature_task.md](Implementation/rule_monitoring/hooks/feature_task.md) | (파일) | 42 |
-| feature_task | `684575233783` |  |  | 수동 | [feature_task.md](Implementation/skills/repo_ops/feature_task.md) | (파일) | 4 |
+| feature_task | `684575233783` |  |  | 수동 | [feature_task.md](Implementation/skills/repo_ops/feature_task.md) | (파일) | 3 |
 | feature_task | `717772834647` |  |  | 수동 | [feature_task.md](Implementation/rule_monitoring/answer_checker/feature_task.md) | (파일) | 5 |
 | feature_task | `766860068899` |  |  | 수동 | [feature_task.md](Implementation/rule_monitoring/relation_checkers/feature_task.md) | (파일) | 23 |
 | feature_task | `767435030204` |  |  | 수동 | [feature_task.md](Implementation/tag_tool/gen_tags/feature_task.md) | (파일) | 10 |
@@ -1477,6 +1477,7 @@ tag: t299259570106
 | phase_06 | `955806639440` |  |  | 수동 | [phase_06.md](Implementation/skills/doc_procedure/feature_task/phase_06.md) | (파일) | 3 |
 | phase_06 | `979709252411` |  |  | 수동 | [phase_06.md](Implementation/documentation_system/doc_rules/feature_task/phase_06.md) | (파일) | 2 |
 | phase_06_phase_candidate | `724246464008` |  |  | 수동 | [phase_06_phase_candidate.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_06_phase_candidate.md) | (파일) | 2 |
+| phase_07 | `141449996884` |  |  | 수동 | [phase_07.md](Implementation/skills/repo_ops/feature_task/phase_07.md) | (파일) | 5 |
 | phase_07 | `189434838864` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/seed_tool/feature_task/phase_07.md) | (파일) | 3 |
 | phase_07 | `253807689126` |  |  | 수동 | [phase_07.md](Implementation/tag_tool/gen_tags/feature_task/phase_07.md) | (파일) | 2 |
 | phase_07 | `588579989662` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/doc_rules/feature_task/phase_07.md) | (파일) | 1 |
@@ -1742,6 +1743,7 @@ tag: t299259570106
 | phase_200 | `556972020324` |  |  | 수동 | [phase_200.md](Implementation/skills/doc_procedure/feature_task/phase_200.md) | (파일) | 5 |
 | phase_201 | `466794248731` |  |  | 수동 | [phase_201.md](Implementation/skills/doc_procedure/feature_task/phase_201.md) | (파일) | 5 |
 | phase_201 | `861589165881` |  |  | 수동 | [phase_201.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_201.md) | (파일) | 3 |
+| phase_202 | `439101802648` |  |  | 수동 | [phase_202.md](Implementation/skills/doc_procedure/feature_task/phase_202.md) | (파일) | 5 |
 | phase_202 | `842383365325` |  |  | 수동 | [phase_202.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_202.md) | (파일) | 4 |
 | phase_203 | `391062695921` |  |  | 수동 | [phase_203.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_203.md) | (파일) | 5 |
 | phase_204 | `814505833525` |  |  | 수동 | [phase_204.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_204.md) | (파일) | 7 |
@@ -1955,7 +1957,7 @@ tag: t299259570106
 | skillization 계획서 §4 | `511337892158` | skillization 계획서 |  | 자동 | [work_plan.md](Works/skillization/work_plan.md) | 4. 공용 스크립트 — `check_docs.py` | 1 |
 | subtree-absorb §0.1 | `546892096913` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 0.1 🔴 착수 전에 정할 것 — **push-back 할 … | 2 |
 | subtree-absorb §2 | `738202897982` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 2. 절차 | 2 |
-| subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 9건 — 전부 실측이다 | 2 |
+| subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 10건 — 전부 실측이다 | 2 |
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
@@ -2398,7 +2400,7 @@ tag: t299259570106
 | work_plan | `336863453420` |  |  | 수동 | [work_plan.md](Works/sdd_unit_placement/work_plan.md) | (파일) | 5 |
 | work_plan | `349467653174` |  |  | 수동 | [work_plan.md](Works/deployed_asset_reach/work_plan.md) | (파일) | 6 |
 | work_plan | `349548578682` |  |  | 수동 | [work_plan.md](Works/edition_bump_rule/work_plan.md) | (파일) | 7 |
-| work_plan | `350054920577` |  |  | 수동 | [work_plan.md](Works/roundtrip_contained_divergence/work_plan.md) | (파일) | 9 |
+| work_plan | `350054920577` |  |  | 수동 | [work_plan.md](Works/roundtrip_contained_divergence/work_plan.md) | (파일) | 13 |
 | work_plan | `351409696975` |  |  | 수동 | [work_plan.md](Works/sdd_design_principles/work_plan.md) | (파일) | 2 |
 | work_plan | `354798456752` |  |  | 수동 | [work_plan.md](Works/declaration_kind_split/work_plan.md) | (파일) | 0 |
 | work_plan | `354852018361` |  |  | 수동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | (파일) | 5 |
@@ -3053,7 +3055,7 @@ tag: t299259570106
 | 차단칸 | `296354713109` | 차단칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 차단 요소 칸은 세 값으로 시작한다 (2026-08-25 ·… | 0 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1198 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1199 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](documentation_system/010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11. 도입과 마이그레이션 | 8 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](documentation_system/110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

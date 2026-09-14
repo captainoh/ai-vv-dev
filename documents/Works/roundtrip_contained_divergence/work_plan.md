@@ -106,8 +106,8 @@ Feature Phase 는 만들 때 「자리」 칸을 그 Phase 파일 링크로 바�
 | 2 | [OC-0026]<!--r432672906778--> 3단계 «왜 다른가» 에 담긴 갈림 · 「어긋날 때」 · 전제 — 검토 | [OCD](../../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> |
 | 3 | 신설 판정 — 담긴 갈림 · 이미 주고받은 변경을 다시 묻지 않음 — 검토 | [SyRS](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> |
 | 4 | 담김 판정 · `--rejoin` — [DD-DS-24]<!--r767947235580--> 절을 넓힐지 새 절인지 — 검토 | [SDD_documentation_system](../../SDD/040_SDD_documentation_system.md)<!--r808011663892--> |
-| 5 | `subtree-absorb` 함정 5 · 기준점 함정 · 판 절 갈래 | [repo_ops](../../Implementation/skills/repo_ops/feature_task.md)<!--r684575233783--> 새 Phase |
-| 6 | `doc-edition` «다 밟은 뒤» 절에 «갈렸다» 갈래 | [doc_procedure](../../Implementation/skills/doc_procedure/feature_task.md)<!--r662879854391--> 새 Phase |
+| 5 | `subtree-absorb` 함정 5 · 기준점 함정 · 판 절 갈래 | [repo_ops Phase 7](../../Implementation/skills/repo_ops/feature_task/phase_07.md)<!--r141449996884--> |
+| 6 | `doc-edition` «다 밟은 뒤» 절에 «갈렸다» 갈래 | [doc_procedure Phase 202](../../Implementation/skills/doc_procedure/feature_task/phase_202.md)<!--r439101802648--> |
 | 7 | 판정 함수 · 담김 측정 · `--rejoin` · Pull 메시지 · 출력 문구 | `triangle_game` 대기열 |
 | 8 | 판 판정 · walkthrough · 두 저장소 `check_all` | 여기(이 폴더) |
 

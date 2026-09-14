@@ -10,8 +10,8 @@ tag: t934038521882
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | Phase 4(설계) — 검토 대기 |
-| **다음 작업** | 설계 검토를 받고 Phase 5(`subtree-absorb` skill) |
+| **현재 단계** | Phase 6(`doc-edition` skill) 끝남 |
+| **다음 작업** | Phase 7 — `triangle_game` 도구 구현 |
 | **차단 요소** | 층마다 사람 검토 — [계획서](work_plan.md)<!--r350054920577--> 조율표 |
 
 ---
@@ -45,17 +45,24 @@ tag: t934038521882
 - [x] §7 원천 행 · 변경이력 · `Traceability.md` 운용 → 요구 두 행
 - [x] 사람 검토 — 다음 단계로 넘어가라는 지시로 통과
 
-## Phase 4 — 설계 · 검토 대기
+## Phase 4 — 설계 · 끝남 (2026-09-14)
 
 - [x] `DD-DS-25`(담김 판정 · 합류 뒤 트리 확인) · `DD-DS-26`(보내기 성공 뒤 split 결과 잇기) — 새 절 둘
 - [x] `DD-DS-24` 에 가르는 문장 · frontmatter `implements` · 변경이력 · `Traceability.md` 요구 → 설계 두 행
 - [x] 사슬 집계 재생성 — `DD-DS-25`·`DD-DS-26` 이 «아래가 받지 않았다» 로 뜬다.
       도구 구현(Phase 7) 뒤 `edition_migration` Feature 가 `implements` 로 받는다 — 선례 `DD-DS-24` 와 같다
-- [ ] 사람 검토
+- [x] 사람 검토 — 다음 단계로 넘어가라는 지시로 통과
 
-## Phase 5 — `subtree-absorb` skill · 아직
+## Phase 5 — `subtree-absorb` skill · 끝남 (2026-09-14)
 
-## Phase 6 — `doc-edition` skill · 아직
+- [x] 함정 5 를 «금지» 에서 «보내기 전에 당겨 와야 한다» 로 · 함정 10(멈춘 기준점) 신설
+- [x] «판이 다르면» 절 표에 담긴 갈림 · §5 검증 · §7 · 용어표 — 함정 수 인용 세 곳(설명문·호출 시점 표·§3 제목)
+- [x] 기록: [repo_ops Phase 7](../../Implementation/skills/repo_ops/feature_task/phase_07.md)<!--r141449996884-->
+
+## Phase 6 — `doc-edition` skill · 끝남 (2026-09-14)
+
+- [x] «다 밟은 뒤» 절에 «단독 쪽 커밋이 있으면 갈렸다로 막힌다» 세 줄
+- [x] 기록: [doc_procedure Phase 202](../../Implementation/skills/doc_procedure/feature_task/phase_202.md)<!--r439101802648-->
 
 ## Phase 7 — 도구 · `triangle_game` 대기열이 갖는다
 

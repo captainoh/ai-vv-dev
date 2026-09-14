@@ -111,6 +111,9 @@ skills/
 
 ## 변경이력
 
+- **2026-09-14** — [Phase 7](feature_task/phase_07.md)<!--r141449996884--> — **단독 저장소도 작업처로 보고, 담긴 갈림과 멈춘 기준점을 가르게 했다.** `subtree-absorb` 함정 5 를 «금지» 에서 «보내기 전에 당겨 와야 한다» 로 · **함정 10 신설** · §0.2 표 한 행.
+  함정 5 가 운용 흐름과 반대로 말하고 있었다. 앞 문서화는 조율형 [`roundtrip_contained_divergence`](../../../Works/roundtrip_contained_divergence/work_plan.md)<!--r350054920577--> 가 갖는다.
+
 - **2026-09-12** — [Phase 6](feature_task/phase_06.md)<!--r165603394120--> — **왕복 앞에서 «왜 판이 다른지» 를 가르게 했다.** `subtree-absorb` §0 표 한 행 · **§0.2 신설**.
   이 skill 이 규격버전을 **한 번도 언급하지 않았다**(실측 0회) — 막히면 우회하게 되는 자리였다.
 

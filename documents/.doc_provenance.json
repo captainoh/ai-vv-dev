@@ -134,7 +134,7 @@
     "skills/doc-ocd/SKILL.md": "283c04a091a11dba1b675a86f00957f984ea4fb56eb1e5ccefa79840f1c38e3a",
     "skills/doc-syrs/SKILL.md": "9781016a875b50f420490b8d806f4e5fafeb392a12891221ea669b20edb93ef5",
     "skills/doc-sdd/SKILL.md": "0a5e690ae20e21d5639361cb878ecfcc60e15352b68913792600b85ef6d26665",
-    "skills/doc-edition/SKILL.md": "21cbee322fe944d6678af1e09f5dd991e2987e1ec11ce9925f22ce425df7ea6e"
+    "skills/doc-edition/SKILL.md": "c3c55b3ee0e2eb464a31e4393533fa0ff3aa0dd91d703eb5d1c6d444a506cd05"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",
@@ -142,7 +142,7 @@
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",
-    "skills/subtree-absorb/SKILL.md": "49f6e52b41ccd1f196bb1d5345451eb0594a17aa7c154e45330f56f51c510fa9",
+    "skills/subtree-absorb/SKILL.md": "af77b12c1f7d49e8154166dcc86bb3c1e1b0af99b91f1cc470b5a549e8fd4c94",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b"
   },

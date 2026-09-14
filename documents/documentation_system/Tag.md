@@ -271,9 +271,9 @@ tag: t185390181258
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 6 |
 | DD-TM-04 | `633091377038` | DD-TM-04 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.7 배포본의 닻을 낮춘다 — (DD-TM-04) | 10 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 4 |
-| DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 16 |
+| DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 17 |
 | DD-TT-03 | `660463774686` | DD-TT-03 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 3 |
-| DD-TT-04 | `525482671308` | DD-TT-04 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 4. 모드 — 인자를 어떻게 가르나 (DD-TT-04) | 7 |
+| DD-TT-04 | `525482671308` | DD-TT-04 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 4. 모드 — 인자를 어떻게 가르나 (DD-TT-04) | 8 |
 | DD-TT-05 | `285117405848` | DD-TT-05 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 5. 실패는 등급으로 가른다 (DD-TT-05) | 2 |
 | DD-TT-06 | `559592855795` | DD-TT-06 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 6. 파일 참조 — 경로를 열쇠로 «만든다» (DD-TT-0… | 20 |
 | DD-TT-07 | `991805385003` | DD-TT-07 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 7. 규격 밖 표기를 «만들지 않는다» (DD-TT-07) | 3 |
@@ -1783,6 +1783,7 @@ tag: t185390181258
 | phase_41 | `378571851979` |  |  | 수동 | [phase_41.md](../Implementation/tag_tool/gen_tags/feature_task/phase_41.md) | (파일) | 2 |
 | phase_41 | `471288755155` |  |  | 수동 | [phase_41.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_41.md) | (파일) | 1 |
 | phase_42 | `254233226127` |  |  | 수동 | [phase_42.md](../Implementation/rule_monitoring/hooks/feature_task/phase_42.md) | (파일) | 1 |
+| phase_42 | `988477184398` |  |  | 수동 | [phase_42.md](../Implementation/tag_tool/gen_tags/feature_task/phase_42.md) | (파일) | 3 |
 | phase_43 | `524845448018` |  |  | 수동 | [phase_43.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_43.md) | (파일) | 1 |
 | phase_44 | `749547885514` |  |  | 수동 | [phase_44.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_44.md) | (파일) | 1 |
 | phase_45 | `872385628496` |  |  | 수동 | [phase_45.md](../Implementation/rule_monitoring/hooks/feature_task/phase_45.md) | (파일) | 1 |
@@ -2361,7 +2362,7 @@ tag: t185390181258
 | work_plan | `373925455401` |  |  | 수동 | [work_plan.md](../Works/syrs_layer_leak/work_plan.md) | (파일) | 3 |
 | work_plan | `374091521888` |  |  | 수동 | [work_plan.md](../Works/walkthrough_type_integrity/work_plan.md) | (파일) | 4 |
 | work_plan | `376199846841` |  |  | 수동 | [work_plan.md](../Works/completed_split_checks/work_plan.md) | (파일) | 5 |
-| work_plan | `377706437025` |  |  | 수동 | [work_plan.md](../Works/rename_mode_absorb/work_plan.md) | (파일) | 3 |
+| work_plan | `377706437025` |  |  | 수동 | [work_plan.md](../Works/rename_mode_absorb/work_plan.md) | (파일) | 4 |
 | work_plan | `378569812429` |  |  | 수동 | [work_plan.md](../Works/adr_closed_queue_row/work_plan.md) | (파일) | 2 |
 | work_plan | `379306552687` |  |  | 수동 | [work_plan.md](../Works/queue_purpose_column/work_plan.md) | (파일) | 0 |
 | work_plan | `380153329616` |  |  | 수동 | [work_plan.md](../Works/surface_log_append/work_plan.md) | (파일) | 1 |

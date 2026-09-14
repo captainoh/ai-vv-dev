@@ -19,7 +19,7 @@
 사용
   python scripts/gen_tags.py --root <저장소 루트>
   python scripts/gen_tags.py --root . --check     # 갱신이 필요한지만 본다(exit 1)
-  python scripts/gen_tags.py --root . --rename    # Tag.md 의 별명을 전 문서에 반영
+  python scripts/gen_tags.py --root . --sync-refs # 참조의 별명·경로를 사전에 맞춘다(`--rename` 은 여기로 흡수됐다)
 """
 from __future__ import annotations
 
@@ -1119,30 +1119,6 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
 sync_skills = sync_refs   # 옛 이름 — 부르는 곳이 남아 있을 수 있다(인자 `--sync-skills` 와 같은 방식)
 
 
-def rename(root: Path, anchors: list[dict]) -> list[str]:
-    """`Tag.md` 의 별명을 정본으로 삼아 참조 쪽 별명을 맞춘다."""
-    want = {a["num"]: a["alias"] for a in anchors}
-    changed: list[str] = []
-    for path in sorted((root / DOCS).rglob("*.md")):
-        if path.name == INDEX:
-            continue
-        raw = path.read_bytes()
-        text = raw.decode("utf-8").replace("\r\n", "\n")
-
-        def fix(m: re.Match) -> str:
-            new = want.get(m["num"])
-            if not new or new == m["alias"]:
-                return m.group(0)
-            seg = f"({m['path']})" if m["path"] is not None else ""
-            return f"[{new}]{seg}<!--{m['kind']}{m['num']}-->"
-
-        out = TAG.sub(fix, text)
-        if out.encode("utf-8") != raw:
-            path.write_bytes(out.encode("utf-8"))
-            changed.append(path.relative_to(root).as_posix())
-    return changed
-
-
 # ── 파일 닻 — frontmatter 에 심는다 (체계 §5.3.1 · ADR-DS-0021) ───────────────
 # 🔴 «자리» 가 종류를 정한다 — frontmatter 면 파일 닻, 본문이면 절 닻이다.
 #    별명을 갖지 않으므로 사람이 고를 값이 없고, 그래서 전량을 기계가 심는다.
@@ -1499,7 +1475,7 @@ def main() -> int:
                     dest="sync_refs",
                     help="documents/·skills/·profiles/·directives/ 의 절 참조를 사전에 맞춘다")
     ap.add_argument("--rename", action="store_true",
-                    help="Tag.md 의 별명을 전 문서에 반영한다")
+                    help="회수됨 — `--sync-refs` 로 흡수됐다. 알리고 `--sync-refs` 로 돈다")
     # 🔴 «추론» 은 기본에서 뺀다(`DD-TT-04`) — 조회는 열쇠로 대상이 확정되지만
     #    추론은 겹칠 수 있는 값으로 고르므로 틀릴 수 있다.
     ap.add_argument("--auto-key", action="store_true",
@@ -1523,6 +1499,13 @@ def main() -> int:
                     help="번호 하나를 넷의 차례로 풀어 찍는다 — 아무것도 고치지 않는다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
+    # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · SDD_tag_tool §4 · Q-253) — 이름만 남긴다.
+    #    옛 `rename()` 은 사람 칸을 지우고 · 닻 대괄호를 참조에 밀고 · 기록 행 · 코드 펜스 · 관계어까지 덮었다.
+    #    `--sync-refs` 가 못 하는데 그것만 하던 일은 없었다. 지우면 손으로 부르던 명령이 인자 오류로 멈춘다.
+    if a.rename:
+        print("[gen_tags] 알림: `--rename` 은 `--sync-refs` 로 흡수됐다 — `--sync-refs` 로 돈다",
+              file=sys.stderr)
+        a.sync_refs = True
     root = Path(a.root).resolve()
     # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
     #    각자 `documents/` 를 가지면 «루트 목록» 을 받아 루트마다 독립적으로 돈다.
@@ -1644,14 +1627,6 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     ids: list[dict] = []
     known = read_dict(base)
     apply_dict(anchors, known)          # 사람이 쓴 두 열을 얹는다
-
-    if a.rename:
-        changed = rename(root, anchors)
-        for rel in changed:
-            print(f"[gen_tags] 별명 반영: {rel}")
-        if not changed:
-            print("[gen_tags] 별명이 이미 맞다")
-        anchors, refs = scan(root)
 
     # 🔴 절 번호가 «열쇠» 다 — 이름은 파생값이라 사전이 바뀌면 따라온다.
     #    `--check` 도 같은 일을 «쓰지 않고» 본다 — check_all 10단계가 그대로 받는다.

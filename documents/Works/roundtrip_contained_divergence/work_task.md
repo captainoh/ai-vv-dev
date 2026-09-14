@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-14
-status: draft
+status: closed
 tag: t934038521882
 ---
 
@@ -10,8 +10,8 @@ tag: t934038521882
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | Phase 6(`doc-edition` skill) 끝남 |
-| **다음 작업** | Phase 7 — `triangle_game` 도구 구현 |
+| **현재 단계** | 닫힘 — 여덟 Phase 끝 |
+| **다음 작업** | 없다 |
 | **차단 요소** | 층마다 사람 검토 — [계획서](work_plan.md)<!--r350054920577--> 조율표 |
 
 ---
@@ -64,9 +64,18 @@ tag: t934038521882
 - [x] «다 밟은 뒤» 절에 «단독 쪽 커밋이 있으면 갈렸다로 막힌다» 세 줄
 - [x] 기록: [doc_procedure Phase 202](../../Implementation/skills/doc_procedure/feature_task/phase_202.md)<!--r439101802648-->
 
-## Phase 7 — 도구 · `triangle_game` 대기열이 갖는다
+## Phase 7 — 도구 · 끝남 (2026-09-14)
 
-## Phase 8 — 마감 · 아직
+- [x] `triangle_game` 대기열 28번이 닫았다 — 판정 갈래 · 담김 측정 · Push 뒤 rejoin · `-Action Rejoin` · Pull `-Message` · 시험 둘
+- [x] 두 module 에 Rejoin 적용 — 기준점이 원격 끝과 같다
+- [x] 세부 진척은 그 저장소 `Works/roundtrip_contained_divergence/` 가 갖는다
+
+## Phase 8 — 마감 · 끝남 (2026-09-14)
+
+- [x] `subtree-absorb` 도구 목록 — [repo_ops Phase 8](../../Implementation/skills/repo_ops/feature_task/phase_08.md)<!--r732559679133-->
+- [x] `edition_migration` Feature 가 `DD-DS-25`·`DD-DS-26` 을 받는다
+- [x] 판 판정 — 올리지 않는다(walkthrough 끝 절)
+- [x] walkthrough · 529차 완료 항목 · `Project_Task` 정리 → 원인과 교훈은 [walkthrough](walkthrough.md)<!--r973528283961-->
 
 ## 변경이력
 

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-14
-status: draft
+status: closed
 tag: t350054920577
 ---
 
@@ -109,7 +109,7 @@ Feature Phase 는 만들 때 「자리」 칸을 그 Phase 파일 링크로 바�
 | 5 | `subtree-absorb` 함정 5 · 기준점 함정 · 판 절 갈래 | [repo_ops Phase 7](../../Implementation/skills/repo_ops/feature_task/phase_07.md)<!--r141449996884--> |
 | 6 | `doc-edition` «다 밟은 뒤» 절에 «갈렸다» 갈래 | [doc_procedure Phase 202](../../Implementation/skills/doc_procedure/feature_task/phase_202.md)<!--r439101802648--> |
 | 7 | 판정 함수 · 담김 측정 · `--rejoin` · Pull 메시지 · 출력 문구 | `triangle_game` 대기열 |
-| 8 | 판 판정 · walkthrough · 두 저장소 `check_all` | 여기(이 폴더) |
+| 8 | 판 판정 · walkthrough · 두 저장소 `check_all` · skill 도구 목록 | 여기(이 폴더) · [repo_ops Phase 8](../../Implementation/skills/repo_ops/feature_task/phase_08.md)<!--r732559679133--> |
 
 ## 6. 영향 범위
 
@@ -136,7 +136,15 @@ Feature Phase 는 만들 때 「자리」 칸을 그 Phase 파일 링크로 바�
 문서는 줄 신설과 문구 교체라 커밋 단위로 되돌린다.
 **`--rejoin` 합류 커밋은 되돌리기 비싸다** — 도구에서 켜고 끌 수 있게 둘지는 `triangle_game` 대기열 항목에서 판단한다.
 
+## 9. 결과
+
+**계획대로 닫혔다** — 조율표 여덟 Phase 가 모두 끝났고, 도구는 `triangle_game` 에서 두 module 에 적용됐다.
+계획과 달랐던 것은 둘이다 — 틈 다가 `OC-0026` 이 아니라 `OC-0016` 의 것이었고, skill 도구 목록 한 곳이 마감에 더해졌다.
+**판을 올리지 않는다** — 규격도 검사기도 고치지 않았다. 경위와 교훈은 [walkthrough](walkthrough.md)<!--r973528283961--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-09-14 (2차)** — 닫았다. 조율표 8번에 `repo_ops` Phase 8 을 더하고 «결과» 절을 넣었다.
 
 - **2026-09-14** — 계획을 세웠다. 0단계 실험으로 틈 다를 범위에 넣었고, `-s ours` 대신 `--rejoin` 을 골랐다.
 

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-09
+updated: 2026-09-14
 status: reviewed
 tag: t888072314972
 source:
@@ -213,7 +213,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |OC|진입점 skill|도구|
 |---|---|---|
 |`OC-0015` 나란한 저장소|—|`check_docs --all-roots` · `검사 D35`|
-|`OC-0016` 품은 module|🟢 **`subtree-absorb`**|`gen_module_task` · `check_all` 9단계|
+|`OC-0016` 품은 module|🟢 **`subtree-absorb`**|`gen_module_task` · `check_all` 9단계 · `sync_subtree.ps1`|
 | 〃         | `doc-edition`                             | `OC-0025`·`0028`        |
 |`OC-0017` 닻 충돌|`subtree-absorb`|`gen_tags` · `sync_subtree.ps1`|
 |`OC-0018` 규격 저장소 절|—|`gen_tags --external` · `검사 D37`|
@@ -283,7 +283,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |---|---|:-:|
 | **`gen_tags.py`** | `OC-0005`~`0007`·`0009`·`0017`~`0019`·`0021`~`0023` | **10** |
 | `check_docs.py` | `OC-0012`·`0015`·`0018` + 사실상 전부 | 넓다 |
-| `sync_subtree.ps1` | `OC-0017`·`0019`·`0020`·`0026` | 4 |
+| `sync_subtree.ps1` | `OC-0016`·`0017`·`0019`·`0020`·`0026` | 5 |
 | `check_all.py` | `OC-0012`·`0015`·`0016` | 3 |
 | `edition_step.py` | `OC-0025`·`0026` | 2 |
 | `seed_docs.py` · `check_answer.py` · `check_surface.py` | 각각 하나 | 1 |
@@ -455,6 +455,9 @@ Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ---
 
 ## 변경이력
+
+- **2026-09-14** — **`OC-0016` 의 도구 칸과 `sync_subtree.ps1` 행에 `OC-0016` 을 더했다** — 그 시나리오 흐름에 «당겨 오기» 단계가 생겨 왕복 도구가 거기서도 불린다(넓이 4 → 5).
+  경위: [`roundtrip_contained_divergence`](../Works/roundtrip_contained_divergence/walkthrough.md)<!--r973528283961-->
 
 - **2026-09-09 (3차)** — [OC-0030]<!--r660744296669--> 의 **진입점 칸이 찼다** —
   `검사 D47`(파일 지목) · `검사 D22`(절 지목, 라벨 확장) · 배포기의 닻→참조 변환.

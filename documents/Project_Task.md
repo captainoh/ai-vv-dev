@@ -28,7 +28,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **subtree 왕복이 «이미 담긴 갈림» 을 가르고 합류 기준점을 옮기게 한다** — 단독 쪽 커밋 하나에 가드가 막고, 풀면 우리가 보냈던 값과 충돌한다 | Phase 6(skill) 끝남 — 다음은 `triangle_game` 도구 | [진척](Works/roundtrip_contained_divergence/work_task.md)<!--r934038521882--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -69,7 +68,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **511~540차** | 2026-09-12 ~ | 18 | [completed_511_540](Project_Task/completed_511_540.md)<!--r612568973250--> |
+| **511~540차** | 2026-09-12 ~ | 19 | [completed_511_540](Project_Task/completed_511_540.md)<!--r612568973250--> |
 | **481~510차** | 2026-09-10 ~ | 30 | [completed_481_510](Project_Task/completed_481_510.md)<!--r763117701959--> |
 | **451~480차** | 2026-09-07 ~ | 30 — 찼다 | [completed_451_480](Project_Task/completed_451_480.md)<!--r745327132159--> |
 | **421~450차** | 2026-09-03 ~ 09-06 | 30 — 찼다 | [completed_421_450](Project_Task/completed_421_450.md)<!--r504423574835--> |

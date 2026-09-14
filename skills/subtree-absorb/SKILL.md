@@ -103,8 +103,9 @@ Phase 3  정리 — 참조 갱신 · 검증(§5)
 
 ```powershell
 .\tools\sync_subtree.ps1 -Prefix <dir>                    # 상태
-.\tools\sync_subtree.ps1 -Prefix <dir> -Action Push       # push-back
-.\tools\sync_subtree.ps1 -Prefix <dir> -Action Pull
+.\tools\sync_subtree.ps1 -Prefix <dir> -Action Push       # push-back — 보낸 뒤 --rejoin 까지(함정 10)
+.\tools\sync_subtree.ps1 -Prefix <dir> -Action Pull -Message "<합류 커밋 메시지>"
+.\tools\sync_subtree.ps1 -Prefix <dir> -Action Rejoin     # 보낼 것 없이 기준점만 멈췄을 때(함정 10)
 .\tools\sync_subtree.ps1 -Prefix <dir> -Action Deploy     # 안전 배포(함정 6 대응)
 ```
 

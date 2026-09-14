@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-10
 status: draft
 tag: t549921881512
-implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24]
+implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26]
 source:
   - documents/SDD/040_SDD_documentation_system.md
   - scripts/gen_migration_table.py
@@ -85,6 +85,11 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-14** — **`DD-DS-25`·`DD-DS-26` 을 받는다** — 왕복 도구가 «이미 담긴 갈림» 을 가르고 보낸 뒤 `--rejoin` 으로 기준점을 옮긴다.
+  실물은 `DD-DS-24` 와 같이 `triangle_game` 의 `tools/sync_subtree.ps1` · `tools/edition_lib.ps1` 에 있고, 그 저장소 대기열 28번이 닫았다.
+  시험은 그 저장소 `tools/test_edition_lib.ps1`(판정) · `tools/test_sync_subtree.ps1`(시나리오 · 대조군)이 갖는다.
+  앞 문서화는 조율형 [`roundtrip_contained_divergence`](../../../Works/roundtrip_contained_divergence/work_plan.md)<!--r350054920577--> 가 갖는다.
 
 - **2026-09-07 (2차)** — Phase 2 를 마쳤다. 도구는 **밟지 않고 양쪽 끝만 잡는다**.
 

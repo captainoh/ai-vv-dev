@@ -111,6 +111,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-14 (2차)** — [Phase 8](feature_task/phase_08.md)<!--r732559679133--> — `subtree-absorb` «재사용 도구» 목록에 `-Action Rejoin` · Pull `-Message` 를 실었다. 도구를 고친 뒤 관련 문서 검토에서 찾았다.
+
 - **2026-09-14** — [Phase 7](feature_task/phase_07.md)<!--r141449996884--> — **단독 저장소도 작업처로 보고, 담긴 갈림과 멈춘 기준점을 가르게 했다.** `subtree-absorb` 함정 5 를 «금지» 에서 «보내기 전에 당겨 와야 한다» 로 · **함정 10 신설** · §0.2 표 한 행.
   함정 5 가 운용 흐름과 반대로 말하고 있었다. 앞 문서화는 조율형 [`roundtrip_contained_divergence`](../../../Works/roundtrip_contained_divergence/work_plan.md)<!--r350054920577--> 가 갖는다.
 

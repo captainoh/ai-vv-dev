@@ -33,8 +33,8 @@
     "local.config.yaml": "e0fb90c0461e12ffadc94d4c6770acd834a491c793fefbf330884330fc09a473"
   },
   "documents/Guide/invocation_map.md": {
-    "documents/OCD/000_OCD_ai_agent_skills.md": "759504f50c3a94fcddf7d2bbf154f919510654244ed5227a62c4becf84461750",
-    "documents/Traceability.md": "2087130d2340ac789edaedf84ef83404107260991a4dad6d5866f9d4072a84a8",
+    "documents/OCD/000_OCD_ai_agent_skills.md": "c671321408d919ded04a6cd64b6c62556140e5900a493185093cab78faf5eae2",
+    "documents/Traceability.md": "0333513c18f38bd8681cd08c0677c4e514ec6cb2420a560a246c88f34459bc30",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "87204f45b0cd98a289de672ae8b9ea7bea6e311104338126d130d5d8b8f0ea8a",
     "skills/doc-work/SKILL.md": "29550e34f4551bda8289b604c81c79a6df1e5b6a9524df889c9dab56d22bac12",
@@ -86,7 +86,7 @@
     "documents/SDD/040_SDD_documentation_system.md": "c24a72903b59203e507cff7bea5272351ddcd1167eccb6a04a0fb593afda31a5"
   },
   "documents/Implementation/documentation_system/edition_migration/feature_plan.md": {
-    "documents/SDD/040_SDD_documentation_system.md": "c24a72903b59203e507cff7bea5272351ddcd1167eccb6a04a0fb593afda31a5",
+    "documents/SDD/040_SDD_documentation_system.md": "692399c9baaabe71e710561d2cd920420bf1fa64a261a10de402a6f2b6f7f6fa",
     "scripts/gen_migration_table.py": "536d9cb32d29b70cd431de8a5ba0de2cb2d140d3b20b1386293eba0e830eb1a8"
   },
   "documents/Implementation/documentation_system/seed_tool/feature_plan.md": {
@@ -142,7 +142,7 @@
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "e7236abaa329411ef90780b2fe3e5c9714d248f5ca73007786cfe10b9407afe5",
-    "skills/subtree-absorb/SKILL.md": "af77b12c1f7d49e8154166dcc86bb3c1e1b0af99b91f1cc470b5a549e8fd4c94",
+    "skills/subtree-absorb/SKILL.md": "8502e246e8a243c6d2f7a8e3d50355c1e64d7b314d5227517199a02c3b28f76d",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b"
   },

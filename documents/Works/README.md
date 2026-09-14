@@ -386,6 +386,7 @@ tag: t489237488650
 | `multi_anchor_rule` | [다중 닻과 접기](multi_anchor_rule/walkthrough.md)<!--r308167603464--> | 2026-09-04 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |
 | `narrow_start_spec` | [규격이 없어 42자리가 같은 곳을 잘못 가리켰다](narrow_start_spec/walkthrough.md)<!--r907149699243--> | 2026-08-30 |
+| `new_repo_settings` | [새 장치·새 project 의 설정과 Tag](new_repo_settings/walkthrough.md)<!--r923299276981--> | 2026-09-14 |
 | `oc0016_requirements` | [[OC-0016] 이 받을 요구를 세운다](oc0016_requirements/walkthrough.md)<!--r737412044563--> | 2026-09-02 |
 | `ocd_and_id_scheme` | [ID 체계 정비와 `OCD` 보강](ocd_and_id_scheme/walkthrough.md)<!--r742006396062--> | 2026-08-09 |
 | `ocd_answer_readability` | [`OC-0010` 신설](ocd_answer_readability/walkthrough.md)<!--r688802114715--> | 2026-08-23 |

@@ -430,6 +430,7 @@ tag: t489237488650
 | `rename_by_document_kind` | [문서 종류에 맞춘 개명](rename_by_document_kind/walkthrough.md)<!--r185468830616--> | 2026-08-16 |
 | `rename_mode_absorb` | [`gen_tags --rename` 을 `--sync-refs` 로 흡수해 사람 칸과 기록 행을 지키게 한다 — 결과](rename_mode_absorb/walkthrough.md)<!--r617690113714--> | 2026-09-14 |
 | `requirement_origin_placement` | [신설 경위는 그 문서의 변경이력](requirement_origin_placement/walkthrough.md)<!--r871194615260--> | 2026-08-27 |
+| `roundtrip_contained_divergence` | [왕복이 «이미 담긴 갈림» 을 가르고 기준점을 옮긴다](roundtrip_contained_divergence/walkthrough.md)<!--r973528283961--> | 2026-09-14 |
 | `roundtrip_guard_ahead` | [왕복 견줌이 «갈린 것» 과 «앞선 것» 을 가른다](roundtrip_guard_ahead/walkthrough.md)<!--r667580038982--> | 2026-09-11 |
 | `rule_monitoring_feature_split` | [감시 층 Feature 분할](rule_monitoring_feature_split/walkthrough.md)<!--r679945860448--> | 2026-08-06 |
 | `rule_monitoring_introduction` | [규칙 준수를 기계가 감시하게 한다](rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> | 2026-08-18 |

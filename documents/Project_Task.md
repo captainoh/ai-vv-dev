@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **subtree 왕복이 «이미 담긴 갈림» 을 가르고 합류 기준점을 옮기게 한다** — 단독 쪽 커밋 하나에 가드가 막고, 풀면 우리가 보냈던 값과 충돌한다 | Phase 2(운용 흐름) — 사람 검토 대기 | [진척](Works/roundtrip_contained_divergence/work_task.md)<!--r934038521882--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

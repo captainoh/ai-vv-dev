@@ -29,7 +29,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | **subtree 왕복이 «이미 담긴 갈림» 을 가르고 합류 기준점을 옮기게 한다** — 단독 쪽 커밋 하나에 가드가 막고, 풀면 우리가 보냈던 값과 충돌한다 | Phase 6(skill) 끝남 — 다음은 `triangle_game` 도구 | [진척](Works/roundtrip_contained_divergence/work_task.md)<!--r934038521882--> |
-| **소스 주석의 «숨은번호 없음» 알림에 남은 사례를 갈라 없앤다** — `Q-258` · 도움말 13 은 검사기 · 나머지 50 은 적는 법 | C 설계 — 사람 검토 대기 | [진척](Works/source_ref_false_positives/work_task.md)<!--r155639500928--> |
+| **소스 주석의 «숨은번호 없음» 알림에 남은 사례를 갈라 없앤다** — `Q-258` · 도움말 13 은 검사기 · 나머지 50 은 적는 법 | D 규격 — 사람 검토 대기 | [진척](Works/source_ref_false_positives/work_task.md)<!--r155639500928--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

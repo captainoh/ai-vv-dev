@@ -30,6 +30,7 @@ from pathlib import Path
 import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
 from check_change_contract import COMMON_CONTRACT, evaluate, load_rules, changed_files
 from check_change_contract import contract_health
+from check_change_contract import _matches
 
 RULE = "design-header-to-syrs"
 SPLIT_RULE = "sdd-split-file-to-entry"          # 고유 계약 파일의 규칙(2026-08-07 신설)
@@ -569,8 +570,11 @@ class ContractHealth(unittest.TestCase):
     OWN_LIVE = 'rules:\n  - id: t\n    when:\n      files: ["documents"]\n'
     COMMON_PINNED_WHEN = ('rules:\n  - id: t\n    when:\n'
                           '      files: ["documents/SyRS/000_SyRS_ai_agent_skills.md"]\n')
-    COMMON_PINNED_THEN = ('rules:\n  - id: t\n    then:\n'
-                          '      - path: documents/SyRS/000_SyRS_demo.md\n')
+    # 🔴 probe 는 «결함 하나» 만 담는다 (2026-09-14 · `Q-256`) — 모양 검사가 생기며
+    #    `when.files`·`what` 이 없는 이 꼴이 두 건을 더 냈다. 박힌 이름만 남긴다.
+    COMMON_PINNED_THEN = chr(10).join([
+        'rules:', '  - id: t', '    when:', '      files: ["documents"]', '    then:',
+        '      - path: documents/SyRS/000_SyRS_demo.md', '        what: x']) + chr(10)
     COMMON_SHAPES = ('rules:\n  - id: t\n    when:\n'
                      '      files: [".claude/skills/**", "documents/SDD/*.md"]\n')
 
@@ -618,6 +622,54 @@ class ContractHealth(unittest.TestCase):
     def test_공통_계약의_모양은_안_잡는다(self):
         """🔴 짝 — 남의 저장소에 없는 트리거는 «정상» 이다."""
         self.assertEqual(self._probe(common=self.COMMON_SHAPES), [])
+
+    # ── 축 C — 규칙 파일 «모양» (2026-09-14 · `Q-256` · 설계 DD-RM-05 의 «없으면» 칸) ──
+    #   🔴 «조용히 무력해지는» 모양만 잡는다 — `title`·`then` 부재는 규칙을 죽이지 않는다.
+    @staticmethod
+    def _rules(*lines):
+        return chr(10).join(("rules:",) + lines) + chr(10)
+
+    LIVE_RULE = ("  - id: t", "    when:", '      files: ["documents"]',
+                 "    then:", "      - path: documents", "        what: x")
+
+    def test_모양_id_가_없으면_잡는다(self):
+        out = self._probe(own=self._rules("  - title: x", "    when:", '      files: ["documents"]'))
+        self.assertTrue(any("id 가 없다" in o for o in out), out)
+
+    def test_모양_when_files_가_없으면_잡는다(self):
+        out = self._probe(own=self._rules("  - id: t", "    when:", '      symbols: ["x"]'))
+        self.assertTrue(any("when.files 가 없다" in o for o in out), out)
+
+    def test_모양_then_의_what_이_없으면_잡는다(self):
+        out = self._probe(own=self._rules("  - id: t", "    when:", '      files: ["documents"]',
+                                          "    then:", "      - path: documents"))
+        self.assertTrue(any("what 이 없다" in o for o in out), out)
+
+    def test_모양_then_의_path_가_없으면_잡는다(self):
+        out = self._probe(own=self._rules("  - id: t", "    when:", '      files: ["documents"]',
+                                          "    then:", "      - what: x"))
+        self.assertTrue(any("path 가 없다" in o for o in out), out)
+
+    def test_모양_한_파일_안_id_중복을_잡는다(self):
+        out = self._probe(own=self._rules(*self.LIVE_RULE, *self.LIVE_RULE))
+        self.assertTrue(any("id 가 겹친다" in o for o in out), out)
+
+    def test_모양_고유_계약의_없는_guard_를_잡는다(self):
+        out = self._probe(own=self._rules(*self.LIVE_RULE, "        guard: tests/nope.py::T"))
+        self.assertTrue(any("guard" in o for o in out), out)
+
+    def test_모양_온전한_규칙은_안_잡는다(self):
+        """🔴 짝 — 실재하는 guard 까지 붙은 온전한 규칙은 조용해야 한다."""
+        self.assertEqual(self._probe(own=self._rules(*self.LIVE_RULE, "        guard: documents")), [])
+
+    def test_모양_공통_계약의_guard_는_안_본다(self):
+        """🔴 짝 — 공통 계약의 가드는 저장소마다 다르다(축 B 와 같은 까닭)."""
+        self.assertEqual(self._probe(common=self._rules(*self.LIVE_RULE, "        guard: tests/nope.py")), [])
+
+    def test_모양_파일_사이_같은_id_는_중복이_아니다(self):
+        """🔴 짝 — 고유 계약이 공통 계약을 같은 id 로 덮는 것은 의도다(`load_rules`)."""
+        self.assertEqual(self._probe(own=self._rules(*self.LIVE_RULE),
+                                     common=self._rules(*self.LIVE_RULE)), [])
 
     # ── 실물 ────────────────────────────────────────────────────────────
     def test_이_저장소의_계약이_건강하다(self):
@@ -873,6 +925,40 @@ class TestEditionAnsweredByTwins(unittest.TestCase):
         self.assertEqual(set(got), {SPEC_RULE, CODE_RULE}, "억제를 가진 규칙이 둘이 아니다")
         self.assertEqual(got[SPEC_RULE], got[CODE_RULE],
                          "두 규칙의 억제 표기가 갈렸다 — 한쪽만 고쳤다")
+
+
+class EngineBasics(unittest.TestCase):
+    """엔진 자신의 성질 — 사용 저장소가 엔진을 import 하지 않아도 되게 여기 둔다 (`Q-256` · 2026-09-14).
+
+    🔴 `md_to_video` 의 시험이 엔진 «사본» 을 import 하다 사본이 걷히자 그 저장소의 시험 수집이 통째로 멈췄다.
+       엔진은 이 저장소 한 곳에 살므로 그 성질의 시험도 여기 산다.
+    """
+
+    RULES = {"version": 1, "rules": [{
+        "id": "demo", "title": "데모",
+        "when": {"files": ["src/a.py"], "symbols": ["make_thing"]},
+        "then": [{"path": "docs/a.md", "what": "표 갱신"}],
+    }]}
+
+    def test_매칭은_glob_과_폴더_꼴을_받는다(self):
+        self.assertEqual(_matches(["documents/**"], ["documents/a/b.md"]), ["documents/a/b.md"])
+        self.assertEqual(_matches(["src/a.py"], ["src/b.py"]), [])
+        self.assertEqual(_matches(["*.md"], ["x.md"]), ["x.md"])
+
+    def test_걸린_파일이_없으면_규칙을_건너뛴다(self):
+        d = tempfile.mkdtemp()
+        try:
+            self.assertEqual(evaluate(Path(d), self.RULES, ["other/z.py"], None), [])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_all_은_조건을_무시한다(self):
+        d = tempfile.mkdtemp()
+        try:
+            out = evaluate(Path(d), self.RULES, [], None, force_all=True)
+            self.assertEqual([o["id"] for o in out], ["demo"])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
 if __name__ == "__main__":
     unittest.main()

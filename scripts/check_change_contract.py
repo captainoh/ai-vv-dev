@@ -108,11 +108,54 @@ def _rule_paths(rule: dict) -> list[tuple[str, str]]:
     return out
 
 
+def _shape_notes(rules: list, root: Path, own: bool) -> list[str]:
+    """규칙 파일 «모양» — 규칙을 «조용히» 무력하게 만드는 꼴만 잡는다 (`Q-256` · 2026-09-14).
+
+    🔴 고르는 기준은 설계 DD-RM-05 의 «없으면» 칸이다 — 규칙이 안 돌거나, 짚어도 무엇을 할지 모르는 꼴.
+       `title` · `then` 자체의 부재는 잡지 않는다 — 규칙을 죽이지 않는다.
+    🔴 `id` 중복은 «한 파일 안» 만 본다 — 고유 계약이 공통 계약을 같은 id 로 덮는 것은 의도다(`load_rules`).
+    🔴 `guard` 는 «고유 계약» 만 본다 — 공통 계약의 가드 경로는 저장소마다 달라 «없어도» 정상이다.
+    🔴 이 검사가 여기 사는 까닭 — 사용 저장소가 엔진을 import 하는 시험으로 이것을 재다가
+       엔진 사본이 걷히자 그 저장소의 시험 수집이 통째로 멈췄다(`md_to_video` · 2026-09-14).
+    """
+    out: list[str] = []
+    seen: set[str] = set()
+    for n, rule in enumerate(rules, 1):
+        if not isinstance(rule, dict):
+            out.append(f"[{n}번째 규칙] 규칙이 매핑이 아니다 — 엔진이 읽지 못한다")
+            continue
+        rid = rule.get("id")
+        label = rid or f"{n}번째 규칙"
+        if not rid:
+            out.append(f"[{label}] id 가 없다 — 엔진이 이 규칙을 건너뛴다")
+        elif rid in seen:
+            out.append(f"[{rid}] id 가 겹친다 — 한 파일 안에서 뒤의 것이 앞을 덮는다")
+        else:
+            seen.add(rid)
+        if not (rule.get("when") or {}).get("files"):
+            out.append(f"[{label}] when.files 가 없다 — 규칙이 한 번도 돌지 않는다")
+        for k, t in enumerate(rule.get("then") or [], 1):
+            if not isinstance(t, dict):
+                continue
+            if not t.get("path"):
+                out.append(f"[{label}] then {k}번째에 path 가 없다 — 무엇을 볼지 모른다")
+            if not t.get("what"):
+                out.append(f"[{label}] then {k}번째에 what 이 없다 — 짚어도 무엇을 할지 모른다")
+            g = t.get("guard")
+            if own and g and not (root / str(g).split("::")[0]).exists():
+                out.append(f"[{label}] then {k}번째의 guard 가 «없는 경로» 다: {g}")
+    return out
+
+
 def contract_health(root: Path, own: Path | None, common: Path | None) -> list[str]:
     """계약이 «발동할 수 있는 상태인가». 지적 문자열 목록을 낸다."""
     out: list[str] = []
     if own is not None and own.is_file():
-        for rule in (yaml.safe_load(own.read_text(encoding="utf-8")) or {}).get("rules") or []:
+        rules = (yaml.safe_load(own.read_text(encoding="utf-8")) or {}).get("rules") or []
+        out += _shape_notes(rules, root, own=True)
+        for rule in rules:
+            if not isinstance(rule, dict):
+                continue
             for where, g in _rule_paths(rule):
                 if g.startswith("."):              # 숨은 폴더 — 이 저장소에 없어도 정상이다
                     continue
@@ -122,7 +165,11 @@ def contract_health(root: Path, own: Path | None, common: Path | None) -> list[s
                 elif not (root / g).exists():
                     out.append(f"[{rule.get('id')}] {where} 가 «없는 경로» 다: {g}")
     if common is not None and common.is_file():
-        for rule in (yaml.safe_load(common.read_text(encoding="utf-8")) or {}).get("rules") or []:
+        rules = (yaml.safe_load(common.read_text(encoding="utf-8")) or {}).get("rules") or []
+        out += _shape_notes(rules, root, own=False)
+        for rule in rules:
+            if not isinstance(rule, dict):
+                continue
             for where, g in _rule_paths(rule):
                 if PINNED_NAME.search(g):
                     out.append(f"[{rule.get('id')}] 공통 계약에 «박힌 이름» 이 있다 — "

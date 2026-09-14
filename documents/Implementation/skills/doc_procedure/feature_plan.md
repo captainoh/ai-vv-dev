@@ -146,6 +146,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-14 (3차)** — [Phase 201](feature_task/phase_201.md)<!--r466794248731--> — `doc-work` §2.3 의 «흡수한 module» 문단을 발췌 규칙의 지금 모양으로 — `modules:` 가 판정 · 항목 파일 전체 · 생성기만 옮긴다. 앞 문서화는 조율형 [`semantic_drift_residue`](../../../Works/semantic_drift_residue/work_plan.md)<!--r634557332341--> 가 갖는다.
+
 - **2026-09-14 (2차)** — [Phase 200](feature_task/phase_200.md)<!--r556972020324--> — `doc-work` §1.7 의 «`--rename` 을 돌리지 않는다» 행을 걷었다 — `--rename` 이 `--sync-refs` 로 흡수됐다. 앞 문서화는 조율형 [`rename_mode_absorb`](../../../Works/rename_mode_absorb/work_plan.md)<!--r377706437025--> 가 갖는다.
 
 - **2026-09-14** — [Phase 199](feature_task/phase_199.md)<!--r107670069296--> — 설정과 Tag 명령을 `doc-seed`·`doc-migrate` 실행 순서 안으로 들이고 `doc-work` §1.7 에 사람 칸 걸음을 더했다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.

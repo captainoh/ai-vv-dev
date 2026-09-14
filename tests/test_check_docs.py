@@ -2800,3 +2800,7 @@ class ModulesField(unittest.TestCase):
     def test_unknown_field_still_caught(self):
         """면제가 넓어지지 않았나 — 규격 밖 키는 그대로 잡힌다."""
         self.assertIn("F3", self._codes("moduls"))
+
+    def test_retired_session_is_caught(self):
+        """`session:` 은 회수됐다 — 체계 §2.4 (v8.169). 남기면 규격 밖 필드다."""
+        self.assertIn("F3", self._codes("session"))

@@ -28,6 +28,7 @@ tag: t250673670320
 | 3 | [`normalize_frontmatter` 의 `status` 집합화 🟢 (2026-08-16)](feature_task/phase_03.md)<!--r239263396918--> | 🟢 |
 | 4 | [`type_from_path` 가 회수된 값을 만들고 있었다 🟢 (2026-08-16)](feature_task/phase_04.md)<!--r858768794492--> | 🟢 |
 | 5 | [줄끝 항목을 가리킨다 🟢 (2026-08-17)](feature_task/phase_05.md)<!--r558417797658--> | 🟢 |
+| 6 | [정규화가 회수된 `session` 키를 남기지 않는다 (2026-09-14)](feature_task/phase_06.md)<!--r526401009672--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

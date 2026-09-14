@@ -60,7 +60,7 @@ source:
 > 2026-08-06 에 [도입 계획서](../../../Works/rule_monitoring_introduction/work_plan.md)<!--r598669239247--> 에서 옮겨 왔다
 > — 그때 자리는 Unit 축이었고 2026-08-18 에 이리로 옮겼다.
 
-### 6.2 트랙 A 9단계 — 다중 문서 루트 (2026-08-01) [트랙A9단계]<!--t634493516302-->
+### 3.1 트랙 A 9단계 — 다중 문서 루트 (2026-08-01 · 옛 6.2) [트랙A9단계]<!--t634493516302-->
 
 ```text
 9단계  check_docs.py --all-roots       재귀 발견 + 루트별 보고 · 기본 동작은 그대로
@@ -485,7 +485,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ---
 
-### 7.6 같은 형태를 `profiles/` 에도 적용했다 (2026-09-02) [doc_checker 계획서 §7.6 profiles]<!--t773809298802-->
+### 7.8 같은 형태를 `profiles/` 에도 적용했다 (2026-09-02 · 옛 7.6) [doc_checker 계획서 §7.6 profiles]<!--t773809298802-->
 
 **[계획서 §7 skills축]<!--r697543928016--> 의 판단은 그대로 선다** — 바뀐 것은 «그 형태를 쓰는 자리» 가 하나 늘었다는 것뿐이다.
 
@@ -497,9 +497,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ---
 
-### 7.7 축을 열자 «두 축이 같은 자리를 판정했다» (2026-09-02)
+### 7.9 축을 열자 «두 축이 같은 자리를 판정했다» (2026-09-02 · 옛 7.7)
 
-[doc_checker 계획서 §7.6 profiles]<!--r773809298802--> 이 연 14단계가 곧바로 결함을 낳았다 — `anchor_extra` 가
+[doc_checker 계획서 §7.8 profiles]<!--r773809298802--> 이 연 14단계가 곧바로 결함을 낳았다 — `anchor_extra` 가
 «닻이 **사는** 자리» 와 «주 축이 **판정을 맡는** 자리» 를 겸했기 때문이다.
 
 **`check_all` 이 자기 `CHECKS` 에서 열린 축을 뽑아 `--axis-dirs` 로 넘긴다.**
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-14 (3차)** — [Phase 227](feature_task/phase_227.md)<!--r214950187321--> — 회수된 `session` 허용 키를 걷고, 머리 주석의 옛 규격 번호를 `검사 R3` 가 읽는 `체계 §N` 꼴로 적었다. 이 계획서의 겹친 제목 번호(`6.2`·`7.6`·`7.7`)를 갈랐다 — 옛 번호는 제목 괄호에. 조율형 `semantic_drift_residue` 단계 E.
 
 - **2026-09-14 (2차)** — [Phase 226](feature_task/phase_226.md)<!--r511195781241--> — `check_all` 4단계를 «모양» 으로 건너뛰고 요약에 `검사 D35` 한 줄. 그 코드가 `check_all.py` 에 살아 `DD-DS-14` 를 `implements` 에 더했다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 

@@ -39,8 +39,9 @@ import sys
 SPEC_ORDER = [
     "type", "id", "updated", "status", "verdict",
     "source", "implements", "verifies", "supersedes", "relates",
-    "session", "generated_by",
+    "generated_by",
 ]
+# 🔴 `session` 은 회수됐다 (체계 §2.4 · v8.169) — 규격 밖이라 정규화가 남기지 않는다(2026-09-14).
 SPEC = set(SPEC_ORDER)
 
 # ── 체계 §5.2.1 status 값의 전체 목록 ────────────────────────

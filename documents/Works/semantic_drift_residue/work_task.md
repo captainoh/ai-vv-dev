@@ -22,7 +22,7 @@ tag: t230542356056
 - [x] **B** 판정 · **검토 받음**
 - [x] **C** `templates` · 용어집
 - [x] **D** 작업 원칙 WP-3.6
-- [ ] **E** 검사기 · 도우미 · 계획서 제목
+- [x] **E** 검사기 · 도우미 · 계획서 제목
 - [ ] **F** 실측
 - [ ] **G** 판 판정
 - [ ] **H** 마감
@@ -117,6 +117,25 @@ W8 문서 문자열: §1 표만 · §2 표만 · §3 색인 표만(체계 §4.13
 **계획대로 되지 않은 것** — B 의 문구안 그대로 넣자 `검사 D47` 이 새로 울었다(*«가리키는 실물이 없다»*).
 원칙이 **구체 경로**를 적으면 검사가 그 파일이 이 저장소에 있기를 요구하는데, 재개 문서는 **넘길 일이 있을 때만** 선다.
 규격이 쓰는 꼴(`<project>/documents/session_handoff/`)대로 **플레이스홀더**로 바꿔 한 번 더 넣었다 — 검사는 플레이스홀더를 실물로 보지 않는다.
+
+### E — 검사기 · 도우미 · 계획서 제목 · `doc-work` (2026-09-14)
+
+| 자리 | 기록 |
+|---|---|
+| `check_docs.py` · 시험 · `doc_checker` 계획서 제목 | [doc_checker Phase 227](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) |
+| `normalize_frontmatter.py` | [helpers Phase 06](../../Implementation/rule_monitoring/helpers/feature_task/phase_06.md) |
+| `doc-work` §2.3 | [doc_procedure Phase 201](../../Implementation/skills/doc_procedure/feature_task/phase_201.md) |
+
+| 무엇 | 결과 |
+|---|---|
+| 시험 | 새 시험 하나(`session:` → `F3`) · 전체 통과 |
+| `검사 R3` | 머리 주석의 `체계 §N` 을 R3 판독기로 읽어 모두 산 절이거나 판정 불가(침묵) — 지적 0 |
+| 정적 분석 | 바꾼 스크립트 둘 — 지적 0, 작업 전과 같다 |
+| 배포 | `install/sync_all.ps1` 통과 — Claude 는 `/reload-plugins` 가 필요하다 |
+| 신선도 | 이 단계가 새로 낡게 한 짝 **일곱**을 읽었다 — 어느 문서도 `session` 키 · 머리 주석 번호 · `W8` §3 · module 발췌 문단을 적지 않아 **고칠 것 없음**으로 판정하고 그 짝만 찍었다 |
+| 검사 | 새 지적 0. `doc-work` 의 `R1` 셋 · `W5` 는 작업 전 판에도 같은 줄에 있다(기록만) |
+
+**원래 있던 것(기록만)** — `normalize_frontmatter.py` 의 `VALID_TYPE` 에 회수된 `type` 값(`plan` · `test` 등)이 남아 있다. 이 작업의 범위(`session` 키) 밖이다.
 
 ---
 

@@ -75,6 +75,10 @@ source:
 > **본문은 고치지 않는다** — 기록이므로 이 줄이 대조표 노릇을 한다(작업 원칙 `WP-21`).
 > 옮긴 이유: `gen_tags` 는 **helper 가 아니다**([`SDD §helper/normalize_frontmatter`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776-->).
 
+- **2026-09-14** — **정규화가 회수된 `session` 키를 남기지 않는다**([Phase 06](feature_task/phase_06.md)<!--r526401009672-->).
+  검사기의 허용 키와 같은 날 함께 걷었다 — 한쪽만 걷으면 서로를 되돌린다.
+  조율형 `semantic_drift_residue` 단계 E.
+
 - **2026-08-19 (5차)** — **코드 span 안의 절 번호도 따라간다**([Phase 17](../../tag_tool/gen_tags/feature_task/phase_12.md)<!--r137185580718-->).
   `v8.95` 가 열쇠를 span 밖으로 뺀 뒤 **161건**이 «번호를 못 고치는» 상태였다.
   **열쇠가 밖에 있다는 것이 실마리였다** — 그것으로 지금 번호를 찾아 span 안을 맞춘다.

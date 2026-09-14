@@ -3,11 +3,11 @@
 """Stop / SessionEnd hook — 이번 세션에 무엇을 고쳤는지 보고 다음 할 일을 짚는다.
 
   --mode stop   H3. 문서 아닌 편집이 문턱을 넘으면 «관련 문서를 검토하라» 고 되먹인다 (SR-31)
-  --mode end    H4. 세션을 닫을 때 handoff 필요 판정 조건을 제시 (체계 §2.4 (2))
+  --mode end    H4. 세션을 닫을 때 handoff 필요 판정 조건을 제시 ([체계 §2.4]<!--r531007037728--> (2))
 
-🔴 둘의 «형태»가 다르다 (2026-08-04 · SDD §3.4·§3.5).
+🔴 둘의 «형태»가 다르다 (2026-08-04 · [SDD_RM §3.4]<!--r656240867854--> · [SDD_RM §3.5]<!--r205802159187-->).
    H3 은 «되먹임형»이다 — exit 2 로 stderr 를 모델에게 넘긴다.
-     도달이 SR-31 의 요구 «자체»이고, exit 0 출력은 모델 맥락에 닿지 않는다(SDD §3.2).
+     도달이 SR-31 의 요구 «자체»이고, exit 0 출력은 모델 맥락에 닿지 않는다([SDD_RM §3.2]<!--r198367223677-->).
      Stop 의 exit 2 는 편집을 되돌리지 «않는다» — 턴을 끝내지 못하게 하고 이어서 판단하게 한다.
      PostToolUse(H2)의 exit 2 와 뜻이 다르므로 섞지 말 것.
    H4 는 «알림형»이다 — SessionEnd 에서 되먹여도 «이어서 할 턴이 없다».
@@ -41,7 +41,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 SDD §18.3 이 갖는다
+import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 [SDD_RM §18.3]<!--r684526218737--> 이 갖는다
 
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 
@@ -67,14 +67,14 @@ CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$
 #    그 파일을 고친 세션에서 「{rel}」이 문서 경로로 잡혔다.
 #    합성 시험은 못 잡는다 — fixture 가 실물 형식만 흉내 내고 «주변 소음» 은 담지 않기 때문이다.
 NOTICE_RE = re.compile(r"\[doc_check\] (\S+?\.md) — 새 문서다")
-# 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다(SDD §3.1 사각지대 2 · §3.4).
+# 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다([SDD_RM §3.1]<!--r538582104184--> 사각지대 2 · [SDD_RM §3.4]<!--r656240867854-->).
 #    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
 #    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
 #    해석하면 판정이 되어 SR-28 을 넘는다. 그 자리는 «커밋 전 수동 검사» 가 맡는다.
 MAX_BYTES = 60 * 1024 * 1024        # 지나치게 큰 기록은 건너뛴다 — 세션 종료를 늦추지 않는다
 MIN_NONDOC_EDITS = 1                # 문서 아닌 파일을 «하나라도» 고치면 발화한다
                                     # 🔴 「코드」라 부르지 않는다 — .yaml·.json 등 Source Code
-                                    #    아닌 것이 섞인다(SDD §3.4 · 작업 원칙 WP-30)
+                                    #    아닌 것이 섞인다([SDD_RM §3.4]<!--r656240867854--> · 작업 원칙 WP-30)
                                     #
                                     # 값의 근거 (2026-08-04 · 사용자 결정 · 43세션 1,698턴 실측):
                                     #   문턱 1 → 20.6% · 2 → 10.4% · 3 → 6.7% · 5 → 2.7%
@@ -98,7 +98,7 @@ IGNORE_PARTS = (
 def is_real_user_turn(entry: dict) -> bool:
     """진짜 사용자 발언인가 — 🔴 도구 결과도 `type: user` 로 기록된다.
 
-    🔴 판정 기준의 정본은 `scripts/check_answer.py` 의 같은 이름 함수다(SDD §3.4).
+    🔴 판정 기준의 정본은 `scripts/check_answer.py` 의 같은 이름 함수다([SDD_RM §3.4]<!--r656240867854-->).
        import 하지 않고 옮겨 적은 이유는 그쪽이 `check_docs` 를 끌고 오기 때문이며,
        Stop hook 은 턴마다 도는 자리라 무거운 의존을 두지 않는다.
        기준이 바뀌면 «둘 다» 본다 — 실측(2026-07-31)에서 user 항목 209건 중 192건이 도구 결과였다.
@@ -155,7 +155,7 @@ def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
     since_last_user=True 면 **마지막 «진짜» 사용자 발언 이후**만 남긴다 — H3 발화의 범위다.
     🔴 이 인자가 없으면 코드를 한 번 고친 세션이 «그 뒤 모든 턴에» 발화한다.
        stop_hook_active 는 같은 Stop 체인의 재진입만 막고 턴 경계에서 리셋되기 때문이다
-       (2026-08-04 실측 — 두 턴 전의 편집 3건을 다시 세고 있었다 · SDD §3.4 「반복」).
+       (2026-08-04 실측 — 두 턴 전의 편집 3건을 다시 세고 있었다 · [SDD_RM §3.4]<!--r656240867854--> 「반복」).
     H4 는 세션 전체를 봐야 하므로 기본값 False 를 쓴다.
     """
     out: list[str] = []
@@ -193,14 +193,14 @@ def classify(paths: list[str]) -> dict[str, list[str]]:
         if "/session_handoff/" in p:
             handoff.append(p)
         elif p.endswith(".md"):
-            docs.append(p)                          # 🔴 documents/ 밖이어도 .md 는 문서다(SDD §3.4)
+            docs.append(p)                          # 🔴 documents/ 밖이어도 .md 는 문서다([SDD_RM §3.4]<!--r656240867854-->)
         else:
             other.append(p)
     uniq = lambda xs: list(dict.fromkeys(xs))       # noqa: E731 — 순서를 지키며 중복만 제거
     return {"docs": uniq(docs), "handoff": uniq(handoff), "other": uniq(other)}
 
 
-# 활성 재개 문서 — 이름이 고정이다 (체계 §2.4 v8.169)
+# 활성 재개 문서 — 이름이 고정이다 ([체계 §2.4]<!--r531007037728--> v8.169)
 ACTIVE_HANDOFF = "/session_handoff/session_handoff.md"
 
 
@@ -215,14 +215,14 @@ def handoff_is_new(paths: list[str], today: str) -> bool:
        완료와 진행 중을 함께 안은 채 닫히지 못하는 것을 이 층이 잡을 수 있었다.
        그 몫은 «상태의 나이» 가 대신 받는다 — `hook H1` 이 세션 «시작» 에
        「N일 됐다」를 띄우고, 요구 SR-48·`검사 W15` 가 같은 축을 굴린다.
-       충분한지는 관측한 뒤 정한다(체계 §5.6.2).
+       충분한지는 관측한 뒤 정한다([체계 §5.6.2]<!--r502275761147-->).
 
     `today` 는 규격을 유지하려고 받되 쓰지 않는다 — 부르는 쪽을 고치지 않는다.
     """
     return any(p.replace(chr(92), "/").endswith(ACTIVE_HANDOFF) for p in paths)
 
 
-# 🔴 «앞 문서화» 로 세는 type — 2026-08-06 에 plan 하나에서 셋으로 넓혔다(SDD §3.3).
+# 🔴 «앞 문서화» 로 세는 type — 2026-08-06 에 plan 하나에서 셋으로 넓혔다([SDD_RM §3.3]<!--r164206202099-->).
 #    실발화 오탐: SyRS → SDD → 코드 순으로 간 세션이 위반으로 읽혔다.
 #    앞의 둘이 .md 인데 plan 이 아니라 셈에 들지 않고 그대로 지나쳤기 때문이다.
 #    작업 원칙 WP-27 (1) 이 묻는 것은 «먼저 적었나» 이지 «계획서를 고쳤나» 가 아니다 —
@@ -230,7 +230,7 @@ def handoff_is_new(paths: list[str], today: str) -> bool:
 #    되돌리기 — 이 집합을 {"plan"} 으로 되돌린다.
 #    mrs·ocd 는 넣지 않았다 — 코드 작업의 앞 문서화로 쓰인 실측이 없다.
 # 🔴 phase 를 더했다 (2026-08-27 · Phase 83). 같은 판정의 연장이다 —
-#    Implementation/ 은 계획서가 «갱신형» 이고 «끝나는 것은 Phase» 라(doc-work §1.1),
+#    Implementation/ 은 계획서가 «갱신형» 이고 «끝나는 것은 Phase» 라([doc-work §1.1]<!--r750537206792-->),
 #    그 Feature 의 앞 문서화는 Phase 파일이다. 목록 밖이라 그것을 먼저 쓴 세션이
 #    «앞 문서화가 하나도 없다» 로 읽혔다 — 이 줄을 고친 세션 자신이 그 사례다.
 #    실측(세션 49 · 턴 2607 · 고치기 «전» 에 잼): 순서 위반 18 -> 16 (2건) ·
@@ -243,7 +243,7 @@ UPFRONT_TYPES = {"plan", "syrs", "sdd", "phase"}
 
 
 def is_upfront_doc(path: str) -> bool:
-    """«앞 문서화» 문서인가 — 이름 규칙이 먼저고, 아니면 frontmatter 의 type 을 본다(SDD §3.3)."""
+    """«앞 문서화» 문서인가 — 이름 규칙이 먼저고, 아니면 frontmatter 의 type 을 본다([SDD_RM §3.3]<!--r164206202099-->)."""
     if path.endswith(("feature_plan.md", "work_plan.md")):
         return True
     if not path.endswith(".md"):
@@ -267,12 +267,12 @@ def is_upfront_doc(path: str) -> bool:
 def missing_upfront_doc(paths: list[str]) -> bool:
     """이 세션에 앞 문서화가 «하나도» 없는가 — 있으면 False (SR-33).
 
-    🔴 2026-08-06 에 «순서» 를 버렸다(SDD §3.3). 종전은 "첫 문서 아닌 편집 이전에 있었나" 였다.
+    🔴 2026-08-06 에 «순서» 를 버렸다([SDD_RM §3.3]<!--r164206202099-->). 종전은 "첫 문서 아닌 편집 이전에 있었나" 였다.
        실측에서 한 세션 166건 중 첫 코드 편집이 50번째였고 그 앞 49건은 «다른 작업» 이었다 —
        한 대화에 작업이 여럿 이어지면 「첫 편집」은 몇 시간 전 일이라 판정이 성립하지 않는다.
        잡으려는 것(앞 문서화가 «전혀 없이» 코드부터 간 세션)은 그대로 잡힌다.
        되돌리기 — 순서를 다시 보려면 이 루프를 "upfront 면 False / non-md 면 True" 로 되돌린다.
-    🔴 범위는 «세션 전체» 다 — 발화 여부(문턱)를 재는 «이 턴» 범위와 다르다(SDD §3.3).
+    🔴 범위는 «세션 전체» 다 — 발화 여부(문턱)를 재는 «이 턴» 범위와 다르다([SDD_RM §3.3]<!--r164206202099-->).
     """
     for p in paths:
         if any(k.replace("\\", "/") in p for k in IGNORE_PARTS):
@@ -336,7 +336,7 @@ def _texts(node) -> list[str]:
 
 
 def unfollowed_placement(transcript: Path) -> list[str]:
-    """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · SDD §3.8).
+    """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · [SDD_RM §3.8]<!--r499634772542-->).
 
     🔴 이것은 «도달» 이 아니라 «이행» 을 잰다. SR-40 의 환기는 이미 100% 도달하고 있다 —
        2026-08-08 실측에서 55회 발화 중 이행은 7회(12.7%)였고, 폴더 신설로 좁혀도 38.5% 였다.
@@ -368,7 +368,7 @@ def unfollowed_placement(transcript: Path) -> list[str]:
        |---|---|
        | (1) 환기 «뒤» 의 호출만 인정 | `doc-place` 가 **판정을 먼저** 두므로 정석을 벌한다 |
        | (2) 같은 «턴» 이면 인정 | **skill 결과가 `type: user` 로 와서** 스스로 턴 경계를 만든다 |
-       | **(3) 세션에 한 번이라도** | 채택 — H3 가 2026-08-06 에 간 길과 같다(SDD §3.3) |
+       | **(3) 세션에 한 번이라도** | 채택 — H3 가 2026-08-06 에 간 길과 같다([SDD_RM §3.3]<!--r164206202099-->) |
 
        H3 도 같은 이유로 순서를 버렸다 — 한 세션에 작업이 여럿이면 순서가 성립하지 않는다.
        **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다(체계 §7).
@@ -431,7 +431,7 @@ def _said_before(transcript: Path, head: str) -> bool:
 def _closed_unit(path: str) -> bool:
     """이 경로가 «닫힌» 단위인가 — 이름이 닫히는 단위이고 `status: closed` 다.
 
-    🔴 판정은 `doc_check_notice.is_closing` 을 쓴다 — 공용은 한 곳에 둔다([체계 §5.5.5] (6)).
+    🔴 판정은 `doc_check_notice.is_closing` 을 쓴다 — 공용은 한 곳에 둔다([체계 §5.5.5]<!--r569348331303--> (6)).
        그쪽은 `walkthrough.md` 도 참이지만, 여기는 이름으로 먼저 걸러 그 갈래를 안 탄다.
     """
     if not CLOSING_UNIT.search(path.replace("\\", "/")):
@@ -448,7 +448,7 @@ def _closed_unit(path: str) -> bool:
 
 
 def _registered(root: Path, unit: str) -> bool:
-    """완료 아카이브 어디에 이 단위를 가리키는 링크가 있나 (SDD §3.13).
+    """완료 아카이브 어디에 이 단위를 가리키는 링크가 있나 ([SDD_RM §3.13]<!--r768867648912-->).
 
     🔴 **열쇠가 갈린다** — 경위 링크가 «닫히는 단위» 를 가리키지 않는다(2026-08-30 실측).
        `Works/` 는 `walkthrough.md` 를 걸므로 **그 폴더** 로 맞추고,
@@ -501,7 +501,7 @@ def _parent_works(unit_path: str) -> list[str]:
 def _covered_by_parent(unit_path: str, running: str) -> bool:
     """이 단위의 «경위» 가 가리키는 상위가 진행 중에 있나 (2026-08-30 실오탐).
 
-    🔴 **조율형은 §1 에 «조율형 work_task» 하나만 건다**([체계 §4.8.8]) — 개별 Phase 는
+    🔴 **조율형은 §1 에 «조율형 work_task» 하나만 건다**([체계 §4.8.8]<!--r135776853986-->) — 개별 Phase 는
        걸지 않고, 등재도 작업 «전체» 가 끝날 때 한다. 그 사이 닫힌 Phase 를
        「사라졌다」로 보면 조율형 작업마다 오탐이 쏟아진다.
        실측(2026-08-30): 이 Phase 를 만든 세션에서 곧바로 2건이 났다.
@@ -525,7 +525,7 @@ def _covered_by_parent(unit_path: str, running: str) -> bool:
 
 
 def unregistered_closures(root: Path, paths: list[str]) -> list[str]:
-    """H11 — 닫았는데 «진행 중에도 완료에도» 없는 단위 (SR-47 · SDD §3.13).
+    """H11 — 닫았는데 «진행 중에도 완료에도» 없는 단위 (SR-47 · [SDD_RM §3.13]<!--r768867648912-->).
 
     🔴 `검사 W11` 과 «반대» 조건이다 — 저쪽은 §1 에 «남아» 있는데 닫힌 것을 잡는다.
        여기는 §1 에서 «빠졌는데» 등재도 안 된 것, 곧 «사라진» 작업이다.
@@ -608,7 +608,7 @@ def queue_regressions(root: Path) -> list[str]:
 #       2026-09-14 에 문서 쪽 판독기의 소스 입구로 넓힌 뒤 이 저장소에서 약 1.3초다([DD-RM-52]<!--r118656983546-->).
 #       숨은번호 없음(`D52`)은 넣지 않는다 — 기준선이 흡수한 누적이라 늘 때만 울어도 턴마다 판독을 한 번 더 치른다.
 def repo_regressions(root: Path) -> list[str]:
-    """H9 — 저장소 단위 검사가 «기준선보다 늘었나» (SR-32 · SDD §3.10).
+    """H9 — 저장소 단위 검사가 «기준선보다 늘었나» (SR-32 · [SDD_RM §3.10]<!--r376157824924-->).
 
     지금 보는 것은 `R3`(소스의 절 참조) 하나다. 그 검사에는 hook 경로가 «없었다» —
     `H2` 의 run_one 은 문서 단위만 부르고, `H8` 은 Project_Task 만 본다.
@@ -653,7 +653,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     """
     if harness.reentered(payload):
         return 0                                   # 이미 한 번 말했다. 되풀이하지 않는다
-    # 🔴 바로 찍지 «않고» 모은다 — 되먹임 «꼴» 이 harness 마다 다르다(SDD §18.3).
+    # 🔴 바로 찍지 «않고» 모은다 — 되먹임 «꼴» 이 harness 마다 다르다([SDD_RM §18.3]<!--r684526218737-->).
     #    Claude 는 stderr+exit 2 이고 Codex 는 stdout JSON 이다. 그 갈래는 어댑터가 안다.
     _lines: list[str] = []
     say = _lines.append
@@ -672,7 +672,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
         #    이것은 SR-28 을 넘지 않는다: 주는 것은 «절차» 이지 «어느 문서» 가 아니다.
         say("  · 찾는 절차는 `doc-trace` 가 갖는다 — 역인덱스 · 변경 계약 · grep 세 갈래.")
         say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
-        # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다(SDD §3.3)
+        # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다([SDD_RM §3.3]<!--r164206202099-->)
         if all_paths and missing_upfront_doc(all_paths):
             # 🔴 「시작했다」로 쓰지 않는다 — 순서를 버렸으므로 그 낱말은 이제 사실이 아니다
             say("  · 이 세션에 «앞 문서화» 가 하나도 없다 — 작업 원칙 WP-27 (1).")
@@ -698,7 +698,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say("  🔴 «지금» 이 가장 싸다 — 마감 시점이라 한 문장 다듬기로 끝난다.")
             say("     지나가면 커밋되고, 완료 아카이브는 박제라 되돌릴 수 없다.")
             say("  · 마감 절차는 `doc-work` §2 가 갖는다 — 양식·이동·상태 전환.")
-    # H9 — 저장소 단위 검사가 «기준선보다 늘었나» (SDD §3.10)
+    # H9 — 저장소 단위 검사가 «기준선보다 늘었나» ([SDD_RM §3.10]<!--r376157824924-->)
     #    🔴 문턱은 «이 세션에 .md 를 고쳤나» 다. 소스 참조가 죽는 계기가 절 이동이기 때문이다.
     if g["docs"]:
         grew_repo = repo_regressions(Path.cwd())
@@ -707,7 +707,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
             say("  «지금» 이 가장 싸다 — 커밋 전이라 절 번호 한 줄로 끝난다.")
             say("  · 목록은 `check_all` 3단계가 갖는다. 여기서는 코드와 증감만 낸다.")
-    # H11 — 닫았는데 완료 등재가 없나 (SR-47 · SDD §3.13 · « 세션 전체»)
+    # H11 — 닫았는데 완료 등재가 없나 (SR-47 · [SDD_RM §3.13]<!--r768867648912--> · « 세션 전체»)
     #    🔴 문턱이 H8 과 «독립» 이다 — 저쪽은 「Project_Task 를 고쳤나」라
     #       등재를 안 하면 애초에 돌지 않는다. 잡아야 할 쪽에서 침묵하는 것이 신설 근거다.
     if all_paths and transcript is not None:
@@ -736,14 +736,14 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
 
 
 def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None:
-    """H4 — 세션을 닫을 때 handoff 가 필요한가 (체계 §2.4 (2)).
+    """H4 — 세션을 닫을 때 handoff 가 필요한가 ([체계 §2.4]<!--r531007037728--> (2)).
 
     today 는 «시험이 날짜를 고정하기 위한» 인자다. 실행 시에는 넘기지 않는다.
 
     🔴 «두 열» 을 다 제시한다 (2026-08-04 정정). 종전에는 「쓴다」 쪽만 옮겨 적어
        *"미완료가 남았으니 무조건 써야 한다"* 로 읽혔다 — 정본은 그렇지 않다.
        «미완료» 는 거의 늘 남으므로 왼쪽만 보면 handoff 가 «항상 필요» 해지고,
-       그러면 §1.4 가 *"필요할 때만 쓴다"* 로 절을 시작한 뜻이 사라진다.
+       그러면 [체계 §2.4]<!--r531007037728--> 가 *"필요할 때만 쓴다"* 로 절을 시작한 뜻이 사라진다.
        정본에서 옮겨 적을 때 «그럼에도 안 하는 조건» 을 빠뜨리면 판정이 한쪽으로 기운다.
     """
     n_doc, n_other, n_ho = len(g["docs"]), len(g["other"]), len(g["handoff"])
@@ -787,12 +787,12 @@ def main() -> int:
         return 0
 
     # 🔴 범위가 모드마다 다르다 — H3 발화는 «이 턴», H4 와 순서 판정은 «이 세션»
-    #    (SDD §3.4 「반복」 · §3.3 「보는 범위」)
+    #    ([SDD_RM §3.4]<!--r656240867854--> 「반복」 · [SDD_RM §3.3]<!--r164206202099--> 「보는 범위」)
     h = harness.which(payload)
     paths, state = harness.edits(Path(tp), harness=h, claude_reader=edited_paths,
                                  since_last_user=(args.mode == "stop"))
     if state != harness.OK:
-        # 🔴 «못 읽었다» 를 «편집이 없었다» 로 삼키지 않는다(SDD §18.4.1).
+        # 🔴 «못 읽었다» 를 «편집이 없었다» 로 삼키지 않는다([SDD_RM §18.4.1]<!--r309114811332-->).
         #    삼키면 그 harness 에서 감시가 «조용히» 꺼진다 — [SR-45] 가 막는 자리다.
         return harness.feedback(
             "[harness] 이 harness 의 전사를 아직 못 읽는다 — 문서 검토 환기가 꺼져 있다.",

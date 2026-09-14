@@ -111,7 +111,7 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 **편집 판정 축이 다르다** — Claude 는 «편집 도구» 로 가르는데 **Codex 는 셸 명령에 편집이 섞인다.**
 `edited_paths()` 는 **harness 별 갈래**를 갖고, 그 위에 기존 판정을 그대로 얹는다.
 
-### 18.4.1 Codex 의 편집은 «셸» 이 아니라 `apply_patch` 다 (2026-09-11 표본)
+### 18.4.1 Codex 의 편집은 «셸» 이 아니라 `apply_patch` 다 (2026-09-11 표본) [SDD_RM §18.4.1]<!--t309114811332-->
 
 **처음에는 못 채웠다** — 그때 가진 전사가 전부 읽기 전용 실행이라 편집 표본이 **0** 이었다.
 도구 이름을 전수로 세니 `shell_command` 302 · `exec_command` 20 뿐이었다.

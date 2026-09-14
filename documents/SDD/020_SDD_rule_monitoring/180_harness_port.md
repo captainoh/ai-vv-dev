@@ -21,7 +21,7 @@ source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice
 
 ---
 
-## 18.1 무엇이 같고 무엇이 다른가
+## 18.1 무엇이 같고 무엇이 다른가 [SDD_RM §18.1]<!--t401307888084-->
 
 **실측으로 얻은 표다**(2026-09-11 · [경위](../../Works/codex_hook_port/work_task.md)<!--r312617203084-->).
 **세 칸이 다 실측이다** — Antigravity 칸도 2026-09-11 에 `agy 1.2.1` 로 쟀다(`Q-245`).
@@ -177,7 +177,7 @@ response_item · payload.type = "custom_tool_call" · name = "apply_patch"
 
 **남는 변수는 `${CLAUDE_PLUGIN_ROOT}` 하나뿐이고, 그것은 배포기가 박는다.**
 
-### 18.5.2 선언은 «공통으로 못 쓴다» — 하나의 원본, harness 마다 생성물 (2026-09-11)
+### 18.5.2 선언은 «공통으로 못 쓴다» — 하나의 원본, harness 마다 생성물 (2026-09-11) [SDD_RM §18.5.2]<!--t109758860175-->
 
 두 harness 가 **읽는 자리가 다르고**, 같은 내용을 넣을 수도 없다.
 

@@ -276,6 +276,6 @@
   },
   "documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md": {
     "scripts/check_docs.py": "0ac0242cd3bbfefd9d8848e168e5d16b40842ca93574597d96fa6553c7c02bdf",
-    "hooks/doc_check_notice.py": "0ca7e6167317ba8aee8b0554335102eb0789addfb44282650aa85a5a39008980"
+    "hooks/doc_check_notice.py": "a58d25e05e8be5c49b42c661a6514c2739e1ee663014089fa896fa19a29010c9"
   }
 }

@@ -394,7 +394,8 @@ tag: t185390181258
 | Q-254 | `519143637182` | Q-254 |  | 수동 | [entry_2026-09-14_seed_truthful.md](../Project_Task/completed_511_540/entry_2026-09-14_seed_truthful.md) | (파일) | 1 |
 | Q-255 | `718255832311` | Q-255 |  | 수동 | [entry_2026-09-14_source_ref_keys.md](../Project_Task/completed_511_540/entry_2026-09-14_source_ref_keys.md) | (파일) | 2 |
 | Q-256 | `879405966399` | Q-256 |  | 수동 | [entry_2026-09-14_contract_engine_self_tests.md](../Project_Task/completed_511_540/entry_2026-09-14_contract_engine_self_tests.md) | (파일) | 1 |
-| Q-257 | `362418916553` | Q-257 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-257 | `362418916553` | Q-257 |  | 수동 | [entry_2026-09-14_source_ref_keys_migration.md](../Project_Task/completed_511_540/entry_2026-09-14_source_ref_keys_migration.md) | (파일) | 3 |
+| Q-258 | `321394564719` | Q-258 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
@@ -933,7 +934,7 @@ tag: t185390181258
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
-| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 17 |
+| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 18 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-edition §10 | `583815238523` | doc-edition |  | 자동 | [SKILL.md](../../skills/doc-edition/SKILL.md) | 10. subtree 를 품었으면 — 양방향이다 | 2 |
@@ -2112,7 +2113,7 @@ tag: t185390181258
 | walkthrough | `447445888979` |  |  | 수동 | [walkthrough.md](../Works/helper_layer/walkthrough.md) | (파일) | 10 |
 | walkthrough | `447517062898` |  |  | 수동 | [walkthrough.md](../Works/module_chain_gaps/walkthrough.md) | (파일) | 4 |
 | walkthrough | `449968637329` |  |  | 수동 | [walkthrough.md](../Works/chain_timepoint_writing/walkthrough.md) | (파일) | 7 |
-| walkthrough | `450333885865` |  |  | 수동 | [walkthrough.md](../Works/source_ref_keys_migration/walkthrough.md) | (파일) | 3 |
+| walkthrough | `450333885865` |  |  | 수동 | [walkthrough.md](../Works/source_ref_keys_migration/walkthrough.md) | (파일) | 6 |
 | walkthrough | `452982030767` |  |  | 수동 | [walkthrough.md](../Works/queue_reference_integrity/walkthrough.md) | (파일) | 5 |
 | walkthrough | `454983437130` |  |  | 수동 | [walkthrough.md](../Works/quality_req_upstream/walkthrough.md) | (파일) | 9 |
 | walkthrough | `456119973983` |  |  | 수동 | [walkthrough.md](../Works/chain_entry_rename/walkthrough.md) | (파일) | 4 |
@@ -2513,7 +2514,7 @@ tag: t185390181258
 | work_plan | `664177523638` |  |  | 수동 | [work_plan.md](../Works/candidate_volume_ruler/work_plan.md) | (파일) | 2 |
 | work_plan | `671613080108` |  |  | 수동 | [work_plan.md](../Works/ocd_scenario_item_rollout/work_plan.md) | (파일) | 4 |
 | work_plan | `673047730277` |  |  | 수동 | [work_plan.md](../Works/surface_log_judged_doc/work_plan.md) | (파일) | 1 |
-| work_plan | `674622795492` |  |  | 수동 | [work_plan.md](../Works/source_ref_keys_migration/work_plan.md) | (파일) | 3 |
+| work_plan | `674622795492` |  |  | 수동 | [work_plan.md](../Works/source_ref_keys_migration/work_plan.md) | (파일) | 2 |
 | work_plan | `675973835632` |  |  | 수동 | [work_plan.md](../Works/tag_id_index/work_plan.md) | (파일) | 8 |
 | work_plan | `679324046182` |  |  | 수동 | [work_plan.md](../Works/type_moc_template/work_plan.md) | (파일) | 5 |
 | work_plan | `680386023221` |  |  | 수동 | [work_plan.md](../Works/tag_notation_by_position/work_plan.md) | (파일) | 5 |
@@ -2864,7 +2865,7 @@ tag: t185390181258
 | work_task | `735042236041` |  |  | 수동 | [work_task.md](../Works/skills_axis_cleanup/work_task.md) | (파일) | 0 |
 | work_task | `739617631527` |  |  | 수동 | [work_task.md](../Works/surface_reproducibility/work_task.md) | (파일) | 1 |
 | work_task | `745001528653` |  |  | 수동 | [work_task.md](../Works/declaration_still_true/work_task.md) | (파일) | 2 |
-| work_task | `747775987945` |  |  | 수동 | [work_task.md](../Works/source_ref_keys/work_task.md) | (파일) | 3 |
+| work_task | `747775987945` |  |  | 수동 | [work_task.md](../Works/source_ref_keys/work_task.md) | (파일) | 2 |
 | work_task | `748453924100` |  |  | 수동 | [work_task.md](../Works/status_impl_retire/work_task.md) | (파일) | 1 |
 | work_task | `752824551674` |  |  | 수동 | [work_task.md](../Works/doc_system_split/work_task.md) | (파일) | 2 |
 | work_task | `761455471639` |  |  | 수동 | [work_task.md](../Works/tag_notation_by_position/work_task.md) | (파일) | 3 |
@@ -3130,7 +3131,7 @@ tag: t185390181258
 | 체계 §6.2 | `311804512308` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 106 |
 | 체계 §6.2.1 | `827212297369` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 42 |
 | 체계 §6.3 | `667619027834` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 101 |
-| 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 190 |
+| 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 189 |
 | 체계 §7 | `276227597986` | 체계 |  | 자동 | [070_traceability.md](070_traceability.md) | 7. 추적성 | 80 |
 | 체계 §8 | `498434978342` | 체계 |  | 자동 | [070_traceability.md](070_traceability.md) | 8. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §8.1 | `510853750960` | 체계 |  | 자동 | [070_traceability.md](070_traceability.md) | 8.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |

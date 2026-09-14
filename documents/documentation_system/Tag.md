@@ -414,8 +414,11 @@ tag: t185390181258
 | SDD_RM §13.10 | `990942549765` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.10 전체 흐름 — 한 번 도는 동안 무엇이 일어나나 | 2 |
 | SDD_RM §13.12 | `718614984227` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.12 `검사 D36` — 접히지 않은 다중 닻 (202… | 1 |
 | SDD_RM §13.5 | `253160146951` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.5 배포 자리는 «입력» 으로 받는다 | 1 |
+| SDD_RM §13.7 | `887766361035` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.7 출력 | 0 |
 | SDD_RM §13.8 | `311674558902` | SDD_RM |  | 자동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.8 실패와 예외 | 1 |
+| SDD_RM §14.4 | `202157233201` | SDD_RM |  | 자동 | [140_path_integrity.md](../SDD/020_SDD_rule_monitoring/140_path_integrity.md) | 14.4 검사 코드 배정 | 0 |
 | SDD_RM §16.1 | `764761138990` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.1 라벨이 백틱 «안» 에 있다 | 1 |
+| SDD_RM §16.3.2 | `927843897583` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](../SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.3.2 배포 사본을 재는 «범위» | 0 |
 | SDD_RM §18.6.1 | `239110941611` | SDD_RM |  | 자동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.6.1 섞이는 것은 «필드» 로 가른다 (B′) | 1 |
 | SDD_RM §19.1 | `426441778768` | SDD_RM |  | 자동 | [190_doc_plain_ref.md](../SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.1 읽는 꼴 — 여섯, 그리고 «못 풀면 침묵» | 4 |
 | SDD_RM §19.2 | `923014578080` | SDD_RM |  | 자동 | [190_doc_plain_ref.md](../SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.2 자기 번호 공간 | 5 |

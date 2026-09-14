@@ -4001,7 +4001,7 @@ def check_deploy_tags(root: Path, deploy_root: Path | None) -> list[Finding]:
        교차로 재면 사본에만 «손으로» 적어 넣은 닻이 번호가 달라 빠져나간다.
     🔴 «후검증» 이다 — 배포가 이루어진 뒤 그 산출물을 잰다. 배포 전 자산은 대상이 아니다.
     🔴 비재귀다 — 아래는 남의 저장소다. 재귀하면 이 검사가 남의 문서를 판정한다.
-    🔴 자리를 «하나 더» 연다 — 배포된 `skills/` 아래다 (2026-09-09 · SDD §16.3.2 · DD-RM-36).
+    🔴 자리를 «하나 더» 연다 — 배포된 `skills/` 아래다 (2026-09-09 · [SDD_RM §16.3.2]<!--r927843897583--> · DD-RM-36).
        종전에는 배포 루트만 봐서 **skill 사본이 범위 밖**이었다. 재귀로 바꾸지 «않는다» —
        비재귀의 근거(남의 저장소)는 그대로 살리고 **아는 자리 하나를 더 훑는다**.
     """
@@ -4015,7 +4015,7 @@ def check_deploy_tags(root: Path, deploy_root: Path | None) -> list[Finding]:
     for f in targets:
         try:
             # 🔴 배포 자리는 root «밖» 이라 relative_to 가 서지 않는다 — 자기 폴더 기준으로
-            #    읽고 rel 만 저장소 기준으로 고쳐 «../» 가 보이게 한다(SDD §13.4).
+            #    읽고 rel 만 저장소 기준으로 고쳐 «../» 가 보이게 한다([SDD_RM §13.7]<!--r887766361035-->).
             doc = load(f, deploy_root)
             doc.rel = os.path.relpath(f, root).replace("\\", "/")
         except OSError:
@@ -4124,7 +4124,7 @@ def _section_body(lines: list[str], marker: str) -> list[str] | None:
     return body
 
 
-# ── D36 한 줄에 닻이 여럿인데 접히지 않았다 (체계 §5.3.1 「다중 닻」 · ADR-DS-0025) ──
+# ── D36 한 줄에 닻이 여럿인데 접히지 않았다 ([체계 §5.3.1]<!--r813540782699--> 「다중 닻」 · ADR-DS-0025) ──
 #   🔴 «검사 D15 와 축이 반대다» — 저쪽은 «한 번호가 두 자리»(겹친 닻)를 세고
 #      이쪽은 «한 자리에 번호 둘» 을 센다. 낱말이 같아 한 검사로 묶으면 판정이 갈린다.
 #   🔴 «규격 밖» 이라 우는 것이 아니다 — 규격 «안» 이되 통과 상태라, 굳었음을 알린다.
@@ -4246,7 +4246,7 @@ def check_step_registry(root: Path) -> list[Finding]:
             continue
         text = chr(10).join(body)
         # 🔴 «확장자를 뗀 이름» 으로 찾는다 (2026-08-13 실측으로 완화).
-        #    doc-verify §1 은 앞의 셋을 `check_change_contract` 처럼 .py 없이 적는다.
+        #    [doc-verify §1]<!--r846239545048--> 은 앞의 셋을 `check_change_contract` 처럼 .py 없이 적는다.
         #    파일명 그대로 찾으면 «등재돼 있는데 빠졌다» 고 보고한다 — 거짓 양성이다.
         #    낡음은 이 완화로도 잡힌다 — 낡은 절에는 그 이름이 «아예» 없다.
         missing = [s for s in steps if Path(s).stem not in text]
@@ -4257,10 +4257,10 @@ def check_step_registry(root: Path) -> list[Finding]:
     return out
 
 
-# ── D41·D42 선언이 «없는 실물» 을 가리킨다 (`SR-96`·`SR-97` · `SDD` §14.4) ──────
+# ── D41·D42 선언이 «없는 실물» 을 가리킨다 (`SR-96`·`SR-97` · [SDD_RM §14.4]<!--r202157233201-->) ──────
 #   🔴 「없음」을 갈라 본다 (`SR-97`) — 그 축이 없으면 침묵하고, 부모 폴더가 있으면
 #      알린다. 열쇠가 없는 자리라 「옮겼다」와 「없어졌다」는 갈리지 «않는다»
-#      (`SDD` §14.3 넷째 줄). 잣대는 `D3` 가 이미 쓰는 것과 같다.
+#      ([SDD_RM §14.3]<!--r717259728628--> 넷째 줄). 잣대는 `D3` 가 이미 쓰는 것과 같다.
 #   🔴 «선언 슬롯» 만 본다 — 주석이 «이야기하는» 이름은 세지 않는다.
 #      경로형 문자열 전수 훑기는 오탐이 진탐을 덮는다(2026-09-07 실측 15:2 · `SR-98`).
 HOOK_DECL = "hooks/hooks.json"
@@ -4284,7 +4284,7 @@ def _hook_commands(node) -> list:
 
 
 def check_hook_commands(root: Path) -> list[Finding]:
-    """D41 hook 선언이 «없는» script 를 부른다 (`SR-96` · `SDD` §14.4).
+    """D41 hook 선언이 «없는» script 를 부른다 (`SR-96` · [SDD_RM §14.4]<!--r202157233201-->).
 
     🔴 이 파일의 명령 경로를 읽는 검사가 2026-09-07 실측에서 «하나도» 없었다.
        hook 이 죽으면 감시 장치 «전체» 가 말없이 꺼진다 — 파급이 가장 크다.
@@ -4366,7 +4366,7 @@ def check_deploy_declarations(root: Path) -> list[Finding]:
     return out
 
 
-# ── D43 소스 머리말이 «죽은 문서» 를 가리킨다 (`SR-96` · `SDD` §14.4) ──────────
+# ── D43 소스 머리말이 «죽은 문서» 를 가리킨다 (`SR-96` · [SDD_RM §14.4]<!--r202157233201-->) ──────────
 #   🔴 «슬롯» 만 훑는다 — 머리말의 정해진 낱말 뒤만 본다. 경로형 문자열을 전수로
 #      훑으면 오탐이 진탐을 덮는다(2026-09-07 실측 15:2 · `SR-98`).
 #      같은 날 슬롯 훑기는 13건 중 진탐 3 · **오탐 0** 이었다.
@@ -4445,7 +4445,7 @@ MAX_BOLD_PER_10 = 8.0            # W5 볼드 과다   (목표 3 · 1차 래칫)
 MAX_OVERFLOW_PCT = 40.0          # W6 폭 초과     (목표 10 · 1차 래칫)
 MAX_TABLE_COLS = 5               # W7 표 열 과다  (목표 4 · 1차 래칫)
 MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동쳐 판정하지 않는다
-MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 (§3.13.1 · 목표 200 · 1차 래칫)
+MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 ([체계 §4.13.1]<!--r498091526149--> · 목표 200 · 1차 래칫)
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
 HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H1` (Q-227)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
@@ -4476,7 +4476,7 @@ def _config_data(root: Path) -> dict:
 
 
 def abbr_names(root: Path) -> frozenset[str]:
-    """그 저장소가 등록한 약어 — `<root>/.doccheck.json` 의 `names.abbr` (체계 §5.7.6).
+    """그 저장소가 등록한 약어 — `<root>/.doccheck.json` 의 `names.abbr` ([체계 §5.7.6]<!--r925302106430-->).
 
     🔴 «모양» 으로 열지 않는 이유는 판정이 안 되기 때문이다 — `Ad` 가
        *Advertisement* 의 약어인지 기계가 못 가른다. 모양으로 열면 `AD` 와 `ad` 가
@@ -4507,7 +4507,7 @@ def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:
 
 
 def anchor_origins(root: Path) -> dict[str, str]:
-    """닻 자리 두 키가 «어디서 왔나» (SR-72 · SDD §5.3).
+    """닻 자리 두 키가 «어디서 왔나» (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
 
     🔴 `anchor_dirs` 의 반환형을 바꾸지 «않는다» — 부르는 쪽이 둘(여기·`gen_tags`)이라
        바꾸면 남의 스크립트가 함께 깨진다. 묻는 것이 다르므로 함수를 나눈다.
@@ -4522,7 +4522,7 @@ CONFIG_NAME = ".doccheck.json"   # 프로젝트별 임계값 (선택). 없으면
 #   🔴 기본값을 두지 않는다 — 모르는 것을 최신으로 접으면 밀린 저장소가 영영 안 드러난다.
 EDITION_KEY = "doc_system_version"
 
-# 값이 «어느 단» 에서 왔나 — `--print-config` 의 출처 열 (SR-72 · SDD §5.3).
+# 값이 «어느 단» 에서 왔나 — `--print-config` 의 출처 열 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
 #   🔴 값과 출처를 함께 내지 않으면 «내가 정한 값» 과 «기본값» 이 화면에서 같아 보인다.
 ORIGIN_CLI = "명령 인자"
 ORIGIN_FILE = CONFIG_NAME
@@ -4544,12 +4544,12 @@ class Thresholds:
     overflow_pct: float = MAX_OVERFLOW_PCT
     table_cols: int = MAX_TABLE_COLS
     min_lines: int = MIN_LINES_FOR_METRIC
-    task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 (§3.13.1)
-    task_stale_days: int = MAX_TASK_STALE_DAYS      # W15 — 진행 중 항목의 나이 (SDD §5.1)
+    task_item_chars: int = MAX_TASK_ITEM_CHARS      # W8 — Project_Task 항목 길이 ([체계 §4.13.1]<!--r498091526149-->)
+    task_stale_days: int = MAX_TASK_STALE_DAYS      # W15 — 진행 중 항목의 나이 ([SDD_RM §5.1]<!--r284756006030-->)
     # 🔴 `task_stale_days` 와 «축이 다르다» — 저쪽은 진행 중 «항목», 이쪽은 «재개 문서» 다.
     #    재는 대상이 다르므로 값이 갈려도 된다. 쓰는 쪽은 검사기가 아니라 hook 이다.
-    handoff_stale_days: int = HANDOFF_STALE_DAYS    # 재개 문서의 나이 (Q-227 · SDD §5.1)
-    # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · SDD §5.3).
+    handoff_stale_days: int = HANDOFF_STALE_DAYS    # 재개 문서의 나이 (Q-227 · [SDD_RM §5.1]<!--r284756006030-->)
+    # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
     origin: dict = field(default_factory=dict, compare=False, repr=False)
 
@@ -4605,14 +4605,14 @@ def _seclist(root: Path) -> list:
     return list(v) if isinstance(v, list) else []
 
 
-# ── «이 파일이 받는 열쇠» — 한 곳에서만 센다 (SR-72 · SDD §5.3 · Phase 204) ────
+# ── «이 파일이 받는 열쇠» — 한 곳에서만 센다 (SR-72 · [SDD_RM §5.3]<!--r882477268766--> · Phase 204) ────
 #   🔴 손으로 적으면 열쇠를 더할 때마다 출력이 «뒤처진다» — 실제로 세 번 그랬다
 #      (09-02 저장소 사실 셋 · `task_stale_days` · 09-07 `doc_system_version`).
 #      임계값 절반은 `Thresholds` 가 이미 알므로 «나머지만» 여기 둔다.
 #   🔴 시험도 이 함수를 부른다 — 오라클을 따로 적으면 «같은 자리에서 함께» 낡는다.
 #   🔴 `names.abbr` 만 «2단» 이다 — 점 표기로 적고 `abbr_origins` 가 그 자리를 본다.
 #      2026-09-10 까지 빠져 있었다: 코드가 «읽는» 열쇠인데 화면에 안 나와,
-#      [SR-72] 가 말한 «전수» 가 아니었다(`SDD` §5.1).
+#      [SR-72] 가 말한 «전수» 가 아니었다([SDD_RM §5.1]<!--r284756006030-->).
 ABBR_KEY = "names.abbr"
 CONFIG_EXTRA_KEYS = ("anchor_home", "anchor_extra",
                      "src_dirs", "ref_marks", "section_marks",
@@ -4642,13 +4642,13 @@ def _fmt_value(v: object) -> str:
 
 
 def print_config(root: Path, cli: dict) -> int:
-    """`--print-config` — 실효 설정을 «자리·출처» 와 함께 찍는다 (SR-72 · SDD §5.3).
+    """`--print-config` — 실효 설정을 «자리·출처» 와 함께 찍는다 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
 
     🔴 **디스크에 쓰지 않는다.** 값을 파일로 심으면 그 저장소가 «심은 날» 값에 고정되고
        코드 기본값이 바뀌어도 따라오지 않는다(작업 원칙 WP-21). 답하는 것은
        «무엇을 조정할 수 있나» 이지 «무엇을 심어 두나» 가 아니다.
     🔴 **파일이 없으면 «없음» 이라고 적는다** — 빈칸은 「안 적었다」와 구별되지 않는다
-       (체계 §4.13.2 의 「없음 + 이유」와 같은 규율).
+       ([체계 §4.13.2]<!--r263143846134--> 의 「없음 + 이유」와 같은 규율).
     """
     th = Thresholds.load(root, cli)
     home, extra = anchor_dirs(root)
@@ -4721,14 +4721,14 @@ SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "
 # 🔴 들여쓴 제목도 절이다 (2026-09-02 · Q-193) — 소비자가 셋이다:
 #    `R1` 자기 절 예외 · `R2` 대상 절 목록 · `D22` 닻 조회. 앞 둘은 지적을 줄이고
 #    `D22` 만 늘리는 쪽인데, 전량 확장 사본에서 네 저장소 `D22` 변화가 0이었다.
-# 🔴 번호 뒤에 점 · 공백 · 줄 끝이 와야 절이다 (2026-09-14 · 체계 §5.3.1 · SDD §19.2 · Q-251) —
+# 🔴 번호 뒤에 점 · 공백 · 줄 끝이 와야 절이다 (2026-09-14 · [체계 §5.3.1]<!--r813540782699--> · [SDD_RM §19.2]<!--r923014578080--> · Q-251) —
 #    `### 2단계` · `### 1-1.` · `### 3.9b` 를 절로 읽어 없는 `§N` 이 산 것처럼 지나갔다.
 #    이스케이프한 점(`## 1\. 제목`)은 점이다.
 #    🔴 번호 조각은 «한 벌» 이다 — 생성기의 `SEC_NO` 가 이 조각을 가져다 쓴다. 사본을 두면 사전의 별명과 검사가 갈린다.
 SECTION_NUM_PAT = r"(\d+(?:\.\d+)*)(?:\\?\.)?(?=\s|$)"
 HEADING_NUM = re.compile(r"^ {0,3}#{1,6}\s+" + SECTION_NUM_PAT)
 
-# ── 표지 사전을 «저장소가» 넓힌다 (SR-77 · SDD §5.6) ─────────────────
+# ── 표지 사전을 «저장소가» 넓힌다 (SR-77 · [SDD_RM §5.6]<!--r957812193192-->) ─────────────────
 #   🔴 상수(REF_CLASSES·SECTION_MARKS)를 «바꾸지» 않는다 — 부르는 쪽이 둘이라
 #      반환형을 건드리면 남의 스크립트가 함께 깨진다(`anchor_dirs` 가 적은 함정).
 #      상수는 «기본값이자 지금 동작» 이고, 아래 둘이 설정을 얹어 돌려준다.
@@ -4763,7 +4763,7 @@ def ref_mark_origins(root: Path) -> dict:
 
 
 def workspace_marks(ws: Path) -> tuple[list, tuple]:
-    """작업공간 «한 겹» 을 훑어 저장소들의 표지 낱말을 모은다 — 답변 축 (SDD §5.6).
+    """작업공간 «한 겹» 을 훑어 저장소들의 표지 낱말을 모은다 — 답변 축 ([SDD_RM §5.6]<!--r957812193192-->).
 
     🔴 «파일로 안 남긴다» — 합집합은 파생값이다. 저장하면 저장소가 낱말을 더한 순간
        낡는다(작업 원칙 WP-21). 실측 0.72ms 라 매 턴 모아도 된다
@@ -4806,14 +4806,14 @@ def display_width(s: str) -> int:
     return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
 
 
-# Tag 의 «숨은 번호» (체계 §5.3.1 · v8.82) — 닻 `t` · 참조 `r` · 12자리 이상.
+# Tag 의 «숨은 번호» ([체계 §5.3.1]<!--r813540782699--> · v8.82) — 닻 `t` · 참조 `r` · 12자리 이상.
 #   🔴 하이픈을 받지 않는다 — 검색이 깨져 규격이 금지했다.
 # 🔴 «읽는 화면에 없는 글자» 를 폭·식별자 계산에서 뺀다.
-#   Tag 닻·참조와 «표면 표시»(SDD §3.11) 둘 다 렌더에서 사라진다.
+#   Tag 닻·참조와 «표면 표시»([SDD_RM §3.11]<!--r286005509756-->) 둘 다 렌더에서 사라진다.
 #   표시를 안 빼면 그 줄이 폭 초과로 잡히는데, 사람이 보는 줄은 그대로다.
 TAG_HIDDEN = re.compile(r"<!--(?:[tr]\d{12,}|surface:[^>]*)-->")
 # 별명 + 숨은 번호를 통째로 — 식별자를 «셀 때» 는 이쪽을 쓴다(닻이 이름을 두 번 보이게 하므로).
-# 🔴 「대상」 기록 행 — 그 줄의 절 번호는 «그때의 사실» 이다(체계 §6.2.1).
+# 🔴 「대상」 기록 행 — 그 줄의 절 번호는 «그때의 사실» 이다([체계 §6.2.1]<!--r827212297369-->).
 #    이 상수가 «정본» 이다 — `gen_tags.py` 가 여기서 가져다 쓴다(2026-08-22 일원화).
 # 🔴 낱말을 «넷으로 고정» 한 것은 설계다 — 자동 유지를 «끄는» 쪽에서 보면
 #    넓히는 것이 더 잡는 것이 아니라 더 «안 보게» 되는 일이다(양방향인 것은 아래). 실측: 「대상」 이 든 표 라벨
@@ -4826,19 +4826,19 @@ TAG_HIDDEN = re.compile(r"<!--(?:[tr]\d{12,}|surface:[^>]*)-->")
 #          «닻 그대로 · 별명만 바뀐» 자리가 «의도적 개편 4건 밖에서 0» 이다.
 #      (2) 갱신형 문서 안의 실익이 0 이다 — 열쇠 없는 § 행 34 중 갱신형은 «2» 이고
 #          둘 다 자기 절 참조·일반 지칭이라 애초에 `검사 D16` 대상이 아니다.
-#      (3) 넓히면 박제 32건이 우는데 소급은 금지다(체계 §6.4) — 순수한 «경보 피로» 다.
+#      (3) 넓히면 박제 32건이 우는데 소급은 금지다([체계 §6.4]<!--r612884306329-->) — 순수한 «경보 피로» 다.
 #    🔴 이 상수는 «양방향» 이다 — `검사 D16` 은 켜고(열쇠를 요구), `gen_tags` 의
 #       `--sync-refs`·`--convert-links` 는 끈다(자동 유지에서 뺀다). 넓히기의 비용이
 #       한 축으로 계산되지 않는다. 항목이 「끄는 쪽」만 적고 있었다.
 #    세는 규칙: `documents/Works/record_table_column/count_record_tables.py`
 RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
 RECORD_HEAD = RECORD_ROW          # 옛 이름 — 부르는 곳이 남아 있다
-# 별명에 `[` 를 허용하지 않는다(체계 §5.3.1 · v8.106) — 바깥 대괄호를 삼킨다
+# 별명에 `[` 를 허용하지 않는다([체계 §5.3.1]<!--r813540782699--> · v8.106) — 바깥 대괄호를 삼킨다
 TAG_ALIAS = re.compile(r"\[[^\[\]\n]+\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
 
 
 def strip_tags(s: str) -> str:
-    """폭·식별자 계산에서 «숨은 번호» 를 뺀다 — 읽는 화면에 없는 글자다 (체계 §5.3.1).
+    """폭·식별자 계산에서 «숨은 번호» 를 뺀다 — 읽는 화면에 없는 글자다 ([체계 §5.3.1]<!--r813540782699-->).
 
     🔴 `display_width` 자체는 고치지 않는다. 그 함수는 «글자의 폭» 만 아는 순수 함수라
        markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
@@ -4853,7 +4853,7 @@ KEYED_ALIAS = re.compile(r"\[[^\[\]\n]*\](?:\([^)\n]*\))?(?=<!--[tr]\d{12,}-->)"
 def keyed_alias_view(s: str) -> tuple[str, list[tuple[int, int]]]:
     """숨은 번호를 뺀 줄과, 그 줄에서 «열쇠 붙은 별명» 이 차지하는 구간 (체계 §5.6 `R1` 예외 7).
 
-    🔴 문서 검사(`R1`·`D51`)와 답변 검사가 «같은 함수» 를 쓴다 (2026-09-14 · SDD §3.2 · Q-251).
+    🔴 문서 검사(`R1`·`D51`)와 답변 검사가 «같은 함수» 를 쓴다 (2026-09-14 · [SDD_RM §3.2]<!--r198367223677--> · Q-251).
        답변 쪽만 숨은번호를 안 지워 뒤 번호의 표지 거리를 먹은 적이 있다 — 사본을 두면 다시 갈린다.
     🔴 구간은 «찾는 글자» 에서만 비운다. 표지를 «읽는 글자» 에는 남긴다 —
        `[체계 §5.2]<!--r…-->·§4.4` 의 둘째는 별명 안의 `체계` 로 표지를 얻는다.
@@ -4990,7 +4990,7 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
     return out
 
 
-# L2 — Works 계획서의 상위 링크 표기 (체계 §5.9 · v7.10·v7.16)
+# L2 — Works 계획서의 상위 링크 표기 ([체계 §5.9]<!--r333758366061--> · v7.10·v7.16)
 #   세 가지 중 하나는 반드시 있어야 한다: 상위(이행) · 변경 대상(설계 변경) · 없는 이유.
 #
 #   🔴 «표기가 있는가»는 A 범주(정규식)이고 «그 링크가 진짜 이행인가»는 C 범주(판단)다.
@@ -5021,7 +5021,7 @@ def _is_fragment(root: Path | None, doc: Doc) -> bool:
 
 
 def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
-    """L2 상위 링크 표기 누락 — 계획서 · 사슬 문서 · `phase` 가 대상이다 (체계 §5.9)."""
+    """L2 상위 링크 표기 누락 — 계획서 · 사슬 문서 · `phase` 가 대상이다 ([체계 §5.9]<!--r333758366061-->)."""
     if doc.frozen_lines:
         return []
     # 🔴 «절 노드» 의 조각은 상위를 진입점에 위임한다 (v8.181) — 조각마다 적으면
@@ -5031,14 +5031,14 @@ def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
     parts = doc.rel.split("/")
     # v7.19 — 도구형의 `Implementation/<기능>/`(단층)도 본다. 사슬을 잇는 것이 그쪽이기 때문이다.
     #   🔴 제품형의 `Implementation/<Unit>/<Feature>/`(2단)는 «제외»한다 — 이유가 둘이다.
-    #      (1) 추적성 표현이 다르다. 체계 §4.8.1 은 그쪽에 frontmatter `implements:` 를 규정한다.
+    #      (1) 추적성 표현이 다르다. [체계 §4.8.1]<!--r437816781805--> 은 그쪽에 frontmatter `implements:` 를 규정한다.
     #      (2) 실측(2026-07-31): 켜면 triangle_game 36 + md_to_video 33 = 69건이 한꺼번에 뜬다.
     #          L 계열은 hook H2 가 «되먹이므로», 그 저장소에서 계획서를 고칠 때마다 exit 2 가 난다.
     #          체계 §7 — 자리 잡기 전에 켜면 경보만 쌓인다. 그쪽은 별도 판단으로 연다.
     #   🔴 깊이로 유형을 «추정»한다 — 검사기는 프로젝트 유형을 모른다. 대리 지표임을 밝혀 둔다.
     is_works = "Works" in parts
     is_tool_impl = "Implementation" in parts and len(parts) == 4
-    # 🔴 사슬 문서도 본다 (2026-08-25 · 체계 §5.1.1 계열 표).
+    # 🔴 사슬 문서도 본다 (2026-08-25 · [체계 §5.1.1]<!--r561244327749--> 계열 표).
     #    규격은 「사슬 문서 · Works 계획서 → `상위` 또는 `변경 대상`」인데
     #    재는 자리가 «Works 쪽에만» 있어 진입점급 8건이 어느 검사에도 안 걸렸다.
     #    폴더가 된 설계 조각은 `rule_file` 이라 여기 오지 않는다 — `D12` 가 본다.
@@ -5064,7 +5064,7 @@ def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
 
 FORM_ROW = re.compile(r"^\|\s*\**형태\**\s*\|(.*)\|")      # `SDD_Top` 머리글의 「형태」 행
 
-# type → `implements` 가 가리켜야 할 «계열» (체계 §5.2.5). 🔴 «있으면 대조» 다 —
+# type → `implements` 가 가리켜야 할 «계열» ([체계 §5.2.5]<!--r619387331328-->). 🔴 «있으면 대조» 다 —
 #   「없으면 지적」은 오탐이 확실하다: 도구형 `SyRS` 는 꼭대기라 위가 없고,
 #   지도형 `SDD_Top` 은 요구를 직접 받지 않으며, `MRS` 는 사슬의 시작이다.
 CHAIN_SERIES = {
@@ -5078,14 +5078,14 @@ CHAIN_SERIES = {
 }
 
 
-# 이행표를 «갖는» 계열 — 체계 §4.4.2. `Implementation` 은 `implements` 가 정본이라 뺀다.
+# 이행표를 «갖는» 계열 — [체계 §4.4.2]<!--r399211200371-->. `Implementation` 은 `implements` 가 정본이라 뺀다.
 #   🔴 `ocd` 는 «저장소에 MRS 가 있을 때만» 이라 문서 하나로 판정할 수 없다 — 지금은 안 잰다.
 IMPL_TABLE_TYPES = ("syrs", "sdd")
 MISMATCH_SHOW = 6          # 어긋난 ID 를 몇 개까지 보이나 — 줄이 길어지면 안 읽힌다
 
 
 def _upper_ids(doc: Doc, prefixes: tuple) -> set:
-    """첫 칸에 든 «상위 계열» ID 집합 — 이행표의 일반형 (체계 §4.4.2).
+    """첫 칸에 든 «상위 계열» ID 집합 — 이행표의 일반형 ([체계 §4.4.2]<!--r399211200371-->).
 
     🔴 «행 수» 가 아니라 «집합» 이다(v8.145) — `implements` 와 맞대려면 값이 필요하다.
        종전 `_upper_rows` 는 세기만 해서 *"표가 있나"* 까지만 답할 수 있었다.
@@ -5126,7 +5126,7 @@ def check_chain(doc: Doc, root: Path = None,
                                f"implements {' · '.join(repr(x) for x in bad)} 가 계열 밖 — "
                                f"`{kind}` 는 {what} 을 가리킨다",
                                "한 칸씩 잇는다 — 건너 가리키면 방사형이 된다 (체계 §5.2.5)"))
-    # 🔴 상위를 «선언» 했으면 어느 항목이 받는지 표로 밝힌다 (체계 §4.4.2 · v8.144).
+    # 🔴 상위를 «선언» 했으면 어느 항목이 받는지 표로 밝힌다 ([체계 §4.4.2]<!--r399211200371--> · v8.144).
     #    형태는 층마다 다르고 공통은 «첫 칸이 상위» 라는 것뿐이다 —
     #    `SDD` 는 `SR- | §N`, `SyRS` 는 `OC- | SR-` 다. 그래서 «첫 칸» 만 본다.
     if kind in IMPL_TABLE_TYPES and items:
@@ -5140,7 +5140,7 @@ def check_chain(doc: Doc, root: Path = None,
                                "`Traceability.md` §4 에 그 행이 0이다",
                                "어느 항목이 그 상위를 받는지 §4 에 적는다 (체계 §4.4.2)"))
         elif mine != rows:
-            # 🔴 어느 쪽이 옳은지 판정하지 «않는다» — 다른 것만 알린다 (SR-28 · 체계 §4.4.2).
+            # 🔴 어느 쪽이 옳은지 판정하지 «않는다» — 다른 것만 알린다 (SR-28 · [체계 §4.4.2]<!--r399211200371-->).
             gap = []
             if mine - rows:
                 gap.append("목록에만 " + " · ".join(sorted(mine - rows)[:MISMATCH_SHOW]))
@@ -5161,10 +5161,10 @@ def check_chain(doc: Doc, root: Path = None,
     return out
 
 
-# ── D12 계열별 필수 행 (체계 §5.1.1) ──────────────────────────────
-# 🔴 이 표는 체계 §5.1.1 의 «계열 표» 를 옮긴 것이다 — 두 곳에 있으므로 드리프트 위험이 있다.
+# ── D12 계열별 필수 행 ([체계 §5.1.1]<!--r561244327749-->) ──────────────────────────────
+# 🔴 이 표는 [체계 §5.1.1]<!--r561244327749--> 의 «계열 표» 를 옮긴 것이다 — 두 곳에 있으므로 드리프트 위험이 있다.
 #    계열을 늘릴 때 «양쪽을 함께» 고친다. 기계 대조는 두지 않았다(지금은 과설계다).
-# 🔴 라벨은 «낱말 포함» 으로 본다 — 「이 절의 변경 이력」도 「변경이력」 행이다(체계 §5.1.1).
+# 🔴 라벨은 «낱말 포함» 으로 본다 — 「이 절의 변경 이력」도 「변경이력」 행이다([체계 §5.1.1]<!--r561244327749-->).
 #    실측(2026-08-17): 같은 `rule_file` 에서 두 표기가 12 : 10 으로 갈려 있었다.
 HEADER_ROWS = {
     "rule_file":       ("진입점", "이 파일", "용어", "변경"),
@@ -5187,8 +5187,8 @@ HEADER_ROWS = {
 ROW_LABEL = re.compile(r"^\|\s*\**([^|*]{1,20}?)\**\s*\|")
 
 
-# 🔴 «두면 안 되는» 행 — 축이 `D12` 와 반대다 (체계 §5.1.1 · v8.143).
-#    「수명주기」는 `type` 에서 «유도된다»(§4.2.2). 표에 또 적으면 두 곳이 갈린다 —
+# 🔴 «두면 안 되는» 행 — 축이 `D12` 와 반대다 ([체계 §5.1.1]<!--r561244327749--> · v8.143).
+#    「수명주기」는 `type` 에서 «유도된다»([체계 §5.2.2]<!--r724679467044-->). 표에 또 적으면 두 곳이 갈린다 —
 #    실측(v8.58): 판정 가능한 125건 중 29건이 유도값과 어긋나 있었다.
 #    🔴 «낱말 포함» 으로 본다 — `D12` 의 라벨 판정과 같은 규율이다.
 FORBIDDEN_ROWS = ("수명주기",)
@@ -5209,7 +5209,7 @@ def _declares_head_table(line: str) -> bool:
             continue
         if any(s.start() <= m.start() < s.end() for s in INLINE_SPAN.finditer(line)):
             continue                       # 인용이다
-        # 🔴 «홀로 선 줄» 이어야 선언이다 (체계 §5.3.1 범위 4 · v8.191).
+        # 🔴 «홀로 선 줄» 이어야 선언이다 ([체계 §5.3.1]<!--r813540782699--> 범위 4 · v8.191).
         #    줄 안에 다른 내용이 있으면 그것은 «그 줄» 을 말하는 것이라 선언이 아니다.
         if line[:m.start()].strip() or line[m.end():].strip():
             continue
@@ -5236,7 +5236,7 @@ def check_head_table_mark(doc: Doc) -> list[Finding]:
     if not marks:
         # 🔴 «없다» 도 잡는다 — 오류다 (사용자 결정 2026-09-09 · 체계 v8.191).
         #    선언이 «원칙» 이 된 이상 없는 것은 결함이지 «아직 안 한 것» 이 아니다.
-        #    🔴 «생성물» 은 뺀다 — 다시 만들면 사라져 붙일 수 없다(체계 §5.1.1).
+        #    🔴 «생성물» 은 뺀다 — 다시 만들면 사라져 붙일 수 없다([체계 §5.1.1]<!--r561244327749-->).
         if span is None or (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
             return []
         return [Finding("D44", doc.rel, span[0] + 1,
@@ -5259,11 +5259,11 @@ def check_head_table_mark(doc: Doc) -> list[Finding]:
 
 
 def check_forbidden_rows(doc: Doc) -> list[Finding]:
-    """D24 머리글 표에 «두면 안 되는» 행이 있다 (체계 §5.1.1 · 2026-08-26).
+    """D24 머리글 표에 «두면 안 되는» 행이 있다 ([체계 §5.1.1]<!--r561244327749--> · 2026-08-26).
 
     🔴 «문서 단위» 다 — 머리글 표만 보므로 파일 하나로 판정된다.
     🔴 래칫이다 — 실측 137건·20계열을 기준선이 흡수하고 새것만 막는다.
-       고치는 것은 체계 §6.4 의 「손댈 때 함께」가 맡는다.
+       고치는 것은 [체계 §6.4]<!--r612884306329--> 의 「손댈 때 함께」가 맡는다.
     """
     kind = (doc.frontmatter.get("type") or "").strip()
     if not kind or kind in LEGACY_TYPE or kind == "stub" or kind not in VALID_TYPE:
@@ -5285,7 +5285,7 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
     return out
 
 
-# ── D34 「제외」 행의 규격 (체계 §5.1.1 · 2026-09-01) ─────────────
+# ── D34 「제외」 행의 규격 ([체계 §5.1.1]<!--r561244327749--> · 2026-09-01) ─────────────
 #   🔴 «있을 때만» 잰다 — 제외할 것이 없는 저장소가 있다.
 #      필수 행으로 두면 그런 저장소에서 «빈 선언» 을 유도한다(`검사 D12` 의 ID 접두와 같은 규율).
 EXCLUSION_LABEL = "제외"
@@ -5342,7 +5342,7 @@ def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
 
 
 def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
-    """D12 계열별 «필수 행» 이 빠졌다 (체계 §5.1.1).
+    """D12 계열별 «필수 행» 이 빠졌다 ([체계 §5.1.1]<!--r561244327749-->).
 
     🔴 «문서 단위» 다 — 머리글 표만 보므로 파일 하나로 판정된다.
     🔴 「ID 접두」는 **조건부** 다 — 항목 ID(`DD-`)를 하나라도 부여한 설계에만 걸린다.
@@ -5356,8 +5356,8 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
     head = [doc.lines[i] for i in head_table_lines(doc)]
     labels = [m.group(1).strip() for m in (ROW_LABEL.match(l) for l in head) if m]
     need = list(HEADER_ROWS[kind])
-    # 🔴 자기가 «진입점» 이면 「진입점」 행 대신 「형태」다 (v8.184 · 체계 §5.1.1).
-    #    가리킬 위가 없고, 사슬형/지도형을 그 행이 가른다(체계 §4.4.1).
+    # 🔴 자기가 «진입점» 이면 「진입점」 행 대신 「형태」다 (v8.184 · [체계 §5.1.1]<!--r561244327749-->).
+    #    가리킬 위가 없고, 사슬형/지도형을 그 행이 가른다([체계 §4.4.1]<!--r750361799249-->).
     #    종전에는 `type: sdd_top` 이 이 갈림을 담았다.
     #    🔴 `file` 만이다 — 「형태」는 «계열의 진입점»(사슬형/지도형)이 밝히는 것이고,
     #       `directory`(폴더가 된 설계의 진입점)는 그 갈림을 갖지 않는다.
@@ -5406,7 +5406,7 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
         return []
     mine = own_sections(doc)
     defined = own_identifiers(doc)
-    # 🔴 root 가 없으면 상수 그대로다 — 설정을 «안 읽는» 것이 기본 동작이다 (SDD §5.6)
+    # 🔴 root 가 없으면 상수 그대로다 — 설정을 «안 읽는» 것이 기본 동작이다 ([SDD_RM §5.6]<!--r957812193192-->)
     classes = ref_classes(root) if root is not None else REF_CLASSES
     sec_marks = section_marks(root) if root is not None else SECTION_MARKS
     # 🔴 창이 표지보다 좁으면 «넣어도 안 읽힌다» (2026-09-02) — 저장소가 더한 문서 이름은
@@ -5417,7 +5417,7 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
     out: list[Finding] = []
     for i, line in _live_lines(doc):
         # 🔴 숨은 번호는 «보이지 않는» 것이라 표지 거리(LOOKBACK)를 먹으면 안 된다.
-        #    2026-08-18 실측: `체계 §2.1[적용범위]<!--r675…-->` 뒤의 §1.3 이 밀려 걸렸다.
+        #    2026-08-18 실측: `체계 §2.1[적용범위]<!--r675…-->` 뒤의 `§1.3` 이 밀려 걸렸다.
         # 🔴 열쇠 붙은 별명 «안» 은 찾지 않는다 (2026-09-14 · 체계 §5.6 예외 7 · Q-251) —
         #    앞머리는 사전이 채운 값이다. `[doc-work §2.7]<!--r…-->` · `[H3코드환기]<!--r…-->` 가 걸렸다.
         line, keyed = keyed_alias_view(line)
@@ -5436,7 +5436,7 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
                     continue                      # 이 문서가 정의하는 식별자 — 자기 참조다
                 # 🔴 `[11.6]` 처럼 «자기 절» 을 대괄호로 적은 것 (2026-09-02 · SR-32).
                 #    § 참조에는 이 예외가 있었는데 대괄호 표기에만 없었다 —
-                #    한 문서가 자기 §11.6 을 가리키는 것을 「작업 원칙」으로 읽었다.
+                #    한 문서가 자기 `§11.6` 을 가리키는 것을 「작업 원칙」으로 읽었다.
                 if tok.startswith("[") and tok.strip("[]") in mine:
                     continue
                 pre = marked[max(0, mt.start() - back):mt.start()]
@@ -5460,7 +5460,7 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
     return out
 
 
-# ── D51 표지 사전에 없는 «되풀이 앞말» (SR-80 · SDD §5.7 · v8.210) ──────
+# ── D51 표지 사전에 없는 «되풀이 앞말» (SR-80 · [SDD_RM §5.7]<!--r296132464827--> · v8.210) ──────
 #   🔴 `R1` 과 «같은 순회» 를 쓴다 — 저쪽이 안 보는 자리(박제·표·백틱)를 여기도 안 본다.
 #      다르게 훑으면 「검사가 짚은 자리」와 「후보를 센 자리」가 갈려 답을 맞댈 수 없다.
 #   🔴 **판정하지 않는다**(SR-28) — «이 저장소 어휘» 인지 «표지 누락» 인지는 사람이 읽는다.
@@ -5539,7 +5539,7 @@ LINK_URL = re.compile(r"\]\(([^)#]+)")
 REF_SEC = re.compile(r"(체계|짝 문서|SyRS|이 문서)\s*§(\d+(?:\.\d+)*)")
 
 
-# 🔴 라벨을 «박지» 않는다 (2026-09-09 · SDD §16 · DD-RM-35).
+# 🔴 라벨을 «박지» 않는다 (2026-09-09 · [SDD_RM §16]<!--r266441506876--> · DD-RM-35).
 #    skill 이름은 «폴더 이름» 이라 파일시스템에서 얻는다 — 표를 두면 skill 이 늘 때 낡는다.
 @lru_cache(maxsize=None)
 def _skill_labels(root_str: str) -> tuple:
@@ -5627,7 +5627,7 @@ def _ref_targets(root_str: str, docs: str) -> dict:
             tgt = str((entry.parent / url.group(1)).resolve())
             if SEC_ONLY.match(cells[0]):
                 for num in re.findall(r"§([\d.]+)", cells[0]):
-                    sysmap.setdefault(num, tgt)     # 「§3 짝」 은 위 정규식에서 걸러진다
+                    sysmap.setdefault(num, tgt)     # 「`§3 짝`」 은 위 정규식에서 걸러진다
             elif "짝" in cells[0]:
                 pair = tgt
     syrs = sorted((root / docs).glob("SyRS/*SyRS*.md"))   # 개명 뒤 `000_SyRS_…` 도 문다
@@ -5640,7 +5640,7 @@ def _ref_targets(root_str: str, docs: str) -> dict:
 
 
 def _completed_zone(doc: Doc) -> list[bool]:
-    """`Project_Task` 의 «완료» 구역 — 누적이라 그때의 절 번호가 그대로 남는다(체계 §6.2).
+    """`Project_Task` 의 «완료» 구역 — 누적이라 그때의 절 번호가 그대로 남는다([체계 §6.2]<!--r311804512308-->).
 
     🔴 아카이브 파일은 «전체가» 완료 구역이다 (2026-08-08) —
        절 머리 없이 항목만 담기므로 `## 완료` 를 찾는 방식이 통하지 않는다.
@@ -5662,7 +5662,7 @@ def _completed_zone(doc: Doc) -> list[bool]:
 
 
 def _section_live(lab: str, num: str, tgts: dict, path: Path) -> bool | None:
-    """그 표지·번호가 «지금 실재하는 절» 인가. 판정할 수 없으면 None (체계 §5.3.1).
+    """그 표지·번호가 «지금 실재하는 절» 인가. 판정할 수 없으면 None ([체계 §5.3.1]<!--r813540782699-->).
 
     🔴 `R2` 와 `D16` 이 같은 물음을 쓴다 — 두 벌로 두면 한쪽만 고쳐져 갈라진다.
     """
@@ -5690,7 +5690,7 @@ def _section_live(lab: str, num: str, tgts: dict, path: Path) -> bool | None:
 
 def check_record_row_keys(doc: Doc, root: Path,
                           docs: str = "documents") -> list[Finding]:
-    """D16 기록 행의 «살아 있는» 절 참조에 열쇠가 없다 (체계 §6.2.1 · v8.116).
+    """D16 기록 행의 «살아 있는» 절 참조에 열쇠가 없다 ([체계 §6.2.1]<!--r827212297369--> · v8.116).
 
     기록 행의 절 번호는 «그때의 사실» 이라 고치지 않는다. 그래서 그 절이 이사하면
     **어디로 갔는지 영원히 알 수 없다** — 실측(2026-08-22): 죽은 번호 19건.
@@ -5730,11 +5730,11 @@ ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는�
 ADR_HEAD_LINES = 30
 
 
-# ── D30 §3 구간 색인의 «항목 수» 가 실물과 다르다 (체계 §4.13.2) ─────
+# ── D30 §3 구간 색인의 «항목 수» 가 실물과 다르다 ([체계 §4.13.2]<!--r263143846134-->) ─────
 #   🔴 «생성기» 로 안 만든 근거 — 그 칸에 사람이 쓴 것이 섞여 있다.
 #      `30 — 찼다` 의 「찼다」는 30 에서 «파생되지 않는다»(같은 30인데 다섯 행에는 없다).
 #      생성기가 쓰면 그 다섯을 말없이 바꾸거나 주석을 잃는다.
-#      체계 §5.5 — *"「기계가 셀 수 있다」가 「생성기가 파일을 써도 된다」를 뜻하지 않는다"*.
+#      [체계 §5.5]<!--r486376480671--> — *"「기계가 셀 수 있다」가 「생성기가 파일을 써도 된다」를 뜻하지 않는다"*.
 #   🔴 `검사 W12` 와 축이 다르다 — 저쪽은 «문서 단위» 라 진입점을 못 본다.
 SECTION_INDEX_ROW = re.compile(
     r"^\|[^|]*\|[^|]*\|\s*(\d+)[^|]*\|\s*\[[^\]]*\]\("
@@ -5780,7 +5780,7 @@ def check_section_counts(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
-    """D38·D39·D40 진입점 «선언» 의 무결성 (체계 §5.2 · v8.181 · ADR-DS-0028).
+    """D38·D39·D40 진입점 «선언» 의 무결성 ([체계 §5.2]<!--r703342184161--> · v8.181 · ADR-DS-0028).
 
     | 코드 | 무엇 | 등급 |
     |---|---|---|
@@ -5790,7 +5790,7 @@ def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
 
     🔴 «폴더에 진입점이 없다» 는 만들지 «않는다» — 계열 폴더(`Analysis/` 43 ·
        `Decisions/` 35 · `Guide/` 6)와 못 갈라 **293건짜리 오탐**이 된다.
-       그것을 선언할 축이 생기기 전에는 열지 않는다(체계 §5.6.2 좁게 시작한다).
+       그것을 선언할 축이 생기기 전에는 열지 않는다([체계 §5.6.2]<!--r502275761147--> 좁게 시작한다).
     """
     out: list[Finding] = []
     files: dict[Path, list] = {}
@@ -5873,9 +5873,9 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
-    """D23 판정이 난 예정 번호가 §2 에 살아 있다 — 근거 둘 (체계 §4.13.1).
+    """D23 판정이 난 예정 번호가 §2 에 살아 있다 — 근거 둘 ([체계 §4.13.1]<!--r498091526149-->).
 
-    §2 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다(체계 §6.2).
+    §2 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다([체계 §6.2]<!--r311804512308-->).
 
     | 근거 | 무엇을 읽나 |
     |---|---|
@@ -5964,7 +5964,7 @@ SEC_ANCHOR = re.compile(r"<!--t\d{12,}-->")
 
 
 def _section_anchored(lab: str, num: str, tgts: dict, path: Path) -> bool:
-    """그 절의 «제목» 이 닻을 갖는가 — 붙일 열쇠가 실재하나 (체계 §5.3.1).
+    """그 절의 «제목» 이 닻을 갖는가 — 붙일 열쇠가 실재하나 ([체계 §5.3.1]<!--r813540782699-->).
 
     🔴 「없으면 조용하다」가 `검사 D22` 의 뼈대다 — `D16` 이 죽은 번호에
        침묵하는 것과 같은 규율이다. 고칠 수 없는 것을 요구하면 경보 피로가 된다.
@@ -5995,7 +5995,7 @@ def _section_anchored(lab: str, num: str, tgts: dict, path: Path) -> bool:
     return False
 
 
-# ── D47 배포되는 자산이 «파일» 을 열쇠 없이 가리킨다 (SDD §16.4 · DD-RM-37) ─────
+# ── D47 배포되는 자산이 «파일» 을 열쇠 없이 가리킨다 ([SDD_RM §16.4]<!--r248945495204--> · DD-RM-37) ─────
 #   🔴 «절» 지목은 `검사 D22` 가 받는다 — 겹쳐 재면 같은 자리가 두 번 울어
 #      사람이 하나를 오탐으로 판정한다. 여기는 «파일» 지목만 본다.
 #   🔴 링크 꼴은 대상이 아니다 — `--convert-links` 가 열쇠를 붙이고 `검사 E3` 가 지킨다.

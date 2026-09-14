@@ -85,7 +85,7 @@ source: [scripts/check_docs.py, scripts/gen_tags.py, manifest.yaml, install/inst
 
 **지형별 설정이 이미 갈려 있다** — 그 축을 그대로 쓴다. 새 축을 만들지 않는다.
 
-### 16.3.2 배포 사본을 재는 «범위»
+### 16.3.2 배포 사본을 재는 «범위» [SDD_RM §16.3.2]<!--t927843897583-->
 
 **두 자리를 «따로» 본다.** 한 그물로 묶지 않는다.
 

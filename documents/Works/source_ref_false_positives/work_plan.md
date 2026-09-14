@@ -54,7 +54,7 @@ tag: t573670919035
 |:-:|---|---|
 | **C** | 설계 — 도움말 제외 · 박제 절 알림 · 조용한 자리 | `SDD_rule_monitoring` (이 폴더가 기록) |
 | **D** | 규격 — 종류의 절 · 박제 절 꼴 · 도움말 | [`doc_rules` Phase 165](../../Implementation/documentation_system/doc_rules/feature_task/phase_165.md)<!--r650212635132--> |
-| **E** | 검사기 — 주석 가르기 · 알림 문구 · 기준선 | `doc_checker` Phase (착수 때 최신 번호 + 1) |
+| **E** | 검사기 — 주석 가르기 · 알림 문구 · 기준선 | [`doc_checker` Phase 229](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_229.md)<!--r549173926983--> |
 | A · B · F · G · H | 착수 · 재현 시험 · 소스 정리 · 판 판정 · 마감 | **여기**(이 폴더) |
 
 ## 4. 단계와 멈춤

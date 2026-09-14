@@ -4,7 +4,7 @@
 
   python scripts/check_all.py [--root .]
 
-**왜 묶는가** — `CLAUDE.md` §0 이 셋을 나란히 적어 두었는데
+**왜 묶는가** — `CLAUDE.md` §0 이 셋을 나란히 적어 두었는데 <!--tag:no_check,fixed-->
 2026-08-04 에 «둘만» 도는 습관이 굳어 `check_change_contract` 가 여러 턴 빠졌다.
 그 사이 진척서를 4회 고치는 동안 `Project_Task` 등재 3건이 밀렸고,
 🔴 **변경 계약은 «미커밋» 변경만 보므로 커밋 뒤에는 되돌아가 잡을 수도 없다.**

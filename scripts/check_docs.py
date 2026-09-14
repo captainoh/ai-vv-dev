@@ -192,7 +192,7 @@ TYPE_LIFECYCLE = {
     # 구간 색인은 «누적»(항목이 더해진다) · 항목 파일은 «박제»(그때의 사실이다)
     "completed": APPEND, "completed_entry": FROZEN,
     # 🔴 진입점도 여기 넣는다 — 없으면 `.get(t, UPDATE)` 로 «갱신형» 이 되어
-    #    §3 완료(누적)의 옛 항목에까지 「기존 줄」 검사가 걸린다.
+    #    `§3` 완료(누적)의 옛 항목에까지 「기존 줄」 검사가 걸린다.
     #    `project_task` 는 규격상 «구역별»([체계 §4.13.1]<!--r498091526149-->)이나, 줄 단위 판정은
     #    `_completed_zone()` 이 따로 하므로 여기서는 «누적» 으로 둔다.
     "project_task": APPEND, "module_task": APPEND,
@@ -1183,7 +1183,7 @@ def check_completed_split(doc: Doc) -> list[Finding]:
     """W13 완료 구역을 «안 나눴다» ([체계 §4.13.2]<!--r263143846134--> · 2026-08-16).
 
     규격은 *"만들 때부터 · 조건이 없다"* 인데 **「나누었는가」를 묻는 자리가 없었다.**
-    `W8` 은 §3 에서 항목의 «링크와 길이» 만 보므로, 진입점에 그대로 쌓아도 조용했다.
+    `W8` 은 `§3` 에서 항목의 «링크와 길이» 만 보므로, 진입점에 그대로 쌓아도 조용했다.
 
     🔴 «문서 단위» 다 — 이름과 절 구조만으로 판정되고 대조가 없다(`SDD §2.3`).
        그래서 `run_one` 에서 돌고 `hook H2` 가 **항목을 적는 그 자리에서** 잡는다.
@@ -1510,7 +1510,7 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 TASK_SECTION = re.compile(r"^##\s+(\d+)\.")
-# 🔴 `module_task.md` 는 «번호 없는» `## 완료` 다 (체계 §4.14.2 — §1·§2 가 없다).
+# 🔴 `module_task.md` 는 «번호 없는» `## 완료` 다 (체계 §4.14.2 — `§1`·`§2` 가 없다).
 #    `TASK_SECTION` 만 보면 `sec == 3` 이 **참이 될 수 없어** W13·W8 이 그 파일에서
 #    영영 침묵한다 — 규격은 「대상이다」라고 적는데 장치는 비어 있던 자리다(2026-08-17 실측).
 #    [체계 §4.13.1]<!--r498091526149--> 이 같은 모양을 이미 적었다: *"조건이 성립할 수 없는 검사는 실패하지 않고,
@@ -1557,7 +1557,7 @@ CLOSING_UNIT = re.compile(
 
 def _closed_while_running(root: Path, docs_dir: Path,
                           rel: str, line_no: int, line: str) -> list[Finding]:
-    """W11 §1 진행 중인데 그 작업의 진척서가 이미 `closed` 다 (체계 §4.14).
+    """W11 `§1` 진행 중인데 그 작업의 진척서가 이미 `closed` 다 (체계 §4.14).
 
     🔴 변경 계약이 «원리적으로» 못 잡는 자리다 — `work-task-updated` 는
        `Project_Task.md` 가 이번 변경에 «들어 있는가» 만 본다.
@@ -1595,7 +1595,7 @@ def _today() -> datetime.date:
 
 def _stale_while_running(root: Path, docs_dir: Path, rel: str, line_no: int,
                          line: str, th: "Thresholds") -> list[Finding]:
-    """W15 §1 진행 중인데 그 작업이 «열린 채 오래됐다» (SR-48 · [SDD_RM §2.3]<!--r132571989905--> · 2026-08-30).
+    """W15 `§1` 진행 중인데 그 작업이 «열린 채 오래됐다» (SR-48 · [SDD_RM §2.3]<!--r132571989905--> · 2026-08-30).
 
     🔴 `W11` 과 «같은 줄에서» 갈린다 — 저쪽은 `closed` 인 것을, 이쪽은 «그 밖» 을 본다.
        한쪽이 발화하면 다른 쪽은 침묵하므로 겹쳐 울지 않는다.
@@ -1634,18 +1634,18 @@ BLOCK_VALUE = re.compile(r"(차단 없음|차단:|트리거:)")
 # 🔴 «두 표기» 를 다 받는다 ([체계 §4.13.1]<!--r498091526149--> · v8.141) — 첫 칸이 `[Q-3]<!--t…-->` 로 바뀌었고
 #    박제에는 평문 「예정 3」이 1000건 넘게 남는다. 한쪽만 받으면 그쪽이 통째로 안 보인다.
 #    🔴 `Q-` 에 낱말 경계를 둔다 — 없으면 다른 계열의 «안쪽» 을 함께 문다.
-QUEUE_ROW = re.compile(r"^\|\s*\**(?:\[\s*\bQ-)?(\d+)\]?\**")   # §2 예정 표의 «첫 칸» = 항목 번호
-# 🔴 §1 로 «올라간» 번호도 살아 있다 (v8.73) — 착수하면 §2 에서 지우고 §1 에 한 줄을 쓰므로
-#    §2 만 읽으면 «진행 중인 번호» 가 죽은 것으로 보인다. 실측: 예정 57 을 §1 로 옮기자
-#    그 번호를 가리키던 3곳이 그 자리에서 D6 가 됐다. §1 은 첫 칸이 제목이라 «본문» 에서 찾는다.
+QUEUE_ROW = re.compile(r"^\|\s*\**(?:\[\s*\bQ-)?(\d+)\]?\**")   # `§2` 예정 표의 «첫 칸» = 항목 번호
+# 🔴 `§1` 로 «올라간» 번호도 살아 있다 (v8.73) — 착수하면 `§2` 에서 지우고 `§1` 에 한 줄을 쓰므로
+#    `§2` 만 읽으면 «진행 중인 번호» 가 죽은 것으로 보인다. 실측: 예정 57 을 `§1` 로 옮기자
+#    그 번호를 가리키던 3곳이 그 자리에서 D6 가 됐다. `§1` 은 첫 칸이 제목이라 «본문» 에서 찾는다.
 RUNNING_REF = re.compile(r"(?:예정\s*|\bQ-)(\d+)")
 QUEUE_REF = re.compile(r"(?:예정 |\bQ-)(\d+)")
 
 
 def _live_queue_numbers(lines: list[str]) -> set[str]:
-    """§2 예정 표에 «지금 살아 있는» 항목 번호 (D6 · 2026-08-14).
+    """`§2` 예정 표에 «지금 살아 있는» 항목 번호 (D6 · 2026-08-14).
 
-    🔴 §2 안의 표 행만 센다 — §1·§3 에도 표가 있어 절을 안 가르면 섞인다.
+    🔴 `§2` 안의 표 행만 센다 — `§1`·`§3` 에도 표가 있어 절을 안 가르면 섞인다.
     """
     live: set[str] = set()
     sec = 0
@@ -1663,7 +1663,7 @@ def _live_queue_numbers(lines: list[str]) -> set[str]:
                 live.add(r.group(1))
         elif sec == 1 and line.startswith("|"):
             # 🔴 «첫 칸» 만 본다 — 첫 칸은 규격이 「작업」 으로 정한 자리다([체계 §4.14.1]<!--r402119987912-->).
-            #    행 전체를 보면 §1 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
+            #    행 전체를 보면 `§1` 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
             live.update(RUNNING_REF.findall(line.split("|")[1] if "|" in line[1:] else ""))
     return live
 
@@ -1707,11 +1707,11 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
 def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> list[Finding]:
     """W8 Project_Task.md 양식 ([체계 §4.13.1]<!--r498091526149--> · v7.23) · D6 죽은 예정 참조.
 
-    절마다 형태가 정해져 있다 — §1 표만 · §2 표만 · §3 색인 표만([체계 §4.13.2]<!--r263143846134--> · v8.28).
-    완료 구역을 나누기 전의 저장소는 §3 에 날짜 목록이 남아 있다 — 그 줄은 링크와 길이를 본다.
-    🔴 §1 에 날짜 목록이 있으면 «완료인데 진행 중에 있는» 항목이 생긴다.
+    절마다 형태가 정해져 있다 — `§1` 표만 · `§2` 표만 · `§3` 색인 표만([체계 §4.13.2]<!--r263143846134--> · v8.28).
+    완료 구역을 나누기 전의 저장소는 `§3` 에 날짜 목록이 남아 있다 — 그 줄은 링크와 길이를 본다.
+    🔴 `§1` 에 날짜 목록이 있으면 «완료인데 진행 중에 있는» 항목이 생긴다.
 
-    🔴 v8.6 에서 §2 와 §3 이 «자리를 바꿨다» — 예정이 위, 완료가 아래다.
+    🔴 v8.6 에서 `§2` 와 `§3` 이 «자리를 바꿨다» — 예정이 위, 완료가 아래다.
        완료는 누적이라 계속 자라 «진행 중» 과 «예정» 사이를 벌린다.
        [체계 §5.1]<!--r682374265893--> 이 변경이력을 끝으로 옮긴 것과 같은 이유다(누적 구역은 끝에).
     """
@@ -1723,10 +1723,10 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
     doc = load(path, root)
     sec = 0
     # 🔴 D6 — «닫힌 번호를 가리키는가». 새 순회를 만들지 않고 아래 순회에 얹는다(D5 와 같다).
-    #    §3 완료는 보지 않는다 — 거기 죽은 번호는 «그때의 사실» 이라 정상이다.
+    #    `§3` 완료는 보지 않는다 — 거기 죽은 번호는 «그때의 사실» 이라 정상이다.
     live = _live_queue_numbers(doc.lines)
     # 🔴 진입점만 본다 (2026-08-08). 아카이브는 절 구조가 없는 «완료 목록» 이라
-    #    §1·§2 규칙이 성립하지 않는다. 항목 길이·링크는 아래 completed_archive_findings 가 본다.
+    #    `§1`·`§2` 규칙이 성립하지 않는다. 항목 길이·링크는 아래 completed_archive_findings 가 본다.
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
@@ -1746,7 +1746,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             # 🔴 번호 없는 `##`(변경이력·용어 요약표)에서 구역을 «닫는다».
             #    닫지 않으면 마지막 번호가 그대로 이어져 변경이력 항목이
             #    «완료 항목» 으로 검사된다(2026-08-05 v8.6 에서 드러났다 —
-            #    종전에는 §3 에 규칙이 없어 무해했을 뿐 같은 결함이 있었다).
+            #    종전에는 `§3` 에 규칙이 없어 무해했을 뿐 같은 결함이 있었다).
             sec = 0
             continue
         if sec == 1:
@@ -1830,10 +1830,10 @@ def _has_trace(line: str) -> bool:
 def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Finding]:
     """W8 — 완료 아카이브의 «항목» 규칙 (2026-08-08 · 체계 §4.15).
 
-    🔴 진입점에서 §3 이 색인 표가 되면 «한 줄 + 링크» 와 «길이 상한» 을 볼 자리가 사라진다.
+    🔴 진입점에서 `§3` 이 색인 표가 되면 «한 줄 + 링크» 와 «길이 상한» 을 볼 자리가 사라진다.
        규칙은 그대로이고 대상만 옮겨 간 것이라, 검사도 함께 옮긴다.
 
-    절 구조는 보지 «않는다» — 아카이브는 완료 항목만 담는 목록이라 §1·§2 규칙이 없다.
+    절 구조는 보지 «않는다» — 아카이브는 완료 항목만 담는 목록이라 `§1`·`§2` 규칙이 없다.
     """
     out: list[Finding] = []
     for path in project_task_files(docs_dir):
@@ -2830,7 +2830,7 @@ def _mapping_table(doc: Doc) -> dict:
     out: dict = {}
     # 🔴 «자리» 로 한정한다 ([체계 §4.4.2]<!--r399211200371--> · v8.143). 종전에는 문서 «전체» 를 훑어
     #    본문의 무관한 표가 이행표 행으로 읽혔다(실측 1건 · `documentation_system_design` L321).
-    #    🔴 §0 이 «없으면» 문서 전체로 물러선다 — 넓지만 살아 있다(조용해지는 것보다 낫다).
+    #    🔴 `§0` 이 «없으면» 문서 전체로 물러선다 — 넓지만 살아 있다(조용해지는 것보다 낫다).
     lo, hi = None, len(doc.lines)
     for i, line in enumerate(doc.lines):
         m = HEAD_SEC.match(line)
@@ -2868,7 +2868,7 @@ DECL_OC, DECL_SR = "4.1", "4.2"   # 운용 → 요구 · 요구 → 설계
 
 @lru_cache(maxsize=8)
 def _declaration(root_s: str, docs: str) -> tuple:
-    """§4 를 읽어 두 축을 돌려준다 — `((oc, (sr,…)),…), ((sr, ((설계, (§N,…)),…)),…)`.
+    """`§4` 를 읽어 두 축을 돌려준다 — `((oc, (sr,…)),…), ((sr, ((설계, (§N,…)),…)),…)`.
 
     🔴 파일·절이 없으면 «빈 것» 을 돌려준다 — 부르는 쪽이 옛 자리로 물러선다.
        이행기 동안 두 자리가 함께 서고, 다 옮긴 뒤 옛 갈래를 걷는다.
@@ -2911,17 +2911,17 @@ def _declaration(root_s: str, docs: str) -> tuple:
 
 
 def decl_scenarios(root: Path, docs: str = "documents") -> dict:
-    """§4.1 — 시나리오 → 그것을 이행하는 요구들."""
+    """`§4.1` — 시나리오 → 그것을 이행하는 요구들."""
     return {k: list(v) for k, v in _declaration(str(root), docs)[0]}
 
 
 def decl_designs(root: Path, docs: str = "documents") -> dict:
-    """§4.2 — 요구 → {설계 이름: 절 목록}."""
+    """`§4.2` — 요구 → {설계 이름: 절 목록}."""
     return {k: {d: list(s) for d, s in v} for k, v in _declaration(str(root), docs)[1]}
 
 
 def _design_key(doc: Doc) -> str:
-    """설계 진입점의 «이름» — §4.2 둘째 칸이 이 값을 쓴다."""
+    """설계 진입점의 «이름» — `§4.2` 둘째 칸이 이 값을 쓴다."""
     return doc.rel.split("/")[-1][:-3]
 
 
@@ -2943,7 +2943,7 @@ def decl_mapping(doc: Doc, root: Path, docs: str = "documents") -> dict:
 def mapping_of(doc: Doc, root: Path, docs: str = "documents") -> dict:
     """이행 매핑 — 정본은 `Traceability.md` §4 다.
 
-    🔴 **옛 자리(그 문서의 §0)로 물러서지 «않는다»** — 2026-08-28 회수.
+    🔴 **옛 자리(그 문서의 `§0`)로 물러서지 «않는다»** — 2026-08-28 회수.
        이행기에는 물러섰고, 실물 다섯을 다 옮긴 «뒤» 걷었다.
        남겨 두면 진입점에 표를 되살려도 조용히 도는 «두 벌» 이 생긴다.
     """
@@ -3048,9 +3048,9 @@ SYRS_REQ_SEC = re.compile(r"^##\s+([0-9]+)")
 
 
 def _live_reqs(root: Path, docs_dir: Path) -> list:
-    """`SyRS` §1~§3 의 «살아 있는» 요구 — 철회(취소선)는 뺀다.
+    """`SyRS §1~§3` 의 «살아 있는» 요구 — 철회(취소선)는 뺀다.
 
-    🔴 절 경계로 자른다 — §5 충족 현황에도 첫 칸이 `SR-` 인 표가 있어
+    🔴 절 경계로 자른다 — `§5` 충족 현황에도 첫 칸이 `SR-` 인 표가 있어
        문서 전체를 훑으면 그쪽이 섞인다. 경계를 못 찾으면 «빈 목록» 을 낸다
        (넓게 잡아 오탐을 내느니 조용한 편이 낫다 · SR-28 의 경계).
     """
@@ -3354,7 +3354,7 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
 
 SYRS_MUST = ("**요구**",)
 # 🔴 「검증」이 아니라 「근거」를 갖는 계열이 있다 — `boundary` 는 «왜 안 하나» 를 적는다.
-#    한쪽만 요구하면 §3 이 통째로 걸려, 없는 검증 절차를 지어내게 만든다.
+#    한쪽만 요구하면 `§3` 이 통째로 걸려, 없는 검증 절차를 지어내게 만든다.
 SYRS_EITHER = ("**검증**", "**근거**")
 
 
@@ -4160,7 +4160,7 @@ def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
 #   🔴 «폴더 하나 = 절 번호 공간 하나» 다. 조각을 열면 그 파일의 번호만 보여
 #      다른 조각과 겹쳤는지는 «구조적으로» 안 보인다 — 열네 파일을 함께 펼쳐야 안다.
 #   🔴 대상을 `rule_file` 로 «좁히는 것» 이 이 검사의 전부다. 문서마다 독립인
-#      `Analysis/`·`Decisions/` 를 함께 세면 각 문서의 §1~§7 이 전부 걸려
+#      `Analysis/`·`Decisions/` 를 함께 세면 각 문서의 `§1`~`§7` 이 전부 걸려
 #      실측 3건이 **1,248건**이 된다(2026-08-30).
 #   🔴 코드 펜스 안은 «예시» 라 세지 않는다 — `검사 D14` 와 같은 규율이다.
 SEC_TITLE = re.compile(r"^#{2,6}\s+§?(\d+(?:\.\d+)*)[\s.]")
@@ -5397,7 +5397,7 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
            표에서 그 열 전체가 한 계열인 경우는 근사가 어려워 «표 행 전체»를 뺀다.
 
     🔴 「백틱 안 제외」는 «지칭어» 에만 걸고 «표지» 에는 걸지 않는다 (2026-08-04).
-       종전에는 한 문자열로 둘을 다 처리해 `SDD` §3.4 가 걸렸다 —
+       종전에는 한 문자열로 둘을 다 처리해 `SDD` §3.4 가 걸렸다 — <!--tag:no_check,fixed-->
        백틱을 지울 때 표지까지 함께 지워졌기 때문이다. 오탐이 아니라 «부작용» 이었고,
        한 세션에서 세 번 걸린 뒤 원인을 찾았다.
        두 문자열의 «길이를 맞춰» 인덱스를 공유한다 — 하나는 내용을 비우고 하나는 백틱만 지운다.
@@ -5552,7 +5552,7 @@ def _skill_labels(root_str: str) -> tuple:
 def unwrap_ref_labels(line: str, root_str: str) -> str:
     """코드 스팬을 지우되 «라벨만 든» 스팬은 살린다 (2026-09-09 · DD-RM-35).
 
-    🔴 지배적 표기가 ``​`doc-work`​ §2.7`` 라, 통째로 지우면 **라벨만 사라져**
+    🔴 지배적 표기가 ``​`doc-work`​ §2.7`` 라, 통째로 지우면 **라벨만 사라져** <!--tag:no_check,fixed-->
        짝을 못 찾는다. 그렇다고 안 지우면 코드 예시가 지칭으로 잡힌다.
     그래서 «안이 라벨 하나뿐인» 스팬만 벗긴다 — 나머지는 종전처럼 지운다.
     """
@@ -5570,7 +5570,7 @@ def ref_sec_re(root_str: str) -> "re.Pattern":
     """표지 + `§번호` — 라벨이 «백틱 안» 에 있어도 읽는다.
 
     🔴 종전에는 코드 스팬을 공백으로 지우고 봤다. 그런데 지배적 표기가
-       ``​`doc-work`​ §2.7`` 라 **라벨만 지워져** 짝을 못 찾았다 —
+       ``​`doc-work`​ §2.7`` 라 **라벨만 지워져** 짝을 못 찾았다 — <!--tag:no_check,fixed-->
        백틱이 문제가 아니라 «라벨» 이 넷으로 박혀 있던 것이 먼저다.
     라벨 양옆의 백틱 «하나» 를 선택으로 둔다. 코드 펜스 «안» 은 부르는 쪽이 이미 뺀다.
     """
@@ -5718,10 +5718,10 @@ def check_record_row_keys(doc: Doc, root: Path,
                 break
     return out
 
-# ── D23 ADR 이 닫은 예정 항목이 §2 에 남았나 (예정 98 · 2026-08-25) ──────────
+# ── D23 ADR 이 닫은 예정 항목이 `§2` 에 남았나 (예정 98 · 2026-08-25) ──────────
 #   🔴 «막으려는 경로가 도는가» 로 판정했다 — `ADR-0020` 이 세운 축이다.
 #      그 항목이 낸 검사는 경로가 안 돌아 기각됐고, 이것은 ADR 로 닫을 때마다 돈다.
-#      실측(2026-08-25): 기각형 ADR 다섯 중 «하나» 가 §2 에 남아 있었다(오탐 0).
+#      실측(2026-08-25): 기각형 ADR 다섯 중 «하나» 가 `§2` 에 남아 있었다(오탐 0).
 #   🔴 대리 지표다 — «기각형 낱말» 로 판정하므로 ADR 이 다른 말로 닫으면 조용하다.
 #      낱말을 넓히면 「경위: 예정 98 에서 왔다」 같은 줄까지 삼킨다.
 QUEUE_CELL = re.compile(r"^\|\s*\*{0,2}대기열\*{0,2}\s*\|")
@@ -5730,7 +5730,7 @@ ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는�
 ADR_HEAD_LINES = 30
 
 
-# ── D30 §3 구간 색인의 «항목 수» 가 실물과 다르다 ([체계 §4.13.2]<!--r263143846134-->) ─────
+# ── D30 `§3` 구간 색인의 «항목 수» 가 실물과 다르다 ([체계 §4.13.2]<!--r263143846134-->) ─────
 #   🔴 «생성기» 로 안 만든 근거 — 그 칸에 사람이 쓴 것이 섞여 있다.
 #      `30 — 찼다` 의 「찼다」는 30 에서 «파생되지 않는다»(같은 30인데 다섯 행에는 없다).
 #      생성기가 쓰면 그 다섯을 말없이 바꾸거나 주석을 잃는다.
@@ -5742,7 +5742,7 @@ SECTION_INDEX_ROW = re.compile(
 
 
 def check_section_counts(root: Path, docs_dir: Path) -> list[Finding]:
-    r"""D30 진입점 §3 의 «항목 수» 가 구간 파일과 다르다 (2026-08-26 · 300차).
+    r"""D30 진입점 `§3` 의 «항목 수» 가 구간 파일과 다르다 (2026-08-26 · 300차).
 
     🔴 실제로 어긋났다 — 「271~300차」가 **9** 인 채로 **17건**을 잃고 있었다(297차 실측).
        손으로 세는 수치라 반드시 다시 어긋난다(작업 원칙 WP-21).
@@ -5873,9 +5873,9 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
-    """D23 판정이 난 예정 번호가 §2 에 살아 있다 — 근거 둘 ([체계 §4.13.1]<!--r498091526149-->).
+    """D23 판정이 난 예정 번호가 `§2` 에 살아 있다 — 근거 둘 ([체계 §4.13.1]<!--r498091526149-->).
 
-    §2 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다([체계 §6.2]<!--r311804512308-->).
+    `§2` 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다([체계 §6.2]<!--r311804512308-->).
 
     | 근거 | 무엇을 읽나 |
     |---|---|
@@ -6552,6 +6552,8 @@ def _py_notes(text: str) -> dict | None:
     """Python — 주석은 토큰, 문서 문자열은 구문 트리에서 «모듈 · 클래스 · 함수의 첫 문장» 인 문자열.
 
     🔴 따옴표 셋으로 가르지 않는다 — 따옴표 셋으로 쓴 여러 줄 «출력» 문자열이 있다.
+    🔴 모듈이 `__doc__` 를 «읽으면» 모듈 문서 문자열은 뺀다 — `--help` 에 찍히는 글이다([SDD_RM §20.2]<!--r135103897472-->).
+       판정은 이름 `__doc__` 를 읽는 자리가 있나 하나다. 통째로 빼면 안 찍히는 설계 머리말까지 조용해진다.
     """
     import ast       # noqa: PLC0415 — `D52` 가 돌 때만 필요하다
     import io        # noqa: PLC0415
@@ -6575,9 +6577,13 @@ def _py_notes(text: str) -> dict | None:
     for t in toks:
         if t.type == tokenize.COMMENT:
             add(t.start[0], t.start[1], t.end[1])
+    shown_doc = any(isinstance(n, ast.Name) and n.id == "__doc__" and isinstance(n.ctx, ast.Load)
+                    for n in ast.walk(tree))
     for node in ast.walk(tree):
         if not isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
+        if shown_doc and isinstance(node, ast.Module):
+            continue                     # 화면에 찍히는 주석 — 출력 문자열과 같은 자리다
         body = node.body
         if not body or not isinstance(body[0], ast.Expr):
             continue
@@ -6593,26 +6599,49 @@ def _py_notes(text: str) -> dict | None:
     return out
 
 
-def _line_notes(prefixes: tuple, block: tuple | None = None):
+def _line_notes(prefixes: tuple, block: tuple | None = None, shown_block=None):
     """줄 모양 — «줄 전체가 주석» 인 줄만 본다. 표준 문법 분해가 없는 언어의 자리다.
 
     🔴 코드 뒤에 붙은 주석(`x = 1  # …`)은 조용하다 — 문자열 안의 표시와 못 가른다.
+    🔴 `shown_block` 이 블록 안 한 줄에라도 맞으면 그 블록은 통째로 뺀다 — 화면에 찍히는 주석이다
+       (PowerShell 도움말 · [SDD_RM §20.2]<!--r135103897472-->). 블록이 닫힐 때까지 모아 두었다가 정한다.
     """
     def split(text: str) -> dict:
         out: dict = {}
         inside = False
+        held: list = []
+
+        def close() -> None:
+            if shown_block is None or not any(shown_block.match(h.strip()) for _, h in held):
+                for k, h in held:
+                    out[k] = [(0, len(h))]
+            held.clear()
+
         for n, line in enumerate(text.split(chr(10)), 1):
             s = line.lstrip()
             if block and not inside and s.startswith(block[0]):
-                out[n] = [(0, len(line))]
+                held.append((n, line))
                 inside = block[1] not in s[len(block[0]):]
+                if not inside:
+                    close()
             elif inside:
-                out[n] = [(0, len(line))]
+                held.append((n, line))
                 inside = block[1] not in s
+                if not inside:
+                    close()
             elif s.startswith(prefixes):
                 out[n] = [(0, len(line))]
+        if held:
+            close()                      # 닫히지 않은 블록 — 종전처럼 끝까지 주석으로 읽는다
         return out
     return split
+
+
+# PowerShell 도움말 표지 — `Get-Help` 가 이 줄이 든 블록을 도움말로 읽는다
+PS_HELP_KEYWORD = re.compile(
+    r"^(?:<#)?\s*\.(?:SYNOPSIS|DESCRIPTION|PARAMETER|EXAMPLE|INPUTS|OUTPUTS|NOTES|LINK|COMPONENT|ROLE"
+    r"|FUNCTIONALITY|FORWARDHELPTARGETNAME|FORWARDHELPCATEGORY|REMOTEHELPRUNSPACE|EXTERNALHELP)\b",
+    re.IGNORECASE)
 
 
 SOURCE_LANGS = (
@@ -6624,7 +6653,7 @@ SOURCE_LANGS = (
     ("powershell", (".ps1", ".psm1", ".psd1"),
      _rx((r"^\s*function\s+([A-Za-z][\w-]*)",
       r"^\s*\$([A-Za-z_]\w*)\s*=[^=]")),
-     _line_notes(("#",), ("<#", "#>"))),
+     _line_notes(("#",), ("<#", "#>"), PS_HELP_KEYWORD)),
     ("dart", (".dart",),
      _rx((r"^\s*(?:abstract\s+)?class\s+([A-Za-z_]\w*)",
           r"^\s*(?:final|const|var|late)\s+([A-Za-z_]\w*)\s*=",
@@ -6949,6 +6978,23 @@ def _anchor_heads(root_str: str) -> dict:
     return {k: tuple(sorted(v)) for k, v in out.items()}
 
 
+@lru_cache(maxsize=None)
+def _frozen_file_key(path_str: str) -> str:
+    """박제 문서면 그 «파일 닻» 번호, 아니면 빈 문자열 — `D52` 가 박제의 절에 권할 열쇠다.
+
+    🔴 박제 판정은 수명주기 유도를 그대로 쓴다([체계 §5.2.2]<!--r724679467044-->) — 여기서 새로 짓지 않는다.
+    """
+    p = Path(path_str)
+    try:
+        doc = load(p, p.parent)
+    except (OSError, UnicodeDecodeError, ValueError):
+        return ""
+    if doc.lifecycle != FROZEN:
+        return ""
+    m = re.fullmatch(r"t(\d{12,})", (doc.frontmatter.get("tag") or "").strip())
+    return m.group(1) if m else ""
+
+
 def check_source_section_keys(root: Path, docs: str = "documents") -> list[Finding]:
     """D52 소스 «주석 · 문서 문자열» 의 절 참조에 숨은번호가 없다 ([SR-118]<!--r253011835071--> · [DD-RM-52]<!--r118656983546-->).
 
@@ -7004,6 +7050,11 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
         key = next((n for x in r.files for sec, n in _heading_anchors(x) if sec == r.num), None)
         if key:
             groups.setdefault((r.line, 1), []).append(f"{r.shown} → <!--r{key}-->")
+            continue
+        # 🔴 박제의 절에는 닻을 권하지 «않는다» — 규격이 새로 심지 말라 한다([SDD_RM §20.3]<!--r564340529944-->)
+        frozen = next((k for x in r.files if (k := _frozen_file_key(x))), "")
+        if frozen:
+            groups.setdefault((r.line, 4), []).append(f"{r.shown} → [{r.shown}]<!--r{frozen}-->")
         else:
             groups.setdefault((r.line, 2), []).append(r.shown)
     for (i, kind), shown in sorted(groups.items()):
@@ -7016,6 +7067,10 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
             out.append(Finding(
                 "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 그 절에 닻이 없다: {what}",
                 "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다 (SR-118)"))
+        elif kind == 4:
+            out.append(Finding(
+                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 박제 문서의 절이다: {what}",
+                "절에 닻을 심지 않는다 — 맞는 절인지 읽고 파일 닻 꼴로 붙인다 (SR-118 · 소스열쇠)"))
         else:
             out.append(Finding(
                 "D52", rel, i, f"소스 주석의 절 참조가 어느 문서의 것인지 모른다: {what}",

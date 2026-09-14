@@ -3,10 +3,10 @@
 .SYNOPSIS
   3개 CLI(Claude·Antigravity·Codex) 동기화 래퍼. install.ps1 배포 + 검증 + Claude 후속안내를 한 사이클로 묶는다.
 .DESCRIPTION
-  설계 §완화책 적용(typed_manifest_design 동시사용 충돌분석):
-   - §1 런타임 버전 스큐: 편집 후 '단일 명령'으로 3-CLI 재배포해 Codex만 앞서가는 불일치를 줄인다.
-   - §3 실행 중 재배포 race: 시작 시 CLI 종료 권고를 출력한다.
-   - §4 stale·이중로드: -Prune 실삭제 전 자동으로 -DryRun 미리보기를 먼저 보여주고, 배포 후 -Validate 까지 수행한다.
+  완화책 적용(documents/Analysis/multi_cli_concurrent_conflict.md §7 — 아래 번호는 그 문서의 절):
+   - §2 런타임 버전 스큐: 편집 후 '단일 명령'으로 3-CLI 재배포해 Codex만 앞서가는 불일치를 줄인다.
+   - §4 실행 중 재배포 race: 시작 시 CLI 종료 권고를 출력한다.
+   - §5 stale·이중로드: -Prune 실삭제 전 자동으로 -DryRun 미리보기를 먼저 보여주고, 배포 후 -Validate 까지 수행한다.
   ※ 이 스크립트는 '파일시스템 배포'까지만 자동화한다. Claude 는 plugin(directory 소스 라이브 로딩)이라
     install.ps1 배포 대상이 아니며, 세션에서 /reload-plugins 만 실행하면 편집/신규가 반영된다(자동 실행 불가).
     [정정 2026-06-22] 과거 'plugin 캐시 스냅샷 → marketplace update+재설치' 안내는 오류였음(typed_manifest_design §10.4.3 rev.17).
@@ -37,12 +37,12 @@ if (-not (Test-Path $InstallScript)) { Write-Error "install.ps1 없음: $Install
 
 function Write-Head($m) { Write-Host "`n=== $m ===" -ForegroundColor Magenta }
 
-# --- 0) 경쟁 상태 경고 (§3) ---
+# --- 0) 경쟁 상태 경고 ([multi_cli_concurrent_conflict §4]<!--r740233435815-->) ---
 Write-Head "[0/4] 사전 경고"
 Write-Host "  실행 중인 CLI가 있으면 copy/junction 재배포·스캔이 충돌(race)할 수 있습니다." -ForegroundColor Yellow
 Write-Host "  가능하면 Claude · Antigravity · Codex 를 모두 종료한 뒤 진행하세요." -ForegroundColor Yellow
 
-# --- 1) prune 미리보기 (§4) — 실삭제 전 항상 후보 먼저 ---
+# --- 1) prune 미리보기 ([multi_cli_concurrent_conflict §5]<!--r740233435815-->) — 실삭제 전 항상 후보 먼저 ---
 if ($Prune -and -not $DryRun) {
   Write-Head "[1/4] -Prune 삭제 후보 미리보기 (-DryRun, 실삭제 아님)"
   & $InstallScript -Prune -DryRun
@@ -50,14 +50,14 @@ if ($Prune -and -not $DryRun) {
   Write-Head "[1/4] prune 미리보기 (해당 없음)"
 }
 
-# --- 2) 배포 (§1: install.ps1 단일 호출로 codex junction / gemini copy / directives merge-block / transform) ---
+# --- 2) 배포 ([multi_cli_concurrent_conflict §2]<!--r740233435815-->: install.ps1 단일 호출로 codex junction / gemini copy / directives merge-block / transform) ---
 Write-Head "[2/4] 배포 (install.ps1)"
 $deployArgs = @{}
 if ($DryRun) { $deployArgs['DryRun'] = $true }
 if ($Prune)  { $deployArgs['Prune']  = $true }
 & $InstallScript @deployArgs
 
-# --- 3) 검증 (§4: 중복 name / 댕글링 junction) ---
+# --- 3) 검증 ([multi_cli_concurrent_conflict §5]<!--r740233435815-->: 중복 name / 댕글링 junction) ---
 if ($SkipValidate -or $DryRun) {
   Write-Head "[3/4] 검증 (건너뜀)"
 } else {

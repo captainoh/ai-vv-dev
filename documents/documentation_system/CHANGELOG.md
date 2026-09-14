@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-14 | `v8.217` | [회수된 `session` 키를 검사기가 짚고, 옛 서술을 규격에 맞춘다](Changelog/change_log_2026-09-14_v8.217_session_key_retired.md)<!--r636383575446--> | 규격 `020_scope`·`templates`·`980_glossary` · 작업 원칙 `WP-3.6` 템플릿 · `doc-work` · `check_docs.py` · `normalize_frontmatter.py` |
 | 2026-09-14 | `v8.216` | [옳은 표기를 틀리게 읽던 판독 일곱을 고친다](Changelog/change_log_2026-09-14_v8.216_ref_reader_misreads.md)<!--r945921154335--> | 규격 `052_reference`·`051_checks` · 작업 원칙 `WP-29` 템플릿 · `doc-verify` · `check_docs.py` · `check_answer.py` · `gen_tags.py` |
 | 2026-09-13 | `v8.215` | [표면 검토자가 검토를 다시 부르는 순환을 끊고 몫 소진을 곧바로 알아챈다](Changelog/change_log_2026-09-13_v8.215_surface_reviewer_guard.md)<!--r632479874994--> | `scripts/check_surface.py` · `hooks/surface_check_notice.py` · 설정 `.surface_check.json` |
 | 2026-09-13 | `v8.214` | [숨은번호 없는 절 참조를 «어떤 꼴이든» 알린다](Changelog/change_log_2026-09-13_v8.214_plain_section_refs.md)<!--r887981703289--> | 규격 `052_reference`·`051_checks`·`980_glossary` · `check_docs.py` · `gen_tags.py` · `hooks/doc_check_notice.py` |

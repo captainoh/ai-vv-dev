@@ -24,7 +24,7 @@ tag: t230542356056
 - [x] **D** 작업 원칙 WP-3.6
 - [x] **E** 검사기 · 도우미 · 계획서 제목
 - [x] **F** 실측
-- [ ] **G** 판 판정
+- [x] **G** 판 판정
 - [ ] **H** 마감
 
 ---
@@ -122,9 +122,9 @@ W8 문서 문자열: §1 표만 · §2 표만 · §3 색인 표만(체계 §4.13
 
 | 자리 | 기록 |
 |---|---|
-| `check_docs.py` · 시험 · `doc_checker` 계획서 제목 | [doc_checker Phase 227](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) |
-| `normalize_frontmatter.py` | [helpers Phase 06](../../Implementation/rule_monitoring/helpers/feature_task/phase_06.md) |
-| `doc-work` §2.3 | [doc_procedure Phase 201](../../Implementation/skills/doc_procedure/feature_task/phase_201.md) |
+| `check_docs.py` · 시험 · `doc_checker` 계획서 제목 | [doc_checker Phase 227](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md)<!--r214950187321--> |
+| `normalize_frontmatter.py` | [helpers Phase 06](../../Implementation/rule_monitoring/helpers/feature_task/phase_06.md)<!--r526401009672--> |
+| `doc-work` §2.3 | [doc_procedure Phase 201](../../Implementation/skills/doc_procedure/feature_task/phase_201.md)<!--r466794248731--> |
 
 | 무엇 | 결과 |
 |---|---|
@@ -159,6 +159,27 @@ W8 문서 문자열: §1 표만 · §2 표만 · §3 색인 표만(체계 §4.13
 **계획대로 되지 않은 것** — 계획은 «`검사 F3` 세 저장소 전후» 였으나 옛 커밋을 통째로 풀어 돌리지 않았다.
 검사기가 규격 사전과 변경로그를 **자기 파일 옆**에서 읽어, 풀면 그 차이까지 섞인다(`Q-253` 에서 겪었다).
 동작 차이가 한 낱말임을 구문 트리로 확인하고 그 한 낱말만 켜고 끄는 쪽이 더 좁고 정확했다.
+
+### G — 판 판정 · 판 올림 (2026-09-14)
+
+**판을 `v8.217` 로 올렸다** — 사용자 결정(*«판 올림으로 결정»*).
+변경로그는 [v8.217](../../documentation_system/Changelog/change_log_2026-09-14_v8.217_session_key_retired.md)<!--r636383575446--> 이 갖는다.
+
+| [판올림판정]<!--r822839541044--> 갈래 | 답 | 근거 |
+|---|---|---|
+| 검사가 새로 울 수 있나 | **예** | 빈 저장소 탐침 — 활성 재개 문서의 `session:` 에 `F3` · `done/` 아래는 조용하다 |
+| 나머지 셋 | 아니오 | 회수는 `체계 v8.169` 가 이미 적었다 · 절 번호·파일 이름 그대로 |
+
+**계획대로 되지 않은 것** — 착수 때 추정은 «안 올림» 이었다.
+뒤집은 것은 F 뒤에 확인한 사실이다 — `v8.169` 이행표 줄은 «옮기고 링크를 고친다» 뿐이라 **따르는 쪽이 이 키를 지우라는 말을 받은 적이 없었고**,
+옛 작업 원칙이 오늘까지 매 세션 «`session:` 으로 찾는다» 고 가르쳤다. 이 작업공간 다섯 저장소의 실측 0건은 «안 올림» 쪽 근거로 함께 보였다.
+
+| 걸음 | 결과 |
+|---|---|
+| 변경로그 · 판 설정 | 한 건 · `doc_system_version` `v8.217` |
+| 본문 판 표기 | 체계 §2.4(«검사기가 실제로 짚기 시작한 판») · `templates` 예시 머리 |
+| 생성기 | 닻 심기 → 변경로그 색인 → 전환 차례 |
+| 이행표 | 마지막에 채웠다 — «대개 할 일은 부트스트랩 재실행뿐» |
 
 ---
 

@@ -87,6 +87,93 @@ class SeedOutput(unittest.TestCase):
         self.assertIn("](../Traceability.md)", t)
 
 
+class SeedTruthful(unittest.TestCase):
+    """seed 가 심은 README 와 대기열이 거짓을 말하지 않는다 (`Q-254` · 2026-09-14).
+
+    🔴 판정선은 «경고 0» 이 아니라 «거짓 0» 이다 — 읽는 사람을 속이는 것만 잰다.
+    - README 「제외」 행이 *«도구형이라 MRS 제외»* 를 유형과 무관하게 심었다 —
+      제품형에서는 `검사 D34`, module형에서는 검사도 안 우는 거짓이었다.
+    - 대기열 첫 칸을 `Q-1` 로만 써서 판독기가 «살아 있는 번호» 로 못 읽었다(`검사 D6`).
+      규격은 `[Q-n]<!--t번호-->` 다(체계 §4.13.1).
+    """
+
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    @staticmethod
+    def _exclusion(root: Path):
+        for line in (root / "documents" / "README.md").read_text(encoding="utf-8").splitlines():
+            if line.startswith("| **제외** |"):
+                return line
+        return None
+
+    @staticmethod
+    def _queue_rows(root: Path) -> list:
+        text = (root / "documents" / "Project_Task.md").read_text(encoding="utf-8")
+        return [l for l in text.splitlines() if "를 채운다**" in l]
+
+    def test_제품형은_제외_행이_없다(self):
+        root = self._seed("product")
+        self.assertIsNone(self._exclusion(root))
+        self.assertNotIn("D34", [f.code for f in C.run(root, "documents")])
+
+    def test_module형은_범위상이다(self):
+        root = self._seed("module")
+        row = self._exclusion(root)
+        self.assertIsNotNone(row)
+        self.assertIn("범위상", row)
+        self.assertNotIn("도구형", row)
+        # 🔴 module형은 `SDD/` 폴더를 둔다 — 「제외」가 그 폴더를 가리키면 거짓이다
+        self.assertNotIn("D34", [f.code for f in C.run(root, "documents")])
+
+    def test_도구형은_정의상이다(self):
+        row = self._exclusion(self._seed("tool"))
+        self.assertIsNotNone(row)
+        self.assertIn("정의상", row)
+        self.assertIn("도구형", row)
+
+    def test_대기열_첫_칸이_닻을_갖는다(self):
+        rows = self._queue_rows(self._seed("product"))
+        self.assertEqual(len(rows), 4)
+        for r in rows:
+            cell = r.split("|")[1].strip()
+            head, sep, tail = cell.partition("]<!--t")
+            self.assertTrue(sep, r)
+            self.assertTrue(head.startswith("[Q-") and head[3:].isdigit(), r)
+            self.assertTrue(tail.endswith("-->") and tail[:-3].isdigit() and len(tail[:-3]) >= 12, r)
+
+    def test_D6_가_대기열을_살아_있는_번호로_읽는다(self):
+        for kind in ("tool", "product"):
+            root = self._seed(kind, name=f"repo_{kind}")
+            self.assertNotIn("D6", [f.code for f in C.run(root, "documents")], kind)
+
+    def test_다시_심어도_대기열이_늘지_않는다(self):
+        root = self._seed("tool")
+        before = len(self._queue_rows(root))
+        self._seed("tool")
+        self.assertEqual(len(self._queue_rows(root)), before)
+
+    def test_대기열_닻이_파일_닻과_겹치지_않는다(self):
+        import subprocess
+        root = self._seed("product")
+        here = Path(__file__).resolve().parent.parent / "scripts" / "gen_tags.py"
+        subprocess.run([sys.executable, str(here), "--root", str(root), "--plant-anchors"],
+                       capture_output=True, text=True, encoding="utf-8", check=False)
+        nums = []
+        for f in (root / "documents").rglob("*.md"):
+            text = f.read_text(encoding="utf-8")
+            for line in text.splitlines():
+                if line.startswith("tag: t") and line[6:].strip().isdigit():
+                    nums.append(line[6:].strip())
+            for piece in text.split("<!--t")[1:]:
+                digits = piece.split("-->")[0]
+                if digits.isdigit():
+                    nums.append(digits)
+        self.assertTrue(nums)
+        self.assertEqual(len(nums), len(set(nums)), "닻 번호가 겹친다")
+
+
 class SeedContract(unittest.TestCase):
     """seed 가 규칙 파일 «빈 껍데기» 를 심는다 (`Q-250` · `SDD` §3.10).
 

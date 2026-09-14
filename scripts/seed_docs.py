@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -85,6 +86,33 @@ HAND_PLACED = {
 }
 
 NEWLINE = chr(10)
+
+# README 「제외」 행 — «유형마다» 다르다 (`Q-254` · 체계 §5.1.1 「제외」 행 규격 · 2026-09-14).
+#   🔴 본보기는 도구형 문장 하나를 갖는다. 그대로 심으면 제품형에서는 «있는 MRS 를 제외했다» 는
+#      거짓(`검사 D34`)이 되고, module형에서는 «도구형이라» 는 까닭이 거짓이 된다 — 검사도 안 운다.
+#   🔴 성격은 규격이 정한다 — 도구형 `MRS` 는 «정의상», module형이 상위 넷을 안 두는 것은 «범위상».
+#   🔴 제품형은 «없다» — 「제외」 행은 제외할 것이 있을 때만 둔다.
+#   🔴 module형은 `SDD/` 폴더를 «둔다» — 안 두는 것은 진입점뿐이다. 폴더 이름을 백틱으로 적으면
+#      `검사 D34` 가 그 폴더를 «제외했는데 실재한다» 로 옳게 짚는다(2026-09-14 재실험에서 걸렸다).
+EXCLUSION_ROW = {
+    "tool": "| **제외** | `MRS/` — **정의상**(도구형이라 시장 요구가 없다 · 체계 §2.1). 트리거 없음 |",
+    "module": ("| **제외** | `MRS/` · `OCD/` · `SyRS/` · SDD 진입점(폴더는 둔다) — **범위상**"
+               "(요구와 제품 구조는 상위 제품에 있다 · 체계 §2.3). 트리거 없음 |"),
+    "product": None,
+}
+
+
+def fit_exclusion(block: str, kind: str) -> str:
+    """README 본보기의 「제외」 행을 그 유형의 사실로 바꾼다 — 없어야 하면 뺀다."""
+    out = []
+    for line in block.split(NEWLINE):
+        if line.startswith("| **제외** |"):
+            row = EXCLUSION_ROW.get(kind)
+            if row:
+                out.append(row)
+            continue
+        out.append(line)
+    return NEWLINE.join(out)
 
 BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` §2 가 갖는다"
           "([체계 §5.6.1] 허용 조건 4).\n")
@@ -235,7 +263,8 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
             continue                    # 조건부 — HAND_PLACED 가 말로 알린다
         p = docs / rel
         if not p.exists() and t in tpl:
-            files.append((p, t, strip_examples(tpl[t])))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
+            body = fit_exclusion(tpl[t], kind) if t == "moc" else tpl[t]
+            files.append((p, t, strip_examples(body)))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
     for rel in TYPES[kind]["dirs"]:
         d = docs / rel
         if not d.exists():
@@ -260,13 +289,42 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
     return files, dirs, skels
 
 
-def queue_rows(skels: list) -> str:
-    """사슬 골격마다 예정 항목 한 줄 — 입도는 «문서마다» 다(SDD §3.12)."""
+def mint(root: Path, n: int) -> list[str]:
+    """겹치지 않는 닻 번호 n 개 — `gen_tags.py --mint` 를 «불러» 받는다 (`Q-254`).
+
+    🔴 번호를 여기서 짓지 않는다 — 닻 발급의 정본은 `gen_tags` 다. 부르기만 한다.
+    🔴 문서가 이미 쓰인 «뒤» 에 부른다 — 그래야 그 문서들의 번호를 피한다.
+    """
+    if n <= 0:
+        return []
+    try:
+        r = subprocess.run([sys.executable, str(HERE / "gen_tags.py"), "--root", str(root),
+                            "--mint", str(n)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+    got = [s.strip() for s in r.stdout.splitlines()]
+    return [s for s in got if s.startswith("t") and s[1:].isdigit()][:n]
+
+
+def queue_rows(skels: list, anchors: list[str] | None = None) -> str:
+    """사슬 골격마다 예정 항목 한 줄 — 입도는 «문서마다» 다(SDD §3.12).
+
+    🔴 첫 칸은 `[Q-n]<!--t번호-->` 다(체계 §4.13.1 · `Q-254`). 종전의 맨 `Q-n` 은
+       판독기가 «살아 있는 번호» 로 못 읽어, 심은 첫날부터 `검사 D6` 이 그 줄을 닫힌 번호로 짚었다.
+       닻을 못 받았으면 대괄호만 둔다 — 번호는 그래도 살아 있는 것으로 읽힌다.
+    """
     rows = []
     for p, t, _ in skels:
         # 🔴 칸 수를 표 헤더(번호 · 목적 · 차단 요소)에 맞춘다 — 어긋나면 `검사 W1` 이 운다.
-        #    번호의 «닻» 은 여기서 발급하지 않는다 — gen_tags 가 그 일의 정본이다.
-        rows.append(f"| Q-{len(rows) + 1} "
+        n = len(rows) + 1
+        if anchors is None:
+            first = f"Q-{n}"
+        elif n <= len(anchors):
+            first = f"[Q-{n}]<!--{anchors[n - 1]}-->"
+        else:
+            first = f"[Q-{n}]"
+        rows.append(f"| {first} "
                     f"| **{p.name} 를 채운다** — 지금은 골격이라 사슬만 이어져 있다 "
                     f"| **트리거:** {TRIGGERS.get(t, '조건이 찰 때')} |")
     return "\n".join(rows)
@@ -405,7 +463,10 @@ def register_triggers(docs: Path, skels: list) -> int:
     except StopIteration:
         return 0
     at = i + 2 if i + 1 < len(lines) else i + 1          # 헤더 + 구분행 뒤
-    rows = [r for r in queue_rows(skels).split(NEWLINE) if r and r not in lines]
+    # 🔴 멱등을 «줄 비교» 로 가르지 않는다 — 닻 번호가 무작위라 같은 항목도 줄이 달라진다.
+    text = NEWLINE.join(lines)
+    fresh = [s for s in skels if f"**{s[0].name} 를 채운다**" not in text]
+    rows = [r for r in queue_rows(fresh, mint(docs.parent, len(fresh))).split(NEWLINE) if r]
     lines[at:at] = rows
     pt.write_bytes(NEWLINE.join(lines).encode("utf-8"))
     return len(rows)
@@ -495,6 +556,7 @@ def main() -> int:
         print("\n  🔴 사슬 골격에는 «채울 시점» 이 따라야 한다(체계 §5.6.1 조건 4).")
         print("     아래를 Project_Task.md §2 예정에 더한다 — 골격마다 한 줄이다.\n")
         print(queue_rows(skels))
+        print("     첫 칸의 닻 번호는 심을 때 gen_tags --mint 로 받아 붙인다.")
 
     if args.dry_run:
         print("\n[seed] --dry-run 이라 아무것도 쓰지 않았다.")
@@ -512,7 +574,7 @@ def main() -> int:
     if skels:
         n = register_triggers(docs_root(root), skels)
         print(f"\n[seed] 예정 트리거 {n} 줄을 Project_Task.md §2 에 등록했다 (SR-69).")
-        print("     닻을 붙이려면 gen_tags.py --mint 로 번호를 받아 첫 칸에 넣는다.")
+        print("     첫 칸에 닻을 붙였다 — 번호는 gen_tags --mint 가 냈다.")
     print(f"\n[seed] 파일 {len(files) + len(skels) + int(want_contract)} · 폴더 {len(dirs)} 를 심었다.")
     # 🔴 «안 심은 것» 을 말한다 — 침묵은 「다 됐다」와 구별되지 않는다(SR-68 · `Q-250`).
     print("  남은 설정은 seed 가 심지 않는다 — doc-seed §5 의 차례로 둔다:")

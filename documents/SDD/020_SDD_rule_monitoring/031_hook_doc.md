@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-13
+updated: 2026-09-14
 status: reviewed
 tag: t578108176232
 source:
@@ -60,6 +60,7 @@ PostToolUse  (Write · Edit · MultiEdit · NotebookEdit)
    ↓  stdin JSON
 doc_check_notice.py            판정 로직이 «없다» — 껍데기다(§1.2)
    ├ tool_input.file_path 를 꺼내 절대경로로 만든다(상대면 cwd 기준)
+   ├ `.md` 가 아니면 소스 갈래 — 소스 폴더 안 · 아는 언어면 새로 쓴 줄에 R3·D52 (2026-09-14 · DD-RM-53)
    ├ find_root() — 위로 올라가며 `documents/` 를 품은 곳을 찾는다
    │               그 아래 «감시 트리»(documents · skills) 안이어야 받는다
    └ run_one(root, target, …)  ← 상태 검사기의 «파일 하나» 경로(§2.3)

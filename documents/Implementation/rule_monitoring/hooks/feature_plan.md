@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-13
+updated: 2026-09-14
 status: draft
 tag: t281039382772
-implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
@@ -233,6 +233,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-14** — [Phase 158](feature_task/phase_158.md)<!--r888407717634--> — `hook H2` 가 소스 파일도 받는다 — 검사 설정의 소스 폴더 안 · 아는 언어면 새로 쓴 줄에 걸린 `R3`·`D52` 만 되먹인다(기계는 고치지 않는다). 새로 쓴 줄만 읽어 큰 소스도 붙잡지 않는다. 조율형 `source_ref_keys` 단계 F.
 
 - **2026-09-13** — [Phase 157](feature_task/phase_157.md)<!--r505865785949--> — `hook H2` 가 평문 절 참조(`R2`·`D22`)를 **새로 쓴 줄만** 되먹인다(`DD-RM-50` 이행).
 

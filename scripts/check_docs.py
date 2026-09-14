@@ -6216,13 +6216,15 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
 
 
 def source_section_refs(path: Path, root: Path, lines: list,
-                        docs: str = "documents") -> list[PlainRef]:
+                        docs: str = "documents", only: set | None = None) -> list[PlainRef]:
     """«소스 입구» — `#` 줄을 주석으로 읽고, 자기 번호 공간이 없다([DD-RM-52]<!--r118656983546-->).
 
     표지 없는 번호 · 종류 표지 뒤 · 이 루트에서 못 푼 이름 뒤는 `undecided` 로 낸다 — 사람이 문서를 정한다.
     자리(주석 · 문자열)는 가리지 않는다 — 가르는 것은 부르는 쪽이다.
+    `only` 를 주면 그 줄만 읽는다 — 판독은 줄 안에서 닫히므로 결과가 같다(쓰는 순간 되먹임이 쓴다).
     """
-    return _plain_refs_core(enumerate(lines, 1), root, docs, Path(path), "", None)
+    rows = ((i, l) for i, l in enumerate(lines, 1) if only is None or i in only)
+    return _plain_refs_core(rows, root, docs, Path(path), "", None)
 
 
 def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
@@ -6864,10 +6866,12 @@ def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
     return out
 
 
-def source_file_refs(root: Path, f: Path, docs: str = "documents") -> list[Finding]:
+def source_file_refs(root: Path, f: Path, docs: str = "documents",
+                     only: set | None = None) -> list[Finding]:
     """`R3` 를 소스 «한 파일» 에 — 저장소 검사와 쓰는 순간 되먹임이 함께 쓴다.
 
     🔴 대상인지(`src_dirs` 안 · `tests/` 밖 · 아는 언어)는 부르는 쪽이 가린다.
+    `only` 를 주면 그 줄만 본다 — 큰 소스를 고칠 때마다 전부 읽으면 편집이 2초씩 붙잡힌다(2026-09-14 실측).
     """
     rs = str(root)
     out: list[Finding] = []
@@ -6877,12 +6881,12 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents") -> list[Findi
     rel = str(f.relative_to(root)).replace(chr(92), "/")
     lines = text.split(chr(10))          # `D52` 의 주석 가르기와 같은 줄 번호
     dead: dict = {}
-    for r in source_section_refs(f, root, lines, docs):
+    for r in source_section_refs(f, root, lines, docs, only):
         if r.files is not None and _ref_live(r.files, r.num) is False:
             dead.setdefault(r.line, []).append(r.shown)
     stale: dict = {}
     for i, line in enumerate(lines, 1):
-        if "<!--r" not in line:
+        if "<!--r" not in line or (only is not None and i not in only):
             continue
         codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
         for shown, num, key, at in _keyed_numbers(line):
@@ -6965,10 +6969,12 @@ def check_source_section_keys(root: Path, docs: str = "documents") -> list[Findi
     return out
 
 
-def source_file_keys(root: Path, f: Path, docs: str = "documents") -> list[Finding]:
+def source_file_keys(root: Path, f: Path, docs: str = "documents",
+                     only: set | None = None) -> list[Finding]:
     """`D52` 를 소스 «한 파일» 에 — 저장소 검사와 쓰는 순간 되먹임이 함께 쓴다.
 
     🔴 대상인지(`src_dirs` 안 · `tests/` 밖 · 아는 언어)는 부르는 쪽이 가린다.
+    `only` 를 주면 그 줄만 본다 — 주석 가르기는 문서 문자열 때문에 파일 전체로 한다.
     """
     out: list[Finding] = []
     split = NOTES_BY_EXT.get(f.suffix)
@@ -6982,7 +6988,7 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents") -> list[Findi
         return out
     rel = str(f.relative_to(root)).replace(chr(92), "/")
     groups: dict = {}
-    for r in source_section_refs(f, root, text.split(chr(10)), docs):
+    for r in source_section_refs(f, root, text.split(chr(10)), docs, only):
         if not any(a <= r.col < b for a, b in notes.get(r.line, ())):
             continue
         if r.files is None:

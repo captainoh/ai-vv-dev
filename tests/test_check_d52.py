@@ -81,6 +81,13 @@ def test_line_numbers_follow_the_tokenizer(tmp_path):
     assert [x.line for x in f] == [3]
 
 
+def test_only_reads_the_given_lines(tmp_path):
+    """쓰는 순간 되먹임은 새로 쓴 줄만 넘긴다 — 판독이 줄 안에서 닫혀 결과가 같다."""
+    _run(tmp_path, "# 체계 §4.3.1\n# 체계 §4.3.2\n")
+    f = C.source_file_keys(tmp_path, tmp_path / "scripts" / "tool.py", only={2})
+    assert [x.line for x in f] == [2]
+
+
 def test_powershell_whole_line_and_block_comments(tmp_path):
     """줄 모양 언어 — `#` 로 시작하는 줄과 `<# … #>` 블록."""
     src = "# 체계 §4.3.1\n<#\n  체계 §4.3.1\n#>\n"

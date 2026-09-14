@@ -46,7 +46,8 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한다(SR-40)
 
 try:
-    from check_docs import Thresholds, load, run_one          # noqa: E402
+    from check_docs import (LANG_EXTS, Thresholds, load, run_one,  # noqa: E402
+                            source_file_keys, source_file_refs, src_dirs)
 except Exception as e:                                        # 검사기를 못 찾으면 관여하지 않는다
     print(f"[doc_check] 검사기를 불러오지 못했으나 넘어간다: {e}", file=sys.stderr)
     sys.exit(0)
@@ -96,6 +97,12 @@ NEW_DOC_EXTRA = ("W2", "W9", "D10", "D12", "D24", "W14")
 #    오탐률은 먼저 쟀다 — 저장소 셋 표본 114건에서 약 14%, 그 절반 가까이가 표지를 빠뜨린 진짜 결함이다.
 REF_CODES = ("R2", "D22")
 
+# 🔴 소스를 고쳤을 때도 같은 판정으로 되먹인다 (2026-09-14 · [DD-RM-53]<!--r840607828503-->).
+#    `.md` 가 아니면 멈추던 자리라 쓰는 순간 되먹임이 없었고, 숨은번호 없는 참조가 새로 쓴 소스에 되풀이됐다.
+#    돌리는 것은 둘뿐이다 — 문서용 검사를 소스에 돌리면 뜻이 없다.
+#    오탐률은 먼저 쟀다 — `D52` 표본 36건에서 5건(갈래 크기로 가중하면 약 11%).
+SOURCE_REF_CODES = ("R3", "D52")
+
 GIT_TIMEOUT = 5          # git 이 느려도 편집을 붙잡지 않는다
 
 
@@ -116,6 +123,60 @@ def find_root(target: Path) -> Path | None:
             head = target.relative_to(d).parts[0]
             return d if head in WATCHED_TREES else None
     return None
+
+
+def find_source_root(target: Path) -> Path | None:
+    """소스 파일이면 그 프로젝트 루트 — 검사 설정의 소스 폴더 안 · 아는 언어만([DD-RM-53]<!--r840607828503-->).
+
+    🔴 «읽는 곳이 하나» 다 — 폴더는 `src_dirs()`, 언어는 `SOURCE_LANGS` 가 갖는다.
+       여기서 목록을 따로 두면 저장소 검사와 쓰는 순간 되먹임이 다른 파일을 본다.
+       `tests/` 는 그 목록에 없어 여기서도 빠진다.
+    """
+    if target.suffix not in LANG_EXTS:
+        return None
+    for d in target.parents:
+        if (d / DOCS_DIR).is_dir():
+            return d if target.relative_to(d).parts[0] in src_dirs(d) else None
+    return None
+
+
+def source_notice(payload: dict, target: Path) -> int:
+    """소스를 고쳤으면 «새로 쓴 줄» 에 걸린 `R3`·`D52` 만 되먹인다([DD-RM-53]<!--r840607828503-->).
+
+    🔴 기계는 소스를 고치지 않는다 — 알리고 붙일 숨은번호를 보여 줄 뿐이다([SR-118]<!--r253011835071-->).
+    """
+    root = find_source_root(target) if target.is_file() else None
+    if root is None:
+        return 0
+    try:
+        lines = target.read_text(encoding="utf-8", errors="replace").split(SEP)
+        old = committed_lines(root, target, is_tracked(root, target))
+        if old is None:
+            return harness.silent(payload=payload)  # git 이 모르면 되먹이지 않는다
+        # 🔴 새로 쓴 줄만 읽는다 — 판독은 줄 안에서 닫혀 결과가 같고, 큰 소스(7천 줄)도 붙잡지 않는다
+        fresh = {i for i, line in enumerate(lines, 1)
+                 if "§" in line and line.strip() not in old}
+        if not fresh:
+            return harness.silent(payload=payload)
+        found = source_file_refs(root, target, only=fresh) + source_file_keys(root, target, only=fresh)
+        hits = new_line_refs(found, lines, old, SOURCE_REF_CODES)
+    except Exception as e:                         # 🔴 어떤 이유로도 편집을 붙잡지 않는다
+        print(f"[doc_check] 소스 절 참조 판정이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        return 0
+    if not hits:
+        return harness.silent(payload=payload)
+    rel = target.relative_to(root).as_posix()
+    out = [f"[doc_check] {rel} — 방금 고친 소스의 절 참조에 손볼 것 {len(hits)}건"]
+    for f in hits:
+        out.append(f"  [{f.code}] {rel}:{f.line} — {f.message}")
+        if f.note:
+            out.append(f"           {f.note}")
+    out.append("  (새로 쓴 줄만 낸다 — 옛 줄은 대량 이행이 맡는다 · 모아 보려면 doc-verify)")
+    h = harness.which(payload)
+    text = SEP.join(out)
+    if h == harness.ANTIGRAVITY:
+        return harness.defer(text, payload=payload)
+    return harness.feedback(text, block=True, harness=h, payload=payload)
 
 
 # ── SR-40 — 문서 신설 환기 (SDD §3.7) ────────────────────────────────────────
@@ -159,13 +220,14 @@ def committed_lines(root: Path, target: Path, tracked: bool | None) -> set[str] 
     return {line.strip() for line in text.split("\n") if line.strip()}
 
 
-def new_line_refs(findings: list, lines: list[str], old: set[str] | None) -> list:
-    """`R2`·`D22` 가운데 «새로 쓴 줄» 에 걸린 것만. 판정할 수 없으면 아무것도 내지 않는다."""
+def new_line_refs(findings: list, lines: list[str], old: set[str] | None,
+                  codes: tuple = REF_CODES) -> list:
+    """`codes` 가운데 «새로 쓴 줄» 에 걸린 것만. 판정할 수 없으면 아무것도 내지 않는다."""
     if old is None:
         return []
     out = []
     for f in findings:
-        if f.code not in REF_CODES or not f.line or f.line > len(lines):
+        if f.code not in codes or not f.line or f.line > len(lines):
             continue
         if lines[f.line - 1].strip() in old:
             continue                               # 커밋된 판에 같은 글자가 있다 — 옮기기만 한 줄이다
@@ -350,7 +412,9 @@ def main() -> int:
         target = Path(harness.project_root(payload) or os.getcwd()) / target
     target = target.resolve()
 
-    if target.suffix != ".md" or not target.is_file():
+    if target.suffix != ".md":
+        return source_notice(payload, target)      # 소스 갈래 — 아니면 그 안에서 조용히 나간다
+    if not target.is_file():
         return 0
     root = find_root(target)
     if root is None:

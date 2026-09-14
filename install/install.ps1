@@ -46,7 +46,7 @@ function Write-Step($m) { Write-Host "[ai-skills] $m" -ForegroundColor Green }
 function Write-Plan($m) { Write-Host "    - $m"      -ForegroundColor Cyan }
 function Write-Skip($m) { Write-Host "    (skip) $m" -ForegroundColor DarkGray }
 
-# --- 0a. 규격 저장소 링크 (SR-103 · SDD §15.3) ---
+# --- 0a. 규격 저장소 링크 (SR-103 · [SDD_RM §15.3]<!--r606918594742-->) ---
 # 🔴 이 모드는 manifest 를 읽지 않는다 — 배포가 아니라 «작업공간 위상» 이다. 마치면 곧장 끝낸다.
 if ($LinkSpecRepoInto) {
   Write-Step "규격 저장소 링크: $RepoRoot -> $LinkSpecRepoInto"
@@ -244,7 +244,7 @@ function Remove-FrontmatterKeys([string]$content, [string[]]$keys) {
   }
   return ($out -join "`n")
 }
-# --- helper: 사본에서 «닻» 을 참조로 낮춘다 (SDD §16.3 · DD-RM-36) ---
+# --- helper: 사본에서 «닻» 을 참조로 낮춘다 ([SDD_RM §16.3]<!--r393626415454--> · DD-RM-36) ---
 #   🔴 «copy 모드에서만» 돈다 — 부르는 곳이 Invoke-CopyItemDir 하나다.
 #      junction·plugin 은 배포본이 «곧 저장소 파일» 이라, 거기서 낮추면 원본이 사라진다.
 #      그래서 조건을 설정으로 두지 않는다 — 자리가 곧 조건이다.
@@ -275,7 +275,7 @@ function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripK
   }
   if (-not (Test-Path $destDir)) { New-Item -ItemType Directory -Force -Path $destDir | Out-Null }
   Copy-Item -Path (Join-Path $srcDir '*') -Destination $destDir -Recurse -Force
-  # 🔴 «사본» 이므로 닻을 참조로 낮춘다 (SR-61 · SDD §16.3 · DD-RM-36).
+  # 🔴 «사본» 이므로 닻을 참조로 낮춘다 (SR-61 · [SDD_RM §16.3]<!--r393626415454--> · DD-RM-36).
   Get-ChildItem -Path $destDir -Recurse -Filter '*.md' | ForEach-Object {
     $raw = Get-Content -Raw -Path $_.FullName
     $new = Convert-AnchorsToRefs $raw

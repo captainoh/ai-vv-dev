@@ -49,7 +49,7 @@ STATE = "documents/.surface_state.json"
 STATE_MARK = "[표면:물었다]"
 LAYER_DIR = {"OCD": "OCD", "SyRS": "SyRS", "SDD": "SDD"}
 
-# 🔴 층은 «경로» 가 정하고 `type` 은 «제외» 를 정한다 (`SDD` §3.11.1).
+# 🔴 층은 «경로» 가 정하고 `type` 은 «제외» 를 정한다 ([SDD_RM §3.11.1]<!--r507957193423-->).
 #    같은 폴더에 사슬이 아닌 것이 온다 — 변경이력·용어집·지도가 그렇다.
 #    변경이력의 날짜는 «그때의 사실» 이라 시점 서술이 아니다.
 EXCLUDE_TYPE = frozenset({
@@ -61,7 +61,7 @@ THIS_FILE = re.compile(r"^\|\s*\**이 파일\**\s*\|(.+?)\|\s*$")
 ENTRY = re.compile(r"^\|\s*\**진입점\**\s*\|.*?\]\(([^)]+)\)")
 
 
-# ── 층·문서 판정 (`SDD` §3.11.1) ─────────────────────────────────
+# ── 층·문서 판정 ([SDD_RM §3.11.1]<!--r507957193423-->) ─────────────────────────────────
 def doc_type(root: Path, rel: str) -> str:
     p = root / rel
     if not p.exists():
@@ -72,7 +72,7 @@ def doc_type(root: Path, rel: str) -> str:
 
 
 def resolve_layer(rel: str, root: Path | None = None) -> str | None:
-    """층은 «경로» 가 정하고 `type` 이 «제외» 를 정한다 (`SDD` §3.11.1)."""
+    """층은 «경로» 가 정하고 `type` 이 «제외» 를 정한다 ([SDD_RM §3.11.1]<!--r507957193423-->)."""
     parts = Path(rel).as_posix().split("/")
     if len(parts) < 2 or parts[0] != "documents":
         return None
@@ -124,7 +124,7 @@ def section_coord(root: Path, rel: str) -> str | None:
     return None
 
 
-# ── 증분 (`SDD` §3.11) ───────────────────────────────────────────
+# ── 증분 ([SDD_RM §3.11]<!--r286005509756-->) ───────────────────────────────────────────
 def _norm(line: str) -> str:
     """숨은 번호를 지운 «내용» — 닻만 심긴 줄을 다시 묻지 않는다."""
     return strip_tags(line).strip()
@@ -189,7 +189,7 @@ def mark_seen(root: Path, rel: str, state: dict, digest: str = "") -> None:
                   "lines": sorted({_key(l) for _, l in live_lines(text) if _norm(l)})}
 
 
-# ── 대조 (`SDD` §3.11 · `ADR-0021` §2.1) ─────────────────────────
+# ── 대조 ([SDD_RM §3.11]<!--r286005509756--> · [ADR-0021 §2.1]<!--r825763168345-->) ─────────────────────────
 BLOCK = re.compile(r"ITEM\s+(\S+)\s+JUDGE\s+(\S+)\s+LINES\s+([^\n]*)", re.S)
 
 
@@ -256,7 +256,7 @@ def screen_label(grade: str) -> str:
 # ── 접어 보이기 — 판정은 «줄», 화면은 «절» (2026-08-28 · 334차) ──────────
 #   🔴 판정을 바꾸지 «않는다». 332차 실측: 같은 답을 절로 접어 읽으면
 #      교차율이 52% → 70% 로 오른다. 333차가 «검토자를 절로 답하게» 하는 대안을
-#      재고 기각했다 — 교차율은 더 오르나 거짓이 배가 된다([ADR-0021] §5).
+#      재고 기각했다 — 교차율은 더 오르나 거짓이 배가 된다([ADR-0021 §5]<!--r825763168345-->).
 #   🔴 로그는 «줄» 그대로다 — 원자료를 버리면 다시 못 잰다. 절은 언제든 계산된다.
 SEC_HEAD = re.compile(r"^#{2,4}\s+§?(\d+(?:\.\d+)*)")
 FOLD_MAX = 3          # 한 줄이 길어지면 안 읽힌다
@@ -462,7 +462,7 @@ def run_external(cmd: list[str], prompt: str, timeout: int,
 
 
 def timeout_hint(why: str, log_arg: str | None) -> str | None:
-    """시간 초과를 «그 순간» 에만 설정 열쇠로 잇는다 (`Q-250` · `SDD` §3.11.2).
+    """시간 초과를 «그 순간» 에만 설정 열쇠로 잇는다 (`Q-250` · [SDD_RM §3.11.2]<!--r518019415053-->).
 
     🔴 미리 재지 않는다 — 설정은 장치별인데 경고 기준선은 공유라 검사로 재면 헛경보가 난다.
     🔴 로그의 «까닭» 은 건드리지 않는다 — 실패율을 까닭별로 센다. 안내는 화면에만 붙는다.

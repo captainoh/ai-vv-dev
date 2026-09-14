@@ -6,7 +6,7 @@
 기준선(baseline)과 비교한다. 근거가 바뀌면 그 문서를 STALE 로 표시한다.
 
   🔴 기계는 «바뀌었다» 까지만 말한다. 그래서 고쳐야 하는지는 AI·사람이 문맥을 읽어 정한다
-     (SyRS SR-34 · SR-28 의 boundary 안). 설계는 rule_monitoring_design.md §4.2.
+     (SyRS SR-34 · SR-28 의 boundary 안). 설계는 [SDD_RM §4.2]<!--r317732756789-->.
 
   🔴 mtime 이 아니라 «내용» 해시를 쓴다 — git checkout 이 파일 시각을 전부 현재로 리셋하므로,
      브랜치를 한 번 오가면 모든 문서가 STALE 이 되어 경보가 통째로 무의미해진다.
@@ -41,7 +41,7 @@ import sys
 from pathlib import Path
 
 DEFAULT_SCAN = ["documents"]                          # 이 저장소는 문서 루트 하나다
-DEFAULT_BASELINE = "documents/.doc_provenance.json"   # 🔴 .doccheck.json 과 자리가 다르다(SDD §4.2)
+DEFAULT_BASELINE = "documents/.doc_provenance.json"   # 🔴 .doccheck.json 과 자리가 다르다([SDD_RM §4.2]<!--r317732756789-->)
 
 
 def frontmatter_lines(text: str) -> list[str] | None:
@@ -118,7 +118,7 @@ IMMUTABLE_TYPES = {"decision", "analysis", "test_result", "report"}
 
 
 def is_immutable(fm: list[str]) -> bool:
-    """박제 문서인가 — 🔴 체계 §5.2.2 의 유도 규칙을 «그대로» 쓴다.
+    """박제 문서인가 — 🔴 [체계 §5.2.2]<!--r724679467044--> 의 유도 규칙을 «그대로» 쓴다.
 
     박제는 «다시 읽고 고치지 않는» 문서다. STALE 이 떠도 할 일이 없어 «할 일 없는 경보» 가 된다.
     🔴 여기서 다른 기준을 세우면 같은 문서가 두 층에서 달리 판정된다 — 새 기준을 만들지 않는다.
@@ -132,7 +132,7 @@ def is_immutable(fm: list[str]) -> bool:
         m = re.match(r"^status:\s*(.+)$", ln)
         if m:
             st = m.group(1).strip().strip("'\"")
-    # 🔴 `status` 는 «목록» 일 수 있다 — `[closed, corrected]`(체계 §5.2.1 축 4).
+    # 🔴 `status` 는 «목록» 일 수 있다 — `[closed, corrected]`([체계 §5.2.1]<!--r497268568364--> 축 4).
     #    등호로 비교하면 «침묵» 쪽으로 깨진다: 박제인데 추적 대상이 되어
     #    영영 STALE 로 뜨고, 그 소음이 진짜 STALE 을 덮는다.
     closed = "closed" in {v.strip() for v in st.strip("[]").split(",")}
@@ -168,7 +168,7 @@ def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]
                 continue
             if not fm:
                 continue
-            if is_immutable(fm):          # 🔴 박제는 추적하지 않는다(체계 §5.2.2)
+            if is_immutable(fm):          # 🔴 박제는 추적하지 않는다([체계 §5.2.2]<!--r724679467044-->)
                 continue
             src = parse_source(fm)
             if not src:
@@ -214,7 +214,7 @@ def load_baseline(path: Path) -> dict:
 
 
 def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool) -> int:
-    """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 (체계 §2.2 · 예정 42(b)).
+    """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 ([체계 §2.2]<!--r730113140384--> · 예정 42(b)).
 
     🔴 **기준선은 루트마다 갖는다.** `source:` 가 루트 상대이고, push-back 하면
        sub 기준선이 원 저장소로 따라가 **단독에서도 성립**한다.

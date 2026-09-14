@@ -85,6 +85,46 @@ def test_kind_label_and_bare_number_are_silent(tmp_path):
     assert _setup(tmp_path, "# SDD §4.3.9 · 표지 없는 (§4.3.9)\n") == []
 
 
+def test_dead_ref_inside_output_string(tmp_path):
+    """자리를 가리지 않는다 — 출력 문자열 안의 죽은 번호도 틀린 글이다 (SDD §20.2)."""
+    f = _setup(tmp_path, 'print("규격은 체계 §4.3.9 를 보라")\n')
+    assert [x.code for x in f] == ["R3"]
+
+
+# ── 숨은번호가 붙었으면 «보이는 번호» 를 닻과 견준다 (Q-255 · 2026-09-14) ──────────
+#    문서는 `--sync-refs` 가 보이는 번호를 따라 고치지만 소스는 기계가 고치지 않는다(SR-60).
+SPEC_ANCH = "# 체계\n\n## 4.3 SSOT <!--t111111111111-->\n\n#### 4.3.1 Tag <!--t222222222222-->\n"
+
+
+def _setup_anchored(tmp: Path, src: str) -> list:
+    sysdir = tmp / "documents" / "documentation_system"
+    sysdir.mkdir(parents=True, exist_ok=True)
+    (sysdir / "04b_reference.md").write_bytes(SPEC_ANCH.encode("utf-8"))
+    (sysdir / "README.md").write_bytes(ENTRY.encode("utf-8"))
+    d = tmp / "scripts"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "tool.py").write_bytes(src.encode("utf-8"))
+    for fn in (C._ref_targets, C._section_index, C._name_index, C._anchor_files):
+        fn.cache_clear()
+    return C.check_source_refs(tmp)
+
+
+def test_keyed_ref_with_stale_visible_number(tmp_path):
+    """절이 이사했는데 보이는 번호가 옛 번호면 알린다 — 지금 번호를 함께."""
+    f = _setup_anchored(tmp_path, "# [체계 §4.2]<!--r222222222222--> 를 따른다\n")
+    assert [x.code for x in f] == ["R3"]
+    assert "4.3.1" in f[0].message
+
+
+def test_keyed_ref_with_current_number_is_silent(tmp_path):
+    assert _setup_anchored(tmp_path, "# [체계 §4.3.1]<!--r222222222222--> 를 따른다\n") == []
+
+
+def test_keyed_ref_to_unknown_anchor_is_silent(tmp_path):
+    """이 루트에서 못 푼 숨은번호 — 밖의 것일 수 있어 판정하지 않는다."""
+    assert _setup_anchored(tmp_path, "# [체계 §9.9]<!--r999999999999--> 를 따른다\n") == []
+
+
 def test_other_axis_is_silent(tmp_path):
     """대조군 — 축이 documents 가 아니면 재지 않는다(세 번 뜨지 않게)."""
     sysdir = tmp_path / "documents" / "documentation_system"

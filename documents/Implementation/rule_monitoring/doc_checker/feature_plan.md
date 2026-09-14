@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-14
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-14 (4차)** — [Phase 228](feature_task/phase_228.md)<!--r465717781402--> — 소스 주석의 절 참조를 문서 쪽과 «같은 판독기» 의 소스 입구로 읽는다. `검사 R3` 가 이어진 번호 · 파일 이름 뒤 · 출력 문자열 안의 죽은 번호와 «보이는 번호가 낡은» 숨은번호를 알리고, `검사 D52` 를 세워 주석 · 문서 문자열의 숨은번호 없는 참조를 알린다(기계는 고치지 않는다). 조율형 `source_ref_keys` 단계 E.
 
 - **2026-09-14 (3차)** — [Phase 227](feature_task/phase_227.md)<!--r214950187321--> — 회수된 `session` 허용 키를 걷고, 머리 주석의 옛 규격 번호를 `검사 R3` 가 읽는 `체계 §N` 꼴로 적었다. 이 계획서의 겹친 제목 번호(`6.2`·`7.6`·`7.7`)를 갈랐다 — 옛 번호는 제목 괄호에. 조율형 `semantic_drift_residue` 단계 E.
 

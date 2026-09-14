@@ -3,7 +3,7 @@
 """문서 경로 일괄 갱신기 (마이그레이션 전용 · 공용).
 
 규칙: ai_agent_skills/documents/documentation_system/050_format.md (체계 §5.10)
-      ai_agent_skills/documents/documentation_system/110_adoption.md (체계 §11.2 · §10.4)
+      ai_agent_skills/documents/documentation_system/110_adoption.md ([체계 §11.2]<!--r978976547801--> · [체계 §11.4]<!--r963246034778-->)
 절차: ai_agent_skills/documents/Guide/doc_migration.md
 
 무엇을 하나 — 문서를 옮긴 뒤 **저장소 전체의 참조를 갱신**한다.

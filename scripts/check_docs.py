@@ -855,7 +855,7 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
 
 
 def _is_progress_doc(rel: str) -> bool:
-    """진척·보고 계열인가 — W3 골격 예외의 대상 (체계 §5.6.1 · §3.13.3).
+    """진척·보고 계열인가 — W3 골격 예외의 대상 ([체계 §5.6.1]<!--r337233200915--> · [체계 §4.13.3]<!--r781179298565-->).
 
     🔴 이름 하나가 아니라 «자리» 로 판정한다. `feature_task` 가 폴더로 나뉘면
        골격이 `feature_task/phase_NN_….md` 로 내려가는데(v8.38), 이름만 보면
@@ -1494,7 +1494,7 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
                 out.append(Finding(
                     "D8", f"{rel}/{f.name}", 0,
                     "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
-                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §4.8.3 · §3.13.3)"))
+                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §4.8.3 · §4.13.3)"))
         expect = WORK_SET[:2] if in_impl else WORK_SET
         # 🔴 한 «묶음» 안의 이름은 서로 대체한다 (개명 과도기 · Phase 90) —
         #    옛 이름이든 새 이름이든 하나만 있으면 그 몫은 찬 것이다.
@@ -2092,6 +2092,7 @@ UNIVERSAL_CODES = (
     "D41", "D42", "D43", "D44",   # 선언·머리말 검사 — 문서 계열을 가리지 않는다
     "D46",                 # 저장소 «상태» — 문서 계열과 무관하다
     "D47",                 # 배포되는 «자리» 로 거른다 — 문서 계열이 아니다
+    "D52",                 # 소스를 본다 — 문서 계열과 무관하다
 )
 
 
@@ -5100,7 +5101,7 @@ def _upper_ids(doc: Doc, prefixes: tuple) -> set:
 
 def check_chain(doc: Doc, root: Path = None,
                 docs: str = "documents") -> list[Finding]:
-    """D10 `implements` 가 사슬 규격과 어긋난다 (체계 §5.2.5 · §3.3.1).
+    """D10 `implements` 가 사슬 규격과 어긋난다 ([체계 §5.2.5]<!--r619387331328--> · [체계 §4.4.1]<!--r750361799249-->).
 
     두 갈래를 한 코드로 본다 — 둘 다 «사슬 선언이 규격과 어긋났다» 는 한 사실이다.
       (1) 계열 대조 — 그 층이 가리켜야 할 «바로 위» 계열인가. 값이 있을 때만 본다.
@@ -5278,7 +5279,7 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
             if bad in label:
                 out.append(Finding("D24", doc.rel, doc.fm_end + 2 + off,
                                    f"머리글 표에 「{label}」 행이 있다",
-                                   "`type` 에서 유도되는 값이다 (체계 §5.1.1 · §4.2.2) — "
+                                   "`type` 에서 유도되는 값이다 (체계 §5.1.1 · §5.2.2) — "
                                    "두 곳에 두면 갈린다"))
                 break
     return out
@@ -6085,6 +6086,8 @@ class PlainRef:
     num: str
     files: tuple | None
     form: str = ""          # 표지 · 링크 · 이름 · 종류 · 자기 — 실측과 알림이 쓴다
+    col: int = -1           # `§` 의 열 — 소스 입구에서 «주석 안인가» 를 가른다
+    undecided: bool = False  # 소스 입구 — 어느 문서인지 사람이 정해야 한다(표지 없는 번호 · 종류 표지 · 못 푼 이름)
 
 
 @lru_cache(maxsize=None)
@@ -6202,20 +6205,46 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
 
     읽는 꼴: 표지 뒤 · 파일 링크 뒤 · 파일 이름 뒤 · 종류 표지 뒤 · 표지 없는 자기 절 · `이 문서` 뒤.
     조용한 자리: 기록 행 · 제목 줄 · 번호까지 백틱 안 · 링크 표시 글자 안 · `no_check` · 이미 열쇠가 있다.
+
+    «문서 입구» 다 — 핵심은 `_plain_refs_core` 한 벌이고 소스 입구와 나눠 쓴다([DD-RM-52]<!--r118656983546-->).
+    """
+    rows = ((i, raw) for i, raw in _live_lines(doc)
+            if not (RECORD_ROW.match(raw.strip()) or _HEADING_LINE.match(raw)))
+    return _plain_refs_core(rows, root, docs, root / doc.rel,
+                            (doc.frontmatter.get("type") or "").strip(),
+                            lambda: _number_space(root, docs, doc))
+
+
+def source_section_refs(path: Path, root: Path, lines: list,
+                        docs: str = "documents") -> list[PlainRef]:
+    """«소스 입구» — `#` 줄을 주석으로 읽고, 자기 번호 공간이 없다([DD-RM-52]<!--r118656983546-->).
+
+    표지 없는 번호 · 종류 표지 뒤 · 이 루트에서 못 푼 이름 뒤는 `undecided` 로 낸다 — 사람이 문서를 정한다.
+    자리(주석 · 문자열)는 가리지 않는다 — 가르는 것은 부르는 쪽이다.
+    """
+    return _plain_refs_core(enumerate(lines, 1), root, docs, Path(path), "", None)
+
+
+def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
+                     space_fn) -> list[PlainRef]:
+    """두 입구가 함께 쓰는 핵심 — `(줄 번호, 줄)` 목록을 받는다. `space_fn` 이 `None` 이면 소스 입구다.
+
+    🔴 사본을 두지 않는다 — 두면 두 입구가 읽는 꼴이 갈라진다(`R2`·`D22` 공용과 같은 선).
     """
     rs = str(root)
     tgts = _ref_targets(rs, docs)
     label_tail = _label_tail(rs)
     names = _name_index(rs)
-    dtype = (doc.frontmatter.get("type") or "").strip()
-    here = root / doc.rel
     root_res = root.resolve()
+    source = space_fn is None
     space: tuple | None = None
 
-    def self_space() -> tuple:
+    def self_space() -> tuple | None:
         nonlocal space
+        if space_fn is None:
+            return None                  # 소스에는 자기 절이 없다 — 어느 문서인지 모른다
         if space is None:
-            space = _number_space(root, docs, doc)
+            space = space_fn()
         return space
 
     def resolve(kind: str, key: str, num: str) -> tuple | None:
@@ -6245,9 +6274,7 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
         return None                      # silent
 
     out: list[PlainRef] = []
-    for i, raw in _live_lines(doc):
-        if RECORD_ROW.match(raw.strip()) or _HEADING_LINE.match(raw):
-            continue
+    for i, raw in rows:
         sp = directive_spans(raw, "no_check")
         if sp is None:
             continue
@@ -6257,7 +6284,7 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
         codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
         keyed = [(m.start(), m.end()) for m in _KEYED_SPAN.finditer(line)]
         texts = link_text_spans(line)
-        prev: tuple | None = None        # (kind, key, 보이는 표지, 끝 위치)
+        prev: tuple | None = None        # (kind, key, 보이는 표지, 끝 위치, 꼴, 문서 모름)
         for m in PLAIN_SEC.finditer(line):
             a, num = m.start(), m.group(1)
             inside = lambda spans: any(s <= a < e for s, e in spans)  # noqa: E731
@@ -6284,16 +6311,17 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
                 lm2 = label_tail.search(line[:a])
                 if hit and len(hit) == 1:
                     head = (line[span[0] + 1:a] if span else (lm2.group(1) if lm2 else "")).strip(" `*")
-                    prev = ("space", hit[0], head or Path(hit[0]).stem, sp_end, "표지")
+                    prev = ("space", hit[0], head or Path(hit[0]).stem, sp_end, "표지", False)
                 else:
-                    prev = ("label", lm2.group(1), lm2.group(1), sp_end, "표지") if lm2 else None
+                    prev = ("label", lm2.group(1), lm2.group(1), sp_end, "표지", False) if lm2 else None
                 continue
             pre = line[:a]
             if prev is not None and _CONT_SEG.match(line[prev[3]:a]):
-                kind, key, lab, form = prev[0], prev[1], prev[2], prev[4]
+                kind, key, lab, form, und = prev[0], prev[1], prev[2], prev[4], prev[5]
             elif (lm := label_tail.search(pre)):
-                kind, key, lab, form = "label", lm.group(1), lm.group(1), "표지"
+                kind, key, lab, form, und = "label", lm.group(1), lm.group(1), "표지", False
             elif (km := _LINK_TAIL.search(pre)):
+                und = False
                 f = (here.parent / km.group(1)).resolve()
                 form = "링크"
                 kind, key, lab = ("file", str(f), km.group(1).rsplit("/", 1)[-1]) \
@@ -6301,6 +6329,7 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
             elif (km := _KIND_TAIL.search(pre)):
                 ok = dtype in KIND_TYPES.get(km.group(1), ())
                 kind, key, lab, form = ("self" if ok else "silent"), "", km.group(1), "종류"
+                und = source
             elif (nm := _NAME_TAIL.search(pre)):
                 form = "이름"
                 tok = nm.group(1)
@@ -6314,11 +6343,13 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
                 kind, key, lab = (("file", str(Path(cand[0]).resolve()), tok) if ok1
                                   else ("silent", "", tok))
                 lab = lab.rsplit("/", 1)[-1]      # 알림에는 파일 이름만 — 긴 경로가 번호를 잘라 먹는다
+                # 🔴 «하나로 풀렸는데 루트 밖» 은 판정할 수 없는 것이지 모르는 것이 아니다 — 조용하다
+                und = source and not ok1 and not (bool(cand) and len(cand) == 1)
             else:
-                kind, key, lab, form = "self", "", "", "자기"
-            prev = (kind, key, lab, m.end(), form)
+                kind, key, lab, form, und = "self", "", "", "자기", source
+            prev = (kind, key, lab, m.end(), form, und)
             shown = f"{lab} §{num}".strip()
-            out.append(PlainRef(i, shown, num, resolve(kind, key, num), form))
+            out.append(PlainRef(i, shown, num, resolve(kind, key, num), form, a, und))
     return out
 
 
@@ -6510,35 +6541,115 @@ def _rx(pats: tuple):
     return harvest
 
 
+# ── 주석 · 문서 문자열 가르기 — `검사 D52` 가 «붙일 자리» 를 고른다 ─────────────
+#    규격: [SDD_RM §20.2]<!--r135103897472--> · 돌려주는 값은 {줄 번호: [(시작 열, 끝 열)…]}.
+#    🔴 `None` 과 `{}` 는 다르다 — `None` 은 «가르지 못했다» 라 그 파일에서 `D52` 가 조용하고,
+#       `{}` 는 «주석이 없다» 다. 틀린 알림보다 조용한 편이 낫다.
+
+def _py_notes(text: str) -> dict | None:
+    """Python — 주석은 토큰, 문서 문자열은 구문 트리에서 «모듈 · 클래스 · 함수의 첫 문장» 인 문자열.
+
+    🔴 따옴표 셋으로 가르지 않는다 — 따옴표 셋으로 쓴 여러 줄 «출력» 문자열이 있다.
+    """
+    import ast       # noqa: PLC0415 — `D52` 가 돌 때만 필요하다
+    import io        # noqa: PLC0415
+    import tokenize  # noqa: PLC0415
+    try:
+        tree = ast.parse(text)
+        toks = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except Exception:
+        return None
+    lines = text.split(chr(10))          # 🔴 토큰 분해기와 같은 줄 나누기 — `splitlines()` 는 폼 피드에서도 나눈다
+    out: dict = {}
+
+    def add(n: int, a: int, b: int) -> None:
+        out.setdefault(n, []).append((a, b))
+
+    def char_col(n: int, byte_col: int) -> int:
+        # 🔴 구문 트리의 열은 «UTF-8 바이트» 다 — 판독기의 열은 글자라 옮겨 잰다
+        raw = lines[n - 1].encode("utf-8") if 0 < n <= len(lines) else b""
+        return len(raw[:byte_col].decode("utf-8", "ignore"))
+
+    for t in toks:
+        if t.type == tokenize.COMMENT:
+            add(t.start[0], t.start[1], t.end[1])
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        body = node.body
+        if not body or not isinstance(body[0], ast.Expr):
+            continue
+        v = body[0].value
+        if not (isinstance(v, ast.Constant) and isinstance(v.value, str)):
+            continue
+        first, last = v.lineno, v.end_lineno or v.lineno
+        for n in range(first, last + 1):
+            width = len(lines[n - 1]) if 0 < n <= len(lines) else 0
+            a = char_col(n, v.col_offset) if n == first else 0
+            b = char_col(n, v.end_col_offset) if n == last and v.end_col_offset is not None else width
+            add(n, a, b)
+    return out
+
+
+def _line_notes(prefixes: tuple, block: tuple | None = None):
+    """줄 모양 — «줄 전체가 주석» 인 줄만 본다. 표준 문법 분해가 없는 언어의 자리다.
+
+    🔴 코드 뒤에 붙은 주석(`x = 1  # …`)은 조용하다 — 문자열 안의 표시와 못 가른다.
+    """
+    def split(text: str) -> dict:
+        out: dict = {}
+        inside = False
+        for n, line in enumerate(text.split(chr(10)), 1):
+            s = line.lstrip()
+            if block and not inside and s.startswith(block[0]):
+                out[n] = [(0, len(line))]
+                inside = block[1] not in s[len(block[0]):]
+            elif inside:
+                out[n] = [(0, len(line))]
+                inside = block[1] not in s
+            elif s.startswith(prefixes):
+                out[n] = [(0, len(line))]
+        return out
+    return split
+
+
 SOURCE_LANGS = (
-    # 이름            확장자                        선언을 «만드는» 줄
+    # 이름            확장자                        선언을 «만드는» 줄 · 주석 가르기(없으면 `D52` 가 조용하다)
     ("python", (".py",),
      _rx((r"^\s*(?:def|class)\s+([A-Za-z_]\w*)",
-      r"^\s*([A-Za-z_]\w*)\s*(?::[^=]+)?=[^=]"))),
+      r"^\s*([A-Za-z_]\w*)\s*(?::[^=]+)?=[^=]")),
+     _py_notes),
     ("powershell", (".ps1", ".psm1", ".psd1"),
      _rx((r"^\s*function\s+([A-Za-z][\w-]*)",
-      r"^\s*\$([A-Za-z_]\w*)\s*=[^=]"))),
+      r"^\s*\$([A-Za-z_]\w*)\s*=[^=]")),
+     _line_notes(("#",), ("<#", "#>"))),
     ("dart", (".dart",),
      _rx((r"^\s*(?:abstract\s+)?class\s+([A-Za-z_]\w*)",
           r"^\s*(?:final|const|var|late)\s+([A-Za-z_]\w*)\s*=",
-          r"^\s*(?:void|Future<[^>]*>|int|double|bool|String)\s+([A-Za-z_]\w*)\s*\("))),
+          r"^\s*(?:void|Future<[^>]*>|int|double|bool|String)\s+([A-Za-z_]\w*)\s*\(")),
+     _line_notes(("//",))),
     ("sql", (".sql",),
-     _rx((r"(?i)^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|type|policy|trigger)\s+(?:if\s+not\s+exists\s+)?['`]?([A-Za-z_]\w*)",))),
+     _rx((r"(?i)^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|type|policy|trigger)\s+(?:if\s+not\s+exists\s+)?['`]?([A-Za-z_]\w*)",)),
+     _line_notes(("--",))),
     ("javascript", (".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx"),
      _rx((r"^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$]\w*)",
           r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$]\w*)\s*=[^=]",
-          r"^\s*(?:export\s+)?class\s+([A-Za-z_$]\w*)"))),
-    ("html", (".html", ".htm"), _html_harvest),
+          r"^\s*(?:export\s+)?class\s+([A-Za-z_$]\w*)")),
+     _line_notes(("//",))),
+    # 🔴 HTML 은 주석을 가르지 않는다 — 숨은번호의 `-->` 가 감싼 주석을 먼저 닫아 문서를 깨뜨린다
+    ("html", (".html", ".htm"), _html_harvest, None),
     # 🔴 2026-09-08 에 넣었다 ([SR-19]) — `install/install.sh` 가 목록 밖이라
     #    그 파일의 «두 세대 전» 머리말을 `D43` 이 못 봤다. 언어가 목록에 없으면
     #    그 파일을 읽는 검사가 통째로 «조용히 꺼진다».
     ("shell", (".sh", ".bash"),
      _rx((r"^\s*(?:function\s+)?([A-Za-z_]\w*)\s*\(\)",
-          r"^\s*(?:export\s+|readonly\s+)?([A-Za-z_]\w*)=[^=]"))),
+          r"^\s*(?:export\s+|readonly\s+)?([A-Za-z_]\w*)=[^=]")),
+     _line_notes(("#",))),
 )
-LANG_EXTS = frozenset(e for _, exts, _ in SOURCE_LANGS for e in exts)
+LANG_EXTS = frozenset(e for _, exts, *_ in SOURCE_LANGS for e in exts)
 # 🔴 확장자로 «언어» 를 고르고 그 언어의 규칙만 쓴다 — 평평하게 모으지 않는다
-HARVEST_BY_EXT = {e: h for _, exts, h in SOURCE_LANGS for e in exts}
+HARVEST_BY_EXT = {e: h for _, exts, h, _ in SOURCE_LANGS for e in exts}
+NOTES_BY_EXT = {e: n for _, exts, _, n in SOURCE_LANGS for e in exts}
 
 
 def source_files(root: Path, subs: tuple | None = None) -> list:
@@ -6580,7 +6691,7 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
             out.append(Finding(
                 "R5", f"{sub}/", 0,
                 f"소스 {seen}개가 있는데 «아는 언어» 가 없다 — "
-                f"{' · '.join(n for n, _, _ in SOURCE_LANGS)} 만 읽는다",
+                f"{' · '.join(n for n, *_ in SOURCE_LANGS)} 만 읽는다",
                 "SOURCE_LANGS 에 그 언어를 더한다 (SR-19)"))
     return out
 
@@ -6725,38 +6836,184 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
 
 
 def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
-    """R3 소스의 절 참조가 «죽은 절» 을 가리킨다 (체계 §5.3.1 · SyRS SR-60).
+    """R3 소스의 절 참조가 «죽은 절» 을 가리키거나, 숨은번호가 붙었는데 «보이는 번호» 가 낡았다 (체계 §5.3.1 · SyRS SR-60).
 
     소스 주석·docstring 은 그 코드가 «어느 규격을 따르는지» 밝히는 자리다.
     곁에 사전이 없어 사람이 열쇠로 조회할 수 없으므로, 절이 이사하면
     **읽는 쪽에 확인할 방법이 없다.** 그래서 기계가 대신 짚는다.
 
-    🔴 «표기를 바꾸지 않는다» — 마커로 갈음하면 절 번호가 사라져 소스가 읽히지 않는다.
+    🔴 «기계는 표기를 바꾸지 않는다» — 마커로 갈음하면 절 번호가 사라져 소스가 읽히지 않는다.
        실측(2026-08-22): `check_docs.py` 하나에 서로 다른 절이 48개라 정의 줄이 그만큼 필요하고,
        57개 고유 절 가운데 14개는 닻이 없어 마커를 붙일 수조차 없다.
-       **낡는 것을 막는 대신 «낡으면 알린다» 로 간다** — 죽은 참조는 실측 0건이다.
-
+       **낡는 것을 막는 대신 «낡으면 알린다» 로 간다.**
+    🔴 2026-09-14 부터 문서 쪽과 «같은 판독기» 의 소스 입구로 읽는다([DD-RM-52]<!--r118656983546-->).
+       종전에는 표지 «바로 뒤» 번호만 읽어 이어진 번호 · 파일 이름 꼴의 죽은 참조 9건을 놓쳤고,
+       번호까지 백틱 안인 예시에는 틀리게 울었다.
+    🔴 자리를 가리지 않는다 — 죽은 번호는 출력 문자열 안에서도 틀린 글이다.
+    🔴 «보이는 번호» 는 소스에만 있는 갈래다 — 문서는 `--sync-refs` 가 따라 고치지만 소스는 아무도 안 고친다.
     🔴 `tests/` 는 제외한다 — 시험이 쓰는 표기를 고치면 그 시험이 깨진다(SR-60).
     🔴 판정할 수 없으면 침묵한다 — `R2` 와 같은 선이다.
     """
     if docs != "documents":
         return []                            # 축마다 재면 같은 위반이 세 번 뜬다
-    tgts = _ref_targets(str(root), docs)
-    if not tgts:
-        return []
     out: list[Finding] = []
     # 🔴 언어는 `SOURCE_LANGS` 가 갖는다 (2026-08-28 · SR-19) — 종전에는 `.py` 만
     #    훑어 `install/` 의 `.ps1` 세 파일을 한 번도 안 봤다.
     for f in source_files(root):
-        rel = str(f.relative_to(root)).replace(chr(92), "/")
-        for i, line in enumerate(
-                f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            for m in ref_sec_re(str(root)).finditer(line):
-                lab, num = m.group(1), m.group(2)
-                if _section_live(lab, num, tgts, f) is False:
-                    out.append(Finding("R3", rel, i,
-                                       f"소스가 «없는 절» 을 가리킨다 — {lab} §{num}",
-                                       line.strip()[:60]))
+        out += source_file_refs(root, f, docs)
+    return out
+
+
+def source_file_refs(root: Path, f: Path, docs: str = "documents") -> list[Finding]:
+    """`R3` 를 소스 «한 파일» 에 — 저장소 검사와 쓰는 순간 되먹임이 함께 쓴다.
+
+    🔴 대상인지(`src_dirs` 안 · `tests/` 밖 · 아는 언어)는 부르는 쪽이 가린다.
+    """
+    rs = str(root)
+    out: list[Finding] = []
+    text = f.read_text(encoding="utf-8", errors="replace")
+    if "§" not in text:
+        return out
+    rel = str(f.relative_to(root)).replace(chr(92), "/")
+    lines = text.split(chr(10))          # `D52` 의 주석 가르기와 같은 줄 번호
+    dead: dict = {}
+    for r in source_section_refs(f, root, lines, docs):
+        if r.files is not None and _ref_live(r.files, r.num) is False:
+            dead.setdefault(r.line, []).append(r.shown)
+    stale: dict = {}
+    for i, line in enumerate(lines, 1):
+        if "<!--r" not in line:
+            continue
+        codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
+        for shown, num, key, at in _keyed_numbers(line):
+            if any(a <= at < b for a, b in codes):
+                continue                 # 백틱 안은 예시다
+            cur = _anchor_heads(rs).get(key)
+            if cur and len(cur) == 1 and cur[0] != num:
+                stale.setdefault(i, []).append(f"{shown} → 지금 §{cur[0]}")
+    for i, shown in sorted(dead.items()):
+        out.append(Finding("R3", rel, i,
+                           "소스가 «없는 절» 을 가리킨다 — " + " · ".join(list(dict.fromkeys(shown))[:4]),
+                           lines[i - 1].strip()[:60]))
+    for i, shown in sorted(stale.items()):
+        out.append(Finding("R3", rel, i,
+                           "숨은번호는 살았는데 보이는 번호가 낡았다 — " + " · ".join(shown[:4]),
+                           "보이는 번호를 지금 번호로 고친다 — 기계는 소스를 고치지 않는다 (SR-60)"))
+    return out
+
+
+_KEYED_ALIAS = re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\))?<!--r(\d{12,})-->")
+_BARE_KEYED = re.compile(r"§(\d+(?:\.\d+)*)`?<!--r(\d{12,})-->")
+_ANCHOR_T = re.compile(r"<!--t(\d{12,})-->")
+
+
+def _keyed_numbers(line: str):
+    """숨은번호가 붙은 절 참조의 «보이는 번호» — `(보이는 글자, 번호, 숨은번호, 열)`. 번호 없는 별명은 건너뛴다."""
+    for m in _KEYED_ALIAS.finditer(line):
+        nums = PLAIN_SEC.findall(m.group(1))
+        if nums:
+            yield f"[{m.group(1)}]", nums[-1], m.group(2), m.start()
+    for m in _BARE_KEYED.finditer(line):
+        yield f"§{m.group(1)}", m.group(1), m.group(2), m.start()
+
+
+@lru_cache(maxsize=None)
+def _heading_anchors(path_str: str) -> tuple:
+    """그 파일의 «번호 붙은 제목» 과 그 제목의 닻 — `((절 번호, 닻 번호), …)`."""
+    p = Path(path_str)
+    if not p.is_file():
+        return ()
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    mask = fence_mask(lines)
+    out = []
+    for i, line in enumerate(lines):
+        if mask[i]:
+            continue
+        m = HEADING_NUM.match(line)
+        if m:
+            out += [(m.group(1), n) for n in _ANCHOR_T.findall(line)]
+    return tuple(out)
+
+
+@lru_cache(maxsize=None)
+def _anchor_heads(root_str: str) -> dict:
+    """절 닻 번호 → 그 닻이 선 제목의 번호들. 번호 없는 제목의 닻은 없다 — 견줄 번호가 없다."""
+    out: dict = {}
+    for f in sorted({x for fs in _anchor_files(root_str).values() for x in fs}):
+        for sec, n in _heading_anchors(f):
+            out.setdefault(n, set()).add(sec)
+    return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
+def check_source_section_keys(root: Path, docs: str = "documents") -> list[Finding]:
+    """D52 소스 «주석 · 문서 문자열» 의 절 참조에 숨은번호가 없다 ([SR-118]<!--r253011835071--> · [DD-RM-52]<!--r118656983546-->).
+
+    소스에는 자동 유지가 없어 절이 이사하면 어디로 갔는지 알 수 없다 — 숨은번호가 그 다리다.
+    알림이 할 일을 가른다 — 닻이 있으면 붙일 숨은번호를 보여 주고, 닻이 없으면 `--mint` 로 보내고,
+    어느 문서인지 모르면 제안하지 않는다.
+
+    🔴 기계는 알리고 번호를 보여 줄 뿐 소스를 고치지 않는다 — 출력이 바뀌고 시험이 깨진다.
+    🔴 주석 · 문서 문자열만 본다 — 출력 문자열에 넣으면 화면에 그대로 찍힌다.
+    🔴 없는 절에는 조용하다 — `R3` 의 몫이다. 같은 자리가 두 번 울면 하나를 오탐으로 판정한다.
+    🔴 가르지 못한 파일(구문 분해 실패 · 주석 칸이 빈 언어)에서는 조용하다 — 틀린 알림보다 낫다.
+    """
+    if docs != "documents":
+        return []                            # 축마다 재면 같은 위반이 세 번 뜬다
+    out: list[Finding] = []
+    for f in source_files(root):
+        out += source_file_keys(root, f, docs)
+    return out
+
+
+def source_file_keys(root: Path, f: Path, docs: str = "documents") -> list[Finding]:
+    """`D52` 를 소스 «한 파일» 에 — 저장소 검사와 쓰는 순간 되먹임이 함께 쓴다.
+
+    🔴 대상인지(`src_dirs` 안 · `tests/` 밖 · 아는 언어)는 부르는 쪽이 가린다.
+    """
+    out: list[Finding] = []
+    split = NOTES_BY_EXT.get(f.suffix)
+    if split is None:
+        return out
+    text = f.read_text(encoding="utf-8", errors="replace")
+    if "§" not in text:
+        return out
+    notes = split(text)
+    if notes is None:
+        return out
+    rel = str(f.relative_to(root)).replace(chr(92), "/")
+    groups: dict = {}
+    for r in source_section_refs(f, root, text.split(chr(10)), docs):
+        if not any(a <= r.col < b for a, b in notes.get(r.line, ())):
+            continue
+        if r.files is None:
+            if r.undecided:
+                groups.setdefault((r.line, 3), []).append(r.shown)
+            continue
+        if _ref_live(r.files, r.num) is not True:
+            continue
+        if not any(r.num in (_section_index(x) or ()) for x in r.files):
+            continue                     # 그 번호의 제목이 없다 — 붙일 자리가 없다
+        if any(_doc_type(x) in GENERATED_INDEX_TYPES for x in r.files):
+            continue                     # 생성물의 닻은 다음 생성에 지워진다
+        key = next((n for x in r.files for sec, n in _heading_anchors(x) if sec == r.num), None)
+        if key:
+            groups.setdefault((r.line, 1), []).append(f"{r.shown} → <!--r{key}-->")
+        else:
+            groups.setdefault((r.line, 2), []).append(r.shown)
+    for (i, kind), shown in sorted(groups.items()):
+        what = " · ".join(list(dict.fromkeys(shown))[:4])
+        if kind == 1:
+            out.append(Finding(
+                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다: {what}",
+                "맞는 절인지 읽고 붙인다 — 기계는 소스를 고치지 않는다 (SR-118)"))
+        elif kind == 2:
+            out.append(Finding(
+                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 그 절에 닻이 없다: {what}",
+                "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다 (SR-118)"))
+        else:
+            out.append(Finding(
+                "D52", rel, i, f"소스 주석의 절 참조가 어느 문서의 것인지 모른다: {what}",
+                "읽고 어느 문서의 절인지 밝혀 적은 뒤 붙인다 — 기계는 제안하지 않는다 (SR-118)"))
     return out
 
 
@@ -7008,6 +7265,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
     findings += check_multi_anchor(root, docs_dir)
     findings += check_source_refs(root, docs)
+    findings += check_source_section_keys(root, docs)
     findings += check_lang_coverage(root, docs)
     findings += check_src_coverage(root, docs)
     findings += check_config_presence(root, docs)
@@ -7111,7 +7369,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -7170,11 +7428,12 @@ CODE_DESC = {
     "D48": "요구 소제목에 필수 항목이 없다",
     "D50": "요구를 표 행으로 적었다 (소제목 절이다)",
     "D51": "표지 사전에 없는 «되풀이 앞말» 이 있다",
+    "D52": "소스 주석의 절 참조에 숨은번호가 없다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
     "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",
-    "R3": "소스가 «없는 절» 을 가리킨다",
+    "R3": "소스가 «없는 절» 을 가리키거나 보이는 번호가 낡았다",
     "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
     "R5": "소스가 있는데 «아는 언어» 가 없다",
     "R6": "소스가 «검사 범위 밖» 에 있다",

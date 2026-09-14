@@ -35,7 +35,7 @@ from check_docs import NAME_SHAPE  # noqa: E402
 TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 
 # ── 유형별 «채택 범위» ────────────────────────────────────────────────
-# 🔴 여기서 새로 판단하지 않는다 — 체계 §2.1(제품형·도구형)과 §1.3(module형)의 표를 옮긴 것이다.
+# 🔴 여기서 새로 판단하지 않는다 — [체계 §2.1]<!--r675127520621-->(제품형·도구형)과 [체계 §2.3]<!--r639647583761-->(module형)의 표를 옮긴 것이다.
 #    표가 바뀌면 여기도 바뀐다. 판단의 정본은 그 절이다.
 TYPES = {
     "product": {

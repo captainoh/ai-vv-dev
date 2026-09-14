@@ -417,6 +417,8 @@ tag: t299259570106
 | SDD_RM §13.7 | `887766361035` | SDD_RM |  | 자동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.7 출력 | 0 |
 | SDD_RM §13.8 | `311674558902` | SDD_RM |  | 자동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.8 실패와 예외 | 1 |
 | SDD_RM §14.4 | `202157233201` | SDD_RM |  | 자동 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md) | 14.4 검사 코드 배정 | 0 |
+| SDD_RM §15.2.2 | `948360216037` | SDD_RM |  | 자동 | [150_spec_repo_link.md](SDD/020_SDD_rule_monitoring/150_spec_repo_link.md) | 15.2.2 네 상태 | 0 |
+| SDD_RM §15.3.1 | `403815880246` | SDD_RM |  | 자동 | [150_spec_repo_link.md](SDD/020_SDD_rule_monitoring/150_spec_repo_link.md) | 15.3.1 여기서 정하지 않는 것 | 0 |
 | SDD_RM §16.1 | `764761138990` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.1 라벨이 백틱 «안» 에 있다 | 1 |
 | SDD_RM §16.3.2 | `927843897583` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.3.2 배포 사본을 재는 «범위» | 0 |
 | SDD_RM §16.4.1 | `398201415710` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.4.1 침묵해야 하는 자리 넷 | 0 |

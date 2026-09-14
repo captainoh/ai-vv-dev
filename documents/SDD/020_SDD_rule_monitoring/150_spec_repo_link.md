@@ -72,7 +72,7 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 **`exists()`·`is_dir()`·`is_symlink()` 로는 못 가른다** — 셋 다 끊어진 junction 에서 `False` 다.
 `is_symlink()` 가 `False` 인 것이 특히 위험하다 — junction 은 symlink 가 아니다.
 
-### 15.2.2 네 상태
+### 15.2.2 네 상태 [SDD_RM §15.2.2]<!--t948360216037-->
 
 | 상태 | 어떻게 보이나 | 무엇을 하나 |
 |---|---|---|
@@ -121,7 +121,7 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 **마지막 줄이 가장 위험하다.** 2026-09-08 시험에서도 `[System.IO.Directory]::Delete()` 로
 링크만 떼어 냈다 — 그 한 줄을 도구가 갖는 것이 사람에게 맡기지 않는 값어치다.
 
-### 15.3.1 여기서 정하지 않는 것
+### 15.3.1 여기서 정하지 않는 것 [SDD_RM §15.3.1]<!--t403815880246-->
 
 - **POSIX 는 «재는» 쪽만 덮였다**(2026-09-08 정정) — reparse 비트가 없는 자리에서
   표준 라이브러리 stat 의 S_ISLNK 로 떨어지므로 판정은 그대로 선다.

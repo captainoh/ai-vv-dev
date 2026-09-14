@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """SessionStart hook — 세션을 시작할 때 `session_handoff/` 를 보여 준다.
 
-체계 §2.4 (1) 은 *"세션을 시작하면 session_handoff/ 를 읽고 · 판정하고 · 닫는다"* 로 정한다.
+[체계 §2.4]<!--r531007037728--> (1) 은 *"세션을 시작하면 session_handoff/ 를 읽고 · 판정하고 · 닫는다"* 로 정한다.
 🔴 그런데 2026-07-31 세션에서 그 절차가 발동하지 않았다 —
    규칙은 작업공간 CLAUDE.md WP-3.6 에 적혀 있었는데도 지켜지지 않았다.
 
@@ -35,7 +35,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 SDD §18.3 이 갖는다
+import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 [SDD_RM §18.3]<!--r684526218737--> 이 갖는다
 
 NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
 _lines: list[str] = []
@@ -43,16 +43,16 @@ say = _lines.append            # 🔴 바로 찍지 «않고» 모은다 — 꼴
 
 DOCS_DIR = "documents"
 HANDOFF_DIR = "session_handoff"      # <project>/documents/session_handoff/
-ACTIVE_FILE = "session_handoff.md"   # 활성 파일 — 이름이 고정이다 (체계 §2.4 v8.169)
+ACTIVE_FILE = "session_handoff.md"   # 활성 파일 — 이름이 고정이다 ([체계 §2.4]<!--r531007037728--> v8.169)
 MAX_SHOW = 10          # 이보다 많으면 접는다. 목록이 길면 그것대로 안 읽힌다
 
-# 이만큼 지난 활성 파일은 «오래됐다» 고 덧붙인다 (체계 §2.4 v8.47).
+# 이만큼 지난 활성 파일은 «오래됐다» 고 덧붙인다 ([체계 §2.4]<!--r531007037728--> v8.47).
 #   🔴 여전히 판정하지 않는다 — 「N일 됐다」 만 적고 «닫으라고 하지 않는다».
-#      §1.4 (1) 은 «자기 프로젝트» 것만 판정하게 하므로, 다른 프로젝트 것은
+#      [체계 §2.4]<!--r531007037728--> (1) 은 «자기 프로젝트» 것만 판정하게 하므로, 다른 프로젝트 것은
 #      이 hook 도 사람도 닫을 «권한이 없다». 알리는 것이 할 수 있는 전부다.
 #   실측(2026-08-14): 닫힌 9건은 평균 1.8일 살았는데 활성 3건 중 둘이 31일·15일이었다.
 #      31일짜리는 그 프로젝트를 안 열어서 «판정 대상이 된 적이 없다».
-#   🔴 14 는 첫 값이라 근거가 얇다. 관측한 뒤 조정한다(체계 §5.6.2).
+#   🔴 14 는 첫 값이라 근거가 얇다. 관측한 뒤 조정한다([체계 §5.6.2]<!--r502275761147-->).
 STALE_DAYS = 14                        # 기본값 — `.doccheck.json` 의 `handoff_stale_days` 가 덮는다
 
 
@@ -95,12 +95,12 @@ REPARSE = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
 
 
 def link_state(p: Path) -> str:
-    """그 자리가 «무엇인가» — 넷으로 가른다 (`SDD` §15.2.2 · DD-RM-33).
+    """그 자리가 «무엇인가» — 넷으로 가른다 ([SDD_RM §15.2.2]<!--r948360216037--> · DD-RM-33).
 
     🔴 `exists()`·`is_dir()`·`is_symlink()` 로는 «못» 가른다 — 끊어진 junction 에서
        셋 다 거짓이고, **junction 은 symlink 가 아니다**. reparse 비트만 「링크였다」를 남긴다.
     🔴 POSIX 는 그 비트가 없어 `S_ISLNK` 로 떨어진다 — 링크를 «재는» 쪽은 그것으로 족하다.
-       «만드는» 쪽은 아직 정하지 않았다(`SDD` §15.3.1).
+       «만드는» 쪽은 아직 정하지 않았다([SDD_RM §15.3.1]<!--r403815880246-->).
     """
     try:
         st = os.lstat(p)
@@ -114,11 +114,11 @@ def link_state(p: Path) -> str:
 
 
 def dead_links(start: Path) -> list[Path]:
-    """작업공간의 «끊긴 링크» — 조용히 「없음」으로 읽히는 것을 짚는다 (`SDD` §15.2).
+    """작업공간의 «끊긴 링크» — 조용히 「없음」으로 읽히는 것을 짚는다 ([SDD_RM §15.2]<!--r705461800697-->).
 
     🔴 훑는 자리는 «두 층» 이다 — 세션이 작업공간 루트에 있을 수도, 그 아래
        project 에 있을 수도 있다. 깊이 들어가지 않는다 — 링크는 project 층에 선다.
-    🔴 이름 목록을 선언하지 않는다([체계 §5.3.1]) — 끊긴 링크는 무엇이든 짚는다.
+    🔴 이름 목록을 선언하지 않는다([체계 §5.3.1]<!--r813540782699-->) — 끊긴 링크는 무엇이든 짚는다.
     """
     seen: dict[Path, None] = {}
     for base in (start, start.parent):
@@ -184,7 +184,7 @@ def main() -> int:
                  or os.environ.get("CLAUDE_PROJECT_DIR") or ".").resolve()
 
     # 🔴 Antigravity 에는 `SessionStart` 가 «없다» — `PreInvocation` 의 «첫 호출» 로 근사한다.
-    #    안 거르면 모델을 부를 때마다 발화해 소음이 된다(SDD §18.7).
+    #    안 거르면 모델을 부를 때마다 발화해 소음이 된다([SDD_RM §18.7]<!--r182485228233-->).
     if harness.which(payload) == harness.ANTIGRAVITY and payload.get("invocationNum"):
         return harness.silent(payload=payload)
 

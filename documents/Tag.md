@@ -182,7 +182,7 @@ tag: t299259570106
 | ADR-DS-0017_reform_scope_reversal | `771205468823` |  |  | 수동 | [ADR-DS-0017_reform_scope_reversal.md](documentation_system/Decisions/ADR-DS-0017_reform_scope_reversal.md) | (파일) | 2 |
 | ADR-DS-0018_extract_whole_entry_and_retire_d7 | `385920471663` |  |  | 수동 | [ADR-DS-0018_extract_whole_entry_and_retire_d7.md](documentation_system/Decisions/ADR-DS-0018_extract_whole_entry_and_retire_d7.md) | (파일) | 2 |
 | ADR-DS-0019_new_requirement_not_widened | `519473062814` |  |  | 수동 | [ADR-DS-0019_new_requirement_not_widened.md](documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md) | (파일) | 8 |
-| ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 19 |
+| ADR-DS-0020_no_id_as_lookup_key | `786641911932` |  |  | 수동 | [ADR-DS-0020_no_id_as_lookup_key.md](documentation_system/Decisions/ADR-DS-0020_no_id_as_lookup_key.md) | (파일) | 20 |
 | ADR-DS-0021_file_anchor_in_frontmatter | `754892744491` |  |  | 수동 | [ADR-DS-0021_file_anchor_in_frontmatter.md](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md) | (파일) | 16 |
 | ADR-DS-0022_sdd_sub_by_unit | `113328883545` |  |  | 수동 | [ADR-DS-0022_sdd_sub_by_unit.md](documentation_system/Decisions/ADR-DS-0022_sdd_sub_by_unit.md) | (파일) | 10 |
 | ADR-DS-0023 §2 | `835517088083` | ADR-DS-0023 |  | 자동 | [ADR-DS-0023_handoff_inside_repo.md](documentation_system/Decisions/ADR-DS-0023_handoff_inside_repo.md) | 2. 왜 저장소 «안» 인가 — 소유권이다 | 1 |
@@ -334,8 +334,8 @@ tag: t299259570106
 | OC-0003 | `502446059195` | OC-0003 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0003 · 그때 왜 그렇게 했나 | 1 |
 | OC-0004 | `301032638977` | OC-0004 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0004 · 내 요구가 어디까지 갔나 | 10 |
 | OC-0005 | `916435838900` | OC-0005 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0005 · 다중 Tag.md 파일 처리 | 27 |
-| OC-0006 | `604118372509` | OC-0006 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 19 |
-| OC-0007 | `149941077295` | OC-0007 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 22 |
+| OC-0006 | `604118372509` | OC-0006 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 22 |
+| OC-0007 | `149941077295` | OC-0007 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 23 |
 | OC-0008 | `318574220963` | OC-0008 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0008 · 작업 규약을 여러 CLI 로 배포하고, 배… | 5 |
 | OC-0009 | `331327709630` | OC-0009 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0009 · 별명이 없는 표기를 만난다 — 평문과 열쇠… | 8 |
 | OC-0010 | `863950727441` | OC-0010 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0010 · AI 의 답변을 사람이 읽는다 | 6 |
@@ -487,10 +487,10 @@ tag: t299259570106
 | SR-109 | `807820605152` | SR-109 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-109 · 판을 올릴지는 «규칙» 이 정한다 — 기억이… | 9 |
 | SR-11 | `314712644277` | SR-11 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-11 · 파괴적 동작 전에는 미리보기를 강제 | 2 |
 | SR-110 | `775485948922` | SR-110 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-110 · 규격을 고친 채 작업을 닫으면 «판을 올릴 … | 32 |
-| SR-111 | `581879800610` | SR-111 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-111 · 규격이 든 «예시» 가 그 규격의 판정을 통… | 5 |
+| SR-111 | `581879800610` | SR-111 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-111 · 규격이 든 «예시» 가 그 규격의 판정을 통… | 6 |
 | SR-112 | `619101777141` | SR-112 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-112 · 감시는 «채택한 harness 전부» 에서 … | 19 |
 | SR-113 | `435547680294` | SR-113 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-113 · 견줌은 «갈린 것» 과 «앞선 것» 을 가른다 | 18 |
-| SR-115 | `674483923313` | SR-115 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-115 · 절을 «숨은번호 없이» 가리키면 기계가 알린다 | 25 |
+| SR-115 | `674483923313` | SR-115 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-115 · 절을 «숨은번호 없이» 가리키면 기계가 알린다 | 27 |
 | SR-116 | `331462395426` | SR-116 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-116 · 숨은번호 없는 절 참조는 «쓴 그 작업 안에… | 17 |
 | SR-117 | `880017059444` | SR-117 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-117 · 자기 절 참조는 숨은번호를 붙여도 «앞머리 … | 16 |
 | SR-118 | `253011835071` | SR-118 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-118 · 소스 주석의 절 참조도 «숨은번호 없이» 적… | 38 |
@@ -498,6 +498,8 @@ tag: t299259570106
 | SR-12 | `581489737230` | SR-12 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-12 · 실패는 이른 시점에 분명하게 드러난다 | 3 |
 | SR-120 | `795137169398` | SR-120 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-120 · 견줌은 «이미 담긴 갈림» 을 가른다 | 14 |
 | SR-121 | `609022699875` | SR-121 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-121 · 되돌려 보낸 변경은 다음 합류에서 «상대의 … | 6 |
+| SR-122 | `747599549951` | SR-122 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-122 · 추적 ID 를 단 정의처에 닻이 없으면 기계… | 5 |
+| SR-123 | `886363611705` | SR-123 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-123 · 추적 ID 를 인용한 제목에 참조 Tag 가… | 5 |
 | SR-13 | `848351712714` | SR-13 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-13 · 배포·적용 결과를 기계가 점검할 수 있다 | 14 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 23 |
 | SR-15 | `932381583886` | SR-15 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-15 · 적용 단계를 선택적으로 건너뛸 수 있다 | 8 |
@@ -537,7 +539,7 @@ tag: t299259570106
 | SR-51 | `596892647678` | SR-51 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-51 · 특정 프로젝트의 결정 기록을 규칙서에 담지 않… | 9 |
 | SR-52 | `565875248294` | SR-52 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-52 · 요구를 사슬로 되짚을 수 있다 | 47 |
 | SR-53 | `500305489772` | SR-53 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-53 · 다중 Tag.md 파일을 처리할 수 있다 | 71 |
-| SR-54 | `709669863690` | SR-54 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | ~~SR-54~~ · 추적 ID 의 «정의처» 를 기계가 안다 | 28 |
+| SR-54 | `709669863690` | SR-54 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | ~~SR-54~~ · 추적 ID 의 «정의처» 를 기계가 안다 | 31 |
 | SR-55 | `788271081410` | SR-55 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-55 · 열쇠는 하나다 | 94 |
 | SR-56 | `890533981700` | SR-56 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-56 · Tag 사전(`Tag.md`)은 사람이 정하는… | 32 |
 | SR-57 | `863405538484` | SR-57 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-57 · 참조에서 기계가 고치는 것은 «별명» 뿐이다 | 18 |
@@ -581,7 +583,7 @@ tag: t299259570106
 | SR-95 | `200851714892` | SR-95 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-95 · 문서 루트를 주고받는 두 저장소 사이에서, 주… | 30 |
 | SR-96 | `867273117757` | SR-96 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-96 · script 가 참조한 문서 이름이 «조용히»… | 19 |
 | SR-97 | `469274701523` | SR-97 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-97 · 「그 이름이 없다」를 셋으로 가른다 | 23 |
-| SR-98 | `544005793947` | SR-98 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-98 · 닻이 없는 이름을 «추측» 으로 고치지 않는다 | 9 |
+| SR-98 | `544005793947` | SR-98 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-98 · 닻이 없는 이름을 «추측» 으로 고치지 않는다 | 10 |
 | SR-99 | `716963547236` | SR-99 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-99 · 그 저장소가 규격보다 낮은 판에 머물러 있으면… | 18 |
 | SyRS §1 기능 | `939432998281` | SyRS | 기능 | 자동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1. 기능 요구 — 무엇을 해야 하나 | 3 |
 | SyRS §1.0 배포 | `966399464217` | SyRS | 배포 | 자동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | 1.0 배포와 적용 | 0 |
@@ -2358,7 +2360,7 @@ tag: t299259570106
 | work_plan | `180447203959` |  |  | 수동 | [work_plan.md](Works/unit_module_split/work_plan.md) | (파일) | 4 |
 | work_plan | `181994288817` |  |  | 수동 | [work_plan.md](Works/chain_declaration_mismatch/work_plan.md) | (파일) | 3 |
 | work_plan | `185558978317` |  |  | 수동 | [work_plan.md](Works/summary_rows_stale/work_plan.md) | (파일) | 1 |
-| work_plan | `187771420433` |  |  | 수동 | [work_plan.md](Works/trace_id_anchor_check/work_plan.md) | (파일) | 2 |
+| work_plan | `187771420433` |  |  | 수동 | [work_plan.md](Works/trace_id_anchor_check/work_plan.md) | (파일) | 3 |
 | work_plan | `190274841767` |  |  | 수동 | [work_plan.md](Works/chain_consistency_check/work_plan.md) | (파일) | 4 |
 | work_plan | `196404732546` |  |  | 수동 | [work_plan.md](Works/skillization/work_plan.md) | (파일) | 8 |
 | work_plan | `198435804101` |  |  | 수동 | [work_plan.md](Works/completed_section_rollover/work_plan.md) | (파일) | 4 |

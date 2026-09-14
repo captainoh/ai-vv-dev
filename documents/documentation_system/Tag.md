@@ -396,6 +396,7 @@ tag: t185390181258
 | Q-256 | `879405966399` | Q-256 |  | 수동 | [entry_2026-09-14_contract_engine_self_tests.md](../Project_Task/completed_511_540/entry_2026-09-14_contract_engine_self_tests.md) | (파일) | 1 |
 | Q-257 | `362418916553` | Q-257 |  | 수동 | [entry_2026-09-14_source_ref_keys_migration.md](../Project_Task/completed_511_540/entry_2026-09-14_source_ref_keys_migration.md) | (파일) | 3 |
 | Q-258 | `321394564719` | Q-258 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-259 | `849064580308` | Q-259 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |

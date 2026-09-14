@@ -474,6 +474,7 @@ tag: t489237488650
 | `skills_axis_cleanup` | [`skills/` 축 경고 정리](skills_axis_cleanup/walkthrough.md)<!--r417737377135--> | 2026-08-14 |
 | `source_excludes_progress` | [진행 상태를 근거에서 뺀다](source_excludes_progress/walkthrough.md)<!--r318702495743--> | 2026-08-25 |
 | `source_ref_guard` | [소스에는 마커를 쓰지 않기로 했다](source_ref_guard/walkthrough.md)<!--r867568268881--> | 2026-08-22 |
+| `source_ref_keys` | [소스 주석의 절 참조를 숨은번호로 지키게 한다 — 결과](source_ref_keys/walkthrough.md)<!--r852298860367--> | 2026-09-14 |
 | `spec_lag_in_code` | [규격 뒤에 기계가 안 따라온 자리 둘](spec_lag_in_code/walkthrough.md)<!--r802693320816--> | 2026-08-26 |
 | `spec_repo_link` | [규격 저장소를 «링크로» 잇는다](spec_repo_link/walkthrough.md)<!--r623790629797--> | 2026-09-08 |
 | `src_dirs_per_repo` | [검사 범위를 저장소가 정하게 한다](src_dirs_per_repo/walkthrough.md)<!--r542894215594--> | 2026-09-02 |

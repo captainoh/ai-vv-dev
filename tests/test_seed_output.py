@@ -87,5 +87,46 @@ class SeedOutput(unittest.TestCase):
         self.assertIn("](../Traceability.md)", t)
 
 
+class SeedAnchor(unittest.TestCase):
+    """🔴 seed 가 본보기의 «예시 닻» 을 옮기지 않는가 (`Q-250` · 2026-09-14).
+
+    `templates.md` 의 펜스는 `tag: t123456789012` 를 자리 표시로 갖는다. 그대로 옮기면
+    심은 문서 전부가 **한 번호** 를 나눠 갖고, `--plant-anchors` 는 «이미 있다» 로 건너뛴다 —
+    새 project 가 태어나자마자 닻이 겹친다(2026-09-14 실측: 도구형 문서 5개가 같은 번호).
+    **번호의 닻은 seed 가 발급하지 않는다** — 그 일의 정본은 `gen_tags` 다.
+    """
+
+    TEMPLATE_TAG = "tag: t123456789012"
+
+    # 심는 도구만 빌린다 — 상속하면 부모의 시험이 한 번 더 돈다
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    def _tags(self, root: Path) -> list[str]:
+        out = []
+        for f in sorted((root / "documents").rglob("*.md")):
+            for line in f.read_text(encoding="utf-8").splitlines()[:12]:
+                if line.startswith("tag: t"):
+                    out.append(line)
+        return out
+
+    def test_도구형_예시_닻을_옮기지_않는다(self):
+        self.assertNotIn(self.TEMPLATE_TAG, self._tags(self._seed("tool")))
+
+    def test_제품형_예시_닻을_옮기지_않는다(self):
+        self.assertNotIn(self.TEMPLATE_TAG, self._tags(self._seed("product")))
+
+    def test_심기_뒤_닻이_겹치지_않는다(self):
+        import subprocess
+        root = self._seed("tool")
+        here = Path(__file__).resolve().parent.parent / "scripts" / "gen_tags.py"
+        subprocess.run([sys.executable, str(here), "--root", str(root), "--plant-anchors"],
+                       capture_output=True, text=True, encoding="utf-8", check=False)
+        tags = self._tags(root)
+        self.assertTrue(tags, "심기 뒤에 파일 닻이 하나도 없다")
+        self.assertEqual(len(tags), len(set(tags)), f"닻이 겹친다: {tags}")
+
+
 if __name__ == "__main__":
     unittest.main()

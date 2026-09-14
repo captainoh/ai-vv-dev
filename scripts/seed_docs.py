@@ -200,6 +200,20 @@ def strip_examples(block: str) -> str:
     return "\n".join(out)
 
 
+TEMPLATE_ANCHOR = re.compile(r"^tag: t\d{12,}[ \t]*\n", re.M)
+
+
+def drop_template_anchor(block: str) -> str:
+    """본보기의 «예시 닻» 을 뺀다 — 번호는 `gen_tags --plant-anchors` 가 준다.
+
+    🔴 옮기면 심은 문서 전부가 **한 번호** 를 나눠 갖는다 (`Q-250` · 2026-09-14 실측).
+       `--plant-anchors` 는 «이미 있으면 안 건드린다» 라 그 겹침을 못 푼다 —
+       새 project 가 태어나자마자 `검사 D15` 가 «닻이 5곳에 있다» 를 낸다.
+    🔴 번호를 여기서 뽑지 않는다 — 닻 발급의 정본은 `gen_tags` 다(아래 `queue_rows` 와 같은 원칙).
+    """
+    return TEMPLATE_ANCHOR.sub("", block, count=1)
+
+
 def dated(block: str) -> str:
     """`updated:` 를 오늘로 — 본보기의 날짜를 그대로 심으면 처음부터 낡은 채 태어난다."""
     today = datetime.date.today().isoformat()
@@ -236,11 +250,11 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
         if not p.exists() and t in tpl:
             alive = planned | {q.resolve() for q in docs.rglob("*.md")}
             body = demote_dead_links(as_skeleton(tpl[t], t), p.parent, alive)
-            skels.append((p, t, dated(body)))
+            skels.append((p, t, dated(drop_template_anchor(body))))
     # 🔴 운영 문서도 같은 병을 앓는다 — 본보기의 링크가 이 저장소 실물을 가리킨다.
     #    분모(`alive`)가 선 «뒤에» 해야 하므로 골격 루프 다음에 온다.
     alive = planned | {q.resolve() for q in docs.rglob("*.md")}
-    files = [(q, t, dated(demote_dead_links(b, q.parent, alive)).rstrip(chr(10)) + chr(10))
+    files = [(q, t, dated(drop_template_anchor(demote_dead_links(b, q.parent, alive))).rstrip(chr(10)) + chr(10))
              for q, t, b in files]
 
     return files, dirs, skels

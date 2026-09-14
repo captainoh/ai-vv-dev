@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-09-14
-status: draft
+status: closed
 tag: t971919190340
 ---
 
@@ -13,7 +13,7 @@ tag: t971919190340
 | **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 설계 [DD-RM-05]<!--r442485736559--> |
 | **변경 대상** | `scripts/check_change_contract.py` — `contract_health()` · `tests/test_change_contract.py` · `skills/change-contract/SKILL.md` 「주의」 |
 | **대기열** | `Q-256` |
-| **짝 작업** | `md_to_video` 의 시험 파일 정리 — 이 Phase 가 선 뒤 그 저장소가 한다 |
+| **짝 작업** | `md_to_video` 의 시험 파일 정리 — 같은 날 끝났다. 기록은 `md_to_video` 의 `documents/Project_Task/completed_045_074/entry_2026-09-14_change_contract_test_cleanup.md` |
 
 ---
 
@@ -48,7 +48,27 @@ tag: t971919190340
 
 **옮기지 않는 옛 시험 둘** — 엔진 사본 비교(사본이 없다) · 엔진 소스의 프로젝트 이름 누출(지금 0건 · 공통 계약 쪽은 «박힌 이름» 검사가 본다).
 
-## 검증 계획
+## 검증
 
-- 시험을 먼저 쓴다 — 잡는가 · 안 잡는가를 짝으로
-- 규칙 파일 8개(다섯 저장소 · subtree 둘 포함)에 새 검사를 대어 **0건**인지 본다 — 착수 전 실측은 0건이다
+- 시험을 먼저 썼다 — 모양 검사 «잡는가» 여섯이 실패했고, «안 잡는가» 셋과 엔진 성질 셋은 처음부터 통과했다. 고친 뒤 계약 시험 68 · 전체 시험 통과
+- 실제 규칙 파일에 대 보았다 — 새 검사가 더한 지적은 **0건**이다
+
+| 저장소 | 지적 |
+|---|---|
+| `ai_agent_skills` · `md_to_video` · `supabase2` · `firebase_proj` · `triangle_game` 의 subtree 둘 | 0 |
+| `triangle_game` | 1 — **이 Phase 전부터 있던** «없는 경로»(`tools/upload_quizzes.ps1`) |
+
+- 짝 작업 뒤 `md_to_video` 는 `pytest tests/` 가 수집 오류 없이 돈다(842 통과 · 14 건너뜀)
+
+## 계획대로 되지 않은 것
+
+**기존 시험의 공통 계약 probe 하나를 좁혀야 했다** — `COMMON_PINNED_THEN` 은 «박힌 이름» 하나를 재려던 최소 규칙인데,
+`when.files`·`what` 이 없어 새 모양 검사가 두 건을 더 냈다. probe 는 **결함 하나만** 담아야 하므로 그 둘을 채웠다.
+**모양 검사의 범위를 좁게 잡은 것이 여기서 값을 했다** — `title`·`then` 부재까지 잡았다면 다른 최소 규칙 probe 넷도 함께 깨졌다.
+
+## 문서
+
+- `Reference/change_contract_internals.md` 의 건강 축 표에 **C(모양)** 를 더했다 — 그 표가 A·B 만 적어 새 검사를 모르는 독자가 생긴다
+- `Guide/system_internals.md` · `SDD` 040 은 `contract_health` 를 이름으로만 부르거나 규칙 스키마만 다뤄 고칠 것이 없었다
+
+**판을 올리지 않는다** — 새로 울 수 있는 검사지만 따르는 저장소 규칙 파일에서 오늘 0건이다(선례: `검사 D41`~`D43`).

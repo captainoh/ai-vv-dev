@@ -48,7 +48,7 @@
     "hooks/session_handoff_notice.py": "7d24d67fd1b78a47e148d509cd83a7d48ae01193e93040ad188d0b66e4c0b08c",
     "scripts/check_all.py": "664499176a81ca7becfea54ee2ee3fa1d7703d63df0adab2d2d9017797c525d4",
     "scripts/check_docs.py": "70b529a38e68a03c37d611fbffd053bd502fde8f6909b5b2e3610eab4513de3d",
-    "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
+    "scripts/check_change_contract.py": "77364d8b8087a1465ebd4aab1fd957be07e85dd639c66b757c1c7deae5530bf3",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "scripts/check_answer.py": "c415918cc69d9a2f9e550fdfc83f789ca0ee2c2f74ad4ed7e18be799daec289f",
     "scripts/gen_tags.py": "dae638cc3002f68a554c6109810f21303442b6cd551c3ce71b062fb5958bcf2e",
@@ -154,7 +154,7 @@
     "tests/": "fb77fa4433ae4248986febe7461ea1d771ad7248f937ff314276245ac540ed8d"
   },
   "documents/Reference/change_contract_internals.md": {
-    "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
+    "scripts/check_change_contract.py": "77364d8b8087a1465ebd4aab1fd957be07e85dd639c66b757c1c7deae5530bf3",
     "documents/change_contract.common.yaml": "17534b3e644ae03d1623ec206c43ebca83e9e34b7ef5eb1bc1e47475bb2ea5eb",
     "skills/change-contract/templates/change_contract.yaml": "f3fb564b003bdf3e1b2fd5844d36a7c3d4c338756dc8e1ced98440bd67cb2c8b"
   },
@@ -200,7 +200,7 @@
     "hooks/session_handoff_notice.py": "7d24d67fd1b78a47e148d509cd83a7d48ae01193e93040ad188d0b66e4c0b08c"
   },
   "documents/SDD/020_SDD_rule_monitoring/040_relation.md": {
-    "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
+    "scripts/check_change_contract.py": "77364d8b8087a1465ebd4aab1fd957be07e85dd639c66b757c1c7deae5530bf3",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "documents/change_contract.common.yaml": "aea1b34cd8fac3f75f8acfb7af937dba895321861ed67d1e12200f3835ee1db0",
     "scripts/check_docs.py": "ccddaef67d5a0d5e3c2dbacd6fd5bb2fb3f7328df1f951a538805866428e4c95",

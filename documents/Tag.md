@@ -390,7 +390,7 @@ tag: t299259570106
 | Q-253 | `815878869510` | Q-253 |  | 수동 | [entry_2026-09-14_rename_mode_absorb.md](Project_Task/completed_511_540/entry_2026-09-14_rename_mode_absorb.md) | (파일) | 2 |
 | Q-254 | `519143637182` | Q-254 |  | 수동 | [entry_2026-09-14_seed_truthful.md](Project_Task/completed_511_540/entry_2026-09-14_seed_truthful.md) | (파일) | 1 |
 | Q-255 | `718255832311` | Q-255 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-256 | `879405966399` | Q-256 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-256 | `879405966399` | Q-256 |  | 수동 | [entry_2026-09-14_contract_engine_self_tests.md](Project_Task/completed_511_540/entry_2026-09-14_contract_engine_self_tests.md) | (파일) | 1 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
@@ -912,7 +912,7 @@ tag: t299259570106
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](Project_Task/completed_481_510.md) | (파일) | 31 |
-| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](Project_Task/completed_511_540.md) | (파일) | 14 |
+| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](Project_Task/completed_511_540.md) | (파일) | 15 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-edition §10 | `583815238523` | doc-edition |  | 자동 | [SKILL.md](../skills/doc-edition/SKILL.md) | 10. subtree 를 품었으면 — 양방향이다 | 2 |
@@ -1742,7 +1742,7 @@ tag: t299259570106
 | phase_223 | `713072366341` |  |  | 수동 | [phase_223.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_223.md) | (파일) | 2 |
 | phase_224 | `280948008730` |  |  | 수동 | [phase_224.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_224.md) | (파일) | 4 |
 | phase_224 | `437573962771` |  |  | 수동 | [phase_224.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_224.md) | (파일) | 3 |
-| phase_224 | `971919190340` |  |  | 수동 | [phase_224.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_224.md) | (파일) | 2 |
+| phase_224 | `971919190340` |  |  | 수동 | [phase_224.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_224.md) | (파일) | 3 |
 | phase_225 | `621374691736` |  |  | 수동 | [phase_225.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_225.md) | (파일) | 2 |
 | phase_226 | `511195781241` |  |  | 수동 | [phase_226.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_226.md) | (파일) | 3 |
 | phase_227 | `214950187321` |  |  | 수동 | [phase_227.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) | (파일) | 4 |

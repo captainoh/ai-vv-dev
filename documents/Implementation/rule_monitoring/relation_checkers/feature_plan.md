@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-11
+updated: 2026-09-14
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38]
@@ -287,6 +287,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-09-14** — [Phase 224](feature_task/phase_224.md)<!--r971919190340--> — `contract_health()` 가 규칙 파일 모양을 재고, 엔진 성질 시험을 이 저장소가 갖는다. 사용 저장소가 엔진을 import 하는 시험을 둘 이유가 없어졌다.
 
 - **2026-09-11** — **Phase 223** — 판 올림 억제 표기를 넓혔다(`Q-244`). 재현 **6/18 → 17/19**. `SDD` §4.3 에 **한계와 실측** 한 줄을 함께 넣었다 — 그 장치는 «적는 말투가 갈리면» 조용히 못 읽는다.
 

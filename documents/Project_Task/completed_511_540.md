@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 524 | 2026-09-14 | [변경 계약 엔진이 자기 시험과 규칙 파일 모양 검사를 스스로 갖게 했다](completed_511_540/entry_2026-09-14_contract_engine_self_tests.md)<!--r879405966399--> | — |
 | 523 | 2026-09-14 | [seed 가 심은 README 와 대기열이 거짓을 말하지 않게 했다](completed_511_540/entry_2026-09-14_seed_truthful.md)<!--r519143637182--> | — |
 | 522 | 2026-09-14 | [규칙이 바뀐 뒤 남은 옛 서술을 규격에 맞추고, 회수된 `session` 키를 검사기가 짚게 했다](completed_511_540/entry_2026-09-14_semantic_drift_residue.md)<!--r334231163307--> | — |
 | 521 | 2026-09-14 | [`gen_tags --rename` 을 `--sync-refs` 로 흡수해 사람 칸과 기록 행을 지키게 했다](completed_511_540/entry_2026-09-14_rename_mode_absorb.md)<!--r815878869510--> | — |

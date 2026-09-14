@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """문서가 없는 project 에 «생성기가 돌 최소한» 을 심는다 (seeding).
 
-규격: SDD 문서 체계 설계 §3.10(DD-DS-13) · §3.12(DD-DS-15)
+규격: SDD 문서 체계 설계 [SDD_DS §3.10]<!--r612952399365-->(DD-DS-13) · [SDD_DS §3.12]<!--r120433489555-->(DD-DS-15)
 요구: SR-67(심는다) · SR-69(골격에 트리거) · SR-71(본보기 사본 금지)
 
 사용법
@@ -10,7 +10,7 @@
     python <ai_agent_skills>/scripts/seed_docs.py --root <루트> --type tool
     python <ai_agent_skills>/scripts/seed_docs.py --check                     # 본보기 전수 대조
 
-🔴 유형은 «판정» 이라 기계가 고르지 않는다 (OCD §1 · 체계 §2.1).
+🔴 유형은 «판정» 이라 기계가 고르지 않는다 ([OCD §1]<!--r192621043237--> · [체계 §2.1]<!--r675127520621-->).
    --type 없이 부르면 셋을 보여 주고 끝난다. 고르는 것은 사람이다.
 
 🔴 본보기의 정본은 templates.md 하나다 (SR-71).
@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»(체계 §5.7.3).
+# 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»([체계 §5.7.3]<!--r884230376688-->).
 sys.path.insert(0, str(HERE))
 from check_docs import NAME_SHAPE  # noqa: E402
 
@@ -41,7 +41,7 @@ TYPES = {
     "product": {
         "label": "제품형 — 최종 사용자를 위한 기능. 요구→설계→구현→검증이 돈다",
         # 🔴 `{project}` 는 «심는 저장소» 이름으로 치환된다 — 여기 박으면 남의 이름이 따라간다.
-        #    이름 규격은 체계 §5.7.5 — 진입점은 `000_<종류>_<project>.md` 다.
+        #    이름 규격은 [체계 §5.7.5]<!--r374691477882--> — 진입점은 `000_<종류>_<project>.md` 다.
         "skeletons": [("MRS/000_MRS_{project}.md", "mrs"),
                       ("OCD/000_OCD_{project}.md", "ocd"),
                       ("SyRS/000_SyRS_{project}.md", "syrs"),
@@ -51,13 +51,13 @@ TYPES = {
     },
     "module": {
         "label": "module형 — 제품의 한 Unit 이면서 subtree 로 흡수돼 push-back 된다",
-        # MRS·OCD·SyRS·SDD 진입점은 «대상이 제품이라» 없다(체계 §2.3)
+        # MRS·OCD·SyRS·SDD 진입점은 «대상이 제품이라» 없다([체계 §2.3]<!--r639647583761-->)
         "skeletons": [],
         "dirs": ["SDD", "Implementation", "Decisions", "Analysis", "Reference", "Guide"],
     },
     "tool": {
         "label": "도구형 — 개발자 자신이 쓰는 도구·설정·규약",
-        # OCD 는 «필수»(체계 §2.1 · v8.124) · SyRS·SDD 는 조건부라 심지 않는다
+        # OCD 는 «필수»([체계 §2.1]<!--r675127520621--> · v8.124) · SyRS·SDD 는 조건부라 심지 않는다
         "skeletons": [("OCD/000_OCD_{project}.md", "ocd")],
         "dirs": ["Decisions", "Analysis", "Reference", "Guide"],
     },
@@ -66,17 +66,17 @@ TYPES = {
 # ── 1층 — «생성기가 돌 최소한» ────────────────────────────────────────
 # 🔴 뒤 둘은 check_all.SKIP_IF_MISSING 을 뒤집은 것이다 — «없으면 건너뛴다» 는
 #    곧 «있으면 살아난다» 다. 🔴 앞 둘은 «그 목록에 없다» — 규칙이 요구하는 것이라
-#    근거가 다르다(체계 §2.1). 「전부 뒤집은 것」이라 적으면 근거가 하나로 뭉개진다.
+#    근거가 다르다([체계 §2.1]<!--r675127520621-->). 「전부 뒤집은 것」이라 적으면 근거가 하나로 뭉개진다.
 BASE = [("README.md", "moc"), ("Project_Task.md", "project_task"),
         ("Works/README.md", "works_index"), ("Traceability.md", "traceability")]
 
-# 🔴 «유형과 무관하게» 가 아니다 (2026-09-02 · 체계 §2.3 · v8.156).
+# 🔴 «유형과 무관하게» 가 아니다 (2026-09-02 · [체계 §2.3]<!--r639647583761--> · v8.156).
 #    module형의 `Project_Task.md` 는 «조건부» 다 — 그 module 을 «단독으로 개발할 때» 만 둔다.
 #    흡수 상태의 정본은 top 이라, 심으면 같은 층이 두 벌이 되어 한쪽이 조용히 낡는다.
 #    🔴 그 판정은 사람 몫이다 — 「단독으로 개발하나」는 코드에 안 적혀 있다.
 CONDITIONAL = {"module": {"Project_Task.md"}}
 
-# 조건부라 «안 심고 말로만» 알리는 것 — 유형별로 다르다(체계 §2.3).
+# 조건부라 «안 심고 말로만» 알리는 것 — 유형별로 다르다([체계 §2.3]<!--r639647583761-->).
 HAND_PLACED = {
     "module": (
         "Project_Task.md   — 그 module 을 «단독으로» 개발할 때만 둔다 (체계 §2.3)",
@@ -87,7 +87,7 @@ HAND_PLACED = {
 
 NEWLINE = chr(10)
 
-# README 「제외」 행 — «유형마다» 다르다 (`Q-254` · 체계 §5.1.1 「제외」 행 규격 · 2026-09-14).
+# README 「제외」 행 — «유형마다» 다르다 (`Q-254` · [체계 §5.1.1]<!--r561244327749--> 「제외」 행 규격 · 2026-09-14).
 #   🔴 본보기는 도구형 문장 하나를 갖는다. 그대로 심으면 제품형에서는 «있는 MRS 를 제외했다» 는
 #      거짓(`검사 D34`)이 되고, module형에서는 «도구형이라» 는 까닭이 거짓이 된다 — 검사도 안 운다.
 #   🔴 성격은 규격이 정한다 — 도구형 `MRS` 는 «정의상», module형이 상위 넷을 안 두는 것은 «범위상».
@@ -117,7 +117,7 @@ def fit_exclusion(block: str, kind: str) -> str:
 BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` §2 가 갖는다"
           "([체계 §5.6.1] 허용 조건 4).\n")
 
-# 사슬 골격을 «언제» 채우나 — 트리거는 문서마다 다르다(SDD §3.12)
+# 사슬 골격을 «언제» 채우나 — 트리거는 문서마다 다르다([SDD_DS §3.12]<!--r120433489555-->)
 TRIGGERS = {
     "mrs": "시장 요구가 실제로 생겼을 때",
     "ocd": "사용자 역할이 둘 이상이 되거나 `boundary` 가 README 한 줄로 안 담길 때",
@@ -130,7 +130,7 @@ def templates_by_type() -> dict[str, str]:
     """templates.md 의 펜스를 그 안의 `type:` 으로 색인한다.
 
     🔴 절 제목으로 가르지 않는다 — 한 절이 펜스를 여럿 갖는다(`Works` 는 넷).
-       `type:` 은 문서 종류의 정본이므로(체계 §5.2.0) 그것으로 잡는다.
+       `type:` 은 문서 종류의 정본이므로([체계 §5.2.0]<!--r227778700382-->) 그것으로 잡는다.
     """
     if not TEMPLATES.is_file():
         return {}
@@ -144,7 +144,7 @@ def templates_by_type() -> dict[str, str]:
     return out
 
 
-# 골격이 «진입점» 이면 그것을 선언한다 (체계 §5.2 · v8.181 · ADR-DS-0028).
+# 골격이 «진입점» 이면 그것을 선언한다 ([체계 §5.2]<!--r703342184161--> · v8.181 · ADR-DS-0028).
 #   🔴 이름으로 유도하지 않는다 — `SDD/` 의 진입점은 `SDD.md` 가 아니다.
 #      심는 자리에서 안 붙이면 새 저장소가 그 사각지대를 그대로 물려받는다.
 ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd_top": "file"}
@@ -308,9 +308,9 @@ def mint(root: Path, n: int) -> list[str]:
 
 
 def queue_rows(skels: list, anchors: list[str] | None = None) -> str:
-    """사슬 골격마다 예정 항목 한 줄 — 입도는 «문서마다» 다(SDD §3.12).
+    """사슬 골격마다 예정 항목 한 줄 — 입도는 «문서마다» 다([SDD_DS §3.12]<!--r120433489555-->).
 
-    🔴 첫 칸은 `[Q-n]<!--t번호-->` 다(체계 §4.13.1 · `Q-254`). 종전의 맨 `Q-n` 은
+    🔴 첫 칸은 `[Q-n]<!--t번호-->` 다([체계 §4.13.1]<!--r498091526149--> · `Q-254`). 종전의 맨 `Q-n` 은
        판독기가 «살아 있는 번호» 로 못 읽어, 심은 첫날부터 `검사 D6` 이 그 줄을 닫힌 번호로 짚었다.
        닻을 못 받았으면 대괄호만 둔다 — 번호는 그래도 살아 있는 것으로 읽힌다.
     """
@@ -385,7 +385,7 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     """`<Unit>/<Feature>` 를 연다 — 2종 + Phase 골격.
 
     🔴 Unit 은 «묻는다» — 없는 Unit 이면 만들지 않고 목록을 보이고 멈춘다.
-       Unit 은 제품 구성 단위라 판정이 크고, 판정은 사람의 몫이다(OCD §1).
+       Unit 은 제품 구성 단위라 판정이 크고, 판정은 사람의 몫이다([OCD §1]<!--r192621043237-->).
     🔴 진입점 `feature_task.md` 를 «반드시» 만든다 — 이것이 없으면
        `gen_work_task_index` 가 그 Feature 를 조용히 건너뛴다(2026-08-29 실사고).
     """
@@ -424,7 +424,7 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     for f, t in todo:
         body = drop_meta_quotes(blank_header(dated(strip_examples(tpl[t]))))
         # 🔴 예시 `implements` 를 심지 않는다 — 실재하지 않는 설계 항목이라
-        #    `검사 D11` 이 그 자리에서 운다. 값은 사람이 채운다(체계 §5.2.5).
+        #    `검사 D11` 이 그 자리에서 운다. 값은 사람이 채운다([체계 §5.2.5]<!--r619387331328-->).
         body = re.sub(r"^implements:.*$" + NEWLINE + "?", "", body, count=1, flags=re.M)
         f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
     if make_skel:
@@ -436,7 +436,7 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     return 0
 
 
-# 규칙 파일 «빈 껍데기» — 설계가 1층으로 적은 것이다 (`SDD` §3.10 · `Q-250` · 2026-09-14).
+# 규칙 파일 «빈 껍데기» — 설계가 1층으로 적은 것이다 ([SDD_DS §3.10]<!--r612952399365--> · `Q-250` · 2026-09-14).
 #   🔴 설계는 심는다고 적었는데 이 도구가 안 심었다 — 그 차이를 정한 기록이 없었다.
 #   🔴 내용이 `rules: []` 로 정해져 판단이 끼지 않는다 — 그래서 도구가 한다.
 #   🔴 공통 규칙은 복사하지 않는다 — 검사기가 자기 위치에서 찾아 따라온다.
@@ -449,7 +449,7 @@ def docs_root(root: Path) -> Path:
 
 
 def register_triggers(docs: Path, skels: list) -> int:
-    """사슬 골격마다 예정 항목 한 줄을 §2 표에 넣는다 (체계 §5.6.1 조건 4).
+    """사슬 골격마다 예정 항목 한 줄을 §2 표에 넣는다 ([체계 §5.6.1]<!--r337233200915--> 조건 4).
 
     🔴 «심는 그 자리에서» 한다 — 나중에 하면 안 한다. 그것이 이 도구의 진짜 일이다.
     🔴 이미 있는 줄은 다시 넣지 않는다 — 멱등이다.

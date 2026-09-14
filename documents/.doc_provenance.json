@@ -1,6 +1,6 @@
 {
   "documents/Guide/adopt_in_new_workspace.md": {
-    "scripts/seed_docs.py": "e0c4425d0ace00b1fa5b24f49c758293244eb813ba50197bb34a063b3933e54f",
+    "scripts/seed_docs.py": "0c505fdfec6a22f54aa4155061357ba1cbf7306bbce2d9991f17a15e9b49fa9c",
     "scripts/check_all.py": "559401b9259b6fcea734256d182d11a5caf5990a75b163211b3e917ee9fa7e9f",
     "install/install.ps1": "4744c588013b467fef20dfa77b319e584a9d3e3ae67a45a1f8214b383a158aba",
     "scripts/check_docs.py": "ccddaef67d5a0d5e3c2dbacd6fd5bb2fb3f7328df1f951a538805866428e4c95",
@@ -39,7 +39,7 @@
     "scripts/check_all.py": "559401b9259b6fcea734256d182d11a5caf5990a75b163211b3e917ee9fa7e9f",
     "skills/doc-work/SKILL.md": "29550e34f4551bda8289b604c81c79a6df1e5b6a9524df889c9dab56d22bac12",
     "scripts/edition_step.py": "c37cdeb07deeabae459d42441f0c1229e344ddf81d74398f02c3237ed1cef3c8",
-    "scripts/seed_docs.py": "e0c4425d0ace00b1fa5b24f49c758293244eb813ba50197bb34a063b3933e54f"
+    "scripts/seed_docs.py": "0c505fdfec6a22f54aa4155061357ba1cbf7306bbce2d9991f17a15e9b49fa9c"
   },
   "documents/Guide/system_internals.md": {
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",

@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **seed 가 심은 README 와 대기열이 거짓을 말하지 않게 한다**(`Q-254`) | 🟡 진행 중 | [seed_tool Phase 7](Implementation/documentation_system/seed_tool/feature_task/phase_07.md)<!--r189434838864--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

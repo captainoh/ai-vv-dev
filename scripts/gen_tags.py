@@ -1360,7 +1360,7 @@ def remote_nums(root: Path, rel: str) -> set:
 
 
 def _fuse_pick(nums: list, remote: set, used: dict) -> str:
-    """남길 닻 하나 — 2단이다 (`SDD_tag_tool` §10.3).
+    """남길 닻 하나 — 2단이다 ([SDD_tag_tool §10.3]<!--r791706744241-->).
 
     🔴 판정에 «저장소 상태» 를 안 쓴다 — 쓰면 양쪽 실행이 갈린다.
        1단은 그 파일의 git 사실이고, 2단은 그 저장소 안에서 되풀이된다.

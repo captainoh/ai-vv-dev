@@ -431,6 +431,7 @@ tag: t185390181258
 | SDD_deploy §5.3 | `989512209874` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 5.3 transform 은 단방향·온디맨드다 — 설계 원칙 | 1 |
 | SDD_deploy §5.4 | `674045653667` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 5.4 신규 CLI 추가 — 설계상 고려사항 | 1 |
 | SDD_skills §6 | `892815311752` | SDD_skills |  | 자동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 6. 여기 없는 것 | 1 |
+| SDD_tag_tool §10.3 | `791706744241` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 10.3 되돌리기 — `--fuse-anchors` | 1 |
 | SDD_tag_tool §11.12 | `952962551694` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 11.12 갱신 재료는 «원본이 곁에 있나» 로 정한다 (`… | 3 |
 | SDD_tag_tool §11.3 | `594676675802` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 11.3 상황별 해법 — 무엇이 그것을 푸나 | 3 |
 | SDD_tag_tool §11.5 | `877519856652` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 11.5 해소 흐름 — 넷을 그 차례로 본다 | 2 |
@@ -945,9 +946,11 @@ tag: t185390181258
 | doc-ocd §5.2 | `320267163579` | doc-ocd |  | 자동 | [SKILL.md](../../skills/doc-ocd/SKILL.md) | 5.2 「밖」에 세 가지가 섞인다 — 어디가 갖는지 «배정»… | 1 |
 | doc-ocd §5.3 | `727209354446` | doc-ocd |  | 자동 | [SKILL.md](../../skills/doc-ocd/SKILL.md) | 5.3 「밖」의 «정본» 은 `SyRS` 다 — 요약표를 두… | 1 |
 | doc-ocd §7 | `868229546067` | doc-ocd |  | 자동 | [SKILL.md](../../skills/doc-ocd/SKILL.md) | 7. 쓰지 않는 것 — 여덟 | 0 |
+| doc-ocd §8 | `359804971088` | doc-ocd |  | 자동 | [SKILL.md](../../skills/doc-ocd/SKILL.md) | 8. 고칠 때 — 갱신형의 규율 | 1 |
 | doc-place §0.1 | `455845196919` | doc-place |  | 자동 | [SKILL.md](../../skills/doc-place/SKILL.md) | 0.1 먼저 — 이 프로젝트에 **어떤 폴더가 있나** | 2 |
 | doc-place §1 | `314726478685` | doc-place |  | 자동 | [SKILL.md](../../skills/doc-place/SKILL.md) | 1. 판정 순서 | 2 |
 | doc-place §2 | `480897751596` | doc-place |  | 자동 | [SKILL.md](../../skills/doc-place/SKILL.md) | 2. 🔴 골격을 만들기 전에 — 원천을 먼저 찾는다 | 2 |
+| doc-sdd §0 | `164541692029` | doc-sdd |  | 자동 | [SKILL.md](../../skills/doc-sdd/SKILL.md) | 0. 언제 부르나 | 1 |
 | doc-sdd §1 | `287494336375` | doc-sdd |  | 자동 | [SKILL.md](../../skills/doc-sdd/SKILL.md) | 1. 쓰기 전에 — 세 갈래 판정 | 1 |
 | doc-sdd §3.1 | `481644724535` | doc-sdd |  | 자동 | [SKILL.md](../../skills/doc-sdd/SKILL.md) | 3.1 frontmatter | 1 |
 | doc-sdd §7 | `148222681586` | doc-sdd |  | 자동 | [SKILL.md](../../skills/doc-sdd/SKILL.md) | 7. 쓰지 않는 것 — 열 | 0 |
@@ -983,7 +986,7 @@ tag: t185390181258
 | doc-work §2.3 | `546520212205` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.3 `Project_Task.md` — §1 진행 중 ·… | 3 |
 | doc-work §2.6 | `817155182176` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.6 손댄 문서에 기호 정의가 있나 () | 2 |
 | doc-work §2.7 | `633340905776` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.7 검사 실행 — **이 순서로** | 14 |
-| doc-work §4 | `117155417855` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 4. 검사 결과 읽는 법 | 2 |
+| doc-work §4 | `117155417855` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 4. 검사 결과 읽는 법 | 3 |
 | doc_checker 계획서 §1 | `700161205315` | doc_checker 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 1. 지금 상태 | 2 |
 | doc_checker 계획서 §4.1.1 | `790267073926` | doc_checker 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 4.1.1 기준선 — 작업공간 전체 (2026-08-07 ·… | 1 |
 | doc_checker 계획서 §4.4 | `820328198564` | doc_checker 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 4.4 단계 | 1 |

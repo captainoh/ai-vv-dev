@@ -10,7 +10,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-74, SR-75, SR-76, SR-77, SR-96, SR-97, SR-98,
              SR-99, SR-100, SR-101, SR-103,
              SR-105, SR-106, SR-110, SR-111, SR-112, SR-80, SR-115, SR-116,
-             SR-60, SR-118, SR-119]
+             SR-60, SR-118, SR-119, SR-122, SR-123]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -45,7 +45,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 > **절 번호가 어느 파일인지는 [SDD_RM §7]<!--r765196615220--> 대응표가 알려 준다.**
 
 > **설계 항목 ID 는 «절 제목» 에 있다**([체계 §5.2.5]<!--r619387331328-->) — 이 설계의 접두는 `RM` 이고
-> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-53`** 다(2026-09-14 실측). **가리켜지는 절만** 갖는다.
+> 지금 부여된 것은 **`DD-RM-01`~`DD-RM-54`** 다(2026-09-15 실측). **가리켜지는 절만** 갖는다.
 
 ---
 
@@ -98,7 +98,7 @@ documents/SDD/
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [090_tests](020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> |
 | §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 · **판정 절차**([D13판정절차]<!--r850776771356-->) | [100_chain](020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> |
 | §11 | 줄끝 — 원인을 재는 선택 · 실사고 3회 | [110_eol](020_SDD_rule_monitoring/110_eol.md)<!--r684830691607--> |
-| §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 일곱 · 범위) | [130_tag_integrity](020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> |
+| §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 일곱 · 범위) · 추적 ID 정의처와 인용(`검사 D53` · `D54`) | [130_tag_integrity](020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> |
 | §14 | 경로 무결성 — script 가 참조한 문서 이름 · 수단 셋 · 「없음」 세 갈래 | [140_path_integrity](020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> |
 | §15 | 규격 저장소 링크 — 실물처럼 지나기 · 끊어짐은 **hook 만** 잰다 · 만드는 수단 | [150_spec_repo_link](020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865--> |
 | §16 | skill 의 Tag 층 — 닻 자리 · 사본 변환 · 검사 `D47` | [160_skill_tag_layer](020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515--> |

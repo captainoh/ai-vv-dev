@@ -439,7 +439,9 @@ tag: t299259570106
 | SDD_tag_tool §11.6 | `247762912599` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.6 무엇을 캐시에 담나 — «항목» 으로 가른다 | 3 |
 | SDD_tag_tool §11.7 | `756746961095` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.7 캐시 파일 — 무엇을 어떤 모양으로 적나 | 1 |
 | SDD_tag_tool §11.9 | `518605194313` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.9 인터페이스 — 코딩할 때 손대는 자리 | 1 |
+| SDD_tag_tool §7.10 | `401719011174` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.10 설계 근거 — 고려한 대안 | 0 |
 | SDD_tag_tool §7.2 | `847183426412` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.2 설계 요소 — 개체 · 속성 · 제약 | 1 |
+| SDD_tag_tool §7.3 | `189460555860` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.3 중첩의 판정 — 정의와 셈 | 0 |
 | SDD_tag_tool §7.4 | `146370381859` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.4 사전 파악 — 편집 한 건의 «자리» | 2 |
 | SDD_tag_tool §7.5 | `560702571938` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.5 사후 파악 — 줄의 «중첩 수» | 2 |
 | SDD_tag_tool §7.6 | `258389862125` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.6 두 파악이 덮는 범위 — 왜 하나로 안 되나 | 3 |

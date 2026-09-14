@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Tag 사전 `Tag.md` 생성기 — 문서에 심은 «닻» 을 훑어 별명·번호 사전을 만든다 (체계 §5.3.1).
+"""Tag 사전 `Tag.md` 생성기 — 문서에 심은 «닻» 을 훑어 별명·번호 사전을 만든다 ([체계 §5.3.1]<!--r813540782699-->).
 
 왜 생성기인가
   사전을 손으로 쓰면 닻을 옮기거나 별명을 고칠 때마다 두 곳이 갈라진다(작업 원칙 WP-21).
@@ -11,7 +11,7 @@
   여기서 찾는다. 읽을 때는 검색이면 되고, 쓸 때 이 파일이 창구다.
 
 문서에서 읽는 것
-  파일 참조 `[별명](경로)<!--r번호-->` — 경로는 «파생값» 이다(체계 §5.3.1 · v8.103)
+  파일 참조 `[별명](경로)<!--r번호-->` — 경로는 «파생값» 이다([체계 §5.3.1]<!--r813540782699--> · v8.103)
   닻   `[별명]<!--tNNNNNNNNNNNN-->`   접두 t · 12자리 이상 · 하이픈 없음
   참조 `[별명]<!--rNNNNNNNNNNNN-->`   접두 r · 같은 번호
   🔴 코드 펜스 안은 «예시» 라 세지 않는다 — 체계 문서가 자기 규격을 예시로 적는다.
@@ -58,7 +58,7 @@ def read_doc(path: Path) -> str:
 
 
 # 닻과 참조. 별명은 «같은 줄» 바로 앞 대괄호에 있다.
-# 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다(체계 §5.3.1 · v8.103).
+# 경로는 «선택» 이다 — 파일을 가리킬 때만 붙는다([체계 §5.3.1]<!--r813540782699--> · v8.103).
 #   이름 있는 그룹을 쓴다: 자리로 세면 경로가 끼어들 때 뒤가 밀린다.
 TAG = re.compile(
     # 🔴 별명에 `[` 를 허용하지 않는다 — 허용하면 «바깥» 대괄호부터 잡아
@@ -68,7 +68,7 @@ TAG = re.compile(
     r"<!--(?P<kind>[tr])(?P<num>\d{12,})-->")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
 H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 «옛» 자리 (ADR-DS-0021 이전)
-#   🔴 지금 파일 닻은 frontmatter 의 `tag:` «뿐» 이다 (체계 §5.3.1 · ADR-DS-0021 · 2026-08-23).
+#   🔴 지금 파일 닻은 frontmatter 의 `tag:` «뿐» 이다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021 · 2026-08-23).
 #      본문에 심은 것은 자리가 어디든 «절 닻» 이다.
 #   🔴 아래 `is_file` 갈래는 **죽은 길이다** — 실물 0 건(2026-08-26 실측).
 #      지우지 «않는» 이유는 옛 표기를 가진 문서가 흘러들어올 때 «그때 무엇이었나» 를
@@ -77,7 +77,7 @@ H1 = re.compile(r"^#\s+")   # 제목 층 하나 — 파일 닻의 «옛» 자리
 # 절 제목에 붙은 닻 표기 — 사전의 「절」 칸에서는 뗀다
 TAG_IN_TITLE = re.compile(r"\s*\[[^\]\n]+\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
 
-# 🔴 «파일 닻» 을 보존한다 (체계 §5.3.1 · ADR-DS-0021).
+# 🔴 «파일 닻» 을 보존한다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
 #    이 머리는 통짜 템플릿이라, 심은 닻이 다음 실행에 사라진다.
 #    번호가 갈리면 그것을 가리키는 참조가 통째로 죽으므로 «읽어서 되돌려» 놓는다.
 #    `updated` 가 이미 같은 방식으로 지켜지고 있다 — 그 선례를 편다.
@@ -139,7 +139,7 @@ def _section_of(lines: list[str], i: int) -> str:
     return "—"
 
 
-# 닻이 놓일 수 있는 자리 — `documents/` 밖에도 있다(체계 §5.3.1 · `WP` 의 집은 `profiles/`).
+# 닻이 놓일 수 있는 자리 — `documents/` 밖에도 있다([체계 §5.3.1]<!--r813540782699--> · `WP` 의 집은 `profiles/`).
 #   🔴 「파일」 열은 «사전 자리 기준» 이라, 밖의 것은 `../` 로 적는다.
 #   🔴 `skills/`·`directives/` 는 넣지 않았다 — 지금 «정의처» 가 없다.
 #      넣으면 참조 수만 늘어 사전이 통째로 바뀐다(그 판단은 실물이 생길 때 한다).
@@ -178,7 +178,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
             lines = _live_text(raw).split(NL)
             rel = (path.relative_to(base).as_posix() if name == DOCS
                    else posixpath.join("..", path.relative_to(root).as_posix()))
-            # 🔴 «파일 닻» 은 frontmatter 에 산다 (체계 §5.3.1 · ADR-DS-0021).
+            # 🔴 «파일 닻» 은 frontmatter 에 산다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
             #    별명을 갖지 않으므로 사전에 보일 값은 «파일명» 이다 — 기계가 뽑는
             #    파생값이지 사람이 고른 이름이 아니다. 겹쳐도 된다(v8.109).
             fm = FM_TAG.search(raw[:raw.find(NL + "---" + NL, 3) + 1]
@@ -197,7 +197,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
                         "alias": m["alias"], "num": m["num"],
                         "file": rel,
                         "section": _section_of(lines, i),
-                        # 🔴 **본문에 심은 것은 전부 «절 닻» 이다** (체계 §5.3.1 ·
+                        # 🔴 **본문에 심은 것은 전부 «절 닻» 이다** ([체계 §5.3.1]<!--r813540782699--> ·
                         #    ADR-DS-0021). 파일 닻은 frontmatter 에 살고 위에서 따로 담는다.
                         #    이 갈래가 참을 내는 것은 «옛 표기» 뿐이고 실물은 0 이다.
                         "is_file": bool(H1.match(line)),
@@ -207,7 +207,7 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     return anchors, refs
 
 
-# 사전 한 행 — 사람이 쓰는 두 열까지 읽는다(체계 §5.3.1 · v8.105).
+# 사전 한 행 — 사람이 쓰는 두 열까지 읽는다([체계 §5.3.1]<!--r813540782699--> · v8.105).
 #   `번호` 뒤가 «문서명 · auto» 이고 그 뒤는 기계가 다시 뽑는다.
 DICT_ROW = re.compile(r"\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|")
 # 🔴 «칸 수» 로 옛 판을 가른다 — 5열 사전에서는 3·4번 칸이 「파일·절」이다.
@@ -219,7 +219,7 @@ AUTO_ON, AUTO_OFF = "자동", "수동"
 
 
 def read_dict(base: Path) -> dict:
-    """기존 사전에서 «사람이 쓴 값» 을 읽는다 (체계 §5.3.1 · `DD-DS-08`).
+    """기존 사전에서 «사람이 쓴 값» 을 읽는다 ([체계 §5.3.1]<!--r813540782699--> · `DD-DS-08`).
 
     🔴 정본은 «최상위» 사전 하나다 — 사전은 여럿일 수 있어(`SR-53`) 각자 두면 갈라진다.
        그래서 위쪽(경로가 짧은 쪽)을 먼저 읽고 `setdefault` 로 덮이지 않게 한다.
@@ -257,7 +257,7 @@ def read_dict(base: Path) -> dict:
 
 # 별명을 «세 조각» 으로 가른다 — 앞머리 · 절번호 · 꼬리.
 # 🔴 절번호가 «끝» 에 있다고 보면 안 된다 — 뒤에 꼬리가 온다.
-#    2026-09-09 에 끝만 보다가 «계획서 §4 W10» 을 통째로 앞머리에 넣었다(15건).
+#    2026-09-09 에 끝만 보다가 «`계획서 §4 W10`» 을 통째로 앞머리에 넣었다(15건).
 #    그러면 절번호가 사람 칸에 얼어붙어 절이 이사해도 안 따라온다.
 ALIAS_SEC = re.compile(
     r"^(?P<head>.*?)\s*§(?P<sec>\d+(?:\.\d+)*)\s*(?P<tail>.*)$")
@@ -314,7 +314,7 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     cnt = Counter(r["num"] for r in refs)
     rows = ["| 별명 | 번호 | 문서명 | Tail_Nickname | auto | 파일 | 절 | 참조 |",
             "|---|---|---|---|---|---|---|--:|"]
-    # 한 표에 두 계열이 든다 — 열이 그대로 대응한다(체계 §5.3.1 · DD-DS-05).
+    # 한 표에 두 계열이 든다 — 열이 그대로 대응한다([체계 §5.3.1]<!--r813540782699--> · DD-DS-05).
     #   절 Tag 를 먼저, ID 를 뒤에 둔다. 계열은 `^[A-Z]+-` 로 갈린다.
     items = sorted(anchors, key=lambda x: (x["alias"], x["num"])) + list(ids or [])
     for a in items:
@@ -345,7 +345,7 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     # 🔴 이름을 «박지» 않는다 (SR-55 · 2026-09-07) — 사전이 준다.
     #    종전에 `04_format.md` 를 박아 두었는데 그 조각이 개명돼 어느 저장소에서도
     #    참이 되지 않았고, fallback 이 «평문» 으로 떨어뜨려 «조용히» 깨져 있었다.
-    SPEC_KEY = "813540782699"          # 체계 §5.3.1 — Tag 규격이 사는 절
+    SPEC_KEY = "813540782699"          # [체계 §5.3.1]<!--r813540782699--> — Tag 규격이 사는 절
     spec_rel = next((a["file"] for a in anchors if a.get("num") == SPEC_KEY), "")
     spec = (f"[체계 §5.3.1]({fix(spec_rel)})"
             if spec_rel and base is not None and (base / spec_rel).is_file()
@@ -356,7 +356,7 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
 
 
 def find_dicts(base: Path) -> list[Path]:
-    """사전이 놓인 자리를 «발견» 한다 (체계 §5.3.1 · `SR-53`).
+    """사전이 놓인 자리를 «발견» 한다 ([체계 §5.3.1]<!--r813540782699--> · `SR-53`).
 
     🔴 목록을 선언하지 않는다 — 사람이 `documents/` 아래 **임의의 자리**에 두면
        그 자리가 대상이 된다. 선언이 아니라 **발견**이 규격이다.
@@ -371,7 +371,7 @@ def find_dicts(base: Path) -> list[Path]:
 
 
 
-# ── 저장소 «밖» 참조 — 2층 해소 (SDD_tag_tool §11 · DD-TT-09) ────────────
+# ── 저장소 «밖» 참조 — 2층 해소 ([SDD_tag_tool §11]<!--r672172461866--> · DD-TT-09) ────────────
 #   1층 규격 저장소는 «직접 조회» 한다 — 도구가 그 안에 살아 없을 수 없다.
 #   2층 그 밖 저장소는 «캐시» 로 받는다 — 작업공간 구성이 자리마다 다르다.
 #   🔴 캐시에 담을지는 «항목» 으로 가른다 — 사전이 «어디서 왔나» 를 묻지 않는다.
@@ -386,7 +386,7 @@ DICT_FULL = re.compile(
 
 
 def spec_dict() -> Path:
-    """규격 저장소의 사전 — 도구 «자기 자리» 에서 얻는다 (`SDD_tag_tool` §11.3 A).
+    """규격 저장소의 사전 — 도구 «자기 자리» 에서 얻는다 ([SDD_tag_tool §11.3]<!--r594676675802--> A).
 
     🔴 설정을 두지 않는다 — 이 도구가 규격 저장소 «안» 에 살고 `scripts/` 는
        배포되지 않으므로, 그 저장소가 없으면 이 도구 자체가 없다(`SR-84`).
@@ -408,7 +408,7 @@ def dict_rows(path: Path) -> list[dict]:
 
 
 def workspace_dicts(root: Path) -> list[Path]:
-    """작업공간에서 사전을 «발견» 한다 — 목록을 선언하지 않는다(체계 §5.3.1).
+    """작업공간에서 사전을 «발견» 한다 — 목록을 선언하지 않는다([체계 §5.3.1]<!--r813540782699-->).
 
     작업공간은 «내 루트의 부모» 다. 그 아래 project 폴더마다 `documents/` 를 훑는다.
     """
@@ -422,7 +422,7 @@ def workspace_dicts(root: Path) -> list[Path]:
 
 
 def external_entries(root: Path) -> list[dict]:
-    """캐시에 담을 항목 — «이 루트 밖» 을 가리키는 것만 (`SDD_tag_tool` §11.6).
+    """캐시에 담을 항목 — «이 루트 밖» 을 가리키는 것만 ([SDD_tag_tool §11.6]<!--r247762912599-->).
 
     🔴 경계는 «이 루트» 다 — `documents` 가 아니다. 사전이 하위 폴더에 있거나
        닻이 `documents/` 밖에 살면 경로가 `..` 로 나가는데 그것은 자기 저장소 «안» 이다
@@ -518,7 +518,7 @@ def read_external(root: Path) -> dict:
 
 
 def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
-    """번호 하나를 넷의 차례로 푼다 (`SDD_tag_tool` §11.5).
+    """번호 하나를 넷의 차례로 푼다 ([SDD_tag_tool §11.5]<!--r877519856652-->).
 
     반환은 (어디서 풀었나, 값). 못 풀면 ("미해소", {}).
     """
@@ -536,7 +536,7 @@ def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
     return "미해소", {}
 
 SKILLS = "skills"
-# 동기화 대상 — 판정은 «배포되는가» 다(체계 §5.3.1 · `DD-DS-06`).
+# 동기화 대상 — 판정은 «배포되는가» 다([체계 §5.3.1]<!--r813540782699--> · `DD-DS-06`).
 #   배포된 자리에는 사전이 없다. 그래서 표기가 «자기를 설명해야» 한다 —
 #   숨은 번호가 없으면 절이 이사한 뒤 조용히 다른 절을 가리킨다.
 #   🔴 배포된 «사본» 은 대상이 아니다(작업공간 CLAUDE.md 등) — 원본이 따로 있다.
@@ -550,14 +550,14 @@ DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
 
 
 # 🔴 「대상」 머리글 행의 절 번호는 «가리킴» 이 아니라 «그때 무엇을 고쳤나» 의 기록이다.
-#    갱신하면 이력이 거짓이 된다(작업 원칙 `WP-21` · 체계 §6.2.1).
+#    갱신하면 이력이 거짓이 된다(작업 원칙 `WP-21` · [체계 §6.2.1]<!--r827212297369-->).
 # 🔴 «생성물» 은 손대지 않는다 — 붙여도 다음 생성 때 사라져 무한 왕복이 된다.
-#    그 자리의 열쇠는 **생성기가 낸다**(체계 §5.3.1 · v8.128) — 이 도구의 몫이 아니다.
+#    그 자리의 열쇠는 **생성기가 낸다**([체계 §5.3.1]<!--r813540782699--> · v8.128) — 이 도구의 몫이 아니다.
 # 🔴 아래 `_is_generated()` 와 «같은 목록» 이어야 한다 — 갈리면 `--sync-refs` 와
 #    `--convert-links` 가 서로 다른 것을 생성물로 본다. 옛 값 `index` 는 회수됐다.
 GENERATED = ("changelog_index", "tag_index", "tag_external",
              "works_index", "traceability",
-             "metrics")      # 체계 §5.5 — 매번 통째로 다시 쓴다 (v8.213)
+             "metrics")      # [체계 §5.5]<!--r486376480671--> — 매번 통째로 다시 쓴다 (v8.213)
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
 
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
@@ -573,7 +573,7 @@ LINK_TARGET = re.compile(r"\]\([^)\n]*\)")
 #    지금 역할은 셋이다: (1) 접두형을 별명 «안» 으로 옮긴다 (2) 코드 span 안의
 #    절 번호를 맞춘다 (3) 맨몸 참조에 열쇠를 «제안» 한다(`--auto-key` 에서만 붙인다).
 #    (1) 은 «이행기» 다 — 유지기로 두면 은퇴한 표기가 영구 보존된다.
-# 🔴 경로가 «별명과 열쇠 사이» 에 낀다(체계 §5.3.1 · v8.113) — 그룹이 다섯이다.
+# 🔴 경로가 «별명과 열쇠 사이» 에 낀다([체계 §5.3.1]<!--r813540782699--> · v8.113) — 그룹이 다섯이다.
 #    경로는 «별명이 있을 때만» 받는다 — 그냥 뒤따르는 괄호를 삼키지 않기 위해서다.
 PREFIX_REF = re.compile(
     r"(체계\s*(?:\*\*)?§)(\d+(?:\.\d+)*)"
@@ -597,13 +597,13 @@ def _mark_key_ref(root: Path) -> "re.Pattern | None":
                       r"(<!--r\d{12,}-->)")
 
 
-# 🔴 번호 뒤에 점 · 공백 · 끝이 와야 절번호다 (2026-09-14 · SDD_tag_tool §2 · Q-251) —
+# 🔴 번호 뒤에 점 · 공백 · 끝이 와야 절번호다 (2026-09-14 · [SDD_tag_tool §2]<!--r153229120598--> · Q-251) —
 #    번호 조각은 검사기의 것을 가져다 쓴다(`HEADING_NUM` 과 한 벌). `2단계 준비` 에 `§2` 를 붙이면 검사와 사전이 갈린다.
 SEC_NO = re.compile("^" + cd_section_num_pat)
 
 
 def make_aliases(anchors: list[dict], dead: list) -> None:
-    """별명을 «세 조각» 으로 짓는다 — 앞머리 + [절번호] + [꼬리] (체계 §5.3.1 · v8.194).
+    """별명을 «세 조각» 으로 짓는다 — 앞머리 + [절번호] + [꼬리] ([체계 §5.3.1]<!--r813540782699--> · v8.194).
 
     ```text
     별명 = 앞머리  +  [§절번호]  +  [꼬리]
@@ -661,7 +661,7 @@ def ambiguous_nums(anchors: list[dict]) -> set[str]:
 def alias_index(anchors: list[dict]) -> dict:
     """번호 → 별명. **절 닻만** 담는다 — 순수 참조가 이것으로 맞춰진다.
 
-    🔴 «파일 닻» 은 별명을 갖지 않는다(체계 §5.3.1 · ADR-DS-0021).
+    🔴 «파일 닻» 은 별명을 갖지 않는다([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
        사전의 별명 칸에 보이는 파일명은 **찾기 위한 파생값**이지 별명이 아니다.
        담으면 `_realias` 가 파일 참조의 표시 글자를 전부 파일명으로 덮는다 —
        `경위`·`계획서` 같은 «관계어» 가 통째로 사라진다(2026-08-23 실사고).
@@ -674,7 +674,7 @@ def alias_index(anchors: list[dict]) -> dict:
 def _alias_from_dicts(paths: list[Path], mine: set) -> dict:
     """사전 여럿에서 번호 → 별명을 거둔다. 갱신 «재료» 를 만드는 공통 자리.
 
-    🔴 빼는 것이 셋이다 (`SDD_tag_tool` §11.12) —
+    🔴 빼는 것이 셋이다 ([SDD_tag_tool §11.12]<!--r952962551694-->) —
        이 루트에 이미 있는 번호(1층이 이긴다) · **파일 닻**(별명을 갖지 않는다) ·
        **겹친 번호**(어느 쪽인지 못 가른다 — `alias_index` 의 `ambiguous_nums` 와 같은 판정).
     """
@@ -691,7 +691,7 @@ def _alias_from_dicts(paths: list[Path], mine: set) -> dict:
 
 def sibling_alias_index(root: Path, siblings: list[Path],
                         anchors: list[dict]) -> dict:
-    """«형제 루트» 의 사전에서 번호 → 별명 ([SR-88] · `SDD_tag_tool` §11.12).
+    """«형제 루트» 의 사전에서 번호 → 별명 ([SR-88] · [SDD_tag_tool §11.12]<!--r952962551694-->).
 
     형제 루트란 **같은 작업 트리** 안의 다른 문서 루트다 — 흡수한 module 과
     그것을 품은 저장소가 서로 그렇다. 같은 트리라 **원본이 없을 수 없어** 재료가 된다.
@@ -708,7 +708,7 @@ def sibling_alias_index(root: Path, siblings: list[Path],
 
 
 def external_alias_index(root: Path, anchors: list[dict]) -> dict:
-    """밖 번호 → 별명. **규격 저장소(2층)까지만** 담는다 (`SDD_tag_tool` §11.7).
+    """밖 번호 → 별명. **규격 저장소(2층)까지만** 담는다 ([SDD_tag_tool §11.7]<!--r756746961095-->).
 
     조회는 세 층인데(`resolve_one`) **갱신은 2층에서 멈춘다.**
 
@@ -730,7 +730,7 @@ def external_alias_index(root: Path, anchors: list[dict]) -> dict:
 
 
 def self_alias_index(root: Path, anchors: list[dict]) -> dict:
-    """번호 → (그 닻이 사는 파일, 앞머리를 비운 별명) — 자기 절 참조에만 쓴다 (SDD_tag_tool §13 · DD-TT-11).
+    """번호 → (그 닻이 사는 파일, 앞머리를 비운 별명) — 자기 절 참조에만 쓴다 ([SDD_tag_tool §13]<!--r155865516680--> · DD-TT-11).
 
     🔴 절 번호는 사전의 «절» 칸에서 온다 — `auto` 와 무관하다. 추적 ID 로 이름 붙은 절도
        자기 절에서는 `§N` 으로 보인다([SR-117]). 번호 없는 제목이면 `None` 이라 종전대로 둔다.
@@ -748,7 +748,7 @@ def self_alias_index(root: Path, anchors: list[dict]) -> dict:
 
 
 def _space_of(root: Path, path: Path, rel: str) -> set:
-    """참조하는 파일의 번호 공간 — 판정의 정본은 검사기다(§7.9 와 같은 규율)."""
+    """참조하는 파일의 번호 공간 — 판정의 정본은 검사기다([SDD_tag_tool §7.9]<!--r443104507769--> 와 같은 규율)."""
     axis = DOCS if rel.startswith(DOCS + "/") else rel.split("/", 1)[0]
     try:
         return {str(Path(p).resolve()) for p in cd_number_space(root, axis, cd_load(path, root))}
@@ -809,7 +809,7 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
 
 
 def file_index(anchors: list[dict]) -> dict:
-    """번호 → 그 닻이 «사는 파일». **전 닻**을 담는다 (체계 §5.3.1 · v8.111).
+    """번호 → 그 닻이 «사는 파일». **전 닻**을 담는다 ([체계 §5.3.1]<!--r813540782699--> · v8.111).
 
     🔴 «갱신» 의 사전이다 — 경로가 이미 붙어 있으면 닻 종류를 가리지 않고 다시 채운다.
        사람이 절 참조에 경로를 붙일 수 있고, 그 경로도 기계가 유지한다(사용자 결정 2026-08-22).
@@ -820,10 +820,10 @@ def file_index(anchors: list[dict]) -> dict:
 
 
 def attach_index(anchors: list[dict]) -> dict:
-    """번호 → 파일 경로. **파일 닻만** 담는다 — «부착» 의 대상이다 (체계 §5.3.1 · v8.111).
+    """번호 → 파일 경로. **파일 닻만** 담는다 — «부착» 의 대상이다 ([체계 §5.3.1]<!--r813540782699--> · v8.111).
 
     🔴 «자리» 로 가른다 — frontmatter 면 파일 닻, 본문이면 절 닻이다
-       (체계 §5.3.1 · ADR-DS-0021). `Tag.md` 를 읽지 않는다.
+       ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021). `Tag.md` 를 읽지 않는다.
        사전은 생성물이라 읽으면 순환이 되고, 사전이 없는 첫 생성이 성립하지 않는다.
     """
     bad = ambiguous_nums(anchors)
@@ -838,7 +838,7 @@ def _at(want: str, here: str, prefix: str) -> str:
        재고, «밖» 이면 루트까지 거슬러 올라간 접두를 앞에 붙인다.
        종전에는 밖이면 사전 값을 그대로 써서 `skills/` 의 링크가 매번 되돌아갔다
        (`검사 E3` 15건 — 사람이 고쳐도 다음 실행에 덮였다).
-    🔴 밖에서 이은 경로는 «정규화한다» (2026-09-14 · SDD_tag_tool §6 · Q-251) —
+    🔴 밖에서 이은 경로는 «정규화한다» (2026-09-14 · [SDD_tag_tool §6]<!--r559592855795--> · Q-251) —
        잇기만 하면 `skills/` 를 가리킬 때 `../../documents/../skills/…` 가 남는다.
     """
     return posixpath.normpath(posixpath.join(prefix, want)) if prefix else (
@@ -859,7 +859,7 @@ def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
         if m["kind"] != "r":
             continue                      # 닻은 원문이다
         if m["path"] is None:
-            # 🔴 «부착» — 파일 닻을 가리키는데 경로가 없다 (체계 §5.3.1 · v8.111)
+            # 🔴 «부착» — 파일 닻을 가리키는데 경로가 없다 ([체계 §5.3.1]<!--r813540782699--> · v8.111)
             #    절 닻이면 붙이지 «않는다» — 사람이 필요할 때만 붙인다.
             #    배포되는 자산에도 붙이지 않는다(SR-63) — 배포된 자리에서 깨진다.
             if not attach or not by_attach:
@@ -905,15 +905,16 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
 
 
 # ── DD-TT-07 «만들지 않는다» — 중첩을 전후로 파악한다 ──────────────
-#    설계: documents/SDD/050_SDD_tag_tool.md §7. 여기는 그 §7.3·§7.4 의 식을 그대로 옮긴다.
+#    설계: [SDD_tag_tool §7]<!--r991805385003-->(documents/SDD/050_SDD_tag_tool.md).
+#    여기는 그 [SDD_tag_tool §7.3]<!--r189460555860--> · [SDD_tag_tool §7.4]<!--r146370381859--> 의 식을 그대로 옮긴다.
 
 def _alias_spans(line: str) -> list[tuple[int, int]]:
-    """정상 Tag 표기의 «별명 구간» `[시작, 끝)` (`SDD` §7.2)."""
+    """정상 Tag 표기의 «별명 구간» `[시작, 끝)` ([SDD_tag_tool §7.2]<!--r847183426412-->)."""
     return [(m.start("alias"), m.end("alias")) for m in TAG.finditer(line)]
 
 
 def keep_edit(pos: int, alias_spans: list, link_spans: list) -> bool:
-    """편집 하나를 남길까 — «시작 자리» 로 판정한다 (`SDD` §7.4).
+    """편집 하나를 남길까 — «시작 자리» 로 판정한다 ([SDD_tag_tool §7.4]<!--r146370381859-->).
 
     🔴 (1)이 (2)보다 «먼저» 다. 정상 표기 `[별명](경로)<!--r번호-->` 의 별명은
        «별명 구간이면서 표시 글자 구간» 이라, 순서를 뒤집으면 정상 갱신이 함께 멈춘다.
@@ -924,7 +925,7 @@ def keep_edit(pos: int, alias_spans: list, link_spans: list) -> bool:
 
 
 def nest_count(line: str) -> int:
-    """줄 하나의 «중첩 수» (`SDD` §7.3).
+    """줄 하나의 «중첩 수» ([SDD_tag_tool §7.3]<!--r189460555860-->).
 
     🔴 Tag 의 «시작» 자리만 본다 — 표기 전체가 드는지로 재면 바깥 링크가 안쪽 표기의
        끝을 살짝 넘기는 자리에서 셈이 흔들린다. 시작은 표기마다 하나뿐이다.
@@ -993,7 +994,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               line = mask_spans(line, _sp)      # 인접 — 그 구간만 가린다 (Q-104)
               edits = []
-              # 파일 참조 — 경로를 열쇠로 다시 채운다(체계 §5.3.1 · v8.103).
+              # 파일 참조 — 경로를 열쇠로 다시 채운다([체계 §5.3.1]<!--r813540782699--> · v8.103).
               #   `here` 는 그 «참조하는 파일» 이 놓인 폴더다.
               #   사전이 «비어도» 돈다 — 안 그러면 잘못 걸린 열쇠가 조용히 지나간다.
               # 🔴 축을 가리지 않는다 (2026-08-23) — `documents/` «안» 이면 그 안에서
@@ -1062,14 +1063,14 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       if what and what not in dead:
                           dead.append(what)
                       continue
-                  # 🔴 접두를 «살리지 않고 옮긴다» (체계 §5.3.1 · v8.105 · 2026-08-22).
+                  # 🔴 접두를 «살리지 않고 옮긴다» ([체계 §5.3.1]<!--r813540782699--> · v8.105 · 2026-08-22).
                   #    종전에는 접두를 그대로 둔 채 번호만 고쳐, 은퇴한 표기를
                   #    매 실행이 되살렸다. 지금은 별명 «안» 으로 넣는다.
                   want = f"[{target[1]}]{link}<!--r{key}-->"
                   if m.group(0) == want:
                       continue                  # 이미 맞다 — 멱등
                   edits.append((m.start(), m.end(), want))
-              # 🔴 `체계` 밖 표지 뒤의 맨 열쇠 꼴도 별명 꼴로 옮긴다 (2026-09-14 · SDD_tag_tool §2 · Q-251).
+              # 🔴 `체계` 밖 표지 뒤의 맨 열쇠 꼴도 별명 꼴로 옮긴다 (2026-09-14 · [SDD_tag_tool §2]<!--r153229120598--> · Q-251).
               #    열쇠가 «있는» 꼴만이다 — 열쇠로 조회하므로 추론이 아니다. `by_num` 은 체계 닻만 담아
               #    여기서는 전 닻의 `by_alias` 로 찾는다. 못 찾으면 건드리지 않는다(`검사 D15` 의 몫).
               #    2026-09-14 전에는 `체계` 하나만 옮겨 `SyRS §1<!--r…-->` 가 본문에 굳었다.
@@ -1091,7 +1092,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)] + mk_spans
                   edits += _realias(line, by_alias, taken, by_self, space)
               # 🔴 (2) 사전 파악 — 남의 링크 «표시 글자» 안에서 시작하는 편집을 버린다
-              #    (`SDD` §7.4). 갈래마다 막지 «않는» 이유는 §7.10 대안 A 가 갖는다 —
+              #    ([SDD_tag_tool §7.4]<!--r146370381859-->). 갈래마다 막지 «않는» 이유는 [SDD_tag_tool §7.10]<!--r401719011174--> 대안 A 가 갖는다 —
               #    넷이 내는 편집의 «형태가 하나» 라 자리로 한 번에 판정한다.
               if edits:
                   a_sp, l_sp = _alias_spans(line), link_text_spans(line)
@@ -1100,7 +1101,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
               # 🔴 (4) 사후 파악 — «없던 중첩» 이 생겼으면 그 줄을 통째로 되돌린다
-              #    (`SDD` §7.5). 되돌리는 단위가 «줄» 인 것은 원본이 그 단위로만 남아서다.
+              #    ([SDD_tag_tool §7.5]<!--r560702571938-->). 되돌리는 단위가 «줄» 인 것은 원본이 그 단위로만 남아서다.
               #    «같으면 둔다» — 원래 중첩이던 줄의 별명 갱신은 수를 안 늘린다.
               if edits and (after := nest_count(line)) > before:
                   dead.append(f"중첩:{rel}:{i + 1} — 중첩 {before} -> {after}")
@@ -1119,7 +1120,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
 sync_skills = sync_refs   # 옛 이름 — 부르는 곳이 남아 있을 수 있다(인자 `--sync-skills` 와 같은 방식)
 
 
-# ── 파일 닻 — frontmatter 에 심는다 (체계 §5.3.1 · ADR-DS-0021) ───────────────
+# ── 파일 닻 — frontmatter 에 심는다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021) ───────────────
 # 🔴 «자리» 가 종류를 정한다 — frontmatter 면 파일 닻, 본문이면 절 닻이다.
 #    별명을 갖지 않으므로 사람이 고를 값이 없고, 그래서 전량을 기계가 심는다.
 FM_TAG = re.compile(r"^tag: (t\d{12,})\s*$", re.M)
@@ -1155,7 +1156,7 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
     """`documents/` 아래 모든 `.md` 에 닻을 심는다 — 이미 있으면 건드리지 않는다.
 
     🔴 «발췌 사본» 은 뺀다 — `module_task/` 는 상위 항목에서 만들어지는 사본이라
-       닻을 지니면 한 번호가 여러 자리를 준다(체계 §5.3.1 「배포본은 닻을 갖지 않는다」).
+       닻을 지니면 한 번호가 여러 자리를 준다([체계 §5.3.1]<!--r813540782699--> 「배포본은 닻을 갖지 않는다」).
     """
     import secrets
     done = []
@@ -1186,7 +1187,7 @@ def plant_head_tables(base: Path, root: Path) -> list[str]:
 
     🔴 «대체» 가 아니라 «대조» 다 — 추론(규칙 `E`)은 그대로 돌고
        둘이 갈리면 `검사 D44` 가 짚는다. 마커가 추론을 가리면 그 판정이 굳어
-       **되물을 수 없게 된다**(계획서 §3).
+       **되물을 수 없게 된다**([head_table_marker 계획서 §3]<!--r561733460529-->).
     🔴 «순환» 을 이렇게 푼다 — 어느 표가 머리글 표인지는 지금 푸는 문제 자체다.
        규칙 `E` 로 **한 번** 판정해 심고, 그 뒤로는 조회한다(`--plant-anchors` 와 같은 꼴).
     🔴 멱등이다 — 이미 있으면 건드리지 않는다. 표를 못 찾으면 아무것도 안 한다.
@@ -1221,7 +1222,7 @@ def plant_head_tables(base: Path, root: Path) -> list[str]:
     return done
 
 
-# ── 전환 — 열쇠 «없는» .md 링크에 열쇠를 붙인다 (체계 §5.3.1 · SR-55) ──────────
+# ── 전환 — 열쇠 «없는» .md 링크에 열쇠를 붙인다 ([체계 §5.3.1]<!--r813540782699--> · SR-55) ──────────
 # 🔴 «추론» 이 아니라 «조회» 다 — 링크의 경로가 목적지를 하나로 확정한다.
 #    절 참조의 `--auto-key` 가 기본에서 꺼진 근거(겹칠 수 있는 값으로 고른다)는
 #    여기 해당하지 않는다.
@@ -1249,7 +1250,7 @@ def _is_generated(text: str) -> bool:
 def _head_table_end(lines: list, mask: list) -> int | None:
     """머리글 표의 «마지막 줄 번호» — 표가 없으면 None.
 
-    🔴 «첫 표» 를 머리글 표로 본다 — [체계 §5.1.1] 이 그것을 문서 맨 앞에 두라고 정하므로
+    🔴 «첫 표» 를 머리글 표로 본다 — [체계 §5.1.1]<!--r561244327749--> 이 그것을 문서 맨 앞에 두라고 정하므로
        생성 표는 언제나 그 «뒤» 에 온다. 위치 규약이 곧 경계다.
     🔴 실측(2026-09-01 · 생성 색인 7파일 전수) — 첫 표 «뒤» 의 열쇠 없는 링크 2,194건이
        **전부 `Tag.md` 사전 본문**이었다. 그 자리는 열쇠가 없는 것이 맞다(사전이 경로를 나열한다).
@@ -1271,7 +1272,7 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
                   dry: bool = False) -> tuple[list, list]:
     """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳).
 
-    🔴 «동기화» 와 같은 축을 돈다(체계 §5.3.1) — `documents/` 밖에도 참조가 산다.
+    🔴 «동기화» 와 같은 축을 돈다([체계 §5.3.1]<!--r813540782699-->) — `documents/` 밖에도 참조가 산다.
        열쇠는 주석이라 배포된 자리에서도 깨지지 않는다. 경로를 «새로» 붙이는
        부착과는 다르다([SR-63]).
     """
@@ -1285,7 +1286,7 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
             raw = read_doc(f)
             lines = raw.split(NL)
             mask = fence_mask(lines)
-            # 🔴 생성 색인은 «통째» 가 아니다 — 머리글 표는 사람이 쓴다 (체계 §5.2.4).
+            # 🔴 생성 색인은 «통째» 가 아니다 — 머리글 표는 사람이 쓴다 ([체계 §5.2.4]<!--r105895485722-->).
             #    `검사 D15` 가 2026-08-24(`v8.128`)에 파일 단위 면제를 걷었는데
             #    이 도구만 파일 단위로 남아, 새 저장소마다 사람이 손으로 붙여야 했다.
             limit = len(lines)
@@ -1327,7 +1328,7 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
     return done, ask
 
 
-# ── 접기 — 한 줄에 여럿인 닻을 하나로 되돌린다 (체계 §5.3.1 「다중 닻」 · ADR-DS-0025) ──
+# ── 접기 — 한 줄에 여럿인 닻을 하나로 되돌린다 ([체계 §5.3.1]<!--r813540782699--> 「다중 닻」 · ADR-DS-0025) ──
 #    🔴 «통과 상태» 를 없애는 일이다 — 합류가 남긴 것이지 사람이 두려던 것이 아니다.
 
 
@@ -1499,7 +1500,7 @@ def main() -> int:
                     help="번호 하나를 넷의 차례로 풀어 찍는다 — 아무것도 고치지 않는다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
-    # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · SDD_tag_tool §4 · Q-253) — 이름만 남긴다.
+    # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · [SDD_tag_tool §4]<!--r525482671308--> · Q-253) — 이름만 남긴다.
     #    옛 `rename()` 은 사람 칸을 지우고 · 닻 대괄호를 참조에 밀고 · 기록 행 · 코드 펜스 · 관계어까지 덮었다.
     #    `--sync-refs` 가 못 하는데 그것만 하던 일은 없었다. 지우면 손으로 부르던 명령이 인자 오류로 멈춘다.
     if a.rename:
@@ -1529,7 +1530,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     """루트 «하나» 의 일 — 훑고 맞추고 사전을 쓴다.
 
     🔴 «루트마다 독립적으로» 돈다 ([SR-53] · 2026-08-26).
-       흡수한 module 은 **단독으로도 서야 하므로**(체계 §2.2) 사전도 자기 것을 갖는다.
+       흡수한 module 은 **단독으로도 서야 하므로**([체계 §2.2]<!--r730113140384-->) 사전도 자기 것을 갖는다.
        루트를 넘는 참조는 그 루트에서 «못 찾는다» — 그것이 단독 성립의 결함이라 알린다.
     """
     base = root / DOCS
@@ -1538,9 +1539,9 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         return 0
 
     anchors, refs = scan(root)
-    # 🔴 «뽑기» 는 아무것도 고치지 않는다 (체계 §5.3.1 · v8.141).
+    # 🔴 «뽑기» 는 아무것도 고치지 않는다 ([체계 §5.3.1]<!--r813540782699--> · v8.141).
     #    사람이 «절 닻» 을 심으려면 겹치지 않는 번호가 필요한데, 그것을 얻을 길이
-    #    없어 지어내게 된다 — `doc-work` §1.7 이 금하는 바로 그 일이다.
+    #    없어 지어내게 된다 — [doc-work §1.7]<!--r155400701074--> 이 금하는 바로 그 일이다.
     #    파일 닻은 `--plant-anchors` 가 뽑아 주지만 절 닻에는 그 자리가 없었다.
     if a.mint:
         import secrets
@@ -1554,7 +1555,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         for num in out:
             print(f"t{num}")
         return 0
-    # 🔴 «조회» 는 아무것도 고치지 않는다 (`SDD_tag_tool` §11.9).
+    # 🔴 «조회» 는 아무것도 고치지 않는다 ([SDD_tag_tool §11.9]<!--r518605194313-->).
     #    AI 가 문서를 읽지 않고 밖 번호를 처리하게 하는 것이 이 모드의 목적이다.
     if a.resolve:
         num = a.resolve.lstrip("tr")
@@ -1578,7 +1579,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
             print("  담을 밖 번호가 없다 — 작업공간에 다른 project 가 없거나 "
                   "그 사전이 이 루트 안만 가리킨다")
         return 0
-    # 🔴 «심기» 는 훑기 «뒤», 나머지 일 «앞» 이다 (체계 §5.3.1 · ADR-DS-0021).
+    # 🔴 «심기» 는 훑기 «뒤», 나머지 일 «앞» 이다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
     #    이미 쓰인 번호를 알아야 겹치지 않고, 심은 뒤에는 사전이 그것을 담아야 한다.
     if a.plant:
         taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
@@ -1611,7 +1612,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         if done and not a.check:
             anchors, refs = scan(root)
 
-    # 🔴 «접기» 는 전환 «뒤» · 물음 «앞» 이다 (체계 §5.3.1 「다중 닻」 · ADR-DS-0025).
+    # 🔴 «접기» 는 전환 «뒤» · 물음 «앞» 이다 ([체계 §5.3.1]<!--r813540782699--> 「다중 닻」 · ADR-DS-0025).
     #    닻이 제자리에 있어야 접을 것이 정해지고, 접은 뒤라야 `--check` 가 남은 어긋남을 잰다.
     #    🔴 «대상이 없으면 아무것도 안 한다» — 그래서 차례에 늘 두어도 해가 없다.
     if a.fuse:
@@ -1670,7 +1671,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         # «아직 없는 것» 은 알림이고 «죽은 열쇠» 는 결함이다 — 앞엣것으로 축을 붉히지 않는다.
         soft = [x for x in dead if x.startswith("문서명이 비었다")]
         # 🔴 «중첩을 만들 뻔했다» 도 결함이다 — 파일은 되돌려 안전하지만 그것은
-        #    «사전 파악이 그 자리를 몰랐다» 는 뜻이다(`SDD` §7.8). 조용하면 구멍이 안 보인다.
+        #    «사전 파악이 그 자리를 몰랐다» 는 뜻이다([SDD_tag_tool §7.8]<!--r204177074747-->). 조용하면 구멍이 안 보인다.
         nested = [x for x in dead if x.startswith("중첩:")]
         dead = [x for x in dead if x not in soft and x not in nested]
         # 🔴 «모호해서 안 고친 것» 은 죽은 열쇠가 아니다 (2026-09-02 · Q-192).

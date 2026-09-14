@@ -116,6 +116,39 @@ class TestUnregisteredClosures(unittest.TestCase):
             self.assertEqual(H.unregistered_closures(r.root, [p]),
                              ["Implementation/A/B/feature_task/phase_07.md"])
 
+    def test_phase_of_a_registered_coordination_issue_is_silent(self):
+        """🔴 2026-09-14 실오탐 — 조율형을 «닫는 순간» 진행 중 면제가 풀린다.
+
+        조율형 마감 항목은 walkthrough 를 걸고 Phase 는 걸지 않는다(체계 §4.8.8).
+        상위가 완료 아카이브에 있으면 그 아래 닫힌 Phase 도 등재된 것이다.
+        """
+        with TempRepo() as r:
+            body = (CLOSED.replace("work_task", "phase")
+                    + "| **조율** | [x](../../../../Works/coord/work_plan.md) |")
+            p = _write(r.root, PHASE, body)
+            _task(r.root, entry="| **경위** | [coord](../../Works/coord/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(r.root, [p]), [])
+
+    def test_other_registered_coordination_does_not_cover(self):
+        """등재된 것이 «다른» 조율형이면 그대로 잡는다 — 이름으로 맞춘다."""
+        with TempRepo() as r:
+            body = (CLOSED.replace("work_task", "phase")
+                    + "| **조율** | [x](../../../../Works/coord/work_plan.md) |")
+            p = _write(r.root, PHASE, body)
+            _task(r.root, entry="| **경위** | [y](../../Works/other/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(r.root, [p]),
+                             ["Implementation/A/B/feature_task/phase_07.md"])
+
+    def test_non_works_parent_link_does_not_cover(self):
+        """🔴 상위는 `Works/` 폴더로만 친다 — Feature 진입점 같은 링크로 남의 등재를 제 것으로 삼지 않는다."""
+        with TempRepo() as r:
+            body = (CLOSED.replace("work_task", "phase")
+                    + "| **상위** | [plan](../feature_plan.md) · [B](../../B/feature_plan.md) |")
+            p = _write(r.root, PHASE, body)
+            _task(r.root, entry="| **경위** | [z](../../Implementation/A/B/feature_task/phase_99.md) |\n")
+            self.assertEqual(H.unregistered_closures(r.root, [p]),
+                             ["Implementation/A/B/feature_task/phase_07.md"])
+
     def test_same_path_twice_reports_once(self):
         with TempRepo() as r:
             p = _write(r.root, UNIT, CLOSED)

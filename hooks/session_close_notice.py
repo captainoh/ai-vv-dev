@@ -464,13 +464,38 @@ def _registered(root: Path, unit: str) -> bool:
         #    진입점이 있는 것은 호출자가 이미 확인했다 — 그런데 완료 아카이브가 없으면
         #    등재된 것이 하나도 없다는 뜻이다. True 로 두면 잡아야 할 쪽에서 침묵한다.
         return False
+    texts = []
     for f in arch.rglob("*.md"):
         try:
-            if key in f.read_text(encoding="utf-8", errors="replace"):
-                return True
+            text = f.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-    return False
+        if key in text:
+            return True
+        texts.append(text)
+    # 🔴 상위 조율형이 등재됐으면 그 아래 닫힌 Phase 도 등재된 것이다 (2026-09-14 · [DD-RM-22]<!--r768867648912-->).
+    #    조율형 마감 항목은 walkthrough 만 걸어, 진행 중 면제가 풀리는 순간 Phase 가 «사라졌다» 로 보였다.
+    #    실측: 한 세션에서 닫은 조율형 셋의 Phase 10개가 한꺼번에 짚혔다.
+    parents = _parent_works(unit)
+    return any(f"Works/{p}/" in t for p in parents for t in texts)
+
+
+def _parent_works(unit_path: str) -> list[str]:
+    """이 단위의 머리가 가리키는 조율형 `Works/<이름>` — 등재를 물려받을 수 있는 상위.
+
+    🔴 `Works/` 폴더로만 친다 — Feature 진입점 같은 다른 링크를 상위로 치면 남의 등재를 제 것으로 삼는다.
+    🔴 머리만 읽는다 — 본문의 참고 링크까지 보면 상관없는 작업의 등재에 기댄다.
+    """
+    try:
+        head = Path(unit_path).read_text(encoding="utf-8", errors="replace")[:2000]
+    except OSError:
+        return []
+    out = []
+    for m in re.finditer(r"\]\(([^)]+\.md)\)", head):
+        w = re.search(r"(?:^|/)Works/([^/]+)/", m.group(1).replace("\\", "/"))
+        if w and w.group(1) not in out:
+            out.append(w.group(1))
+    return out
 
 
 def _covered_by_parent(unit_path: str, running: str) -> bool:

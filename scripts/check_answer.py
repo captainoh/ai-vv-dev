@@ -21,14 +21,14 @@
    --strict 는 Stop hook 에서 답변을 되돌리게 만든다. 그것을 켤지는 사용자가 정한다.
    막으면 우회 동기가 생기고, 우회는 지표만 겨우 만족시키는 최소 행동으로 나타난다.
 
-🔴 이 층의 출력은 «모델에 일부러 닿지 않는다» (SDD §3.2).
+🔴 이 층의 출력은 «모델에 일부러 닿지 않는다» ([SDD_RM §3.2]<!--r198367223677-->).
    재는 대상이 AI 자신의 답변이라, 결과를 그 자리에서 알리면 규칙을 지키는 쪽이 아니라
    검사를 피하는 쪽이 싸진다 — 백틱으로 감싸기·표로 옮기기는 비용이 거의 0 이다.
    그래서 exit 0(알림형)이 이 층에서는 «결함이 아니라 선택»이다.
    🔴 대신 사람이 볼 자리를 --log 로 연다. 자동으로 읽는 장치는 붙이지 않는다 —
       붙이는 순간 그 경로로 다시 모델에 닿아 위에서 끊은 고리가 되살아난다.
 
-🔴 --strict 여도 «전부» 되돌리지는 않는다 (SDD §3.2 등급 축).
+🔴 --strict 여도 «전부» 되돌리지는 않는다 ([SDD_RM §3.2]<!--r198367223677--> 등급 축).
    가르는 기준은 «사실을 못 찾게 만드는가» 다 —
      되먹인다: R1 표지 없는 지칭어  → 원본을 영영 찾지 못한다
      삼킨다:   W5·W6·W7 밀도·폭·열 → 불편하지만 뜻은 전달된다
@@ -94,13 +94,13 @@ def last_turn_text(transcript: Path) -> str:
 def measure(text: str, root: Path | None = None) -> dict:
     """check_docs 와 같은 잣대로 답변을 잰다. 코드 펜스는 뺀다.
 
-    🔴 `root`(작업공간)를 주면 저장소들의 표지 낱말을 «합집합» 으로 본다 (SR-77 · SDD §5.6).
+    🔴 `root`(작업공간)를 주면 저장소들의 표지 낱말을 «합집합» 으로 본다 (SR-77 · [SDD_RM §5.6]<!--r957812193192-->).
        답변은 저장소에 속하지 않는다 — 한 답변이 여러 저장소를 함께 말하므로
        한 저장소의 잣대로 재면 «옳게 쓴 답변» 이 걸린다(OC-0015 둘째 「어긋날 때」).
     """
     classes, sec_marks = (workspace_marks(root) if root is not None
                           else (REF_CLASSES, SECTION_MARKS))
-    # 🔴 창이 표지보다 좁으면 넣어도 안 읽힌다 — check_docs 와 같은 규칙이다 (SDD §5.6)
+    # 🔴 창이 표지보다 좁으면 넣어도 안 읽힌다 — check_docs 와 같은 규칙이다 ([SDD_RM §5.6]<!--r957812193192-->)
     back = max([LOOKBACK] + [len(k) + 2 for k in sec_marks]
                + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
     lines = text.splitlines()
@@ -119,7 +119,7 @@ def measure(text: str, root: Path | None = None) -> dict:
         s = strip_quote(line)
         if s.startswith("|"):                  # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29)
             continue
-        # 🔴 문서 검사와 «같은 함수» 로 읽는다 (2026-09-14 · SDD §3.2 · Q-251) —
+        # 🔴 문서 검사와 «같은 함수» 로 읽는다 (2026-09-14 · [SDD_RM §3.2]<!--r198367223677--> · Q-251) —
         #    숨은번호를 빼고(표지 거리를 먹지 않게), 열쇠 붙은 별명 «안» 은 찾지 않는다.
         #    2026-09-14 전에는 이 층만 숨은번호를 안 지워 `[체계 §5.2]<!--r…-->·§4.4` 의 둘째가 표지를 잃었다.
         s2, keyed = keyed_alias_view(line)
@@ -146,7 +146,7 @@ def measure(text: str, root: Path | None = None) -> dict:
 
 
 def judge(m: dict, th: Thresholds) -> tuple[list[str], list[str]]:
-    """(되먹일 것, 알리기만 할 것) 두 층으로 가른다 — SDD §3.2.
+    """(되먹일 것, 알리기만 할 것) 두 층으로 가른다 — [SDD_RM §3.2]<!--r198367223677-->.
 
     🔴 축은 «사실을 못 찾게 만드는가» 다. 문서 검사(hook H2)의 축과 다르다 —
        저쪽은 «그 자리에서 고치는 비용이 작은가» 를 물었다.
@@ -189,10 +189,10 @@ def _harness(payload: dict | None) -> str:
 
 def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
               harness: str = "") -> None:
-    """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 (SDD §3.2).
+    """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 ([SDD_RM §3.2]<!--r198367223677-->).
 
     🔴 통과한 턴도 남긴다. 발화율은 분모가 있어야 나오므로 걸린 것만 적으면 못 잰다.
-    🔴 **한 파일에 harness 가 섞인다** — 그래서 `harness` 필드를 적는다(`SDD` §18.6).
+    🔴 **한 파일에 harness 가 섞인다** — 그래서 `harness` 필드를 적는다([SDD_RM §18.6]<!--r291712787125-->).
        자리를 나누면 회전이 따로 돌고 조회할 곳이 둘이 된다.
     🔴 실패해도 조용히 넘어간다 — 기록이 턴을 막는 일은 만들지 않는다.
     🔴 `newline=""` 이 없으면 Windows 가 `LF` 를 CRLF 로 바꾼다 — 회전은 `write_bytes`
@@ -201,7 +201,7 @@ def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
     rec = {
         "at": datetime.now().astimezone().isoformat(timespec="seconds"),
         # 🔴 자리를 harness 마다 나누지 «않는다» — 조회할 곳이 둘이 되면
-        #    사람이 「어디를 보나」를 매번 묻는다. 가르는 것은 «필드» 다 (SDD §18.6).
+        #    사람이 「어디를 보나」를 매번 묻는다. 가르는 것은 «필드» 다 ([SDD_RM §18.6]<!--r291712787125-->).
         "harness": harness or "unknown",
         "lines": m["lines"],
         "bold_per10": round(m["bold_per10"], 2),
@@ -225,7 +225,7 @@ LOG_CHECK_BYTES = 512 * 1024  # 이보다 작으면 줄을 세지 않는다 (싼
 
 
 def rotate_log(f: Path) -> None:
-    """로그가 상한을 넘으면 앞부분을 버린다 (2026-08-15 · SDD §3.2).
+    """로그가 상한을 넘으면 앞부분을 버린다 (2026-08-15 · [SDD_RM §3.2]<!--r198367223677-->).
 
     🔴 날짜별 파일로 나누지 «않는다» — 읽는 자리가 갈리면 「나중에 재는」 일이
        파일을 모으는 일부터 시작하게 된다. 파일 하나를 유지하는 편이 값이 크다.
@@ -273,8 +273,8 @@ def _run() -> tuple[int, dict]:
     #    되돌린 답변이 또 걸리고, 그 답변이 또 걸린다. session_close_notice.py 와 같은 방어다.
     global _H, _OUT
     _H = _harness(payload)
-    # 🔴 Codex·Antigravity 는 stdout 에 «유효 JSON» 만 있어야 한다(SDD §18.3).
-    #    이 검사기의 사람용 출력은 그 자리에서 stderr 로 간다 — 모델에는 닿지 않는다(SDD §3.2).
+    # 🔴 Codex·Antigravity 는 stdout 에 «유효 JSON» 만 있어야 한다([SDD_RM §18.3]<!--r684526218737-->).
+    #    이 검사기의 사람용 출력은 그 자리에서 stderr 로 간다 — 모델에는 닿지 않는다([SDD_RM §3.2]<!--r198367223677-->).
     _OUT = sys.stderr if _H in ("codex", "antigravity") else sys.stdout
     if payload.get("stop_hook_active") or _reentered(payload, _H):
         return 0, payload
@@ -293,7 +293,7 @@ def _run() -> tuple[int, dict]:
     if not text.strip():
         return 0, payload
 
-    # 🔴 harness 변수에 기대지 «않는다» (SDD §18.5) — payload 가 `cwd` 를 준다.
+    # 🔴 harness 변수에 기대지 «않는다» ([SDD_RM §18.5]<!--r836101048345-->) — payload 가 `cwd` 를 준다.
     #    `${CLAUDE_PROJECT_DIR}` 의 짝이 Codex 에는 없고, 배포 «시점» 에는
     #    어느 저장소에서 돌지 알 수 없다. 그래서 그 값을 «받아서» 쓴다.
     root = Path(args.root or payload.get("cwd") or ".").resolve()
@@ -302,7 +302,7 @@ def _run() -> tuple[int, dict]:
     feedback, notice = judge(m, th)
 
     if args.log:
-        # 🔴 통과·미통과를 가리지 않고 남긴다. harness 는 «필드» 로 가른다(SDD §18.6)
+        # 🔴 통과·미통과를 가리지 않고 남긴다. harness 는 «필드» 로 가른다([SDD_RM §18.6]<!--r291712787125-->)
         write_log(args.log, m, feedback, notice, harness=_harness(payload))
     elif payload.get("cwd"):
         # 🔴 `--log` 도 harness 변수 없이 선다 — 작업공간은 «cwd 의 부모» 다(종전 가정 그대로).
@@ -316,7 +316,7 @@ def _run() -> tuple[int, dict]:
         return 0, payload
 
     # 🔴 --strict 여도 되먹임 등급이 «비어 있으면» 막지 않는다.
-    #    볼드 밀도 하나로 답변을 되돌리면 곧 우회 대상이 된다(SDD §3.2).
+    #    볼드 밀도 하나로 답변을 되돌리면 곧 우회 대상이 된다([SDD_RM §3.2]<!--r198367223677-->).
     blocking = bool(args.strict and feedback)
     where = sys.stderr if blocking else _OUT
 

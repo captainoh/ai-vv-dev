@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-13
+updated: 2026-09-14
 status: reviewed
 tag: t612568973250
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 521 | 2026-09-14 | [`gen_tags --rename` 을 `--sync-refs` 로 흡수해 사람 칸과 기록 행을 지키게 했다](completed_511_540/entry_2026-09-14_rename_mode_absorb.md)<!--r815878869510--> | — |
 | 520 | 2026-09-14 | [새 장치·새 project 에서 설정과 Tag 가 실행 순서 안에서 서게 했다](completed_511_540/entry_2026-09-14_new_repo_settings.md)<!--r839037694176--> | — |
 | 519 | 2026-09-14 | [검사기와 태그 도구가 옳은 표기를 틀리게 읽던 일곱 자리를 고쳤다](completed_511_540/entry_2026-09-14_ref_reader_misreads.md)<!--r405856716323--> | — |
 | 518 | 2026-09-13 | [숨은번호 없는 절 참조를 한 건씩 읽어 열쇠를 붙이고 규격의 뜻 어긋남을 바로잡았다](completed_511_540/entry_2026-09-13_section_ref_correction.md)<!--r664935405197--> | — |

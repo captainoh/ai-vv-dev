@@ -51,7 +51,7 @@
     "scripts/check_change_contract.py": "e8a4ba095a46de65af7863b763bc19440208251719595f8dd58da74e8b866d57",
     "scripts/check_doc_staleness.py": "f7207ef0787f3e2481fac9e2d8f4ef37ac0e13a091619e59ce97d6da421bbb9a",
     "scripts/check_answer.py": "c415918cc69d9a2f9e550fdfc83f789ca0ee2c2f74ad4ed7e18be799daec289f",
-    "scripts/gen_tags.py": "bca38a8cad052b9c028a1ca0c3921192748132e1674ae4adea282f8a2d00089e",
+    "scripts/gen_tags.py": "dae638cc3002f68a554c6109810f21303442b6cd551c3ce71b062fb5958bcf2e",
     "scripts/gen_changelog_index.py": "efc546cb4393366bda162335cbd5d55fa29385dd7d4b14123f468c0007a66581",
     "scripts/gen_work_task_index.py": "97685927421437e20b4015636bc881159a14e9a400de0260b0d2d91c3b65fcb0",
     "scripts/gen_module_task.py": "09c7b173f3af14fd32cd1b542276e0fe0969c76da08c3b22f959192c0a2d40b2",
@@ -148,7 +148,7 @@
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
     "documents/SDD/050_SDD_tag_tool.md": "5b7dd5050d3b04597eb6250c09d6d8cf383869f10300484e8500f76422d7e1b3",
-    "scripts/gen_tags.py": "bca38a8cad052b9c028a1ca0c3921192748132e1674ae4adea282f8a2d00089e"
+    "scripts/gen_tags.py": "dae638cc3002f68a554c6109810f21303442b6cd551c3ce71b062fb5958bcf2e"
   },
   "documents/Integration_Test/Integration_Test.md": {
     "tests/": "fb77fa4433ae4248986febe7461ea1d771ad7248f937ff314276245ac540ed8d"
@@ -177,7 +177,7 @@
   },
   "documents/SDD/020_SDD_rule_monitoring/020_overview.md": {
     "scripts/check_docs.py": "aa1066847921a752a7142411b7ec8545e0221e2c036dee5d2b660468b4d02ab5",
-    "scripts/gen_tags.py": "bca38a8cad052b9c028a1ca0c3921192748132e1674ae4adea282f8a2d00089e",
+    "scripts/gen_tags.py": "dae638cc3002f68a554c6109810f21303442b6cd551c3ce71b062fb5958bcf2e",
     "scripts/check_answer.py": "c415918cc69d9a2f9e550fdfc83f789ca0ee2c2f74ad4ed7e18be799daec289f"
   },
   "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": {

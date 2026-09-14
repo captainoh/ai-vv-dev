@@ -461,6 +461,19 @@ def run_external(cmd: list[str], prompt: str, timeout: int,
     return _judge_output(r.returncode, r.stdout, r.stderr)
 
 
+def timeout_hint(why: str, log_arg: str | None) -> str | None:
+    """시간 초과를 «그 순간» 에만 설정 열쇠로 잇는다 (`Q-250` · `SDD` §3.11.2).
+
+    🔴 미리 재지 않는다 — 설정은 장치별인데 경고 기준선은 공유라 검사로 재면 헛경보가 난다.
+    🔴 로그의 «까닭» 은 건드리지 않는다 — 실패율을 까닭별로 센다. 안내는 화면에만 붙는다.
+    🔴 값(`--log-file`)을 적지 않는다 — 검토자마다 달라 설정이 준다(로그 인자를 코드에 박지 않는 까닭과 같다).
+    """
+    if log_arg or not why.startswith("시간 초과"):
+        return None
+    return ("[표면] 까닭이 몫 소진인지 느린 것인지 가를 수 없다 — "
+            "`.surface_check.json` 에 검토자의 로그 인자(`log_file_arg`)를 두면 곧바로 알아챈다")
+
+
 def _judge_output(code: int, stdout: str, stderr: str) -> tuple[bool, str]:
     if code != 0:
         return False, f"검토자가 실패했다 — exit {code}"
@@ -867,6 +880,9 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         ok, out = run_external(cmd.split(), prompt, timeout, cwd=root, log_arg=log_arg)
     if not ok:
         print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        hint = timeout_hint(out, log_arg)
+        if hint:
+            print(hint)
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
         keep_failure(log, rel, doc, out, len(prompt), len(fresh), root.name)
         return 0

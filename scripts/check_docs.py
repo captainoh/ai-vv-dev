@@ -6615,7 +6615,7 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
             continue
         out.append(Finding(
             "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}",
-            "`doc-seed` 가 무엇을 손으로 두는지 갖는다 ([SR-76])"))
+            "`doc-seed` §4 가 무엇을 어떤 차례로 두는지 갖는다 ([SR-76])"))
     if not str(_config_data(root).get(EDITION_KEY, "")).strip():
         out.append(Finding(
             "D35", CONFIG_NAME, 0,

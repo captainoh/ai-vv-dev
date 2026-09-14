@@ -136,6 +136,16 @@ def _doc_roots(root: Path) -> list[Path]:
         return [root]
 
 
+def discover(root: Path) -> list[Path]:
+    """자동 발견 — 모든 문서 루트에서 색인 폴더를 모은다.
+
+    🔴 `check_all` 4단계가 «건너뛸지» 를 이것으로 가른다 (`Q-250` · `SDD` §3.11).
+       그쪽이 고정 경로로 건너뛰던 때는 따르는 저장소의 색인이 어긋나도 «해당 없음» 이었다 —
+       같은 판정을 두 벌 두지 않으려고 여기 한 곳에 둔다.
+    """
+    return [t for r in _doc_roots(root) for t in find_targets(r, None)]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -145,8 +155,7 @@ def main() -> int:
     a = ap.parse_args()
     root = Path(a.root).resolve()
 
-    targets = ([t for r in _doc_roots(root) for t in find_targets(r, None)]
-               if a.doc is None else find_targets(root, a.doc))
+    targets = discover(root) if a.doc is None else find_targets(root, a.doc)
     if not targets:
         where = a.doc or f"{DOCS}/**/{LOG_DIR}"
         print(f"[gen_changelog] 대상이 없다: {where} "

@@ -378,6 +378,14 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     return 0
 
 
+# 규칙 파일 «빈 껍데기» — 설계가 1층으로 적은 것이다 (`SDD` §3.10 · `Q-250` · 2026-09-14).
+#   🔴 설계는 심는다고 적었는데 이 도구가 안 심었다 — 그 차이를 정한 기록이 없었다.
+#   🔴 내용이 `rules: []` 로 정해져 판단이 끼지 않는다 — 그래서 도구가 한다.
+#   🔴 공통 규칙은 복사하지 않는다 — 검사기가 자기 위치에서 찾아 따라온다.
+CONTRACT_TEMPLATE = HERE.parent / "skills" / "change-contract" / "templates" / "change_contract.yaml"
+CONTRACT_REL = "change_contract.yaml"
+
+
 def docs_root(root: Path) -> Path:
     return root / "documents"
 
@@ -460,12 +468,16 @@ def main() -> int:
         return 0
 
     files, dirs, skels = plan(root, args.type, tpl, proj)
-    if not (files or dirs or skels):
+    contract = docs_root(root) / CONTRACT_REL
+    want_contract = not contract.exists() and CONTRACT_TEMPLATE.is_file()
+    if not (files or dirs or skels or want_contract):
         print("[seed] 심을 것이 없다 — 이미 다 있다(멱등).")
         return 0
 
     for p, t, _ in files:
         print(f"  {'심는다' if not args.dry_run else '심을 것'}  {p.relative_to(root)}  ({t})")
+    if want_contract:
+        print(f"  {'심는다' if not args.dry_run else '심을 것'}  {contract.relative_to(root)}  (규칙 파일 빈 껍데기)")
     for d in dirs:
         print(f"  {'만든다' if not args.dry_run else '만들 것'}  {d.relative_to(root)}/")
     hand = HAND_PLACED.get(args.type)
@@ -494,11 +506,18 @@ def main() -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 write_text 를 쓰지 않는다 — Windows 에서 LF 를 CRLF 로 바꾼다(사고 3회)
         p.write_bytes(body.encode("utf-8"))
+    if want_contract:
+        contract.parent.mkdir(parents=True, exist_ok=True)
+        contract.write_bytes(CONTRACT_TEMPLATE.read_bytes())
     if skels:
         n = register_triggers(docs_root(root), skels)
         print(f"\n[seed] 예정 트리거 {n} 줄을 Project_Task.md §2 에 등록했다 (SR-69).")
         print("     닻을 붙이려면 gen_tags.py --mint 로 번호를 받아 첫 칸에 넣는다.")
-    print(f"\n[seed] 파일 {len(files) + len(skels)} · 폴더 {len(dirs)} 를 심었다.")
+    print(f"\n[seed] 파일 {len(files) + len(skels) + int(want_contract)} · 폴더 {len(dirs)} 를 심었다.")
+    # 🔴 «안 심은 것» 을 말한다 — 침묵은 「다 됐다」와 구별되지 않는다(SR-68 · `Q-250`).
+    print("  남은 설정은 seed 가 심지 않는다 — doc-seed §5 의 차례로 둔다:")
+    print("     .gitattributes(맨 먼저 · 단독 커밋) · .surface_check.json(사슬 문서가 있으면 · 장치별)")
+    print("     edition_step.py --done <판> · gen_tags.py --plant-anchors")
     return 0
 
 

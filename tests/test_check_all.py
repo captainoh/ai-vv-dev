@@ -52,6 +52,70 @@ class TestSkipKeys(unittest.TestCase):
         self.assertNotIn("3) 서식·규격", A.SKIP_IF_MISSING)
 
 
+class TestChangelogStepShape(unittest.TestCase):
+    """4단계(색인 대조)는 «경로» 가 아니라 «모양» 으로 가른다 (`Q-250` · `SDD` §3.11).
+
+    🔴 부르는 쪽이 불리는 쪽보다 좁았다 — 생성기는 `Changelog/` + `CHANGELOG.md` 모양으로
+       찾는데 이 묶음은 규격 저장소의 고정 경로로 건너뛰었다. 따르는 저장소에 그 모양을 두고
+       색인을 어긋나게 하자 생성기는 잡았고 4단계는 «해당 없음» 이었다(2026-09-14 실측).
+    """
+
+    @staticmethod
+    def _put(root: str, rel: str, text: str) -> None:
+        f = Path(root) / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(text.encode("utf-8"))
+
+    def test_shape_outside_the_spec_folder_is_found(self):
+        with TempRepo() as r:
+            self._put(r.root, "documents/Guide/CHANGELOG.md", "# 색인" + chr(10))
+            self._put(r.root, "documents/Guide/Changelog/change_log_2026-09-14_x.md", "# 로그" + chr(10))
+            self.assertTrue(A.found_by_shape("4) 생성물 대조", Path(r.root)))
+
+    def test_no_shape_is_not_found(self):
+        with TempRepo() as r:
+            self._put(r.root, "documents/Guide/CHANGELOG.md", "# 구역형만" + chr(10))
+            self.assertFalse(A.found_by_shape("4) 생성물 대조", Path(r.root)))
+
+    def test_other_steps_are_not_shape_gated(self):
+        with TempRepo() as r:
+            self.assertFalse(A.found_by_shape("11) Works 색인", Path(r.root)))
+
+
+class TestConfigGapsInSummary(unittest.TestCase):
+    """요약이 `검사 D35` 를 가리지 않는다 (`Q-250` · `SDD` §3.11).
+
+    🔴 `D35` 는 경고라 종료 코드를 안 바꾸고 `--quiet` 는 본문을 숨긴다 — 빈 project 에서
+       설정 셋이 빠진 채 요약이 «3) 서식·규격 통과» 로 끝났다(2026-09-14 실측: 3건이 0줄).
+    """
+
+    SAMPLE = chr(10).join([
+        "[check_docs] X/documents — 문서 5개",
+        "",
+        "  [D15] Tag 표기가 규격 밖이거나 참조의 닻이 없다 — 1건 (경고)",
+        "     documents/README.md:3",
+        "       목적지가 `.md` 인데 열쇠가 없다",
+        "",
+        "  [D35] 갖춰야 할 것이 빠졌다 (설정 파일) — 2건 (경고)",
+        "     .gitattributes",
+        "       갖춰야 할 것이 없다 — 줄끝이 안 고정돼",
+        "     .surface_check.json",
+        "       갖춰야 할 것이 없다 — 표면 검토가 안 돈다",
+        "",
+        "  [D46] 규격버전이 밀렸다 — 1건 (경고)",
+        "     .doccheck.json",
+    ])
+
+    def test_gaps_are_read_from_the_format_step(self):
+        self.assertEqual(A.config_gaps(self.SAMPLE), [".gitattributes", ".surface_check.json"])
+
+    def test_no_d35_means_no_gaps(self):
+        self.assertEqual(A.config_gaps("  [D15] 무엇 — 1건 (경고)" + chr(10) + "     a.md:1"), [])
+
+    def test_ratchet_line_is_not_a_finding_block(self):
+        self.assertEqual(A.config_gaps("  🔴 [D35] 갖춰야 할 것이 빠졌다 — 0 → 2 (+2)"), [])
+
+
 class TestAxisDirs(unittest.TestCase):
     """축 목록은 `CHECKS` 에서 «뽑는다» (2026-09-02 · Q-200 · ADR-0035).
 

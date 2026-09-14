@@ -156,6 +156,30 @@ class TestTimeoutWithoutLog(unittest.TestCase):
         self.assertNotIn("부르지 못했다", why)
 
 
+class TestTimeoutHint(unittest.TestCase):
+    """시간 초과 «그 순간» 에만 설정 열쇠를 안내한다 (`Q-250` · `SDD` §3.11.2).
+
+    🔴 미리 재지 않는다 — 설정은 장치별인데 경고 기준선은 공유라 `검사 D35` 로 재면 헛경보가 난다.
+    🔴 로그에 남기는 «까닭» 은 그대로다 — 실패율을 까닭별로 센다. 안내는 화면에만 붙는다.
+    """
+
+    def test_timeout_without_log_arg_names_the_key(self):
+        hint = S.timeout_hint("시간 초과 — 180초에 끊었다", None)
+        self.assertIsNotNone(hint)
+        self.assertIn("log_file_arg", hint)
+
+    def test_watched_timeout_says_nothing(self):
+        self.assertIsNone(S.timeout_hint("시간 초과 — 180초에 끊었다", "--log-file"))
+
+    def test_other_failures_say_nothing(self):
+        self.assertIsNone(S.timeout_hint("검토자가 실패했다 — exit 1", None))
+        self.assertIsNone(S.timeout_hint("몫 소진 — 초기화 12:00", None))
+
+    def test_value_is_not_hardcoded(self):
+        """값(`--log-file`)은 검토자마다 달라 설정이 준다 — 안내가 값을 적지 않는다."""
+        self.assertNotIn("--log-file", S.timeout_hint("시간 초과 — 1초에 끊었다", None))
+
+
 class TestReviewingLock(_Guarded):
     def _other_process(self) -> subprocess.Popen:
         return subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])

@@ -87,6 +87,35 @@ class SeedOutput(unittest.TestCase):
         self.assertIn("](../Traceability.md)", t)
 
 
+class SeedContract(unittest.TestCase):
+    """seed 가 규칙 파일 «빈 껍데기» 를 심는다 (`Q-250` · `SDD` §3.10).
+
+    🔴 설계는 심는다고 적었는데 도구가 안 심었다 — 그 차이를 정한 기록이 없었다.
+       내용이 `rules: []` 로 정해져 있어 판단이 끼지 않으므로 도구가 한다.
+    """
+
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    def test_도구형에_규칙_파일이_심긴다(self):
+        root = self._seed("tool")
+        got = (root / "documents" / "change_contract.yaml").read_bytes()
+        self.assertEqual(got, S.CONTRACT_TEMPLATE.read_bytes())
+
+    def test_있는_규칙_파일은_덮지_않는다(self):
+        d = Path(self._td) / "demo_repo" / "documents"
+        d.mkdir(parents=True)
+        (d / "change_contract.yaml").write_bytes(b"version: 1" + bytes([10]) + b"rules: [mine]" + bytes([10]))
+        root = self._seed("tool")
+        self.assertIn(b"rules: [mine]", (root / "documents" / "change_contract.yaml").read_bytes())
+
+    def test_D35_가_규칙_파일을_묻지_않는다(self):
+        root = self._seed("tool")
+        d35 = [f for f in C.run(root, "documents") if f.code == "D35"]
+        self.assertNotIn("documents/change_contract.yaml", [f.path for f in d35])
+
+
 class SeedAnchor(unittest.TestCase):
     """🔴 seed 가 본보기의 «예시 닻» 을 옮기지 않는가 (`Q-250` · 2026-09-14).
 

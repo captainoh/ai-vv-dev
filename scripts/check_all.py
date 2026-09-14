@@ -202,6 +202,51 @@ SKIP_IF_MISSING = {
     "15) 이행표 대조": "documents/documentation_system/migration_table.md",
 }
 
+# 🔴 «경로» 가 아니라 «모양» 으로 대상을 찾는 단계 (`Q-250` · `SDD` §3.11 · 2026-09-14).
+#    4단계는 규격 저장소의 고정 경로로 건너뛰었는데 그 단계가 부르는 생성기는
+#    `Changelog/` + `CHANGELOG.md` 모양으로 찾는다 — 따르는 저장소에 그 모양을 두고
+#    색인을 어긋나게 하자 생성기는 잡았고 이 묶음은 «해당 없음» 이었다(실측).
+SHAPE_STEPS = {"4) 생성물 대조"}
+
+
+def found_by_shape(label: str, root: Path) -> bool:
+    """그 단계의 대상이 «모양» 으로 있나 — 생성기의 발견 규칙을 그대로 쓴다.
+
+    🔴 저장소 이름으로 가르지 않는다 — 이름에 묶으면 그 저장소가 가진 성질이 이름에 묶인다.
+    🔴 못 재면 «있다» 쪽이다 — 건너뛰는 쪽으로 깨지면 침묵이 된다(`has_subtree` 와 같다).
+    """
+    if label not in SHAPE_STEPS:
+        return False
+    try:
+        import gen_changelog_index as G
+        return bool(G.discover(root))
+    except Exception:
+        return True
+
+
+def config_gaps(format_out: str) -> list[str]:
+    """서식 단계 출력에서 `검사 D35` 가 짚은 자리를 뽑는다 (`Q-250` · `SDD` §3.11).
+
+    🔴 `D35` 는 경고라 종료 코드를 안 바꾸고 `--quiet` 는 본문을 숨긴다 —
+       빈 project 에서 설정 셋이 빠진 채 요약이 «통과» 로 끝났다(2026-09-14 실측).
+    🔴 `D35` 하나만 올린다 — 다른 경고까지 올리면 요약이 본문이 된다.
+    🔴 래칫 줄(`🔴 [D35] … 0 → 2`)은 지적 묶음이 아니다 — 머리가 «두 칸 + 대괄호» 인 것만 본다.
+    """
+    out: list[str] = []
+    inside = False
+    for line in format_out.splitlines():
+        if line.startswith("  ["):
+            inside = line.startswith("  [D35]")
+            continue
+        if not inside:
+            continue
+        if not line.strip():
+            inside = False
+        elif line.startswith("     ") and not line.startswith("      "):
+            out.append(line.strip())
+    return out
+
+
 # 흡수된 하위 저장소가 «없으면» 뜻이 없는 단계. 문서 루트가 하나뿐이라
 # 3 단계와 «같은 것을 두 번» 보게 된다 — 조용히 건너뛴다(2026-08-15 사용자 결정).
 SUBTREE_STEPS = {"8) 다중 루트", "9) module 발췌"}
@@ -361,10 +406,12 @@ def main() -> int:
                               f"{need} 이 없다 — 규격 저장소인데 없다. "
                               "옮겼거나 이름이 바뀌었나? SKIP_IF_MISSING 의 경로를 새 자리로 고친다")
                 continue
-            tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE
-                    else "이 저장소에는 해당 없음")
-            slots[idx] = (label, None, f"{need} 이 없다 — {tail}")
-            continue
+            if not found_by_shape(label, Path(root)):
+                tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE
+                        else "이 저장소에는 해당 없음")
+                slots[idx] = (label, None, f"{need} 이 없다 — {tail}")
+                continue
+            # 🔴 그 모양이 다른 자리에 있으면 «돈다» — 생성기가 찾는 대상이 곧 이 단계의 대상이다
         if label in SUBTREE_STEPS and not has_subtree(Path(root)):
             slots[idx] = (label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다")
             continue
@@ -434,6 +481,13 @@ def main() -> int:
             mark = f"지적 있음 (exit {rc})"
             worst = max(worst, rc)
         print(f"  {label:<13} {mark}")
+
+    # 🔴 경고로 숨은 «아직 안 갖췄다» 를 요약에 올린다 (`Q-250` · `SDD` §3.11).
+    fmt = next((o for lb, _, o in results if lb == "3) 서식·규격"), "") or ""
+    gaps = config_gaps(fmt)
+    if gaps:
+        print(f"\n  ⚠ 갖춰야 할 것이 없다(검사 D35) {len(gaps)}건 — {' · '.join(gaps)}")
+        print("     경고라 위 요약에는 «통과» 로 보인다 — 무엇을 어떻게 두나는 doc-seed §4")
 
     print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
     print("     신선도  check_doc_staleness.py --update")

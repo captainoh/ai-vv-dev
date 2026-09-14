@@ -189,6 +189,12 @@ def test_keyed_numbers_on_both_sides_are_quiet(tmp_path: Path) -> None:
     assert _d22(tmp_path, body) == []
 
 
+def test_fixed_form_with_an_unlisted_prefix_is_quiet(tmp_path: Path) -> None:
+    """대조군 — «고친 뒤» 꼴은 앞머리가 표지 사전에 없어도 조용하다(`[앞머리 §절번호]<!--r번호-->` 둘)."""
+    body = "요구는 [SyRS_x §1]<!--r111111111111-->~[SyRS_x §3]<!--r333333333333--> 이 갖는다.\n"
+    assert _d22(tmp_path, body) == []
+
+
 def test_record_row_continuation_is_not_asked_for_a_key(tmp_path: Path) -> None:
     """대조군 — 「변경 대상」 기록 행의 뒤 번호에는 이번에 열쇠를 요구하지 않는다(2026-09-14 결정)."""
     doc = _doc(tmp_path, "| **변경 대상** | SyRS §1<!--r111111111111-->~§3 |\n")

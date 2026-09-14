@@ -390,6 +390,7 @@ tag: t299259570106
 | Q-253 | `815878869510` | Q-253 |  | 수동 | [entry_2026-09-14_rename_mode_absorb.md](Project_Task/completed_511_540/entry_2026-09-14_rename_mode_absorb.md) | (파일) | 2 |
 | Q-254 | `519143637182` | Q-254 |  | 수동 | [entry_2026-09-14_seed_truthful.md](Project_Task/completed_511_540/entry_2026-09-14_seed_truthful.md) | (파일) | 1 |
 | Q-255 | `718255832311` | Q-255 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-256 | `879405966399` | Q-256 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |

@@ -107,6 +107,72 @@ def test_rename_propagates_the_alias(tmp_path: Path) -> None:
     assert REF in (root / "documents" / "b.md").read_text(encoding="utf-8")
 
 
+# ── `--rename` 은 `--sync-refs` 로 흡수됐다 (SDD_tag_tool §4 · Q-253 · 2026-09-14) ──────────
+#   🔴 흡수 전의 `rename()` 은 사람 칸을 지우고 · 닻 대괄호를 참조에 밀고 ·
+#      기록 행과 코드 펜스까지 덮어썼다. 넷 다 `--sync-refs` 가 이미 지키는 규칙이다.
+
+RENAME_ANCHOR = "## 3.7 절 [옛대괄호]<!--t478213905566-->"
+RENAME_REF = "[옛대괄호]<!--r478213905566-->"
+
+
+def _rename_repo(tmp: Path, body: str) -> Path:
+    """사람 칸(문서명 · 꼬리 · auto)을 채운 사전 — 닻 대괄호와 사전 별명이 다르다."""
+    root = _repo(tmp, {"a.md": f"# 규격{NL}{NL}{RENAME_ANCHOR}{NL}",
+                       "sub/b.md": f"# 참조{NL}{NL}{body}"})
+    _run(root)
+    _set_human(root, "옛대괄호", "체계", "자동")
+    _run(root)
+    _set_tail(root, "체계 §3.7", "꼬리말")
+    _run(root)
+    return root
+
+
+def _b(root: Path) -> str:
+    return (root / "documents" / "sub" / "b.md").read_text(encoding="utf-8")
+
+
+def test_rename_keeps_the_human_columns(tmp_path: Path) -> None:
+    """결함 1 — 문서명 · 꼬리 · auto 가 빈 칸이 되면 안 된다."""
+    root = _rename_repo(tmp_path, f"본문 {RENAME_REF} 를 본다.{NL}")
+    _run(root, "--rename")
+    row = _row_of(_dict_of(root), "체계 §3.7 꼬리말")
+    assert row[2:5] == ["체계", "꼬리말", "자동"], row
+
+
+def test_rename_pushes_the_dictionary_alias_not_the_anchor_bracket(tmp_path: Path) -> None:
+    """결함 2 — 정본은 사전이다(`SR-107`). 닻 제목의 대괄호는 그 값을 비추는 자리다."""
+    root = _rename_repo(tmp_path, f"본문 {RENAME_REF} 를 본다.{NL}")
+    _run(root, "--rename")
+    assert "[체계 §3.7 꼬리말]<!--r478213905566-->" in _b(root), _b(root)
+
+
+def test_rename_leaves_a_record_row_alone(tmp_path: Path) -> None:
+    """결함 3 — 「대상」 기록 행은 그때의 사실이다."""
+    row = f"| **변경 대상** | [기록행글자]<!--r478213905566--> |{NL}"
+    root = _rename_repo(tmp_path, row)
+    _run(root, "--rename")
+    assert row in _b(root), _b(root)
+
+
+def test_rename_leaves_a_code_fence_alone(tmp_path: Path) -> None:
+    """결함 4 — 펜스 안은 예시다."""
+    fence = f"```markdown{NL}예시 [펜스글자]<!--r478213905566-->{NL}```{NL}"
+    root = _rename_repo(tmp_path, fence)
+    _run(root, "--rename")
+    assert fence in _b(root), _b(root)
+
+
+def test_rename_says_it_was_absorbed_and_agrees_with_sync_refs(tmp_path: Path) -> None:
+    """흡수 — 알리고, `--sync-refs` 와 번갈아 돌려도 참조가 되돌아가지 않는다."""
+    root = _rename_repo(tmp_path, f"본문 {RENAME_REF} 를 본다.{NL}")
+    r = _run(root, "--rename")
+    assert "--sync-refs" in (r.stdout + r.stderr), r.stdout + r.stderr
+    first = _b(root)
+    _run(root, "--sync-refs")
+    _run(root, "--rename")
+    assert _b(root) == first, _b(root)
+
+
 def test_short_or_hyphenated_numbers_are_ignored(tmp_path: Path) -> None:
     """규격 밖 표기는 사전에 들이지 않는다 — 검사 D15 가 따로 잡는다."""
     root = _repo(tmp_path, {

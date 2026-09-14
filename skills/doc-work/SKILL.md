@@ -299,7 +299,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
   **실사고**: 끝난 Phase 를 덧붙이다 *"완료라는데 왜 진행 중인가"* 로 읽혔다([ADR-0037 §2.3](../../documents/Decisions/0037_doc_work_rule_measurements.md)<!--r853963074675-->).
   끝난 것은 **「완료」로 옮긴다**([doc-work §2.3]<!--r546520212205-->).
 
-### 1.7 Tag 를 손댈 때 — 네 가지를 먼저 본다 [doc-work §1.7]<!--t155400701074-->
+### 1.7 Tag 를 손댈 때 — 먼저 본다 [doc-work §1.7]<!--t155400701074-->
 
 **규칙은 [체계 §5.3.1]<!--r813540782699--> 이 다 갖는다.** 여기 적는 것은
 **그 순간에 안 떠올라 실제로 물린 것**뿐이다 — 빈도는 [ADR-0037 §2.4](../../documents/Decisions/0037_doc_work_rule_measurements.md)<!--r869024917880-->.
@@ -311,6 +311,8 @@ OCD  →  SyRS  →  SDD  →  Implementation
 | 파일을 **통째로 다시 쓴다** | frontmatter 의 `tag:` 가 날아가고 **그것을 가리키던 참조가 죽는다** |
 | 지시를 **낱말로** 판정한다 | 본문이 `no_check` 를 **설명**할 수 있다 — `directives()` 로 파싱한다 |
 | 생성기를 **아무 순서로** 돌린다 | 아래 차례가 있다 |
+| `Tag.md` 의 **사람 칸을 비워 둔다** | 별명이 **파일명 기본값**으로만 남는다. 칸은 셋 — 문서명 · `Tail_Nickname` · auto.<br>**추적 ID 절 닻은 「문서명」에 그 ID · auto 는 「수동」**(체계 `v8.208`) — 그래야 별명이 곧 ID 다.<br>🔴 **최상위 사전에서만** 고친다 — 하위 사전은 그것을 읽어 다시 만들므로 덮인다. **번호 칸은 손대지 않는다** |
+| 🔴 `--rename` 을 돌린다 | **사람 칸을 빈 칸으로 지운다**(`Q-253` · 2026-09-14 실측) — 고칠 때까지 쓰지 않는다.<br>사람 칸을 참조에 반영하는 것은 `--sync-refs` 다 |
 
 **밖 저장소의 절을 만났을 때** ([doc-work §1.0]<!--r689075837980-->)
 
@@ -338,6 +340,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
 
 ```bash
 python scripts/gen_tags.py --root <루트> --plant-anchors  # 심기 — 없는 닻만
+#   (사람) Tag.md 사람 칸 — 새 닻이 생겼으면 여기서 채운다(위 표)
 python scripts/gen_work_task_index.py --root <루트>      # Phase 색인
 python scripts/gen_changelog_index.py  --root <루트>      # 변경로그 색인
 python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
@@ -346,6 +349,10 @@ python scripts/gen_tags.py --root <루트> --check          # 🔴 물음 — �
 python scripts/gen_tags.py --root <루트> --sync-refs      # 동기화 — 별명·경로
 python scripts/gen_tags.py --root <루트>                  # 사전
 ```
+
+**사람 칸은 심기 «뒤» · `--sync-refs` «앞» 이다**(2026-09-14 · `Q-250`).
+심어야 사전에 그 행이 생기고, `--sync-refs` 는 **한 실행 안에서 사람 칸을 먼저 읽어** 별명을 만들고 참조에 민다.
+**그래서 사전을 따로 한 번 더 만들 필요는 없다**(빈 project 실험) — 끝의 «사전» 은 참조 수가 바뀐 실행을 맞추는 몫이다.
 
 **접기가 전환 «뒤» · 물음 «앞» 이다**(2026-09-04 · 체계 `v8.172`).
 닻이 제자리에 있어야 접을 것이 정해지고, 접은 뒤라야 `--check` 가 남은 어긋남을 잰다.

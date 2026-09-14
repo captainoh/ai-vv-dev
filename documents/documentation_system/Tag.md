@@ -603,7 +603,7 @@ tag: t185390181258
 | WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 18 |
 | Works색인 | `837563644203` | Works색인 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 5 |
 | absence_declaration_census | `611926000753` |  |  | 수동 | [absence_declaration_census.md](../Analysis/absence_declaration_census.md) | (파일) | 4 |
-| adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | (파일) | 19 |
+| adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | (파일) | 18 |
 | adopt_in_new_workspace §5 | `960270197755` | adopt_in_new_workspace |  | 자동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | 5. 첫 실행 결과를 읽는 법 | 1 |
 | anchor_succession_measurement | `876597443688` |  |  | 수동 | [anchor_succession_measurement.md](../Analysis/anchor_succession_measurement.md) | (파일) | 1 |
 | answer_check_hook_integration | `687848215521` |  |  | 수동 | [answer_check_hook_integration.md](../Analysis/answer_check_hook_integration.md) | (파일) | 3 |
@@ -924,6 +924,7 @@ tag: t185390181258
 | doc-impl §3 | `833217343310` | doc-impl |  | 자동 | [SKILL.md](../../skills/doc-impl/SKILL.md) | 3. 무엇을 만드나 — **2종**이다 | 1 |
 | doc-impl §4 | `211282038672` | doc-impl |  | 자동 | [SKILL.md](../../skills/doc-impl/SKILL.md) | 4. 끝나는 것은 **Phase** 다 | 1 |
 | doc-migrate §1 | `659214571794` | doc-migrate |  | 자동 | [SKILL.md](../../skills/doc-migrate/SKILL.md) | 1. 유형을 «사람이» 고른다 | 1 |
+| doc-migrate §5 | `402748365405` | doc-migrate |  | 자동 | [SKILL.md](../../skills/doc-migrate/SKILL.md) | 5. 마친 뒤 | 1 |
 | doc-migrate §6 | `336775625986` | doc-migrate |  | 자동 | [SKILL.md](../../skills/doc-migrate/SKILL.md) | 6. `subtree-absorb` 와 가르는 선 | 2 |
 | doc-ocd §0 | `904608468836` | doc-ocd |  | 자동 | [SKILL.md](../../skills/doc-ocd/SKILL.md) | 0. 만들지 «않을» 조건이 먼저다 🔴 | 2 |
 | doc-ocd §4 | `579314519313` | doc-ocd |  | 자동 | [SKILL.md](../../skills/doc-ocd/SKILL.md) | 4. 운용 시나리오 — 이 문서의 본체 | 1 |
@@ -941,8 +942,8 @@ tag: t185390181258
 | doc-sdd §3.1 | `481644724535` | doc-sdd |  | 자동 | [SKILL.md](../../skills/doc-sdd/SKILL.md) | 3.1 frontmatter | 1 |
 | doc-sdd §7 | `148222681586` | doc-sdd |  | 자동 | [SKILL.md](../../skills/doc-sdd/SKILL.md) | 7. 쓰지 않는 것 — 열 | 0 |
 | doc-seed §1 | `266027912267` | doc-seed |  | 자동 | [SKILL.md](../../skills/doc-seed/SKILL.md) | 1. 대상인가 먼저 가른다 | 1 |
-| doc-seed §4 | `212442170744` | doc-seed |  | 자동 | [SKILL.md](../../skills/doc-seed/SKILL.md) | 4. 설정은 «사람이» 둔다 — seed 가 안 심는다 | 7 |
-| doc-seed §5 | `574593728217` | doc-seed |  | 자동 | [SKILL.md](../../skills/doc-seed/SKILL.md) | 5. 심은 뒤 — 생성물을 만들고 검사한다 | 5 |
+| doc-seed §4 | `212442170744` | doc-seed |  | 자동 | [SKILL.md](../../skills/doc-seed/SKILL.md) | 4. 설정 — seed 가 심는 하나와 차례로 두는 셋 | 6 |
+| doc-seed §5 | `574593728217` | doc-seed |  | 자동 | [SKILL.md](../../skills/doc-seed/SKILL.md) | 5. 심은 뒤 — 생성물을 만들고 검사한다 | 10 |
 | doc-syrs §0 | `457232371623` | doc-syrs |  | 자동 | [SKILL.md](../../skills/doc-syrs/SKILL.md) | 0. 언제 부르나 | 3 |
 | doc-syrs §1 | `533116839053` | doc-syrs |  | 자동 | [SKILL.md](../../skills/doc-syrs/SKILL.md) | 1. 쓰기 전에 — 네 갈래 판정 | 3 |
 | doc-syrs §3.2 | `841888320866` | doc-syrs |  | 자동 | [SKILL.md](../../skills/doc-syrs/SKILL.md) | 3.2 머리글 표 | 0 |
@@ -965,7 +966,7 @@ tag: t185390181258
 | doc-work §1.4 | `450158098393` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.4 골격 생성 | 2 |
 | doc-work §1.5 | `402430726297` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.5 상위 링크 판정 | 0 |
 | doc-work §1.6 | `960668980829` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.6 `Project_Task.md` 등록 | 1 |
-| doc-work §1.7 | `155400701074` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.7 Tag 를 손댈 때 — 네 가지를 먼저 본다 | 10 |
+| doc-work §1.7 | `155400701074` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.7 Tag 를 손댈 때 — 먼저 본다 | 12 |
 | doc-work §2 | `333211666110` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2. 종료 모드 | 2 |
 | doc-work §2.0 | `279194350569` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.0 사슬 문서를 «먼저» 본다 🔴 | 3 |
 | doc-work §2.0.1 | `112445614290` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.0.1 판을 올릴지 정한다 — 「위층」에는 «규격 자신»… | 4 |
@@ -2903,7 +2904,7 @@ tag: t185390181258
 | 검사범위 | `159520905471` | 검사범위 |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5.4 검사 범위는 «저장소가» 정한다 — 이행 (DD-RM… | 3 |
 | 검증상태 | `301070620400` | 검증상태 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.6 검증 상태 | 1 |
 | 검토대상판정 | `507957193423` | 검토대상판정 |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.11.1 층·문서·절을 무엇으로 판정하나 (DD-RM-1… | 3 |
-| 검토자순환차단 | `518019415053` | 검토자순환차단 |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.11.2 검토자 «안» 에서는 검토를 다시 부르지 않는다… | 8 |
+| 검토자순환차단 | `518019415053` | 검토자순환차단 |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.11.2 검토자 «안» 에서는 검토를 다시 부르지 않는다… | 9 |
 | 경고기준선 | `571050023468` | 경고기준선 |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5.2 경고 기준선 — 「늘었는가」를 재는 자리 | 6 |
 | 경위보강 | `915209305091` | 경위보강 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 경위 링크를 «더하는» 것은 완료 이력의 «고침» 이 아니다… | 0 |
 | 계획서 §4 W10 | `963362722544` | 계획서 | W10 | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 4. 검사 `W10` — 파일명은 영문으로 () | 1 |
@@ -2970,7 +2971,7 @@ tag: t185390181258
 | 작업공간clone | `279462950301` | 작업공간clone |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | 1-1. 작업공간을 만들고 clone 한다 | 6 |
 | 장치세우기 | `508007576606` | 장치세우기 |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | 1. `OC-0012` — 장치를 세운다 (한 번만) | 2 |
 | 저장소구조 | `950512311144` | 저장소구조 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 3. 저장소 디렉터리 구조 | 2 |
-| 저장소설정 | `515235086224` | 저장소설정 |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | 4. 설정 파일 — 저장소마다 손으로 두는 것 | 6 |
+| 저장소설정 | `515235086224` | 저장소설정 |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | 4. 설정 파일 — 저장소마다 손으로 두는 것 | 5 |
 | 적용5단계 | `592819346003` | 적용5단계 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.2 적용 5단계와 각 단계의 설계 제약 | 5 |
 | 적용기내부 | `433968925621` | 적용기내부 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 5.2 `install.ps1` 의 내부 동작 — 설계 | 3 |
 | 절번호유일 | `296499901641` | 절번호유일 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 절 번호는 «폴더 안에서» 유일하다 (v8.161) | 0 |

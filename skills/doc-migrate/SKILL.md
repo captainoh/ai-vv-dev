@@ -67,6 +67,17 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 
 절차 표는 [체계 §11.2]<!--r978976547801--> 가, 도구 사용법은 `Guide/doc_migration.md` 가 갖는다.
 
+**줄끝은 옮기기 «전» 에 고정한다**(2026-09-14 · `Q-250`) — 늦으면 옮기는 동안 돌리는 검사를 `검사 E5` 오류가 가린다.
+**재정규화는 단독 커밋**이다 — 파일 이동과 섞으면 git 이 개명을 추적하지 못한다.
+
+```powershell
+Set-Content -Path <project>/.gitattributes -Value "* text=auto eol=lf"
+git -C <project> add --renormalize .
+git -C <project> commit -m "Docs: normalize line endings to LF"
+```
+
+**나머지 설정·Tag·판은 옮긴 «뒤» 다**([doc-migrate §5]<!--r402748365405-->) — 규칙 파일은 `documents/` 에 놓이고, 닻과 열쇠는 문서가 제자리에 선 뒤라야 맞는다.
+
 ## 3. 🔴 그 순간에 안 떠오르는 함정 — 여섯
 
 **지어낸 것이 아니다.** Guide 가 실측으로 갖고 있고, 여기는 **언제 물리는지**만 적는다.
@@ -89,14 +100,26 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 
 → **`doc-place` 를 부른다.** 여기서 반복하지 않는다.
 
-## 5. 마친 뒤
+## 5. 마친 뒤 [doc-migrate §5]<!--t402748365405-->
 
 1. 외부 참조를 갱신한다 — `README.md`·`CLAUDE.md`·wiki `source:`([체계 §11.2]<!--r978976547801--> 5단계)
 2. `documents_backup/` 을 **지운다** — 남기면 *"어느 쪽이 정본인가"* 가 된다. git 이력에 있다
-3. **설정을 «사람이» 둔다**(2026-09-07) — 옮기는 것만으로는 안 선다.
-   무엇을 두는지는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 이 갖고,
-   [doc-seed §4]<!--r212442170744--> 와 **같은 목록**이다 — 기존 문서를 가진 project 도 이 단계를 밟는다.
-   안 두면 `검사 D35` 가 **나중에** 알린다 — 그때는 이미 옮기기가 끝나 있다
+3. **규칙 파일 · Tag · 규격버전 · 표면 검토를 둔다**(2026-09-14 · `Q-250`) — 옮기는 것만으로는 안 선다.
+   **migrate 는 seed 도구를 안 돌리므로** seed 가 심는 규칙 파일도 여기서 복사한다.
+
+   ```powershell
+   Copy-Item <ai_agent_skills>/skills/change-contract/templates/change_contract.yaml <project>/documents/change_contract.yaml
+   python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors
+   python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links   # «사람 판단» 줄을 읽는다
+   python <ai_agent_skills>/scripts/gen_tags.py --root <project> --sync-refs
+   python <ai_agent_skills>/scripts/gen_tags.py --root <project>
+   python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재 규격버전>
+   ```
+
+   - **옮긴 문서에 추적 ID 가 있으면** `Tag.md` 사람 칸을 채운다 — 「문서명」에 그 ID · auto 는 「수동」([doc-work §1.7]<!--r155400701074-->)
+   - **표면 검토 설정**은 [doc-seed §4]<!--r212442170744--> 3번 그대로다 — 장치별이라 git 에서 뺀다
+   - **목록과 «왜»** 는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 이 갖는다
+   - 안 두면 `검사 D35` 가 알린다 — `check_all --quiet` 요약 **끝 줄**이다. 그때는 이미 옮기기가 끝나 있다
 4. `check_all.py` 를 돌린다 — 읽는 법은 `doc-verify` 가 갖는다
 5. **작업 기록은 `doc-work` 가 맡는다** — 이 skill 은 옮기는 절차만 갖는다
 

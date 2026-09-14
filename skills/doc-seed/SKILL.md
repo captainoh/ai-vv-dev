@@ -1,6 +1,6 @@
 ---
 name: doc-seed
-description: "문서가 «없는» project 에 documentation_system 이 돌 최소한을 심는다. 유형 셋(제품형·module형·도구형)을 사람에게 제시해 채택 범위를 정하게 하고, 그 범위대로 폴더와 초기 문서를 심은 뒤 생성기를 돌려 색인을 세운다. 🔴 seed 도구는 «설정 파일을 심지 않는다» — 줄끝 고정과 고유 규칙 파일은 사람이 둔다(안 두면 검사 E5 가 오류로 쏟아진다). 사슬 골격을 심으면 «채울 시점» 을 Project_Task 예정에 함께 등록해야 골격이 탐지기를 끄지 않는다. 사용 시점 — 새 project 를 작업공간에 clone 한 직후, 빈 저장소에 이 체계를 들일 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알릴 때, '문서를 어디서부터 만들지' 싶을 때. 🔴 문서를 «이미 가진» project 는 대상이 아니다 — 그쪽은 doc-migrate 가 맡는다."
+description: "문서가 «없는» project 에 documentation_system 이 돌 최소한을 심는다. 유형 셋(제품형·module형·도구형)을 사람에게 제시해 채택 범위를 정하게 하고, 그 범위대로 폴더와 초기 문서를 심은 뒤 생성기를 돌려 색인을 세운다. 🔴 seed 도구가 심는 설정은 «규칙 파일 빈 껍데기 하나» 뿐이다 — 줄끝 고정 · Tag · 규격버전 · 표면 검토 설정은 실행 순서의 명령으로 둔다(줄끝을 안 고정하면 검사 E5 가 오류로 쏟아진다). 사슬 골격을 심으면 «채울 시점» 을 Project_Task 예정에 함께 등록해야 골격이 탐지기를 끄지 않는다. 사용 시점 — 새 project 를 작업공간에 clone 한 직후, 빈 저장소에 이 체계를 들일 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알릴 때, '문서를 어디서부터 만들지' 싶을 때. 🔴 문서를 «이미 가진» project 는 대상이 아니다 — 그쪽은 doc-migrate 가 맡는다."
 ---
 
 # doc-seed — 빈 project 에 씨앗을 심는다
@@ -81,7 +81,7 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 
 | 🔴 하지 말 것 | 왜 |
 |---|---|
-| **설정 파일이 심어졌다고 여긴다** | seed 는 **문서 골격만** 심는다. 설정은 [doc-seed §4]<!--r212442170744--> 에서 사람이 둔다 |
+| **설정이 다 심어졌다고 여긴다** | seed 가 심는 설정은 **규칙 파일 빈 껍데기 하나**다. 나머지는 [doc-seed §5]<!--r574593728217--> 의 차례로 둔다 |
 | 심고 **바로 `check_all`** 을 본다 | 생성물 둘을 먼저 만들어야 색인 단계가 산다([doc-seed §5]<!--r574593728217-->) |
 | 사슬 골격을 심고 **트리거를 안 본다** | 도구가 등록하지만 **그 줄을 지우면 골격이 방치된다**([SR-69]<!--r422909862839-->) |
 | 첫 실행의 오류 수백 건을 **도구 탓으로** 본다 | 그 project 가 아직 규격을 안 맞춘 것이다 |
@@ -92,16 +92,16 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 
 ---
 
-## 4. 설정은 «사람이» 둔다 — seed 가 안 심는다 [doc-seed §4]<!--t212442170744-->
+## 4. 설정 — seed 가 심는 하나와 차례로 두는 셋 [doc-seed §4]<!--t212442170744-->
 
-**갖출 것은 넷이고 순서가 있다 — 그중 «손으로» 두는 것은 셋이다.** 명령 전문은
+**갖출 것은 넷이다 — seed 가 심는 것은 하나, 나머지 셋은 [doc-seed §5]<!--r574593728217--> 의 차례로 둔다.** «왜» 와 함정은
 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 이 갖는다.
 
 | # | 무엇 | 없으면 |
 |:-:|---|---|
 | 1 | `.gitattributes`(줄끝 LF) + 재정규화 **단독 커밋** | `검사 E5` 가 **오류**로 쏟아져 진짜 오류가 묻힌다 |
-| 2 | `documents/change_contract.yaml` — **빈 껍데기**(`rules: []`) | 공통 규칙만 돈다 |
-| 3 | `.surface_check.json` — **사슬 문서를 둔 저장소만** | 표면 검토가 **안 돈다** |
+| 2 | `documents/change_contract.yaml` — **빈 껍데기**(`rules: []`) · **seed 가 심는다**(2026-09-14) | 공통 규칙만 돈다 |
+| 3 | `.surface_check.json` — **사슬 문서를 둔 저장소만** · **장치별 · git 에서 뺀다** | 표면 검토가 **안 돈다** |
 | 4 | `.doccheck.json` 의 **`doc_system_version`** — 따라온 규격버전 | 밀린 것을 **밀린 줄 모른다** |
 
 **넷 다 `검사 D35` 가 존재를 잰다** — 그래서 이 표가 **그 검사의 정본**이다.
@@ -114,11 +114,16 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 **4번은 손으로 «만들지» 않는다**(2026-09-07 실측) — [doc-seed §5]<!--r574593728217--> 의 `edition_step.py --done` 이
 **파일이 없으면 그 열쇠 하나로 새로 만든다.** 사람이 정하는 것은 **값(어느 판인가)** 뿐이다.
 이미 있으면 **그 열쇠만 바꾸므로** 다른 설정을 잃지 않는다.
-그래서 이 절의 제목(*「사람이 둔다」*)은 **1~3번에 걸린다** —
-[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 도 「셋」이라 적는다.
+**「사람이 둔다」 라고 적지 않는다**(2026-09-14 · `Q-250`) — 뜻은 *«seed 도구가 안 심는다»* 였는데
+AI 에게는 *«손대지 마라»* 로 읽혔다. **AI 가 [doc-seed §5]<!--r574593728217--> 의 차례대로 둔다** — 명령이 거기 있다.
 
 **3번에는 템플릿이 없다** — `{"cmd": "<검토기 실행 명령>"}` 한 줄이고 **장치마다 다르다.**
 그 저장소만 검토 대상이면 `--add-dir` 를 붙인다. 실물은 이 저장소의 `.surface_check.json` 을 본다.
+
+- **검토기가 `agy` 면 `"log_file_arg": "--log-file"` 도 둔다** — 없으면 몫 소진 때 `agy` 가 알리지 않고 재시도해
+  Stop 마다 3분 넘게 막히고 기록에는 «시간 초과» 만 남는다([검토자순환차단]<!--r518019415053-->). 그 시간 초과 때 검사기가 이 열쇠를 안내한다
+- **git 에서 뺀다** — 절대경로가 들어간다. 이 줄이 없던 2026-09-02 에 **저장소 셋이 커밋했다**
+- **새 장치에서는 다시 둔다** — git 밖이라 clone 으로 안 온다
 
 **공통 규칙은 복사하지 않는다** — 검사기가 자기 위치에서 찾아 따라온다.
 
@@ -147,20 +152,52 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project>
 
 ## 5. 심은 뒤 — 생성물을 만들고 검사한다 [doc-seed §5]<!--t574593728217-->
 
-```bash
+```powershell
+# 1) 줄끝을 «맨 먼저» 고정하고 그것만 커밋한다 — 저장소가 아니면 git init 부터
+git -C <project> init
+Set-Content -Path <project>/.gitattributes -Value "* text=auto eol=lf"
+git -C <project> add .gitattributes
+git -C <project> commit -m "Docs: fix line endings to LF"
+
+# 2) 심는다 — 계획을 먼저 본다 (규칙 파일 빈 껍데기가 함께 심긴다)
 python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형> --dry-run
 python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형>
+
+# 3) Tag — 파일 닻부터
+python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors
+
+# 4) 생성물 — Works 색인은 목적지의 닻을 읽어 링크에 열쇠를 붙인다 (그래서 3 뒤다)
 python <ai_agent_skills>/scripts/gen_works_index.py   --root <project>
 python <ai_agent_skills>/scripts/gen_traceability.py  --root <project>
+
+# 5) Tag — 남은 링크에 열쇠 · 참조 맞추기 · 사전
+python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links
+python <ai_agent_skills>/scripts/gen_tags.py --root <project> --sync-refs
+python <ai_agent_skills>/scripts/gen_tags.py --root <project>
+
+# 6) 규격버전 — 값(어느 판인가)은 사람이 정한다
 python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재 규격버전>
+
+# 7) 표면 검토 — 사슬 문서를 심었을 때만 · 장치별이라 git 에서 뺀다 (검토기가 agy 면 §4 의 열쇠를 더한다)
+Set-Content -Path <project>/.surface_check.json -Value '{ "cmd": "<검토기 실행 명령>" }'
+Add-Content -Path <project>/.gitignore -Value ".surface_check.json"
+
+# 8) 검사 — 요약 끝의 «갖춰야 할 것이 없다» 줄까지 읽는다
 python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet
 ```
 
+**명령을 여기 적는 까닭** — 2026-09-14 빈 project 실험에서 **이 절에 적힌 명령은 전부 돌았고 Guide 에만 있던 명령은 하나도 안 돌았다.**
+«왜» 와 함정은 Guide 가 갖고, 이 절은 **차례와 명령 줄**만 갖는다.
+
+- **줄끝이 맨 먼저다** — 심은 뒤에 고정하면 줄끝 재정규화 커밋에 seed 산출물이 섞인다
 - **계획을 먼저 본다** — `--dry-run` 이 심을 것을 그대로 찍는다
+- **Tag 는 생성물 «앞» 에 닻을, «뒤» 에 참조를 맞춘다** — `Works` 색인 생성기가 목적지 닻을 읽어 열쇠를 붙이기 때문이다. 전체 차례는 [doc-work §1.7]<!--r155400701074-->
+- **`Tag.md` 사람 칸은 여기서 채울 것이 없다** — seed 는 추적 ID 를 만들지 않는다. ID 를 만드는 skill(`doc-ocd`·`doc-syrs`·`doc-sdd`)이 그때 채운다
 - **규격버전은 `--done` 으로 «사람이» 적는다**(2026-09-07) — `--next` 는 **첫 값을 못 만든다.**
   열쇠가 없으면 현황만 찍고 끝난다. 안 적으면 새 project 가 태어나자마자 `검사 D35` 가 운다
 - **이미 있는 파일은 안 건드린다**(멱등) — 여러 번 돌려도 안전하다
 - **건너뜀 문구를 끝까지 읽는다** — *「해당 없음」* 과 *「seed 를 심으면 살아난다」* 는 다른 말이다
+- **요약 끝의 «갖춰야 할 것이 없다(검사 D35)» 줄을 읽는다** — 경고라 단계 줄은 «통과» 로 보인다. 2026-09-14 전에는 그 줄조차 없어 설정 셋이 빠진 채 「통과」로 끝났다
 
 ---
 

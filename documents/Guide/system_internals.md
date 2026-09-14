@@ -956,9 +956,9 @@ Implementation/**/feature_task/ 를 찾는다
 | 파일 | 자리 | 무엇을 정하나 |
 |---|---|---|
 | `.doccheck.json` | 저장소 루트 | 임계값 다섯 + 닻 자리 둘 — **선택** |
-| `change_contract.yaml` | `documents/` | 그 저장소 **고유** 연쇄 규칙 |
+| `change_contract.yaml` | `documents/` | 그 저장소 **고유** 연쇄 규칙 — seed 가 빈 껍데기를 심는다(2026-09-14) |
 | `.gitattributes` | 저장소 루트 | 줄끝 LF 고정 |
-| `.markdownlint.jsonc` | 저장소 루트 | 편집기 축 — `MD060` 을 끈다 |
+| `.markdownlint.jsonc` | 저장소 루트 | 편집기 축 — `MD060` 을 끈다 · **이 저장소 고유**(표 실측이 근거) — seed 대상이 아니다 |
 | `.surface_check.json` | 저장소 루트 | 표면 검사 명령 — **장치별**(git 제외) · 선택으로 `log_file_arg`(몫 소진을 곧바로 알아챈다 · 2026-09-13) |
 
 셋째가 값싸고 크다. 없으면 Windows 에서 체크아웃이 CRLF 로 떨어져 **`검사 E5` 가 대량으로 뜨고**,

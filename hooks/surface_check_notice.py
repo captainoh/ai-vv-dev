@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """hook `H10` 껍데기 — 사슬 문서를 고쳤으면 표면 검사기를 부른다.
 
-설계: `SDD` §3.11 — `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`
+설계: [SDD_RM §3.11]<!--r286005509756--> — `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`
 
-🔴 판정 로직이 «없다» — 껍데기다(`SDD` §1.2).
+🔴 판정 로직이 «없다» — 껍데기다([SDD_RM §1.2]<!--r524799156054-->).
    바뀐 파일을 골라 `check_surface.py` 에 넘기는 것이 전부다.
 
 🔴 «켜고 끄는 스위치» 를 두지 않는다 ([SR-44] · 2026-08-25 정정).
@@ -25,7 +25,7 @@
 🔴 막지 않는다([SR-27]) — 어떤 경우에도 `exit 0` 이다.
    막으면 곧 우회되고, 우회가 굳으면 켜 두어도 돌지 않는 장치가 된다.
 
-🔴 «누구의 편집인가» 를 밝힌다 ([SR-45] 이 아니라 [SR-44]의 이웃 — [SR-74] · `SDD` §3.12).
+🔴 «누구의 편집인가» 를 밝힌다 ([SR-45] 이 아니라 [SR-44]의 이웃 — [SR-74] · [SDD_RM §3.12]<!--r249948547057-->).
    작업 트리는 세션끼리 공유라 `git status` 에 **다른 세션의 변경이 섞인다**.
    **거르지 «않는다»** — 거르면 남이 고친 사슬 문서가 검토를 안 받는다([ADR-0027]).
    **확실할 때만 말한다** — 기록이 없거나 잘렸으면 아무 표시도 붙이지 않는다.
@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 SDD §18.3 이 갖는다
+import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 [SDD_RM §18.3]<!--r684526218737--> 이 갖는다
 
 NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
 
@@ -76,7 +76,7 @@ def session_edits(payload: dict) -> set[str] | None:
 
     🔴 «못 알아냈다» 와 «안 고쳤다» 를 같게 다루지 않는다.
        같게 다루면 기록이 없는 회차에서 **자기 편집 전부에** 남의 것이라는 표를 붙인다.
-       거짓 귀속은 무표기보다 나쁘다 — 자기 것을 남의 것으로 읽고 지나간다([ADR-0027] §5).
+       거짓 귀속은 무표기보다 나쁘다 — 자기 것을 남의 것으로 읽고 지나간다([ADR-0027 §5]<!--r119354164857-->).
 
     🔴 잘린 기록도 `None` 이다 — `_iter_lines` 가 뒤만 읽으므로 「안 고쳤다」가
        «못 본 것» 일 수 있다. 그 갈래를 「남의 것」으로 단정하지 않는다.
@@ -246,12 +246,12 @@ def main() -> int:
                 said.append(FOREIGN)
             continue
         said.extend(lines)
-        # 🔴 «거르지» 않고 표시만 붙인다 (`SDD` §3.12) — 위 검사는 이미 전부 돌았다.
+        # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.
         if mine is not None and len(said) > before and _norm(root / rel) not in mine:
             said.append(FOREIGN)
 
     if said:
-        # 🔴 되먹임 «꼴» 이 harness 마다 다르다(SDD §18.3) — 직접 찍지 않는다.
+        # 🔴 되먹임 «꼴» 이 harness 마다 다르다([SDD_RM §18.3]<!--r684526218737-->) — 직접 찍지 않는다.
         return harness.feedback(NL.join(said), block=True, harness=h, payload=payload)
     return harness.silent(harness=h, payload=payload)
 

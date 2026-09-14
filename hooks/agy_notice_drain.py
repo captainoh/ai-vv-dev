@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """agy_notice_drain — Antigravity 에서 «미뤄 둔 환기» 를 내보낸다.
 
-설계: `SDD` §18 — `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`
+설계: [SDD_RM §18]<!--r522656490288--> — `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`
 
 🔴 **왜 이 껍데기가 따로 있나** — 그 harness 는 `PostToolUse` 에서 말하면
    **그 도구 호출이 깨진다**(2026-09-11 실측: 「후크 오류로 파일을 못 읽었다」).

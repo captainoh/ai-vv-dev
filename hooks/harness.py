@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 """harness 어댑터 — hook 이 «어느 harness 에서 도는지» 를 흡수한다.
 
-설계: `SDD` §18 — `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`
+설계: [SDD_RM §18]<!--r522656490288--> — `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`
 
-🔴 **판정 로직은 여기 없다** — 이 모듈이 맡는 것은 셋뿐이다(§18.2).
+🔴 **판정 로직은 여기 없다** — 이 모듈이 맡는 것은 셋뿐이다([SDD_RM §18.2]<!--r674983987327-->).
    (1) 어느 harness 인가  (2) 되먹임을 어떻게 내나  (3) 전사를 어떻게 읽나
 
-🔴 **되먹임이 가장 깊은 차이다**(§18.3) — 이벤트 이름이 아니다.
+🔴 **되먹임이 가장 깊은 차이다**([SDD_RM §18.3]<!--r684526218737-->) — 이벤트 이름이 아니다.
    Claude 는 `exit 2` + stderr 로 말하고, Codex 는 **stdout 에 JSON** 으로 말한다.
    **Codex 는 «말하지 않을 때도» 유효 JSON 을 내야 한다** — 안 내면
    「invalid stop hook JSON output」으로 실패한다(2026-09-11 실측).
@@ -46,7 +46,7 @@ def which(payload: dict | None = None) -> str:
         return CLAUDE
     d = payload or {}
     if "transcriptPath" in d or "conversationId" in d:
-        return ANTIGRAVITY          # camelCase 는 그 harness 뿐이다(SDD §18.1)
+        return ANTIGRAVITY          # camelCase 는 그 harness 뿐이다([SDD_RM §18.1]<!--r401307888084-->)
     p = d.get("transcript_path") or ""
     s = str(p).replace("\\", "/").lower()
     if "/.codex/" in s:
@@ -212,7 +212,7 @@ def drain(payload: dict | None = None) -> str:
 
 # ── 전사 ────────────────────────────────────────────────────────────
 #   🔴 Claude 는 `{type, message}`, Codex 는 `{timestamp, ordinal, type, payload}` 다.
-#      겉이 다르고 «편집 판정 축» 도 다르다(§18.4).
+#      겉이 다르고 «편집 판정 축» 도 다르다([SDD_RM §18.4]<!--r505484942006-->).
 
 def edits(transcript: Path, *, harness: str | None = None,
           claude_reader=None, **kw) -> tuple[list[str], str]:
@@ -276,7 +276,7 @@ def _codex_edits(transcript: Path, *, since_last_user: bool = False) -> list[str
 
 # 🔴 Antigravity 의 편집 도구 — 이름이 Claude·Codex 와 «하나도» 겹치지 않는다.
 #    `replace_file_content` 만 2026-09-11 에 실물로 봤고 나머지 넷은 바이너리에서 읽었다.
-#    빠뜨리면 `검사` 가 도는 대신 «조용히 침묵» 한다(SDD §18.5.2 와 같은 실패).
+#    빠뜨리면 `검사` 가 도는 대신 «조용히 침묵» 한다([SDD_RM §18.5.2]<!--r109758860175--> 와 같은 실패).
 AGY_EDIT_TOOLS = frozenset({
     "replace_file_content", "write_to_file", "create_file", "edit_notebook", "delete_file",
 })
@@ -334,7 +334,7 @@ def tool_paths(payload: dict, *, harness: str | None = None) -> list[str]:
     | Antigravity | `replace_file_content` 등 | **`toolCall.args.TargetFile`** — PascalCase |
 
     🔴 **Claude 의 도구 이름을 그대로 두면 Codex 에서 «조용히» 침묵한다** —
-       그런 도구가 없어 아무것도 안 걸리고 오류도 안 난다(`SDD` §18.5.2).
+       그런 도구가 없어 아무것도 안 걸리고 오류도 안 난다([SDD_RM §18.5.2]<!--r109758860175-->).
     """
     h = harness or which(payload)
     if h == ANTIGRAVITY:

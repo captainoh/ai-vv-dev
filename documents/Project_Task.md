@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **변경 계약 엔진이 자기 시험과 규칙 파일 모양 검사를 스스로 갖게 한다**(`Q-256`) | 🟡 진행 중 | [relation_checkers Phase 224](Implementation/rule_monitoring/relation_checkers/feature_task/phase_224.md)<!--r971919190340--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

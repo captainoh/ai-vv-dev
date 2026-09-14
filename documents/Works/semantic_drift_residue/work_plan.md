@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-14
-status: draft
+status: closed
 tag: t634557332341
 ---
 
@@ -11,7 +11,7 @@ tag: t634557332341
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `documentation_system/templates.md` · `documentation_system/980_glossary.md` · `profiles/workspace/CLAUDE.template.md` 작업 원칙 WP-3.6<!--r465709526470--> · `scripts/check_docs.py` · `scripts/normalize_frontmatter.py` · `doc_checker` 계획서 · `skills/doc-work` §2.3<!--r546520212205--> |
-| **대기열** | [Q-252]<!--r334231163307--> |
+| **대기열** | [Q-252](../../Project_Task/completed_511_540/entry_2026-09-14_semantic_drift_residue.md)<!--r334231163307--> |
 | **진척** | [work_task.md](work_task.md)<!--r230542356056--> · 결과는 [walkthrough](walkthrough.md)<!--r377822185255--> |
 | **성격** | **조율형** — 자리가 넷이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 아래 «조율표» 절 |
 | **사슬** | 요구 · 설계 신설 없음 — 넷 모두 **이미 정한 규격**(`체계 v8.63` · `체계 v8.169`)을 따라오지 못한 자리다. B 에서 `SyRS` 를 한 번 더 본다 |
@@ -93,9 +93,27 @@ tag: t634557332341
 | `check_docs.py` 본문 주석 전수의 옛 번호 | 대기열 항목의 범위 밖이다 |
 | 분석 표의 다른 줄(`D26` 다섯 · `D25` 축 · `R1` 예외) | 절 참조 정정이 이미 고쳤다 |
 
+## 7. 결과 (2026-09-14)
+
+**넷과 B 에서 더 드러난 둘을 닫았다.** 검사기와 정규화가 회수된 `session` 키를 걷고, 원칙 · 예시 · skill 이 규격의 지금 모양을 가르친다.
+
+**판을 `v8.217` 로 올렸다**(G · 사용자 결정) — 착수 때 추정 «안 올림» 을 뒤집었다.
+따르는 쪽이 `session:` 을 지우라는 말을 받은 적이 없었기 때문이다.
+
+| 단계 | 자리 |
+|:-:|---|
+| C | [doc_rules Phase 163](../../Implementation/documentation_system/doc_rules/feature_task/phase_163.md)<!--r618180540241--> |
+| D | [profile_bootstrap Phase 10](../../Implementation/deploy/profile_bootstrap/feature_task/phase_10.md)<!--r343563681229--> |
+| E | [doc_checker Phase 227](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md)<!--r214950187321--> · [helpers Phase 06](../../Implementation/rule_monitoring/helpers/feature_task/phase_06.md)<!--r526401009672--> · [doc_procedure Phase 201](../../Implementation/skills/doc_procedure/feature_task/phase_201.md)<!--r466794248731--> |
+| G | [v8.217](../../documentation_system/Changelog/change_log_2026-09-14_v8.217_session_key_retired.md)<!--r636383575446--> |
+
+계획과 달라진 자리는 [walkthrough](walkthrough.md)<!--r377822185255--> 가 갖는다. 드러난 검사 결손은 `Q-255` 로 올렸다.
+
 ---
 
 ## 변경이력
+
+- **2026-09-14 (3차)** — «결과» 절을 더하고 닫았다.
 
 - **2026-09-14 (2차)** — B 판정 검토를 받아 범위를 넓혔다 — `doc-work` §2.3 의 같은 옛 규칙(`doc_procedure` Phase 201) · 용어집 `done/` 행. `검사 R3` 결손은 대기열로 보낸다.
 

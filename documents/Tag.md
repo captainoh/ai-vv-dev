@@ -335,7 +335,7 @@ tag: t299259570106
 | OC-0004 | `301032638977` | OC-0004 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0004 · 내 요구가 어디까지 갔나 | 10 |
 | OC-0005 | `916435838900` | OC-0005 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0005 · 다중 Tag.md 파일 처리 | 27 |
 | OC-0006 | `604118372509` | OC-0006 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 19 |
-| OC-0007 | `149941077295` | OC-0007 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 17 |
+| OC-0007 | `149941077295` | OC-0007 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 22 |
 | OC-0008 | `318574220963` | OC-0008 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0008 · 작업 규약을 여러 CLI 로 배포하고, 배… | 5 |
 | OC-0009 | `331327709630` | OC-0009 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0009 · 별명이 없는 표기를 만난다 — 평문과 열쇠… | 8 |
 | OC-0010 | `863950727441` | OC-0010 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0010 · AI 의 답변을 사람이 읽는다 | 6 |
@@ -620,7 +620,7 @@ tag: t299259570106
 | WP-29 | `890902799592` | WP-29 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 74 |
 | WP-3.1 | `430401378836` | WP-3.1 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
 | WP-3.10 | `775322864441` | WP-3.10 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-3.11 | `251911173712` | WP-3.11 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 33 |
+| WP-3.11 | `251911173712` | WP-3.11 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 34 |
 | WP-3.2 | `497227328934` | WP-3.2 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
 | WP-3.3 | `842229349227` | WP-3.3 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
 | WP-3.4 | `925927900801` | WP-3.4 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
@@ -2154,6 +2154,7 @@ tag: t299259570106
 | walkthrough | `508640090059` |  |  | 수동 | [walkthrough.md](Works/surface_section_grain/walkthrough.md) | (파일) | 6 |
 | walkthrough | `510057130570` |  |  | 수동 | [walkthrough.md](Works/deploy_anchor_demotion/walkthrough.md) | (파일) | 4 |
 | walkthrough | `510868410407` |  |  | 수동 | [walkthrough.md](Works/design_item_ids/walkthrough.md) | (파일) | 5 |
+| walkthrough | `515346688102` |  |  | 수동 | [walkthrough.md](Works/trace_id_anchor_check/walkthrough.md) | (파일) | 2 |
 | walkthrough | `520766800233` |  |  | 수동 | [walkthrough.md](Works/edition_table_backfill/walkthrough.md) | (파일) | 3 |
 | walkthrough | `526027968301` |  |  | 수동 | [walkthrough.md](Works/deploy_chain/walkthrough.md) | (파일) | 5 |
 | walkthrough | `537623677388` |  |  | 수동 | [walkthrough.md](Works/skill_spec_retrofit/walkthrough.md) | (파일) | 9 |
@@ -2357,6 +2358,7 @@ tag: t299259570106
 | work_plan | `180447203959` |  |  | 수동 | [work_plan.md](Works/unit_module_split/work_plan.md) | (파일) | 4 |
 | work_plan | `181994288817` |  |  | 수동 | [work_plan.md](Works/chain_declaration_mismatch/work_plan.md) | (파일) | 3 |
 | work_plan | `185558978317` |  |  | 수동 | [work_plan.md](Works/summary_rows_stale/work_plan.md) | (파일) | 1 |
+| work_plan | `187771420433` |  |  | 수동 | [work_plan.md](Works/trace_id_anchor_check/work_plan.md) | (파일) | 2 |
 | work_plan | `190274841767` |  |  | 수동 | [work_plan.md](Works/chain_consistency_check/work_plan.md) | (파일) | 4 |
 | work_plan | `196404732546` |  |  | 수동 | [work_plan.md](Works/skillization/work_plan.md) | (파일) | 8 |
 | work_plan | `198435804101` |  |  | 수동 | [work_plan.md](Works/completed_section_rollover/work_plan.md) | (파일) | 4 |
@@ -2913,6 +2915,7 @@ tag: t299259570106
 | work_task | `834939326334` |  |  | 수동 | [work_task.md](Works/naming_rule_and_rename/work_task.md) | (파일) | 2 |
 | work_task | `835128761736` |  |  | 수동 | [work_task.md](Works/prefix_ref_retirement/work_task.md) | (파일) | 2 |
 | work_task | `835863968826` |  |  | 수동 | [work_task.md](Works/rename_by_document_kind/work_task.md) | (파일) | 1 |
+| work_task | `839106325531` |  |  | 수동 | [work_task.md](Works/trace_id_anchor_check/work_task.md) | (파일) | 2 |
 | work_task | `842699901163` |  |  | 수동 | [work_task.md](Works/foldered_doc_spec_relocate/work_task.md) | (파일) | 2 |
 | work_task | `853114658903` |  |  | 수동 | [work_task.md](Works/design_range_staleness/work_task.md) | (파일) | 1 |
 | work_task | `854241006891` |  |  | 수동 | [work_task.md](Works/tag_directive_layer/work_task.md) | (파일) | 3 |
@@ -3115,7 +3118,7 @@ tag: t299259570106
 | 체계 §4.8.3 | `478213905566` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 88 |
 | 체계 §4.8.4 | `790833472978` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.4 `Works/work_plan.md` 예시 | 2 |
 | 체계 §4.8.7 | `336404081098` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.7 작업의 «마감 시점» (이 문서 v8.41) | 25 |
-| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 219 |
+| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 221 |
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 17 |

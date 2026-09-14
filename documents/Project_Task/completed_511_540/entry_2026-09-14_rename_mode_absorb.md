@@ -12,6 +12,7 @@ tag: t815878869510
 |------|------|
 | **구간** | [511~540차](../completed_511_540.md)<!--r612568973250--> — 색인은 그 문서가 갖는다 |
 | **경위** | [`rename_mode_absorb`](../../Works/rename_mode_absorb/walkthrough.md)<!--r617690113714--> |
+| **조율한 Phase** | [`gen_tags` Phase 42](../../Implementation/tag_tool/gen_tags/feature_task/phase_42.md)<!--r988477184398--> · [`doc_procedure` Phase 200](../../Implementation/skills/doc_procedure/feature_task/phase_200.md)<!--r556972020324--> — 조율형이라 경위는 walkthrough 가, 닫힌 Phase 는 이 행이 가리킨다 |
 | **성격** | **박제** — 2026-09-14 의 사실이다 |
 | **대기열** | `Q-253` — **완료**. 이 파일이 그 닻을 승계했다 |
 | **판** | 올리지 않았다 — 따르는 저장소에서 달라지는 것이 없다 |

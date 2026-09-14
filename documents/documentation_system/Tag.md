@@ -1450,7 +1450,7 @@ tag: t185390181258
 | phase_05 | `993169349476` |  |  | 수동 | [phase_05.md](../Implementation/documentation_system/doc_rules/feature_task/phase_05.md) | (파일) | 2 |
 | phase_05_scope | `861693251293` |  |  | 수동 | [phase_05_scope.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_05_scope.md) | (파일) | 2 |
 | phase_06 | `165603394120` |  |  | 수동 | [phase_06.md](../Implementation/skills/repo_ops/feature_task/phase_06.md) | (파일) | 3 |
-| phase_06 | `526401009672` |  |  | 수동 | [phase_06.md](../Implementation/rule_monitoring/helpers/feature_task/phase_06.md) | (파일) | 4 |
+| phase_06 | `526401009672` |  |  | 수동 | [phase_06.md](../Implementation/rule_monitoring/helpers/feature_task/phase_06.md) | (파일) | 5 |
 | phase_06 | `613987935317` |  |  | 수동 | [phase_06.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_06.md) | (파일) | 3 |
 | phase_06 | `683423344485` |  |  | 수동 | [phase_06.md](../Implementation/tag_tool/gen_tags/feature_task/phase_06.md) | (파일) | 3 |
 | phase_06 | `733457348617` |  |  | 수동 | [phase_06.md](../Implementation/documentation_system/seed_tool/feature_task/phase_06.md) | (파일) | 3 |
@@ -1478,7 +1478,7 @@ tag: t185390181258
 | phase_09_materials | `697596342564` |  |  | 수동 | [phase_09_materials.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_09_materials.md) | (파일) | 3 |
 | phase_10 | `104304818749` |  |  | 수동 | [phase_10.md](../Implementation/documentation_system/doc_rules/feature_task/phase_10.md) | (파일) | 1 |
 | phase_10 | `294056346963` |  |  | 수동 | [phase_10.md](../Implementation/tag_tool/gen_tags/feature_task/phase_10.md) | (파일) | 3 |
-| phase_10 | `343563681229` |  |  | 수동 | [phase_10.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_10.md) | (파일) | 4 |
+| phase_10 | `343563681229` |  |  | 수동 | [phase_10.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_10.md) | (파일) | 5 |
 | phase_10 | `518981242911` |  |  | 수동 | [phase_10.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_10.md) | (파일) | 1 |
 | phase_10 | `892768180866` |  |  | 수동 | [phase_10.md](../Implementation/skills/doc_procedure/feature_task/phase_10.md) | (파일) | 4 |
 | phase_100 | `151533581785` |  |  | 수동 | [phase_100.md](../Implementation/documentation_system/doc_rules/feature_task/phase_100.md) | (파일) | 3 |
@@ -1618,7 +1618,7 @@ tag: t185390181258
 | phase_157 | `983925229515` |  |  | 수동 | [phase_157.md](../Implementation/documentation_system/doc_rules/feature_task/phase_157.md) | (파일) | 1 |
 | phase_158 | `204246057054` |  |  | 수동 | [phase_158.md](../Implementation/skills/doc_procedure/feature_task/phase_158.md) | (파일) | 2 |
 | phase_158 | `216399848286` |  |  | 수동 | [phase_158.md](../Implementation/documentation_system/doc_rules/feature_task/phase_158.md) | (파일) | 1 |
-| phase_158 | `888407717634` |  |  | 수동 | [phase_158.md](../Implementation/rule_monitoring/hooks/feature_task/phase_158.md) | (파일) | 4 |
+| phase_158 | `888407717634` |  |  | 수동 | [phase_158.md](../Implementation/rule_monitoring/hooks/feature_task/phase_158.md) | (파일) | 5 |
 | phase_159 | `638624755578` |  |  | 수동 | [phase_159.md](../Implementation/skills/doc_procedure/feature_task/phase_159.md) | (파일) | 2 |
 | phase_159 | `761977946357` |  |  | 수동 | [phase_159.md](../Implementation/documentation_system/doc_rules/feature_task/phase_159.md) | (파일) | 3 |
 | phase_15_sweep_mode | `681737397718` |  |  | 수동 | [phase_15_sweep_mode.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_15_sweep_mode.md) | (파일) | 3 |
@@ -1632,10 +1632,10 @@ tag: t185390181258
 | phase_161 | `936234743918` |  |  | 수동 | [phase_161.md](../Implementation/skills/doc_procedure/feature_task/phase_161.md) | (파일) | 2 |
 | phase_162 | `759276633914` |  |  | 수동 | [phase_162.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_162.md) | (파일) | 2 |
 | phase_162 | `892633710785` |  |  | 수동 | [phase_162.md](../Implementation/documentation_system/doc_rules/feature_task/phase_162.md) | (파일) | 2 |
-| phase_163 | `618180540241` |  |  | 수동 | [phase_163.md](../Implementation/documentation_system/doc_rules/feature_task/phase_163.md) | (파일) | 4 |
+| phase_163 | `618180540241` |  |  | 수동 | [phase_163.md](../Implementation/documentation_system/doc_rules/feature_task/phase_163.md) | (파일) | 5 |
 | phase_163 | `975053973170` |  |  | 수동 | [phase_163.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_163.md) | (파일) | 2 |
 | phase_164 | `149291250225` |  |  | 수동 | [phase_164.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_164.md) | (파일) | 4 |
-| phase_164 | `758729908426` |  |  | 수동 | [phase_164.md](../Implementation/documentation_system/doc_rules/feature_task/phase_164.md) | (파일) | 3 |
+| phase_164 | `758729908426` |  |  | 수동 | [phase_164.md](../Implementation/documentation_system/doc_rules/feature_task/phase_164.md) | (파일) | 4 |
 | phase_165 | `375547496401` |  |  | 수동 | [phase_165.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md) | (파일) | 4 |
 | phase_166 | `292794355865` |  |  | 수동 | [phase_166.md](../Implementation/skills/doc_procedure/feature_task/phase_166.md) | (파일) | 4 |
 | phase_167 | `119696266501` |  |  | 수동 | [phase_167.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_167.md) | (파일) | 2 |
@@ -1719,8 +1719,8 @@ tag: t185390181258
 | phase_20 | `154988983288` |  |  | 수동 | [phase_20.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_20.md) | (파일) | 1 |
 | phase_20 | `980470566635` |  |  | 수동 | [phase_20.md](../Implementation/tag_tool/gen_tags/feature_task/phase_20.md) | (파일) | 3 |
 | phase_200 | `546423717934` |  |  | 수동 | [phase_200.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_200.md) | (파일) | 2 |
-| phase_200 | `556972020324` |  |  | 수동 | [phase_200.md](../Implementation/skills/doc_procedure/feature_task/phase_200.md) | (파일) | 4 |
-| phase_201 | `466794248731` |  |  | 수동 | [phase_201.md](../Implementation/skills/doc_procedure/feature_task/phase_201.md) | (파일) | 4 |
+| phase_200 | `556972020324` |  |  | 수동 | [phase_200.md](../Implementation/skills/doc_procedure/feature_task/phase_200.md) | (파일) | 5 |
+| phase_201 | `466794248731` |  |  | 수동 | [phase_201.md](../Implementation/skills/doc_procedure/feature_task/phase_201.md) | (파일) | 5 |
 | phase_201 | `861589165881` |  |  | 수동 | [phase_201.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_201.md) | (파일) | 3 |
 | phase_202 | `842383365325` |  |  | 수동 | [phase_202.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_202.md) | (파일) | 4 |
 | phase_203 | `391062695921` |  |  | 수동 | [phase_203.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_203.md) | (파일) | 5 |
@@ -1758,8 +1758,8 @@ tag: t185390181258
 | phase_224 | `971919190340` |  |  | 수동 | [phase_224.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_224.md) | (파일) | 3 |
 | phase_225 | `621374691736` |  |  | 수동 | [phase_225.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_225.md) | (파일) | 2 |
 | phase_226 | `511195781241` |  |  | 수동 | [phase_226.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_226.md) | (파일) | 3 |
-| phase_227 | `214950187321` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) | (파일) | 4 |
-| phase_228 | `465717781402` |  |  | 수동 | [phase_228.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_228.md) | (파일) | 4 |
+| phase_227 | `214950187321` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) | (파일) | 5 |
+| phase_228 | `465717781402` |  |  | 수동 | [phase_228.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_228.md) | (파일) | 5 |
 | phase_22_shell_edit_blind_spot | `895032302405` |  |  | 수동 | [phase_22_shell_edit_blind_spot.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_22_shell_edit_blind_spot.md) | (파일) | 3 |
 | phase_23 | `357882092544` |  |  | 수동 | [phase_23.md](../Implementation/tag_tool/gen_tags/feature_task/phase_23.md) | (파일) | 4 |
 | phase_23 | `996189893683` |  |  | 수동 | [phase_23.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_23.md) | (파일) | 1 |
@@ -1808,7 +1808,7 @@ tag: t185390181258
 | phase_41 | `378571851979` |  |  | 수동 | [phase_41.md](../Implementation/tag_tool/gen_tags/feature_task/phase_41.md) | (파일) | 2 |
 | phase_41 | `471288755155` |  |  | 수동 | [phase_41.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_41.md) | (파일) | 1 |
 | phase_42 | `254233226127` |  |  | 수동 | [phase_42.md](../Implementation/rule_monitoring/hooks/feature_task/phase_42.md) | (파일) | 1 |
-| phase_42 | `988477184398` |  |  | 수동 | [phase_42.md](../Implementation/tag_tool/gen_tags/feature_task/phase_42.md) | (파일) | 4 |
+| phase_42 | `988477184398` |  |  | 수동 | [phase_42.md](../Implementation/tag_tool/gen_tags/feature_task/phase_42.md) | (파일) | 5 |
 | phase_43 | `524845448018` |  |  | 수동 | [phase_43.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_43.md) | (파일) | 1 |
 | phase_44 | `749547885514` |  |  | 수동 | [phase_44.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_44.md) | (파일) | 1 |
 | phase_45 | `872385628496` |  |  | 수동 | [phase_45.md](../Implementation/rule_monitoring/hooks/feature_task/phase_45.md) | (파일) | 1 |
@@ -3077,7 +3077,7 @@ tag: t185390181258
 | 체계 §4.8.3 | `478213905566` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 88 |
 | 체계 §4.8.4 | `790833472978` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.4 `Works/work_plan.md` 예시 | 2 |
 | 체계 §4.8.7 | `336404081098` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.7 작업의 «마감 시점» (이 문서 v8.41) | 25 |
-| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 214 |
+| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 215 |
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 17 |

@@ -12,6 +12,7 @@ tag: t334231163307
 |------|------|
 | **구간** | [511~540차](../completed_511_540.md)<!--r612568973250--> — 색인은 그 문서가 갖는다 |
 | **경위** | [`semantic_drift_residue`](../../Works/semantic_drift_residue/walkthrough.md)<!--r377822185255--> |
+| **조율한 Phase** | [`doc_rules` Phase 163](../../Implementation/documentation_system/doc_rules/feature_task/phase_163.md)<!--r618180540241--> · [`profile_bootstrap` Phase 10](../../Implementation/deploy/profile_bootstrap/feature_task/phase_10.md)<!--r343563681229--> · [`doc_checker` Phase 227](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md)<!--r214950187321--> · [`helpers` Phase 06](../../Implementation/rule_monitoring/helpers/feature_task/phase_06.md)<!--r526401009672--> · [`doc_procedure` Phase 201](../../Implementation/skills/doc_procedure/feature_task/phase_201.md)<!--r466794248731--> — 조율형이라 경위는 walkthrough 가, 닫힌 Phase 는 이 행이 가리킨다 |
 | **성격** | **박제** — 2026-09-14 의 사실이다 |
 | **대기열** | `Q-252` — **완료**. 이 파일이 그 닻을 승계했다 |
 | **판** | `v8.217` 로 올렸다 — 따르는 쪽이 `session:` 을 지우라는 말을 받은 적이 없었다 |

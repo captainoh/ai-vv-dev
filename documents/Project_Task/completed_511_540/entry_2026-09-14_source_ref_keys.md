@@ -12,6 +12,7 @@ tag: t718255832311
 |------|------|
 | **구간** | [511~540차](../completed_511_540.md)<!--r612568973250--> — 색인은 그 문서가 갖는다 |
 | **경위** | [`source_ref_keys`](../../Works/source_ref_keys/walkthrough.md)<!--r852298860367--> |
+| **조율한 Phase** | [`doc_rules` Phase 164](../../Implementation/documentation_system/doc_rules/feature_task/phase_164.md)<!--r758729908426--> · [`doc_checker` Phase 228](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_228.md)<!--r465717781402--> · [`hooks` Phase 158](../../Implementation/rule_monitoring/hooks/feature_task/phase_158.md)<!--r888407717634--> — 조율형이라 경위는 walkthrough 가, 닫힌 Phase 는 이 행이 가리킨다 |
 | **성격** | **박제** — 2026-09-14 의 사실이다 |
 | **대기열** | `Q-255` — **완료**. 이 파일이 그 닻을 승계했다 |
 | **판** | `v8.218` 로 올렸다 — 검사가 새로 울 수 있고 소스 주석에 쓸 수 있는 꼴이 늘었다 |

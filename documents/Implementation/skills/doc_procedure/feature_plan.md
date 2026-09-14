@@ -146,6 +146,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-14 (2차)** — [Phase 200](feature_task/phase_200.md)<!--r556972020324--> — `doc-work` §1.7 의 «`--rename` 을 돌리지 않는다» 행을 걷었다 — `--rename` 이 `--sync-refs` 로 흡수됐다. 앞 문서화는 조율형 [`rename_mode_absorb`](../../../Works/rename_mode_absorb/work_plan.md)<!--r377706437025--> 가 갖는다.
+
 - **2026-09-14** — [Phase 199](feature_task/phase_199.md)<!--r107670069296--> — 설정과 Tag 명령을 `doc-seed`·`doc-migrate` 실행 순서 안으로 들이고 `doc-work` §1.7 에 사람 칸 걸음을 더했다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 
 - **2026-09-10 (4차)** — [Phase 194](feature_task/phase_194.md)<!--r238977784240--> — **이행 구간의 커밋을 AI 에게 위임한다.**

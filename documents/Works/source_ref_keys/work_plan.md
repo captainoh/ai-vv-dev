@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-14
-status: draft
+status: closed
 tag: t501451381160
 ---
 
@@ -11,7 +11,7 @@ tag: t501451381160
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | `SyRS` 요구 신설 · SR-60<!--r482523573845--> 문장 · 052_reference.md §5.3.1<!--r270221909425--> «마커» · 051_checks.md §5.6<!--r111260224460--> · 190_doc_plain_ref.md §19<!--r960543003900--> · `scripts/check_docs.py` · `hooks/` |
-| **대기열** | [Q-255]<!--r718255832311--> |
+| **대기열** | [Q-255](../../Project_Task/completed_511_540/entry_2026-09-14_source_ref_keys.md)<!--r718255832311--> |
 | **진척** | [work_task.md](work_task.md)<!--r747775987945--> · 결과는 [walkthrough](walkthrough.md)<!--r852298860367--> |
 | **성격** | **조율형** — 자리가 넷이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 아래 «조율표» 절 |
 | **사슬** | `OCD` 흐름 변화만 확인 · `SyRS` **신설** · `SDD` **변경** — 층마다 멈춘다 |
@@ -115,6 +115,21 @@ tag: t501451381160
 | 대량 이행 — 762건에 열쇠 붙이기 | 한 세션을 넘는다 — [체계 §6.4]<!--r612884306329--> «별도 작업으로 열고 시점을 사용자에게 묻는다». J 에서 후속 항목으로 올린다 |
 | 출력 문자열 · 정규식 · 예시 · 시험 파일 | 기계도 사람도 열쇠를 넣지 않는다 — 죽은 번호만 고친다 |
 | 소스 자동 수정 | 2 «정한 것» |
+
+## 8. 결과 (2026-09-14)
+
+**기계가 소스 주석의 «숨은번호 없음» 과 «죽은 절 · 낡은 번호» 를 알리고, 사람·AI 가 붙인다.** 기계는 소스를 고치지 않는다.
+
+**판을 `v8.218` 로 올렸다**(I · 사용자 결정) — 착수 때 추정 «올림» 그대로다.
+
+| 단계 | 자리 |
+|:-:|---|
+| C · D | `SyRS` [SR-118]<!--r253011835071--> · `SDD` [DD-RM-52]<!--r118656983546--> · [doc_rules Phase 164](../../Implementation/documentation_system/doc_rules/feature_task/phase_164.md)<!--r758729908426--> |
+| E | [doc_checker Phase 228](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_228.md)<!--r465717781402--> |
+| F | [hooks Phase 158](../../Implementation/rule_monitoring/hooks/feature_task/phase_158.md)<!--r888407717634--> |
+| I | [v8.218](../../documentation_system/Changelog/change_log_2026-09-14_v8.218_source_ref_keys.md)<!--r992826432158--> |
+
+계획과 달라진 자리는 [walkthrough](walkthrough.md)<!--r852298860367--> 가 갖는다. 대량 이행은 `Q-257` 로 올렸다.
 
 ---
 

@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **뜻 어긋남 분석에서 «읽어서 판정할» 넷을 닫는다**(`Q-252`) | 🟡 진행 중 | [work_task](Works/semantic_drift_residue/work_task.md)<!--r230542356056--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

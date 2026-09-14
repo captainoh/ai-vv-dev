@@ -460,6 +460,7 @@ tag: t489237488650
 | `section_ref_recurrence` | [절이 이사해도 참조가 조용히 틀리지 않게 한다 — 결과](section_ref_recurrence/walkthrough.md)<!--r206632758990--> | 2026-09-13 |
 | `seed_output_check` | [seed 산출물 규격 검사](seed_output_check/walkthrough.md)<!--r122654047377--> | 2026-09-06 |
 | `self_defined_in_list` | [목록 항목의 「그 자리 정의」를 예외로 받는다](self_defined_in_list/walkthrough.md)<!--r475604036336--> | 2026-09-02 |
+| `semantic_drift_residue` | [뜻 어긋남 분석에서 «읽어서 판정할» 넷을 닫는다 — 결과](semantic_drift_residue/walkthrough.md)<!--r377822185255--> | 2026-09-14 |
 | `skeleton_result_pointer` | [골격 완료 보고의 «주소» 를 고쳤다](skeleton_result_pointer/walkthrough.md)<!--r494013555461--> | 2026-08-25 |
 | `skeleton_walkthrough_check` | [골격 완료 보고를 잴 것인가](skeleton_walkthrough_check/walkthrough.md)<!--r935111442651--> | 2026-08-23 |
 | `skill_layer_fill` | [스킬 층 설계 채우기](skill_layer_fill/walkthrough.md)<!--r163712675239--> | 2026-08-14 |

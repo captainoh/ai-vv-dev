@@ -92,7 +92,7 @@ def load_rules(paths: list[Path]) -> dict:
 #     공통 계약에서 A 를 재지 «않는다» — 남의 저장소 것이 정상이다(`.claude/skills/**`).
 #     고유 계약에서 B 를 재지 «않는다» — 그 저장소의 이름을 적는 것이 정상이다.
 
-# `000_<종류>_<project>.md` 관행 — `<project>` 는 저장소마다 다르다 (체계 §5.7.5).
+# `000_<종류>_<project>.md` 관행 — `<project>` 는 저장소마다 다르다 ([체계 §5.7.5]<!--r374691477882-->).
 PINNED_NAME = re.compile(r"\d{3}_[A-Za-z]+_[a-z0-9_]+\.md")
 
 

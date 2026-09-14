@@ -14,7 +14,7 @@
 
 어디에 쓰나
   `<module>/documents/module_task/completed_<구간>/entry_*.md`
-  구간 색인 `…/module_task/completed_<구간>.md` 는 **폴더 옆**에 선다(체계 §4.13.2).
+  구간 색인 `…/module_task/completed_<구간>.md` 는 **폴더 옆**에 선다([체계 §4.13.2]<!--r263143846134-->).
 
 링크는 어떻게 하나
   그 저장소 «안» 을 가리키면 상대경로를 다시 쓰고,
@@ -232,7 +232,7 @@ def run(root: Path, apply: bool) -> int:
         if apply:
             for d in sorted((p for p in base.rglob("*") if p.is_dir()), reverse=True):
                 if not any(d.iterdir()):
-                    d.rmdir()                         # 빈 폴더 금지 (체계 §2.1)
+                    d.rmdir()                         # 빈 폴더 금지 ([체계 §2.1]<!--r675127520621-->)
 
     if stale:
         for rel in stale:

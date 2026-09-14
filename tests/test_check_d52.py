@@ -98,11 +98,55 @@ def test_dart_line_comment(tmp_path):
     assert len(_run(tmp_path, "/// 체계 §4.3.1\n", name="tool.dart")) == 1
 
 
+def test_module_docstring_not_read_as_help_is_caught(tmp_path):
+    """Q-258 계획 5 표 2 — `__doc__` 를 안 읽는 모듈의 문서 문자열은 주석과 같은 자리다(대조군)."""
+    src = '"""도구.\n\n설계: 체계 §4.3.1\n"""\nimport argparse\nap = argparse.ArgumentParser(description="도구")\n'
+    assert [x.line for x in _run(tmp_path, src)] == [3]
+
+
+def test_powershell_block_without_help_keyword_is_caught(tmp_path):
+    """Q-258 계획 5 표 4 — 도움말 표지가 없는 `<# #>` 블록은 그대로 읽는다(대조군)."""
+    src = "<#\n  메모: 체계 §4.3.1\n#>\n"
+    assert [x.line for x in _run(tmp_path, src, name="tool.ps1")] == [2]
+
+
+def test_frozen_section_suggests_file_anchor_form(tmp_path):
+    """Q-258 계획 5 표 5 — 박제 문서의 절에는 닻을 새로 심지 않는다. 파일 닻 꼴을 권한다."""
+    old = tmp_path / "documents" / "Works" / "old_issue"
+    old.mkdir(parents=True)
+    (old / "work_plan.md").write_bytes(LF.join((
+        "---", "type: work_plan", "updated: 2026-09-01", "status: closed", "tag: t333333333333", "---", "",
+        "# 옛 계획", "", "## 3. 방안", "", "대조형이다.", "",
+    )).encode("utf-8"))
+    f = _run(tmp_path, "# 대조형으로 간다(work_plan.md §3)\n")
+    assert len(f) == 1
+    assert "<!--r333333333333-->" in f[0].message
+    assert "--mint" not in f[0].note
+
+
 # ── 조용하다 ───────────────────────────────────────────────────────────
 
 def test_output_string_is_silent(tmp_path):
     """계획 5 표 5 — 화면에 찍히는 문자열에는 숨은번호를 넣지 않는다."""
     assert _run(tmp_path, 'print("체계 §4.3.1 을 보라")\n') == []
+
+
+def test_module_docstring_read_as_help_is_silent(tmp_path):
+    """Q-258 계획 5 표 1 — `description=__doc__` 면 모듈 문서 문자열은 `--help` 화면에 찍힌다."""
+    src = '"""도구.\n\n설계: 체계 §4.3.1\n"""\nimport argparse\nap = argparse.ArgumentParser(description=__doc__)\n'
+    assert _run(tmp_path, src) == []
+
+
+def test_powershell_help_block_is_silent(tmp_path):
+    """Q-258 계획 5 표 3 — `.SYNOPSIS` 가 든 블록은 `Get-Help` 가 화면에 찍는다. 블록 밖 주석은 읽는다."""
+    src = "<#\n.SYNOPSIS\n  체계 §4.3.1 을 따른다\n#>\n# 체계 §4.3.1\n"
+    assert [x.line for x in _run(tmp_path, src, name="tool.ps1")] == [5]
+
+
+def test_kind_section_in_backticks_and_excluded_line_are_silent(tmp_path):
+    """Q-258 계획 5 표 6 — 종류의 절은 번호까지 백틱 · 이중 백틱 예시는 제외 표시(대조군)."""
+    src = "# `§2` 예정 표의 첫 칸\n# ``​`doc-work`​ §2.7`` 꼴 <!--tag:no_check,fixed-->\n"
+    assert _run(tmp_path, src) == []
 
 
 def test_multiline_output_string_is_silent(tmp_path):

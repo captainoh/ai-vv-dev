@@ -29,7 +29,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | **subtree 왕복이 «이미 담긴 갈림» 을 가르고 합류 기준점을 옮기게 한다** — 단독 쪽 커밋 하나에 가드가 막고, 풀면 우리가 보냈던 값과 충돌한다 | Phase 2(운용 흐름) — 사람 검토 대기 | [진척](Works/roundtrip_contained_divergence/work_task.md)<!--r934038521882--> |
-| **소스 주석에 쌓인 절 참조에 숨은번호를 붙인다** — `Q-257` 대량 이행 · 파일·폴더 묶음마다 한 커밋 | B 시범 끝 — C `gen_tags.py` 차례 | [진척](Works/source_ref_keys_migration/work_task.md)<!--r372937743449--> |
+| **소스 주석에 쌓인 절 참조에 숨은번호를 붙인다** — `Q-257` 대량 이행 · 파일·폴더 묶음마다 한 커밋 | D `check_docs.py` 끝 — E `hooks/` 차례 | [진척](Works/source_ref_keys_migration/work_task.md)<!--r372937743449--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

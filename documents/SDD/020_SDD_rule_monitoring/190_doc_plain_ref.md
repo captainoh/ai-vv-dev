@@ -132,7 +132,7 @@ source: [scripts/check_docs.py, hooks/doc_check_notice.py]
 
 **닻 없는 절도 운다** — `--plant-anchors` 는 파일 닻만 심지만, `--mint` 로 번호를 받아 사람·AI 가 절 닻을 심을 수 있다.
 
-### 19.4 조용한 자리
+### 19.4 조용한 자리 [SDD_RM §19.4]<!--t316012727914-->
 
 | 자리 | 왜 |
 |---|---|

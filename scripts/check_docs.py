@@ -6008,7 +6008,7 @@ def check_asset_doc_paths(doc: Doc, root: Path,
                           docs: str = "documents") -> list[Finding]:
     """D47 배포되는 자산의 «파일» 지목이 열쇠가 없거나 죽었다 (SR-106 · DD-RM-37).
 
-    🔴 침묵해야 하는 자리가 넷이다(SDD §16.4.1) —
+    🔴 침묵해야 하는 자리가 넷이다([SDD_RM §16.4.1]<!--r398201415710-->) —
        폴더 지목 · 플레이스홀더 · 밖 저장소 · 닻이 없는 파일.
        넷을 안 거르면 오탐이 대상을 넘어서 검사가 그 자리에서 죽는다.
     🔴 «경고» 다 — 약속은 「조용히 지나가지 않는다」이지 「막는다」가 아니다.
@@ -6050,12 +6050,12 @@ def check_asset_doc_paths(doc: Doc, root: Path,
     return out
 
 
-# ── 평문 절 참조 판독기 (SDD §19 · DD-RM-49 · 2026-09-13) ─────────────────────
+# ── 평문 절 참조 판독기 ([SDD_RM §19]<!--r960543003900--> · DD-RM-49 · 2026-09-13) ─────────────────────
 # 🔴 `검사 R2`(가리킨 절이 있나)와 `검사 D22`(숨은번호가 붙었나)가 «같은» 판독기를 쓴다.
 #    한쪽만 넓히면 다른 쪽이 그 꼴을 못 본다 — `R2` 가 표지 사전의 낱말 뒤만 읽어
 #    파일 링크 뒤의 죽은 번호를 못 본 것이 바로 그 갈래였다(2026-09-13 실측).
 # 🔴 «못 풀면 침묵» 이 뼈대다 — 파일명 모양의 낱말이 풀리지 않으면 그 뒤 `§N` 을
-#    자기 절로 넘기지 «않는다». 넘기면 `SDD_tag_tool §13` 이 «자기 §13» 으로 읽혀
+#    자기 절로 넘기지 «않는다». 넘기면 `SDD_tag_tool §13` 이 «`자기 §13`» 으로 읽혀
 #    새 검사가 가장 먼저 내는 알림이 틀린 알림이 된다.
 
 #: 종류 표지 → «자기 문서의 종류» 로 인정하는 `type`. 비어 있으면 늘 침묵한다.
@@ -6157,7 +6157,7 @@ def _node_folders(root_str: str, docs: str) -> dict:
 
 
 def _space_of_path(root: Path, docs: str, here: Path) -> tuple:
-    """그 파일의 번호 공간 — 한 파일, 또는 «절 노드» 폴더의 진입점과 조각 전부 (SDD §19.2)."""
+    """그 파일의 번호 공간 — 한 파일, 또는 «절 노드» 폴더의 진입점과 조각 전부 ([SDD_RM §19.2]<!--r923014578080-->)."""
     here = Path(here).resolve()
     nodes = _node_folders(str(root), docs)
     folder = None
@@ -6201,7 +6201,7 @@ def _ref_live(files: tuple, num: str) -> bool | None:
 
 
 def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[PlainRef]:
-    """숨은번호 없이 절을 가리킨 참조 — 적은 꼴과 무관하게 (SDD §19.1 · 체계 §5.3.1).
+    """숨은번호 없이 절을 가리킨 참조 — 적은 꼴과 무관하게 ([SDD_RM §19.1]<!--r426441778768--> · [체계 §5.3.1]<!--r813540782699-->).
 
     읽는 꼴: 표지 뒤 · 파일 링크 뒤 · 파일 이름 뒤 · 종류 표지 뒤 · 표지 없는 자기 절 · `이 문서` 뒤.
     조용한 자리: 기록 행 · 제목 줄 · 번호까지 백틱 안 · 링크 표시 글자 안 · `no_check` · 이미 열쇠가 있다.
@@ -6303,7 +6303,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
             if inside(keyed) or ka:
                 # 🔴 열쇠 붙은 참조도 «앞 참조» 가 된다 — `[체계 §5.2]<!--r…-->·§4.4` 의 둘째는 체계다
                 #    (재표본 2026-09-13 · 종전에는 이어짐이 끊겨 자기 절로 넘겼다).
-                # 🔴 «열쇠가 먼저» 문서를 정한다 (2026-09-14 · SDD §19.1 · Q-251) — 닻이 사는 파일 → 표지.
+                # 🔴 «열쇠가 먼저» 문서를 정한다 (2026-09-14 · [SDD_RM §19.1]<!--r426441778768--> · Q-251) — 닻이 사는 파일 → 표지.
                 #    2026-09-14 전에는 맨 열쇠의 끝을 번호 끝으로 잡고 앞머리를 표지로만 찾아,
                 #    `SyRS §1<!--r…-->~§3` · `[SDD_RM §19.1]<!--r…-->~§19.3` 의 뒤 번호를 자기 절로 넘겼다.
                 span = next(((s2, e) for s2, e in keyed if s2 <= a < e), None)
@@ -6357,7 +6357,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
 
 def check_body_section_keys(doc: Doc, root: Path,
                             docs: str = "documents") -> list[Finding]:
-    """D22 갱신형 본문의 절 참조에 열쇠가 없다 (체계 §5.3.1 · SDD §19 · DD-RM-49).
+    """D22 갱신형 본문의 절 참조에 열쇠가 없다 ([체계 §5.3.1]<!--r813540782699--> · [SDD_RM §19]<!--r960543003900--> · DD-RM-49).
 
     `D16` 과 «근거» 가 다르다 — 저쪽은 기록 행이라 번호를 고칠 수 «없어» 다리를 남기고,
     이쪽은 고칠 수 있지만 `--sync-refs` 의 자동 유지 «밖» 에 남는 것이 문제다.
@@ -6368,7 +6368,7 @@ def check_body_section_keys(doc: Doc, root: Path,
     🔴 가리킨 절이 **없으면** 조용하다 — `R2` 의 몫이다. 두 번 울면 하나를 오탐으로 판정한다.
     """
     if doc.lifecycle != UPDATE:
-        return []                         # 박제·누적은 「손댈 때 함께」(체계 §6.4)
+        return []                         # 박제·누적은 「손댈 때 함께」([체계 §6.4]<!--r612884306329-->)
     if (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
         return []                         # 손으로 고치는 자리가 아니다
     groups: dict = {}
@@ -6406,7 +6406,7 @@ MARKER_DEF = re.compile(MARKER.pattern + ".{0,6}=")   # 볼드 표시를 사이�
 def _anchor_files(root_str: str) -> dict:
     """절 닻의 번호 → 그 닻이 사는 파일들(풀린 경로).
 
-    🔴 훑기는 하나다 (2026-09-14 · SDD §19.1) — `D17` 은 번호만, 판독기는 «열쇠가 정한 문서» 를 쓴다.
+    🔴 훑기는 하나다 (2026-09-14 · [SDD_RM §19.1]<!--r426441778768-->) — `D17` 은 번호만, 판독기는 «열쇠가 정한 문서» 를 쓴다.
        두 벌로 훑으면 자리 목록이 갈린다. 파일이 둘 이상인 번호는 부르는 쪽이 «못 푼다» 로 읽는다.
     """
     root = Path(root_str)
@@ -6433,7 +6433,7 @@ def _anchor_numbers(root: Path) -> frozenset:
 
 
 def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
-    """D17·D18 마커 — 번호가 사전에 있나 · 그 블록에 정의 줄이 있나 (체계 §5.3.1 · v8.120).
+    """D17·D18 마커 — 번호가 사전에 있나 · 그 블록에 정의 줄이 있나 ([체계 §5.3.1]<!--r813540782699--> · v8.120).
 
     🔴 «펜스 안» 만 본다. 마커는 숨을 수 없는 자리의 표기이고, 펜스 밖에서는
        형태 2~4 를 쓴다. 밖의 `Tag[r…]` 는 정의 줄이거나 그 표기를 «설명하는» 글이다.
@@ -6468,7 +6468,7 @@ def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
 
 
 SRC_DIRS_DEFAULT = ("scripts", "hooks", "install")
-OUT_OF_LIST_MIN = 10   # 목록 «밖» 소스가 이보다 적으면 알리지 않는다 (SDD §5.4 실측)
+OUT_OF_LIST_MIN = 10   # 목록 «밖» 소스가 이보다 적으면 알리지 않는다 ([SDD_RM §5.4]<!--r159520905471--> 실측)
 SRC_SKIP = ("node_modules", ".git", "__pycache__", "cache", "output",
             ".venv", "build", ".dart_tool", "tests", "documents")
 
@@ -6487,7 +6487,7 @@ def src_dirs(root: Path) -> tuple:
     return SRC_DIRS_DEFAULT
 
 def src_dir_origins(root: Path) -> dict[str, str]:
-    """`src_dirs` 가 «어디서 왔나» — `--print-config` 의 출처 열 (SR-72 · SDD §5.3).
+    """`src_dirs` 가 «어디서 왔나» — `--print-config` 의 출처 열 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
 
     🔴 `src_dirs` 의 반환형을 바꾸지 «않는다» — `anchor_origins` 와 같은 근거다.
        읽는 쪽이 여럿이라 반환형을 건드리면 남의 검사가 함께 깨진다.
@@ -6496,7 +6496,7 @@ def src_dir_origins(root: Path) -> dict[str, str]:
                          else ORIGIN_DEFAULT)}
 
 
-# ── 언어 표 — 소스를 읽는 검사가 «함께» 쓴다 (SR-19 · SDD §2) ──────────────
+# ── 언어 표 — 소스를 읽는 검사가 «함께» 쓴다 (SR-19 · [SDD_RM §2]<!--r711883871262-->) ──────────────
 #   🔴 확장자를 코드 «안» 에 흩어 두면 언어가 늘 때마다 찾아 고쳐야 하고,
 #      빠뜨리면 검사가 «조용히 꺼진다». 실물: `install/` 은 SRC_DIRS 에 있는데
 #      `.py` 가 0개라 R3 가 `.ps1` 세 파일을 한 번도 안 봤다(2026-08-28).
@@ -6674,7 +6674,7 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
        2026-08-05 에 `D3` 가 목록 파일 개명으로 같은 꼴로 꺼진 적이 있다.
     🔴 2026-09-10 까지 `R4` 로 냈다 — 한 코드가 «뜻이 다른 셋» 을 싣고 있었고
        등재처는 심볼 쪽만 정의해, 화면의 코드를 규격에서 찾으면 다른 설명이 나왔다.
-       래칫이 셋을 «합산» 하던 것이 더 조용한 갈래다(`SDD` §2.3).
+       래칫이 셋을 «합산» 하던 것이 더 조용한 갈래다([SDD_RM §2.3]<!--r132571989905-->).
     """
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
@@ -6710,7 +6710,7 @@ REQUIRED_CONFIGS = (
 
 
 def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
-    """D35 갖춰야 할 것이 빠졌나 ([SR-76] · `SDD` §5.5 · 2026-09-01).
+    """D35 갖춰야 할 것이 빠졌나 ([SR-76] · [SDD_RM §5.5]<!--r806728040674--> · 2026-09-01).
 
     🔴 «존재» 만 잰다 — `.gitattributes` 의 옳은 범위는 저장소마다 다르다.
        이 저장소는 전체이고 `md_to_video` 는 `documents/**` 뿐이다.
@@ -6743,7 +6743,7 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
     return out
 
 
-# ── D46 규격버전이 «밀렸나» (SR-99 · SDD §5.8 · DD-RM-31 · 2026-09-08) ────────
+# ── D46 규격버전이 «밀렸나» (SR-99 · [SDD_RM §5.8]<!--r416328829223--> · DD-RM-31 · 2026-09-08) ────────
 #   🔴 설정을 두지 않는다 — 이 검사기가 규격 저장소 «안» 에 살고 `scripts/` 는
 #      배포되지 않으므로, 그 저장소가 없으면 이 검사 자체가 없다(SR-84 와 같은 방식).
 SPEC_LOG_REL = "documents/documentation_system/Changelog"
@@ -6765,7 +6765,7 @@ def spec_versions() -> list:
 
 
 def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
-    """D46 규격버전이 «밀렸나» (SR-99 · SDD §5.8 · DD-RM-31).
+    """D46 규격버전이 «밀렸나» (SR-99 · [SDD_RM §5.8]<!--r416328829223--> · DD-RM-31).
 
     🔴 «열쇠가 없으면 침묵한다» — 그 자리는 `D35` 가 짚는다(SR-91).
        두 번 울면 신호가 갉힌다.
@@ -6801,7 +6801,7 @@ def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
 
 
 def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
-    """R6 소스가 «목록 밖» 에 있다 ([SR-75] · `SDD` §5.4).
+    """R6 소스가 «목록 밖» 에 있다 ([SR-75] · [SDD_RM §5.4]<!--r159520905471-->).
 
     🔴 2026-09-10 까지 `R4` 로 냈다 — 갈라 낸 근거는 `check_lang_coverage` 와 같다.
 
@@ -6838,7 +6838,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
 
 
 def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
-    """R3 소스의 절 참조가 «죽은 절» 을 가리키거나, 숨은번호가 붙었는데 «보이는 번호» 가 낡았다 (체계 §5.3.1 · SyRS SR-60).
+    """R3 소스의 절 참조가 «죽은 절» 을 가리키거나, 숨은번호가 붙었는데 «보이는 번호» 가 낡았다 ([체계 §5.3.1]<!--r813540782699--> · SyRS SR-60).
 
     소스 주석·docstring 은 그 코드가 «어느 규격을 따르는지» 밝히는 자리다.
     곁에 사전이 없어 사람이 열쇠로 조회할 수 없으므로, 절이 이사하면
@@ -7023,7 +7023,7 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
     return out
 
 
-# ── R4: 문서가 «없는 코드 심볼» 을 가리킨다 (SR-46 · SDD §2) ──────────────
+# ── R4: 문서가 «없는 코드 심볼» 을 가리킨다 (SR-46 · [SDD_RM §2]<!--r711883871262-->) ──────────────
 #   🔴 `R3` 의 «거울상» 이다 — 저쪽은 소스 → 문서 절, 이쪽은 문서 → 코드 심볼.
 SYM_SPAN = re.compile(r"`([^`\n]{2,60})`")
 SYM_SHAPES = (
@@ -7120,7 +7120,7 @@ def check_doc_symbols(root: Path, docs_dir: Path,
     return out
 
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
-    """R2 가리키는 절이 그 문서에 없다 (체계 §5.3.1 · SDD §19 · DD-RM-49).
+    """R2 가리키는 절이 그 문서에 없다 ([체계 §5.3.1]<!--r813540782699--> · [SDD_RM §19]<!--r960543003900--> · DD-RM-49).
 
     제외 — 박제 문서 · 변경이력 구역 · 코드 펜스 · 백틱 안 ·
            변경이력 «색인»(생성물이자 로그의 사본) · `Project_Task` 완료 구역.
@@ -7134,7 +7134,7 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
     if doc.frozen_lines or doc.name == "CHANGELOG.md":
         return []
     if (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
-        return []                         # 🔴 `D22` 와 같은 면제 (2026-09-14 · SDD §19.4) — 사전의 별명 글자는 참조가 아니다
+        return []                         # 🔴 `D22` 와 같은 면제 (2026-09-14 · [SDD_RM §19.4]<!--r316012727914-->) — 사전의 별명 글자는 참조가 아니다
     done = _completed_zone(doc)
     bad: dict = {}
     for r in plain_section_refs(doc, root, docs):
@@ -7160,7 +7160,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
        한 파일만 보고는 판정할 수 없고, 억지로 넣으면 파일을 고칠 때마다
        무관한 경고가 따라붙어 «경보 피로»가 된다.
 
-    is_new — 방금 «만들어진» 문서인가. 참이면 박제·누적 면제를 끈다(SDD §2.3).
+    is_new — 방금 «만들어진» 문서인가. 참이면 박제·누적 면제를 끈다([SDD_RM §2.3]<!--r132571989905-->).
        판정은 부르는 쪽이 한다 — 이 함수는 git 을 모른다.
     """
     th = th or Thresholds()
@@ -7193,7 +7193,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_readability(doc, th)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
-    # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · SDD §19.7 · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
+    # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
     #    종전에는 저장소 전체 검사에서만 돌아 쓴 그 순간에 알 길이 없었다.
     out += check_body_section_keys(doc, root)
     out += check_circle_emphasis(doc)
@@ -7481,7 +7481,7 @@ def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
 
 
 def find_doc_roots(root: Path, docs: str) -> list[Path]:
-    """`<docs>/` 를 가진 «부모» 경로를 유도한다. subtree 를 흡수하면 여럿이 된다(체계 §2.2).
+    """`<docs>/` 를 가진 «부모» 경로를 유도한다. subtree 를 흡수하면 여럿이 된다([체계 §2.2]<!--r730113140384-->).
 
     🔴 **목록을 선언하지 않는다** — 흡수·제거할 때마다 갈라진다(작업 원칙 WP-21).
     🔴 **git 이 아는 파일만** 본다 — `node_modules`·`vendor`·`.venv` 안의 `documents` 를
@@ -7549,7 +7549,7 @@ def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
     print()
 
 
-# ── 경고 기준선 — 「늘었는가」를 잡는다 (SDD §5.2) ───────────────────────────
+# ── 경고 기준선 — 「늘었는가」를 잡는다 ([SDD_RM §5.2]<!--r571050023468-->) ───────────────────────────
 
 BASELINE_NAME = ".doc_warnings.json"     # 🔴 «생성물» 이다. 사람이 쓰는 .doccheck.json 과 섞지 않는다
 
@@ -7580,9 +7580,9 @@ def load_baseline(root: Path, docs: str) -> dict[str, int] | None:
 
 
 def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
-    """기준선과 견준다. 늘었으면 1 (SDD §5.2).
+    """기준선과 견준다. 늘었으면 1 ([SDD_RM §5.2]<!--r571050023468-->).
 
-    🔴 여기서 기준선을 «쓰지 않는다» — 자동 갱신은 검증이 아니라 우회다(`SDD` §4.2 「거짓 신선」).
+    🔴 여기서 기준선을 «쓰지 않는다» — 자동 갱신은 검증이 아니라 우회다([SDD_RM §4.2]<!--r317732756789--> 「거짓 신선」).
     """
     now, base = count_warnings(findings), load_baseline(root, docs)
     if base is None:
@@ -7726,7 +7726,7 @@ def main() -> int:
     else:
         report(findings, root, args.docs)
 
-    # 경고 기준선 — 기본 모드에서만 본다 (SDD §5.2).
+    # 경고 기준선 — 기본 모드에서만 본다 ([SDD_RM §5.2]<!--r571050023468-->).
     #   🔴 --file 은 한 파일만 보므로 저장소 총계를 판정할 수 없고,
     #      --all-roots 는 루트마다 기준선이 갈린다. 좁게 시작한다.
     grew = 0

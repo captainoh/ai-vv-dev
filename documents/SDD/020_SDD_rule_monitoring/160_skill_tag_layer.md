@@ -111,7 +111,7 @@ source: [scripts/check_docs.py, scripts/gen_tags.py, manifest.yaml, install/inst
 | **파일 지목**에 열쇠가 없다 | **`검사 D47`** — 이 절 |
 | 파일 지목이 **죽은 이름**이다 | 〃 |
 
-### 16.4.1 침묵해야 하는 자리 넷
+### 16.4.1 침묵해야 하는 자리 넷 [SDD_RM §16.4.1]<!--t398201415710-->
 
 | 자리 | 왜 |
 |---|---|

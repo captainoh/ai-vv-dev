@@ -388,7 +388,7 @@ tag: t299259570106
 | Q-251 | `405856716323` | Q-251 |  | 수동 | [entry_2026-09-14_ref_reader_misreads.md](Project_Task/completed_511_540/entry_2026-09-14_ref_reader_misreads.md) | (파일) | 7 |
 | Q-252 | `334231163307` | Q-252 |  | 수동 | [entry_2026-09-14_semantic_drift_residue.md](Project_Task/completed_511_540/entry_2026-09-14_semantic_drift_residue.md) | (파일) | 4 |
 | Q-253 | `815878869510` | Q-253 |  | 수동 | [entry_2026-09-14_rename_mode_absorb.md](Project_Task/completed_511_540/entry_2026-09-14_rename_mode_absorb.md) | (파일) | 2 |
-| Q-254 | `519143637182` | Q-254 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-254 | `519143637182` | Q-254 |  | 수동 | [entry_2026-09-14_seed_truthful.md](Project_Task/completed_511_540/entry_2026-09-14_seed_truthful.md) | (파일) | 1 |
 | Q-255 | `718255832311` | Q-255 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -911,7 +911,7 @@ tag: t299259570106
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](Project_Task/completed_481_510.md) | (파일) | 31 |
-| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](Project_Task/completed_511_540.md) | (파일) | 13 |
+| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](Project_Task/completed_511_540.md) | (파일) | 14 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-edition §10 | `583815238523` | doc-edition |  | 자동 | [SKILL.md](../skills/doc-edition/SKILL.md) | 10. subtree 를 품었으면 — 양방향이다 | 2 |
@@ -1446,7 +1446,7 @@ tag: t299259570106
 | phase_06 | `955806639440` |  |  | 수동 | [phase_06.md](Implementation/skills/doc_procedure/feature_task/phase_06.md) | (파일) | 3 |
 | phase_06 | `979709252411` |  |  | 수동 | [phase_06.md](Implementation/documentation_system/doc_rules/feature_task/phase_06.md) | (파일) | 2 |
 | phase_06_phase_candidate | `724246464008` |  |  | 수동 | [phase_06_phase_candidate.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_06_phase_candidate.md) | (파일) | 2 |
-| phase_07 | `189434838864` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/seed_tool/feature_task/phase_07.md) | (파일) | 2 |
+| phase_07 | `189434838864` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/seed_tool/feature_task/phase_07.md) | (파일) | 3 |
 | phase_07 | `253807689126` |  |  | 수동 | [phase_07.md](Implementation/tag_tool/gen_tags/feature_task/phase_07.md) | (파일) | 2 |
 | phase_07 | `588579989662` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/doc_rules/feature_task/phase_07.md) | (파일) | 1 |
 | phase_07 | `679339673640` |  |  | 수동 | [phase_07.md](Implementation/skills/doc_procedure/feature_task/phase_07.md) | (파일) | 3 |
@@ -2240,7 +2240,7 @@ tag: t299259570106
 | walkthrough | `915952297444` |  |  | 수동 | [walkthrough.md](Works/surface_review_timeout/walkthrough.md) | (파일) | 6 |
 | walkthrough | `915979491079` |  |  | 수동 | [walkthrough.md](Works/skill_tag_layer/walkthrough.md) | (파일) | 6 |
 | walkthrough | `921902869894` |  |  | 수동 | [walkthrough.md](Works/check_desc_from_code/walkthrough.md) | (파일) | 8 |
-| walkthrough | `923299276981` |  |  | 수동 | [walkthrough.md](Works/new_repo_settings/walkthrough.md) | (파일) | 6 |
+| walkthrough | `923299276981` |  |  | 수동 | [walkthrough.md](Works/new_repo_settings/walkthrough.md) | (파일) | 5 |
 | walkthrough | `924743680334` |  |  | 수동 | [walkthrough.md](Works/print_config_facts/walkthrough.md) | (파일) | 8 |
 | walkthrough | `926061867421` |  |  | 수동 | [walkthrough.md](Works/type_status_enforcement/walkthrough.md) | (파일) | 4 |
 | walkthrough | `931047404365` |  |  | 수동 | [walkthrough.md](Works/doc_consistency_sweep/walkthrough.md) | (파일) | 8 |

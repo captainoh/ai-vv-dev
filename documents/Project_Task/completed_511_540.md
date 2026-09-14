@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 523 | 2026-09-14 | [seed 가 심은 README 와 대기열이 거짓을 말하지 않게 했다](completed_511_540/entry_2026-09-14_seed_truthful.md)<!--r519143637182--> | — |
 | 522 | 2026-09-14 | [규칙이 바뀐 뒤 남은 옛 서술을 규격에 맞추고, 회수된 `session` 키를 검사기가 짚게 했다](completed_511_540/entry_2026-09-14_semantic_drift_residue.md)<!--r334231163307--> | — |
 | 521 | 2026-09-14 | [`gen_tags --rename` 을 `--sync-refs` 로 흡수해 사람 칸과 기록 행을 지키게 했다](completed_511_540/entry_2026-09-14_rename_mode_absorb.md)<!--r815878869510--> | — |
 | 520 | 2026-09-14 | [새 장치·새 project 에서 설정과 Tag 가 실행 순서 안에서 서게 했다](completed_511_540/entry_2026-09-14_new_repo_settings.md)<!--r839037694176--> | — |

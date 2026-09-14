@@ -34,7 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs,
                         directives, directive_spans, fence_mask,   # noqa: E402 — 판정의 정본은 저쪽이다
                         link_text_spans, mask_spans, strip_code_spans,
-                        load as cd_load, _number_space as cd_number_space)
+                        load as cd_load, _number_space as cd_number_space,
+                        section_marks as cd_section_marks,
+                        SECTION_NUM_PAT as cd_section_num_pat)
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -579,7 +581,25 @@ PREFIX_REF = re.compile(
     r"(<!--r\d{12,}-->)?")
 
 
-SEC_NO = re.compile(r"^(\d+(?:\.\d+)*)")
+def _mark_key_ref(root: Path) -> "re.Pattern | None":
+    """`체계` 밖 절 표지 뒤의 «맨 열쇠 꼴» — 그룹은 `PREFIX_REF` 와 같은 다섯이고 열쇠가 «필수» 다.
+
+    🔴 표지 낱말은 검사기의 표지 사전을 읽는다(저장소가 넓힌 것 포함) — 리터럴로 두면 갈린다.
+    🔴 `체계` 는 `PREFIX_REF` 가, `이 문서` 는 자기 절이라 빼 둔다 — 옮기면 앞머리를 채운 자기 절이 된다.
+    🔴 대괄호 «안» 에서 시작하지 않는다 — `[SyRS §1]<!--r…-->` 는 이미 별명 꼴이다.
+    """
+    marks = [k for k in cd_section_marks(root) if k not in ("체계", "이 문서")]
+    if not marks:
+        return None
+    alt = "|".join(re.escape(k) for k in sorted(marks, key=len, reverse=True))
+    return re.compile(r"(?<![\w가-힣\[])((?:" + alt + r")\s*(?:\*\*)?§)(\d+(?:\.\d+)*)"
+                      r"(?:(\[[^\]\n]+\])(\([^)\n]*\))?)?"
+                      r"(<!--r\d{12,}-->)")
+
+
+# 🔴 번호 뒤에 점 · 공백 · 끝이 와야 절번호다 (2026-09-14 · SDD_tag_tool §2 · Q-251) —
+#    번호 조각은 검사기의 것을 가져다 쓴다(`HEADING_NUM` 과 한 벌). `2단계 준비` 에 `§2` 를 붙이면 검사와 사전이 갈린다.
+SEC_NO = re.compile("^" + cd_section_num_pat)
 
 
 def make_aliases(anchors: list[dict], dead: list) -> None:
@@ -779,7 +799,7 @@ def section_index(anchors: list[dict]) -> tuple[dict, dict]:
     for a in anchors:
         if not a["file"].startswith("documentation_system/"):
             continue
-        m = re.match(r"^(\d+(?:\.\d+)*)", a["section"])
+        m = SEC_NO.match(a["section"])     # 별명 절번호와 같은 규칙 (2026-09-14)
         if not m:
             continue
         sec, num, alias = m.group(1), a["num"], a["alias"]
@@ -818,8 +838,10 @@ def _at(want: str, here: str, prefix: str) -> str:
        재고, «밖» 이면 루트까지 거슬러 올라간 접두를 앞에 붙인다.
        종전에는 밖이면 사전 값을 그대로 써서 `skills/` 의 링크가 매번 되돌아갔다
        (`검사 E3` 15건 — 사람이 고쳐도 다음 실행에 덮였다).
+    🔴 밖에서 이은 경로는 «정규화한다» (2026-09-14 · SDD_tag_tool §6 · Q-251) —
+       잇기만 하면 `skills/` 를 가리킬 때 `../../documents/../skills/…` 가 남는다.
     """
-    return posixpath.join(prefix, want) if prefix else (
+    return posixpath.normpath(posixpath.join(prefix, want)) if prefix else (
         posixpath.relpath(want, here) if here else want)
 
 
@@ -932,6 +954,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
     targets = [d for d in (root / n for n in SYNC_DIRS) if d.is_dir()]
     if not targets:
         return [], []
+    mark_key = _mark_key_ref(root)
     changed: list[str] = []
     dead: list[str] = []
     seen_paths: set = set()
@@ -1046,10 +1069,26 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   if m.group(0) == want:
                       continue                  # 이미 맞다 — 멱등
                   edits.append((m.start(), m.end(), want))
+              # 🔴 `체계` 밖 표지 뒤의 맨 열쇠 꼴도 별명 꼴로 옮긴다 (2026-09-14 · SDD_tag_tool §2 · Q-251).
+              #    열쇠가 «있는» 꼴만이다 — 열쇠로 조회하므로 추론이 아니다. `by_num` 은 체계 닻만 담아
+              #    여기서는 전 닻의 `by_alias` 로 찾는다. 못 찾으면 건드리지 않는다(`검사 D15` 의 몫).
+              #    2026-09-14 전에는 `체계` 하나만 옮겨 `SyRS §1<!--r…-->` 가 본문에 굳었다.
+              mk_spans = []
+              for m in (mark_key.finditer(line) if mark_key else ()):
+                  if any(a <= m.start() < b for a, b in code):
+                      continue
+                  key = m.group(5)[len("<!--r"):-len("-->")]
+                  alias = (by_alias or {}).get(key)
+                  if not alias:
+                      continue
+                  mk_spans.append((m.start(), m.end()))
+                  want = f"[{alias}]{m.group(4) or ''}<!--r{key}-->"
+                  if m.group(0) != want:
+                      edits.append((m.start(), m.end(), want))
               if by_alias:
                   # 순수 참조 — 접두가 붙은 자리는 위에서 통째로 다시 쓰므로 피한다.
                   #   이 갈래가 `--rename` 을 흡수한다(4개 폴더 전부가 대상이다).
-                  taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)]
+                  taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)] + mk_spans
                   edits += _realias(line, by_alias, taken, by_self, space)
               # 🔴 (2) 사전 파악 — 남의 링크 «표시 글자» 안에서 시작하는 편집을 버린다
               #    (`SDD` §7.4). 갈래마다 막지 «않는» 이유는 §7.10 대안 A 가 갖는다 —

@@ -40,6 +40,8 @@ source:
 
 ## 변경이력
 
+- **2026-09-14** — [Phase 82](feature_task/phase_82.md)<!--r543488766449--> — 열쇠 붙은 별명을 문서 검사와 **같은 함수**로 읽는다 — 숨은번호가 표지 거리를 먹지 않는다(`Q-251`).
+
 - **2026-09-03** — Phase 8 의 「`hook H2` 사각지대 — `session_handoff/`」가 **해소됐다.** Phase 를 새로 열지 않았다 — 재개 문서가 저장소 안으로 오면서 그 항목이 그대로 닫혔다. 경위는 [`handoff_relocation`](../../../Works/handoff_relocation/walkthrough.md)<!--r563530290716--> 가 갖는다.
 
 - **2026-08-22** — **[Phase 81](feature_task/phase_81.md)<!--r131938746520-->** — 펜스 판정을 `check_docs` 에서 가져온다.

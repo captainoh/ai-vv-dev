@@ -3883,6 +3883,10 @@ def check_tags(root: Path, docs_dir: Path,
             for m in TAG_ALIAS_KEY.finditer(line):
                 if PATHED_REF.search(m.group(0)):
                     continue
+                # 🔴 앞머리 빈 별명(`[§N]`)은 세지 않는다 (2026-09-14 · SDD §13.2 · SR-117) —
+                #    문서마다 «자기» 절을 가리키므로 번호 여럿이 규격이다. 세면 규격 꼴을 쓸수록 알림이 는다.
+                if m.group(1).startswith("§"):
+                    continue
                 by_alias.setdefault(m.group(1), set()).add(m.group(2))
             ok = {(m.group(1), m.group(2)) for m in TAG_OK.finditer(line)}
             for m in TAG_BAD.finditer(line):
@@ -4710,7 +4714,12 @@ SECTION_MARKS = ("체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "
 # 🔴 들여쓴 제목도 절이다 (2026-09-02 · Q-193) — 소비자가 셋이다:
 #    `R1` 자기 절 예외 · `R2` 대상 절 목록 · `D22` 닻 조회. 앞 둘은 지적을 줄이고
 #    `D22` 만 늘리는 쪽인데, 전량 확장 사본에서 네 저장소 `D22` 변화가 0이었다.
-HEADING_NUM = re.compile(r"^ {0,3}#{1,6}\s+(\d+(?:\.\d+)*)")
+# 🔴 번호 뒤에 점 · 공백 · 줄 끝이 와야 절이다 (2026-09-14 · 체계 §5.3.1 · SDD §19.2 · Q-251) —
+#    `### 2단계` · `### 1-1.` · `### 3.9b` 를 절로 읽어 없는 `§N` 이 산 것처럼 지나갔다.
+#    이스케이프한 점(`## 1\. 제목`)은 점이다.
+#    🔴 번호 조각은 «한 벌» 이다 — 생성기의 `SEC_NO` 가 이 조각을 가져다 쓴다. 사본을 두면 사전의 별명과 검사가 갈린다.
+SECTION_NUM_PAT = r"(\d+(?:\.\d+)*)(?:\\?\.)?(?=\s|$)"
+HEADING_NUM = re.compile(r"^ {0,3}#{1,6}\s+" + SECTION_NUM_PAT)
 
 # ── 표지 사전을 «저장소가» 넓힌다 (SR-77 · SDD §5.6) ─────────────────
 #   🔴 상수(REF_CLASSES·SECTION_MARKS)를 «바꾸지» 않는다 — 부르는 쪽이 둘이라
@@ -4828,6 +4837,26 @@ def strip_tags(s: str) -> str:
        markdown 지식을 넣으면 다른 데서 쓸 때 조용히 틀린다.
     """
     return TAG_HIDDEN.sub("", s)
+
+
+# 열쇠가 바로 뒤에 붙은 별명(+경로) — 닻·참조를 가리지 않는다. 열쇠 자체는 구간에 넣지 않는다.
+KEYED_ALIAS = re.compile(r"\[[^\[\]\n]*\](?:\([^)\n]*\))?(?=<!--[tr]\d{12,}-->)")
+
+
+def keyed_alias_view(s: str) -> tuple[str, list[tuple[int, int]]]:
+    """숨은 번호를 뺀 줄과, 그 줄에서 «열쇠 붙은 별명» 이 차지하는 구간 (체계 §5.6 `R1` 예외 7).
+
+    🔴 문서 검사(`R1`·`D51`)와 답변 검사가 «같은 함수» 를 쓴다 (2026-09-14 · SDD §3.2 · Q-251).
+       답변 쪽만 숨은번호를 안 지워 뒤 번호의 표지 거리를 먹은 적이 있다 — 사본을 두면 다시 갈린다.
+    🔴 구간은 «찾는 글자» 에서만 비운다. 표지를 «읽는 글자» 에는 남긴다 —
+       `[체계 §5.2]<!--r…-->·§4.4` 의 둘째는 별명 안의 `체계` 로 표지를 얻는다.
+    """
+    spans = [(m.start(), m.end()) for m in KEYED_ALIAS.finditer(s)]
+    cuts = [(m.start(), m.end()) for m in TAG_HIDDEN.finditer(s)]
+
+    def shift(p: int) -> int:
+        return p - sum(e - b for b, e in cuts if e <= p)
+    return TAG_HIDDEN.sub("", s), [(shift(a), shift(b)) for a, b in spans]
 
 
 # 🔴 자기 판 번호 면제를 2026-08-02 에 없앴다 — 근거: Analysis/self_reference_marker_policy.md
@@ -5382,12 +5411,14 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
     for i, line in _live_lines(doc):
         # 🔴 숨은 번호는 «보이지 않는» 것이라 표지 거리(LOOKBACK)를 먹으면 안 된다.
         #    2026-08-18 실측: `체계 §2.1[적용범위]<!--r675…-->` 뒤의 §1.3 이 밀려 걸렸다.
-        line = strip_tags(line)
+        # 🔴 열쇠 붙은 별명 «안» 은 찾지 않는다 (2026-09-14 · 체계 §5.6 예외 7 · Q-251) —
+        #    앞머리는 사전이 채운 값이다. `[doc-work §2.7]<!--r…-->` · `[H3코드환기]<!--r…-->` 가 걸렸다.
+        line, keyed = keyed_alias_view(line)
         bare = strip_quote(line)
         if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29 예외 2)
             continue
         # 지칭어를 «찾는» 대상 — 백틱 안은 표기 예시라 비운다. 길이는 유지한다(인덱스 공유)
-        text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+        text = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), keyed)
         # 표지를 «읽는» 대상 — 백틱 문자만 지운다. `SDD` 도 표지로 인정한다
         marked = line.replace("`", " ")
         hits: list[str] = []
@@ -5450,10 +5481,10 @@ def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
             continue                              # `R1` 과 같다 — 박제는 안 본다
         mine, defined = own_sections(doc), own_identifiers(doc)
         for _i, line in _live_lines(doc):
-            line = strip_tags(line)
+            line, keyed = keyed_alias_view(line)  # `R1` 과 같다 — 열쇠 붙은 별명 안은 후보가 아니다
             if strip_quote(line).startswith("|"):
                 continue                          # 표는 헤더가 표지 노릇을 한다
-            text = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)
+            text = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), keyed)
             marked = line.replace("`", " ")
             for name, pat, marks, _w in classes:
                 for mt in pat.finditer(text):
@@ -6029,6 +6060,7 @@ KIND_TYPES = {"SDD": ("sdd",), "OCD": ("ocd",), "MRS": ("mrs",),
 PLAIN_SEC = re.compile(r"§(\d+(?:\.\d+)*)")
 _KEYED_SPAN = re.compile(r"\[[^\[\]\n]*\](?:\([^)\n]*\))?<!--r\d{12,}-->")
 _KEY_AFTER = re.compile(r"`?<!--r\d{12,}-->")
+_KEY_NUM = re.compile(r"<!--r(\d{12,})-->")
 _LINK_TAIL = re.compile(r"\]\(([^)#\s]+\.md)\)(?:<!--r\d{12,}-->)?[`*]{0,2}\s*\(?[`*]{0,2}$")
 _KIND_TAIL = re.compile(r"(?<![\w가-힣])[`*]{0,2}(SDD|OCD|MRS|ADR|계획서|명세)[`*]{0,2}\s*\(?[`*]{0,2}$")
 _NAME_TAIL = re.compile(r"(?<![\w.\-/])[`*]{0,2}((?:\.{1,2}/)*[A-Za-z0-9_][\w.\-/]*)[`*]{0,2}\s*\(?[`*]{0,2}$")
@@ -6183,6 +6215,8 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
     def resolve(kind: str, key: str, num: str) -> tuple | None:
         if kind == "self":
             return self_space()
+        if kind == "space":
+            return _space_of_path(root, docs, Path(key))   # 열쇠가 정한 문서 — 조각이면 그 번호 공간 전부
         if kind == "file":
             # 🔴 진입점을 가리키면 «그 설계» 다 — 조각은 그 파일만 본다(링크가 틀린 조각이면 알린다)
             nodes = _node_folders(rs, docs)
@@ -6230,12 +6264,23 @@ def plain_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Pl
                 if _SEC_ONLY_CELL.match(cell):
                     prev = None
                     continue
-            if inside(keyed) or _KEY_AFTER.match(line, m.end()):
+            ka = None if inside(keyed) else _KEY_AFTER.match(line, m.end())
+            if inside(keyed) or ka:
                 # 🔴 열쇠 붙은 참조도 «앞 참조» 가 된다 — `[체계 §5.2]<!--r…-->·§4.4` 의 둘째는 체계다
                 #    (재표본 2026-09-13 · 종전에는 이어짐이 끊겨 자기 절로 넘겼다).
-                sp_end = next((e for s2, e in keyed if s2 <= a < e), m.end())
+                # 🔴 «열쇠가 먼저» 문서를 정한다 (2026-09-14 · SDD §19.1 · Q-251) — 닻이 사는 파일 → 표지.
+                #    2026-09-14 전에는 맨 열쇠의 끝을 번호 끝으로 잡고 앞머리를 표지로만 찾아,
+                #    `SyRS §1<!--r…-->~§3` · `[SDD_RM §19.1]<!--r…-->~§19.3` 의 뒤 번호를 자기 절로 넘겼다.
+                span = next(((s2, e) for s2, e in keyed if s2 <= a < e), None)
+                sp_end = span[1] if span else ka.end()
+                kn = _KEY_NUM.search(line[span[0]:span[1]] if span else ka.group(0))
+                hit = _anchor_files(rs).get(kn.group(1)) if kn else None
                 lm2 = label_tail.search(line[:a])
-                prev = ("label", lm2.group(1), lm2.group(1), sp_end, "표지") if lm2 else None
+                if hit and len(hit) == 1:
+                    head = (line[span[0] + 1:a] if span else (lm2.group(1) if lm2 else "")).strip(" `*")
+                    prev = ("space", hit[0], head or Path(hit[0]).stem, sp_end, "표지")
+                else:
+                    prev = ("label", lm2.group(1), lm2.group(1), sp_end, "표지") if lm2 else None
                 continue
             pre = line[:a]
             if prev is not None and _CONT_SEG.match(line[prev[3]:a]):
@@ -6319,18 +6364,29 @@ MARKER_DEF = re.compile(MARKER.pattern + ".{0,6}=")   # 볼드 표시를 사이�
 
 
 @lru_cache(maxsize=None)
-def _anchor_numbers_cached(root_str: str) -> frozenset:
-    """저장소에 심긴 닻의 번호 전부 — D17 이 마커를 대조한다."""
+def _anchor_files(root_str: str) -> dict:
+    """절 닻의 번호 → 그 닻이 사는 파일들(풀린 경로).
+
+    🔴 훑기는 하나다 (2026-09-14 · SDD §19.1) — `D17` 은 번호만, 판독기는 «열쇠가 정한 문서» 를 쓴다.
+       두 벌로 훑으면 자리 목록이 갈린다. 파일이 둘 이상인 번호는 부르는 쪽이 «못 푼다» 로 읽는다.
+    """
     root = Path(root_str)
     pat = re.compile("<!--t(" + chr(92) + "d{12,})-->")
-    out: set = set()
+    out: dict = {}
     for sub in ("documents", "skills", "profiles", "directives"):
         d = root / sub
         if not d.is_dir():
             continue
         for f in d.rglob("*.md"):
-            out.update(pat.findall(f.read_text(encoding="utf-8", errors="replace")))
-    return frozenset(out)
+            for num in pat.findall(f.read_text(encoding="utf-8", errors="replace")):
+                out.setdefault(num, set()).add(str(f.resolve()))
+    return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
+@lru_cache(maxsize=None)
+def _anchor_numbers_cached(root_str: str) -> frozenset:
+    """저장소에 심긴 닻의 번호 전부 — D17 이 마커를 대조한다."""
+    return frozenset(_anchor_files(root_str))
 
 
 def _anchor_numbers(root: Path) -> frozenset:
@@ -6808,6 +6864,8 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
     """
     if doc.frozen_lines or doc.name == "CHANGELOG.md":
         return []
+    if (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
+        return []                         # 🔴 `D22` 와 같은 면제 (2026-09-14 · SDD §19.4) — 사전의 별명 글자는 참조가 아니다
     done = _completed_zone(doc)
     bad: dict = {}
     for r in plain_section_refs(doc, root, docs):

@@ -50,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_docs import (          # noqa: E402  — 지표 정의의 정본은 저쪽이다
     BOLD, REF_CLASSES, SECTION_MARKS, SECTION_REF, TERM_WIDTH, workspace_marks,
     LOOKBACK, Thresholds, count_cells, display_width, fence_mask, strip_quote, strip_tags,
+    keyed_alias_view, mask_spans,
 )
 
 
@@ -118,14 +119,19 @@ def measure(text: str, root: Path | None = None) -> dict:
         s = strip_quote(line)
         if s.startswith("|"):                  # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29)
             continue
-        clean = re.sub(r"`[^`]*`", "", line)
+        # 🔴 문서 검사와 «같은 함수» 로 읽는다 (2026-09-14 · SDD §3.2 · Q-251) —
+        #    숨은번호를 빼고(표지 거리를 먹지 않게), 열쇠 붙은 별명 «안» 은 찾지 않는다.
+        #    2026-09-14 전에는 이 층만 숨은번호를 안 지워 `[체계 §5.2]<!--r…-->·§4.4` 의 둘째가 표지를 잃었다.
+        s2, keyed = keyed_alias_view(line)
+        clean = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), s2), keyed)
+        marked = s2.replace("`", " ")
         for _name, pat, marks, want in classes:
             for m in pat.finditer(clean):
-                pre = clean[max(0, m.start() - back):m.start()]
+                pre = marked[max(0, m.start() - back):m.start()]
                 if not any(k in pre for k in marks):
                     bare.append(f"{m.group(0)} → {want} 꼴로")
         for m in SECTION_REF.finditer(clean):
-            pre = clean[max(0, m.start() - back):m.start()]
+            pre = marked[max(0, m.start() - back):m.start()]
             if any(k in pre for k in sec_marks) or ".md" in pre or pre.rstrip().endswith(")"):
                 continue
             bare.append(f"{m.group(0)} → 어느 문서의 절인지 밝힌다")

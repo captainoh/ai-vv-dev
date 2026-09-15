@@ -389,7 +389,7 @@ tag: t185390181258
 | Q-237 | `106305042779` | Q-237 |  | 수동 | [entry_2026-09-10_doc_work_section_order.md](../Project_Task/completed_481_510/entry_2026-09-10_doc_work_section_order.md) | (파일) | 1 |
 | Q-238 | `608684730927` | Q-238 |  | 수동 | [entry_2026-09-10_edition_bump_reach.md](../Project_Task/completed_481_510/entry_2026-09-10_edition_bump_reach.md) | (파일) | 2 |
 | Q-239 | `754146079223` | Q-239 |  | 수동 | [entry_2026-09-11_hangul_count_candidate.md](../Project_Task/completed_481_510/entry_2026-09-11_hangul_count_candidate.md) | (파일) | 1 |
-| Q-240 | `436028118558` | Q-240 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-240 | `436028118558` | Q-240 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-242 | `251125752874` | Q-242 |  | 수동 | [entry_2026-09-10_edition_multi_root.md](../Project_Task/completed_481_510/entry_2026-09-10_edition_multi_root.md) | (파일) | 1 |
 | Q-243 | `377223143142` | Q-243 |  | 수동 | [entry_2026-09-10_module_task_head_table.md](../Project_Task/completed_481_510/entry_2026-09-10_module_task_head_table.md) | (파일) | 1 |
 | Q-244 | `184949997369` | Q-244 |  | 수동 | [entry_2026-09-11_answered_by_forms.md](../Project_Task/completed_481_510/entry_2026-09-11_answered_by_forms.md) | (파일) | 1 |
@@ -416,7 +416,7 @@ tag: t185390181258
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 29 |
+| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 30 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `788597774391` |  |  | 수동 | [README.md](README.md) | (파일) | 79 |
 | README | `806028383998` |  |  | 수동 | [README.md](Decisions/README.md) | (파일) | 33 |
@@ -629,7 +629,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 14 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 569 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 571 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 12 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
@@ -933,6 +933,7 @@ tag: t185390181258
 | change_log_2026-09-15_v8.221_trace_id_never_deleted | `313434308384` |  |  | 수동 | [change_log_2026-09-15_v8.221_trace_id_never_deleted.md](Changelog/change_log_2026-09-15_v8.221_trace_id_never_deleted.md) | (파일) | 2 |
 | change_log_2026-09-15_v8.222_unresolved_source_key | `941329236857` |  |  | 수동 | [change_log_2026-09-15_v8.222_unresolved_source_key.md](Changelog/change_log_2026-09-15_v8.222_unresolved_source_key.md) | (파일) | 1 |
 | change_log_2026-09-15_v8.223_test_comment_refs | `852558440601` |  |  | 수동 | [change_log_2026-09-15_v8.223_test_comment_refs.md](Changelog/change_log_2026-09-15_v8.223_test_comment_refs.md) | (파일) | 1 |
+| check_docs_repeat_cost | `411637033967` |  |  | 수동 | [check_docs_repeat_cost.md](../Analysis/check_docs_repeat_cost.md) | (파일) | 2 |
 | claude_memory_system | `827585985672` |  |  | 수동 | [claude_memory_system.md](../Reference/claude_memory_system.md) | (파일) | 8 |
 | claude_memory_system §1 | `866107789794` | claude_memory_system |  | 자동 | [claude_memory_system.md](../Reference/claude_memory_system.md) | 1. `MEMORY.md` 는 저장소가 아니라 색인이다 | 1 |
 | claude_memory_system §3 | `737100514401` | claude_memory_system |  | 자동 | [claude_memory_system.md](../Reference/claude_memory_system.md) | 3. 2단 로딩 — 무엇이 언제 읽히나 | 1 |
@@ -967,7 +968,7 @@ tag: t185390181258
 | completed_421_450 | `504423574835` |  |  | 수동 | [completed_421_450.md](../Project_Task/completed_421_450.md) | (파일) | 31 |
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
-| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 25 |
+| completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 26 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-edition §10 | `583815238523` | doc-edition |  | 자동 | [SKILL.md](../../skills/doc-edition/SKILL.md) | 10. subtree 를 품었으면 — 양방향이다 | 2 |
@@ -1376,6 +1377,7 @@ tag: t185390181258
 | entry_2026-09-13_section_ref_recurrence | `595393381531` |  |  | 수동 | [entry_2026-09-13_section_ref_recurrence.md](../Project_Task/completed_511_540/entry_2026-09-13_section_ref_recurrence.md) | (파일) | 2 |
 | entry_2026-09-14_h11_coordination_registered | `328502052298` |  |  | 수동 | [entry_2026-09-14_h11_coordination_registered.md](../Project_Task/completed_511_540/entry_2026-09-14_h11_coordination_registered.md) | (파일) | 1 |
 | entry_2026-09-14_roundtrip_contained_divergence | `565481394483` |  |  | 수동 | [entry_2026-09-14_roundtrip_contained_divergence.md](../Project_Task/completed_511_540/entry_2026-09-14_roundtrip_contained_divergence.md) | (파일) | 1 |
+| entry_2026-09-15_check_docs_repeat_cost | `349854484018` |  |  | 수동 | [entry_2026-09-15_check_docs_repeat_cost.md](../Project_Task/completed_511_540/entry_2026-09-15_check_docs_repeat_cost.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 9 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 1 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -2338,7 +2340,7 @@ tag: t185390181258
 | walkthrough | `934405676416` |  |  | 수동 | [walkthrough.md](../Works/completed_section_rollover/walkthrough.md) | (파일) | 4 |
 | walkthrough | `934678701839` |  |  | 수동 | [walkthrough.md](../Works/foldered_doc_spec/walkthrough.md) | (파일) | 7 |
 | walkthrough | `935111442651` |  |  | 수동 | [walkthrough.md](../Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 4 |
-| walkthrough | `936186881824` |  |  | 수동 | [walkthrough.md](../Works/check_parallelism/walkthrough.md) | (파일) | 5 |
+| walkthrough | `936186881824` |  |  | 수동 | [walkthrough.md](../Works/check_parallelism/walkthrough.md) | (파일) | 6 |
 | walkthrough | `950149107789` |  |  | 수동 | [walkthrough.md](../Works/declaration_kind_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `952925789406` |  |  | 수동 | [walkthrough.md](../Works/absence_declaration_spec/walkthrough.md) | (파일) | 5 |
 | walkthrough | `954932310576` |  |  | 수동 | [walkthrough.md](../Works/source_key_resolution/walkthrough.md) | (파일) | 5 |

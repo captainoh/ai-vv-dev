@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-14
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-15** — [Phase 230](feature_task/phase_230.md)<!--r696573028133--> — 제목의 추적 ID 를 정의·인용으로 갈라 정의처 닻(`검사 D53`)과 인용 참조 Tag(`검사 D54`)를 알린다 · `검사 D10` 이 선언 표의 없는 설계 이름을 말한다. `implements` 에 [DD-RM-54]<!--r104840435013--> 를 더했다.
 
 - **2026-09-14 (5차)** — [Phase 229](feature_task/phase_229.md)<!--r549173926983--> — `검사 D52` 가 화면에 찍히는 주석(`__doc__` 로 읽히는 모듈 문서 문자열 · PowerShell 도움말 블록)을 빼고, 박제 문서의 닻 없는 절에는 «`--mint`» 대신 파일 닻 꼴을 권한다. 요구·설계 항목은 그대로다([SR-118]<!--r253011835071--> · [DD-RM-52]<!--r118656983546-->).
 

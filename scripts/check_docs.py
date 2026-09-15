@@ -2093,6 +2093,7 @@ UNIVERSAL_CODES = (
     "D46",                 # 저장소 «상태» — 문서 계열과 무관하다
     "D47",                 # 배포되는 «자리» 로 거른다 — 문서 계열이 아니다
     "D52",                 # 소스를 본다 — 문서 계열과 무관하다
+    "D54",                 # 인용은 어느 문서에나 산다 — 박제·누적도 본다
 )
 
 
@@ -2109,6 +2110,7 @@ def _code_types() -> dict:
         "D26": frozenset({"ocd"}),
         "D48": frozenset({"syrs"}),   # 요구 소제목의 필수 항목 — D26 의 짝이다
         "D50": frozenset({"syrs"}),   # 요구를 표 행으로 적었다 — D48 의 짝이다
+        "D53": frozenset(CHAIN_TYPES),   # 정의처는 사슬 문서에만 산다 — D54 의 짝이다
         # 🔴 저장소 «전체» 를 보고 문서 지도에 찍는다 — 계열로 답할 수 없다
         "D51": ANY_TYPE,
         # 🔴 `D49` 는 «계열이 없다» — 규격 문서 하나를 재므로 층에 안 매인다.
@@ -2923,6 +2925,15 @@ def decl_designs(root: Path, docs: str = "documents") -> dict:
 def _design_key(doc: Doc) -> str:
     """설계 진입점의 «이름» — `§4.2` 둘째 칸이 이 값을 쓴다."""
     return doc.rel.split("/")[-1][:-3]
+
+
+def _unknown_design_names(root: Path, docs: str = "documents") -> list:
+    """`§4.2` 둘째 칸 중 어느 설계 문서 이름과도 맞지 않는 것 ([SDD_RM §10.8]<!--r914058460555-->)."""
+    named = {d for per in decl_designs(root, docs).values() for d in per}
+    if not named:
+        return []
+    stems = {f.stem for f in (Path(root) / docs).rglob("*.md") if _doc_type(str(f)) == "sdd"}
+    return sorted(named - stems)
 
 
 def decl_mapping(doc: Doc, root: Path, docs: str = "documents") -> dict:
@@ -5135,10 +5146,19 @@ def check_chain(doc: Doc, root: Path = None,
         rows = upper_of(doc, pre, root, docs) if root else _upper_ids(doc, pre)
         mine = {x for x in items if x.startswith(pre)}   # 계열 밖은 위에서 이미 지적했다
         if not rows:
-            out.append(Finding("D10", doc.rel, 1,
-                               "`implements` 는 있는데 «이행 선언» 이 없다 — "
-                               "`Traceability.md` §4 에 그 행이 0이다",
-                               "어느 항목이 그 상위를 받는지 §4 에 적는다 (체계 §4.4.2)"))
+            # 🔴 표가 있어도 «어느 설계» 칸이 옛 이름이면 0 이 된다 — 원인을 함께 말한다
+            #    ([SDD_RM §10.8]<!--r914058460555-->). 이름은 고치지 않는다 — 옛 이름이 어느 파일인지는 개명 이력이 안다.
+            unknown = _unknown_design_names(root, docs) if root and kind == "sdd" else []
+            if unknown:
+                out.append(Finding("D10", doc.rel, 1,
+                                   "`implements` 는 있는데 «이행 선언» 이 없다 — 표에 이 저장소에 없는 "
+                                   "설계 이름이 있다: " + " · ".join(f"«{n}»" for n in unknown[:MISMATCH_SHOW]),
+                                   "«어느 설계» 칸은 파일 이름(확장자 뺀 것)으로 적는다 (SDD_RM §10.8)"))
+            else:
+                out.append(Finding("D10", doc.rel, 1,
+                                   "`implements` 는 있는데 «이행 선언» 이 없다 — "
+                                   "`Traceability.md` §4 에 그 행이 0이다",
+                                   "어느 항목이 그 상위를 받는지 §4 에 적는다 (체계 §4.4.2)"))
         elif mine != rows:
             # 🔴 어느 쪽이 옳은지 판정하지 «않는다» — 다른 것만 알린다 (SR-28 · [체계 §4.4.2]<!--r399211200371-->).
             gap = []
@@ -6432,6 +6452,121 @@ def _anchor_numbers(root: Path) -> frozenset:
     return _anchor_numbers_cached(str(root))
 
 
+# 추적 ID — 계열 다섯 ([SDD_RM §13.13]<!--r104840435013--> 13.13.1 · DD-RM-54).
+#   🔴 앞뒤 경계는 «영문자·숫자·하이픈·`[`» 다 — 한글 조사가 붙어도(`SR-17을`) 읽는다.
+#      `[` 뒤는 이미 별명 안이다(닻 · 참조 Tag).
+TRACE_ID = re.compile(r"(?<![A-Za-z0-9_\-\[])(MRS-\d+|OC-\d+|SR-\d+|IT-\d+|DD-[A-Za-z][A-Za-z0-9]*-\d+)"
+                      r"(?![A-Za-z0-9_\-])")
+# 정의 계열 — 문서 종류가 정한다(13.13.2). `sdd` 는 «제목 끝 괄호» 라 자리 규칙이 다르다.
+TRACE_DEF_HEAD = {"mrs": "MRS-", "ocd": "OC-", "syrs": "SR-", "test": "IT-"}
+TRACE_HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.*)$")
+#   🔴 주석 안을 `[^<>]*` 로 막는다 — `.*?` 면 앞의 참조 Tag 에서 시작해 끝 괄호까지 삼킨다.
+TRACE_TAIL = re.compile(r"(?:\s*(?:\[[^\[\]\n]*\](?:\([^)\n]*\))?)?<!--[^<>]*-->)+\s*$")
+TRACE_REF_ALIAS = re.compile(r"\[([^\[\]\n]+)\](?:\([^)\n]*\))?<!--r\d{12,}-->")
+
+
+@lru_cache(maxsize=None)
+def _id_anchor_numbers(root_str: str) -> dict:
+    """추적 ID → 그 ID 를 별명으로 한 절 닻의 번호들.
+
+    🔴 알림에 «붙일 표기» 를 보이는 데만 쓴다 — 참조를 푸는 입력이 아니다(ADR-DS-0020).
+       `_anchor_files` 와 같은 자리를 훑는다 — 자리 목록이 갈리면 한쪽만 번호를 찾는다.
+    """
+    root = Path(root_str)
+    pat = re.compile(r"\[([^\[\]\n]+)\]<!--t(\d{12,})-->")
+    out: dict = {}
+    for sub in ("documents", "skills", "profiles", "directives"):
+        d = root / sub
+        if not d.is_dir():
+            continue
+        for f in d.rglob("*.md"):
+            for alias, num in pat.findall(f.read_text(encoding="utf-8", errors="replace")):
+                key = alias.strip().strip("`~* ")
+                if TRACE_ID.fullmatch(key):
+                    out.setdefault(key, set()).add(num)
+    return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
+def _trace_definition(kind: str, text: str) -> tuple[str, int] | None:
+    """제목 글에서 «정의» 인 ID 와 그 자리 — 없으면 None (13.13.2).
+
+    🔴 모양만 보지 않는다 — 계열과 자리가 «둘 다» 맞아야 정의다.
+       모양으로만 세면 다섯 중 넷이 변경로그 제목이나 코드 블록 안 인용이었다(2026-09-14).
+    """
+    if kind in TRACE_DEF_HEAD:
+        m = re.match(r"[~*`\s]*(" + TRACE_ID.pattern + r")[~*`]*\s*·", text)
+        if m and m.group(1).startswith(TRACE_DEF_HEAD[kind]):
+            return m.group(1), m.start(1)
+        return None
+    if kind == "sdd":
+        body = TRACE_TAIL.sub("", text)
+        m = re.search(r"\(([^()]*)\)\s*$", body)
+        if not m:
+            return None
+        ids = list(TRACE_ID.finditer(m.group(1)))
+        if ids and ids[-1].group(1).startswith("DD-"):
+            return ids[-1].group(1), m.start(1) + ids[-1].start(1)
+    return None
+
+
+def check_trace_id_headings(doc: Doc, root: Path,
+                            docs: str = "documents") -> list[Finding]:
+    """D53 정의처에 닻이 없다 · D54 인용에 참조 Tag 가 없다 ([SR-122]<!--r747599549951--> · [SR-123]<!--r886363611705--> · DD-RM-54).
+
+    🔴 박제·누적도 본다 — `check_body_section_keys`(D22)의 조용한 자리를 빌리지 «않는다».
+       굳은 문서의 옛 꼴이 본보기로 남아 AI 가 따라 쓴다(2026-09-15 사용자 결정).
+       빼는 것은 코드 블록 · `tag:no_check` · 생성물뿐이다(13.13.3).
+    🔴 쓰지 않는다 — 붙일 표기를 알림에 보이는 데서 멈춘다([SR-59]<!--r646308525683-->).
+    """
+    kind = (doc.frontmatter.get("type") or "").strip()
+    if kind in GENERATED_INDEX_TYPES:
+        return []
+    numbers = None
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines):
+        if i < doc.fm_end or doc.in_fence[i]:
+            continue
+        hm = TRACE_HEADING.match(line)
+        if not hm:
+            continue
+        spans = directive_spans(line, "no_check")
+        if spans is None:
+            continue
+        text, off = hm.group(1), hm.start(1)
+        found = [m for m in TRACE_ID.finditer(text)
+                 if not any(a <= off + m.start(1) < b for a, b in spans)]
+        if not found:
+            continue
+        definition = _trace_definition(kind, text)
+        keyed = {a.strip().strip("`~* ") for a in TRACE_REF_ALIAS.findall(line)}
+        cited: list[str] = []
+        for m in found:
+            tid = m.group(1)
+            if definition and (tid, m.start(1)) == definition:
+                if not re.search(r"<!--t\d{12,}-->", line):
+                    out.append(Finding(
+                        "D53", doc.rel, i + 1,
+                        f"추적 ID 를 정의한 제목에 닻이 없다: {tid}",
+                        f"`gen_tags.py --mint 1` 로 번호를 받아 제목 끝에 `[{tid}]<!--t번호-->` 를 심는다 "
+                        "(SDD_RM §13.13)"))
+            elif tid not in keyed and tid not in cited:
+                cited.append(tid)
+        if not cited:
+            continue
+        if numbers is None:
+            numbers = _id_anchor_numbers(str(root))
+        shown = []
+        for tid in cited[:MISMATCH_SHOW]:
+            nums = numbers.get(tid, ())
+            shown.append(f"[{tid}]<!--r{nums[0]}-->" if len(nums) == 1 else tid)
+        out.append(Finding(
+            "D54", doc.rel, i + 1,
+            "추적 ID 를 인용한 제목에 참조 Tag 가 없다: " + " · ".join(shown),
+            "보인 표기로 그 ID 를 바꾼다 — 번호가 안 보이면 정의처의 닻을 찾거나 먼저 심는다 "
+            "(SDD_RM §13.13)"))
+    return out
+
+
 def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
     """D17·D18 마커 — 번호가 사전에 있나 · 그 블록에 정의 줄이 있나 ([체계 §5.3.1]<!--r813540782699--> · v8.120).
 
@@ -7251,6 +7386,7 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
     # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
     #    종전에는 저장소 전체 검사에서만 돌아 쓴 그 순간에 알 길이 없었다.
     out += check_body_section_keys(doc, root)
+    out += check_trace_id_headings(doc, root)
     out += check_circle_emphasis(doc)
     f = name_finding(root, target)          # W10 — 이름은 파일 하나로 판정된다
     if f:
@@ -7302,6 +7438,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
         findings += check_body_section_keys(doc, root, docs)
+        findings += check_trace_id_headings(doc, root, docs)
         findings += check_asset_doc_paths(doc, root, docs)
         findings += check_circle_emphasis(doc)
         findings += check_markers(doc, anchors)
@@ -7430,7 +7567,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -7490,6 +7627,8 @@ CODE_DESC = {
     "D50": "요구를 표 행으로 적었다 (소제목 절이다)",
     "D51": "표지 사전에 없는 «되풀이 앞말» 이 있다",
     "D52": "소스 주석의 절 참조에 숨은번호가 없다",
+    "D53": "추적 ID 를 정의한 제목에 닻이 없다",
+    "D54": "추적 ID 를 인용한 제목에 참조 Tag 가 없다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

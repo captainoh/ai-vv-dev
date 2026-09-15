@@ -79,7 +79,7 @@ tag: t187771420433
 | 단계 | 무엇 | 자리 |
 |:-:|---|---|
 | **D** | 설계 — Tag 무결성 판정 · 대상 좁히기 · D10 메시지 | `SDD_rule_monitoring` (이 폴더가 기록) |
-| **F** | 검사기 — 새 검사 · D10 메시지 · 시험 · 기준선 | `doc_checker` 새 Phase(열 때 링크) |
+| **F** | 검사기 — 새 검사 · D10 메시지 · 시험 · 기준선 | [`doc_checker` Phase 230](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_230.md)<!--r696573028133--> |
 | **G** | 규격 — «적는 자리» · 본보기 · 검사 표 | `doc_rules` 새 Phase(열 때 링크) |
 | **H** | skill — `doc-sdd` «설계 항목 ID» · `doc-verify` 코드 표 | `doc_procedure` 새 Phase(열 때 링크) |
 | A · B · C · E · I · J | 착수 · 운용 · 요구 · 재현 시험 · 판 올림 · 마감 | **여기**(이 폴더) |

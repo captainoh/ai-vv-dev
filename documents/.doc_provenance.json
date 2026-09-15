@@ -133,7 +133,7 @@
     "skills/doc-seed/SKILL.md": "fc8f0cc8f34bb9075eda2c644a893f8afeaad1dddfd5d06a7b88e3eed1b4324e",
     "skills/doc-ocd/SKILL.md": "b2b7d3b163a8e4161a6e7a17bd35f979aec178a309a6c88fe80c2b634c8b3847",
     "skills/doc-syrs/SKILL.md": "624a075b4094bbda789f89ad657e4bccd3602f8c9d17d01ab7ae84b86809e0e7",
-    "skills/doc-sdd/SKILL.md": "750c3ebd58d5ddc931e69b4a82c4b7f5890c211bb1a1c24c950e24364d61af4b",
+    "skills/doc-sdd/SKILL.md": "822886fd9a99f2f6d8fb78b8e414ff633ecb22c500c618fcabf5d41ffb7fee23",
     "skills/doc-edition/SKILL.md": "c3c55b3ee0e2eb464a31e4393533fa0ff3aa0dd91d703eb5d1c6d444a506cd05"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
@@ -255,7 +255,7 @@
     "documents/documentation_system/README.md": "6b43f8178994d47efd2b40b1bc6c2ce1f2ca247e5ff4bb44fe3ef57842f76f88",
     "documents/documentation_system/020_scope.md": "da22873df02a681df0fc5216fdb26d45cd7ccd872aeee6024a45abc7e1de7a83",
     "documents/documentation_system/042_non_chain.md": "45bb10f9a24587bc439c4f7fc78da43f1b35f4f0488b67d76e6b8f15dd454fa2",
-    "documents/documentation_system/050_format.md": "d3bd6d7a3dc6b99447c55fcb1d34d832e3fccf56640b3a3bc6c3324c69a22c27",
+    "documents/documentation_system/050_format.md": "3e3cd84822333e69a841ffe7e2a21a15ef5cae70a07ca7b63f32f3fbfde9dc0b",
     "documents/documentation_system/070_traceability.md": "b4169427bc8449058f372974c79b6887984a995af86b687357181a595a70d753"
   },
   "documents/SDD/050_SDD_tag_tool.md": {
@@ -272,7 +272,7 @@
     "documents/documentation_system/040_documents.md": "0cc987ac6962341221e5b8e35f9a8a0c843ea0eec44865cc78d6db20efaa81c4",
     "documents/documentation_system/041_chain.md": "1b0ecd7deb97f1c45e2ebdc54bbc9f32006e9f3e35a62fd07fcbeed45fe21670",
     "documents/documentation_system/042_non_chain.md": "45bb10f9a24587bc439c4f7fc78da43f1b35f4f0488b67d76e6b8f15dd454fa2",
-    "documents/documentation_system/050_format.md": "d3bd6d7a3dc6b99447c55fcb1d34d832e3fccf56640b3a3bc6c3324c69a22c27"
+    "documents/documentation_system/050_format.md": "3e3cd84822333e69a841ffe7e2a21a15ef5cae70a07ca7b63f32f3fbfde9dc0b"
   },
   "documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md": {
     "scripts/check_docs.py": "51851f50549802534b4815aa2487bd24036beb2cccc8f8aeeb5e8faaba126cda",

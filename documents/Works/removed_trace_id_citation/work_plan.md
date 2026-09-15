@@ -10,7 +10,7 @@ tag: t420826386292
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 130_tag_integrity.md §13.13<!--r104840435013--> · 041_chain.md §4.4<!--r426141148480--> · `skills/doc-sdd/SKILL.md` «설계 항목 ID» · `scripts/check_docs.py` |
+| **변경 대상** | 130_tag_integrity.md §13.13<!--r104840435013--> · 050_format.md §5.2.5<!--r619387331328--> «설계 항목 ID» · `052_reference.md` «인용한 제목에는 참조 Tag 를 단다» · `skills/doc-sdd/SKILL.md` «설계 항목 ID» · `scripts/check_docs.py` |
 | **대기열** | [Q-260]<!--r209384907598--> — 이 작업으로 **닫는다** |
 | **진척** | [work_task.md](work_task.md)<!--r791626248735--> · 결과는 [walkthrough](walkthrough.md)<!--r833107935191--> |
 | **성격** | **조율형** — 자리가 넷이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 3절 |
@@ -63,8 +63,8 @@ tag: t420826386292
 | 단계 | 무엇 | 자리 |
 |:-:|---|---|
 | **D** | 설계 — 번호가 안 보일 때의 처방 · 합친 꼴 | `SDD_rule_monitoring` (이 폴더가 기록) |
-| **E** | 규격 — 설계 항목 철회 꼴 · 계열 범위 | `doc_rules` Phase (그때 최신 번호 + 1) |
-| **E** | skill — `doc-sdd` «설계 항목 ID» 에 철회 행 | `doc_procedure` Phase (그때 최신 번호 + 1) |
+| **E** | 규격 — 설계 항목 철회 꼴 · 계열 범위 | [`doc_rules` Phase 167](../../Implementation/documentation_system/doc_rules/feature_task/phase_167.md)<!--r868151899366--> |
+| **E** | skill — `doc-sdd` «설계 항목 ID» 에 철회 행 | [`doc_procedure` Phase 204](../../Implementation/skills/doc_procedure/feature_task/phase_204.md)<!--r598701075485--> |
 | **F** | 검사기 — `검사 D54` 알림 처방 · 시험 | `doc_checker` Phase (그때 최신 번호 + 1) |
 | A · B · C · G · H | 착수 · 재현 시험 · 요구 판정 · 판 판정 · 마감 | **여기**(이 폴더) |
 
@@ -114,6 +114,8 @@ tag: t420826386292
 ---
 
 ## 변경이력
+
+- **2026-09-15 (3차)** — 「변경 대상」 의 규격 자리를 `041_chain.md` 에서 `050_format.md` 설계 항목 ID 표와 `052_reference.md` 인용 규칙으로 바로잡고, 조율표 E 에 Phase 둘을 이었다.
 
 - **2026-09-15 (2차)** — 1절 끝에 `SyRS` 를 열지 않는 근거를 적고, 재현 시험 결과를 5절에 채웠다.
 

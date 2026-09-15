@@ -28,7 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **설계에서 걷힌 추적 ID 를 인용한 제목이 번호를 받게 한다** — `Q-260` · 설계 항목 ID 도 지우지 않고 철회 꼴로 남긴다 | C 요구 판정 — 사람 검토 대기 | [진척](Works/removed_trace_id_citation/work_task.md)<!--r791626248735--> |
+| **설계에서 걷힌 추적 ID 를 인용한 제목이 번호를 받게 한다** — `Q-260` · 설계 항목 ID 도 지우지 않고 철회 꼴로 남긴다 | D 설계 — 사람 검토 대기 | [진척](Works/removed_trace_id_citation/work_task.md)<!--r791626248735--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

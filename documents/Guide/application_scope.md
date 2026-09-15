@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-09
+updated: 2026-09-15
 status: reviewed
 tag: t389222983588
 source:
@@ -233,7 +233,7 @@ copy 모드 하나가 계속 나머지 둘의 자유를 묶고 있고,
 | 전역 | `manifest.yaml` 의 `directives` | `merge-block` | `# >>> ai_agent_skills >>>` |
 | 작업공간 | `install/bootstrap_profile.ps1` | 템플릿 주입 | `<!-- >>> ai_agent_skills profile >>> -->` |
 
-**마커를 일부러 다르게 두었다** — `bootstrap_profile.ps1` L198 이 그 근거를 적는다.
+**마커를 일부러 다르게 두었다** — `bootstrap_profile.ps1` 의 `$MarkerBegin` 선언 위 주석이 그 근거를 적는다.
 같으면 한 배포기가 남의 구간을 자기 것으로 읽는다.
 
 ### 3.3 그래서 고치는 법이 다르다
@@ -277,6 +277,8 @@ project 는 이름도 개수도 그때그때 다르다.
 ---
 
 ## 변경이력
+
+- **2026-09-15** — 마커가 다른 근거를 가리키던 줄 번호(`L198`)를 이름(`$MarkerBegin` 선언 위 주석)으로 바꿨다 — 그 스크립트에 공용 함수를 불러오는 줄이 더해져 번호가 밀렸다. 경위: `Works/merge_block_preservation`.
 
 - **2026-09-09** — 최초 작성. 2026-09-09 세션의 **물음 셋과 그 답**을 원문 그대로 옮겼다.
   **물음을 함께 남긴 이유**는 판정 여럿이 *「그 물음이 그렇게 좁았기 때문에」* 나왔기 때문이다 —

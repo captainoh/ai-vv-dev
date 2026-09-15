@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-15
-status: draft
+status: closed
 tag: t469383443415
 ---
 
@@ -11,7 +11,7 @@ tag: t469383443415
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 010_SDD_deploy.md §13.4<!--r949639983795--> · 090_tests.md §9.1<!--r880591788202--> · Integration_Test.md §2<!--r716408385624--> · §4<!--r246218639586--> · `install/install.ps1` · `install/bootstrap_profile.ps1` · `install/install.sh` |
-| **대기열** | [Q-4]<!--r808236116966--> — 이 작업으로 **닫는다** |
+| **대기열** | [Q-4](../../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md)<!--r808236116966--> — 이 작업으로 **닫는다** |
 | **진척** | [work_task.md](work_task.md)<!--r533575742567--> · 결과는 [walkthrough](walkthrough.md)<!--r358531957687--> |
 | **성격** | **조율형** — 자리가 다섯이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 3절 |
 | **사슬** | `OCD` 는 열지 않는다 · `SyRS` 는 열지 않는 쪽(1절 끝 · C 에서 확인받는다) · `SDD` **변경** — 층마다 멈춘다 |
@@ -110,9 +110,24 @@ tag: t469383443415
 | [IT-11]<!--r648783144678-->(CLI 세션 안 호출 확인) | 자동화할 수 없다 |
 | 전역 파일의 옛 줄바꿈 복원 | 원래 모양을 알 수 없다 |
 
+## 8. 결과 (2026-09-15)
+
+**병합 구현 세 벌이 마커 밖을 바이트 그대로 두고, 그것을 사례표 시험 28건이 지킨다 — [IT-06]<!--r976132010678--> 자동화.** 요구 문장은 그대로다. 판은 올리지 않았다(규격 · 검사기를 안 고쳤다).
+
+| 무엇 | 자리 |
+|---|---|
+| 단계별 기록 | [진척](work_task.md)<!--r533575742567--> A~H |
+| 계획대로 되지 않은 것 | [walkthrough](walkthrough.md)<!--r358531957687--> |
+| 설계 | `SDD_deploy` 13.4.1 [DD-TM-05]<!--r739298124456--> · `SDD_RM` 시험 경계 |
+| 구현 · 시험 | [`asset_sync` Phase 06](../../Implementation/deploy/asset_sync/feature_task/phase_06.md)<!--r367494709266--> · [`profile_bootstrap` Phase 11](../../Implementation/deploy/profile_bootstrap/feature_task/phase_11.md)<!--r179646509834--> · [`regression_tests` Phase 70](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_70.md)<!--r243089433970--> |
+
+**계획과 달라진 것 둘** — 결함이 `SR-03` 만이 아니라 `SR-04`(멱등)에도 걸려 있었다(B) · 안내서 둘을 함께 고쳤다(F — 밀린 줄 번호 · 새 경고의 문제 해결 절).
+
 ---
 
 ## 변경이력
+
+- **2026-09-15 (2차)** — 결과를 적고 닫았다.
 
 - **2026-09-15** — 계획을 세웠다.
 

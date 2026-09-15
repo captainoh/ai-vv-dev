@@ -45,6 +45,10 @@ if (-not $ManifestPath) { $ManifestPath = Join-Path $RepoRoot 'manifest.yaml' }
 function Write-Step($m) { Write-Host "[ai-skills] $m" -ForegroundColor Green }
 function Write-Plan($m) { Write-Host "    - $m"      -ForegroundColor Cyan }
 function Write-Skip($m) { Write-Host "    (skip) $m" -ForegroundColor DarkGray }
+function Write-Warn($m) { Write-Host "    (!) $m"    -ForegroundColor Yellow }
+
+# merge-block 의 인식 · 교체는 적용기와 한 벌이다 — [DD-TM-05]<!--r739298124456-->
+. (Join-Path $PSScriptRoot 'lib/merge_block.ps1')
 
 # --- 0a. 규격 저장소 링크 (SR-103 · [SDD_RM §15.3]<!--r606918594742-->) ---
 # 🔴 이 모드는 manifest 를 읽지 않는다 — 배포가 아니라 «작업공간 위상» 이다. 마치면 곧장 끝낸다.
@@ -174,25 +178,23 @@ function Invoke-MergeBlock([string]$srcFile, [string]$destFile, [string]$begin, 
   if (-not (Test-Path $srcFile)) { Write-Plan "merge src 없음(스킵): $srcFile"; return }
   $block = (Get-Content -Raw -Path $srcFile)
   if ($overlayFile -and (Test-Path $overlayFile)) { $block += "`n`n" + (Get-Content -Raw -Path $overlayFile) }
-  $wrapped  = "$begin`n$block`n$end"
   $existing = if (Test-Path $destFile) { Get-Content -Raw -Path $destFile } else { '' }
+  if ($null -eq $existing) { $existing = '' }   # 빈 파일은 -Raw 가 $null 을 준다
 
-  # 마커는 '줄 전체가 마커인 줄'로만 인식한다.
-  # 단순 IndexOf 는 본문 안에 인용된 마커 문자열(예: "마커는 수정하지 않는다" 규칙 문장)을
-  # 진짜 마커로 오인해, 그 지점에서 잘라 쓰는 바람에 블록 뒷부분이 중복 잔존한다(실제 발생).
-  $reBegin = [regex]"(?m)^\s*$([regex]::Escape($begin))\s*$"
-  $reEnd   = [regex]"(?m)^\s*$([regex]::Escape($end))\s*$"
-  $mB = $reBegin.Match($existing)
-  $mE = if ($mB.Success) { $reEnd.Match($existing, $mB.Index + $mB.Length) } else { [regex]::Match('', 'x') }
-
-  if ($mB.Success -and $mE.Success) {
-    $sIdx = $mB.Index
-    $eEnd = $mE.Index + $mE.Length
-    $result = $existing.Substring(0, $sIdx) + $wrapped + $existing.Substring($eEnd)
+  # 인식 · 교체는 공용 함수가 한다 — 마커 밖은 바이트 그대로([DD-TM-05]<!--r739298124456-->).
+  $m = Merge-MarkerBlock $existing $begin $end $block
+  if ($m.State -eq 'broken') {
+    # 🔴 끝 마커가 없으면 고치지 않는다 — 끝을 모른 채 자르거나 덧붙이면 사용자 내용이 사라진다
+    Write-Warn "merge-block 건너뜀 — 시작 마커는 있는데 끝 마커가 없다(파일을 고치지 않는다): $destFile"
+    return
+  }
+  if ($m.State -eq 'pair') {
+    $result = $m.Text
     Write-Plan "merge-block 갱신: $destFile"
   } else {
+    # 배포기의 배치 정책 — 마커가 없으면 파일 «뒤» 에 붙인다(적용기는 앞)
     $sep = if ($existing.Trim().Length -gt 0) { "`n`n" } else { '' }
-    $result = $existing + $sep + $wrapped + "`n"
+    $result = $existing + $sep + $m.Wrapped + "`n"
     Write-Plan "merge-block 추가: $destFile"
   }
   if (-not $DryRun) {

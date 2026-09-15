@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-11
+updated: 2026-09-15
 status: draft
 tag: t709545326309
-implements: [DD-TM-01, DD-TM-03, DD-RM-34, DD-RM-36]
+implements: [DD-TM-01, DD-TM-03, DD-TM-05, DD-RM-34, DD-RM-36]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/install.ps1
@@ -99,6 +99,8 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 ---
 
 ## 변경이력
+
+- **2026-09-15** — [Phase 06](feature_task/phase_06.md)<!--r367494709266--> — merge-block 이 마커 밖을 바이트 그대로 둔다. 인식 · 교체를 공용 함수(`install/lib/merge_block.ps1`)로 빼고 bash 판을 바이트 위치로 잘라 붙이게 고쳤다. `implements` 에 [DD-TM-05]<!--r739298124456--> 를 더했다.
 
 - **2026-08-01** — 최초 작성. 체계 **v7.22** 에 따라 **배포기를 키우는 자리**로 신설했다.
   **`profile_bootstrap` 과 같은 Unit 의 두 번째 묶음이다** —

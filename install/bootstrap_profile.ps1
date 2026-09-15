@@ -60,6 +60,9 @@ function Write-TextExact([string]$path, [string]$content) {
   [System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding($false)))
 }
 
+# merge-block 의 인식 · 교체는 배포기와 한 벌이다 — [DD-TM-05]<!--r739298124456-->
+. (Join-Path $PSScriptRoot 'lib/merge_block.ps1')
+
 # --- 0. 사전 점검 ---
 if (-not (Test-Path $ProfilesDir)) { Write-Error "profiles/ 없음: $ProfilesDir" }
 $WorkspaceRoot = Resolve-Abs $WorkspaceRoot
@@ -238,6 +241,40 @@ $Skeleton = @'
 #   각 파일의 마커 밖(CLI 고유 메모·부록)은 그대로 보존되므로 CLI 특성은 유지된다.
 $WorkspaceDocs = @('CLAUDE.md', 'GEMINI.md')
 
+# 한 파일에 작업 원칙 블록을 넣는다. 인식 · 교체는 공용 함수가 한다 — 마커 밖은 바이트 그대로([DD-TM-05]<!--r739298124456-->).
+#   함수로 둔 까닭은 시험이다 — 스크립트 본문에 있으면 적용 전체를 돌려야만 부를 수 있었다(2026-09-15).
+function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName) {
+  $existing = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
+  if ($null -eq $existing) { $existing = '' }   # 빈 파일은 -Raw 가 $null 을 준다
+  $m = Merge-MarkerBlock $existing $MarkerBegin $MarkerEnd $block
+
+  $result = $null
+  if ($m.State -eq 'pair') {
+    $result = $m.Text
+    if ($result -eq $existing) { Write-Skip "이미 최신: $dest"; $result = $null }
+    else { Write-Plan "원칙 갱신(마커 구간만 교체): $dest" }
+  } elseif ($m.State -eq 'broken') {
+    # 🔴 끝 마커가 없으면 고치지 않는다 — 블록을 얹으면 다음 실행이 그 사이의 사용자 내용을 지울 수 있다
+    Write-Warn "$docName 에 시작 마커는 있는데 끝 마커가 없다 — 파일을 고치지 않는다: $dest"
+  } elseif ($existing.Trim().Length -gt 0) {
+    # 적용기의 배치 정책 — 마커가 없는 기존 파일은 사용자 내용을 버리지 않고, 블록을 위에 얹는다(배포기는 뒤)
+    Write-Plan "마커 없는 기존 $docName → 마커 블록 추가, 기존 내용은 아래에 보존: $dest"
+    Write-Warn "기존 내용 중 원칙과 겹치는 부분은 직접 정리할 것 — 고유 규약을 부록 A 로 옮기면 이후 자동 유지된다"
+    $result = $m.Wrapped + "`n`n" + $existing
+  } else {
+    Write-Plan "최초 배치(마커 블록 + 변경이력·부록 A 뼈대): $dest"
+    $result = $m.Wrapped + "`n" + $Skeleton
+  }
+
+  if ($result -and -not $DryRun) {
+    if (Test-Path $dest) {
+      $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss')
+      Copy-Item -LiteralPath $dest -Destination "${dest}.bak-pre-aiskills_$stamp"
+    }
+    Write-TextExact $dest $result
+  }
+}
+
 if (-not $Validate) {
   $tpl = Join-Path $ProfilesDir 'workspace/CLAUDE.template.md'
 
@@ -252,47 +289,7 @@ if (-not $Validate) {
     #   원본 템플릿은 고치지 않는다: 원문에서 닻을 빼면 그것을 가리키는 참조가 갈 곳을 잃는다.
     #   번호는 그대로 둔다 — 사본의 참조가 같은 번호라야 원문 검색으로 이어진다.
     $block    = [regex]::Replace($block, '<!--t(\d{12,})-->', '<!--r$1-->')
-    $wrapped  = "$MarkerBegin`n$block`n$MarkerEnd"
-    $existing = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
-
-    # 마커는 '줄 전체가 마커인 줄'로만 인식한다.
-    #   단순 IndexOf 는 본문에 인용된 마커 문자열을 진짜 마커로 오인해 그 지점에서 잘라 쓰는 바람에
-    #   블록 뒷부분이 중복 잔존한다(install.ps1 에서 실제 발생한 사고 — 같은 방식으로 막는다).
-    #   ※ \s 가 아니라 [ \t] 를 쓴다. \s 는 개행을 포함하므로 끝 마커 매치가 뒤따르는 개행까지
-    #     삼켜버리고, 그 뒤를 잘라 붙이면 개행이 하나 사라져 결과가 원본과 달라진다
-    #     → 매번 '갱신'으로 판정돼 멱등이 깨진다(실제 발생).
-    #   ※ 끝 문자군에 CR 을 넣는다. (?m) 의 $ 는 개행 앞에 붙는데, CRLF 파일에서는
-    #     그 앞에 CR 이 남아 공백·탭만 허용하면 매치가 실패한다 — 마커가 있는데도
-    #     '없다'고 판정해 블록을 통째로 덧붙인다.
-    #     2026-08-05 실사고: CLAUDE.md 371 → 597줄, 작업 원칙이 두 벌로 주입됐다.
-    #     core.autocrlf=true 인 저장소에서는 checkout 만으로 CRLF 가 되므로 구조적 위험이다.
-    $reBegin = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerBegin))[ \t\r]*$"
-    $reEnd   = [regex]"(?m)^[ \t]*$([regex]::Escape($MarkerEnd))[ \t\r]*$"
-    $mB = $reBegin.Match($existing)
-    $mE = if ($mB.Success) { $reEnd.Match($existing, $mB.Index + $mB.Length) } else { [regex]::Match('', 'x') }
-
-    $result = $null
-    if ($mB.Success -and $mE.Success) {
-      $result = $existing.Substring(0, $mB.Index) + $wrapped + $existing.Substring($mE.Index + $mE.Length)
-      if ($result -eq $existing) { Write-Skip "이미 최신: $dest"; $result = $null }
-      else { Write-Plan "원칙 갱신(마커 구간만 교체): $dest" }
-    } elseif ($existing.Trim().Length -gt 0) {
-      # 마커가 없는 기존 파일 — 사용자 내용을 절대 버리지 않는다. 마커 블록을 위에 얹고 기존은 아래로 보낸다.
-      Write-Plan "마커 없는 기존 $docName → 마커 블록 추가, 기존 내용은 아래에 보존: $dest"
-      Write-Warn "기존 내용 중 원칙과 겹치는 부분은 직접 정리할 것 — 고유 규약을 부록 A 로 옮기면 이후 자동 유지된다"
-      $result = $wrapped + "`n`n" + $existing
-    } else {
-      Write-Plan "최초 배치(마커 블록 + 변경이력·부록 A 뼈대): $dest"
-      $result = $wrapped + "`n" + $Skeleton
-    }
-
-    if ($result -and -not $DryRun) {
-      if (Test-Path $dest) {
-        $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss')
-        Copy-Item -LiteralPath $dest -Destination "${dest}.bak-pre-aiskills_$stamp"
-      }
-      Write-TextExact $dest $result
-    }
+    Invoke-ProfileMerge $dest $block $docName
    }
   }
 }
@@ -424,7 +421,9 @@ if ($Validate) {
 
   foreach ($docName in @('CLAUDE.md', 'GEMINI.md')) {
     $wc = Join-Path $WorkspaceRoot $docName
-    if ((Test-Path $wc) -and (Select-String -Path $wc -Pattern ([regex]::Escape($MarkerBegin)) -Quiet)) {
+    # 인용문 속 마커 문자열은 마커가 아니다 — 교체와 같은 인식으로 본다([DD-TM-05]<!--r739298124456-->)
+    $state = if (Test-Path $wc) { (Find-MarkerSpan ([string](Get-Content -Raw -Path $wc)) $MarkerBegin $MarkerEnd).State } else { 'none' }
+    if ((Test-Path $wc) -and $state -eq 'pair') {
       Write-Plan "$docName 배치 OK (마커 있음)"
     } elseif (Test-Path $wc) {
       Write-Warn "$docName 은 있으나 마커가 없다 — 부트스트랩이 관리하지 않는 상태"; $ok = $false

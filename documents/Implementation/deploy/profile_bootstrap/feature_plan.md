@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-08-30
+updated: 2026-09-15
 status: draft
 tag: t580529733832
-implements: [DD-TM-02, DD-TM-04]
+implements: [DD-TM-02, DD-TM-04, DD-TM-05]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/bootstrap_profile.ps1
@@ -74,6 +74,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-09-15** — [Phase 11](feature_task/phase_11.md)<!--r179646509834--> — 작업 원칙 병합을 함수로 빼고 공용 함수를 부르게 했다 · 끝 마커가 없으면 고치지 않는다. `implements` 에 [DD-TM-05]<!--r739298124456--> 를 더했다.
 
 - **2026-09-14 (2차)** — 작업 원칙 `WP-3.6` 이 재개 문서의 지금 자리(프로젝트 저장소 안)를 가리키게 했다([Phase 10](feature_task/phase_10.md)<!--r343563681229-->) — 부트스트랩을 다시 돌려 마커 구간에 넣었다.
 

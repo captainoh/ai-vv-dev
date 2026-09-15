@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-08-25
+updated: 2026-09-15
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
@@ -165,6 +165,18 @@ Install-Module powershell-yaml -Scope CurrentUser
 
 한 번에: `pwsh install/sync_all.ps1` → 자세한 판정은 [workflow §2](workflow.md)<!--r771154763258-->
 
+### 4-8. «시작 마커는 있는데 끝 마커가 없다» 경고가 뜬다
+
+**원인**: 마커 구간을 손으로 고치다 끝 마커 줄이 지워졌다.
+배포기와 부트스트랩은 그 파일을 **고치지 않고 건너뛴다** — 끝을 모른 채 자르면 그 뒤의 사용자 내용이 사라지기 때문이다(2026-09-15 · 설계 [DD-TM-05]<!--r739298124456-->).
+
+**조치**: 그 파일에서 시작 마커 줄을 찾아, 작업 원칙 블록이 끝나는 자리에 끝 마커 줄을 되살린 뒤 다시 돌린다.
+
+| 파일 | 끝 마커 |
+|---|---|
+| `~/.claude/CLAUDE.md` · `~/.gemini/GEMINI.md` · `~/.codex/AGENTS.md` | `# <<< ai_agent_skills <<<` |
+| 작업공간 `CLAUDE.md` · `GEMINI.md` | `<!-- <<< ai_agent_skills profile <<< -->` |
+
 ---
 
 ## 5. 되풀이되는 시험은 여기가 아니다 [verify §5]<!--t552451611527-->
@@ -175,6 +187,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-09-15** — **§4-8 을 더했다** — 끝 마커가 없는 파일을 배포기 · 부트스트랩이 고치지 않고 건너뛰며 경고를 낸다. 경위: `Works/merge_block_preservation`.
 
 - **2026-08-25** — **§1 의 시험 명령을 `pytest` 로 바꿨다.**
   `unittest discover` 는 클래스 밖에 쓴 시험을 수집하지 않아 **조용히 빠뜨린다.**

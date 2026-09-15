@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-10
+updated: 2026-09-15
 status: draft
 tag: t395295832341
 implements: [DD-RM-08]
@@ -41,6 +41,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-15** — [Phase 70](feature_task/phase_70.md)<!--r243089433970--> — 병합 구현 세 벌을 한 사례표로 시험한다(`IT-06` 자동화).
 
 - **2026-09-10** — [Phase 69](feature_task/phase_69.md)<!--r989278214509--> — 시험을 **조각 여덟**으로 나눈다.
   🔴 **`pytest-xdist` 를 쓰지 «않는다»** — 이 저장소는 선언된 의존성이 없고

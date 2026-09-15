@@ -53,9 +53,9 @@ tag: t157261325373
 | 단계 | 무엇 | 자리 |
 |:-:|---|---|
 | **B · C** | 요구의 선 · 설계 | 이 폴더가 기록한다 |
-| **E** | 검사기 — 시험 폴더의 주석·문서 문자열에 `R3` · 시험 · 기준선 | `doc_checker` 새 Phase(열 때 링크) |
-| **E2** | hook — `hook H2` 가 시험 파일의 새로 쓴 줄에 `R3` 만 | `hooks` 새 Phase(열 때 링크) |
-| **F** | 규격 · skill — `R3` 행 · 코드 표 | `doc_rules` · `doc_procedure` 새 Phase(열 때 링크) |
+| **E** | 검사기 — 시험 폴더의 주석·문서 문자열에 `R3` · 시험 · 기준선 | [`doc_checker` Phase 233](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_233.md)<!--r732019242715--> |
+| **E2** | hook — `hook H2` 가 시험 파일의 새로 쓴 줄에 `R3` 만 | [`hooks` Phase 160](../../Implementation/rule_monitoring/hooks/feature_task/phase_160.md)<!--r510250168722--> |
+| **F** | 규격 · skill — `R3` 행 · 코드 표 | [`doc_rules` Phase 169](../../Implementation/documentation_system/doc_rules/feature_task/phase_169.md)<!--r224852650287--> · [`doc_procedure` Phase 206](../../Implementation/skills/doc_procedure/feature_task/phase_206.md)<!--r824638403000--> |
 | A · D · G · H | 착수 · 재현 시험 · 판 올림 · 마감 | **여기**(이 폴더) |
 
 ## 4. 단계와 멈춤

@@ -47,7 +47,7 @@ sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한�
 
 try:
     from check_docs import (LANG_EXTS, Thresholds, load, run_one,  # noqa: E402
-                            source_file_keys, source_file_refs, src_dirs)
+                            source_file_keys, source_file_refs, src_dirs, testing_dirs)
 except Exception as e:                                        # 검사기를 못 찾으면 관여하지 않는다
     print(f"[doc_check] 검사기를 불러오지 못했으나 넘어간다: {e}", file=sys.stderr)
     sys.exit(0)
@@ -130,13 +130,15 @@ def find_source_root(target: Path) -> Path | None:
 
     🔴 «읽는 곳이 하나» 다 — 폴더는 `src_dirs()`, 언어는 `SOURCE_LANGS` 가 갖는다.
        여기서 목록을 따로 두면 저장소 검사와 쓰는 순간 되먹임이 다른 파일을 본다.
-       `tests/` 는 그 목록에 없어 여기서도 빠진다.
+       🔴 시험 폴더(`testing_dirs()`)도 받는다 (2026-09-15 · Q-262 · [SDD_RM §20.4.1]<!--r408728618760-->) —
+       주석 · 문서 문자열은 시험 자산이 아니다. 무엇을 도는지는 `source_notice` 가 가른다.
     """
     if target.suffix not in LANG_EXTS:
         return None
     for d in target.parents:
         if (d / DOCS_DIR).is_dir():
-            return d if target.relative_to(d).parts[0] in src_dirs(d) else None
+            top = target.relative_to(d).parts[0]
+            return d if top in src_dirs(d) or top in testing_dirs(d) else None
     return None
 
 
@@ -154,11 +156,18 @@ def source_notice(payload: dict, target: Path) -> int:
         if old is None:
             return harness.silent(payload=payload)  # git 이 모르면 되먹이지 않는다
         # 🔴 새로 쓴 줄만 읽는다 — 판독은 줄 안에서 닫혀 결과가 같고, 큰 소스(7천 줄)도 붙잡지 않는다
+        # 🔴 `§` 가 없어도 숨은번호가 든 줄은 읽는다 (2026-09-15 · Q-262) — 설계 이름만 가리킨 줄의
+        #    안 풀리는 숨은번호([SDD_RM §20.3.1]<!--r244029596230-->)가 `§` 로만 고르던 탓에 편집 순간에 조용했다.
         fresh = {i for i, line in enumerate(lines, 1)
-                 if "§" in line and line.strip() not in old}
+                 if ("§" in line or "<!--r" in line) and line.strip() not in old}
         if not fresh:
             return harness.silent(payload=payload)
-        found = source_file_refs(root, target, only=fresh) + source_file_keys(root, target, only=fresh)
+        # 🔴 시험 파일은 `R3` 만 · 주석 · 문서 문자열만 (SR-118 — 시험 주석에는 숨은번호를 요구하지 않는다)
+        top = target.relative_to(root).parts[0]
+        is_test = top in testing_dirs(root) and top not in src_dirs(root)
+        found = source_file_refs(root, target, only=fresh, notes_only=is_test)
+        if not is_test:
+            found += source_file_keys(root, target, only=fresh)
         hits = new_line_refs(found, lines, old, SOURCE_REF_CODES)
     except Exception as e:                         # 🔴 어떤 이유로도 편집을 붙잡지 않는다
         print(f"[doc_check] 소스 절 참조 판정이 실패했으나 넘어간다: {e}", file=sys.stderr)

@@ -42,9 +42,12 @@ def test_live_reference(tmp_path):
     assert _setup(tmp_path, "# 규격은 체계 §4.3.1 이 갖는다\n") == []
 
 
-def test_tests_dir_is_excluded(tmp_path):
-    """대조군 — `tests/` 는 제외한다(SR-60)."""
-    assert _setup(tmp_path, "# 체계 §4.3.9\n", sub="tests") == []
+def test_tests_dir_fixture_string_is_excluded(tmp_path):
+    """대조군 — 시험 자료 문자열은 제외한다(SR-60).
+
+    2026-09-15 전에는 `tests/` 를 통째로 뺐다 — 주석은 이제 읽는다(Q-262 · `test_check_r3_test_dirs.py`).
+    """
+    assert _setup(tmp_path, 'SRC = "# 체계 §4.3.9"\n', sub="tests") == []
 
 
 # ── 문서 쪽 판독기와 같은 꼴을 읽는다 (Q-255 · 2026-09-14) ─────────────────────
@@ -188,9 +191,9 @@ def test_key_on_no_check_line_is_silent(tmp_path):
     assert _setup_keyed(tmp_path, "# [체계 §9.9]<!--r999999999999--> <!--tag:no_check-->\n") == []
 
 
-def test_key_in_tests_dir_is_silent(tmp_path):
-    """대조군 — `tests/` 는 제외한다(SR-60)."""
-    assert _setup_keyed(tmp_path, "# [DD-XX-01]<!--r999999999999-->\n", sub="tests") == []
+def test_key_in_tests_dir_fixture_string_is_silent(tmp_path):
+    """대조군 — 시험 자료 문자열의 가짜 숨은번호는 제외한다(SR-60 · 주석은 Q-262 이후 읽는다)."""
+    assert _setup_keyed(tmp_path, 'SRC = "# [DD-XX-01]<!--r999999999999-->"\n', sub="tests") == []
 
 
 def test_root_without_anchor_spots_is_silent(tmp_path):

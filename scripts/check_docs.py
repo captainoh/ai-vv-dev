@@ -4641,7 +4641,7 @@ def _seclist(root: Path) -> list:
 #      [SR-72] 가 말한 «전수» 가 아니었다([SDD_RM §5.1]<!--r284756006030-->).
 ABBR_KEY = "names.abbr"
 CONFIG_EXTRA_KEYS = ("anchor_home", "anchor_extra",
-                     "src_dirs", "ref_marks", "section_marks",
+                     "src_dirs", "test_dirs", "ref_marks", "section_marks",
                      ABBR_KEY, EDITION_KEY)
 
 
@@ -4703,6 +4703,7 @@ def print_config(root: Path, cli: dict) -> int:
         # 🔴 «저장소 사실» 축 — 임계값과 성격이 다르다 (2026-09-02 · SR-75·SR-77).
         #    안 두면 기본값이 «틀린다». 그래서 조정 가능한 것으로 함께 보여야 한다.
         "src_dirs": " · ".join(src_dirs(root)),
+        "test_dirs": " · ".join(testing_dirs(root)),
         "ref_marks": _marks_brief(data.get("ref_marks")),
         "section_marks": " · ".join(str(x) for x in _seclist(root)) or "(없다)",
         # 🔴 «2단» 열쇠 — 나머지와 읽는 법이 다르다 (2026-09-10 · SR-72).
@@ -6678,6 +6679,7 @@ def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
 
 
 SRC_DIRS_DEFAULT = ("scripts", "hooks", "install")
+TEST_DIRS_DEFAULT = ("tests", "test")  # 시험 폴더 — Python 은 `tests`, Dart 는 `test` ([SDD_RM §20.4.1]<!--r408728618760-->)
 OUT_OF_LIST_MIN = 10   # 목록 «밖» 소스가 이보다 적으면 알리지 않는다 ([SDD_RM §5.4]<!--r159520905471--> 실측)
 SRC_SKIP = ("node_modules", ".git", "__pycache__", "cache", "output",
             ".venv", "build", ".dart_tool", "tests", "documents")
@@ -6702,8 +6704,20 @@ def src_dir_origins(root: Path) -> dict[str, str]:
     🔴 `src_dirs` 의 반환형을 바꾸지 «않는다» — `anchor_origins` 와 같은 근거다.
        읽는 쪽이 여럿이라 반환형을 건드리면 남의 검사가 함께 깨진다.
     """
-    return {"src_dirs": (ORIGIN_FILE if "src_dirs" in _config_data(root)
-                         else ORIGIN_DEFAULT)}
+    data = _config_data(root)
+    return {k: (ORIGIN_FILE if k in data else ORIGIN_DEFAULT) for k in ("src_dirs", "test_dirs")}
+
+
+def testing_dirs(root: Path) -> tuple:
+    """시험 폴더 — `<root>/.doccheck.json` 의 `test_dirs` 로 덮는다 (2026-09-15 · Q-262 · [SDD_RM §20.4.1]<!--r408728618760-->).
+
+    🔴 **읽는 곳이 하나다** — `R3` 시험 갈래 · `R4` 선언 수집 · `R6` 건너뛸 폴더 · `hook H2` 가 이것을 본다.
+       종전에는 `R4`·`R6` 가 `tests` 를 코드에 적어 Dart 의 `test` 가 빠졌다.
+    """
+    v = _config_data(root).get("test_dirs")
+    if isinstance(v, list) and v:
+        return tuple(str(x) for x in v)
+    return TEST_DIRS_DEFAULT
 
 
 # ── 언어 표 — 소스를 읽는 검사가 «함께» 쓴다 (SR-19 · [SDD_RM §2]<!--r711883871262-->) ──────────────
@@ -7055,6 +7069,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
     known = set(src_dirs(root))
+    skip = SRC_SKIP + testing_dirs(root)   # 🔴 시험 폴더는 목록 밖이 아니다 (2026-09-15 · Q-262) — 설정의 목록을 함께 건너뛴다
     seen: dict = {}
     for f in root.rglob("*"):
         if not f.is_file() or f.suffix not in LANG_EXTS:
@@ -7062,7 +7077,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
         rel = f.relative_to(root).parts
         if not rel or rel[0] in known or rel[0].startswith("."):
             continue
-        if any(x in rel for x in SRC_SKIP):
+        if any(x in rel for x in skip):
             continue
         seen[rel[0]] = seen.get(rel[0], 0) + 1
     total = sum(seen.values())
@@ -7092,7 +7107,7 @@ def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
        번호까지 백틱 안인 예시에는 틀리게 울었다.
     🔴 자리를 가리지 않는다 — 죽은 번호는 출력 문자열 안에서도 틀린 글이다.
     🔴 «보이는 번호» 는 소스에만 있는 갈래다 — 문서는 `--sync-refs` 가 따라 고치지만 소스는 아무도 안 고친다.
-    🔴 `tests/` 는 제외한다 — 시험이 쓰는 표기를 고치면 그 시험이 깨진다(SR-60).
+    🔴 시험 폴더는 주석 · 문서 문자열만 본다 — 시험 자료 문자열은 고치면 그 시험이 깨진다(SR-60 · 2026-09-15 · Q-262).
     🔴 판정할 수 없으면 침묵한다 — `R2` 와 같은 선이다.
     """
     if docs != "documents":
@@ -7100,17 +7115,27 @@ def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
     out: list[Finding] = []
     # 🔴 언어는 `SOURCE_LANGS` 가 갖는다 (2026-08-28 · SR-19) — 종전에는 `.py` 만
     #    훑어 `install/` 의 `.ps1` 세 파일을 한 번도 안 봤다.
-    for f in source_files(root):
+    src = source_files(root)
+    for f in src:
         out += source_file_refs(root, f, docs)
+    # 🔴 시험 폴더는 «주석 · 문서 문자열» 만 읽는다 (2026-09-15 · Q-262 · [SDD_RM §20.4.1]<!--r408728618760--> · SR-60).
+    #    종전에는 폴더를 통째로 뺐다 — 요구가 빼는 것은 시험 «자산» 이고 주석은 자산이 아니다.
+    #    소스 폴더 목록에 이미 든 파일은 소스로 한 번만 읽는다.
+    seen = {x.resolve() for x in src}
+    for f in source_files(root, testing_dirs(root)):
+        if f.resolve() not in seen:
+            out += source_file_refs(root, f, docs, notes_only=True)
     return out
 
 
 def source_file_refs(root: Path, f: Path, docs: str = "documents",
-                     only: set | None = None) -> list[Finding]:
+                     only: set | None = None, notes_only: bool = False) -> list[Finding]:
     """`R3` 를 소스 «한 파일» 에 — 저장소 검사와 쓰는 순간 되먹임이 함께 쓴다.
 
-    🔴 대상인지(`src_dirs` 안 · `tests/` 밖 · 아는 언어)는 부르는 쪽이 가린다.
+    🔴 대상인지(소스 · 시험 폴더 안 · 아는 언어)는 부르는 쪽이 가린다.
     `only` 를 주면 그 줄만 본다 — 큰 소스를 고칠 때마다 전부 읽으면 편집이 2초씩 붙잡힌다(2026-09-14 실측).
+    `notes_only` 면 주석 · 문서 문자열 구간 안만 본다 — 시험 파일이다. 판별기가 없거나 실패하면 조용하다
+    ([SDD_RM §20.4.1]<!--r408728618760-->) — 시험 폴더에서는 문자열이 곧 시험 자료라 가르지 못하면 오탐이 된다.
     """
     rs = str(root)
     out: list[Finding] = []
@@ -7118,11 +7143,21 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
     # 🔴 `§` 가 없어도 숨은번호가 있으면 읽는다 (2026-09-15 · Q-261) — 설계 이름만 가리킨 줄에는 `§` 가 없다.
     if "§" not in text and "<!--r" not in text:
         return out
+    notes = None
+    if notes_only:
+        split = NOTES_BY_EXT.get(f.suffix)
+        notes = split(text) if split else None
+        if notes is None:
+            return out
+
+    def in_notes(line_no: int, col: int) -> bool:
+        return notes is None or any(a <= col < b for a, b in notes.get(line_no, ()))
+
     rel = str(f.relative_to(root)).replace(chr(92), "/")
     lines = text.split(chr(10))          # `D52` 의 주석 가르기와 같은 줄 번호
     dead: dict = {}
     for r in source_section_refs(f, root, lines, docs, only):
-        if r.files is not None and _ref_live(r.files, r.num) is False:
+        if r.files is not None and _ref_live(r.files, r.num) is False and in_notes(r.line, r.col):
             dead.setdefault(r.line, []).append(r.shown)
     stale: dict = {}
     for i, line in enumerate(lines, 1):
@@ -7130,8 +7165,8 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
             continue
         codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
         for shown, num, key, at in _keyed_numbers(line):
-            if any(a <= at < b for a, b in codes):
-                continue                 # 백틱 안은 예시다
+            if any(a <= at < b for a, b in codes) or not in_notes(i, at):
+                continue                 # 백틱 안은 예시다 · 시험 파일은 주석 밖이 시험 자료다
             cur = _anchor_heads(rs).get(key)
             if cur and len(cur) == 1 and cur[0] != num:
                 stale.setdefault(i, []).append(f"{shown} → 지금 §{cur[0]}")
@@ -7149,7 +7184,8 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
         line = mask_spans(line, sp)
         codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
         for m in _KEY_ANY.finditer(line):
-            if m.group(1) not in known and not any(a <= m.start() < b for a, b in codes):
+            if (m.group(1) not in known and not any(a <= m.start() < b for a, b in codes)
+                    and in_notes(i, m.start())):
                 lost.setdefault(i, []).append(f"r{m.group(1)}")
     for i, shown in sorted(dead.items()):
         out.append(Finding("R3", rel, i,
@@ -7336,7 +7372,14 @@ def _declared_symbols(root: Path) -> set:
        깨진다» 이고 이쪽은 «문서가 가리키는 실물이 거기 있다» 다.
     """
     out: set = set()
-    for f in source_files(root, src_dirs(root) + ("tests",)):
+    # 🔴 시험 폴더는 설정의 목록을 읽는다 (2026-09-15 · Q-262) — 종전에는 `tests` 를 여기 적어 Dart 의 `test` 가 빠졌다
+    # 🔴 소스 폴더에 소스가 없으면 시험 폴더만으로 판정을 열지 않는다 ([SDD_RM §20.4.1]<!--r408728618760-->) —
+    #    시험 helper 만 거두면 제품 코드 이름이 전부 «없다» 로 뜬다(2026-09-15 `triangle_game` R4 0 → 330).
+    src = source_files(root, src_dirs(root))
+    if not src:
+        return out
+    seen = set(src)
+    for f in src + [x for x in source_files(root, testing_dirs(root)) if x not in seen]:
         harvest = HARVEST_BY_EXT.get(f.suffix)
         if harvest is None:
             continue                    # 아는 언어가 아니다 — `check_lang_coverage` 가 잰다

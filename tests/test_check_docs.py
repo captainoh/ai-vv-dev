@@ -858,7 +858,7 @@ class TestCompletedTrace(unittest.TestCase):
     def test_trace_dirs_are_exempt(self):
         """🔴 변경이력·ADR·조사는 «경위» 다 — 예외가 살아 있나.
 
-        특히 `Analysis/` 는 체계 §4.7.3 이 **폴더를 금지**하므로 걸리면 안 된다.
+        특히 `Analysis/` 는 [체계 §4.8.3]<!--r478213905566--> 이 **폴더를 금지**하므로 걸리면 안 된다.
         """
         for target in ("../documentation_system/Changelog/change_log_x.md",
                        "../Decisions/0009_x.md", "../Analysis/x.md"):
@@ -1131,7 +1131,7 @@ class FoldedWorkTask(Base):
 
 
 class ExtraWalkthrough(unittest.TestCase):
-    """D8 — `Implementation/` 에 완료 보고를 두지 않는다 (체계 §4.7.3).
+    """D8 — `Implementation/` 에 완료 보고를 두지 않는다 ([체계 §4.8.3]<!--r478213905566-->).
 
     🔴 **`D2` 와 방향이 반대다.** `D2` 는 «빠진 것» 을 세고 이것은 «있으면 안 되는 것» 을 본다.
        그 틈으로 `triangle_game` 의 9건이 조용히 살아남았다(2026-08-15 실측) —

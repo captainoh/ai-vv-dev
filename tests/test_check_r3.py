@@ -104,8 +104,10 @@ def _setup_anchored(tmp: Path, src: str) -> list:
     d = tmp / "scripts"
     d.mkdir(parents=True, exist_ok=True)
     (d / "tool.py").write_bytes(src.encode("utf-8"))
-    for fn in (C._ref_targets, C._section_index, C._name_index, C._anchor_files):
-        fn.cache_clear()
+    # 🔴 루트를 열쇠로 한 캐시를 «전부» 비운다 — 한 시험이 같은 루트를 두 번 부르며 파일을 더한다
+    for fn in vars(C).values():
+        if callable(getattr(fn, "cache_clear", None)):
+            fn.cache_clear()
     return C.check_source_refs(tmp)
 
 
@@ -120,9 +122,90 @@ def test_keyed_ref_with_current_number_is_silent(tmp_path):
     assert _setup_anchored(tmp_path, "# [체계 §4.3.1]<!--r222222222222--> 를 따른다\n") == []
 
 
-def test_keyed_ref_to_unknown_anchor_is_silent(tmp_path):
-    """이 루트에서 못 푼 숨은번호 — 밖의 것일 수 있어 판정하지 않는다."""
-    assert _setup_anchored(tmp_path, "# [체계 §9.9]<!--r999999999999--> 를 따른다\n") == []
+# ── 숨은번호가 «어디서도» 안 풀리면 알린다 (Q-261 · 2026-09-15 · SDD §20.3.1) ─────────
+#    종전(2026-09-14)에는 이 루트에서 못 푼 번호를 «밖의 것일 수 있다» 로 넘겼다.
+#    밖은 규격 사전과 밖 캐시로 풀 수 있으므로, 셋 다 못 풀면 잘못 친 번호다(SR-60).
+SPEC_NUM = "813540782699"      # 규격 저장소 사전에 실재하는 번호 — 체계 §5.3.1
+
+
+def _setup_keyed(tmp: Path, src: str, sub: str = "scripts") -> list:
+    _setup_anchored(tmp, "")
+    d = tmp / sub
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "tool.py").write_bytes(src.encode("utf-8"))
+    return C.check_source_refs(tmp)
+
+
+def test_keyed_ref_resolving_nowhere_is_r3(tmp_path):
+    """재현 — 이 루트 · 규격 사전 · 밖 캐시 어디에도 없는 번호는 알린다. 번호를 함께 보인다."""
+    f = _setup_keyed(tmp_path, "# [체계 §9.9]<!--r999999999999--> 를 따른다\n")
+    assert [x.code for x in f] == ["R3"]
+    assert "r999999999999" in f[0].message
+
+
+def test_design_name_key_without_section_mark_is_read(tmp_path):
+    """재현 — `§` 가 없는 줄(설계 이름만 가리킨 줄)도 읽는다. 종전에는 파일째 건너뛰었다."""
+    f = _setup_keyed(tmp_path, "# 설계: [DD-XX-01]<!--r999999999999-->\n")
+    assert [x.code for x in f] == ["R3"]
+
+
+def test_new_line_only_mode_catches_it_too(tmp_path):
+    """재현 — 쓰는 순간 되먹임(`only`)도 같은 함수라 새로 쓴 줄에서 받는다."""
+    _setup_keyed(tmp_path, "# 첫 줄\n# [DD-XX-01]<!--r999999999999-->\n")
+    f = tmp_path / "scripts" / "tool.py"
+    assert [x.code for x in C.source_file_refs(tmp_path, f, only={2})] == ["R3"]
+    assert C.source_file_refs(tmp_path, f, only={1}) == []
+
+
+def test_key_resolving_in_spec_dictionary_is_silent(tmp_path):
+    """대조군 — 규격 저장소 사전에서 풀리면 살아 있다."""
+    assert _setup_keyed(tmp_path, f"# [체계 §5.3.1]<!--r{SPEC_NUM}--> 를 따른다\n") == []
+
+
+def test_key_resolving_in_external_cache_is_silent(tmp_path):
+    """대조군 — 이 루트의 밖 캐시에서 풀리면 살아 있다."""
+    _setup_anchored(tmp_path, "")
+    (tmp_path / "documents" / "Tag_external.md").write_bytes(
+        "| 별명 | 번호 |\n|---|---|\n| 밖 §1 | `888888888888` |\n".encode("utf-8"))
+    assert _setup_keyed(tmp_path, "# [밖 §1]<!--r888888888888--> 를 따른다\n") == []
+
+
+def test_key_to_file_anchor_is_silent(tmp_path):
+    """대조군 — 파일 닻(frontmatter `tag:`)도 이 루트의 닻이다."""
+    _setup_anchored(tmp_path, "")
+    (tmp_path / "documents" / "x.md").write_bytes(
+        "---\ntype: reference\ntag: t333333333333\n---\n\n# X\n".encode("utf-8"))
+    assert _setup_keyed(tmp_path, "# 설계: x.md<!--r333333333333-->\n") == []
+
+
+def test_key_inside_backticks_is_silent(tmp_path):
+    """대조군 — 백틱 안은 예시다."""
+    assert _setup_keyed(tmp_path, "# 꼴: `[체계 §9.9]<!--r999999999999-->`\n") == []
+
+
+def test_key_on_no_check_line_is_silent(tmp_path):
+    """대조군 — 사람이 «가리킴이 아니다» 로 판정한 줄."""
+    assert _setup_keyed(tmp_path, "# [체계 §9.9]<!--r999999999999--> <!--tag:no_check-->\n") == []
+
+
+def test_key_in_tests_dir_is_silent(tmp_path):
+    """대조군 — `tests/` 는 제외한다(SR-60)."""
+    assert _setup_keyed(tmp_path, "# [DD-XX-01]<!--r999999999999-->\n", sub="tests") == []
+
+
+def test_root_without_anchor_spots_is_silent(tmp_path):
+    """대조군 — 닻 자리가 하나도 없으면 «없다» 가 아니라 «안 보인다» 다(SR-65)."""
+    d = tmp_path / "scripts"
+    d.mkdir(parents=True)
+    (d / "tool.py").write_bytes("# [DD-XX-01]<!--r999999999999-->\n".encode("utf-8"))
+    assert C.check_source_refs(tmp_path) == []
+
+
+def test_stale_visible_number_still_alerts_once(tmp_path):
+    """대조군 — 닻을 찾은 번호는 «낡은 번호» 한 번만 운다. 안 풀림과 겹치지 않는다."""
+    f = _setup_keyed(tmp_path, "# [체계 §4.2]<!--r222222222222--> 를 따른다\n")
+    assert [x.code for x in f] == ["R3"]
+    assert "낡았다" in f[0].message
 
 
 def test_other_axis_is_silent(tmp_path):

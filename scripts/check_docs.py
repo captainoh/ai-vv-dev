@@ -3798,11 +3798,12 @@ def check_tags(root: Path, docs_dir: Path,
     #       (실측: 결함 하나 → 3단계 1건 · 14단계 1건). 축마다 기준선이 따로라
     #       굳히면 두 곳에 남는다. 목록은 `check_all` 이 자기 CHECKS 에서 뽑아 준다 —
     #       여기 리터럴로 두면 축을 열고 닫을 때 두 벌이 갈라진다.
+    #    🔴 파일 칸도 폴더 칸과 같이 맡는다 (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->).
     judged = [docs_dir]
     is_main = docs_dir.resolve() == home.resolve() or not home.is_dir()
     if is_main:
         judged += [d for d in extra_anchor_dirs
-                   if d.is_dir() and d.name not in axis_dirs]
+                   if anchor_spot_files(d) and d.name not in axis_dirs]
     # 🔴 «파일 닻» 은 frontmatter 에 산다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
     #    본문만 훑으면 그 번호를 가리키는 참조가 통째로 «닻이 없다» 로 보고된다.
     #    `Tag.md` 도 담는다 — 본문은 건너뛰지만 그 파일 «자신» 은 가리킴의 대상이다.
@@ -3814,7 +3815,7 @@ def check_tags(root: Path, docs_dir: Path,
         # 🔴 «파일» 단위로 거른다 — 판정 축과 보충 축이 같은 폴더일 수 있어
         #    폴더 비교로는 모자라다. 한 자리는 «한 번만» 센다(2026-08-21 선례).
         picked: set = set()
-        for f in [x for d in where if d.is_dir() for x in sorted(d.rglob("*.md"))]:
+        for f in [x for d in where for x in anchor_spot_files(d)]:
             if f.resolve() in picked:
                 continue
             picked.add(f.resolve())
@@ -3826,7 +3827,7 @@ def check_tags(root: Path, docs_dir: Path,
 
     _fm_anchors(judged + [home] + extra_anchor_dirs)
 
-    for f in [x for d in judged for x in sorted(d.rglob("*.md"))]:
+    for f in [x for d in judged for x in anchor_spot_files(d)]:
         if f.name == "Tag.md" or f.resolve() in seen:
             continue
         seen.add(f.resolve())
@@ -3971,7 +3972,7 @@ def check_tags(root: Path, docs_dir: Path,
     #    🔴 조건을 넓혀 늘 조용해지는 것도 결함이다 — 닻을 «하나라도» 거뒀으면 판정한다.
     #    🔴 «닻이 0 인가» 가 아니라 «거둘 자리가 있었나» 로 잰다. 앞엣것으로 재면
     #       닻을 아직 안 심은 저장소에서 오타 난 참조까지 함께 조용해진다.
-    if [d for d in (home, *extra_anchor_dirs) if d.is_dir()]:
+    if [d for d in (home, *extra_anchor_dirs) if d.is_dir() or anchor_spot_files(d)]:
         # 🔴 «밖» 을 두 층으로 먼저 푼다 ([체계 §5.3.1]<!--r813540782699--> 「저장소 «밖» 참조」 · ADR-DS-0026).
         #    1층 규격 저장소는 도구와 함께 오므로 «없을 수 없다».
         #    2층 캐시는 있을 수도 없을 수도 있다 — 없으면 조용히 빈 dict 다.
@@ -4515,6 +4516,20 @@ def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:
     if isinstance(data.get("anchor_extra"), list):
         extra = tuple(str(x) for x in data["anchor_extra"])
     return home, extra
+
+
+def anchor_spot_files(spot: Path) -> list[Path]:
+    """닻 자리 한 칸의 `.md` — 폴더면 그 아래 전부, `.md` 파일이면 그 하나, 아니면 없다.
+
+    🔴 **세 읽는 쪽이 이 하나를 쓴다** (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->) —
+       Tag 판정 · 판독기의 닻 수집 · `gen_tags` 훑기. 각자 가르면 칸 모양을 더할 때 두 벌이 갈린다.
+    🔴 파일 칸은 «파일 하나짜리 폴더» 다 — 루트 `README.md` 처럼 닻을 가진 파일만 밝힌다.
+    """
+    if spot.is_dir():
+        return sorted(spot.rglob("*.md"))
+    if spot.is_file() and spot.suffix == ".md":
+        return [spot]
+    return []
 
 
 def anchor_origins(root: Path) -> dict[str, str]:
@@ -6428,18 +6443,42 @@ def _anchor_files(root_str: str) -> dict:
 
     🔴 훑기는 하나다 (2026-09-14 · [SDD_RM §19.1]<!--r426441778768-->) — `D17` 은 번호만, 판독기는 «열쇠가 정한 문서» 를 쓴다.
        두 벌로 훑으면 자리 목록이 갈린다. 파일이 둘 이상인 번호는 부르는 쪽이 «못 푼다» 로 읽는다.
+    🔴 자리는 설정의 닻 자리다 (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->) — 종전에는 폴더 넷을 여기 적어
+       Tag 판정 · 사전 생성기와 목록이 갈렸다. 그날 세 저장소에서 설정 밖 그 폴더에 닻이 0 이라 잃는 것이 없었다.
     """
     root = Path(root_str)
     pat = re.compile("<!--t(" + chr(92) + "d{12,})-->")
     out: dict = {}
-    for sub in ("documents", "skills", "profiles", "directives"):
-        d = root / sub
-        if not d.is_dir():
-            continue
-        for f in d.rglob("*.md"):
-            for num in pat.findall(f.read_text(encoding="utf-8", errors="replace")):
-                out.setdefault(num, set()).add(str(f.resolve()))
+    home, extra = anchor_dirs(root)
+    for f in {x.resolve() for name in (home, *extra) for x in anchor_spot_files(root / name)}:
+        for num in pat.findall(f.read_text(encoding="utf-8", errors="replace")):
+            out.setdefault(num, set()).add(str(f))
     return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
+_FM_TAG_LINE = re.compile(r"^tag:[ \t]*t(\d{12,})[ \t]*$", re.M)
+
+
+@lru_cache(maxsize=None)
+def _resolvable_numbers(root_str: str) -> frozenset | None:
+    """이 루트에서 «풀리는» 숨은번호 — 닻 자리의 절 닻 · 파일 닻 + 규격 사전 + 밖 캐시 (`R3` · [SDD_RM §20.3.1]<!--r244029596230-->).
+
+    `None` = 닻 자리가 하나도 없다 — «없다» 가 아니라 «안 보인다» 라 판정하지 않는다(SR-65).
+    🔴 세 층은 `D37` 과 같다 — 넷째 층을 두면 같은 번호가 문서에서는 살고 소스에서는 죽는다.
+    🔴 루트마다 한 번 짓는다 — 규격 사전은 수천 행이라 소스 파일마다 읽으면 쓰는 순간의 되먹임이 편집을 붙잡는다.
+    """
+    root = Path(root_str)
+    home, extra = anchor_dirs(root)
+    spots = [root / name for name in (home, *extra)]
+    if not [s for s in spots if s.is_dir() or anchor_spot_files(s)]:
+        return None
+    nums = set(_anchor_files(root_str)) | _external_index(root)
+    for f in {x.resolve() for s in spots for x in anchor_spot_files(s)}:
+        head = f.read_text(encoding="utf-8", errors="replace").replace(chr(13), "")
+        if head.startswith("---" + chr(10)):
+            end = head.find(chr(10) + "---", 3)
+            nums |= set(_FM_TAG_LINE.findall(head[:end if end >= 0 else 0]))
+    return frozenset(nums)
 
 
 @lru_cache(maxsize=None)
@@ -7076,7 +7115,8 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
     rs = str(root)
     out: list[Finding] = []
     text = f.read_text(encoding="utf-8", errors="replace")
-    if "§" not in text:
+    # 🔴 `§` 가 없어도 숨은번호가 있으면 읽는다 (2026-09-15 · Q-261) — 설계 이름만 가리킨 줄에는 `§` 가 없다.
+    if "§" not in text and "<!--r" not in text:
         return out
     rel = str(f.relative_to(root)).replace(chr(92), "/")
     lines = text.split(chr(10))          # `D52` 의 주석 가르기와 같은 줄 번호
@@ -7095,6 +7135,22 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
             cur = _anchor_heads(rs).get(key)
             if cur and len(cur) == 1 and cur[0] != num:
                 stale.setdefault(i, []).append(f"{shown} → 지금 §{cur[0]}")
+    # 🔴 숨은번호가 «어디서도» 안 풀린다 (2026-09-15 · Q-261 · [SDD_RM §20.3.1]<!--r244029596230--> · SR-60).
+    #    위 갈래는 닻을 «찾은» 번호만 견준다 — 못 찾으면 잘못 친 번호도 조용히 남았다.
+    #    겹치지 않는다: 없는 절은 평문 참조만, 낡은 번호는 닻을 찾은 번호만 본다.
+    lost: dict = {}
+    known = _resolvable_numbers(rs) if "<!--r" in text else None
+    for i, line in enumerate(lines if known is not None else [], 1):
+        if "<!--r" not in line or (only is not None and i not in only):
+            continue
+        sp = directive_spans(line, "no_check")
+        if sp is None:
+            continue                     # 사람이 «가리킴이 아니다» 로 판정한 줄
+        line = mask_spans(line, sp)
+        codes = [(m.start(), m.end()) for m in INLINE_SPAN.finditer(line)]
+        for m in _KEY_ANY.finditer(line):
+            if m.group(1) not in known and not any(a <= m.start() < b for a, b in codes):
+                lost.setdefault(i, []).append(f"r{m.group(1)}")
     for i, shown in sorted(dead.items()):
         out.append(Finding("R3", rel, i,
                            "소스가 «없는 절» 을 가리킨다 — " + " · ".join(list(dict.fromkeys(shown))[:4]),
@@ -7103,10 +7159,18 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
         out.append(Finding("R3", rel, i,
                            "숨은번호는 살았는데 보이는 번호가 낡았다 — " + " · ".join(shown[:4]),
                            "보이는 번호를 지금 번호로 고친다 — 기계는 소스를 고치지 않는다 (SR-60)"))
+    for i, nums in sorted(lost.items()):
+        out.append(Finding("R3", rel, i,
+                           "숨은번호 " + " · ".join(f"`{n}`" for n in list(dict.fromkeys(nums))[:4])
+                           + " 이 어디서도 안 풀린다 — 이 루트 · 규격 저장소 · 밖 캐시",
+                           "잘못 친 번호면 사전에서 맞는 번호로(`gen_tags.py --resolve`) · "
+                           "루트 문서처럼 닻 자리 밖 파일의 닻이면 그 파일을 `anchor_extra` 에 · "
+                           "다른 저장소의 닻이면 `gen_tags.py --external`"))
     return out
 
 
-_KEYED_ALIAS = re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\))?<!--r(\d{12,})-->")
+_KEY_ANY = re.compile(r"<!--r(\d{12,})-->")
+_KEYED_ALIAS =re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\))?<!--r(\d{12,})-->")
 _BARE_KEYED = re.compile(r"§(\d+(?:\.\d+)*)`?<!--r(\d{12,})-->")
 _ANCHOR_T = re.compile(r"<!--t(\d{12,})-->")
 

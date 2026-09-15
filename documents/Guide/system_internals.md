@@ -981,7 +981,7 @@ Implementation/**/feature_task/ 를 찾는다
 |---|---|---|
 | 임계값 | `bold_per10`·`overflow_pct`·`table_cols` | `W5`·`W6`·`W7` |
 | 〃 | `min_lines`·`task_item_chars` | `W5`·`W6` · `W8` |
-| 닻 자리 | `anchor_home`·`anchor_extra` | `D15` · `gen_tags` |
+| 닻 자리 — 칸은 폴더 또는 `.md` 파일 | `anchor_home`·`anchor_extra` | `D15` · `D37` · 판독기(`R3` · `D22` · `D52`) · `gen_tags` |
 | — | 🔴 **«판정 축» 은 설정이 아니다** — `check_all.axis_dirs()` 가 준다(`ADR-0035`) | `D15` |
 | **저장소 «사실»** | `src_dirs`·`ref_marks`·`section_marks` | `R4` · `R1` |
 | **저장소 «상태»** | `doc_system_version` — 어디까지 따라왔나 | `D35`(있나) · 이행 도구(값) |

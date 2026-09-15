@@ -44,9 +44,9 @@ tag: t315855591900
 | 단계 | 무엇 | 자리 |
 |:-:|---|---|
 | **B · C** | 요구 검증 · 설계 | 이 폴더가 기록한다 |
-| **E** | 검사기 — `R3` 넓힘 · 닻 자리 파일 항목 · 시험 · 기준선 | `doc_checker` 새 Phase(열 때 링크) |
-| **E2** | 태그 도구 — 닻 자리 파일 항목을 사전이 거둔다 | `gen_tags` 새 Phase(열 때 링크) |
-| **F** | 규격 · skill — `R3` 행 · 닻 자리 표 · 코드 표 | `doc_rules` · `doc_procedure` 새 Phase(열 때 링크) |
+| **E** | 검사기 — `R3` 넓힘 · 닻 자리 파일 항목 · 시험 · 기준선 | [`doc_checker` Phase 232](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_232.md)<!--r656814452828--> |
+| **E2** | 태그 도구 — 닻 자리 파일 항목을 사전이 거둔다 | [`gen_tags` Phase 43](../../Implementation/tag_tool/gen_tags/feature_task/phase_43.md)<!--r445389358413--> |
+| **F** | 규격 · skill — `R3` 행 · 닻 자리 표 · 코드 표 | [`doc_rules` Phase 168](../../Implementation/documentation_system/doc_rules/feature_task/phase_168.md)<!--r847299619941--> · [`doc_procedure` Phase 205](../../Implementation/skills/doc_procedure/feature_task/phase_205.md)<!--r712947423806--> |
 | A · D · G · H | 착수 · 재현 시험 · 판 올림 · 마감 | **여기**(이 폴더) |
 
 ## 4. 단계와 멈춤

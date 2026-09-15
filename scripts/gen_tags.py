@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs,
+from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spot_files,
                         directives, directive_spans, fence_mask,   # noqa: E402 — 판정의 정본은 저쪽이다
                         link_text_spans, mask_spans, strip_code_spans,
                         load as cd_load, _number_space as cd_number_space,
@@ -157,10 +157,9 @@ def scan(root: Path) -> tuple[list[dict], list[dict]]:
     anchors: list[dict] = []
     refs: list[dict] = []
     for name in anchor_dirs_of(root):
-        top = root / name
-        if not top.is_dir():
-            continue
-        for path in sorted(top.rglob("*.md")):
+        # 🔴 칸은 폴더이거나 `.md` 파일이다 (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->) — 루트 `README.md` 의 닻.
+        #    가르는 법은 판정 쪽과 한 함수다 — 여기만 폴더로 읽으면 사전에는 없고 판정에는 있는 번호가 생긴다.
+        for path in anchor_spot_files(root / name):
             raw = read_doc(path)
             # 🔴 사전 «자신» 의 파일 닻은 거둔다 — 본문은 건너뛰지만
             #    그 파일도 가리킴의 대상이라, 빼면 그 참조가 «죽은 열쇠» 로 오보된다.

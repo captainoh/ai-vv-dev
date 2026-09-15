@@ -6578,15 +6578,28 @@ def check_trace_id_headings(doc: Doc, root: Path,
             continue
         if numbers is None:
             numbers = _id_anchor_numbers(str(root))
-        shown = []
+        shown, missing, ambiguous = [], False, False
         for tid in cited[:MISMATCH_SHOW]:
             nums = numbers.get(tid, ())
-            shown.append(f"[{tid}]<!--r{nums[0]}-->" if len(nums) == 1 else tid)
+            if len(nums) == 1:
+                shown.append(f"[{tid}]<!--r{nums[0]}-->")
+                continue
+            shown.append(tid)
+            missing |= not nums
+            ambiguous |= len(nums) > 1
+        note = "보인 표기로 그 ID 를 바꾼다"
+        if ambiguous:
+            note += " — 번호가 여럿인 ID 는 정의처의 닻을 찾아 그 번호를 붙인다"
+        if missing:
+            # 🔴 까닭 셋을 «가르지 않고» 함께 적는다 — 밖 저장소의 ID 와 걷힌 정의는 이 루트만 봐서는 안 갈린다.
+            #    밖 이름 캐시로 가르면 캐시가 없는 저장소에서 «걷혔다» 가 거짓으로 뜬다([SDD_RM §13.13]<!--r104840435013--> 13.13.6).
+            note += (" — 번호가 안 보이는 까닭은 셋이다: 정의 제목에 닻이 없으면 거기부터(`검사 D53`) · "
+                     "밖 저장소의 ID 면 그 저장소 사전(`Tag.md`)의 번호 · "
+                     "정의 제목이 걷혔으면 철회 꼴로 되살린다(ID 는 지우지 않는다). 제외 표시로 끄지 않는다")
         out.append(Finding(
             "D54", doc.rel, i + 1,
             "추적 ID 를 인용한 제목에 참조 Tag 가 없다: " + " · ".join(shown),
-            "보인 표기로 그 ID 를 바꾼다 — 번호가 안 보이면 정의처의 닻을 찾거나 먼저 심는다 "
-            "(SDD_RM §13.13)"))
+            note + " (SDD_RM §13.13)"))
     return out
 
 

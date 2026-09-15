@@ -281,7 +281,7 @@ tag: t185390181258
 | DD-RM-51 | `518019415053` | DD-RM-51 |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.11.2 검토자 «안» 에서는 검토를 다시 부르지 않는다… | 10 |
 | DD-RM-52 | `118656983546` | DD-RM-52 |  | 수동 | [200_source_plain_ref.md](../SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20. 같은 판독기의 «소스 입구» — · 이행 (DD-RM… | 13 |
 | DD-RM-53 | `840607828503` | DD-RM-53 |  | 수동 | [200_source_plain_ref.md](../SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.7 소스에 새로 쓴 줄 — `hook H2` 가 소스도… | 7 |
-| DD-RM-54 | `104840435013` | DD-RM-54 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.13 추적 ID 의 정의처와 인용 — · 이행 (DD-… | 10 |
+| DD-RM-54 | `104840435013` | DD-RM-54 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.13 추적 ID 의 정의처와 인용 — · 이행 (DD-… | 11 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 11 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 12 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 6 |
@@ -511,7 +511,7 @@ tag: t185390181258
 | SR-120 | `795137169398` | SR-120 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-120 · 견줌은 «이미 담긴 갈림» 을 가른다 | 14 |
 | SR-121 | `609022699875` | SR-121 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-121 · 되돌려 보낸 변경은 다음 합류에서 «상대의 … | 6 |
 | SR-122 | `747599549951` | SR-122 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-122 · 추적 ID 를 단 정의처에 닻이 없으면 기계… | 25 |
-| SR-123 | `886363611705` | SR-123 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-123 · 추적 ID 를 인용한 제목에 참조 Tag 가… | 21 |
+| SR-123 | `886363611705` | SR-123 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-123 · 추적 ID 를 인용한 제목에 참조 Tag 가… | 22 |
 | SR-13 | `848351712714` | SR-13 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-13 · 배포·적용 결과를 기계가 점검할 수 있다 | 14 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 23 |
 | SR-15 | `932381583886` | SR-15 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-15 · 적용 단계를 선택적으로 건너뛸 수 있다 | 8 |
@@ -1813,6 +1813,7 @@ tag: t185390181258
 | phase_23 | `357882092544` |  |  | 수동 | [phase_23.md](../Implementation/tag_tool/gen_tags/feature_task/phase_23.md) | (파일) | 4 |
 | phase_23 | `996189893683` |  |  | 수동 | [phase_23.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_23.md) | (파일) | 1 |
 | phase_230 | `696573028133` |  |  | 수동 | [phase_230.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_230.md) | (파일) | 5 |
+| phase_231 | `693763393661` |  |  | 수동 | [phase_231.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_231.md) | (파일) | 3 |
 | phase_23_carry_body | `318141080194` |  |  | 수동 | [phase_23_carry_body.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_23_carry_body.md) | (파일) | 4 |
 | phase_24 | `287280164277` |  |  | 수동 | [phase_24.md](../Implementation/tag_tool/gen_tags/feature_task/phase_24.md) | (파일) | 2 |
 | phase_24 | `741796195175` |  |  | 수동 | [phase_24.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_24.md) | (파일) | 1 |
@@ -2465,7 +2466,7 @@ tag: t185390181258
 | work_plan | `418414460346` |  |  | 수동 | [work_plan.md](../Works/measured_requirement_declared/work_plan.md) | (파일) | 2 |
 | work_plan | `418585226780` |  |  | 수동 | [work_plan.md](../Works/unit_scaffold_and_derive/work_plan.md) | (파일) | 3 |
 | work_plan | `418861276416` |  |  | 수동 | [work_plan.md](../Works/section_ref_correction/work_plan.md) | (파일) | 2 |
-| work_plan | `420826386292` |  |  | 수동 | [work_plan.md](../Works/removed_trace_id_citation/work_plan.md) | (파일) | 7 |
+| work_plan | `420826386292` |  |  | 수동 | [work_plan.md](../Works/removed_trace_id_citation/work_plan.md) | (파일) | 8 |
 | work_plan | `421564424393` |  |  | 수동 | [work_plan.md](../Works/partial_freshness/work_plan.md) | (파일) | 4 |
 | work_plan | `431259347266` |  |  | 수동 | [work_plan.md](../Works/running_section_scope/work_plan.md) | (파일) | 6 |
 | work_plan | `431461961477` |  |  | 수동 | [work_plan.md](../Works/syrs_observation_move/work_plan.md) | (파일) | 2 |
@@ -3193,7 +3194,7 @@ tag: t185390181258
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 7 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 0 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 45 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 46 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 2 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 0 |

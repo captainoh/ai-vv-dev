@@ -173,6 +173,7 @@ def test_withdrawn_design_item_keeps_anchor_and_citation_gets_number(tmp_path):
            _fm("walkthrough", "closed") + "# 결과\n\n## DD-RM-05 는 남은 것이었다\n")
     f = _codes(tmp_path, "Works/a/walkthrough.md", "D54")
     assert len(f) == 1 and f"[DD-RM-05]<!--r{DD05}-->" in f[0].message
+    assert "까닭" not in f[0].note                 # 번호를 찾았으면 까닭 셋을 적지 않는다
 
 
 def test_merged_design_item_does_not_read_successor_as_definition(tmp_path):

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-09-15
 status: draft
 tag: t682138365086
 source:
@@ -145,6 +145,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-15 (3차)** — [Phase 205](feature_task/phase_205.md)<!--r712947423806--> — `doc-verify` `R3` 처방과 `doc-work` «어디서도 못 풀었다» 행에 안 풀리는 숨은번호의 할 일 셋(잘못 친 번호 · 루트 문서 닻 · 다른 저장소)을 적었다.
 
 - **2026-09-15 (2차)** — [Phase 204](feature_task/phase_204.md)<!--r598701075485--> — `doc-sdd` 설계 항목 ID 표에 철회 · 합침 · `D54` 행 · 자기검사 한 줄 · `doc-verify` `D54` 처방.
 

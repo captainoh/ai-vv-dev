@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-13
+updated: 2026-09-15
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11]
@@ -55,6 +55,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-09-15** — [Phase 43](feature_task/phase_43.md)<!--r445389358413--> — 사전 훑기가 닻 자리의 `.md` 파일 칸도 읽는다 — 판정 쪽과 한 함수(`check_docs.anchor_spot_files`)다. 심기는 그대로 `documents/` 만 돈다 · `v8.222`.
 
 - **2026-09-14 (2차)** — [Phase 42](feature_task/phase_42.md)<!--r988477184398--> — `--rename` 을 `--sync-refs` 로 흡수했다 — 인자는 남기고 알린다. 옛 `rename()` 이 사람 칸 · 기록 행 · 코드 펜스 · 관계어를 덮고 있었다(`Q-253`).
 

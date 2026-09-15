@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-09-15
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23]
@@ -65,6 +65,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-15 (3차)** — [Phase 168](feature_task/phase_168.md)<!--r847299619941--> — `051_checks` `R3` 행에 안 풀리는 소스 숨은번호 · `052_reference` 닻 자리의 한 칸은 폴더이거나 `.md` 파일 · `980_glossary` 낱말 둘 · `v8.222`.
 
 - **2026-09-15 (2차)** — [Phase 167](feature_task/phase_167.md)<!--r868151899366--> — 한 번 준 추적 ID 는 지우지 않는다(계열 무관) · 설계 항목 표에 철회 · 합침 · 지도형으로 바뀔 때 · 인용 규칙 «번호가 없을 때» · `v8.221`.
 

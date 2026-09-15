@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-09-15
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54]
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-15 (3차)** — [Phase 232](feature_task/phase_232.md)<!--r656814452828--> — `검사 R3` 가 어디서도 안 풀리는 소스 숨은번호(이 루트 닻 · 규격 사전 · 밖 캐시)에 운다. 닻 자리 칸을 폴더 · `.md` 파일로 가르는 함수 하나를 Tag 판정 · 판독기 · `gen_tags` 가 함께 쓰고, 판독기가 코드에 적힌 폴더 넷 대신 설정을 읽는다 · `v8.222`.
 
 - **2026-09-15 (2차)** — [Phase 231](feature_task/phase_231.md)<!--r693763393661--> — `검사 D54` 가 번호를 못 찾은 인용에 까닭 셋(닻 없는 정의 · 밖 저장소 · 걷힌 정의)과 처방을 함께 적는다. 셋을 가르지 않는다.
 

@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-09-13
+updated: 2026-09-15
 status: reviewed
 tag: t180225282494
 ---
@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 33 | 33 | 0 |
 | SyRS | 117 | 117 | 0 |
-| SDD | 93 | 93 | 0 |
+| SDD | 94 | 93 | 1 |
 | Impl | 18 | 10 | 8 |
 | Test | 32 | — | — |
 
@@ -36,6 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `DD-TM-05` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
@@ -184,8 +185,8 @@ tag: t180225282494
 | **요구 대응 없음 — 구성** | `020_SDD_rule_monitoring` | **[§12](SDD/020_SDD_rule_monitoring.md)<!--r554792231098-->** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
 | [SR-01]<!--r510676956053--> 단일 원본 배포 | `010_SDD_deploy` | **[§3](SDD/010_SDD_deploy.md)<!--r950512311144-->**·**[§5](SDD/010_SDD_deploy.md)<!--r504749541962-->** | 저장소 구조 · `install.ps1` |
 | [SR-02]<!--r606710443839--> 선언으로 배포 대상 정의 | `010_SDD_deploy` | **[§4](SDD/010_SDD_deploy.md)<!--r471504244070-->** | 타입형 `manifest.yaml` |
-| [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `010_SDD_deploy` | **[§13.4](SDD/010_SDD_deploy.md)<!--r949639983795-->** | merge-block 마커 2종 |
-| [SR-04]<!--r203713749482--> 멱등 | `010_SDD_deploy` | **[§5.2](SDD/010_SDD_deploy.md)<!--r433968925621-->** | 멱등 장치 2개 |
+| [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `010_SDD_deploy` | **[§13.4](SDD/010_SDD_deploy.md)<!--r949639983795-->**·**[§13.4.1](SDD/010_SDD_deploy.md)<!--r739298124456-->** | merge-block 마커 2종 · 마커 밖은 바이트 그대로 |
+| [SR-04]<!--r203713749482--> 멱등 | `010_SDD_deploy` | **[§5.2](SDD/010_SDD_deploy.md)<!--r433968925621-->**·**[§13.4.1](SDD/010_SDD_deploy.md)<!--r739298124456-->** | 멱등 장치 2개 · 병합 2회차는 바이트까지 같다 |
 | [SR-05]<!--r936106556288--> 새 장치에서 재현 | `010_SDD_deploy` | **[§13](SDD/010_SDD_deploy.md)<!--r924630875732-->**·**[§13.2](SDD/010_SDD_deploy.md)<!--r592819346003-->** | 적용기 5단계 |
 | [SR-06]<!--r522389881670--> stale 정리 | `010_SDD_deploy` | **[§5.2](SDD/010_SDD_deploy.md)<!--r433968925621-->** | `-Prune`(미리보기 선행) |
 | [SR-07]<!--r435962722164--> 실행 전 계획 제시 | `010_SDD_deploy` | **[§5.2](SDD/010_SDD_deploy.md)<!--r433968925621-->**·**[§13.2](SDD/010_SDD_deploy.md)<!--r592819346003-->** | `-DryRun` |

@@ -179,7 +179,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 
 ---
 
-## 4. 아직 자동화되지 않은 것
+## 4. 아직 자동화되지 않은 것 [Integration_Test §4]<!--t246218639586-->
 
 | 항목 | 현재 | 필요한 것 |
 |---|---|---|

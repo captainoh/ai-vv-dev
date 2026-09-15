@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-14
+updated: 2026-09-15
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -76,7 +76,7 @@ documents/SDD/
     ├─ 170_spec_example.md §17               규격의 «자기 예시» — 판정기를 빌린다 · 검사 `D49`
     ├─ 180_harness_port.md §18               감시를 여러 harness 로 — 어댑터 셋 · 되먹임 사상 · 차례
     ├─ 190_doc_plain_ref.md §19              문서의 평문 절 참조 — 한 판독기 · 할 일 셋 · 새로 쓴 줄
-    ├─ 200_source_plain_ref.md §20           소스 주석의 평문 절 참조 — 같은 판독기의 소스 입구 · 검사 `D52` · 새로 쓴 줄
+    ├─ 200_source_plain_ref.md §20           소스 주석의 평문 절 참조 — 같은 판독기의 소스 입구 · 검사 `D52` · 안 풀리는 숨은번호 · 새로 쓴 줄
     ├─ 980_glossary.md       용어 요약표 (정본)
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
@@ -105,7 +105,7 @@ documents/SDD/
 | §17 | 규격의 «자기 예시» — 판정기를 빌린다 · 검사 `D49` | [170_spec_example](020_SDD_rule_monitoring/170_spec_example.md)<!--r242861919969--> |
 | §18 | 감시를 여러 harness 로 — 어댑터 셋 · **되먹임 사상** · 쓰기 자리 · 차례 | [180_harness_port](020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> |
 | §19 | 문서의 평문 절 참조 — **한 판독기**로 `검사 R2`·`D22` 를 넓힌다 · 할 일 셋 · **새로 쓴 줄만** 되먹인다 | [190_doc_plain_ref](020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> |
-| §20 | 소스 주석의 평문 절 참조 — **같은 판독기의 소스 입구** · 주석과 출력 문자열을 가른다 · `검사 D52` · **기계는 소스를 고치지 않는다** | [200_source_plain_ref](020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r156369407223--> |
+| §20 | 소스 주석의 평문 절 참조 — **같은 판독기의 소스 입구** · 주석과 출력 문자열을 가른다 · `검사 D52` · **어디서도 안 풀리는 숨은번호** · **기계는 소스를 고치지 않는다** | [200_source_plain_ref](020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r156369407223--> |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이라 「신선도」로 `grep` 해도
 > 파일명은 안 걸린다. 대신 이 표의 「무엇을 정하나」가 걸린다([체계 §5.7.1]<!--r674405830696-->).

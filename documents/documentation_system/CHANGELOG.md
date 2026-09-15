@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-15 | `v8.220` | [추적 ID 를 적은 제목 — 정의처에는 ID 이름의 닻, 인용에는 참조 Tag](Changelog/change_log_2026-09-15_v8.220_trace_id_heading_tags.md)<!--r305295930680--> | 규격 `050_format`·`051_checks`·`052_reference`·`templates`·`980_glossary` · `check_docs.py` |
 | 2026-09-14 | `v8.219` | [소스 주석에서 «열쇠를 붙일 수 없는 절» 의 적는 법 · 화면에 찍히는 주석은 대상 밖](Changelog/change_log_2026-09-14_v8.219_source_ref_quiet_forms.md)<!--r929288795436--> | 규격 `052_reference`·`051_checks`·`980_glossary` · `check_docs.py` |
 | 2026-09-14 | `v8.218` | [소스 주석의 절 참조에 숨은번호를 붙이고, 검사기가 «없음» 과 «낡음» 을 알린다](Changelog/change_log_2026-09-14_v8.218_source_ref_keys.md)<!--r992826432158--> | 규격 `052_reference`·`051_checks`·`980_glossary` · `check_docs.py` · `hook H2`(`doc_check_notice.py`) |
 | 2026-09-14 | `v8.217` | [회수된 `session` 키를 검사기가 짚고, 옛 서술을 규격에 맞춘다](Changelog/change_log_2026-09-14_v8.217_session_key_retired.md)<!--r636383575446--> | 규격 `020_scope`·`templates`·`980_glossary` · 작업 원칙 `WP-3.6` 템플릿 · `doc-work` · `check_docs.py` · `normalize_frontmatter.py` |

@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-14
+updated: 2026-09-15
 status: reviewed
 tag: t612568973250
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 530 | 2026-09-15 | [추적 ID 를 적은 제목에 정의처는 ID 이름의 닻, 인용은 참조 Tag 를 기계가 알리게 하고 박제까지 소급해 붙였다](completed_511_540/entry_2026-09-15_trace_id_anchor_check.md)<!--r849064580308--> | — |
 | 529 | 2026-09-14 | [왕복이 «이미 담긴 갈림» 을 가르고, 보낸 뒤 기준점을 옮기게 했다](completed_511_540/entry_2026-09-14_roundtrip_contained_divergence.md)<!--r565481394483--> | — |
 | 528 | 2026-09-14 | [소스 주석의 «숨은번호 없음» 알림에 남은 63 건을 갈라 없앴다 — 도움말은 검사기로, 나머지는 적는 법으로](completed_511_540/entry_2026-09-14_source_ref_false_positives.md)<!--r321394564719--> | — |
 | 527 | 2026-09-14 | [소스 주석에 쌓인 절 참조에 숨은번호를 붙였다 — 630 에서 63, 남은 것은 전부 오탐 사례](completed_511_540/entry_2026-09-14_source_ref_keys_migration.md)<!--r362418916553--> | — |

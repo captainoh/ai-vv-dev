@@ -180,8 +180,8 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |OC|무엇|진입점|
 |---|---|---|
 |`OC-0005`|다중 `Tag.md`|`gen_tags`(사전)|
-|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links`|
-|`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs`|
+|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `검사 D54`|
+|`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs` · `검사 D53`|
 |`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
 
 ### 묶음 3 · 배포
@@ -455,6 +455,8 @@ Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ---
 
 ## 변경이력
+
+- **2026-09-15** — 묶음 2 의 `OC-0006`·`OC-0007` 진입점에 `검사 D54`·`D53` 을 더했다 — 제목의 추적 ID 인용과 정의처 닻을 기계가 알린다. 경위: `Works/trace_id_anchor_check`.
 
 - **2026-09-14** — **`OC-0016` 의 도구 칸과 `sync_subtree.ps1` 행에 `OC-0016` 을 더했다** — 그 시나리오 흐름에 «당겨 오기» 단계가 생겨 왕복 도구가 거기서도 불린다(넓이 4 → 5).
   경위: [`roundtrip_contained_divergence`](../Works/roundtrip_contained_divergence/walkthrough.md)<!--r973528283961-->

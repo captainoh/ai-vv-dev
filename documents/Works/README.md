@@ -475,6 +475,7 @@ tag: t489237488650
 | `skillization` | [문서 체계 절차의 skill 화](skillization/walkthrough.md)<!--r784388288558--> | 2026-07-29 |
 | `skills_axis_cleanup` | [`skills/` 축 경고 정리](skills_axis_cleanup/walkthrough.md)<!--r417737377135--> | 2026-08-14 |
 | `source_excludes_progress` | [진행 상태를 근거에서 뺀다](source_excludes_progress/walkthrough.md)<!--r318702495743--> | 2026-08-25 |
+| `source_key_resolution` | [소스 숨은번호 해소 알림 · 파일 단위 닻 자리](source_key_resolution/walkthrough.md)<!--r954932310576--> | 2026-09-15 |
 | `source_ref_false_positives` | [소스 주석의 «숨은번호 없음» 알림에 남은 사례를 갈라 없앤다 — 결과](source_ref_false_positives/walkthrough.md)<!--r423446414874--> | 2026-09-14 |
 | `source_ref_guard` | [소스에는 마커를 쓰지 않기로 했다](source_ref_guard/walkthrough.md)<!--r867568268881--> | 2026-08-22 |
 | `source_ref_keys` | [소스 주석의 절 참조를 숨은번호로 지키게 한다 — 결과](source_ref_keys/walkthrough.md)<!--r852298860367--> | 2026-09-14 |

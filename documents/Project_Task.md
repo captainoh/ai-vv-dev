@@ -28,6 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| `Q-261` 소스 숨은번호 해소 알림 · 파일 단위 닻 자리 | 조율형 — `SyRS` 검토 대기 | [진척](Works/source_key_resolution/work_task.md)<!--r210176891966--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

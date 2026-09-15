@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 539 | 2026-09-15 | [작업 원칙 전문이 온전히 닿는 CLI 는 Claude Code 하나임을 CLI 셋을 견줘 확인했다](completed_511_540/entry_2026-09-15_cli_instruction_file_limits.md)<!--r824598463534--> | — |
 | 538 | 2026-09-15 | [Antigravity 대화형이 작업공간 GEMINI.md 를 앞 24,000 바이트까지만 싣는 것을 쟀다](completed_511_540/entry_2026-09-15_antigravity_interactive_rules.md)<!--r922212272047--> | — |
 | 537 | 2026-09-15 | [merge-block 이 마커 밖을 바이트 그대로 두게 하고, 병합 구현 세 벌을 한 사례표로 시험하게 했다](completed_511_540/entry_2026-09-15_merge_block_preservation.md)<!--r808236116966--> | — |
 | 536 | 2026-09-15 | [헤드리스 Antigravity 가 전역 GEMINI.md 만 싣고 작업공간 GEMINI.md·AGENTS.md 는 안 싣는 것을 쟀다](completed_511_540/entry_2026-09-15_antigravity_context_files.md)<!--r743369971913--> | — |

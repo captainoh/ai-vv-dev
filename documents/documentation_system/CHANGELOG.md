@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-15 | `v8.223` | [시험 폴더의 주석 · 문서 문자열이 가리킨 절도 낡으면 알린다](Changelog/change_log_2026-09-15_v8.223_test_comment_refs.md)<!--r852558440601--> | 규격 `051_checks`·`980_glossary` · `check_docs.py` · `hooks/doc_check_notice.py` |
 | 2026-09-15 | `v8.222` | [어디서도 안 풀리는 소스 숨은번호를 알리고, 닻 자리에 파일 하나를 받는다](Changelog/change_log_2026-09-15_v8.222_unresolved_source_key.md)<!--r941329236857--> | 규격 `051_checks`·`052_reference`·`980_glossary` · `check_docs.py` · `gen_tags.py` |
 | 2026-09-15 | `v8.221` | [한 번 준 추적 ID 는 지우지 않는다 — 설계 항목의 철회 꼴 · 합침 꼴](Changelog/change_log_2026-09-15_v8.221_trace_id_never_deleted.md)<!--r313434308384--> | 규격 `050_format`·`051_checks`·`052_reference`·`templates`·`980_glossary` · `check_docs.py` |
 | 2026-09-15 | `v8.220` | [추적 ID 를 적은 제목 — 정의처에는 ID 이름의 닻, 인용에는 참조 Tag](Changelog/change_log_2026-09-15_v8.220_trace_id_heading_tags.md)<!--r305295930680--> | 규격 `050_format`·`051_checks`·`052_reference`·`templates`·`980_glossary` · `check_docs.py` |

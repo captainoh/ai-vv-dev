@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-09-15
 status: draft
 tag: t281039382772
 implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53]
@@ -235,6 +235,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-15** — [Phase 160](feature_task/phase_160.md)<!--r510250168722--> — `hook H2` 가 시험 파일의 새로 쓴 주석에 `검사 R3` 만 되먹이고, 숨은번호만 든 새 줄도 읽는다 · `v8.223`.
 
 - **2026-09-14 (2차)** — [Phase 159](feature_task/phase_159.md)<!--r864219122685--> — `hook H11` 이 상위 조율형이 완료 아카이브에 등재됐으면 그 아래 닫힌 Phase 를 등재된 것으로 친다. 저장소 전체 닫힌 단위의 «미등재» 판정이 352 → 67.
 

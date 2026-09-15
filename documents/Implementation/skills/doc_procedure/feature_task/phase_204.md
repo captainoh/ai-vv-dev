@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-09-15
-status: draft
+status: closed
 tag: t598701075485
 ---
 
-## Phase 204 — 설계 항목을 걷을 때 ID 를 지우지 않게 skill 에 적는다 (2026-09-15)
+## Phase 204 ✅ — 설계 항목을 걷을 때 ID 를 지우지 않게 skill 에 적는다 (2026-09-15)
 
 <!--tag:head_table-->
 | 항목 | 내용 |

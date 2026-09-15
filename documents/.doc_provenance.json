@@ -255,7 +255,7 @@
     "documents/documentation_system/README.md": "6b43f8178994d47efd2b40b1bc6c2ce1f2ca247e5ff4bb44fe3ef57842f76f88",
     "documents/documentation_system/020_scope.md": "da22873df02a681df0fc5216fdb26d45cd7ccd872aeee6024a45abc7e1de7a83",
     "documents/documentation_system/042_non_chain.md": "45bb10f9a24587bc439c4f7fc78da43f1b35f4f0488b67d76e6b8f15dd454fa2",
-    "documents/documentation_system/050_format.md": "3e3cd84822333e69a841ffe7e2a21a15ef5cae70a07ca7b63f32f3fbfde9dc0b",
+    "documents/documentation_system/050_format.md": "6987a6c2988d7b6429d400a4ed0a0bd04deff8aea3c70540d2c26c0df546b872",
     "documents/documentation_system/070_traceability.md": "b4169427bc8449058f372974c79b6887984a995af86b687357181a595a70d753"
   },
   "documents/SDD/050_SDD_tag_tool.md": {
@@ -272,7 +272,7 @@
     "documents/documentation_system/040_documents.md": "0cc987ac6962341221e5b8e35f9a8a0c843ea0eec44865cc78d6db20efaa81c4",
     "documents/documentation_system/041_chain.md": "1b0ecd7deb97f1c45e2ebdc54bbc9f32006e9f3e35a62fd07fcbeed45fe21670",
     "documents/documentation_system/042_non_chain.md": "45bb10f9a24587bc439c4f7fc78da43f1b35f4f0488b67d76e6b8f15dd454fa2",
-    "documents/documentation_system/050_format.md": "3e3cd84822333e69a841ffe7e2a21a15ef5cae70a07ca7b63f32f3fbfde9dc0b"
+    "documents/documentation_system/050_format.md": "6987a6c2988d7b6429d400a4ed0a0bd04deff8aea3c70540d2c26c0df546b872"
   },
   "documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md": {
     "scripts/check_docs.py": "79ff0ca8df1c705eaade93b4c0f82f3cebdd903d77e76cedb899494e12d0a7c3",

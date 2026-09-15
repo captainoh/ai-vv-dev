@@ -146,6 +146,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-15 (2차)** — [Phase 204](feature_task/phase_204.md)<!--r598701075485--> — `doc-sdd` 설계 항목 ID 표에 철회 · 합침 · `D54` 행 · 자기검사 한 줄 · `doc-verify` `D54` 처방.
+
 - **2026-09-15** — [Phase 203](feature_task/phase_203.md)<!--r381661722373--> — `doc-sdd` 설계 항목 ID 의 닻 · 병기의 참조 Tag · `D53`·`D54` 등재와 처방.
 
 - **2026-09-14 (4차)** — [Phase 202](feature_task/phase_202.md)<!--r439101802648--> — `doc-edition` «다 밟은 뒤» 절에 «단독 쪽 커밋이 있으면 갈렸다로 막힌다» 세 줄 — 내용까지 같으면 먼저 당겨 온다. 앞 문서화는 조율형 [`roundtrip_contained_divergence`](../../../Works/roundtrip_contained_divergence/work_plan.md)<!--r350054920577--> 가 갖는다.

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-15
-status: draft
+status: closed
 tag: t420826386292
 ---
 
@@ -11,7 +11,7 @@ tag: t420826386292
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 130_tag_integrity.md §13.13<!--r104840435013--> · 050_format.md §5.2.5<!--r619387331328--> «설계 항목 ID» · `052_reference.md` «인용한 제목에는 참조 Tag 를 단다» · `skills/doc-sdd/SKILL.md` «설계 항목 ID» · `scripts/check_docs.py` |
-| **대기열** | [Q-260]<!--r209384907598--> — 이 작업으로 **닫는다** |
+| **대기열** | [Q-260](../../Project_Task/completed_511_540/entry_2026-09-15_removed_trace_id_citation.md)<!--r209384907598--> — 이 작업으로 **닫는다** |
 | **진척** | [work_task.md](work_task.md)<!--r791626248735--> · 결과는 [walkthrough](walkthrough.md)<!--r833107935191--> |
 | **성격** | **조율형** — 자리가 넷이다([체계 §4.8.8]<!--r135776853986-->). 조율표는 3절 |
 | **사슬** | `OCD` · `SyRS` 는 열지 않는다(1절 끝 · C 에서 확인받는다) · `SDD` **변경** — 층마다 멈춘다 |
@@ -111,9 +111,24 @@ tag: t420826386292
 | 본문의 인용 | [SR-123]<!--r886363611705--> 이 제목만 본다 |
 | 기준선 흡수로 닫기 | 대기열 행이 막으려는 결말이다 |
 
+## 8. 결과 (2026-09-15)
+
+**한 번 준 추적 ID 는 지우지 않는다(계열 무관) · `검사 D54` 가 번호 없는 인용에 까닭 셋을 적는다 — 요구 문장은 그대로다.** 판을 `v8.221` 로 올렸다(사용자 판정 «판 올릴 것»).
+
+| 무엇 | 자리 |
+|---|---|
+| 단계별 기록 | [진척](work_task.md)<!--r791626248735--> A~H |
+| 계획대로 되지 않은 것 | [walkthrough](walkthrough.md)<!--r833107935191--> |
+| 규격 · skill · 검사기 | [`doc_rules` Phase 167](../../Implementation/documentation_system/doc_rules/feature_task/phase_167.md)<!--r868151899366--> · [`doc_procedure` Phase 204](../../Implementation/skills/doc_procedure/feature_task/phase_204.md)<!--r598701075485--> · [`doc_checker` Phase 231](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_231.md)<!--r693763393661--> |
+
+**계획과 달라진 것 셋** — 규격 자리가 `041_chain.md` 가 아니라 `050_format.md` 였다(E 에서 바로잡음) ·
+skill 배포를 F 에서 E 로 앞당겼다 · 검사기에 «번호가 여럿인» 갈래를 따로 남겼다.
+
 ---
 
 ## 변경이력
+
+- **2026-09-15 (4차)** — 결과를 적고 닫았다.
 
 - **2026-09-15 (3차)** — 「변경 대상」 의 규격 자리를 `041_chain.md` 에서 `050_format.md` 설계 항목 ID 표와 `052_reference.md` 인용 규칙으로 바로잡고, 조율표 E 에 Phase 둘을 이었다.
 

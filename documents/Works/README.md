@@ -389,7 +389,7 @@ tag: t489237488650
 | `new_repo_settings` | [새 장치·새 project 의 설정과 Tag](new_repo_settings/walkthrough.md)<!--r923299276981--> | 2026-09-14 |
 | `oc0016_requirements` | [[OC-0016] 이 받을 요구를 세운다](oc0016_requirements/walkthrough.md)<!--r737412044563--> | 2026-09-02 |
 | `ocd_and_id_scheme` | [ID 체계 정비와 `OCD` 보강](ocd_and_id_scheme/walkthrough.md)<!--r742006396062--> | 2026-08-09 |
-| `ocd_answer_readability` | [`OC-0010` 신설](ocd_answer_readability/walkthrough.md)<!--r688802114715--> | 2026-08-23 |
+| `ocd_answer_readability` | [OC-0010 신설](ocd_answer_readability/walkthrough.md)<!--r688802114715--> | 2026-08-23 |
 | `ocd_chain_checks` | [`OCD` 축의 사슬 검사](ocd_chain_checks/walkthrough.md)<!--r777515044092--> | 2026-08-26 |
 | `ocd_introduction` | [`OCD` 를 열고 사슬 꼭대기를 올린다](ocd_introduction/walkthrough.md)<!--r323216576290--> | 2026-08-09 |
 | `ocd_scenario_form` | [`OCD` 시나리오에서 표를 걷었다](ocd_scenario_form/walkthrough.md)<!--r851715434699--> | 2026-08-28 |

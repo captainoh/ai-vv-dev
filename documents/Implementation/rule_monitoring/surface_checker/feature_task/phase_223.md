@@ -10,7 +10,7 @@ tag: t417370261731
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 설계 [검토자순환차단]<!--r518019415053--> |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 설계 [DD-RM-51]<!--r518019415053--> |
 | **조율** | [`surface_review_timeout`](../../../../Works/surface_review_timeout/work_plan.md)<!--r137029480074--> — 원인 실측과 차례 결정은 그쪽이 갖는다 |
 | **변경 대상** | `scripts/check_surface.py` · `hooks/surface_check_notice.py` · `tests/test_surface_reviewer_guard.py` · 로컬 `.surface_check.json` |
 | **대기열** | `Q-247` |

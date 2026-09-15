@@ -146,6 +146,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-15** — [Phase 203](feature_task/phase_203.md)<!--r381661722373--> — `doc-sdd` 설계 항목 ID 의 닻 · 병기의 참조 Tag · `D53`·`D54` 등재와 처방.
+
 - **2026-09-14 (4차)** — [Phase 202](feature_task/phase_202.md)<!--r439101802648--> — `doc-edition` «다 밟은 뒤» 절에 «단독 쪽 커밋이 있으면 갈렸다로 막힌다» 세 줄 — 내용까지 같으면 먼저 당겨 온다. 앞 문서화는 조율형 [`roundtrip_contained_divergence`](../../../Works/roundtrip_contained_divergence/work_plan.md)<!--r350054920577--> 가 갖는다.
 
 - **2026-09-14 (3차)** — [Phase 201](feature_task/phase_201.md)<!--r466794248731--> — `doc-work` §2.3 의 «흡수한 module» 문단을 발췌 규칙의 지금 모양으로 — `modules:` 가 판정 · 항목 파일 전체 · 생성기만 옮긴다. 앞 문서화는 조율형 [`semantic_drift_residue`](../../../Works/semantic_drift_residue/work_plan.md)<!--r634557332341--> 가 갖는다.

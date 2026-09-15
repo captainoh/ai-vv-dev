@@ -11,7 +11,7 @@ tag: t711492282138
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
-| **설계** | [밀림알림](../../../../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r416328829223--> (`DD-RM-31`) |
+| **설계** | [DD-RM-31](../../../../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r416328829223--> (`DD-RM-31`) |
 | **요구** | [SR-99]<!--r716963547236--> — [OC-0028]<!--r268253177679--> 이 낳았다 |
 | **조율** | [`edition_drift_alarm`](../../../../Works/edition_drift_alarm/work_plan.md)<!--r124300303612--> |
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_d44.py` |

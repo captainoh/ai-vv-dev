@@ -10,7 +10,7 @@ tag: t437573962771
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 설계 [검토자순환차단]<!--r518019415053--> |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 설계 [DD-RM-51]<!--r518019415053--> |
 | **조율** | [`new_repo_settings`](../../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 단계 E |
 | **변경 대상** | `scripts/check_surface.py` — `timeout_hint()` · `tests/test_surface_reviewer_guard.py` |
 | **대기열** | `Q-250` |

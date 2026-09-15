@@ -44,7 +44,7 @@ source: [scripts/check_docs.py]
 
 **잡을 것이 실재한다.** 두 프로젝트에서 한 달째 열린 채다.
 
-## 3. 요구 — `SR-48` 을 신설한다
+## 3. 요구 — [SR-48]<!--r235692438259--> 을 신설한다
 
 **넓히지 않고 신설한다**([ADR-DS-0019](../../documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md)<!--r519473062814-->).
 40 대역에서 **48·49** 가 남아 있다.

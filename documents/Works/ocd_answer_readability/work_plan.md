@@ -8,7 +8,7 @@ source:
   - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
-# `OC-0010` — AI 답변 가독성의 운용을 적는다 · 계획
+# [OC-0010]<!--r863950727441--> — AI 답변 가독성의 운용을 적는다 · 계획
 
 <!--tag:head_table-->
 | 항목 | 내용 |

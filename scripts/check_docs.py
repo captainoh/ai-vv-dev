@@ -6463,6 +6463,18 @@ TRACE_HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.*)$")
 #   🔴 주석 안을 `[^<>]*` 로 막는다 — `.*?` 면 앞의 참조 Tag 에서 시작해 끝 괄호까지 삼킨다.
 TRACE_TAIL = re.compile(r"(?:\s*(?:\[[^\[\]\n]*\](?:\([^)\n]*\))?)?<!--[^<>]*-->)+\s*$")
 TRACE_REF_ALIAS = re.compile(r"\[([^\[\]\n]+)\](?:\([^)\n]*\))?<!--r\d{12,}-->")
+TRACE_ANCHOR_ALIAS = re.compile(r"\[([^\[\]\n]+)\]<!--t\d{12,}-->")
+
+
+def _trace_in_band(text: str, m: re.Match) -> bool:
+    """번호 구간(`SR-0001`~`0019` · `SR-10 ~ SR-12`)의 ID 인가 — 대역은 항목을 가리키지 않는다(13.13.1).
+
+    🔴 취소선 `~~` 는 구간이 아니다 — 철회 제목 `~~SR-35~~ ·` 을 놓치면 D53 이 조용해진다.
+    """
+    after = text[m.end(1):].lstrip("` ")
+    before = text[:m.start(1)].rstrip("` ")
+    return ((after.startswith(("~", "〜")) and not after.startswith("~~"))
+            or (before.endswith(("~", "〜")) and not before.endswith("~~")))
 
 
 @lru_cache(maxsize=None)
@@ -6534,7 +6546,8 @@ def check_trace_id_headings(doc: Doc, root: Path,
             continue
         text, off = hm.group(1), hm.start(1)
         found = [m for m in TRACE_ID.finditer(text)
-                 if not any(a <= off + m.start(1) < b for a, b in spans)]
+                 if not any(a <= off + m.start(1) < b for a, b in spans)
+                 and not _trace_in_band(text, m)]
         if not found:
             continue
         definition = _trace_definition(kind, text)
@@ -6543,12 +6556,22 @@ def check_trace_id_headings(doc: Doc, root: Path,
         for m in found:
             tid = m.group(1)
             if definition and (tid, m.start(1)) == definition:
+                aliases = [a.strip().strip("`~* ") for a in TRACE_ANCHOR_ALIAS.findall(line)]
                 if not re.search(r"<!--t\d{12,}-->", line):
                     out.append(Finding(
                         "D53", doc.rel, i + 1,
                         f"추적 ID 를 정의한 제목에 닻이 없다: {tid}",
                         f"`gen_tags.py --mint 1` 로 번호를 받아 제목 끝에 `[{tid}]<!--t번호-->` 를 심는다 "
                         "(SDD_RM §13.13)"))
+                elif tid not in aliases:
+                    # 🔴 사전과 대괄호를 «함께» 고친다 — 참조 별명은 사전 «문서명» 을 따르고(SR-107),
+                    #    닻은 원문이라 생성기가 다시 쓰지 않는다. 한쪽만 고치면 다른 쪽이 옛 이름으로 남는다.
+                    shown = f" (별명 «{aliases[0]}»)" if aliases else ""
+                    out.append(Finding(
+                        "D53", doc.rel, i + 1,
+                        f"추적 ID 를 정의한 제목의 닻 별명이 그 ID 가 아니다: {tid}{shown}",
+                        f"사전(`Tag.md`) 그 번호 행의 «문서명» 과 제목의 닻 대괄호를 함께 `{tid}` 로 고치고 "
+                        "`--sync-refs` 를 돌린다 — 참조의 별명이 따라 바뀐다 (SDD_RM §13.13)"))
             elif tid not in keyed and tid not in cited:
                 cited.append(tid)
         if not cited:

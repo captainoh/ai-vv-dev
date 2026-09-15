@@ -13,7 +13,7 @@ tag: t632479874994
 | **대상** | `scripts/check_surface.py` · `hooks/surface_check_notice.py` · 설정 `.surface_check.json` |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
-| **경위** | [`surface_review_timeout`](../../Works/surface_review_timeout/work_plan.md)<!--r137029480074--> · 설계 [검토자순환차단]<!--r518019415053--> |
+| **경위** | [`surface_review_timeout`](../../Works/surface_review_timeout/work_plan.md)<!--r137029480074--> · 설계 [DD-RM-51]<!--r518019415053--> |
 
 ---
 

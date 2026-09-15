@@ -80,8 +80,8 @@ tag: t187771420433
 |:-:|---|---|
 | **D** | 설계 — Tag 무결성 판정 · 대상 좁히기 · D10 메시지 | `SDD_rule_monitoring` (이 폴더가 기록) |
 | **F** | 검사기 — 새 검사 · D10 메시지 · 시험 · 기준선 | [`doc_checker` Phase 230](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_230.md)<!--r696573028133--> |
-| **G** | 규격 — «적는 자리» · 본보기 · 검사 표 | `doc_rules` 새 Phase(열 때 링크) |
-| **H** | skill — `doc-sdd` «설계 항목 ID» · `doc-verify` 코드 표 | `doc_procedure` 새 Phase(열 때 링크) |
+| **G** | 규격 — «적는 자리» · 본보기 · 검사 표 | [`doc_rules` Phase 166](../../Implementation/documentation_system/doc_rules/feature_task/phase_166.md)<!--r979426055409--> |
+| **H** | skill — `doc-sdd` «설계 항목 ID» · `doc-verify` 코드 표 | [`doc_procedure` Phase 203](../../Implementation/skills/doc_procedure/feature_task/phase_203.md)<!--r381661722373--> |
 | A · B · C · E · I · J | 착수 · 운용 · 요구 · 재현 시험 · 판 올림 · 마감 | **여기**(이 폴더) |
 
 ## 4. 단계와 멈춤
@@ -104,6 +104,8 @@ tag: t187771420433
 따르는 저장소는 판 올림 이행표 행이 같은 정정(박제 포함)을 할 일로 받는다.
 
 ## 변경이력
+
+- **2026-09-15 (4차)** — 목록 확인에서 판단 둘을 더했다 — 정의처 닻의 별명이 ID 여야 한다(`D53` 이 본다) · 번호 구간은 읽지 않는다. 조율표 G · H 에 Phase 를 이었다.
 
 - **2026-09-15 (3차)** — `SDD` 검토 결정 둘을 더했다 — 박제·누적의 인용도 알린다 · 기존 자리를 소급 정정한다(F2).
 

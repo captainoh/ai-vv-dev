@@ -57,7 +57,7 @@ raw = path.read_bytes()      # 🔴 read_text() 는 universal newlines 라 CRLF 
 | V3 **혼합** | `E5` 1건 — 실물이 이 꼴이었다 |
 | V4 개수·첫 자리 | 개수를 메시지에, 줄 번호를 첫 CR 자리로 |
 
-### 5. 곁들여 — `SR-18` 의 원인 검사가 «산문» 을 물었다
+### 5. 곁들여 — [SR-18]<!--r838906753666--> 의 원인 검사가 «산문» 을 물었다
 
 이 Phase 의 docstring 이 그 호출 이름을 **설명하려고** 적자 `test_no_write_text_in_tools` 가 걸렸다.
 그 시험은 주석 줄(`#`)만 건너뛰고 **docstring 은 코드로 본다.**

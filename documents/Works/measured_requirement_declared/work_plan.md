@@ -9,7 +9,7 @@ source:
   - documents/SyRS/000_SyRS_ai_agent_skills.md
 ---
 
-# 재는 요구를 «부르게» 한다 — `SDD §13` 이 `SR-55` 를 말하지 않는다
+# 재는 요구를 «부르게» 한다 — `SDD §13` 이 [SR-55]<!--r788271081410--> 를 말하지 않는다
 
 <!--tag:head_table-->
 | 항목 | 내용 |

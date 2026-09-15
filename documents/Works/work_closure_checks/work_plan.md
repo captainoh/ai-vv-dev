@@ -54,7 +54,7 @@ source: [hooks/session_close_notice.py, hooks/doc_check_notice.py]
 - 30~60MB 구간이 **비어 있다** — 63.4MB 는 이상치 하나다.
 - 그래서 **인덱스를 만들 근거가 되지 못한다.** tail 읽기로 충분하다.
 
-## 3. 요구 — `SR-47` 을 신설한다
+## 3. 요구 — [SR-47]<!--r978710856005--> 을 신설한다
 
 **넓히지 않고 신설한다**([ADR-DS-0019](../../documentation_system/Decisions/ADR-DS-0019_new_requirement_not_widened.md)<!--r519473062814-->).
 40 대역(규칙 감시)에서 47·48·49 가 비어 있다.

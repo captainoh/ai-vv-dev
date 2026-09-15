@@ -74,6 +74,16 @@ def test_withdrawn_requirement_heading_needs_an_anchor_too(tmp_path):
     assert len(f) == 1 and "SR-35" in f[0].message
 
 
+def test_definition_anchor_alias_must_be_the_id(tmp_path):
+    """닻은 있어도 별명이 ID 가 아니면 D53 — 인용의 참조 Tag 가 동기화에 이름으로 되돌아간다."""
+    _seed(tmp_path)
+    _write(tmp_path, "SDD/010_SDD_y.md",
+           _fm("sdd") + f"# 설계\n\n## 3. 재시도 (DD-RM-04) [재시도상한]<!--t{DD04}-->\n")
+    f = _codes(tmp_path, "SDD/010_SDD_y.md", "D53")
+    assert len(f) == 1 and "DD-RM-04" in f[0].message and "재시도상한" in f[0].message
+    assert "문서명" in f[0].note
+
+
 # ── D54 — 인용의 참조 Tag ─────────────────────────────────────────────
 
 def test_co_notation_in_design_heading_is_a_citation(tmp_path):
@@ -119,6 +129,18 @@ def test_code_fence_and_no_check_are_quiet(tmp_path):
            "## SR-17 을 예로 든다 <!--tag:no_check-->\n")
     assert _codes(tmp_path, "Works/a/work_plan.md", "D54") == []
     assert _codes(tmp_path, "Works/a/work_plan.md", "D53") == []
+
+
+def test_band_range_heading_is_quiet(tmp_path):
+    """번호 구간은 대역이다 — 항목을 가리키지 않는다. 취소선 `~~` 는 구간이 아니다."""
+    _seed(tmp_path)
+    _write(tmp_path, "SyRS/000_SyRS_x.md",
+           _fm("syrs") + "# 요구\n\n### 1.1 대국 (`SR-0001`~`0019`)\n\n## SR-10 ~ SR-12 는 미충족\n\n"
+           f"#### SR-17 · 무엇을 한다 [SR-17]<!--t{SR17}-->\n")
+    assert _codes(tmp_path, "SyRS/000_SyRS_x.md", "D54") == []
+    _write(tmp_path, "Works/a/walkthrough.md", _fm("walkthrough", "closed") + "# 결과\n\n## ~~SR-17~~ 을 걷었다\n")
+    f = _codes(tmp_path, "Works/a/walkthrough.md", "D54")
+    assert len(f) == 1 and f"[SR-17]<!--r{SR17}-->" in f[0].message
 
 
 def test_body_citation_is_out_of_scope(tmp_path):

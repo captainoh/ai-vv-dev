@@ -5,7 +5,7 @@ status: closed
 tag: t150669695297
 ---
 
-# 재개 — SR-33·SR-34 구현
+# 재개 — [SR-33]<!--r875951831942-->·[SR-34]<!--r548586679669--> 구현
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -53,7 +53,7 @@ tag: t150669695297
 | `SR-34` 바뀐 것 짚기 | 구현체가 `md_to_video` 에만 있다 |
 | ~~`SR-35`~~ | 🟡 고유 규칙이 일부 하고 있다 — **이번 범위 밖** |
 
-### 1.1 `SR-33` — 재료는 이미 있다
+### 1.1 [SR-33]<!--r875951831942--> — 재료는 이미 있다
 
 **순서 정보를 이미 수집하고 있으나 쓰지 않는다.**
 
@@ -72,7 +72,7 @@ hooks/session_close_notice.py:78   mode_stop()      🔴 개수만 본다 (len(g
   [rule_monitoring_design](../ai_agent_skills/documents/System_Design/rule_monitoring_design.md) §0 이
   *"없음 — 미충족"* 으로 적고 있다.
 
-### 1.2 `SR-34` — 승격 한 번으로 대부분 풀린다
+### 1.2 [SR-34]<!--r548586679669--> — 승격 한 번으로 대부분 풀린다
 
 ```text
 md_to_video/scripts/check_doc_staleness.py     🔴 그 저장소에만 있다

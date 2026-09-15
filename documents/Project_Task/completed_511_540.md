@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 536 | 2026-09-15 | [헤드리스 Antigravity 가 전역 GEMINI.md 만 싣고 작업공간 GEMINI.md·AGENTS.md 는 안 싣는 것을 쟀다](completed_511_540/entry_2026-09-15_antigravity_context_files.md)<!--r743369971913--> | — |
 | 535 | 2026-09-15 | [`check_docs` 한 번의 시간이 같은 계산의 되풀이임을 재고, 작업당 줄어드는 시간을 환산했다](completed_511_540/entry_2026-09-15_check_docs_repeat_cost.md)<!--r349854484018--> | — |
 | 534 | 2026-09-15 | [시험 파일의 주석이 가리킨 절도 낡으면 알리게 했다](completed_511_540/entry_2026-09-15_test_comment_section_refs.md)<!--r377617960824--> | — |
 | 533 | 2026-09-15 | [바뀐 주석만 재는 증분 검사는 새로 만들지 않기로 판정했다](completed_511_540/entry_2026-09-15_comment_incremental_check.md)<!--r479893449244--> | — |

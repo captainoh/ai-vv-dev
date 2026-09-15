@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-09
+updated: 2026-09-15
 status: reviewed
 tag: t214130400267
 source:
@@ -45,6 +45,7 @@ source:
 | `task_stale_days` | 진행 중 항목이 **열린 채 며칠**인가 — 진척서의 `updated` | `W15` |
 | `handoff_stale_days` | **재개 문서**가 열린 채 며칠인가 — 그 문서의 `updated` | 검사가 아니다 — `hook H1` 이 읽는다 |
 | `src_dirs` | **소스를 찾는 폴더** 목록 — 저장소마다 다르다 | `R3`~`R6` · [SR-19]<!--r666153105159--> |
+| `test_dirs` | **시험 폴더** 목록 — 기본 `tests`·`test` · 주석 · 문서 문자열만 읽는다([SDD_RM §20.4.1]<!--r408728618760-->) | `R3` · `R4` · `R6` |
 | `anchor_home` | 닻이 사는 **주** 축 — 기본 `documents` | `D15`·`D36`·`D37` · `gen_tags` |
 | `anchor_extra` | 닻이 사는 **곁** 축 — 이 저장소는 `profiles`·`skills` | 〃 |
 | `ref_marks` | 계열별로 **더할 표지 낱말** — 저장소마다 다르다 | `R1`·[SR-77]<!--r782320190186--> |

@@ -16,6 +16,7 @@ import check_docs as C  # noqa: E402
 LF = chr(10)
 SR17 = "223344556677"
 DD04 = "334455667788"
+DD05 = "445566778899"
 
 
 def _fm(kind: str, status: str = "reviewed", extra: str = "") -> str:
@@ -147,6 +148,41 @@ def test_body_citation_is_out_of_scope(tmp_path):
     _seed(tmp_path)
     _write(tmp_path, "Works/a/work_plan.md", _fm("work_plan", "draft") + "# 계획\n\n본문의 SR-17 은 보지 않는다.\n")
     assert _codes(tmp_path, "Works/a/work_plan.md", "D54") == []
+
+
+# ── 걷힌 ID — 정의 제목이 어디에도 없다 (Q-260) ─────────────────────────
+
+def test_citation_of_removed_id_suggests_the_withdrawal_form(tmp_path):
+    """정의 제목이 걷힌 ID 는 닻을 심을 제목이 없다 — 알림이 «철회 꼴로 되살린다» 를 권한다."""
+    _seed(tmp_path)
+    _write(tmp_path, "Works/a/walkthrough.md",
+           _fm("walkthrough", "closed") + "# 결과\n\n## DD-ZZ-05 는 남은 것이었다\n")
+    f = _codes(tmp_path, "Works/a/walkthrough.md", "D54")
+    assert len(f) == 1 and "DD-ZZ-05" in f[0].message and "<!--r" not in f[0].message
+    assert "철회" in f[0].message + f[0].note
+
+
+def test_withdrawn_design_item_keeps_anchor_and_citation_gets_number(tmp_path):
+    """철회 꼴 설계 항목 — 정의는 조용하고 인용은 번호를 받는다(대조군 · 이 저장소 DD-DS-05 의 꼴)."""
+    _seed(tmp_path)
+    _write(tmp_path, "SDD/010_SDD_y.md",
+           _fm("sdd") + f"# 설계\n\n## 3. 재시도 (DD-RM-04) [DD-RM-04]<!--t{DD04}-->\n\n"
+           f"## 5. ~~옛 재시도~~ — 철회 (DD-RM-05) [DD-RM-05]<!--t{DD05}-->\n")
+    assert _codes(tmp_path, "SDD/010_SDD_y.md", "D53") == []
+    _write(tmp_path, "Works/a/walkthrough.md",
+           _fm("walkthrough", "closed") + "# 결과\n\n## DD-RM-05 는 남은 것이었다\n")
+    f = _codes(tmp_path, "Works/a/walkthrough.md", "D54")
+    assert len(f) == 1 and f"[DD-RM-05]<!--r{DD05}-->" in f[0].message
+
+
+def test_merged_design_item_does_not_read_successor_as_definition(tmp_path):
+    """합친 꼴 — 괄호에 옛 ID 와 뒤를 이은 ID 의 참조 Tag. 뒤를 이은 ID 는 정의로도 인용 누락으로도 안 읽는다."""
+    _seed(tmp_path)
+    _write(tmp_path, "SDD/000_SDD_top.md",
+           _fm("sdd") + "# 지도\n\n"
+           f"### 4.1 재시도 — 합침 (~~DD-TOP-05~~ → [DD-RM-04]<!--r{DD04}-->) [DD-TOP-05]<!--t{DD05}-->\n")
+    assert _codes(tmp_path, "SDD/000_SDD_top.md", "D53") == []
+    assert _codes(tmp_path, "SDD/000_SDD_top.md", "D54") == []
 
 
 # ── D10 — 없는 설계 이름을 말한다 ──────────────────────────────────────

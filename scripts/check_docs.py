@@ -4864,6 +4864,19 @@ RECORD_HEAD = RECORD_ROW          # 옛 이름 — 부르는 곳이 남아 있�
 TAG_ALIAS = re.compile(r"\[[^\[\]\n]+\](?:\([^)\n]*\))?<!--[tr]\d{12,}-->")
 
 
+def visible_width(s: str) -> int:
+    """읽는 화면에서 그 줄이 차지하는 폭 — `W6` 이 쓴다 (2026-09-16 · `Q-266`).
+
+    🔴 «링크 주소» 를 빼는 것이 `W8` 의 `item_length()` 와 같은 규칙이다 —
+       재려는 것은 «사람이 읽는 폭» 이지 URL 길이가 아니다.
+       빼지 않으면 뜻이 드러나는 파일 이름을 요구하는 [체계 §5.7.1]<!--r674405830696--> 과
+       **반대 방향으로** 민다 — 이름을 잘 지을수록 걸린다.
+    🔴 숨은 번호는 `strip_tags` 가 이미 뺀다. 표시 «글자» 는 남긴다 — 그것은 사람이 읽는다.
+    실측(2026-09-16): 네 저장소에서 `W6` 지적이 60 → 37 로 준다. 줄어든 23 이 URL 몫이다.
+    """
+    return display_width(LINK_FULL.sub(lambda m: m.group(1), strip_tags(s)))
+
+
 def strip_tags(s: str) -> str:
     """폭·식별자 계산에서 «숨은 번호» 를 뺀다 — 읽는 화면에 없는 글자다 ([체계 §5.3.1]<!--r813540782699-->).
 
@@ -4972,7 +4985,9 @@ def metrics_of(doc: Doc) -> dict:
     body = [l for _, l in live if l.strip()]
     n = max(len(body), 1)
     bold = sum(len(BOLD.findall(l)) for l in body)
-    over = [i for i, l in live if display_width(strip_tags(l)) > TERM_WIDTH]
+    # 🔴 분모와 «같은 집합» 에서 센다 (2026-09-16 · `Q-266`) — 종전에는 분자가 빈 줄까지
+    #    포함한 live 였고 분모는 빈 줄을 뺀 본문이라, 비율이 실제보다 낮게 나왔다.
+    over = [l for l in body if visible_width(l) > TERM_WIDTH]
     cols = 0
     for _, l in live:
         s = flat(strip_quote(l))

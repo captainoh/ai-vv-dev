@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-15
+updated: 2026-09-16
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54]
@@ -633,6 +633,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-16** — [Phase 234](feature_task/phase_234.md)<!--r455148889623--> — 폭 검사(`검사 W6`)가 링크 주소를 세지 않게 했다(`visible_width`). 분모·분자를 같은 집합으로 맞췄다. 판 `v8.224`.
 
 - **2026-09-15 (4차)** — [Phase 233](feature_task/phase_233.md)<!--r732019242715--> — 시험 폴더(설정 `test_dirs`)의 주석 · 문서 문자열에 `검사 R3` 를 돌리고, `R4` 선언 수집과 `R6` 건너뛸 폴더가 같은 목록을 읽는다. `R4` 는 소스 폴더에 소스가 없으면 시험 폴더만으로 판정을 열지 않는다 · `v8.223`.
 

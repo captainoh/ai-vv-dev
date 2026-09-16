@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 544 | 2026-09-16 | [폭 검사가 링크 주소를 세지 않게 하고 판을 v8.224 로 올렸다](completed_541_570/entry_2026-09-16_visible_width.md)<!--r683463640076--> | — |
 | 543 | 2026-09-16 | [신선도 적체 72건을 0 으로 걷고, 사슬 끊김 여덟을 성격으로 갈랐다](completed_541_570/entry_2026-09-16_staleness_backlog_sweep.md)<!--r253521960329--> | — |
 | 542 | 2026-09-16 | [세션 종료 판정이 셸 위치가 아니라 편집 경로로 저장소를 정하게 했다](completed_541_570/entry_2026-09-16_session_close_repo_root.md)<!--r260506670685--> | — |
 | 541 | 2026-09-16 | [작업 원칙 전문을 규칙만 남겨 절반 이하로 줄여 Codex·Antigravity 상한 안에 넣었다](completed_541_570/entry_2026-09-16_principles_template_compression.md)<!--r302294623324--> | — |

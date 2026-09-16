@@ -1,0 +1,21 @@
+---
+type: completed
+updated: 2026-09-16
+status: reviewed
+tag: t781654988330
+entrypoint: directory
+---
+
+# 완료 이력 — 541~570차
+
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **진입점** | [`Project_Task`](../Project_Task.md)<!--r589388193006--> — 지금의 상황은 그쪽이 갖는다 |
+| **성격** | **누적** — 새 항목만 더하고 기존 줄은 고치지 않는다 |
+
+---
+
+| 차수 | 날짜 | 항목 | module |
+|---:|---|---|---|
+| 541 | 2026-09-16 | [작업 원칙 전문을 규칙만 남겨 절반 이하로 줄여 Codex·Antigravity 상한 안에 넣었다](completed_541_570/entry_2026-09-16_principles_template_compression.md)<!--r302294623324--> | — |

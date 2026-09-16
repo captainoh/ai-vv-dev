@@ -96,7 +96,7 @@ ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
 |---|---|---|
 | `documents/session_handoff/`(`done/` 제외) | [WP-3.6]<!--r465709526470--> | **세션 시작 시** — 활성 파일이 있으면 완료를 판정해 닫는다 |
 | 각 repo `CLAUDE.md` | 3층 구조 | 그 저장소에서 작업을 시작할 때 |
-| 프로젝트 `documents/` | 부록 A-3 · 프로젝트 `CLAUDE.md` §0 | 구현·변경·디버깅·질문 답변을 시작하기 전에 |
+| 프로젝트 `documents/` | 프로젝트 `CLAUDE.md` §0 | 구현·변경·디버깅·질문 답변을 시작하기 전에 |
 
 > **자동으로 들어오는 것과 지시받은 것을 구분하지 않으면,
 > 열어 보지 않은 것을 "확인했다"고 말하게 된다.**
@@ -120,6 +120,11 @@ Get-ChildItem ./documents/session_handoff -File   # done/ 을 제외하려면 -R
 ---
 
 ## 변경이력
+
+- **2026-09-16** — §5 표에서 **「부록 A-3」 지목을 걷었다.**
+  작업 원칙 템플릿을 압축하면서 배포본의 부록 A 를 비웠고(경위: [work_plan](../Works/principles_template_compression/work_plan.md)<!--r288641073133-->),
+  *"작업 전 `documents/` 를 먼저 본다"* 는 규칙은 **각 저장소 `CLAUDE.md` §0** 이 온전히 갖고 있어
+  그 칸에 이미 병기되어 있었다. **지목만 죽고 규칙은 그대로다.**
 
 - **2026-07-30** — 최초 작성.
   세션 시작 시 무엇이 로드되는지 물어 실측한 결과를 옮겼다.

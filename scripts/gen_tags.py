@@ -534,6 +534,117 @@ def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
         return "캐시", hit
     return "미해소", {}
 
+
+# ── 조회 — 번호 하나로 절을 연다 ([SDD_tag_tool §14]<!--r166118996311--> · `DD-TT-12`) ──────
+#   🔴 `--resolve` 를 «넓히지» 않고 모드를 더한다 — 저쪽 출력을 바꾸면 그것을 읽는 자리가 깨진다.
+#      저쪽은 «어디인가» 까지 답하고, 이쪽은 «무엇이라 적혔나» 와 «누가 기대나» 를 함께 답한다.
+CONTEXT_LINES = 40          # 본문 상한 — 넘으면 자르고 «발췌» 를 밝힌다
+CONTEXT_NEIGHBORS = 10      # 이웃 상한 — 가장 많이 받는 번호가 1,200 을 받는다(2026-09-16 실측)
+
+
+def updated_of(p: Path) -> str:
+    """그 파일이 «언제의 것» 이라고 스스로 적었나 — 없으면 「모름」."""
+    if not p.is_file():
+        return "모름"
+    m = re.search(r"^updated: (\S+)", read_doc(p), re.M)
+    return m.group(1) if m else "모름"
+
+
+def material_of(root: Path, where: str) -> str:
+    """답이 «무엇에서 나왔나» — 낡은 재료로 답하면 조용히 틀린다.
+
+    🔴 이 루트는 사전이 아니라 «지금 훑은 것» 이다 — 사전 날짜를 찍으면 거짓이 된다.
+    """
+    if where == "이 루트":
+        return "지금 훑음"
+    if where == "규격 저장소":
+        return f"규격 사전 {updated_of(spec_dict())}"
+    return f"밖 캐시 {updated_of(root / DOCS / EXT_INDEX)}"
+
+
+def anchor_path(root: Path, rel: str) -> Path:
+    """사전 「파일」 칸을 실제 경로로 — 밖의 것은 `../` 로 적힌다(scan 과 같은 규칙)."""
+    return (root / rel[3:]) if rel.startswith(".." + "/") else (root / DOCS / rel)
+
+
+def section_body(lines: list[str], i: int) -> list[str]:
+    """닻이 있는 줄부터 «같은 단 이상의 다음 제목» 앞까지.
+
+    🔴 닻이 제목에 없을 수도 있다 — 표 칸에 심은 닻이 그렇다.
+       그때는 «다음 제목 앞» 까지로 한다.
+    """
+    head = HEADING.match(lines[i])
+    level = len(lines[i]) - len(lines[i].lstrip("#")) if head else 0
+    out = [lines[i]]
+    for k in range(i + 1, len(lines)):
+        m = HEADING.match(lines[k])
+        if m:
+            lv = len(lines[k]) - len(lines[k].lstrip("#"))
+            if level == 0 or lv <= level:
+                break
+        out.append(lines[k])
+    while out and not out[-1].strip():
+        out.pop()
+    return out
+
+
+def file_body(text: str) -> list[str]:
+    """파일 닻이면 절이 아니라 «파일» 이다 — frontmatter 다음부터 보인다.
+
+    🔴 첫 빈 줄에서 끊지 않는다 — 제목 한 줄만 나와 쓸모가 없었다(2026-09-16 시험).
+       어디서 자를지는 부르는 쪽의 상한이 정한다.
+    """
+    body = text
+    if text.startswith("---" + NL):
+        end = text.find(NL + "---" + NL, 3)
+        if end >= 0:
+            body = text[end + 5:]
+    out: list[str] = []
+    seen_head = 0
+    for line in body.split(NL):
+        if HEADING.match(line):
+            seen_head += 1
+            if seen_head > 1:          # 둘째 제목부터는 «그 절» 의 것이다
+                break
+        if out or line.strip():
+            out.append(line)
+    while out and not out[-1].strip():
+        out.pop()
+    return out
+
+
+def context_of(root: Path, num: str, anchors: list[dict], refs: list[dict],
+               lines_cap: int, neigh_cap: int) -> dict:
+    """한 번호의 «본문 · 가리킨 곳 · 가리켜지는 곳» 을 모은다. 아무것도 고치지 않는다."""
+    mine = next((a for a in anchors if a["num"] == num), None)
+    out: dict = {"body": [], "cut": 0, "out_refs": [], "in_refs": [], "in_total": 0}
+    if mine is None:
+        return out
+    path = anchor_path(root, mine["file"])
+    if not path.is_file():
+        return out
+    text = read_doc(path)
+    if mine.get("is_file"):
+        body = file_body(text)
+    else:
+        doc = text.split(NL)
+        idx = next((k for k, ln in enumerate(doc) if f"<!--t{num}-->" in ln), None)
+        body = section_body(doc, idx) if idx is not None else []
+    out["cut"] = max(0, len(body) - lines_cap)
+    out["body"] = body[:lines_cap]
+    seen: set[str] = set()
+    for line in body:
+        for m in TAG.finditer(line):
+            if m["kind"] == "r" and m["num"] not in seen:
+                seen.add(m["num"])
+                out["out_refs"].append({"alias": m["alias"], "num": m["num"]})
+    here = mine["file"]
+    citers = [r for r in refs if r["num"] == num]
+    citers.sort(key=lambda r: (r["file"] != here, r["file"], r["section"]))
+    out["in_total"] = len(citers)
+    out["in_refs"] = citers[:neigh_cap]
+    return out
+
 SKILLS = "skills"
 # 동기화 대상 — 판정은 «배포되는가» 다([체계 §5.3.1]<!--r813540782699--> · `DD-DS-06`).
 #   배포된 자리에는 사전이 없다. 그래서 표기가 «자기를 설명해야» 한다 —
@@ -1495,6 +1606,12 @@ def main() -> int:
                     help="«절 닻» 에 쓸 새 번호 N 개를 뽑는다 — 쓰지 않고 찍기만 한다")
     ap.add_argument("--external", action="store_true", dest="external",
                     help="밖 이름 캐시(`Tag_external.md`)를 통째로 다시 만든다")
+    ap.add_argument("--context", default="", metavar="r<번호>",
+                    help="번호 하나로 절 본문과 이웃을 함께 본다 (DD-TT-12) — 아무것도 고치지 않는다")
+    ap.add_argument("--lines", type=int, default=CONTEXT_LINES, metavar="N",
+                    help=f"--context 본문 상한 줄 수 (기본 {CONTEXT_LINES})")
+    ap.add_argument("--neighbors", type=int, default=CONTEXT_NEIGHBORS, metavar="M",
+                    help=f"--context 이웃 상한 건수 (기본 {CONTEXT_NEIGHBORS})")
     ap.add_argument("--resolve", default="", metavar="r<번호>",
                     help="번호 하나를 넷의 차례로 풀어 찍는다 — 아무것도 고치지 않는다")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
@@ -1565,6 +1682,44 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         print(f"[gen_tags] {num} — {where}")
         print(f"  별명 {v['alias']} · 출처 {v['origin']}")
         print(f"  파일 {v['file']} · 절 {v['section']}")
+        return 0
+    # 🔴 «조회» 는 아무것도 고치지 않는다 ([SDD_tag_tool §14]<!--r166118996311--> · `DD-TT-12`).
+    #    읽는 쪽이 파일을 다시 열지 않게 하는 것이 이 모드의 목적이다.
+    # 🔴 `getattr` 로 읽는다 — 시험이 인자 객체를 «손으로» 만들어 새 필드가 없을 수 있다.
+    #    필드 이름을 박으면 그 시험들이 이 모드와 무관하게 깨진다(2026-09-16 실측 · 회귀 1건).
+    if getattr(a, "context", ""):
+        num = a.context.lstrip("tr")
+        where, v = resolve_one(root, num, anchors)
+        if where == "미해소":
+            print(f"[gen_tags] {num} — 미해소 (이 루트·규격 사전·캐시 어디에도 없다)")
+            return 1
+        print(f"[gen_tags] {num} — {where} · 재료 {material_of(root, where)}")
+        print(f"  별명 {v['alias']} · 출처 {v['origin']}")
+        print(f"  파일 {v['file']} · 절 {v['section']}")
+        if where != "이 루트":
+            print("  본문 없음 — 원본이 이 기계에 없다. 그 저장소에서 연다")
+            return 0
+        lines_cap = getattr(a, "lines", CONTEXT_LINES)
+        neigh_cap = getattr(a, "neighbors", CONTEXT_NEIGHBORS)
+        ctx = context_of(root, num, anchors, refs, lines_cap, neigh_cap)
+        print("  ── 본문 " + ("(발췌)" if ctx["cut"] else ""))
+        if ctx["body"]:
+            for line in ctx["body"]:
+                print("  | " + line)
+            if ctx["cut"]:
+                print(f"  | … {ctx['cut']}줄 더 있다 — 전문은 그 파일을 연다")
+        else:
+            print("  | 본문 없음")
+        if ctx["out_refs"]:
+            print("  ── 이 절이 가리킨 곳")
+            for r in ctx["out_refs"][:neigh_cap]:
+                print(f"  → {r['alias']} (r{r['num']})")
+        print(f"  ── 이 절을 가리키는 곳 {ctx['in_total']}건")
+        for r in ctx["in_refs"]:
+            print(f"  ← {r['file']} · {r['section']}")
+        rest = ctx["in_total"] - len(ctx["in_refs"])
+        if rest > 0:
+            print(f"  ← … {rest}건 더 있다 — `--neighbors` 로 넓힌다")
         return 0
     # 🔴 «캐시» 는 그 파일 «하나» 만 쓴다 — 내 루트의 문서를 고치지 않는다.
     if a.external:

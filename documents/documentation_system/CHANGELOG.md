@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-16 | `v8.225` | [지칭어 검사가 «예시로 표시한 자리» 를 뺀다](Changelog/change_log_2026-09-16_v8.225_ref_mark_directive.md)<!--r983099990529--> | 규격 `051_checks`(`검사 R1` 예외 8) · `052_reference`(지시 표) · `980_glossary` · `check_docs.py`(`검사 R1`·`D51`) |
 | 2026-09-16 | `v8.224` | [폭 검사는 «읽는 화면에 보이는 글자» 만 센다](Changelog/change_log_2026-09-16_v8.224_visible_width.md)<!--r684328100895--> | 규격 `051_checks` · `check_docs.py`(`visible_width` 신설 · `metrics_of`) |
 | 2026-09-15 | `v8.223` | [시험 폴더의 주석 · 문서 문자열이 가리킨 절도 낡으면 알린다](Changelog/change_log_2026-09-15_v8.223_test_comment_refs.md)<!--r852558440601--> | 규격 `051_checks`·`980_glossary` · `check_docs.py` · `hooks/doc_check_notice.py` |
 | 2026-09-15 | `v8.222` | [어디서도 안 풀리는 소스 숨은번호를 알리고, 닻 자리에 파일 하나를 받는다](Changelog/change_log_2026-09-15_v8.222_unresolved_source_key.md)<!--r941329236857--> | 규격 `051_checks`·`052_reference`·`980_glossary` · `check_docs.py` · `gen_tags.py` |

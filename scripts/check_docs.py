@@ -5472,11 +5472,19 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
         # 🔴 열쇠 붙은 별명 «안» 은 찾지 않는다 (2026-09-14 · 체계 §5.6 예외 7 · Q-251) —
         #    앞머리는 사전이 채운 값이다. `[doc-work §2.7]<!--r…-->` · `[H3코드환기]<!--r…-->` 가 걸렸다.
         line, keyed = keyed_alias_view(line)
+        # 사람이 «예시» 로 표시한 자리는 빼고 본다 ([체계 §5.6]<!--r111260224460--> `R1` 예외 8 · Q-267).
+        #   규칙을 가르치는 문서에는 «일부러 틀린 예» 가 있고, 그 줄은 박제라 문장을 고칠 수 없다.
+        #   🔴 숨은번호를 «뺀» 줄에서 재야 아래 text·marked 와 인덱스가 같다 —
+        #      keyed_alias_view 가 지운 것은 `<!--t/r번호-->` 뿐이고 지시 주석은 남는다.
+        #   None = 줄 전체 · 구간 = 그 자리만 · [] = 안 걸림 (directive_spans 가 정본).
+        quiet = directive_spans(line, "no_check")
+        if quiet is None:
+            continue
         bare = strip_quote(line)
         if bare.startswith("|"):        # 표는 헤더가 표지 노릇을 한다 (작업 원칙 WP-29 예외 2)
             continue
         # 지칭어를 «찾는» 대상 — 백틱 안은 표기 예시라 비운다. 길이는 유지한다(인덱스 공유)
-        text = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), keyed)
+        text = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), keyed + quiet)
         # 표지를 «읽는» 대상 — 백틱 문자만 지운다. `SDD` 도 표지로 인정한다
         marked = line.replace("`", " ")
         hits: list[str] = []
@@ -5540,9 +5548,12 @@ def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
         mine, defined = own_sections(doc), own_identifiers(doc)
         for _i, line in _live_lines(doc):
             line, keyed = keyed_alias_view(line)  # `R1` 과 같다 — 열쇠 붙은 별명 안은 후보가 아니다
+            quiet = directive_spans(line, "no_check")   # `R1` 과 같다 — 예시로 표시한 자리(Q-267)
+            if quiet is None:
+                continue
             if strip_quote(line).startswith("|"):
                 continue                          # 표는 헤더가 표지 노릇을 한다
-            text = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), keyed)
+            text = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), keyed + quiet)
             marked = line.replace("`", " ")
             for name, pat, marks, _w in classes:
                 for mt in pat.finditer(text):

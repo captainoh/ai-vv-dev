@@ -424,6 +424,7 @@ tag: t489237488650
 | `recall_gaps` | [«안 만든 것» 을 만났을 때 먼저 보게 한다 — 경위](recall_gaps/walkthrough.md)<!--r215832105293--> | 2026-09-05 |
 | `record_row_key` | [기록 행 추적 열쇠](record_row_key/walkthrough.md)<!--r736974105020--> | 2026-08-22 |
 | `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |
+| `ref_mark_directive` | [지칭어 검사의 제외 지시](ref_mark_directive/walkthrough.md)<!--r293350604383--> | 2026-09-16 |
 | `ref_marks_gap_and_stock` | [어휘 축의 짝을 세우고 남은 재고를 걷었다](ref_marks_gap_and_stock/walkthrough.md)<!--r212800368675--> | 2026-09-11 |
 | `ref_marks_per_repo` | [표지 사전을 저장소가 넓히게 한다](ref_marks_per_repo/walkthrough.md)<!--r717878239041--> | 2026-09-02 |
 | `ref_reader_misreads` | [절 참조 판독기와 태그 도구가 옳은 표기를 틀리게 읽는 여섯 자리를 고친다 — 결과](ref_reader_misreads/walkthrough.md)<!--r252732197084--> | 2026-09-14 |

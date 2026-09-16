@@ -158,7 +158,7 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 
 ## 4. 타입형 manifest 스키마 (DD-TM-03) [DD-TM-03]<!--t471504244070-->
 
-> **canonical = 실제 `manifest.yaml`** (본 블록은 그 요약·동기본, rev.8 시점 실코드 반영). 세부는 repo `manifest.yaml`를 따른다.
+> **canonical = 실제 `manifest.yaml`** (본 블록은 그 요약·동기본, 이 문서 rev.8 시점 실코드 반영). 세부는 repo `manifest.yaml`를 따른다.
 
 ```yaml
 version: 1
@@ -370,7 +370,7 @@ pwsh install/install.ps1
 | CLI 업데이터의 글로벌 폴더 덮어쓰기 | Antigravity가 `plugins/` 관리 | CLI 기본관리 폴더와 분리된 `plugins/local-skills`에 junction |
 | frontmatter 엄격검증 CLI | 추가 키 거부 가능성 | `skill_fm.strip` 정책으로 필터(copy 모드) |
 | transform 비결정성 | LLM 핸들러 산출물 변동 | 단방향·git 커밋·diff 리뷰로 고정 |
-| Codex `/subagents` 커스텀 에이전트 미표시 | `~/.codex/agents/*.toml` 배포는 정상이나 `/subagents` UI에 미노출(원인 미진단 — [ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 「결과」) | 현재는 `Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml"`로 확인. 진단 보류(트랙2) |
+| Codex `/subagents` 커스텀 에이전트 미표시 | `~/.codex/agents/*.toml` 배포는 정상인데 `/subagents` UI에 안 떴다(2026-07-30 기록 · 원인 미진단 — [ADR-0005](../Decisions/0005_codex_agent_toml.md)<!--r855065486632--> 「결과」) | 파일시스템으로 확인한다 — `Get-ChildItem "$env:USERPROFILE\.codex\agents" -Filter "*.toml"`. 재확인 트리거는 대기열 `Q-12` 가 갖는다 |
 
 ## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다 [범위밖]<!--t957727272078-->
 

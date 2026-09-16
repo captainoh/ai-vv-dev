@@ -1,9 +1,13 @@
 ---
 type: sdd
-updated: 2026-09-11
+updated: 2026-09-16
 status: draft
 tag: t522656490288
-source: [hooks/hooks.json, hooks/session_close_notice.py, hooks/doc_check_notice.py]
+source:
+  - hooks/hooks.json
+  - hooks/session_close_notice.py
+  - hooks/doc_check_notice.py
+  - hooks/agy_notice_drain.py
 ---
 
 # §18 — 감시를 여러 harness 로 넓힌다

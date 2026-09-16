@@ -288,6 +288,7 @@ tag: t489237488650
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
 | `codex_hook_port` | [감시 hook 을 Codex 로 넓힌다](codex_hook_port/walkthrough.md)<!--r299567057134--> | 2026-09-11 |
+| `codex_subagent_visibility` | [Codex 커스텀 에이전트 «목록 미표시»](codex_subagent_visibility/walkthrough.md)<!--r644703585724--> | 2026-09-16 |
 | `comment_code_consistency` | [주석 정합성 감사](comment_code_consistency/walkthrough.md)<!--r366312914997--> | 2026-08-30 |
 | `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-28 |
 | `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |

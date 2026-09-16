@@ -41,7 +41,7 @@ tag: t299259570106
 | 0002_memory_asset_rename | `783790280724` |  |  | 수동 | [0002_memory_asset_rename.md](Decisions/0002_memory_asset_rename.md) | (파일) | 50 |
 | 0003_single_repo_typed_manifest | `298886917933` |  |  | 수동 | [0003_single_repo_typed_manifest.md](Decisions/0003_single_repo_typed_manifest.md) | (파일) | 11 |
 | 0004_external_review_response | `230222463273` |  |  | 수동 | [0004_external_review_response.md](Decisions/0004_external_review_response.md) | (파일) | 7 |
-| 0005_codex_agent_toml | `855065486632` |  |  | 수동 | [0005_codex_agent_toml.md](Decisions/0005_codex_agent_toml.md) | (파일) | 13 |
+| 0005_codex_agent_toml | `855065486632` |  |  | 수동 | [0005_codex_agent_toml.md](Decisions/0005_codex_agent_toml.md) | (파일) | 15 |
 | 0006_reject_shared_agents_path | `473770034705` |  |  | 수동 | [0006_reject_shared_agents_path.md](Decisions/0006_reject_shared_agents_path.md) | (파일) | 4 |
 | 0007_rule_monitoring_kickoff | `878035809022` |  |  | 수동 | [0007_rule_monitoring_kickoff.md](Decisions/0007_rule_monitoring_kickoff.md) | (파일) | 11 |
 | 0008_false_positive_layers | `905988907648` |  |  | 수동 | [0008_false_positive_layers.md](Decisions/0008_false_positive_layers.md) | (파일) | 13 |
@@ -379,7 +379,6 @@ tag: t299259570106
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](Project_Task.md) | (파일) | 39 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-114 | `456630641282` | Q-114 |  | 수동 | [entry_2026-09-12_metrics_exemption.md](Project_Task/completed_511_540/entry_2026-09-12_metrics_exemption.md) | (파일) | 1 |
-| Q-12 | `176280844688` | Q-12 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-128 | `127424622588` | Q-128 |  | 수동 | [entry_2026-08-26_surface_measure_material.md](Project_Task/completed_271_300/entry_2026-08-26_surface_measure_material.md) | 2. `Q-128` — 접두 없는 스크립트 파일명 (`C1`) | 0 |
 | Q-13 | `743369971913` | Q-13 |  | 수동 | [entry_2026-09-15_antigravity_context_files.md](Project_Task/completed_511_540/entry_2026-09-15_antigravity_context_files.md) | (파일) | 2 |
 | Q-166 | `890879545197` | Q-166 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
@@ -957,7 +956,7 @@ tag: t299259570106
 | claude_structure §5 | `179262913446` | claude_structure |  | 자동 | [claude_structure.md](Reference/claude_structure.md) | 5. 출처 (인터넷) | 1 |
 | cli_hook_mechanisms | `468533849519` |  |  | 수동 | [cli_hook_mechanisms.md](Analysis/cli_hook_mechanisms.md) | (파일) | 6 |
 | cli_instruction_file_limits | `292700184837` |  |  | 수동 | [cli_instruction_file_limits.md](Analysis/cli_instruction_file_limits.md) | (파일) | 4 |
-| codex_structure | `543143367129` |  |  | 수동 | [codex_structure.md](Reference/codex_structure.md) | (파일) | 5 |
+| codex_structure | `543143367129` |  |  | 수동 | [codex_structure.md](Reference/codex_structure.md) | (파일) | 6 |
 | color_circle_placement_measurement | `426074095333` |  |  | 수동 | [color_circle_placement_measurement.md](Analysis/color_circle_placement_measurement.md) | (파일) | 1 |
 | comment_citation_census | `727443723809` |  |  | 수동 | [comment_citation_census.md](Analysis/comment_citation_census.md) | (파일) | 3 |
 | comment_incremental_check | `112342653719` |  |  | 수동 | [comment_incremental_check.md](Analysis/comment_incremental_check.md) | (파일) | 3 |
@@ -2054,7 +2053,7 @@ tag: t299259570106
 | unified_structure_corrected | `804989551788` |  |  | 수동 | [unified_structure_corrected.md](Analysis/unified_structure_corrected.md) | (파일) | 0 |
 | unified_structure_draft_deprecated | `885951368199` |  |  | 수동 | [unified_structure_draft_deprecated.md](Analysis/unified_structure_draft_deprecated.md) | (파일) | 0 |
 | unit_layer_necessity | `672624951866` |  |  | 수동 | [unit_layer_necessity.md](Analysis/unit_layer_necessity.md) | (파일) | 6 |
-| verify | `285635143294` |  |  | 수동 | [verify.md](Guide/verify.md) | (파일) | 23 |
+| verify | `285635143294` |  |  | 수동 | [verify.md](Guide/verify.md) | (파일) | 24 |
 | verify §3 | `170826347962` | verify |  | 자동 | [verify.md](Guide/verify.md) | 3. 가장 중요한 확인 — "거절하는가" | 1 |
 | verify §5 | `552451611527` | verify |  | 자동 | [verify.md](Guide/verify.md) | 5. 되풀이되는 시험은 여기가 아니다 | 1 |
 | w9_cross_repo_snapshot_2026-08-15 | `622640373498` |  |  | 수동 | [w9_cross_repo_snapshot_2026-08-15.md](Analysis/w9_cross_repo_snapshot_2026-08-15.md) | (파일) | 1 |
@@ -2262,6 +2261,7 @@ tag: t299259570106
 | walkthrough | `636409573526` |  |  | 수동 | [walkthrough.md](Works/answer_log_and_req_tests/walkthrough.md) | (파일) | 6 |
 | walkthrough | `637689442589` |  |  | 수동 | [walkthrough.md](Works/sdd_design_principles/walkthrough.md) | (파일) | 8 |
 | walkthrough | `643500208612` |  |  | 수동 | [walkthrough.md](Works/stale_banner_scope/walkthrough.md) | (파일) | 2 |
+| walkthrough | `644703585724` |  |  | 수동 | [walkthrough.md](Works/codex_subagent_visibility/walkthrough.md) | (파일) | 2 |
 | walkthrough | `648065102527` |  |  | 수동 | [walkthrough.md](Works/indented_zone_anchors/walkthrough.md) | (파일) | 6 |
 | walkthrough | `656291868269` |  |  | 수동 | [walkthrough.md](Works/eol_requirement/walkthrough.md) | (파일) | 5 |
 | walkthrough | `656608979498` |  |  | 수동 | [walkthrough.md](Works/tag_context_lookup/walkthrough.md) | (파일) | 2 |
@@ -2433,6 +2433,7 @@ tag: t299259570106
 | work_plan | `196404732546` |  |  | 수동 | [work_plan.md](Works/skillization/work_plan.md) | (파일) | 8 |
 | work_plan | `198435804101` |  |  | 수동 | [work_plan.md](Works/completed_section_rollover/work_plan.md) | (파일) | 4 |
 | work_plan | `199106827126` |  |  | 수동 | [work_plan.md](Works/rule_monitoring_unit_dissolution/work_plan.md) | (파일) | 17 |
+| work_plan | `200301425422` |  |  | 수동 | [work_plan.md](Works/codex_subagent_visibility/work_plan.md) | (파일) | 2 |
 | work_plan | `200678564301` |  |  | 수동 | [work_plan.md](Works/work_closure_checks/work_plan.md) | (파일) | 7 |
 | work_plan | `201212741867` |  |  | 수동 | [work_plan.md](Works/codex_hook_port/work_plan.md) | (파일) | 5 |
 | work_plan | `201451571012` |  |  | 수동 | [work_plan.md](Works/handoff_baseline_transfer/work_plan.md) | (파일) | 2 |
@@ -2812,6 +2813,7 @@ tag: t299259570106
 | work_task | `349606969959` |  |  | 수동 | [work_task.md](Works/roundtrip_guard_ahead/work_task.md) | (파일) | 2 |
 | work_task | `355318527934` |  |  | 수동 | [work_task.md](Works/completed_section_rollover/work_task.md) | (파일) | 1 |
 | work_task | `355394569174` |  |  | 수동 | [work_task.md](Works/chain_gap_check/work_task.md) | (파일) | 2 |
+| work_task | `355465088519` |  |  | 수동 | [work_task.md](Works/codex_subagent_visibility/work_task.md) | (파일) | 3 |
 | work_task | `361621244698` |  |  | 수동 | [work_task.md](Works/design_item_visibility/work_task.md) | (파일) | 2 |
 | work_task | `363947971173` |  |  | 수동 | [work_task.md](Works/measured_requirement_declared/work_task.md) | (파일) | 1 |
 | work_task | `365707725053` |  |  | 수동 | [work_task.md](Works/chain_one_step_up/work_task.md) | (파일) | 1 |
@@ -3257,4 +3259,4 @@ tag: t299259570106
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 2 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 0 |
 | 항목닻 | `403408924054` | 항목닻 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 항목은 «닻» 을 갖는다 — `Q-n` (2026-08-26… | 0 |
-| 호출로확인 | `648752998348` | 호출로확인 |  | 수동 | [verify.md](Guide/verify.md) | 2-1. 스킬 인식은 «목록» 이 아니라 «호출» 로 확인한다 | 5 |
+| 호출로확인 | `648752998348` | 호출로확인 |  | 수동 | [verify.md](Guide/verify.md) | 2-1. 스킬 인식은 «목록» 이 아니라 «호출» 로 확인한다 | 6 |

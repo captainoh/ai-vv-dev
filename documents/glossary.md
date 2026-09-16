@@ -1,6 +1,6 @@
 ---
 type: glossary
-updated: 2026-09-03
+updated: 2026-09-16
 status: reviewed
 tag: t181968203246
 ---
@@ -33,6 +33,9 @@ tag: t181968203246
 | **merge-block** | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 | [SR-03](SyRS/000_SyRS_ai_agent_skills.md)<!--r252337437180--> |
 | **마커** | merge-block 의 `boundary` 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 | **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](SDD/010_SDD_deploy.md)<!--r993724034032--> |
+| **subagent**(커스텀 에이전트) | 주 세션이 따로 띄우는 보조 에이전트. Codex 는 `~/.codex/agents/<이름>.toml` **한 파일이 하나**를 정의하고, 필수 필드는 `name`·`description`·`developer_instructions` 다 | [ADR-0005](Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
+| **spawn** | 그 보조 에이전트를 **실제로 띄워** 일을 시키는 것. **목록에 보이는 것과 다른 확인**이다 — 배포는 파일로, 인식은 호출로 본다([호출로확인](Guide/verify.md)<!--r648752998348-->) | [진척](Works/codex_subagent_visibility/work_task.md)<!--r355465088519--> |
+| **DO-NOT-EDIT 헤더** | 기계가 만든 산출물 맨 위에 붙이는 「직접 고치지 말라」 표시. `transform` 산출물은 전부 갖는다 | [ADR-0005](Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
 | **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
 | **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md)<!--r568284025858--> |
 | **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT-05](Integration_Test/Integration_Test.md)<!--r233517272191--> |
@@ -45,6 +48,7 @@ tag: t181968203246
 | **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md)<!--r423836016114--> |
 | **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md)<!--r940307286501--> |
 | **자동 메모리** | Claude Code 가 **스스로 쓰고 읽는** 파일 기억(`~/.claude/projects/…/memory/`). **AI 가 쓰고 git 밖**이며 **Claude 전용**이다.<br>위 **memory 자산**과 **다른 것** | [Reference](Reference/claude_memory_system.md)<!--r827585985672--> |
+| **feature flag** | CLI 안의 기능 스위치. Codex 는 `codex features list` 가 이름·성숙도·on/off 를 보여 주고, 회수된 기능도 그 목록에 남는다 | [Reference](Reference/codex_structure.md)<!--r543143367129--> |
 | **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 | **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 | **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
@@ -86,6 +90,9 @@ tag: t181968203246
 ---
 
 ## 변경이력
+
+- **2026-09-16** — `subagent`·`spawn`·`DO-NOT-EDIT 헤더`·`feature flag` 넷을 더했다(`Q-12` 착수).
+  **정의를 지어내지 않았다** — 공식 문서와 이 저장소의 실측이 이미 말한 것만 옮겼다.
 
 - **2026-07-30 (3차)** — 개명 이행으로 §1 에 **`directives 자산`** 을 추가했다.
   **옛 «memory 자산» 항목은 지우지 않았다** — 이 문서는 **누적형**이라 기존 항목이 불변이다([체계 §6.2]<!--r311804512308-->).

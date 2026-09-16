@@ -282,6 +282,7 @@ tag: t185390181258
 | DD-RM-52 | `118656983546` | DD-RM-52 |  | 수동 | [200_source_plain_ref.md](../SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20. 같은 판독기의 «소스 입구» — · 이행 (DD-RM… | 20 |
 | DD-RM-53 | `840607828503` | DD-RM-53 |  | 수동 | [200_source_plain_ref.md](../SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.7 소스에 새로 쓴 줄 — `hook H2` 가 소스도… | 12 |
 | DD-RM-54 | `104840435013` | DD-RM-54 |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.13 추적 ID 의 정의처와 인용 — · 이행 (DD-… | 12 |
+| DD-RM-55 | `988452663054` | DD-RM-55 |  | 수동 | [033_hook_code.md](../SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.14 Stop 판정은 «어느 저장소» 를 보나 — 경로가… | 4 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 11 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 12 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 6 |
@@ -417,6 +418,7 @@ tag: t185390181258
 | Q-262 | `377617960824` | Q-262 |  | 수동 | [entry_2026-09-15_test_comment_section_refs.md](../Project_Task/completed_511_540/entry_2026-09-15_test_comment_section_refs.md) | (파일) | 5 |
 | Q-263 | `603105964762` | Q-263 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 7 |
 | Q-264 | `280104423565` | Q-264 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-265 | `260506670685` | Q-265 |  | 수동 | [entry_2026-09-16_session_close_repo_root.md](../Project_Task/completed_541_570/entry_2026-09-16_session_close_repo_root.md) | (파일) | 1 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
@@ -543,7 +545,7 @@ tag: t185390181258
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 11 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 84 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 98 |
-| SR-32 | `561898453301` | SR-32 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 143 |
+| SR-32 | `561898453301` | SR-32 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 145 |
 | SR-33 | `875951831942` | SR-33 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-33 · 작업 «순서» 를 관찰한다 | 83 |
 | SR-34 | `548586679669` | SR-34 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 112 |
 | SR-35 | `937137554419` | SR-35 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | ~~SR-35~~ · 문서와 코드 사이의 정합성을 검사한다 | 1 |
@@ -558,7 +560,7 @@ tag: t185390181258
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 6 |
 | SR-45 | `779814695026` | SR-45 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 18 |
 | SR-46 | `278053714655` | SR-46 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 10 |
-| SR-47 | `978710856005` | SR-47 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-47 · 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는… | 13 |
+| SR-47 | `978710856005` | SR-47 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-47 · 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는… | 15 |
 | SR-48 | `235692438259` | SR-48 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-48 · 진행 중 작업이 «얼마나 오래» 열려 있는지 … | 13 |
 | SR-50 | `685513327852` | SR-50 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-50 · 문서의 위치·형식·수명주기를 규칙으로 고정하고… | 37 |
 | SR-51 | `596892647678` | SR-51 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-51 · 특정 프로젝트의 결정 기록을 규칙서에 담지 않… | 9 |
@@ -979,7 +981,7 @@ tag: t185390181258
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
 | completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 31 |
-| completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 2 |
+| completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 3 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-edition §10 | `583815238523` | doc-edition |  | 자동 | [SKILL.md](../../skills/doc-edition/SKILL.md) | 10. subtree 를 품었으면 — 양방향이다 | 2 |
@@ -1982,6 +1984,7 @@ tag: t185390181258
 | phase_89 | `878499826186` |  |  | 수동 | [phase_89.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_89.md) | (파일) | 3 |
 | phase_89_test_feature_axis | `139613014942` |  |  | 수동 | [phase_89_test_feature_axis.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_89_test_feature_axis.md) | (파일) | 2 |
 | phase_90 | `277196666106` |  |  | 수동 | [phase_90.md](../Implementation/documentation_system/doc_rules/feature_task/phase_90.md) | (파일) | 7 |
+| phase_90 | `493747653489` |  |  | 수동 | [phase_90.md](../Implementation/rule_monitoring/hooks/feature_task/phase_90.md) | (파일) | 2 |
 | phase_90 | `896181039503` |  |  | 수동 | [phase_90.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_90.md) | (파일) | 6 |
 | phase_90_source_scope | `835361210280` |  |  | 수동 | [phase_90_source_scope.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_90_source_scope.md) | (파일) | 4 |
 | phase_91 | `146986510892` |  |  | 수동 | [phase_91.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_91.md) | (파일) | 3 |

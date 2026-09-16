@@ -44,7 +44,7 @@
   "documents/Guide/system_internals.md": {
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "hooks/doc_check_notice.py": "7551c68fe8c25cb45bc6bf6a7a0b7b59f0ea9c8bfbc1f6a0dd3e4bf7be5525a3",
-    "hooks/session_close_notice.py": "07b7474f827c51ff70d92fb82a19ddffea6d1a3ab4b382faa28adae311402521",
+    "hooks/session_close_notice.py": "ea7cd62125b2330ee5c4eec72f7e7d2440a12a826f8ca51fb7064d6d11eea1e0",
     "hooks/session_handoff_notice.py": "7d24d67fd1b78a47e148d509cd83a7d48ae01193e93040ad188d0b66e4c0b08c",
     "scripts/check_all.py": "87204f45b0cd98a289de672ae8b9ea7bea6e311104338126d130d5d8b8f0ea8a",
     "scripts/check_docs.py": "7e8d86409efeed313873ce7c1fe249832b5f4a1109e66806b1a8422f31759c3f",
@@ -190,7 +190,7 @@
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3"
   },
   "documents/SDD/020_SDD_rule_monitoring/033_hook_code.md": {
-    "hooks/session_close_notice.py": "07b7474f827c51ff70d92fb82a19ddffea6d1a3ab4b382faa28adae311402521",
+    "hooks/session_close_notice.py": "ea7cd62125b2330ee5c4eec72f7e7d2440a12a826f8ca51fb7064d6d11eea1e0",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/replay_hook.py": "e6156ddfe27dd7543dd36ed5fb337a3480332fd6e691173f9f3f7292bf7070d5"
   },

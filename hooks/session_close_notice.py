@@ -558,6 +558,62 @@ def unregistered_closures(root: Path, paths: list[str]) -> list[str]:
 
 TASK_PREFIX = "documents/Project_Task"     # 진입점 + 완료 아카이브
 
+# ── 어느 저장소를 보나 — 편집 «경로» 가 정한다 ([SDD_RM §3.14]<!--r988452663054--> · `DD-RM-55`) ──
+#   🔴 cwd 를 쓰지 않는다 — 작업공간에 저장소가 여럿이라 한 턴에 두 곳을 오가면
+#      엉뚱한 저장소를 열어 «없는 문제를 외치고 정말 사라진 작업은 놓친다»(2026-09-16 실측).
+#   🔴 무거운 모듈을 새로 부르지 않는다 — Stop 은 턴마다 도는 자리다.
+_ROOT_CACHE: dict[str, Path | None] = {}
+
+
+def repo_root_of(path: str) -> Path | None:
+    """그 경로가 속한 저장소 루트 — `documents/Project_Task.md` 를 가진 첫 조상.
+
+    🔴 못 찾으면 `None` 이다. cwd 로 «되돌아가지» 않는다 —
+       되돌아가면 지금과 같은 오판이 조용히 남는다.
+    """
+    key = path.replace("\\", "/")
+    if key in _ROOT_CACHE:
+        return _ROOT_CACHE[key]
+    found: Path | None = None
+    try:
+        here = Path(key)
+        for cand in (here, *here.parents):
+            if (cand / "documents" / "Project_Task.md").is_file():
+                found = cand
+                break
+    except OSError:
+        found = None
+    _ROOT_CACHE[key] = found
+    return found
+
+
+def by_repo(paths: list[str]) -> dict[Path, list[str]]:
+    """편집 경로를 저장소별로 묶는다. 값은 **절대경로 그대로** 다.
+
+    🔴 상대로 바꾸지 «않는다» — 뒤 판정이 그 경로로 파일을 «읽는다»(`_closed_unit`).
+       상대로 넘기면 읽기가 다시 cwd 에 매여 고치려던 것이 되돌아온다(2026-09-16 시험이 잡았다).
+       상대가 필요한 자리는 문턱뿐이라 거기서만 `rel_in()` 으로 만든다.
+    """
+    out: dict[Path, list[str]] = {}
+    for p in paths:
+        root = repo_root_of(p)
+        if root is None:
+            continue                               # 어느 저장소도 아니다 — 판정하지 않는다
+        out.setdefault(root, []).append(p.replace("\\", "/"))
+    return out
+
+
+def rel_in(root: Path, path: str) -> str:
+    """그 루트 기준 상대경로 — 문턱(`TASK_PREFIX`)이 상대를 전제한다.
+
+    🔴 편집 경로는 절대다(2026-09-16 실측 1,021건 전수). 그래서 종전 문턱은
+       **아예 안 걸렸다** — `H8` 이 돌지 않는 상태였다.
+    """
+    try:
+        return Path(path.replace("\\", "/")).relative_to(root).as_posix()
+    except ValueError:
+        return ""
+
 
 def queue_regressions(root: Path) -> list[str]:
     """H8 — `Project_Task` 검사가 «기준선보다 늘었나» (SR-41 · 2026-08-14).
@@ -689,9 +745,13 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
 
     # H8 — 마감 규격이 «기준선보다 늘었나» (« 세션 전체»)
     #    🔴 문턱은 «이 세션에 Project_Task 계열을 고쳤나» 다. 안 고쳤으면 볼 이유가 없다.
-    touched = [p for p in (all_paths or []) if p.replace("\\", "/").startswith(TASK_PREFIX)]
-    if touched:
-        grew = queue_regressions(Path.cwd())
+    by_root = by_repo(all_paths or [])
+    touched = {r: [p for p in ps if rel_in(r, p).startswith(TASK_PREFIX)]
+               for r, ps in by_root.items()}
+    for root, ps in touched.items():
+        if not ps:
+            continue
+        grew = queue_regressions(root)
         if grew:
             said = True
             say(f"[H8] `Project_Task` 규격이 이번에 늘었다 — {' · '.join(grew)}")
@@ -700,8 +760,8 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say("  · 마감 절차는 `doc-work` §2 가 갖는다 — 양식·이동·상태 전환.")
     # H9 — 저장소 단위 검사가 «기준선보다 늘었나» ([SDD_RM §3.10]<!--r376157824924-->)
     #    🔴 문턱은 «이 세션에 .md 를 고쳤나» 다. 소스 참조가 죽는 계기가 절 이동이기 때문이다.
-    if g["docs"]:
-        grew_repo = repo_regressions(Path.cwd())
+    for root in (by_root if g["docs"] else {}):
+        grew_repo = repo_regressions(root)
         if grew_repo:
             said = True
             say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
@@ -710,8 +770,8 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     # H11 — 닫았는데 완료 등재가 없나 (SR-47 · [SDD_RM §3.13]<!--r768867648912--> · « 세션 전체»)
     #    🔴 문턱이 H8 과 «독립» 이다 — 저쪽은 「Project_Task 를 고쳤나」라
     #       등재를 안 하면 애초에 돌지 않는다. 잡아야 할 쪽에서 침묵하는 것이 신설 근거다.
-    if all_paths and transcript is not None:
-        gone = unregistered_closures(Path.cwd(), all_paths)
+    for root, ps in (by_root.items() if (all_paths and transcript is not None) else []):
+        gone = unregistered_closures(root, ps)
         if gone and not _said_before(transcript, H11_HEAD):
             said = True
             head = " · ".join(gone[:3]) + (" 외" if len(gone) > 3 else "")

@@ -18,4 +18,5 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 542 | 2026-09-16 | [세션 종료 판정이 셸 위치가 아니라 편집 경로로 저장소를 정하게 했다](completed_541_570/entry_2026-09-16_session_close_repo_root.md)<!--r260506670685--> | — |
 | 541 | 2026-09-16 | [작업 원칙 전문을 규칙만 남겨 절반 이하로 줄여 Codex·Antigravity 상한 안에 넣었다](completed_541_570/entry_2026-09-16_principles_template_compression.md)<!--r302294623324--> | — |

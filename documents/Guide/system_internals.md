@@ -428,13 +428,18 @@ mode_stop(g, payload, all_paths, transcript)
   │        ├─ 우리 자신의 H7 출력을 만나면 pending 을 비운다(재발화 방지)
   │        └─ 남은 pending 에서 호출 횟수만큼 덜어 낸다
   │
-  ├─ [H8]  all_paths 에 documents/Project_Task* 가 있나
+  ├─ [H8]  by_repo(all_paths) 로 저장소별로 묶고, 그 루트 기준 상대경로가
+  │        │        documents/Project_Task* 로 시작하나            ← cwd 를 쓰지 «않는다»
   │        ├─ check_docs.check_project_task(...) 를 «지금» 돌린다
   │        ├─ load_baseline(...) 과 코드별로 대조         기준선이 None 이면 침묵
   │        └─ 늘어난 코드만 "D5 26 → 27 (+1)" 꼴로 낸다
   │
   └─ return 2 if 하나라도 말했으면 else 0
 ```
+
+**어느 저장소를 여나는 편집 «경로» 가 정한다**(2026-09-16 · `DD-RM-55`) —
+경로에서 올라가 `documents/Project_Task.md` 를 가진 첫 조상이 루트이고, 못 찾으면 건너뛴다.
+`H8`·`H9`·`H11` 이 같은 규칙을 쓴다.
 
 **같은 함수인데 문턱이 독립이다** — `H7` 은 문서만 고친 턴에도 돌아야 한다.
 폴더 신설은 문서 작업이라 `H3` 의 문턱을 **영영 안 넘기 때문**이다.

@@ -71,6 +71,24 @@ class TestRepoRootOf(unittest.TestCase):
                 os.chdir(here)
 
 
+class TestRelativePathForm(unittest.TestCase):
+    """🔴 harness 마다 경로 꼴이 다르다 — Codex 의 `apply_patch` 는 cwd 기준 «상대» 다."""
+
+    def test_상대경로도_루트를_찾는다(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            a = _repo(ws, "A")
+            here = Path.cwd()
+            try:
+                os.chdir(a)                        # Codex 는 그 저장소에서 열린다
+                root = H.repo_root_of("documents/Project_Task.md")
+                self.assertIsNotNone(root)
+                self.assertTrue(H.rel_in(root, "documents/Project_Task.md")
+                                .startswith(H.TASK_PREFIX))
+            finally:
+                os.chdir(here)
+
+
 class TestByRepo(unittest.TestCase):
 
     def test_저장소별로_묶는다(self):

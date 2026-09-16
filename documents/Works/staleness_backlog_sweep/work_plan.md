@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-16
-status: draft
+status: closed
 tag: t724553390691
 ---
 

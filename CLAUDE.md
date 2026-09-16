@@ -8,6 +8,7 @@
 | 프로젝트 | 여러 AI CLI(Claude · Antigravity · Codex)가 **함께 쓰는 스킬·directives·명령의 단일 원본** |
 | 진입 문서 | **`documents/README.md`(문서 지도 — 먼저)** · `README.md` · `manifest.yaml` |
 | 핵심 성질 | 이 저장소는 **원본이고, 각 CLI 로 배포된다** — 배포본을 고치면 다음 동기화에 덮인다 |
+| 도구 | 코드 생성 **없음** · 정적 분석 `[Parser]::ParseFile()` 구문 검사 (작업 원칙 `WP-3.4`·`WP-16` 의 이 저장소 적용) |
 
 ---
 
@@ -151,6 +152,10 @@ python scripts/gen_work_task_index.py --root . --check   # Phase 색인(체계 �
 ---
 
 ## 📝 변경 이력
+
+- **2026-09-16** — 머리글 표에 **도구** 행을 더했다(`[Parser]::ParseFile()`).
+  작업공간 `CLAUDE.md` 부록 A-1 에 있던 것을 **저장소별 자리로 내렸다** — 3층 구조가 정한 자리다.
+  경위: [`principles_template_compression`](documents/Works/principles_template_compression/work_plan.md).
 
 - **2026-07-30** — 🔴 **`wiki/` 폴더를 삭제하고 §0 을 `documents/` 기준으로 재작성했다.**
   그 폴더는 2026-07-27 동결된 Pass A 의 **작업 사본**이었고, 정본(`Dev_Wiki`)보다 **오래된 상태로 멈춰** 있었다 —

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-14
+updated: 2026-09-16
 status: reviewed
 tag: t888072314972
 source:
@@ -184,6 +184,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `검사 D54`|
 |`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs` · `검사 D53`|
 |`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
+|`OC-0034`|인용을 따라가 원문을 확인한다|`gen_tags --context`|
 
 ### 묶음 3 · 배포
 
@@ -415,7 +416,8 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 접기 | `--fuse-anchors` | 한 줄에 닻이 여럿일 때 |
 | 물음 | `--check` | 어긋남을 재기만 한다 |
 | 맞추기 | `--sync-refs` | 별명·경로를 고친다 |
-| 조회 | `--resolve r<번호>` | 이 번호가 무엇인가 |
+| 조회 | `--context r<번호>` | 그 절에 무엇이 적혔나 — 본문과 이웃까지 한 번에 |
+| 조회(자리만) | `--resolve r<번호>` | 이 번호가 어느 파일·절인가 |
 | 캐시 | `--external` | 밖 저장소 참조가 안 풀릴 때 |
 
 **차례가 있다** — 심기 → 색인 → 전환 → 접기 → 물음 → 맞추기 → 사전.

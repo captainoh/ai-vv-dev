@@ -28,7 +28,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **번호 하나로 절을 여는 조회 모드** — 문서 조회의 76%가 «아는 파일의 줄 구간 읽기» 라 왕복이 둘로 갈린다. 전용 도구 대 `grep` 은 38 대 179 다 | Phase B(요구·설계) 진행 중 | [work_task](Works/tag_context_lookup/work_task.md)<!--r621195992662--> |
+| **번호 하나로 절을 여는 조회 모드** — 문서 조회의 76%가 «아는 파일의 줄 구간 읽기» 라 왕복이 둘로 갈린다. 전용 도구 대 `grep` 은 38 대 179 다 | Phase A~D 완료 · Phase E(재측정)는 2주 뒤 | [work_task](Works/tag_context_lookup/work_task.md)<!--r621195992662--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 34 | 34 | 0 |
-| SyRS | 118 | 117 | 1 |
-| SDD | 94 | 94 | 0 |
+| SyRS | 118 | 118 | 0 |
+| SDD | 95 | 95 | 0 |
 | Impl | 18 | 10 | 8 |
 | Test | 32 | — | — |
 
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-124` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
@@ -257,6 +256,7 @@ tag: t180225282494
 | [SR-115]<!--r674483923313--> 평문 절 참조를 알린다 · [SR-116]<!--r331462395426--> 쓴 그 작업 안에서 | `020_SDD_rule_monitoring` | **[§19](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554-->** · **[§19.7](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r247489389278-->** | 한 판독기 · 검사 `R2`·`D22` 읽기 확장 · 새로 쓴 줄 되먹임 |
 | [SR-118]<!--r253011835071--> 소스 주석의 평문 절 참조를 알린다 · [SR-119]<!--r150145352779--> 쓴 그 작업 안에서 · [SR-60]<!--r482523573845--> 죽은 참조를 적은 꼴과 무관하게 | `020_SDD_rule_monitoring` | **[§20](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r118656983546-->** · **[§20.7](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r840607828503-->** | 같은 판독기의 소스 입구 · 주석과 출력 문자열 가르기 · 검사 `D52` · `hook H2` 의 소스 받기 |
 | [SR-117]<!--r880017059444--> 자기 절 참조는 앞머리 없이 | `050_SDD_tag_tool` | **[§13](SDD/050_SDD_tag_tool.md)<!--r155865516680-->** | 참조 별명 맞추기의 한 갈래 · 대조도 같은 갈래 |
+| [SR-124]<!--r865187812113--> 번호 하나로 절을 연다 | `050_SDD_tag_tool` | **[§14](SDD/050_SDD_tag_tool.md)<!--r166118996311-->** | 조회 모드 — 본문과 이웃 |
 | [SR-111]<!--r581879800610--> 규격이 든 예시가 그 규격을 통과한다 | `020_SDD_rule_monitoring` | **[§17](SDD/020_SDD_rule_monitoring/170_spec_example.md)<!--r242861919969-->** | 검사 `D49` |
 | [SR-112]<!--r619101777141--> 감시는 채택한 harness 전부에서 돈다 | `020_SDD_rule_monitoring` | **[§18](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288-->** | 어댑터 셋 · 못 하는 것은 `SyRS §4.1` |
 | [SR-80]<!--r346598904280--> 표지 사전이 실물과 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.7](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267-->** | 검사 `D51` — 후보 제안형 |

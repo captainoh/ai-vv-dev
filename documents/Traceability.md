@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 34 | 34 | 0 |
-| SyRS | 119 | 119 | 0 |
-| SDD | 98 | 98 | 0 |
+| SyRS | 120 | 120 | 0 |
+| SDD | 99 | 99 | 0 |
 | Impl | 18 | 10 | 8 |
 | Test | 32 | — | — |
 
@@ -244,6 +244,7 @@ tag: t180225282494
 | [SR-113]<!--r435547680294--> 갈린 것과 앞선 것 | `040_SDD_documentation_system` | **[§3.21](SDD/040_SDD_documentation_system.md)<!--r767947235580-->** | 합류 여부로 가른다 · 보내기만 연다 |
 | [SR-120]<!--r795137169398--> 이미 담긴 갈림 | `040_SDD_documentation_system` | **[§3.22](SDD/040_SDD_documentation_system.md)<!--r137970784710-->** | 담김 판정 · 합류 뒤 트리 확인 |
 | [SR-121]<!--r609022699875--> 보낸 뒤 기준점 | `040_SDD_documentation_system` | **[§3.23](SDD/040_SDD_documentation_system.md)<!--r417703353842-->** | 보내기 성공 뒤 split 결과 잇기 |
+| [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 |
 | [SR-109]<!--r807820605152--> 판 올림 판정 기준 | `040_SDD_documentation_system` | **[§3.20](SDD/040_SDD_documentation_system.md)<!--r248439000725-->** | 체계 §13 이 기준을 갖는다 |
 | [SR-110]<!--r775485948922--> 판 올림 환기 | `020_SDD_rule_monitoring` | **[§4.3](SDD/020_SDD_rule_monitoring.md)<!--r983605047019-->** | 작업 마감에 변경 계약이 묻는다 |
 | `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |

@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-10
 status: draft
 tag: t549921881512
-implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26]
+implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26, DD-DS-27]
 source:
   - documents/SDD/040_SDD_documentation_system.md
   - scripts/gen_migration_table.py
@@ -85,6 +85,11 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-17** — **`DD-DS-27` 을 받는다** — `git subtree split` 이 죽으면 같은 결과를 지어 보낸다([SR-126]<!--r884240184051-->).
+  **실물은 `DD-DS-24`·`DD-DS-26` 과 같이 `triangle_game` 의 `tools/sync_subtree.ps1` 에 있다** — 그 저장소의 대기열 항목이 그 이행을 맡는다. 이 Feature 는 **설계를 받았다는 사실만** 갖는다.
+  왜 여기인가 — 왜복 규격은 이 저장소가 내고 도구는 품은 쪽에 산다. 사슬이 저장소를 넘는다.
+  경위: `subtree-absorb` 함정 11 · [553차](../../../Project_Task/completed_541_570/entry_2026-09-17_subtree_split_fallback.md)<!--r442352980877-->
 
 - **2026-09-14** — **`DD-DS-25`·`DD-DS-26` 을 받는다** — 왕복 도구가 «이미 담긴 갈림» 을 가르고 보낸 뒤 `--rejoin` 으로 기준점을 옮긴다.
   실물은 `DD-DS-24` 와 같이 `triangle_game` 의 `tools/sync_subtree.ps1` · `tools/edition_lib.ps1` 에 있고, 그 저장소 대기열 28번이 닫았다.

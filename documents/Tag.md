@@ -385,7 +385,7 @@ tag: t299259570106
 | Q-13 | `743369971913` | Q-13 |  | 수동 | [entry_2026-09-15_antigravity_context_files.md](Project_Task/completed_511_540/entry_2026-09-15_antigravity_context_files.md) | (파일) | 2 |
 | Q-166 | `890879545197` | Q-166 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-167 | `479893449244` | Q-167 |  | 수동 | [entry_2026-09-15_comment_incremental_check.md](Project_Task/completed_511_540/entry_2026-09-15_comment_incremental_check.md) | (파일) | 3 |
-| Q-168 | `457510443399` | Q-168 |  | 수동 | [entry_2026-09-17_body_evidence_other_repos.md](Project_Task/completed_541_570/entry_2026-09-17_body_evidence_other_repos.md) | (파일) | 5 |
+| Q-168 | `457510443399` | Q-168 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-209 | `484083881034` | Q-209 |  | 수동 | [entry_2026-09-12_plain_outside_ref.md](Project_Task/completed_511_540/entry_2026-09-12_plain_outside_ref.md) | (파일) | 1 |
 | Q-214 | `777592486213` | Q-214 |  | 수동 | [entry_2026-09-10_reject_surface_sweep.md](Project_Task/completed_481_510/entry_2026-09-10_reject_surface_sweep.md) | (파일) | 7 |
 | Q-234 | `228382755580` | Q-234 |  | 수동 | [entry_2026-09-10_syrs_means_and_verification.md](Project_Task/completed_481_510/entry_2026-09-10_syrs_means_and_verification.md) | (파일) | 1 |
@@ -679,8 +679,8 @@ tag: t299259570106
 | application_scope | `389222983588` |  |  | 수동 | [application_scope.md](Guide/application_scope.md) | (파일) | 5 |
 | arbitrary_repo_applicability | `129495919520` |  |  | 수동 | [arbitrary_repo_applicability.md](Analysis/arbitrary_repo_applicability.md) | (파일) | 1 |
 | asset_sync 계획서 §1 | `793076428541` | asset_sync 계획서 |  | 자동 | [feature_plan.md](Implementation/deploy/asset_sync/feature_plan.md) | 1. 왜 둘을 한 묶음으로 두나 | 1 |
-| body_evidence_volume | `461294118408` |  |  | 수동 | [body_evidence_volume.md](Analysis/body_evidence_volume.md) | (파일) | 5 |
-| body_evidence_volume_other_repos | `396479458431` |  |  | 수동 | [body_evidence_volume_other_repos.md](Analysis/body_evidence_volume_other_repos.md) | (파일) | 2 |
+| body_evidence_volume | `461294118408` |  |  | 수동 | [body_evidence_volume.md](Analysis/body_evidence_volume.md) | (파일) | 6 |
+| body_evidence_volume_other_repos | `396479458431` |  |  | 수동 | [body_evidence_volume_other_repos.md](Analysis/body_evidence_volume_other_repos.md) | (파일) | 3 |
 | chain_declaration_mismatch §3 | `424667534868` | chain_declaration_mismatch |  | 자동 | [walkthrough.md](Works/chain_declaration_mismatch/walkthrough.md) | 3. 값은 «아직 0» 이다 — 그것이 의도다 | 1 |
 | chain_format_check_coverage | `949481054897` |  |  | 수동 | [chain_format_check_coverage.md](Analysis/chain_format_check_coverage.md) | (파일) | 1 |
 | change_contract_internals | `259437139087` |  |  | 수동 | [change_contract_internals.md](Reference/change_contract_internals.md) | (파일) | 5 |
@@ -1417,6 +1417,7 @@ tag: t299259570106
 | entry_2026-09-16_staleness_backlog_sweep | `253521960329` |  |  | 수동 | [entry_2026-09-16_staleness_backlog_sweep.md](Project_Task/completed_541_570/entry_2026-09-16_staleness_backlog_sweep.md) | (파일) | 1 |
 | entry_2026-09-16_tag_lookup_baseline | `723987924924` |  |  | 수동 | [entry_2026-09-16_tag_lookup_baseline.md](Project_Task/completed_511_540/entry_2026-09-16_tag_lookup_baseline.md) | (파일) | 1 |
 | entry_2026-09-17_baseline_state_codes | `332222268940` |  |  | 수동 | [entry_2026-09-17_baseline_state_codes.md](Project_Task/completed_541_570/entry_2026-09-17_baseline_state_codes.md) | (파일) | 2 |
+| entry_2026-09-17_body_evidence_other_repos | `383789644701` |  |  | 수동 | [entry_2026-09-17_body_evidence_other_repos.md](Project_Task/completed_541_570/entry_2026-09-17_body_evidence_other_repos.md) | (파일) | 1 |
 | entry_2026-09-17_comment_sweep | `830437422164` |  |  | 수동 | [entry_2026-09-17_comment_sweep.md](Project_Task/completed_541_570/entry_2026-09-17_comment_sweep.md) | (파일) | 1 |
 | entry_2026-09-17_doc_adopt_skill | `801897234455` |  |  | 수동 | [entry_2026-09-17_doc_adopt_skill.md](Project_Task/completed_541_570/entry_2026-09-17_doc_adopt_skill.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](Guide/environment_portability.md) | (파일) | 8 |
@@ -3209,8 +3210,8 @@ tag: t299259570106
 | 체계 §4 | `854400251458` | 체계 |  | 자동 | [040_documents.md](documentation_system/040_documents.md) | 4. 각 문서 상세 — 어디에 두고 무엇을 담나 | 86 |
 | 체계 §4.0 | `562054827430` | 체계 |  | 자동 | [040_documents.md](documentation_system/040_documents.md) | 4.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 20 |
 | 체계 §4.1 | `940905576882` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.1 MRS — Market Requirement Spec… | 9 |
-| 체계 §4.10 | `128997024082` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.10 Decisions (ADR) | 26 |
-| 체계 §4.11 | `170247067565` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.11 Analysis | 3 |
+| 체계 §4.10 | `128997024082` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.10 Decisions (ADR) | 27 |
+| 체계 §4.11 | `170247067565` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.11 Analysis | 4 |
 | 체계 §4.12 | `782348426187` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.12 상시 문서 | 8 |
 | 체계 §4.12.1 | `989667223799` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.12.1 `glossary.md` — **수확은 자동, … | 5 |
 | 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 23 |
@@ -3274,7 +3275,7 @@ tag: t299259570106
 | 체계 §6.2 | `311804512308` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 106 |
 | 체계 §6.2.1 | `827212297369` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 42 |
 | 체계 §6.3 | `667619027834` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 101 |
-| 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 186 |
+| 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 187 |
 | 체계 §7 | `276227597986` | 체계 |  | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 7. 추적성 | 80 |
 | 체계 §8 | `498434978342` | 체계 |  | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 8. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §8.1 | `510853750960` | 체계 |  | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 8.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 3 |

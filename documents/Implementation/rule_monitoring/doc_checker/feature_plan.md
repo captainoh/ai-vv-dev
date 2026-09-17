@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-16
+updated: 2026-09-17
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -47,6 +47,8 @@ source:
 - **경고 기준선** — `documents/.doc_warnings.json` 과 견주어 **늘어난 코드만** 짚는다
   (2026-08-06 · [경고기준선](../../../SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r571050023468-->).
   **임계값과 축이 다르다** — 저쪽은 «얼마나 나쁜가», 이쪽은 «나빠졌는가»
+  **저장소 «상태» 는 계산하지 않는다**(2026-09-17 · [DD-RM-56]<!--r557300615566--> · `STATE_CODES`) —
+  「늘었나」를 물을 수 있는 것만 계산한다
 
 ## 2. 이 Feature 를 볼 때 알아야 할 것
 
@@ -633,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-17** — [Phase 236](feature_task/phase_236.md)<!--r681089036758--> — 경고 기준선이 저장소 «상태»(`검사 D46`)를 계산하지 않는다(`STATE_CODES`). 세는 자리와 읽는 자리 둘 다에서 거른다 — 이행 중에 굳은 값이 다음 밀림을 삼켰다.
 
 - **2026-09-16** — [Phase 234](feature_task/phase_234.md)<!--r455148889623--> — 폭 검사(`검사 W6`)가 링크 주소를 세지 않게 했다(`visible_width`). 분모·분자를 같은 집합으로 맞췄다. 판 `v8.224`.
 

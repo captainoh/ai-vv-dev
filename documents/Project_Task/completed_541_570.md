@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-16
+updated: 2026-09-17
 status: reviewed
 tag: t781654988330
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 546 | 2026-09-17 | [경고 기준선이 저장소 «상태» 를 계산하지 않게 하고 판을 v8.226 으로 올렸다](completed_541_570/entry_2026-09-17_baseline_state_codes.md)<!--r332222268940--> | — |
 | 545 | 2026-09-16 | [지칭어 검사가 «예시로 표시한 자리» 를 빼게 했다](completed_541_570/entry_2026-09-16_ref_mark_directive.md)<!--r789098060721--> | — |
 | 544 | 2026-09-16 | [폭 검사가 링크 주소를 세지 않게 하고 판을 v8.224 로 올렸다](completed_541_570/entry_2026-09-16_visible_width.md)<!--r683463640076--> | — |
 | 543 | 2026-09-16 | [신선도 적체 72건을 0 으로 걷고, 사슬 끊김 여덟을 성격으로 갈랐다](completed_541_570/entry_2026-09-16_staleness_backlog_sweep.md)<!--r253521960329--> | — |

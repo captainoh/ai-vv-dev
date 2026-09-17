@@ -7916,28 +7916,43 @@ def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
 
 BASELINE_NAME = ".doc_warnings.json"     # 🔴 «생성물» 이다. 사람이 쓰는 .doccheck.json 과 섞지 않는다
 
+# ── 기준선이 «계산하지 않는» 코드 — 저장소 «상태» 다 ([SDD_RM §5.2]<!--r557300615566--> · DD-RM-56) ──
+#   🔴 가르는 자는 «「늘었나」를 물을 수 있는가» 다. `D46`(밀렸다)은 0 아니면 1 인 상태라
+#      이행 중에는 켜져 있어야 정상이고 마치면 꺼져야 정상이다 — 「늘었나」로 재면 정상이 위반이 된다.
+#   🔴 이행 절차가 시키는 것이 `--update-baseline` 이라 «그 1 이 반드시 굳는다».
+#      그러면 [SR-99]<!--r716963547236--> 의 알림이 스스로 죽는다(2026-09-14 · 2026-09-17 실측 4/4).
+STATE_CODES = frozenset({"D46"})
+
 
 def baseline_path(root: Path, docs: str) -> Path:
     return root / docs / BASELINE_NAME
 
 
 def count_warnings(findings: list[Finding]) -> dict[str, int]:
-    """경고 등급만 코드별로 센다 — 오류는 이미 exit 1 이라 기준선이 할 일이 없다."""
+    """경고 등급만 코드별로 계산한다 — 오류는 이미 exit 1 이라 기준선이 할 일이 없다.
+
+    🔴 «상태» 코드도 뺀다 — 「늘었나」를 물을 수 있는 것만 계산한다(`STATE_CODES`).
+    """
     out: dict[str, int] = {}
     for f in findings:
-        if not f.is_error:
+        if not f.is_error and f.code not in STATE_CODES:
             out[f.code] = out.get(f.code, 0) + 1
     return out
 
 
 def load_baseline(root: Path, docs: str) -> dict[str, int] | None:
-    """없으면 None — «기준선이 없다» 와 «0건이다» 는 다르다."""
+    """없으면 None — «기준선이 없다» 와 «0건이다» 는 다르다.
+
+    🔴 «읽을 때도» 상태 코드를 거른다 — 쓰는 쪽만 거르면 옛 기준선에 굳은 값이 남아
+       지금이 0 인데 매 실행 「줄었다」를 찍는다. 그 값은 다음 갱신에 저절로 사라진다.
+    """
     p = baseline_path(root, docs)
     if not p.is_file():
         return None
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
-        return {k: int(v) for k, v in (data.get("counts") or {}).items()}
+        return {k: int(v) for k, v in (data.get("counts") or {}).items()
+                if k not in STATE_CODES}
     except Exception:
         return None                                # 깨졌으면 없는 것으로 본다 — 막지 않는다
 

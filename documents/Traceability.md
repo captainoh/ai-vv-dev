@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 34 | 34 | 0 |
 | SyRS | 118 | 118 | 0 |
-| SDD | 96 | 96 | 0 |
+| SDD | 97 | 97 | 0 |
 | Impl | 18 | 10 | 8 |
 | Test | 32 | — | — |
 
@@ -267,7 +267,7 @@ tag: t180225282494
 | `SR-89`(규격 저장소가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 설정 자리가 없다 |
 | `SR-90`(캐시는 조회만) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 갱신 재료가 아니다 |
 | [SR-96]<!--r867273117757--> script 가 참조한 이름 · [SR-97]<!--r469274701523--> 「없음」 세 갈래 · [SR-98]<!--r544005793947--> 추측 금지 | `020_SDD_rule_monitoring` | **[§14](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545-->** | `검사 D41`~`D45`(예정) |
-| [SR-99]<!--r716963547236--> 밀린 판을 알린다 | `020_SDD_rule_monitoring` | **[§5.8](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r416328829223-->** | `검사 D46` — Phase 208 |
+| [SR-99]<!--r716963547236--> 밀린 판을 알린다 | `020_SDD_rule_monitoring` | **[§5.8](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r416328829223-->**·**[§5.2](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r557300615566-->** | `검사 D46` — Phase 208 · 기준선 밖 |
 | [SR-122]<!--r747599549951--> 정의처의 닻을 알린다 · [SR-123]<!--r886363611705--> 인용의 참조 Tag 를 알린다 | `020_SDD_rule_monitoring` | **[§13.13](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r104840435013-->** | `DD-RM-54` |
 | [SR-100]<!--r405296724713--> 링크로 이어 쓴다 · [SR-101]<!--r158422894425--> 끊어짐을 가려 알린다 · [SR-103]<!--r438116348378--> 만드는 수단 | `020_SDD_rule_monitoring` | **[§15](SDD/020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865-->** | `DD-RM-32`·`DD-RM-33`·`DD-RM-34` |
 | [SR-105]<!--r554094902454--> skill 도 Tag 층에 든다 · [SR-106]<!--r149034712051--> 결손을 알린다 | `020_SDD_rule_monitoring` | **[§16](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515-->** | 닻 자리 · 사본 변환 · 검사 `D47` |

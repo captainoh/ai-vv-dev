@@ -21,14 +21,14 @@ tag: t200855006888
 - [x] **B. 갈래 1 후보 추출** — 소스 열쇠 811개를 사전과 맞댔다
 - [x] **C. 갈래 2 후보 추출** — 회수된 이름·값을 낱말로 좁혔다
 - [x] **D. 갈래 3 후보 추출** — 날짜 없는 현재형 수치. 후보 1건
-- [x] **E. 고쳤다** — 진짜 **4건**. `Guide/system_internals.md` 나무 그림 11줄 · `SDD_ds §3.5` 현재형 서술 · `SDD_tag_tool §7.3` 예시 둘 · `OCD` 흐름 예시 · `hooks/session_close_notice.py` 수치에 날짜
+- [x] **E. 고쳤다** — 진짜 **7건**. `Guide/system_internals.md` 나무 그림 11줄 · `SDD_ds §3.5` 현재형 서술 · `SDD_tag_tool §7.3` 예시 둘 · `OCD` 흐름 예시 · `hooks/session_close_notice.py` 수치에 날짜
 - [x] **F. 마감** — `walkthrough` 를 채우고 `Q-166` 상태 칸을 갱신했다
 
 ---
 
 ## 변경이력
 
-- **2026-09-17** — 착수. A~E 를 마쳤다. 오탐 판정은 `walkthrough` 가 갖는다.
+- **2026-09-17** — 착수. A~F 를 마쳤다. 오탐 판정과 그물의 한계는 `walkthrough` 가 갖는다.
 
 ---
 

@@ -537,6 +537,35 @@ def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
 
 # ── 조회 — 번호 하나로 절을 연다 ([SDD_tag_tool §14]<!--r166118996311--> · `DD-TT-12`) ──────
 #   🔴 `--resolve` 를 «넓히지» 않고 모드를 더한다 — 저쪽 출력을 바꾸면 그것을 읽는 자리가 깨진다.
+# ── 대기열 번호 — 발급 최대를 «닻» 으로 구한다 ([SDD_RM §21.1]<!--r494142582099--> · `DD-RM-57`) ──
+QUEUE_ALIAS = re.compile(r"^Q-(\d+)$")
+
+
+def queue_issued(root: Path, anchors: list[dict]) -> list[tuple[int, dict]]:
+    """이 저장소가 «발급한» 대기열 번호 — 닻이 붙은 것만.
+
+    🔴 본문의 «맨 번호» 를 세지 않는다 — 밖 저장소를 가리킨 인용이 섞인다.
+       2026-09-17 에 그 인용이 최대값으로 읽혀 새 항목이 200 넘게 건너뛴 번호를 받았다.
+
+    🔴 재료가 «둘» 이다 — 어느 하나만 보면 최대가 뒤로 물러난다(2026-09-17 구현 중 실측).
+       닫힌 항목의 닻은 완료 항목의 «파일 닻» 으로 승계되는데([체계 §4.13.1]<!--r498091526149-->),
+       그 자리의 이름은 파일명이라 살아 있는 닻만 보면 `Q-n` 으로 안 보인다.
+       사전은 사람 칸을 얹어 그것을 `Q-n` 으로 되돌리고, 예정 표의 절 닻은 양쪽에 다 있다.
+       **최대가 뒤로 물러나면 번호를 다시 발급한다** — 그래서 합집합을 쓴다.
+    """
+    seen: dict[int, dict] = {}
+    for a in anchors:
+        m = QUEUE_ALIAS.match((a.get("alias") or "").strip())
+        if m:
+            seen[int(m.group(1))] = {"file": a.get("file", ""), "section": a.get("section", "")}
+    for r in dict_rows(root / DOCS / INDEX):
+        m = QUEUE_ALIAS.match(r["alias"])
+        if m:
+            seen.setdefault(int(m.group(1)),
+                            {"file": r["path"], "section": r["section"]})
+    return sorted(seen.items())
+
+
 #      저쪽은 «어디인가» 까지 답하고, 이쪽은 «무엇이라 적혔나» 와 «누가 기대나» 를 함께 답한다.
 CONTEXT_LINES = 40          # 본문 상한 — 넘으면 자르고 «발췌» 를 밝힌다
 CONTEXT_NEIGHBORS = 10      # 이웃 상한 — 가장 많이 받는 번호가 1,200 을 받는다(2026-09-16 실측)
@@ -1614,6 +1643,8 @@ def main() -> int:
                     help=f"--context 이웃 상한 건수 (기본 {CONTEXT_NEIGHBORS})")
     ap.add_argument("--resolve", default="", metavar="r<번호>",
                     help="번호 하나를 넷의 차례로 풀어 찍는다 — 아무것도 고치지 않는다")
+    ap.add_argument("--next-queue", action="store_true", dest="next_queue",
+                    help="다음 대기열 번호 — 발급 최대를 «닻» 으로 센다(조회)")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
     # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · [SDD_tag_tool §4]<!--r525482671308--> · Q-253) — 이름만 남긴다.
@@ -1682,6 +1713,18 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         print(f"[gen_tags] {num} — {where}")
         print(f"  별명 {v['alias']} · 출처 {v['origin']}")
         print(f"  파일 {v['file']} · 절 {v['section']}")
+        return 0
+    # 🔴 «조회» 는 아무것도 고치지 않는다 ([SDD_RM §21.2]<!--r470388056360--> · `DD-RM-57`).
+    #    «그 최대가 어느 닻인가» 를 함께 답한다 — 값만 주면 맞는지 확인할 길이 없다.
+    if getattr(a, "next_queue", False):
+        issued = queue_issued(root, anchors)
+        if not issued:
+            print("[gen_tags] 대기열 닻이 하나도 없다 — 다음 번호를 판정하지 않는다")
+            return 1
+        top, row = issued[-1]
+        print(f"[gen_tags] 발급 최대 Q-{top} · 다음 번호 Q-{top + 1}")
+        print(f"  그 닻 {row['file']} · 절 {row['section']}")
+        print(f"  거둔 닻 {len(issued)}개 — 본문의 맨 번호는 세지 않는다")
         return 0
     # 🔴 «조회» 는 아무것도 고치지 않는다 ([SDD_tag_tool §14]<!--r166118996311--> · `DD-TT-12`).
     #    읽는 쪽이 파일을 다시 열지 않게 하는 것이 이 모드의 목적이다.

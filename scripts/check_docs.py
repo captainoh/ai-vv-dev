@@ -1637,6 +1637,74 @@ BLOCK_VALUE = re.compile(r"(차단 없음|차단:|트리거:)")
 QUEUE_ROW = re.compile(r"^\|\s*\**(?:\[\s*\bQ-)?(\d+)\]?\**")   # `§2` 예정 표의 «첫 칸» = 항목 번호
 # 🔴 `§1` 로 «올라간» 번호도 살아 있다 (v8.73) — 착수하면 `§2` 에서 지우고 `§1` 에 한 줄을 쓰므로
 #    `§2` 만 읽으면 «진행 중인 번호» 가 죽은 것으로 보인다. 실측: 예정 57 을 `§1` 로 옮기자
+# ── D55 새 대기열 번호가 «발급한 것 다음» 인가 ([SR-125] · DD-RM-57) ──────────
+#   🔴 정적 상태로는 위반이 보이지 않는다 — 예정 표의 번호는 전부 닻을 가지므로
+#      그 최대가 발급 최대를 넘는 일이 «정의상» 없다. 어긋남은 «새 행을 쓰는 순간» 에만 있다.
+#      그래서 커밋된 판을 함께 읽는다([SDD_RM §21.3]<!--r234337271269-->).
+QUEUE_ANCHOR = re.compile(r"\[Q-(\d+)\]<!--t\d{12,}-->")
+QUEUE_DICT_ROW = re.compile(r"^\|\s*Q-(\d+)\s*\|")
+QUEUE_FILES = ("Project_Task.md", "Tag.md")
+
+
+def _git_show(root: Path, rel: str) -> str | None:
+    """커밋된 판의 내용. 판정할 수 없으면 None, HEAD 에 없으면 빈 글."""
+    try:
+        r = subprocess.run(["git", "show", f"HEAD:./{rel}"], cwd=str(root),
+                           capture_output=True, timeout=10)
+    except Exception:
+        return None
+    if r.returncode != 0:
+        return ""
+    return r.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+
+
+def _queue_numbers(text: str) -> set[int]:
+    """그 글에서 «발급한» 번호를 거둔다 — 절 닻과 사전 행. 맨 번호는 세지 않는다."""
+    out = {int(m.group(1)) for m in QUEUE_ANCHOR.finditer(text)}
+    for line in text.split("\n"):
+        m = QUEUE_DICT_ROW.match(line)
+        if m:
+            out.add(int(m.group(1)))
+    return out
+
+
+def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
+    """D55 새 대기열 번호가 «이 저장소가 발급한 것» 다음인가.
+
+    🔴 이미 적혀 있던 번호에서는 침묵한다 — 그때의 사실이다(작업 원칙 WP-21).
+    🔴 git 이 답하지 못하면 판정하지 않는다 — 줄 전부를 새 것으로 치면 누적이 쏟아진다.
+    """
+    task = docs_dir / "Project_Task.md"
+    if not task.is_file():
+        return []
+    rels = [f"{docs_dir.name}/{n}" for n in QUEUE_FILES]
+    olds = [_git_show(root, r) for r in rels]
+    if any(o is None for o in olds):
+        return []                                  # 판정하지 않는다
+    prev = set()
+    for o in olds:
+        prev |= _queue_numbers(o)
+    if not prev:
+        return []                                  # 거둘 것이 없으면 «없다» 가 아니라 «안 보인다»
+    old_lines = {l.strip() for l in olds[0].split("\n") if l.strip()}
+    top = max(prev)
+    out: list[Finding] = []
+    for i, line in enumerate(task.read_text(encoding="utf-8").splitlines(), 1):
+        if line.strip() in old_lines:
+            continue                               # 커밋된 판에 같은 글자가 있다 — 새 줄이 아니다
+        for m in QUEUE_ANCHOR.finditer(line):
+            n = int(m.group(1))
+            if n in prev or n == top + 1:
+                continue
+            how = "건너뛰었다" if n > top else "되돌아갔다"
+            out.append(Finding(
+                "D55", str(task.relative_to(root)).replace(os.sep, "/"), i,
+                f"새 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
+                f"다음 번호는 `Q-{top + 1}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
+                "본문의 맨 번호로 최대를 구하면 밖 저장소의 인용이 섞인다 (SDD_RM §21)"))
+    return out
+
+
 #    그 번호를 가리키던 3곳이 그 자리에서 D6 가 됐다. `§1` 은 첫 칸이 제목이라 «본문» 에서 찾는다.
 RUNNING_REF = re.compile(r"(?:예정\s*|\bQ-)(\d+)")
 QUEUE_REF = re.compile(r"(?:예정 |\bQ-)(\d+)")
@@ -2094,6 +2162,7 @@ UNIVERSAL_CODES = (
     "D47",                 # 배포되는 «자리» 로 거른다 — 문서 계열이 아니다
     "D52",                 # 소스를 본다 — 문서 계열과 무관하다
     "D54",                 # 인용은 어느 문서에나 산다 — 박제·누적도 본다
+    "D55",                 # 대기열 번호는 «저장소» 의 것이다 — 문서 계열과 무관하다
 )
 
 
@@ -7617,6 +7686,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
+    findings += check_queue_issue(root, docs_dir)
     findings += check_design_ids(root, docs_dir)
     findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
@@ -7736,7 +7806,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -7798,6 +7868,7 @@ CODE_DESC = {
     "D52": "소스 주석의 절 참조에 숨은번호가 없다",
     "D53": "추적 ID 를 정의한 제목에 닻이 없다",
     "D54": "추적 ID 를 인용한 제목에 참조 Tag 가 없다",
+    "D55": "새 대기열 번호가 발급한 것 다음이 아니다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-17 | `v8.229` | [`subtree split` 이 죽는 자리에 대체 경로를 둔다](Changelog/change_log_2026-09-17_v8.229_subtree_split_fallback.md)<!--r132680570628--> | `skills/subtree-absorb/SKILL.md` — **함정 11** 신설 |
 | 2026-09-17 | `v8.228` | [대기열 번호는 «이 저장소가 발급한» 것 다음이다](Changelog/change_log_2026-09-17_v8.228_queue_number_issuance.md)<!--r856924846549--> | [체계 §4.13.1]<!--r498091526149--> 승계 절 · `check_docs.py`(`검사 D55` 신설) · `gen_tags.py`(`--next-queue`) · `doc-work §2.3` |
 | 2026-09-17 | `v8.227` | [계획서를 고쳤을 때 «Phase 를 세웠나» 를 묻는다](Changelog/change_log_2026-09-17_v8.227_feature_plan_to_phase.md)<!--r122309587985--> | `documents/change_contract.common.yaml` — 규칙 `feature-plan-to-phase` 신설 |
 | 2026-09-17 | `v8.226` | [경고 기준선은 저장소 «상태» 를 계산하지 않는다](Changelog/change_log_2026-09-17_v8.226_baseline_state_codes.md)<!--r300630632603--> | `check_docs.py`(`STATE_CODES` 신설 · `count_warnings` · `load_baseline`) · 규격 `051_checks` |

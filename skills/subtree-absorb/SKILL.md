@@ -22,7 +22,7 @@ description: "별도 git 저장소를 상위 제품의 하위 module 로 흡수�
 |---|---|
 | 별도 저장소를 **하위 module 로 흡수**할 때 | [subtree-absorb §0.1]<!--r546892096913--> 부터 — **push-back 여부를 먼저 정한다** |
 | 흡수한 것을 **원 저장소로 되돌려 보낼** 때 | [subtree-absorb §2]<!--r738202897982--> 절차 |
-| *"push 가 거부된다"* · *"이력이 사라진 것 같다"* | 🔴 **[subtree-absorb §3]<!--r692840319059--> 함정 10건** — 전부 실측이다 |
+| *"push 가 거부된다"* · *"이력이 사라진 것 같다"* · *"split 이 조용히 죽는다"* | 🔴 **[subtree-absorb §3]<!--r692840319059--> 함정 11건** — 전부 실측이다 |
 | 흡수 뒤 **문서를 재배치**할 때 | `doc-migrate` — 이 skill 밖이다([doc-migrate §6]<!--r336775625986-->) |
 | **규격 판을 올린 뒤** — 그 판을 단독 저장소로 보낼 때 | [subtree-absorb §2]<!--r738202897982--> 절차 — 아래 |
 
@@ -111,7 +111,7 @@ Phase 3  정리 — 참조 갱신 · 검증(§5)
 
 ---
 
-## 3. 🔴 함정 10건 — 전부 실측이다 [subtree-absorb §3]<!--t692840319059-->
+## 3. 🔴 함정 11건 — 전부 실측이다 [subtree-absorb §3]<!--t692840319059-->
 
 ### 함정 1 — push-back 대상이 **로컬 작업 사본이면 거부된다**
 
@@ -226,6 +226,63 @@ gen_tags.py --root . --check                  # 가리킬 닻을 잃은 참조�
 **`--rejoin` 은 품은 쪽에 합류 커밋 하나를 남긴다** — 트리는 바뀌지 않고, 그 뒤의 split 이 빨라진다.
 설계는 [DD-DS-26](../../documents/SDD/040_SDD_documentation_system.md)<!--r417703353842--> 이 갖는다.
 
+### 함정 11 — subtree 를 **둘 이상** 품으면 `split` 이 **죽는다**
+
+```text
+증상   git subtree split 이 exit 139 (SIGSEGV) — 출력도 오류 메시지도 없다
+조건   한 저장소가 subtree 를 둘 이상 품었고, 그중 한쪽을 split 한다
+원인   다른 쪽 push-back 이 남긴 «합성 이력» 이 이쪽 캐시에 없다
+       → 커밋마다 bash 함수가 재귀로 하나씩 쌓인다 → 스택이 터진다
+대응   plumbing 으로 같은 결과를 짓는다 (아래)
+```
+
+**실측(2026-09-17 · `triangle_game` 의 `hosting`)** — 재귀 진입 **201회** · 최대 깊이 **804칸**.
+입구는 2026-09-15 `backend` push-back 이 남긴 합성 이력이었다.
+**`backend` 가 멀쩡한 까닭은 «자기» 합성 이력은 캐시에 들기 때문이다** — 남의 것만 미스가 난다.
+
+**`ulimit -s unlimited` 는 듣지 않는다**(시험함) — MSYS2 bash 의 스택은 **스레드 생성 때 고정**되어
+그 뒤에 늘려도 반영되지 않는다. 껍데기를 바꿔도 같다.
+
+**`--debug` 로 확인한다** — `git subtree split --prefix=<dir> --debug` 의 끝에
+`check_parents` → `process_split_commit` 이 번갈아 쌓이면 이 자리다.
+
+#### 우회 — 같은 결과를 손으로 짓는다
+
+**`split` 이 하는 일은 «prefix 아래 트리를 root 로 올려 커밋을 잇는 것» 뿐이다.**
+그것을 `commit-tree` 로 그대로 재현한다 — 스크립트는
+[`split_fallback.sh`](../../documents/Works/subtree_split_fallback/split_fallback.sh) 다.
+
+| 걸음 | 무엇 |
+|:-:|---|
+| 1 | 시작점 둘을 구한다 — **원격 끝**(`git rev-parse <remote>/<branch>`)과 그에 대응하는 **마지막 rejoin 커밋** |
+| 2 | 그 뒤의 커밋을 `commit-tree` 로 잇는다 — **작성자·시각·메시지를 원 커밋에서 옮긴다** |
+| 3 | 🔴 **트리 해시를 대조한다** — `HEAD:<prefix>` 와 지은 커밋의 트리가 **같아야** 한다 |
+| 4 | 그 커밋을 push 한다 |
+| 5 | 🔴 **rejoin 도 손으로 짓는다** — 아래 |
+
+**3 을 건너뛰지 않는다.** SHA 는 달라도 **트리가 같으면 같은 split** 이고, 다르면 **보내면 안 된다.**
+
+#### `--rejoin` 도 **같은 자리에서 죽는다**
+
+`git subtree split --rejoin` 은 **split 을 다시 돌린다.** 그래서 우회한 뒤에도 그것은 못 쓴다.
+rejoin 커밋이 하는 일은 **«본줄 트리를 그대로 둔 채 split 결과를 부모로 붙이는 것»** 이므로 `ours` 로 짓는다.
+
+```bash
+git merge -s ours --no-commit <지은 split 커밋>
+git commit -m "Split '<prefix>/' into commit '<지은 split 커밋>'"
+```
+
+**메시지 형식을 지킨다** — 다음 `subtree` 호출이 그 문장으로 prior split 을 찾는다.
+
+**검증은 함정 10 과 같다** — `git merge-base HEAD <remote>/<branch>` 가 방금 보낸 커밋이어야 한다.
+2026-09-17 에 이 자리까지 밟아 기준점이 옮겨진 것을 확인했다.
+
+#### 근본 쪽은 «지금» 고르지 않는다
+
+합성 이력을 본줄에 합류시키지 않으면 캐시 미스가 사라지지만,
+그러면 **함정 10**(우리가 보낸 옛 값이 충돌로 돌아온다)이 되살아난다.
+**한쪽을 끄면 다른 쪽이 켜진다** — 사례가 하나뿐인 지금은 우회를 문서로 둔다.
+
 ---
 
 ## 4. 문서 재배치 — `module형` 프로파일 [subtree-absorb §4]<!--t578308113331-->
@@ -298,6 +355,7 @@ git reset --hard pre-absorb-<module>
 | *"아무도 안 고친 줄에서 충돌이 났다"* | 예전에 보낸 값이다 — 기준점이 멈춰 있다(함정 10) |
 | *"sub repo 검사에서 링크가 깨졌다"* | 통합 저장소에서만 성립하는 경로다 — E3 예외(함정 8) |
 | *"흡수 전에 문서부터 정리하자"* | 흡수 후 한 번에 정리한다 — 두 번 일하지 않는다(함정 6) |
+| *"split 이 아무 말 없이 끝났다"* | 🔴 **죽은 것이다** — `exit 139` 다. subtree 를 둘 이상 품으면 난다(함정 11) |
 
 ---
 
@@ -322,3 +380,5 @@ git reset --hard pre-absorb-<module>
 | module형 | 제품의 한 Unit 이면서 **`git subtree` 로 흡수돼 push-back 되는** 것(체계 v8.70) |
 | 접점(interface) | 두 부분이 맞물리는 자리. **문자열·경로로 맞물리면 컴파일러가 못 잡는다** |
 | bare 저장소 | 작업 트리가 없는 저장소. **push 를 받을 수 있다** |
+| 합성 이력 | push-back 이 만든 «경로를 root 로 올린» 새 커밋들. 품은 쪽 이력에는 없어 **캐시 미스**가 된다 |
+| plumbing | git 의 저수준 명령(`commit-tree`·`rev-list`). 고수준 명령이 죽을 때 **같은 결과를 손으로 짓는다** |

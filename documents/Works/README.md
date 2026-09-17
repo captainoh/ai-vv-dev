@@ -399,6 +399,7 @@ tag: t489237488650
 | `ocd_scenario_form` | [`OCD` 시나리오에서 표를 걷었다](ocd_scenario_form/walkthrough.md)<!--r851715434699--> | 2026-08-28 |
 | `ocd_scenario_item_rollout` | [시나리오 «항목» 규격 잇기 — 경위](ocd_scenario_item_rollout/walkthrough.md)<!--r729263319416--> | 2026-09-05 |
 | `ocd_scope_and_mapping` | [`OCD` 범위 절 이동과 요구 20건 잇기](ocd_scope_and_mapping/walkthrough.md)<!--r296950231815--> | 2026-08-23 |
+| `output_style_tool_recall` | [계획대로 되지 않은 것 — 도구 환기를 매 턴 자리로](output_style_tool_recall/walkthrough.md)<!--r432331322910--> | 2026-09-18 |
 | `partial_freshness` | [「부분 신선」에 이름을 세운다](partial_freshness/walkthrough.md)<!--r167491509705--> | 2026-08-14 |
 | `phase_status_backlog` | [끝난 Phase 열여덟](phase_status_backlog/walkthrough.md)<!--r100617509726--> | 2026-08-26 |
 | `phase_upstream_link` | [닫으려던 근거가 거짓이었다](phase_upstream_link/walkthrough.md)<!--r105457846145--> | 2026-08-30 |

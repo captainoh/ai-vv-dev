@@ -641,7 +641,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 580 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 581 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -987,7 +987,7 @@ tag: t185390181258
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
 | completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 31 |
-| completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 8 |
+| completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 9 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 1 |
@@ -1415,6 +1415,7 @@ tag: t185390181258
 | entry_2026-09-16_staleness_backlog_sweep | `253521960329` |  |  | 수동 | [entry_2026-09-16_staleness_backlog_sweep.md](../Project_Task/completed_541_570/entry_2026-09-16_staleness_backlog_sweep.md) | (파일) | 1 |
 | entry_2026-09-16_tag_lookup_baseline | `723987924924` |  |  | 수동 | [entry_2026-09-16_tag_lookup_baseline.md](../Project_Task/completed_511_540/entry_2026-09-16_tag_lookup_baseline.md) | (파일) | 1 |
 | entry_2026-09-17_baseline_state_codes | `332222268940` |  |  | 수동 | [entry_2026-09-17_baseline_state_codes.md](../Project_Task/completed_541_570/entry_2026-09-17_baseline_state_codes.md) | (파일) | 2 |
+| entry_2026-09-17_comment_sweep | `830437422164` |  |  | 수동 | [entry_2026-09-17_comment_sweep.md](../Project_Task/completed_541_570/entry_2026-09-17_comment_sweep.md) | (파일) | 1 |
 | entry_2026-09-17_doc_adopt_skill | `801897234455` |  |  | 수동 | [entry_2026-09-17_doc_adopt_skill.md](../Project_Task/completed_541_570/entry_2026-09-17_doc_adopt_skill.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 8 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 1 |
@@ -2176,6 +2177,7 @@ tag: t185390181258
 | walkthrough | `334691502091` |  |  | 수동 | [walkthrough.md](../Works/doc_code_consistency_fixes/walkthrough.md) | (파일) | 5 |
 | walkthrough | `336067693492` |  |  | 수동 | [walkthrough.md](../Works/unit_module_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `343729339556` |  |  | 수동 | [walkthrough.md](../Works/typed_manifest_changelog_split/walkthrough.md) | (파일) | 5 |
+| walkthrough | `355356423816` |  |  | 수동 | [walkthrough.md](../Works/comment_sweep_2026-09/walkthrough.md) | (파일) | 4 |
 | walkthrough | `357143241819` |  |  | 수동 | [walkthrough.md](../Works/doc_code_consistency_sweep/walkthrough.md) | (파일) | 3 |
 | walkthrough | `358531957687` |  |  | 수동 | [walkthrough.md](../Works/merge_block_preservation/walkthrough.md) | (파일) | 6 |
 | walkthrough | `360176528247` |  |  | 수동 | [walkthrough.md](../Works/update_manual/walkthrough.md) | (파일) | 2 |
@@ -2714,6 +2716,7 @@ tag: t185390181258
 | work_plan | `882767372352` |  |  | 수동 | [work_plan.md](../Works/spec_lag_in_code/work_plan.md) | (파일) | 1 |
 | work_plan | `882890750968` |  |  | 수동 | [work_plan.md](../Works/frontmatter_file_anchor/work_plan.md) | (파일) | 9 |
 | work_plan | `889289479632` |  |  | 수동 | [work_plan.md](../Works/bulk_attach_damage/work_plan.md) | (파일) | 3 |
+| work_plan | `889520102996` |  |  | 수동 | [work_plan.md](../Works/comment_sweep_2026-09/work_plan.md) | (파일) | 1 |
 | work_plan | `891161348684` |  |  | 수동 | [work_plan.md](../Works/feature_plan_drift/work_plan.md) | (파일) | 5 |
 | work_plan | `892441259978` |  |  | 수동 | [work_plan.md](../Works/document_set_fixation/work_plan.md) | (파일) | 4 |
 | work_plan | `895709626405` |  |  | 수동 | [work_plan.md](../Works/skill_when_to_call/work_plan.md) | (파일) | 6 |
@@ -2794,6 +2797,7 @@ tag: t185390181258
 | work_task | `194318078837` |  |  | 수동 | [work_task.md](../Works/task_staleness_check/work_task.md) | (파일) | 0 |
 | work_task | `195513922869` |  |  | 수동 | [work_task.md](../Works/toolchain_portability/work_task.md) | (파일) | 1 |
 | work_task | `198882983157` |  |  | 수동 | [work_task.md](../Works/skill_spec_retrofit/work_task.md) | (파일) | 1 |
+| work_task | `200855006888` |  |  | 수동 | [work_task.md](../Works/comment_sweep_2026-09/work_task.md) | (파일) | 1 |
 | work_task | `201469444984` |  |  | 수동 | [work_task.md](../Works/declaration_kind_split/work_task.md) | (파일) | 1 |
 | work_task | `202004087019` |  |  | 수동 | [work_task.md](../Works/ocd_chain_checks/work_task.md) | (파일) | 2 |
 | work_task | `202778857925` |  |  | 수동 | [work_task.md](../Works/walkthrough_status_unify/work_task.md) | (파일) | 0 |
@@ -3185,7 +3189,7 @@ tag: t185390181258
 | 채택게이트 | `609750303863` | 채택게이트 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 넷 중 «셋» 이 skill 이다 | 4 |
 | 체계 §1 | `591111603429` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1. 표기 규칙 | 10 |
 | 체계 §1.1 | `157026667174` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.1 단계 번호에 원문자(`①`)를 쓰지 않는다 | 114 |
-| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1205 |
+| 체계 §1.2 | `786734686802` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2 기호를 쓰면 그 문서 안에서 정의한다 | 1206 |
 | 체계 §1.2.1 | `136815639996` | 체계 |  | 자동 | [010_notation.md](010_notation.md) | 1.2.1 색 원 계열은 «상태» 전용이다 (v7.32) | 40 |
 | 체계 §11 | `219492372410` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11. 도입과 마이그레이션 | 8 |
 | 체계 §11.1 | `118440139866` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11.1 순서 — 선행 조건을 먼저 치운다 | 9 |

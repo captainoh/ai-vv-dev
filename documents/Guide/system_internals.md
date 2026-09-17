@@ -48,17 +48,19 @@ ai_agent_skills/
 ├─ documents/
 │   ├─ documentation_system/     [층 A] 규칙 정본 — 사람이 읽는다
 │   │   ├─ README.md             진입점(문서맵) · 절→파일 대응
-│   │   ├─ 00_notation.md        §0  표기·기호
-│   │   ├─ 01_scope.md           §1  적용 범위
-│   │   ├─ 02_map.md             §2  문서 지도
-│   │   ├─ 03_documents.md       §3          문서별 상세 : 입구 표 — 네 문서가 답하는 질문
-│   │   ├─ 03a_chain.md          §3.1~3.6.1  문서별 상세 : 사슬 문서 — MRS 부터 시험까지
-│   │   ├─ 03b_non_chain.md      §3.7~3.14   문서별 상세 : 사슬 밖 — 작업 · 상시 · task 3층
-│   │   ├─ 04_format.md          §4  서식 · frontmatter · 링크
-│   │   ├─ 04a_checks.md         §4.6 서식 검사 — 검사 코드 전수 목록
-│   │   ├─ 05_lifecycle.md       §5  수명주기(갱신·누적·박제)
-│   │   ├─ 06_traceability.md    §6·§7 추적성
-│   │   └─ 10_adoption.md        §10·§11 도입 절차
+│   │   ├─ 010_notation.md       §1  표기·기호
+│   │   ├─ 020_scope.md          §2  적용 범위
+│   │   ├─ 030_map.md            §3  문서 지도
+│   │   ├─ 040_documents.md      §4          문서별 상세 : 입구 표 — 네 문서가 답하는 질문
+│   │   ├─ 041_chain.md          §4.1~4.7.x  문서별 상세 : 사슬 문서 — MRS 부터 시험까지
+│   │   ├─ 042_non_chain.md      §4.8~4.14   문서별 상세 : 사슬 밖 — 작업 · 상시 · task 3층
+│   │   ├─ 050_format.md         §5  서식 · frontmatter · 링크
+│   │   ├─ 051_checks.md         §5.6 서식 검사 — 검사 코드 전수 목록
+│   │   ├─ 052_reference.md      §5.3 참조 · Tag — 표기와 지시
+│   │   ├─ 060_lifecycle.md      §6  수명주기(갱신·누적·박제)
+│   │   ├─ 070_traceability.md   §7  추적성
+│   │   ├─ 110_adoption.md       §11 도입 절차
+│   │   └─ 130_edition.md        §13 판올림 — 판정 · 번호 · 이행표
 │   ├─ change_contract.common.yaml   [층 B] 규칙 데이터 — 문서 체계에서 유도된 것
 │   └─ change_contract.yaml          [층 B] 규칙 데이터 — 이 저장소 고유
 ├─ scripts/                      [층 B] 검사기·생성기 — 사람이 부른다

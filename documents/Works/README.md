@@ -290,6 +290,7 @@ tag: t489237488650
 | `codex_hook_port` | [감시 hook 을 Codex 로 넓힌다](codex_hook_port/walkthrough.md)<!--r299567057134--> | 2026-09-11 |
 | `codex_subagent_visibility` | [Codex 커스텀 에이전트 «목록 미표시»](codex_subagent_visibility/walkthrough.md)<!--r644703585724--> | 2026-09-16 |
 | `comment_code_consistency` | [주석 정합성 감사](comment_code_consistency/walkthrough.md)<!--r366312914997--> | 2026-08-30 |
+| `comment_sweep_2026-09` | [주석·문서의 정합성 스윕 2026-09 회차](comment_sweep_2026-09/walkthrough.md)<!--r355356423816--> | 2026-09-17 |
 | `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-28 |
 | `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |
 | `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |

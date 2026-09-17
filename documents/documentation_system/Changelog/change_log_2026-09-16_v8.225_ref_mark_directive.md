@@ -12,6 +12,7 @@ tag: t983099990529
 |------|------|
 | **대상** | 규격 `051_checks`(`검사 R1` 예외 8) · `052_reference`(지시 표) · `980_glossary` · `check_docs.py`(`검사 R1`·`D51`) |
 | **색인** | [체계 변경이력](../CHANGELOG.md)<!--r562333878984--> |
+| **성격** | **박제** — 그 판의 사실이다 |
 | **경위** | [`ref_mark_directive`](../../Works/ref_mark_directive/work_plan.md)<!--r567606102252--> — 대기열 `Q-267` |
 
 ---

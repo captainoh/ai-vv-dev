@@ -118,6 +118,35 @@ rules:
       정해져야 접힘이 줄어든다. 기계가 재는 쪽은 `검사 D25` 셋째 축이 맡는다.
       경위: documents/Works/doc_consistency_sweep/
 
+  - id: feature-plan-to-phase
+    title: Feature 계획서를 고쳤다 — 그 변경의 Phase 를 세웠나
+    when:
+      files:
+        - "documents/Implementation/**/feature_plan.md"
+    then:
+      - path: documents/Implementation/**/feature_task/phase_*.md
+        what: |
+          그 Feature 의 «닫히는 단위» 를 세웠는가(체계 §4.13.3).
+          «계획서를 고쳤다» 가 곧 «무엇을 했다» 이므로, 그 일을 담을 Phase 파일이 있어야 한다.
+          🔴 **오타·링크 보수·규격 이행이면 세울 것이 없다** — 그때는 이 항목을 무시한다.
+             이 계약은 경보이지 차단이 아니다.
+    note: |
+      🔴 `phase-to-feature-plan` 과 «방향이 반대» 다 — 저쪽은 Phase 를 더했을 때 계획서를 묻고,
+         이쪽은 계획서를 고쳤을 때 Phase 를 묻는다. 둘 다 있어야 한 쪽만 자라는 것을 막는다.
+
+      실측(2026-09-17) — Phase 파일이 «하나도 없는» Feature:
+        md_to_video 28/35 · triangle_game 21/30 · 이 저장소 0/18.
+      규격 저장소만 그 관행을 지키고 있었고, 따르는 두 저장소에서 진척이 조용히 비어 있었다.
+
+      🔴 **소급하지 않는다** — 계약은 «미커밋 변경만» 보므로 지난 것에는 침묵하고
+         다음 변경에만 발화한다. 두 저장소의 결정이 그것이다:
+           md_to_video/documents/Decisions/0015_phase_from_next_change.md
+           triangle_game/documents/Decisions/0006_phase_from_next_change.md
+      «그때의 사실을 다시 쓰지 않는다» 가 두 결정의 공통 근거다.
+
+      졸업 경위 — 2026-09-17 에 md_to_video 로컬 규칙으로 두었고, 같은 날
+      triangle_game 이 같은 결정을 해 그 ADR 의 졸업 트리거가 찼다.
+
   - id: doc-claims-bug
     title: 문서에 "현재 버그·미구현"이라고 적었다
     when:

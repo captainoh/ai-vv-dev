@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-07-30
+updated: 2026-09-17
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
@@ -230,12 +230,22 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 |---|---|
 | **제대로 됐는지 확인** | [verify.md](verify.md)<!--r285635143294--> |
 | 안 될 때 | [verify.md](verify.md)<!--r285635143294--> §문제 해결 |
+| **이제 project 에 무엇을 하나** | **`doc-adopt` skill** — 갈래를 가른 뒤 `doc-seed`·`doc-migrate`·`doc-edition` 으로 보낸다 |
 | 일상 편집 → 동기화 | [workflow.md](workflow.md)<!--r812776368279--> |
 | 무엇을 안 받는지 | [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills.md)<!--r704091834133-->            |
+
+> **설치는 «장치» 를 세운 것이지 «project» 를 들인 것이 아니다**(2026-09-17).
+> 종전 이 표는 확인·운용만 가리켜, 설치를 마친 사람이 **채택 갈래를 스스로 찾아야 했다.**
+> 갈래와 그 앞에 서야 할 것은 [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> 이 갖고,
+> **부르는 자리**는 `doc-adopt` 다.
 
 ---
 
 ## 변경이력
+
+- **2026-09-17** — **§5 「다음 단계」에 채택 갈래를 넣었다** — `doc-adopt`.
+  종전 표는 확인·운용만 가리켜 **설치를 마친 사람이 채택 갈래를 스스로 찾아야 했다.**
+  경위: [`doc_adopt_skill`](../Works/doc_adopt_skill/work_plan.md)<!--r511936290015-->
 
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **`HANDOVER.md` §3·§4 · 저장소 루트 `README.md` §부트스트랩·§프로필 적용·§Claude ·

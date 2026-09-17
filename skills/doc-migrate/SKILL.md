@@ -28,11 +28,14 @@ description: "문서를 이미 가진 project 를 documentation_system 규격으
 | 저장소를 흡수한 뒤 **문서를 재배치**할 때 | 〃 — `subtree-absorb` 다음이다([doc-migrate §6]<!--r336775625986-->) |
 | *"기존 문서를 어떻게 옮기지"* 싶을 때 | 〃 |
 
-> **먼저 — 이 작업공간에 규격 저장소가 있나.** 없으면 **directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
+> **먼저 — 이 장치와 이 작업공간이 섰나.** 안 섰으면 [`doc-adopt`](../doc-adopt/SKILL.md) 가 그 앞을 맡는다.
+> 배포기·plugin 등록·규격 저장소 링크가 **이 skill 의 앞에 선다** — 그 차례와 명령 줄이 거기 있다.
+> **규격 저장소가 이 작업공간에 없으면 directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
 > 링크가 없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 **상대 링크**도 서지 않는다.
-> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](../../documents/Guide/adopt_in_new_workspace.md)<!--r279462950301--> 이 갖는다** — 여기 옮겨 적지 않는다.
+> **«왜» 는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](../../documents/Guide/adopt_in_new_workspace.md)<!--r279462950301--> 이 갖는다** — 여기 옮겨 적지 않는다.
 
 **부르지 않아도 되는 때** — 그 project 에 `documents/` 가 없다. 그쪽은 [`doc-seed`](../doc-seed/SKILL.md) 다.
+**어느 갈래인지 모를 때도 여기가 아니다** — [`doc-adopt`](../doc-adopt/SKILL.md) 가 가른다.
 
 ---
 
@@ -118,6 +121,15 @@ git -C <project> commit -m "Docs: normalize line endings to LF"
 
    - **옮긴 문서에 추적 ID 가 있으면** `Tag.md` 사람 칸을 채운다 — 「문서명」에 그 ID · auto 는 「수동」([doc-work §1.7]<!--r155400701074-->)
    - **표면 검토 설정**은 [doc-seed §4]<!--r212442170744--> 3번 그대로다 — 장치별이라 git 에서 뺀다
+   - **규격버전 걸음은 [`doc-edition`](../doc-edition/SKILL.md) 이 짝이다** — 첫 값은 `--next` 로 못 만들고
+     문서 루트가 여럿이면 **루트마다** 밟는다. 함정 여섯이 거기 있다
+   - **`.doccheck.json` 의 «사실» 열쇠 셋을 여기서 본다**(brownfield 가 더 크게 문다) —
+     `src_dirs`·`ref_marks`·`section_marks` 다. 옮겨 온 문서에 식별자가 많을수록
+     `검사 R4`·`R1` 이 **오탐을 무더기로** 낸다. 목록과 까닭은 [doc-seed §4.1]<!--r737479398039--> 이 갖는다
+
+   ```powershell
+   python <ai_agent_skills>/scripts/check_docs.py --root <project> --print-config   # 지금 값과 출처
+   ```
    - **목록과 «왜»** 는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 이 갖는다
    - 안 두면 `검사 D35` 가 알린다 — `check_all --quiet` 요약 **끝 줄**이다. 그때는 이미 옮기기가 끝나 있다
 4. `check_all.py` 를 돌린다 — 읽는 법은 `doc-verify` 가 갖는다

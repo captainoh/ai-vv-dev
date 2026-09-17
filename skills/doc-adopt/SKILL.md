@@ -1,0 +1,276 @@
+---
+name: doc-adopt
+description: "project 에 이 문서 체계를 «들이는 길» 을 가른다 — 장치 · 작업공간 · project 상태 세 축을 물어 doc-seed·doc-migrate·doc-edition 중 어디로 갈지 정하고, 그 앞에 서야 할 것을 먼저 세운다. 🔴 절차 전문은 담지 않는다 — 게이트와 «명령 줄» 과 «사람에게 물을 값 넷» 만 갖는다. 주인이 없는 갈래 넷은 여기서 끝내고(이미 적용된 project 를 새 장치에서 연다 · 규격 저장소가 이 장치에 없다 · 문서가 반쯤 있다 · 작업공간 자신의 설정) 주인이 있는 갈래는 한 줄로 넘긴다. 사용 시점 — 새 장치에서 일을 시작할 때, 새 project 를 작업공간에 clone 한 직후, 이미 규격을 따르는 project 를 다른 장치에서 열 때, 규격 저장소가 이 작업공간에 없을 때, 'seed 인가 migrate 인가' 싶을 때, 'Case 몇 번인가' 싶을 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알렸을 때. 🔴 어느 갈래인지 이미 안다면 그 skill 을 바로 부른다 — 이 skill 은 «모를 때» 의 자리다."
+---
+
+# doc-adopt — 채택의 «어느 길인가» 를 가른다
+
+**절차를 갖지 않는다. 절차로 «가는 길» 을 갖는다.**
+
+> [!IMPORTANT]
+> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
+> **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/install.md`<!--r701349874799--> ·
+> `documents/Guide/adopt_in_new_workspace.md`<!--r915970382932--> · `documents/Guide/workflow.md`<!--r812776368279--> 다.
+> **절차 전문도 여기 없다** — [`doc-seed`](../doc-seed/SKILL.md) · [`doc-migrate`](../doc-migrate/SKILL.md) · [`doc-edition`](../doc-edition/SKILL.md) 이 갖는다.
+> 이 문서는 **그 앞에 서는 판정**이며 명령은 **줄만** 갖는다 — 옮겨 적으면 갈라진다(SSOT).
+>
+> 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.
+
+> **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->):
+> **가장 자주 틀리는 곳** 은 🔴 · **되고 있음·통과** 는 🟢 · **없다** 는 ⬜
+
+> **제3자가 읽고 파악할 수 있게 쓴다**([체계 §5.0]<!--r724535839762-->) —
+> 이 문서를 읽는 사람은 그것을 쓰지 않은 사람이다. 몇 달 뒤의 자신도 그렇다.
+> **판정 한 줄 — *"이 문서만 읽고 다른 문서를 열지 않아도 다음 skill 까지 갈 수 있나."***
+
+---
+
+## 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 [doc-adopt §0]<!--t322428296055-->
+
+```text
+G1  이 장치에 배포기가 돌았나        ──아니오──▶ §1 장치를 세운다
+     └ 낡았나(pull 만 했다)          ──그렇다──▶ §1.2 다시 배포한다
+              │ 🟢
+G2  이 작업공간에 규격 저장소가 있나  ──아니오──▶ §2 링크로 잇는다 (없으면 clone 이 먼저)
+              │ 🟢
+G3  이 project 는 어느 상태인가      ──▶ §3 이 넷으로 가른다
+              ├ 문서 ⬜ · 판 ⬜  →  doc-seed
+              ├ 문서 🟢 · 판 ⬜  →  doc-migrate
+              ├ 판 🟢 · 밀렸다   →  doc-edition
+              └ 판 🟢 · 최신     →  doc-work (일상)
+```
+
+**case 를 나열하지 않는 근거는 축의 곱이다** — 장치·규격 저장소·문서 상태·시점 넷을 곱하면
+**27 갈래**가 된다. 게이트 셋은 그것을 **세 번의 예/아니오**로 받는다.
+
+**셋 다 기계가 답한다** — 파일이 있나와 [doc-adopt §3]<!--r237446180684--> 의 명령 하나다.
+**그래서 사람에게 물을 것이 넷으로 준다**([doc-adopt §4]<!--r307686968480-->).
+
+**이미 어느 갈래인지 안다면 이 skill 을 건너뛴다** — 그 skill 을 바로 부르면 된다.
+
+---
+
+## 1. G1 · 장치를 세운다 [doc-adopt §1]<!--t272759132355-->
+
+**«왜» 는 여기 없다** — [`install`](../../documents/Guide/install.md)<!--r701349874799--> 과
+[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [장치세우기](../../documents/Guide/adopt_in_new_workspace.md)<!--r508007576606--> 가 갖는다.
+**여기는 차례와 명령 줄만** 갖는다 — 링크로만 둔 명령은 실험에서 **하나도 안 돌았다**(`Q-250`).
+
+### 1.1 처음 세우는 장치 [doc-adopt §1.1]<!--t386942272402-->
+
+```powershell
+# 1) 사전 준비 — 하나라도 없으면 멈춘다 (install §1)
+git --version; pwsh -v; python --version; node -v
+Get-Module -ListAvailable powershell-yaml     # 없으면 Install-Module powershell-yaml -Scope CurrentUser
+
+# 2) 작업공간과 clone — 작업공간은 git 저장소가 «아니어도» 된다
+New-Item -ItemType Directory -Force C:\<작업공간>
+git clone <이 저장소> C:\<작업공간>\ai_agent_skills
+
+# 3) 배포 — 계획을 «먼저» 본다
+Set-Location C:\<작업공간>\ai_agent_skills
+Copy-Item local.config.example.yaml local.config.yaml      # 🔴 최초 1회 — 장치별 값은 여기만
+pwsh install\install.ps1 -DryRun
+pwsh install\install.ps1
+pwsh install\bootstrap_profile.ps1 -WorkspaceRoot C:\<작업공간>    # 🔴 -WorkspaceRoot 는 필수
+
+# 4) 세션 재개 폴더 — 이것이 «작업공간 표지» 다
+New-Item -ItemType Directory -Force C:\<작업공간>\<project>\documents\session_handoff\done
+
+# 5) 도는지 본다 — 요약의 «마지막 줄» 까지 읽는다
+python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
+```
+
+**CLI 마다 «심는 것» 과 «도는 것» 이 다르다** — 3) 뒤에 이것이 남는다.
+
+| CLI | 남은 걸음 |
+|---|---|
+| **Claude** | `/plugin marketplace add <repo 경로>` → `/plugin install ai-agent-skills` — **이 순서다**(최초 1회) |
+| **Codex** | 🔴 `codex` 첫 화면의 *「New hook - review required」* 에서 **`Trust all and continue`** — 안 고르면 감시가 **조용히 꺼진다** |
+| **Antigravity** | 승인이 없다. 대신 **틀리면 오류 없이 꺼진다** — 안 돌면 `adopt_in_new_workspace §1-3` 의 증상 셋을 본다 |
+
+### 1.2 이미 선 장치인데 «낡았다» [doc-adopt §1.2]<!--t836586001482-->
+
+**「기존 장치」가 두 뜻이라 여기서 가른다** — 배포가 최신이면 [doc-adopt §2]<!--r316137370207--> 로 바로 간다.
+
+```powershell
+git -C C:\<작업공간>\ai_agent_skills pull
+pwsh install\install.ps1            # 신규 skill · Antigravity(copy) · directives · transform
+pwsh install\install.ps1 -Prune     # 삭제·개명을 pull 했다면
+# Claude 는 /reload-plugins — 그 명령이 없는 판이면 /reload-skills
+```
+
+**이 걸음을 빠뜨리면 새로 만든 skill 자체가 그 장치에서 안 보인다.**
+Antigravity 는 copy 배포라 특히 그렇다 — 목록은 조용하고 호출만 실패한다.
+
+### 1.3 작업공간 «자신» 의 설정 — project 축이 아니다
+
+**저장소 루트에 `.doccheck.json` 을 두기로 했으면 «작업공간 루트에도» 같은 것을 둔다.**
+한쪽에만 두면 **문서와 답변이 다른 잣대로 재진다** — 답변 검사(`hook H5`)는 작업공간 루트를 본다.
+
+**임계값만이면 대개 두지 않는다** — 기본값이 곧 현재 동작이다([doc-seed §4.1]<!--r737479398039-->).
+
+---
+
+## 2. G2 · 규격 저장소가 이 작업공간에 있나 [doc-adopt §2]<!--t316137370207-->
+
+**없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 상대 링크도 서지 않는다.**
+
+| 그 저장소가 | 무엇을 하나 |
+|---|---|
+| **다른 작업공간에 있다** | 링크로 잇는다 — 다시 clone 하지 않는다([ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->) |
+| **이 장치에 아예 없다** | 🔴 **clone 이 먼저다** — 링크는 가리킬 원본이 있어야 선다 |
+
+```powershell
+# 다른 작업공간에 있다 — 자리는 «사람이» 준다(도구가 고르지 않는다)
+pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<작업공간>
+
+# 이 장치에 아예 없다 — clone 뒤에 [doc-adopt §1]<!--r272759132355--> 로 돌아간다
+git clone <이 저장소> C:\<작업공간>\ai_agent_skills
+```
+
+- **멱등이다** — 이미 같은 곳을 가리키면 아무것도 안 한다
+- **끊어지면 세션 시작에 `hook H1` 이 알린다** — 다만 **배포 뒤에만** 돈다([doc-adopt §1]<!--r272759132355--> 이 먼저인 이유다)
+- **지울 때는 링크만 뗀다** — `Remove-Item -Recurse` 는 **가리키던 원본까지 지운다**
+
+```powershell
+[System.IO.Directory]::Delete('C:\<작업공간>\ai_agent_skills')
+```
+
+---
+
+## 3. G3 · 이 project 는 어느 상태인가 [doc-adopt §3]<!--t237446180684-->
+
+**폴더 이름이 아니라 «상태» 가 가른다.** 한 명령이 그 상태를 찍는다.
+
+```powershell
+python <ai_agent_skills>\scripts\check_docs.py --root <project> --print-config
+```
+
+값과 **출처**가 함께 나온다. 출처가 **「없다 — 모름」** 이면 아직 이 체계를 따르지 않는 것이다.
+
+| `doc_system_version` | `documents/` | 가는 곳 |
+|---|---|---|
+| ⬜ 없다 — 모름 | ⬜ 없다 | [`doc-seed`](../doc-seed/SKILL.md) |
+| ⬜ 없다 — 모름 | 🟢 있다 | [`doc-migrate`](../doc-migrate/SKILL.md) |
+| 🟢 있다 | — · `검사 D46` 이 **밀렸다** | [`doc-edition`](../doc-edition/SKILL.md) |
+| 🟢 있다 | — · 최신 | [`doc-work`](../doc-work/SKILL.md) — 채택은 끝났다. 일상이다 |
+
+**「없는 것은 «최신» 이 아니라 «모름» 이다」** — 그래서 이 열쇠가 판정의 축이 된다([SR-91]<!--r920698034488-->).
+
+### 3.1 🔴 문서가 «반쯤» 있다 — 이분법이 안 받는 자리
+
+`documents/` 는 있는데 규격 밖이거나, 규격 폴더가 일부만 있는 project 가 실제로 많다.
+
+**판정 한 줄 — «옮길 것이 있나».**
+
+| 그 project 에 | 가는 곳 | 왜 |
+|---|---|---|
+| 자리를 **옮겨야 할 문서가 있다** | `doc-migrate` | 재분류가 **일의 본체**다 |
+| 빈 자리만 있고 옮길 것이 ⬜ 없다 | `doc-seed` | 멱등이라 **있는 파일은 안 건드린다** |
+
+**섞지 않는다** — 빈 project 에 옮김 절차를 밟으면 [체계 §11.2]<!--r978976547801--> 의 2단계(백업 복사)부터 성립하지 않는다.
+
+### 3.2 이미 «따르는» project 를 새 장치에서 연다 [doc-adopt §3.2]<!--t532876151960-->
+
+**가장 흔한데 어느 skill 도 갖지 않던 자리다.** 여기서 끝난다.
+
+**git 에서 뺀 설정은 clone 으로 안 온다** — `.surface_check.json` 이 그렇다(절대경로가 든다).
+**사슬 문서(`OCD`·`SyRS`·`SDD`)를 가진 저장소마다** 다시 둔다.
+
+```powershell
+Set-Content -Path <project>\.surface_check.json -Value '{ "cmd": "<검토기 실행 명령>" }'
+python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
+```
+
+- **값은 [doc-adopt §4]<!--r307686968480--> 가 «묻는다»** — 자리표시자를 그대로 두지 않는다
+- **요약 «끝 줄» 을 읽는다** — *「갖춰야 할 것이 없다(`검사 D35`)」* 가 거기 뜬다.
+  경고라 단계 줄은 «통과» 로 보인다
+- 검토기가 `agy` 면 `"log_file_arg": "--log-file"` 도 둔다 — 없으면 몫 소진 때 Stop 마다 3분 넘게 막힌다
+
+---
+
+## 4. 사람에게 «물을 값» 넷 [doc-adopt §4]<!--t307686968480-->
+
+**기계가 못 답하는 것은 이 넷뿐이다.** 게이트 셋이 나머지를 다 받는다.
+
+**자리표시자를 «채워 넣지» 않는다** — `<검토기 실행 명령>` 은
+사람에게는 「물어보라」로 읽히지만 **AI 에게는 「채워 넣어라」로 읽힌다.** 지어내면 그 장치에서 안 돈다.
+
+| # | 값 | 언제 묻나 | 어떻게 묻나 |
+|:-:|---|---|---|
+| 1 | **project 유형** | seed·migrate **둘 다** | 도구가 셋을 보이게 하고 고르게 한다(아래) |
+| 2 | **검토기 실행 명령** | 사슬 문서를 둘 때 | *「이 장치에서 쓰는 검토기와 그 실행 명령」* 을 묻는다 |
+| 3 | **따를 규격버전** | 채택 직후 첫 값 | 규격 저장소의 **최신 판**을 보이고 그 값으로 할지 묻는다 |
+| 4 | **project 이름** | 폴더 이름이 규격 밖일 때만 | 도구가 **멈추고 안내한다** — `--project-name` |
+
+```powershell
+# 1) 유형 — 인자 없이 부르면 심지 않고 셋과 «각각이 만들 것» 을 보여 준다
+python <ai_agent_skills>\scripts\seed_docs.py --root <project>
+
+# 3) 따를 판 — 규격 저장소의 최신 변경로그가 그 값이다
+Get-ChildItem <ai_agent_skills>\documents\documentation_system\Changelog | Select-Object -Last 3
+```
+
+- **1 을 AI 가 고르지 않는다** — 고르면 그 project 의 구조가 **도구의 기본값으로 굳는다**
+- **2 에는 템플릿이 없다** — 명령이 **장치마다 다르다.** 실물은 규격 저장소의 것을 본다
+- **3 은 `--next` 로 못 만든다** — 첫 값은 `--done` 으로 사람이 정한 값을 친다.
+  함정 여섯은 [`doc-edition`](../doc-edition/SKILL.md) 이 갖는다
+- **4 는 신설 직후가 고치기 가장 싼 시점이다** — `My-App 2026` 같은 폴더 이름은 **파일명에 공백이 든다**
+
+---
+
+## 5. 주인이 있는 갈래 — 한 줄로 넘긴다 [doc-adopt §5]<!--t434387562144-->
+
+**여기 적는 것은 «있는 줄 알게» 하려는 것뿐이다.** 밟는 법은 그 주인이 갖는다.
+
+| 이런 상황이면 | 부를 것 |
+|---|---|
+| 이 project 를 **상위 제품에 흡수**할 것인가 | `subtree-absorb` 가 **먼저**다 — 흡수 뒤에 문서를 재배치한다 |
+| 한 저장소에 **문서 루트가 여럿**인가 | `doc-edition` — 설정과 판을 **루트마다 따로** 밟는다 |
+| CLI 를 **나중에 하나 더** 깔았나 | [doc-adopt §1.2]<!--r836586001482--> 로 재배포 · Codex 는 hook 승인 |
+| 🔴 **되돌려야 하나** | `doc-migrate` 의 `pre-doc-migration` 태그.<br>**링크는 `Directory.Delete` 로만 뗀다 — `Remove-Item -Recurse` 는 원본까지 지운다** |
+| 채택이 **끝났다** — 이제 무엇을 하나 | `doc-work` — 작업의 시작·종료 절차가 거기 있다 |
+
+---
+
+## 6. 갈래 대조표 — 흔히 말하는 «case» 가 어디로 가나 [doc-adopt §6]<!--t360840490391-->
+
+**이 표는 «지름길» 이지 판정이 아니다.** 판정은 [doc-adopt §0]<!--r322428296055--> 의 게이트 셋이 한다.
+
+| 말로 하면 | 밟는 차례 |
+|---|---|
+| 새 장치 · 같은 작업공간 · 문서 ⬜ | [doc-adopt §1.1]<!--r386942272402--> → [doc-adopt §3]<!--r237446180684--> → `doc-seed` |
+| 새 장치 · 같은 작업공간 · 문서 🟢 | [doc-adopt §1.1]<!--r386942272402--> → [doc-adopt §3]<!--r237446180684--> → `doc-migrate` |
+| 새 장치 · 규격 저장소가 밖에 있다 | [doc-adopt §1.1]<!--r386942272402--> → [doc-adopt §2]<!--r316137370207--> → [doc-adopt §3]<!--r237446180684--> |
+| 기존 장치 · 새 project | 배포가 낡았으면 [doc-adopt §1.2]<!--r836586001482--> → [doc-adopt §3]<!--r237446180684--> |
+| 기존/새 장치 · 이미 따르는 project | [doc-adopt §3.2]<!--r532876151960--> 장치별 설정 → 밀렸으면 `doc-edition` |
+| 규격 판이 올랐다 | `doc-edition` — 내는 쪽과 따르는 쪽 **둘 다** 그 skill 이다 |
+
+---
+
+## 7. `doc-seed`·`doc-migrate` 와 가르는 선
+
+| 이 skill | 저 둘 |
+|---|---|
+| **어느 길인가** 를 가른다 | **그 길을 밟는다** |
+| 장치·작업공간 축을 **묻는다** | project 축만 본다 |
+| 명령 **줄만** 갖는다 | 실행 **순서**를 갖는다 |
+
+**절차를 옮겨 적지 않는 것이 이 skill 의 제약이다** — 옮기면 두 벌이 되어 한쪽이 조용히 낡는다.
+설계 근거는 [`SDD_skills`](../../documents/SDD/030_SDD_skills.md)<!--r455557823047--> 의 [채택게이트]<!--r609750303863--> 가 갖는다.
+
+---
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|------|-----------|
+| 게이트(gate) | 다음으로 갈 길을 가르는 **판정 물음** |
+| greenfield / brownfield | 문서가 **없는** / **이미 가진** project |
+| 작업공간 | 여러 project 를 담는 폴더. **git 저장소가 아니어도 된다** |
+| 링크(directory link) | 규격 저장소를 다시 복사하지 않고 **가리켜 두는** 것 |
+| 멱등(idempotent) | 여러 번 돌려도 결과가 같은 것 |
+| 자리표시자 | `<검토기 실행 명령>` 처럼 나중에 채울 자리로 남긴 글 |
+| 장치별 설정 | 기계마다 값이 달라 **git 에서 빼 두는** 설정. clone 해도 안 따라온다 |
+| 사슬 문서 | `OCD`·`SyRS`·`SDD` — 운용에서 설계까지 이어지는 문서 |

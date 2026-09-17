@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-16
+updated: 2026-09-17
 status: reviewed
 tag: t888072314972
 source:
@@ -24,7 +24,7 @@ source:
 | **정본이 아닌 것** | 절차·명령 전문은 각 skill 과 [`Guide`](install.md)<!--r701349874799--> 가 갖는다 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
-> **가장 자주 틀리는 곳**은 🔴 · **있다·통과**는 🟢 · **없다**는 ⬜
+> **가장 자주 틀리는 곳**은 🔴 · **없다**는 ⬜
 
 ---
 
@@ -73,8 +73,13 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 | 조건         | skill         | 도구                                            |
 | ---------- | ------------- | --------------------------------------------- |
+| **어느 갈래인지 모른다** | **`doc-adopt`** | `check_docs.py --print-config` · `install.ps1` |
 | 문서가 **없다** | `doc-seed`    | `seed_docs.py` · `edition_step.py`            |
 | 문서가 **있다** | `doc-migrate` | `normalize_frontmatter.py` · `relink_docs.py` |
+| **이미 따른다** — 새 장치에서 연다 | [doc-adopt §3.2]<!--r532876151960--> | `check_all.py --quiet`(요약 끝 줄) |
+
+**`doc-adopt` 는 장치·작업공간 축을 «먼저» 묻는다** — 배포기가 돌았나 · 규격 저장소가 이 작업공간에 있나.
+그 둘이 안 서면 아래 두 skill 의 명령은 **부를 길조차 없다**.
 
 + skill doc-seed 의 절차를 따라가다 보면 생긴다. (`edition_step.py --done` 이 `.doccheck.json`을 생성함. )
  + `seed_docs.py` 는 문서가 없는 project 에 «생성기가 돌 최소한» 을 심습니다. 
@@ -100,11 +105,12 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | _「지금 뭘로 재고 있어」_   | `check_docs.py --print-config` | ⬜ 없다                   |
 | _「이 저장소 분포 보여 줘」_ | `check_docs.py --metrics`      | ⬜ 없다                   |
 | _「닻 번호 뽑아」_       | `gen_tags.py --mint`           | (`doc-work` §1.7<!--r155400701074--> 이 안내) |
-| _「배포해」_           | `install/sync_all.ps1`         | 🔴 **없다**              |
-| _「규격 저장소를 이어 줘」_ | `install.ps1 -LinkSpecRepoInto` | ([`Guide/adopt`](adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> 이 안내) |
-| _「새 장치에 세워 줘」_ | `bootstrap_profile.ps1 -WorkspaceRoot` | ([환경 이동성](environment_portability.md)<!--r563313518715--> 이 안내) |
+| _「배포해」_           | `install/sync_all.ps1`         | 일상은 ⬜ · 채택 맥락은 [doc-adopt §1]<!--r272759132355--> |
+| _「규격 저장소를 이어 줘」_ | `install.ps1 -LinkSpecRepoInto` | [doc-adopt §2]<!--r316137370207--> — «왜» 는 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> |
+| _「새 장치에 세워 줘」_ | `bootstrap_profile.ps1 -WorkspaceRoot` | [doc-adopt §1]<!--r272759132355--> — 경계는 [환경 이동성](environment_portability.md)<!--r563313518715--> |
 
-**마지막 줄이 빈자리입니다** — `OC-0008`(배포)은 **시나리오는 있는데 안내할 skill 이 없습니다.** 절차를 `Guide/` 가 대신 갖고 있습니다.
+**아래 두 줄은 2026-09-17 에 메워졌습니다** — `doc-adopt` 가 장치·작업공간 축을 받습니다.
+**배포 줄은 아직 «반» 만 찼습니다** — `OC-0008` 의 **일상 동기화**에는 여전히 skill 이 없고 `Guide/` 가 절차를 갖습니다.
 
 **규격버전 자리는 2026-09-08 에 메워졌습니다** — 위 [invocation_map §2.6]<!--r675270862593--> 의 `doc-edition` 이 그 자리입니다.
 
@@ -114,7 +120,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | ---------------------- | ------------------------------------------------------------- |
 | `git commit`·`push`    | 작업 원칙 [WP-3.11] — **AI 는 메시지 권고안만** 낸다                        |
 | 유형 판정(제품형·module형·도구형) | _「이 project 가 무엇인가」_ 는 **코드에 답이 없다**                          |
-| 표면 검토기 **명령의 값**      | 검토기와 그 경로가 장치마다 다르다 — 자리와 차례는 [doc-seed §5]<!--r574593728217--> 가 갖고 **값은 그 장치의 사람이** 정한다(2026-09-14) |
+| 표면 검토기 **명령의 값**      | 검토기와 그 경로가 장치마다 다르다 — 자리와 차례는 [doc-seed §5]<!--r574593728217--> 가 갖고 **값은 그 장치의 사람이** 정한다(2026-09-14).<br>**묻는 자리가 생겼다** — [doc-adopt §4]<!--r307686968480--> 가 값 넷을 한 자리에서 묻는다(2026-09-17) |
 | 검토기 지적의 **채택 여부**      | _「충분히 고쳤나」_ 는 읽어야 안다([SR-28])                                 |
 ####   documentation_system 설정 파일들
 확인은 `scripts/check_docs.py --print-config`
@@ -125,7 +131,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | `.markdownlint.jsonc`            | 있다 — `MD060` 만 끈다  | Tool에 의해 생성 |
 | `.doccheck.json`                 | 열쇠 하나만             | Tool에 의해 생성 |
 | `.gitattributes`                 | 없다 — 범위가 저장소마다 다르다 | `doc-seed`·`doc-migrate` 순서 — 맨 먼저 · 단독 커밋 |
-| `.surface_check.json`            | 없다 — 장치 절대경로다      | `doc-seed` 순서 — 값은 그 장치의 사람 · git 제외 |
+| `.surface_check.json`            | 없다 — 장치 절대경로다      | `doc-seed` 순서 — 값은 [doc-adopt §4]<!--r307686968480--> 가 묻는다 · git 제외 |
 ####   .doccheck.json 으로 바꾸는 것
 
 | 열쇠             | 기본값                         | 안 두면                  |
@@ -157,15 +163,15 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |---|---|---|
 | 조회 | `OC-0001`~`0004` | `gen_traceability` · `hook H1`·`H4` · `검사 D13`·`L2` |
 | 이름·참조 | `OC-0005`~`0007`·`0009` | `gen_tags` 넷(사전·전환·심기·조회) |
-| 배포 | `OC-0008` | `install.ps1` · `sync_all.ps1` |
+| 배포 | `OC-0008` | `install.ps1` · `sync_all.ps1` · 채택 맥락은 `doc-adopt` |
 | 문장 검토 | `OC-0010`·`0011` | `check_answer.py` · `check_surface` 계열 |
-| 채택 | `OC-0012`~`0014` | 🟢 `doc-seed` · `doc-migrate` + `seed_docs.py` |
-| 다중·품은 | `OC-0015`~`0020` | 🟢 `subtree-absorb` + `sync_subtree.ps1` |
+| 채택 | `OC-0012`~`0014` | **`doc-adopt`**(가른다) → `doc-seed` · `doc-migrate` |
+| 다중·품은 | `OC-0015`~`0020` | `subtree-absorb` + `sync_subtree.ps1` |
 | 절 이사 | `OC-0021`~`0023` | `gen_tags --sync-refs` |
-| 규격버전 | `OC-0024`~`0026`·`0028` | 🟢 `doc-edition` + `edition_step.py` · `검사 D46` |
-| 경로 무결성 | `OC-0027` | 🟢 `검사 D41`~`D43` |
-| 작업공간 위상 | `OC-0029` | 🟢 `hook H1`(끊긴 링크) · `install.ps1 -LinkSpecRepoInto` |
-| skill 의 Tag 층 | `OC-0030` | 🟢 `검사 D47` · `검사 D22`(라벨) · 배포기 닻→참조 변환 |
+| 규격버전 | `OC-0024`~`0026`·`0028` | `doc-edition` + `edition_step.py` · `검사 D46` |
+| 경로 무결성 | `OC-0027` | `검사 D41`~`D43` |
+| 작업공간 위상 | `OC-0029` | `hook H1`(끊긴 링크) · `install.ps1 -LinkSpecRepoInto` |
+| skill 의 Tag 층 | `OC-0030` | `검사 D47` · `검사 D22`(라벨) · 배포기 닻→참조 변환 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -190,7 +196,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점|
 |---|---|
-|`OC-0008`|`install.ps1` · `sync_all.ps1` · `bootstrap_profile.ps1`|
+|`OC-0008`|`install.ps1` · `sync_all.ps1` · `bootstrap_profile.ps1` — 채택 맥락의 차례는 [doc-adopt §1]<!--r272759132355-->|
 
 ### 묶음 4 · 문장을 그 자리에서 검토한다
 
@@ -199,13 +205,14 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0010` AI 답변|`check_answer.py`(`hook H5`)|
 |`OC-0011` 문서 문장|`surface_check_notice.py` → `check_surface` · `surface_candidates` · `gen_surface_prompt`|
 
-### 묶음 5 · 채택 — 🟢 **skill 이 주역인 유일한 구간**
+### 묶음 5 · 채택 — **skill 이 주역인 유일한 구간**
 
 |OC|진입점 skill|도구|
 |---|---|---|
-|`OC-0012` 새 장치|—|`install.ps1`(배포기) · **`bootstrap_profile.ps1`(적용기)** · `check_all`|
-|`OC-0013` seed|🟢 **`doc-seed`**|`seed_docs.py` · `edition_step.py`|
-|`OC-0014` 옮기기|🟢 **`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
+|`OC-0012` 새 장치|**`doc-adopt`**(2026-09-17)|`install.ps1`(배포기) · **`bootstrap_profile.ps1`(적용기)** · `check_all`|
+|`OC-0013` seed| **`doc-seed`**|`seed_docs.py` · `edition_step.py`|
+|`OC-0014` 옮기기|**`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
+|셋을 **가른다**|**`doc-adopt`**|`check_docs.py --print-config`|
 
 > **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계 일곱이 거기 있다.
 > **이 저장소는 「재현」만 한다** — 지금 장치의 상태를 떠서 보내지 «않는다».
@@ -215,7 +222,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |OC|진입점 skill|도구|
 |---|---|---|
 |`OC-0015` 나란한 저장소|—|`check_docs --all-roots` · `검사 D35`|
-|`OC-0016` 품은 module|🟢 **`subtree-absorb`**|`gen_module_task` · `check_all` 9단계 · `sync_subtree.ps1`|
+|`OC-0016` 품은 module| **`subtree-absorb`**|`gen_module_task` · `check_all` 9단계 · `sync_subtree.ps1`|
 | 〃         | `doc-edition`                             | `OC-0025`·`0028`        |
 |`OC-0017` 닻 충돌|`subtree-absorb`|`gen_tags` · `sync_subtree.ps1`|
 |`OC-0018` 규격 저장소 절|—|`gen_tags --external` · `검사 D37`|
@@ -236,15 +243,15 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |---|---|
 |`OC-0032` 판을 올릴지 정한다|**변경 계약** → 체계 §13.2 — 판정은 사람·AI|
 |`OC-0024` 판이 오른다|`gen_changelog_index` · `gen_migration_table`|
-|`OC-0025` 단독 저장소를 올린다|🟢 **`doc-edition`** + `edition_step.py`|
+|`OC-0025` 단독 저장소를 올린다|**`doc-edition`** + `edition_step.py`|
 |`OC-0026` 양방향|`edition_step` · `sync_subtree.ps1`|
-|`OC-0028` 밀린 것을 알린다|`검사 D46` → 🟢 **`doc-edition`**|
+|`OC-0028` 밀린 것을 알린다|`검사 D46` → **`doc-edition`**|
 
 ### 묶음 9 · 경로 무결성
 
 |OC|진입점|상태|
 |---|---|---|
-|`OC-0027` script 가 이름을 따라간다|`검사 D41`~`D43`|🟢 **돈다**(2026-09-07)|
+|`OC-0027` script 가 이름을 따라간다|`검사 D41`~`D43`|**돈다**(2026-09-07)|
 
 > **`D44`·`D45` 는 «만들지 않았다»** — `D44` 는 대상 셋이 다 사라졌고, `D45` 는
 > `check_change_contract.contract_health()` 가 **이미 하고 있었다**(2026-09-07 실측).
@@ -254,8 +261,8 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점|상태|
 |---|---|---|
-|`OC-0029` 규격 저장소를 링크로 잇는다|`install.ps1 -LinkSpecRepoInto`|🟢 **만드는 수단**|
-|`OC-0029` 그 링크가 죽었을 때|`hook H1`|🟢 **끊긴 링크를 알린다**|
+|`OC-0029` 규격 저장소를 링크로 잇는다|`install.ps1 -LinkSpecRepoInto`|**만드는 수단**|
+|`OC-0029` 그 링크가 죽었을 때|`hook H1`|**끊긴 링크를 알린다**|
 
 > **묶음 9 와 축이 다르다** — 저쪽은 «이름» 이 낡고, 여기는 «작업공간의 위상» 이 무너진다.
 > 어긋날 때의 모양만 같다 — 둘 다 조용히 넘어간다.
@@ -266,7 +273,8 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 | 부류        | skill                                     | 진입점                     |
 | --------- | ----------------------------------------- | ----------------------- |
-| **시나리오형** | `doc-seed`                                | `OC-0013`               |
+| **시나리오형** | **`doc-adopt`**                           | `OC-0012`~`0014` — 셋을 가른다 |
+| 〃         | `doc-seed`                                | `OC-0013`               |
 | 〃         | `doc-migrate`                             | `OC-0014`               |
 | 〃         | `subtree-absorb`                          | `OC-0016`·`0017`·`0019` |
 | **상시형**   | `doc-work` · `doc-verify`                 | 모든 작업의 **앞뒤**           |
@@ -354,11 +362,15 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | `doc-syrs` | 요구를 새로 적을 때 · 넓히려 할 때 · 철회할 때 |
 | `doc-sdd` | 새 설계를 만들 때 · 설계를 고쳤을 때 |
 | `doc-impl` | 새 Feature 를 열 때 · Phase 를 닫을 때 |
+| **`doc-adopt`** | 새 장치에서 시작할 때 · 새 project 를 clone 한 직후 · 「seed 인가 migrate 인가」 싶을 때 |
 | `doc-seed` | 새 project 를 clone 한 직후 · 빈 저장소에 체계를 들일 때 |
 | `doc-migrate` | 다른 project 에 체계를 들일 때 · 흡수 뒤 재배치할 때 |
 | `subtree-absorb` | 흡수할 때 · 되돌려 보낼 때 · 「push-back 이 안 된다」 |
 | `change-contract` | 장치를 처음 들일 때 · 규칙을 추가할 때 |
 | `doc-edition` | `검사 D46` 이 「밀렸다」고 알렸을 때 · 규격 판을 올린 뒤 · 새 project 에 첫 값을 적을 때 |
+
+**`doc-adopt` 는 그 셋의 «앞» 에 선다**(2026-09-17) — 갈래를 가른 뒤 넘긴다.
+**어느 갈래인지 이미 알면 건너뛴다** — 그 skill 을 바로 부르면 된다.
 
 **`doc-seed` 와 `doc-migrate` 는 서로를 가리킨다** —
 각자의 한 줄 끝에 *「대상이 아니다 — 그쪽은 …가 맡는다」* 가 붙어 있다.
@@ -427,14 +439,15 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 반대로 **세션이 둘일 때 이 도구를 돌리면 남의 작업까지 훑는다** —
 저장소 전체를 대상으로 하기 때문이다.
 
-## 10. 빈자리 — 둘 남았다
+## 10. 빈자리 — 둘 남았고 하나는 «반» 이 찼다
 
 | 빈자리 | 지금 어떻게 메우나 |
 |---|---|
-| 배포 skill | [`Guide/install`](install.md)<!--r701349874799--> · [환경 이동성](environment_portability.md)<!--r563313518715--> · `sync_all.ps1` 직접 |
+| 배포 skill | **채택 맥락은 `doc-adopt` 가 받는다**(2026-09-17) · **일상 동기화는 ⬜** — `sync_all.ps1` 직접 |
 | `pandoc-slide-optimizer` | 🔴 반대 — **skill 은 있는데 요구·시나리오가 없다** |
 
 **규격버전 이행 자리는 2026-09-08 에 메워졌다** — `doc-edition` 이 섰다.
+**채택 갈래 자리는 2026-09-17 에 메워졌다** — `doc-adopt` 가 섰다.
 
 **남은 배포 자리가 하필 자주 하는 일이다.** 자주 하는 일일수록
 *「알고 있으니 skill 이 필요 없다」* 로 미뤄지는데, 이 저장소의 규칙 문서들이
@@ -458,6 +471,11 @@ Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ---
 
 ## 변경이력
+
+- **2026-09-17** — **`doc-adopt` 를 진입점 지도에 올렸다.** 경로-1 §2.4 · 경로-2 세 줄 ·
+  묶음 3·5 · §4.1 · §6 · §10 이다. **경로-2 의 «skill 이 없다» 두 줄이 찼다** —
+  규격 저장소 잇기와 새 장치 세우기다. **배포 자리는 «반» 만 찼다** — 일상 동기화에는 여전히 skill 이 없다.
+  경위: [`doc_adopt_skill`](../Works/doc_adopt_skill/work_plan.md)<!--r511936290015-->
 
 - **2026-09-15** — 묶음 2 의 `OC-0006`·`OC-0007` 진입점에 `검사 D54`·`D53` 을 더했다 — 제목의 추적 ID 인용과 정의처 닻을 기계가 알린다. 경위: `Works/trace_id_anchor_check`.
 

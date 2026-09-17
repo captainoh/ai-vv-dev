@@ -31,11 +31,14 @@ description: "문서가 «없는» project 에 documentation_system 이 돌 최�
 | `check_all` 이 *「seed 를 심으면 이 단계가 살아난다」* 고 알릴 때 | 〃 |
 | *"문서를 어디서부터 만들지"* 싶을 때 | 〃 |
 
-> **먼저 — 이 작업공간에 규격 저장소가 있나.** 없으면 **directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
+> **먼저 — 이 장치와 이 작업공간이 섰나.** 안 섰으면 [`doc-adopt`](../doc-adopt/SKILL.md) 가 그 앞을 맡는다.
+> 배포기·plugin 등록·규격 저장소 링크가 **이 skill 의 앞에 선다** — 그 차례와 명령 줄이 거기 있다.
+> **규격 저장소가 이 작업공간에 없으면 directory link 로 잇는다**([SR-100]<!--r405296724713--> · [ADR-0036](../../documents/Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->).
 > 링크가 없으면 아래 `<ai_agent_skills>` 명령을 부를 길도, 문서가 그 저장소를 가리키는 **상대 링크**도 서지 않는다.
-> **명령과 주의는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](../../documents/Guide/adopt_in_new_workspace.md)<!--r279462950301--> 이 갖는다** — 여기 옮겨 적지 않는다.
+> **«왜» 는 [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](../../documents/Guide/adopt_in_new_workspace.md)<!--r279462950301--> 이 갖는다** — 여기 옮겨 적지 않는다.
 
 **부르지 않아도 되는 때** — 그 project 에 `documents/` 가 이미 있다.
+**어느 갈래인지 모를 때도 여기가 아니다** — [`doc-adopt`](../doc-adopt/SKILL.md) 가 가른다.
 **빈 폴더 하나를 만들려고** 부르지 않는다([체계 §2.1]<!--r675127520621--> 빈 골격 금지).
 
 ---
@@ -127,7 +130,7 @@ AI 에게는 *«손대지 마라»* 로 읽혔다. **AI 가 [doc-seed §5]<!--r5
 
 **공통 규칙은 복사하지 않는다** — 검사기가 자기 위치에서 찾아 따라온다.
 
-### 4.1 `.doccheck.json` — 「임계값만」이 아니다
+### 4.1 `.doccheck.json` — 「임계값만」이 아니다 [doc-seed §4.1]<!--t737479398039-->
 
 **임계값만이면 만들지 않는다** — 기본값이 곧 현재 동작이다. 지금 값이 무엇인지는
 `check_docs.py --root <project> --print-config`([SR-72]<!--r126777639369-->).
@@ -223,8 +226,13 @@ python <ai_agent_skills>/scripts/seed_docs.py --root <project> --add-feature <Un
 | 되돌릴 것이 없다 | `pre-doc-migration` 태그를 먼저 박는다 |
 
 **장치 자체를 세우는 것**(clone·배포기·`session_handoff/`)은 **둘 다 아니다** —
-[`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [장치세우기](../../documents/Guide/adopt_in_new_workspace.md)<!--r508007576606--> 가 갖는다.
-**장치당 한 번**이라 skill 로 두지 않았다.
+[`doc-adopt`](../doc-adopt/SKILL.md) 가 **차례와 명령 줄**을, [`adopt_in_new_workspace`](../../documents/Guide/adopt_in_new_workspace.md)<!--r915970382932--> 의 [장치세우기](../../documents/Guide/adopt_in_new_workspace.md)<!--r508007576606--> 이 **«왜»** 를 갖는다.
+**2026-09-17 에 바뀌었다** — 종전에는 *「장치당 한 번이라 skill 로 두지 않았다」* 였다.
+되풀이되는 것은 장치 절차가 아니라 **「어느 갈래인가」 라는 판정**이고 그것은 project 마다 선다.
+
+**규격버전을 적는 6단계는 [`doc-edition`](../doc-edition/SKILL.md) 이 짝이다** —
+첫 값은 `--next` 로 못 만들고, `--done` 은 **트리가 더러운 것이 정상**이며,
+문서 루트가 여럿이면 **루트마다** 밟는다. 함정 여섯이 그 skill 에 있다.
 
 ---
 

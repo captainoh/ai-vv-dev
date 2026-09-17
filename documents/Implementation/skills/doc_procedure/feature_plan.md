@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-15
+updated: 2026-09-17
 status: draft
 tag: t682138365086
 source:
@@ -15,6 +15,7 @@ source:
   - skills/doc-syrs/SKILL.md
   - skills/doc-sdd/SKILL.md
   - skills/doc-edition/SKILL.md
+  - skills/doc-adopt/SKILL.md
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -24,7 +25,7 @@ source:
 |------|------|
 | **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -47,6 +48,7 @@ source:
 | `doc-trace` | *"고친 코드에서 «어느 문서» 를 봐야 하나"* | hook `H3` 발화 · 이름을 바꿨을 때 |
 | `doc-migrate` | *"기존 문서를 어떻게 옮기나"* | 다른 project 에 체계를 들일 때 |
 | `doc-seed` | *"빈 project 에 무엇부터 만드나"* | 새 project 를 clone 한 직후 |
+| `doc-adopt` | *"셋 중 «어느 길» 인가"* | 장치·작업공간·project 상태를 모를 때 |
 
 **갈라 두면 한쪽만 고치게 된다.** 체계 v7.17 에서 실제로 났다 —
 `doc-verify` 는 검사 13종, `doc-work` 은 10종이었고 **빠뜨린 3종이 서로 달랐다.**
@@ -145,6 +147,10 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-17** — **`doc-adopt` 를 이 묶음에 넣었다** — 채택 갈래를 가르는 자리다.
+  설계 [채택게이트]<!--r609750303863--> 가 «넷 중 셋» 으로 뒤집힌 데 따른 것이다.
+  경위: [`doc_adopt_skill`](../../../Works/doc_adopt_skill/work_plan.md)<!--r511936290015-->
 
 - **2026-09-15 (4차)** — [Phase 206](feature_task/phase_206.md)<!--r824638403000--> — `doc-verify` `R3` 설명에 시험 폴더 갈래 한 줄.
 

@@ -39,7 +39,9 @@ function Convert-Command([string]$cmd, [string]$root) {
   $out = $out -replace '\s--log\s+"[^"]*CLAUDE_PROJECT_DIR[^"]*"', ''
   # 인용을 없앤다 — Codex 는 직접 spawn 이라 인용이 실패의 원인이 됐다(실측 2026-09-11)
   $out = $out.Replace('"', '')
-  return "cmd.exe /c $out"
+  # 🔴 cmd.exe 를 여기서 «붙이지 않는다» — 그 자리는 commandWindows 다(호출부).
+  #    붙여 두면 macOS·Linux 에서 cmd.exe 를 찾지 못해 hook 이 «조용히» 전부 죽는다(2026-09-18 실측).
+  return $out
 }
 
 $srcFile = Join-Path $Src 'hooks.json'
@@ -62,7 +64,8 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
     $hs = @()
     foreach ($h in $g.hooks) {
       $c = Convert-Command $h.command $RepoRoot
-      $hs += [ordered]@{ type = 'command'; command = $c; commandWindows = $c }
+      # command = POSIX 꼴 · commandWindows = cmd.exe 로 감싼 꼴. Codex 가 플랫폼에 맞게 고른다.
+      $hs += [ordered]@{ type = 'command'; command = $c; commandWindows = "cmd.exe /c $c" }
     }
     $entry['hooks'] = $hs
     $groups += $entry

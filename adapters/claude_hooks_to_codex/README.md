@@ -18,7 +18,7 @@
 |---|---|---|
 | 최상위 | `$comment` + `hooks` | **`description` + `hooks`** — `$comment` 는 파싱 오류다 |
 | `matcher` | `Write\|Edit\|MultiEdit\|NotebookEdit` | **`apply_patch`** — 「편집 직후」를 뜻으로 옮긴다 |
-| 명령 | `python "${CLAUDE_PLUGIN_ROOT}/…"` | **`cmd.exe /c` + 절대경로** · `commandWindows` 함께 |
+| 명령 | `python "${CLAUDE_PLUGIN_ROOT}/…"` | **절대경로** — `command` 는 그대로, `commandWindows` 만 `cmd.exe /c` 로 감싼다 |
 | `${CLAUDE_PROJECT_DIR}` 인자 | `--root`·`--log` 에 쓰인다 | **뺀다** — payload 의 `cwd` 가 대신한다(§18.5.1) |
 
 ## 🔴 손으로 고치지 않는다

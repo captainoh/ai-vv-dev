@@ -47,6 +47,14 @@ function Write-Plan($m) { Write-Host "    - $m"      -ForegroundColor Cyan }
 function Write-Skip($m) { Write-Host "    (skip) $m" -ForegroundColor DarkGray }
 function Write-Warn($m) { Write-Host "    (!) $m"    -ForegroundColor Yellow }
 
+# --- 0. 플랫폼 상수 — 윈도우 전제를 «한 자리» 에 모은다 (2026-09-18) ---
+# 🔴 Junction 은 Windows 전용이다 — POSIX 에서는 SymbolicLink 라야 선다.
+#    $IsWindows 는 pwsh 6+ 에만 있다. 5.1 에서는 $null 이므로 «윈도우» 로 읽어야 한다.
+$script:LinkItemType = if ($null -eq $IsWindows -or $IsWindows) { 'Junction' } else { 'SymbolicLink' }
+# 🔴 macOS·Linux 의 pwsh 에는 USERPROFILE 이 «없다» — 비면 '~' 가 빈 문자열이 되어
+#    홈이 아니라 «현재 폴더 밑» 에 배포한다(2026-09-18 실측).
+$script:UserHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
+
 # merge-block 의 인식 · 교체는 적용기와 한 벌이다 — [DD-TM-05]<!--r739298124456-->
 . (Join-Path $PSScriptRoot 'lib/merge_block.ps1')
 
@@ -79,7 +87,7 @@ if ($LinkSpecRepoInto) {
 
   $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
   if ($existing) {
-    if ($existing.LinkType -ne 'Junction') {
+    if ($existing.LinkType -notin @('Junction', 'SymbolicLink')) {
       Write-Error "그 자리에 «실물» 이 있다 — 덮지 않는다: $link"
     }
     # 🔴 StrictMode 가드 — Target 이 배열일 수도 문자열일 수도 있고, 못 풀면 $null 이 온다.
@@ -92,9 +100,9 @@ if ($LinkSpecRepoInto) {
     Write-Error "다른 곳을 가리키는 링크가 있다 — 사람이 판정한다: $link -> $($existing.Target)"
   }
 
-  if ($DryRun) { Write-Plan "junction 생성 예정: $link -> $RepoRoot"; return }
-  New-Item -ItemType Junction -Path $link -Target $RepoRoot | Out-Null
-  Write-Plan "junction 생성: $link -> $RepoRoot"
+  if ($DryRun) { Write-Plan "$($script:LinkItemType) 생성 예정: $link -> $RepoRoot"; return }
+  New-Item -ItemType $script:LinkItemType -Path $link -Target $RepoRoot | Out-Null
+  Write-Plan "$($script:LinkItemType) 생성: $link -> $RepoRoot"
   Write-Plan '지울 때는 «링크만» 뗀다 — [System.IO.Directory]::Delete(<링크경로>) · -Recurse 를 쓰지 않는다'
   return
 }
@@ -132,7 +140,7 @@ function Write-TextExact([string]$path, [string]$content) {
   [System.IO.File]::WriteAllText($path, $content, (New-Object System.Text.UTF8Encoding($false)))
 }
 
-function Resolve-Home([string]$p) { return ($p -replace '^~', $env:USERPROFILE) }
+function Resolve-Home([string]$p) { return ($p -replace '^~', $script:UserHome) }
 function Resolve-Abs([string]$p)  { return [System.IO.Path]::GetFullPath($p) }
 
 # --- 2. CLI 감지 + root 해석 ---
@@ -158,18 +166,18 @@ function New-JunctionIdempotent([string]$linkPath, [string]$targetPath) {
   if (-not (Test-Path $targetPath)) { Write-Plan "target 없음(스킵): $targetPath"; return }
   if (Test-Path $linkPath) {
     $item = Get-Item $linkPath -Force
-    if ($item.LinkType -eq 'Junction') { Write-Skip "junction 이미 존재: $linkPath"; return }
+    if ($item.LinkType -in @('Junction', 'SymbolicLink')) { Write-Skip "링크 이미 존재: $linkPath"; return }
     $stamp  = (Get-Date -Format 'yyyyMMdd_HHmmss')
     $backup = "${linkPath}_backup_$stamp"   # 개선 2.3: 타임스탬프 백업 → 다회 실행 시 백업 덮어쓰기 방지
-    Write-Plan "기존 실폴더 백업($backup) 후 junction 생성: $linkPath -> $targetPath"
+    Write-Plan "기존 실폴더 백업($backup) 후 $($script:LinkItemType) 생성: $linkPath -> $targetPath"
     if (-not $DryRun) { Move-Item -LiteralPath $linkPath -Destination $backup }
   } else {
-    Write-Plan "junction 생성: $linkPath -> $targetPath"
+    Write-Plan "$($script:LinkItemType) 생성: $linkPath -> $targetPath"
   }
   if (-not $DryRun) {
     $parent = Split-Path -Parent $linkPath
     if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
-    New-Item -ItemType Junction -Path $linkPath -Target $targetPath | Out-Null
+    New-Item -ItemType $script:LinkItemType -Path $linkPath -Target $targetPath | Out-Null
   }
 }
 
@@ -432,7 +440,7 @@ if ($Validate) {
       $lp = Join-Path $root $p
       if (Test-Path $lp) {
         $it = Get-Item $lp -Force
-        if ($it.LinkType -eq 'Junction' -and -not (Test-Path $it.Target)) { Write-Warning "댕글링 junction: $lp -> $($it.Target)" }
+        if ($it.LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)) { Write-Warning "댕글링 링크: $lp -> $($it.Target)" }
       }
     }
   }

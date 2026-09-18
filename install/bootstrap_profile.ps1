@@ -63,6 +63,11 @@ function Write-TextExact([string]$path, [string]$content) {
 # merge-block 의 인식 · 교체는 배포기와 한 벌이다 — [DD-TM-05]<!--r739298124456-->
 . (Join-Path $PSScriptRoot 'lib/merge_block.ps1')
 
+# --- 0. 플랫폼 상수 — 배포기(install.ps1 §0)와 «같은 판정» 이다 (2026-09-18) ---
+# 🔴 macOS·Linux 의 pwsh 에는 USERPROFILE 이 «없다» — 비면 Join-Path 가 상대경로를 내어
+#    홈이 아니라 «현재 폴더 밑» 에 설정을 쓴다(2026-09-18 실측).
+$script:UserHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
+
 # --- 0. 사전 점검 ---
 if (-not (Test-Path $ProfilesDir)) { Write-Error "profiles/ 없음: $ProfilesDir" }
 $WorkspaceRoot = Resolve-Abs $WorkspaceRoot
@@ -174,7 +179,7 @@ function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
 Write-Step "[1/5] Claude 전역 설정"
 if (-not $Validate) {
   Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.patch.json') `
-                   (Join-Path $env:USERPROFILE '.claude/settings.json')
+                   (Join-Path $script:UserHome '.claude/settings.json')
 }
 
 # ─────────────────────────────────────────────────────────────
@@ -309,7 +314,7 @@ Write-Step "[4/5] Output Style 배치"
 
 if (-not $Validate) {
   $styleSrc = Join-Path $ProfilesDir 'claude/output-styles'
-  $styleDst = Join-Path $env:USERPROFILE '.claude/output-styles'
+  $styleDst = Join-Path $script:UserHome '.claude/output-styles'
 
   if (-not (Test-Path $styleSrc)) {
     Write-Skip "output-styles 없음: $styleSrc"
@@ -412,7 +417,7 @@ if ($Validate) {
   Write-Step "검증"
   $ok = $true
 
-  $gs = Join-Path $env:USERPROFILE '.claude/settings.json'
+  $gs = Join-Path $script:UserHome '.claude/settings.json'
   if (Test-Path $gs) {
     $g = Get-Content -Raw $gs | ConvertFrom-Json -AsHashtable
     if ($g.ContainsKey('extraKnownMarketplaces')) { Write-Plan "marketplace 등록 OK" }
@@ -443,7 +448,7 @@ if ($Validate) {
   $styleSrc = Join-Path $ProfilesDir 'claude/output-styles'
   if (Test-Path $styleSrc) {
     foreach ($f in Get-ChildItem -Path $styleSrc -Filter '*.md' -File) {
-      $d = Join-Path $env:USERPROFILE ".claude/output-styles/$($f.Name)"
+      $d = Join-Path $script:UserHome ".claude/output-styles/$($f.Name)"
       if (Test-Path $d) { Write-Plan "output style 배치 OK — $($f.Name)" }
       else { Write-Warn "output style 미배치: $($f.Name)"; $ok = $false }
     }

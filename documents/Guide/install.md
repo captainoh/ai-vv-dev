@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-17
+updated: 2026-09-18
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
@@ -48,7 +48,7 @@ winget install --id=astral-sh.uv -e         # 선택 — mcp-video 를 쓸 때�
 | **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 |
 | **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — **없으면 즉시 에러** |
 | **Python 3.x** | 스킬 `scripts/` 실행 |
-| *(mac/linux)* **bash + yq** | `install.sh` 실행 + YAML 파싱 |
+| *(mac·linux)* **pwsh 7+ · powershell-yaml** | 🔴 그쪽에서도 배포기는 **`install.ps1`** 이다 — `install.sh` 는 `copy`·`copy-file` mode 를 다루지 못한다(2026-09-18 실측) |
 
 **설치 예**
 
@@ -63,8 +63,9 @@ git --version; pwsh --version; python --version
 
 ```bash
 # macOS
-brew install git python yq
-git --version && python3 --version && yq --version
+brew install git python
+pwsh -c 'Install-Module powershell-yaml -Scope CurrentUser'
+git --version && python3 --version && pwsh -v
 ```
 
 ### 1.3 PowerShell 버전 주의 [install §1.3]<!--t255062187652-->
@@ -145,7 +146,32 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 > **Antigravity 에서 «안 도는» 것 같으면 그 파일에 남의 hook 이 섞였는지 본다** —
 > 최상위 키는 **hook 이름** 자리라, 거기 문자열을 하나 두면 **파일 전체가 죽는다**(`SDD` §18.3.2).
 
-- macOS / Linux: `bash install/install.sh` (symlink 사용)
+### 2.1 macOS · Linux 도 «같은» 배포기를 쓴다 (2026-09-18)
+
+```bash
+cp local.config.example.yaml local.config.yaml    # 🔴 최초 1회 — 장치별 값은 여기만
+pwsh install/install.ps1 -DryRun
+pwsh install/install.ps1
+pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
+```
+
+**`install.sh` 를 쓰지 않는다.** 그쪽은 `junction`·`merge-block`·`transform` 세 mode 만 알아서
+`copy`·`copy-file` 규칙을 **「알 수 없는 mode」로 흘린다** — Antigravity 스킬이 통째로 안 간다.
+`local.config.yaml` 도 읽지 않아 **Codex 를 켤 수가 없고**, 변환 핸들러도 `handler.sh` 를 찾아
+`handler.ps1` 뿐인 실물과 어긋나 **hook 선언이 하나도 안 심긴다.**
+
+**`install.ps1` 은 그 넷을 다 한다.** 윈도우 전제였던 두 곳은 2026-09-18 에 갈랐다 —
+`Junction` 은 POSIX 에서 **`SymbolicLink`** 로, 없는 `$env:USERPROFILE` 은 **`$HOME`** 으로 떨어진다.
+따로 줄 환경변수는 없다.
+
+| 그 장치에 필요한 것 | 왜 |
+|---|---|
+| **pwsh 7 이상** | `bootstrap_profile.ps1` 이 `ConvertFrom-Json -AsHashtable`(6.0+)를 쓴다 |
+| **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — 없으면 즉시 멈춘다 |
+| **`python` 이 PATH 에** | hook 선언이 `python <경로>` 꼴이다. macOS 기본에는 `python3` 만 있을 수 있다 |
+
+> **Codex hook 의 명령 꼴도 갈린다** — 어댑터는 `command` 에 **POSIX 꼴**을, `commandWindows` 에만
+> `cmd.exe /c` 꼴을 넣는다. 종전에는 둘 다 `cmd.exe` 라 **mac·linux 에서 hook 이 조용히 전부 죽었다**.
 - 배포 모드별 동작은 [설계 문서](../SDD/010_SDD_deploy.md)<!--r993724034032--> §배포 모드 정의가 정본이다
 
 ---
@@ -263,6 +289,7 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 | 멱등(idempotent) | 여러 번 실행해도 결과가 같은 성질 |
 | merge-block | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 |
 | junction | Windows 폴더 링크. 원본을 고치면 즉시 반영된다 |
+| symlink(심링크) | mac·linux 의 링크. junction 과 **같은 자리에 쓰인다** — 배포기가 플랫폼을 보고 고른다 |
 | `-DryRun` | 실제로 바꾸지 않고 **무엇을 할지만** 출력하는 모드 |
 | graceful skip | 선택 패키지가 없을 때 **오류 없이 그 단계만 건너뛰는** 동작 |
 | SR-nnnn | `SyRS` 의 요구 식별자. 이 문서의 *"왜"* 는 거기 있다 |

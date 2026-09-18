@@ -569,7 +569,7 @@ tag: t185390181258
 | SR-38 | `901241810152` | SR-38 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-38 · 세션 «종료» 시 handoff 필요 «판정 … | 43 |
 | SR-39 | `152053730242` | SR-39 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-39 · AI 답변의 가독성 규격 이탈을 기계가 «잰다» | 60 |
 | SR-40 | `260158705239` | SR-40 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-40 · 문서가 «새로» 생기면 «배치와 양식을 검토하… | 51 |
-| SR-41 | `659844952337` | SR-41 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 64 |
+| SR-41 | `659844952337` | SR-41 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 65 |
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 37 |
 | SR-43 | `150995637068` | SR-43 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-43 · 사슬 문서의 «문장» 이 규칙을 어겼는지 검토… | 5 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 6 |
@@ -2198,7 +2198,7 @@ tag: t185390181258
 | walkthrough | `319937351744` |  |  | 수동 | [walkthrough.md](../Works/alias_uniqueness_retraction/walkthrough.md) | (파일) | 6 |
 | walkthrough | `322060879838` |  |  | 수동 | [walkthrough.md](../Works/syrs_observation_move/walkthrough.md) | (파일) | 5 |
 | walkthrough | `323216576290` |  |  | 수동 | [walkthrough.md](../Works/ocd_introduction/walkthrough.md) | (파일) | 6 |
-| walkthrough | `324084440560` |  |  | 수동 | [walkthrough.md](../Works/stale_sweep_2026-09/walkthrough.md) | (파일) | 1 |
+| walkthrough | `324084440560` |  |  | 수동 | [walkthrough.md](../Works/stale_sweep_2026-09/walkthrough.md) | (파일) | 2 |
 | walkthrough | `325958388662` |  |  | 수동 | [walkthrough.md](../Works/markdownlint_table_style/walkthrough.md) | (파일) | 6 |
 | walkthrough | `330144527608` |  |  | 수동 | [walkthrough.md](../Works/record_table_column/walkthrough.md) | (파일) | 4 |
 | walkthrough | `330808783074` |  |  | 수동 | [walkthrough.md](../Works/warning_stock_cleanup/walkthrough.md) | (파일) | 6 |

@@ -216,7 +216,7 @@ tag: t180225282494
 | [SR-61]<!--r805214130710--> 배포본의 닻 | `010_SDD_deploy` | **[§13.7](SDD/010_SDD_deploy.md)<!--r633091377038-->** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
 | [SR-10]<!--r837442057675-->~[SR-12]<!--r581489737230--> 품질(하드코딩·미리보기·이른 실패) | `010_SDD_deploy` | 🔴 **절이 없다** | **미충족** — 배포기 코드가 지키나 설계에 절이 없다 |
 | [SR-50]<!--r685513327852--> 문서 작성규칙 | `040_SDD_documentation_system` | **[§1](SDD/040_SDD_documentation_system.md)<!--r378441645391-->**·**[§2](SDD/040_SDD_documentation_system.md)<!--r478395455035-->** | `documents/documentation_system/` — 규칙 문서 |
-| [SR-52]<!--r565875248294--> 추적 가능성 | `040_SDD_documentation_system` | **[§3](SDD/040_SDD_documentation_system.md)<!--r615028356440-->** | [체계 §4.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
+| [SR-52]<!--r565875248294--> 추적 가능성 | `040_SDD_documentation_system` | **[§3](SDD/040_SDD_documentation_system.md)<!--r615028356440-->** | [체계 §5.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
 | [SR-53]<!--r500305489772--> 이름 사전의 배치 | `040_SDD_documentation_system` | **[§3.1](SDD/040_SDD_documentation_system.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
 | [SR-55]<!--r788271081410--> 표기 2종 | `040_SDD_documentation_system` | **[§3.4](SDD/040_SDD_documentation_system.md)<!--r882914496327-->** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
 | [SR-56]<!--r890533981700--> 사전의 사람 입력 | `040_SDD_documentation_system` | **[§3.5](SDD/040_SDD_documentation_system.md)<!--r178746036291-->** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
@@ -225,7 +225,7 @@ tag: t180225282494
 | [SR-59]<!--r646308525683--> 후보만 내고 판별은 넘긴다 | `040_SDD_documentation_system` | **[§3.8](SDD/040_SDD_documentation_system.md)<!--r549198146629-->** | 두 단계 — 출력과 적용 |
 | [SR-60]<!--r482523573845--> 대상은 두 갈래 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system.md)<!--r455034603227-->** | `.md` 와 소스 — 주석 문법을 파싱하지 않는다 |
 | [SR-61]<!--r805214130710--> 배포본의 닻 | `040_SDD_documentation_system` | **[§3.9](SDD/040_SDD_documentation_system.md)<!--r790384449790-->** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
-| [SR-53]<!--r500305489772--> 참조 동기화 범위 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §4.3.1]<!--r813540782699--> |
+| [SR-53]<!--r500305489772--> 참조 동기화 범위 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §5.3.1]<!--r813540782699--> |
 | [SR-36]<!--r819939602229--> 절차를 skill 로 | `030_SDD_skills` | **[§1](SDD/030_SDD_skills.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/030_SDD_skills.md)<!--r794295322084-->** 묶음 |  |
 | [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `030_SDD_skills` | **[§3](SDD/030_SDD_skills.md)<!--r849380673696-->** — 상세는 [SDD_deploy](SDD/010_SDD_deploy.md)<!--r993724034032--> 이 갖는다 |  |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | `030_SDD_skills` | **[§4](SDD/030_SDD_skills.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
@@ -256,8 +256,8 @@ tag: t180225282494
 | `SR-58`(모드 분리) · `DD-DS-10` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool.md)<!--r525482671308-->** |  |
 | `SR-59`(후보·판별) · `DD-DS-11` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool.md)<!--r525482671308-->** |  |
 | `SR-60`(대상 두 갈래) · `DD-DS-06` | `050_SDD_tag_tool` | **[§3](SDD/050_SDD_tag_tool.md)<!--r660463774686-->** |  |
-| `SR-55`(표기 2종) · [체계 §4.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool.md)<!--r559592855795-->** |  |
-| `SR-55`(표기 2종)의 **금지** · [체계 §4.3.1]<!--r813540782699--> 「중첩형」 | `050_SDD_tag_tool` | **[§7](SDD/050_SDD_tag_tool.md)<!--r991805385003-->** |  |
+| `SR-55`(표기 2종) · [체계 §5.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool.md)<!--r559592855795-->** |  |
+| `SR-55`(표기 2종)의 **금지** · [체계 §5.3.1]<!--r813540782699--> 「중첩형」 | `050_SDD_tag_tool` | **[§7](SDD/050_SDD_tag_tool.md)<!--r991805385003-->** |  |
 | `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool.md)<!--r525482671308-->**·**[§6](SDD/050_SDD_tag_tool.md)<!--r559592855795-->** |  |
 | `SR-81`(닻을 받아들인다) · `SR-82`(갈린 것이 드러난다) · `SR-83`(하나로 되돌린다) | `050_SDD_tag_tool` | **[§10](SDD/050_SDD_tag_tool.md)<!--r756793678699-->** | 다중 닻 규격 · 알림 · 접기 모드 |
 | `SR-84`(규격 저장소 포함) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 규격 사전 직접 조회 |

@@ -335,6 +335,7 @@ tag: t489237488650
 | `edition_commit_delegation` | [규격버전 이행에서는 AI 가 커밋한다](edition_commit_delegation/walkthrough.md)<!--r159725889171--> | 2026-09-10 |
 | `edition_drift_alarm` | [규격버전이 밀리면 드러나게 한다](edition_drift_alarm/walkthrough.md)<!--r446240713488--> | 2026-09-08 |
 | `edition_guard_crossrepo` | [왕복 앞의 규격버전 견주기](edition_guard_crossrepo/walkthrough.md)<!--r507547059772--> | 2026-09-07 |
+| `edition_mark_exemption` | [절이 없는 문서는 판 번호를 어디 적나](edition_mark_exemption/walkthrough.md)<!--r471343177034--> | 2026-09-19 |
 | `edition_pushback_notice` | [판을 올린 뒤 «단독 저장소로 보냈나» 를 묻게 한다 — 결과](edition_pushback_notice/walkthrough.md)<!--r278100849229--> | 2026-09-12 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
 | `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
@@ -353,6 +354,7 @@ tag: t489237488650
 | `frontmatter_file_anchor` | [파일 닻을 frontmatter 로 옮긴다](frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> | 2026-08-23 |
 | `frontmatter_updated_drift` | [frontmatter 한 줄이 파생 문서 여섯을 흔들었다](frontmatter_updated_drift/walkthrough.md)<!--r375492110798--> | 2026-08-31 |
 | `gen_tags_multi_root` | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067--> | 2026-08-26 |
+| `generated_doc_updated_field` | [생성물의 갱신일을 생성기가 쓴다](generated_doc_updated_field/walkthrough.md)<!--r245680864436--> | 2026-09-19 |
 | `generated_index_exemption` | [생성 색인 면제를 «검사마다» 갈랐다](generated_index_exemption/walkthrough.md)<!--r691303279120--> | 2026-08-24 |
 | `generated_index_head_region` | [생성 색인 머리글 구역](generated_index_head_region/walkthrough.md)<!--r118331990371--> | 2026-09-01 |
 | `generated_metrics_exemption` | [`metrics` 를 열쇠 부착 면제에 넣는다 — 결과](generated_metrics_exemption/walkthrough.md)<!--r201329745978--> | 2026-09-12 |
@@ -488,6 +490,7 @@ tag: t489237488650
 | `source_ref_keys` | [소스 주석의 절 참조를 숨은번호로 지키게 한다 — 결과](source_ref_keys/walkthrough.md)<!--r852298860367--> | 2026-09-14 |
 | `source_ref_keys_migration` | [소스 주석에 쌓인 절 참조에 숨은번호를 붙인다 — 결과](source_ref_keys_migration/walkthrough.md)<!--r450333885865--> | 2026-09-14 |
 | `spec_lag_in_code` | [규격 뒤에 기계가 안 따라온 자리 둘](spec_lag_in_code/walkthrough.md)<!--r802693320816--> | 2026-08-26 |
+| `spec_ref_drift_repair` | [규격 문서 안에서 흘러간 가리킴을 되돌린다](spec_ref_drift_repair/walkthrough.md)<!--r844627562513--> | 2026-09-19 |
 | `spec_repo_link` | [규격 저장소를 «링크로» 잇는다](spec_repo_link/walkthrough.md)<!--r623790629797--> | 2026-09-08 |
 | `src_dirs_per_repo` | [검사 범위를 저장소가 정하게 한다](src_dirs_per_repo/walkthrough.md)<!--r542894215594--> | 2026-09-02 |
 | `stage_drift_verdict` | [`Q-195` 판정](stage_drift_verdict/walkthrough.md)<!--r789877787728--> | 2026-09-02 |

@@ -69,11 +69,11 @@ tag: t920077420466
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| 1 | `SyRS` 요구 신설 | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r198006157012--> |
+| 1 | `SyRS` 요구 신설 | [SR-73](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> |
 | 2 | `SDD` — 어느 생성기가 언제 찍나 | 그 설계 문서 |
 | 3a | `gen_tags.py` | [`tag_tool/gen_tags`](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
-| 3b | `gen_changelog_index.py` | [`documentation_system/doc_rules`](../../Implementation/documentation_system/doc_rules/feature_task.md) |
-| 4 | 체계 §5.2<!--r703342184161--> 조항 · 판 올림 · 마감 | **여기(이 폴더)** |
+| 3b | `gen_changelog_index.py` | [`documentation_system/doc_rules`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| 4 | [체계 §5.2]<!--r703342184161--> 조항 · 판 올림 · 마감 | **여기(이 폴더)** |
 
 **각 Feature Phase 는 「경위: 이 계획서」로 되건다** — 한쪽만 걸면 그 Phase 가 고아가 된다.
 2026-08-14 실측에서 조율 4건 중 2건이 단방향이었다.

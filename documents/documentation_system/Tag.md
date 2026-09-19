@@ -48,7 +48,7 @@ tag: t185390181258
 | 0009_vv_process_as_collaboration_model | `379897924270` |  |  | 수동 | [0009_vv_process_as_collaboration_model.md](../Decisions/0009_vv_process_as_collaboration_model.md) | (파일) | 7 |
 | 000_OCD_ai_agent_skills | `268616193816` |  |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | (파일) | 26 |
 | 000_SDD_ai_agent_skills | `480729162539` |  |  | 수동 | [000_SDD_ai_agent_skills.md](../SDD/000_SDD_ai_agent_skills.md) | (파일) | 16 |
-| 000_SyRS_ai_agent_skills | `689615740742` |  |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 45 |
+| 000_SyRS_ai_agent_skills | `689615740742` |  |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 46 |
 | 0010_pilot_hello_spec_exemption | `340398109046` |  |  | 수동 | [0010_pilot_hello_spec_exemption.md](../Decisions/0010_pilot_hello_spec_exemption.md) | (파일) | 5 |
 | 0011_drop_applied_system_version | `762869056553` |  |  | 수동 | [0011_drop_applied_system_version.md](../Decisions/0011_drop_applied_system_version.md) | (파일) | 2 |
 | 0012_reject_h7_generalization | `829770068011` |  |  | 수동 | [0012_reject_h7_generalization.md](../Decisions/0012_reject_h7_generalization.md) | (파일) | 7 |
@@ -600,7 +600,7 @@ tag: t185390181258
 | SR-70 | `192882004525` | SR-70 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | ~~SR-70~~ · 문서를 이미 가진 project 를 옮… | 9 |
 | SR-71 | `203299897369` | SR-71 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-71 · 본보기의 사본을 project 마다 만들기 | 8 |
 | SR-72 | `126777639369` | SR-72 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-72 · 실효 설정을 «자리·출처» 와 함께 드러낸다 | 32 |
-| SR-73 | `198006157012` | SR-73 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-73 · 회귀 시험이 «커밋 직전» 묶음 안에서 돈다 | 22 |
+| SR-73 | `198006157012` | SR-73 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-73 · 회귀 시험이 «커밋 직전» 묶음 안에서 돈다 | 23 |
 | SR-74 | `671060399648` | SR-74 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-74 · 검토 결과에 그것이 «이 작업의 편집인지» 가… | 20 |
 | SR-75 | `586499091243` | SR-75 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-75 · 검사가 보는 범위가 대상 저장소와 어긋나면 그… | 48 |
 | SR-76 | `571424791715` | SR-76 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-76 · 장치가 돌기 위해 그 저장소가 갖춰야 할 것이… | 22 |
@@ -1465,19 +1465,19 @@ tag: t185390181258
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](../Analysis/feature_plan_coverage.md) | (파일) | 6 |
 | feature_plan_coverage_survey | `219261787412` |  |  | 수동 | [feature_plan_coverage_survey.md](../Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | 수동 | [feature_task.md](../Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
-| feature_task | `208720507971` |  |  | 수동 | [feature_task.md](../Implementation/documentation_system/doc_rules/feature_task.md) | (파일) | 36 |
+| feature_task | `208720507971` |  |  | 수동 | [feature_task.md](../Implementation/documentation_system/doc_rules/feature_task.md) | (파일) | 37 |
 | feature_task | `250673670320` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/helpers/feature_task.md) | (파일) | 16 |
 | feature_task | `324476485786` |  |  | 수동 | [feature_task.md](../Implementation/documentation_system/edition_migration/feature_task.md) | (파일) | 2 |
 | feature_task | `326981465361` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/surface_checker/feature_task.md) | (파일) | 19 |
 | feature_task | `344324237103` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/doc_checker/feature_task.md) | (파일) | 52 |
 | feature_task | `444593284832` |  |  | 수동 | [feature_task.md](../Implementation/deploy/profile_bootstrap/feature_task.md) | (파일) | 4 |
 | feature_task | `639630780439` |  |  | 수동 | [feature_task.md](../Implementation/skills/pandoc_slide/feature_task.md) | (파일) | 1 |
-| feature_task | `662879854391` |  |  | 수동 | [feature_task.md](../Implementation/skills/doc_procedure/feature_task.md) | (파일) | 17 |
+| feature_task | `662879854391` |  |  | 수동 | [feature_task.md](../Implementation/skills/doc_procedure/feature_task.md) | (파일) | 18 |
 | feature_task | `680742804093` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/hooks/feature_task.md) | (파일) | 42 |
 | feature_task | `684575233783` |  |  | 수동 | [feature_task.md](../Implementation/skills/repo_ops/feature_task.md) | (파일) | 3 |
 | feature_task | `717772834647` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/answer_checker/feature_task.md) | (파일) | 5 |
 | feature_task | `766860068899` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/relation_checkers/feature_task.md) | (파일) | 23 |
-| feature_task | `767435030204` |  |  | 수동 | [feature_task.md](../Implementation/tag_tool/gen_tags/feature_task.md) | (파일) | 10 |
+| feature_task | `767435030204` |  |  | 수동 | [feature_task.md](../Implementation/tag_tool/gen_tags/feature_task.md) | (파일) | 11 |
 | feature_task | `782192031005` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/regression_tests/feature_task.md) | (파일) | 6 |
 | feature_task | `825890082287` |  |  | 수동 | [feature_task.md](../Implementation/deploy/adapters/feature_task.md) | (파일) | 1 |
 | feature_task | `840375084452` |  |  | 수동 | [feature_task.md](../Implementation/rule_monitoring/spec_layer/feature_task.md) | (파일) | 20 |
@@ -3291,14 +3291,14 @@ tag: t185390181258
 | 체계 §4.8.3 | `478213905566` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 88 |
 | 체계 §4.8.4 | `790833472978` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.4 `Works/work_plan.md` 예시 | 2 |
 | 체계 §4.8.7 | `336404081098` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.7 작업의 «마감 시점» (이 문서 v8.41) | 25 |
-| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 233 |
+| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 236 |
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 18 |
 | 체계 §5.1 | `682374265893` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.1 문서 구조 | 69 |
 | 체계 §5.1.1 | `561244327749` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.1.1 머리글 표 — 무엇을 담나 (v8.24) | 85 |
 | 체계 §5.10 | `591963742349` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.10 문서 이동 — 갈래가 둘이다 | 30 |
-| 체계 §5.2 | `703342184161` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.2 frontmatter 규격 | 68 |
+| 체계 §5.2 | `703342184161` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.2 frontmatter 규격 | 69 |
 | 체계 §5.2.0 | `227778700382` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 54 |
 | 체계 §5.2.1 | `497268568364` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.2.1 `status` 값의 전체 목록 (v7.9 · *… | 41 |
 | 체계 §5.2.2 | `724679467044` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.2.2 수명주기는 `type` 에서 **유도**한다 (v… | 44 |

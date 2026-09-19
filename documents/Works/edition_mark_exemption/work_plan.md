@@ -66,7 +66,7 @@ tag: t111036472212
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 1a | 체계 §13.4 예외 조항 | **여기(이 폴더)** |
-| 1b | `doc-edition` §A 「본문 표기」 걸음 | [`skills/doc_procedure`](../../Implementation/skills/doc_procedure/feature_task.md) |
+| 1b | `doc-edition` §A 「본문 표기」 걸음 | [`skills/doc_procedure`](../../Implementation/skills/doc_procedure/feature_task.md)<!--r662879854391--> |
 | 2~3 | 판 올림 · 검증 · 마감 | **여기(이 폴더)** |
 
 **Phase 1b 가 실제로 필요한지는 1a 를 쓴 뒤에 정해진다.**

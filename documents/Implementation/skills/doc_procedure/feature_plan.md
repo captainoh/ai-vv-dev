@@ -148,6 +148,10 @@ skills/
 
 ## 변경이력
 
+- **2026-09-19** — **Phase 210** 을 더했다 — 판 `v8.231` 이 낸 갈래를
+  `doc-edition` 내는 쪽 함정 4 에 실었다(절이 없는 문서는 항목에 판을 적는다).
+  경위: [`edition_mark_exemption`](../../../Works/edition_mark_exemption/walkthrough.md)<!--r471343177034-->
+
 - **2026-09-17** — **`doc-adopt` 를 이 묶음에 넣었다** — 채택 갈래를 가르는 자리다.
   설계 [채택게이트]<!--r609750303863--> 가 «넷 중 셋» 으로 뒤집힌 데 따른 것이다.
   경위: [`doc_adopt_skill`](../../../Works/doc_adopt_skill/work_plan.md)<!--r511936290015-->

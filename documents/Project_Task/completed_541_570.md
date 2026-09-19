@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 556 | 2026-09-19 | [절이 없는 문서의 판 표기를 규격에 적고 `v8.231` 로 올렸다](completed_541_570/entry_2026-09-19_edition_mark_exemption.md)<!--r275653963352--> | — |
 | 555 | 2026-09-19 | [규격 문서 안에서 흘러간 가리킴 여섯을 되돌렸다](completed_541_570/entry_2026-09-19_spec_ref_drift_repair.md)<!--r485777207376--> | — |
 | 554 | 2026-09-18 | [문서 정합성을 두 축으로 재고 남는 것이 «신선도 하나» 임을 확인했다](completed_541_570/entry_2026-09-18_doc_consistency_audit.md)<!--r886097720325--> |  |
 | 553 | 2026-09-17 | [`subtree split` 이 죽는 자리에 대체 경로를 문서로 세웠다](completed_541_570/entry_2026-09-17_subtree_split_fallback.md)<!--r442352980877--> |  |

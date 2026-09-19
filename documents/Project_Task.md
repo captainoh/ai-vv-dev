@@ -31,7 +31,6 @@ tag: t589388193006
 | **번호 하나로 절을 여는 조회 모드** — 문서 조회의 76%가 «아는 파일의 줄 구간 읽기» 라 왕복이 둘로 갈린다. 전용 도구 대 `grep` 은 38 대 179 다 | Phase A~D 완료 · Phase E 는 대기열 [Q-264]<!--r280104423565--> 가 트리거를 갖는다 | [work_task](Works/tag_context_lookup/work_task.md)<!--r621195992662--> |
 | **Codex 커스텀 에이전트가 목록에 안 뜨는 원인을 가른다 (Q-12)** — 파일은 정상인데 목록에 안 보여 사용자가 파일시스템으로 확인해야 한다 | Phase 1 완료 — 후보 둘 기각 · Phase 2 는 현재 판 확인(사용자) | [work_task](Works/codex_subagent_visibility/work_task.md)<!--r355465088519--> |
 | **생성물의 갱신일을 생성기가 쓴다** — `CHANGELOG`·`Tag` 의 `updated` 가 내용보다 32일·28일 낡았다. 기계도 사람도 그 칸을 쓰지 않는다 | Phase 1 대기 — `SyRS` 요구 신설부터 | [work_task](Works/generated_doc_updated_field/work_task.md)<!--r425964315913--> |
-| **절이 없는 문서는 판 번호를 어디 적나** — 규격이 본문 표기를 요구하는데 용어표에는 적을 절이 없고, `검사 D14` 는 그 방향을 안 본다 | Phase 1 대기 | [work_task](Works/edition_mark_exemption/work_task.md)<!--r668398397798--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -70,7 +69,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **541~570차** | 2026-09-16 ~ | 15 | [completed_541_570](Project_Task/completed_541_570.md)<!--r781654988330--> |
+| **541~570차** | 2026-09-16 ~ | 16 | [completed_541_570](Project_Task/completed_541_570.md)<!--r781654988330--> |
 | **511~540차** | 2026-09-12 ~ | 30 — 찼다 | [completed_511_540](Project_Task/completed_511_540.md)<!--r612568973250--> |
 | **481~510차** | 2026-09-10 ~ | 30 | [completed_481_510](Project_Task/completed_481_510.md)<!--r763117701959--> |
 | **451~480차** | 2026-09-07 ~ | 30 — 찼다 | [completed_451_480](Project_Task/completed_451_480.md)<!--r745327132159--> |

@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-19 | `v8.231` | [절이 없는 문서는 판 번호를 «항목» 에 적는다](Changelog/change_log_2026-09-19_v8.231_sectionless_edition_mark.md)<!--r702921708646--> | 규격 `130_edition`(§13.4.1 신설) · `skills/doc-edition/SKILL.md`(함정 4) |
 | 2026-09-17 | `v8.230` | [왕복은 `split` 이 죽어도 완주한다](Changelog/change_log_2026-09-17_v8.230_split_fallback.md)<!--r546547363527--> | [SR-126]<!--r884240184051--> 신설 · [DD-DS-27]<!--r960626236787--> 신설 — 이행물은 품은 저장소의 왕복 도구다 |
 | 2026-09-17 | `v8.229` | [`subtree split` 이 죽는 자리에 대체 경로를 둔다](Changelog/change_log_2026-09-17_v8.229_subtree_split_fallback.md)<!--r132680570628--> | `skills/subtree-absorb/SKILL.md` — **함정 11** 신설 |
 | 2026-09-17 | `v8.228` | [대기열 번호는 «이 저장소가 발급한» 것 다음이다](Changelog/change_log_2026-09-17_v8.228_queue_number_issuance.md)<!--r856924846549--> | [체계 §4.13.1]<!--r498091526149--> 승계 절 · `check_docs.py`(`검사 D55` 신설) · `gen_tags.py`(`--next-queue`) · `doc-work §2.3` |

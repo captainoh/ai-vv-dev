@@ -27,6 +27,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
 WORKS = "Works"
@@ -163,7 +164,7 @@ def main() -> int:
         print(f"  (skip) {REPORT} 를 못 읽음: {name}", file=sys.stderr)
 
     rel = idx.relative_to(root).as_posix()
-    if new.encode("utf-8") == raw:
+    if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
         print(f"[gen_works] 이미 최신 ({table.count(chr(10)) - 2}건)")
         return 0
     if a.check:
@@ -171,7 +172,7 @@ def main() -> int:
         print("  --check 없이 다시 실행할 것")
         return 1
     # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
-    idx.write_bytes(new.encode("utf-8"))
+    write_generated(idx, new)
     print(f"[gen_works] 색인 갱신: {rel} ({table.count(chr(10)) - 2}건)")
     return 0
 

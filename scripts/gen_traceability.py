@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_docs as C  # noqa: E402
+from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 SHEET = "Traceability.md"
 HEAD_STAGE = "| 단 | 항목 | 이어짐 | 끊김 |\n|---|---:|---:|---:|\n"
@@ -157,7 +158,7 @@ def main() -> int:
         new = splice(splice(cur, HEAD_STAGE, stage), HEAD_BROKEN, broken)
 
         rel = sheet.relative_to(root).as_posix()
-        if new.encode("utf-8") == raw:
+        if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
             print(f"[gen_trace] 이미 최신 ({stage.count(chr(10)) - 2}단)")
             continue
         if a.check:
@@ -165,7 +166,7 @@ def main() -> int:
             print("  --check 없이 다시 실행할 것")
             return 1
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
-        sheet.write_bytes(new.encode("utf-8"))
+        write_generated(sheet, new)
         print(f"[gen_trace] 집계 갱신: {rel} ({stage.count(chr(10)) - 2}단)")
     return 0
 

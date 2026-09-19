@@ -31,6 +31,7 @@ import posixpath
 import re
 import sys
 from pathlib import Path
+from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
 TASK_DIR = "Project_Task"
@@ -212,14 +213,15 @@ def run(root: Path, apply: bool) -> int:
 
         for path, text in sorted(planned.items()):
             cur = path.read_bytes() if path.is_file() else None
-            if cur == text.encode("utf-8"):
+            # 🔴 갱신일을 빼고 본다 — 매 실행 날짜를 찍으면 멱등이 깨진다(DD-DS-28)
+            if cur is not None and same_ignoring_updated(cur.decode("utf-8"), text):
                 continue
             rel = path.relative_to(root).as_posix()
             if not apply:
                 stale.append(rel)
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(text.encode("utf-8"))    # 🔴 write_bytes — 줄끝을 안 바꾼다
+            write_generated(path, text)    # 🔴 줄끝을 안 바꾸고 갱신일을 함께 쓴다
             wrote.append(rel)
 
         for path in sorted(have - set(planned)):

@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-15
 status: draft
 tag: t836007015662
-implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23]
+implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28]
 source:
   - documents/SDD/040_SDD_documentation_system.md
 ---

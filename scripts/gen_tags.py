@@ -37,6 +37,7 @@ from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spo
                         load as cd_load, _number_space as cd_number_space,
                         section_marks as cd_section_marks,
                         SECTION_NUM_PAT as cd_section_num_pat)
+from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -1925,9 +1926,11 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         # 🔴 파일 닻은 «읽어서 되돌린다» — 번호가 갈리면 참조가 통째로 죽는다.
         held = re.search(r"^tag: (t\d{12,})", prev.decode("utf-8"), re.M) if prev else None
         here = idx.parent.relative_to(base).as_posix()
-        new = build(anchors, refs, date, here, ids,
-                    tag=held.group(1) if held else "", base=base).encode("utf-8")
-        if new == prev:
+        new_text = build(anchors, refs, date, here, ids,
+                         tag=held.group(1) if held else "", base=base)
+        new = new_text.encode("utf-8")
+        # 🔴 갱신일을 빼고 본다 — 매 실행 날짜를 찍으면 멱등이 깨진다(DD-DS-28)
+        if prev is not None and same_ignoring_updated(prev.decode("utf-8"), new_text):
             continue
         rel = idx.relative_to(root).as_posix()
         if a.check:
@@ -1935,7 +1938,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
             continue
         idx.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
-        idx.write_bytes(new)
+        write_generated(idx, new_text)
         wrote.append(rel)
 
     if stale:

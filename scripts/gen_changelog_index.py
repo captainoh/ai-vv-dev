@@ -30,6 +30,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 
 # 제목이 링크의 «표시 글자» 가 되므로 Tag 를 그대로 두면 «링크 안의 Tag» 가 된다
@@ -174,7 +175,7 @@ def main() -> int:
         cur = raw.decode("utf-8").replace("\r\n", "\n")
         head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
         new = head + build(root, doc)
-        if new.encode("utf-8") == raw:
+        if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
             continue
         rel = idx.relative_to(root).as_posix()
         if a.check:
@@ -183,7 +184,7 @@ def main() -> int:
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
         #    2026-08-08 실측: 이 생성기가 만든 색인이 CRLF 95줄 · LF 0 이었다.
         #    같은 원인의 사고가 두 번 있었다(Project_Task 예정 15).
-        idx.write_bytes(new.encode("utf-8"))
+        write_generated(idx, new)
         wrote.append(rel)
 
     if stale:

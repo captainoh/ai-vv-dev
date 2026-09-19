@@ -28,6 +28,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 
 # 제목이 링크의 «표시 글자» 가 되므로 Tag 를 그대로 두면 «링크 안의 Tag» 가 된다
@@ -224,14 +225,14 @@ def main() -> int:
         raw = idx.read_bytes()
         cur = raw.decode("utf-8").replace("\r\n", "\n")
         new = splice(cur, build(doc))
-        if new.encode("utf-8") == raw:
+        if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
             continue
         rel = idx.relative_to(root).as_posix()
         if a.check:
             stale.append(rel)
             continue
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
-        idx.write_bytes(new.encode("utf-8"))
+        write_generated(idx, new)
         wrote.append(rel)
 
     if stale:

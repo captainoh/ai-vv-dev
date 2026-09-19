@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-30
+updated: 2026-09-19
 status: draft
 entrypoint: directory
 tag: t767435030204
@@ -71,6 +71,7 @@ tag: t767435030204
 | 43 | [닻 자리의 파일 칸을 사전이 거둔다 (2026-09-15)](feature_task/phase_43.md)<!--r445389358413--> | 🟢 |
 | 44 | [번호 하나로 절 본문과 이웃을 함께 낸다 (2026-09-16)](feature_task/phase_44.md)<!--r406213452933--> | 🟢 |
 | 45 | [다음 대기열 번호를 «닻» 으로 답한다 🟢 (2026-09-17)](feature_task/phase_45.md)<!--r183561336894--> | 🟢 |
+| 46 | [사전을 다시 쓸 때 갱신일을 함께 쓴다 🟢 (2026-09-19)](feature_task/phase_46.md)<!--r124595361855--> | 🟢 |
 
 ## Phase 목록
 

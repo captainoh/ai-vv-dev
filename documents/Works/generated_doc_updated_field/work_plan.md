@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-09-19
-status: draft
+status: closed
 tag: t920077420466
 ---
 
@@ -12,7 +12,7 @@ tag: t920077420466
 |------|------|
 | **변경 대상** | `SyRS` 요구 **신설**(아직 번호가 없다) · `scripts/gen_changelog_index.py` · `scripts/gen_tags.py` · [체계 §5.2](../../documentation_system/050_format.md)<!--r703342184161--> |
 | **진척** | [work_task.md](work_task.md)<!--r425964315913--> · 결과는 [walkthrough](walkthrough.md)<!--r245680864436--> |
-| **사슬** | **연다** — `SyRS` → `SDD` → 구현. 층마다 검토를 받는다 |
+| **사슬** | **연다** — `OCD` → `SyRS` → `SDD` → 구현. 층마다 검토를 받는다 |
 | **성격** | **조율형**([체계 §4.8.8](../../documentation_system/042_non_chain.md)<!--r135776853986-->) — `doc-place` 판정(2026-09-19). 자리가 넷이다 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2](../../documentation_system/010_notation.md)<!--r786734686802-->):
@@ -39,9 +39,9 @@ tag: t920077420466
 사람은 *「생성물이니 손대지 않는다」* 로 지나친다.
 **기계도 사람도 쓰지 않는 칸이 생겼다.**
 
-**`migration_table.md` 가 맞는 것은 구조가 아니라 우연이다.**
-그 표는 칸을 사람이 채우므로 그때 함께 고쳐질 뿐이다.
-다른 두 생성물에는 사람이 손댈 칸이 없어 같은 일이 일어나지 않는다.
+**`migration_table.md` 가 맞는 것은 그 생성기가 «이미 그렇게 하고 있기» 때문이다.**
+`gen_migration_table` 만 그 실행일을 머리에 써 넣는다(2026-09-19 실측).
+**본보기가 저장소 안에 있었는데 나머지 생성기가 그 자리를 비워 두었다.**
 
 **막는 장치가 없다.**
 신선도 검사는 `source:` 축을 보지 자기 `updated` 를 보지 않고,
@@ -53,9 +53,9 @@ tag: t920077420466
 
 | 포함 | 제외 |
 |------|------|
-| `gen_changelog_index.py` · `gen_tags.py` 의 `updated` 쓰기 | 사람이 쓰는 문서의 `updated` 규율 |
-| 그것을 요구로 세우기(`SyRS` 신설) | `migration_table.md` — 이미 맞다 |
-| [체계 §5.2](../../documentation_system/050_format.md)<!--r703342184161--> 에 생성물 조항 | 다른 저장소의 생성물 소급 수정 |
+| **생성기 전부**의 `updated` 쓰기 + 공통 함수 하나 | 사람이 쓰는 문서의 `updated` 규율 |
+| 그것을 요구로 세우기(`SyRS` 신설) | 다른 저장소의 생성물 소급 수정 |
+| [체계 §5.2](../../documentation_system/050_format.md)<!--r703342184161--> 에 생성물 조항 | — |
 
 **방향은 사용자가 정했다**(2026-09-19).
 *「규격에서 면제한다」* 와 *「필드를 뺀다」* 를 두고
@@ -69,11 +69,37 @@ tag: t920077420466
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
+| 0 | `OCD` 시나리오 신설 — **착수 뒤에 드러났다** | [`OCD`](../../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> |
 | 1 | `SyRS` 요구 신설 | [SR-73](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> |
 | 2 | `SDD` — 어느 생성기가 언제 찍나 | 그 설계 문서 |
-| 3a | `gen_tags.py` | [`tag_tool/gen_tags`](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
-| 3b | `gen_changelog_index.py` | [`documentation_system/doc_rules`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| 3a | **공통 함수** + 생성기 다섯 | [`documentation_system/doc_rules`](../../Implementation/documentation_system/doc_rules/feature_task.md)<!--r208720507971--> |
+| 3b | `gen_tags.py` 의 **사전 쓰기** | [`tag_tool/gen_tags`](../../Implementation/tag_tool/gen_tags/feature_task.md)<!--r767435030204--> |
 | 4 | [체계 §5.2]<!--r703342184161--> 조항 · 판 올림 · 마감 | **여기(이 폴더)** |
+
+### 범위가 또 늘었다 — 생성기 «전부» 다 (2026-09-19 · Phase 2)
+
+**착수 때 생성기 둘로 적었는데 설계가 전부로 판정했다**([DD-DS-28]<!--r148718067014-->).
+
+**한둘만 고치면 나머지가 같은 자리에서 다시 낡는다.**
+`gen_migration_table` 이 이미 그렇게 하고 있으므로 **새 방식이 아니라 «끌어올리기» 다.**
+
+**공통 함수 하나를 둔다** — 생성기마다 따로 구현하면 *「내용이 바뀌었나」* 판정이
+여러 벌이 되어 한 벌만 틀려도 그 생성물이 조용히 낡는다.
+
+**이번에 고치는 범위는 진척서가 갖는다** — 설계에는 시간이 없다.
+
+### 범위가 늘었다 — `OCD` 를 함께 연다 (2026-09-19)
+
+**착수 때 `SyRS` 부터로 적었는데 그 위가 비어 있었다.**
+
+`SR-127` 을 낳을 **운용 시나리오가 `OCD` 에 없다** — 생성물을 다시 만들고
+그것이 언제 것인지 아는 흐름이 한 줄도 적혀 있지 않다.
+
+`doc-work §1.3` 이 *「한 층을 건너뛰지 않는다 — 건너뛰면 그 층이 영영 안 채워진다」* 로
+정하고, 실사고로 *「`SyRS` 가 `OCD` 를 두고도 `implements` 를 두 달 안 가졌다」* 를 든다.
+`doc-work §2.0` 도 *「`OCD` 를 빠뜨리기 쉽다」* 를 따로 경고한다.
+
+**작업 원칙 [WP-27]<!--r755489042361--> (2)대로 계획을 먼저 고쳤다** — 범위가 달라졌으므로.
 
 **각 Feature Phase 는 「경위: 이 계획서」로 되건다** — 한쪽만 걸면 그 Phase 가 고아가 된다.
 2026-08-14 실측에서 조율 4건 중 2건이 단방향이었다.

@@ -13,6 +13,7 @@ source:
   - scripts/check_change_contract.py
   - scripts/check_doc_staleness.py
   - scripts/check_answer.py
+  - scripts/gen_common.py
   - scripts/gen_tags.py
   - scripts/gen_changelog_index.py
   - scripts/gen_work_task_index.py
@@ -64,6 +65,7 @@ ai_agent_skills/
 │   ├─ change_contract.common.yaml   [층 B] 규칙 데이터 — 문서 체계에서 유도된 것
 │   └─ change_contract.yaml          [층 B] 규칙 데이터 — 이 저장소 고유
 ├─ scripts/                      [층 B] 검사기·생성기 — 사람이 부른다
+│   └─ gen_common.py            생성기 공용 — 갱신일 쓰기(`v8.232`)
 ├─ hooks/                        [층 B] harness 가 자동으로 부른다
 ├─ skills/                       [층 C] 절차 — AI 가 부른다
 └─ tests/                        [층 B] 감시 층 자신의 회귀 시험

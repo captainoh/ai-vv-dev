@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -105,4 +107,68 @@ def test_git_이_답하지_못하면_판정하지_않는다(tmp_path):
 
 def test_대기열_파일이_없으면_조용하다(tmp_path):
     (tmp_path / "documents").mkdir(parents=True)
+    assert _run(tmp_path) == []
+
+
+# ── 한 변경에서 여럿을 낸다 (Q-276 · SDD_RM §21.3) ─────────────────────────────
+def test_한_변경에서_이어_낸_번호는_받는다(tmp_path):
+    """★ Q-276 — 두 항목을 한 변경으로 더하자 둘째가 «건너뛰었다» 로 울었다(2026-09-22 실물)."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(13, "444444444444"))
+    assert _run(tmp_path) == []
+
+
+def test_이어지다_끊기면_빈틈부터_운다(tmp_path):
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(14, "444444444444"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-14 " in out[0].message and "건너뛰었다" in out[0].message
+    assert "`Q-13`" in out[0].note                  # 안내는 «받은 것 다음» 이다 — 12 가 아니다
+
+
+def test_줄_순서가_거꾸로여도_이어지면_받는다(tmp_path):
+    """표 안의 순서는 `검사 W8` 의 몫이다 — 이 검사는 발급 최대와의 이어짐만 본다."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(13, "444444444444"))
+    _add(task, _row(12, "333333333333"))
+    assert _run(tmp_path) == []
+
+
+def test_되돌아간_번호가_뒤의_정상_번호를_막지_않는다(tmp_path):
+    """🔴 정렬에 되돌아간 번호를 넣으면 맨 앞에 와서 뒤를 전부 빈틈으로 막는다."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(3, "555555555555"))
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(13, "444444444444"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-3 " in out[0].message and "되돌아갔다" in out[0].message
+
+
+def _next_queue(root: Path) -> int:
+    """발급 입구(`gen_tags.py --next-queue`)가 답한 다음 번호 — 사람이 부르는 그대로 부른다."""
+    r = subprocess.run(
+        [sys.executable, str(Path(__file__).resolve().parent.parent / "scripts" / "gen_tags.py"),
+         "--root", str(root), "--next-queue"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    m = re.search(r"다음 번호 Q-(\d+)", r.stdout)
+    assert m, r.stdout + r.stderr
+    return int(m.group(1))
+
+
+def test_발급_도구가_차례로_답한_번호는_검사가_받는다(tmp_path):
+    """★ 두 입구의 불변식 — `--next-queue` 가 답한 번호를 차례로 적으면 D55 는 조용하다.
+
+    🔴 Q-276 의 본질은 한 검사의 판정이 아니라 **두 도구의 기준 차이**였다 —
+       발급 도구는 작업 트리를, 이 검사는 커밋된 판을 읽는다. 한쪽만 재면 다음에 또 갈린다.
+    """
+    task = _seed(tmp_path, BASE)
+    got = []
+    for num in ("333333333333", "444444444444"):
+        n = _next_queue(tmp_path)
+        got.append(n)
+        _add(task, _row(n, num))
+    assert got == [12, 13]                          # 도구가 작업 트리를 읽어 차례로 답했다
     assert _run(tmp_path) == []

@@ -1688,20 +1688,36 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
         return []                                  # 거둘 것이 없으면 «없다» 가 아니라 «안 보인다»
     old_lines = {l.strip() for l in olds[0].split("\n") if l.strip()}
     top = max(prev)
-    out: list[Finding] = []
+    fresh: list[tuple[int, int]] = []          # (줄, 번호) — 새로 쓴 줄에서 거둔 «발급하지 않은» 번호
     for i, line in enumerate(task.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip() in old_lines:
             continue                               # 커밋된 판에 같은 글자가 있다 — 새 줄이 아니다
         for m in QUEUE_ANCHOR.finditer(line):
             n = int(m.group(1))
-            if n in prev or n == top + 1:
-                continue
-            how = "건너뛰었다" if n > top else "되돌아갔다"
-            out.append(Finding(
-                "D55", str(task.relative_to(root)).replace(os.sep, "/"), i,
-                f"새 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
-                f"다음 번호는 `Q-{top + 1}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
-                "본문의 맨 번호로 최대를 구하면 밖 저장소의 인용이 섞인다 (SDD_RM §21)"))
+            if n not in prev:
+                fresh.append((i, n))
+    # 🔴 한 변경에서 여럿을 내면 «이어진 만큼» 받는다 ([SDD_RM §21.3]<!--r234337271269--> · Q-276).
+    #    발급 도구(`--next-queue`)는 작업 트리를 읽어 하나씩 답하고 이 검사는 커밋된 판과 견준다 —
+    #    «+ 1 하나» 만 받으면 도구가 차례로 답한 둘째 번호가 «건너뛰었다» 로 읽혔다(2026-09-22 실물).
+    # 🔴 되돌아간 번호(≤ 발급 최대)는 이어짐 판정에서 뗀다 — 정렬하면 맨 앞에 와서 뒤를 다 막는다.
+    ok: set[int] = set()
+    nxt = top + 1
+    for n in sorted({n for _, n in fresh if n > top}):
+        if n != nxt:
+            break                                  # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
+        ok.add(n)
+        nxt += 1
+    rel = str(task.relative_to(root)).replace(os.sep, "/")
+    out: list[Finding] = []
+    for i, n in fresh:
+        if n in ok:
+            continue
+        how = "건너뛰었다" if n > top else "되돌아갔다"
+        out.append(Finding(
+            "D55", rel, i,
+            f"새 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
+            f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
+            "본문의 맨 번호로 최대를 구하면 밖 저장소의 인용이 섞인다 (SDD_RM §21)"))
     return out
 
 

@@ -431,6 +431,7 @@ tag: t299259570106
 | Q-270 | `615300773795` | Q-270 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-271 | `412008277596` | Q-271 |  | 수동 | [entry_2026-09-22_phase_100_restored.md](Project_Task/completed_541_570/entry_2026-09-22_phase_100_restored.md) | (파일) | 1 |
 | Q-272 | `254371098889` | Q-272 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-273 | `760337552528` | Q-273 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
@@ -2441,7 +2442,7 @@ tag: t299259570106
 | walkthrough | `907330261368` |  |  | 수동 | [walkthrough.md](Works/alias_section_number_loss/walkthrough.md) | (파일) | 4 |
 | walkthrough | `915952297444` |  |  | 수동 | [walkthrough.md](Works/surface_review_timeout/walkthrough.md) | (파일) | 6 |
 | walkthrough | `915979491079` |  |  | 수동 | [walkthrough.md](Works/skill_tag_layer/walkthrough.md) | (파일) | 6 |
-| walkthrough | `917113965683` |  |  | 수동 | [walkthrough.md](Works/placement_judgment_gaps/walkthrough.md) | (파일) | 5 |
+| walkthrough | `917113965683` |  |  | 수동 | [walkthrough.md](Works/placement_judgment_gaps/walkthrough.md) | (파일) | 6 |
 | walkthrough | `921902869894` |  |  | 수동 | [walkthrough.md](Works/check_desc_from_code/walkthrough.md) | (파일) | 8 |
 | walkthrough | `923299276981` |  |  | 수동 | [walkthrough.md](Works/new_repo_settings/walkthrough.md) | (파일) | 5 |
 | walkthrough | `924743680334` |  |  | 수동 | [walkthrough.md](Works/print_config_facts/walkthrough.md) | (파일) | 8 |
@@ -3305,7 +3306,7 @@ tag: t299259570106
 | 체계 §4.6 | `707445536403` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.6 Implementation — 진척 (`feature… | 3 |
 | 체계 §4.7 | `864656717154` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.7 Integration Test — 계획과 결과 분리 | 2 |
 | 체계 §4.7.1 | `735190863423` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.7.1 어디에 두나 — `Works/` 와 `Integr… | 27 |
-| 체계 §4.8 | `255637057060` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8 Works — 비기능 작업 | 61 |
+| 체계 §4.8 | `255637057060` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8 Works — 비기능 작업 | 62 |
 | 체계 §4.8.1 | `437816781805` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.1 두 계획서의 차이 (네 번째 항목 추가) | 25 |
 | 체계 §4.8.2 | `386806687344` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.2 `work_task.md` 와 `walkthrou… | 13 |
 | 체계 §4.8.3 | `478213905566` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 88 |

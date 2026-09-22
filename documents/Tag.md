@@ -432,6 +432,8 @@ tag: t299259570106
 | Q-271 | `412008277596` | Q-271 |  | 수동 | [entry_2026-09-22_phase_100_restored.md](Project_Task/completed_541_570/entry_2026-09-22_phase_100_restored.md) | (파일) | 1 |
 | Q-272 | `254371098889` | Q-272 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-273 | `760337552528` | Q-273 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-274 | `170775857248` | Q-274 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-275 | `405213542135` | Q-275 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |

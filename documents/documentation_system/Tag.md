@@ -657,7 +657,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 602 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 603 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1011,7 +1011,7 @@ tag: t185390181258
 | completed_451_480 | `745327132159` |  |  | 수동 | [completed_451_480.md](../Project_Task/completed_451_480.md) | (파일) | 31 |
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
 | completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 31 |
-| completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 18 |
+| completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 19 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 1 |
@@ -1449,6 +1449,7 @@ tag: t185390181258
 | entry_2026-09-19_edition_mark_exemption | `275653963352` |  |  | 수동 | [entry_2026-09-19_edition_mark_exemption.md](../Project_Task/completed_541_570/entry_2026-09-19_edition_mark_exemption.md) | (파일) | 1 |
 | entry_2026-09-19_generated_doc_updated | `248346426224` |  |  | 수동 | [entry_2026-09-19_generated_doc_updated.md](../Project_Task/completed_541_570/entry_2026-09-19_generated_doc_updated.md) | (파일) | 2 |
 | entry_2026-09-19_spec_ref_drift_repair | `485777207376` |  |  | 수동 | [entry_2026-09-19_spec_ref_drift_repair.md](../Project_Task/completed_541_570/entry_2026-09-19_spec_ref_drift_repair.md) | (파일) | 1 |
+| entry_2026-09-22_placement_judgment_gaps | `826009702604` |  |  | 수동 | [entry_2026-09-22_placement_judgment_gaps.md](../Project_Task/completed_541_570/entry_2026-09-22_placement_judgment_gaps.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 8 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 1 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -2437,7 +2438,7 @@ tag: t185390181258
 | walkthrough | `907330261368` |  |  | 수동 | [walkthrough.md](../Works/alias_section_number_loss/walkthrough.md) | (파일) | 4 |
 | walkthrough | `915952297444` |  |  | 수동 | [walkthrough.md](../Works/surface_review_timeout/walkthrough.md) | (파일) | 6 |
 | walkthrough | `915979491079` |  |  | 수동 | [walkthrough.md](../Works/skill_tag_layer/walkthrough.md) | (파일) | 6 |
-| walkthrough | `917113965683` |  |  | 수동 | [walkthrough.md](../Works/placement_judgment_gaps/walkthrough.md) | (파일) | 3 |
+| walkthrough | `917113965683` |  |  | 수동 | [walkthrough.md](../Works/placement_judgment_gaps/walkthrough.md) | (파일) | 5 |
 | walkthrough | `921902869894` |  |  | 수동 | [walkthrough.md](../Works/check_desc_from_code/walkthrough.md) | (파일) | 8 |
 | walkthrough | `923299276981` |  |  | 수동 | [walkthrough.md](../Works/new_repo_settings/walkthrough.md) | (파일) | 5 |
 | walkthrough | `924743680334` |  |  | 수동 | [walkthrough.md](../Works/print_config_facts/walkthrough.md) | (파일) | 8 |
@@ -3050,7 +3051,7 @@ tag: t185390181258
 | work_task | `697692185340` |  |  | 수동 | [work_task.md](../Works/indented_zone_anchors/work_task.md) | (파일) | 2 |
 | work_task | `698885844042` |  |  | 수동 | [work_task.md](../Works/surface_measure_material/work_task.md) | (파일) | 1 |
 | work_task | `703687928335` |  |  | 수동 | [work_task.md](../Works/question_check_overlap/work_task.md) | (파일) | 1 |
-| work_task | `705910005633` |  |  | 수동 | [work_task.md](../Works/placement_judgment_gaps/work_task.md) | (파일) | 2 |
+| work_task | `705910005633` |  |  | 수동 | [work_task.md](../Works/placement_judgment_gaps/work_task.md) | (파일) | 1 |
 | work_task | `706567716863` |  |  | 수동 | [work_task.md](../Works/phase_upstream_link/work_task.md) | (파일) | 2 |
 | work_task | `710637701297` |  |  | 수동 | [work_task.md](../Works/summary_rows_stale/work_task.md) | (파일) | 2 |
 | work_task | `716515660137` |  |  | 수동 | [work_task.md](../Works/design_entry_perishables/work_task.md) | (파일) | 2 |
@@ -3301,13 +3302,13 @@ tag: t185390181258
 | 체계 §4.6 | `707445536403` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.6 Implementation — 진척 (`feature… | 3 |
 | 체계 §4.7 | `864656717154` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.7 Integration Test — 계획과 결과 분리 | 2 |
 | 체계 §4.7.1 | `735190863423` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.7.1 어디에 두나 — `Works/` 와 `Integr… | 27 |
-| 체계 §4.8 | `255637057060` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8 Works — 비기능 작업 | 54 |
-| 체계 §4.8.1 | `437816781805` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.1 두 계획서의 차이 (네 번째 항목 추가) | 21 |
+| 체계 §4.8 | `255637057060` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8 Works — 비기능 작업 | 61 |
+| 체계 §4.8.1 | `437816781805` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.1 두 계획서의 차이 (네 번째 항목 추가) | 25 |
 | 체계 §4.8.2 | `386806687344` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.2 `work_task.md` 와 `walkthrou… | 13 |
 | 체계 §4.8.3 | `478213905566` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 88 |
 | 체계 §4.8.4 | `790833472978` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.4 `Works/work_plan.md` 예시 | 2 |
 | 체계 §4.8.7 | `336404081098` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.7 작업의 «마감 시점» (이 문서 v8.41) | 25 |
-| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 246 |
+| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 253 |
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 18 |

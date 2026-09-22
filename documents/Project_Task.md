@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-09-19
+updated: 2026-09-22
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,6 +30,7 @@ tag: t589388193006
 |------|------|------|
 | **번호 하나로 절을 여는 조회 모드** — 문서 조회의 76%가 «아는 파일의 줄 구간 읽기» 라 왕복이 둘로 갈린다. 전용 도구 대 `grep` 은 38 대 179 다 | Phase A~D 완료 · Phase E 는 대기열 [Q-264]<!--r280104423565--> 가 트리거를 갖는다 | [work_task](Works/tag_context_lookup/work_task.md)<!--r621195992662--> |
 | **Codex 커스텀 에이전트가 목록에 안 뜨는 원인을 가른다 (Q-12)** — 파일은 정상인데 목록에 안 보여 사용자가 파일시스템으로 확인해야 한다 | Phase 1 완료 — 후보 둘 기각 · Phase 2 는 현재 판 확인(사용자) | [work_task](Works/codex_subagent_visibility/work_task.md)<!--r355465088519--> |
+| **작업의 자리를 가르는 규칙이 신규 기능을 다루게 한다** — 신규 기능 하나의 자리를 가리는 데 판정이 네 번 흔들렸다. 판정 한 줄은 맞았고, 그것을 신규 기능에 적용하는 법이 빠져 있었다 | Phase A~D 끝 — **E(되짚기) 차례** · 판은 올리지 않았다 | [work_task](Works/placement_judgment_gaps/work_task.md)<!--r705910005633--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

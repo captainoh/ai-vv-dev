@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-17
+updated: 2026-09-22
 status: draft
 tag: t682138365086
 source:
@@ -14,6 +14,7 @@ source:
   - skills/doc-ocd/SKILL.md
   - skills/doc-syrs/SKILL.md
   - skills/doc-sdd/SKILL.md
+  - skills/doc-impl/SKILL.md
   - skills/doc-edition/SKILL.md
   - skills/doc-adopt/SKILL.md
 ---
@@ -147,6 +148,10 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-22** — **Phase 211** 을 더했다 — 자리 판정의 요약 세 곳(`doc-work` §1.2 · `doc-impl` §1 · `doc-place` 1-b·§4)을 규격 원문에 맞췄다.
+  `source:` 에 빠져 있던 `doc-impl` 을 더했다 — 「대상」 행은 이미 갖고 있었다.
+  경위: [`placement_judgment_gaps`](../../../Works/placement_judgment_gaps/work_plan.md)<!--r174387340903-->
 
 - **2026-09-19** — **Phase 210** 을 더했다 — 판 `v8.231` 이 낸 갈래를
   `doc-edition` 내는 쪽 함정 4 에 실었다(절이 없는 문서는 항목에 판을 적는다).

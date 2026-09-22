@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-08-26
+updated: 2026-09-22
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -407,6 +407,7 @@ tag: t489237488650
 | `phase_upstream_link` | [닫으려던 근거가 거짓이었다](phase_upstream_link/walkthrough.md)<!--r105457846145--> | 2026-08-30 |
 | `pilot_agent_verification` | [pilot-agent 스킬 검증 결과 보고서](pilot_agent_verification/walkthrough.md)<!--r995146790173--> | 2026-06-14 |
 | `placement_criterion` | [배치 판별을 «유형» 에서 «산출물» 로 옮긴다](placement_criterion/walkthrough.md)<!--r420065699229--> | 2026-08-02 |
+| `placement_judgment_gaps` | [「자리 판정」 규칙이 신규 기능을 다루게 한다](placement_judgment_gaps/walkthrough.md)<!--r917113965683--> | 2026-09-22 |
 | `plain_ref_check` | [밖 참조의 «평문형» 을 기계가 짚게 한다 — 결과](plain_ref_check/walkthrough.md)<!--r865220421415--> | 2026-09-12 |
 | `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
 | `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |

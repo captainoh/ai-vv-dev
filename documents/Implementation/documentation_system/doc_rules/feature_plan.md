@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-15
+updated: 2026-09-22
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28]
@@ -65,6 +65,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-22** — [Phase 171](feature_task/phase_171.md)<!--r656164380939--> — 「자리 판정」의 공백 넷 — §4.8 신규 기능의 흐름 · §4.8.1 「해당 없음」과 성질표 경고 · §4.8.8 자리 정의와 만들지 않은 선례. 경위: [`placement_judgment_gaps`](../../../Works/placement_judgment_gaps/work_plan.md)<!--r174387340903-->
 
 - **2026-09-15 (4차)** — [Phase 169](feature_task/phase_169.md)<!--r224852650287--> — `051_checks` `R3` 행에 시험 폴더는 주석 · 문서 문자열만 · `980_glossary` 낱말 «시험 폴더» · 안내서 설정 표 둘 · `v8.223`.
 

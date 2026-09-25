@@ -988,3 +988,33 @@ def test_convert_links_leaves_the_dictionary_alone(tmp_path: Path) -> None:
     assert r.returncode == 0, r.stderr
     assert "사전 갱신" not in r.stdout
     assert _dict_of(root).read_bytes() == before
+
+
+# ── 사전 쓰기가 `--date` 를 따른다 (Q-278 · 2026-09-25) ────────────────────
+#   🔴 종전에는 `build()` 에만 넘기고 `write_generated()` 가 실제 오늘로 덮어써,
+#      날짜를 정해 재현하려 해도 반영되지 않았다(Q-275 재현에서 «증상 없음» 으로 읽힐 뻔했다).
+def _updated(p: Path) -> str:
+    m = re.search(r"^updated: (\S+)", p.read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else ""
+
+
+def test_date_argument_reaches_the_dictionary(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"README.md": _README_T, "a.md": _BODY})
+    assert _run(root, "--date", "2030-01-01").returncode == 0
+    assert _updated(_dict_of(root)) == "2030-01-01"
+
+
+def test_date_argument_does_not_rewrite_an_unchanged_dictionary(tmp_path: Path) -> None:
+    """멱등은 그대로다 — 내용이 같으면 날짜를 줘도 다시 쓰지 않는다."""
+    root = _repo(tmp_path, {"README.md": _README_T, "a.md": _BODY})
+    assert _run(root).returncode == 0
+    before = _dict_of(root).read_bytes()
+    assert _run(root, "--date", "2030-01-01").returncode == 0
+    assert _dict_of(root).read_bytes() == before
+
+
+def test_without_date_the_dictionary_gets_today(tmp_path: Path) -> None:
+    import datetime
+    root = _repo(tmp_path, {"README.md": _README_T, "a.md": _BODY})
+    assert _run(root).returncode == 0
+    assert _updated(_dict_of(root)) == datetime.date.today().isoformat()

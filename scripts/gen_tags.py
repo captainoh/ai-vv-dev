@@ -1954,7 +1954,9 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
             continue
         idx.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
-        write_generated(idx, new_text)
+        # 🔴 `--date` 를 넘긴다 (Q-278) — 안 넘기면 실제 오늘로 덮어써 날짜를 정한 재현이 무효가 된다.
+        #    없으면 None 이라 종전대로 오늘을 찍는다. 밖 캐시(`build_external`)는 이미 그 날짜를 쓴다.
+        write_generated(idx, new_text, today=a.date)
         wrote.append(rel)
 
     if stale:

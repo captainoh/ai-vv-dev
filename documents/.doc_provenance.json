@@ -52,7 +52,7 @@
     "scripts/check_doc_staleness.py": "489b421092a45bf58184ddd91fa9c41b53da30dec5c06b17c7479506adc5644e",
     "scripts/check_answer.py": "8e46be8b1abdf8fb240e59521a50d107a6c3ea841c8b0a11d3ec8ea2a00b4dda",
     "scripts/gen_common.py": "c09d8d5c59a42da3a32042860b8b64f057f821c8d9bbdb0212746a31db73594b",
-    "scripts/gen_tags.py": "0a54527360d89e8396911ff36cc2aa58059968dee41ac7f46f76b075c3d64665",
+    "scripts/gen_tags.py": "e1e61adccca24884f84af90a9bfec5d3878841b2c09d502e4ef1925c0d677ba6",
     "scripts/gen_changelog_index.py": "519854e41c1005bc7044ac3a500bda565e4b9045b1842e9528744f9a5cbd20a7",
     "scripts/gen_work_task_index.py": "69edc634fd16fea11de27fe47cbb39b4ec766501090882ac9c842813d05afa9a",
     "scripts/gen_module_task.py": "ed089bf2d7f907f882a940fe962c304d653b735e24748d02a54a4257127597a6",

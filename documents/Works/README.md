@@ -301,6 +301,7 @@ tag: t489237488650
 | `contract_dead_slot` | [계약의 죽은 자리](contract_dead_slot/walkthrough.md)<!--r575223482330--> | 2026-09-06 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
+| `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |
 | `declaration_kind_split` | [「받나」로 갈랐다](declaration_kind_split/walkthrough.md)<!--r950149107789--> | 2026-08-28 |
 | `declaration_still_true` | [낡은 선언 넷을 실물에 맞춘다](declaration_still_true/walkthrough.md)<!--r569333214792--> | 2026-08-24 |
 | `deploy_anchor_demotion` | [배포본이 닻을 복제하는 것을 끊는다](deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> | 2026-08-21 |

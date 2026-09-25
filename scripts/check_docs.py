@@ -1743,6 +1743,32 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
 #    그 번호를 가리키던 3곳이 그 자리에서 D6 가 됐다. `§1` 은 첫 칸이 제목이라 «본문» 에서 찾는다.
 RUNNING_REF = re.compile(r"(?:예정\s*|\bQ-)(\d+)")
 QUEUE_REF = re.compile(r"(?:예정 |\bQ-)(\d+)")
+# 🔴 밖 저장소의 번호 — «저장소 이름 + 의 + `Q-n`» ([항목닻]<!--r403408924054--> · v8.236 · Q-274).
+#    번호는 저장소마다 따로 센다([SR-125]<!--r749227337056-->) — 이 꼴이면 이 저장소의 번호가 아니다.
+#    백틱은 있어도 없어도 된다. 조사는 «의» 하나다 — 표기를 좁혀야 기계가 확실히 가른다.
+CROSS_QUEUE_REF = re.compile(r"`?([A-Za-z0-9_.-]+)`?\s+의\s+`?Q-\d+`?")
+
+
+def _sibling_repo_names(root: Path) -> set[str]:
+    """작업공간(루트의 부모 한 겹)에서 `documents/` 를 가진 다른 저장소 이름 — D6 밖 번호용.
+
+    🔴 목록을 선언하지 않는다 — `gen_tags.workspace_dicts` 와 같은 자리에서 «발견» 한다.
+    🔴 자기 이름은 넣지 않는다 — 자기 이름을 밝혀도 자기 번호다.
+    """
+    here = root.resolve()
+    try:
+        return {d.name for d in here.parent.iterdir()
+                if d.is_dir() and d.resolve() != here and (d / DOCS_HOME).is_dir()}
+    except OSError:
+        return set()
+
+
+def _strip_cross_repo(line: str, names_of) -> str:
+    """밖 저장소의 번호 구간을 지운다. 이름을 모르면 남긴다 — 재료가 없을 때 «우는 쪽» 이다."""
+    if not CROSS_QUEUE_REF.search(line):
+        return line
+    names = names_of()
+    return CROSS_QUEUE_REF.sub(lambda m: "" if m.group(1) in names else m.group(0), line)
 
 
 def _live_queue_numbers(lines: list[str]) -> set[str]:
@@ -1828,6 +1854,12 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
     # 🔴 D6 — «닫힌 번호를 가리키는가». 새 순회를 만들지 않고 아래 순회에 얹는다(D5 와 같다).
     #    `§3` 완료는 보지 않는다 — 거기 죽은 번호는 «그때의 사실» 이라 정상이다.
     live = _live_queue_numbers(doc.lines)
+    # 🔴 밖 저장소 이름은 «그 꼴이 나올 때만» 한 번 모은다 — 작업공간을 매번 훑지 않는다.
+    _names: list[set[str]] = []
+    def names_of() -> set[str]:
+        if not _names:
+            _names.append(_sibling_repo_names(root))
+        return _names[0]
     # 🔴 진입점만 본다 (2026-08-08). 아카이브는 절 구조가 없는 «완료 목록» 이라
     #    `§1`·`§2` 규칙이 성립하지 않는다. 항목 길이·링크는 아래 completed_archive_findings 가 본다.
     for i, line in enumerate(doc.lines, 1):
@@ -1838,7 +1870,8 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             sec = s
             continue
         if sec in (1, 2):
-            dead = sorted({n for n in QUEUE_REF.findall(line) if n not in live}, key=int)
+            mine = _strip_cross_repo(line, names_of)        # 밖 저장소의 번호는 뗀다 (Q-274)
+            dead = sorted({n for n in QUEUE_REF.findall(mine) if n not in live}, key=int)
             if dead:
                 out.append(Finding(
                     "D6", rel, i,

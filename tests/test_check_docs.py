@@ -305,6 +305,59 @@ class TestDeadQueueReference(unittest.TestCase):
         self.assertNotIn("D6", self._run(body))
 
 
+class TestCrossRepoQueueReference(unittest.TestCase):
+    """`D6` — 밖 저장소의 대기열 번호는 건너뛴다 (체계 §4.13.1 「항목닻」 · v8.236 · Q-274).
+
+    🔴 번호는 저장소마다 따로 센다(SR-125). 종전에는 `Q-숫자` 를 전역으로 읽어
+       `triangle_game` 의 *«`ai_agent_skills` 의 `Q-218`»* 이 «닫힌 번호» 로 울었다(2026-09-22 실물).
+    🔴 이름은 «루트의 부모» 에서 발견한다 — 그래서 작업공간 폴더 안에 저장소 둘을 세운다.
+    """
+
+    HEAD = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n"
+    QUEUE = "\n## 2. 예정\n\n| 우선 | 항목 | 차단 |\n|---|---|---|\n| 14 | 살아 있다 | 없음 |\n"
+
+    def _run(self, line: str) -> list:
+        import tempfile
+        from pathlib import Path
+        from helpers import write_doc
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td)
+            root = ws / "this_repo"
+            (root / "documents").mkdir(parents=True)
+            (ws / "triangle_game" / "documents").mkdir(parents=True)   # 나란한 저장소
+            (ws / "not_a_repo").mkdir()                                # documents/ 가 없다
+            write_doc(root, "documents/Project_Task.md",
+                      self.HEAD + self.QUEUE + line + "\n", type_="log")
+            return [f for f in C.check_project_task(root, root / "documents", C.Thresholds())
+                    if f.code == "D6"]
+
+    def test_sibling_repo_number_is_silent(self):
+        self.assertEqual(self._run("| 20 | `triangle_game` 의 `Q-218` 에서 옮겨 왔다 | 없음 |"), [])
+
+    def test_backticks_are_optional(self):
+        self.assertEqual(self._run("| 20 | triangle_game 의 Q-218 에서 옮겨 왔다 | 없음 |"), [])
+
+    def test_unknown_name_still_fires(self):
+        """🔴 재료가 없으면 «우는 쪽» 이다 — 그 저장소가 이 장치에 없을 때 조용해지지 않는다."""
+        self.assertEqual(len(self._run("| 20 | `nowhere` 의 `Q-218` 을 따른다 | 없음 |")), 1)
+        self.assertEqual(len(self._run("| 20 | `not_a_repo` 의 `Q-218` 을 따른다 | 없음 |")), 1)
+
+    def test_own_name_still_fires(self):
+        """자기 이름을 밝혀도 자기 번호다 — 닫혔으면 운다."""
+        self.assertEqual(len(self._run("| 20 | `this_repo` 의 `Q-6` 을 따른다 | 없음 |")), 1)
+
+    def test_only_the_outside_occurrence_is_skipped(self):
+        """한 줄에 밖 번호와 이 저장소의 닫힌 번호가 함께 있으면 «이쪽 것만» 운다."""
+        out = self._run("| 20 | `triangle_game` 의 `Q-218` 과 Q-6 을 따른다 | 없음 |")
+        self.assertEqual(len(out), 1)
+        self.assertIn("예정 6", out[0].message)
+        self.assertNotIn("218", out[0].message)
+
+    def test_other_particle_is_not_the_notation(self):
+        """표기는 «의» 하나다 — 기계가 확실히 가르게 좁힌다."""
+        self.assertEqual(len(self._run("| 20 | `triangle_game` 쪽 `Q-218` 을 따른다 | 없음 |")), 1)
+
+
 class TestProjectTaskFolder(unittest.TestCase):
     """`Project_Task` 가 «폴더로 나뉘어도» 세 검사가 온전한가 (2026-08-08 · 체계 §4.14).
 

@@ -149,6 +149,9 @@ skills/
 
 ## 변경이력
 
+- **2026-09-25 (2차)** — **Phase 213** 을 더했다 — `doc-impl` §4 에 «새 Phase 번호는 `--next` 가 답한다» · `doc-work` §2.2 에 가리킴 한 줄.
+  경위: [`phase_number_issue`](../../../Works/phase_number_issue/work_plan.md)<!--r980864089618-->
+
 - **2026-09-25** — **Phase 212** 를 더했다 — 신규 기능 요약 세 곳(`doc-work` §1.2 · `doc-impl` §1 · `doc-place` 1-b·§4)의 «첫 Phase» 를 규격 원문(«앞 Phase» · 층마다 나눠도 된다)에 맞췄다.
   경위: [`new_feature_phase_layout`](../../../Works/new_feature_phase_layout/work_plan.md)<!--r236076792411-->
 

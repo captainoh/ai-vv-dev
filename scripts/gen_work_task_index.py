@@ -21,6 +21,7 @@ Phase 파일에서 읽는 것
   python scripts/gen_work_task_index.py --root <저장소 루트>
   python scripts/gen_work_task_index.py --root . --check   # 갱신이 필요한지만 본다(exit 1)
   python scripts/gen_work_task_index.py --root . --doc documents/Implementation/…/hooks
+  python scripts/gen_work_task_index.py --root . --next documents/Implementation/…/hooks   # 다음 빈 Phase 번호
 """
 from __future__ import annotations
 
@@ -200,14 +201,48 @@ def _doc_roots(root: Path) -> list[Path]:
         return [root]
 
 
+def next_phase(path: Path) -> tuple[int, str]:
+    """그 Feature 의 «다음 빈» Phase 번호와 파일 이름 ([체계 §4.13.3]<!--r781179298565--> · Q-272).
+
+    🔴 번호는 «숫자로» 센다 — `ls` 의 사전순은 `phase_99` 를 끝으로 보여 이미 있는 100 을 고르게 한다.
+       2026-09-19 에 그렇게 골라 같은 이름으로 쓰자 옛 Phase 100 이 사라졌다.
+    🔴 답은 «최대 + 1» 이다 — 비어 있는 중간 번호를 메우지 않는다. 지운 번호는 재사용하지 않는다.
+    받는 경로: Feature 폴더 · 진입점(`feature_task.md`) · Phase 폴더(`feature_task/`) 어느 것이나.
+    """
+    p = Path(path)
+    if p.is_file():
+        p = p.parent                               # 진입점 → Feature 폴더
+    if p.name in {pd for pd, _ in PHASE_PAIRS}:
+        p = p.parent                               # Phase 폴더 → Feature 폴더
+    nums = [int(m.group(1)) for f in (p / pair_of(p)[0]).glob("*.md")
+            if (m := FNAME.match(f.name))]
+    n = max(nums, default=0) + 1
+    return n, f"phase_{n:02d}.md"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
     ap.add_argument("--doc", default=None,
                     help="Feature 폴더 하나만 (root 기준 상대경로). 없으면 자동 발견")
+    ap.add_argument("--next", default=None, metavar="FEATURE",
+                    help="그 Feature 의 다음 빈 Phase 번호를 답한다 — 사람이 ls 로 고르지 않는다")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+
+    if a.next is not None:
+        feat = Path(a.next) if Path(a.next).is_absolute() else root / a.next
+        if not (feat.exists()):
+            print(f"[gen_work_task] 그런 경로가 없다: {a.next}", file=sys.stderr)
+            return 2
+        n, name = next_phase(feat)
+        phase_dir = (feat.parent if feat.is_file() else feat)
+        if phase_dir.name not in {pd for pd, _ in PHASE_PAIRS}:
+            phase_dir = phase_dir / pair_of(phase_dir)[0]
+        print(f"[gen_work_task] 다음 Phase 번호 {n} · 파일 {phase_dir.relative_to(root).as_posix()}/{name}")
+        print("  그 이름은 비어 있다 — 번호는 숫자로 셌다(사전순이 아니다)")
+        return 0
 
     targets = ([t for r in _doc_roots(root) for t in find_targets(r, None)]
                if a.doc is None else find_targets(root, a.doc))

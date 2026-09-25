@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-15
+updated: 2026-09-25
 status: reviewed
 tag: t471284716543
 source:
@@ -914,6 +914,10 @@ Implementation/**/feature_task/ 를 찾는다
   └─ 진입점 feature_task.md 의 | # | Phase | 상태 | 표를 갈아 끼운다
 ```
 
+**`--next <Feature>` 는 색인을 안 만들고 «다음 빈 번호» 만 답한다** (2026-09-25 · 체계 `v8.237`) —
+같은 `FNAME` 으로 번호를 **숫자로** 뽑아 최대 + 1 과 그 경로를 찍는다. Feature 폴더 · 진입점 · Phase 폴더 어느 것이나 받는다.
+새 Phase 번호를 `ls`(사전순)로 고르다 이미 있는 이름을 덮어쓴 사고를 막는 자리다([체계 §4.13.3]<!--r781179298565-->).
+
 #### 공통 규율
 
 | 항목 | 값 |
@@ -1117,6 +1121,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-09-25** — `gen_work_task_index.py` 절에 **`--next`**(다음 빈 Phase 번호) 한 문단을 더했다(체계 `v8.237` · `Q-272`).
 
 - **2026-09-15** — **코드 표 범위를 `D54` 까지 넓혔다** — 추적 ID 를 적은 제목의 닻(`검사 D53`)과 참조 Tag(`검사 D54`)다. 경위: `doc_checker` Phase 230.
 

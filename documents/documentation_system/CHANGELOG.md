@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-25 | `v8.237` | [새 Phase 번호를 `gen_work_task_index.py --next` 가 답한다](Changelog/change_log_2026-09-25_v8.237_phase_number_next.md)<!--r271174415949--> | `042_non_chain.md` 의 [Phase분할]<!--r781179298565--> 표 · `scripts/gen_work_task_index.py` |
 | 2026-09-25 | `v8.236` | [밖 저장소의 대기열 번호를 적는 꼴을 정하고 `검사 D6` 이 건너뛰게 했다](Changelog/change_log_2026-09-25_v8.236_cross_repo_queue_ref.md)<!--r478812740514--> | `042_non_chain.md` 의 [항목닻]<!--r403408924054--> 표 · `051_checks.md` §5.6<!--r111260224460--> 의 D6 행 · `check_docs.py` D6 |
 | 2026-09-25 | `v8.235` | [`검사 D55` 가 같은 대기열 번호를 두 줄에 쓴 것을 짚는다](Changelog/change_log_2026-09-25_v8.235_d55_duplicate_queue_number.md)<!--r542723657881--> | `051_checks.md` §5.6<!--r111260224460--> 의 D55 행 · `check_docs.py` `check_queue_issue()` |
 | 2026-09-25 | `v8.234` | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법](Changelog/change_log_2026-09-25_v8.234_new_feature_phase_layout.md)<!--r600436200571--> | `042_non_chain.md` §4.8<!--r255637057060--> · §4.8.1<!--r437816781805--> · `980_glossary.md` |

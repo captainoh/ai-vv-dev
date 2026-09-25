@@ -457,6 +457,7 @@ python scripts/gen_tags.py --root <루트>                  # 사전
 
 **`Implementation/` 은 새 Phase 파일을 만들고 색인을 다시 만든다** —
 `feature_task/phase_NN.md` 를 더한 뒤 `gen_work_task_index.py` 를 돌린다.
+**번호는 같은 도구의 `--next` 가 답한다** — 고르는 법은 [doc-impl §4]<!--r211282038672--> 가 갖는다.
 **진입점의 표를 손으로 고치지 않는다** — 생성물이라 다음 실행에 덮인다(overwrite).
 
 ### 2.3 `Project_Task.md` — §1 진행 중 · §2 예정 → §3 완료로 이동 [doc-work §2.3]<!--t546520212205-->

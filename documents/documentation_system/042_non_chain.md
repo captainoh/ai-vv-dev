@@ -917,6 +917,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 | 대상 | **`Implementation/` 의 `feature_task`.** `Works/` 는 제외 — 종료되므로 자라지 않는다 |
 | 자리 | `<Feature>/feature_task/phase_NN.md` — 번호는 **Phase 번호를 옮긴 것**.<br>🔴 **한글 slug 를 붙이지 않는다** — `검사 W10` 이 파일명 영문을 요구한다. 골격만 `phase_01_skeleton.md` 다 |
 | 번호 공간 | **`NN` 은 그 Feature 안에서 유일하다**(이 문서 v8.81) — Unit·저장소 전역이 아니다.<br>🔴 **인용할 때 Feature 를 밝힌다** — `spec_layer Phase 88` 꼴(작업 원칙 [WP-29]<!--r890902799592-->) |
+| 번호를 고를 때 | `gen_work_task_index.py --root . --next <Feature>` 가 답한다(이 문서 v8.237) — 사람이 `ls` 로 고르지 않는다.<br>🔴 `ls` 는 사전순이라 `phase_99` 를 끝으로 보여 이미 있는 `phase_100` 을 고르게 하고, 같은 이름으로 쓰면 옛 Phase 가 **조용히 사라진다**(2026-09-19 실사고 · `Q-272`). 도구는 숫자로 세고 그 답은 빈 이름이다 |
 | 경계 | **Phase 개별.** 🔴 구간으로 묶지 않는다 |
 | 진입점 | `feature_task.md` — 머리글 + **Phase 색인**(번호 · 제목 · **상태**) |
 | 적용 | **전수.** Phase 수·크기와 **무관하다** |

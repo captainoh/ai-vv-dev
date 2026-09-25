@@ -956,3 +956,35 @@ def test_self_reference_is_already_in_sync_for_check(tmp_path: Path) -> None:
     _run(root)
     r = _run(root, "--check")
     assert "표기가 사전과 다르다" not in (r.stdout + r.stderr), r.stdout + r.stderr
+
+
+# ── 사전 진입점 링크의 열쇠 — 날짜만 바뀌는 되풀이 (Q-275 · 2026-09-25) ──────────
+#   🔴 템플릿이 `[문서 지도](README.md)` 를 열쇠 없이 찍으면 링크 전환이 열쇠를 붙이고,
+#      같은 실행의 사전 재생성이 되돌리며 «바뀌었다» 로 보아 오늘 날짜를 찍었다.
+_README_T = "---\ntype: readme\nupdated: 2026-09-01\nstatus: reviewed\ntag: t111111111111\n---\n\n# 문서 지도\n"
+_README_NO_T = "---\ntype: readme\nupdated: 2026-09-01\nstatus: reviewed\n---\n\n# 문서 지도\n"
+_BODY = "---\ntype: reference\nupdated: 2026-09-01\nstatus: reviewed\n---\n\n## 1. 절 [별명]<!--t222222222222-->\n"
+
+
+def test_dictionary_entry_link_carries_the_readme_key(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"README.md": _README_T, "a.md": _BODY})
+    assert _run(root).returncode == 0
+    assert "[문서 지도](README.md)<!--r111111111111-->" in _dict_of(root).read_text(encoding="utf-8")
+
+
+def test_dictionary_entry_link_stays_plain_without_readme_anchor(tmp_path: Path) -> None:
+    """닻이 없으면 붙일 번호가 없다 — 지어내지 않는다. 전환도 붙일 것이 없어 되풀이가 없다."""
+    root = _repo(tmp_path, {"README.md": _README_NO_T, "a.md": _BODY})
+    assert _run(root).returncode == 0
+    assert "| [문서 지도](README.md) |" in _dict_of(root).read_text(encoding="utf-8")
+
+
+def test_convert_links_leaves_the_dictionary_alone(tmp_path: Path) -> None:
+    """★ 되풀이가 없다 — 사전을 만든 뒤 전환을 돌려도 사전은 바이트 그대로다."""
+    root = _repo(tmp_path, {"README.md": _README_T, "a.md": _BODY})
+    assert _run(root).returncode == 0
+    before = _dict_of(root).read_bytes()
+    r = _run(root, "--convert-links")
+    assert r.returncode == 0, r.stderr
+    assert "사전 갱신" not in r.stdout
+    assert _dict_of(root).read_bytes() == before

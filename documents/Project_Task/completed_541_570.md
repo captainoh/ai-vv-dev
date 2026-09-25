@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 565 | 2026-09-25 | [사전이 내용 변화 없이 날짜만 바뀌던 되풀이를 멎게 했다](completed_541_570/entry_2026-09-25_dictionary_date_flip.md)<!--r405213542135--> | — |
 | 564 | 2026-09-25 | [새 Phase 번호를 `gen_work_task_index.py --next` 가 답하게 하고 판을 `v8.237` 로 올렸다](completed_541_570/entry_2026-09-25_phase_number_next.md)<!--r254371098889--> | — |
 | 563 | 2026-09-25 | [밖 저장소의 대기열 번호를 적는 꼴을 정하고 `검사 D6` 이 건너뛰게 해 판을 `v8.236` 으로 올렸다](completed_541_570/entry_2026-09-25_cross_repo_queue_ref.md)<!--r170775857248--> | — |
 | 562 | 2026-09-25 | [`검사 D55` 가 같은 대기열 번호를 두 줄에 쓴 것을 짚게 하고 판을 `v8.235` 로 올렸다](completed_541_570/entry_2026-09-25_d55_duplicate_queue_number.md)<!--r837420115713--> | — |

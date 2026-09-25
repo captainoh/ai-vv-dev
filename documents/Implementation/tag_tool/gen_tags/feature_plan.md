@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-16
+updated: 2026-09-25
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28]
@@ -55,6 +55,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-09-25** — [Phase 47](feature_task/phase_47.md)<!--r559848403775--> — 사전 템플릿이 진입점 링크에 README 의 열쇠를 찍어, 링크 전환과 번갈아 붙였다 떼며 **날짜만 바뀌던 되풀이**를 멎게 했다(`Q-275`). 판은 올리지 않았다. `--date` 결함은 `Q-278` 로 냈다.
 
 - **2026-09-15** — [Phase 43](feature_task/phase_43.md)<!--r445389358413--> — 사전 훑기가 닻 자리의 `.md` 파일 칸도 읽는다 — 판정 쪽과 한 함수(`check_docs.anchor_spot_files`)다. 심기는 그대로 `documents/` 만 돈다 · `v8.222`.
 

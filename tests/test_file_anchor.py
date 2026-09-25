@@ -56,10 +56,10 @@ def test_plant_all_skips_module_excerpts(tmp_path: Path) -> None:
 # ── 보존 ─────────────────────────────────────────────────────────────
 def test_dictionary_header_keeps_its_anchor() -> None:
     """🔴 사전의 머리는 «통짜 템플릿» 이라 그냥 두면 닻이 다음 실행에 사라진다."""
-    head = G.HEADER.format(date="2026-08-23", readme="README.md",
+    head = G.HEADER.format(date="2026-08-23", readme="README.md", readme_key="",
                            spec="x.md", tagline="tag: t770415503388\n")
     assert re.search(r"^tag: t770415503388$", head, re.M)
-    bare = G.HEADER.format(date="2026-08-23", readme="README.md",
+    bare = G.HEADER.format(date="2026-08-23", readme="README.md", readme_key="",
                            spec="x.md", tagline="")
     assert "tag:" not in bare
 

@@ -92,7 +92,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [문서 지도]({readme}) |
+| **진입점** | [문서 지도]({readme}){readme_key} |
 | **성격** | **생성물** — `gen_tags.py` 가 만든다. **사람 칸 셋만** 손으로 쓴다(체계 §5.5) |
 
 > **규격은 {spec} 가 갖는다.**
@@ -350,7 +350,13 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     spec = (f"[체계 §5.3.1]({fix(spec_rel)})"
             if spec_rel and base is not None and (base / spec_rel).is_file()
             else "`체계 §5.3.1`")
-    head = HEADER.format(date=date, readme=fix("README.md"), spec=spec,
+    # 🔴 진입점 링크도 «열쇠» 를 찍는다 (Q-275 · 2026-09-25) — 링크 규격을 생성물도 따른다.
+    #    열쇠 없이 찍으면 링크 전환이 붙이고 이 재생성이 떼어, 내용은 같은데 날짜만 바뀌었다.
+    #    README 에 파일 닻이 없으면 붙일 번호가 없다 — 지어내지 않는다(전환도 붙일 것이 없다).
+    readme_key = next((a["num"] for a in anchors
+                       if a.get("is_file") and a.get("file") == "README.md"), "")
+    head = HEADER.format(date=date, readme=fix("README.md"),
+                         readme_key=f"<!--r{readme_key}-->" if readme_key else "", spec=spec,
                          tagline=("tag: " + tag + chr(10)) if tag else "")
     return head + NL + body + NL
 
@@ -459,6 +465,14 @@ def external_entries(root: Path) -> list[dict]:
     return sorted(out, key=lambda x: (x["origin"], x["alias"], x["num"]))
 
 
+def _readme_key(readme: Path) -> str:
+    """README 의 파일 닻 번호 — 없으면 빈 글. 밖 캐시 머리의 진입점 열쇠에 쓴다(Q-275)."""
+    if not readme.is_file():
+        return ""
+    m = re.search(r"^tag: t(\d{12,})", read_doc(readme), re.M)
+    return m.group(1) if m else ""
+
+
 EXT_HEADER = """---
 type: tag_external
 updated: {date}
@@ -469,7 +483,7 @@ status: reviewed
 
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [문서 지도](README.md) |
+| **진입점** | [문서 지도](README.md){readme_key} |
 | **성격** | **생성물** — `gen_tags.py --external` 이 만든다. 손으로 고치지 않는다 |
 
 > **다른 저장소의 번호를 담는다.** 이 루트 «밖» 을 가리키는 항목만 실린다.
@@ -491,7 +505,9 @@ def build_external(root: Path, date: str) -> tuple[Path, int, bool]:
         rows.append(f"| {a['alias']} | `{a['num']}` | {a['origin']} | "
                     f"{a['file']} | {sec} |")
     body = NL.join(rows) if items else "**담을 밖 번호가 없다.**"
-    text = EXT_HEADER.format(date=date) + NL + body + NL
+    # 🔴 진입점 링크에 열쇠를 찍는다 — 사전 템플릿과 같은 까닭이다(Q-275).
+    key = _readme_key(root / DOCS / "README.md")
+    text = EXT_HEADER.format(date=date, readme_key=f"<!--r{key}-->" if key else "") + NL + body + NL
     out = root / DOCS / EXT_INDEX
     old = read_doc(out) if out.is_file() else ""
     changed = old != text

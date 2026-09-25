@@ -1707,9 +1707,28 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             break                                  # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
         ok.add(n)
         nxt += 1
+    # 🔴 같은 번호를 두 줄에 쓰면 «둘째 줄부터» 운다 ([SDD_RM §21.3]<!--r234337271269--> · Q-277).
+    #    이어짐 판정은 번호를 집합으로 다뤄 중복을 함께 받는다 — 그래서 따로 센다.
+    #    처음 줄은 이어짐 판정에 맡긴다. 되돌아간 번호(≤ 발급 최대)는 이미 줄마다 우므로 뗀다.
+    first: dict[int, int] = {}
+    dup: dict[int, int] = {}                   # 둘째 이후 줄 → 먼저 쓴 줄
+    for i, n in fresh:
+        if n <= top:
+            continue
+        if n in first:
+            dup[i] = first[n]
+        else:
+            first[n] = i
     rel = str(task.relative_to(root)).replace(os.sep, "/")
     out: list[Finding] = []
     for i, n in fresh:
+        if i in dup:
+            out.append(Finding(
+                "D55", rel, i,
+                f"같은 대기열 번호를 두 번 발급했다 — Q-{n} (먼저 쓴 줄 {dup[i]})",
+                f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
+                "한 번호를 두 항목이 나눠 가지면 닫을 때 닻 승계가 한쪽만 된다 (SDD_RM §21.3)"))
+            continue
         if n in ok:
             continue
         how = "건너뛰었다" if n > top else "되돌아갔다"

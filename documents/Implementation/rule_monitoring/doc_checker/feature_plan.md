@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-17
+updated: 2026-09-25
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-25** — [Phase 239](feature_task/phase_239.md)<!--r926655923146--> — `검사 D55` 가 한 변경에서 같은 대기열 번호를 두 줄에 쓴 것을 **둘째 줄부터** 짚는다(`DD-RM-57` · `v8.235`). `implements` 는 그대로다. 🔴 이 목록에 Phase 237·238 이 빠져 있다 — 그 Phase 들이 계획서를 안 고쳤다(2026-09-25 발견 · 채우지 않았다)
 
 - **2026-09-17** — [Phase 236](feature_task/phase_236.md)<!--r681089036758--> — 경고 기준선이 저장소 «상태»(`검사 D46`)를 계산하지 않는다(`STATE_CODES`). 세는 자리와 읽는 자리 둘 다에서 거른다 — 이행 중에 굳은 값이 다음 밀림을 삼켰다.
 

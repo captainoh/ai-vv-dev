@@ -146,6 +146,60 @@ def test_되돌아간_번호가_뒤의_정상_번호를_막지_않는다(tmp_pat
     assert len(out) == 1 and "Q-3 " in out[0].message and "되돌아갔다" in out[0].message
 
 
+def test_같은_번호를_두_줄에_쓰면_둘째가_운다(tmp_path):
+    """★ Q-277 — 이어짐 판정이 번호를 집합으로 다뤄 중복을 함께 받았다(SDD_RM §21.3).
+
+    닻이 다른 경우다 — 번호를 두 번 발급받은 꼴. `검사 D15` 는 «별명 겹침» 으로 보지만
+    경고 기준선이 흡수해 요약이 조용했다(2026-09-25 실측).
+    """
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(12, "444444444444"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    first = next(i for i, l in enumerate(task.read_text(encoding="utf-8").splitlines(), 1)
+                 if "333333333333" in l)
+    assert out[0].line == first + 2                 # 둘째 줄이 운다 — 처음 줄은 이어짐 판정이 받는다
+    assert f"줄 {first}" in out[0].message          # 먼저 쓴 줄을 함께 알린다
+    assert "`Q-13`" in out[0].note
+
+
+def test_닻까지_같은_두_줄도_둘째가_운다(tmp_path):
+    """복사해 붙인 꼴 — 줄 글자가 같아도 «새로 쓴 줄» 은 둘이다."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(12, "333333333333"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+
+
+def test_중복이_이어짐을_막지_않는다(tmp_path):
+    """12 · 12 · 13 — 둘째 12 만 운다. 13 은 이어진 번호로 받는다."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(12, "444444444444"))
+    _add(task, _row(13, "555555555555"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+
+
+def test_셋_중복은_둘째와_셋째가_운다(tmp_path):
+    task = _seed(tmp_path, BASE)
+    for num in ("333333333333", "444444444444", "555555555555"):
+        _add(task, _row(12, num))
+    out = _run(tmp_path)
+    assert len(out) == 2 and all("두 번" in f.message for f in out)
+
+
+def test_되돌아간_번호의_중복은_겹쳐_울리지_않는다(tmp_path):
+    """발급 최대 이하는 이미 줄마다 «되돌아갔다» 로 운다 — 중복으로 한 번 더 울리지 않는다."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(3, "333333333333"))
+    _add(task, _row(3, "444444444444"))
+    out = _run(tmp_path)
+    assert len(out) == 2 and all("되돌아갔다" in f.message for f in out)
+
+
 def _next_queue(root: Path) -> int:
     """발급 입구(`gen_tags.py --next-queue`)가 답한 다음 번호 — 사람이 부르는 그대로 부른다."""
     r = subprocess.run(

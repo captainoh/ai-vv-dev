@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-22
+updated: 2026-09-25
 status: reviewed
 tag: t781654988330
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 561 | 2026-09-25 | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법을 규격에 적고 판을 `v8.234` 로 올렸다](completed_541_570/entry_2026-09-25_new_feature_phase_layout.md)<!--r760337552528--> | — |
 | 560 | 2026-09-22 | [`검사 D55` 가 한 변경에서 이어 낸 대기열 번호를 받게 하고 판을 `v8.233` 으로 올렸다](completed_541_570/entry_2026-09-22_d55_consecutive_queue_numbers.md)<!--r945585881413--> | — |
 | 559 | 2026-09-22 | [덮어써져 사라진 Phase 100 을 되살려 죽은 참조 둘을 풀었다](completed_541_570/entry_2026-09-22_phase_100_restored.md)<!--r412008277596--> | — |
 | 558 | 2026-09-22 | [자리 판정 규칙이 신규 기능을 다루게 했다](completed_541_570/entry_2026-09-22_placement_judgment_gaps.md)<!--r826009702604--> | — |

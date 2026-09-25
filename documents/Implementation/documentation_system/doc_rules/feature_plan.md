@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-22
+updated: 2026-09-25
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28]
@@ -65,6 +65,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-25** — [Phase 173](feature_task/phase_173.md)<!--r206536000444--> — §4.8 신규 기능 노트에 «사슬을 세우는 Phase» 를 짜는 법 둘(층마다 나눠도 된다 · 합격선의 실측은 요구 Phase 앞머리와 `Analysis/`) · §4.8.1 한 칸. `implements` 는 그대로다 — 새 설계 항목이 없다. 경위: [`new_feature_phase_layout`](../../../Works/new_feature_phase_layout/work_plan.md)<!--r236076792411-->
 
 - **2026-09-22 (2차)** — [Phase 172](feature_task/phase_172.md)<!--r939547275787--> — 덮어써져 사라진 Phase 100 을 이력에서 바이트 그대로 되살렸다. 죽은 참조 둘이 풀렸다(`Q-271`). 557차의 경위(«git 이력에 없다»)가 틀렸음을 바로잡았다.
 

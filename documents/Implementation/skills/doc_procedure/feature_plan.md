@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-22
+updated: 2026-09-25
 status: draft
 tag: t682138365086
 source:
@@ -148,6 +148,9 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-25** — **Phase 212** 를 더했다 — 신규 기능 요약 세 곳(`doc-work` §1.2 · `doc-impl` §1 · `doc-place` 1-b·§4)의 «첫 Phase» 를 규격 원문(«앞 Phase» · 층마다 나눠도 된다)에 맞췄다.
+  경위: [`new_feature_phase_layout`](../../../Works/new_feature_phase_layout/work_plan.md)<!--r236076792411-->
 
 - **2026-09-22** — **Phase 211** 을 더했다 — 자리 판정의 요약 세 곳(`doc-work` §1.2 · `doc-impl` §1 · `doc-place` 1-b·§4)을 규격 원문에 맞췄다.
   `source:` 에 빠져 있던 `doc-impl` 을 더했다 — 「대상」 행은 이미 갖고 있었다.

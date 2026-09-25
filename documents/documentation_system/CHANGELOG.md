@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-09-22
+updated: 2026-09-25
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-25 | `v8.234` | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법](Changelog/change_log_2026-09-25_v8.234_new_feature_phase_layout.md)<!--r600436200571--> | `042_non_chain.md` §4.8<!--r255637057060--> · §4.8.1<!--r437816781805--> · `980_glossary.md` |
 | 2026-09-22 | `v8.233` | [한 변경에서 «이어 낸» 대기열 번호는 `검사 D55` 가 받는다](Changelog/change_log_2026-09-22_v8.233_d55_consecutive_queue_numbers.md)<!--r354068609815--> | 규격 `051_checks`(§5.6 의 D55 행) · `scripts/check_docs.py`(`check_queue_issue`) · 설계 `SDD_RM` §21.3 · `tests/test_check_d55.py` |
 | 2026-09-19 | `v8.232` | [생성물의 갱신일은 그 생성기가 쓴다](Changelog/change_log_2026-09-19_v8.232_generated_doc_updated.md)<!--r738707902609--> | 규격 `050_format`(§5.2 조항) · `scripts/gen_common.py`(신설) · 생성기 여섯 · `tests/test_generated_updated.py`(신설) |
 | 2026-09-19 | `v8.231` | [절이 없는 문서는 판 번호를 «항목» 에 적는다](Changelog/change_log_2026-09-19_v8.231_sectionless_edition_mark.md)<!--r702921708646--> | 규격 `130_edition`(§13.4.1 신설) · `skills/doc-edition/SKILL.md`(함정 4) |

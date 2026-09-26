@@ -502,6 +502,7 @@ tag: t489237488650
 | `stage_drift_verdict` | [`Q-195` 판정](stage_drift_verdict/walkthrough.md)<!--r789877787728--> | 2026-09-02 |
 | `stale_banner_scope` | [노후 배너의 «범위» 를 한정한다](stale_banner_scope/walkthrough.md)<!--r643500208612--> | 2026-08-02 |
 | `stale_cleanup` | [Subagent Review: stale 배포물 정리 누락 이슈](stale_cleanup/walkthrough.md)<!--r568284025858--> | 2026-06-14 |
+| `stale_ownership` | [계획대로 되지 않은 것 — STALE 은 근거를 바꾼 변경의 몫이다](stale_ownership/walkthrough.md)<!--r746709061249--> | 2026-09-26 |
 | `stale_sweep_2026-09` | [계획대로 되지 않은 것 — STALE 쓸이 첫 회차](stale_sweep_2026-09/walkthrough.md)<!--r324084440560--> | 2026-09-18 |
 | `stale_sweep_2026-09_r2` | [계획대로 되지 않은 것 — STALE 쓸이 2회차](stale_sweep_2026-09_r2/walkthrough.md)<!--r926333776728--> | 2026-09-26 |
 | `staleness_backlog_sweep` | [신선도 적체 걷기](staleness_backlog_sweep/walkthrough.md)<!--r179418789907--> | 2026-09-16 |

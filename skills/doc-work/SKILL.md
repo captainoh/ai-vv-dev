@@ -638,20 +638,29 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 #   1) 🔴 «근거» 의 diff 를 «먼저» 본다   git diff <근거 파일>
 #   2) 그 문서를 열어 대조한다
 #   3) 고치거나 「고칠 것 없음」을 판정한다
-python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루트> --update   # 그 «뒤에»
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <문서> --source <근거> --update   # 그 «뒤에» — 읽은 쌍만
 ```
 
 **1번을 건너뛰지 않는다.** 해시는 *"바뀌었다"* 만 말하고 «무엇이» 바뀌었는지는 안 준다.
 문서만 읽으면 고칠 것을 기억에 의존하게 되고, 그러면 **일부만 고친다.**
 
-**남의 STALE 이 섞여 있으면 `--file` 로 «내 것만» 찍는다** (2026-08-26 · `Q-126`).
+**«내 것» 은 «이번 변경이 근거를 바꾼 쌍» 이다 — 문서가 누구 것이든** (2026-09-26 · 종전 2026-08-26 `Q-126`).
+
+| STALE 쌍 | 누가 판정하나 |
+|---|---|
+| **◆ 이번 변경이 근거를 바꿨다** — 보고가 ◆ 로 가른다 | **이 변경에서 다 판정한다.** 🔴 **«몫 아님» 도 판정이다** — 근거 diff 를 읽고 내린 것이면 찍는다 |
+| 근거가 이번 변경 **밖**에서 바뀌었다 — 다른 세션 · 지난 커밋 | 두어도 된다 — `--file` 이 막으려던 «두 세션» 경우다. STALE 쓸이 회차(`Q-270`)가 거둔다 |
+
+**종전 문장 *«남의 STALE 이 섞여 있으면 «내 것만» 찍는다»* 가 «내 문서만» 으로 읽혔다** —
+근거를 바꾼 세션이 그 근거에 매달린 **남의 문서**를 남겼다(2회차 쓸이: 근거 변경 커밋 12개 중 8개 ·
+[경위](../../documents/Works/stale_ownership/work_plan.md)<!--r144463480978-->).
 
 ```bash
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <내 문서> --update
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <문서> --update
 
 # 🔴 그 문서의 근거가 «둘 이상» 바뀌었는데 하나만 읽었다면 — 그 하나만 찍는다
 python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> \
-       --file <내 문서> --source <읽은 근거> --update
+       --file <문서> --source <읽은 근거> --update
 ```
 
 **«읽은 것만 찍는다»** — 전량 `--update` 는 남의 문서에도 검토 도장을 찍는다.

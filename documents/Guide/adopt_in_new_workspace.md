@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-07
+updated: 2026-09-26
 status: draft
 tag: t915970382932
 source:
@@ -342,11 +342,13 @@ python ...\scripts\check_docs.py --root <project> --metrics        # (2) 그 저
 
 ```powershell
 python ...\scripts\check_doc_staleness.py --root <project>            # (1) 먼저 «읽는다»
-python ...\scripts\check_doc_staleness.py --root <project> --update   # (2) 그 뒤에만
+python ...\scripts\check_doc_staleness.py --root <project> --update   # (2) 그 뒤에만 — 첫 기준선이라 전량이다
 python ...\scripts\check_docs.py --root <project> --update-baseline   # 경고 래칫
 ```
 
 순서를 뒤집으면 「거짓 신선」이다 — [adopt_in_new_workspace §5]<!--r960270197755--> 가 같은 것을 다시 짚는다.
+**전량 `--update` 는 첫 기준선에서만이다** — 그 뒤로는 `--file <문서> --source <근거> --update` 로 **읽은 쌍만** 찍는다(2026-09-26).
+보고의 **◆ 표시**가 *«이번 변경이 근거를 바꾼 쌍»* — 그 변경에서 판정할 «내 것» 이다.
 
 ---
 
@@ -403,6 +405,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-09-26** — 기준선 절에 한 줄 — 전량 `--update` 는 첫 기준선에서만이고, 그 뒤로는 `--file` · `--source` 로 읽은 쌍만 찍는다 · 보고의 ◆ 가 «내 것» 이다(`relation_checkers` Phase 227).
 
 - **2026-09-07** — **§4-3 의 열쇠를 셋 → 넷으로 넓혔다** — `doc_system_version` 이 빠져 있었다.
   🔴 **축이 하나 더 있었다** — 앞 셋은 «사실» 이라 안 두면 기본값이 «틀리고»,

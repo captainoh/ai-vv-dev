@@ -28,7 +28,7 @@ source:
 - 변경 계약 `check_change_contract.py` — 공통/고유 2층 · 엔진 **0.4.0**(2026-09-26)
 - 조건 넷 — `files` · `symbols`/`content` · `content_re` · **`removed_re`**(사라진 것)
 - 대상 — `then.path` 외에 **`from_trigger`**(트리거마다 대상) · **`has`**(대상의 지금 내용이 가리키나) — 2026-09-26
-- 신선도 `check_doc_staleness.py` — 사다리 **3단**(추적·규격·거짓 신선)
+- 신선도 `check_doc_staleness.py` — 사다리 **3단**(추적·규격·거짓 신선) · 🆕 이번 변경이 근거를 바꾼 STALE 을 ◆ «내 것» 으로 가른다(2026-09-26)
 - `STALE` 이 «`source:` 도 보라» 고 함께 말한다(체계 v8.17)
 - 2단 — 같은 문서 **N회 연속** 감지. **사건 트리거**로 남겼다
 
@@ -288,6 +288,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — [Phase 227](feature_task/phase_227.md)<!--r639982190143--> — 신선도 보고가 «이번 변경이 근거를 바꾼 쌍» 을 ◆ 로 가르고(`stale_changed`) · `check_all` 끝 안내문이 전량 `--update` 대신 `--file` · `--source` 를 가리킨다. `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다. 경위: [`stale_ownership`](../../../Works/stale_ownership/work_plan.md)<!--r144463480978-->
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 16건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

@@ -683,6 +683,8 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
         STALE     해시가 다르다 — 근거가 그 뒤에 바뀌었다
         MISSING   근거 파일이 사라졌다
         UNTRACKED 새로 선언됐는데 기준선에 없다
+  ├─ STALE 이 있으면 changed_sources()  이번 변경이 근거를 바꾼 쌍을 stale_changed 로 가른다
+  │                                     보고에 ◆ «내 것» · git 이 답하지 못하면 가르지 않는다 (2026-09-26)
   └─ STALE 이나 MISSING 이 있으면 exit 1   (UNTRACKED 는 exit 0)
 ```
 
@@ -1125,6 +1127,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — 신선도 «호출 순서» 에 `changed_sources()` 한 줄 — 이번 변경이 근거를 바꾼 STALE 을 ◆ 로 가른다(`relation_checkers` Phase 227).
 
 - **2026-09-26** — 변경 계약 «완료 판정» 에 `then.has`(`done_has`)와 «파일 단위» 한계의 예외를 한 줄씩 적었다(엔진 `0.4.0` · `relation_checkers` Phase 226).
 

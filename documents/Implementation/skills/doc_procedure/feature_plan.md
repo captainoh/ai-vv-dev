@@ -149,6 +149,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-26 (2차)** — [Phase 215](feature_task/phase_215.md)<!--r752008863871--> — `doc-work` §2.7 이 «내 것» 을 «이번 변경이 근거를 바꾼 쌍» 으로 정한다(문서가 누구 것이든 · «몫 아님» 도 판정) · 첫 코드 블록의 전량 `--update` 를 `--file` · `--source` 로 · `doc-verify` 에 ◆ 의 뜻 한 줄. 경위: [`stale_ownership`](../../../Works/stale_ownership/work_plan.md)<!--r144463480978-->
+
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 11건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
   - [Phase 15](feature_task/phase_15.md)<!--r480269000864--> — 사슬 층별 skill 셋을 들이고 순서를 장치로 만들었다 (2026-08-23)

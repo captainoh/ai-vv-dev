@@ -204,6 +204,40 @@ def who_uses(root: Path, scan_dirs: list[str], targets: list[str]) -> int:
     return 0
 
 
+def changed_sources(root: Path) -> set[str] | None:
+    """이번 변경(미커밋 · 추적 안 된 새 파일)이 바꾼 파일 — **`root` 기준** 상대경로.
+
+    🔴 «내 것» 을 가르는 재료다 (2026-09-26 · [SDD_RM §4.2]<!--r317732756789-->).
+       `--file` 의 «읽은 것만 찍는다» 가 «내 문서만» 으로 읽혀, 근거를 바꾼 세션이
+       그 근거에 매달린 남의 문서를 판정하지 않고 남겼다(2회차 쓸이: 12 커밋 중 8).
+    🔴 목록을 두 벌로 구하지 않는다 — 계약 엔진의 `changed_files()` 를 쓴다.
+       그 목록은 저장소 꼭대기 기준이라, 하위 문서 루트(`--all-roots`)면 앞머리를 벗긴다.
+    🔴 git 을 못 쓰면 `None` — 재료가 없을 때 틀린 표시를 달지 않는다.
+    """
+    try:
+        from check_change_contract import _git, changed_files  # noqa: PLC0415
+    except (ImportError, SystemExit):               # PyYAML 이 없으면 엔진이 SystemExit 을 낸다
+        return None
+    top = _git(root, "rev-parse", "--show-toplevel").strip()
+    if not top:
+        return None
+    try:
+        prefix = root.resolve().relative_to(Path(top).resolve()).as_posix()
+    except ValueError:
+        return None
+    files = changed_files(Path(top).resolve(), None)
+    if prefix in ("", "."):
+        return set(files)
+    head = prefix + "/"
+    return {f[len(head):] for f in files if f.startswith(head)}
+
+
+def _is_changed(src: str, changed: set[str]) -> bool:
+    """그 근거가 이번 변경에 있나 — 폴더 근거면 «그 안의 파일» 이 있나."""
+    s = src.rstrip("/")
+    return s in changed or any(f.startswith(s + "/") for f in changed)
+
+
 def load_baseline(path: Path) -> dict:
     if not path.is_file():
         return {}
@@ -315,6 +349,14 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
             else:
                 findings["ok"].append((doc, s))
 
+    # «내 것» — 이번 변경이 근거를 바꾼 STALE 쌍 (2026-09-26). 판정·종료 코드는 그대로다.
+    #  🔴 STALE 이 없으면 git 을 부르지 않는다 — 조용한 날에 값을 치르지 않는다.
+    if findings["stale"]:
+        changed = changed_sources(root)
+        if changed is not None:
+            findings["stale_changed"] = [(d, s) for d, s in findings["stale"]
+                                         if _is_changed(s, changed)]
+
     if as_json:
         print(json.dumps(findings, ensure_ascii=False, indent=2))
     else:
@@ -346,8 +388,15 @@ def _print_report(f: dict) -> None:
         print("[신선도] source: 프런트매터를 가진 문서가 없음(추적 대상 0).")
         return
     print(f"[신선도] OK {len(f['ok'])} · STALE {len(f['stale'])} · MISSING {len(f['missing'])} · UNTRACKED {len(f['untracked'])}")
+    mine = set(f.get("stale_changed") or [])
+    if mine:
+        # 🔴 «내 것» 을 먼저 말한다 — 남의 것과 섞이면 제 것이 안 보였다(2026-09-26).
+        print(f"  ◆ 그중 이번 변경이 근거를 바꾼 것 {len(mine)} — «내 것» 이다: 이 변경에서 판정하고 찍는다"
+              "(«몫 아님» 도 판정이다)")
     for doc, s in f["stale"]:
-        print(f"  ⚠ STALE     {doc}\n              ← 근거 변경됨: {s} (문서 재검토·갱신 후 --update)")
+        tag = "◆ 이번 변경" if (doc, s) in mine else "근거 변경됨"
+        print(f"  ⚠ STALE     {doc}\n              ← {tag}: {s}"
+              f" (재검토 후 --file {doc} --source {s} --update)")
     for doc, s in f["missing"]:
         print(f"  ✗ MISSING   {doc}\n              ← 근거 없음: {s} (경로 오타 또는 삭제)")
     for doc, s in f["untracked"]:

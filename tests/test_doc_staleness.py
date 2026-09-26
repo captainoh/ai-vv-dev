@@ -19,6 +19,8 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -370,6 +372,112 @@ source:
             with contextlib.redirect_stdout(buf):
                 self._stamp(r, ["scripts/engine.py"])
             self.assertNotIn("거짓 신선", buf.getvalue())
+
+
+# ── «내 것» — 이번 변경이 근거를 바꾼 STALE 쌍 (2026-09-26 · Phase 227) ─────────────────
+#  🔴 짝으로 둔다 — V1(내 것)만 두면 표시를 모든 STALE 에 달아도 초록이다. V2 가 그 판정선이다.
+HAVE_GIT = shutil.which("git") is not None
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=str(root), capture_output=True, check=False)
+
+
+def _git_init(root: Path) -> None:
+    _git(root, "init", "-q")
+    _git(root, "config", "user.email", "t@example.com")
+    _git(root, "config", "user.name", "t")
+
+
+def _commit(root: Path) -> None:
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "c")
+
+
+def _json(root: Path, baseline: Path) -> dict:
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        S.run(root, ["documents"], baseline, update=False, as_json=True)
+    return json.loads(buf.getvalue())
+
+
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — «이번 변경» 은 git 이 답한다")
+class ChangedByThisChange(unittest.TestCase):
+    """마감 때 «내 것» 이 남의 것과 섞여 안 보였다 — 2회차 쓸이의 근거 변경 커밋 12개 중 8개."""
+
+    DOC_DIR = "---\ntype: sdd\nupdated: 2026-09-26\nstatus: reviewed\nsource:\n  - scripts/\n---\n\n# 폴더 근거\n"
+
+    def test_V1_uncommitted_source_change_is_mine(self):
+        """정탐 — 근거를 고치고 커밋하지 않았으면 그 쌍이 «내 것» 이다."""
+        with Repo() as r:
+            _git_init(r.root)
+            r.snapshot()
+            _commit(r.root)
+            r.src.write_bytes(b"x = 2\n")
+            out = _json(r.root, r.baseline)
+            self.assertEqual(out["stale_changed"], [["documents/design.md", "scripts/engine.py"]])
+
+    def test_V2_committed_source_change_is_not_mine(self):
+        """🔴 판정선 — 근거가 «지난 커밋» 에서 바뀌었으면 STALE 이지만 내 것이 아니다."""
+        with Repo() as r:
+            _git_init(r.root)
+            r.snapshot()
+            _commit(r.root)
+            r.src.write_bytes(b"x = 2\n")
+            _commit(r.root)
+            out = _json(r.root, r.baseline)
+            self.assertEqual(len(out["stale"]), 1, "STALE 자체는 그대로 떠야 한다")
+            self.assertEqual(out["stale_changed"], [], "이번 변경 밖의 쌍에 «내 것» 표시가 붙었다")
+
+    def test_V3_dir_source_counts_files_inside(self):
+        """폴더 근거 — 그 안의 파일이 이번 변경에 있으면 내 것이다."""
+        with Repo() as r:
+            r.doc.write_bytes(self.DOC_DIR.encode("utf-8"))
+            _git_init(r.root)
+            r.snapshot()
+            _commit(r.root)
+            r.src.write_bytes(b"x = 2\n")
+            out = _json(r.root, r.baseline)
+            self.assertEqual(out["stale_changed"], [["documents/design.md", "scripts/"]])
+
+    def test_V5_sub_root_paths_are_root_relative(self):
+        """하위 문서 루트 — 바뀐 파일 목록(저장소 꼭대기 기준)을 그 루트 기준으로 맞춘다."""
+        with tempfile.TemporaryDirectory() as td:
+            root = MultiRoot()._repo(td)
+            _git_init(root)
+            S.run_all_roots(root, ["documents"], update=True, as_json=False)
+            _commit(root)
+            (root / "unit/scripts/worker.py").write_bytes(b"y = 2\n")
+            sub = root / "unit"
+            out = _json(sub, sub / "documents/.doc_provenance.json")
+            self.assertEqual(out["stale_changed"], [["documents/design.md", "scripts/worker.py"]])
+
+    def test_report_names_mine_first(self):
+        """사람이 읽는 보고 — 요약 한 줄과 줄마다의 표시."""
+        with Repo() as r:
+            _git_init(r.root)
+            r.snapshot()
+            _commit(r.root)
+            r.src.write_bytes(b"x = 2\n")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                S.run(r.root, ["documents"], r.baseline, update=False, as_json=False)
+            text = buf.getvalue()
+            self.assertIn("이번 변경이 근거를 바꾼 것 1", text)
+            self.assertIn("◆ 이번 변경: scripts/engine.py", text)
+            self.assertIn("--file documents/design.md --source scripts/engine.py --update", text)
+
+
+class NoGitNoMark(unittest.TestCase):
+    """V4 — git 이 답하지 못하면 표시 없이 종전 보고와 같다."""
+
+    def test_V4_no_git_no_key(self):
+        with Repo() as r:                              # git init 하지 않는다
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            out = _json(r.root, r.baseline)
+            self.assertEqual(len(out["stale"]), 1)
+            self.assertNotIn("stale_changed", out, "재료가 없는데 «내 것» 을 갈랐다")
 
 
 if __name__ == "__main__":

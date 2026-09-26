@@ -490,7 +490,8 @@ def main() -> int:
         print("     경고라 위 요약에는 «통과» 로 보인다 — 무엇을 어떻게 두나는 doc-seed §4")
 
     print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
-    print("     신선도  check_doc_staleness.py --update")
+    # 🔴 전량 --update 를 권하지 않는다 (2026-09-26) — 읽은 쌍만 찍는 부분 갱신과 반대였다.
+    print("     신선도  check_doc_staleness.py --file <문서> --source <근거> --update   (읽은 쌍만 · ◆ 표시는 «내 것»)")
     print("     경고    check_docs.py --update-baseline   (경고가 «늘었는지» 를 잡는다)")
     print("     읽지 않고 갱신하면 «거짓 신선» 이 된다 — 검증이 아니라 우회다.")
     return worst

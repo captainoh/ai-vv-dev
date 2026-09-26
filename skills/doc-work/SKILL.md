@@ -652,6 +652,8 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <문서> --source <근거> --update   # 그 «뒤에» — 읽은 쌍만
 ```
 
+**`<문서>` · `<근거>` 는 «루트 기준» 경로다** — ◆ 안내문이 주는 그대로 쓰면 되고, 저장소 밖에서 쳐도 된다(2026-09-26 · `Q-282`).
+
 **1번을 건너뛰지 않는다.** 해시는 *"바뀌었다"* 만 말하고 «무엇이» 바뀌었는지는 안 준다.
 문서만 읽으면 고칠 것을 기억에 의존하게 되고, 그러면 **일부만 고친다.**
 

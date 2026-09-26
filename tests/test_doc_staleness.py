@@ -262,6 +262,75 @@ class PartialUpdate(unittest.TestCase):
             self.assertEqual(rc, 2, "대상이 아니면 거절한다")
 
 
+@contextlib.contextmanager
+def _cwd(path: Path):
+    old = Path.cwd()
+    import os
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(old)
+
+
+class FileResolvesAgainstRoot(unittest.TestCase):
+    """Q-282 — `--file` 을 «루트 기준» 으로 먼저 푸는가 (Phase 228).
+
+    🔴 ◆ 안내문은 루트 기준 경로를 준다. 종전에는 현재 폴더 기준으로만 풀어
+       저장소 밖에서 안내대로 치면 `relative_to` 가 오류 추적으로 죽었다(2026-09-26 실사고).
+    🔴 현재 폴더 기준은 «뒤» 로 남았다 — 저장소 안에서 치던 명령은 결과가 같아야 한다.
+    """
+
+    def _stamp(self, r: "Repo", only: str, sources=None) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = S.run(r.root, ["documents"], r.baseline, update=True, as_json=False,
+                       only=only, only_sources=sources)
+        return rc, out.getvalue()
+
+    def test_root_relative_path_from_another_folder(self):
+        with Repo() as r, tempfile.TemporaryDirectory() as elsewhere:
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            with _cwd(Path(elsewhere)):
+                rc, _ = self._stamp(r, "documents/design.md")
+            self.assertEqual(rc, 0)
+            self.assertEqual(r.check(), 0, "루트 기준 경로로 찍혀 STALE 이 풀려야 한다")
+
+    def test_folder_relative_path_still_works(self):
+        with Repo() as r:
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            with _cwd(r.root / "documents"):
+                rc, _ = self._stamp(r, "design.md")
+            self.assertEqual(rc, 0, "현재 폴더 기준도 여전히 통해야 한다")
+            self.assertEqual(r.check(), 0)
+
+    def test_file_outside_root_is_one_line_and_exit_2(self):
+        with Repo() as r, tempfile.TemporaryDirectory() as elsewhere:
+            stray = Path(elsewhere) / "x.md"
+            stray.write_bytes(b"# x\n")
+            rc, out = self._stamp(r, str(stray))
+            self.assertEqual(rc, 2)
+            self.assertIn("루트 밖", out)
+            self.assertNotIn("Traceback", out)
+
+    def test_missing_file_is_one_line_and_exit_2(self):
+        with Repo() as r:
+            rc, out = self._stamp(r, "documents/nope.md")
+            self.assertEqual(rc, 2)
+            self.assertIn("찾지 못했다", out)
+
+    def test_source_notation_is_normalized(self):
+        """`./` · 역슬래시가 섞여도 선언과 맞춘다 — 경로는 풀지 않고 표기만 맞춘다."""
+        with Repo() as r:
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            rc, out = self._stamp(r, "documents/design.md", [".\\scripts\\engine.py"])
+            self.assertEqual(rc, 0, out)
+            self.assertEqual(r.check(), 0)
+
+
 class SourceScope(unittest.TestCase):
     """Q-219 — 부분 갱신의 «단위» 가 문서가 아니라 «근거» 인가 (Phase 90).
 

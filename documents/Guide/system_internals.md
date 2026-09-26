@@ -674,7 +674,8 @@ then 의 각 항목에 대해
 ```text
 run(root, scan_dirs, baseline_path, update, as_json, only=None)
   ├─ collect_source_docs(...)      scan 대상의 .md 에서 source: 를 모은다
-  ├─ --file 이면                    그 문서 하나만 남긴다 (대상이 아니면 exit 2)
+  ├─ --file 이면 resolve_in_root()  루트 기준 → 현재 폴더 기준으로 푼다 — 없거나 루트 밖이면 한 줄 + exit 2 (2026-09-26)
+  │                                 그 문서 하나만 남긴다 (대상이 아니면 exit 2) · --source 는 norm_source() 로 표기만 맞춘다
   ├─ --update 면
   │     ├─ --file 과 함께면          «기존 기준선을 읽어» 그 문서만 갈아 끼운다
   │     └─ 아니면                    지금 해시를 통째로 기록한다     write_bytes 로 쓴다
@@ -1127,6 +1128,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — §4.9 호출 순서에 `--file` 을 루트 기준으로 푸는 `resolve_in_root()` 와 `--source` 표기를 맞추는 `norm_source()` 를 적었다 — [relation_checkers Phase 228](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_228.md)<!--r208888060461-->
 
 - **2026-09-26 (2차)** — 신선도 «호출 순서» 에 `changed_sources()` 한 줄 — 이번 변경이 근거를 바꾼 STALE 을 ◆ 로 가른다(`relation_checkers` Phase 227).
 

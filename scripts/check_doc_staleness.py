@@ -272,6 +272,39 @@ def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool)
     return rc
 
 
+def resolve_in_root(root: Path, given: str) -> tuple[str | None, str]:
+    """`--file` 을 «루트 상대» 문자열로 푼다. 반환은 (상대경로, 못 풀었을 때의 사유).
+
+    🔴 루트 기준이 «먼저» 다 (Q-282 · 2026-09-26) — ◆ 안내문이 루트 기준 경로를 준다.
+       종전에는 현재 폴더 기준으로만 풀어, 저장소 밖에서 안내대로 치면 오류 추적으로 죽었다.
+    🔴 현재 폴더 기준은 «뒤» 로 남긴다 — 저장소 안에서 치던 명령은 두 기준이 같은 파일을 가리켜 결과가 같다.
+    """
+    p = Path(given)
+    base = root.resolve()                  # 🔴 견주는 쪽도 풀어 둔다 — 짧은 이름·심볼릭 링크가 섞이면 relative_to 가 어긋난다
+    for cand in ([p] if p.is_absolute() else [base / p, Path.cwd() / p]):
+        cand = cand.resolve()
+        if cand.is_file():
+            try:
+                return cand.relative_to(base).as_posix(), ""
+            except ValueError:
+                return None, f"루트 밖의 파일이다: {cand}"
+    return None, f"파일을 찾지 못했다 — 루트 기준({root / p})에도 현재 폴더 기준에도 없다: {given}"
+
+
+def norm_source(given: str, known: set[str]) -> str:
+    """`--source` 표기를 선언의 꼴로 맞춘다 — 역슬래시 · 앞의 `./` · 폴더 끝 `/` 의 있고 없음.
+
+    🔴 경로를 «풀지» 않는다 — 선언이 이미 루트 기준 문자열이라 글자로 견준다. 맞출 것은 표기뿐이다.
+    """
+    s = given.replace("\\", "/")
+    while s.startswith("./"):
+        s = s[2:]
+    for alt in (s, s.rstrip("/") + "/", s.rstrip("/")):
+        if alt in known:
+            return alt
+    return s
+
+
 def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         as_json: bool, only: str | None = None,
         only_sources: list[str] | None = None) -> int:
@@ -282,7 +315,10 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
     #    🔴 경고 기준선(.doc_warnings.json)에는 이 모드가 «없다» — 그쪽은 «총계» 라
     #       한 파일로는 판정 자체가 성립하지 않는다(`check_docs.py` 의 --file 주석).
     if only:
-        rel = Path(only).resolve().relative_to(root).as_posix()
+        rel, why = resolve_in_root(root, only)
+        if rel is None:
+            print(f"[신선도] --file {why}")
+            return 2
         if rel not in docs:
             print(f"[신선도] --file 대상이 «근거를 선언한 문서» 가 아니다: {rel}")
             print("  frontmatter 의 `source:` 가 있는 문서만 이 기준선에 오른다")
@@ -293,6 +329,7 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         #    빈 채로 지나가면 「찍었다」고 읽히는데 아무것도 안 찍힌다.
         if only_sources:
             known = set(docs[rel])
+            only_sources = [norm_source(x, known) for x in only_sources]
             unknown = [x for x in only_sources if x not in known]
             if unknown:
                 print(f"[신선도] --source 가 그 문서의 근거가 아니다: {', '.join(unknown)}")

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 574 | 2026-09-26 | [신선도 도구가 `--file` 을 루트 기준으로 풀게 했다](completed_571_600/entry_2026-09-26_staleness_file_root.md)<!--r590385357729--> | — |
 | 573 | 2026-09-26 | [Codex 가 작업공간의 저장소 폴더에서도 작업 원칙 전문을 받게 했다](completed_571_600/entry_2026-09-26_codex_repo_agents.md)<!--r603105964762--> | — |
 | 572 | 2026-09-26 | [`doc-edition` 이 «이행표 줄은 생성기가 세우고 칸만 채운다» 를 말하게 했다](completed_571_600/entry_2026-09-26_migration_table_step.md)<!--r821626332070--> | — |
 | 571 | 2026-09-26 | [배포를 생성기 «뒤» · `check_all` «앞» 에 두었다](completed_571_600/entry_2026-09-26_deploy_after_generators.md)<!--r880493478630--> | — |

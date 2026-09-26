@@ -289,6 +289,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-09-26 (3차)** — [Phase 228](feature_task/phase_228.md)<!--r208888060461--> — 신선도 도구가 `--file` 을 **루트 기준**으로 먼저 푼다 — 루트 밖이나 없는 파일은 오류 추적 대신 한 줄 + exit 2. `--source` 는 표기만 맞춘다. `Q-282` 를 닫는다
+
 - **2026-09-26 (2차)** — [Phase 227](feature_task/phase_227.md)<!--r639982190143--> — 신선도 보고가 «이번 변경이 근거를 바꾼 쌍» 을 ◆ 로 가르고(`stale_changed`) · `check_all` 끝 안내문이 전량 `--update` 대신 `--file` · `--source` 를 가리킨다. `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다. 경위: [`stale_ownership`](../../../Works/stale_ownership/work_plan.md)<!--r144463480978-->
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 16건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.

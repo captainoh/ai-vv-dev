@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-09-25
+updated: 2026-09-26
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-26 | `v8.238` | [변경 계약이 «그 Feature 계획서가 그 Phase 를 가리키나» 를 본다](Changelog/change_log_2026-09-26_v8.238_phase_plan_link_contract.md)<!--r200030524070--> | 변경 계약 엔진 `scripts/check_change_contract.py`(`0.4.0`) · 공통 계약 `documents/change_contract.common.yaml` 의 `phase-to-feature-plan` · `skills/doc-impl` §4 |
 | 2026-09-25 | `v8.237` | [새 Phase 번호를 `gen_work_task_index.py --next` 가 답한다](Changelog/change_log_2026-09-25_v8.237_phase_number_next.md)<!--r271174415949--> | `042_non_chain.md` 의 [Phase분할]<!--r781179298565--> 표 · `scripts/gen_work_task_index.py` |
 | 2026-09-25 | `v8.236` | [밖 저장소의 대기열 번호를 적는 꼴을 정하고 `검사 D6` 이 건너뛰게 했다](Changelog/change_log_2026-09-25_v8.236_cross_repo_queue_ref.md)<!--r478812740514--> | `042_non_chain.md` 의 [항목닻]<!--r403408924054--> 표 · `051_checks.md` §5.6<!--r111260224460--> 의 D6 행 · `check_docs.py` D6 |
 | 2026-09-25 | `v8.235` | [`검사 D55` 가 같은 대기열 번호를 두 줄에 쓴 것을 짚는다](Changelog/change_log_2026-09-25_v8.235_d55_duplicate_queue_number.md)<!--r542723657881--> | `051_checks.md` §5.6<!--r111260224460--> 의 D55 행 · `check_docs.py` `check_queue_issue()` |

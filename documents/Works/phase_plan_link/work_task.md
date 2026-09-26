@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-26
-status: draft
+status: closed
 tag: t775170533484
 ---
 
@@ -22,14 +22,16 @@ tag: t775170533484
 | 2 | `relation_checkers` Phase — 엔진 · 공통 규칙 · 시험 | 🟢 [Phase 226](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_226.md)<!--r725337923672--> — 엔진 `0.4.0` · 시험 77 통과 |
 | 3 | `doc_procedure` Phase — `doc-impl` §4 한 단계 | 🟢 [Phase 214](../../Implementation/skills/doc_procedure/feature_task/phase_214.md)<!--r884213206060--> — 넷 → 다섯 · 배포(`sync_all`) 후 `IT-32` 통과 |
 | 4 | 적체 소급 — 다시 재고 · 큰 셋 먼저(검토) · 나머지 열둘 | 🟢 164 → **0** — 계획서 15개에 보충 항목 162줄 · 표 칸 링크 2(`doc_checker` 180 · `edition_migration` 3). 따르는 두 저장소 4 · 14 는 그대로 |
-| 5 | 판 올림 판정(`doc-edition` §A) | ⬜ |
-| 6 | `check_all` · 마감 | ⬜ |
+| 5 | 판 올림 판정(`doc-edition` §A) | 🟢 **`v8.238`** — 검사가 새로 울 수 있다 · 쓸 수 있는 키가 늘었다. 이행 없음 |
+| 6 | `check_all` · 마감 | 🟢 `check_all` 통과 · 결과는 [walkthrough](walkthrough.md)<!--r461447569420--> |
 
 > **이 문서가 쓰는 기호**: **끝남**은 🟢 · **검토 대기**는 🟡 · **아직**은 ⬜
 
 ---
 
 ## 변경이력
+
+- **2026-09-26 (6차)** — 판을 올리고(`v8.238`) 닫았다.
 
 - **2026-09-26 (5차)** — 소급을 마쳤다(사용자 꼴 승인). 나머지 열둘에서 **제목 뽑기 규칙을 둘 고쳤다** — 상태 기호는 «앞뒤가 빈칸인 마지막 것» 에서만 자르고(제목 안의 «🟢·🟡·⬜ 정리» 를 살린다), 번호 없는 «Phase —» 머리도 벗긴다. 먼저 넣은 셋을 새 규칙으로 대조해 **다른 줄 0** 을 확인했다. 표 번호 후보 셋 중 `edition_migration` 3 만 Phase 표였다(`repo_ops` 1 · 2 는 조건 표).
 

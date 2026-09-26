@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-25
+updated: 2026-09-26
 status: draft
 tag: t682138365086
 source:
@@ -148,6 +148,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-26** — [Phase 214](feature_task/phase_214.md)<!--r884213206060--> — `doc-impl` §4 「Phase 를 닫을 때」를 넷에서 **다섯**으로 — 셋째가 «계획서 변경이력에 그 Phase 링크 한 줄» 이다. 변경 계약이 그 링크를 잰다(엔진 `0.4.0` · `relation_checkers` Phase 226). 🔴 **이 계획서의 옛 꼴(«Phase N 을 더했다» 낱말만)은 이제 안 접힌다** — 이 줄부터 링크로 적는다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
 
 - **2026-09-25 (2차)** — **Phase 213** 을 더했다 — `doc-impl` §4 에 «새 Phase 번호는 `--next` 가 답한다» · `doc-work` §2.2 에 가리킴 한 줄.
   경위: [`phase_number_issue`](../../../Works/phase_number_issue/work_plan.md)<!--r980864089618-->

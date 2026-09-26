@@ -131,8 +131,8 @@ triangle_game      34 중  14   — 대부분 Phase 1 (계획서 «최초 작성
 
 | 단계 | 자리 | Phase |
 |:-:|---|---|
-| 2 | `Implementation/rule_monitoring/relation_checkers` | 세울 때 링크한다 |
-| 3 | `Implementation/skills/doc_procedure` | 세울 때 링크한다 |
+| 2 | `Implementation/rule_monitoring/relation_checkers` | [Phase 226](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_226.md)<!--r725337923672--> |
+| 3 | `Implementation/skills/doc_procedure` | [Phase 214](../../Implementation/skills/doc_procedure/feature_task/phase_214.md)<!--r884213206060--> |
 | 4 | Feature 15개의 계획서 | **Phase 없음** — 기록 보충([§3.3]<!--r353412951543-->) |
 
 **되돌아 링크를 둔다** — 각 Phase 머리글 「조율」 행과 각 보충 항목이 이 계획서를 가리킨다.

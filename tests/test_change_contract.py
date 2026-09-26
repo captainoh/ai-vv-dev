@@ -478,14 +478,79 @@ class PhaseToFeaturePlan(unittest.TestCase):
             self.assertNotIn(self.RULE, r.fired(),
                              "Works 진척에서 깨어났다 — 트리거가 너무 넓다")
 
-    def test_plan_edited_together_clears(self):
-        """이행 — 계획서를 함께 고치면 지적이 사라진다."""
+    # ── 엔진 0.4.0 — 대상을 «트리거에서» 끌어내고 «가리키나» 를 본다 (2026-09-26 · Phase 226)
+    #  🔴 종전 시험 `test_plan_edited_together_clears` 는 계획서에 «아무 줄» 을 더해도 접히는 것을
+    #     «이행» 으로 굳혔다 — 그 성질이 곧 Phase 4건이 샌 구멍이라 V2 로 바꿨다.
+    LINK = "- [Phase 99](feature_task/phase_99.md) — 무언가\n"
+    OTHER_PLAN = "documents/Implementation/rule_monitoring/hooks/feature_plan.md"
+    OTHER_PHASE = "documents/Implementation/rule_monitoring/hooks/feature_task/phase_7.md"
+
+    def _items(self, r: "_Repo", link: bool) -> list[dict]:
+        """이 규칙의 항목 — `link` 면 «가리키나»(has) 항목, 아니면 «고쳤나» 항목."""
+        return [i for x in r._eval() if x["id"] == self.RULE
+                for i in x["items"] if bool(i.get("has")) == link]
+
+    def test_V1_frontmatter_only_does_not_clear(self):
+        """🔴 4건 재현 — 그 계획서의 frontmatter 만 고치면 링크 항목이 **남는다**."""
+        with _Repo() as r:
+            r.write(self.PLAN, "---\nupdated: 2026-09-01\n---\n# 계획\n\n본문.\n")
+            r.commit()
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.write(self.PLAN, "---\nupdated: 2026-09-26\n---\n# 계획\n\n본문.\n")
+            self.assertIn(self.RULE, r.pending(), "frontmatter 만 고쳤는데 접혔다 — 4건이 샌 구멍이다")
+            link = self._items(r, link=True)
+            self.assertEqual([i["state"] for i in link], ["todo"])
+            self.assertEqual(link[0]["needle"], "feature_task/phase_99.md")
+
+    def test_V2_plan_with_link_clears(self):
+        """이행 — 그 계획서에 이 Phase 링크 한 줄을 더하면 **둘 다 접힌다**."""
         with _Repo() as r:
             self._seed(r)
             r.write(self.PHASE, "## Phase 99 — 무언가\n")
-            r.write(self.PLAN, "# 계획\n\n본문.\n\n## 9. 이후는 조율형 Works 가 갖는다\n")
-            self.assertNotIn(self.RULE, r.pending(),
-                             "함께 고쳤는데도 지적이 남았다")
+            r.write(self.PLAN, "# 계획\n\n본문.\n\n## 변경이력\n\n" + self.LINK)
+            self.assertNotIn(self.RULE, r.pending(), "링크 한 줄을 더했는데도 지적이 남았다")
+
+    def test_V3_other_feature_plan_does_not_clear(self):
+        """🔴 남의 계획서 — 다른 Feature 계획서만 고치면 **안 접힌다**(종전 글로브는 접혔다)."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.OTHER_PLAN, "# 남의 계획\n\n" + self.LINK)
+            r.commit()
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.write(self.OTHER_PLAN, "# 남의 계획\n\n" + self.LINK + "- 한 줄 더\n")
+            link = self._items(r, link=True)
+            self.assertEqual([i["path"] for i in link], [self.PLAN], "끌어낸 대상이 그 Feature 계획서가 아니다")
+            self.assertEqual([i["state"] for i in link], ["todo"])
+            self.assertIn(self.RULE, r.pending())
+
+    def test_V4_linked_phase_edit_is_silent_on_link(self):
+        """이미 가리키는 Phase 를 고치면 **링크 항목은 조용하다** — 오타 하나에 새 링크를 요구하지 않는다.
+
+        «고쳤나»(frontmatter) 항목은 종전처럼 묻는다 — 그 계획서를 안 고쳤기 때문이다.
+        """
+        with _Repo() as r:
+            r.write(self.PLAN, "# 계획\n\n## 변경이력\n\n" + self.LINK)
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.commit()
+            r.write(self.PHASE, "## Phase 99 — 무언가 (오타 고침)\n")
+            self.assertEqual([i["state"] for i in self._items(r, link=True)], ["done_has"])
+            self.assertEqual([i["state"] for i in self._items(r, link=False)], ["todo"])
+
+    def test_V5_items_per_trigger(self):
+        """두 Feature 에 새 Phase 하나씩 — 항목이 **트리거마다** 서고 각자 자기 계획서를 본다."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.OTHER_PLAN, "# 남의 계획\n")
+            r.commit()
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.write(self.OTHER_PHASE, "## Phase 7 — 다른 것\n")
+            r.write(self.PLAN, "# 계획\n\n" + self.LINK)       # 한쪽만 가리킨다
+            link = {i["trigger"]: i for i in self._items(r, link=True)}
+            self.assertEqual(set(link), {self.PHASE, self.OTHER_PHASE})
+            self.assertEqual(link[self.PHASE]["path"], self.PLAN)
+            self.assertEqual(link[self.PHASE]["state"], "done_has")
+            self.assertEqual(link[self.OTHER_PHASE]["path"], self.OTHER_PLAN)
+            self.assertEqual(link[self.OTHER_PHASE]["state"], "todo")
 
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «사라진 것» 을 diff 로 판정한다")
@@ -577,6 +642,39 @@ class ContractHealth(unittest.TestCase):
         '      - path: documents/SyRS/000_SyRS_demo.md', '        what: x']) + chr(10)
     COMMON_SHAPES = ('rules:\n  - id: t\n    when:\n'
                      '      files: [".claude/skills/**", "documents/SDD/*.md"]\n')
+
+    # ── 엔진 0.4.0 — 끌어낸 대상의 모양 (2026-09-26 · Phase 226) ──────────────
+    @staticmethod
+    def _then(line: str) -> str:
+        return chr(10).join(['rules:', '  - id: t', '    when:', '      files: ["documents"]',
+                             '    then:', line, '        what: x']) + chr(10)
+
+    def test_from_trigger_좋은_꼴은_안_잡는다(self):
+        """🔴 짝 — 이것이 없으면 모양 검사를 넓히다 멀쩡한 규칙까지 울려도 초록이다."""
+        out = self._probe(common=self._then(
+            '      - from_trigger: "{dir}/../feature_plan.md"\n        has: "feature_task/{name}"'))
+        self.assertEqual(out, [])
+
+    def test_from_trigger_모르는_자리표시를_잡는다(self):
+        out = self._probe(common=self._then('      - from_trigger: "{feature}/feature_plan.md"'))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("모르는 자리표시", out[0])
+
+    def test_from_trigger_글로브를_잡는다(self):
+        out = self._probe(common=self._then('      - from_trigger: "{dir}/../*_plan.md"'))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("글로브", out[0])
+
+    def test_has_홀로는_잡는다(self):
+        out = self._probe(common=self._then('      - path: documents\n        has: "x"'))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("from_trigger 없이", out[0])
+
+    def test_path_와_from_trigger_함께는_잡는다(self):
+        out = self._probe(common=self._then(
+            '      - path: documents\n        from_trigger: "{dir}/x.md"'))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("함께 적었다", out[0])
 
     def _probe(self, own=None, common=None):
         d = tempfile.mkdtemp()

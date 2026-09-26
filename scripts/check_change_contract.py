@@ -38,6 +38,7 @@ import argparse
 import fnmatch
 import glob
 import json
+import posixpath
 import re
 import subprocess
 import sys
@@ -50,7 +51,8 @@ except ImportError:  # pragma: no cover
     print("PyYAML 이 필요합니다: pip install pyyaml", file=sys.stderr)
     raise SystemExit(2)
 
-ENGINE_VERSION = "0.3.0"          # 0.3.0 — when.removed_re (사라진 것을 «집합 차이» 로 본다)
+ENGINE_VERSION = "0.4.0"          # 0.4.0 — then.from_trigger · then.has (트리거마다 대상 · «가리키나»)
+#                                   0.3.0 — when.removed_re (사라진 것을 «집합 차이» 로 본다)
 #                                   0.2.0 — 공유 배포 + 공통/고유 2층 병합
 DEFAULT_CONTRACT = "documents/change_contract.yaml"
 
@@ -137,8 +139,27 @@ def _shape_notes(rules: list, root: Path, own: bool) -> list[str]:
         for k, t in enumerate(rule.get("then") or [], 1):
             if not isinstance(t, dict):
                 continue
-            if not t.get("path"):
+            ft = t.get("from_trigger")
+            if not t.get("path") and not ft:
                 out.append(f"[{label}] then {k}번째에 path 가 없다 — 무엇을 볼지 모른다")
+            # 0.4.0 — 끌어낸 대상의 모양. 틀리면 «항상 todo» 이거나 «엉뚱한 파일» 을 본다.
+            if ft and t.get("path"):
+                out.append(f"[{label}] then {k}번째에 path 와 from_trigger 를 함께 적었다 — "
+                           f"어느 쪽을 볼지 모른다")
+            for key in ("from_trigger", "has"):
+                v = t.get(key)
+                if not v:
+                    continue
+                bad = [s for s in _SLOT.findall(str(v)) if s not in TRIGGER_SLOTS]
+                if bad:
+                    out.append(f"[{label}] then {k}번째 {key} 에 모르는 자리표시 {', '.join(bad)} — "
+                               f"쓸 수 있는 것은 {' · '.join(TRIGGER_SLOTS)} 뿐이다")
+            if ft and any(c in str(ft) for c in "*?["):
+                out.append(f"[{label}] then {k}번째 from_trigger 에 글로브가 있다 — "
+                           f"대상이 하나로 정해지지 않는다")
+            if t.get("has") and not ft:
+                out.append(f"[{label}] then {k}번째에 has 가 from_trigger 없이 있다 — "
+                           f"채울 트리거가 없어 판정하지 못한다")
             if not t.get("what"):
                 out.append(f"[{label}] then {k}번째에 what 이 없다 — 짚어도 무엇을 할지 모른다")
             g = t.get("guard")
@@ -275,6 +296,68 @@ def _matches(patterns: list[str], files: list[str]) -> list[str]:
     return sorted(set(hit))
 
 
+# ── then.from_trigger · then.has (0.4.0 · 2026-09-26 · 설계 DD-RM-05 「대상을 트리거에서 끌어낸다」)
+#  🔴 then.path 는 고정 경로·글로브뿐이라 «그 트리거의 짝» 을 못 가리켰다.
+#     phase-to-feature-plan 이 아무 계획서나 · frontmatter 만 고쳐도 접혀 Phase 4건이 샜다.
+#  🔴 자리표시는 둘뿐이다 — 쓰는 규칙이 생기기 전에 늘리지 않는다.
+TRIGGER_SLOTS = ("{dir}", "{name}")
+_SLOT = re.compile(r"\{[^{}]*\}")
+DONE_STATES = ("done", "done_guess", "done_has")
+
+
+def _fill(template: str, trigger: str) -> str:
+    """자리표시를 트리거로 채운다 — `{dir}` 은 트리거의 폴더, `{name}` 은 파일 이름."""
+    d, _, n = trigger.rpartition("/")
+    return template.replace("{dir}", d or ".").replace("{name}", n)
+
+
+def _from_trigger(template: str, trigger: str) -> str:
+    """트리거마다 대상 경로를 짓는다 — 채운 뒤 `..` 을 접는다."""
+    return posixpath.normpath(_fill(template.replace("\\", "/"), trigger))
+
+
+def _path_state(root: Path, p: str, files: list[str], since: float) -> str:
+    """경로 하나의 완료 판정 — «네 갈래»(설계 DD-RM-05)."""
+    if _matches([p], files):
+        return "done"                      # git 이 '이번에 바뀜'을 확인해 줬다
+    if p.startswith("(") or "*" in p:
+        return "manual"                    # (해당 문서) 처럼 경로가 특정되지 않음
+    if not (root / p).exists():
+        return "todo"
+    if _tracked(root, p):
+        return "todo"                      # 추적 중인데 안 바뀌었다 → 진짜 미완료
+    # gitignore 대상(예: layout B 의 wiki/) — git 으로는 알 수 없어 수정 시각으로 본다
+    return "done_guess" if _mtime(root, p) >= since else "todo"
+
+
+def _trigger_items(root: Path, t: dict, trig: list[str], files: list[str]) -> list[dict]:
+    """`from_trigger` 항목을 트리거마다 하나로 편다.
+
+    🔴 `has` 는 «이번에 고쳤나» 를 묻지 않는다 — 대상의 **지금 내용**에 그 글자가 있나만 본다.
+       재고 싶은 것이 «가리키나» 이고 «고쳤나» 는 그 대리 지표였다. 그래서 이미 가리키는
+       트리거를 고칠 때는 조용하고, 새 트리거는 아직 안 가리켜졌으니 반드시 운다.
+    """
+    tmpl = str(t.get("from_trigger"))
+    if not trig:                                   # --all — 끌어낼 트리거가 없다
+        return [{**t, "path": tmpl, "state": "manual", "done": False}]
+    out = []
+    for f in trig:
+        p = _from_trigger(tmpl, f)
+        extra: dict[str, Any] = {"trigger": f}
+        if t.get("has"):
+            needle = _fill(str(t["has"]), f)
+            try:
+                body = (root / p).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                body = None
+            state = "done_has" if body is not None and needle in body else "todo"
+            extra["needle"] = needle
+        else:
+            state = _path_state(root, p, files, _mtime(root, f))
+        out.append({**t, "path": p, **extra, "state": state, "done": state in DONE_STATES})
+    return out
+
+
 def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
              force_all: bool = False) -> list[dict[str, Any]]:
     """조건에 걸린 규칙만 돌려준다. 각 then 항목에 '이미 고쳤는가'를 표시한다."""
@@ -332,19 +415,12 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
         trig_mtime = max((_mtime(root, f) for f in trig), default=0.0)
         items = []
         for t in rule.get("then") or []:
+            if t.get("from_trigger"):              # 트리거마다 대상 — 항목이 트리거 수만큼 선다
+                items += _trigger_items(root, t, trig, files)
+                continue
             p = (t.get("path") or "").replace("\\", "/")
-            if _matches([p], files):
-                state = "done"                     # git 이 '이번에 바뀜'을 확인해 줬다
-            elif p.startswith("(") or "*" in p:
-                state = "manual"                   # (해당 문서) 처럼 경로가 특정되지 않음
-            elif not (root / p).exists():
-                state = "todo"
-            elif _tracked(root, p):
-                state = "todo"                     # 추적 중인데 안 바뀌었다 → 진짜 미완료
-            else:
-                # gitignore 대상(예: layout B 의 wiki/) — git 으로는 알 수 없어 수정 시각으로 본다
-                state = "done_guess" if _mtime(root, p) >= trig_mtime else "todo"
-            items.append({**t, "path": p, "state": state, "done": state in ("done", "done_guess")})
+            state = _path_state(root, p, files, trig_mtime)
+            items.append({**t, "path": p, "state": state, "done": state in DONE_STATES})
         out.append({"id": rule.get("id"), "title": rule.get("title"),
                     "triggered_by": trig, "items": items, "note": rule.get("note")})
     return out
@@ -376,14 +452,20 @@ def report(results: list[dict], files: list[str], show_done: bool,
         for i in todo:
             pending += 1
             tag = "  (사람 판단)" if i["state"] == "manual" else ""
+            if i.get("trigger"):                   # 0.4.0 — 어느 트리거의 짝인지 함께 낸다
+                tag += f"  ← {i['trigger'].rpartition('/')[2]}"
             print(f"      ⬜ {i['path']}{tag}")
+            if i.get("needle"):
+                print(f"           🔴 «{i['needle']}» 를 가리키지 않는다 — 파일을 고쳤어도 이 항목은 안 접힌다")
             for line in (i.get("what") or "").strip().splitlines():
                 print(f"           {line}")
             if i.get("guard"):
                 print(f"           ↳ 가드: {i['guard']}")
         if show_done:
             for i in done:
-                why = "이번 변경에 포함됨" if i["state"] == "done" else "git 밖 — 수정 시각으로 추정"
+                why = {"done": "이번 변경에 포함됨",
+                       "done_has": f"지금 내용이 «{i.get('needle')}» 를 가리킨다"}.get(
+                           i["state"], "git 밖 — 수정 시각으로 추정")
                 print(f"      ✅ {i['path']}  ({why})")
         elif done:
             guessed = sum(1 for i in done if i["state"] == "done_guess")

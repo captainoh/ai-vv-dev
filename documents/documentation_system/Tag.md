@@ -236,7 +236,7 @@ tag: t185390181258
 | DD-RM-02 | `725022693428` | DD-RM-02 |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 3 |
 | DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](../SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 36 |
 | DD-RM-04 | `782887839036` | DD-RM-04 |  | 수동 | [033_hook_code.md](../SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 21 |
-| DD-RM-05 | `442485736559` | DD-RM-05 |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 9 |
+| DD-RM-05 | `442485736559` | DD-RM-05 |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 12 |
 | DD-RM-06 | `317732756789` | DD-RM-06 |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | 4.2 신선도 추적 — 이행 (DD-RM-06) | 19 |
 | DD-RM-07 | `297807378910` | DD-RM-07 |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5. 임계값은 여기 적지 않는다 (DD-RM-07) | 5 |
 | DD-RM-08 | `640768083103` | DD-RM-08 |  | 수동 | [090_tests.md](../SDD/020_SDD_rule_monitoring/090_tests.md) | 9. 회귀 시험 — 이행 (DD-RM-08) | 18 |
@@ -328,7 +328,7 @@ tag: t185390181258
 | IT-15 | `508353257109` | IT-15 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 14 |
 | IT-16 | `489946152627` | IT-16 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 21 |
 | IT-17 | `191896411397` | IT-17 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
-| IT-18 | `206838184275` | IT-18 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 17 |
+| IT-18 | `206838184275` | IT-18 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 18 |
 | IT-19 | `974738402295` | IT-19 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 36 |
 | IT-20 | `555366273361` | IT-20 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-21 | `948858664638` | IT-21 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
@@ -572,7 +572,7 @@ tag: t185390181258
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 61 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 205 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 11 |
-| SR-30 | `880583194675` | SR-30 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 86 |
+| SR-30 | `880583194675` | SR-30 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 99 |
 | SR-32 | `561898453301` | SR-32 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 155 |
 | SR-33 | `875951831942` | SR-33 |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | SR-33 · 작업 «순서» 를 관찰한다 | 84 |
@@ -1476,12 +1476,12 @@ tag: t185390181258
 | feature_plan | `287958951528` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/helpers/feature_plan.md) | (파일) | 1 |
 | feature_plan | `318201048385` |  |  | 수동 | [feature_plan.md](../Implementation/skills/pandoc_slide/feature_plan.md) | (파일) | 3 |
 | feature_plan | `324600648514` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/spec_layer/feature_plan.md) | (파일) | 1 |
-| feature_plan | `391690730822` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/relation_checkers/feature_plan.md) | (파일) | 9 |
+| feature_plan | `391690730822` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/relation_checkers/feature_plan.md) | (파일) | 10 |
 | feature_plan | `395295832341` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 3 |
 | feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](../Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 14 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 5 |
 | feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 8 |
-| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 29 |
+| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 30 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 9 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 19 |
@@ -1909,6 +1909,7 @@ tag: t185390181258
 | phase_213 | `632993195314` |  |  | 수동 | [phase_213.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_213.md) | (파일) | 4 |
 | phase_213 | `910695161583` |  |  | 수동 | [phase_213.md](../Implementation/skills/doc_procedure/feature_task/phase_213.md) | (파일) | 3 |
 | phase_214 | `836885667853` |  |  | 수동 | [phase_214.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_214.md) | (파일) | 4 |
+| phase_214 | `884213206060` |  |  | 수동 | [phase_214.md](../Implementation/skills/doc_procedure/feature_task/phase_214.md) | (파일) | 4 |
 | phase_215 | `977975439748` |  |  | 수동 | [phase_215.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_215.md) | (파일) | 3 |
 | phase_216 | `277480064392` |  |  | 수동 | [phase_216.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_216.md) | (파일) | 2 |
 | phase_217 | `320660484934` |  |  | 수동 | [phase_217.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_217.md) | (파일) | 3 |
@@ -1930,6 +1931,7 @@ tag: t185390181258
 | phase_225 | `621374691736` |  |  | 수동 | [phase_225.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_225.md) | (파일) | 2 |
 | phase_225 | `853542710252` |  |  | 수동 | [phase_225.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_225.md) | (파일) | 2 |
 | phase_226 | `511195781241` |  |  | 수동 | [phase_226.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_226.md) | (파일) | 3 |
+| phase_226 | `725337923672` |  |  | 수동 | [phase_226.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_226.md) | (파일) | 5 |
 | phase_227 | `214950187321` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) | (파일) | 5 |
 | phase_228 | `465717781402` |  |  | 수동 | [phase_228.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_228.md) | (파일) | 5 |
 | phase_229 | `549173926983` |  |  | 수동 | [phase_229.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_229.md) | (파일) | 6 |
@@ -2764,7 +2766,7 @@ tag: t185390181258
 | work_plan | `737214798539` |  |  | 수동 | [work_plan.md](../Works/skills_axis_cleanup/work_plan.md) | (파일) | 1 |
 | work_plan | `742582110058` |  |  | 수동 | [work_plan.md](../Works/crlf_write_fix/work_plan.md) | (파일) | 3 |
 | work_plan | `744376673988` |  |  | 수동 | [work_plan.md](../Works/eol_requirement/work_plan.md) | (파일) | 3 |
-| work_plan | `751056622628` |  |  | 수동 | [work_plan.md](../Works/phase_plan_link/work_plan.md) | (파일) | 3 |
+| work_plan | `751056622628` |  |  | 수동 | [work_plan.md](../Works/phase_plan_link/work_plan.md) | (파일) | 8 |
 | work_plan | `752321179009` |  |  | 수동 | [work_plan.md](../Works/mint_in_procedure/work_plan.md) | (파일) | 1 |
 | work_plan | `752412736476` |  |  | 수동 | [work_plan.md](../Works/contract_dead_slot/work_plan.md) | (파일) | 3 |
 | work_plan | `755171840833` |  |  | 수동 | [work_plan.md](../Works/adr_section_marker/work_plan.md) | (파일) | 3 |

@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-09-10
+updated: 2026-09-26
 status: reviewed
 tag: t259437139087
 source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
@@ -54,7 +54,8 @@ when.symbols / when.content 검사 (선택)
 when.answered_by — 다른 파일에 «답» 이 적혔나 (선택)
     ↓  (3b) 적혔으면 여기서 침묵 — 거부권이다
 then 의 각 경로가 이번 변경에 포함됐나?
-    ↓  (4) 완료 판정 4상태
+    │   from_trigger 면 트리거마다 대상을 짓고, has 면 그 대상의 «지금 내용» 을 본다(0.4.0)
+    ↓  (4) 완료 판정 5상태
 출력 — 안 한 것만 펼치고, 한 것은 접는다
 ```
 
@@ -139,7 +140,7 @@ git 은 이 문제를 위해 hunk 헤더에 **감싸는 함수**를 적어 준�
 그래서 엔진은 `git diff -U0` 출력에서
 **바뀐 줄(`+`/`-`) + `@@` 헤더의 문맥**을 모두 이어 붙여 심볼을 찾는다.
 
-### 2.4 완료 판정 — 네 가지 상태
+### 2.4 완료 판정 — 다섯 가지 상태
 
 | 상태 | 뜻 | 표시 |
 |---|---|---|
@@ -147,6 +148,7 @@ git 은 이 문제를 위해 hunk 헤더에 **감싸는 함수**를 적어 준�
 | `done_guess` | **git 이 못 보는 경로**라 수정 시각으로 추정 | ✅ (추정임을 명시) |
 | `todo` | 추적 중인데 안 바뀜 → 진짜 미완료 | ⬜ |
 | `manual` | 경로가 특정되지 않음(`(해당 문서)` 등) | ⬜ (사람 판단) |
+| `done_has` | `then.has` 항목 — 대상의 **지금 내용**이 그 글자를 가리킴(엔진 `0.4.0`) | ✅ |
 
 > **`done` 의 한계 — 「파일」이지 「그 줄」이 아니다 (2026-08-07 · 실사고로 명시)**
 >
@@ -163,6 +165,9 @@ git 은 이 문제를 위해 hunk 헤더에 **감싸는 함수**를 적어 준�
 > **엔진을 고쳐서는 못 푼다** — 구역 경계를 계약이 알아야 하기 때문이다.
 > 이 자리는 **검사기가 맡는다** — 검사 `W11`([체계 §5.6]<!--r111260224460-->)이 그 한 형태다.
 > **규칙을 넓히기 전에 «파일 단위로 판정되는가» 를 먼저 묻는다.**
+>
+> **엔진 `0.4.0` 의 `has` 가 이 한계의 «한 형태» 만 푼다** (2026-09-26) — 구역이 아니라 *«그 글자가 지금 있나»* 를 본다.
+> 대상에 **트리거마다 다른 글자**(예: 그 Phase 파일 이름)가 있어야 하는 규칙에만 맞는다. 구역 경계는 여전히 검사기 몫이다.
 
 **`done_guess` 가 필요한 이유** — 어떤 저장소는 문서 폴더를 gitignore 한다(예: 위키 정본을 다른 곳에 두는 layout B).
 그러면 그 경로는 `git diff` 에 영원히 안 나타나 **항상 미완료로 뜬다.**
@@ -197,6 +202,10 @@ rules:
       - path: ui/catalog.py
         what: 카탈로그 행 + 라벨 번역 추가        # ⚠ 없으면 못 따른다
         guard: tests/test_catalog.py::test_covers_every_key
+      # 엔진 0.4.0 — path 대신 «트리거마다» 대상을 짓는다. 자리표시는 {dir} · {name} 둘뿐이다
+      - from_trigger: "{dir}/../feature_plan.md"   # 트리거의 폴더 기준 · .. 은 접는다
+        has: "feature_task/{name}"               # 선택 — 대상의 «지금 내용» 에 있으면 접힌다
+        what: 그 계획서가 이 Phase 를 가리키나
     note: |
       왜 이 규칙이 생겼는지(선택). 실제 사고를 적어 두면 다음 사람이 이해한다
 ```
@@ -311,6 +320,10 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 ---
 
 ## 변경이력
+
+- **2026-09-26** — **`then.from_trigger` · `then.has` 를 등재했다**(엔진 `0.4.0`). 완료 판정에 `done_has` 가 더해져 다섯 상태다.
+  🔴 **계기** — `phase-to-feature-plan` 의 `then` 이 «아무» 계획서 글로브라, 남의 계획서나 frontmatter 만 고쳐도 접혀 Phase 4건이 샜다.
+  경위: `Works/phase_plan_link` · `relation_checkers` Phase 226
 
 - **2026-08-27** — **`removed_re` 를 등재했다**(엔진 `0.3.0`).
   위 셋과 달리 **부호를 본다** — `changed_text()` 가 `+`/`-` 를 떼므로

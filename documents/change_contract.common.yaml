@@ -86,17 +86,23 @@ rules:
         #    그쪽에는 Feature 계획서가 없어 발화하면 전부 노이즈다.
         - "documents/Implementation/**/feature_task/*.md"
     then:
-      # 두 이름을 다 받는다 — 두 이름을 다 받는다(fnmatch 는 «또는» 을 못 쓴다 · Phase 85)
-      - path: documents/Implementation/**/*_plan.md
+      # 🔴 엔진 0.4.0(2026-09-26) — 대상을 «트리거에서» 끌어낸다. 종전 `documents/Implementation/**/*_plan.md`
+      #    는 «아무» Feature 계획서나 고쳐도, frontmatter 만 고쳐도 접혀 Phase 4건이 샜다.
+      #    항목을 둘로 가른다 — 링크 한 줄은 «가리키나»(has), frontmatter 는 «고쳤나».
+      - from_trigger: "{dir}/../feature_plan.md"
+        has: "feature_task/{name}"
         what: |
-          그 Feature 계획서가 이 Phase 를 «아는가».
+          그 Feature 계획서가 이 Phase 를 «가리키는가» — 변경이력에 이 Phase 파일 링크 한 줄.
+          🔴 계획서를 고쳤어도 그 링크가 없으면 접히지 않는다 — frontmatter 만 고친 커밋이 그렇게 샜다.
           🔴 절을 새로 만들라는 뜻이 «아니다» — 앞 문서화가 조율형 Works/ 로 갔으면
              계획서에는 «어디로 갔는지» 와 변경이력 한 줄이면 된다(체계 §4.8.8).
+          이미 가리키는 Phase 를 고칠 때는 이 항목이 조용하다.
+      - from_trigger: "{dir}/../feature_plan.md"
+        what: |
+          그 Feature 계획서의 frontmatter 두 칸을 «따로» 본다(2026-09-11 · v8.209) —
+          `implements` 에 이 Phase 가 이행한 설계 항목이 들었나 ·
+          `updated` 가 방금 더한 변경이력 날짜와 맞나.
           계획서 §1「지금 상태」가 그 Phase 의 결과를 담는지도 함께 본다.
-          🔴 **frontmatter 두 칸을 «따로» 본다**(2026-09-11 · v8.209) —
-             `implements` 에 이 Phase 가 이행한 설계 항목이 들었나 ·
-             `updated` 가 방금 더한 변경이력 날짜와 맞나.
-             **변경이력만 적어도 이 계약은 ✔ 로 접힌다** — 그래서 여기 이름으로 적는다.
     note: |
       🔴 2026-08-15 실측에서 나왔다. doc_checker 의 Phase 17개 중 계획서가 아는 것이
       7개였고, 다섯은 «어디에도» 없었다(변경이력에도 없다).
@@ -117,6 +123,12 @@ rules:
       **규칙을 늘리지 않고 what 에 «이름» 을 넣었다** — 사람이 그 자리에서 볼 것이
       정해져야 접힘이 줄어든다. 기계가 재는 쪽은 `검사 D25` 셋째 축이 맡는다.
       경위: documents/Works/doc_consistency_sweep/
+
+      🔴 2026-09-26 — 반대 방향으로도 샜다. frontmatter(`implements`·`updated`)만 고치고
+      변경이력 줄을 안 쓴 커밋 셋이 ✔ 로 접혀 Phase 4건이 계획서에 안 실렸다
+      (gen_tags 44~46 · doc_rules 170). then 이 «아무» 계획서 글로브라 남의 계획서로도 접혔다.
+      **새 검사를 만들지 않고 이 규칙의 then 을 좁혔다** — 2026-08-15 의 결정(새 검사 없음)을 지킨다.
+      경위: documents/Works/phase_plan_link/
 
   - id: feature-plan-to-phase
     title: Feature 계획서를 고쳤다 — 그 변경의 Phase 를 세웠나

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-09-25
+updated: 2026-09-26
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -98,6 +98,7 @@ tag: t662879854391
 | 211 | [자리 판정의 요약 세 곳을 규격 원문에 맞췄다 🟢 (2026-09-22)](feature_task/phase_211.md)<!--r301753978724--> | 🟢 |
 | 212 | [신규 기능 요약 세 곳의 «첫 Phase» 를 규격 원문에 맞췄다 🟢 (2026-09-25)](feature_task/phase_212.md)<!--r171815566577--> | 🟢 |
 | 213 | [새 Phase 번호는 도구로 받는다는 한 줄을 `doc-impl` 에 넣었다 🟢 (2026-09-25)](feature_task/phase_213.md)<!--r910695161583--> | 🟢 |
+| 214 | [`doc-impl` §4 「Phase 를 닫을 때」에 «계획서 변경이력에 그 Phase 링크 한 줄» 을 넣었다 ✅ (2026-09-26)](feature_task/phase_214.md)<!--r884213206060--> | 🟢 |
 
 ## 관찰 기록
 

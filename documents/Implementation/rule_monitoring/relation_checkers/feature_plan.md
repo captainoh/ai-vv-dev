@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-09-26
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38]
@@ -25,8 +25,9 @@ source:
 
 ## 1. 지금 상태
 
-- 변경 계약 `check_change_contract.py` — 공통/고유 2층 · 엔진 **0.3.0**
+- 변경 계약 `check_change_contract.py` — 공통/고유 2층 · 엔진 **0.4.0**(2026-09-26)
 - 조건 넷 — `files` · `symbols`/`content` · `content_re` · **`removed_re`**(사라진 것)
+- 대상 — `then.path` 외에 **`from_trigger`**(트리거마다 대상) · **`has`**(대상의 지금 내용이 가리키나) — 2026-09-26
 - 신선도 `check_doc_staleness.py` — 사다리 **3단**(추적·규격·거짓 신선)
 - `STALE` 이 «`source:` 도 보라» 고 함께 말한다(체계 v8.17)
 - 2단 — 같은 문서 **N회 연속** 감지. **사건 트리거**로 남겼다
@@ -287,6 +288,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-09-26** — [Phase 226](feature_task/phase_226.md)<!--r725337923672--> — 변경 계약이 대상을 «트리거에서» 끌어내고(`then.from_trigger`) «가리키나» 를 본다(`then.has`) · 엔진 `0.4.0` · `phase-to-feature-plan` 을 항목 둘(링크 한 줄 · frontmatter)로 갈랐다. `implements` 는 그대로다 — [DD-RM-05]<!--r442485736559--> 안의 능력이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
 
 - **2026-09-14** — [Phase 224](feature_task/phase_224.md)<!--r971919190340--> — `contract_health()` 가 규칙 파일 모양을 재고, 엔진 성질 시험을 이 저장소가 갖는다. 사용 저장소가 엔진을 import 하는 시험을 둘 이유가 없어졌다.
 

@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-26
-status: draft
+status: closed
 tag: t134672313136
 ---
 
@@ -21,14 +21,16 @@ tag: t134672313136
 | 1 | `SDD_RM` §4.2 — «내 것» 정의 · 표시 · 안내문(층 검토) | 🟢 사용자 검토 통과 — 새 설계 항목 없음(DD-RM-06 안) |
 | 2 | `relation_checkers` Phase 227 — 검사기 표시 · 안내문 · 시험 | 🟢 [Phase 227](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_227.md)<!--r639982190143--> — 시험 24 통과 · 첫 발화가 이 변경 자신(◆ 11쌍 → 그 자리에서 판정) |
 | 3 | `doc_procedure` Phase 215 — `doc-work` §2.7 | 🟢 [Phase 215](../../Implementation/skills/doc_procedure/feature_task/phase_215.md)<!--r752008863871--> — `doc-verify` 한 줄 포함 · 배포 순서에 한 번 물림 |
-| 4 | `Q-270` 행 — 역할 · 트리거(사용자 결정) | ⬜ |
-| 5 | 판 판정 · `check_all` · 마감 | ⬜ |
+| 4 | `Q-270` 행 — 역할 · 트리거(사용자 결정) | 🟢 **주 1회**(사용자 결정) · 역할을 «그물» 로 |
+| 5 | 판 판정 · `check_all` · 마감 | 🟢 판 안 올림(네 갈래 모두 아니오) · 결과는 [walkthrough](walkthrough.md)<!--r746709061249--> |
 
 > **이 문서가 쓰는 기호**: **끝남**은 🟢 · **검토 대기**는 🟡 · **아직**은 ⬜
 
 ---
 
 ## 변경이력
+
+- **2026-09-26 (3차)** — 4·5단계를 마치고 닫았다.
 
 - **2026-09-26 (2차)** — 1~3단계를 닫았다. 4단계(`Q-270` 트리거)는 사용자 결정 대기.
 

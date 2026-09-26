@@ -350,6 +350,8 @@ python scripts/gen_tags.py --root <루트> --fuse-anchors   # 접기 — 한 줄
 python scripts/gen_tags.py --root <루트> --check          # 🔴 물음 — 지우기 «전» 에 (아래)
 python scripts/gen_tags.py --root <루트> --sync-refs      # 동기화 — 별명·경로
 python scripts/gen_tags.py --root <루트>                  # 사전
+# ── 생성기 «뒤» · check_all «앞» — install/sync_all.ps1 이 있는 저장소만 (아래) ──
+pwsh install/sync_all.ps1                                # 배포 — copy 사본을 맞춘다
 ```
 
 **사람 칸은 심기 «뒤» · `--sync-refs` «앞» 이다**(2026-09-14 · `Q-250`).
@@ -376,7 +378,16 @@ python scripts/gen_tags.py --root <루트>                  # 사전
 그러면 4·5단계 대조가 「어긋난다」로 울어 한 바퀴를 더 돌게 된다.
 
 **심기가 전환보다 먼저다** — 목적지에 닻이 없으면 붙일 번호가 없다.
-**사전이 마지막이다** — 앞 단계가 닻과 참조를 바꾸기 때문이다.
+**사전이 생성기의 마지막이다** — 앞 단계가 닻과 참조를 바꾸기 때문이다.
+
+**배포는 생성기 «뒤» · `check_all` «앞» 이다**(2026-09-26 · [Phase 216](../../documents/Implementation/skills/doc_procedure/feature_task/phase_216.md)<!--r223535231875-->).
+전환 · 접기 · 동기화 셋이 `skills/` 를 다시 쓰므로, 먼저 배포하면 **copy 사본이 한 판 뒤처진다** —
+`check_all` 13단계의 배포 대조([IT-32]<!--r837026628020-->)가 깨고, 이틀 사이 두 번 그렇게 물렸다.
+**기준점은 «생성기 끝» 이 아니라 «`check_all` 직전» 이다** —
+그 뒤에 `skills/` 를 또 고쳤으면([doc-work §2.7]<!--r633340905776--> 끝의 `--sync-refs` · 지적의 손 수정) 다시 돌리기 전에 다시 배포한다.
+**조건은 «그 저장소에 `install/sync_all.ps1` 이 있나» 하나다** — 무엇을 고쳤나로 가르지 않는다.
+멱등이고 가벼워 늘 돌려도 해가 없고, 조건을 달면 그 판정이 또 기억할 일이 된다.
+따르는 저장소에는 그 파일이 없다 — 규격 저장소의 배포 규칙은 그 저장소 `CLAUDE.md` 가 갖는다.
 
 **파일을 새로 만들고 «다시 쓰면» 닻이 갈린다** — 그때는 참조 쪽 번호를
 **새 닻으로 맞추거나** frontmatter 를 옛 번호로 되돌린다.

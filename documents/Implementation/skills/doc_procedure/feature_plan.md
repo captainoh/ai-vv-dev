@@ -149,6 +149,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-26 (3차)** — [Phase 216](feature_task/phase_216.md)<!--r223535231875--> — [doc-work §1.7]<!--r155400701074--> 생성기 차례 끝에 **배포**(`install/sync_all.ps1`) 한 줄 · 기준점은 «`check_all` 직전» · 조건은 «그 파일이 있는 저장소». 저장소 `CLAUDE.md` 불변식 2 의 «편집 후» 도 같은 때로 고쳤다. 계기: [`stale_ownership`](../../../Works/stale_ownership/walkthrough.md)<!--r746709061249--> 「남은 것」
+
 - **2026-09-26 (2차)** — [Phase 215](feature_task/phase_215.md)<!--r752008863871--> — `doc-work` §2.7 이 «내 것» 을 «이번 변경이 근거를 바꾼 쌍» 으로 정한다(문서가 누구 것이든 · «몫 아님» 도 판정) · 첫 코드 블록의 전량 `--update` 를 `--file` · `--source` 로 · `doc-verify` 에 ◆ 의 뜻 한 줄. 경위: [`stale_ownership`](../../../Works/stale_ownership/work_plan.md)<!--r144463480978-->
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 11건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.

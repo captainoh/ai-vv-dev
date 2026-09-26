@@ -39,6 +39,8 @@ tag: t181968203246
 | **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
 | **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md)<!--r568284025858--> |
 | **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT-05](Integration_Test/Integration_Test.md)<!--r233517272191--> |
+| **배포 대조** | copy 배포본이 저장소와 **같은 내용인가**를 해시로 재는 시험([IT-32]<!--r837026628020-->). `check_all` 13단계에서 돈다 — 「있는가」만 보면 낡은 사본이 통과한다 | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
+| **생성기 차례** | 닻·색인·링크를 만드는 생성기 여덟 단계를 돌리는 정해진 순서. 셋이 `skills/` 를 다시 쓰므로 **배포는 그 «뒤» · `check_all` «앞»** 이다 | [doc-work §1.7](../skills/doc-work/SKILL.md)<!--r155400701074--> |
 
 ## 2. 다중 CLI 운용
 
@@ -94,6 +96,8 @@ tag: t181968203246
 ---
 
 ## 변경이력
+
+- **2026-09-26 (4차)** — §1 에 **배포 대조** · **생성기 차례** 둘을 더했다(doc_procedure Phase 216).
 
 - **2026-09-26 (3차)** — §4 에 **내 것**(STALE)을 더했다.
 

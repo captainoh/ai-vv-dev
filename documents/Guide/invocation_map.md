@@ -105,7 +105,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | _「지금 뭘로 재고 있어」_   | `check_docs.py --print-config` | ⬜ 없다                   |
 | _「이 저장소 분포 보여 줘」_ | `check_docs.py --metrics`      | ⬜ 없다                   |
 | _「닻 번호 뽑아」_       | `gen_tags.py --mint`           | (`doc-work` §1.7<!--r155400701074--> 이 안내) |
-| _「배포해」_           | `install/sync_all.ps1`         | 일상은 ⬜ · 채택 맥락은 [doc-adopt §1]<!--r272759132355--> |
+| _「배포해」_           | `install/sync_all.ps1`         | 일상은 ⬜ — **때**는 [doc-work §1.7]<!--r155400701074--> 이 안내(생성기 뒤 · `check_all` 앞) · 채택 맥락은 [doc-adopt §1]<!--r272759132355--> |
 | _「규격 저장소를 이어 줘」_ | `install.ps1 -LinkSpecRepoInto` | [doc-adopt §2]<!--r316137370207--> — «왜» 는 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> |
 | _「새 장치에 세워 줘」_ | `bootstrap_profile.ps1 -WorkspaceRoot` | [doc-adopt §1]<!--r272759132355--> — 경계는 [환경 이동성](environment_portability.md)<!--r563313518715--> |
 
@@ -483,7 +483,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 | 빈자리 | 지금 어떻게 메우나 |
 |---|---|
-| 배포 skill | **채택 맥락은 `doc-adopt` 가 받는다**(2026-09-17) · **일상 동기화는 ⬜** — `sync_all.ps1` 직접 |
+| 배포 skill | **채택 맥락은 `doc-adopt` 가 받는다**(2026-09-17) · **일상 동기화는 ⬜** — `sync_all.ps1` 직접. 그 **때**는 [doc-work §1.7]<!--r155400701074--> 이 적는다(2026-09-26) |
 | `pandoc-slide-optimizer` | 🔴 반대 — **skill 은 있는데 요구·시나리오가 없다** |
 
 **규격버전 이행 자리는 2026-09-08 에 메워졌다** — `doc-edition` 이 섰다.
@@ -522,6 +522,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-09-26 (3차)** — 「배포해」 행과 §10 빈자리 표에 배포의 **때**(생성기 뒤 · `check_all` 앞)를 안내하는 자리로 [doc-work §1.7]<!--r155400701074--> 을 걸었다 — 일상 동기화 skill 은 여전히 없다. 경위: [doc_procedure Phase 216](../Implementation/skills/doc_procedure/feature_task/phase_216.md)<!--r223535231875-->
 
 - **2026-09-26 (2차)** — **시나리오 전수와 다시 맞췄다**(`Q-279`). 요약 표에 `OC-0031` · `0032` · `0033` · `0034` · 묶음 12(`OC-0030`) · 묶음 13(`OC-0033` — `검사 D49`) · 묶음 2 에 `OC-0031` 한 행.
   **손으로 센 수를 걷었다** — 도구 넓이 칸 · `gen_tags` 절의 «열 개» · «열 갈래» · hook 과 `check_all` 의 «다섯» · «열 개» · 경로 표의 «도구 열 개» · 묶음 5 의 «경계 일곱». 목록이 곧 정보라 수는 두 벌이다.

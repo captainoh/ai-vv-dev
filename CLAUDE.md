@@ -88,7 +88,9 @@ python scripts/gen_work_task_index.py --root . --check   # Phase 색인(체계 �
 
 1. **편집은 이 저장소에서만.** 글로벌 배포 경로(Codex junction · Antigravity copy 대상)는
    **직접 고치지 않는다** — 다음 동기화에 덮인다.
-2. **편집 후 배포**: `install/sync_all.ps1` 로 파일시스템 배포를 한다.
+2. **편집 후 배포 — 생성기 «뒤» · `check_all` «앞»**: `install/sync_all.ps1` 로 파일시스템 배포를 한다.
+   생성기 셋(전환·접기·동기화)이 `skills/` 를 다시 쓰므로 **손을 뗀 직후는 아직 «편집 중» 이다** —
+   먼저 배포하면 copy 사본이 뒤처져 `check_all` 13단계가 깬다. 차례는 [doc-work §1.7](skills/doc-work/SKILL.md) 이 갖는다.
    - **Codex**: junction 이라 즉시 반영
    - **Antigravity**: copy 라서 **install 재배포 필요**
    - **Claude**: plugin(directory 소스 라이브)이라 install 대상이 아니며, 세션에서 `/reload-plugins` 만 하면 반영
@@ -152,6 +154,10 @@ python scripts/gen_work_task_index.py --root . --check   # Phase 색인(체계 �
 ---
 
 ## 📝 변경 이력
+
+- **2026-09-26** — §1 불변식 2 에 배포의 **때**를 적었다 — 생성기 «뒤» · `check_all` «앞».
+  «편집 후» 만 적혀 있어 이틀 사이 두 번 물렸다(잊음 한 번 · 생성기보다 먼저 한 번).
+  경위: [Phase 216](documents/Implementation/skills/doc_procedure/feature_task/phase_216.md).
 
 - **2026-09-16** — 머리글 표에 **도구** 행을 더했다(`[Parser]::ParseFile()`).
   작업공간 `CLAUDE.md` 부록 A-1 에 있던 것을 **저장소별 자리로 내렸다** — 3층 구조가 정한 자리다.

@@ -8207,13 +8207,19 @@ def main() -> int:
         report_metrics(root, args.docs, th)
         return 0
     if args.file:
-        target = Path(args.file).resolve()
-        if not target.is_file() or target.suffix != ".md":
-            return 0                               # 대상이 아니면 조용히 통과한다
-        try:
-            findings = run_one(root, target, th)
-        except ValueError:                         # root 밖의 파일 — 관여하지 않는다
-            return 0
+        # 🔴 명령줄 `--file` 은 «사람» 이 부른다 — hook `H2` 는 이 모듈을 불러 `run_one()` 을 직접 쓴다.
+        #    종전의 «대상이 아니면 조용히 통과(exit 0)» 는 지킬 호출자가 없었고, 루트 밖에서 친
+        #    루트 기준 경로를 «검사 없이» 통과처럼 넘겼다(Q-283 · 2026-09-26).
+        #    경로는 신선도 도구와 «같은 규칙» 으로 푼다 — 루트 기준 먼저, 현재 폴더 기준은 뒤.
+        from check_doc_staleness import resolve_in_root   # noqa: PLC0415 — 이 갈래에서만 쓴다
+        rel, why = resolve_in_root(root, args.file)
+        if rel is None:
+            print(f"[check_docs] --file {why}")
+            return 2
+        if not rel.lower().endswith(".md"):
+            print(f"[check_docs] --file 은 .md 만 본다: {rel}")
+            return 2
+        findings = run_one(root, root / rel, th)
     elif args.all_roots:
         # 🔴 루트마다 «그 루트를 root 로» 돌린다 — 상대 링크와 <root>/.doccheck.json 이
         #    그 저장소 기준으로 판정되어야 하기 때문이다(subtree 는 남의 저장소다).

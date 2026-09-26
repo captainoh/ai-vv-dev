@@ -132,7 +132,7 @@ python <ai_agent_skills>/scripts/check_docs.py --root . --all-roots # 문서 루
 python <ai_agent_skills>/scripts/check_docs.py --root . --json      # 기계용
 python <ai_agent_skills>/scripts/check_docs.py --root . --strict    # 경고도 실패로 (훅·CI)
 python <ai_agent_skills>/scripts/check_docs.py --root . --metrics   # 가독성 분포만 (판정 없음)
-python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 파일 하나만 (W4·D1 제외)
+python <ai_agent_skills>/scripts/check_docs.py --root . --file <파일>  # 그 파일 하나만 (W4·D1 제외) · <파일> 은 루트 기준 경로 — 못 찾으면 한 줄 + exit 2
 python <ai_agent_skills>/scripts/check_docs.py --root . --update-baseline  # 경고 기준선 굳히기
 ```
 

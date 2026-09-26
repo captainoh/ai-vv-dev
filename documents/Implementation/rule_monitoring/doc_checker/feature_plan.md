@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-09-26** — [Phase 241](feature_task/phase_241.md)<!--r733420890512--> — 명령줄 `--file` 이 못 찾음 · 루트 밖 · `.md` 아님을 **조용히 통과시키지 않는다**(한 줄 + exit 2) · 경로는 신선도 도구와 같은 규칙(루트 기준 먼저)으로 푼다. hook 이 쓰는 `run_one()` 은 그대로다. `Q-283` 을 닫는다
+
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 28건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
   - [Phase 6](feature_task/phase_06.md)<!--r881938795785--> — 가독성 지표와 검사 R1 을 검사기에 (2026-07-31)

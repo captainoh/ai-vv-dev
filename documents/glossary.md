@@ -54,6 +54,7 @@ tag: t181968203246
 | **교차오염** | 한 사람의 개인 설정이 다른 사람에게 전파되는 것. **마커 격리로 차단**된다 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 | **공유 블록** | 마커 **안** 구간. 의도적으로 모두가 공유한다 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
 | **commit 위생** | 공유 블록에 개인·장치·비밀 값이 섞이지 않게 **diff 를 보고 커밋**하는 규율 | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
+| **루트 표지**(root marker) | Codex 가 «여기가 프로젝트 꼭대기» 라고 정하는 표시 파일(`project_root_markers`, 기본값 `.git`). 여럿이면 **가장 가까운 것**이 이기고, 그 꼭대기부터 현재 폴더까지의 `AGENTS.md` 를 **합쳐서** 32,768 바이트로 자른다 | [Codex 루트 표지와 상한](Analysis/codex_agents_md_discovery.md)<!--r270762799194--> |
 
 ## 3. 프로필·이식
 
@@ -97,6 +98,8 @@ tag: t181968203246
 ---
 
 ## 변경이력
+
+- **2026-09-26 (6차)** — §2 에 **루트 표지**(root marker)를 더했다(profile_bootstrap Phase 13).
 
 - **2026-09-26 (5차)** — §5 에 **번갈아 뒤집기**(flip-flop)를 더했다(doc_procedure Phase 217).
 

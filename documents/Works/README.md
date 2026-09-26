@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-09-25
+updated: 2026-09-26
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -501,6 +501,7 @@ tag: t489237488650
 | `stale_banner_scope` | [노후 배너의 «범위» 를 한정한다](stale_banner_scope/walkthrough.md)<!--r643500208612--> | 2026-08-02 |
 | `stale_cleanup` | [Subagent Review: stale 배포물 정리 누락 이슈](stale_cleanup/walkthrough.md)<!--r568284025858--> | 2026-06-14 |
 | `stale_sweep_2026-09` | [계획대로 되지 않은 것 — STALE 쓸이 첫 회차](stale_sweep_2026-09/walkthrough.md)<!--r324084440560--> | 2026-09-18 |
+| `stale_sweep_2026-09_r2` | [계획대로 되지 않은 것 — STALE 쓸이 2회차](stale_sweep_2026-09_r2/walkthrough.md)<!--r926333776728--> | 2026-09-26 |
 | `staleness_backlog_sweep` | [신선도 적체 걷기](staleness_backlog_sweep/walkthrough.md)<!--r179418789907--> | 2026-09-16 |
 | `staleness_dedup` | [신선도 검사기 공유 전환](staleness_dedup/walkthrough.md)<!--r628951341828--> | 2026-08-03 |
 | `status_impl_retire` | [`status_impl` 회수](status_impl_retire/walkthrough.md)<!--r970917516123--> | 2026-08-28 |

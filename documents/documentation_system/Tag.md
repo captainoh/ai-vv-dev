@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-09-25
+updated: 2026-09-26
 status: reviewed
 tag: t185390181258
 ---
@@ -429,7 +429,7 @@ tag: t185390181258
 | Q-266 | `683463640076` | Q-266 |  | 수동 | [entry_2026-09-16_visible_width.md](../Project_Task/completed_541_570/entry_2026-09-16_visible_width.md) | (파일) | 1 |
 | Q-268 | `442352980877` | Q-268 |  | 수동 | [entry_2026-09-17_subtree_split_fallback.md](../Project_Task/completed_541_570/entry_2026-09-17_subtree_split_fallback.md) | (파일) | 5 |
 | Q-269 | `809421745863` | Q-269 |  | 수동 | [entry_2026-09-17_head_changelog_handoff.md](../Project_Task/completed_541_570/entry_2026-09-17_head_changelog_handoff.md) | (파일) | 1 |
-| Q-270 | `615300773795` | Q-270 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-270 | `615300773795` | Q-270 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-271 | `412008277596` | Q-271 |  | 수동 | [entry_2026-09-22_phase_100_restored.md](../Project_Task/completed_541_570/entry_2026-09-22_phase_100_restored.md) | (파일) | 1 |
 | Q-272 | `254371098889` | Q-272 |  | 수동 | [entry_2026-09-25_phase_number_next.md](../Project_Task/completed_541_570/entry_2026-09-25_phase_number_next.md) | (파일) | 1 |
 | Q-273 | `760337552528` | Q-273 |  | 수동 | [entry_2026-09-25_new_feature_phase_layout.md](../Project_Task/completed_541_570/entry_2026-09-25_new_feature_phase_layout.md) | (파일) | 1 |
@@ -2471,6 +2471,7 @@ tag: t185390181258
 | walkthrough | `923299276981` |  |  | 수동 | [walkthrough.md](../Works/new_repo_settings/walkthrough.md) | (파일) | 5 |
 | walkthrough | `924743680334` |  |  | 수동 | [walkthrough.md](../Works/print_config_facts/walkthrough.md) | (파일) | 8 |
 | walkthrough | `926061867421` |  |  | 수동 | [walkthrough.md](../Works/type_status_enforcement/walkthrough.md) | (파일) | 4 |
+| walkthrough | `926333776728` |  |  | 수동 | [walkthrough.md](../Works/stale_sweep_2026-09_r2/walkthrough.md) | (파일) | 2 |
 | walkthrough | `931047404365` |  |  | 수동 | [walkthrough.md](../Works/doc_consistency_sweep/walkthrough.md) | (파일) | 8 |
 | walkthrough | `931493436298` |  |  | 수동 | [walkthrough.md](../Works/surface_material_gaps/walkthrough.md) | (파일) | 6 |
 | walkthrough | `934405676416` |  |  | 수동 | [walkthrough.md](../Works/completed_section_rollover/walkthrough.md) | (파일) | 4 |
@@ -2770,7 +2771,7 @@ tag: t185390181258
 | work_plan | `809845313226` |  |  | 수동 | [work_plan.md](../Works/skeleton_result_pointer/work_plan.md) | (파일) | 2 |
 | work_plan | `811537145680` |  |  | 수동 | [work_plan.md](../Works/indented_zone_anchors/work_plan.md) | (파일) | 3 |
 | work_plan | `813886507332` |  |  | 수동 | [work_plan.md](../Works/deploy_chain/work_plan.md) | (파일) | 5 |
-| work_plan | `814695142493` |  |  | 수동 | [work_plan.md](../Works/stale_sweep_2026-09/work_plan.md) | (파일) | 3 |
+| work_plan | `814695142493` |  |  | 수동 | [work_plan.md](../Works/stale_sweep_2026-09/work_plan.md) | (파일) | 4 |
 | work_plan | `818043910054` |  |  | 수동 | [work_plan.md](../Works/test_runner_of_record/work_plan.md) | (파일) | 2 |
 | work_plan | `825358184853` |  |  | 수동 | [work_plan.md](../Works/family_table_copies/work_plan.md) | (파일) | 3 |
 | work_plan | `830186756359` |  |  | 수동 | [work_plan.md](../Works/seed_output_check/work_plan.md) | (파일) | 3 |
@@ -2809,6 +2810,7 @@ tag: t185390181258
 | work_plan | `895709626405` |  |  | 수동 | [work_plan.md](../Works/skill_when_to_call/work_plan.md) | (파일) | 6 |
 | work_plan | `896986691956` |  |  | 수동 | [work_plan.md](../Works/trace_id_anchor_alias/work_plan.md) | (파일) | 2 |
 | work_plan | `897384974515` |  |  | 수동 | [work_plan.md](../Works/skill_section_sync/work_plan.md) | (파일) | 2 |
+| work_plan | `898439999085` |  |  | 수동 | [work_plan.md](../Works/stale_sweep_2026-09_r2/work_plan.md) | (파일) | 2 |
 | work_plan | `907024691825` |  |  | 수동 | [work_plan.md](../Works/record_row_key/work_plan.md) | (파일) | 7 |
 | work_plan | `911587891842` |  |  | 수동 | [work_plan.md](../Works/index_doc_type/work_plan.md) | (파일) | 2 |
 | work_plan | `915822857416` |  |  | 수동 | [work_plan.md](../Works/fence_mask_unification/work_plan.md) | (파일) | 5 |
@@ -3117,6 +3119,7 @@ tag: t185390181258
 | work_task | `784124540040` |  |  | 수동 | [work_task.md](../Works/skill_section_sync/work_task.md) | (파일) | 2 |
 | work_task | `791626248735` |  |  | 수동 | [work_task.md](../Works/removed_trace_id_citation/work_task.md) | (파일) | 3 |
 | work_task | `792852511253` |  |  | 수동 | [work_task.md](../Works/workspace_profile_portability/work_task.md) | (파일) | 1 |
+| work_task | `794634256367` |  |  | 수동 | [work_task.md](../Works/stale_sweep_2026-09_r2/work_task.md) | (파일) | 2 |
 | work_task | `795365067261` |  |  | 수동 | [work_task.md](../Works/tag_link_residue/work_task.md) | (파일) | 2 |
 | work_task | `798371375306` |  |  | 수동 | [work_task.md](../Works/rename_mode_absorb/work_task.md) | (파일) | 2 |
 | work_task | `807638924084` |  |  | 수동 | [work_task.md](../Works/syrs_means_and_verification/work_task.md) | (파일) | 2 |

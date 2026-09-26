@@ -406,6 +406,7 @@ tag: t489237488650
 | `output_style_tool_recall` | [계획대로 되지 않은 것 — 도구 환기를 매 턴 자리로](output_style_tool_recall/walkthrough.md)<!--r432331322910--> | 2026-09-18 |
 | `partial_freshness` | [「부분 신선」에 이름을 세운다](partial_freshness/walkthrough.md)<!--r167491509705--> | 2026-08-14 |
 | `phase_number_issue` | [새 Phase 번호를 도구가 답하게 한다](phase_number_issue/walkthrough.md)<!--r378669120914--> | 2026-09-25 |
+| `phase_plan_link` | [계획대로 되지 않은 것 — Phase 를 그 Feature 계획서가 가리키게 한다](phase_plan_link/walkthrough.md)<!--r461447569420--> | 2026-09-26 |
 | `phase_status_backlog` | [끝난 Phase 열여덟](phase_status_backlog/walkthrough.md)<!--r100617509726--> | 2026-08-26 |
 | `phase_upstream_link` | [닫으려던 근거가 거짓이었다](phase_upstream_link/walkthrough.md)<!--r105457846145--> | 2026-08-30 |
 | `pilot_agent_verification` | [pilot-agent 스킬 검증 결과 보고서](pilot_agent_verification/walkthrough.md)<!--r995146790173--> | 2026-06-14 |

@@ -292,7 +292,7 @@ tag: t185390181258
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 13 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 6 |
 | DD-TM-04 | `633091377038` | DD-TM-04 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.7 배포본의 닻을 낮춘다 — (DD-TM-04) | 10 |
-| DD-TM-05 | `739298124456` | DD-TM-05 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.4.1 마커를 어떻게 알아보나 — 마커 밖은 바이트 그… | 15 |
+| DD-TM-05 | `739298124456` | DD-TM-05 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.4.1 마커를 어떻게 알아보나 — 마커 밖은 바이트 그… | 16 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 4 |
 | DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 18 |
 | DD-TT-03 | `660463774686` | DD-TT-03 |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 3 |
@@ -1480,7 +1480,7 @@ tag: t185390181258
 | feature_plan | `395295832341` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 3 |
 | feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](../Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 14 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 5 |
-| feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 7 |
+| feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 8 |
 | feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 29 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 8 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
@@ -1588,7 +1588,7 @@ tag: t185390181258
 | phase_05 | `993169349476` |  |  | 수동 | [phase_05.md](../Implementation/documentation_system/doc_rules/feature_task/phase_05.md) | (파일) | 2 |
 | phase_05_scope | `861693251293` |  |  | 수동 | [phase_05_scope.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_05_scope.md) | (파일) | 2 |
 | phase_06 | `165603394120` |  |  | 수동 | [phase_06.md](../Implementation/skills/repo_ops/feature_task/phase_06.md) | (파일) | 3 |
-| phase_06 | `367494709266` |  |  | 수동 | [phase_06.md](../Implementation/deploy/asset_sync/feature_task/phase_06.md) | (파일) | 5 |
+| phase_06 | `367494709266` |  |  | 수동 | [phase_06.md](../Implementation/deploy/asset_sync/feature_task/phase_06.md) | (파일) | 6 |
 | phase_06 | `526401009672` |  |  | 수동 | [phase_06.md](../Implementation/rule_monitoring/helpers/feature_task/phase_06.md) | (파일) | 5 |
 | phase_06 | `613987935317` |  |  | 수동 | [phase_06.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_06.md) | (파일) | 3 |
 | phase_06 | `683423344485` |  |  | 수동 | [phase_06.md](../Implementation/tag_tool/gen_tags/feature_task/phase_06.md) | (파일) | 3 |

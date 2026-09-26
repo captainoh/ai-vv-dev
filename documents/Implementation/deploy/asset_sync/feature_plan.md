@@ -8,6 +8,7 @@ source:
   - documents/SDD/010_SDD_deploy.md
   - install/install.ps1
   - install/sync_all.ps1
+  - install/lib/
   - manifest.yaml
 ---
 
@@ -95,10 +96,14 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
   ([`Guide/verify`](../../../Guide/verify.md)<!--r285635143294--> 의 [호출로확인](../../../Guide/verify.md)<!--r648752998348-->).
 - **`profiles/` 를 건드리면** [`profile_bootstrap`](../profile_bootstrap/feature_plan.md)<!--r580529733832--> 도 본다 —
   같은 `deploy` Unit 이고 배포 경로가 겹친다.
+- **`install/lib/merge_block.ps1` 을 고치면 적용기도 함께 바뀐다** — 배포기와 적용기가 같은 함수를 부른다([DD-TM-05]<!--r739298124456-->).
+  [`profile_bootstrap`](../profile_bootstrap/feature_plan.md)<!--r580529733832--> 의 병합 결과도 확인한다.
 
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — `source:` 에 `install/lib/` 를 더했다 — [Phase 06](feature_task/phase_06.md)<!--r367494709266--> 이 만든 공용 함수의 자리인데 근거로 걸려 있지 않아, 그것이 바뀌어도 이 계획서가 불리지 않았다(사용자 결정). §5 에 «적용기도 같은 함수를 부른다» 한 줄. **Phase 는 세우지 않았다** — 코드가 아니라 근거 선언만 바꿨다.
 
 - **2026-09-26** — [Phase 07](feature_task/phase_07.md)<!--r276698982779--> — 2026-09-18 macOS 적용(`ac85e60d`)을 뒤늦게 기록했다. 배포기가 POSIX 에서 symbolic link 를 만들고 홈을 `$HOME` 으로 푼다. CLI 별 방식 표와 용어를 플랫폼별로 고쳤다.
 

@@ -6,6 +6,12 @@ entrypoint: directory
 tag: t993724034032
 implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
              SR-10, SR-11, SR-12, SR-13, SR-14, SR-15, SR-16, SR-61]
+source:
+  - install/install.ps1
+  - install/sync_all.ps1
+  - install/bootstrap_profile.ps1
+  - manifest.yaml
+  - adapters/
 ---
 
 # 설계 문서: AI CLI 통합 Skill/Agent Git 저장소 — 타입형 manifest 아키텍처
@@ -139,7 +145,7 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 │   ├── install.sh                     # 보조 배포기 (symlink) — copy·copy-file mode 를 못 다룬다
 │   ├── bootstrap_profile.ps1          # ★ 프로필 «적용기» — 배포기와 다른 실행 경로 (§13)
 │   ├── sync_all.ps1                   # 배포 + 검증 원클릭
-│   └── lib/                           # 타깃 해석·검증 공통 함수
+│   └── lib/                           # 마커 인식·교체 공통 함수(merge_block.ps1) — 배포기·적용기가 함께 부른다(§13.4.1)
 ├── scripts/
 │   └── check_docs.py                  # 문서 무결성 검사기 (배포 대상 아님 — 저장소 자체 도구)
 ├── packaging/gemini/plugin.json       # Antigravity 플러그인 등록 메타 (copy-file 대상)
@@ -642,6 +648,12 @@ bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘�
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — **`source:` 를 처음 걸었다** — 배포기 · 래퍼 · 적용기 · `manifest.yaml` · `adapters/` 다섯.
+  `Implementation/deploy` 의 Feature 셋이 맡은 코드이며, **`profiles/` 는 뺐다** — 한 달 24회 변경 중 21회가 템플릿·출력 스타일 문장이라 이 설계의 몫(적용기 구조)이 아니다. 그 폴더는 `profile_bootstrap` 계획서가 근거로 건다.
+  **계획서를 근거로 걸지 않았다** — 계획서가 이미 이 문서를 근거로 걸어 서로를 부르게 된다.
+  첫 기준선 전에 설계를 마지막으로 크게 고친 2026-09-15 이후 다섯의 변경을 대조했고, **구조도의 `lib/` 설명이 실물과 달랐다** —
+  폴더가 생기기 전의 예정(«타깃 해석·검증») 그대로였는데, 2026-09-15 에 생긴 실물은 마커 인식·교체 함수 하나다. 고쳤다.
 
 - **2026-09-26** — **구조도의 `install.ps1`·`install.sh` 설명을 고쳤다** — 2026-09-18 macOS 적용부터 `install.ps1` 이 세 플랫폼의 배포기이고
   (POSIX 링크는 symbolic link), `install.sh` 는 copy 계열 mode 를 못 다뤄 보조다(`Guide/install` §1.2 와 같은 사실).

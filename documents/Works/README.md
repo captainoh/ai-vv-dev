@@ -377,6 +377,7 @@ tag: t489237488650
 | `indented_definition_anchor` | [들여쓴 정의처를 예외로 받는다](indented_definition_anchor/walkthrough.md)<!--r737382640130--> | 2026-09-02 |
 | `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
+| `invocation_map_resync` | [계획대로 되지 않은 것 — 진입점 지도 전수 재대조](invocation_map_resync/walkthrough.md)<!--r268815122327--> | 2026-09-26 |
 | `mapping_table_parse` | [이행표를 기계가 읽는다](mapping_table_parse/walkthrough.md)<!--r610697760920--> | 2026-08-17 |
 | `markdownlint_table_style` | [markdownlint 표 스타일 고정](markdownlint_table_style/walkthrough.md)<!--r325958388662--> | 2026-08-10 |
 | `marker_notation` | [숨을 수 없는 자리의 표기를 정했다](marker_notation/walkthrough.md)<!--r791524608395--> | 2026-08-22 |

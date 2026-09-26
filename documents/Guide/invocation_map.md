@@ -50,7 +50,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 사람이 말하는 것             | skill        | 부르는 도구                                       |
 | --------------------- | ------------ | -------------------------------------------- |
 | *「새 작업 시작할게」*·*「끝냈어」* | `doc-work`   | `gen_tags`·`gen_work_task_index`·`check_all` |
-| *「검사 결과가 이상해」*        | `doc-verify` | `check_all`(도구 열 개)                          |
+| *「검사 결과가 이상해」*        | `doc-verify` | `check_all`(도구 묶음)                           |
 
 #### 2.2 문서를 쓴다 — 층이 정한다
 
@@ -162,17 +162,18 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 묶음 | 시나리오 | 진입점 |
 |---|---|---|
 | 조회 | `OC-0001`~`0004` | `gen_traceability` · `hook H1`·`H4` · `검사 D13`·`L2` |
-| 이름·참조 | `OC-0005`~`0007`·`0009` | `gen_tags` 넷(사전·전환·심기·조회) |
+| 이름·참조 | `OC-0005`~`0007`·`0009`·`0031`·`0034` | `gen_tags`(사전·전환·심기·동기화·조회·문맥) |
 | 배포 | `OC-0008` | `install.ps1` · `sync_all.ps1` · 채택 맥락은 `doc-adopt` |
 | 문장 검토 | `OC-0010`·`0011` | `check_answer.py` · `check_surface` 계열 |
 | 채택 | `OC-0012`~`0014` | **`doc-adopt`**(가른다) → `doc-seed` · `doc-migrate` |
 | 다중·품은 | `OC-0015`~`0020` | `subtree-absorb` + `sync_subtree.ps1` |
 | 절 이사 | `OC-0021`~`0023` | `gen_tags --sync-refs` |
-| 규격버전 | `OC-0024`~`0026`·`0028` | `doc-edition` + `edition_step.py` · `검사 D46` |
+| 규격버전 | `OC-0024`~`0026`·`0028`·`0032` | `doc-edition` + `edition_step.py` · `검사 D46` · 판 판정은 변경 계약이 묻는다 |
 | 경로 무결성 | `OC-0027` | `검사 D41`~`D43` |
 | 작업공간 위상 | `OC-0029` | `hook H1`(끊긴 링크) · `install.ps1 -LinkSpecRepoInto` |
+| 생성물의 갱신일 | `OC-0035` | 생성기 전부 — 공통 함수 `gen_common` 하나로 쓴다 |
 | skill 의 Tag 층 | `OC-0030` | `검사 D47` · `검사 D22`(라벨) · 배포기 닻→참조 변환 |
-| 생성물의 갱신일 | `OC-0035` | 생성기 여섯 — 공통 함수 `gen_common` 하나로 쓴다 |
+| 규격이 든 예시 | `OC-0033` | `검사 D49` |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -191,6 +192,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `검사 D54`|
 |`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs` · `검사 D53`|
 |`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
+|`OC-0031`|별명에 절 이름이 아닌 말(꼬리)을 붙인다|`Tag.md` 의 `Tail_Nickname` 칸 → `gen_tags --sync-refs`|
 |`OC-0034`|인용을 따라가 원문을 확인한다|`gen_tags --context`|
 
 ### 묶음 3 · 배포
@@ -215,7 +217,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0014` 옮기기|**`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
 |셋을 **가른다**|**`doc-adopt`**|`check_docs.py --print-config`|
 
-> **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계 일곱이 거기 있다.
+> **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계는 그 문서 [environment_portability §4]<!--r684467553309--> 가 갖는다.
 > **이 저장소는 「재현」만 한다** — 지금 장치의 상태를 떠서 보내지 «않는다».
 
 ### 묶음 6 · 다중·품은 project
@@ -275,7 +277,24 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0035` 다시 쓰며 갱신일을 함께 쓴다|`gen_changelog_index` · `gen_traceability` · `gen_work_task_index` · `gen_works_index` · `gen_module_task` · `gen_tags`(사전)|**돈다**(2026-09-19)|
 
 > **사람이 따로 부르는 진입점이 없다** — 생성기를 돌리면 그 실행 안에서 함께 일어난다.
-> 여섯이 **공통 함수 `gen_common` 하나**로 쓴다. `gen_migration_table` 은 그 전부터 실행일을 써 온 본보기다.
+> 모두 **공통 함수 `gen_common` 하나**로 쓴다. `gen_migration_table` 은 그 전부터 실행일을 써 온 본보기다.
+
+### 묶음 12 · skill 이 Tag 층에 든다
+
+|OC|진입점|무엇을 알리나|
+|---|---|---|
+|`OC-0030` skill 의 «파일» 지목|`검사 D47`|열쇠가 없거나 죽었다 — 배포되면 저장소를 떠나 도구가 못 고친다|
+|`OC-0030` skill 의 «절» 지목|`검사 D22`(라벨)|절 참조에 열쇠가 없다|
+|`OC-0030` 사본을 뜨는 배포|`install.ps1` 의 닻 → 참조 변환|사본에 닻이 두 벌 생기지 않게 한다 — 사본을 뜨는 지형에서만 돈다|
+
+### 묶음 13 · 규격이 든 예시가 그 규격을 따른다
+
+|OC|진입점|무엇을 알리나|
+|---|---|---|
+|`OC-0033` 작성예시|`검사 D49`|규격 문서의 예시를 떼어 **이미 있는 판정기**에 먹인다 — 못 통과하면 예시가 낡은 것이다|
+
+> **변경 계약도 신선도도 이것을 못 잡는다** — 둘 다 *«함께 고쳤나»* 만 묻는다.
+> 예시가 낡으면 앞으로 쓸 문서가 그것을 베낀다(작업 원칙 [WP-31]<!--r820985017936-->).
 
 ## 3. 역방향 — 무엇이 어디서 불리나
 
@@ -299,17 +318,21 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 **상시형이 `OCD` 에 안 나오는 이유가 문서에 적혀 있습니다** — `SyRS` 가 _「skill 이름을 딴 요구를 쓰지 않는다 … 안내형 skill 은 새 기능이 없다」_ 로 정하고, [SR-36] <!--r819939602229-->하나가 그것들을 통째로 받습니다.
 ### 4.2 도구 — 넓이 순
 
-| 도구 | 걸리는 시나리오 | 넓이 |
-|---|---|:-:|
-| **`gen_tags.py`** | `OC-0005`~`0007`·`0009`·`0017`~`0019`·`0021`~`0023` | **10** |
-| `check_docs.py` | `OC-0012`·`0015`·`0018` + 사실상 전부 | 넓다 |
-| `sync_subtree.ps1` | `OC-0016`·`0017`·`0019`·`0020`·`0026` | 5 |
-| `check_all.py` | `OC-0012`·`0015`·`0016` | 3 |
-| `edition_step.py` | `OC-0025`·`0026` | 2 |
-| `seed_docs.py` · `check_answer.py` · `check_surface.py` | 각각 하나 | 1 |
+| 도구 | 걸리는 시나리오 |
+|---|---|
+| **`gen_tags.py`** | `OC-0005`~`0007`·`0009`·`0017`~`0019`·`0021`~`0023`·`0031`·`0034`·`0035` |
+| `check_docs.py` | `OC-0012`·`0015`·`0018` + 사실상 전부 |
+| `sync_subtree.ps1` | `OC-0016`·`0017`·`0019`·`0020`·`0026` |
+| 생성기 — `gen_traceability` · `gen_module_task` · `gen_changelog_index` · `gen_migration_table` · `gen_work_task_index` · `gen_works_index` | `OC-0001`·`0004`(`gen_traceability`) · `0016`(`gen_module_task`) · `0024`(`gen_changelog_index` · `gen_migration_table`) · `0035`(갱신일을 쓰는 것 전부) |
+| `check_all.py` | `OC-0012`·`0015`·`0016` |
+| `edition_step.py` | `OC-0013`·`0025`·`0026` |
+| `seed_docs.py` · `check_answer.py` · `check_surface.py` | `OC-0013` · `OC-0010` · `OC-0011` |
+
+**넓이는 목록 길이로 읽는다 — 수를 따로 적지 않는다**(2026-09-26). 수를 적으면 목록과 두 벌이 되어
+목록만 고칠 때 조용히 낡는다 — 이 표의 `gen_tags` 가 «10» 인 채로 목록이 늘었던 적이 있다.
 ### 4.3 hook — **사람이 안 부르는 진입점**
 
-`hooks.json` 이 부르는 실물은 **다섯**입니다.
+`hooks.json` 이 부르는 실물이 아래 표입니다 — 정본은 `hooks/hooks.json` 입니다.
 
 | script                      | 언제          | 시나리오         |
 | --------------------------- | ----------- | ------------ |
@@ -321,7 +344,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 ### 4.4 `check_all.py` — **도구를 부르는 도구**
 
-혼자 열 개를 순서대로 부릅니다.
+혼자 아래 도구들을 순서대로 부릅니다 — 시험(`pytest`)은 코드가 바뀐 때만 함께 돕니다.
 
 ```
 check_change_contract · check_doc_staleness · check_docs
@@ -389,7 +412,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 **나머지 넷은 이 표에 없다** — `wiki-compile`·`wiki-consult` 는 위키가 2026-07-27 에
 동결됐고, `pandoc-slide-optimizer`·`pilot-hello` 는 문서 체계와 축이 다르다.
 
-## 7. hook 다섯 — 사람이 못 끄는 층
+## 7. hook — 사람이 못 끄는 층
 
 진입점이 사람이 아니라 **harness 사건**이다. 정본은 `hooks/hooks.json` 이다.
 
@@ -409,7 +432,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 ## 8. `check_all.py` — 도구를 부르는 도구
 
-혼자 열 개를 **정해진 차례로** 부른다.
+혼자 아래를 **정해진 차례로** 부른다.
 
 ```text
 1) check_change_contract   2) check_doc_staleness   3) check_docs
@@ -427,7 +450,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 ## 9. `gen_tags.py` — 가장 넓은 도구
 
-시나리오 **열 개**를 받는다. 이름·참조·이사·합류가 전부 **한 자료(닻)** 위에서
+시나리오를 **가장 많이** 받는다(목록은 역방향의 도구 표가 갖는다). 이름·참조·이사·합류·조회가 전부 **한 자료(닻)** 위에서
 일어나기 때문이다.
 
 | 갈래 | 인자 | 언제 |
@@ -437,19 +460,26 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 전환 | `--convert-links` | 열쇠 없는 링크에 |
 | 접기 | `--fuse-anchors` | 한 줄에 닻이 여럿일 때 |
 | 물음 | `--check` | 어긋남을 재기만 한다 |
-| 맞추기 | `--sync-refs` | 별명·경로를 고친다 |
-| 조회 | `--context r<번호>` | 그 절에 무엇이 적혔나 — 본문과 이웃까지 한 번에 |
+| 맞추기 | `--sync-refs`(옛 이름 `--sync-skills`) | 별명·경로를 고친다 · 사전의 사람 칸(꼬리)을 참조에 민다 |
+| 조회 | `--context r<번호>` | 그 절에 무엇이 적혔나 — 본문과 이웃까지 한 번에(`--lines` · `--neighbors` 로 상한) |
 | 조회(자리만) | `--resolve r<번호>` | 이 번호가 어느 파일·절인가 |
+| 조회(대기열) | `--next-queue` | 새 대기열 항목의 번호 — 발급 최대를 «닻» 으로 센다 |
 | 캐시 | `--external` | 밖 저장소 참조가 안 풀릴 때 |
+| 선언 심기 | `--plant-head-table` | 머리글 표 위에 `<!--tag:head_table-->` 를 심는다(멱등 · 대조용) |
+| 추론 | `--auto-key` · `--suggest-refs` | 열쇠 없는 절 참조에 열쇠를 붙이거나 후보만 낸다 — 기본에서는 안 한다 |
+| 날짜 | `--date <날짜>` | 사전 머리의 `updated` 를 그 날짜로 — 날짜를 박은 재현에 쓴다 |
+| 사전 | (인자 없음) | 사전(`Tag.md`)을 다시 만든다 — 차례의 마지막 |
+
+**이 표는 `gen_tags.py --help` 전수다**(2026-09-26) — 회수된 `--rename` 만 뺐다(`--sync-refs` 로 흡수).
 
 **차례가 있다** — 심기 → 색인 → 전환 → 접기 → 물음 → 맞추기 → 사전.
 전문은 [doc-work §1.7](../../skills/doc-work/SKILL.md)<!--r155400701074--> 이 갖는다.
 
-**이 도구가 멈추면 열 갈래가 동시에 멈춘다.**
+**이 도구가 멈추면 그 시나리오들이 동시에 멈춘다.**
 반대로 **세션이 둘일 때 이 도구를 돌리면 남의 작업까지 훑는다** —
 저장소 전체를 대상으로 하기 때문이다.
 
-## 10. 빈자리 — 둘 남았고 하나는 «반» 이 찼다
+## 10. 빈자리 — 배포 자리는 «반» 만 찼다
 
 | 빈자리 | 지금 어떻게 메우나 |
 |---|---|
@@ -466,7 +496,8 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 ## 11. 재현 방법 — 수치를 손으로 세지 않는다 [invocation_map §11]<!--t267838760493-->
 
-이 문서의 수치는 전부 아래로 다시 뽑을 수 있다(작업 원칙 [WP-21]<!--r476959438020-->).
+**이 문서는 개수를 적지 않는다 — 목록이 곧 정보다**(작업 원칙 [WP-21]<!--r476959438020-->).
+목록이 실물과 맞는지는 아래로 잰다.
 
 ```powershell
 Select-String -Path documents\OCD\000_OCD_ai_agent_skills.md -Pattern "### OC-"
@@ -475,12 +506,28 @@ Get-Content hooks\hooks.json
 Select-String -Path scripts\check_all.py -Pattern "check_|gen_"
 ```
 
-**개수를 본문에 박지 않는다** — 걸리는 시나리오 수는 바뀐다.
-바뀌면 위 명령으로 다시 뽑고 이 문서를 고친다.
+**시나리오 전수 대조 — 묶음에 행이 없는 시나리오를 낸다. 비어야 한다**(2026-09-26).
+
+```powershell
+$oc  = Select-String -Path documents\OCD\000_OCD_ai_agent_skills.md -Pattern '^### (OC-\d{4})' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+$map = Get-Content documents\Guide\invocation_map.md -Raw
+$oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
+```
+
+**언제 돌리나** — 이 문서는 `OCD` 를 근거로 건다. 시나리오가 서면 신선도(STALE)가 이 문서를 부르고,
+**그때 확인하는 사람이 이 명령부터 돌린다.** 2026-09-17 에 이 문서를 «확인됨» 으로 찍고도
+시나리오 둘을 빠뜨린 채 둔 적이 있다 — 읽는 눈은 빈칸을 못 본다.
+**요약 표 행마다 묶음 하나**를 두므로, 묶음이 다 있으면 요약 표도 빠진 행이 없다.
 
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — **시나리오 전수와 다시 맞췄다**(`Q-279`). 요약 표에 `OC-0031` · `0032` · `0033` · `0034` · 묶음 12(`OC-0030`) · 묶음 13(`OC-0033` — `검사 D49`) · 묶음 2 에 `OC-0031` 한 행.
+  **손으로 센 수를 걷었다** — 도구 넓이 칸 · `gen_tags` 절의 «열 개» · «열 갈래» · hook 과 `check_all` 의 «다섯» · «열 개» · 경로 표의 «도구 열 개» · 묶음 5 의 «경계 일곱». 목록이 곧 정보라 수는 두 벌이다.
+  `gen_tags` 모드 표를 `--help` 전수로 채웠다(`--next-queue` · `--plant-head-table` · `--auto-key` · `--suggest-refs` · `--date` · 사전).
+  재현 방법에 **시나리오 전수 대조** 명령을 두었다 — 고치기 전 판에 돌리면 빠진 셋을 낸다.
+  경위: [`invocation_map_resync`](../Works/invocation_map_resync/work_plan.md)<!--r993206860960-->
 
 - **2026-09-26** — **§2 에 [OC-0035]<!--r135079368068--> 를 올렸다** — 묶음 표 한 행 · 묶음 11(생성물의 갱신일). 시나리오는 2026-09-19 에 섰는데 이 지도에 안 왔다.
   **이 지도의 다른 빈칸은 이번에 안 고쳤다** — `OC-0031`·`OC-0033` 행이 없고 §4.2 · §9 의 손으로 센 넓이가 낡았다. `Q-279` 로 넘겼다.

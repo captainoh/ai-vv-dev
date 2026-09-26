@@ -7,6 +7,7 @@ implements: [DD-TM-02, DD-TM-04, DD-TM-05]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/bootstrap_profile.ps1
+  - install/lib/
   - profiles/
 ---
 
@@ -70,10 +71,14 @@ profiles/claude/output-styles/          출력 스타일 SoT
 - 템플릿을 고치면 **작업공간 루트 `CLAUDE.md`·`GEMINI.md` 둘 다** 재생성되는지 본다(시험 **IT-12**[IT-12]<!--r245597531679-->).
 - 새 장치 검증은 `-Validate` 로 한다 — 그것이 SR-05[SR-05]<!--r936106556288--> 의 검증 기준이다.
 - **절대경로가 들어가지 않았는지** 본다(SR-14[SR-14]<!--r561515173240--> — 실제로 결함이 났던 지점).
+- **`install/lib/merge_block.ps1` 을 고치면 배포기도 함께 바뀐다** — 적용기와 배포기가 같은 함수를 부른다([DD-TM-05]<!--r739298124456-->).
+  [`asset_sync`](../asset_sync/feature_plan.md)<!--r709545326309--> 의 병합 결과도 확인한다.
 
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — `source:` 에 `install/lib/` 를 더했다 — [Phase 11](feature_task/phase_11.md)<!--r179646509834--> 부터 부르는 공용 함수의 자리인데 근거로 걸려 있지 않았다(사용자 결정 · 짝인 `asset_sync` 계획서와 같은 날). §4 에 «배포기도 같은 함수를 부른다» 한 줄. **Phase 는 세우지 않았다** — 코드가 아니라 근거 선언만 바꿨다.
 
 - **2026-09-26** — [Phase 12](feature_task/phase_12.md)<!--r581285419676--> — 2026-09-18 macOS 적용(`ac85e60d`)을 뒤늦게 기록했다. 적용기가 `USERPROFILE` 이 없으면 `$HOME` 으로 홈을 푼다.
 

@@ -82,7 +82,8 @@
   "documents/Implementation/deploy/profile_bootstrap/feature_plan.md": {
     "documents/SDD/010_SDD_deploy.md": "56dcc47cc6c501260950eae441ad266992e756ce72618358d02cdcfcf79c0dce",
     "install/bootstrap_profile.ps1": "3ef9295e4ceaa001a50326ee848d7b1c422b5252d11fbd7f21bdafadadca8089",
-    "profiles/": "115acec55e44a963fdd77852aca0b83399c82f419f9e1fa8082b88977a9a660e"
+    "profiles/": "115acec55e44a963fdd77852aca0b83399c82f419f9e1fa8082b88977a9a660e",
+    "install/lib/": "d9f871f730d6fb4257ddb5fc33a790cdb84532bf153b98fb308db49859323c7e"
   },
   "documents/Implementation/documentation_system/doc_rules/feature_plan.md": {
     "documents/SDD/040_SDD_documentation_system.md": "c0600ad3ad36edb21f9e337634fa470eafcd5a3a5d9ec63942e78745618e5f34"

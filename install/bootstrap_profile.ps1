@@ -201,7 +201,7 @@ if (-not $Validate) {
 #     한 번 미루면 두 파일이 갈라진다(실제로 CLAUDE.md ↔ GEMINI.md 가 한 달 가까이 어긋났다).
 #     설계: [SDD_deploy §13.2]<!--r592819346003-->(documents/SDD/010_SDD_deploy.md)
 # ─────────────────────────────────────────────────────────────
-Write-Step "[3/5] 작업 원칙 배치 (CLAUDE.md · GEMINI.md)"
+Write-Step "[3/5] 작업 원칙 배치 (CLAUDE.md · GEMINI.md · 저장소 AGENTS.md)"
 
 # 마커는 전역 메모리의 '# >>> ai_agent_skills >>>' 와 일부러 다르게 둔다.
 #   두 파일이 서로 다른 것을 관리하므로 마커가 같으면 혼동되고,
@@ -248,7 +248,9 @@ $WorkspaceDocs = @('CLAUDE.md', 'GEMINI.md')
 
 # 한 파일에 작업 원칙 블록을 넣는다. 인식 · 교체는 공용 함수가 한다 — 마커 밖은 바이트 그대로([DD-TM-05]<!--r739298124456-->).
 #   함수로 둔 까닭은 시험이다 — 스크립트 본문에 있으면 적용 전체를 돌려야만 부를 수 있었다(2026-09-15).
-function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName) {
+#   `$tail` 은 «최초 배치» 때 블록 뒤에 붙이는 사용자 소유 뼈대다 — 저장소 `AGENTS.md` 는 뼈대가 없어 '' 를 준다.
+#   🔴 이름을 `$skeleton` 으로 두지 않는다 — PowerShell 변수는 대소문자를 가리지 않아 `$Skeleton` 과 한 변수가 된다.
+function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName, [string]$tail = $Skeleton) {
   $existing = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
   if ($null -eq $existing) { $existing = '' }   # 빈 파일은 -Raw 가 $null 을 준다
   $m = Merge-MarkerBlock $existing $MarkerBegin $MarkerEnd $block
@@ -267,8 +269,9 @@ function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName) {
     Write-Warn "기존 내용 중 원칙과 겹치는 부분은 직접 정리할 것 — 고유 규약을 부록 A 로 옮기면 이후 자동 유지된다"
     $result = $m.Wrapped + "`n`n" + $existing
   } else {
-    Write-Plan "최초 배치(마커 블록 + 변경이력·부록 A 뼈대): $dest"
-    $result = $m.Wrapped + "`n" + $Skeleton
+    if ($tail) { Write-Plan "최초 배치(마커 블록 + 변경이력·부록 A 뼈대): $dest" }
+    else       { Write-Plan "최초 배치(마커 블록): $dest" }
+    $result = $m.Wrapped + "`n" + $tail
   }
 
   if ($result -and -not $DryRun) {
@@ -277,6 +280,66 @@ function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName) {
       Copy-Item -LiteralPath $dest -Destination "${dest}.bak-pre-aiskills_$stamp"
     }
     Write-TextExact $dest $result
+  }
+}
+
+# Codex — 같은 구간을 작업공간의 저장소마다 `AGENTS.md` 에도 넣는다([DD-TM-06]<!--r216361529123-->).
+#   Codex 는 루트 표지가 `.git` 이라, 저장소 폴더에서 연 세션이 작업공간 루트의 파일을 읽지 않는다(2026-09-26 실측).
+#   🔴 git 추적에서 뺀다 — 작업공간 층은 «적용» 산출물이라 장치에만 둔다(ADR-0040).
+#   🔴 이미 추적 중인 `AGENTS.md` 에는 쓰지 않는다 — 쓰면 커밋 대상이 된다.
+$CodexDocLimit     = 32768   # Codex `project_doc_max_bytes` 기본값 — 프로젝트 층을 «합쳐서» 이 값에서 자른다
+$RepoAgentsExclude = @('/AGENTS.md', '/AGENTS.md.bak-pre-aiskills_*')
+
+function Get-WorkspaceRepos {
+  # 작업공간 루트 «바로 아래» 에서 `.git` 을 가진 폴더 — Codex 가 프로젝트 루트로 삼는 자리와 같다
+  return @(Get-ChildItem -LiteralPath $WorkspaceRoot -Directory -Force -ErrorAction SilentlyContinue |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName '.git') })
+}
+
+function Test-GitTracked([string]$repo, [string]$rel) {
+  & git -C $repo ls-files --error-unmatch -- $rel *> $null
+  return ($LASTEXITCODE -eq 0)
+}
+
+function Add-GitExclude([string]$repo, [string[]]$patterns) {
+  $gitDir = Join-Path $repo '.git'
+  if (-not (Test-Path -LiteralPath $gitDir -PathType Container)) {
+    # worktree · submodule 은 `.git` 이 파일이라 제외 목록이 다른 자리에 있다 — 여기서 다루지 않는다
+    Write-Warn "제외를 걸 수 없다(.git 이 폴더가 아니다) — git status 에 AGENTS.md 가 보일 수 있다: $repo"
+    return
+  }
+  $ex   = Join-Path $gitDir 'info/exclude'
+  $raw  = if (Test-Path -LiteralPath $ex) { [System.IO.File]::ReadAllText($ex) } else { '' }
+  $have = $raw -split "`r?`n"
+  $add  = @($patterns | Where-Object { $have -notcontains $_ })
+  if ($add.Count -eq 0) { return }
+  Write-Plan "git 제외 추가: $ex ← $($add -join ' · ')"
+  if ($DryRun) { return }
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ex) | Out-Null
+  # 🔴 끝 줄바꿈이 없는 파일에 그대로 붙이면 마지막 줄과 한 줄이 된다
+  $sep = if ($raw.Length -gt 0 -and -not $raw.EndsWith("`n")) { "`n" } else { '' }
+  [System.IO.File]::AppendAllText($ex, $sep + ($add -join "`n") + "`n")
+}
+
+function Invoke-RepoAgentsMerge([string]$block) {
+  if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    Write-Warn "git 이 없다 — 추적 여부를 모르므로 저장소 AGENTS.md 를 건너뛴다"
+    return
+  }
+  foreach ($r in Get-WorkspaceRepos) {
+    $dest = Join-Path $r.FullName 'AGENTS.md'
+    if (Test-GitTracked $r.FullName 'AGENTS.md') {
+      Write-Warn "$($r.Name)/AGENTS.md 는 git 이 추적한다 — 쓰지 않는다(쓰면 커밋 대상이 된다). Codex 는 이 저장소에서 작업 원칙 전문을 못 받는다"
+      continue
+    }
+    Add-GitExclude $r.FullName $RepoAgentsExclude
+    Invoke-ProfileMerge $dest $block "$($r.Name)/AGENTS.md" ''
+    if ((-not $DryRun) -and (Test-Path -LiteralPath $dest)) {
+      $n = (Get-Item -LiteralPath $dest).Length
+      if ($n -gt $CodexDocLimit) {
+        Write-Warn "$($r.Name)/AGENTS.md 가 $n 바이트 — Codex 상한 $CodexDocLimit 을 넘어 뒤(저장소 고유 지시)가 잘린다"
+      }
+    }
   }
 }
 
@@ -296,6 +359,7 @@ if (-not $Validate) {
     $block    = [regex]::Replace($block, '<!--t(\d{12,})-->', '<!--r$1-->')
     Invoke-ProfileMerge $dest $block $docName
    }
+   Invoke-RepoAgentsMerge $block
   }
 }
 
@@ -434,6 +498,40 @@ if ($Validate) {
       Write-Warn "$docName 은 있으나 마커가 없다 — 부트스트랩이 관리하지 않는 상태"; $ok = $false
     } else {
       Write-Warn "$docName 없음"; $ok = $false
+    }
+  }
+
+  # Codex — 저장소마다 `AGENTS.md`([DD-TM-06]<!--r216361529123-->): 구간이 작업공간 `CLAUDE.md` 와 같은가 · 상한 안인가
+  $refPath = Join-Path $WorkspaceRoot 'CLAUDE.md'
+  $ref = $null
+  if (Test-Path -LiteralPath $refPath) {
+    $rt = [string](Get-Content -Raw -LiteralPath $refPath)
+    $sp = Find-MarkerSpan $rt $MarkerBegin $MarkerEnd
+    if ($sp.State -eq 'pair') { $ref = $rt.Substring($sp.Start, $sp.End - $sp.Start) }
+  }
+  if ($null -eq $ref) {
+    Write-Warn "작업공간 CLAUDE.md 의 마커 구간을 못 읽어 저장소 AGENTS.md 를 견주지 못한다"; $ok = $false
+  } elseif (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    Write-Warn "git 이 없어 저장소 AGENTS.md 를 견주지 못한다"; $ok = $false
+  } else {
+    foreach ($r in Get-WorkspaceRepos) {
+      $a = Join-Path $r.FullName 'AGENTS.md'
+      if (Test-GitTracked $r.FullName 'AGENTS.md') {
+        Write-Warn "$($r.Name)/AGENTS.md — git 이 추적해 적용하지 않았다(Codex 에 작업 원칙 전문이 없다)"; $ok = $false; continue
+      }
+      if (-not (Test-Path -LiteralPath $a)) { Write-Warn "$($r.Name)/AGENTS.md 없음"; $ok = $false; continue }
+      $t = [string](Get-Content -Raw -LiteralPath $a)
+      $sp = Find-MarkerSpan $t $MarkerBegin $MarkerEnd
+      $n = (Get-Item -LiteralPath $a).Length
+      if ($sp.State -ne 'pair') {
+        Write-Warn "$($r.Name)/AGENTS.md 에 마커 구간이 없다"; $ok = $false
+      } elseif ($t.Substring($sp.Start, $sp.End - $sp.Start) -ne $ref) {
+        Write-Warn "$($r.Name)/AGENTS.md 의 구간이 작업공간 CLAUDE.md 와 다르다 — 적용기를 다시 돌린다"; $ok = $false
+      } elseif ($n -gt $CodexDocLimit) {
+        Write-Warn "$($r.Name)/AGENTS.md 가 $n 바이트 — Codex 상한 $CodexDocLimit 을 넘는다"; $ok = $false
+      } else {
+        Write-Plan "$($r.Name)/AGENTS.md 배치 OK ($n 바이트)"
+      }
     }
   }
 

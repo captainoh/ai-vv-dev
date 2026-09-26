@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-09
+updated: 2026-09-26
 status: reviewed
 tag: t563313518715
 source:
@@ -80,7 +80,7 @@ source:
 ```text
 [1/5] Claude 전역 설정      ~/.claude/settings.json 에 patch 를 «병합»
 [2/5] 작업공간 설정         <작업공간>/.claude/settings.local.json
-[3/5] 작업 원칙 배치        CLAUDE.md · GEMINI.md 의 «마커 안» 만 교체
+[3/5] 작업 원칙 배치        CLAUDE.md · GEMINI.md · 저장소 AGENTS.md 의 «마커 안» 만 교체
 [4/5] Output Style 배치     ~/.claude/output-styles/
 [5/5] MCP 서버 등록         claude mcp add 를 호출
 ```
@@ -223,6 +223,7 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<새작업공간
 |---|---|
 | marketplace 등록 | 전역 `settings.json` 에 `extraKnownMarketplaces` 가 있다 |
 | 작업 원칙 배치 | `CLAUDE.md`·`GEMINI.md` 에 **마커가 있다** |
+| 저장소 `AGENTS.md`(Codex) | 작업공간 바로 아래 저장소마다 구간이 `CLAUDE.md` 와 **같고** 32,768 바이트 안이다 — git 이 추적하는 `AGENTS.md` 는 적용하지 않아 **실패로 알린다** |
 | 출력 스타일 | `settings.local.json` 의 `outputStyle` · 실물 배치 |
 | MCP | 등록된 목록을 찍는다 |
 
@@ -242,6 +243,8 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<새작업공간
 여기 옮겨 적으면 두 벌이 되어 갈라진다.
 
 ## 변경이력
+
+- **2026-09-26** — 적용 3단계 출력 예와 검증 표에 저장소 `AGENTS.md`(Codex)를 더했다 — [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 
 - **2026-09-09** — 최초 작성. 흩어져 있던 세 자리를 한 장에 모았다 —
   절차는 [install §4](install.md)<!--r701349874799--> 에,

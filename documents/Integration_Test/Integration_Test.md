@@ -14,7 +14,7 @@ implements: [Implementation/deploy/asset_sync, Implementation/deploy/profile_boo
              Implementation/rule_monitoring/surface_checker,
              Implementation/rule_monitoring/helpers]
 verifies: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-13, SR-14,
-           SR-18, SR-66,
+           SR-18, SR-66, SR-128, SR-129,
            SR-17, SR-30, SR-31, SR-32, SR-33, SR-34, SR-39, SR-40, SR-41,
            SR-55, SR-61, SR-62, SR-64,
            SR-19, SR-46, SR-43]
@@ -71,6 +71,7 @@ bootstrap.ps1  ──(치환·병합)────▶ profiles/*.json · CLAUDE.t
 | **IT-10**[IT-10]<!--t101791949105--> | 프로필 적용 · `deploy/profile_bootstrap` | SR-05[SR-05]<!--r936106556288-->·SR-08[SR-08]<!--r780487409877-->·SR-13[SR-13]<!--r848351712714--> | `bootstrap_profile.ps1 -Validate` | 설정 키·`CLAUDE.md`/`GEMINI.md` 배치·marketplace 등록 OK |
 | **IT-11**[IT-11]<!--t648783144678--> | 스킬이 각 CLI 에서 **실제로 호출**되는가 · `deploy/asset_sync` 🟡 | SR-01[SR-01]<!--r510676956053--> | 파일럿 스킬 호출 | 인사 문자열이 출력된다 |
 | **IT-12**[IT-12]<!--t245597531679--> | **작업 원칙이 두 파일에서 갈라지지 않는가** · `deploy/profile_bootstrap` | SR-09[SR-09]<!--r950549017240--> | `CLAUDE.md`·`GEMINI.md` 의 **마커 구간만** 잘라 비교 | **바이트 동일**. 마커 밖(부록·변경이력)은 비교 대상이 아니다 |
+| **IT-33**[IT-33]<!--t197854145631--> | **Codex 가 읽는 저장소 `AGENTS.md` 가 작업 원칙과 같고 상한 안인가**(2026-09-26) · `deploy/profile_bootstrap` | SR-128[SR-128]<!--r202652121437--> · SR-129[SR-129]<!--r736723529876--> | `python -m pytest tests/test_integration.py` — `TestRepoAgents` | 마커 구간이 작업공간 `CLAUDE.md` 와 다른 저장소 **0** · 32,768 바이트 초과 **0**.<br>🔴 **[IT-12]<!--r245597531679--> 와 축이 다르다** — 저쪽은 두 파일이 «같은가», 이쪽은 원칙이 Codex 자리에 «닿는가» 다.<br>🔴 **git 이 추적하는 `AGENTS.md` 는 대상이 아니다** — 적용기가 건너뛰고(ADR-0040) `-Validate` 가 빠진 저장소를 알린다.<br>**Codex 가 실제로 싣는지**는 세션 기록으로 잰다 — [Codex 루트 표지와 상한](../Analysis/codex_agents_md_discovery.md)<!--r270762799194--> |
 | **IT-13**[IT-13]<!--t917223873912--> | **치환되지 않은 플레이스홀더가 남지 않는가** · `deploy/profile_bootstrap` | SR-14[SR-14]<!--r561515173240--> | 적용 산출물에서 `${...}` 검색 | **0건.** `profiles/` 원본에는 남아 있는 것이 정상이다 |
 | **IT-14**[IT-14]<!--t758968735371--> | **hook 판정 로직** — 분류 · 턴 범위 · 문턱 · **앞 문서화** · `rule_monitoring/hooks` | SR-31[SR-31]<!--r987475076542-->·SR-33[SR-33]<!--r875951831942--> | `python -m pytest tests` | 실패 0건 |
 | **IT-15**[IT-15]<!--t508353257109--> | **문서 검사기** — 코드별 「잡는가 / 안 잡는가」 · **분할된 `Work_Task`** — 골격 면제 · **Phase 폴더는 작업 폴더가 아니다**(2026-08-09 · 체계 v8.38) · **`check_all` 단계 ↔ skill 절 대조**(2026-08-13 · 체계 v8.39 — 절 밖 언급은 등재가 아니다 · 절을 못 찾으면 알린다) · **검사 묶음의 건너뛰기**(2026-08-13 — `skills/` 가 없으면 6단계만 건너뛰고 **3단계는 돈다**) · **완료 등재의 경위**(2026-08-13 — 예외 셋은 침묵 · 둘째 링크가 구한다) · **닫힌 예정 번호**(2026-08-14 · 체계 v8.44 — [Integration_Test §1]<!--r174842774702-->·[Integration_Test §2]<!--r716408385624--> 는 잡고 **[Integration_Test §3]<!--r491586941811--> 완료는 침묵**) · **「조건이 성립하는가」**(2026-08-21 — `type` 으로 대상을 좁히는 상수가 규격 목록 «안» 인가. 🔴 **fixture 를 쓰지 않는 축이다** — 화석 fixture 가 죽은 검사를 가린 실사고에서 나왔다) · **「제외」 행의 규격**(2026-09-01 · `D34` — 성격·트리거·**실재**. 🔴 **계열 관문이 첫 판에 빠져 저장소 전수에서 오탐 3건**이 났다) · `rule_monitoring/doc_checker` | SR-32[SR-32]<!--r561898453301--> | 〃 (같은 명령이 함께 돈다) | 실패 0건 |
@@ -218,6 +219,8 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 ---
 
 ## 변경이력
+
+- **2026-09-26 (4차)** — [IT-33]<!--r197854145631--> 를 신설했다 — 저장소 `AGENTS.md` 가 작업 원칙과 같고 32,768 바이트 안인가(SR-128 · SR-129). 경위: [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 
 - **2026-09-26 (3차)** — [IT-22]<!--r908321246406--> 이 재는 것에 «내 것» 표시를 더했다 — 신선도 보고가 이번 변경이 근거를 바꾼 STALE 을 가른다. 경위: `relation_checkers` Phase 227.
 

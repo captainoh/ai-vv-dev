@@ -11,7 +11,7 @@ tag: t292700184837
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [문서 지도](../README.md)<!--r230848911510--> |
-| **물음** | Antigravity 에서 본 지침 파일 잘림·비적재가 그 CLI 에만 있는 일인가([Q-263]<!--r603105964762-->) |
+| **물음** | Antigravity 에서 본 지침 파일 잘림·비적재가 그 CLI 에만 있는 일인가([Q-263](../Project_Task/completed_571_600/entry_2026-09-26_codex_repo_agents.md)<!--r603105964762-->) |
 | **답** | **아니다.** 작업 원칙 전문(54KB)이 온전히 실리는 CLI 는 Claude Code 하나다. Codex 는 전역 요약(4.8KB)만 받고, Antigravity 는 대화형에서 앞 24,000 바이트로 자르며 헤드리스에서는 싣지 않는다 |
 | **앞 조사** | [Antigravity 헤드리스](antigravity_context_files.md)<!--r183792140129--> · [Antigravity 대화형](antigravity_interactive_rules.md)<!--r172305371175--> |
 | **성격** | **박제** — 2026-09-15 의 측정이다. 이후 갱신하지 않는다(`작업 원칙 WP-21`[WP-21]<!--r476959438020-->) |

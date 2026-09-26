@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-09-26
 status: draft
 tag: t580529733832
-implements: [DD-TM-02, DD-TM-04, DD-TM-05]
+implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/bootstrap_profile.ps1
@@ -77,6 +77,10 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-09-26 (3차)** — [Phase 15](feature_task/phase_15.md)<!--r336902614866--> — 적용기 3단계가 같은 구간을 작업공간 바로 아래 저장소마다 `AGENTS.md` 에 넣고 git 에서 뺀다 — 추적 중이면 건너뛰고 알린다. `-Validate` · 단위 시험 · `IT-33`. `implements` 에 `DD-TM-06` 을 더했다. 사용자 확인 뒤 적용했고 여섯 저장소에서 Codex 세션 기록으로 확인했다 — `triangle_game` 은 추적 파일이라 빠진다. `Q-263` 을 573차로 닫았다
+
+- **2026-09-26 (2차)** — [Phase 14](feature_task/phase_14.md)<!--r897235524806--> — **진행 중**. Codex 경로의 사슬을 위층부터 세운다 — `SyRS` 에 [SR-128]<!--r202652121437--> · [SR-129]<!--r736723529876--> 를 신설했고, `SDD_deploy` 에 §13.3.1([DD-TM-06]<!--r216361529123-->)을 세웠다 — 저장소마다 · **장치에만**(git 밖). 안과 추적 방식 모두 2026-09-26 사용자 결정이다([ADR-0040](../../../Decisions/0040_codex_principles_per_repo_local.md)<!--r495858475957-->). `implements` 에는 **구현 Phase 가 닫힐 때** 더한다
 
 - **2026-09-26** — [Phase 13](feature_task/phase_13.md)<!--r532128199089--> — Codex 가 작업공간 `AGENTS.md` 를 읽는 조건을 쟀다(`Q-263` 의 «먼저 잴 것»). 기본 표지로는 안 읽고, 표지를 작업공간 하나로 돌리면 읽되 밖 저장소의 하위 폴더에서 저장소 층을 잃는다. 두 층은 합쳐서 32,768 바이트로 잘린다. 고친 것은 없다 — 안을 고르는 재료다. 측정: [Codex 루트 표지와 상한](../../../Analysis/codex_agents_md_discovery.md)<!--r270762799194-->
 

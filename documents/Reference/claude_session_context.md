@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-07-30
+updated: 2026-09-26
 status: reviewed
 tag: t940307286501
 source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.yaml]
@@ -54,7 +54,8 @@ source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.y
 ai_agent_skills/profiles/workspace/CLAUDE.template.md   ← SSOT
    │  install/bootstrap_profile.ps1
    ├──▶ <작업공간>/CLAUDE.md   마커 구간         (계층 2 · 전문)
-   └──▶ <작업공간>/GEMINI.md   마커 구간
+   ├──▶ <작업공간>/GEMINI.md   마커 구간
+   └──▶ <저장소>/AGENTS.md     마커 구간 · git 밖  (Codex — 작업공간 바로 아래 저장소마다 · 2026-09-26)
 
 ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
    │  install/sync_all.ps1  (merge-block 주입)
@@ -120,6 +121,9 @@ Get-ChildItem ./documents/session_handoff -File   # done/ 을 제외하려면 -R
 ---
 
 ## 변경이력
+
+- **2026-09-26** — §3 그림에 저장소 `AGENTS.md`(Codex · git 밖)를 더했다 — 같은 템플릿이 저장소마다 들어간다.
+  경위: [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 
 - **2026-09-16** — §5 표에서 **「부록 A-3」 지목을 걷었다.**
   작업 원칙 템플릿을 압축하면서 배포본의 부록 A 를 비웠고(경위: [work_plan](../Works/principles_template_compression/work_plan.md)<!--r288641073133-->),

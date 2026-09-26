@@ -11,7 +11,7 @@ tag: t270762799194
 | 항목 | 내용 |
 |------|------|
 | **진입점** | [문서 지도](../README.md)<!--r230848911510--> |
-| **물음** | 작업공간 루트에 `AGENTS.md` 를 두면 Codex 가 저장소 폴더에서 연 세션에서도 그것을 읽나([Q-263]<!--r603105964762-->) |
+| **물음** | 작업공간 루트에 `AGENTS.md` 를 두면 Codex 가 저장소 폴더에서 연 세션에서도 그것을 읽나([Q-263](../Project_Task/completed_571_600/entry_2026-09-26_codex_repo_agents.md)<!--r603105964762-->) |
 | **답** | **기본 설정으로는 안 읽는다.** 루트 표지를 작업공간의 표지 파일 **하나**로 돌리면 읽는다 — 다만 그때 작업공간 **밖** 저장소를 하위 폴더에서 열면 그 저장소의 `AGENTS.md` 가 빠진다. 두 층은 **합쳐서** 32,768 바이트로 잘린다 |
 | **앞 조사** | [CLI 비교](cli_instruction_file_limits.md)<!--r292700184837--> — Codex 를 직접 재지 못하고 기본값 문자열과 과거 기록으로 판정했다 |
 | **Phase** | [profile_bootstrap Phase 13](../Implementation/deploy/profile_bootstrap/feature_task/phase_13.md)<!--r532128199089--> |

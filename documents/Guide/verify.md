@@ -38,6 +38,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 - marketplace 등록 OK
 - CLAUDE.md 배치 OK (마커 있음)
 - GEMINI.md 배치 OK (마커 있음)
+- ai_agent_skills/AGENTS.md 배치 OK (… 바이트)      ← 작업공간 바로 아래 저장소마다 한 줄
 - outputStyle = Readable Explanatory
 검증 통과.
 ```
@@ -175,7 +176,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 | 파일 | 끝 마커 |
 |---|---|
 | `~/.claude/CLAUDE.md` · `~/.gemini/GEMINI.md` · `~/.codex/AGENTS.md` | `# <<< ai_agent_skills <<<` |
-| 작업공간 `CLAUDE.md` · `GEMINI.md` | `<!-- <<< ai_agent_skills profile <<< -->` |
+| 작업공간 `CLAUDE.md` · `GEMINI.md` · 저장소 `AGENTS.md` | `<!-- <<< ai_agent_skills profile <<< -->` |
 
 ---
 
@@ -187,6 +188,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — `-Validate` 출력 예와 끝 마커 표에 저장소 `AGENTS.md` 를 더했다 — [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 
 - **2026-09-26** — `-Validate` 의 «댕글링 junction» 을 «댕글링 링크» 로 고쳤다 — 2026-09-18 부터 POSIX 에서는 symbolic link 를 재고, 출력 문구도 그렇게 바뀌었다. 경위: STALE 쓸이 2회차.
 

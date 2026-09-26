@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-09-02
+updated: 2026-09-26
 status: reviewed
 ---
 
@@ -28,7 +28,7 @@ status: reviewed
 
 | 경로 | 흡수한 자산 | 적용 방식 |
 |------|-------------|-----------|
-| `workspace/CLAUDE.template.md` | 작업 원칙 27개 전문 | `<workspace>/CLAUDE.md` **와** `GEMINI.md` 에 **merge-block 주입** |
+| `workspace/CLAUDE.template.md` | 작업 원칙 27개 전문 | `<workspace>/CLAUDE.md` **와** `GEMINI.md` 에 **merge-block 주입** · Codex 용으로 **저장소마다 `AGENTS.md`**(git 밖) |
 | `claude/settings.patch.json` | 모델·테마·marketplace 등록 | `~/.claude/settings.json` 에 병합 |
 | `claude/settings.local.patch.json` | 출력 스타일 | `<workspace>/.claude/settings.local.json` 에 병합 |
 | `mcp/servers.yaml` | MCP 구성 패턴 | `claude mcp add` 로 등록 |
@@ -37,6 +37,7 @@ status: reviewed
 ### 파일 이름이 `CLAUDE.template.md` 인데 `GEMINI.md` 에도 들어간다
 
 역사적 이름이다. 내용은 **CLI 중립**이며 `CLAUDE.md`·`GEMINI.md` 두 파일에 같은 블록으로 주입된다.
+**Codex 는 저장소 폴더에서 연 세션이 작업공간 루트를 읽지 않아**, 같은 블록이 작업공간 바로 아래 저장소마다 `AGENTS.md` 에도 들어간다 — 그 파일은 git 에서 뺀다(ADR-0040).
 CLI 고유 사항은 템플릿이 아니라 각 파일의 **마커 밖 부록**에 적는다.
 
 두 파일을 한 템플릿에 묶은 이유는 **수동 동기화가 실제로 실패했기 때문**이다 —

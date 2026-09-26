@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""접점 시험 자동화 — `IT-02` · `IT-12` · `IT-13`.
+"""접점 시험 자동화 — `IT-02` · `IT-12` · `IT-13` · `IT-33`.
 
 **단위 시험과 성격이 다르다.** 여기 있는 것은 합성 자료가 아니라
 **이 장치의 «실제 배포 상태»** 를 본다. 그래서 파일을 갈라 두었다.
@@ -71,6 +71,47 @@ class TestMarkerBlocks(unittest.TestCase):
         if a is None:
             self.skipTest("마커 구간이 없다")
         self.assertGreater(len(a), 50, "마커 구간이 지나치게 짧다 — 주입이 깨졌을 수 있다")
+
+
+CODEX_DOC_LIMIT = 32768   # Codex `project_doc_max_bytes` 기본값 — 프로젝트 층을 «합쳐서» 자른다
+
+
+def repo_agents() -> list[Path]:
+    """작업공간 바로 아래 저장소의 `AGENTS.md` 중 «적용기가 관리하는» 것 — 마커가 있는 파일."""
+    out = []
+    for d in sorted(p for p in WORKSPACE.iterdir() if p.is_dir() and (p / ".git").exists()):
+        f = d / "AGENTS.md"
+        if f.is_file() and marker_block(f) is not None:
+            out.append(f)
+    return out
+
+
+class TestRepoAgents(unittest.TestCase):
+    """`IT-33` — Codex 가 읽는 저장소 `AGENTS.md` 가 작업 원칙과 같고 상한 안인가 (`SR-128` · `SR-129`).
+
+    🔴 `IT-12` 와 축이 다르다 — 저쪽은 두 작업공간 파일이 «같은가», 이쪽은 원칙이 Codex 자리에 «닿는가» 다.
+    🔴 git 이 추적하는 `AGENTS.md` 는 적용기가 건너뛴다(ADR-0040) — 마커가 없어 여기서도 대상이 아니다.
+       그 저장소가 빠졌다는 사실은 적용기의 `-Validate` 가 알린다.
+    """
+
+    def test_repo_agents_blocks_match_workspace(self):
+        ref = marker_block(need(WORKSPACE / "CLAUDE.md"))
+        files = repo_agents()
+        if ref is None or not files:
+            self.skipTest("저장소 AGENTS.md 가 없다 — 적용기를 돌리기 전이다")
+        for f in files:
+            with self.subTest(repo=f.parent.name):
+                self.assertEqual(marker_block(f), ref,
+                                 "마커 «안» 이 작업공간 CLAUDE.md 와 다르다 — 적용기를 다시 돌린다")
+
+    def test_repo_agents_within_codex_limit(self):
+        files = repo_agents()
+        if not files:
+            self.skipTest("저장소 AGENTS.md 가 없다 — 적용기를 돌리기 전이다")
+        for f in files:
+            with self.subTest(repo=f.parent.name):
+                self.assertLessEqual(f.stat().st_size, CODEX_DOC_LIMIT,
+                                     "Codex 가 뒤(저장소 고유 지시)를 자른다 — SR-129")
 
 
 class TestPlaceholders(unittest.TestCase):

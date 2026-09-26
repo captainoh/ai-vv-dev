@@ -3,6 +3,7 @@
 > [!NOTE]
 > **출처**: `ai_agent_skills/profiles/workspace/CLAUDE.template.md` (SSOT) — 내용은 CLI 중립이다.
 > **적용**: `install/bootstrap_profile.ps1` 이 작업공간 루트 `CLAUDE.md` **와** `GEMINI.md` 의 **마커 구간에 주입**한다.
+> Codex 는 작업공간 루트를 읽지 않아 **각 저장소 `AGENTS.md`**(git 밖)에 같은 구간을 넣는다.
 >
 > **마커 안(이 구간)을 직접 고치지 않는다** — 다음 부트스트랩 실행 때 덮인다.
 > 원칙을 바꾸려면 템플릿(SSOT)을 고치고 부트스트랩을 다시 돌린다.

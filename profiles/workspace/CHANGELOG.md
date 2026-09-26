@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-09-16
+updated: 2026-09-26
 status: reviewed
 ---
 
@@ -21,6 +21,10 @@ status: reviewed
 
 > 새 항목이 위, 기존 항목이 아래에 오도록 쓰고 항목 사이를 빈 줄로 구분한다([12]·[18]).
 > 과거 항목은 **그때의 사실**이므로 현재값으로 고치지 않는다([21]).
+
+- **2026-09-26** — **머리글 「적용」 에 Codex 자리를 더했다** — 같은 구간이 각 저장소 `AGENTS.md`(git 밖)에도 들어간다.
+  Codex 는 작업공간 루트를 읽지 않아(실측) 적용기가 저장소마다 넣는다. 원칙 자체는 바꾸지 않았다.
+  경위: `documents/Implementation/deploy/profile_bootstrap/feature_task/phase_15.md` · ADR-0040
 
 - **2026-08-30** — **작업 원칙 `[30]` 사례 사전에 `물리다` 를 더했다**(마커 구간).
   `bitten`(덫에 걸림) · *fed up* · **stuck with a loss** 로 갈린다.

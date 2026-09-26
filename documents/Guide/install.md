@@ -217,6 +217,9 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 - `CLAUDE.md`·`GEMINI.md` 는 **merge-block** 으로 주입한다 — 마커 **안**(작업 원칙)만 교체하고
   마커 **밖**(변경이력·부록 A·CLI 고유 메모)은 손대지 않는다.
   원칙을 고치려면 `profiles/workspace/CLAUDE.template.md`(SSOT)를 고치고 다시 실행한다.
+- **Codex 용으로 같은 구간을 저장소마다 `AGENTS.md` 에도 넣는다** — 작업공간 바로 아래에서 `.git` 을 가진 폴더다.
+  그 파일은 `.git/info/exclude` 로 **git 에서 뺀다**(장치에만 둔다). **git 이 이미 추적하는 `AGENTS.md` 는 건드리지 않고 알린다.**
+  왜 저장소마다인가 — Codex 는 저장소 폴더에서 연 세션이 작업공간 루트를 읽지 않는다([ADR-0040](../Decisions/0040_codex_principles_per_repo_local.md)<!--r495858475957-->).
 - **권한 목록(`permissions.allow`)은 이식하지 않는다** → [SR-21](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->
 - **MCP 는 `requires_path`·`requires_command` 가 없으면 건너뛴다** → [SR-24](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->.
   프로젝트 소스를 함께 옮기지 않은 장치에서는 그것이 **정상이다**.
@@ -268,6 +271,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-09-26 (2차)** — §4.1 에 Codex 용 저장소 `AGENTS.md`(git 밖)를 적었다 — [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 
 - **2026-09-26** — **§1.4 Codex 배포 방식을 플랫폼별로 적었다** — 2026-09-18 macOS 적용부터 `install.ps1` 이 POSIX 에서 symbolic link 를 만든다. 경위: STALE 쓸이 2회차.
 

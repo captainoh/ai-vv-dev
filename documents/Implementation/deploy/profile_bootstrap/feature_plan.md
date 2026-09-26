@@ -78,6 +78,11 @@ profiles/claude/output-styles/          출력 스타일 SoT
 
 ## 변경이력
 
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 2건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 2](feature_task/phase_02.md)<!--r482025499779--> — 설계 항목을 가리킨다 (2026-08-17)
+  - [Phase 8](feature_task/phase_08.md)<!--r810372828323--> — 자기 helper 를 안 쓰던 자리를 고쳤다 (2026-09-09)
+
 - **2026-09-26 (2차)** — `source:` 에 `install/lib/` 를 더했다 — [Phase 11](feature_task/phase_11.md)<!--r179646509834--> 부터 부르는 공용 함수의 자리인데 근거로 걸려 있지 않았다(사용자 결정 · 짝인 `asset_sync` 계획서와 같은 날). §4 에 «배포기도 같은 함수를 부른다» 한 줄. **Phase 는 세우지 않았다** — 코드가 아니라 근거 선언만 바꿨다.
 
 - **2026-09-26** — [Phase 12](feature_task/phase_12.md)<!--r581285419676--> — 2026-09-18 macOS 적용(`ac85e60d`)을 뒤늦게 기록했다. 적용기가 `USERPROFILE` 이 없으면 `$HOME` 으로 홈을 푼다.

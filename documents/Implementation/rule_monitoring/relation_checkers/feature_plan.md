@@ -289,6 +289,25 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 16건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 10](feature_task/phase_10.md)<!--r518981242911--> — 변경 계약을 공통화 (2026-07-31)
+  - [Phase 12](feature_task/phase_12.md)<!--r844637545191--> — 요구 문서로 가는 연쇄를 이었다 (2026-08-01)
+  - [Phase 14](feature_task/phase_14.md)<!--r433405002723--> — 되돌아 올라가는 연쇄 (2026-08-01)
+  - [Phase 20](feature_task/phase_20.md)<!--r154988983288--> — [SR-34]<!--r548586679669--> 신선도 추적 이식 (2026-08-03)
+  - [Phase 21](feature_task/phase_21.md)<!--r330809508461--> — `source:` 규격 확정 · `MISSING` 12 → 0 (2026-08-03)
+  - [Phase 22](feature_task/phase_22.md)<!--r559341914499--> — 「거짓 신선」 규칙 등재 (2026-08-03)
+  - [Phase 27](feature_task/phase_27.md)<!--r300748264221--> — `doc-work` 종료 모드에 관계 검사기 둘을 넣었다 (2026-08-03)
+  - [Phase 51](feature_task/phase_51.md)<!--r205224110114--> — 사각지대: 현행 침묵을 시험으로 박제 (2026-08-07)
+  - [Phase 52](feature_task/phase_52.md)<!--r203090482504--> — 사각지대 해소 · 고유 계약 파일 신설 (2026-08-07)
+  - [Phase 28](feature_task/phase_28.md)<!--r257991338307--> — 체계의 «판정 축» 이 바뀌면 skill 을 짚는다 (2026-08-09)
+  - [Phase 60](feature_task/phase_60.md)<!--r177286379581--> — 계약이 Phase 파일도 본다 (2026-08-09)
+  - [Phase 62](feature_task/phase_62.md)<!--r210587518486--> — 검사 묶음이 바뀌면 skill 을 짚는다 (2026-08-09)
+  - [Phase 72](feature_task/phase_72.md)<!--r597995148419--> — 변경 계약에 정규식 조건 · 예정 마감 규칙 (2026-08-14)
+  - [Phase 74](feature_task/phase_74.md)<!--r896879702794--> — 「부분 신선」을 설계에 등재 (2026-08-14)
+  - [Phase 82](feature_task/phase_82.md)<!--r988475350310--> — 신선도 요구 수준 시험 (2026-08-15)
+  - [Phase 225](feature_task/phase_225.md)<!--r853542710252--> — 계획서를 고쳤을 때 «Phase 를 세웠나» 를 묻는다 (2026-09-17)
+
 - **2026-09-26** — [Phase 226](feature_task/phase_226.md)<!--r725337923672--> — 변경 계약이 대상을 «트리거에서» 끌어내고(`then.from_trigger`) «가리키나» 를 본다(`then.has`) · 엔진 `0.4.0` · `phase-to-feature-plan` 을 항목 둘(링크 한 줄 · frontmatter)로 갈랐다. `implements` 는 그대로다 — [DD-RM-05]<!--r442485736559--> 안의 능력이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
 
 - **2026-09-14** — [Phase 224](feature_task/phase_224.md)<!--r971919190340--> — `contract_health()` 가 규칙 파일 모양을 재고, 엔진 성질 시험을 이 저장소가 갖는다. 사용 저장소가 엔진을 import 하는 시험을 둘 이유가 없어졌다.

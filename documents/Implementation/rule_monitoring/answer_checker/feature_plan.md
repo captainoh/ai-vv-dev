@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-03
+updated: 2026-09-26
 status: draft
 tag: t768323328709
 implements: [DD-RM-03]
@@ -39,6 +39,11 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 2건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 5](feature_task/phase_05.md)<!--r858577422640--> — 커스텀 output style 배치 (2026-07-31)
+  - [Phase 7](feature_task/phase_07.md)<!--r935445893034--> — 답변 측정기와 원칙 축소 (2026-07-31)
 
 - **2026-09-14** — [Phase 82](feature_task/phase_82.md)<!--r543488766449--> — 열쇠 붙은 별명을 문서 검사와 **같은 함수**로 읽는다 — 숨은번호가 표지 거리를 먹지 않는다(`Q-251`).
 

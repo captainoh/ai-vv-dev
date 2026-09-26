@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-30
+updated: 2026-09-26
 status: draft
 tag: t318201048385
 source:
@@ -74,6 +74,10 @@ skills/pandoc-slide-optimizer/
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 1건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 1](feature_task/phase_01.md)<!--r204938216333--> — 엔진이 어디 사는지가 뒤집혀 있었다 (2026-08-14)
 
 - **2026-08-29 (2차)** — **`version:` 이 빠졌다** — 이 묶음만의 판단이 아니라 **전 skill 16개**에 걸친
   규격 회수다([ADR-0024](../../../Decisions/0024_retire_skill_version_field.md)<!--r759469513600-->).

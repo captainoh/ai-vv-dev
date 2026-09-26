@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-10
+updated: 2026-09-26
 status: draft
 tag: t549921881512
 implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26, DD-DS-27]
@@ -42,7 +42,7 @@ source:
 |:-:|---|---|
 | 1 | 이행표를 세우고 **빈 칸·끊김**을 잰다 | `scripts/` · `check_docs.py` |
 | 2 | **구간을 밟는** 이행 도구 — `edition_step.py` | `scripts/` |
-| 3 | 왕복 앞의 **규격버전 견주기** | `tools/sync_subtree.ps1` |
+| [3](feature_task/phase_03.md)<!--r496988226043--> | 왕복 앞의 **규격버전 견주기** | `tools/sync_subtree.ps1` |
 
 **Phase 1 이 나머지의 재료다** — 이행표가 없으면 구간을 뽑을 수 없고,
 구간이 없으면 견주기가 「어디까지 올려야 하나」에 답하지 못한다.
@@ -85,6 +85,10 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 1건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 4](feature_task/phase_04.md)<!--r254301836881--> — 판 도구가 «다중 루트» 를 알린다 (2026-09-10)
 
 - **2026-09-17** — **`DD-DS-27` 을 받는다** — `git subtree split` 이 죽으면 같은 결과를 지어 보낸다([SR-126]<!--r884240184051-->).
   **실물은 `DD-DS-24`·`DD-DS-26` 과 같이 `triangle_game` 의 `tools/sync_subtree.ps1` 에 있다** — 그 저장소의 대기열 항목이 그 이행을 맡는다. 이 Feature 는 **설계를 받았다는 사실만** 갖는다.

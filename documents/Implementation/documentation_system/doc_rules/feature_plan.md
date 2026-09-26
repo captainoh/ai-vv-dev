@@ -66,6 +66,35 @@ source:
 
 ## 변경이력
 
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 26건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 1](feature_task/phase_01.md)<!--r228351193897--> — 설계·구현 층을 열었다 (2026-08-09)
+  - [Phase 2](feature_task/phase_02.md)<!--r857722796191--> — 핵심 원칙에 둘을 더했다 (2026-08-09)
+  - [Phase 3](feature_task/phase_03.md)<!--r965557606311--> — 설계 진입점을 열었다 (2026-08-09)
+  - [Phase 4](feature_task/phase_04.md)<!--r570164158615--> — `Work_Task` 를 Phase 별 폴더로 (규격) (2026-08-09)
+  - [Phase 7](feature_task/phase_07.md)<!--r588579989662--> — 「손댈 때 함께」의 사각지대를 규칙에 적었다 (2026-08-14)
+  - [Phase 8](feature_task/phase_08.md)<!--r397148379678--> — 자리가 여럿일 때를 정했다 (2026-08-14)
+  - [Phase 9](feature_task/phase_09.md)<!--r771667465725--> — §4.6 을 떼어 cap 안으로 넣었다 (2026-08-14)
+  - [Phase 10](feature_task/phase_10.md)<!--r104304818749--> — 정합성 정리 (2026-08-14)
+  - [Phase 11](feature_task/phase_11.md)<!--r593348737153--> — [체계 §4]<!--r854400251458--> 을 셋으로 갈랐다 (2026-08-14)
+  - [Phase 12](feature_task/phase_12.md)<!--r162733014527--> — `templates.md` walkthrough 예시의 `type` 정정 (2026-08-14)
+  - [Phase 13](feature_task/phase_13.md)<!--r307097160582--> — [체계 §5.2.1]<!--r497268568364-->: `report` 의 `closed` 를 「선택」으로 명시 (2026-08-14)
+  - [Phase 14](feature_task/phase_14.md)<!--r222332964188--> — [체계 §2.4]<!--r531007037728-->: 승격 의무 · 활성 파일 갈래 · 작성예시 (2026-08-14)
+  - [Phase 15](feature_task/phase_15.md)<!--r315683024842--> — [체계 §4.13]<!--r212867740441-->: 항목 길이는 «본문» 으로 센다(count) (2026-08-15)
+  - [Phase 87](feature_task/phase_87.md)<!--r270742111910--> — [체계 §4.14]<!--r358220900784--> 의 같은 서술 (2026-08-15)
+  - [Phase 89](feature_task/phase_89.md)<!--r255324896133--> — 「진행 중」의 축을 「닫히는가」로 바로잡았다 (2026-08-16)
+  - [Phase 103](feature_task/phase_103.md)<!--r414138537053--> — `sdd_top` 신설 · 「형태」 행 규격 (2026-08-17)
+  - [Phase 106](feature_task/phase_106.md)<!--r442099700223--> — 이행표를 규격으로 승격한다 (2026-08-17)
+  - [Phase 122](feature_task/phase_122.md)<!--r130563157976--> — 설계 항목 ID 의 «병기» 를 규격에 넣었다 (2026-08-19)
+  - [Phase 124](feature_task/phase_124.md)<!--r958219834642--> — `§3` 계열을 V-model 순서로 (2026-08-19)
+  - [Phase 133](feature_task/phase_133.md)<!--r667149524423--> — 파일 참조도 Tag 로 가리킨다 (2026-08-20)
+  - [Phase 134](feature_task/phase_134.md)<!--r709143553421--> — 검사 표는 «약속» 만 적는다 (v8.110) (2026-08-21)
+  - [Phase 147](feature_task/phase_147.md)<!--r154769143046--> — 절 번호는 폴더 안에서 유일하다 (2026-08-30)
+  - [Phase 148](feature_task/phase_148.md)<!--r748925966031--> — 「좁게 시작한다」에 규격 자리를 주었다 (2026-08-30)
+  - [Phase 150](feature_task/phase_150.md)<!--r162543199604--> — `SDD` 의 층 기준을 «`Unit`» 으로 옮겼다 (2026-09-02)
+  - [Phase 151](feature_task/phase_151.md)<!--r643481241992--> — 「제3자가 읽고 파악하게」를 §4.0 으로 올렸다 (2026-09-05)
+  - [Phase 160](feature_task/phase_160.md)<!--r198060582333--> — `SKILL.md` 를 닻 자리로 «연다» (2026-09-09)
+
 - **2026-09-25 (3차)** — [Phase 175](feature_task/phase_175.md)<!--r520308274193--> — `gen_work_task_index.py --next` 가 다음 빈 Phase 번호를 숫자로 답한다 · §4.13.3 표 한 행(`v8.237`). `implements` 는 그대로다. 경위: [`phase_number_issue`](../../../Works/phase_number_issue/work_plan.md)<!--r980864089618-->
 
 - **2026-09-25 (2차)** — [Phase 174](feature_task/phase_174.md)<!--r557358579703--> — 「항목닻」 표에 **밖 저장소의 번호를 적는 꼴** 한 행과 설명(`v8.236`). `implements` 는 그대로다. 경위: [`cross_repo_queue_ref`](../../../Works/cross_repo_queue_ref/work_plan.md)<!--r626689921371-->

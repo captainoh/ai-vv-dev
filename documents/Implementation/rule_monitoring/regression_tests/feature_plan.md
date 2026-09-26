@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-15
+updated: 2026-09-26
 status: draft
 tag: t395295832341
 implements: [DD-RM-08]
@@ -41,6 +41,18 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 9건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 41](feature_task/phase_41.md)<!--r471288755155--> — 감시 층 회귀 시험 (2026-08-04)
+  - [Phase 44](feature_task/phase_44.md)<!--r749547885514--> — 예정 3·4번 처리 ([IT-02]<!--r431929233478-->·[IT-12]<!--r245597531679-->·[IT-13]<!--r917223873912--> 자동화) (2026-08-04)
+  - [Phase 3](feature_task/phase_03.md)<!--r546097252774--> — `SR` ID 자릿수 회귀 (2026-08-09)
+  - [Phase 61](feature_task/phase_61.md)<!--r224658797729--> — 분할 형태를 굳혔다 (2026-08-09)
+  - [Phase 63](feature_task/phase_63.md)<!--r622531529221--> — `tests/README.md` 수치 (2026-08-15)
+  - [Phase 65](feature_task/phase_65.md)<!--r994921041404--> — `검사 R4` 의 대조군을 여덟 개 깔았다 (2026-08-28)
+  - [Phase 66](feature_task/phase_66.md)<!--r725761076041--> — 깨져 있던 회귀 열 건을 갈래로 갈라 닫았다 (2026-08-29)
+  - [Phase 67](feature_task/phase_67.md)<!--r807930796900--> — 고정물을 파생시키고 «동어반복» 을 따로 막았다 (2026-08-30)
+  - [Phase 68](feature_task/phase_68.md)<!--r168297798009--> — 줄끝 그물에 «언어 축» 을 달았다 (2026-09-09)
 
 - **2026-09-15** — [Phase 70](feature_task/phase_70.md)<!--r243089433970--> — 병합 구현 세 벌을 한 사례표로 시험한다(`IT-06` 자동화).
 

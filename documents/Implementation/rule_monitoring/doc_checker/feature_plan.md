@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-25
+updated: 2026-09-26
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -617,7 +617,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 | 171 | `검사 D5` — Phase 이름 slug 변종 | [`doc_eol_check` 후속](../../../Works/doc_eol_check/work_plan.md)<!--r985975293337--> |
 | 172 | 사슬 집계 생성기 · `check_all` 12단계 | [`traceability_sheet`](../../../Works/traceability_sheet/work_plan.md)<!--r230292853795--> |
 | 173 | 사슬 집계 — 철회 제외 | [`traceability_judgement`](../../../Works/traceability_judgement/work_plan.md)<!--r491394962067--> |
-| 180 | `검사 W15` — 진행 중 항목의 나이 | [`task_staleness_check`](../../../Works/task_staleness_check/work_plan.md)<!--r848056311167--> |
+| [180](feature_task/phase_180.md)<!--r807640690650--> | `검사 W15` — 진행 중 항목의 나이 | [`task_staleness_check`](../../../Works/task_staleness_check/work_plan.md)<!--r848056311167--> |
 
 **이 계획서에 남는 몫은 둘이다** — [doc_checker 계획서 §1]<!--r700161205315-->「지금 상태」의 갱신과 아래 변경이력 한 줄.
 
@@ -635,6 +635,37 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 28건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 6](feature_task/phase_06.md)<!--r881938795785--> — 가독성 지표와 검사 R1 을 검사기에 (2026-07-31)
+  - [Phase 13](feature_task/phase_13.md)<!--r977878774189--> — 다중 문서 루트 검사 (2026-08-01)
+  - [Phase 38](feature_task/phase_38.md)<!--r579957071058--> — 색 원 규칙을 «재주입 층» 과 «검사» 에 배치 (2026-08-04)
+  - [Phase 43](feature_task/phase_43.md)<!--r524845448018--> — 검사 `D3` 신설 · 전수 목록 대조 (2026-08-04)
+  - [Phase 58](feature_task/phase_58.md)<!--r855226252188--> — `F1`·`F3` 이 `SKILL.md` 를 모른다 (2026-08-08)
+  - [Phase 59](feature_task/phase_59.md)<!--r621222976968--> — `Work_Task` 분할에 대비했다 (2026-08-09)
+  - [Phase 105](feature_task/phase_105.md)<!--r349748241736--> — 이행표 파서 · `D13` 입도를 절 단위로 (2026-08-17)
+  - [Phase 129](feature_task/phase_129.md)<!--r423025059555--> — 검사 `D15` 를 새 Tag 규격에 맞췄다 (2026-08-20)
+  - [Phase 130](feature_task/phase_130.md)<!--r274584257806--> — `D15` 의 「닫히지 않은 대괄호」를 «균형» 으로 잰다 (2026-08-21)
+  - [Phase 135](feature_task/phase_135.md)<!--r287130130728--> — 검사 여덟의 «판정 절차» 를 설계로 내렸다 (2026-08-21)
+  - [Phase 136](feature_task/phase_136.md)<!--r868577308236--> — 죽어 있던 `검사 W4` 를 되살렸다 (2026-08-21)
+  - [Phase 137](feature_task/phase_137.md)<!--r679917608474--> — `검사 D15` 에 «자리 판정» 둘을 넣는다 (2026-08-22)
+  - [Phase 138](feature_task/phase_138.md)<!--r282359685426--> — 자리 판정이 인라인 백틱을 거른다 (2026-08-22)
+  - [Phase 177](feature_task/phase_177.md)<!--r506826483713--> — 실효 설정을 «자리·출처» 와 함께 찍는다 (2026-08-29)
+  - [Phase 178](feature_task/phase_178.md)<!--r522856632314--> — 회귀를 «코드가 바뀐 때만» 묶음에 넣었다 (2026-08-29)
+  - [Phase 182](feature_task/phase_182.md)<!--r489105736388--> — `검사 D32` 를 세웠다 (2026-08-30)
+  - [Phase 183](feature_task/phase_183.md)<!--r146253396407--> — 이행표와 설계 선언을 맞대는 `검사 D33` (2026-09-01)
+  - [Phase 184](feature_task/phase_184.md)<!--r132092577132--> — 언어별로 심볼을 거둔다 (2026-09-01)
+  - [Phase 185](feature_task/phase_185.md)<!--r547809194316--> — dart · sql · js · html 을 아는 언어로 더한다 (2026-09-01)
+  - [Phase 186](feature_task/phase_186.md)<!--r382235227382--> — 갖춰야 할 것이 빠졌나를 잰다 · `검사 D35` (2026-09-01)
+  - [Phase 189](feature_task/phase_189.md)<!--r899976119713--> — 분할 폴더를 «진입점 옆» 으로 찾는다 (2026-09-02)
+  - [Phase 201](feature_task/phase_201.md)<!--r861589165881--> — 개명이 끌 뻔한 검사를 미리 되살렸다 (2026-09-06)
+  - [Phase 205](feature_task/phase_205.md)<!--r573145764430--> — 선언이 «없는 실물» 을 가리키면 운다 (2026-09-07)
+  - [Phase 206](feature_task/phase_206.md)<!--r287889905599--> — 소스 머리말의 죽은 참조를 짚는다 (2026-09-07)
+  - [Phase 207](feature_task/phase_207.md)<!--r325817573301--> — 검사 밖에 있던 두 자리를 안으로 들였다 (2026-09-08)
+  - [Phase 216](feature_task/phase_216.md)<!--r277480064392--> — `boundary` 를 «정의» 로만 센다 (2026-09-09)
+  - [Phase 217](feature_task/phase_217.md)<!--r320660484934--> — skill 을 Tag 층에 들이고 `검사 D47` 을 세웠다 (2026-09-09)
+  - [Phase 221](feature_task/phase_221.md)<!--r426742645937--> — `검사 R4` 를 셋으로 가르고 실효 설정을 다 드러낸다 (2026-09-10)
 
 - **2026-09-25 (2차)** — [Phase 240](feature_task/phase_240.md)<!--r866312936852--> — `검사 D6` 이 밖 저장소의 대기열 번호(*«저장소 이름 + 의 + `Q-n`»*)를 건너뛴다. 이름은 작업공간에서 발견한다(`v8.236`). `implements` 는 그대로다. 경위: [`cross_repo_queue_ref`](../../../Works/cross_repo_queue_ref/work_plan.md)<!--r626689921371-->
 

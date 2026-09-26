@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-09-26
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
@@ -48,6 +48,17 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 8건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 2](feature_task/phase_02_prompt_generator.md)<!--r635959255660--> — `SKILL.md` 표시와 프롬프트 생성기 (2026-08-25)
+  - [Phase 3](feature_task/phase_03_checker.md)<!--r646860943709--> — 검사기 본체와 증분 (2026-08-25)
+  - [Phase 4](feature_task/phase_04_hook.md)<!--r298861159047--> — hook `H10` 과 설정 (2026-08-25)
+  - [Phase 5](feature_task/phase_05_scope.md)<!--r861693251293--> — 규칙 변경 감지와 전수 (2026-08-25)
+  - [Phase 20](feature_task/phase_20_engine_rules_root.md)<!--r388226469422--> — 판정 규칙을 «엔진 위치» 에서 읽는다 (2026-09-01)
+  - [Phase 23](feature_task/phase_23_carry_body.md)<!--r318141080194--> — 본문을 실어 보내고, 돌지 못한 회차를 남긴다 (2026-09-01)
+  - [Phase 24](feature_task/phase_24_log_names_repo.md)<!--r681951951100--> — 로그 행이 «어느 저장소» 인지 밝힌다 (2026-09-01)
+  - [Phase 26](feature_task/phase_26.md)<!--r306041641140--> — 「이미」를 «좁혀서» 후보에 넣었다 (2026-09-08)
 
 - **2026-09-14** — [Phase 224](feature_task/phase_224.md)<!--r437573962771--> — 로그 인자 없이 시간 초과로 끝나면 그 열쇠를 안내한다. 앞 문서화는 조율형 [`new_repo_settings`](../../../Works/new_repo_settings/work_plan.md)<!--r286114324414--> 가 갖는다.
 

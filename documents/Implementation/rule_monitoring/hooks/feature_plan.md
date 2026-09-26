@@ -236,6 +236,32 @@ source:
 
 ## 변경이력
 
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 23건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 1](feature_task/phase_01.md)<!--r703865589053--> — H1(`SessionStart`) (2026-07-31)
+  - [Phase 4](feature_task/phase_04.md)<!--r719825251803--> — hook H3·hook H4 (2026-07-31)
+  - [Phase 19](feature_task/phase_19.md)<!--r666835438597--> — `H5` 재측정 · 정의 보강 3건 (2026-08-03)
+  - [Phase 28](feature_task/phase_28.md)<!--r458716948573--> — `H3` 설계 개정 · [SR-31]<!--r987475076542--> 재정의 (2026-08-03)
+  - [Phase 30](feature_task/phase_30.md)<!--r991312459913--> — `H3` 을 「환기형」으로 · [SR-38]<!--r901241810152--> 신설 반영 (2026-08-03)
+  - [Phase 33](feature_task/phase_33.md)<!--r712180796729--> — `H3` 재발화 결함 · 수집 범위를 「이 턴」으로 (2026-08-04)
+  - [Phase 36](feature_task/phase_36.md)<!--r350415888958--> — [SR-33]<!--r875951831942--> 을 `H3` 에 흡수 (`H6` 폐기) (2026-08-04)
+  - [Phase 37](feature_task/phase_37.md)<!--r802615637185--> — `H1` 전용 절 신설 · [SR-39]<!--r152053730242-->(답변 가독성) 분리 (2026-08-04)
+  - [Phase 40](feature_task/phase_40.md)<!--r582151714534--> — 발화율 실측 · [SR-36]<!--r819939602229--> 의 「찾는 절차」 (2026-08-04)
+  - [Phase 42](feature_task/phase_42.md)<!--r254233226127--> — `H3` 문턱 3 → 1 (2026-08-04)
+  - [Phase 45](feature_task/phase_45.md)<!--r872385628496--> — `H2` 신설 환기 ([SR-40]<!--r260158705239-->) (2026-08-06)
+  - [Phase 48](feature_task/phase_48.md)<!--r537795740067--> — [SR-40]<!--r260158705239--> 실전 확인 (2026-08-06)
+  - [Phase 49](feature_task/phase_49.md)<!--r894432137080--> — 신설 문서에는 `frozen_lines` 면제를 끈다 (2026-08-06)
+  - [Phase 50](feature_task/phase_50.md)<!--r413760082925--> — 경고 기준선 · 「늘어난 것만」 본다 (2026-08-06)
+  - [Phase 55](feature_task/phase_55.md)<!--r866501709471--> — 환기의 «이행» 을 재고 올린다 ([SR-40]<!--r260158705239--> 확장) (2026-08-08)
+  - [Phase 67](feature_task/phase_67.md)<!--r492178467777--> — `H2` 마감 환기 (2026-08-13)
+  - [Phase 68](feature_task/phase_68.md)<!--r552558522156--> — `skills/` 를 고치는 동안 아무 말도 안 하고 있었다 (2026-08-14)
+  - [Phase 75](feature_task/phase_75.md)<!--r921903923321--> — `H4` 는 「새로 썼나」를 · `H1` 은 「며칠 됐나」를 (2026-08-14)
+  - [Phase 150](feature_task/phase_150.md)<!--r844545237076--> — transcript 를 tail 로 읽는다 (60MB 사각지대) (2026-08-30)
+  - [Phase 151](feature_task/phase_151.md)<!--r645375774900--> — 마감 완결성 검사 (닫은 시점에 본다) (2026-08-30)
+  - [Phase 153](feature_task/phase_153.md)<!--r684799421510--> — `hook H1` 이 «끊긴 링크» 를 알린다 (2026-09-08)
+  - [Phase 89](feature_task/phase_89.md)<!--r387912528136--> — Antigravity 에 감시를 얹는다 (2026-09-11)
+  - [Phase 90](feature_task/phase_90.md)<!--r493747653489--> — Stop 판정이 «편집 경로» 로 저장소를 정한다 (2026-09-16)
+
 - **2026-09-26** — [Phase 161](feature_task/phase_161.md)<!--r884075303778--> — 2026-09-18 macOS 적용(`ac85e60d`)에서 Codex hook 선언의 명령 꼴이 갈린 것을 뒤늦게 기록했다 — `command` 는 POSIX 꼴, `commandWindows` 만 `cmd.exe /c`. `SDD_RM` §18.5 · §18.5.2 와 머리 주석 둘을 맞췄다. `implements` 는 그대로다.
 
 - **2026-09-15** — [Phase 160](feature_task/phase_160.md)<!--r510250168722--> — `hook H2` 가 시험 파일의 새로 쓴 주석에 `검사 R3` 만 되먹이고, 숨은번호만 든 새 줄도 읽는다 · `v8.223`.

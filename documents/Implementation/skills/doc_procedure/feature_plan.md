@@ -149,6 +149,20 @@ skills/
 
 ## 변경이력
 
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 11건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 15](feature_task/phase_15.md)<!--r480269000864--> — 사슬 층별 skill 셋을 들이고 순서를 장치로 만들었다 (2026-08-23)
+  - [Phase 16](feature_task/phase_16.md)<!--r103674767569--> — 사슬의 넷째 층에 skill 을 세웠다 (2026-08-25)
+  - [Phase 170](feature_task/phase_170.md)<!--r828443067964--> — `doc-migrate` skill (2026-08-29)
+  - [Phase 175](feature_task/phase_175.md)<!--r548656225620--> — `S1` 이 낱말이 아니라 «판정 한 줄» 을 묻는다 (2026-09-01)
+  - [Phase 180](feature_task/phase_180.md)<!--r692319533087--> — `doc-sdd` 의 경로 판정을 «`Unit`» 으로 (2026-09-02)
+  - [Phase 181](feature_task/phase_181.md)<!--r643043135228--> — 문서를 쓰는 skill 9개에 「제3자」 한 줄을 세웠다 (2026-09-05)
+  - [Phase 188](feature_task/phase_188.md)<!--r734618058428--> — 죽은 지목을 고치고 `검사 D47` 을 등재했다 (2026-09-09)
+  - [Phase 192](feature_task/phase_192.md)<!--r104608041475--> — `doc-work` §1 을 «밟는 차례» 로 세우고 §4 의 75종 중복을 걷었다 (2026-09-10)
+  - [Phase 207](feature_task/phase_207.md)<!--r516733773816--> — 번호를 만나면 «조회부터» 를 차례에 넣었다 (2026-09-16)
+  - [Phase 208](feature_task/phase_208.md)<!--r194403956291--> — 채택 갈래를 가르는 `doc-adopt` 를 세웠다 (2026-09-17)
+  - [Phase 209](feature_task/phase_209.md)<!--r301918090291--> — 닫을 때 «이름도 옮긴다» 와 `검사 D55` 를 절차에 실었다 (2026-09-17)
+
 - **2026-09-26** — [Phase 214](feature_task/phase_214.md)<!--r884213206060--> — `doc-impl` §4 「Phase 를 닫을 때」를 넷에서 **다섯**으로 — 셋째가 «계획서 변경이력에 그 Phase 링크 한 줄» 이다. 변경 계약이 그 링크를 잰다(엔진 `0.4.0` · `relation_checkers` Phase 226). 🔴 **이 계획서의 옛 꼴(«Phase N 을 더했다» 낱말만)은 이제 안 접힌다** — 이 줄부터 링크로 적는다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
 
 - **2026-09-25 (2차)** — **Phase 213** 을 더했다 — `doc-impl` §4 에 «새 Phase 번호는 `--next` 가 답한다» · `doc-work` §2.2 에 가리킴 한 줄.

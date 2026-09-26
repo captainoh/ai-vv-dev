@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-05
+updated: 2026-09-26
 status: draft
 tag: t181589982462
 source:
@@ -110,6 +110,13 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 4건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
+  **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->
+  - [Phase 1](feature_task/phase_01.md)<!--r734298775074--> — 자리를 열었다 (2026-08-09)
+  - [Phase 2](feature_task/phase_02.md)<!--r788023521099--> — 현재 구조와 엔진 경계를 적었다 (2026-08-14)
+  - [Phase 5](feature_task/phase_05.md)<!--r176945522566--> — 사라진 경위 문서 지목을 걷었다 (2026-09-09)
+  - [Phase 9](feature_task/phase_09.md)<!--r159161906746--> — `subtree-absorb` 에 **함정 11** 을 실었다 (2026-09-17)
 
 - **2026-09-14 (2차)** — [Phase 8](feature_task/phase_08.md)<!--r732559679133--> — `subtree-absorb` «재사용 도구» 목록에 `-Action Rejoin` · Pull `-Message` 를 실었다. 도구를 고친 뒤 관련 문서 검토에서 찾았다.
 

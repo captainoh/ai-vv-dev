@@ -18,4 +18,5 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 572 | 2026-09-26 | [`doc-edition` 이 «이행표 줄은 생성기가 세우고 칸만 채운다» 를 말하게 했다](completed_571_600/entry_2026-09-26_migration_table_step.md)<!--r821626332070--> | — |
 | 571 | 2026-09-26 | [배포를 생성기 «뒤» · `check_all` «앞» 에 두었다](completed_571_600/entry_2026-09-26_deploy_after_generators.md)<!--r880493478630--> | — |

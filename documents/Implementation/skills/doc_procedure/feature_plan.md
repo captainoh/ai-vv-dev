@@ -149,6 +149,8 @@ skills/
 
 ## 변경이력
 
+- **2026-09-26 (4차)** — [Phase 217](feature_task/phase_217.md)<!--r540804540669--> — [doc-edition §3]<!--r590873371850--> 걸음 6 에 이행표 생성기(`gen_migration_table.py`) 한 줄 · 걸음 7 을 «이행표 칸» 으로 — 줄은 생성기가 세우고 칸만 채운다. 생성기는 `--sync-refs` «앞» 이다(머리글 별명을 번갈아 뒤집는다). `Q-281` 을 닫는다
+
 - **2026-09-26 (3차)** — [Phase 216](feature_task/phase_216.md)<!--r223535231875--> — [doc-work §1.7]<!--r155400701074--> 생성기 차례 끝에 **배포**(`install/sync_all.ps1`) 한 줄 · 기준점은 «`check_all` 직전» · 조건은 «그 파일이 있는 저장소». 저장소 `CLAUDE.md` 불변식 2 의 «편집 후» 도 같은 때로 고쳤다. 계기: [`stale_ownership`](../../../Works/stale_ownership/walkthrough.md)<!--r746709061249--> 「남은 것」
 
 - **2026-09-26 (2차)** — [Phase 215](feature_task/phase_215.md)<!--r752008863871--> — `doc-work` §2.7 이 «내 것» 을 «이번 변경이 근거를 바꾼 쌍» 으로 정한다(문서가 누구 것이든 · «몫 아님» 도 판정) · 첫 코드 블록의 전량 `--update` 를 `--file` · `--source` 로 · `doc-verify` 에 ◆ 의 뜻 한 줄. 경위: [`stale_ownership`](../../../Works/stale_ownership/work_plan.md)<!--r144463480978-->

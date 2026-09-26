@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-30
+updated: 2026-09-26
 status: draft
 entrypoint: directory
 tag: t444593284832
@@ -28,6 +28,7 @@ tag: t444593284832
 | 9 | [작업 원칙 `WP-29` 의 «오탐 예외» 를 넷으로 맞춘다 (2026-09-14)](feature_task/phase_09.md)<!--r695208774360--> | 🟢 |
 | 10 | [작업 원칙 `WP-3.6` 이 재개 문서의 «지금 자리» 를 가리키게 한다 (2026-09-14)](feature_task/phase_10.md)<!--r343563681229--> | 🟢 |
 | 11 | [Phase 11 ✅ — 작업 원칙 병합이 공용 함수를 부른다 (2026-09-15)](feature_task/phase_11.md)<!--r179646509834--> | 🟢 |
+| 12 | [Phase 12 ✅ — 적용기가 macOS·Linux 에서 홈을 찾는다 (2026-09-18 변경 · 2026-09-26 기록)](feature_task/phase_12.md)<!--r581285419676--> | 🟢 |
 
 ## 변경이력
 

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-15
+updated: 2026-09-26
 status: draft
 tag: t709545326309
 implements: [DD-TM-01, DD-TM-03, DD-TM-05, DD-RM-34, DD-RM-36]
@@ -66,7 +66,7 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 
 | CLI | 방식 | 재배포 필요 |
 |---|---|---|
-| Codex | junction | ❌ 원본을 고치면 즉시 |
+| Codex | 링크 — Windows junction · macOS·Linux symbolic link | ❌ 원본을 고치면 즉시 |
 | Antigravity | copy | 🟢 **필요** |
 | Claude | plugin(directory 소스) | ❌ `/reload-plugins` 만 |
 
@@ -100,6 +100,8 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 
 ## 변경이력
 
+- **2026-09-26** — [Phase 07](feature_task/phase_07.md)<!--r276698982779--> — 2026-09-18 macOS 적용(`ac85e60d`)을 뒤늦게 기록했다. 배포기가 POSIX 에서 symbolic link 를 만들고 홈을 `$HOME` 으로 푼다. CLI 별 방식 표와 용어를 플랫폼별로 고쳤다.
+
 - **2026-09-15** — [Phase 06](feature_task/phase_06.md)<!--r367494709266--> — merge-block 이 마커 밖을 바이트 그대로 둔다. 인식 · 교체를 공용 함수(`install/lib/merge_block.ps1`)로 빼고 bash 판을 바이트 위치로 잘라 붙이게 고쳤다. `implements` 에 [DD-TM-05]<!--r739298124456--> 를 더했다.
 
 - **2026-08-01** — 최초 작성. 체계 **v7.22** 에 따라 **배포기를 키우는 자리**로 신설했다.
@@ -115,7 +117,7 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 | 용어 | 쉬운 설명 |
 |------|-----------|
 | 래퍼(wrapper) | 다른 스크립트를 불러 한 사이클로 묶는 스크립트 |
-| junction | 윈도우의 폴더 링크 — 원본을 고치면 즉시 반영된다 |
+| junction | 윈도우의 폴더 링크 — 원본을 고치면 즉시 반영된다. macOS·Linux 에서는 symbolic link 가 같은 자리를 맡는다 |
 | merge-block | 남의 설정 파일에 우리 블록만 안전하게 끼워 넣는 마커 구간 |
 | 멱등(idempotent) | 여러 번 실행해도 결과가 같은 성질 |
 | stale 배포물 | 원본에서 사라졌는데 배포처에 남아 있는 것 |

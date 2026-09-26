@@ -100,7 +100,7 @@ def link_state(p: Path) -> str:
     🔴 `exists()`·`is_dir()`·`is_symlink()` 로는 «못» 가른다 — 끊어진 junction 에서
        셋 다 거짓이고, **junction 은 symlink 가 아니다**. reparse 비트만 「링크였다」를 남긴다.
     🔴 POSIX 는 그 비트가 없어 `S_ISLNK` 로 떨어진다 — 링크를 «재는» 쪽은 그것으로 족하다.
-       «만드는» 쪽은 아직 정하지 않았다([SDD_RM §15.3.1]<!--r403815880246-->).
+       «만드는» 쪽은 `install.ps1` 이 POSIX 에서 `SymbolicLink` 로 만든다(2026-09-18 · [SDD_RM §15.3.1]<!--r403815880246-->).
     """
     try:
         st = os.lstat(p)

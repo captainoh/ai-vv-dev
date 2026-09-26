@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-15
+updated: 2026-09-26
 status: draft
 tag: t580529733832
 implements: [DD-TM-02, DD-TM-04, DD-TM-05]
@@ -74,6 +74,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-09-26** — [Phase 12](feature_task/phase_12.md)<!--r581285419676--> — 2026-09-18 macOS 적용(`ac85e60d`)을 뒤늦게 기록했다. 적용기가 `USERPROFILE` 이 없으면 `$HOME` 으로 홈을 푼다.
 
 - **2026-09-15** — [Phase 11](feature_task/phase_11.md)<!--r179646509834--> — 작업 원칙 병합을 함수로 빼고 공용 함수를 부르게 했다 · 끝 마커가 없으면 고치지 않는다. `implements` 에 [DD-TM-05]<!--r739298124456--> 를 더했다.
 

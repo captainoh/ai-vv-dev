@@ -63,7 +63,7 @@ function Write-TextExact([string]$path, [string]$content) {
 # merge-block 의 인식 · 교체는 배포기와 한 벌이다 — [DD-TM-05]<!--r739298124456-->
 . (Join-Path $PSScriptRoot 'lib/merge_block.ps1')
 
-# --- 0. 플랫폼 상수 — 배포기(install.ps1 §0)와 «같은 판정» 이다 (2026-09-18) ---
+# --- 0. 플랫폼 상수 — 배포기(install.ps1 의 «0. 플랫폼 상수»)와 «같은 판정» 이다 (2026-09-18) ---
 # 🔴 macOS·Linux 의 pwsh 에는 USERPROFILE 이 «없다» — 비면 Join-Path 가 상대경로를 내어
 #    홈이 아니라 «현재 폴더 밑» 에 설정을 쓴다(2026-09-18 실측).
 $script:UserHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }

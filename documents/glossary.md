@@ -1,6 +1,6 @@
 ---
 type: glossary
-updated: 2026-09-16
+updated: 2026-09-26
 status: reviewed
 tag: t181968203246
 ---
@@ -28,7 +28,7 @@ tag: t181968203246
 | **memory 자산** | manifest 자산 하나. `memory/common.md` + CLI별 partial 을 **merge-block 으로 배포**해 `~/.claude/CLAUDE.md` 등의 마커 구간이 된다. **사람이 쓰는 지침**이다.<br>아래 **자동 메모리**와 **다른 것** · 🟢 **`directives` 로 개명 이행 완료**(2026-07-30) — 아래 행이 현행 이름이다 | [ADR-0002](Decisions/0002_memory_asset_rename.md)<!--r783790280724--> |
 | **directives 자산** | 🟢 **현행 이름** — 위 «memory 자산» 의 개명 결과(2026-07-30 이행). 실체·배포 방식은 **그대로**이고 이름만 바뀌었다.<br>개명 근거: 그 폴더는 기억이 아니라 **자동 로드 지침**을 담는다 | [ADR-0002](Decisions/0002_memory_asset_rename.md)<!--r783790280724--> |
 | **mode** | 배포 방식 — `junction`·`copy`·`copy-file`·`merge-block`·`transform`·`none` | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
-| **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식) | [Reference](Reference/codex_structure.md)<!--r543143367129--> |
+| **junction** | Windows 폴더 링크. 원본을 고치면 **즉시 반영**된다(Codex 방식). macOS·Linux 에서는 **symbolic link** 가 같은 자리를 맡는다 — `manifest.yaml` 의 방식 이름은 그대로 `junction` 이다(2026-09-18) | [Reference](Reference/codex_structure.md)<!--r543143367129--> |
 | **copy 배포** | 파일을 복사해 두는 방식. 원본을 고쳐도 **재배포해야** 반영된다(Antigravity 방식) | [Reference](Reference/antigravity_structure.md)<!--r314771297109--> |
 | **merge-block** | 남의 설정 파일에 **우리 구간만** 마커로 감싸 끼워 넣는 방식 | [SR-03](SyRS/000_SyRS_ai_agent_skills.md)<!--r252337437180--> |
 | **마커** | merge-block 의 `boundary` 표시. `# >>> ai_agent_skills >>>` / `# <<< ai_agent_skills <<<` | [분석](Analysis/shared_asset_isolation.md)<!--r226905524817--> |
@@ -74,6 +74,7 @@ tag: t181968203246
 | **가드 승격 대기열** | 아직 자동화 못 한 항목을 모아 차례로 가드로 바꾸는 목록 | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
 | **hunk 헤더** | `git diff` 의 `@@ … @@` 줄. 변경을 **감싸는 함수 이름**이 들어 있다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
 | **노이즈** | 경고가 너무 많아 **아무도 안 보게 된** 상태. 경보는 일정 수를 넘으면 죽는다 | [ADR-0001](Decisions/0001_change_contract_design.md)<!--r664921806324--> |
+| **직접 커밋** | AI 세션을 거치지 않고 사람이 바로 한 커밋. 변경 계약·hook 이 **돌 기회가 없어** 기록 누락이 그대로 들어온다 — 잡는 자리는 STALE 쓸이 회차다 | [STALE 쓸이 2회차](Works/stale_sweep_2026-09_r2/walkthrough.md)<!--r926333776728--> |
 
 ## 5. 이 프로젝트의 판단 어휘
 
@@ -90,6 +91,8 @@ tag: t181968203246
 ---
 
 ## 변경이력
+
+- **2026-09-26** — §4 에 **직접 커밋**을 더했다 · §1 **junction** 에 macOS·Linux 의 symbolic link 를 적었다(STALE 쓸이 2회차).
 
 - **2026-09-16** — `subagent`·`spawn`·`DO-NOT-EDIT 헤더`·`feature flag` 넷을 더했다(`Q-12` 착수).
   **정의를 지어내지 않았다** — 공식 문서와 이 저장소의 실측이 이미 말한 것만 옮겼다.

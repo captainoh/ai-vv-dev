@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-15
+updated: 2026-09-26
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
@@ -21,7 +21,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 ## 1. 명령으로 확인
 
 ```powershell
-pwsh install/install.ps1 -Validate                            # 중복 name·댕글링 junction 0
+pwsh install/install.ps1 -Validate                            # 중복 name·댕글링 링크 0
 pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간> -Validate
 claude mcp list                                               # 등록된 서버가 connected
 python -m pytest tests                                        # IT-02·IT-12·IT-13 (정본 · 2026-08-25)
@@ -188,6 +188,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 
 ## 변경이력
 
+- **2026-09-26** — `-Validate` 의 «댕글링 junction» 을 «댕글링 링크» 로 고쳤다 — 2026-09-18 부터 POSIX 에서는 symbolic link 를 재고, 출력 문구도 그렇게 바뀌었다. 경위: STALE 쓸이 2회차.
+
 - **2026-09-15** — **§4-8 을 더했다** — 끝 마커가 없는 파일을 배포기 · 부트스트랩이 고치지 않고 건너뛰며 경고를 낸다. 경위: `Works/merge_block_preservation`.
 
 - **2026-08-25** — **§1 의 시험 명령을 `pytest` 로 바꿨다.**
@@ -226,7 +228,7 @@ Install-Module powershell-yaml -Scope CurrentUser
 | 용어 | 쉬운 설명 |
 |------|-----------|
 | 마커 | merge-block 의 `boundary` 표시. 없으면 주입이 안 된 것이다 |
-| 댕글링 junction | 원본이 사라져 **끊어진 링크**만 남은 상태 |
+| 댕글링 링크 | 원본이 사라져 **끊어진 링크**만 남은 상태 — Windows 는 junction, macOS·Linux 는 symbolic link |
 | graceful skip | 조건이 안 맞아 **오류 없이 그 단계만 건너뛰는** 동작 |
 | 부록 A | 작업공간 `CLAUDE.md` 의 **마커 밖** 구역. 배포기가 손대지 않는다 |
 | 되풀이되는 시험 | 배포·변경마다 다시 도는 시험 → `Integration_Test/` |

@@ -105,10 +105,11 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 
 ## 15.3 링크를 만드는 수단 — [SR-103]<!--r438116348378--> 이행 (DD-RM-34) [DD-RM-34]<!--t606918594742-->
 
-**`install.ps1` 이 junction 을 만들고 댕글링을 점검한다** — **인자를 하나 여는 일이다.**
+**`install.ps1` 이 링크를 만들고 댕글링을 점검한다** — **인자를 하나 여는 일이다.**
+링크의 종류는 플랫폼이 가른다 — **Windows 는 junction, macOS·Linux 는 symbolic link** 다(2026-09-18 · `install.ps1` 의 «0. 플랫폼 상수»).
 
-> **2026-09-08 확인** — `Invoke-CopyItemDir` 옆의 junction 배포와,
-> `LinkType -eq 'Junction' -and -not (Test-Path $it.Target)` 로 재는 점검이 있다.
+> **2026-09-26 확인** — `Invoke-CopyItemDir` 옆의 링크 배포와,
+> `LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)` 로 재는 점검이 있다.
 > **줄 번호를 적지 않는다** — 밀린다. 찾을 때는 그 조건식으로 검색한다.
 
 | 무엇 | 규격 |
@@ -123,9 +124,9 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 
 ### 15.3.1 여기서 정하지 않는 것 [SDD_RM §15.3.1]<!--t403815880246-->
 
-- **POSIX 는 «재는» 쪽만 덮였다**(2026-09-08 정정) — reparse 비트가 없는 자리에서
-  표준 라이브러리 stat 의 S_ISLNK 로 떨어지므로 판정은 그대로 선다.
-  **만드는 쪽은 그 장치를 쓸 때 정한다**(사건 트리거) — `install.ps1` 은 PowerShell 이다.
+- **POSIX 는 재는 쪽과 만드는 쪽이 다 덮였다**(2026-09-18) — 재는 쪽은 reparse 비트가 없는 자리에서
+  표준 라이브러리 stat 의 S_ISLNK 로 떨어지고(2026-09-08), 만드는 쪽은 `install.ps1` 이 `SymbolicLink` 로 만든다.
+  종전에 사건 트리거로 남겼던 *«만드는 쪽은 그 장치를 쓸 때 정한다»* 가 macOS 적용으로 발동해 닫혔다.
 - **자동 탐지**는 하지 않는다 — 규격 저장소를 «찾아서» 걸어 주지 않는다([SR-102]<!--r558065856281-->).
 
 ---

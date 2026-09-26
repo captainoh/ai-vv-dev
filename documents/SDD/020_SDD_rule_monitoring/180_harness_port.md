@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-16
+updated: 2026-09-26
 status: draft
 tag: t522656490288
 source:
@@ -155,7 +155,7 @@ response_item · payload.type = "custom_tool_call" · name = "apply_patch"
 | 자리 | Codex 는 `~/.codex/hooks.json` — **plugin 번들은 회수됐다**(`0.154.0`) |
 | 경로 | 배포기가 **절대경로를 박는다** — `${CLAUDE_PLUGIN_ROOT}` 의 짝이 없다 |
 | **`${CLAUDE_PROJECT_DIR}`** | 🔴 **박을 수 없다** — 배포 시점에 어느 저장소에서 돌지 모른다 |
-| 호출 꼴 | **`cmd.exe /c`** 로 감싼다. 경로에 공백이 있으면 `.bat` 로 |
+| 호출 꼴 | **`commandWindows` 만 `cmd.exe /c`** 로 감싼다. 경로에 공백이 있으면 `.bat` 로. **`command` 는 감싸지 않은 POSIX 꼴**이다(2026-09-18) |
 | 승인 | 🔴 **`hooks.json` «내용» 이 바뀔 때마다 사람이 한 번 승인**한다 |
 
 **승인 전까지 감시는 «조용히» 꺼져 있다** — 화면 밖에서는 안 보인다.
@@ -190,7 +190,10 @@ response_item · payload.type = "custom_tool_call" · name = "apply_patch"
 | 자리 | plugin 번들(저장소 안) | `~/.codex/hooks.json`(전역) | ❌ |
 | 최상위 | `$comment` + `hooks` | **`description` + `hooks` 만** | ❌ |
 | `matcher` | `Write\|Edit\|MultiEdit` | 도구가 **`shell_command`·`apply_patch`** | ❌ |
-| 명령 | `python "${CLAUDE_PLUGIN_ROOT}/…"` | `cmd.exe /c` + 절대경로 + `commandWindows` | ❌ |
+| 명령 | `python "${CLAUDE_PLUGIN_ROOT}/…"` | 절대경로 — `command` 는 그대로 · `commandWindows` 만 `cmd.exe /c` | ❌ |
+
+**명령 꼴이 플랫폼으로 갈린다**(2026-09-18) — 종전에는 `command` 도 `cmd.exe /c` 로 감싸
+**macOS·Linux 에서 hook 이 «조용히» 전부 죽었다**(`cmd.exe` 를 못 찾는다). Codex 가 플랫폼에 맞는 칸을 고른다.
 
 **최상위는 실측이다** — Codex 가 *「unknown field … expected `description` or `hooks`」* 로 거부했다.
 **우리 파일의 `$comment` 는 그대로 넣으면 파싱 오류다.**

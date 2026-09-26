@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-25
+updated: 2026-09-26
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28]
@@ -75,6 +75,8 @@ source:
 - **2026-09-22 (2차)** — [Phase 172](feature_task/phase_172.md)<!--r939547275787--> — 덮어써져 사라진 Phase 100 을 이력에서 바이트 그대로 되살렸다. 죽은 참조 둘이 풀렸다(`Q-271`). 557차의 경위(«git 이력에 없다»)가 틀렸음을 바로잡았다.
 
 - **2026-09-22** — [Phase 171](feature_task/phase_171.md)<!--r656164380939--> — 「자리 판정」의 공백 넷 — §4.8 신규 기능의 흐름 · §4.8.1 「해당 없음」과 성질표 경고 · §4.8.8 자리 정의와 만들지 않은 선례. 경위: [`placement_judgment_gaps`](../../../Works/placement_judgment_gaps/work_plan.md)<!--r174387340903-->
+
+- **2026-09-19** — [Phase 170](feature_task/phase_170.md)<!--r832294133001--> — 생성물의 갱신일을 쓰는 공통 함수(`gen_common.py`)를 세우고 생성기 다섯에 물렸다(`v8.232`). `implements` 에 [DD-DS-28]<!--r148718067014--> 를 더했다. 경위: [`generated_doc_updated_field`](../../../Works/generated_doc_updated_field/work_plan.md)<!--r920077420466--> *(2026-09-26 STALE 쓸이 2회차에서 보충 — 그때 이 줄이 빠졌다)*
 
 - **2026-09-15 (4차)** — [Phase 169](feature_task/phase_169.md)<!--r224852650287--> — `051_checks` `R3` 행에 시험 폴더는 주석 · 문서 문자열만 · `980_glossary` 낱말 «시험 폴더» · 안내서 설정 표 둘 · `v8.223`.
 

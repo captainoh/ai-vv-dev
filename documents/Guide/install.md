@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-18
+updated: 2026-09-26
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
@@ -81,7 +81,7 @@ git --version && python3 --version && pwsh -v
 | CLI | 배포 방식 | 설치 / 확인 |
 |---|---|---|
 | **Claude Code** | 플러그인 | `npm install -g @anthropic-ai/claude-code` → `claude --version` |
-| **Codex** | junction | 공식 안내 → `codex --version` |
+| **Codex** | 링크 — Windows 는 junction · macOS·Linux 는 symbolic link | 공식 안내 → `codex --version` |
 | **Antigravity** | copy | 공식 안내 |
 
 > **CLI 자체의 설치는 범위 밖이다** → [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills.md)<!--r704091834133-->            (SR-25[SR-25]<!--r850340688487--> 계열).
@@ -268,6 +268,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-09-26** — **§1.4 Codex 배포 방식을 플랫폼별로 적었다** — 2026-09-18 macOS 적용부터 `install.ps1` 이 POSIX 에서 symbolic link 를 만든다. 경위: STALE 쓸이 2회차.
 
 - **2026-09-17** — **§5 「다음 단계」에 채택 갈래를 넣었다** — `doc-adopt`.
   종전 표는 확인·운용만 가리켜 **설치를 마친 사람이 채택 갈래를 스스로 찾아야 했다.**

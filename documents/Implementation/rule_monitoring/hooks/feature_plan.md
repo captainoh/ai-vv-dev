@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-16
+updated: 2026-09-26
 status: draft
 tag: t281039382772
 implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55]
@@ -235,6 +235,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-26** — [Phase 161](feature_task/phase_161.md)<!--r884075303778--> — 2026-09-18 macOS 적용(`ac85e60d`)에서 Codex hook 선언의 명령 꼴이 갈린 것을 뒤늦게 기록했다 — `command` 는 POSIX 꼴, `commandWindows` 만 `cmd.exe /c`. `SDD_RM` §18.5 · §18.5.2 와 머리 주석 둘을 맞췄다. `implements` 는 그대로다.
 
 - **2026-09-15** — [Phase 160](feature_task/phase_160.md)<!--r510250168722--> — `hook H2` 가 시험 파일의 새로 쓴 주석에 `검사 R3` 만 되먹이고, 숨은번호만 든 새 줄도 읽는다 · `v8.223`.
 

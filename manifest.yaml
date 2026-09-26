@@ -80,7 +80,7 @@ rules:
   # [포맷 상이] Claude hook 선언(hooks/hooks.json) → Codex hook 선언(~/.codex/hooks.json).
   #   근거: SDD §18.5.2 — 두 harness 는 «읽는 자리» 가 다르고 같은 내용을 넣을 수도 없다.
   #   네 축이 갈린다: 자리 · 최상위 열쇠($comment 는 Codex 에서 파싱 오류) ·
-  #   matcher 의 도구 이름(Write|Edit → apply_patch) · 명령 꼴(cmd.exe /c + 절대경로).
+  #   matcher 의 도구 이름(Write|Edit → apply_patch) · 명령 꼴(절대경로 · Windows 칸만 cmd.exe /c).
   #   🔴 claude 는 «제외» 다 — plugin 번들이 저장소의 원본을 그대로 읽는다(변환 불필요).
   #   🔴 gemini 는 제외 — 그쪽은 아래 hooks-as-antigravity-json 이 맡는다(선언 꼴이 또 다르다).
   - id: hooks-as-codex-json

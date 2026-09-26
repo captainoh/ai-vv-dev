@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-09-25
+updated: 2026-09-26
 status: reviewed
 tag: t720285140289
 ---
@@ -22,6 +22,24 @@ tag: t720285140289
 > **분할과 같은 커밋에 섞지 않았다**(계획서 §7.6).
 
 ---
+
+## 2026-09-26 (2차) — `§18.5` · `§18.5.2` — Codex hook 의 명령 꼴이 플랫폼으로 갈린다
+
+**어댑터는 2026-09-18 에 바뀌었는데 설계가 «둘 다 `cmd.exe /c`» 로 남아 있었다.**
+그대로 두면 macOS·Linux 에서 hook 이 조용히 전부 죽던 옛 꼴을 설계가 정본으로 가리킨다.
+
+- `§18.5` 「호출 꼴」 — `commandWindows` 만 `cmd.exe /c` 로 감싸고 `command` 는 POSIX 꼴이다
+- `§18.5.2` 「명령」 행과 그 아래 한 단락 — 왜 갈랐나(`cmd.exe` 를 못 찾아 죽었다)
+- 경위: STALE 쓸이 2회차([work_plan](../../Works/stale_sweep_2026-09_r2/work_plan.md)<!--r898439999085-->) — 근거 `adapters/` 의 기준선 이후 diff 에서 드러났다. 이 절은 `adapters/` 를 근거로 선언하지 않아 STALE 에 안 떴다
+
+## 2026-09-26 — `§15.3` · `§15.3.1` — 링크를 «만드는» 쪽이 POSIX 까지 덮였다
+
+**`§15.3.1` 의 사건 트리거가 발동한 채 설계가 안 따라왔다.** *«만드는 쪽은 그 장치를 쓸 때 정한다»* 로 남겨 둔 자리를
+`install.ps1` 이 2026-09-18 macOS 적용에서 `SymbolicLink` 로 정했는데 이 절은 «junction» 만 적고 있었다.
+
+- `§15.3` — 링크 종류를 플랫폼별로 적었다(Windows junction · macOS·Linux symbolic link). 찾는 조건식도 새 코드의 것으로 바꿨다
+- `§15.3.1` — «정하지 않는 것» 에서 POSIX 항목을 «덮였다» 로 닫았다
+- 경위: STALE 쓸이 2회차([work_plan](../../Works/stale_sweep_2026-09_r2/work_plan.md)<!--r898439999085-->) — 근거 `install/install.ps1` 의 기준선 이후 diff 에서 드러났다
 
 ## 2026-09-25 — `§2.3` — `검사 D6` 이 밖 저장소의 대기열 번호를 건너뛴다
 

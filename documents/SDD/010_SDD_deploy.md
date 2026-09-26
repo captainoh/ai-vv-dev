@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-15
+updated: 2026-09-26
 status: reviewed
 entrypoint: directory
 tag: t993724034032
@@ -134,8 +134,9 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 │   └── memory_policy.md               # 자동 메모리 운영 규칙 — 읽기 전용, 적용 동작 없음
 │                                      #   └ 파일 7개 ↔ 적용 5단계의 대응은 §13.2
 ├── install/
-│   ├── install.ps1                    # Windows 배포기 (Junction/merge/transform, 멱등)
-│   ├── install.sh                     # macOS/Linux 배포기 (symlink)
+│   ├── install.ps1                    # 배포기 — Windows·macOS·Linux(pwsh 7+) (링크/merge/transform, 멱등)
+│   │                                  #   └ 링크는 Windows junction · POSIX symbolic link(2026-09-18)
+│   ├── install.sh                     # 보조 배포기 (symlink) — copy·copy-file mode 를 못 다룬다
 │   ├── bootstrap_profile.ps1          # ★ 프로필 «적용기» — 배포기와 다른 실행 경로 (§13)
 │   ├── sync_all.ps1                   # 배포 + 검증 원클릭
 │   └── lib/                           # 타깃 해석·검증 공통 함수
@@ -455,6 +456,8 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 | commands / prompts | 플러그인 | — | junction → `~/.codex/prompts` |
 | **directives** | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |
 
+- **표의 `junction` 은 `manifest.yaml` 의 방식 이름이다**(2026-09-18 기준) — 실제로 놓이는 링크는
+  Windows 에서 junction, macOS·Linux 에서 symbolic link 다. 판정은 배포기의 «0. 플랫폼 상수» 가 한다.
 - **Antigravity 의 `agents` 가 «—» 인 이유**: 정적 에이전트 파일을 폐기하고 **런타임 동적 오케스트레이션**으로 갔다.
   우리 `agents/` 를 Antigravity 대상에서 제외한 설계가 정확하다.
 - **자산명 `directives`**: 옛 이름은 `memory` 였다 → [ADR-0002](../Decisions/0002_memory_asset_rename.md)<!--r783790280724-->
@@ -639,6 +642,11 @@ bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘�
 ---
 
 ## 변경이력
+
+- **2026-09-26** — **구조도의 `install.ps1`·`install.sh` 설명을 고쳤다** — 2026-09-18 macOS 적용부터 `install.ps1` 이 세 플랫폼의 배포기이고
+  (POSIX 링크는 symbolic link), `install.sh` 는 copy 계열 mode 를 못 다뤄 보조다(`Guide/install` §1.2 와 같은 사실).
+  🔴 **이 문서는 `source:` 가 없어 신선도 검사가 이 어긋남을 알리지 못했다** — STALE 쓸이 2회차에서 이웃 근거를 읽다 찾았다.
+  같은 날 `§12` 배포 매트릭스 아래에 «`junction` 은 방식 이름이고 POSIX 에서는 symbolic link» 한 줄을 더했다(표면 검사 `C2` 가 날짜 없는 현재 서술로 짚은 자리).
 
 - **2026-08-25** — **`§0.1` 제목에서 날짜를 걷었다.**
   걷기 전에 사실을 옮긴다 — **`§0.1` 이행표는 2026-08-17 신설**이다.

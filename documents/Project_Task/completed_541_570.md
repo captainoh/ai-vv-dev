@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-25
+updated: 2026-09-26
 status: reviewed
 tag: t781654988330
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 567 | 2026-09-26 | [신선도 2회차 39쌍을 0 으로 걷고, 직접 커밋이 남긴 기록 누락을 메웠다](completed_541_570/entry_2026-09-26_stale_sweep_r2.md)<!--r541547668692--> | — |
 | 566 | 2026-09-25 | [`gen_tags.py --date` 가 사전 쓰기에서도 먹히게 했다](completed_541_570/entry_2026-09-25_gen_tags_date_arg.md)<!--r879897553133--> | — |
 | 565 | 2026-09-25 | [사전이 내용 변화 없이 날짜만 바뀌던 되풀이를 멎게 했다](completed_541_570/entry_2026-09-25_dictionary_date_flip.md)<!--r405213542135--> | — |
 | 564 | 2026-09-25 | [새 Phase 번호를 `gen_work_task_index.py --next` 가 답하게 하고 판을 `v8.237` 로 올렸다](completed_541_570/entry_2026-09-25_phase_number_next.md)<!--r254371098889--> | — |

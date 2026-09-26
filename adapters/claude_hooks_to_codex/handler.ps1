@@ -9,7 +9,7 @@
   네 축을 옮긴다 —
    1) 최상위: $comment 를 버리고 description 을 넣는다. Codex 는 그 둘만 받는다(실측).
    2) matcher: Claude 도구 이름은 Codex 에 없다. 「편집 직후」를 apply_patch 로 옮긴다.
-   3) 명령: ${CLAUDE_PLUGIN_ROOT} 를 절대경로로 박고 cmd.exe /c 로 감싼다(직접 spawn 회피).
+   3) 명령: ${CLAUDE_PLUGIN_ROOT} 를 절대경로로 박는다. cmd.exe /c 는 commandWindows 에만 감싼다(직접 spawn 회피 · 2026-09-18).
    4) ${CLAUDE_PROJECT_DIR} 를 쓰는 인자는 «뺀다» — payload 의 cwd 가 대신한다(§18.5.1).
 .PARAMETER Src   hooks/ 디렉터리 (SoT)
 .PARAMETER Dest  출력 루트 (예: ~/.codex)

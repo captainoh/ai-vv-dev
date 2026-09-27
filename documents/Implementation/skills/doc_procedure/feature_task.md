@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-09-26
+updated: 2026-09-27
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -102,6 +102,7 @@ tag: t662879854391
 | 215 | [`doc-work` §2.7 이 «내 것» 을 «이번 변경이 근거를 바꾼 쌍» 으로 정한다 ✅ (2026-09-26)](feature_task/phase_215.md)<!--r752008863871--> | 🟢 |
 | 216 | [배포(`sync_all.ps1`)를 생성기 «뒤» · `check_all` «앞» 에 둔다 ✅ (2026-09-26)](feature_task/phase_216.md)<!--r223535231875--> | 🟢 |
 | 217 | [`doc-edition` 이 «이행표 줄은 생성기가 세우고 칸만 채운다» 를 말한다 ✅ (2026-09-26)](feature_task/phase_217.md)<!--r540804540669--> | 🟢 |
+| 218 | [`doc-work` 가 «되풀이 항목도 회차마다 닫는다» 를 말한다 ✅ (2026-09-27)](feature_task/phase_218.md)<!--r176395830320--> | 🟢 |
 
 ## 관찰 기록
 

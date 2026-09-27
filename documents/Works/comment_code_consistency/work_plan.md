@@ -88,7 +88,7 @@ source:
 | 「거짓」 0 · 「낡음」 2 미만 | 접는다 |
 
 **적중률은 계속 잰다** — 접는 근거로는 안 쓰고, **상시 감시를 어떻게 설계할지**의 근거로 쓴다.
-그 설계가 대기열 [Q-166]<!--r890879545197-->(주 1회 스윕)·[Q-167](../../Project_Task/completed_511_540/entry_2026-09-15_comment_incremental_check.md)<!--r479893449244-->(증분)이다.
+그 설계가 대기열 [Q-166](../../Project_Task/completed_571_600/entry_2026-09-27_comment_sweep_series.md)<!--r890879545197-->(주 1회 스윕)·[Q-167](../../Project_Task/completed_511_540/entry_2026-09-15_comment_incremental_check.md)<!--r479893449244-->(증분)이다.
 
 ## 6. 판정 등급
 

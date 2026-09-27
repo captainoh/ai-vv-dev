@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-26
+updated: 2026-09-27
 status: reviewed
 tag: t353869571629
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 576 | 2026-09-27 | [대기열 항목을 열 때 «목적이 살아 있나» 를 묻게 하는 장치를 기각했다](completed_571_600/entry_2026-09-27_reject_queue_purpose_rule.md)<!--r321830668944--> | — |
 | 575 | 2026-09-26 | [명령줄 `check_docs --file` 이 못 찾은 경로를 조용히 통과시키지 않게 했다](completed_571_600/entry_2026-09-26_check_docs_file_silent.md)<!--r668224929814--> | — |
 | 574 | 2026-09-26 | [신선도 도구가 `--file` 을 루트 기준으로 풀게 했다](completed_571_600/entry_2026-09-26_staleness_file_root.md)<!--r590385357729--> | — |
 | 573 | 2026-09-26 | [Codex 가 작업공간의 저장소 폴더에서도 작업 원칙 전문을 받게 했다](completed_571_600/entry_2026-09-26_codex_repo_agents.md)<!--r603105964762--> | — |

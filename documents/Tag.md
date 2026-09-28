@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-09-27
+updated: 2026-09-28
 status: reviewed
 tag: t299259570106
 ---
@@ -452,6 +452,7 @@ tag: t299259570106
 | Q-285 | `530406014353` | Q-285 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-286 | `150576415120` | Q-286 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-287 | `555313246103` | Q-287 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-288 | `676640386747` | Q-288 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |

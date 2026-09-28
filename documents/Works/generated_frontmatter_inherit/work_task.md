@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-09-28
-status: draft
+status: closed
 tag: t229328805857
 ---
 
@@ -10,9 +10,9 @@ tag: t229328805857
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | Phase F — `triangle_game` 판 이행만 남았다 |
-| **다음 작업** | `triangle_game` `v8.240` → 닫기(`Q-288` 닻 승계 · walkthrough) |
-| **차단 요소** | `triangle_game` 의 미커밋 `pubspec.lock` — 사용자 확인 대기 |
+| **현재 단계** | 종료 (2026-09-28) — 결과는 [walkthrough](walkthrough.md)<!--r229905476959--> |
+| **다음 작업** | 없다 — 582차로 닫았다. 남은 것은 walkthrough §4 |
+| **차단 요소** | 없음 |
 | **계획** | [work_plan.md](work_plan.md)<!--r757288747560--> |
 
 > **층마다 멈춘다**([doc-work §1.3]<!--r194771593753-->) —
@@ -51,10 +51,13 @@ tag: t229328805857
 ## Phase F — 따르는 저장소
 
 - [x] `md_to_video` — `v8.238` · `v8.239`(할 일 없음) · `v8.240`(`update_metrics.py` 이어받기 · 공용 쓰기 · 측정일 행 걷기 · 시험 넷) — 판마다 커밋(AI · 위임 · push 안 함). 그쪽 metrics_generator Phase 4 · 89차
-- [ ] `triangle_game` — `update_metrics.py` · 용어 수확기. **차단**: 작업 트리에 `pubspec.lock` 미커밋(이 작업이 만든 것 아님) — `--next` 가 깨끗한 트리를 요구한다. 사용자 확인 대기
+- [x] `triangle_game` — `update_metrics.py` · 용어 수확기. **차단**: 작업 트리에 `pubspec.lock` 미커밋(이 작업이 만든 것 아님) — `--next` 가 깨끗한 트리를 요구한다. 사용자 확인 대기
+      → 사용자가 커밋한 뒤 이었다 — 주 루트 `v8.240`(`tools/spec_repo.py` · 생성기 둘 · `Works/generator_head_inherit`) · subtree 둘은 이행 없음. 루트마다 커밋(AI · 위임 · push 안 함)
 
 > **이 작업 밖에서 본 것** — `md_to_video` 의 `검사 D15` +2(2026-09-27 커밋 두 줄의 열쇠 없는 링크) · `검사 R4` +11(환경변수 이름을 코드 심볼로 셈). 판 이행 전부터 있었고 이 작업이 늘리지 않았다.
 
 ## 변경이력
+
+- **2026-09-28** — 종료. 완료 이력 582차 · `Q-288` 의 닻을 그 항목이 승계했다.
 
 - **2026-09-28** — 착수.

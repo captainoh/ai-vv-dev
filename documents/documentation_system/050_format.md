@@ -1442,6 +1442,7 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 ---
 type: stub
 updated: 2026-07-28
+status: reviewed
 ---
 
 # (이동됨) 매치 결과 반영 설계

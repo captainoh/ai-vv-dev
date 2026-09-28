@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-27
+updated: 2026-09-28
 status: reviewed
 tag: t353869571629
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 581 | 2026-09-28 | [skill 이 «같은 저장소 안의 이동에는 stub 을 남기지 않는다» 를 말하게 했다](completed_571_600/entry_2026-09-28_stub_same_repo.md)<!--r787125266769--> | — |
 | 580 | 2026-09-27 | [되풀이 예정 항목을 회차마다 닫고 새 번호로 잇게 했다](completed_571_600/entry_2026-09-27_recurring_queue_renewal.md)<!--r687147417230--> | — |
 | 579 | 2026-09-27 | [«몸통 근거 측정» 1~4회차를 닫고 다음 회차를 새 번호로 넘겼다](completed_571_600/entry_2026-09-27_body_evidence_series.md)<!--r457510443399--> | — |
 | 578 | 2026-09-27 | [«주석·문서 정합성 스윕» 1·2회차를 닫고 다음 회차를 새 번호로 넘겼다](completed_571_600/entry_2026-09-27_comment_sweep_series.md)<!--r890879545197--> | — |

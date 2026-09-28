@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-09-27
+updated: 2026-09-28
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -103,6 +103,7 @@ tag: t662879854391
 | 216 | [배포(`sync_all.ps1`)를 생성기 «뒤» · `check_all` «앞» 에 둔다 ✅ (2026-09-26)](feature_task/phase_216.md)<!--r223535231875--> | 🟢 |
 | 217 | [`doc-edition` 이 «이행표 줄은 생성기가 세우고 칸만 채운다» 를 말한다 ✅ (2026-09-26)](feature_task/phase_217.md)<!--r540804540669--> | 🟢 |
 | 218 | [`doc-work` 가 «되풀이 항목도 회차마다 닫는다» 를 말한다 ✅ (2026-09-27)](feature_task/phase_218.md)<!--r176395830320--> | 🟢 |
+| 219 | [skill 의 stub 지시를 «같은 저장소 안은 아무것도 안 남긴다» 에 맞춘다 ✅ (2026-09-28)](feature_task/phase_219.md)<!--r336168526432--> | 🟢 |
 
 ## 관찰 기록
 

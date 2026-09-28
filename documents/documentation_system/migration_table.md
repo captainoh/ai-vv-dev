@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-09-27
+updated: 2026-09-28
 status: reviewed
 tag: t300343585831
 ---
@@ -295,6 +295,7 @@ tag: t300343585831
 | v8.237 | **이행 없음 — 새 모드가 생겼다.** 새 Phase 를 만들 때 번호를 `gen_work_task_index.py --root <저장소> --next <Feature>` 로 받는다([체계 §4.13.3]<!--r781179298565-->). 숫자로 세어 최대 + 1 을 답하므로 `ls`(사전순)로 고르다 이미 있는 Phase 를 덮어쓰는 일이 없다. 검사는 새로 울지 않는다 |
 | v8.238 | **이행 없음 — 변경 계약이 «덜 접힌다».** 새 Phase 를 더하면 그 Feature 계획서 변경이력에 `[Phase NN](feature_task/phase_NN.md)` 한 줄이 있어야 `phase-to-feature-plan` 이 접힌다 — «Phase N» 낱말만으로는 안 접힌다. 옛 Phase 는 소급하지 않아도 된다(계약은 미커밋 변경만 본다). 고유 계약에서 `then.from_trigger` · `then.has` 를 쓸 수 있다(선택) |
 | v8.239 | **주기 트리거를 가진 예정 항목이 있으면 — 다음 회차가 끝날 때 닫고 새 번호로 잇는다.** 지금 당장 옮기지 않아도 된다. 닫을 때 그 행에 쌓인 회차 결과는 완료 항목으로 옮기고(다른 곳에 이미 있으면 지우기만 한다), 새 행에는 시리즈 이름 · 날짜 트리거 · 앞 회차 링크 · 넘길 것만 둔다. 주기 항목이 없으면 이행 없음 |
+| v8.240 | **머리말부터 틀로 다시 짓는 생성기(`update_metrics.py` · 용어 수확기 등)가 있으면 — 공용 함수로 옮긴다.** (1) 작업공간(= 저장소 루트의 부모)을 한 겹 훑어 `documents/documentation_system/` 과 `scripts/gen_common.py` 를 함께 가진 폴더를 찾고, 없거나 둘 이상이면 멈춘다 (2) `inherited_frontmatter` 로 옛 파일의 `tag:` · `status:` 를 읽어 틀에 채우고 닻 번호 상수를 걷는다 (3) `same_ignoring_updated` 로 판정하고 `write_generated` 로 쓴다. 생성기가 둘 이상이면 (1) 을 project 안의 모듈 하나에 둔다. **그런 생성기가 없으면 할 일이 없다**([체계 §5.5.5]<!--r569348331303--> (7)) |
 
 ---
 

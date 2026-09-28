@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-09-27
+updated: 2026-09-28
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -356,6 +356,7 @@ tag: t489237488650
 | `frontmatter_updated_drift` | [frontmatter 한 줄이 파생 문서 여섯을 흔들었다](frontmatter_updated_drift/walkthrough.md)<!--r375492110798--> | 2026-08-31 |
 | `gen_tags_multi_root` | [`gen_tags` 가 루트마다 돈다](gen_tags_multi_root/walkthrough.md)<!--r974648776067--> | 2026-08-26 |
 | `generated_doc_updated_field` | [생성물의 갱신일을 생성기가 쓴다](generated_doc_updated_field/walkthrough.md)<!--r245680864436--> | 2026-09-19 |
+| `generated_frontmatter_inherit` | [생성물을 다시 써도 파일 닻이 남는다](generated_frontmatter_inherit/walkthrough.md)<!--r229905476959--> | 2026-09-28 |
 | `generated_index_exemption` | [생성 색인 면제를 «검사마다» 갈랐다](generated_index_exemption/walkthrough.md)<!--r691303279120--> | 2026-08-24 |
 | `generated_index_head_region` | [생성 색인 머리글 구역](generated_index_head_region/walkthrough.md)<!--r118331990371--> | 2026-09-01 |
 | `generated_metrics_exemption` | [`metrics` 를 열쇠 부착 면제에 넣는다 — 결과](generated_metrics_exemption/walkthrough.md)<!--r201329745978--> | 2026-09-12 |

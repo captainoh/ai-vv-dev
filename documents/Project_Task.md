@@ -29,6 +29,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | **번호 하나로 절을 여는 조회 모드** — 문서 조회의 76%가 «아는 파일의 줄 구간 읽기» 라 왕복이 둘로 갈린다. 전용 도구 대 `grep` 은 38 대 179 다 | Phase A~D 완료 · **Phase E 판정 보류**(2026-09-25) — 빈 전사가 표본을 채워 트리거를 호출량으로 고쳤다. 대기열 [Q-264]<!--r280104423565--> 가 트리거를 갖는다 | [work_task](Works/tag_context_lookup/work_task.md)<!--r621195992662--> |
+| **생성물을 다시 써도 파일 닻이 남게 한다** — 생성기마다 닻을 지키는 방식이 갈려 한 생성기에서 닻이 사라졌다 | Phase A~E 끝 · `md_to_video` 판 이행 끝 · `triangle_game` 차단(미커밋 `pubspec.lock`)(2026-09-28) · 대기열 [Q-288]<!--r676640386747--> | [work_task](Works/generated_frontmatter_inherit/work_task.md)<!--r229328805857--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

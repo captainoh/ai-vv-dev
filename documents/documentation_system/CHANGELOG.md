@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-09-27
+updated: 2026-09-28
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-09-28 | `v8.240` | [생성기의 «쓰기» 는 공용이고, 틀로 다시 짓는 생성기는 옛 머리를 이어받는다](Changelog/change_log_2026-09-28_v8.240_generated_head_inherit.md)<!--r813206446777--> | `050_format.md` 의 [체계 §5.5.4]<!--r179541641369--> 표 한 행과 인용 두 줄 · [체계 §5.5.5]<!--r569348331303--> (7) 표 한 행 · `980_glossary.md` 용어 한 행(«머리 이어받기») |
 | 2026-09-27 | `v8.239` | [되풀이 예정 항목을 회차마다 닫고 새 번호로 잇는다](Changelog/change_log_2026-09-27_v8.239_recurring_queue_renewal.md)<!--r425527047838--> | `042_non_chain.md` 의 [체계 §4.13.1]<!--r498091526149--> 안에 절 하나 — [되풀이회차]<!--r467557148354--> · `980_glossary.md` 두 행(«되풀이 예정 항목» · «시리즈 이름») · `doc-work` 2.3 절 한 항목 |
 | 2026-09-26 | `v8.238` | [변경 계약이 «그 Feature 계획서가 그 Phase 를 가리키나» 를 본다](Changelog/change_log_2026-09-26_v8.238_phase_plan_link_contract.md)<!--r200030524070--> | 변경 계약 엔진 `scripts/check_change_contract.py`(`0.4.0`) · 공통 계약 `documents/change_contract.common.yaml` 의 `phase-to-feature-plan` · `skills/doc-impl` §4 |
 | 2026-09-25 | `v8.237` | [새 Phase 번호를 `gen_work_task_index.py --next` 가 답한다](Changelog/change_log_2026-09-25_v8.237_phase_number_next.md)<!--r271174415949--> | `042_non_chain.md` 의 [Phase분할]<!--r781179298565--> 표 · `scripts/gen_work_task_index.py` |

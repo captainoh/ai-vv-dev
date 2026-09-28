@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-26
+updated: 2026-09-28
 status: reviewed
 tag: t888072314972
 source:
@@ -171,7 +171,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 규격버전 | `OC-0024`~`0026`·`0028`·`0032` | `doc-edition` + `edition_step.py` · `검사 D46` · 판 판정은 변경 계약이 묻는다 |
 | 경로 무결성 | `OC-0027` | `검사 D41`~`D43` |
 | 작업공간 위상 | `OC-0029` | `hook H1`(끊긴 링크) · `install.ps1 -LinkSpecRepoInto` |
-| 생성물의 갱신일 | `OC-0035` | 생성기 전부 — 공통 함수 `gen_common` 하나로 쓴다 |
+| 생성물의 갱신일 · 머리 | `OC-0035` | 생성기 전부 — 공통 함수 `gen_common` 하나로 쓴다(갱신일 · 머리 이어받기) |
 | skill 의 Tag 층 | `OC-0030` | `검사 D47` · `검사 D22`(라벨) · 배포기 닻→참조 변환 |
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
 
@@ -274,10 +274,12 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점|상태|
 |---|---|---|
-|`OC-0035` 다시 쓰며 갱신일을 함께 쓴다|`gen_changelog_index` · `gen_traceability` · `gen_work_task_index` · `gen_works_index` · `gen_module_task` · `gen_tags`(사전)|**돈다**(2026-09-19)|
+|`OC-0035` 다시 쓰며 갱신일을 함께 쓴다|`gen_changelog_index` · `gen_traceability` · `gen_work_task_index` · `gen_works_index` · `gen_module_task` · `gen_tags`(사전) · `gen_migration_table`|**돈다**(2026-09-19 · 이행표는 2026-09-28)|
+|`OC-0035` 다시 써도 머리(닻 · 상태)가 남는다|틀로 다시 짓는 생성기 — `gen_migration_table` · project 의 `update_metrics.py` · 용어 수확기 → `gen_common.inherited_frontmatter`|**돈다**(2026-09-28 · 규격 저장소) — project 쪽은 판 `v8.240` 이행으로|
 
 > **사람이 따로 부르는 진입점이 없다** — 생성기를 돌리면 그 실행 안에서 함께 일어난다.
-> 모두 **공통 함수 `gen_common` 하나**로 쓴다. `gen_migration_table` 은 그 전부터 실행일을 써 온 본보기다.
+> 모두 **공통 함수 `gen_common` 하나**로 쓴다.
+> `gen_migration_table` 은 2026-09-28 에 옮겼다 — 그 전에는 실행일을 쓰되 **내용이 같아도 매 실행 다시 썼다.**
 
 ### 묶음 12 · skill 이 Tag 층에 든다
 
@@ -522,6 +524,9 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-09-28** — **[OC-0035]<!--r135079368068--> 의 둘째 갈래(다시 써도 머리가 남는다)를 올렸다** — 묶음 표 행 이름 · 묶음 11 에 한 행.
+  묶음 11 의 «`gen_migration_table` 은 본보기다» 를 고쳤다 — 그 생성기는 내용이 같아도 매 실행 다시 썼다(2026-09-28 확인). 경위 `Q-288`.
 
 - **2026-09-26 (3차)** — 「배포해」 행과 §10 빈자리 표에 배포의 **때**(생성기 뒤 · `check_all` 앞)를 안내하는 자리로 [doc-work §1.7]<!--r155400701074--> 을 걸었다 — 일상 동기화 skill 은 여전히 없다. 경위: [doc_procedure Phase 216](../Implementation/skills/doc_procedure/feature_task/phase_216.md)<!--r223535231875-->
 

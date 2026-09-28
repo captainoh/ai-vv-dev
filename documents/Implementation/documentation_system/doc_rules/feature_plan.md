@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-09-28
 status: draft
 tag: t836007015662
-implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28]
+implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
 source:
   - documents/SDD/040_SDD_documentation_system.md
 ---
@@ -65,6 +65,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-28** — [Phase 177](feature_task/phase_177.md)<!--r815299400672--> — `gen_common` 에 머리 이어받기(`inherited_frontmatter`)를 더하고 [체계 §5.5.4]<!--r179541641369--> · [체계 §5.5.5]<!--r569348331303--> (7) 에 적었다. 판 `v8.240`. `implements` 에 `DD-DS-29` (대기열 `Q-288`)
 
 - **2026-09-27** — [Phase 176](feature_task/phase_176.md)<!--r838984575055--> — [체계 §4.13.1]<!--r498091526149--> 에 «되풀이 항목은 회차마다 닫고 새 번호로 잇는다» 절([되풀이회차]<!--r467557148354-->)을 두었다(`v8.239`).
 

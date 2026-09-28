@@ -131,8 +131,10 @@ python scripts/gen_tags.py --root . --convert-links
 ```
 
 **이행표 생성기는 `--sync-refs` «앞» 이다**(2026-09-26 · [Phase 217](../../documents/Implementation/skills/doc_procedure/feature_task/phase_217.md)<!--r540804540669-->).
-그 생성기의 머리글 틀이 설계 링크를 사전과 다른 별명으로 쓰고 `--sync-refs` 가 그것을 사전 쪽으로 돌려놓는다 —
-뒤에 돌리면 `check_all` 10단계가 «표기가 사전과 다르다» 로 잡아 **한 바퀴를 다시 돈다.**
+종전에는 그 생성기의 머리글 틀이 설계 링크를 사전과 다른 별명으로 써서, 뒤에 돌리면
+`check_all` 10단계가 «표기가 사전과 다르다» 로 잡아 **한 바퀴를 다시 돌았다.**
+**2026-09-28 에 틀을 사전 별명으로 맞춰 그 왕복은 없어졌다**([edition_migration Phase 5](../../documents/Implementation/documentation_system/edition_migration/feature_task/phase_05.md)<!--r273114465749-->) —
+차례는 그대로 둔다. 해가 없고, 틀이 새 링크를 들이면 같은 일이 다시 날 수 있다.
 
 **나머지 차례는 [doc-work §1.7]<!--r155400701074--> 이 갖는다** — 여기 있는 것은 **판 올림에 걸리는 것**뿐이다.
 **이행표 생성기는 그쪽 차례에 «없다»** — 변경로그가 새로 생길 때만 할 일이 있고, 따르는 저장소에는 변경로그가 없다.

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-26
+updated: 2026-09-28
 status: reviewed
 tag: t471284716543
 source:
@@ -65,7 +65,7 @@ ai_agent_skills/
 │   ├─ change_contract.common.yaml   [층 B] 규칙 데이터 — 문서 체계에서 유도된 것
 │   └─ change_contract.yaml          [층 B] 규칙 데이터 — 이 저장소 고유
 ├─ scripts/                      [층 B] 검사기·생성기 — 사람이 부른다
-│   └─ gen_common.py            생성기 공용 — 갱신일 쓰기(`v8.232`)
+│   └─ gen_common.py            생성기 공용 — 갱신일 쓰기(`v8.232`) · 머리 이어받기(`v8.240`)
 ├─ hooks/                        [층 B] harness 가 자동으로 부른다
 ├─ skills/                       [층 C] 절차 — AI 가 부른다
 └─ tests/                        [층 B] 감시 층 자신의 회귀 시험
@@ -1128,6 +1128,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-09-28** — 파일 지도의 `gen_common.py` 줄에 «머리 이어받기(`v8.240`)» 를 더했다 — `inherited_frontmatter` 가 섰다(`Q-288`).
 
 - **2026-09-26 (2차)** — §4.9 호출 순서에 `--file` 을 루트 기준으로 푸는 `resolve_in_root()` 와 `--source` 표기를 맞추는 `norm_source()` 를 적었다 — [relation_checkers Phase 228](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_228.md)<!--r208888060461-->
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python
-"""생성기 공용 — 생성물의 갱신일을 «다시 쓰는 그 실행 안에서» 함께 쓴다.
+"""생성기 공용 — 생성물의 갱신일을 «다시 쓰는 그 실행 안에서» 함께 쓰고,
+다시 써도 «자기가 만들지 않은 머리» 를 이어받는다.
 
 설계: `SDD` §3.25<!--r148718067014--> (`DD-DS-28`) · 요구: `SR-127`
+      `SDD` §3.26<!--r149924754519--> (`DD-DS-29`) · 요구: `SR-130`
   documents/SDD/040_SDD_documentation_system.md
 
 왜 공통인가
@@ -25,10 +27,13 @@ import datetime as _dt
 import re
 from pathlib import Path
 
-__all__ = ["same_ignoring_updated", "stamp_updated", "write_generated"]
+__all__ = ["same_ignoring_updated", "stamp_updated", "write_generated",
+           "inherited_frontmatter"]
 
 # frontmatter 의 `updated:` 한 줄. 맨 앞 구역에만 있다.
 _UPDATED = re.compile(r"^updated:[^\n]*$", re.MULTILINE)
+# 맨 앞 `---` 두 줄 사이 — 머리말 구역.
+_FM_BLOCK = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 
 
 def _strip_updated(text: str) -> str:
@@ -62,3 +67,27 @@ def write_generated(path: Path, new: str, *, today: str | None = None) -> None:
     🔴 부르는 쪽이 «달라졌을 때만» 부른다. 이 함수는 판정하지 않는다.
     """
     path.write_bytes(stamp_updated(new, today).encode("utf-8"))
+
+
+def inherited_frontmatter(path: Path,
+                          keys: tuple[str, ...] = ("tag", "status")) -> dict[str, str]:
+    """옛 파일 머리말에서 «생성기가 만들지 않는 값» 을 읽는다. 읽기만 한다.
+
+    🔴 틀로 머리말부터 다시 짓는 생성기가 부른다(`SDD` §3.26<!--r149924754519-->).
+       `tag:` 는 한 번 심으면 바꾸지 않는 값이라, 버리면 닻 심기가 새 번호를 심어
+       그 파일을 가리키던 참조가 전부 끊긴다(2026-09-27 `triangle_game` 실사고).
+    파일이 없거나 머리말이 없으면 빈 dict — 처음 만들 때는 닻 심기가 심는다.
+    값이 빈 열쇠는 넣지 않는다 — 부르는 쪽은 그 줄을 안 쓴다(빈 `tag:` 는 심을 자리를 막는다).
+    """
+    if not path.is_file():
+        return {}
+    text = path.read_bytes().decode("utf-8", errors="replace").replace("\r\n", "\n")
+    m = _FM_BLOCK.match(text)
+    if not m:
+        return {}
+    out: dict[str, str] = {}
+    for line in m.group(1).splitlines():
+        k, sep, v = line.partition(":")
+        if sep and k.strip() in keys and v.strip():
+            out[k.strip()] = v.strip()
+    return out

@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-09-28
 status: draft
 tag: t549921881512
-implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26, DD-DS-27]
+implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26, DD-DS-27, DD-DS-28, DD-DS-29]
 source:
   - documents/SDD/040_SDD_documentation_system.md
   - scripts/gen_migration_table.py
@@ -85,6 +85,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-09-28** — [Phase 5](feature_task/phase_05.md)<!--r273114465749--> — 이행표 생성기가 머리를 공용 함수로 이어받고, 내용이 같으면 쓰지 않는다. 머리글 틀의 설계 링크 별명을 사전 쪽으로 맞춰 `--sync-refs` 와의 왕복을 없앴다. `implements` 에 `DD-DS-28` · `DD-DS-29` (대기열 `Q-288`)
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 1건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

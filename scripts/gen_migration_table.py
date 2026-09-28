@@ -32,6 +32,8 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from gen_common import (inherited_frontmatter, same_ignoring_updated,  # noqa: E402
+                        write_generated)
 
 # 로그 파일 이름에서 버전을 뽑는다 — `change_log_<날짜>_v<판>_<슬러그>.md`
 FILE_VER = re.compile(r"_v(\d+)\.(\d+)_")
@@ -47,7 +49,7 @@ LOG_REL = "documents/documentation_system/Changelog"
 HEADER = """---
 type: reference
 updated: {today}
-status: reviewed
+status: {status}
 tag: {tag}
 ---
 
@@ -58,7 +60,7 @@ tag: {tag}
 |------|------|
 | **성격** | **생성물** — 줄은 기계가 세우고 **실행 절차 칸은 사람·AI 가 채운다** |
 | **다시 만들기** | `python scripts/gen_migration_table.py --root .` |
-| **설계** | [`SDD` §3.16](../SDD/040_SDD_documentation_system.md)<!--r901636723580--> |
+| **설계** | [DD-DS-19](../SDD/040_SDD_documentation_system.md)<!--r901636723580--> |
 | **시작** | `{start}` — 이 버전부터 빈 칸을 «조른다». 앞은 소급 대상이라 조용하다 |
 
 > **한 줄은 «전이» 다** — 이전 버전에서 그 버전으로 갈 때 따르는 쪽이 할 일을 담는다.
@@ -137,10 +139,10 @@ def gaps(vs: list[tuple[int, int]]) -> list[str]:
     return out
 
 
-def build(root: Path, tag: str, today: str, start: str) -> str:
+def build(root: Path, tag: str, today: str, start: str, status: str = "reviewed") -> str:
     path = root / TABLE_REL
     kept = existing(path)
-    lines = [HEADER.format(today=today, tag=tag, none=NONE_MARK, start=start)]
+    lines = [HEADER.format(today=today, tag=tag, status=status, none=NONE_MARK, start=start)]
     for v in versions(root):
         key = fmt(v)
         lines.append(f"| {key} | {kept.get(key, '')} |\n")
@@ -214,23 +216,26 @@ def main() -> int:
         return 1 if bad else 0
 
     path = root / TABLE_REL
-    tag = a.tag or (existing_tag(path) if path.is_file() else "")
+    # 🔴 머리말부터 틀로 다시 짓는다 — 닻과 상태는 옛 파일에서 이어받는다(SR-130 · DD-DS-29).
+    head = inherited_frontmatter(path)
+    tag = a.tag or head.get("tag", "")
     if not tag:
         print("[gen_migration] --tag 로 파일 닻을 준다 (gen_tags.py --mint 1)", file=sys.stderr)
         return 2
     today = a.today or __import__("datetime").date.today().isoformat()
-    cur = start_of(path)
-    start = a.start or (fmt(cur) if cur else fmt(versions(root)[-1]))
-    path.write_bytes(build(root, tag, today, start).encode("utf-8"))
+    cur_start = start_of(path)
+    start = a.start or (fmt(cur_start) if cur_start else fmt(versions(root)[-1]))
+    new = build(root, tag, today, start, head.get("status", "reviewed"))
+    # 🔴 내용이 같으면 쓰지 않는다 — 매 실행 날짜만 바뀌면 SR-127 의 «바이트까지 같다» 가 깨진다.
+    #    바이트로 비교하는 까닭은 `gen_works_index` 와 같다(CRLF 디스크를 «이미 최신» 으로 오판).
+    raw = path.read_bytes() if path.is_file() else b""
+    cur = raw.decode("utf-8").replace("\r\n", "\n")
+    if raw and same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
+        print(f"[gen_migration] 이미 최신: {TABLE_REL} ({len(versions(root))}판)")
+        return 0
+    write_generated(path, new, today=today)
     print(f"[gen_migration] 이행표 갱신: {TABLE_REL} ({len(versions(root))}판)")
     return 0
-
-
-def existing_tag(path: Path) -> str:
-    for line in path.read_text(encoding="utf-8").splitlines()[:10]:
-        if line.startswith("tag:"):
-            return line.split(":", 1)[1].strip()
-    return ""
 
 
 if __name__ == "__main__":

@@ -111,6 +111,44 @@ class MigrationTable(unittest.TestCase):
         self.assertEqual(G.span(r, "v8.1"), ["v8.2", "v8.9", "v8.10"])
 
 
+class Rewrite(unittest.TestCase):
+    """다시 쓸 때 — 멱등과 머리 이어받기 (SR-127 · SR-130 · DD-DS-29)."""
+
+    def _main(self, root: Path, *args: str) -> int:
+        from unittest import mock
+        with mock.patch.object(sys, "argv", ["gen_migration_table.py", "--root", str(root), *args]):
+            return G.main()
+
+    def test_rerun_is_byte_identical(self):
+        """🔴 내용이 같으면 날짜도 안 바뀐다 — 종전에는 매 실행 그날로 다시 썼다."""
+        r = _repo(["v8.1", "v8.2"])
+        self.assertEqual(self._main(r, "--tag", "t111111111111", "--today", "2026-09-27"), 0)
+        first = (r / G.TABLE_REL).read_bytes()
+        self.assertEqual(self._main(r, "--today", "2026-09-28"), 0)
+        self.assertEqual((r / G.TABLE_REL).read_bytes(), first)
+
+    def test_head_is_inherited_when_content_changes(self):
+        """🔴 새 판이 생겨 머리말부터 다시 지어도 닻과 상태가 남는다."""
+        r = _repo(["v8.1", "v8.2"])
+        self._main(r, "--tag", "t111111111111", "--today", "2026-09-27")
+        p = r / G.TABLE_REL
+        p.write_bytes(p.read_bytes().replace(b"status: reviewed", b"status: stale"))
+        (r / G.LOG_REL / "change_log_2026-09-28_v8.3_slug.md").write_text("x", encoding="utf-8")
+        self._main(r, "--today", "2026-09-28")
+        text = p.read_text(encoding="utf-8")
+        self.assertIn("tag: t111111111111", text)
+        self.assertIn("status: stale", text)
+        self.assertIn("<!--tag:head_table-->", text)
+        self.assertIn("updated: 2026-09-28", text)
+        self.assertIn("v8.3", G.existing(p))
+
+    def test_first_run_without_tag_stops(self):
+        """옛 파일도 `--tag` 도 없으면 지어내지 않고 멈춘다."""
+        r = _repo(["v8.1"])
+        self.assertEqual(self._main(r, "--today", "2026-09-28"), 2)
+        self.assertFalse((r / G.TABLE_REL).exists())
+
+
 class EditionKeyCheck(unittest.TestCase):
     """D35 가 «파일» 이 아니라 «열쇠» 를 잰다 (v8.189 · SR-91)."""
 

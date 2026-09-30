@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-09-28
+updated: 2026-09-30
 status: reviewed
 tag: t353869571629
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 583 | 2026-09-30 | [`검사 D23` 이 닫히지 않은 대기열 항목을 «닫혔다» 로 보고하지 않게 했다(판 `v8.241`)](completed_571_600/entry_2026-09-30_d23_declared_relation.md)<!--r878529094437--> | — |
 | 582 | 2026-09-28 | [생성물을 다시 써도 파일 닻 · 상태가 남게 했다(판 `v8.240`)](completed_571_600/entry_2026-09-28_generated_head_inherit.md)<!--r676640386747--> | — |
 | 581 | 2026-09-28 | [skill 이 «같은 저장소 안의 이동에는 stub 을 남기지 않는다» 를 말하게 했다](completed_571_600/entry_2026-09-28_stub_same_repo.md)<!--r787125266769--> | — |
 | 580 | 2026-09-27 | [되풀이 예정 항목을 회차마다 닫고 새 번호로 잇게 했다](completed_571_600/entry_2026-09-27_recurring_queue_renewal.md)<!--r687147417230--> | — |

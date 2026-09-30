@@ -152,3 +152,78 @@ def test_verdict_in_prose_is_still_caught(tmp_path: Path) -> None:
     out = _codes(tmp_path, adr)
     assert len(out) == 1 and out[0].code == "D23", out
     assert "98" in out[0].message
+
+
+# ── 머리글 표가 밝힌 관계 · «진행 중» 의 보고 자리 (Q-290 · 2026-09-30) ──
+#   실물: `triangle_game` ADR-0008 이 «장치 하나» 를 «두지 않는다» 고 판정했는데
+#   머리글 표 「대기열」 행의 «진행 중» 번호가 1행에 «예정에 남았다» 로 보고됐다.
+RUNNING_ROW = "| **체험판을 끝낸다** ([Q-97]<!--t111111111111-->) | 착수 |"
+TASK_RUNNING = TASK.replace("| 없다 | — |", RUNNING_ROW)
+
+
+def _line_of(text: str, needle: str) -> int:
+    return next(i for i, l in enumerate(text.splitlines(), 1) if l.startswith(needle))
+
+
+def _codes_running(tmp: Path, adr: str) -> list:
+    docs = tmp / "documents"
+    (docs / "Decisions").mkdir(parents=True, exist_ok=True)
+    (docs / "Project_Task.md").write_bytes(TASK_RUNNING.encode("utf-8"))
+    (docs / "Decisions" / "0008_x.md").write_bytes(adr.encode("utf-8"))
+    return C.check_closed_queue_rows(tmp, docs)
+
+
+def _adr_with(row: str) -> str:
+    """ADR-0008 의 꼴 — 판정 낱말은 제목에, 번호는 머리글 표의 한 행에."""
+    return (HEAD + "# 0008 — 두 번째 확인 경로를 두지 않는다\n\n"
+            "| 항목 | 내용 |\n|---|---|\n| **결정** | 원격 설정 하나로 판정한다 |\n" + row + "\n")
+
+
+def test_running_item_is_reported_on_its_own_row(tmp_path: Path) -> None:
+    """🔴 «진행 중» 번호가 1행에 «예정에 남았다» 로 떨어졌다 — 그 행의 줄에, 구역을 밝혀 낸다."""
+    out = _codes_running(tmp_path, _adr_with("| **결정 근거** | `Q-97` 을 닫는다 |"))
+    assert len(out) == 1 and out[0].code == "D23", out
+    assert out[0].line == _line_of(TASK_RUNNING, RUNNING_ROW)
+    assert "진행 중" in out[0].message and "97" in out[0].message
+
+
+def test_queued_item_is_reported_on_its_own_row(tmp_path: Path) -> None:
+    adr = HEAD + "# 0020 — 검사를 두지 않는다\n\n| **결정** | **두지 않는다.** 예정 98 |\n"
+    out = _codes(tmp_path, adr)
+    assert out[0].line == _line_of(TASK, "| **98**")
+    assert "예정" in out[0].message
+
+
+def test_origin_row_is_silent(tmp_path: Path) -> None:
+    """「계기」 — 이 ADR 이 그 항목에서 «나왔다». 닫는 것은 그 작업이다(실측 넷이 이 꼴)."""
+    assert _codes_running(tmp_path, _adr_with("| **계기** | `Q-97` — 작업 중에 정했다 |")) == []
+
+
+def test_background_row_is_silent(tmp_path: Path) -> None:
+    assert _codes_running(tmp_path, _adr_with("| **경위** | 대기열 `Q-97` 의 작업에서 |")) == []
+
+
+def test_partial_queue_row_is_silent(tmp_path: Path) -> None:
+    """「대기열 … 일부」 — 계획서 갈래와 «같은 규칙» 이다."""
+    assert _codes_running(tmp_path, _adr_with("| **대기열** | `Q-97` 의 일부 |")) == []
+
+
+def test_bare_queue_row_still_counts(tmp_path: Path) -> None:
+    """🔴 표시가 없으면 «닫는 번호» 다 — 계획서의 「대기열」 행과 같은 뜻(ADR-0042).
+
+    넓히면 `md_to_video` ADR-0010(「대기열」 행으로 닫았다)을 놓친다.
+    """
+    out = _codes_running(tmp_path, _adr_with("| **대기열** | `Q-97` |"))
+    assert len(out) == 1 and out[0].code == "D23", out
+
+
+def test_closed_plan_reports_running_row(tmp_path: Path) -> None:
+    """계획서 갈래도 같은 두 변수를 쓴다 — 같은 결함이 있었다."""
+    docs = tmp_path / "documents"
+    (docs / "Works" / "x").mkdir(parents=True, exist_ok=True)
+    (docs / "Project_Task.md").write_bytes(TASK_RUNNING.encode("utf-8"))
+    (docs / "Works" / "x" / "work_plan.md").write_bytes(
+        PLAN.format(status="closed", cell="`Q-97` — 이 작업으로 닫는다").encode("utf-8"))
+    out = C.check_closed_queue_rows(tmp_path, docs)
+    assert len(out) == 1 and out[0].line == _line_of(TASK_RUNNING, RUNNING_ROW), out
+    assert "진행 중" in out[0].message

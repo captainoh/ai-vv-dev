@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-09-30
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-09-30** — [Phase 242](feature_task/phase_242.md)<!--r805997338926--> — `검사 D23` 이 ADR 머리글 표가 «닫지 않음» 을 밝힌 번호(「계기」·「경위」 행 · 「대기열 … 일부」)를 재지 않고, «진행 중» 번호를 그 행의 줄에 구역을 밝혀 알린다. 판 `v8.241`. `Q-290` 을 닫는다
 
 - **2026-09-26** — [Phase 241](feature_task/phase_241.md)<!--r733420890512--> — 명령줄 `--file` 이 못 찾음 · 루트 밖 · `.md` 아님을 **조용히 통과시키지 않는다**(한 줄 + exit 2) · 경로는 신선도 도구와 같은 규칙(루트 기준 먼저)으로 푼다. hook 이 쓰는 `run_one()` 은 그대로다. `Q-283` 을 닫는다
 

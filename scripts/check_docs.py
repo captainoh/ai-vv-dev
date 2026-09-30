@@ -1771,14 +1771,18 @@ def _strip_cross_repo(line: str, names_of) -> str:
     return CROSS_QUEUE_REF.sub(lambda m: "" if m.group(1) in names else m.group(0), line)
 
 
-def _live_queue_numbers(lines: list[str]) -> set[str]:
-    """`§2` 예정 표에 «지금 살아 있는» 항목 번호 (D6 · 2026-08-14).
+def _live_queue_rows(lines: list[str]) -> dict[str, tuple[int, int]]:
+    """«지금 살아 있는» 항목 번호 → (구역, 줄 번호) — `Project_Task` 의 예정 표 + 진행 중 첫 칸.
 
-    🔴 `§2` 안의 표 행만 센다 — `§1`·`§3` 에도 표가 있어 절을 안 가르면 섞인다.
+    구역 값은 `task_section_of()` 의 번호다 — 진행 중 1 · 예정 2.
+    🔴 번호와 «그 행의 자리» 를 한 번에 읽는다 (Q-290 · 2026-09-30).
+       종전에는 `D23` 이 번호는 이 함수로, 보고할 줄은 예정 표만 따로 읽어
+       진행 중 번호가 1행에 «예정에 남았다» 로 떨어졌다.
+    🔴 표 행만 센다 — 완료 구역에도 표가 있어 구역을 안 가르면 섞인다.
     """
-    live: set[str] = set()
+    rows: dict[str, tuple[int, int]] = {}
     sec = 0
-    for line in lines:
+    for i, line in enumerate(lines, 1):
         s = task_section_of(line)
         if s is not None:
             sec = s
@@ -1789,12 +1793,18 @@ def _live_queue_numbers(lines: list[str]) -> set[str]:
         if sec == 2:
             r = QUEUE_ROW.match(line)
             if r:
-                live.add(r.group(1))
+                rows.setdefault(r.group(1), (2, i))
         elif sec == 1 and line.startswith("|"):
             # 🔴 «첫 칸» 만 본다 — 첫 칸은 규격이 「작업」 으로 정한 자리다([체계 §4.14.1]<!--r402119987912-->).
             #    행 전체를 보면 `§1` 이 «남의» 죽은 번호를 가리켜도 스스로 면제된다.
-            live.update(RUNNING_REF.findall(line.split("|")[1] if "|" in line[1:] else ""))
-    return live
+            for n in RUNNING_REF.findall(line.split("|")[1] if "|" in line[1:] else ""):
+                rows.setdefault(n, (1, i))
+    return rows
+
+
+def _live_queue_numbers(lines: list[str]) -> set[str]:
+    """«지금 살아 있는» 항목 번호 (D6 · 2026-08-14) — 자리는 `_live_queue_rows` 가 갖는다."""
+    return set(_live_queue_rows(lines))
 
 
 def _task_family(docs: Path) -> list[Path]:
@@ -5917,13 +5927,21 @@ def check_record_row_keys(doc: Doc, root: Path,
                 break
     return out
 
-# ── D23 ADR 이 닫은 예정 항목이 `§2` 에 남았나 (예정 98 · 2026-08-25) ──────────
+# ── D23 판정이 난 대기열 항목이 예정·진행 중에 남았나 (예정 98 · 2026-08-25 · Q-290) ──
 #   🔴 «막으려는 경로가 도는가» 로 판정했다 — `ADR-0020` 이 세운 축이다.
 #      그 항목이 낸 검사는 경로가 안 돌아 기각됐고, 이것은 ADR 로 닫을 때마다 돈다.
 #      실측(2026-08-25): 기각형 ADR 다섯 중 «하나» 가 `§2` 에 남아 있었다(오탐 0).
 #   🔴 대리 지표다 — «기각형 낱말» 로 판정하므로 ADR 이 다른 말로 닫으면 조용하다.
 #      낱말을 넓히면 「경위: 예정 98 에서 왔다」 같은 줄까지 삼킨다.
+#   🔴 머리글 표가 «닫지 않음» 을 밝힌 번호는 재지 않는다 (Q-290 · 2026-09-30 · [체계 §4.13.1]<!--r498091526149-->).
+#      판정 낱말이 «장치 하나» 를 두고 한 말이어도 창 안의 번호를 전부 «닫힌 것» 으로 읽었다 —
+#      `triangle_game` ADR-0008 이 «진행 중» 항목을 «닫았다» 로 보고됐다.
+#      실측(세 저장소 18쌍): «다른 작업이 닫은» 다섯이 전부 작업 안의 결정이었고
+#      넷은 이미 「계기」·「경위」 행에 있었다. 이 규칙으로 ADR 이 닫은 12쌍 중 놓치는 것 0.
+#      🔴 「대기열」 행«만» 보지 않는다 — 이 저장소 ADR 73건에 그 행이 0건이라 판정이 통째로 꺼진다.
+#      🔴 «같은 줄» 로 좁히지 않는다 — 판정 낱말이 제목·「결정」 행에 있어 진짜 기각 3쌍을 놓친다.
 QUEUE_CELL = re.compile(r"^\|\s*\*{0,2}대기열\*{0,2}\s*\|")
+ADR_ORIGIN_CELL = re.compile(r"^\|\s*\*{0,2}(?:계기|경위)\*{0,2}\s*\|")
 PARTIAL = re.compile(r"(선행|부분|일부)")
 ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는다|만들지 않는다)")
 ADR_HEAD_LINES = 30
@@ -6071,14 +6089,44 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
                     "— 없으면 설계부터 (체계 §3)")]
 
 
-def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
-    """D23 판정이 난 예정 번호가 `§2` 에 살아 있다 — 근거 둘 ([체계 §4.13.1]<!--r498091526149-->).
+# D23 이 보고하는 구역 — `_live_queue_rows()` 의 구역 번호 → (이름, 할 일) (Q-290).
+D23_ZONE = {
+    1: ("진행 중", "그 작업을 닫고 이 줄을 완료로 옮긴다"),
+    2: ("예정", "이 줄을 지운다"),
+}
 
-    `§2` 에 남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다([체계 §6.2]<!--r311804512308-->).
+
+def _adr_not_closing(a: "Doc") -> set[str]:
+    """ADR 머리글 표가 «닫지 않음» 을 밝힌 번호 (Q-290 · [체계 §4.13.1]<!--r498091526149-->).
+
+    | 행 | 뜻 |
+    |---|---|
+    | 「계기」·「경위」 | 이 ADR 이 그 항목에서 «나왔다» — 닫는 것은 그 작업이다 |
+    | 「대기열」 + 「선행·부분·일부」 | 항목의 «일부» 를 정했다 — 계획서 갈래와 같은 규칙 |
+
+    🔴 표가 밝힌 관계가 30줄 창의 판정 낱말보다 «먼저» 다 — 낱말은 대리 지표이고 표는 선언이다.
+    """
+    out: set[str] = set()
+    for j in head_table_lines(a):
+        s = a.lines[j].strip()
+        origin = ADR_ORIGIN_CELL.match(s)
+        if not origin and not QUEUE_CELL.match(s):
+            continue
+        cell = s.strip("|").split("|")[1]
+        if origin or PARTIAL.search(cell):
+            out.update(QUEUE_REF.findall(cell))
+    return out
+
+
+def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
+    """D23 판정이 난 번호가 `Project_Task` 의 예정·진행 중에 살아 있다 — 근거 둘 ([체계 §4.13.1]<!--r498091526149-->).
+
+    남으면 그 항목이 **두 곳에 있다** — 한쪽이 반드시 낡는다([체계 §6.2]<!--r311804512308-->).
+    보고는 그 번호가 «있는 행» 에 낸다 — 문구가 구역을 밝힌다(Q-290).
 
     | 근거 | 무엇을 읽나 |
     |---|---|
-    | **기각** | ADR 머리 30줄의 「예정 N」 + 기각형 낱말 |
+    | **기각** | ADR 머리 30줄의 「예정 N」 + 기각형 낱말 — 머리글 표가 «닫지 않음» 을 밝힌 번호는 뺀다 |
     | **이행 완료** | `Works/*/work_plan.md` 의 「대기열」 행 + `status: closed` |
 
     🔴 규격은 처음부터 둘을 적었는데(체계 `v8.138`) 검사가 한쪽만 보았다 —
@@ -6091,24 +6139,10 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
     if not task.is_file():
         return []
     doc = load(task, root)
-    live = _live_queue_numbers(doc.lines)
+    live = _live_queue_rows(doc.lines)
     if not live:
         return []
     rel = str(task.relative_to(root)).replace(chr(92), "/")
-    rows: dict[str, int] = {}
-    sec = 0
-    for i, line in enumerate(doc.lines, 1):
-        s = task_section_of(line)
-        if s is not None:
-            sec = s
-            continue
-        if line.startswith("## "):
-            sec = 0
-            continue
-        if sec == 2:
-            m = QUEUE_ROW.match(line)
-            if m and m.group(1) not in rows:
-                rows[m.group(1)] = i
     out: list[Finding] = []
     seen: set[str] = set()
     for adr in sorted(docs_dir.rglob("Decisions/*.md")):
@@ -6126,14 +6160,18 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
         text = chr(10).join(head)
         if not ADR_VERDICT.search(text):
             continue
-        for n in set(QUEUE_REF.findall(text)):
+        for n in set(QUEUE_REF.findall(text)) - _adr_not_closing(a):
             if n not in live or n in seen:
                 continue
             seen.add(n)
+            zone, line_no = live[n]
+            where, act = D23_ZONE[zone]
             out.append(Finding(
-                "D23", rel, rows.get(n, 1),
-                f"ADR 이 닫은 항목이 §2 에 남았다 — 예정 {n} ({adr.name})",
-                "그 줄을 지운다 — 판정은 그 ADR 과 §3 완료 항목이 갖는다 (체계 §6.2)"))
+                "D23", rel, line_no,
+                f"ADR 이 닫은 항목이 {where}에 남았다 — Q-{n} ({adr.name})",
+                f"{act} — 판정은 그 ADR 과 완료 항목이 갖는다 (체계 §6.2). "
+                "그 ADR 이 항목을 닫지 않았으면 머리글 표에 관계를 밝힌다 — "
+                "「계기」·「경위」 행, 또는 「대기열」 행에 「일부」 (체계 §4.13.1)"))
     # 🔴 근거 둘째 — 닫힌 작업 계획서가 부른 번호 (2026-08-25).
     #    `feature_plan` 은 대상이 아니다 — 「대기열」 행이 0건이고 Feature 는 닫히지 않는다.
     for plan in sorted((docs_dir / "Works").glob("*/work_plan.md")):
@@ -6151,10 +6189,12 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
                 if n not in live or n in seen:
                     continue
                 seen.add(n)
+                zone, line_no = live[n]
+                where, act = D23_ZONE[zone]
                 out.append(Finding(
-                    "D23", rel, rows.get(n, 1),
-                    f"닫힌 작업이 남긴 항목이 §2 에 있다 — 예정 {n} ({plan.parent.name})",
-                    "그 줄을 지운다 — 판정은 §3 완료 항목이 갖는다 (체계 §6.2)"))
+                    "D23", rel, line_no,
+                    f"닫힌 작업이 남긴 항목이 {where}에 있다 — Q-{n} ({plan.parent.name})",
+                    f"{act} — 판정은 완료 항목이 갖는다 (체계 §6.2)"))
             break
     return out
 
@@ -7909,7 +7949,7 @@ CODE_DESC = {
     "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
     "D16": "기록 행의 절 참조에 열쇠가 없다",
     "D22": "본문의 절 참조에 열쇠가 없다",
-    "D23": "ADR 이 닫은 예정 항목이 §2 에 남았다",
+    "D23": "판정이 난 대기열 항목이 예정·진행 중에 남았다",
     "D24": "머리글 표에 «두면 안 되는» 행이 있다",
     "D25": "상위 항목이 사슬에서 멎는다 (받는 아래가 없다)",
     "D26": "시나리오 절이 규격 밖이다",

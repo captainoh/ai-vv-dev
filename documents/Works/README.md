@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-09-28
+updated: 2026-09-30
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -543,7 +543,7 @@ tag: t489237488650
 | `tag_alias_derivation` | [별명을 «사전에서만» 파생시킨다](tag_alias_derivation/walkthrough.md)<!--r184424068495--> | 2026-09-09 |
 | `tag_alias_model` | [Tag 별명 모델 개편](tag_alias_model/walkthrough.md)<!--r906416054643--> | 2026-08-21 |
 | `tag_check_axis` | [`검사 D15` 의 축을 촘촘히 한다](tag_check_axis/walkthrough.md)<!--r605033121064--> | 2026-08-21 |
-| `tag_context_lookup` | [번호 하나로 절을 여는 조회 모드](tag_context_lookup/walkthrough.md)<!--r656608979498--> | 2026-09-16 |
+| `tag_context_lookup` | [번호 하나로 절을 여는 조회 모드](tag_context_lookup/walkthrough.md)<!--r656608979498--> | 2026-09-30 |
 | `tag_cross_repo_reference` | [저장소 밖 Tag 참조를 2층으로 푼다 — 경위](tag_cross_repo_reference/walkthrough.md)<!--r999322966761--> | 2026-09-04 |
 | `tag_design_code_sync` | [Tag 설계를 코드에 맞추고 사슬을 잇는다](tag_design_code_sync/walkthrough.md)<!--r488171502475--> | 2026-08-23 |
 | `tag_dictionary_scope` | [Tag 사전이 여럿일 수 있다](tag_dictionary_scope/walkthrough.md)<!--r265828392349--> | 2026-08-18 |

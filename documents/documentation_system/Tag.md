@@ -430,7 +430,7 @@ tag: t185390181258
 | Q-261 | `403105175618` | Q-261 |  | 수동 | [entry_2026-09-15_source_key_resolution.md](../Project_Task/completed_511_540/entry_2026-09-15_source_key_resolution.md) | (파일) | 1 |
 | Q-262 | `377617960824` | Q-262 |  | 수동 | [entry_2026-09-15_test_comment_section_refs.md](../Project_Task/completed_511_540/entry_2026-09-15_test_comment_section_refs.md) | (파일) | 5 |
 | Q-263 | `603105964762` | Q-263 |  | 수동 | [entry_2026-09-26_codex_repo_agents.md](../Project_Task/completed_571_600/entry_2026-09-26_codex_repo_agents.md) | (파일) | 9 |
-| Q-264 | `280104423565` | Q-264 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
+| Q-264 | `280104423565` | Q-264 |  | 수동 | [entry_2026-09-30_tag_context_lookup.md](../Project_Task/completed_571_600/entry_2026-09-30_tag_context_lookup.md) | (파일) | 2 |
 | Q-265 | `260506670685` | Q-265 |  | 수동 | [entry_2026-09-16_session_close_repo_root.md](../Project_Task/completed_541_570/entry_2026-09-16_session_close_repo_root.md) | (파일) | 1 |
 | Q-266 | `683463640076` | Q-266 |  | 수동 | [entry_2026-09-16_visible_width.md](../Project_Task/completed_541_570/entry_2026-09-16_visible_width.md) | (파일) | 1 |
 | Q-268 | `442352980877` | Q-268 |  | 수동 | [entry_2026-09-17_subtree_split_fallback.md](../Project_Task/completed_541_570/entry_2026-09-17_subtree_split_fallback.md) | (파일) | 5 |
@@ -686,7 +686,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 627 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 628 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1053,7 +1053,7 @@ tag: t185390181258
 | completed_481_510 | `763117701959` |  |  | 수동 | [completed_481_510.md](../Project_Task/completed_481_510.md) | (파일) | 31 |
 | completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 31 |
 | completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 31 |
-| completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](../Project_Task/completed_571_600.md) | (파일) | 14 |
+| completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](../Project_Task/completed_571_600.md) | (파일) | 15 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 1 |
@@ -2201,8 +2201,9 @@ tag: t185390181258
 | tag_anchor_merge_appendix | `656461586961` |  |  | 수동 | [tag_anchor_merge_appendix.md](../Analysis/tag_anchor_merge_appendix.md) | (파일) | 4 |
 | tag_cross_repo_reference | `920694659742` |  |  | 수동 | [tag_cross_repo_reference.md](../Analysis/tag_cross_repo_reference.md) | (파일) | 15 |
 | tag_cross_repo_reference_appendix | `491520555613` |  |  | 수동 | [tag_cross_repo_reference_appendix.md](../Analysis/tag_cross_repo_reference_appendix.md) | (파일) | 3 |
-| tag_lookup_baseline | `505198819122` |  |  | 수동 | [tag_lookup_baseline.md](../Analysis/tag_lookup_baseline.md) | (파일) | 11 |
+| tag_lookup_baseline | `505198819122` |  |  | 수동 | [tag_lookup_baseline.md](../Analysis/tag_lookup_baseline.md) | (파일) | 12 |
 | tag_lookup_intervention | `482503665806` |  |  | 수동 | [tag_lookup_intervention.md](../Analysis/tag_lookup_intervention.md) | (파일) | 2 |
+| tag_lookup_verdict | `839591778551` |  |  | 수동 | [tag_lookup_verdict.md](../Analysis/tag_lookup_verdict.md) | (파일) | 5 |
 | tag_notation_probe | `120082191430` |  |  | 수동 | [tag_notation_probe.md](../Analysis/tag_notation_probe.md) | (파일) | 6 |
 | task_item_length_metric | `539127527268` |  |  | 수동 | [task_item_length_metric.md](../Analysis/task_item_length_metric.md) | (파일) | 5 |
 | templates | `822565670541` |  |  | 수동 | [templates.md](templates.md) | (파일) | 35 |
@@ -2433,7 +2434,7 @@ tag: t185390181258
 | walkthrough | `644703585724` |  |  | 수동 | [walkthrough.md](../Works/codex_subagent_visibility/walkthrough.md) | (파일) | 2 |
 | walkthrough | `648065102527` |  |  | 수동 | [walkthrough.md](../Works/indented_zone_anchors/walkthrough.md) | (파일) | 6 |
 | walkthrough | `656291868269` |  |  | 수동 | [walkthrough.md](../Works/eol_requirement/walkthrough.md) | (파일) | 5 |
-| walkthrough | `656608979498` |  |  | 수동 | [walkthrough.md](../Works/tag_context_lookup/walkthrough.md) | (파일) | 2 |
+| walkthrough | `656608979498` |  |  | 수동 | [walkthrough.md](../Works/tag_context_lookup/walkthrough.md) | (파일) | 5 |
 | walkthrough | `657352265007` |  |  | 수동 | [walkthrough.md](../Works/skill_ref_hidden_key/walkthrough.md) | (파일) | 5 |
 | walkthrough | `663322146803` |  |  | 수동 | [walkthrough.md](../Works/scenario_flow_and_sibling_alias/walkthrough.md) | (파일) | 4 |
 | walkthrough | `665588908215` |  |  | 수동 | [walkthrough.md](../Works/surface_reproducibility/walkthrough.md) | (파일) | 7 |
@@ -3120,7 +3121,7 @@ tag: t185390181258
 | work_task | `605127006307` |  |  | 수동 | [work_task.md](../Works/queue_purpose_column/work_task.md) | (파일) | 1 |
 | work_task | `605486591966` |  |  | 수동 | [work_task.md](../Works/check_code_registry_source/work_task.md) | (파일) | 1 |
 | work_task | `621123975624` |  |  | 수동 | [work_task.md](../Works/task_item_length_metric/work_task.md) | (파일) | 0 |
-| work_task | `621195992662` |  |  | 수동 | [work_task.md](../Works/tag_context_lookup/work_task.md) | (파일) | 4 |
+| work_task | `621195992662` |  |  | 수동 | [work_task.md](../Works/tag_context_lookup/work_task.md) | (파일) | 1 |
 | work_task | `623277560380` |  |  | 수동 | [work_task.md](../Works/surface_evidence_gap/work_task.md) | (파일) | 2 |
 | work_task | `626063990612` |  |  | 수동 | [work_task.md](../Works/gen_tags_multi_root/work_task.md) | (파일) | 2 |
 | work_task | `626286780964` |  |  | 수동 | [work_task.md](../Works/section_ref_recurrence/work_task.md) | (파일) | 9 |

@@ -3,6 +3,7 @@
 
 🔴 세는 규칙을 바꾸지 않는다 — 바꾸면 2026-09-16 기준선(0.21)과 견줄 수 없다.
    짝 문서: tag_lookup_baseline.md(기준선) · tag_lookup_intervention.md(개입 전후)
+            · tag_lookup_verdict.md(판정 · 2026-09-30) — 분모의 구성은 tag_lookup_composition.py 가 나눈다
 
 쓰는 법:
     python documents/Analysis/tag_lookup_measure.py [--since YYYY-MM-DD] [--sessions N]

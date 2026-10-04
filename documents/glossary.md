@@ -1,6 +1,6 @@
 ---
 type: glossary
-updated: 2026-09-26
+updated: 2026-10-04
 status: reviewed
 tag: t181968203246
 ---
@@ -35,6 +35,10 @@ tag: t181968203246
 | **transform** | 원본을 다른 형식으로 바꿔 배포하는 방식(`agents/*.md` → Codex `*.toml`) | [설계](SDD/010_SDD_deploy.md)<!--r993724034032--> |
 | **subagent**(커스텀 에이전트) | 주 세션이 따로 띄우는 보조 에이전트. Codex 는 `~/.codex/agents/<이름>.toml` **한 파일이 하나**를 정의하고, 필수 필드는 `name`·`description`·`developer_instructions` 다 | [ADR-0005](Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
 | **spawn** | 그 보조 에이전트를 **실제로 띄워** 일을 시키는 것. **목록에 보이는 것과 다른 확인**이다 — 배포는 파일로, 인식은 호출로 본다([호출로확인](Guide/verify.md)<!--r648752998348-->) | [진척](Works/codex_subagent_visibility/work_task.md)<!--r355465088519--> |
+| **`skills:` 미리 주입**(preload) | Claude subagent 정의의 `skills:` 에 적은 skill 의 **본문 전체**를 그 agent 가 뜰 때 넣어 주는 것. Skill 도구로 «부르는» 것과 다르다 — 정본을 그대로 주므로 규칙 사본이 생기지 않는다. **Codex 변환기는 이 필드를 옮기지 않는다** | [분석](Analysis/subagent_conversion_fit.md)<!--r504954306016--> |
+| **`omitClaudeMd`** | Claude subagent 가 CLAUDE.md 지침을 읽지 않게 하는 정의 필드. 작업공간 규약(계획서부터 쓴다)이 검토자에게 번지는 길을 끊는다 | [분석](Analysis/subagent_conversion_fit.md)<!--r504954306016--> |
+| **문맥 격리** | subagent 가 읽은 내용이 주 세션의 문맥(토큰)을 차지하지 않는 것. **많이 읽고 짧게 답하는 일에서만** 값을 한다 | [분석](Analysis/subagent_conversion_fit.md)<!--r504954306016--> |
+| **`doc-auditor`** | 뜻을 읽어야 아는 위반(박제 덮어쓰기 · 링크의 의미 · SSOT 중복)을 감사하려던 subagent 안. 해당 위반이 실측 0건이라 **2026-07-31 에 취소**됐다 | [ADR-0007](Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> |
 | **DO-NOT-EDIT 헤더** | 기계가 만든 산출물 맨 위에 붙이는 「직접 고치지 말라」 표시. `transform` 산출물은 전부 갖는다 | [ADR-0005](Decisions/0005_codex_agent_toml.md)<!--r855065486632--> |
 | **granularity** | 배포 단위의 잘기. `per-item` 이면 폴더 추가만으로 배포된다 | [Reference](Reference/change_contract_internals.md)<!--r259437139087--> |
 | **stale 배포물** | 원본에서 사라졌는데 배포처에 남아 있는 것. `-Prune` 이 정리한다 | [walkthrough](Works/stale_cleanup/walkthrough.md)<!--r568284025858--> |
@@ -102,6 +106,8 @@ tag: t181968203246
 - **2026-09-26 (6차)** — §2 에 **루트 표지**(root marker)를 더했다(profile_bootstrap Phase 13).
 
 - **2026-09-26 (5차)** — §5 에 **번갈아 뒤집기**(flip-flop)를 더했다(doc_procedure Phase 217).
+
+- **2026-10-04** — §1 에 **`skills:` 미리 주입** · **`omitClaudeMd`** · **문맥 격리** · **`doc-auditor`** 넷을 더했다(585차 · subagent 전환 조사).
 
 - **2026-09-26 (4차)** — §1 에 **배포 대조** · **생성기 차례** 둘을 더했다(doc_procedure Phase 216).
 

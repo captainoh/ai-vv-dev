@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-08-13
+updated: 2026-10-04
 status: reviewed
 tag: t423836016114
 ---
@@ -13,8 +13,21 @@ tag: t423836016114
 | **진입점** | [문서 지도](../README.md)<!--r230848911510--> — 어느 문서가 어디 있나 |
 | **성격** | **박제** — 2026-08-13 의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
-- **작성일**: 2026-06-13 / **갱신일**: 2026-08-13
-- **작성자**: Claude Code (Opus 5)
+> **frontmatter 필드 노후 (2026-10-04)**
+> 본문은 **그때의 사실이므로 고치지 않는다**([체계 §6.3]<!--r667619027834--> (b)). 아래 네 자리만 대조했다.
+>
+> | 본문의 표기 | 지금 | |
+> |---|---|---|
+> | [§2]<!--r867169029520--> (2) Agent 「포맷(실측)」 — `name`·`description`·`tools` | 셋은 그대로이고 **더 받는다** — `model`·`skills`(미리 주입)·`memory`·`omitClaudeMd`·`disallowedTools`·`maxTurns`·`isolation`·`effort` 등. plugin agent 는 `hooks`·`mcpServers`·`permissionMode` 를 무시한다 | 보충 |
+> | [§2]<!--r867169029520--> (2) Agent 「버전 필드 없음」 | **그대로다** | 그대로 |
+> | [§2]<!--r867169029520--> (1) Skill 「포맷(실측)」의 선택 필드 | **더 받는다** — `context: fork`·`agent`(subagent 로 실행) · `model` · `effort` · `disable-model-invocation` · `hooks` | 보충 |
+> | [§4]<!--r457459932029--> 「Skill = 온디맨드 로드 · 사전 로드 X」 | 주 세션에서는 **그대로다.** subagent 가 `skills:` 에 적은 skill 만 시작할 때 본문이 주입된다 | 예외 하나 |
+>
+> **Command([§2]<!--r867169029520--> (3))와 디렉터리 맵([§1]<!--r216860693768-->)은 대조하지 않았다** — 이 배너는 그 자리를 판정하지 않는다.
+> 근거: [subagent 전환 조사](../Analysis/subagent_conversion_fit.md)<!--r504954306016--> 의 「subagent 가 주는 것 · 못 주는 것」 — 공식 문서 sub-agents · skills (2026-10-04)
+
+- **작성일**: 2026-06-13 / **갱신일**: 2026-10-04(노후 배너만 — 본문은 2026-08-13)
+- **작성자**: Claude Code (Opus 5.5)
 - **[갱신 2026-08-13]** [claude_structure §1]<!--r216860693768--> 의 「개인 `skills`·`output-styles` 폴더 없음」과
   [claude_structure §1]<!--r216860693768-->·[claude_structure §2]<!--r867169029520--> Settings 절의 「settings.json = theme」 기술을 실측으로 갱신.
   두 폴더는 **생겼고**(스킬 8종 · 출력 스타일 1개),
@@ -167,5 +180,8 @@ tag: t423836016114
 - Level Up Coding — *A Mental Model for Claude Code: Skills, Subagents, Plugins*: https://levelup.gitconnected.com/a-mental-model-for-claude-code-skills-subagents-and-plugins-3dea9924bf05
 
 ## 변경이력
+
+- **2026-10-04** — 머리에 **frontmatter 필드 노후 배너**를 붙였다(585차 · subagent 전환 조사). 본문은 고치지 않았다.
+  머리의 작성자를 최종 수정자(Claude Code Opus 5.5)로 바꿨다 — 원 작성자는 **Claude Code (Opus 5)** 다.
 
 - **2026-09-11** — 변경이력 구역을 뒤늦게 열었다(소급 · `v8.210`).

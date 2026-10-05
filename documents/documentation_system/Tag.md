@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-10-04
+updated: 2026-10-05
 status: reviewed
 tag: t185390181258
 ---
@@ -456,6 +456,8 @@ tag: t185390181258
 | Q-288 | `676640386747` | Q-288 |  | 수동 | [entry_2026-09-28_generated_head_inherit.md](../Project_Task/completed_571_600/entry_2026-09-28_generated_head_inherit.md) | (파일) | 1 |
 | Q-289 | `787125266769` | Q-289 |  | 수동 | [entry_2026-09-28_stub_same_repo.md](../Project_Task/completed_571_600/entry_2026-09-28_stub_same_repo.md) | (파일) | 1 |
 | Q-290 | `878529094437` | Q-290 |  | 수동 | [entry_2026-09-30_d23_declared_relation.md](../Project_Task/completed_571_600/entry_2026-09-30_d23_declared_relation.md) | (파일) | 1 |
+| Q-291 | `180866696483` | Q-291 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-292 | `236579233740` | Q-292 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |

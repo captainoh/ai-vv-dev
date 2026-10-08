@@ -1722,6 +1722,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     top = max(prev)
     fresh: list[tuple[int, int]] = []          # (줄, 번호) — 새로 쓴 줄에서 거둔 «발급하지 않은» 번호
     on_lines: set[str] = set()                 # 새로 쓴 줄의 닻 — 그 사전 행은 «닫은 번호» 가 아니다
+    reissued: list[tuple[int, int]] = []       # (줄, 번호) — 이미 발급된 번호에 «새 닻»
     for i, line in enumerate(task.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip() in old_lines:
             continue                               # 커밋된 판에 같은 글자가 있다 — 새 줄이 아니다
@@ -1730,6 +1731,11 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             n = int(m.group(1))
             if n not in prev:
                 fresh.append((i, n))
+            # 🔴 이미 발급된 번호라도 «닻이 새것» 이면 이 변경에서 발급한 것이다 ([SDD_RM §21.3]<!--r234337271269--> · Q-293).
+            #    번호로만 거르면 그 줄이 판정에서 빠져 [SR-125] 의 «같거나 작은 번호» 를 못 지킨다.
+            #    닻이 같으면(옛 행을 고쳐 쓴 줄) 새 발급이 아니다 — 종전 거르기는 그대로 두고 «넓힌다».
+            elif m.group(2) not in known:
+                reissued.append((i, n))
     # 🔴 같은 변경에서 발급하고 닫은 번호는 «사전» 에서 거둔다 ([SDD_RM §21.3]<!--r234337271269--> · Q-291).
     #    예정 표 행은 닫을 때 지워져 새로 쓴 줄에 없고, 남는 흔적은 사전 행 하나다.
     #    못 보면 그 뒤에 낸 번호가 «건너뛰었다» 로 울고(오탐), 그 번호 자체가 틀려도 침묵한다(미탐).
@@ -1787,6 +1793,16 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             f"새 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
             f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
             "본문의 맨 번호로 최대를 구하면 밖 저장소의 인용이 섞인다 (SDD_RM §21)"))
+    # 🔴 «이미 발급된 번호에 새 닻» 은 «되돌아갔다» 와 가른다 — 번호는 그대로라 그 말은 틀린다.
+    #    두 번 발급한 것과 닻을 바꾼 것은 같은 얼굴이라 기계가 못 가른다 — 안내가 둘을 다 준다.
+    #    닻 수정을 빼지 않는다: 바꾸면 그 닻을 가리키던 참조가 죽는다(2026-10-08 측정 908커밋 중 1건).
+    reissue = "이미 발급된 번호에 새 닻"
+    for i, n in reissued:
+        out.append(Finding(
+            "D55", rel, i,
+            f"{reissue}을 붙였다 — Q-{n} (두 번 발급했거나 닻을 바꿨다)",
+            f"두 번 발급했으면 다음 번호 `Q-{nxt}` 로 바꾼다 — `gen_tags.py --next-queue` 가 답한다. "
+            "닻을 바꾼 것이면 옛 닻을 가리키던 참조를 확인한다 — 바꾸면 그 참조가 죽는다 (SDD_RM §21.3)"))
     # 🔴 닫은 번호는 «사전의 그 행» 에 알린다 — `Project_Task.md` 에는 그 번호의 줄이 없다.
     fix = "고치려면 이 행의 「문서명」 칸과 완료 항목이 쓰는 번호를 함께 바꾼다"
     for i, n in closed:
@@ -1798,6 +1814,13 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
                 f"{dup_note}. {fix}"))
             continue
         if n in ok:
+            continue
+        if n in prev:                              # 승계하지 않고 닻을 새로 뽑아 닫았거나 두 번 발급했다
+            out.append(Finding(
+                "D55", trel, i,
+                f"같은 변경에서 닫은 대기열 번호가 {reissue}이다 — Q-{n} (승계를 빠뜨렸거나 두 번 발급했다)",
+                "승계를 빠뜨렸으면 완료 항목의 `tag:` 를 옛 닻으로 되돌린다 — 새로 뽑으면 그 번호를 "
+                f"가리키던 참조가 죽는다. 두 번 발급했으면 다음 번호는 `Q-{nxt}` 다. {fix} (SDD_RM §21.3)"))
             continue
         how = "건너뛰었다" if n > top else "되돌아갔다"
         out.append(Finding(

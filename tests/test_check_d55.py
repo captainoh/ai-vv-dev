@@ -303,13 +303,17 @@ def test_닫은_번호가_건너뛰면_뒤의_새_줄도_운다(tmp_path):
     assert all("건너뛰었다" in f.message and "`Q-12`" in f.note for f in out)
 
 
-def test_이미_쓴_번호를_닫으면_되돌아갔다(tmp_path):
-    """옛 `Q-5` 와 새 닻이 한 번호를 나눠 가진다 — 번호로 견주면 «이미 발급됨» 에 묻힌다."""
+def test_이미_쓴_번호를_닫으면_이미_발급된_번호에_새_닻(tmp_path):
+    """옛 `Q-5` 와 새 닻이 한 번호를 나눠 가진다 — 번호로 견주면 «이미 발급됨» 에 묻힌다.
+
+    `Q-5` 는 커밋된 판에 있던 번호라 «되돌아갔다» 가 아니다 (Q-293 · SDD_RM §21.3).
+    """
     _seed(tmp_path, BASE, LF.join(_dict_row(a, n) for a, n in
                                   (("Q-5", "999999999999"),) + BASE_DICT))
     tag = _dict(tmp_path, ("Q-5", "999999999999"), *BASE_DICT, ("Q-5", "333333333333"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-5 " in out[0].message and "되돌아갔다" in out[0].message
+    assert len(out) == 1 and "Q-5 " in out[0].message
+    assert "이미 발급된 번호에 새 닻" in out[0].message and "되돌아갔다" not in out[0].message
     assert out[0].line == _line_of(tag, "333333333333")
 
 
@@ -340,13 +344,18 @@ def test_승계한_닻은_조용하다(tmp_path):
     assert _run(tmp_path) == []
 
 
-def test_승계하지_않고_닻을_새로_뽑아_닫으면_되돌아갔다(tmp_path):
-    """규격이 금한 것 — 새로 뽑으면 그 번호를 가리키던 참조가 전부 죽는다."""
+def test_승계하지_않고_닻을_새로_뽑아_닫으면_이미_발급된_번호에_새_닻(tmp_path):
+    """규격이 금한 것 — 새로 뽑으면 그 번호를 가리키던 참조가 전부 죽는다.
+
+    번호는 그대로이므로 «되돌아갔다» 는 틀린 말이다 (Q-293 · SDD_RM §21.3).
+    """
     task = _seed(tmp_path, BASE)
     _drop(task, "222222222222")
     tag = _dict(tmp_path, ("Q-10", "111111111111"), ("Q-11", "333333333333"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-11 " in out[0].message and "되돌아갔다" in out[0].message
+    assert len(out) == 1 and "Q-11 " in out[0].message
+    assert "이미 발급된 번호에 새 닻" in out[0].message and "되돌아갔다" not in out[0].message
+    assert "`tag:`" in out[0].note                  # 승계를 빠뜨린 경우의 고치는 길
     assert out[0].line == _line_of(tag, "333333333333")
 
 
@@ -379,3 +388,59 @@ def test_발급하고_닫은_뒤_다시_발급해도_검사가_받는다(tmp_pat
     _add(task, _row(n2, "444444444444"))
     assert (n1, n2) == (12, 13)
     assert _run(tmp_path) == []
+
+
+# ── 새로 쓴 줄도 «닻» 으로 가른다 (Q-293 · SDD_RM §21.3) ──────────────────────────
+def _replace(task: Path, old: str, new: str) -> None:
+    s = task.read_bytes().decode("utf-8")
+    assert old in s
+    task.write_bytes(s.replace(old, new).encode("utf-8"))
+
+
+def test_이미_발급된_번호를_새_닻으로_새_줄에_쓰면_운다(tmp_path):
+    """★ Q-293 원문 — 종전에는 «발급 번호에 없나» 로 걸러 이 줄이 판정에서 빠졌다(0건)."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(10, "777777777777"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-10 " in out[0].message
+    assert "이미 발급된 번호에 새 닻" in out[0].message
+    assert out[0].path.endswith("Project_Task.md")
+    assert out[0].line == _line_of(task, "777777777777")
+    assert "`Q-12`" in out[0].note and "참조" in out[0].note    # 두 갈래의 고치는 길을 다 준다
+
+
+def test_발급된_적_없는_작은_번호는_여전히_되돌아갔다(tmp_path):
+    """두 문구를 가르는 경계 — 커밋된 판에 «없던» 번호는 «되돌아갔다» 다."""
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(3, "777777777777"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "되돌아갔다" in out[0].message
+    assert "이미 발급된 번호에 새 닻" not in out[0].message
+
+
+def test_옛_행의_글만_고치면_조용하다(tmp_path):
+    """닻이 같으면 새 발급이 아니다 — 고쳐 쓴 줄은 «새로 쓴 줄» 이지만 판정에서 빠진다."""
+    task = _seed(tmp_path, BASE)
+    _replace(task, "| [Q-11]<!--t222222222222--> | 무엇을 한다 |",
+             "| [Q-11]<!--t222222222222--> | 무엇을 다르게 한다 |")
+    assert _run(tmp_path) == []
+
+
+def test_옛_행의_닻을_바꾸면_이미_발급된_번호에_새_닻(tmp_path):
+    """닻 수정 — 2026-10-08 측정에서 이 기준이 더 잡은 유일한 1건의 꼴이다.
+
+    번호를 지어낸 것과 같은 얼굴이라 기계는 못 가른다 — 경고에서 빼지 않는다.
+    """
+    task = _seed(tmp_path, BASE)
+    _replace(task, "<!--t222222222222-->", "<!--t999999999999-->")
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-11 " in out[0].message
+    assert "이미 발급된 번호에 새 닻" in out[0].message
+
+
+def test_옛_행의_번호를_바꾸면_종전처럼_판정한다(tmp_path):
+    """닻은 같고 번호만 바꾼 줄 — 닻 기준으로 «넓혔지» 좁히지 않았다. 종전 판정이 그대로 선다."""
+    task = _seed(tmp_path, BASE)
+    _replace(task, "[Q-11]<!--t222222222222-->", "[Q-50]<!--t222222222222-->")
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-50 " in out[0].message and "건너뛰었다" in out[0].message

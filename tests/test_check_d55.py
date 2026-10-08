@@ -35,12 +35,14 @@ def _row(n: int, num: str) -> str:
     return f"| [Q-{n}]<!--t{num}--> | 무엇을 한다 | **차단 없음** |"
 
 
-def _seed(root: Path, rows: str) -> Path:
-    """커밋된 판을 만든다 — «새로 쓴 줄» 판정의 바탕이다."""
+def _seed(root: Path, rows: str, tag_rows: str = "") -> Path:
+    """커밋된 판을 만든다 — «새로 쓴 줄» 판정의 바탕이다. `tag_rows` 를 주면 사전도 함께 커밋한다."""
     docs = root / "documents"
     docs.mkdir(parents=True, exist_ok=True)
     task = docs / "Project_Task.md"
     task.write_bytes(_task(rows).encode("utf-8"))
+    if tag_rows:
+        (docs / "Tag.md").write_bytes((tag_rows + LF).encode("utf-8"))
     _git(root, "init", "-q")
     _git(root, "config", "user.email", "t@t")
     _git(root, "config", "user.name", "t")
@@ -225,4 +227,155 @@ def test_발급_도구가_차례로_답한_번호는_검사가_받는다(tmp_pat
         got.append(n)
         _add(task, _row(n, num))
     assert got == [12, 13]                          # 도구가 작업 트리를 읽어 차례로 답했다
+    assert _run(tmp_path) == []
+
+
+# ── 같은 변경에서 발급하고 닫은 번호 (Q-291 · SDD_RM §21.3) ───────────────────────
+def _dict_row(alias: str, num: str) -> str:
+    """사전 한 행 — 생성기가 쓰는 형식 그대로다(경로 칸이 링크다)."""
+    return f"| {alias} | `{num}` | {alias} |  | 수동 | [e.md](Project_Task/e.md) | (파일) | 1 |"
+
+
+def _dict(root: Path, *rows: tuple[str, str]) -> Path:
+    """작업 트리의 사전을 쓴다 — 생성기를 돌린 뒤의 모습이다."""
+    p = root / "documents" / "Tag.md"
+    p.write_bytes((LF.join(_dict_row(a, n) for a, n in rows) + LF).encode("utf-8"))
+    return p
+
+
+def _drop(task: Path, num: str) -> None:
+    """그 닻의 예정 표 행을 지운다 — 항목을 닫은 꼴이다."""
+    s = task.read_bytes().decode("utf-8")
+    task.write_bytes(LF.join(l for l in s.split(LF) if num not in l).encode("utf-8"))
+
+
+def _line_of(path: Path, needle: str) -> int:
+    return next(i for i, l in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+                if needle in l)
+
+
+BASE_DICT = (("Q-10", "111111111111"), ("Q-11", "222222222222"))
+
+
+def test_같은_변경에서_닫은_번호_다음은_조용하다(tmp_path):
+    """★ Q-291 원문 — `Q-12` 를 발급하고 닫은 변경에서 낸 `Q-13`·`Q-14` 가 «건너뛰었다» 로 울었다."""
+    task = _seed(tmp_path, BASE)
+    _dict(tmp_path, *BASE_DICT, ("Q-12", "333333333333"),
+          ("Q-13", "444444444444"), ("Q-14", "555555555555"))
+    _add(task, _row(13, "444444444444"))
+    _add(task, _row(14, "555555555555"))
+    assert _run(tmp_path) == []
+
+
+def test_새_줄의_사전_행은_빈틈을_메우지_않는다(tmp_path):
+    """🔴 실마리를 그대로 쓰면 깨지는 자리 — 생성기를 돌린 뒤의 사전에는 새 줄의 행도 있다.
+
+    작업 트리의 번호를 발급 최대에 넣으면 `Q-14` 가 «이미 발급됨» 이 되어 아무도 울지 않는다.
+    """
+    task = _seed(tmp_path, BASE)
+    _dict(tmp_path, *BASE_DICT, ("Q-12", "333333333333"), ("Q-14", "555555555555"))
+    _add(task, _row(12, "333333333333"))
+    _add(task, _row(14, "555555555555"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-14 " in out[0].message and "건너뛰었다" in out[0].message
+    assert out[0].path.endswith("Project_Task.md")
+
+
+def test_닫은_번호가_건너뛰면_사전_행에서_운다(tmp_path):
+    """미탐 — 닫은 번호 자체가 틀렸으면 종전에는 아무도 울지 않았다."""
+    _seed(tmp_path, BASE)
+    tag = _dict(tmp_path, *BASE_DICT, ("Q-50", "333333333333"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].code == "D55"
+    assert "Q-50 " in out[0].message and "건너뛰었다" in out[0].message
+    assert out[0].path.endswith("Tag.md")
+    assert out[0].line == _line_of(tag, "333333333333")
+    assert "`Q-12`" in out[0].note
+
+
+def test_닫은_번호가_건너뛰면_뒤의_새_줄도_운다(tmp_path):
+    """두 입구가 «다음» 을 다르게 말하던 자리 — 안내는 둘 다 `Q-12` 다."""
+    task = _seed(tmp_path, BASE)
+    _dict(tmp_path, *BASE_DICT, ("Q-50", "333333333333"), ("Q-51", "444444444444"))
+    _add(task, _row(51, "444444444444"))
+    out = _run(tmp_path)
+    assert sorted(f.path.rsplit("/", 1)[-1] for f in out) == ["Project_Task.md", "Tag.md"]
+    assert all("건너뛰었다" in f.message and "`Q-12`" in f.note for f in out)
+
+
+def test_이미_쓴_번호를_닫으면_되돌아갔다(tmp_path):
+    """옛 `Q-5` 와 새 닻이 한 번호를 나눠 가진다 — 번호로 견주면 «이미 발급됨» 에 묻힌다."""
+    _seed(tmp_path, BASE, LF.join(_dict_row(a, n) for a, n in
+                                  (("Q-5", "999999999999"),) + BASE_DICT))
+    tag = _dict(tmp_path, ("Q-5", "999999999999"), *BASE_DICT, ("Q-5", "333333333333"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-5 " in out[0].message and "되돌아갔다" in out[0].message
+    assert out[0].line == _line_of(tag, "333333333333")
+
+
+def test_닫은_번호와_새_줄이_같은_번호면_새_줄이_운다(tmp_path):
+    """닫은 쪽은 완료 항목·색인이 이미 그 번호를 쓴다 — 번호만 바꾸면 되는 쪽이 운다."""
+    task = _seed(tmp_path, BASE)
+    tag = _dict(tmp_path, *BASE_DICT, ("Q-12", "333333333333"), ("Q-12", "444444444444"))
+    _add(task, _row(12, "444444444444"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    assert out[0].path.endswith("Project_Task.md")
+    assert f"사전 줄 {_line_of(tag, '333333333333')}" in out[0].message
+
+
+def test_닫은_번호끼리_같으면_둘째_사전_행이_운다(tmp_path):
+    _seed(tmp_path, BASE)
+    tag = _dict(tmp_path, *BASE_DICT, ("Q-12", "333333333333"), ("Q-12", "444444444444"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "두 번" in out[0].message
+    assert out[0].line == _line_of(tag, "444444444444")
+
+
+def test_승계한_닻은_조용하다(tmp_path):
+    """정상 마감 — 커밋된 판의 예정 표에 있던 닻이 완료 항목으로 옮겨 갔다."""
+    task = _seed(tmp_path, BASE)
+    _drop(task, "222222222222")
+    _dict(tmp_path, *BASE_DICT)
+    assert _run(tmp_path) == []
+
+
+def test_승계하지_않고_닻을_새로_뽑아_닫으면_되돌아갔다(tmp_path):
+    """규격이 금한 것 — 새로 뽑으면 그 번호를 가리키던 참조가 전부 죽는다."""
+    task = _seed(tmp_path, BASE)
+    _drop(task, "222222222222")
+    tag = _dict(tmp_path, ("Q-10", "111111111111"), ("Q-11", "333333333333"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-11 " in out[0].message and "되돌아갔다" in out[0].message
+    assert out[0].line == _line_of(tag, "333333333333")
+
+
+def test_옛_닻에_뒤늦게_Q_번호를_적어도_조용하다(tmp_path):
+    """닫을 때 빠뜨린 사람 칸을 나중에 채운 것 — 닻이 커밋된 판에 있었으므로 새 발급이 아니다."""
+    _seed(tmp_path, BASE, LF.join(_dict_row(a, n) for a, n in
+                                  (("entry_x", "888888888888"),) + BASE_DICT))
+    _dict(tmp_path, ("Q-9", "888888888888"), *BASE_DICT)
+    assert _run(tmp_path) == []
+
+
+def test_사전을_읽는_법은_두_입구가_한_벌이다():
+    """[SDD_RM §21] 첫머리 — 행을 가르는 규칙이 둘이면 한 입구만 «발급됨» 으로 세는 행이 생긴다.
+
+    2026-10-08 재현에서 경로 링크가 없는 행을 검사 입구만 읽었다.
+    """
+    import gen_tags as G
+    assert G.DICT_FULL is C.DICT_FULL
+    assert G.QUEUE_ALIAS is C.QUEUE_ALIAS
+
+
+def test_발급하고_닫은_뒤_다시_발급해도_검사가_받는다(tmp_path):
+    """★ 두 입구의 불변식을 «닫기» 까지 넓힌다 — 조회가 답한 번호를 차례로 적으면 검사는 조용하다."""
+    task = _seed(tmp_path, BASE)
+    n1 = _next_queue(tmp_path)
+    _add(task, _row(n1, "333333333333"))
+    _drop(task, "333333333333")                     # 같은 변경에서 닫았다
+    _dict(tmp_path, *BASE_DICT, (f"Q-{n1}", "333333333333"))
+    n2 = _next_queue(tmp_path)
+    _add(task, _row(n2, "444444444444"))
+    assert (n1, n2) == (12, 13)
     assert _run(tmp_path) == []

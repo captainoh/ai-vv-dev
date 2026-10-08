@@ -1641,8 +1641,16 @@ QUEUE_ROW = re.compile(r"^\|\s*\**(?:\[\s*\bQ-)?(\d+)\]?\**")   # `§2` 예정 �
 #   🔴 정적 상태로는 위반이 보이지 않는다 — 예정 표의 번호는 전부 닻을 가지므로
 #      그 최대가 발급 최대를 넘는 일이 «정의상» 없다. 어긋남은 «새 행을 쓰는 순간» 에만 있다.
 #      그래서 커밋된 판을 함께 읽는다([SDD_RM §21.3]<!--r234337271269-->).
-QUEUE_ANCHOR = re.compile(r"\[Q-(\d+)\]<!--t\d{12,}-->")
-QUEUE_DICT_ROW = re.compile(r"^\|\s*Q-(\d+)\s*\|")
+QUEUE_ANCHOR = re.compile(r"\[Q-(\d+)\]<!--t(\d{12,})-->")
+# 사전 한 행 — 별명 · 번호 · (문서명 · auto) · 파일 링크 · 절
+# 🔴 «정본» 이다 — `gen_tags.py` 가 여기서 가져다 쓴다 ([DD-RM-57]<!--r722696399683--> · Q-291).
+#    두 입구가 사전 행을 다른 규칙으로 가르면 한 입구만 «발급됨» 으로 세는 행이 생긴다 —
+#    검사 입구가 `| Q-n |` 첫 칸만 보던 동안 경로 링크가 없는 행을 혼자 읽었다(2026-10-08 재현).
+DICT_FULL = re.compile(
+    r"^\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|"
+    # 🔴 사람 칸이 «둘»(v2)일 수도 «셋»(v3)일 수도 있다 — 개수를 박지 않는다.
+    r"(?:[^|]*\|){2,3}?\s*\[[^\]]*\]\((?P<path>[^)\s]+)\)\s*\|\s*(?P<sec>[^|]*?)\s*\|")
+QUEUE_ALIAS = re.compile(r"^Q-(\d+)$")
 QUEUE_FILES = ("Project_Task.md", "Tag.md")
 
 
@@ -1661,16 +1669,38 @@ def _git_show(root: Path, rel: str) -> str | None:
 def _queue_numbers(text: str) -> set[int]:
     """그 글에서 «발급한» 번호를 거둔다 — 절 닻과 사전 행. 맨 번호는 세지 않는다."""
     out = {int(m.group(1)) for m in QUEUE_ANCHOR.finditer(text)}
+    out |= {n for _, n, _ in _queue_dict_rows(text)}
+    return out
+
+
+def _queue_dict_rows(text: str) -> list[tuple[int, int, str]]:
+    """사전에서 별명이 `Q-n` 인 행 — (줄, 번호, 닻). 조회 입구(`gen_tags.queue_issued`)와 같은 읽기다."""
+    out: list[tuple[int, int, str]] = []
+    for i, line in enumerate(text.split("\n"), 1):
+        m = DICT_FULL.match(line)
+        q = QUEUE_ALIAS.match(m["alias"].strip()) if m else None
+        if q:
+            out.append((i, int(q.group(1)), m["num"]))
+    return out
+
+
+def _known_anchors(text: str) -> set[str]:
+    """그 글에 있는 닻 번호 — 예정 표의 절 닻과 사전 행 «전부». 별명은 묻지 않는다.
+
+    🔴 별명을 물으면 닫을 때 빠뜨린 `Q-n` 을 뒤늦게 적은 것이 «새 발급» 이 된다 ([SDD_RM §21.3]<!--r234337271269-->).
+    """
+    out = {m.group(2) for m in QUEUE_ANCHOR.finditer(text)}
     for line in text.split("\n"):
-        m = QUEUE_DICT_ROW.match(line)
+        m = DICT_FULL.match(line)
         if m:
-            out.add(int(m.group(1)))
+            out.add(m["num"])
     return out
 
 
 def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     """D55 새 대기열 번호가 «이 저장소가 발급한 것» 다음인가.
 
+    보는 자리는 둘이다 — 예정 표에 «새로 쓴 줄» 과, 사전에 «새로 생긴 `Q-n` 닻»(같은 변경에서 발급하고 닫은 번호).
     🔴 이미 적혀 있던 번호에서는 침묵한다 — 그때의 사실이다(작업 원칙 WP-21).
     🔴 git 이 답하지 못하면 판정하지 않는다 — 줄 전부를 새 것으로 치면 누적이 쏟아진다.
     """
@@ -1681,28 +1711,44 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     olds = [_git_show(root, r) for r in rels]
     if any(o is None for o in olds):
         return []                                  # 판정하지 않는다
-    prev = set()
+    prev: set[int] = set()
+    known: set[str] = set()                    # 커밋된 판에 «있던» 닻 — 별명이 무엇이든
     for o in olds:
         prev |= _queue_numbers(o)
+        known |= _known_anchors(o)
     if not prev:
         return []                                  # 거둘 것이 없으면 «없다» 가 아니라 «안 보인다»
     old_lines = {l.strip() for l in olds[0].split("\n") if l.strip()}
     top = max(prev)
     fresh: list[tuple[int, int]] = []          # (줄, 번호) — 새로 쓴 줄에서 거둔 «발급하지 않은» 번호
+    on_lines: set[str] = set()                 # 새로 쓴 줄의 닻 — 그 사전 행은 «닫은 번호» 가 아니다
     for i, line in enumerate(task.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip() in old_lines:
             continue                               # 커밋된 판에 같은 글자가 있다 — 새 줄이 아니다
         for m in QUEUE_ANCHOR.finditer(line):
+            on_lines.add(m.group(2))
             n = int(m.group(1))
             if n not in prev:
                 fresh.append((i, n))
+    # 🔴 같은 변경에서 발급하고 닫은 번호는 «사전» 에서 거둔다 ([SDD_RM §21.3]<!--r234337271269--> · Q-291).
+    #    예정 표 행은 닫을 때 지워져 새로 쓴 줄에 없고, 남는 흔적은 사전 행 하나다.
+    #    못 보면 그 뒤에 낸 번호가 «건너뛰었다» 로 울고(오탐), 그 번호 자체가 틀려도 침묵한다(미탐).
+    # 🔴 «번호» 로 가르지 않는다 — 커밋된 판의 번호와 견주면 이미 쓴 번호를 다시 닫은 것이 묻히고,
+    #    작업 트리의 번호를 최대에 넣으면 생성기를 돌린 뒤의 사전에 새 줄의 행도 있어 새 번호가 전부 묻힌다.
+    tag = docs_dir / QUEUE_FILES[1]
+    closed: list[tuple[int, int]] = []         # (사전 줄, 번호)
+    if tag.is_file():
+        for i, n, num in _queue_dict_rows(tag.read_text(encoding="utf-8")):
+            if num not in known and num not in on_lines:
+                closed.append((i, n))
     # 🔴 한 변경에서 여럿을 내면 «이어진 만큼» 받는다 ([SDD_RM §21.3]<!--r234337271269--> · Q-276).
     #    발급 도구(`--next-queue`)는 작업 트리를 읽어 하나씩 답하고 이 검사는 커밋된 판과 견준다 —
     #    «+ 1 하나» 만 받으면 도구가 차례로 답한 둘째 번호가 «건너뛰었다» 로 읽혔다(2026-09-22 실물).
     # 🔴 되돌아간 번호(≤ 발급 최대)는 이어짐 판정에서 뗀다 — 정렬하면 맨 앞에 와서 뒤를 다 막는다.
+    # 🔴 닫은 번호도 함께 든다 — 이어지면 그 뒤에 낸 번호의 빈틈을 메운다.
     ok: set[int] = set()
     nxt = top + 1
-    for n in sorted({n for _, n in fresh if n > top}):
+    for n in sorted({n for _, n in fresh + closed if n > top}):
         if n != nxt:
             break                                  # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
         ok.add(n)
@@ -1710,24 +1756,28 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     # 🔴 같은 번호를 두 줄에 쓰면 «둘째 줄부터» 운다 ([SDD_RM §21.3]<!--r234337271269--> · Q-277).
     #    이어짐 판정은 번호를 집합으로 다뤄 중복을 함께 받는다 — 그래서 따로 센다.
     #    처음 줄은 이어짐 판정에 맡긴다. 되돌아간 번호(≤ 발급 최대)는 이미 줄마다 우므로 뗀다.
-    first: dict[int, int] = {}
-    dup: dict[int, int] = {}                   # 둘째 이후 줄 → 먼저 쓴 줄
-    for i, n in fresh:
+    #    🔴 닫은 번호를 «먼저» 센다 — 새로 쓴 줄과 겹치면 새로 쓴 줄이 운다.
+    #       닫은 쪽은 완료 항목·색인이 이미 그 번호를 쓰고, 열린 줄은 번호만 바꾸면 된다.
+    first: dict[int, tuple[str, int]] = {}     # 번호 → (자리, 줄) — 자리는 "사전" | "줄"
+    dup: dict[tuple[str, int], tuple[str, int]] = {}   # 둘째 이후 → 먼저 쓴 곳
+    for where, i, n in [("사전", i, n) for i, n in closed] + [("줄", i, n) for i, n in fresh]:
         if n <= top:
             continue
         if n in first:
-            dup[i] = first[n]
+            dup[(where, i)] = first[n]
         else:
-            first[n] = i
+            first[n] = (where, i)
     rel = str(task.relative_to(root)).replace(os.sep, "/")
+    trel = str(tag.relative_to(root)).replace(os.sep, "/")
+    dup_note = (f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
+                "한 번호를 두 항목이 나눠 가지면 닫을 때 닻 승계가 한쪽만 된다 (SDD_RM §21.3)")
     out: list[Finding] = []
     for i, n in fresh:
-        if i in dup:
+        if ("줄", i) in dup:
+            src, at = dup[("줄", i)]
+            was = f"먼저 쓴 줄 {at}" if src == "줄" else f"같은 변경에서 닫은 번호 · 사전 줄 {at}"
             out.append(Finding(
-                "D55", rel, i,
-                f"같은 대기열 번호를 두 번 발급했다 — Q-{n} (먼저 쓴 줄 {dup[i]})",
-                f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
-                "한 번호를 두 항목이 나눠 가지면 닫을 때 닻 승계가 한쪽만 된다 (SDD_RM §21.3)"))
+                "D55", rel, i, f"같은 대기열 번호를 두 번 발급했다 — Q-{n} ({was})", dup_note))
             continue
         if n in ok:
             continue
@@ -1737,6 +1787,24 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             f"새 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
             f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
             "본문의 맨 번호로 최대를 구하면 밖 저장소의 인용이 섞인다 (SDD_RM §21)"))
+    # 🔴 닫은 번호는 «사전의 그 행» 에 알린다 — `Project_Task.md` 에는 그 번호의 줄이 없다.
+    fix = "고치려면 이 행의 「문서명」 칸과 완료 항목이 쓰는 번호를 함께 바꾼다"
+    for i, n in closed:
+        if ("사전", i) in dup:
+            out.append(Finding(
+                "D55", trel, i,
+                f"같은 대기열 번호를 두 번 발급했다 — Q-{n} "
+                f"(같은 변경에서 닫은 번호 · 먼저 쓴 사전 줄 {dup[('사전', i)][1]})",
+                f"{dup_note}. {fix}"))
+            continue
+        if n in ok:
+            continue
+        how = "건너뛰었다" if n > top else "되돌아갔다"
+        out.append(Finding(
+            "D55", trel, i,
+            f"같은 변경에서 닫은 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
+            f"다음 번호는 `Q-{nxt}` 이다 — 그 번호는 예정 표에서 지워져 사전 행으로만 남았다. "
+            f"{fix} (SDD_RM §21.3)"))
     return out
 
 

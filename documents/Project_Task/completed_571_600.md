@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-04
+updated: 2026-10-08
 status: reviewed
 tag: t353869571629
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 586 | 2026-10-08 | [`검사 D55` 가 같은 변경에서 발급하고 닫은 대기열 번호를 판정하게 했다(판 `v8.242`)](completed_571_600/entry_2026-10-08_d55_closed_in_change.md)<!--r180866696483--> | — |
 | 585 | 2026-10-04 | [skill·검사기·외부 검토기를 subagent 로 바꿀지 조사하고 «바꾸지 않는다» 로 판정했다](completed_571_600/entry_2026-10-04_subagent_conversion_fit.md)<!--r478738587977--> | — |
 | 584 | 2026-09-30 | [번호로 절을 여는 조회 모드의 배치 실험을 판정하고 작업을 닫았다](completed_571_600/entry_2026-09-30_tag_context_lookup.md)<!--r280104423565--> | — |
 | 583 | 2026-09-30 | [`검사 D23` 이 닫히지 않은 대기열 항목을 «닫혔다» 로 보고하지 않게 했다(판 `v8.241`)](completed_571_600/entry_2026-09-30_d23_declared_relation.md)<!--r878529094437--> | — |

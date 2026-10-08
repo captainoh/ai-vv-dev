@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-30
+updated: 2026-10-08
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-08** — [Phase 243](feature_task/phase_243.md)<!--r414428010192--> — `검사 D55` 가 같은 변경에서 발급하고 닫은 대기열 번호를 사전(`Tag.md`)에 «새로 생긴 닻» 으로 거두어 판정한다 — 그 뒤 번호의 오탐과 닫은 번호 자체의 미탐을 함께 고쳤다. 사전 행 정규식을 이 검사기가 정본으로 갖고 `gen_tags.py` 가 가져다 쓴다. 판 `v8.242`
 
 - **2026-09-30** — [Phase 242](feature_task/phase_242.md)<!--r805997338926--> — `검사 D23` 이 ADR 머리글 표가 «닫지 않음» 을 밝힌 번호(「계기」·「경위」 행 · 「대기열 … 일부」)를 재지 않고, «진행 중» 번호를 그 행의 줄에 구역을 밝혀 알린다. 판 `v8.241`. `Q-290` 을 닫는다
 

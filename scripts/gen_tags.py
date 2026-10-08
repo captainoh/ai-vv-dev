@@ -384,11 +384,9 @@ def find_dicts(base: Path) -> list[Path]:
 #      파일로 가르면 한 항목이 사전 전체의 판정을 뒤집어 자기 항목까지 실린다.
 EXT_INDEX = "Tag_external.md"
 
-# 사전 한 행 — 별명 · 번호 · (문서명 · auto) · 파일 링크 · 절
-DICT_FULL = re.compile(
-    r"^\|\s*(?P<alias>[^|]+?)\s*\|\s*`(?P<num>\d{12,})`\s*\|"
-    # 🔴 사람 칸이 «둘»(v2)일 수도 «셋»(v3)일 수도 있다 — 개수를 박지 않는다.
-    r"(?:[^|]*\|){2,3}?\s*\[[^\]]*\]\((?P<path>[^)\s]+)\)\s*\|\s*(?P<sec>[^|]*?)\s*\|")
+# 사전 한 행 — 정본은 `check_docs.py` 다. 검사 입구(`검사 D55`)와 «한 벌» 이어야 한다
+#   ([DD-RM-57]<!--r722696399683--> · Q-291) — 사본을 두면 조회가 답한 번호에 검사가 운다.
+from check_docs import DICT_FULL, QUEUE_ALIAS  # noqa: E402
 
 
 def spec_dict() -> Path:
@@ -555,7 +553,7 @@ def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
 # ── 조회 — 번호 하나로 절을 연다 ([SDD_tag_tool §14]<!--r166118996311--> · `DD-TT-12`) ──────
 #   🔴 `--resolve` 를 «넓히지» 않고 모드를 더한다 — 저쪽 출력을 바꾸면 그것을 읽는 자리가 깨진다.
 # ── 대기열 번호 — 발급 최대를 «닻» 으로 구한다 ([SDD_RM §21.1]<!--r494142582099--> · `DD-RM-57`) ──
-QUEUE_ALIAS = re.compile(r"^Q-(\d+)$")
+#   `QUEUE_ALIAS` 는 `check_docs.py` 에서 가져온다 — 사전 행 정규식과 함께 «한 벌» 이다.
 
 
 def queue_issued(root: Path, anchors: list[dict]) -> list[tuple[int, dict]]:

@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-08 | `v8.244` | [`검사 D23` 이 밖 저장소의 대기열 번호를 뗀다](Changelog/change_log_2026-10-08_v8.244_d23_cross_repo.md)<!--r454764195263--> | 042_non_chain.md §4.13.1<!--r612974380513--> 의 D23 서술 · 051_checks.md §5.6<!--r111260224460--> 의 D23 행 · `scripts/check_docs.py` 의 `check_closed_queue_rows()`·`_adr_not_closing()` |
 | 2026-10-08 | `v8.243` | [`검사 D55` 가 이미 발급된 번호에 새 닻을 붙인 줄을 짚는다](Changelog/change_log_2026-10-08_v8.243_d55_reissued_anchor.md)<!--r240294871760--> | 051_checks.md §5.6<!--r111260224460--> 의 D55 행 · `scripts/check_docs.py` 의 `check_queue_issue()` |
 | 2026-10-08 | `v8.242` | [`검사 D55` 가 같은 변경에서 발급하고 닫은 대기열 번호를 판정한다](Changelog/change_log_2026-10-08_v8.242_d55_closed_in_change.md)<!--r575767236891--> | 051_checks.md §5.6<!--r111260224460--> 의 D55 행 · `scripts/check_docs.py` 의 `check_queue_issue()` · `scripts/gen_tags.py` 가 사전 행 정규식을 가져오는 자리 |
 | 2026-09-30 | `v8.241` | [`검사 D23` 이 ADR 머리글 표가 밝힌 관계를 따르고, «진행 중» 을 그 줄에 알린다](Changelog/change_log_2026-09-30_v8.241_d23_declared_relation.md)<!--r265834125365--> | `042_non_chain.md` 의 [판정후삭제]<!--r612974380513--> — `검사 D23` 서술을 이 절로 되돌리고 규칙 둘을 더했다 · `051_checks.md` 의 [검사목록]<!--r111260224460--> D23 행 · `980_glossary.md` 한 행(«닫지 않음 선언») · `scripts/check_docs.py` 의 D23 · `doc-verify` 3절 D23 행 |

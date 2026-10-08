@@ -6187,7 +6187,7 @@ D23_ZONE = {
 }
 
 
-def _adr_not_closing(a: "Doc") -> set[str]:
+def _adr_not_closing(a: "Doc", names_of) -> set[str]:
     """ADR 머리글 표가 «닫지 않음» 을 밝힌 번호 (Q-290 · [체계 §4.13.1]<!--r498091526149-->).
 
     | 행 | 뜻 |
@@ -6196,6 +6196,7 @@ def _adr_not_closing(a: "Doc") -> set[str]:
     | 「대기열」 + 「선행·부분·일부」 | 항목의 «일부» 를 정했다 — 계획서 갈래와 같은 규칙 |
 
     🔴 표가 밝힌 관계가 30줄 창의 판정 낱말보다 «먼저» 다 — 낱말은 대리 지표이고 표는 선언이다.
+    🔴 밖 저장소의 번호는 뗀다 (Q-292) — 안 떼면 밖 번호가 이 저장소의 같은 번호를 판정에서 «빼 버린다».
     """
     out: set[str] = set()
     for j in head_table_lines(a):
@@ -6203,7 +6204,7 @@ def _adr_not_closing(a: "Doc") -> set[str]:
         origin = ADR_ORIGIN_CELL.match(s)
         if not origin and not QUEUE_CELL.match(s):
             continue
-        cell = s.strip("|").split("|")[1]
+        cell = _strip_cross_repo(s.strip("|").split("|")[1], names_of)
         if origin or PARTIAL.search(cell):
             out.update(QUEUE_REF.findall(cell))
     return out
@@ -6236,6 +6237,14 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
     rel = str(task.relative_to(root)).replace(chr(92), "/")
     out: list[Finding] = []
     seen: set[str] = set()
+    # 🔴 밖 저장소의 번호는 «세 자리 모두» 뗀다 ([SDD_RM §2.3]<!--r132571989905--> · Q-292).
+    #    같은 «번호가 살아 있나» 를 묻는 `D6` 이 `v8.236` 부터 떼고 있었다 — 같은 함수를 쓴다.
+    #    이름은 «그 꼴이 나올 때만» 한 번 모은다 — 작업공간을 매번 훑지 않는다(D6 과 같다).
+    _names: list[set[str]] = []
+    def names_of() -> set[str]:
+        if not _names:
+            _names.append(_sibling_repo_names(root))
+        return _names[0]
     for adr in sorted(docs_dir.rglob("Decisions/*.md")):
         a = load(adr, root)
         # 🔴 «크기» 를 frontmatter «뒤» 부터 센다 (Q-226 · 2026-09-08).
@@ -6251,7 +6260,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
         text = chr(10).join(head)
         if not ADR_VERDICT.search(text):
             continue
-        for n in set(QUEUE_REF.findall(text)) - _adr_not_closing(a):
+        for n in set(QUEUE_REF.findall(_strip_cross_repo(text, names_of))) - _adr_not_closing(a, names_of):
             if n not in live or n in seen:
                 continue
             seen.add(n)
@@ -6276,7 +6285,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
             cell = line.strip().strip("|").split("|")[1]
             if PARTIAL.search(cell):
                 break                      # 한 항목의 «일부» 다 — 그 번호는 살아 있어야 한다
-            for n in QUEUE_REF.findall(cell):
+            for n in QUEUE_REF.findall(_strip_cross_repo(cell, names_of)):
                 if n not in live or n in seen:
                     continue
                 seen.add(n)

@@ -227,3 +227,63 @@ def test_closed_plan_reports_running_row(tmp_path: Path) -> None:
     out = C.check_closed_queue_rows(tmp_path, docs)
     assert len(out) == 1 and out[0].line == _line_of(TASK_RUNNING, RUNNING_ROW), out
     assert "진행 중" in out[0].message
+
+
+# ── 밖 저장소의 번호를 뗀다 — 세 자리 모두 (Q-292 · 2026-10-08) ─────────────────
+#   실물: `triangle_game` 의 닫힌 계획서 «대기열» 칸 *«발원은 `ai_agent_skills` 의 `Q-288`»* 이
+#   그 저장소의 `Q-288` 을 «닫힌 작업이 남긴 항목» 으로 짚었다(2026-10-05).
+#   🔴 작업공간을 `tmp_path` «안» 에 만든다 — 부모를 쓰면 다른 시험의 폴더가 형제로 잡힌다.
+def _ws(tmp: Path) -> tuple[Path, Path]:
+    root = tmp / "this_repo"
+    docs = root / "documents"
+    (tmp / "triangle_game" / "documents").mkdir(parents=True)   # 나란한 저장소
+    (tmp / "not_a_repo").mkdir()                                # documents/ 가 없다
+    (docs / "Works" / "x").mkdir(parents=True)
+    (docs / "Decisions").mkdir(parents=True)
+    (docs / "Project_Task.md").write_bytes(TASK.encode("utf-8"))
+    return root, docs
+
+
+def _ws_plan(tmp: Path, cell: str) -> list:
+    root, docs = _ws(tmp)
+    (docs / "Works" / "x" / "work_plan.md").write_bytes(
+        PLAN.format(status="closed", cell=cell).encode("utf-8"))
+    return C.check_closed_queue_rows(root, docs)
+
+
+def _ws_adr(tmp: Path, adr: str) -> list:
+    root, docs = _ws(tmp)
+    (docs / "Decisions" / "0041_x.md").write_bytes(adr.encode("utf-8"))
+    return C.check_closed_queue_rows(root, docs)
+
+
+def test_sibling_repo_number_in_closed_plan_is_silent(tmp_path: Path) -> None:
+    """★ Q-292 원문 — 둘째 근거(닫힌 계획서 «대기열» 칸)."""
+    assert _ws_plan(tmp_path, "없다 — 판 이행이다. 발원은 `triangle_game` 의 `Q-98`") == []
+
+
+def test_sibling_repo_number_in_adr_head_is_silent(tmp_path: Path) -> None:
+    """첫째 근거(ADR 머리) — 대기열 원문이 «보지 않았다» 고 한 자리. 실물은 ADR-0041 의 꼴이다."""
+    adr = (HEAD + "# 0041 — 장치를 두지 않는다\n\n"
+           "| **결정** | **두지 않는다.** `triangle_game` 의 `Q-98` 이 쓴 방식과 같다 |\n")
+    assert _ws_adr(tmp_path, adr) == []
+
+
+def test_sibling_number_in_origin_row_does_not_hide_own_number(tmp_path: Path) -> None:
+    """🔴 반대 방향 — 「계기」 행의 밖 번호가 이 저장소의 같은 번호를 판정에서 «빼 버렸다»."""
+    adr = (HEAD + "# 0020 — 검사를 두지 않는다\n\n| 항목 | 내용 |\n|---|---|\n"
+           "| **계기** | `triangle_game` 의 `Q-98` 에서 본 일 |\n"
+           "| **결정** | **두지 않는다.** 예정 98 이 낸 후보를 만들지 않는다 |\n")
+    out = _ws_adr(tmp_path, adr)
+    assert len(out) == 1 and out[0].code == "D23" and "98" in out[0].message, out
+
+
+def test_own_repo_name_still_counts(tmp_path: Path) -> None:
+    """자기 이름을 밝혀도 자기 번호다 — `검사 D6` 과 같은 규칙."""
+    out = _ws_plan(tmp_path, "`this_repo` 의 `Q-98` — 이 작업으로 닫는다")
+    assert len(out) == 1 and out[0].code == "D23", out
+
+
+def test_unknown_repo_name_still_counts(tmp_path: Path) -> None:
+    """재료가 없을 때 조용해지는 쪽을 고르지 않는다 — 작업공간에 없는 이름 · `documents/` 없는 폴더."""
+    assert len(_ws_plan(tmp_path, "`nowhere` 의 `Q-98` — 이 작업으로 닫는다")) == 1

@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-10-08
+updated: 2026-10-09
 status: reviewed
 tag: t185390181258
 ---
@@ -459,6 +459,7 @@ tag: t185390181258
 | Q-291 | `180866696483` | Q-291 |  | 수동 | [entry_2026-10-08_d55_closed_in_change.md](../Project_Task/completed_571_600/entry_2026-10-08_d55_closed_in_change.md) | (파일) | 1 |
 | Q-292 | `236579233740` | Q-292 |  | 수동 | [entry_2026-10-08_d23_cross_repo.md](../Project_Task/completed_571_600/entry_2026-10-08_d23_cross_repo.md) | (파일) | 1 |
 | Q-293 | `471188028029` | Q-293 |  | 수동 | [entry_2026-10-08_d55_reissued_anchor.md](../Project_Task/completed_571_600/entry_2026-10-08_d55_reissued_anchor.md) | (파일) | 1 |
+| Q-294 | `869629709196` | Q-294 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-3 | `241751139806` | Q-3 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |

@@ -5285,6 +5285,18 @@ UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없
 HEADER_LINES = 40
 
 
+def _head_window(doc: Doc) -> list[str]:
+    """머리글 구역 창 — frontmatter «다음 줄» 부터 `HEADER_LINES` 줄 (Q-294 · 2026-10-09).
+
+    🔴 파일 첫 줄부터 세지 «않는다» — frontmatter 가 길면 머리글 표의 `상위` 행이 창 밖으로 밀려
+       «상위 링크 표기 없음» 으로 운다(실물: `triangle_game` 의 `SDD/020_SDD_Auth.md` · 41번째 줄).
+    🔴 머리글 표 구역으로 좁히지 «않는다» — 인용(`>`) 줄의 라벨과 «상위 없음» 산문을 받아 주던 자리를 잃는다.
+       `검사 D23` 의 ADR 창(`Q-226`)과 같은 꼴이다 — 새 규칙이 아니라 합류다.
+    """
+    off = doc.fm_end + 1 if doc.fm_end else 0      # frontmatter 가 없으면(`fm_end` 0) 첫 줄부터 — 종전과 같다
+    return doc.lines[off:off + HEADER_LINES]
+
+
 def _is_entry(doc: Doc) -> bool:
     """그 문서가 «진입점» 을 선언했나 — `sdd_top` 이 하던 일을 받는다 (v8.184)."""
     return (doc.frontmatter.get("entrypoint") or "").strip() in ("file", "directory")
@@ -5332,8 +5344,9 @@ def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
     is_leaf = kind == "phase"
     if not (is_chain or is_leaf) and (doc.name not in PLAN_NAMES or not (is_works or is_tool_impl)):
         return []
-    head = "\n".join(doc.lines[:HEADER_LINES])
-    if any(UPSTREAM_LABEL.match(l) for l in doc.lines[:HEADER_LINES]):
+    window = _head_window(doc)
+    head = "\n".join(window)
+    if any(UPSTREAM_LABEL.match(l) for l in window):
         return []
     if UPSTREAM_NONE.search(head):
         return []                                  # 「없다」를 밝힌 것도 규격을 지킨 것이다
@@ -5441,7 +5454,7 @@ def check_chain(doc: Doc, root: Path = None,
                                "(체계 §4.4.2 · v8.145)"))
     # 🔴 「형태」 판정은 «진입점 선언» 이 연다 (v8.184) — 종전에는 `type: sdd_top` 이었다.
     if kind == "sdd" and _is_entry(doc) and not items:
-        form = next((m for m in (FORM_ROW.match(l) for l in doc.lines[:HEADER_LINES]) if m), None)
+        form = next((m for m in (FORM_ROW.match(l) for l in _head_window(doc)) if m), None)
         if form and "사슬형" in form.group(1):
             out.append(Finding("D10", doc.rel, 1,
                                "사슬형 `SDD_Top` 인데 implements 가 없다",

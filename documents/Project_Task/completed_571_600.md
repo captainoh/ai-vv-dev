@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-08
+updated: 2026-10-09
 status: reviewed
 tag: t353869571629
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 589 | 2026-10-09 | [`검사 L2` 가 머리글 창을 frontmatter 뒤부터 세게 했다](completed_571_600/entry_2026-10-09_l2_window_after_frontmatter.md)<!--r869629709196--> | — |
 | 588 | 2026-10-08 | [`검사 D23` 이 밖 저장소의 대기열 번호를 떼게 했다(판 `v8.244`)](completed_571_600/entry_2026-10-08_d23_cross_repo.md)<!--r236579233740--> | — |
 | 587 | 2026-10-08 | [`검사 D55` 가 이미 발급된 번호에 새 닻을 붙인 줄을 짚게 했다(판 `v8.243`)](completed_571_600/entry_2026-10-08_d55_reissued_anchor.md)<!--r471188028029--> | — |
 | 586 | 2026-10-08 | [`검사 D55` 가 같은 변경에서 발급하고 닫은 대기열 번호를 판정하게 했다(판 `v8.242`)](completed_571_600/entry_2026-10-08_d55_closed_in_change.md)<!--r180866696483--> | — |

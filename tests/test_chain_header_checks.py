@@ -212,3 +212,46 @@ class ChainExistence(unittest.TestCase):
         doc = _load("documents/OCD/OCD.md", HEAD2.format(
             t="ocd", rows="", body="규격은 [체계](../documentation_system/041_chain.md) §3.2 이다"))
         self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])
+
+
+# ── 머리글 창을 frontmatter 뒤부터 센다 (Q-294 · 2026-10-09) ─────────────────────
+#   실물: `triangle_game` 의 `SDD/020_SDD_Auth.md` — `source:` 가 길어져 `상위` 행이 41번째 줄로 밀렸다.
+#   선례: `Q-226` 이 `검사 D23` 의 ADR 창을 같은 꼴로 고쳤다.
+LONG_FM = ("---\ntype: {t}\nentrypoint: file\nupdated: 2026-10-09\nstatus: draft\nsource:\n"
+           + "".join(f"  - lib/file_{i}.dart\n" for i in range(40))
+           + "---\n\n# 제목\n\n| 항목 | 내용 |\n|------|------|\n{rows}\n")
+
+
+class HeaderWindowAfterFrontmatter(unittest.TestCase):
+    def _l2(self, text: str, rel: str = "documents/SDD/000_SDD_x.md"):
+        return [f for f in check_docs.check_upstream(_load(rel, text)) if f.code == "L2"]
+
+    def test_long_frontmatter_does_not_push_upstream_out(self):
+        """★ Q-294 원문 — frontmatter 가 40줄을 넘자 머리글 표의 `상위` 를 못 보고 울었다."""
+        text = LONG_FM.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_x.md) |")
+        self.assertGreater(text.split("\n").index("| **상위** | [SyRS](../SyRS/000_SyRS_x.md) |"), 40)
+        self.assertEqual(self._l2(text), [])
+
+    def test_long_frontmatter_without_upstream_still_flagged(self):
+        """창을 옮겨도 «없는 것» 은 그대로 운다."""
+        self.assertEqual(len(self._l2(LONG_FM.format(t="sdd", rows="| **하위** | 없다 |"))), 1)
+
+    def test_window_size_is_unchanged_after_frontmatter(self):
+        """창을 «넓힌» 것이 아니라 «옮긴» 것이다 — frontmatter 뒤 40줄 너머의 `상위` 는 종전대로 운다."""
+        text = (HEAD.format(t="sdd", rows="").split("| 항목")[0]
+                + "".join(f"문단 {i}\n" for i in range(45))
+                + "| 항목 | 내용 |\n|------|------|\n| **상위** | [SyRS](../SyRS/000_SyRS_x.md) |\n")
+        self.assertEqual(len(self._l2(text)), 1)
+
+    def test_window_without_frontmatter_starts_at_first_line(self):
+        """frontmatter 가 없으면 종전과 같은 창이다 — `fm_end` 의 기본값 0 이 «둘째 줄부터» 로 읽히지 않는다."""
+        doc = _load("documents/Works/x/work_plan.md", "첫 줄\n둘째 줄\n")
+        self.assertEqual(check_docs._head_window(doc)[0], "첫 줄")
+
+    def test_form_row_after_long_frontmatter_is_read(self):
+        """같은 창을 쓰던 자리 — 사슬형 `SDD_Top` 진입점의 「형태」 행도 frontmatter 뒤에서 찾는다(`검사 D10`)."""
+        doc = _load("documents/SDD/000_SDD_x.md", LONG_FM.format(
+            t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_x.md) |\n| **형태** | **사슬형** — 쪼갰다 |"))
+        got = [f for f in check_docs.check_chain(doc) if f.code == "D10"]
+        self.assertEqual(len(got), 1, got)
+        self.assertIn("사슬형", got[0].message)

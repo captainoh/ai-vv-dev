@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-08
+updated: 2026-10-09
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-09** — [Phase 246](feature_task/phase_246.md)<!--r910038178080--> — `검사 L2` 와 사슬형 `SDD_Top` 의 「형태」 행 판정이 머리글 창을 frontmatter 다음 줄부터 센다(`_head_window()`). 긴 frontmatter 가 `상위` 행을 창 밖으로 밀던 오탐 하나를 걷었다. 판은 올리지 않았다
 
 - **2026-10-08 (3차)** — [Phase 245](feature_task/phase_245.md)<!--r541195311373--> — `검사 D23` 이 ADR 머리 · 관계 행 · 닫힌 계획서 「대기열」 칸 세 자리 모두에서 밖 저장소의 대기열 번호를 뗀다 — `검사 D6` 과 같은 함수(`_strip_cross_repo`). 관계 행의 반대 방향 미탐도 함께 막았다. 판 `v8.244`
 

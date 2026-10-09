@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-09
+updated: 2026-10-10
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -176,6 +176,7 @@ tag: t344324237103
 | 244 | [Phase 244 ✅ — `검사 D55` 가 새로 쓴 줄에서도 «이 변경에서 발급한 번호» 를 닻으로 가른다 (2026-10-08)](feature_task/phase_244.md)<!--r738912917767--> | 🟢 |
 | 245 | [Phase 245 ✅ — `검사 D23` 이 두 근거 모두에서 밖 저장소의 대기열 번호를 뗀다 (2026-10-08)](feature_task/phase_245.md)<!--r541195311373--> | 🟢 |
 | 246 | [Phase 246 ✅ — `검사 L2` 가 머리글 창을 frontmatter 뒤부터 센다 (2026-10-09)](feature_task/phase_246.md)<!--r910038178080--> | 🟢 |
+| 247 | [`module_task.md` 진입점의 «완료» 표를 생성기가 쓴다 (2026-10-10)](feature_task/phase_247.md)<!--r109324729036--> | 🟡 |
 
 ## 변경이력
 

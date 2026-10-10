@@ -345,6 +345,7 @@ python scripts/gen_tags.py --root <루트> --plant-anchors  # 심기 — 없는 
 #   (사람) Tag.md 사람 칸 — 새 닻이 생겼으면 여기서 채운다(위 표)
 python scripts/gen_work_task_index.py --root <루트>      # Phase 색인
 python scripts/gen_changelog_index.py  --root <루트>      # 변경로그 색인
+python scripts/gen_completed_index.py  --root <루트>      # 완료 색인 — 구간 파일의 닻을 읽는다
 python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
 python scripts/gen_tags.py --root <루트> --fuse-anchors   # 접기 — 한 줄의 닻 여럿을 하나로
 python scripts/gen_tags.py --root <루트> --check          # 🔴 물음 — 지우기 «전» 에 (아래)
@@ -523,7 +524,8 @@ pwsh install/sync_all.ps1                                # 배포 — copy 사�
   **회차 결과를 예정 칸에 쌓지 않는다** — 닫지 않으면 끝난 회차를 적을 곳이 그 칸밖에 없어 행이 자란다.
 - **추정한 날짜를 적지 않는다.** 모르면 `git log --diff-filter=A -1 -- <파일>` 로 최초 커밋일을 쓴다.
 - **완료 구역을 «나눈» 프로젝트라면 「완료」가 색인 표다**([체계 §4.13.2]<!--r263143846134-->).
-  새 항목은 **가장 높은 구간 파일 맨 위**에 넣고, 진입점에는 **항목 수만** 고친다.
+  새 항목은 **가장 높은 구간 파일 맨 위**에 넣는다. 진입점의 «완료» 절은 **손으로 고치지 않는다** —
+  `gen_completed_index.py` 가 구간 파일에서 다시 쓴다(체계 `v8.246` · 아래 생성기 차례).
   링크가 한 단계 깊어진다 — `Works/…` 가 아니라 **`../Works/…`** 다.
 
 - **흡수한 module 이 있으면 «한 단계 더» 있다**([체계 §4.14.2]<!--r183608548257-->).
@@ -594,6 +596,7 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root <루�
 python <ai_agent_skills>/scripts/check_docs.py --axis-dirs profiles --root <루트>  # 3) 서식·규격
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 python <ai_agent_skills>/scripts/gen_migration_table.py  --root <루트> --check   # 15) 이행표 대조
+python <ai_agent_skills>/scripts/gen_completed_index.py  --root <루트> --check   # 16) 완료 색인
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
@@ -635,6 +638,7 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 3 | 상태 검사기 | 서식 · frontmatter · 링크 · 배치 | 렌더가 깨진다 |
 | 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
 | 15 | **이행표 대조** | 규격버전 이행표의 **빈 칸과 끊김** | 밀린 저장소가 밟을 것을 못 찾는다 |
+| 16 | **완료 색인** | `Project_Task.md` «완료» 절이 **구간 파일과 맞나**(체계 `v8.246`) | 손으로 고친 수 · 기간이 조용히 어긋난다 |
 | 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**([체계 §4.13.3]<!--r781179298565-->) | 색인을 안 돌린 채 지나간다 |
 | 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |

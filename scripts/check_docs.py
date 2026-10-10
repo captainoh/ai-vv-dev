@@ -2354,7 +2354,6 @@ def _code_types() -> dict:
         # 🔴 `D49` 는 «계열이 없다» — 규격 문서 하나를 재므로 층에 안 매인다.
         #    빈 집합을 두면 `D28` 이 «어느 층 skill 에도 요구하지 않는다» 로 읽는다.
         "D49": frozenset(),          # 규격의 작성예시 — 층 밖이다
-        "D30": frozenset({"project_task"}),
         "D31": frozenset({"sdd"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         # 🔴 «조각» 이 대상이나 계열은 하나가 아니다 — 규칙서는 `rule_file`,
         #    설계는 `sdd` 다. 분모는 «선언» 이 정한다(v8.181).
@@ -6051,53 +6050,12 @@ ADR_VERDICT = re.compile(r"(기각|지운다|닫는다|닫힌다|두지 않는�
 ADR_HEAD_LINES = 30
 
 
-# ── D30 `§3` 구간 색인의 «항목 수» 가 실물과 다르다 ([체계 §4.13.2]<!--r263143846134-->) ─────
-#   🔴 «생성기» 로 안 만든 근거 — 그 칸에 사람이 쓴 것이 섞여 있다.
-#      `30 — 찼다` 의 「찼다」는 30 에서 «파생되지 않는다»(같은 30인데 다섯 행에는 없다).
-#      생성기가 쓰면 그 다섯을 말없이 바꾸거나 주석을 잃는다.
-#      [체계 §5.5]<!--r486376480671--> — *"「기계가 셀 수 있다」가 「생성기가 파일을 써도 된다」를 뜻하지 않는다"*.
-#   🔴 `검사 W12` 와 축이 다르다 — 저쪽은 «문서 단위» 라 진입점을 못 본다.
-SECTION_INDEX_ROW = re.compile(
-    r"^\|[^|]*\|[^|]*\|\s*(\d+)[^|]*\|\s*\[[^\]]*\]\("
-    r"(Project_Task/(completed_\d+_\d+)\.md)\)")
-
-
-def check_section_counts(root: Path, docs_dir: Path) -> list[Finding]:
-    r"""D30 진입점 `§3` 의 «항목 수» 가 구간 파일과 다르다 (2026-08-26 · 300차).
-
-    🔴 실제로 어긋났다 — 「271~300차」가 **9** 인 채로 **17건**을 잃고 있었다(297차 실측).
-       손으로 세는 수치라 반드시 다시 어긋난다(작업 원칙 WP-21).
-
-    🔴 `completed_000_early` 는 대상 밖이다 — 차수를 매기기 전의 항목이라 셀 것이 없다.
-       파일 이름이 `completed_\d+_\d+` 가 아니어서 위 정규식이 «저절로» 거른다.
-       `검사 W12` 가 같은 구간을 같은 근거로 제외한다.
-    """
-    task = docs_dir / "Project_Task.md"
-    if not task.is_file():
-        return []
-    try:
-        lines = task.read_text(encoding="utf-8").splitlines()
-    except OSError:
-        return []
-    rel_task = str(task.relative_to(root)).replace("\\", "/")
-    out: list[Finding] = []
-    for i, line in enumerate(lines, 1):
-        m = SECTION_INDEX_ROW.match(line)
-        if not m:
-            continue
-        said, rel, name = int(m.group(1)), m.group(2), m.group(3)
-        f = docs_dir / rel
-        if not f.is_file():
-            continue                      # 깨진 링크는 `검사 E3` 의 몫이다
-        real = len(_nth_numbers(load(f, root)))
-        if said == real:
-            continue
-        out.append(Finding("D30", rel_task, i,
-                           f"구간 색인의 항목 수가 실물과 다르다 — "
-                           f"적힌 것 {said} · {name} 의 차수 {real}",
-                           "손으로 세지 않는다 (작업 원칙 WP-21) — "
-                           "구간 파일의 차수를 세어 그 수로 고친다"))
-    return out
+# ── D30 은퇴 (2026-10-10 · v8.246 · Q-297) ─────────────────────────────────
+#   진입점 «완료» 절을 이제 생성기가 쓴다 — `gen_completed_index.py --check` 가
+#   `check_all` 16단계에서 «항목 수» 와 함께 기간 · «찼다» · 순서까지 맞댄다([체계 §4.13.2]<!--r263143846134-->).
+#   🔴 이 검사는 «서로 다른 차수 번호» 를 세어 `366차` 겹침(항목 31)을 30 으로 통과시켰고,
+#      초기 구간을 빼서 그 구간 하나뿐인 저장소(`triangle_game`)를 통째로 못 봤다.
+#   생성기가 `check_all` 에 든 «뒤에» 지웠다 — `검사 D7` 과 같은 차례다. 번호는 다시 쓰지 않는다.
 
 
 def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
@@ -7916,7 +7874,6 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_ref_mark_gap(root, docs_dir)
     findings += check_dangling(root, docs_dir)
     findings += check_closed_queue_rows(root, docs_dir)
-    findings += check_section_counts(root, docs_dir)
     findings += check_unit_design(root, docs_dir)
     findings += check_entrypoint_integrity(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
@@ -8027,7 +7984,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8069,7 +8026,6 @@ CODE_DESC = {
     "D27": "상위 항목 ID 가 실재하지 않는다",
     "D28": "층 전용 검사 코드가 그 층의 skill 에 없다",
     "D29": "별명과 목적지가 어긋났다",
-    "D30": "구간 색인의 «항목 수» 가 실물과 다르다",
     "D31": "설계 지도에 없는 Unit 이 있다",
     "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
     "D36": "한 줄에 닻이 여럿인데 접히지 않았다",

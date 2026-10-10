@@ -33,7 +33,8 @@ import posixpath
 import re
 import sys
 from pathlib import Path
-from gen_common import same_ignoring_updated, write_generated  # noqa: E402
+from gen_common import (period_of, same_ignoring_updated, section_key,  # noqa: E402
+                        section_label, write_generated)
 
 DOCS = "documents"
 TASK_DIR = "Project_Task"
@@ -165,33 +166,11 @@ DONE_COLS = ["구간", "기간", "항목", "파일"]
 ROW_SECTION = re.compile(rf"\]\((?:\./)?{MODULE_DIR}/(completed_[0-9]+_(?:[0-9]+|early))\.md\)")
 
 
-def section_label(section: str) -> str:
-    """`completed_151_180` → `151~180차` · `completed_000_early` → `초기` — top 색인의 꼴."""
-    body = section.replace("completed_", "")
-    if body.endswith("_early"):
-        return "초기"
-    a, b = body.split("_")
-    return f"{int(a)}~{int(b)}차"
-
-
-def section_key(section: str) -> int:
-    """정렬 열쇠 — 새것이 위로 가게 큰 값을 준다. 초기 구간이 맨 아래다."""
-    body = section.replace("completed_", "")
-    return -1 if body.endswith("_early") else int(body.split("_")[0])
-
-
-def period_of(dates: list[str]) -> str:
-    """그 module 몫의 첫 날짜 ~ 마지막 날짜 — top 구간의 기간이 아니다(Q-295 결정 A).
-
-    같은 해면 끝을 `MM-DD` 로 줄인다 — top 색인과 같은 꼴이다.
-    """
-    first, last = min(dates), max(dates)
-    if first == last:
-        return first
-    return f"{first} ~ {last[5:] if first[:4] == last[:4] else last}"
-
-
 def entry_row(section: str, files: dict[str, str]) -> str:
+    """기간은 그 module 몫의 첫 날짜 ~ 마지막 날짜 — top 구간의 기간이 아니다(Q-295 결정 A).
+
+    구간 이름 · 기간 꼴은 `gen_common` 이 top 색인과 함께 갖는다(v8.246).
+    """
     dates = [n.split("_")[1] for n in files]
     return (f"| **{section_label(section)}** | {period_of(dates)} | {len(files)} | "
             f"[{section}]({MODULE_DIR}/{section}.md) |")

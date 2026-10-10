@@ -274,7 +274,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|진입점|상태|
 |---|---|---|
-|`OC-0035` 다시 쓰며 갱신일을 함께 쓴다|`gen_changelog_index` · `gen_traceability` · `gen_work_task_index` · `gen_works_index` · `gen_module_task` · `gen_tags`(사전) · `gen_migration_table`|**돈다**(2026-09-19 · 이행표는 2026-09-28)|
+|`OC-0035` 다시 쓰며 갱신일을 함께 쓴다|`gen_changelog_index` · `gen_traceability` · `gen_work_task_index` · `gen_works_index` · `gen_module_task` · `gen_completed_index` · `gen_tags`(사전) · `gen_migration_table`|**돈다**(2026-09-19 · 이행표는 2026-09-28)|
 |`OC-0035` 다시 써도 머리(닻 · 상태)가 남는다|틀로 다시 짓는 생성기 — `gen_migration_table` · project 의 `update_metrics.py` · 용어 수확기 → `gen_common.inherited_frontmatter`|**돈다**(2026-09-28 · 규격 저장소) — project 쪽은 판 `v8.240` 이행으로|
 
 > **사람이 따로 부르는 진입점이 없다** — 생성기를 돌리면 그 실행 안에서 함께 일어난다.
@@ -325,7 +325,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | **`gen_tags.py`** | `OC-0005`~`0007`·`0009`·`0017`~`0019`·`0021`~`0023`·`0031`·`0034`·`0035` |
 | `check_docs.py` | `OC-0012`·`0015`·`0018` + 사실상 전부 |
 | `sync_subtree.ps1` | `OC-0016`·`0017`·`0019`·`0020`·`0026` |
-| 생성기 — `gen_traceability` · `gen_module_task` · `gen_changelog_index` · `gen_migration_table` · `gen_work_task_index` · `gen_works_index` | `OC-0001`·`0004`(`gen_traceability`) · `0016`(`gen_module_task`) · `0024`(`gen_changelog_index` · `gen_migration_table`) · `0035`(갱신일을 쓰는 것 전부) |
+| 생성기 — `gen_traceability` · `gen_module_task` · `gen_completed_index` · `gen_changelog_index` · `gen_migration_table` · `gen_work_task_index` · `gen_works_index` | `OC-0001`·`0004`(`gen_traceability`) · `0016`(`gen_module_task`) · `0024`(`gen_changelog_index` · `gen_migration_table`) · `0035`(갱신일을 쓰는 것 전부) |
 | `check_all.py` | `OC-0012`·`0015`·`0016` |
 | `edition_step.py` | `OC-0013`·`0025`·`0026` |
 | `seed_docs.py` · `check_answer.py` · `check_surface.py` | `OC-0013` · `OC-0010` · `OC-0011` |
@@ -350,7 +350,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 ```
 check_change_contract · check_doc_staleness · check_docs
-gen_changelog_index · gen_migration_table · gen_work_task_index
+gen_changelog_index · gen_migration_table · gen_completed_index · gen_work_task_index
 gen_module_task · gen_tags · gen_works_index · gen_traceability
 ```
 
@@ -438,7 +438,8 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 ```text
 1) check_change_contract   2) check_doc_staleness   3) check_docs
-4) gen_changelog_index    15) gen_migration_table   5) gen_work_task_index
+4) gen_changelog_index    15) gen_migration_table   16) gen_completed_index
+5) gen_work_task_index
 6) check_docs --docs skills                         8) check_docs --all-roots
 9) gen_module_task        10) gen_tags             11) gen_works_index
 12) gen_traceability      14) check_docs --docs profiles

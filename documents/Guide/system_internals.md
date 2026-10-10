@@ -18,6 +18,7 @@ source:
   - scripts/gen_changelog_index.py
   - scripts/gen_work_task_index.py
   - scripts/gen_module_task.py
+  - scripts/gen_completed_index.py
   - scripts/gen_works_index.py
   - scripts/gen_traceability.py
   - scripts/check_surface.py
@@ -65,7 +66,7 @@ ai_agent_skills/
 │   ├─ change_contract.common.yaml   [층 B] 규칙 데이터 — 문서 체계에서 유도된 것
 │   └─ change_contract.yaml          [층 B] 규칙 데이터 — 이 저장소 고유
 ├─ scripts/                      [층 B] 검사기·생성기 — 사람이 부른다
-│   └─ gen_common.py            생성기 공용 — 갱신일 쓰기(`v8.232`) · 머리 이어받기(`v8.240`)
+│   └─ gen_common.py            생성기 공용 — 갱신일 쓰기(`v8.232`) · 머리 이어받기(`v8.240`) · 완료 구간 이름 · 기간(`v8.246`)
 ├─ hooks/                        [층 B] harness 가 자동으로 부른다
 ├─ skills/                       [층 C] 절차 — AI 가 부른다
 └─ tests/                        [층 B] 감시 층 자신의 회귀 시험
@@ -159,6 +160,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 11 | `gen_works_index.py --check` | **`Works/` 색인이 issue 와 맞나**(2026-08-26 신설) |
 | 12 | `gen_traceability.py --check` | **사슬 집계가 사슬과 맞나**(2026-08-28 신설) |
 | 14 | `check_docs.py --docs profiles` | **배포 조각**(2026-09-02 신설 · `ADR-0034`) |
+| 16 | `gen_completed_index.py --check` | **`Project_Task` «완료» 절이 구간 파일과 맞나**(2026-10-10 신설 · `v8.246` · `검사 D30` 을 대체) |
 | **13** | **`pytest tests`** | **시험이 아직 도나** — 🔴 **코드가 바뀐 때만**(2026-08-29 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
@@ -286,6 +288,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | `gen_changelog_index.py` | 체계 변경이력 색인 | 어긋나면 exit 1 |
 | `gen_work_task_index.py` | Feature 진척 Phase 색인 | 어긋나면 exit 1 |
 | `gen_module_task.py` | **흡수한 module 의 완료 발췌** | 어긋나면 exit 1 |
+| `gen_completed_index.py` | **`Project_Task.md` 의 «완료» 절** — 제목이 씨앗이다 | 어긋나면 exit 1 |
 | **`gen_tags.py`** | **절 이름 사전(`Tag.md`)** — 그리고 **참조를 실물에 맞춘다** | 어긋나면 exit 1 |
 | **`gen_works_index.py`** | **`Works/` issue 이름순 색인** — 씨앗이 있어야 돈다 | 어긋나면 exit 1 |
 

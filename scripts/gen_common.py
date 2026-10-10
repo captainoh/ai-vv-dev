@@ -28,6 +28,7 @@ import re
 from pathlib import Path
 
 __all__ = ["same_ignoring_updated", "stamp_updated", "write_generated",
+           "section_label", "section_key", "period_of",
            "inherited_frontmatter"]
 
 # frontmatter 의 `updated:` 한 줄. 맨 앞 구역에만 있다.
@@ -70,6 +71,42 @@ def write_generated(path: Path, new: str, *, today: str | None = None) -> None:
     🔴 부르는 쪽이 «달라졌을 때만» 부른다. 이 함수는 판정하지 않는다.
     """
     path.write_bytes(stamp_updated(new, today).encode("utf-8"))
+
+
+# ── 완료 구간 — 이름 · 정렬 · 기간 ([체계 §4.13.2]<!--r263143846134--> · [체계 §4.14.2]<!--r183608548257-->) ──
+#   두 색인이 함께 쓴다 — `Project_Task.md` 의 «완료» 절(`gen_completed_index` · v8.246)과
+#   module 진입점 `module_task.md` 의 «완료» 표(`gen_module_task` · v8.245).
+#   🔴 사본을 두지 않는다 — 한쪽만 고치면 같은 구간이 두 색인에서 다른 이름 · 기간으로 선다.
+
+def section_label(section: str) -> str:
+    """`completed_151_180` → `151~180차` · `completed_000_early` → `초기`."""
+    body = section.replace("completed_", "")
+    if body.endswith("_early"):
+        return "초기"
+    a, b = body.split("_")
+    return f"{int(a)}~{int(b)}차"
+
+
+def section_key(section: str) -> int:
+    """정렬 열쇠 — 새것이 위로 가게 큰 값을 준다. 초기 구간이 맨 아래다."""
+    body = section.replace("completed_", "")
+    return -1 if body.endswith("_early") else int(body.split("_")[0])
+
+
+def period_of(dates: list[str], open_end: bool = False) -> str:
+    """첫 날짜 ~ 마지막 날짜 — 같은 해면 끝을 `MM-DD` 로 줄인다.
+
+    `open_end` 면 끝을 비운다(`첫 날짜 ~`) — 아직 차지 않은 가장 높은 구간이다(체계 v8.246).
+    날짜가 없으면 `—` 다 — 구간 파일만 열고 항목이 아직 없는 때다.
+    """
+    if not dates:
+        return "—"
+    first, last = min(dates), max(dates)
+    if open_end:
+        return f"{first} ~"
+    if first == last:
+        return first
+    return f"{first} ~ {last[5:] if first[:4] == last[:4] else last}"
 
 
 def inherited_frontmatter(path: Path,

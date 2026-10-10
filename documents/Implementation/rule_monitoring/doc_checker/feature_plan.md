@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-10 (2차)** — [Phase 248](feature_task/phase_248.md)<!--r698331149064--> — `gen_completed_index.py` 가 `Project_Task.md` 의 «완료» 절을 구간 파일에서 다시 쓰고 `check_all` 16단계가 대조한다(사람 주석 없음 · 300차 판정 번복). `검사 D30` 은퇴. 구간 이름 · 정렬 · 기간을 `gen_common` 으로 올려 `gen_module_task` 와 함께 쓴다. 판 `v8.246`
+
 - **2026-10-10** — [Phase 247](feature_task/phase_247.md)<!--r109324729036--> — `gen_module_task.py` 가 흡수한 module 진입점 `module_task.md` 의 «완료» 표에서 행만 쓰고 `--check` 가 그 표도 맞댄다(기간은 그 module 몫의 첫~끝 날짜 · 표가 없으면 쓰지 않고 알린다). 공용 도우미 `_UPDATED` 가 CRLF 줄의 `\r` 를 남기게 고쳤다. 판 `v8.245`
 
 - **2026-10-09** — [Phase 246](feature_task/phase_246.md)<!--r910038178080--> — `검사 L2` 와 사슬형 `SDD_Top` 의 「형태」 행 판정이 머리글 창을 frontmatter 다음 줄부터 센다(`_head_window()`). 긴 frontmatter 가 `상위` 행을 창 밖으로 밀던 오탐 하나를 걷었다. 판은 올리지 않았다

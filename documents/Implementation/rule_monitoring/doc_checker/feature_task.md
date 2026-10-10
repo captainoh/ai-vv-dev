@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-10
+updated: 2026-10-11
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -179,6 +179,7 @@ tag: t344324237103
 | 247 | [Phase 247 ✅ — `module_task.md` 진입점의 «완료» 표를 생성기가 쓴다 (2026-10-10)](feature_task/phase_247.md)<!--r109324729036--> | 🟢 |
 | 248 | [Phase 248 ✅ — `Project_Task.md` 의 «완료» 절을 생성기가 쓴다 (2026-10-10)](feature_task/phase_248.md)<!--r698331149064--> | 🟢 |
 | 249 | [Phase 249 ✅ — 주석·문서 정합성 스윕의 후보 추출기를 도구로 둔다 (2026-10-10)](feature_task/phase_249.md)<!--r707232850766--> | 🟢 |
+| 250 | [완료 구역의 «초기 구간» 이 나누는 날 닫힌다](feature_task/phase_250.md)<!--r255312073922--> | 🟡 |
 
 ## 변경이력
 

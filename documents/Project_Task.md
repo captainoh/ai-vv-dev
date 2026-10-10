@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **완료 구역의 «초기 구간» 이 나누는 날 닫히게 한다** — 규칙 한 절 · `검사 W12` 한 경우 · 생성기 한 줄 · `doc-work` 한 문장 | 단계 1 앞 문서화(2026-10-11 · 사용자가 권고안 승인) · 대기열 [Q-300]<!--r757322381895--> | [Phase 250](Implementation/rule_monitoring/doc_checker/feature_task/phase_250.md)<!--r255312073922--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

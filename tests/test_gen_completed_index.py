@@ -111,13 +111,19 @@ class TestRows(unittest.TestCase):
             self.assertIn("| 31 — 찼다 |", r.text())
             self.assertIn("2026-08-04 ~ 08-07", r.text(), "다 찼는데 기간이 열려 있다")
 
-    def test_only_early_is_open_and_bold(self):
-        """`triangle_game` 꼴 — 초기 구간 하나뿐이면 그것이 가장 높은 구간이다."""
+    def test_only_early_is_closed_and_plain(self):
+        """`triangle_game` 꼴 — 초기 구간 하나뿐이어도 «새 항목이 들어갈 곳» 으로 찍지 않는다.
+
+        초기 구간은 나누는 날 닫힌다(체계 §4.13.2 · v8.247). 종전에는 폭이 없어 «덜 찼다» 로 보아
+        볼드와 열린 기간을 주었고, 그 저장소에서 나눈 뒤의 항목 160건이 거기로 갔다.
+        빠진 번호 구간은 `검사 W12` 가 알린다 — 생성기는 «여기 넣어라» 를 말하지 않을 뿐이다.
+        """
         with Repo() as r:
             for n in ("completed_001_030.md", "completed_031_060.md"):
                 (r.docs / "Project_Task" / n).unlink()
             G.run(r.root, apply=True)
-            self.assertIn("| **초기** | 2026-06-13 ~ | 3 |", r.text())
+            self.assertIn(ROW_EARLY, r.text())
+            self.assertNotIn("**초기**", r.text())
 
     def test_period_open_form(self):
         self.assertEqual("2026-08-06 ~", gen_common.period_of(["2026-08-08", "2026-08-06"], open_end=True))

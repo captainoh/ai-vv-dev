@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-09
+updated: 2026-10-11
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-11** — [Phase 250](feature_task/phase_250.md)<!--r255312073922--> — 완료 구역의 초기 구간(`completed_000_early`)이 나누는 날 닫힌다: `검사 W12` 가 초기 구간 옆에 번호 구간이 없으면 울고(형제 파일 이름만 · `module_task/` 밖), `gen_completed_index.py` 가 초기 구간에 볼드 · 열린 기간을 주지 않는다. 판 `v8.247` · `Q-300`
 
 - **2026-10-10 (3차)** — [Phase 249](feature_task/phase_249.md)<!--r707232850766--> — 주석·문서 정합성 스윕의 후보 추출기 `sweep_candidates.py` 를 도구로 뒀다(2회차 «세는 규칙» 그대로 · 갈래 1 은 비교 · 건너뜀을 함께 낸다 · `check_all` 밖). 3회차를 이 도구로 돌렸다 — 진짜 결함 0건. 판은 올리지 않았다
 

@@ -1129,6 +1129,7 @@ def check_zones(doc: Doc, root: Path | None = None) -> list[Finding]:
     return out
 
 SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
+EARLY_NAME = "completed_000_early.md"
 NTH_ITEM = re.compile(r"\((\d+)차\)")
 NTH_CELL = re.compile(r"^\|\s*(\d+)\s*\|")      # 색인 표의 «차수» 열 ([체계 §4.13.2]<!--r263143846134-->)
 
@@ -1164,8 +1165,21 @@ def check_section_rollover(doc: Doc) -> list[Finding]:
        종전에는 이 판정 자체가 없어 **16건이 밀렸다**(121~150 파일에 166차까지).
        `검사 W10` 이 같은 이유로 문서 단위에 있다([SDD_RM §2.3]<!--r132571989905-->).
 
-    🔴 `completed_000_early` 는 대상 밖이다 — 차수를 매기기 전의 항목이다.
+    🔴 초기 구간(`completed_000_early`)은 «나누는 날» 닫힌다([초기구간]<!--r555925399849--> · v8.247) —
+       폭이 없어 «찼다» 가 되지 않으므로, 옆에 번호 구간이 없으면 새 항목이 거기로 간다.
+       실측(2026-10-11): `triangle_game` 에서 나눈 뒤의 항목 160건이 그렇게 쌓였다.
+       형제 파일의 «이름» 만 보므로 문서 단위가 그대로다.
+       `module_task/` 의 구간은 경계를 상위에서 물려받아 대상 밖이다.
     """
+    if doc.name == EARLY_NAME:
+        if doc.path.parent.name != "Project_Task":
+            return []
+        if any(SECTION_NAME.match(p.name) for p in doc.path.parent.iterdir()):
+            return []
+        return [Finding("W12", doc.rel, 1,
+                        "초기 구간 옆에 번호 구간이 없다 — 새 항목이 폭 없는 초기 구간에 쌓인다",
+                        "completed_001_030.md 를 연다(차수를 매기던 저장소면 다음 차수가 드는 구간) — "
+                        "초기 구간은 나누는 날 닫힌다 (체계 §4.13.2)")]
     m = SECTION_NAME.match(doc.name)
     if not m:
         return []
@@ -7995,7 +8009,7 @@ CODE_DESC = {
     "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
     "W8": "Project_Task 양식",
     "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
-    "W12": "완료 구간이 찼다 — 다음 구간을 연다",
+    "W12": "완료 구간이 찼다 · 초기 구간 옆에 번호 구간이 없다 — 다음 구간을 연다",
     "W13": "완료 구역을 진입점에 두었다 — 나누지 않았다",
     "D9": "항목 파일이 구간 색인에 없다",
     "W14": "최상위 구역이 빠졌다 (머리글 표 · 변경이력 · 용어 요약표)",

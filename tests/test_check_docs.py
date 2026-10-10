@@ -1536,11 +1536,33 @@ class TestSectionRollover(Base):
         body = "- **2026-08-15 (150차)** 마지막 항목 → [x](../Works/a/work_task.md)\n"
         self.assertNotIn("W12", self.find(body, rel=self.REL, type_="completed"))
 
-    def test_early_section_is_exempt(self):
-        """`completed_000_early` 는 **차수가 없던 시절**이라 대상 밖이다."""
-        body = "- **2026-07-01** 옛 항목 → [x](../Works/a/work_task.md)\n"
-        self.assertNotIn("W12", self.find(
-            body, rel="documents/Project_Task/completed_000_early.md", type_="completed"))
+    EARLY = "documents/Project_Task/completed_000_early.md"
+    EARLY_BODY = "- **2026-07-01** 옛 항목 → [x](../Works/a/work_task.md)\n"
+
+    def _early(self, rel: str, *siblings: str) -> list[str]:
+        """초기 구간 파일을 형제 파일과 함께 두고 그 파일 하나를 잰다."""
+        with TempRepo() as r:
+            for s in siblings:
+                r.doc(s, "", type_="completed")
+            f = r.doc(rel, self.EARLY_BODY, type_="completed")
+            return codes(C.run_one(r.root, f))
+
+    def test_early_alone_is_caught(self):
+        """🔴 초기 구간은 «나누는 날» 닫힌다 (체계 §4.13.2 · v8.247).
+
+        폭이 없어 «찼다» 가 되지 않으므로, 옆에 번호 구간이 없으면 새 항목이 거기로 간다.
+        실측(2026-10-11): `triangle_game` 에서 나눈 뒤의 항목 160건이 그렇게 쌓였다.
+        """
+        self.assertIn("W12", self._early(self.EARLY))
+
+    def test_early_beside_numbered_is_silent(self):
+        """번호 구간이 «비어» 있어도 열려 있으면 된다 — 오늘의 세 저장소가 이 꼴이다."""
+        self.assertNotIn("W12", self._early(
+            self.EARLY, "documents/Project_Task/completed_001_030.md"))
+
+    def test_module_task_early_is_exempt(self):
+        """`module_task/` 의 구간은 경계를 상위에서 물려받는다 — 번호 구간을 스스로 열지 않는다."""
+        self.assertNotIn("W12", self._early("documents/module_task/completed_000_early.md"))
 
     def test_other_files_are_ignored(self):
         """이름이 구간이 아니면 보지 않는다 — 오탐의 반대쪽."""

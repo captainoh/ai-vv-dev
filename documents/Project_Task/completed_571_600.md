@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-10
+updated: 2026-10-11
 status: reviewed
 tag: t353869571629
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 595 | 2026-10-11 | [완료 구역의 «초기 구간» 이 나누는 날 닫히게 했다(판 `v8.247`)](completed_571_600/entry_2026-10-11_initial_section_closes.md)<!--r757322381895--> | — |
 | 594 | 2026-10-10 | [«몸통 근거 측정» 5회차를 «측정만» 으로 닫고 주기를 2주로 정했다](completed_571_600/entry_2026-10-10_body_evidence_r5.md)<!--r555313246103--> | — |
 | 593 | 2026-10-10 | [«주석·문서 정합성 스윕» 3회차를 닫고 후보 추출기를 도구로 세웠다 · 주기를 2주로 늘렸다](completed_571_600/entry_2026-10-10_comment_sweep_r3.md)<!--r150576415120--> | — |
 | 592 | 2026-10-10 | [`Project_Task.md` 의 «완료» 절을 생성기가 쓰게 했다(판 `v8.246`)](completed_571_600/entry_2026-10-10_completed_index_generated.md)<!--r878405645829--> | — |

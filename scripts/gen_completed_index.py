@@ -89,13 +89,17 @@ def capacity(section: str) -> int | None:
 
 
 def rows(secs: list[tuple[str, int, list[str], str]]) -> list[str]:
-    """권고안 A~F(2026-10-10) — 새것이 위. 가장 높은 구간만 볼드이고, 덜 찼으면 기간을 연다."""
+    """권고안 A~F(2026-10-10) — 새것이 위. 가장 높은 번호 구간만 볼드이고, 덜 찼으면 기간을 연다.
+
+    🔴 초기 구간은 볼드도 열린 기간도 받지 않는다 — 나누는 날 닫혔다([초기구간]<!--r555925399849--> · v8.247).
+       유일한 구간이어도 같다. 종전에는 «새 항목은 여기» 로 찍었고, 빠진 번호 구간은 `검사 W12` 가 알린다.
+    """
     out = []
     for i, (name, count, dates, key) in enumerate(
             sorted(secs, key=lambda s: section_key(s[0]), reverse=True)):
         cap = capacity(name)
         full = cap is not None and count >= cap
-        top = i == 0
+        top = i == 0 and cap is not None
         label = f"**{section_label(name)}**" if top else section_label(name)
         out.append(f"| {label} | {period_of(dates, open_end=top and not full)} | "
                    f"{count}{' — 찼다' if full else ''} | [{name}]({TASK_DIR}/{name}.md){key} |")

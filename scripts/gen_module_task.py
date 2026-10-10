@@ -15,6 +15,8 @@
 어디에 쓰나
   `<module>/documents/module_task/completed_<구간>/entry_*.md`
   구간 색인 `…/module_task/completed_<구간>.md` 는 **폴더 옆**에 선다([체계 §4.13.2]<!--r263143846134-->).
+  진입점 `<module>/documents/module_task.md` 는 **`## 완료` 표의 행만** 쓴다(체계 v8.245) —
+  나머지는 사람 몫이다. 표를 못 찾으면 쓰지 않고 알린다.
 
 링크는 어떻게 하나
   그 저장소 «안» 을 가리키면 상대경로를 다시 쓰고,
@@ -155,6 +157,89 @@ def section_title(section: str) -> str:
     return f"{body.replace('_', '차 ~ ')}차"
 
 
+# 진입점 `module_task.md` 의 «완료» 표 — 행만 생성기가 쓴다 (체계 §4.14.2 · v8.245 · Q-295).
+#   🔴 종전에는 진입점 전체가 «사람 몫» 이라 표가 멈췄다 — 고칠 절차도 재는 검사도 없었다
+#      (`triangle_game` 실측 2026-10-10: 표 «2건» · 구간 폴더 24건).
+DONE_HEAD = re.compile(r"^##\s+완료\s*$")
+DONE_COLS = ["구간", "기간", "항목", "파일"]
+ROW_SECTION = re.compile(rf"\]\((?:\./)?{MODULE_DIR}/(completed_[0-9]+_(?:[0-9]+|early))\.md\)")
+
+
+def section_label(section: str) -> str:
+    """`completed_151_180` → `151~180차` · `completed_000_early` → `초기` — top 색인의 꼴."""
+    body = section.replace("completed_", "")
+    if body.endswith("_early"):
+        return "초기"
+    a, b = body.split("_")
+    return f"{int(a)}~{int(b)}차"
+
+
+def section_key(section: str) -> int:
+    """정렬 열쇠 — 새것이 위로 가게 큰 값을 준다. 초기 구간이 맨 아래다."""
+    body = section.replace("completed_", "")
+    return -1 if body.endswith("_early") else int(body.split("_")[0])
+
+
+def period_of(dates: list[str]) -> str:
+    """그 module 몫의 첫 날짜 ~ 마지막 날짜 — top 구간의 기간이 아니다(Q-295 결정 A).
+
+    같은 해면 끝을 `MM-DD` 로 줄인다 — top 색인과 같은 꼴이다.
+    """
+    first, last = min(dates), max(dates)
+    if first == last:
+        return first
+    return f"{first} ~ {last[5:] if first[:4] == last[:4] else last}"
+
+
+def entry_row(section: str, files: dict[str, str]) -> str:
+    dates = [n.split("_")[1] for n in files]
+    return (f"| **{section_label(section)}** | {period_of(dates)} | {len(files)} | "
+            f"[{section}]({MODULE_DIR}/{section}.md) |")
+
+
+def entry_table(text: str, rows: dict[str, str],
+                owned: set[str]) -> tuple[str | None, str]:
+    """진입점의 «완료» 표에서 행만 갈아 끼운다 — (새 본문, 못 쓴 이유).
+
+    🔴 표를 못 찾으면 «쓰지 않고» 이유를 돌려준다(Q-295 결정 B) — 사람이 쓰는 파일에
+       자리를 짐작해 넣지 않는다.
+    🔴 다시 쓰는 행은 top 이 구간 폴더로 가진 구간(`owned`)뿐이다 — 지우는 범위와 같은 자다.
+       손으로 만든 옛 구간의 행과 구간을 못 읽는 행은 남긴다.
+    """
+    lines = text.splitlines(keepends=True)
+    head = next((i for i, ln in enumerate(lines)
+                 if DONE_HEAD.match(ln.rstrip("\r\n"))), None)
+    if head is None:
+        return None, "`## 완료` 절이 없다"
+    i = head + 1
+    while i < len(lines) and not lines[i].startswith("|"):
+        if lines[i].startswith("#"):
+            return None, "`## 완료` 절에 표가 없다"
+        i += 1
+    start = i
+    while i < len(lines) and lines[i].startswith("|"):
+        i += 1
+    block = lines[start:i]
+    cols = [c.strip() for c in block[0].strip().strip("|").split("|")] if block else []
+    if len(block) < 2 or cols != DONE_COLS:
+        return None, f"`## 완료` 표의 머리가 `| {' | '.join(DONE_COLS)} |` 가 아니다"
+
+    eol = "\r\n" if block[0].endswith("\r\n") else "\n"   # 🔴 줄끝은 그 파일의 것을 따른다
+    kept: list[tuple[str, str]] = []
+    loose: list[str] = []
+    for row in block[2:]:
+        m = ROW_SECTION.search(row)
+        if m and m.group(1) in owned:
+            continue                                       # 생성기 몫 — 다시 만든다
+        if m:
+            kept.append((m.group(1), row.rstrip("\r\n")))
+        else:
+            loose.append(row.rstrip("\r\n"))               # 구간을 못 읽는 행 — 맨 아래에 둔다
+    ordered = sorted([*rows.items(), *kept], key=lambda p: section_key(p[0]), reverse=True)
+    body = [row + eol for row in [r for _, r in ordered] + loose]
+    return "".join(lines[:start + 2] + body + lines[i:]), ""
+
+
 def index_of(module: str, section: str, files: dict[str, str]) -> str:
     names = sorted(files, reverse=True)
     rows = "".join(
@@ -191,6 +276,7 @@ def run(root: Path, apply: bool) -> int:
     owned = top_sections(root)
     stale: list[str] = []
     wrote: list[str] = []
+    broken: list[str] = []
 
     for module in sorted(module_roots(root)):
         base = root / module / DOCS / MODULE_DIR
@@ -236,6 +322,26 @@ def run(root: Path, apply: bool) -> int:
                 if not any(d.iterdir()):
                     d.rmdir()                         # 빈 폴더 금지 ([체계 §2.1]<!--r675127520621-->)
 
+        # 진입점의 «완료» 표 (체계 v8.245) — top 이 구간 폴더를 가질 때만 생성기 몫이 있다.
+        if owned:
+            point = root / module / DOCS / MODULE_ENTRY
+            rel = point.relative_to(root).as_posix()
+            cur = point.read_bytes().decode("utf-8")
+            rows = {sec: entry_row(sec, files) for sec, files in want.get(module, {}).items()}
+            new, why = entry_table(cur, rows, owned)
+            if new is None:
+                broken.append(f"{rel} — {why}")      # 🔴 쓰지 않는다(결정 B)
+            elif new != cur:
+                if not apply:
+                    stale.append(f"{rel} («완료» 표)")
+                else:
+                    write_generated(point, new)       # 갱신일은 «바뀌었을 때만» 찍힌다
+                    wrote.append(f"{rel} («완료» 표)")
+
+    for b in broken:
+        print(f"[gen_module_task] 🔴 진입점 표를 못 찾아 쓰지 않았다: {b}")
+    if broken:
+        print("  `## 완료` 아래에 `| 구간 | 기간 | 항목 | 파일 |` 표를 둔다(체계 §4.14.2)")
     if stale:
         for rel in stale:
             print(f"[gen_module_task] 🔴 발췌가 어긋난다: {rel}")
@@ -244,9 +350,9 @@ def run(root: Path, apply: bool) -> int:
     if wrote:
         for rel in wrote:
             print(f"[gen_module_task] {rel}")
-    else:
+    elif not broken:
         print(f"[gen_module_task] 이미 최신 (module {len(module_roots(root))}개)")
-    return 0
+    return 1 if broken else 0
 
 
 # 🔴 «루트마다» 돈다 (Q-125 · 2026-08-27) — 흡수한 하위 저장소의 `documents/` 도 본다.

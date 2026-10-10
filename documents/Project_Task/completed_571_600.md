@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 591 | 2026-10-10 | [흡수한 module 진입점의 «완료» 표를 생성기가 쓰게 했다(판 `v8.245`)](completed_571_600/entry_2026-10-10_module_task_entry_table.md)<!--r838743167183--> | — |
 | 590 | 2026-10-10 | [«STALE 쓸이» 4회차를 «거둘 것 없음» 으로 닫고 주기를 2주로 늘렸다](completed_571_600/entry_2026-10-10_stale_sweep_r4.md)<!--r530406014353--> | — |
 | 589 | 2026-10-09 | [`검사 L2` 가 머리글 창을 frontmatter 뒤부터 세게 했다](completed_571_600/entry_2026-10-09_l2_window_after_frontmatter.md)<!--r869629709196--> | — |
 | 588 | 2026-10-08 | [`검사 D23` 이 밖 저장소의 대기열 번호를 떼게 했다(판 `v8.244`)](completed_571_600/entry_2026-10-08_d23_cross_repo.md)<!--r236579233740--> | — |

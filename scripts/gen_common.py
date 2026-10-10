@@ -31,7 +31,10 @@ __all__ = ["same_ignoring_updated", "stamp_updated", "write_generated",
            "inherited_frontmatter"]
 
 # frontmatter 의 `updated:` 한 줄. 맨 앞 구역에만 있다.
-_UPDATED = re.compile(r"^updated:[^\n]*$", re.MULTILINE)
+# 🔴 `\r` 를 값에 넣지 않는다 (2026-10-10 · Q-295) — `[^\n]*` 는 CRLF 줄의 `\r` 까지 먹어
+#    갈아 끼운 그 한 줄만 LF 가 됐다. 생성기가 처음부터 쓴 LF 파일만 다룰 때는 안 드러났고,
+#    사람이 쓴 진입점(`module_task.md` · 작업 트리 CRLF)을 다루며 드러났다.
+_UPDATED = re.compile(r"^updated:[^\r\n]*", re.MULTILINE)
 # 맨 앞 `---` 두 줄 사이 — 머리말 구역.
 _FM_BLOCK = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 

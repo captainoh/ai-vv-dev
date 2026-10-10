@@ -32,6 +32,14 @@ RLS 를 테이블로 내렸다 → [경위](../../../Works/quizzes_table/walkthr
 
 TOP_ONLY = ENTRY.replace("modules: [backend]\n", "")
 
+# 진입점 — 실물 넷(2026-10-10)과 예시(`templates.md`)의 꼴 그대로다.
+# 🔴 «완료» 표의 행만 생성기 몫이고 나머지(안내문 · 용어 요약표)는 사람 몫이다(체계 v8.245).
+ENTRY_POINT = (
+    "---\ntype: module_task\nupdated: 2026-08-16\nstatus: reviewed\n---\n\n"
+    "# module_task\n\n> 사람이 쓴 안내문이다.\n\n## 완료\n\n"
+    "| 구간 | 기간 | 항목 | 파일 |\n|---|---|---:|---|\n\n"
+    "## 용어 요약표\n\n| 용어 | 쉬운 설명 |\n|---|---|\n| 발췌본 | 사람이 쓴 칸 |\n")
+
 
 class Repo:
     """top 하나 + module 하나를 가진 최소 저장소."""
@@ -46,9 +54,8 @@ class Repo:
             "# x\n", encoding="utf-8")
         self.mod = self.root / "backend/documents"
         self.mod.mkdir(parents=True)
-        (self.mod / "module_task.md").write_text(
-            "---\ntype: module_task\nupdated: 2026-08-16\nstatus: reviewed\n---\n\n"
-            "# module_task\n\n## 완료\n\n", encoding="utf-8")
+        self.point = self.mod / "module_task.md"
+        self.point.write_bytes(ENTRY_POINT.encode("utf-8"))
         return self
 
     def __exit__(self, *exc) -> None:
@@ -226,6 +233,123 @@ class TestEarlySection(unittest.TestCase):
                           {"entry_2026-07-20_quizzes.md": "# 2026-07-20 — 퀴즈 표 도입\n"})
         self.assertIn("초기 구간", text)
         self.assertIn("[퀴즈 표 도입]", text)
+
+
+class TestEntryTable(unittest.TestCase):
+    """진입점 `module_task.md` 의 «완료» 표 — 행만 생성기가 쓴다 (체계 v8.245 · Q-295).
+
+    🔴 종전에는 진입점이 «사람 몫» 이라 고칠 절차도 재는 검사도 없었다 —
+       `triangle_game` 실측(2026-10-10)에서 표는 «2건» 인데 구간 폴더에는 24건이 섰다.
+    """
+
+    def _two_sections(self, r):
+        early = r.root / "documents/Project_Task/completed_000_early"
+        early.mkdir(parents=True)
+        (early / "entry_2026-07-20_quizzes.md").write_bytes(ENTRY.encode("utf-8"))
+        r.entry("entry_2026-08-16_quiz.md", ENTRY)
+        r.entry("entry_2026-08-20_more.md", ENTRY)
+
+    def test_rows_are_written(self):
+        with Repo() as r:
+            self._two_sections(r)
+            G.run(r.root, apply=True)
+            text = r.point.read_text("utf-8")
+            self.assertIn("| **151~180차** | 2026-08-16 ~ 08-20 | 2 | "
+                          "[completed_151_180](module_task/completed_151_180.md) |", text)
+            self.assertIn("| **초기** | 2026-07-20 | 1 | "
+                          "[completed_000_early](module_task/completed_000_early.md) |", text)
+
+    def test_newest_section_comes_first(self):
+        """top 의 색인과 같다 — 위가 새것이다."""
+        with Repo() as r:
+            self._two_sections(r)
+            G.run(r.root, apply=True)
+            text = r.point.read_text("utf-8")
+            self.assertLess(text.index("151~180차"), text.index("**초기**"))
+
+    def test_human_parts_are_kept(self):
+        """🔴 안내문 · 표 뒤의 절은 사람 몫이다 — 한 글자도 바뀌면 안 된다."""
+        with Repo() as r:
+            self._two_sections(r)
+            G.run(r.root, apply=True)
+            text = r.point.read_text("utf-8")
+            self.assertIn("> 사람이 쓴 안내문이다.\n\n## 완료\n\n| 구간 | 기간 | 항목 | 파일 |\n", text)
+            tail = ENTRY_POINT[ENTRY_POINT.index("\n## 용어 요약표"):]
+            self.assertTrue(text.endswith(tail), "표 뒤의 사람 몫이 바뀌었다")
+
+    def test_check_catches_stale_table(self):
+        """`--check` 가 진입점 표를 맞댄다 — check_all 9단계가 그 자리다."""
+        with Repo() as r:
+            self._two_sections(r)
+            G.run(r.root, apply=True)
+            self.assertEqual(0, G.run(r.root, apply=False))
+            text = r.point.read_text("utf-8").replace("| 2 |", "| 1 |")
+            r.point.write_bytes(text.encode("utf-8"))
+            self.assertEqual(1, G.run(r.root, apply=False), "낡은 표를 못 잡았다")
+
+    def test_second_run_changes_nothing(self):
+        """멱등 — 갱신일을 매번 찍으면 매 실행이 «바뀌었다» 가 된다(DD-DS-28)."""
+        with Repo() as r:
+            self._two_sections(r)
+            G.run(r.root, apply=True)
+            before = r.point.read_bytes()
+            G.run(r.root, apply=True)
+            self.assertEqual(before, r.point.read_bytes())
+
+    def test_missing_table_is_reported_and_not_written(self):
+        """🔴 결정 B — 표가 없으면 알리고 쓰지 않는다. 자리를 짐작해 넣지 않는다."""
+        with Repo() as r:
+            self._two_sections(r)
+            bare = ENTRY_POINT.replace("| 구간 | 기간 | 항목 | 파일 |\n|---|---|---:|---|\n", "")
+            r.point.write_bytes(bare.encode("utf-8"))
+            self.assertEqual(1, G.run(r.root, apply=True), "표가 없는데 조용했다")
+            self.assertEqual(bare, r.point.read_text("utf-8"), "표가 없는데 썼다")
+
+    def test_missing_heading_is_reported(self):
+        """발췌를 먼저 다 세운 뒤 잰다 — 아니면 다른 어긋남이 1 을 내어 빈 통과가 된다."""
+        with Repo() as r:
+            self._two_sections(r)
+            G.run(r.root, apply=True)
+            r.point.write_bytes(b"---\ntype: module_task\n---\n\n# module_task\n")
+            self.assertEqual(1, G.run(r.root, apply=False))
+
+    def test_row_of_unowned_section_is_kept(self):
+        """top 이 구간 폴더로 갖지 않은 구간의 행은 사람 몫이다 — 지우는 범위와 같은 자."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            hand = "| **옛것** | ~ 2026-06 | 3 | [completed_000_early](module_task/completed_000_early.md) |"
+            r.point.write_bytes(ENTRY_POINT.replace(
+                "|---|---|---:|---|\n", "|---|---|---:|---|\n" + hand + "\n").encode("utf-8"))
+            G.run(r.root, apply=True)
+            text = r.point.read_text("utf-8")
+            self.assertIn(hand, text, "손으로 쓴 옛 구간의 행이 지워졌다")
+            self.assertIn("151~180차", text)
+
+    def test_row_of_emptied_section_is_dropped(self):
+        """짝 — top 이 가진 구간에서 이 module 몫이 다 빠지면 그 행도 빠진다(빈 구간 규칙)."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            self.assertIn("151~180차", r.point.read_text("utf-8"), "처음부터 행이 없었다")
+            (r.sec / "entry_2026-08-16_quiz.md").write_bytes(TOP_ONLY.encode("utf-8"))
+            G.run(r.root, apply=True)
+            self.assertNotIn("151~180차", r.point.read_text("utf-8"))
+
+    def test_crlf_is_kept(self):
+        """🔴 줄끝을 바꾸지 않는다 — 사람이 쓴 파일이라 통째로 diff 가 된다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            r.point.write_bytes(ENTRY_POINT.replace("\n", "\r\n").encode("utf-8"))
+            G.run(r.root, apply=True)
+            raw = r.point.read_bytes()
+            self.assertIn(b"151~180", raw)
+            self.assertEqual(raw.count(b"\n"), raw.count(b"\r\n"), "LF 만 남은 줄이 있다")
+
+    def test_period_forms(self):
+        """기간은 그 module 몫의 첫 날짜 ~ 마지막 날짜다(결정 A)."""
+        self.assertEqual("2026-08-16", G.period_of(["2026-08-16"]))
+        self.assertEqual("2026-08-16 ~ 09-02", G.period_of(["2026-09-02", "2026-08-16"]))
+        self.assertEqual("2025-12-30 ~ 2026-01-02", G.period_of(["2026-01-02", "2025-12-30"]))
 
 
 if __name__ == "__main__":

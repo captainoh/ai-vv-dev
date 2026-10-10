@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-08
+updated: 2026-10-10
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-10 | `v8.245` | [`module_task.md` 진입점의 «완료» 표를 생성기가 쓴다](Changelog/change_log_2026-10-10_v8.245_module_task_entry_table.md)<!--r221342901367--> | 020_scope.md §2.3<!--r639647583761--> 의 채택 표 · 운영 규칙 1번 · 결과 배치 · 042_non_chain.md §4.14.2<!--r183608548257--> · `templates.md` 의 `module_task.md` 예시 · `scripts/gen_module_task.py` · `scripts/gen_common.py` 의 `_UPDATED` |
 | 2026-10-08 | `v8.244` | [`검사 D23` 이 밖 저장소의 대기열 번호를 뗀다](Changelog/change_log_2026-10-08_v8.244_d23_cross_repo.md)<!--r454764195263--> | 042_non_chain.md §4.13.1<!--r612974380513--> 의 D23 서술 · 051_checks.md §5.6<!--r111260224460--> 의 D23 행 · `scripts/check_docs.py` 의 `check_closed_queue_rows()`·`_adr_not_closing()` |
 | 2026-10-08 | `v8.243` | [`검사 D55` 가 이미 발급된 번호에 새 닻을 붙인 줄을 짚는다](Changelog/change_log_2026-10-08_v8.243_d55_reissued_anchor.md)<!--r240294871760--> | 051_checks.md §5.6<!--r111260224460--> 의 D55 행 · `scripts/check_docs.py` 의 `check_queue_issue()` |
 | 2026-10-08 | `v8.242` | [`검사 D55` 가 같은 변경에서 발급하고 닫은 대기열 번호를 판정한다](Changelog/change_log_2026-10-08_v8.242_d55_closed_in_change.md)<!--r575767236891--> | 051_checks.md §5.6<!--r111260224460--> 의 D55 행 · `scripts/check_docs.py` 의 `check_queue_issue()` · `scripts/gen_tags.py` 가 사전 행 정규식을 가져오는 자리 |

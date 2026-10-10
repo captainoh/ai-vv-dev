@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-10 (3차)** — [Phase 249](feature_task/phase_249.md)<!--r707232850766--> — 주석·문서 정합성 스윕의 후보 추출기 `sweep_candidates.py` 를 도구로 뒀다(2회차 «세는 규칙» 그대로 · 갈래 1 은 비교 · 건너뜀을 함께 낸다 · `check_all` 밖). 3회차를 이 도구로 돌렸다 — 진짜 결함 0건. 판은 올리지 않았다
+
 - **2026-10-10 (2차)** — [Phase 248](feature_task/phase_248.md)<!--r698331149064--> — `gen_completed_index.py` 가 `Project_Task.md` 의 «완료» 절을 구간 파일에서 다시 쓰고 `check_all` 16단계가 대조한다(사람 주석 없음 · 300차 판정 번복). `검사 D30` 은퇴. 구간 이름 · 정렬 · 기간을 `gen_common` 으로 올려 `gen_module_task` 와 함께 쓴다. 판 `v8.246`
 
 - **2026-10-10** — [Phase 247](feature_task/phase_247.md)<!--r109324729036--> — `gen_module_task.py` 가 흡수한 module 진입점 `module_task.md` 의 «완료» 표에서 행만 쓰고 `--check` 가 그 표도 맞댄다(기간은 그 module 몫의 첫~끝 날짜 · 표가 없으면 쓰지 않고 알린다). 공용 도우미 `_UPDATED` 가 CRLF 줄의 `\r` 를 남기게 고쳤다. 판 `v8.245`

@@ -19,6 +19,7 @@ source:
   - scripts/gen_work_task_index.py
   - scripts/gen_module_task.py
   - scripts/gen_completed_index.py
+  - scripts/sweep_candidates.py
   - scripts/gen_works_index.py
   - scripts/gen_traceability.py
   - scripts/check_surface.py
@@ -296,6 +297,14 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 
 > **넷째만 «쓰기» 가 둘이다** — 사전을 만들 뿐 아니라 `--sync-refs` 로
 > **다른 문서 안의 참조를 고친다.** 나머지 셋은 자기 산출물만 건드린다.
+
+### 3.6 조사 도구 — 회차에만 부른다
+
+| 스크립트 | 하는 것 | 판정 |
+|---|---|---|
+| `sweep_candidates.py` | **주석·문서 정합성 스윕의 후보** — 잘못 붙인 열쇠 · 회수된 규격 · 날짜 없는 수치(2026-10-10 신설) | 하지 않는다 — 후보만 내고 사람이 읽는다. `check_all` 밖이다 |
+
+**갈래 1 은 «비교 · 건너뜀» 을 함께 낸다** — 비교할 번호가 없는 참조를 0 에 섞으면 «거짓 0» 이 된다.
 
 ---
 

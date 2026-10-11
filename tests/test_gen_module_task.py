@@ -227,28 +227,6 @@ class TestEarlySection(unittest.TestCase):
             text = r.out.read_text(encoding="utf-8")
             self.assertIn("[151~180차](../completed_151_180.md)", text)
 
-    def test_section_index_key_is_dropped(self):
-        """🔴 짝으로 바꾼 링크에 상위 색인의 «열쇠» 를 남기지 않는다 (2026-10-11 · v8.248).
-
-        발췌 쪽 색인은 생성물이라 닻이 없다 — 상위의 번호가 그대로 남으면 그 저장소에서
-        «못 푼 참조» 가 된다. 실측: `triangle_game` 의 `backend` 24 · `hosting` 7 건이 다 이것이었다.
-        """
-        with Repo() as r:
-            r.entry("entry_2026-08-16_quiz.md",
-                    ENTRY + "\n| **구간** | [151~180차](../completed_151_180.md)<!--r669245650823--> |\n")
-            G.run(r.root, apply=True)
-            text = r.out.read_text(encoding="utf-8")
-            self.assertIn("[151~180차](../completed_151_180.md) |", text)
-            self.assertNotIn("669245650823", text)
-
-    def test_demoted_link_drops_its_key(self):
-        """평문으로 낮춘 링크에도 열쇠를 남기지 않는다 — 그 번호가 붙을 링크가 없다."""
-        with Repo() as r:
-            r.entry("entry_2026-08-16_quiz.md",
-                    ENTRY.replace("feature_plan.md)", "feature_plan.md)<!--r111111111111-->"))
-            G.run(r.root, apply=True)
-            self.assertNotIn("111111111111", r.out.read_text(encoding="utf-8"))
-
     def test_key_inside_module_is_kept(self):
         """그 저장소 «안» 을 가리키면 열쇠를 둔다 — 같은 파일이라 그 저장소에서도 풀린다."""
         with Repo() as r:
@@ -285,10 +263,11 @@ class TestEntryTable(unittest.TestCase):
             self._two_sections(r)
             G.run(r.root, apply=True)
             text = r.point.read_text("utf-8")
-            self.assertIn("| **151~180차** | 2026-08-16 ~ 08-20 | 2 | "
-                          "[completed_151_180](module_task/completed_151_180.md) |", text)
-            self.assertIn("| **초기** | 2026-07-20 | 1 | "
-                          "[completed_000_early](module_task/completed_000_early.md) |", text)
+            # 행은 발췌 쪽 색인의 열쇠를 단다(v8.249) — 번호는 색인 파일의 닻이다
+            self.assertRegex(text, r"\| \*\*151~180차\*\* \| 2026-08-16 ~ 08-20 \| 2 \| "
+                                   r"\[completed_151_180\]\(module_task/completed_151_180\.md\)<!--r\d{12}--> \|")
+            self.assertRegex(text, r"\| \*\*초기\*\* \| 2026-07-20 \| 1 \| "
+                                   r"\[completed_000_early\]\(module_task/completed_000_early\.md\)<!--r\d{12}--> \|")
 
     def test_newest_section_comes_first(self):
         """top 의 색인과 같다 — 위가 새것이다."""
@@ -381,6 +360,101 @@ class TestEntryTable(unittest.TestCase):
         self.assertEqual("2026-08-16", G.period_of(["2026-08-16"]))
         self.assertEqual("2026-08-16 ~ 09-02", G.period_of(["2026-09-02", "2026-08-16"]))
         self.assertEqual("2025-12-30 ~ 2026-01-02", G.period_of(["2026-01-02", "2025-12-30"]))
+
+
+class TestNumberFirst(unittest.TestCase):
+    """🔴 발췌본의 열쇠는 «대상의 닻» 에서 단다 (2026-10-11 · v8.249 · Q-301 1단계).
+
+    `v8.248` 은 맞지 않는 열쇠를 «떼기만» 해 «사본은 참조를 갖는다»(체계 §5.3.1 배포본 표)를 어겼다.
+    실측(`triangle_game`): 틀린 «구간» 번호 30 과 맞는 밖 번호 30 이 함께 사라졌다.
+    """
+
+    SEC = "| **구간** | [151~180차](../completed_151_180.md)<!--r669245650823--> |\n"
+    INDEX = "backend/documents/module_task/completed_151_180.md"
+
+    def _index_num(self, r: Repo) -> str:
+        m = G.FM_TAG.search((r.root / self.INDEX).read_text(encoding="utf-8"))
+        self.assertIsNotNone(m, "발췌 쪽 색인에 닻이 없다")
+        return m.group(1)[1:]
+
+    def test_index_has_its_own_anchor(self):
+        """발췌 쪽 색인은 원본이 없는 생성물이다 — 사본이 아니라 닻을 갖는다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            self._index_num(r)
+
+    def test_index_anchor_survives_rewrite(self):
+        """🔴 SR-130 — 다시 써도 닻이 남는다. 바뀌면 그것을 가리키던 참조가 죽는다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            first = self._index_num(r)
+            r.entry("entry_2026-08-17_more.md", ENTRY.replace("152차", "153차"))
+            G.run(r.root, apply=True)
+            self.assertEqual(first, self._index_num(r))
+
+    def test_twin_link_gets_the_index_key(self):
+        """«구간» 줄은 상위 색인의 번호가 아니라 «발췌 쪽 색인» 의 번호를 단다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY + self.SEC)
+            G.run(r.root, apply=True)
+            text = r.out.read_text(encoding="utf-8")
+            self.assertIn(f"[151~180차](../completed_151_180.md)<!--r{self._index_num(r)}--> |", text)
+            self.assertNotIn("669245650823", text)
+
+    def test_inside_link_gets_the_target_key(self):
+        """🔴 원본에 번호가 없어도 대상의 닻을 단다 — 상위 원본은 루트 간 링크에 번호를 못 단다."""
+        with Repo() as r:
+            plan = r.mod / "Works/b/work_plan.md"
+            plan.parent.mkdir(parents=True)
+            plan.write_text("---\ntype: work_plan\ntag: t222222222222\n---\n\n# b\n", encoding="utf-8")
+            r.entry("entry_2026-08-16_quiz.md",
+                    ENTRY + "\n[모듈 계획](../../../backend/documents/Works/b/work_plan.md)\n")
+            G.run(r.root, apply=True)
+            self.assertIn("](../../Works/b/work_plan.md)<!--r222222222222-->",
+                          r.out.read_text(encoding="utf-8"))
+
+    def test_outside_link_keeps_the_original_number(self):
+        """밖 링크는 평문이 되어도 원본의 번호를 남긴다 — 그 번호를 푸는 것은 다음 단계다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md",
+                    ENTRY.replace("feature_plan.md)", "feature_plan.md)<!--r111111111111-->"))
+            G.run(r.root, apply=True)
+            got = r.out.read_text(encoding="utf-8")
+            self.assertNotIn("](../../../Implementation", got, "밖 링크가 살아 있다")
+            self.assertIn("— 상위 제품)<!--r111111111111-->", got)
+
+    def test_projection_entry_has_no_anchor(self):
+        """🔴 발췌 항목은 사본이다 — 원본의 닻을 옮기지도, 새로 뽑지도 않는다(배포본 표)."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY.replace("status: reviewed\n",
+                                                              "status: reviewed\ntag: t524140230445\n"))
+            G.run(r.root, apply=True)
+            self.assertIsNone(G.FM_TAG.search(r.out.read_text(encoding="utf-8")))
+
+    def test_entry_point_row_gets_the_index_key(self):
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            self.assertIn(f"](module_task/completed_151_180.md)<!--r{self._index_num(r)}--> |",
+                          r.point.read_text(encoding="utf-8"))
+
+    def test_index_head_gets_the_entry_point_key(self):
+        with Repo() as r:
+            r.point.write_bytes(ENTRY_POINT.replace("status: reviewed\n",
+                                                    "status: reviewed\ntag: t333333333333\n").encode("utf-8"))
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            self.assertIn("(../module_task.md)<!--r333333333333-->",
+                          (r.root / self.INDEX).read_text(encoding="utf-8"))
+
+    def test_check_is_quiet_after_apply(self):
+        """🔴 멱등 — 새로 뽑은 번호가 다음 실행에 또 바뀌면 `check_all` 9단계가 늘 운다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY + self.SEC)
+            G.run(r.root, apply=True)
+            self.assertEqual(0, G.run(r.root, apply=False))
 
 
 if __name__ == "__main__":

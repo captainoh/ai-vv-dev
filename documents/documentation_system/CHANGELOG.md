@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-11 | `v8.249` | [발췌본의 열쇠는 «대상의 닻» 에서 단다](Changelog/change_log_2026-10-11_v8.249_module_task_number_first.md)<!--r277042379957--> | 042_non_chain.md §4.14.2<!--r183608548257--> 의 «숨은 열쇠» 문단(`v8.248` 것을 다시 썼다) · 052_reference.md 의 배포본 표 아래 한 줄 · `templates.md` 의 `module_task.md` 견본 · 980_glossary.md 의 «발췌 쪽 색인» · `gen_module_task.py` |
 | 2026-10-11 | `v8.248` | [발췌본이 상위의 열쇠를 들고 오지 않는다](Changelog/change_log_2026-10-11_v8.248_module_task_keys.md)<!--r635798654012--> | 042_non_chain.md §4.14.2<!--r183608548257--> 의 평문 강등 문단 · 051_checks.md 의 `D5` 행 · `gen_module_task.py` · `검사 D5` |
 | 2026-10-11 | `v8.247` | [완료 구역의 «초기 구간» 은 나누는 날 닫힌다](Changelog/change_log_2026-10-11_v8.247_initial_section_closes.md)<!--r456747027689--> | 042_non_chain.md §4.13.2<!--r263143846134--> 새 절 [초기구간]<!--r555925399849--> · 같은 절의 생성기 칸 규칙(구간 · 기간) · 051_checks.md 의 `W12` 행 · 980_glossary.md 의 «초기 구간» 행 |
 | 2026-10-10 | `v8.246` | [`Project_Task.md` 의 «완료» 절을 생성기가 쓴다](Changelog/change_log_2026-10-10_v8.246_completed_index_generated.md)<!--r590457661801--> | 042_non_chain.md §4.13.2<!--r263143846134--> 새 절 · §4.13.1<!--r498091526149--> 의 §3 행 · §4.8.9<!--r837563644203--> · 060_lifecycle.md §6.2<!--r311804512308--> · `templates.md` 의 완료 절 예시 · 051_checks.md 의 `D30` 행 · 새 `scripts/gen_completed_index.py` · `scripts/gen_common.py` · `scripts/check_all.py` 16단계 · `scripts/check_docs.py` 의 `D30` |

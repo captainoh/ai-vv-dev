@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-28
+updated: 2026-10-11
 status: reviewed
 tag: t471284716543
 source:
@@ -822,7 +822,9 @@ Project_Task/completed_<구간>/entry_*.md 를 읽는다
   └─ <module>/documents/module_task/… 로 쓴다
         ├─ 링크를 그 저장소 기준으로 다시 쓰고
         ├─ 밖을 가리키면 «평문으로» 낮춘다     ← 깨진 링크보다 낫다
+        ├─ 열쇠는 «대상의 닻» 에서 단다        ← 체계 v8.249 · 밖은 원본 번호를 남긴다
         └─ 배너 한 줄 — "생성물이다"
+  └─ 발췌 쪽 색인 completed_<구간>.md 는 «자기 닻» 을 갖는다 ← 다시 써도 지킨다 · 발췌 항목은 닻이 없다
   └─ 상위에서 사라진 항목은 «지운다»
   └─ 진입점 module_task.md 의 «완료» 표는 «행만» 다시 쓴다   ← 체계 v8.245
         ├─ 기간은 그 module 몫의 첫 날짜 ~ 마지막 날짜

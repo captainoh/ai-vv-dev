@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-11 (3차)** — [Phase 252](feature_task/phase_252.md)<!--r117507930849--> — `gen_module_task.py` 가 발췌본의 열쇠를 «대상의 닻» 에서 단다(발췌 쪽 색인이 자기 닻 · 안쪽 링크는 대상의 닻 · 밖 링크는 원본 번호를 남김 · 발췌 항목은 닻 없음). `v8.248` 의 «떼기» 를 대체한다. 판 `v8.249` · `Q-301` 1단계
+
 - **2026-10-11 (2차)** — [Phase 251](feature_task/phase_251.md)<!--r171117657778--> — `gen_module_task.py` 가 발췌본의 숨은 열쇠를 그 저장소 기준으로 맞춘다(짝으로 바꾼 링크 · 평문 강등은 뗀다 · 안을 가리키면 둔다)· `검사 D5` 가 `module_task/` 발췌본을 건너뛴다. 판 `v8.248` · `triangle_game` 의 못 푼 열쇠 31 · `D5` 18 이 발단
 
 - **2026-10-11** — [Phase 250](feature_task/phase_250.md)<!--r255312073922--> — 완료 구역의 초기 구간(`completed_000_early`)이 나누는 날 닫힌다: `검사 W12` 가 초기 구간 옆에 번호 구간이 없으면 울고(형제 파일 이름만 · `module_task/` 밖), `gen_completed_index.py` 가 초기 구간에 볼드 · 열린 기간을 주지 않는다. 판 `v8.247` · `Q-300`

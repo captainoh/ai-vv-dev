@@ -21,6 +21,9 @@
 링크는 어떻게 하나
   그 저장소 «안» 을 가리키면 상대경로를 다시 쓰고,
   **밖을 가리키면 평문으로 낮춘다** — 경로는 남긴다. 깨진 링크보다 낫다.
+  🔴 **숨은 열쇠는 «번호 기준» 이다** (v8.249 · Q-301) — 글자의 열쇠를 옮기거나 떼지 않고 **대상의 닻에서** 단다.
+     발췌 쪽 색인은 자기 닻을 갖고 다시 써도 지킨다(SR-130). 발췌 항목은 사본이라 닻이 없다
+     ([체계 §5.3.1]<!--r813540782699--> 배포본 표 — «사본은 닻이 없고 참조는 있다»).
 
 사용
   python scripts/gen_module_task.py --root <저장소 루트>
@@ -45,6 +48,8 @@ MODULE_ENTRY = "module_task.md"
 #    발췌를 통째로 지워도 «이미 최신» 이라 답했다(실측).
 SECTION = re.compile(r"^completed_[0-9]+_(?:[0-9]+|early)$")
 LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+?)(#[^)]*)?\)(<!--r\d{12}-->)?")   # 끝은 숨은 열쇠(있으면)
+FM_TAG = re.compile(r"^tag: (t\d{12})\r?$", re.M)
+NUM_SEEN = re.compile(r"(?:^tag: t|<!--[tr])(\d{12})", re.M)   # 새로 뽑을 때 피할 번호(닻 · 참조)
 TITLE = re.compile(r"^#\s+(.+)$", re.M)
 DATED_TITLE = re.compile(r"^\d{4}-\d{2}-\d{2}\s*[—-]\s*")
 TABLE_HEAD = "| 날짜 | 항목 |\n|---|---|\n"
@@ -84,8 +89,69 @@ def module_roots(root: Path) -> set[str]:
             for p in root.glob(f"*/{DOCS}/{MODULE_ENTRY}") if p.is_file()}
 
 
-def rewrite(body: str, src: Path, dst: Path, root: Path, module: str) -> str:
-    """링크를 그 저장소 기준으로 다시 쓰고, 밖이면 «평문으로» 낮춘다."""
+def file_tag(path: Path) -> str:
+    """그 파일의 닻 번호(숫자만) — 없거나 파일이 없으면 빈 문자열. frontmatter 안만 본다."""
+    if not path.is_file():
+        return ""
+    text = path.read_bytes().decode("utf-8", errors="replace")
+    end = text.find("\n---", 3) if text.startswith("---") else -1
+    m = FM_TAG.search(text[:end] if end > 0 else "")
+    return m.group(1)[1:] if m else ""
+
+
+class IndexNums:
+    """발췌 쪽 색인의 닻 번호 — 있으면 «그대로» · 없으면 새로 뽑는다 (SR-130 · v8.249).
+
+    🔴 번호의 주인은 이 생성기 하나다 — `--plant-anchors` 는 `module_task/` 를 건너뛴다.
+       다시 쓸 때마다 새로 뽑으면 그것을 가리키던 참조가 죽고 `check_all` 9단계가 늘 운다.
+    """
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.memo: dict[tuple[str, str], str] = {}
+        self.seen: set[str] | None = None
+
+    def get(self, module: str, section: str) -> str:
+        key = (module, section)
+        if key not in self.memo:
+            path = self.root / module / DOCS / MODULE_DIR / f"{section}.md"
+            self.memo[key] = file_tag(path) or self._mint()
+        return self.memo[key]
+
+    def _mint(self) -> str:
+        import secrets
+        if self.seen is None:                      # 처음 뽑을 때만 훑는다 — 대개는 이미 있다
+            self.seen = {m.group(1) for f in self.root.rglob("*.md")
+                         for m in NUM_SEEN.finditer(f.read_bytes().decode("utf-8", errors="replace"))}
+        while True:
+            num = str(secrets.randbelow(9 * 10 ** 11) + 10 ** 11)
+            if num not in self.seen and num not in self.memo.values():
+                self.seen.add(num)
+                return num
+
+
+def _key(num: str) -> str:
+    return f"<!--r{num}-->" if num else ""
+
+
+def _inside_key(target: Path, key: str) -> str:
+    """안쪽 링크의 열쇠 — 원본의 번호가 대상 «안» 의 닻이면 그대로, 아니면 대상의 파일 닻.
+
+    🔴 상위 원본은 루트 간 링크에 번호를 못 단다(열쇠 전환이 자기 루트의 닻만 본다) —
+       실측: `triangle_game` 초기 구간에서 backend 로 가는 «경위» 9 개가 번호 없이 왔다.
+       대상이 그 module 저장소 안에 있으니 여기서 그 닻을 읽어 단다.
+    """
+    num = key[5:-3] if key else ""
+    if num and target.is_file():
+        text = target.read_bytes().decode("utf-8", errors="replace")
+        if f"tag: t{num}" in text or f"<!--t{num}-->" in text:
+            return key
+    return _key(file_tag(target)) or key
+
+
+def rewrite(body: str, src: Path, dst: Path, root: Path, module: str,
+            twin_num: str = "") -> str:
+    """링크를 그 저장소 기준으로 다시 쓰고, 밖이면 «평문으로» 낮춘다 — 열쇠는 대상에서 단다."""
     src_dir = posixpath.dirname(src.relative_to(root).as_posix())
     dst_dir = posixpath.dirname(dst.relative_to(root).as_posix())
     prefix = f"{module}/{DOCS}/"
@@ -101,24 +167,30 @@ def rewrite(body: str, src: Path, dst: Path, root: Path, module: str) -> str:
         if tgt.startswith(("http", "mailto:", "#")):
             return m.group(0)
         res = posixpath.normpath(posixpath.join(src_dir, tgt))
-        # 🔴 짝으로 바꾸면 상위 색인의 열쇠를 «떼어 낸다» (2026-10-11 · v8.248) — 발췌 쪽 색인은
-        #    생성물이라 닻이 없어, 남기면 그 저장소에서 못 푼 참조가 된다(`backend` 24 · `hosting` 7).
+        # 🔴 짝으로 바꾸면 열쇠도 «짝의 것» 이다 (v8.249) — 상위 색인의 번호를 두면 경로와 번호가
+        #    다른 파일을 가리키고, 떼면(v8.248) 사본이 참조를 잃는다(배포본 표 «참조는 있다»).
         if res in twin:
-            res, key = twin[res], ""
+            new = posixpath.relpath(twin[res], dst_dir)
+            return f"[{label}]({new}{anchor}){_key(twin_num)}"
         inside = f"{module}/{DOCS}/"
         if res.startswith(inside):
             new = posixpath.relpath(res, dst_dir)
-            return f"[{label}]({new}{anchor}){key}"     # 같은 파일이라 그 저장소에서도 풀린다
+            return f"[{label}]({new}{anchor}){_inside_key(root / res, key)}"
         # 🔴 그 저장소 밖이다 — 링크로 두면 sub 단독에서 깨진다.
-        #    지우지 않고 «평문» 으로 낮춘다: 읽는 사람이 경로를 볼 수는 있다. 열쇠는 붙을 링크가 없어 뗀다.
-        return f"{label} (`{res}` — 상위 제품)"
+        #    지우지 않고 «평문» 으로 낮춘다: 읽는 사람이 경로를 볼 수는 있다.
+        #    원본의 번호는 «남긴다» (v8.249) — 그 루트에서 푸는 것은 Q-301 2단계(형제 루트 층)다.
+        return f"{label} (`{res}` — 상위 제품){key}"
 
     _ = prefix
     return LINK.sub(repl, body)
 
 
-def collect(root: Path) -> dict[str, dict[str, dict[str, str]]]:
-    """{module: {구간: {파일명: 본문}}} — 쓸 것을 전부 만들어 둔다."""
+def collect(root: Path, nums: IndexNums | None = None) -> dict[str, dict[str, dict[str, str]]]:
+    """{module: {구간: {파일명: 본문}}} — 쓸 것을 전부 만들어 둔다.
+
+    🔴 발췌 항목의 frontmatter 에 `tag:` 를 «넣지 않는다» — 사본이다(배포본 표).
+    """
+    nums = nums or IndexNums(root)
     base = root / DOCS / TASK_DIR
     out: dict[str, dict[str, dict[str, str]]] = {}
     if not base.is_dir():
@@ -135,7 +207,7 @@ def collect(root: Path) -> dict[str, dict[str, dict[str, str]]]:
                 head = (f"---\ntype: completed_entry\n"
                         f"updated: {fm.get('updated', '')}\n"
                         f"status: {fm.get('status', 'reviewed')}\n---\n\n")
-                body = rewrite(text[at:], src, dst, root, m)
+                body = rewrite(text[at:], src, dst, root, m, nums.get(m, sec.name))
                 out.setdefault(m, {}).setdefault(sec.name, {})[src.name] = (
                     head + BANNER + "\n" + body.lstrip("\n"))
     return out
@@ -169,14 +241,15 @@ DONE_COLS = ["구간", "기간", "항목", "파일"]
 ROW_SECTION = re.compile(rf"\]\((?:\./)?{MODULE_DIR}/(completed_[0-9]+_(?:[0-9]+|early))\.md\)")
 
 
-def entry_row(section: str, files: dict[str, str]) -> str:
+def entry_row(section: str, files: dict[str, str], num: str = "") -> str:
     """기간은 그 module 몫의 첫 날짜 ~ 마지막 날짜 — top 구간의 기간이 아니다(Q-295 결정 A).
 
     구간 이름 · 기간 꼴은 `gen_common` 이 top 색인과 함께 갖는다(v8.246).
+    열쇠는 발췌 쪽 색인의 닻이다(v8.249).
     """
     dates = [n.split("_")[1] for n in files]
     return (f"| **{section_label(section)}** | {period_of(dates)} | {len(files)} | "
-            f"[{section}]({MODULE_DIR}/{section}.md) |")
+            f"[{section}]({MODULE_DIR}/{section}.md){_key(num)} |")
 
 
 def entry_table(text: str, rows: dict[str, str],
@@ -222,21 +295,23 @@ def entry_table(text: str, rows: dict[str, str],
     return "".join(lines[:start + 2] + body + lines[i:]), ""
 
 
-def index_of(module: str, section: str, files: dict[str, str]) -> str:
+def index_of(module: str, section: str, files: dict[str, str],
+             num: str = "", head_num: str = "") -> str:
+    """발췌 쪽 색인 — 원본이 없는 생성물이라 «자기 닻» 을 갖는다(v8.249). 항목 행에는 열쇠가 없다(사본)."""
     names = sorted(files, reverse=True)
     rows = "".join(
         f"| {n.split('_')[1]} | [{label_of(files[n], n)}]({section}/{n}) |\n"
         for n in names)
     return (f"---\ntype: completed\n"
             f"updated: {max((n.split('_')[1] for n in names), default='')}\n"
-            f"status: reviewed\n---\n\n"
+            f"status: reviewed\n" + (f"tag: t{num}\n" if num else "") + "---\n\n"
             f"# 완료 이력 — {section_title(section)} · `{module}` 몫\n\n"
             # 🔴 머리글 표 «선언» — `검사 D44` 가 오류로 잰다. 이 산출물의 `type` 은
             #    `completed` 라 «손으로 쓰는» 완료 항목과 같아
             #    `_is_generated()` 의 면제를 못 받는다 — 찍는 쪽이 넣는 것이 맞다.
             f"<!--tag:head_table-->\n"
             f"| 항목 | 내용 |\n|------|------|\n"
-            f"| **진입점** | [`module_task`](../{MODULE_ENTRY}) |\n"
+            f"| **진입점** | [`module_task`](../{MODULE_ENTRY}){_key(head_num)} |\n"
             f"| **성격** | **생성물**이다 — 상위의 항목 파일에서 만들어진다 |\n\n"
             f"{BANNER}\n---\n\n{TABLE_HEAD}{rows}")
 
@@ -254,7 +329,8 @@ def top_sections(root: Path) -> set[str]:
 
 
 def run(root: Path, apply: bool) -> int:
-    want = collect(root)
+    nums = IndexNums(root)                         # 🔴 한 실행 안에서 항목 · 색인 · 진입점이 같은 번호를 쓴다
+    want = collect(root, nums)
     owned = top_sections(root)
     stale: list[str] = []
     wrote: list[str] = []
@@ -263,10 +339,12 @@ def run(root: Path, apply: bool) -> int:
     for module in sorted(module_roots(root)):
         base = root / module / DOCS / MODULE_DIR
         planned: dict[Path, str] = {}
+        head_num = file_tag(root / module / DOCS / MODULE_ENTRY)
         for section, files in want.get(module, {}).items():
             for name, text in files.items():
                 planned[base / section / name] = text
-            planned[base / f"{section}.md"] = index_of(module, section, files)
+            planned[base / f"{section}.md"] = index_of(module, section, files,
+                                                       nums.get(module, section), head_num)
         # 🔴 삭제는 «top 이 가진 구간» 안으로만 한다 (2026-08-16).
         #    범위를 안 좁히면 손으로 만든 옛 구간까지 삼킨다 — top 에 항목 파일이
         #    아직 없는 저장소에서는 계획이 비어 «전부» 지워진다(실측).
@@ -309,7 +387,8 @@ def run(root: Path, apply: bool) -> int:
             point = root / module / DOCS / MODULE_ENTRY
             rel = point.relative_to(root).as_posix()
             cur = point.read_bytes().decode("utf-8")
-            rows = {sec: entry_row(sec, files) for sec, files in want.get(module, {}).items()}
+            rows = {sec: entry_row(sec, files, nums.get(module, sec))
+                    for sec, files in want.get(module, {}).items()}
             new, why = entry_table(cur, rows, owned)
             if new is None:
                 broken.append(f"{rel} — {why}")      # 🔴 쓰지 않는다(결정 B)

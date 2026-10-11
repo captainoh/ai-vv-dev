@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-15
+updated: 2026-10-11
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -10,7 +10,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-74, SR-75, SR-76, SR-77, SR-96, SR-97, SR-98,
              SR-99, SR-100, SR-101, SR-103,
              SR-105, SR-106, SR-110, SR-111, SR-112, SR-80, SR-115, SR-116,
-             SR-60, SR-118, SR-119, SR-122, SR-123, SR-125]
+             SR-60, SR-118, SR-119, SR-122, SR-123, SR-125, SR-131]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)

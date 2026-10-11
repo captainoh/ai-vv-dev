@@ -507,7 +507,7 @@ tag: t299259570106
 | SDD_RM §19.4 | `316012727914` | SDD_RM |  | 자동 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.4 조용한 자리 | 0 |
 | SDD_RM §20.2 | `135103897472` | SDD_RM |  | 자동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.2 주석과 문자열을 가르는 법 | 7 |
 | SDD_RM §20.3 | `564340529944` | SDD_RM |  | 자동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.3 할 일을 알림이 가른다 | 1 |
-| SDD_RM §20.3.1 | `244029596230` | SDD_RM |  | 자동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.3.1 숨은번호가 어디서도 안 풀린다 | 7 |
+| SDD_RM §20.3.1 | `244029596230` | SDD_RM |  | 자동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.3.1 숨은번호가 어디서도 안 풀린다 | 8 |
 | SDD_RM §20.4 | `124014040731` | SDD_RM |  | 자동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.4 조용한 자리 | 1 |
 | SDD_RM §20.4.1 | `408728618760` | SDD_RM |  | 자동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | 20.4.1 시험 폴더 — 주석 · 문서 문자열만 읽는다 | 8 |
 | SDD_RM §21.1 | `494142582099` | SDD_RM |  | 자동 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md) | 21.1 «발급한 것» 을 닻으로 가른다 | 1 |
@@ -528,10 +528,10 @@ tag: t299259570106
 | SDD_deploy §5.4 | `674045653667` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 5.4 신규 CLI 추가 — 설계상 고려사항 | 1 |
 | SDD_skills §6 | `892815311752` | SDD_skills |  | 자동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 6. 여기 없는 것 | 1 |
 | SDD_tag_tool §10.3 | `791706744241` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 10.3 되돌리기 — `--fuse-anchors` | 1 |
-| SDD_tag_tool §11.12 | `952962551694` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.12 갱신 재료는 «원본이 곁에 있나» 로 정한다 (`… | 3 |
+| SDD_tag_tool §11.12 | `952962551694` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.12 갱신 재료는 «원본이 곁에 있나» 로 정한다 (`… | 6 |
 | SDD_tag_tool §11.3 | `594676675802` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.3 상황별 해법 — 무엇이 그것을 푸나 | 3 |
-| SDD_tag_tool §11.5 | `877519856652` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.5 해소 흐름 — 넷을 그 차례로 본다 | 3 |
-| SDD_tag_tool §11.6 | `247762912599` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.6 무엇을 캐시에 담나 — «항목» 으로 가른다 | 4 |
+| SDD_tag_tool §11.5 | `877519856652` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.5 해소 흐름 — 다섯을 그 차례로 본다 | 5 |
+| SDD_tag_tool §11.6 | `247762912599` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.6 무엇을 캐시에 담나 — «항목» 으로 가른다 | 5 |
 | SDD_tag_tool §11.7 | `756746961095` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.7 캐시 파일 — 무엇을 어떤 모양으로 적나 | 1 |
 | SDD_tag_tool §11.9 | `518605194313` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 11.9 인터페이스 — 코딩할 때 손대는 자리 | 1 |
 | SDD_tag_tool §7.10 | `401719011174` | SDD_tag_tool |  | 자동 | [050_SDD_tag_tool.md](SDD/050_SDD_tag_tool.md) | 7.10 설계 근거 — 고려한 대안 | 0 |
@@ -587,7 +587,7 @@ tag: t299259570106
 | SR-129 | `736723529876` | SR-129 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-129 · 작업 원칙 전문이 저장소 고유 지시를 밀어내… | 12 |
 | SR-13 | `848351712714` | SR-13 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-13 · 배포·적용 결과를 기계가 점검할 수 있다 | 14 |
 | SR-130 | `676400006624` | SR-130 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-130 · 생성물을 다시 써도 그 파일의 닻 · 상태 … | 18 |
-| SR-131 | `504035265959` | SR-131 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-131 · 다른 루트를 가리키는 번호를 같은 작업 트리… | 3 |
+| SR-131 | `504035265959` | SR-131 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-131 · 다른 루트를 가리키는 번호를 같은 작업 트리… | 11 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 23 |
 | SR-15 | `932381583886` | SR-15 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-15 · 적용 단계를 선택적으로 건너뛸 수 있다 | 8 |
 | SR-16 | `450574559537` | SR-16 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-16 · 자동화할 수 없는 잔여 작업을 사용자에게 알린다 | 10 |
@@ -628,7 +628,7 @@ tag: t299259570106
 | SR-52 | `565875248294` | SR-52 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-52 · 요구를 사슬로 되짚을 수 있다 | 51 |
 | SR-53 | `500305489772` | SR-53 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-53 · 다중 Tag.md 파일을 처리할 수 있다 | 71 |
 | SR-54 | `709669863690` | SR-54 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | ~~SR-54~~ · 추적 ID 의 «정의처» 를 기계가 안다 | 32 |
-| SR-55 | `788271081410` | SR-55 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-55 · 열쇠는 하나다 | 99 |
+| SR-55 | `788271081410` | SR-55 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-55 · 열쇠는 하나다 | 101 |
 | SR-56 | `890533981700` | SR-56 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-56 · Tag 사전(`Tag.md`)은 사람이 정하는… | 34 |
 | SR-57 | `863405538484` | SR-57 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-57 · 참조에서 기계가 고치는 것은 «별명» 뿐이다 | 19 |
 | SR-58 | `415299667129` | SR-58 |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | SR-58 · 원문을 고치는 동작은 «별도 모드» 다 | 7 |

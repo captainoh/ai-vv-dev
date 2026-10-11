@@ -27,7 +27,7 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 36 | 36 | 0 |
-| SyRS | 125 | 124 | 1 |
+| SyRS | 125 | 125 | 0 |
 | SDD | 102 | 102 | 0 |
 | Impl | 18 | 10 | 8 |
 | Test | 33 | — | — |
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-131` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
@@ -251,6 +250,8 @@ tag: t180225282494
 | [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 |
 | [SR-127]<!--r798796758984--> 생성물의 갱신일 | `040_SDD_documentation_system` | **[§3.25](SDD/040_SDD_documentation_system.md)<!--r148718067014-->** | 공통 갱신일 쓰기 — 대상은 생성기 전부 |
 | [SR-130]<!--r676400006624--> 생성물의 머리 | `040_SDD_documentation_system` | **[§3.26](SDD/040_SDD_documentation_system.md)<!--r149924754519-->** | 머리 이어받기 공용 함수 · 공용 저장소 찾기 |
+| [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
+| [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `020_SDD_rule_monitoring` | **[§20.3.1](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r244029596230-->** | `검사 R3` · `검사 D37` 의 네 층 |
 | [SR-109]<!--r807820605152--> 판 올림 판정 기준 | `040_SDD_documentation_system` | **[§3.20](SDD/040_SDD_documentation_system.md)<!--r248439000725-->** | 체계 §13 이 기준을 갖는다 |
 | [SR-110]<!--r775485948922--> 판 올림 환기 | `020_SDD_rule_monitoring` | **[§4.3](SDD/020_SDD_rule_monitoring.md)<!--r983605047019-->** | 작업 마감에 변경 계약이 묻는다 |
 | `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |

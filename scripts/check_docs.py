@@ -2126,12 +2126,18 @@ def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 이 갈래가 없으면 D5 는 폴더형에서 통째로 조용해진다 — 항목이 파일이 되면
        「날짜 불릿」이라는 «모양» 이 사라지기 때문이다(실측: 폴더형 0 · 인라인 1).
        근거를 «모양» 이 아니라 규격이 정한 «자리» 로 옮겼다.
+
+    🔴 `module_task/` 의 발췌본은 대상 밖이다 (2026-10-11 · v8.248) — 경위는 상위 원본이 갖고,
+       생성기가 저장소 밖 링크를 «평문» 으로 낮추므로([체계 §4.14.2]<!--r183608548257-->) 발췌본에서 재면
+       상위 작업 문서를 가리키던 경위가 전부 «산출물만 링크됐다» 로 뜬다(`backend` 18건).
     """
     out: list[Finding] = []
     for path in project_task_files(docs_dir):
         if not path.name.startswith("entry_"):
             continue
         rel = str(path.relative_to(root)).replace("\\", "/")
+        if f"/{TASK_DIRS[1]}/" in f"/{rel}":
+            continue                    # 발췌본 — 원본이 따로 있다
         doc = load(path, root)
         row = None
         for j in head_table_lines(doc):

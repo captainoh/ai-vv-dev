@@ -1779,10 +1779,10 @@ class TestEntryFileChecks(unittest.TestCase):
              "| 항목 | 내용 |\n|---|---|\n| x | y |\n\n")
     ROW = "| 2026-08-17 | [무엇](completed_000_early/entry_2026-08-17_x.md) |\n"
 
-    def codes(self, trace: str, in_index: bool = True) -> set:
+    def codes(self, trace: str, in_index: bool = True, task_dir: str = "Project_Task") -> set:
         with TempRepo() as r:
             docs = r.root / "documents"
-            sec = docs / "Project_Task" / "completed_000_early"
+            sec = docs / task_dir / "completed_000_early"
             sec.mkdir(parents=True)
             (sec.parent / "completed_000_early.md").write_text(
                 self.INDEX + (self.ROW if in_index else ""), encoding="utf-8")
@@ -1808,6 +1808,21 @@ class TestEntryFileChecks(unittest.TestCase):
 
     def test_product_only_link_fails(self):
         self.assertIn("D5", self.codes("| **경위** | [산출물](../../Reference/x.md) |\n"))
+
+    # `gen_module_task` 가 상위 밖을 가리키는 경위를 낮춘 꼴 그대로다(체계 §4.14.2).
+    DEMOTED = "| **경위** | w (`documents/Works/a/walkthrough.md` — 상위 제품) |\n"
+
+    def test_module_task_projection_is_exempt(self):
+        """🔴 발췌본은 대상이 아니다 (2026-10-11 · v8.248) — 경위는 상위 원본이 갖는다.
+
+        생성기가 저장소 밖 링크를 «평문» 으로 낮추므로(설계대로), 발췌본에서 이 검사를 돌리면
+        상위 작업 문서를 가리키던 경위가 전부 «산출물만 링크됐다» 로 뜬다 — `backend` 18건이 그것이었다.
+        """
+        self.assertNotIn("D5", self.codes(self.DEMOTED, task_dir="module_task"))
+
+    def test_demoted_trace_still_fails_in_project_task(self):
+        """반대쪽 — 손으로 쓰는 원본이 평문 경위만 가지면 여전히 운다."""
+        self.assertIn("D5", self.codes(self.DEMOTED))
 
     def test_d9_missing_index_row(self):
         row = "| **경위** | [w](../../Works/a/walkthrough.md) |\n"

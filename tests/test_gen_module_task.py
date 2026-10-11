@@ -227,6 +227,37 @@ class TestEarlySection(unittest.TestCase):
             text = r.out.read_text(encoding="utf-8")
             self.assertIn("[151~180차](../completed_151_180.md)", text)
 
+    def test_section_index_key_is_dropped(self):
+        """🔴 짝으로 바꾼 링크에 상위 색인의 «열쇠» 를 남기지 않는다 (2026-10-11 · v8.248).
+
+        발췌 쪽 색인은 생성물이라 닻이 없다 — 상위의 번호가 그대로 남으면 그 저장소에서
+        «못 푼 참조» 가 된다. 실측: `triangle_game` 의 `backend` 24 · `hosting` 7 건이 다 이것이었다.
+        """
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md",
+                    ENTRY + "\n| **구간** | [151~180차](../completed_151_180.md)<!--r669245650823--> |\n")
+            G.run(r.root, apply=True)
+            text = r.out.read_text(encoding="utf-8")
+            self.assertIn("[151~180차](../completed_151_180.md) |", text)
+            self.assertNotIn("669245650823", text)
+
+    def test_demoted_link_drops_its_key(self):
+        """평문으로 낮춘 링크에도 열쇠를 남기지 않는다 — 그 번호가 붙을 링크가 없다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md",
+                    ENTRY.replace("feature_plan.md)", "feature_plan.md)<!--r111111111111-->"))
+            G.run(r.root, apply=True)
+            self.assertNotIn("111111111111", r.out.read_text(encoding="utf-8"))
+
+    def test_key_inside_module_is_kept(self):
+        """그 저장소 «안» 을 가리키면 열쇠를 둔다 — 같은 파일이라 그 저장소에서도 풀린다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY + (
+                "\n[모듈 계획](../../../backend/documents/Works/b/work_plan.md)<!--r222222222222-->\n"))
+            G.run(r.root, apply=True)
+            self.assertIn("](../../Works/b/work_plan.md)<!--r222222222222-->",
+                          r.out.read_text(encoding="utf-8"))
+
     def test_index_title_and_label(self):
         """색인은 «읽을 수 있어야» 한다 — 파일명이 아니라 제목을 건다."""
         text = G.index_of("backend", "completed_000_early",

@@ -44,7 +44,7 @@ MODULE_ENTRY = "module_task.md"
 #    세 저장소가 아직 초기 구간 안에 있어, 숫자만 받으면 생성기가 한 번도 돌지 않는다 —
 #    발췌를 통째로 지워도 «이미 최신» 이라 답했다(실측).
 SECTION = re.compile(r"^completed_[0-9]+_(?:[0-9]+|early)$")
-LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+?)(#[^)]*)?\)")
+LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+?)(#[^)]*)?\)(<!--r\d{12}-->)?")   # 끝은 숨은 열쇠(있으면)
 TITLE = re.compile(r"^#\s+(.+)$", re.M)
 DATED_TITLE = re.compile(r"^\d{4}-\d{2}-\d{2}\s*[—-]\s*")
 TABLE_HEAD = "| 날짜 | 항목 |\n|---|---|\n"
@@ -97,17 +97,20 @@ def rewrite(body: str, src: Path, dst: Path, root: Path, module: str) -> str:
     twin = {f"{DOCS}/{TASK_DIR}/{section}.md": f"{module}/{DOCS}/{MODULE_DIR}/{section}.md"}
 
     def repl(m):
-        label, tgt, anchor = m.group(1), m.group(2), m.group(3) or ""
+        label, tgt, anchor, key = m.group(1), m.group(2), m.group(3) or "", m.group(4) or ""
         if tgt.startswith(("http", "mailto:", "#")):
             return m.group(0)
         res = posixpath.normpath(posixpath.join(src_dir, tgt))
-        res = twin.get(res, res)
+        # 🔴 짝으로 바꾸면 상위 색인의 열쇠를 «떼어 낸다» (2026-10-11 · v8.248) — 발췌 쪽 색인은
+        #    생성물이라 닻이 없어, 남기면 그 저장소에서 못 푼 참조가 된다(`backend` 24 · `hosting` 7).
+        if res in twin:
+            res, key = twin[res], ""
         inside = f"{module}/{DOCS}/"
         if res.startswith(inside):
             new = posixpath.relpath(res, dst_dir)
-            return f"[{label}]({new}{anchor})"
+            return f"[{label}]({new}{anchor}){key}"     # 같은 파일이라 그 저장소에서도 풀린다
         # 🔴 그 저장소 밖이다 — 링크로 두면 sub 단독에서 깨진다.
-        #    지우지 않고 «평문» 으로 낮춘다: 읽는 사람이 경로를 볼 수는 있다.
+        #    지우지 않고 «평문» 으로 낮춘다: 읽는 사람이 경로를 볼 수는 있다. 열쇠는 붙을 링크가 없어 뗀다.
         return f"{label} (`{res}` — 상위 제품)"
 
     _ = prefix

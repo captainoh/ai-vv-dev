@@ -531,15 +531,45 @@ def read_external(root: Path) -> dict:
     return idx
 
 
-def resolve_one(root: Path, num: str, anchors: list[dict]) -> tuple[str, dict]:
-    """번호 하나를 넷의 차례로 푼다 ([SDD_tag_tool §11.5]<!--r877519856652-->).
+def sibling_anchors(root: Path, siblings: list[Path] | None) -> list[dict]:
+    """같은 작업 트리의 «형제 루트» 닻 — 경로를 «이 루트 기준» 으로 바꿔 담는다 ([SR-131]<!--r504035265959--> · [SDD_tag_tool §11.5]<!--r877519856652-->).
+
+    🔴 형제 목록은 그 실행의 루트 목록이다 — 여기서 새로 찾지 «않는다»(`sibling_alias_index()` 와 같은 선).
+       `--root <module>` 로 부르면 형제가 없어 빈 목록이다 — 단독 저장소는 캐시가 맡는다.
+    🔴 같은 번호가 형제 둘 이상에 있으면 뺀다 — 어느 쪽인지 정할 수 없다.
+    🔴 경로를 이 루트의 `documents/` 기준으로 바꾼다 — 갱신 축(`_at()`)이 그 기준으로 링크를 다시 쓴다.
+    """
+    import os
+    here = root.resolve()
+    base = (root / DOCS).resolve()
+    found: list[dict] = []
+    count: dict[str, int] = {}
+    for q in siblings or []:
+        if q.resolve() == here:
+            continue
+        for a in scan(q)[0]:
+            src = ((q / DOCS) / a["file"]).resolve()
+            found.append({**a, "file": Path(os.path.relpath(src, base)).as_posix(),
+                          "origin": q.resolve().name})
+            count[a["num"]] = count.get(a["num"], 0) + 1
+    return [a for a in found if count[a["num"]] == 1]
+
+
+def resolve_one(root: Path, num: str, anchors: list[dict],
+                sibs: list[dict] | None = None) -> tuple[str, dict]:
+    """번호 하나를 다섯의 차례로 푼다 ([SDD_tag_tool §11.5]<!--r877519856652-->).
 
     반환은 (어디서 풀었나, 값). 못 풀면 ("미해소", {}).
+    🔴 형제 루트는 이 루트 «다음» · 규격 «앞» 이다 (v8.250 · [SR-131]<!--r504035265959-->) — 원본이 곁에 있다.
     """
     for a in anchors:
         if a["num"] == num:
             return "이 루트", {"alias": a["alias"], "origin": root.name,
                              "file": a["file"], "section": a["section"]}
+    for a in sibs or ():
+        if a["num"] == num:
+            return "형제 루트", {"alias": a["alias"], "origin": a["origin"],
+                              "file": a["file"], "section": a["section"]}
     for r in dict_rows(spec_dict()):
         if r["num"] == num:
             return "규격 저장소", {"alias": r["alias"], "origin": spec_dict().parents[1].name,
@@ -599,7 +629,7 @@ def material_of(root: Path, where: str) -> str:
 
     🔴 이 루트는 사전이 아니라 «지금 훑은 것» 이다 — 사전 날짜를 찍으면 거짓이 된다.
     """
-    if where == "이 루트":
+    if where in ("이 루트", "형제 루트"):
         return "지금 훑음"
     if where == "규격 저장소":
         return f"규격 사전 {updated_of(spec_dict())}"
@@ -1721,9 +1751,9 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     #    AI 가 문서를 읽지 않고 밖 번호를 처리하게 하는 것이 이 모드의 목적이다.
     if a.resolve:
         num = a.resolve.lstrip("tr")
-        where, v = resolve_one(root, num, anchors)
+        where, v = resolve_one(root, num, anchors, sibling_anchors(root, siblings))
         if where == "미해소":
-            print(f"[gen_tags] {num} — 미해소 (이 루트·규격 사전·캐시 어디에도 없다)")
+            print(f"[gen_tags] {num} — 미해소 (이 루트·형제 루트·규격 사전·캐시 어디에도 없다)")
             return 1
         print(f"[gen_tags] {num} — {where}")
         print(f"  별명 {v['alias']} · 출처 {v['origin']}")
@@ -1747,13 +1777,16 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     #    필드 이름을 박으면 그 시험들이 이 모드와 무관하게 깨진다(2026-09-16 실측 · 회귀 1건).
     if getattr(a, "context", ""):
         num = a.context.lstrip("tr")
-        where, v = resolve_one(root, num, anchors)
+        where, v = resolve_one(root, num, anchors, sibling_anchors(root, siblings))
         if where == "미해소":
-            print(f"[gen_tags] {num} — 미해소 (이 루트·규격 사전·캐시 어디에도 없다)")
+            print(f"[gen_tags] {num} — 미해소 (이 루트·형제 루트·규격 사전·캐시 어디에도 없다)")
             return 1
         print(f"[gen_tags] {num} — {where} · 재료 {material_of(root, where)}")
         print(f"  별명 {v['alias']} · 출처 {v['origin']}")
         print(f"  파일 {v['file']} · 절 {v['section']}")
+        if where == "형제 루트":
+            print("  본문은 그 루트에서 연다 — 같은 작업 트리라 원본이 이 기계에 있다")
+            return 0
         if where != "이 루트":
             print("  본문 없음 — 원본이 이 기계에 없다. 그 저장소에서 연다")
             return 0
@@ -1816,7 +1849,14 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
 
     # 🔴 «전환» 은 심기 «뒤» 다 — 목적지에 닻이 있어야 붙일 번호가 나온다.
     if a.convert:
-        done, ask = convert_links(base, root, anchor_by_file(base), dry=a.check)
+        # 🔴 경로가 형제 루트에 들면 그 루트의 파일 닻을 본다 (v8.250 · [SR-55]<!--r788271081410--> · [SDD_tag_tool §6]<!--r559592855795-->).
+        #    이 루트만 담으면 Top 에서 module 로 가는 링크가 «닻 없는 목적지» 로 읽혀 열쇠가 안 붙는다.
+        by_path = anchor_by_file(base)
+        for q in siblings or []:
+            if q.resolve() != root.resolve():
+                for p, n in anchor_by_file(q / DOCS).items():
+                    by_path.setdefault(p, n)
+        done, ask = convert_links(base, root, by_path, dry=a.check)
         print(f"[gen_tags] 링크 전환: {len(done)}곳"
               if done else "[gen_tags] 링크 전환: 붙일 것이 없다")
         for item in ask:
@@ -1850,6 +1890,12 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     by_sec, by_num = section_index(anchors)
     if a.sync_refs or a.check or a.suggest:
         by_file = file_index(anchors)
+        # 🔴 갱신도 형제를 본다 (v8.250 · [SDD_tag_tool §6]<!--r559592855795-->) — 전환이 붙인 다른 루트의 번호를
+        #    이 루트 닻만으로 재면 «사전에서 못 찾았다» 로 운다. 이 루트가 이기고, 이 루트에서 겹친 번호는 넣지 않는다.
+        _bad = ambiguous_nums(anchors)
+        for s in sibling_anchors(root, siblings):
+            if s["num"] not in _bad:
+                by_file.setdefault(s["num"], s["file"])
         by_attach = attach_index(anchors)
         # 🔴 «안 고친 것» 을 말한다 — 조용히 건너뛰면 사람이 낡았다고 오해한다.
         _dup = ambiguous_nums(anchors)

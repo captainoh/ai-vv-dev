@@ -574,6 +574,7 @@ check_declaration_mismatch 이행표 ↔ implements   D33  ← sdd 만 · 두 �
 check_exclusion_row        「제외」 행의 규격      D34  ← moc 만 · 있을 때만 돈다
 check_multi_anchor         한 줄에 닻이 여럿인가   D36  ← 접히지 않은 통과 상태
 _external_index            밖 참조가 두 층에서 풀리나 D37  ← 규격 사전 + 캐시
+_sibling_numbers           형제 루트에서 풀리나   D37·R3 ← 같은 작업 트리 · 그 실행의 루트 목록(v8.250)
 ```
 
 **여기 없는 것이 이 층을 이해하는 핵심이다.**

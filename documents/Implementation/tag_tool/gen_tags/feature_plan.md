@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-10-11
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28]
@@ -55,6 +55,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-10-11** — [Phase 49](feature_task/phase_49.md)<!--r782644716872--> — 해소 · 전환 · 갱신이 같은 작업 트리의 «형제 루트» 를 본다([SR-131]<!--r504035265959--> · [SR-55]<!--r788271081410-->) · `check_docs` 의 `D37` · `R3` 도 같은 네 층. 판 `v8.250` · `Q-301` 완료
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 6건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

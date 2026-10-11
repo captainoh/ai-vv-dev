@@ -4235,12 +4235,14 @@ def check_tags(root: Path, docs_dir: Path,
         #    2층 캐시는 있을 수도 없을 수도 있다 — 없으면 조용히 빈 dict 다.
         #    풀리면 «살아 있는 참조» 이므로 아무 지적도 내지 않는다.
         outside = _external_index(root)
+        # 🔴 형제 루트가 «네째» 층이다 (v8.250 · [SR-131]<!--r504035265959-->) — `R3` 와 같은 층을 쓴다(`_resolvable_numbers`).
+        sibling = _sibling_numbers(str(root))
         for num, rel, i in refs:
-            if num in anchors or num in outside:
+            if num in anchors or num in sibling or num in outside:
                 continue
             out.append(Finding("D37", rel, i,
                                f"참조 `r{num}` 을 어느 층에서도 못 풀었다",
-                               "이 루트에도 규격 사전에도 캐시에도 없다 — "
+                               "이 루트에도 형제 루트에도 규격 사전에도 캐시에도 없다 — "
                                "밖의 것이면 `gen_tags.py --root . --external` 로 캐시를 만든다"))
     elif refs:
         out.append(Finding("D15", docs_dir.name, 1,
@@ -6755,25 +6757,64 @@ _FM_TAG_LINE = re.compile(r"^tag:[ \t]*t(\d{12,})[ \t]*$", re.M)
 
 
 @lru_cache(maxsize=None)
-def _resolvable_numbers(root_str: str) -> frozenset | None:
-    """이 루트에서 «풀리는» 숨은번호 — 닻 자리의 절 닻 · 파일 닻 + 규격 사전 + 밖 캐시 (`R3` · [SDD_RM §20.3.1]<!--r244029596230-->).
-
-    `None` = 닻 자리가 하나도 없다 — «없다» 가 아니라 «안 보인다» 라 판정하지 않는다(SR-65).
-    🔴 세 층은 `D37` 과 같다 — 넷째 층을 두면 같은 번호가 문서에서는 살고 소스에서는 죽는다.
-    🔴 루트마다 한 번 짓는다 — 규격 사전은 수천 행이라 소스 파일마다 읽으면 쓰는 순간의 되먹임이 편집을 붙잡는다.
-    """
+def _local_anchor_numbers(root_str: str) -> frozenset | None:
+    """그 루트 닻 자리의 절 닻 · 파일 닻 번호 — 밖 층은 넣지 않는다. `None` = 닻 자리가 없다."""
     root = Path(root_str)
     home, extra = anchor_dirs(root)
     spots = [root / name for name in (home, *extra)]
     if not [s for s in spots if s.is_dir() or anchor_spot_files(s)]:
         return None
-    nums = set(_anchor_files(root_str)) | _external_index(root)
+    nums = set(_anchor_files(root_str))
     for f in {x.resolve() for s in spots for x in anchor_spot_files(s)}:
         head = f.read_text(encoding="utf-8", errors="replace").replace(chr(13), "")
         if head.startswith("---" + chr(10)):
             end = head.find(chr(10) + "---", 3)
             nums |= set(_FM_TAG_LINE.findall(head[:end if end >= 0 else 0]))
     return frozenset(nums)
+
+
+# 그 실행의 루트 목록 — `main()` 이 정한다. 비어 있으면 그 루트 «아래» 의 문서 루트로 정한다(훅이 `run_one` 만 부를 때).
+_RUN_ROOTS: tuple[str, ...] = ()
+
+
+def set_run_roots(roots) -> None:
+    """형제 루트 층의 범위를 정한다 — `gen_tags` 의 `main()` 이 루트 목록을 넘기는 것과 같은 자다."""
+    global _RUN_ROOTS
+    _RUN_ROOTS = tuple(str(Path(r).resolve()) for r in roots)
+    _sibling_numbers.cache_clear()
+
+
+@lru_cache(maxsize=None)
+def _sibling_numbers(root_str: str) -> frozenset:
+    """같은 작업 트리의 «형제 루트» 에서 풀리는 번호 ([SR-131]<!--r504035265959--> · [SDD_RM §20.3.1]<!--r244029596230-->).
+
+    🔴 형제 둘 이상에 있는 번호는 뺀다 — 어느 쪽인지 정할 수 없다.
+    🔴 `--root <module>` 로 부르면 형제가 없다 — 단독 저장소는 캐시가 맡는다(전과 같다).
+    """
+    here = str(Path(root_str).resolve())
+    roots = _RUN_ROOTS or tuple(str(p.resolve()) for p in doc_roots_or_self(Path(root_str)))
+    count: dict[str, int] = {}
+    for q in roots:
+        if q == here:
+            continue
+        for n in _local_anchor_numbers(q) or ():
+            count[n] = count.get(n, 0) + 1
+    return frozenset(n for n, k in count.items() if k == 1)
+
+
+@lru_cache(maxsize=None)
+def _resolvable_numbers(root_str: str) -> frozenset | None:
+    """이 루트에서 «풀리는» 숨은번호 — 닻 자리 + 형제 루트 + 규격 사전 + 밖 캐시 (`R3` · [SDD_RM §20.3.1]<!--r244029596230-->).
+
+    `None` = 닻 자리가 하나도 없다 — «없다» 가 아니라 «안 보인다» 라 판정하지 않는다(SR-65).
+    🔴 네 층은 `D37` 과 같다 — 다섯째 층을 두면 같은 번호가 문서에서는 살고 소스에서는 죽는다.
+       형제 루트(v8.250 · [SR-131]<!--r504035265959-->)는 두 입구에 함께 더했다.
+    🔴 루트마다 한 번 짓는다 — 규격 사전은 수천 행이라 소스 파일마다 읽으면 쓰는 순간의 되먹임이 편집을 붙잡는다.
+    """
+    local = _local_anchor_numbers(root_str)
+    if local is None:
+        return None
+    return local | _sibling_numbers(root_str) | _external_index(Path(root_str))
 
 
 @lru_cache(maxsize=None)
@@ -8327,6 +8368,8 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
+    # 🔴 형제 루트 층의 범위 = 이 실행의 루트 목록 (v8.250 · [SR-131]<!--r504035265959-->) — `--all-roots` 든 아니든 같은 자다.
+    set_run_roots(doc_roots_or_self(root, args.docs))
     cli = {k: getattr(args, k) for k in
            ("bold_per10", "overflow_pct", "table_cols", "min_lines")}
     if args.print_config:

@@ -89,6 +89,40 @@ def test_declaration_not_mention(tmp_path):
     assert [x.code for x in C.check_doc_symbols(tmp_path, tmp_path / "documents")] == ["R4"]
 
 
+def test_env_read_counts_as_declaration(tmp_path):
+    """🔴 본 시험 — 환경 변수는 «읽는 자리» 가 선언이다 (2026-10-11).
+
+    코드는 그 이름을 문자열로만 갖는다(`os.environ.get("X")`). 종전에는 선언으로 안 거둬
+    `md_to_video` 의 `GOOGLE_TTS_API_KEY` · `GOOGLE_APPLICATION_CREDENTIALS` 가 «코드에 없다» 로 11건 떴다.
+    """
+    _write(tmp_path / "scripts" / "tool.py", SRC
+           + 'key = os.environ.get("TTS_API_KEY")' + LF
+           + 'path = os.getenv("SA_CREDENTIALS", "")' + LF
+           + 'home = os.environ["APP_HOME_DIR"]' + LF)
+    _write(tmp_path / "documents" / "d.md",
+           "---" + LF + "type: sdd" + LF + "status: draft" + LF + "---" + LF + LF
+           + "`TTS_API_KEY` · `SA_CREDENTIALS` · `APP_HOME_DIR` 를 둔다." + LF)
+    assert C.check_doc_symbols(tmp_path, tmp_path / "documents") == []
+
+
+def test_env_read_in_comment_is_not_declaration(tmp_path):
+    """대조군 — 주석 안의 읽기는 선언이 아니다(`test_declaration_not_mention` 과 같은 선)."""
+    _write(tmp_path / "scripts" / "tool.py", SRC + '# os.environ.get("GONE_KEY") 는 지웠다' + LF)
+    _write(tmp_path / "documents" / "d.md",
+           "---" + LF + "type: sdd" + LF + "status: draft" + LF + "---" + LF + LF
+           + "`GONE_KEY` 를 둔다." + LF)
+    assert [x.code for x in C.check_doc_symbols(tmp_path, tmp_path / "documents")] == ["R4"]
+
+
+def test_env_name_only_in_message_is_not_declaration(tmp_path):
+    """대조군 — 안내 문자열에 이름이 «나오는» 것은 읽기가 아니다 — 읽는 줄을 지우면 운다."""
+    _write(tmp_path / "scripts" / "tool.py", SRC + 'die("Set OLD_API_KEY first")' + LF)
+    _write(tmp_path / "documents" / "d.md",
+           "---" + LF + "type: sdd" + LF + "status: draft" + LF + "---" + LF + LF
+           + "`OLD_API_KEY` 를 둔다." + LF)
+    assert [x.code for x in C.check_doc_symbols(tmp_path, tmp_path / "documents")] == ["R4"]
+
+
 def test_tests_dir_counts_as_declaration(tmp_path):
     """대조군 — `tests/` 의 helper 는 실물이다(`R3` 와 축이 반대다)."""
     _write(tmp_path / "scripts" / "tool.py", SRC)

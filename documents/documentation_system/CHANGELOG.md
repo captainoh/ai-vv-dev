@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-11 | `v8.252` | [환경 변수는 «읽는 자리» 가 선언이다 (`검사 R4`)](Changelog/change_log_2026-10-11_v8.252_r4_env_read.md)<!--r417804366278--> | 051_checks.md 의 `R4` 행 · 980_glossary.md 의 «선언(코드 심볼)» 행과 «안 풀리는 숨은번호» 행(형제 루트 — `v8.250` 때 빠뜨림) · `check_docs.py` 의 언어 표(Python) |
 | 2026-10-11 | `v8.251` | [밖 이름 캐시는 채택 저장소에서도 git 밖이다](Changelog/change_log_2026-10-11_v8.251_external_cache_untracked.md)<!--r214720095860--> | 052_reference.md 의 «캐시 파일의 규격» 표 git 칸 · `doc-seed` 의 Tag 단계 · `gen_tags.py --external` |
 | 2026-10-11 | `v8.250` | [루트를 넘는 번호를 같은 작업 트리 안에서 푼다](Changelog/change_log_2026-10-11_v8.250_sibling_root_numbers.md)<!--r384037299529--> | 052_reference.md 의 [밖참조]<!--r339827672678--> 문단 · `gen_tags.py`(해소 · 전환 · 갱신) · `check_docs.py`(`D37` · `R3`) |
 | 2026-10-11 | `v8.249` | [발췌본의 열쇠는 «대상의 닻» 에서 단다](Changelog/change_log_2026-10-11_v8.249_module_task_number_first.md)<!--r277042379957--> | 042_non_chain.md §4.14.2<!--r183608548257--> 의 «숨은 열쇠» 문단(`v8.248` 것을 다시 썼다) · 052_reference.md 의 배포본 표 아래 한 줄 · `templates.md` 의 `module_task.md` 견본 · 980_glossary.md 의 «발췌 쪽 색인» · `gen_module_task.py` |

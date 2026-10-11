@@ -307,6 +307,7 @@ tag: t300343585831
 | v8.249 | **흡수한 module 이 있으면 — 저장소 루트에서 `gen_module_task.py --root .` 를 한 번 돌린다.** 발췌 쪽 색인에 닻이 생기고 발췌본 링크에 «대상의 닻» 열쇠가 붙는다(`v8.248` 이 뗀 밖 번호도 돌아온다). 그 뒤 module 루트마다 `gen_tags.py --root <module>` 로 사전을 다시 만들고 `--check` 가 «사전에서 못 찾았다» 를 내지 않는지 본다. **흡수한 module 이 없으면 이행 없음** |
 | v8.250 | **흡수한 module 이 있으면 — 저장소 루트에서 `gen_tags.py --root . --convert-links` 를 한 번 돌린다.** 루트를 넘는 링크(Top ↔ module)에 번호가 붙는다. 이어서 `gen_tags.py --root .` 로 사전을 다시 만들고 `--check` 가 «사전에서 못 찾았다» 를 내지 않는지 본다. **흡수한 module 이 없으면 이행 없음** — `검사 D37` · `검사 R3` 의 형제 층은 검사기 쪽이라 부르기만 한다 |
 | v8.251 | **문서 루트마다 그 루트의 `.gitignore`(없으면 만든다)에 `Tag_external.md` 한 줄을 더한다.** 흡수한 module 의 루트(`backend/` 같은)는 그 폴더의 `.gitignore` 다 — 단독 저장소로 되돌려 보낼 때 따라간다. `git check-ignore documents/Tag_external.md` 가 루트마다 성공하는지 본다. 이미 커밋된 캐시가 있으면 `git rm --cached` 로 뺀다 |
+| v8.252 | **이행 없음 — 검사가 덜 운다.** 검사기는 규격 저장소에 있어 따르는 쪽은 부르기만 한다. `검사 R4` 가 «줄었다» 로 나오면(코드가 읽는 환경 변수 이름을 문서가 적은 저장소) `check_docs.py --update-baseline` 으로 기준선을 다시 적어 둔다 |
 
 ---
 

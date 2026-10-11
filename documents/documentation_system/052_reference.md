@@ -815,7 +815,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트가 �
 |---|---|
 | 파일 | `<루트>/documents/Tag_external.md` · `type: tag_external` |
 | 자리 | **발견한다** — `Tag.md` 와 같은 방식 |
-| git | 🔴 **미추적** |
+| git | 🔴 **미추적** — 채택할 때 그 문서 루트의 `.gitignore` 에 `Tag_external.md` 를 넣는다(이 문서 v8.251) |
 | 번호 표기 | 🔴 **접두를 붙이지 않는다** |
 | 만드는 법 | **통째 재생성** — 못 푼 번호는 안 쓴다 |
 

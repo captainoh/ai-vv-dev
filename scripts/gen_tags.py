@@ -492,6 +492,18 @@ status: reviewed
 """
 
 
+def cache_not_ignored(path: Path) -> bool:
+    """그 파일이 git 작업 트리 안인데 «무시되지 않는가» — git 밖이면 판정하지 않는다(False)."""
+    import subprocess
+    d = str(path.parent)
+    inside = subprocess.run(["git", "-C", d, "rev-parse", "--is-inside-work-tree"],
+                            capture_output=True, text=True)
+    if inside.returncode != 0 or inside.stdout.strip() != "true":
+        return False
+    return subprocess.run(["git", "-C", d, "check-ignore", "-q", path.name],
+                          capture_output=True).returncode != 0
+
+
 def build_external(root: Path, date: str) -> tuple[Path, int, bool]:
     """캐시를 «통째로» 다시 만든다. 반환은 (파일, 항목 수, 바뀌었나)."""
     items = external_entries(root)
@@ -1820,6 +1832,11 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         out, n, changed = build_external(root, date)
         rel = out.relative_to(root).as_posix()
         print(f"[gen_tags] 밖 캐시 {'갱신' if changed else '이미 최신'}: {rel} ({n}건)")
+        # 🔴 캐시는 «미추적» 이다 (v8.251 · [SDD_tag_tool §11.7]<!--r756746961095--> · Q-302) — 만든 그 자리에서 알린다 · 막지는 않는다.
+        #    커밋되면 «캐시가 없는 자리» 가 사라져 루트가 혼자 서는지 잴 수 없다.
+        if cache_not_ignored(out):
+            print("  🔴 이 캐시가 git 에 잡힌다 — 그 루트의 `.gitignore` 에 `Tag_external.md` 를 넣는다"
+                  "(커밋하면 «캐시가 없는 자리» 가 사라진다)")
         if n == 0:
             print("  담을 밖 번호가 없다 — 작업공간에 다른 project 가 없거나 "
                   "그 사전이 이 루트 안만 가리킨다")

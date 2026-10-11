@@ -1058,6 +1058,7 @@ python scripts/check_docs.py --root <루트> --print-config
 | `.doc_provenance.json` | `documents/` | `check_doc_staleness --update` |
 | `.doc_warnings.json` | **검사 축마다** | `check_docs --update-baseline` |
 | `.surface_state.json` | `documents/` | `check_surface` |
+| `Tag_external.md` | `documents/` — **문서 루트마다** | `gen_tags --external` — 🔴 **기기마다 만들고 git 에 넣지 않는다**(체계 v8.251) · 잡히면 그 명령이 알린다 |
 
 **둘째의 자리가 «축마다» 다** — 이 저장소에는 `documents/` 와 `skills/` 두 벌이 있다.
 `--docs` 로 축을 바꾸면 그 축의 기준선을 읽고 쓴다.

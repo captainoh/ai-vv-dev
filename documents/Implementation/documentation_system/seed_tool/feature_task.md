@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-29
+updated: 2026-10-11
 status: draft
 entrypoint: directory
 tag: t846729299149
@@ -31,6 +31,7 @@ tag: t846729299149
 | 5 | [module형의 `Project_Task` 를 조건부로 돌렸다 (2026-09-02)](feature_task/phase_05.md)<!--r285914043504--> | 🟢 |
 | 6 | [규칙 파일 빈 껍데기를 심고, 예시 닻을 옮기지 않는다 (2026-09-14)](feature_task/phase_06.md)<!--r733457348617--> | 🟢 |
 | 7 | [seed 가 심은 README 와 대기열이 거짓을 말하지 않게 한다 (2026-09-14)](feature_task/phase_07.md)<!--r189434838864--> | 🟢 |
+| 8 | [Phase 8 ✅ — 밖 이름 캐시를 채택 저장소에서도 git 밖에 둔다 (`Q-302` · 2026-10-11)](feature_task/phase_08.md)<!--r792134624974--> | 🟢 |
 
 ## 변경이력
 

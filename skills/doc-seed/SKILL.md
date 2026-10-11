@@ -173,10 +173,11 @@ python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors
 python <ai_agent_skills>/scripts/gen_works_index.py   --root <project>
 python <ai_agent_skills>/scripts/gen_traceability.py  --root <project>
 
-# 5) Tag — 남은 링크에 열쇠 · 참조 맞추기 · 사전
+# 5) Tag — 남은 링크에 열쇠 · 참조 맞추기 · 사전 · 밖 이름 캐시는 git 밖 (기기마다 만든다 · 조건 없음 · 체계 v8.251)
 python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links
 python <ai_agent_skills>/scripts/gen_tags.py --root <project> --sync-refs
 python <ai_agent_skills>/scripts/gen_tags.py --root <project>
+Add-Content -Path <project>/.gitignore -Value "Tag_external.md"
 
 # 6) 규격버전 — 값(어느 판인가)은 사람이 정한다
 python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재 규격버전>

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-14
+updated: 2026-10-11
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15]
@@ -56,6 +56,8 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-10-11** — [Phase 8](feature_task/phase_08.md)<!--r792134624974--> — 심기 Tag 단계에 `Tag_external.md` 를 `.gitignore` 에 넣는 줄 · `--external` 이 git 에 잡힌 캐시를 알린다. 판 `v8.251` · `Q-302`
 
 - **2026-09-14 (2차)** — [Phase 7](feature_task/phase_07.md)<!--r189434838864--> — README 「제외」 행을 유형별로 내고 대기열 첫 칸에 닻을 붙였다. 판정선은 «경고 0» 이 아니라 «거짓 0» 이다.
 

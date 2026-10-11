@@ -145,5 +145,39 @@ class ExternalCache(unittest.TestCase):
             self.assertTrue(v["alias"])
 
 
+class CacheStaysOutOfGit(unittest.TestCase):
+    """🔴 캐시는 «미추적» 이다 (SDD_tag_tool §11.7 · Q-302 · v8.251).
+
+    커밋되면 «캐시가 없는 자리» 가 사라져 루트가 혼자 서는지 잴 수 없다.
+    실측(2026-10-11): 규격 저장소만 무시하고 따르는 저장소 여섯은 무시하지 않았다 — 심기 단계에 그 줄이 없었다.
+    만드는 그 자리에서 알린다 · 막지는 않는다.
+    """
+
+    def _git(self, root: Path) -> None:
+        subprocess.run(["git", "init", "-q", str(root)], capture_output=True)
+
+    def test_git_에_잡히면_알린다(self):
+        with tempfile.TemporaryDirectory() as d:
+            mine = _project(Path(d), "mine", [])
+            self._git(mine)
+            r = _run(str(GEN), "--root", str(mine), "--external")
+            self.assertEqual(r.returncode, 0, r.stderr)          # 막지 않는다
+            self.assertIn("git 에 잡힌다", r.stdout + r.stderr)
+
+    def test_gitignore_에_있으면_조용하다(self):
+        with tempfile.TemporaryDirectory() as d:
+            mine = _project(Path(d), "mine", [])
+            self._git(mine)
+            (mine / ".gitignore").write_text("Tag_external.md\n", encoding="utf-8")
+            r = _run(str(GEN), "--root", str(mine), "--external")
+            self.assertNotIn("git 에 잡힌다", r.stdout + r.stderr)
+
+    def test_git_밖이면_판정하지_않는다(self):
+        with tempfile.TemporaryDirectory() as d:
+            mine = _project(Path(d), "mine", [])
+            r = _run(str(GEN), "--root", str(mine), "--external")
+            self.assertNotIn("git 에 잡힌다", r.stdout + r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

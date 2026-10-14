@@ -471,6 +471,7 @@ tag: t299259570106
 | Q-301 | `368656248776` | Q-301 |  | 수동 | [entry_2026-10-11_sibling_root_numbers.md](Project_Task/completed_571_600/entry_2026-10-11_sibling_root_numbers.md) | (파일) | 4 |
 | Q-302 | `476974620205` | Q-302 |  | 수동 | [entry_2026-10-11_external_cache_untracked.md](Project_Task/completed_571_600/entry_2026-10-11_external_cache_untracked.md) | (파일) | 2 |
 | Q-303 | `298295512548` | Q-303 |  | 수동 | [entry_2026-10-14_sdd_readability_cells.md](Project_Task/completed_601_630/entry_2026-10-14_sdd_readability_cells.md) | (파일) | 3 |
+| Q-304 | `503542050093` | Q-304 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
@@ -3478,7 +3479,7 @@ tag: t299259570106
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 21 |
 | 체계 §5.1 | `682374265893` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1 문서 구조 | 69 |
-| 체계 §5.1.1 | `561244327749` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1.1 머리글 표 — 무엇을 담나 (v8.24) | 85 |
+| 체계 §5.1.1 | `561244327749` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1.1 머리글 표 — 무엇을 담나 (v8.24) | 86 |
 | 체계 §5.10 | `591963742349` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.10 문서 이동 — 갈래가 둘이다 | 35 |
 | 체계 §5.2 | `703342184161` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.2 frontmatter 규격 | 69 |
 | 체계 §5.2.0 | `227778700382` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.2.0 `type` 값의 전체 목록 — **문서 종류 하… | 54 |

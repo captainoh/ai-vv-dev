@@ -560,6 +560,99 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 | (이 문서가 쓴 낱말) | 쉬운 우리말 풀이 |
 ````
 
+## SDD_sub
+
+**Unit 설계 — 한눈에 · 인터페이스 · 동작 · 데이터 소유 · 설계 항목**
+
+> **칸과 «언제» 는 [SDD본문]<!--r210782629101--> 이 갖는다** — 이 예시는 조건부 칸이 **모두 해당하는** 경우를 보인다.
+> 해당하지 않는 칸은 **절째 빼고** 번호를 당긴다 — 「해당 없음」이라고 적은 빈 절을 두지 않는다.
+> 이 예시의 Unit 은 위 「SDD_Top」 예시의 `Storage` 다.
+
+````markdown
+---
+type: sdd
+updated: 2026-10-14
+status: draft
+tag: t123456789012
+implements: [SR-0003]
+source:
+  - lib/storage/local_store.dart
+  - lib/storage/cache/
+  - lib/storage/sqlite/item_dao.dart
+---
+
+# SDD_Storage — `Storage` Unit 내부 설계
+
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **상위** | [SDD_Top](000_SDD_project.md) — 사슬형이라 진입점이 상위다 |
+| **ID 접두** | **`STO`** — 이 설계의 항목은 `DD-STO-NN` |
+
+## 1. 한눈에
+```text
+[LocalStore] ─ upsert · get ─▶ [ItemCache] ─ 없으면 ─▶ [SqliteDao]
+```
+| 요소 | 책임 | 하지 않는 것 | 코드 자리 |
+|------|------|-------------|-----------|
+| LocalStore | 바깥에 내는 저장 창구 | 네트워크 접근 | `lib/storage/local_store.dart` |
+| ItemCache | 읽기 캐시 | 영속 | `lib/storage/cache/` — 세 파일에 걸친다 |
+| SqliteDao | 영속 | 캐시 판단 | `lib/storage/sqlite/item_dao.dart` |
+                                          ← «코드 자리» 열 — 요소 이름만으로 파일을 못 찾을 때만
+
+## 2. 인터페이스
+```dart
+abstract class LocalStore {
+  Future<void> upsert(Item item);     // 멱등
+  Future<Item?> get(String id);
+}
+```
+| 계약 | 내용 |
+|------|------|
+| `upsert` 멱등 | 같은 id 로 여러 번 불러도 결과가 같다 |
+| 실패할 때 | 영속이 실패하면 예외를 던지고 캐시를 건드리지 않는다 |
+
+## 3. 동작                              ← 조건부 — 순서나 상태에 따라 결과가 갈릴 때
+### 3.1 `OC-0001` 오프라인 작성 — 쓰기 차례
+```text
+upsert(item)
+  1. SqliteDao.write(item)    영속이 먼저다
+  2. ItemCache.put(item)      1 이 성공했을 때만
+  3. Sync Unit 에 동기 요청    2 뒤에 — 실패해도 1 · 2 를 되돌리지 않는다
+```
+**차례가 결과를 가른다** — 캐시를 먼저 채우면 영속이 실패했을 때 캐시와 DB 가 갈린다.
+
+## 4. 데이터 소유                         ← 조건부 — 여러 요소가 같은 엔티티를 쥘 때
+| 인스턴스 | 만드는 곳 | 고치는 곳 | 저장 |
+|---|---|---|---|
+| `Item` 원본 | SqliteDao — 읽을 때 | `LocalStore.upsert` 만 | DB |
+| `Item` 캐시 사본 | ItemCache | **고치지 않는다** — 원본이 바뀌면 다시 받는다 | 메모리 |
+
+**계약** — 캐시 사본을 고쳐 돌려주지 않는다. 고치면 다음 `get` 이 DB 와 다른 값을 낸다.
+
+## 5. 쓰기는 한 번만 시도한다 (DD-STO-01) [DD-STO-01]<!--t번호-->
+재시도는 `Sync` 의 몫이다([DD-SYNC-02]<!--r번호-->) — 여기서 다시 시도하면 재시도가 두 겹이 된다.
+
+## 6. 주요 결정
+
+### 캐시는 읽기 전용 [캐시읽기전용]<!--t번호-->
+
+**결정**: 캐시는 원본의 사본이고, 쓰기는 늘 DB 를 거친다.
+
+**근거**: [ADR-0008](../Decisions/0008_read_only_cache.md) — 본문은 그쪽이 갖는다.
+
+## 변경이력
+
+- **2026-10-14** — 최초 작성.
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| 캐시 사본 | DB 의 `Item` 을 메모리에 복사해 둔 것. 원본이 아니다 |
+| `item` — `ItemCache` 안 | 캐시 사본이다 — 같은 이름의 DB 원본과 다르다 ← «이름 대응» 행 — 같은 이름이 다른 것을 가리킬 때만 |
+````
+
 ## Implementation plan
 
 **Feature 구현 계획 — 갱신형**

@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-11
+updated: 2026-10-14
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-14 | `v8.253` | [SDD 본문 칸을 정본에 두고 «해당할 때만 쓰는 칸» 을 더한다 (동작 · 데이터 소유 · 코드 자리)](Changelog/change_log_2026-10-14_v8.253_sdd_body_cells.md)<!--r597623377233--> | 041_chain.md 의 [SDD본문]<!--r210782629101-->(신설)과 [SDD분리]<!--r750361799249--> 의 `SDD_sub` «담는 것» 행 · templates.md 의 「SDD_sub」(신설) · 980_glossary.md 세 행 · `doc-sdd` skill 의 «본문 — 무엇을 담나» 절과 «사람만 잡는 자리» 세 항목 |
 | 2026-10-11 | `v8.252` | [환경 변수는 «읽는 자리» 가 선언이다 (`검사 R4`)](Changelog/change_log_2026-10-11_v8.252_r4_env_read.md)<!--r417804366278--> | 051_checks.md 의 `R4` 행 · 980_glossary.md 의 «선언(코드 심볼)» 행과 «안 풀리는 숨은번호» 행(형제 루트 — `v8.250` 때 빠뜨림) · `check_docs.py` 의 언어 표(Python) |
 | 2026-10-11 | `v8.251` | [밖 이름 캐시는 채택 저장소에서도 git 밖이다](Changelog/change_log_2026-10-11_v8.251_external_cache_untracked.md)<!--r214720095860--> | 052_reference.md 의 «캐시 파일의 규격» 표 git 칸 · `doc-seed` 의 Tag 단계 · `gen_tags.py --external` |
 | 2026-10-11 | `v8.250` | [루트를 넘는 번호를 같은 작업 트리 안에서 푼다](Changelog/change_log_2026-10-11_v8.250_sibling_root_numbers.md)<!--r384037299529--> | 052_reference.md 의 [밖참조]<!--r339827672678--> 문단 · `gen_tags.py`(해소 · 전환 · 갱신) · `check_docs.py`(`D37` · `R3`) |

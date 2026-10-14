@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-28
+updated: 2026-10-14
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -65,6 +65,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-10-14** — [Phase 178](feature_task/phase_178.md)<!--r881420215197--> — [SDD본문]<!--r210782629101--> 을 신설했다 — SDD 본문 칸을 «늘 · 해당할 때만» 으로 가르고 조건부 칸 넷(동작 · 데이터 소유 · 코드 자리 · 이름 대응)과 판정 물음 셋을 정본에 두었다. `templates.md` 「SDD_sub」 신설. 정본 문안 검토 대기 · 조율 `sdd_readability_cells`
 
 - **2026-09-28** — [Phase 177](feature_task/phase_177.md)<!--r815299400672--> — `gen_common` 에 머리 이어받기(`inherited_frontmatter`)를 더하고 [체계 §5.5.4]<!--r179541641369--> · [체계 §5.5.5]<!--r569348331303--> (7) 에 적었다. 판 `v8.240`. `implements` 에 `DD-DS-29` (대기열 `Q-288`)
 

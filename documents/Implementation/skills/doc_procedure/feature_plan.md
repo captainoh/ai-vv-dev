@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-28
+updated: 2026-10-14
 status: draft
 tag: t682138365086
 source:
@@ -148,6 +148,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-14** — [Phase 220](feature_task/phase_220.md)<!--r556481117018--> — `doc-sdd` 의 본문 칸 표를 걷고 정본([SDD본문]<!--r210782629101-->)을 가리키게 했다. 판정 순서 셋 · 조건부 칸 물음 셋(표면 `S2` · `S3`, «코드 자리» 는 `외부`). 조율 `sdd_readability_cells`
 
 - **2026-09-28** — [Phase 219](feature_task/phase_219.md)<!--r336168526432--> — `doc-place` 5단계 · «판정 후» 2번과 `doc-sdd` «고칠 때» 표가 «같은 저장소 안은 stub 없음» 을 말한다 · stub 틀에 `status` (대기열 `Q-289`)
 

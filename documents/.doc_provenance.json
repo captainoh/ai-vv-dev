@@ -138,7 +138,7 @@
     "skills/doc-seed/SKILL.md": "54184132f0c2b14717c10bbf7affc26a20590f92aaea3a95a2b3bc0253be208d",
     "skills/doc-ocd/SKILL.md": "b2b7d3b163a8e4161a6e7a17bd35f979aec178a309a6c88fe80c2b634c8b3847",
     "skills/doc-syrs/SKILL.md": "624a075b4094bbda789f89ad657e4bccd3602f8c9d17d01ab7ae84b86809e0e7",
-    "skills/doc-sdd/SKILL.md": "0fbd0bebc84721ca0bd8182fc10bdba030a7b50f5f7385948b0fc4af27917d3d",
+    "skills/doc-sdd/SKILL.md": "defd58b5bba9d99f46c63c97ba1325aa8bf541473c2689bd89fdd45e63dafa85",
     "skills/doc-edition/SKILL.md": "cf5a03e859bf5c5309d050135b0314e1d815da5d84e9a045dcd6e6b6f0519cf6",
     "skills/doc-adopt/SKILL.md": "b1322d850f9841759fcfbbc69628e1a2aff5f1cfb6de7710f9602fb121586152",
     "skills/doc-impl/SKILL.md": "c6311a94a8e87682961eddd56c2ea60a61ca972c980ab3eafed35e533cee818c"
@@ -253,7 +253,7 @@
     "install/install.ps1": "99397ca9bb522b02e5a272966f93ec7c7cf87371be6f736c4faf14673b94f9b6"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "287ab0187e26cf5dd67fe6d87d7f3905a7fe274decfe60cd96abc2a62dc3e9f1",
+    "skills/": "44216f0bc7b472c4c0ae4acca4984dc65b6ed5abcb57ba438cbc7dec301b8747",
     "manifest.yaml": "12707a9147fdcd328e329d049eea6d00dc31f6441b74e50cce55f023bf5f3cdc",
     "documents/Guide/workflow.md": "d2efcecc67f3e308e5102fd6855aee0969fd4200fc481054c5258724db65f929",
     "documents/Analysis/skill_layer_survey.md": "ad990ed43233d247294ab4cabc6a49e0f798adb7082caa40f19005628288bdcb"
@@ -278,7 +278,7 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "0cc987ac6962341221e5b8e35f9a8a0c843ea0eec44865cc78d6db20efaa81c4",
-    "documents/documentation_system/041_chain.md": "1ed4b99a4392f98fb10932a7e78665942dcddba7f9c133015e13b43ee16f07cb",
+    "documents/documentation_system/041_chain.md": "a5498c09d8be9b7dc849131a62eb2f46be68abcbb39506b021d703af52d93a88",
     "documents/documentation_system/042_non_chain.md": "fb5caf0015d63aa6a37ba4c796f692505ec647ae2a5970b7c1454dc211f5df94",
     "documents/documentation_system/050_format.md": "8196539341520568a3f9787802298fd8ec4401798a20535172fa0370ddc767ba"
   },

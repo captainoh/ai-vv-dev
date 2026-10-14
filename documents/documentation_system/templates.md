@@ -621,14 +621,17 @@ upsert(item)
   3. Sync Unit 에 동기 요청    2 뒤에 — 실패해도 1 · 2 를 되돌리지 않는다
 ```
 **차례가 결과를 가른다** — 캐시를 먼저 채우면 영속이 실패했을 때 캐시와 DB 가 갈린다.
+근거 자리: `LocalStore.upsert`(`local_store.dart`) · 시험 `test/storage/upsert_order_test.dart`
+                                          ← «코드에서 뽑은 칸» — 근거 자리 · 시험을 칸 안에(체계 4.4.3 «칸의 두 갈래»)
 
 ## 4. 데이터 소유                         ← 조건부 — 여러 요소가 같은 엔티티를 쥘 때
 | 인스턴스 | 만드는 곳 | 고치는 곳 | 저장 |
 |---|---|---|---|
-| `Item` 원본 | SqliteDao — 읽을 때 | `LocalStore.upsert` 만 | DB |
-| `Item` 캐시 사본 | ItemCache | **고치지 않는다** — 원본이 바뀌면 다시 받는다 | 메모리 |
+| `Item` 원본 | SqliteDao — 읽을 때(`item_dao.dart` `read`) | `LocalStore.upsert` 만 | DB(`item_dao.dart` `write`) |
+| `Item` 캐시 사본 | ItemCache(`cache/item_cache.dart` `put`) | **고치지 않는다** — 원본이 바뀌면 다시 받는다 | 메모리 — 파일에 쓰는 길이 없다 |
 
-**계약** — 캐시 사본을 고쳐 돌려주지 않는다. 고치면 다음 `get` 이 DB 와 다른 값을 낸다.
+**계약** — 캐시 사본을 고쳐 돌려주지 않는다. 고치면 다음 `get` 이 DB 와 다른 값을 낸다. **시험 없음** — 사본을 고치는 호출자를 막을 장치가 아직 없다.
+                                          ← 옮기지 못한 계약은 «시험 없음» 이라고 적는다 — 빈칸은 «재고 있다» 로 읽힌다
 
 ## 5. 쓰기는 한 번만 시도한다 (DD-STO-01) [DD-STO-01]<!--t번호-->
 재시도는 `Sync` 의 몫이다([DD-SYNC-02]<!--r번호-->) — 여기서 다시 시도하면 재시도가 두 겹이 된다.

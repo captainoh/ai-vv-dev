@@ -470,12 +470,12 @@ tag: t185390181258
 | Q-300 | `757322381895` | Q-300 |  | 수동 | [entry_2026-10-11_initial_section_closes.md](../Project_Task/completed_571_600/entry_2026-10-11_initial_section_closes.md) | (파일) | 1 |
 | Q-301 | `368656248776` | Q-301 |  | 수동 | [entry_2026-10-11_sibling_root_numbers.md](../Project_Task/completed_571_600/entry_2026-10-11_sibling_root_numbers.md) | (파일) | 4 |
 | Q-302 | `476974620205` | Q-302 |  | 수동 | [entry_2026-10-11_external_cache_untracked.md](../Project_Task/completed_571_600/entry_2026-10-11_external_cache_untracked.md) | (파일) | 2 |
-| Q-303 | `298295512548` | Q-303 |  | 수동 | [entry_2026-10-14_sdd_readability_cells.md](../Project_Task/completed_601_630/entry_2026-10-14_sdd_readability_cells.md) | (파일) | 3 |
+| Q-303 | `298295512548` | Q-303 |  | 수동 | [entry_2026-10-14_sdd_readability_cells.md](../Project_Task/completed_601_630/entry_2026-10-14_sdd_readability_cells.md) | (파일) | 4 |
 | Q-304 | `503542050093` | Q-304 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
-| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 35 |
+| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 36 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `788597774391` |  |  | 수동 | [README.md](README.md) | (파일) | 79 |
 | README | `806028383998` |  |  | 수동 | [README.md](Decisions/README.md) | (파일) | 33 |
@@ -703,7 +703,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 644 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 646 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1084,7 +1084,7 @@ tag: t185390181258
 | completed_511_540 | `612568973250` |  |  | 수동 | [completed_511_540.md](../Project_Task/completed_511_540.md) | (파일) | 31 |
 | completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 31 |
 | completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](../Project_Task/completed_571_600.md) | (파일) | 31 |
-| completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](../Project_Task/completed_601_630.md) | (파일) | 2 |
+| completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](../Project_Task/completed_601_630.md) | (파일) | 3 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 1 |
@@ -1531,6 +1531,7 @@ tag: t185390181258
 | entry_2026-10-11_module_task_keys | `573829575418` |  |  | 수동 | [entry_2026-10-11_module_task_keys.md](../Project_Task/completed_571_600/entry_2026-10-11_module_task_keys.md) | (파일) | 1 |
 | entry_2026-10-11_module_task_number_first | `854467066938` |  |  | 수동 | [entry_2026-10-11_module_task_number_first.md](../Project_Task/completed_571_600/entry_2026-10-11_module_task_number_first.md) | (파일) | 1 |
 | entry_2026-10-11_r4_env_read | `250807402579` |  |  | 수동 | [entry_2026-10-11_r4_env_read.md](../Project_Task/completed_571_600/entry_2026-10-11_r4_env_read.md) | (파일) | 1 |
+| entry_2026-10-14_sdd_vs_code_reading | `867187703200` |  |  | 수동 | [entry_2026-10-14_sdd_vs_code_reading.md](../Project_Task/completed_601_630/entry_2026-10-14_sdd_vs_code_reading.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 8 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -2212,6 +2213,7 @@ tag: t185390181258
 | queue_number_issuance_scope | `532204134775` |  |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | (파일) | 4 |
 | relation_check_directions | `751032185240` |  |  | 수동 | [relation_check_directions.md](../Analysis/relation_check_directions.md) | (파일) | 1 |
 | sdd_rule_monitoring_split 계획서 §7 | `564994713743` | sdd_rule_monitoring_split 계획서 |  | 자동 | [work_plan.md](../Works/sdd_rule_monitoring_split/work_plan.md) | 7. 2단계 — 파일 분할 (2026-08-06 착수) | 1 |
+| sdd_vs_code_reading | `754080899884` |  |  | 수동 | [sdd_vs_code_reading.md](../Analysis/sdd_vs_code_reading.md) | (파일) | 1 |
 | se_document_chain_ocd_syrs_sdd_impl | `977718749634` |  |  | 수동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | (파일) | 5 |
 | se_document_chain_ocd_syrs_sdd_impl §1 | `699925954717` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 1. 표준 근거 지도 | 1 |
 | se_document_chain_ocd_syrs_sdd_impl §3 | `773133848448` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 3. SyRS — 시스템 요구 명세서 | 3 |

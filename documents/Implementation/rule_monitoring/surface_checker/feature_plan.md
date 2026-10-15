@@ -15,7 +15,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 판정 로직이 **밖에 있는** 첫 장치다. 문장을 다른 모델이 읽고 답한다 |
-| **상위** | [다섯범주](../../../SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472-->(범주 `D`) · [DD-RM-17](../../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756--> · [DD-RM-24](../../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057--> |
+| **상위** | [감시범주](../../../SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472-->(범주 `D`) · [DD-RM-17](../../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756--> · [DD-RM-24](../../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057--> |
 | **진척** | [feature_task.md](feature_task.md)<!--r326981465361--> |
 | **작성자** | Claude (Opus 5.5, 1M context) |
 

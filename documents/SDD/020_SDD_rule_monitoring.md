@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-10-11
+updated: 2026-10-15
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -57,7 +57,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 documents/SDD/
 ├─ 020_SDD_rule_monitoring.md     ← 이 파일. 진입점 · 문서맵 (선언은 §4 로 이사)
 └─ 020_SDD_rule_monitoring/
-    ├─ 010_categories.md     §1              무엇을 감시하는가 — 다섯 범주
+    ├─ 010_categories.md     §1              무엇을 감시하는가 — 규칙의 범주
     ├─ 020_overview.md       §2              세 층 구조 · 등급 축 · 상태 검사기 · 판정 절차
     ├─ 031_hook_doc.md       §3 도입·3.1·3.7  hook H2 — 신설 환기 · 마감 환기(§3.7.1)
     ├─ 032_hook_answer.md    §3.2            hook H5 — 답변 검사기
@@ -87,7 +87,7 @@ documents/SDD/
 | 절 | 무엇을 정하나 | 파일 (`rule_monitoring/`) |
 |---|---|---|
 | §0 | 이행 선언 **포인터** | `Traceability.md` §4.2 (2026-08-28 이사) |
-| §1 | 다섯 범주 · 검사기와 hook 의 구분 | [010_categories](020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> |
+| §1 | 규칙의 범주 · 검사기와 hook 의 구분 | [010_categories](020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> |
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**([DD-RM-14]<!--r566646774720-->) | [020_overview](020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> |
 | §3.1·§3.7·§3.11·§3.12 | `hook H2`·`H10` — 문서 규격 · 신설 환기 · **마감 환기**([SDD_RM §3.7.1]<!--r928192092251-->) · 문장 검토 · 「누가 고쳤나」 | [031_hook_doc](020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> |
 | §3.2 | `hook H5` — 답변 가독성 | [032_hook_answer](020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> |

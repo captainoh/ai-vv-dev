@@ -58,6 +58,8 @@ EXCLUDE_TYPE = frozenset({
 })
 TYPE_LINE = re.compile(r"^type:\s*(\S+)", re.M)
 THIS_FILE = re.compile(r"^\|\s*\**이 파일\**\s*\|(.+?)\|\s*$")
+# 좌표 꼴 — `<낱말> §…` 로 시작하는 값만 좌표다. 첫 « — » 뒤는 설명이라 버린다 (`Q-307`).
+COORD = re.compile(r"^(\S+ §\S.*?)(?:\s+—\s.*)?$")
 
 
 # ── 층·문서 판정 ([SDD_RM §3.11.1]<!--r507957193423-->) ─────────────────────────────────
@@ -96,14 +98,23 @@ def head_rows(p: Path) -> list[str]:
 
 
 def section_coord(root: Path, rel: str) -> str | None:
-    """머리글 `이 파일` 행이 말하는 절 좌표 — `SDD §2` 꼴."""
+    """머리글 `이 파일` 행이 말하는 절 좌표 — `SDD §2` 꼴.
+
+    🔴 값의 «꼴» 을 본다 (`Q-307` · 2026-10-15 · [DD-RM-18]<!--r507957193423-->).
+       `<낱말> §` 로 시작할 때만 좌표이고, 첫 « — » 뒤는 설명이라 버린다.
+       종전에는 값을 그대로 써서 진입점의 설명문과 조각 열하나의 꼬리 설명이
+       화면 요약 줄과 프롬프트 「바뀐 자리」 머리의 좌표 자리에 실렸다.
+    🔴 앞 말을 층 이름으로 좁히지 않는다 — 규격 예시가 `동기화 §1` 이다.
+    """
     p = root / rel
     if not p.exists():
         return None
     for line in head_rows(p):
         m = THIS_FILE.match(line.strip())
         if m:
-            return re.sub(r"[`*]", "", strip_tags(m.group(1))).strip()
+            value = re.sub(r"[`*]", "", strip_tags(m.group(1))).strip()
+            c = COORD.match(value)
+            return c.group(1) if c else None
     return None
 
 

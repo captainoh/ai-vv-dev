@@ -7,8 +7,9 @@
               실측(2026-08-19 스냅샷): `documents/SDD/` 20개 중 `type: sdd` 는 5개뿐이고 13개가 `rule_file`.
               `type` 으로 걸렀으면 감시 층 설계가 통째로 대상 밖이 된다.
 
-  판정 단위 — 폴더가 된 문서의 조각은 «진입점» 을 따라 문서로 올라간다.
-              파일 하나만 보면 「그 절이 없다」가 되어 **없는 위반을 짓는다**.
+  절 좌표   — 폴더가 된 문서의 조각은 머리글 「이 파일」 행이 절 좌표를 준다.
+              판정 단위는 «바뀐 파일» 이다 — 진입점으로 올라가지 않는다(`Q-304`).
+              그 불변식은 `test_surface_log_judged.py` 가 `run_one` 을 거쳐 잰다.
 
   증분      — 숨은 번호만 바뀐 줄은 다시 묻지 않는다. 닻을 심으면 전 파일이 «바뀐» 것이 된다.
 
@@ -25,7 +26,7 @@ from pathlib import Path
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 from check_surface import (chain_docs, item_digest, keep_answer, keep_failure, mark_seen,
-                           new_lines, resolve_document, resolve_layer, run_external,
+                           new_lines, resolve_layer, run_external,
                            run_one, section_coord, verify)
 from gen_surface_prompt import rules_root, skill_file
 
@@ -148,15 +149,6 @@ class TestResolve(unittest.TestCase):
         docs = chain_docs(ROOT)
         self.assertTrue(docs)
         self.assertFalse([d for d in docs if d.endswith("CHANGELOG.md")])
-
-    def test_folder_piece_resolves_to_entry(self):
-        rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"
-        self.assertEqual(resolve_document(ROOT, rel),
-                         "documents/SDD/020_SDD_rule_monitoring.md")
-
-    def test_single_file_resolves_to_itself(self):
-        rel = "documents/SyRS/000_SyRS_ai_agent_skills.md"
-        self.assertEqual(resolve_document(ROOT, rel), rel)
 
     def test_section_coordinate(self):
         rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"

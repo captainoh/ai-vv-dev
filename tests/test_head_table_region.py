@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
-from check_surface import resolve_document, section_coord  # noqa: E402
+from check_surface import section_coord  # noqa: E402
 
 FM = "---\n" + "".join(f"key{i}: v\n" for i in range(30)) + "---\n"
 
@@ -118,10 +118,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestSurface:
-    def test_resolve_document_still_follows_entrypoint(self) -> None:
-        rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"
-        assert resolve_document(ROOT, rel) == "documents/SDD/020_SDD_rule_monitoring.md"
-
     def test_section_coord_still_reads_this_file_row(self) -> None:
         rel = "documents/SDD/020_SDD_rule_monitoring/020_overview.md"
         assert section_coord(ROOT, rel) == "SDD §2"

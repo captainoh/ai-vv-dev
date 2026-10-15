@@ -149,12 +149,12 @@ def test_sweep_does_not_fold(tmp_path: Path) -> None:
     🔴 접는 것과 접지 «않는» 것의 차이가 곧 «안 읽히는 분량» 이다.
     """
     docs = S.chain_docs(REPO)
-    folded = {S.resolve_document(REPO, rel) for rel in docs}
-    assert len(folded) < len(docs), "접으면 줄어든다 — 그 차이가 빠지던 분량이다"
+    # 🔴 조각이 «그대로» 든다 — 접던 함수(`resolve_document`)는 `Q-304` 에 걷었다
+    pieces = [rel for rel in docs if len(Path(rel).parts) >= 4]
+    assert pieces, "폴더가 된 설계의 조각이 전수에 들어야 한다 — 빠지면 그 분량이 검토를 못 받는다"
     src = Path(S.__file__).read_text(encoding="utf-8")
     body = src.split("if a.all:", 1)[1].split("if not a.file:", 1)[0]
     assert "for rel in files:" in body, "전수가 파일 전수를 돌아야 한다"
-    assert "resolve_document" not in body, "전수에서 접으면 조각이 빠진다"
 
 
 def test_sweep_sends_no_changed_lines(tmp_path: Path, capsys) -> None:

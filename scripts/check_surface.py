@@ -5,7 +5,7 @@
 판정 기록: `Decisions/0021_surface_check_by_external_model.md`
 
 흐름
-    바뀐 줄 → 층·문서 판정 → 항목 고르기 → 프롬프트 → 외부 호출 → 대조 → 보고
+    바뀐 줄 → 층·절 좌표 → 항목 고르기 → 프롬프트 → 외부 호출 → 대조 → 보고
 
 🔴 «자리» 가 둘이다 — 검사 «대상» 은 `--root` 이고 판정 «규칙» 은 엔진 위치다.
    섞으면 `skills/` 가 없는 저장소에서 죽는다(`md_to_video` 예정 `Q-20` · Phase 20).
@@ -58,7 +58,6 @@ EXCLUDE_TYPE = frozenset({
 })
 TYPE_LINE = re.compile(r"^type:\s*(\S+)", re.M)
 THIS_FILE = re.compile(r"^\|\s*\**이 파일\**\s*\|(.+?)\|\s*$")
-ENTRY = re.compile(r"^\|\s*\**진입점\**\s*\|.*?\]\(([^)]+)\)")
 
 
 # ── 층·문서 판정 ([SDD_RM §3.11.1]<!--r507957193423-->) ─────────────────────────────────
@@ -94,22 +93,6 @@ def head_rows(p: Path) -> list[str]:
     span = head_table_span(lines)
     rng = range(*span) if span else range(min(len(lines), 30))
     return [lines[i] for i in rng]
-
-
-def resolve_document(root: Path, rel: str) -> str:
-    """판정 단위 — 폴더가 된 문서의 조각이면 «진입점» 을 따라 올라간다."""
-    p = root / rel
-    if not p.exists():
-        return rel
-    for line in head_rows(p):
-        m = ENTRY.match(line.strip())
-        if m:
-            target = (p.parent / m.group(1)).resolve()
-            try:
-                return target.relative_to(root.resolve()).as_posix()
-            except ValueError:
-                return rel
-    return rel
 
 
 def section_coord(root: Path, rel: str) -> str | None:
@@ -348,11 +331,12 @@ def keep_answer(path: str | None, source: str, judged: str,
        *"모델에 닿지 않게"* 밖에 두고, 이쪽은 닿아도 된다(재는 대상이 문서다).
     🔴 막지 않는다 — 남기지 못해도 `exit 0` 이다([SR-27]).
 
-    🔴 **«판정한 문서» 와 «깨운 파일» 은 다르다** (2026-08-26 실사고).
-       hook 은 고쳐진 파일로 부르는데 `resolve_document` 가 「진입점」을 따라 올라가
-       **다른 문서를 판정한다.** 종전에는 로그가 **깨운 파일** 이름만 적어,
-       그 로그로 재생하면 **엉뚱한 파일을 읽었다** — 두 세션이 각각 재현에 실패했고
-       일곱 갈래를 판 뒤에야 드러났다. **둘 다 적는다.**
+    🔴 **`judged` 는 «읽은 파일» 이다** — 로그만 보고 재생하면 같은 본문이 열려야 한다
+       ([DD-RM-16]<!--r533248614770-->). 2026-08-26 에는 이름과 읽은 파일이 갈려
+       두 세션이 각각 재현에 실패했고 일곱 갈래를 판 뒤에야 드러났다.
+       `run_one` 은 깨운 파일을 그대로 읽으므로 `judged` 와 `source` 가 같다 (`Q-304`).
+       🔴 2026-08-30 ~ 2026-10-15 의 행은 `judged` 가 «진입점» 행을 따라 올라간 이름표다 —
+          읽은 것은 `source` 다. 옛 행은 고치지 않는다.
     🔴 **지문을 함께 남긴다** — *"같은 문서였나"* 를 mtime 으로 «추정» 하지 않는다.
     """
     if not path:
@@ -816,7 +800,6 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, root.name)
         return 0
 
-    doc = resolve_document(root, rel)
     state = load_state(root)
     digest = item_digest(rules, layer)
     fresh = new_lines(root, rel, state, digest)
@@ -830,11 +813,12 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    그러면 검토자에게 남는 것은 「파일 순서로 최대 3개」뿐이라
     #    방금 고친 뒷부분이 앞선 셋에 밀려 «구조적으로» 안 뜬다.
     coord = section_coord(root, rel)
-    # 🔴 «읽을 파일» 과 «판정 단위» 를 가른다 (2026-08-30 · `Q-169`).
-    #    종전에는 둘 다 `doc`(진입점)이라, 폴더가 된 설계는 진입점 174줄만 읽히고
+    # 🔴 읽는 것도 이름을 적는 것도 «깨운 파일» 하나다 ([DD-RM-18]<!--r507957193423-->).
+    #    2026-08-30(`Q-169`) 전에는 진입점을 읽어, 폴더가 된 설계는 진입점 174줄만 읽히고
     #    조각 4,980줄이 «검토를 안 받았다» — 이 저장소 사슬 8,669줄의 **57%** 다.
-    #    접기의 목적은 「같은 것을 여러 번 묻지 않는 것」인데, 조각을 각자 읽으면
-    #    그것은 «다른 것» 을 묻는 것이라 되풀이가 아니다.
+    #    그때 읽을 파일만 `rel` 로 바꾸고 «판정 대상» 이름표는 진입점으로 남겼는데,
+    #    «진입점» 행은 진입점이 아닌 문서 «전부» 의 필수 행이라 단일 파일 설계도
+    #    `SDD_Top` 으로 올라갔다 — 2026-10-15 에 이름표를 걷었다 (`Q-304`).
     # 🔴 본문을 «실어» 보낸다 (Phase 23) — 검토자가 읽기 도구를 쓰지 않아도 된다.
     #    그 도구는 헤드리스에서 권한을 물을 수 없어 자동 거부된다([SR-45]).
     text = (root / rel).read_text(encoding="utf-8", errors="replace")
@@ -856,7 +840,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not cmd:
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
         print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, doc, "검토자가 설정되지 않았다", len(prompt), len(fresh),
+        keep_failure(log, rel, rel, "검토자가 설정되지 않았다", len(prompt), len(fresh),
                      root.name)
         return 0
 
@@ -865,7 +849,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    그래도 [SR-45] 대로 «건너뛰었다» 는 로그에 남긴다. 상태는 안 찍으니 다음에 다시 묻는다.
     #    🔴 전수 회차는 묻지 않는다 — 형제 프로세스가 각자 표지를 두므로 서로를 막게 된다.
     if not sweep and reviewing_now(root):
-        keep_failure(log, rel, doc, "다른 검토가 도는 중 — 검토자 안의 hook 일 수 있다",
+        keep_failure(log, rel, rel, "다른 검토가 도는 중 — 검토자 안의 hook 일 수 있다",
                      len(prompt), len(fresh), root.name)
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
@@ -873,7 +857,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if until:
         why = f"몫 소진 중 — 초기화 {hhmm(until)} 까지 부르지 않는다"
         print(f"[표면] {why} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, doc, why, len(prompt), len(fresh), root.name)
+        keep_failure(log, rel, rel, why, len(prompt), len(fresh), root.name)
         return 0
 
     with reviewing(root):
@@ -884,7 +868,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         if hint:
             print(hint)
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
-        keep_failure(log, rel, doc, out, len(prompt), len(fresh), root.name)
+        keep_failure(log, rel, rel, out, len(prompt), len(fresh), root.name)
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -894,8 +878,9 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     # 🔴 «절» 을 붙여 보인다 — 판정은 줄이고 화면만 접는다 (334차).
     #    종전에는 `통과 + Yes` 가 `[통과] C1 — Yes` 로만 떠 «어디인지» 알 수 없었다.
     smap = section_map(text)
-    # 🔴 «판정한 문서» 를 적는다 — 다를 때만 화살표로 둘 다 보인다 (2026-08-26).
-    where = rel if doc == rel else f"{rel} → {doc}"
+    # 🔴 «읽은 파일» 을 적는다 — 조각이면 「이 파일」 행의 절 좌표를 덧붙인다 (`Q-304`).
+    #    종전의 화살표(`A → B`)는 «B 를 판정했다» 로 읽혔으나 B 는 읽지 않은 이름표였다.
+    where = f"{rel} ({coord})" if coord else rel
     # 🔴 요약이 지적보다 «먼저» 다 (`Q-210` · 2026-09-05).
     #    아래 지적의 절 좌표는 «깨운 파일»(`rel`) 기준인데, 종전에는 그 이름이 «뒤» 에 와서
     #    읽는 시점에 어느 파일인지 알 수 없었다. 회차가 여럿 이어지면 지적과 파일이 섞인다
@@ -905,7 +890,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, doc, result, out, text, root.name)
+    keep_answer(log, rel, rel, result, out, text, root.name)
     if defer_state:
         # 🔴 전수 fan-off 회차에서는 «부모가» 한 번에 쓴다 (2026-09-10).
         #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —

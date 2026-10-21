@@ -14,7 +14,9 @@
 """
 from __future__ import annotations
 
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -242,6 +244,133 @@ class SeedAnchor(unittest.TestCase):
         tags = self._tags(root)
         self.assertTrue(tags, "심기 뒤에 파일 닻이 하나도 없다")
         self.assertEqual(len(tags), len(set(tags)), f"닻이 겹친다: {tags}")
+
+
+class SeedExampleWalk(unittest.TestCase):
+    """🔴 심는 길 «둘» 이 본보기의 예시 값을 옮기지 않는가 (`Q-308` · 2026-10-21).
+
+    걷기가 유형 심기에만 붙어 있어, 기능 열기(`--add-feature`)가 예시 닻 하나를 세 문서에
+    나눠 심고 예시 `source:` · 예시 제목을 그대로 옮겼다. 골격은 없는 `MRS-` · 없는 근거를 가리켰다.
+    규칙의 정본은 설계 [DD-DS-13]<!--r612952399365--> 의 «뽑아 심을 때 걷는 것» 이다.
+    **판정선은 «거짓 0» 이다** — 경고 0 이 아니다.
+
+    🔴 본보기 문자열을 베끼지 않는다 — 비교할 값은 `templates_by_type()` 에서 뽑는다.
+    """
+
+    FEATURE = "sample_feature"
+    FOREIGN = {"tag", "implements", "source"}
+
+    # 심는 도구만 빌린다 — 상속하면 부모의 시험이 한 번 더 돈다
+    _seed = SeedOutput._seed
+    _tags = SeedAnchor._tags
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    def _open_feature(self) -> Path:
+        root = self._seed("tool")
+        (root / "documents" / "Implementation" / "demo").mkdir(parents=True, exist_ok=True)
+        argv = sys.argv
+        sys.argv = ["seed_docs", "--root", str(root), "--add-feature", f"demo/{self.FEATURE}"]
+        try:
+            with redirect_stdout(StringIO()):
+                rc = S.main()
+        finally:
+            sys.argv = argv
+        self.assertEqual(rc, 0, "기능 열기가 실패했다")
+        return root
+
+    def _feature_files(self, root: Path) -> dict[str, Path]:
+        d = root / "documents" / "Implementation" / "demo" / self.FEATURE
+        return {"feature_plan": d / "feature_plan.md", "feature_task": d / "feature_task.md",
+                "phase": d / "feature_task" / "phase_01_skeleton.md"}
+
+    @staticmethod
+    def _head_keys(text: str) -> set[str]:
+        """frontmatter 의 열쇠 — 첫 `---` 과 둘째 `---` 사이."""
+        lines = text.splitlines()
+        if not lines or lines[0] != "---":
+            return set()
+        head = lines[1:lines.index("---", 1)]
+        return {m.group(1) for m in (re.match(r"^([a-z_]+):", l) for l in head) if m}
+
+    @staticmethod
+    def _title(text: str) -> str:
+        return next((l for l in text.splitlines() if l.startswith("#")), "")
+
+    @staticmethod
+    def _quote_blocks(text: str) -> list[list[str]]:
+        """이어진 `>` 줄의 묶음 — 인용 «블록» 하나가 한 덩어리다."""
+        out, cur = [], []
+        for line in text.splitlines():
+            if line.lstrip().startswith(">"):
+                cur.append(line)
+            elif cur:
+                out.append(cur)
+                cur = []
+        return out + ([cur] if cur else [])
+
+    def test_기능_문서가_남을_가리키는_머리_값을_갖지_않는다(self):
+        for t, f in self._feature_files(self._open_feature()).items():
+            left = self._head_keys(f.read_text(encoding="utf-8")) & self.FOREIGN
+            self.assertEqual(left, set(), f"{t} 에 본보기의 머리 값이 남았다: {sorted(left)}")
+
+    def test_기능_계획서는_draft_로_심긴다(self):
+        text = self._feature_files(self._open_feature())["feature_plan"].read_text(encoding="utf-8")
+        self.assertIn("status: draft", text, "빈 계획서가 «검토됨» 이 아니어야 한다")
+
+    def test_기능_문서_제목이_기능_이름을_갖는다(self):
+        tpl = S.templates_by_type()
+        files = self._feature_files(self._open_feature())
+        for t in ("feature_plan", "feature_task"):
+            title = self._title(files[t].read_text(encoding="utf-8"))
+            self.assertIn(self.FEATURE, title, f"{t} 제목에 기능 이름이 없다: {title}")
+            self.assertNotEqual(title, self._title(tpl[t]), f"{t} 가 본보기 제목을 그대로 갖는다")
+
+    def test_Phase_골격에_체크된_항목이_없다(self):
+        text = self._feature_files(self._open_feature())["phase"].read_text(encoding="utf-8")
+        self.assertNotIn("[x]", text, "빈 Phase 가 «한 일» 을 갖는다")
+
+    def test_Phase_골격이_배너를_갖는다(self):
+        text = self._feature_files(self._open_feature())["phase"].read_text(encoding="utf-8")
+        self.assertIn("status: skeleton", text)
+        self.assertIn(S.BANNER.splitlines()[0], text, "골격인데 배너가 없다")
+
+    def test_안내_인용이_반쪽으로_남지_않는다(self):
+        tpl = S.templates_by_type()
+        files = self._feature_files(self._open_feature())
+        for t in ("feature_plan", "feature_task"):
+            out = set(files[t].read_text(encoding="utf-8").splitlines())
+            for block in self._quote_blocks(tpl[t]):
+                kept = sum(line in out for line in block)
+                self.assertIn(kept, (0, len(block)),
+                              f"{t} 의 인용이 반쪽만 남았다({kept}/{len(block)}): {block[0][:40]}")
+
+    def test_기능_열기_뒤_닻이_겹치지_않는다(self):
+        root = self._open_feature()
+        here = Path(__file__).resolve().parent.parent / "scripts" / "gen_tags.py"
+        subprocess.run([sys.executable, str(here), "--root", str(root), "--plant-anchors"],
+                       capture_output=True, text=True, encoding="utf-8", check=False)
+        tags = self._tags(root)
+        self.assertEqual(len(tags), len(set(tags)), f"닻이 겹친다: {tags}")
+
+    def test_도구형_OCD_는_없는_MRS_를_가리키지_않는다(self):
+        root = self._seed("tool")
+        ocd = next((root / "documents" / "OCD").glob("*.md")).read_text(encoding="utf-8")
+        self.assertNotIn("implements", self._head_keys(ocd))
+        row = next(l for l in ocd.splitlines() if l.startswith("| **상위** |"))
+        self.assertTrue(row.split("|")[2].strip().startswith("없다"),
+                        f"도구형에는 `MRS` 가 없는데 상위로 가리킨다: {row}")
+
+    def test_제품형_골격이_본보기_머리_값을_갖지_않는다(self):
+        root = self._seed("product")
+        for kind in ("MRS", "OCD", "SyRS", "SDD"):
+            for f in (root / "documents" / kind).glob("*.md"):
+                left = self._head_keys(f.read_text(encoding="utf-8")) & self.FOREIGN
+                self.assertEqual(left, set(), f"{f.name} 에 본보기의 머리 값이 남았다: {sorted(left)}")
+
+    def test_제품형_골격이_없는_상위_ID_를_가리키지_않는다(self):
+        d27 = [f for f in C.run(self._seed("product"), "documents") if f.code == "D27"]
+        self.assertEqual(d27, [], f"없는 상위 ID 를 가리킨다: {[f.message for f in d27]}")
 
 
 if __name__ == "__main__":

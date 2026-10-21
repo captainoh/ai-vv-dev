@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-11
+updated: 2026-10-21
 status: draft
 entrypoint: directory
 tag: t846729299149
@@ -32,6 +32,7 @@ tag: t846729299149
 | 6 | [규칙 파일 빈 껍데기를 심고, 예시 닻을 옮기지 않는다 (2026-09-14)](feature_task/phase_06.md)<!--r733457348617--> | 🟢 |
 | 7 | [seed 가 심은 README 와 대기열이 거짓을 말하지 않게 한다 (2026-09-14)](feature_task/phase_07.md)<!--r189434838864--> | 🟢 |
 | 8 | [Phase 8 ✅ — 밖 이름 캐시를 채택 저장소에서도 git 밖에 둔다 (`Q-302` · 2026-10-11)](feature_task/phase_08.md)<!--r792134624974--> | 🟢 |
+| 9 | [seed 가 본보기의 예시 값을 옮기지 않는다 (`Q-308` · 2026-10-21)](feature_task/phase_09.md)<!--r795472187223--> | 🟢 |
 
 ## 변경이력
 

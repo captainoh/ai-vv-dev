@@ -114,6 +114,23 @@ def fit_exclusion(block: str, kind: str) -> str:
         out.append(line)
     return NEWLINE.join(out)
 
+
+# 사슬 골격 머리글의 「상위」 행 — 유형에 맞춘다 (`Q-308` · [DD-DS-13]<!--r612952399365--> «뽑아 심을 때 걷는 것»).
+#   🔴 본보기의 `OCD` 는 제품형이라 상위가 `MRS` 다. 도구형에 그대로 심으면 «없는 `MRS`» 를 가리키는데
+#      아무 검사도 울지 않았다(2026-10-21 실측). 위 «제외» 행과 같은 꼴이다.
+#   🔴 제품형은 «없다» — `MRS` 를 함께 심으므로 본보기의 행이 맞다.
+UPPER_ROW = {
+    ("tool", "ocd"): "| **상위** | 없다 — 도구형이라 `MRS` 가 없다([체계 §2.1]<!--r675127520621-->) |",
+}
+
+
+def fit_upper(block: str, doc_type: str, kind: str | None) -> str:
+    """골격 머리글의 「상위」 행을 그 유형의 사실로 바꾼다 — 바꿀 것이 없으면 그대로 둔다."""
+    row = UPPER_ROW.get((kind, doc_type))
+    if not row:
+        return block
+    return re.sub(r"^\| \*\*상위\*\* \|.*$", lambda _m: row, block, count=1, flags=re.M)
+
 BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` §2 가 갖는다"
           "([체계 §5.6.1] 허용 조건 4).\n")
 
@@ -228,24 +245,108 @@ def strip_examples(block: str) -> str:
     return "\n".join(out)
 
 
-TEMPLATE_ANCHOR = re.compile(r"^tag: t\d{12,}[ \t]*\n", re.M)
+# 본보기 머리의 «남을 가리키는 값» — 본보기 저장소의 것이라 심는 저장소에서는 거짓이다
+#   ([DD-DS-13]<!--r612952399365--> «뽑아 심을 때 걷는 것»).
+FOREIGN_KEYS = ("tag", "implements", "source")
 
 
-def drop_template_anchor(block: str) -> str:
-    """본보기의 «예시 닻» 을 뺀다 — 번호는 `gen_tags --plant-anchors` 가 준다.
+def drop_foreign_head(block: str) -> str:
+    """본보기 머리의 `tag` · `implements` · `source` 를 뺀다 — 여러 줄 목록이면 이어진 줄까지.
 
-    🔴 옮기면 심은 문서 전부가 **한 번호** 를 나눠 갖는다 (`Q-250` · 2026-09-14 실측).
+    🔴 `tag` 를 옮기면 심은 문서 전부가 **한 번호** 를 나눠 갖는다 (`Q-250` · 2026-09-14 실측).
        `--plant-anchors` 는 «이미 있으면 안 건드린다» 라 그 겹침을 못 푼다 —
        새 project 가 태어나자마자 `검사 D15` 가 «닻이 5곳에 있다» 를 낸다.
-    🔴 번호를 여기서 뽑지 않는다 — 닻 발급의 정본은 `gen_tags` 다(아래 `queue_rows` 와 같은 원칙).
+       번호를 여기서 뽑지 않는다 — 닻 발급의 정본은 `gen_tags` 다(아래 `queue_rows` 와 같은 원칙).
+    🔴 `implements` · `source` 도 같은 병이다 (`Q-308` · 2026-10-21 실측) — 없는 상위 ID 면
+       `검사 D27`, 없는 근거면 신선도 `MISSING` 이 울고, 도구형 `OCD` 의 `MRS-` 는 아무도 안 울었다.
+       값은 사람이 채운다([체계 §5.2.5]<!--r619387331328-->).
     """
-    return TEMPLATE_ANCHOR.sub("", block, count=1)
+    lines = block.split(NEWLINE)
+    if not lines or lines[0] != "---":
+        return block
+    out, skipping = [lines[0]], False
+    for i, line in enumerate(lines[1:], 1):
+        if line == "---":                       # 머리 끝 — 본문은 건드리지 않는다
+            return NEWLINE.join(out + lines[i:])
+        m = re.match(r"^([A-Za-z_]+):", line)
+        if m:                                   # 열쇠 줄이 아니면 앞 열쇠의 이어진 줄이다
+            skipping = m.group(1) in FOREIGN_KEYS
+        if not skipping:
+            out.append(line)
+    return block                                # 머리가 닫히지 않았다 — 손대지 않는다
 
 
 def dated(block: str) -> str:
     """`updated:` 를 오늘로 — 본보기의 날짜를 그대로 심으면 처음부터 낡은 채 태어난다."""
     today = datetime.date.today().isoformat()
     return re.sub(r"^updated:.*$", f"updated: {today}", block, count=1, flags=re.M)
+
+
+def first_heading(block: str) -> str:
+    return next((l for l in block.split(NEWLINE) if l.startswith("#")), "")
+
+
+def example_feature_name(tpl: dict[str, str]) -> str | None:
+    """본보기 기능 문서 둘의 제목이 «함께» 갖는 조각 — 그것이 예시 기능의 이름이다.
+
+    🔴 이름을 여기 베끼지 않는다(SR-71) — 본보기가 바뀌면 따라간다.
+       못 찾으면 None 이다 — 제목을 그대로 두고 `add_feature()` 가 그 사실을 알린다.
+    """
+    parts = [set(re.sub(r"^#+\s*", "", first_heading(tpl.get(t, ""))).split(" — "))
+             for t in ("feature_plan", "feature_task")]
+    common = parts[0] & parts[1]
+    return common.pop() if len(common) == 1 else None
+
+
+def retitle(block: str, doc_type: str, rename: tuple[str | None, str] | None) -> str:
+    """기능 문서의 첫 제목을 그 기능의 것으로 — Phase 골격은 이름 뒤를 자리 표시로 비운다."""
+    old = first_heading(block)
+    if not old:
+        return block
+    if doc_type == "phase":                     # `## Phase 1 — <예시> ✅ (날짜)` → 이름 뒤를 비운다
+        new = old.split(" — ", 1)[0] + " — (채운다)"
+    elif rename and rename[0]:
+        new = old.replace(rename[0], rename[1])
+    else:
+        return block
+    return block.replace(old, new, 1)
+
+
+def uncheck(block: str) -> str:
+    """체크된 항목을 빈칸으로 — 빈 문서가 «한 일» 을 가질 수 없다. 뒤따르는 상태 기호도 뺀다."""
+    return re.sub(r"^(\s*[-*] )\[[xX]\] (?:[🟢🟡🔴⬜✅] )?", r"\1[ ] ", block, flags=re.M)
+
+
+# 심는 자리 셋 — 본보기의 값을 «어디까지» 걷나가 자리마다 다르다
+#   ([DD-DS-13]<!--r612952399365--> «뽑아 심을 때 걷는 것»).
+#   🔴 머리 값은 자리와 무관하게 걷는다 — 기계가 읽어, 예시가 닻 겹침 · 없는 근거 · 없는 상위가 된다.
+#   🔴 본문 예시는 사슬 골격에서만 남긴다 — 형식을 배우는 자리이고 배너가 그것을 밝힌다(2026-08-29 판단).
+OPS, SKELETON, FEATURE = "ops", "skeleton", "feature"
+
+
+def walk(block: str, place: str, doc_type: str, kind: str | None = None,
+         rename: tuple[str | None, str] | None = None) -> str:
+    """본보기에서 뽑은 펜스를 «심는 자리의 사실» 로 바꾼다 — 심는 길 둘이 이것 «하나» 를 부른다.
+
+    🔴 길마다 걷기를 따로 두지 않는다 (`Q-308` · 2026-10-21).
+       닻을 걷는 일이 유형 심기에만 붙어 있어, 기능 열기가 예시 닻 하나를 세 문서에 나눠 심었다.
+    🔴 링크 낮추기(`demote_dead_links`)는 여기 없다 — 축이 다르고(행이 아니라 링크),
+       «이 seed 뒤에 실재할 파일» 이라는 분모가 선 뒤에야 할 수 있다.
+    """
+    body = dated(drop_foreign_head(block))
+    if place == OPS:
+        return strip_examples(body)
+    if place == SKELETON:
+        return fit_upper(as_skeleton(body, doc_type), doc_type, kind)
+    # FEATURE — 본문 예시도 걷는다.
+    #   🔴 배너는 «안내 인용 걷기 뒤» 에 붙인다 — 앞에 붙이면 배너의 열쇠 없는 절 참조 때문에 함께 걷힌다.
+    if doc_type != "phase":
+        body = strip_examples(body)
+    body = uncheck(retitle(drop_meta_quotes(blank_header(body)), doc_type, rename))
+    if doc_type == "phase":
+        return as_skeleton(body, "phase")
+    # 빈 계획서가 «검토됨» 일 수 없다 — 본보기의 `reviewed` 는 본보기 문서의 상태다
+    return re.sub(r"^status:.*$", "status: draft", body, count=1, flags=re.M)
 
 
 def plan(root: Path, kind: str, tpl: dict[str, str],
@@ -264,7 +365,7 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
         p = docs / rel
         if not p.exists() and t in tpl:
             body = fit_exclusion(tpl[t], kind) if t == "moc" else tpl[t]
-            files.append((p, t, strip_examples(body)))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
+            files.append((p, t, walk(body, OPS, t)))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
     for rel in TYPES[kind]["dirs"]:
         d = docs / rel
         if not d.exists():
@@ -278,12 +379,11 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
         p = docs / rel.format(project=project or root.name)
         if not p.exists() and t in tpl:
             alive = planned | {q.resolve() for q in docs.rglob("*.md")}
-            body = demote_dead_links(as_skeleton(tpl[t], t), p.parent, alive)
-            skels.append((p, t, dated(drop_template_anchor(body))))
+            skels.append((p, t, demote_dead_links(walk(tpl[t], SKELETON, t, kind), p.parent, alive)))
     # 🔴 운영 문서도 같은 병을 앓는다 — 본보기의 링크가 이 저장소 실물을 가리킨다.
     #    분모(`alive`)가 선 «뒤에» 해야 하므로 골격 루프 다음에 온다.
     alive = planned | {q.resolve() for q in docs.rglob("*.md")}
-    files = [(q, t, dated(drop_template_anchor(demote_dead_links(b, q.parent, alive))).rstrip(chr(10)) + chr(10))
+    files = [(q, t, demote_dead_links(b, q.parent, alive).rstrip(chr(10)) + chr(10))
              for q, t, b in files]
 
     return files, dirs, skels
@@ -335,15 +435,26 @@ def drop_meta_quotes(block: str) -> str:
 
     🔴 남기면 실물 문서가 열쇠 없는 절 참조를 갖게 되어 `검사 D22` 가 운다(2026-08-29 실증).
        열쇠는 사전 조회가 필요해 이 도구가 붙일 수 없다 — 그 일의 정본은 `gen_tags` 다.
-    🔴 «모든» 인용 줄을 빼지 않는다 — 기호 정의처럼 문서의 일부인 것이 있다.
-       빼는 것은 **열쇠 없는 절 참조를 담은** 줄뿐이다.
+    🔴 «모든» 인용을 빼지 않는다 — 기호 정의처럼 문서의 일부인 것이 있다.
+       빼는 것은 **열쇠 없는 절 참조를 담은** 인용뿐이다.
+    🔴 «블록» 째 뺀다 (`Q-308` · 2026-10-21). 줄로 빼면 걸린 줄만 빠지고 그 사이 줄이 남아
+       «— 가리킬 설계에 ID 가 없으면» 같은 반 문장이 새 문서에 섰다.
     """
-    keep = []
-    for line in block.split(NEWLINE):
-        s = line.lstrip()
-        if s.startswith(">") and re.search(r"체계 §[0-9.]+(?!<)", s) and "<!--r" not in s:
+    def unkeyed(line: str) -> bool:
+        return bool(re.search(r"체계 §[0-9.]+(?!<)", line)) and "<!--r" not in line
+
+    lines, keep, i = block.split(NEWLINE), [], 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and lines[j].lstrip().startswith(">"):
+            j += 1
+        if j == i:                               # 인용이 아니다
+            keep.append(lines[i])
+            i += 1
             continue
-        keep.append(line)
+        if not any(unkeyed(l) for l in lines[i:j]):
+            keep.extend(lines[i:j])
+        i = j
     return NEWLINE.join(keep)
 
 
@@ -421,16 +532,16 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
         print("\n[seed] --dry-run 이라 아무것도 쓰지 않았다.")
         return 0
     ph.mkdir(parents=True, exist_ok=True)
+    # 🔴 유형 심기와 «같은» 걷기를 부른다 — 따로 걷다가 예시 닻·`source:`·제목이 샜다(`Q-308`).
+    example = example_feature_name(tpl)
     for f, t in todo:
-        body = drop_meta_quotes(blank_header(dated(strip_examples(tpl[t]))))
-        # 🔴 예시 `implements` 를 심지 않는다 — 실재하지 않는 설계 항목이라
-        #    `검사 D11` 이 그 자리에서 운다. 값은 사람이 채운다([체계 §5.2.5]<!--r619387331328-->).
-        body = re.sub(r"^implements:.*$" + NEWLINE + "?", "", body, count=1, flags=re.M)
+        body = walk(tpl[t], FEATURE, t, rename=(example, feat))
         f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
     if make_skel:
-        skel.write_bytes(drop_meta_quotes(blank_header(
-            dated(as_skeleton(tpl["phase"], "phase")))).encode("utf-8"))
+        skel.write_bytes(walk(tpl["phase"], FEATURE, "phase").encode("utf-8"))
     print(f"\n[seed] {unit}/{feat} 를 열었다 — 계획서·진척 진입점·Phase 골격.")
+    if todo and example is None:
+        print("     🔴 본보기 제목에서 예시 기능 이름을 못 찾아 제목을 그대로 두었다 — 손으로 고친다.")
     print("     🔴 계획서는 «골격일 수 없다» — 지금 내용을 채운다(체계 §4.8.3).")
     print("     그 뒤 gen_work_task_index.py 로 Phase 색인을 만든다.")
     return 0

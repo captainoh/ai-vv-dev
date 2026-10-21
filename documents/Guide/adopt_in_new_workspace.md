@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-26
+updated: 2026-10-21
 status: draft
 tag: t915970382932
 source:
@@ -204,6 +204,10 @@ python ...\scripts\seed_docs.py --root <project> --type tool
   `` `MRS` `` 가 된다. 그 링크는 **이 규격 저장소의 실물**을 가리켜 심는 순간 깨진다.
   **예시 텍스트는 그대로 남는다** — 형식을 배우는 자리다.
   살아남는 링크는 **그 seed 가 실제로 심는 파일**뿐이다
+- **본보기의 머리 값(`tag` · `implements` · `source`)은 걷혀 심긴다**(2026-10-21) —
+  본보기 저장소의 값이라 옮기면 거짓이 된다. `tag` 는 `gen_tags.py --plant-anchors` 가 심고,
+  `implements` · `source` 는 골격을 채울 때 사람이 적는다. 기능 열기(`--add-feature`)도 같다
+  — 규칙은 [DD-DS-13]<!--r612952399365--> 의 «뽑아 심을 때 걷는 것» 이 갖는다
 
 **사슬 진입점 이름에는 project 이름이 들어간다**(`000_OCD_<project>.md` · [파일이름]<!--r374691477882-->).
 **폴더 이름을 쓰되 규격 밖이면 거기서 멈춘다** — 소문자 + 밑줄이다([디렉터리이름]<!--r751197828005-->).
@@ -405,6 +409,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-10-21** — seed 절에 한 줄 — 본보기의 머리 값(`tag` · `implements` · `source`)은 걷혀 심기고 기능 열기도 같다. 경위: [seed_tool Phase 9](../Implementation/documentation_system/seed_tool/feature_task/phase_09.md)<!--r795472187223--> · `Q-308`
 
 - **2026-09-26** — 기준선 절에 한 줄 — 전량 `--update` 는 첫 기준선에서만이고, 그 뒤로는 `--file` · `--source` 로 읽은 쌍만 찍는다 · 보고의 ◆ 가 «내 것» 이다(`relation_checkers` Phase 227).
 

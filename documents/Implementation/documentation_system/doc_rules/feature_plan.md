@@ -6,6 +6,10 @@ tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
 source:
   - documents/SDD/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system/030_traceability.md
+  - documents/SDD/040_SDD_documentation_system/032_edition.md
+  - documents/SDD/040_SDD_documentation_system/033_absorb.md
+  - documents/SDD/040_SDD_documentation_system/034_generated.md
 ---
 
 # 문서 체계 — 구현 계획

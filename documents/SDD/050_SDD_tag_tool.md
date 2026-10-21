@@ -6,7 +6,7 @@ tag: t400381723350
 implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108, SR-117, SR-124, SR-131]
 source:
   - scripts/gen_tags.py
-  - documents/SDD/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system/030_traceability.md
 ---
 
 # Tag 도구 — 설계 (무엇으로 이루어져 있나)
@@ -34,7 +34,7 @@ source:
 >
 > | 문서 | 답하는 것 | 항목 |
 > |---|---|---|
-> | [DD-DS-04](040_SDD_documentation_system.md)<!--r422655843319-->~3.8 | 무엇을 **왜 그렇게 정했나** — 정책 | `DD-DS-04` · `DD-DS-06` · `DD-DS-07` · `DD-DS-08` · `DD-DS-09` · `DD-DS-10` · `DD-DS-11` |
+> | [DD-DS-04](040_SDD_documentation_system/030_traceability.md)<!--r422655843319-->~3.8 | 무엇을 **왜 그렇게 정했나** — 정책 | `DD-DS-04` · `DD-DS-06` · `DD-DS-07` · `DD-DS-08` · `DD-DS-09` · `DD-DS-10` · `DD-DS-11` |
 > | **이 문서** | 도구가 그것을 **어떻게 이루나** — 구조 | `DD-TT-01`~`12` |
 >
 > **정책을 여기 옮겨 적지 않는다.** 근거가 필요하면 저쪽 항목을 **링크한다**([체계 §5.3]<!--r578290112078-->).
@@ -868,7 +868,7 @@ return {a["num"]: a["alias"] for a in anchors
 
 | 무엇 | 어디가 갖나 |
 |---|---|
-| **왜 그렇게 정했나**(정책) | [DD-DS-04](040_SDD_documentation_system.md)<!--r422655843319-->~3.8 |
+| **왜 그렇게 정했나**(정책) | [DD-DS-04](040_SDD_documentation_system/030_traceability.md)<!--r422655843319-->~3.8 |
 | 표기 **규격** | [체계 §5.3.1]<!--r813540782699--> |
 | 운용 시나리오 | [`OCD`](../OCD/000_OCD_ai_agent_skills.md)<!--r268616193816--> `OC-0005`~`OC-0007` |
 | **어떤 순서로 만드나** | [`tag_alias_model`](../Works/tag_alias_model/work_plan.md)<!--r466326868214--> — 시간이 있는 것은 계획서다 |

@@ -13,7 +13,7 @@ implements: [DD-DS-22]
 |------|------|
 | **진입점** | [규격버전 이행 계획](../feature_plan.md)<!--r549921881512--> |
 | **충족 요구** | [SR-95]<!--r200851714892--> |
-| **설계** | [DD-DS-22](../../../../SDD/040_SDD_documentation_system.md)<!--r580151477129--> |
+| **설계** | [DD-DS-22](../../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129--> |
 | **조율** | [`edition_guard_crossrepo`](../../../../Works/edition_guard_crossrepo/work_plan.md)<!--r487308648506--> — **실물은 `triangle_game`** |
 
 ---

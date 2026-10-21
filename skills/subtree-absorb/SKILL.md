@@ -224,7 +224,7 @@ gen_tags.py --root . --check                  # 가리킬 닻을 잃은 참조�
 그렇다면 우리 쪽을 취한다. **확인 없이 한쪽을 고르지 않는다** — 단독 쪽의 진짜 변경일 수 있다.
 
 **`--rejoin` 은 품은 쪽에 합류 커밋 하나를 남긴다** — 트리는 바뀌지 않고, 그 뒤의 split 이 빨라진다.
-설계는 [DD-DS-26](../../documents/SDD/040_SDD_documentation_system.md)<!--r417703353842--> 이 갖는다.
+설계는 [DD-DS-26](../../documents/SDD/040_SDD_documentation_system/033_absorb.md)<!--r417703353842--> 이 갖는다.
 
 ### 함정 11 — subtree 를 **둘 이상** 품으면 `split` 이 **죽는다**
 

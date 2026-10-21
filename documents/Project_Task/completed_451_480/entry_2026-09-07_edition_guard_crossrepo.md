@@ -21,7 +21,7 @@ tag: t223313314537
 
 ## 자리가 둘이라 조율형으로 갔다
 
-설계는 이 저장소([DD-DS-22](../../SDD/040_SDD_documentation_system.md)<!--r580151477129-->)에 있고
+설계는 이 저장소([DD-DS-22](../../SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129-->)에 있고
 **실물은 `triangle_game/tools/sync_subtree.ps1`** 에 있다.
 
 | 단 | 무엇 | 자리 |

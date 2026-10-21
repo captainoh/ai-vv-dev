@@ -60,7 +60,7 @@ tag: {tag}
 |------|------|
 | **성격** | **생성물** — 줄은 기계가 세우고 **실행 절차 칸은 사람·AI 가 채운다** |
 | **다시 만들기** | `python scripts/gen_migration_table.py --root .` |
-| **설계** | [DD-DS-19](../SDD/040_SDD_documentation_system.md)<!--r901636723580--> |
+| **설계** | [DD-DS-19](../SDD/040_SDD_documentation_system/032_edition.md)<!--r901636723580--> |
 | **시작** | `{start}` — 이 버전부터 빈 칸을 «조른다». 앞은 소급 대상이라 조용하다 |
 
 > **한 줄은 «전이» 다** — 이전 버전에서 그 버전으로 갈 때 따르는 쪽이 할 일을 담는다.

@@ -5,7 +5,9 @@ status: draft
 tag: t549921881512
 implements: [DD-DS-18, DD-DS-19, DD-DS-20, DD-DS-21, DD-DS-22, DD-DS-24, DD-DS-25, DD-DS-26, DD-DS-27, DD-DS-28, DD-DS-29]
 source:
-  - documents/SDD/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system/032_edition.md
+  - documents/SDD/040_SDD_documentation_system/033_absorb.md
+  - documents/SDD/040_SDD_documentation_system/034_generated.md
   - scripts/gen_migration_table.py
 ---
 
@@ -15,7 +17,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 규격이 오를 때 **채택 저장소가 따라오게** 하는 도구 묶음 |
-| **상위** | [DD-DS-18](../../../SDD/040_SDD_documentation_system.md)<!--r816493811618-->~[DD-DS-22](../../../SDD/040_SDD_documentation_system.md)<!--r580151477129--> |
+| **상위** | [DD-DS-18](../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r816493811618-->~[DD-DS-22](../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129--> |
 | **진척** | [feature_task](feature_task.md)<!--r324476485786--> |
 | **산출물** | `gen_migration_table.py` · `edition_step.py` · `check_docs.py` 의 `검사 D35` · `migration_table.md` |
 | **작성자** | Claude (Opus 5, 1M context) |

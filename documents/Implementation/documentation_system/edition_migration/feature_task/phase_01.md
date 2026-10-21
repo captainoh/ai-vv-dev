@@ -13,7 +13,7 @@ implements: [DD-DS-18, DD-DS-19]
 |------|------|
 | **진입점** | [규격버전 이행 계획](../feature_plan.md)<!--r549921881512--> |
 | **충족 요구** | [SR-91]<!--r920698034488--> · [SR-92]<!--r928440498860--> |
-| **설계** | [DD-DS-18](../../../../SDD/040_SDD_documentation_system.md)<!--r816493811618--> · [DD-DS-19](../../../../SDD/040_SDD_documentation_system.md)<!--r901636723580--> |
+| **설계** | [DD-DS-18](../../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r816493811618--> · [DD-DS-19](../../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r901636723580--> |
 
 ---
 

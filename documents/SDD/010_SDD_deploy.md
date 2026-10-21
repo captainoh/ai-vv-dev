@@ -622,7 +622,7 @@ bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘�
 
 ### 13.7 배포본의 닻을 낮춘다 — [SR-61]<!--r805214130710--> (DD-TM-04) [DD-TM-04]<!--t633091377038-->
 
-**규칙은 [`SDD_documentation_system`](040_SDD_documentation_system.md)<!--r808011663892--> 의 [DD-DS-12](040_SDD_documentation_system.md)<!--r790384449790--> 가 갖는다.**
+**규칙은 [`SDD_documentation_system`](040_SDD_documentation_system.md)<!--r808011663892--> 의 [DD-DS-12](040_SDD_documentation_system/030_traceability.md)<!--r790384449790--> 가 갖는다.**
 여기는 *"그 규칙을 이 적용기가 **어떻게** 지키나"* 만 정한다.
 
 | 성질 | 값 |

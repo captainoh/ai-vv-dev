@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-10-15
+updated: 2026-10-21
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -469,6 +469,7 @@ tag: t489237488650
 | `sdd_code_derived_cells` | [SDD 의 «코드에서 뽑은 칸» 은 코드에 대조해 쓰고, 대조할 수 있는 계약은 시험으로 옮긴다](sdd_code_derived_cells/walkthrough.md)<!--r702547732644--> | 2026-10-14 |
 | `sdd_decomposition` | [SDD 분해](sdd_decomposition/walkthrough.md)<!--r554423333453--> | 2026-07-30 |
 | `sdd_design_principles` | [설계 원칙 둘을 세운다 (Phase-1)](sdd_design_principles/walkthrough.md)<!--r637689442589--> | 2026-08-09 |
+| `sdd_ds_tt_split` | [설계 둘(SDD_DS · SDD_tag_tool)을 «폴더가 된 문서» 로 나눈다](sdd_ds_tt_split/walkthrough.md)<!--r671011575267--> | 2026-10-21 |
 | `sdd_form_checks` | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639--> | 2026-08-26 |
 | `sdd_readability_cells` | [SDD 규격에 «해당할 때만 쓰는 칸» 셋을 더한다](sdd_readability_cells/walkthrough.md)<!--r503404852705--> | 2026-10-14 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |

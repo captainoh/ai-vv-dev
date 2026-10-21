@@ -5,7 +5,7 @@ status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15]
 source:
-  - documents/SDD/040_SDD_documentation_system.md
+  - documents/SDD/040_SDD_documentation_system/031_seed.md
 ---
 
 # seed 도구 — 구현 계획
@@ -14,7 +14,7 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 문서가 없는 project 에 **생성기가 돌 최소한**을 심고, 심은 사슬 골격마다 채울 시점을 등록한다 |
-| **상위** | [DD-DS-13](../../../SDD/040_SDD_documentation_system.md)<!--r612952399365-->~3.12 |
+| **상위** | [DD-DS-13](../../../SDD/040_SDD_documentation_system/031_seed.md)<!--r612952399365-->~3.12 |
 | **진척** | [feature_task.md](feature_task.md)<!--r846729299149--> |
 | **산출물** | `scripts/seed_docs.py` 🟢 · `scripts/check_all.py`(건너뜀 이유) 🟢 |
 | **조율** | [`toolchain_portability`](../../../Works/toolchain_portability/work_plan.md)<!--r658745035430--> — 갈래 A |

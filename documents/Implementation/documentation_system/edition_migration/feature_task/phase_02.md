@@ -13,7 +13,7 @@ implements: [DD-DS-20, DD-DS-21]
 |------|------|
 | **진입점** | [규격버전 이행 계획](../feature_plan.md)<!--r549921881512--> |
 | **충족 요구** | [SR-93]<!--r929525379669--> · [SR-94]<!--r243804936609--> |
-| **설계** | [DD-DS-20](../../../../SDD/040_SDD_documentation_system.md)<!--r557608713267--> · [DD-DS-21](../../../../SDD/040_SDD_documentation_system.md)<!--r534190083239--> |
+| **설계** | [DD-DS-20](../../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r557608713267--> · [DD-DS-21](../../../../SDD/040_SDD_documentation_system/032_edition.md)<!--r534190083239--> |
 
 ---
 

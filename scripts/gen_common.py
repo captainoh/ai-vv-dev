@@ -4,7 +4,7 @@
 
 설계: `SDD` §3.25<!--r148718067014--> (`DD-DS-28`) · 요구: `SR-127`
       `SDD` §3.26<!--r149924754519--> (`DD-DS-29`) · 요구: `SR-130`
-  documents/SDD/040_SDD_documentation_system.md
+  documents/SDD/040_SDD_documentation_system/034_generated.md
 
 왜 공통인가
   생성기마다 따로 구현하면 「내용이 바뀌었나」 판정이 여러 벌이 되어

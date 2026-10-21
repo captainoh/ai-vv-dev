@@ -22,7 +22,7 @@ tag: t569324972220
 
 ## 왜 다른 Unit 의 설계를 받나
 
-[DD-DS-16](../../../../SDD/040_SDD_documentation_system.md)<!--r466318796714--> 이 그 설계를
+[DD-DS-16](../../../../SDD/040_SDD_documentation_system/033_absorb.md)<!--r466318796714--> 이 그 설계를
 **세 자리로** 정의한다 — 규격 · 생성기 · 대조.
 
 | 자리 | 무엇 | 어느 Feature |

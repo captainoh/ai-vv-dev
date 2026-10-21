@@ -12,7 +12,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [DD-DS-22](../../SDD/040_SDD_documentation_system.md)<!--r580151477129--> — [SR-95]<!--r200851714892--> 를 이행한다 |
+| **상위** | [DD-DS-22](../../SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129--> — [SR-95]<!--r200851714892--> 를 이행한다 |
 | **진척** | [work_task.md](work_task.md)<!--r133287511035--> · 결과는 [walkthrough.md](walkthrough.md)<!--r507547059772-->(마감 때) |
 | **왜 조율형인가** | 설계는 이 저장소에 있고 **실물은 `triangle_game`** 에 있다 |
 | **작성자** | Claude (Opus 5, 1M context) |
@@ -45,7 +45,7 @@ source:
 - `Invoke-Push`·`Invoke-Pull` — 다르면 **멈춘다**
 - `Show-Status` — 멈추지 않고 **보여만 준다**
 
-**새 단계를 앞에 세우지 않는다**([DD-DS-22](../../SDD/040_SDD_documentation_system.md)<!--r580151477129-->) —
+**새 단계를 앞에 세우지 않는다**([DD-DS-22](../../SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129-->) —
 앞에 세우면 도구를 우회할 길이 생긴다. **있는 전제 검사 자리를 넓힌다.**
 
 ## 3. 조율표 — 이 작업의 자리
@@ -78,7 +78,7 @@ source:
 **뒤엣것을 골랐다** — `sync_subtree.ps1` 은 git 도구다.
 옆 저장소가 없으면 못 도는 가드를 넣으면 **그 저장소를 못 쓰게 만든다.**
 중복되는 것은 *「문자열 비교 + `vN.N` 을 두 정수로 쪼개기」* 뿐이고,
-판정 규칙의 정본은 [DD-DS-22](../../SDD/040_SDD_documentation_system.md)<!--r580151477129--> 다.
+판정 규칙의 정본은 [DD-DS-22](../../SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129--> 다.
 
 ## 6. 범위 밖
 

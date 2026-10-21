@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-10-15
+updated: 2026-10-21
 status: reviewed
 tag: t185390181258
 ---
@@ -354,6 +354,7 @@ tag: t185390181258
 | Integration_Test §2 | `716408385624` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | Integration_Test §3 | `491586941811` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 3. 최근 결과 | 1 |
 | Integration_Test §4 | `246218639586` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 4. 아직 자동화되지 않은 것 | 3 |
+| MRS집계누락 | `588111326592` | MRS집계누락 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.3 결함 7 · 사슬 집계가 MRS 를 0 으로 센다 —… | 1 |
 | OC-0001 | `530278252764` | OC-0001 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0001 · 요구에서 산출물까지 | 5 |
 | OC-0002 | `797636100554` | OC-0002 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
 | OC-0003 | `502446059195` | OC-0003 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0003 · 그때 왜 그렇게 했나 | 1 |
@@ -475,13 +476,21 @@ tag: t185390181258
 | Q-305 | `917221550492` | Q-305 |  | 수동 | [entry_2026-10-14_sdd_code_derived_cells.md](../Project_Task/completed_601_630/entry_2026-10-14_sdd_code_derived_cells.md) | (파일) | 3 |
 | Q-306 | `862221335317` | Q-306 |  | 수동 | [entry_2026-10-15_monitoring_category_d.md](../Project_Task/completed_601_630/entry_2026-10-15_monitoring_category_d.md) | (파일) | 1 |
 | Q-307 | `481571941995` | Q-307 |  | 수동 | [entry_2026-10-15_surface_coord_shape.md](../Project_Task/completed_601_630/entry_2026-10-15_surface_coord_shape.md) | (파일) | 2 |
+| Q-308 | `449950148432` | Q-308 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-309 | `807890943003` | Q-309 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-310 | `679669459122` | Q-310 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-311 | `617115469279` | Q-311 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-312 | `746099740228` | Q-312 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-313 | `969796281631` | Q-313 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-314 | `597304586311` | Q-314 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
-| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 36 |
+| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 37 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `788597774391` |  |  | 수동 | [README.md](README.md) | (파일) | 79 |
 | README | `806028383998` |  |  | 수동 | [README.md](Decisions/README.md) | (파일) | 33 |
+| README참조꼴 | `432508133301` | README참조꼴 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.7 결함 3 · README 본보기의 참조를 도구가 못 … | 1 |
 | SDD §3.3 작업순서 | `164206202099` | SDD | 작업순서 | 자동 | [033_hook_code.md](../SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.3 작업 순서 () — `H3` 가 함께 본다 | 14 |
 | SDD_DS | `787188288246` | SDD_DS |  | 자동 | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 검증할 자리 | 0 |
 | SDD_DS §4 | `326654873407` | SDD_DS |  | 자동 | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | 4. 산출물은 제자리에 둔다 | 1 |
@@ -707,7 +716,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 651 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 652 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 11 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -2228,7 +2237,10 @@ tag: t185390181258
 | se_document_chain_ocd_syrs_sdd_impl §3 | `773133848448` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 3. SyRS — 시스템 요구 명세서 | 3 |
 | se_document_chain_ocd_syrs_sdd_impl §4 | `616680826612` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 4. SDD — 설계 기술서 | 4 |
 | se_document_chain_ocd_syrs_sdd_impl §4.1 | `273570147267` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 4.1 목적 | 1 |
+| seed_path_defects_2026-10-21 | `352884728505` |  |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | (파일) | 0 |
 | seed심기 | `225416841694` | seed심기 |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | 2. — 문서가 «없는» project 에 seed 를 심는다 | 3 |
+| seed예시값누출 | `541484592133` | seed예시값누출 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.1 결함 5 · 심을 때 본보기의 예시 값이 샌다 — 상 | 1 |
+| seed예정번호겹침 | `917294071180` | seed예정번호겹침 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.2 결함 6 · 유형을 바꿔 다시 심으면 예정 번호가 겹… | 1 |
 | self_reference_marker_policy | `513714290672` |  |  | 수동 | [self_reference_marker_policy.md](../Analysis/self_reference_marker_policy.md) | (파일) | 2 |
 | shared_asset_isolation | `226905524817` |  |  | 수동 | [shared_asset_isolation.md](../Analysis/shared_asset_isolation.md) | (파일) | 9 |
 | skill_follow_through_measurement | `681352264135` |  |  | 수동 | [skill_follow_through_measurement.md](../Analysis/skill_follow_through_measurement.md) | (파일) | 1 |
@@ -3387,6 +3399,7 @@ tag: t185390181258
 | 버전관리전략 | `442098046017` | 버전관리전략 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 6. 버전 관리 전략 | 2 |
 | 범위 | `357126114402` | 범위 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 2. 운용 범위와 제약 | 2 |
 | 범위밖 | `957727272078` | 범위밖 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본… | 0 |
+| 변경이력날짜 | `513677733879` | 변경이력날짜 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.6 결함 2 · 변경이력 날짜가 본보기 날짜 그대로다 —… | 1 |
 | 보는단위 | `627927397719` | 보는단위 |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | 2.1 보는 단위가 다르다 — 이것이 층을 가른다 | 3 |
 | 분량상한 | `835528034599` | 분량상한 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 1.4 분량 상한은 **두지 않는다** | 1 |
 | 사용자역할 | `192621043237` | 사용자역할 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 1. 사용자 역할 | 3 |
@@ -3413,6 +3426,7 @@ tag: t185390181258
 | 어긋남침묵 | `819891945824` | 어긋남침묵 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.2 어긋남이 침묵하는 자리 — 셋 | 3 |
 | 엔진자리 | `316439777549` | 엔진자리 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 1.2 🔴 엔진은 어디 사나 — 「공유하는가」가 가른다 | 3 |
 | 옮김절차 | `394192543430` | 옮김절차 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.1 들이는 절차는 «부를 수 있는 형태» 여야 한다 — | 3 |
+| 완료절제목 | `927355434301` | 완료절제목 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.4 결함 1 · «완료» 절 제목이 생성기와 안 맞는다 … | 1 |
 | 요구신설기각 | `502625947234` | 요구신설기각 |  | 수동 | [work_plan.md](../Works/ref_mark_directive/work_plan.md) | 3.1 요구를 신설하지 않는 근거 | 1 |
 | 요구항목꼴 | `748981709064` | 요구항목꼴 |  | 수동 | [041_chain.md](041_chain.md) | 요구 한 건은 «소제목 절» 이다 (이 문서 v8.193) | 0 |
 | 운용시나리오 | `642510292546` | 운용시나리오 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 3. 운용 시나리오 | 1 |
@@ -3451,14 +3465,14 @@ tag: t185390181258
 | 체계 §11.5 | `935367514687` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 11.5 프로젝트별 계획서를 따로 쓴다 | 2 |
 | 체계 §12 | `837793185004` | 체계 |  | 자동 | [110_adoption.md](110_adoption.md) | 12. 자동 로드 파일용 발췌 | 16 |
 | 체계 §2 | `215021908251` | 체계 |  | 자동 | [020_scope.md](020_scope.md) | 2. 왜 생애주기 축인가 | 9 |
-| 체계 §2.1 | `675127520621` | 체계 |  | 자동 | [020_scope.md](020_scope.md) | 2.1 🟢 적용 범위 | 162 |
+| 체계 §2.1 | `675127520621` | 체계 |  | 자동 | [020_scope.md](020_scope.md) | 2.1 🟢 적용 범위 | 164 |
 | 체계 §2.2 | `730113140384` | 체계 |  | 자동 | [020_scope.md](020_scope.md) | 2.2 module 의 문서를 어디에 두나 | 51 |
 | 체계 §2.3 | `639647583761` | 체계 |  | 자동 | [020_scope.md](020_scope.md) | 2.3 `module형` 프로파일 — 무엇을 채택하고 무엇을… | 29 |
 | 체계 §2.4 | `531007037728` | 체계 |  | 자동 | [020_scope.md](020_scope.md) | 2.4 세션 재개 문서 — 저장소 «안» 의 «환경» 문서다 | 101 |
 | 체계 §3 | `195714997360` | 체계 |  | 자동 | [030_map.md](030_map.md) | 3. 문서 지도 | 35 |
 | 체계 §4 | `854400251458` | 체계 |  | 자동 | [040_documents.md](040_documents.md) | 4. 각 문서 상세 — 어디에 두고 무엇을 담나 | 87 |
 | 체계 §4.0 | `562054827430` | 체계 |  | 자동 | [040_documents.md](040_documents.md) | 4.0 다섯 문서가 답하는 질문 — 한눈에 (v7.27 · … | 20 |
-| 체계 §4.1 | `940905576882` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.1 MRS — Market Requirement Spec… | 9 |
+| 체계 §4.1 | `940905576882` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.1 MRS — Market Requirement Spec… | 10 |
 | 체계 §4.10 | `128997024082` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.10 Decisions (ADR) | 28 |
 | 체계 §4.11 | `170247067565` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.11 Analysis | 4 |
 | 체계 §4.12 | `782348426187` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12 상시 문서 | 8 |
@@ -3481,7 +3495,7 @@ tag: t185390181258
 | 체계 §4.4.0 | `606469517216` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.4.0 helper — 요구가 없는 기능의 자리 (v7.… | 19 |
 | 체계 §4.4.1 | `750361799249` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.4.1 `SDD_Top` / `SDD_sub` 분리 | 44 |
 | 체계 §4.4.2 | `399211200371` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 34 |
-| 체계 §4.5 | `942332757555` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.5 Implementation — 계획 (박제 해제) | 25 |
+| 체계 §4.5 | `942332757555` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.5 Implementation — 계획 (박제 해제) | 26 |
 | 체계 §4.6 | `707445536403` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.6 Implementation — 진척 (`feature… | 3 |
 | 체계 §4.7 | `864656717154` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.7 Integration Test — 계획과 결과 분리 | 2 |
 | 체계 §4.7.1 | `735190863423` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.7.1 어디에 두나 — `Works/` 와 `Integr… | 29 |
@@ -3555,5 +3569,6 @@ tag: t185390181258
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 2 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 8 |
+| 한단Feature | `606373145748` | 한단Feature |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.5 결함 4 · `--add-feature` 가 한 단 … | 1 |
 | 항목닻 | `403408924054` | 항목닻 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 항목은 «닻» 을 갖는다 — `Q-n` (2026-08-26… | 11 |
 | 호출로확인 | `648752998348` | 호출로확인 |  | 수동 | [verify.md](../Guide/verify.md) | 2-1. 스킬 인식은 «목록» 이 아니라 «호출» 로 확인한다 | 7 |

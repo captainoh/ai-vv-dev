@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 614 | 2026-10-21 | [설계 둘(SDD_DS · SDD_tag_tool)을 «폴더가 된 문서» 로 나눴다](completed_601_630/entry_2026-10-21_sdd_ds_tt_split.md)<!--r544029665354--> | — |
 | 613 | 2026-10-21 | [seed 가 열쇠 붙은 참조를 코드 꼴이 아니라 대괄호 별명 꼴로 남기게 했다](completed_601_630/entry_2026-10-21_seed_keyed_links.md)<!--r597304586311--> | — |
 | 612 | 2026-10-21 | [seed 가 변경이력 첫 줄을 심은 날짜와 심은 명령으로 쓰게 했다](completed_601_630/entry_2026-10-21_seed_changelog_date.md)<!--r969796281631--> | — |
 | 611 | 2026-10-21 | [`--add-feature` 가 한 단 자리를 열고, `검사 D31` 이 한 단 Feature 를 Unit 으로 읽지 않게 했다](completed_601_630/entry_2026-10-21_flat_feature.md)<!--r746099740228--> | — |

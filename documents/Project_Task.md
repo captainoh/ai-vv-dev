@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 설계 둘(SDD_DS · SDD_tag_tool)을 «폴더가 된 문서» 로 나눈다 | 040 나누는 중 — 결정 넷은 권고안대로 받았다 | [진척](Works/sdd_ds_tt_split/work_task.md)<!--r176980969160--> |
+| 설계 둘(SDD_DS · SDD_tag_tool)을 «폴더가 된 문서» 로 나눈다 | 040 커밋 · 050 검토 대기 | [진척](Works/sdd_ds_tt_split/work_task.md)<!--r176980969160--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

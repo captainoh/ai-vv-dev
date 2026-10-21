@@ -1101,7 +1101,7 @@ def _code_spans(line: str) -> list[tuple[int, int]]:
 
 
 # ── DD-TT-07 «만들지 않는다» — 중첩을 전후로 파악한다 ──────────────
-#    설계: [SDD_tag_tool §7]<!--r991805385003-->(documents/SDD/050_SDD_tag_tool.md).
+#    설계: [SDD_tag_tool §7]<!--r991805385003-->(documents/SDD/050_SDD_tag_tool/070_notation.md).
 #    여기는 그 [SDD_tag_tool §7.3]<!--r189460555860--> · [SDD_tag_tool §7.4]<!--r146370381859--> 의 식을 그대로 옮긴다.
 
 def _alias_spans(line: str) -> list[tuple[int, int]]:

@@ -59,6 +59,19 @@ rules:
       (Works/sdd_ds_tt_split). 근거 · then 이 files 밖에 있어야 하는 까닭은 위 규칙과 같다.
       CHANGELOG.md 는 머리글 첫 행이 「진입점」이라 걸리지만, 그 파일을 새로 만들 일은 다시 없다.
 
+  - id: sdd-tt-split-file-to-entry
+    title: Tag 도구 SDD 의 조각 파일을 신설·개편했다
+    when:
+      files: ["documents/SDD/050_SDD_tag_tool/*.md"]
+      # 조각의 머리글 첫 행이 「진입점」이다. 본문만 고친 변경은 뺀다.
+      content: ["| **진입점** |"]
+    then:
+      - path: documents/SDD/050_SDD_tag_tool.md
+        what: |
+          §15 파일 지도의 «절 → 파일 대응» 표에 그 조각 행이 있는가 · 받는 절이 맞는가.
+    note: |
+      🔴 2026-10-21 · 위 sdd-ds-split-file-to-entry 와 같은 꼴이다(Works/sdd_ds_tt_split).
+
   # ── 문서 체계의 «판정 축» → 그 축을 담은 skill ────────────────────
   - id: doc-system-axis-to-skill
     title: 문서 체계의 «배치 판정 축» 을 고쳤다
@@ -249,11 +262,15 @@ rules:
       #    와일드카드로는 **한 번도 울지 않았을 것**이다. 그래서 «정확한 경로» 다.
       # 🔴 2026-09-04 에 «옛 경로» 를 고쳤다 — 그 설계는 `sub/SDD_tag_tool.md` 로 옮겨졌고
       #    없는 경로라 이 규칙이 «언제나» 울고 있었다(고칠 수 없는 지적 = 경보 피로).
-      - path: documents/SDD/050_SDD_tag_tool.md
+      # 🔴 2026-10-21 에 «그 설계의 폴더» 패턴으로 바꿨다 — 설계가 진입 파일 + 조각으로 나뉘어
+      #    본문은 조각에 있다(Works/sdd_ds_tt_split). 진입 파일 경로로 두면 조각을 고쳐도 안 접힌다.
+      #    이 패턴은 그 설계 «하나» 만 덮으므로 위 «아무 설계나» 의 병이 없다.
+      #    조각이 하나도 안 바뀌었으면 «사람 판단» 으로 남는다 — 엔진이 패턴 경로를 그렇게 다룬다.
+      - path: documents/SDD/050_SDD_tag_tool/*.md
         what: |
           그 기능이 **절로** 서 있는가 — 하위절로만 적으면 항목 ID 가 없고
-          §0 이행 표에서 빠진다. 그 표는 **전수를 표방한다**.
-          🔴 아직 못 적었으면 «아직 없는 것» 목록(그 문서 §7)에 남긴다 —
+          이행 선언(`Traceability.md` §4.2)에서 빠진다. 그 표는 **전수를 표방한다**.
+          🔴 아직 못 적었으면 «아직 없는 것» 목록(진입 파일 §8)에 남긴다 —
              빈칸이 곧 다음에 할 일이다(`SR-52`).
       # 🔴 2026-08-24 에 «둘째» 경로를 열었다 — 규격서다. 아래 note 를 볼 것.
       - path: documents/documentation_system/052_reference.md

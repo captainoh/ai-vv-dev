@@ -115,7 +115,7 @@ tag: t880349512938
 
 ### 범위 밖
 
-- **같은 `seed_docs.py` 의 다른 결함** — 한 단 Feature [Q-312](../../../../Project_Task/completed_601_630/entry_2026-10-21_flat_feature.md)<!--r746099740228--> · 변경이력 날짜 [Q-313]<!--r969796281631--> · README 참조 꼴 [Q-314]<!--r597304586311-->
+- **같은 `seed_docs.py` 의 다른 결함** — 한 단 Feature [Q-312](../../../../Project_Task/completed_601_630/entry_2026-10-21_flat_feature.md)<!--r746099740228--> · 변경이력 날짜 [Q-313](../../../../Project_Task/completed_601_630/entry_2026-10-21_seed_changelog_date.md)<!--r969796281631--> · README 참조 꼴 [Q-314]<!--r597304586311-->
 - **배너의 열쇠 없는 절 참조(`검사 D22`)** — [Phase 9](phase_09.md)<!--r795472187223--> 에서 등록하지 않기로 했다
 
 ---

@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import re
 import shutil
 import subprocess
@@ -346,6 +347,100 @@ class SeedFlatFeature(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         index = (self._dir(root) / "feature_task.md").read_text(encoding="utf-8")
         self.assertIn("phase_01_skeleton.md", index)
+
+
+class SeedChangelogDate(unittest.TestCase):
+    """🔴 심은 문서의 변경이력 첫 항목이 «심은 날» 과 «심은 명령» 을 말하는가 (`Q-313` · 2026-10-21).
+
+    `dated()` 가 머리의 `updated:` 만 오늘로 바꿔, 새 문서가 본보기 날짜의 «최초 작성» 이라는
+    거짓 이력을 갖고 태어났다. 날짜 꼴은 맞아 검사가 못 잡는다.
+    규칙의 정본은 설계 [DD-DS-13]<!--r612952399365--> 의 «머리 값 밖» 표다.
+    """
+
+    FEATURE = "sample_feature"
+    ENTRY = re.compile(r"^- \*\*(\d{4}-\d{2}-\d{2})\*\* — (.*)$", re.M)
+
+    _seed = SeedOutput._seed
+    _add = SeedFlatFeature._add
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    @staticmethod
+    def _section(text: str) -> str | None:
+        """변경이력 구역 — 그 제목 뒤 · 다음 제목 앞."""
+        parts = re.split(r"^#{2,4} 변경이력\s*$", text, maxsplit=1, flags=re.M)
+        return re.split(r"^#", parts[1], maxsplit=1, flags=re.M)[0] if len(parts) == 2 else None
+
+    def _first(self, text: str) -> tuple[str, str] | None:
+        section = self._section(text)
+        m = self.ENTRY.search(section) if section is not None else None
+        return (m.group(1), m.group(2)) if m else None
+
+    def _assert_seeded(self, files: list[Path], command: str) -> None:
+        today = datetime.date.today().isoformat()
+        seen = 0
+        for f in files:
+            entry = self._first(f.read_text(encoding="utf-8"))
+            if entry is None:
+                continue
+            seen += 1
+            self.assertEqual(entry[0], today, f"{f.name} 의 첫 항목이 심은 날이 아니다: {entry}")
+            self.assertIn(command, entry[1], f"{f.name} 의 첫 항목이 심은 명령을 안 밝힌다: {entry}")
+        self.assertGreater(seen, 0, "변경이력이 있는 문서가 하나도 안 심겼다")
+
+    def test_도구형_심은_문서가_심은_날을_말한다(self):
+        root = self._seed("tool")
+        self._assert_seeded(sorted((root / "documents").rglob("*.md")), "`seed_docs.py --type tool`")
+
+    def test_제품형_심은_문서가_심은_날을_말한다(self):
+        root = self._seed("product")
+        self._assert_seeded(sorted((root / "documents").rglob("*.md")), "`seed_docs.py --type product`")
+
+    def test_한_단_기능_열기가_심은_날을_말한다(self):
+        root = self._seed("tool")
+        self._add(root, self.FEATURE)
+        d = root / "documents" / "Implementation" / self.FEATURE
+        self._assert_seeded([d / "feature_plan.md", d / "feature_task.md"],
+                            f"`seed_docs.py --add-feature {self.FEATURE}`")
+
+    def test_두_단_기능_열기가_심은_날을_말한다(self):
+        root = self._seed("tool")
+        (root / "documents" / "Implementation" / "demo").mkdir(parents=True)
+        rc, out = self._add(root, f"demo/{self.FEATURE}")
+        self.assertEqual(rc, 0, out)
+        d = root / "documents" / "Implementation" / "demo" / self.FEATURE
+        self._assert_seeded([d / "feature_plan.md", d / "feature_task.md"],
+                            f"`seed_docs.py --add-feature demo/{self.FEATURE}`")
+
+    def test_변경이력_구역_밖과_둘째_항목은_그대로다(self):
+        block = ("---\nupdated: 2000-01-01\n---\n\n- **2000-01-02** — 본문 목록이다.\n\n"
+                 "## 변경이력\n\n- **2000-01-03** — 최초 작성.\n\n- **2000-01-04** — 둘째.\n\n## 용어 요약표\n")
+        out = S.dated(block, "심은 명령.")
+        today = datetime.date.today().isoformat()
+        self.assertIn(f"- **{today}** — 심은 명령.", out)
+        self.assertIn("- **2000-01-02** — 본문 목록이다.", out)
+        self.assertIn("- **2000-01-04** — 둘째.", out)
+        self.assertNotIn("2000-01-03", out)
+
+    def test_명령을_안_주면_문구를_둔다(self):
+        out = S.dated("## 변경이력\n\n- **2000-01-03** — 최초 작성.\n")
+        self.assertIn(f"- **{datetime.date.today().isoformat()}** — 최초 작성.", out)
+
+    def test_변경이력이_없으면_머리만_바꾼다(self):
+        block = "---\nupdated: 2000-01-01\n---\n\n- **2000-01-02** — 본문 목록이다.\n"
+        out = S.dated(block)
+        self.assertIn(f"updated: {datetime.date.today().isoformat()}", out)
+        self.assertIn("- **2000-01-02** — 본문 목록이다.", out)
+
+    def test_본보기의_변경이력_항목은_한_줄이다(self):
+        """첫 항목만 바꾸므로 둘째 항목이 생기면 그것은 거짓 이력으로 심긴다 — 그 가정을 지킨다."""
+        for t, block in S.templates_by_type().items():
+            section = self._section(block)
+            if section is None:
+                continue
+            with self.subTest(type=t):
+                self.assertLessEqual(len(self.ENTRY.findall(section)), 1,
+                                     f"본보기 «{t}» 의 변경이력에 항목이 둘 이상이다")
 
 
 class SeedContract(unittest.TestCase):

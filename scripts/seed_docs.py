@@ -278,10 +278,32 @@ def drop_foreign_head(block: str) -> str:
     return block                                # 머리가 닫히지 않았다 — 손대지 않는다
 
 
-def dated(block: str) -> str:
-    """`updated:` 를 오늘로 — 본보기의 날짜를 그대로 심으면 처음부터 낡은 채 태어난다."""
+# 변경이력 구역의 제목과 그 안의 항목 꼴 — `- **YYYY-MM-DD** — …`
+CHANGELOG_HEAD = re.compile(r"^#{2,4} 변경이력[ \t]*$", re.M)
+CHANGELOG_ENTRY = re.compile(r"^- \*\*\d{4}-\d{2}-\d{2}\*\* — (.*)$", re.M)
+
+
+def dated(block: str, origin: str | None = None) -> str:
+    """`updated:` 와 변경이력 첫 항목을 오늘로 — 본보기의 날짜를 그대로 심으면 처음부터 낡은 채 태어난다.
+
+    🔴 변경이력 첫 항목도 본보기 문서의 이력이다 (`Q-313` · 2026-10-21).
+       머리만 고쳐 새 문서가 «2026-07-27 — 최초 작성» 이라는 거짓 이력을 갖고 태어났다.
+    🔴 `origin` 을 주면 문구도 «심은 명령» 으로 바꾼다 — «최초 작성» 은 사람이 쓴 것으로 읽힌다.
+       작성자는 적지 않는다 — 도구는 누가 돌렸는지 모른다([DD-DS-13]<!--r612952399365--> «머리 값 밖» 표).
+    🔴 첫 항목 «하나» 만 바꾼다 — 본보기는 항목이 한 줄이고, 시험이 그 가정을 지킨다.
+    """
     today = datetime.date.today().isoformat()
-    return re.sub(r"^updated:.*$", f"updated: {today}", block, count=1, flags=re.M)
+    block = re.sub(r"^updated:.*$", f"updated: {today}", block, count=1, flags=re.M)
+    head = CHANGELOG_HEAD.search(block)
+    if not head:
+        return block
+    rest = block[head.end():]
+    nxt = re.search(r"^#", rest, re.M)               # 구역은 다음 제목 앞에서 끝난다
+    m = CHANGELOG_ENTRY.search(rest, 0, nxt.start() if nxt else len(rest))
+    if not m:
+        return block
+    line = f"- **{today}** — {origin or m.group(1)}"
+    return block[:head.end()] + rest[:m.start()] + line + rest[m.end():]
 
 
 def first_heading(block: str) -> str:
@@ -327,15 +349,16 @@ OPS, SKELETON, FEATURE = "ops", "skeleton", "feature"
 
 
 def walk(block: str, place: str, doc_type: str, kind: str | None = None,
-         rename: tuple[str | None, str] | None = None) -> str:
+         rename: tuple[str | None, str] | None = None, origin: str | None = None) -> str:
     """본보기에서 뽑은 펜스를 «심는 자리의 사실» 로 바꾼다 — 심는 길 둘이 이것 «하나» 를 부른다.
 
     🔴 길마다 걷기를 따로 두지 않는다 (`Q-308` · 2026-10-21).
        닻을 걷는 일이 유형 심기에만 붙어 있어, 기능 열기가 예시 닻 하나를 세 문서에 나눠 심었다.
     🔴 링크 낮추기(`demote_dead_links`)는 여기 없다 — 축이 다르고(행이 아니라 링크),
        «이 seed 뒤에 실재할 파일» 이라는 분모가 선 뒤에야 할 수 있다.
+    🔴 `origin` 은 심는 길이 준다 — 무슨 명령으로 심었나는 그 길만 안다(`Q-313`).
     """
-    body = dated(drop_foreign_head(block))
+    body = dated(drop_foreign_head(block), origin)
     if place == OPS:
         return strip_examples(body)
     if place == SKELETON:
@@ -361,13 +384,14 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
     docs = root / "documents"
     files, dirs, skels = [], [], []
     skip = CONDITIONAL.get(kind, frozenset())
+    origin = f"`seed_docs.py --type {kind}` 로 심었다."   # 변경이력 첫 항목 — `dated()`
     for rel, t in BASE:
         if rel in skip:
             continue                    # 조건부 — HAND_PLACED 가 말로 알린다
         p = docs / rel
         if not p.exists() and t in tpl:
             body = fit_exclusion(tpl[t], kind) if t == "moc" else tpl[t]
-            files.append((p, t, walk(body, OPS, t)))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
+            files.append((p, t, walk(body, OPS, t, origin=origin)))   # 링크 낮추기는 아래에서 «분모가 선 뒤에» 한다
     for rel in TYPES[kind]["dirs"]:
         d = docs / rel
         if not d.exists():
@@ -381,7 +405,8 @@ def plan(root: Path, kind: str, tpl: dict[str, str],
         p = docs / rel.format(project=project or root.name)
         if not p.exists() and t in tpl:
             alive = planned | {q.resolve() for q in docs.rglob("*.md")}
-            skels.append((p, t, demote_dead_links(walk(tpl[t], SKELETON, t, kind), p.parent, alive)))
+            skels.append((p, t, demote_dead_links(walk(tpl[t], SKELETON, t, kind, origin=origin),
+                                                  p.parent, alive)))
     # 🔴 운영 문서도 같은 병을 앓는다 — 본보기의 링크가 이 저장소 실물을 가리킨다.
     #    분모(`alive`)가 선 «뒤에» 해야 하므로 골격 루프 다음에 온다.
     alive = planned | {q.resolve() for q in docs.rglob("*.md")}
@@ -563,8 +588,9 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     ph.mkdir(parents=True, exist_ok=True)
     # 🔴 유형 심기와 «같은» 걷기를 부른다 — 따로 걷다가 예시 닻·`source:`·제목이 샜다(`Q-308`).
     example = example_feature_name(tpl)
+    origin = f"`seed_docs.py --add-feature {rel}` 로 열었다."   # 변경이력 첫 항목 — `dated()`
     for f, t in todo:
-        body = walk(tpl[t], FEATURE, t, rename=(example, feat))
+        body = walk(tpl[t], FEATURE, t, rename=(example, feat), origin=origin)
         f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
     if make_skel:
         skel.write_bytes(walk(tpl["phase"], FEATURE, "phase").encode("utf-8"))

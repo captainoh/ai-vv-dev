@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 608 | 2026-10-21 | [유형을 바꿔 다시 심어도 seed 의 예정 번호가 겹치지 않게 했다](completed_601_630/entry_2026-10-21_seed_queue_numbering.md)<!--r807890943003--> | — |
 | 607 | 2026-10-21 | [seed 가 본보기의 예시 값(닻 · `source:` · `implements` · 제목)을 옮기지 않게 했다](completed_601_630/entry_2026-10-21_seed_example_walk.md)<!--r449950148432--> | — |
 | 606 | 2026-10-15 | [표면 검사가 「이 파일」 행을 «좌표 꼴» 일 때만 절 좌표로 쓰게 했다](completed_601_630/entry_2026-10-15_surface_coord_shape.md)<!--r481571941995--> | — |
 | 605 | 2026-10-15 | [감시 층 설계의 범주 표에 범주 `D` 를 올리고, 이름에서 범주 수를 뺐다](completed_601_630/entry_2026-10-15_monitoring_category_d.md)<!--r862221335317--> | — |

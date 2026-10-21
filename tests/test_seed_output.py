@@ -176,6 +176,62 @@ class SeedTruthful(unittest.TestCase):
         self.assertEqual(len(nums), len(set(nums)), "닻 번호가 겹친다")
 
 
+class SeedQueueNumbering(unittest.TestCase):
+    """🔴 유형을 바꿔 다시 심어도 예정 번호가 겹치지 않는가 (`Q-309` · 2026-10-21).
+
+    골격마다 예정 줄을 넣을 때 번호를 «이번에 넣는 줄» 로만 세어 늘 1 부터 매겼다.
+    도구형으로 심은 저장소에 제품형을 다시 심자 `Q-1` 이 둘이 됐고, 새 줄은 표 머리 아래에 끼어 번호가 거꾸로 섰다.
+    번호의 정본은 `gen_tags.py --next-queue`(발급 최대)다 — [SR-125]<!--r749227337056-->.
+    **판정선은 «거짓 0» 이다** — 한 번호가 두 항목을 가리키지 않는다.
+    """
+
+    _seed = SeedOutput._seed
+    _queue_rows = staticmethod(SeedTruthful._queue_rows)
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    @staticmethod
+    def _numbers(rows: list) -> list[int]:
+        return [int(re.match(r"^\|\s*\[?Q-(\d+)", r).group(1)) for r in rows]
+
+    def _dry_run(self, root: Path, kind: str) -> list[int]:
+        argv = sys.argv
+        sys.argv = ["seed_docs", "--root", str(root), "--type", kind, "--dry-run"]
+        buf = StringIO()
+        try:
+            with redirect_stdout(buf):
+                S.main()
+        finally:
+            sys.argv = argv
+        return self._numbers([l for l in buf.getvalue().splitlines() if "를 채운다**" in l])
+
+    def test_빈_저장소는_Q1_부터다(self):
+        self.assertEqual(self._numbers(self._queue_rows(self._seed("product"))), [1, 2, 3, 4])
+
+    def test_유형을_바꿔_심어도_번호가_겹치지_않는다(self):
+        self._seed("tool")
+        nums = self._numbers(self._queue_rows(self._seed("product")))
+        self.assertEqual(len(nums), len(set(nums)), f"예정 번호가 겹친다: {nums}")
+
+    def test_새_줄은_표_끝에_붙는다(self):
+        self._seed("tool")
+        root = self._seed("product")
+        nums = self._numbers(self._queue_rows(root))
+        self.assertEqual(nums, sorted(nums), f"예정 번호가 거꾸로 섰다: {nums}")
+        self.assertNotIn("W8", [f.code for f in C.run(root, "documents")])
+
+    def test_dry_run_이_붙일_번호를_보인다(self):
+        root = self._seed("tool")
+        before = set(self._numbers(self._queue_rows(root)))
+        shown = self._dry_run(root, "product")
+        after = self._numbers(self._queue_rows(self._seed("product")))
+        self.assertEqual(shown, [n for n in after if n not in before], "dry-run 이 다른 번호를 보였다")
+
+    def test_골격_트리거가_기본값으로_떨어지지_않는다(self):
+        for r in self._queue_rows(self._seed("product")):
+            self.assertNotIn(S.TRIGGER_FALLBACK, r, f"트리거 사전에 그 골격의 열쇠가 없다: {r[:60]}")
+
+
 class SeedContract(unittest.TestCase):
     """seed 가 규칙 파일 «빈 껍데기» 를 심는다 (`Q-250` · `SDD` §3.10).
 

@@ -139,8 +139,10 @@ TRIGGERS = {
     "mrs": "시장 요구가 실제로 생겼을 때",
     "ocd": "사용자 역할이 둘 이상이 되거나 `boundary` 가 README 한 줄로 안 담길 때",
     "syrs": "지켜야 할 것이 생겨 요구로 적어야 할 때",
-    "sdd_top": "설계 판단이 계획서 밖으로 넘칠 때",
+    # 🔴 열쇠는 골격의 «종류» 다 — 회수된 `sdd_top`(체계 v8.184)이 남아 `SDD` 골격이 기본값을 받았다(`Q-309`).
+    "sdd": "설계 판단이 계획서 밖으로 넘칠 때",
 }
+TRIGGER_FALLBACK = "조건이 찰 때"     # 사전에 열쇠가 없을 때 — 이것이 보이면 열쇠가 빠진 것이다
 
 
 def templates_by_type() -> dict[str, str]:
@@ -164,7 +166,7 @@ def templates_by_type() -> dict[str, str]:
 # 골격이 «진입점» 이면 그것을 선언한다 ([체계 §5.2]<!--r703342184161--> · v8.181 · ADR-DS-0028).
 #   🔴 이름으로 유도하지 않는다 — `SDD/` 의 진입점은 `SDD.md` 가 아니다.
 #      심는 자리에서 안 붙이면 새 저장소가 그 사각지대를 그대로 물려받는다.
-ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd_top": "file"}
+ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd": "file"}
 
 
 # 링크 꼴 — 별명과 목적지를 따로 잡는다.
@@ -407,26 +409,52 @@ def mint(root: Path, n: int) -> list[str]:
     return [s for s in got if s.startswith("t") and s[1:].isdigit()][:n]
 
 
-def queue_rows(skels: list, anchors: list[str] | None = None) -> str:
+def next_queue(root: Path) -> int:
+    """다음 대기열 번호 — `gen_tags.py --next-queue` 를 «불러» 받는다 (`Q-309`).
+
+    🔴 번호를 여기서 세지 않는다 — 발급의 정본은 `gen_tags` 다([SR-125]<!--r749227337056-->).
+       종전에는 «이번에 넣는 줄» 만 세어 늘 1 부터 매겼고, 도구형으로 심은 저장소에
+       제품형을 다시 심자 `Q-1` 이 둘이 됐다(2026-10-21 실측).
+    🔴 닻이 하나도 없으면 1 이다 — 그 도구는 그때 판정하지 않고 «없다» 로 끝난다.
+       그 밖의 이유로 답을 못 받으면 1 로 매기되 «말한다» — 조용히 1 로 가면 같은 겹침이 돌아온다.
+    """
+    if not (root / "documents" / "Project_Task.md").is_file():
+        return 1
+    try:
+        r = subprocess.run([sys.executable, str(HERE / "gen_tags.py"), "--root", str(root),
+                            "--next-queue"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        r = None
+    m = re.search(r"다음 번호 Q-(\d+)", r.stdout) if r else None
+    if m:
+        return int(m.group(1))
+    if r is None or "대기열 닻이 하나도 없다" not in r.stdout:
+        print("  🔴 다음 대기열 번호를 못 받아 1 부터 매긴다 — `gen_tags.py --next-queue` 로 확인한다.")
+    return 1
+
+
+def queue_rows(skels: list, anchors: list[str] | None = None, start: int = 1) -> str:
     """사슬 골격마다 예정 항목 한 줄 — 입도는 «문서마다» 다([SDD_DS §3.12]<!--r120433489555-->).
 
     🔴 첫 칸은 `[Q-n]<!--t번호-->` 다([체계 §4.13.1]<!--r498091526149--> · `Q-254`). 종전의 맨 `Q-n` 은
        판독기가 «살아 있는 번호» 로 못 읽어, 심은 첫날부터 `검사 D6` 이 그 줄을 닫힌 번호로 짚었다.
        닻을 못 받았으면 대괄호만 둔다 — 번호는 그래도 살아 있는 것으로 읽힌다.
+    🔴 번호는 `start` 부터다 — 이미 발급된 번호 다음이다(`next_queue()` · `Q-309`).
     """
     rows = []
-    for p, t, _ in skels:
+    for k, (p, t, _) in enumerate(skels):
         # 🔴 칸 수를 표 헤더(번호 · 목적 · 차단 요소)에 맞춘다 — 어긋나면 `검사 W1` 이 운다.
-        n = len(rows) + 1
+        n = start + k
         if anchors is None:
             first = f"Q-{n}"
-        elif n <= len(anchors):
-            first = f"[Q-{n}]<!--{anchors[n - 1]}-->"
+        elif k < len(anchors):
+            first = f"[Q-{n}]<!--{anchors[k]}-->"
         else:
             first = f"[Q-{n}]"
         rows.append(f"| {first} "
                     f"| **{p.name} 를 채운다** — 지금은 골격이라 사슬만 이어져 있다 "
-                    f"| **트리거:** {TRIGGERS.get(t, '조건이 찰 때')} |")
+                    f"| **트리거:** {TRIGGERS.get(t, TRIGGER_FALLBACK)} |")
     return "\n".join(rows)
 
 
@@ -573,11 +601,18 @@ def register_triggers(docs: Path, skels: list) -> int:
         i = next(n for n, l in enumerate(lines) if l.startswith("| 번호 |"))
     except StopIteration:
         return 0
-    at = i + 2 if i + 1 < len(lines) else i + 1          # 헤더 + 구분행 뒤
+    # 🔴 표의 «마지막 줄» 뒤에 넣는다 — 새 항목은 끝에 붙어야 번호순이 선다([체계 §4.13.1]<!--r498091526149-->).
+    #    종전에는 헤더 바로 아래에 끼워, 유형을 바꿔 다시 심으면 번호가 거꾸로 섰다(`Q-309`).
+    at = i + 2
+    while at < len(lines) and lines[at].startswith("|"):
+        at += 1
     # 🔴 멱등을 «줄 비교» 로 가르지 않는다 — 닻 번호가 무작위라 같은 항목도 줄이 달라진다.
     text = NEWLINE.join(lines)
     fresh = [s for s in skels if f"**{s[0].name} 를 채운다**" not in text]
-    rows = [r for r in queue_rows(fresh, mint(docs.parent, len(fresh))).split(NEWLINE) if r]
+    if not fresh:
+        return 0
+    start = next_queue(docs.parent)                     # 🔴 새 줄을 넣기 «전» 에 묻는다
+    rows = [r for r in queue_rows(fresh, mint(docs.parent, len(fresh)), start).split(NEWLINE) if r]
     lines[at:at] = rows
     pt.write_bytes(NEWLINE.join(lines).encode("utf-8"))
     return len(rows)
@@ -666,7 +701,7 @@ def main() -> int:
     if skels:
         print("\n  🔴 사슬 골격에는 «채울 시점» 이 따라야 한다(체계 §5.6.1 조건 4).")
         print("     아래를 Project_Task.md §2 예정에 더한다 — 골격마다 한 줄이다.\n")
-        print(queue_rows(skels))
+        print(queue_rows(skels, start=next_queue(root)))   # 🔴 실제로 붙일 번호를 보인다
         print("     첫 칸의 닻 번호는 심을 때 gen_tags --mint 로 받아 붙인다.")
 
     if args.dry_run:

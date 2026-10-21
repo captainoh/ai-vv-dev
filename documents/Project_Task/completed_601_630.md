@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 610 | 2026-10-21 | [갓 심은 저장소의 «완료» 절이 첫 검사를 통과하게 했다](completed_601_630/entry_2026-10-21_seed_completed_section.md)<!--r617115469279--> | — |
 | 609 | 2026-10-21 | [사슬 집계가 소제목 꼴 `MRS` 를 세고, 그것을 받은 운용을 4.0 선언에서 거두게 했다(판 `v8.255`)](completed_601_630/entry_2026-10-21_mrs_chain_count.md)<!--r679669459122--> | — |
 | 608 | 2026-10-21 | [유형을 바꿔 다시 심어도 seed 의 예정 번호가 겹치지 않게 했다](completed_601_630/entry_2026-10-21_seed_queue_numbering.md)<!--r807890943003--> | — |
 | 607 | 2026-10-21 | [seed 가 본보기의 예시 값(닻 · `source:` · `implements` · 제목)을 옮기지 않게 했다](completed_601_630/entry_2026-10-21_seed_example_walk.md)<!--r449950148432--> | — |

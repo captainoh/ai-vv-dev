@@ -232,6 +232,47 @@ class SeedQueueNumbering(unittest.TestCase):
             self.assertNotIn(S.TRIGGER_FALLBACK, r, f"트리거 사전에 그 골격의 열쇠가 없다: {r[:60]}")
 
 
+class SeedCompletedSection(unittest.TestCase):
+    """🔴 갓 심은 `Project_Task.md` 의 «완료» 절이 첫 검사(16단계)를 통과하는가 (`Q-311` · 2026-10-21).
+
+    `v8.246` 이 «완료» 절을 생성물로 바꿨는데 본보기 제목(`## 3. 완료 항목`)과 심기 절차가 따라오지 않아,
+    새로 심은 project 의 첫 `check_all` 16단계가 «제목이 없다» 로 실패했다.
+    🔴 제목 정규식을 베끼지 않는다 — 생성기의 것(`DONE_HEAD`)을 그대로 쓴다.
+    """
+
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    GEN = Path(__file__).resolve().parent.parent / "scripts" / "gen_completed_index.py"
+
+    @staticmethod
+    def _headings(root: Path) -> list[str]:
+        text = (root / "documents" / "Project_Task.md").read_text(encoding="utf-8")
+        return [l for l in text.splitlines() if l.startswith("## ")]
+
+    def _generator(self, root: Path, *extra: str) -> int:
+        return subprocess.run([sys.executable, str(self.GEN), "--root", str(root), *extra],
+                              capture_output=True, text=True, encoding="utf-8").returncode
+
+    def test_심은_Project_Task_에_완료_씨앗이_있다(self):
+        import gen_completed_index as GC
+        for kind in ("tool", "product"):
+            heads = self._headings(self._seed(kind, name=f"repo_{kind}"))
+            self.assertTrue(any(GC.DONE_HEAD.match(h) for h in heads),
+                            f"{kind}: 생성기가 읽는 «완료» 제목이 없다 — {heads}")
+
+    def test_생성기를_돌리면_완료_색인_대조가_통과한다(self):
+        root = self._seed("tool")
+        self.assertEqual(self._generator(root), 0, "생성기가 «완료» 절을 쓰지 못했다")
+        self.assertEqual(self._generator(root, "--check"), 0, "16단계 대조가 어긋난다")
+
+    def test_1_2절_제목이_규격_표기다(self):
+        heads = self._headings(self._seed("tool"))
+        self.assertIn("## 1. 진행 중", heads)
+        self.assertIn("## 2. 예정", heads)
+
+
 class SeedContract(unittest.TestCase):
     """seed 가 규칙 파일 «빈 껍데기» 를 심는다 (`Q-250` · `SDD` §3.10).
 

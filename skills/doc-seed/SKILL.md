@@ -172,6 +172,7 @@ python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors
 # 4) 생성물 — Works 색인은 목적지의 닻을 읽어 링크에 열쇠를 붙인다 (그래서 3 뒤다)
 python <ai_agent_skills>/scripts/gen_works_index.py   --root <project>
 python <ai_agent_skills>/scripts/gen_traceability.py  --root <project>
+python <ai_agent_skills>/scripts/gen_completed_index.py --root <project>
 
 # 5) Tag — 남은 링크에 열쇠 · 참조 맞추기 · 사전 · 밖 이름 캐시는 git 밖 (기기마다 만든다 · 조건 없음 · 체계 v8.251)
 python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links
@@ -196,6 +197,8 @@ python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet
 - **줄끝이 맨 먼저다** — 심은 뒤에 고정하면 줄끝 재정규화 커밋에 seed 산출물이 섞인다
 - **계획을 먼저 본다** — `--dry-run` 이 심을 것을 그대로 찍는다
 - **Tag 는 생성물 «앞» 에 닻을, «뒤» 에 참조를 맞춘다** — `Works` 색인 생성기가 목적지 닻을 읽어 열쇠를 붙이기 때문이다. 전체 차례는 [doc-work §1.7]<!--r155400701074-->
+- **`Project_Task.md` 의 «완료» 절도 생성물이다**(체계 `v8.246`) — seed 는 제목(씨앗)만 심고 본문은 4) 의 생성기가 쓴다.
+  그 줄이 없어 갓 심은 저장소의 첫 `check_all` 16단계가 실패했다(2026-10-21 · `Q-311`)
 - **`Tag.md` 사람 칸은 여기서 채울 것이 없다** — seed 는 추적 ID 를 만들지 않는다. ID 를 만드는 skill(`doc-ocd`·`doc-syrs`·`doc-sdd`)이 그때 채운다
 - **규격버전은 `--done` 으로 «사람이» 적는다**(2026-09-07) — `--next` 는 **첫 값을 못 만든다.**
   열쇠가 없으면 현황만 찍고 끝난다. 안 적으면 새 project 가 태어나자마자 `검사 D35` 가 운다

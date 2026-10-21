@@ -171,6 +171,8 @@ ENTRYPOINTS = {"mrs": "file", "ocd": "file", "syrs": "file", "sdd": "file"}
 
 # 링크 꼴 — 별명과 목적지를 따로 잡는다.
 SKEL_LINK = re.compile(r"\[([^\]\n]*)\]\(([^)\s]+)\)")
+# 링크 바로 뒤의 숨은 열쇠 — `demote_dead_links()` 가 꼴을 고르는 데 쓴다
+REF_KEY = re.compile(r"<!--r\d{12}-->")
 
 
 def demote_dead_links(block: str, here: Path, alive) -> str:
@@ -185,6 +187,11 @@ def demote_dead_links(block: str, here: Path, alive) -> str:
 
     남기는 것은 **이 seed 가 실제로 심는 파일**뿐이다(`alive`).
     나머지는 본보기가 가리키던 «남의 저장소» 파일이라 심는 순간 깨진다.
+
+    🔴 숨은 열쇠가 바로 뒤에 붙었으면 «경로만» 걷는다 (`Q-314` · 2026-10-21).
+       백틱으로 낮추면 «열쇠는 있는데 별명이 없는» 꼴이 되어 `검사 D15` 가 울고 참조 맞추기가 따라가지 않았다.
+       경로 없는 대괄호 별명은 저장소를 넘는 참조의 표준 꼴이다 — 열쇠가 규격 저장소의 그 절을 찾는다
+       ([DD-DS-13]<!--r612952399365--> «머리 값 밖» 표).
     """
     def one(m):
         label, tgt = m.group(1), m.group(2)
@@ -194,7 +201,9 @@ def demote_dead_links(block: str, here: Path, alive) -> str:
             hit = (here / tgt).resolve() in alive
         except (OSError, ValueError):           # `<project>` 같은 꼴은 경로가 아니다
             hit = False
-        return m.group(0) if hit else f"`{label}`"
+        if hit:
+            return m.group(0)
+        return f"[{label}]" if REF_KEY.match(m.string, m.end()) else f"`{label}`"
     return SKEL_LINK.sub(one, block)
 
 

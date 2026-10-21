@@ -443,6 +443,58 @@ class SeedChangelogDate(unittest.TestCase):
                                      f"본보기 «{t}» 의 변경이력에 항목이 둘 이상이다")
 
 
+class SeedKeyedLinks(unittest.TestCase):
+    """🔴 깨질 링크에 숨은 열쇠가 붙었으면 «경로만» 걷는가 (`Q-314` · 2026-10-21).
+
+    `demote_dead_links()` 가 열쇠를 안 보고 백틱으로 낮춰, 심은 README 의 규격 참조가
+    «열쇠는 있는데 별명이 없는» 꼴이 됐다 — `검사 D15` 가 울고 참조 맞추기가 따라가지 않는다.
+    규칙의 정본은 설계 [DD-DS-13]<!--r612952399365--> 의 «머리 값 밖» 표다.
+    🔴 본보기 문자열을 베끼지 않는다 — 열쇠 붙은 링크는 `templates_by_type()` 에서 뽑는다.
+    """
+
+    KEYED_LINK = re.compile(r"\[([^\]\n]*)\]\([^)\s]+\)(<!--r\d{12}-->)")
+    CODE_KEYED = re.compile(r"`[^`\n]+`<!--r\d{12}-->")
+
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    def _assert_bracketed(self, kind: str) -> None:
+        root = self._seed(kind)
+        readme = (root / "documents" / "README.md").read_text(encoding="utf-8")
+        keyed = self.KEYED_LINK.findall(S.templates_by_type()["moc"])
+        self.assertTrue(keyed, "본보기 README 에 열쇠 붙은 링크가 없다 — 이 시험이 잴 것이 없다")
+        for label, key in keyed:
+            self.assertIn(f"[{label}]{key}", readme, f"열쇠 붙은 참조가 대괄호 별명 꼴이 아니다: {label}")
+        for f in sorted((root / "documents").rglob("*.md")):
+            left = self.CODE_KEYED.findall(f.read_text(encoding="utf-8"))
+            self.assertEqual(left, [], f"{f.name} 에 열쇠는 있는데 코드 꼴인 참조가 남았다")
+        d15 = [x for x in C.run(root, "documents") if x.code == "D15"]
+        self.assertEqual(d15, [], f"심은 문서에서 `검사 D15` 가 운다: {[x.message for x in d15]}")
+
+    def test_도구형_열쇠_참조가_대괄호_꼴이다(self):
+        self._assert_bracketed("tool")
+
+    def test_제품형_열쇠_참조가_대괄호_꼴이다(self):
+        self._assert_bracketed("product")
+
+    def _demote(self, block: str, alive: set) -> str:
+        return S.demote_dead_links(block, Path(self._td), alive)
+
+    def test_열쇠_붙은_깨질_링크는_경로만_걷는다(self):
+        out = self._demote("[별명](없는.md)<!--r123456789012--> 뒤", set())
+        self.assertEqual(out, "[별명]<!--r123456789012--> 뒤")
+
+    def test_열쇠_없는_깨질_링크는_백틱이다(self):
+        self.assertEqual(self._demote("[별명](없는.md) 뒤", set()), "`별명` 뒤")
+
+    def test_살아_있는_링크는_그대로다(self):
+        alive = {(Path(self._td) / "있는.md").resolve()}
+        for block in ("[별명](있는.md)<!--r123456789012-->", "[별명](있는.md)", "[별명](https://x.y/z)"):
+            with self.subTest(block=block):
+                self.assertEqual(self._demote(block, alive), block)
+
+
 class SeedContract(unittest.TestCase):
     """seed 가 규칙 파일 «빈 껍데기» 를 심는다 (`Q-250` · `SDD` §3.10).
 

@@ -203,7 +203,9 @@ python ...\scripts\seed_docs.py --root <project> --type tool
 - **본보기의 링크는 «백틱» 으로 낮춰 심긴다**(2026-09-06) — `[MRS](../MRS/MRS.md)` 가
   `` `MRS` `` 가 된다. 그 링크는 **이 규격 저장소의 실물**을 가리켜 심는 순간 깨진다.
   **예시 텍스트는 그대로 남는다** — 형식을 배우는 자리다.
-  살아남는 링크는 **그 seed 가 실제로 심는 파일**뿐이다
+  살아남는 링크는 **그 seed 가 실제로 심는 파일**뿐이다.
+  **숨은 열쇠가 붙은 링크는 경로만 걷힌다**(2026-10-21) — `[제외행](…)<!--r번호-->` 가 `[제외행]<!--r번호-->` 가 되어,
+  열쇠가 규격 저장소의 그 절을 찾고 참조 맞추기가 별명을 따라 맞춘다
 - **본보기의 머리 값(`tag` · `implements` · `source`)은 걷혀 심긴다**(2026-10-21) —
   본보기 저장소의 값이라 옮기면 거짓이 된다. `tag` 는 `gen_tags.py --plant-anchors` 가 심고,
   `implements` · `source` 는 골격을 채울 때 사람이 적는다. 기능 열기(`--add-feature`)도 같다
@@ -409,6 +411,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-10-21** — seed 절의 «백틱으로 낮춰 심긴다» 에 예외 한 줄 — 숨은 열쇠가 붙은 링크는 경로만 걷힌다. 경위: [seed_tool Phase 14](../Implementation/documentation_system/seed_tool/feature_task/phase_14.md)<!--r985441114980--> · `Q-314`
 
 - **2026-10-21** — seed 절에 한 줄 — 본보기의 머리 값(`tag` · `implements` · `source`)은 걷혀 심기고 기능 열기도 같다. 경위: [seed_tool Phase 9](../Implementation/documentation_system/seed_tool/feature_task/phase_09.md)<!--r795472187223--> · `Q-308`
 

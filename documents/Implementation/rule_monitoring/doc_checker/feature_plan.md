@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-21 (3차)** — `검사 D31` 의 분모(`implementation_units()`)가 한 단 Feature 를 Unit 에서 뺀다 — 한 단을 쓰는 두 루트의 거짓 경고가 사라졌다. 작업은 [seed_tool Phase 12](../../documentation_system/seed_tool/feature_task/phase_12.md)<!--r989139968944--> 가 했다(도구가 한 단을 열게 되면서 그 경고가 따라붙을 자리였다). 설계는 SDD_RM 개요의 «`검사 D31`» 절 · `Q-312`
+
 - **2026-10-21 (2차)** — [Phase 254](feature_task/phase_254.md)<!--r722979438517--> 를 닫았다 — 사슬 집계가 `MRS` 를 정의 제목에서 세고, 받은 운용을 [Traceability §4.0]<!--r323171069486--> 선언에서 거둔다. 선언 판독기가 4.0 을 읽는다. 판 `v8.255` · `Q-310`
 
 - **2026-10-21** — [Phase 254](feature_task/phase_254.md)<!--r722979438517--> 를 열었다 — 앞 문서화만. 사슬 집계가 소제목 꼴 `MRS` 를 0 으로 세고, 그것을 받은 운용을 `Traceability.md` 4.0 선언에서 거두지 않는다. 사용자 결정 다섯을 기다린다 · `Q-310`

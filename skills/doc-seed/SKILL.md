@@ -210,14 +210,16 @@ python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet
 
 ## 6. Unit 을 열 때 — 도구가 있다
 
-제품형·module형은 나중에 `Implementation/<Unit>/<Feature>/` 를 연다.
+기능을 열 때 자리는 둘이다 — `Implementation/<Feature>/`(한 단 · 규격의 기본)와 `Implementation/<Unit>/<Feature>/`(Unit 이 있을 때) 다([체계 §2.1]<!--r675127520621-->).
 **손으로 만들지 않는다** — 진입점(`feature_task.md`)이 빠지면 색인 생성기가 **조용히 건너뛴다.**
 
 ```bash
-python <ai_agent_skills>/scripts/seed_docs.py --root <project> --add-feature <Unit>/<Feature>
+python <ai_agent_skills>/scripts/seed_docs.py --root <project> --add-feature <Feature>          # 한 단
+python <ai_agent_skills>/scripts/seed_docs.py --root <project> --add-feature <Unit>/<Feature>   # Unit 이 이미 있을 때
 ```
 
 **Unit 은 도구가 열지 않는다** — 제품 구성 단위라 판정이 사람의 몫이다([체계 §3]<!--r195714997360-->).
+없는 Unit 을 주면 멈추고 한 조각 꼴을 알린다. **이미 있는 Unit 이름을 한 조각으로 주면** 그 안에 열 수 없으므로 멈춘다(2026-10-21 · `Q-312`).
 
 ---
 

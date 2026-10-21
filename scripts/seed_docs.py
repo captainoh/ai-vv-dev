@@ -30,7 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»([체계 §5.7.3]<!--r884230376688-->).
 sys.path.insert(0, str(HERE))
-from check_docs import NAME_SHAPE  # noqa: E402
+from check_docs import NAME_SHAPE, implementation_units  # noqa: E402
 
 TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 
@@ -511,39 +511,40 @@ def blank_header(block: str) -> str:
     return NEWLINE.join(out)
 
 
-def units_of(root: Path) -> list[str]:
-    """이 project 의 Unit 목록 — 실물에서 거둔다(`검사 D31` 과 같은 분모)."""
-    base = docs_root(root) / "Implementation"
-    if not base.is_dir():
-        return []
-    return sorted(d.name for d in base.iterdir()
-                  if d.is_dir() and not d.name.startswith("."))
-
-
 def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
-    """`<Unit>/<Feature>` 를 연다 — 2종 + Phase 골격.
+    """`<Feature>` 나 `<Unit>/<Feature>` 를 연다 — 2종 + Phase 골격.
 
+    🔴 한 조각이면 «한 단» 이다 — `Implementation/<Feature>/` 가 규격의 기본이고
+       Unit 한 단은 선택이다([체계 §2.1]<!--r675127520621--> · `Q-312`). 종전에는 두 조각만 받아
+       도구형이나 Unit 이 아직 없는 첫 기능을 못 열었다.
     🔴 Unit 은 «묻는다» — 없는 Unit 이면 만들지 않고 목록을 보이고 멈춘다.
        Unit 은 제품 구성 단위라 판정이 크고, 판정은 사람의 몫이다([OCD §1]<!--r192621043237-->).
+    🔴 Unit 목록은 검사기의 것(`implementation_units()`)을 쓴다 — 따로 세면 도구와 `검사 D31` 이 갈린다.
     🔴 진입점 `feature_task.md` 를 «반드시» 만든다 — 이것이 없으면
        `gen_work_task_index` 가 그 Feature 를 조용히 건너뛴다(2026-08-29 실사고).
     """
-    if "/" not in spec:
-        print("[seed] `<Unit>/<Feature>` 꼴로 준다.")
+    parts = spec.split("/")
+    if len(parts) > 2 or not all(parts):
+        print("[seed] `<Feature>` 나 `<Unit>/<Feature>` 꼴로 준다.")
         return 2
-    unit, feat = spec.split("/", 1)
+    unit, feat = (None, parts[0]) if len(parts) == 1 else parts
     if not NAME_SHAPE.match(feat):
         print(f"[seed] Feature 이름 «{feat}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §5.7.4).")
         print("  🔴 신설 직후가 이름을 고치기 가장 싼 시점이다 — 여기서 멈춘다.")
         print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §5.7.6).")
         return 2
-    units = units_of(root)
-    if unit not in units:
+    units = implementation_units(root)
+    if unit is None and feat in units:
+        print(f"[seed] «{feat}» 은 이미 Unit 이다 — 그 안에 열려면 `{feat}/<Feature>` 꼴로 준다.")
+        return 2
+    if unit is not None and unit not in units:
         print(f"[seed] «{unit}» 은 이 project 의 Unit 이 아니다.")
         print("  있는 Unit:", " · ".join(units) or "(없다)")
         print("  🔴 Unit 을 새로 여는 것은 «판정» 이라 이 도구가 하지 않는다 — 체계 §3.")
+        print(f"  Unit 없이 열려면 한 조각만 준다 — `{feat}` (규격의 기본 자리 · 체계 §2.1).")
         return 2
-    d = docs_root(root) / "Implementation" / unit / feat
+    rel = feat if unit is None else f"{unit}/{feat}"
+    d = docs_root(root) / "Implementation" / rel
     plan, task, ph = d / "feature_plan.md", d / "feature_task.md", d / "feature_task"
     want = [(plan, "feature_plan"), (task, "feature_task")]
     todo = [(f, t) for f, t in want if not f.exists() and t in tpl]
@@ -567,7 +568,7 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
         f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
     if make_skel:
         skel.write_bytes(walk(tpl["phase"], FEATURE, "phase").encode("utf-8"))
-    print(f"\n[seed] {unit}/{feat} 를 열었다 — 계획서·진척 진입점·Phase 골격.")
+    print(f"\n[seed] {rel} 를 열었다 — 계획서·진척 진입점·Phase 골격.")
     if todo and example is None:
         print("     🔴 본보기 제목에서 예시 기능 이름을 못 찾아 제목을 그대로 두었다 — 손으로 고친다.")
     print("     🔴 계획서는 «골격일 수 없다» — 지금 내용을 채운다(체계 §4.8.3).")

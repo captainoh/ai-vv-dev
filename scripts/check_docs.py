@@ -2750,16 +2750,29 @@ def in_section_node(root: Path, docs_dir: Path, doc: Doc) -> bool:
     return entry is None or entry.rel != doc.rel
 
 
+def is_flat_feature(d: Path) -> bool:
+    """`Implementation/<Feature>/` 한 단 Feature 인가 — 제 계획서를 갖고 아래에 Feature 폴더가 없다.
+
+    🔴 «계획서가 있나» 만으로 가르지 않는다 — Unit 도 제 계획서를 둔다(`triangle_game` 의 `Ad` 등).
+    """
+    if not (d / "feature_plan.md").is_file():
+        return False
+    return not any((c / "feature_plan.md").is_file() for c in d.iterdir() if c.is_dir())
+
+
 def implementation_units(root: Path) -> list[str]:
     """`documents/Implementation/<Unit>/` 의 Unit 이름 — «분모» 다.
 
     🔴 없는 것을 세려면 분모가 있어야 한다. 이 목록이 `검사 D13`·`D31` 의 분모다.
+    🔴 한 단 Feature 는 Unit 이 아니다 (2026-10-21 · Q-312) — 규격은 한 단을 기본으로 둔다
+       ([체계 §2.1]<!--r675127520621-->). 폴더 전부를 세던 동안 한 단 Feature 가 «지도에 없는 Unit» 으로 짚였다.
+       계획서 없이 비어 있는 폴더는 Unit 으로 남긴다 — 막 연 Unit 을 놓치지 않는다.
     """
     base = root / "documents" / "Implementation"
     if not base.is_dir():
         return []
     return sorted(d.name for d in base.iterdir()
-                  if d.is_dir() and not d.name.startswith("."))
+                  if d.is_dir() and not d.name.startswith(".") and not is_flat_feature(d))
 
 
 def feature_cell_re(root: Path) -> re.Pattern:

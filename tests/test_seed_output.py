@@ -273,6 +273,81 @@ class SeedCompletedSection(unittest.TestCase):
         self.assertIn("## 2. 예정", heads)
 
 
+class SeedFlatFeature(unittest.TestCase):
+    """🔴 `--add-feature` 가 한 단 자리(`Implementation/<Feature>/`)를 여는가 (`Q-312` · 2026-10-21).
+
+    규격은 한 단을 기본으로, Unit 한 단을 선택으로 둔다(체계 §2.1). 도구는 두 조각과
+    «이미 있는 Unit» 만 받아 도구형이나 Unit 이 아직 없는 첫 기능을 못 열었다.
+    """
+
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+
+    FEATURE = "sample_feature"
+
+    def _add(self, root: Path, spec: str) -> tuple[int, str]:
+        argv = sys.argv
+        sys.argv = ["seed_docs", "--root", str(root), "--add-feature", spec]
+        buf = StringIO()
+        try:
+            with redirect_stdout(buf):
+                rc = S.main()
+        finally:
+            sys.argv = argv
+        return rc, buf.getvalue()
+
+    def _dir(self, root: Path) -> Path:
+        return root / "documents" / "Implementation" / self.FEATURE
+
+    def test_한_조각이면_한_단에_연다(self):
+        root = self._seed("tool")
+        rc, out = self._add(root, self.FEATURE)
+        self.assertEqual(rc, 0, out)
+        for rel in ("feature_plan.md", "feature_task.md", "feature_task/phase_01_skeleton.md"):
+            self.assertTrue((self._dir(root) / rel).is_file(), rel)
+
+    def test_한_단에도_예시_걷기가_든다(self):
+        root = self._seed("tool")
+        self._add(root, self.FEATURE)
+        text = (self._dir(root) / "feature_plan.md").read_text(encoding="utf-8")
+        head = text.split("\n---", 1)[0]
+        self.assertNotIn("source:", head)
+        self.assertIn("status: draft", head)
+        self.assertIn(self.FEATURE, next(l for l in text.splitlines() if l.startswith("# ")))
+
+    def test_한_단을_다시_열면_멱등이다(self):
+        root = self._seed("tool")
+        self._add(root, self.FEATURE)
+        rc, out = self._add(root, self.FEATURE)
+        self.assertEqual(rc, 0)
+        self.assertIn("심을 것이 없다", out)
+
+    def test_Unit_이름을_한_조각으로_주면_멈춘다(self):
+        root = self._seed("tool")
+        feat = root / "documents" / "Implementation" / "demo" / "other"
+        feat.mkdir(parents=True)
+        (feat / "feature_plan.md").write_bytes(b"---\ntype: feature_plan\n---\n")
+        rc, out = self._add(root, "demo")
+        self.assertEqual(rc, 2)
+        self.assertIn("demo/", out)
+
+    def test_Unit_이_없으면_한_조각_꼴을_알린다(self):
+        rc, out = self._add(self._seed("tool"), "nounit/feat")
+        self.assertEqual(rc, 2)
+        self.assertIn("한 조각", out)
+
+    def test_한_단_Feature_가_Phase_색인에_실린다(self):
+        root = self._seed("tool")
+        self._add(root, self.FEATURE)
+        gen = Path(__file__).resolve().parent.parent / "scripts" / "gen_work_task_index.py"
+        r = subprocess.run([sys.executable, str(gen), "--root", str(root)],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        index = (self._dir(root) / "feature_task.md").read_text(encoding="utf-8")
+        self.assertIn("phase_01_skeleton.md", index)
+
+
 class SeedContract(unittest.TestCase):
     """seed 가 규칙 파일 «빈 껍데기» 를 심는다 (`Q-250` · `SDD` §3.10).
 

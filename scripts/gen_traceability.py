@@ -58,7 +58,8 @@ def collect(root: Path, docs: Path) -> dict:
     #    박아 두면 개명이 이 단을 «조용히» 지운다.
     mrs = C.entry_dirs(root, docs).get(docs / "MRS")
     if mrs is not None:                       # 🔴 없으면 그 단을 «아예 안 낸다»
-        items["MRS"] = sorted(C._upper_ids(mrs, ("MRS-",)))
+        # 🔴 정의는 «소제목» 이다(체계 §4.1 · v8.208) — 표 첫 칸에서 거두어 실물이 0 으로 집계됐다(Q-310)
+        items["MRS"] = C._market_reqs(root, docs)
 
     scen = C._scenarios(root, docs)
     if scen:
@@ -67,10 +68,17 @@ def collect(root: Path, docs: Path) -> dict:
     syrs = C.entry_dirs(root, docs).get(docs / "SyRS")
     if syrs is not None:
         items["SyRS"] = list(dict.fromkeys(C._live_reqs(root, docs)))
-        if "MRS" in items:
-            taken["MRS"] = C._upper_ids(syrs, ("MRS-",))
         # 🔴 선언은 `Traceability.md` §4 가 갖는다 — 없으면 옛 자리(병행 수용)
         taken["OCD"] = C.upper_of(syrs, ("OC-",), root, docs.name)
+
+    # 🔴 `MRS` 를 받는 아래는 «운용» 이다 — 4.0 선언이 갖는다([체계 §4.4.2]<!--r399211200371--> · Q-310).
+    #    종전에는 `SyRS` 표에서 찾아, `OCD` 가 사이에 든 뒤의 사슬을 못 읽었다.
+    #    «운용이 없다» 고 적은 행(아래가 빈 것)은 받은 것이 아니다 — 끊김으로 남긴다.
+    ocd = C.entry_dirs(root, docs).get(docs / "OCD")
+    if "MRS" in items and ocd is not None:
+        taken["MRS"] = {m for m, ocs in C.decl_mapping(ocd, root, docs.name).items() if ocs}
+    elif "MRS" in items and syrs is not None:
+        taken["MRS"] = C._upper_ids(syrs, ("MRS-",))   # `OCD` 가 없는 제품형 — 실물 0 이라 종전 자리
 
     # 🔴 «살아 있는» 것만 센다 — 철회는 사슬이 이어질 필요가 없다.
     #    `검사 D25` 가 침묵시키는 자리와 같은 규칙이다(Q-152 · 2026-08-28).

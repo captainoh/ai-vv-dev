@@ -3121,24 +3121,31 @@ def _mapping_table(doc: Doc) -> dict:
 #   🔴 «생성물이 아니다» — 요구·절은 파일이 아니라 «표의 행» 이라 frontmatter 를 붙일
 #      자리가 없다. 모아 올릴 아래가 없으므로 이 표가 사슬의 «가장 아래 선언» 이다.
 SCEN_ID = re.compile(r"OC-\d+")
+MARKET_ID = re.compile(r"MRS-\d+")
 DECL_REL = "Traceability.md"      # 문서 루트 기준
 DECL_OC, DECL_SR = "4.1", "4.2"   # 운용 → 요구 · 요구 → 설계
+# 🔴 시장 요구 → 운용 — `MRS` 를 둔 프로젝트에서만 선다([체계 §4.4.2]<!--r399211200371--> · Q-310).
+#    종전에는 아무도 안 읽어, 사슬 집계가 `MRS` 를 받은 운용을 `SyRS` 표에서 찾고 있었다.
+DECL_MRS = "4.0"
 
 
 @lru_cache(maxsize=8)
 def _declaration(root_s: str, docs: str) -> tuple:
-    """`§4` 를 읽어 두 축을 돌려준다 — `((oc, (sr,…)),…), ((sr, ((설계, (§N,…)),…)),…)`.
+    """`§4` 를 읽어 세 축을 돌려준다 — `((oc, (sr,…)),…), ((sr, ((설계, (§N,…)),…)),…), ((mrs, (oc,…)),…)`.
 
     🔴 파일·절이 없으면 «빈 것» 을 돌려준다 — 부르는 쪽이 옛 자리로 물러선다.
        이행기 동안 두 자리가 함께 서고, 다 옮긴 뒤 옛 갈래를 걷는다.
+    🔴 셋째 축(4.0)은 «운용이 없다» 고 적은 행도 키로 남긴다 — 아래가 빈 것을
+       «받았다» 로 셀지는 부르는 쪽이 정한다(사슬 집계는 세지 않는다 · Q-310).
     """
     root = Path(root_s)
     f = root / docs / DECL_REL
     if not f.is_file():
-        return ((), ())
+        return ((), (), ())
     doc = load(f, root)
     oc: dict = {}
     sr: dict = {}
+    mrs: dict = {}
     cur = None
     for i, line in enumerate(doc.lines):
         m = HEAD_SEC.match(line)
@@ -3163,10 +3170,15 @@ def _declaration(root_s: str, docs: str) -> tuple:
             secs = set(SEC_REF.findall(cells[2]))
             for r in reqs:
                 sr.setdefault(r, {}).setdefault(design, set()).update(secs)
+        elif cur == DECL_MRS and len(cells) >= 2:
+            downs = SCEN_ID.findall(cells[1])
+            for u in MARKET_ID.findall(cells[0]):
+                mrs.setdefault(u, set()).update(downs)
     return (tuple(sorted((k, tuple(sorted(v))) for k, v in oc.items())),
             tuple(sorted((k, tuple(sorted((d, tuple(sorted(s)))
                                           for d, s in v.items())))
-                         for k, v in sr.items())))
+                         for k, v in sr.items())),
+            tuple(sorted((k, tuple(sorted(v))) for k, v in mrs.items())))
 
 
 def decl_scenarios(root: Path, docs: str = "documents") -> dict:
@@ -3177,6 +3189,11 @@ def decl_scenarios(root: Path, docs: str = "documents") -> dict:
 def decl_designs(root: Path, docs: str = "documents") -> dict:
     """`§4.2` — 요구 → {설계 이름: 절 목록}."""
     return {k: {d: list(s) for d, s in v} for k, v in _declaration(str(root), docs)[1]}
+
+
+def decl_market(root: Path, docs: str = "documents") -> dict:
+    """`§4.0` — 시장 요구 → 그것을 이행하는 운용들. «운용이 없다» 고 적은 행은 빈 목록이다."""
+    return {k: list(v) for k, v in _declaration(str(root), docs)[2]}
 
 
 def _design_key(doc: Doc) -> str:
@@ -3199,6 +3216,10 @@ def decl_mapping(doc: Doc, root: Path, docs: str = "documents") -> dict:
     🔴 빈 dict 는 «선언이 아직 안 옮겨졌다» 는 뜻이다 — 부르는 쪽이 옛 자리를 본다.
     """
     kind = (doc.frontmatter.get("type") or "").strip()
+    if kind == "ocd":
+        # 🔴 이 갈래를 더해도 `D10` · `D27` · `D33` 은 반응하지 않는다 — 셋 다 `syrs` · `sdd` 만 본다
+        #    (`IMPL_TABLE_TYPES`). `ocd` 를 그 목록에 넣는 것은 따로 판정할 일이다.
+        return decl_market(root, docs)
     if kind == "syrs":
         return decl_scenarios(root, docs)
     if kind == "sdd":
@@ -3221,7 +3242,8 @@ def mapping_of(doc: Doc, root: Path, docs: str = "documents") -> dict:
 def upper_of(doc: Doc, prefixes: tuple, root: Path, docs: str = "documents") -> set:
     """상위 ID 집합 — 정본은 `Traceability.md` §4 다 (2026-08-28 회수).
 
-    🔴 `_upper_ids` 는 살아 있다 — `MRS-`·`IT-` 처럼 «이행표가 아닌» 표를 읽는다.
+    🔴 `_upper_ids` 는 살아 있다 — `IT-` 처럼 «이행표가 아닌» 표를 읽는다.
+       `MRS-` 는 정의가 소제목이라 `_market_reqs` 가 읽는다(`v8.208` · Q-310).
     """
     return set(decl_mapping(doc, root, docs))
 
@@ -3378,6 +3400,27 @@ def _scenarios(root: Path, docs_dir: Path) -> list:
         if m:
             out.append(m.group(1))
     return out
+
+
+def _market_reqs(root: Path, docs_dir: Path) -> list:
+    """`MRS` 의 «살아 있는» 시장 요구 ID — 절 제목이 정의처다 ([체계 §4.1]<!--r940905576882--> · `v8.208`).
+
+    🔴 정의 규칙을 새로 짜지 않는다 — `검사 D53` 이 쓰는 `_trace_definition()` 을 그대로 부른다.
+       표 첫 칸에서 거두던 종전 방식은 정의를 못 읽고 «인용» 을 항목으로 셌다(Q-310 · 2026-10-21 실측).
+    🔴 취소선은 뺀다 — 철회한 요구는 ID 를 지우지 않고 남긴다([체계 §4.1]<!--r940905576882-->).
+    """
+    doc = entry_dirs(root, docs_dir).get(docs_dir / "MRS")
+    if doc is None:
+        return []
+    out = []
+    for i, line in enumerate(doc.lines):
+        if doc.in_fence[i] or "~~" in line:
+            continue
+        m = TRACE_HEADING.match(line)
+        d = _trace_definition("mrs", m.group(1)) if m else None
+        if d:
+            out.append(d[0])
+    return list(dict.fromkeys(out))
 
 
 def check_chain_gap(root: Path, docs_dir: Path) -> list:

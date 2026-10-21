@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-11
+updated: 2026-10-21
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57]
@@ -635,6 +635,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-21 (2차)** — [Phase 254](feature_task/phase_254.md)<!--r722979438517--> 를 닫았다 — 사슬 집계가 `MRS` 를 정의 제목에서 세고, 받은 운용을 [Traceability §4.0]<!--r323171069486--> 선언에서 거둔다. 선언 판독기가 4.0 을 읽는다. 판 `v8.255` · `Q-310`
+
+- **2026-10-21** — [Phase 254](feature_task/phase_254.md)<!--r722979438517--> 를 열었다 — 앞 문서화만. 사슬 집계가 소제목 꼴 `MRS` 를 0 으로 세고, 그것을 받은 운용을 `Traceability.md` 4.0 선언에서 거두지 않는다. 사용자 결정 다섯을 기다린다 · `Q-310`
 
 - **2026-10-11 (4차)** — [Phase 253](feature_task/phase_253.md)<!--r215890608632--> — `검사 R4` 가 환경 변수를 «읽는 줄»(`os.environ.get` · `os.getenv` · `os.environ[...]`)을 선언으로 센다 · 주석 줄 · 안내 문구는 아니다. `md_to_video` R4 88 → 52. 판 `v8.252`
 

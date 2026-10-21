@@ -84,22 +84,72 @@ def test_absent_stage_yields_no_row() -> None:
     assert "| OCD | 1 | 1 | 0 |" in stage
 
 
-def test_mrs_stage_appears_when_the_file_exists(tmp_path: Path) -> None:
-    """V6 — 🔴 `MRS.md` 를 두면 **한 단이 얹힌다**. 코드를 고치지 않는다.
+def _write(p: Path, text: str) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(text.encode("utf-8"))
 
-    사슬을 조건부 절이 아니라 «데이터» 로 두었는지를 재는 자리다.
+
+def _market_repo(tmp_path: Path) -> Path:
+    """`MRS` · `OCD` · `Traceability.md` 4.0 선언을 «지금 규격» 꼴로 심는다 (`v8.208` · Q-310).
+
+    🔴 요구 한 건은 «소제목 절 + 절 닻» 이다 — 표 행이 아니다(체계 §4.1).
+       종전 fixture 가 옛 표 꼴로 고정돼, 실물이 전부 0 으로 집계되는 동안 이 시험은 통과했다.
     """
     docs = tmp_path / "documents"
-    (docs / "MRS").mkdir(parents=True)
-    (docs / "MRS" / "MRS.md").write_bytes(
-        ("---\ntype: mrs\nupdated: 2026-08-28\nstatus: reviewed\nentrypoint: file\n---\n\n"
-         "# 시장 요구\n\n| ID | 요구 | 검증 |\n|---|---|---|\n"
-         "| **MRS-0001** | 무엇을 판다 | 관찰 가능한 것 |\n").encode("utf-8"))
+    _write(docs / "MRS" / "000_MRS_demo.md",
+           "---\ntype: mrs\nupdated: 2026-10-21\nstatus: reviewed\nentrypoint: file\n---\n\n"
+           "# 시장 요구\n\n## 2. 요구 항목\n\n"
+           "### MRS-0001 · 무엇을 판다 [MRS-0001]<!--t100000000001-->\n\n본문\n\n"
+           "### MRS-0002 · 누구에게 판다 [MRS-0002]<!--t100000000002-->\n\n본문\n\n"
+           "### MRS-0003 · 다국어 ~~(철회)~~ [MRS-0003]<!--t100000000003-->\n\n본문\n\n"
+           "## 3. 재료\n\n| 요구 | 인용 |\n|---|---|\n| MRS-0009 | 다른 데서 옮겨 온 인용 |\n")
+    _write(docs / "OCD" / "000_OCD_demo.md",
+           "---\ntype: ocd\nupdated: 2026-10-21\nstatus: reviewed\nentrypoint: file\n"
+           "implements: [MRS-0001, MRS-0002]\n---\n\n# 운용\n\n"
+           "### OC-0001 · 흐름 [OC-0001]<!--t100000000011-->\n\n본문\n")
+    _write(docs / "Traceability.md",
+           SEED.replace("## 변경이력",
+                        "## 4. 이행 선언\n\n### 4.0 시장 요구 → 운용\n\n"
+                        "| 시장 요구 | 이 운용들이 이행한다 |\n|---|---|\n"
+                        "| [MRS-0001]<!--r100000000001--> | [OC-0001]<!--r100000000011--> |\n"
+                        "| `MRS-0002` | 🔴 **운용이 없다** — 다른 흐름 안에 붙는다 |\n\n"
+                        "## 변경이력"))
+    return docs
+
+
+def test_mrs_stage_appears_when_the_file_exists(tmp_path: Path) -> None:
+    """V6 — 🔴 `MRS` 진입점을 두면 **한 단이 얹힌다**. 코드를 고치지 않는다.
+
+    사슬을 조건부 절이 아니라 «데이터» 로 두었는지를 재는 자리다.
+    🔴 꼴은 «소제목 절» 이다(`v8.208`) — 옛 표 꼴로 두었다가 실물 0 을 놓쳤다(Q-310).
+    """
+    docs = tmp_path / "documents"
+    _write(docs / "MRS" / "MRS.md",
+           "---\ntype: mrs\nupdated: 2026-10-21\nstatus: reviewed\nentrypoint: file\n---\n\n"
+           "# 시장 요구\n\n### MRS-0001 · 무엇을 판다 [MRS-0001]<!--t100000000001-->\n\n본문\n")
 
     data = G.collect(tmp_path, docs)
     assert data["items"].get("MRS") == ["MRS-0001"]
     stage, _ = G.tables(data)
     assert "| MRS | 1 |" in stage
+
+
+def test_mrs_items_come_from_definition_headings_only(tmp_path: Path) -> None:
+    """🔴 항목은 «정의 제목» 에서만 — 철회한 것과 표에 «인용» 된 것은 항목이 아니다 (Q-310)."""
+    data = G.collect(tmp_path, _market_repo(tmp_path))
+    assert data["items"].get("MRS") == ["MRS-0001", "MRS-0002"]
+
+
+def test_mrs_taken_comes_from_the_market_declaration(tmp_path: Path) -> None:
+    """🔴 «받은 쪽» 은 `Traceability.md` 4.0 선언이다 — 운용이 «없다» 고 적은 행은 끊김이다 (Q-310).
+
+    종전에는 `SyRS` 진입점의 표 첫 칸에서 거두어, `OCD` 가 사이에 든 뒤의 사슬을 못 읽었다.
+    """
+    data = G.collect(tmp_path, _market_repo(tmp_path))
+    assert data["taken"].get("MRS") == {"MRS-0001"}
+    stage, broken = G.tables(data)
+    assert "| MRS | 2 | 1 | 1 |" in stage
+    assert "`MRS-0002`" in broken
 
 def test_withdrawn_design_item_is_not_counted(tmp_path: Path) -> None:
     """🔴 철회된 설계 항목은 «끊김» 이 아니다 (Q-152 · 2026-08-28).

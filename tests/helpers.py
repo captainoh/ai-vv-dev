@@ -214,3 +214,13 @@ def C_clear() -> None:
     """선언 파서의 캐시를 비운다 — 시험마다 다른 자료를 쓴다."""
     import check_docs as _C
     _C._declaration.cache_clear()
+
+
+def syrs_files(repo: Path = REPO) -> list[Path]:
+    """이 저장소 SyRS 를 이루는 파일 — 진입 파일 + 짝 폴더의 조각(이름순).
+
+    🔴 실물 SyRS 의 문장을 찾는 시험은 «진입 파일 하나» 를 읽지 않는다 —
+       2026-10-22 에 «폴더가 된 문서» 로 나눠 요구가 조각으로 갔다(`DD-RM-58`).
+    """
+    entry = repo / "documents" / "SyRS" / "000_SyRS_ai_agent_skills.md"
+    return [entry] + sorted((entry.parent / entry.stem).glob("*.md"))

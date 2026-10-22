@@ -30,7 +30,7 @@ tag: t425964315913
 ## Phase 1 — `SyRS` 요구 신설 ✅ (2026-09-19)
 
 - [x] `doc-syrs` 를 부른다 — 네 갈래 판정
-- [x] [SR-34](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r548586679669--> 를 **넓히지 않고 신설**했다 — `SR-127`
+- [x] [SR-34](../../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r548586679669--> 를 **넓히지 않고 신설**했다 — `SR-127`
       (저쪽은 `source:` 축이고 이것은 `updated` 축이다)
 - [x] 검증을 채웠다 — 재현 절차 두 줄(갱신된다 · 두 번째 실행이 바이트까지 같다)
 - [x] `SyRS` frontmatter `implements` 에 `OC-0035` · 이행 선언 §4.1 에 한 줄

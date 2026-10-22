@@ -298,7 +298,7 @@ tag: t180225282494
 > | ~~`SR-35`~~ | `020_SDD_rule_monitoring` | **철회** — [SR-31]<!--r987475076542--> 로 통합(2026-08-03) |
 > | ~~`SR-54`~~ | `040_SDD_documentation_system` | **철회**(2026-08-20) — 요구가 거둬졌다 |
 > | `SR-36` | `020_SDD_rule_monitoring` | **남의 몫** — [SDD_skills](SDD/030_SDD_skills.md)<!--r455557823047--> 이 받는다(§4.2 에 그 행이 있다) |
-> | `SR-20`~`SR-26`·`SR-29` | `010_SDD_deploy` | **`boundary`** — 「범위 밖」 절이다. 정본은 [SyRS §3](SyRS/000_SyRS_ai_agent_skills.md)<!--r704091834133--> |
+> | `SR-20`~`SR-26`·`SR-29` | `010_SDD_deploy` | **`boundary`** — 「범위 밖」 절이다. 정본은 [SyRS §3](SyRS/000_SyRS_ai_agent_skills/030_boundary.md)<!--r704091834133--> |
 >
 > **「미충족」은 다르다 — 표에 남는다**([체계 §4.4.2]<!--r399211200371-->).
 > 아직 받는 절이 없을 뿐 **그 설계가 받기로 한 것**이라 `implements` 에도 있어야 한다.

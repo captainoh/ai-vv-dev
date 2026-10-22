@@ -19,7 +19,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [SyRS §1.2](../SyRS/000_SyRS_ai_agent_skills.md)<!--r546921900298--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |
+| **상위** | [SyRS §1.2](../SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md)<!--r546921900298--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |
 | **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다([체계 §5.2.5]<!--r619387331328--> · [ADR-DS-0014](../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
 | **하위** | [doc_rules계획](../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**([체계 §5.3.1]<!--r813540782699-->) |
 | **산출물** | [`documents/documentation_system/`](../documentation_system/README.md)<!--r788597774391--> — **제자리에 둔다**([SDD_DS §4]<!--r326654873407-->) |

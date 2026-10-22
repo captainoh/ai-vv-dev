@@ -120,16 +120,20 @@ class TestCandidateWordsAgree(unittest.TestCase):
         """
         from surface_candidates import (candidates, TIME, MEASURE_NUM,
                                         FRACTION, QUEUE, HEADDATE)
-        t = (ROOT / "documents" / "SyRS" / "000_SyRS_ai_agent_skills.md").read_text(encoding="utf-8")
-        only = [n for n, l in _lines(t)
-                if "여전히" in l
-                and not (MEASURE_NUM.search(l) or FRACTION.search(l)
-                         or QUEUE.search(l) or HEADDATE.match(l.strip()))
-                and not any(w in l for w in ("지금", "현재", "아직", "이제", "최근"))
-                and not re.search(r"20\d\d-\d\d-\d\d", l)]   # 🔴 날짜도 TIME 이 문다
-        self.assertTrue(only, "실물이 사라졌다 — 문서가 바뀌었으면 이 시험을 다시 정한다")
-        cand = set(candidates(t, "SyRS")["C2"])
-        self.assertTrue(set(only) & cand, f"「여전히」만 든 줄이 후보 밖이다: {only}")
+        # 🔴 파일마다 잰다 — SyRS 는 «진입 파일 + 조각» 이다(2026-10-22). 줄 번호는 그 파일 것이다
+        only_all, hit = [], []
+        for f in helpers.syrs_files(ROOT):
+            t = f.read_text(encoding="utf-8")
+            only = [n for n, l in _lines(t)
+                    if "여전히" in l
+                    and not (MEASURE_NUM.search(l) or FRACTION.search(l)
+                             or QUEUE.search(l) or HEADDATE.match(l.strip()))
+                    and not any(w in l for w in ("지금", "현재", "아직", "이제", "최근"))
+                    and not re.search(r"20\d\d-\d\d-\d\d", l)]   # 🔴 날짜도 TIME 이 문다
+            only_all += [(f.name, n) for n in only]
+            hit += set(only) & set(candidates(t, "SyRS").get("C2", []))
+        self.assertTrue(only_all, "실물이 사라졌다 — 문서가 바뀌었으면 이 시험을 다시 정한다")
+        self.assertTrue(hit, f"「여전히」만 든 줄이 후보 밖이다: {only_all}")
 
 
 if __name__ == "__main__":

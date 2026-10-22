@@ -52,7 +52,7 @@ cannot prompt for, so it was auto-denied
 스윕 전후로 로그가 **134줄 그대로**였다.
 `keep_answer` 가 「지적 1 이상」일 때만 남기는데 **실패 회차는 지적이 없어서** 영영 안 걸린다.
 
-[SR-45](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r779814695026--> 는 *「그 사실이 «남는다»」* 인데 구현은 **알리기만** 했다.
+[SR-45](../../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r779814695026--> 는 *「그 사실이 «남는다»」* 인데 구현은 **알리기만** 했다.
 
 ## 무엇을 했나
 

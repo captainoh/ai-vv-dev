@@ -7,7 +7,8 @@ source:
   - manifest.yaml
   - install/bootstrap_profile.ps1
   - scripts/check_docs.py
-  - documents/SyRS/000_SyRS_ai_agent_skills.md
+  - documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md
+  - documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md
 ---
 
 # 적용 범위 — 전역·작업공간·project 세 층

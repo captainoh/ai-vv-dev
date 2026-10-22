@@ -44,7 +44,7 @@ tag: t639024013336
 
 | # | 무엇 | 자리 |
 |:-:|---|---|
-| 1 | [SR-74](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r671060399648--> 신설 · [`ADR-0027`](../../Decisions/0027_session_attribution_label.md)<!--r119354164857--> | 요구 · 판정 |
+| 1 | [SR-74](../../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md)<!--r671060399648--> 신설 · [`ADR-0027`](../../Decisions/0027_session_attribution_label.md)<!--r119354164857--> | 요구 · 판정 |
 | 2 | §3.12 를 좁혔다 — `DD-RM-24` | `SDD/020_SDD_rule_monitoring/031_hook_doc.md` |
 | 3 | `session_edits()` — 세 갈래 판정 | `hooks/surface_check_notice.py` |
 | 4 | 작업 원칙 `WP-32` 정정 · 용어 한 행 | `profiles/workspace/CLAUDE.template.md` |

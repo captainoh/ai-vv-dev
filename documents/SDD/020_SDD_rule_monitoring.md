@@ -18,7 +18,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 <!--tag:head_table-->
 | 항목 | 내용 |
 |---|---|
-| **상위** | [SyRS §1.1 규칙감시](../SyRS/000_SyRS_ai_agent_skills.md)<!--r867804687927--> · [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills.md)<!--r704091834133-->(boundary) — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |
+| **상위** | [SyRS §1.1 규칙감시](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r867804687927--> · [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md)<!--r704091834133-->(boundary) — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |
 | **ID 접두** | **`RM`** — 이 설계의 항목은 `DD-RM-NN` 이다([체계 §5.2.5]<!--r619387331328--> · [ADR-DS-0014](../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
 | **하위** | **Feature 일곱** — 이 문서 [Feature구성]<!--r554792231098--> 가 목록과 이관표를 갖는다 |
 | **성격** | 「**지금 어떤 구조인가 · 판단내용**」([체계 §4.0]<!--r562054827430-->). 「어떻게 도입했나」는 하위 계획서 |

@@ -121,9 +121,9 @@ class TestRequirementUntouched(unittest.TestCase):
     """🔴 SR-94 는 «단위» 만 정한다 — 위임이 그것을 깨지 않는다."""
 
     def test_sr94_does_not_name_the_actor(self):
-        syrs = (REPO / "documents" / "SyRS"
-                / "000_SyRS_ai_agent_skills.md").read_text(encoding="utf-8")
-        i = syrs.index("SR-94")
+        # 🔴 정의 소제목을 찾는다 — 조각을 이어 읽으면 진입 파일의 인용이 먼저 걸린다
+        syrs = "\n".join(f.read_text(encoding="utf-8") for f in helpers.syrs_files(REPO))
+        i = syrs.index("#### SR-94 ")
         body = syrs[i:i + 1200]
         self.assertIn("버전 하나를 단위로", body)
         self.assertNotIn("사람이 커밋", body)

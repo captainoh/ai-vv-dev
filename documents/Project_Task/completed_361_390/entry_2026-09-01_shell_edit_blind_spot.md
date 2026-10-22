@@ -43,7 +43,7 @@ tag: t389670396958
 | 2 | §3.12 「모른다」 조건에 한 행 | `SDD/020_SDD_rule_monitoring/031_hook_doc.md` |
 | 3 | 시험 4건 — 쓰기 5종 · 읽기 5종 · 포기 · 유지 | `tests/test_surface_hook.py` |
 
-🔴 **어느 파일을 고쳤는지는 알아내지 않는다** — 해석하면 판정이 되어 [SR-28](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r760533883870--> 을 넘는다.
+🔴 **어느 파일을 고쳤는지는 알아내지 않는다** — 해석하면 판정이 되어 [SR-28](../../SyRS/000_SyRS_ai_agent_skills/030_boundary.md)<!--r760533883870--> 을 넘는다.
 
 🔴 **전부 포기하지도 않는다** — `cat`·`grep`·`git status` 만 쓴 회차에서는 표시가 산다.
 

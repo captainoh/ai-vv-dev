@@ -424,6 +424,11 @@ implements: [Implementation/deploy/asset_sync,
 | `test` | `Integration_Test/Integration_Test.md` | 갱신 |
 | `test_result` | `Integration_Test/results/<날짜>.md` | 박제 |
 
+> **`syrs` 도 «폴더가 된 문서» 로 나눌 수 있다 — 조각도 `type: syrs` 다** (`v8.256`).
+> `SDD` 의 조각이 `sdd` 인 것과 같다([ADR-DS-0028](Decisions/ADR-DS-0028_entrypoint_declared.md)<!--r374689345904--> 결정 5).
+> 검사기는 진입점과 조각을 함께 «그 SyRS» 로 읽는다([DD-RM-58]<!--r631566135488-->).
+> **변경이력 파일은 `SyRS/CHANGELOG.md` 자리에 둔다** — 조각 폴더 안에 두면 요구 표 편집을 잡는 공통 변경 계약 패턴(`documents/SyRS/*SyRS*.md`)에 걸려, 이력만 고쳐도 «요구 표를 고쳤다» 가 운다.
+
 > **`sdd_top` 을 회수했다** (`v8.184` · [ADR-DS-0028](Decisions/ADR-DS-0028_entrypoint_declared.md)<!--r374689345904--> 결정 4).
 > 그 값이 하던 일 넷 중 셋(머리글 「형태」 행 · `검사 D10` 형태 대조 · `검사 D31` 지적 자리)은
 > **`entrypoint` 선언**이 받고, 넷째(이름 잠금)는 `검사 D38` 이 받는다(`v8.183`).

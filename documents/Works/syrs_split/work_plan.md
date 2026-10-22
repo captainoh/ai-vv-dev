@@ -66,7 +66,7 @@ SyRS 한 파일이 216 KB · 2,460줄이다(2026-10-22 스냅샷). 설계 둘을
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | 변경이력 합치기 — 본문 안 48건을 `CHANGELOG.md` 로 · 안내와 실물을 맞춘다 | 여기 |
-| B | 검사기 · 생성기가 «진입 파일 + 조각» 을 읽는다 · 설계(SDD_RM) · 판 판정 | [`doc_checker`](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> — Phase 255(B 를 열 때 만든다) |
+| B | 검사기 · 생성기가 «진입 파일 + 조각» 을 읽는다 · 설계(SDD_RM) · 판 판정 | [`doc_checker` Phase 255](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_255.md)<!--r341926791122--> |
 | C | SyRS 를 나눈다 — 조각 · 파일 지도 · `source:` 다시 걸기 | 여기 |
 | D | 마감 | 여기 |
 

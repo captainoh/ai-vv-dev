@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| SyRS 를 «폴더가 된 문서» 로 나눈다 — 조율형(검사기 수정 포함) | Phase A 커밋 · Phase B(검사기) 진행 | [진척](Works/syrs_split/work_task.md)<!--r877571168801--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

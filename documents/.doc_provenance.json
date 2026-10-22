@@ -11,7 +11,7 @@
     "manifest.yaml": "12707a9147fdcd328e329d049eea6d00dc31f6441b74e50cce55f023bf5f3cdc",
     "install/bootstrap_profile.ps1": "a6a8d2b0f9a27c68ec32a66b9014b1f94b64628d87ef3e820b9ba2177de8a222",
     "scripts/check_docs.py": "1aebd5b507de471fa493f5b0e4b4cef4969e94193c56519c1d07ebd86b092425",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "a9ada97886c9387324a478d6394d9791fb1628c48b3ac16a1be5e22b3414985a"
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "2ddeae9b404efb4e0f263f3eb5433920f2c5cd0b083f8cc6f2782f535710d489"
   },
   "documents/Guide/doc_migration.md": {
     "scripts/normalize_frontmatter.py": "214ca2874b14df596569c9ba0b3c86b2c2edc0671e48ec5cdca01dafa17df158",
@@ -196,7 +196,7 @@
     "documents/SDD/030_SDD_skills.md": "ce662d2f25930e9f1301ada3f6e39cbf5294b071f9bee76b7714644ca335e55a",
     "documents/SDD/040_SDD_documentation_system.md": "ff3e90ed4ce2efffc59f03dcd63c0344a82c8b7fe7dfdffd8954b3079f7cbda7",
     "documents/SDD/050_SDD_tag_tool.md": "93aade66e8cf3614844c40a08ee5d47300ec38aec310fab5e4825b7a592b87eb",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "a9ada97886c9387324a478d6394d9791fb1628c48b3ac16a1be5e22b3414985a"
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "2ddeae9b404efb4e0f263f3eb5433920f2c5cd0b083f8cc6f2782f535710d489"
   },
   "documents/SDD/020_SDD_rule_monitoring/020_overview.md": {
     "scripts/check_docs.py": "1aebd5b507de471fa493f5b0e4b4cef4969e94193c56519c1d07ebd86b092425",

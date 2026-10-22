@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-10-21
+updated: 2026-10-22
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -541,6 +541,7 @@ tag: t489237488650
 | `syrs_means_and_verification` | [요구에서 «수단» 을 걷고 검증을 시험에 잇는다](syrs_means_and_verification/walkthrough.md)<!--r625579830458--> | 2026-09-10 |
 | `syrs_observation_move` | [`SyRS` 요구 행의 «그때의 사실» — 경위](syrs_observation_move/walkthrough.md)<!--r322060879838--> | 2026-09-05 |
 | `syrs_rationale_extract` | [`SyRS` 본문의 «판단 경위» 를 걷었다](syrs_rationale_extract/walkthrough.md)<!--r332896180787--> | 2026-08-26 |
+| `syrs_split` | [SyRS 를 «폴더가 된 문서» 로 나눈다](syrs_split/walkthrough.md)<!--r564146302396--> | 2026-10-22 |
 | `syrs_trigger_ssot` | [여섯 번 울린 종을 아무도 못 들었다](syrs_trigger_ssot/walkthrough.md)<!--r221122372840--> | 2026-08-30 |
 | `table_pipe_repeat` | [`검사 W1` 이 원인을 말하게 한다 (301차)](table_pipe_repeat/walkthrough.md)<!--r409229800197--> | 2026-08-26 |
 | `tag_alias_bulk` | [`SDD` 정합 + 체계 절 별명 51개](tag_alias_bulk/walkthrough.md)<!--r769471935945--> | 2026-08-18 |

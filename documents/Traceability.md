@@ -219,61 +219,61 @@ tag: t180225282494
 | [SR-61]<!--r805214130710--> 배포본의 닻 | `010_SDD_deploy` | **[§13.7](SDD/010_SDD_deploy.md)<!--r633091377038-->** | 주입 직전 강등 — 규칙은 [DD-DS-12]<!--r790384449790--> |
 | [SR-10]<!--r837442057675-->~[SR-12]<!--r581489737230--> 품질(하드코딩·미리보기·이른 실패) | `010_SDD_deploy` | 🔴 **절이 없다** | **미충족** — 배포기 코드가 지키나 설계에 절이 없다 |
 | [SR-50]<!--r685513327852--> 문서 작성규칙 | `040_SDD_documentation_system` | **[§1](SDD/040_SDD_documentation_system.md)<!--r378441645391-->**·**[§2](SDD/040_SDD_documentation_system.md)<!--r478395455035-->** | `documents/documentation_system/` — 규칙 문서 |
-| [SR-52]<!--r565875248294--> 추적 가능성 | `040_SDD_documentation_system` | **[§3](SDD/040_SDD_documentation_system.md)<!--r615028356440-->** | [체계 §5.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
-| [SR-53]<!--r500305489772--> 이름 사전의 배치 | `040_SDD_documentation_system` | **[§3.1](SDD/040_SDD_documentation_system.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
-| [SR-55]<!--r788271081410--> 표기 2종 | `040_SDD_documentation_system` | **[§3.4](SDD/040_SDD_documentation_system.md)<!--r882914496327-->** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
-| [SR-56]<!--r890533981700--> 사전의 사람 입력 | `040_SDD_documentation_system` | **[§3.5](SDD/040_SDD_documentation_system.md)<!--r178746036291-->** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
-| [SR-57]<!--r863405538484--> 갱신은 별명만 | `040_SDD_documentation_system` | **[§3.6](SDD/040_SDD_documentation_system.md)<!--r240012270076-->** | 별명이 「문서명 + 절」을 담는다 |
-| [SR-58]<!--r415299667129--> 원문 변경은 별도 모드 | `040_SDD_documentation_system` | **[§3.7](SDD/040_SDD_documentation_system.md)<!--r638945300112-->** | 추론과 조회를 가른다 |
-| [SR-59]<!--r646308525683--> 후보만 내고 판별은 넘긴다 | `040_SDD_documentation_system` | **[§3.8](SDD/040_SDD_documentation_system.md)<!--r549198146629-->** | 두 단계 — 출력과 적용 |
-| [SR-60]<!--r482523573845--> 대상은 두 갈래 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system.md)<!--r455034603227-->** | `.md` 와 소스 — 주석 문법을 파싱하지 않는다 |
-| [SR-61]<!--r805214130710--> 배포본의 닻 | `040_SDD_documentation_system` | **[§3.9](SDD/040_SDD_documentation_system.md)<!--r790384449790-->** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
-| [SR-53]<!--r500305489772--> 참조 동기화 범위 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §5.3.1]<!--r813540782699--> |
+| [SR-52]<!--r565875248294--> 추적 가능성 | `040_SDD_documentation_system` | **[§3](SDD/040_SDD_documentation_system/030_traceability.md)<!--r615028356440-->** | [체계 §5.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
+| [SR-53]<!--r500305489772--> 이름 사전의 배치 | `040_SDD_documentation_system` | **[§3.1](SDD/040_SDD_documentation_system/030_traceability.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
+| [SR-55]<!--r788271081410--> 표기 2종 | `040_SDD_documentation_system` | **[§3.4](SDD/040_SDD_documentation_system/030_traceability.md)<!--r882914496327-->** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
+| [SR-56]<!--r890533981700--> 사전의 사람 입력 | `040_SDD_documentation_system` | **[§3.5](SDD/040_SDD_documentation_system/030_traceability.md)<!--r178746036291-->** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
+| [SR-57]<!--r863405538484--> 갱신은 별명만 | `040_SDD_documentation_system` | **[§3.6](SDD/040_SDD_documentation_system/030_traceability.md)<!--r240012270076-->** | 별명이 「문서명 + 절」을 담는다 |
+| [SR-58]<!--r415299667129--> 원문 변경은 별도 모드 | `040_SDD_documentation_system` | **[§3.7](SDD/040_SDD_documentation_system/030_traceability.md)<!--r638945300112-->** | 추론과 조회를 가른다 |
+| [SR-59]<!--r646308525683--> 후보만 내고 판별은 넘긴다 | `040_SDD_documentation_system` | **[§3.8](SDD/040_SDD_documentation_system/030_traceability.md)<!--r549198146629-->** | 두 단계 — 출력과 적용 |
+| [SR-60]<!--r482523573845--> 대상은 두 갈래 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system/030_traceability.md)<!--r455034603227-->** | `.md` 와 소스 — 주석 문법을 파싱하지 않는다 |
+| [SR-61]<!--r805214130710--> 배포본의 닻 | `040_SDD_documentation_system` | **[§3.9](SDD/040_SDD_documentation_system/030_traceability.md)<!--r790384449790-->** | 사본은 참조만 갖는다 — 실행은 `DD-TM-04` 가 받는다 |
+| [SR-53]<!--r500305489772--> 참조 동기화 범위 | `040_SDD_documentation_system` | **[§3.3](SDD/040_SDD_documentation_system/030_traceability.md)<!--r455034603227-->** | `--sync-refs` 대상 넷 · 제외 표시 · [체계 §5.3.1]<!--r813540782699--> |
 | [SR-36]<!--r819939602229--> 절차를 skill 로 | `030_SDD_skills` | **[§1](SDD/030_SDD_skills.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/030_SDD_skills.md)<!--r794295322084-->** 묶음 |  |
 | [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `030_SDD_skills` | **[§3](SDD/030_SDD_skills.md)<!--r849380673696-->** — 상세는 [SDD_deploy](SDD/010_SDD_deploy.md)<!--r993724034032--> 이 갖는다 |  |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | `030_SDD_skills` | **[§4](SDD/030_SDD_skills.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
 | [SR-10]<!--r837442057675--> 절대경로 금지 | `030_SDD_skills` | **[§1.2](SDD/030_SDD_skills.md)<!--r316439777549-->** — 엔진이 어디 살든 인자로 받는다 |  |
-| [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `040_SDD_documentation_system` | **[§3.10](SDD/040_SDD_documentation_system.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
-| [SR-68]<!--r932290108020--> 건너뜀에 이유 | `040_SDD_documentation_system` | **[§3.11](SDD/040_SDD_documentation_system.md)<!--r190707131827-->** | `check_all` — **미구현** |
-| [SR-69]<!--r422909862839--> 골격에 트리거 | `040_SDD_documentation_system` | **[§3.12](SDD/040_SDD_documentation_system.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
-| [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
-| [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
+| [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `040_SDD_documentation_system` | **[§3.10](SDD/040_SDD_documentation_system/031_seed.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
+| [SR-68]<!--r932290108020--> 건너뜀에 이유 | `040_SDD_documentation_system` | **[§3.11](SDD/040_SDD_documentation_system/031_seed.md)<!--r190707131827-->** | `check_all` — **미구현** |
+| [SR-69]<!--r422909862839--> 골격에 트리거 | `040_SDD_documentation_system` | **[§3.12](SDD/040_SDD_documentation_system/031_seed.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
+| [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system/033_absorb.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
+| [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system/033_absorb.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
 | [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `030_SDD_skills` | **[§5.1](SDD/030_SDD_skills.md)<!--r394192543430-->** | `doc-migrate` |
-| [SR-91]<!--r920698034488--> 규격버전 기록 | `040_SDD_documentation_system` | **[§3.15](SDD/040_SDD_documentation_system.md)<!--r816493811618-->** | 설정 파일의 버전 칸 · 「모름」 상태 |
-| [SR-92]<!--r928440498860--> 이행표 | `040_SDD_documentation_system` | **[§3.16](SDD/040_SDD_documentation_system.md)<!--r901636723580-->** | 이행표 생성기 · 빈 칸 대조 |
-| [SR-93]<!--r929525379669--> 구간 뽑기 | `040_SDD_documentation_system` | **[§3.17](SDD/040_SDD_documentation_system.md)<!--r557608713267-->** | 전순서 구간 추출 |
-| [SR-94]<!--r243804936609--> 원자성 | `040_SDD_documentation_system` | **[§3.18](SDD/040_SDD_documentation_system.md)<!--r534190083239-->** | 깨끗한 트리 전제 · 버전당 커밋 |
-| [SR-95]<!--r200851714892--> 견주기 | `040_SDD_documentation_system` | **[§3.19](SDD/040_SDD_documentation_system.md)<!--r580151477129-->** | 왕복 전제 검사의 확장 |
-| [SR-113]<!--r435547680294--> 갈린 것과 앞선 것 | `040_SDD_documentation_system` | **[§3.21](SDD/040_SDD_documentation_system.md)<!--r767947235580-->** | 합류 여부로 가른다 · 보내기만 연다 |
-| [SR-120]<!--r795137169398--> 이미 담긴 갈림 | `040_SDD_documentation_system` | **[§3.22](SDD/040_SDD_documentation_system.md)<!--r137970784710-->** | 담김 판정 · 합류 뒤 트리 확인 |
-| [SR-121]<!--r609022699875--> 보낸 뒤 기준점 | `040_SDD_documentation_system` | **[§3.23](SDD/040_SDD_documentation_system.md)<!--r417703353842-->** | 보내기 성공 뒤 split 결과 잇기 |
-| [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 |
-| [SR-127]<!--r798796758984--> 생성물의 갱신일 | `040_SDD_documentation_system` | **[§3.25](SDD/040_SDD_documentation_system.md)<!--r148718067014-->** | 공통 갱신일 쓰기 — 대상은 생성기 전부 |
-| [SR-130]<!--r676400006624--> 생성물의 머리 | `040_SDD_documentation_system` | **[§3.26](SDD/040_SDD_documentation_system.md)<!--r149924754519-->** | 머리 이어받기 공용 함수 · 공용 저장소 찾기 |
-| [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
+| [SR-91]<!--r920698034488--> 규격버전 기록 | `040_SDD_documentation_system` | **[§3.15](SDD/040_SDD_documentation_system/032_edition.md)<!--r816493811618-->** | 설정 파일의 버전 칸 · 「모름」 상태 |
+| [SR-92]<!--r928440498860--> 이행표 | `040_SDD_documentation_system` | **[§3.16](SDD/040_SDD_documentation_system/032_edition.md)<!--r901636723580-->** | 이행표 생성기 · 빈 칸 대조 |
+| [SR-93]<!--r929525379669--> 구간 뽑기 | `040_SDD_documentation_system` | **[§3.17](SDD/040_SDD_documentation_system/032_edition.md)<!--r557608713267-->** | 전순서 구간 추출 |
+| [SR-94]<!--r243804936609--> 원자성 | `040_SDD_documentation_system` | **[§3.18](SDD/040_SDD_documentation_system/032_edition.md)<!--r534190083239-->** | 깨끗한 트리 전제 · 버전당 커밋 |
+| [SR-95]<!--r200851714892--> 견주기 | `040_SDD_documentation_system` | **[§3.19](SDD/040_SDD_documentation_system/032_edition.md)<!--r580151477129-->** | 왕복 전제 검사의 확장 |
+| [SR-113]<!--r435547680294--> 갈린 것과 앞선 것 | `040_SDD_documentation_system` | **[§3.21](SDD/040_SDD_documentation_system/033_absorb.md)<!--r767947235580-->** | 합류 여부로 가른다 · 보내기만 연다 |
+| [SR-120]<!--r795137169398--> 이미 담긴 갈림 | `040_SDD_documentation_system` | **[§3.22](SDD/040_SDD_documentation_system/033_absorb.md)<!--r137970784710-->** | 담김 판정 · 합류 뒤 트리 확인 |
+| [SR-121]<!--r609022699875--> 보낸 뒤 기준점 | `040_SDD_documentation_system` | **[§3.23](SDD/040_SDD_documentation_system/033_absorb.md)<!--r417703353842-->** | 보내기 성공 뒤 split 결과 잇기 |
+| [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 |
+| [SR-127]<!--r798796758984--> 생성물의 갱신일 | `040_SDD_documentation_system` | **[§3.25](SDD/040_SDD_documentation_system/034_generated.md)<!--r148718067014-->** | 공통 갱신일 쓰기 — 대상은 생성기 전부 |
+| [SR-130]<!--r676400006624--> 생성물의 머리 | `040_SDD_documentation_system` | **[§3.26](SDD/040_SDD_documentation_system/034_generated.md)<!--r149924754519-->** | 머리 이어받기 공용 함수 · 공용 저장소 찾기 |
+| [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool/110_external.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `020_SDD_rule_monitoring` | **[§20.3.1](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r244029596230-->** | `검사 R3` · `검사 D37` 의 네 층 |
-| [SR-109]<!--r807820605152--> 판 올림 판정 기준 | `040_SDD_documentation_system` | **[§3.20](SDD/040_SDD_documentation_system.md)<!--r248439000725-->** | 체계 §13 이 기준을 갖는다 |
+| [SR-109]<!--r807820605152--> 판 올림 판정 기준 | `040_SDD_documentation_system` | **[§3.20](SDD/040_SDD_documentation_system/032_edition.md)<!--r248439000725-->** | 체계 §13 이 기준을 갖는다 |
 | [SR-110]<!--r775485948922--> 판 올림 환기 | `020_SDD_rule_monitoring` | **[§4.3](SDD/020_SDD_rule_monitoring.md)<!--r983605047019-->** | 작업 마감에 변경 계약이 묻는다 |
-| `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |
-| `SR-55`(표기 2종) · `DD-DS-07` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->** |  |
-| `SR-56`(사람 입력·왕복) · `DD-DS-08` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |
-| `SR-57`(별명만 갱신) · `DD-DS-09` | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->** |  |
-| `SR-107`(파생의 방향) | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool.md)<!--r153229120598-->**·**[§12](SDD/050_SDD_tag_tool.md)<!--r675280059343-->** | 별명 파생 · 이행 |
-| `SR-108`(파생의 범위) | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool.md)<!--r559592855795-->** | 파일 참조의 표시 글자 보존 |
-| `SR-58`(모드 분리) · `DD-DS-10` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool.md)<!--r525482671308-->** |  |
-| `SR-59`(후보·판별) · `DD-DS-11` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool.md)<!--r525482671308-->** |  |
-| `SR-60`(대상 두 갈래) · `DD-DS-06` | `050_SDD_tag_tool` | **[§3](SDD/050_SDD_tag_tool.md)<!--r660463774686-->** |  |
-| `SR-55`(표기 2종) · [체계 §5.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool.md)<!--r559592855795-->** |  |
-| `SR-55`(표기 2종)의 **금지** · [체계 §5.3.1]<!--r813540782699--> 「중첩형」 | `050_SDD_tag_tool` | **[§7](SDD/050_SDD_tag_tool.md)<!--r991805385003-->** |  |
-| `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool.md)<!--r525482671308-->**·**[§6](SDD/050_SDD_tag_tool.md)<!--r559592855795-->** |  |
-| `SR-81`(닻을 받아들인다) · `SR-82`(갈린 것이 드러난다) · `SR-83`(하나로 되돌린다) | `050_SDD_tag_tool` | **[§10](SDD/050_SDD_tag_tool.md)<!--r756793678699-->** | 다중 닻 규격 · 알림 · 접기 모드 |
-| `SR-84`(규격 저장소 포함) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 규격 사전 직접 조회 |
-| `SR-85`(module 사전 존재) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 루트마다 심기 |
-| `SR-86`(밖의 것만 캐시) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 항목 단위 판정 |
-| `SR-87`(이 루트가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 1층이 이긴다 |
-| `SR-88`(형제 루트가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 루트 목록이 범위다 |
-| `SR-89`(규격 저장소가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 설정 자리가 없다 |
-| `SR-90`(캐시는 조회만) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool.md)<!--r672172461866-->** | 갱신 재료가 아니다 |
+| `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
+| `SR-55`(표기 2종) · `DD-DS-07` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->** |  |
+| `SR-56`(사람 입력·왕복) · `DD-DS-08` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
+| `SR-57`(별명만 갱신) · `DD-DS-09` | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
+| `SR-107`(파생의 방향) | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->**·**[§12](SDD/050_SDD_tag_tool/120_rollout.md)<!--r675280059343-->** | 별명 파생 · 이행 |
+| `SR-108`(파생의 범위) | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** | 파일 참조의 표시 글자 보존 |
+| `SR-58`(모드 분리) · `DD-DS-10` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->** |  |
+| `SR-59`(후보·판별) · `DD-DS-11` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->** |  |
+| `SR-60`(대상 두 갈래) · `DD-DS-06` | `050_SDD_tag_tool` | **[§3](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r660463774686-->** |  |
+| `SR-55`(표기 2종) · [체계 §5.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** |  |
+| `SR-55`(표기 2종)의 **금지** · [체계 §5.3.1]<!--r813540782699--> 「중첩형」 | `050_SDD_tag_tool` | **[§7](SDD/050_SDD_tag_tool/070_notation.md)<!--r991805385003-->** |  |
+| `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->**·**[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** |  |
+| `SR-81`(닻을 받아들인다) · `SR-82`(갈린 것이 드러난다) · `SR-83`(하나로 되돌린다) | `050_SDD_tag_tool` | **[§10](SDD/050_SDD_tag_tool/100_anchor_alias.md)<!--r756793678699-->** | 다중 닻 규격 · 알림 · 접기 모드 |
+| `SR-84`(규격 저장소 포함) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 규격 사전 직접 조회 |
+| `SR-85`(module 사전 존재) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 루트마다 심기 |
+| `SR-86`(밖의 것만 캐시) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 항목 단위 판정 |
+| `SR-87`(이 루트가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 1층이 이긴다 |
+| `SR-88`(형제 루트가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 루트 목록이 범위다 |
+| `SR-89`(규격 저장소가 재료) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 설정 자리가 없다 |
+| `SR-90`(캐시는 조회만) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 갱신 재료가 아니다 |
 | [SR-96]<!--r867273117757--> script 가 참조한 이름 · [SR-97]<!--r469274701523--> 「없음」 세 갈래 · [SR-98]<!--r544005793947--> 추측 금지 | `020_SDD_rule_monitoring` | **[§14](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545-->** | `검사 D41`~`D45`(예정) |
 | [SR-99]<!--r716963547236--> 밀린 판을 알린다 | `020_SDD_rule_monitoring` | **[§5.8](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r416328829223-->**·**[§5.2](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r557300615566-->** | `검사 D46` — Phase 208 · 기준선 밖 |
 | [SR-122]<!--r747599549951--> 정의처의 닻을 알린다 · [SR-123]<!--r886363611705--> 인용의 참조 Tag 를 알린다 | `020_SDD_rule_monitoring` | **[§13.13](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r104840435013-->** | `DD-RM-54` |
@@ -281,8 +281,8 @@ tag: t180225282494
 | [SR-105]<!--r554094902454--> skill 도 Tag 층에 든다 · [SR-106]<!--r149034712051--> 결손을 알린다 | `020_SDD_rule_monitoring` | **[§16](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515-->** | 닻 자리 · 사본 변환 · 검사 `D47` |
 | [SR-115]<!--r674483923313--> 평문 절 참조를 알린다 · [SR-116]<!--r331462395426--> 쓴 그 작업 안에서 | `020_SDD_rule_monitoring` | **[§19](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554-->** · **[§19.7](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r247489389278-->** | 한 판독기 · 검사 `R2`·`D22` 읽기 확장 · 새로 쓴 줄 되먹임 |
 | [SR-118]<!--r253011835071--> 소스 주석의 평문 절 참조를 알린다 · [SR-119]<!--r150145352779--> 쓴 그 작업 안에서 · [SR-60]<!--r482523573845--> 죽은 참조를 적은 꼴과 무관하게 | `020_SDD_rule_monitoring` | **[§20](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r118656983546-->** · **[§20.7](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r840607828503-->** | 같은 판독기의 소스 입구 · 주석과 출력 문자열 가르기 · 검사 `D52` · `hook H2` 의 소스 받기 |
-| [SR-117]<!--r880017059444--> 자기 절 참조는 앞머리 없이 | `050_SDD_tag_tool` | **[§13](SDD/050_SDD_tag_tool.md)<!--r155865516680-->** | 참조 별명 맞추기의 한 갈래 · 대조도 같은 갈래 |
-| [SR-124]<!--r865187812113--> 번호 하나로 절을 연다 | `050_SDD_tag_tool` | **[§14](SDD/050_SDD_tag_tool.md)<!--r166118996311-->** | 조회 모드 — 본문과 이웃 |
+| [SR-117]<!--r880017059444--> 자기 절 참조는 앞머리 없이 | `050_SDD_tag_tool` | **[§13](SDD/050_SDD_tag_tool/100_anchor_alias.md)<!--r155865516680-->** | 참조 별명 맞추기의 한 갈래 · 대조도 같은 갈래 |
+| [SR-124]<!--r865187812113--> 번호 하나로 절을 연다 | `050_SDD_tag_tool` | **[§14](SDD/050_SDD_tag_tool/140_context.md)<!--r166118996311-->** | 조회 모드 — 본문과 이웃 |
 | [SR-111]<!--r581879800610--> 규격이 든 예시가 그 규격을 통과한다 | `020_SDD_rule_monitoring` | **[§17](SDD/020_SDD_rule_monitoring/170_spec_example.md)<!--r242861919969-->** | 검사 `D49` |
 | [SR-112]<!--r619101777141--> 감시는 채택한 harness 전부에서 돈다 | `020_SDD_rule_monitoring` | **[§18](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288-->** | 어댑터 셋 · 못 하는 것은 `SyRS §4.1` |
 | [SR-80]<!--r346598904280--> 표지 사전이 실물과 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.7](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267-->** | 검사 `D51` — 후보 제안형 |

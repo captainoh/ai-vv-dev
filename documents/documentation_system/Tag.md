@@ -498,6 +498,7 @@ tag: t185390181258
 | Q-312 | `746099740228` | Q-312 |  | 수동 | [entry_2026-10-21_flat_feature.md](../Project_Task/completed_601_630/entry_2026-10-21_flat_feature.md) | (파일) | 5 |
 | Q-313 | `969796281631` | Q-313 |  | 수동 | [entry_2026-10-21_seed_changelog_date.md](../Project_Task/completed_601_630/entry_2026-10-21_seed_changelog_date.md) | (파일) | 7 |
 | Q-314 | `597304586311` | Q-314 |  | 수동 | [entry_2026-10-21_seed_keyed_links.md](../Project_Task/completed_601_630/entry_2026-10-21_seed_keyed_links.md) | (파일) | 8 |
+| Q-315 | `588404142087` | Q-315 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
@@ -3340,7 +3341,7 @@ tag: t185390181258
 | work_task | `867871787573` |  |  | 수동 | [work_task.md](../Works/adapters_feature/work_task.md) | (파일) | 2 |
 | work_task | `872630238862` |  |  | 수동 | [work_task.md](../Works/antigravity_hook_port/work_task.md) | (파일) | 3 |
 | work_task | `876541535258` |  |  | 수동 | [work_task.md](../Works/closed_queue_row_widened/work_task.md) | (파일) | 1 |
-| work_task | `877571168801` |  |  | 수동 | [work_task.md](../Works/syrs_split/work_task.md) | (파일) | 3 |
+| work_task | `877571168801` |  |  | 수동 | [work_task.md](../Works/syrs_split/work_task.md) | (파일) | 4 |
 | work_task | `878316000226` |  |  | 수동 | [work_task.md](../Works/ref_marks_gap_and_stock/work_task.md) | (파일) | 1 |
 | work_task | `882243522054` |  |  | 수동 | [work_task.md](../Works/crlf_write_fix/work_task.md) | (파일) | 4 |
 | work_task | `884101526667` |  |  | 수동 | [work_task.md](../Works/alias_length_cap/work_task.md) | (파일) | 2 |

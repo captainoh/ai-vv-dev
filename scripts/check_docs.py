@@ -2816,6 +2816,51 @@ def _syrs_head(line: str) -> tuple[str, bool] | None:
     return (m.group(2), bool(m.group(1))) if m else None
 
 
+# ── SyRS 는 «진입 파일 + 조각» 이다 ([DD-RM-58]<!--r631566135488--> · 2026-10-22) ─────────
+#   🔴 요구를 읽는 자리가 저마다 진입점을 찾지 않는다 — 한 자리가 빠지면 그 검사만 조용히 꺼진다.
+def syrs_entry(root: Path, docs_dir: Path) -> Doc | None:
+    """SyRS 진입 파일 — `SyRS/` 의 `file` 진입점, 없으면 그 폴더에서 `directory` 를 선언한 `syrs`.
+
+    🔴 층 폴더의 진입점만 보지 않는다 — 나누면 진입 파일이 `directory` 를 선언해
+       `SyRS/` 의 `file` 진입점이 없어진다. 그러면 요구를 읽는 검사가 «오류 없이» 빈다.
+    """
+    layer = docs_dir / "SyRS"
+    ents = entry_dirs(root, docs_dir)
+    if layer in ents:
+        return ents[layer]
+    for d in sorted(ents):
+        doc = ents[d]
+        if (d.parent == layer and (root / doc.rel).parent == layer
+                and (doc.frontmatter.get("type") or "").strip() == "syrs"):
+            return doc
+    return None
+
+
+def syrs_docs(root: Path, docs_dir: Path) -> list:
+    """그 SyRS 를 이루는 문서 — 진입 파일 + `directory` 면 짝 폴더의 `type: syrs` 조각(이름순).
+
+    🔴 이어 붙이지 않고 «문서마다» 돌려준다 — 진입 파일에 `§4` 이하가 남아,
+       이어 붙이면 «`§4` 에서 멈춘다» 는 경계가 뒤의 조각을 통째로 가린다.
+    """
+    entry = syrs_entry(root, docs_dir)
+    if entry is None:
+        return []
+    out = [entry]
+    if (entry.frontmatter.get("entrypoint") or "").strip() != "directory":
+        return out
+    f = root / entry.rel
+    for g in sorted((f.parent / f.name[:-3]).rglob("*.md")):
+        if CACHE_DIR in g.parts:
+            continue
+        try:
+            doc = load(g, root)
+        except Exception:
+            continue
+        if (doc.frontmatter.get("type") or "").strip() == "syrs":
+            out.append(doc)
+    return out
+
+
 def _boundary_reqs(root: Path, docs_dir: Path) -> set:
     """`boundary` 요구 — 설계·시험이 없는 것이 «정상» 이다 ([SDD_RM §10.2]<!--r819891945824-->).
 
@@ -2831,11 +2876,18 @@ def _boundary_reqs(root: Path, docs_dir: Path) -> set:
     # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
     #    종전에는 `SyRS/SyRS.md` 를 박아 두어, 이름을 바꾸면 이 함수가
     #    «빈 집합» 을 내고 `검사 D25` 가 `boundary` 요구를 오탐으로 짚었다.
-    entry = entry_dirs(root, docs_dir).get(docs_dir / "SyRS")
-    if entry is None:
-        return out
+    # 🔴 문서마다 «절 밖» 에서 시작한다 ([DD-RM-58]<!--r631566135488-->) — 이어 읽으면
+    #    앞 문서의 절 상태가 다음 조각으로 샌다.
+    for doc in syrs_docs(root, docs_dir):
+        out |= _boundary_in(doc.lines)
+    return out
+
+
+def _boundary_in(lines: list) -> set:
+    """한 문서의 `boundary` 정의 — `_boundary_reqs` 가 문서마다 부른다."""
+    out: set = set()
     inside = False
-    for line in entry.lines:
+    for line in lines:
         # 🔴 요구 소제목은 «절 제목이 아니다» — 여기서 걸러 내지 않으면
         #    `### SR-20 …` 이 `inside` 를 꺼 버려 boundary 가 통째로 빈다.
         if line.startswith("##") and _syrs_head(line) is None:
@@ -3354,28 +3406,29 @@ def _live_reqs(root: Path, docs_dir: Path) -> list:
     """`SyRS §1~§3` 의 «살아 있는» 요구 — 철회(취소선)는 뺀다.
 
     🔴 절 경계로 자른다 — `§5` 충족 현황에도 첫 칸이 `SR-` 인 표가 있어
-       문서 전체를 훑으면 그쪽이 섞인다. 경계를 못 찾으면 «빈 목록» 을 낸다
+       문서 전체를 훑으면 그쪽이 섞인다. 진입 파일에서 요구 절을 못 찾으면 «빈 목록» 을 낸다
        (넓게 잡아 오탐을 내느니 조용한 편이 낫다 · SR-28 의 경계).
+    🔴 문서마다 따로 읽는다 ([DD-RM-58]<!--r631566135488-->) — 진입 파일은 첫 절 제목 «앞» 을
+       절 밖으로, 조각은 **요구 절 안** 으로 본다. 요구 묶음만 받은 조각은 절 제목이 없다.
     """
     # 🔴 진입점은 «선언» 이 정한다 (2026-09-06) — 이름을 박으면 개명이 검사를 끈다.
-    f = (lambda e: (root / e.rel) if e else None)(entry_dirs(root, docs_dir).get(docs_dir / "SyRS"))
-    if f is None or not f.is_file():
-        return []
-    doc = load(f, root)
-    lo = hi = None
-    for i, line in enumerate(doc.lines):
-        m = SYRS_REQ_SEC.match(line)
-        if not m:
-            continue
-        if m.group(1) == "1" and lo is None:
-            lo = i
-        elif lo is not None and int(m.group(1)) >= 4:
-            hi = i
-            break
-    if lo is None:
-        return []
+    docs = syrs_docs(root, docs_dir)
+    out: list = []
+    for doc in docs:
+        out += _live_in(doc.lines, inside=doc is not docs[0])
+    return out
+
+
+def _live_in(lines: list, inside: bool) -> list:
+    """한 문서의 살아 있는 요구 — `## 1`~`## 3` 안만 센다. `## 0` · `## 4` 이하는 밖이다."""
     out = []
-    for line in doc.lines[lo:hi or len(doc.lines)]:
+    for line in lines:
+        m = SYRS_REQ_SEC.match(line)
+        if m:
+            inside = 1 <= int(m.group(1)) <= 3
+            continue
+        if not inside:
+            continue
         got = _syrs_head(line)               # 소제목 꼴 (체계 v8.193)
         if got:
             if not got[1]:                   # 철회 — 지우지 않고 남긴 것이다
@@ -3449,7 +3502,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     if scen:
         # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
         #    박아 두면 개명이 이 검사를 «오류 없이» 끈다.
-        syrs = entry_dirs(root, docs_dir).get(docs_dir / "SyRS")
+        syrs = syrs_entry(root, docs_dir)
         taken = (upper_of(syrs, ("OC-",), root, docs_dir.name)
                  if syrs is not None else set())
         if taken:                                # 이행표가 없으면 `D10` 의 몫이다
@@ -3472,7 +3525,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     boundary = _boundary_reqs(root, docs_dir)
     dead = [r for r in dict.fromkeys(reqs) if r not in covered and r not in boundary]
     if dead:
-        sy = entry_dirs(root, docs_dir).get(docs_dir / "SyRS")
+        sy = syrs_entry(root, docs_dir)
         out.append(Finding("D25", sy.rel if sy else "documents/SyRS", 1,
                            f"어느 설계의 이행표에도 없는 요구 {len(dead)}건: {' · '.join(dead)}",
                            "그 요구를 받는 설계 절을 이행표에 적는다 — 없으면 설계부터 "
@@ -3527,10 +3580,8 @@ DD_DECL = re.compile(r"DD-[A-Z]+-\d+")
 def _known_ids(root: Path, docs_dir: Path) -> dict:
     """추적 ID 의 «정의처» 를 모은다 — 접두별 집합."""
     out = {"OC-": set(_scenarios(root, docs_dir)), "SR-": set(), "DD-": set()}
-    # 🔴 진입점은 «선언» 이 정한다 (2026-09-06)
-    f = (lambda e: (root / e.rel) if e else None)(entry_dirs(root, docs_dir).get(docs_dir / "SyRS"))
-    if f is not None and f.is_file():
-        doc = load(f, root)
+    # 🔴 진입점은 «선언» 이 정한다 (2026-09-06) · 진입 파일과 조각이 «모두» 정의처다 ([DD-RM-58]<!--r631566135488-->)
+    for doc in syrs_docs(root, docs_dir):
         for i, line in enumerate(doc.lines):
             if doc.in_fence[i]:
                 continue

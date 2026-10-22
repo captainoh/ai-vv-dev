@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-21
+updated: 2026-10-22
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-22 | `v8.256` | [`SyRS` 도 «폴더가 된 문서» 로 나눌 수 있다](Changelog/change_log_2026-10-22_v8.256_syrs_folder_document.md)<!--r494510046282--> | 050_format.md 의 [type목록]<!--r227778700382--> 아래 메모(신설) · `check_docs.py` 의 SyRS 판독기 다섯 자리 · `gen_traceability.py` 의 `SyRS` 단 |
 | 2026-10-21 | `v8.255` | [사슬 집계가 소제목 꼴 `MRS` 를 세고, 그것을 받은 운용을 4.0 선언에서 거둔다](Changelog/change_log_2026-10-21_v8.255_mrs_heading_chain.md)<!--r707234633342--> | 041_chain.md 의 [이행표]<!--r399211200371--> 「자리」 행과 «4.0 의 꼴» 행(신설) · `check_docs.py` 의 선언 판독기 · `gen_traceability.py` 의 `MRS` 단 |
 | 2026-10-14 | `v8.254` | [SDD 의 «코드에서 뽑은 칸» 은 코드에 대조해 쓰고, 대조할 수 있는 계약은 시험으로 옮긴다](Changelog/change_log_2026-10-14_v8.254_sdd_code_derived_cells.md)<!--r497170308811--> | 041_chain.md 의 [SDD칸갈래]<!--r215725026362-->(신설 — [SDD본문]<!--r210782629101--> 안) · templates.md 「SDD_sub」 의 동작 · 데이터 소유 칸 · 980_glossary.md 두 행 · `doc-sdd` skill 의 판정 순서 넷째 걸음과 «사람만 잡는 자리» 한 항목 |
 | 2026-10-14 | `v8.253` | [SDD 본문 칸을 정본에 두고 «해당할 때만 쓰는 칸» 을 더한다 (동작 · 데이터 소유 · 코드 자리)](Changelog/change_log_2026-10-14_v8.253_sdd_body_cells.md)<!--r597623377233--> | 041_chain.md 의 [SDD본문]<!--r210782629101-->(신설)과 [SDD분리]<!--r750361799249--> 의 `SDD_sub` «담는 것» 행 · templates.md 의 「SDD_sub」(신설) · 980_glossary.md 세 행 · `doc-sdd` skill 의 «본문 — 무엇을 담나» 절과 «사람만 잡는 자리» 세 항목 |

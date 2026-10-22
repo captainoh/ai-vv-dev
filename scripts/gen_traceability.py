@@ -65,7 +65,7 @@ def collect(root: Path, docs: Path) -> dict:
     if scen:
         items["OCD"] = list(dict.fromkeys(scen))
 
-    syrs = C.entry_dirs(root, docs).get(docs / "SyRS")
+    syrs = C.syrs_entry(root, docs)          # 나눈 SyRS 도 찾는다([DD-RM-58]<!--r631566135488-->)
     if syrs is not None:
         items["SyRS"] = list(dict.fromkeys(C._live_reqs(root, docs)))
         # 🔴 선언은 `Traceability.md` §4 가 갖는다 — 없으면 옛 자리(병행 수용)

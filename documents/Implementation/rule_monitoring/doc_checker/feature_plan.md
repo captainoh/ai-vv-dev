@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-21
+updated: 2026-10-22
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-22 (2차)** — [Phase 255](feature_task/phase_255.md)<!--r341926791122--> 를 닫았다 — `syrs_entry()` · `syrs_docs()` 를 두고 요구를 읽는 다섯 자리를 그리로 모았다. 한 파일과 나눈 SyRS 가 같은 답을 내는지 시험이 지킨다. 판 `v8.256`(이행 없음)
 
 - **2026-10-22** — [Phase 255](feature_task/phase_255.md)<!--r341926791122--> 를 열었다 — 앞 문서화 · 설계. 요구를 읽는 다섯 자리가 SyRS 를 «진입 파일 + 조각» 으로 읽게 한다(`DD-RM-58` · `implements` 에 더했다). 조율형 [`syrs_split`](../../../Works/syrs_split/work_plan.md)<!--r665799724490--> 의 Phase B 다
 

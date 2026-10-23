@@ -77,17 +77,19 @@ class TestScopeMarkIsAdvisory(unittest.TestCase):
 
 
 class TestOcdMatchesTheSkill(unittest.TestCase):
-    """운용이 skill 과 같은 말을 하는가 — 층이 갈리면 어느 것이 참인지 모른다."""
+    """운용이 작업공간 기본값을 따르는가 — 층이 갈리면 어느 것이 참인지 모른다 (2026-10-23)."""
 
     def test_flow_nine_no_longer_says_only_a_person(self):
         self.assertNotIn("9. 사람이 **그 버전 하나만** 커밋한다", OCD)
 
-    def test_flow_nine_delegates(self):
-        self.assertIn("이 시나리오에서는 AI 가 커밋한다", OCD)
+    def test_flow_nine_follows_the_default(self):
+        """🔴 흐름 자체를 본다 — 옛 문구는 변경이력이 인용해 남아 있어 그것으로는 못 잰다."""
+        self.assertIn("9. AI 가 **그 버전 하나만** 커밋한다", OCD)
 
-    def test_deviation_covers_scope_leak(self):
-        """위임 구간 «밖» 에서 커밋하는 실패가 적혀 있나."""
-        self.assertIn("위임 구간 «밖»", OCD)
+    def test_push_once_after_the_run(self):
+        """push 는 구간을 다 밟은 «뒤» 한 번이다 — 판마다 하면 실패한 판이 원격에 남는다."""
+        self.assertIn("12. AI 가 원격을 먼저 확인하고 push 한다", OCD)
+        self.assertIn("판마다 push 하면", OCD)
 
     def test_deviation_covers_absent_human(self):
         """사람이 자리를 비우는 실패 — 검사가 판단을 대신하지 않는다."""

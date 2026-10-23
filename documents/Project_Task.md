@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| Git 작업(commit · push · pull)을 AI 가 맡는 것을 기본값으로 바꾼다 — 사슬 문서는 사람 검토 뒤 | 운용 · 검토 대기 | [진척](Works/git_ai_default/work_task.md)<!--r976235909191--> |
+| Git 작업(commit · push · pull)을 AI 가 맡는 것을 기본값으로 바꾼다 — 사슬 문서는 사람 검토 뒤 | 시험 먼저 | [진척](Works/git_ai_default/work_task.md)<!--r976235909191--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

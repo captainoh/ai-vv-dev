@@ -255,7 +255,7 @@ tag: t299259570106
 | DD-DS-18 | `816493811618` | DD-DS-18 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.15 규격버전은 «이미 있는 설정 파일» 에 적는다 — … | 17 |
 | DD-DS-19 | `901636723580` | DD-DS-19 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.16 이행표의 줄은 «변경로그» 에서 기계가 세운다 — … | 7 |
 | DD-DS-20 | `557608713267` | DD-DS-20 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.17 구간은 «번호 순서» 만으로 뽑는다 — (DD-DS… | 4 |
-| DD-DS-21 | `534190083239` | DD-DS-21 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.18 원자성은 git 이 갖는다 — (DD-DS-21) | 4 |
+| DD-DS-21 | `534190083239` | DD-DS-21 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.18 원자성은 git 이 갖는다 — (DD-DS-21) | 6 |
 | DD-DS-22 | `580151477129` | DD-DS-22 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.19 견주기는 왕복 «앞» 에 서고 멈추기만 한다 — (… | 13 |
 | DD-DS-23 | `248439000725` | DD-DS-23 |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | 3.20 판을 올릴지는 «규격» 이 정한다 — (DD-DS-… | 1 |
 | DD-DS-24 | `767947235580` | DD-DS-24 |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | 3.21 «왜 다른가» 는 합류가 필요한지로 가른다 — (D… | 12 |
@@ -767,7 +767,7 @@ tag: t299259570106
 | WP-29 | `890902799592` | WP-29 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` | WP-3.1 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 17 |
 | WP-3.10 | `775322864441` | WP-3.10 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-3.11 | `251911173712` | WP-3.11 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 43 |
+| WP-3.11 | `251911173712` | WP-3.11 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 45 |
 | WP-3.2 | `497227328934` | WP-3.2 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
 | WP-3.3 | `842229349227` | WP-3.3 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.4 | `925927900801` | WP-3.4 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
@@ -2855,7 +2855,7 @@ tag: t299259570106
 | work_plan | `436074584549` |  |  | 수동 | [work_plan.md](Works/indented_definition_anchor/work_plan.md) | (파일) | 3 |
 | work_plan | `438782385948` |  |  | 수동 | [work_plan.md](Works/skeleton_walkthrough_check/work_plan.md) | (파일) | 3 |
 | work_plan | `439171541243` |  |  | 수동 | [work_plan.md](Works/header_row_impl_family/work_plan.md) | (파일) | 6 |
-| work_plan | `443226902065` |  |  | 수동 | [work_plan.md](Works/git_ai_default/work_plan.md) | (파일) | 3 |
+| work_plan | `443226902065` |  |  | 수동 | [work_plan.md](Works/git_ai_default/work_plan.md) | (파일) | 5 |
 | work_plan | `443507130947` |  |  | 수동 | [work_plan.md](Works/section_ref_recurrence/work_plan.md) | (파일) | 3 |
 | work_plan | `447219781817` |  |  | 수동 | [work_plan.md](Works/queue_ref_volatility/work_plan.md) | (파일) | 1 |
 | work_plan | `450986077310` |  |  | 수동 | [work_plan.md](Works/naming_rule_and_rename/work_plan.md) | (파일) | 2 |

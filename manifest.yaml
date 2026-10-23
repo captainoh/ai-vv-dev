@@ -74,7 +74,7 @@ rules:
     handler: adapters/agent_md_to_codex_toml
     output_format: toml
     direction: one-way                      # SoT(agents/) → 파생물. 역방향 금지
-    generate_only: true                     # 개선 2.4: 산출물 '생성만'(자동 git 커밋 없음). 사용자 리뷰 후 커밋, CI가 diff-check
+    generate_only: true                     # 개선 2.4: 산출물 '생성만'(자동 git 커밋 없음). 리뷰 후 커밋, CI가 diff-check
     warn_header: true                       # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제(핸들러 계약)
 
   # [포맷 상이] Claude hook 선언(hooks/hooks.json) → Codex hook 선언(~/.codex/hooks.json).
@@ -90,7 +90,7 @@ rules:
     handler: adapters/claude_hooks_to_codex
     output_format: json
     direction: one-way                      # SoT(hooks/hooks.json) → 파생물. 역방향 금지
-    generate_only: true                     # 산출물 '생성만'. 사용자 리뷰 후 커밋
+    generate_only: true                     # 산출물 '생성만'. 리뷰 후 커밋
     warn_header: true                       # description 에 DO-NOT-EDIT 를 박는다(JSON 은 주석이 없다)
 
   # [포맷 상이] Claude hook 선언(hooks/hooks.json) → Antigravity hook 선언(~/.gemini/config/hooks.json).
@@ -106,7 +106,7 @@ rules:
     handler: adapters/claude_hooks_to_antigravity
     output_format: json
     direction: one-way                      # SoT(hooks/hooks.json) → 파생물. 역방향 금지
-    generate_only: true                     # 산출물 '생성만'. 사용자 리뷰 후 커밋
+    generate_only: true                     # 산출물 '생성만'. 리뷰 후 커밋
     warn_header: true                       # _comment 에 DO-NOT-EDIT 를 박는다(JSON 은 주석이 없다)
 
   # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존.

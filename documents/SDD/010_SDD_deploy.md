@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-26
+updated: 2026-10-23
 status: reviewed
 entrypoint: directory
 tag: t993724034032
@@ -222,7 +222,7 @@ rules:
     handler: adapters/agent_md_to_codex_toml
     output_format: toml
     direction: one-way               # SoT(agents/) → 파생물. 역방향 금지
-    generate_only: true              # 개선 2.4: 생성만(자동커밋 없음) → 사용자 리뷰 후 커밋, CI diff-check
+    generate_only: true              # 개선 2.4: 생성만(자동커밋 없음) → 리뷰 후 커밋, CI diff-check
     warn_header: true                # 개선 2.5: 산출물 최상단 DO-NOT-EDIT 헤더 강제
 
   # [단일파일 병합] 사용자 수기 내용과 마커 블록으로 공존
@@ -436,13 +436,14 @@ Codex·Antigravity 용 분기는 **일부러 없다** — 그 분기가 곧 [SR-
 
 ### 11.2 transform 산출물의 버전관리 정책
 
-**자동 커밋하지 않는다.**
+**배포기는 자동 커밋하지 않는다** — 생성만 한다.
 
 ```text
-빌드(생성) → git diff 리뷰 → 사용자 커밋 → CI 가 "SoT 재생성 결과 vs 커밋된 산출물" diff 검사
+빌드(생성) → git diff 리뷰 → 커밋 → CI 가 "SoT 재생성 결과 vs 커밋된 산출물" diff 검사
 ```
 
-- 근거는 작업 원칙 [WP-3.11]<!--r251911173712-->(커밋은 사람이 한다)과 **결정성 고정**이다 → [ADR-0004](../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.4
+- 근거는 **결정성 고정**이다 → [ADR-0004](../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.4
+- 커밋은 diff 를 리뷰한 «다음» 작업자가 한다 — 누가 하는지는 작업 원칙 [WP-3.11]<!--r251911173712--> 이 정하고 배포기는 정하지 않는다
 
 ---
 
@@ -668,6 +669,11 @@ bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘�
 ---
 
 ## 변경이력
+
+- **2026-10-23** — **§11.2 의 근거에서 «커밋은 사람이 한다» 를 걷었다** — 작업공간 기본값이 «Git 작업은 AI 가 한다» 로 바뀌었다.
+  배포기가 자동 커밋하지 않는 근거는 **결정성 고정** 하나로 두고, 누가 커밋하나는 작업 원칙 [WP-3.11]<!--r251911173712--> 에 맡겼다.
+  §4 의 manifest 발췌와 `manifest.yaml` 주석 셋에서 «사용자» 를 뺐다.
+  경위: [git_ai_default 계획서](../Works/git_ai_default/work_plan.md)<!--r443226902065-->
 
 - **2026-09-26 (4차)** — §13.6 에 **V10** 을 더했다 — [DD-TM-06]<!--r216361529123--> 를 적용한 뒤 Codex 세션 기록으로 쟀다. 여섯 저장소 통과 · `triangle_game` 은 추적 파일이라 빠진다.
 

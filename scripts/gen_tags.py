@@ -1120,6 +1120,23 @@ def keep_edit(pos: int, alias_spans: list, link_spans: list) -> bool:
     return not any(a <= pos < b for a, b in link_spans)   # (2) 남의 링크 «안» 이면 버린다
 
 
+def apply_order(edits: list) -> list:
+    """한 줄의 편집을 «적용 차례» 로 — 시작 자리 순 · 겹치면 바깥만 ([SDD_tag_tool §7.7]<!--r232566107945--> (3)).
+
+    🔴 편집은 갈래마다 따로 모여 순서가 없다 — 줄 세우지 않고 뒤에서부터 넣으면
+       앞 갈래의 뒤 자리 편집이 낡은 인덱스에 들어간다(2026-10-22 · triangle_game · Q-316).
+    🔴 겹치면 «바깥» 을 남긴다 — 시작이 앞선 것, 같으면 긴 것. 버린 안쪽은 다음 실행이 마저 맞춘다.
+    """
+    kept: list = []
+    end = -1
+    for e in sorted(edits, key=lambda e: (e[0], -e[1])):
+        if e[0] < end:
+            continue                       # 앞에 남긴 편집 «안» 에서 시작한다 — 겹침
+        kept.append(e)
+        end = max(end, e[1])
+    return kept
+
+
 def nest_count(line: str) -> int:
     """줄 하나의 «중첩 수» ([SDD_tag_tool §7.3]<!--r189460555860-->).
 
@@ -1293,8 +1310,11 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               if edits:
                   a_sp, l_sp = _alias_spans(line), link_text_spans(line)
                   edits = [e for e in edits if keep_edit(e[0], a_sp, l_sp)]
+              # 🔴 (3) 적용 — 줄 세운 «뒤» 뒤에서부터 넣는다([SDD_tag_tool §7.7]<!--r232566107945--> (3) · Q-316).
+              #    갈래마다 따로 모은 목록을 그대로 뒤집으면 인덱스가 밀려 링크가 조용히 깨진다.
+              edits = apply_order(edits)
               before = nest_count(line) if edits else 0
-              for a2, b2, rep in reversed(edits):   # 뒤에서부터 — 인덱스가 안 밀린다
+              for a2, b2, rep in reversed(edits):   # 시작 자리 순이라 뒤에서부터면 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
               # 🔴 (4) 사후 파악 — «없던 중첩» 이 생겼으면 그 줄을 통째로 되돌린다
               #    ([SDD_tag_tool §7.5]<!--r560702571938-->). 되돌리는 단위가 «줄» 인 것은 원본이 그 단위로만 남아서다.

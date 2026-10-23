@@ -1018,3 +1018,63 @@ def test_without_date_the_dictionary_gets_today(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"README.md": _README_T, "a.md": _BODY})
     assert _run(root).returncode == 0
     assert _updated(_dict_of(root)) == datetime.date.today().isoformat()
+
+
+# ── 한 줄의 고침 여럿 — 시작 자리 순으로 적용한다 ([SDD_tag_tool §7.7] (3) · Q-316) ──────────
+#   🔴 고침은 갈래마다 따로 모인다 — 줄 세우지 않고 뒤에서부터 넣으면 앞 갈래의 뒤 자리 고침이
+#      낡은 인덱스에 들어간다. 실사고(2026-10-22 · triangle_game): `[SDD_Ma../050_SDD_Match.mdch.md)`.
+#   🔴 오류 없이 지나간다 — 결과 «글자» 를 맞대야 잡힌다.
+
+KEYED_LINK = re.compile(r"\[[^\[\]]+\]\([^()\s]+\)<!--r\d{12}-->")
+
+
+def _one_line(tmp: Path, alias_in_anchor: str, alias_in_ref: str) -> Path:
+    """앞에 별명이 바뀔 참조, 뒤에 경로가 바뀔 링크 — 한 줄에 둘."""
+    return _repo(tmp, {
+        "SDD/tool.md": f"# 도구 {FILE_ANCHOR}{NL}",
+        "spec.md": f"# 규격{NL}{NL}## 2.1 안쪽 [{alias_in_anchor}]<!--t478213905566-->{NL}",
+        "Works/x/plan.md": (f"# 계획{NL}{NL}앞 [{alias_in_ref}]<!--r478213905566--> · "
+                            f"뒤 [tag_tool_design](../../WRONG.md){FILE_REF}{NL}"),
+    })
+
+
+def _plan(root: Path) -> str:
+    return (root / "documents" / "Works" / "x" / "plan.md").read_text(encoding="utf-8")
+
+
+def test_alias_growing_before_a_path_rewrite_keeps_the_link_whole(tmp_path: Path) -> None:
+    """실사고 꼴 — 앞 별명이 길어지고 뒤 링크 경로가 바뀐다."""
+    root = _one_line(tmp_path, "구성요소 목록", "짧")
+    _run(root, "--sync-refs")
+    got = _plan(root)
+    assert "[구성요소 목록]<!--r478213905566-->" in got, got
+    assert f"[tag_tool_design](../../SDD/tool.md){FILE_REF}" in got, got
+
+
+def test_alias_shrinking_before_a_path_rewrite_keeps_the_link_whole(tmp_path: Path) -> None:
+    """반대 방향 — 앞 별명이 짧아져도 뒤 경로가 제자리에 들어간다."""
+    root = _one_line(tmp_path, "구성", "아주 길게 틀린 별명")
+    _run(root, "--sync-refs")
+    got = _plan(root)
+    assert "[구성]<!--r478213905566-->" in got, got
+    assert f"[tag_tool_design](../../SDD/tool.md){FILE_REF}" in got, got
+
+
+def test_overlapping_edits_keep_the_link_whole_and_converge(tmp_path: Path) -> None:
+    """겹침 — 접두가 별명 밖인 옛 표기에서 별명과 경로가 함께 바뀐다. 바깥만 남기고 다음 실행이 마저 맞춘다.
+
+    🔴 접두형 갈래는 참조를 «통째로» 다시 쓰고, 경로 갈래는 그 «안» 의 경로를 고친다 — 두 편집이 겹친다.
+    """
+    root = _repo(tmp_path, {
+        "documentation_system/spec.md": f"# 규격{NL}{NL}### 3.7 절 {ANCHOR}{NL}",
+        "Works/x/plan.md": f"# 계획{NL}{NL}보기 체계 §9.9[구성](../../WRONG.md)<!--r478213905566--> 끝{NL}",
+    })
+    _run(root, "--sync-refs")
+    first = _plan(root)
+    assert KEYED_LINK.search(first), f"첫 실행에서 링크가 깨졌다: {first}"
+    _run(root, "--sync-refs")
+    second = _plan(root)
+    assert "(../../documentation_system/spec.md)<!--r478213905566-->" in second, second
+    assert "§9.9" not in second, second
+    _run(root, "--sync-refs")
+    assert _plan(root) == second, "두 번째 실행 뒤에는 더 바뀌는 것이 없어야 한다"

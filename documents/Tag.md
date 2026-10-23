@@ -514,6 +514,7 @@ tag: t299259570106
 | Q-314 | `597304586311` | Q-314 |  | 수동 | [entry_2026-10-21_seed_keyed_links.md](Project_Task/completed_601_630/entry_2026-10-21_seed_keyed_links.md) | (파일) | 8 |
 | Q-315 | `588404142087` | Q-315 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
 | Q-316 | `141519471582` | Q-316 |  | 수동 | [entry_2026-10-23_sync_refs_edit_order.md](Project_Task/completed_601_630/entry_2026-10-23_sync_refs_edit_order.md) | (파일) | 4 |
+| Q-317 | `938857646083` | Q-317 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-32 | `379384462100` | Q-32 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
@@ -2175,7 +2176,7 @@ tag: t299259570106
 | phase_50 | `277203391384` |  |  | 수동 | [phase_50.md](Implementation/tag_tool/gen_tags/feature_task/phase_50.md) | (파일) | 8 |
 | phase_50 | `413760082925` |  |  | 수동 | [phase_50.md](Implementation/rule_monitoring/hooks/feature_task/phase_50.md) | (파일) | 2 |
 | phase_51 | `205224110114` |  |  | 수동 | [phase_51.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_51.md) | (파일) | 2 |
-| phase_51 | `649329490451` |  |  | 수동 | [phase_51.md](Implementation/tag_tool/gen_tags/feature_task/phase_51.md) | (파일) | 4 |
+| phase_51 | `649329490451` |  |  | 수동 | [phase_51.md](Implementation/tag_tool/gen_tags/feature_task/phase_51.md) | (파일) | 7 |
 | phase_52 | `203090482504` |  |  | 수동 | [phase_52.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_52.md) | (파일) | 2 |
 | phase_53 | `239207831688` |  |  | 수동 | [phase_53.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_53.md) | (파일) | 1 |
 | phase_54 | `987847818020` |  |  | 수동 | [phase_54.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_54.md) | (파일) | 1 |
@@ -3555,7 +3556,7 @@ tag: t299259570106
 | 체계 §4.4 | `426141148480` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4 SDD — System Design Descripti… | 57 |
 | 체계 §4.4.0 | `606469517216` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.0 helper — 요구가 없는 기능의 자리 (v7.… | 19 |
 | 체계 §4.4.1 | `750361799249` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.1 `SDD_Top` / `SDD_sub` 분리 | 44 |
-| 체계 §4.4.2 | `399211200371` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 43 |
+| 체계 §4.4.2 | `399211200371` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 44 |
 | 체계 §4.5 | `942332757555` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.5 Implementation — 계획 (박제 해제) | 26 |
 | 체계 §4.6 | `707445536403` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.6 Implementation — 진척 (`feature… | 3 |
 | 체계 §4.7 | `864656717154` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.7 Integration Test — 계획과 결과 분리 | 2 |

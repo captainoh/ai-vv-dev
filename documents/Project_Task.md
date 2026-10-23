@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| `Project_Task` 의 변경이력 구역을 한 꼴로 맞춘다(`Q-319`) | 설계 · 검토 대기 | [Phase 180](Implementation/documentation_system/doc_rules/feature_task/phase_180.md)<!--r469879916833--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

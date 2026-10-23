@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `--sync-refs` 가 한 줄의 고침 여럿을 위치 순서로 적용하게 하고, 홀로 깨진 링크를 검사가 잡게 한다(`Q-316`) — 조율형 | Phase A(도구) 완료 · Phase B(검사) 설계 검토 대기 | [진척](Works/sync_refs_edit_order/work_task.md)<!--r667424750623--> |
+| `--sync-refs` 가 한 줄의 고침 여럿을 위치 순서로 적용하게 하고, 홀로 깨진 링크를 검사가 잡게 한다(`Q-316`) — 조율형 | Phase A(도구) · B(검사 · 판 `v8.257`) 완료 · Phase C(마감) 차례 | [진척](Works/sync_refs_edit_order/work_task.md)<!--r667424750623--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

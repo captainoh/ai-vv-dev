@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-22
+updated: 2026-10-23
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-23 | `v8.257` | [`검사 D15` 가 «홀로 깨진 링크» 도 잡는다](Changelog/change_log_2026-10-23_v8.257_d15_lone_broken_link.md)<!--r694820458916--> | `check_docs.py` 의 `검사 D15` 판정 2 — 설계 [DD-RM-19]<!--r847302615594--> · `gen_tags.py` 의 `--sync-refs` 적용 차례 — 설계 [SDD_tag_tool §7.7]<!--r232566107945--> |
 | 2026-10-22 | `v8.256` | [`SyRS` 도 «폴더가 된 문서» 로 나눌 수 있다](Changelog/change_log_2026-10-22_v8.256_syrs_folder_document.md)<!--r494510046282--> | 050_format.md 의 [type목록]<!--r227778700382--> 아래 메모(신설) · `check_docs.py` 의 SyRS 판독기 다섯 자리 · `gen_traceability.py` 의 `SyRS` 단 |
 | 2026-10-21 | `v8.255` | [사슬 집계가 소제목 꼴 `MRS` 를 세고, 그것을 받은 운용을 4.0 선언에서 거둔다](Changelog/change_log_2026-10-21_v8.255_mrs_heading_chain.md)<!--r707234633342--> | 041_chain.md 의 [이행표]<!--r399211200371--> 「자리」 행과 «4.0 의 꼴» 행(신설) · `check_docs.py` 의 선언 판독기 · `gen_traceability.py` 의 `MRS` 단 |
 | 2026-10-14 | `v8.254` | [SDD 의 «코드에서 뽑은 칸» 은 코드에 대조해 쓰고, 대조할 수 있는 계약은 시험으로 옮긴다](Changelog/change_log_2026-10-14_v8.254_sdd_code_derived_cells.md)<!--r497170308811--> | 041_chain.md 의 [SDD칸갈래]<!--r215725026362-->(신설 — [SDD본문]<!--r210782629101--> 안) · templates.md 「SDD_sub」 의 동작 · 데이터 소유 칸 · 980_glossary.md 두 행 · `doc-sdd` skill 의 판정 순서 넷째 걸음과 «사람만 잡는 자리» 한 항목 |

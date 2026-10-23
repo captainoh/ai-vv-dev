@@ -221,3 +221,28 @@ def test_강조가_열쇠_밖이면_조용하다(tmp_path: Path) -> None:
     body = ("## 절 [구성]<!--t478213905566-->" + chr(10) * 2
             + "| **[구성]<!--r478213905566-->** | 무엇 |" + chr(10))
     assert _codes(tmp_path, body) == []
+
+
+# ── 판정 2 의 문 — «열쇠가 있는 줄» 이면 잰다 ([SDD_RM §13.2] · Q-316 · 2026-10-23) ──────────
+#   🔴 종전 문은 «정상 Tag 가 있는 줄» 이었다 — 깨진 링크가 홀로 놓이면 문 앞에서 돌아갔다.
+#      `--sync-refs` 가 인덱스를 밀어 만든 꼴이 그렇다(2026-10-22 · triangle_game).
+
+ANCHOR_LINE = "## 절 [구성]<!--t478213905566-->\n\n"
+UNCLOSED = "대괄호가 «닫히지 않은» 채 열쇠가 붙었다"
+
+
+def test_홀로_깨진_링크를_잡는다(tmp_path: Path) -> None:
+    body = ANCHOR_LINE + "깨진 꼴: [tool_de../tool.mdONG.md)<!--r478213905566--> 끝\n"
+    assert any(f.message == UNCLOSED for f in _codes(tmp_path, body))
+
+
+def test_정상_Tag_와_함께인_깨진_링크도_잡는다(tmp_path: Path) -> None:
+    """대조군 — 종전 문으로도 잡히던 꼴. 넓혀도 그대로 잡아야 한다."""
+    body = ANCHOR_LINE + "앞 [구성]<!--r478213905566--> · 뒤 [tool_de../tool.mdONG.md)<!--r478213905566-->\n"
+    assert any(f.message == UNCLOSED for f in _codes(tmp_path, body))
+
+
+def test_평문형_열쇠는_조용하다(tmp_path: Path) -> None:
+    """괄호 설명 뒤에 열쇠를 단 평문형 — 괄호가 맞아 판정 2 에 걸리지 않는다."""
+    body = ANCHOR_LINE + "| **변경 대상** | `SDD_Game` §5.2(여는 자리 표)<!--r478213905566--> |\n"
+    assert not any(f.message == UNCLOSED for f in _codes(tmp_path, body))

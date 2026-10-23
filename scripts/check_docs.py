@@ -3972,6 +3972,11 @@ TAG_WRAPPED = re.compile(
 #    「대상」 기록 행에서는 평문형이 «규격» 이라 그 행을 먼저 뺀다([체계 §6.2.1]<!--r827212297369-->).
 BARE_REF = re.compile(r"(?<!\])(?<!\))<!--r(\d{12,})-->")
 
+# 🔴 판정 2 의 «문» — 참조 열쇠가 하나라도 있는 줄 ([SDD_RM §13.2]<!--r847302615594--> · Q-316 · 2026-10-23).
+#    정상 Tag(`TAG_OK`)만 문으로 두면 깨진 링크가 «홀로» 놓인 줄이 문 앞에서 돌아간다 —
+#    `--sync-refs` 가 인덱스를 밀어 만든 `[별명../경로.mdch.md)<!--r…-->` 가 그 꼴이다.
+REF_KEY = re.compile(r"<!--r\d{12,}-->")
+
 INLINE_SPAN = re.compile(r"`[^`\n]*`")   # 인라인 코드 span — 그 안은 «글자» 다
 
 
@@ -4209,7 +4214,8 @@ def check_tags(root: Path, docs_dir: Path,
             # 🔴 «괄호 균형» 으로 잰다 — 중첩 패턴으로 재면 링크의 표시 글자 안에 든
             #    정상 표기를 함께 잡는다(2026-08-21 실측 오탐 47/63).
             #    표기가 있는 줄에서 `[` 가 짝을 못 찾으면 그것이 자국이다.
-            if TAG_OK.search(line) and _unbalanced(line):
+            # 🔴 문은 «정상 Tag 또는 참조 열쇠» 다 (Q-316) — 홀로 깨진 링크는 정상 Tag 가 없다.
+            if (TAG_OK.search(line) or REF_KEY.search(line)) and _unbalanced(line):
                 out.append(Finding("D15", doc.rel, i,
                                    "대괄호가 «닫히지 않은» 채 열쇠가 붙었다",
                                    "여는 `[` 가 짝을 못 찾았다 — 옛 자동 부착이 "

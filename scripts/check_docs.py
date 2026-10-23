@@ -2386,6 +2386,8 @@ def _code_types() -> dict:
         "D39": frozenset(),
         "D40": frozenset(),
         "D33": frozenset({"sdd"}),  # 선언이 있는 자리에 찍는다
+        # 🔴 지적은 `Traceability.md` 에 찍히나 그 표의 쓰는 법은 `doc-sdd` 가 갖는다 — `D33` 과 같은 층이다
+        "D56": frozenset({"sdd"}),
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
@@ -3854,6 +3856,46 @@ def check_declaration_mismatch(root: Path, docs_dir: Path) -> list[Finding]:
                                f"선언에만 있는 요구 {' · '.join(extra[:MISMATCH_SHOW])}",
                                "이행표가 그 요구를 «어느 절이 받는지» 안 적었다 — "
                                "`Traceability.md` §4 에 행을 더한다"))
+    return out
+
+
+def check_decl_section_numbers(root: Path, docs: str = "documents") -> list[Finding]:
+    """D56 이행 선언 «절» 칸의 보이는 번호가 열쇠의 지금 절 번호와 갈렸다 ([SDD_RM §10.10]<!--r475879152131--> · Q-317).
+
+    🔴 «절» 칸도 두 벌이다 — 보이는 `§N` 과 열쇠. `_chain_up()` 은 보이는 `§N` 만 읽는데(`_fold()`),
+       Tag 도구는 이 칸의 별명을 일부러 안 맞춘다([SDD_tag_tool §3.6]<!--r808002707771-->) —
+       절 번호가 바뀌면 사슬이 «조용히» 틀어진다. 재현(2026-10-23 · git worktree): `§3.17` → `§3.99` 에서
+       `SR-93` 이 엉뚱한 Feature 로 옮겨 갔고 다른 검사의 지적은 전후로 같았다.
+    🔴 판독기는 `R3` 의 것을 그대로 쓴다 — `_keyed_numbers()` · `_anchor_heads()`.
+       코드는 가른다: `R3` 는 «문서는 `--sync-refs` 가 고친다» 를 전제로 소스만 본다.
+    🔴 선언 자리는 `_declaration()` 과 같은 경계다 — 소제목 번호가 `4.2` 인 구간의 셋째 칸.
+    🔴 판정할 수 없으면 침묵한다 — 열쇠 없는 평문 `§N` · 번호 없는 제목의 닻 · 둘 이상의 번호에 걸린 닻.
+    """
+    f = root / docs / DECL_REL
+    if not f.is_file():
+        return []
+    doc = load(f, root)
+    heads = _anchor_heads(str(root))
+    out: list[Finding] = []
+    cur = None
+    for i, line in enumerate(doc.lines):
+        m = HEAD_SEC.match(line)
+        if m:
+            cur = m.group(1)
+            continue
+        if cur != DECL_SR or doc.in_fence[i] or not line.startswith("|") or line.count("|") < 4:
+            continue
+        cells = line.strip().strip("|").split("|")
+        stale = []
+        for shown, num, key, _ in _keyed_numbers(cells[2]):
+            now = heads.get(key)
+            if now and len(now) == 1 and now[0] != num:
+                stale.append(f"{shown} → 지금 §{now[0]}")
+        if stale:
+            out.append(Finding("D56", doc.rel, i + 1,
+                               "이행 선언 «절» 칸의 보이는 번호가 낡았다 — " + " · ".join(stale[:MISMATCH_SHOW]),
+                               "그 `§N` 을 지금 번호로 고친다 — Tag 도구는 이 칸의 별명을 맞추지 않는다 "
+                               "(SDD_RM §10.10)"))
     return out
 
 
@@ -8048,6 +8090,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_design_ranges(root, docs_dir)
     findings += check_chain_consistency(root, docs_dir)
     findings += check_declaration_mismatch(root, docs_dir)
+    findings += check_decl_section_numbers(root, docs)
     findings += check_chain_gap(root, docs_dir)
     findings += check_ref_mark_gap(root, docs_dir)
     findings += check_dangling(root, docs_dir)
@@ -8162,7 +8205,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8224,6 +8267,7 @@ CODE_DESC = {
     "D53": "추적 ID 를 정의한 제목에 닻이 없다",
     "D54": "추적 ID 를 인용한 제목에 참조 Tag 가 없다",
     "D55": "새 대기열 번호가 발급한 것 다음이 아니다",
+    "D56": "이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈렸다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",

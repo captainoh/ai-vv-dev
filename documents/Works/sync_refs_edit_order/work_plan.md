@@ -73,7 +73,7 @@ tag: t557056860371
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | `--sync-refs` 적용 차례 — 실측 → 설계 → **검토** → 시험 먼저 → 정렬 · 겹침 | [`tag_tool/gen_tags` Phase 50](../../Implementation/tag_tool/gen_tags/feature_task/phase_50.md)<!--r277203391384--> |
-| B | `검사 D15` 판정 2 넓히기 — 설계 → **검토** → 시험 먼저 → 코드 → 판 | `doc_checker` Phase 256 — B 를 시작할 때 연다 |
+| B | `검사 D15` 판정 2 넓히기 — 설계 → **검토** → 시험 먼저 → 코드 → 판 | [`doc_checker` Phase 256](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_256.md)<!--r921545933575--> |
 | C | 마감 — walkthrough · 진척 닫기 · 완료 항목(`Q-316` 닻 승계) | 여기 |
 
 ## 4. 설계 판단

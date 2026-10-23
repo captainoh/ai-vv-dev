@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-11
+updated: 2026-10-23
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28]
@@ -62,6 +62,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-10-23** — [Phase 50](feature_task/phase_50.md)<!--r277203391384--> 을 열었다 — 앞 문서화 · 설계. `--sync-refs` 가 한 줄의 고침 여럿을 시작 자리 순으로 적용하고 겹치면 바깥만 남긴다(`Q-316` · 조율형 [sync_refs_edit_order](../../../Works/sync_refs_edit_order/work_plan.md)<!--r557056860371--> 의 Phase A).
 
 - **2026-10-11** — [Phase 49](feature_task/phase_49.md)<!--r782644716872--> — 해소 · 전환 · 갱신이 같은 작업 트리의 «형제 루트» 를 본다([SR-131]<!--r504035265959--> · [SR-55]<!--r788271081410-->) · `check_docs` 의 `D37` · `R3` 도 같은 네 층. 판 `v8.250` · `Q-301` 완료
 

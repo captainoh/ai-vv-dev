@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-10-22
+updated: 2026-10-23
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -534,6 +534,7 @@ tag: t489237488650
 | `surface_section_grain` | [절 단위 «판정» 은 기각했다](surface_section_grain/walkthrough.md)<!--r508640090059--> | 2026-08-28 |
 | `surface_settled_sections` | [표면 검사의 되풀이와 후보 없는 항목](surface_settled_sections/walkthrough.md)<!--r442595072704--> | 2026-08-27 |
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
+| `sync_refs_edit_order` | [참조 맞추기가 한 줄의 고침 여럿을 «위치 순서» 로 적용하게 한다](sync_refs_edit_order/walkthrough.md)<!--r638380600730--> | 2026-10-23 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
 | `syrs_flat_form_and_template_sync` | [`SyRS` 평면 형식 고정과 작성예시 정비](syrs_flat_form_and_template_sync/walkthrough.md)<!--r666715996646--> | 2026-09-11 |
 | `syrs_item_sections` | [`SyRS` 요구를 «소제목 절» 로 옮긴다](syrs_item_sections/walkthrough.md)<!--r580353892280--> | 2026-09-09 |

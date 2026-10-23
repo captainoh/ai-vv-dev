@@ -636,6 +636,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-23 (4차)** — [Phase 257](feature_task/phase_257.md)<!--r408826938290--> 을 열었다 — 앞 문서화. 이행 선언 «절» 칸의 보이는 `§N` 이 열쇠의 지금 절 번호와 갈리면 그 자리에서 알린다(`Q-317` · «가» 안).
+  worktree 재현에서 절 번호가 바뀌자 사슬이 조용히 틀어지고 검사 지적은 그대로였다.
+
 - **2026-10-23 (3차)** — `gen_traceability.py` 가 «생성 구간» 의 줄 번호를 내보낸다(`generated_lines()`) — `splice()` 와 경계를 한 함수(`_span()`)로 나눠 쓴다. 동작은 안 바뀐다.
   Tag 도구가 `Traceability.md` 의 생성 행은 건너뛰고 사람 칸의 링크 경로만 맞추게 하려는 것이다 — 경위: [gen_tags Phase 51](../../tag_tool/gen_tags/feature_task/phase_51.md)<!--r649329490451-->
 

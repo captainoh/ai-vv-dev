@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈리면 검사가 그 자리에서 알린다(`Q-317`) | 설계 · 검토 대기 | [Phase 257](Implementation/rule_monitoring/doc_checker/feature_task/phase_257.md)<!--r408826938290--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

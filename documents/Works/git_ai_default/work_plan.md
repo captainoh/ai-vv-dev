@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-10-23
-status: draft
+status: closed
 tag: t443226902065
 ---
 
@@ -13,7 +13,7 @@ tag: t443226902065
 | **변경 대상** | 작업 원칙 WP-3.11<!--r251911173712--> · 전역 지침 조각(`directives/common.md` · `codex.partial.md`) · 저장소 `CLAUDE.md` 셋 · `doc-edition §7.1`<!--r413523550394--> · 운용 OC-0025<!--r171016481964--> 흐름 9 · 설계 DD-DS-21<!--r534190083239--> «커밋은 사람이 친다» · `010_SDD_deploy` 의 transform 산출물 버전관리 정책 절 · 시험 · 메모리 |
 | **대기열** | 없음 — 사용자가 직접 요청했다(2026-10-23) |
 | **형태** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 자리 둘: 이 `Works` 와 `skills/doc_procedure` 의 Phase. 아래 «조율표» |
-| **상태** | **설계** — 결정 여덟은 권고안대로 받았다(2026-10-23). 운용 층은 승인 · 커밋했고 설계 층에서 멈추고 검토를 받는다 |
+| **상태** | **끝**(2026-10-23) — 결과는 [결과 보고](walkthrough.md)<!--r864644082637--> · 판은 올리지 않았다(결정 8) |
 
 ---
 
@@ -55,7 +55,7 @@ tag: t443226902065
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | A | 작업 원칙 템플릿 · 전역 지침 조각 둘 · 저장소 `CLAUDE.md` 셋 · 운용 · 설계 · Guide · 메모리 · 배포 | 이 `Works` |
-| B | `doc-edition §7.1` · [doc-edition §11]<!--r695541537644--> 점검표 · `test_edition_commit_delegation.py` · `edition_step.py` 주석 | `skills/doc_procedure` 의 Phase 222(단계 6 에서 연다 · 되돌아 링크를 둔다) |
+| B | `doc-edition §7.1` · [doc-edition §11]<!--r695541537644--> 점검표 · `test_edition_commit_delegation.py` · `edition_step.py` 주석 | [`doc_procedure` Phase 222](../../Implementation/skills/doc_procedure/feature_task/phase_222.md)<!--r820810691354-->(단계 6 에서 열고 닫았다 · 되돌아 링크가 있다) |
 
 - 판정: 고치는 것(작업 원칙 · skill)은 끝난 뒤에도 고쳐 나가는 산출물이고, skill 은 그것을 키워 온 Feature(`doc_procedure`)가 있다 — 자리가 둘이라 조율형이다
 - 선례: 지금의 «이행 구간 예외» 를 들인 작업이 같은 구조였다
@@ -110,6 +110,8 @@ tag: t443226902065
   — 사용자 지시(전역 · 작업공간 지침)가 그보다 앞선다
 
 ## 변경이력
+
+- **2026-10-23** — 마감했다. 계획대로 되지 않은 것 넷은 [결과 보고](walkthrough.md)<!--r864644082637--> 의 «계획대로 되지 않은 것» 절 이 갖는다.
 
 - **2026-10-23** — 설계 단계에서 범위가 셋 늘었다.
   `manifest.yaml` 주석 셋(§2 「설정 주석」 행) — 전수 검색어(«커밋 · 푸시는 사용자»)가 «사용자 리뷰 후 커밋» 을 못 잡았다.

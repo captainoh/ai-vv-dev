@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-14
+updated: 2026-10-23
 status: draft
 tag: t682138365086
 source:
@@ -148,6 +148,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-23** — [Phase 222](feature_task/phase_222.md)<!--r820810691354--> — `doc-edition` §7.1 이 «판마다 한 커밋 · push 는 구간 끝에 한 번» 만 남긴다. 작업공간 기본값이 «Git 작업은 AI 가 한다» 로 바뀌어 «이 구간만 AI» 예외가 흡수됐다. 조율: [`git_ai_default`](../../../Works/git_ai_default/work_plan.md)<!--r443226902065--> Phase B
 
 - **2026-10-14 (2차)** — [Phase 221](feature_task/phase_221.md)<!--r974939078760--> — `doc-sdd` 판정 순서에 넷째 걸음을 더했다 — 코드에서 뽑은 칸은 코드에 대조하고 근거 자리를 적는다([SDD칸갈래]<!--r215725026362-->). «사람만 잡는 자리» 한 항목(`행위` — 표면 검사에 싣지 않는다) · 조율 `sdd_code_derived_cells` Phase B
 

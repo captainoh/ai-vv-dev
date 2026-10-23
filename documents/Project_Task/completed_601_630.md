@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 620 | 2026-10-23 | [Git 작업(commit · push · pull)을 AI 가 맡는 것을 기본값으로 바꿨다 — 사슬 문서는 사람 검토 뒤](completed_601_630/entry_2026-10-23_git_ai_default.md)<!--r773497012330--> | — |
 | 619 | 2026-10-23 | [`Project_Task` 의 변경이력 구역을 안내 문장 하나로 맞추고 seed 가 그 문장을 심는다](completed_601_630/entry_2026-10-23_project_task_changelog_line.md)<!--r775476931229--> | — |
 | 618 | 2026-10-23 | [이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈리면 검사가 알린다](completed_601_630/entry_2026-10-23_decl_section_number_check.md)<!--r938857646083--> | — |
 | 617 | 2026-10-23 | [Tag 도구가 `Traceability.md` 사람 칸의 링크 경로를 맞춘다](completed_601_630/entry_2026-10-23_traceability_human_paths.md)<!--r588404142087--> | — |

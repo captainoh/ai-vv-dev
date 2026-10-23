@@ -1,79 +1,86 @@
 # -*- coding: utf-8 -*-
-"""이행 구간의 커밋 위임이 «세 자리에 다 적혀» 있는가 (v8.204 · 2026-09-10).
+"""Git 작업의 기본값이 «여러 자리에서 같은 말» 을 하는가 (2026-10-23 · 종전 v8.204 의 이행 구간 위임).
 
 🔴 이 시험이 지키는 것.
 
-  세 자리가 갈리지 않는다 — skill(전문) · `OCD`(운용) · 전역 규칙(포인터)이
-                            같은 말을 해야 한다. 한쪽만 고치면 **어느 것이 참인지 모른다.**
+  기본값이 갈리지 않는다 — 작업 원칙(전문) · 전역 지침(요약) · 저장소 규칙 · skill · `OCD` 가
+                            «Git 작업은 AI 가 한다 · 사슬 문서는 사람이 검토한 뒤» 를 같이 말해야 한다.
+                            한쪽만 고치면 **어느 것이 참인지 모른다.**
 
-  전문은 «한 곳» 이다   — 전역·작업공간 규칙은 «포인터» 만 갖는다(SSOT).
-                          지킬 것 다섯을 두 곳에 적으면 갈라진다.
+  옛 예외가 남지 않는다 — 2026-09-10 의 «이행 구간만 AI 가 커밋 · push 는 안 함» 은 기본값에 흡수됐다.
+                            남겨 두면 «그 밖은 사람이 한다» 로 읽힌다.
 
-  «권고» 라고 적혀 있다 — 범위 표지를 강제로 적으면 **지키는 장치가 없는데 있는 것처럼** 읽힌다.
+  판 단위는 그대로다   — 기본값이 바뀌어도 «한 판이 한 커밋» 은 남는다(SR-94).
 
-  `push` 는 빠져 있다   — 위임은 커밋까지다. 되돌릴 수 없는 것을 함께 넘기지 않는다.
+  되돌릴 수 없는 것은 묻는다 — force push · `reset --hard` 같은 명령은 기본값이 바뀌어도 사람이 본다.
+
+파일 이름은 종전 그대로 둔다 — 다른 문서가 이 이름으로 가리킨다.
 """
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 REPO = Path(__file__).resolve().parent.parent
-SKILL = (REPO / "skills" / "doc-edition" / "SKILL.md").read_text(encoding="utf-8")
-OCD = (REPO / "documents" / "OCD" / "000_OCD_ai_agent_skills.md").read_text(encoding="utf-8")
-COMMON = (REPO / "directives" / "common.md").read_text(encoding="utf-8")
-TEMPLATE = (REPO / "profiles" / "workspace"
-            / "CLAUDE.template.md").read_text(encoding="utf-8")
 
 
-class TestSkillHoldsTheFullRule(unittest.TestCase):
-    """전문은 skill 이 갖는다 — 지킬 것 다섯이 여기 있어야 한다."""
+def _read(*parts: str) -> str:
+    return REPO.joinpath(*parts).read_text(encoding="utf-8")
 
-    def test_section_exists(self):
-        self.assertIn("7.1", SKILL)
-        self.assertIn("AI 가» 커밋한다", SKILL)
 
-    def test_push_is_excluded(self):
-        """🔴 위임은 커밋까지다."""
-        self.assertIn("`push` 는 하지 않는다", SKILL)
+SKILL = _read("skills", "doc-edition", "SKILL.md")
+OCD = _read("documents", "OCD", "000_OCD_ai_agent_skills.md")
+COMMON = _read("directives", "common.md")
+CODEX = _read("directives", "codex.partial.md")
+TEMPLATE = _read("profiles", "workspace", "CLAUDE.template.md")
+REPO_RULES = _read("CLAUDE.md")
+GUIDE = _read("documents", "Guide", "invocation_map.md")
+STEP = _read("scripts", "edition_step.py")
+
+
+def _section(text: str, head: str) -> str:
+    """`head` 로 시작하는 소제목부터 같은 깊이 이상의 다음 소제목 앞까지."""
+    i = text.index(head)
+    depth = len(head) - len(head.lstrip("#"))
+    m = re.compile(r"^#{1,%d} " % depth, re.M).search(text, i + len(head))
+    return text[i:m.start() if m else len(text)]
+
+
+SKILL_71 = _section(SKILL, "### 7.1 ")
+
+
+class TestSkillKeepsOnlyTheUnit(unittest.TestCase):
+    """skill 은 «판마다 한 커밋» 규율만 남긴다 — 누가 하나는 작업 원칙이 정한다."""
 
     def test_one_commit_per_edition_survives(self):
-        """위임해도 단위는 판 하나다 — SR-94 가 그것을 요구한다."""
-        self.assertIn("판마다** 커밋한다", SKILL)
+        """SR-94 가 요구하는 단위다 — 기본값과 무관하게 남는다."""
+        self.assertIn("판마다** 커밋한다", SKILL_71)
         self.assertIn("한 판이 한 커밋이다", SKILL)
 
-    def test_discloses_the_delegation(self):
-        """밝히지 않으면 WP-3.11 이 조용히 밀려난다."""
-        self.assertIn("위임받았음을 밝힌다", SKILL)
+    def test_points_to_the_default(self):
+        self.assertIn("작업공간 기본값", SKILL_71)
+        self.assertIn("WP-3.11", SKILL_71)
 
-    def test_user_can_turn_it_off(self):
-        """사용자 지시가 언제나 이긴다."""
-        self.assertIn("종전대로", SKILL)
+    def test_push_once_after_the_run(self):
+        """🔴 판마다 push 하지 않는다 — 도중에 실패한 판이 원격에 남는다."""
+        self.assertIn("구간을 다 밟은 «뒤» 한 번", SKILL_71)
 
-    def test_independent_of_edition_count(self):
-        """🔴 판 하나여도 AI 가 한다 — 조건을 달면 그 판정이 또 기억할 일이 된다."""
-        self.assertIn("판 수와 무관", SKILL)
+    def test_user_can_take_it_back(self):
+        self.assertIn("커밋은 내가 한다", SKILL_71)
 
+    def test_delegation_is_gone(self):
+        """옛 위임 문구가 남으면 «그 밖은 사람이 한다» 로 읽힌다."""
+        self.assertNotIn("위임", SKILL_71)
+        self.assertNotIn("`push` 는 하지 않는다", SKILL)
 
-class TestScopeMarkIsAdvisory(unittest.TestCase):
-    """🔴 «권고» 라고 적혀 있어야 한다 — 기계가 범위를 가르지 못한다."""
-
-    def test_says_advisory_not_enforced(self):
-        self.assertIn("권고", SKILL)
-        self.assertIn("강제가 아니다", SKILL)
-
-    def test_explains_why_machines_cannot(self):
-        """왜 강제할 수 없는지 — 근거가 없으면 다음 사람이 강제로 바꾼다."""
-        for token in ("permissions", "PreToolUse"):
-            self.assertIn(token, SKILL, token)
-
-    def test_names_the_boundary(self):
-        """표지가 «무엇인지» 는 적혀 있다 — 권고여도 자리는 있다."""
-        self.assertIn("--next", SKILL)
-        self.assertIn("--done", SKILL)
+    def test_checklist_follows(self):
+        """§11 점검표도 같은 말을 한다 — 표만 남으면 거기서 옛 규칙이 산다."""
+        self.assertNotIn("`push` 를 하지 않았나", SKILL)
+        self.assertNotIn("위임받았음을 밝혔나", SKILL)
 
 
 class TestOcdMatchesTheSkill(unittest.TestCase):
@@ -96,31 +103,72 @@ class TestOcdMatchesTheSkill(unittest.TestCase):
         self.assertIn("자리를 비우면", OCD)
 
 
-class TestRuleSourcesHoldOnlyPointers(unittest.TestCase):
-    """🔴 전역·작업공간 규칙은 «포인터» 만 갖는다 (SSOT)."""
+class TestRuleSourcesSayTheDefault(unittest.TestCase):
+    """작업 원칙(전문)과 전역 지침(요약)이 같은 기본값을 말한다."""
 
-    def test_both_sources_mention_the_exception(self):
-        for name, text in (("common.md", COMMON), ("CLAUDE.template.md", TEMPLATE)):
-            self.assertIn("규격버전 이행", text, name)
-            self.assertIn("doc-edition", text, name)
+    SOURCES = (("common.md", COMMON), ("CLAUDE.template.md", TEMPLATE))
 
-    def test_neither_copies_the_five_duties(self):
-        """지킬 것 다섯을 베끼면 갈라진다 — 표 자체가 없어야 한다."""
-        for name, text in (("common.md", COMMON), ("CLAUDE.template.md", TEMPLATE)):
-            self.assertNotIn("판 수와 무관", text, name)
-            self.assertNotIn("AI 가 지킬 것", text, name)
+    def test_ai_does_git(self):
+        for name, text in self.SOURCES:
+            self.assertIn("AI 가 한다", text, name)
 
-    def test_exception_is_not_widened(self):
-        """그 구간 «밖» 은 종전 그대로임을 밝혔나."""
-        self.assertIn("넓히지 않는다", TEMPLATE)
+    def test_chain_docs_wait_for_review(self):
+        for name, text in self.SOURCES:
+            self.assertIn("사슬 문서", text, name)
+            self.assertIn("검토한 뒤", text, name)
 
-    def test_original_rule_still_stands(self):
-        """WP-3.11 자체는 남는다 — 예외가 규칙을 지우지 않는다."""
-        self.assertIn("사용자가 직접", COMMON)
+    def test_destructive_commands_ask(self):
+        """🔴 되돌릴 수 없는 명령은 기본값이 바뀌어도 사람이 본다 (결정 2)."""
+        for name, text in self.SOURCES:
+            self.assertIn("force push", text, name)
+
+    def test_commit_discipline(self):
+        """원격 먼저 · 검사와 커밋을 한 명령에 묶지 않는다 (결정 6) — 2026-10-23 에 두 번 물렸다."""
+        for name, text in self.SOURCES:
+            self.assertIn("fetch", text, name)
+            self.assertIn("한 명령에 묶지 않는다", text, name)
+
+    def test_message_form_survives(self):
+        """메시지 형식은 누가 치든 남는다 — 되돌릴 지점을 찾는 수단이다."""
+        for name, text in self.SOURCES:
+            self.assertIn("<Scope>", text, name)
+
+    def test_user_instruction_wins(self):
+        for name, text in self.SOURCES:
+            self.assertIn("사용자가 달리 지시하면", text, name)
+
+    def test_old_rule_is_gone(self):
+        self.assertNotIn("사용자가 직접", COMMON)
+        self.assertNotIn("실행은 사용자", TEMPLATE)
+
+    def test_old_exception_is_absorbed(self):
+        """«예외가 하나 있다» 가 남으면 그 밖이 사람 몫으로 읽힌다."""
+        for name, text in self.SOURCES:
+            self.assertNotIn("예외가 하나 있다", text, name)
+
+    def test_summary_points_to_the_full_text(self):
+        """전역 지침은 요약이다 — 전문은 작업 원칙이 갖는다(SSOT)."""
+        self.assertIn("WP-3.11", COMMON)
+
+
+class TestOtherPlacesFollow(unittest.TestCase):
+    """기본값을 다시 적던 자리 — 한 곳이라도 남으면 거기서 옛 규칙이 산다."""
+
+    def test_codex_fragment(self):
+        self.assertNotIn("커밋·푸시는 사용자가 직접", CODEX)
+
+    def test_repo_rules(self):
+        self.assertNotIn("Git 커밋·푸시는 사용자가 직접 한다", REPO_RULES)
+
+    def test_guide(self):
+        self.assertNotIn("AI 는 메시지 권고안만", GUIDE)
+
+    def test_edition_step_comment(self):
+        self.assertNotIn("커밋은 사람이다", STEP)
 
 
 class TestRequirementUntouched(unittest.TestCase):
-    """🔴 SR-94 는 «단위» 만 정한다 — 위임이 그것을 깨지 않는다."""
+    """🔴 SR-94 는 «단위» 만 정한다 — 누가 커밋하나는 요구가 아니다."""
 
     def test_sr94_does_not_name_the_actor(self):
         # 🔴 정의 소제목을 찾는다 — 조각을 이어 읽으면 진입 파일의 인용이 먼저 걸린다

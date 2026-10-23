@@ -123,7 +123,7 @@ python scripts/gen_work_task_index.py --root . --check   # Phase 색인(체계 �
   🔴 **자동 메모리와 다른 것이다** → [`Reference/claude_memory_system.md`](documents/Reference/claude_memory_system.md).
 - **수치를 문서에 손으로 적지 않는다.** 스킬 개수처럼 바뀌는 값은 정본 한 곳에 두고 링크만 건다.
   단 **과거 기록(변경이력·완료 시점 스냅샷)은 그때의 사실**이므로 고치지 않는다.
-- **Git 커밋·푸시는 사용자가 직접 한다.**
+- **Git 작업(commit · push · pull)은 AI 가 한다** — 사슬 문서(`OCD` · `SyRS` · `SDD`)는 사람이 검토한 뒤다. 전문은 작업 원칙 [WP-3.11]<!--r251911173712--> 이 갖는다.
 
 ---
 

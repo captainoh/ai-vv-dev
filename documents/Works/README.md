@@ -361,6 +361,7 @@ tag: t489237488650
 | `generated_index_head_region` | [생성 색인 머리글 구역](generated_index_head_region/walkthrough.md)<!--r118331990371--> | 2026-09-01 |
 | `generated_metrics_exemption` | [`metrics` 를 열쇠 부착 면제에 넣는다 — 결과](generated_metrics_exemption/walkthrough.md)<!--r201329745978--> | 2026-09-12 |
 | `generators_multi_root` | [생성기가 흡수한 하위 저장소도 보게 한다](generators_multi_root/walkthrough.md)<!--r275576580731--> | 2026-08-27 |
+| `git_ai_default` | [Git 작업을 AI 가 맡는 것을 기본값으로 바꾼다](git_ai_default/walkthrough.md)<!--r864644082637--> | 2026-10-23 |
 | `glossary_trigger_promotion` | [용어 트리거를 상시 규칙으로 승격](glossary_trigger_promotion/walkthrough.md)<!--r419113190217--> | 2026-08-29 |
 | `guide_extraction` | [`Guide/` 추출](guide_extraction/walkthrough.md)<!--r423062868562--> | 2026-07-30 |
 | `guide_system_internals` | [역공학 안내서](guide_system_internals/walkthrough.md)<!--r255055930312--> | 2026-08-13 |

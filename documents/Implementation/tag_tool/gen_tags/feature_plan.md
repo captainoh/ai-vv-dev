@@ -63,6 +63,8 @@ source:
 
 ## 변경이력
 
+- **2026-10-23 (3차)** — [Phase 51](feature_task/phase_51.md)<!--r649329490451--> 을 열었다 — 앞 문서화. Tag 도구가 `Traceability.md` 를 통째로 건너뛰지 않고 생성 구간만 건너뛴다(`Q-315`).
+
 - **2026-10-23 (2차)** — Phase 50 을 닫았다 — `apply_order()` 가 한 줄의 편집을 시작 자리 순으로 세우고 겹치면 바깥만 남긴다. 실사고 꼴 시험 셋이 고치기 전 코드에서 실패했다.
 
 - **2026-10-23** — [Phase 50](feature_task/phase_50.md)<!--r277203391384--> 을 열었다 — 앞 문서화 · 설계. `--sync-refs` 가 한 줄의 고침 여럿을 시작 자리 순으로 적용하고 겹치면 바깥만 남긴다(`Q-316` · 조율형 [sync_refs_edit_order](../../../Works/sync_refs_edit_order/work_plan.md)<!--r557056860371--> 의 Phase A).

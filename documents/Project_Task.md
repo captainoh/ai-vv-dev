@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| Tag 도구가 `Traceability.md` 의 사람 칸(이행 선언 링크)도 맞추게 한다(`Q-315`) | 설계 · 검토 대기 | [Phase 51](Implementation/tag_tool/gen_tags/feature_task/phase_51.md)<!--r649329490451--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

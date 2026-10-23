@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-22
+updated: 2026-10-23
 status: reviewed
 tag: t630562673631
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 617 | 2026-10-23 | [Tag 도구가 `Traceability.md` 사람 칸의 링크 경로를 맞춘다](completed_601_630/entry_2026-10-23_traceability_human_paths.md)<!--r588404142087--> | — |
 | 616 | 2026-10-23 | [참조 맞추기가 한 줄의 고침 여럿을 위치 순서로 적용하고, 홀로 깨진 링크를 검사가 잡는다](completed_601_630/entry_2026-10-23_sync_refs_edit_order.md)<!--r141519471582--> | — |
 | 615 | 2026-10-22 | [SyRS 를 «폴더가 된 문서» 로 나눴다](completed_601_630/entry_2026-10-22_syrs_split.md)<!--r164197856984--> | — |
 | 614 | 2026-10-21 | [설계 둘(SDD_DS · SDD_tag_tool)을 «폴더가 된 문서» 로 나눴다](completed_601_630/entry_2026-10-21_sdd_ds_tt_split.md)<!--r544029665354--> | — |

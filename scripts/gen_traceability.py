@@ -130,10 +130,13 @@ def tables(data: dict) -> tuple[str, str]:
     return HEAD_STAGE + "".join(rows), HEAD_BROKEN + "".join(broken)
 
 
-def splice(cur: str, head: str, table: str) -> str:
-    """표 머리 두 줄을 찾아 «그 아래 이어지는 표 행» 만 갈아 끼운다."""
+def _span(cur: str, head: str) -> tuple[int, int] | None:
+    """표 머리 두 줄과 «그 아래 이어지는 표 행» 의 글자 범위 — 이 생성기가 쓰는 자리다.
+
+    🔴 `splice()` 와 `generated_lines()` 가 «이 하나» 를 쓴다 — 경계를 두 곳에 적으면 갈린다.
+    """
     if head not in cur:
-        raise SystemExit(f"[gen_trace] 표 머리를 못 찾았다 — 씨앗이 바뀌었나:\n{head}")
+        return None
     a = cur.index(head)
     b = a + len(head)
     while b < len(cur):
@@ -142,7 +145,35 @@ def splice(cur: str, head: str, table: str) -> str:
         if not line.startswith("|"):
             break
         b = (nl + 1) if nl >= 0 else len(cur)
+    return a, b
+
+
+def splice(cur: str, head: str, table: str) -> str:
+    """표 머리 두 줄을 찾아 «그 아래 이어지는 표 행» 만 갈아 끼운다."""
+    span = _span(cur, head)
+    if span is None:
+        raise SystemExit(f"[gen_trace] 표 머리를 못 찾았다 — 씨앗이 바뀌었나:\n{head}")
+    a, b = span
     return cur[:a] + table + cur[b:]
+
+
+def generated_lines(text: str) -> set[int]:
+    """생성 구간의 줄 번호(0부터) — Tag 도구가 이 줄은 읽지도 쓰지도 않는다([SDD_tag_tool §3.6]<!--r808002707771-->).
+
+    🔴 나머지는 사람이 쓴다 — `Traceability §4` 의 이행 선언 링크가 거기 있다(`Q-315`).
+    🔴 표 머리를 못 찾으면 빈 집합이다 — 막는 것은 `splice()` 의 몫이다.
+    """
+    out: set[int] = set()
+    for head in (HEAD_STAGE, HEAD_BROKEN):
+        span = _span(text, head)
+        if span is None:
+            continue
+        a, b = span
+        last = text.count("\n", 0, b)
+        if b == len(text) and not text.endswith("\n"):
+            last += 1                    # 표가 파일 끝에서 개행 없이 끝난다
+        out.update(range(text.count("\n", 0, a), last))
+    return out
 
 
 def main() -> int:

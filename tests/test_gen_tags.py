@@ -1078,3 +1078,79 @@ def test_overlapping_edits_keep_the_link_whole_and_converge(tmp_path: Path) -> N
     assert "§9.9" not in second, second
     _run(root, "--sync-refs")
     assert _plan(root) == second, "두 번째 실행 뒤에는 더 바뀌는 것이 없어야 한다"
+
+
+# ── 사람 칸을 가진 생성물 — 생성 구간만 뺀다 ([SDD_tag_tool §3.6] · Q-315) ──────────────
+#   🔴 종전에는 `traceability` 를 «통째» 건너뛰어 `Traceability §4` 의 링크 경로가 낡은 채 남았다
+#      (2026-10-23 실측 33곳). 경로의 파일이 실재하면 `검사 E3` 도 침묵한다.
+#   🔴 생성 구간의 경계는 `gen_traceability` 가 낸다 — 뼈대도 그 상수로 짓는다.
+
+sys.path.insert(0, str(REPO / "scripts"))
+import gen_traceability as GT  # noqa: E402
+
+TRACE_STALE = f"[tag_tool_design](WRONG.md){FILE_REF}"
+TRACE_FIXED = f"[tag_tool_design](SDD/tool.md){FILE_REF}"
+
+
+def _trace_repo(tmp: Path, human: str, broken_row: str = "| — | 끊긴 자리가 없다 |") -> Path:
+    """실물의 뼈대 — 생성 표 둘과 사람이 쓰는 `§4`."""
+    sheet = ("---\ntype: traceability\nupdated: 2026-10-23\nstatus: reviewed\n---\n\n"
+             "# 사슬 집계\n\n## 1. 단별 현황\n\n" + GT.HEAD_STAGE + "| SDD | 1 | 1 | 0 |\n\n"
+             "## 2. 끊긴 자리\n\n" + GT.HEAD_BROKEN + broken_row + "\n\n"
+             "## 4. 이행 선언\n\n" + human + "\n")
+    tool = f"# 도구 {FILE_ANCHOR}{NL}{NL}## 3.4 절 {ANCHOR}{NL}"
+    return _repo(tmp, {"SDD/tool.md": tool, "Traceability.md": sheet})
+
+
+def _trace(root: Path) -> str:
+    return (root / "documents" / "Traceability.md").read_text(encoding="utf-8")
+
+
+def test_traceability_human_link_follows_the_file(tmp_path: Path) -> None:
+    """`Traceability §4` 의 낡은 경로를 `--sync-refs` 가 맞춘다 — 사람 칸이다."""
+    root = _trace_repo(tmp_path, f"보기 {TRACE_STALE}")
+    _run(root, "--sync-refs")
+    assert f"보기 {TRACE_FIXED}" in _trace(root), _trace(root)
+
+
+def test_check_reports_a_stale_traceability_link(tmp_path: Path) -> None:
+    """물음도 같은 구간을 본다 — `check_all` 10단계가 알려야 한다."""
+    root = _trace_repo(tmp_path, f"보기 {TRACE_STALE}")
+    _run(root)
+    assert _run(root, "--check").returncode == 1
+    _run(root, "--sync-refs")
+    _run(root)
+    assert _run(root, "--check").returncode == 0
+
+
+def test_traceability_generated_rows_are_left_alone(tmp_path: Path) -> None:
+    """🔴 대조군 — 생성 행은 생성기의 것이다. 낡은 링크가 있어도 손대지 않는다."""
+    row = f"| {TRACE_STALE} | SDD — 아래가 받지 않았다 |"
+    root = _trace_repo(tmp_path, f"보기 {TRACE_STALE}", broken_row=row)
+    _run(root, "--sync-refs")
+    got = _trace(root)
+    assert row in got, got
+    assert f"보기 {TRACE_FIXED}" in got, got
+
+
+# 🔴 사람 칸에서도 «경로만» 맞춘다 — 이행 선언 표는 표시 글자를 기계가 읽는다 (결정 5 · A안).
+#    실사고(2026-10-23): 별명까지 맞추자 «절» 칸의 `[§3.4]` 가 `[H3코드환기]` 가 되어
+#    `check_docs._declaration()` 이 `§N` 을 못 뽑았다 — 요구 114건 중 111쌍의 매핑이 조용히 비었다.
+#    위 시험들은 픽스처 별명이 사전 별명과 같아 그것을 못 봤다 — 여기서는 «다르게» 짓는다.
+
+def test_traceability_section_cell_keeps_its_section_number(tmp_path: Path) -> None:
+    """«절» 칸 — 경로는 맞추고 `§3.4` 는 그대로 둔다(사전 별명은 `구성`)."""
+    root = _trace_repo(tmp_path, "| SR-01 | `tool` | **[§3.4](WRONG.md)<!--r478213905566-->** | 무엇 |")
+    _run(root, "--sync-refs")
+    got = _trace(root)
+    assert "**[§3.4](SDD/tool.md)<!--r478213905566-->**" in got, got
+
+
+def test_traceability_alias_is_neither_synced_nor_reported(tmp_path: Path) -> None:
+    """경로가 맞으면 별명이 사전과 달라도 손대지 않고 `--check` 도 조용하다."""
+    line = "보기 [SR-01 받는 절](SDD/tool.md)<!--r478213905566--> 끝"
+    root = _trace_repo(tmp_path, line)
+    _run(root)
+    assert _run(root, "--check").returncode == 0
+    _run(root, "--sync-refs")
+    assert line in _trace(root), _trace(root)

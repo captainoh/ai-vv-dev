@@ -171,36 +171,36 @@ tag: t180225282494
 
 | 요구 | 어느 설계 | 절 | 이행물 |
 |---|---|---|---|
-| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `020_SDD_rule_monitoring` | **[§1](SDD/020_SDD_rule_monitoring.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/020_SDD_rule_monitoring.md)<!--r286005509756-->**·**[§3.11.1](SDD/020_SDD_rule_monitoring.md)<!--r507957193423-->**·**[§3.11.2](SDD/020_SDD_rule_monitoring.md)<!--r518019415053-->** | 외부 검토자 · hook · 층 판정 |
-| [SR-30]<!--r880583194675--> 문서 사이의 연쇄 | `020_SDD_rule_monitoring` | **[§4](SDD/020_SDD_rule_monitoring.md)<!--r464105706355-->** (+[§1](SDD/020_SDD_rule_monitoring.md)<!--r199595199472--> 끝·[§2.1](SDD/020_SDD_rule_monitoring.md)<!--r627927397719-->) | 변경 계약 · 공통 규칙 |
-| [SR-31]<!--r987475076542--> 코드 변경 «환기» | `020_SDD_rule_monitoring` | **[§3.4](SDD/020_SDD_rule_monitoring.md)<!--r656240867854-->** | `hook H3` — **되먹임**(08-04) |
-| [SR-32]<!--r561898453301--> 문서 규격 이탈 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring.md)<!--r711883871262-->** 검사기 · **[§5](SDD/020_SDD_rule_monitoring.md)<!--r297807378910-->** · **[§3.9](SDD/020_SDD_rule_monitoring.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
-| [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring.md)<!--r711883871262-->** · **[§1](SDD/020_SDD_rule_monitoring.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
-| [SR-33]<!--r875951831942--> 작업 순서 | `020_SDD_rule_monitoring` | **[§3.3](SDD/020_SDD_rule_monitoring.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
+| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `020_SDD_rule_monitoring` | **[§1](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756-->**·**[§3.11.1](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r507957193423-->**·**[§3.11.2](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r518019415053-->** | 외부 검토자 · hook · 층 판정 |
+| [SR-30]<!--r880583194675--> 문서 사이의 연쇄 | `020_SDD_rule_monitoring` | **[§4](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r464105706355-->** (+[§1](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472--> 끝·[§2.1](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r627927397719-->) | 변경 계약 · 공통 규칙 |
+| [SR-31]<!--r987475076542--> 코드 변경 «환기» | `020_SDD_rule_monitoring` | **[§3.4](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r656240867854-->** | `hook H3` — **되먹임**(08-04) |
+| [SR-32]<!--r561898453301--> 문서 규격 이탈 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262-->** 검사기 · **[§5](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r297807378910-->** · **[§3.9](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
+| [SR-27]<!--r239583953602--> 미차단 · [SR-28]<!--r760533883870--> C 범주 비움 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262-->** · **[§1](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472-->** | (boundary — 만들지 않은 것) |
+| [SR-33]<!--r875951831942--> 작업 순서 | `020_SDD_rule_monitoring` | **[§3.3](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r164206202099-->** | **`hook H3` 에 흡수**(08-04) |
 | [SR-76]<!--r571424791715--> 갖춰야 할 것이 빠지면 드러난다 | `020_SDD_rule_monitoring` | **[§5.5](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r806728040674-->** | `검사 D35`(`DD-RM-26`) |
 | [SR-77]<!--r782320190186--> 저장소가 표지 사전을 넓힌다 | `020_SDD_rule_monitoring` | **[§5.6](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r957812193192-->** | `check_docs.py` · `check_answer.py` |
 | [SR-75]<!--r586499091243--> 검사 범위가 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.4](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r159520905471-->** | `.doccheck.json` 의 `src_dirs` + 「목록 밖」 알림(`DD-RM-25`) |
 | [SR-74]<!--r671060399648--> 누구의 편집인가 | `020_SDD_rule_monitoring` | **[§3.12](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057-->** | `hook H10` — **거르지 않고 표시**(`DD-RM-24`) |
 | [SR-73]<!--r198006157012--> 회귀가 «언제» 도나 | `020_SDD_rule_monitoring` | **[§2.5](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r933993586605-->** | `check_all` **13단계** — 조건부 |
 | [SR-72]<!--r126777639369--> 실효 설정을 드러낸다 | `020_SDD_rule_monitoring` | **[§5.3](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r882477268766-->** | `check_docs.py --print-config` — [Phase 177](Implementation/rule_monitoring/doc_checker/feature_task/phase_177.md)<!--r506826483713--> |
-| [SR-34]<!--r548586679669--> 관련 파일 짚기 | `020_SDD_rule_monitoring` | **[§4.2](SDD/020_SDD_rule_monitoring.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
-| [SR-37]<!--r955597073367--> 세션 «시작» | `020_SDD_rule_monitoring` | **[§3.6](SDD/020_SDD_rule_monitoring.md)<!--r882574952911-->** | `hook H1` |
-| [SR-38]<!--r901241810152--> 세션 «종료» | `020_SDD_rule_monitoring` | **[§3.5](SDD/020_SDD_rule_monitoring.md)<!--r205802159187-->** | `hook H4` |
-| [SR-39]<!--r152053730242--> 답변 가독성 | `020_SDD_rule_monitoring` | **[§3.2](SDD/020_SDD_rule_monitoring.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
-| [SR-40]<!--r260158705239--> 문서 신설 «환기» | `020_SDD_rule_monitoring` | **[§3.7](SDD/020_SDD_rule_monitoring.md)<!--r624051512088-->** | `hook H2` 확장 |
-| [SR-41]<!--r659844952337--> 환기의 «이행» | `020_SDD_rule_monitoring` | **[§3.8](SDD/020_SDD_rule_monitoring.md)<!--r499634772542-->** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
-| [SR-47]<!--r978710856005--> 마감 «완결성» | `020_SDD_rule_monitoring` | **[§3.13](SDD/020_SDD_rule_monitoring.md)<!--r768867648912-->** | `hook H11`(`Stop` · `H8` 과 문턱 독립) |
-| [SR-48]<!--r235692438259--> 진행 중의 «나이» | `020_SDD_rule_monitoring` | **[§2.3](SDD/020_SDD_rule_monitoring.md)<!--r132571989905-->** | `검사 W15`(상태 검사기 · 문턱 조절) |
-| [SR-17]<!--r752303719889--> 회귀 점검 | `020_SDD_rule_monitoring` | **[§9](SDD/020_SDD_rule_monitoring.md)<!--r640768083103-->** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
-| [SR-42]<!--r398065835275--> 사슬 대조 | `020_SDD_rule_monitoring` | **[§10](SDD/020_SDD_rule_monitoring.md)<!--r199281884634-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
-| [SR-18]<!--r838906753666--> 줄끝 — 원인 | `020_SDD_rule_monitoring` | **[§11](SDD/020_SDD_rule_monitoring.md)<!--r962239496057-->** | `write_bytes` 규칙 |
-| [SR-66]<!--r822742061632--> 줄끝 — 결과 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring.md)<!--r711883871262--> · [§11.4](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r696778859170-->** | `검사 E5` — 문서의 CR 바이트 |
-| [SR-46]<!--r278053714655--> 문서 → 코드 심볼 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring.md)<!--r711883871262-->** | `검사 R4` — `검사 R3` 의 거울상 |
-| [SR-19]<!--r666153105159--> 검사가 언어에 안 매인다 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring.md)<!--r711883871262-->** | 언어 표 — 대상 0건이면 알린다 |
-| [SR-55]<!--r788271081410--> Tag 표기의 금지 조항 | `020_SDD_rule_monitoring` | **[§13.2](SDD/020_SDD_rule_monitoring.md)<!--r847302615594-->** | `검사 D15` — 중첩 · 표시 글자 · 열쇠 없는 링크 (2026-08-25) |
-| [SR-62]<!--r382116142892--> 배포본의 이름 위반 알림 | `020_SDD_rule_monitoring` | **[§13](SDD/020_SDD_rule_monitoring.md)<!--r484801294454-->** | `검사 D15` — 배포된 자리까지 잰다 (2026-08-21 신설) |
-| [SR-64]<!--r640388215771--> Tag 판정의 범위 | `020_SDD_rule_monitoring` | **[§13.3](SDD/020_SDD_rule_monitoring.md)<!--r897430516228-->** | `검사 D15` — 닻이 사는 모든 자리 (2026-08-21) |
-| [SR-65]<!--r285730419664--> 닻을 못 거둘 때 | `020_SDD_rule_monitoring` | **[§13.4](SDD/020_SDD_rule_monitoring.md)<!--r352846170933-->** | `검사 D15` — 해소 판정을 유보한다 (2026-08-21) |
+| [SR-34]<!--r548586679669--> 관련 파일 짚기 | `020_SDD_rule_monitoring` | **[§4.2](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
+| [SR-37]<!--r955597073367--> 세션 «시작» | `020_SDD_rule_monitoring` | **[§3.6](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r882574952911-->** | `hook H1` |
+| [SR-38]<!--r901241810152--> 세션 «종료» | `020_SDD_rule_monitoring` | **[§3.5](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r205802159187-->** | `hook H4` |
+| [SR-39]<!--r152053730242--> 답변 가독성 | `020_SDD_rule_monitoring` | **[§3.2](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
+| [SR-40]<!--r260158705239--> 문서 신설 «환기» | `020_SDD_rule_monitoring` | **[§3.7](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r624051512088-->** | `hook H2` 확장 |
+| [SR-41]<!--r659844952337--> 환기의 «이행» | `020_SDD_rule_monitoring` | **[§3.8](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r499634772542-->** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
+| [SR-47]<!--r978710856005--> 마감 «완결성» | `020_SDD_rule_monitoring` | **[§3.13](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r768867648912-->** | `hook H11`(`Stop` · `H8` 과 문턱 독립) |
+| [SR-48]<!--r235692438259--> 진행 중의 «나이» | `020_SDD_rule_monitoring` | **[§2.3](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r132571989905-->** | `검사 W15`(상태 검사기 · 문턱 조절) |
+| [SR-17]<!--r752303719889--> 회귀 점검 | `020_SDD_rule_monitoring` | **[§9](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r640768083103-->** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
+| [SR-42]<!--r398065835275--> 사슬 대조 | `020_SDD_rule_monitoring` | **[§10](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r199281884634-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) |
+| [SR-18]<!--r838906753666--> 줄끝 — 원인 | `020_SDD_rule_monitoring` | **[§11](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r962239496057-->** | `write_bytes` 규칙 |
+| [SR-66]<!--r822742061632--> 줄끝 — 결과 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262--> · [§11.4](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r696778859170-->** | `검사 E5` — 문서의 CR 바이트 |
+| [SR-46]<!--r278053714655--> 문서 → 코드 심볼 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262-->** | `검사 R4` — `검사 R3` 의 거울상 |
+| [SR-19]<!--r666153105159--> 검사가 언어에 안 매인다 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262-->** | 언어 표 — 대상 0건이면 알린다 |
+| [SR-55]<!--r788271081410--> Tag 표기의 금지 조항 | `020_SDD_rule_monitoring` | **[§13.2](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r847302615594-->** | `검사 D15` — 중첩 · 표시 글자 · 열쇠 없는 링크 (2026-08-25) |
+| [SR-62]<!--r382116142892--> 배포본의 이름 위반 알림 | `020_SDD_rule_monitoring` | **[§13](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r484801294454-->** | `검사 D15` — 배포된 자리까지 잰다 (2026-08-21 신설) |
+| [SR-64]<!--r640388215771--> Tag 판정의 범위 | `020_SDD_rule_monitoring` | **[§13.3](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r897430516228-->** | `검사 D15` — 닻이 사는 모든 자리 (2026-08-21) |
+| [SR-65]<!--r285730419664--> 닻을 못 거둘 때 | `020_SDD_rule_monitoring` | **[§13.4](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r352846170933-->** | `검사 D15` — 해소 판정을 유보한다 (2026-08-21) |
 | **요구 대응 없음 — 도구** | `020_SDD_rule_monitoring` | **§helper** | helper 도구 — 「고치는 쪽」. 목록은 §helper 이 갖는다 |
 | **요구 대응 없음 — 구성** | `020_SDD_rule_monitoring` | **[§12](SDD/020_SDD_rule_monitoring.md)<!--r554792231098-->** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
 | [SR-01]<!--r510676956053--> 단일 원본 배포 | `010_SDD_deploy` | **[§3](SDD/010_SDD_deploy.md)<!--r950512311144-->**·**[§5](SDD/010_SDD_deploy.md)<!--r504749541962-->** | 저장소 구조 · `install.ps1` |
@@ -253,7 +253,7 @@ tag: t180225282494
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool/110_external.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `020_SDD_rule_monitoring` | **[§20.3.1](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r244029596230-->** | `검사 R3` · `검사 D37` 의 네 층 |
 | [SR-109]<!--r807820605152--> 판 올림 판정 기준 | `040_SDD_documentation_system` | **[§3.20](SDD/040_SDD_documentation_system/032_edition.md)<!--r248439000725-->** | 체계 §13 이 기준을 갖는다 |
-| [SR-110]<!--r775485948922--> 판 올림 환기 | `020_SDD_rule_monitoring` | **[§4.3](SDD/020_SDD_rule_monitoring.md)<!--r983605047019-->** | 작업 마감에 변경 계약이 묻는다 |
+| [SR-110]<!--r775485948922--> 판 올림 환기 | `020_SDD_rule_monitoring` | **[§4.3](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r983605047019-->** | 작업 마감에 변경 계약이 묻는다 |
 | `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
 | `SR-55`(표기 2종) · `DD-DS-07` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->** |  |
 | `SR-56`(사람 입력·왕복) · `DD-DS-08` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |

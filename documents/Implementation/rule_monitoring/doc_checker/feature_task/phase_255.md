@@ -65,7 +65,7 @@ tag: t341926791122
 
 - **SyRS 를 실제로 나누는 일** — 조율형 Phase C
 - **표지 해석 표**(`SyRS §N` 을 푸는 자리) — 절 노드 폴더의 번호 공간이 이미 진입 파일과 조각을 함께 본다. 진입 파일이 «절 → 파일 대응표» 를 가지면 절 노드로 잡힌다 — Phase C 에서 확인한다
-- **`--sync-refs` 가 `Traceability.md` 를 건너뛰는 일** — [Q-315]<!--r588404142087-->
+- **`--sync-refs` 가 `Traceability.md` 를 건너뛰는 일** — [Q-315](../../../../Project_Task/completed_601_630/entry_2026-10-23_traceability_human_paths.md)<!--r588404142087-->
 
 ### 무엇을 했나 (2026-10-22)
 

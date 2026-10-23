@@ -636,6 +636,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-23 (3차)** — `gen_traceability.py` 가 «생성 구간» 의 줄 번호를 내보낸다(`generated_lines()`) — `splice()` 와 경계를 한 함수(`_span()`)로 나눠 쓴다. 동작은 안 바뀐다.
+  Tag 도구가 `Traceability.md` 의 생성 행은 건너뛰고 사람 칸의 링크 경로만 맞추게 하려는 것이다 — 경위: [gen_tags Phase 51](../../tag_tool/gen_tags/feature_task/phase_51.md)<!--r649329490451-->
+
 - **2026-10-23 (2차)** — Phase 256 을 닫았다 — `검사 D15` 판정 2 의 문이 «정상 Tag 또는 참조 열쇠» 다. 홀로 깨진 링크 시험이 고치기 전 코드에서 실패했다. 판 `v8.257`.
 
 - **2026-10-23** — [Phase 256](feature_task/phase_256.md)<!--r921545933575--> 을 열었다 — 앞 문서화 · 설계. `검사 D15` 판정 2 의 문을 «정상 Tag» 에서 «열쇠» 로 넓혀 홀로 깨진 링크도 잡는다(`Q-316` · 조율형 [sync_refs_edit_order](../../../Works/sync_refs_edit_order/work_plan.md)<!--r557056860371--> 의 Phase B).

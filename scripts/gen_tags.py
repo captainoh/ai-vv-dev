@@ -38,6 +38,7 @@ from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spo
                         section_marks as cd_section_marks,
                         SECTION_NUM_PAT as cd_section_num_pat)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
+import gen_traceability  # noqa: E402 — 사람 칸을 가진 생성물의 «생성 구간» 은 그 생성기가 낸다
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -754,6 +755,10 @@ DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
 GENERATED = ("changelog_index", "tag_index", "tag_external",
              "works_index", "traceability",
              "metrics")      # [체계 §5.5]<!--r486376480671--> — 매번 통째로 다시 쓴다 (v8.213)
+# 🔴 그중 «사람 칸을 가진» 생성물 — 생성기가 «구간» 만 쓰고 나머지는 사람이 쓴다([SDD_tag_tool §3.6]<!--r808002707771-->).
+#    통째로 빼면 사람 칸이 버려진다 — `Traceability §4` 의 링크가 낡은 채 남았다(Q-315 · 2026-10-23 실측 33곳).
+#    경계는 그 생성기가 낸다 — 여기 따로 적으면 표 머리가 바뀔 때 한쪽만 바뀐다.
+PARTIAL = {"traceability": gen_traceability.generated_lines}
 FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.M)
 
 # `SKILL.md` 는 «배포된다» — 그 자리에는 사전이 없다. 그래서 표기가 자기를 설명해야 한다.
@@ -1178,10 +1183,12 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               continue                      # 사전은 생성물이다
           head = path.read_bytes()[:400].decode('utf-8', 'replace')
           mt = FM_TYPE.search(head)
-          if mt and mt.group(1) in GENERATED:
+          kind = mt.group(1) if mt else None
+          if kind in GENERATED and kind not in PARTIAL:
               continue                      # 색인도 생성물이다
           seen_paths.add(path)
           text = read_doc(path)
+          machine = PARTIAL[kind](text) if kind in PARTIAL else set()
           lines = text.split(NL)
           live = _live_text(text).split(NL)
           rel = path.relative_to(root).as_posix()
@@ -1202,6 +1209,8 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
           for i, line in enumerate(lines):
               if i <= fm_end and fm_end:
                   continue                      # frontmatter
+              if i in machine:
+                  continue                      # 생성 구간 — 그 생성기의 것이다(Q-315)
               _sp = directive_spans(line, "fixed")
               if not live[i] or RECORD_ROW.match(line) or _sp is None:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
@@ -1219,8 +1228,9 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   up = posixpath.dirname(rel).count("/") + 1 if posixpath.dirname(rel) else 0
                   prefix = posixpath.join(*([".."] * up + [DOCS])) if up else DOCS
               # 🔴 부착은 `documents/` 에서만 돈다 — 배포 자산은 제외다(SR-63)
-              edits += _relink(line, by_file or {}, here, dead, rel,
-                               by_attach, rel.startswith(DOCS + "/"), prefix)
+              path_edits = _relink(line, by_file or {}, here, dead, rel,
+                                   by_attach, rel.startswith(DOCS + "/"), prefix)
+              edits += path_edits
               code = _code_spans(line)
               # 🔴 코드 span 안의 «절 번호» 는 고치되 열쇠는 넣지 않는다(v8.96).
               #    표기는 `체계 §4.13.1`[Task양식]<!--r…--> 꼴이다 — 번호는 안, 열쇠는 밖.
@@ -1304,6 +1314,11 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   #   이 갈래가 `--rename` 을 흡수한다(4개 폴더 전부가 대상이다).
                   taken = [(m.start(), m.end()) for m in PREFIX_REF.finditer(line)] + mk_spans
                   edits += _realias(line, by_alias, taken, by_self, space)
+              # 🔴 사람 칸을 가진 생성물은 «경로만» 맞춘다 — 표시 글자는 기계가 읽는다([SDD_tag_tool §3.6]<!--r808002707771--> · Q-315).
+              #    이행 선언 «절» 칸의 `[§3.4]` 를 사전 별명으로 바꾸자 `check_docs` 가 `§N` 을 못 뽑아
+              #    매핑이 조용히 비었다(2026-10-23 실물 · 되돌림). 별명 갈래가 모은 것은 버린다.
+              if kind in PARTIAL:
+                  edits = list(path_edits)
               # 🔴 (2) 사전 파악 — 남의 링크 «표시 글자» 안에서 시작하는 편집을 버린다
               #    ([SDD_tag_tool §7.4]<!--r146370381859-->). 갈래마다 막지 «않는» 이유는 [SDD_tag_tool §7.10]<!--r401719011174--> 대안 A 가 갖는다 —
               #    넷이 내는 편집의 «형태가 하나» 라 자리로 한 번에 판정한다.
@@ -1457,10 +1472,21 @@ def _is_generated(text: str) -> bool:
     🔴 목록을 «여기 다시 적지 않는다» — `GENERATED` 를 본다(2026-08-24).
        종전에는 정규식에 따로 박혀 있어 그 상수와 **다른 목록**을 갖고 있었다.
     """
+    return _fm_type(text) in GENERATED
+
+
+def _fm_type(text: str) -> str | None:
+    """frontmatter 의 `type` — 없으면 None."""
     end = text.find(NL + "---" + NL, 3) if text.startswith("---" + NL) else -1
     head = text[:end] if end > 0 else ""
     m = FM_TYPE.search(head)
-    return bool(m and m.group(1) in GENERATED)
+    return m.group(1) if m else None
+
+
+def _machine_lines(text: str) -> set | None:
+    """사람 칸을 가진 생성물이면 «생성 구간» 의 줄 번호 — 아니면 None (`PARTIAL` · Q-315)."""
+    fn = PARTIAL.get(_fm_type(text))
+    return fn(text) if fn else None
 
 
 def _head_table_end(lines: list, mask: list) -> int | None:
@@ -1506,7 +1532,9 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
             #    `검사 D15` 가 2026-08-24(`v8.128`)에 파일 단위 면제를 걷었는데
             #    이 도구만 파일 단위로 남아, 새 저장소마다 사람이 손으로 붙여야 했다.
             limit = len(lines)
-            if _is_generated(raw):
+            # 🔴 사람 칸을 가진 생성물은 «첫 표까지» 가 아니라 «생성 구간 밖» 전부다 (Q-315).
+            machine = _machine_lines(raw)
+            if _is_generated(raw) and machine is None:
                 end = _head_table_end(lines, mask)
                 if end is None:
                     continue             # 머리글 표가 없다 — 손댈 자리가 없다
@@ -1515,6 +1543,8 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
             for i, line in enumerate(lines):
                 if i > limit:
                     break                # 여기부터는 생성 구역이다
+                if machine and i in machine:
+                    continue             # 생성 구간 — 그 생성기의 것이다
                 # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
                 _sp = directive_spans(line, "no_check")
                 if mask[i] or _sp is None:

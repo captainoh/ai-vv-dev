@@ -172,3 +172,38 @@ def test_withdrawn_design_item_is_not_counted(tmp_path: Path) -> None:
     live = C.live_design_ids(tmp_path, docs)
     assert live == {"DD-XX-01"}
     assert "DD-XX-02" in C._known_ids(tmp_path, docs)["DD-"]   # D27 은 여전히 «실재» 로 본다
+
+
+# ── 생성 구간 — Tag 도구가 «뺄» 자리를 이 생성기가 낸다 ([SDD_tag_tool §3.6] · Q-315) ──────
+#   🔴 경계를 두 곳에 적지 않는다 — `splice()` 가 갈아 끼우는 줄과 «같은» 줄이어야 한다.
+#      Tag 도구가 따로 경계를 적으면 표 머리가 바뀔 때 한쪽만 바뀌어 서로 덮는다.
+
+def _filled() -> str:
+    once = G.splice(SEED, G.HEAD_STAGE, G.HEAD_STAGE + "| OCD | 3 | 3 | 0 |\n")
+    return G.splice(once, G.HEAD_BROKEN,
+                    G.HEAD_BROKEN + "| `SR-01` | SyRS — 아래가 받지 않았다 |\n")
+
+
+def test_generated_lines_are_exactly_the_spliced_tables() -> None:
+    """구간은 표 머리 둘과 그 아래 행뿐이다 — 머리글 표 · 판단 구역은 들지 않는다."""
+    text = _filled()
+    lines = text.split("\n")
+    got = {lines[i] for i in G.generated_lines(text)}
+    assert got == {"| 단 | 항목 | 이어짐 | 끊김 |", "|---|---:|---:|---:|", "| OCD | 3 | 3 | 0 |",
+                   "| 항목 | 어디서 멎나 |", "|---|---|",
+                   "| `SR-01` | SyRS — 아래가 받지 않았다 |"}
+
+
+def test_lines_outside_the_span_survive_a_regeneration() -> None:
+    """구간 밖은 다시 생성해도 그대로다 — Tag 도구가 거기 고친 것이 살아남는다."""
+    once = _filled()
+    keep = [l for i, l in enumerate(once.split("\n")) if i not in G.generated_lines(once)]
+    twice = G.splice(once, G.HEAD_STAGE,
+                     G.HEAD_STAGE + "| OCD | 4 | 2 | 2 |\n| SyRS | 1 | 1 | 0 |\n")
+    assert [l for i, l in enumerate(twice.split("\n"))
+            if i not in G.generated_lines(twice)] == keep
+
+
+def test_generated_lines_is_empty_without_the_seed_heads() -> None:
+    """표 머리가 없으면 «구간 없음» 이다 — 막는 것은 생성기 자신의 몫이다(`splice()` 가 선다)."""
+    assert G.generated_lines("# 표지가 없다\n") == set()

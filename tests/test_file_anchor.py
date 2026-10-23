@@ -226,3 +226,41 @@ def test_generated_doc_without_a_head_table_is_skipped(tmp_path: Path) -> None:
     _target(docs)
     G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
     assert "(b.md)<!--" not in src.read_text(encoding="utf-8")
+
+
+# ── 사람 칸을 가진 생성물 — 생성 구간만 뺀다 ([SDD_tag_tool §3.6] · Q-315) ───────────
+#   🔴 «첫 표까지» 로 자르면 `Traceability §4` 의 사람 칸이 통째로 빠진다 — 경계는 생성기가 낸다.
+
+import gen_traceability as GT  # noqa: E402
+
+TRACE = ("---\ntype: traceability\nupdated: 2026-10-23\nstatus: reviewed\n"
+         "tag: t111111111112\n---\n\n# 사슬 집계\n\n"
+         "| 항목 | 내용 |\n|------|------|\n| **성격** | [문서 지도](b.md) |\n\n"
+         "## 1. 단별 현황\n\n" + GT.HEAD_STAGE + "| SDD | 1 | 1 | 0 |\n\n"
+         "## 2. 끊긴 자리\n\n" + GT.HEAD_BROKEN + "| [고쳤다](b.md) | SDD — 아래가 받지 않았다 |\n\n"
+         "## 4. 이행 선언\n\n| 요구 | 어느 설계 |\n|---|---|\n| SR-01 | [경위](b.md) |\n")
+
+
+def _trace_repo(tmp: Path) -> tuple[Path, Path]:
+    docs = tmp / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    src = docs / "Traceability.md"
+    src.write_bytes(TRACE.encode("utf-8"))
+    _target(docs)
+    return docs, src
+
+
+def test_traceability_human_part_gets_a_key(tmp_path: Path) -> None:
+    """`Traceability §4` 는 사람이 쓴다 — 머리글 표 «뒤» 여도 열쇠를 붙인다."""
+    docs, src = _trace_repo(tmp_path)
+    G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
+    out = src.read_text(encoding="utf-8")
+    assert "| SR-01 | [경위](b.md)<!--r770415503388--> |" in out, out
+    assert "[문서 지도](b.md)<!--r770415503388-->" in out, out
+
+
+def test_traceability_generated_rows_get_no_key(tmp_path: Path) -> None:
+    """🔴 대조군 — 생성 행에 붙이면 다음 생성에 지워져 «무한 왕복» 이 된다."""
+    docs, src = _trace_repo(tmp_path)
+    G.convert_links(docs, tmp_path, G.anchor_by_file(docs))
+    assert "| [고쳤다](b.md) | SDD — 아래가 받지 않았다 |" in src.read_text(encoding="utf-8")

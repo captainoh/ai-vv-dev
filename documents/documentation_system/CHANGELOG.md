@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-23 | `v8.258` | [Tag 도구가 `Traceability.md` 사람 칸의 링크 경로를 맞춘다](Changelog/change_log_2026-10-23_v8.258_traceability_human_paths.md)<!--r170126207498--> | `gen_tags.py` 의 `--sync-refs` · `--convert-links` · `--check` — 설계 [SDD_tag_tool §3.6]<!--r808002707771--> · `gen_traceability.py` 의 경계 함수 |
 | 2026-10-23 | `v8.257` | [`검사 D15` 가 «홀로 깨진 링크» 도 잡는다](Changelog/change_log_2026-10-23_v8.257_d15_lone_broken_link.md)<!--r694820458916--> | `check_docs.py` 의 `검사 D15` 판정 2 — 설계 [DD-RM-19]<!--r847302615594--> · `gen_tags.py` 의 `--sync-refs` 적용 차례 — 설계 [SDD_tag_tool §7.7]<!--r232566107945--> |
 | 2026-10-22 | `v8.256` | [`SyRS` 도 «폴더가 된 문서» 로 나눌 수 있다](Changelog/change_log_2026-10-22_v8.256_syrs_folder_document.md)<!--r494510046282--> | 050_format.md 의 [type목록]<!--r227778700382--> 아래 메모(신설) · `check_docs.py` 의 SyRS 판독기 다섯 자리 · `gen_traceability.py` 의 `SyRS` 단 |
 | 2026-10-21 | `v8.255` | [사슬 집계가 소제목 꼴 `MRS` 를 세고, 그것을 받은 운용을 4.0 선언에서 거둔다](Changelog/change_log_2026-10-21_v8.255_mrs_heading_chain.md)<!--r707234633342--> | 041_chain.md 의 [이행표]<!--r399211200371--> 「자리」 행과 «4.0 의 꼴» 행(신설) · `check_docs.py` 의 선언 판독기 · `gen_traceability.py` 의 `MRS` 단 |

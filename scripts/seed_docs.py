@@ -315,6 +315,28 @@ def dated(block: str, origin: str | None = None) -> str:
     return block[:head.end()] + rest[:m.start()] + line + rest[m.end():]
 
 
+# `Project_Task` 의 변경이력 구역 — 항목 대신 이 한 줄을 심는다([체계 §4.13.1]<!--r498091526149--> · Q-319).
+#   🔴 문장은 여기 «하나» 가 쥔다 — 작성예시의 같은 줄은 시험이 이 값과 맞댄다.
+PROJECT_TASK_CHANGELOG_NOTE = ("항목을 여기 쌓지 않는다 — 한 일은 «완료» 절이, 이 문서의 편집 이력은 "
+                               "`git` 이 갖는다([체계 §4.13.1]<!--r498091526149-->).")
+
+
+def changelog_note(block: str, note: str) -> str:
+    """변경이력 구역의 몸통을 안내 문장 하나로 바꾼다 — 날짜 항목을 심지 않는다 ([DD-DS-13]<!--r612952399365--> · Q-319).
+
+    🔴 작성예시에 무엇이 있든 이 문장으로 바꾼다 — 종전 작성예시의 항목 한 줄이 «쌓는 본보기» 가 되어
+       따르는 저장소에 8건이 쌓였다(2026-10-23 · `cloudflare_proj`).
+    🔴 구역은 남긴다 — [체계 §5.2.4]<!--r105895485722--> 와 `검사 W14` 가 구역을 요구한다.
+    """
+    head = CHANGELOG_HEAD.search(block)
+    if not head:
+        return block
+    rest = block[head.end():]
+    nxt = re.search(r"^#", rest, re.M)               # 구역은 다음 제목 앞에서 끝난다
+    tail = NEWLINE + rest[nxt.start():] if nxt else ""
+    return block[:head.end()] + NEWLINE * 2 + note + NEWLINE + tail
+
+
 def first_heading(block: str) -> str:
     return next((l for l in block.split(NEWLINE) if l.startswith("#")), "")
 
@@ -369,7 +391,10 @@ def walk(block: str, place: str, doc_type: str, kind: str | None = None,
     """
     body = dated(drop_foreign_head(block), origin)
     if place == OPS:
-        return strip_examples(body)
+        body = strip_examples(body)
+        if doc_type == "project_task":
+            body = changelog_note(body, PROJECT_TASK_CHANGELOG_NOTE)
+        return body
     if place == SKELETON:
         return fit_upper(as_skeleton(body, doc_type), doc_type, kind)
     # FEATURE — 본문 예시도 걷는다.

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 619 | 2026-10-23 | [`Project_Task` 의 변경이력 구역을 안내 문장 하나로 맞추고 seed 가 그 문장을 심는다](completed_601_630/entry_2026-10-23_project_task_changelog_line.md)<!--r775476931229--> | — |
 | 618 | 2026-10-23 | [이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈리면 검사가 알린다](completed_601_630/entry_2026-10-23_decl_section_number_check.md)<!--r938857646083--> | — |
 | 617 | 2026-10-23 | [Tag 도구가 `Traceability.md` 사람 칸의 링크 경로를 맞춘다](completed_601_630/entry_2026-10-23_traceability_human_paths.md)<!--r588404142087--> | — |
 | 616 | 2026-10-23 | [참조 맞추기가 한 줄의 고침 여럿을 위치 순서로 적용하고, 홀로 깨진 링크를 검사가 잡는다](completed_601_630/entry_2026-10-23_sync_refs_edit_order.md)<!--r141519471582--> | — |

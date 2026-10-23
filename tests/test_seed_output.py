@@ -443,6 +443,39 @@ class SeedChangelogDate(unittest.TestCase):
                                      f"본보기 «{t}» 의 변경이력에 항목이 둘 이상이다")
 
 
+class SeedProjectTaskChangelog(unittest.TestCase):
+    """🔴 심은 `Project_Task` 의 변경이력 구역은 «안내 문장 하나» 다 — 날짜 항목을 심지 않는다 (`Q-319` · 2026-10-23).
+
+    종전 작성예시는 그 구역에 항목 한 줄을 두었고, seed 가 그 줄을 «심었다» 로 바꿔 심었다.
+    그 한 줄이 «여기 쌓아라» 는 본보기가 되어 따르는 저장소에 8건이 쌓였다.
+    문장은 seed 가 쥐고(설계 [DD-DS-13]<!--r612952399365-->), 작성예시의 같은 줄은 여기서 맞댄다.
+    """
+
+    _seed = SeedOutput._seed
+    setUp = SeedOutput.setUp
+    tearDown = SeedOutput.tearDown
+    _section = staticmethod(SeedChangelogDate._section)
+
+    def test_심은_Project_Task_의_변경이력은_안내_문장이다(self):
+        root = self._seed("tool")
+        text = (root / "documents" / "Project_Task.md").read_text(encoding="utf-8")
+        section = self._section(text)
+        self.assertIsNotNone(section, "변경이력 구역이 없다 — `검사 W14` 가 구역을 요구한다")
+        self.assertEqual(section.strip(), S.PROJECT_TASK_CHANGELOG_NOTE)
+        self.assertIsNone(SeedChangelogDate.ENTRY.search(section), "날짜 항목이 심겼다")
+
+    def test_심은_Project_Task_는_W14_에_조용하다(self):
+        root = self._seed("tool")
+        doc = C.load(root / "documents" / "Project_Task.md", root)
+        self.assertEqual([f for f in C.check_zones(doc, root) if f.code == "W14"], [])
+
+    def test_작성예시의_안내_문장이_seed_의_문장과_같다(self):
+        """문장이 두 곳에 산다 — 사람이 작성예시를 보고 쓸 때도 쌓지 않게. 갈리면 여기서 운다."""
+        section = self._section(S.templates_by_type()["project_task"])
+        self.assertIsNotNone(section)
+        self.assertEqual(section.strip(), S.PROJECT_TASK_CHANGELOG_NOTE)
+
+
 class SeedKeyedLinks(unittest.TestCase):
     """🔴 깨질 링크에 숨은 열쇠가 붙었으면 «경로만» 걷는가 (`Q-314` · 2026-10-21).
 

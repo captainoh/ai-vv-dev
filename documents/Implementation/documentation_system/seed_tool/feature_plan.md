@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-21
+updated: 2026-10-23
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15]
@@ -62,6 +62,9 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-10-23** — seed 가 `Project_Task` 의 변경이력 구역 몸통을 안내 문장 하나로 바꿔 심는다(`changelog_note()` · `PROJECT_TASK_CHANGELOG_NOTE`) — 날짜 항목을 심지 않는다. 설계 [DD-DS-13]<!--r612952399365--> 표에 한 행.
+  작업 자리는 [doc_rules Phase 180](../doc_rules/feature_task/phase_180.md)<!--r469879916833--> 다 — 규격 · 작성예시와 한 변경이라 그쪽 Phase 하나로 했다(`Q-319`).
 
 - **2026-10-21 (12차)** — [Phase 14](feature_task/phase_14.md)<!--r985441114980--> 를 닫았다 — `demote_dead_links()` 가 링크 바로 뒤에 숨은 열쇠가 붙었으면 경로만 걷고 대괄호 별명을 남긴다. 설계 [DD-DS-13]<!--r612952399365--> «머리 값 밖» 표에 «본보기의 링크» 한 행을 더했다. 검증 V11 을 더했다 · `Q-314`
 

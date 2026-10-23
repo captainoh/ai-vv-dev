@@ -13,7 +13,7 @@ tag: t921545933575
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 설계 [DD-RM-19]<!--r847302615594-->(판정 열하나)의 둘째 |
 | **지킬 요구** | [SR-55]<!--r788271081410--> — 이 판정 열하나가 이행한다 |
 | **변경 대상** | `scripts/check_docs.py` 의 `검사 D15` 판정 2 · 시험 · 설계 SDD_RM `§13.2` |
-| **대기열** | [Q-316]<!--r141519471582--> |
+| **대기열** | [Q-316](../../../../Project_Task/completed_601_630/entry_2026-10-23_sync_refs_edit_order.md)<!--r141519471582--> |
 | **경위** | 조율형 [sync_refs_edit_order 계획서](../../../../Works/sync_refs_edit_order/work_plan.md)<!--r557056860371--> 의 Phase B · 짝 Phase 는 [gen_tags Phase 50](../../../tag_tool/gen_tags/feature_task/phase_50.md)<!--r277203391384--> |
 | **상태** | **닫았다**(2026-10-23) — 설계 층은 검토를 받았다. 판 `v8.257` 을 냈다 |
 

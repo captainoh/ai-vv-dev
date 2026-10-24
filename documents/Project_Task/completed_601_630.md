@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 622 | 2026-10-24 | [공개본에 git 이력이 없을 때 다른 AI 의 맥락 파악이 무엇을 잃는지 쟀다](completed_601_630/entry_2026-10-24_public_history_ai_context.md)<!--r801527118380--> | — |
 | 621 | 2026-10-24 | [공개 전환 · 이식성 · 이력 없는 공개본(B안)의 AI 영향을 쟀다](completed_601_630/entry_2026-10-24_public_release_portability.md)<!--r156205514947--> | — |
 | 620 | 2026-10-23 | [Git 작업(commit · push · pull)을 AI 가 맡는 것을 기본값으로 바꿨다 — 사슬 문서는 사람 검토 뒤](completed_601_630/entry_2026-10-23_git_ai_default.md)<!--r773497012330--> | — |
 | 619 | 2026-10-23 | [`Project_Task` 의 변경이력 구역을 안내 문장 하나로 맞추고 seed 가 그 문장을 심는다](completed_601_630/entry_2026-10-23_project_task_changelog_line.md)<!--r775476931229--> | — |

@@ -7,8 +7,8 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0021, OC-0022, OC-0023,
               OC-0024, OC-0025, OC-0026, OC-0027,
               OC-0028, OC-0029, OC-0030, OC-0031, OC-0032, OC-0033,
-              OC-0034, OC-0035, OC-0036]
-updated: 2026-10-22
+              OC-0034, OC-0035, OC-0036, OC-0037, OC-0038]
+updated: 2026-10-24
 status: draft
 entrypoint: directory
 tag: t689615740742
@@ -166,12 +166,12 @@ documents/SyRS/
 ├─ 000_SyRS_ai_agent_skills.md   ← 이 파일. 진입점 · §4 · §5 · §6 · 파일 지도 · 용어
 ├─ CHANGELOG.md                  변경이력 (누적) — 전 절의 이력이 여기 하나에
 └─ 000_SyRS_ai_agent_skills/
-    ├─ 010_deploy.md             §1 · §1.0       배포와 적용
+    ├─ 010_deploy.md             §1 · §1.0       배포와 적용 · 공개본
     ├─ 011_compliance_watch.md   §1.1            규칙 준수 감시
     ├─ 012_tag_dictionary.md     §1.2            문서 작성규칙 — 머리 · Tag 사전과 참조
     ├─ 013_section_refs.md       §1.2 (이어서)   절 참조가 «조용히 낡지 않는다»
     ├─ 014_anchor_scope.md       §1.2 (이어서)   배포 사본 · 닻이 사는 자리 · 정의처 · 생성물
-    ├─ 015_chain_seed.md         §1.2 (이어서)   사슬 · seed · 검사 범위 · 걸침
+    ├─ 015_chain_seed.md         §1.2 (이어서)   사슬 · seed · 검사 범위 · 걸침 · 본문 언어
     ├─ 016_anchor_resolve.md     §1.2 (이어서)   갈린 닻 · 이름을 푸는 재료
     ├─ 017_edition_roundtrip.md  §1.2 (이어서)   규격버전 · 이행 · 왕복
     ├─ 018_spec_link.md          §1.2 (이어서)   문서 이름 · 규격 저장소 링크
@@ -186,12 +186,12 @@ documents/SyRS/
 | 절 | 무엇을 정하나 | 파일 |
 |---|---|---|
 | §4 · §5 · §6 · §8 | 미작성 · 충족 현황 · 시나리오 대응 · 파일 지도 | 이 파일 |
-| §1 · §1.0 | 배포와 적용 | [010_deploy](000_SyRS_ai_agent_skills/010_deploy.md)<!--r719989999280--> |
+| §1 · §1.0 | 배포와 적용 · 공개본 | [010_deploy](000_SyRS_ai_agent_skills/010_deploy.md)<!--r719989999280--> |
 | §1.1 | 규칙 준수 감시 | [011_compliance_watch](000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r923558861086--> |
 | §1.2 | 문서 작성규칙 — 머리 · Tag 사전과 참조 | [012_tag_dictionary](000_SyRS_ai_agent_skills/012_tag_dictionary.md)<!--r479901917721--> |
 | §1.2 (이어서) | 절 참조가 «조용히 낡지 않는다» | [013_section_refs](000_SyRS_ai_agent_skills/013_section_refs.md)<!--r336536712303--> |
 | §1.2 (이어서) | 배포 사본 · 닻이 사는 자리 · 정의처 · 생성물 | [014_anchor_scope](000_SyRS_ai_agent_skills/014_anchor_scope.md)<!--r693809658074--> |
-| §1.2 (이어서) | 사슬 · seed · 검사 범위 · 걸침 | [015_chain_seed](000_SyRS_ai_agent_skills/015_chain_seed.md)<!--r635769560306--> |
+| §1.2 (이어서) | 사슬 · seed · 검사 범위 · 걸침 · 본문 언어 | [015_chain_seed](000_SyRS_ai_agent_skills/015_chain_seed.md)<!--r635769560306--> |
 | §1.2 (이어서) | 갈린 닻 · 이름을 푸는 재료 | [016_anchor_resolve](000_SyRS_ai_agent_skills/016_anchor_resolve.md)<!--r725499133770--> |
 | §1.2 (이어서) | 규격버전 · 이행 · 왕복 | [017_edition_roundtrip](000_SyRS_ai_agent_skills/017_edition_roundtrip.md)<!--r397934562057--> |
 | §1.2 (이어서) | 문서 이름 · 규격 저장소 링크 | [018_spec_link](000_SyRS_ai_agent_skills/018_spec_link.md)<!--r975122600965--> |

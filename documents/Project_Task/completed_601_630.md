@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-23
+updated: 2026-10-24
 status: reviewed
 tag: t630562673631
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 621 | 2026-10-24 | [공개 전환 · 이식성 · 이력 없는 공개본(B안)의 AI 영향을 쟀다](completed_601_630/entry_2026-10-24_public_release_portability.md)<!--r156205514947--> | — |
 | 620 | 2026-10-23 | [Git 작업(commit · push · pull)을 AI 가 맡는 것을 기본값으로 바꿨다 — 사슬 문서는 사람 검토 뒤](completed_601_630/entry_2026-10-23_git_ai_default.md)<!--r773497012330--> | — |
 | 619 | 2026-10-23 | [`Project_Task` 의 변경이력 구역을 안내 문장 하나로 맞추고 seed 가 그 문장을 심는다](completed_601_630/entry_2026-10-23_project_task_changelog_line.md)<!--r775476931229--> | — |
 | 618 | 2026-10-23 | [이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈리면 검사가 알린다](completed_601_630/entry_2026-10-23_decl_section_number_check.md)<!--r938857646083--> | — |

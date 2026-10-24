@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-10-22
+updated: 2026-10-24
 status: reviewed
 tag: t180225282494
 ---
@@ -26,7 +26,7 @@ tag: t180225282494
 
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
-| OCD | 36 | 36 | 0 |
+| OCD | 38 | 36 | 2 |
 | SyRS | 125 | 125 | 0 |
 | SDD | 103 | 103 | 0 |
 | Impl | 18 | 10 | 8 |
@@ -36,6 +36,8 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `OC-0037` | OCD — 아래가 받지 않았다 |
+| `OC-0038` | OCD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |

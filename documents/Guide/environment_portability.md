@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-26
+updated: 2026-10-26
 status: reviewed
 tag: t563313518715
 source:
@@ -141,7 +141,11 @@ source:
 ```text
 auth.json · oauth_creds.json · *.key · *.pem · .env*
 *.sqlite* · history.jsonl · local.config.yaml · *_backup_*
+documents/secret/level_1/
 ```
+
+**`documents/secret/level_1/` 은 «커밋 안 함» 비밀 등급이다**(2026-10-26 · [비밀등급]<!--r657903605243-->) —
+그 안의 문서는 clone 으로 새 장치에 오지 않는다. 옮기려면 저장소 밖 길로 손으로 복사한다.
 
 **`local.config.yaml` 이 장치별 차이를 받는다** — `manifest.yaml` 의 `clis.<이름>.<열쇠>` 를
 덮어쓰고 git 이 추적하지 않으므로,

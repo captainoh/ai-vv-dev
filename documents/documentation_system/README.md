@@ -14,7 +14,7 @@ tag: t788597774391
 > **작성예시는 짝 문서**에 있다 → [documentation_system/templates.md](templates.md)<!--r822565670541-->(체계 v7.12 분리).
 > **확정일**: 2026-08-19(**이 문서 v8.102**) · **작성자**: Claude (Opus 5, 1M context)
 > **성격**: **여러 프로젝트에 공통으로 적용하는 규칙서**(가이드).
-> 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 **부록 A** 에 있다.
+> 특정 프로젝트의 결정 기록이 아니다 — 그 사례는 [부록 A — 비공개](../secret/level_2/documentation_system/990_appendix_a.md)<!--r915552584563--> 에 있다.
 > **원 초안**: 사용자 작성 `documents_system.png`
 > **형성 과정**: 이 문서 rev.1~6 의 논의·확정 기록은 **git 이력**에 있다
 > (`ai_agent_skills/documents/documentation_system_v6.md`, 커밋 `ab6483e`).
@@ -89,7 +89,6 @@ documents/
     ├─ 110_adoption.md        체계 §11·§12   도입 · 발췌
     ├─ 130_edition.md         체계 §13       판 올림
     ├─ 980_glossary.md        용어 요약표 (정본)
-    ├─ 990_appendix_a.md      부록 A — 이 작업공간 적용 사례
     ├─ templates.md           작성예시 — 체계 §4 의 짝 문서
     ├─ migration_table.md     규격버전 이행표 (줄은 생성물 · 칸은 사람이 채운다)
     ├─ Tag.md                 이름 사전 (생성물)
@@ -125,7 +124,7 @@ documents/
 | §10 | 파생 요약층(wiki) 기각 | [ADR-DS-0001](Decisions/ADR-DS-0001_reject_summary_layer.md)<!--r378432267566--> |
 | §11 · §12 | 도입 절차 · 자동 로드 발췌 | [`110_adoption.md`](110_adoption.md)<!--r151825951950--> |
 | **§13** | **판을 올린다 — 규격을 «만든 쪽»** | [`130_edition.md`](130_edition.md)<!--r702702128390--> |
-| 부록 A | 이 작업공간 적용 사례 | [`990_appendix_a.md`](990_appendix_a.md)<!--r915552584563--> |
+| 부록 A | 이 작업공간 적용 사례 — **비공개**(비밀 등급 `level_2` · 2026-10-26 옮김) | [부록 A — 비공개](../secret/level_2/documentation_system/990_appendix_a.md)<!--r915552584563--> |
 | (생성물) | Tag 사전 — 번호를 «쓸 때» 찾는 창구 | [`Tag.md`](Tag.md)<!--r185390181258--> |
 
 > **가운데 열이 한국어 검색을 받는다** — 경로는 영문이므로 「공통형식」으로 `grep` 해도

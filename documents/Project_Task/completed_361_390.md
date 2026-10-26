@@ -38,7 +38,7 @@ tag: t871804201129
 | 384 | 2026-09-01 | [세션 귀속 표시가 거짓으로 붙었다 · 쉘 편집을 「모른다」로 받는다](completed_361_390/entry_2026-09-01_shell_edit_blind_spot.md)<!--r389670396958--> | — |
 | 383 | 2026-09-01 | [표면 검사가 남의 세션 것을 내 것으로 짚었다](completed_361_390/entry_2026-09-01_session_attribution.md)<!--r639024013336--> | — |
 | 382 | 2026-09-01 | [표면 검사기를 남의 저장소에서도 돌게 했다](completed_361_390/entry_2026-09-01_surface_engine_rules.md)<!--r725476633583--> | — |
-| 381 | 2026-09-01 | [사업화·OSS 수익화 타당성을 판정했다](completed_361_390/entry_2026-09-01_monetization_assessment.md)<!--r366343409923--> | — |
+| 381 | 2026-09-01 | [사업화·OSS 수익화 타당성을 판정했다](../secret/level_2/Project_Task/completed_361_390/entry_2026-09-01_monetization_assessment.md)<!--r366343409923--> | — |
 | 380 | 2026-08-31 | [`Tag.md` 머리말이 남의 저장소에서 깨진 링크를 냈다](completed_361_390/entry_2026-08-31_gen_tags_cross_repo_spec_link.md)<!--r364361404081--> | — |
 | 379 | 2026-08-31 | [몸통의 근거를 빼는 값을 쟀다 — 순증이라 이행 안 함](completed_361_390/entry_2026-08-31_body_evidence_volume.md)<!--r944522937101--> | — |
 | 378 | 2026-08-31 | [옮긴 자리에 남은 흔적을 걷었다](completed_361_390/entry_2026-08-31_chain_move_residue.md)<!--r961055335442--> | — |

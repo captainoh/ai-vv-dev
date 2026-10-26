@@ -38,3 +38,6 @@ documents/.surface_state.json
 # 밖 이름 캐시 — 만든 기계에만 산다 (체계 §4.3.1 · ADR-DS-0026)
 #   커밋하면 「캐시가 없는 자리」가 사라져 단독 성립을 잴 수 없다.
 Tag_external.md
+
+# 비밀 등급 «커밋 안 함» — 정책 문서 documents/secret/policy.md 가 정한다 (체계 §2.5 · 검사 D58 · D59)
+documents/secret/level_1/

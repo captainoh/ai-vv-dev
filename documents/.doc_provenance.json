@@ -26,7 +26,7 @@
     "profiles/mcp/servers.yaml": "0fee1fb9ef41a9bc3eae0fb6453d93ba3f93c3bd7fa957e1cb186385e033755c",
     "profiles/workspace/CLAUDE.template.md": "0656152f2af57f447dd52a4c2626de281c9815e6f07c7b882c12732d542c4d9b",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
-    ".gitignore": "54531ed6811cb923ff106cd028eafa4e612105c2e9807a5a911841325b55c33a"
+    ".gitignore": "85f5318f93474167f85b25ba9dcee336527028e6738538b2740a41f2fc11758d"
   },
   "documents/Guide/install.md": {
     "install/install.ps1": "99397ca9bb522b02e5a272966f93ec7c7cf87371be6f736c4faf14673b94f9b6",
@@ -279,8 +279,8 @@
     "documents/Analysis/skill_layer_survey.md": "ad990ed43233d247294ab4cabc6a49e0f798adb7082caa40f19005628288bdcb"
   },
   "documents/SDD/040_SDD_documentation_system.md": {
-    "documents/documentation_system/README.md": "d84b3a998f6850b8db6be7c2d13192285e5d88783570ce50d91b1376a992d30e",
-    "documents/documentation_system/020_scope.md": "cc8e3e85941e28bc94891e3a3f084f311a50bf7cf118ec51095f218e812f1bb7",
+    "documents/documentation_system/README.md": "bbd4e074aa844891d0264ae985662f51d8ebe2cf9a306af1e21ad308b73730d6",
+    "documents/documentation_system/020_scope.md": "67a6543286ae2f747b89e75f075982536216bd3862cd0cfa472135858e979be5",
     "documents/documentation_system/042_non_chain.md": "fb5caf0015d63aa6a37ba4c796f692505ec647ae2a5970b7c1454dc211f5df94",
     "documents/documentation_system/050_format.md": "8196539341520568a3f9787802298fd8ec4401798a20535172fa0370ddc767ba",
     "documents/documentation_system/070_traceability.md": "b4169427bc8449058f372974c79b6887984a995af86b687357181a595a70d753",
@@ -344,7 +344,7 @@
     "documents/documentation_system/070_traceability.md": "b4169427bc8449058f372974c79b6887984a995af86b687357181a595a70d753"
   },
   "documents/SDD/040_SDD_documentation_system/031_seed.md": {
-    "documents/documentation_system/020_scope.md": "cc8e3e85941e28bc94891e3a3f084f311a50bf7cf118ec51095f218e812f1bb7",
+    "documents/documentation_system/020_scope.md": "67a6543286ae2f747b89e75f075982536216bd3862cd0cfa472135858e979be5",
     "scripts/seed_docs.py": "70a4e9e01be7a4467d1583d8dbb108b8e2b0db342af601e870a49d2838f45cb9"
   },
   "documents/SDD/040_SDD_documentation_system/033_absorb.md": {
@@ -385,6 +385,6 @@
     "scripts/check_docs.py": "d0bcde33735140d4e2c600da87ac5246f5bef3e8b595b8f3821fba9cdfbd55d3"
   },
   "documents/SDD/040_SDD_documentation_system/035_secret_grades.md": {
-    ".gitignore": "54531ed6811cb923ff106cd028eafa4e612105c2e9807a5a911841325b55c33a"
+    ".gitignore": "85f5318f93474167f85b25ba9dcee336527028e6738538b2740a41f2fc11758d"
   }
 }

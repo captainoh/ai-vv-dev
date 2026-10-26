@@ -37,7 +37,7 @@ source: [scripts/check_docs.py]
 ### 23.1 공용 함수 — `doc_scope` [SDD_RM §23.1]<!--t718766043922-->
 
 **코드 자리**: 새 모듈 `scripts/doc_scope.py` — 표준 라이브러리만 쓴다.
-`struct_words.py` 와 같은 자리에 두는 까닭도 같다 — `check_docs.py` 는 생성기 전용 `gen_common` 을 가져오지 않는다.
+`struct_words.py` 와 같은 자리에 두는 까닭도 같다 — `check_docs.py` 는 생성기 전용 `gen_common` 을 가져오지 않는다(2026-10-26 코드).
 
 | 함수 | 동작 |
 |---|---|

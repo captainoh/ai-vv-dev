@@ -327,8 +327,8 @@ tag: t299259570106
 | DD-RM-56 | `557300615566` | DD-RM-56 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 세지 않는 것 — 저장소 «상태» 는 기준선 밖이다 ( · … | 8 |
 | DD-RM-57 | `722696399683` | DD-RM-57 |  | 수동 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md) | 21. 발급 최대를 «닻» 으로 구한다 — 이행 (DD-RM… | 9 |
 | DD-RM-58 | `631566135488` | DD-RM-58 |  | 수동 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md) | 10.9 SyRS 는 «진입 파일 + 조각» 으로 읽는다 (… | 3 |
-| DD-RM-59 | `789832679673` | DD-RM-59 |  | 수동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22. 구조 낱말 — 병기를 떼고 견준다 — 이행 (DD-R… | 6 |
-| DD-RM-60 | `590342272312` | DD-RM-60 |  | 수동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.4 본문 언어와 무관하다 — 이행 (DD-RM-60) | 3 |
+| DD-RM-59 | `789832679673` | DD-RM-59 |  | 수동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22. 구조 낱말 — 병기를 떼고 견준다 — 이행 (DD-R… | 8 |
+| DD-RM-60 | `590342272312` | DD-RM-60 |  | 수동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.4 본문 언어와 무관하다 — 이행 (DD-RM-60) | 6 |
 | DD-RM-61 | `988001389307` | DD-RM-61 |  | 수동 | [230_secret_grades.md](SDD/020_SDD_rule_monitoring/230_secret_grades.md) | 23. 문서 목록에서 비밀 등급 폴더를 뺀다 — 이행 (DD… | 7 |
 | DD-RM-62 | `524222906977` | DD-RM-62 |  | 수동 | [230_secret_grades.md](SDD/020_SDD_rule_monitoring/230_secret_grades.md) | 23.2 비밀 참조 판정 — 이행 (DD-RM-62) | 5 |
 | DD-RM-63 | `573048126142` | DD-RM-63 |  | 수동 | [230_secret_grades.md](SDD/020_SDD_rule_monitoring/230_secret_grades.md) | 23.3 정책 검사 — `검사 D57` · `검사 D58` … | 4 |
@@ -589,9 +589,9 @@ tag: t299259570106
 | SDD_RM §21.2 | `470388056360` | SDD_RM |  | 자동 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md) | 21.2 조회 입구 — `gen_tags.py` 가 답한다 | 2 |
 | SDD_RM §21.3 | `234337271269` | SDD_RM |  | 자동 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md) | 21.3 검사 입구 — `검사 D55` · 새로 쓴 줄만 | 3 |
 | SDD_RM §21.4 | `627531208853` | SDD_RM |  | 자동 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md) | 21.4 여기서 «재지 않는» 것 | 2 |
-| SDD_RM §22.1 | `371928992937` | SDD_RM |  | 자동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.1 공용 함수 — `strip_gloss` | 2 |
-| SDD_RM §22.2 | `703774025230` | SDD_RM |  | 자동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.2 자리 — 낱말 그대로 찾던 곳 | 1 |
-| SDD_RM §22.3 | `742560378218` | SDD_RM |  | 자동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.3 관문 시험 — 병기를 덧붙여도 지적이 늘지 않는다 | 3 |
+| SDD_RM §22.1 | `371928992937` | SDD_RM |  | 자동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.1 공용 함수 — `strip_gloss` | 3 |
+| SDD_RM §22.2 | `703774025230` | SDD_RM |  | 자동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.2 자리 — 낱말 그대로 찾던 곳 | 3 |
+| SDD_RM §22.3 | `742560378218` | SDD_RM |  | 자동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.3 관문 시험 — 병기를 덧붙여도 지적이 늘지 않는다 | 4 |
 | SDD_RM §23.1 | `718766043922` | SDD_RM |  | 자동 | [230_secret_grades.md](SDD/020_SDD_rule_monitoring/230_secret_grades.md) | 23.1 공용 함수 — `doc_scope` | 2 |
 | SDD_RM §23.4 | `341480316276` | SDD_RM |  | 자동 | [230_secret_grades.md](SDD/020_SDD_rule_monitoring/230_secret_grades.md) | 23.4 관문 시험 — 심어도 결과가 같다 | 1 |
 | SDD_RM §3.1 | `538582104184` | SDD_RM |  | 자동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.1 hook H2  (검사대상: 고친 파일 **하나** … | 6 |
@@ -688,8 +688,8 @@ tag: t299259570106
 | SR-138 | `497011963933` | SR-138 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-138 · 공개본에서 뺀 문서를 가리키는 참조가 «끊긴… | 7 |
 | SR-139 | `473781334833` | SR-139 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-139 · 공개본은 받은 그대로 설치되고 검사와 시험이… | 5 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 23 |
-| SR-140 | `155033329635` | SR-140 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-140 · 검사가 다른 언어로 옮긴 본문을 받아들인다 | 5 |
-| SR-141 | `707159108785` | SR-141 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-141 · 검사와 생성기가 구조 낱말 뒤의 다른 언어 … | 4 |
+| SR-140 | `155033329635` | SR-140 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-140 · 검사가 다른 언어로 옮긴 본문을 받아들인다 | 6 |
+| SR-141 | `707159108785` | SR-141 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-141 · 검사와 생성기가 구조 낱말 뒤의 다른 언어 … | 5 |
 | SR-142 | `886899020309` | SR-142 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-142 · project 가 문서 본문 언어를 설정으로… | 3 |
 | SR-143 | `711315136367` | SR-143 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-143 · 한 project 안에서 같은 말은 같은 번… | 5 |
 | SR-144 | `110601899456` | SR-144 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-144 · 규격 문서와 작성예시를 다른 언어로 번역해 … | 1 |
@@ -827,7 +827,7 @@ tag: t299259570106
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
 | WP-25 | `216374281733` | WP-25 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 6 |
 | WP-26 | `217174809785` | WP-26 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 25 |
-| WP-27 | `755489042361` | WP-27 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 73 |
+| WP-27 | `755489042361` | WP-27 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 순서 | 74 |
 | WP-28 | `774547223735` | WP-28 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 38 |
 | WP-29 | `890902799592` | WP-29 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` | WP-3.1 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 17 |
@@ -1683,7 +1683,7 @@ tag: t299259570106
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 24 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 11 |
-| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 65 |
+| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 66 |
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](Analysis/feature_plan_coverage.md) | (파일) | 7 |
 | feature_plan_coverage_survey | `219261787412` |  |  | 수동 | [feature_plan_coverage_survey.md](Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | 수동 | [feature_task.md](Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
@@ -2198,6 +2198,7 @@ tag: t299259570106
 | phase_255 | `341926791122` |  |  | 수동 | [phase_255.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_255.md) | (파일) | 9 |
 | phase_256 | `921545933575` |  |  | 수동 | [phase_256.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_256.md) | (파일) | 7 |
 | phase_257 | `408826938290` |  |  | 수동 | [phase_257.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_257.md) | (파일) | 6 |
+| phase_258 | `253584296774` |  |  | 수동 | [phase_258.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_258.md) | (파일) | 5 |
 | phase_26 | `241850707336` |  |  | 수동 | [phase_26.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_26.md) | (파일) | 2 |
 | phase_26 | `306041641140` |  |  | 수동 | [phase_26.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_26.md) | (파일) | 3 |
 | phase_26 | `546399298080` |  |  | 수동 | [phase_26.md](Implementation/tag_tool/gen_tags/feature_task/phase_26.md) | (파일) | 2 |
@@ -2840,7 +2841,7 @@ tag: t299259570106
 | work_plan | `207000702618` |  |  | 수동 | [work_plan.md](Works/scenario_flow_and_sibling_alias/work_plan.md) | (파일) | 10 |
 | work_plan | `208957558778` |  |  | 수동 | [work_plan.md](Works/doc_system_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `208970626981` |  |  | 수동 | [work_plan.md](Works/head_table_declaration/work_plan.md) | (파일) | 7 |
-| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](Works/public_release/work_plan.md) | (파일) | 13 |
+| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](Works/public_release/work_plan.md) | (파일) | 14 |
 | work_plan | `218628221406` |  |  | 수동 | [work_plan.md](Works/skill_layer_fill/work_plan.md) | (파일) | 11 |
 | work_plan | `223485317569` |  |  | 수동 | [work_plan.md](Works/generators_multi_root/work_plan.md) | (파일) | 1 |
 | work_plan | `225996714887` |  |  | 수동 | [work_plan.md](Works/spec_ref_drift_repair/work_plan.md) | (파일) | 2 |
@@ -3658,7 +3659,7 @@ tag: t299259570106
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5. 공통 형식 | 30 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 21 |
-| 체계 §5.1 | `682374265893` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1 문서 구조 | 69 |
+| 체계 §5.1 | `682374265893` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1 문서 구조 | 70 |
 | 체계 §5.1.1 | `561244327749` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1.1 머리글 표 — 무엇을 담나 (v8.24) | 87 |
 | 체계 §5.10 | `591963742349` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.10 문서 이동 — 갈래가 둘이다 | 35 |
 | 체계 §5.2 | `703342184161` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.2 frontmatter 규격 | 70 |

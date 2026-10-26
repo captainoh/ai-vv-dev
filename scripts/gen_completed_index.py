@@ -27,13 +27,14 @@ import re
 import sys
 from pathlib import Path
 from gen_common import period_of, section_key, section_label, write_generated  # noqa: E402
+from struct_words import heading_re  # noqa: E402 — 병기를 받는 제목(DD-RM-59)
 
 DOCS = "documents"
 TASK_FILE = "Project_Task.md"
 TASK_DIR = "Project_Task"
 MODULE_ENTRY = "module_task.md"
 SECTION = re.compile(r"^completed_(\d+)_(\d+|early)$")
-DONE_HEAD = re.compile(r"^##\s+(?:\d+\.\s*)?완료\s*$")
+DONE_HEAD = re.compile(heading_re("완료", 2))   # `## 3. 완료 (Done)` 도 받는다 — 병기 때문에 쓰기를 거부하지 않는다
 # 🔴 `\r` 를 받는다 — 작업 트리의 문서가 CRLF 일 수 있다(시험이 그 자리에서 잡았다 · 2026-10-10).
 FM_TAG = re.compile(r"^tag: (t\d{12,})\r?$", re.M)
 BULLET = re.compile(r"^- \*\*(\d{4}-\d{2}-\d{2})")

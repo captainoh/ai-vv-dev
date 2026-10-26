@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-10-23
+updated: 2026-10-26
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -635,6 +635,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-26** — [Phase 258](feature_task/phase_258.md)<!--r253584296774--> 을 닫았다 — 구조 낱말 뒤의 병기를 떼고 견주는 공용 함수(`struct_words.py`)와 관문 시험 둘. `DD-RM-59` · `DD-RM-60` 을 이행한다.
+  시험이 드러낸 실제 자리는 `STRICT_CHANGELOG` 를 쓰는 네 자리였다 — 설계 목록을 그에 맞췄다. 판은 조율형 계획서의 차례 12 에서 올린다.
 
 - **2026-10-23 (5차)** — Phase 257 을 닫았다 — `검사 D56` 이 이행 선언 «절» 칸의 보이는 `§N` 이 열쇠의 지금 절 번호와 다르면 경고한다. 판 `v8.259`.
   git worktree 재현(번호 사라짐 · 맞바꿈)에서 각각 1 · 2건을 짚었다. `Q-317` 을 닫고(618차), 파서가 열쇠로 읽게 하는 안은 새 대기열 항목으로 넘겼다.

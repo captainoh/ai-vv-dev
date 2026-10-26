@@ -67,6 +67,9 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from struct_words import GLOSS, strip_gloss  # noqa: E402 — 구조 낱말의 병기를 떼고 견준다(DD-RM-59)
+
 # ── [체계 §5.2.1]<!--r497268568364--> status 전체 목록 ───────────────────────────────
 VALID_STATUS = {
     "draft", "reviewed", "stale", "skeleton",
@@ -1006,7 +1009,7 @@ GLOSSARY_HEADING = re.compile(r"^ {0,3}#{1,6}\s*(?:📖\s*)?(?:용어|단어)")
 #    🔴 사슬 «밖» 은 느슨하게 둔다 — 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §7).
 # 🔴 `sdd_top` 을 회수하며 `sdd` 를 `CHAIN_TYPES` 로 올렸다 (v8.184).
 STRICT_CHANGELOG_TYPES = CHAIN_TYPES
-STRICT_CHANGELOG = re.compile(r"^ {0,3}#{1,6}\s*변경\s*이력\s*$")
+STRICT_CHANGELOG = re.compile(rf"^ {{0,3}}#{{1,6}}\s*변경\s*이력{GLOSS}\s*$")   # 병기를 받는다(DD-RM-59)
 TABLE_RULE = re.compile(r"^\s*\|[\s:|-]*-[\s:|-]*\|\s*$")   # 표의 «구분선» 한 줄
 ANY_HEAD = re.compile(r"^#{1,6}\s")        # 제목 — «층 무관» 이다 (Q-228 · 2026-09-09)
 BODY_START = re.compile(                   # 여기부터는 본문이다 — 머리글 표가 설 자리가 아니다
@@ -5455,7 +5458,7 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
 #
 #   🔴 머리글 구역(앞 40줄)의 «라벨»만 인정한다. 본문 낱말을 세면 오탐이 난다 —
 #      실측에서 「상위 버전 대기」·「상위 링크는 E3 예외」가 잡혔다.
-UPSTREAM_LABEL = re.compile(r"^[|>].*\*\*(상위|변경 대상)\*\*")
+UPSTREAM_LABEL = re.compile(rf"^[|>].*\*\*(상위|변경 대상){GLOSS}\*\*")   # 병기를 받는다(DD-RM-59)
 UPSTREAM_CHAIN_TYPES = frozenset({"mrs", "ocd", "syrs", "sdd"})
 UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없|불필요|해당 없)")
 HEADER_LINES = 40
@@ -5662,7 +5665,20 @@ HEADER_ROWS = {
     # 씨앗과 생성 구역의 경계를 머리글이 밝힌다 (v8.152).
     "traceability":    ("성격", "생성"),
 }
-ROW_LABEL = re.compile(r"^\|\s*\**([^|*]{1,20}?)\**\s*\|")
+ROW_LABEL = re.compile(rf"^\|\s*\**([^|*]+?)\**{GLOSS}\s*\|")
+
+
+def row_label(line: str) -> str | None:
+    """머리글 표 첫 칸의 열쇠 — 병기를 뗀 뒤 20자 안이어야 열쇠로 본다(DD-RM-59).
+
+    🔴 종전에는 칸의 «앞 20자» 만 읽어, 병기를 붙인 열쇠(`완료 이력 (Completed History)`)를 못 읽었다.
+       길이는 병기를 «뗀 뒤» 잰다 — 20자 제한의 뜻(본문 문장을 열쇠로 오인하지 않는다)은 그대로다.
+    """
+    m = ROW_LABEL.match(line)
+    if not m:
+        return None
+    label = strip_gloss(m.group(1).strip())
+    return label if len(label) <= 20 else None
 
 
 # 🔴 «두면 안 되는» 행 — 축이 `D12` 와 반대다 ([체계 §5.1.1]<!--r561244327749--> · v8.143).
@@ -5749,10 +5765,9 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
     head = [doc.lines[i] for i in head_table_lines(doc)]
     out: list[Finding] = []
     for off, line in enumerate(head):
-        m = ROW_LABEL.match(line)
-        if not m:
+        label = row_label(line)
+        if label is None:
             continue
-        label = m.group(1).strip()
         for bad in FORBIDDEN_ROWS:
             if bad in label:
                 out.append(Finding("D24", doc.rel, doc.fm_end + 2 + off,
@@ -5791,8 +5806,8 @@ def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
     head = [doc.lines[i] for i in head_table_lines(doc)]
     out: list[Finding] = []
     for off, line in enumerate(head):
-        m = ROW_LABEL.match(line)
-        if not m or EXCLUSION_LABEL not in m.group(1).strip():
+        label = row_label(line)
+        if label is None or EXCLUSION_LABEL not in label:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         body = cells[1] if len(cells) >= 2 else ""
@@ -5832,7 +5847,7 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
     if kind not in HEADER_ROWS:
         return []
     head = [doc.lines[i] for i in head_table_lines(doc)]
-    labels = [m.group(1).strip() for m in (ROW_LABEL.match(l) for l in head) if m]
+    labels = [lb for lb in (row_label(l) for l in head) if lb is not None]
     need = list(HEADER_ROWS[kind])
     # 🔴 자기가 «진입점» 이면 「진입점」 행 대신 「형태」다 (v8.184 · [체계 §5.1.1]<!--r561244327749-->).
     #    가리킬 위가 없고, 사슬형/지도형을 그 행이 가른다([체계 §4.4.1]<!--r750361799249-->).
@@ -5849,10 +5864,9 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
     # 🔴 라벨만 보면 «있는데 빈» 행을 통과시킨다 (2026-08-25).
     #    `—` 는 「해당 없음」을 밝힌 것이라 빈 칸이 아니다.
     for line in head:
-        m = ROW_LABEL.match(line)
-        if not m:
+        label = row_label(line)
+        if label is None:
             continue
-        label = m.group(1).strip()
         if not any(w in label for w in need):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]

@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-10-26
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -635,6 +635,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-26 (2차)** — [Phase 259](feature_task/phase_259.md)<!--r484349260259--> 을 닫았다 — 문서 목록에서 비밀 등급 폴더를 빼는 공용 함수(`doc_scope.py`) · 비밀 참조 판정 · 정책 검사 셋(`D57` · `D58` · `D59`). `DD-RM-61` ~ `DD-RM-63` · `DD-DS-31` · `DD-DS-32` 를 이행한다.
+  구현이 설계 셋을 고치게 했다 — `D59` 로 가르기 · `D37` · `secret_link_target` 의 인자. 그 고침을 사람이 검토해 승인했다.
 
 - **2026-10-26** — [Phase 258](feature_task/phase_258.md)<!--r253584296774--> 을 닫았다 — 구조 낱말 뒤의 병기를 떼고 견주는 공용 함수(`struct_words.py`)와 관문 시험 둘. `DD-RM-59` · `DD-RM-60` 을 이행한다.
   시험이 드러낸 실제 자리는 `STRICT_CHANGELOG` 를 쓰는 네 자리였다 — 설계 목록을 그에 맞췄다. 판은 조율형 계획서의 차례 12 에서 올린다.

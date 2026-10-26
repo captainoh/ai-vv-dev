@@ -69,6 +69,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from struct_words import GLOSS, strip_gloss  # noqa: E402 — 구조 낱말의 병기를 떼고 견준다(DD-RM-59)
+# 문서 루트를 훑는 자리는 비밀 등급 폴더를 빼고 훑는다(DD-RM-61) — 자리마다 거르지 않는다
+from doc_scope import is_secret, iter_docs, read_policy, secret_link_target  # noqa: E402
 
 # ── [체계 §5.2.1]<!--r497268568364--> status 전체 목록 ───────────────────────────────
 VALID_STATUS = {
@@ -164,6 +166,8 @@ VALID_TYPE = {
     #   🔴 `moc` 을 재사용하지 «않는다» — 저쪽은 사람이 쓰는 지도라
     #      GENERATED_INDEX_TYPES 의 가독성 면제가 안 걸린다(`works_index` 와 같은 판단).
     "traceability",
+    # 비밀 등급 정책 — `secret/policy.md` 한 자리에만 선다 ([DD-DS-31]<!--r162171137738--> · `L4` 가 자리를 잠근다).
+    "secret_policy",
 }
 
 # 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
@@ -209,6 +213,8 @@ TYPE_LIFECYCLE = {
     "traceability": UPDATE,
     # 짝 문서는 규칙 파일과 같은 «갱신» 이다 — 규칙이 바뀌면 예시도 바뀐다(v8.69).
     "template": UPDATE,
+    # 정책은 등급이 바뀌면 고친다 — 갱신형이다(DD-DS-31).
+    "secret_policy": UPDATE,
     "changelog": APPEND, "changelog_index": UPDATE, "changelog_entry": FROZEN,
     # "runbook"·"work_plan"·"phase" 는 «전이» 라 status 로 가른다 (아래 lifecycle)
 #   🔴 옛 값 `plan` 은 2026-08-16 에 회수됐다 — 목록에서 뺐다(2026-08-30 정정).
@@ -394,7 +400,7 @@ SEVERITY_ERROR = "E"
 #    경고로 두면 기준선이 흡수해 «늘지 않았다» 로 조용해지고, 규격이 있으나 없으나 같아진다.
 #    🔴 코드 이름을 «E»로 바꾸지 않은 근거는 인용처다 — `D26` 지칭이 열한 곳에 있다.
 # 🔴 «접두 E» 밖의 오류 — 규칙이 접두 하나가 아니게 된 뒤로 목록이 정본이다.
-ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44", "D48", "D50"})
+ERROR_CODES = frozenset({"D26", "D38", "D39", "D41", "D42", "D44", "D48", "D50", "D57", "D58"})
 
 
 def is_error_code(code: str) -> bool:
@@ -733,6 +739,17 @@ def check_unclosed_links(doc: Doc) -> list[Finding]:
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 
+def _secret_dest(doc: Doc, href: str, root: Path, docs_dir: Path | None = None) -> Path | None:
+    """링크 목적지가 비밀 등급 폴더면 그 절대경로, 아니면 None ([DD-RM-62]<!--r524222906977--> · DD-RM-62).
+
+    🔴 비밀 참조는 «경로» 로 알아본다 — 사람이 붙이는 고정 표시에 기대지 않는다(붙이기를 잊으면 샌다).
+    문서 루트를 안 주면 그 문서가 든 첫 폴더로 본다 — 한 파일 검사(`run_one`)도 같은 판정을 받게.
+    """
+    base = docs_dir or root / Path(doc.rel).parts[0]
+    rel = secret_link_target(href, doc.path, base)
+    return base / rel if rel else None
+
+
 def check_links(doc: Doc, root: Path) -> list[Finding]:
     """E3 깨진 상대 링크 + 앵커 금지. 코드 펜스 안은 건너뛴다 (명세 1).
 
@@ -759,6 +776,8 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
             resolved = (doc.path.parent / t).resolve()
             if resolved.exists():
                 continue
+            if _secret_dest(doc, t, root):
+                continue                   # 비밀 참조 — 대상이 없는 것은 «의도된 부재» 다(DD-RM-62)
             try:
                 resolved.relative_to(root.resolve())
                 note = ""
@@ -1263,6 +1282,14 @@ def check_filename_type(doc: Doc) -> list[Finding]:
         return [Finding("L4", doc.rel, 1,
                         f"`{doc.name}` 은 폐기된 이름이다",
                         f"`{LEGACY_NAMES[doc.name]}` 로 바꾼다 — 체계 §5.2.0")]
+    # 🔴 정책 문서는 «자리» 로 잠근다 ([DD-DS-31]<!--r162171137738-->) — `policy.md` 는 흔한 이름이라
+    #    이름만으로 잠그면 다른 폴더의 같은 이름이 걸린다. 양쪽을 다 본다 — 자리 ↔ type.
+    t = doc.frontmatter.get("type", "")
+    at_policy = tuple(Path(doc.rel).parts[-2:]) == ("secret", "policy.md")
+    if t and t != "stub" and at_policy != (t == "secret_policy"):
+        return [Finding("L4", doc.rel, 1,
+                        f"`secret/policy.md` 자리와 type `{t}` 이 어긋났다",
+                        "정책 문서는 문서 루트의 `secret/policy.md` 한 자리이고 type 은 `secret_policy` 다")]
     allowed = FILENAME_TYPES.get(doc.name)
     if not allowed:
         return []                       # 이름이 규격에 없으면 판정하지 않는다
@@ -2194,7 +2221,7 @@ def check_entry_index(root: Path, docs_dir: Path) -> list[Finding]:
 def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     """D1 빈 폴더 — [체계 §2.1]<!--r675127520621--> 이 금지한다."""
     out = []
-    for d in sorted(docs_dir.rglob("*")):
+    for d in iter_docs(docs_dir, "*"):
         if d.is_dir() and not any(d.iterdir()):
             out.append(Finding("D1", str(d.relative_to(root)).replace("\\", "/"), 0,
                                "빈 폴더 — 지운다(체계 §2.1)"))
@@ -2312,7 +2339,7 @@ def check_ascii_names(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 ASCII 통과가 «좋은 이름» 을 뜻하지 않는다. 공백·대문자·길이는 보지 않는다.
     """
     out: list[Finding] = []
-    for p in sorted(docs_dir.rglob("*")):
+    for p in iter_docs(docs_dir, "*"):
         # 🔴 도구가 만든 캐시는 «문서가 아니다» — git 도 무시한다.
         #    꼴 판정을 넓히자 그 자리에서 8건이 떴다(2026-09-03).
         if CACHE_DIR in p.parts:
@@ -2377,6 +2404,8 @@ def _code_types() -> dict:
         # 🔴 `D49` 는 «계열이 없다» — 규격 문서 하나를 재므로 층에 안 매인다.
         #    빈 집합을 두면 `D28` 이 «어느 층 skill 에도 요구하지 않는다» 로 읽는다.
         "D49": frozenset(),          # 규격의 작성예시 — 층 밖이다
+        # 비밀 등급 정책 — 정책 표와 저장소 상태를 잰다. 층에 안 매인다(DD-RM-63)
+        "D57": frozenset(), "D58": frozenset(), "D59": frozenset(),
         "D31": frozenset({"sdd"}),   # 지적은 지도에 찍히고 고치는 자리도 거기다
         # 🔴 «조각» 이 대상이나 계열은 하나가 아니다 — 규칙서는 `rule_file`,
         #    설계는 `sdd` 다. 분모는 «선언» 이 정한다(v8.181).
@@ -2578,7 +2607,7 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
                                f"설계 항목 ID {did} 가 {len(places)}곳에 있다 — "
                                f"{' · '.join(places[1:])}",
                                "한 설계 문서 안에서 유일하다 (체계 §5.2.5)"))
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         raw = (doc.frontmatter.get("implements") or "").strip().strip("[]")
         for item in (x.strip() for x in raw.split(",")):
@@ -2597,7 +2626,7 @@ def _design_id_census(root: Path, docs_dir: Path) -> dict[str, list[str]]:
        두 벌을 만들면 한쪽만 고쳐져 서로 다른 답을 낸다(체계 §5.3 SSOT).
     """
     where: dict[str, list[str]] = {}
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         kind = (doc.frontmatter.get("type") or "").strip()
         # 🔴 «경로 의존» 을 걷었다 (2026-09-06 · v8.181 · [ADR-DS-0028 §5]<!--r374689345904-->).
@@ -2661,7 +2690,7 @@ def check_design_ranges(root: Path, docs_dir: Path) -> list[Finding]:
     if not top:
         return []                      # ID 를 아직 안 쓰는 저장소 — 조용하다
     out: list[Finding] = []
-    for f in sorted(docs_dir.rglob("*.md")):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         if (doc.frontmatter.get("type") or "").strip() in FROZEN_TYPES_FOR_RANGE:
             continue
@@ -2717,7 +2746,7 @@ def entry_dirs(root: Path, docs_dir: Path) -> dict:
     if key in _ENTRY_CACHE:
         return _ENTRY_CACHE[key]
     out: dict = {}
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         if CACHE_DIR in f.parts:
             continue
         try:
@@ -2971,6 +3000,8 @@ def check_alias_target(doc: Doc, root: Path) -> list[Finding]:
             a = alias.strip().strip("`").strip("*").strip()
             if not FILEISH_ALIAS.match(a) or a.isdigit():
                 continue           # 자유 별명·Phase 번호는 대조하지 않는다
+            if _secret_dest(doc, target, root):
+                continue           # 비밀 참조 — 표시 글자는 사람이 쓴다(DD-RM-62)
             try:
                 if not (base / target).is_file():
                     continue       # 깨진 링크는 `E3` 의 몫이다
@@ -3276,7 +3307,7 @@ def _unknown_design_names(root: Path, docs: str = "documents") -> list:
     named = {d for per in decl_designs(root, docs).values() for d in per}
     if not named:
         return []
-    stems = {f.stem for f in (Path(root) / docs).rglob("*.md") if _doc_type(str(f)) == "sdd"}
+    stems = {f.stem for f in iter_docs(Path(root) / docs) if _doc_type(str(f)) == "sdd"}
     return sorted(named - stems)
 
 
@@ -3367,7 +3398,7 @@ def _chain_up(root: Path, docs_dir: Path) -> dict:
     """
     item_to_req: dict = {}                       # DD-XX-NN → {SR-..}
     path_to_items: dict = {}                     # Implementation/<Unit>/<Feature> → {DD-..}
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         kind = (doc.frontmatter.get("type") or "").strip()
         items = fm_list(doc, "implements")
@@ -3523,7 +3554,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     if not reqs:
         return out
     covered = set()
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         if (doc.frontmatter.get("type") or "").strip() == "sdd":
             covered |= set(mapping_of(doc, root, docs_dir.name))
@@ -3635,7 +3666,7 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
     """D27 `implements` 나 이행표가 가리킨 상위 항목이 그 문서에 없다."""
     known = _known_ids(root, docs_dir)
     out: list[Finding] = []
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         kind = (doc.frontmatter.get("type") or "").strip()
         if kind not in CHAIN_SERIES or doc.frozen_lines:
@@ -3912,7 +3943,7 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
     up = _chain_up(root, docs_dir)
     boundary = _boundary_reqs(root, docs_dir)
     out: list[Finding] = []
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         if (doc.frontmatter.get("type") or "").strip() != "test":
             continue
@@ -3972,7 +4003,7 @@ def check_version_entries(root: Path, docs_dir: Path) -> list[Finding]:
     **작다고 느낀 「한 구절 추가」에서 빠졌다.**
     """
     out: list[Finding] = []
-    for folder in sorted({p.parent for p in docs_dir.rglob("Changelog") if p.is_dir()}):
+    for folder in sorted({p.parent for p in iter_docs(docs_dir, "Changelog") if p.is_dir()}):
         logs = {m.group(1) for f in (folder / "Changelog").glob("*.md")
                 if (m := LOG_VER.search(f.name))}
         seen: dict = {}
@@ -4173,6 +4204,71 @@ def _external_index(root: Path) -> set:
     return nums
 
 
+SECRET_REF = re.compile(r"\]\(([^)\s]+)\)<!--r(\d{12,})-->")   # 경로가 붙은 참조 — 경로로 비밀을 가른다
+
+
+def check_secret_policy(root: Path, docs_dir: Path) -> list[Finding]:
+    """D57 · D58 · D59 비밀 등급 정책 ([DD-RM-63]<!--r573048126142--> · DD-RM-63).
+
+    D57 오류 — 한 등급이 «커밋 안 함» 과 «내보냄» 을 함께 갖는다(정책 안의 모순).
+    D58 오류 — «커밋 안 함» 등급 폴더의 파일이 추적 대상이다(`git ls-files`).
+    D59 경고 — 그 등급 폴더가 무시 규칙 밖이다(`git check-ignore`) — SR-158 이 서 있는지 잰다.
+
+    🔴 정책 문서가 없으면 침묵한다 — 어느 등급이 «커밋 안 함» 인지 알 수 없다.
+    🔴 git 밖이면 D58 · D59 를 건너뛰고 «왜» 를 밝힌다(SR-68) — 침묵은 통과와 구별되지 않는다.
+    🔴 D58 과 D59 를 한 코드에 두지 않는다 — 등급은 코드마다 하나다(`is_error_code`).
+    """
+    policy = read_policy(docs_dir)
+    if not policy:
+        return []
+    pfile = docs_dir / "secret" / "policy.md"
+    prel = pfile.relative_to(root).as_posix()
+    lines = pfile.read_bytes().decode("utf-8", "replace").splitlines()
+    out: list[Finding] = []
+    for grade, g in sorted(policy.items()):
+        if g.commit is False and g.export:
+            at = next((n for n, ln in enumerate(lines, 1) if f"`{grade}`" in ln), 1)
+            out.append(Finding("D57", prel, at, f"등급 `{grade}` 이 «커밋 안 함» 인데 «내보냄» 이다",
+                               "커밋하지 않는 문서는 다른 저장소로 나갈 길이 없다 — 둘 중 하나를 고친다(SR-154)"))
+    closed = sorted(grade for grade, g in policy.items() if g.commit is False)
+    if not closed:
+        return out
+    inside = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=str(root),
+                            capture_output=True, text=True)
+    if inside.returncode != 0 or inside.stdout.strip() != "true":
+        print(f"[check_docs] D58 · D59 건너뜀 — git 밖이라 «커밋 안 함» 등급({' · '.join(closed)})의 "
+              "추적 · 무시 규칙을 잴 수 없다")
+        return out
+    for grade in closed:
+        frel = (docs_dir / "secret" / grade).relative_to(root).as_posix()
+        tracked = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "-z", "--", frel],
+                                 cwd=str(root), capture_output=True, text=True)
+        for t in sorted(x for x in tracked.stdout.split("\0") if x):
+            out.append(Finding("D58", t, 1, f"«커밋 안 함» 등급 `{grade}` 의 파일이 추적 대상이다",
+                               "`git rm --cached` 로 추적에서 빼고 무시 규칙을 확인한다(SR-159)"))
+        ignored = subprocess.run(["git", "check-ignore", "-q", "--", frel + "/"],
+                                 cwd=str(root), capture_output=True)
+        if ignored.returncode == 1:
+            out.append(Finding("D59", frel, 1, f"«커밋 안 함» 등급 `{grade}` 의 폴더가 무시 규칙 밖이다",
+                               f"루트 `.gitignore` 에 `{frel}/` 한 줄을 더한다(SR-158)"))
+    return out
+
+
+def _secret_ref_anchor(rel: str, line: int, num: str, dest: Path) -> list[Finding]:
+    """비밀 참조의 대상이 «있을 때만» 닻을 잰다 — 없으면 의도된 부재다 ([DD-RM-62]<!--r524222906977-->)."""
+    if not dest.is_file():
+        return []
+    try:
+        text = dest.read_bytes().decode("utf-8", "replace")
+    except OSError:
+        return []
+    if f"<!--t{num}-->" in text or re.search(rf"^tag:\s*t{num}\s*$", text, re.M):
+        return []
+    return [Finding("D15", rel, line, f"비밀 참조의 닻이 없다: `r{num}`",
+                    "대상 파일은 있는데 그 번호의 닻이 없다 — 닻을 지웠거나 번호를 잘못 적었다. "
+                    "비밀 문서는 사전에 없으므로 대상 파일에서 찾는다(DD-RM-62)")]
+
+
 def check_tags(root: Path, docs_dir: Path,
                deploy_root: Path | None = None,
                axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
@@ -4323,11 +4419,17 @@ def check_tags(root: Path, docs_dir: Path,
                     continue
                 by_alias.setdefault(m.group(1), set()).add(m.group(2))
             ok = {(m.group(1), m.group(2)) for m in TAG_OK.finditer(line)}
+            # 🔴 비밀 참조는 사전으로 풀지 않는다 ([DD-RM-62]<!--r524222906977--> · DD-RM-62) —
+            #    비밀 문서의 닻은 사전에 없다. 대상이 있으면 그 파일 하나만 열고, 없으면 침묵한다.
+            secret = {num: dest for href, num in SECRET_REF.findall(line)
+                      if (dest := _secret_dest(doc, href, root, home))}
             for m in TAG_BAD.finditer(line):
                 kind, num = m.group(1), m.group(2)
                 if (kind, num) in ok:
                     if kind == "t":
                         anchors.setdefault(num, []).append(f"{doc.rel}:{i}")
+                    elif num in secret:
+                        out += _secret_ref_anchor(doc.rel, i, num, secret[num])
                     else:
                         refs.append((num, doc.rel, i))
                     continue
@@ -4345,7 +4447,7 @@ def check_tags(root: Path, docs_dir: Path,
     #    종전에는 닻 중복·별명 판정이 «끝난 뒤» 담겨, 축을 걸친 닻 중복이 통째로
     #    빠져나갔다 — 미해소 판정만 이 뒤에 있어 그것 하나만 축을 넘고 있었다.
     for base in [d for d in (*extra_anchor_dirs, home) if d.is_dir()]:
-        for f in sorted(base.rglob("*.md")):
+        for f in iter_docs(base):
             if f.name == "Tag.md" or f.resolve() in seen:
                 continue                       # 판정 축에서 이미 봤다 — 두 번 세지 않는다
             seen.add(f.resolve())
@@ -4564,7 +4666,7 @@ MULTI_ANCHOR = re.compile(r"\[[^\[\]\n]+\](?:\([^)\n]*\))?<!--t\d{12,}-->")
 def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
     """D36 한 줄에 닻이 둘 이상 남아 있다 — 합류가 남긴 통과 상태다."""
     out: list[Finding] = []
-    for path in sorted(docs_dir.rglob("*.md")):
+    for path in iter_docs(docs_dir):
         try:
             d = load(path, root)
         except Exception:
@@ -4602,7 +4704,7 @@ def check_section_numbers(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 조각 하나뿐인 폴더도 본다 — 한 파일 «안» 의 중복이 실측 2건이었다.
     """
     groups: dict[str, list[tuple[str, str, int]]] = {}
-    for path in sorted(docs_dir.rglob("*.md")):
+    for path in iter_docs(docs_dir):
         try:
             d = load(path, root)
         except Exception:
@@ -4941,9 +5043,11 @@ def anchor_spot_files(spot: Path) -> list[Path]:
     🔴 **세 읽는 쪽이 이 하나를 쓴다** (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->) —
        Tag 판정 · 판독기의 닻 수집 · `gen_tags` 훑기. 각자 가르면 칸 모양을 더할 때 두 벌이 갈린다.
     🔴 파일 칸은 «파일 하나짜리 폴더» 다 — 루트 `README.md` 처럼 닻을 가진 파일만 밝힌다.
+    🔴 비밀 등급 폴더의 닻은 거두지 않는다 ([SDD_RM §23.1]<!--r718766043922--> · DD-TT-13) — 세 읽는 쪽이 함께 빠진다.
+       `skills/`·`profiles/` 칸에는 `secret/<등급>/` 이 없어 걸러지는 것이 없다.
     """
     if spot.is_dir():
-        return sorted(spot.rglob("*.md"))
+        return iter_docs(spot)
     if spot.is_file() and spot.suffix == ".md":
         return [spot]
     return []
@@ -5982,7 +6086,7 @@ def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
     back = max([LOOKBACK] + [len(k) + 2 for k in sec]
                + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
     pre_of: dict = {}
-    for f in docs_dir.rglob("*.md"):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         if doc.frozen_lines:
             continue                              # `R1` 과 같다 — 박제는 안 본다
@@ -6265,7 +6369,7 @@ def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
     out: list[Finding] = []
     files: dict[Path, list] = {}
     declared: set = set()
-    for f in sorted(docs_dir.rglob("*.md")):
+    for f in iter_docs(docs_dir):
         if CACHE_DIR in f.parts:
             continue
         try:
@@ -6292,7 +6396,7 @@ def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
                                "폴더 하나에 진입점은 하나다 (체계 §5.2) — "
                                "나머지는 선언을 뺀다"))
     # 짝 폴더가 있는데 아무도 «자기 것» 이라 선언하지 않았다
-    for f in sorted(docs_dir.rglob("*.md")):
+    for f in iter_docs(docs_dir):
         if CACHE_DIR in f.parts:
             continue
         pair = f.parent / f.name[:-3]
@@ -6407,7 +6511,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
         if not _names:
             _names.append(_sibling_repo_names(root))
         return _names[0]
-    for adr in sorted(docs_dir.rglob("Decisions/*.md")):
+    for adr in iter_docs(docs_dir, "Decisions/*.md"):
         a = load(adr, root)
         # 🔴 «크기» 를 frontmatter «뒤» 부터 센다 (Q-226 · 2026-09-08).
         #    종전에는 원시 줄이라 frontmatter 가 자라면 판정 낱말이 창 밖으로 밀려
@@ -6608,7 +6712,7 @@ def _name_index(root_str: str) -> dict:
         d = root / sub
         if not d.is_dir():
             continue
-        for f in d.rglob("*.md"):
+        for f in (iter_docs(d) if sub == "documents" else d.rglob("*.md")):
             if CACHE_DIR in f.parts:
                 continue
             out.setdefault(f.name, set()).add(str(f))
@@ -7035,7 +7139,7 @@ def _id_anchor_numbers(root_str: str) -> dict:
         d = root / sub
         if not d.is_dir():
             continue
-        for f in d.rglob("*.md"):
+        for f in (iter_docs(d) if sub == "documents" else d.rglob("*.md")):
             for alias, num in pat.findall(f.read_text(encoding="utf-8", errors="replace")):
                 key = alias.strip().strip("`~* ")
                 if TRACE_ID.fullmatch(key):
@@ -7934,7 +8038,7 @@ def check_doc_symbols(root: Path, docs_dir: Path,
         return []                      # 읽을 소스가 없다 — 판정하지 않는다(R2 와 같은 선)
     std = _stdlib_names()
     out: list[Finding] = []
-    for f in sorted(docs_dir.rglob("*.md")):
+    for f in iter_docs(docs_dir):
         doc = load(f, root)
         if doc.frozen_lines:
             continue                                   # 박제·누적
@@ -8055,7 +8159,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     th = th or Thresholds()
     findings: list[Finding] = []
     anchors = _anchor_numbers(root)          # D17 — 마커의 번호가 닻에 있나
-    for path in sorted(docs_dir.rglob("*.md")):
+    for path in iter_docs(docs_dir):
         if HANDOFF_DIR in path.parts and CLOSED_HANDOFF_DIR in path.parts:
             continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거
         doc = load(path, root)
@@ -8113,6 +8217,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_entrypoint_integrity(root, docs_dir)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
+    findings += check_secret_policy(root, docs_dir)
     findings += check_multi_anchor(root, docs_dir)
     findings += check_source_refs(root, docs)
     findings += check_source_section_keys(root, docs)
@@ -8219,7 +8324,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8282,6 +8387,9 @@ CODE_DESC = {
     "D54": "추적 ID 를 인용한 제목에 참조 Tag 가 없다",
     "D55": "새 대기열 번호가 발급한 것 다음이 아니다",
     "D56": "이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈렸다",
+    "D57": "비밀 등급 정책이 «커밋 안 함» 과 «내보냄» 을 함께 갖는다",
+    "D58": "«커밋 안 함» 등급 폴더의 파일이 추적 대상이다",
+    "D59": "«커밋 안 함» 등급 폴더가 무시 규칙 밖이다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -8301,7 +8409,7 @@ CODE_DESC = {
 def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
     """--metrics — 임계값 판정 없이 분포만 낸다. 임계값을 «분포 위에서» 정하기 위한 것이다."""
     th = th or Thresholds()
-    rows = [metrics_of(load(p, root)) for p in sorted((root / docs).rglob("*.md"))]
+    rows = [metrics_of(load(p, root)) for p in iter_docs(root / docs)]
     live = [r for r in rows if not r["frozen"] and r["lines"] >= th.min_lines]
     print(f"[metrics] {root}/{docs} — 문서 {len(rows)}개 "
           f"(갱신형·{th.min_lines}줄 이상 {len(live)}개)")
@@ -8383,7 +8491,7 @@ def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
     for n, (base, fs) in enumerate(rows):
         rel = base.relative_to(root).as_posix() if base != root else ""
         label = (f"{rel}/" if rel else "") + f"{docs}/"
-        ndocs = len(list((base / docs).rglob("*.md")))
+        ndocs = len(iter_docs(base / docs))
         errs = sum(1 for f in fs if f.is_error)
         head = rel.split("/")[0] if rel else ""
         mark = ""
@@ -8479,7 +8587,7 @@ def write_baseline(root: Path, docs: str, findings: list[Finding], stamp: str) -
 def report(findings: list[Finding], root: Path, docs: str) -> None:
     # 🔴 «검사한» 수를 적는다 — run() 이 거른 것을 세면 보고와 실제가 갈린다.
     total_docs = sum(
-        1 for p in (root / docs).rglob("*.md")
+        1 for p in iter_docs(root / docs)
         if not (HANDOFF_DIR in p.parts and CLOSED_HANDOFF_DIR in p.parts)
     )
     by_code: dict[str, list[Finding]] = {}

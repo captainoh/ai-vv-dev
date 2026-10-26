@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_docs import head_table_span, strip_tags    # noqa: E402
+from doc_scope import is_secret                        # noqa: E402
 from gen_surface_prompt import (                       # noqa: E402
     build as build_prompt, rules_root, skill_file,
 )
@@ -76,6 +77,10 @@ def resolve_layer(rel: str, root: Path | None = None) -> str | None:
     """층은 «경로» 가 정하고 `type` 이 «제외» 를 정한다 ([SDD_RM §3.11.1]<!--r507957193423-->)."""
     parts = Path(rel).as_posix().split("/")
     if len(parts) < 2 or parts[0] != "documents":
+        return None
+    # 🔴 비밀 등급 폴더는 층이 없다 — 이 도구는 글을 밖 모델에 보낸다([SDD_RM §23.1]<!--r718766043922-->).
+    #    지금은 층 표가 `secret` 을 안 받아 저절로 막히나, 표가 바뀌어도 막히게 먼저 거른다.
+    if is_secret("/".join(parts[1:])):
         return None
     layer = next((k for k, v in LAYER_DIR.items() if parts[1] == v), None)
     if layer is None:

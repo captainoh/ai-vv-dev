@@ -40,6 +40,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from doc_scope import iter_docs  # noqa: E402
+
 DEFAULT_SCAN = ["documents"]                          # 이 저장소는 문서 루트 하나다
 DEFAULT_BASELINE = "documents/.doc_provenance.json"   # 🔴 .doccheck.json 과 자리가 다르다([SDD_RM §4.2]<!--r317732756789-->)
 
@@ -161,7 +164,8 @@ def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]
         base = root / d
         if not base.exists():
             continue
-        for md in base.rglob("*.md"):
+        # 🔴 비밀 등급 폴더는 뺀다(DD-RM-61) — 기준선 파일은 커밋되어 공개본에 실린다. 세면 비밀 문서의 경로가 그리로 간다.
+        for md in iter_docs(base):
             try:
                 fm = frontmatter_lines(md.read_text(encoding="utf-8"))
             except (UnicodeDecodeError, OSError):

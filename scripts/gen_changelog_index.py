@@ -31,6 +31,7 @@ import re
 import sys
 from pathlib import Path
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
+from doc_scope import iter_docs  # noqa: E402
 
 
 # 제목이 링크의 «표시 글자» 가 되므로 Tag 를 그대로 두면 «링크 안의 Tag» 가 된다
@@ -96,8 +97,8 @@ def find_targets(root: Path, only: str | None = None) -> list[Path]:
     base = root / DOCS
     if not base.is_dir():
         return []
-    cands = [root / only] if only else sorted(
-        d.parent for d in base.rglob(LOG_DIR) if d.is_dir())
+    cands = [root / only] if only else sorted(     # 비밀 등급 폴더는 훑지 않는다(DD-RM-61)
+        d.parent for d in iter_docs(base, LOG_DIR) if d.is_dir())
     return [d for d in cands if (d / LOG_DIR).is_dir() and (d / INDEX).is_file()]
 
 

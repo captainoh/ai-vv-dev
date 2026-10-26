@@ -136,6 +136,11 @@ class TestResolve(unittest.TestCase):
         self.assertIsNone(resolve_layer("documents/documentation_system/04_format.md"))
         self.assertIsNone(resolve_layer("scripts/check_docs.py"))
 
+    def test_secret_grade_is_never_sent(self):
+        """🔴 비밀 등급 폴더는 사슬 꼴로 놓여도 밖 모델에 보내지 않는다 ([SDD_RM §23.1]<!--r718766043922-->)."""
+        self.assertIsNone(resolve_layer("documents/secret/level_2/SDD/x.md"))
+        self.assertIsNone(resolve_layer("documents/secret/level_1/OCD/000_OCD_x.md"))
+
     def test_type_excludes_inside_chain_folder(self):
         """🔴 사슬 폴더 «안» 이라도 변경이력·용어집은 사슬 문서가 아니다.
 

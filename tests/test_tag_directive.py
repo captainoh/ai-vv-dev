@@ -197,3 +197,41 @@ def test_a_real_key_next_to_a_link_is_quiet(tmp_path: Path) -> None:
     body = ("## 절 [구성]<!--t478213905566-->\n\n"
             "[체계 §4.1](04_format.md)<!--r478213905566--> 아래\n")
     assert [f for f in _codes(tmp_path, body) if "열쇠 없이" in f.message] == []
+
+
+# ── 인접 가림은 «원문» 을 지킨다 — 같은 줄의 다른 편집이 가린 구간을 공백으로 덮지 않는다 ──
+#    🔴 2026-10-26 실측: 가린 줄에 편집을 넣고 그 줄을 그대로 써서 인접 링크가 공백이 됐다.
+#       비밀 참조도 같은 가림을 지나므로 같은 꼴로 사라진다(gen_tags Phase 52 · DD-TT-13).
+GEN = Path(__file__).resolve().parent.parent / "scripts" / "gen_tags.py"
+
+
+def _gen(root: Path, *args: str) -> None:
+    subprocess.run([sys.executable, "-X", "utf8", str(GEN), "--root", str(root), *args],
+                   capture_output=True, text=True, encoding="utf-8")
+
+
+def test_fixed_adjacent_link_survives_sync_on_the_same_line(tmp_path: Path) -> None:
+    docs = tmp_path / "documents"
+    (docs / "documentation_system").mkdir(parents=True)
+    (docs / "documentation_system" / "03b.md").write_bytes(
+        "## 9.9 새 이름 [체계 §9.9]<!--t478213905566-->\n".encode("utf-8"))
+    (docs / "a.md").write_bytes(
+        "앞 [구성](x.md)<!--tag:fixed--> 뒤 체계 §1.1[구성]<!--r478213905566--> 끝\n".encode("utf-8"))
+    _gen(tmp_path, "--sync-refs")
+    got = (docs / "a.md").read_text(encoding="utf-8")
+    assert "앞 [구성](x.md)<!--tag:fixed-->" in got, got   # 가린 구간은 그대로다
+    assert "[체계 §9.9]<!--r478213905566-->" in got, got     # 대조군 — 같은 줄의 편집은 들어갔다
+
+
+def test_no_check_adjacent_link_survives_convert_on_the_same_line(tmp_path: Path) -> None:
+    docs = tmp_path / "documents"
+    docs.mkdir()
+    (docs / "b.md").write_bytes(
+        "---\ntype: reference\nupdated: 2026-10-26\nstatus: draft\ntag: t478213905566\n---\n\n# b\n"
+        .encode("utf-8"))
+    (docs / "a.md").write_bytes(
+        "앞 [예시](c.md)<!--tag:no_check--> 뒤 [b](b.md) 끝\n".encode("utf-8"))
+    _gen(tmp_path, "--convert-links")
+    got = (docs / "a.md").read_text(encoding="utf-8")
+    assert "앞 [예시](c.md)<!--tag:no_check-->" in got, got
+    assert "[b](b.md)<!--r478213905566-->" in got, got

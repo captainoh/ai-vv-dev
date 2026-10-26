@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-10-23
+updated: 2026-10-26
 status: draft
 tag: t532428285252
-implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28]
+implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
 source:
   - documents/SDD/050_SDD_tag_tool/010_core.md
   - documents/SDD/050_SDD_tag_tool/030_scope_modes.md
@@ -62,6 +62,9 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-10-26** — [Phase 52](feature_task/phase_52.md)<!--r154996222036--> 을 닫았다 — 비밀 등급 폴더는 훑지 않고, 그리로 가는 참조는 «가림» 으로 맞추지 않는다. `DD-TT-13` 을 이행한다.
+  가림의 옛 결함(같은 줄에 다른 편집이 있으면 인접 `fixed` · `no_check` 링크가 공백으로 써졌다)을 함께 고쳤다. 설계 문장은 사람이 검토해 승인했다.
 
 - **2026-10-23 (5차)** — Phase 51 을 닫았다 — `Traceability.md` 는 생성 구간(`Traceability §1` · `§2` 표)만 빼고, 사람 칸은 «경로만» 맞춘다. 경계는 `gen_traceability.generated_lines()` 가 낸다.
   실물 어긋남 35 → 2(기록 행만) · 이행 선언 매핑 손실 0 · 판 `v8.258`. `Q-315` 를 닫았다(617차).

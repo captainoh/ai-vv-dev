@@ -38,6 +38,8 @@ from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spo
                         section_marks as cd_section_marks,
                         SECTION_NUM_PAT as cd_section_num_pat)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
+# 비밀 등급 폴더는 훑지 않고, 그리로 가는 참조는 맞추지 않는다(DD-TT-13)
+from doc_scope import iter_docs, secret_link_spans  # noqa: E402
 import gen_traceability  # noqa: E402 — 사람 칸을 가진 생성물의 «생성 구간» 은 그 생성기가 낸다
 
 DOCS = "documents"
@@ -227,7 +229,7 @@ def read_dict(base: Path) -> dict:
     반환은 별명 → {"num", "docname", "auto"}.
     """
     known: dict[str, dict] = {}
-    for d in sorted(base.rglob(INDEX), key=lambda p: len(p.parts)):
+    for d in sorted(iter_docs(base, INDEX), key=lambda p: len(p.parts)):
         if not d.exists():
             continue
         for line in read_doc(d).split(NL):
@@ -370,7 +372,7 @@ def find_dicts(base: Path) -> list[Path]:
     🔴 정본(`documents/Tag.md`)은 없으면 만든다 — 그것이 없는 저장소는
        사전을 어디서도 못 찾는다.
     """
-    found = sorted(base.rglob(INDEX))
+    found = iter_docs(base, INDEX)
     top = base / INDEX
     if top not in found:
         found.insert(0, top)
@@ -1178,7 +1180,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
     dead: list[str] = []
     seen_paths: set = set()
     for base in targets:
-      for path in sorted(base.rglob("*.md")):
+      for path in iter_docs(base):
           if path in seen_paths or path.name == INDEX:
               continue                      # 사전은 생성물이다
           head = path.read_bytes()[:400].decode('utf-8', 'replace')
@@ -1214,6 +1216,10 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               _sp = directive_spans(line, "fixed")
               if not live[i] or RECORD_ROW.match(line) or _sp is None:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
+              raw_line = line
+              # 🔴 비밀 참조도 가린다 ([DD-TT-13]<!--r131723856081--> · DD-TT-13) — 사전 이름은 비밀 절의 제목이라
+              #    맞추면 그 값이 공개 문서로 옮겨진다. 가려 두면 어느 갈래도 손대지 못한다.
+              _sp = _sp + secret_link_spans(line, path, root / DOCS)
               line = mask_spans(line, _sp)      # 인접 — 그 구간만 가린다 (Q-104)
               edits = []
               # 파일 참조 — 경로를 열쇠로 다시 채운다([체계 §5.3.1]<!--r813540782699--> · v8.103).
@@ -1328,6 +1334,9 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               # 🔴 (3) 적용 — 줄 세운 «뒤» 뒤에서부터 넣는다([SDD_tag_tool §7.7]<!--r232566107945--> (3) · Q-316).
               #    갈래마다 따로 모은 목록을 그대로 뒤집으면 인덱스가 밀려 링크가 조용히 깨진다.
               edits = apply_order(edits)
+              # 🔴 편집은 «원문» 에 넣는다 — 가린 줄에 넣고 그 줄을 쓰면 가린 구간이 공백으로 써진다
+              #    (2026-10-26 실측 · 인접 `fixed` 링크가 사라졌다). 가림은 길이를 지켜 자리가 같다.
+              line = raw_line
               before = nest_count(line) if edits else 0
               for a2, b2, rep in reversed(edits):   # 시작 자리 순이라 뒤에서부터면 인덱스가 안 밀린다
                   line = line[:a2] + rep + line[b2:]
@@ -1391,7 +1400,7 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
     """
     import secrets
     done = []
-    for f in sorted(base.rglob("*.md")):
+    for f in iter_docs(base):
         rel = f.relative_to(root).as_posix()
         if "/module_task/" in rel:
             continue
@@ -1428,7 +1437,7 @@ def plant_head_tables(base: Path, root: Path) -> list[str]:
     from check_docs import head_table_span, load
 
     done = []
-    for f in sorted(base.rglob("*.md")):
+    for f in iter_docs(base):
         rel = f.relative_to(root).as_posix()
         if "/module_task/" in rel:
             continue                       # 발췌 사본 — 원본이 따로 있다
@@ -1521,7 +1530,7 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
     done, ask = [], []
     axes = [base] + [root / d for d in ("skills", "profiles", "directives")]
     for top in [d for d in axes if d.is_dir()]:
-        for f in sorted(top.rglob("*.md")):
+        for f in iter_docs(top):
             rel = f.relative_to(root).as_posix()
             if any(x in "/" + rel for x in SKIP_PARTS):
                 continue
@@ -1563,6 +1572,8 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
                         ask.append(f"{rel}:{i + 1} — 표시 글자가 절을 말한다: {m['text']}")
                         continue             # 파일인지 절인지 사람이 가른다
                     edits.append((m.end(), "<!--r" + num + "-->"))
+                # 🔴 «원문» 에 넣는다 — 가린 줄에 넣고 쓰면 인접 `no_check` 링크가 공백으로 써진다(2026-10-26 실측)
+                line = lines[i]
                 for at, ins in reversed(edits):
                     line = line[:at] + ins + line[at:]
                 if edits:
@@ -1628,7 +1639,7 @@ def fuse_anchors(root: Path, refs: list, dry: bool = False) -> tuple:
     moved: dict = {}                      # 접힌 번호 → 남은 번호
     fused: list = []
     for top in axes:
-        for f in sorted(top.rglob("*.md")):
+        for f in iter_docs(top):
             rel = f.relative_to(root).as_posix()
             if f.name == INDEX or any(x in "/" + rel for x in SKIP_PARTS):
                 continue
@@ -1666,7 +1677,7 @@ def fuse_anchors(root: Path, refs: list, dry: bool = False) -> tuple:
     # 참조를 데려간다 — 접힌 번호를 가리키던 자리를 남은 번호로
     carried: list = []
     for top in axes:
-        for f in sorted(top.rglob("*.md")):
+        for f in iter_docs(top):
             rel = f.relative_to(root).as_posix()
             if f.name == INDEX or any(x in "/" + rel for x in SKIP_PARTS):
                 continue
@@ -1684,7 +1695,7 @@ def fuse_anchors(root: Path, refs: list, dry: bool = False) -> tuple:
 def anchor_by_file(base: Path) -> dict:
     """해석된 파일 경로 → 그 파일의 «파일 닻» 번호."""
     out = {}
-    for f in base.rglob("*.md"):
+    for f in iter_docs(base):
         raw = read_doc(f)
         if not raw.startswith("---" + NL):
             continue

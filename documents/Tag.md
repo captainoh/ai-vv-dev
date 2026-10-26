@@ -425,8 +425,9 @@ tag: t299259570106
 | OC-0034 | `221341513087` | OC-0034 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0034 · 인용을 따라가 원문을 확인한다 | 5 |
 | OC-0035 | `135079368068` | OC-0035 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0035 · 생성물을 다시 만들고 그것이 «언제 것인지… | 9 |
 | OC-0036 | `814297317862` | OC-0036 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0036 · 루트를 넘는 번호가 그 루트에서 풀린다 | 4 |
-| OC-0037 | `247832808336` | OC-0037 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 6 |
+| OC-0037 | `247832808336` | OC-0037 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 12 |
 | OC-0038 | `602379296595` | OC-0038 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0038 · 다른 언어로 채택한다 — 본문은 그 언어로… | 4 |
+| OC-0039 | `260389675752` | OC-0039 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 4 |
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](Project_Task.md) | (파일) | 41 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-114 | `456630641282` | Q-114 |  | 수동 | [entry_2026-09-12_metrics_exemption.md](Project_Task/completed_511_540/entry_2026-09-12_metrics_exemption.md) | (파일) | 1 |
@@ -595,7 +596,7 @@ tag: t299259570106
 | SDD_deploy §14.1 | `505962367531` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.1 동작 — 한 번 내보내기의 차례 | 1 |
 | SDD_deploy §14.2 | `142470163266` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.2 정리 규칙 — 무엇을 어떻게 바꾸나 | 6 |
 | SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 2 |
-| SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 5 |
+| SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 4 |
 | SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.5 관문 — 보내기 전에 넷을 다 통과한다 | 6 |
 | SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 4 |
 | SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 1 |
@@ -2345,7 +2346,7 @@ tag: t299259570106
 | se_document_chain_ocd_syrs_sdd_impl §3 | `773133848448` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 3. SyRS — 시스템 요구 명세서 | 3 |
 | se_document_chain_ocd_syrs_sdd_impl §4 | `616680826612` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 4. SDD — 설계 기술서 | 4 |
 | se_document_chain_ocd_syrs_sdd_impl §4.1 | `273570147267` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 4.1 목적 | 1 |
-| secret_level_folders | `270607382171` |  |  | 수동 | [secret_level_folders.md](Analysis/secret_level_folders.md) | (파일) | 8 |
+| secret_level_folders | `270607382171` |  |  | 수동 | [secret_level_folders.md](Analysis/secret_level_folders.md) | (파일) | 9 |
 | seed_path_defects_2026-10-21 | `352884728505` |  |  | 수동 | [seed_path_defects_2026-10-21.md](Analysis/seed_path_defects_2026-10-21.md) | (파일) | 0 |
 | seed심기 | `225416841694` | seed심기 |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | 2. — 문서가 «없는» project 에 seed 를 심는다 | 3 |
 | seed예시값누출 | `541484592133` | seed예시값누출 |  | 수동 | [seed_path_defects_2026-10-21.md](Analysis/seed_path_defects_2026-10-21.md) | 3.1 결함 5 · 심을 때 본보기의 예시 값이 샌다 — 상 | 2 |
@@ -2815,7 +2816,7 @@ tag: t299259570106
 | work_plan | `207000702618` |  |  | 수동 | [work_plan.md](Works/scenario_flow_and_sibling_alias/work_plan.md) | (파일) | 10 |
 | work_plan | `208957558778` |  |  | 수동 | [work_plan.md](Works/doc_system_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `208970626981` |  |  | 수동 | [work_plan.md](Works/head_table_declaration/work_plan.md) | (파일) | 7 |
-| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](Works/public_release/work_plan.md) | (파일) | 7 |
+| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](Works/public_release/work_plan.md) | (파일) | 8 |
 | work_plan | `218628221406` |  |  | 수동 | [work_plan.md](Works/skill_layer_fill/work_plan.md) | (파일) | 11 |
 | work_plan | `223485317569` |  |  | 수동 | [work_plan.md](Works/generators_multi_root/work_plan.md) | (파일) | 1 |
 | work_plan | `225996714887` |  |  | 수동 | [work_plan.md](Works/spec_ref_drift_repair/work_plan.md) | (파일) | 2 |

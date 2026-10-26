@@ -1,0 +1,250 @@
+# -*- coding: utf-8 -*-
+"""공개본 내보내기의 계약 — 가짜 저장소를 정리해 «무엇이 남고 무엇이 빠지나» 를 잰다.
+
+설계: documents/SDD/010_SDD_deploy.md — [DD-TM-07]<!--r284570143940--> ·
+      [SDD_deploy §14.2]<!--r142470163266--> 정리 규칙 · [SDD_deploy §14.3]<!--r308453377920--> 대응표
+요구: SR-134 · SR-135 · SR-136 · SR-147 · SR-148
+경위: documents/Implementation/deploy/public_export/feature_task/phase_01.md
+
+🔴 Phase 1(시험 먼저)에 썼다 — 도구가 사본만 뜨는 동안에는 정리 · 대응표 시험이 실패해야 한다.
+🔴 값은 가짜다 — 실제 주소 · 경로를 시험에 적지 않는다(값 자체가 개인 정보다).
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import export_public as E  # noqa: E402
+from doc_scope import iter_docs  # noqa: E402
+
+NOREPLY = "1000+tester@users.noreply.github.com"
+EMAIL_A = "real.person@example.com"
+EMAIL_B = "Second@Example.org"            # 대소문자가 섞인 주소 — 메일 대응도 관문도 대소문자를 무시해야 한다
+REPLACE = [
+    (r"[a-z]:[\\/]+users[\\/]+fakeuser", "<user>"),   # 드라이브 소문자 · 역슬래시 둘(JSON) · 슬래시
+    (r"[a-z]:[\\/]+fakews", "<workspace>"),
+    (r"fakeuser", "<user>"),
+]
+RULES = E.Rules(noreply=NOREPLY, emails=[EMAIL_A, EMAIL_B], replace=REPLACE)
+
+BIZ_SENTINEL = "BIZ-SENTINEL-4471"        # «안 냄» 등급(level_2)으로 옮겨진 문서 — 이력 어디에도 남으면 안 된다
+ODD_SENTINEL = "ODD-SENTINEL-5520"        # 정책 표에 없는 등급 — «안 냄» 으로 읽는다(틀리면 덜 퍼지는 쪽)
+OPEN_SENTINEL = "OPEN-SENTINEL-6630"      # «내보냄» 등급 — 남아야 한다
+
+POLICY = """---
+type: secret_policy
+updated: 2026-10-27
+status: draft
+---
+
+# 비밀 등급 정책
+
+숫자가 작을수록 좁게 퍼진다.
+
+| 등급 | 자기 저장소 | 다른 저장소 | 무엇을 두나 |
+|---|---|---|---|
+| `level_1` | 커밋 안 함 | 안 냄 | 이 장치에만 둘 수치 |
+| `level_2` | 커밋 | 안 냄 | 사업 문서 |
+| `level_3` | 커밋 | 내보냄 | 공개해도 되는 참고 |
+"""
+
+GUIDE = """---
+type: guide
+updated: 2026-10-27
+status: draft
+tag: t900000000201
+---
+
+# 안내
+
+## 경로 [경로]<!--t900000000202-->
+
+- 메모: C:\\Users\\fakeuser\\notes.txt
+- 다른 꼴: c:/users/FakeUser/x.md
+- 설정: {"path": "C:\\\\Users\\\\fakeuser\\\\y"}
+- 작업공간: C:\\FakeWS\\proj
+- 값은 [매출](secret/level_2/Analysis/biz.md)<!--r900000000101--> 를 본다.
+"""
+
+BIZ = f"""---
+type: analysis
+updated: 2026-10-27
+status: draft
+tag: t900000000101
+---
+
+# 매출
+
+올해 매출 {BIZ_SENTINEL}
+"""
+
+
+def _git(cwd: Path, *args: str, env: dict | None = None) -> str:
+    return subprocess.run(["git", *args], cwd=str(cwd), check=True, capture_output=True,
+                          text=True, encoding="utf-8", env=env).stdout
+
+
+def _commit(repo: Path, email: str, message: str) -> str:
+    env = dict(os.environ, GIT_AUTHOR_NAME="Tester", GIT_AUTHOR_EMAIL=email,
+               GIT_COMMITTER_NAME="Tester", GIT_COMMITTER_EMAIL=email,
+               GIT_AUTHOR_DATE="2026-10-27T10:00:00+09:00",
+               GIT_COMMITTER_DATE="2026-10-27T10:00:00+09:00")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "--allow-empty", "-m", message, env=env)
+    return _git(repo, "rev-parse", "HEAD").strip()
+
+
+def _write(repo: Path, rel: str, body: str) -> None:
+    p = repo / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(body.encode("utf-8"))
+
+
+def make_repo(repo: Path) -> dict[str, str]:
+    """가짜 작업 저장소 — 커밋 넷. 둘째 커밋이 사업 문서를 «안 냄» 등급으로 옮긴다."""
+    repo.mkdir(parents=True)
+    _git(repo, "init", "-q", "-b", "main")
+    _git(repo, "config", "core.autocrlf", "false")
+    _git(repo, "config", "commit.gpgsign", "false")
+    _write(repo, "documents/guide.md", GUIDE)
+    _write(repo, "documents/Analysis/biz.md", BIZ)
+    _write(repo, "documents/secret/policy.md", POLICY)
+    c1 = _commit(repo, EMAIL_A, "안내와 매출 분석")
+    (repo / "documents/secret/level_2/Analysis").mkdir(parents=True)   # git mv 는 옮길 곳의 폴더를 만들지 않는다
+    _git(repo, "mv", "documents/Analysis/biz.md", "documents/secret/level_2/Analysis/biz.md")
+    _write(repo, "documents/secret/level_9/odd.md", f"# 표에 없는 등급\n\n{ODD_SENTINEL}\n")
+    _write(repo, "documents/secret/level_3/open.md", f"# 내보내는 등급\n\n{OPEN_SENTINEL}\n")
+    c2 = _commit(repo, EMAIL_B, "사업 문서를 level_2 로 옮긴다")
+    _write(repo, "documents/guide.md", GUIDE + "- 덧붙임\n")
+    c3 = _commit(repo, EMAIL_A, f"follow-up to {c1[:8]} — C:\\Users\\fakeuser 에서 확인")
+    _write(repo, "documents/secret/level_2/Analysis/biz.md", BIZ + "\n고친 줄\n")
+    c4 = _commit(repo, EMAIL_A, "사업 문서만 고친다 — 정리하면 빈 커밋이 된다")
+    return {"c1": c1, "c2": c2, "c3": c3, "c4": c4}
+
+
+def anchors(root: Path) -> set[str]:
+    """비밀 등급 폴더 밖 문서의 닻 번호 — frontmatter `tag:` 와 본문 `<!--t번호-->`."""
+    out: set[str] = set()
+    for p in iter_docs(root / "documents", "*.md"):
+        text = p.read_bytes().decode("utf-8", "replace")
+        out |= set(re.findall(r"<!--t(\d{12,})-->", text))
+        out |= set(re.findall(r"^tag:\s*t(\d{12,})\s*$", text, re.M))
+    return out
+
+
+def _repo_state(repo: Path) -> tuple[str, str, str]:
+    return (_git(repo, "rev-parse", "HEAD"), _git(repo, "status", "--porcelain"),
+            _git(repo, "for-each-ref"))
+
+
+def _rmtree(path: Path) -> None:
+    def onerror(func, p, _exc):              # git 이 읽기 전용으로 둔 객체 파일
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    shutil.rmtree(path, onerror=onerror)
+
+
+def _has_filter_repo() -> bool:
+    r = subprocess.run([sys.executable, "-m", "git_filter_repo", "--version"],
+                       capture_output=True, stdin=subprocess.DEVNULL)
+    return r.returncode == 0
+
+
+@unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+class TestExportPublic(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="export_public_"))
+        cls.repo = cls.tmp / "work"
+        cls.commits = make_repo(cls.repo)
+        cls.before = _repo_state(cls.repo)
+        cls.r1 = E.export_copy(cls.repo, cls.tmp / "out1", RULES)
+        cls.r2 = E.export_copy(cls.repo, cls.tmp / "out2", RULES)
+        cls.copy = cls.r1.copy
+        cls.log_all = _git(cls.copy, "log", "--all", "-p",
+                           "--format=%H%n%an <%ae>%n%cn <%ce>%n%B")
+
+    @classmethod
+    def tearDownClass(cls):
+        _rmtree(cls.tmp)
+
+    # ── 작업 저장소 (SR-147) ─────────────────────────────────────────────
+    def test_work_repo_untouched(self):
+        self.assertEqual(_repo_state(self.repo), self.before)
+        self.assertFalse((self.repo / ".git" / "filter-repo").exists())
+
+    # ── 결정성 — 갱신이 fast-forward 로 이어지는 바탕 ─────────────────────────
+    def test_deterministic(self):
+        a = _git(self.r1.copy, "rev-parse", "main")
+        b = _git(self.r2.copy, "rev-parse", "main")
+        self.assertEqual(a, b)
+
+    # ── 개인 정보 (SR-134) ──────────────────────────────────────────────
+    def test_emails_mapped_to_noreply(self):
+        mails = set(_git(self.copy, "log", "--format=%ae%n%ce", "main").split())
+        self.assertEqual(mails, {NOREPLY})
+
+    def test_personal_values_absent_from_history(self):
+        low = self.log_all.lower()
+        for mail in (EMAIL_A, EMAIL_B):
+            self.assertNotIn(mail.lower(), low)
+        for pattern, _ in REPLACE:
+            self.assertIsNone(re.search(pattern, self.log_all, re.I), pattern)
+
+    # ── «안 냄» 등급 (SR-148) ───────────────────────────────────────────
+    def test_not_exported_grades_absent_with_past_paths(self):
+        names = set(_git(self.copy, "log", "--all", "--name-only", "--format=").split())
+        self.assertNotIn("documents/Analysis/biz.md", names)          # 옮기기 «전» 경로
+        self.assertFalse([n for n in names if n.startswith("documents/secret/level_2/")])
+        self.assertFalse([n for n in names if n.startswith("documents/secret/level_9/")])
+        self.assertNotIn(BIZ_SENTINEL, self.log_all)
+        self.assertNotIn(ODD_SENTINEL, self.log_all)
+
+    def test_excluded_lists_past_path(self):
+        self.assertIn("documents/Analysis/biz.md", self.r1.excluded)
+
+    def test_exported_grade_and_policy_kept(self):
+        self.assertTrue((self.copy / "documents/secret/level_3/open.md").is_file())
+        self.assertTrue((self.copy / "documents/secret/policy.md").is_file())
+        self.assertIn(OPEN_SENTINEL, self.log_all)
+
+    # ── 닻 번호 (SR-135) ───────────────────────────────────────────────
+    def test_anchors_unchanged(self):
+        self.assertEqual(anchors(self.copy), anchors(self.repo))
+
+    # ── 빈 커밋 · 메시지 속 커밋 표기 (SR-135) ────────────────────────────
+    def test_empty_commits_kept(self):
+        n_work = _git(self.repo, "rev-list", "--count", "main").strip()
+        n_copy = _git(self.copy, "rev-list", "--count", "main").strip()
+        self.assertEqual(n_copy, n_work)
+
+    def test_message_commit_reference_rewritten(self):
+        old = self.commits["c1"][:8]
+        messages = _git(self.copy, "log", "--format=%B", "main")
+        self.assertNotIn(old, messages)
+
+    # ── 대응표 (SR-136) ────────────────────────────────────────────────
+    def test_commit_map(self):
+        self.assertTrue(self.r1.commit_map.is_file(), "대응표가 없다")
+        rows = [ln.split("\t") for ln in
+                self.r1.commit_map.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        old = [r[0] for r in rows]
+        self.assertEqual(old, sorted(old), "옛 SHA 순 정렬이 아니다")
+        self.assertEqual(set(old), set(_git(self.repo, "rev-list", "main").split()))
+        self.assertEqual({r[1] for r in rows}, set(_git(self.copy, "rev-list", "main").split()))
+        mapped = dict(rows)[self.commits["c1"]]
+        self.assertIn(mapped[:8], _git(self.copy, "log", "--format=%B", "main"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,6 +6,7 @@ tag: t842516628623
 implements: [DD-TM-07, DD-TM-08]
 source:
   - documents/SDD/010_SDD_deploy.md
+  - scripts/export_public.py
 ---
 
 # 공개본 내보내기 — 계획
@@ -44,6 +45,9 @@ source:
 | 정리 도구는 `python -m git_filter_repo` 로 부른다 | 이미 깔린 판(`a40bce548d2c`)으로 결정성을 쟀다(public_release 사전 실험) | 이 Feature |
 | 비밀값 검사기는 **장치 설정의 경로**로 부른다 — 없으면 그 관문이 «못 돌았다» 로 멈춘다 | 못 돈 것을 통과로 치면 비밀값이 샌다. 이 장치에는 아직 설치돼 있지 않다 — 설치는 그때 묻는다 | 이 Feature |
 | 정리 규칙의 값은 시험에 **가짜 값**을 쓴다 | 실제 값(주소 · 경로)이 개인 정보다 — 저장소에 커밋하지 않는다([DD-TM-07]<!--r284570143940-->) | 이 Feature |
+| 치환을 **커밋 메시지에도** 건다(`--replace-message`) · **주소도** 본문에서 noreply 로 바꾼다 | 관문이 «규칙의 값 전부» 를 `git log -p` 전체(메시지 포함)에서 찾는다 — 메일 대응은 작성자 칸만 바꾼다(2026-10-27 · Phase 2) | 이 Feature |
+| 뺄 경로를 **이력 전체의 경로**에서 모은다 — 끝에 남은 파일만이 아니다 | 끝에서 지운 비밀 문서도 옛 커밋에 남는다. 표에 없는 등급은 «안 냄» 으로 읽는다(2026-10-27 · Phase 2) | 이 Feature |
+| 사본은 `--single-branch --no-tags` 로 뜨고 합류 커밋도 지우지 않는다(`--prune-degenerate never`) | 내보내는 ref 는 `main` 하나다 · 커밋 수가 작업 저장소와 같아야 대응표가 빠짐없다(2026-10-27 · Phase 2) | 이 Feature |
 
 ## 3. 검증 방법
 
@@ -60,6 +64,8 @@ source:
 | 9 | 공개본 자체 | 사본 끝에서 `check_all` 오류가 늘지 않는다 |
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — [Phase 2 — 사본 · 정리 · 대응표](feature_task/phase_02.md)<!--r210470297476--> 를 닫았다. 구현 결정 셋을 §2 에 더했다.
 
 - **2026-10-27** — 신설(public_release 차례 17 · 계획 사용자 승인). 첫 Phase: [Phase 1 — 시험 먼저](feature_task/phase_01.md)<!--r959277374465-->.
 

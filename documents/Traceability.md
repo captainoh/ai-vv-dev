@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 39 | 39 | 0 |
-| SyRS | 154 | 142 | 12 |
-| SDD | 107 | 103 | 4 |
+| SyRS | 154 | 154 | 0 |
+| SDD | 114 | 103 | 11 |
 | Impl | 18 | 10 | 8 |
 | Test | 33 | — | — |
 
@@ -36,22 +36,17 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-148` | SyRS — 아래가 받지 않았다 |
-| `SR-149` | SyRS — 아래가 받지 않았다 |
-| `SR-150` | SyRS — 아래가 받지 않았다 |
-| `SR-151` | SyRS — 아래가 받지 않았다 |
-| `SR-152` | SyRS — 아래가 받지 않았다 |
-| `SR-153` | SyRS — 아래가 받지 않았다 |
-| `SR-154` | SyRS — 아래가 받지 않았다 |
-| `SR-155` | SyRS — 아래가 받지 않았다 |
-| `SR-156` | SyRS — 아래가 받지 않았다 |
-| `SR-157` | SyRS — 아래가 받지 않았다 |
-| `SR-158` | SyRS — 아래가 받지 않았다 |
-| `SR-159` | SyRS — 아래가 받지 않았다 |
 | `DD-DS-30` | SDD — 아래가 받지 않았다 |
+| `DD-DS-31` | SDD — 아래가 받지 않았다 |
+| `DD-DS-32` | SDD — 아래가 받지 않았다 |
 | `DD-RM-59` | SDD — 아래가 받지 않았다 |
 | `DD-RM-60` | SDD — 아래가 받지 않았다 |
+| `DD-RM-61` | SDD — 아래가 받지 않았다 |
+| `DD-RM-62` | SDD — 아래가 받지 않았다 |
+| `DD-RM-63` | SDD — 아래가 받지 않았다 |
 | `DD-TM-07` | SDD — 아래가 받지 않았다 |
+| `DD-TM-08` | SDD — 아래가 받지 않았다 |
+| `DD-TT-13` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
@@ -318,6 +313,20 @@ tag: t180225282494
 | [SR-141]<!--r707159108785--> 구조 낱말의 병기를 받아들인다 | `020_SDD_rule_monitoring` | **[§22](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r789832679673-->**·**[§22.1](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r371928992937-->**·**[§22.2](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r703774025230-->**·**[§22.3](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r742560378218-->** | 병기 공용 함수 · 자리 목록 · 관문 시험 |
 | [SR-142]<!--r886899020309--> 본문 언어를 설정으로 갖는다 | `040_SDD_documentation_system` | **[§3.27](SDD/040_SDD_documentation_system/031_seed.md)<!--r821061272031-->**·**[§3.27.1](SDD/040_SDD_documentation_system/031_seed.md)<!--r372366034733-->**·**[§3.27.2](SDD/040_SDD_documentation_system/031_seed.md)<!--r378450019280-->** | `doc_language` · 언어 맞추기 skill |
 | [SR-143]<!--r711315136367--> 같은 말은 같은 번역어 | `040_SDD_documentation_system` | **[§3.27.3](SDD/040_SDD_documentation_system/031_seed.md)<!--r441755489397-->** | 용어집 번역어 구역 |
+| [SR-148]<!--r693704114690--> «안 냄» 등급을 지난 경로까지 뺀다 | `010_SDD_deploy` | **[§14.2](SDD/010_SDD_deploy.md)<!--r142470163266-->** | 정책에서 고른 뺄 경로 파일 |
+| [SR-149]<!--r710252314919--> 공개 전 검토 — 후보 · 보고서 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy.md)<!--r461320478885-->** | 후보 고르기 · AI 판독 · 보고서 |
+| [SR-150]<!--r171474693385--> 판정 전에는 보내지 않는다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy.md)<!--r461320478885-->** | `--push` 앞의 문 |
+| [SR-151]<!--r139418639291--> 판정을 남긴다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy.md)<!--r461320478885-->** | 판정 기록 — 내용 해시 |
+| [SR-152]<!--r738560632298--> 보고서는 공개본에 없다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy.md)<!--r461320478885-->** | `public_review/` 를 «안 냄» 등급에 |
+| [SR-153]<!--r617831109618--> 등급별 동작은 정책 한 곳 | `040_SDD_documentation_system` | **[§3.28](SDD/040_SDD_documentation_system/035_secret_grades.md)<!--r162171137738-->** | 정책 문서 `secret/policy.md` |
+| [SR-154]<!--r193742963907--> 모순 조합을 알린다 | `020_SDD_rule_monitoring` | **[§23.3](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r573048126142-->** | `검사 D57` |
+| [SR-155]<!--r324150726815--> 비밀 폴더를 세지 않는다 | `020_SDD_rule_monitoring` | **[§23](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r988001389307-->**·**[§23.1](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r718766043922-->** | 문서 목록 공용 함수 `doc_scope` |
+| [SR-155]<!--r324150726815--> 비밀 폴더를 세지 않는다 | `050_SDD_tag_tool` | **[§3.7](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r131723856081-->** | 사전 · 참조 맞추기가 비밀 폴더를 건너뛴다 |
+| [SR-156]<!--r694165375042--> 비밀 참조 | `040_SDD_documentation_system` | **[§3.29](SDD/040_SDD_documentation_system/035_secret_grades.md)<!--r452004738415-->** | 비밀 참조의 꼴 |
+| [SR-156]<!--r694165375042--> 비밀 참조 | `020_SDD_rule_monitoring` | **[§23.2](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r524222906977-->** | 비밀 참조 판정 |
+| [SR-157]<!--r958041992184--> 비밀 참조 글자를 맞추지 않는다 | `050_SDD_tag_tool` | **[§3.7](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r131723856081-->** | `--sync-refs` · `--convert-links` 가 건너뛴다 |
+| [SR-158]<!--r494277990154--> «커밋 안 함» 은 추적되지 않는다 | `040_SDD_documentation_system` | **[§3.28](SDD/040_SDD_documentation_system/035_secret_grades.md)<!--r162171137738-->** | 루트 `.gitignore` 한 줄 |
+| [SR-159]<!--r108413759330--> 추적되면 알린다 | `020_SDD_rule_monitoring` | **[§23.3](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r573048126142-->** | `검사 D58` |
 
 
 > **표에 «없는» 것도 뜻이 있다** (2026-08-28 · 337차). 아래 넷은 **이행 선언이 아니라 서술**이라

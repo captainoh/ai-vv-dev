@@ -1,10 +1,10 @@
 ---
 type: sdd
-updated: 2026-10-11
+updated: 2026-10-26
 status: draft
 entrypoint: directory
 tag: t400381723350
-implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108, SR-117, SR-124, SR-131]
+implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108, SR-117, SR-124, SR-131, SR-155, SR-157]
 source:
   - documents/SDD/040_SDD_documentation_system/030_traceability.md
 ---
@@ -36,7 +36,7 @@ source:
 > | 문서 | 답하는 것 | 항목 |
 > |---|---|---|
 > | [DD-DS-04](040_SDD_documentation_system/030_traceability.md)<!--r422655843319-->~3.8 | 무엇을 **왜 그렇게 정했나** — 정책 | `DD-DS-04` · `DD-DS-06` · `DD-DS-07` · `DD-DS-08` · `DD-DS-09` · `DD-DS-10` · `DD-DS-11` |
-> | **이 문서** | 도구가 그것을 **어떻게 이루나** — 구조 | `DD-TT-01`~`12` |
+> | **이 문서** | 도구가 그것을 **어떻게 이루나** — 구조 | `DD-TT-01`~`13` |
 >
 > **정책을 여기 옮겨 적지 않는다.** 근거가 필요하면 저쪽 항목을 **링크한다**([체계 §5.3]<!--r578290112078-->).
 > 반대로 **자료구조·파이프라인은 저쪽에 적지 않는다** — 두 벌이 되면 반드시 갈라진다.

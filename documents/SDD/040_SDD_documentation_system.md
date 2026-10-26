@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-10-25
+updated: 2026-10-26
 status: reviewed
 entrypoint: directory
 tag: t808011663892
@@ -8,7 +8,8 @@ implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
              SR-57, SR-58, SR-59, SR-60, SR-61, SR-67, SR-68, SR-69, SR-71,
              SR-78, SR-79,
              SR-91, SR-92, SR-93, SR-94, SR-95, SR-109, SR-113,
-             SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143]
+             SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143,
+             SR-153, SR-156, SR-158]
 source:
   - documents/documentation_system/README.md
   - documents/documentation_system/020_scope.md
@@ -143,7 +144,7 @@ source:
 | 작성 **예시** | [`templates.md`](../documentation_system/templates.md)<!--r822565670541--> |
 | **왜 그 규칙인가**(개별) | [`Decisions/`](../documentation_system/Decisions/README.md)<!--r806028383998--> — 그 폴더의 색인이 목록을 갖는다 |
 | 도입·마이그레이션 절차 | [`110_adoption.md`](../documentation_system/110_adoption.md)<!--r151825951950--> |
-| **도구의 «내부 구조»** | [`SDD_tag_tool`](050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`12` |
+| **도구의 «내부 구조»** | [`SDD_tag_tool`](050_SDD_tag_tool.md)<!--r400381723350--> — `DD-TT-01`~`13` |
 
 ---
 
@@ -162,6 +163,7 @@ documents/SDD/
     ├─ 032_edition.md        §3.15 ~ §3.20                     규격버전 · 이행표 · 구간 · 원자성 · 견주기 · 판 올림
     ├─ 033_absorb.md         §3.13 · §3.14 · §3.21 ~ §3.24     흡수한 module 의 자족 · 걸침 · subtree 왕복
     ├─ 034_generated.md      §3.25 · §3.26                     생성물의 갱신일 · 머리 보존
+    ├─ 035_secret_grades.md  §3.28 · §3.29                     비밀 등급 폴더와 정책 문서 · 비밀 참조
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
 
@@ -175,6 +177,7 @@ documents/SDD/
 | §3.15 ~ §3.20 | 규격버전 기록 · 이행표 · 구간 · 원자성 · 견주기 · 판 올림 | [032_edition](040_SDD_documentation_system/032_edition.md)<!--r447262392437--> |
 | §3.13 · §3.14 · §3.21 ~ §3.24 | 흡수한 module 의 자족 · 걸침 · subtree 왕복(왜 다른가 · 담김 · 기준점 · split 대체) | [033_absorb](040_SDD_documentation_system/033_absorb.md)<!--r477291135066--> |
 | §3.25 · §3.26 | 생성물의 갱신일 · 다시 써도 남기는 머리 | [034_generated](040_SDD_documentation_system/034_generated.md)<!--r706495815111--> |
+| §3.28 · §3.29 | 비밀 등급 폴더와 정책 문서 · 비밀 참조 — 가리킴은 공개, 내용은 비공개 | [035_secret_grades](040_SDD_documentation_system/035_secret_grades.md)<!--r647252225884--> |
 | 변경이력 | 전 절의 이력 — 누적 | [CHANGELOG](040_SDD_documentation_system/CHANGELOG.md)<!--r556267168023--> |
 
 ---
@@ -196,3 +199,5 @@ documents/SDD/
 | 상향 단일 | 추적 링크가 **아래에서 위로만** 가는 것 |
 | 산출물 | 그 작업이 남기는 실물. 제자리에 두고 진척만 따로 갖는다 |
 | 두 벌 | 같은 사실이 두 문서에 적혀 반드시 갈라지는 상태 |
+| 비밀 등급 폴더 | `documents/secret/<등급>/` — 공개되면 안 되는 문서를 두는 자리. 등급별 동작은 정책 문서가 정한다 |
+| 비밀 참조 | 공개 문서가 비밀 문서를 가리키는 링크 — 경로에 `secret/<등급>/` 이 든다. 가리킴은 공개, 내용은 비공개 |

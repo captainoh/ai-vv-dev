@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-10-26
+updated: 2026-10-27
 status: reviewed
 tag: t180225282494
 ---
@@ -28,17 +28,16 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 39 | 39 | 0 |
 | SyRS | 154 | 154 | 0 |
-| SDD | 114 | 112 | 2 |
-| Impl | 18 | 10 | 8 |
+| SDD | 114 | 114 | 0 |
+| Impl | 19 | 10 | 9 |
 | Test | 33 | — | — |
 
 ## 2. 끊긴 자리
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `DD-TM-07` | SDD — 아래가 받지 않았다 |
-| `DD-TM-08` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
+| `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |

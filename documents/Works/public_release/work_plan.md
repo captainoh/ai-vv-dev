@@ -58,7 +58,7 @@ tag: t213213563302
 | B | 구조 낱말 병기 규약 · 판 `v8.261` | `documentation_system/doc_rules` 의 Phase |
 | C | 병기를 떼고 견주는 공용 함수 · 걸린 네 자리와 20자 제한 · 관문 시험 | `rule_monitoring/doc_checker` 의 Phase |
 | D | `doc_language` 설정 · seed 산출물 번역 skill · skill description 한·영 병기 | `documentation_system/seed_tool` 과 `skills/doc_procedure` 의 Phase |
-| E | 공개본 내보내기 도구 · commit-map · 정책을 읽어 뺄 경로(지난 경로 포함)를 정한다 · `LICENSE` · `README` 지원 범위 | 새 Feature `deploy/public_export` |
+| E | 공개본 내보내기 도구 · commit-map · 정책을 읽어 뺄 경로(지난 경로 포함)를 정한다 · `LICENSE` · `README` 지원 범위 | 새 Feature [deploy/public_export](../../Implementation/deploy/public_export/feature_plan.md)<!--r842516628623-->(2026-10-27 열음) |
 | F | 비밀 등급 — 폴더 · 정책 문서 규약 · 문서 목록 공용 함수 · 비밀 참조 검사 · 판 올림 | `documentation_system/doc_rules` · `rule_monitoring/doc_checker` · `tag_tool/gen_tags` 의 Phase |
 
 - 판정: A 는 한 번 하고 끝난다. B ~ E 는 끝난 뒤에도 고쳐 나가는 산출물이라 그것을 키워 온 Feature 에 둔다.
@@ -84,7 +84,7 @@ tag: t213213563302
 | 8 | `doc_language` 의 범위 | **본문만** — 구조 낱말은 한국어(+병기) · 메시지 · 응답 언어는 범위 밖 | 메시지까지 |
 | 9 | skill description 한·영 병기 | **넣는다** — 값싸고 영어 프롬프트에서 skill 을 고르기 쉬워진다 | 뺀다 |
 | 10 | 공개본 GitHub 설정 | **비밀값 push 차단(secret scanning push protection)을 켠다** | 끈다 |
-| 11 | plugin 이름(`ai-agent-skills`) | **공개 «전» 에 저장소 이름과 맞출지 정한다** — 맞추면 작업 저장소에서 함께 바꾼다(`skills` · 지침 참조 3곳 · plugin 선언 둘 · 장치마다 plugin 다시 설치) | 그대로 둔다 — 저장소 `ai-vv-dev` 에서 plugin `ai-agent-skills` 를 설치하는 어긋남을 `README` 에 밝힌다 |
+| 11 | plugin 이름(`ai-agent-skills`) | **`ai-vv-dev` 로 맞춘다**(사용자 결정 · 2026-10-27) — 범위는 [진척](work_task.md)<!--r917204758454--> 의 «결정 11 이행» 절 · 종전 권고: 공개 «전» 에 저장소 이름과 맞출지 정한다 — 맞추면 작업 저장소에서 함께 바꾼다(`skills` · 지침 참조 3곳 · plugin 선언 둘 · 장치마다 plugin 다시 설치) | 그대로 둔다 — 저장소 `ai-vv-dev` 에서 plugin `ai-agent-skills` 를 설치하는 어긋남을 `README` 에 밝힌다 |
 | 12 | 공개 전 검증 환경 | **두 겹** — 이 장치의 격리 폴더(`USERPROFILE` 을 임시 폴더로)에서 설치 · 검사 · 시험 → Windows Sandbox 나 Mac mini 에서 Claude Code 끝까지 | 이 장치의 격리 폴더만 — plugin · hook 의 실제 동작은 못 본다 |
 | 13 | 비밀 등급 폴더 | **들인다**(사용자 제안 · 2026-10-25) — `documents/secret/level_N/` · 등급별 동작은 정책 문서가 정한다 · 폴더 밖은 공개 | — |
 | 14 | 등급의 동작 | **정했다** — `level_1` 커밋 안 함 · `level_2` 커밋 · 둘 다 다른 저장소로 내보내지 않는다(2026-10-25 · 10-26) | — |

@@ -36,12 +36,29 @@ tag: t917204758454
 | 14 | Phase F — 비밀 등급(시험 먼저) | 끝 (2026-10-26 · 설계 고침 승인 · `76707386`) — [doc_checker Phase 259](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_259.md)<!--r484349260259--> · [gen_tags Phase 52](../../Implementation/tag_tool/gen_tags/feature_task/phase_52.md)<!--r154996222036--> |
 | 15 | 판 올림 — 비밀 등급 판 | 끝 (2026-10-26 · 승인 · `4a4e6ff7`) — [변경로그](../../documentation_system/Changelog/change_log_2026-10-26_v8.262_secret_grades.md)<!--r178745826855--> |
 | 16 | 사업 문서 셋과 부록 A 를 `level_2` 로 옮긴다 | 끝 (2026-10-27 · 승인) — 판은 올리지 않는다(아래 변경이력 2026-10-26 3차) |
-| 17 | Phase E — 내보내기 도구 · `LICENSE` · `README` | 아직 |
+| 17 | Phase E — 내보내기 도구 · `LICENSE` · `README` | 진행 중(2026-10-27 계획 승인) — [public_export 계획서](../../Implementation/deploy/public_export/feature_plan.md)<!--r842516628623--> · 결정 11 이행은 아래 절 |
 | 18 | 비공개 스테이징 — `ai-vv-dev` 를 비공개로 만들고 push | 아직 |
 | 19 | 공개 전 검증 — 깨끗한 환경 두 겹(V8 ~ V13 · V15) | 아직 |
 | 20 | 공개 전환 — 그 자리에서 다시 묻는다 | 아직 |
 | 21 | 따르는 저장소 판 따라가기 | 아직 |
 | 22 | 마감 | 아직 |
+
+## 결정 11 이행 — plugin 이름 `ai-vv-dev` (2026-10-27 · 계획)
+
+**셈의 근거**: `grep -rIn "ai-agent-skills" --exclude-dir=.git .` — 2026-10-27 에 37개 파일 · 66곳이었다. 다시 셀 때는 이 명령을 다시 돈다.
+
+| 갈래 | 자리 | 어떻게 |
+|---|---|---|
+| plugin 선언 | `.claude-plugin/plugin.json` · `.claude-plugin/marketplace.json`(이름 둘) | 바꾼다 — 설치 열쇠가 `ai-vv-dev@ai-vv-dev` 가 되고 skill 앞머리가 `ai-vv-dev:` 가 된다 |
+| skill 앞머리를 읽는 코드 | `hooks/session_close_notice.py` 의 `SKILL_MARK` · 시험 둘(`tests/helpers.py` · `tests/test_hook_h7.py`) | 바꾼다 — 안 바꾸면 `hook H7` 이 `doc-place` 호출을 못 알아본다 |
+| 안내 문구 | `install/` 넷 · `skills/doc-adopt/SKILL.md` | 바꾼다 — 설치 명령이다 |
+| 전역 설정 패치 | `profiles/claude/settings.patch.json` 의 `extraKnownMarketplaces` 열쇠 | 바꾼다 — 🔴 부트스트랩은 «병합» 이라 장치의 옛 열쇠가 남는다. 옛 열쇠를 걷는 길을 함께 정한다 |
+| 살아 있는 문서 | `Guide/` 넷 · `Reference/` 둘 · `SDD/020_SDD_rule_monitoring/033_hook_code.md` 한 줄 | 바꾼다 — `SDD` 는 사슬 문서라 검토를 받는다 |
+| Antigravity 어댑터 | `adapters/claude_hooks_to_antigravity/handler.ps1` 의 `HOOK_NAME` · 그 시험 | **그대로 둔다** — 이름이 아니라 설치된 hook 묶음의 식별자다. 바꾸면 옛 묶음이 남아 hook 이 두 번 돈다(계획서 4.1 의 병합 구역 표지와 같은 판단) |
+| 박제 · 옛 이력 | `Analysis/` · `Works/` · `session_handoff/done/` · 변경이력 | **괄호로 덧붙인다** — `ai-agent-skills`(현 `ai-vv-dev`) · 본문은 그때의 사실로 둔다(사용자 결정 · 2026-10-27) |
+| 장치마다 | 이 장치 · Mac mini | 사람이 한다 — 옛 plugin 을 지우고 새 이름으로 다시 설치한다 · 전역 설정의 옛 열쇠 `extraKnownMarketplaces."ai-agent-skills"` 는 **손으로 지운다**(사용자 결정 · 2026-10-27 — 부트스트랩에 한 번 쓰고 남는 코드를 넣지 않는다) |
+
+- **시점: Phase 5 직전**(사용자 결정 · 2026-10-27) — Phase 1 ~ 4 는 이름과 무관하고, plugin 을 다시 설치하는 끊김을 한 번으로 모은다.
 
 ## 사전 실험 기록 (2026-10-24)
 

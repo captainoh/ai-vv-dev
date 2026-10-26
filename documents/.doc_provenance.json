@@ -36,7 +36,7 @@
   },
   "documents/Guide/invocation_map.md": {
     "documents/OCD/000_OCD_ai_agent_skills.md": "3d20aff515d7dd88660b181b8d687bca1f11f1d65eac84925abc52e07efcf0de",
-    "documents/Traceability.md": "182a0634dec86e2007c3395dcb15f412ed6c500da7e681f0db27ba2d10bdde79",
+    "documents/Traceability.md": "7fcf73507cf2ae549674b1c7715afa7327cfc047c20607a5886c8f8ecfc50578",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "3920a633fc50ad26bd1dd38abeb6495d39cf6ae3b2a74d2ca6cd750529388405",
     "scripts/edition_step.py": "ad74919f55c72c891f03eb59826c408b5de1d6e9301f6740812fb3ed55ec0feb",
@@ -386,5 +386,8 @@
   },
   "documents/SDD/040_SDD_documentation_system/035_secret_grades.md": {
     ".gitignore": "85f5318f93474167f85b25ba9dcee336527028e6738538b2740a41f2fc11758d"
+  },
+  "documents/Implementation/deploy/public_export/feature_plan.md": {
+    "documents/SDD/010_SDD_deploy.md": "dd7e20bf18a5e3089977de17e9f454adde2749425fbf31ca5e84be5ecd739ca4"
   }
 }

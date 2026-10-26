@@ -10,9 +10,9 @@ tag: t917204758454
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 12. Phase D — 검토 대기 ([doc_procedure Phase 223](../../Implementation/skills/doc_procedure/feature_task/phase_223.md)<!--r937692599598-->) |
-| **다음 작업** | 승인 · 커밋 뒤 13(판 올림 `v8.261` — 병기 · 본문 언어)으로 간다. 차례 12 · 13 을 맞바꿨다(2026-10-26 사용자 결정) |
-| **차단 요소** | Phase 223 검토 — 새 skill · 물을 값 다섯째 · 설명 열넷 · 목록 둘 |
+| **현재 단계** | 13. 판 올림 `v8.261` — 병기 · 본문 언어 — 검토 대기 |
+| **다음 작업** | 승인 · 커밋 뒤 14(Phase F — 비밀 등급, 시험 먼저)로 간다 |
+| **차단 요소** | 판 `v8.261` 검토 — 변경로그 · 규격 두 자리 · 용어 셋 · 이행표 칸 |
 
 ---
 
@@ -31,8 +31,8 @@ tag: t917204758454
 | 9 | 설계(`SDD`) — 비밀 등급 → 검토 | 끝 (2026-10-26 · 승인 · `4cdb76f5`) — 설계 항목 일곱 · `DD-TM-07` 고침 |
 | 10 | Phase C 시험 먼저 | 끝 (2026-10-26) — 병기 관문 실패를 확인했다 · 본문 언어 관문은 처음부터 통과 |
 | 11 | Phase B · C — 규약 · 공용 함수 | 끝 (2026-10-26 · 승인 · `728b4e14`) — [doc_checker Phase 258](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_258.md)<!--r253584296774--> |
-| 12 | Phase D — 본문 언어 · 번역 skill | 검토 대기 — [doc_procedure Phase 223](../../Implementation/skills/doc_procedure/feature_task/phase_223.md)<!--r937692599598--> |
-| 13 | 판 올림 `v8.261` — 병기 · 본문 언어 | 아직 |
+| 12 | Phase D — 본문 언어 · 번역 skill | 끝 (2026-10-26 · 승인 · `018ad0fc`) — [doc_procedure Phase 223](../../Implementation/skills/doc_procedure/feature_task/phase_223.md)<!--r937692599598--> |
+| 13 | 판 올림 `v8.261` — 병기 · 본문 언어 | 검토 대기 — [변경로그](../../documentation_system/Changelog/change_log_2026-10-26_v8.261_gloss_body_language.md)<!--r416029817288--> |
 | 14 | Phase F — 비밀 등급(시험 먼저) | 아직 |
 | 15 | 판 올림 — 비밀 등급 판 | 아직 |
 | 16 | 사업 문서 셋을 `level_2` 로 옮긴다 | 아직 |

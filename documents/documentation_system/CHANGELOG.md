@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-23
+updated: 2026-10-26
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-26 | `v8.261` | [구조 낱말 뒤의 병기를 받는다 · 본문 언어와 번역어 구역](Changelog/change_log_2026-10-26_v8.261_gloss_body_language.md)<!--r416029817288--> | [체계 §5.1]<!--r682374265893--> 의 «규격은 낱말로 작동한다» 단락 · [glossary]<!--r989667223799--> 의 «본문 언어와 번역어 구역» 소절 · 용어 «병기» · «본문 언어» · «번역어 구역» |
 | 2026-10-23 | `v8.260` | [`Project_Task` 의 변경이력 구역은 안내 문장 하나다](Changelog/change_log_2026-10-23_v8.260_project_task_changelog_line.md)<!--r576597592778--> | [체계 §4.13.1]<!--r498091526149--> · [체계 §6.2]<!--r311804512308--> · [체계 §5.2.4]<!--r105895485722--> · `templates.md` 의 `Project_Task` 작성예시 · 용어 «안내 문장(변경이력)» — 설계 [DD-DS-13]<!--r612952399365--> · `seed_docs.py` |
 | 2026-10-23 | `v8.259` | [`검사 D56` 이 이행 선언 «절» 칸의 낡은 `§N` 을 알린다](Changelog/change_log_2026-10-23_v8.259_decl_section_number_drift.md)<!--r609680433380--> | [체계 §5.6]<!--r111260224460--> 의 `D56` 행 · 용어 «보이는 번호» — 설계 [SDD_RM §10.10]<!--r475879152131--> · `check_docs.py` |
 | 2026-10-23 | `v8.258` | [Tag 도구가 `Traceability.md` 사람 칸의 링크 경로를 맞춘다](Changelog/change_log_2026-10-23_v8.258_traceability_human_paths.md)<!--r170126207498--> | `gen_tags.py` 의 `--sync-refs` · `--convert-links` · `--check` — 설계 [SDD_tag_tool §3.6]<!--r808002707771--> · `gen_traceability.py` 의 경계 함수 |

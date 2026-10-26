@@ -12,7 +12,7 @@ tag: t210470297476
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r842516628623--> — [DD-TM-07]<!--r284570143940--> 의 [SDD_deploy §14.1]<!--r505962367531--> 1 ~ 3 · [SDD_deploy §14.2]<!--r142470163266--> · [SDD_deploy §14.3]<!--r308453377920--> |
 | **되는 항목** | `Project_Task` «진행 중» 의 공개본 줄 — 차례 17 |
-| **경위** | [Phase 1](phase_01.md)<!--r959277374465--> 의 실패 여섯을 통과로 바꾼다 |
+| **경위** | [public_release 계획서](../../../../Works/public_release/work_plan.md)<!--r213213563302--> Phase E · [Phase 1](phase_01.md)<!--r959277374465--> 의 실패 여섯을 통과로 바꾼다 |
 
 - [x] `scripts/export_public.py` — `export_copy()` · `excluded_paths()` · `load_rules()` · 명령 줄(`--repo` · `--out` · `--config`)
 - [x] 사본: `git clone --no-local --single-branch --no-tags --branch main` — 저장소 밖 폴더에

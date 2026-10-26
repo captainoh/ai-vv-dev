@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-23
+updated: 2026-10-26
 status: reviewed
 tag: t888072314972
 source:
@@ -77,6 +77,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 문서가 **없다** | `doc-seed`    | `seed_docs.py` · `edition_step.py`            |
 | 문서가 **있다** | `doc-migrate` | `normalize_frontmatter.py` · `relink_docs.py` |
 | **이미 따른다** — 새 장치에서 연다 | [doc-adopt §3.2]<!--r532876151960--> | `check_all.py --quiet`(요약 끝 줄) |
+| 심은 뒤 **한국어가 아닌 언어로** 쓴다 | **`doc-language`** | `check_docs.py`(옮기기 전후를 견준다) |
 
 **`doc-adopt` 는 장치·작업공간 축을 «먼저» 묻는다** — 배포기가 돌았나 · 규격 저장소가 이 작업공간에 있나.
 그 둘이 안 서면 아래 두 skill 의 명령은 **부를 길조차 없다**.
@@ -174,6 +175,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 생성물의 갱신일 · 머리 | `OC-0035` | 생성기 전부 — 공통 함수 `gen_common` 하나로 쓴다(갱신일 · 머리 이어받기) |
 | skill 의 Tag 층 | `OC-0030` | `검사 D47` · `검사 D22`(라벨) · 배포기 닻→참조 변환 |
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
+| 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -216,6 +218,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0013` seed| **`doc-seed`**|`seed_docs.py` · `edition_step.py`|
 |`OC-0014` 옮기기|**`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
 |셋을 **가른다**|**`doc-adopt`**|`check_docs.py --print-config`|
+|`OC-0038` 다른 언어|**`doc-language`**(2026-10-26)|`check_docs.py` — 옮기기 전후의 지적을 견준다 · 검사는 병기를 떼고 읽는다|
 
 > **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계는 그 문서 [environment_portability §4]<!--r684467553309--> 가 갖는다.
 > **이 저장소는 「재현」만 한다** — 지금 장치의 상태를 떠서 보내지 «않는다».
@@ -525,6 +528,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-10-26** — `doc-language` 를 세 표(2.4 들이기 · 시나리오 → 진입점 · 묶음 5 채택)에 더했다 — [OC-0038]<!--r602379296595--> 의 진입점이다. [OC-0037]<!--r247832808336--> 의 도구(내보내기)는 아직 없어 행을 더하지 않았다.
 
 - **2026-10-23** — 경로-3 의 `git commit`·`push` 행을 «사슬 문서 변경의 승인 · 되돌릴 수 없는 Git 명령» 으로 바꿨다 — 작업공간 기본값이 «Git 작업은 AI 가 한다» 로 바뀌었다(작업 원칙 [WP-3.11]<!--r251911173712-->). 경위: [git_ai_default 계획서](../Works/git_ai_default/work_plan.md)<!--r443226902065-->
 

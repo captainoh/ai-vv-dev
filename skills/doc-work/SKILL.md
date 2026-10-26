@@ -1,6 +1,6 @@
 ---
 name: doc-work
-description: "작업을 시작할 때와 끝냈을 때 문서 절차를 빠짐없이 밟게 한다. 작업 폴더에는 계획서·진척·walkthrough 3종을 판정 없이 다 만들고, 위치·골격·상위 링크·Project_Task 등록까지 한 번에 처리한다. 종료 시에는 walkthrough 작성·진척 마감·완료 이력 이동·상위 문서 갱신·무결성 검사를 순서대로 밟는다. 사용 시점 — 새 작업을 시작할 때, 작업을 끝냈을 때, '문서를 또 안 남겼다'가 반복될 때, 진척이 어디에 적혔는지 모를 때, 계획서를 어디에 만들지 모를 때."
+description: "Walk the document steps at the start and end of a task: three work documents, placement, upstream links, Project_Task, and closing. 작업을 시작할 때와 끝냈을 때 문서 절차를 빠짐없이 밟게 한다. 작업 폴더에는 계획서·진척·walkthrough 3종을 판정 없이 다 만들고, 위치·골격·상위 링크·Project_Task 등록까지 한 번에 처리한다. 종료 시에는 walkthrough 작성·진척 마감·완료 이력 이동·상위 문서 갱신·무결성 검사를 순서대로 밟는다. 사용 시점 — 새 작업을 시작할 때, 작업을 끝냈을 때, '문서를 또 안 남겼다'가 반복될 때, 진척이 어디에 적혔는지 모를 때, 계획서를 어디에 만들지 모를 때."
 ---
 
 # doc-work — 작업 시작·종료 문서 절차
@@ -216,6 +216,7 @@ OCD  →  SyRS  →  SDD  →  Implementation
 | 변경이력 구역 | [WP-12]<!--r778184272634-->·[WP-18]<!--r490051484420--> — **필수 여부는 `type` 이 정한다**([체계 §5.2.4]<!--r105895485722--> · `검사 W14`) |
 | 용어 요약표 자리 | [WP-17]<!--r615032407641--> — 같은 표가 정한다 |
 | 🔴 **기호를 쓰면 그 문서 안에 정의** | [체계 §1.2]<!--r786734686802--> — 아래 |
+| **본문 언어** | `.doccheck.json` 의 `doc_language` 가 `ko` 가 아니면 본문을 그 언어로 쓴다 — 구조 낱말은 그대로 두고 병기만 덧붙인다([`doc-language`](../doc-language/SKILL.md)) |
 
 > **`type` 은 «문서 종류» 다 — 파일 이름이 값을 정한다**([체계 §5.2.0]<!--r227778700382--> · 2026-08-16 이행 완료).
 > `work_plan.md` → `work_plan` · `feature_task/phase_NN.md` → `phase` 처럼 **1:1** 이다.

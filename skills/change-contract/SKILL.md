@@ -1,6 +1,6 @@
 ---
 name: change-contract
-description: "'여기를 고치면 저기도 고쳐야 한다'를 바꾼 파일에 맞춰 알려주는 장치를 프로젝트에 설치·운영한다. 코드를 고친 뒤 같이 고쳐야 할 곳(GUI 카탈로그·스키마 문서·AI 참조 문서 등)을 빠뜨리는 것을 막는다. 사용 시점 — 프로젝트에 이 장치를 처음 들일 때, 규칙을 추가할 때, 코드 수정 후 확인할 때, '문서를 또 안 고쳤다'가 반복될 때."
+description: "Install and run a change contract that tells you which other files must change with the files you edited. '여기를 고치면 저기도 고쳐야 한다'를 바꾼 파일에 맞춰 알려주는 장치를 프로젝트에 설치·운영한다. 코드를 고친 뒤 같이 고쳐야 할 곳(GUI 카탈로그·스키마 문서·AI 참조 문서 등)을 빠뜨리는 것을 막는다. 사용 시점 — 프로젝트에 이 장치를 처음 들일 때, 규칙을 추가할 때, 코드 수정 후 확인할 때, '문서를 또 안 고쳤다'가 반복될 때."
 ---
 
 # change-contract — 변경 계약

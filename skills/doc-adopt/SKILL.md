@@ -1,6 +1,6 @@
 ---
 name: doc-adopt
-description: "project 에 이 문서 체계를 «들이는 길» 을 가른다 — 장치 · 작업공간 · project 상태 세 축을 물어 doc-seed·doc-migrate·doc-edition 중 어디로 갈지 정하고, 그 앞에 서야 할 것을 먼저 세운다. 🔴 절차 전문은 담지 않는다 — 게이트와 «명령 줄» 과 «사람에게 물을 값 넷» 만 갖는다. 주인이 없는 갈래 넷은 여기서 끝내고(이미 적용된 project 를 새 장치에서 연다 · 규격 저장소가 이 장치에 없다 · 문서가 반쯤 있다 · 작업공간 자신의 설정) 주인이 있는 갈래는 한 줄로 넘긴다. 사용 시점 — 새 장치에서 일을 시작할 때, 새 project 를 작업공간에 clone 한 직후, 이미 규격을 따르는 project 를 다른 장치에서 열 때, 규격 저장소가 이 작업공간에 없을 때, 'seed 인가 migrate 인가' 싶을 때, 'Case 몇 번인가' 싶을 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알렸을 때. 🔴 어느 갈래인지 이미 안다면 그 skill 을 바로 부른다 — 이 skill 은 «모를 때» 의 자리다."
+description: "Decide how to bring this documentation system into a project (seed, migrate, or follow an edition) and ask the five values only a human can answer. project 에 이 문서 체계를 «들이는 길» 을 가른다 — 장치 · 작업공간 · project 상태 세 축을 물어 doc-seed·doc-migrate·doc-edition 중 어디로 갈지 정하고, 그 앞에 서야 할 것을 먼저 세운다. 🔴 절차 전문은 담지 않는다 — 게이트와 «명령 줄» 과 «사람에게 물을 값 다섯» 만 갖는다. 주인이 없는 갈래 넷은 여기서 끝내고(이미 적용된 project 를 새 장치에서 연다 · 규격 저장소가 이 장치에 없다 · 문서가 반쯤 있다 · 작업공간 자신의 설정) 주인이 있는 갈래는 한 줄로 넘긴다. 사용 시점 — 새 장치에서 일을 시작할 때, 새 project 를 작업공간에 clone 한 직후, 이미 규격을 따르는 project 를 다른 장치에서 열 때, 규격 저장소가 이 작업공간에 없을 때, 'seed 인가 migrate 인가' 싶을 때, 'Case 몇 번인가' 싶을 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알렸을 때. 🔴 어느 갈래인지 이미 안다면 그 skill 을 바로 부른다 — 이 skill 은 «모를 때» 의 자리다."
 ---
 
 # doc-adopt — 채택의 «어느 길인가» 를 가른다
@@ -44,7 +44,7 @@ G3  이 project 는 어느 상태인가      ──▶ §3 이 넷으로 가른�
 **27 갈래**가 된다. 게이트 셋은 그것을 **세 번의 예/아니오**로 받는다.
 
 **셋 다 기계가 답한다** — 파일이 있나와 [doc-adopt §3]<!--r237446180684--> 의 명령 하나다.
-**그래서 사람에게 물을 것이 넷으로 준다**([doc-adopt §4]<!--r307686968480-->).
+**그래서 사람에게 물을 것이 다섯으로 준다**([doc-adopt §4]<!--r307686968480-->).
 
 **이미 어느 갈래인지 안다면 이 skill 을 건너뛴다** — 그 skill 을 바로 부르면 된다.
 
@@ -190,9 +190,9 @@ python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
 
 ---
 
-## 4. 사람에게 «물을 값» 넷 [doc-adopt §4]<!--t307686968480-->
+## 4. 사람에게 «물을 값» 다섯 [doc-adopt §4]<!--t307686968480-->
 
-**기계가 못 답하는 것은 이 넷뿐이다.** 게이트 셋이 나머지를 다 받는다.
+**기계가 못 답하는 것은 이 다섯뿐이다.** 게이트 셋이 나머지를 다 받는다.
 
 **자리표시자를 «채워 넣지» 않는다** — `<검토기 실행 명령>` 은
 사람에게는 「물어보라」로 읽히지만 **AI 에게는 「채워 넣어라」로 읽힌다.** 지어내면 그 장치에서 안 돈다.
@@ -203,6 +203,7 @@ python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
 | 2 | **검토기 실행 명령** | 사슬 문서를 둘 때 | *「이 장치에서 쓰는 검토기와 그 실행 명령」* 을 묻는다 |
 | 3 | **따를 규격버전** | 채택 직후 첫 값 | 규격 저장소의 **최신 판**을 보이고 그 값으로 할지 묻는다 |
 | 4 | **project 이름** | 폴더 이름이 규격 밖일 때만 | 도구가 **멈추고 안내한다** — `--project-name` |
+| 5 | **문서 본문 언어** | seed 직후 | *「문서 본문을 어느 언어로 쓰나」* 를 묻는다 — 한국어가 아니면 [`doc-language`](../doc-language/SKILL.md) 로 넘긴다 |
 
 ```powershell
 # 1) 유형 — 인자 없이 부르면 심지 않고 셋과 «각각이 만들 것» 을 보여 준다
@@ -217,6 +218,7 @@ Get-ChildItem <ai_agent_skills>\documents\documentation_system\Changelog | Selec
 - **3 은 `--next` 로 못 만든다** — 첫 값은 `--done` 으로 사람이 정한 값을 친다.
   함정 여섯은 [`doc-edition`](../doc-edition/SKILL.md) 이 갖는다
 - **4 는 신설 직후가 고치기 가장 싼 시점이다** — `My-App 2026` 같은 폴더 이름은 **파일명에 공백이 든다**
+- **5 를 AI 가 짐작하지 않는다** — 사용자와 나눈 말이 영어여도 문서 언어는 따로 묻는다. 값은 `.doccheck.json` 의 `doc_language` 에 적힌다
 
 ---
 

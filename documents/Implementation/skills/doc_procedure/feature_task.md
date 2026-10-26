@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-23
+updated: 2026-10-26
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -107,6 +107,7 @@ tag: t662879854391
 | 220 | [`doc-sdd` 가 본문 칸 정본을 가리키고 조건부 칸 물음 둘을 표면 검사에 올렸다 ✅ (2026-10-14)](feature_task/phase_220.md)<!--r556481117018--> | 🟢 |
 | 221 | [`doc-sdd` 판정 순서에 넷째 걸음 — «코드에서 뽑은 칸» 은 코드에 대조한다 ✅ (2026-10-14)](feature_task/phase_221.md)<!--r974939078760--> | 🟢 |
 | 222 | [`doc-edition` 이 «판마다 한 커밋» 만 남긴다 — Git 작업의 기본값이 AI 로 바뀌었다 ✅ (2026-10-23)](feature_task/phase_222.md)<!--r820810691354--> | 🟢 |
+| 223 | [Phase 223 ✅ — 본문 언어 skill `doc-language` · skill 설명 한·영 병기 (2026-10-26)](feature_task/phase_223.md)<!--r937692599598--> | 🟢 |
 
 ## 관찰 기록
 

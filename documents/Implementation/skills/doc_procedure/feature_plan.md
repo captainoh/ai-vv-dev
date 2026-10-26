@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-23
+updated: 2026-10-26
 status: draft
 tag: t682138365086
 source:
@@ -17,6 +17,8 @@ source:
   - skills/doc-impl/SKILL.md
   - skills/doc-edition/SKILL.md
   - skills/doc-adopt/SKILL.md
+  - skills/doc-language/SKILL.md
+implements: [DD-DS-30]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -148,6 +150,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-26** — [Phase 223](feature_task/phase_223.md)<!--r937692599598--> — 새 skill `doc-language`(본문 언어를 정하고 심긴 문서의 본문만 옮긴다) · `doc-adopt` 의 물을 값 다섯째 · `doc-work` 골격에 본문 언어 · skill 설명 열넷 앞에 영어 한 문장. `DD-DS-30` 을 이행한다.
 
 - **2026-10-23** — [Phase 222](feature_task/phase_222.md)<!--r820810691354--> — `doc-edition` §7.1 이 «판마다 한 커밋 · push 는 구간 끝에 한 번» 만 남긴다. 작업공간 기본값이 «Git 작업은 AI 가 한다» 로 바뀌어 «이 구간만 AI» 예외가 흡수됐다. 조율: [`git_ai_default`](../../../Works/git_ai_default/work_plan.md)<!--r443226902065--> Phase B
 

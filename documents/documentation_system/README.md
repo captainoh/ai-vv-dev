@@ -1,6 +1,6 @@
 ---
 type: moc
-updated: 2026-08-23
+updated: 2026-10-26
 status: reviewed
 entrypoint: file
 tag: t788597774391
@@ -76,7 +76,7 @@ documents/
 └─ documentation_system/
     ├─ README.md             ← 이 파일. 진입점 · 문서맵
     ├─ 010_notation.md        체계 §1        표기 규칙 · 기호 · 색 원
-    ├─ 020_scope.md           체계 §2        적용 범위 · module 배치
+    ├─ 020_scope.md           체계 §2        적용 범위 · module 배치 · 비밀 등급
     ├─ 030_map.md             체계 §3        문서 지도
     ├─ 040_documents.md       체계 §4        입구 표 — 네 문서가 답하는 질문
     ├─ 041_chain.md           체계 §4.1~4.7  사슬 문서 — MRS 부터 시험까지
@@ -109,7 +109,7 @@ documents/
 | 절 | 무엇을 정하나 | 파일 |
 |---|---|---|
 | §1 | 표기 규칙 · 기호 · 색 원 | [`010_notation.md`](010_notation.md)<!--r669081998312--> |
-| §2 | 적용 범위 · module 배치 · 작업공간 문서 | [`020_scope.md`](020_scope.md)<!--r885277681207--> |
+| §2 | 적용 범위 · module 배치 · 작업공간 문서 · 비밀 등급 폴더 | [`020_scope.md`](020_scope.md)<!--r885277681207--> |
 | §3 | 문서 지도(폴더 나무) | [`030_map.md`](030_map.md)<!--r420129203425--> |
 | §4 | 각 문서 상세 — **입구 표** | [`040_documents.md`](040_documents.md)<!--r660008067751--> |
 | §4.1 · §4.2 · §4.3 · §4.4 · §4.5 · §4.6 · §4.7 | **사슬 문서** — MRS 부터 시험까지 | [`041_chain.md`](041_chain.md)<!--r374333725022--> |

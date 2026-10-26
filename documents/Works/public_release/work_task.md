@@ -10,8 +10,8 @@ tag: t917204758454
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 15. 판 올림 — 비밀 등급 판 |
-| **다음 작업** | 규격 문장(폴더 · 정책 문서 종류 · 비밀 참조 · 검사 셋의 판 표기) · 용어 · 변경로그 · 이행표 → 16(사업 문서 셋 · 부록 A 옮기기) |
+| **현재 단계** | 16. 사업 문서 셋과 부록 A 를 `level_2` 로 옮긴다 |
+| **다음 작업** | 정책 문서(`secret/policy.md`) → 옮기기 → 구간 색인 두 행을 비밀 참조로 · 부록 A 를 가리키는 문서 아홉의 경로를 손으로. 정책 문서를 만든 뒤 `templates.md` 에 본보기로 넣을지 정한다 |
 | **차단 요소** | 없음 |
 
 ---
@@ -34,7 +34,7 @@ tag: t917204758454
 | 12 | Phase D — 본문 언어 · 번역 skill | 끝 (2026-10-26 · 승인 · `018ad0fc`) — [doc_procedure Phase 223](../../Implementation/skills/doc_procedure/feature_task/phase_223.md)<!--r937692599598--> |
 | 13 | 판 올림 `v8.261` — 병기 · 본문 언어 | 끝 (2026-10-26 · 승인 · `09a410eb`) — [변경로그](../../documentation_system/Changelog/change_log_2026-10-26_v8.261_gloss_body_language.md)<!--r416029817288--> |
 | 14 | Phase F — 비밀 등급(시험 먼저) | 끝 (2026-10-26 · 설계 고침 승인 · `76707386`) — [doc_checker Phase 259](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_259.md)<!--r484349260259--> · [gen_tags Phase 52](../../Implementation/tag_tool/gen_tags/feature_task/phase_52.md)<!--r154996222036--> |
-| 15 | 판 올림 — 비밀 등급 판 | 아직 |
+| 15 | 판 올림 — 비밀 등급 판 | 끝 (2026-10-26 · 승인) — [변경로그](../../documentation_system/Changelog/change_log_2026-10-26_v8.262_secret_grades.md)<!--r178745826855--> |
 | 16 | 사업 문서 셋과 부록 A 를 `level_2` 로 옮긴다 | 아직 |
 | 17 | Phase E — 내보내기 도구 · `LICENSE` · `README` | 아직 |
 | 18 | 비공개 스테이징 — `ai-vv-dev` 를 비공개로 만들고 push | 아직 |

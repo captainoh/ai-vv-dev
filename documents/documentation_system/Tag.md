@@ -161,6 +161,7 @@ tag: t185390181258
 | 2026-08-24_chain-surface-check | `251820966219` |  |  | 수동 | [2026-08-24_chain-surface-check.md](../session_handoff/done/2026-08-24_chain-surface-check.md) | (파일) | 0 |
 | 2026-08-26_bulk-attach-recovery | `590740301193` |  |  | 수동 | [2026-08-26_bulk-attach-recovery.md](../session_handoff/done/2026-08-26_bulk-attach-recovery.md) | (파일) | 0 |
 | 2026-08-30_comment-audit | `680919394101` |  |  | 수동 | [2026-08-30_comment-audit.md](../session_handoff/done/2026-08-30_comment-audit.md) | (파일) | 0 |
+| 2026-10-26_public-release-step15 | `151183207529` |  |  | 수동 | [2026-10-26_public-release-step15.md](../session_handoff/done/2026-10-26_public-release-step15.md) | (파일) | 0 |
 | 210_queue_number | `380052670397` |  |  | 수동 | [210_queue_number.md](../SDD/020_SDD_rule_monitoring/210_queue_number.md) | (파일) | 2 |
 | 220_structural_words | `380692935483` |  |  | 수동 | [220_structural_words.md](../SDD/020_SDD_rule_monitoring/220_structural_words.md) | (파일) | 1 |
 | 230_secret_grades | `426489581873` |  |  | 수동 | [230_secret_grades.md](../SDD/020_SDD_rule_monitoring/230_secret_grades.md) | (파일) | 2 |
@@ -2385,7 +2386,6 @@ tag: t185390181258
 | seed예시값누출 | `541484592133` | seed예시값누출 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.1 결함 5 · 심을 때 본보기의 예시 값이 샌다 — 상 | 2 |
 | seed예정번호겹침 | `917294071180` | seed예정번호겹침 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.2 결함 6 · 유형을 바꿔 다시 심으면 예정 번호가 겹… | 1 |
 | self_reference_marker_policy | `513714290672` |  |  | 수동 | [self_reference_marker_policy.md](../Analysis/self_reference_marker_policy.md) | (파일) | 2 |
-| session_handoff | `151183207529` |  |  | 수동 | [session_handoff.md](../session_handoff/session_handoff.md) | (파일) | 0 |
 | shared_asset_isolation | `226905524817` |  |  | 수동 | [shared_asset_isolation.md](../Analysis/shared_asset_isolation.md) | (파일) | 9 |
 | skill_follow_through_measurement | `681352264135` |  |  | 수동 | [skill_follow_through_measurement.md](../Analysis/skill_follow_through_measurement.md) | (파일) | 1 |
 | skill_layer_survey | `409616123056` |  |  | 수동 | [skill_layer_survey.md](../Analysis/skill_layer_survey.md) | (파일) | 6 |

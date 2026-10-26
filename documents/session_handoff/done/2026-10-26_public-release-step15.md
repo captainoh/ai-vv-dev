@@ -1,7 +1,7 @@
 ---
 type: runbook
 updated: 2026-10-26
-status: draft
+status: closed
 tag: t151183207529
 ---
 
@@ -17,8 +17,8 @@ tag: t151183207529
 
 ## 1. 재개 명령
 
-1. 진척을 연다 — [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> 의 머리글 표가 **현재 단계 · 다음 작업** 을 갖는다.
-   결정 21 개와 차례 1 ~ 22 는 [public_release 계획서](../Works/public_release/work_plan.md)<!--r213213563302--> 가 갖는다.
+1. 진척을 연다 — [public_release 진척](../../Works/public_release/work_task.md)<!--r917204758454--> 의 머리글 표가 **현재 단계 · 다음 작업** 을 갖는다.
+   결정 21 개와 차례 1 ~ 22 는 [public_release 계획서](../../Works/public_release/work_plan.md)<!--r213213563302--> 가 갖는다.
 2. 차례 15 는 **판 올림** 이다 — `doc-edition` skill 의 «A. 내는 쪽» 여덟 걸음을 밟는다. 지금 판은 `v8.261`(`.doccheck.json`), 다음은 `v8.262` 다.
 3. 고친 뒤 생성기 차례와 검사:
 
@@ -39,7 +39,7 @@ python -X utf8 scripts/check_all.py --root .
 ## 2. 이 세션에서 바뀐 «환경»
 
 - **비밀 등급 폴더가 도구에 들어왔다**(`76707386`) — 새 모듈 `scripts/doc_scope.py` 를 지나 `documents/secret/<등급>/` 아래는 검사 · 생성기 · 신선도 기준선 · 표면 검토가 안 본다.
-  설계는 [비밀 등급 설계](../SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r426489581873--> · [DD-TT-13]<!--r131723856081-->(Tag 도구) 가 갖는다.
+  설계는 [비밀 등급 설계](../../SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r426489581873--> · [DD-TT-13]<!--r131723856081-->(Tag 도구) 가 갖는다.
 - **새 검사 셋** — `D57` · `D58`(오류) · `D59`(경고). 규격 표(`051_checks.md`)에 행은 있으나 **판 표기가 없다** — 차례 15 에서 `이 문서 v8.262` 를 붙인다.
 - **새 문서 종류 `secret_policy`** — `secret/policy.md` 한 자리에만 선다(`검사 L4` 가 자리로 잠근다). 정책 문서 자체는 차례 16 에서 만든다.
 - **`gen_tags` 가림의 옛 결함을 고쳤다** — 같은 줄에 다른 편집이 있으면 인접 `fixed` · `no_check` 링크가 공백으로 써지던 것. 비밀 참조도 같은 가림을 지난다.
@@ -62,8 +62,8 @@ python -X utf8 scripts/check_all.py --root .
 
 ## 4. 다음에 할 것 — 프로젝트가 갖는다
 
-예정은 [`Project_Task.md`](../Project_Task.md)<!--r589388193006--> 가 정본이다.
-«진행 중» 의 공개본 줄이 [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> 을 가리킨다. 여기 옮겨 적지 않는다.
+예정은 [`Project_Task.md`](../../Project_Task.md)<!--r589388193006--> 가 정본이다.
+«진행 중» 의 공개본 줄이 [public_release 진척](../../Works/public_release/work_task.md)<!--r917204758454--> 을 가리킨다. 여기 옮겨 적지 않는다.
 
 ## 5. 이 파일을 닫는 법
 

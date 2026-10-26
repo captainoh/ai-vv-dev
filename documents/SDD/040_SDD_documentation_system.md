@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-10-21
+updated: 2026-10-25
 status: reviewed
 entrypoint: directory
 tag: t808011663892
@@ -8,7 +8,7 @@ implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
              SR-57, SR-58, SR-59, SR-60, SR-61, SR-67, SR-68, SR-69, SR-71,
              SR-78, SR-79,
              SR-91, SR-92, SR-93, SR-94, SR-95, SR-109, SR-113,
-             SR-120, SR-121, SR-126, SR-127, SR-130]
+             SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143]
 source:
   - documents/documentation_system/README.md
   - documents/documentation_system/020_scope.md
@@ -158,7 +158,7 @@ documents/SDD/
 ├─ 040_SDD_documentation_system.md   ← 이 파일. 진입점 · §0 · §1 · §2 · §4 · §5 · 파일 지도 · 용어
 └─ 040_SDD_documentation_system/
     ├─ 030_traceability.md   §3 · §3.1 ~ §3.9                 추적성 · 이름 사전 · 참조 동기화 · 표기 정본 · 별명 · 배포본
-    ├─ 031_seed.md           §3.10 ~ §3.12                     seed 두 층 · 건너뛴 검사 · 골격과 채울 시점
+    ├─ 031_seed.md           §3.10 ~ §3.12 · §3.27             seed 두 층 · 건너뛴 검사 · 골격과 채울 시점 · 본문 언어
     ├─ 032_edition.md        §3.15 ~ §3.20                     규격버전 · 이행표 · 구간 · 원자성 · 견주기 · 판 올림
     ├─ 033_absorb.md         §3.13 · §3.14 · §3.21 ~ §3.24     흡수한 module 의 자족 · 걸침 · subtree 왕복
     ├─ 034_generated.md      §3.25 · §3.26                     생성물의 갱신일 · 머리 보존
@@ -171,7 +171,7 @@ documents/SDD/
 |---|---|---|
 | §0 · §1 · §2 · §4 · §5 | 이행 포인터 · 설계 원칙 여섯 · 층 구조 · 산출물 자리 · 여기 없는 것 | 이 파일 |
 | §3 · §3.1 ~ §3.9 | 추적성 · 이름 사전 · 참조 동기화 · 표기 정본 · 사전의 사람 값 · 별명 · 추론과 조회 · 후보 · 배포본 | [030_traceability](040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> |
-| §3.10 ~ §3.12 | seed 두 층 · 건너뛴 검사의 까닭 · 골격과 채울 시점 | [031_seed](040_SDD_documentation_system/031_seed.md)<!--r700056190012--> |
+| §3.10 ~ §3.12 · §3.27 | seed 두 층 · 건너뛴 검사의 까닭 · 골격과 채울 시점 · 본문 언어 — 심은 뒤에 옮긴다 | [031_seed](040_SDD_documentation_system/031_seed.md)<!--r700056190012--> |
 | §3.15 ~ §3.20 | 규격버전 기록 · 이행표 · 구간 · 원자성 · 견주기 · 판 올림 | [032_edition](040_SDD_documentation_system/032_edition.md)<!--r447262392437--> |
 | §3.13 · §3.14 · §3.21 ~ §3.24 | 흡수한 module 의 자족 · 걸침 · subtree 왕복(왜 다른가 · 담김 · 기준점 · split 대체) | [033_absorb](040_SDD_documentation_system/033_absorb.md)<!--r477291135066--> |
 | §3.25 · §3.26 | 생성물의 갱신일 · 다시 써도 남기는 머리 | [034_generated](040_SDD_documentation_system/034_generated.md)<!--r706495815111--> |

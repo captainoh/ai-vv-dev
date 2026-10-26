@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-10-24
+updated: 2026-10-25
 status: reviewed
 tag: t180225282494
 ---
@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 38 | 38 | 0 |
-| SyRS | 141 | 129 | 12 |
-| SDD | 103 | 103 | 0 |
+| SyRS | 141 | 141 | 0 |
+| SDD | 107 | 103 | 4 |
 | Impl | 18 | 10 | 8 |
 | Test | 33 | — | — |
 
@@ -36,18 +36,10 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-132` | SyRS — 아래가 받지 않았다 |
-| `SR-133` | SyRS — 아래가 받지 않았다 |
-| `SR-134` | SyRS — 아래가 받지 않았다 |
-| `SR-135` | SyRS — 아래가 받지 않았다 |
-| `SR-136` | SyRS — 아래가 받지 않았다 |
-| `SR-137` | SyRS — 아래가 받지 않았다 |
-| `SR-138` | SyRS — 아래가 받지 않았다 |
-| `SR-139` | SyRS — 아래가 받지 않았다 |
-| `SR-140` | SyRS — 아래가 받지 않았다 |
-| `SR-141` | SyRS — 아래가 받지 않았다 |
-| `SR-142` | SyRS — 아래가 받지 않았다 |
-| `SR-143` | SyRS — 아래가 받지 않았다 |
+| `DD-DS-30` | SDD — 아래가 받지 않았다 |
+| `DD-RM-59` | SDD — 아래가 받지 않았다 |
+| `DD-RM-60` | SDD — 아래가 받지 않았다 |
+| `DD-TM-07` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
@@ -301,6 +293,18 @@ tag: t180225282494
 | [SR-112]<!--r619101777141--> 감시는 채택한 harness 전부에서 돈다 | `020_SDD_rule_monitoring` | **[§18](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288-->** | 어댑터 셋 · 못 하는 것은 `SyRS §4.1` |
 | [SR-80]<!--r346598904280--> 표지 사전이 실물과 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.7](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267-->** | 검사 `D51` — 후보 제안형 |
 | [SR-125]<!--r749227337056--> 새 대기열 번호는 발급한 것 다음이다 | `020_SDD_rule_monitoring` | **[§21](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397-->** | 닻으로 «발급 최대» 를 구하는 한 벌 · 조회 모드 · 검사 `D55` |
+| [SR-132]<!--r197321930535--> 공개본은 커밋된 상태만 | `010_SDD_deploy` | **[§14.1](SDD/010_SDD_deploy.md)<!--r505962367531-->** | 내보내기 도구의 사본 뜨기 |
+| [SR-133]<!--r705258598120--> 비밀값이 나오면 멈춘다 | `010_SDD_deploy` | **[§14.5](SDD/010_SDD_deploy.md)<!--r278285981390-->** | 비밀값 관문 · 예외 목록 |
+| [SR-134]<!--r557604691700--> 개인 정보를 바꾼다 | `010_SDD_deploy` | **[§14.2](SDD/010_SDD_deploy.md)<!--r142470163266-->**·**[§14.5](SDD/010_SDD_deploy.md)<!--r278285981390-->** | 정리 규칙 · 개인 정보 관문 |
+| [SR-135]<!--r981985207597--> 커밋을 빼지 않는다 | `010_SDD_deploy` | **[§14.2](SDD/010_SDD_deploy.md)<!--r142470163266-->** | 정리 규칙(빈 커밋을 지우지 않음) |
+| [SR-136]<!--r283057796325--> 옛 커밋 표기를 푼다 | `010_SDD_deploy` | **[§14.3](SDD/010_SDD_deploy.md)<!--r308453377920-->** | 대응표 가지 |
+| [SR-137]<!--r527967190321--> 같은 상태면 같은 이력 · fast-forward | `010_SDD_deploy` | **[§14.6](SDD/010_SDD_deploy.md)<!--r639521885576-->** | 전체 다시 정리 · 조상 확인 |
+| [SR-138]<!--r497011963933--> 뺀 문서를 가리키는 참조 | `010_SDD_deploy` | **[§14.4](SDD/010_SDD_deploy.md)<!--r338891494350-->**·**[§14.5](SDD/010_SDD_deploy.md)<!--r278285981390-->** | 작업 저장소에서 먼저 옮기기 · 공개본 자체 관문 |
+| [SR-139]<!--r473781334833--> 받은 그대로 돈다 | `010_SDD_deploy` | **[§14.7](SDD/010_SDD_deploy.md)<!--r153899241775-->** | 공개 전 검증 두 겹 |
+| [SR-140]<!--r155033329635--> 검사가 다른 언어 본문을 받아들인다 | `020_SDD_rule_monitoring` | **[§22.4](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r590342272312-->** | 본문 언어 관문 시험 |
+| [SR-141]<!--r707159108785--> 구조 낱말의 병기를 받아들인다 | `020_SDD_rule_monitoring` | **[§22](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r789832679673-->**·**[§22.1](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r371928992937-->**·**[§22.2](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r703774025230-->**·**[§22.3](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r742560378218-->** | 병기 공용 함수 · 자리 목록 · 관문 시험 |
+| [SR-142]<!--r886899020309--> 본문 언어를 설정으로 갖는다 | `040_SDD_documentation_system` | **[§3.27](SDD/040_SDD_documentation_system/031_seed.md)<!--r821061272031-->**·**[§3.27.1](SDD/040_SDD_documentation_system/031_seed.md)<!--r372366034733-->**·**[§3.27.2](SDD/040_SDD_documentation_system/031_seed.md)<!--r378450019280-->** | `doc_language` · 언어 맞추기 skill |
+| [SR-143]<!--r711315136367--> 같은 말은 같은 번역어 | `040_SDD_documentation_system` | **[§3.27.3](SDD/040_SDD_documentation_system/031_seed.md)<!--r441755489397-->** | 용어집 번역어 구역 |
 
 
 > **표에 «없는» 것도 뜻이 있다** (2026-08-28 · 337차). 아래 넷은 **이행 선언이 아니라 서술**이라

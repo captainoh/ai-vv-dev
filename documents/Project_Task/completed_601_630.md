@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 623 | 2026-10-26 | [비밀 등급 폴더 체계가 공개 설계 · 문서 체계 · 사내 권한에 주는 영향을 쟀다](completed_601_630/entry_2026-10-26_secret_level_folders.md)<!--r606131216436--> | — |
 | 622 | 2026-10-24 | [공개본에 git 이력이 없을 때 다른 AI 의 맥락 파악이 무엇을 잃는지 쟀다](completed_601_630/entry_2026-10-24_public_history_ai_context.md)<!--r801527118380--> | — |
 | 621 | 2026-10-24 | [공개 전환 · 이식성 · 이력 없는 공개본(B안)의 AI 영향을 쟀다](completed_601_630/entry_2026-10-24_public_release_portability.md)<!--r156205514947--> | — |
 | 620 | 2026-10-23 | [Git 작업(commit · push · pull)을 AI 가 맡는 것을 기본값으로 바꿨다 — 사슬 문서는 사람 검토 뒤](completed_601_630/entry_2026-10-23_git_ai_default.md)<!--r773497012330--> | — |

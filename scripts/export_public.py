@@ -7,8 +7,8 @@
 🔴 작업 저장소는 건드리지 않는다(SR-147) — 사본을 떠서 그 사본만 고친다.
 🔴 정리 규칙의 값(주소 · 경로)은 장치 설정에만 둔다 — 값 자체가 개인 정보다.
 
-지금 하는 것: [SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 4 · 6 · 7 — 사본 · 정리 · 대응표 · 관문 넷 · 이어짐 · 보내기.
-공개 전 검토(5)는 Phase 4 가 채운다 — 그 전까지 `--push` 는 멈춘다.
+하는 것: [SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 7 — 사본 · 정리 · 대응표 · 관문 넷 · 공개 전 검토 · 이어짐 · 보내기.
+1겹 검증(`--verify`)은 스테이징 원격이 선 뒤 Phase 6 이 채운다.
 
 사용
   python scripts/export_public.py --out <저장소 밖 빈 폴더>                 # 관문까지 — 보내지 않는다
@@ -20,6 +20,8 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+import hashlib
 import json
 import os
 import re
@@ -374,6 +376,169 @@ def push_public(copy: Path, commit_map: Path, rules: Rules) -> str:
     return head
 
 
+# ── 공개 전 검토 ([DD-TM-08]<!--r461320478885-->) — 도구가 후보를 고르고 · AI 가 읽고 · 사람이 판정한다 ──────
+REVIEW_DIR = f"{DOCS}/{SECRET_DIR}/level_2/public_review"   # 이 저장소의 «커밋 · 안 냄» 등급 — 공개본에 실리지 않는다
+REVIEW_RULES = "rules.yaml"
+VERDICTS = "verdicts.tsv"
+MOVE, KEEP = "옮긴다", "그대로 낸다"
+HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+REPORT_BLOCK = re.compile(r"^### R-\d+ · `([0-9a-f]{16})`\s*$", re.M)
+
+
+@dataclass
+class ReviewRules:
+    """검토 규칙 — 사람이 쓴다. 낱말 자체가 비밀일 수 있어 비밀 등급 폴더에 둔다."""
+    words: list[str] = field(default_factory=list)                 # 대소문자 무시 · 부분 일치
+    patterns: list[tuple[str, str]] = field(default_factory=list)  # (이름, 정규식) — 대소문자 무시
+
+
+@dataclass
+class Candidate:
+    hash: str      # 판정의 열쇠 — 내용 해시
+    body: str      # 더한 줄(앞뒤 공백을 걷은 글자)
+    where: str     # 처음 본 자리 — `경로:줄 @커밋8`
+    rule: str      # 걸린 규칙
+
+
+def load_review_rules(path: Path) -> ReviewRules:
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return ReviewRules(words=[str(w) for w in data.get("words") or []],
+                       patterns=[(str(p["name"]), str(p["regex"])) for p in data.get("patterns") or []])
+
+
+def content_hash(body: str) -> str:
+    """판정의 열쇠 — 더한 줄의 앞뒤 공백을 걷은 글자의 해시(SR-151). 자리가 달라도 같은 글자면 같은 열쇠다."""
+    return hashlib.sha256(body.strip().encode("utf-8")).hexdigest()[:16]
+
+
+def added_lines(copy: Path, since: str | None = None) -> dict[str, tuple[str, str]]:
+    """범위 안 커밋들의 «더한 줄» — 내용 해시 → (글자, 처음 본 자리). 오래된 커밋부터 본다.
+
+    🔴 끝 상태가 아니라 커밋마다 더한 줄을 본다 — 중간 커밋에서 지운 것도 이력에는 남는다(SR-149).
+    """
+    rng = f"{since}..{REF}" if since else REF
+    out = _git("log", "-p", "--reverse", "--no-color", "--format=@@@COMMIT %H", rng, cwd=copy)
+    seen: dict[str, tuple[str, str]] = {}
+    commit, path, n, in_hunk = "", None, 0, False
+    for line in out.split("\n"):
+        if line.startswith("@@@COMMIT "):
+            commit, in_hunk = line[10:18], False
+        elif line.startswith("diff --git "):
+            path, in_hunk = None, False
+        elif not in_hunk:
+            if line.startswith("+++ b/"):
+                path = line[6:]
+            elif (m := HUNK.match(line)):
+                n, in_hunk = int(m.group(1)), True
+        elif (m := HUNK.match(line)):
+            n = int(m.group(1))
+        elif line.startswith("+"):
+            body = line[1:].strip()
+            if body and path:
+                seen.setdefault(content_hash(body), (body, f"{path}:{n} @{commit}"))
+            n += 1
+        elif line.startswith(" "):
+            n += 1                                   # 앞뒤 맥락 줄 — 줄 번호만 센다
+    return seen
+
+
+def review_candidates(copy: Path, rules: ReviewRules, since: str | None = None) -> list[Candidate]:
+    """더한 줄에 검토 규칙을 건다 — 처음 본 차례대로."""
+    pats = [(name, re.compile(rx, re.I)) for name, rx in rules.patterns]
+    out = []
+    for h, (body, where) in added_lines(copy, since).items():
+        low = body.lower()
+        rule = next((w for w in rules.words if w.lower() in low), None) \
+            or next((name for name, p in pats if p.search(body)), None)
+        if rule:
+            out.append(Candidate(h, body, where, rule))
+    return out
+
+
+def _read_verdicts(review_dir: Path) -> dict[str, tuple[str, str, str]]:
+    p = review_dir / VERDICTS
+    if not p.is_file():
+        return {}
+    rows = [ln.split("\t") for ln in p.read_bytes().decode("utf-8").splitlines()[1:] if ln.strip()]
+    return {r[0]: (r[1], r[2], r[3] if len(r) > 3 else "") for r in rows}
+
+
+def _report_entries(report: Path) -> list[tuple[str, str, str]]:
+    """보고서의 항목 — (내용 해시, 판정, 자리). 판정이 비었으면 «»."""
+    text = report.read_bytes().decode("utf-8")
+    heads = list(REPORT_BLOCK.finditer(text))
+    out = []
+    for i, m in enumerate(heads):
+        block = text[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        verdict = re.search(r"^- 판정:[ \t]*(.*)$", block, re.M)
+        where = re.search(r"^- 자리:[ \t]*`([^`]*)`", block, re.M)
+        out.append((m.group(1), (verdict.group(1) if verdict else "").strip().strip("*").strip(),
+                    where.group(1) if where else ""))
+    return out
+
+
+def harvest_verdicts(review_dir: Path, today: str) -> dict[str, tuple[str, str, str]]:
+    """보고서들의 판정을 `verdicts.tsv` 로 옮겨 쌓는다 — 같은 열쇠는 나중 보고서가 이긴다."""
+    verdicts = _read_verdicts(review_dir)
+    changed = False
+    for report in sorted(review_dir.glob("*_report.md")):
+        for h, verdict, where in _report_entries(report):
+            if verdict in (MOVE, KEEP) and verdicts.get(h, ("",))[0] != verdict:
+                verdicts[h] = (verdict, today, where)
+                changed = True
+    if changed:
+        rows = "".join(f"{h}\t{v}\t{d}\t{w}\n" for h, (v, d, w) in sorted(verdicts.items()))
+        _write(review_dir / VERDICTS, "hash\tverdict\tdate\tfirst_seen\n" + rows)
+    return verdicts
+
+
+def write_report(review_dir: Path, cands: list[Candidate], today: str) -> Path:
+    """후보를 보고서로 — 판독 · 권고는 AI 가, 판정은 사람이 채운다(절차는 Guide/public_review.md)."""
+    path, k = review_dir / f"{today}_report.md", 2
+    while path.exists():
+        path, k = review_dir / f"{today}_{k}_report.md", k + 1
+    head = (f"---\ntype: reference\nupdated: {today}\nstatus: draft\n---\n\n"
+            f"# 공개 전 검토 — {today}\n\n<!--tag:head_table-->\n| 항목 | 내용 |\n|---|---|\n"
+            "| **무엇인가** | 공개본으로 나갈 «더한 줄» 가운데 검토 규칙에 걸린 후보 |\n"
+            "| **판독 · 권고** | AI 가 채운다 — 무엇이 · 왜 비공개로 보이나 · `옮긴다` 또는 `그대로 낸다` |\n"
+            f"| **판정** | 사람이 `{KEEP}` 또는 `{MOVE}` 를 적는다 — 다시 내보내면 `verdicts.tsv` 로 쌓인다 |\n")
+    blocks = []
+    for i, c in enumerate(cands, 1):
+        fence = "~~~~" if "```" in c.body else "```"
+        blocks.append(f"### R-{i:03d} · `{c.hash}`\n\n- 자리: `{c.where}`\n- 규칙: {c.rule}\n- 줄:\n\n"
+                      f"{fence}text\n{c.body}\n{fence}\n\n- 판독:\n- 권고:\n- 판정:\n")
+    review_dir.mkdir(parents=True, exist_ok=True)
+    _write(path, head + "\n" + "\n".join(blocks))
+    return path
+
+
+def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: str | None = None) -> Gate:
+    """판정이 빈 후보가 있거나 «옮긴다» 가 사본에 남아 있으면 실패한다 — 그 전에는 보내지 않는다.
+
+    🔴 규칙이 없으면 실패다 — 못 돈 검토를 통과로 치지 않는다.
+    🔴 이미 어떤 보고서에 오른 후보는 새 보고서에 다시 싣지 않는다 — 보고서가 겹쳐 쌓이지 않게.
+    """
+    rules_path = review_dir / REVIEW_RULES
+    if not rules_path.is_file():
+        return Gate("공개 전 검토", False, f"검토 규칙이 없다 — {rules_path}")
+    today = today or date.today().isoformat()
+    verdicts = harvest_verdicts(review_dir, today)
+    cands = review_candidates(copy, load_review_rules(rules_path), since)
+    pending = [c for c in cands if c.hash not in verdicts]
+    if pending:
+        listed = {h for r in review_dir.glob("*_report.md") for h, _, _ in _report_entries(r)}
+        fresh = [c for c in pending if c.hash not in listed]
+        where = write_report(review_dir, fresh, today) if fresh else "앞선 보고서"
+        return Gate("공개 전 검토", False, f"판정이 빈 후보 {len(pending)} — {where} · 판독 · 판정 뒤 다시 돈다")
+    present = set(added_lines(copy))
+    moved = [h for h, (v, _, _) in verdicts.items() if v == MOVE and h in present]
+    if moved:
+        return Gate("공개 전 검토", False, f"«{MOVE}» 로 판정한 줄 {len(moved)} 이 사본에 남아 있다 — "
+                                           "작업 저장소에서 비밀 등급 폴더로 옮기고 다시 내보낸다")
+    return Gate("공개 전 검토", True, f"후보 {len(cands)} 모두 판정됨")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표 · 관문 · 이어짐 · 보내기")
     ap.add_argument("--repo", type=Path, default=HERE.parent, help="작업 저장소(기본: 이 도구의 저장소)")
@@ -398,18 +563,26 @@ def main() -> int:
     work = out / WORK_DIR
     gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
     gates.append(Gate("공개본 자체", False, "건너뜀(--no-self)") if a.no_self else gate_self(repo, r.copy, work, rules))
+    since = None
     if rules.remote:
         gates.append(check_continuity(r.copy, rules.remote))
+        # 검토 범위는 앞선 공개본 «뒤» 다 — 정리가 결정적이라 그 끝이 새 사본에 같은 SHA 로 있다([DD-TM-08]<!--r461320478885-->)
+        if _git_ok(r.copy, "rev-parse", "--verify", f"refs/remotes/public/{REF}"):
+            since = _git("rev-parse", f"refs/remotes/public/{REF}", cwd=r.copy).strip()
+    gates.append(gate_review(r.copy, repo / REVIEW_DIR, since))
     for g in gates:
         print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
     if not all(g.ok for g in gates):
         print("[export_public] 관문을 다 지나지 못했다 — 아무것도 보내지 않는다")
         return 1
-    if a.push:
-        # 🔴 공개 전 검토([DD-TM-08]<!--r461320478885-->)가 서기 전에는 보내지 않는다 — 판정 없이 나가는 길을 남기지 않는다.
-        print("[export_public] 공개 전 검토가 아직 없다(Phase 4) — --push 를 막는다")
+    if not a.push:
+        print("[export_public] 관문을 다 지났다 — 보내려면 --push")
+        return 0
+    if not rules.remote:
+        print("[export_public] 장치 설정에 공개용 원격(public_export.remote)이 없다 — 보내지 않는다")
         return 1
-    print("[export_public] 관문을 다 지났다 — 보내려면 --push")
+    head = push_public(r.copy, r.commit_map, rules)
+    print(f"[export_public] 보냈다 — main {head[:8]} · history-map 에 대응표")
     return 0
 
 

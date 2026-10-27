@@ -359,6 +359,97 @@ class TestGatesAndPush(unittest.TestCase):
         self.assertIn("force push 하지 않는다", g3.detail)
 
 
+REVIEW_RULES = """\
+words: [매출]
+patterns:
+  - {name: 금액, regex: '\\d[\\d,]*\\s*원(?![가-힣])'}
+"""
+PRICE_LINE = "- 단가는 3,000원 이다"
+
+
+def _judge(report: Path, verdicts: list[str]) -> None:
+    """보고서의 «판정:» 칸을 차례로 채운다 — 사람이 하는 일을 시험이 대신한다."""
+    lines = report.read_text(encoding="utf-8").split("\n")
+    it = iter(verdicts)
+    out = [f"- 판정: {next(it)}" if ln.startswith("- 판정:") else ln for ln in lines]
+    report.write_bytes("\n".join(out).encode("utf-8"))
+
+
+@unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+class TestPublicReview(unittest.TestCase):
+    """공개 전 검토 ([DD-TM-08]<!--r461320478885-->) — 후보 · 보고서 · 판정 쌓기 · 문."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="export_review_"))
+        cls.repo = cls.tmp / "work"
+        make_repo(cls.repo)
+        cls.before_price = _git(cls.repo, "rev-parse", "main").strip()
+        _write(cls.repo, "documents/guide.md", GUIDE + PRICE_LINE + "\n")
+        _commit(cls.repo, EMAIL_A, "가격 한 줄")
+        cls.r = E.export_copy(cls.repo, cls.tmp / "out", RULES)
+        old_to_new = dict(ln.split("\t") for ln in
+                          cls.r.commit_map.read_text(encoding="utf-8").splitlines() if ln)
+        cls.since = old_to_new[cls.before_price]
+
+    @classmethod
+    def tearDownClass(cls):
+        _rmtree(cls.tmp)
+
+    def review_dir(self, name: str) -> Path:
+        d = self.tmp / name
+        _write(d, "rules.yaml", REVIEW_RULES)
+        return d
+
+    def test_candidates_come_from_cleaned_history_only(self):
+        rules = E.load_review_rules(self.review_dir("rv_c") / "rules.yaml")
+        cands = E.review_candidates(self.r.copy, rules)
+        bodies = [c.body for c in cands]
+        self.assertTrue(any("[매출](secret/level_2/Analysis/biz.md)" in b for b in bodies))
+        self.assertIn(PRICE_LINE.strip(), bodies)
+        self.assertFalse([b for b in bodies if BIZ_SENTINEL in b], "뺀 문서의 줄이 후보로 나오면 안 된다")
+        for c in cands:
+            self.assertRegex(c.where, r"^\S+:\d+ @[0-9a-f]{8}$")
+
+    def test_since_limits_range(self):
+        rules = E.load_review_rules(self.review_dir("rv_s") / "rules.yaml")
+        bodies = [c.body for c in E.review_candidates(self.r.copy, rules, since=self.since)]
+        self.assertEqual(bodies, [PRICE_LINE.strip()])
+
+    def test_missing_rules_fails(self):
+        d = self.tmp / "rv_none"
+        d.mkdir()
+        g = E.gate_review(self.r.copy, d)
+        self.assertFalse(g.ok, "규칙이 없어 못 돈 검토를 통과로 치면 안 된다")
+
+    def test_gate_until_judged_then_not_asked_again(self):
+        d = self.review_dir("rv_g")
+        g = E.gate_review(self.r.copy, d, today="2026-10-27")
+        self.assertFalse(g.ok)
+        reports = sorted(d.glob("*_report.md"))
+        self.assertEqual(len(reports), 1)
+        n = reports[0].read_text(encoding="utf-8").count("- 판정:")
+        self.assertGreaterEqual(n, 2)
+        _judge(reports[0], ["그대로 낸다"] * n)
+        g2 = E.gate_review(self.r.copy, d, today="2026-10-27")
+        self.assertTrue(g2.ok, g2.detail)
+        rows = [ln for ln in (d / "verdicts.tsv").read_text(encoding="utf-8").splitlines()[1:] if ln]
+        self.assertEqual(len(rows), n)
+        # 판정한 글자는 다시 묻지 않는다 — 보고서가 새로 생기지 않는다
+        self.assertTrue(E.gate_review(self.r.copy, d, today="2026-10-28").ok)
+        self.assertEqual(len(list(d.glob("*_report.md"))), 1)
+
+    def test_move_verdict_blocks_while_content_remains(self):
+        d = self.review_dir("rv_m")
+        E.gate_review(self.r.copy, d, today="2026-10-27")
+        report = next(d.glob("*_report.md"))
+        n = report.read_text(encoding="utf-8").count("- 판정:")
+        _judge(report, ["옮긴다"] + ["그대로 낸다"] * (n - 1))
+        g = E.gate_review(self.r.copy, d, today="2026-10-27")
+        self.assertFalse(g.ok)
+        self.assertIn("옮긴다", g.detail)
+
+
 class TestCompareSelfChecks(unittest.TestCase):
     """공개본 자체 관문의 «상대 비교» — 정리가 늘린 줄만 센다(설계 [SDD_deploy §14.5]<!--r278285981390-->)."""
 

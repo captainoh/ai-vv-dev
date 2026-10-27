@@ -1777,7 +1777,7 @@ tag: t299259570106
 | phase_04 | `677064495050` |  |  | 수동 | [phase_04.md](Implementation/deploy/profile_bootstrap/feature_task/phase_04.md) | (파일) | 3 |
 | phase_04 | `696179592744` |  |  | 수동 | [phase_04.md](Implementation/tag_tool/gen_tags/feature_task/phase_04.md) | (파일) | 3 |
 | phase_04 | `705800297323` |  |  | 수동 | [phase_04.md](Implementation/skills/repo_ops/feature_task/phase_04.md) | (파일) | 4 |
-| phase_04 | `710306170149` |  |  | 수동 | [phase_04.md](Implementation/deploy/public_export/feature_task/phase_04.md) | (파일) | 3 |
+| phase_04 | `710306170149` |  |  | 수동 | [phase_04.md](Implementation/deploy/public_export/feature_task/phase_04.md) | (파일) | 4 |
 | phase_04 | `719825251803` |  |  | 수동 | [phase_04.md](Implementation/rule_monitoring/hooks/feature_task/phase_04.md) | (파일) | 2 |
 | phase_04 | `858768794492` |  |  | 수동 | [phase_04.md](Implementation/rule_monitoring/helpers/feature_task/phase_04.md) | (파일) | 3 |
 | phase_04 | `888503771997` |  |  | 수동 | [phase_04.md](Implementation/deploy/asset_sync/feature_task/phase_04.md) | (파일) | 4 |

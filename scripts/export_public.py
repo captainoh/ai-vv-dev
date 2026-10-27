@@ -508,8 +508,10 @@ def write_report(review_dir: Path, cands: list[Candidate], today: str) -> Path:
         fence = "~~~~" if "```" in c.body else "```"
         blocks.append(f"### R-{i:03d} · `{c.hash}`\n\n- 자리: `{c.where}`\n- 규칙: {c.rule}\n- 줄:\n\n"
                       f"{fence}text\n{c.body}\n{fence}\n\n- 판독:\n- 권고:\n- 판정:\n")
+    # 변경이력 구역 — `type: reference` 는 그 구역을 갖는다([체계 §5.2.4]<!--r105895485722--> · 비밀 폴더라 검사가 보지 않아도 꼴은 지킨다)
+    tail = f"\n## 변경이력\n\n- **{today}** — 도구가 후보 {len(cands)} 을 실었다.\n"
     review_dir.mkdir(parents=True, exist_ok=True)
-    _write(path, head + "\n" + "\n".join(blocks))
+    _write(path, head + "\n" + "\n".join(blocks) + tail)
     return path
 
 

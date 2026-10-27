@@ -832,7 +832,7 @@ tag: t185390181258
 | WP-29 | `890902799592` | WP-29 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 70 |
 | WP-3.1 | `430401378836` | WP-3.1 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 17 |
 | WP-3.10 | `775322864441` | WP-3.10 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-3.11 | `251911173712` | WP-3.11 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 46 |
+| WP-3.11 | `251911173712` | WP-3.11 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 47 |
 | WP-3.2 | `497227328934` | WP-3.2 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 1 |
 | WP-3.3 | `842229349227` | WP-3.3 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.4 | `925927900801` | WP-3.4 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
@@ -2373,7 +2373,7 @@ tag: t185390181258
 | phase_plan_link 계획서 §4 | `235419730597` | phase_plan_link 계획서 |  | 자동 | [work_plan.md](../Works/phase_plan_link/work_plan.md) | 4. 절차 — 층마다 멈추고 검토를 받는다 | 0 |
 | policy | `462408492451` |  |  | 수동 | [policy.md](../secret/policy.md) | (파일) | 0 |
 | prior_work_lookup_tradeoff | `907825541602` |  |  | 수동 | [prior_work_lookup_tradeoff.md](../Analysis/prior_work_lookup_tradeoff.md) | (파일) | 3 |
-| public_export | `172115493465` |  |  | 수동 | [public_export.md](../Guide/public_export.md) | (파일) | 3 |
+| public_export | `172115493465` |  |  | 수동 | [public_export.md](../Guide/public_export.md) | (파일) | 4 |
 | public_history_ai_context | `861168370646` |  |  | 수동 | [public_history_ai_context.md](../Analysis/public_history_ai_context.md) | (파일) | 6 |
 | public_release_portability | `928698838273` |  |  | 수동 | [public_release_portability.md](../Analysis/public_release_portability.md) | (파일) | 8 |
 | queue_number_issuance_scope | `532204134775` |  |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | (파일) | 4 |
@@ -2405,7 +2405,7 @@ tag: t185390181258
 | subtree-absorb §2 | `738202897982` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 2. 절차 | 2 |
 | subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 11건 — 전부 실측이다 | 4 |
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
-| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 3 |
+| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 5 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](../Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](../Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
 | surface_model_38_comparison | `614820397551` |  |  | 수동 | [surface_model_38_comparison.md](../Analysis/surface_model_38_comparison.md) | (파일) | 6 |
@@ -3644,7 +3644,7 @@ tag: t185390181258
 | 체계 §4.11 | `170247067565` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.11 Analysis | 4 |
 | 체계 §4.12 | `782348426187` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12 상시 문서 | 8 |
 | 체계 §4.12.1 | `989667223799` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.1 `glossary.md` — **수확은 자동, … | 11 |
-| 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 26 |
+| 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 27 |
 | 체계 §4.13 | `212867740441` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13 `Project_Task.md` — 프로젝트 전체 | 12 |
 | 체계 §4.13.1 | `498091526149` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 94 |
 | 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 62 |
@@ -3688,7 +3688,7 @@ tag: t185390181258
 | 체계 §5.2.5 | `619387331328` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.2.5 `implements` 는 «바로 위» 를 가리킨… | 64 |
 | 체계 §5.3 | `578290112078` | 체계 |  | 자동 | [052_reference.md](052_reference.md) | 5.3 SSOT — 한 사실은 한 곳 | 99 |
 | 체계 §5.3.1 | `813540782699` | 체계 |  | 자동 | [052_reference.md](052_reference.md) | 5.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 224 |
-| 체계 §5.4 | `877926471159` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.4 신선도(staleness) 추적 | 28 |
+| 체계 §5.4 | `877926471159` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.4 신선도(staleness) 추적 | 29 |
 | 체계 §5.5 | `486376480671` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.5 수치는 손으로 적지 않는다 | 23 |
 | 체계 §5.5.3 | `378925760456` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.5.3 갱신 트리거 — 정본도 낡는다 | 4 |
 | 체계 §5.5.4 | `179541641369` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 26 |

@@ -128,7 +128,7 @@ tag: t185390181258
 | 060_helper | `562316895776` |  |  | 수동 | [060_helper.md](../SDD/020_SDD_rule_monitoring/060_helper.md) | (파일) | 8 |
 | 060_lifecycle | `427323050634` |  |  | 수동 | [060_lifecycle.md](060_lifecycle.md) | (파일) | 1 |
 | 070_notation | `896013223886` |  |  | 수동 | [070_notation.md](../SDD/050_SDD_tag_tool/070_notation.md) | (파일) | 1 |
-| 070_sources | `746521834373` |  |  | 수동 | [070_sources.md](../SyRS/000_SyRS_ai_agent_skills/070_sources.md) | (파일) | 1 |
+| 070_sources | `746521834373` |  |  | 수동 | [070_sources.md](../SyRS/000_SyRS_ai_agent_skills/070_sources.md) | (파일) | 2 |
 | 070_traceability | `999962706614` |  |  | 수동 | [070_traceability.md](070_traceability.md) | (파일) | 1 |
 | 090_tests | `590367564796` |  |  | 수동 | [090_tests.md](../SDD/020_SDD_rule_monitoring/090_tests.md) | (파일) | 4 |
 | 100_anchor_alias | `853781457744` |  |  | 수동 | [100_anchor_alias.md](../SDD/050_SDD_tag_tool/100_anchor_alias.md) | (파일) | 1 |
@@ -1786,7 +1786,7 @@ tag: t185390181258
 | phase_05 | `176945522566` |  |  | 수동 | [phase_05.md](../Implementation/skills/repo_ops/feature_task/phase_05.md) | (파일) | 4 |
 | phase_05 | `273114465749` |  |  | 수동 | [phase_05.md](../Implementation/documentation_system/edition_migration/feature_task/phase_05.md) | (파일) | 3 |
 | phase_05 | `285914043504` |  |  | 수동 | [phase_05.md](../Implementation/documentation_system/seed_tool/feature_task/phase_05.md) | (파일) | 2 |
-| phase_05 | `301014510450` |  |  | 수동 | [phase_05.md](../Implementation/deploy/public_export/feature_task/phase_05.md) | (파일) | 5 |
+| phase_05 | `301014510450` |  |  | 수동 | [phase_05.md](../Implementation/deploy/public_export/feature_task/phase_05.md) | (파일) | 7 |
 | phase_05 | `514755208880` |  |  | 수동 | [phase_05.md](../Implementation/skills/doc_procedure/feature_task/phase_05.md) | (파일) | 3 |
 | phase_05 | `558417797658` |  |  | 수동 | [phase_05.md](../Implementation/rule_monitoring/helpers/feature_task/phase_05.md) | (파일) | 3 |
 | phase_05 | `621034924149` |  |  | 수동 | [phase_05.md](../Implementation/deploy/asset_sync/feature_task/phase_05.md) | (파일) | 5 |

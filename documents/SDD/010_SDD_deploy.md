@@ -162,7 +162,8 @@ ai_agent_skills/                       # = <workspace>\ai_agent_skills (생성�
 ├── .gitignore                         # auth.json, *.sqlite, credentials 제외
 ├── .gitleaks.toml                     # 비밀값 검사기 예외 — 공개본 관문이 읽는다(§14.5)
 ├── CHANGELOG.md                       # semver 이력 (최신이 위 — 규칙 [12])
-└── README.md                          # 부트스트랩/운영 안내
+├── LICENSE                            # MIT — 공개본과 함께 나간다
+└── README.md                          # 첫 화면 — Overview · Quick Start · 링크만(절차는 documents/Guide/)
 ```
 
 ---
@@ -805,6 +806,9 @@ bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘�
 ---
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — 저장소 구조 나무에 `LICENSE` 를 넣고 `README.md` 의 설명을 «링크만» 으로 맞췄다 — 공개본에 받는 사람의 문서를 붙였다(루트 `README` 규칙 체계 `§4.12.2`).
+  경위: [public_export Phase 5](../Implementation/deploy/public_export/feature_task/phase_05.md)<!--r301014510450-->
 
 - **2026-10-27** — 공개본 내보내기를 구현하며 맞췄다 — 저장소 구조 나무에 `.gitleaks.toml` · §14.2 메일 대응이 **이름도** 하나로 모은다(연습 정리에서 이름 칸에 장치 사용자명이 남았다) · §14 «정리 규칙의 자리» 에 이름.
   **본문의 개인 경로 넷을 자리표로 바꿨다**(`<user>` · `<workspace>`) — 끝 판에 개인 값이 있으면 정리가 이 파일의 내용 해시를 바꿔, 이 파일을 근거로 둔 문서가 공개본에서 STALE 로 뜬다(2026-10-27 실측 · 사용자 결정 «살아 있는 문서만»).

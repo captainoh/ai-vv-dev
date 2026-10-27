@@ -8,11 +8,11 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0024, OC-0025, OC-0026, OC-0027,
               OC-0028, OC-0029, OC-0030, OC-0031, OC-0032, OC-0033,
               OC-0034, OC-0035, OC-0036, OC-0037, OC-0038, OC-0039]
-updated: 2026-10-26
+updated: 2026-10-27
 status: draft
 entrypoint: directory
 tag: t689615740742
-source: [README.md, manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
+source: [manifest.yaml, install/install.ps1, install/bootstrap_profile.ps1]
 ---
 
 # SyRS — 시스템 요구 명세

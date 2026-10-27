@@ -1,6 +1,6 @@
 ---
 type: glossary
-updated: 2026-10-04
+updated: 2026-10-27
 status: reviewed
 tag: t181968203246
 ---
@@ -45,6 +45,9 @@ tag: t181968203246
 | **댕글링 junction** | 원본이 사라져 **끊어진 링크**만 남은 상태 | [IT-05](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **배포 대조** | copy 배포본이 저장소와 **같은 내용인가**를 해시로 재는 시험([IT-32]<!--r837026628020-->). `check_all` 13단계에서 돈다 — 「있는가」만 보면 낡은 사본이 통과한다 | [IT 계획](Integration_Test/Integration_Test.md)<!--r233517272191--> |
 | **생성기 차례** | 닻·색인·링크를 만드는 생성기 여덟 단계를 돌리는 정해진 순서. 셋이 `skills/` 를 다시 쓰므로 **배포는 그 «뒤» · `check_all` «앞»** 이다 | [doc-work §1.7](../skills/doc-work/SKILL.md)<!--r155400701074--> |
+| **공개본** | 작업 저장소에서 개인 정보와 «안 냄» 등급을 뺀 사본 — 공개 저장소 `ai-vv-dev`. 작업 저장소는 건드리지 않고 사본만 고친다 | [Guide/public_export](Guide/public_export.md)<!--r172115493465--> |
+| **대응표**(commit-map) | 이력을 다시 쓸 때 나온 «옛 SHA → 새 SHA» 표(`commit_map.tsv`). 문서 속 커밋 번호를 공개본에서 푸는 열쇠다 | [Guide/support_and_limits](Guide/support_and_limits.md)<!--r925536952542--> |
+| **`history-map`** | 공개본에서 대응표 한 파일만 담은 가지 — `main` 과 이력이 따로다 | [Guide/support_and_limits](Guide/support_and_limits.md)<!--r925536952542--> |
 
 ## 2. 다중 CLI 운용
 
@@ -97,11 +100,16 @@ tag: t181968203246
 | **별명층(alias layer)** | 한 뜻에 **이름을 둘 이상** 허용하는 층. 갈래가 열려 있어 같은 뜻이 두 이름으로 쓰인다 | [422차](Project_Task/completed_421_450/entry_2026-09-03_tag_skip_retraction.md)<!--r809939585985--> |
 | **전면 부재** | 비교 대상이 **양쪽 다 없는** 상태. 「비대칭」과 다르다 — 한쪽만 없는 것이 아니라 **잴 기준 자체가 없다** | [424차](Project_Task/completed_421_450/entry_2026-09-03_handoff_baseline_transfer.md)<!--r528201162936--> |
 | **번갈아 뒤집기**(flip-flop) | 두 도구가 **같은 줄의 주인을 서로 자기라고 여겨** 번갈아 다른 값으로 고쳐 쓰는 상태. 차례가 맞으면 조용해 드러나지 않는다 — 이행표 생성기와 `--sync-refs` 가 설계 링크 별명으로 그랬다 | [Phase 217](Implementation/skills/doc_procedure/feature_task/phase_217.md)<!--r540804540669--> |
+| **검사망 밖** | 검사기가 훑지 않는 자리 — 낡아도 아무도 알려주지 않는다. 저장소 루트 `README` 가 그렇다 — 그래서 사실을 두지 않고 링크만 둔다 | [체계 §4.12.2]<!--r242670707620--> |
+| **사슬 문서** | `OCD` · `SyRS` · `SDD` — 운용 → 요구 → 설계로 이어진 문서. 바꾸면 그 층에서 멈추고 사람 검토 뒤 커밋한다 | 작업 원칙 [WP-3.11]<!--r251911173712--> |
+| **신선도 기준선** | 문서와 그 근거 파일 한 쌍을 «읽고 판정했다» 고 찍어 둔 기록(`.doc_provenance.json`). 읽지 않고 찍으면 «거짓 신선» 이다 | [체계 §5.4]<!--r877926471159--> |
 | **인접(adjacent)** | 표기가 **공백 없이 바로 붙어** 있는 것. 기계 지시의 적용 범위를 가르는 판정 축이다 | [429차](Project_Task/completed_421_450/entry_2026-09-03_tag_directive_scope_impl.md)<!--r810606046004--> |
 
 ---
 
 ## 변경이력
+
+- **2026-10-27** — §1 에 **공개본** · **대응표** · **`history-map`**, §5 에 **검사망 밖** · **사슬 문서** · **신선도 기준선** 을 더했다(public_export Phase 5 답변 요약표 · 작업 원칙 WP-25).
 
 - **2026-09-26 (6차)** — §2 에 **루트 표지**(root marker)를 더했다(profile_bootstrap Phase 13).
 

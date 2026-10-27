@@ -267,8 +267,10 @@ def _normalize(text: str, root: Path, rules: Rules) -> list[str]:
 
     🔴 기준 사본의 출력에도 정리 규칙을 건다 — 정리가 바꾼 «글자» 때문에 갈리는 것은 늘어난 지적이 아니다.
     """
-    for form in {str(root), root.as_posix(), str(root).replace("\\", "/")}:
-        text = text.replace(form, "<ROOT>")
+    # 🔴 자리는 대소문자 · 구분자를 가리지 않고 지운다 — 도구마다 경로를 다르게 찍는다
+    #    (`c--MyData` 대 `C--MyData` · `/` 대 `\` — 2026-10-27 재실측에서 «늘었다» 3줄이 이것이었다).
+    parts = [re.escape(p) for p in re.split(r"[\\/]+", str(root)) if p]
+    text = re.sub(r"[\\/]+".join(parts), "<ROOT>", text, flags=re.I)
     for mail in rules.emails:
         text = re.sub(re.escape(mail), rules.noreply, text, flags=re.I)
     for pattern, repl in rules.replace:
@@ -288,7 +290,9 @@ def gate_self(repo: Path, copy: Path, work: Path, rules: Rules) -> Gate:
     🔴 «exit 0» 으로 재지 않는다 — 작업공간 밖의 새 clone 이면 늘 나는 것(형제 저장소 링크 · git 밖 파일)까지
        정리 탓이 된다(2026-10-27 실측). 그것은 공개본만의 문제가 아니라 따로 고친다(사용자 결정).
     """
-    base = work.parent / BASELINE_DIR
+    # 🔴 기준 사본을 사본과 «다른 부모» 아래에 둔다 — 시험 몇은 저장소의 부모 폴더에 탐침을 만든다
+    #    (`../ws_probe_skill`). 같은 부모에서 둘이 동시에 돌면 서로의 탐침을 건드려 사본 쪽만 실패했다(2026-10-27 재실측).
+    base = work.parent / BASELINE_DIR / "repo"
     if not base.exists():
         subprocess.run(["git", "clone", "--no-local", "--quiet", "--single-branch", "--no-tags",
                         "--branch", REF, str(repo), str(base)], check=True, capture_output=True)

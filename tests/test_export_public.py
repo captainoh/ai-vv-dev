@@ -382,6 +382,11 @@ class TestCompareSelfChecks(unittest.TestCase):
         copy = f"[check_docs] {self.COPY}/documents — 문서 3개\n  메모: <user>\\notes.txt\n"
         self.assertEqual(self.extra(base, copy), [])
 
+    def test_root_in_another_case_and_separator_does_not_count(self):
+        base = "[check_docs] c:\\TMP\\out\\BASELINE/documents — 문서 3개\n"
+        copy = "[check_docs] C:\\tmp\\Out\\copy/documents — 문서 3개\n"
+        self.assertEqual(self.extra(base, copy), [])
+
     def test_timing_lines_do_not_count(self):
         self.assertEqual(self.extra("12 passed in 3.10s\n", "12 passed in 4.85s\n"), [])
 

@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-10-04
+updated: 2026-10-27
 status: reviewed
 tag: t423836016114
 ---
@@ -180,6 +180,8 @@ tag: t423836016114
 - Level Up Coding — *A Mental Model for Claude Code: Skills, Subagents, Plugins*: https://levelup.gitconnected.com/a-mental-model-for-claude-code-skills-subagents-and-plugins-3dea9924bf05
 
 ## 변경이력
+
+- **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 
 - **2026-10-04** — 머리에 **frontmatter 필드 노후 배너**를 붙였다(585차 · subagent 전환 조사). 본문은 고치지 않았다.
   머리의 작성자를 최종 수정자(Claude Code Opus 5.5)로 바꿨다 — 원 작성자는 **Claude Code (Opus 5)** 다.

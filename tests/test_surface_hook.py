@@ -26,7 +26,7 @@ import surface_check_notice as H
 
 # Windows 경로의 역슬래시 — 잘못된 escape 라 JSON 이 깨진다.
 # 사용자가 실제로 이 형태를 넣었고, 옛 코드가 그것을 «설정 없음» 으로 삼켰다.
-BROKEN = r'{"cmd": "C:\Users\<user>\AppData\Local\agy\bin\agy.exe"}'
+BROKEN = r'{"cmd": "C:\Users\tester\AppData\Local\agy\bin\agy.exe"}'
 
 
 class TestConfigGate(unittest.TestCase):

@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-08-03
+updated: 2026-10-27
 status: reviewed
 tag: t827585985672
 source:
@@ -313,6 +313,8 @@ cat ~/.claude/projects/<작업공간키>/memory/MEMORY.md
 ## 변경이력
 
 > 새 항목이 위, 기존 항목이 아래에 오도록 쓰고 항목 사이를 빈 줄로 구분한다([WP-12]<!--r778184272634-->·[WP-18]<!--r490051484420-->).
+
+- **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 
 - **2026-07-30 (2차)** — 개명이 **이행되어** §6 을 다시 썼다.
   제목을 *"이름이 **겹쳤던** 함정 — 해소됨"* 으로 바꾸고 경로를 `directives/` 로 고쳤다(옛 이름 병기).

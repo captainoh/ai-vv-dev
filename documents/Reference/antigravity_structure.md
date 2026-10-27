@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-09-15
+updated: 2026-10-27
 status: reviewed
 tag: t314771297109
 ---
@@ -190,6 +190,8 @@ tag: t314771297109
 - Google Antigravity 공식 문서: https://antigravity.google/docs/gcli-migration
 
 ## 변경이력
+
+- **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 
 - **2026-09-15** — 머리글 아래에 지침 파일 적재 실측을 가리키는 배너를 달았다. 본문은 박제라 고치지 않았다.
 

@@ -18,6 +18,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
@@ -250,22 +252,64 @@ def gate_anchors(repo: Path, copy: Path) -> Gate:
     return Gate("닻 번호", False, f"사라진 {len(gone)} {gone[:5]} · 생긴 {len(new)} {new[:5]}")
 
 
-def gate_self(copy: Path, work: Path) -> Gate:
-    """공개본 자체 — 사본 끝에서 `check_all` 과 전체 시험(SR-138). 둘 다 통과해야 한다.
+BASELINE_DIR = "baseline"          # 출력 폴더 안의 기준 사본 — 정리하지 않은 clone
+SELF_CHECKS = {
+    "check_all": [sys.executable, "-X", "utf8", "scripts/check_all.py", "--root", "."],
+    # 🔴 `check_all` 은 미커밋 변경이 없으면 시험을 건너뛰므로 시험은 따로 돈다.
+    "tests": [sys.executable, "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
+}
+# 견줄 때 버리는 줄 — 돌 때마다 달라지는 값(걸린 시간)이다
+VOLATILE = re.compile(r"\d+(?:\.\d+)?\s*(?:s|초|seconds)\b|passed|warnings? summary|^=+$")
 
-    🔴 `check_all` 은 미커밋 변경이 없으면 시험을 건너뛰므로 시험은 따로 돈다.
+
+def _normalize(text: str, root: Path, rules: Rules) -> list[str]:
+    """견줄 수 있는 줄로 — 사본 자리를 지우고, 정리 규칙을 걸고, 시간 줄을 버린다.
+
+    🔴 기준 사본의 출력에도 정리 규칙을 건다 — 정리가 바꾼 «글자» 때문에 갈리는 것은 늘어난 지적이 아니다.
     """
-    log = []
-    for name, cmd in (("check_all", [sys.executable, "-X", "utf8", "scripts/check_all.py", "--root", ".", "--quiet"]),
-                      ("tests", [sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"])):
-        r = subprocess.run(cmd, cwd=str(copy), capture_output=True, text=True, encoding="utf-8",
+    for form in {str(root), root.as_posix(), str(root).replace("\\", "/")}:
+        text = text.replace(form, "<ROOT>")
+    for mail in rules.emails:
+        text = re.sub(re.escape(mail), rules.noreply, text, flags=re.I)
+    for pattern, repl in rules.replace:
+        text = re.sub(pattern, repl, text, flags=re.I)
+    return [ln.rstrip() for ln in text.splitlines() if ln.strip() and not VOLATILE.search(ln)]
+
+
+def compare_self_checks(base: str, copy: str, base_root: Path, copy_root: Path, rules: Rules) -> list[str]:
+    """사본에만 있는 줄 — 정리가 «늘린» 지적이다(줄 수까지 센다)."""
+    extra = Counter(_normalize(copy, copy_root, rules)) - Counter(_normalize(base, base_root, rules))
+    return sorted(extra.elements())
+
+
+def gate_self(repo: Path, copy: Path, work: Path, rules: Rules) -> Gate:
+    """공개본 자체 — 정리하지 않은 기준 사본보다 지적 · 실패한 시험이 «늘지 않아야» 한다(SR-138 · 설계 그대로).
+
+    🔴 «exit 0» 으로 재지 않는다 — 작업공간 밖의 새 clone 이면 늘 나는 것(형제 저장소 링크 · git 밖 파일)까지
+       정리 탓이 된다(2026-10-27 실측). 그것은 공개본만의 문제가 아니라 따로 고친다(사용자 결정).
+    """
+    base = work.parent / BASELINE_DIR
+    if not base.exists():
+        subprocess.run(["git", "clone", "--no-local", "--quiet", "--single-branch", "--no-tags",
+                        "--branch", REF, str(repo), str(base)], check=True, capture_output=True)
+
+    def run(where: Path, cmd: list[str]) -> str:
+        r = subprocess.run(cmd, cwd=str(where), capture_output=True, text=True, encoding="utf-8",
                            errors="replace", stdin=subprocess.DEVNULL)
-        log.append(f"== {name} (exit {r.returncode})\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}")
-        if r.returncode != 0:
-            _write(work / "self_check.txt", "\n".join(log))
-            return Gate("공개본 자체", False, f"{name} 실패(exit {r.returncode}) — {work / 'self_check.txt'}")
-    _write(work / "self_check.txt", "\n".join(log))
-    return Gate("공개본 자체", True)
+        return f"{r.stdout}\n{r.stderr}"
+
+    report, extra = [], []
+    for name, cmd in SELF_CHECKS.items():
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            fb, fc = ex.submit(run, base, cmd), ex.submit(run, copy, cmd)
+            b_out, c_out = fb.result(), fc.result()
+        more = compare_self_checks(b_out, c_out, base, copy, rules)
+        extra += [f"[{name}] {ln}" for ln in more]
+        report.append(f"== {name} — 사본에만 {len(more)}줄\n" + "\n".join(more))
+    _write(work / "self_check.txt", "\n\n".join(report) + "\n")
+    if extra:
+        return Gate("공개본 자체", False, f"기준 사본보다 {len(extra)}줄 늘었다 — {work / 'self_check.txt'}")
+    return Gate("공개본 자체", True, "기준 사본보다 늘어난 지적 · 실패 없음")
 
 
 # ── 이어짐 · 보내기 ([SDD_deploy §14.6]<!--r639521885576--> · [SDD_deploy §14.3]<!--r308453377920-->) ──────
@@ -349,7 +393,7 @@ def main() -> int:
     print(f"[export_public] 사본 {r.copy} · 커밋 {n} · 뺀 경로 {len(r.excluded)} · 대응표 {r.commit_map}")
     work = out / WORK_DIR
     gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
-    gates.append(Gate("공개본 자체", False, "건너뜀(--no-self)") if a.no_self else gate_self(r.copy, work))
+    gates.append(Gate("공개본 자체", False, "건너뜀(--no-self)") if a.no_self else gate_self(repo, r.copy, work, rules))
     if rules.remote:
         gates.append(check_continuity(r.copy, rules.remote))
     for g in gates:

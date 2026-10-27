@@ -359,6 +359,37 @@ class TestGatesAndPush(unittest.TestCase):
         self.assertIn("force push 하지 않는다", g3.detail)
 
 
+class TestCompareSelfChecks(unittest.TestCase):
+    """공개본 자체 관문의 «상대 비교» — 정리가 늘린 줄만 센다(설계 [SDD_deploy §14.5]<!--r278285981390-->)."""
+
+    BASE = Path("C:/tmp/out/baseline")
+    COPY = Path("C:/tmp/out/copy")
+
+    def extra(self, base: str, copy: str) -> list[str]:
+        return E.compare_self_checks(base, copy, self.BASE, self.COPY, RULES)
+
+    def test_same_findings_in_both_are_not_a_regression(self):
+        out = "  [E3] 깨진 상대 링크 — 1건 (오류)\n     a.md:3 깨진 링크: ../../../sibling/x.md\n"
+        self.assertEqual(self.extra(out, out), [])
+
+    def test_line_only_in_copy_is_a_regression(self):
+        base = "  2) 신선도        통과\n"
+        copy = "  2) 신선도        지적 있음 (exit 1)\n  ⚠ STALE     documents/x.md\n"
+        self.assertEqual(len(self.extra(base, copy)), 2)
+
+    def test_root_paths_and_cleaned_text_do_not_count(self):
+        base = f"[check_docs] {self.BASE}/documents — 문서 3개\n  메모: C:\\Users\\fakeuser\\notes.txt\n"
+        copy = f"[check_docs] {self.COPY}/documents — 문서 3개\n  메모: <user>\\notes.txt\n"
+        self.assertEqual(self.extra(base, copy), [])
+
+    def test_timing_lines_do_not_count(self):
+        self.assertEqual(self.extra("12 passed in 3.10s\n", "12 passed in 4.85s\n"), [])
+
+    def test_counted_by_multiplicity(self):
+        line = "FAILED tests/test_x.py::test_a - AssertionError\n"
+        self.assertEqual(self.extra(line, line * 2), [line.strip()])
+
+
 def _git_ok(cwd: Path, *args: str) -> bool:
     return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True).returncode == 0
 

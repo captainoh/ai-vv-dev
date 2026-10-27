@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-09-26
+updated: 2026-10-27
 status: reviewed
 tag: t940307286501
 source: [profiles/workspace/CLAUDE.template.md, directives/common.md, manifest.yaml]
@@ -121,6 +121,8 @@ Get-ChildItem ./documents/session_handoff -File   # done/ 을 제외하려면 -R
 ---
 
 ## 변경이력
+
+- **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 
 - **2026-09-26** — §3 그림에 저장소 `AGENTS.md`(Codex · git 밖)를 더했다 — 같은 템플릿이 저장소마다 들어간다.
   경위: [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->

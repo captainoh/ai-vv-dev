@@ -10,9 +10,9 @@ tag: t917204758454
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 19. 공개 전 검증 — 0~3 끝 · 4 진행 중(2026-10-27) |
-| **다음 작업** | 4 의 남은 V11 — 빈 설정 세션에서 새 project 채택 · hook 관찰 → 5 사이트 Q-5 로컬 → 6 Mac 회차 |
-| **차단 요소** | 없음 — 4 는 빈 설정 세션을 사람이 연다 |
+| **현재 단계** | 19. 공개 전 검증 — 0~4 · 7(이번 회차) 끝 · 스테이징 `e21eb19d`(2026-10-27) |
+| **다음 작업** | 5 사이트 Q-5 로컬(`cloudflare_proj` 세션 몫) → 6 Mac 회차 |
+| **차단 요소** | 없음 |
 
 ---
 
@@ -115,10 +115,10 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 | 1 | 찾은 결함 — 설치 안내에 `PyYAML` · `pytest` · 알려진 한계에 «hook 의 `python` 명령» | Windows | 끝 |
 | 2 | `0.public_workspace` + clone · 빈 가상환경으로 `check_all` · 전체 시험(V8 · V9) | Windows | 끝 — 아래 |
 | 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 끝 — [Phase 6](../../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219--> · 설계 한 줄 검토 · 승인 |
-| 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | V11 · V12 끝 — 아래 · V13 은 선택 |
+| 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | 끝(V11 · V12) — 아래 · V13 은 선택 |
 | 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 아직 |
 | 6 | Mac 회차 — 갈림길 넷 · GitHub 원본 plugin · zsh 안내 · Mac 기본 `python3` 로 시험 | Mac mini | 아직 |
-| 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 진행 중 — 4 의 지적 아홉 · 아래 |
+| 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 이번 회차 끝 — 4 의 지적 아홉 · 재측정 둘 · 아래. Mac 회차에서 나오면 다시 연다 |
 
 - 1 — 이 장치에는 `PyYAML` · `pytest` 가 전역으로 깔려 있어 새 clone 검사에서도 안 보였다. 빈 가상환경이면 `check_all` 1단계가 «PyYAML 이 필요합니다» 로 멈춘다(`check_change_contract.py:48`).
   - 고친 안내를 스테이징에 다시 보냈다 — 관문 여섯 통과 · `83d0160a` 위에 이어 `8ca6ba40` · 커밋 1,343 · 공개 전 검토 새 후보 0.
@@ -180,7 +180,8 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
       (6) 경위 경로 자리표는 이 세션에서 실물로 확인했다 — Phase 를 닫을 때 뜬 마감 환기가 `<ai_agent_skills>/documents/Analysis/…` 를 냈다.
     - 마감 억제를 고쳤다 — [hooks Phase 163](../../Implementation/rule_monitoring/hooks/feature_task/phase_163.md)<!--r244142134012--> · 설계는 검토 · 승인. 끝-대-끝(골격 «없음» → 마감 «있음» → 다시 «없음») 통과.
     - 스테이징에 이어 보냈다 — 관문 여섯 통과 · `d64c66d1` 위에 이어 **`e21eb19d`** · 새 커밋 셋의 추가 줄에 장치 흔적 0 · `--verify` 여덟 관문 통과. 공개본 clone 은 빨리감기만 했다.
-    - 남은 것: 빈 설정 세션이 (8) 뒤 절반 · (6) 출력 · G1 주석 · 예시 셋을 다시 잰다(요청함).
+    - 2차 재측정(2026-10-27 · `e21eb19d`) — **넷 다 통과 · 새 결함 0.** 같은 세션의 «골격 Write → 마감 Write → 다시 Edit» 에서 [마감] 은 마감 때 한 번만 떴고 경로는 자리표 꼴이었다. `check_all` 전 단계 통과(경고는 D35 하나 — 그 세션이 표면 검토기를 두지 않기로 한 것).
+      그 세션이 착수 때 `status: active` 를 적어 `검사 F2` 가 운 것은 그 세션의 실수이고, 검사기는 제대로 잡았다.
 
 ## 사전 실험 기록 (2026-10-24)
 

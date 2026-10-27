@@ -67,7 +67,11 @@ tag: t917204758454
 - 남긴 것(plugin 이름이 아니다): Antigravity hook 묶음 식별자와 그 시험 · 옛 재개 문서 파일 이름의 `ai-agent-skills_…` · 옛 분석의 저장소 폴더 이름 · 이 결정을 말하는 기록.
   다시 셀 때: `git grep -n "ai-agent-skills" -- . ':!documents/Tag.md' ':!documents/documentation_system/Tag.md' | grep -v "(현 \|현 ai-vv-dev"`
 - 판을 올리지 않는다 — plugin 이름은 체계 규격이 아니다. 따르는 저장소 다섯과 작업공간 지침에 옛 이름이 0건이었다(2026-10-27 `git grep`).
-- [ ] 장치마다 다시 설치 — 이 장치(사용자) · Mac mini(그 세션에 메시지)
+- 커밋: `a516802d`(설계 `033` 한 줄은 검토 · 승인 · 표면 검토 지적 0).
+- [x] Mac mini — 다시 설치 끝(2026-10-27 · 그 세션이 그쪽 사용자의 직접 승인을 받고 진행 · user 범위).
+  `git pull --ff-only`(71커밋) → 설정 백업 → `claude plugin uninstall` → `claude plugin marketplace remove` → `marketplace add` → `install ai-vv-dev@ai-vv-dev` → 새 세션에서 `ai-vv-dev:pilot-hello` 가 불렸다.
+  - **알게 된 것**: `claude plugin marketplace remove` 가 전역 설정의 옛 열쇠(`extraKnownMarketplaces` · `enabledPlugins`)까지 함께 지운다 — 손으로 지울 것이 없었다.
+- [ ] 이 장치 — **작업공간 설정(project 범위)** 에서 켜 두었다(Mac 은 user 범위). 저장소가 바뀐 뒤 새 세션에서는 «마켓플레이스에서 plugin 을 못 찾음» 으로 불러오기가 실패한다 — 작업공간 폴더에서 project 범위로 다시 설치한다(사용자).
 
 ## 사전 실험 기록 (2026-10-24)
 

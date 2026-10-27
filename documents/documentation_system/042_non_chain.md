@@ -159,7 +159,7 @@ V-model 6단계([체계 §3]<!--r195714997360-->)는 **제품 기능**을 만드
 > **검사 `D8`** 이 이 자리를 본다([체계 §5.6]<!--r111260224460-->) — `D2` 는 «빠진 것» 만 세어(count) 못 잡았다.
 >
 > **경위와 실측** — [ADR-DS-0005 §2]<!--r465570207055--> ·
-> [정리 기록](../../../triangle_game/documents/Works/doc_system_migration/work_task.md)
+> [정리 기록](https://github.com/captainoh/triangle_game/blob/main/documents/Works/doc_system_migration/work_task.md)
 
 > **계획서만은 골격일 수 없다.** 착수하려면 무엇을 왜 하는지가 있어야 하고,
 > [체계 §5.9]<!--r333758366061--> 상위 링크 사슬을 잇는 것도 계획서다. 나머지는 사슬 밖이다.

@@ -11,7 +11,7 @@ tag: t364361404081
 | 항목 | 내용 |
 |------|------|
 | **구간** | [361~390차](../completed_361_390.md)<!--r871804201129--> |
-| **경위** | [`md_to_video` v8 판 갱신 Phase 3](../../../../md_to_video/documents/Works/doc_system_v8_uplift/work_task.md) — **다른 저장소라 열쇠가 없다** |
+| **경위** | [`md_to_video` v8 판 갱신 Phase 3](https://github.com/captainoh/md_to_video/blob/main/documents/Works/doc_system_v8_uplift/work_task.md) — **다른 저장소라 열쇠가 없다** |
 | **성격** | 그때의 사실이다. 날짜·수치·판정을 뒤에 고치지 않는다 |
 
 ---

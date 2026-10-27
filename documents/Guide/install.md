@@ -3,7 +3,7 @@ type: guide
 updated: 2026-10-27
 status: reviewed
 tag: t701349874799
-source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
+source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
 ---
 
 # 설치 — 사전 준비부터 새 장치 부트스트랩까지
@@ -271,6 +271,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-10-27 (3차)** — 근거(`source:`)의 `local.config.yaml`(git 밖)을 커밋되는 견본 `local.config.example.yaml` 로 바꿨다 — 새 clone 에서 «근거 없음» 으로 울었다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «새 clone 어긋남»
 
 - **2026-10-27 (2차)** — clone 주소와 폴더 예시를 공개 저장소 `ai-vv-dev` 로 바꿨다(public_export [Phase 5](../Implementation/deploy/public_export/feature_task/phase_05.md)<!--r301014510450-->). 옛 이름 `ai_agent_skills` 는 작업 저장소의 이름이다 — 어느 이름으로 clone 해도 된다([지원 범위와 한계](support_and_limits.md)<!--r925536952542-->).
 

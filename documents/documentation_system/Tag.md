@@ -606,7 +606,7 @@ tag: t185390181258
 | SDD_deploy §10 | `509615461419` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 10. CLI별 호환성 판정 | 1 |
 | SDD_deploy §14.1 | `505962367531` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.1 동작 — 한 번 내보내기의 차례 | 5 |
 | SDD_deploy §14.2 | `142470163266` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.2 정리 규칙 — 무엇을 어떻게 바꾸나 | 9 |
-| SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 4 |
+| SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 5 |
 | SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 4 |
 | SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.5 관문 — 보내기 전에 넷을 다 통과한다 | 9 |
 | SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 7 |
@@ -1764,7 +1764,7 @@ tag: t185390181258
 | phase_03 | `496988226043` |  |  | 수동 | [phase_03.md](../Implementation/documentation_system/edition_migration/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `546097252774` |  |  | 수동 | [phase_03.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `715599507293` |  |  | 수동 | [phase_03.md](../Implementation/deploy/asset_sync/feature_task/phase_03.md) | (파일) | 4 |
-| phase_03 | `779866275977` |  |  | 수동 | [phase_03.md](../Implementation/deploy/public_export/feature_task/phase_03.md) | (파일) | 2 |
+| phase_03 | `779866275977` |  |  | 수동 | [phase_03.md](../Implementation/deploy/public_export/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `853920255049` |  |  | 수동 | [phase_03.md](../Implementation/documentation_system/seed_tool/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `885599444686` |  |  | 수동 | [phase_03.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `947083036005` |  |  | 수동 | [phase_03.md](../Implementation/tag_tool/gen_tags/feature_task/phase_03.md) | (파일) | 3 |

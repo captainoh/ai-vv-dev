@@ -1,0 +1,16 @@
+# 비밀값 검사기(gitleaks) 예외 — 공개본 내보내기의 관문이 읽는다
+#   설계: documents/SDD/010_SDD_deploy.md §14.5 (DD-TM-07)
+#   🔴 예외는 «경로와 값의 꼴» 로 적는다 — 발견 하나의 지문(fingerprint)으로 적지 않는다.
+#      지문에는 커밋 SHA 가 들어 있어 정리(filter-repo)할 때마다 바뀐다(2026-10-24 사전 실험).
+#   🔴 예외를 더할 때는 그 발견이 «왜 오탐인가» 를 description 에 한 줄로 남긴다.
+
+title = "ai_agent_skills — 비밀값 검사 예외"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "문서 신선도 기준선의 내용 해시 — 이름에 token 이 든 문서(output_format_token_cost.md)의 해시를 API 키로 읽었다(2026-10-24 오탐 1건)"
+condition = "AND"
+paths = ['''^documents/\.doc_provenance\.json$''']
+regexes = ['''^[0-9a-f]{12,64}$''']

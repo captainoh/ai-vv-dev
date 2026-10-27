@@ -7,16 +7,19 @@
 🔴 작업 저장소는 건드리지 않는다(SR-147) — 사본을 떠서 그 사본만 고친다.
 🔴 정리 규칙의 값(주소 · 경로)은 장치 설정에만 둔다 — 값 자체가 개인 정보다.
 
-지금 하는 것: [SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 3 — 사본 · 정리 · 대응표.
-관문 · 이어짐 · 보내기(4 · 6 · 7)와 공개 전 검토(5)는 다음 Phase 가 채운다.
+지금 하는 것: [SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 4 · 6 · 7 — 사본 · 정리 · 대응표 · 관문 넷 · 이어짐 · 보내기.
+공개 전 검토(5)는 Phase 4 가 채운다 — 그 전까지 `--push` 는 멈춘다.
 
 사용
-  python scripts/export_public.py --out <저장소 밖 빈 폴더>
+  python scripts/export_public.py --out <저장소 밖 빈 폴더>                 # 관문까지 — 보내지 않는다
+  python scripts/export_public.py --out <폴더> --no-self                    # 공개본 자체 관문을 건너뛴다(빠르다 · 보내지 못한다)
   python scripts/export_public.py --out <폴더> --repo <작업 저장소> --config <local.config.yaml>
 """
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import re
 import subprocess
 import sys
@@ -42,6 +45,16 @@ class Rules:
     emails: list[str] = field(default_factory=list)  # 실제 주소 — 메일 대응의 대상
     replace: list[tuple[str, str]] = field(default_factory=list)  # (정규식, 바꿀 글) — 대소문자 무시
     name: str | None = None                         # 작성자 · 커미터 이름 — 주면 하나로 모은다
+    remote: str | None = None                       # 공개용 원격 — 이어짐 확인과 보내기에 쓴다
+    gitleaks: str | None = None                     # 비밀값 검사기 실행 파일 — 없으면 그 관문이 멈춘다
+
+
+@dataclass
+class Gate:
+    """관문 하나의 결과 — 하나라도 ok 가 아니면 아무것도 보내지 않는다([SDD_deploy §14.5]<!--r278285981390-->)."""
+    name: str
+    ok: bool
+    detail: str = ""
 
 
 @dataclass
@@ -74,7 +87,8 @@ def load_rules(config: Path) -> Rules:
         raise SystemExit(f"[export_public] {config} 에 public_export.noreply 가 없다")
     return Rules(noreply=sec["noreply"], emails=list(sec.get("emails") or []),
                  replace=[(str(a), str(b)) for a, b in (sec.get("replace") or [])],
-                 name=sec.get("name") or None)
+                 name=sec.get("name") or None, remote=sec.get("remote") or None,
+                 gitleaks=sec.get("gitleaks") or None)
 
 
 # ── 뺄 경로 — «안 냄» 등급과 그 파일들의 지난 경로 ([SDD_deploy §14.2]<!--r142470163266-->) ──────────
@@ -168,11 +182,146 @@ def export_copy(repo: Path, out: Path, rules: Rules) -> Export:
     return Export(copy=copy, commit_map=commit_map, excluded=excluded)
 
 
+# ── 관문 넷 ([SDD_deploy §14.5]<!--r278285981390-->) — 하나라도 실패하면 아무것도 보내지 않는다 ─────────
+def gate_secrets(copy: Path, rules: Rules, work: Path) -> Gate:
+    """비밀값 — 검사기를 사본 이력 전수에. 예외는 사본의 `.gitleaks.toml` 만 지난다(SR-133).
+
+    🔴 검사기가 없거나 돌지 못하면 «실패» 다 — 못 돈 것을 통과로 치면 비밀값이 샌다.
+    """
+    exe = rules.gitleaks
+    if not exe or not Path(exe).is_file():
+        return Gate("비밀값", False, "검사기가 없다 — 장치 설정 `public_export.gitleaks` 에 실행 파일 경로를 적는다")
+    report = work / "gitleaks.json"
+    cmd = [exe, "git", str(copy), "--redact", "--no-banner", "--exit-code", "1",
+           "--report-format", "json", "--report-path", str(report)]
+    if (copy / ".gitleaks.toml").is_file():
+        cmd += ["--config", str(copy / ".gitleaks.toml")]
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       stdin=subprocess.DEVNULL)
+    if r.returncode == 0:
+        return Gate("비밀값", True)
+    if r.returncode == 1 and report.is_file():
+        found = json.loads(report.read_bytes().decode("utf-8") or "[]")
+        where = " · ".join(f"{f['RuleID']} {f['File']} @{f['Commit'][:8]}" for f in found[:5])
+        return Gate("비밀값", False, f"{len(found)}건 — {where} (보고서 {report} · 값은 가렸다)")
+    return Gate("비밀값", False, f"검사기가 실패했다(exit {r.returncode}) — {r.stderr.strip()[-200:]}")
+
+
+def _history_text(copy: Path) -> str:
+    return _git("log", "--all", "-p", "--format=%H%n%an <%ae>%n%cn <%ce>%n%B", cwd=copy)
+
+
+def gate_personal(copy: Path, rules: Rules) -> Gate:
+    """개인 정보 — 정리 규칙의 값 전부를 사본 이력 전수(메시지 · 작성자 칸 포함)에서 찾는다(SR-134).
+
+    🔴 대소문자 무시다 — 정리와 같은 꼴로 찾아야 «정리가 놓친 꼴» 이 드러난다.
+    """
+    text = _history_text(copy)
+    probes = [(m, re.escape(m)) for m in rules.emails] + [(p, p) for p, _ in rules.replace]
+    left = []
+    for label, pattern in probes:
+        n = len(re.findall(pattern, text, re.I))
+        if n:
+            left.append(f"`{label}` {n}건")
+    return Gate("개인 정보", not left, " · ".join(left))
+
+
+ANCHOR_RE = re.compile(r"<!--t(\d{12,})-->|^tag:\s*t(\d{12,})", re.M)
+
+
+def _anchors_at(repo: Path, rev: str = REF) -> set[str]:
+    """그 판의 닻 번호 — 비밀 등급 폴더 밖의 `.md` 전부. 작업 트리가 아니라 «커밋된» 판을 읽는다."""
+    out = _git("grep", "-h", "-I", "-o", "-E", r"<!--t[0-9]{12,}-->|^tag:\s*t[0-9]{12,}", rev, "--",
+               ":(glob)**/*.md", f":(exclude,glob){DOCS}/{SECRET_DIR}/*/**", cwd=repo) \
+        if _git_ok(repo, "rev-parse", "--verify", rev) else ""
+    return {a or b for a, b in ANCHOR_RE.findall(out)}
+
+
+def _git_ok(cwd: Path, *args: str) -> bool:
+    return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True).returncode == 0
+
+
+def gate_anchors(repo: Path, copy: Path) -> Gate:
+    """닻 번호 — 사본 끝과 작업 저장소 끝의 집합이 같아야 한다(SR-135). 치환이 주석 안을 바꾸면 여기서 드러난다."""
+    a, b = _anchors_at(repo), _anchors_at(copy)
+    if a == b:
+        return Gate("닻 번호", True)
+    gone, new = sorted(a - b), sorted(b - a)
+    return Gate("닻 번호", False, f"사라진 {len(gone)} {gone[:5]} · 생긴 {len(new)} {new[:5]}")
+
+
+def gate_self(copy: Path, work: Path) -> Gate:
+    """공개본 자체 — 사본 끝에서 `check_all` 과 전체 시험(SR-138). 둘 다 통과해야 한다.
+
+    🔴 `check_all` 은 미커밋 변경이 없으면 시험을 건너뛰므로 시험은 따로 돈다.
+    """
+    log = []
+    for name, cmd in (("check_all", [sys.executable, "-X", "utf8", "scripts/check_all.py", "--root", ".", "--quiet"]),
+                      ("tests", [sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"])):
+        r = subprocess.run(cmd, cwd=str(copy), capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", stdin=subprocess.DEVNULL)
+        log.append(f"== {name} (exit {r.returncode})\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}")
+        if r.returncode != 0:
+            _write(work / "self_check.txt", "\n".join(log))
+            return Gate("공개본 자체", False, f"{name} 실패(exit {r.returncode}) — {work / 'self_check.txt'}")
+    _write(work / "self_check.txt", "\n".join(log))
+    return Gate("공개본 자체", True)
+
+
+# ── 이어짐 · 보내기 ([SDD_deploy §14.6]<!--r639521885576--> · [SDD_deploy §14.3]<!--r308453377920-->) ──────
+HISTORY_MAP = "history-map"
+
+
+def _remote_head(copy: Path, remote: str, ref: str) -> str | None:
+    """원격의 그 가지 끝 — 없으면 None. 원격에 닿지 못하면 멈춘다(«없다» 와 «못 닿았다» 를 섞지 않는다)."""
+    r = subprocess.run(["git", "ls-remote", remote, f"refs/heads/{ref}"], cwd=str(copy),
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if r.returncode != 0:
+        raise SystemExit(f"[export_public] 공개용 원격에 닿지 못했다 — {remote} · {r.stderr.strip()[-200:]}")
+    return r.stdout.split()[0] if r.stdout.strip() else None
+
+
+def check_continuity(copy: Path, remote: str) -> Gate:
+    """앞선 공개본 `main` 이 새 `main` 의 조상인가 — 아니면 보내지 않는다. 🔴 force push 하지 않는다."""
+    old = _remote_head(copy, remote, REF)
+    if old is None:
+        return Gate("이어짐", True, "첫 공개 — 원격에 main 이 없다")
+    _git("fetch", "--quiet", remote, f"refs/heads/{REF}:refs/remotes/public/{REF}", cwd=copy)
+    if _git_ok(copy, "merge-base", "--is-ancestor", old, REF):
+        return Gate("이어짐", True, f"앞선 공개본 {old[:8]} 위에 이어진다")
+    return Gate("이어짐", False, f"앞선 공개본 {old[:8]} 이 조상이 아니다 — 정리 규칙이나 지난 이력이 바뀌었다. "
+                                 "force push 하지 않는다 — 사람에게 묻는다(작업 원칙 WP-3.11)")
+
+
+def push_public(copy: Path, commit_map: Path, rules: Rules) -> str:
+    """`main` 을 fast-forward 로 보내고, 대응표를 `history-map` 가지 끝 위에 커밋 하나로 얹는다."""
+    remote = rules.remote
+    _git("push", "--quiet", remote, f"{REF}:refs/heads/{REF}", cwd=copy)     # 🔴 --force 를 주지 않는다
+    prev = _remote_head(copy, remote, HISTORY_MAP)
+    if prev:
+        _git("fetch", "--quiet", remote, f"refs/heads/{HISTORY_MAP}:refs/remotes/public/{HISTORY_MAP}", cwd=copy)
+    blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=str(copy), input=commit_map.read_bytes(),
+                          capture_output=True, check=True).stdout.decode().strip()
+    tree = subprocess.run(["git", "mktree"], cwd=str(copy), input=f"100644 blob {blob}\t{COMMIT_MAP}\n".encode(),
+                          capture_output=True, check=True).stdout.decode().strip()
+    head = _git("rev-parse", REF, cwd=copy).strip()
+    env = dict(os.environ, GIT_AUTHOR_NAME=rules.name or "export_public",
+               GIT_AUTHOR_EMAIL=rules.noreply, GIT_COMMITTER_NAME=rules.name or "export_public",
+               GIT_COMMITTER_EMAIL=rules.noreply)
+    args = ["git", "commit-tree", tree, "-m", f"commit map for main {head[:8]}"] + (["-p", prev] if prev else [])
+    commit = subprocess.run(args, cwd=str(copy), env=env, capture_output=True, check=True,
+                            text=True).stdout.strip()
+    _git("push", "--quiet", remote, f"{commit}:refs/heads/{HISTORY_MAP}", cwd=copy)
+    return head
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표")
+    ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표 · 관문 · 이어짐 · 보내기")
     ap.add_argument("--repo", type=Path, default=HERE.parent, help="작업 저장소(기본: 이 도구의 저장소)")
     ap.add_argument("--out", type=Path, required=True, help="저장소 밖의 빈 폴더")
     ap.add_argument("--config", type=Path, default=None, help="장치 설정(기본: <repo>/local.config.yaml)")
+    ap.add_argument("--push", action="store_true", help="관문을 다 지나면 공개용 원격에 보낸다")
+    ap.add_argument("--no-self", action="store_true", help="공개본 자체 관문을 건너뛴다 — 그러면 보내지 않는다")
     a = ap.parse_args()
     repo = a.repo.resolve()
     out = a.out.resolve()
@@ -187,6 +336,21 @@ def main() -> int:
     r = export_copy(repo, out, rules)
     n = _git("rev-list", "--count", REF, cwd=r.copy).strip()
     print(f"[export_public] 사본 {r.copy} · 커밋 {n} · 뺀 경로 {len(r.excluded)} · 대응표 {r.commit_map}")
+    work = out / WORK_DIR
+    gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
+    gates.append(Gate("공개본 자체", False, "건너뜀(--no-self)") if a.no_self else gate_self(r.copy, work))
+    if rules.remote:
+        gates.append(check_continuity(r.copy, rules.remote))
+    for g in gates:
+        print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
+    if not all(g.ok for g in gates):
+        print("[export_public] 관문을 다 지나지 못했다 — 아무것도 보내지 않는다")
+        return 1
+    if a.push:
+        # 🔴 공개 전 검토([DD-TM-08]<!--r461320478885-->)가 서기 전에는 보내지 않는다 — 판정 없이 나가는 길을 남기지 않는다.
+        print("[export_public] 공개 전 검토가 아직 없다(Phase 4) — --push 를 막는다")
+        return 1
+    print("[export_public] 관문을 다 지났다 — 보내려면 --push")
     return 0
 
 

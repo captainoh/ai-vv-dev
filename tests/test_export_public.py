@@ -253,5 +253,110 @@ class TestExportPublic(unittest.TestCase):
         self.assertIn(mapped[:8], _git(self.copy, "log", "--format=%B", "main"))
 
 
+def _fake_token() -> str:
+    """비밀값 검사기가 «GitHub 토큰» 으로 읽는 꼴 — 실행할 때 짓는다.
+
+    🔴 소스에 글자 그대로 두지 않는다 — 이 저장소 이력을 검사기가 훑으면 그 자리에서 운다.
+    """
+    import random
+    rnd = random.Random(20261027)
+    return "gh" + "p_" + "".join(rnd.choice("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+                                 for _ in range(36))
+
+
+GITLEAKS = os.environ.get("GITLEAKS") or shutil.which("gitleaks")
+
+
+@unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+class TestGatesAndPush(unittest.TestCase):
+    """관문 넷 · 이어짐 · 보내기 ([SDD_deploy §14.5]<!--r278285981390--> · [SDD_deploy §14.6]<!--r639521885576-->)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="export_gates_"))
+        cls.repo = cls.tmp / "work"
+        make_repo(cls.repo)
+        cls.r = E.export_copy(cls.repo, cls.tmp / "out", RULES)
+
+    @classmethod
+    def tearDownClass(cls):
+        _rmtree(cls.tmp)
+
+    # ── 개인 정보 ───────────────────────────────────────────────────────
+    def test_personal_passes(self):
+        self.assertTrue(E.gate_personal(self.r.copy, RULES).ok)
+
+    def test_personal_catches_value_cleaning_missed(self):
+        stricter = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("덧붙임", "-")])
+        g = E.gate_personal(self.r.copy, stricter)
+        self.assertFalse(g.ok)
+        self.assertIn("덧붙임", g.detail)
+
+    # ── 닻 번호 ─────────────────────────────────────────────────────────
+    def test_anchors_pass(self):
+        self.assertTrue(E.gate_anchors(self.repo, self.r.copy).ok)
+
+    def test_anchors_catch_a_rule_that_touches_a_number(self):
+        bad = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("900000000202", "900000000299")])
+        r = E.export_copy(self.repo, self.tmp / "out_bad", bad)
+        g = E.gate_anchors(self.repo, r.copy)
+        self.assertFalse(g.ok)
+        self.assertIn("900000000202", g.detail)
+
+    # ── 비밀값 ─────────────────────────────────────────────────────────
+    def test_secrets_without_scanner_fails(self):
+        g = E.gate_secrets(self.r.copy, E.Rules(noreply=NOREPLY), self.tmp)
+        self.assertFalse(g.ok, "못 돈 검사를 통과로 치면 안 된다")
+        self.assertIn("검사기", g.detail)
+
+    @unittest.skipUnless(GITLEAKS, "비밀값 검사기가 없다 — 환경변수 GITLEAKS 에 실행 파일 경로를 준다")
+    def test_secrets_scanner_finds_planted_token(self):
+        repo = self.tmp / "leaky"
+        make_repo(repo)
+        _write(repo, "documents/note.md", f"# 메모\n\ntoken = {_fake_token()}\n")
+        _commit(repo, EMAIL_A, "토큰을 실수로 적었다")
+        r = E.export_copy(repo, self.tmp / "out_leaky", RULES)
+        rules = E.Rules(noreply=NOREPLY, gitleaks=GITLEAKS)
+        self.assertTrue(E.gate_secrets(self.r.copy, rules, self.tmp / "out" / E.WORK_DIR).ok)
+        g = E.gate_secrets(r.copy, rules, self.tmp / "out_leaky" / E.WORK_DIR)
+        self.assertFalse(g.ok)
+        self.assertNotIn(_fake_token(), g.detail, "보고에 값을 드러내면 안 된다")
+
+    # ── 이어짐 · 보내기 — 공개용 원격 대신 로컬 bare 저장소 ────────────────────────
+    def test_push_then_fast_forward_then_refuse_divergence(self):
+        bare = self.tmp / "public.git"
+        _git(self.tmp, "init", "-q", "--bare", "-b", "main", str(bare))
+        rules = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE, name=NAME, remote=str(bare))
+        repo = self.tmp / "work2"
+        make_repo(repo)
+        r1 = E.export_copy(repo, self.tmp / "p1", rules)
+        g = E.check_continuity(r1.copy, str(bare))
+        self.assertTrue(g.ok)
+        self.assertIn("첫 공개", g.detail)
+        head1 = E.push_public(r1.copy, r1.commit_map, rules)
+        self.assertEqual(_git(bare, "rev-parse", "main").strip(), head1)
+        self.assertEqual(_git(bare, "show", "history-map:commit_map.tsv"),
+                         r1.commit_map.read_text(encoding="utf-8"))
+        # 작업 저장소에 커밋 하나 → 다시 정리하면 앞선 공개본 위에 이어진다(결정성)
+        _write(repo, "documents/guide.md", GUIDE + "- 둘째 덧붙임\n")
+        _commit(repo, EMAIL_A, "둘째 갱신")
+        r2 = E.export_copy(repo, self.tmp / "p2", rules)
+        self.assertTrue(E.check_continuity(r2.copy, str(bare)).ok)
+        head2 = E.push_public(r2.copy, r2.commit_map, rules)
+        self.assertTrue(_git_ok(bare, "merge-base", "--is-ancestor", head1, head2))
+        self.assertEqual(_git(bare, "rev-list", "--count", "history-map").strip(), "2")
+        # 정리 규칙이 바뀌면 SHA 가 갈린다 → 보내지 않는다
+        changed = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("안내", "소개")],
+                          name=NAME, remote=str(bare))
+        r3 = E.export_copy(repo, self.tmp / "p3", changed)
+        g3 = E.check_continuity(r3.copy, str(bare))
+        self.assertFalse(g3.ok)
+        self.assertIn("force push 하지 않는다", g3.detail)
+
+
+def _git_ok(cwd: Path, *args: str) -> bool:
+    return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True).returncode == 0
+
+
 if __name__ == "__main__":
     unittest.main()

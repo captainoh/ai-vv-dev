@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 새 public 저장소로 공개한다 — 정리한 이력째 · 구조 낱말 병기 · 본문 언어 설정 · 비밀 등급 폴더 | 차례 19 공개 전 검증 — 0 ~ 3 끝(`--verify` 여덟 관문 통과) · 다음 4 빈 Claude 설정 세션 → Mac 회차 | [진척](Works/public_release/work_task.md)<!--r917204758454--> |
+| 새 public 저장소로 공개한다 — 정리한 이력째 · 구조 낱말 병기 · 본문 언어 설정 · 비밀 등급 폴더 | 차례 19 공개 전 검증 — 0 ~ 3 끝(`--verify` 여덟 관문 통과) · 4 빈 Claude 세션 진행 중(그 세션 지적으로 skill 경로 꼴 14곳 고침) · 다음 Mac 회차 | [진척](Works/public_release/work_task.md)<!--r917204758454--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

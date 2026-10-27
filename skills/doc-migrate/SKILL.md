@@ -8,7 +8,7 @@ description: "Move a project that already has documents onto the documentation_s
 **옮기는 것이 아니라 «다시 쓰는» 일이다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/110_adoption.md`<!--r151825951950--> 다.
+> **규칙 전문은 여기 없다.** 정본은 `<ai_agent_skills>/documents/documentation_system/110_adoption.md`<!--r151825951950--> 다.
 > **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/doc_migration.md`<!--r386066372161--> 다.
 > 이 문서는 **그 절차의 실행 순서**이며 서식·명령은 **절 번호로 가리킨다** — 옮겨 적으면 갈라진다(SSOT).
 >

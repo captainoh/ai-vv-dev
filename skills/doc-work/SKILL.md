@@ -8,7 +8,7 @@ description: "Walk the document steps at the start and end of a task: three work
 **작업의 앞뒤에 붙는 문서 일을 순서대로 밟게 한다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
+> **규칙 전문은 여기 없다.** 정본은 `<ai_agent_skills>/documents/documentation_system/README.md`<!--r788597774391--> 다.
 > 이 문서는 **그 절차의 실행 순서**이며, 서식·예시는 **절 번호로 가리킨다** — 옮겨 적으면 반드시 갈라진다(SSOT).
 >
 > 이 skill 이 푸는 문제는 *"규칙을 모른다"* 가 아니라 **"그 순간에 떠오르지 않는다"** 이다.
@@ -769,7 +769,7 @@ git diff -w --quiet <파일> && git checkout -- <파일>   # 공백만이면 되
 
 | 제약 | 내용 |
 |---|---|
-| **검사기 경로** | `check_docs.py` 는 `ai_agent_skills/scripts/` 에 있다. 다른 프로젝트에서 쓸 때는 **작업공간에서 그 저장소를 찾아** 실행한다 |
+| **검사기 경로** | `check_docs.py` 는 `<ai_agent_skills>/scripts/` 에 있다. 다른 프로젝트에서 쓸 때는 **작업공간에서 그 저장소를 찾아** 실행한다 |
 | **프로젝트 유형** | 절차는 제품형·module형·도구형에 공통이나, **만들 폴더는 유형마다 다르다**([체계 §2.1]<!--r675127520621-->·[체계 §2.3]<!--r639647583761-->) |
 | **이 skill 은 판단을 대신하지 않는다** | 위치·상위 링크는 **물어서 정한다.** 자동으로 정하면 틀린 자리에 문서가 쌓인다.<br>**문서 수는 물을 것이 없다** — 3종 고정이다([doc-work §1.1]<!--r750537206792-->) |
 

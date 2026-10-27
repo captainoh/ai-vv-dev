@@ -8,7 +8,7 @@ description: "Decide how to bring this documentation system into a project (seed
 **절차를 갖지 않는다. 절차로 «가는 길» 을 갖는다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
+> **규칙 전문은 여기 없다.** 정본은 `<ai_agent_skills>/documents/documentation_system/README.md`<!--r788597774391--> 다.
 > **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/install.md`<!--r701349874799--> ·
 > `documents/Guide/adopt_in_new_workspace.md`<!--r915970382932--> · `documents/Guide/workflow.md`<!--r812776368279--> 다.
 > **절차 전문도 여기 없다** — [`doc-seed`](../doc-seed/SKILL.md) · [`doc-migrate`](../doc-migrate/SKILL.md) · [`doc-edition`](../doc-edition/SKILL.md) 이 갖는다.

@@ -11,7 +11,7 @@ description: "After changing code, find which documents to review, with candidat
 > **기계는 어느 문서인지 고르지 않는다** — 그것은 판정이라 `SyRS` [SR-28]<!--r760533883870--> 을 넘는다.
 > 이 skill 도 **고르지 않는다.** 후보를 모으고 **갈라 볼 질문**을 준다.
 >
-> 규칙 전문은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 가 갖는다.
+> 규칙 전문은 `<ai_agent_skills>/documents/documentation_system/README.md`<!--r788597774391--> 가 갖는다.
 > 설계 근거는 `documents/SDD/020_SDD_rule_monitoring.md`<!--r141733652089--> — **SDD §3.4**.
 
 ---

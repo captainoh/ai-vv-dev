@@ -8,7 +8,7 @@ description: "Plant the minimum documentation_system into a project that has no 
 **심는 것은 골격 전량이 아니라 «생성기가 돌 최소한» 이다.**
 
 > [!IMPORTANT]
-> **규칙 전문은 여기 없다.** 정본은 `ai_agent_skills/documents/documentation_system/README.md`<!--r788597774391--> 다.
+> **규칙 전문은 여기 없다.** 정본은 `<ai_agent_skills>/documents/documentation_system/README.md`<!--r788597774391--> 다.
 > **도구 사용법 전문도 여기 없다.** 정본은 `documents/Guide/adopt_in_new_workspace.md`<!--r915970382932--> 의 [seed심기](../../documents/Guide/adopt_in_new_workspace.md)<!--r225416841694--> · [저장소설정](../../documents/Guide/adopt_in_new_workspace.md)<!--r515235086224--> 절이다.
 > 이 문서는 **그 절차의 실행 순서**이며 서식·명령은 **절 번호로 가리킨다** — 옮겨 적으면 갈라진다(SSOT).
 >

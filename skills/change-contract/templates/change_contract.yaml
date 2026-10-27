@@ -12,7 +12,7 @@
 #
 # 쓰는 법: python scripts/check_change_contract.py
 #          python scripts/check_change_contract.py --all   ← guard 없는 항목 = 자동화 후보
-# 원본 스킬: ai_agent_skills/skills/change-contract
+# 원본 스킬: <ai_agent_skills>/skills/change-contract
 # ═══════════════════════════════════════════════════════════════════════════
 
 version: 1

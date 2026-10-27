@@ -39,7 +39,7 @@ source:
 | 완료 메시지 | `bootstrap_profile.ps1` · `sync_all.ps1` 이 끝에 «커밋·푸시는 사용자가 직접 수행» 을 찍는다 | 만든 사람의 운용 문구가 남은 것이다 — 동작에는 영향이 없다 |
 | hook 의 `python` 명령 | hook 선언이 `python <경로>` 로 부른다 — `python3` 만 있는 장치(macOS 기본 등)에서는 hook 이 돌지 않는다 | `python` 을 PATH 에 둔다 — 가상환경을 켠 셸에서 Claude Code 를 열거나 별칭을 둔다([설치 안내](install.md)<!--r701349874799--> 의 «macOS · Linux 도 같은 배포기를 쓴다» 절) |
 | bash 배포기 | `install.sh` 는 `copy` · `copy-file` 방식을 다루지 못하고, `transform`(agent → Codex TOML 변환)은 건너뛴다 | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
-| 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다 |
+| 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다.<br>**skill 의 `<ai_agent_skills>/…` 는 자리표다 — «clone 한 이 저장소 폴더»(공개본이면 `ai-vv-dev`)로 읽는다.** 경로 뒤의 숨은 번호(`<!--r…-->`)로 제자리를 찾을 수도 있다 |
 | 문서 속 커밋 번호 | 계획서 · 변경이력이 적은 8자리 번호가 공개본 이력에 없다 | 아래 «문서 속 커밋 번호» 절의 대응표로 푼다 |
 | 개발 기록 | `Works/` · `Analysis/` · `Decisions/` 에 버린 대안과 그때의 사실이 그대로 있다 | 「지금 어떻게 하나」는 `Guide/` 가 갖는다 — 기록을 절차로 읽지 않는다 |
 
@@ -65,6 +65,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 - 작업 저장소에서는 필요 없다 — 문서의 번호가 그대로 있다.
 
 ## 변경이력
+
+- **2026-10-27 (3차)** — «저장소 이름» 행에 skill 의 자리표 `<ai_agent_skills>` 의 뜻을 적었다. skill 이 정본 경로를 `ai_agent_skills/…`(실제 폴더처럼 보이는 꼴)로 적은 14곳을 자리표 꼴로 맞췄다 — 공개본을 받은 세션의 지적(2026-10-27). 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19»
 
 - **2026-10-27 (2차)** — 알려진 한계에 «hook 의 `python` 명령» 을 더했다 — `python3` 만 있는 장치에서는 hook 이 돌지 않는다. Mac 회차 전에 미리 밝혀 둔다.
 

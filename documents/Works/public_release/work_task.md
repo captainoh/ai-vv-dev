@@ -113,7 +113,7 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 |:-:|---|---|---|
 | 0 | 결정 기록 — ADR · 계획서 결정 22 · 내보내기 안내의 «등급 판정» · 설계 `SDD_deploy §14.7` | 작업 저장소 | 끝 — 설계는 검토 · 승인(표면 검토 지적 0) |
 | 1 | 찾은 결함 — 설치 안내에 `PyYAML` · `pytest` · 알려진 한계에 «hook 의 `python` 명령» | Windows | 끝 |
-| 2 | `0.public_workspace` + clone · 빈 가상환경으로 `check_all` · 전체 시험(V8 · V9) | Windows | 아직 |
+| 2 | `0.public_workspace` + clone · 빈 가상환경으로 `check_all` · 전체 시험(V8 · V9) | Windows | 끝 — 아래 |
 | 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 아직 |
 | 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | 아직 |
 | 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 아직 |
@@ -121,6 +121,12 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 | 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 아직 |
 
 - 1 — 이 장치에는 `PyYAML` · `pytest` 가 전역으로 깔려 있어 새 clone 검사에서도 안 보였다. 빈 가상환경이면 `check_all` 1단계가 «PyYAML 이 필요합니다» 로 멈춘다(`check_change_contract.py:48`).
+  - 고친 안내를 스테이징에 다시 보냈다 — 관문 여섯 통과 · `83d0160a` 위에 이어 `8ca6ba40` · 커밋 1,343 · 공개 전 검토 새 후보 0.
+- 2 — `<data>\0.public_workspace\ai-vv-dev`(스테이징 `8ca6ba40` 의 clone) · 빈 가상환경(Python 3.13.5).
+  - 깔기 전: `check_all` 1단계 «PyYAML 이 필요합니다»(exit 2) · 3단계 실패 — 결함이 그대로 재현됐다.
+  - 안내대로 `pyyaml` · `pytest` 만 깐 뒤: `check_all` **exit 0** · 전체 시험 **2185 통과** · 31 건너뜀 · 1 xfailed.
+  - 건너뜀 31 의 사유: 정리 도구(`git-filter-repo`)가 없다 25 — 내는 사람만 쓴다 · 아직 배포 · 적용 전이다 5 — 3 이 그 자리다 · 이름 고정 시험 1 — 작업 저장소에서도 건너뛴다.
+  - `check_all` 은 하위 단계를 `sys.executable` 로 부른다 — 가상환경 밖 Python 이 끼지 않는다.
 
 ## 사전 실험 기록 (2026-10-24)
 

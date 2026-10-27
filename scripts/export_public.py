@@ -41,6 +41,7 @@ class Rules:
     noreply: str                                    # 작성자 · 커미터 주소가 될 GitHub noreply
     emails: list[str] = field(default_factory=list)  # 실제 주소 — 메일 대응의 대상
     replace: list[tuple[str, str]] = field(default_factory=list)  # (정규식, 바꿀 글) — 대소문자 무시
+    name: str | None = None                         # 작성자 · 커미터 이름 — 주면 하나로 모은다
 
 
 @dataclass
@@ -72,7 +73,8 @@ def load_rules(config: Path) -> Rules:
     if not sec.get("noreply"):
         raise SystemExit(f"[export_public] {config} 에 public_export.noreply 가 없다")
     return Rules(noreply=sec["noreply"], emails=list(sec.get("emails") or []),
-                 replace=[(str(a), str(b)) for a, b in (sec.get("replace") or [])])
+                 replace=[(str(a), str(b)) for a, b in (sec.get("replace") or [])],
+                 name=sec.get("name") or None)
 
 
 # ── 뺄 경로 — «안 냄» 등급과 그 파일들의 지난 경로 ([SDD_deploy §14.2]<!--r142470163266-->) ──────────
@@ -105,11 +107,16 @@ def excluded_paths(copy: Path) -> list[str]:
 
 # ── 정리 도구에 줄 파일 셋 ───────────────────────────────────────────────────
 def _mailmap(rules: Rules) -> str:
-    """실제 주소 → noreply. 대소문자가 섞인 주소는 소문자 꼴도 함께 적는다."""
+    """실제 주소 → noreply. 대소문자가 섞인 주소는 소문자 꼴도 함께 적는다.
+
+    🔴 이름도 모은다 — 주소만 바꾸면 이름 칸의 개인 이름(장치 사용자명 등)이 남는다
+       (2026-10-27 연습 정리: 이름 넷 중 셋이 장치 사용자명 · 메일 앞머리였다).
+    """
+    proper = f"{rules.name} <{rules.noreply}>" if rules.name else f"<{rules.noreply}>"
     lines = []
     for mail in rules.emails:
         for m in dict.fromkeys((mail, mail.lower())):
-            lines.append(f"<{rules.noreply}> <{m}>")
+            lines.append(f"{proper} <{m}>")
     return "\n".join(lines) + "\n"
 
 

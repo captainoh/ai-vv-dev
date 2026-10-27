@@ -34,7 +34,8 @@ REPLACE = [
     (r"[a-z]:[\\/]+fakews", "<workspace>"),
     (r"fakeuser", "<user>"),
 ]
-RULES = E.Rules(noreply=NOREPLY, emails=[EMAIL_A, EMAIL_B], replace=REPLACE)
+NAME = "Maintainer"
+RULES = E.Rules(noreply=NOREPLY, emails=[EMAIL_A, EMAIL_B], replace=REPLACE, name=NAME)
 
 BIZ_SENTINEL = "BIZ-SENTINEL-4471"        # «안 냄» 등급(level_2)으로 옮겨진 문서 — 이력 어디에도 남으면 안 된다
 ODD_SENTINEL = "ODD-SENTINEL-5520"        # 정책 표에 없는 등급 — «안 냄» 으로 읽는다(틀리면 덜 퍼지는 쪽)
@@ -93,9 +94,9 @@ def _git(cwd: Path, *args: str, env: dict | None = None) -> str:
                           text=True, encoding="utf-8", env=env).stdout
 
 
-def _commit(repo: Path, email: str, message: str) -> str:
-    env = dict(os.environ, GIT_AUTHOR_NAME="Tester", GIT_AUTHOR_EMAIL=email,
-               GIT_COMMITTER_NAME="Tester", GIT_COMMITTER_EMAIL=email,
+def _commit(repo: Path, email: str, message: str, name: str = "Tester") -> str:
+    env = dict(os.environ, GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=email,
+               GIT_COMMITTER_NAME=name, GIT_COMMITTER_EMAIL=email,
                GIT_AUTHOR_DATE="2026-10-27T10:00:00+09:00",
                GIT_COMMITTER_DATE="2026-10-27T10:00:00+09:00")
     _git(repo, "add", "-A")
@@ -125,7 +126,9 @@ def make_repo(repo: Path) -> dict[str, str]:
     _write(repo, "documents/secret/level_3/open.md", f"# 내보내는 등급\n\n{OPEN_SENTINEL}\n")
     c2 = _commit(repo, EMAIL_B, "사업 문서를 level_2 로 옮긴다")
     _write(repo, "documents/guide.md", GUIDE + "- 덧붙임\n")
-    c3 = _commit(repo, EMAIL_A, f"follow-up to {c1[:8]} — C:\\Users\\fakeuser 에서 확인")
+    # 같은 주소 · 다른 이름 — 장치 사용자명이 이름 칸에 들어간 실물 꼴(2026-10-27 연습 정리)
+    c3 = _commit(repo, EMAIL_A, f"follow-up to {c1[:8]} — C:\\Users\\fakeuser 에서 확인",
+                 name="fakeuser_desktop")
     _write(repo, "documents/secret/level_2/Analysis/biz.md", BIZ + "\n고친 줄\n")
     c4 = _commit(repo, EMAIL_A, "사업 문서만 고친다 — 정리하면 빈 커밋이 된다")
     return {"c1": c1, "c2": c2, "c3": c3, "c4": c4}
@@ -193,6 +196,10 @@ class TestExportPublic(unittest.TestCase):
     def test_emails_mapped_to_noreply(self):
         mails = set(_git(self.copy, "log", "--format=%ae%n%ce", "main").split())
         self.assertEqual(mails, {NOREPLY})
+
+    def test_names_collapsed(self):
+        names = set(_git(self.copy, "log", "--format=%an%n%cn", "main").splitlines())
+        self.assertEqual(names, {NAME})
 
     def test_personal_values_absent_from_history(self):
         low = self.log_all.lower()

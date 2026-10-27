@@ -209,7 +209,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간> -Validate
 
 ```
 /plugin marketplace add <repo-경로>
-/plugin install ai-agent-skills
+/plugin install ai-agent-skills  # 현 ai-vv-dev
 ```
 
 ---

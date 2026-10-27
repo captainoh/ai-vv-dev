@@ -412,7 +412,7 @@ if (-not $Validate) {
   Write-Step "완료. (Claude는 plugin·directory 소스 라이브 — install.ps1 배포 대상 아님. 스킬 편집/신규는 /reload-plugins 로 반영, 재설치 불필요)"
   Write-Step "  * 최초 1회(또는 새 머신)만 Claude Code 세션에서 아래 2단계 실행 — install.ps1로는 등록 불가:"
   Write-Step "      1) /plugin marketplace add $RepoRoot"
-  Write-Step "      2) /plugin install ai-agent-skills"
+  Write-Step "      2) /plugin install ai-vv-dev"
   Write-Step "      [!] 1단계(marketplace add)를 건너뛰면 'not found in any marketplace' 오류가 납니다."
   Write-Step "  * 이후 변경 반영: Claude Code 세션에서 /reload-plugins (재설치/install 재실행 불필요)"
   Write-Step "      [!] 그 명령이 없는 판에서는 /reload-skills 를 쓴다 (2026-08-23 실측)."

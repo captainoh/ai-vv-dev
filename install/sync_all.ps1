@@ -70,6 +70,6 @@ Write-Head "[4/4] Claude Code 후속 작업 (세션 내 수동 — 자동 불가
 Write-Host "  Claude 는 plugin(directory 소스 라이브 로딩)이라 위 install.ps1 배포 대상이 아닙니다." -ForegroundColor Cyan
 Write-Host "  편집/신규 스킬 반영은 Claude Code 세션에서 reload 만 하면 됩니다(재설치 불필요):" -ForegroundColor Cyan
 Write-Host "    /reload-plugins"
-Write-Host "  (최초 1회만: /plugin marketplace add $RepoRoot  →  /plugin install ai-agent-skills)" -ForegroundColor DarkGray
+Write-Host "  (최초 1회만: /plugin marketplace add $RepoRoot  →  /plugin install ai-vv-dev)" -ForegroundColor DarkGray
 
 Write-Host "`n동기화 사이클 완료. (커밋·푸시는 사용자가 직접 수행)" -ForegroundColor Green

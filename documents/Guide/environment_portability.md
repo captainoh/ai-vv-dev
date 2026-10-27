@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-26
+updated: 2026-10-27
 status: reviewed
 tag: t563313518715
 source:
@@ -171,7 +171,7 @@ documents/secret/level_1/
 
 ```text
 /plugin marketplace add <저장소 경로>
-/plugin install ai-agent-skills
+/plugin install ai-vv-dev
 ```
 
 이후 skill 편집·신규는 `/reload-plugins` 만으로 반영된다.
@@ -247,6 +247,8 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<새작업공간
 여기 옮겨 적으면 두 벌이 되어 갈라진다.
 
 ## 변경이력
+
+- **2026-10-27** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 
 - **2026-09-26** — 적용 3단계 출력 예와 검증 표에 저장소 `AGENTS.md`(Codex)를 더했다 — [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 

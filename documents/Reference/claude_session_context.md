@@ -75,11 +75,11 @@ ai_agent_skills/directives/common.md + <cli>.partial.md  ← SSOT
 // ~/.claude/settings.json — marketplace 등록
 { "model": "opus[1m]",
   "extraKnownMarketplaces": {
-    "ai-agent-skills": { "source": { "source": "directory",
+    "ai-vv-dev": { "source": { "source": "directory",
                                      "path": "<workspace>\\ai_agent_skills" } } } }
 
 // <작업공간>/.claude/settings.json — plugin 활성화
-{ "enabledPlugins": { "ai-agent-skills@ai-agent-skills": true } }
+{ "enabledPlugins": { "ai-vv-dev@ai-vv-dev": true } }
 ```
 
 | 사실 | 결과 |
@@ -121,6 +121,8 @@ Get-ChildItem ./documents/session_handoff -File   # done/ 을 제외하려면 -R
 ---
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 
 - **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 

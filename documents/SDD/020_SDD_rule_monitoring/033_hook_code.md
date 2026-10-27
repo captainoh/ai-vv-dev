@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-14
+updated: 2026-10-27
 status: reviewed
 tag: t640646983620
 source:
@@ -634,7 +634,7 @@ hook 자신의 고장으로 턴을 붙잡는 일은 만들지 않는다.
 | 표지 | 누가 내나 |
 |---|---|
 | 「이 폴더의 첫 문서다」 | `doc_check_notice.new_doc_notice()` |
-| `ai-agent-skills:doc-place` | `Skill` 도구 호출 |
+| `ai-vv-dev:doc-place` | `Skill` 도구 호출 |
 | `H7_HEAD` | **우리 자신의 출력** |
 
 **2026-08-06 에 `검사 W9` 가 정확히 이 방식으로 깨졌다** — 문서가 주어를 바꾸자

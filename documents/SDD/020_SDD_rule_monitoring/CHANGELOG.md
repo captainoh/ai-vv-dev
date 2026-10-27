@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-10-26
+updated: 2026-10-27
 status: reviewed
 tag: t720285140289
 ---
@@ -22,6 +22,12 @@ tag: t720285140289
 > **분할과 같은 커밋에 섞지 않았다**(계획서 §7.6).
 
 ---
+
+## 2026-10-27 — `§3.8` — `hook H7` 이 알아보는 skill 호출 표지를 새 plugin 이름으로
+
+**«남의 문자열 셋» 표의 `Skill` 도구 호출 표지를 `ai-vv-dev:doc-place` 로 바꿨다** — plugin 이름을 공개 저장소 이름에 맞춰(public_release 결정 11) skill 앞머리가 바뀌었다.
+코드(`session_close_notice.SKILL_MARK`)와 시험(`tests/helpers.skill_turn` · `test_hook_h7`)이 함께 바뀌었다. 그 문자열에 묶인 구조는 그대로다.
+경위: [public_release 진척](../../Works/public_release/work_task.md)<!--r917204758454--> «결정 11 이행»
 
 ## 2026-10-26 (3차) — `§23` — 구현이 드러낸 자리로 비밀 등급 설계를 맞췄다
 

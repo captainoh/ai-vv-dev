@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-10-27
 status: draft
 tag: t281039382772
 implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55]
@@ -235,6 +235,9 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-10-27** — `session_close_notice.SKILL_MARK` 를 새 plugin 이름(`ai-vv-dev:doc-place`)으로 바꿨다 — 범위 · 판단은 그대로이고 상수 글자만 바뀌었다. Phase 는 세우지 않았다.
+  경위: [public_release 진척](../../../Works/public_release/work_task.md)<!--r917204758454--> «결정 11 이행»(plugin 이름을 공개 저장소 이름에 맞춘다)
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 23건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

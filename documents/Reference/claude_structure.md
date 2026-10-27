@@ -35,7 +35,7 @@ tag: t423836016114
   **계기는 `/doctor` 진단이다** — 설정을 고친 뒤
   hook H3 이 관련 문서를 짚었고, 그 과정에서 드리프트가 드러났다.
 
-- **[갱신 2026-06-22]** [claude_structure §1]<!--r216860693768-->·[claude_structure §2]<!--r867169029520--> (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
+- **[갱신 2026-06-22]** [claude_structure §1]<!--r216860693768-->·[claude_structure §2]<!--r867169029520--> (7) 의 "settings.json=theme만 / enabledPlugins None / `/plugin install`=clone" 베이스라인 기술을 현재 상태(ai-agent-skills(현 `ai-vv-dev`) 마켓플레이스 `source: directory` 등록·활성화, 라이브 로딩)로 갱신.
 - **근거**: 이 장치(`C:\Users\<user>`) 디스크 실측 + Claude Code 표준 로드 규칙 + 인터넷 공식/문서([claude_structure §4]<!--r457459932029-->·[claude_structure §5]<!--r179262913446-->)
 - **관련**: `antigravity_structure.md`, `codex_structure.md`, `../SDD/010_SDD_deploy.md`
 - **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): ✅ · ❌ — 표 안의 **가부**(그런 파일이 있나)
@@ -49,7 +49,7 @@ tag: t423836016114
 ```
 [사용자 레벨]  C:\Users\<user>\.claude\
 ├── settings.json            # 사용자 설정 (theme · model · permissions.defaultMode
-│                            #   + extraKnownMarketplaces.ai-agent-skills[source:directory] — [갱신 08-13])
+│                            #   + extraKnownMarketplaces.ai-vv-dev[source:directory] — [갱신 08-13])
 ├── CLAUDE.md                # 사용자 전역 메모리 (1003B)
 ├── .credentials.json        # 인증 토큰 (민감)
 ├── plugins\
@@ -67,7 +67,7 @@ tag: t423836016114
 └── (agents\ commands\ → 현재 없음: 그쪽 자산은 플러그인 경유)
 
 [상위 전역]   C:\Users\<user>\.claude.json
-└── projects, oauthAccount, enabledPlugins 등 런타임/계정 설정 (※ ai-agent-skills 활성화는 프로젝트 `.claude/settings.json`의 enabledPlugins=true — [갱신 06-22])
+└── projects, oauthAccount, enabledPlugins 등 런타임/계정 설정 (※ ai-vv-dev 활성화는 프로젝트 `.claude/settings.json`의 enabledPlugins=true — [갱신 06-22])
 
 [프로젝트 레벨]  <project>\
 ├── CLAUDE.md                       # 프로젝트 메모리
@@ -82,7 +82,7 @@ tag: t423836016114
   **출력 스타일은 이 문서가 「없다」고 적은 뒤에 생겼다** —
   `install/bootstrap_profile.ps1` 4단계가 배치한다.
   (베이스라인 2026-06-13/22 기술은 「넷 다 없음」이었다.)
-- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills` 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요([버전관리전략]<!--r442098046017--> · SDD rev.17).
+- **[갱신 2026-06-22]** 이 문서 작성 시점(베이스라인)엔 `claude-plugins-official`만 등록·`enabledPlugins` None이었으나, 현재는 **`ai-agent-skills`(현 `ai-vv-dev`) 마켓플레이스(`source: directory`)가 등록·활성화**됨(`~/.claude/settings.json`의 `extraKnownMarketplaces` + 프로젝트 `.claude/settings.json`의 `enabledPlugins`). directory 소스라 repo 폴더를 **라이브 직독**하므로 편집/신규는 `/reload-plugins`(또는 새 세션)로 반영, 재설치 불필요([버전관리전략]<!--r442098046017--> · SDD rev.17).
 
 ---
 
@@ -180,6 +180,8 @@ tag: t423836016114
 - Level Up Coding — *A Mental Model for Claude Code: Skills, Subagents, Plugins*: https://levelup.gitconnected.com/a-mental-model-for-claude-code-skills-subagents-and-plugins-3dea9924bf05
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 
 - **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 

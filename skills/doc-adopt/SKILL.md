@@ -85,7 +85,7 @@ python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
 
 | CLI | 남은 걸음 |
 |---|---|
-| **Claude** | `/plugin marketplace add <repo 경로>` → `/plugin install ai-agent-skills` — **이 순서다**(최초 1회) |
+| **Claude** | `/plugin marketplace add <repo 경로>` → `/plugin install ai-vv-dev` — **이 순서다**(최초 1회) |
 | **Codex** | 🔴 `codex` 첫 화면의 *「New hook - review required」* 에서 **`Trust all and continue`** — 안 고르면 감시가 **조용히 꺼진다** |
 | **Antigravity** | 승인이 없다. 대신 **틀리면 오류 없이 꺼진다** — 안 돌면 `adopt_in_new_workspace §1-3` 의 증상 셋을 본다 |
 

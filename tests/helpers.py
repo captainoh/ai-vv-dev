@@ -66,7 +66,7 @@ def hook_attachment_turn(rel: str) -> dict:
     }}
 
 
-def skill_turn(skill: str = "ai-agent-skills:doc-place") -> dict:
+def skill_turn(skill: str = "ai-vv-dev:doc-place") -> dict:
     """skill 호출이 든 assistant 턴."""
     return {"type": "assistant", "message": {"role": "assistant", "content": [
         {"type": "tool_use", "name": "Skill", "input": {"skill": skill}},

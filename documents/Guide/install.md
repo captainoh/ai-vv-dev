@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-26
+updated: 2026-10-27
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.yaml]
@@ -179,11 +179,11 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 ## 3. Claude — 플러그인 등록 (최초 1회) [install §3]<!--t927160511843-->
 
 **반드시 `marketplace add` → `install` 순서**다. 1단계를 건너뛰면
-`'ai-agent-skills' not found in any marketplace` 오류가 난다.
+`'ai-vv-dev' not found in any marketplace` 오류가 난다.
 
 ```text
 /plugin marketplace add <repo-경로>
-/plugin install ai-agent-skills
+/plugin install ai-vv-dev
 ```
 
 - `<repo-경로>` 는 clone 한 실제 경로로 바꾼다(예: `D:\AI_WorkSpace\ai_agent_skills`)
@@ -271,6 +271,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-10-27** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 
 - **2026-09-26 (2차)** — §4.1 에 Codex 용 저장소 `AGENTS.md`(git 밖)를 적었다 — [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 

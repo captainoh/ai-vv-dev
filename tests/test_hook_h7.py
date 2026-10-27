@@ -73,7 +73,7 @@ class TestUnfollowedPlacement(_Base):
 
     def test_other_skill_does_not_clear(self):
         with self.transcript(new_dir_notice_turn(REL),
-                             skill_turn("ai-agent-skills:doc-verify")) as tp:
+                             skill_turn("ai-vv-dev:doc-verify")) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])
 
     def test_plain_new_doc_notice_is_ignored(self):
@@ -177,7 +177,7 @@ class TestUnfollowedPlacement(_Base):
         writing = {"type": "assistant", "message": {"role": "assistant", "content": [
             {"type": "tool_use", "name": "Write", "input": {
                 "file_path": "documents/x.md",
-                "content": "환기가 `ai-agent-skills:doc-place` 를 지목한다"}}]}}
+                "content": "환기가 `ai-vv-dev:doc-place` 를 지목한다"}}]}}
         with self.transcript(new_dir_notice_turn(REL), writing) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])
 

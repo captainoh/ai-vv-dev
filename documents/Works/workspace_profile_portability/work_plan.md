@@ -202,7 +202,7 @@ ai_agent_skills/
   "model": "opus[1m]",
   "theme": "dark",
   "extraKnownMarketplaces": {
-    "ai-agent-skills": {
+    "ai-agent-skills": {  // 현 ai-vv-dev
       "source": { "source": "directory", "path": "${REPO_ROOT}" }
     }
   }
@@ -268,7 +268,7 @@ servers:
 6. 마지막에 세션 수동 단계 안내:
    ```
    /plugin marketplace add <REPO_ROOT>
-   /plugin install ai-agent-skills
+   /plugin install ai-agent-skills  # 현 ai-vv-dev
    ```
 
 > **`~\.claude.json` 을 직접 편집하지 않는다.**

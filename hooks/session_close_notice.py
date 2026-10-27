@@ -55,7 +55,7 @@ NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.n
 #    같은 항목 안에 있던 «다른» 문서의 [doc_check] 알림과 잘못 짝지어졌다.
 #    싼 선별은 위 문자열로 하고, 판정은 아래 정규식이 «줄 머리» 로 확인한다.
 NEW_DIR_LINE = re.compile(r"^\s*🔴 " + NEW_DIR_MARK, re.M)
-SKILL_MARK = "ai-agent-skills:doc-place"        # ← Skill 도구 호출
+SKILL_MARK = "ai-vv-dev:doc-place"        # ← Skill 도구 호출
 H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
 H11_HEAD = "[H11] 작업을 닫았는데 완료 등재가 없다"        # ← 우리 자신의 출력 (SR-47)
 CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")

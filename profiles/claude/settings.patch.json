@@ -10,7 +10,7 @@
   "model": "opus[1m]",
   "theme": "dark",
   "extraKnownMarketplaces": {
-    "ai-agent-skills": {
+    "ai-vv-dev": {
       "source": {
         "source": "directory",
         "path": "${REPO_ROOT}"

@@ -60,6 +60,15 @@ tag: t917204758454
 
 - **시점: Phase 5 직전**(사용자 결정 · 2026-10-27) — Phase 1 ~ 4 는 이름과 무관하고, plugin 을 다시 설치하는 끊김을 한 번으로 모은다.
 
+**이행(2026-10-27 · Phase 4 를 닫은 뒤)**
+- [x] 코드 · 설정 · 시험 13곳 — 선언 셋 · `SKILL_MARK` · 설치 안내 넷 · `doc-adopt` · 설정 패치 · 시험 셋.
+- [x] 살아 있는 문서 — `Guide/` 넷 · `Reference/` 둘(날짜 붙은 옛 기록 줄 둘은 «(현 …)») · 설계 `033` 한 줄(검토) · 각 변경이력 한 줄.
+- [x] 박제 — `Analysis` 하나 · 설계 변경이력 셋 · `Works` 셋 — 옛 이름 뒤에 «(현 `ai-vv-dev`)», 코드 블록 안은 주석으로.
+- 남긴 것(plugin 이름이 아니다): Antigravity hook 묶음 식별자와 그 시험 · 옛 재개 문서 파일 이름의 `ai-agent-skills_…` · 옛 분석의 저장소 폴더 이름 · 이 결정을 말하는 기록.
+  다시 셀 때: `git grep -n "ai-agent-skills" -- . ':!documents/Tag.md' ':!documents/documentation_system/Tag.md' | grep -v "(현 \|현 ai-vv-dev"`
+- 판을 올리지 않는다 — plugin 이름은 체계 규격이 아니다. 따르는 저장소 다섯과 작업공간 지침에 옛 이름이 0건이었다(2026-10-27 `git grep`).
+- [ ] 장치마다 다시 설치 — 이 장치(사용자) · Mac mini(그 세션에 메시지)
+
 ## 사전 실험 기록 (2026-10-24)
 
 ### (가) `filter-repo` 결정성 — 끝

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-09-26
+updated: 2026-10-27
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
@@ -51,7 +51,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 
 | 확인 | 통과 기준 |
 |------|-----------|
-| `/plugin` | `ai-agent-skills` 가 **enabled** |
+| `/plugin` | `ai-vv-dev` 가 **enabled** |
 | `/context` | 작업공간 `CLAUDE.md` 가 **로드됨** |
 | 아무 질문이나 하기 | 답변이 **`[제목: 답변-1]`** 로 시작하고 **말미에 용어 요약표**가 붙는다 |
 | **스킬이 인식되나** | **`/skills` 목록으로 확인하지 않는다** — 아래 |
@@ -62,7 +62,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 
 | CLI | 확인 방법 |
 |---|---|
-| **Claude** | `/plugin` 에서 enabled 확인 → **namespace 로 직접 호출**(`ai-agent-skills:pilot-hello`) |
+| **Claude** | `/plugin` 에서 enabled 확인 → **namespace 로 직접 호출**(`ai-vv-dev:pilot-hello`) |
 | **Codex** | 목록에 없어도 **직접 호출**해 인사 문자열이 나오면 통과.<br>배포 자체는 `Get-ChildItem "$env:USERPROFILE\.codex\skills"` 로 별도 확인 |
 | **Antigravity** | 재시작 후 호출. **copy 배포라 편집 후 `install.ps1` 재실행이 먼저다** |
 
@@ -87,7 +87,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 | 파일·frontmatter·YAML 이 다 맞는데 `Unknown skill` | **로더가 아직 안 읽었다** — 배포 결함이 아니다 |
 | 같은 namespace 의 **기존** 스킬은 호출된다 | plugin 등록은 살아 있다 — **새 폴더만** 안 잡힌 것 |
 
-> **대조군을 먼저 부른다** — `ai-agent-skills:pilot-hello` 가 되고 새것만 안 되면
+> **대조군을 먼저 부른다** — `ai-vv-dev:pilot-hello` 가 되고 새것만 안 되면
 > 원인은 **로더 갱신**이지 파일이 아니다. `/reload-plugins` 를 하고 다시 호출한다.
 > **파일 쪽을 뒤지기 «전에»** 이 한 번으로 절반이 갈린다.
 
@@ -118,7 +118,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 2. 그 파일에 `<!-- >>> ai_agent_skills profile >>> -->` 마커가 있는가
 3. **세션을 그 작업공간에서 열었는가** — 하위 프로젝트 폴더에서 열면 상위 `CLAUDE.md` 가 안 잡힐 수 있다
 
-### 4-2. `'ai-agent-skills' not found in any marketplace`
+### 4-2. `'ai-vv-dev' not found in any marketplace`
 
 **원인**: `/plugin install` 을 먼저 실행했다.
 **조치**: **`marketplace add` → `install`** 순서로 다시 → [install §3](install.md)<!--r927160511843-->
@@ -188,6 +188,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-10-27** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 
 - **2026-09-26 (2차)** — `-Validate` 출력 예와 끝 마커 표에 저장소 `AGENTS.md` 를 더했다 — [profile_bootstrap Phase 15](../Implementation/deploy/profile_bootstrap/feature_task/phase_15.md)<!--r336902614866-->
 

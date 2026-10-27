@@ -122,4 +122,4 @@ for i in $(seq 0 $((n_rules-1))); do
     esac
   done
 done
-step "완료. Claude 스킬은 '/plugin install ai-agent-skills' 로 설치 (README 참조)."
+step "완료. Claude 스킬은 '/plugin install ai-vv-dev' 로 설치 (README 참조)."

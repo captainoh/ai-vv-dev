@@ -81,7 +81,7 @@ Stop 에서 쓰면 `reason` 을 주 모델에게 되먹인다.
 - **subagent 는 CLAUDE.md 를 물려받는다** — 작업공간 규약(작업 원칙 [WP-3.3]<!--r842229349227-->·[WP-3.6]<!--r465709526470-->)이 함께 온다.
   - ADR-0021 §2.4 가 외부 검토자에서 본 «계획서부터 쓰려 한다» 가 같은 길로 날 수 있다(추정).
   - `omitClaudeMd: true` 가 그 길을 끊는다.
-- **hook H7 은 skill 호출을 문자열로 센다** — `Skill` 도구의 `ai-agent-skills:doc-place`(`session_close_notice.py` L58).
+- **hook H7 은 skill 호출을 문자열로 센다** — `Skill` 도구의 `ai-agent-skills:doc-place`(현 `ai-vv-dev:doc-place`)(`session_close_notice.py` L58).
   - 결과: `doc-place` 를 agent 로 옮기면 H7 이 «안 불렀다» 로 오판한다.
 
 ### 3.3 실측 둘
@@ -176,7 +176,7 @@ agent 는 Claude 와 변환된 Codex 에만 있으므로 skill 을 지우면 Ant
 
 - 공식 문서는 조사 agent 를 거쳐 읽었다.
   subagent 가 사용자에게 묻지 못한다는 것은 문서에 명시가 없어 추정이다.
-- `skills:` 에 plugin skill 이름을 어떻게 적는지(접두어 `ai-agent-skills:` 가 필요한가)는 띄워 보지 않았다.
+- `skills:` 에 plugin skill 이름을 어떻게 적는지(접두어 `ai-agent-skills:`(현 `ai-vv-dev:`) 가 필요한가)는 띄워 보지 않았다.
 - ADR-0021 §3 은 «skill 을 부르게 하면 그 기준으로 판정하지 않는다»(3점 중 1점)를 Gemini 에서 쟀다.
   `skills:` 미리 주입은 부르기가 아니라 시스템 프롬프트 주입이라 결과가 다를 수 있으나 재지 않았다.
 - `check_all` 출력은 깨끗한 트리 한 번이다. 경고가 쏟아진 상태의 크기는 재지 않았다.

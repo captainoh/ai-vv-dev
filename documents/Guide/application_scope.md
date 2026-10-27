@@ -45,8 +45,8 @@ source:
 실측이다(2026-09-09).
 
 ```text
-~/.claude/settings.json            extraKnownMarketplaces: [ai-agent-skills]   enabledPlugins: null
-<작업공간>/.claude/settings.json    enabledPlugins: { ai-agent-skills: true }
+~/.claude/settings.json            extraKnownMarketplaces: [ai-vv-dev]   enabledPlugins: null
+<작업공간>/.claude/settings.json    enabledPlugins: { ai-vv-dev: true }
 <project>/.claude/                 없다
 ```
 
@@ -278,6 +278,8 @@ project 는 이름도 개수도 그때그때 다르다.
 ---
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 
 - **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 

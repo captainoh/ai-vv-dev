@@ -567,7 +567,7 @@ if ($Validate) {
 # ─────────────────────────────────────────────────────────────
 Write-Step "남은 작업 (Claude Code 세션 안에서 수동 — 자동 불가)"
 Write-Host "    1) /plugin marketplace add $RepoRoot"
-Write-Host "    2) /plugin install ai-agent-skills"
+Write-Host "    2) /plugin install ai-vv-dev"
 Write-Host "    (스킬 편집·신규 반영은 이후 /reload-plugins 만으로 된다)" -ForegroundColor DarkGray
 
 if ($manualCmds.Count -gt 0) {

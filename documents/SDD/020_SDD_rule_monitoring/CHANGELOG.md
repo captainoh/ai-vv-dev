@@ -23,6 +23,15 @@ tag: t720285140289
 
 ---
 
+## 2026-10-27 (2차) — `§4` · `§5.2` · `§5.5` · `§13.3.1` — 새 clone 에서 갈리던 셋을 맞췄다
+
+공개본 준비로 저장소를 형제 저장소 · git 밖 파일이 없는 자리에 새로 받아 `check_all` 을 돌리자, 작업 저장소와 다른 답이 셋 나왔다.
+- `§4`(신선도) — **폴더 근거의 해시가 git 이 무시하는 파일을 세지 않는다.** 시험 캐시 `tests/.pytest_cache/` 를 세어 새 clone 에서 문서 2건이 STALE 이었다. 셀 파일을 git 에 묻고, git 이 없으면 종전대로 훑는다.
+- `§5.2` · `§5.5`(`D35`) — **장치 설정의 «빠짐» 은 알리되 경고 기준선이 세지 않는다.** `.surface_check.json` 은 git 밖이라 새 clone 이면 늘 빠져 있고, 세면 `check_all` 이 «늘었다» 로 실패했다. `D35` 를 통째로 상태 코드에 넣지 않았다 — 커밋되는 설정이 사라진 것은 여전히 잡는다.
+- `§13.3.1` — **닻 자리에서 밖 이름 캐시(`Tag_external.md`)를 뺀다.** 그 파일 닻을 사전에 올려 새 clone 의 사전이 어긋났다. 정본은 [SDD_tag_tool §11.7]<!--r756746961095-->.
+
+경위: [public_release 진척](../../Works/public_release/work_task.md)<!--r917204758454--> «새 clone 어긋남» · [doc_checker Phase 260](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_260.md)<!--r172301595576--> · [relation_checkers Phase 229](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_229.md)<!--r125530521358-->
+
 ## 2026-10-27 — `§3.8` — `hook H7` 이 알아보는 skill 호출 표지를 새 plugin 이름으로
 
 **«남의 문자열 셋» 표의 `Skill` 도구 호출 표지를 `ai-vv-dev:doc-place` 로 바꿨다** — plugin 이름을 공개 저장소 이름에 맞춰(public_release 결정 11) skill 앞머리가 바뀌었다.

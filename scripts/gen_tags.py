@@ -1397,12 +1397,13 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
 
     🔴 «발췌 사본» 은 뺀다 — `module_task/` 는 상위 항목에서 만들어지는 사본이라
        닻을 지니면 한 번호가 여러 자리를 준다([체계 §5.3.1]<!--r813540782699--> 「배포본은 닻을 갖지 않는다」).
+    🔴 밖 이름 캐시도 뺀다 — git 밖 생성물이라 닻 자리가 아니다([SDD_tag_tool §11.7]<!--r756746961095-->).
     """
     import secrets
     done = []
     for f in iter_docs(base):
         rel = f.relative_to(root).as_posix()
-        if "/module_task/" in rel:
+        if "/module_task/" in rel or f.name == EXT_INDEX:
             continue
         text = read_doc(f)
         while True:

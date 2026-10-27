@@ -37,6 +37,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -93,6 +94,25 @@ def parse_source(fm: list[str]) -> list[str]:
     return out
 
 
+def _dir_files(path: Path) -> list[Path]:
+    """폴더 근거로 셀 파일 — git 이 «무시하는» 것은 뺀다 (2026-10-27 · public_release 새 clone 재현).
+
+    🔴 git 에 묻는다 — 추적 파일 + 아직 `git add` 하지 않은 새 파일(무시 대상은 빠진다).
+       git 밖 캐시(`tests/.pytest_cache/`)를 세어 작업 저장소와 새 clone 의 해시가 갈렸다.
+    🔴 정렬은 종전과 같다 — 무시된 파일이 없는 폴더는 해시가 그대로다.
+    🔴 git 이 없거나 저장소 밖이면 종전대로 폴더를 훑는다.
+    """
+    try:
+        r = subprocess.run(["git", "-C", str(path), "ls-files", "-co", "--exclude-standard", "-z"],
+                           capture_output=True, check=False)
+    except OSError:
+        r = None
+    if r is not None and r.returncode == 0:
+        names = (x for x in r.stdout.decode("utf-8").split("\0") if x)
+        return sorted(p for p in (path / x for x in names) if p.is_file())
+    return sorted(p for p in path.rglob("*") if p.is_file())
+
+
 def _sha256_of_dir(path: Path) -> str:
     """디렉토리의 «하위 전체» 를 결정적으로 합산한다.
 
@@ -107,7 +127,7 @@ def _sha256_of_dir(path: Path) -> str:
     #    --update 를 몇 번 돌려도 STALE 이 안 꺼진다(실측 triangle_game 4건).
     #    꺼지지 않는 경보는 곧 무시된다(체계 §7).
     skip_names = {".doc_provenance.json", ".doc_warnings.json"}
-    for f in sorted(p for p in path.rglob("*") if p.is_file()):
+    for f in _dir_files(path):
         if skip & set(f.parts) or f.name in skip_names:
             continue
         h.update(f.relative_to(path).as_posix().encode("utf-8"))

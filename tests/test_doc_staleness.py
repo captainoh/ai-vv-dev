@@ -193,6 +193,47 @@ class TestDirSourceIsNotSelfReferential(unittest.TestCase):
                              "기준선을 쓴 직후인데 STALE 이다 — 자기 참조다")
 
 
+class DirSourceSkipsIgnored(unittest.TestCase):
+    """폴더 근거는 git 이 «무시하는» 파일을 세지 않는다 (2026-10-27 · public_release 새 clone 재현).
+
+    🔴 실측: `tests/.pytest_cache/` 를 세어 작업 저장소와 새 clone 의 해시가 달랐다 —
+       새 clone 에서 문서 2건이 STALE. 그 캐시는 시험을 돌릴 때마다 바뀌기도 한다.
+    🔴 짝을 둔다 — 아직 `git add` 하지 않은 새 파일과 추적 파일의 변경은 «여전히» 운다.
+    """
+
+    DOC_DIR_SRC = (
+        "---\ntype: sdd\nupdated: 2026-10-27\nstatus: draft\n"
+        "source:\n  - scripts/\n---\n\n# x\n"
+    )
+
+    def _repo(self, r: "Repo") -> None:
+        r.doc.write_bytes(self.DOC_DIR_SRC.encode("utf-8"))
+        (r.root / ".gitignore").write_bytes(b".pytest_cache/\n")
+        _git_init(r.root)
+        _commit(r.root)
+        r.snapshot()
+
+    def test_ignored_cache_does_not_move_the_hash(self):
+        with Repo() as r:
+            self._repo(r)
+            cache = r.root / "scripts" / ".pytest_cache" / "v" / "cache"
+            cache.mkdir(parents=True)
+            (cache / "lastfailed").write_bytes(b"{}\n")
+            self.assertEqual(0, r.check(), "git 이 무시하는 캐시가 폴더 해시를 바꿨다")
+
+    def test_untracked_new_file_still_flags(self):
+        with Repo() as r:
+            self._repo(r)
+            (r.root / "scripts" / "new.py").write_bytes(b"y = 2\n")
+            self.assertNotEqual(0, r.check(), "아직 add 하지 않은 새 파일을 놓쳤다")
+
+    def test_tracked_change_still_flags(self):
+        with Repo() as r:
+            self._repo(r)
+            r.src.write_bytes(b"x = 2\n")
+            self.assertNotEqual(0, r.check())
+
+
 DOC2 = """---
 type: sdd
 updated: 2026-08-26

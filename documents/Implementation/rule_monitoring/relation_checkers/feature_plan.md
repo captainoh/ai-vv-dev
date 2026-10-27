@@ -289,6 +289,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
+- **2026-10-27** — [Phase 229](feature_task/phase_229.md)<!--r125530521358--> — 폴더 근거의 해시가 git 이 무시하는 파일을 세지 않는다(셀 파일을 git 에 묻는다). 새 clone 에서 `tests/.pytest_cache/` 탓에 문서 2건이 STALE 이었다(public_release «새 clone 어긋남»). `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다.
+
 - **2026-09-26 (3차)** — [Phase 228](feature_task/phase_228.md)<!--r208888060461--> — 신선도 도구가 `--file` 을 **루트 기준**으로 먼저 푼다 — 루트 밖이나 없는 파일은 오류 추적 대신 한 줄 + exit 2. `--source` 는 표기만 맞춘다. `Q-282` 를 닫는다
 
 - **2026-09-26 (2차)** — [Phase 227](feature_task/phase_227.md)<!--r639982190143--> — 신선도 보고가 «이번 변경이 근거를 바꾼 쌍» 을 ◆ 로 가르고(`stale_changed`) · `check_all` 끝 안내문이 전량 `--update` 대신 `--file` · `--source` 를 가리킨다. `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다. 경위: [`stale_ownership`](../../../Works/stale_ownership/work_plan.md)<!--r144463480978-->

@@ -5037,6 +5037,9 @@ def anchor_dirs(root: Path) -> tuple[str, tuple[str, ...]]:
     return home, extra
 
 
+EXT_CACHE = "Tag_external.md"   # 밖 이름 캐시 — git 밖 생성물이라 닻 자리가 아니다
+
+
 def anchor_spot_files(spot: Path) -> list[Path]:
     """닻 자리 한 칸의 `.md` — 폴더면 그 아래 전부, `.md` 파일이면 그 하나, 아니면 없다.
 
@@ -5045,9 +5048,11 @@ def anchor_spot_files(spot: Path) -> list[Path]:
     🔴 파일 칸은 «파일 하나짜리 폴더» 다 — 루트 `README.md` 처럼 닻을 가진 파일만 밝힌다.
     🔴 비밀 등급 폴더의 닻은 거두지 않는다 ([SDD_RM §23.1]<!--r718766043922--> · DD-TT-13) — 세 읽는 쪽이 함께 빠진다.
        `skills/`·`profiles/` 칸에는 `secret/<등급>/` 이 없어 걸러지는 것이 없다.
+    🔴 밖 이름 캐시(`Tag_external.md`)도 뺀다 ([SDD_tag_tool §11.7]<!--r756746961095--> · 2026-10-27) — git 밖이라 새 clone 에 없다.
+       그 닻을 거두면 사전이 clone 마다 갈려 새 clone 이 «사전이 실물과 어긋난다» 로 울었다.
     """
     if spot.is_dir():
-        return iter_docs(spot)
+        return [p for p in iter_docs(spot) if p.name != EXT_CACHE]
     if spot.is_file() and spot.suffix == ".md":
         return [spot]
     return []
@@ -7564,14 +7569,17 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
 
 
 REQUIRED_CONFIGS = (
-    # 자리                              없으면 무엇이 일어나나                      사슬만
+    # 자리                              없으면 무엇이 일어나나                      사슬만  장치 설정
     (".gitattributes",
-     "줄끝이 안 고정돼 `검사 E5` 가 오류를 쏟는다 — 실측 239·85건(2026-09-01)", False),
+     "줄끝이 안 고정돼 `검사 E5` 가 오류를 쏟는다 — 실측 239·85건(2026-09-01)", False, False),
     ("documents/change_contract.yaml",
-     "이 저장소 고유 규칙이 없어 «공통 규칙만» 돈다", False),
+     "이 저장소 고유 규칙이 없어 «공통 규칙만» 돈다", False, False),
     (".surface_check.json",
-     "표면 검토가 안 돈다 — 사슬 문서를 «고칠 때만» 그 사실이 뜬다", True),
+     "표면 검토가 안 돈다 — 사슬 문서를 «고칠 때만» 그 사실이 뜬다", True, True),
 )
+# 장치마다 두는 git 밖 설정 — 새 clone 이면 어느 장치든 빠져 있다 ([SDD_RM §5.5]<!--r806728040674--> · 2026-10-27).
+#   🔴 알리기는 한다([SR-76]) · 경고 기준선의 «늘었나» 에서만 뺀다 — 세면 새 clone 의 `check_all` 이 실패한다.
+DEVICE_CONFIGS = frozenset(rel for rel, *_, device in REQUIRED_CONFIGS if device)
 
 
 def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
@@ -7592,13 +7600,14 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
     chain = any((root / docs / d).is_dir() for d in ("OCD", "SyRS", "SDD"))
     out: list[Finding] = []
-    for rel, why, chain_only in REQUIRED_CONFIGS:
+    for rel, why, chain_only, device in REQUIRED_CONFIGS:
         if chain_only and not chain:
             continue                    # 사슬 문서가 없으면 표면 검토가 설 자리도 없다
         if (root / rel).exists():
             continue
         out.append(Finding(
-            "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}",
+            "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}"
+            + (" · 장치마다 두는 git 밖 설정이라 새 clone 이면 정상이다" if device else ""),
             "`doc-seed` §4 가 무엇을 어떤 차례로 두는지 갖는다 ([SR-76])"))
     if not str(_config_data(root).get(EDITION_KEY, "")).strip():
         out.append(Finding(
@@ -8524,9 +8533,12 @@ def count_warnings(findings: list[Finding]) -> dict[str, int]:
     """경고 등급만 코드별로 계산한다 — 오류는 이미 exit 1 이라 기준선이 할 일이 없다.
 
     🔴 «상태» 코드도 뺀다 — 「늘었나」를 물을 수 있는 것만 계산한다(`STATE_CODES`).
+    🔴 장치 설정의 «빠짐» 도 뺀다(`DEVICE_CONFIGS`) — 새 clone 이면 늘 빠져 있다. 알림은 그대로 낸다.
     """
     out: dict[str, int] = {}
     for f in findings:
+        if f.code == "D35" and f.path in DEVICE_CONFIGS:
+            continue
         if not f.is_error and f.code not in STATE_CODES:
             out[f.code] = out.get(f.code, 0) + 1
     return out

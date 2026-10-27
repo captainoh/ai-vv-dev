@@ -179,5 +179,37 @@ class CacheStaysOutOfGit(unittest.TestCase):
             self.assertNotIn("git 에 잡힌다", r.stdout + r.stderr)
 
 
+class CacheIsNotADocument(unittest.TestCase):
+    """🔴 캐시는 «문서가 아니다» — 닻을 심지도 거두지도 않는다 (SDD_tag_tool §11.7 · 2026-10-27).
+
+    git 밖이라 새 clone 에는 없다. 그 파일 닻을 사전에 올리면 사전이 clone 마다 갈려
+    새 clone 의 `check_all` 이 «사전이 실물과 어긋난다» 와 깨진 링크로 울었다(public_release 재현).
+    """
+
+    CACHE = "---\ntype: tag_external\nupdated: 2026-10-27\nstatus: reviewed\n{tag}---\n\n# Tag — 밖 이름 캐시\n"
+
+    def test_캐시의_닻은_사전에_오르지_않는다(self):
+        with tempfile.TemporaryDirectory() as d:
+            mine = _project(Path(d), "mine", [])
+            (mine / "documents" / "Tag_external.md").write_bytes(
+                self.CACHE.format(tag="tag: t368336892012\n").encode("utf-8"))
+            r = _run(str(GEN), "--root", str(mine))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            index = (mine / "documents" / "Tag.md").read_text(encoding="utf-8")
+            self.assertNotIn("368336892012", index)
+
+    def test_심기가_캐시를_건너뛴다(self):
+        with tempfile.TemporaryDirectory() as d:
+            mine = _project(Path(d), "mine", [])
+            cache = mine / "documents" / "Tag_external.md"
+            cache.write_bytes(self.CACHE.format(tag="").encode("utf-8"))
+            plain = mine / "documents" / "a.md"
+            plain.write_bytes(b"---\ntype: reference\nupdated: 2026-10-27\nstatus: draft\n---\n\n# a\n")
+            r = _run(str(GEN), "--root", str(mine), "--plant-anchors")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertNotIn("tag:", cache.read_text(encoding="utf-8"))
+            self.assertIn("tag: t", plain.read_text(encoding="utf-8"))      # 대조군 — 보통 문서는 심긴다
+
+
 if __name__ == "__main__":
     unittest.main()

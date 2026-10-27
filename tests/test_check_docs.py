@@ -1090,6 +1090,25 @@ class TestWarningBaseline(unittest.TestCase):
             self.write(r.root, self.f("W9", 2) + self.f("W2", 7))
             self.assertEqual(C.load_baseline(r.root, "documents"), {"W9": 2, "W2": 7})
 
+    # ── 장치 설정의 «빠짐» 은 세지 않는다 (2026-10-27 · public_release 새 clone 재현) ──
+    #   🔴 `.surface_check.json` 은 장치마다 두는 git 밖 설정이다 — 새 clone 이면 어느 장치든 빠져 있다.
+    #      세면 새 clone 의 `check_all` 이 «늘었다» 로 실패한다. 알림([SR-76])은 그대로 낸다.
+    def test_device_config_absence_is_not_counted(self):
+        counts = C.count_warnings([C.Finding("D35", ".surface_check.json", 0, "m")])
+        self.assertEqual(counts, {})
+
+    def test_committed_config_absence_still_counts(self):
+        """대조군 — 커밋되는 설정이 사라진 것은 «늘었다» 로 잡혀야 한다."""
+        counts = C.count_warnings([C.Finding("D35", ".gitattributes", 0, "m")])
+        self.assertEqual(counts, {"D35": 1})
+
+    def test_device_config_absence_is_still_reported(self):
+        """[SR-76] — 갖추지 않은 저장소에서 «알린다» 는 그대로다."""
+        with TempRepo() as r:
+            (r.root / "documents" / "SyRS").mkdir(parents=True, exist_ok=True)
+            paths = [f.path for f in C.check_config_presence(r.root) if f.code == "D35"]
+            self.assertIn(".surface_check.json", paths)
+
 
 class TestCliSpecExempt(unittest.TestCase):
     """CLI 규격 frontmatter 를 쓰는 파일은 면제다 (2026-08-08 · Phase 58).

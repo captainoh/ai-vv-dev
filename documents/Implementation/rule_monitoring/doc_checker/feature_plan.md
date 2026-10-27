@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-27** — [Phase 260](feature_task/phase_260.md)<!--r172301595576--> — 장치 설정(`.surface_check.json`)의 «빠짐» 은 `검사 D35` 가 알리되 경고 기준선이 세지 않는다. 새 clone 의 `check_all` 이 «늘었다» 로 실패했다(public_release «새 clone 어긋남»). `implements` 는 그대로다 — [DD-RM-26]<!--r806728040674--> 안이다.
+
 - **2026-10-26 (2차)** — [Phase 259](feature_task/phase_259.md)<!--r484349260259--> 을 닫았다 — 문서 목록에서 비밀 등급 폴더를 빼는 공용 함수(`doc_scope.py`) · 비밀 참조 판정 · 정책 검사 셋(`D57` · `D58` · `D59`). `DD-RM-61` ~ `DD-RM-63` · `DD-DS-31` · `DD-DS-32` 를 이행한다.
   구현이 설계 셋을 고치게 했다 — `D59` 로 가르기 · `D37` · `secret_link_target` 의 인자. 그 고침을 사람이 검토해 승인했다.
 

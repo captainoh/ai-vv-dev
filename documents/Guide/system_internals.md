@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-11
+updated: 2026-10-27
 status: reviewed
 tag: t471284716543
 source:
@@ -704,7 +704,7 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
 
 #### 두 가지 세부
 
-- **`source:` 는 디렉토리도 받는다** — 그때는 그 폴더 전체의 해시를 낸다(`_sha256_of_dir`)
+- **`source:` 는 디렉토리도 받는다** — 그때는 그 폴더 전체의 해시를 낸다(`_sha256_of_dir`) · git 이 무시하는 파일은 세지 않는다
 - **`write_bytes` 로 기록한다** — Windows 의 **텍스트 모드**가 `LF` 를 `CRLF` 로 바꾸고,
   그렇게 쓴 기준선은 checkout 뒤 해시가 어긋나 **「거짓 STALE」** 을 만든다(실사고 있음).
   **금지 대상은 `write_text(` 만이 아니다** — `newline=` 없는 텍스트 쓰기 `open` 도 같다.
@@ -883,7 +883,7 @@ frontmatter 52줄 · 링크 22곳 · 코드 span 562 파일이 실제로 오염�
 
 | 모드 | 무엇 | 대상 |
 |---|---|---|
-| `--plant-anchors` | 없는 파일에 `tag: t번호` 를 심는다 | `documents/` · 발췌 사본 제외 |
+| `--plant-anchors` | 없는 파일에 `tag: t번호` 를 심는다 | `documents/` · 발췌 사본 · 밖 이름 캐시 제외 |
 | `--convert-links` | 열쇠 «없는» `.md` 링크에 열쇠를 붙인다 | 경로가 목적지를 확정한다.<br>**생성 색인에서는 첫 표(머리글)까지만** — 그 뒤는 생성 구역이다 |
 | (상시) 보존 | 사전을 다시 쓸 때 옛 `tag:` 를 되돌린다 | 머리가 통짜 템플릿이다 |
 
@@ -1147,6 +1147,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-27** — `--plant-anchors` 대상에서 밖 이름 캐시를 뺐고, 폴더 근거의 해시가 git 이 무시하는 파일을 세지 않는다고 적었다 — 새 clone 에서 갈리던 자리다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «새 clone 어긋남»
 
 - **2026-09-28** — 파일 지도의 `gen_common.py` 줄에 «머리 이어받기(`v8.240`)» 를 더했다 — `inherited_frontmatter` 가 섰다(`Q-288`).
 

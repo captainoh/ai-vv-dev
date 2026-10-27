@@ -71,7 +71,10 @@ tag: t917204758454
 - [x] Mac mini — 다시 설치 끝(2026-10-27 · 그 세션이 그쪽 사용자의 직접 승인을 받고 진행 · user 범위).
   `git pull --ff-only`(71커밋) → 설정 백업 → `claude plugin uninstall` → `claude plugin marketplace remove` → `marketplace add` → `install ai-vv-dev@ai-vv-dev` → 새 세션에서 `ai-vv-dev:pilot-hello` 가 불렸다.
   - **알게 된 것**: `claude plugin marketplace remove` 가 전역 설정의 옛 열쇠(`extraKnownMarketplaces` · `enabledPlugins`)까지 함께 지운다 — 손으로 지울 것이 없었다.
-- [ ] 이 장치 — **작업공간 설정(project 범위)** 에서 켜 두었다(Mac 은 user 범위). 저장소가 바뀐 뒤 새 세션에서는 «마켓플레이스에서 plugin 을 못 찾음» 으로 불러오기가 실패한다 — 작업공간 폴더에서 project 범위로 다시 설치한다(사용자).
+- [x] 이 장치 — 다시 설치 끝(2026-10-27 · 사용자 · 작업공간 폴더에서 project 범위). **작업공간 설정(project 범위)** 에서 켜 두었었다(Mac 은 user 범위) — 저장소가 바뀐 뒤 새 세션에서는 «마켓플레이스에서 plugin 을 못 찾음» 으로 불러오기가 실패했다.
+  설정 백업(전역 · 작업공간) → `marketplace remove ai-agent-skills`(옛 plugin 도 함께 지움) → `marketplace add` → `install ai-vv-dev@ai-vv-dev --scope project` → `plugin list` 에 enabled · 두 설정 파일에 옛 이름 0줄.
+  - `uninstall ai-agent-skills@ai-agent-skills --scope project` 는 «그 범위에 설치돼 있지 않다» 로 실패했다 — 켜 둔 자리(작업공간 `enabledPlugins`)와 설치 기록의 범위가 달랐다. 이어진 `marketplace remove` 가 옛 plugin 까지 지워 결과는 같다.
+- **결정 11 이행을 닫는다** — 두 장치 모두 새 이름이다. 이 세션처럼 이름을 바꾸기 전에 뜬 세션은 `/reload-plugins` 나 새 세션으로 새 이름을 읽는다.
 
 ## 사전 실험 기록 (2026-10-24)
 

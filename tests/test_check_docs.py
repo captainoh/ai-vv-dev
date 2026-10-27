@@ -2453,7 +2453,9 @@ class DeployTagsTest(unittest.TestCase):
 
     def _run(self, body, give_root=True):
         with TempRepo() as r:
-            ws = r.root.parent / "ws_probe"
+            # 🔴 이름에 이 실행의 임시 저장소 이름을 붙인다 — 고정 이름이면 동시에 도는 두 시험(공개본 자체 관문의
+            #    기준 사본 · 정리 사본)이 임시 폴더 바로 아래 같은 폴더를 다툰다(2026-10-27 · 공개본 내보내기 Phase 7).
+            ws = r.root.parent / f"ws_probe_{r.root.name}"
             ws.mkdir(exist_ok=True)
             (ws / "CLAUDE.md").write_text("# 규약\n\n" + body, encoding="utf-8")
             try:
@@ -2477,7 +2479,7 @@ class DeployTagsTest(unittest.TestCase):
     def _run_skill(self, body):
         """배포된 `skills/` «아래» 에 둔다 — 종전에는 범위 밖이었다(SDD §16.3.2)."""
         with TempRepo() as r:
-            ws = r.root.parent / "ws_probe_skill"
+            ws = r.root.parent / f"ws_probe_skill_{r.root.name}"   # 위 _run 과 같은 까닭으로 실행마다 다른 이름
             d = ws / "skills" / "doc-work"
             d.mkdir(parents=True, exist_ok=True)
             (d / "SKILL.md").write_text("# skill\n\n" + body, encoding="utf-8")

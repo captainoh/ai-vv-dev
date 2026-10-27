@@ -86,7 +86,7 @@ source:
 1. Claude · Antigravity · (추정)Codex가 **동일한 `SKILL.md` 표준**(YAML frontmatter + `scripts/`)을 공유 → 스킬 원본 1벌로 3개 CLI 커버 가능. 차이는 "로드 경로"가 대부분.
 2. 단, **frontmatter 필드는 다름**: Claude만 `allowed-tools`·`user-invocable`을 사용. (추가 키는 보통 타 CLI가 무시 → 대개 무해, 엄격검증 CLI만 필터 필요)
 3. `~/.gemini/.../science/`의 스킬 39개는 **Google DeepMind 배포 외부 플러그인**(`google-deepmind/science-skills`, 체계 v1.1.0, 자체 업데이터 보유) → **본 저장소 마이그레이션 대상 아님**(업스트림 포크가 되어 충돌·중복 유발).
-4. `<data>`는 OneDrive(`C:\Users\<user>\OneDrive`) 비동기화 경로 → **Junction이 클라우드 sync와 충돌하지 않음**.
+4. 작업공간의 상위 폴더(`<data>`)는 OneDrive(`C:\Users\<user>\OneDrive`) 비동기화 경로 → **Junction이 클라우드 sync와 충돌하지 않음**(2026-06-13 실측).
 
 ---
 
@@ -358,7 +358,7 @@ pwsh install/install.ps1
 - **저장소 레벨**: semver Git 태그(`v1.3.0`) + `CHANGELOG.md`(최신이 위, 규칙 WP-12[WP-12]<!--r778184272634-->).
 - **Claude 네이티브 레벨 (rev.2, rev.7, rev.17 정정)**: `.claude-plugin/plugin.json`의 semver `version` + `marketplace.json`의 plugin `source: "./"`(자기참조). 버전 핀은 **마켓플레이스를 git URL로 추가하는 단계의 `ref`/`sha`**로 수행(플러그인 source 자체는 상대경로). **로컬 경로(`directory`) 추가 시엔 라이브 로딩**이라 편집/신규가 `/reload-plugins`로 반영된다(`§10.4.3` rev.17 — 과거 "cache 스냅샷·릴리스 단위" 기술은 오류). 원격 git URL 추가 시에만 `ref`/`sha` 핀 기반의 "릴리스 단위" 스냅샷 모델이 적용된다. **repo 태그 push 시 `plugin.json.version`도 함께 올린다**(단일 버전 정책).
 - **스킬 레벨**: 각 `SKILL.md` frontmatter `version:` 필드로 개별 추적(Claude 인식, 타 CLI 무시 → 안전).
-- **이식성 1순위 규칙**: 스크립트에 절대경로(`C:/Users/...`, `<data>/...`) 금지. 데이터 경로는 `--input`/`--output` 런타임 인자로만 받는다. (과거 `SKILL_v8`의 이중 하드코딩이 동기화 최대 걸림돌이었음)
+- **이식성 1순위 규칙**: 스크립트에 절대경로(`C:/Users/...`, `D:/Data/...`) 금지. 데이터 경로는 `--input`/`--output` 런타임 인자로만 받는다. (과거 `SKILL_v8`의 이중 하드코딩이 동기화 최대 걸림돌이었음)
 - **CI(후속, GitHub Actions)**: frontmatter 스키마 검사 + 스크립트 lint + `install.ps1 -DryRun` 검증.
 
 ---
@@ -810,6 +810,10 @@ bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘�
 ---
 
 ## 변경이력
+
+- **2026-10-27 (5차)** — 본문의 장치 경로 둘을 자리표 · 일반 예시로 바꿨다(§1 실측 발견의 OneDrive 비동기화 근거 · [버전관리전략]<!--r442098046017--> 의 «절대경로 금지» 예시) — 공개본 정리 규칙에 작업공간 밖 폴더의 경로 꼴(`<data>`)을 더하자, 이 문서를 근거로 둔 문서가 공개본에서 STALE 로 떴다(근거의 내용 해시가 정리로 바뀐다). 뜻은 그대로다.
+  §1 의 그 줄에는 실측 날짜(2026-06-13 · 저장소 첫 커밋)를 붙였다 — 표면 검토 `C2`(현재를 말하는 문장에 «언제» 가 없다).
+  경위: [public_export Phase 7](../Implementation/deploy/public_export/feature_task/phase_07.md)<!--r169462772734-->
 
 - **2026-10-27 (4차)** — §14.7 에 «`--verify` 가 받는 곳은 보내기 전이어야 한다» 를 더했다 — 공개 뒤에는 원격이 곧 공개본이라 `--push` 없이 내보낸 사본을 잰다(public_export Phase 6 구현 중 드러남).
 

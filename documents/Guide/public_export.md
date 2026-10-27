@@ -99,7 +99,23 @@ git diff --name-only $old HEAD
 - 첫 공개는 A 다. 등급과 근거는 [ADR-0043](../Decisions/0043_release_verification_tiers.md)<!--r860753275525--> 이 갖는다.
 - 원격이 비어 있으면(첫 공개) 위 명령의 대응표가 없다 — 그때는 A 다.
 
-## 5. 보내기
+## 5. 1겹 검증 — 받은 그대로 이 장치에서 돈다
+
+**매 릴리스 돈다.** 가짜 홈 · 빈 가상환경에서 배포기 · 적용기 · `check_all` · 전체 시험을 돌리고, 끝에 실제 홈이 그대로인지 견준다.
+
+| 언제 | 받는 곳 | 명령 |
+|---|---|---|
+| 첫 공개 — 원격이 아직 비공개 | 스테이징 원격 | `python scripts/export_public.py --out <빈 폴더> --verify` |
+| 공개 뒤 — 원격이 곧 공개본 | `--push` 없이 내보낸 사본 | `python scripts/export_public.py --out <빈 폴더 A>` → `python scripts/export_public.py --out <빈 폴더 B> --verify --source <빈 폴더 A>\copy` |
+
+- 공개 뒤에 원격에서 받아 재면 이미 나간 뒤다 — 보내기 전 사본을 잰다. 정리가 결정적이라 다시 내보내면 같은 SHA 가 나간다.
+- 결과는 관문과 같은 꼴(통과 · 실패)로 찍고, 단계마다 로그를 `<빈 폴더>\verify\logs\` 에 남긴다.
+- 빈 가상환경에는 설치 안내의 필수 Python 패키지만 깐다 — 안내와 도구가 갈리면 시험이 잡는다.
+- 설치 안내의 «최초 1회 견본 복사»(`local.config.example.yaml` → `local.config.yaml`)를 밟는다 — 안 밟으면 Codex 가 기본값(꺼짐)으로 빠진다.
+- MCP 등록은 건너뛴다 — 그 장치의 Claude 설정을 쓰기 때문이다.
+- A 등급이면 이어서 Mac 회차를 밟는다 — 위 «등급 판정» 절.
+
+## 6. 보내기
 
 ```powershell
 python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
@@ -109,6 +125,8 @@ python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
 - 공개용 원격을 «공개» 로 바꾸는 것은 도구가 하지 않는다 — 사람이 그 자리에서 정한다.
 
 ## 변경이력
+
+- **2026-10-27 (3차)** — §5 «1겹 검증» 을 더했다 — `--verify` 와 `--source`(공개 뒤에는 보내기 전 사본을 잰다). 보내기는 §6 이 됐다. 경위: [Phase 6](../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219-->
 
 - **2026-10-27 (2차)** — §4 «등급 판정» 을 더했다 — 운영체제 갈림길이 바뀐 릴리스는 Mac 회차를 거친다([ADR-0043](../Decisions/0043_release_verification_tiers.md)<!--r860753275525-->). 보내기는 §5 가 됐다. 바뀐 경로 명령은 차례 18 의 공개본으로 돌려 원본 `01b4670c` 로 풀리는 것을 봤다.
 

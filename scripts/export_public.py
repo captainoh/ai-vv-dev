@@ -541,6 +541,135 @@ def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: s
     return Gate("공개 전 검토", True, f"후보 {len(cands)} 모두 판정됨")
 
 
+# ── 1겹 검증 — 받은 그대로 이 장치에서 돈다 ([SDD_deploy §14.7]<!--r153899241775--> · ADR-0043) ──────
+VERIFY_DIR = "verify"              # 출력 폴더 안의 검증 자리 — 작업공간 · 가짜 홈 · 가상환경
+# 설치 안내([install §1]<!--r614660224842-->)의 필수 Python 패키지 — 시험이 안내와 맞춘다. 빈 가상환경에는 이것만 깐다
+REQUIRED_PY = ("pyyaml", "pytest")
+# 배포기가 «설치됨» 으로 감지하는 CLI 홈 — 실제 홈에 있으면 가짜 홈에 빈 폴더로만 만든다
+CLI_HOMES = (".claude", ".codex", ".gemini/config/plugins")
+# 배포기 · 적용기가 실제 홈에서 쓰는 자리 — 검증 전후로 견준다
+WATCH = (".claude/settings.json", ".claude/CLAUDE.md", ".claude/output-styles",
+         ".codex/AGENTS.md", ".codex/skills", ".codex/agents", ".codex/hooks.json",
+         ".gemini/GEMINI.md", ".gemini/config/plugins", ".gemini/config/hooks.json")
+
+
+def verify_env(home: Path) -> dict[str, str]:
+    """홈을 가짜 홈으로 돌린 환경 — Windows 는 `USERPROFILE`, macOS · Linux 의 pwsh 는 `HOME` 을 읽는다."""
+    env = dict(os.environ)
+    env["USERPROFILE"] = env["HOME"] = str(home)
+    return env
+
+
+def mirror_cli_homes(real: Path, fake: Path) -> list[str]:
+    """실제 홈에 있는 CLI 홈만 가짜 홈에 «빈 폴더» 로 만든다 — 그 CLI 를 쓰는 사람을 흉내 낸다.
+
+    🔴 내용은 옮기지 않는다 — 옮기면 «받은 그대로» 가 아니라 이 장치의 설정 위에서 재게 된다.
+    """
+    made = []
+    for rel in CLI_HOMES:
+        if (real / rel).is_dir():
+            (fake / rel).mkdir(parents=True, exist_ok=True)
+            made.append(rel)
+    return made
+
+
+def home_snapshot(home: Path) -> dict[str, str]:
+    """배포기 · 적용기가 쓰는 자리의 지문 — 파일은 내용 해시, 폴더는 바로 아래 이름 목록."""
+    snap: dict[str, str] = {}
+    for rel in WATCH:
+        p = home / rel
+        if p.is_file():
+            snap[rel] = "f " + hashlib.sha256(p.read_bytes()).hexdigest()
+        elif p.is_dir():
+            snap[rel] = "d " + "|".join(sorted(x.name for x in p.iterdir()))
+        else:
+            snap[rel] = "-"
+    return snap
+
+
+def prepare_clone(clone: Path) -> bool:
+    """설치 안내([install §2]<!--r823653478601-->)의 «최초 1회» — 견본 설정을 장치 설정으로 복사한다. 이미 있으면 덮지 않는다.
+
+    🔴 안 밟으면 선언의 기본값으로 돈다 — Codex 가 꺼진 채라 그쪽 배포(변환 · hook)를 못 잰다(2026-10-27 첫 실행).
+    """
+    dst = clone / "local.config.yaml"
+    if dst.exists():
+        return False
+    dst.write_bytes((clone / "local.config.example.yaml").read_bytes())
+    return True
+
+
+def pwsh_cmd(script: Path, *args: str) -> list[str]:
+    """pwsh 를 UTF-8 출력으로 부른다 — 한국어 Windows 의 콘솔 기본(cp949)이면 로그의 한글이 깨진다."""
+    quoted = "'" + str(script).replace("'", "''") + "'"
+    return ["pwsh", "-NoProfile", "-Command",
+            f"[Console]::OutputEncoding = [Text.Encoding]::UTF8; & {quoted} {' '.join(args)}".rstrip()]
+
+
+def _venv_python(venv: Path) -> Path:
+    win = venv / "Scripts" / "python.exe"
+    return win if win.exists() else venv / "bin" / "python"
+
+
+def clone_name(rules: Rules, source: str) -> str:
+    """검증 clone 의 폴더 이름 — 공개 저장소 이름이 있으면 그것, 없으면 받는 곳의 이름."""
+    return Path((rules.remote or source).rstrip("/\\")).name.removesuffix(".git")
+
+
+def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
+    """받은 그대로를 격리 폴더 · 빈 가상환경에서 설치 · 적용 · 검사 · 시험한다([SR-139]<!--r473781334833-->).
+
+    받는 곳은 `source`(보내기 전 정리 사본 등) · 없으면 공개용 원격이다.
+    🔴 공개 «뒤» 에는 원격이 곧 공개본이라, 원격에서 받아 재면 «보내기 전 검증» 이 아니다 —
+       그때는 `--push` 없이 내보낸 사본(`<out>/copy`)을 잰다. 정리가 결정적이라 다시 내보내면 같은 SHA 가 나간다.
+    🔴 실제 홈은 건드리지 않는다 — 하위 명령은 가짜 홈 환경으로 돌고, 끝에 실제 홈의 지문을 견준다.
+    🔴 MCP 등록은 건너뛴다(`-SkipMcp`) — `claude mcp add` 는 그 장치의 Claude 설정을 쓴다.
+    """
+    src = source or rules.remote
+    if not src:
+        raise SystemExit("[export_public] 받을 곳이 없다 — --source 를 주거나 장치 설정에 public_export.remote 를 적는다")
+    base = out / VERIFY_DIR
+    ws, home, venv = base / "ws", base / "home", base / "venv"
+    clone = ws / clone_name(rules, src)
+    ws.mkdir(parents=True, exist_ok=True)
+    home.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "clone", "--quiet", src, str(clone)], check=True, capture_output=True)
+    prepare_clone(clone)
+    real = Path.home()
+    before = home_snapshot(real)
+    mirror_cli_homes(real, home)
+    env = verify_env(home)
+    logs = base / "logs"
+    logs.mkdir(exist_ok=True)
+
+    def step(name: str, cmd: list[str], cwd: Path) -> Gate:
+        r = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", stdin=subprocess.DEVNULL)
+        log = logs / f"{len(list(logs.iterdir())) + 1:02d}_{name}.txt"
+        _write(log, f"$ {' '.join(cmd)}\n\n{r.stdout}\n{r.stderr}")
+        return Gate(name, r.returncode == 0, f"exit {r.returncode} — {log}")
+
+    install, boot = clone / "install" / "install.ps1", clone / "install" / "bootstrap_profile.ps1"
+    root_arg = "-WorkspaceRoot '" + str(ws).replace("'", "''") + "'"
+    gates = [
+        step("설치", pwsh_cmd(install), clone),
+        step("설치 확인", pwsh_cmd(install, "-Validate"), clone),
+        step("적용", pwsh_cmd(boot, root_arg, "-SkipMcp"), clone),
+        step("적용 확인", pwsh_cmd(boot, root_arg, "-Validate"), clone),
+    ]
+    subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, capture_output=True)
+    vpy = str(_venv_python(venv))
+    gates.append(step("패키지", [vpy, "-m", "pip", "install", "--quiet", *REQUIRED_PY], clone))
+    gates.append(step("검사", [vpy, "-X", "utf8", "scripts/check_all.py", "--root", "."], clone))
+    gates.append(step("시험", [vpy, "-X", "utf8", "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
+                      clone))
+    after = home_snapshot(real)
+    moved = [rel for rel in WATCH if before[rel] != after[rel]]
+    gates.append(Gate("실제 홈 그대로", not moved,
+                      "바뀐 자리: " + ", ".join(moved) if moved else f"닿는 자리 {len(WATCH)}곳이 그대로다"))
+    return gates
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표 · 관문 · 이어짐 · 보내기")
     ap.add_argument("--repo", type=Path, default=HERE.parent, help="작업 저장소(기본: 이 도구의 저장소)")
@@ -548,6 +677,10 @@ def main() -> int:
     ap.add_argument("--config", type=Path, default=None, help="장치 설정(기본: <repo>/local.config.yaml)")
     ap.add_argument("--push", action="store_true", help="관문을 다 지나면 공개용 원격에 보낸다")
     ap.add_argument("--no-self", action="store_true", help="공개본 자체 관문을 건너뛴다 — 그러면 보내지 않는다")
+    ap.add_argument("--verify", action="store_true",
+                    help="내보내지 않고 1겹 검증만 — 받은 그대로를 가짜 홈 · 빈 가상환경에서 설치 · 적용 · 검사 · 시험")
+    ap.add_argument("--source", default=None,
+                    help="--verify 가 받을 곳(기본: 공개용 원격) — 공개 뒤에는 --push 없이 내보낸 <out>/copy 를 준다")
     a = ap.parse_args()
     repo = a.repo.resolve()
     out = a.out.resolve()
@@ -555,6 +688,12 @@ def main() -> int:
         raise SystemExit("[export_public] --out 은 저장소 «밖» 이어야 한다 — 사본이 작업 트리에 섞인다")
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"[export_public] {out} 가 비어 있지 않다 — 빈 폴더를 준다")
+    if a.verify:
+        gates = verify(load_rules(a.config or repo / "local.config.yaml"), out, a.source)
+        for g in gates:
+            print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
+        print("[export_public] 1겹 검증 " + ("통과" if all(g.ok for g in gates) else "실패 — 로그를 본다"))
+        return 0 if all(g.ok for g in gates) else 1
     dirty = _git("status", "--porcelain", cwd=repo)
     if dirty.strip():
         print("[export_public] 작업 트리의 미커밋 변경은 사본에 담기지 않는다 — 커밋된 main 만 나간다")

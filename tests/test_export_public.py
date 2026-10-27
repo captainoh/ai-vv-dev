@@ -490,5 +490,80 @@ def _git_ok(cwd: Path, *args: str) -> bool:
     return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True).returncode == 0
 
 
+class TestVerify(unittest.TestCase):
+    """1겹 검증 `--verify` — 받은 그대로 이 장치에서 돈다([SDD_deploy §14.7]<!--r153899241775--> · Phase 6).
+
+    🔴 실제 배포기 · 적용기는 여기서 돌리지 않는다 — 시험이 이 저장소나 실제 홈에 무엇을 쓰면 안 된다.
+       여기서 굳히는 것은 «격리» 의 부품이다. 실제 스테이징으로 한 번 도는 것은 public_release 차례 19 의 3 이 잰다.
+    """
+
+    def test_home_is_redirected_for_both_platforms(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = E.verify_env(Path(d))
+            self.assertEqual(env["USERPROFILE"], d)   # Windows 의 배포기 · 적용기가 읽는다
+            self.assertEqual(env["HOME"], d)          # macOS · Linux 의 pwsh 가 읽는다
+            self.assertIn("PATH", env)
+
+    def test_cli_skeleton_mirrors_only_what_exists_and_copies_no_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            real, fake = Path(d) / "real", Path(d) / "fake"
+            (real / ".codex").mkdir(parents=True)
+            (real / ".codex" / "AGENTS.md").write_text("개인 지침", encoding="utf-8")
+            fake.mkdir()
+            made = E.mirror_cli_homes(real, fake)
+            self.assertIn(".codex", made)
+            self.assertTrue((fake / ".codex").is_dir())
+            self.assertEqual(list((fake / ".codex").iterdir()), [])          # 뼈대만 — 내용은 옮기지 않는다
+            self.assertFalse((fake / ".gemini" / "config" / "plugins").exists())   # 실제 홈에 없으면 안 만든다
+
+    def test_real_home_fingerprint_moves_only_when_touched(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            (home / ".claude").mkdir()
+            (home / ".claude" / "settings.json").write_text("{}", encoding="utf-8")
+            before = E.home_snapshot(home)
+            self.assertEqual(before, E.home_snapshot(home))                  # 손대지 않으면 같다
+            (home / ".claude" / "settings.json").write_text('{"x": 1}', encoding="utf-8")
+            self.assertNotEqual(before, E.home_snapshot(home))               # 배포기 · 적용기가 쓰는 자리가 바뀌면 다르다
+
+    def test_required_packages_are_in_the_install_guide(self):
+        """도구가 빈 가상환경에 까는 것과 설치 안내가 적은 것이 갈리지 않는다 — 갈리면 받은 사람이 못 깐다."""
+        guide = (Path(__file__).resolve().parent.parent / "documents" / "Guide" / "install.md").read_text(
+            encoding="utf-8").lower()
+        for pkg in E.REQUIRED_PY:
+            self.assertIn(pkg.lower(), guide, pkg)
+
+    def test_verify_needs_a_source(self):
+        with tempfile.TemporaryDirectory() as d:
+            rules = E.Rules(noreply=NOREPLY, emails=[], replace=[])        # 공개용 원격도 --source 도 없다
+            with self.assertRaises(SystemExit):
+                E.verify(rules, Path(d) / "out")
+
+    def test_clone_follows_the_install_guides_first_step(self):
+        """설치 안내가 «최초 1회» 시키는 견본 복사를 밟는다 — 안 밟으면 Codex 가 기본값(꺼짐)으로 빠져 그쪽 배포를 못 잰다."""
+        with tempfile.TemporaryDirectory() as d:
+            clone = Path(d)
+            (clone / "local.config.example.yaml").write_text("clis:\n  codex:\n    enabled: true\n", encoding="utf-8")
+            self.assertTrue(E.prepare_clone(clone))
+            self.assertIn("enabled: true", (clone / "local.config.yaml").read_text(encoding="utf-8"))
+            (clone / "local.config.yaml").write_text("# 사람이 고친 것\n", encoding="utf-8")
+            self.assertFalse(E.prepare_clone(clone))                                   # 이미 있으면 덮지 않는다
+            self.assertEqual((clone / "local.config.yaml").read_text(encoding="utf-8"), "# 사람이 고친 것\n")
+
+    def test_pwsh_steps_log_in_utf8(self):
+        """🔴 한국어 Windows 의 콘솔 기본(cp949)으로 찍히면 로그의 한글이 깨진다(2026-10-27 첫 실행)."""
+        cmd = E.pwsh_cmd(Path("C:/x/it's/install.ps1"), "-Validate")
+        self.assertEqual(cmd[:3], ["pwsh", "-NoProfile", "-Command"])
+        self.assertIn("[Console]::OutputEncoding", cmd[3])
+        self.assertIn("'C:/x/it''s/install.ps1' -Validate", cmd[3].replace("\\", "/"))   # 작은따옴표는 겹쳐 쓴다
+
+    def test_clone_is_named_after_the_public_repo(self):
+        """🔴 공개 뒤에는 원격이 아니라 «보내기 전 사본»(`<out>/copy`)을 잰다 — 그래도 폴더 이름은 공개 저장소 이름이다."""
+        rules = E.Rules(noreply=NOREPLY, emails=[], replace=[], remote="https://example.com/o/ai-vv-dev.git")
+        self.assertEqual(E.clone_name(rules, "C:/tmp/out/copy"), "ai-vv-dev")
+        self.assertEqual(E.clone_name(E.Rules(noreply=NOREPLY, emails=[], replace=[]), "C:/tmp/x/my-repo.git"),
+                         "my-repo")
+
+
 if __name__ == "__main__":
     unittest.main()

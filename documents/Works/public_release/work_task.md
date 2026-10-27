@@ -114,7 +114,7 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 | 0 | 결정 기록 — ADR · 계획서 결정 22 · 내보내기 안내의 «등급 판정» · 설계 `SDD_deploy §14.7` | 작업 저장소 | 끝 — 설계는 검토 · 승인(표면 검토 지적 0) |
 | 1 | 찾은 결함 — 설치 안내에 `PyYAML` · `pytest` · 알려진 한계에 «hook 의 `python` 명령» | Windows | 끝 |
 | 2 | `0.public_workspace` + clone · 빈 가상환경으로 `check_all` · 전체 시험(V8 · V9) | Windows | 끝 — 아래 |
-| 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 아직 |
+| 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 끝 — [Phase 6](../../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219--> · 설계 한 줄 검토 · 승인 |
 | 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | 아직 |
 | 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 아직 |
 | 6 | Mac 회차 — 갈림길 넷 · GitHub 원본 plugin · zsh 안내 · Mac 기본 `python3` 로 시험 | Mac mini | 아직 |
@@ -127,6 +127,9 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
   - 안내대로 `pyyaml` · `pytest` 만 깐 뒤: `check_all` **exit 0** · 전체 시험 **2185 통과** · 31 건너뜀 · 1 xfailed.
   - 건너뜀 31 의 사유: 정리 도구(`git-filter-repo`)가 없다 25 — 내는 사람만 쓴다 · 아직 배포 · 적용 전이다 5 — 3 이 그 자리다 · 이름 고정 시험 1 — 작업 저장소에서도 건너뛴다.
   - `check_all` 은 하위 단계를 `sys.executable` 로 부른다 — 가상환경 밖 Python 이 끼지 않는다.
+- 3 — `--verify` 를 만들어 스테이징 `8ca6ba40` 으로 돌렸다: 가짜 홈에서 설치 · 확인 · 적용 · 확인 · 빈 가상환경 패키지 · `check_all` · 전체 시험(2190 통과) · 실제 홈 10곳 그대로 — 여덟 관문 통과(V10).
+  - 첫 실행이 드러낸 둘 — 설치 안내의 «최초 1회 견본 복사» 를 안 밟아 Codex 가 빠졌다 · pwsh 로그의 한글이 깨졌다. 둘 다 고쳐 다시 돌렸다.
+  - 공개 뒤에는 원격이 곧 공개본이라 `--source` 로 «보내기 전 사본» 을 잰다 — 설계 `SDD_deploy §14.7` 에 한 줄(검토 · 승인).
 
 ## 사전 실험 기록 (2026-10-24)
 

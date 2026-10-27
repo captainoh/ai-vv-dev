@@ -1,20 +1,20 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "ai-vv-dev",
-  "description": "Personal cross-CLI skill/agent marketplace. The repository root is the plugin root (skills/, agents/, commands/ live here).",
+  "description": "Marketplace for ai-vv-dev. The repository root is the plugin root (skills/, agents/, commands/, hooks/ live here).",
   "owner": {
     "name": "captainoh"
   },
   "plugins": [
     {
       "name": "ai-vv-dev",
-      "description": "Personal skills, agents, and commands synced across AI CLIs. Installed in Claude Code as a plugin for native version management.",
+      "description": "A documentation system, skills, hooks, and agents for human-AI collaboration through a V&V process. Installed in Claude Code as a plugin for native version management.",
       "author": {
         "name": "captainoh"
       },
       "category": "productivity",
       "source": "./",
-      "homepage": "https://github.com/captainoh/ai_agent_skills"
+      "homepage": "https://github.com/captainoh/ai-vv-dev"
     }
   ]
 }

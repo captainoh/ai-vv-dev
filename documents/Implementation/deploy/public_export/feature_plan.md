@@ -17,7 +17,7 @@ source:
 | **상위** | [`../../../SDD/010_SDD_deploy.md`](../../../SDD/010_SDD_deploy.md)<!--r993724034032--> — [DD-TM-07]<!--r284570143940--> 내보내기 · [DD-TM-08]<!--r461320478885--> 공개 전 검토 |
 | **진척** | [feature_task.md](feature_task.md)<!--r304744922481--> |
 | **경위** | [public_release 계획서](../../../Works/public_release/work_plan.md)<!--r213213563302--> 의 Phase E · 차례 17 |
-| **대상** | `scripts/export_public.py`(새) · `tests/test_export_public.py`(새) · `.gitleaks.toml`(새) · `LICENSE`(새) · `README.md` |
+| **대상** | `scripts/export_public.py`(새) · `tests/test_export_public.py`(새) · `.gitleaks.toml`(새) · `LICENSE`(새) · `README.md` · `Guide/support_and_limits.md`(새) |
 | **작성자** | Claude Opus 5.5 |
 
 ---
@@ -32,7 +32,7 @@ source:
 | 2 | 사본 · 정리 · 대응표 | 차례 1 ~ 3 — 사본 뜨기 · 정리(메일 대응 · 문자열 치환 · «안 냄» 등급과 지난 경로 빼기) · 대응표 | `scripts/export_public.py` · 장치 설정 `public_export:` 구역 |
 | 3 | 관문 · 이어짐 · 보내기 | 차례 4 · 6 · 7 — 관문 넷 · 앞선 공개본이 조상인지 · `--push`(`main` 과 `history-map`) · `--verify`(1겹 검증) | 같은 도구 · `.gitleaks.toml` |
 | 4 | 공개 전 검토 | 차례 5 — 후보 고르기 · 보고서 · 판정 쌓기 · `--push` 앞의 문 | 같은 도구 · `Guide/` 의 판독 절차 · 비밀 폴더의 `public_review/` |
-| 5 | 받는 사람의 문서 | `LICENSE`(MIT · 결정 2) · `README.md` 의 첫 줄 · 지원 범위 · 대응표 찾는 법 · 알려진 한계 · `local.config.example.yaml` 의 `public_export:` 견본 | `LICENSE` · `README.md` · 견본 설정 |
+| 5 | 받는 사람의 문서 | `LICENSE`(MIT · 결정 2) · `README.md` 를 규칙([체계 §4.12.2]<!--r242670707620-->)대로 다시 쓴다(첫 줄 · Quick Start · 링크) · 지원 범위 · 알려진 한계 · 대응표 찾는 법은 새 `Guide/` 문서에 · `local.config.example.yaml` 의 `public_export:` 견본 · 옛 저장소 주소(plugin 선언 · 설치 안내) | `LICENSE` · `README.md` · `Guide/support_and_limits.md` · 견본 설정 |
 | 6 | 1겹 검증 | `--verify` — 스테이징 원격을 새로 받아 격리 폴더에서 배포기 · 적용기 · `check_all` · 시험([SDD_deploy §14.7]<!--r153899241775-->) · 스테이징(public_release 차례 18) 뒤 | 같은 도구 |
 
 - **차례를 이렇게 나눈 까닭**: 2 가 없으면 3 · 4 가 잴 사본이 없다. 4 는 3 의 관문과 따로 시험할 수 있어 뗐다.
@@ -50,6 +50,7 @@ source:
 | 뺄 경로를 **이력 전체의 경로**에서 모은다 — 끝에 남은 파일만이 아니다 | 끝에서 지운 비밀 문서도 옛 커밋에 남는다. 표에 없는 등급은 «안 냄» 으로 읽는다(2026-10-27 · Phase 2) | 이 Feature |
 | 메일 대응에 **이름도** 적는다 — 장치 설정 `name:` 하나로 모은다 | 주소만 바꾸면 이름 칸에 장치 사용자명 · 메일 앞머리가 남는다(2026-10-27 연습 정리 · 이름 넷 중 셋) | 이 Feature |
 | 사본은 `--single-branch --no-tags` 로 뜨고 합류 커밋도 지우지 않는다(`--prune-degenerate never`) | 내보내는 ref 는 `main` 하나다 · 커밋 수가 작업 저장소와 같아야 대응표가 빠짐없다(2026-10-27 · Phase 2) | 이 Feature |
+| 지원 범위 · 알려진 한계 · 대응표 찾는 법은 `README` 가 아니라 **`Guide/` 새 문서**에 두고 `README` 는 링크만 건다 | 루트 `README` 는 검사망 밖이라 사실을 두면 조용히 낡는다([체계 §4.12.2]<!--r242670707620-->) — 2026-10-27 에 링크 59개 중 10개가 이미 깨져 있었다 | 이 Feature · 공개본 작업 계획의 «`README` 에 적는다» 를 이 자리로 읽는다 |
 
 ## 3. 검증 방법
 
@@ -66,6 +67,8 @@ source:
 | 9 | 공개본 자체 | 사본 끝에서 `check_all` 오류가 늘지 않는다 |
 
 ## 변경이력
+
+- **2026-10-27 (12차)** — [Phase 5](feature_task/phase_05.md)<!--r301014510450--> 를 열고 닫았다 — `LICENSE` · `README` 다시 쓰기 · 새 `Guide/support_and_limits.md` · 견본 설정 · 옛 저장소 주소. 지원 범위 · 한계 · 대응표 찾는 법은 `README` 대신 `Guide/` 에 두었다(§2 — 루트 `README` 규칙). 다음은 Phase 6(스테이징 뒤).
 
 - **2026-10-27 (11차)** — [Phase 4](feature_task/phase_04.md)<!--r710306170149--> 를 닫았다 — 공개 전 검토 관문이 실제 저장소에서 통과(판정 29). 다음은 결정 11(이름) 뒤 Phase 5.
 

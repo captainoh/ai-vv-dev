@@ -113,8 +113,8 @@ pip3 install python-pptx
 ## 2. 스킬·에이전트·명령 배포 [install §2]<!--t823653478601-->
 
 ```powershell
-git clone https://github.com/captainoh/ai_agent_skills.git
-cd ai_agent_skills
+git clone https://github.com/captainoh/ai-vv-dev.git
+cd ai-vv-dev
 
 Copy-Item .\local.config.example.yaml .\local.config.yaml   # 🔴 최초 1회 — 장치별 설정
 pwsh install/install.ps1 -DryRun     # 변경 없이 계획만
@@ -186,7 +186,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 /plugin install ai-vv-dev
 ```
 
-- `<repo-경로>` 는 clone 한 실제 경로로 바꾼다(예: `D:\AI_WorkSpace\ai_agent_skills`)
+- `<repo-경로>` 는 clone 한 실제 경로로 바꾼다(예: `D:\AI_WorkSpace\ai-vv-dev`)
 - Claude 의 skills·agents·commands 는 **플러그인 번들로 로드**되므로 `~/.claude/` 에 junction 을 만들지 않는다(중복 로드 방지)
 - `install.ps1` 은 Claude 에 대해 **`CLAUDE.md` merge-block 만** 수행한다
 - 이후 편집·신규 추가는 **`/reload-plugins`** 만으로 반영된다 → [workflow.md](workflow.md)<!--r812776368279-->
@@ -271,6 +271,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — clone 주소와 폴더 예시를 공개 저장소 `ai-vv-dev` 로 바꿨다(public_export [Phase 5](../Implementation/deploy/public_export/feature_task/phase_05.md)<!--r301014510450-->). 옛 이름 `ai_agent_skills` 는 작업 저장소의 이름이다 — 어느 이름으로 clone 해도 된다([지원 범위와 한계](support_and_limits.md)<!--r925536952542-->).
 
 - **2026-10-27** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 

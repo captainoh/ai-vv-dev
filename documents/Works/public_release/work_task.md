@@ -10,9 +10,9 @@ tag: t917204758454
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 17. Phase E — 내보내기 도구 · `LICENSE` · `README` |
-| **다음 작업** | 결정 11(plugin 이름)을 다시 묻는다 → 새 Feature `deploy/public_export` 를 열고 앞 Phase 가 사슬을 세운다 |
-| **차단 요소** | 결정 11 — plugin 이름을 저장소 이름에 맞출지 |
+| **현재 단계** | 17 끝(Phase E 의 Phase 1 ~ 5) → 18. 비공개 스테이징 |
+| **다음 작업** | 새 clone 에서 드러난 어긋남 넷을 고친다(차례 19 전 · 사용자 결정) · 차례 18 — GitHub 에 `ai-vv-dev` 를 비공개로 만든다 |
+| **차단 요소** | 차례 18 — 저장소를 만들기 전에 사용자에게 묻는다 |
 
 ---
 
@@ -36,7 +36,7 @@ tag: t917204758454
 | 14 | Phase F — 비밀 등급(시험 먼저) | 끝 (2026-10-26 · 설계 고침 승인 · `76707386`) — [doc_checker Phase 259](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_259.md)<!--r484349260259--> · [gen_tags Phase 52](../../Implementation/tag_tool/gen_tags/feature_task/phase_52.md)<!--r154996222036--> |
 | 15 | 판 올림 — 비밀 등급 판 | 끝 (2026-10-26 · 승인 · `4a4e6ff7`) — [변경로그](../../documentation_system/Changelog/change_log_2026-10-26_v8.262_secret_grades.md)<!--r178745826855--> |
 | 16 | 사업 문서 셋과 부록 A 를 `level_2` 로 옮긴다 | 끝 (2026-10-27 · 승인) — 판은 올리지 않는다(아래 변경이력 2026-10-26 3차) |
-| 17 | Phase E — 내보내기 도구 · `LICENSE` · `README` | 진행 중(2026-10-27 계획 승인) — [public_export 계획서](../../Implementation/deploy/public_export/feature_plan.md)<!--r842516628623--> · 결정 11 이행은 아래 절 |
+| 17 | Phase E — 내보내기 도구 · `LICENSE` · `README` | 끝 (2026-10-27 · Phase 1 ~ 5) — [public_export 계획서](../../Implementation/deploy/public_export/feature_plan.md)<!--r842516628623--> · Phase 6(`--verify`)은 차례 18 뒤 · 결정 11 이행은 아래 절 |
 | 18 | 비공개 스테이징 — `ai-vv-dev` 를 비공개로 만들고 push | 아직 |
 | 19 | 공개 전 검증 — 깨끗한 환경 두 겹(V8 ~ V13 · V15) | 아직 |
 | 20 | 공개 전환 — 그 자리에서 다시 묻는다 | 아직 |
@@ -125,6 +125,8 @@ tag: t917204758454
   - 그 셋을 가리키는 참조(완료 색인 행 · 사전)는 내보낼 때 글자만 남긴다.
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — 차례 17 을 마쳤다 — 내보내기 도구 · 관문 · 공개 전 검토 · 받는 사람의 문서([Phase 5](../../Implementation/deploy/public_export/feature_task/phase_05.md)<!--r301014510450-->). 지원 범위 · 알려진 한계는 계획서 차례 19 의 «`README` 에 적는다» 대신 `Guide/support_and_limits.md` 에 두고 `README` 가 링크한다 — 루트 `README` 규칙(체계 `§4.12.2`).
 
 - **2026-10-27** — 차례 16 을 마쳤다(사용자 승인). 함께 받은 결정 셋:
   `templates.md` 에 정책 문서 본보기를 넣지 않는다 — 규격(체계 `§2.5`)이 표 꼴을 갖고 실물도 하나 있다.

@@ -1,0 +1,79 @@
+---
+type: guide
+updated: 2026-10-27
+status: reviewed
+tag: t925536952542
+source:
+  - install/install.sh
+  - install/bootstrap_profile.ps1
+  - install/sync_all.ps1
+  - scripts/export_public.py
+---
+
+# 지원 범위와 알려진 한계 — 공개본을 받았다면
+
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **이 문서가 답하는 것** | *"어디서 도나"* · *"알고 쓰면 되는 어긋남은 무엇인가"* · *"문서 속 커밋 번호를 어떻게 푸나"* |
+| **답하지 않는 것** | 설치 절차([install](install.md)<!--r701349874799-->) · 무엇은 하지 않나(경계 — [SyRS §3 경계](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md)<!--r704091834133-->) |
+| **독자** | 공개 저장소 `ai-vv-dev` 를 처음 받은 사람 |
+| **작성자** | Claude Opus 5.5 |
+
+---
+
+## 1. 지원 범위
+
+| 무엇 | 범위 | 근거 |
+|---|---|---|
+| AI CLI | Claude Code · Antigravity · Codex — skill · agent · 명령을 셋 모두에 배포한다 | [실구동 결과 2026-06-14](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
+| CLI 마다 다른 것 | 프로필 적용 · MCP 자동 등록은 Claude Code 만이다 | [install §4.2]<!--r434246425512--> |
+| 운영체제 | Windows — 주 개발 장치 · macOS — 배포기 실측 · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
+| 실행 도구 | PowerShell 7 · Python 3 · Git — 판(버전)과 설치 명령은 설치 안내가 갖는다 | [install §1]<!--r614660224842--> |
+| 문서 언어 | 이 저장소의 문서는 한국어다 · 채택한 project 는 본문 언어를 따로 정할 수 있다 | [`doc-language`](../../skills/doc-language/SKILL.md) |
+
+## 2. 알려진 한계 — 실패가 아니라 알고 쓰는 것
+
+| 무엇 | 어떻게 보이나 | 어떻게 하나 |
+|---|---|---|
+| 완료 메시지 | `bootstrap_profile.ps1` · `sync_all.ps1` 이 끝에 «커밋·푸시는 사용자가 직접 수행» 을 찍는다 | 만든 사람의 운용 문구가 남은 것이다 — 동작에는 영향이 없다 |
+| bash 배포기 | `install.sh` 는 `copy` · `copy-file` 방식을 다루지 못하고, `transform`(agent → Codex TOML 변환)은 건너뛴다 | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
+| 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다 |
+| 문서 속 커밋 번호 | 계획서 · 변경이력이 적은 8자리 번호가 공개본 이력에 없다 | 아래 «문서 속 커밋 번호» 절의 대응표로 푼다 |
+| 개발 기록 | `Works/` · `Analysis/` · `Decisions/` 에 버린 대안과 그때의 사실이 그대로 있다 | 「지금 어떻게 하나」는 `Guide/` 가 갖는다 — 기록을 절차로 읽지 않는다 |
+
+## 3. 문서 속 커밋 번호 — 대응표로 푼다
+
+공개본은 작업 저장소의 이력을 정리해 다시 쓴 것이라 커밋 번호(SHA)가 모두 바뀌었다.
+문서는 옛 번호로 적혀 있다.
+옛 번호와 새 번호의 대응표가 `history-map` 가지의 `commit_map.tsv` 에 있다.
+
+```powershell
+git fetch origin history-map
+git show FETCH_HEAD:commit_map.tsv | Select-String '^8d6f339f'
+```
+
+```bash
+git fetch origin history-map
+git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
+```
+
+- 한 줄이 «옛 SHA · 탭 · 새 SHA» 다. 문서의 8자리 번호는 옛 SHA 의 앞부분이다.
+- 나온 새 SHA 로 `git show <새 SHA>` 하면 그 커밋이 나온다.
+- 정리할 때 커밋을 지우지 않았다 — 옛 커밋마다 새 커밋이 하나 있다.
+- 작업 저장소에서는 필요 없다 — 문서의 번호가 그대로 있다.
+
+## 변경이력
+
+- **2026-10-27** — 신설(public_export Phase 5). 루트 `README` 가 사실을 담지 않도록 지원 범위 · 한계 · 대응표 찾는 법을 여기 모았다. 경위: [Phase 5](../Implementation/deploy/public_export/feature_task/phase_05.md)<!--r301014510450-->
+
+## 용어 요약표
+
+| 용어 | 쉬운 설명 |
+|---|---|
+| 공개본 | 작업 저장소에서 개인 정보와 «안 냄» 등급을 뺀 사본 — 저장소 `ai-vv-dev` |
+| 작업 저장소 | 만든 사람이 실제로 고치는 저장소 — 공개본은 여기서 내보낸다 |
+| 대응표(commit-map) | 이력을 다시 쓸 때 나온 «옛 SHA → 새 SHA» 표 |
+| `history-map` | 대응표 한 파일만 담은 가지 — `main` 과 이력이 따로다 |
+| 배포기 | skill · agent · 명령을 CLI 의 경로에 놓는 스크립트(`install.ps1`) |
+| 프로필 적용 | 작업 원칙 · 출력 스타일 · 설정 · MCP 를 새 장치에 되살리는 일(`bootstrap_profile.ps1`) |

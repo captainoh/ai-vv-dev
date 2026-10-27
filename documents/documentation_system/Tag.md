@@ -147,7 +147,7 @@ tag: t185390181258
 | 180_harness_port | `522656490288` |  |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | (파일) | 2 |
 | 190_doc_plain_ref | `848721078554` |  |  | 수동 | [190_doc_plain_ref.md](../SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | (파일) | 3 |
 | 200_source_plain_ref | `156369407223` |  |  | 수동 | [200_source_plain_ref.md](../SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | (파일) | 1 |
-| 2026-06-14 | `257430676829` |  |  | 수동 | [2026-06-14.md](../Integration_Test/results/2026-06-14.md) | (파일) | 4 |
+| 2026-06-14 | `257430676829` |  |  | 수동 | [2026-06-14.md](../Integration_Test/results/2026-06-14.md) | (파일) | 5 |
 | 2026-07-28_doc-system | `931676317867` |  |  | 수동 | [2026-07-28_doc-system.md](../session_handoff/done/2026-07-28_doc-system.md) | (파일) | 0 |
 | 2026-07-29_doc-system | `825453428091` |  |  | 수동 | [2026-07-29_doc-system.md](../session_handoff/done/2026-07-29_doc-system.md) | (파일) | 0 |
 | 2026-07-31_hook-verification | `747151554137` |  |  | 수동 | [2026-07-31_hook-verification.md](../session_handoff/done/2026-07-31_hook-verification.md) | (파일) | 0 |
@@ -338,7 +338,7 @@ tag: t185390181258
 | DD-TM-04 | `633091377038` | DD-TM-04 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.7 배포본의 닻을 낮춘다 — (DD-TM-04) | 10 |
 | DD-TM-05 | `739298124456` | DD-TM-05 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.4.1 마커를 어떻게 알아보나 — 마커 밖은 바이트 그… | 18 |
 | DD-TM-06 | `216361529123` | DD-TM-06 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.3.1 Codex 에는 저장소마다 — 작업공간 층을 저… | 11 |
-| DD-TM-07 | `284570143940` | DD-TM-07 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14. 공개본 내보내기 — 정리한 사본을 비공개 스테이징에 … | 9 |
+| DD-TM-07 | `284570143940` | DD-TM-07 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14. 공개본 내보내기 — 정리한 사본을 비공개 스테이징에 … | 10 |
 | DD-TM-08 | `461320478885` | DD-TM-08 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 14.8 공개 전 비공개 요소 검토 —~ 이행 (DD-TM-… | 12 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 5 |
 | DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 19 |
@@ -798,7 +798,7 @@ tag: t185390181258
 | SyRS §1.1 규칙감시 | `867804687927` | SyRS | 규칙감시 | 자동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | 1.1 규칙 준수 감시 | 7 |
 | SyRS §1.2 | `546921900298` | SyRS |  | 자동 | [012_tag_dictionary.md](../SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md) | 1.2 문서 작성규칙 | 2 |
 | SyRS §2 품질 | `977011693146` | SyRS | 품질 | 자동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | 2. 품질 요구 — 어떻게 해야 하나 | 1 |
-| SyRS §3 경계 | `704091834133` | SyRS | 경계 | 자동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | 3. `boundary` — 하지 않는 것 | 11 |
+| SyRS §3 경계 | `704091834133` | SyRS | 경계 | 자동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | 3. `boundary` — 하지 않는 것 | 12 |
 | SyRS §4 미작성 | `467753448781` | SyRS | 미작성 | 자동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 4. 미작성 — 다음에 채울 것 | 5 |
 | SyRS §5 충족 | `530093231124` | SyRS | 충족 | 자동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | 5. 충족 현황 — 무엇이 남았나 | 4 |
 | SyRS §7 원천 | `605496512559` | SyRS | 원천 | 자동 | [070_sources.md](../SyRS/000_SyRS_ai_agent_skills/070_sources.md) | 7. 어디서 모았나 | 3 |
@@ -1685,7 +1685,7 @@ tag: t185390181258
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 9 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 24 |
-| feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 7 |
+| feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 9 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 11 |
 | feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 67 |
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](../Analysis/feature_plan_coverage.md) | (파일) | 7 |
@@ -1713,12 +1713,12 @@ tag: t185390181258
 | glossary | `181968203246` |  |  | 수동 | [glossary.md](../glossary.md) | (파일) | 4 |
 | hardcoding_audit | `239298267164` |  |  | 수동 | [hardcoding_audit.md](../Analysis/hardcoding_audit.md) | (파일) | 2 |
 | hooks 계획서 §3 | `122266629520` | hooks 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/hooks/feature_plan.md) | 3. 도입 순서 — 옛 Unit 계획서 §6.x | 1 |
-| install | `701349874799` |  |  | 수동 | [install.md](../Guide/install.md) | (파일) | 24 |
-| install §1 | `614660224842` | install |  | 자동 | [install.md](../Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 2 |
+| install | `701349874799` |  |  | 수동 | [install.md](../Guide/install.md) | (파일) | 25 |
+| install §1 | `614660224842` | install |  | 자동 | [install.md](../Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 5 |
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](../Guide/install.md) | 1.3 PowerShell 버전 주의 | 1 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](../Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 1 |
 | install §3 | `927160511843` | install |  | 자동 | [install.md](../Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 2 |
-| install §4.2 | `434246425512` | install |  | 자동 | [install.md](../Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 2 |
+| install §4.2 | `434246425512` | install |  | 자동 | [install.md](../Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 3 |
 | invocation_map | `888072314972` |  |  | 수동 | [invocation_map.md](../Guide/invocation_map.md) | (파일) | 4 |
 | invocation_map §1 | `579303303886` | invocation_map |  | 자동 | [invocation_map.md](../Guide/invocation_map.md) | 1. 네 경로 — 사람이 무엇을 하나 | 0 |
 | invocation_map §11 | `267838760493` | invocation_map |  | 자동 | [invocation_map.md](../Guide/invocation_map.md) | 11. 재현 방법 — 수치를 손으로 세지 않는다 | 1 |
@@ -1777,7 +1777,7 @@ tag: t185390181258
 | phase_04 | `677064495050` |  |  | 수동 | [phase_04.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_04.md) | (파일) | 3 |
 | phase_04 | `696179592744` |  |  | 수동 | [phase_04.md](../Implementation/tag_tool/gen_tags/feature_task/phase_04.md) | (파일) | 3 |
 | phase_04 | `705800297323` |  |  | 수동 | [phase_04.md](../Implementation/skills/repo_ops/feature_task/phase_04.md) | (파일) | 4 |
-| phase_04 | `710306170149` |  |  | 수동 | [phase_04.md](../Implementation/deploy/public_export/feature_task/phase_04.md) | (파일) | 6 |
+| phase_04 | `710306170149` |  |  | 수동 | [phase_04.md](../Implementation/deploy/public_export/feature_task/phase_04.md) | (파일) | 7 |
 | phase_04 | `719825251803` |  |  | 수동 | [phase_04.md](../Implementation/rule_monitoring/hooks/feature_task/phase_04.md) | (파일) | 2 |
 | phase_04 | `858768794492` |  |  | 수동 | [phase_04.md](../Implementation/rule_monitoring/helpers/feature_task/phase_04.md) | (파일) | 3 |
 | phase_04 | `888503771997` |  |  | 수동 | [phase_04.md](../Implementation/deploy/asset_sync/feature_task/phase_04.md) | (파일) | 4 |
@@ -1786,6 +1786,7 @@ tag: t185390181258
 | phase_05 | `176945522566` |  |  | 수동 | [phase_05.md](../Implementation/skills/repo_ops/feature_task/phase_05.md) | (파일) | 4 |
 | phase_05 | `273114465749` |  |  | 수동 | [phase_05.md](../Implementation/documentation_system/edition_migration/feature_task/phase_05.md) | (파일) | 3 |
 | phase_05 | `285914043504` |  |  | 수동 | [phase_05.md](../Implementation/documentation_system/seed_tool/feature_task/phase_05.md) | (파일) | 2 |
+| phase_05 | `301014510450` |  |  | 수동 | [phase_05.md](../Implementation/deploy/public_export/feature_task/phase_05.md) | (파일) | 5 |
 | phase_05 | `514755208880` |  |  | 수동 | [phase_05.md](../Implementation/skills/doc_procedure/feature_task/phase_05.md) | (파일) | 3 |
 | phase_05 | `558417797658` |  |  | 수동 | [phase_05.md](../Implementation/rule_monitoring/helpers/feature_task/phase_05.md) | (파일) | 3 |
 | phase_05 | `621034924149` |  |  | 수동 | [phase_05.md](../Implementation/deploy/asset_sync/feature_task/phase_05.md) | (파일) | 5 |
@@ -2404,6 +2405,7 @@ tag: t185390181258
 | subtree-absorb §2 | `738202897982` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 2. 절차 | 2 |
 | subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 11건 — 전부 실측이다 | 4 |
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
+| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 3 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](../Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](../Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
 | surface_model_38_comparison | `614820397551` |  |  | 수동 | [surface_model_38_comparison.md](../Analysis/surface_model_38_comparison.md) | (파일) | 6 |
@@ -2854,7 +2856,7 @@ tag: t185390181258
 | work_plan | `207000702618` |  |  | 수동 | [work_plan.md](../Works/scenario_flow_and_sibling_alias/work_plan.md) | (파일) | 10 |
 | work_plan | `208957558778` |  |  | 수동 | [work_plan.md](../Works/doc_system_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `208970626981` |  |  | 수동 | [work_plan.md](../Works/head_table_declaration/work_plan.md) | (파일) | 7 |
-| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | (파일) | 26 |
+| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | (파일) | 27 |
 | work_plan | `218628221406` |  |  | 수동 | [work_plan.md](../Works/skill_layer_fill/work_plan.md) | (파일) | 11 |
 | work_plan | `223485317569` |  |  | 수동 | [work_plan.md](../Works/generators_multi_root/work_plan.md) | (파일) | 1 |
 | work_plan | `225996714887` |  |  | 수동 | [work_plan.md](../Works/spec_ref_drift_repair/work_plan.md) | (파일) | 2 |
@@ -3642,7 +3644,7 @@ tag: t185390181258
 | 체계 §4.11 | `170247067565` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.11 Analysis | 4 |
 | 체계 §4.12 | `782348426187` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12 상시 문서 | 8 |
 | 체계 §4.12.1 | `989667223799` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.1 `glossary.md` — **수확은 자동, … | 11 |
-| 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 23 |
+| 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 26 |
 | 체계 §4.13 | `212867740441` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13 `Project_Task.md` — 프로젝트 전체 | 12 |
 | 체계 §4.13.1 | `498091526149` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 94 |
 | 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 62 |

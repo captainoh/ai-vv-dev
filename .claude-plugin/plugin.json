@@ -1,12 +1,13 @@
 {
   "name": "ai-vv-dev",
-  "description": "Personal cross-CLI skills, agents, and commands. Single source of truth synced across Claude Code, Antigravity, and Codex via Git + junction. See documents/SDD/010_SDD_deploy.md.",
+  "description": "Human-AI collaboration through a V&V process, with documents as the medium: a documentation system, skills, hooks, and agents shared across Claude Code, Antigravity, and Codex. See documents/SDD/010_SDD_deploy.md.",
   "version": "0.1.0",
   "keywords": [
     "skills",
     "agents",
-    "sync",
-    "cross-cli",
-    "personal"
+    "hooks",
+    "documentation",
+    "verification-and-validation",
+    "cross-cli"
   ]
 }

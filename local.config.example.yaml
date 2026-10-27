@@ -14,3 +14,16 @@ clis:
     # 장치마다 플러그인 경로가 다르면 root override:
     # root: "~/.gemini/config/plugins/local-skills"
     enabled: true
+
+# 공개본 내보내기(scripts/export_public.py) — 공개본을 내보내는 장치에만 둔다. 절차: documents/Guide/public_export.md
+# 아래 값은 모두 가짜다. 실제 값은 개인 정보라 local.config.yaml(git 밖)에만 적는다 — 쓰려면 주석을 푼다.
+# public_export:
+#   remote: https://github.com/<owner>/<public-repo>.git   # 공개용 원격 — 없으면 보내지 않는다
+#   noreply: 12345678+owner@users.noreply.github.com        # 필수 — 이력의 메일 주소를 이것으로 바꾼다
+#   name: owner                                             # 이력의 작성자 이름을 이것으로 맞춘다
+#   emails:                                                 # 바꿀 실제 주소 — 대소문자 무시
+#     - me@example.com
+#   replace:                                                # [정규식, 바꿀 글] — 대소문자 무시 · 경로 구분자는 [\\/]+
+#     - ['\bmyname\b', '<user>']
+#     - ['(?:[a-z]:|/[a-z])[\\/]+Users[\\/]+myname', '<user>']
+#   gitleaks: C:/tools/gitleaks/gitleaks.exe                # 비밀값 검사기 — 없으면 그 관문이 실패한다

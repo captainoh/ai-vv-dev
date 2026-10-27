@@ -1,10 +1,10 @@
 {
   "name": "local-skills",
   "version": "0.1.0",
-  "description": "Personal cross-CLI skills synced via the ai_agent_skills repo. Loaded by Antigravity from plugins/local-skills/skills.",
+  "description": "Cross-CLI skills synced via the ai-vv-dev repo. Loaded by Antigravity from plugins/local-skills/skills.",
   "author": {
     "name": "captainoh"
   },
-  "repository": "https://github.com/captainoh/ai_agent_skills",
+  "repository": "https://github.com/captainoh/ai-vv-dev",
   "license": "MIT"
 }

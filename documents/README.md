@@ -39,6 +39,7 @@ tag: t230848911510
 | **무엇을 말하면 무엇이 불리나** | [Guide/invocation_map.md](Guide/invocation_map.md)<!--r888072314972--> — 진입점 지도(요약 + 상세) |
 | **다른 장치·다른 project 에 이것을 들이려면** | [Guide/adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md)<!--r915970382932--> |
 | **무엇이 따라오고 무엇이 «안 오나»** | [Guide/environment_portability.md](Guide/environment_portability.md)<!--r563313518715--> — 재현 vs 이식 · 경계 일곱 |
+| **어디서 도나 · 알고 쓸 한계는** | [Guide/support_and_limits.md](Guide/support_and_limits.md)<!--r925536952542--> — 지원 범위 · 알려진 한계 · 문서 속 커밋 번호를 대응표로 푸는 법 |
 | **공개본을 어떻게 내보내나** | [Guide/public_export.md](Guide/public_export.md)<!--r172115493465--> — 관문 · 공개 전 검토(AI 판독 · 사람 판정) · 보내기 |
 | **어느 층에서 무엇이 정해지나** | [Guide/application_scope.md](Guide/application_scope.md)<!--r389222983588--> — 전역·작업공간·project |
 | 비기능 작업의 산물 | [Works/](Works/) |

@@ -1807,7 +1807,7 @@ tag: t299259570106
 | phase_06 | `979709252411` |  |  | 수동 | [phase_06.md](Implementation/documentation_system/doc_rules/feature_task/phase_06.md) | (파일) | 2 |
 | phase_06_phase_candidate | `724246464008` |  |  | 수동 | [phase_06_phase_candidate.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_06_phase_candidate.md) | (파일) | 2 |
 | phase_07 | `141449996884` |  |  | 수동 | [phase_07.md](Implementation/skills/repo_ops/feature_task/phase_07.md) | (파일) | 7 |
-| phase_07 | `169462772734` |  |  | 수동 | [phase_07.md](Implementation/deploy/public_export/feature_task/phase_07.md) | (파일) | 3 |
+| phase_07 | `169462772734` |  |  | 수동 | [phase_07.md](Implementation/deploy/public_export/feature_task/phase_07.md) | (파일) | 5 |
 | phase_07 | `189434838864` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/seed_tool/feature_task/phase_07.md) | (파일) | 5 |
 | phase_07 | `253807689126` |  |  | 수동 | [phase_07.md](Implementation/tag_tool/gen_tags/feature_task/phase_07.md) | (파일) | 2 |
 | phase_07 | `276698982779` |  |  | 수동 | [phase_07.md](Implementation/deploy/asset_sync/feature_task/phase_07.md) | (파일) | 5 |

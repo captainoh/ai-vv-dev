@@ -41,3 +41,4 @@ tag: t779866275977
 - [ ] `--push` — `main` 과 `history-map` 가지
 - [ ] `--verify` — 1겹 검증([SDD_deploy §14.7]<!--r153899241775-->)
 - [ ] `.gitleaks.toml` — 첫 예외(내용 해시)
+- [ ] `local.config.example.yaml` 에 `public_export:` 칸 견본(가짜 값) — 칸이 다 정해진 뒤. 공개본을 받은 사람이 칸 이름을 알 길이 그것뿐이다

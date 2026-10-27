@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-21
+updated: 2026-10-27
 status: draft
 tag: t915970382932
 source:
@@ -51,11 +51,12 @@ project 마다 하나를 고른다
 ```powershell
 New-Item -ItemType Directory -Force C:\<작업공간>
 Set-Location C:\<작업공간>
-git clone <이 저장소> ai_agent_skills
+git clone <이 저장소>                    # 그 폴더가 아래의 <ai_agent_skills> 다 — 공개본이면 ai-vv-dev
 git clone <다른 project> <이름>          # 필요한 만큼
 ```
 
 **작업공간은 「여러 project 를 담는 폴더」다** — git 저장소가 아니어도 된다.
+**아래 명령의 `<ai_agent_skills>` 는 그 clone 폴더다** — 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름이어도 된다([지원 범위와 한계](support_and_limits.md)<!--r925536952542-->).
 
 #### clone 대신 «링크» 로 이어도 된다 ([ADR-0036](../Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->)
 
@@ -75,7 +76,7 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<작업공간>
 **지울 때는 링크만 뗀다.**
 
 ```powershell
-[System.IO.Directory]::Delete('C:\<작업공간>\ai_agent_skills')
+[System.IO.Directory]::Delete('C:\<작업공간>\<저장소 폴더>')    # 링크 이름은 원본 폴더 이름과 같다
 ```
 
 > **`Remove-Item -Recurse` 를 쓰지 않는다** — 가리키던 **원본까지** 지운다.
@@ -83,19 +84,19 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<작업공간>
 **링크가 끊어지면 세션 시작에 `hook H1` 이 알린다**([SR-101]<!--r158422894425-->) —
 그것이 없으면 「이 저장소에 해당 없음」과 구별되지 않는다.
 
-### 1-2. 세션 재개 폴더를 만든다
+### 1-2. 세션 재개 폴더는 미리 만들지 않는다
 
-```powershell
-New-Item -ItemType Directory -Force C:\<프로젝트>\documents\session_handoff\done
-```
+**작업공간 표지는 1-3 의 부트스트랩이 심는다** — 작업공간 루트의 `CLAUDE.md` · `GEMINI.md` 쌍이다(체계 `v8.169`).
+도구는 그 쌍을 위로 훑어 작업공간을 찾는다(절대경로를 어디에도 적지 않는 방식 · `요구 SR-10`).
 
-**이것이 «작업공간 표지» 다.** 도구는 이 폴더를 위로 훑어 작업공간을 찾는다
-(절대경로를 어디에도 적지 않는 방식 · `요구 SR-10`). 없으면 작업공간 축 검사가 **건너뛴다.**
+**재개 폴더(`<프로젝트>/documents/session_handoff/`)는 첫 재개 문서를 쓸 때 생긴다.**
+빈 폴더는 규격이 금지하고([체계 §2.1]<!--r675127520621-->) git 에도 안 남는다.
+종전 이 절은 «재개 폴더를 만든다 — 이것이 작업공간 표지다» 였다. 표지가 그 폴더이던 때의 절차다 — 공개본을 처음 받은 세션이 짚었다(2026-10-27).
 
 ### 1-3. 각 CLI 로 배포한다 [CLI배포]<!--t617824947187-->
 
 ```powershell
-Set-Location C:\<작업공간>\ai_agent_skills
+Set-Location <ai_agent_skills>
 Copy-Item local.config.example.yaml local.config.yaml   # 장치별 값은 여기만
 .\install\install.ps1 -DryRun                            # 먼저 계획을 본다
 .\install\install.ps1
@@ -143,7 +144,7 @@ codex          # 첫 화면에 "New hook - review required" 가 뜬다
 ### 1-4. 도는지 본다
 
 ```powershell
-python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
+python <ai_agent_skills>\scripts\check_all.py --root . --quiet
 ```
 
 **요약의 마지막 줄까지 읽는다** — 건너뛴 단계는 **왜 건너뛰었는지 함께** 말한다.
@@ -285,7 +286,7 @@ git commit -m "Docs: normalize line endings to LF"
 ### 4-2. 고유 규칙 파일을 «빈 껍데기» 로 둔다
 
 ```powershell
-Copy-Item C:\<작업공간>\ai_agent_skills\skills\change-contract\templates\change_contract.yaml `
+Copy-Item <ai_agent_skills>\skills\change-contract\templates\change_contract.yaml `
           C:\<작업공간>\<project>\documents\change_contract.yaml
 ```
 
@@ -411,6 +412,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-10-27** — 1-2 를 «재개 폴더는 미리 만들지 않는다» 로 고쳤다 — 작업공간 표지는 체계 `v8.169` 부터 부트스트랩이 심는 `CLAUDE.md` · `GEMINI.md` 쌍이다. clone 폴더는 자리표 `<ai_agent_skills>` 로 적는다(공개본이면 `ai-vv-dev`). 경위: [doc_procedure Phase 224](../Implementation/skills/doc_procedure/feature_task/phase_224.md)<!--r575354606048-->
 
 - **2026-10-21** — seed 절의 «백틱으로 낮춰 심긴다» 에 예외 한 줄 — 숨은 열쇠가 붙은 링크는 경로만 걷힌다. 경위: [seed_tool Phase 14](../Implementation/documentation_system/seed_tool/feature_task/phase_14.md)<!--r985441114980--> · `Q-314`
 

@@ -83,6 +83,23 @@ class TestAlreadyTouched(unittest.TestCase):
                                   edit_turn(str(g)), edit_turn(str(g)), edit_turn(str(f)))
             self.assertFalse(H.already_touched({"transcript_path": str(tp)}, f))
 
+    def test_current_call_not_yet_recorded(self):
+        """🔴 병렬 호출 — hook 이 돌 때 «지금 이 호출» 이 아직 전사에 없다 (2026-10-27 실측).
+        번호로 빼고 세므로 앞선 Write 한 건만으로 «이미 건드림» 이다."""
+        with TempRepo() as r:
+            f = r.doc("documents/Guide/a.md", "본문\n")
+            tp = write_transcript(r.root, user_turn(), edit_turn(str(f), ids=("toolu_a",)))
+            self.assertTrue(H.already_touched(
+                {"transcript_path": str(tp), "tool_use_id": "toolu_b"}, f))
+
+    def test_current_call_recorded_is_not_counted(self):
+        """전사에 «지금 이 호출» 만 있으면 첫 편집이다 — 번호가 같아 세지 않는다."""
+        with TempRepo() as r:
+            f = r.doc("documents/Guide/a.md", "본문\n")
+            tp = write_transcript(r.root, user_turn(), edit_turn(str(f), ids=("toolu_a",)))
+            self.assertFalse(H.already_touched(
+                {"transcript_path": str(tp), "tool_use_id": "toolu_a"}, f))
+
     def test_no_transcript_speaks(self):
         """읽을 것이 없으면 «한 번 더 말하는» 쪽이 안전하다."""
         with TempRepo() as r:
@@ -263,6 +280,17 @@ class TestClosingNotice(unittest.TestCase):
         with TempRepo() as r:
             f = self._doc(r.root, "documents/Works/a/walkthrough.md", status="draft")
             self.assertTrue(H.is_closing(f))
+
+    def test_skeleton_walkthrough_is_silent(self):
+        """🔴 **형식 골격은 마감이 아니다** — `doc-work` 가 착수 때 골격으로 만든다(SDD §3.7.1 · 2026-10-27)."""
+        with TempRepo() as r:
+            f = self._doc(r.root, "documents/Works/a/walkthrough.md", status="skeleton")
+            self.assertFalse(H.is_closing(f))
+
+    def test_notice_path_is_placeholder(self):
+        """Analysis 경로는 규격 저장소의 것이다 — 따르는 저장소 안 경로로 읽히지 않게 자리표를 붙인다."""
+        out = "\n".join(H.closing_notice("documents/Works/a/walkthrough.md"))
+        self.assertIn("<ai_agent_skills>/documents/Analysis/doc_work_uncheckable_rules.md", out)
 
     def test_completed_archive_is_excluded(self):
         """🔴 **완료 등재는 트리거가 아니다** — `검사 D5` 가 사후에 대조하고,

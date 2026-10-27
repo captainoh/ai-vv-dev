@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-23
+updated: 2026-10-27
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-10-27** — [Phase 181](feature_task/phase_181.md)<!--r986969758239--> — `templates.md` «Works» 절에 형식 골격 `walkthrough` 예시(배너 · 채우면 `status` 와 배너를 걷는다). 판은 올리지 않는다.
 
 - **2026-10-23 (2차)** — Phase 180 을 닫았다 — `Project_Task` 의 변경이력 구역은 «구역 + 안내 문장 하나» 다(체계 `§4.13.1` · `§6.2` · `§5.2.4`). 작성예시와 seed 가 같은 문장을 심고, 작성예시의 낡은 절 번호 넷도 고쳤다. 판 `v8.260` · `Q-319` 를 닫았다(619차).
 

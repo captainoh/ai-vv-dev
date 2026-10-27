@@ -63,7 +63,11 @@ description: "Walk the document steps at the start and end of a task: three work
 |---|:---:|:---:|---|
 | 계획서 `work_plan`·`feature_plan` | ✅ | ✅ | 🔴 **내용을 채운다**(골격일 수 없다) → 「결과」 절 |
 | 진척 `work_task`·`feature_task` | ✅ | ✅ | 단계 목록(**최소 실물**) → 누적 |
-| `walkthrough.md` | ✅ | 🔴 **없다** | **형식 골격**(`status: skeleton` + 배너) → 내용을 채운다 |
+| `walkthrough.md` | ✅ | 🔴 **없다** | **형식 골격**(`status: skeleton` + 배너 — 꼴은 `templates.md` «Works» 절) → 내용을 채우고 `status` · 배너를 걷는다 |
+
+> **셋을 다 만들기 «전» 에는 짝 링크가 한 번 운다** — 계획서가 진척 · `walkthrough` 를 먼저 가리키면
+> 그 둘이 생길 때까지 `검사 E3`(없는 파일 링크)가 뜬다. **셋을 다 만든 뒤 다시 보면 사라진다 — 결함이 아니다**
+> (2026-10-27 · 공개본을 처음 받은 세션이 결함으로 읽었다).
 
 > **`Implementation/` 에는 `walkthrough.md` 를 만들지 않는다**([체계 §4.8.3]<!--r478213905566-->).
 > **Feature 는 종료되지 않으므로** 그 자리가 «끝나지 않는 보고서» 가 된다 —
@@ -527,6 +531,7 @@ pwsh install/sync_all.ps1                                # 배포 — copy 사�
 - **완료 구역을 «나눈» 프로젝트라면 「완료」가 색인 표다**([체계 §4.13.2]<!--r263143846134-->).
   새 항목은 **가장 높은 «번호» 구간 파일 맨 위**에 넣는다 — 🔴 **초기 구간(`completed_000_early`)에는 넣지 않는다.**
   그것은 나누는 날 닫혔다([초기구간]<!--r555925399849--> · 체계 `v8.247`). 번호 구간이 없으면 `completed_001_030` 을 열고 차수 1 부터 매긴다 —
+  구간 파일과 항목 파일의 꼴은 [`templates.md`](../../documents/documentation_system/templates.md)<!--r822565670541--> «Project_Task» 절 끝의 아카이브 예시를 쓴다 —
   초기 구간만 있으면 `검사 W12` 가 운다. 진입점의 «완료» 절은 **손으로 고치지 않는다** —
   `gen_completed_index.py` 가 구간 파일에서 다시 쓴다(체계 `v8.246` · 아래 생성기 차례).
   링크가 한 단계 깊어진다 — `Works/…` 가 아니라 **`../Works/…`** 다.

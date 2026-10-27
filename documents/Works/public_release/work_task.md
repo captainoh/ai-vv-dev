@@ -115,10 +115,10 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 | 1 | 찾은 결함 — 설치 안내에 `PyYAML` · `pytest` · 알려진 한계에 «hook 의 `python` 명령» | Windows | 끝 |
 | 2 | `0.public_workspace` + clone · 빈 가상환경으로 `check_all` · 전체 시험(V8 · V9) | Windows | 끝 — 아래 |
 | 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 끝 — [Phase 6](../../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219--> · 설계 한 줄 검토 · 승인 |
-| 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | 아직 |
+| 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | V11 · V12 끝 — 아래 · V13 은 선택 |
 | 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 아직 |
 | 6 | Mac 회차 — 갈림길 넷 · GitHub 원본 plugin · zsh 안내 · Mac 기본 `python3` 로 시험 | Mac mini | 아직 |
-| 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 아직 |
+| 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 진행 중 — 4 의 지적 아홉 · 아래 |
 
 - 1 — 이 장치에는 `PyYAML` · `pytest` 가 전역으로 깔려 있어 새 clone 검사에서도 안 보였다. 빈 가상환경이면 `check_all` 1단계가 «PyYAML 이 필요합니다» 로 멈춘다(`check_change_contract.py:48`).
   - 고친 안내를 스테이징에 다시 보냈다 — 관문 여섯 통과 · `83d0160a` 위에 이어 `8ca6ba40` · 커밋 1,343 · 공개 전 검토 새 후보 0.
@@ -152,6 +152,23 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
     - 옛 폴더(`ai-vv-dev.old-8ca6ba40`) 지우기는 auto mode 가 «되돌릴 수 없는 삭제» 로 막았다 — 사람이 지운다.
     - 빈 설정의 plugin 은 다시 깔 것이 없다 — `claude plugin update` 가 «directory 원본은 폴더에서 바로 읽는다» 고 답했다.
       그 세션을 새로 열거나 `/reload-plugins` 하면 새 이력이 실린다.
+- 4 — V11 · V12 끝(2026-10-27 · 새 이력 `b8d28d03` 의 clone 을 plugin 원본으로 쓴 빈 설정 세션).
+  - 빈 git 저장소 `sample_project` 에 공개 문서만 보고 채택했다 — `doc-adopt` → `doc-seed`(도구형 · 한국어 · 규격판 v8.263) → `doc-work` 착수 · 마감 → 커밋 셋(`4e49b7e` 까지). `check_all` 은 두 번 다 오류 없이 지났다.
+  - hook 은 오류 없이 실행됐다(Python 3.13.5) — H2 신설 환기 · 마감 환기 · H5 답변 기록 · H7 «doc-place 를 안 불렀다».
+    H7 은 그 세션의 누락을 제대로 잡았다 — 결함이 아니다.
+  - 지적 아홉을 코드 · 규격과 맞춰 판정했다 — 결함 일곱 · 부분 결함 하나(작성예시는 `templates.md` 에 있으나 `doc-work` 가 링크하지 않는다) · 안내 빠짐 하나.
+  - 같은 파일 두 번째 Write 에 신설 환기가 다시 뜬 것은 재현했다 — 편집 셋을 한 번에 보낸 턴에서, hook 이 실행될 때 transcript 에 그 Write 줄이 아직 없었다.
+    그 줄까지 넣어 함수를 다시 돌리면 «이미 건드림» 으로 판정된다. 단일 호출은 실행 중에 이미 기록돼 있었다(이 세션 실측).
+- 7(진행 중) — 4 의 지적을 고친다(사용자 승인 2026-10-27). 자리는 셋이다.
+  - skill — `doc-adopt` 의 clone 폴더 이름 · G1 을 재는 명령 · 낡은 «작업공간 표지» 걸음(체계 v8.169 에 바뀌었다) / `doc-work` 의 완료 구간 작성예시 링크 · 짝 링크 오류(검사 E3)가 한 번 뜨는 것은 정상이라는 한 줄 → `skills/doc_procedure`.
+  - hook — 마감 환기의 Analysis 경로 · 신설 환기의 억제를 «지금 이 호출» 을 빼고 세기 · 형식 골격 walkthrough 는 마감 흔적이 아니다 → `rule_monitoring/hooks`.
+    마지막 것은 발동 조건이 바뀌어 설계 `SDD_RM §3.7.1` 을 먼저 고치고 검토를 받는다.
+  - 규격 — 형식 골격의 배너 작성예시(`templates.md`) → `documentation_system/doc_rules` · 판을 올릴지 판정한다.
+  - hook 이 바뀌어 이번 릴리스도 등급 A 다 — 첫 공개라 원래 A 였고 Mac 회차가 남아 있다.
+  - 고쳤다(2026-10-27) — [hooks Phase 162](../../Implementation/rule_monitoring/hooks/feature_task/phase_162.md)<!--r238002749196--> · [doc_procedure Phase 224](../../Implementation/skills/doc_procedure/feature_task/phase_224.md)<!--r575354606048--> · [doc_rules Phase 181](../../Implementation/documentation_system/doc_rules/feature_task/phase_181.md)<!--r986969758239-->. 설계 `SDD_RM §3.7.1` 은 검토 · 승인.
+    - 같은 낡은 «재개 폴더 = 작업공간 표지» 절이 안내 `adopt_in_new_workspace` 1-2 에도 있어 함께 고쳤다.
+    - 판을 올리지 않는다 — 셋 다 따르는 저장소에서 검사가 새로 울거나 쓸 꼴 · 읽는 자리가 바뀌지 않는다(체계 §13.2 판정).
+    - 남은 것: 스테이징에 이어 보내기 → `--verify` → 빈 설정 세션이 고친 항목만 다시 잰다.
 
 ## 사전 실험 기록 (2026-10-24)
 

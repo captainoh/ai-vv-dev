@@ -73,10 +73,12 @@ def skill_turn(skill: str = "ai-vv-dev:doc-place") -> dict:
     ]}}
 
 
-def edit_turn(*paths: str, tool: str = "Edit") -> dict:
-    """편집 도구 호출이 든 assistant 턴."""
+def edit_turn(*paths: str, tool: str = "Edit", ids: tuple = ()) -> dict:
+    """편집 도구 호출이 든 assistant 턴. `ids` 를 주면 호출마다 번호(`id`)를 붙인다."""
     return {"type": "assistant", "message": {"role": "assistant", "content": [
-        {"type": "tool_use", "name": tool, "input": {"file_path": p}} for p in paths
+        {"type": "tool_use", "name": tool, "input": {"file_path": p},
+         **({"id": ids[i]} if i < len(ids) else {})}
+        for i, p in enumerate(paths)
     ]}}
 
 

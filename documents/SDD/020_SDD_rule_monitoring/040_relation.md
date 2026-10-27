@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-26
+updated: 2026-10-27
 status: reviewed
 tag: t902514521578
 source:
@@ -829,7 +829,7 @@ elif p.startswith("(") or "*" in p:
 #### 도달은 `hook H2` 의 «마감 환기» 가 나른다 (`SDD` §3.7.1)
 
 **마감 흔적이 쓰이는 그 순간 이 두 규칙을 함께 부른다.**
-`walkthrough.md` 작성 또는 frontmatter `status: closed` 이며, `is_closing()` 이 그것을 판정한다.
+`walkthrough.md` 작성 또는 frontmatter `status: closed` 이며, `is_closing()` 이 그것을 판정한다(형식 골격 `walkthrough` 는 뺀다).
 
 | 자리 | 무는 순간 | 이 환기에 맞나 |
 |---|---|---|
@@ -842,7 +842,7 @@ elif p.startswith("(") or "*" in p:
 
 | 무엇 | 어디서 오나 |
 |---|---|
-| 트리거 | `is_closing()` — `walkthrough` 작성 · `status: closed` |
+| 트리거 | `is_closing()` — `walkthrough` 작성(형식 골격 제외) · `status: closed` |
 | 억제 | `already_touched()` — **파일당 1회** |
 | 등급 | 환기만 있어도 **`exit 2`** — 닿지 않으면 요구를 못 만족한다 |
 

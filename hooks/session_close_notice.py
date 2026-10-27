@@ -150,15 +150,21 @@ def _iter_lines(transcript: Path):
 
 
 def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
-    """편집 도구가 건드린 경로를 순서대로 모은다.
+    """편집 도구가 건드린 경로를 순서대로 모은다 — `edited_calls` 에서 경로만 남긴다."""
+    return [p for _, p in edited_calls(transcript, since_last_user)]
 
+
+def edited_calls(transcript: Path, since_last_user: bool = False) -> list[tuple[str, str]]:
+    """편집 도구 호출을 `(호출 번호, 경로)` 로 순서대로 모은다.
+
+    호출 번호는 `H2` 의 `already_touched()` 가 «지금 이 호출» 을 가려내는 데 쓴다.
     since_last_user=True 면 **마지막 «진짜» 사용자 발언 이후**만 남긴다 — H3 발화의 범위다.
     🔴 이 인자가 없으면 코드를 한 번 고친 세션이 «그 뒤 모든 턴에» 발화한다.
        stop_hook_active 는 같은 Stop 체인의 재진입만 막고 턴 경계에서 리셋되기 때문이다
        (2026-08-04 실측 — 두 턴 전의 편집 3건을 다시 세고 있었다 · [SDD_RM §3.4]<!--r656240867854--> 「반복」).
     H4 는 세션 전체를 봐야 하므로 기본값 False 를 쓴다.
     """
-    out: list[str] = []
+    out: list[tuple[str, str]] = []
     for line in _iter_lines(transcript):
         # 값싼 선별 — 편집도 턴 경계도 아닌 줄은 파싱하지 않는다
         if '"tool_use"' not in line and '"user"' not in line:
@@ -181,7 +187,7 @@ def edited_paths(transcript: Path, since_last_user: bool = False) -> list[str]:
                 continue
             fp = (b.get("input") or {}).get("file_path")
             if fp:
-                out.append(str(fp).replace("\\", "/"))
+                out.append((str(b.get("id") or ""), str(fp).replace("\\", "/")))
     return out
 
 

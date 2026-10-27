@@ -68,6 +68,16 @@ def transcript_path(payload: dict | None) -> str:
     return str(d.get("transcript_path") or d.get("transcriptPath") or "")
 
 
+def tool_use_id(payload: dict | None) -> str:
+    """지금 이 도구 호출의 번호 — 없으면 빈 문자열.
+
+    `H2` 의 `already_touched()` 가 «지금 이 호출» 을 빼고 세는 데 쓴다 —
+    병렬 호출에서는 hook 이 돌 때 그 호출이 아직 전사에 없을 수 있다(2026-10-27 실측).
+    """
+    d = payload or {}
+    return str(d.get("tool_use_id") or d.get("toolUseId") or "")
+
+
 def project_root(payload: dict | None) -> str:
     """작업 뿌리 — 없으면 빈 문자열.
 

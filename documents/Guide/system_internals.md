@@ -336,7 +336,7 @@ Write/Edit ──▶ doc_check_notice.py                    (H2·SR-40 · H7 의
                ├─ 신설이면: 배치·양식 환기 + doc-place 지목
                │     └─ 폴더의 첫 문서면 문구가 강해진다 → 이 문자열을 H7 이 뒤에 읽는다
                ├─ 마감 흔적이면: 종료 절차 환기 + 판 올림 판정 환기   (SR-110 · 2026-09-10)
-               │     ├─ is_closing()          walkthrough 작성 · status: closed
+               │     ├─ is_closing()          walkthrough 작성(형식 골격 제외) · status: closed
                │     ├─ already_touched()     파일당 1회로 누른다
                │     └─ 변경 계약 두 규칙      발화한 것만 «한 줄»
                └─ E·F·L·W9 (신설이면 +W2·D10·D12·D24·W14) 면 exit 2 로 stderr 되먹임
@@ -1147,6 +1147,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — `H2` 마감 흔적에서 형식 골격 `walkthrough` 를 뺐다. 경위: [hooks Phase 162](../Implementation/rule_monitoring/hooks/feature_task/phase_162.md)<!--r238002749196-->
 
 - **2026-10-27** — `--plant-anchors` 대상에서 밖 이름 캐시를 뺐고, 폴더 근거의 해시가 git 이 무시하는 파일을 세지 않는다고 적었다 — 새 clone 에서 갈리던 자리다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «새 clone 어긋남»
 

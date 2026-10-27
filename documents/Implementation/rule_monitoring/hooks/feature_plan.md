@@ -236,6 +236,8 @@ source:
 
 ## 변경이력
 
+- **2026-10-27 (2차)** — [Phase 162](feature_task/phase_162.md)<!--r238002749196--> — 공개본을 처음 받은 세션이 짚은 셋: 형식 골격 `walkthrough` 는 마감 흔적이 아니다 · 신설 환기의 억제가 «지금 이 호출» 을 번호로 빼고 센다 · 마감 환기의 Analysis 경로에 자리표.
+
 - **2026-10-27** — `session_close_notice.SKILL_MARK` 를 새 plugin 이름(`ai-vv-dev:doc-place`)으로 바꿨다 — 범위 · 판단은 그대로이고 상수 글자만 바뀌었다. Phase 는 세우지 않았다.
   경위: [public_release 진척](../../../Works/public_release/work_task.md)<!--r917204758454--> «결정 11 이행»(plugin 이름을 공개 저장소 이름에 맞춘다)
 

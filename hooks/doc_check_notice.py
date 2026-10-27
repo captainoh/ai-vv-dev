@@ -250,26 +250,33 @@ def already_touched(payload: dict, target: Path) -> bool:
     🔴 없으면 커밋 전 문서를 고칠 때마다 환기가 되풀이된다.
        git 은 «추적되지 않는다» 만 알 뿐 «방금 만들었다» 를 모르기 때문이다.
     transcript 를 못 읽으면 False 를 준다 — 한 번 더 말하는 쪽이 안전하다.
+    🔴 **«지금 이 호출» 은 번호(`tool_use_id`)로 빼고 센다** (2026-10-27).
+       종전에는 «방금 이 편집이 전사에 1건으로 들어 있다» 고 보고 두 건부터 세었다.
+       편집 셋을 한 번에(병렬로) 보낸 턴에서는 hook 이 돌 때 그 호출이 «아직» 전사에 없어,
+       두 번째 Write 에도 신설 환기가 다시 떴다(공개본을 처음 받은 세션의 실측).
+       번호가 없는 harness 는 종전 규칙으로 센다.
     """
     tp = harness.transcript_path(payload)
     if not tp:
         return False
     try:
-        from session_close_notice import edited_paths     # 같은 폴더 · 세는 방식을 공유한다
+        from session_close_notice import edited_calls     # 같은 폴더 · 세는 방식을 공유한다
     except Exception:
         return False
     base = Path(payload.get("cwd") or os.getcwd())
     key = os.path.normcase(str(target))
+    cur = harness.tool_use_id(payload)
     seen = 0
-    for p in edited_paths(Path(tp)):
+    for tid, p in edited_calls(Path(tp)):
         q = Path(p)
         if not q.is_absolute():
             q = base / q
-        if os.path.normcase(os.path.normpath(str(q))) == key:
-            seen += 1
-            if seen > 1:                           # 방금 이 편집이 1건으로 들어 있다
-                return True
-    return False
+        if os.path.normcase(os.path.normpath(str(q))) != key:
+            continue
+        if cur and tid == cur:
+            continue                               # 지금 이 호출 — 전사에 벌써 있든 없든 세지 않는다
+        seen += 1
+    return seen >= 1 if cur else seen > 1
 
 
 def is_new_dir(target: Path) -> bool:
@@ -286,6 +293,7 @@ def is_new_dir(target: Path) -> bool:
 
 CLOSING_NAME = "walkthrough.md"
 CLOSED_STATUS = re.compile(r"^status:\s*closed\s*$", re.M)
+SKELETON_STATUS = re.compile(r"^status:\s*skeleton\s*$", re.M)
 
 
 def is_closing(target: Path) -> bool:
@@ -298,15 +306,18 @@ def is_closing(target: Path) -> bool:
 
     🔴 `tool_input` 을 파싱하지 «않는다» — Write·Edit·MultiEdit 마다 필드가 다르다.
        `PostToolUse` 시점에는 파일이 이미 디스크에 있으므로 그것을 읽는 편이 견고하다.
+    🔴 **형식 골격 `walkthrough`(`status: skeleton`)는 마감이 아니다** (2026-10-27 · [SDD_RM §3.7.1]<!--r928192092251-->).
+       `doc-work` 가 착수 때 골격으로 만들게 하므로, 이름만 보면 모든 착수가 마감으로 읽혔다.
     """
-    if target.name == CLOSING_NAME:
-        return True
     try:
         head = target.read_text(encoding="utf-8", errors="replace")[:400]
     except OSError:
-        return False
+        return target.name == CLOSING_NAME
     parts = head.split("---", 2)
-    return len(parts) >= 3 and bool(CLOSED_STATUS.search(parts[1]))
+    fm = parts[1] if len(parts) >= 3 else ""
+    if target.name == CLOSING_NAME:
+        return not SKELETON_STATUS.search(fm)
+    return bool(CLOSED_STATUS.search(fm))
 
 
 def closing_notice(rel: str) -> list[str]:
@@ -316,7 +327,7 @@ def closing_notice(rel: str) -> list[str]:
     🔴 **지적이 아니라 환기다** — 밟았으면 그대로 두면 된다(SR-28).
     """
     return [f"[마감] {rel} — `doc-work` §2 를 밟았나.",
-            "  기계가 못 보는 넷이다 (documents/Analysis/doc_work_uncheckable_rules.md)",
+            "  기계가 못 보는 넷이다 (<ai_agent_skills>/documents/Analysis/doc_work_uncheckable_rules.md)",
             "  · §2 예정에서 끝난 항목은 «줄을 지운다»",
             "  · §1 상태 칸은 «현재 현황» 만 — 끝난 것을 쌓지 않는다",
             "  · 지운 번호를 재사용하지 않는다",

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-26
+updated: 2026-10-27
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -108,6 +108,7 @@ tag: t662879854391
 | 221 | [`doc-sdd` 판정 순서에 넷째 걸음 — «코드에서 뽑은 칸» 은 코드에 대조한다 ✅ (2026-10-14)](feature_task/phase_221.md)<!--r974939078760--> | 🟢 |
 | 222 | [`doc-edition` 이 «판마다 한 커밋» 만 남긴다 — Git 작업의 기본값이 AI 로 바뀌었다 ✅ (2026-10-23)](feature_task/phase_222.md)<!--r820810691354--> | 🟢 |
 | 223 | [Phase 223 ✅ — 본문 언어 skill `doc-language` · skill 설명 한·영 병기 (2026-10-26)](feature_task/phase_223.md)<!--r937692599598--> | 🟢 |
+| 224 | [공개본을 처음 받은 세션이 짚은 `doc-adopt` · `doc-work` 의 자리 (2026-10-27)](feature_task/phase_224.md)<!--r575354606048--> | 🟢 |
 
 ## 관찰 기록
 

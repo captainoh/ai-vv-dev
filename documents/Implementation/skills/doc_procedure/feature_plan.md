@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-26
+updated: 2026-10-27
 status: draft
 tag: t682138365086
 source:
@@ -150,6 +150,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-27** — [Phase 224](feature_task/phase_224.md)<!--r575354606048--> — 공개본을 처음 받은 세션이 짚은 자리: `doc-adopt` 의 clone 폴더 이름 · G1 · G2 를 재는 명령 · 낡은 «재개 폴더 = 작업공간 표지» 걸음 / `doc-work` 의 완료 구간 작성예시 링크 · 짝 링크가 한 번 우는 것은 정상이라는 한 줄
 
 - **2026-10-26** — [Phase 223](feature_task/phase_223.md)<!--r937692599598--> — 새 skill `doc-language`(본문 언어를 정하고 심긴 문서의 본문만 옮긴다) · `doc-adopt` 의 물을 값 다섯째 · `doc-work` 골격에 본문 언어 · skill 설명 열넷 앞에 영어 한 문장. `DD-DS-30` 을 이행한다.
 

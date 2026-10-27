@@ -44,6 +44,14 @@ G3  이 project 는 어느 상태인가      ──▶ §3 이 넷으로 가른�
 **27 갈래**가 된다. 게이트 셋은 그것을 **세 번의 예/아니오**로 받는다.
 
 **셋 다 기계가 답한다** — 파일이 있나와 [doc-adopt §3]<!--r237446180684--> 의 명령 하나다.
+
+```powershell
+# G1 — 배포기가 돌았나: 쓰는 CLI 의 전역 지침에 merge-block 표지가 있나(install.ps1 이 심는다)
+Select-String -Path "$HOME\.claude\CLAUDE.md" -Pattern '# >>> ai_agent_skills >>>' -SimpleMatch -Quiet
+#      Codex 는 $HOME\.codex\AGENTS.md · Antigravity 는 $HOME\.gemini\GEMINI.md 를 같은 표지로 본다
+# G2 — 규격 저장소가 이 작업공간에 있나: 그 폴더(링크여도 된다)에 규격 조각이 있나
+Test-Path C:\<작업공간>\<저장소 폴더>\documents\documentation_system
+```
 **그래서 사람에게 물을 것이 다섯으로 준다**([doc-adopt §4]<!--r307686968480-->).
 
 **이미 어느 갈래인지 안다면 이 skill 을 건너뛴다** — 그 skill 을 바로 부르면 된다.
@@ -65,21 +73,22 @@ Get-Module -ListAvailable powershell-yaml     # 없으면 Install-Module powersh
 
 # 2) 작업공간과 clone — 작업공간은 git 저장소가 «아니어도» 된다
 New-Item -ItemType Directory -Force C:\<작업공간>
-git clone <이 저장소> C:\<작업공간>\ai_agent_skills
+git -C C:\<작업공간> clone <이 저장소>    # 그 폴더가 아래의 <ai_agent_skills> 다 — 공개본이면 C:\<작업공간>\ai-vv-dev
 
 # 3) 배포 — 계획을 «먼저» 본다
-Set-Location C:\<작업공간>\ai_agent_skills
+Set-Location <ai_agent_skills>
 Copy-Item local.config.example.yaml local.config.yaml      # 🔴 최초 1회 — 장치별 값은 여기만
 pwsh install\install.ps1 -DryRun
 pwsh install\install.ps1
 pwsh install\bootstrap_profile.ps1 -WorkspaceRoot C:\<작업공간>    # 🔴 -WorkspaceRoot 는 필수
 
-# 4) 세션 재개 폴더 — 이것이 «작업공간 표지» 다
-New-Item -ItemType Directory -Force C:\<작업공간>\<project>\documents\session_handoff\done
-
-# 5) 도는지 본다 — 요약의 «마지막 줄» 까지 읽는다
-python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
+# 4) 도는지 본다 — 요약의 «마지막 줄» 까지 읽는다
+python <ai_agent_skills>\scripts\check_all.py --root . --quiet
 ```
+
+**작업공간 표지는 3) 의 부트스트랩이 심는다** — 루트의 `CLAUDE.md` · `GEMINI.md` 쌍이다(체계 `v8.169`).
+**세션 재개 폴더(`session_handoff/`)는 미리 만들지 않는다** — 첫 재개 문서를 쓸 때 생긴다. 빈 폴더는 규격이 금지하고([체계 §2.1]<!--r675127520621-->) git 에도 안 남는다.
+종전 이 자리의 «재개 폴더를 만든다» 걸음은 표지가 그 폴더이던 때의 것이다 — 공개본을 처음 받은 세션이 짚었다(2026-10-27).
 
 **CLI 마다 «심는 것» 과 «도는 것» 이 다르다** — 3) 뒤에 이것이 남는다.
 
@@ -94,7 +103,7 @@ python C:\<작업공간>\ai_agent_skills\scripts\check_all.py --root . --quiet
 **「기존 장치」가 두 뜻이라 여기서 가른다** — 배포가 최신이면 [doc-adopt §2]<!--r316137370207--> 로 바로 간다.
 
 ```powershell
-git -C C:\<작업공간>\ai_agent_skills pull
+git -C <ai_agent_skills> pull
 pwsh install\install.ps1            # 신규 skill · Antigravity(copy) · directives · transform
 pwsh install\install.ps1 -Prune     # 삭제·개명을 pull 했다면
 # Claude 는 /reload-plugins — 그 명령이 없는 판이면 /reload-skills
@@ -126,7 +135,7 @@ Antigravity 는 copy 배포라 특히 그렇다 — 목록은 조용하고 호�
 pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<작업공간>
 
 # 이 장치에 아예 없다 — clone 뒤에 [doc-adopt §1]<!--r272759132355--> 로 돌아간다
-git clone <이 저장소> C:\<작업공간>\ai_agent_skills
+git -C C:\<작업공간> clone <이 저장소>
 ```
 
 - **멱등이다** — 이미 같은 곳을 가리키면 아무것도 안 한다
@@ -134,7 +143,7 @@ git clone <이 저장소> C:\<작업공간>\ai_agent_skills
 - **지울 때는 링크만 뗀다** — `Remove-Item -Recurse` 는 **가리키던 원본까지 지운다**
 
 ```powershell
-[System.IO.Directory]::Delete('C:\<작업공간>\ai_agent_skills')
+[System.IO.Directory]::Delete('C:\<작업공간>\<저장소 폴더>')    # 링크 이름은 원본 폴더 이름과 같다
 ```
 
 ---

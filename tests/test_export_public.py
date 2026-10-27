@@ -323,6 +323,11 @@ class TestGatesAndPush(unittest.TestCase):
         self.assertNotIn(_fake_token(), g.detail, "보고에 값을 드러내면 안 된다")
 
     # ── 이어짐 · 보내기 — 공개용 원격 대신 로컬 bare 저장소 ────────────────────────
+    def test_unreachable_remote_is_a_failed_gate_not_an_exit(self):
+        g = E.check_continuity(self.r.copy, str(self.tmp / "no_such_remote.git"))
+        self.assertFalse(g.ok)
+        self.assertIn("닿지 못했다", g.detail)
+
     def test_push_then_fast_forward_then_refuse_divergence(self):
         bare = self.tmp / "public.git"
         _git(self.tmp, "init", "-q", "--bare", "-b", "main", str(bare))

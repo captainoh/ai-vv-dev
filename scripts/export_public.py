@@ -272,18 +272,29 @@ def gate_self(copy: Path, work: Path) -> Gate:
 HISTORY_MAP = "history-map"
 
 
+class RemoteUnreachable(Exception):
+    """원격에 닿지 못했다 — «원격에 그 가지가 없다» 와 섞지 않는다."""
+
+
 def _remote_head(copy: Path, remote: str, ref: str) -> str | None:
-    """원격의 그 가지 끝 — 없으면 None. 원격에 닿지 못하면 멈춘다(«없다» 와 «못 닿았다» 를 섞지 않는다)."""
+    """원격의 그 가지 끝 — 없으면 None. 원격에 닿지 못하면 RemoteUnreachable."""
     r = subprocess.run(["git", "ls-remote", remote, f"refs/heads/{ref}"], cwd=str(copy),
                        capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
-        raise SystemExit(f"[export_public] 공개용 원격에 닿지 못했다 — {remote} · {r.stderr.strip()[-200:]}")
+        raise RemoteUnreachable(f"{remote} · {r.stderr.strip()[-200:]}")
     return r.stdout.split()[0] if r.stdout.strip() else None
 
 
 def check_continuity(copy: Path, remote: str) -> Gate:
-    """앞선 공개본 `main` 이 새 `main` 의 조상인가 — 아니면 보내지 않는다. 🔴 force push 하지 않는다."""
-    old = _remote_head(copy, remote, REF)
+    """앞선 공개본 `main` 이 새 `main` 의 조상인가 — 아니면 보내지 않는다. 🔴 force push 하지 않는다.
+
+    🔴 원격에 닿지 못해도 «실패한 관문 하나» 로 돌려준다 — 프로그램을 끝내면 앞 관문들의 결과가 사라진다
+       (2026-10-27 실측: 원격이 아직 없어 관문 넷의 결과가 하나도 안 찍혔다).
+    """
+    try:
+        old = _remote_head(copy, remote, REF)
+    except RemoteUnreachable as e:
+        return Gate("이어짐", False, f"공개용 원격에 닿지 못했다 — {e}")
     if old is None:
         return Gate("이어짐", True, "첫 공개 — 원격에 main 이 없다")
     _git("fetch", "--quiet", remote, f"refs/heads/{REF}:refs/remotes/public/{REF}", cwd=copy)

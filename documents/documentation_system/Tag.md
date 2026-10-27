@@ -1764,7 +1764,7 @@ tag: t185390181258
 | phase_03 | `496988226043` |  |  | 수동 | [phase_03.md](../Implementation/documentation_system/edition_migration/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `546097252774` |  |  | 수동 | [phase_03.md](../Implementation/rule_monitoring/regression_tests/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `715599507293` |  |  | 수동 | [phase_03.md](../Implementation/deploy/asset_sync/feature_task/phase_03.md) | (파일) | 4 |
-| phase_03 | `779866275977` |  |  | 수동 | [phase_03.md](../Implementation/deploy/public_export/feature_task/phase_03.md) | (파일) | 3 |
+| phase_03 | `779866275977` |  |  | 수동 | [phase_03.md](../Implementation/deploy/public_export/feature_task/phase_03.md) | (파일) | 4 |
 | phase_03 | `853920255049` |  |  | 수동 | [phase_03.md](../Implementation/documentation_system/seed_tool/feature_task/phase_03.md) | (파일) | 3 |
 | phase_03 | `885599444686` |  |  | 수동 | [phase_03.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_03.md) | (파일) | 2 |
 | phase_03 | `947083036005` |  |  | 수동 | [phase_03.md](../Implementation/tag_tool/gen_tags/feature_task/phase_03.md) | (파일) | 3 |

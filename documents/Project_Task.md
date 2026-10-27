@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 새 public 저장소로 공개한다 — 정리한 이력째 · 구조 낱말 병기 · 본문 언어 설정 · 비밀 등급 폴더 | Phase E — 내보내기 도구 Phase 4 · 판정 쌓기(차례 17) | [진척](Works/public_release/work_task.md)<!--r917204758454--> |
+| 새 public 저장소로 공개한다 — 정리한 이력째 · 구조 낱말 병기 · 본문 언어 설정 · 비밀 등급 폴더 | Phase E — 결정 11 이름 바꾸기 → Phase 5 LICENSE · README(차례 17) | [진척](Works/public_release/work_task.md)<!--r917204758454--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

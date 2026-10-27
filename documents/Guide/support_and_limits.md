@@ -39,6 +39,7 @@ source:
 | 완료 메시지 | `bootstrap_profile.ps1` · `sync_all.ps1` 이 끝에 «커밋·푸시는 사용자가 직접 수행» 을 찍는다 | 만든 사람의 운용 문구가 남은 것이다 — 동작에는 영향이 없다 |
 | hook 의 `python` 명령 | hook 선언이 `python <경로>` 로 부른다 — `python3` 만 있는 장치(macOS 기본 등)에서는 hook 이 돌지 않는다 | `python` 을 PATH 에 둔다 — 가상환경을 켠 셸에서 Claude Code 를 열거나 별칭을 둔다([설치 안내](install.md)<!--r701349874799--> 의 «macOS · Linux 도 같은 배포기를 쓴다» 절) |
 | bash 배포기 | `install.sh` 는 `copy` · `copy-file` 방식을 다루지 못하고, `transform`(agent → Codex TOML 변환)은 건너뛴다 | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
+| Claude 설정 폴더 바꾸기 | Claude Code 의 환경변수 CLAUDE_CONFIG_DIR 로 설정 폴더를 바꿔도 `install.ps1` 은 전역 지침을 기본 폴더(`~/.claude`)에 심는다 — 바꾼 폴더의 Claude 에는 지침이 안 닿고, `doc-adopt` 의 «배포기가 돌았나» 확인도 기본 폴더를 본다(2026-10-27 관찰) | 기본 설정 폴더로 쓴다. plugin(`/plugin install`)은 바꾼 폴더 안에 깔리므로 skill · hook 은 돈다 |
 | 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다.<br>**skill 의 `<ai_agent_skills>/…` 는 자리표다 — «clone 한 이 저장소 폴더»(공개본이면 `ai-vv-dev`)로 읽는다.** 경로 뒤의 숨은 번호(`<!--r…-->`)로 제자리를 찾을 수도 있다 |
 | 다른 저장소로 가는 링크 | 완료 기록 · 체계 문서 몇 곳이 `github.com/captainoh/` 의 다른 저장소(`triangle_game` · `md_to_video` · 작업 저장소)를 가리킨다 — 비공개라 열리지 않는다 | 만든 사람의 기록이다 — 그 경위는 링크 글자와 둘레 문장이 갖는다 |
 | auto mode 의 실행 거부 | Claude Code 의 auto mode 가 저장소의 검사 스크립트(`scripts/check_all.py` 등) 실행을 «외부 코드» 로 거부할 수 있다(2026-10-27 관찰) | 그 명령을 허용하거나 모드를 바꾼다 |
@@ -67,6 +68,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 - 작업 저장소에서는 필요 없다 — 문서의 번호가 그대로 있다.
 
 ## 변경이력
+
+- **2026-10-27 (5차)** — 알려진 한계에 «Claude 설정 폴더 바꾸기» 를 더했다 — 설치기는 환경변수 CLAUDE_CONFIG_DIR 를 따르지 않는다. 공개본을 받은 빈 설정 세션의 재검증에서 `doc-adopt` 의 확인 명령이 다른 설치의 표지를 읽었다. 경위: [doc_procedure Phase 225](../Implementation/skills/doc_procedure/feature_task/phase_225.md)<!--r470605254602-->
 
 - **2026-10-27 (4차)** — 알려진 한계에 «다른 저장소로 가는 링크(비공개라 열리지 않는다)» · «auto mode 의 실행 거부» 를 더했다 — 공개본을 받은 세션의 관찰(사용자 결정 C).
 

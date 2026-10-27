@@ -49,6 +49,7 @@ G3  이 project 는 어느 상태인가      ──▶ §3 이 넷으로 가른�
 # G1 — 배포기가 돌았나: 쓰는 CLI 의 전역 지침에 merge-block 표지가 있나(install.ps1 이 심는다)
 Select-String -Path "$HOME\.claude\CLAUDE.md" -Pattern '# >>> ai_agent_skills >>>' -SimpleMatch -Quiet
 #      Codex 는 $HOME\.codex\AGENTS.md · Antigravity 는 $HOME\.gemini\GEMINI.md 를 같은 표지로 본다
+#      CLAUDE_CONFIG_DIR 로 설정 폴더를 바꿨으면 이 답은 그 폴더를 대변하지 않는다 — 설치기가 기본 폴더에만 심는다(Guide/support_and_limits 의 알려진 한계)
 # G2 — 규격 저장소가 이 작업공간에 있나: 그 폴더(링크여도 된다)에 규격 조각이 있나
 Test-Path C:\<작업공간>\<저장소 폴더>\documents\documentation_system
 ```

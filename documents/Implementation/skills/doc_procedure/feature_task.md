@@ -109,6 +109,7 @@ tag: t662879854391
 | 222 | [`doc-edition` 이 «판마다 한 커밋» 만 남긴다 — Git 작업의 기본값이 AI 로 바뀌었다 ✅ (2026-10-23)](feature_task/phase_222.md)<!--r820810691354--> | 🟢 |
 | 223 | [Phase 223 ✅ — 본문 언어 skill `doc-language` · skill 설명 한·영 병기 (2026-10-26)](feature_task/phase_223.md)<!--r937692599598--> | 🟢 |
 | 224 | [공개본을 처음 받은 세션이 짚은 `doc-adopt` · `doc-work` 의 자리 (2026-10-27)](feature_task/phase_224.md)<!--r575354606048--> | 🟢 |
+| 225 | [`doc-adopt` 의 G1 확인이 바꾼 설정 폴더를 대변하지 않는다 (2026-10-27)](feature_task/phase_225.md)<!--r470605254602--> | 🟢 |
 
 ## 관찰 기록
 

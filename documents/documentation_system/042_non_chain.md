@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-10-23
+updated: 2026-10-27
 status: reviewed
 tag: t150836452926
 ---
@@ -947,7 +947,7 @@ Feature 는 계속 살지만 **그 작업의 상태는 Phase 가 갖는다** —
 **머리글 표 셋째 행이 «어디서 왔나» 를 담는다.**
 
 ```markdown
-| **경위** | [walkthrough](../../../Works/<issue>/walkthrough.md) |
+| **경위** | [walkthrough](../../Works/<issue>/walkthrough.md) |
 ```
 
 - 값은 **작업 문서 · 변경이력 · ADR · `Analysis`** 중 하나다 — `검사 D5` 가 보는 것과 같다.

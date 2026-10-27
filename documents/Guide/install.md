@@ -48,6 +48,8 @@ winget install --id=astral-sh.uv -e         # 선택 — mcp-video 를 쓸 때�
 | **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 |
 | **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — **없으면 즉시 에러** |
 | **Python 3.x** | 스킬 `scripts/` 실행 |
+| **PyYAML** | 검사기(`check_all` 의 변경 계약 · 문서 검사)가 규칙 · 설정 파일을 읽는다 — **없으면 1단계에서 멈춘다** |
+| **pytest** | 회귀 시험 — `check_all` 의 시험 단계와 직접 돌리는 `pytest` |
 | *(mac·linux)* **pwsh 7+ · powershell-yaml** | 🔴 그쪽에서도 배포기는 **`install.ps1`** 이다 — `install.sh` 는 `copy`·`copy-file` mode 를 다루지 못한다(2026-09-18 실측) |
 
 **설치 예**
@@ -58,6 +60,7 @@ winget install --id Git.Git -e
 winget install --id Microsoft.PowerShell -e
 winget install --id Python.Python.3.12 -e
 Install-Module powershell-yaml -Scope CurrentUser
+python -m pip install pyyaml pytest
 git --version; pwsh --version; python --version
 ```
 
@@ -65,7 +68,9 @@ git --version; pwsh --version; python --version
 # macOS
 brew install git python
 pwsh -c 'Install-Module powershell-yaml -Scope CurrentUser'
-git --version && python3 --version && pwsh -v
+python3 -m venv ~/.venvs/ai-vv-dev && source ~/.venvs/ai-vv-dev/bin/activate   # Homebrew Python 은 시스템 설치를 막는다(PEP 668)
+python -m pip install pyyaml pytest
+git --version && python --version && pwsh -v
 ```
 
 ### 1.3 PowerShell 버전 주의 [install §1.3]<!--t255062187652-->
@@ -271,6 +276,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-10-27 (4차)** — §1.2 필수 패키지에 `PyYAML` · `pytest` 를 더하고 설치 예시에 넣었다 — 검사기와 시험이 쓰는데 빠져 있었다(이 장치에는 깔려 있어 안 보였다). macOS 예시는 가상환경 안에서 깐다(Homebrew Python 의 PEP 668) — Mac 회차가 확인한다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19»
 
 - **2026-10-27 (3차)** — 근거(`source:`)의 `local.config.yaml`(git 밖)을 커밋되는 견본 `local.config.example.yaml` 로 바꿨다 — 새 clone 에서 «근거 없음» 으로 울었다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «새 clone 어긋남»
 

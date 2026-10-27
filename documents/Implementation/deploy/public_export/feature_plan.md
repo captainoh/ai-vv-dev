@@ -33,7 +33,7 @@ source:
 | 3 | 관문 · 이어짐 · 보내기 | 차례 4 · 6 · 7 — 관문 넷 · 앞선 공개본이 조상인지 · `--push`(`main` 과 `history-map`) · `--verify`(1겹 검증) | 같은 도구 · `.gitleaks.toml` |
 | 4 | 공개 전 검토 | 차례 5 — 후보 고르기 · 보고서 · 판정 쌓기 · `--push` 앞의 문 | 같은 도구 · `Guide/` 의 판독 절차 · 비밀 폴더의 `public_review/` |
 | 5 | 받는 사람의 문서 | `LICENSE`(MIT · 결정 2) · `README.md` 를 규칙([체계 §4.12.2]<!--r242670707620-->)대로 다시 쓴다(첫 줄 · Quick Start · 링크) · 지원 범위 · 알려진 한계 · 대응표 찾는 법은 새 `Guide/` 문서에 · `local.config.example.yaml` 의 `public_export:` 견본 · 옛 저장소 주소(plugin 선언 · 설치 안내) | `LICENSE` · `README.md` · `Guide/support_and_limits.md` · 견본 설정 |
-| 6 | 1겹 검증 | `--verify` — 스테이징 원격을 새로 받아 격리 폴더에서 배포기 · 적용기 · `check_all` · 시험([SDD_deploy §14.7]<!--r153899241775-->) · 스테이징(public_release 차례 18) 뒤 | 같은 도구 |
+| 6 | 1겹 검증 | `--verify` — 스테이징 원격을 새로 받아 격리 폴더에서 배포기 · 적용기, 빈 Python 가상환경에서 `check_all` · 시험([SDD_deploy §14.7]<!--r153899241775-->) · 스테이징(public_release 차례 18) 뒤 | 같은 도구 |
 
 - **차례를 이렇게 나눈 까닭**: 2 가 없으면 3 · 4 가 잴 사본이 없다. 4 는 3 의 관문과 따로 시험할 수 있어 뗐다.
 - **5 는 결정 11(plugin 이름을 저장소 이름에 맞춘다) 뒤다** — `README` 의 설치 명령이 새 이름을 쓴다. 이름 바꾸기 자체는 공개본 작업(`Works/public_release`)이 갖는다.
@@ -67,6 +67,8 @@ source:
 | 9 | 공개본 자체 | 사본 끝에서 `check_all` 오류가 늘지 않는다 |
 
 ## 변경이력
+
+- **2026-10-27 (13차)** — [Phase 6](feature_task/phase_06.md)<!--r855373535219--> 을 열었다(초안). `--verify` 에 «빈 Python 가상환경» 을 넣었다 — 전역 패키지 때문에 안내에서 빠진 의존(`PyYAML` · `pytest`)이 안 보였다. 릴리스 등급([ADR-0043](../../../Decisions/0043_release_verification_tiers.md)<!--r860753275525-->)에서 1겹은 매 릴리스다.
 
 - **2026-10-27 (12차)** — [Phase 5](feature_task/phase_05.md)<!--r301014510450--> 를 열고 닫았다 — `LICENSE` · `README` 다시 쓰기 · 새 `Guide/support_and_limits.md` · 견본 설정 · 옛 저장소 주소. 지원 범위 · 한계 · 대응표 찾는 법은 `README` 대신 `Guide/` 에 두었다(§2 — 루트 `README` 규칙). 다음은 Phase 6(스테이징 뒤).
 

@@ -78,7 +78,28 @@ python scripts/export_public.py --out <저장소 밖 빈 폴더>
 - 앞선 공개본이 있으면 그 «뒤» 의 커밋만 본다 — 정리가 결정적이라 앞선 공개본의 끝이 새 사본에 같은 SHA 로 있다.
 - 첫 공개는 이력 전체다. 커밋마다 «더한 줄» 을 보므로 중간에 지운 것도 잡힌다.
 
-## 4. 보내기
+## 4. 등급 판정 — Mac 회차가 필요한가
+
+**앞선 공개본 이후 작업 저장소에서 바뀐 경로를 본다.** 공개본 `main` 의 SHA 를 대응표로 풀어 원본 커밋을 얻는다.
+
+```powershell
+$remote = 'https://github.com/<owner>/<public-repo>.git'
+$pub = (git ls-remote $remote refs/heads/main).Split("`t")[0]
+git fetch -q $remote history-map
+$old = (git show FETCH_HEAD:commit_map.tsv | Where-Object { $_.EndsWith("`t$pub") }).Split("`t")[0]
+git diff --name-only $old HEAD
+```
+
+| 등급 | 바뀐 경로(하나라도 맞으면) | 보내기 전에 |
+|:-:|---|---|
+| A | `install/**` · `hooks/**` · `adapters/**` · `profiles/**` · `.claude-plugin/**` · `packaging/**` · `manifest.yaml` | Windows 1겹 → **Mac 회차** — 바뀐 갈림길 항목을 잰다 |
+| B | 그 밖 전부 | Windows 1겹 |
+
+- Python 도구(`scripts/**` · `skills/*/scripts/**`)는 최소 판을 지원 범위에 적기 전까지 A 로 센다.
+- 첫 공개는 A 다. 등급과 근거는 [ADR-0043](../Decisions/0043_release_verification_tiers.md)<!--r860753275525--> 이 갖는다.
+- 원격이 비어 있으면(첫 공개) 위 명령의 대응표가 없다 — 그때는 A 다.
+
+## 5. 보내기
 
 ```powershell
 python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
@@ -88,6 +109,8 @@ python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
 - 공개용 원격을 «공개» 로 바꾸는 것은 도구가 하지 않는다 — 사람이 그 자리에서 정한다.
 
 ## 변경이력
+
+- **2026-10-27 (2차)** — §4 «등급 판정» 을 더했다 — 운영체제 갈림길이 바뀐 릴리스는 Mac 회차를 거친다([ADR-0043](../Decisions/0043_release_verification_tiers.md)<!--r860753275525-->). 보내기는 §5 가 됐다. 바뀐 경로 명령은 차례 18 의 공개본으로 돌려 원본 `01b4670c` 로 풀리는 것을 봤다.
 
 - **2026-10-27** — 신설(public_export Phase 4). 경위: [Phase 4](../Implementation/deploy/public_export/feature_task/phase_04.md)<!--r710306170149-->
 

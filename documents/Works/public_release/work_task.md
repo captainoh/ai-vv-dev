@@ -168,7 +168,10 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
   - 고쳤다(2026-10-27) — [hooks Phase 162](../../Implementation/rule_monitoring/hooks/feature_task/phase_162.md)<!--r238002749196--> · [doc_procedure Phase 224](../../Implementation/skills/doc_procedure/feature_task/phase_224.md)<!--r575354606048--> · [doc_rules Phase 181](../../Implementation/documentation_system/doc_rules/feature_task/phase_181.md)<!--r986969758239-->. 설계 `SDD_RM §3.7.1` 은 검토 · 승인.
     - 같은 낡은 «재개 폴더 = 작업공간 표지» 절이 안내 `adopt_in_new_workspace` 1-2 에도 있어 함께 고쳤다.
     - 판을 올리지 않는다 — 셋 다 따르는 저장소에서 검사가 새로 울거나 쓸 꼴 · 읽는 자리가 바뀌지 않는다(체계 §13.2 판정).
-    - 남은 것: 스테이징에 이어 보내기 → `--verify` → 빈 설정 세션이 고친 항목만 다시 잰다.
+    - 스테이징에 이어 보냈다 — 관문 여섯 통과 · `b8d28d03` 위에 이어 **`d64c66d1`** · `--verify` 여덟 관문 통과. 공개본 clone 은 빨리감기만 했다.
+    - 보내기 «전» 새 커밋의 추가 줄을 장치 흔적 꼴로 셌다 — 한 줄이 걸렸다. Phase 7 마감 기록에 쓴 장치 소프트웨어의 **맨 이름**이다(경로 규칙은 경로 꼴만 바꾼다).
+      정리 규칙(장치 설정)에 맨 이름 규칙을 짧은 꼴 규칙 «뒤» 에 보탰다 → `<temp>`. 앞선 이력에는 0건이라 이어짐이 깨지지 않았다(관문이 다시 쟀다) — 결정 B 의 범위 안이다.
+    - 남은 것: 빈 설정 세션이 고친 항목만 다시 잰다(요청함).
 
 ## 사전 실험 기록 (2026-10-24)
 

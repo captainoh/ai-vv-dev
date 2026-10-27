@@ -19,7 +19,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from helpers import TempRepo, edit_turn, user_turn, write_transcript
+from helpers import TempRepo, edit_turn, tool_result_turn, user_turn, write_transcript
 
 import doc_check_notice as H
 
@@ -286,6 +286,32 @@ class TestClosingNotice(unittest.TestCase):
         with TempRepo() as r:
             f = self._doc(r.root, "documents/Works/a/walkthrough.md", status="skeleton")
             self.assertFalse(H.is_closing(f))
+
+    def test_skeleton_then_close_in_one_session_speaks(self):
+        """🔴 같은 세션의 «골격 → 마감» — 골격을 쓴 편집이 마감 환기를 누르면 안 된다 (2026-10-27 재검증).
+        억제는 «편집했나» 가 아니라 «이 파일에 [마감] 을 이미 냈나» 로 센다(SDD §3.7.1)."""
+        with TempRepo() as r:
+            rel = "documents/Works/a/walkthrough.md"
+            tp = write_transcript(r.root, user_turn(), edit_turn(str(r.root / rel)))
+            self.assertFalse(H.closing_said({"transcript_path": str(tp)}, rel))
+
+    def test_closing_said_once_is_silent(self):
+        """한 번 낸 뒤에는 침묵한다 — 파일당 1회."""
+        with TempRepo() as r:
+            rel = "documents/Works/a/walkthrough.md"
+            said = "\n".join(H.closing_notice(rel))
+            tp = write_transcript(r.root, user_turn(), tool_result_turn(said))
+            self.assertTrue(H.closing_said({"transcript_path": str(tp)}, rel))
+            self.assertFalse(H.closing_said({"transcript_path": str(tp)}, "documents/Works/b/walkthrough.md"))
+
+    def test_closing_said_ignores_our_own_writing(self):
+        """우리가 «쓴» 줄(assistant)은 세지 않는다 — 이 문구를 편집하는 세션에서 판정이 꺼지지 않게."""
+        with TempRepo() as r:
+            rel = "documents/Works/a/walkthrough.md"
+            mine = {"type": "assistant", "message": {"role": "assistant", "content": [
+                {"type": "text", "text": "\n".join(H.closing_notice(rel))}]}}
+            tp = write_transcript(r.root, user_turn(), mine)
+            self.assertFalse(H.closing_said({"transcript_path": str(tp)}, rel))
 
     def test_notice_path_is_placeholder(self):
         """Analysis 경로는 규격 저장소의 것이다 — 따르는 저장소 안 경로로 읽히지 않게 자리표를 붙인다."""

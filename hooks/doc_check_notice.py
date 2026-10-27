@@ -320,13 +320,34 @@ def is_closing(target: Path) -> bool:
     return bool(CLOSED_STATUS.search(fm))
 
 
+CLOSING_HEAD = "[마감] {rel} —"
+
+
+def closing_said(payload: dict, rel: str) -> bool:
+    """이 세션에서 이 파일에 «[마감]» 을 이미 냈나 — 마감 환기의 억제 (2026-10-27 · [SDD_RM §3.7.1]<!--r928192092251-->).
+
+    🔴 신설 환기의 `already_touched()`(편집했나)를 나눠 쓰지 «않는다».
+       착수 때 형식 골격을 쓴 편집이 마감 편집을 눌러, 같은 세션의 «골격 → 마감» 차례에서
+       환기가 끝내 안 떴다(공개본을 처음 받은 세션의 재검증 실측). 마감의 사건은 «말했나» 로 센다.
+    전사를 못 읽으면 False 를 준다 — 한 번 더 말하는 쪽이 안전하다.
+    """
+    tp = harness.transcript_path(payload)
+    if not tp:
+        return False
+    try:
+        from session_close_notice import _said_before     # H7 의 재발화 방지와 같은 수법 — 우리가 쓴 줄은 안 센다
+    except Exception:
+        return False
+    return _said_before(Path(tp), CLOSING_HEAD.format(rel=rel))
+
+
 def closing_notice(rel: str) -> list[str]:
     """마감 흔적을 보고 [doc-work §2]<!--r333211666110--> 를 상기시킨다 (예정 38 · SR-36).
 
     🔴 **규칙 전문을 베끼지 않는다** — 넷은 «항목 이름» 이고 근거는 링크가 갖는다.
     🔴 **지적이 아니라 환기다** — 밟았으면 그대로 두면 된다(SR-28).
     """
-    return [f"[마감] {rel} — `doc-work` §2 를 밟았나.",
+    return [CLOSING_HEAD.format(rel=rel) + " `doc-work` §2 를 밟았나.",
             "  기계가 못 보는 넷이다 (<ai_agent_skills>/documents/Analysis/doc_work_uncheckable_rules.md)",
             "  · §2 예정에서 끝난 항목은 «줄을 지운다»",
             "  · §1 상태 칸은 «현재 현황» 만 — 끝난 것을 쌓지 않는다",
@@ -442,7 +463,7 @@ def main() -> int:
 
     # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
     #    🔴 검사보다 «먼저» 구한다 — 신설이면 검사 집합 자체가 달라진다([SDD_RM §2.3]<!--r132571989905-->)
-    touched = already_touched(payload, target)     # 같은 억제를 둘이 나눠 쓴다
+    touched = already_touched(payload, target)     # 신설 환기의 억제 — 마감 환기는 따로 센다(아래)
     tracked = is_tracked(root, target)
     is_new = tracked is False and not touched
 
@@ -460,14 +481,14 @@ def main() -> int:
                                   committed_lines(root, target, tracked))
         except Exception as e:                     # 🔴 이 갈래가 실패해도 나머지 되먹임은 선다
             print(f"[doc_check] 새로 쓴 줄 판정이 실패했으나 넘어간다: {e}", file=sys.stderr)
-    closing = not touched and is_closing(target)    # 예정 38 — 파일당 1회
+    rel = target.relative_to(root).as_posix()
+    closing = is_closing(target) and not closing_said(payload, rel)    # 예정 38 — 파일당 1회
     if not hits and not is_new and not closing:
         return harness.silent(payload=payload)
 
     # 🔴 바로 찍지 «않고» 모은다 — 되먹임 «꼴» 이 harness 마다 다르다([SDD_RM §18.3]<!--r684526218737-->).
     lines: list[str] = []
     say = lines.append
-    rel = target.relative_to(root).as_posix()
     if is_new:
         for line in new_doc_notice(rel, target):
             say(line)

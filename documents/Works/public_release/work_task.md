@@ -178,6 +178,8 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
       - H7 이 그 세션의 `doc-place` 누락을 다시 잡았다 — 새 폴더의 첫 파일(`work_plan`)은 목록에서 빠졌다. 병렬 Write 에서 «폴더 첫 문서» 판정이 실행 순서에 따라 갈린 것으로 보인다(기록만 · 고치지 않는다).
     - 2차 수정(사용자 승인 2026-10-27) — G1 은 알려진 한계 · 주석([doc_procedure Phase 225](../../Implementation/skills/doc_procedure/feature_task/phase_225.md)<!--r470605254602-->) · 예시 셋([doc_rules Phase 182](../../Implementation/documentation_system/doc_rules/feature_task/phase_182.md)<!--r158776050177-->) · 마감 억제는 설계 `SDD_RM §3.7.1` 검토 뒤 hooks Phase 163.
       (6) 경위 경로 자리표는 이 세션에서 실물로 확인했다 — Phase 를 닫을 때 뜬 마감 환기가 `<ai_agent_skills>/documents/Analysis/…` 를 냈다.
+    - 마감 억제를 고쳤다 — [hooks Phase 163](../../Implementation/rule_monitoring/hooks/feature_task/phase_163.md)<!--r244142134012--> · 설계는 검토 · 승인. 끝-대-끝(골격 «없음» → 마감 «있음» → 다시 «없음») 통과.
+    - 남은 것: 스테이징에 이어 보내기 → `--verify` → 빈 설정 세션이 (8) 뒤 절반 · (6) 출력 · G1 주석 · 예시 셋을 다시 잰다.
 
 ## 사전 실험 기록 (2026-10-24)
 

@@ -337,7 +337,7 @@ Write/Edit ──▶ doc_check_notice.py                    (H2·SR-40 · H7 의
                │     └─ 폴더의 첫 문서면 문구가 강해진다 → 이 문자열을 H7 이 뒤에 읽는다
                ├─ 마감 흔적이면: 종료 절차 환기 + 판 올림 판정 환기   (SR-110 · 2026-09-10)
                │     ├─ is_closing()          walkthrough 작성(형식 골격 제외) · status: closed
-               │     ├─ already_touched()     파일당 1회로 누른다
+               │     ├─ closing_said()        이 파일에 [마감] 을 이미 냈나 — 파일당 1회
                │     └─ 변경 계약 두 규칙      발화한 것만 «한 줄»
                └─ E·F·L·W9 (신설이면 +W2·D10·D12·D24·W14) 면 exit 2 로 stderr 되먹임
 ```
@@ -506,7 +506,7 @@ main()                                            PostToolUse 마다
   ├─ is_new 판정 = is_tracked(...) is False
   │                and not already_touched(...)   ← 두 조건의 «곱»이다
   ├─ check_docs.run_one(root, target, th, is_new) ← 문서 단위 검사만
-  ├─ closing 판정 = not touched and is_closing(target)   ← 마감 환기(2026-08-13)
+  ├─ closing 판정 = is_closing(target) and not closing_said(...)   ← 마감 환기(2026-08-13 · 억제는 2026-10-27)
   ├─ is_new 면 new_doc_notice(...) 를 먼저 낸다
   ├─ closing 이면 closing_notice(...) 를 낸다
   └─ 셋 중 하나라도 있으면 exit 2 (stderr)        전부 없으면 exit 0
@@ -1147,6 +1147,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-27 (3차)** — `H2` 마감 환기의 억제를 `closing_said()`(이미 냈나)로 바꿨다 — 신설 환기의 `already_touched()` 를 나눠 쓰면 같은 세션의 «골격 → 마감» 에서 환기가 안 뜬다. 경위: [hooks Phase 163](../Implementation/rule_monitoring/hooks/feature_task/phase_163.md)<!--r244142134012-->
 
 - **2026-10-27 (2차)** — `H2` 마감 흔적에서 형식 골격 `walkthrough` 를 뺐다. 경위: [hooks Phase 162](../Implementation/rule_monitoring/hooks/feature_task/phase_162.md)<!--r238002749196-->
 

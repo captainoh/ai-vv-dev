@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 tag: t915970382932
 source:
@@ -302,7 +302,7 @@ Set-Content -Path C:\<작업공간>\<project>\.surface_check.json `
   -Value '{ "cmd": "<검토기 실행 명령>" }'
 ```
 
-- **사슬 문서를 둔 저장소만** — `OCD`·`SyRS`·`SDD` 가 하나도 없으면 검토할 문장이 없다
+- **표면 검토 대상을 둔 저장소만** — `MRS`·`OCD`·`SyRS`·`SDD` 가 하나도 없으면 검토할 문장이 없다
 - **템플릿이 없다** — 명령이 **장치마다 다르다.** 실물은 `ai_agent_skills` 의 것을 본다
 - **git 에서 제외한다** — 절대경로가 들어간다([SR-10]<!--r837442057675--> 과 같은 이유). `Add-Content -Path <project>/.gitignore -Value ".surface_check.json"`
 - 없으면 표면 검토가 **안 돈다** — 그 사실은 **사슬 문서를 고칠 때만** 뜬다
@@ -412,6 +412,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-10-28** — 표면 검토 설정 절의 «사슬 문서를 둔 저장소만» 을 «표면 검토 대상(`MRS` · `OCD` · `SyRS` · `SDD`)을 둔 저장소만» 으로 — 검사기 게이트에 `MRS` 가 들었다(체계 `v8.264`). 경위: [chain_doc_scope 계획서](../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 
 - **2026-10-27** — 1-2 를 «재개 폴더는 미리 만들지 않는다» 로 고쳤다 — 작업공간 표지는 체계 `v8.169` 부터 부트스트랩이 심는 `CLAUDE.md` · `GEMINI.md` 쌍이다. clone 폴더는 자리표 `<ai_agent_skills>` 로 적는다(공개본이면 `ai-vv-dev`). 경위: [doc_procedure Phase 224](../Implementation/skills/doc_procedure/feature_task/phase_224.md)<!--r575354606048-->
 

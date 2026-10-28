@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-10-28
 status: reviewed
 tag: t471284716543
 source:
@@ -562,7 +562,7 @@ check_type_status  type × status            F5   ← 옛 값 집합이 비어 �
 check_zones      최상위 구역(머리글·이력·용어)  W14  ← 래칫
 check_placement  type ↔ 폴더                  L1
 check_filename_type 파일명 ↔ type           L4   ← walkthrough 는 Works/ 안만
-check_upstream   상위 링크 표기               L2   ← 계획서·사슬 문서에 더해 phase 도(v8.160)
+check_upstream   상위 링크 표기               L2   ← 계획서·사슬 문서에 더해 phase 도(v8.160) · 시험 계획 포함 · 시험 결과 제외(v8.264)
 check_readability 볼드 밀도 · 폭 · 표 열 수    W5·W6·W7
 check_references 지칭어 표지                  R1
 check_section_refs 가리키는 절이 있나          R2   ← 평문 절 참조 판독기(SDD §19)
@@ -1147,6 +1147,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-28** — `check_upstream`(`검사 L2`) 행에 «시험 계획 포함 · 시험 결과 제외» 를 밝혔다(체계 `v8.264`). 경위: [doc_checker Phase 262](../Implementation/rule_monitoring/doc_checker/feature_task/phase_262.md)<!--r636846761287-->
 
 - **2026-10-27 (3차)** — `H2` 마감 환기의 억제를 `closing_said()`(이미 냈나)로 바꿨다 — 신설 환기의 `already_touched()` 를 나눠 쓰면 같은 세션의 «골격 → 마감» 에서 환기가 안 뜬다. 경위: [hooks Phase 163](../Implementation/rule_monitoring/hooks/feature_task/phase_163.md)<!--r244142134012-->
 

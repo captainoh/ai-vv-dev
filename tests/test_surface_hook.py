@@ -57,10 +57,17 @@ class TestChainFilter(unittest.TestCase):
     """`changed_chain_docs` 가 무엇을 거르나 — 경로 판정을 그대로 쓴다."""
 
     def test_chain_prefixes(self):
-        self.assertEqual(H.CHAIN, ("documents/OCD/", "documents/SyRS/", "documents/SDD/"))
+        """표면 검토 대상 넷 — `MRS` 는 체계 v8.264 에 더했다."""
+        self.assertEqual(H.CHAIN, ("documents/MRS/", "documents/OCD/", "documents/SyRS/", "documents/SDD/"))
+
+    def test_hook_and_checker_agree(self):
+        """hook 의 경로와 검사기의 층 표가 갈리면 한쪽만 깨운다 — 같은 넷이어야 한다."""
+        import check_surface
+        self.assertEqual(set(H.CHAIN), {f"documents/{d}/" for d in check_surface.LAYER_DIR.values()})
 
     def test_non_chain_paths_excluded(self):
         for rel in ("documents/Works/x/work_task.md", "scripts/check_docs.py",
+                    "documents/Integration_Test/Integration_Test.md",
                     "documents/documentation_system/04_format.md"):
             self.assertFalse(any(rel.startswith(c) for c in H.CHAIN), rel)
 

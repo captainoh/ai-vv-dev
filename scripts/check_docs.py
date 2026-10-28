@@ -2424,7 +2424,7 @@ def _code_types() -> dict:
         "D56": frozenset({"sdd"}),
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
-        "L2":  frozenset(UPSTREAM_CHAIN_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
+        "L2":  frozenset(UPSTREAM_LINK_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
         "W4":  frozenset({"work_plan", "work_task", "walkthrough"}),
     })
     return m
@@ -5571,6 +5571,10 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
 #      실측에서 「상위 버전 대기」·「상위 링크는 E3 예외」가 잡혔다.
 UPSTREAM_LABEL = re.compile(rf"^[|>].*\*\*(상위|변경 대상){GLOSS}\*\*")   # 병기를 받는다(DD-RM-59)
 UPSTREAM_CHAIN_TYPES = frozenset({"mrs", "ocd", "syrs", "sdd"})
+# 🔴 `검사 L2` 는 시험 계획(`test`)도 본다 (체계 v8.264 · 2026-10-28) — `verifies` 로 요구를 받는 사슬 문서라
+#    되돌아갈 `상위` 가 머리글에 있어야 한다. 시험 결과(`test_result`)는 박제라 재지 않는다.
+#    `D21`(하위 목록 금지)은 옛 집합 그대로다 — 시험은 사슬의 끝이라 담을 하위가 없다. 그래서 집합을 갈랐다.
+UPSTREAM_LINK_TYPES = UPSTREAM_CHAIN_TYPES | {"test"}
 UPSTREAM_NONE = re.compile(r"(상위|상향)\s*(링크)?\s*(가|는|를)?\s*(없|불필요|해당 없)")
 HEADER_LINES = 40
 
@@ -5625,7 +5629,7 @@ def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
     #    재는 자리가 «Works 쪽에만» 있어 진입점급 8건이 어느 검사에도 안 걸렸다.
     #    폴더가 된 설계 조각은 `rule_file` 이라 여기 오지 않는다 — `D12` 가 본다.
     kind = (doc.frontmatter.get("type") or "").strip()
-    is_chain = kind in UPSTREAM_CHAIN_TYPES
+    is_chain = kind in UPSTREAM_LINK_TYPES
     # 🔴 `phase` 도 본다 (체계 v8.160 · 2026-08-30) — 사슬의 «잎» 이라 그것만 열면 위가 안 보인다.
     #    🔴 `v8.158` 이 「`검사 L2` 가 이미 잰다」로 적었으나 «거짓» 이었다 — 그때 이 함수는
     #       그 계열을 한 건도 보지 않았다(실측: 지적 0건 · 두 행이 다 없는 문서 104건).
@@ -7577,7 +7581,7 @@ REQUIRED_CONFIGS = (
     ("documents/change_contract.yaml",
      "이 저장소 고유 규칙이 없어 «공통 규칙만» 돈다", False, False),
     (".surface_check.json",
-     "표면 검토가 안 돈다 — 사슬 문서를 «고칠 때만» 그 사실이 뜬다", True, True),
+     "표면 검토가 안 돈다 — 표면 검토 대상을 «고칠 때만» 그 사실이 뜬다", True, True),
 )
 # 장치마다 두는 git 밖 설정 — 새 clone 이면 어느 장치든 빠져 있다 ([SDD_RM §5.5]<!--r806728040674--> · 2026-10-27).
 #   🔴 알리기는 한다([SR-76]) · 경고 기준선의 «늘었나» 에서만 뺀다 — 세면 새 clone 의 `check_all` 이 실패한다.
@@ -7600,11 +7604,12 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
     """
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
-    chain = any((root / docs / d).is_dir() for d in ("OCD", "SyRS", "SDD"))
+    # 🔴 표면 검토 대상의 폴더다 — `MRS` 를 더했다 (체계 v8.264 · 2026-10-28 · `SDD §5` 게이트와 짝).
+    chain = any((root / docs / d).is_dir() for d in ("MRS", "OCD", "SyRS", "SDD"))
     out: list[Finding] = []
     for rel, why, chain_only, device in REQUIRED_CONFIGS:
         if chain_only and not chain:
-            continue                    # 사슬 문서가 없으면 표면 검토가 설 자리도 없다
+            continue                    # 표면 검토 대상이 없으면 표면 검토가 설 자리도 없다
         if (root / rel).exists():
             continue
         out.append(Finding(

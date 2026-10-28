@@ -186,7 +186,7 @@ python <ai_agent_skills>\scripts\check_docs.py --root <project> --print-config
 **가장 흔한데 어느 skill 도 갖지 않던 자리다.** 여기서 끝난다.
 
 **git 에서 뺀 설정은 clone 으로 안 온다** — `.surface_check.json` 이 그렇다(절대경로가 든다).
-**사슬 문서(`OCD`·`SyRS`·`SDD`)를 가진 저장소마다** 다시 둔다.
+**표면 검토 대상(`MRS`·`OCD`·`SyRS`·`SDD`)을 가진 저장소마다** 다시 둔다.
 
 ```powershell
 Set-Content -Path <project>\.surface_check.json -Value '{ "cmd": "<검토기 실행 명령>" }'
@@ -285,4 +285,4 @@ Get-ChildItem <ai_agent_skills>\documents\documentation_system\Changelog | Selec
 | 멱등(idempotent) | 여러 번 돌려도 결과가 같은 것 |
 | 자리표시자 | `<검토기 실행 명령>` 처럼 나중에 채울 자리로 남긴 글 |
 | 장치별 설정 | 기계마다 값이 달라 **git 에서 빼 두는** 설정. clone 해도 안 따라온다 |
-| 사슬 문서 | `OCD`·`SyRS`·`SDD` — 운용에서 설계까지 이어지는 문서 |
+| 표면 검토 대상 | `MRS`·`OCD`·`SyRS`·`SDD` — 밖의 검토자가 문장을 읽는 문서. 사슬 문서 중 시험 문서는 들지 않는다 |

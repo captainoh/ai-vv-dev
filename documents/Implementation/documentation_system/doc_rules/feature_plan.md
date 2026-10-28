@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 183](feature_task/phase_183.md)<!--r969470849618--> — «사슬 문서» 의 정의를 용어 요약표 한 곳에 세우고 목적별 이름(검토 대상 · 표면 검토 대상)을 달았다 · `검사 L2` 가 시험 계획도 잰다 · 비밀 등급 «두지 않는 것» 을 넓혔다. 판 `v8.264`. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 
 - **2026-10-27 (2차)** — [Phase 182](feature_task/phase_182.md)<!--r158776050177--> — 완료 항목 예시의 경위 링크 깊이(`../../Works/`) · `templates.md` 의 옛 아카이브 꼴 둘에 «옛 꼴» 표시 · 구간 파일 예시에 `entrypoint: directory`. 판은 올리지 않는다.
 

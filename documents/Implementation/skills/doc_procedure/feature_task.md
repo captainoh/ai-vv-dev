@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -110,6 +110,7 @@ tag: t662879854391
 | 223 | [Phase 223 ✅ — 본문 언어 skill `doc-language` · skill 설명 한·영 병기 (2026-10-26)](feature_task/phase_223.md)<!--r937692599598--> | 🟢 |
 | 224 | [공개본을 처음 받은 세션이 짚은 `doc-adopt` · `doc-work` 의 자리 (2026-10-27)](feature_task/phase_224.md)<!--r575354606048--> | 🟢 |
 | 225 | [`doc-adopt` 의 G1 확인이 바꾼 설정 폴더를 대변하지 않는다 (2026-10-27)](feature_task/phase_225.md)<!--r470605254602--> | 🟢 |
+| 226 | [층 판정표에 `MRS` · 시험 · 좁은 «사슬 문서» 괄호를 걷는다 (2026-10-28)](feature_task/phase_226.md)<!--r547583239354--> | 🟢 |
 
 ## 관찰 기록
 

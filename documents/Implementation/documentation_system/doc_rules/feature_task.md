@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 entrypoint: directory
 tag: t208720507971
@@ -140,6 +140,7 @@ tag: t208720507971
 | 180 | [Phase 180 ✅ — `Project_Task` 의 변경이력 구역을 한 꼴로 맞춘다 (`Q-319` · 2026-10-23)](feature_task/phase_180.md)<!--r469879916833--> | 🟢 |
 | 181 | [형식 골격 `walkthrough` 의 작성예시 (2026-10-27)](feature_task/phase_181.md)<!--r986969758239--> | 🟢 |
 | 182 | [완료 항목 예시의 경위 링크 깊이 · 작성예시의 옛 꼴 표시 (2026-10-27)](feature_task/phase_182.md)<!--r158776050177--> | 🟢 |
+| 183 | [«사슬 문서» 의 정의를 한 곳에 · 목적별 이름 셋 · 판 v8.264 (2026-10-28)](feature_task/phase_183.md)<!--r969470849618--> | 🟢 |
 
 ## 앞으로 — 사건 구동
 

@@ -60,6 +60,36 @@ class ChainUpstream(unittest.TestCase):
         self.assertEqual([f for f in check_docs.check_upstream(doc) if f.code == "L2"], [])
 
 
+class TestPlanUpstream(unittest.TestCase):
+    """시험 계획(`test`)도 `검사 L2` 가 잰다 (체계 v8.264 · 2026-10-28).
+
+    시험 계획은 `verifies` 로 요구를 받는 사슬 문서다 — 되돌아갈 `상위` 가 머리글에 있어야 한다.
+    시험 결과(`test_result`)는 박제라 재지 않고, `D21` 은 시험에 걸지 않는다(담을 하위가 없다).
+    """
+    PLAN = "documents/Integration_Test/Integration_Test.md"
+
+    def _l2(self, t: str, rows: str, rel: str = PLAN):
+        doc = _load(rel, HEAD.format(t=t, rows=rows))
+        return [f for f in check_docs.check_upstream(doc) if f.code == "L2"]
+
+    def test_시험_계획에_상위가_없으면_잡는다(self):
+        self.assertEqual(len(self._l2("test", "| **무엇을 시험하나** | 접점 |")), 1)
+
+    def test_시험_계획에_상위가_있으면_조용하다(self):
+        self.assertEqual(self._l2("test", "| **상위** | [SyRS](../SyRS/SyRS.md) |"), [])
+
+    def test_시험_결과는_재지_않는다(self):
+        self.assertEqual(self._l2("test_result", "| **환경** | Windows |",
+                                  "documents/Integration_Test/results/2026-10-28.md"), [])
+
+    def test_D21_은_시험_계획에_걸지_않는다(self):
+        doc = _load(self.PLAN, HEAD2.format(
+            t="test",
+            rows="| **하위** | [A](a.md)<br>[B](b.md) |",
+            body="본문"))
+        self.assertEqual([f for f in check_docs.check_chain_existence(doc) if f.code == "D21"], [])
+
+
 PHASE = """---
 type: phase
 updated: 2026-08-30

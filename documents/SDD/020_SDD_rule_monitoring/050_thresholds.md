@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-09-17
+updated: 2026-10-28
 status: reviewed
 tag: t214130400267
 source:
@@ -425,7 +425,7 @@ STATE_CODES = frozenset({"D46"})     # 저장소 «상태» — 기준선이 세
 |---|---|
 | `.gitattributes` | 언젠가 **오류를 쏟는다** — 사람이 CRLF 로 저장하는 순간 |
 | `documents/change_contract.yaml` | **조용히 일부만** 돈다 — 공통 규칙만 |
-| `.surface_check.json` | **사슬 문서를 고칠 때만** 운다 |
+| `.surface_check.json` | **표면 검토 대상을 고칠 때만** 운다 |
 | `.doccheck.json` 의 `doc_system_version` | **밀린 것을 밀린 줄 모른다** |
 
 **넷의 실패 양상이 다르다** — *「검사가 꺼진다」* 하나로 묶을 수 없다.
@@ -452,7 +452,7 @@ STATE_CODES = frozenset({"D46"})     # 저장소 «상태» — 기준선이 세
 
 | 게이트 | 무엇 | 왜 |
 |---|---|---|
-| 사슬 | `.surface_check.json` 은 `OCD`·`SyRS`·`SDD` 가 **하나라도 있을 때만** | 없으면 검토할 문장이 없다 |
+| 사슬 | `.surface_check.json` 은 표면 검토 대상(`MRS`·`OCD`·`SyRS`·`SDD`)이 **하나라도 있을 때만** | 없으면 검토할 문장이 없다 |
 | 축 | **`documents` 축에서만** 잰다 | 축마다 재면 같은 지적이 **세 번** 뜬다 |
 | 없음 | `doc_system_version` 에는 **게이트가 없다** | 문서 루트면 이미 체계를 채택한 것이다 |
 

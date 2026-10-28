@@ -30,7 +30,11 @@ import re
 import sys
 from pathlib import Path
 
-LAYER_SKILL = {"OCD": "doc-ocd", "SyRS": "doc-syrs", "SDD": "doc-sdd"}
+LAYER_SKILL = {"MRS": "doc-ocd", "OCD": "doc-ocd", "SyRS": "doc-syrs", "SDD": "doc-sdd"}
+# 🔴 `MRS` 는 그 층을 이끄는 skill 이 없어 `doc-ocd` 를 빌리되 «공통 물음(`C*`)만» 던진다
+#    (체계 v8.264 · 2026-10-28 · `SDD §3.11`). 고유 물음(`O*`)은 시나리오 · 밖 배정표 · 사용자 역할을
+#    묻는다 — `MRS` 에는 그 구조가 없어 «해당 없음» 을 위반으로 읽게 된다.
+LAYER_ONLY = {"MRS": "C"}
 MARK = re.compile(r"<!--surface:([^|]+)\|([^|]+)\|([^>]*?)-->")
 
 
@@ -106,6 +110,16 @@ def surface_items(skill_path: Path) -> list[tuple[str, str, str]]:
     return out
 
 
+def layer_items(rules: Path, layer: str) -> list[tuple[str, str, str]]:
+    """그 층에 던질 물음 — 규칙 파일의 표면 항목 중 그 층이 받는 것만(`LAYER_ONLY`).
+
+    🔴 프롬프트와 항목 지문(`check_surface.item_digest`)이 «같은 함수» 를 부른다.
+       따로 거르면 지문이 안 던진 물음까지 세어, 그 물음이 바뀔 때 엉뚱한 층이 «전부 새것» 이 된다.
+    """
+    only = LAYER_ONLY.get(layer)
+    return [x for x in surface_items(skill_file(rules, layer)) if not only or x[0].startswith(only)]
+
+
 def numbered(text: str) -> str:
     """줄 번호를 붙인다 — 검토자가 `LINES` 좌표를 낼 수 있어야 한다 (Phase 23)."""
     return "\n".join(f"{i:5d}| {l}"
@@ -122,7 +136,7 @@ def build(rules: Path, layer: str, target: Path, body: str | None = None) -> str
        그 갈래로 죽었다. **크기와 무관하다**: 56줄짜리가 죽고 149줄짜리가 통과했다.
        본문을 실으면 **도구 호출이 0** 이 되어 이 갈래 자체가 사라진다.
     """
-    items = surface_items(skill_file(rules, layer))
+    items = layer_items(rules, layer)
     seen: set[str] = set()
     uniq = [(i, s, t) for i, s, t in items if not (i in seen or seen.add(i))]
 

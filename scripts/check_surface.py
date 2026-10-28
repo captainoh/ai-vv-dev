@@ -48,7 +48,9 @@ STATE = "documents/.surface_state.json"
 # 🔴 전수 fan-out 에서 자식이 «물었다» 를 부모에게 알리는 표지 (2026-09-10).
 #    rc 로는 갈리지 않는다 — 건너뜀도 0 을 낸다.
 STATE_MARK = "[표면:물었다]"
-LAYER_DIR = {"OCD": "OCD", "SyRS": "SyRS", "SDD": "SDD"}
+# 🔴 받는 층은 «표면 검토 대상» 넷이다 — `MRS` 는 체계 v8.264(2026-10-28)에 더했다.
+#    시험 문서는 받지 않는다 — «어떻게 재나» 가 본업이라 하위층 혼입 물음이 오탐을 낸다([SR-43]).
+LAYER_DIR = {"MRS": "MRS", "OCD": "OCD", "SyRS": "SyRS", "SDD": "SDD"}
 
 # 🔴 층은 «경로» 가 정하고 `type` 은 «제외» 를 정한다 ([SDD_RM §3.11.1]<!--r507957193423-->).
 #    같은 폴더에 사슬이 아닌 것이 온다 — 변경이력·용어집·지도가 그렇다.
@@ -141,8 +143,8 @@ def item_digest(rules: Path, layer: str) -> str:
        사람이 기억할 일로 두지 않는다.
     🔴 인자는 «규칙» 자리다 — 검사 «대상» 저장소가 아니다(Phase 20 · 2026-09-01).
     """
-    from gen_surface_prompt import surface_items
-    items = surface_items(skill_file(rules, layer))
+    from gen_surface_prompt import layer_items
+    items = layer_items(rules, layer)
     raw = "|".join(f"{i}:{s}:{t}" for i, s, t in sorted(items))
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
@@ -697,11 +699,11 @@ def _run_watched(cmd: list[str], prompt: str, timeout: int, cwd: Path | None,
         shutil.rmtree(work, ignore_errors=True)
 
 
-CHAIN_DIRS = ("documents/OCD", "documents/SyRS", "documents/SDD")
+CHAIN_DIRS = tuple(f"documents/{d}" for d in LAYER_DIR.values())
 
 
 def chain_docs(root: Path) -> list[str]:
-    """사슬 문서 전수. 층이 판정되는 `.md` 만."""
+    """표면 검토 대상 전수. 층이 판정되는 `.md` 만."""
     out = []
     for d in CHAIN_DIRS:
         base = root / d

@@ -1137,6 +1137,20 @@ class TestWarningBaseline(unittest.TestCase):
             paths = [f.path for f in C.check_config_presence(r.root) if f.code == "D35"]
             self.assertIn(".surface_check.json", paths)
 
+    # ── 게이트는 «표면 검토 대상» 의 폴더다 — `MRS` 도 든다 (체계 v8.264 · 2026-10-28) ──
+    def test_mrs_alone_asks_for_surface_config(self):
+        with TempRepo() as r:
+            (r.root / "documents" / "MRS").mkdir(parents=True, exist_ok=True)
+            paths = [f.path for f in C.check_config_presence(r.root) if f.code == "D35"]
+            self.assertIn(".surface_check.json", paths)
+
+    def test_test_folder_alone_does_not_ask(self):
+        """대조군 — 시험 문서는 표면 검토 대상이 아니다."""
+        with TempRepo() as r:
+            (r.root / "documents" / "Integration_Test").mkdir(parents=True, exist_ok=True)
+            paths = [f.path for f in C.check_config_presence(r.root) if f.code == "D35"]
+            self.assertNotIn(".surface_check.json", paths)
+
 
 class TestCliSpecExempt(unittest.TestCase):
     """CLI 규격 frontmatter 를 쓰는 파일은 면제다 (2026-08-08 · Phase 58).

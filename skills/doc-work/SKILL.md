@@ -126,11 +126,16 @@ description: "Walk the document steps at the start and end of a task: three work
 
 | 무엇이 달라지나 | 여는 층 |
 |---|---|
+| 시장이 **무엇을 원하나** — 새 시장 요구(제품형만) | `MRS` |
 | 누가 **어떤 흐름으로** 쓰나 — 새 역할 · 새 흐름 | `OCD` |
 | 시스템이 **보장하는 것** — 없던 것 · 넓힘 · 철회 | `SyRS` |
 | **이루는 법** — 모듈 경계 · 인터페이스 · 설계 항목 | `SDD` |
 | **만드는 차례** — 새 Feature · Phase | `Implementation` |
+| **지키는지 재는 법** — 되풀이되는 접점 시험이 생기거나 바뀐다 | `Integration_Test`(시험 계획) |
 | **적고 부르는 법만** — 체계 · skill · 도구 · 검사기 | **없다** |
+
+**사슬 문서는 `Implementation` 을 뺀 다섯이다**(체계 `v8.264`) — `Implementation` 은 사슬에 걸리는 작업 문서다.
+정의는 [용어 요약표](../../documents/documentation_system/980_glossary.md)<!--r702221710856--> 의 «사슬 문서» 가 갖는다.
 
 **«여는 조건» 은 여기가 정하지 않는다** — 각 층 skill 의 `§0` 이 정본이다(SSOT).
 이 표가 하는 것은 **어느 문을 두드릴지** 고르는 것뿐이다.
@@ -177,16 +182,18 @@ description: "Walk the document steps at the start and end of a task: three work
 #### 순서가 있다 — 아래를 먼저 쓰면 상위가 없어 `implements` 를 못 적는다
 
 ```text
-OCD  →  SyRS  →  SDD  →  Implementation
-운용     요구     설계        구현
+(MRS)  →  OCD  →  SyRS  →  SDD  →  Implementation  →  Integration_Test
+시장       운용     요구     설계        구현               시험
 ```
 
 | 층 | 무엇을 답하나 | 부를 skill |
 |---|---|---|
+| `MRS` | 시장이 **무엇을** 원하나 — 제품형만 | 없다 — 자리와 꼴은 [체계 §4.1]<!--r940905576882--> |
 | `OCD` | 누가 **어떤 흐름으로** 쓰나 | `doc-ocd` |
 | `SyRS` | **무엇을** 해야 하나 · 어떻게 검증하나 | `doc-syrs` |
 | `SDD` | **어떻게** 이루나 | `doc-sdd` |
 | `Implementation` | **어떤 순서로** 만들었나 | `doc-impl` |
+| `Integration_Test` | 만든 것이 요구를 **지키나** — 되풀이되는 접점 시험 | 없다 — 자리와 꼴은 [체계 §4.7]<!--r864656717154--> |
 
 **한 층을 건너뛰지 않는다.** 건너뛰면 그 층이 영영 안 채워진다 —
 실사고: `SyRS` 가 `OCD` 를 두고도 `implements` 를 두 달 안 가졌다(체계 `v8.124`).
@@ -415,6 +422,7 @@ pwsh install/sync_all.ps1                                # 배포 — copy 사�
 | 운용 흐름이 바뀌었다 · 새 흐름이 생겼다 | `OCD` | [`doc-ocd`](../doc-ocd/SKILL.md) |
 | 요구에서 출발했다 · 요구를 바꿨다 | `SyRS` (`MRS` 가 있을 시 함께) | [`doc-syrs`](../doc-syrs/SKILL.md) |
 | 모듈 경계·인터페이스 | `SDD` + **ADR 신설**(왜 바꿨나) | [`doc-sdd`](../doc-sdd/SKILL.md) |
+| 시험이 **무엇을 재나** 가 바뀌었다 · 되풀이 시험이 생겼다 | `Integration_Test` 계획 | 없다 — [체계 §4.7]<!--r864656717154--> |
 | 모듈 **내부**만 | 없다 | — |
 
 **`OCD` 를 빠뜨리기 쉽다** — 종전 `§2.5` 표에 그 행이 **아예 없었다**(2026-09-08 신설).

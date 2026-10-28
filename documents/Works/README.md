@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-10-24
+updated: 2026-10-28
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -264,6 +264,7 @@ tag: t489237488650
 | `candidate_volume_ruler` | [`C2` 후보의 자와 목록](candidate_volume_ruler/walkthrough.md)<!--r223464525668--> | 2026-08-28 |
 | `chain_consistency_check` | [사슬 대조](chain_consistency_check/walkthrough.md)<!--r374128058558--> | 2026-08-17 |
 | `chain_declaration_mismatch` | [이행표 ↔ `implements` 대조](chain_declaration_mismatch/walkthrough.md)<!--r238506109861--> | 2026-09-01 |
+| `chain_doc_scope` | [«사슬 문서» 의 정의를 한 곳에 세운다](chain_doc_scope/walkthrough.md)<!--r949890548543--> | 2026-10-28 |
 | `chain_docs_no_queue_pointers` | [사슬 문서가 대기열을 가리키지 않게 했다](chain_docs_no_queue_pointers/walkthrough.md)<!--r310884667675--> | 2026-08-22 |
 | `chain_document_grammar` | [사슬 문서 기술법](chain_document_grammar/walkthrough.md)<!--r747206122070--> | 2026-08-25 |
 | `chain_entry_rename` | [사슬 진입점 개명과 `sub/` 제거](chain_entry_rename/walkthrough.md)<!--r456119973983--> | 2026-09-06 |

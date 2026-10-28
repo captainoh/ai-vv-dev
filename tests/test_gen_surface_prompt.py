@@ -21,7 +21,7 @@ from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
-from gen_surface_prompt import build, numbered, surface_items
+from gen_surface_prompt import build, layer_items, numbered, surface_items
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -101,6 +101,26 @@ class TestBuild(unittest.TestCase):
     def test_layer_specific_items(self):
         self.assertIn("O1", self.text)
         self.assertNotIn("\nY1 ", self.text)   # SyRS 전용
+
+
+class TestMrsLayer(unittest.TestCase):
+    """`MRS` 는 `doc-ocd` 를 빌리되 공통 물음(`C*`)만 던진다 (체계 v8.264 · 2026-10-28)."""
+
+    def test_only_common_items(self):
+        ids = [i for i, _, _ in layer_items(ROOT, "MRS")]
+        self.assertTrue(ids)
+        self.assertTrue(all(i.startswith("C") for i in ids), ids)
+
+    def test_ocd_still_gets_its_own_items(self):
+        """대조군 — 거르기가 빌려 준 층(`OCD`)의 물음을 깎지 않는다."""
+        ids = {i for i, _, _ in layer_items(ROOT, "OCD")}
+        self.assertIn("O1", ids)
+        self.assertEqual(ids, {i for i, _, _ in surface_items(ROOT / "skills" / "doc-ocd" / "SKILL.md")})
+
+    def test_prompt_has_no_ocd_only_items(self):
+        text = build(ROOT, "MRS", "documents/MRS/000_MRS_x.md")
+        self.assertIn("C1", text)
+        self.assertNotIn("\nO1 ", text)
 
 
 if __name__ == "__main__":

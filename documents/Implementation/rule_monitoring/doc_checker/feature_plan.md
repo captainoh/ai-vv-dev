@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-28 (2차)** — [Phase 262](feature_task/phase_262.md)<!--r636846761287--> — `검사 L2` 가 시험 계획(`test`)도 본다(`UPSTREAM_LINK_TYPES` · `D21` 은 옛 집합) · `D35` 의 표면 검토 게이트에 `MRS`. 네 저장소에서 늘어난 지적 0. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
+
 - **2026-10-28** — [Phase 261](feature_task/phase_261.md)<!--r711317015429--> — `검사 W11` · `W15` 가 링크 대상을 `resolve()` 하지 않는다 — symlink 아래 루트(macOS `/var`)에서 상대경로가 «루트 밖» 으로 죽었다(Mac 회차).
 
 - **2026-10-27** — [Phase 260](feature_task/phase_260.md)<!--r172301595576--> — 장치 설정(`.surface_check.json`)의 «빠짐» 은 `검사 D35` 가 알리되 경고 기준선이 세지 않는다. 새 clone 의 `check_all` 이 «늘었다» 로 실패했다(public_release «새 clone 어긋남»). `implements` 는 그대로다 — [DD-RM-26]<!--r806728040674--> 안이다.

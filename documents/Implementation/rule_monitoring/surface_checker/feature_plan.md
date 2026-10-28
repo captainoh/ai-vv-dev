@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-15
+updated: 2026-10-28
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
@@ -48,6 +48,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 227](feature_task/phase_227.md)<!--r866613386671--> — 표면 검토가 `MRS` 를 받는다 — `doc-ocd` 의 공통 물음(`C*`)만(`LAYER_ONLY` · `layer_items`) · hook 경로 · 후보 규칙의 «아래». `OCD` 항목 지문은 그대로다. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 
 - **2026-10-15 (2차)** — [Phase 226](feature_task/phase_226.md)<!--r399981182360--> — 「이 파일」 행 값을 **좌표 꼴일 때만** 절 좌표로 쓰고 첫 « — » 앞까지 자른다(`Q-307` · [DD-RM-18]<!--r507957193423-->). 진입점의 설명문과 조각 11개의 꼬리 설명이 화면과 프롬프트의 좌표 자리에 실리고 있었다.
 

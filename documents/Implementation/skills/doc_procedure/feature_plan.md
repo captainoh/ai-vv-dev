@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 tag: t682138365086
 source:
@@ -150,6 +150,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 226](feature_task/phase_226.md)<!--r547583239354--> — `doc-work §1.3` · `§2.0` 판정표에 `MRS` · 시험 행 · `doc-adopt` · `doc-place` 의 좁은 «사슬 문서» 괄호를 걷었다. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 
 - **2026-10-27 (2차)** — [Phase 225](feature_task/phase_225.md)<!--r470605254602--> — `doc-adopt` 의 G1 확인은 `CLAUDE_CONFIG_DIR` 로 바꾼 설정 폴더를 대변하지 않는다 — 주석 한 줄 · 안내의 알려진 한계
 

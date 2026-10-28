@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-24
+updated: 2026-10-28
 status: reviewed
 tag: t630562673631
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 624 | 2026-10-28 | [«사슬 문서» 를 한 곳에서 정의하고 목적별 이름 둘을 달았다(판 `v8.264`)](completed_601_630/entry_2026-10-28_chain_doc_scope.md)<!--r411239859436--> | — |
 | 623 | 2026-10-26 | [비밀 등급 폴더 체계가 공개 설계 · 문서 체계 · 사내 권한에 주는 영향을 쟀다](completed_601_630/entry_2026-10-26_secret_level_folders.md)<!--r606131216436--> | — |
 | 622 | 2026-10-24 | [공개본에 git 이력이 없을 때 다른 AI 의 맥락 파악이 무엇을 잃는지 쟀다](completed_601_630/entry_2026-10-24_public_history_ai_context.md)<!--r801527118380--> | — |
 | 621 | 2026-10-24 | [공개 전환 · 이식성 · 이력 없는 공개본(B안)의 AI 영향을 쟀다](completed_601_630/entry_2026-10-24_public_release_portability.md)<!--r156205514947--> | — |

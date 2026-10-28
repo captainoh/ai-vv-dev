@@ -63,7 +63,8 @@ SHELL_WRITE = re.compile(
     r"|(?:Set|Add|Clear)-Content|Out-File|New-Item|(?:Remove|Copy|Move|Rename)-Item"
 )
 SHELL_TOOLS = ("Bash", "PowerShell")
-CHAIN = ("documents/OCD/", "documents/SyRS/", "documents/SDD/")
+# 표면 검토 대상의 폴더 — `MRS` 는 체계 v8.264(2026-10-28)에 더했다. 시험 문서는 받지 않는다.
+CHAIN = ("documents/MRS/", "documents/OCD/", "documents/SyRS/", "documents/SDD/")
 
 
 def _norm(p) -> str:

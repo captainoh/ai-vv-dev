@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-10-26
+updated: 2026-10-28
 status: reviewed
 tag: t885277681207
 ---
@@ -601,7 +601,7 @@ documents/
 | 등급 폴더 | `secret/` **바로 아래 폴더 하나가 등급 하나**다 — 이름은 정책 표의 첫 칸과 같다 |
 | 정책 문서 | **`secret/policy.md` 한 자리** · `type: secret_policy` — `검사 L4` 가 자리와 값을 함께 잠근다 |
 | 안의 자리 | 등급 폴더 안은 `documents/` 의 **축소판**이다 — `Analysis/` · `Reference/` 처럼 같은 폴더를 쓴다 |
-| 두지 않는 것 | **사슬 문서**(`OCD` · `SyRS` · `SDD`) — 공개본의 사슬이 끊긴다 |
+| 두지 않는 것 | **검토 대상 사슬 문서**(`MRS` · `OCD` · `SyRS` · `SDD` · 시험 계획) — 공개본의 사슬이 끊긴다.<br>**시험 결과는 둘 수 있다** — 요구로 가는 링크(`verifies`)는 계획이 갖는다(이 문서 `v8.264`) |
 
 - **`secret/` 바로 아래 «파일» 은 등급이 아니다** — 정책 문서는 공개다.
 - **폴더 이름이 정확히 `secret` 이어야 한다** — `Analysis/secret_x.md` 는 비밀 문서가 아니다.

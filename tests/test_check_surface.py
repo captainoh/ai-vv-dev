@@ -130,6 +130,11 @@ class TestResolve(unittest.TestCase):
         self.assertEqual(resolve_layer("documents/SyRS/000_SyRS_ai_agent_skills.md"), "SyRS")
         self.assertEqual(resolve_layer("documents/SDD/rule_monitoring/02_overview.md"), "SDD")
 
+    def test_mrs_is_a_layer_and_tests_are_not(self):
+        """표면 검토 대상은 넷이다 — `MRS` 는 받고 시험 문서는 받지 않는다 (체계 v8.264)."""
+        self.assertEqual(resolve_layer("documents/MRS/000_MRS_triangle_game.md"), "MRS")
+        self.assertIsNone(resolve_layer("documents/Integration_Test/Integration_Test.md"))
+
     def test_non_chain_is_none(self):
         """사슬이 아닌 것은 건너뛴다 — 체계 규칙서도 사슬이 아니다."""
         self.assertIsNone(resolve_layer("documents/Works/x/work_task.md"))

@@ -114,6 +114,7 @@ HANGUL_COUNT = re.compile(
 
 #   층마다 «아래» 가 다르다 — 자기 층 ID 는 혼입이 아니다.
 LOWER = {
+    "MRS":  re.compile(r"\b(OC|SR|DD|IT)-\d"),   # 체계 v8.264 — 사슬의 꼭대기라 아래가 넷이다
     "OCD":  re.compile(r"\b(SR|DD|IT)-\d"),
     "SyRS": re.compile(r"\b(DD|IT)-\d"),
     "SDD":  re.compile(r"\bIT-\d"),

@@ -2801,7 +2801,7 @@ tag: t299259570106
 | walkthrough | `934678701839` |  |  | 수동 | [walkthrough.md](Works/foldered_doc_spec/walkthrough.md) | (파일) | 7 |
 | walkthrough | `935111442651` |  |  | 수동 | [walkthrough.md](Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 4 |
 | walkthrough | `936186881824` |  |  | 수동 | [walkthrough.md](Works/check_parallelism/walkthrough.md) | (파일) | 6 |
-| walkthrough | `949890548543` |  |  | 수동 | [walkthrough.md](Works/chain_doc_scope/walkthrough.md) | (파일) | 6 |
+| walkthrough | `949890548543` |  |  | 수동 | [walkthrough.md](Works/chain_doc_scope/walkthrough.md) | (파일) | 7 |
 | walkthrough | `950149107789` |  |  | 수동 | [walkthrough.md](Works/declaration_kind_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `952925789406` |  |  | 수동 | [walkthrough.md](Works/absence_declaration_spec/walkthrough.md) | (파일) | 5 |
 | walkthrough | `954932310576` |  |  | 수동 | [walkthrough.md](Works/source_key_resolution/walkthrough.md) | (파일) | 5 |

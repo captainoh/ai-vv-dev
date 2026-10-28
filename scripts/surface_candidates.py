@@ -67,6 +67,11 @@ CHECK_CODE = re.compile(r"검사\s+[EFWLRD]\d+|hook\s+`?H\d+|`?Phase\s+\d+")
 #    옛 `PATH` 는 **지웠다** — 실측에서 그것만 잡는 줄이 **0** 이라 두 벌이 된다(274차와 같은 판단).
 #    실측(2026-08-26): C1 후보 178 → 268 · 검토자 좌표 재현율 50% → 80%. 소급은 하지 않는다.
 SCRIPT_FILE = re.compile(r"[\w.-]+\.(py|ps1)\b")
+# 🔴 SDD 층에서는 코드 · 시험 «파일» 이 하위층이 아니다 (2026-10-28 · Q-322) — 체계 v8.254 의
+#    «SDD 칸 갈래» 가 코드 자리와 시험 파일 경로를 허용했다. 그 층에서 막는 것은 하위층 «문서» 경로와
+#    시험 ID 다. 그래서 SDD 의 `C1` 후보는 파일 이름 대신 이 경로를 본다(OCD · SyRS 는 그대로 파일 이름).
+#    실측(2026-10-28 · 답변 로그): SDD `C1` 지적 10회차 중 7회차가 코드 · 시험 파일, 3회차가 이 꼴이었다.
+LOWER_DOC = re.compile(r"(?<![\w-])(?:\.\./)*(?:Implementation|Integration_Test)/")
 
 # 🔴 «수치» 를 2026-08-26 에 넣었다 (Q-122) — 검토자가 «날짜 없는 실측 수치» 를 되풀이 짚는데
 #    `TIME` 은 «낱말» 만 본다. 관측이 문서 «둘» 에서 쌓여 한 문서의 버릇이 아님이 드러났다.
@@ -210,8 +215,9 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
         return []
 
     c: dict[str, list[int]] = {}
+    lower_file = LOWER_DOC if layer == "SDD" else SCRIPT_FILE   # 🔴 SDD 는 «문서» 경로만 (Q-322)
     c["C1"] = sorted({i for i, l in lines
-                      if lower.search(l) or CHECK_CODE.search(l) or SCRIPT_FILE.search(l)})
+                      if lower.search(l) or CHECK_CODE.search(l) or lower_file.search(l)})
     c["C2"] = sorted({i for i, l in lines
                       if TIME.search(l) or HEADDATE.match(l.strip()) or QUEUE.search(l)
                       or MEASURE_NUM.search(l) or FRACTION.search(l)

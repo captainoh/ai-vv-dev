@@ -144,10 +144,14 @@ updated: 2026-08-26
 
 
 class TestScriptFileMaterial(unittest.TestCase):
-    """C1 — 폴더 접두가 없어도 스크립트 파일명은 하위층 인용이다 (Q-128)."""
+    """C1 — 폴더 접두가 없어도 스크립트 파일명은 하위층 인용이다 (Q-128).
+
+    🔴 2026-10-28(Q-322)부터 **SyRS · OCD 층의 것**이다 — SDD 는 코드 파일을 가리켜도 된다(체계 v8.254).
+       SDD 쪽은 아래 `TestSddLowerIsDocuments` 가 반대를 지킨다.
+    """
 
     def _lines(self):
-        c = candidates(MATERIAL_DOC, "SDD")
+        c = candidates(MATERIAL_DOC, "SyRS")
         return c["C1"], {n: l for n, l in live_lines(MATERIAL_DOC)}
 
     def test_catches_bare_filename(self):
@@ -166,6 +170,40 @@ class TestScriptFileMaterial(unittest.TestCase):
         c1, text = self._lines()
         hit = [n for n in c1 if "개념 이름만" in text.get(n, "")]
         self.assertFalse(hit, "파일명이 없는 행은 C1 후보가 아니다")
+
+
+SDD_LOWER_DOC = """# 설계
+
+| 무엇 | 어디 |
+|---|---|
+| 코드 자리 | `check_surface.py` 의 `resolve_layer` |
+| 재는 시험 | `tests/test_surface_candidates.py` · `match_page_test.dart` |
+| 설계 메모 | [메모](../Implementation/Match/call/feature_plan.md) |
+| 회차 기록 | `Integration_Test/results/2026-10-01.md` |
+| 시험 번호 | IT-12 가 잰다 |
+"""
+
+
+class TestSddLowerIsDocuments(unittest.TestCase):
+    """SDD 의 C1 후보는 하위층 «문서» 경로와 시험 ID 다 — 코드 · 시험 «파일» 이 아니다 (2026-10-28 · Q-322).
+
+    🔴 체계 v8.254 의 «SDD 칸 갈래» 가 코드 자리와 시험 파일 경로를 허용했다.
+       종전 후보가 파일 이름을 짚어 검토자의 오탐이 «후보 안» 으로 그럴듯하게 보였다.
+    """
+
+    def _hits(self, layer):
+        c = candidates(SDD_LOWER_DOC, layer)
+        text = {n: l for n, l in live_lines(SDD_LOWER_DOC)}
+        return {k for k in ("check_surface.py", "match_page_test.dart", "Implementation/",
+                            "Integration_Test/", "IT-12")
+                if any(k in text.get(n, "") for n in c["C1"])}
+
+    def test_sdd_takes_document_paths_and_test_ids_only(self):
+        self.assertEqual(self._hits("SDD"), {"Implementation/", "Integration_Test/", "IT-12"})
+
+    def test_syrs_still_takes_script_files(self):
+        """대조군 — SyRS 에서는 코드 파일 이름이 «어떻게» 로 내려온 하위층 내용이다."""
+        self.assertIn("check_surface.py", self._hits("SyRS"))
 
 
 class TestMeasureNumMaterial(unittest.TestCase):

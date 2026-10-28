@@ -49,6 +49,8 @@ source:
 
 ## 변경이력
 
+- **2026-10-28 (3차)** — [Phase 228](feature_task/phase_228.md)<!--r893468005752--> — SDD 표면 검토가 코드 · 시험 «파일» 을 하위층으로 짚지 않는다 — `doc-sdd` 의 `C1` 물음 · SDD 층 `C1` 후보(파일 이름 대신 하위층 문서 경로 `LOWER_DOC`). 판 `v8.267`. 대기열 `Q-322`
+
 - **2026-10-28 (2차)** — 설계 `§3.11` 의 코드 자리를 `layer_items` 로 맞췄다 — [Phase 227](feature_task/phase_227.md)<!--r866613386671--> 이 만든 함수 이름이 설계에 `surface_items` 로 적혀 있었다.
 
 - **2026-10-28** — [Phase 227](feature_task/phase_227.md)<!--r866613386671--> — 표면 검토가 `MRS` 를 받는다 — `doc-ocd` 의 공통 물음(`C*`)만(`LAYER_ONLY` · `layer_items`) · hook 경로 · 후보 규칙의 «아래». `OCD` 항목 지문은 그대로다. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->

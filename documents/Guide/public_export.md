@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -95,7 +95,7 @@ git diff --name-only $old HEAD
 | A | `install/**` · `hooks/**` · `adapters/**` · `profiles/**` · `.claude-plugin/**` · `packaging/**` · `manifest.yaml` | Windows 1겹 → **Mac 회차** — 바뀐 갈림길 항목을 잰다 |
 | B | 그 밖 전부 | Windows 1겹 |
 
-- Python 도구(`scripts/**` · `skills/*/scripts/**`)는 최소 판을 지원 범위에 적기 전까지 A 로 센다.
+- Python 도구(`scripts/**` · `skills/*/scripts/**`)는 B 다 — 최소 판(3.9)을 지원 범위에 적었다(2026-10-28 · 첫 Mac 회차에서 macOS 기본 3.9.6 으로 전체 시험 통과). **최소 판을 올리는 릴리스는 A 다.**
 - 첫 공개는 A 다. 등급과 근거는 [ADR-0043](../Decisions/0043_release_verification_tiers.md)<!--r860753275525--> 이 갖는다.
 - 원격이 비어 있으면(첫 공개) 위 명령의 대응표가 없다 — 그때는 A 다.
 
@@ -125,6 +125,8 @@ python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
 - 공개용 원격을 «공개» 로 바꾸는 것은 도구가 하지 않는다 — 사람이 그 자리에서 정한다.
 
 ## 변경이력
+
+- **2026-10-28** — §4 의 Python 도구를 등급 B 로 내렸다 — 첫 Mac 회차가 최소 판(3.9)을 재어 지원 범위에 적었다. 최소 판을 올리는 릴리스는 A 다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 
 - **2026-10-27 (3차)** — §5 «1겹 검증» 을 더했다 — `--verify` 와 `--source`(공개 뒤에는 보내기 전 사본을 잰다). 보내기는 §6 이 됐다. 경위: [Phase 6](../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219-->
 

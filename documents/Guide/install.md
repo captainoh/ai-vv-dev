@@ -47,7 +47,7 @@ winget install --id=astral-sh.uv -e         # 선택 — mcp-video 를 쓸 때�
 | **Git** | repo clone / pull |
 | **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 |
 | **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — **없으면 즉시 에러** |
-| **Python 3.x** | 스킬 `scripts/` 실행 |
+| **Python 3.9 이상** | 스킬 `scripts/` · 검사기 · 시험 실행 — macOS 기본 `python3`(3.9.6)에서 전체 시험이 통과했다(2026-10-28 공개 전 Mac 회차) |
 | **PyYAML** | 검사기(`check_all` 의 변경 계약 · 문서 검사)가 규칙 · 설정 파일을 읽는다 — **없으면 1단계에서 멈춘다** |
 | **pytest** | 회귀 시험 — `check_all` 의 시험 단계와 직접 돌리는 `pytest` |
 | *(mac·linux)* **pwsh 7+ · powershell-yaml** | 🔴 그쪽에서도 배포기는 **`install.ps1`** 이다 — `install.sh` 는 `copy`·`copy-file` mode 를 다루지 못한다(2026-09-18 실측) |
@@ -278,6 +278,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-10-28 (2차)** — §1.2 의 Python 을 «3.9 이상» 으로 — macOS 기본 `python3`(3.9.6)에서 전체 시험 · `check_all` 이 통과했다(공개 전 Mac 재측정). 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 
 - **2026-10-28** — §1 macOS 예시 세 줄 — git 은 Xcode 명령줄 도구에 있어 «없을 때만» · PATH 의 첫 `python3` 판 확인(conda 일 수 있다) · «claude 는 가상환경을 켠 셸에서 띄운다»(hook 이 `python` 을 부른다). 공개본 Mac 회차의 관찰이다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 

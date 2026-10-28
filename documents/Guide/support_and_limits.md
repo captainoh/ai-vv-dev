@@ -28,8 +28,8 @@ source:
 |---|---|---|
 | AI CLI | Claude Code · Antigravity · Codex — skill · agent · 명령을 셋 모두에 배포한다 | [실구동 결과 2026-06-14](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
 | CLI 마다 다른 것 | 프로필 적용 · MCP 자동 등록은 Claude Code 만이다 | [install §4.2]<!--r434246425512--> |
-| 운영체제 | Windows — 주 개발 장치 · macOS — 배포기 실측 · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
-| 실행 도구 | PowerShell 7 · Python 3 · Git — 판(버전)과 설치 명령은 설치 안내가 갖는다 | [install §1]<!--r614660224842--> |
+| 운영체제 | Windows — 주 개발 장치 · macOS — 공개 전 회차 통과(2026-10-28 · macOS 26 · Apple Silicon: 배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin) · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
+| 실행 도구 | PowerShell 7 · Python 3.9 이상 · Git — 설치 명령은 설치 안내가 갖는다. macOS 에서 hook 은 `python` 이 PATH 에 있어야 돈다(아래 알려진 한계) | [install §1]<!--r614660224842--> |
 | 문서 언어 | 이 저장소의 문서는 한국어다 · 채택한 project 는 본문 언어를 따로 정할 수 있다 | [`doc-language`](../../skills/doc-language/SKILL.md) |
 
 ## 2. 알려진 한계 — 실패가 아니라 알고 쓰는 것
@@ -68,6 +68,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 - 작업 저장소에서는 필요 없다 — 문서의 번호가 그대로 있다.
 
 ## 변경이력
+
+- **2026-10-28** — 지원 범위의 macOS 줄을 공개 전 Mac 회차 결과로 고쳤다(배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin 통과) · Python 을 «3.9 이상» 으로. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 
 - **2026-10-27 (5차)** — 알려진 한계에 «Claude 설정 폴더 바꾸기» 를 더했다 — 설치기는 환경변수 CLAUDE_CONFIG_DIR 를 따르지 않는다. 공개본을 받은 빈 설정 세션의 재검증에서 `doc-adopt` 의 확인 명령이 다른 설치의 표지를 읽었다. 경위: [doc_procedure Phase 225](../Implementation/skills/doc_procedure/feature_task/phase_225.md)<!--r470605254602-->
 

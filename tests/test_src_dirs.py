@@ -17,6 +17,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -92,6 +94,43 @@ class TestOutOfListIsReported(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="tests")
             self.assertEqual(C.check_src_coverage(root), [])
+
+
+@unittest.skipUnless(shutil.which("git"), "git 이 없다")
+class TestGitIgnoredIsNotSource(unittest.TestCase):
+    """git 이 무시하는 파일은 «검사 범위 밖 소스» 로 세지 않는다 (2026-10-28 · Q-321 · `SDD` §5.4).
+
+    🔴 `.gitignore` 는 저장소가 «우리 소스가 아니다» 라고 밝힌 선언이다.
+       이름 목록에 `build` 만 있어 `dist/` 에 빌드하는 저장소가 산출물을 소스로 셌다
+       (실측: `cloudflare_proj` 90개 중 87개가 무시 대상).
+    """
+
+    def _git(self, root: Path, *args):
+        subprocess.run(["git", *args], cwd=str(root), capture_output=True, check=True)
+
+    def test_ignored_build_output_is_silent(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="dist")
+            self._git(root, "init", "-q")
+            (root / ".gitignore").write_bytes(b"dist/\n")
+            self.assertEqual(C.check_src_coverage(root), [])
+
+    def test_visible_folder_is_still_counted(self):
+        """대조군 — 무시되지 않은 폴더는 아직 «추가 전» 이어도 센다(`-co`)."""
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="app")
+            self._git(root, "init", "-q")
+            (root / ".gitignore").write_bytes(b"dist/\n")
+            out = C.check_src_coverage(root)
+        self.assertEqual([f.code for f in out], ["R6"])
+        self.assertIn("app/", out[0].message)
+
+    def test_prescription_points_at_gitignore(self):
+        """처방이 산출물을 `src_dirs` 로 이끌지 않게 — `.gitignore` 갈래를 함께 낸다."""
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="app")
+            out = C.check_src_coverage(root)
+        self.assertIn(".gitignore", out[0].note)
 
 
 if __name__ == "__main__":

@@ -7681,6 +7681,25 @@ def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
                     "`edition_step.py --root . --next` 가 다음 한 판을 낸다 (SR-99)")]
 
 
+def _git_visible(root: Path) -> set | None:
+    """git 이 보는 파일 — 추적 중이거나, 새로 생겼지만 무시 규칙에 걸리지 않은 것([SDD_RM §5.4]<!--r159520905471-->).
+
+    🔴 `.gitignore` 는 저장소가 «우리 소스가 아니다» 라고 밝힌 선언이다 — 그것을 따른다 (2026-10-28 · Q-321).
+       이름 목록(`SRC_SKIP`)은 빌드 도구마다 새 이름이 나와 `dist/` 산출물을 소스로 셌다.
+    🔴 선례는 신선도 검사의 폴더 근거(`check_doc_staleness._dir_files` · 체계 v8.263)다 — 같은 조회다.
+    🔴 경로는 `root` 기준이다 — git 은 «실행한 폴더 아래» 만, 그 폴더 기준으로 낸다(subtree 루트도 그대로 된다).
+    🔴 git 이 없거나 저장소 밖이면 `None` — 부르는 쪽이 이름 목록으로 물러선다.
+    """
+    try:
+        r = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "-co", "--exclude-standard", "-z"],
+                           cwd=str(root), capture_output=True)
+    except OSError:
+        return None
+    if r.returncode != 0:
+        return None
+    return {x for x in r.stdout.decode("utf-8").split("\0") if x}
+
+
 def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     """R6 소스가 «목록 밖» 에 있다 ([SR-75] · [SDD_RM §5.4]<!--r159520905471-->).
 
@@ -7698,6 +7717,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
     known = set(src_dirs(root))
     skip = SRC_SKIP + testing_dirs(root)   # 🔴 시험 폴더는 목록 밖이 아니다 (2026-09-15 · Q-262) — 설정의 목록을 함께 건너뛴다
+    visible = _git_visible(root)           # 🔴 git 이 무시하는 파일은 세지 않는다 (2026-10-28 · Q-321) — git 밖이면 None
     seen: dict = {}
     for f in root.rglob("*"):
         if not f.is_file() or f.suffix not in LANG_EXTS:
@@ -7706,6 +7726,8 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
         if not rel or rel[0] in known or rel[0].startswith("."):
             continue
         if any(x in rel for x in skip):
+            continue
+        if visible is not None and "/".join(rel) not in visible:
             continue
         seen[rel[0]] = seen.get(rel[0], 0) + 1
     total = sum(seen.values())
@@ -7716,7 +7738,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     return [Finding(
         "R6", ".doccheck.json", 0,
         f"소스 {total}개가 «검사 범위 밖» 에 있다 — {top}",
-        "`.doccheck.json` 의 `src_dirs` 에 그 폴더를 넣는다 ([SR-75])")]
+        "`.doccheck.json` 의 `src_dirs` 에 그 폴더를 넣는다 — 빌드 산출물이면 `.gitignore` 에 넣는다 ([SR-75])")]
 
 
 def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:

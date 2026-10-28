@@ -23,6 +23,13 @@ tag: t720285140289
 
 ---
 
+## 2026-10-28 (4차) — `§5.4` — `검사 R6` 는 git 이 무시하는 파일을 세지 않는다
+
+`dist/` 에 빌드하는 저장소가 산출물을 «검사 범위 밖 소스» 로 셌다 — 건너뛸 이름 목록에 `build` 만 있었다.
+- `§5.4` 에 «git 이 무시하는 파일은 세지 않는다» — 저장소의 `.gitignore` 를 선언으로 읽는다 · git 밖이면 이름 목록 · 처방에 `.gitignore` 를 함께.
+- 실측: `cloudflare_proj` 90 → 3(문턱 아래). 다른 저장소는 무시 대상만 빠졌다.
+- 경위: [doc_checker Phase 263](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_263.md)<!--r762841348702--> · [Q-321](../../Project_Task/completed_601_630/entry_2026-10-28_r6_git_ignored.md)<!--r316640173211-->.
+
 ## 2026-10-28 (3차) — `§3.11` — 코드 자리의 함수 이름을 바로잡았다
 
 2차가 세운 «층마다 어느 물음을 던지나» 의 코드 자리가 물음 고르기를 `surface_items` 로 적었다 — 층에 맞춰 거르는 함수는 `layer_items` 다(프롬프트와 항목 지문이 함께 부른다).

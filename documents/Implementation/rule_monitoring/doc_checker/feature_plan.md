@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-28 (3차)** — [Phase 263](feature_task/phase_263.md)<!--r762841348702--> — `검사 R6` 가 git 이 무시하는 파일을 세지 않는다(`_git_visible` · `git ls-files -co --exclude-standard`) · 처방에 `.gitignore` 갈래. `cloudflare_proj` 90 → 3. 판 `v8.265`. 대기열 `Q-321`
+
 - **2026-10-28 (2차)** — [Phase 262](feature_task/phase_262.md)<!--r636846761287--> — `검사 L2` 가 시험 계획(`test`)도 본다(`UPSTREAM_LINK_TYPES` · `D21` 은 옛 집합) · `D35` 의 표면 검토 게이트에 `MRS`. 네 저장소에서 늘어난 지적 0. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 
 - **2026-10-28** — [Phase 261](feature_task/phase_261.md)<!--r711317015429--> — `검사 W11` · `W15` 가 링크 대상을 `resolve()` 하지 않는다 — symlink 아래 루트(macOS `/var`)에서 상대경로가 «루트 밖» 으로 죽었다(Mac 회차).

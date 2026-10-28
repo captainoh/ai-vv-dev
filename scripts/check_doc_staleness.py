@@ -94,12 +94,26 @@ def parse_source(fm: list[str]) -> list[str]:
     return out
 
 
+def _hash_order(base: Path):
+    """폴더 해시의 파일 순서 — 운영체제와 무관한 키 (2026-10-28 · [DD-RM-06]<!--r317732756789-->).
+
+    🔴 경로 객체 그대로 정렬하면 Windows 는 대소문자를 무시하고 macOS 는 가른다 —
+       같은 폴더가 Mac 에서만 STALE 이었다(공개본 Mac 회차 실측 6건).
+    🔴 키를 «Windows 의 순서» 에 맞춘다(상대경로 · 역슬래시 · 소문자) — 이미 쌓인 기준선을 다시 적지 않는다.
+       대소문자만 다른 이름 둘이 있으면 원래 경로로 한 번 더 가른다(2차 키).
+    """
+    def key(p: Path) -> tuple[str, str]:
+        rel = p.relative_to(base).as_posix()
+        return rel.replace("/", "\\").lower(), rel
+    return key
+
+
 def _dir_files(path: Path) -> list[Path]:
     """폴더 근거로 셀 파일 — git 이 «무시하는» 것은 뺀다 (2026-10-27 · public_release 새 clone 재현).
 
     🔴 git 에 묻는다 — 추적 파일 + 아직 `git add` 하지 않은 새 파일(무시 대상은 빠진다).
        git 밖 캐시(`tests/.pytest_cache/`)를 세어 작업 저장소와 새 clone 의 해시가 갈렸다.
-    🔴 정렬은 종전과 같다 — 무시된 파일이 없는 폴더는 해시가 그대로다.
+    🔴 순서는 `_hash_order` 가 정한다 — 운영체제가 달라도 같은 해시가 나온다.
     🔴 git 이 없거나 저장소 밖이면 종전대로 폴더를 훑는다.
     """
     try:
@@ -109,8 +123,8 @@ def _dir_files(path: Path) -> list[Path]:
         r = None
     if r is not None and r.returncode == 0:
         names = (x for x in r.stdout.decode("utf-8").split("\0") if x)
-        return sorted(p for p in (path / x for x in names) if p.is_file())
-    return sorted(p for p in path.rglob("*") if p.is_file())
+        return sorted((p for p in (path / x for x in names) if p.is_file()), key=_hash_order(path))
+    return sorted((p for p in path.rglob("*") if p.is_file()), key=_hash_order(path))
 
 
 def _sha256_of_dir(path: Path) -> str:

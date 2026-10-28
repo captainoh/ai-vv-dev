@@ -193,6 +193,34 @@ class TestDirSourceIsNotSelfReferential(unittest.TestCase):
                              "기준선을 쓴 직후인데 STALE 이다 — 자기 참조다")
 
 
+class DirHashOrderIsPortable(unittest.TestCase):
+    """폴더 해시의 파일 순서는 운영체제와 무관하다 (2026-10-28 · 공개본 Mac 회차).
+
+    🔴 실측: 경로 객체 그대로 정렬해 Windows(대소문자 무시)와 macOS(구분)의 순서가 달랐다 —
+       같은 폴더가 Mac 에서만 STALE 6건. 키를 «Windows 의 순서» 에 맞춰 이미 쌓인 기준선을 지킨다.
+    🔴 파일을 만들지 않고 키만 잰다 — Windows 는 대소문자만 다른 두 파일을 한 폴더에 못 만든다.
+    """
+
+    BASE = Path("/w/src")
+
+    def order(self, *rels: str) -> list[str]:
+        key = S._hash_order(self.BASE)
+        return [p.relative_to(self.BASE).as_posix() for p in sorted((self.BASE / r for r in rels), key=key)]
+
+    def test_case_is_ignored_like_windows(self):
+        """대문자 이름이 앞에 오지 않는다 — POSIX 의 단순 정렬이면 `README.md` 가 맨 앞이다."""
+        self.assertEqual(self.order("README.md", "handler.ps1"), ["handler.ps1", "README.md"])
+
+    def test_separator_sorts_like_backslash(self):
+        """구분자는 역슬래시로 견준다 — `/`(0x2F) 로 견주면 숫자보다 앞서 순서가 Windows 와 갈린다."""
+        self.assertEqual(self.order("a/b.txt", "a0.txt"), ["a0.txt", "a/b.txt"])
+
+    def test_case_only_twins_have_a_fixed_order(self):
+        """대소문자만 다른 둘 — 2차 키(원래 경로)로 언제나 같은 순서다."""
+        self.assertEqual(self.order("a.md", "A.md"), ["A.md", "a.md"])
+        self.assertEqual(self.order("A.md", "a.md"), ["A.md", "a.md"])
+
+
 class DirSourceSkipsIgnored(unittest.TestCase):
     """폴더 근거는 git 이 «무시하는» 파일을 세지 않는다 (2026-10-27 · public_release 새 clone 재현).
 

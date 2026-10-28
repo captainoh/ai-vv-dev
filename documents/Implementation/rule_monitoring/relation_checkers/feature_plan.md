@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-10-28
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38]
@@ -140,7 +140,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 | 무엇 | 어떻게 |
 |---|---|
 | 대상 | 하위 **전체**(재귀) 중 파일만 |
-| 순서 | **경로순 정렬** — 안 하면 실행마다 값이 달라진다 |
+| 순서 | **경로순 정렬** — 안 하면 실행마다 값이 달라진다. **키는 운영체제와 무관하다**(상대경로 · 역슬래시 · 소문자 — 2026-10-28 · [Phase 230](feature_task/phase_230.md)<!--r178913311064-->) |
 | 입력 | **상대경로 + 내용 해시** — 경로를 넣어야 **이름 변경**도 잡힌다 |
 | 제외 | `__pycache__` · `.git` — 추적 대상이 아니다 |
 
@@ -288,6 +288,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 230](feature_task/phase_230.md)<!--r178913311064--> — 폴더 근거 해시의 파일 순서를 운영체제와 무관한 키로(Windows 순서에 맞춰 기준선은 그대로). 공개본 Mac 회차에서 폴더 근거 문서 6건이 Mac 에서만 STALE 이었다. `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다.
 
 - **2026-10-27** — [Phase 229](feature_task/phase_229.md)<!--r125530521358--> — 폴더 근거의 해시가 git 이 무시하는 파일을 세지 않는다(셀 파일을 git 에 묻는다). 새 clone 에서 `tests/.pytest_cache/` 탓에 문서 2건이 STALE 이었다(public_release «새 clone 어긋남»). `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다.
 

@@ -203,7 +203,9 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
     - M7 — 시험 파일 하나가 3.10 문법을 `from __future__` 없이 썼다(같은 Phase 71). 고친 뒤 3.9 에서 통과하면 최소 판을 «3.9 이상» 으로 적는다.
     - M5 — conda · 가상환경 없는 Mac 에서 hook 의 `python` 이 «command not found». 선언은 고치지 않고(사용자 결정) 설치 안내에 «가상환경을 켠 셸에서 claude 를 띄운다» · 대기열 `Q-325`.
     - 설치 안내 macOS 블록 세 줄(git 은 없을 때만 · `python3` 판 확인 · 위 hook 한 줄)을 고쳤다.
-  - 3차 수정(사용자 승인 2026-10-28) — 설계와 무관한 몫은 고쳤다. 남은 것: 신선도 정렬(설계 검토 대기) → 스테이징 이어 보내기 → `--verify` → Mac 재측정(M2/M3 · M7).
+  - 3차 수정(사용자 승인 2026-10-28) — 설계와 무관한 몫(`48a3f507`)과 신선도 정렬([relation_checkers Phase 230](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_230.md)<!--r178913311064--> · 설계 검토 승인)을 고쳤다.
+    정렬 키를 Windows 순서에 맞춰 이 장치의 기준선은 그대로다 — 대문자 이름이 섞인 폴더 근거(`skills/` · `profiles/` · `adapters/`)의 문서가 하나도 STALE 로 뜨지 않았다.
+    남은 것: 스테이징 이어 보내기 → `--verify` → Mac 재측정(M2/M3 · M7).
 
 ## 사전 실험 기록 (2026-10-24)
 

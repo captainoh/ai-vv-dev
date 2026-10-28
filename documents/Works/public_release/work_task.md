@@ -116,7 +116,7 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 | 2 | `0.public_workspace` + clone · 빈 가상환경으로 `check_all` · 전체 시험(V8 · V9) | Windows | 끝 — 아래 |
 | 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 끝 — [Phase 6](../../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219--> · 설계 한 줄 검토 · 승인 |
 | 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | 끝(V11 · V12) — 아래 · V13 은 선택 |
-| 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 아직 |
+| 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 진행 중 — `cloudflare_proj` 세션에 요청(2026-10-28 · 스테이징 `e21eb19d` · 클라우드 배포는 차례 20 뒤) |
 | 6 | Mac 회차 — 갈림길 넷 · GitHub 원본 plugin · zsh 안내 · Mac 기본 `python3` 로 시험 | Mac mini | 아직 |
 | 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 이번 회차 끝 — 4 의 지적 아홉 · 재측정 둘 · 아래. Mac 회차에서 나오면 다시 연다 |
 

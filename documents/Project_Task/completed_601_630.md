@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-28
+updated: 2026-10-29
 status: reviewed
 tag: t630562673631
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 628 | 2026-10-29 | [시험 계획은 표면 검토를 받지 않기로 정했다](completed_601_630/entry_2026-10-29_test_plan_no_surface.md)<!--r314527505087--> | — |
 | 627 | 2026-10-28 | [SDD 표면 검토가 코드 · 시험 «파일» 을 하위층으로 짚지 않게 했다(판 `v8.267`)](completed_601_630/entry_2026-10-28_sdd_c1_files.md)<!--r340139041793--> | — |
 | 626 | 2026-10-28 | [`검사 R4` 가 TypeScript 선언 꼴을 알아보게 했다(판 `v8.266`)](completed_601_630/entry_2026-10-28_r4_typescript.md)<!--r122471199828--> | — |
 | 625 | 2026-10-28 | [`검사 R6` 가 git 이 무시하는 빌드 산출물을 소스로 세지 않게 했다(판 `v8.265`)](completed_601_630/entry_2026-10-28_r6_git_ignored.md)<!--r316640173211--> | — |

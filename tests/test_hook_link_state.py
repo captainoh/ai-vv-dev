@@ -44,6 +44,17 @@ def make_junction(link: Path, target: Path) -> bool:
         return False
 
 
+def remove_link(link: Path) -> None:
+    """링크«만» 뗀다 — 원본은 그대로. Windows junction 은 `rmdir`, POSIX symlink 는 `unlink` 다.
+
+    🔴 POSIX 에서 symlink 에 `rmdir` 를 쓰면 `NotADirectoryError` 다(2026-10-28 Mac 회차).
+    """
+    if WINDOWS:
+        os.rmdir(link)
+    else:
+        os.unlink(link)
+
+
 class TestLinkState(unittest.TestCase):
     """네 상태가 «서로 다른» 값을 내는가 (`SDD` §15.2.2)."""
 
@@ -65,7 +76,7 @@ class TestLinkState(unittest.TestCase):
         for n in ("live_link", "dead_link"):
             p = self.ws / n
             try:                                   # 🔴 링크«만» 뗀다 — 원본을 지우면 안 된다
-                os.rmdir(p)
+                remove_link(p)
             except OSError:
                 pass
         self.tmp.cleanup()
@@ -81,7 +92,10 @@ class TestLinkState(unittest.TestCase):
         d = self.ws / "dead_link"
         self.assertFalse(d.exists())
         self.assertFalse(d.is_dir())
-        self.assertFalse(d.is_symlink())           # junction 은 symlink 가 아니다
+        if WINDOWS:
+            self.assertFalse(d.is_symlink())       # junction 은 symlink 가 아니다
+        else:
+            self.assertTrue(d.is_symlink())        # POSIX 는 symlink 다 — 그래도 위 둘로는 못 가른다
         self.assertEqual(H1.link_state(d), "끊긴 링크")
 
     def test_dead_links_finds_only_the_dead_one(self):
@@ -115,7 +129,7 @@ class TestSilence(unittest.TestCase):
             try:
                 self.assertEqual(H1.dead_links(ws), [])
             finally:
-                os.rmdir(ws / "link")
+                remove_link(ws / "link")
 
 
 class TestIdentityIsOne(unittest.TestCase):
@@ -144,7 +158,7 @@ class TestIdentityIsOne(unittest.TestCase):
                 self.assertEqual(len(found), 1, f"두 벌로 셌다: {found}")
                 self.assertEqual(found[0], (spec / "Tag.md").resolve())
             finally:
-                os.rmdir(ws / "linked_spec")
+                remove_link(ws / "linked_spec")
 
 
 if __name__ == "__main__":

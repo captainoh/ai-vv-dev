@@ -4,6 +4,8 @@
    «어디에도 없는 경로» 뿐이었다. 실측(2026-08-25): 오탐 10/10.
    상위 한 단계에서 «실제로 살아 있을 때만» 붙인다.
 """
+from __future__ import annotations  # macOS 기본 Python 3.9 에서도 `list[str] | None` 를 읽는다(2026-10-28 Mac 회차)
+
 import sys
 import tempfile
 import unittest

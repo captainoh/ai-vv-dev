@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -503,6 +504,35 @@ class TestVerify(unittest.TestCase):
             self.assertEqual(env["USERPROFILE"], d)   # Windows 의 배포기 · 적용기가 읽는다
             self.assertEqual(env["HOME"], d)          # macOS · Linux 의 pwsh 가 읽는다
             self.assertIn("PATH", env)
+
+    def test_real_user_modules_stay_visible(self):
+        """🔴 macOS · Linux 의 pwsh 사용자 모듈은 홈 아래다 — 가짜 홈에서도 실제 홈의 모듈을 찾는다(2026-10-28 Mac 회차)."""
+        with tempfile.TemporaryDirectory() as d:
+            real, fake = Path(d) / "real", Path(d) / "fake"
+            mods = real / ".local" / "share" / "powershell" / "Modules"
+            mods.mkdir(parents=True)
+            fake.mkdir()
+            with unittest.mock.patch.dict(os.environ, {"PSModulePath": "/opt/shared"}, clear=False):
+                os.environ.pop("XDG_DATA_HOME", None)
+                env = E.verify_env(fake, real)
+            keys = [k for k in env if k.upper() == "PSMODULEPATH"]
+            self.assertEqual(len(keys), 1)                # 대소문자만 다른 키를 하나 더 만들지 않는다
+            parts = env[keys[0]].split(os.pathsep)
+            self.assertEqual(parts[0], str(mods))          # 실제 홈의 모듈이 먼저
+            self.assertIn("/opt/shared", parts)           # 원래 값은 그대로 남는다
+            self.assertEqual(env["HOME"], str(fake))      # 홈은 여전히 가짜
+
+    def test_no_user_module_dir_leaves_module_path_alone(self):
+        """그 폴더가 없으면(Windows 등) 아무것도 더하지 않는다."""
+        with tempfile.TemporaryDirectory() as d:
+            real, fake = Path(d) / "real", Path(d) / "fake"
+            real.mkdir()
+            fake.mkdir()
+            with unittest.mock.patch.dict(os.environ, {"PSModulePath": "/opt/shared"}, clear=False):
+                os.environ.pop("XDG_DATA_HOME", None)
+                env = E.verify_env(fake, real)
+            vals = [v for k, v in env.items() if k.upper() == "PSMODULEPATH"]
+            self.assertEqual(vals, ["/opt/shared"])
 
     def test_cli_skeleton_mirrors_only_what_exists_and_copies_no_files(self):
         with tempfile.TemporaryDirectory() as d:

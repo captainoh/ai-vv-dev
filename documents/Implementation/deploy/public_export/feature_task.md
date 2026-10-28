@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 tag: t304744922481
 entrypoint: directory
@@ -27,6 +27,7 @@ entrypoint: directory
 | 5 | [받는 사람의 문서 ✅ (2026-10-27)](feature_task/phase_05.md)<!--r301014510450--> | 🟢 |
 | 6 | [Phase 6 ✅ — 1겹 검증 `--verify` — 받은 그대로 이 장치에서 돈다 (2026-10-27)](feature_task/phase_06.md)<!--r855373535219--> | 🟢 |
 | 7 | [Phase 7 ✅ — 정리 규칙 보탬 → 스테이징을 다시 세운다 (2026-10-27)](feature_task/phase_07.md)<!--r169462772734--> | 🟢 |
+| 8 | [1겹 검증이 macOS 에서 pwsh 사용자 모듈을 찾는다 (2026-10-28)](feature_task/phase_08.md)<!--r881724109878--> | 🟢 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 

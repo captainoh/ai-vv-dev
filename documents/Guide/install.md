@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-10-28
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -66,11 +66,13 @@ git --version; pwsh --version; python --version
 
 ```bash
 # macOS
-brew install git python
+brew install python                     # git 은 Xcode 명령줄 도구에 있다 — 없을 때만 brew install git
 pwsh -c 'Install-Module powershell-yaml -Scope CurrentUser'
+python3 --version                       # PATH 의 첫 python3 가 Homebrew 가 아닐 수 있다(conda 등) — 판 하한은 위 표
 python3 -m venv ~/.venvs/ai-vv-dev && source ~/.venvs/ai-vv-dev/bin/activate   # Homebrew Python 은 시스템 설치를 막는다(PEP 668)
 python -m pip install pyyaml pytest
 git --version && python --version && pwsh -v
+# claude 는 이 가상환경을 켠 셸에서 띄운다 — hook 이 «python» 을 부르는데, python3 만 있으면 hook 이 하나도 안 돈다
 ```
 
 ### 1.3 PowerShell 버전 주의 [install §1.3]<!--t255062187652-->
@@ -276,6 +278,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-10-28** — §1 macOS 예시 세 줄 — git 은 Xcode 명령줄 도구에 있어 «없을 때만» · PATH 의 첫 `python3` 판 확인(conda 일 수 있다) · «claude 는 가상환경을 켠 셸에서 띄운다»(hook 이 `python` 을 부른다). 공개본 Mac 회차의 관찰이다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 
 - **2026-10-27 (4차)** — §1.2 필수 패키지에 `PyYAML` · `pytest` 를 더하고 설치 예시에 넣었다 — 검사기와 시험이 쓰는데 빠져 있었다(이 장치에는 깔려 있어 안 보였다). macOS 예시는 가상환경 안에서 깐다(Homebrew Python 의 PEP 668) — Mac 회차가 확인한다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19»
 

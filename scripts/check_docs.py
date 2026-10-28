@@ -1620,7 +1620,9 @@ def _closed_while_running(root: Path, docs_dir: Path,
     for target in LINK.findall(line):
         if not CLOSING_UNIT.search(target.split("#")[0]):
             continue
-        f = (docs_dir / target.split("#")[0]).resolve()
+        # 🔴 `resolve()` 하지 않는다 — `..` 만 접는다. 루트는 풀지 않은 채라, symlink 아래(macOS `/var`)에서
+        #    `load()` 의 상대경로가 «루트 밖» 으로 죽었다(2026-10-28 Mac 회차 · 아래 W15 도 같다).
+        f = Path(os.path.normpath(docs_dir / target.split("#")[0]))
         if not f.is_file():
             continue                       # 깨진 링크는 E3 가 본다
         if "closed" not in load(f, root).status:
@@ -1653,7 +1655,7 @@ def _stale_while_running(root: Path, docs_dir: Path, rel: str, line_no: int,
     for target in LINK.findall(line):
         if not CLOSING_UNIT.search(target.split("#")[0]):
             continue
-        f = (docs_dir / target.split("#")[0]).resolve()
+        f = Path(os.path.normpath(docs_dir / target.split("#")[0]))   # W11 과 같은 까닭으로 풀지 않는다
         if not f.is_file():
             continue                       # 깨진 링크는 E3 가 본다
         doc = load(f, root)

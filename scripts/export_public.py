@@ -553,10 +553,22 @@ WATCH = (".claude/settings.json", ".claude/CLAUDE.md", ".claude/output-styles",
          ".gemini/GEMINI.md", ".gemini/config/plugins", ".gemini/config/hooks.json")
 
 
-def verify_env(home: Path) -> dict[str, str]:
-    """홈을 가짜 홈으로 돌린 환경 — Windows 는 `USERPROFILE`, macOS · Linux 의 pwsh 는 `HOME` 을 읽는다."""
+def verify_env(home: Path, real: Path | None = None) -> dict[str, str]:
+    """홈을 가짜 홈으로 돌린 환경 — Windows 는 `USERPROFILE`, macOS · Linux 의 pwsh 는 `HOME` 을 읽는다.
+
+    🔴 macOS · Linux 의 pwsh «사용자 모듈 경로» 는 홈 아래다(`~/.local/share/powershell/Modules`).
+       홈만 바꾸면 이미 깐 `powershell-yaml` 을 못 찾아 설치기가 «모듈 필요» 로 멈췄다(2026-10-28 Mac 회차).
+       실제 홈의 그 자리를 `PSModulePath` 앞에 더한다 — 읽기만 하고 실제 홈에 쓰지 않는다.
+       Windows 는 그 자리가 «문서» 폴더라 홈을 바꿔도 찾으므로 그 폴더가 없어 아무것도 더하지 않는다.
+    """
     env = dict(os.environ)
+    real = real or Path.home()
     env["USERPROFILE"] = env["HOME"] = str(home)
+    mods = Path(os.environ.get("XDG_DATA_HOME") or real / ".local" / "share") / "powershell" / "Modules"
+    if mods.is_dir():
+        # 🔴 Windows 의 `os.environ` 은 키를 대문자로 바꾼다 — 있는 키를 대소문자 무시로 찾아 «한 개» 만 둔다
+        key = next((k for k in env if k.upper() == "PSMODULEPATH"), "PSModulePath")
+        env[key] = os.pathsep.join(p for p in (str(mods), env.get(key, "")) if p)
     return env
 
 

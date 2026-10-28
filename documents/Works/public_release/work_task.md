@@ -196,6 +196,14 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
   - M6 GitHub 원본 plugin — 빈 설정 세션에서 `/plugin marketplace add captainoh/ai-vv-dev` → `/plugin install ai-vv-dev` → skill 하나 호출 · hook 하나 발화. 비공개라 GitHub 인증이 필요하다.
   - M7 Mac 기본 `python3` 의 판 — 그 판으로 만든 가상환경에서 전체 시험. 통과하면 «최소 판» 으로 지원 범위에 적고 Python 도구를 등급 B 로 내린다(ADR-0043).
   - 마친 뒤: 지원 범위 안내의 macOS 줄을 결과로 고친다 · 고칠 것이 나오면 7 을 다시 연다.
+  - 1차 결과(2026-10-28 · Mac mini · macOS 26.6.2 arm64 · pwsh 7.5.4 · `/usr/bin/python3` 3.9.6) — 통과 M1 · M4 · M6 · 실패 M2/M3 · M5 일부 · M7. 실패 원인은 모두 Mac 에서만 드러난다.
+    - M2 설치 — 검증 도구가 가짜 홈을 쓰면 pwsh 사용자 모듈을 못 찾는다(설치기 결함 아님) → [public_export Phase 8](../../Implementation/deploy/public_export/feature_task/phase_08.md)<!--r881724109878-->.
+    - M3 검사 — 신선도 폴더 해시의 파일 순서가 Windows(대소문자 무시)와 macOS(구분)에서 달라 STALE 6 → 설계 `SDD_RM §4` 한 줄 검토 뒤 relation_checkers Phase 230.
+    - M3 시험 — 검사기 `W11` · `W15` 가 symlink 아래 루트에서 죽는다 → [doc_checker Phase 261](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_261.md)<!--r711317015429--> · 링크 시험의 junction 전제 → [regression_tests Phase 71](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_71.md)<!--r900073010774-->.
+    - M7 — 시험 파일 하나가 3.10 문법을 `from __future__` 없이 썼다(같은 Phase 71). 고친 뒤 3.9 에서 통과하면 최소 판을 «3.9 이상» 으로 적는다.
+    - M5 — conda · 가상환경 없는 Mac 에서 hook 의 `python` 이 «command not found». 선언은 고치지 않고(사용자 결정) 설치 안내에 «가상환경을 켠 셸에서 claude 를 띄운다» · 대기열 `Q-325`.
+    - 설치 안내 macOS 블록 세 줄(git 은 없을 때만 · `python3` 판 확인 · 위 hook 한 줄)을 고쳤다.
+  - 3차 수정(사용자 승인 2026-10-28) — 설계와 무관한 몫은 고쳤다. 남은 것: 신선도 정렬(설계 검토 대기) → 스테이징 이어 보내기 → `--verify` → Mac 재측정(M2/M3 · M7).
 
 ## 사전 실험 기록 (2026-10-24)
 

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-26
+updated: 2026-10-28
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 261](feature_task/phase_261.md)<!--r711317015429--> — `검사 W11` · `W15` 가 링크 대상을 `resolve()` 하지 않는다 — symlink 아래 루트(macOS `/var`)에서 상대경로가 «루트 밖» 으로 죽었다(Mac 회차).
 
 - **2026-10-27** — [Phase 260](feature_task/phase_260.md)<!--r172301595576--> — 장치 설정(`.surface_check.json`)의 «빠짐» 은 `검사 D35` 가 알리되 경고 기준선이 세지 않는다. 새 clone 의 `check_all` 이 «늘었다» 로 실패했다(public_release «새 clone 어긋남»). `implements` 는 그대로다 — [DD-RM-26]<!--r806728040674--> 안이다.
 

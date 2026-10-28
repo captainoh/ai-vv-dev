@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-10-28
 status: draft
 tag: t395295832341
 implements: [DD-RM-08]
@@ -41,6 +41,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 71](feature_task/phase_71.md)<!--r900073010774--> — 시험 둘을 macOS · Python 3.9 에 맞췄다(링크 시험의 junction 전제 · `from __future__` 빠짐) — Mac 회차.
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 9건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

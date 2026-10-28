@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-27
+updated: 2026-10-28
 status: draft
 tag: t842516628623
 implements: [DD-TM-07, DD-TM-08]
@@ -68,6 +68,8 @@ source:
 | 9 | 공개본 자체 | 사본 끝에서 `check_all` 오류가 늘지 않는다 |
 
 ## 변경이력
+
+- **2026-10-28** — [Phase 8](feature_task/phase_08.md)<!--r881724109878--> — `--verify` 가 macOS 에서 실제 홈의 pwsh 사용자 모듈을 찾는다(`PSModulePath`) — Mac 회차에서 설치 관문이 «모듈 필요» 로 멈췄다.
 
 - **2026-10-27 (16차)** — [Phase 7](feature_task/phase_07.md)<!--r169462772734--> 을 닫았다 — 정리 규칙 셋(경로 꼴 · 임시 폴더 전체 · 짧은 꼴)으로 스테이징을 두 번 다시 세웠다(둘째 회에 짧은 꼴 한 줄이 샜다). 새 스테이징 `b8d28d03` 에서 관문 여섯과 `--verify` 여덟 관문이 통과했다.
 

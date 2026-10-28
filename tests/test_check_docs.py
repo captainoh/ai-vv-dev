@@ -130,6 +130,34 @@ class TestClosedWhileRunning(unittest.TestCase):
         """정상 — 아직 진행 중이면 아무 말도 하지 않는다."""
         self.assertNotIn("W11", self.codes(self.ROW, status="draft"))
 
+    def test_root_reached_through_a_directory_link(self):
+        """🔴 루트가 링크를 거친 경로여도 죽지 않는다(2026-10-28 Mac 회차 — macOS `/var` 는 `/private/var` 의 symlink).
+        종전에는 링크 쪽만 `resolve()` 해서 `load()` 의 상대경로가 «루트 밖» 으로 `ValueError` 였다."""
+        import os
+        import subprocess
+        import sys
+        with TempRepo() as r:
+            r.doc("documents/Works/x/work_task.md", "본문\n", type_="plan", status="closed")
+            body = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|---|---|---|\n" + self.ROW
+            r.doc("documents/Project_Task.md", body)
+            link = r.root.parent / (r.root.name + "_via_link")
+            if sys.platform == "win32":
+                ok = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(r.root)],
+                                    capture_output=True).returncode == 0
+            else:
+                try:
+                    os.symlink(r.root, link, target_is_directory=True)
+                    ok = True
+                except OSError:
+                    ok = False
+            if not ok:
+                self.skipTest("이 장치에서 디렉터리 링크를 만들 수 없다")
+            try:
+                found = codes(C.check_project_task(link, link / "documents", C.Thresholds()))
+                self.assertIn("W11", found)
+            finally:
+                os.rmdir(link) if sys.platform == "win32" else os.unlink(link)
+
     def test_completed_section_is_not_checked(self):
         """🔴 §3 완료 구역은 «끝난 것이 있는 자리» 다 — 여기서 잡으면 전부 오탐이다."""
         with TempRepo() as r:

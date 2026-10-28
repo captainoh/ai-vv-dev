@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-28 | `v8.266` | [`검사 R4` 가 TypeScript 선언 꼴을 알아본다](Changelog/change_log_2026-10-28_v8.266_r4_typescript.md)<!--r622596861532--> | 검사기(`check_docs` 의 `SOURCE_LANGS` «javascript» 수집 규칙) — 규격 문장은 그대로다 |
 | 2026-10-28 | `v8.265` | [`검사 R6` 는 git 이 무시하는 파일을 세지 않는다](Changelog/change_log_2026-10-28_v8.265_r6_git_ignored.md)<!--r628326475999--> | `051_checks` 의 `R6` 행 · 검사기(`check_docs.check_src_coverage`) · 설계 [DD-RM-25]<!--r159520905471--> |
 | 2026-10-28 | `v8.264` | [«사슬 문서» 를 한 곳에서 정의하고 목적별 이름 셋을 단다](Changelog/change_log_2026-10-28_v8.264_chain_doc_scope.md)<!--r836700880379--> | 용어 요약표(`980_glossary`)의 정의 넷 · [체계 §4.8.8]<!--r135776853986--> · [체계 §5.9]<!--r333758366061--> 의 `검사 L2` 범위 · `051_checks` 의 `L2` · `D35` 행 · `020_scope` 의 비밀 등급 «두지 않는 것» · `041_chain` 머리글 · 검사기 둘(`check_docs` · `check_surface`) |
 | 2026-10-27 | `v8.263` | [새 clone 에서도 같은 답 — 캐시 닻 · 장치 설정 · 폴더 해시](Changelog/change_log_2026-10-27_v8.263_fresh_clone_parity.md)<!--r122693347261--> | [체계 §5.3.1]<!--r813540782699--> 의 «캐시 파일의 규격» 표 · [체계 §5.4]<!--r877926471159--> 의 `source:` 표 · `검사 D35` 행(체계 `051`) · 도구 셋(`gen_tags.py` · `check_docs.py` · `check_doc_staleness.py`) |

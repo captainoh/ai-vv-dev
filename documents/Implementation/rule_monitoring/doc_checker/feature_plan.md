@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-28 (4차)** — [Phase 264](feature_task/phase_264.md)<!--r115293066951--> — `검사 R4` 의 javascript 수집 규칙이 TypeScript 선언 꼴(형 붙은 `const` · `declare` · `interface` · `type` · `enum` · `default`/`abstract`)을 거둔다. `cloudflare_proj` 7 → 5. 판 `v8.266`. 대기열 `Q-320`
+
 - **2026-10-28 (3차)** — [Phase 263](feature_task/phase_263.md)<!--r762841348702--> — `검사 R6` 가 git 이 무시하는 파일을 세지 않는다(`_git_visible` · `git ls-files -co --exclude-standard`) · 처방에 `.gitignore` 갈래. `cloudflare_proj` 90 → 3. 판 `v8.265`. 대기열 `Q-321`
 
 - **2026-10-28 (2차)** — [Phase 262](feature_task/phase_262.md)<!--r636846761287--> — `검사 L2` 가 시험 계획(`test`)도 본다(`UPSTREAM_LINK_TYPES` · `D21` 은 옛 집합) · `D35` 의 표면 검토 게이트에 `MRS`. 네 저장소에서 늘어난 지적 0. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->

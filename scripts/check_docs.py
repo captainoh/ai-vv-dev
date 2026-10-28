@@ -7509,10 +7509,16 @@ SOURCE_LANGS = (
     ("sql", (".sql",),
      _rx((r"(?i)^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|type|policy|trigger)\s+(?:if\s+not\s+exists\s+)?['`]?([A-Za-z_]\w*)",)),
      _line_notes(("--",))),
+    # 🔴 TypeScript 선언 꼴도 거둔다 (2026-10-28 · Q-320) — 종전에는 `const 이름 =` 만 읽어
+    #    `export const X: 형 =` 과 `declare const X: 형;`(`.d.ts`)을 놓쳤고, 따르는 저장소가
+    #    맞는 이름의 백틱을 벗겨 `R4` 를 피했다. «선언 문법» 만 더한다 — 언급은 여전히 안 거둔다.
     ("javascript", (".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx"),
-     _rx((r"^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$]\w*)",
-          r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$]\w*)\s*=[^=]",
-          r"^\s*(?:export\s+)?class\s+([A-Za-z_$]\w*)")),
+     _rx((r"^\s*(?:export\s+)?(?:default\s+)?(?:declare\s+)?(?:async\s+)?function\*?\s+([A-Za-z_$][\w$]*)",
+          r"^\s*(?:export\s+)?(?:declare\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=;]+)?(?:=[^=]|;)",
+          r"^\s*(?:export\s+)?(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?class\s+([A-Za-z_$][\w$]*)",
+          r"^\s*(?:export\s+)?(?:declare\s+)?interface\s+([A-Za-z_$][\w$]*)",
+          r"^\s*(?:export\s+)?(?:declare\s+)?type\s+([A-Za-z_$][\w$]*)\s*(?:<[^=]*>)?\s*=",
+          r"^\s*(?:export\s+)?(?:declare\s+)?(?:const\s+)?enum\s+([A-Za-z_$][\w$]*)")),
      _line_notes(("//",))),
     # 🔴 HTML 은 주석을 가르지 않는다 — 숨은번호의 `-->` 가 감싼 주석을 먼저 닫아 문서를 깨뜨린다
     ("html", (".html", ".htm"), _html_harvest, None),

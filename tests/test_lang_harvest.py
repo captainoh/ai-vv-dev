@@ -78,6 +78,32 @@ class TestRegisteredLanguages(unittest.TestCase):
                              + "const beta = 1;" + chr(10) + "class Gamma {")
         self.assertEqual(got, {"alpha", "beta", "Gamma"})
 
+    def test_typescript_declarations(self):
+        """형을 붙인 선언 · `declare` · `interface` · `type` · `enum` 도 선언이다 (2026-10-28 · Q-320).
+
+        🔴 종전에는 `const 이름 =` 만 읽어 `cloudflare_proj` 의 `declare const EMAIL_LOGIN: boolean;`
+           (`.d.ts`)이 «없는 심볼» 로 울었고, 그 저장소는 맞는 이름의 백틱을 벗겨 피했다.
+        """
+        lines = ("export const LIMIT: number = 3;",
+                 "declare const EMAIL_LOGIN: boolean;",
+                 "let handler: (e: Event) => void = noop;",
+                 "export interface Opinion {",
+                 "export type Status<T> = 'open' | T;",
+                 "export const enum Kind { A }",
+                 "export default async function boot() {",
+                 "export abstract class Store {")
+        got = self._h(".ts")(chr(10).join(lines))
+        self.assertEqual(got, {"LIMIT", "EMAIL_LOGIN", "handler", "Opinion", "Status",
+                               "Kind", "boot", "Store"})
+
+    def test_typescript_does_not_harvest_mentions(self):
+        """대조군 — 넓힌 것은 «선언 문법» 뿐이다. 비교식 · 주석 · 호출은 안 거둔다."""
+        lines = ("if (count == limit) {",
+                 "// const GHOST: number = 1;",
+                 "consume(FLAG);",
+                 "  return typeOf(value);")
+        self.assertEqual(self._h(".ts")(chr(10).join(lines)), set())
+
     def test_html_reads_script_blocks(self):
         """🔴 `html` 은 선언이 없다 — `<script>` 를 뽑아 js 규칙으로 읽는다."""
         got = self._h(".html")("<div id=x></div><script>function applyI18n(){}" + chr(10)

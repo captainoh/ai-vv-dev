@@ -2186,7 +2186,7 @@ tag: t185390181258
 | phase_226 | `725337923672` |  |  | 수동 | [phase_226.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_226.md) | (파일) | 6 |
 | phase_227 | `214950187321` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_227.md) | (파일) | 5 |
 | phase_227 | `639982190143` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_227.md) | (파일) | 7 |
-| phase_227 | `866613386671` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_227.md) | (파일) | 4 |
+| phase_227 | `866613386671` |  |  | 수동 | [phase_227.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_227.md) | (파일) | 6 |
 | phase_228 | `208888060461` |  |  | 수동 | [phase_228.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_228.md) | (파일) | 7 |
 | phase_228 | `465717781402` |  |  | 수동 | [phase_228.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_228.md) | (파일) | 5 |
 | phase_229 | `125530521358` |  |  | 수동 | [phase_229.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_229.md) | (파일) | 7 |

@@ -402,7 +402,7 @@ git ls-files --error-unmatch <경로>
 - **시험 문서를 받지 않는 까닭** — «어떻게 재나» 를 적는 것이 본업이라 하위층 혼입 물음이 오탐을 낸다.
 - **검토자는 저장소 밖에 있다** — `MRS` 의 사업 내용처럼 밖으로 내면 안 되는 것은 비밀 등급에 두고,
   그 폴더는 층 판정에서 먼저 거른다([DD-RM-18]<!--r507957193423-->).
-- 코드 자리: `gen_surface_prompt.LAYER_SKILL` · 물음 고르기(`surface_items`), `check_surface.LAYER_DIR`.
+- 코드 자리: `gen_surface_prompt.LAYER_SKILL` · `LAYER_ONLY` · 물음 고르기(`layer_items` — 프롬프트와 항목 지문이 함께 부른다), `check_surface.LAYER_DIR`.
 
 #### 검사기가 «죽었을» 때도 남는다 (2026-09-01 · Phase 20)
 

@@ -117,7 +117,7 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 | 3 | 격리 폴더 설치 · 적용 · `-Validate` — public_export Phase 6 `--verify`(V10) | Windows | 끝 — [Phase 6](../../Implementation/deploy/public_export/feature_task/phase_06.md)<!--r855373535219--> · 설계 한 줄 검토 · 승인 |
 | 4 | 빈 Claude 설정 세션 — plugin → 새 project 채택 → `doc-work` → 커밋(V11 · V12 · V13) | Windows | 끝(V11 · V12) — 아래 · V13 은 선택 |
 | 5 | 사이트 Q-5 로컬 — `--source` 를 clone 으로 | Windows | 끝 — 아래 · 클라우드 배포는 차례 20 뒤 |
-| 6 | Mac 회차 — 갈림길 넷 · GitHub 원본 plugin · zsh 안내 · Mac 기본 `python3` 로 시험 | Mac mini | 아직 |
+| 6 | Mac 회차 — 갈림길 넷 · GitHub 원본 plugin · zsh 안내 · Mac 기본 `python3` 로 시험 | Mac mini | 진행 중 — Mac 세션(«Apple 로그인 확인» · 사용자 지정)에 요청(2026-10-28) · 계획 아래 |
 | 7 | 고칠 것 → Windows 에서 고쳐 다시 내보내고, 그 항목만 다시 잰다 | 둘 다 | 이번 회차 끝 — 4 의 지적 아홉 · 재측정 둘 · 아래. Mac 회차에서 나오면 다시 연다 |
 
 - 1 — 이 장치에는 `PyYAML` · `pytest` 가 전역으로 깔려 있어 새 clone 검사에서도 안 보였다. 빈 가상환경이면 `check_all` 1단계가 «PyYAML 이 필요합니다» 로 멈춘다(`check_change_contract.py:48`).
@@ -187,6 +187,15 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
   - 사이트 저장소의 전체 검사 통과 · 새는 정보 0 · 공개 사본 전체에 사이트의 값 꼴을 대 봐도 실제 장치 경로 0(남은 것은 자리표와 «예:» 경로).
   - 그쪽 물음 셋에 답했다 — 안내의 `D:\AI_WorkSpace` 는 예시 · 공개 전환은 가시성만 바꿔 SHA 가 그대로 · 공개 전환 tag 와 «뺀 닻 목록» 은 사용자 결정(2026-10-28 · 권고안) — tag 를 단다(계획서 결정 23) · 뺀 닻 목록은 대기열 `Q-324`(트리거: 두 번째 공개 릴리스).
   - 기록 · 커밋은 그쪽 몫이다(그 저장소의 Q-5 Phase).
+- 6 — Mac 회차 계획(2026-10-28 · 스테이징 `e21eb19d` · 재는 것은 ADR-0043 의 «첫 공개 = 넷 전부 + 셋»).
+  - 원칙: Mac mini 의 실제 홈 · 실제 Claude 설정은 건드리지 않는다 — 배포 · 적용은 `--verify`(가짜 홈)로, Claude plugin 은 빈 설정(CLAUDE_CONFIG_DIR)으로 잰다. 작업 폴더는 저장소 밖 임시 폴더.
+  - M1 zsh 로 안내 따라가기 — 설치 안내 §1 의 macOS 블록을 그대로 친다(가상환경 포함). 막힌 줄 · 고쳐 친 줄을 적는다.
+  - M2 · M3 배포기 · 적용기 — 공개 사본 clone 에서 `export_public.py --verify --source <clone>` (최소 설정 파일 `--config`). 여덟 관문 결과.
+  - M4 Codex hook 명령 꼴 — M2 의 가짜 홈에 심긴 `.codex/hooks.json` 의 `command` 가 POSIX 꼴인가(`cmd.exe` 가 없나).
+  - M5 hook 실행 명령 — 빈 설정 Claude 세션에서 hook 이 도는가: `python` 이 PATH 에 있을 때(가상환경을 켠 셸) · 없을 때(`python3` 만) 둘 다.
+  - M6 GitHub 원본 plugin — 빈 설정 세션에서 `/plugin marketplace add captainoh/ai-vv-dev` → `/plugin install ai-vv-dev` → skill 하나 호출 · hook 하나 발화. 비공개라 GitHub 인증이 필요하다.
+  - M7 Mac 기본 `python3` 의 판 — 그 판으로 만든 가상환경에서 전체 시험. 통과하면 «최소 판» 으로 지원 범위에 적고 Python 도구를 등급 B 로 내린다(ADR-0043).
+  - 마친 뒤: 지원 범위 안내의 macOS 줄을 결과로 고친다 · 고칠 것이 나오면 7 을 다시 연다.
 
 ## 사전 실험 기록 (2026-10-24)
 

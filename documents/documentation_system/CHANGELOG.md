@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-28
+updated: 2026-10-29
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-29 | `v8.268` | [커진 문서를 나누는 skill `doc-split` · 나뉜 문서의 짝 폴더도 근거다](Changelog/change_log_2026-10-29_v8.268_doc_split.md)<!--r762476257243--> | [체계 §4.15]<!--r684398677296--> «경로» 행 · 새 소절 [꼴고르기]<!--r360079279269--> · 신선도 검사기([DD-RM-64]<!--r206470931883-->) · 새 skill `doc-split`([DD-SK-01]<!--r359949656133-->) |
 | 2026-10-28 | `v8.267` | [SDD 표면 검토가 코드 · 시험 «파일» 을 하위층으로 짚지 않는다](Changelog/change_log_2026-10-28_v8.267_sdd_c1_files.md)<!--r245490961490--> | `doc-sdd` 의 표면 물음 `C1` · 표면 검토 후보 규칙(`surface_candidates`) — 규격 문장은 그대로다([SDD칸갈래]<!--r215725026362-->) |
 | 2026-10-28 | `v8.266` | [`검사 R4` 가 TypeScript 선언 꼴을 알아본다](Changelog/change_log_2026-10-28_v8.266_r4_typescript.md)<!--r622596861532--> | 검사기(`check_docs` 의 `SOURCE_LANGS` «javascript» 수집 규칙) — 규격 문장은 그대로다 |
 | 2026-10-28 | `v8.265` | [`검사 R6` 는 git 이 무시하는 파일을 세지 않는다](Changelog/change_log_2026-10-28_v8.265_r6_git_ignored.md)<!--r628326475999--> | `051_checks` 의 `R6` 행 · 검사기(`check_docs.check_src_coverage`) · 설계 [DD-RM-25]<!--r159520905471--> |

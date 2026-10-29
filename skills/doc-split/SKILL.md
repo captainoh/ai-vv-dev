@@ -82,7 +82,7 @@ description: "Split a document that has grown too large into an entry file and s
 
 ---
 
-## 3. 🔴 그 순간에 안 떠오르는 것 — 실제로 물린 여섯
+## 3. 그 순간에 안 떠오르는 것 — 실제로 물린 여섯
 
 **지어낸 것은 없다** — 선례 둘([SyRS 나누기](../../documents/Works/syrs_split/walkthrough.md)<!--r564146302396--> · [SDD 둘 나누기](../../documents/Works/sdd_ds_tt_split/walkthrough.md)<!--r671011575267-->)의 결과 보고에서만 옮겼다.
 

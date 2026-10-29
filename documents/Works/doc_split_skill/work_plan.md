@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-10-29
-status: draft
+status: closed
 tag: t566475926770
 ---
 
@@ -12,6 +12,7 @@ tag: t566475926770
 |------|------|
 | **변경 대상** | `OCD` 새 시나리오 · `SyRS` 요구 신설 · `030_SDD_skills` §2<!--r794295322084--> 묶음 표와 절차 절 · `020_SDD_rule_monitoring` §4.2<!--r317732756789--> 신선도 추적 · 체계 §4.15<!--r684398677296--> 의 꼴 판정 한 줄 — 받는 요구는 [SR-36]<!--r819939602229-->(되풀이 절차를 skill 로 준다)과 나눈 뒤의 확인 셋 |
 | **진척** | [work_task.md](work_task.md)<!--r266676653948--> · 결과는 [walkthrough](walkthrough.md)<!--r528790070224--> |
+| **상태** | **끝**(2026-10-29) — 결과는 [결과 보고](walkthrough.md)<!--r528790070224--> · 판 `v8.268` · 크기 환기 검사는 [Q-329]<!--r673324881319--> |
 | **선례** | [syrs_split 결과 보고](../syrs_split/walkthrough.md)<!--r564146302396--> · [sdd_ds_tt_split 결과 보고](../sdd_ds_tt_split/walkthrough.md)<!--r671011575267--> |
 | **작성자** | Claude (Opus 5.5, 1M context) |
 
@@ -65,8 +66,8 @@ tag: t566475926770
 |-------|------|------|
 | A | 사슬 — `OCD` 새 시나리오 · `SyRS` 판정 · `030_SDD_skills` | 여기(이 폴더) |
 | B | [체계 §4.15]<!--r684398677296--> 꼴 판정 한 줄 · 판 | [`doc_rules`](../../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — [Phase 184](../../Implementation/documentation_system/doc_rules/feature_task/phase_184.md)<!--r281220112315--> |
-| C | skill `doc-split` · 검증 도구 · 시험 · 잇는 줄 | [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> — Phase 는 그 단계에 연다 |
-| E | 신선도 검사기 — 진입 파일의 옆 폴더를 근거에 붙인다 · 시험 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> — Phase 는 그 단계에 연다 |
+| C | skill `doc-split` · 검증 도구 · 시험 · 잇는 줄 | [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> — [Phase 227](../../Implementation/skills/doc_procedure/feature_task/phase_227.md)<!--r128065003955--> · [Phase 228](../../Implementation/skills/doc_procedure/feature_task/phase_228.md)<!--r842570476213--> |
+| E | 신선도 검사기 — 진입 파일의 옆 폴더를 근거에 붙인다 · 시험 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> — [Phase 231](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md)<!--r130165322648--> |
 | D | 실연 — `OCD` 사본 | 여기(이 폴더) |
 
 사슬 문서를 고치는 A 는 층마다 멈춰 사람 검토를 받는다(작업 원칙 WP-3.11).
@@ -99,6 +100,8 @@ skill · 검증 도구 · 시험은 신설이라 파일 삭제로 원복한다.
 사슬 문서와 체계는 층마다 따로 커밋하므로 그 커밋을 되돌린다.
 
 ## 변경이력
+
+- **2026-10-29 (마감)** — 닫았다. 조율표에 Phase 링크를 채웠다 · 판 `v8.268` · 크기 환기 검사는 `Q-329`.
 
 - **2026-10-29 (3차)** — `SDD` 층을 쓰다 `SR-163` 을 받을 자리가 신선도 검사기임을 알았다 — 결정 8 · 조율표 E · 영향 · V7 을 더했다(작업 원칙 WP-27 — 범위가 바뀌면 계획서부터).
 

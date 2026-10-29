@@ -438,7 +438,7 @@ tag: t185390181258
 | OC-0037 | `247832808336` | OC-0037 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 15 |
 | OC-0038 | `602379296595` | OC-0038 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0038 · 다른 언어로 채택한다 — 본문은 그 언어로… | 7 |
 | OC-0039 | `260389675752` | OC-0039 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 6 |
-| OC-0040 | `463676947236` | OC-0040 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 1 |
+| OC-0040 | `463676947236` | OC-0040 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 3 |
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](../Project_Task.md) | (파일) | 42 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-114 | `456630641282` | Q-114 |  | 수동 | [entry_2026-09-12_metrics_exemption.md](../Project_Task/completed_511_540/entry_2026-09-12_metrics_exemption.md) | (파일) | 1 |
@@ -718,6 +718,9 @@ tag: t185390181258
 | SR-159 | `108413759330` | SR-159 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-159 · 커밋하지 않는 등급의 문서가 추적 대상이 되… | 6 |
 | SR-16 | `450574559537` | SR-16 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-16 · 자동화할 수 없는 잔여 작업을 사용자에게 알린다 | 10 |
 | SR-160 | `340653607169` | SR-160 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-160 · 비밀 등급으로 «누가» 읽고 쓰는지 정하는 것 | 5 |
+| SR-161 | `690593101575` | SR-161 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-161 · 문서를 나눈 뒤 나누기 전 문장이 빠짐없이 … | 2 |
+| SR-162 | `108548886091` | SR-162 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-162 · 문서를 나눈 뒤 검사의 답이 나누기 전과 달… | 0 |
+| SR-163 | `928261620781` | SR-163 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-163 · 문서를 나눠도 그 문서를 근거로 건 문서의 … | 2 |
 | SR-17 | `752303719889` | SR-17 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-17 · 감시하는 기계 자신이 회귀로 점검된다 | 51 |
 | SR-18 | `838906753666` | SR-18 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-18 · 파일을 되쓰는 도구는 그 파일의 «줄끝» 을 … | 64 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
@@ -733,11 +736,11 @@ tag: t185390181258
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 11 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 101 |
-| SR-32 | `561898453301` | SR-32 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 155 |
+| SR-32 | `561898453301` | SR-32 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 157 |
 | SR-33 | `875951831942` | SR-33 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-33 · 작업 «순서» 를 관찰한다 | 86 |
-| SR-34 | `548586679669` | SR-34 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 119 |
+| SR-34 | `548586679669` | SR-34 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 121 |
 | SR-35 | `937137554419` | SR-35 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | ~~SR-35~~ · 문서와 코드 사이의 정합성을 검사한다 | 2 |
-| SR-36 | `819939602229` | SR-36 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-36 · 되풀이되는 절차를 skill 로 제공한다 | 114 |
+| SR-36 | `819939602229` | SR-36 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-36 · 되풀이되는 절차를 skill 로 제공한다 | 116 |
 | SR-37 | `955597073367` | SR-37 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-37 · 세션 «시작» 절차를 harness 가 띄운다 | 56 |
 | SR-38 | `901241810152` | SR-38 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-38 · 세션 «종료» 시 handoff 필요 «판정 … | 44 |
 | SR-39 | `152053730242` | SR-39 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-39 · AI 답변의 가독성 규격 이탈을 기계가 «잰다» | 63 |
@@ -3032,7 +3035,7 @@ tag: t185390181258
 | work_plan | `561733460529` |  |  | 수동 | [work_plan.md](../Works/head_table_marker/work_plan.md) | (파일) | 4 |
 | work_plan | `563552129705` |  |  | 수동 | [work_plan.md](../Works/tag_identifiers/work_plan.md) | (파일) | 11 |
 | work_plan | `563738811718` |  |  | 수동 | [work_plan.md](../Works/doc_code_consistency_fixes/work_plan.md) | (파일) | 5 |
-| work_plan | `566475926770` |  |  | 수동 | [work_plan.md](../Works/doc_split_skill/work_plan.md) | (파일) | 2 |
+| work_plan | `566475926770` |  |  | 수동 | [work_plan.md](../Works/doc_split_skill/work_plan.md) | (파일) | 3 |
 | work_plan | `566559492535` |  |  | 수동 | [work_plan.md](../Works/unitless_numeral/work_plan.md) | (파일) | 0 |
 | work_plan | `567317536179` |  |  | 수동 | [work_plan.md](../Works/phase_status_backlog/work_plan.md) | (파일) | 2 |
 | work_plan | `567606102252` |  |  | 수동 | [work_plan.md](../Works/ref_mark_directive/work_plan.md) | (파일) | 3 |

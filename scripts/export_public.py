@@ -12,18 +12,18 @@
 1겹 검증(`--verify`)은 스테이징 원격이 선 뒤 Phase 6 이 채운다.
 
 사용
-  python scripts/export_public.py --out <저장소 밖 빈 폴더>                 # 관문까지 — 보내지 않는다
-  python scripts/export_public.py --out <폴더> --no-self                    # 공개본 자체 관문을 건너뛴다(빠르다 · 보내지 못한다)
-  python scripts/export_public.py --out <폴더> --keep                       # 규칙 파일 · 기준 사본을 출력에 남긴다(진단할 때만)
+  python scripts/export_public.py                                          # 관문까지 — 보내지 않는다 · 출력은 out_root 아래 회차 폴더(첫 줄)
+  python scripts/export_public.py --no-self                                # 공개본 자체 관문을 건너뛴다(빠르다 · 보내지 못한다)
+  python scripts/export_public.py --keep                                   # 규칙 파일 · 기준 사본을 출력에 남긴다(진단할 때만)
   python scripts/export_public.py --clean <출력> [<출력> …]                 # 출력에만 있는 것을 옮긴 뒤 지운다([DD-TM-10]<!--r500991567046-->)
-  python scripts/export_public.py --out <폴더> --repo <작업 저장소> --config <local.config.yaml>
+  python scripts/export_public.py --out <폴더> --repo <작업 저장소> --config <local.config.yaml>   # 자리를 직접 준다
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime
 import hashlib
 import json
 import os
@@ -60,6 +60,7 @@ class Rules:
     name: str | None = None                         # 작성자 · 커미터 이름 — 주면 하나로 모은다
     remote: str | None = None                       # 공개용 원격 — 이어짐 확인과 보내기에 쓴다
     gitleaks: str | None = None                     # 비밀값 검사기 실행 파일 — 없으면 그 관문이 멈춘다
+    out_root: str | None = None                     # 출력의 기본 자리(절대경로) — 없으면 --out 이 있어야 한다
 
 
 @dataclass
@@ -101,7 +102,7 @@ def load_rules(config: Path) -> Rules:
     return Rules(noreply=sec["noreply"], emails=list(sec.get("emails") or []),
                  replace=[(str(a), str(b)) for a, b in (sec.get("replace") or [])],
                  name=sec.get("name") or None, remote=sec.get("remote") or None,
-                 gitleaks=sec.get("gitleaks") or None)
+                 gitleaks=sec.get("gitleaks") or None, out_root=sec.get("out_root") or None)
 
 
 # ── 뺄 경로 — «안 냄» 등급과 그 파일들의 지난 경로 ([SDD_deploy §14.2]<!--r142470163266-->) ──────────
@@ -495,6 +496,31 @@ def check_out_place(repo: Path, out: Path) -> str | None:
     r = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=str(probe), capture_output=True,
                        text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
     return f"git 작업 트리({r.stdout.strip()}) 안" if r.returncode == 0 else None
+
+
+def _now() -> datetime:
+    """회차 이름의 시계 — 그 장치의 로컬 시각(시험이 바꿔 끼운다)."""
+    return datetime.now()
+
+
+def default_out(repo: Path, rules: Rules, kind: str, now: datetime | None = None) -> Path:
+    """`--out` 이 없을 때의 자리 — `<out_root>/<YYYYMMDD-HHMMSS>_<종류>`. 자리만 정하고 짓지 않는다.
+
+    🔴 `out_root` 가 없거나 · 상대경로거나 · 가리키는 폴더가 없으면 멈춘다 — 임시 폴더나 실행 위치로 떨어지지 않는다.
+    지은 자리도 출력의 자리 검사(SR-169)를 그대로 받는다.
+    """
+    if not rules.out_root:
+        raise SystemExit("[export_public] --out 도 장치 설정의 public_export.out_root 도 없다 — 출력 자리를 정할 수 없다")
+    root = Path(rules.out_root)
+    if not root.is_absolute():
+        raise SystemExit(f"[export_public] public_export.out_root 가 상대경로다({rules.out_root}) — "
+                         "실행 위치에 따라 엉뚱한 폴더가 된다 · 절대경로를 적는다")
+    if not root.is_dir():
+        raise SystemExit(f"[export_public] public_export.out_root 폴더가 없다({root}) — 장치를 준비할 때 한 번 만든다")
+    out = _free(root.resolve() / f"{(now or _now()):%Y%m%d-%H%M%S}_{kind}")
+    if why := check_out_place(repo, out):
+        raise SystemExit(f"[export_public] public_export.out_root 가 {why} 다 — 저장소 · 작업공간 밖으로 옮긴다")
+    return out
 
 
 def output_kind(path: Path) -> str | None:
@@ -950,7 +976,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표 · 관문 · 이어짐 · 보내기")
     ap.add_argument("--repo", type=Path, default=HERE.parent, help="작업 저장소(기본: 이 도구의 저장소)")
     ap.add_argument("--out", type=Path, default=None,
-                    help="저장소 · 작업공간 밖의 빈 폴더(예: 세션 scratchpad) — 내보내기 · 검증에 쓴다")
+                    help="출력 폴더(저장소 · 작업공간 밖의 빈 폴더) — 주지 않으면 장치 설정 out_root 아래에 회차 폴더를 짓는다")
     ap.add_argument("--clean", type=Path, nargs="+", default=None, metavar="출력",
                     help="출력 폴더를 지운다 — 그 출력에만 있는 것을 옮긴 뒤에만(공개용 원격에 닿아야 한다)")
     ap.add_argument("--config", type=Path, default=None, help="장치 설정(기본: <repo>/local.config.yaml)")
@@ -966,16 +992,22 @@ def main() -> int:
     repo = a.repo.resolve()
     if a.clean:                                     # 출력을 지우는 길은 이것 하나다([DD-TM-10]<!--r500991567046-->)
         return clean(repo, a.clean, load_rules(a.config or repo / "local.config.yaml"))
-    if not a.out:
-        ap.error("--out 이 필요하다(--clean 이 아니면)")
-    out = a.out.resolve()
-    if why := check_out_place(repo, out):           # 0 자리를 본다 — 아무것도 만들기 전에(SR-169)
-        raise SystemExit(f"[export_public] --out 이 {why} 다 — 아무것도 만들지 않는다 · "
-                         "저장소 · 작업공간 밖의 빈 폴더(예: 세션 scratchpad)를 준다")
+    config = a.config or repo / "local.config.yaml"
+    rules = None
+    if a.out:                                       # 0 자리를 본다 — 아무것도 만들기 전에(SR-169)
+        out = a.out.resolve()
+        if why := check_out_place(repo, out):
+            raise SystemExit(f"[export_public] --out 이 {why} 다 — 아무것도 만들지 않는다 · "
+                             "저장소 · 작업공간 밖의 빈 폴더를 준다(기본 자리는 장치 설정 out_root)")
+    else:                                           # 0 자리를 정한다 — 장치 설정의 기본 자리 아래 회차 폴더
+        rules = load_rules(config)
+        out = default_out(repo, rules, "verify" if a.verify else "push" if a.push else "export")
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"[export_public] {out} 가 비어 있지 않다 — 빈 폴더를 준다")
+    print(f"[export_public] 출력 {out}")              # 맨 먼저 — 공개 뒤 검증(--source)과 뒷정리(--clean)가 이 경로를 받는다
+    rules = rules or load_rules(config)
     if a.verify:
-        gates = verify(load_rules(a.config or repo / "local.config.yaml"), out, a.source)
+        gates = verify(rules, out, a.source)
         for g in gates:
             print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
         print("[export_public] 1겹 검증 " + ("통과" if all(g.ok for g in gates) else "실패 — 로그를 본다"))
@@ -983,7 +1015,6 @@ def main() -> int:
     dirty = _git("status", "--porcelain", cwd=repo)
     if dirty.strip():
         print("[export_public] 작업 트리의 미커밋 변경은 사본에 담기지 않는다 — 커밋된 main 만 나간다")
-    rules = load_rules(a.config or repo / "local.config.yaml")
     fp = rules_fingerprint(rules)
     notice = rules_notice(repo, fp)                 # 정리 «전» 에 알린다 — 멈추지 않는다(SR-166)
     if notice:

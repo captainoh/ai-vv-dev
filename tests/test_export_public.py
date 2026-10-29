@@ -20,6 +20,7 @@ import sys
 import tempfile
 import unittest
 import unittest.mock
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -744,6 +745,97 @@ class TestCleanAndPlacement(unittest.TestCase):
                 E.main()
         self.assertIn("작업공간", str(cm.exception))
         self.assertFalse(out.exists())
+
+
+class TestDefaultOutPlace(unittest.TestCase):
+    """출력의 기본 자리 ([DD-TM-10]<!--r500991567046--> «기본 자리») — `out_root` · 회차 이름 · 첫 줄."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="export_outroot_"))
+        self.repo = self.tmp / "ws" / "work"
+        self.repo.mkdir(parents=True)
+        self.root = self.tmp / "outputs"              # 작업공간(ws) 밖 · git 밖
+        self.root.mkdir()
+        self.now = datetime(2026, 10, 29, 14, 5, 9)
+
+    def tearDown(self):
+        _rmtree(self.tmp)
+
+    def rules(self, out_root: str | None) -> E.Rules:
+        return E.Rules(noreply=NOREPLY, out_root=out_root)
+
+    def test_round_folder_is_named_by_local_time_and_kind(self):
+        out = E.default_out(self.repo, self.rules(str(self.root)), "export", now=self.now)
+        self.assertEqual(out, self.root.resolve() / "20261029-140509_export")
+        self.assertFalse(out.exists(), "자리만 정한다 — 짓는 것은 내보내기가 한다")
+        for kind in ("push", "verify"):
+            self.assertEqual(E.default_out(self.repo, self.rules(str(self.root)), kind, now=self.now).name,
+                             f"20261029-140509_{kind}")
+
+    def test_same_second_does_not_collide(self):
+        (self.root / "20261029-140509_export").mkdir()
+        out = E.default_out(self.repo, self.rules(str(self.root)), "export", now=self.now)
+        self.assertEqual(out.name, "20261029-140509_export_2")
+
+    def test_clock_is_the_device_local_time(self):
+        self.assertIsNone(E._now().tzinfo)
+        self.assertLess(abs((E._now() - datetime.now()).total_seconds()), 5, "UTC 가 아니라 로컬 시각이어야 한다")
+
+    def test_stops_without_out_root(self):
+        with self.assertRaises(SystemExit) as cm:
+            E.default_out(self.repo, self.rules(None), "export", now=self.now)
+        self.assertIn("out_root", str(cm.exception))
+
+    def test_stops_on_relative_out_root_and_makes_nothing(self):
+        cwd = os.getcwd()
+        os.chdir(self.tmp)
+        try:
+            with self.assertRaises(SystemExit) as cm:
+                E.default_out(self.repo, self.rules("rel_outputs"), "export", now=self.now)
+        finally:
+            os.chdir(cwd)
+        self.assertIn("상대경로", str(cm.exception))
+        self.assertFalse((self.tmp / "rel_outputs").exists())
+
+    def test_stops_when_out_root_folder_is_missing(self):
+        missing = self.tmp / "no_such_outputs"
+        with self.assertRaises(SystemExit) as cm:
+            E.default_out(self.repo, self.rules(str(missing)), "export", now=self.now)
+        self.assertIn("없다", str(cm.exception))
+        self.assertFalse(missing.exists(), "도구는 out_root 자체를 만들지 않는다")
+
+    def test_out_root_inside_the_workspace_is_refused(self):
+        inside = self.repo.parent / "outputs"
+        inside.mkdir()
+        with self.assertRaises(SystemExit) as cm:
+            E.default_out(self.repo, self.rules(str(inside)), "export", now=self.now)
+        self.assertIn("작업공간", str(cm.exception))
+
+    @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+    def test_main_prints_the_place_first_and_out_wins(self):
+        import io
+        from contextlib import redirect_stdout
+        import yaml
+        repo = self.tmp / "ws2" / "work"
+        make_repo(repo)
+        cfg = self.tmp / "cfg.yaml"
+        cfg.write_bytes(yaml.safe_dump({"public_export": {**CONFIG["public_export"], "out_root": str(self.root)}},
+                                       allow_unicode=True).encode("utf-8"))
+
+        def run(*extra: str) -> list[str]:
+            buf = io.StringIO()
+            argv = ["export_public.py", "--repo", str(repo), "--config", str(cfg), "--no-self", *extra]
+            with unittest.mock.patch.object(sys, "argv", argv), redirect_stdout(buf), \
+                    unittest.mock.patch.object(E, "_now", return_value=self.now):
+                E.main()                              # 검사기 경로가 없어 비밀값 관문에서 멈춘다 — 자리만 본다
+            return buf.getvalue().splitlines()
+
+        made = self.root.resolve() / "20261029-140509_export"
+        self.assertEqual(run()[0], f"[export_public] 출력 {made}", "지은 자리가 첫 줄이어야 한다")
+        self.assertTrue((made / E.COPY_DIR).is_dir())
+        explicit = (self.tmp / "explicit").resolve()
+        self.assertEqual(run("--out", str(explicit))[0], f"[export_public] 출력 {explicit}")
+        self.assertEqual([p.name for p in self.root.iterdir()], [made.name], "--out 을 주면 기본 자리를 쓰지 않는다")
 
 
 class TestCompareSelfChecks(unittest.TestCase):

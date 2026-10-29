@@ -347,7 +347,7 @@ tag: t185390181258
 | DD-TM-07 | `284570143940` | DD-TM-07 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14. 공개본 내보내기 — 정리한 사본을 비공개 스테이징에 … | 14 |
 | DD-TM-08 | `461320478885` | DD-TM-08 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.8 공개 전 비공개 요소 검토 —~ 이행 (DD-TM-… | 17 |
 | DD-TM-09 | `476096065390` | DD-TM-09 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.9 출력에만 남기지 않는다 — 보낸 기록 · 규칙 사본… | 21 |
-| DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 17 |
+| DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 21 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 5 |
 | DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 19 |
 | DD-TT-03 | `660463774686` | DD-TT-03 |  | 수동 | [030_scope_modes.md](../SDD/050_SDD_tag_tool/030_scope_modes.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 5 |
@@ -852,7 +852,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 722 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 723 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1249,7 +1249,7 @@ tag: t185390181258
 | completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 31 |
 | completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](../Project_Task/completed_571_600.md) | (파일) | 31 |
 | completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](../Project_Task/completed_601_630.md) | (파일) | 31 |
-| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](../Project_Task/completed_631_660.md) | (파일) | 6 |
+| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](../Project_Task/completed_631_660.md) | (파일) | 7 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 4 |
@@ -1707,6 +1707,7 @@ tag: t185390181258
 | entry_2026-10-28_chain_doc_scope | `411239859436` |  |  | 수동 | [entry_2026-10-28_chain_doc_scope.md](../Project_Task/completed_601_630/entry_2026-10-28_chain_doc_scope.md) | (파일) | 1 |
 | entry_2026-10-29_clean_dedupe | `915333417362` |  |  | 수동 | [entry_2026-10-29_clean_dedupe.md](../Project_Task/completed_631_660/entry_2026-10-29_clean_dedupe.md) | (파일) | 1 |
 | entry_2026-10-29_doc_split_skill | `103476324234` |  |  | 수동 | [entry_2026-10-29_doc_split_skill.md](../Project_Task/completed_601_630/entry_2026-10-29_doc_split_skill.md) | (파일) | 2 |
+| entry_2026-10-29_export_default_out_root | `426240131791` |  |  | 수동 | [entry_2026-10-29_export_default_out_root.md](../Project_Task/completed_631_660/entry_2026-10-29_export_default_out_root.md) | (파일) | 1 |
 | entry_2026-10-29_sdd_deploy_split | `181718224290` |  |  | 수동 | [entry_2026-10-29_sdd_deploy_split.md](../Project_Task/completed_601_630/entry_2026-10-29_sdd_deploy_split.md) | (파일) | 2 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 10 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
@@ -1727,7 +1728,7 @@ tag: t185390181258
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 9 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 29 |
-| feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 16 |
+| feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 17 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 13 |
 | feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 72 |
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](../Analysis/feature_plan_coverage.md) | (파일) | 7 |
@@ -1929,7 +1930,7 @@ tag: t185390181258
 | phase_12 | `162733014527` |  |  | 수동 | [phase_12.md](../Implementation/documentation_system/doc_rules/feature_task/phase_12.md) | (파일) | 3 |
 | phase_12 | `581285419676` |  |  | 수동 | [phase_12.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_12.md) | (파일) | 3 |
 | phase_12 | `844637545191` |  |  | 수동 | [phase_12.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_12.md) | (파일) | 2 |
-| phase_12 | `909159055880` |  |  | 수동 | [phase_12.md](../Implementation/deploy/public_export/feature_task/phase_12.md) | (파일) | 8 |
+| phase_12 | `909159055880` |  |  | 수동 | [phase_12.md](../Implementation/deploy/public_export/feature_task/phase_12.md) | (파일) | 9 |
 | phase_12 | `989139968944` |  |  | 수동 | [phase_12.md](../Implementation/documentation_system/seed_tool/feature_task/phase_12.md) | (파일) | 6 |
 | phase_120 | `769152256111` |  |  | 수동 | [phase_120.md](../Implementation/documentation_system/doc_rules/feature_task/phase_120.md) | (파일) | 3 |
 | phase_121 | `563894327983` |  |  | 수동 | [phase_121.md](../Implementation/documentation_system/doc_rules/feature_task/phase_121.md) | (파일) | 2 |
@@ -1948,6 +1949,7 @@ tag: t185390181258
 | phase_13 | `532128199089` |  |  | 수동 | [phase_13.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_13.md) | (파일) | 5 |
 | phase_13 | `623832952613` |  |  | 수동 | [phase_13.md](../Implementation/documentation_system/seed_tool/feature_task/phase_13.md) | (파일) | 5 |
 | phase_13 | `914686414475` |  |  | 수동 | [phase_13.md](../Implementation/tag_tool/gen_tags/feature_task/phase_13.md) | (파일) | 3 |
+| phase_13 | `965662988672` |  |  | 수동 | [phase_13.md](../Implementation/deploy/public_export/feature_task/phase_13.md) | (파일) | 7 |
 | phase_13 | `977878774189` |  |  | 수동 | [phase_13.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_13.md) | (파일) | 2 |
 | phase_130 | `274584257806` |  |  | 수동 | [phase_130.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_130.md) | (파일) | 3 |
 | phase_130 | `617738800727` |  |  | 수동 | [phase_130.md](../Implementation/documentation_system/doc_rules/feature_task/phase_130.md) | (파일) | 5 |
@@ -2446,7 +2448,7 @@ tag: t185390181258
 | phase_plan_link 계획서 §4 | `235419730597` | phase_plan_link 계획서 |  | 자동 | [work_plan.md](../Works/phase_plan_link/work_plan.md) | 4. 절차 — 층마다 멈추고 검토를 받는다 | 0 |
 | policy | `462408492451` |  |  | 수동 | [policy.md](../secret/policy.md) | (파일) | 0 |
 | prior_work_lookup_tradeoff | `907825541602` |  |  | 수동 | [prior_work_lookup_tradeoff.md](../Analysis/prior_work_lookup_tradeoff.md) | (파일) | 3 |
-| public_export | `172115493465` |  |  | 수동 | [public_export.md](../Guide/public_export.md) | (파일) | 12 |
+| public_export | `172115493465` |  |  | 수동 | [public_export.md](../Guide/public_export.md) | (파일) | 13 |
 | public_history_ai_context | `861168370646` |  |  | 수동 | [public_history_ai_context.md](../Analysis/public_history_ai_context.md) | (파일) | 6 |
 | public_release_portability | `928698838273` |  |  | 수동 | [public_release_portability.md](../Analysis/public_release_portability.md) | (파일) | 8 |
 | queue_number_issuance_scope | `532204134775` |  |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | (파일) | 4 |

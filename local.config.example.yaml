@@ -27,3 +27,4 @@ clis:
 #     - ['\bmyname\b', '<user>']
 #     - ['(?:[a-z]:|/[a-z])[\\/]+Users[\\/]+myname', '<user>']
 #   gitleaks: C:/tools/gitleaks/gitleaks.exe                # 비밀값 검사기 — 없으면 그 관문이 실패한다
+#   out_root: D:/export_outputs                             # 출력의 기본 자리 — 절대경로 · 저장소 · 작업공간 · git 밖 · 미리 만들어 둔다 · 그 폴더에서 세션을 열지 않는다

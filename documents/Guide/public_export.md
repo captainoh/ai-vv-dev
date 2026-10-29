@@ -25,6 +25,7 @@ source: [scripts/export_public.py]
 | 정리 규칙 | `local.config.yaml`(git 밖)의 `public_export:` — 공개용 원격 · noreply · 이름 · 실제 주소 · 치환 규칙 · 비밀값 검사기 경로 |
 | 비밀값 검사기 | gitleaks 공식 배포본 — 저장소 밖에 풀고 체크섬을 확인한다. 경로를 위 `gitleaks:` 에 적는다 |
 | 정리 도구 | `pip install git-filter-repo` |
+| 출력 자리 | 위 `public_export:` 의 `out_root` — 절대경로의 고정 폴더를 한 번 만들어 적는다. 저장소 · 작업공간 · git 작업 트리 · 운영체제 임시 폴더 밖에 둔다. 장치마다 다르다 — 다른 장치(Mac 등)는 그 장치의 설정에 적는다 |
 | 검토 규칙 | `documents/secret/level_2/public_review/rules.yaml` — 사람이 쓴다(낱말 자체가 비밀일 수 있다) |
 
 - 칸 이름의 견본은 `local.config.example.yaml` 이 갖는다.
@@ -33,8 +34,10 @@ source: [scripts/export_public.py]
 ## 2. 한 번 내보내기 — 관문까지(보내지 않는다)
 
 ```powershell
-python scripts/export_public.py --out <저장소 · 작업공간 밖 빈 폴더>   # 자리는 §8
+python scripts/export_public.py   # 출력은 out_root 아래 회차 폴더 — 첫 줄에 찍힌다 · 자리는 §8
 ```
+
+- 출력 자리를 직접 주려면 `--out <저장소 · 작업공간 밖 빈 폴더>` 를 붙인다 — 그것이 이긴다.
 
 | 관문 | 실패하면 |
 |---|---|
@@ -110,11 +113,11 @@ git diff --name-only $old HEAD
 
 | 언제 | 받는 곳 | 명령 |
 |---|---|---|
-| 첫 공개 — 원격이 아직 비공개 | 스테이징 원격 | `python scripts/export_public.py --out <빈 폴더> --verify` |
-| 공개 뒤 — 원격이 곧 공개본 | `--push` 없이 내보낸 사본 | `python scripts/export_public.py --out <빈 폴더 A>` → `python scripts/export_public.py --out <빈 폴더 B> --verify --source <빈 폴더 A>\copy` |
+| 첫 공개 — 원격이 아직 비공개 | 스테이징 원격 | `python scripts/export_public.py --verify` |
+| 공개 뒤 — 원격이 곧 공개본 | `--push` 없이 내보낸 사본 | `python scripts/export_public.py` → 첫 줄에 찍힌 회차를 받아 `python scripts/export_public.py --verify --source <앞 회차>\copy` |
 
 - 공개 뒤에 원격에서 받아 재면 이미 나간 뒤다 — 보내기 전 사본을 잰다. 정리가 결정적이라 다시 내보내면 같은 SHA 가 나간다.
-- 결과는 관문과 같은 꼴(통과 · 실패)로 찍고, 단계마다 로그를 `<빈 폴더>\verify\logs\` 에 남긴다.
+- 결과는 관문과 같은 꼴(통과 · 실패)로 찍고, 단계마다 로그를 `<출력>\verify\logs\` 에 남긴다 — `<출력>` 은 첫 줄에 찍힌 자리다.
 - 빈 가상환경에는 설치 안내의 필수 Python 패키지만 깐다 — 안내와 도구가 갈리면 시험이 잡는다.
 - 설치 안내의 «최초 1회 견본 복사»(`local.config.example.yaml` → `local.config.yaml`)를 밟는다 — 안 밟으면 Codex 가 기본값(꺼짐)으로 빠진다.
 - MCP 등록은 건너뛴다 — 그 장치의 Claude 설정을 쓰기 때문이다.
@@ -123,7 +126,7 @@ git diff --name-only $old HEAD
 ## 6. 보내기
 
 ```powershell
-python scripts/export_public.py --out <저장소 · 작업공간 밖 빈 폴더> --push
+python scripts/export_public.py --push
 ```
 
 - 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward 로만, 대응표는 `history-map` 가지에 커밋 하나로.
@@ -171,9 +174,11 @@ git -C <공개 사본 clone> push origin <tag 이름>
 
 | 무엇 | 어떻게 |
 |---|---|
-| 자리 | 저장소 · 작업공간 밖의 빈 폴더 — 세션 scratchpad 가 기본이다. 작업 저장소 · 그 부모 폴더 · 다른 git 작업 트리 안이면 도구가 아무것도 만들지 않고 멈춘다 |
+| 자리 | 장치 설정 `out_root` 아래에 도구가 회차 폴더(`<날짜>-<시각>_<종류>` · 그 장치의 로컬 시각)를 짓고 **첫 줄에 찍는다**. `--out` 으로 직접 주면 그것이 이긴다. 작업 저장소 · 그 부모 폴더 · 다른 git 작업 트리 안이면 아무것도 만들지 않고 멈춘다 |
+| 출력 전용 | `out_root` 에서 AI 세션을 열지 않는다 — 검증 출력이 그 아래에 지침 파일(`CLAUDE.md` 등)을 만든다 |
+| 운영체제 임시 폴더 | 두지 않는다 — 운영체제가 스스로 지우거나 색인해 `--clean` 의 옮기기를 건너뛸 수 있다 |
 | 공개 작업공간 | 두지 않는다 — git 작업 트리가 아닌 폴더는 도구가 막지 못하므로 사람이 지킨다 |
-| 뒷정리 | `--clean` 하나로 지운다 — 손으로 지우지 않는다 |
+| 뒷정리 | `--clean` 하나로 지운다 — 손으로 지우지 않는다. **고정 자리라 출력이 쌓인다 — 회차를 마치면 `--clean`** |
 
 ```powershell
 python scripts/export_public.py --clean <출력> [<출력> …]
@@ -187,6 +192,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-10-29 (6차)** — 출력의 기본 자리를 장치 설정 `out_root` 로 바꿨다 — §1 준비 표에 «출력 자리» · §2 · §5 · §6 의 명령에서 `--out <빈 폴더>` 를 걷고 «첫 줄에 찍힌 자리» 로 · §8 의 자리 · 출력 전용 · 운영체제 임시 폴더 · «쌓인다 — 회차를 마치면 `--clean`». 세션 scratchpad 를 기본으로 권하던 줄은 걷었다. 경위: [Phase 13](../Implementation/deploy/public_export/feature_task/phase_13.md)<!--r965662988672-->
 
 - **2026-10-29 (5차)** — §8 — `--clean` 은 이미 옮긴 대응을 다시 옮기지 않는다 · 한 행은 한 파일에만 있다. 경위: [Phase 12](../Implementation/deploy/public_export/feature_task/phase_12.md)<!--r909159055880-->
 
@@ -222,3 +229,4 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 | 규칙 사본 · 보낸 기록 표 | 보낸 판의 정리 규칙(이 장치에만) · 보낼 때마다 공개 SHA · 원본 SHA · 규칙 지문을 쌓는 표 |
 | 출력 표지 | 그 폴더가 어떤 출력인지 가르는 하위 폴더 — `work/` · `copy/`(내보내기) · `verify/`(검증) |
 | 공개 이력 | 공개용 원격 `history-map` 끝의 대응표에 든 공개본 커밋 전체 |
+| `out_root` · 회차 폴더 | 장치 설정에 적는 출력의 기본 자리 · `--out` 없이 돌릴 때 그 아래에 도구가 짓는 한 번 실행의 출력 폴더 |

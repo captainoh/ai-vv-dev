@@ -62,6 +62,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | *「설계를 적는다」*      | `doc-sdd`   | `검사 D10`~`D13`·`W14`               |
 | *「Feature 를 연다」* | `doc-impl`  | `gen_work_task_index`·`검사 D2`·`D8` |
 | *「문서가 너무 커졌다」* | `doc-split` | `split_verify.py`(나눈 뒤 2차 확인) · `check_doc_staleness --who-uses` |
+| *「여러 저장소에 나눠 맡긴다」* | `doc-coordinate` | ⬜ 없다 — 판정은 조정자와 사람이 한다 · 읽기는 `git -C` |
 
 #### 2.3 코드를 고쳤다
 
@@ -178,7 +179,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
-| 다중 세션 조정 | `OC-0041` | 예정 — [multi_session_coordination 계획서](../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 조정 skill(만들면 그 이름으로 바꾼다) |
+| 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자) |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -315,6 +316,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 〃         | `doc-migrate`                             | `OC-0014`               |
 | 〃         | `subtree-absorb`                          | `OC-0016`·`0017`·`0019` |
 | 〃         | `doc-split`                               | `OC-0040`               |
+| 〃         | `doc-coordinate`                          | `OC-0041`               |
 | **상시형**   | `doc-work` · `doc-verify`                 | 모든 작업의 **앞뒤**           |
 | 〃         | `doc-place` · `doc-trace`                 | 문서를 둘 때 · 코드를 고친 뒤      |
 | 〃         | `doc-ocd`·`doc-syrs`·`doc-sdd`·`doc-impl` | **층마다**                 |
@@ -532,6 +534,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-10-29 (3차)** — `doc-coordinate` 를 세 표(2.2 문서를 쓴다 · 시나리오 → 진입점 · 4.1 시나리오형)에 더했다 — [OC-0041]<!--r300445387112--> 의 진입점이다. 2차의 «예정» 칸을 이 이름으로 바꿨다. 경위: [doc_procedure Phase 230](../Implementation/skills/doc_procedure/feature_task/phase_230.md)<!--r880987246500-->
 
 - **2026-10-29 (2차)** — «시나리오 → 진입점» 표에 [OC-0041]<!--r300445387112--> 행을 더했다 — 진입점(조정 skill)이 아직 없어 계획서 링크(예정)로 두고, skill 을 만들 때 그 이름으로 바꾼다. 경위: [multi_session_coordination 계획서](../Works/multi_session_coordination/work_plan.md)<!--r269553403061-->
 

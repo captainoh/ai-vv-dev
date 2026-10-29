@@ -64,6 +64,8 @@ tag: t181968203246
 
 | 용어 | 쉬운 설명 | 처음 등장 |
 |------|-----------|-----------|
+| **조정자 · 작업자** | 여러 저장소에 걸친 일에서 지시서로 나눠 맡기고 확인하는 AI 세션(저장소에 쓰지 않는다) · 한 저장소에서 일하고 보고하는 AI 세션 | [doc-coordinate](../skills/doc-coordinate/SKILL.md) |
+| **사본 보고 · 조정 기록** | 사람이 작업자에게 직접 지시했을 때 조정자에게 가는 한 줄 · 지시를 받은 저장소의 작업 문서에 작업자가 적는 «날짜 · 지시 · 결과» 표 | [다중세션운용]<!--r507203020869--> |
 | **버전 스큐(skew)** | 편집 후 CLI 마다 갱신 시점이 달라 **서로 다른 판을 실행**하는 상태 | [분석](Analysis/multi_cli_concurrent_conflict.md)<!--r740233435815--> |
 | **라이브 로딩** | 원본 디렉토리를 그대로 읽는 방식. Claude 는 `/reload-plugins` 만으로 반영된다 | [Reference](Reference/claude_structure.md)<!--r423836016114--> |
 | **2단 로딩** | **색인을 먼저** 읽고 필요할 때만 본문을 여는 방식. 세션 시작 시 `MEMORY.md` 와 skill 목록이 이 방식으로 들어온다 | [Reference](Reference/claude_session_context.md)<!--r940307286501--> |
@@ -136,6 +138,8 @@ tag: t181968203246
 ---
 
 ## 변경이력
+
+- **2026-10-29 (8차)** — §2 에 **조정자 · 작업자** · **사본 보고 · 조정 기록** 을 더했다(multi_session_coordination · 새 skill `doc-coordinate` · 작업 원칙 WP-25).
 
 - **2026-10-29 (7차)** — §1 에 **`out_root` · 회차 폴더** 를 더했다(public_export Phase 13 · 설계 `SDD_deploy §14.10` 의 기본 자리 · 작업 원칙 WP-25).
 

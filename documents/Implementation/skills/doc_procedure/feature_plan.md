@@ -19,6 +19,7 @@ source:
   - skills/doc-adopt/SKILL.md
   - skills/doc-language/SKILL.md
   - skills/doc-split/
+  - skills/doc-coordinate/SKILL.md
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
              DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09]
 ---
@@ -30,7 +31,7 @@ implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
 |------|------|
 | **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17) |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기(2026-10-29 · 조정자 쪽 · 작업자 쪽은 `doc-work` 의 소절) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -152,6 +153,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-29 (5차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> — 새 skill `doc-coordinate`(조정자 절차 · 함정 다섯은 그날 실제로 물린 것) · `doc-work` 의 작업자 쪽 소절 [doc-work §1.8]<!--r408603174538--> · 호출 지도의 세 표.
 
 - **2026-10-29 (4차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> 을 열었다 — `doc-coordinate`(여러 저장소의 일을 나눠 맡기기). `implements` 에 `DD-SK-02` ~ `DD-SK-09` 를 더했다. 조율: [multi_session_coordination](../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 Phase B
 

@@ -1,6 +1,6 @@
 ---
 type: test
-updated: 2026-10-27
+updated: 2026-10-29
 status: draft
 entrypoint: file
 tag: t233517272191
@@ -12,12 +12,13 @@ implements: [Implementation/deploy/asset_sync, Implementation/deploy/profile_boo
              Implementation/rule_monitoring/regression_tests,
              Implementation/tag_tool/gen_tags,
              Implementation/rule_monitoring/surface_checker,
-             Implementation/rule_monitoring/helpers]
+             Implementation/rule_monitoring/helpers,
+             Implementation/skills/doc_procedure]
 verifies: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-13, SR-14,
            SR-18, SR-66, SR-128, SR-129,
            SR-17, SR-30, SR-31, SR-32, SR-33, SR-34, SR-39, SR-40, SR-41,
            SR-55, SR-61, SR-62, SR-64,
-           SR-19, SR-46, SR-43]
+           SR-19, SR-46, SR-43, SR-161, SR-162, SR-163]
 source: [tests/]
 ---
 
@@ -81,7 +82,8 @@ bootstrap.ps1  ──(치환·병합)────▶ profiles/*.json · CLAUDE.t
 | **IT-19**[IT-19]<!--t974738402295--> | **도구가 파일을 CRLF 로 되쓰지 않는가** · **축이 셋이다**(2026-09-09) — 낱말(`write_text(`) · **형태**(`newline=` 없는 텍스트 쓰기 `open`) · **언어**(PowerShell 의 `Set-Content`) · `rule_monitoring/helpers`·`rule_monitoring/relation_checkers`·`rule_monitoring/answer_checker`·`rule_monitoring/surface_checker` | SR-18[SR-18]<!--r838906753666--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **소스를 전수로 본다** — 출력 줄끝을 재면 «파일을 만드는 경로마다» 시험이 필요해 새 경로가 안 덮인다(overwrite).<br>🔴 **낱말 하나로는 형제 호출이 샌다** — 2026-09-01 에 실제로 샜다 |
 | **IT-20**[IT-20]<!--t555366273361--> | **환기의 «이행»** — 되짚는가 · 부르면 침묵하는가 · **재발화 안 하는가** · **인용과 실물을 가르는가**(2026-08-13 — 줄 머리 판정 · 정탐 유지) · `rule_monitoring/hooks` | SR-41[SR-41]<!--r659844952337--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **`H3` 문턱과 독립인지가 핵심**이다 — 묶이면 폴더 신설(문서 작업)에서 영영 안 돈다.<br>🔴 **이 항목이 초록이어도 실동작은 멎어 있을 수 있다** — 아래 |
 | **IT-21**[IT-21]<!--t948858664638--> | **hook 관문과 되먹임 등급**(2026-08-14) — 어느 «트리»를 보나(`documents`·`skills`) · 트리 밖은 침묵하나 · `W9` 가 되먹여지고 밀도(`W5`~`W7`)·`R1` 은 삼켜지나 · `rule_monitoring/hooks` | SR-32[SR-32]<!--r561898453301--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **넓힌 것과 넓히지 «않은» 것을 함께 잰다** — 관문이 헐거우면 저장소의 모든 `.md` 가 대상이 되어 매 편집마다 울린다 |
-| **IT-22**[IT-22]<!--t908321246406--> | **신선도 검사기** — 근거를 고치면 뜨는가 · **안 고쳤으면 침묵하는가** · `--update` 로 꺼지는가 · **다중 루트**(2026-08-15 — 루트마다 기준선 · 경로가 그 루트 기준) · **갱신의 «단위»**(2026-09-08 — `--file` 은 문서, `--source` 는 근거) · **«내 것» 표시**(2026-09-26 — 이번 변경이 근거를 바꾼 쌍만 · 커밋된 변경과 git 없음은 안 붙는다) · **`--file` 경로는 루트 기준**(2026-09-26 — 다른 폴더에서 쳐도 · 루트 밖과 없는 파일은 한 줄 + exit 2 · `--source` 표기 정규화) · `rule_monitoring/relation_checkers` | SR-34[SR-34]<!--r548586679669--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **짝으로 둔다** — 「뜨는가」만 두면 조건을 넓혀 전부 `STALE` 로 만들어도 초록이다. 실제로 그 짝이 시험 자신의 오류를 잡았다 |
+| **IT-22**[IT-22]<!--t908321246406--> | **신선도 검사기** — 근거를 고치면 뜨는가 · **안 고쳤으면 침묵하는가** · `--update` 로 꺼지는가 · **다중 루트**(2026-08-15 — 루트마다 기준선 · 경로가 그 루트 기준) · **갱신의 «단위»**(2026-09-08 — `--file` 은 문서, `--source` 는 근거) · **«내 것» 표시**(2026-09-26 — 이번 변경이 근거를 바꾼 쌍만 · 커밋된 변경과 git 없음은 안 붙는다) · **`--file` 경로는 루트 기준**(2026-09-26 — 다른 폴더에서 쳐도 · 루트 밖과 없는 파일은 한 줄 + exit 2 · `--source` 표기 정규화) · **짝 폴더**(2026-10-29 — 나뉜 문서의 진입 파일을 건 문서가 나뉜 파일 변경에 뜨는가 · 안 고치면 침묵 · 자기 폴더와 `entrypoint: file` 은 안 넓힌다 · 종전 기준선에서는 `UNTRACKED`) · `rule_monitoring/relation_checkers` | SR-34[SR-34]<!--r548586679669--> · SR-163[SR-163]<!--r928261620781--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **짝으로 둔다** — 「뜨는가」만 두면 조건을 넓혀 전부 `STALE` 로 만들어도 초록이다. 실제로 그 짝이 시험 자신의 오류를 잡았다 |
+| **IT-34**[IT-34]<!--t278135735977--> | **나눈 뒤 확인 도구**(2026-10-29) — 문장(빠진 줄 · 바뀐 줄 · 그대로 옮기면 침묵 · 별명과 링크 깊이는 차이가 아니다) · 검사의 답(줄어든 지적 · 사라진 사슬 항목 · 문서를 경로로 읽던 시험이 실패) · 근거 이음 · 나누기 전 트리의 줄끝 · `skills/doc_procedure` | SR-161[SR-161]<!--r690593101575--> · SR-162[SR-162]<!--r108548886091--> · SR-163[SR-163]<!--r928261620781--> | `python -m pytest tests/test_split_verify.py` | 실패 0건. 🔴 **엔진을 흉내 내지 않는다** — 끝까지 도는 갈래는 실제 문서 검사기 · 사슬 집계 · 신선도 검사기를 부른다. 엔진이 바뀌어 도구가 깨지면 여기서 실패한다([SDD_Top](../SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> 접점 5).<br>🔴 **짝으로 둔다** — «빠뜨리면 짚는다» 만 두면 무엇이든 짚는 도구도 초록이다 |
 | **IT-23**[IT-23]<!--t105524713696--> | **답변 검사기** — 가독성 상한을 넘으면 뜨는가 · 넘지 않으면 침묵하는가 · 로그 회전 · `rule_monitoring/answer_checker` | SR-39[SR-39]<!--r152053730242--> | 〃 (같은 명령이 함께 돈다) | 실패 0건. 🔴 **출력이 모델에 닿지 않는다**(`H5` 는 알림형) — 발화율은 `--log` 가 남긴 자리에서만 잰다 |
 
 > **[IT-18]<!--r206838184275--> 에 「기대된 실패」가 하나 있다 (2026-08-07).**
@@ -219,6 +221,8 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 ---
 
 ## 변경이력
+
+- **2026-10-29** — [IT-34]<!--r278135735977--> 신설 — 나눈 뒤 확인 도구가 문장 · 검사의 답 · 근거 이음을 잡는가([SR-161]<!--r690593101575-->~[SR-163]<!--r928261620781-->). [IT-22]<!--r908321246406--> 이 재는 것에 «짝 폴더» 를 더했다 — [relation_checkers Phase 231](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md)<!--r130165322648--> · [doc_procedure Phase 227](../Implementation/skills/doc_procedure/feature_task/phase_227.md)<!--r128065003955-->
 
 - **2026-10-27** — [IT-17]<!--r191896411397--> 이 재는 마감 환기에 «형식 골격은 침묵 · 같은 세션의 «골격 → 마감» 은 뜬다» 를 더했다 — [hooks Phase 163](../Implementation/rule_monitoring/hooks/feature_task/phase_163.md)<!--r244142134012-->
 

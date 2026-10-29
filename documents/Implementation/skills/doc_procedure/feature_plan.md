@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-28
+updated: 2026-10-29
 status: draft
 tag: t682138365086
 source:
@@ -18,7 +18,8 @@ source:
   - skills/doc-edition/SKILL.md
   - skills/doc-adopt/SKILL.md
   - skills/doc-language/SKILL.md
-implements: [DD-DS-30]
+  - skills/doc-split/
+implements: [DD-DS-30, DD-SK-01]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -150,6 +151,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-29** — [Phase 227](feature_task/phase_227.md)<!--r128065003955--> — 새 skill `doc-split` 과 나눈 뒤 확인 도구 `split_verify.py`([DD-SK-01]<!--r359949656133-->). 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 
 - **2026-10-28** — [Phase 226](feature_task/phase_226.md)<!--r547583239354--> — `doc-work §1.3` · `§2.0` 판정표에 `MRS` · 시험 행 · `doc-adopt` · `doc-place` 의 좁은 «사슬 문서» 괄호를 걷었다. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 

@@ -191,8 +191,59 @@ def sha256_of(path: Path) -> str | None:
     return h.hexdigest()
 
 
-def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]]:
-    """{문서 상대경로: [근거 상대경로, ...]} — `source:` 프런트매터가 있는 .md 만."""
+ENTRYPOINT_DIR = re.compile(r"^entrypoint:\s*directory\s*$")
+
+
+def sibling_folder(root: Path, src: str) -> str | None:
+    """`entrypoint: directory` 를 선언한 진입 파일이면 그 짝 폴더(`<이름>/`)를 낸다 — [DD-RM-64]<!--r206470931883-->.
+
+    🔴 나뉜 문서는 진입 파일 경로가 그대로라 그 파일을 건 선언이 «살아 있는 채» 아무것도 안 뜬다 —
+       고치는 자리가 짝 폴더 안의 나뉜 파일이기 때문이다(SR-163).
+    🔴 `entrypoint: file` 은 넓히지 않는다 — 자기 폴더 «전체» 의 진입점이라 넓히면 폴더 전부가 근거가 된다.
+    """
+    p = root / src
+    if p.suffix != ".md" or not p.is_file():
+        return None
+    folder = p.with_suffix("")
+    if not folder.is_dir():
+        return None
+    try:
+        fm = frontmatter_lines(p.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, OSError):
+        return None
+    if not fm or not any(ENTRYPOINT_DIR.match(x) for x in fm):
+        return None
+    return src.replace("\\", "/")[:-3] + "/"
+
+
+def with_sibling_folders(root: Path, doc: str, sources: list[str],
+                         implied: set[tuple[str, str]] | None = None) -> list[str]:
+    """근거 목록 끝에 짝 폴더를 덧붙인다 — 선언은 고쳐 쓰지 않고 «읽는 순간» 만 넓힌다.
+
+    🔴 이미 적었으면 덧붙이지 않는다 · 근거를 건 문서가 그 폴더 «안» 이면 덧붙이지 않는다 —
+       나뉜 파일이 자기 진입 파일을 걸면 자기를 고칠 때마다 자기가 뜬다.
+    `implied` 를 주면 덧붙인 (문서, 폴더) 쌍을 거기 모은다 — 보고가 «덧붙인 근거» 임을 밝히는 재료다.
+    """
+    out = list(sources)
+    listed = {s.replace("\\", "/").rstrip("/") for s in sources}
+    for s in sources:
+        folder = sibling_folder(root, s)
+        if folder is None or folder.rstrip("/") in listed or doc.startswith(folder):
+            continue
+        out.append(folder)
+        listed.add(folder.rstrip("/"))
+        if implied is not None:
+            implied.add((doc, folder))
+    return out
+
+
+def collect_source_docs(root: Path, scan_dirs: list[str],
+                        implied: set[tuple[str, str]] | None = None) -> dict[str, list[str]]:
+    """{문서 상대경로: [근거 상대경로, ...]} — `source:` 프런트매터가 있는 .md 만.
+
+    🔴 검사 · 기준선 갱신(`run`) · 역조회(`who_uses`) 가 모두 이 목록을 받는다 —
+       짝 폴더 덧붙이기를 여기 두어야 세 모드가 같은 근거를 본다([DD-RM-64]<!--r206470931883-->).
+    """
     result: dict[str, list[str]] = {}
     for d in scan_dirs:
         base = root / d
@@ -212,7 +263,7 @@ def collect_source_docs(root: Path, scan_dirs: list[str]) -> dict[str, list[str]
             if not src:
                 continue
             rel = md.relative_to(root).as_posix()
-            result[rel] = src
+            result[rel] = with_sibling_folders(root, rel, src, implied)
     return result
 
 
@@ -346,7 +397,8 @@ def norm_source(given: str, known: set[str]) -> str:
 def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         as_json: bool, only: str | None = None,
         only_sources: list[str] | None = None) -> int:
-    docs = collect_source_docs(root, scan_dirs)
+    implied: set[tuple[str, str]] = set()
+    docs = collect_source_docs(root, scan_dirs, implied)
 
     # 🔴 «부분» 모드 — 그 문서 하나만 본다 (Q-126 · 294차).
     #    두 세션이 돌면 «남의 문서에 검토 도장을 찍는» 형태가 된다. 읽은 것만 찍게 한다.
@@ -432,6 +484,11 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
             findings["stale_changed"] = [(d, s) for d, s in findings["stale"]
                                          if _is_changed(s, changed)]
 
+    # 덧붙인 근거 — 사람이 적지 않은 경로가 뜨면 «어디서 왔나» 를 묻게 된다([DD-RM-64]<!--r206470931883-->).
+    #  🔴 없으면 키를 두지 않는다 — 종전 JSON 을 읽는 쪽이 그대로 산다.
+    if implied:
+        findings["implied"] = sorted(implied)
+
     if as_json:
         print(json.dumps(findings, ensure_ascii=False, indent=2))
     else:
@@ -464,18 +521,23 @@ def _print_report(f: dict) -> None:
         return
     print(f"[신선도] OK {len(f['ok'])} · STALE {len(f['stale'])} · MISSING {len(f['missing'])} · UNTRACKED {len(f['untracked'])}")
     mine = set(f.get("stale_changed") or [])
+    implied = {tuple(x) for x in f.get("implied") or []}
+
+    def why(doc: str, s: str) -> str:
+        return f" (짝 폴더 — {s[:-1]}.md 이 선언)" if (doc, s) in implied else ""
+
     if mine:
         # 🔴 «내 것» 을 먼저 말한다 — 남의 것과 섞이면 제 것이 안 보였다(2026-09-26).
         print(f"  ◆ 그중 이번 변경이 근거를 바꾼 것 {len(mine)} — «내 것» 이다: 이 변경에서 판정하고 찍는다"
               "(«몫 아님» 도 판정이다)")
     for doc, s in f["stale"]:
         tag = "◆ 이번 변경" if (doc, s) in mine else "근거 변경됨"
-        print(f"  ⚠ STALE     {doc}\n              ← {tag}: {s}"
+        print(f"  ⚠ STALE     {doc}\n              ← {tag}: {s}{why(doc, s)}"
               f" (재검토 후 --file {doc} --source {s} --update)")
     for doc, s in f["missing"]:
         print(f"  ✗ MISSING   {doc}\n              ← 근거 없음: {s} (경로 오타 또는 삭제)")
     for doc, s in f["untracked"]:
-        print(f"  · UNTRACKED {doc} ← {s} (기준선에 없음: --update 로 등록)")
+        print(f"  · UNTRACKED {doc} ← {s}{why(doc, s)} (기준선에 없음: --update 로 등록)")
     if f["stale"]:
         # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다(체계 §7).
         # 개별 줄마다가 아니라 블록 한 번인 이유도 같다.

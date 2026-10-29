@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-28
+updated: 2026-10-29
 status: reviewed
 tag: t471284716543
 source:
@@ -687,6 +687,7 @@ then 의 각 항목에 대해
 ```text
 run(root, scan_dirs, baseline_path, update, as_json, only=None)
   ├─ collect_source_docs(...)      scan 대상의 .md 에서 source: 를 모은다
+  │     └─ with_sibling_folders()   근거가 `entrypoint: directory` 진입 파일이면 짝 폴더를 덧붙인다 (2026-10-29)
   ├─ --file 이면 resolve_in_root()  루트 기준 → 현재 폴더 기준으로 푼다 — 없거나 루트 밖이면 한 줄 + exit 2 (2026-09-26)
   │                                 그 문서 하나만 남긴다 (대상이 아니면 exit 2) · --source 는 norm_source() 로 표기만 맞춘다
   ├─ --update 면
@@ -705,6 +706,9 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
 #### 두 가지 세부
 
 - **`source:` 는 디렉토리도 받는다** — 그때는 그 폴더 전체의 해시를 낸다(`_sha256_of_dir`) · git 이 무시하는 파일은 세지 않는다
+- **나뉜 문서의 진입 파일을 걸면 짝 폴더도 근거다**(2026-10-29) — 선언은 그대로 두고 읽는 순간 덧붙인다.
+  기준선에는 따로 적혀 처음에는 `UNTRACKED` 로 뜨고, 보고 줄에 `(짝 폴더 — <진입 파일> 이 선언)` 이 붙는다.
+  자기 폴더 안의 문서와 `entrypoint: file` 은 넓히지 않는다 — 설계는 [DD-RM-64]<!--r206470931883-->
 - **`write_bytes` 로 기록한다** — Windows 의 **텍스트 모드**가 `LF` 를 `CRLF` 로 바꾸고,
   그렇게 쓴 기준선은 checkout 뒤 해시가 어긋나 **「거짓 STALE」** 을 만든다(실사고 있음).
   **금지 대상은 `write_text(` 만이 아니다** — `newline=` 없는 텍스트 쓰기 `open` 도 같다.
@@ -1147,6 +1151,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-29** — §4.9 에 «짝 폴더 덧붙이기» — 나뉜 문서의 진입 파일을 근거로 걸면 짝 폴더도 근거다([DD-RM-64]<!--r206470931883-->). 경위: [relation_checkers Phase 231](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md)<!--r130165322648-->
 
 - **2026-10-28** — `check_upstream`(`검사 L2`) 행에 «시험 계획 포함 · 시험 결과 제외» 를 밝혔다(체계 `v8.264`). 경위: [doc_checker Phase 262](../Implementation/rule_monitoring/doc_checker/feature_task/phase_262.md)<!--r636846761287-->
 

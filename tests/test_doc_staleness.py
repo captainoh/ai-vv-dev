@@ -618,5 +618,109 @@ class NoGitNoMark(unittest.TestCase):
             self.assertNotIn("stale_changed", out, "재료가 없는데 «내 것» 을 갈랐다")
 
 
+def _md(fm: str, body: str = "본문.\n") -> bytes:
+    return f"---\n{fm}updated: 2026-10-29\nstatus: draft\n---\n\n# 제목\n\n{body}".encode("utf-8")
+
+
+class SplitRepo:
+    """나뉜 문서 하나(진입 파일 + 짝 폴더)와 그것을 근거로 건 문서를 가진 저장소 — `SR-163`.
+
+    documents/split.md        entrypoint: directory — 진입 파일
+    documents/split/010_a.md  나뉜 파일 — 진입 파일을 근거로 건다(자기 폴더)
+    documents/user.md         진입 파일을 근거로 건 «다른» 문서
+    documents/hub.md          entrypoint: file — 같은 이름 폴더가 있어도 넓히지 않는다
+    documents/hub_user.md     hub.md 를 근거로 건 문서
+    """
+
+    def __enter__(self) -> "SplitRepo":
+        self._td = tempfile.TemporaryDirectory()
+        self.root = Path(self._td.name)
+        d = self.root / "documents"
+        (d / "split").mkdir(parents=True)
+        (d / "hub").mkdir()
+        (d / "split.md").write_bytes(_md("type: sdd\nentrypoint: directory\n"))
+        self.frag = d / "split" / "010_a.md"
+        self.frag.write_bytes(_md("type: sdd\nsource:\n  - documents/split.md\n"))
+        (d / "user.md").write_bytes(_md("type: sdd\nsource:\n  - documents/split.md\n"))
+        (d / "hub.md").write_bytes(_md("type: sdd\nentrypoint: file\n"))
+        (d / "hub" / "x.md").write_bytes(_md("type: sdd\n"))
+        (d / "hub_user.md").write_bytes(_md("type: sdd\nsource:\n  - documents/hub.md\n"))
+        self.baseline = d / ".doc_provenance.json"
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self._td.cleanup()
+
+    def snapshot(self) -> None:
+        with contextlib.redirect_stdout(io.StringIO()):
+            S.run(self.root, ["documents"], self.baseline, update=True, as_json=False)
+
+
+class SiblingFolderSource(unittest.TestCase):
+    """`DD-RM-64` — 진입 파일(`entrypoint: directory`)을 근거로 걸면 짝 폴더도 근거다.
+
+    🔴 짝으로 둔다 — «나뉜 파일을 고치면 뜬다» 와 «안 고치면 안 뜬다».
+    """
+
+    def test_fragment_change_flags_the_citer(self):
+        """`SR-163` 검증 칸 그대로 — 나뉜 파일 하나를 고치면 진입 파일을 건 문서가 뜬다."""
+        with SplitRepo() as r:
+            r.snapshot()
+            r.frag.write_bytes(r.frag.read_bytes() + "더한 줄.\n".encode("utf-8"))
+            out = _json(r.root, r.baseline)
+            self.assertIn(["documents/user.md", "documents/split/"], out["stale"])
+
+    def test_untouched_split_is_silent(self):
+        with SplitRepo() as r:
+            r.snapshot()
+            out = _json(r.root, r.baseline)
+            self.assertEqual([], out["stale"])
+
+    def test_first_run_is_untracked_not_stale(self):
+        """덧붙인 근거는 기준선에 «따로» 적힌다 — 종전 기준선에서는 STALE 이 아니라 UNTRACKED 다."""
+        with SplitRepo() as r:
+            r.snapshot()
+            base = json.loads(r.baseline.read_text(encoding="utf-8"))
+            del base["documents/user.md"]["documents/split/"]       # 종전 기준선 흉내
+            r.baseline.write_bytes(json.dumps(base, ensure_ascii=False).encode("utf-8"))
+            out = _json(r.root, r.baseline)
+            self.assertEqual([], out["stale"])
+            self.assertIn(["documents/user.md", "documents/split/"], out["untracked"])
+
+    def test_own_folder_is_not_added(self):
+        """나뉜 파일이 자기 진입 파일을 걸면 자기를 고칠 때마다 자기가 뜬다 — 덧붙이지 않는다."""
+        with SplitRepo() as r:
+            docs = S.collect_source_docs(r.root, ["documents"])
+            self.assertEqual(["documents/split.md"], docs["documents/split/010_a.md"])
+
+    def test_entrypoint_file_is_not_widened(self):
+        with SplitRepo() as r:
+            docs = S.collect_source_docs(r.root, ["documents"])
+            self.assertEqual(["documents/hub.md"], docs["documents/hub_user.md"])
+
+    def test_listed_folder_is_not_doubled(self):
+        with SplitRepo() as r:
+            (r.root / "documents" / "user.md").write_bytes(
+                _md("type: sdd\nsource:\n  - documents/split.md\n  - documents/split/\n"))
+            docs = S.collect_source_docs(r.root, ["documents"])
+            self.assertEqual(["documents/split.md", "documents/split/"], docs["documents/user.md"])
+
+    def test_who_uses_finds_the_citer_by_a_fragment(self):
+        with SplitRepo() as r:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                S.who_uses(r.root, ["documents"], ["documents/split/010_a.md"])
+            self.assertIn("documents/user.md", buf.getvalue())
+
+    def test_report_says_where_the_folder_came_from(self):
+        with SplitRepo() as r:
+            r.snapshot()
+            r.frag.write_bytes(r.frag.read_bytes() + "더한 줄.\n".encode("utf-8"))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                S.run(r.root, ["documents"], r.baseline, update=False, as_json=False)
+            self.assertIn("documents/split/ (짝 폴더 — documents/split.md 이 선언)", buf.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

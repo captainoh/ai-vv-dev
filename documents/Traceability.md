@@ -28,23 +28,20 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 40 | 40 | 0 |
 | SyRS | 157 | 157 | 0 |
-| SDD | 116 | 114 | 2 |
-| Impl | 19 | 10 | 9 |
-| Test | 33 | — | — |
+| SDD | 116 | 116 | 0 |
+| Impl | 19 | 11 | 8 |
+| Test | 34 | — | — |
 
 ## 2. 끊긴 자리
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `DD-RM-64` | SDD — 아래가 받지 않았다 |
-| `DD-SK-01` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
-| `Implementation/skills/doc_procedure` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/repo_ops` | Impl — 아래가 받지 않았다 |
 

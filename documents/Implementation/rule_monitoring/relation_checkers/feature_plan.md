@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-10-28
+updated: 2026-10-29
 status: draft
 tag: t391690730822
-implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38]
+implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38, DD-RM-64]
 source:
   - documents/SDD/020_SDD_rule_monitoring/040_relation.md
   - documents/change_contract.common.yaml
@@ -288,6 +288,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-10-29** — [Phase 231](feature_task/phase_231.md)<!--r130165322648--> — 나뉜 문서의 진입 파일(`entrypoint: directory`)을 근거로 걸면 짝 폴더도 근거가 된다. 새로 붙은 쌍 12 를 읽고 등록했다. `implements` 에 [DD-RM-64]<!--r206470931883--> 를 더했다. 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 
 - **2026-10-28** — [Phase 230](feature_task/phase_230.md)<!--r178913311064--> — 폴더 근거 해시의 파일 순서를 운영체제와 무관한 키로(Windows 순서에 맞춰 기준선은 그대로). 공개본 Mac 회차에서 폴더 근거 문서 6건이 Mac 에서만 STALE 이었다. `implements` 는 그대로다 — [DD-RM-06]<!--r317732756789--> 안이다.
 

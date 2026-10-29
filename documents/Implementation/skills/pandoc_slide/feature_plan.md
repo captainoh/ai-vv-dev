@@ -13,7 +13,7 @@ source:
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> |
+| **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> 「변환」 |
 | **진척** | [feature_task.md](feature_task.md)<!--r639630780439--> |
 | **대상** | `pandoc-slide-optimizer` — **독립 도구** |
 | **만든 경위(박제)** | [`Works/register_antigravity_skill`](../../../Works/register_antigravity_skill/work_plan.md)<!--r266458547918--> |
@@ -74,6 +74,8 @@ skills/pandoc-slide-optimizer/
 ---
 
 ## 변경이력
+
+- **2026-10-29** — `상위` 행에 묶음 이름 「변환」 을 더했다 — 스킬 층 설계가 «묶음 ↔ Feature» 표를 걷고 대응을 각 Feature 계획서의 `상위` 행으로 넘겼다(`Q-336`). Phase 는 세우지 않았다 — 경위는 [`doc_procedure` Phase 231](../doc_procedure/feature_task/phase_231.md)<!--r722108998039--> 이 갖는다.
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 1건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

@@ -1745,11 +1745,11 @@ tag: t299259570106
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](Guide/environment_portability.md) | 6. 절차 | 1 |
 | feature_plan | `174149657386` |  |  | 수동 | [feature_plan.md](Implementation/deploy/adapters/feature_plan.md) | (파일) | 2 |
-| feature_plan | `181589982462` |  |  | 수동 | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 4 |
+| feature_plan | `181589982462` |  |  | 수동 | [feature_plan.md](Implementation/skills/repo_ops/feature_plan.md) | (파일) | 3 |
 | feature_plan | `265737517530` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 15 |
 | feature_plan | `281039382772` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 13 |
 | feature_plan | `287958951528` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/helpers/feature_plan.md) | (파일) | 1 |
-| feature_plan | `318201048385` |  |  | 수동 | [feature_plan.md](Implementation/skills/pandoc_slide/feature_plan.md) | (파일) | 3 |
+| feature_plan | `318201048385` |  |  | 수동 | [feature_plan.md](Implementation/skills/pandoc_slide/feature_plan.md) | (파일) | 2 |
 | feature_plan | `324600648514` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/spec_layer/feature_plan.md) | (파일) | 1 |
 | feature_plan | `391690730822` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/relation_checkers/feature_plan.md) | (파일) | 16 |
 | feature_plan | `395295832341` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 4 |
@@ -2274,9 +2274,10 @@ tag: t299259570106
 | phase_23 | `996189893683` |  |  | 수동 | [phase_23.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_23.md) | (파일) | 2 |
 | phase_230 | `178913311064` |  |  | 수동 | [phase_230.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_230.md) | (파일) | 4 |
 | phase_230 | `696573028133` |  |  | 수동 | [phase_230.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_230.md) | (파일) | 5 |
-| phase_230 | `880987246500` |  |  | 수동 | [phase_230.md](Implementation/skills/doc_procedure/feature_task/phase_230.md) | (파일) | 7 |
+| phase_230 | `880987246500` |  |  | 수동 | [phase_230.md](Implementation/skills/doc_procedure/feature_task/phase_230.md) | (파일) | 8 |
 | phase_231 | `130165322648` |  |  | 수동 | [phase_231.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md) | (파일) | 6 |
 | phase_231 | `693763393661` |  |  | 수동 | [phase_231.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_231.md) | (파일) | 5 |
+| phase_231 | `722108998039` |  |  | 수동 | [phase_231.md](Implementation/skills/doc_procedure/feature_task/phase_231.md) | (파일) | 5 |
 | phase_232 | `656814452828` |  |  | 수동 | [phase_232.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_232.md) | (파일) | 5 |
 | phase_233 | `732019242715` |  |  | 수동 | [phase_233.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_233.md) | (파일) | 5 |
 | phase_234 | `455148889623` |  |  | 수동 | [phase_234.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_234.md) | (파일) | 3 |
@@ -3704,7 +3705,7 @@ tag: t299259570106
 | 소스열쇠 | `614536483048` | 소스열쇠 |  | 수동 | [052_reference.md](documentation_system/052_reference.md) | 소스 주석의 절 참조도 열쇠를 갖는다 — 기계는 붙이지 않는… | 19 |
 | 스킬감시 | `224911059522` | 스킬감시 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 4. 이 층은 어떻게 감시되나 | 1 |
 | 스킬구성 | `375666842708` | 스킬구성 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 1.1 한 스킬은 무엇으로 이루어지나 | 2 |
-| 스킬묶음 | `794295322084` | 스킬묶음 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 2. 묶음 — 함께 움직이는 것끼리 | 10 |
+| 스킬묶음 | `794295322084` | 스킬묶음 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 2. 묶음 — 함께 움직이는 것끼리 | 13 |
 | 스킬배포 | `849380673696` | 스킬배포 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 3. 배포 — 여기서 정하지 않는다 | 2 |
 | 스킬범위 | `990198339806` | 스킬범위 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 1. 스킬이 담는 것과 담지 않는 것 | 2 |
 | 승계이름 | `133952750973` | 승계이름 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 닻만 옮기면 «이름» 은 안 따라간다 — 사전의 「문서명」 … | 8 |
@@ -3828,7 +3829,7 @@ tag: t299259570106
 | 체계 §5.7.1 | `674405830696` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.7.1 파일명은 영문으로 쓴다 (v8.1) | 27 |
 | 체계 §5.7.2 | `443776816272` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 20 |
 | 체계 §5.8 | `441713911741` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.8 가독성 | 0 |
-| 체계 §5.9 | `333758366061` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 151 |
+| 체계 §5.9 | `333758366061` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 153 |
 | 체계 §6 | `694602488538` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6. 수명주기 — 3분류로 단순화 | 63 |
 | 체계 §6.1 | `550035032975` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §6.2 | `311804512308` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 108 |
@@ -3861,7 +3862,7 @@ tag: t299259570106
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 14 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 138 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 139 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 5 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 8 |

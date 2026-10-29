@@ -174,13 +174,8 @@ skills/<name>/
 함께 바뀌는 것을 갈라 두면 **한쪽만 고치는 일이 생긴다.**
 
 **실재하는 Feature** — 없는 묶음은 **만들지 않는다**(빈 폴더 금지 · [체계 §2.1]<!--r675127520621-->).
-
-| 묶음 | Feature |
-|---|---|
-| 문서 절차 | [`doc_procedure`](../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> |
-| **저장소 운용** | [`repo_ops`](../Implementation/skills/repo_ops/feature_plan.md)<!--r181589982462--> **(2026-08-09 신설)** |
-| 변환 | [`pandoc_slide`](../Implementation/skills/pandoc_slide/feature_plan.md)<!--r318201048385--> |
-| 문서 도구 · 파일럿 | **없다** — `change-contract` 는 `boundary` 가 다르고 `pilot-hello` 는 제품이 아니다 |
+묶음과 Feature 의 대응은 **각 Feature 계획서의 `상위` 행**이 갖는다 — 설계는 하위 문서의 목록을 담지 않는다([체계 §5.9]<!--r333758366061--> 상향 단일).
+**문서 도구 · 파일럿 묶음은 Feature 를 두지 않는다** — `change-contract` 는 `boundary` 가 다르고 `pilot-hello` 는 제품이 아니다.
 
 ---
 
@@ -650,6 +645,11 @@ Guide 에만 있는 명령은 실험에서 **하나도 안 돌았고**, skill �
 ---
 
 ## 변경이력
+
+- **2026-10-29 (4차)** — **§2 의 «실재하는 Feature» 표를 걷고 한 줄로 바꿨다** — 묶음과 Feature 의 대응은 각 Feature 계획서의 `상위` 행이 갖는다(대기열 `Q-336`).
+  표가 묶음마다 Feature 계획서 경로를 링크로 가져, 상위가 하위 문서의 목록을 담고 있었다 — 표면 검토 `C1` 이 2026-10-29 에 짚었다.
+  Feature 이름만 남기는 안도 같은 목록이 남아 버렸다. «문서 도구 · 파일럿 묶음은 Feature 를 두지 않는다» 는 설계 판단이라 남겼다.
+  경위: [`doc_procedure` Phase 231](../Implementation/skills/doc_procedure/feature_task/phase_231.md)<!--r722108998039--> — 사용자가 결정을 조정자에게 맡긴 작업이다
 
 - **2026-10-29 (3차)** — **§5.5 · `DD-SK-02` ~ `DD-SK-09` 를 세웠다** — `doc-coordinate`(여러 저장소의 일을 나눠 맡기기)의 메시지 꼴 · 지시서 · 조정 기록 · 작업자 띄우기 · 결정 묶기 · 내용 검토 · 교대 · 조정자의 작업 폴더다.
   [OC-0041]<!--r300445387112--> 이 낳은 [SR-170]<!--r218002004600-->~[SR-175]<!--r293846315220--> · [SR-178]<!--r507387024713--> 을 받는다. 묶음 표의 문서 절차에 `doc-coordinate` 를 더했다.

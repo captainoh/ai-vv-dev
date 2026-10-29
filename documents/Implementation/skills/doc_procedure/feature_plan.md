@@ -29,7 +29,7 @@ implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
+| **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> 「문서 절차」 — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
 | **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기(2026-10-29 · 조정자 쪽 · 작업자 쪽은 `doc-work` 의 소절) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
@@ -153,6 +153,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-29 (8차)** — [Phase 231](feature_task/phase_231.md)<!--r722108998039--> 을 열었다 — 스킬 층 설계의 «실재하는 Feature» 표를 걷고 대응을 각 Feature 계획서의 `상위` 행으로 넘긴다(`Q-336`). 이 계획서 `상위` 행에 「문서 절차」 를 더했다.
 
 - **2026-10-29 (7차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> 을 닫았다 — `doc-coordinate` 와 `doc-work §1.8` 이 배포됐다(`sync_all` · push). 조율: [multi_session_coordination 결과 보고](../../../Works/multi_session_coordination/walkthrough.md)<!--r128612118910-->
 

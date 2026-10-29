@@ -144,7 +144,7 @@
     "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "705a2b38968cdde3dd2ca7c8c752a3bd457a004d9a15b638d6510df96f7011c6"
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "9f584515fa2d68b3f0865d0c38614f202a2725f0dec215156fdb9338c19f7ea0",
+    "documents/SDD/030_SDD_skills.md": "111fe221dc1dda3d7903fd8cc1b819cf3a241e922dfb6c97c7bcbe282ef32fc8",
     "skills/doc-work/SKILL.md": "94229bce31fc04c0422dc65fef5e999576987b00ed9513b3faf069063d702c4d",
     "skills/doc-verify/SKILL.md": "e70de42b9c3aba4957e09cb0d4ce7ddd0086536e30cd3cf919dfe0f0fea2c3f0",
     "skills/doc-place/SKILL.md": "cf526477ce5ea80262b86021e5aadd9516477882e90dbe019583dfe9b700c38f",
@@ -162,11 +162,11 @@
     "skills/doc-coordinate/SKILL.md": "7ad7580e9d741f9f2c015b8cadc2036979285e656b1c4c1a8732ad3be5937a00"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "9f584515fa2d68b3f0865d0c38614f202a2725f0dec215156fdb9338c19f7ea0",
+    "documents/SDD/030_SDD_skills.md": "111fe221dc1dda3d7903fd8cc1b819cf3a241e922dfb6c97c7bcbe282ef32fc8",
     "skills/pandoc-slide-optimizer/SKILL.md": "9a46604790f5bfaaeede7eaba2393cf7e72f718976dc523adb28a05a54fdff63"
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "9f584515fa2d68b3f0865d0c38614f202a2725f0dec215156fdb9338c19f7ea0",
+    "documents/SDD/030_SDD_skills.md": "111fe221dc1dda3d7903fd8cc1b819cf3a241e922dfb6c97c7bcbe282ef32fc8",
     "skills/subtree-absorb/SKILL.md": "3c72cd11077ed7e602217faf13356d347fa1f2cd41a94aafc2c1a5db18bb3eae",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b"
@@ -203,7 +203,7 @@
   "documents/SDD/000_SDD_ai_agent_skills.md": {
     "documents/SDD/010_SDD_deploy.md": "8d28e17285a3c4ca936c3d9aa19e4721eeb17a0aafc7370cb379077034417903",
     "documents/SDD/020_SDD_rule_monitoring.md": "a8fc534fae9d3a5cc899c739369e2752017787fdf5beb8f858bbe4d68f76f7c5",
-    "documents/SDD/030_SDD_skills.md": "9f584515fa2d68b3f0865d0c38614f202a2725f0dec215156fdb9338c19f7ea0",
+    "documents/SDD/030_SDD_skills.md": "111fe221dc1dda3d7903fd8cc1b819cf3a241e922dfb6c97c7bcbe282ef32fc8",
     "documents/SDD/040_SDD_documentation_system.md": "b024d4d9899fc204123b24326c1f1046b6b280d326fac704ebbb1bee17fcddbf",
     "documents/SDD/050_SDD_tag_tool.md": "eef52f8b0882e1787ec353095baab0e7638690045f0a3cdd2bcd5220a375417a",
     "documents/SyRS/000_SyRS_ai_agent_skills.md": "cc093faa448c2bb18a63fbde5dcfa2801fe1bd104506d06d103f4cc105d90539",

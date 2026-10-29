@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 40 | 40 | 0 |
-| SyRS | 157 | 154 | 3 |
-| SDD | 114 | 114 | 0 |
+| SyRS | 157 | 157 | 0 |
+| SDD | 116 | 114 | 2 |
 | Impl | 19 | 10 | 9 |
 | Test | 33 | — | — |
 
@@ -36,9 +36,8 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-161` | SyRS — 아래가 받지 않았다 |
-| `SR-162` | SyRS — 아래가 받지 않았다 |
-| `SR-163` | SyRS — 아래가 받지 않았다 |
+| `DD-RM-64` | SDD — 아래가 받지 않았다 |
+| `DD-SK-01` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -246,7 +245,10 @@ tag: t180225282494
 | [SR-69]<!--r422909862839--> 골격에 트리거 | `040_SDD_documentation_system` | **[§3.12](SDD/040_SDD_documentation_system/031_seed.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
 | [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system/033_absorb.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
 | [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system/033_absorb.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
-| [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `030_SDD_skills` | **[§5.1](SDD/030_SDD_skills.md)<!--r394192543430-->** | `doc-migrate` |
+| [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `030_SDD_skills` | **[§5.1](SDD/030_SDD_skills.md)<!--r394192543430-->** · **[§5.4](SDD/030_SDD_skills.md)<!--r273417193971-->** | `doc-migrate` · `doc-split` |
+| [SR-161]<!--r690593101575-->·[SR-162]<!--r108548886091--> 나눈 뒤 문장 · 검사의 답 | `030_SDD_skills` | **[§5.4.1](SDD/030_SDD_skills.md)<!--r359949656133-->** | 나눈 뒤 확인 도구 — 문장 · 검사의 답 |
+| [SR-163]<!--r928261620781--> 나눈 문서의 근거 추적 | `020_SDD_rule_monitoring` | **[§4.4](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r206470931883-->** | 신선도 검사 — 옆 폴더를 근거에 덧붙인다 |
+| [SR-163]<!--r928261620781--> 나눈 문서의 근거 추적 | `030_SDD_skills` | **[§5.4.1](SDD/030_SDD_skills.md)<!--r359949656133-->** | 나눈 뒤 확인 도구 — 근거 이음 |
 | [SR-91]<!--r920698034488--> 규격버전 기록 | `040_SDD_documentation_system` | **[§3.15](SDD/040_SDD_documentation_system/032_edition.md)<!--r816493811618-->** | 설정 파일의 버전 칸 · 「모름」 상태 |
 | [SR-92]<!--r928440498860--> 이행표 | `040_SDD_documentation_system` | **[§3.16](SDD/040_SDD_documentation_system/032_edition.md)<!--r901636723580-->** | 이행표 생성기 · 빈 칸 대조 |
 | [SR-93]<!--r929525379669--> 구간 뽑기 | `040_SDD_documentation_system` | **[§3.17](SDD/040_SDD_documentation_system/032_edition.md)<!--r557608713267-->** | 전순서 구간 추출 |

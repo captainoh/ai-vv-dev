@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-28
+updated: 2026-10-29
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -11,7 +11,7 @@ source: [scripts/export_public.py]
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **이 문서가 답하는 것** | *"공개본을 어떻게 내보내나"* · *"공개 전 검토에서 AI 와 사람은 각각 무엇을 하나"* |
+| **이 문서가 답하는 것** | *"공개본을 어떻게 내보내나"* · *"공개 전 검토에서 AI 와 사람은 각각 무엇을 하나"* · *"보낸 뒤 같은 장치의 공개 사본 clone 은 누가 움직이나"* |
 | **답하지 않는 것** | 왜 이렇게 생겼나 — 설계 [DD-TM-07]<!--r284570143940--> · [DD-TM-08]<!--r461320478885--> 가 갖는다 |
 | **도구** | `scripts/export_public.py` — 작업 저장소는 건드리지 않는다. 사본을 저장소 밖에 떠서 그것만 고친다 |
 | **작성자** | Claude Opus 5.5 |
@@ -124,7 +124,42 @@ python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
 - 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward 로만, 대응표는 `history-map` 가지에 커밋 하나로.
 - 공개용 원격을 «공개» 로 바꾸는 것은 도구가 하지 않는다 — 사람이 그 자리에서 정한다.
 
+## 7. 보낸 뒤 — 같은 장치의 공개 사본 clone [공개사본clone]<!--t273156711016-->
+
+**같은 장치에 공개용 원격의 clone 을 두고 다른 세션 · 도구가 그것을 읽을 때만** 밟는다. clone 이 없으면 건너뛴다.
+
+| 누가 | clone 에 하는 일 |
+|---|---|
+| 내보낸 세션 — 작업 저장소에서 `--push` 를 돌린 세션 | **clone 을 움직이는 유일한 쪽**이다 — 빨리감기(7.1) · tag(7.2) |
+| 그 밖의 세션 · 도구 — plugin 원본으로 쓰는 세션 · `--source` 로 읽는 도구 | 읽기만 한다 — clone 에서 커밋 · pull · tag 를 하지 않는다 |
+
+### 7.1 보낼 때마다 — 빨리감기
+
+```powershell
+git -C <공개 사본 clone> pull --ff-only
+git -C <공개 사본 clone> rev-parse HEAD   # 보내기 출력의 «main <SHA>» 로 시작해야 한다
+```
+
+- `pull --ff-only` 가 실패하면(clone 에 원격에 없는 커밋이 있다) 멈추고 사람에게 묻는다 — clone 을 되돌리거나 덮어쓰지 않는다.
+- clone 을 plugin 원본(directory)으로 읽는 Claude 세션이 열려 있으면, 빨리감기 뒤 그 세션에서 `/reload-plugins` 를 한다.
+
+### 7.2 공개 전환 때 — tag
+
+**공개 전환(가시성을 public 으로 바꾸기)과 같은 확인 안에서 밟는다** — tag push 도 밖으로 나가는 쓰기다.
+
+```powershell
+git -C <공개 사본 clone> tag -a <tag 이름> -m "public switch" <전환 커밋>
+git -C <공개 사본 clone> push origin <tag 이름>
+```
+
+- **tag 는 공개 사본 clone 에서 만든다** — 작업 저장소에는 공개본의 커밋이 없고, 내보내기는 tag 를 옮기지 않는다.
+- `<전환 커밋>` 은 7.1 에서 확인한 `HEAD` 다.
+- `<tag 이름>` 은 전환 때 정한다 — 이 저장소의 규칙은 [public_release 계획서](../Works/public_release/work_plan.md)<!--r213213563302--> 결정 23 이다.
+- GitHub 화면에서 tag 를 만들었다면 내보낸 세션이 `git -C <공개 사본 clone> fetch --tags` 로 clone 에 들여온다.
+
 ## 변경이력
+
+- **2026-10-29** — §7 «보낸 뒤 — 같은 장치의 공개 사본 clone» 을 더했다 — 누가 clone 을 움직이나 · 보낼 때마다 빨리감기 · 공개 전환 때 clone 에서 tag. 경위: [Phase 9](../Implementation/deploy/public_export/feature_task/phase_09.md)<!--r133361874521-->
 
 - **2026-10-28** — §4 의 Python 도구를 등급 B 로 내렸다 — 첫 Mac 회차가 최소 판(3.9)을 재어 지원 범위에 적었다. 최소 판을 올리는 릴리스는 A 다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 
@@ -144,3 +179,5 @@ python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
 | 후보 | 공개 전 검토 규칙에 걸린 «더한 줄» |
 | 판독 · 권고 · 판정 | AI 가 읽고 적는 것 · AI 의 제안 · 사람이 정한 것 |
 | 내용 해시 | 줄의 글자로 지은 번호 — 판정을 다시 묻지 않는 열쇠 |
+| 공개 사본 clone | 공개용 원격을 같은 장치에 받아 둔 것 — 작업 저장소와 커밋 번호가 다르다 |
+| 빨리감기(fast-forward) | 내 쪽에 새 커밋이 없을 때 원격의 끝으로 그대로 옮겨 가는 것 |

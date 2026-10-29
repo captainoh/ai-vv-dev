@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-28
+updated: 2026-10-29
 status: draft
 tag: t842516628623
 implements: [DD-TM-07, DD-TM-08]
@@ -68,6 +68,8 @@ source:
 | 9 | 공개본 자체 | 사본 끝에서 `check_all` 오류가 늘지 않는다 |
 
 ## 변경이력
+
+- **2026-10-29** — [Phase 9](feature_task/phase_09.md)<!--r133361874521--> — 내보내기 안내에 §7(보낸 뒤 같은 장치의 공개 사본 clone — 빨리감기 · 공개 전환 tag)을 더하고 public_release 계획서 차례 20 에 한 줄. 코드는 그대로다(대기열 `Q-332`).
 
 - **2026-10-28** — [Phase 8](feature_task/phase_08.md)<!--r881724109878--> — `--verify` 가 macOS 에서 실제 홈의 pwsh 사용자 모듈을 찾는다(`PSModulePath`) — Mac 회차에서 설치 관문이 «모듈 필요» 로 멈췄다.
 

@@ -47,6 +47,8 @@ tag: t181968203246
 | **생성기 차례** | 닻·색인·링크를 만드는 생성기 여덟 단계를 돌리는 정해진 순서. 셋이 `skills/` 를 다시 쓰므로 **배포는 그 «뒤» · `check_all` «앞»** 이다 | [doc-work §1.7](../skills/doc-work/SKILL.md)<!--r155400701074--> |
 | **공개본** | 작업 저장소에서 개인 정보와 «안 냄» 등급을 뺀 사본 — 공개 저장소 `ai-vv-dev`. 작업 저장소는 건드리지 않고 사본만 고친다 | [Guide/public_export](Guide/public_export.md)<!--r172115493465--> |
 | **대응표**(commit-map) | 이력을 다시 쓸 때 나온 «옛 SHA → 새 SHA» 표(`commit_map.tsv`). 문서 속 커밋 번호를 공개본에서 푸는 열쇠다 | [Guide/support_and_limits](Guide/support_and_limits.md)<!--r925536952542--> |
+| **공개 사본 clone** | 공개용 원격을 같은 장치에 받아 둔 것. 작업 저장소와 커밋 번호가 달라 공개 전환 tag 는 여기서 만든다 · 움직이는 쪽은 내보낸 세션 하나다 | [Guide/public_export](Guide/public_export.md)<!--r172115493465--> |
+| **빨리감기**(fast-forward) | 내 쪽에 새 커밋이 없을 때 원격의 끝으로 그대로 옮겨 가는 것. 공개본 `main` 은 이것으로만 이어진다 | [Guide/public_export](Guide/public_export.md)<!--r172115493465--> |
 | **`history-map`** | 공개본에서 대응표 한 파일만 담은 가지 — `main` 과 이력이 따로다 | [Guide/support_and_limits](Guide/support_and_limits.md)<!--r925536952542--> |
 
 ## 2. 다중 CLI 운용
@@ -125,6 +127,8 @@ tag: t181968203246
 ---
 
 ## 변경이력
+
+- **2026-10-29 (4차)** — §1 에 **공개 사본 clone** · **빨리감기** 를 더했다(`Q-332` 를 닫으며 내보내기 안내 §7 에 쓴 말 · 작업 원칙 WP-25).
 
 - **2026-10-29 (3차)** — §5 에 **절 노드** · **파일 지도** · **분리만** · **한 번 상한** · **결정 받기** 를 더했다(배포 설계 나누기 답변 요약표 · 작업 원칙 WP-25) — [630차](Project_Task/completed_601_630/entry_2026-10-29_sdd_deploy_split.md)<!--r181718224290-->
 

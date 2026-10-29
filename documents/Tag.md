@@ -2272,7 +2272,7 @@ tag: t299259570106
 | phase_23 | `996189893683` |  |  | 수동 | [phase_23.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_23.md) | (파일) | 2 |
 | phase_230 | `178913311064` |  |  | 수동 | [phase_230.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_230.md) | (파일) | 4 |
 | phase_230 | `696573028133` |  |  | 수동 | [phase_230.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_230.md) | (파일) | 5 |
-| phase_230 | `880987246500` |  |  | 수동 | [phase_230.md](Implementation/skills/doc_procedure/feature_task/phase_230.md) | (파일) | 5 |
+| phase_230 | `880987246500` |  |  | 수동 | [phase_230.md](Implementation/skills/doc_procedure/feature_task/phase_230.md) | (파일) | 6 |
 | phase_231 | `130165322648` |  |  | 수동 | [phase_231.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md) | (파일) | 6 |
 | phase_231 | `693763393661` |  |  | 수동 | [phase_231.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_231.md) | (파일) | 5 |
 | phase_232 | `656814452828` |  |  | 수동 | [phase_232.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_232.md) | (파일) | 5 |

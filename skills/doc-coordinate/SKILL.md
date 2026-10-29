@@ -153,7 +153,7 @@ description: "Coordinate work that spans several repositories as the coordinator
 
 ## 9. 🔴 그 순간에 안 떠오르는 것 — 실제로 물린 것
 
-**전부 2026-10-29 하루 동안 조정 구성으로 일하며 실제로 물린 것이다.**
+**2026-10-29 에 겪었거나 쌓이기 전에 잡은 것이다 — 다섯째는 같은 날 단일 세션 작업에서 나왔다.**
 
 | # | 함정 | 무엇이 일어났나 | 대응 |
 |:-:|---|---|---|
@@ -162,6 +162,7 @@ description: "Coordinate work that spans several repositories as the coordinator
 | 3 | 표면 검토 결과를 «물음 5 · 지적 0» 처럼 수만 받았다 | 무엇을 물었는지 몰라 내용 검토를 할 수 없었다 | 보고 칸에 물음과 지적의 «내용» |
 | 4 | 커밋을 «다음 층 승인 뒤 함께» 로 미뤘다 | 미루기가 이어지면 층마다 되돌릴 지점이 사라진다 | `check_all` 지적이 «다음 층이 받을 자리» 하나뿐이면 메시지에 적고 커밋 |
 | 5 | 결정을 파일 작업 «뒤» 에 물었다 | 답에 따라 작업을 다시 돈다 | [doc-coordinate §2]<!--r516796567572--> — 파일 작업 «전» 에 한 번에 |
+| 6 | 배포 앞에서 멈췄으니 «아직 아무것도 안 나갔다» 로 읽었다 | 멈춘 때에 Codex · Antigravity 쪽 skill 사본은 이미 바뀌어 있었다 | 배포 앞 멈춤이 붙잡는 것은 push · 작업공간 주입뿐이다 — 로컬 skill 배포(sync_all)는 check_all 이 요구해 먼저 돈다 |
 
 ---
 

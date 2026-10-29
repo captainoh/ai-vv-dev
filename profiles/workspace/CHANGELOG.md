@@ -27,6 +27,7 @@ status: reviewed
   지시와 결과는 받은 저장소의 작업 문서에 작업자가 적는다. 전역 지침 요약(`directives/common.md`)에는 넣지 않았다(사용자 결정).
   Antigravity 의 적재 상한(24,000 바이트) 때문에 짧게 쓰고 절차는 skill `doc-coordinate`, 꼴은 체계 v8.269 의 새 소절에 두었다 — 늘어난 몫 약 1KB.
   머리글 «번호 체계» 행의 끝 번호를 `[33]` 으로 맞췄다.
+  배포 앞 검토에서 첫 문장에 적용 조건(«한 일이 여러 저장소에 걸쳐») 을 넣었다 — 운용 · 규격과 같은 범위로, 무관한 일을 저장소마다 할 때까지 넓게 읽히지 않게.
   경위: `ai_agent_skills/documents/Works/multi_session_coordination/work_plan.md`
 
 - **2026-10-28** — **`[3.11]` 의 사람 검토 범위를 «검토 대상 사슬 문서(`MRS` · `OCD` · `SyRS` · `SDD` · 시험 계획)» 로 넓혔다**(마커 구간 · 사용자 결정).

@@ -154,6 +154,8 @@ skills/
 
 ## 변경이력
 
+- **2026-10-29 (6차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> — 배포 앞 검토의 보완: `doc-coordinate` 함정 표의 머리 문장을 «겪었거나 쌓이기 전에 잡은 것 · 다섯째는 단일 세션 작업에서» 로 정확히 하고, 여섯째(배포 앞 멈춤이 붙잡는 것은 push · 작업공간 주입뿐)를 더했다.
+
 - **2026-10-29 (5차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> — 새 skill `doc-coordinate`(조정자 절차 · 함정 다섯은 그날 실제로 물린 것) · `doc-work` 의 작업자 쪽 소절 [doc-work §1.8]<!--r408603174538--> · 호출 지도의 세 표.
 
 - **2026-10-29 (4차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> 을 열었다 — `doc-coordinate`(여러 저장소의 일을 나눠 맡기기). `implements` 에 `DD-SK-02` ~ `DD-SK-09` 를 더했다. 조율: [multi_session_coordination](../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 Phase B

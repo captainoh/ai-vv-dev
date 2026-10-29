@@ -300,6 +300,7 @@ tag: t489237488650
 | `config_key_enumeration` | [설정 열쇠를 «유도» 한다](config_key_enumeration/walkthrough.md)<!--r958038804792--> | 2026-09-07 |
 | `config_spec_alignment` | [설정 규정과 판별 기능을 맞춘다](config_spec_alignment/walkthrough.md)<!--r176318718429--> | 2026-09-02 |
 | `contract_dead_slot` | [계약의 죽은 자리](contract_dead_slot/walkthrough.md)<!--r575223482330--> | 2026-09-06 |
+| `coordination_log_commit_message` | [작업 문서가 없는 조정 지시의 기록](coordination_log_commit_message/walkthrough.md)<!--r733965454448--> | 2026-10-29 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |

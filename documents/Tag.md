@@ -852,7 +852,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 720 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 721 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1249,7 +1249,7 @@ tag: t299259570106
 | completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](Project_Task/completed_541_570.md) | (파일) | 31 |
 | completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](Project_Task/completed_571_600.md) | (파일) | 31 |
 | completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](Project_Task/completed_601_630.md) | (파일) | 31 |
-| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](Project_Task/completed_631_660.md) | (파일) | 4 |
+| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](Project_Task/completed_631_660.md) | (파일) | 5 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 4 |
@@ -1705,6 +1705,7 @@ tag: t299259570106
 | entry_2026-10-24_public_release_portability | `156205514947` |  |  | 수동 | [entry_2026-10-24_public_release_portability.md](Project_Task/completed_601_630/entry_2026-10-24_public_release_portability.md) | (파일) | 1 |
 | entry_2026-10-26_secret_level_folders | `606131216436` |  |  | 수동 | [entry_2026-10-26_secret_level_folders.md](Project_Task/completed_601_630/entry_2026-10-26_secret_level_folders.md) | (파일) | 1 |
 | entry_2026-10-28_chain_doc_scope | `411239859436` |  |  | 수동 | [entry_2026-10-28_chain_doc_scope.md](Project_Task/completed_601_630/entry_2026-10-28_chain_doc_scope.md) | (파일) | 1 |
+| entry_2026-10-29_clean_dedupe | `915333417362` |  |  | 수동 | [entry_2026-10-29_clean_dedupe.md](Project_Task/completed_631_660/entry_2026-10-29_clean_dedupe.md) | (파일) | 1 |
 | entry_2026-10-29_doc_split_skill | `103476324234` |  |  | 수동 | [entry_2026-10-29_doc_split_skill.md](Project_Task/completed_601_630/entry_2026-10-29_doc_split_skill.md) | (파일) | 2 |
 | entry_2026-10-29_sdd_deploy_split | `181718224290` |  |  | 수동 | [entry_2026-10-29_sdd_deploy_split.md](Project_Task/completed_601_630/entry_2026-10-29_sdd_deploy_split.md) | (파일) | 2 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](Guide/environment_portability.md) | (파일) | 10 |
@@ -1928,7 +1929,7 @@ tag: t299259570106
 | phase_12 | `162733014527` |  |  | 수동 | [phase_12.md](Implementation/documentation_system/doc_rules/feature_task/phase_12.md) | (파일) | 3 |
 | phase_12 | `581285419676` |  |  | 수동 | [phase_12.md](Implementation/deploy/profile_bootstrap/feature_task/phase_12.md) | (파일) | 3 |
 | phase_12 | `844637545191` |  |  | 수동 | [phase_12.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_12.md) | (파일) | 2 |
-| phase_12 | `909159055880` |  |  | 수동 | [phase_12.md](Implementation/deploy/public_export/feature_task/phase_12.md) | (파일) | 4 |
+| phase_12 | `909159055880` |  |  | 수동 | [phase_12.md](Implementation/deploy/public_export/feature_task/phase_12.md) | (파일) | 6 |
 | phase_12 | `989139968944` |  |  | 수동 | [phase_12.md](Implementation/documentation_system/seed_tool/feature_task/phase_12.md) | (파일) | 6 |
 | phase_120 | `769152256111` |  |  | 수동 | [phase_120.md](Implementation/documentation_system/doc_rules/feature_task/phase_120.md) | (파일) | 3 |
 | phase_121 | `563894327983` |  |  | 수동 | [phase_121.md](Implementation/documentation_system/doc_rules/feature_task/phase_121.md) | (파일) | 2 |

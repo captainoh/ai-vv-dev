@@ -657,6 +657,29 @@ class TestCleanAndPlacement(unittest.TestCase):
         kept = self.repo / E.RULES_COPY_DIR / f"2026-10-30_{head[:8]}"
         self.assertEqual((kept / "expressions").read_bytes().decode("utf-8"), E._expressions(self.changed))
 
+    def test_rows_already_moved_are_not_moved_again(self):
+        """이미 옮긴 대응은 다시 옮기지 않는다 — 처음엔 전부 · 커밋 하나 더한 출력은 그 행만 · 같은 상태는 없음(DD-TM-10 의 3)."""
+        repo = self.tmp / "ws_dup" / "work"           # 이 시험만 쓰는 저장소 — 다른 시험의 옮긴 대응과 섞이지 않게
+        make_repo(repo)
+        other = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("메모", "노트")],
+                        name=NAME, remote=str(self.bare))
+        maps = repo / E.COMMIT_MAPS_DIR
+        x = E.export_copy(repo, self.tmp / "dup_x", other)
+        n_rows = len(x.commit_map.read_bytes().decode("utf-8").splitlines())
+        self.assertEqual(E.clean(repo, [x.copy.parent], other, today="2026-10-31"), 0)
+        self.assertEqual([len(f.read_bytes().decode("utf-8").splitlines()) for f in maps.glob("*.tsv")], [n_rows])
+        _write(repo, "documents/guide.md", GUIDE + "- 셋째 덧붙임\n")
+        _commit(repo, EMAIL_A, "셋째 갱신")
+        y = E.export_copy(repo, self.tmp / "dup_y", other)
+        y_head = _git(y.copy, "rev-parse", "main").strip()
+        self.assertEqual(E.clean(repo, [y.copy.parent], other, today="2026-10-31"), 0)
+        newest = maps / f"2026-10-31_{y_head[:8]}.tsv"
+        self.assertEqual([ln.split("\t")[1] for ln in newest.read_bytes().decode("utf-8").splitlines()], [y_head],
+                         "앞서 옮긴 행은 빼고 새 커밋 한 행만 옮긴다")
+        z = E.export_copy(repo, self.tmp / "dup_z", other)
+        self.assertEqual(E.clean(repo, [z.copy.parent], other, today="2026-10-31"), 0)
+        self.assertEqual(len(list(maps.glob("*.tsv"))), 2, "같은 상태의 출력은 옮길 대응이 없다")
+
     def test_unreachable_remote_keeps_export_outputs_but_cleans_verify_outputs(self):
         out, _ = self._out("o_offline", self.changed)
         ver = self.tmp / "o_verify"

@@ -546,6 +546,13 @@ def _free(path: Path) -> Path:
     return cand
 
 
+def _moved_shas(repo: Path) -> set[str]:
+    """이미 옮긴 대응의 새 SHA — 한 행은 한 파일에만 둔다([DD-TM-10]<!--r500991567046--> 의 3)."""
+    base = repo / COMMIT_MAPS_DIR
+    return {ln.split("\t")[1] for f in (base.glob("*.tsv") if base.is_dir() else ())
+            for ln in f.read_bytes().decode("utf-8").splitlines() if "\t" in ln}
+
+
 def _known_fingerprints(repo: Path) -> set[str]:
     """이미 남은 규칙의 지문 — 보낸 기록 표의 지문 열과 규칙 사본 폴더들."""
     known = set()
@@ -574,7 +581,8 @@ def clean_output(repo: Path, out: Path, kind: str, published: set[str], today: s
         cmap = out / COMMIT_MAP
         if cmap.is_file():
             rows = [ln.split("\t") for ln in cmap.read_bytes().decode("utf-8").splitlines() if ln.strip()]
-            hidden = [(o, n) for o, n in rows if n not in published]
+            known = published | _moved_shas(repo)     # 공개 이력 · 이미 옮긴 대응 — 같은 행을 다시 옮기지 않는다
+            hidden = [(o, n) for o, n in rows if n not in known]
             if hidden:
                 dest = _free(repo / COMMIT_MAPS_DIR / f"{tag}.tsv")
                 dest.parent.mkdir(parents=True, exist_ok=True)

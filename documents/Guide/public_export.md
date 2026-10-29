@@ -181,12 +181,14 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 
 - 공개용 원격에 닿아야 내보내기 출력을 지운다 — 못 닿으면 아무것도 지우지 않고 멈춘다. 검증 출력(`verify/`)은 원격 없이 지운다.
 - 지우기 전에 그 출력에만 있는 것을 옮긴다.
-  - 공개 이력에 없는 대응 행 → `documents/secret/level_2/public_export/commit_maps/` — **커밋한다**
+  - 공개 이력에도 이미 옮긴 대응에도 없는 행 → `documents/secret/level_2/public_export/commit_maps/` — **커밋한다** · 한 행은 한 파일에만 있으니 풀 때는 그 폴더의 파일 전부를 본다
   - 보낸 기록 · 규칙 사본 어디에도 없는 정리 규칙 → `documents/secret/level_1/public_export/` — 이 장치에만
 - 표지(`work/` · `copy/` · `verify/`)가 없는 폴더 · git 저장소 · 작업 저장소는 지우지 않는다 — 공개 사본 clone 도 지우지 않는다.
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-10-29 (5차)** — §8 — `--clean` 은 이미 옮긴 대응을 다시 옮기지 않는다 · 한 행은 한 파일에만 있다. 경위: [Phase 12](../Implementation/deploy/public_export/feature_task/phase_12.md)<!--r909159055880-->
 
 - **2026-10-29 (4차)** — §2 · §6 의 명령 예시가 출력 자리를 «저장소 밖» 으로만 적고 있어 «저장소 · 작업공간 밖» 으로 고쳤다 — 3차의 `--out` 검사를 따라잡지 못한 자리였다.
 

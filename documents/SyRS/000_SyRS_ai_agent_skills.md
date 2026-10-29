@@ -8,7 +8,7 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0024, OC-0025, OC-0026, OC-0027,
               OC-0028, OC-0029, OC-0030, OC-0031, OC-0032, OC-0033,
               OC-0034, OC-0035, OC-0036, OC-0037, OC-0038, OC-0039,
-              OC-0040]
+              OC-0040, OC-0041]
 updated: 2026-10-29
 status: draft
 entrypoint: directory
@@ -168,7 +168,7 @@ documents/SyRS/
 ├─ CHANGELOG.md                  변경이력 (누적) — 전 절의 이력이 여기 하나에
 └─ 000_SyRS_ai_agent_skills/
     ├─ 010_deploy.md             §1 · §1.0       배포와 적용 · 공개본
-    ├─ 011_compliance_watch.md   §1.1            규칙 준수 감시
+    ├─ 011_compliance_watch.md   §1.1            규칙 준수 감시 · 나눈 뒤의 확인 · 다중 세션 조정
     ├─ 012_tag_dictionary.md     §1.2            문서 작성규칙 — 머리 · Tag 사전과 참조
     ├─ 013_section_refs.md       §1.2 (이어서)   절 참조가 «조용히 낡지 않는다»
     ├─ 014_anchor_scope.md       §1.2 (이어서)   배포 사본 · 닻이 사는 자리 · 정의처 · 생성물
@@ -188,7 +188,7 @@ documents/SyRS/
 |---|---|---|
 | §4 · §5 · §6 · §8 | 미작성 · 충족 현황 · 시나리오 대응 · 파일 지도 | 이 파일 |
 | §1 · §1.0 | 배포와 적용 · 공개본 | [010_deploy](000_SyRS_ai_agent_skills/010_deploy.md)<!--r719989999280--> |
-| §1.1 | 규칙 준수 감시 · 문서를 나눈 뒤의 확인 | [011_compliance_watch](000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r923558861086--> |
+| §1.1 | 규칙 준수 감시 · 문서를 나눈 뒤의 확인 · 다중 세션 조정 | [011_compliance_watch](000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r923558861086--> |
 | §1.2 | 문서 작성규칙 — 머리 · Tag 사전과 참조 | [012_tag_dictionary](000_SyRS_ai_agent_skills/012_tag_dictionary.md)<!--r479901917721--> |
 | §1.2 (이어서) | 절 참조가 «조용히 낡지 않는다» | [013_section_refs](000_SyRS_ai_agent_skills/013_section_refs.md)<!--r336536712303--> |
 | §1.2 (이어서) | 배포 사본 · 닻이 사는 자리 · 정의처 · 생성물 | [014_anchor_scope](000_SyRS_ai_agent_skills/014_anchor_scope.md)<!--r693809658074--> |

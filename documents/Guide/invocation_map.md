@@ -178,6 +178,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
+| 다중 세션 조정 | `OC-0041` | 예정 — [multi_session_coordination 계획서](../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 조정 skill(만들면 그 이름으로 바꾼다) |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -531,6 +532,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-10-29 (2차)** — «시나리오 → 진입점» 표에 [OC-0041]<!--r300445387112--> 행을 더했다 — 진입점(조정 skill)이 아직 없어 계획서 링크(예정)로 두고, skill 을 만들 때 그 이름으로 바꾼다. 경위: [multi_session_coordination 계획서](../Works/multi_session_coordination/work_plan.md)<!--r269553403061-->
 
 - **2026-10-29** — `doc-split` 을 세 표(2.2 문서를 쓴다 · 시나리오 → 진입점 · 4.1 시나리오형)에 더했다 — [OC-0040]<!--r463676947236--> 의 진입점이다. 경위: [doc_split_skill 계획서](../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 

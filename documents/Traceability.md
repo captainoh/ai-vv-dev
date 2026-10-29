@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 40 | 40 | 0 |
-| SyRS | 161 | 157 | 4 |
-| SDD | 116 | 116 | 0 |
+| SyRS | 161 | 161 | 0 |
+| SDD | 117 | 116 | 1 |
 | Impl | 19 | 11 | 8 |
 | Test | 34 | — | — |
 
@@ -36,10 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-164` | SyRS — 아래가 받지 않았다 |
-| `SR-165` | SyRS — 아래가 받지 않았다 |
-| `SR-166` | SyRS — 아래가 받지 않았다 |
-| `SR-167` | SyRS — 아래가 받지 않았다 |
+| `DD-TM-09` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -315,6 +312,10 @@ tag: t180225282494
 | [SR-150]<!--r171474693385--> 판정 전에는 보내지 않는다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy/140_exporter.md)<!--r461320478885-->** | `--push` 앞의 문 |
 | [SR-151]<!--r139418639291--> 판정을 남긴다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy/140_exporter.md)<!--r461320478885-->** | 판정 기록 — 내용 해시 |
 | [SR-152]<!--r738560632298--> 보고서는 공개본에 없다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy/140_exporter.md)<!--r461320478885-->** | `public_review/` 를 «안 냄» 등급에 |
+| [SR-164]<!--r926540207504--> 기록의 커밋이 출력 없이 풀린다 | `010_SDD_deploy` | **[§14.8](SDD/010_SDD_deploy/140_exporter.md)<!--r461320478885-->**·**[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 보고서 자리의 원본 커밋 · 보내기 결과 줄 · 보낸 기록 표 |
+| [SR-165]<!--r833501621957--> 보낸 판의 규칙을 되찾는다 | `010_SDD_deploy` | **[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 규칙 사본 |
+| [SR-166]<!--r900340981241--> 규칙이 바뀌면 정리 전에 알린다 | `010_SDD_deploy` | **[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 규칙 지문 견주기 |
+| [SR-167]<!--r518427042428--> 출력에 규칙 파일 · 정리 전 사본이 안 남는다 | `010_SDD_deploy` | **[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 중간물 걷기 · `--keep` |
 | [SR-153]<!--r617831109618--> 등급별 동작은 정책 한 곳 | `040_SDD_documentation_system` | **[§3.28](SDD/040_SDD_documentation_system/035_secret_grades.md)<!--r162171137738-->** | 정책 문서 `secret/policy.md` |
 | [SR-154]<!--r193742963907--> 모순 조합을 알린다 | `020_SDD_rule_monitoring` | **[§23.3](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r573048126142-->** | `검사 D57` |
 | [SR-155]<!--r324150726815--> 비밀 폴더를 세지 않는다 | `020_SDD_rule_monitoring` | **[§23](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r988001389307-->**·**[§23.1](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r718766043922-->** | 문서 목록 공용 함수 `doc_scope` |

@@ -33,7 +33,7 @@ source: [scripts/export_public.py]
 ## 2. 한 번 내보내기 — 관문까지(보내지 않는다)
 
 ```powershell
-python scripts/export_public.py --out <저장소 밖 빈 폴더>
+python scripts/export_public.py --out <저장소 · 작업공간 밖 빈 폴더>   # 자리는 §8
 ```
 
 | 관문 | 실패하면 |
@@ -123,7 +123,7 @@ git diff --name-only $old HEAD
 ## 6. 보내기
 
 ```powershell
-python scripts/export_public.py --out <저장소 밖 빈 폴더> --push
+python scripts/export_public.py --out <저장소 · 작업공간 밖 빈 폴더> --push
 ```
 
 - 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward 로만, 대응표는 `history-map` 가지에 커밋 하나로.
@@ -187,6 +187,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-10-29 (4차)** — §2 · §6 의 명령 예시가 출력 자리를 «저장소 밖» 으로만 적고 있어 «저장소 · 작업공간 밖» 으로 고쳤다 — 3차의 `--out` 검사를 따라잡지 못한 자리였다.
 
 - **2026-10-29 (3차)** — §8 «출력 폴더 — 자리와 뒷정리» 를 더했다 — 자리(작업 저장소 · 작업공간 · 다른 작업 트리 안은 도구가 거부) · `--clean` 으로만 지운다. 경위: [Phase 11](../Implementation/deploy/public_export/feature_task/phase_11.md)<!--r490321456113-->
 

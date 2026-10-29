@@ -15,6 +15,7 @@
   python scripts/export_public.py --out <저장소 밖 빈 폴더>                 # 관문까지 — 보내지 않는다
   python scripts/export_public.py --out <폴더> --no-self                    # 공개본 자체 관문을 건너뛴다(빠르다 · 보내지 못한다)
   python scripts/export_public.py --out <폴더> --keep                       # 규칙 파일 · 기준 사본을 출력에 남긴다(진단할 때만)
+  python scripts/export_public.py --clean <출력> [<출력> …]                 # 출력에만 있는 것을 옮긴 뒤 지운다([DD-TM-10]<!--r500991567046-->)
   python scripts/export_public.py --out <폴더> --repo <작업 저장소> --config <local.config.yaml>
 """
 from __future__ import annotations
@@ -47,6 +48,7 @@ ZERO = "0" * 40                    # 정리 도구가 «지운 커밋» 에 적�
 # 출력 «밖» 에 남기는 자리([DD-TM-09]<!--r476096065390-->) — 출력은 언제 지워도 잃는 것이 없어야 한다
 PUSH_LOG = f"{DOCS}/{SECRET_DIR}/level_2/public_export/pushes.tsv"   # 보낸 기록 표 — «커밋 · 안 냄»
 RULES_COPY_DIR = f"{DOCS}/{SECRET_DIR}/level_1/public_export"        # 보낸 판의 규칙 사본 — «커밋 안 함» · 이 장치에만
+COMMIT_MAPS_DIR = f"{DOCS}/{SECRET_DIR}/level_2/public_export/commit_maps"   # 보내지 않은 판의 대응([DD-TM-10]<!--r500991567046-->)
 
 
 @dataclass
@@ -478,6 +480,153 @@ def sweep(out: Path) -> list[str]:
     return gone
 
 
+# ── 출력을 지우는 길과 출력의 자리 — `--clean` · `--out` ([DD-TM-10]<!--r500991567046-->) ──────────────
+def check_out_place(repo: Path, out: Path) -> str | None:
+    """출력 자리가 작업 저장소 · 작업공간(그 부모 폴더) · 어느 git 작업 트리 안이면 그 까닭, 아니면 None(SR-169)."""
+    out, repo = out.resolve(), repo.resolve()
+    if out == repo or repo in out.parents:
+        return f"작업 저장소({repo}) 안"
+    ws = repo.parent
+    if out == ws or ws in out.parents:
+        return f"작업공간({ws}) 안"
+    probe = out
+    while not probe.is_dir() and probe != probe.parent:      # 아직 없는 자리 — 가장 가까운 «있는» 조상에서 묻는다
+        probe = probe.parent
+    r = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=str(probe), capture_output=True,
+                       text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
+    return f"git 작업 트리({r.stdout.strip()}) 안" if r.returncode == 0 else None
+
+
+def output_kind(path: Path) -> str | None:
+    """출력의 종류 — 표지로 가른다. 내보내기(`work/` 나 `copy/`) · 검증(`verify/`) · 그 밖은 None."""
+    if (path / WORK_DIR).is_dir() or (path / COPY_DIR).is_dir():
+        return "export"
+    if (path / VERIFY_DIR).is_dir():
+        return "verify"
+    return None
+
+
+def published_set(remote: str | None) -> set[str] | None:
+    """공개 이력 — 공개용 원격 `history-map` 끝의 대응표 새 SHA 전체.
+
+    원격이 없거나 닿지 못하면 None · 닿았는데 가지가 없으면(첫 공개 전) 빈 집합이다 — 둘을 섞지 않는다.
+    🔴 출력 밖 임시 저장소로 받는다 — 작업 저장소에 객체를 들이지 않는다.
+    """
+    if not remote:
+        return None
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="export_published_"))
+
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], cwd=str(tmp), capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
+    try:
+        if git("init", "-q", "--bare").returncode != 0:
+            return None
+        ls = git("ls-remote", remote, f"refs/heads/{HISTORY_MAP}")
+        if ls.returncode != 0:
+            return None
+        if not ls.stdout.strip():
+            return set()
+        if git("fetch", "-q", remote, f"refs/heads/{HISTORY_MAP}").returncode != 0:
+            return None
+        show = git("show", f"FETCH_HEAD:{COMMIT_MAP}")
+        if show.returncode != 0:
+            return None
+        return {ln.split("\t")[1] for ln in show.stdout.splitlines() if "\t" in ln}
+    finally:
+        _rmtree(tmp)
+
+
+def _free(path: Path) -> Path:
+    """같은 이름이 이미 있으면 덮지 않고 차례 번호를 붙인다."""
+    k, cand = 2, path
+    while cand.exists():
+        cand, k = path.with_name(f"{path.stem}_{k}{path.suffix}"), k + 1
+    return cand
+
+
+def _known_fingerprints(repo: Path) -> set[str]:
+    """이미 남은 규칙의 지문 — 보낸 기록 표의 지문 열과 규칙 사본 폴더들."""
+    known = set()
+    log = repo / PUSH_LOG
+    if log.is_file():
+        known |= {r.split("\t")[3] for r in log.read_bytes().decode("utf-8").splitlines()[1:] if r.count("\t") >= 3}
+    base = repo / RULES_COPY_DIR
+    for d in (base.iterdir() if base.is_dir() else ()):
+        m, x = d / "mailmap", d / "expressions"
+        if m.is_file() and x.is_file():
+            known.add(hashlib.sha256(m.read_bytes() + x.read_bytes()).hexdigest())   # rules_fingerprint 와 같은 값
+    return known
+
+
+def clean_output(repo: Path, out: Path, kind: str, published: set[str], today: str) -> str:
+    """출력 하나 — 그 출력에만 있는 것을 옮긴 «뒤» 지운다. 무엇을 했나를 한 줄로 돌려준다(SR-168).
+
+    🔴 옮기다 실패하면 예외가 그대로 올라가 지우지 않는다.
+    """
+    moved = []
+    if kind == "export":
+        copy = out / COPY_DIR
+        head = (_git("rev-parse", REF, cwd=copy).strip()
+                if (copy / ".git").exists() and _git_ok(copy, "rev-parse", "--verify", REF) else "")
+        tag = f"{today}_{head[:8] if head else out.name}"
+        cmap = out / COMMIT_MAP
+        if cmap.is_file():
+            rows = [ln.split("\t") for ln in cmap.read_bytes().decode("utf-8").splitlines() if ln.strip()]
+            hidden = [(o, n) for o, n in rows if n not in published]
+            if hidden:
+                dest = _free(repo / COMMIT_MAPS_DIR / f"{tag}.tsv")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                _write(dest, "".join(f"{o}\t{n}\n" for o, n in hidden))
+                moved.append(f"대응 {len(hidden)}행 → {dest.relative_to(repo).as_posix()}")
+        m, x = out / WORK_DIR / "mailmap", out / WORK_DIR / "expressions"
+        if m.is_file() and x.is_file() and \
+                hashlib.sha256(m.read_bytes() + x.read_bytes()).hexdigest() not in _known_fingerprints(repo):
+            dest = _free(repo / RULES_COPY_DIR / tag)
+            dest.mkdir(parents=True)
+            (dest / "mailmap").write_bytes(m.read_bytes())
+            (dest / "expressions").write_bytes(x.read_bytes())
+            moved.append(f"규칙 사본 → {dest.relative_to(repo).as_posix()}")
+    _rmtree(out)
+    return (" · ".join(moved) or "옮길 것 없음") + " · 지웠다"
+
+
+def clean(repo: Path, targets: list[Path], rules: Rules, today: str | None = None) -> int:
+    """`--clean` — 대상마다 표지를 보고, 그 출력에만 있는 것을 옮긴 뒤 지운다. 하나라도 멈추면 1(SR-168).
+
+    판정하지 않는다 — 표지와 공개 이력이 맞으면 지우고, 아니면 멈춘다(SR-28).
+    """
+    today = today or date.today().isoformat()
+    repo = repo.resolve()
+    plan, stopped = [], 0
+    for t in (p.resolve() for p in targets):
+        kind = output_kind(t) if t.is_dir() else None
+        why = ("폴더가 없다" if not t.is_dir() else
+               "작업 저장소다" if t == repo or repo in t.parents else
+               "git 저장소다 — 출력이 아니다" if (t / ".git").exists() else
+               "표지(work/ · copy/ · verify/)가 없다 — 내보내기 출력인지 알 수 없다" if not kind else None)
+        if why:
+            print(f"  멈춤  {t} — {why}")
+            stopped += 1
+        else:
+            plan.append((t, kind))
+    published = published_set(rules.remote) if any(k == "export" for _, k in plan) else set()
+    for t, kind in plan:
+        if kind == "export" and published is None:
+            print(f"  멈춤  {t} — 공개용 원격에 닿지 못했다(또는 장치 설정에 없다) — 공개 이력을 몰라 지우지 않는다")
+            stopped += 1
+            continue
+        try:
+            print(f"  지움  {t} — {clean_output(repo, t, kind, published, today)}")
+        except (OSError, subprocess.CalledProcessError) as e:
+            print(f"  멈춤  {t} — 옮기다 실패해 지우지 않았다: {e}")
+            stopped += 1
+    print(f"[export_public] --clean — 대상 {len(targets)} · 멈춤 {stopped}"
+          + (f" · 옮긴 대응은 {COMMIT_MAPS_DIR}/ 에 있다 — 커밋한다" if (repo / COMMIT_MAPS_DIR).is_dir() else ""))
+    return 1 if stopped else 0
+
+
 # ── 공개 전 검토 ([DD-TM-08]<!--r461320478885-->) — 도구가 후보를 고르고 · AI 가 읽고 · 사람이 판정한다 ──────
 REVIEW_DIR = f"{DOCS}/{SECRET_DIR}/level_2/public_review"   # 이 저장소의 «커밋 · 안 냄» 등급 — 공개본에 실리지 않는다
 REVIEW_RULES = "rules.yaml"
@@ -792,7 +941,10 @@ def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표 · 관문 · 이어짐 · 보내기")
     ap.add_argument("--repo", type=Path, default=HERE.parent, help="작업 저장소(기본: 이 도구의 저장소)")
-    ap.add_argument("--out", type=Path, required=True, help="저장소 밖의 빈 폴더")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="저장소 · 작업공간 밖의 빈 폴더(예: 세션 scratchpad) — 내보내기 · 검증에 쓴다")
+    ap.add_argument("--clean", type=Path, nargs="+", default=None, metavar="출력",
+                    help="출력 폴더를 지운다 — 그 출력에만 있는 것을 옮긴 뒤에만(공개용 원격에 닿아야 한다)")
     ap.add_argument("--config", type=Path, default=None, help="장치 설정(기본: <repo>/local.config.yaml)")
     ap.add_argument("--push", action="store_true", help="관문을 다 지나면 공개용 원격에 보낸다")
     ap.add_argument("--no-self", action="store_true", help="공개본 자체 관문을 건너뛴다 — 그러면 보내지 않는다")
@@ -804,9 +956,14 @@ def main() -> int:
                     help="--verify 가 받을 곳(기본: 공개용 원격) — 공개 뒤에는 --push 없이 내보낸 <out>/copy 를 준다")
     a = ap.parse_args()
     repo = a.repo.resolve()
+    if a.clean:                                     # 출력을 지우는 길은 이것 하나다([DD-TM-10]<!--r500991567046-->)
+        return clean(repo, a.clean, load_rules(a.config or repo / "local.config.yaml"))
+    if not a.out:
+        ap.error("--out 이 필요하다(--clean 이 아니면)")
     out = a.out.resolve()
-    if out == repo or repo in out.parents:
-        raise SystemExit("[export_public] --out 은 저장소 «밖» 이어야 한다 — 사본이 작업 트리에 섞인다")
+    if why := check_out_place(repo, out):           # 0 자리를 본다 — 아무것도 만들기 전에(SR-169)
+        raise SystemExit(f"[export_public] --out 이 {why} 다 — 아무것도 만들지 않는다 · "
+                         "저장소 · 작업공간 밖의 빈 폴더(예: 세션 scratchpad)를 준다")
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"[export_public] {out} 가 비어 있지 않다 — 빈 폴더를 준다")
     if a.verify:

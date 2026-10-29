@@ -1701,7 +1701,7 @@ tag: t185390181258
 | feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 43 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 9 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 2 |
-| feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 28 |
+| feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 29 |
 | feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 12 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 13 |
 | feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 72 |
@@ -2085,8 +2085,9 @@ tag: t185390181258
 | phase_182 | `707646838818` |  |  | 수동 | [phase_182.md](../Implementation/skills/doc_procedure/feature_task/phase_182.md) | (파일) | 2 |
 | phase_183 | `146253396407` |  |  | 수동 | [phase_183.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_183.md) | (파일) | 3 |
 | phase_183 | `548642234459` |  |  | 수동 | [phase_183.md](../Implementation/skills/doc_procedure/feature_task/phase_183.md) | (파일) | 2 |
-| phase_183 | `969470849618` |  |  | 수동 | [phase_183.md](../Implementation/documentation_system/doc_rules/feature_task/phase_183.md) | (파일) | 5 |
+| phase_183 | `969470849618` |  |  | 수동 | [phase_183.md](../Implementation/documentation_system/doc_rules/feature_task/phase_183.md) | (파일) | 6 |
 | phase_184 | `132092577132` |  |  | 수동 | [phase_184.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_184.md) | (파일) | 6 |
+| phase_184 | `281220112315` |  |  | 수동 | [phase_184.md](../Implementation/documentation_system/doc_rules/feature_task/phase_184.md) | (파일) | 4 |
 | phase_184 | `857902425538` |  |  | 수동 | [phase_184.md](../Implementation/skills/doc_procedure/feature_task/phase_184.md) | (파일) | 6 |
 | phase_185 | `547809194316` |  |  | 수동 | [phase_185.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_185.md) | (파일) | 3 |
 | phase_185 | `767311718616` |  |  | 수동 | [phase_185.md](../Implementation/skills/doc_procedure/feature_task/phase_185.md) | (파일) | 3 |
@@ -3037,7 +3038,7 @@ tag: t185390181258
 | work_plan | `561733460529` |  |  | 수동 | [work_plan.md](../Works/head_table_marker/work_plan.md) | (파일) | 4 |
 | work_plan | `563552129705` |  |  | 수동 | [work_plan.md](../Works/tag_identifiers/work_plan.md) | (파일) | 11 |
 | work_plan | `563738811718` |  |  | 수동 | [work_plan.md](../Works/doc_code_consistency_fixes/work_plan.md) | (파일) | 5 |
-| work_plan | `566475926770` |  |  | 수동 | [work_plan.md](../Works/doc_split_skill/work_plan.md) | (파일) | 6 |
+| work_plan | `566475926770` |  |  | 수동 | [work_plan.md](../Works/doc_split_skill/work_plan.md) | (파일) | 8 |
 | work_plan | `566559492535` |  |  | 수동 | [work_plan.md](../Works/unitless_numeral/work_plan.md) | (파일) | 0 |
 | work_plan | `567317536179` |  |  | 수동 | [work_plan.md](../Works/phase_status_backlog/work_plan.md) | (파일) | 2 |
 | work_plan | `567606102252` |  |  | 수동 | [work_plan.md](../Works/ref_mark_directive/work_plan.md) | (파일) | 3 |
@@ -3271,7 +3272,7 @@ tag: t185390181258
 | work_task | `249988647849` |  |  | 수동 | [work_task.md](../Works/doc_code_consistency_fixes/work_task.md) | (파일) | 2 |
 | work_task | `262486515078` |  |  | 수동 | [work_task.md](../Works/work_task_foldering/work_task.md) | (파일) | 2 |
 | work_task | `263854335189` |  |  | 수동 | [work_task.md](../Works/principles_template_compression/work_task.md) | (파일) | 1 |
-| work_task | `266676653948` |  |  | 수동 | [work_task.md](../Works/doc_split_skill/work_task.md) | (파일) | 2 |
+| work_task | `266676653948` |  |  | 수동 | [work_task.md](../Works/doc_split_skill/work_task.md) | (파일) | 3 |
 | work_task | `269042396250` |  |  | 수동 | [work_task.md](../Works/scenario_context_required/work_task.md) | (파일) | 2 |
 | work_task | `271180753582` |  |  | 수동 | [work_task.md](../Works/head_table_declaration/work_task.md) | (파일) | 1 |
 | work_task | `274467098001` |  |  | 수동 | [work_task.md](../Works/reform_scope_reversal/work_task.md) | (파일) | 3 |
@@ -3589,6 +3590,7 @@ tag: t185390181258
 | 계획서 §8 D5 | `587517201938` | 계획서 | D5 | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 8. 검사 `D5` — 완료 등재가 «경위»를 가리키지 않는다 | 2 |
 | 관계검사기 | `464105706355` | 관계검사기 |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | 4. 관계 검사기 — 범주 `A+` ·· 이행 | 7 |
 | 규약3층 | `114306707585` | 규약3층 |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 13.3 규약 3층 — 같은 원칙을 왜 세 곳에 두나 | 3 |
+| 꼴고르기 | `360079279269` | 꼴고르기 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 어느 꼴로 나누나 — 진입 파일 경로를 지키는 꼴이 기본이다 | 2 |
 | 끊김따로 | `786231764031` | 끊김따로 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.5 끊김은 «따로» 잰다 — `검사 D25` (2026… | 2 |
 | 나누기절차 | `273417193971` | 나누기절차 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.4 커진 문서를 나누는 절차도 부를 수 있어야 한다 — | 2 |
 | 다중닻 | `553455488876` | 다중닻 |  | 수동 | [052_reference.md](052_reference.md) | 한 줄에 닻이 여럿일 수 있다 — «통과 상태» 다 (이 문… | 0 |
@@ -3693,12 +3695,12 @@ tag: t185390181258
 | 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 27 |
 | 체계 §4.13 | `212867740441` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13 `Project_Task.md` — 프로젝트 전체 | 12 |
 | 체계 §4.13.1 | `498091526149` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 94 |
-| 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 65 |
+| 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 66 |
 | 체계 §4.13.3 | `781179298565` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.3 `feature_task` 를 Phase 별로 … | 40 |
 | 체계 §4.14 | `358220900784` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.14 `task` 문서의 3층 구조 | 50 |
 | 체계 §4.14.1 | `402119987912` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.14.1 세 층을 오갈 때 | 13 |
 | 체계 §4.14.2 | `183608548257` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.14.2 흡수된 module 이 있을 때 — `modul… | 49 |
-| 체계 §4.15 | `684398677296` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 108 |
+| 체계 §4.15 | `684398677296` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 113 |
 | 체계 §4.2 | `567375572245` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.2 OCD — Operation Concept Descr… | 30 |
 | 체계 §4.3 | `792946692768` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.3 SyRS — System Requirement Spe… | 35 |
 | 체계 §4.3.1 | `153137256415` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.3.1 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 28 |
@@ -3743,7 +3745,7 @@ tag: t185390181258
 | 체계 §5.6.1 | `337233200915` | 체계 |  | 자동 | [051_checks.md](051_checks.md) | 5.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 62 |
 | 체계 §5.7 | `329403770371` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7 네이밍 | 9 |
 | 체계 §5.7.1 | `674405830696` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.1 파일명은 영문으로 쓴다 (v8.1) | 27 |
-| 체계 §5.7.2 | `443776816272` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 17 |
+| 체계 §5.7.2 | `443776816272` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 19 |
 | 체계 §5.8 | `441713911741` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.8 가독성 | 0 |
 | 체계 §5.9 | `333758366061` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 151 |
 | 체계 §6 | `694602488538` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6. 수명주기 — 3분류로 단순화 | 63 |

@@ -10,8 +10,8 @@ tag: t266676653948
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 4 체계 — 꼴 판정 한 줄 |
-| **다음 작업** | 5 skill · 검증 도구 · 시험 |
+| **현재 단계** | 5 skill · 검증 도구 · 시험 |
+| **다음 작업** | 5b 신선도 검사기 |
 | **차단 요소** | 없음 |
 | **계획** | [계획서](work_plan.md)<!--r566475926770--> |
 
@@ -31,7 +31,9 @@ tag: t266676653948
   - `SR-163` 을 받을 자리가 신선도 검사기임을 알아 계획서에 결정 8 · 조율표 E 를 더했다(2026-10-29)
   - `030_SDD_skills` §5.4 절차 · §5.4.1 확인 도구(`DD-SK-01` · 접두 `SK` 신설) · `040_relation` §4.4 옆 폴더(`DD-RM-64`) · `SDD_Top` §3 접점 5 · `Traceability.md` §4.2 세 줄
   - 남긴 신호 — `검사 D25`(`DD-SK-01` · `DD-RM-64` 를 받는 구현이 없다)는 5 · 5b 단계, `doc_procedure` 계획서의 STALE 은 5단계, `relation_checkers` 계획서의 STALE 은 5b 단계가 `implements` 를 더하며 판정한다. 호출 지도의 STALE 둘은 그대로 6단계
-- [ ] **4. 체계** — [체계 §4.15]<!--r684398677296--> 꼴 판정 한 줄(`doc_rules` Phase)
+- [x] **4. 체계** — [체계 §4.15]<!--r684398677296--> 꼴 판정 한 줄(`doc_rules` Phase) (2026-10-29)
+  - [Phase 184](../../Implementation/documentation_system/doc_rules/feature_task/phase_184.md)<!--r281220112315--> — «경로» 행에 꼴 둘 · 새 소절 «어느 꼴로 나누나»(짝 폴더가 기본 — 용어 요약표에 이미 있던 낱말). Phase 는 열어 두고 판과 함께 8단계에서 닫는다
+  - 판정한 STALE 둘 — `templates.md` 와 `033_absorb` 는 바뀐 `§4.15` 를 쓰지 않아 고칠 것이 없다(찍었다)
 - [ ] **5. skill · 검증 도구 · 시험**(`doc_procedure` Phase)
 - [ ] **5b. 신선도 검사기** — 진입 파일의 옆 폴더를 근거에 붙인다 · 시험 · 붙은 쌍 등록(`relation_checkers` Phase)
 - [ ] **6. 잇기** — `doc-work` · `doc-place` · 호출 지도 · `doc_procedure` 계획서의 대상 · `source:`

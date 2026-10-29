@@ -64,7 +64,7 @@ tag: t566475926770
 | Phase | 무엇 | 자리 |
 |-------|------|------|
 | A | 사슬 — `OCD` 새 시나리오 · `SyRS` 판정 · `030_SDD_skills` | 여기(이 폴더) |
-| B | [체계 §4.15]<!--r684398677296--> 꼴 판정 한 줄 · 판 | [`doc_rules`](../../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — Phase 는 그 단계에 연다 |
+| B | [체계 §4.15]<!--r684398677296--> 꼴 판정 한 줄 · 판 | [`doc_rules`](../../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — [Phase 184](../../Implementation/documentation_system/doc_rules/feature_task/phase_184.md)<!--r281220112315--> |
 | C | skill `doc-split` · 검증 도구 · 시험 · 잇는 줄 | [`doc_procedure`](../../Implementation/skills/doc_procedure/feature_plan.md)<!--r682138365086--> — Phase 는 그 단계에 연다 |
 | E | 신선도 검사기 — 진입 파일의 옆 폴더를 근거에 붙인다 · 시험 | [`relation_checkers`](../../Implementation/rule_monitoring/relation_checkers/feature_plan.md)<!--r391690730822--> — Phase 는 그 단계에 연다 |
 | D | 실연 — `OCD` 사본 | 여기(이 폴더) |

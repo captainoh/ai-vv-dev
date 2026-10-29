@@ -30,6 +30,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | 새 public 저장소로 공개한다 — 정리한 이력째 · 구조 낱말 병기 · 본문 언어 설정 · 비밀 등급 폴더 | 차례 19 공개 전 검증 — 0 ~ 3 끝 · 스테이징 다시 세움 끝(`b8d28d03` · `--verify` 통과) · 차례 19 끝(Mac 회차 2차 통과) — 스테이징 `80cf7ec5`(비공개) · 차례 20 공개 전환은 사용자 보류(2026-10-28) · tag `v8.263`(판이 `v8.264` 로 올라 전환 때 다시 묻는다) · 사이트 로컬 게재 끝(그쪽 PR #28 은 사용자가 합친다) · 전환 릴리스는 등급 A — Mac 회차 먼저(`32a65b80`) · 다음 사이트 · Mac 회차 | [진척](Works/public_release/work_task.md)<!--r917204758454--> |
+| 내보내기 출력에만 남는 것을 없앤다(`Q-330`) | 1 `OCD` 승인 · 2 `SyRS` 차례 | [public_export Phase 10](Implementation/deploy/public_export/feature_task/phase_10.md)<!--r735683194208--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

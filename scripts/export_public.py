@@ -7,12 +7,14 @@
 🔴 작업 저장소는 건드리지 않는다(SR-147) — 사본을 떠서 그 사본만 고친다.
 🔴 정리 규칙의 값(주소 · 경로)은 장치 설정에만 둔다 — 값 자체가 개인 정보다.
 
-하는 것: [SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 7 — 사본 · 정리 · 대응표 · 관문 넷 · 공개 전 검토 · 이어짐 · 보내기.
+하는 것: [SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 8 — 사본 · 정리 · 대응표 · 관문 넷 · 공개 전 검토 · 이어짐 · 보내기 · 걷기.
+출력에만 남기지 않는다([DD-TM-09]<!--r476096065390-->) — 보낸 기록 표 · 규칙 사본 · 정리 전 지문 견주기 · 끝의 걷기.
 1겹 검증(`--verify`)은 스테이징 원격이 선 뒤 Phase 6 이 채운다.
 
 사용
   python scripts/export_public.py --out <저장소 밖 빈 폴더>                 # 관문까지 — 보내지 않는다
   python scripts/export_public.py --out <폴더> --no-self                    # 공개본 자체 관문을 건너뛴다(빠르다 · 보내지 못한다)
+  python scripts/export_public.py --out <폴더> --keep                       # 규칙 파일 · 기준 사본을 출력에 남긴다(진단할 때만)
   python scripts/export_public.py --out <폴더> --repo <작업 저장소> --config <local.config.yaml>
 """
 from __future__ import annotations
@@ -25,6 +27,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -40,6 +44,9 @@ WORK_DIR = "work"                  # 출력 폴더 안의 규칙 파일 자리 �
 COMMIT_MAP = "commit_map.tsv"      # 대응표 — 열 둘(옛 SHA · 새 SHA)
 REF = "main"                       # 내보내는 ref 는 하나다([SDD_deploy §14.1]<!--r505962367531--> 의 1)
 ZERO = "0" * 40                    # 정리 도구가 «지운 커밋» 에 적는 값
+# 출력 «밖» 에 남기는 자리([DD-TM-09]<!--r476096065390-->) — 출력은 언제 지워도 잃는 것이 없어야 한다
+PUSH_LOG = f"{DOCS}/{SECRET_DIR}/level_2/public_export/pushes.tsv"   # 보낸 기록 표 — «커밋 · 안 냄»
+RULES_COPY_DIR = f"{DOCS}/{SECRET_DIR}/level_1/public_export"        # 보낸 판의 규칙 사본 — «커밋 안 함» · 이 장치에만
 
 
 @dataclass
@@ -149,6 +156,14 @@ def _expressions(rules: Rules) -> str:
     return "\n".join(lines) + "\n"
 
 
+def rules_fingerprint(rules: Rules) -> str:
+    """규칙 지문 — 메일 대응 · 치환 규칙 두 파일을 그 차례로 이은 SHA-256([DD-TM-09]<!--r476096065390-->).
+
+    뺄 경로는 넣지 않는다 — 작업 저장소의 정책이 정하므로 장치 설정이 아니다. 원격 · 검사기 경로도 정리를 바꾸지 않는다.
+    """
+    return hashlib.sha256((_mailmap(rules) + _expressions(rules)).encode("utf-8")).hexdigest()
+
+
 def _write_commit_map(copy: Path, dest: Path) -> None:
     """정리 도구가 남긴 `.git/filter-repo/commit-map` → 대응표(옛 SHA 순 · 탭 둘)."""
     src = copy / ".git" / "filter-repo" / "commit-map"
@@ -158,6 +173,15 @@ def _write_commit_map(copy: Path, dest: Path) -> None:
         if new != ZERO:
             rows.append((old, new))
     _write(dest, "".join(f"{o}\t{n}\n" for o, n in sorted(rows)))
+
+
+def origin_map(commit_map: Path) -> dict[str, str]:
+    """대응표를 뒤집는다 — 사본 커밋 → 원본(작업 저장소) 커밋.
+
+    🔴 사본 커밋은 정리 규칙이 바뀌면 다시 나오지 않는다 — 기록에는 원본을 함께 적는다(SR-164).
+    """
+    rows = (ln.split("\t") for ln in commit_map.read_bytes().decode("utf-8").splitlines() if ln.strip())
+    return {new: old for old, new in rows}
 
 
 def export_copy(repo: Path, out: Path, rules: Rules) -> Export:
@@ -376,6 +400,84 @@ def push_public(copy: Path, commit_map: Path, rules: Rules) -> str:
     return head
 
 
+# ── 출력에만 남기지 않는다 — 보낸 기록 · 규칙 사본 · 걷기 ([DD-TM-09]<!--r476096065390-->) ──────────────
+PUSH_LOG_HEAD = "date\tpublic_main\tsource_main\trules_fp"
+SWEPT = (f"{WORK_DIR}/mailmap", f"{WORK_DIR}/expressions", BASELINE_DIR)   # 규칙 값 · 정리하지 않은 clone
+
+
+def last_push(repo: Path) -> dict[str, str] | None:
+    """보낸 기록 표의 마지막 줄 — 날짜 · 공개 main · 원본 main · 규칙 지문. 보낸 적이 없으면 None."""
+    p = repo / PUSH_LOG
+    if not p.is_file():
+        return None
+    rows = [ln.split("\t") for ln in p.read_bytes().decode("utf-8").splitlines()[1:] if ln.strip()]
+    return dict(zip(("date", "public", "source", "fp"), rows[-1])) if rows else None
+
+
+def rules_notice(repo: Path, fingerprint: str) -> str | None:
+    """정리 «전» 에 견준다 — 마지막으로 보낸 판과 규칙이 다르면 알릴 말, 같거나 보낸 적이 없으면 None(SR-166).
+
+    🔴 멈추지 않는다 — 규칙을 일부러 바꾼 내보내기도 있다. 멈추는 것은 이어짐 확인이다.
+    """
+    last = last_push(repo)
+    if not last or last["fp"] == fingerprint:
+        return None
+    return (f"[export_public] 정리 규칙이 마지막 보내기({last['date']} · main {last['public'][:8]})와 다르다 — "
+            f"앞선 공개본 위에 이어지지 않으면 이어짐 확인이 멈춘다 · 그 판의 규칙은 {RULES_COPY_DIR}/ 에 있다")
+
+
+def record_push(repo: Path, public: str, source: str, fingerprint: str, rules: Rules,
+                today: str | None = None) -> Path | None:
+    """보낸 기록 표에 한 줄을 더하고, 규칙이 마지막 줄과 다르면(첫 보내기 포함) 규칙 사본을 남긴다(SR-164 · SR-165).
+
+    🔴 작업 트리의 비밀 등급 폴더에만 쓴다 — 커밋은 사람이 한다(검토 보고서와 같다).
+    🔴 사본은 판마다 폴더 하나다 — 앞선 판의 규칙도 그 판의 공개본을 다시 만들 근거라 덮지 않는다.
+    """
+    today = today or date.today().isoformat()
+    last = last_push(repo)
+    log = repo / PUSH_LOG
+    log.parent.mkdir(parents=True, exist_ok=True)
+    head = "" if log.is_file() else PUSH_LOG_HEAD + "\n"
+    with log.open("ab") as f:
+        f.write((head + f"{today}\t{public}\t{source}\t{fingerprint}\n").encode("utf-8"))
+    if last and last["fp"] == fingerprint:
+        return None
+    dest = repo / RULES_COPY_DIR / f"{today}_{public[:8]}"
+    dest.mkdir(parents=True, exist_ok=True)
+    _write(dest / "mailmap", _mailmap(rules))
+    _write(dest / "expressions", _expressions(rules))
+    return dest
+
+
+def _rmtree(path: Path) -> None:
+    """git 이 읽기 전용으로 둔 객체 파일까지 지운다 — Python 3.12 부터 `onerror` 가 `onexc` 로 바뀌었다."""
+    def force(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=force)
+    else:
+        shutil.rmtree(path, onerror=force)
+
+
+def sweep(out: Path) -> list[str]:
+    """출력의 규칙 파일과 기준 사본을 지운다 — 관문 결과와 무관하다(SR-167).
+
+    정리한 사본 · 대응표 · 관문 보고서는 남긴다 — 실패 진단에 쓴다.
+    """
+    gone = []
+    for rel in SWEPT:
+        p = out / rel
+        if p.is_dir():
+            _rmtree(p)
+        elif p.exists():
+            p.unlink()
+        else:
+            continue
+        gone.append(rel)
+    return gone
+
+
 # ── 공개 전 검토 ([DD-TM-08]<!--r461320478885-->) — 도구가 후보를 고르고 · AI 가 읽고 · 사람이 판정한다 ──────
 REVIEW_DIR = f"{DOCS}/{SECRET_DIR}/level_2/public_review"   # 이 저장소의 «커밋 · 안 냄» 등급 — 공개본에 실리지 않는다
 REVIEW_RULES = "rules.yaml"
@@ -396,7 +498,7 @@ class ReviewRules:
 class Candidate:
     hash: str      # 판정의 열쇠 — 내용 해시
     body: str      # 더한 줄(앞뒤 공백을 걷은 글자)
-    where: str     # 처음 본 자리 — `경로:줄 @커밋8`
+    where: str     # 처음 본 자리 — `경로:줄 @커밋8` · 원본을 알면 ` (원본 커밋8)` 을 덧붙인다(SR-164)
     rule: str      # 걸린 규칙
 
 
@@ -412,18 +514,21 @@ def content_hash(body: str) -> str:
     return hashlib.sha256(body.strip().encode("utf-8")).hexdigest()[:16]
 
 
-def added_lines(copy: Path, since: str | None = None) -> dict[str, tuple[str, str]]:
+def added_lines(copy: Path, since: str | None = None,
+                origins: dict[str, str] | None = None) -> dict[str, tuple[str, str]]:
     """범위 안 커밋들의 «더한 줄» — 내용 해시 → (글자, 처음 본 자리). 오래된 커밋부터 본다.
 
     🔴 끝 상태가 아니라 커밋마다 더한 줄을 본다 — 중간 커밋에서 지운 것도 이력에는 남는다(SR-149).
+    `origins`(사본 → 원본 커밋)를 주면 자리에 원본 커밋을 덧붙인다 — 출력이 사라져도 풀린다(SR-164).
     """
     rng = f"{since}..{REF}" if since else REF
     out = _git("log", "-p", "--reverse", "--no-color", "--format=@@@COMMIT %H", rng, cwd=copy)
     seen: dict[str, tuple[str, str]] = {}
-    commit, path, n, in_hunk = "", None, 0, False
+    commit, path, n, in_hunk, at = "", None, 0, False, ""
     for line in out.split("\n"):
         if line.startswith("@@@COMMIT "):
-            commit, in_hunk = line[10:18], False
+            commit, in_hunk = line[10:].strip(), False
+            at = f"@{commit[:8]}" + (f" (원본 {origins[commit][:8]})" if origins and commit in origins else "")
         elif line.startswith("diff --git "):
             path, in_hunk = None, False
         elif not in_hunk:
@@ -436,18 +541,19 @@ def added_lines(copy: Path, since: str | None = None) -> dict[str, tuple[str, st
         elif line.startswith("+"):
             body = line[1:].strip()
             if body and path:
-                seen.setdefault(content_hash(body), (body, f"{path}:{n} @{commit}"))
+                seen.setdefault(content_hash(body), (body, f"{path}:{n} {at}"))
             n += 1
         elif line.startswith(" "):
             n += 1                                   # 앞뒤 맥락 줄 — 줄 번호만 센다
     return seen
 
 
-def review_candidates(copy: Path, rules: ReviewRules, since: str | None = None) -> list[Candidate]:
+def review_candidates(copy: Path, rules: ReviewRules, since: str | None = None,
+                      origins: dict[str, str] | None = None) -> list[Candidate]:
     """더한 줄에 검토 규칙을 건다 — 처음 본 차례대로."""
     pats = [(name, re.compile(rx, re.I)) for name, rx in rules.patterns]
     out = []
-    for h, (body, where) in added_lines(copy, since).items():
+    for h, (body, where) in added_lines(copy, since, origins).items():
         low = body.lower()
         rule = next((w for w in rules.words if w.lower() in low), None) \
             or next((name for name, p in pats if p.search(body)), None)
@@ -515,7 +621,8 @@ def write_report(review_dir: Path, cands: list[Candidate], today: str) -> Path:
     return path
 
 
-def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: str | None = None) -> Gate:
+def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: str | None = None,
+                origins: dict[str, str] | None = None) -> Gate:
     """판정이 빈 후보가 있거나 «옮긴다» 가 사본에 남아 있으면 실패한다 — 그 전에는 보내지 않는다.
 
     🔴 규칙이 없으면 실패다 — 못 돈 검토를 통과로 치지 않는다.
@@ -526,7 +633,7 @@ def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: s
         return Gate("공개 전 검토", False, f"검토 규칙이 없다 — {rules_path}")
     today = today or date.today().isoformat()
     verdicts = harvest_verdicts(review_dir, today)
-    cands = review_candidates(copy, load_review_rules(rules_path), since)
+    cands = review_candidates(copy, load_review_rules(rules_path), since, origins)
     pending = [c for c in cands if c.hash not in verdicts]
     if pending:
         listed = {h for r in review_dir.glob("*_report.md") for h, _, _ in _report_entries(r)}
@@ -689,6 +796,8 @@ def main() -> int:
     ap.add_argument("--config", type=Path, default=None, help="장치 설정(기본: <repo>/local.config.yaml)")
     ap.add_argument("--push", action="store_true", help="관문을 다 지나면 공개용 원격에 보낸다")
     ap.add_argument("--no-self", action="store_true", help="공개본 자체 관문을 건너뛴다 — 그러면 보내지 않는다")
+    ap.add_argument("--keep", action="store_true",
+                    help="끝에 규칙 파일 · 기준 사본을 지우지 않는다 — 진단할 때만(값이 개인 정보다)")
     ap.add_argument("--verify", action="store_true",
                     help="내보내지 않고 1겹 검증만 — 받은 그대로를 가짜 홈 · 빈 가상환경에서 설치 · 적용 · 검사 · 시험")
     ap.add_argument("--source", default=None,
@@ -710,6 +819,22 @@ def main() -> int:
     if dirty.strip():
         print("[export_public] 작업 트리의 미커밋 변경은 사본에 담기지 않는다 — 커밋된 main 만 나간다")
     rules = load_rules(a.config or repo / "local.config.yaml")
+    fp = rules_fingerprint(rules)
+    notice = rules_notice(repo, fp)                 # 정리 «전» 에 알린다 — 멈추지 않는다(SR-166)
+    if notice:
+        print(notice)
+    try:
+        return _export(a, repo, out, rules, fp)
+    finally:
+        # 8 걷는다 — 어느 단에서 끝났든(관문 실패 · 예외 포함) 규칙 파일과 기준 사본을 지운다(SR-167)
+        if a.keep:
+            print(f"[export_public] --keep — 규칙 파일 · 기준 사본을 {out} 에 남겼다 · 진단이 끝나면 지운다")
+        elif gone := sweep(out):
+            print(f"[export_public] 출력에서 걷었다 — {' · '.join(gone)}")
+
+
+def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str) -> int:
+    """[SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 7 — 8(걷기)은 main 이 붙인다."""
     r = export_copy(repo, out, rules)
     n = _git("rev-list", "--count", REF, cwd=r.copy).strip()
     print(f"[export_public] 사본 {r.copy} · 커밋 {n} · 뺀 경로 {len(r.excluded)} · 대응표 {r.commit_map}")
@@ -722,7 +847,8 @@ def main() -> int:
         # 검토 범위는 앞선 공개본 «뒤» 다 — 정리가 결정적이라 그 끝이 새 사본에 같은 SHA 로 있다([DD-TM-08]<!--r461320478885-->)
         if _git_ok(r.copy, "rev-parse", "--verify", f"refs/remotes/public/{REF}"):
             since = _git("rev-parse", f"refs/remotes/public/{REF}", cwd=r.copy).strip()
-    gates.append(gate_review(r.copy, repo / REVIEW_DIR, since))
+    origins = origin_map(r.commit_map)              # 자리 · 보내기 결과에 원본 커밋을 함께 적는다(SR-164)
+    gates.append(gate_review(r.copy, repo / REVIEW_DIR, since, origins=origins))
     for g in gates:
         print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
     if not all(g.ok for g in gates):
@@ -735,7 +861,11 @@ def main() -> int:
         print("[export_public] 장치 설정에 공개용 원격(public_export.remote)이 없다 — 보내지 않는다")
         return 1
     head = push_public(r.copy, r.commit_map, rules)
-    print(f"[export_public] 보냈다 — main {head[:8]} · history-map 에 대응표")
+    source = origins.get(head, "")
+    print(f"[export_public] 보냈다 — main {head[:8]} (원본 {source[:8]}) · history-map 에 대응표")
+    copied = record_push(repo, head, source, fp, rules)
+    print(f"[export_public] 보낸 기록 {PUSH_LOG} 에 한 줄을 더했다 — 커밋한다"
+          + (f" · 규칙이 바뀐 판이라 사본을 {copied} 에 남겼다" if copied else ""))
     return 0
 
 

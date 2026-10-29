@@ -450,6 +450,159 @@ class TestPublicReview(unittest.TestCase):
         self.assertFalse(g.ok)
         self.assertIn("옮긴다", g.detail)
 
+    def test_location_carries_source_commit(self):
+        """자리에 원본 커밋을 함께 적는다 — 출력이 사라져도 작업 저장소에서 풀린다(SR-164)."""
+        origins = E.origin_map(self.r.commit_map)
+        rules = E.load_review_rules(self.review_dir("rv_o") / "rules.yaml")
+        cands = E.review_candidates(self.r.copy, rules, origins=origins)
+        self.assertTrue(cands)
+        for c in cands:
+            m = re.fullmatch(r"\S+:\d+ @([0-9a-f]{8}) \(원본 ([0-9a-f]{8})\)", c.where)
+            self.assertTrue(m, c.where)
+            self.assertTrue(_git_ok(self.repo, "cat-file", "-e", m.group(2) + "^{commit}"),
+                            f"원본 커밋이 작업 저장소에 없다: {c.where}")
+        d = self.review_dir("rv_og")
+        E.gate_review(self.r.copy, d, today="2026-10-29", origins=origins)
+        self.assertIn("(원본 ", next(d.glob("*_report.md")).read_text(encoding="utf-8"))
+
+
+CONFIG = {"public_export": {"noreply": NOREPLY, "name": NAME, "emails": [EMAIL_A, EMAIL_B],
+                            "replace": [list(p) for p in REPLACE]}}
+
+
+class TestKeepNothingOnlyInOutput(unittest.TestCase):
+    """출력에만 남기지 않는다 ([DD-TM-09]<!--r476096065390-->) — 보낸 기록 · 규칙 사본 · 지문 · 걷기.
+
+    요구: SR-164 · SR-165 · SR-166 · SR-167
+    """
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="export_records_"))
+
+    def tearDown(self):
+        _rmtree(self.tmp)
+
+    def _main(self, repo: Path, out: Path, *extra: str) -> tuple[int, str]:
+        import io
+        from contextlib import redirect_stdout
+        import yaml
+        cfg = self.tmp / "local.config.yaml"
+        cfg.write_bytes(yaml.safe_dump(CONFIG, allow_unicode=True).encode("utf-8"))
+        argv = ["export_public.py", "--repo", str(repo), "--out", str(out), "--config", str(cfg),
+                "--no-self", *extra]
+        buf = io.StringIO()
+        with unittest.mock.patch.object(sys, "argv", argv), redirect_stdout(buf):
+            code = E.main()
+        return code, buf.getvalue()
+
+    # ── 규칙 지문 (SR-166) ─────────────────────────────────────────────
+    def test_fingerprint_follows_cleaning_rules_only(self):
+        fp = E.rules_fingerprint(RULES)
+        self.assertRegex(fp, r"^[0-9a-f]{64}$")
+        same = E.Rules(noreply=NOREPLY, emails=[EMAIL_A, EMAIL_B], replace=list(REPLACE), name=NAME)
+        self.assertEqual(fp, E.rules_fingerprint(same))
+        self.assertNotEqual(fp, E.rules_fingerprint(
+            E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("안내", "소개")], name=NAME)))
+        self.assertNotEqual(fp, E.rules_fingerprint(
+            E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE, name="Other")))
+        # 원격 · 검사기 경로는 정리 결과를 바꾸지 않는다 — 지문에 들지 않는다
+        self.assertEqual(fp, E.rules_fingerprint(
+            E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE, name=NAME, remote="x", gitleaks="y")))
+
+    def test_notice_only_when_rules_differ_from_last_push(self):
+        repo = self.tmp / "w"
+        repo.mkdir()
+        fp = E.rules_fingerprint(RULES)
+        self.assertIsNone(E.rules_notice(repo, fp), "보낸 적이 없으면 견줄 것이 없다")
+        E.record_push(repo, "a" * 40, "b" * 40, fp, RULES, today="2026-10-29")
+        self.assertIsNone(E.rules_notice(repo, fp))
+        msg = E.rules_notice(repo, "0" * 64)
+        self.assertIn("aaaaaaaa", msg)
+        self.assertIn("2026-10-29", msg)
+
+    # ── 보낸 기록 · 규칙 사본 (SR-164 · SR-165) ─────────────────────────────
+    def test_record_push_adds_row_and_copies_rules_only_when_changed(self):
+        repo = self.tmp / "w"
+        repo.mkdir()
+        fp = E.rules_fingerprint(RULES)
+        d1 = E.record_push(repo, "a" * 40, "b" * 40, fp, RULES, today="2026-10-29")
+        rows = (repo / E.PUSH_LOG).read_bytes().decode("utf-8").splitlines()
+        self.assertEqual(rows, ["date\tpublic_main\tsource_main\trules_fp",
+                                f"2026-10-29\t{'a' * 40}\t{'b' * 40}\t{fp}"])
+        self.assertEqual(d1, repo / E.RULES_COPY_DIR / "2026-10-29_aaaaaaaa", "첫 보내기는 사본을 남긴다")
+        self.assertEqual((d1 / "mailmap").read_bytes().decode("utf-8"), E._mailmap(RULES))
+        self.assertEqual((d1 / "expressions").read_bytes().decode("utf-8"), E._expressions(RULES))
+        # 같은 규칙 — 줄만 더하고 사본은 만들지 않는다
+        self.assertIsNone(E.record_push(repo, "c" * 40, "d" * 40, fp, RULES, today="2026-10-30"))
+        # 규칙이 바뀌면 판마다 새 폴더 — 앞 판은 덮지 않는다
+        changed = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("안내", "소개")], name=NAME)
+        d3 = E.record_push(repo, "e" * 40, "f" * 40, E.rules_fingerprint(changed), changed, today="2026-10-31")
+        self.assertEqual(d3, repo / E.RULES_COPY_DIR / "2026-10-31_eeeeeeee")
+        self.assertEqual((d1 / "expressions").read_bytes().decode("utf-8"), E._expressions(RULES))
+        self.assertEqual(len((repo / E.PUSH_LOG).read_bytes().decode("utf-8").splitlines()), 4)
+
+    def test_rule_copies_are_ignored_and_push_log_is_not(self):
+        """규칙 사본은 이 저장소가 추적하지 않고(값이 개인 정보) · 보낸 기록 표는 추적한다(장치 사이로 잇는다)."""
+        root = E.HERE.parent
+        probe = f"{E.RULES_COPY_DIR}/2026-10-29_aaaaaaaa/mailmap"
+        self.assertEqual(subprocess.run(["git", "check-ignore", "-q", probe], cwd=str(root)).returncode, 0)
+        self.assertEqual(subprocess.run(["git", "check-ignore", "-q", E.PUSH_LOG], cwd=str(root)).returncode, 1)
+
+    @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+    def test_origin_map_resolves_the_pushed_head_in_the_work_repo(self):
+        repo = self.tmp / "w"
+        make_repo(repo)
+        r = E.export_copy(repo, self.tmp / "out", RULES)
+        head = _git(r.copy, "rev-parse", "main").strip()
+        self.assertEqual(E.origin_map(r.commit_map)[head], _git(repo, "rev-parse", "main").strip())
+
+    # ── 중간물 걷기 (SR-167) ───────────────────────────────────────────
+    def test_sweep_removes_rule_files_and_baseline_only(self):
+        out = self.tmp / "out"
+        rels = ("work/mailmap", "work/expressions", "work/paths", "work/gitleaks.json", "work/self_check.txt",
+                "copy/README.md", "commit_map.tsv", "baseline/repo/.git/objects/ab/cd")
+        for rel in rels:
+            _write(out, rel, "x")
+        os.chmod(out / "baseline/repo/.git/objects/ab/cd", stat.S_IREAD)   # git 이 읽기 전용으로 둔 객체
+        E.sweep(out)
+        for gone in ("work/mailmap", "work/expressions", "baseline"):
+            self.assertFalse((out / gone).exists(), gone)
+        for kept in ("work/paths", "work/gitleaks.json", "work/self_check.txt", "copy/README.md", "commit_map.tsv"):
+            self.assertTrue((out / kept).exists(), kept)
+
+    @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+    def test_stopped_export_leaves_no_rule_files_unless_kept(self):
+        repo = self.tmp / "w"
+        make_repo(repo)
+        code, _ = self._main(repo, self.tmp / "o1")       # 검사기 경로가 없어 비밀값 관문에서 멈춘다
+        self.assertEqual(code, 1)
+        self.assertFalse((self.tmp / "o1" / E.WORK_DIR / "mailmap").exists())
+        self.assertFalse((self.tmp / "o1" / E.WORK_DIR / "expressions").exists())
+        self.assertTrue((self.tmp / "o1" / E.COPY_DIR).is_dir(), "정리한 사본은 진단에 쓴다 — 남긴다")
+        code, text = self._main(repo, self.tmp / "o2", "--keep")
+        self.assertEqual(code, 1)
+        self.assertTrue((self.tmp / "o2" / E.WORK_DIR / "mailmap").is_file())
+        self.assertIn("남겼다", text)
+
+    @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+    def test_sweep_runs_even_when_a_step_raises(self):
+        repo = self.tmp / "w"
+        make_repo(repo)
+        with unittest.mock.patch.object(E, "gate_anchors", side_effect=RuntimeError("boom")):
+            with self.assertRaises(RuntimeError):
+                self._main(repo, self.tmp / "o")
+        self.assertFalse((self.tmp / "o" / E.WORK_DIR / "mailmap").exists())
+
+    @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+    def test_rule_change_is_reported_before_cleaning(self):
+        repo = self.tmp / "w"
+        make_repo(repo)
+        E.record_push(repo, "a" * 40, "b" * 40, "0" * 64, RULES, today="2026-10-29")   # 작업 트리에서 읽는다
+        _, text = self._main(repo, self.tmp / "o")
+        self.assertIn("정리 규칙이 마지막 보내기", text)
+        self.assertLess(text.index("정리 규칙이 마지막 보내기"), text.index("[export_public] 사본"),
+                        "정리 «전» 에 알려야 한다")
+
 
 class TestCompareSelfChecks(unittest.TestCase):
     """공개본 자체 관문의 «상대 비교» — 정리가 늘린 줄만 센다(설계 [SDD_deploy §14.5]<!--r278285981390-->)."""

@@ -11,8 +11,8 @@ tag: t429605739808
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r472157251414--> — 정한 것 · 조율표 · 차례 |
-| **현재 단계** | 2 사슬 층 승인 · 커밋 → **3 규격 · 4 skill · 작업 원칙 진행 중** |
-| **다음 작업** | 배포 앞에서 멈춤 · 보고 |
+| **현재 단계** | 3 · 4 끝(push 전) → **배포 앞에서 멈춤** · 조정자 검토 대기 |
+| **다음 작업** | 승인 뒤 `bootstrap_profile` · 바이트 실측 · fetch 뒤 push · `Q-337` 닫기 |
 | **차단 요소** | 없음 |
 | **작성자** | Claude Opus 5.5 |
 
@@ -41,7 +41,11 @@ tag: t429605739808
 - [x] 판 `v8.270` — 변경로그 · 설정 열쇠 · 본문 표기 · 생성기 · 이행표 칸(«고칠 파일은 없다») · [`doc_rules` Phase 186](../../Implementation/documentation_system/doc_rules/feature_task/phase_186.md)<!--r311213127511-->
 - [x] 판마다 한 커밋 · push 하지 않음(배포 앞 검토 뒤)
 
-## 4 skill · 작업 원칙 ⬜ (Phase B · A)
+## 4 skill · 작업 원칙 ✅ (2026-10-29 · Phase B · A)
+
+- [x] `doc-work §1.8` 한 행 · `doc-coordinate` 지시서 · 확인 절 한 줄씩([`doc_procedure` Phase 232](../../Implementation/skills/doc_procedure/feature_task/phase_232.md)<!--r387532779704-->)
+- [x] 템플릿 [WP-33]<!--r185317467834--> 셋째 항목 «(없으면 결과 커밋 메시지 끝에 원문 인용)» · WP-3.11 형식 줄 «(조정 기록의 원문 인용은 예외 — WP-33)» · 템플릿 변경이력 — 늘어난 몫 108 바이트(작업공간 `CLAUDE.md` 예상 약 22,163 · `GEMINI.md` 약 22,753)
+- [x] 한 커밋 · push 하지 않음 · `bootstrap_profile` 은 배포 걸음
 
 ## 5 배포 앞 멈춤 ⬜
 

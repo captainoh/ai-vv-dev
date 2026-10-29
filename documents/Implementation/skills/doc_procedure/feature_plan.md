@@ -154,6 +154,8 @@ skills/
 
 ## 변경이력
 
+- **2026-10-29 (9차)** — [Phase 231](feature_task/phase_231.md)<!--r722108998039--> 을 닫았다 — 조정자 승인(사용자가 이 작업에 한해 맡김) 뒤 `247d7ca8` · `Q-336` 은 완료 638 이 승계했다.
+
 - **2026-10-29 (8차)** — [Phase 231](feature_task/phase_231.md)<!--r722108998039--> 을 열었다 — 스킬 층 설계의 «실재하는 Feature» 표를 걷고 대응을 각 Feature 계획서의 `상위` 행으로 넘긴다(`Q-336`). 이 계획서 `상위` 행에 「문서 절차」 를 더했다.
 
 - **2026-10-29 (7차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> 을 닫았다 — `doc-coordinate` 와 `doc-work §1.8` 이 배포됐다(`sync_all` · push). 조율: [multi_session_coordination 결과 보고](../../../Works/multi_session_coordination/walkthrough.md)<!--r128612118910-->

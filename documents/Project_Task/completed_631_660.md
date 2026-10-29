@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 638 | 2026-10-29 | [스킬 층 설계의 «실재하는 Feature» 표를 걷고 대응을 Feature 계획서의 상위 행으로 넘겼다](completed_631_660/entry_2026-10-29_skills_feature_table.md)<!--r578092687103--> | — |
 | 637 | 2026-10-29 | [사람 · 조정자 · 작업자 구성을 문서 체계 기반 작업 방식으로 세웠다](completed_631_660/entry_2026-10-29_multi_session_coordination.md)<!--r665655135049--> | — |
 | 636 | 2026-10-29 | [내보내기 출력의 기본 자리를 장치 설정의 고정 폴더로 바꿨다](completed_631_660/entry_2026-10-29_export_default_out_root.md)<!--r426240131791--> | — |
 | 635 | 2026-10-29 | [앞선 내보내기 출력 29개를 보존할 것을 옮긴 뒤 지웠다](completed_631_660/entry_2026-10-29_old_outputs_cleaned.md)<!--r535927462741--> | — |

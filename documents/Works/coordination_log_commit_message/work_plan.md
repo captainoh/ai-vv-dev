@@ -45,7 +45,7 @@ tag: t472157251414
 |:-:|---|---|
 | A | 운용 흐름 4 · 요구 `SR-179` · 작업 원칙 WP-33 셋째 항목 · 배포(`bootstrap_profile`) | **여기**(이 폴더) |
 | B | 설계 [DD-SK-04]<!--r425165600321--> 넓힘 · `doc-work §1.8` 한 행 · `doc-coordinate` 지시서 · 확인 절 한 줄 | [`doc_procedure` Phase 232](../../Implementation/skills/doc_procedure/feature_task/phase_232.md)<!--r387532779704-->(2026-10-29 열었다 · 되돌아 링크가 있다) |
-| C | 규격 [다중세션운용]<!--r507203020869--> 규칙 표에 «작업 문서가 없는 일» · 판 올림 | `Implementation/documentation_system/doc_rules` 의 다음 Phase(186) — 같다 |
+| C | 규격 [다중세션운용]<!--r507203020869--> 규칙 표에 «작업 문서가 없는 일» · 판 올림 | [`doc_rules` Phase 186](../../Implementation/documentation_system/doc_rules/feature_task/phase_186.md)<!--r311213127511-->(2026-10-29 · 판 `v8.270` · 되돌아 링크가 있다) |
 
 - 판정: 고치는 것은 모두 계속 산다 · skill 과 규격은 그것을 키워 온 Feature 가 있고 작업 원칙은 없다 — 자리가 셋이라 조율형이다.
 - 닫힌 [multi_session_coordination](../multi_session_coordination/walkthrough.md)<!--r128612118910--> 은 다시 열지 않는다 — 링크만 건다.

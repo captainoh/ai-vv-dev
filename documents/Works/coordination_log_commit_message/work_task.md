@@ -35,7 +35,11 @@ tag: t429605739808
 - [x] 설계 [DD-SK-04]<!--r425165600321--> 가 `SR-170` · `SR-179` 를 함께 받는다 — 꼴 표 · 요소 표 · 데이터 소유 · 변경이력([`doc_procedure` Phase 232](../../Implementation/skills/doc_procedure/feature_task/phase_232.md)<!--r387532779704-->)
 - [x] 조정자 내용 검토 → 승인(위임 · 보완 없음) → 층마다 한 커밋 — 생성물(Tag 사전 · 신선도 기준선 · 색인)은 마지막 층 커밋에 함께
 
-## 3 규격 · 판 ⬜ (Phase C)
+## 3 규격 · 판 ✅ (2026-10-29 · Phase C)
+
+- [x] 규격 [다중세션운용]<!--r507203020869--> 규칙 표 — «자리» 행 한 마디 · 새 행 «작업 문서가 없는 일»(이 문서 v8.270)
+- [x] 판 `v8.270` — 변경로그 · 설정 열쇠 · 본문 표기 · 생성기 · 이행표 칸(«고칠 파일은 없다») · [`doc_rules` Phase 186](../../Implementation/documentation_system/doc_rules/feature_task/phase_186.md)<!--r311213127511-->
+- [x] 판마다 한 커밋 · push 하지 않음(배포 앞 검토 뒤)
 
 ## 4 skill · 작업 원칙 ⬜ (Phase B · A)
 

@@ -70,6 +70,8 @@ source:
 
 ## 변경이력
 
+- **2026-10-29 (4차)** — [Phase 186](feature_task/phase_186.md)<!--r311213127511--> 을 열고 닫았다 — 판 `v8.270`(작업 문서가 없는 조정 지시는 결과 커밋 메시지에 원문을 남긴다). 조율: [coordination_log_commit_message](../../../Works/coordination_log_commit_message/work_plan.md)<!--r472157251414--> 의 Phase C
+
 - **2026-10-29 (3차)** — [Phase 185](feature_task/phase_185.md)<!--r109584361697--> 을 열고 닫았다 — 판 `v8.269`(다중 세션 운용 — 조정 기록은 받은 저장소의 작업 문서에). 조율: [multi_session_coordination](../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 Phase C
 
 - **2026-10-29 (2차)** — [Phase 184](feature_task/phase_184.md)<!--r281220112315--> 을 닫았다 — 판 `v8.268`(체계 §4.15 꼴 판정 · 신선도 검사기의 짝 폴더 · skill `doc-split` 을 한 판에).

@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-10-29
-status: draft
+status: closed
 tag: t880987246500
 ---
 
-## Phase 230 — `doc-coordinate` — 여러 저장소의 일을 나눠 맡기는 절차 (2026-10-29 ~)
+## Phase 230 — `doc-coordinate` — 여러 저장소의 일을 나눠 맡기는 절차 ✅ (2026-10-29)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ tag: t880987246500
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [229](phase_229.md)<!--r868273319692--> · 설계 [조정절차]<!--r451867470462--> · 요구 [SR-36]<!--r819939602229--> |
 | **경위** | 조율형 Phase B — [multi_session_coordination 계획서](../../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> |
 | **변경 대상** | 설계 [조정절차]<!--r451867470462-->(`DD-SK-02` ~ `DD-SK-09`) · `skills/doc-coordinate/SKILL.md`(새) · `skills/doc-work/SKILL.md` 의 작업자 쪽 소절 · `manifest.yaml` · 호출 지도의 `OC-0041` 행 |
-| **상태** | **진행 중** — 설계는 층 검토 승인 뒤 커밋 · 다음은 skill |
+| **상태** | **닫았다**(2026-10-29) — 설계는 층 검토 승인 뒤 커밋 · skill 은 배포 앞 검토 뒤 push |
 
 ---
 
@@ -27,7 +27,7 @@ tag: t880987246500
 - [x] 1 설계 — [조정절차]<!--r451867470462--> 와 `DD-SK-02` ~ `DD-SK-09` · 묶음 표 · 이행 선언 → 층 검토(보완 셋 · `DD-SK-09` 는 [SR-44]<!--r587004512699--> 를 받는다)
 - [x] 2 skill — `doc-coordinate` 본문 · `doc-work` 의 작업자 쪽 소절 [doc-work §1.8]<!--r408603174538--> · 호출 지도의 세 표 · `manifest.yaml` 은 고칠 칸이 없다(`skills/` 를 통째로 항목별 배포한다 · `doc-split` 도 그랬다)
 - [x] 2b 배포 앞 검토의 보완 — 함정 표 머리 문장(«겪었거나 쌓이기 전에 잡은 것 · 다섯째는 단일 세션 작업에서») · 여섯째(배포 앞 멈춤이 붙잡는 것은 push · 작업공간 주입뿐) · `§0` 은 이미 «한 일이 여러 저장소에 걸쳐» 라 그대로
-- [ ] 3 마감 — 검사 · 판은 조율형 Phase C 의 판에 함께 담는다
+- [x] 3 마감 — `check_all` 지적 0 · 판은 조율형 Phase C 의 판 `v8.269` 에 함께 담았다(변경로그가 skill 을 «같은 push 의 다음 커밋» 으로 적는다) · 배포 `sync_all` · push `3d0fb4c9`
 
 ### 되돌리기
 

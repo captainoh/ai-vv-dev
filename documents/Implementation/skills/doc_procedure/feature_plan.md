@@ -19,7 +19,8 @@ source:
   - skills/doc-adopt/SKILL.md
   - skills/doc-language/SKILL.md
   - skills/doc-split/
-implements: [DD-DS-30, DD-SK-01]
+implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
+             DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -151,6 +152,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-29 (4차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> 을 열었다 — `doc-coordinate`(여러 저장소의 일을 나눠 맡기기). `implements` 에 `DD-SK-02` ~ `DD-SK-09` 를 더했다. 조율: [multi_session_coordination](../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 Phase B
 
 - **2026-10-29 (3차)** — [Phase 229](feature_task/phase_229.md)<!--r868273319692--> — `doc-split` 차례에 «결정 받기»(옮기기 전에 한 번에) · 실제로 물린 함정 셋 · 확인 도구의 거짓 차이 한 줄. 경위: [sdd_deploy_split](../../../Works/sdd_deploy_split/work_plan.md)<!--r881450498416-->
 

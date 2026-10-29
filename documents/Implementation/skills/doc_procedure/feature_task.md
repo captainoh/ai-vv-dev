@@ -114,6 +114,7 @@ tag: t662879854391
 | 227 | [커진 문서를 나누는 skill `doc-split` 과 나눈 뒤 확인 도구 ✅ (2026-10-29)](feature_task/phase_227.md)<!--r128065003955--> | 🟢 |
 | 228 | [`doc-work` · `doc-place` 에서 `doc-split` 으로 오는 길 ✅ (2026-10-29)](feature_task/phase_228.md)<!--r842570476213--> | 🟢 |
 | 229 | [`doc-split` 에 «결정 받기» 단계 · 실제로 물린 함정 셋 ✅ (2026-10-29)](feature_task/phase_229.md)<!--r868273319692--> | 🟢 |
+| 230 | [`doc-coordinate` — 여러 저장소의 일을 나눠 맡기는 절차 (2026-10-29 ~)](feature_task/phase_230.md)<!--r880987246500--> | 🟡 |
 
 ## 관찰 기록
 

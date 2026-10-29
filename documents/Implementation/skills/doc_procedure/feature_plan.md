@@ -152,6 +152,8 @@ skills/
 
 ## 변경이력
 
+- **2026-10-29 (3차)** — [Phase 229](feature_task/phase_229.md)<!--r868273319692--> — `doc-split` 차례에 «결정 받기»(옮기기 전에 한 번에) · 실제로 물린 함정 셋 · 확인 도구의 거짓 차이 한 줄. 경위: [sdd_deploy_split](../../../Works/sdd_deploy_split/work_plan.md)<!--r881450498416-->
+
 - **2026-10-29 (2차)** — [Phase 228](feature_task/phase_228.md)<!--r842570476213--> — `doc-work` 위치 판정과 `doc-place` 분해에서 `doc-split` 으로 오는 한 줄씩. 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 
 - **2026-10-29** — [Phase 227](feature_task/phase_227.md)<!--r128065003955--> — 새 skill `doc-split` 과 나눈 뒤 확인 도구 `split_verify.py`([DD-SK-01]<!--r359949656133-->). 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->

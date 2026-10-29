@@ -115,7 +115,7 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`deploy`)를 말한다. 둘은 같은
 | 설계 | 폴더 | 무엇이 옮겨졌나 |
 |---|---|---|
 | `SDD_rule_monitoring` | [`020_SDD_rule_monitoring/`](020_SDD_rule_monitoring/) | **본문**이다([체계 §4.4.1]<!--r750361799249--> 기준 1 — 분량). 진입점만 남았다 |
-| `SDD_deploy` | [`010_SDD_deploy/`](010_SDD_deploy/) | **본문**(`§3` ~ `§14`)과 옛 변경이력이다 — 2026-10-29 에 나눴다(한 번에 안 읽혔다). 진입점에 `§0.1` ~ `§2` · 파일 지도 · 최근 변경이력이 남았다 |
+| `SDD_deploy` | [`010_SDD_deploy/`](010_SDD_deploy/) | **본문**(`§3` ~ `§14`)과 옛 변경이력이다 — 2026-10-29 에 나눴다(한 번에 안 읽혔다). 진입점에 `§0.1` ~ `§2` · 파일 지도가 남았다 — 이력은 전부 짝 폴더의 `CHANGELOG.md` 다 |
 | `SDD_documentation_system` | [`040_SDD_documentation_system/`](040_SDD_documentation_system/) | **본문**(`§3` 무리)과 변경이력이다(2026-10-21) |
 | `SDD_tag_tool` | [`050_SDD_tag_tool/`](050_SDD_tag_tool/) | **본문**과 변경이력이다(2026-10-21) |
 
@@ -128,6 +128,8 @@ Unit 쪽 이름은 *"무엇을 만드나"*(`deploy`)를 말한다. 둘은 같은
 ---
 
 ## 변경이력
+
+- **2026-10-29 (3차)** — §4 의 `SDD_deploy` 행 — 진입점에 남은 것에서 «최근 변경이력» 을 걷었다. 이력을 짝 폴더의 `CHANGELOG.md` 하나로 모았다.
 
 - **2026-10-29 (2차)** — **§4 를 지금 사실로 맞췄다** — `SDD_deploy` 의 본문이 짝 폴더로 옮겨졌다(«변경이력만» 이 아니다). 2026-10-21 에 나뉜 `SDD_documentation_system` · `SDD_tag_tool` 행도 빠져 있어 더했다.
   경위: [sdd_deploy_split 계획서](../Works/sdd_deploy_split/work_plan.md)<!--r881450498416-->

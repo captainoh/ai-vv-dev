@@ -397,6 +397,7 @@ tag: t489237488650
 | `module_task_head_table` | [생성물 머리글 표 선언](module_task_head_table/walkthrough.md)<!--r955087399316--> | 2026-09-10 |
 | `monitoring_category_d` | [감시 층 설계의 범주 표에 범주 `D` 를 올린다](monitoring_category_d/walkthrough.md)<!--r933884974013--> | 2026-10-15 |
 | `multi_anchor_rule` | [다중 닻과 접기](multi_anchor_rule/walkthrough.md)<!--r308167603464--> | 2026-09-04 |
+| `multi_session_coordination` | [사람 · 조정자 · 작업자 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |
 | `narrow_start_spec` | [규격이 없어 42자리가 같은 곳을 잘못 가리켰다](narrow_start_spec/walkthrough.md)<!--r907149699243--> | 2026-08-30 |
 | `new_feature_phase_layout` | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법](new_feature_phase_layout/walkthrough.md)<!--r849286827581--> | 2026-09-25 |

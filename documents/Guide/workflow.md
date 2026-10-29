@@ -131,7 +131,7 @@ SoT(예: agents/foo.md) 수정
 3. 포맷이 다르면 → adapters/<handler> 추가 + transform rule 1개 추가
 ```
 
-> **설계상 고려사항**은 [SDD_deploy §5.4](../SDD/010_SDD_deploy.md)<!--r674045653667--> 가 갖는다 —
+> **설계상 고려사항**은 [SDD_deploy §5.4](../SDD/010_SDD_deploy/030_deployer.md)<!--r674045653667--> 가 갖는다 —
 > 이 절차는 *"어떻게"* 만 담는다.
 
 ---

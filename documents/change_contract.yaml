@@ -72,6 +72,20 @@ rules:
     note: |
       🔴 2026-10-21 · 위 sdd-ds-split-file-to-entry 와 같은 꼴이다(Works/sdd_ds_tt_split).
 
+  - id: sdd-tm-split-file-to-entry
+    title: 배포 설계 SDD 의 조각 파일을 신설·개편했다
+    when:
+      files: ["documents/SDD/010_SDD_deploy/*.md"]
+      # 조각의 머리글 첫 행이 「진입점」이다. 본문만 고친 변경은 뺀다.
+      content: ["| **진입점** |"]
+    then:
+      - path: documents/SDD/010_SDD_deploy.md
+        what: |
+          §15 파일 지도의 «절 → 파일 대응» 표에 그 조각 행이 있는가 · 받는 절이 맞는가.
+    note: |
+      🔴 2026-10-29 · 010 의 본문을 짝 폴더 조각으로 나눌 때 위 두 규칙을 본떠 더했다(Works/sdd_deploy_split).
+      CHANGELOG.md 는 «분리만» 때(체계 v8.29) 이미 있던 파일이라 다시 새로 만들 일이 없다.
+
   # ── 문서 체계의 «판정 축» → 그 축을 담은 skill ────────────────────
   - id: doc-system-axis-to-skill
     title: 문서 체계의 «배치 판정 축» 을 고쳤다

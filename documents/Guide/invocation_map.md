@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-28
+updated: 2026-10-29
 status: reviewed
 tag: t888072314972
 source:
@@ -61,6 +61,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | *「요구를 적는다」*      | `doc-syrs`  | `검사 W3`·`D10`·`D13`·**`D48`**·**`D50`** |
 | *「설계를 적는다」*      | `doc-sdd`   | `검사 D10`~`D13`·`W14`               |
 | *「Feature 를 연다」* | `doc-impl`  | `gen_work_task_index`·`검사 D2`·`D8` |
+| *「문서가 너무 커졌다」* | `doc-split` | `split_verify.py`(나눈 뒤 2차 확인) · `check_doc_staleness --who-uses` |
 
 #### 2.3 코드를 고쳤다
 
@@ -176,6 +177,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | skill 의 Tag 층 | `OC-0030` | `검사 D47` · `검사 D22`(라벨) · 배포기 닻→참조 변환 |
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
+| 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -311,6 +313,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 〃         | `doc-seed`                                | `OC-0013`               |
 | 〃         | `doc-migrate`                             | `OC-0014`               |
 | 〃         | `subtree-absorb`                          | `OC-0016`·`0017`·`0019` |
+| 〃         | `doc-split`                               | `OC-0040`               |
 | **상시형**   | `doc-work` · `doc-verify`                 | 모든 작업의 **앞뒤**           |
 | 〃         | `doc-place` · `doc-trace`                 | 문서를 둘 때 · 코드를 고친 뒤      |
 | 〃         | `doc-ocd`·`doc-syrs`·`doc-sdd`·`doc-impl` | **층마다**                 |
@@ -528,6 +531,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-10-29** — `doc-split` 을 세 표(2.2 문서를 쓴다 · 시나리오 → 진입점 · 4.1 시나리오형)에 더했다 — [OC-0040]<!--r463676947236--> 의 진입점이다. 경위: [doc_split_skill 계획서](../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 
 - **2026-10-28** — 경로-3 의 WP-3.11 행에 사람 검토 범위를 «검토 대상 사슬 문서(`MRS` · `OCD` · `SyRS` · `SDD` · 시험 계획)» 로 밝혔다 — 작업 원칙과 같은 말. 경위: [chain_doc_scope 계획서](../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 

@@ -109,6 +109,9 @@ description: "Walk the document steps at the start and end of a task: three work
 종료되면 `Works/<issue>/`, **계속 살면** `Implementation/<Unit>/<Feature>/`,
 **아무것도 안 고쳤으면** `Analysis/` 하나([doc-work §1.1]<!--r750537206792-->).
 
+> **자리는 맞는데 한 번에 안 읽히게 커졌다면 «위치» 가 아니라 «꼴» 의 문제다** — [`doc-split`](../doc-split/SKILL.md) 을 부른다.
+> 나눠 읽으면 앞에서 읽은 것을 뒤에서 놓친다.
+
 > **«문서니까 `Works/`» 로 가르지 않는다** — 규칙서·skill 처럼 **문서이면서 계속 사는** 산출물이 있다.
 
 > **신규 기능은 «계속 산다» 쪽이다 — 상위 설계가 «아직» 없어도 그렇다.**

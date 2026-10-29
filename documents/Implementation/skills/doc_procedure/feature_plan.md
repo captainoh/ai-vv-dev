@@ -152,6 +152,8 @@ skills/
 
 ## 변경이력
 
+- **2026-10-29 (2차)** — [Phase 228](feature_task/phase_228.md)<!--r842570476213--> — `doc-work` 위치 판정과 `doc-place` 분해에서 `doc-split` 으로 오는 한 줄씩. 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
+
 - **2026-10-29** — [Phase 227](feature_task/phase_227.md)<!--r128065003955--> — 새 skill `doc-split` 과 나눈 뒤 확인 도구 `split_verify.py`([DD-SK-01]<!--r359949656133-->). 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 
 - **2026-10-28** — [Phase 226](feature_task/phase_226.md)<!--r547583239354--> — `doc-work §1.3` · `§2.0` 판정표에 `MRS` · 시험 행 · `doc-adopt` · `doc-place` 의 좁은 «사슬 문서» 괄호를 걷었다. 조율: [chain_doc_scope](../../../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->

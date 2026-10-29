@@ -10,8 +10,8 @@ tag: t266676653948
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 6 잇기 |
-| **다음 작업** | 7 실연 |
+| **현재 단계** | 7 실연 |
+| **다음 작업** | 8 마감 |
 | **차단 요소** | 없음 |
 | **계획** | [계획서](work_plan.md)<!--r566475926770--> |
 
@@ -42,7 +42,10 @@ tag: t266676653948
   - **5 보다 먼저 했다** — 확인 도구의 «근거 이음» 이 이 덧붙이기를 읽기 때문이다
   - [Phase 231](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md)<!--r130165322648--> — 시험 여덟(덧붙이기를 끄면 «뜨는가» 넷이 실패) · 새로 붙은 쌍 12 등록(`UNTRACKED` 로 떴다 — 설계 예측대로)
   - 시험 계획 `IT-22` 행은 고치지 않았다 — 검토 대상이라 5단계 시험과 함께 그 층에서 멈춘다
-- [ ] **6. 잇기** — `doc-work` · `doc-place` · 호출 지도 · `doc_procedure` 계획서의 대상 · `source:`
+- [x] **6. 잇기** — `doc-work` · `doc-place` · 호출 지도 · `doc_procedure` 계획서의 대상 · `source:` (2026-10-29)
+  - [Phase 228](../../Implementation/skills/doc_procedure/feature_task/phase_228.md)<!--r842570476213--> — `doc-work` 위치 판정 · `doc-place` 분해에 한 줄씩
+  - 호출 지도 세 표(2.2 · 시나리오 → 진입점 · 4.1)에 `doc-split` — 미뤄 둔 STALE 둘(근거 `OCD` · `Traceability.md`)을 이 변경과 함께 판정해 찍었다
+  - `doc_procedure` 계획서의 `source:` · `implements` 는 5단계에서 이미 더했다
 - [ ] **7. 실연** — `OCD` 사본을 임시 폴더에서 나누고 검증 도구로 확인(커밋 안 함) — 결과 보고
 - [ ] **8. 마감** — 크기 환기 검사를 대기열에 등록(결정 4) · 판 판정 · 생성기 · 배포 · `check_all` · walkthrough · 커밋 · push
 

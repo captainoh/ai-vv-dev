@@ -156,6 +156,9 @@ description: "Decide which folder a document belongs in by the question it answe
 
 **분해 후 서로 링크한다.** 갱신형 문서가 박제 문서를 가리키는 형태다.
 
+> **크기만 커서 가르는 것은 분해가 아니다** — 성격이 하나인데 한 번에 안 읽히면 [`doc-split`](../doc-split/SKILL.md) 이다.
+> 분해는 수명주기가 달라 **다른 문서**로 보내고, 나누기는 **한 문서**를 진입 파일과 여러 파일로 둔다.
+
 ### 4단계 — Unit 안에 닫히나, 걸치나
 
 Unit 을 흡수해 **push-back** 하는 운용일 때만 해당한다([체계 §2.2]<!--r730113140384-->).

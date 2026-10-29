@@ -347,6 +347,7 @@ tag: t185390181258
 | DD-TM-07 | `284570143940` | DD-TM-07 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14. 공개본 내보내기 — 정리한 사본을 비공개 스테이징에 … | 14 |
 | DD-TM-08 | `461320478885` | DD-TM-08 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.8 공개 전 비공개 요소 검토 —~ 이행 (DD-TM-… | 17 |
 | DD-TM-09 | `476096065390` | DD-TM-09 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.9 출력에만 남기지 않는다 — 보낸 기록 · 규칙 사본… | 21 |
+| DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 7 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 5 |
 | DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 19 |
 | DD-TT-03 | `660463774686` | DD-TT-03 |  | 수동 | [030_scope_modes.md](../SDD/050_SDD_tag_tool/030_scope_modes.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 5 |
@@ -625,12 +626,12 @@ tag: t185390181258
 | SDD_Top §1 | `603895678226` | SDD_Top |  | 자동 | [000_SDD_ai_agent_skills.md](../SDD/000_SDD_ai_agent_skills.md) | 1. 설계 ↔ Unit 대응 | 2 |
 | SDD_Top §2 | `180836894272` | SDD_Top |  | 자동 | [000_SDD_ai_agent_skills.md](../SDD/000_SDD_ai_agent_skills.md) | 2. 어느 설계가 어느 요구를 받나 — **여기가 세지 않는… | 1 |
 | SDD_deploy §10 | `509615461419` | SDD_deploy |  | 자동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 10. CLI별 호환성 판정 | 1 |
-| SDD_deploy §14.1 | `505962367531` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.1 동작 — 한 번 내보내기의 차례 | 5 |
+| SDD_deploy §14.1 | `505962367531` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.1 동작 — 한 번 내보내기의 차례 | 7 |
 | SDD_deploy §14.2 | `142470163266` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.2 정리 규칙 — 무엇을 어떻게 바꾸나 | 11 |
 | SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 6 |
 | SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 4 |
 | SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 넷을 다 통과한다 | 9 |
-| SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 8 |
+| SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 9 |
 | SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 8 |
 | SDD_deploy §15 | `609022077134` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 15. 파일 지도 — 어느 절이 어느 파일에 있나 | 1 |
 | SDD_deploy §5.3 | `989512209874` | SDD_deploy |  | 자동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 5.3 transform 은 단방향·온디맨드다 — 설계 원칙 | 1 |
@@ -740,8 +741,8 @@ tag: t185390181258
 | SR-165 | `833501621957` | SR-165 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-165 · 마지막으로 보낸 공개본의 정리 규칙은 장치 … | 4 |
 | SR-166 | `900340981241` | SR-166 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-166 · 정리 규칙이 마지막으로 보낸 공개본의 것과 … | 1 |
 | SR-167 | `518427042428` | SR-167 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-167 · 내보내기가 끝나면 출력에 정리 규칙 파일과 … | 8 |
-| SR-168 | `623155926118` | SR-168 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-168 · 내보내기 출력은 그 출력에만 있는 것을 옮긴… | 2 |
-| SR-169 | `818623738267` | SR-169 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-169 · 내보내기 출력은 다른 저장소의 작업 트리나 … | 3 |
+| SR-168 | `623155926118` | SR-168 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-168 · 내보내기 출력은 그 출력에만 있는 것을 옮긴… | 5 |
+| SR-169 | `818623738267` | SR-169 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-169 · 내보내기 출력은 다른 저장소의 작업 트리나 … | 7 |
 | SR-17 | `752303719889` | SR-17 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-17 · 감시하는 기계 자신이 회귀로 점검된다 | 51 |
 | SR-18 | `838906753666` | SR-18 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-18 · 파일을 되쓰는 도구는 그 파일의 «줄끝» 을 … | 64 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
@@ -753,7 +754,7 @@ tag: t185390181258
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 9 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 61 |
-| SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 212 |
+| SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 213 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 11 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 101 |
@@ -1903,7 +1904,7 @@ tag: t185390181258
 | phase_11 | `179646509834` |  |  | 수동 | [phase_11.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_11.md) | (파일) | 6 |
 | phase_11 | `253719103272` |  |  | 수동 | [phase_11.md](../Implementation/tag_tool/gen_tags/feature_task/phase_11.md) | (파일) | 3 |
 | phase_11 | `288468420430` |  |  | 수동 | [phase_11.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_11.md) | (파일) | 2 |
-| phase_11 | `490321456113` |  |  | 수동 | [phase_11.md](../Implementation/deploy/public_export/feature_task/phase_11.md) | (파일) | 6 |
+| phase_11 | `490321456113` |  |  | 수동 | [phase_11.md](../Implementation/deploy/public_export/feature_task/phase_11.md) | (파일) | 7 |
 | phase_11 | `586340073387` |  |  | 수동 | [phase_11.md](../Implementation/skills/doc_procedure/feature_task/phase_11.md) | (파일) | 3 |
 | phase_11 | `593348737153` |  |  | 수동 | [phase_11.md](../Implementation/documentation_system/doc_rules/feature_task/phase_11.md) | (파일) | 3 |
 | phase_11 | `704381493167` |  |  | 수동 | [phase_11.md](../Implementation/documentation_system/seed_tool/feature_task/phase_11.md) | (파일) | 4 |

@@ -9,7 +9,7 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
              SR-128, SR-129,
              SR-132, SR-133, SR-134, SR-135, SR-136, SR-137, SR-138, SR-139,
              SR-148, SR-149, SR-150, SR-151, SR-152,
-             SR-164, SR-165, SR-166, SR-167]
+             SR-164, SR-165, SR-166, SR-167, SR-168, SR-169]
 source:
   - install/install.ps1
   - install/sync_all.ps1
@@ -122,7 +122,7 @@ source:
 | §0.1 · §0 · §1 · §2 · §15 | 이행 선언 자리 · 요약 · 배경과 실측 · 설계 결정의 정본 · 이 지도 | 이 파일 |
 | §3 ~ §12 | **배포기** — 저장소 구조 · 타입형 manifest · Workflow · 버전 관리 · 마이그레이션 · 위험 · 범위 밖 · CLI 호환성 · 외부 검토 · 배포 매트릭스 | [030_deployer](010_SDD_deploy/030_deployer.md)<!--r872807045730--> |
 | §13 | **프로필 적용기** — 두 번째 실행 경로 · 적용 5단계 · 마커 · 치환 순서 | [130_applicator](010_SDD_deploy/130_applicator.md)<!--r265661258160--> |
-| §14 | **공개본 내보내기** — 세 번째 실행 경로 · 정리 규칙 · 관문 · 검증 겹 · 출력 밖 기록 | [140_exporter](010_SDD_deploy/140_exporter.md)<!--r722526924383--> |
+| §14 | **공개본 내보내기** — 세 번째 실행 경로 · 정리 규칙 · 관문 · 검증 겹 · 출력 밖 기록 · 출력 정리 | [140_exporter](010_SDD_deploy/140_exporter.md)<!--r722526924383--> |
 | 변경이력 | 이 설계의 이력 전부 — 이 파일은 갖지 않는다 | [`CHANGELOG.md`](010_SDD_deploy/CHANGELOG.md)<!--r652601066923--> |
 
 ---

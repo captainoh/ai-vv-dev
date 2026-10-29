@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 40 | 40 | 0 |
-| SyRS | 163 | 161 | 2 |
-| SDD | 117 | 117 | 0 |
+| SyRS | 163 | 163 | 0 |
+| SDD | 118 | 117 | 1 |
 | Impl | 19 | 11 | 8 |
 | Test | 34 | — | — |
 
@@ -36,8 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-168` | SyRS — 아래가 받지 않았다 |
-| `SR-169` | SyRS — 아래가 받지 않았다 |
+| `DD-TM-10` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -317,6 +316,8 @@ tag: t180225282494
 | [SR-165]<!--r833501621957--> 보낸 판의 규칙을 되찾는다 | `010_SDD_deploy` | **[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 규칙 사본 |
 | [SR-166]<!--r900340981241--> 규칙이 바뀌면 정리 전에 알린다 | `010_SDD_deploy` | **[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 규칙 지문 견주기 |
 | [SR-167]<!--r518427042428--> 출력에 규칙 파일 · 정리 전 사본이 안 남는다 | `010_SDD_deploy` | **[§14.9](SDD/010_SDD_deploy/140_exporter.md)<!--r476096065390-->** | 중간물 걷기 · `--keep` |
+| [SR-168]<!--r623155926118--> 출력에만 있는 것을 옮긴 뒤 지운다 | `010_SDD_deploy` | **[§14.10](SDD/010_SDD_deploy/140_exporter.md)<!--r500991567046-->** | `--clean` — 표지 · 공개 이력 · 대응 보존 · 규칙 보존 |
+| [SR-169]<!--r818623738267--> 출력은 작업 트리 · 작업공간 안에 안 만든다 | `010_SDD_deploy` | **[§14.1](SDD/010_SDD_deploy/140_exporter.md)<!--r505962367531-->**·**[§14.10](SDD/010_SDD_deploy/140_exporter.md)<!--r500991567046-->** | `--out` 자리 검사 |
 | [SR-153]<!--r617831109618--> 등급별 동작은 정책 한 곳 | `040_SDD_documentation_system` | **[§3.28](SDD/040_SDD_documentation_system/035_secret_grades.md)<!--r162171137738-->** | 정책 문서 `secret/policy.md` |
 | [SR-154]<!--r193742963907--> 모순 조합을 알린다 | `020_SDD_rule_monitoring` | **[§23.3](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r573048126142-->** | `검사 D57` |
 | [SR-155]<!--r324150726815--> 비밀 폴더를 세지 않는다 | `020_SDD_rule_monitoring` | **[§23](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r988001389307-->**·**[§23.1](SDD/020_SDD_rule_monitoring/230_secret_grades.md)<!--r718766043922-->** | 문서 목록 공용 함수 `doc_scope` |

@@ -571,6 +571,7 @@ tag: t299259570106
 | Q-334 | `355702256640` | Q-334 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-335 | `355349404794` | Q-335 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-336 | `578092687103` | Q-336 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-337 | `248764868223` | Q-337 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 39 |
@@ -754,7 +755,7 @@ tag: t299259570106
 | SR-168 | `623155926118` | SR-168 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-168 · 내보내기 출력은 그 출력에만 있는 것을 옮긴… | 8 |
 | SR-169 | `818623738267` | SR-169 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-169 · 내보내기 출력은 다른 저장소의 작업 트리나 … | 8 |
 | SR-17 | `752303719889` | SR-17 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-17 · 감시하는 기계 자신이 회귀로 점검된다 | 51 |
-| SR-170 | `218002004600` | SR-170 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-170 · 조정 지시의 원문과 그 결과가 받은 저장소의… | 13 |
+| SR-170 | `218002004600` | SR-170 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-170 · 조정 지시의 원문과 그 결과가 받은 저장소의… | 14 |
 | SR-171 | `185523732430` | SR-171 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-171 · 사람이 작업자에게 직접 지시하면 조정자가 한… | 2 |
 | SR-172 | `127790167256` | SR-172 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-172 · 사슬 문서에서 멈춘 변경은 조정자가 직접 열… | 4 |
 | SR-173 | `293411612097` | SR-173 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-173 · 작업자에게 전해진 사람의 결정은 사람의 원문… | 4 |
@@ -1738,7 +1739,7 @@ tag: t299259570106
 | entry_2026-10-29_clean_dedupe | `915333417362` |  |  | 수동 | [entry_2026-10-29_clean_dedupe.md](Project_Task/completed_631_660/entry_2026-10-29_clean_dedupe.md) | (파일) | 1 |
 | entry_2026-10-29_doc_split_skill | `103476324234` |  |  | 수동 | [entry_2026-10-29_doc_split_skill.md](Project_Task/completed_601_630/entry_2026-10-29_doc_split_skill.md) | (파일) | 2 |
 | entry_2026-10-29_export_default_out_root | `426240131791` |  |  | 수동 | [entry_2026-10-29_export_default_out_root.md](Project_Task/completed_631_660/entry_2026-10-29_export_default_out_root.md) | (파일) | 1 |
-| entry_2026-10-29_multi_session_coordination | `665655135049` |  |  | 수동 | [entry_2026-10-29_multi_session_coordination.md](Project_Task/completed_631_660/entry_2026-10-29_multi_session_coordination.md) | (파일) | 1 |
+| entry_2026-10-29_multi_session_coordination | `665655135049` |  |  | 수동 | [entry_2026-10-29_multi_session_coordination.md](Project_Task/completed_631_660/entry_2026-10-29_multi_session_coordination.md) | (파일) | 2 |
 | entry_2026-10-29_sdd_deploy_split | `181718224290` |  |  | 수동 | [entry_2026-10-29_sdd_deploy_split.md](Project_Task/completed_601_630/entry_2026-10-29_sdd_deploy_split.md) | (파일) | 2 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](Guide/environment_portability.md) | (파일) | 10 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
@@ -2555,7 +2556,7 @@ tag: t299259570106
 | walkthrough | `122453160231` |  |  | 수동 | [walkthrough.md](Works/document_set_fixation/walkthrough.md) | (파일) | 4 |
 | walkthrough | `122590050458` |  |  | 수동 | [walkthrough.md](Works/chain_ownership_rule/walkthrough.md) | (파일) | 5 |
 | walkthrough | `122654047377` |  |  | 수동 | [walkthrough.md](Works/seed_output_check/walkthrough.md) | (파일) | 4 |
-| walkthrough | `128612118910` |  |  | 수동 | [walkthrough.md](Works/multi_session_coordination/walkthrough.md) | (파일) | 8 |
+| walkthrough | `128612118910` |  |  | 수동 | [walkthrough.md](Works/multi_session_coordination/walkthrough.md) | (파일) | 9 |
 | walkthrough | `136670355312` |  |  | 수동 | [walkthrough.md](Works/v865_consistency_sweep/walkthrough.md) | (파일) | 4 |
 | walkthrough | `148344382419` |  |  | 수동 | [walkthrough.md](Works/sdd_deploy_split/walkthrough.md) | (파일) | 8 |
 | walkthrough | `150137953638` |  |  | 수동 | [walkthrough.md](Works/memory_rename/walkthrough.md) | (파일) | 2 |
@@ -3670,7 +3671,7 @@ tag: t299259570106
 | 나누기절차 | `273417193971` | 나누기절차 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.4 커진 문서를 나누는 절차도 부를 수 있어야 한다 — | 5 |
 | 다중닻 | `553455488876` | 다중닻 |  | 수동 | [052_reference.md](documentation_system/052_reference.md) | 한 줄에 닻이 여럿일 수 있다 — «통과 상태» 다 (이 문… | 0 |
 | 다중루트 | `679125401804` | 다중루트 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2.2 문서 루트가 여럿일 때 | 4 |
-| 다중세션운용 | `507203020869` | 다중세션운용 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.10 다중 세션 운용 — 조정 기록은 «받은 저장소»… | 14 |
+| 다중세션운용 | `507203020869` | 다중세션운용 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.10 다중 세션 운용 — 조정 기록은 «받은 저장소»… | 15 |
 | 대기열금지 | `680459066554` | 대기열금지 |  | 수동 | [040_documents.md](documentation_system/040_documents.md) | 4.0.1 사슬 문서는 «대기열» 을 가리키지 않는다 (이 … | 8 |
 | 도입한계 | `338372841596` | 도입한계 |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | 7. 알려진 한계 | 3 |
 | 되풀이앞말 | `660450036989` | 되풀이앞말 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 무엇을 세나 — 비율이 아니라 «되풀이 앞말» 이다 | 0 |

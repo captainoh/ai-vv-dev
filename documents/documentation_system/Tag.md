@@ -571,7 +571,9 @@ tag: t185390181258
 | Q-334 | `355702256640` | Q-334 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-335 | `355349404794` | Q-335 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-336 | `578092687103` | Q-336 |  | 수동 | [entry_2026-10-29_skills_feature_table.md](../Project_Task/completed_631_660/entry_2026-10-29_skills_feature_table.md) | (파일) | 1 |
-| Q-337 | `248764868223` | Q-337 |  | 수동 | [entry_2026-10-29_coordination_log_commit_message.md](../Project_Task/completed_631_660/entry_2026-10-29_coordination_log_commit_message.md) | (파일) | 1 |
+| Q-337 | `248764868223` | Q-337 |  | 수동 | [entry_2026-10-29_coordination_log_commit_message.md](../Project_Task/completed_631_660/entry_2026-10-29_coordination_log_commit_message.md) | (파일) | 3 |
+| Q-338 | `972506091287` | Q-338 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-339 | `558972388361` | Q-339 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 39 |
@@ -764,7 +766,7 @@ tag: t185390181258
 | SR-176 | `912511396551` | SR-176 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-176 · 다른 종류 CLI 의 작업자 세션과 지시 ·… | 4 |
 | SR-177 | `992824313794` | SR-177 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-177 · 조정 구성에서 한 저장소에 작업자 세션 둘을… | 3 |
 | SR-178 | `507387024713` | SR-178 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-178 · 사람이 정할 결정은 파일 작업 «전» 에 한… | 9 |
-| SR-179 | `245688593470` | SR-179 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-179 · 작업 문서가 없는 조정 지시는 그 결과 커밋… | 12 |
+| SR-179 | `245688593470` | SR-179 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-179 · 작업 문서가 없는 조정 지시는 그 결과 커밋… | 13 |
 | SR-18 | `838906753666` | SR-18 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-18 · 파일을 되쓰는 도구는 그 파일의 «줄끝» 을 … | 64 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 35 |

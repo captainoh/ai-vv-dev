@@ -102,7 +102,7 @@ tag: t269553403061
 |:-:|---|---|
 | A | 운용(`OCD`) · 요구(`SyRS`) · 작업 원칙 · 배포(`bootstrap_profile`) | **여기**(이 폴더) |
 | B | 설계(조정 skill 절) · 조정 skill · `manifest.yaml` · 배포(`sync_all`) | [`doc_procedure` Phase 230](../../Implementation/skills/doc_procedure/feature_task/phase_230.md)<!--r880987246500-->(2026-10-29 열었다 · 되돌아 링크 «경위: 조율형 Phase B» 가 있다) |
-| C | 문서 체계 규격 «다중 세션 운용» 절 · 판 올림 | `Implementation/documentation_system/doc_rules` 의 다음 Phase(185) — 같다 |
+| C | 문서 체계 규격 «다중 세션 운용» 절 · 판 올림 | [`doc_rules` Phase 185](../../Implementation/documentation_system/doc_rules/feature_task/phase_185.md)<!--r109584361697-->(2026-10-29 · 판 `v8.269` · 되돌아 링크가 있다) |
 
 - 판정: 고치는 것(skill · 규격 · 작업 원칙)은 끝난 뒤에도 고쳐 나가는 산출물이고, skill 과 규격은 그것을 키워 온 Feature 가 있다 — 자리가 셋이라 조율형이다.
 - 운용 · 요구를 여기(A)에 두는 까닭: 둘이 받는 쪽이 셋(skill · 규격 · 작업 원칙)으로 갈려 한 Feature 의 것이 아니다.

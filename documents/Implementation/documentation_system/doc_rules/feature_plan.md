@@ -70,6 +70,8 @@ source:
 
 ## 변경이력
 
+- **2026-10-29 (3차)** — [Phase 185](feature_task/phase_185.md)<!--r109584361697--> 을 열고 닫았다 — 판 `v8.269`(다중 세션 운용 — 조정 기록은 받은 저장소의 작업 문서에). 조율: [multi_session_coordination](../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 Phase C
+
 - **2026-10-29 (2차)** — [Phase 184](feature_task/phase_184.md)<!--r281220112315--> 을 닫았다 — 판 `v8.268`(체계 §4.15 꼴 판정 · 신선도 검사기의 짝 폴더 · skill `doc-split` 을 한 판에).
 
 - **2026-10-29** — [Phase 184](feature_task/phase_184.md)<!--r281220112315--> — 나눌 때 «어느 꼴로» 를 [체계 §4.15]<!--r684398677296--> 에 한 줄로 — 짝 폴더가 기본이다. 판은 조율 작업의 마감에서 정한다. 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->

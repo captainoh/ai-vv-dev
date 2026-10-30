@@ -27,7 +27,7 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 41 | 41 | 0 |
-| SyRS | 178 | 177 | 1 |
+| SyRS | 178 | 178 | 0 |
 | SDD | 127 | 127 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 34 | — | — |
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-184` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -316,6 +315,7 @@ tag: t180225282494
 | [SR-136]<!--r283057796325--> 옛 커밋 표기를 푼다 | `010_SDD_deploy` | **[§14.3](SDD/010_SDD_deploy/140_exporter.md)<!--r308453377920-->** | 대응표 가지 |
 | [SR-137]<!--r527967190321--> 같은 상태면 같은 이력 · fast-forward | `010_SDD_deploy` | **[§14.6](SDD/010_SDD_deploy/140_exporter.md)<!--r639521885576-->** | 전체 다시 정리 · 조상 확인 |
 | [SR-138]<!--r497011963933--> 뺀 문서를 가리키는 참조 | `010_SDD_deploy` | **[§14.4](SDD/010_SDD_deploy/140_exporter.md)<!--r338891494350-->**·**[§14.5](SDD/010_SDD_deploy/140_exporter.md)<!--r278285981390-->** | 작업 저장소에서 먼저 옮기기 · 공개본 자체 관문 |
+| [SR-184]<!--r821945798631--> 뺀 문서의 닻을 받는 쪽이 가른다 | `010_SDD_deploy` | **[§14.3](SDD/010_SDD_deploy/140_exporter.md)<!--r308453377920-->** | 뺀 닻 목록 |
 | [SR-139]<!--r473781334833--> 받은 그대로 돈다 | `010_SDD_deploy` | **[§14.7](SDD/010_SDD_deploy/140_exporter.md)<!--r153899241775-->** | 공개 전 검증 두 겹 |
 | [SR-140]<!--r155033329635--> 검사가 다른 언어 본문을 받아들인다 | `020_SDD_rule_monitoring` | **[§22.4](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r590342272312-->** | 본문 언어 관문 시험 |
 | [SR-141]<!--r707159108785--> 구조 낱말의 병기를 받아들인다 | `020_SDD_rule_monitoring` | **[§22](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r789832679673-->**·**[§22.1](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r371928992937-->**·**[§22.2](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r703774025230-->**·**[§22.3](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r742560378218-->** | 병기 공용 함수 · 자리 목록 · 관문 시험 |
@@ -374,6 +374,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-10-30 (4차)** — **§4.2 에 [SR-184]<!--r821945798631--> → `SDD_deploy` [§14.3](SDD/010_SDD_deploy/140_exporter.md)<!--r308453377920--> 를 이었다** — 설계 층이 «뺀 닻 목록» 으로 받았다(사용자 결정 «둘 다 권고대로» 뒤 설계 초안).
 
 - **2026-10-30 (3차)** — **§4.1 의 [OC-0037]<!--r247832808336--> 에 [SR-184]<!--r821945798631--> 을 이었다** — 그 시나리오의 «어긋날 때»(받은 사람에게 결함으로 보인다)가 낳았다. §4.2 에는 설계가 선 뒤에 잇는다 — 그 사이 `검사 D25` 가 짚는 것이 맞다.
   경위: [public_release 진척](Works/public_release/work_task.md)<!--r917204758454--> «사이트 게재 릴리스 — 비공개 유지» 절

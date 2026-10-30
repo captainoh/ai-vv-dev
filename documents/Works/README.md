@@ -525,6 +525,7 @@ tag: t489237488650
 | `stop_repo_regressions` | [저장소 단위 검사를 Stop 에서도 보게 했다](stop_repo_regressions/walkthrough.md)<!--r506748511373--> | 2026-08-22 |
 | `subtree_anchor_conflict` | [합류에서 갈린 «절 닻» — 경위](subtree_anchor_conflict/walkthrough.md)<!--r999895436484--> | 2026-09-05 |
 | `subtree_split_fallback` | [계획대로 되지 않은 것 — `subtree split` 대체 경로](subtree_split_fallback/walkthrough.md)<!--r611514891188--> | 2026-09-17 |
+| `subtree_split_skip` | [subtree 를 둘 이상 품은 저장소에서 split 을 부르지 않는다](subtree_split_skip/walkthrough.md)<!--r757766502670--> | 2026-10-30 |
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
 | `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |

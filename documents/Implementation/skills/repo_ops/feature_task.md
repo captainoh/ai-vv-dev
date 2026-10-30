@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-30
+updated: 2026-10-30
 status: draft
 entrypoint: directory
 tag: t684575233783
@@ -31,6 +31,7 @@ tag: t684575233783
 | 7 | [단독 저장소도 작업처로 보고, 담긴 갈림과 멈춘 기준점을 가르게 한다 🟢 (2026-09-14)](feature_task/phase_07.md)<!--r141449996884--> | 🟢 |
 | 8 | [도구 목록에 새 동작 둘을 싣는다 🟢 (2026-09-14)](feature_task/phase_08.md)<!--r732559679133--> | 🟢 |
 | 9 | [`subtree-absorb` 에 **함정 11** 을 실었다 🟢 (2026-09-17)](feature_task/phase_09.md)<!--r159161906746--> | 🟢 |
+| 10 | [`subtree-absorb` 함정 11 의 원인 · 대응을 2026-10-30 측정에 맞춘다](feature_task/phase_10.md)<!--r470077834223--> | 🟡 |
 
 ## 앞으로 — 사건 구동
 

@@ -765,7 +765,7 @@ tag: t299259570106
 | SR-171 | `185523732430` | SR-171 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-171 · 사람이 작업자에게 직접 지시하면 조정자가 한… | 2 |
 | SR-172 | `127790167256` | SR-172 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-172 · 사슬 문서에서 멈춘 변경은 조정자가 직접 열… | 4 |
 | SR-173 | `293411612097` | SR-173 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-173 · 작업자에게 전해진 사람의 결정은 사람의 원문… | 5 |
-| SR-174 | `677797775813` | SR-174 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-174 · 지시서 하나로 작업자가 일을 시작한다 — 띄… | 10 |
+| SR-174 | `677797775813` | SR-174 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-174 · 지시서 하나로 작업자가 일을 시작한다 — 띄… | 11 |
 | SR-175 | `293846315220` | SR-175 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-175 · 조정자가 쥔 예정 일은 실행할 저장소의 대기… | 7 |
 | SR-176 | `912511396551` | SR-176 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-176 · 다른 종류 CLI 의 작업자 세션과 지시 ·… | 6 |
 | SR-177 | `992824313794` | SR-177 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-177 · 조정 구성에서 한 저장소에 작업자 세션 둘을… | 3 |
@@ -3039,7 +3039,7 @@ tag: t299259570106
 | work_plan | `349467653174` |  |  | 수동 | [work_plan.md](Works/deployed_asset_reach/work_plan.md) | (파일) | 6 |
 | work_plan | `349548578682` |  |  | 수동 | [work_plan.md](Works/edition_bump_rule/work_plan.md) | (파일) | 7 |
 | work_plan | `350054920577` |  |  | 수동 | [work_plan.md](Works/roundtrip_contained_divergence/work_plan.md) | (파일) | 14 |
-| work_plan | `350241584139` |  |  | 수동 | [work_plan.md](Works/coordination_env_cases/work_plan.md) | (파일) | 1 |
+| work_plan | `350241584139` |  |  | 수동 | [work_plan.md](Works/coordination_env_cases/work_plan.md) | (파일) | 2 |
 | work_plan | `351409696975` |  |  | 수동 | [work_plan.md](Works/sdd_design_principles/work_plan.md) | (파일) | 2 |
 | work_plan | `354798456752` |  |  | 수동 | [work_plan.md](Works/declaration_kind_split/work_plan.md) | (파일) | 0 |
 | work_plan | `354852018361` |  |  | 수동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | (파일) | 5 |

@@ -268,7 +268,7 @@ tag: t299259570106
 | DD-DS-24 | `767947235580` | DD-DS-24 |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | 3.21 «왜 다른가» 는 합류가 필요한지로 가른다 — (D… | 13 |
 | DD-DS-25 | `137970784710` | DD-DS-25 |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | 3.22 «담김» 은 split 기준 공통 조상에서 «내용»… | 4 |
 | DD-DS-26 | `417703353842` | DD-DS-26 |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | 3.23 보낸 뒤 «기준점» 을 옮긴다 — (DD-DS-26) | 14 |
-| DD-DS-27 | `960626236787` | DD-DS-27 |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | 3.24 둘 이상 품었거나 `split` 이 죽으면 «같은 … | 20 |
+| DD-DS-27 | `960626236787` | DD-DS-27 |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | 3.24 둘 이상 품었거나 `split` 이 죽으면 «같은 … | 21 |
 | DD-DS-28 | `148718067014` | DD-DS-28 |  | 수동 | [034_generated.md](SDD/040_SDD_documentation_system/034_generated.md) | 3.25 생성물은 «다시 쓰는 그 실행 안에서» 갱신일을 함… | 14 |
 | DD-DS-29 | `149924754519` | DD-DS-29 |  | 수동 | [034_generated.md](SDD/040_SDD_documentation_system/034_generated.md) | 3.26 생성물은 다시 써도 «자기가 만들지 않은 머리» 를… | 9 |
 | DD-DS-30 | `821061272031` | DD-DS-30 |  | 수동 | [031_seed.md](SDD/040_SDD_documentation_system/031_seed.md) | 3.27 본문 언어 — 심은 «뒤» 에 옮긴다 — · (DD… | 9 |
@@ -3280,7 +3280,7 @@ tag: t299259570106
 | work_plan | `966536980818` |  |  | 수동 | [work_plan.md](Works/workspace_profile_portability/work_plan.md) | (파일) | 4 |
 | work_plan | `966584073201` |  |  | 수동 | [work_plan.md](Works/work_task_foldering/work_plan.md) | (파일) | 7 |
 | work_plan | `968976653670` |  |  | 수동 | [work_plan.md](Works/answer_log_and_req_tests/work_plan.md) | (파일) | 6 |
-| work_plan | `972323426475` |  |  | 수동 | [work_plan.md](Works/subtree_split_skip/work_plan.md) | (파일) | 8 |
+| work_plan | `972323426475` |  |  | 수동 | [work_plan.md](Works/subtree_split_skip/work_plan.md) | (파일) | 9 |
 | work_plan | `973178915654` |  |  | 수동 | [work_plan.md](Works/doc_system_requirement/work_plan.md) | (파일) | 2 |
 | work_plan | `978916468521` |  |  | 수동 | [work_plan.md](Works/roundtrip_guard_ahead/work_plan.md) | (파일) | 3 |
 | work_plan | `979725360626` |  |  | 수동 | [work_plan.md](Works/rule_monitoring_feature_split/work_plan.md) | (파일) | 2 |

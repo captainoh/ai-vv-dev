@@ -300,6 +300,7 @@ tag: t489237488650
 | `config_key_enumeration` | [설정 열쇠를 «유도» 한다](config_key_enumeration/walkthrough.md)<!--r958038804792--> | 2026-09-07 |
 | `config_spec_alignment` | [설정 규정과 판별 기능을 맞춘다](config_spec_alignment/walkthrough.md)<!--r176318718429--> | 2026-09-02 |
 | `contract_dead_slot` | [계약의 죽은 자리](contract_dead_slot/walkthrough.md)<!--r575223482330--> | 2026-09-06 |
+| `coordination_env_cases` | [조정 규약을 Desktop 앱 하나에서 VSCode 까지 넓힌다](coordination_env_cases/walkthrough.md)<!--r244608036321--> | 2026-10-30 |
 | `coordination_log_commit_message` | [작업 문서가 없는 조정 지시의 기록](coordination_log_commit_message/walkthrough.md)<!--r733965454448--> | 2026-10-29 |
 | `coordination_log_tool_commit` | [도구가 지은 마지막 커밋의 조정 기록](coordination_log_tool_commit/walkthrough.md)<!--r257068304995--> | 2026-10-30 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |

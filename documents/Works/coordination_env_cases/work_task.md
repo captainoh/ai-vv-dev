@@ -58,7 +58,9 @@ tag: t695206868869
 
 ## 5 skill · 판 · 배포
 
-- [ ] skill `doc-coordinate` · 판 판정 · `sync_all` → `check_all` → 층마다 커밋 · push
+- [x] 설계 층 커밋 `26f9a5b1` (2026-10-30)
+- [x] skill — [`doc_procedure` Phase 234](../../Implementation/skills/doc_procedure/feature_task/phase_234.md)<!--r874863390513--> 열고 닫음: `doc-coordinate` §3(보고 길 · 조정자 주소) · §4(case 1 ~ 3 · 바뀌지 않는 주소 · 막힌 작업자 · 다른 종류 CLI · 클라우드) · «그 순간에 안 떠오르는 것»(1번 원인 · 7 ~ 10) · `doc-work §1.8` 한 행 · 계획서 `implements` 에 `DD-SK-10` · 이 계획을 조율형으로 (2026-10-30)
+- [ ] `sync_all` → `check_all` → skill 층 커밋 · 판 판정 · push
 
 ## 6 마감
 

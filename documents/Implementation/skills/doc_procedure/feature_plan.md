@@ -21,7 +21,7 @@ source:
   - skills/doc-split/
   - skills/doc-coordinate/SKILL.md
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
-             DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09]
+             DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -153,6 +153,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-30 (4차)** — [Phase 234](feature_task/phase_234.md)<!--r874863390513--> 을 열고 닫았다 — `doc-coordinate` §3 · §4 · «그 순간에 안 떠오르는 것» · `doc-work §1.8` 을 데스크톱 앱 밖의 조정자 · 작업자(case 2 · 3)에 맞췄다. `implements` 에 `DD-SK-10`. 조율형 Phase B — 경위: [coordination_env_cases 계획서](../../../Works/coordination_env_cases/work_plan.md)<!--r350241584139-->
 
 - **2026-10-30 (3차)** — [Phase 233](feature_task/phase_233.md)<!--r709843856007--> 을 닫았다 — 설계 `49560673` · skill `89b4bf1f` · `Q-339` 은 완료 640 이 승계했다.
 

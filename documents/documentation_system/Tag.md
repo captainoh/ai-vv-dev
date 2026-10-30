@@ -580,6 +580,7 @@ tag: t185390181258
 | Q-342 | `839795312004` | Q-342 |  | 수동 | [entry_2026-10-30_stale_sweep_series_rule.md](../Project_Task/completed_631_660/entry_2026-10-30_stale_sweep_series_rule.md) | (파일) | 2 |
 | Q-343 | `415206996308` | Q-343 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-344 | `149738262088` | Q-344 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-345 | `345330067647` | Q-345 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 39 |
@@ -2350,7 +2351,7 @@ tag: t185390181258
 | phase_262 | `636846761287` |  |  | 수동 | [phase_262.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_262.md) | (파일) | 6 |
 | phase_263 | `762841348702` |  |  | 수동 | [phase_263.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_263.md) | (파일) | 6 |
 | phase_264 | `115293066951` |  |  | 수동 | [phase_264.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_264.md) | (파일) | 5 |
-| phase_265 | `424386928676` |  |  | 수동 | [phase_265.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_265.md) | (파일) | 5 |
+| phase_265 | `424386928676` |  |  | 수동 | [phase_265.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_265.md) | (파일) | 6 |
 | phase_27 | `300748264221` |  |  | 수동 | [phase_27.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_27.md) | (파일) | 2 |
 | phase_27 | `426608920880` |  |  | 수동 | [phase_27.md](../Implementation/tag_tool/gen_tags/feature_task/phase_27.md) | (파일) | 6 |
 | phase_27 | `560089343029` |  |  | 수동 | [phase_27.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_27.md) | (파일) | 4 |

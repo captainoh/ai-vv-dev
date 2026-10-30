@@ -575,6 +575,7 @@ tag: t299259570106
 | Q-338 | `972506091287` | Q-338 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-339 | `558972388361` | Q-339 |  | 수동 | [entry_2026-10-30_coordination_log_tool_commit.md](Project_Task/completed_631_660/entry_2026-10-30_coordination_log_tool_commit.md) | (파일) | 1 |
 | Q-340 | `885822462291` | Q-340 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-341 | `778828866228` | Q-341 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 39 |

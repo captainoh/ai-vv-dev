@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-28
+updated: 2026-10-30
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-10-30** — [Phase 265](feature_task/phase_265.md)<!--r424386928676--> — `검사 R4` 가 Dart 선언 꼴(`static` · 아무 반환형 · getter/setter · `factory` · 이름 붙은 생성자 · `enum`/`mixin`/`extension`/`typedef`)과 Dart · TypeScript · PowerShell 의 읽는 자리를 거두고, 문서 이름(번호 앞머리를 뗀 문서 파일 이름)을 뺀다 · SQL 은 스키마를 붙인 이름을 거둔다. triangle_game 사본 409 → 65. 판 `v8.274`. triangle_game 대기열 항목의 A단계
 
 - **2026-10-28 (4차)** — [Phase 264](feature_task/phase_264.md)<!--r115293066951--> — `검사 R4` 의 javascript 수집 규칙이 TypeScript 선언 꼴(형 붙은 `const` · `declare` · `interface` · `type` · `enum` · `default`/`abstract`)을 거둔다. `cloudflare_proj` 7 → 5. 판 `v8.266`. 대기열 `Q-320`
 

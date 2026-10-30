@@ -69,6 +69,20 @@ def test_frozen_doc_is_silent(tmp_path):
     assert _run(tmp_path, "`ID_PATTERNS` 가 있었다." + LF, fm=fm) == []
 
 
+def test_doc_name_is_silent(tmp_path):
+    """대조군 — 문서 이름은 코드 이름이 아니다. 번호 앞머리를 떼도 같다 (2026-10-30 · Phase 265)."""
+    _write(tmp_path / "documents" / "SDD" / "070_SDD_UI.md", "# UI" + LF)
+    _write(tmp_path / "documents" / "GUIDE_MAIN.md", "# 안내" + LF)
+    assert _run(tmp_path, "`SDD_UI` 와 `070_SDD_UI` 와 `GUIDE_MAIN` 을 본다." + LF) == []
+
+
+def test_doc_name_does_not_hide_other_names(tmp_path):
+    """대조군 — 문서 이름과 «같은» 이름만 뺀다. 비슷한 이름은 여전히 운다."""
+    _write(tmp_path / "documents" / "SDD" / "070_SDD_UI.md", "# UI" + LF)
+    f = _run(tmp_path, "`SDD_UI_X` 를 본다." + LF)
+    assert [x.code for x in f] == ["R4"]
+
+
 def test_fence_is_silent(tmp_path):
     """대조군 — 코드 펜스 안은 예시다."""
     body = "```" + LF + "`ID_PATTERNS`" + LF + "```" + LF

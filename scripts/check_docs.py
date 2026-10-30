@@ -8135,6 +8135,23 @@ def _stdlib_names() -> frozenset:
     return frozenset(names)
 
 
+DOC_NUM_PREFIX = re.compile(r"^\d+_")
+
+
+def _doc_names(files: list) -> frozenset:
+    """문서 이름 — 문서 파일 이름과 거기서 번호 앞머리를 뗀 것(`070_SDD_UI.md` → `SDD_UI`).
+
+    🔴 세 꼴의 전제(«파일 이름이 결코 갖지 않는 꼴»)가 여기서 깨진다 —
+       번호를 뗀 문서 이름은 전대문자 · 밑줄 꼴이 된다.
+       실측(2026-10-30 · Phase 265): triangle_game 사본의 남은 `R4` 83 중 18 이 문서 이름 하나였다.
+    """
+    out: set = set()
+    for f in files:
+        out.add(f.stem)
+        out.add(DOC_NUM_PREFIX.sub("", f.stem))
+    return frozenset(out)
+
+
 def check_doc_symbols(root: Path, docs_dir: Path,
                       docs: str = "documents") -> list[Finding]:
     """R4 문서가 «없는 코드 심볼» 을 살아 있는 것처럼 가리킨다 (SR-46).
@@ -8150,13 +8167,17 @@ def check_doc_symbols(root: Path, docs_dir: Path,
 
     🔴 박제는 대상이 아니다 — 그때의 사실이다. 실측(2026-08-24): 죽은 심볼 언급
        8건 중 6건이 `phase`·`closed` 였다.
+
+    🔴 문서 이름도 뺀다 — 번호 앞머리를 떼면 세 꼴이 된다(`_doc_names` · 2026-10-30).
     """
     declared = _declared_symbols(root)
     if not declared:
         return []                      # 읽을 소스가 없다 — 판정하지 않는다(R2 와 같은 선)
     std = _stdlib_names()
+    files = iter_docs(docs_dir)
+    names = _doc_names(files)                          # 문서 이름 — 코드 이름이 아니다
     out: list[Finding] = []
-    for f in iter_docs(docs_dir):
+    for f in files:
         doc = load(f, root)
         if doc.frozen_lines:
             continue                                   # 박제·누적
@@ -8174,7 +8195,7 @@ def check_doc_symbols(root: Path, docs_dir: Path,
                     if not g:
                         continue
                     sym = g.group(1)
-                    if sym in declared or sym in std:
+                    if sym in declared or sym in std or sym in names:
                         continue
                     out.append(Finding(
                         "R4", doc.rel, i,

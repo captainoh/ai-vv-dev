@@ -111,6 +111,8 @@ skills/
 
 ## 변경이력
 
+- **2026-10-30 (2차)** — [Phase 10](feature_task/phase_10.md)<!--r470077834223--> 을 닫았다 — triangle_game 도구가 설계 «검증할 자리» 여덟 행을 통과했다 · 짓는 걸음에 커미터와 «메시지는 바이트 그대로» 를 더했다.
+
 - **2026-10-30** — [Phase 10](feature_task/phase_10.md)<!--r470077834223--> 을 열고 고쳤다 — `subtree-absorb` 함정 11 의 원인 · 대응을 2026-10-30 측정에 맞췄다(둘 이상 품으면 split 을 부르지 않는다 · 판 `v8.272`). 닫기는 triangle_game 도구 검증 결과를 받은 뒤다. 조율형 Phase B 다 — 경위: [subtree_split_skip 계획서](../../../Works/subtree_split_skip/work_plan.md)<!--r972323426475-->
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 4건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 641 | 2026-10-30 | [subtree 를 둘 이상 품은 저장소에서는 `split` 을 부르지 않고 손수 지어 보내고 세게 했다](completed_631_660/entry_2026-10-30_subtree_split_skip.md)<!--r568374069813--> | — |
 | 640 | 2026-10-30 | [조정 지시의 마지막 커밋을 도구가 지었으면 그 뒤 빈 커밋에 사람의 원문을 남기게 했다](completed_631_660/entry_2026-10-30_coordination_log_tool_commit.md)<!--r558972388361--> | — |
 | 639 | 2026-10-29 | [작업 문서가 없는 조정 지시는 결과 커밋 메시지에 사람의 원문을 남기게 했다](completed_631_660/entry_2026-10-29_coordination_log_commit_message.md)<!--r248764868223--> | — |
 | 638 | 2026-10-29 | [스킬 층 설계의 «실재하는 Feature» 표를 걷고 대응을 Feature 계획서의 상위 행으로 넘겼다](completed_631_660/entry_2026-10-29_skills_feature_table.md)<!--r578092687103--> | — |

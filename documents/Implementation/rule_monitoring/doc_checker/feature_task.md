@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-28
+updated: 2026-10-30
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -194,6 +194,7 @@ tag: t344324237103
 | 262 | [`검사 L2` 가 시험 계획도 본다 · `D35` 게이트에 `MRS` (2026-10-28)](feature_task/phase_262.md)<!--r636846761287--> | 🟢 |
 | 263 | [`검사 R6` 가 «git 이 무시하는 파일» 을 세지 않는다 (2026-10-28)](feature_task/phase_263.md)<!--r762841348702--> | 🟢 |
 | 264 | [`검사 R4` 가 TypeScript 선언 꼴을 알아본다 (2026-10-28)](feature_task/phase_264.md)<!--r115293066951--> | 🟢 |
+| 265 | [`검사 R4` 가 Dart 선언 꼴과 Dart · TypeScript · PowerShell 의 «읽는 자리» 를 알아본다](feature_task/phase_265.md)<!--r424386928676--> | 🟡 |
 
 ## 변경이력
 

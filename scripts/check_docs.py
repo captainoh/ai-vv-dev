@@ -7363,7 +7363,7 @@ def _html_harvest(text: str) -> set:
     return out
 
 
-def _rx(pats: tuple):
+def _rx(pats: tuple, reads: tuple = (), note: str | None = None):
     """정규식 목록으로 심볼을 거두는 기본 구현 (Phase 100 · 2026-09-01).
 
     🔴 «거두는 것» 을 언어가 «갖게» 하는 것이 이 갈래의 요지다.
@@ -7371,16 +7371,48 @@ def _rx(pats: tuple):
        지금 두 언어는 서로 배타적이라 결과가 같지만(실측 차이 0),
        `html` 처럼 «선언이 없는» 언어는 정규식 하나로 표현할 수 없다.
        그 언어는 자기 `harvest` 를 갖는다 — `<script>` 를 뽑아 js 규칙으로 읽는 식이다.
+    🔴 `reads` 는 환경 변수의 «읽는 자리» 다 (2026-10-30 · Phase 265) — 한 줄에 둘 이상일 수 있어
+       줄 머리에서 한 번만 맞추는 선언 규칙과 따로 «모두» 거둔다. `note` 로 시작하는 줄
+       (그 언어의 줄 주석)은 건너뛴다 — 주석의 언급은 선언이 아니다.
+       읽기는 «주석 줄을 뺀 본문 전체» 에 맞춘다 — 인자가 다음 줄로 넘어가는 읽기(`String.fromEnvironment(` ↵ `'X'`)가 있다.
     """
     rxs = tuple(re.compile(x) for x in pats)
+    rds = tuple(re.compile(x) for x in reads)
 
     def harvest(text: str) -> set:
         out: set = set()
-        for line in text.splitlines():
+        lines = text.splitlines()
+        for line in lines:
             for rx in rxs:
                 m = rx.match(line)
                 if m:
                     out.add(m.group(1))
+        if rds:
+            body = chr(10).join(x for x in lines if not (note and x.lstrip().startswith(note)))
+            for rx in rds:
+                out.update(m.group(1) for m in rx.finditer(body))
+        return out
+
+    return harvest
+
+
+def _dart_harvest(base):
+    """dart 거두기에 «그 파일 클래스의 이름 붙은 생성자» 를 더한다 (2026-10-30 · Phase 265).
+
+    🔴 `Foo.bar(` 로 시작하는 줄은 호출일 수도 있다 — 그 파일이 `class Foo` 를 선언할 때만 생성자로 읽는다.
+       남의 클래스를 부르는 줄(`Navigator.pop(`)은 거두지 않는다.
+    """
+    ctor = re.compile(r"^\s*(?:const\s+)?([A-Z][\w$]*)\.([A-Za-z_$][\w$]*)\s*\(")
+    cls = re.compile(r"^\s*(?:(?:abstract|sealed|base|final|interface|mixin)\s+)*class\s+([A-Za-z_$][\w$]*)")
+
+    def harvest(text: str) -> set:
+        out = base(text)
+        lines = text.splitlines()
+        mine = {m.group(1) for x in lines if (m := cls.match(x))}
+        for x in lines:
+            m = ctor.match(x)
+            if m and m.group(1) in mine:
+                out.add(m.group(2))
         return out
 
     return harvest
@@ -7487,6 +7519,19 @@ PS_HELP_KEYWORD = re.compile(
     re.IGNORECASE)
 
 
+# Dart 선언 꼴의 조각 (2026-10-30 · Phase 265) — 줄 머리의 «형 + 이름» 이 선언이다.
+#   🔴 형 자리에 예약어가 오면 선언이 아니다 — `return x;` · `await f();` · `const Foo(` 는 언급 · 호출이다.
+#   🔴 형 없이 `이름(` 으로 시작하는 줄은 거두지 않는다 — 호출이라 바깥 API 이름이 «선언» 으로 섞인다.
+_DART_KW = ("return|await|yield|throw|new|const|final|var|late|static|external|abstract|covariant"
+            "|case|else|if|for|while|switch|do|try|catch|assert|break|continue|import|export|part|library"
+            "|show|hide|in|is|as|super|this|required|default|with|on|async|sync|get|set|factory|operator"
+            "|extends|implements|typedef|enum|class|mixin|extension")
+_DART_TYPE = (r"(?:\([^()]*\)\??"                         # 레코드 형 `({int a, String b})`
+              r"|(?!(?:" + _DART_KW + r")\b)[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:<[^;=(){}]*>)?\??)")
+_DART_MOD = r"(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:static|external|abstract|covariant)\s+)*"
+_DART_ID = r"([A-Za-z_$][\w$]*)"
+
+
 SOURCE_LANGS = (
     # 이름            확장자                        선언을 «만드는» 줄 · 주석 가르기(없으면 `D52` 가 조용하다)
     ("python", (".py",),
@@ -7497,17 +7542,40 @@ SOURCE_LANGS = (
       r"^(?!\s*#).*?\bos\.(?:environ\.get|getenv)\(\s*[\"']([A-Z][A-Z0-9_]*)[\"']",
       r"^(?!\s*#).*?\bos\.environ\[\s*[\"']([A-Z][A-Z0-9_]*)[\"']\s*\]")),
      _py_notes),
+    # 🔴 환경 변수의 «읽는 자리» 를 더했다 (2026-10-30 · Phase 265) — `$env:X` · `[Environment]::GetEnvironmentVariable('X')`.
     ("powershell", (".ps1", ".psm1", ".psd1"),
      _rx((r"^\s*function\s+([A-Za-z][\w-]*)",
-      r"^\s*\$([A-Za-z_]\w*)\s*=[^=]")),
+          r"^\s*\$([A-Za-z_]\w*)\s*=[^=]"),
+         reads=(r"\$env:([A-Za-z_]\w*)",
+                r"\[(?:System\.)?Environment\]::GetEnvironmentVariable\(\s*['\"]([A-Za-z_]\w*)['\"]"),
+         note="#"),
      _line_notes(("#",), ("<#", "#>"), PS_HELP_KEYWORD)),
+    # 🔴 Dart 선언 꼴을 넓혔다 (2026-10-30 · Phase 265) — 종전에는 `void|Future<…>|int|double|bool|String` 으로
+    #    시작하는 메서드만 읽어 `static` · 형을 앞에 둔 필드 · 다른 반환형이 «없는 심볼» 로 울었다
+    #    (triangle_game 사본 `R4` 409 중 358 의 이름이 소스에 글자로 있었다). «선언 문법» 만 더한다 — 호출 · 언급은 안 거둔다.
+    #    설정 키 문자열 상수(`static const String keyX = 'X_Y';`)는 값이 그 키의 이름이라 값을 거둔다.
+    #    읽는 자리는 `bool|int|String.fromEnvironment('X')` · `Platform.environment['X']` 다.
     ("dart", (".dart",),
-     _rx((r"^\s*(?:abstract\s+)?class\s+([A-Za-z_]\w*)",
-          r"^\s*(?:final|const|var|late)\s+([A-Za-z_]\w*)\s*=",
-          r"^\s*(?:void|Future<[^>]*>|int|double|bool|String)\s+([A-Za-z_]\w*)\s*\(")),
+     _dart_harvest(_rx((r"^\s*(?:(?:abstract|sealed|base|final|interface|mixin)\s+)*class\s+" + _DART_ID,
+          r"^\s*(?:base\s+)?mixin\s+(?!class\b)" + _DART_ID,
+          r"^\s*enum\s+" + _DART_ID,
+          r"^\s*extension\s+(?:type\s+)?(?!on\b)" + _DART_ID,
+          r"^\s*typedef\s+" + _DART_ID + r"\s*(?:<[^=]*>)?\s*=",
+          r"^\s*typedef\s+" + _DART_TYPE + r"\s+" + _DART_ID + r"\s*\(",
+          r"^\s*" + _DART_MOD + r"(?:const|final)\s+(?:String\s+)?[A-Za-z_$][\w$]*\s*=\s*['\"]([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)['\"]\s*;",
+          r"^\s*" + _DART_MOD + r"(?:late\s+)?(?:final|const|var)\s+(?:" + _DART_TYPE + r"\s+)?" + _DART_ID + r"\s*(?:=(?!=)|;|,)",
+          r"^\s*" + _DART_MOD + r"late\s+" + _DART_TYPE + r"\s+" + _DART_ID + r"\s*(?:=(?!=)|;)",
+          r"^\s*" + _DART_MOD + r"(?:" + _DART_TYPE + r"\s+)?(?:get|set)\s+" + _DART_ID + r"\s*(?:=>|\{|\()",
+          r"^\s*" + _DART_MOD + _DART_TYPE + r"\s+" + _DART_ID + r"\s*(?:<[^>]*>)?\s*\(",
+          r"^\s*" + _DART_MOD + _DART_TYPE + r"\s+" + _DART_ID + r"\s*(?:=(?!=)|;|,)",
+          r"^\s*(?:const\s+)?factory\s+[A-Za-z_$][\w$]*\.([A-Za-z_$][\w$]*)\s*\("),
+         reads=(r"\b(?:bool|int|String)\.fromEnvironment\(\s*['\"]([A-Za-z_]\w*)['\"]",
+                r"\bPlatform\.environment\[\s*['\"]([A-Za-z_]\w*)['\"]\s*\]"),
+         note="//")),
      _line_notes(("//",))),
     ("sql", (".sql",),
-     _rx((r"(?i)^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|type|policy|trigger)\s+(?:if\s+not\s+exists\s+)?['`]?([A-Za-z_]\w*)",)),
+     # 🔴 스키마를 붙인 이름(`public.get_my_peer_ids`)은 스키마를 건너 이름을 거둔다 (2026-10-30 · Phase 265)
+     _rx((r"(?i)^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|type|policy|trigger)\s+(?:if\s+not\s+exists\s+)?(?:['`\"]?[A-Za-z_]\w*['`\"]?\.)?['`\"]?([A-Za-z_]\w*)",)),
      _line_notes(("--",))),
     # 🔴 TypeScript 선언 꼴도 거둔다 (2026-10-28 · Q-320) — 종전에는 `const 이름 =` 만 읽어
     #    `export const X: 형 =` 과 `declare const X: 형;`(`.d.ts`)을 놓쳤고, 따르는 저장소가
@@ -7518,7 +7586,13 @@ SOURCE_LANGS = (
           r"^\s*(?:export\s+)?(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?class\s+([A-Za-z_$][\w$]*)",
           r"^\s*(?:export\s+)?(?:declare\s+)?interface\s+([A-Za-z_$][\w$]*)",
           r"^\s*(?:export\s+)?(?:declare\s+)?type\s+([A-Za-z_$][\w$]*)\s*(?:<[^=]*>)?\s*=",
-          r"^\s*(?:export\s+)?(?:declare\s+)?(?:const\s+)?enum\s+([A-Za-z_$][\w$]*)")),
+          r"^\s*(?:export\s+)?(?:declare\s+)?(?:const\s+)?enum\s+([A-Za-z_$][\w$]*)"),
+         # 🔴 환경 변수의 «읽는 자리» (2026-10-30 · Phase 265) — `Deno.env.get('X')` · `process.env.X` · `import.meta.env.X`
+         reads=(r"\bDeno\.env\.get\(\s*['\"`]([A-Za-z_]\w*)['\"`]",
+                r"\bprocess\.env\.([A-Za-z_]\w*)",
+                r"\bprocess\.env\[\s*['\"`]([A-Za-z_]\w*)['\"`]\s*\]",
+                r"\bimport\.meta\.env\.([A-Za-z_]\w*)"),
+         note="//"),
      _line_notes(("//",))),
     # 🔴 HTML 은 주석을 가르지 않는다 — 숨은번호의 `-->` 가 감싼 주석을 먼저 닫아 문서를 깨뜨린다
     ("html", (".html", ".htm"), _html_harvest, None),

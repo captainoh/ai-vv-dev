@@ -805,7 +805,7 @@ tag: t185390181258
 | SR-43 | `150995637068` | SR-43 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 25 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 11 |
 | SR-45 | `779814695026` | SR-45 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 18 |
-| SR-46 | `278053714655` | SR-46 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 11 |
+| SR-46 | `278053714655` | SR-46 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 12 |
 | SR-47 | `978710856005` | SR-47 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-47 · 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는… | 16 |
 | SR-48 | `235692438259` | SR-48 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-48 · 진행 중 작업이 «얼마나 오래» 열려 있는지 … | 14 |
 | SR-50 | `685513327852` | SR-50 |  | 수동 | [012_tag_dictionary.md](../SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md) | SR-50 · 문서의 위치·형식·수명주기를 규칙으로 고정하고… | 37 |
@@ -1781,7 +1781,7 @@ tag: t185390181258
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 33 |
 | feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 17 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 13 |
-| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 72 |
+| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 73 |
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](../Analysis/feature_plan_coverage.md) | (파일) | 7 |
 | feature_plan_coverage_survey | `219261787412` |  |  | 수동 | [feature_plan_coverage_survey.md](../Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | 수동 | [feature_task.md](../Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
@@ -2346,7 +2346,8 @@ tag: t185390181258
 | phase_261 | `711317015429` |  |  | 수동 | [phase_261.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_261.md) | (파일) | 4 |
 | phase_262 | `636846761287` |  |  | 수동 | [phase_262.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_262.md) | (파일) | 6 |
 | phase_263 | `762841348702` |  |  | 수동 | [phase_263.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_263.md) | (파일) | 6 |
-| phase_264 | `115293066951` |  |  | 수동 | [phase_264.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_264.md) | (파일) | 4 |
+| phase_264 | `115293066951` |  |  | 수동 | [phase_264.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_264.md) | (파일) | 5 |
+| phase_265 | `424386928676` |  |  | 수동 | [phase_265.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_265.md) | (파일) | 2 |
 | phase_27 | `300748264221` |  |  | 수동 | [phase_27.md](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_27.md) | (파일) | 2 |
 | phase_27 | `426608920880` |  |  | 수동 | [phase_27.md](../Implementation/tag_tool/gen_tags/feature_task/phase_27.md) | (파일) | 6 |
 | phase_27 | `560089343029` |  |  | 수동 | [phase_27.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_27.md) | (파일) | 4 |

@@ -122,6 +122,101 @@ class TestRegisteredLanguages(unittest.TestCase):
         self.assertIn('HARVEST_BY_EXT.get(".js")', body)
 
 
+class TestDartTsPsWidened(unittest.TestCase):
+    """Dart 선언 꼴과 Dart · TypeScript · PowerShell 의 «읽는 자리» (2026-10-30 · Phase 265).
+
+    🔴 종전 dart 규칙은 `void|Future<…>|int|double|bool|String` 으로 시작하는 메서드만 읽어
+       triangle_game 사본의 `R4` 409 중 358 이 소스에 글자로 있는 이름이었다.
+    🔴 넓힌 것은 «선언 문법» 과 «읽는 자리» 뿐이다 — 호출 · 주석의 언급은 여전히 안 거둔다.
+    """
+
+    def _h(self, ext):
+        return C.HARVEST_BY_EXT[ext]
+
+    def test_dart_declarations(self):
+        lines = ("  static double _minimax2({",
+                 "  bool _isDialogShowing = false;",
+                 "  NativeAd? _nativeAd;",
+                 "  final List<StartupStep> _startupQueue = [];",
+                 "  late final Foo _later;",
+                 "  Widget _buildUndoMenu(BuildContext context) {",
+                 "  @override Future<void> _load() async {",
+                 "  bool get isDone => true;",
+                 "  set level(int v) {}",
+                 "  factory Cfg.fromJson(Map m) {",
+                 "mixin Helper on Base {",
+                 "enum Kind { a, b }",
+                 "extension StrX on String {",
+                 "typedef Cb = void Function(int);",
+                 "({int diff, double v}) _serializeQuiz(int gi) {")
+        got = self._h(".dart")(chr(10).join(lines))
+        self.assertEqual(got, {"_minimax2", "_isDialogShowing", "_nativeAd", "_startupQueue", "_later",
+                               "_buildUndoMenu", "_load", "isDone", "level", "fromJson", "Helper",
+                               "Kind", "StrX", "Cb", "_serializeQuiz"})
+
+    def test_dart_named_constructor_of_own_class(self):
+        """그 파일이 선언한 클래스의 이름 붙은 생성자만 — 남의 클래스를 부르는 줄은 호출이다."""
+        lines = ("class EntityMatch {",
+                 "  EntityMatch.defaultEntityMatch4()",
+                 "      : a = 1;",
+                 "  void go() {",
+                 "    Navigator.pop(context);")
+        got = self._h(".dart")(chr(10).join(lines))
+        self.assertIn("defaultEntityMatch4", got)
+        self.assertNotIn("pop", got)
+
+    def test_dart_does_not_harvest_calls_and_mentions(self):
+        """대조군 — 예약어 뒤 · 호출 · 주석은 선언이 아니다."""
+        lines = ("  return _ghost;",
+                 "  await _ghostCall();",
+                 "  _callOnly(context);",
+                 "  const SizedBox(height: 8),",
+                 "  // static double _commented() {",
+                 "  /// bool.fromEnvironment('COMMENTED_ENV')",
+                 "  setState(() {",
+                 "  super.initState();",
+                 "  child: Text('x'),")
+        self.assertEqual(self._h(".dart")(chr(10).join(lines)), set())
+
+    def test_dart_reads(self):
+        """읽는 자리 — 인자가 다음 줄로 넘어가도 거둔다."""
+        lines = ("const _ks = String.fromEnvironment('AISIM_MP_KS', defaultValue: '2,4');",
+                 "  static const String _url = String.fromEnvironment(",
+                 "      'CF_DB_URL', defaultValue: '');",
+                 "  final home = Platform.environment['HOME_DIR'];")
+        got = self._h(".dart")(chr(10).join(lines))
+        self.assertTrue({"AISIM_MP_KS", "CF_DB_URL", "HOME_DIR"} <= got, got)
+
+    def test_dart_config_key_constant(self):
+        """설정 키 문자열 상수 — 값이 그 키의 이름이다. 전대문자 꼴의 값만 거둔다."""
+        got = self._h(".dart")("  static const String keyDemoActive = 'DEMO_ACTIVE';" + chr(10)
+                               + "  static const String label = 'Hello world';")
+        self.assertIn("DEMO_ACTIVE", got)
+        self.assertNotIn("Hello world", got)
+
+    def test_typescript_reads(self):
+        lines = ("const aud = [Deno.env.get('CF_A'), Deno.env.get(\"CF_B\")];",
+                 "const k = process.env.NODE_KEY;",
+                 "const j = process.env['JOB_ID'];",
+                 "// Deno.env.get('IN_COMMENT')")
+        got = self._h(".ts")(chr(10).join(lines))
+        self.assertTrue({"CF_A", "CF_B", "NODE_KEY", "JOB_ID"} <= got, got)
+        self.assertNotIn("IN_COMMENT", got)
+
+    def test_powershell_reads(self):
+        lines = ("$key = $env:MACOS_SIGN_IDENTITY",
+                 "$v = [Environment]::GetEnvironmentVariable('APP_TOKEN')",
+                 "# $env:IN_COMMENT 을 읽는다")
+        got = self._h(".ps1")(chr(10).join(lines))
+        self.assertTrue({"MACOS_SIGN_IDENTITY", "APP_TOKEN"} <= got, got)
+        self.assertNotIn("IN_COMMENT", got)
+
+    def test_sql_schema_qualified_name(self):
+        """스키마를 붙인 이름은 스키마를 건너 이름을 거둔다."""
+        got = self._h(".sql")("CREATE OR REPLACE FUNCTION public.get_my_peer_ids()")
+        self.assertEqual(got, {"get_my_peer_ids"})
+
+
 class TestStructure(unittest.TestCase):
     """🔴 «평평하게 모은» 목록이 남아 있으면 되돌아간 것이다."""
 

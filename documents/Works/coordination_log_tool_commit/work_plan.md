@@ -58,7 +58,7 @@ tag: t604379575889
 |:-:|---|---|
 | A | 저장소 밖 검증(빈 커밋이 `git subtree split` 결과를 바꾸지 않나) · 마감 | **여기**(이 폴더) |
 | B | 설계 [DD-SK-04]<!--r425165600321--> 한 행 · `doc-work §1.8` 한 구절 | [`doc_procedure` Phase 233](../../Implementation/skills/doc_procedure/feature_task/phase_233.md)<!--r709843856007-->(2026-10-30 열었다 · 되돌아 링크가 있다) |
-| C | 규격 [다중세션운용]<!--r507203020869--> «작업 문서가 없는 일» 행에 한 구절 · 판 올림 | `doc_rules` Phase 187 — 규격 걸음에서 연다 |
+| C | 규격 [다중세션운용]<!--r507203020869--> «작업 문서가 없는 일» 행에 한 구절 · 판 올림 | [`doc_rules` Phase 187](../../Implementation/documentation_system/doc_rules/feature_task/phase_187.md)<!--r785497897146-->(2026-10-30 · 판 `v8.271` · 되돌아 링크가 있다) |
 
 - 판정: 고치는 설계 · skill · 규격은 모두 계속 산다 · skill 과 규격은 그것을 키워 온 Feature 가 따로 있다 — 자리가 둘 이상이라 조율형이다.
 - 닫힌 [coordination_log_commit_message](../coordination_log_commit_message/walkthrough.md)<!--r733965454448--> 는 다시 열지 않는다 — 링크만 건다.

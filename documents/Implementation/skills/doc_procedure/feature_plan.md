@@ -154,6 +154,8 @@ skills/
 
 ## 변경이력
 
+- **2026-10-30 (2차)** — [Phase 233](feature_task/phase_233.md)<!--r709843856007--> — `doc-work §1.8` «작업 문서가 없는 일» 행에 한 구절(마지막 커밋을 도구가 지었으면 그 뒤 빈 커밋 하나에 꼴을 붙인다).
+
 - **2026-10-30** — [Phase 233](feature_task/phase_233.md)<!--r709843856007--> 을 열었다 — 조정 지시의 마지막 커밋을 도구가 지었으면 그 뒤 빈 커밋에 조정 기록을 붙인다는 한 행을 설계 `DD-SK-04` 에 더하고 `doc-work §1.8` 에 잇는다(`Q-339`). 조율: [coordination_log_tool_commit](../../../Works/coordination_log_tool_commit/work_plan.md)<!--r604379575889--> 의 Phase B
 
 - **2026-10-29 (12차)** — [Phase 232](feature_task/phase_232.md)<!--r387532779704--> 을 닫았다 — 조정자 승인(사용자가 이 작업에 한해 맡김) 뒤 `8bfddb6e` · `138b276f` · `Q-337` 은 완료 639 가 승계했다.

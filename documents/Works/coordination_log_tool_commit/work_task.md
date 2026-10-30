@@ -40,9 +40,9 @@ tag: t110521203765
 - [x] 판 `v8.271` — 변경로그 · 설정 열쇠 · 본문 표기 · 생성기 · 이행표 칸(«고칠 파일은 없다») · [`doc_rules` Phase 187](../../Implementation/documentation_system/doc_rules/feature_task/phase_187.md)<!--r785497897146-->
 - [x] `check_all` 환기 판정 — 용어 정본: 새 용어 없음(«빈 커밋» 은 git 의 일반 낱말 `--allow-empty` 라 올리지 않는다) · 신선도 2쌍(`SDD` 흡수 조각 · `templates`): 바뀐 절 §4.8.10 을 쓰지 않아 고칠 것 없음
 
-## 3 skill ⬜ (Phase B)
+## 3 skill ✅ (2026-10-30 · Phase B)
 
-- [ ] `doc-work §1.8` «작업 문서가 없는 일» 행에 한 구절
+- [x] `doc-work §1.8` «작업 문서가 없는 일» 행에 한 구절 — `doc-coordinate` 는 고치지 않았다(찾는 법 `git log --grep` 이 빈 커밋도 찾는다)
 
 ## 4 검증 ⬜ (Phase A)
 

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-29
+updated: 2026-10-30
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -117,6 +117,7 @@ tag: t662879854391
 | 230 | [`doc-coordinate` — 여러 저장소의 일을 나눠 맡기는 절차 ✅ (2026-10-29)](feature_task/phase_230.md)<!--r880987246500--> | 🟢 |
 | 231 | [스킬 층 설계의 «실재하는 Feature» 표를 걷는다 — 대응은 Feature 계획서의 상위 행이 갖는다 ✅ (2026-10-29)](feature_task/phase_231.md)<!--r722108998039--> | 🟢 |
 | 232 | [작업 문서가 없는 조정 지시 — 조정 기록 칸을 결과 커밋 메시지까지 넓힌다 ✅ (2026-10-29)](feature_task/phase_232.md)<!--r387532779704--> | 🟢 |
+| 233 | [도구가 지은 마지막 커밋 — 그 뒤 빈 커밋에 조정 기록을 붙인다](feature_task/phase_233.md)<!--r709843856007--> | 🟡 |
 
 ## 관찰 기록
 

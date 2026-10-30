@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-10-30
 status: reviewed
 tag: t925536952542
 source:
@@ -67,7 +67,13 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 - 정리할 때 커밋을 지우지 않았다 — 옛 커밋마다 새 커밋이 하나 있다.
 - 작업 저장소에서는 필요 없다 — 문서의 번호가 그대로 있다.
 
+**같은 가지의 `excluded_anchors.txt` 는 공개본에서 뺀 문서의 닻 번호다**(2026-10-30 · 그 뒤 릴리스부터).
+문서의 숨은 번호(`<!--r…-->`)가 가리키는 대상이 공개본에 없을 때, 그 번호가 이 목록에 있으면 일부러 뺀 것이다 — 끊긴 참조가 아니다.
+번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
+
 ## 변경이력
+
+- **2026-10-30** — §3 에 `history-map` 의 «뺀 닻 목록»(`excluded_anchors.txt`)을 더하고 용어 요약표의 `history-map` 을 «대응표 한 파일만» 에서 고쳤다. 경위: [public_export Phase 14](../Implementation/deploy/public_export/feature_task/phase_14.md)<!--r105468085524-->
 
 - **2026-10-28** — 지원 범위의 macOS 줄을 공개 전 Mac 회차 결과로 고쳤다(배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin 통과) · Python 을 «3.9 이상» 으로. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 
@@ -88,6 +94,7 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 | 공개본 | 작업 저장소에서 개인 정보와 «안 냄» 등급을 뺀 사본 — 저장소 `ai-vv-dev` |
 | 작업 저장소 | 만든 사람이 실제로 고치는 저장소 — 공개본은 여기서 내보낸다 |
 | 대응표(commit-map) | 이력을 다시 쓸 때 나온 «옛 SHA → 새 SHA» 표 |
-| `history-map` | 대응표 한 파일만 담은 가지 — `main` 과 이력이 따로다 |
+| `history-map` | 대응표와 뺀 닻 목록을 담은 가지 — `main` 과 이력이 따로다 |
+| 뺀 닻 목록 | 공개본에서 뺀 문서에 있던 닻 번호 — «대상 없음» 참조가 일부러 뺀 것인지 가른다 |
 | 배포기 | skill · agent · 명령을 CLI 의 경로에 놓는 스크립트(`install.ps1`) |
 | 프로필 적용 | 작업 원칙 · 출력 스타일 · 설정 · MCP 를 새 장치에 되살리는 일(`bootstrap_profile.ps1`) |

@@ -129,9 +129,11 @@ git diff --name-only $old HEAD
 python scripts/export_public.py --push
 ```
 
-- 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward 로만, 대응표는 `history-map` 가지에 커밋 하나로.
+- 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward 로만, 대응표 · 뺀 닻 목록은 `history-map` 가지에 커밋 하나로.
+- **뺀 닻 목록**(`excluded_anchors.txt`)은 뺀 문서에 있던 닻 번호를 한 줄에 하나씩 싣는다 — 받는 쪽(사이트)이 «대상 없음» 참조를 의도된 부재와 끊긴 참조로 가른다. 번호만 싣고, 뺄 것이 없어도 빈 파일로 간다.
+  - 옛 tag 를 싣는 쪽은 가지 끝이 아니라 메시지가 `commit map for main <그 tag 의 공개8>` 인 `history-map` 커밋에서 읽는다 — 목록은 내보낼 때마다 다시 지어진다.
 - 공개용 원격을 «공개» 로 바꾸는 것은 도구가 하지 않는다 — 사람이 그 자리에서 정한다.
-- 결과 줄은 `보냈다 — main <공개8> (원본 <원본8>)` 이다 — 진척 기록에는 **둘을 함께** 옮겨 적는다.
+- 결과 줄은 `보냈다 — main <공개8> (원본 <원본8>) · history-map 에 대응표 · 뺀 닻 <n>` 이다 — 진척 기록에는 **두 SHA 를 함께** 옮겨 적는다.
 - 보낼 때마다 보낸 기록 표 `documents/secret/level_2/public_export/pushes.tsv` 에 한 줄이 더해진다 — **커밋한다**(장치 사이로 잇는다).
 - 규칙이 바뀐 판(첫 보내기 포함)이면 규칙 사본이 `documents/secret/level_1/public_export/<날짜>_<공개8>/` 에 남는다 — 커밋되지 않고 이 장치에만 산다.
 
@@ -197,6 +199,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-10-30 (2차)** — §6 에 «뺀 닻 목록»(`history-map` 의 `excluded_anchors.txt`)과 옛 tag 를 싣는 쪽이 읽는 커밋 · 결과 줄의 `· 뺀 닻 <n>` 을 더했다. 경위: [Phase 14](../Implementation/deploy/public_export/feature_task/phase_14.md)<!--r105468085524--> · 대기열 `Q-324`
 
 - **2026-10-30** — §7.2 를 «공개 전환 때» 에서 «릴리스마다» 로 넓혔다 — 이름은 판 번호 · 같은 판의 둘째 릴리스부터 «판-일련» · 이미 있는 tag 를 옮기지 않는다 · 전환 때는 새 tag 를 달지 않는다. §7 머리의 «clone 이 없으면 건너뛴다» 를 7.1 로 좁혔다. 경위: [public_release 계획서](../Works/public_release/work_plan.md)<!--r213213563302--> 결정 23 · 대기열 `Q-334`
 

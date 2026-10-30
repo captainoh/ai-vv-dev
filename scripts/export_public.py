@@ -43,6 +43,7 @@ DOCS = "documents"                 # 문서 루트 — 비밀 등급 폴더는 �
 COPY_DIR = "copy"                  # 출력 폴더 안의 사본 자리
 WORK_DIR = "work"                  # 출력 폴더 안의 규칙 파일 자리 — 저장소에 들지 않는다
 COMMIT_MAP = "commit_map.tsv"      # 대응표 — 열 둘(옛 SHA · 새 SHA)
+EXCLUDED_ANCHORS = "excluded_anchors.txt"   # 뺀 문서의 닻 번호 — 한 줄에 하나([SDD_deploy §14.3]<!--r308453377920--> · SR-184)
 REF = "main"                       # 내보내는 ref 는 하나다([SDD_deploy §14.1]<!--r505962367531--> 의 1)
 ZERO = "0" * 40                    # 정리 도구가 «지운 커밋» 에 적는 값
 # 출력 «밖» 에 남기는 자리([DD-TM-09]<!--r476096065390-->) — 출력은 언제 지워도 잃는 것이 없어야 한다
@@ -77,6 +78,7 @@ class Export:
     copy: Path                                      # 정리한 사본(작업 트리 있음)
     commit_map: Path                                # 대응표 파일
     excluded: list[str] = field(default_factory=list)  # 이력에서 뺀 경로(지난 경로 포함)
+    excluded_anchors: Path | None = None            # 뺀 문서의 닻 번호 목록 파일 — 뺄 것이 없어도 빈 파일로 있다
 
 
 def _write(path: Path, text: str) -> None:
@@ -130,6 +132,21 @@ def excluded_paths(copy: Path) -> list[str]:
         # 등급 폴더로 옮기기 «전» 의 판은 옛 커밋에 옛 경로로 남는다 — 그 경로까지 뺀다.
         out |= {p for p in _git("log", REF, "--follow", "--name-only", "--format=", "--", n,
                                 cwd=copy).split("\n") if p}
+    return sorted(out)
+
+
+def excluded_anchor_numbers(copy: Path, excluded: list[str]) -> list[str]:
+    """뺄 경로 안 `.md` 의 파일 닻 · 절 닻 번호 — 정리 «전» 사본의 끝에서 거둔다([SDD_deploy §14.3]<!--r308453377920--> · SR-184).
+
+    🔴 번호만 낸다 — 뺀 문서의 경로 · 제목은 그 자체가 비밀일 수 있다(사업 문서의 파일 이름).
+    🔴 정리 «전» 이다 — 정리가 그 파일들을 지우므로 정리 뒤에는 없다.
+    """
+    dirs = tuple(p for p in excluded if p.endswith("/"))
+    files = {p for p in excluded if not p.endswith("/")}
+    out: set[str] = set()
+    for n in _git("ls-tree", "-r", "-z", "--name-only", REF, cwd=copy).split("\0"):
+        if n.endswith(".md") and (n in files or n.startswith(dirs)):
+            out |= {a or b for a, b in ANCHOR_RE.findall(_git("show", f"{REF}:{n}", cwd=copy))}
     return sorted(out)
 
 
@@ -196,6 +213,7 @@ def export_copy(repo: Path, out: Path, rules: Rules) -> Export:
                     "--branch", REF, str(repo), str(copy)], check=True, capture_output=True)
     # 2) 정리 — 한 번 돈다. 빈 커밋 · 어긋난 합류 커밋을 지우지 않는다(SR-135).
     excluded = excluded_paths(copy)
+    anchors = excluded_anchor_numbers(copy, excluded)     # 정리 «전» 에 거둔다 — 정리가 그 파일들을 지운다
     _write(work / "mailmap", _mailmap(rules))
     _write(work / "expressions", _expressions(rules))
     cmd = [sys.executable, "-m", "git_filter_repo", "--quiet",
@@ -207,10 +225,12 @@ def export_copy(repo: Path, out: Path, rules: Rules) -> Export:
         _write(work / "paths", "\n".join(excluded) + "\n")
         cmd += ["--invert-paths", "--paths-from-file", str(work / "paths")]
     subprocess.run(cmd, cwd=str(copy), check=True, capture_output=True, stdin=subprocess.DEVNULL)
-    # 3) 대응표
+    # 3) 대응표 · 뺀 닻 목록 — 뺄 것이 없어도 빈 파일을 둔다(«목록 없음» 과 «0개» 를 받는 쪽이 가른다)
     commit_map = out / COMMIT_MAP
     _write_commit_map(copy, commit_map)
-    return Export(copy=copy, commit_map=commit_map, excluded=excluded)
+    excluded_anchors = out / EXCLUDED_ANCHORS
+    _write(excluded_anchors, "".join(f"{n}\n" for n in anchors))
+    return Export(copy=copy, commit_map=commit_map, excluded=excluded, excluded_anchors=excluded_anchors)
 
 
 # ── 관문 넷 ([SDD_deploy §14.5]<!--r278285981390-->) — 하나라도 실패하면 아무것도 보내지 않는다 ─────────
@@ -381,16 +401,22 @@ def check_continuity(copy: Path, remote: str) -> Gate:
                                  "force push 하지 않는다 — 사람에게 묻는다(작업 원칙 WP-3.11)")
 
 
-def push_public(copy: Path, commit_map: Path, rules: Rules) -> str:
-    """`main` 을 fast-forward 로 보내고, 대응표를 `history-map` 가지 끝 위에 커밋 하나로 얹는다."""
+def push_public(copy: Path, commit_map: Path, rules: Rules, excluded_anchors: Path) -> str:
+    """`main` 을 fast-forward 로 보내고, 대응표 · 뺀 닻 목록을 `history-map` 가지 끝 위에 커밋 하나로 얹는다.
+
+    🔴 메시지 꼴(`commit map for main <공개8>`)을 바꾸지 않는다 — 옛 tag 를 싣는 쪽이 그 꼴로 커밋을 찾는다([SDD_deploy §14.3]<!--r308453377920-->).
+    """
     remote = rules.remote
     _git("push", "--quiet", remote, f"{REF}:refs/heads/{REF}", cwd=copy)     # 🔴 --force 를 주지 않는다
     prev = _remote_head(copy, remote, HISTORY_MAP)
     if prev:
         _git("fetch", "--quiet", remote, f"refs/heads/{HISTORY_MAP}:refs/remotes/public/{HISTORY_MAP}", cwd=copy)
-    blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=str(copy), input=commit_map.read_bytes(),
-                          capture_output=True, check=True).stdout.decode().strip()
-    tree = subprocess.run(["git", "mktree"], cwd=str(copy), input=f"100644 blob {blob}\t{COMMIT_MAP}\n".encode(),
+    rows = []
+    for name, path in ((COMMIT_MAP, commit_map), (EXCLUDED_ANCHORS, excluded_anchors)):   # 이름순
+        blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=str(copy), input=path.read_bytes(),
+                              capture_output=True, check=True).stdout.decode().strip()
+        rows.append(f"100644 blob {blob}\t{name}\n")
+    tree = subprocess.run(["git", "mktree"], cwd=str(copy), input="".join(rows).encode(),
                           capture_output=True, check=True).stdout.decode().strip()
     head = _git("rev-parse", REF, cwd=copy).strip()
     env = dict(os.environ, GIT_AUTHOR_NAME=rules.name or "export_public",
@@ -1033,7 +1059,8 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
     """[SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 7 — 8(걷기)은 main 이 붙인다."""
     r = export_copy(repo, out, rules)
     n = _git("rev-list", "--count", REF, cwd=r.copy).strip()
-    print(f"[export_public] 사본 {r.copy} · 커밋 {n} · 뺀 경로 {len(r.excluded)} · 대응표 {r.commit_map}")
+    n_anchors = len(r.excluded_anchors.read_bytes().splitlines())
+    print(f"[export_public] 사본 {r.copy} · 커밋 {n} · 뺀 경로 {len(r.excluded)} · 뺀 닻 {n_anchors} · 대응표 {r.commit_map}")
     work = out / WORK_DIR
     gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
     gates.append(Gate("공개본 자체", False, "건너뜀(--no-self)") if a.no_self else gate_self(repo, r.copy, work, rules))
@@ -1056,9 +1083,9 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
     if not rules.remote:
         print("[export_public] 장치 설정에 공개용 원격(public_export.remote)이 없다 — 보내지 않는다")
         return 1
-    head = push_public(r.copy, r.commit_map, rules)
+    head = push_public(r.copy, r.commit_map, rules, r.excluded_anchors)
     source = origins.get(head, "")
-    print(f"[export_public] 보냈다 — main {head[:8]} (원본 {source[:8]}) · history-map 에 대응표")
+    print(f"[export_public] 보냈다 — main {head[:8]} (원본 {source[:8]}) · history-map 에 대응표 · 뺀 닻 {n_anchors}")
     copied = record_push(repo, head, source, fp, rules)
     print(f"[export_public] 보낸 기록 {PUSH_LOG} 에 한 줄을 더했다 — 커밋한다"
           + (f" · 규칙이 바뀐 판이라 사본을 {copied} 에 남겼다" if copied else ""))

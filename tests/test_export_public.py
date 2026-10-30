@@ -3,7 +3,7 @@
 
 설계: documents/SDD/010_SDD_deploy.md — [DD-TM-07]<!--r284570143940--> ·
       [SDD_deploy §14.2]<!--r142470163266--> 정리 규칙 · [SDD_deploy §14.3]<!--r308453377920--> 대응표
-요구: SR-134 · SR-135 · SR-136 · SR-147 · SR-148
+요구: SR-134 · SR-135 · SR-136 · SR-147 · SR-148 · SR-184
 경위: documents/Implementation/deploy/public_export/feature_task/phase_01.md
 
 🔴 Phase 1(시험 먼저)에 썼다 — 도구가 사본만 뜨는 동안에는 정리 · 대응표 시험이 실패해야 한다.
@@ -255,6 +255,62 @@ class TestExportPublic(unittest.TestCase):
         self.assertIn(mapped[:8], _git(self.copy, "log", "--format=%B", "main"))
 
 
+@unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
+class TestExcludedAnchors(unittest.TestCase):
+    """뺀 문서의 닻 번호 목록 ([SDD_deploy §14.3]<!--r308453377920--> · SR-184 · 2026-10-30 · public_export Phase 14).
+
+    🔴 받는 쪽(사이트)이 «대상 없음» 참조를 의도된 부재와 끊긴 참조로 가르는 자리다 — 번호만 싣는다.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="export_anchors_"))
+        repo = cls.tmp / "work"
+        repo.mkdir()
+        _git(repo, "init", "-q", "-b", "main")
+        _git(repo, "config", "core.autocrlf", "false")
+        _git(repo, "config", "commit.gpgsign", "false")
+        _write(repo, "documents/guide.md", GUIDE)
+        _write(repo, "documents/secret/policy.md", POLICY)
+        _write(repo, "documents/secret/level_2/Analysis/biz.md",
+               BIZ + "\n## 수치 [수치]<!--t900000000102-->\n")
+        _write(repo, "documents/secret/level_2/raw.txt", "<!--t900000000999-->\n")       # .md 가 아니다
+        _write(repo, "documents/secret/level_3/open.md",
+               "---\ntype: analysis\nupdated: 2026-10-30\nstatus: draft\ntag: t900000000301\n---\n\n# 내보내는 등급\n")
+        _commit(repo, EMAIL_A, "공개 안내 · 비밀 문서 · 내보내는 등급")
+        cls.r = E.export_copy(repo, cls.tmp / "out", RULES)
+        cls.body = cls.r.excluded_anchors.read_bytes().decode("utf-8")
+        empty = cls.tmp / "empty"
+        empty.mkdir()
+        _git(empty, "init", "-q", "-b", "main")
+        _git(empty, "config", "commit.gpgsign", "false")
+        _write(empty, "documents/guide.md", GUIDE)
+        _write(empty, "documents/secret/policy.md", POLICY)
+        _commit(empty, EMAIL_A, "비밀 문서가 없다")
+        cls.r_empty = E.export_copy(empty, cls.tmp / "out_empty", RULES)
+
+    @classmethod
+    def tearDownClass(cls):
+        _rmtree(cls.tmp)
+
+    def test_lists_anchor_numbers_of_left_out_documents(self):
+        """파일 닻 · 절 닻 둘 다 — 한 줄에 하나 · 정렬 · 끝 줄바꿈."""
+        self.assertEqual(self.body, "900000000101\n900000000102\n")
+
+    def test_public_and_exported_grade_numbers_are_not_listed(self):
+        for n in ("900000000201", "900000000202", "900000000301", "900000000999"):
+            self.assertNotIn(n, self.body)
+
+    def test_no_path_or_title(self):
+        for word in ("documents", "secret", "biz", "Analysis", "매출", "수치", ".md"):
+            self.assertNotIn(word, self.body)
+
+    def test_empty_file_when_nothing_is_left_out(self):
+        """«목록 없음»(이 파일 전 릴리스)과 «0개» 를 받는 쪽이 가른다."""
+        self.assertTrue(self.r_empty.excluded_anchors.is_file())
+        self.assertEqual(self.r_empty.excluded_anchors.read_bytes(), b"")
+
+
 def _fake_token() -> str:
     """비밀값 검사기가 «GitHub 토큰» 으로 읽는 꼴 — 실행할 때 짓는다.
 
@@ -340,16 +396,20 @@ class TestGatesAndPush(unittest.TestCase):
         g = E.check_continuity(r1.copy, str(bare))
         self.assertTrue(g.ok)
         self.assertIn("첫 공개", g.detail)
-        head1 = E.push_public(r1.copy, r1.commit_map, rules)
+        head1 = E.push_public(r1.copy, r1.commit_map, rules, r1.excluded_anchors)
         self.assertEqual(_git(bare, "rev-parse", "main").strip(), head1)
         self.assertEqual(_git(bare, "show", "history-map:commit_map.tsv"),
                          r1.commit_map.read_text(encoding="utf-8"))
+        # 뺀 닻 목록이 대응표와 같은 커밋에 간다(SDD_deploy §14.3 · SR-184)
+        self.assertEqual(_git(bare, "show", "history-map:excluded_anchors.txt"), "900000000101\n")
+        self.assertEqual(_git(bare, "log", "-1", "--format=%s", "history-map").strip(),
+                         f"commit map for main {head1[:8]}")
         # 작업 저장소에 커밋 하나 → 다시 정리하면 앞선 공개본 위에 이어진다(결정성)
         _write(repo, "documents/guide.md", GUIDE + "- 둘째 덧붙임\n")
         _commit(repo, EMAIL_A, "둘째 갱신")
         r2 = E.export_copy(repo, self.tmp / "p2", rules)
         self.assertTrue(E.check_continuity(r2.copy, str(bare)).ok)
-        head2 = E.push_public(r2.copy, r2.commit_map, rules)
+        head2 = E.push_public(r2.copy, r2.commit_map, rules, r2.excluded_anchors)
         self.assertTrue(_git_ok(bare, "merge-base", "--is-ancestor", head1, head2))
         self.assertEqual(_git(bare, "rev-list", "--count", "history-map").strip(), "2")
         # 정리 규칙이 바뀌면 SHA 가 갈린다 → 보내지 않는다
@@ -621,7 +681,7 @@ class TestCleanAndPlacement(unittest.TestCase):
         _git(cls.tmp, "init", "-q", "--bare", "-b", "main", str(cls.bare))
         cls.rules = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE, name=NAME, remote=str(cls.bare))
         r = E.export_copy(cls.repo, cls.tmp / "seed", cls.rules)          # 보낸 판 — history-map 에 실린다
-        head = E.push_public(r.copy, r.commit_map, cls.rules)
+        head = E.push_public(r.copy, r.commit_map, cls.rules, r.excluded_anchors)
         E.record_push(cls.repo, head, E.origin_map(r.commit_map)[head], E.rules_fingerprint(cls.rules),
                       cls.rules, today="2026-10-29")
         cls.changed = E.Rules(noreply=NOREPLY, emails=RULES.emails, replace=REPLACE + [("안내", "소개")],

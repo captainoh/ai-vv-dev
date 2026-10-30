@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-29
+updated: 2026-10-30
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -137,7 +137,8 @@ python scripts/export_public.py --push
 
 ## 7. 보낸 뒤 — 같은 장치의 공개 사본 clone [공개사본clone]<!--t273156711016-->
 
-**같은 장치에 공개용 원격의 clone 을 두고 다른 세션 · 도구가 그것을 읽을 때만** 밟는다. clone 이 없으면 건너뛴다.
+**같은 장치에 공개용 원격의 clone 을 두고 다른 세션 · 도구가 그것을 읽을 때** 밟는다.
+clone 이 없으면 7.1 은 건너뛴다 — 7.2 의 tag 는 릴리스마다 달아야 하므로 그때 clone 을 받는다.
 
 | 누가 | clone 에 하는 일 |
 |---|---|
@@ -154,18 +155,22 @@ git -C <공개 사본 clone> rev-parse HEAD   # 보내기 출력의 «main <SHA>
 - `pull --ff-only` 가 실패하면(clone 에 원격에 없는 커밋이 있다) 멈추고 사람에게 묻는다 — clone 을 되돌리거나 덮어쓰지 않는다.
 - clone 을 plugin 원본(directory)으로 읽는 Claude 세션이 열려 있으면, 빨리감기 뒤 그 세션에서 `/reload-plugins` 를 한다.
 
-### 7.2 공개 전환 때 — tag
+### 7.2 릴리스마다 — tag
 
-**공개 전환(가시성을 public 으로 바꾸기)과 같은 확인 안에서 밟는다** — tag push 도 밖으로 나가는 쓰기다.
+**보낼 때마다 7.1 다음에 밟는다** — 사이트가 출처를 그 tag 로 고정해 게재한다.
+tag push 도 밖으로 나가는 쓰기다 — 그 릴리스를 보내기로 한 확인 안에 든다.
 
 ```powershell
-git -C <공개 사본 clone> tag -a <tag 이름> -m "public switch" <전환 커밋>
+git -C <공개 사본 clone> tag -l "v<판>*"                                       # 이 판에 이미 단 이름
+git -C <공개 사본 clone> tag -a <tag 이름> -m "release <tag 이름>" <릴리스 커밋>
 git -C <공개 사본 clone> push origin <tag 이름>
 ```
 
 - **tag 는 공개 사본 clone 에서 만든다** — 작업 저장소에는 공개본의 커밋이 없고, 내보내기는 tag 를 옮기지 않는다.
-- `<전환 커밋>` 은 7.1 에서 확인한 `HEAD` 다.
-- `<tag 이름>` 은 전환 때 정한다 — 이 저장소의 규칙은 [public_release 계획서](../Works/public_release/work_plan.md)<!--r213213563302--> 결정 23 이다.
+- `<릴리스 커밋>` 은 7.1 에서 확인한 `HEAD` 다.
+- `<tag 이름>` 은 그때의 규격 판 번호다 — 판이 오른 뒤 첫 릴리스는 판 번호 그대로(`v8.274`) · 같은 판의 둘째 릴리스부터 «판-일련»(`v8.274-2` · `v8.274-3` …). 규칙의 정본은 [public_release 계획서](../Works/public_release/work_plan.md)<!--r213213563302--> 결정 23 이다.
+- **이미 있는 tag 를 옮기지 않는다** — 같은 이름이 원격에 있으면 멈추고 사람에게 묻는다. 옮기면 사이트가 고정한 출처가 바뀐다.
+- **공개 전환 때는 새 tag 를 달지 않는다** — 가시성만 바꾼다. 앞서 단 tag 와 SHA 는 그대로다.
 - GitHub 화면에서 tag 를 만들었다면 내보낸 세션이 `git -C <공개 사본 clone> fetch --tags` 로 clone 에 들여온다.
 
 ## 8. 출력 폴더 — 자리와 뒷정리
@@ -192,6 +197,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-10-30** — §7.2 를 «공개 전환 때» 에서 «릴리스마다» 로 넓혔다 — 이름은 판 번호 · 같은 판의 둘째 릴리스부터 «판-일련» · 이미 있는 tag 를 옮기지 않는다 · 전환 때는 새 tag 를 달지 않는다. §7 머리의 «clone 이 없으면 건너뛴다» 를 7.1 로 좁혔다. 경위: [public_release 계획서](../Works/public_release/work_plan.md)<!--r213213563302--> 결정 23 · 대기열 `Q-334`
 
 - **2026-10-29 (6차)** — 출력의 기본 자리를 장치 설정 `out_root` 로 바꿨다 — §1 준비 표에 «출력 자리» · §2 · §5 · §6 의 명령에서 `--out <빈 폴더>` 를 걷고 «첫 줄에 찍힌 자리» 로 · §8 의 자리 · 출력 전용 · 운영체제 임시 폴더 · «쌓인다 — 회차를 마치면 `--clean`». 세션 scratchpad 를 기본으로 권하던 줄은 걷었다. 경위: [Phase 13](../Implementation/deploy/public_export/feature_task/phase_13.md)<!--r965662988672-->
 

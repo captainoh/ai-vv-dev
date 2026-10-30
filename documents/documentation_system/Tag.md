@@ -265,10 +265,10 @@ tag: t185390181258
 | DD-DS-21 | `534190083239` | DD-DS-21 |  | 수동 | [032_edition.md](../SDD/040_SDD_documentation_system/032_edition.md) | 3.18 원자성은 git 이 갖는다 — (DD-DS-21) | 7 |
 | DD-DS-22 | `580151477129` | DD-DS-22 |  | 수동 | [032_edition.md](../SDD/040_SDD_documentation_system/032_edition.md) | 3.19 견주기는 왕복 «앞» 에 서고 멈추기만 한다 — (… | 13 |
 | DD-DS-23 | `248439000725` | DD-DS-23 |  | 수동 | [032_edition.md](../SDD/040_SDD_documentation_system/032_edition.md) | 3.20 판을 올릴지는 «규격» 이 정한다 — (DD-DS-… | 1 |
-| DD-DS-24 | `767947235580` | DD-DS-24 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.21 «왜 다른가» 는 합류가 필요한지로 가른다 — (D… | 12 |
-| DD-DS-25 | `137970784710` | DD-DS-25 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.22 «담김» 은 split 기준 공통 조상에서 «내용»… | 3 |
+| DD-DS-24 | `767947235580` | DD-DS-24 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.21 «왜 다른가» 는 합류가 필요한지로 가른다 — (D… | 13 |
+| DD-DS-25 | `137970784710` | DD-DS-25 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.22 «담김» 은 split 기준 공통 조상에서 «내용»… | 4 |
 | DD-DS-26 | `417703353842` | DD-DS-26 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.23 보낸 뒤 «기준점» 을 옮긴다 — (DD-DS-26) | 14 |
-| DD-DS-27 | `960626236787` | DD-DS-27 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.24 `split` 이 죽으면 «같은 결과를 지어» 보낸… | 15 |
+| DD-DS-27 | `960626236787` | DD-DS-27 |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | 3.24 둘 이상 품었거나 `split` 이 죽으면 «같은 … | 16 |
 | DD-DS-28 | `148718067014` | DD-DS-28 |  | 수동 | [034_generated.md](../SDD/040_SDD_documentation_system/034_generated.md) | 3.25 생성물은 «다시 쓰는 그 실행 안에서» 갱신일을 함… | 14 |
 | DD-DS-29 | `149924754519` | DD-DS-29 |  | 수동 | [034_generated.md](../SDD/040_SDD_documentation_system/034_generated.md) | 3.26 생성물은 다시 써도 «자기가 만들지 않은 머리» 를… | 9 |
 | DD-DS-30 | `821061272031` | DD-DS-30 |  | 수동 | [031_seed.md](../SDD/040_SDD_documentation_system/031_seed.md) | 3.27 본문 언어 — 심은 «뒤» 에 옮긴다 — · (DD… | 9 |
@@ -708,7 +708,7 @@ tag: t185390181258
 | SR-123 | `886363611705` | SR-123 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-123 · 추적 ID 를 인용한 제목에 참조 Tag 가… | 22 |
 | SR-124 | `865187812113` | SR-124 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-124 · 번호 하나로 그 절의 «내용» 과 «가리키는… | 8 |
 | SR-125 | `749227337056` | SR-125 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-125 · 새 대기열 번호는 «이 저장소가 발급한» 것… | 38 |
-| SR-126 | `884240184051` | SR-126 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-126 · 왕복은 `split` 이 죽어도 완주한다 | 19 |
+| SR-126 | `884240184051` | SR-126 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-126 · 왕복은 `split` 이 죽어도 완주한다 | 20 |
 | SR-127 | `798796758984` | SR-127 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-127 · 생성물의 갱신일은 그 내용이 다시 쓰인 때를… | 17 |
 | SR-128 | `202652121437` | SR-128 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-128 · Codex 세션은 작업공간의 어느 저장소에서… | 14 |
 | SR-129 | `736723529876` | SR-129 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-129 · 작업 원칙 전문이 저장소 고유 지시를 밀어내… | 12 |
@@ -768,7 +768,7 @@ tag: t185390181258
 | SR-178 | `507387024713` | SR-178 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-178 · 사람이 정할 결정은 파일 작업 «전» 에 한… | 9 |
 | SR-179 | `245688593470` | SR-179 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-179 · 작업 문서가 없는 조정 지시는 그 결과 커밋… | 17 |
 | SR-18 | `838906753666` | SR-18 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-18 · 파일을 되쓰는 도구는 그 파일의 «줄끝» 을 … | 64 |
-| SR-180 | `885529886844` | SR-180 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-180 · 왕복 상태 조회는 «보낼 것» 과 «원격에만… | 6 |
+| SR-180 | `885529886844` | SR-180 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-180 · 왕복 상태 조회는 «보낼 것» 과 «원격에만… | 13 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 35 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
@@ -3279,7 +3279,7 @@ tag: t185390181258
 | work_plan | `966536980818` |  |  | 수동 | [work_plan.md](../Works/workspace_profile_portability/work_plan.md) | (파일) | 4 |
 | work_plan | `966584073201` |  |  | 수동 | [work_plan.md](../Works/work_task_foldering/work_plan.md) | (파일) | 7 |
 | work_plan | `968976653670` |  |  | 수동 | [work_plan.md](../Works/answer_log_and_req_tests/work_plan.md) | (파일) | 6 |
-| work_plan | `972323426475` |  |  | 수동 | [work_plan.md](../Works/subtree_split_skip/work_plan.md) | (파일) | 5 |
+| work_plan | `972323426475` |  |  | 수동 | [work_plan.md](../Works/subtree_split_skip/work_plan.md) | (파일) | 7 |
 | work_plan | `973178915654` |  |  | 수동 | [work_plan.md](../Works/doc_system_requirement/work_plan.md) | (파일) | 2 |
 | work_plan | `978916468521` |  |  | 수동 | [work_plan.md](../Works/roundtrip_guard_ahead/work_plan.md) | (파일) | 3 |
 | work_plan | `979725360626` |  |  | 수동 | [work_plan.md](../Works/rule_monitoring_feature_split/work_plan.md) | (파일) | 2 |

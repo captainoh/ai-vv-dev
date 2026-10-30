@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-10-26
+updated: 2026-10-30
 status: reviewed
 entrypoint: directory
 tag: t808011663892
@@ -9,7 +9,7 @@ implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
              SR-78, SR-79,
              SR-91, SR-92, SR-93, SR-94, SR-95, SR-109, SR-113,
              SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143,
-             SR-153, SR-156, SR-158]
+             SR-153, SR-156, SR-158, SR-180]
 source:
   - documents/documentation_system/README.md
   - documents/documentation_system/020_scope.md

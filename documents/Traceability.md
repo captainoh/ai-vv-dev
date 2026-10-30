@@ -27,7 +27,7 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 41 | 41 | 0 |
-| SyRS | 174 | 173 | 1 |
+| SyRS | 174 | 174 | 0 |
 | SDD | 126 | 126 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 34 | — | — |
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-180` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -265,7 +264,8 @@ tag: t180225282494
 | [SR-113]<!--r435547680294--> 갈린 것과 앞선 것 | `040_SDD_documentation_system` | **[§3.21](SDD/040_SDD_documentation_system/033_absorb.md)<!--r767947235580-->** | 합류 여부로 가른다 · 보내기만 연다 |
 | [SR-120]<!--r795137169398--> 이미 담긴 갈림 | `040_SDD_documentation_system` | **[§3.22](SDD/040_SDD_documentation_system/033_absorb.md)<!--r137970784710-->** | 담김 판정 · 합류 뒤 트리 확인 |
 | [SR-121]<!--r609022699875--> 보낸 뒤 기준점 | `040_SDD_documentation_system` | **[§3.23](SDD/040_SDD_documentation_system/033_absorb.md)<!--r417703353842-->** | 보내기 성공 뒤 split 결과 잇기 |
-| [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 |
+| [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 · 둘 이상 품으면 split 을 부르지 않는다 |
+| [SR-180]<!--r885529886844--> 왕복 상태 조회는 양쪽을 센다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 상태 조회도 S' 를 지어 센다 · 참조에 붙이지 않는다 |
 | [SR-127]<!--r798796758984--> 생성물의 갱신일 | `040_SDD_documentation_system` | **[§3.25](SDD/040_SDD_documentation_system/034_generated.md)<!--r148718067014-->** | 공통 갱신일 쓰기 — 대상은 생성기 전부 |
 | [SR-130]<!--r676400006624--> 생성물의 머리 | `040_SDD_documentation_system` | **[§3.26](SDD/040_SDD_documentation_system/034_generated.md)<!--r149924754519-->** | 머리 이어받기 공용 함수 · 공용 저장소 찾기 |
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool/110_external.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
@@ -373,6 +373,7 @@ tag: t180225282494
 
 - **2026-10-30** — **§4.1 의 [OC-0016]<!--r812783168718--> 에 [SR-180]<!--r885529886844--> 을 이었다** — 흐름 5 · 6(보낸다 · 당겨 온다)의 어느 쪽인지를 상태 조회가 센다.
   **§4.2 에는 설계가 선 뒤에 잇는다** — 그 사이 `검사 D25` 가 이 요구를 «사슬이 멎는다» 로 짚는 것이 맞다.
+  같은 날 설계 층에서 §4.2 에 [SR-180]<!--r885529886844--> → `SDD §3.24` 를 이었다 · [SR-126]<!--r884240184051--> 행의 이행물 칸에 «둘 이상 품으면 split 을 부르지 않는다» 를 더했다.
   경위: [subtree_split_skip 계획서](Works/subtree_split_skip/work_plan.md)<!--r972323426475-->
 
 - **2026-09-14 (2차)** — **§4.2 에 `SDD §20` 을 이었다** — [SR-118]<!--r253011835071--> · [SR-119]<!--r150145352779--> 를 받는 설계가 섰다. 같은 행에 [SR-60]<!--r482523573845--> 을 두었다 — `검사 R3` 의 판독 넓힘이 그 절에 있다.

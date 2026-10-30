@@ -452,7 +452,7 @@ tag: t299259570106
 | OC-0034 | `221341513087` | OC-0034 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0034 · 인용을 따라가 원문을 확인한다 | 5 |
 | OC-0035 | `135079368068` | OC-0035 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0035 · 생성물을 다시 만들고 그것이 «언제 것인지… | 9 |
 | OC-0036 | `814297317862` | OC-0036 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0036 · 루트를 넘는 번호가 그 루트에서 풀린다 | 4 |
-| OC-0037 | `247832808336` | OC-0037 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 25 |
+| OC-0037 | `247832808336` | OC-0037 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 29 |
 | OC-0038 | `602379296595` | OC-0038 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0038 · 다른 언어로 채택한다 — 본문은 그 언어로… | 7 |
 | OC-0039 | `260389675752` | OC-0039 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 6 |
 | OC-0040 | `463676947236` | OC-0040 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 8 |
@@ -727,7 +727,7 @@ tag: t299259570106
 | SR-135 | `981985207597` | SR-135 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-135 · 공개본은 작업 저장소의 커밋을 하나도 빼지 … | 7 |
 | SR-136 | `283057796325` | SR-136 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-136 · 공개본에서 옛 커밋 표기를 새 커밋으로 풀 … | 4 |
 | SR-137 | `527967190321` | SR-137 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-137 · 같은 상태에서 만들면 같은 공개본 이력이 나… | 7 |
-| SR-138 | `497011963933` | SR-138 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-138 · 공개본에서 뺀 문서를 가리키는 참조가 «끊긴… | 7 |
+| SR-138 | `497011963933` | SR-138 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-138 · 공개본에서 뺀 문서를 가리키는 참조가 «끊긴… | 10 |
 | SR-139 | `473781334833` | SR-139 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-139 · 공개본은 받은 그대로 설치되고 검사와 시험이… | 6 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 23 |
 | SR-140 | `155033329635` | SR-140 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-140 · 검사가 다른 언어로 옮긴 본문을 받아들인다 | 6 |
@@ -778,6 +778,7 @@ tag: t299259570106
 | SR-181 | `140277609372` | SR-181 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-181 · 작업자 세션의 문 셋은 사람이 연다 — 도구… | 20 |
 | SR-182 | `416910691779` | SR-182 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-182 · 작업자의 보고는 조정자에게 닿는다 — 보고가… | 7 |
 | SR-183 | `151729519947` | SR-183 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-183 · 조정자는 권한 창에 막힌 작업자를 알아본다 | 12 |
+| SR-184 | `821945798631` | SR-184 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-184 · 공개본을 받는 쪽이 «뺀 문서의 닻» 을 기… | 5 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 35 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
@@ -906,7 +907,7 @@ tag: t299259570106
 | WP-3.7 | `599264244146` | WP-3.7 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 17 |
 | WP-3.8 | `748051812498` | WP-3.8 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` | WP-3.9 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
-| WP-30 | `893727172931` | WP-30 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 44 |
+| WP-30 | `893727172931` | WP-30 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 45 |
 | WP-31 | `820985017936` | WP-31 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 115 |
 | WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 28 |
 | WP-33 | `185317467834` | WP-33 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 9 |
@@ -3651,7 +3652,7 @@ tag: t299259570106
 | work_task | `911361396853` |  |  | 수동 | [work_task.md](Works/third_party_readability/work_task.md) | (파일) | 2 |
 | work_task | `913891144656` |  |  | 수동 | [work_task.md](Works/surface_log_append/work_task.md) | (파일) | 1 |
 | work_task | `915440193813` |  |  | 수동 | [work_task.md](Works/source_ref_guard/work_task.md) | (파일) | 2 |
-| work_task | `917204758454` |  |  | 수동 | [work_task.md](Works/public_release/work_task.md) | (파일) | 43 |
+| work_task | `917204758454` |  |  | 수동 | [work_task.md](Works/public_release/work_task.md) | (파일) | 45 |
 | work_task | `920082241214` |  |  | 수동 | [work_task.md](Works/check_code_layer_map/work_task.md) | (파일) | 2 |
 | work_task | `923952532407` |  |  | 수동 | [work_task.md](Works/queue_reference_integrity/work_task.md) | (파일) | 0 |
 | work_task | `923967435733` |  |  | 수동 | [work_task.md](Works/chain_document_grammar/work_task.md) | (파일) | 2 |

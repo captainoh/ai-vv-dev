@@ -111,7 +111,7 @@ skills/
 
 ## 변경이력
 
-- **2026-10-30** — [Phase 10](feature_task/phase_10.md)<!--r470077834223--> 을 열었다 — `subtree-absorb` 함정 11 의 원인 · 대응을 2026-10-30 측정에 맞춘다. 조율형 Phase B 다 — 경위: [subtree_split_skip 계획서](../../../Works/subtree_split_skip/work_plan.md)<!--r972323426475-->
+- **2026-10-30** — [Phase 10](feature_task/phase_10.md)<!--r470077834223--> 을 열고 고쳤다 — `subtree-absorb` 함정 11 의 원인 · 대응을 2026-10-30 측정에 맞췄다(둘 이상 품으면 split 을 부르지 않는다 · 판 `v8.272`). 닫기는 triangle_game 도구 검증 결과를 받은 뒤다. 조율형 Phase B 다 — 경위: [subtree_split_skip 계획서](../../../Works/subtree_split_skip/work_plan.md)<!--r972323426475-->
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 4건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

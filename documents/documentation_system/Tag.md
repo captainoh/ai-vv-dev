@@ -569,7 +569,7 @@ tag: t185390181258
 | Q-332 | `174599681653` | Q-332 |  | 수동 | [entry_2026-10-29_public_clone_guide.md](../Project_Task/completed_631_660/entry_2026-10-29_public_clone_guide.md) | (파일) | 1 |
 | Q-333 | `535927462741` | Q-333 |  | 수동 | [entry_2026-10-29_old_outputs_cleaned.md](../Project_Task/completed_631_660/entry_2026-10-29_old_outputs_cleaned.md) | (파일) | 1 |
 | Q-334 | `355702256640` | Q-334 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-335 | `355349404794` | Q-335 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-335 | `355349404794` | Q-335 |  | 수동 | [entry_2026-10-30_q335_closed.md](../Project_Task/completed_631_660/entry_2026-10-30_q335_closed.md) | (파일) | 2 |
 | Q-336 | `578092687103` | Q-336 |  | 수동 | [entry_2026-10-29_skills_feature_table.md](../Project_Task/completed_631_660/entry_2026-10-29_skills_feature_table.md) | (파일) | 1 |
 | Q-337 | `248764868223` | Q-337 |  | 수동 | [entry_2026-10-29_coordination_log_commit_message.md](../Project_Task/completed_631_660/entry_2026-10-29_coordination_log_commit_message.md) | (파일) | 2 |
 | Q-338 | `972506091287` | Q-338 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -643,7 +643,7 @@ tag: t185390181258
 | SDD_deploy §14.2 | `142470163266` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.2 정리 규칙 — 무엇을 어떻게 바꾸나 | 11 |
 | SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 6 |
 | SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 4 |
-| SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 넷을 다 통과한다 | 9 |
+| SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 넷을 다 통과한다 | 10 |
 | SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 9 |
 | SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 8 |
 | SDD_deploy §15 | `609022077134` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 15. 파일 지도 — 어느 절이 어느 파일에 있나 | 1 |
@@ -750,12 +750,12 @@ tag: t185390181258
 | SR-161 | `690593101575` | SR-161 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-161 · 문서를 나눈 뒤 나누기 전 문장이 빠짐없이 … | 10 |
 | SR-162 | `108548886091` | SR-162 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-162 · 문서를 나눈 뒤 검사의 답이 나누기 전과 달… | 5 |
 | SR-163 | `928261620781` | SR-163 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-163 · 문서를 나눠도 그 문서를 근거로 건 문서의 … | 17 |
-| SR-164 | `926540207504` | SR-164 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-164 · 내보내기가 남기거나 알리는 커밋 표기는 그 … | 10 |
+| SR-164 | `926540207504` | SR-164 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-164 · 내보내기가 남기거나 알리는 커밋 표기는 그 … | 11 |
 | SR-165 | `833501621957` | SR-165 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-165 · 마지막으로 보낸 공개본의 정리 규칙은 장치 … | 4 |
 | SR-166 | `900340981241` | SR-166 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-166 · 정리 규칙이 마지막으로 보낸 공개본의 것과 … | 1 |
-| SR-167 | `518427042428` | SR-167 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-167 · 내보내기가 끝나면 출력에 정리 규칙 파일과 … | 8 |
-| SR-168 | `623155926118` | SR-168 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-168 · 내보내기 출력은 그 출력에만 있는 것을 옮긴… | 8 |
-| SR-169 | `818623738267` | SR-169 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-169 · 내보내기 출력은 다른 저장소의 작업 트리나 … | 8 |
+| SR-167 | `518427042428` | SR-167 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-167 · 내보내기가 끝나면 출력에 정리 규칙 파일과 … | 9 |
+| SR-168 | `623155926118` | SR-168 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-168 · 내보내기 출력은 그 출력에만 있는 것을 옮긴… | 10 |
+| SR-169 | `818623738267` | SR-169 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-169 · 내보내기 출력은 다른 저장소의 작업 트리나 … | 9 |
 | SR-17 | `752303719889` | SR-17 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-17 · 감시하는 기계 자신이 회귀로 점검된다 | 51 |
 | SR-170 | `218002004600` | SR-170 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-170 · 조정 지시의 원문과 그 결과가 받은 저장소의… | 17 |
 | SR-171 | `185523732430` | SR-171 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-171 · 사람이 작업자에게 직접 지시하면 조정자가 한… | 2 |
@@ -777,7 +777,7 @@ tag: t185390181258
 | SR-24 | `817421952459` | SR-24 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-24 · MCP 의 장치 종속 값 이식 | 4 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 9 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
-| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 61 |
+| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 62 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 212 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 11 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
@@ -876,7 +876,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 728 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 729 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1278,7 +1278,7 @@ tag: t185390181258
 | completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 31 |
 | completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](../Project_Task/completed_571_600.md) | (파일) | 31 |
 | completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](../Project_Task/completed_601_630.md) | (파일) | 31 |
-| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](../Project_Task/completed_631_660.md) | (파일) | 12 |
+| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](../Project_Task/completed_631_660.md) | (파일) | 13 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 4 |

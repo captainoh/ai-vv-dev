@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-29
+updated: 2026-10-30
 status: draft
 tag: t304744922481
 entrypoint: directory
@@ -14,7 +14,7 @@ entrypoint: directory
 | **진입점** | [계획서](feature_plan.md)<!--r842516628623--> — 근거·판단은 그쪽 |
 | **성격** | 누적 — 기존 줄은 고치지 않는다([WP-18]<!--r490051484420-->) |
 | **현재 상태** | Phase 11 까지 끝 — 아래 목록 |
-| **다음 작업** | 없다 — 대기열 `Q-335`(셸 삭제 알림 hook · 트리거 대기) |
+| **다음 작업** | 없다 — 셸 삭제 알림 hook(`Q-335`)은 세우지 않고 2026-10-30 대기열에서 닫았다([642차](../../../Project_Task/completed_631_660/entry_2026-10-30_q335_closed.md)<!--r355349404794-->) |
 
 ## Phase 목록
 

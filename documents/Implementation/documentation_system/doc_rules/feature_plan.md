@@ -70,6 +70,8 @@ source:
 
 ## 변경이력
 
+- **2026-10-30 (2차)** — [Phase 188](feature_task/phase_188.md)<!--r230045851066--> — 판 `v8.273`: 따르는 저장소마다 «STALE 쓸이» 시리즈를 대기열에 둔다([STALE쓸이시리즈]<!--r742590258533-->) · 대기열 `Q-342`
+
 - **2026-10-30** — [Phase 187](feature_task/phase_187.md)<!--r785497897146--> 을 열고 닫았다 — 판 `v8.271`(마지막 커밋을 도구가 지었으면 그 뒤 빈 커밋에 조정 기록을 붙인다). 조율: [coordination_log_tool_commit](../../../Works/coordination_log_tool_commit/work_plan.md)<!--r604379575889--> 의 Phase C
 
 - **2026-10-29 (4차)** — [Phase 186](feature_task/phase_186.md)<!--r311213127511--> 을 열고 닫았다 — 판 `v8.270`(작업 문서가 없는 조정 지시는 결과 커밋 메시지에 원문을 남긴다). 조율: [coordination_log_commit_message](../../../Works/coordination_log_commit_message/work_plan.md)<!--r472157251414--> 의 Phase C

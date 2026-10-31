@@ -591,7 +591,7 @@ tag: t185390181258
 | Q-353 | `402793439151` | Q-353 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-354 | `734326958979` | Q-354 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-355 | `884046031192` | Q-355 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
-| Q-356 | `360607046253` | Q-356 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-356 | `360607046253` | Q-356 |  | 수동 | [entry_2026-10-31_q356_ai_session_terms.md](../Project_Task/completed_631_660/entry_2026-10-31_q356_ai_session_terms.md) | (파일) | 3 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 39 |
@@ -899,7 +899,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 741 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 742 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -922,7 +922,7 @@ tag: t185390181258
 | WP-30 | `893727172931` | WP-30 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 45 |
 | WP-31 | `820985017936` | WP-31 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 115 |
 | WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 28 |
-| WP-33 | `185317467834` | WP-33 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 11 |
+| WP-33 | `185317467834` | WP-33 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 12 |
 | Works색인 | `837563644203` | Works색인 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 6 |
 | absence_declaration_census | `611926000753` |  |  | 수동 | [absence_declaration_census.md](../Analysis/absence_declaration_census.md) | (파일) | 4 |
 | adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](../Guide/adopt_in_new_workspace.md) | (파일) | 19 |
@@ -1308,7 +1308,7 @@ tag: t185390181258
 | completed_541_570 | `781654988330` |  |  | 수동 | [completed_541_570.md](../Project_Task/completed_541_570.md) | (파일) | 31 |
 | completed_571_600 | `353869571629` |  |  | 수동 | [completed_571_600.md](../Project_Task/completed_571_600.md) | (파일) | 31 |
 | completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](../Project_Task/completed_601_630.md) | (파일) | 31 |
-| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](../Project_Task/completed_631_660.md) | (파일) | 25 |
+| completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](../Project_Task/completed_631_660.md) | (파일) | 26 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
 | doc-adopt §0 | `322428296055` | doc-adopt |  | 자동 | [SKILL.md](../../skills/doc-adopt/SKILL.md) | 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 | 4 |
@@ -2802,7 +2802,7 @@ tag: t185390181258
 | walkthrough | `566028601212` |  |  | 수동 | [walkthrough.md](../Works/unit_scaffold_and_derive/walkthrough.md) | (파일) | 8 |
 | walkthrough | `568284025858` |  |  | 수동 | [walkthrough.md](../Works/stale_cleanup/walkthrough.md) | (파일) | 10 |
 | walkthrough | `569333214792` |  |  | 수동 | [walkthrough.md](../Works/declaration_still_true/walkthrough.md) | (파일) | 5 |
-| walkthrough | `569414602713` |  |  | 수동 | [walkthrough.md](../Works/ai_session_terms/walkthrough.md) | (파일) | 3 |
+| walkthrough | `569414602713` |  |  | 수동 | [walkthrough.md](../Works/ai_session_terms/walkthrough.md) | (파일) | 6 |
 | walkthrough | `575223482330` |  |  | 수동 | [walkthrough.md](../Works/contract_dead_slot/walkthrough.md) | (파일) | 4 |
 | walkthrough | `576540220932` |  |  | 수동 | [walkthrough.md](../Works/plain_section_key_widening/walkthrough.md) | (파일) | 6 |
 | walkthrough | `580353892280` |  |  | 수동 | [walkthrough.md](../Works/syrs_item_sections/walkthrough.md) | (파일) | 7 |
@@ -3231,7 +3231,7 @@ tag: t185390181258
 | work_plan | `715989698184` |  |  | 수동 | [work_plan.md](../Works/chain_one_step_up/work_plan.md) | (파일) | 3 |
 | work_plan | `716535836411` |  |  | 수동 | [work_plan.md](../Works/staleness_dedup/work_plan.md) | (파일) | 2 |
 | work_plan | `717379246255` |  |  | 수동 | [work_plan.md](../Works/section_number_uniqueness/work_plan.md) | (파일) | 4 |
-| work_plan | `719701584173` |  |  | 수동 | [work_plan.md](../Works/ai_session_terms/work_plan.md) | (파일) | 14 |
+| work_plan | `719701584173` |  |  | 수동 | [work_plan.md](../Works/ai_session_terms/work_plan.md) | (파일) | 16 |
 | work_plan | `721613735486` |  |  | 수동 | [work_plan.md](../Works/config_spec_alignment/work_plan.md) | (파일) | 7 |
 | work_plan | `721810943940` |  |  | 수동 | [work_plan.md](../Works/typed_manifest_changelog_split/work_plan.md) | (파일) | 2 |
 | work_plan | `724553390691` |  |  | 수동 | [work_plan.md](../Works/staleness_backlog_sweep/work_plan.md) | (파일) | 0 |

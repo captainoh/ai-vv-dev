@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-30
+updated: 2026-10-31
 status: draft
 tag: t682138365086
 source:
@@ -31,7 +31,7 @@ implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
 |------|------|
 | **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> 「문서 절차」 — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기(2026-10-29 · 조정자 쪽 · 작업자 쪽은 `doc-work` 의 소절) |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기(2026-10-29 · 조정자 AI 세션 쪽 · 작업자 AI 세션 쪽은 `doc-work` 의 소절) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -154,7 +154,10 @@ skills/
 
 ## 변경이력
 
-- **2026-10-30 (4차)** — [Phase 234](feature_task/phase_234.md)<!--r874863390513--> 을 열고 닫았다 — `doc-coordinate` §3 · §4 · «그 순간에 안 떠오르는 것» · `doc-work §1.8` 을 데스크톱 앱 밖의 조정자 · 작업자(case 2 · 3)에 맞췄다. `implements` 에 `DD-SK-10`. 조율형 Phase B — 경위: [coordination_env_cases 계획서](../../../Works/coordination_env_cases/work_plan.md)<!--r350241584139-->
+- **2026-10-31** — **용어를 바꿨다** — 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) · 세션 무리(AI 세션 무리 = 조정자 AI 세션 + 작업자 AI 세션) — 머리글 표의 대상 칸. 본문만 바꾸고 옛 기록은 그대로 둔다(대기열 `Q-356` · 사용자 «권고안 수용. …» · 조정자 AI 세션 전달).
+  경위: [ai_session_terms 계획서](../../../Works/ai_session_terms/work_plan.md)<!--r719701584173-->
+
+- **2026-10-30 (4차)** — [Phase 234](feature_task/phase_234.md)<!--r874863390513--> 을 열고 닫았다 — `doc-coordinate` §3 · §4 · «그 순간에 안 떠오르는 것» · `doc-work §1.8` 을 데스크톱 앱 밖의 조정자(조정자 AI 세션) · 작업자(case 2 · 3)에 맞췄다. `implements` 에 `DD-SK-10`. 조율형 Phase B — 경위: [coordination_env_cases 계획서](../../../Works/coordination_env_cases/work_plan.md)<!--r350241584139-->
 
 - **2026-10-30 (3차)** — [Phase 233](feature_task/phase_233.md)<!--r709843856007--> 을 닫았다 — 설계 `49560673` · skill `89b4bf1f` · `Q-339` 은 완료 640 이 승계했다.
 
@@ -176,7 +179,7 @@ skills/
 
 - **2026-10-29 (6차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> — 배포 앞 검토의 보완: `doc-coordinate` 함정 표의 머리 문장을 «겪었거나 쌓이기 전에 잡은 것 · 다섯째는 단일 세션 작업에서» 로 정확히 하고, 여섯째(배포 앞 멈춤이 붙잡는 것은 push · 작업공간 주입뿐)를 더했다.
 
-- **2026-10-29 (5차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> — 새 skill `doc-coordinate`(조정자 절차 · 함정 다섯은 그날 실제로 물린 것) · `doc-work` 의 작업자 쪽 소절 [doc-work §1.8]<!--r408603174538--> · 호출 지도의 세 표.
+- **2026-10-29 (5차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> — 새 skill `doc-coordinate`(조정자 절차 · 함정 다섯은 그날 실제로 물린 것) · `doc-work` 의 작업자(작업자 AI 세션) 쪽 소절 [doc-work §1.8]<!--r408603174538--> · 호출 지도의 세 표.
 
 - **2026-10-29 (4차)** — [Phase 230](feature_task/phase_230.md)<!--r880987246500--> 을 열었다 — `doc-coordinate`(여러 저장소의 일을 나눠 맡기기). `implements` 에 `DD-SK-02` ~ `DD-SK-09` 를 더했다. 조율: [multi_session_coordination](../../../Works/multi_session_coordination/work_plan.md)<!--r269553403061--> 의 Phase B
 

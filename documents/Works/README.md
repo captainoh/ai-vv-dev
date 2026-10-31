@@ -248,6 +248,7 @@ tag: t489237488650
 | `adapters_feature` | [어댑터 계열에 구현 문서 자리를 연다 — 결과](adapters_feature/walkthrough.md)<!--r486090819429--> | 2026-09-12 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
+| `ai_session_terms` | [조정 구성의 용어 변경](ai_session_terms/walkthrough.md)<!--r569414602713--> | 2026-10-31 |
 | `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-28 |
 | `alias_section_number_loss` | [별명에서 사라진 번호 복원 (303차)](alias_section_number_loss/walkthrough.md)<!--r907330261368--> | 2026-08-26 |
 | `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md)<!--r204320549825--> | 2026-08-26 |
@@ -400,7 +401,7 @@ tag: t489237488650
 | `module_task_head_table` | [생성물 머리글 표 선언](module_task_head_table/walkthrough.md)<!--r955087399316--> | 2026-09-10 |
 | `monitoring_category_d` | [감시 층 설계의 범주 표에 범주 `D` 를 올린다](monitoring_category_d/walkthrough.md)<!--r933884974013--> | 2026-10-15 |
 | `multi_anchor_rule` | [다중 닻과 접기](multi_anchor_rule/walkthrough.md)<!--r308167603464--> | 2026-09-04 |
-| `multi_session_coordination` | [사람 · 조정자 · 작업자 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
+| `multi_session_coordination` | [사람 · 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |
 | `narrow_start_spec` | [규격이 없어 42자리가 같은 곳을 잘못 가리켰다](narrow_start_spec/walkthrough.md)<!--r907149699243--> | 2026-08-30 |
 | `new_feature_phase_layout` | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법](new_feature_phase_layout/walkthrough.md)<!--r849286827581--> | 2026-09-25 |
@@ -493,7 +494,7 @@ tag: t489237488650
 | `seed_output_check` | [seed 산출물 규격 검사](seed_output_check/walkthrough.md)<!--r122654047377--> | 2026-09-06 |
 | `self_defined_in_list` | [목록 항목의 「그 자리 정의」를 예외로 받는다](self_defined_in_list/walkthrough.md)<!--r475604036336--> | 2026-09-02 |
 | `semantic_drift_residue` | [뜻 어긋남 분석에서 «읽어서 판정할» 넷을 닫는다 — 결과](semantic_drift_residue/walkthrough.md)<!--r377822185255--> | 2026-09-14 |
-| `session_group_handover` | [세션 무리 교대를 `doc-coordinate` 에 담는다](session_group_handover/walkthrough.md)<!--r657037715959--> | 2026-10-31 |
+| `session_group_handover` | [AI 세션 무리 교대를 `doc-coordinate` 에 담는다](session_group_handover/walkthrough.md)<!--r657037715959--> | 2026-10-31 |
 | `skeleton_result_pointer` | [골격 완료 보고의 «주소» 를 고쳤다](skeleton_result_pointer/walkthrough.md)<!--r494013555461--> | 2026-08-25 |
 | `skeleton_walkthrough_check` | [골격 완료 보고를 잴 것인가](skeleton_walkthrough_check/walkthrough.md)<!--r935111442651--> | 2026-08-23 |
 | `skill_layer_fill` | [스킬 층 설계 채우기](skill_layer_fill/walkthrough.md)<!--r163712675239--> | 2026-08-14 |

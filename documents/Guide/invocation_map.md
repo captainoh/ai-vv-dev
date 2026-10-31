@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-29
+updated: 2026-10-31
 status: reviewed
 tag: t888072314972
 source:
@@ -62,7 +62,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | *「설계를 적는다」*      | `doc-sdd`   | `검사 D10`~`D13`·`W14`               |
 | *「Feature 를 연다」* | `doc-impl`  | `gen_work_task_index`·`검사 D2`·`D8` |
 | *「문서가 너무 커졌다」* | `doc-split` | `split_verify.py`(나눈 뒤 2차 확인) · `check_doc_staleness --who-uses` |
-| *「여러 저장소에 나눠 맡긴다」* | `doc-coordinate` | ⬜ 없다 — 판정은 조정자와 사람이 한다 · 읽기는 `git -C` |
+| *「여러 저장소에 나눠 맡긴다」* | `doc-coordinate` | ⬜ 없다 — 판정은 조정자 AI 세션과 사람이 한다 · 읽기는 `git -C` |
 
 #### 2.3 코드를 고쳤다
 
@@ -179,7 +179,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
-| 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자) |
+| 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -534,6 +534,9 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-10-31** — **용어를 바꿨다** — 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) · 세션 무리(AI 세션 무리 = 조정자 AI 세션 + 작업자 AI 세션). 본문만 바꾸고 옛 기록은 그대로 둔다(대기열 `Q-356` · 사용자 «권고안 수용. …» · 조정자 AI 세션 전달).
+  경위: [ai_session_terms 계획서](../Works/ai_session_terms/work_plan.md)<!--r719701584173-->
 
 - **2026-10-29 (3차)** — `doc-coordinate` 를 세 표(2.2 문서를 쓴다 · 시나리오 → 진입점 · 4.1 시나리오형)에 더했다 — [OC-0041]<!--r300445387112--> 의 진입점이다. 2차의 «예정» 칸을 이 이름으로 바꿨다. 경위: [doc_procedure Phase 230](../Implementation/skills/doc_procedure/feature_task/phase_230.md)<!--r880987246500-->
 

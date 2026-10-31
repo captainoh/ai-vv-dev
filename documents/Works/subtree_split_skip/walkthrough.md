@@ -23,7 +23,7 @@ triangle_game 은 subtree 둘(`backend` · `hosting`)을 품는다.
 
 2026-10-30 triangle_game 측정(그 저장소 `Q-370`)에서 죽는 까닭이 되부름 깊이로 드러났다.
 깊이는 범위에 든 단독 쪽 이력의 길이를 따르고, 사는 쪽(`backend`)도 약 132겹까지 되부르고 있었다.
-사용자는 «둘 이상 품었으면 split 을 부르지 않는다» 를 골랐고, 이 작업의 결정 권한을 조정자에게 맡겼다.
+사용자는 «둘 이상 품었으면 split 을 부르지 않는다» 를 골랐고, 이 작업의 결정 권한을 조정자(조정자 AI 세션)에게 맡겼다.
 
 ## 2. 무엇을 만들었나
 
@@ -37,7 +37,7 @@ triangle_game 은 subtree 둘(`backend` · `hosting`)을 품는다.
 | 설계 정정 | «지은 커밋의 이름은 split 의 것과 다르다» 를 «같다는 보장이 없다» 로 · 동작 3 에 커미터와 «메시지는 바이트 그대로» · skill 같은 말 · 판은 올리지 않았다 | `6471f226` |
 
 push 는 `7eaeccba..ffd8a1e1` 한 번, 정정과 이 마감을 함께 한 번 더 했다.
-도구 `tools/sync_subtree.ps1` 은 triangle_game 작업자가 고쳤다(그 저장소 `f84ff79a`).
+도구 `tools/sync_subtree.ps1` 은 triangle_game 작업자(작업자 AI 세션)가 고쳤다(그 저장소 `f84ff79a`).
 
 ## 3. 검증
 

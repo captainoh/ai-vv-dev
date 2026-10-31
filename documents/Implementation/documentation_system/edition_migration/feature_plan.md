@@ -89,7 +89,7 @@ source:
 ## 변경이력
 
 - **2026-10-30** — **`DD-DS-27` 이 바뀌었다** — subtree 를 둘 이상 품은 저장소에서는 `git subtree split` 을 부르지 않고, 보내기 · 잇기 · 상태 조회 · 담김 견줌이 모두 손수 지은 결과를 쓴다([SR-180]<!--r885529886844--> 도 받는다).
-  실물은 2026-09-17 과 같이 `triangle_game` 의 `tools/sync_subtree.ps1` 이고 그 저장소의 작업자가 고친다. **Phase 는 세우지 않았다** — 이 Feature 는 설계가 바뀐 사실만 갖는다.
+  실물은 2026-09-17 과 같이 `triangle_game` 의 `tools/sync_subtree.ps1` 이고 그 저장소의 작업자(작업자 AI 세션)가 고친다. **Phase 는 세우지 않았다** — 이 Feature 는 설계가 바뀐 사실만 갖는다.
   경위: [subtree_split_skip 계획서](../../../Works/subtree_split_skip/work_plan.md)<!--r972323426475-->
 
 - **2026-10-23 (2차)** — `edition_step.py` 첫머리 주석의 «커밋은 사람이다» 를 «밟는 것도 커밋하는 것도 도구가 아니다» 로 고쳤다 — 같은 까닭이다. 맡은 자리: [doc_procedure Phase 222](../../skills/doc_procedure/feature_task/phase_222.md)<!--r820810691354-->

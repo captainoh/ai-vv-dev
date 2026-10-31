@@ -133,6 +133,40 @@ class ExternalCache(unittest.TestCase):
             self.assertEqual(miss.returncode, 1)
             self.assertIn("미해소", miss.stdout)
 
+    def test_품은_저장소의_사전도_모은다(self):
+        """module 만 루트로 돌리면 부모(품은 저장소)의 번호도 캐시에 든다 (2026-10-31 · gen_tags Phase 54).
+
+        🔴 종전에는 «부모 아래 폴더마다» 만 훑어 품은 저장소 자신의 사전이 빠졌다 —
+           triangle_game 의 `backend` 루트에서 `검사 D37` 66.
+        """
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            top = _project(ws, "top", [("상위것", "777777777771", "a.md")])
+            mod = _project(top, "backend", [("모듈것", "777777777772", "b.md")])
+            _project(top, "hosting", [("형제것", "777777777773", "c.md")])
+            r = _run(str(GEN), "--root", str(mod), "--external")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            cache = (mod / "documents" / "Tag_external.md").read_text(encoding="utf-8")
+            self.assertIn("777777777771", cache)          # 품은 저장소 — 담긴다
+            self.assertIn("777777777773", cache)          # 형제 module — 종전대로 담긴다
+            self.assertNotIn("777777777772", cache)       # 🔴 내 루트 안 — 담기면 안 된다
+            row = next(l for l in cache.splitlines() if "777777777771" in l)
+            self.assertIn("| top |", row)                 # 출처는 품은 저장소의 이름이다
+            self.assertIn("documents/a.md", row)          # 파일은 그 저장소 기준이다
+
+    def test_단독_저장소는_부모를_훑지_않는다(self):
+        """대조군 — 부모가 문서 루트가 아니면(작업공간) 종전과 같다."""
+        sys.path.insert(0, str(REPO / "scripts"))
+        import gen_tags                                   # noqa: E402
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d)
+            mine = _project(ws, "mine", [])
+            other = _project(ws, "other", [("남의것", "888888888881", "b.md")])
+            found = gen_tags.workspace_dicts(mine)
+            self.assertEqual(sorted(p.parent.parent.name for p in found), ["mine", "other"])
+            self.assertTrue(all(p.is_relative_to(ws.resolve()) for p in found))
+            self.assertIn(other.resolve() / "documents" / "Tag.md", found)
+
     def test_규격_사전은_설정_없이_풀린다(self):
         """1층 — 도구 자기 자리에서 얻는다([SR-84]). 설정 파일을 안 쓴다."""
         sys.path.insert(0, str(REPO / "scripts"))

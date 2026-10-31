@@ -418,6 +418,9 @@ def workspace_dicts(root: Path) -> list[Path]:
     """작업공간에서 사전을 «발견» 한다 — 목록을 선언하지 않는다([체계 §5.3.1]<!--r813540782699-->).
 
     작업공간은 «내 루트의 부모» 다. 그 아래 project 폴더마다 `documents/` 를 훑는다.
+    🔴 부모가 문서 루트(`documents/` 를 가진다)이면 그 사전도 훑는다 (2026-10-31 · gen_tags Phase 54) —
+       흡수한 module 만 루트로 돌리면 부모는 «품은 저장소» 다. 폴더마다만 훑으면 형제 module 은 모으고
+       품은 저장소 자신의 사전은 빠져, 설계가 «캐시로 내려간다» 고 적은 길이 비었다([SDD_tag_tool §11.5]<!--r877519856652-->).
     """
     ws = root.resolve().parent
     if not ws.is_dir():
@@ -425,6 +428,9 @@ def workspace_dicts(root: Path) -> list[Path]:
     seen: dict = {}
     for p in ws.glob("*/" + DOCS + "/**/" + INDEX):
         seen[p.resolve()] = None
+    if (ws / DOCS).is_dir():
+        for p in ws.glob(DOCS + "/**/" + INDEX):
+            seen[p.resolve()] = None
     return sorted(seen)
 
 
@@ -444,6 +450,9 @@ def external_entries(root: Path) -> list[dict]:
             origin = d.relative_to(ws).parts[0]
         except ValueError:
             continue
+        # 품은 저장소(부모 자신)의 사전이면 출처는 그 저장소 이름이고 파일은 그 저장소 기준이다
+        home = ws if origin == DOCS else ws / origin
+        origin = ws.name if origin == DOCS else origin
         for r in dict_rows(d):
             try:
                 target = (d.parent / r["path"]).resolve()
@@ -458,7 +467,7 @@ def external_entries(root: Path) -> list[dict]:
                 continue
             seen.add(r["num"])
             try:
-                shown = target.relative_to(ws / origin).as_posix()
+                shown = target.relative_to(home).as_posix()
             except ValueError:
                 shown = target.name
             out.append({"alias": r["alias"], "num": r["num"], "origin": origin,

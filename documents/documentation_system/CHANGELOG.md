@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-31 | `v8.277` | [밖 이름 캐시가 «품은 저장소» 의 사전도 모은다](Changelog/change_log_2026-10-31_v8.277_external_cache_top_dict.md)<!--r687827687281--> | 생성기(`gen_tags` 의 사전 발견 · 캐시 항목의 출처 표기) · 규격 조각은 고치지 않았다 |
 | 2026-10-31 | `v8.276` | [신선도 검사가 생성물의 STALE 을 «다시 지어라» 로 따로 알리고, 기준선은 다시 지은 뒤에 찍는다](Changelog/change_log_2026-10-31_v8.276_generated_doc_rebuild.md)<!--r391786620849--> | 검사기(`check_doc_staleness` 의 보고 · JSON) · [갱신트리거]<!--r378925760456--> 한 단락 · `doc-work` 마감 차례 한 단락 |
 | 2026-10-31 | `v8.275` | [나뉜 문서의 조각까지 절을 찾고 · git 이 무시하는 소스를 읽지 않고 · Kotlin 을 읽는다](Changelog/change_log_2026-10-31_v8.275_split_refs_git_sources_kotlin.md)<!--r803405247655--> | 검사기(`check_docs` 의 절 노드 판정 · 평문 판독기의 표지 갈래 · 소스 목록 · `SOURCE_LANGS` «kotlin») · 규격 조각은 고치지 않았다 |
 | 2026-10-30 | `v8.274` | [`검사 R4` 가 Dart 선언 꼴 · 세 언어의 읽는 자리를 알아보고 문서 이름을 뺀다](Changelog/change_log_2026-10-30_v8.274_r4_dart_doc_names.md)<!--r443265453009--> | 검사기(`check_docs` 의 `SOURCE_LANGS` «dart» · «javascript» · «powershell» · «sql» 수집 규칙 · `R4` 의 문서 이름 빼기) · [검사목록]<!--r111260224460--> 의 `R4` 행 한 줄 |

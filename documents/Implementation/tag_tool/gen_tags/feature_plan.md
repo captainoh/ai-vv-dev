@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-26
+updated: 2026-10-31
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
@@ -62,6 +62,8 @@ source:
 > 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
 
 ## 변경이력
+
+- **2026-10-31** — [Phase 54](feature_task/phase_54.md)<!--r833860561351--> — 밖 이름 캐시가 «품은 저장소» 의 사전도 모은다 — 내 루트의 부모가 문서 루트이면 그 사전도 훑고, 그 항목의 출처는 그 저장소 이름이다. triangle_game clone `backend` 루트 `검사 D37` 66 → 0 · 사전에 git 밖 행 없음. 판 `v8.277`. `triangle_game` 의 `Q-368` A단계
 
 - **2026-10-27** — [Phase 53](feature_task/phase_53.md)<!--r337023093334--> — 밖 이름 캐시(`Tag_external.md`)는 문서가 아니다: 심기와 닻 수집이 건너뛴다. 새 clone 에서 사전이 어긋났다(public_release «새 clone 어긋남»). `implements` 는 그대로다 — [DD-TT-09]<!--r672172461866--> 안이다.
 

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-10-31
-status: draft
+status: closed
 tag: t480946101903
 ---
 
@@ -116,6 +116,8 @@ tag: t480946101903
 사슬 문서는 층마다 사람 검토를 받은 뒤 커밋하므로 층 단위로 되돌릴 수 있다.
 
 ## 변경이력
+
+- **2026-10-31 (5차)** — 마감(`status: closed`).
 
 - **2026-10-31 (4차)** — 조율표 몫 B 가 [Phase 235](../../Implementation/skills/doc_procedure/feature_task/phase_235.md)<!--r779131523918--> 을 가리킨다(단계 5 착수).
 

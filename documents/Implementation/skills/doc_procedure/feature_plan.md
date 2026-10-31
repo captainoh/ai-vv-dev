@@ -20,6 +20,7 @@ source:
   - skills/doc-language/SKILL.md
   - skills/doc-split/
   - skills/doc-coordinate/SKILL.md
+  - skills/doc-coordinate/references/handover.md
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
              DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10]
 ---
@@ -153,6 +154,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-10-31 (2차)** — [Phase 235](feature_task/phase_235.md)<!--r779131523918--> 을 열었다 — `doc-coordinate` §8 을 «AI 세션 무리 교대» 로 다시 쓰고 · 함정 둘 · 곁 문서 `references/handover.md`(점검표 셋 · 시작 지시문 꼴) · `doc-work §1.8` 의 상태 질의 행. 출처 목록에 그 곁 문서를 더했다. 경위: 조율형 몫 B — [session_group_handover 계획서](../../../Works/session_group_handover/work_plan.md)<!--r480946101903-->.
 
 - **2026-10-31** — **용어를 바꿨다** — 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) · 세션 무리(AI 세션 무리 = 조정자 AI 세션 + 작업자 AI 세션) — 머리글 표의 대상 칸. 본문만 바꾸고 옛 기록은 그대로 둔다(대기열 `Q-356` · 사용자 «권고안 수용. …» · 조정자 AI 세션 전달).
   경위: [ai_session_terms 계획서](../../../Works/ai_session_terms/work_plan.md)<!--r719701584173-->

@@ -63,6 +63,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | *「Feature 를 연다」* | `doc-impl`  | `gen_work_task_index`·`검사 D2`·`D8` |
 | *「문서가 너무 커졌다」* | `doc-split` | `split_verify.py`(나눈 뒤 2차 확인) · `check_doc_staleness --who-uses` |
 | *「여러 저장소에 나눠 맡긴다」* | `doc-coordinate` | ⬜ 없다 — 판정은 조정자 AI 세션과 사람이 한다 · 읽기는 `git -C` |
+| *「AI 세션 무리를 바꾼다」* | `doc-coordinate` — [doc-coordinate §8]<!--r336331615723--> | ⬜ 없다 — 점검표 [handover.md](../../skills/doc-coordinate/references/handover.md) · 세션 목록은 행동 직전에 다시 조회 |
 
 #### 2.3 코드를 고쳤다
 
@@ -534,6 +535,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-10-31 (2차)** — «문서를 쓴다» 표에 *「AI 세션 무리를 바꾼다」* 행 — `doc-coordinate` §8 과 점검표 `references/handover.md` 로 간다. 경위: [doc_procedure Phase 235](../Implementation/skills/doc_procedure/feature_task/phase_235.md)<!--r779131523918-->.
 
 - **2026-10-31** — **용어를 바꿨다** — 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) · 세션 무리(AI 세션 무리 = 조정자 AI 세션 + 작업자 AI 세션). 본문만 바꾸고 옛 기록은 그대로 둔다(대기열 `Q-356` · 사용자 «권고안 수용. …» · 조정자 AI 세션 전달).
   경위: [ai_session_terms 계획서](../Works/ai_session_terms/work_plan.md)<!--r719701584173-->

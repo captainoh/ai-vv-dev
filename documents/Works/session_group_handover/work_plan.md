@@ -64,7 +64,7 @@ tag: t480946101903
 | 몫 | 무엇 | 자리 |
 |:-:|---|---|
 | A | 사슬 층 — 운용(`OCD`) · 요구 판정(`SyRS`) · 설계 `DD-SK-08` | **여기**(이 폴더) |
-| B | skill `doc-coordinate`(교대 절 · 함정 표 · 설명 · `references/handover.md`) · 호출 지도 · 배포 | `skills/doc_procedure` 의 새 Phase — 단계 5 에서 연다(되돌아 링크 «경위: 조율형 몫 B») |
+| B | skill `doc-coordinate`(교대 절 · 함정 표 · 설명 · `references/handover.md`) · 호출 지도 · 배포 | `skills/doc_procedure` 의 [Phase 235](../../Implementation/skills/doc_procedure/feature_task/phase_235.md)<!--r779131523918--> — 단계 5 에서 열었다(되돌아 링크 «경위: 조율형 몫 B») |
 
 - 판정: skill 은 끝난 뒤에도 고쳐 나가는 산출물이고, 그것을 키워 온 Feature(`doc_procedure`)가 있다 — 자리가 둘이라 조율형이다(선례 `multi_session_coordination`).
 - 설계를 몫 A 에 두는 까닭: 가장 최근 선례(`doc_procedure` Phase 234 · 2026-10-30)가 사슬 층 셋을 조율형 `Works` 에 두고 Phase 는 skill 만 가졌다 — 층마다 멈추는 검토가 한 작업 문서에 모인다(2026-10-31 단계 4 착수 때 고쳤다).
@@ -116,6 +116,8 @@ tag: t480946101903
 사슬 문서는 층마다 사람 검토를 받은 뒤 커밋하므로 층 단위로 되돌릴 수 있다.
 
 ## 변경이력
+
+- **2026-10-31 (4차)** — 조율표 몫 B 가 [Phase 235](../../Implementation/skills/doc_procedure/feature_task/phase_235.md)<!--r779131523918--> 을 가리킨다(단계 5 착수).
 
 - **2026-10-31 (3차)** — **용어를 바꿨다** — 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) · 세션 무리(AI 세션 무리 = 조정자 AI 세션 + 작업자 AI 세션). 본문만 바꾸고 옛 기록은 그대로 둔다(대기열 `Q-356` · 사용자 «권고안 수용. …» · 조정자 AI 세션 전달).
   경위: [ai_session_terms 계획서](../ai_session_terms/work_plan.md)<!--r719701584173-->

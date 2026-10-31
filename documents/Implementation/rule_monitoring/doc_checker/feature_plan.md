@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-10-31 (2차)** — [Phase 267](feature_task/phase_267.md)<!--r516859118080--> — module 발췌 생성기가 구간 색인에 `entrypoint: directory` 를 쓴다 · 규격 §4.14.2 한 단락(진입점 `module_task.md` 는 짝 폴더가 있으면 사람이 적는다). triangle_game clone `검사 D40` — `backend` 4 → 1 · `hosting` 1 → 0. 판 `v8.278`. 대기열 `Q-338`
+
 - **2026-10-31** — [Phase 266](feature_task/phase_266.md)<!--r434263588111--> — 나뉜 문서의 조각까지 절을 찾는다(대응표 첫 칸의 백틱도 절 노드 · 표지 뒤도 진입점을 펼친다) · 소스 목록은 git 이 보는 파일만 · Kotlin(`.kt` · `.kts`)을 아는 언어로 넣는다(선언 · `System.getenv` 읽는 자리). triangle_game clone `R3` 67 → 0 · 무시된 덤프 몫 `D52` 356 이 빠진다. 판 `v8.275`. 대기열 `Q-345`
 
 - **2026-10-30** — [Phase 265](feature_task/phase_265.md)<!--r424386928676--> — `검사 R4` 가 Dart 선언 꼴(`static` · 아무 반환형 · getter/setter · `factory` · 이름 붙은 생성자 · `enum`/`mixin`/`extension`/`typedef`)과 Dart · TypeScript · PowerShell 의 읽는 자리를 거두고, 문서 이름(번호 앞머리를 뗀 문서 파일 이름)을 뺀다 · SQL 은 스키마를 붙인 이름을 거둔다. triangle_game 사본 409 → 65. 판 `v8.274`. triangle_game 대기열 항목의 A단계

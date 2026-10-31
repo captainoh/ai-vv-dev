@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-31 | `v8.278` | [module 발췌의 구간 색인이 진입점 선언을 단다](Changelog/change_log_2026-10-31_v8.278_module_index_entrypoint.md)<!--r728948041687--> | 생성기(`gen_module_task` 의 구간 색인 머리) · [module진척]<!--r183608548257--> 한 단락 · 양식의 `module_task.md` 예시(선언 한 줄 · 안내 한 줄) |
 | 2026-10-31 | `v8.277` | [밖 이름 캐시가 «품은 저장소» 의 사전도 모은다](Changelog/change_log_2026-10-31_v8.277_external_cache_top_dict.md)<!--r687827687281--> | 생성기(`gen_tags` 의 사전 발견 · 캐시 항목의 출처 표기) · 규격 조각은 고치지 않았다 |
 | 2026-10-31 | `v8.276` | [신선도 검사가 생성물의 STALE 을 «다시 지어라» 로 따로 알리고, 기준선은 다시 지은 뒤에 찍는다](Changelog/change_log_2026-10-31_v8.276_generated_doc_rebuild.md)<!--r391786620849--> | 검사기(`check_doc_staleness` 의 보고 · JSON) · [갱신트리거]<!--r378925760456--> 한 단락 · `doc-work` 마감 차례 한 단락 |
 | 2026-10-31 | `v8.275` | [나뉜 문서의 조각까지 절을 찾고 · git 이 무시하는 소스를 읽지 않고 · Kotlin 을 읽는다](Changelog/change_log_2026-10-31_v8.275_split_refs_git_sources_kotlin.md)<!--r803405247655--> | 검사기(`check_docs` 의 절 노드 판정 · 평문 판독기의 표지 갈래 · 소스 목록 · `SOURCE_LANGS` «kotlin») · 규격 조각은 고치지 않았다 |

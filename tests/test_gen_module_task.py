@@ -15,6 +15,7 @@ import unittest
 from pathlib import Path
 
 import helpers  # noqa: F401  — `scripts/` 를 sys.path 에 넣는다
+import check_docs as C
 import gen_module_task as G
 
 ENTRY = """---
@@ -242,6 +243,51 @@ class TestEarlySection(unittest.TestCase):
                           {"entry_2026-07-20_quizzes.md": "# 2026-07-20 — 퀴즈 표 도입\n"})
         self.assertIn("초기 구간", text)
         self.assertIn("[퀴즈 표 도입]", text)
+
+
+class TestEntrypointDeclared(unittest.TestCase):
+    """구간 색인은 짝 폴더의 진입점이다 — 생성기가 선언을 단다 (체계 v8.278 · Q-338).
+
+    🔴 선언이 없으면 module 에 구간이 하나 생길 때마다 `검사 D40` 이 하나씩 늘었다
+       (2026-10-31 triangle_game backend 4 중 3 · hosting 1 중 1).
+    """
+
+    def _findings(self, r: Repo) -> list:
+        mod_root = r.mod.parent
+        return C.check_entrypoint_integrity(mod_root, r.mod)
+
+    def test_index_declares_directory(self):
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            head = (r.mod / "module_task/completed_151_180.md").read_text("utf-8").split("---\n")[1]
+            self.assertIn("entrypoint: directory\n", head, "구간 색인에 진입점 선언이 없다")
+
+    def test_generated_index_is_silent_on_d40_d39(self):
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            hits = [f for f in self._findings(r) if f.code in ("D39", "D40")
+                    and f.path.endswith("completed_151_180.md")]
+            self.assertEqual([], hits, "생성된 구간 색인에 D39 · D40 이 운다")
+
+    def test_entry_point_frontmatter_stays_human(self):
+        """대조군 — 진입점 `module_task.md` 의 frontmatter 는 생성기가 쓰지 않는다(사람 몫)."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            self.assertNotIn("entrypoint:", r.point.read_text("utf-8"))
+            hits = [f.path for f in self._findings(r) if f.code == "D40"]
+            self.assertIn("documents/module_task.md", hits)
+
+    def test_old_index_without_declaration_is_drift(self):
+        """선언이 없는 옛 색인은 `--check` 가 어긋남으로 알린다 — 판을 올리는 근거다."""
+        with Repo() as r:
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            G.run(r.root, apply=True)
+            idx = r.mod / "module_task/completed_151_180.md"
+            idx.write_bytes(idx.read_bytes().replace(b"entrypoint: directory\n", b""))
+            self.assertEqual(1, G.run(r.root, apply=False))
 
 
 class TestEntryTable(unittest.TestCase):

@@ -297,14 +297,18 @@ def entry_table(text: str, rows: dict[str, str],
 
 def index_of(module: str, section: str, files: dict[str, str],
              num: str = "", head_num: str = "") -> str:
-    """발췌 쪽 색인 — 원본이 없는 생성물이라 «자기 닻» 을 갖는다(v8.249). 항목 행에는 열쇠가 없다(사본)."""
+    """발췌 쪽 색인 — 원본이 없는 생성물이라 «자기 닻» 을 갖는다(v8.249). 항목 행에는 열쇠가 없다(사본).
+
+    🔴 짝 폴더 `<구간>/` 의 진입점이라 선언을 단다(v8.278 · Q-338) — 없으면 구간마다 `검사 D40` 이 운다.
+    """
     names = sorted(files, reverse=True)
     rows = "".join(
         f"| {n.split('_')[1]} | [{label_of(files[n], n)}]({section}/{n}) |\n"
         for n in names)
     return (f"---\ntype: completed\n"
             f"updated: {max((n.split('_')[1] for n in names), default='')}\n"
-            f"status: reviewed\n" + (f"tag: t{num}\n" if num else "") + "---\n\n"
+            f"status: reviewed\nentrypoint: directory\n"
+            + (f"tag: t{num}\n" if num else "") + "---\n\n"
             f"# 완료 이력 — {section_title(section)} · `{module}` 몫\n\n"
             # 🔴 머리글 표 «선언» — `검사 D44` 가 오류로 잰다. 이 산출물의 `type` 은
             #    `completed` 라 «손으로 쓰는» 완료 항목과 같아

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 651 | 2026-10-31 | [module 발췌의 구간 색인이 진입점 선언을 달게 했다](completed_631_660/entry_2026-10-31_q338_module_index_entrypoint.md)<!--r972506091287--> | — |
 | 650 | 2026-10-31 | [밖 이름 캐시가 «품은 저장소» 의 사전도 모으게 했다](completed_631_660/entry_2026-10-31_external_cache_top_dict.md)<!--r648734152218--> | — |
 | 649 | 2026-10-31 | [신선도 검사가 생성물의 STALE 을 «다시 지어라» 로 따로 알리고, 기준선은 다시 지은 뒤에 찍게 했다](completed_631_660/entry_2026-10-31_q343_generated_doc_rebuild.md)<!--r415206996308--> | — |
 | 648 | 2026-10-31 | [나뉜 문서의 조각까지 절을 찾고 · git 이 무시하는 소스를 읽지 않고 · Kotlin 을 읽게 했다](completed_631_660/entry_2026-10-31_q345_split_refs_kotlin.md)<!--r345330067647--> | — |

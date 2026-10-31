@@ -94,6 +94,15 @@ def parse_source(fm: list[str]) -> list[str]:
     return out
 
 
+def parse_generated_by(fm: list[str]) -> str | None:
+    """최상위 `generated_by:` 값 — 그 문서를 짓는 생성기 경로([체계 §5.5.3]<!--r378925760456-->). 없으면 None."""
+    for line in fm:
+        m = re.match(r"^generated_by:\s*(.+)$", line)
+        if m:
+            return m.group(1).strip().strip("'\"") or None
+    return None
+
+
 def _hash_order(base: Path):
     """폴더 해시의 파일 순서 — 운영체제와 무관한 키 (2026-10-28 · [DD-RM-06]<!--r317732756789-->).
 
@@ -238,11 +247,13 @@ def with_sibling_folders(root: Path, doc: str, sources: list[str],
 
 
 def collect_source_docs(root: Path, scan_dirs: list[str],
-                        implied: set[tuple[str, str]] | None = None) -> dict[str, list[str]]:
+                        implied: set[tuple[str, str]] | None = None,
+                        generators: dict[str, str] | None = None) -> dict[str, list[str]]:
     """{문서 상대경로: [근거 상대경로, ...]} — `source:` 프런트매터가 있는 .md 만.
 
     🔴 검사 · 기준선 갱신(`run`) · 역조회(`who_uses`) 가 모두 이 목록을 받는다 —
        짝 폴더 덧붙이기를 여기 두어야 세 모드가 같은 근거를 본다([DD-RM-64]<!--r206470931883-->).
+    `generators` 를 주면 생성물(`generated_by:`)의 {문서: 생성기} 를 채운다 — 보고가 처방을 가른다.
     """
     result: dict[str, list[str]] = {}
     for d in scan_dirs:
@@ -264,6 +275,8 @@ def collect_source_docs(root: Path, scan_dirs: list[str],
                 continue
             rel = md.relative_to(root).as_posix()
             result[rel] = with_sibling_folders(root, rel, src, implied)
+            if generators is not None and (gen := parse_generated_by(fm)):
+                generators[rel] = gen
     return result
 
 
@@ -398,7 +411,8 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         as_json: bool, only: str | None = None,
         only_sources: list[str] | None = None) -> int:
     implied: set[tuple[str, str]] = set()
-    docs = collect_source_docs(root, scan_dirs, implied)
+    generators: dict[str, str] = {}
+    docs = collect_source_docs(root, scan_dirs, implied, generators)
 
     # 🔴 «부분» 모드 — 그 문서 하나만 본다 (Q-126 · 294차).
     #    두 세션이 돌면 «남의 문서에 검토 도장을 찍는» 형태가 된다. 읽은 것만 찍게 한다.
@@ -489,6 +503,13 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
     if implied:
         findings["implied"] = sorted(implied)
 
+    # 생성물 — 읽고 판정할 문서가 아니라 «다시 지을» 문서다 (2026-10-31 · Q-343 · [체계 §5.5.3]<!--r378925760456-->).
+    #  🔴 검사기는 생성기를 돌리지 않는다 — 알리기만 한다. 판정 · 종료 코드는 그대로다.
+    #  🔴 없으면 키를 두지 않는다 — 종전 JSON 을 읽는 쪽이 그대로 산다.
+    regen = sorted({(d, generators[d]) for d, _ in findings["stale"] if d in generators})
+    if regen:
+        findings["regenerate"] = [list(x) for x in regen]
+
     if as_json:
         print(json.dumps(findings, ensure_ascii=False, indent=2))
     else:
@@ -530,10 +551,18 @@ def _print_report(f: dict) -> None:
         # 🔴 «내 것» 을 먼저 말한다 — 남의 것과 섞이면 제 것이 안 보였다(2026-09-26).
         print(f"  ◆ 그중 이번 변경이 근거를 바꾼 것 {len(mine)} — «내 것» 이다: 이 변경에서 판정하고 찍는다"
               "(«몫 아님» 도 판정이다)")
+    regen = {d: g for d, g in f.get("regenerate") or []}
+    if regen:
+        # 🔴 생성물을 따로 말한다 — «재검토 후 찍어라» 를 따르면 다시 짓지 않고 찍는 거짓 신선이 된다(Q-343).
+        print(f"  ◇ 그중 생성물 {len(regen)} — 읽고 판정할 문서가 아니라 «다시 지을» 문서다."
+              " 생성기를 돌려 다시 지은 뒤 기준선을 찍는다")
+        for gen in sorted(set(regen.values())):
+            print(f"     다시 짓기: {gen}  → {' · '.join(d for d, g in sorted(regen.items()) if g == gen)}")
     for doc, s in f["stale"]:
         tag = "◆ 이번 변경" if (doc, s) in mine else "근거 변경됨"
-        print(f"  ⚠ STALE     {doc}\n              ← {tag}: {s}{why(doc, s)}"
-              f" (재검토 후 --file {doc} --source {s} --update)")
+        hint = (f"생성물: 먼저 다시 짓는다({regen[doc]}) · 다시 지은 뒤 --file {doc} --update"
+                if doc in regen else f"재검토 후 --file {doc} --source {s} --update")
+        print(f"  ⚠ STALE     {doc}\n              ← {tag}: {s}{why(doc, s)} ({hint})")
     for doc, s in f["missing"]:
         print(f"  ✗ MISSING   {doc}\n              ← 근거 없음: {s} (경로 오타 또는 삭제)")
     for doc, s in f["untracked"]:

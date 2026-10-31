@@ -606,6 +606,67 @@ class ChangedByThisChange(unittest.TestCase):
             self.assertIn("--file documents/design.md --source scripts/engine.py --update", text)
 
 
+class GeneratedDocs(unittest.TestCase):
+    """생성물(`generated_by:`)의 STALE 은 «다시 지어라» 로 따로 알린다 (2026-10-31 · relation_checkers Phase 232 · Q-343).
+
+    🔴 생성물은 «읽고 판정할» 문서가 아니라 «다시 지을» 문서다 — 다시 짓지 않고 찍으면 거짓 신선이다.
+    🔴 검사기는 생성기를 돌리지 않는다 — 알리기만 한다. 판정과 종료 코드는 그대로다.
+    """
+
+    GEN = ("---\ntype: reference\ngenerated_by: tools/update_metrics.py\nupdated: 2026-10-31\n"
+           "status: reviewed\nsource: [scripts/engine.py]\n---\n\n# 수치\n")
+
+    def _report(self, r: Repo) -> str:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            S.run(r.root, ["documents"], r.baseline, update=False, as_json=False)
+        return buf.getvalue()
+
+    def test_generated_stale_names_its_generator(self):
+        """정탐 — 생성물이 STALE 이면 생성기를 짚고 «다시 지은 뒤» 찍으라고 한다."""
+        with Repo() as r:
+            (r.root / "documents" / "metrics.md").write_bytes(self.GEN.encode("utf-8"))
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            text = self._report(r)
+            self.assertIn("생성물", text)
+            self.assertIn("tools/update_metrics.py", text)
+            self.assertIn("다시 지은 뒤", text)
+
+    def test_json_lists_generated_docs_to_rebuild(self):
+        with Repo() as r:
+            (r.root / "documents" / "metrics.md").write_bytes(self.GEN.encode("utf-8"))
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            out = _json(r.root, r.baseline)
+            self.assertEqual(out["regenerate"], [["documents/metrics.md", "tools/update_metrics.py"]])
+            self.assertEqual(len(out["stale"]), 2, "생성물도 STALE 목록에 그대로 든다")
+
+    def test_exit_code_is_unchanged(self):
+        """판정은 그대로다 — 경보이지 차단이 아니다."""
+        with Repo() as r:
+            (r.root / "documents" / "metrics.md").write_bytes(self.GEN.encode("utf-8"))
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            self.assertEqual(1, r.check())
+
+    def test_plain_doc_keeps_the_old_report(self):
+        """대조군 — 생성물이 아니면 처방 · JSON 이 종전과 같다."""
+        with Repo() as r:
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            self.assertNotIn("regenerate", _json(r.root, r.baseline))
+            self.assertNotIn("생성물", self._report(r))
+
+    def test_fresh_generated_doc_is_silent(self):
+        """대조군 — 근거가 그대로면 생성물이어도 아무것도 안 뜬다."""
+        with Repo() as r:
+            (r.root / "documents" / "metrics.md").write_bytes(self.GEN.encode("utf-8"))
+            r.snapshot()
+            self.assertEqual(0, r.check())
+            self.assertNotIn("regenerate", _json(r.root, r.baseline))
+
+
 class NoGitNoMark(unittest.TestCase):
     """V4 — git 이 답하지 못하면 표시 없이 종전 보고와 같다."""
 

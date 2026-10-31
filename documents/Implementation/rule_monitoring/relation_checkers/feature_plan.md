@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-29
+updated: 2026-10-31
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38, DD-RM-64]
@@ -288,6 +288,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-10-31** — [Phase 232](feature_task/phase_232.md)<!--r512120773332--> — 신선도 검사가 생성물(`generated_by:`)의 STALE 을 «다시 지어라» 로 따로 알린다(생성기를 짚고 «다시 지은 뒤 찍는다» · JSON `regenerate` · 검사기는 생성기를 돌리지 않는다). 폴더 해시는 생성물을 그대로 센다 — triangle_game 사본에서 고리가 한 바퀴에 멎었다. `doc-work` 마감과 규격 갱신 트리거 절에 한 줄씩. 판 `v8.276`. 대기열 `Q-343`
 
 - **2026-10-29** — [Phase 231](feature_task/phase_231.md)<!--r130165322648--> — 나뉜 문서의 진입 파일(`entrypoint: directory`)을 근거로 걸면 짝 폴더도 근거가 된다. 새로 붙은 쌍 12 를 읽고 등록했다. `implements` 에 [DD-RM-64]<!--r206470931883--> 를 더했다. 조율: [doc_split_skill](../../../Works/doc_split_skill/work_plan.md)<!--r566475926770-->
 

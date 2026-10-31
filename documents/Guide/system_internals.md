@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-29
+updated: 2026-10-31
 status: reviewed
 tag: t471284716543
 source:
@@ -700,6 +700,8 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
         UNTRACKED 새로 선언됐는데 기준선에 없다
   ├─ STALE 이 있으면 changed_sources()  이번 변경이 근거를 바꾼 쌍을 stale_changed 로 가른다
   │                                     보고에 ◆ «내 것» · git 이 답하지 못하면 가르지 않는다 (2026-09-26)
+  ├─ STALE 인 생성물(generated_by)       regenerate 로 가른다 — 보고에 ◇ «다시 짓기: <생성기>» ·
+  │                                     생성기는 돌리지 않는다 (2026-10-31)
   └─ STALE 이나 MISSING 이 있으면 exit 1   (UNTRACKED 는 exit 0)
 ```
 
@@ -1151,6 +1153,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-31** — 신선도 «호출 순서» 에 생성물 한 갈래 — STALE 인 `generated_by` 문서를 `regenerate` 로 갈라 ◇ «다시 짓기» 로 알린다(체계 `v8.276`). 경위: [relation_checkers Phase 232](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_232.md)<!--r512120773332-->
 
 - **2026-10-29** — §4.9 에 «짝 폴더 덧붙이기» — 나뉜 문서의 진입 파일을 근거로 걸면 짝 폴더도 근거다([DD-RM-64]<!--r206470931883-->). 경위: [relation_checkers Phase 231](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_231.md)<!--r130165322648-->
 

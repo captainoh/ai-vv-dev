@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-28
+updated: 2026-10-31
 status: draft
 tag: t915970382932
 source:
@@ -356,6 +356,7 @@ python ...\scripts\check_docs.py --root <project> --update-baseline   # 경고 �
 순서를 뒤집으면 「거짓 신선」이다 — [adopt_in_new_workspace §5]<!--r960270197755--> 가 같은 것을 다시 짚는다.
 **전량 `--update` 는 첫 기준선에서만이다** — 그 뒤로는 `--file <문서> --source <근거> --update` 로 **읽은 쌍만** 찍는다(2026-09-26).
 보고의 **◆ 표시**가 *«이번 변경이 근거를 바꾼 쌍»* — 그 변경에서 판정할 «내 것» 이다.
+보고의 **◇ 덩어리**는 생성물(`generated_by:` 문서)이다 — 읽고 판정하지 않고, 문서 고침이 다 끝난 뒤 생성기를 모두 한 번 돌리고 맨 끝에 찍는다(2026-10-31 · 체계 `v8.276`).
 
 ---
 
@@ -412,6 +413,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-10-31** — 기준선 절에 «◇ 생성물» 한 줄 — 신선도 보고가 생성물의 STALE 을 «다시 지어라» 로 따로 알린다(체계 `v8.276`). 경위: [relation_checkers Phase 232](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_232.md)<!--r512120773332-->
 
 - **2026-10-28** — 표면 검토 설정 절의 «사슬 문서를 둔 저장소만» 을 «표면 검토 대상(`MRS` · `OCD` · `SyRS` · `SDD`)을 둔 저장소만» 으로 — 검사기 게이트에 `MRS` 가 들었다(체계 `v8.264`). 경위: [chain_doc_scope 계획서](../Works/chain_doc_scope/work_plan.md)<!--r500859983802-->
 

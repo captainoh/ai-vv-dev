@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-30
+updated: 2026-10-31
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-10-31 | `v8.275` | [나뉜 문서의 조각까지 절을 찾고 · git 이 무시하는 소스를 읽지 않고 · Kotlin 을 읽는다](Changelog/change_log_2026-10-31_v8.275_split_refs_git_sources_kotlin.md)<!--r803405247655--> | 검사기(`check_docs` 의 절 노드 판정 · 평문 판독기의 표지 갈래 · 소스 목록 · `SOURCE_LANGS` «kotlin») · 규격 조각은 고치지 않았다 |
 | 2026-10-30 | `v8.274` | [`검사 R4` 가 Dart 선언 꼴 · 세 언어의 읽는 자리를 알아보고 문서 이름을 뺀다](Changelog/change_log_2026-10-30_v8.274_r4_dart_doc_names.md)<!--r443265453009--> | 검사기(`check_docs` 의 `SOURCE_LANGS` «dart» · «javascript» · «powershell» · «sql» 수집 규칙 · `R4` 의 문서 이름 빼기) · [검사목록]<!--r111260224460--> 의 `R4` 행 한 줄 |
 | 2026-10-30 | `v8.273` | [따르는 저장소마다 «STALE 쓸이» 시리즈를 대기열에 둔다](Changelog/change_log_2026-10-30_v8.273_stale_sweep_series.md)<!--r649863860154--> | [STALE쓸이시리즈]<!--r742590258533--> 신설 — [되풀이회차]<!--r467557148354--> 곁의 규칙 한 절 |
 | 2026-10-30 | `v8.272` | [subtree 를 둘 이상 품은 저장소에서는 `split` 을 부르지 않는다](Changelog/change_log_2026-10-30_v8.272_split_skip_multi_subtree.md)<!--r730335491945--> | 요구 [SR-126]<!--r884240184051--> 검증 한 줄 · 요구 [SR-180]<!--r885529886844--> 신설 · 설계 [DD-DS-27]<!--r960626236787--> · skill `subtree-absorb` 함정 11 — 이행물은 품은 저장소의 왕복 도구다 |

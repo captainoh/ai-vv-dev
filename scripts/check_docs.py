@@ -7536,6 +7536,11 @@ _DART_TYPE = (r"(?:\([^()]*\)\??"                         # 레코드 형 `({int
               r"|(?!(?:" + _DART_KW + r")\b)[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:<[^;=(){}]*>)?\??)")
 _DART_MOD = r"(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:static|external|abstract|covariant)\s+)*"
 _DART_ID = r"([A-Za-z_$][\w$]*)"
+# Kotlin 앞머리 — 애너테이션 · 가시성 · 상속 · 종류 수식어 (2026-10-31 · Phase 266)
+_KT_MOD = (r"(?:@[\w.]+(?:\([^)]*\))?\s+)*"
+           r"(?:(?:public|private|internal|protected|override|open|abstract|final|data|sealed|inline|noinline"
+           r"|suspend|const|lateinit|companion|enum|annotation|inner|value|external|operator|infix|tailrec"
+           r"|expect|actual)\s+)*")
 
 
 SOURCE_LANGS = (
@@ -7602,6 +7607,17 @@ SOURCE_LANGS = (
      _line_notes(("//",))),
     # 🔴 HTML 은 주석을 가르지 않는다 — 숨은번호의 `-->` 가 감싼 주석을 먼저 닫아 문서를 깨뜨린다
     ("html", (".html", ".htm"), _html_harvest, None),
+    # 🔴 2026-10-31 에 넣었다 (Phase 266 · Q-345) — 안 넣으면 `android/` 를 소스 폴더에 넣는 순간 `R5` 가 울어
+    #    검사 범위를 못 넓힌다. 빌드 설정(`build.gradle.kts`)의 읽는 자리 `System.getenv("X")` 도 거둔다.
+    #    Groovy `.gradle` 은 넣지 않는다 — 앱의 빌드 설정은 `.kts` 이고, triangle_game 의 `.gradle` 은 가져온 플러그인뿐이었다.
+    ("kotlin", (".kt", ".kts"),
+     _rx((r"^\s*" + _KT_MOD + r"(?:class|interface|object)\s+([A-Za-z_]\w*)",
+          r"^\s*" + _KT_MOD + r"fun\s+(?:<[^>]*>\s*)?(?:[\w.<>?]+\.)?([A-Za-z_]\w*)\s*\(",
+          r"^\s*" + _KT_MOD + r"(?:val|var)\s+([A-Za-z_]\w*)",
+          r"^\s*" + _KT_MOD + r"typealias\s+([A-Za-z_]\w*)"),
+         reads=(r"\bSystem\.getenv\(\s*\"([A-Za-z_]\w*)\"",),
+         note="//"),
+     _line_notes(("//",))),
     # 🔴 2026-09-08 에 넣었다 ([SR-19]) — `install/install.sh` 가 목록 밖이라
     #    그 파일의 «두 세대 전» 머리말을 `D43` 이 못 봤다. 언어가 목록에 없으면
     #    그 파일을 읽는 검사가 통째로 «조용히 꺼진다».

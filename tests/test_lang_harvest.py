@@ -217,6 +217,60 @@ class TestDartTsPsWidened(unittest.TestCase):
         self.assertEqual(got, {"get_my_peer_ids"})
 
 
+class TestKotlin(unittest.TestCase):
+    """Kotlin(`.kt` · `.kts`)을 아는 언어로 넣었다 (2026-10-31 · doc_checker Phase 266 · 대기열 Q-345 A3).
+
+    🔴 넣지 않으면 `android/` 를 소스 폴더에 넣는 순간 `R5`(아는 언어 없음)가 울어 검사 범위를 못 넓힌다.
+    🔴 Gradle(Groovy `.gradle`)은 넣지 않는다(판정 (나)) — 앱의 빌드 설정은 `.kts` 라 이 규칙이 받는다.
+    """
+
+    def _h(self, ext=".kt"):
+        return C.HARVEST_BY_EXT[ext]
+
+    def test_kotlin_declarations(self):
+        lines = ("class MainActivity : FlutterActivity() {",
+                 "data class Ad(val id: String)",
+                 "object Keys {",
+                 "sealed interface Factory {",
+                 "private const val _TAG = \"x\"",
+                 "    override fun configureFlutterEngine(engine: FlutterEngine) {",
+                 "    private suspend fun _bind() {",
+                 "    fun <T> List<T>.second(): T = this[1]",
+                 "    lateinit var nativeAd: NativeAd",
+                 "typealias Cb = (Int) -> Unit",
+                 "    @JvmStatic fun create(): Keys {",
+                 "enum class Kind { A, B }")
+        got = self._h()(chr(10).join(lines))
+        self.assertEqual(got, {"MainActivity", "Ad", "Keys", "Factory", "_TAG", "configureFlutterEngine",
+                               "_bind", "second", "nativeAd", "Cb", "create", "Kind"})
+
+    def test_kotlin_script_reads(self):
+        """빌드 설정(`build.gradle.kts`)의 읽는 자리 — triangle_game 의 `R4` 넷이 이것이었다."""
+        lines = ('        manifestPlaceholders["admobAppId"] = System.getenv("ADMOB_APP_ID_ANDROID") ?: ""',
+                 '        buildConfigField("String", "SDK", "\\"${System.getenv("APPLOVIN_SDK_KEY")}\\"")')
+        got = self._h(".kts")(chr(10).join(lines))
+        self.assertTrue({"ADMOB_APP_ID_ANDROID", "APPLOVIN_SDK_KEY"} <= got, got)
+
+    def test_kotlin_does_not_harvest_calls_and_mentions(self):
+        """대조군 — 호출 · 주석 · 이름 없는 동반 객체는 선언이 아니다."""
+        lines = ("    return _ghost",
+                 "    _callOnly(context)",
+                 "    super.onCreate(savedInstanceState)",
+                 "    // fun _commented() {",
+                 "    // System.getenv(\"COMMENTED_ENV\")",
+                 "    companion object {",
+                 "    if (x) foo()")
+        self.assertEqual(self._h()(chr(10).join(lines)), set())
+
+    def test_kotlin_comments_are_split_for_d52(self):
+        """`D52` 가 «붙일 자리» 를 고르려면 주석 가르기가 있어야 한다 — 칸이 비면 그 언어에서 조용하다."""
+        self.assertIsNotNone(C.NOTES_BY_EXT.get(".kt"))
+        self.assertIsNotNone(C.NOTES_BY_EXT.get(".kts"))
+
+    def test_groovy_gradle_is_not_a_known_language(self):
+        self.assertNotIn(".gradle", C.LANG_EXTS)
+
+
 class TestStructure(unittest.TestCase):
     """🔴 «평평하게 모은» 목록이 남아 있으면 되돌아간 것이다."""
 

@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-10-30
+updated: 2026-10-31
 status: reviewed
 tag: t877124757733
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 648 | 2026-10-31 | [나뉜 문서의 조각까지 절을 찾고 · git 이 무시하는 소스를 읽지 않고 · Kotlin 을 읽게 했다](completed_631_660/entry_2026-10-31_q345_split_refs_kotlin.md)<!--r345330067647--> | — |
 | 647 | 2026-10-30 | [공개 사본과 함께 뺀 문서의 닻 번호 목록을 내게 했다](completed_631_660/entry_2026-10-30_q324_excluded_anchors.md)<!--r636352141126--> | — |
 | 646 | 2026-10-30 | [공개 사본의 릴리스마다 tag 를 달게 했다](completed_631_660/entry_2026-10-30_q334_release_tag.md)<!--r355702256640--> | — |
 | 645 | 2026-10-30 | [`검사 R4` 가 Dart 선언 꼴과 세 언어의 읽는 자리를 알아보고 문서 이름을 빼게 했다](completed_631_660/entry_2026-10-30_r4_dart_doc_names.md)<!--r104973242463--> | — |

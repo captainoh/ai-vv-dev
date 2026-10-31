@@ -2729,7 +2729,9 @@ _FEATURE_CELL_CACHE: dict = {}
 #   🔴 링크를 함께 요구한다 (2026-09-06 · triangle_game 오탐 2건).
 #      첫 칸만 보면 `SDD_Top` 의 «점검 표»(`| §1 계층 | lib/ | ls lib/ |`)가 걸려
 #      독립 설계 둘을 한 절 번호 공간으로 묶는다.
-SECTION_ROW = re.compile(r"^\|\s*\**§\d[^|]*\|.*\]\([^)]+\.md")
+#   🔴 첫 칸 앞머리의 백틱도 받는다 (2026-10-31 · Q-345) — 규칙은 «`§N` 꼴» 만 정하고 감싸는 표시는 정하지 않는다.
+#      triangle_game 의 나뉜 설계 넷이 `` `§3 · §9` `` 로 적어 절 노드로 안 잡혔고, 조각의 절을 가리킨 소스 줄 67 이 «없는 절» 로 울었다.
+SECTION_ROW = re.compile(r"^\|\s*[*`]*§\d[^|]*\|.*\]\([^)]+\.md")
 _ENTRY_CACHE: dict = {}
 
 
@@ -6865,15 +6867,18 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
             space = space_fn()
         return space
 
+    def entry_space(key: str) -> tuple:
+        # 🔴 진입점을 가리키면 «그 설계» 다 — 조각은 그 파일만 본다(링크가 틀린 조각이면 알린다)
+        nodes = _node_folders(rs, docs)
+        return _space_of_path(root, docs, Path(key)) if str(Path(key).resolve()) in nodes.values() else (key,)
+
     def resolve(kind: str, key: str, num: str) -> tuple | None:
         if kind == "self":
             return self_space()
         if kind == "space":
             return _space_of_path(root, docs, Path(key))   # 열쇠가 정한 문서 — 조각이면 그 번호 공간 전부
         if kind == "file":
-            # 🔴 진입점을 가리키면 «그 설계» 다 — 조각은 그 파일만 본다(링크가 틀린 조각이면 알린다)
-            nodes = _node_folders(rs, docs)
-            return _space_of_path(root, docs, Path(key)) if key in nodes.values() else (key,)
+            return entry_space(key)
         if kind == "label":
             if key == "이 문서":
                 return self_space()
@@ -6888,7 +6893,8 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
                     return None          # 「§N = 그 파일 전체」 — 판정하지 않는다
                 return (t,)
             t = tgts.get(key)
-            return (t,) if t else None
+            # 🔴 표지가 가리킨 것도 진입점이면 «그 문서» 다 (2026-10-31 · Q-345) — 나뉜 `SyRS` 의 `SyRS §3` 이 진입 파일만 봤다
+            return entry_space(t) if t else None
         return None                      # silent
 
     out: list[PlainRef] = []
@@ -7611,14 +7617,21 @@ NOTES_BY_EXT = {e: n for _, exts, _, n in SOURCE_LANGS for e in exts}
 
 
 def source_files(root: Path, subs: tuple | None = None) -> list:
-    """`SOURCE_LANGS` 가 아는 확장자만 모은다 — 언어를 코드에 박지 않는다(SR-19)."""
+    """`SOURCE_LANGS` 가 아는 확장자만 모은다 — 언어를 코드에 박지 않는다(SR-19).
+
+    🔴 git 이 보는 파일만 낸다 (2026-10-31 · Q-345) — `R6` 이 쓰는 같은 조회(`_git_visible`)다.
+       폴더를 통째로 훑자 `.gitignore` 에 든 백업 덤프가 소스로 읽혀 `D52` 가 울었다(triangle_game 356).
+       git 밖이면 지금처럼 다 낸다 — 거를 근거가 없다.
+    """
+    visible = _git_visible(root)
     out: list = []
     for sub in (subs if subs is not None else src_dirs(root)):
         d = root / sub
         if not d.is_dir():
             continue
         out += [f for f in sorted(d.rglob("*"))
-                if f.is_file() and f.suffix in LANG_EXTS]
+                if f.is_file() and f.suffix in LANG_EXTS
+                and (visible is None or f.relative_to(root).as_posix() in visible)]
     return out
 
 

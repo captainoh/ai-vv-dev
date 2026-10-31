@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-30
+updated: 2026-10-31
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -195,6 +195,7 @@ tag: t344324237103
 | 263 | [`검사 R6` 가 «git 이 무시하는 파일» 을 세지 않는다 (2026-10-28)](feature_task/phase_263.md)<!--r762841348702--> | 🟢 |
 | 264 | [`검사 R4` 가 TypeScript 선언 꼴을 알아본다 (2026-10-28)](feature_task/phase_264.md)<!--r115293066951--> | 🟢 |
 | 265 | [`검사 R4` 가 Dart 선언 꼴과 Dart · TypeScript · PowerShell 의 «읽는 자리» 를 알아보고 문서 이름을 뺀다 · 판 v8.274 ✅ (2026-10-30)](feature_task/phase_265.md)<!--r424386928676--> | 🟢 |
+| 266 | [나뉜 문서의 조각까지 절을 찾고 · git 이 무시하는 소스를 읽지 않는다 · Kotlin · Gradle 판정](feature_task/phase_266.md)<!--r434263588111--> | 🟡 |
 
 ## 변경이력
 

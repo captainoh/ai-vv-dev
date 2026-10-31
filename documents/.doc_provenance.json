@@ -63,7 +63,7 @@
     "scripts/check_surface.py": "df7efacb25267d2dbe3b7f5dafeee14227301779eb2679808d95bbdd72311b0f",
     "hooks/surface_check_notice.py": "8d67ceda60d4511f9349b5803bc2b0ccedaa3dc5ab9daed8129a9a9c25243197",
     "scripts/gen_completed_index.py": "fa35f59867b015ed875c40003a7404ad71f1f026cabb498dfd75a603d9545eab",
-    "scripts/sweep_candidates.py": "0e7448a0f8d91af90275b813323e469e20ab378e8cccc76cb61db0085b7c3cc2"
+    "scripts/sweep_candidates.py": "dac35016082e66bbfbac4023cdc11c1dfc4c9043ffba46a96b5e775a74e16782"
   },
   "documents/Guide/verify.md": {
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8",
@@ -150,10 +150,10 @@
     "skills/doc-place/SKILL.md": "cf526477ce5ea80262b86021e5aadd9516477882e90dbe019583dfe9b700c38f",
     "skills/doc-trace/SKILL.md": "cc5a53a8c8c127733791ff55c810c23b3c8bb43c9c88f887bd81d064569dd354",
     "skills/doc-migrate/SKILL.md": "7c7c2a14e1a62e8601262d85682e42b70ace93137009d301f7098340134c5793",
-    "skills/doc-seed/SKILL.md": "80221cbd703d24ee5a72043129f068fc494b430b83cef7c1b99f76ba4099dbb3",
+    "skills/doc-seed/SKILL.md": "bcfb6fa1a4729c7fe4dde8510c5d921b687833651381fdd3a4dde67172429388",
     "skills/doc-ocd/SKILL.md": "9e21ec7d4699cad9cf92c420e79b657dc6d7f711df38b23881972721c0b20561",
     "skills/doc-syrs/SKILL.md": "5baf1bd26c4b25210e5047ee1b6a970d461671f751df9b80b47c3e755e2f9d96",
-    "skills/doc-sdd/SKILL.md": "8160e12ad5c63929b4d44b29206baa35c1a8b55a29e3e0337041f0560189bc94",
+    "skills/doc-sdd/SKILL.md": "5e738199911388435bf3b19a7f492b90b1d7e15fb3bc3447149f0f15e28c0236",
     "skills/doc-edition/SKILL.md": "a3955864f50559367aa5222c0c8644d5c93f9766df501e1bc4f63c2d6e672a99",
     "skills/doc-adopt/SKILL.md": "5c3b284cedbb0ceeae584133f42aa9c878fa323ee7966ca12935caa90b0561eb",
     "skills/doc-impl/SKILL.md": "822e979abe7d0ce4752d50f0998826f1fbfa38b79c5f269f733303c2f90c18e3",
@@ -184,7 +184,7 @@
     "documents/SDD/050_SDD_tag_tool/140_context.md": "bb96dbadeb881d45aee003a9726102536978e41555a6edf4c0482a75da6f80b3"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "8ca7876c8159110f11db68dcb78cf236444eeca6116e5073ea17288a39f8f10b"
+    "tests/": "0a2581b61da7110d5f64cd5191aafece29e5385f39df95ffac6d52b78cfd1dd4"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "1f2661bc050563e979cc2dcbb02edfa3e12dba4514f0904e8c1ee81f9e614f0a",
@@ -254,7 +254,7 @@
     "scripts/relink_docs.py": "14078f911eb4123d2c8b40aa9456d23e3379002e525804135136591e4f983290"
   },
   "documents/SDD/020_SDD_rule_monitoring/090_tests.md": {
-    "tests/": "8ca7876c8159110f11db68dcb78cf236444eeca6116e5073ea17288a39f8f10b"
+    "tests/": "0a2581b61da7110d5f64cd5191aafece29e5385f39df95ffac6d52b78cfd1dd4"
   },
   "documents/SDD/020_SDD_rule_monitoring/100_chain.md": {
     "scripts/check_docs.py": "5cb215f7e7f4935bc03f831509a9d44acc0cc6c9fdbdc710e29ed9e56f5930a8"
@@ -285,7 +285,7 @@
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "a39e83b90d95ebb7f0a678933d164a31b898d95c739627eed8e7fa21c0847ea1",
+    "skills/": "89c1b01c56bf6af8784832d989c9612d6393eeb45fd4735f4a8bb45dd36c6532",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "documents/Guide/workflow.md": "2eb25927f7766de99703feb5ba3479796712e097e3a1d4ce88134dce2ae4c95b",
     "documents/Analysis/skill_layer_survey.md": "ad990ed43233d247294ab4cabc6a49e0f798adb7082caa40f19005628288bdcb"

@@ -305,6 +305,8 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | `sweep_candidates.py` | **주석·문서 정합성 스윕의 후보** — 잘못 붙인 열쇠 · 회수된 규격 · 날짜 없는 수치(2026-10-10 신설) | 하지 않는다 — 후보만 내고 사람이 읽는다. `check_all` 밖이다 |
 
 **갈래 1 은 «비교 · 건너뜀» 을 함께 낸다** — 비교할 번호가 없는 참조를 0 에 섞으면 «거짓 0» 이 된다.
+**건너뜀 안에서 «파일 닻» 과 번호 없는 소절은 넓혀 맞댄다**(2026-10-31) — 파일 닻은 그 파일 제목들의 앞머리 번호, 소절은 위로 더 얕은 첫 번호 제목과 견준다.
+«넓혀 맞댐 · 남은 건너뜀» 을 따로 내므로 옛 «비교 · 건너뜀» 의 수는 회차 사이에 그대로 견줄 수 있다.
 
 ---
 
@@ -1154,6 +1156,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-10-31** — §3.6 조사 도구에 갈래 1 의 넓힌 맞댐 두 줄 — `sweep_candidates.py` 가 «파일 닻» 과 번호 없는 소절도 맞댄다. 경위: [doc_checker Phase 268](../Implementation/rule_monitoring/doc_checker/feature_task/phase_268.md)<!--r913726548042-->
 
 - **2026-10-31** — 신선도 «호출 순서» 에 생성물 한 갈래 — STALE 인 `generated_by` 문서를 `regenerate` 로 갈라 ◇ «다시 짓기» 로 알린다(체계 `v8.276`). 경위: [relation_checkers Phase 232](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_232.md)<!--r512120773332-->
 

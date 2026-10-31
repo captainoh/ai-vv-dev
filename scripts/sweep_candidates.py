@@ -18,6 +18,12 @@
   🔴 갈래 1 은 «비교한 수 · 건너뛴 수» 를 함께 낸다 — 사전의 «절» 칸이 번호가 아니면
      비교를 못 하는데, 그것을 0 으로 내면 «거짓 0» 이 된다.
 
+갈래 1 의 넓힌 맞댐 (doc_checker Phase 268 · 4회차 · `Q-298`)
+  건너뜀이 3회차 7 에서 4회차 16 으로 늘어 넓혔다(사용자 결정 · 2026-10-31).
+  · 파일 닻(«절» 칸이 `(파일)`) — 그 파일의 제목 앞머리 번호에 라벨의 번호가 있나
+  · 번호 없는 소절 — 닻이 선 줄 위로 더 얕은 제목 중 번호가 있는 첫 제목과 같나
+  🔴 옛 «비교 · 건너뜀» 은 그대로 낸다 — 넓힌 맞댐은 그 건너뜀 안에서 따로 센다.
+
 사용
   python scripts/sweep_candidates.py --root . --base <기준 커밋> --words <낱말 표>
   낱말 표: 한 줄에 `정규식<TAB>무엇이 바뀌었나` · `#` 로 시작하면 주석
@@ -41,6 +47,10 @@ NOW = re.compile(r"(지금|현재|오늘|이제)(?P<tail>.{0,30})")
 COUNT = re.compile(r"\d[\d,]*\s*(건|개|곳|줄|초|%|회)")
 DATE = re.compile(r"20\d\d-\d\d(-\d\d)?")
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+LINK = re.compile(r"\]\(([^)#]+)")
+HEADING = re.compile(r"^(#{1,6})\s+§?(\d+(?:\.\d+)*)?")
+FENCE = re.compile(r"^\s*(```|~~~)")
+FILE_CELL = "(파일)"
 
 
 def read_sections(root: Path) -> dict[str, str | None]:
@@ -60,6 +70,83 @@ def read_sections(root: Path) -> dict[str, str | None]:
         lead = LEADING.match(cells[-2]) if len(cells) >= 2 else None
         out.setdefault(m["num"], lead.group(1) if lead else None)
     return out
+
+
+def read_places(root: Path) -> dict[str, tuple[Path, str]]:
+    """닻 번호 → (그 닻이 사는 파일, «절» 칸). 파일 칸의 링크는 사전 자리에서 푼다.
+
+    파일 칸은 끝에서 세 번째 칸이다 — `read_sections()` 처럼 7열 · 8열이 같은 자리에서 읽힌다.
+    """
+    f = root / TAG_FILE
+    out: dict[str, tuple[Path, str]] = {}
+    if not f.is_file():
+        return out
+    for line in f.read_text(encoding="utf-8").splitlines():
+        m = DICT_ROW.match(line)
+        if not m:
+            continue
+        cells = [c.strip() for c in line.split("|")[1:-1]]
+        link = LINK.search(cells[-3]) if len(cells) >= 3 else None
+        if link:
+            out.setdefault(m["num"], ((f.parent / link.group(1)).resolve(), cells[-2]))
+    return out
+
+
+def heading_numbers(text: str) -> list[tuple[int, int, str | None]]:
+    """[(줄, 깊이, 앞머리 번호)] — 코드 블록 안의 `#` 줄은 제목이 아니다."""
+    out, fenced = [], False
+    for n, line in enumerate(text.splitlines(), 1):
+        if FENCE.match(line):
+            fenced = not fenced
+            continue
+        m = None if fenced else HEADING.match(line)
+        if m:
+            out.append((n, len(m.group(1)), m.group(2)))
+    return out
+
+
+def _enclosing(text: str, num: str) -> str | None:
+    """번호 없는 소절의 닻 — 그 줄 위로 더 얕은 제목 중 번호가 있는 첫 제목의 번호."""
+    at = next((n for n, line in enumerate(text.splitlines(), 1) if f"<!--t{num}-->" in line), None)
+    if at is None:
+        return None
+    heads = heading_numbers(text)
+    depth = next((d for n, d, _ in heads if n == at), 7)
+    for n, d, sec in reversed(heads):
+        if n < at and d < depth and sec:
+            return sec
+    return None
+
+
+def widened_keys(text: str, sections: dict[str, str | None],
+                 places: dict[str, tuple[Path, str]]) -> tuple[list[tuple[int, str, str, str]], int, int]:
+    """갈래 1 의 넓힌 맞댐 — 옛 셈법이 건너뛴 참조만 본다. (후보, 넓혀 맞댄 수, 남은 건너뜀)."""
+    found, compared, left = [], 0, 0
+    texts: dict[Path, str] = {}
+    for n, line in enumerate(text.splitlines(), 1):
+        for m in KEYED.finditer(line):
+            if sections.get(m["num"]) is not None:          # 옛 셈법이 맞댔다
+                continue
+            path, cell = places.get(m["num"], (None, ""))
+            if path is None or not path.is_file():
+                left += 1
+                continue
+            body = texts.setdefault(path, path.read_text(encoding="utf-8", errors="replace"))
+            if cell == FILE_CELL:
+                have = {sec for _, _, sec in heading_numbers(body) if sec}
+                want = "파일에 그 절 없음"
+                ok = m["sec"] in have
+            else:
+                want = _enclosing(body, m["num"]) or ""
+                have = {want} if want else set()
+                ok = m["sec"] == want
+            if not have:
+                left += 1
+                continue
+            compared += 1
+            if not ok:
+                found.append((n, m["label"].strip(), m["sec"], want))
+    return found, compared, left
 
 
 def wrong_keys(text: str, sections: dict[str, str | None]
@@ -137,15 +224,19 @@ def added_lines(root: Path, base: str, path: str) -> list[tuple[int, str]]:
 
 
 def run(root: Path, base: str, dirs: list[str], words: list[tuple[str, str]]) -> dict:
-    sections = read_sections(root)
+    sections, places = read_sections(root), read_places(root)
     res = {"files": changed_files(root, base, dirs), "wrong_keys": [], "compared": 0,
-           "skipped": 0, "retired": [], "undated": [], "added": 0}
+           "skipped": 0, "widened": 0, "left": 0, "retired": [], "undated": [], "added": 0}
     for rel in res["files"]:
         text = (root / rel).read_text(encoding="utf-8", errors="replace")
         if not rel.endswith(".md") and not rel.startswith("tests/"):
             found, c, s = wrong_keys(text, sections)
             res["compared"] += c
             res["skipped"] += s
+            res["wrong_keys"] += [(rel, *f) for f in found]
+            found, c, s = widened_keys(text, sections, places)
+            res["widened"] += c
+            res["left"] += s
             res["wrong_keys"] += [(rel, *f) for f in found]
         res["retired"] += [(rel, *r) for r in retired_words(text, words)]
         lines = added_lines(root, base, rel)
@@ -166,7 +257,8 @@ def main() -> int:
     r = run(root, a.base, a.dirs, words)
     src = sum(1 for f in r["files"] if not f.endswith(".md"))
     print(f"[sweep] 기준 {a.base} · 대상 파일 {len(r['files'])} (소스 {src} · 문서 {len(r['files']) - src})")
-    print(f"── 1 잘못 붙인 열쇠 — 비교 {r['compared']} · 건너뜀 {r['skipped']} · 후보 {len(r['wrong_keys'])}")
+    print(f"── 1 잘못 붙인 열쇠 — 비교 {r['compared']} · 건너뜀 {r['skipped']}"
+          f"(넓혀 맞댐 {r['widened']} · 남은 건너뜀 {r['left']}) · 후보 {len(r['wrong_keys'])}")
     for f, n, label, sec, want in r["wrong_keys"]:
         print(f"  {f}:{n}  [{label}] — 라벨의 §{sec} · 닻의 절 {want}")
     print(f"── 2 회수된 규격 — 낱말 {len(words)} · 후보 {len(r['retired'])}")

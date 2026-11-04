@@ -208,7 +208,7 @@ tag: t105277513841
 | — | **멈춤 2 — `SDD` 층 검토** · 사슬 문서는 검토 뒤 커밋한다 — 2026-11-04 풀렸다 ✅ | — |
 | C | 도구 — 5.3절 1 ~ 5 ✅ | [doc_checker Phase 271](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_271.md)<!--r342398781583--> |
 | D | skill · 사례집 · 대기열 — 5.4절 1 ~ 7 ✅ — 대기열 `Q-360` ~ `Q-365` | [doc_procedure Phase 237](../../Implementation/skills/doc_procedure/feature_task/phase_237.md)<!--r245250963586--> |
-| E | 판 `v8.280` — 이행표 칸 | `doc_rules` — 번호는 착수 때 |
+| E | 판 `v8.280` — 이행표 칸 ✅ | [doc_rules Phase 192](../../Implementation/documentation_system/doc_rules/feature_task/phase_192.md)<!--r395214550808--> |
 | F | 배포 · `check_all` · 마감(walkthrough · 완료 차수) · 대기열 `Q-359` 를 닫는다 | 여기 |
 | — | **멈춤 3 — 판 올림 보고** — 조정자 AI 세션이 따라가기와 Match 를 정한다 | — |
 | G | 따르는 저장소의 판 따라가기 — `triangle_game`(루트 셋 · 짝 `supabase2` · `firebase_proj` 로 push-back) · `md_to_video` · `cloudflare_proj` | **그 저장소들** — 이 저장소는 쓰지 않는다 |

@@ -78,7 +78,11 @@ tag: t508884191195
 - [x] 대기열 `Q-360` ~ `Q-365` — 계획서 3.2절의 «뒤로» 다섯 묶음과 `C12` 도구 옵션(결정 8)
 - [x] 계획서와 다른 것 — 없다 · Phase 는 [doc_procedure Phase 237](../../Implementation/skills/doc_procedure/feature_task/phase_237.md)<!--r245250963586-->
 
-## Phase E — 판 `v8.280` ⬜
+## Phase E — 판 `v8.280` ✅ (2026-11-04)
+
+- [x] 판정 — 네 갈래 가운데 둘(쓸 수 있는 것이 늘었다 · 검사가 새로 울 수 있다)
+- [x] 변경로그 · `.doccheck.json` · 본문 판 표기(`041` 둘 · `042` 하나 · 「SDD_sub」 · 용어집 셋) · 생성기 · 이행표 칸 — [doc_rules Phase 192](../../Implementation/documentation_system/doc_rules/feature_task/phase_192.md)<!--r395214550808-->
+- [x] 이행표 칸 — «이행 있음 — 작다» · (다) 지도 색인만 «안 하면 울 수 있다»
 
 ## Phase F — 배포 · 마감 ⬜
 

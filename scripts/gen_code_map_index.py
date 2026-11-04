@@ -9,6 +9,9 @@
   🔴 지도를 고치지 않는다 — 지도는 박제다. 낡음은 «짚는» 것이 아니라 «센다».
   🔴 `basis_commit` 을 이력에서 못 찾으면 «알 수 없음» 이다 — 0 은 «지금 코드와 같다» 로 읽힌다.
   `covers` 에 폴더가 적혔으면 그 아래 바뀐 파일을 센다(git 의 경로 지정이 그렇게 푼다).
+  🔴 미커밋 변경도 센다 — `basis_commit` 과 «작업 트리» 를 견주고, 아직 추적하지 않는 새 파일도 든다.
+     근거 파일을 고친 변경과 색인을 한 커밋에 담으려고. `basis..HEAD` 만 세면 근거 파일을 처음 고친
+     커밋 직후 색인이 낡는다(2026-11-04 시범 사례 C10 · `DD-DS-33`).
 
 한 줄
   Unit(폴더) · 주제 · 최신 판 날짜 · 이전 판 수 · 기준 커밋 · 그 뒤 바뀐 근거 파일 수.
@@ -17,6 +20,8 @@
 씨앗
   `code_map/README.md` 가 «이미 있는» 루트에서만 돈다 — `gen_works_index` 와 같은 규약이다.
   표 위(머리글)는 사람이 쓴다 — 생성기는 표 본문만 갈아 끼운다(머리글 보존형 · `DD-DS-29`).
+  🔴 표 «뒤» 도 남긴다 — 씨앗의 변경이력 · 용어 요약표는 표 아래에 산다(작업 원칙 WP-17 · 시범 사례 C9).
+     아직 표가 없는 씨앗이면 첫 `## 변경이력` · `## 용어 요약표` 앞에 표를 넣는다 — 없으면 끝에.
 
 사용
   python scripts/gen_code_map_index.py --root <저장소 루트>
@@ -77,18 +82,24 @@ def frontmatter_value(fm: str, key: str) -> list[str]:
 
 
 def changed_count(repo: Path, basis: str, covers: list[str]) -> str:
-    """`basis..HEAD` 사이에 바뀐 `covers` 파일 수 — 기준 커밋을 못 찾으면 «알 수 없음»."""
+    """`basis_commit` 뒤에 바뀐 `covers` 파일 수 — 작업 트리의 미커밋 변경 · 추적 전 새 파일도 든다.
+
+    기준 커밋을 못 찾으면 «알 수 없음».
+    """
     if not basis or not covers:
         return UNKNOWN
     ok = subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify", "--quiet",
                          f"{basis}^{{commit}}"], capture_output=True, text=True)
     if ok.returncode != 0:
         return UNKNOWN
-    out = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", f"{basis}..HEAD", "--", *covers],
+    out = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", basis, "--", *covers],
                          capture_output=True, text=True, encoding="utf-8")
-    if out.returncode != 0:
+    new = subprocess.run(["git", "-C", str(repo), "ls-files", "--others", "--exclude-standard",
+                          "--", *covers], capture_output=True, text=True, encoding="utf-8")
+    if out.returncode != 0 or new.returncode != 0:
         return UNKNOWN
-    return str(len({p for p in out.stdout.splitlines() if p.strip()}))
+    changed = {p for p in (out.stdout + "\n" + new.stdout).splitlines() if p.strip()}
+    return str(len(changed))
 
 
 def build(code_map: Path, repo: Path) -> tuple[str, list[str]]:
@@ -129,6 +140,27 @@ def _doc_roots(root: Path) -> list[Path]:
         return [root]
 
 
+_SEED_TAIL = re.compile(r"^## (변경이력|용어 요약표)", re.M)
+
+
+def split_seed(cur: str) -> tuple[str, str]:
+    """`(표 앞, 표 뒤)` — 생성기는 그 사이의 표만 갈아 끼운다.
+
+    표가 있으면 표 머리 앞과 마지막 표 행 뒤로 가른다.
+    아직 표가 없으면 첫 `## 변경이력` · `## 용어 요약표` 앞으로 가르고, 그것도 없으면 끝이다.
+    """
+    if TABLE_HEAD in cur:
+        head, rest = cur.split(TABLE_HEAD, 1)
+        lines = rest.split("\n")
+        i = 0
+        while i < len(lines) and lines[i].startswith("|"):
+            i += 1
+        return head, "\n".join(lines[i:])
+    if m := _SEED_TAIL.search(cur):
+        return cur[:m.start()], "\n" + cur[m.start():]
+    return cur, ""
+
+
 def run_root(doc_root: Path, check: bool, top: Path) -> int:
     code_map = doc_root.joinpath(DOCS, *MAP_DIR)
     idx = code_map / INDEX
@@ -136,9 +168,9 @@ def run_root(doc_root: Path, check: bool, top: Path) -> int:
         return 0
     raw = idx.read_bytes()
     cur = raw.decode("utf-8").replace("\r\n", "\n")
-    head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
+    head, tail = split_seed(cur)
     table, skipped = build(code_map, doc_root)
-    new = head + table
+    new = head + table + tail
     for name in skipped:
         print(f"  (skip) 지도 이름이 «<주제>_<YYYY-MM-DD>.md» 꼴이 아니다: {name}", file=sys.stderr)
     rel = idx.relative_to(top).as_posix() if idx.is_relative_to(top) else idx.as_posix()

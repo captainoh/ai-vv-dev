@@ -78,7 +78,20 @@ def render(doc_root: Path, today: str | None, old: Path) -> str:
             "| 용어 | 쉬운 설명 |", "|------|-----------|",
             "| 미정 | 지금 동작이 의도인지 사람이 아직 정하지 않은 것 — 설계 문서에 표지로 적는다 |",
             "| 기준일 | «지난 날수» 를 센 날 — 견주기는 이 날로 다시 지어 표지만 바뀌었나를 본다 |", ""]
-    return "\n".join(fm + head) + undecided_section(doc_root, today) + "\n".join(tail)
+    # 🔴 두 제목 앞에 빈 줄 — 절 함수는 그대로 두고 이 틀에서만 띄운다(2026-11-04 · 시범 되먹임).
+    #    절 함수를 건드리면 그 함수를 싣는 따르는 저장소의 metrics 생성기 대조가 깬다.
+    return ("\n".join(fm + head) + "\n" + undecided_section(doc_root, today)
+            + "\n" + "\n".join(tail))
+
+
+def _no_blank(text: str) -> str:
+    """빈 줄을 접은 글 — 견주기에만 쓴다([DD-DS-34]<!--r852962784319-->).
+
+    🔴 따르는 저장소는 이 생성기를 그대로 부른다. 틀의 빈 줄을 고친 커밋이 들어가는 순간
+       판을 따라가기 전의 저장소에서 대조가 깨므로, 빈 줄만 다른 옛 파일은 «맞다» 로 본다.
+       쓰기는 늘 지금의 틀로 쓴다 — 다시 돌리면 빈 줄이 맞춰진다.
+    """
+    return "\n".join(line for line in text.split("\n") if line.strip())
 
 
 def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
@@ -101,6 +114,10 @@ def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
     new = render(doc_root, day, target)
     if cur and same_ignoring_updated(cur, new) and target.read_bytes() == cur.encode("utf-8"):
         print(f"[gen_undecided] 이미 최신: {rel}")
+        return 0
+    if check and cur and same_ignoring_updated(_no_blank(cur), _no_blank(new)) \
+            and target.read_bytes() == cur.encode("utf-8"):
+        print(f"[gen_undecided] 이미 최신(빈 줄만 다르다 — --check 없이 돌리면 맞춰진다): {rel}")
         return 0
     if check:
         print(f"[gen_undecided] 🔴 «미정» 목록이 설계 문서와 어긋난다: {rel}")

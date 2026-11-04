@@ -190,6 +190,57 @@ class Writer(unittest.TestCase):
             self.assertIn("tag: t333333333333", p.read_text(encoding="utf-8"))
 
 
+class Layout(unittest.TestCase):
+    """2026-11-04 시범 되먹임 — 두 제목 앞 빈 줄 · 옛 꼴을 울리지 않는 대조(`DD-DS-34`)."""
+
+    def test_headings_have_blank_line_before(self):
+        with tree({"documents/SDD/a.md": SDD_B}) as root:
+            run_gen(root, "--today", "2026-11-04")
+            text = (root / "documents/metrics.md").read_text(encoding="utf-8")
+            self.assertIn("---\n\n## «미정» 목록\n", text)
+            self.assertIn("| 25 |\n\n## 용어 요약표\n", text)
+
+    def test_check_accepts_file_that_differs_only_in_blank_lines(self):
+        """판을 따라가기 전의 저장소 — 옛 틀로 지은 파일에 대조가 울지 않는다 · 쓰기는 바로잡는다."""
+        with tree({"documents/SDD/a.md": SDD_B}) as root:
+            run_gen(root, "--today", "2026-11-04")
+            p = root / "documents/metrics.md"
+            good = p.read_bytes()
+            old = good.replace(b"\n\n## ", b"\n## ")   # v8.279 의 틀 — 두 제목 앞에 빈 줄이 없다
+            self.assertNotEqual(old, good, "옛 꼴을 만들지 못했다")
+            p.write_bytes(old)
+            rc, out = run_gen(root, "--check")
+            self.assertEqual(rc, 0, out)
+            self.assertIn("빈 줄만 다르다", out)
+            self.assertEqual(p.read_bytes(), old, "견주기는 쓰지 않는다")
+            run_gen(root, "--today", "2026-11-04")
+            self.assertEqual(p.read_bytes(), good, "다시 돌리면 빈 줄이 맞춰진다")
+
+    def test_check_still_fails_when_more_than_blank_lines_differ(self):
+        with tree({"documents/SDD/a.md": SDD_B}) as root:
+            run_gen(root, "--today", "2026-11-04")
+            p = root / "documents/metrics.md"
+            p.write_bytes(p.read_bytes().replace(b"\n\n## ", b"\n## ").replace("미정 1건".encode(), "미정 2건".encode()))
+            rc, _ = run_gen(root, "--check")
+            self.assertEqual(rc, 1)
+
+
+class PathLoader(unittest.TestCase):
+    """따르는 저장소의 «경로 로더» — `sys.modules` 에 올리지 않아도 공용 파일이 선다(`DD-DS-29`)."""
+
+    def test_loads_without_sys_modules_registration(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("_spec_gen_common_unregistered",
+                                                      Path(C.__file__))
+        mod = importlib.util.module_from_spec(spec)
+        self.assertNotIn("_spec_gen_common_unregistered", sys.modules)
+        spec.loader.exec_module(mod)   # 2026-11-04 판 v8.279 에서는 여기서 멈췄다(dataclass)
+        with tree({"documents/SDD/a.md": SDD_B}) as root:
+            items = mod.collect_undecided(root)
+            self.assertEqual([(u.rel, u.date) for u in items], [("SDD/a.md", "2026-10-10")])
+            self.assertTrue(mod.undecided_section(root, "2026-11-04").startswith(mod.UNDECIDED_HEAD))
+
+
 class Registry(unittest.TestCase):
 
     def test_checker_knows_new_fields_and_type(self):

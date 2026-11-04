@@ -134,7 +134,61 @@ class Staleness(Base):
             self.assertNotIn("flow_2026-11-02.md)", idx)
 
 
+class Uncommitted(Base):
+    """2026-11-04 시범 사례 C10 — 미커밋 변경도 센다 · 근거 파일과 색인을 한 커밋에(`DD-DS-33`)."""
+
+    def test_counts_uncommitted_change(self):
+        with self.repo() as root:
+            head = _git(root, "rev-parse", "HEAD")
+            self.write_map(root, "flow", "2026-11-02", head, ["lib/a.dart"])
+            (root / "lib" / "a.dart").write_bytes(b"v2\n")
+            self.run_gen(root)
+            self.assertIn(f"`{head[:8]}` | 1 |", self.index(root))
+
+    def test_counts_untracked_new_file_under_covered_folder(self):
+        with self.repo() as root:
+            head = _git(root, "rev-parse", "HEAD")
+            self.write_map(root, "flow", "2026-11-02", head, ["lib/"])
+            (root / "lib" / "d.dart").write_bytes(b"new\n")
+            self.run_gen(root)
+            self.assertIn(f"`{head[:8]}` | 1 |", self.index(root))
+
+    def test_index_committed_with_the_change_stays_fresh(self):
+        """근거 파일을 처음 고친 변경과 색인을 한 커밋에 담으면 그 커밋 뒤 대조가 통과한다."""
+        with self.repo() as root:
+            head = _git(root, "rev-parse", "HEAD")
+            self.write_map(root, "flow", "2026-11-02", head, ["lib/a.dart"])
+            self.run_gen(root)
+            _git(root, "add", "-A")
+            _git(root, "commit", "-qm", "map and index")
+            (root / "lib" / "a.dart").write_bytes(b"v2\n")
+            self.run_gen(root)
+            _git(root, "add", "-A")
+            _git(root, "commit", "-qm", "change a with index")
+            rc, out = self.run_gen(root, check=True)
+            self.assertEqual(rc, 0, out)
+            self.assertIn(f"`{head[:8]}` | 1 |", self.index(root))
+
+
 class Seed(Base):
+
+    def test_tail_after_table_is_kept(self):
+        """2026-11-04 시범 사례 C9 — 씨앗의 변경이력 · 용어 요약표는 표 아래에 남는다."""
+        tail = "## 변경이력\n\n- **2026-11-04** — 씨앗.\n\n## 용어 요약표\n\n| 용어 | 쉬운 설명 |\n|---|---|\n| 색인 | 표 |\n"
+        with self.repo() as root:
+            (root / "documents/Analysis/code_map/README.md").write_bytes((SEED + tail).encode("utf-8"))
+            self.write_map(root, "flow", "2026-11-02", "deadbeef", ["lib/a.dart"])
+            self.run_gen(root)
+            first = self.index(root)
+            self.assertTrue(first.startswith(SEED + G.TABLE_HEAD), first)
+            self.assertTrue(first.endswith("\n\n" + tail), first)
+            self.write_map(root, "other", "2026-11-03", "deadbeef", ["lib/b.dart"])
+            self.run_gen(root)
+            second = self.index(root)
+            self.assertIn("[other]", second)
+            self.assertTrue(second.endswith("\n\n" + tail), second)
+            rc, _ = self.run_gen(root, check=True)
+            self.assertEqual(rc, 0)
 
     def test_no_seed_no_file(self):
         """씨앗(`code_map/README.md`)이 없는 루트에서는 색인을 만들지 않는다."""

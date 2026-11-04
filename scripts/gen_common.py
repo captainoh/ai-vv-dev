@@ -25,8 +25,8 @@ from __future__ import annotations
 
 import datetime as _dt
 import re
-from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 __all__ = ["same_ignoring_updated", "stamp_updated", "write_generated",
            "section_label", "section_key", "period_of",
@@ -156,9 +156,13 @@ _BASIS = re.compile(r"\(기준일 (\d{4}-\d{2}-\d{2})\)")
 UNDECIDED_HEAD = "## «미정» 목록"
 
 
-@dataclass(frozen=True)
-class Undecided:
-    """«미정» 표지 하나 — 어느 문서의 어느 절에 언제부터 있나."""
+class Undecided(NamedTuple):
+    """«미정» 표지 하나 — 어느 문서의 어느 절에 언제부터 있나.
+
+    🔴 `dataclass` 로 두지 않는다 — 따르는 저장소는 이 파일을 «경로로» 불러온다.
+       `sys.modules` 에 올리지 않은 로더에서 `dataclass` 는 자기 모듈을 못 찾아 멈춘다
+       (2026-11-04 판 `v8.279` · 두 저장소의 metrics 생성기). 공용 파일은 그 꼴을 쓰지 않는다([DD-DS-29]<!--r149924754519-->).
+    """
     rel: str       # `documents/` 기준 경로 — `SDD/040_x/036_y.md`
     where: str     # 그 표지 위의 가장 가까운 절 — 설계 항목 ID 가 있으면 그것
     date: str      # 표지의 날짜 `YYYY-MM-DD`

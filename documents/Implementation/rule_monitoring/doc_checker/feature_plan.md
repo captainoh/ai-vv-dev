@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-04 (3차)** — [Phase 271](feature_task/phase_271.md)<!--r342398781583--> — 시범 되먹임을 도구에: `gen_common.Undecided` 를 `NamedTuple` 로(경로 로더) · `metrics.md` 두 제목 앞 빈 줄과 빈 줄만 다른 옛 파일을 울리지 않는 대조 · 지도 색인의 미커밋 셈과 표 뒤 보존. 경위: 조율형 `sdd_pilot_feedback` Phase C.
+
 - **2026-11-04 (2차)** — [Phase 270](feature_task/phase_270.md)<!--r772474991138--> — `check_all` 17) 지도 색인 · 18) «미정» 목록 · 이 저장소의 첫 `metrics.md`. 경위: 조율형 `sdd_normative_restructure` Phase D(4.3절 4 를 C 에서 옮김).
 
 - **2026-11-04** — [Phase 269](feature_task/phase_269.md)<!--r476869953201--> — 박제 지도 색인 생성기 `gen_code_map_index.py` · «미정» 공용 함수(`gen_common.collect_undecided` · `undecided_section` · `undecided_basis_date`) · 공용 생성기 `gen_undecided.py` · `F3` 새 필드 둘 · type `code_map_index`. `check_all` 단계는 skill 목록과 함께 Phase D 에서 — 경위: 조율형 `sdd_normative_restructure` Phase C.

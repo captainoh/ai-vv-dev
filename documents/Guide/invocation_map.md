@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-31
+updated: 2026-11-04
 status: reviewed
 tag: t888072314972
 source:
@@ -181,6 +181,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
 | 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) |
+| 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | ⬜ **아직 없다** — `doc-sdd` 의 지도 절차와 규범 확인 회차 · 지도 색인 생성기 · «미정» 목록은 [`sdd_normative_restructure`](../Works/sdd_normative_restructure/work_plan.md)<!--r599674560721--> Phase C · D 에서 선다(2026-11-04 · 규격 본문은 [박제지도]<!--r519830492315--> · [SDD미정]<!--r601549541654-->) |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 659 | 2026-11-04 | [SDD 에 남길 문장을 가르는 기준안(필요조건과 거름 셋)을 분석 문서로 남겼다](completed_631_660/entry_2026-11-04_sdd_normative_criteria.md)<!--r837232444189--> | — |
 | 658 | 2026-11-02 | [SDD 서술을 «박제 지도» 로 남기는 설계안을 내고 결정 다섯의 적절성을 판정했다](completed_631_660/entry_2026-11-02_sdd_code_map_design.md)<!--r805655084745--> | — |
 | 657 | 2026-11-01 | [SDD 를 «코드가 말하지 않는 것» 만 담게 재구성할 때 바꿀 곳을 분석했다](completed_631_660/entry_2026-11-01_sdd_normative_restructure.md)<!--r123882734356--> | — |
 | 656 | 2026-10-31 | [조정자 AI 세션과 작업자 AI 세션을 함께 바꾸는 «AI 세션 무리 교대» 를 운용 · 설계 · skill 에 세웠다](completed_631_660/entry_2026-10-31_q354_session_group_handover.md)<!--r734326958979--> | — |

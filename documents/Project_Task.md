@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-11-02
+updated: 2026-11-04
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -76,7 +76,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **631~660차** | 2026-10-29 ~ | 28 | [completed_631_660](Project_Task/completed_631_660.md)<!--r877124757733--> |
+| **631~660차** | 2026-10-29 ~ | 29 | [completed_631_660](Project_Task/completed_631_660.md)<!--r877124757733--> |
 | 601~630차 | 2026-10-14 ~ 10-29 | 30 — 찼다 | [completed_601_630](Project_Task/completed_601_630.md)<!--r630562673631--> |
 | 571~600차 | 2026-09-26 ~ 10-11 | 30 — 찼다 | [completed_571_600](Project_Task/completed_571_600.md)<!--r353869571629--> |
 | 541~570차 | 2026-09-16 ~ 09-26 | 30 — 찼다 | [completed_541_570](Project_Task/completed_541_570.md)<!--r781654988330--> |

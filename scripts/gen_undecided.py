@@ -1,0 +1,128 @@
+#!/usr/bin/env python
+"""«미정» 목록을 `metrics.md` 에 쓰는 «공용» 생성기 — metrics 생성기가 없는 문서 루트의 것.
+
+설계: `SDD_DS` §3.31<!--r852962784319--> (`DD-DS-34`) · 요구: `SR-186` · 규격: [미정목록]<!--r708907531025-->
+  documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md
+
+누가 쓰나 — 한 파일은 한 생성기가 쓴다(`generated_by:`)
+  · 그 루트에 자기 metrics 생성기가 있다 → 그 생성기가 `gen_common.undecided_section` 을 불러
+    «미정» 절을 자기 출력에 싣는다. 🔴 이 생성기는 그 파일을 «건드리지 않는다» —
+    따르는 저장소의 metrics 생성기는 파일을 통째로 다시 지어, 따로 쓴 절이 오류 없이 지워진다.
+  · 없다 → 이 생성기가 `metrics.md` 를 «미정» 절 하나로 쓴다(틀 재생성형 · 옛 머리를 이어받는다).
+
+언제 만드나
+  `metrics.md` 가 없으면 그 루트에 `SDD` 가 하나라도 있을 때만 만든다 — 셀 것이 없는 루트에
+  빈 수치 문서를 세우지 않는다.
+
+날짜
+  «지난 날수» 는 날마다 바뀐다. `--check` 는 그 파일에 적힌 기준일로 다시 지어 견준다 —
+  표지가 바뀌었을 때만 «낡았다» 로 운다([체계 §5.5.5]<!--r569348331303--> (6)).
+
+사용
+  python scripts/gen_undecided.py --root <저장소 루트> [--today YYYY-MM-DD]
+  python scripts/gen_undecided.py --root . --check
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+from gen_common import (inherited_frontmatter, same_ignoring_updated, undecided_basis_date,
+                        undecided_section, write_generated, _sdd_docs)  # noqa: E402
+
+DOCS = "documents"
+TARGET = "metrics.md"
+ME = "scripts/gen_undecided.py"
+_GEN_BY = re.compile(r"^generated_by:\s*(\S+)\s*$", re.M)
+
+
+def _doc_roots(root: Path) -> list[Path]:
+    """문서 루트 «전부» — 정본은 `check_docs.doc_roots_or_self` 다(사본을 두지 않는다)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_docs import doc_roots_or_self
+        return doc_roots_or_self(root, DOCS)
+    except Exception:
+        return [root]
+
+
+def owner_of(text: str) -> str | None:
+    """그 파일의 `generated_by:` — 없으면 None."""
+    m = _GEN_BY.search(text.split("\n---\n", 1)[0])
+    return m.group(1) if m else None
+
+
+def render(doc_root: Path, today: str | None, old: Path) -> str:
+    """`metrics.md` 전체 — 머리말 · 머리글 · «미정» 절 · 용어 요약표."""
+    inh = inherited_frontmatter(old)
+    fm = ["---", "type: metrics", "updated: " + (today or "0000-00-00"),
+          "status: " + inh.get("status", "reviewed")]
+    if "tag" in inh:
+        fm.append("tag: " + inh["tag"])
+    fm += ["generated_by: " + ME, "source:", "  - documents/SDD/", "---", ""]
+    head = [
+        "# metrics — 수치 (자동 생성)", "",
+        "> **생성물이다 — 고치지 않는다.** 고쳐도 다음 실행에 덮인다(overwrite).",
+        "> 수가 틀렸으면 «세는 규칙» 을 고친다 — 다시 만드는 명령: "
+        "`python scripts/gen_undecided.py --root <루트>`", "",
+        "<!--tag:head_table-->",
+        "| 항목 | 내용 |", "|------|------|",
+        "| **성격** | **생성물** — 이 루트에는 자기 metrics 생성기가 없어 공용 생성기가 «미정» 절 하나로 쓴다 |",
+        "| **다루는 것** | 설계 문서(`SDD`)의 «미정» 표지 — 자리 · 날짜 · 지난 날수 |",
+        "| **다루지 않는 것** | 진척 · 성능 · 위치 참조 — 그 자리는 체계 §5.5.1 이 정한다 |", "",
+        "---", "",
+    ]
+    tail = ["## 용어 요약표", "",
+            "| 용어 | 쉬운 설명 |", "|------|-----------|",
+            "| 미정 | 지금 동작이 의도인지 사람이 아직 정하지 않은 것 — 설계 문서에 표지로 적는다 |",
+            "| 기준일 | «지난 날수» 를 센 날 — 견주기는 이 날로 다시 지어 표지만 바뀌었나를 본다 |", ""]
+    return "\n".join(fm + head) + undecided_section(doc_root, today) + "\n".join(tail)
+
+
+def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
+    target = doc_root / DOCS / TARGET
+    rel = target.relative_to(top).as_posix() if target.is_relative_to(top) else target.as_posix()
+    cur = ""
+    if target.is_file():
+        raw = target.read_bytes()
+        cur = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
+        owner = owner_of(cur)
+        if owner and owner != ME:
+            print(f"[gen_undecided] 건너뜀: {rel} 은 {owner} 가 쓴다 — "
+                  "그 생성기가 gen_common.undecided_section 을 불러 «미정» 절을 싣는다")
+            return 0
+    elif not _sdd_docs(doc_root / DOCS):
+        return 0
+    day = today
+    if check and cur:
+        day = undecided_basis_date(cur) or today
+    new = render(doc_root, day, target)
+    if cur and same_ignoring_updated(cur, new) and target.read_bytes() == cur.encode("utf-8"):
+        print(f"[gen_undecided] 이미 최신: {rel}")
+        return 0
+    if check:
+        print(f"[gen_undecided] 🔴 «미정» 목록이 설계 문서와 어긋난다: {rel}")
+        print("  --check 없이 다시 실행할 것")
+        return 1
+    write_generated(target, new, today=day)
+    print(f"[gen_undecided] 갱신: {rel}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다(exit 1)")
+    ap.add_argument("--today", help="«지난 날수» 의 기준일 YYYY-MM-DD — 재현 확인에 쓴다")
+    a = ap.parse_args()
+    top = Path(a.root).resolve()
+    rc = 0
+    for r in _doc_roots(top):
+        rc |= run_root(r, a.today, a.check, top)
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

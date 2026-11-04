@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 43 | 43 | 0 |
 | SyRS | 181 | 181 | 0 |
-| SDD | 129 | 127 | 2 |
+| SDD | 129 | 129 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 34 | — | — |
 
@@ -36,8 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `DD-DS-33` | SDD — 아래가 받지 않았다 |
-| `DD-DS-34` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -273,8 +271,8 @@ tag: t180225282494
 | [SR-121]<!--r609022699875--> 보낸 뒤 기준점 | `040_SDD_documentation_system` | **[§3.23](SDD/040_SDD_documentation_system/033_absorb.md)<!--r417703353842-->** | 보내기 성공 뒤 split 결과 잇기 |
 | [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 · 둘 이상 품으면 split 을 부르지 않는다 |
 | [SR-180]<!--r885529886844--> 왕복 상태 조회는 양쪽을 센다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 상태 조회도 S' 를 지어 센다 · 참조에 붙이지 않는다 |
-| [SR-185]<!--r807655830860--> 박제 지도의 낡음 목록 | `040_SDD_documentation_system` | **[§3.30](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r441646677868-->** | 지도 색인 생성기 — 아직 없다(조율형 `sdd_normative_restructure` Phase C) |
-| [SR-186]<!--r223299247868--> «미정» 목록 | `040_SDD_documentation_system` | **[§3.31](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r852962784319-->** | 공용 모음 함수 · metrics 생성기의 «미정» 절 — 아직 없다(같은 Phase C) |
+| [SR-185]<!--r807655830860--> 박제 지도의 낡음 목록 | `040_SDD_documentation_system` | **[§3.30](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r441646677868-->** | `scripts/gen_code_map_index.py` |
+| [SR-186]<!--r223299247868--> «미정» 목록 | `040_SDD_documentation_system` | **[§3.31](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r852962784319-->** | `gen_common.undecided_section` · `scripts/gen_undecided.py` |
 | [SR-127]<!--r798796758984--> 생성물의 갱신일 | `040_SDD_documentation_system` | **[§3.25](SDD/040_SDD_documentation_system/034_generated.md)<!--r148718067014-->** | 공통 갱신일 쓰기 — 대상은 생성기 전부 |
 | [SR-130]<!--r676400006624--> 생성물의 머리 | `040_SDD_documentation_system` | **[§3.26](SDD/040_SDD_documentation_system/034_generated.md)<!--r149924754519-->** | 머리 이어받기 공용 함수 · 공용 저장소 찾기 |
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool/110_external.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
@@ -380,6 +378,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-04 (3차)** — **§4.2 의 [SR-185]<!--r807655830860--> · [SR-186]<!--r223299247868--> 이행물 칸을 채웠다** — 조율형 Phase C 가 생성기 둘과 공용 함수를 세웠다.
 
 - **2026-11-04 (2차)** — **§4.2 에 [SR-185]<!--r807655830860--> · [SR-186]<!--r223299247868--> 을 `040_SDD_documentation_system` §3.30 · §3.31 로 이었다** — 설계를 코드보다 먼저 썼다. 이행물은 조율형 Phase C 에서 선다.
 

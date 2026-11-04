@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-10-31
+updated: 2026-11-04
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-04** — [Phase 269](feature_task/phase_269.md)<!--r476869953201--> — 박제 지도 색인 생성기 `gen_code_map_index.py` · «미정» 공용 함수(`gen_common.collect_undecided` · `undecided_section` · `undecided_basis_date`) · 공용 생성기 `gen_undecided.py` · `F3` 새 필드 둘 · type `code_map_index`. `check_all` 단계는 skill 목록과 함께 Phase D 에서 — 경위: 조율형 `sdd_normative_restructure` Phase C.
 
 - **2026-10-31 (3차)** — [Phase 268](feature_task/phase_268.md)<!--r913726548042--> — 주석 스윕 후보 추출기 `sweep_candidates.py` 의 갈래 1 이 «파일 닻»(그 파일의 제목들)과 번호 없는 소절(위의 첫 번호 제목)도 맞댄다 · 옛 «비교 · 건너뜀» 은 그대로 내고 «넓혀 맞댐 · 남은 건너뜀» 을 따로 센다. 4회차 건너뜀 16 → 넓혀 맞댐 16 · 남은 0. 판 올리지 않음. 대기열 `Q-298`
 

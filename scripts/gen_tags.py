@@ -765,6 +765,7 @@ DIRECTIVE_CELL_END = re.compile(r"[ \t]*\|")
 #    `--convert-links` 가 서로 다른 것을 생성물로 본다. 옛 값 `index` 는 회수됐다.
 GENERATED = ("changelog_index", "tag_index", "tag_external",
              "works_index", "traceability",
+             "code_map_index",   # 박제 지도 색인 — [DD-DS-33]<!--r441646677868-->
              "metrics")      # [체계 §5.5]<!--r486376480671--> — 매번 통째로 다시 쓴다 (v8.213)
 # 🔴 그중 «사람 칸을 가진» 생성물 — 생성기가 «구간» 만 쓰고 나머지는 사람이 쓴다([SDD_tag_tool §3.6]<!--r808002707771-->).
 #    통째로 빼면 사람 칸이 버려진다 — `Traceability §4` 의 링크가 낡은 채 남았다(Q-315 · 2026-10-23 실측 33곳).

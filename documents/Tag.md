@@ -276,8 +276,8 @@ tag: t299259570106
 | DD-DS-30 | `821061272031` | DD-DS-30 |  | 수동 | [031_seed.md](SDD/040_SDD_documentation_system/031_seed.md) | 3.27 본문 언어 — 심은 «뒤» 에 옮긴다 — · (DD… | 9 |
 | DD-DS-31 | `162171137738` | DD-DS-31 |  | 수동 | [035_secret_grades.md](SDD/040_SDD_documentation_system/035_secret_grades.md) | 3.28 비밀 등급 폴더와 정책 문서 — · 이행 (DD-D… | 11 |
 | DD-DS-32 | `452004738415` | DD-DS-32 |  | 수동 | [035_secret_grades.md](SDD/040_SDD_documentation_system/035_secret_grades.md) | 3.29 비밀 참조 — 가리킴은 공개, 내용은 비공개 — 이… | 7 |
-| DD-DS-33 | `441646677868` | DD-DS-33 |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | 3.30 박제 지도 색인은 «읽은 시점 뒤로 바뀐 근거 파일… | 8 |
-| DD-DS-34 | `852962784319` | DD-DS-34 |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | 3.31 «미정» 목록은 그 파일의 생성기가 한 절로 싣는다… | 6 |
+| DD-DS-33 | `441646677868` | DD-DS-33 |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | 3.30 박제 지도 색인은 «읽은 시점 뒤로 바뀐 근거 파일… | 9 |
+| DD-DS-34 | `852962784319` | DD-DS-34 |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | 3.31 «미정» 목록은 그 파일의 생성기가 한 절로 싣는다… | 7 |
 | DD-RM-01 | `711883871262` | DD-RM-01 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 24 |
 | DD-RM-02 | `725022693428` | DD-RM-02 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 3 |
 | DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 36 |
@@ -799,8 +799,8 @@ tag: t299259570106
 | SR-182 | `416910691779` | SR-182 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-182 · 작업자 AI 세션의 보고는 조정자 AI 세션… | 7 |
 | SR-183 | `151729519947` | SR-183 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-183 · 조정자 AI 세션은 권한 창에 막힌 작업자 … | 12 |
 | SR-184 | `821945798631` | SR-184 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-184 · 공개본을 받는 쪽이 «뺀 문서의 닻» 을 기… | 13 |
-| SR-185 | `807655830860` | SR-185 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-185 · 박제 지도마다 «읽은 시점 뒤로 그 코드가 … | 11 |
-| SR-186 | `223299247868` | SR-186 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-186 · 설계 문서의 «미정» 이 한 목록에 모여 수… | 12 |
+| SR-185 | `807655830860` | SR-185 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-185 · 박제 지도마다 «읽은 시점 뒤로 그 코드가 … | 14 |
+| SR-186 | `223299247868` | SR-186 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-186 · 설계 문서의 «미정» 이 한 목록에 모여 수… | 15 |
 | SR-187 | `830388623441` | SR-187 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-187 · 박제 지도를 저절로 그리거나 다시 그리는 것 | 5 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 35 |
@@ -1816,7 +1816,7 @@ tag: t299259570106
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 34 |
 | feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](Implementation/deploy/public_export/feature_plan.md) | (파일) | 18 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 13 |
-| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 77 |
+| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 78 |
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](Analysis/feature_plan_coverage.md) | (파일) | 7 |
 | feature_plan_coverage_survey | `219261787412` |  |  | 수동 | [feature_plan_coverage_survey.md](Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | 수동 | [feature_task.md](Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
@@ -2390,6 +2390,7 @@ tag: t299259570106
 | phase_266 | `434263588111` |  |  | 수동 | [phase_266.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_266.md) | (파일) | 6 |
 | phase_267 | `516859118080` |  |  | 수동 | [phase_267.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_267.md) | (파일) | 4 |
 | phase_268 | `913726548042` |  |  | 수동 | [phase_268.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_268.md) | (파일) | 6 |
+| phase_269 | `476869953201` |  |  | 수동 | [phase_269.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_269.md) | (파일) | 4 |
 | phase_27 | `300748264221` |  |  | 수동 | [phase_27.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_27.md) | (파일) | 2 |
 | phase_27 | `426608920880` |  |  | 수동 | [phase_27.md](Implementation/tag_tool/gen_tags/feature_task/phase_27.md) | (파일) | 6 |
 | phase_27 | `560089343029` |  |  | 수동 | [phase_27.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_27.md) | (파일) | 4 |
@@ -3208,7 +3209,7 @@ tag: t299259570106
 | work_plan | `588503563539` |  |  | 수동 | [work_plan.md](Works/concurrent_session_policy/work_plan.md) | (파일) | 0 |
 | work_plan | `597015872490` |  |  | 수동 | [work_plan.md](Works/chain_skill_for_implementation/work_plan.md) | (파일) | 2 |
 | work_plan | `598669239247` |  |  | 수동 | [work_plan.md](Works/rule_monitoring_introduction/work_plan.md) | (파일) | 7 |
-| work_plan | `599674560721` |  |  | 수동 | [work_plan.md](Works/sdd_normative_restructure/work_plan.md) | (파일) | 12 |
+| work_plan | `599674560721` |  |  | 수동 | [work_plan.md](Works/sdd_normative_restructure/work_plan.md) | (파일) | 13 |
 | work_plan | `602299773472` |  |  | 수동 | [work_plan.md](Works/check_code_layer_map/work_plan.md) | (파일) | 6 |
 | work_plan | `602957998460` |  |  | 수동 | [work_plan.md](Works/tag_alias_bulk/work_plan.md) | (파일) | 4 |
 | work_plan | `603044293875` |  |  | 수동 | [work_plan.md](Works/chain_document_grammar/work_plan.md) | (파일) | 2 |
@@ -3778,7 +3779,7 @@ tag: t299259570106
 | 머리글표선언 | `352123207082` | 머리글표선언 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 선언 — 어느 표가 머리글 표인지 «밝힌다» (이 문서 v8… | 4 |
 | 목적칸 | `429007638165` | 목적칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 둘째 칸은 «목적» 이다 — 이름이 아니다 (2026-08-… | 1 |
 | 미정목록 | `708907531025` | 미정목록 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 5.5.6 «미정» 목록 — `metrics.md` 의 한 절 | 5 |
-| 박제지도 | `519830492315` | 박제지도 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.11.1 박제 지도 — `code_map/` | 10 |
+| 박제지도 | `519830492315` | 박제지도 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.11.1 박제 지도 — `code_map/` | 11 |
 | 밖참조 | `339827672678` | 밖참조 |  | 수동 | [052_reference.md](documentation_system/052_reference.md) | 저장소 «밖» 참조 — 2층으로 푼다 (2026-09-04 … | 3 |
 | 발급판별 | `224732390174` | 발급판별 |  | 수동 | [queue_number_issuance_scope.md](Analysis/queue_number_issuance_scope.md) | 4. 🔴 그중 «가리킬 닻이 있는» 것은 얼마인가 | 1 |
 | 발급판정 | `223647057958` | 발급판정 |  | 수동 | [queue_number_issuance_scope.md](Analysis/queue_number_issuance_scope.md) | 9. 판정 | 2 |

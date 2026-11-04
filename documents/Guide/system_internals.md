@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-31
+updated: 2026-11-04
 status: reviewed
 tag: t471284716543
 source:
@@ -292,6 +292,8 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 | `gen_completed_index.py` | **`Project_Task.md` 의 «완료» 절** — 제목이 씨앗이다 | 어긋나면 exit 1 |
 | **`gen_tags.py`** | **절 이름 사전(`Tag.md`)** — 그리고 **참조를 실물에 맞춘다** | 어긋나면 exit 1 |
 | **`gen_works_index.py`** | **`Works/` issue 이름순 색인** — 씨앗이 있어야 돈다 | 어긋나면 exit 1 |
+| **`gen_code_map_index.py`** | **박제 지도 색인**(`Analysis/code_map/README.md`) — 지도마다 읽은 시점 뒤로 바뀐 근거 파일 수 · 씨앗이 있어야 돈다 | 어긋나면 exit 1 |
+| **`gen_undecided.py`** | **«미정» 목록**(`metrics.md`) — 그 루트에 자기 metrics 생성기가 없을 때만 쓴다 · 있으면 그 생성기가 `gen_common.undecided_section` 을 부른다 | 어긋나면 exit 1 — 적힌 기준일로 견준다 |
 
 **생성물은 손으로 고치지 않는다** — 다음 실행에 덮인다(overwrite).
 
@@ -1156,6 +1158,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-04** — **`gen_code_map_index.py` · `gen_undecided.py` 를 넣었다**(§3.5 표 두 행) — `check_all` 단계와 깊이 보기는 skill 목록과 함께 다음 걸음에서(조율형 `sdd_normative_restructure` Phase D).
 
 - **2026-10-31** — §3.6 조사 도구에 갈래 1 의 넓힌 맞댐 두 줄 — `sweep_candidates.py` 가 «파일 닻» 과 번호 없는 소절도 맞댄다. 경위: [doc_checker Phase 268](../Implementation/rule_monitoring/doc_checker/feature_task/phase_268.md)<!--r913726548042-->
 

@@ -482,6 +482,7 @@ implements: [Implementation/deploy/asset_sync,
 | **`tag_external`** | **`Tag_external.md`** — **밖** 이름 캐시(§5.3.1) · 🔴 **git 미추적** | 갱신(생성기) |
 | **`traceability`** | **`Traceability.md`** — 층을 가로지르는 **사슬 집계**(v8.152) · `gen_traceability.py` 가 표를 만든다. 🔴 **판단 구역은 사람이 쓴다** | 갱신(일부 생성기) |
 | **`works_index`** | **`Works/README.md`** — issue 색인([Works색인]<!--r837563644203-->) · `gen_works_index.py` 가 만든다 | 갱신(생성기) |
+| **`code_map_index`** | **`Analysis/code_map/README.md`** — 박제 지도 색인([박제지도]<!--r519830492315-->) · `gen_code_map_index.py` 가 만든다 | 갱신(생성기) |
 
 > **`moc` 을 「폴더의 지도」로 넓혔다 (이 문서 v8.69).** 종전에는 `documents/README.md` 하나를 가리켰는데,
 > 실측(2026-08-17)에서 `type: moc` **12건이 전부 `README.md`** 였고 그중 **9건이 문서 루트가 아니었다** —
@@ -639,7 +640,7 @@ status: closed                   # 스칼라도 그대로 받는다
 | `walkthrough` · `analysis` · `decision` | ✅ | ✅ | 선택 |
 | `phase` · `changelog_entry` · **`completed_entry`** | ✅ | **없다** | 선택 |
 | `changelog` · **`completed`** | ✅ | **없다** | 선택 |
-| **생성 색인** — `changelog_index` · `tag_index` · **`tag_external`** · **`works_index`** | ✅ | **없다** — **표 본문**을 매번 다시 쓴다 | 선택 |
+| **생성 색인** — `changelog_index` · `tag_index` · **`tag_external`** · **`works_index`** · **`code_map_index`** | ✅ | **없다** — **표 본문**을 매번 다시 쓴다 | 선택 |
 | **`traceability`** | ✅ | ✅ **갖는다** — 판단 구역은 사람이 쓴다 | 선택 |
 | `moc` · `reference` · `guide` · **`template`** | ✅ | ✅ | 선택 |
 | `glossary` | ✅ | ✅ **갖는다**(v8.62) — 절 단위로 자라므로 이력이 값을 한다 | **자기가 정본** |
@@ -1107,8 +1108,8 @@ source: [tests/, app/, scripts/]      # ← 이것이 갱신 트리거가 된다
 
 | 그 저장소에 | 누가 «미정» 절을 쓰나 |
 |---|---|
-| **metrics 생성기가 있다** | 그 생성기가 공용 모음 함수를 불러 절을 자기 출력에 싣는다 — `gen_common` 을 가져다 쓰는 것과 같은 길이다(§5.5.4 «생성기의 쓰기») |
-| **metrics 생성기가 없다** | 공용 생성기가 `metrics.md` 를 «미정» 절 하나로 쓴다 — `generated_by:` 가 공용 생성기를 가리킨다 |
+| **metrics 생성기가 있다** | 그 생성기가 공용 모음 함수(`gen_common.undecided_section` · 견줄 때 기준일은 `gen_common.undecided_basis_date`)를 불러 절을 자기 출력에 싣는다 — `gen_common` 을 가져다 쓰는 것과 같은 길이다(§5.5.4 «생성기의 쓰기») |
+| **metrics 생성기가 없다** | 공용 생성기(`scripts/gen_undecided.py`)가 `metrics.md` 를 «미정» 절 하나로 쓴다 — `generated_by:` 가 공용 생성기를 가리킨다 · 그 루트에 `SDD` 가 없으면 만들지 않는다 |
 
 > **marker 구간(§5.5.2)으로 두 생성기가 한 파일을 나눠 쓰지 않는다** — 뒤에 도는 생성기가 앞의 구간을 이어받아야만 성립하고,
 > 이어받기를 잊은 생성기는 **오류 없이** 절을 지운다. 작성자를 하나로 두면 잊을 자리가 없다.

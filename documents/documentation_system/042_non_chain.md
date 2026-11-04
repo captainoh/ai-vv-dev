@@ -424,7 +424,7 @@ documents/Analysis/code_map/
 
 **색인 — 생성물**
 
-`code_map/README.md` 는 생성기가 쓴다 — 손으로 쓰지 않는다(작업 원칙 [WP-21]<!--r476959438020-->).
+`code_map/README.md` 는 생성기가 쓴다 — 손으로 쓰지 않는다(작업 원칙 [WP-21]<!--r476959438020-->). `type` 은 `code_map_index` 이고 생성은 `python scripts/gen_code_map_index.py --root <루트>`(`--check` 로 대조)다.
 한 행은 **Unit · 주제 · 최신 판 날짜 · 이전 판 수 · 기준 커밋 · 그 뒤 바뀐 근거 파일 수**다.
 **«그 뒤 바뀐 근거 파일 수» 가 낡음의 표시다** — `basis_commit` 뒤에 바뀐 `covers` 파일을 센다. 0 이면 지금 코드와 같은 코드를 그린 것이고, 크면 읽기 전에 새로 그릴지 사람이 정한다.
 **씨앗이 있는 루트에서만 돈다** — `code_map/README.md` 가 이미 있어야 한다([Works색인]<!--r837563644203--> 과 같은 규약).

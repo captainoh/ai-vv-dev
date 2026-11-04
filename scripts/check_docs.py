@@ -129,6 +129,10 @@ VALID_FIELDS = {
     # 🔴 «파일 닻» — 기계가 심는 유일한 필드다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
     #    자리가 종류를 정한다: frontmatter 면 파일 닻, 본문이면 절 닻이다.
     "tag",
+    # 🔴 박제 지도의 두 필드 ([체계 §5.2]<!--r703342184161--> · [박제지도]<!--r519830492315--> · 2026-11-04).
+    #    `basis_commit` — 그 지도의 서술을 코드와 대조한 마지막 커밋 · `covers` — 그 지도가 읽은 코드 파일.
+    #    지도는 박제라 `source:` 를 두지 않는다 — 낡음은 지도 색인(`gen_code_map_index.py`)이 센다.
+    "basis_commit", "covers",
 }
 
 # ── [체계 §5.2]<!--r703342184161--> type 전체 목록 (F4) ──────────────────────────────
@@ -168,6 +172,9 @@ VALID_TYPE = {
     "traceability",
     # 비밀 등급 정책 — `secret/policy.md` 한 자리에만 선다 ([DD-DS-31]<!--r162171137738--> · `L4` 가 자리를 잠근다).
     "secret_policy",
+    # 박제 지도 색인 — `Analysis/code_map/README.md` 의 «생성물» ([박제지도]<!--r519830492315--> · [DD-DS-33]<!--r441646677868-->).
+    #   🔴 `works_index` 를 재사용하지 «않는다» — 그 값은 `Works/` 에 잠긴 이름이고 자리 판정(L1)이 갈린다.
+    "code_map_index",
 }
 
 # 옛 값 — 🔴 «비어 있는 것이 정상» 이다 (2026-08-16 회수 완료).
@@ -209,6 +216,8 @@ TYPE_LIFECYCLE = {
     "feature_plan": UPDATE, "feature_task": APPEND,
     "work_task": APPEND, "walkthrough": FROZEN,
     "rule_file": UPDATE, "glossary": APPEND, "metrics": UPDATE,
+    # 박제 지도 색인 — 생성물이고 «갱신» 이다. 지도는 박제지만 색인은 낡음을 다시 센다([DD-DS-33]<!--r441646677868-->).
+    "code_map_index": UPDATE,
     # 사슬 집계 — 생성물이고 «갱신» 이다. 사슬이 바뀌면 다시 쓰인다 (v8.152).
     "traceability": UPDATE,
     # 짝 문서는 규칙 파일과 같은 «갱신» 이다 — 규칙이 바뀌면 예시도 바뀐다(v8.69).
@@ -253,7 +262,8 @@ FOLDER_TYPES = {
               #      아래 GENERATED_INDEX_TYPES 의 가독성 면제가 안 걸린다.
               "works_index"},
     "Decisions": {"decision"},
-    "Analysis": {"analysis"},
+    # 박제 지도 색인이 `Analysis/code_map/` 안에 선다 ([DD-DS-33]<!--r441646677868-->) — 지도 자체는 `analysis` 다.
+    "Analysis": {"analysis", "code_map_index"},
     "Reference": {"reference"},
     "Guide": {"guide"},
     # 세션 재개 문서 — 저장소 «안» 이다 ([체계 §2.4]<!--r531007037728--> · v8.169 · ADR-DS-0023).
@@ -268,6 +278,8 @@ FOLDER_TYPES = {
 #      한 상수로 전부 끄면 방향이 다른 판정까지 함께 덮인다(2026-08-24 실사고).
 GENERATED_INDEX_TYPES = {"changelog_index", "tag_index", "tag_external",
                          "works_index", "traceability",
+                         # 박제 지도 색인 — 표 본문을 매번 다시 쓴다 ([DD-DS-33]<!--r441646677868-->).
+                         "code_map_index",
                          # 🔴 `metrics` 는 «매번 통째로» 다시 쓰인다 ([체계 §5.5]<!--r486376480671--> · v8.213).
                          #    붙인 열쇠·닻·머리글표 선언이 다음 생성에 사라져 «왕복» 이 난다
                          #    — 실측(2026-09-12 · `triangle_game`): 다섯이 되돌아갔다.

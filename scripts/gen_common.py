@@ -25,11 +25,13 @@ from __future__ import annotations
 
 import datetime as _dt
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 __all__ = ["same_ignoring_updated", "stamp_updated", "write_generated",
            "section_label", "section_key", "period_of",
-           "inherited_frontmatter"]
+           "inherited_frontmatter",
+           "Undecided", "collect_undecided", "undecided_section", "undecided_basis_date"]
 
 # frontmatter 의 `updated:` 한 줄. 맨 앞 구역에만 있다.
 # 🔴 `\r` 를 값에 넣지 않는다 (2026-10-10 · Q-295) — `[^\n]*` 는 CRLF 줄의 `\r` 까지 먹어
@@ -131,3 +133,128 @@ def inherited_frontmatter(path: Path,
         if sep and k.strip() in keys and v.strip():
             out[k.strip()] = v.strip()
     return out
+
+
+# ── «미정» 목록 — 모으는 공용 함수 ([DD-DS-34]<!--r852962784319--> · 요구 `SR-186` · [미정목록]<!--r708907531025-->) ──
+#   🔴 «모으는 일» 만 여기서 한다 — 파일에 쓰는 것은 그 파일의 생성기 하나다(`generated_by:`).
+#      따르는 저장소의 metrics 생성기는 `metrics.md` 를 통째로 다시 지으므로, 이 함수가 낸 절을
+#      «자기 출력에 싣는다». metrics 생성기가 없는 루트는 `gen_undecided.py` 가 그 절 하나로 쓴다.
+#   🔴 세는 법을 저장소마다 베끼지 않는다 — 같은 문서가 저장소마다 다른 수가 된다.
+#   🔴 «문서 루트마다 제 목록» 이다(2026-11-04 사람이 정함) — `<루트>/documents/` 안만 본다.
+#      흡수한 module 루트(`<루트>/backend/documents/`)는 그 밖이라 저절로 빠진다 — 두 번 세지 않는다.
+
+UNDECIDED_MARK = re.compile(r"\*\*미정\*\*\((\d{4}-\d{2}-\d{2})\)")
+_FENCE = re.compile(r"^\s*(```|~~~)")
+_INLINE_CODE = re.compile(r"`[^`\n]*`")
+_HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
+_CHANGELOG_HEAD = re.compile(r"^##\s+변경이력")
+_ITEM_ID = re.compile(r"\((DD-[A-Z]+-\d+)\)")
+_TAG_IN_HEADING = re.compile(r"\s*\[[^\]\n]+\]<!--[tr]\d{12,}-->")
+_FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.MULTILINE)
+_FM_TAG = re.compile(r"^tag:\s*t(\d{12,})\s*$", re.MULTILINE)
+_BASIS = re.compile(r"\(기준일 (\d{4}-\d{2}-\d{2})\)")
+UNDECIDED_HEAD = "## «미정» 목록"
+
+
+@dataclass(frozen=True)
+class Undecided:
+    """«미정» 표지 하나 — 어느 문서의 어느 절에 언제부터 있나."""
+    rel: str       # `documents/` 기준 경로 — `SDD/040_x/036_y.md`
+    where: str     # 그 표지 위의 가장 가까운 절 — 설계 항목 ID 가 있으면 그것
+    date: str      # 표지의 날짜 `YYYY-MM-DD`
+    key: str       # 그 문서의 파일 닻 번호 — 없으면 빈 문자열
+
+
+def _read_lf(path: Path) -> str:
+    return path.read_bytes().decode("utf-8", errors="replace").replace("\r\n", "\n")
+
+
+def _sdd_docs(docs: Path) -> list[Path]:
+    """`type: sdd` 인 문서 — 비밀 등급 폴더는 세지 않는다(`SR-155`)."""
+    out = []
+    for p in sorted(docs.rglob("*.md")):
+        if p.relative_to(docs).as_posix().startswith("secret/"):
+            continue
+        fm = _FM_BLOCK.match(_read_lf(p))
+        if fm and (m := _FM_TYPE.search(fm.group(1))) and m.group(1) == "sdd":
+            out.append(p)
+    return out
+
+
+def _where(heading: str) -> str:
+    """절 제목을 «자리» 로 — 설계 항목 ID 가 있으면 그것만, 없으면 닻을 뗀 제목."""
+    if m := _ITEM_ID.search(heading):
+        return m.group(1)
+    return _TAG_IN_HEADING.sub("", heading).strip()
+
+
+def collect_undecided(doc_root: Path) -> list[Undecided]:
+    """그 문서 루트의 모든 `SDD` 에서 «미정» 표지를 모은다 — 오래된 것부터.
+
+    세지 않는 것: 낱말 «미정»(표지 꼴이 아니다) · 코드 블록 · 인라인 코드 · 변경이력 구역.
+    🔴 예시와 그때의 기록은 정할 일이 아니다 — 세면 영영 줄지 않는다([DD-DS-34]<!--r852962784319-->).
+    """
+    docs = doc_root / "documents"
+    if not docs.is_dir():
+        return []
+    found: list[Undecided] = []
+    for p in _sdd_docs(docs):
+        text = _read_lf(p)
+        fm = _FM_BLOCK.match(text)
+        key = ""
+        if fm and (t := _FM_TAG.search(fm.group(1))):
+            key = t.group(1)
+        body = text[fm.end():] if fm else text
+        rel = p.relative_to(docs).as_posix()
+        heading, fence, in_log = rel.rsplit("/", 1)[-1], False, False
+        for line in body.split("\n"):
+            if _FENCE.match(line):
+                fence = not fence
+                continue
+            if fence:
+                continue
+            if h := _HEADING.match(line):
+                if len(h.group(1)) <= 2:
+                    in_log = bool(_CHANGELOG_HEAD.match(line))
+                heading = _where(h.group(2))
+                continue
+            if in_log:
+                continue
+            for m in UNDECIDED_MARK.finditer(_INLINE_CODE.sub("", line)):
+                found.append(Undecided(rel, heading, m.group(1), key))
+    return sorted(found, key=lambda u: (u.date, u.rel, u.where))
+
+
+def undecided_section(doc_root: Path, today: str | None = None) -> str:
+    """«미정» 목록 절 — 그 파일의 생성기가 자기 출력에 싣는다.
+
+    `today` 는 «지난 날수» 의 기준일이다. 다시 지어 견줄 때는 그 파일에 적힌 기준일을 넘긴다
+    (`undecided_basis_date`) — 날마다 «낡았다» 로 울지 않게 한다([체계 §5.5.5]<!--r569348331303--> (6)).
+    """
+    day = today or _dt.date.today().isoformat()
+    base = _dt.date.fromisoformat(day)
+    items = collect_undecided(doc_root)
+    out = [UNDECIDED_HEAD, "",
+           "<!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. "
+           "고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->", ""]
+    if not items:
+        out += [f"**미정 0건** (기준일 {day})", ""]
+        return "\n".join(out)
+    oldest = (base - _dt.date.fromisoformat(items[0].date)).days
+    out += [f"**미정 {len(items)}건 · 가장 오래된 것 {oldest}일** (기준일 {day})", "",
+            "| 자리 | 날짜 | 지난 날수 |", "|---|---|---:|"]
+    for u in items:
+        days = (base - _dt.date.fromisoformat(u.date)).days
+        link = f"[{u.rel.rsplit('/', 1)[-1]}]({u.rel})" + (f"<!--r{u.key}-->" if u.key else "")
+        out.append(f"| {link} · {u.where} | {u.date} | {days} |")
+    out.append("")
+    return "\n".join(out)
+
+
+def undecided_basis_date(text: str) -> str | None:
+    """이미 쓴 «미정» 목록의 기준일 — 없으면 None. 견주기(`--check`)가 쓴다."""
+    i = text.find(UNDECIDED_HEAD)
+    if i < 0:
+        return None
+    m = _BASIS.search(text, i)
+    return m.group(1) if m else None

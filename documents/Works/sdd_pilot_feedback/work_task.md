@@ -68,7 +68,15 @@ tag: t508884191195
 - [x] 회귀 시험 7 더함 — 두 묶음 31 건 통과
 - [x] 계획서와 다른 것 둘(추적 전 새 파일 · 표 없는 씨앗) — 까닭은 [doc_checker Phase 271](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_271.md)<!--r342398781583--> 이 갖는다
 
-## Phase D — skill · 사례집 · 대기열 ⬜
+## Phase D — skill · 사례집 · 대기열 ✅ (2026-11-04)
+
+- [x] [doc-sdd §12]<!--r921271937714--> — 판정 값 셋(«섞임») · 행 단위 답의 한계 · `(추정)` · 다시 걸기 한 문단(결정 1 · 3 · 7)
+- [x] [doc-sdd §11]<!--r150458838445--> — 씨앗의 표 아래 · 근거 파일 변경과 색인을 한 커밋에 · 여러 출처의 `basis_commit`(사례 `C7`)
+- [x] [doc-work §2.7]<!--r633340905776--> — 근거 단위로 읽고 모아 찍기(결정 7)
+- [x] `doc-coordinate` «그 순간에 안 떠오르는 것» 13 · 14 — 함정 (가) · (다)
+- [x] 판정 사례집 — 여섯 행(사례 `C1` · `C2` · `C3` · `C5` · `C6` · `C11`)
+- [x] 대기열 `Q-360` ~ `Q-365` — 계획서 3.2절의 «뒤로» 다섯 묶음과 `C12` 도구 옵션(결정 8)
+- [x] 계획서와 다른 것 — 없다 · Phase 는 [doc_procedure Phase 237](../../Implementation/skills/doc_procedure/feature_task/phase_237.md)<!--r245250963586-->
 
 ## Phase E — 판 `v8.280` ⬜
 

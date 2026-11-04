@@ -730,6 +730,20 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> \
        --file <문서> --source <읽은 근거> --update
 ```
 
+**근거 «하나» 가 문서 «여럿» 을 STALE 로 만들었을 때 — 근거 단위로 읽고 모아 찍는다** (2026-11-04 · 시범 사례 `C12`).
+코드 주석의 닻 한 줄을 다시 걸자 그 코드 8 파일을 근거로 둔 문서 49쌍이 한꺼번에 떴다.
+판단은 근거의 diff 로 끝난다 — diff 가 주석 · 닻 한 줄뿐이면 그 근거를 둔 문서는 고칠 것이 없다.
+
+```bash
+git diff <근거>                    # 1) 근거의 diff 를 «한 번» 읽는다 — 주석 · 닻 한 줄뿐인가
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --who-uses <근거>   # 2) 그 근거를 둔 문서
+#  3) 목록의 문서마다 «그 근거만» 찍는다 — 같은 문서의 다른 근거는 그대로 남는다
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <문서> --source <근거> --update
+```
+
+**diff 가 주석 한 줄을 넘으면 이 길을 쓰지 않는다** — 문서마다 열어 대조한다(위 1번 그대로).
+도구에 «근거 하나로 모아 찍기» 를 둘지는 대기열 `Q-365` 가 갖는다.
+
 **«읽은 것만 찍는다»** — 전량 `--update` 는 남의 문서에도 검토 도장을 찍는다.
 **`--file` 만으로는 반쪽이다** — 읽은 것은 **문서**인데 찍히는 것은 **근거**다.
 근거가 둘 이상 함께 바뀌면 도구가 **그 자리에서 알린다** — 그때 `--source` 로 좁힌다.

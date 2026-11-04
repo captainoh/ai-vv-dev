@@ -1,6 +1,6 @@
 ---
 type: moc
-updated: 2026-08-23
+updated: 2026-11-04
 status: reviewed
 entrypoint: file
 tag: t806028383998
@@ -52,6 +52,8 @@ tag: t806028383998
 | [ADR-DS-0027](ADR-DS-0027_update_source_at_hand.md)<!--r810818916526--> | 갱신 재료는 «원본이 곁에 있나» 로 가른다 — 층 번호가 아니다 | [체계 §5.3.1]<!--r813540782699--> |
 | [ADR-DS-0028](ADR-DS-0028_entrypoint_declared.md)<!--r374689345904--> | 진입점은 «이름» 이 아니라 «선언» 이 말한다 | [체계 §5.2]<!--r703342184161--> |
 | [ADR-DS-0029](ADR-DS-0029_sdd_unit_independence.md)<!--r569434934601--> | SDD 문서 단위는 `Unit` 에 매이지 않는다 — 관행으로 내린다 | [체계 §4.4]<!--r426141148480--> |
+| [ADR-DS-0030](ADR-DS-0030_skill_md_anchor_reopened.md)<!--r434525276952--> | `SKILL.md` 를 닻 자리로 «다시 연다» | [체계 §5.3.1]<!--r813540782699--> |
+| [ADR-DS-0031](ADR-DS-0031_sdd_normative_only.md)<!--r119036294950--> | `SDD` 는 «규범» 만 담는다 — 서술은 박제 지도로, 기존 `SDD` 는 저장소마다 차례로 개편한다 | [SDD칸갈래]<!--r215725026362--> |
 
 > **저장소 자신의 결정은 다른 곳에 있다** — [`documents/Decisions/`](../../Decisions/) 가
 > `ai_agent_skills` **프로젝트**의 ADR 을 갖는다. 범위가 다르므로 섞지 않는다.

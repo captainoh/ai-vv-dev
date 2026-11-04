@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-30
+updated: 2026-11-04
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-04** — [Phase 189](feature_task/phase_189.md)<!--r317604244536--> 을 열고 닫았다 — `SDD` 는 «규범» 만 담는다: 판정선 · 칸 · 기준 · «미정» · 박제 지도 · 새 필드 둘 · «미정» 목록 · 결정 기록 ADR-DS-0031. 판은 조율형 `sdd_normative_restructure` Phase E 에서 올린다.
 
 - **2026-10-30 (2차)** — [Phase 188](feature_task/phase_188.md)<!--r230045851066--> 을 열고 닫았다 — 판 `v8.273`: 따르는 저장소마다 «STALE 쓸이» 시리즈를 대기열에 둔다([STALE쓸이시리즈]<!--r742590258533-->) · 대기열 `Q-342`
 

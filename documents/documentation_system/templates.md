@@ -1,6 +1,6 @@
 ---
 type: template
-updated: 2026-10-27
+updated: 2026-11-04
 status: reviewed
 tag: t822565670541
 source:
@@ -513,9 +513,11 @@ source: [lib/core/]
 
 ## 1. 전체 구조
 ```text
-[UI] ─ [App Service] ─┬─ [Storage Unit]  → 020_SDD_storage.md
-                      └─ [Sync Unit]     → 010_SDD_sync.md
+[UI] → [App Service] → [Sync Unit]    → 010_SDD_sync.md
+                      [Storage Unit] → 020_SDD_storage.md
+허용하는 의존: Sync → Storage · Storage 는 다른 Unit 에 기대지 않는다
 ```
+**책임과 허용하는 의존만 그린다** — 부르는 관계를 다 그린 그림은 서술이라 코드가 정본이다(체계 4.4.3).
 
 ## 2. Unit 목록
 | Unit | 책임 | 하지 않는 것 | 상세 |
@@ -524,14 +526,10 @@ source: [lib/core/]
 | Sync | 대기열 관리·재시도 | 충돌 해소 판단 | [SDD_Sync](SDD_Sync.md) |
 
 ## 3. Unit 간 인터페이스
-```dart
-abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
-  Future<void> upsert(Item item);    // 멱등
-}
-```
 | 계약 | 내용 |
 |------|------|
-| `upsert` 멱등성 | 같은 id 로 여러 번 호출해도 결과가 같다 |
+| `LocalStore.upsert` 멱등 — Storage 가 내고 Sync 가 쓴다 | 같은 id 로 여러 번 호출해도 결과가 같아야 한다 — Sync 가 재시도하므로 — 어기면 재시도마다 항목이 늘어난다 |
+                                          ← 계약 표만 — 시그니처는 코드가 정본이라 옮기지 않는다
 
 ## 4. 재시도 상한 (DD-SYNC-02) [DD-SYNC-02]<!--t번호-->
 **절 제목 끝에 ID 를 적고 그 뒤에 별명이 ID 인 닻을 심는다** — 구현·시험이 이 항목을 가리킨다(체계 §5.2.5).
@@ -562,7 +560,7 @@ abstract class LocalStore {          // Storage 가 제공, Sync 가 사용
 
 ## SDD_sub
 
-**Unit 설계 — 한눈에 · 인터페이스 · 동작 · 데이터 소유 · 설계 항목**
+**Unit 설계 — 한눈에 · 인터페이스 · 동작 · 데이터 소유 · 설계 항목 · 미정**
 
 > **칸과 «언제» 는 [SDD본문]<!--r210782629101--> 이 갖는다** — 이 예시는 조건부 칸이 **모두 해당하는** 경우를 보인다.
 > 해당하지 않는 칸은 **절째 빼고** 번호를 당긴다 — 「해당 없음」이라고 적은 빈 절을 두지 않는다.
@@ -575,10 +573,9 @@ updated: 2026-10-14
 status: draft
 tag: t123456789012
 implements: [SR-0003]
-source:
+source:                                   # 규범을 구현하는 파일
   - lib/storage/local_store.dart
-  - lib/storage/cache/
-  - lib/storage/sqlite/item_dao.dart
+  - lib/storage/cache/item_cache.dart
 ---
 
 # SDD_Storage — `Storage` Unit 내부 설계
@@ -591,50 +588,44 @@ source:
 
 ## 1. 한눈에
 ```text
-[LocalStore] ─ upsert · get ─▶ [ItemCache] ─ 없으면 ─▶ [SqliteDao]
+[LocalStore] → [ItemCache] · [SqliteDao]
+허용하는 의존: LocalStore 만 둘을 쓴다 · ItemCache 와 SqliteDao 는 서로 모른다
 ```
-| 요소 | 책임 | 하지 않는 것 | 코드 자리 |
-|------|------|-------------|-----------|
-| LocalStore | 바깥에 내는 저장 창구 | 네트워크 접근 | `lib/storage/local_store.dart` |
-| ItemCache | 읽기 캐시 | 영속 | `lib/storage/cache/` — 세 파일에 걸친다 |
-| SqliteDao | 영속 | 캐시 판단 | `lib/storage/sqlite/item_dao.dart` |
-                                          ← «코드 자리» 열 — 요소 이름만으로 파일을 못 찾을 때만
+| 요소 | 책임 | 하지 않는 것 |
+|------|------|-------------|
+| LocalStore | 바깥에 내는 저장 창구 | 네트워크 접근 |
+| ItemCache | 읽기 캐시 | 영속 |
+| SqliteDao | 영속 | 캐시 판단 |
+                                          ← 파일 자리 표를 두지 않는다 — 규범을 구현하는 파일은 frontmatter `source:` 에
 
 ## 2. 인터페이스
-```dart
-abstract class LocalStore {
-  Future<void> upsert(Item item);     // 멱등
-  Future<Item?> get(String id);
-}
-```
 | 계약 | 내용 |
 |------|------|
-| `upsert` 멱등 | 같은 id 로 여러 번 불러도 결과가 같다 |
-| 실패할 때 | 영속이 실패하면 예외를 던지고 캐시를 건드리지 않는다 |
+| `upsert` 멱등 | 같은 id 로 여러 번 불러도 결과가 같아야 한다 |
+| 실패할 때 | 영속이 실패하면 예외를 던지고 캐시를 건드리지 않아야 한다 |
+                                          ← 계약 표만 — 시그니처는 코드가 정본이다
 
-## 3. 동작                              ← 조건부 — 순서나 상태에 따라 결과가 갈릴 때
-### 3.1 `OC-0001` 오프라인 작성 — 쓰기 차례
-```text
-upsert(item)
-  1. SqliteDao.write(item)    영속이 먼저다
-  2. ItemCache.put(item)      1 이 성공했을 때만
-  3. Sync Unit 에 동기 요청    2 뒤에 — 실패해도 1 · 2 를 되돌리지 않는다
-```
-**차례가 결과를 가른다** — 캐시를 먼저 채우면 영속이 실패했을 때 캐시와 DB 가 갈린다.
-근거 자리: `LocalStore.upsert`(`local_store.dart`) · 시험 `test/storage/upsert_order_test.dart`
-                                          ← «코드에서 뽑은 칸» — 근거 자리 · 시험을 칸 안에(체계 4.4.3 «칸의 두 갈래»)
+## 3. 동작                              ← 조건부 — 사람이 정한 순서나 상태 규칙이 있을 때
+### 3.1 `OC-0001` 오프라인 작성 — 영속이 먼저다
+**영속이 캐시보다 먼저여야 한다** — 캐시를 먼저 채우면 영속이 실패했을 때 캐시와 DB 가 갈리므로 —
+어기면 다음 `get` 이 저장되지 않은 값을 낸다.
+**동기 요청은 캐시를 채운 뒤에 보내고, 실패해도 앞의 둘을 되돌리지 않는다** — 동기는 다시 시도할 수 있으므로 — 어기면 동기 실패가 로컬 쓰기까지 지운다.
+확인할 자리: `LocalStore.upsert` · 시험 `test/storage/upsert_order_test.dart`
+                                          ← 규범형 문장(…여야 한다 · 왜 · 어기면) — 호출 순서를 옮겨 적지 않는다(체계 4.4.3)
 
 ## 4. 데이터 소유                         ← 조건부 — 여러 요소가 같은 엔티티를 쥘 때
-| 인스턴스 | 만드는 곳 | 고치는 곳 | 저장 |
-|---|---|---|---|
-| `Item` 원본 | SqliteDao — 읽을 때(`item_dao.dart` `read`) | `LocalStore.upsert` 만 | DB(`item_dao.dart` `write`) |
-| `Item` 캐시 사본 | ItemCache(`cache/item_cache.dart` `put`) | **고치지 않는다** — 원본이 바뀌면 다시 받는다 | 메모리 — 파일에 쓰는 길이 없다 |
+**`Item` 은 둘이고 서로 다른 객체다 — DB 원본과 캐시 사본.**
+원본을 고치는 길은 `LocalStore.upsert` 하나여야 한다 — 쓰기를 한 곳에 모아야 영속 차례(3.1)가 지켜지므로 — 어기면 캐시와 DB 가 조용히 갈린다.
 
 **계약** — 캐시 사본을 고쳐 돌려주지 않는다. 고치면 다음 `get` 이 DB 와 다른 값을 낸다. **시험 없음** — 사본을 고치는 호출자를 막을 장치가 아직 없다.
                                           ← 옮기지 못한 계약은 «시험 없음» 이라고 적는다 — 빈칸은 «재고 있다» 로 읽힌다
 
+**미정**(2026-10-14) — 지금 동작: 캐시 사본은 앱을 다시 켜면 비어서 시작한다.
+갈림: 의도라면 «캐시는 한 실행 안에서만 산다» 가 규범이 되고, 아니면 결함이다.
+                                          ← 사람이 아직 정하지 않은 것 — 그 항목 안에 표지로(체계 4.4.3 «미정»)
+
 ## 5. 쓰기는 한 번만 시도한다 (DD-STO-01) [DD-STO-01]<!--t번호-->
-재시도는 `Sync` 의 몫이다([DD-SYNC-02]<!--r번호-->) — 여기서 다시 시도하면 재시도가 두 겹이 된다.
+**쓰기는 한 번만 시도해야 한다** — 재시도는 `Sync` 의 몫이므로([DD-SYNC-02]<!--r번호-->) — 어기면 재시도가 두 겹이 된다.
 
 ## 6. 주요 결정
 
@@ -1387,6 +1378,57 @@ JSON 은 1만건에서 **선형으로 악화**된다.
 ## 변경이력
 
 - **2026-07-27** — 최초 작성.
+````
+
+**박제 지도 한 장 — `Analysis/code_map/<Unit>/<주제>_<YYYY-MM-DD>.md`**([박제지도]<!--r519830492315-->)
+
+> **`source:` 를 두지 않는다** — 박제라 근거가 바뀌어도 고치지 않으므로, 두면 영원히 STALE 로 운다.
+> 낡음은 색인(`code_map/README.md` · 생성물)이 `basis_commit` 뒤에 바뀐 `covers` 파일 수로 보인다.
+
+````markdown
+---
+type: analysis
+updated: 2026-11-02
+status: reviewed
+tag: t123456789012
+basis_commit: 46b4877b          # 이 서술을 코드와 대조한 마지막 커밋 — 기계적 커밋이 아니다
+covers:                         # 이 지도가 읽은 코드 파일
+  - lib/storage/local_store.dart
+  - lib/storage/cache/item_cache.dart
+  - lib/storage/sqlite/item_dao.dart
+---
+
+# 쓰기 흐름 — 코드 읽기 지도 (2026-11-02 스냅샷)
+
+<!--tag:head_table-->
+| 항목 | 내용 |
+|------|------|
+| **물음** | `upsert` 를 부르면 무엇이 어떤 차례로 도나 |
+| **짝 규범** | [SDD_Storage §3.1](../../../SDD/020_SDD_storage.md) — 규범은 그쪽이 정본이다 |
+| **요청** | 통합 시험 설계 — 2026-11-02 사용자 |
+| **성격** | **박제** — 그때의 코드다. 지금의 정본은 코드다 |
+
+## 1. 동작
+```text
+upsert(item)
+  1. SqliteDao.write(item)      item_dao.dart  write
+  2. ItemCache.put(item)        item_cache.dart put   — 1 이 예외 없이 끝났을 때만
+  3. SyncQueue.enqueue(item.id) sync_queue.dart       — 2 뒤 · 실패해도 1 · 2 를 되돌리지 않는다
+```
+
+## 2. 데이터 소유
+| 인스턴스 | 만드는 곳 | 고치는 곳 | 저장 |
+|---|---|---|---|
+| `Item` 원본 | `SqliteDao.read` | `LocalStore.upsert` 만 | DB — `SqliteDao.write` |
+| `Item` 캐시 사본 | `ItemCache.put` | 고치지 않는다 | 메모리 — 파일에 쓰는 길이 없다 |
+
+## 3. 규범과 어긋난 곳
+- 없다(대조함 — 3.1 의 차례 · 캐시 사본을 고치지 않는 계약).
+  ← 늘 둔다. 첫 옮김에 한해 «옮김 — 대조하지 않았다» 로 쓸 수 있다
+
+## 변경이력
+
+- **2026-11-02** — 최초 작성(사용자 요청).
 ````
 
 ## glossary and README

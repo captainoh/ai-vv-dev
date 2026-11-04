@@ -17,6 +17,9 @@ tag: t556267168023
 
 ---
 
+- **2026-11-04 (3차)** — **§3.30 · §3.31 조각에 `source:` 세 파일(`gen_code_map_index.py` · `gen_common.py` · `gen_undecided.py`)을 달고 머리글 «작성 방식» 행을 고쳤다** — 같은 날 두 생성기가 섰다(`a3cd08d7`). 사용자 결정(2026-11-04 *«제시한 꼴로 고친다 (Recommended)»*) · 조정자 AI 세션 전달.
+  경위: [sdd_normative_restructure 계획서](../../Works/sdd_normative_restructure/work_plan.md)<!--r599674560721-->
+
 - **2026-11-04 (2차)** — **[DD-DS-34]<!--r852962784319--> 의 «미정» 을 규범으로 풀었다** — *«문서 루트마다 제 목록을 가져야 한다 — module 은 원 저장소로 되돌아가므로 단독 저장소와 같은 수가 나와야 한다 — 어기면 같은 «미정» 이 두 번 세어진다»*. **«미정» 이 규범으로 풀린 첫 예다** — 표지(2026-11-04)를 지우고 지켜야 할 것 표에 한 행으로 썼다. 사용자 결정(2026-11-04 *«루트마다 제 목록으로 푼다 (Recommended)»*) · 조정자 AI 세션 전달.
   경위: [sdd_normative_restructure 계획서](../../Works/sdd_normative_restructure/work_plan.md)<!--r599674560721-->
 

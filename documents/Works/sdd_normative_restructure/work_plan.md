@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-04
-status: draft
+status: closed
 tag: t599674560721
 ---
 
@@ -17,7 +17,7 @@ tag: t599674560721
 | **조정** | 조정자 AI 세션 하나 · 저장소별 작업자 AI 세션([다중세션운용]<!--r507203020869-->) — `triangle_game` 시범은 그 저장소의 작업자 AI 세션이 그쪽 계획으로 한다. 조정 기록은 [진척](work_task.md)<!--r405254801616--> 이 갖는다 |
 | **진척** | [work_task.md](work_task.md)<!--r405254801616--> · 결과는 [walkthrough](walkthrough.md)<!--r370411939454--> |
 
-**최종 업데이트:** 2026-11-04(2차 · 결정 반영) · **작성자:** Claude (Opus 5.5) — 규격 쪽 작업자 AI 세션
+**최종 업데이트:** 2026-11-04(9차 · 이 저장소 몫 마감) · **작성자:** Claude (Opus 5.5) — 규격 쪽 작업자 AI 세션
 
 ---
 
@@ -165,7 +165,7 @@ tag: t599674560721
 | C | 도구 — 4.3절 1 ~ 5 | [doc_checker](../../Implementation/rule_monitoring/doc_checker/feature_plan.md)<!--r923254708673--> — 번호는 착수 때 |
 | D | skill — 4.4절 1 ~ 11 · `check_all` 단계(4.3절 4 — C 에서 옮김) · 이 저장소의 첫 `metrics.md` ✅ | [doc_procedure Phase 236](../../Implementation/skills/doc_procedure/feature_task/phase_236.md)<!--r987560775214--> · [doc_checker Phase 270](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_270.md)<!--r772474991138--> |
 | E | 판 올림 — [doc-edition §3]<!--r590873371850--> 여덟 걸음 · 이행표 칸(«이행 있음» — 기존 SDD 개편은 결정 기록의 차례로) · 나머지 저장소의 대기열 항목 등록 ✅ — 판 `v8.279` · 이 저장소는 `Q-358` · 다른 저장소는 멈춤 6 보고에 목록으로 | [doc_rules Phase 190](../../Implementation/documentation_system/doc_rules/feature_task/phase_190.md)<!--r382405135339--> |
-| F | 배포 · `check_all` · 이 저장소 몫의 마감(walkthrough) · 조정자 AI 세션에 보고 | 여기 |
+| F | 배포 · `check_all` · 이 저장소 몫의 마감(walkthrough) · 조정자 AI 세션에 보고 ✅ — G · H 의 이 저장소 몫은 대기열 `Q-359`(되먹임) · `Q-358`(개편)이 받는다 | 여기 · [결과 보고](walkthrough.md)<!--r370411939454--> |
 | — | **멈춤 6 — 판 올림 보고** — 조정자 AI 세션이 사람에게 올리고, 사람이 `triangle_game` 시범의 시작을 정한다 | — |
 | G | `triangle_game` 시범 — 판 따라가기 → 서술 파일 열하나를 첫 지도로(닻 59 함께) → 설계 항목의 서술 조각 걷기 → 규범 확인 회차(약 42항목 · Unit 단위) → `source:` 줄이기. 시범 Unit 은 Config · Unit 마다 멈춘다 · 통합 시험 차례 문장(9절 결정 8 ~ 10) · metrics 생성기에 «미정» 목록 호출 한 줄 — 그쪽 Phase 01 | **그 저장소** — 그쪽 작업자 AI 세션의 계획이 갖는다. 이 저장소는 쓰지 않는다 |
 | H | 되먹임 — 시범에서 갈린 사례를 사례집에 · «파일 셋» 문턱 · 검사 후보 셋 결정 · 필요하면 판 → 나머지 저장소(`ai_agent_skills` · `cloudflare_proj` · subtree 짝 둘 · `md_to_video`) | E 에서 등록한 대기열 항목 |
@@ -288,6 +288,8 @@ tag: t599674560721
 - 확인: 조정자 AI 세션이 짚었고(2026-11-04), 이 세션이 그 CHANGELOG 를 읽어 확인했다.
 
 ## 변경이력
+
+- **2026-11-04 (9차)** — Phase F — 이 저장소 몫을 닫았다(`status: closed`) · G 는 `triangle_game` 의 계획이, H 의 이 저장소 몫은 대기열 `Q-359` · `Q-358` 이 받는다(Claude Opus 5.5).
 
 - **2026-11-04 (8차)** — Phase E 를 닫았다 — 판 `v8.279` · 조율표 E 행에 자리(doc_rules Phase 190)와 대기열 `Q-358` 을 적었다(Claude Opus 5.5).
 

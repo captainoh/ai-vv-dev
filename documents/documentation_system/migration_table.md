@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-10-31
+updated: 2026-11-04
 status: reviewed
 tag: t300343585831
 ---
@@ -334,6 +334,7 @@ tag: t300343585831
 | v8.276 | **신선도 보고가 생성물(`generated_by:` 문서)의 STALE 을 «다시 지어라» 로 따로 알린다 — 생성기를 짚고 «다시 지은 뒤 찍는다» 를 처방한다.** 고칠 파일은 없다. 생성물을 두었으면 작업을 닫을 때 문서 고침이 다 끝난 뒤 생성기를 모두 한 번 돌리고 맨 끝에 기준선을 한 번 찍는다([체계 §5.5.3]<!--r378925760456-->). 생성물이 없으면 할 일이 없다. |
 | v8.277 | **밖 이름 캐시가 «품은 저장소» 의 사전도 모은다 — 흡수한 module 루트를 혼자 검사할 때 품은 저장소를 가리키던 `검사 D37` 이 캐시로 풀린다.** 고칠 파일은 없다. 흡수한 module 이 있으면 그 루트에서 `gen_tags.py --root <module> --external` 로 캐시를 다시 짓는다 — 캐시는 git 밖이라 기기마다 짓는다. 흡수한 module 이 없으면 할 일이 없다. |
 | v8.278 | **module 발췌의 구간 색인이 진입점 선언(`entrypoint: directory`)을 단다 — 다시 짓기 전까지 `check_all` 9단계(`gen_module_task.py --check`)가 실패하고, 다시 지으면 `검사 D40` 이 준다.** 흡수한 module 이 있으면 top 에서 `gen_module_task.py` 를 다시 돌린다 — 구간 색인에 선언이 붙어 `검사 D40` 이 준다. 진입점 `module_task.md` 옆에 짝 폴더 `module_task/` 가 있는데 선언이 없으면 손으로 `entrypoint: directory` 를 적는다. 그 뒤 경고 기준선을 다시 찍는다. module 이 없으면 고칠 것이 없다. |
+| v8.279 | **이행 있음 — 셋이다.** (가) **기존 `SDD` 개편은 [ADR-DS-0031](Decisions/ADR-DS-0031_sdd_normative_only.md)<!--r119036294950--> 의 차례대로** — 4절(시범 `triangle_game` → 되먹임 → 나머지) · 저장소마다 대기열에 한 항목으로 연다 · 절차는 [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) · 개편 전까지 옛 서술 칸은 위반으로 세지 않는다. (나) **자기 metrics 생성기가 없는 저장소는 `gen_undecided.py` 를 한 번** — `python <ai_agent_skills>/scripts/gen_undecided.py --root <루트>` · `SDD` 가 있는데 `metrics.md` 가 없으면 `check_all` 18) 이 «어긋난다» 로 운다. (다) **자기 metrics 생성기가 있는 저장소는 `gen_common.undecided_section` 을 싣는다** — 그 생성기가 `undecided_section(root, today)` 로 «미정» 절을 자기 출력에 넣고, `--check` 에서는 옛 글에서 `undecided_basis_date(text)` 로 읽은 기준일을 `today` 로 넘긴다. 표면 물음 `S2` · `S3` 이 거둬져 각 `SDD` 는 다음에 고칠 때 그 파일 전체가 다시 검토된다 — 몰아 돌릴 일은 아니다. |
 
 ---
 

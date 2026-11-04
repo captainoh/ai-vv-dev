@@ -11,9 +11,9 @@ tag: t405254801616
 | 항목 | 내용 |
 |------|------|
 | **계획** | [work_plan.md](work_plan.md)<!--r599674560721--> — 차례 · 멈출 자리 · 결정할 것은 그쪽이 갖는다 |
-| **현재 단계** | Phase D 닫힘 → **E(판 올림) 앞에서 멈춤** |
-| **다음 작업** | E — 판 올림 · 이행표 · 나머지 저장소 대기열 등록 → F |
-| **차단 요소** | 없음 — D 는 모든 SDD 의 표면 재검토를 부르므로 그 앞에서 한 번 보고 |
+| **현재 단계** | Phase E 닫힘(판 `v8.279`) → **F(배포 · 마감) → 멈춤 6** |
+| **다음 작업** | F — 배포 · `check_all` · 이 저장소 몫의 마감 → 멈춤 6 보고 |
+| **차단 요소** | 없음 |
 
 > **이 문서가 쓰는 기호**: **끝남**은 ✅ · **아직**은 ⬜
 
@@ -79,13 +79,20 @@ tag: t405254801616
 
 - [x] [doc_procedure Phase 236](../../Implementation/skills/doc_procedure/feature_task/phase_236.md)<!--r987560775214--> — `doc-sdd` 판정 문 · §3.4 · §7 열하나 · §9 사람만 잡는 자리와 `S2` · `S3` 거둠 · 새 §11 박제 지도 만들기 · 새 §12 규범 확인 회차 · 판정 사례집 · «소급하지 않는다» 여섯 자리 판정 · `doc-place` · `doc-work` · `doc-verify`
 - [x] [doc_checker Phase 270](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_270.md)<!--r772474991138--> — `check_all` 17 · 18 · 첫 `metrics.md`(«미정 0건»)
-- [ ] E(판 올림) 앞에서 멈춰 보고
+- [x] E(판 올림) 앞에서 멈춰 보고 — 2026-11-04 사람 *«승인 · E 로 간다 (Recommended)»*
 
-## Phase E ~ G — 계획서 5절의 조율표 ⬜
+## Phase E — 판 `v8.279` ✅ (2026-11-04)
+
+- [x] [doc_rules Phase 190](../../Implementation/documentation_system/doc_rules/feature_task/phase_190.md)<!--r382405135339--> — `doc-edition` §3 여덟 걸음 · 이행표 «이행 있음» 셋
+- [x] 대기열 [Q-358](../../Project_Task.md)<!--r841236715084--> — 이 저장소의 `SDD` 개편(ADR-DS-0031 4절 차례 3) · 다른 저장소의 항목은 쓰지 않고 멈춤 6 보고에 저장소별 목록으로 넘긴다
+
+## Phase F ~ H — 계획서 5절의 조율표 ⬜
 
 계획서 5절이 차례를 갖는다. 각 Phase 는 들어갈 때 여기에 한 절씩 더한다.
 
 ## 변경이력
+
+- **2026-11-04 (4차)** — Phase B ~ E 를 닫았다 · 조정 기록 넷째 ~ 여덟째 행(Claude Opus 5.5).
 
 - **2026-11-04 (3차)** — 조정 기록 셋째 행 · Phase A 를 닫았다(Claude Opus 5.5).
 

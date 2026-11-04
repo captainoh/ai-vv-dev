@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-10-31
+updated: 2026-11-04
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-04 | `v8.279` | [SDD 는 «규범» 만 담는다 — 서술은 박제 지도로, 정하지 않은 것은 «미정» 으로](Changelog/change_log_2026-11-04_v8.279_sdd_normative_only.md)<!--r830859075823--> | [SDD본문]<!--r210782629101-->(판정선 · 칸 · 판정 물음 · 개편 차례) · [SDD칸갈래]<!--r215725026362-->(기준) · [SDD미정]<!--r601549541654-->(신설) · [박제지도]<!--r519830492315-->(신설) · [제3자기술]<!--r724535839762--> SDD 행 · [frontmatter]<!--r703342184161-->(`source:` 의 뜻 · 새 필드 `basis_commit` · `covers` · 새 type `code_map_index`) · [미정목록]<!--r708907531025-->(신설) · `templates.md` 「SDD_Top」·「SDD_sub」·「Analysis」 · 용어집 · 검사기(`F3` · type) · 생성기 둘 · `check_all` 17 · 18 · skill `doc-sdd` · `doc-syrs` · `doc-place` · `doc-work` · `doc-verify` |
 | 2026-10-31 | `v8.278` | [module 발췌의 구간 색인이 진입점 선언을 단다](Changelog/change_log_2026-10-31_v8.278_module_index_entrypoint.md)<!--r728948041687--> | 생성기(`gen_module_task` 의 구간 색인 머리) · [module진척]<!--r183608548257--> 한 단락 · 양식의 `module_task.md` 예시(선언 한 줄 · 안내 한 줄) |
 | 2026-10-31 | `v8.277` | [밖 이름 캐시가 «품은 저장소» 의 사전도 모은다](Changelog/change_log_2026-10-31_v8.277_external_cache_top_dict.md)<!--r687827687281--> | 생성기(`gen_tags` 의 사전 발견 · 캐시 항목의 출처 표기) · 규격 조각은 고치지 않았다 |
 | 2026-10-31 | `v8.276` | [신선도 검사가 생성물의 STALE 을 «다시 지어라» 로 따로 알리고, 기준선은 다시 지은 뒤에 찍는다](Changelog/change_log_2026-10-31_v8.276_generated_doc_rebuild.md)<!--r391786620849--> | 검사기(`check_doc_staleness` 의 보고 · JSON) · [갱신트리거]<!--r378925760456--> 한 단락 · `doc-work` 마감 차례 한 단락 |

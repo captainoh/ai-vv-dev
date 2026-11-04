@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-10-30
+updated: 2026-11-04
 status: reviewed
 entrypoint: directory
 tag: t808011663892
@@ -9,7 +9,7 @@ implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
              SR-78, SR-79,
              SR-91, SR-92, SR-93, SR-94, SR-95, SR-109, SR-113,
              SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143,
-             SR-153, SR-156, SR-158, SR-180]
+             SR-153, SR-156, SR-158, SR-180, SR-185, SR-186]
 source:
   - documents/documentation_system/README.md
   - documents/documentation_system/020_scope.md
@@ -85,6 +85,13 @@ source:
 
 **선언이 없으면 검사가 아무것도 못 한다** — 관계는 문맥이라 기계가 유도할 수 없고,
 **사람과 AI 가 문서에 적어야** 비로소 추적 대상이 된다.
+
+**선언의 뜻은 문서 종류마다 다르다**(2026-11-04 · [SDD칸갈래]<!--r215725026362-->).
+
+| 문서 | 근거의 선언 | …여야 한다 — 왜 — 어기면 |
+|---|---|---|
+| `SDD` | `source:` = **규범을 구현하는 파일** | 그 파일이 바뀌면 «코드가 아직 이 규범을 지키나» 를 물어야 한다 — `SDD` 는 규범만 담으므로 — 서술을 옮겨 적던 파일을 넣으면 규범과 무관한 변경마다 다시 읽게 된다 |
+| 박제 지도 | `basis_commit` · `covers` — `source:` 를 두지 않는다 | 낡음은 «센다» — 박제는 고치지 않으므로 — `source:` 를 두면 추적되는 것처럼 읽힌다([DD-DS-33]<!--r441646677868-->) |
 
 ### 1.2 원칙 6 — 모든 작업이 기록으로 남는다
 
@@ -164,6 +171,7 @@ documents/SDD/
     ├─ 033_absorb.md         §3.13 · §3.14 · §3.21 ~ §3.24     흡수한 module 의 자족 · 걸침 · subtree 왕복
     ├─ 034_generated.md      §3.25 · §3.26                     생성물의 갱신일 · 머리 보존
     ├─ 035_secret_grades.md  §3.28 · §3.29                     비밀 등급 폴더와 정책 문서 · 비밀 참조
+    ├─ 036_code_map_undecided.md  §3.30 · §3.31                박제 지도 색인 · «미정» 목록
     └─ CHANGELOG.md          변경이력 (누적) — 전 절의 이력이 여기 하나에
 ```
 
@@ -178,6 +186,7 @@ documents/SDD/
 | §3.13 · §3.14 · §3.21 ~ §3.24 | 흡수한 module 의 자족 · 걸침 · subtree 왕복(왜 다른가 · 담김 · 기준점 · split 대체) | [033_absorb](040_SDD_documentation_system/033_absorb.md)<!--r477291135066--> |
 | §3.25 · §3.26 | 생성물의 갱신일 · 다시 써도 남기는 머리 | [034_generated](040_SDD_documentation_system/034_generated.md)<!--r706495815111--> |
 | §3.28 · §3.29 | 비밀 등급 폴더와 정책 문서 · 비밀 참조 — 가리킴은 공개, 내용은 비공개 | [035_secret_grades](040_SDD_documentation_system/035_secret_grades.md)<!--r647252225884--> |
+| §3.30 · §3.31 | 박제 지도 색인 — 읽은 시점 뒤로 바뀐 근거 파일 수 · «미정» 목록 — 그 파일의 생성기가 한 절로 싣는다 | [036_code_map_undecided](040_SDD_documentation_system/036_code_map_undecided.md)<!--r580836860695--> |
 | 변경이력 | 전 절의 이력 — 누적 | [CHANGELOG](040_SDD_documentation_system/CHANGELOG.md)<!--r556267168023--> |
 
 ---

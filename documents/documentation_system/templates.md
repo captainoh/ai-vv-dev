@@ -1382,7 +1382,7 @@ JSON 은 1만건에서 **선형으로 악화**된다.
 
 **박제 지도 한 장 — `Analysis/code_map/<Unit>/<주제>_<YYYY-MM-DD>.md`**([박제지도]<!--r519830492315-->)
 
-> **`source:` 를 두지 않는다** — 박제라 근거가 바뀌어도 고치지 않으므로, 두면 영원히 STALE 로 운다.
+> **`source:` 를 두지 않는다** — 박제라 신선도 추적 밖이고 고치지 않는다. 읽은 코드 파일은 `covers` 가 갖는다.
 > 낡음은 색인(`code_map/README.md` · 생성물)이 `basis_commit` 뒤에 바뀐 `covers` 파일 수로 보인다.
 
 ````markdown

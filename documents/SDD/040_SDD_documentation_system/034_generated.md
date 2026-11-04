@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-10-21
+updated: 2026-11-04
 status: reviewed
 tag: t706495815111
 source:
@@ -73,8 +73,8 @@ source:
 
 | 갈래 | 다시 쓰는 것 | 머리를 지키는 법 | 생성기 |
 |---|---|---|---|
-| **머리글 보존형** | 표 본문만 | 옛 파일의 머리를 그대로 둔다 — 머리글은 사람 구역이다([체계 §5.2.4]<!--r105895485722-->) | `changelog_index` · `work_task_index` · `works_index` · `traceability` |
-| **틀 재생성형** | 머리말부터 통째로 | **옛 파일에서 이어받는다** — 아래 공용 함수 | `migration_table` · project 의 `update_metrics.py` · 용어 수확기 |
+| **머리글 보존형** | 표 본문만 | 옛 파일의 머리를 그대로 둔다 — 머리글은 사람 구역이다([체계 §5.2.4]<!--r105895485722-->) | `changelog_index` · `work_task_index` · `works_index` · `traceability` · 박제 지도 색인([DD-DS-33]<!--r441646677868-->) |
+| **틀 재생성형** | 머리말부터 통째로 | **옛 파일에서 이어받는다** — 아래 공용 함수 | `migration_table` · project 의 `update_metrics.py`(«미정» 절을 함께 싣는다 — [DD-DS-34]<!--r852962784319-->) · metrics 생성기가 없는 저장소의 `metrics.md` · 용어 수확기 |
 
 **새 생성기는 둘 중 하나로 짓는다.** 머리글을 사람이 쓰면 보존형,
 머리까지 생성기가 지으면 재생성형이고 **그때는 이어받기가 빠질 수 없다.**

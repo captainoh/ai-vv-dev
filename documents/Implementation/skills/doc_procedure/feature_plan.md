@@ -155,6 +155,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-04 (3차)** — [Phase 238](feature_task/phase_238.md)<!--r708802606224--> 을 열고 닫았다 — 시범 되먹임 2차를 skill 에: `doc-sdd` 규범 확인 회차의 규칙 단위 판정 · 결정 기록을 찾는 자리 · 옮기기 전 뽑기 · 섞임의 정한 몫 · 미정 몫 · 첫 옮김 표 · 판정 사례 열여덟 · `doc-work` §1.8 두 줄 · `doc-coordinate` 함정 15 · 대기열 `Q-367` 신설. 설계 항목을 이행하지 않는다 — `implements` 그대로. 판은 조율형 `sdd_pilot_feedback_round2` Phase D 에서 올린다.
+
 - **2026-11-04 (2차)** — [Phase 237](feature_task/phase_237.md)<!--r245250963586--> 을 열고 닫았다 — 시범 되먹임을 skill 에: `doc-sdd` 확인표의 «섞임» · «(추정)» · 지도의 씨앗과 기준 커밋 · `doc-work` 모아 찍기 · `doc-coordinate` 함정 둘 · 판정 사례 여섯 · 대기열 `Q-360` ~ `Q-365`. 판은 조율형 `sdd_pilot_feedback` Phase E 에서 올린다.
 
 - **2026-11-04** — [Phase 236](feature_task/phase_236.md)<!--r987560775214--> 을 열고 닫았다 — `doc-sdd` 가 «규범만» 을 판정 문 · 새 §11 박제 지도 만들기 · 새 §12 규범 확인 회차 · 판정 사례집(`references/normative_cases.md`)으로 받는다 · 표면 물음 `S2` · `S3` 거둠 · «소급하지 않는다» 여섯 자리를 `체계 §6.4` 에 맞춤 · `doc-place` · `doc-work` · `doc-verify` 한 줄씩. 경위: 조율형 `sdd_normative_restructure` Phase D.

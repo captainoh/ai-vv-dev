@@ -483,6 +483,7 @@ tag: t489237488650
 | `sdd_form_checks` | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639--> | 2026-08-26 |
 | `sdd_normative_restructure` | [SDD 를 규범만 담게 재구성한다](sdd_normative_restructure/walkthrough.md)<!--r370411939454--> | 2026-11-04 |
 | `sdd_pilot_feedback` | [`triangle_game` 시범의 되먹임을 규격에 들인다](sdd_pilot_feedback/walkthrough.md)<!--r303804235085--> | 2026-11-04 |
+| `sdd_pilot_feedback_round2` | [시범 되먹임 2차를 규격에 들인다](sdd_pilot_feedback_round2/walkthrough.md)<!--r218180954608--> | 2026-11-04 |
 | `sdd_readability_cells` | [SDD 규격에 «해당할 때만 쓰는 칸» 셋을 더한다](sdd_readability_cells/walkthrough.md)<!--r503404852705--> | 2026-10-14 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
 | `sdd_unit_placement` | [`SDD` 층 기준을 «`Unit`» 으로 옮겼다](sdd_unit_placement/walkthrough.md)<!--r889375625898--> | 2026-09-02 |

@@ -30,6 +30,8 @@
   10) gen_tags              Tag 사전이 실물과 맞나     documents/Tag.md (--check)
   11) gen_works_index       Works 색인이 issue 와 맞나 documents/Works/README.md (--check)
   12) gen_traceability      사슬 집계가 사슬과 맞나  documents/Traceability.md (--check)
+  17) gen_code_map_index    박제 지도 색인이 지도·코드와 맞나  Analysis/code_map/README.md (--check)
+  18) gen_undecided         «미정» 목록이 설계 문서와 맞나  documents/metrics.md (--check)
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
    묶으면 「거짓 신선」이 자동이 된다. 보고만 하고 갱신은 사람이 따로 부른다.
@@ -72,6 +74,12 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    `Project_Task.md` 의 «완료» 절을 구간 파일과 맞댄다 — 이 단계가 검사 D30 을 대체한다.
     #    D30 은 «항목 수» 만, 그것도 초기 구간을 빼고 쟀다([체계 §4.13.2]<!--r263143846134-->).
     ("16) 완료 색인", "gen_completed_index.py", ["--check", "--root"]),
+    # 🔴 17 · 18 도 «생성물 대조» 계열이라 여기 두고 번호는 «끝» 을 받는다 (2026-11-04 · DD-DS-33 · DD-DS-34).
+    #    17 은 박제 지도 색인 — 씨앗(`Analysis/code_map/README.md`)이 없는 저장소는 조용히 건너뛴다.
+    #    18 은 «미정» 목록 — `metrics.md` 를 «자기» 생성기가 쓰는 저장소는 건너뛴다(그 생성기가 싣는다).
+    #    견주기는 그 파일에 적힌 기준일로 하므로 날이 바뀌어도 표지가 같으면 조용하다.
+    ("17) 지도 색인", "gen_code_map_index.py", ["--check", "--root"]),
+    ("18) «미정» 목록", "gen_undecided.py", ["--check", "--root"]),
     # 🔴 5 는 «분할된 feature_task 가 있을 때만» 뜻이 있다 (v8.38 · [체계 §4.13.3]<!--r781179298565-->).
     #    아직 나뉘지 않았으면 대상 0 으로 조용히 통과한다 — 그래서 지금 넣어도 무해하다.
     #    빠뜨리면 Phase 파일을 고치고 색인을 안 돌린 상태가 «검사 없이» 지나간다.

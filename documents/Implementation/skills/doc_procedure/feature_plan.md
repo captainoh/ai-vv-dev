@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-31
+updated: 2026-11-04
 status: draft
 tag: t682138365086
 source:
@@ -154,6 +154,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-04** — [Phase 236](feature_task/phase_236.md)<!--r987560775214--> 을 열고 닫았다 — `doc-sdd` 가 «규범만» 을 판정 문 · 새 §11 박제 지도 만들기 · 새 §12 규범 확인 회차 · 판정 사례집(`references/normative_cases.md`)으로 받는다 · 표면 물음 `S2` · `S3` 거둠 · «소급하지 않는다» 여섯 자리를 `체계 §6.4` 에 맞춤 · `doc-place` · `doc-work` · `doc-verify` 한 줄씩. 경위: 조율형 `sdd_normative_restructure` Phase D.
 
 - **2026-10-31 (3차)** — [Phase 235](feature_task/phase_235.md)<!--r779131523918--> 을 닫았다 — 검증에서 곁 문서의 빈 자리 둘(첫 턴 뒤 점검표 · 시작 지시문이 점검표를 열게)을 메웠다. 완료 기록은 조율형 몫 A 의 마감이 갖는다.
 

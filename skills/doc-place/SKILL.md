@@ -77,6 +77,7 @@ description: "Decide which folder a document belongs in by the question it answe
 | *"어떻게 만드나"* (순서·판단) | `Implementation/<Unit>/<Feature>/` | 갱신 |
 | *"왜 그렇게 정했나"* · 버린 대안 | **`Decisions/`** | **박제** |
 | *"재 보니 어떻더라"* (측정·조사) | **`Analysis/`** | **박제** |
+| *"그때 코드가 어떤 차례로 돌았나"* (코드 읽기 지도 · 사람이 요청할 때) | **`Analysis/code_map/<unit>/`** — `<주제>_<YYYY-MM-DD>.md` · 설계(`SDD`)가 아니다([박제지도]<!--r519830492315--> · [doc-sdd §11]<!--r150458838445-->) | **박제** |
 | *"이렇게 하면 된다"* (절차) | `Guide/` | 갱신 |
 | *"값이 뭐지"* (구조·값 나열, 조회용) | `Reference/` | 갱신 |
 | 한 작업의 산물 (계획·진척·보고) | `Works/<issue>/` | 계획=갱신→박제 |

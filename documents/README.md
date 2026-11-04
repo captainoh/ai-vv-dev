@@ -1,6 +1,6 @@
 ---
 type: moc
-updated: 2026-10-27
+updated: 2026-11-04
 status: reviewed
 entrypoint: file
 tag: t230848911510
@@ -44,6 +44,7 @@ tag: t230848911510
 | **어느 층에서 무엇이 정해지나** | [Guide/application_scope.md](Guide/application_scope.md)<!--r389222983588--> — 전역·작업공간·project |
 | 비기능 작업의 산물 | [Works/](Works/) |
 | 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md)<!--r181968203246--> |
+| 설계 문서에 정할 일(«미정»)이 몇 개 남았나 | [metrics.md](metrics.md)<!--r936065561637--> — 생성물(`gen_undecided.py`) · 문서 루트마다 제 목록 |
 
 ## 2. 정본(SSOT) 표
 
@@ -152,6 +153,8 @@ OCD/000_OCD_ai_agent_skills.md   (상위 없음 — 사슬의 끝 · `MRS` 는 �
 ---
 
 ## 변경이력
+
+- **2026-11-04** — §1 에 `metrics.md` 한 행 — 설계 문서의 «미정» 목록(생성물 · 조율형 `sdd_normative_restructure` Phase D).
 
 - **2026-08-15** — 🔴 **머리글의 「적용 체계」 칸을 없앴다**(사용자 결정 · [ADR-0011](Decisions/0011_drop_applied_system_version.md)<!--r762869056553-->).
   **세 번째 밀림이었다** — `v7.18`(실제 `v8.6`) · `v8.7`(두 판) · `v8.11`(실제 **`v8.49`** · **38판**).

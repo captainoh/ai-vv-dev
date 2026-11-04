@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-31
+updated: 2026-11-04
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -120,6 +120,7 @@ tag: t662879854391
 | 233 | [도구가 지은 마지막 커밋 — 그 뒤 빈 커밋에 조정 기록을 붙인다 ✅ (2026-10-30)](feature_task/phase_233.md)<!--r709843856007--> | 🟢 |
 | 234 | [조정 skill 을 데스크톱 앱 밖의 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션)까지 넓힌다 ✅ (2026-10-30)](feature_task/phase_234.md)<!--r874863390513--> | 🟢 |
 | 235 | [`doc-coordinate` 가 AI 세션 무리 교대를 받게 한다 ✅ (2026-10-31)](feature_task/phase_235.md)<!--r779131523918--> | 🟢 |
+| 236 | [`doc-sdd` 가 «규범만» 을 판정 · 지도 · 확인 회차의 차례로 받는다 ✅ (2026-11-04)](feature_task/phase_236.md)<!--r987560775214--> | 🟢 |
 
 ## 관찰 기록
 

@@ -162,6 +162,8 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 12 | `gen_traceability.py --check` | **사슬 집계가 사슬과 맞나**(2026-08-28 신설) |
 | 14 | `check_docs.py --docs profiles` | **배포 조각**(2026-09-02 신설 · `ADR-0034`) |
 | 16 | `gen_completed_index.py --check` | **`Project_Task` «완료» 절이 구간 파일과 맞나**(2026-10-10 신설 · `v8.246` · `검사 D30` 을 대체) |
+| 17 | `gen_code_map_index.py --check` | **박제 지도 색인이 지도 · 코드와 맞나**(2026-11-04 신설) — 씨앗이 없으면 건너뛴다 |
+| 18 | `gen_undecided.py --check` | **«미정» 목록이 설계 문서의 표지와 맞나**(2026-11-04 신설) — `metrics.md` 를 자기 생성기가 쓰는 저장소는 건너뛴다 · 적힌 기준일로 견준다 |
 | **13** | **`pytest tests`** | **시험이 아직 도나** — 🔴 **코드가 바뀐 때만**(2026-08-29 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
@@ -1158,6 +1160,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-04 (2차)** — **`check_all` 17 · 18 단계를 넣었다**(단계 표 두 행) — 조율형 `sdd_normative_restructure` Phase D.
 
 - **2026-11-04** — **`gen_code_map_index.py` · `gen_undecided.py` 를 넣었다**(§3.5 표 두 행) — `check_all` 단계와 깊이 보기는 skill 목록과 함께 다음 걸음에서(조율형 `sdd_normative_restructure` Phase D).
 

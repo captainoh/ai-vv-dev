@@ -30,7 +30,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | 새 public 저장소로 공개한다 — 정리한 이력째 · 구조 낱말 병기 · 본문 언어 설정 · 비밀 등급 폴더 | 사이트 게재 릴리스 보냄(비공개 유지 · 2026-10-30 · 스테이징 `2fd13295` · tag `v8.274` — 사이트 다시 싣기는 그쪽 몫 · tag 는 릴리스마다) · 차례 19 공개 전 검증 — 0 ~ 3 끝 · 스테이징 다시 세움 끝(`b8d28d03` · `--verify` 통과) · 차례 19 끝(Mac 회차 2차 통과) — 스테이징 `80cf7ec5`(비공개) · 차례 20 공개 전환은 사용자 보류(2026-10-28) · 사이트 로컬 게재 끝(그쪽 PR #28 은 사용자가 합친다) · 전환 릴리스는 등급 A — Mac 회차 먼저(`32a65b80`) · 다음 사이트 · Mac 회차 | [진척](Works/public_release/work_task.md)<!--r917204758454--> |
-| SDD 를 «규범» 만 담게 재구성하고 서술은 박제 지도(`code_map`)로 보낸다 — 규격 · skill · 도구 · 사슬을 한 판에, 그 뒤 `triangle_game` 시범 | Phase A 닫힘(2026-11-04 · 정본 문안 · ADR-DS-0031) — Phase C 도구 닫힘(생성기 둘 · «미정» 공용 함수) → D(skill) 앞에서 멈춤 | [진척](Works/sdd_normative_restructure/work_task.md)<!--r405254801616--> |
+| SDD 를 «규범» 만 담게 재구성하고 서술은 박제 지도(`code_map`)로 보낸다 — 규격 · skill · 도구 · 사슬을 한 판에, 그 뒤 `triangle_game` 시범 | Phase A 닫힘(2026-11-04 · 정본 문안 · ADR-DS-0031) — Phase D skill 닫힘(`doc-sdd` 판정 · 지도 · 확인 회차 · `check_all` 17 · 18) → E(판 올림) 앞에서 멈춤 | [진척](Works/sdd_normative_restructure/work_task.md)<!--r405254801616--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

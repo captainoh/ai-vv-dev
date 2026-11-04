@@ -635,6 +635,8 @@ python <ai_agent_skills>/scripts/check_docs.py --axis-dirs profiles --root <루�
 python <ai_agent_skills>/scripts/gen_changelog_index.py  --root <루트> --check   # 4) 생성물 대조
 python <ai_agent_skills>/scripts/gen_migration_table.py  --root <루트> --check   # 15) 이행표 대조
 python <ai_agent_skills>/scripts/gen_completed_index.py  --root <루트> --check   # 16) 완료 색인
+python <ai_agent_skills>/scripts/gen_code_map_index.py   --root <루트> --check   # 17) 박제 지도 색인
+python <ai_agent_skills>/scripts/gen_undecided.py        --root <루트> --check   # 18) «미정» 목록
 python <ai_agent_skills>/scripts/gen_work_task_index.py  --root <루트> --check   # 5) Phase 색인
 python <ai_agent_skills>/scripts/check_docs.py --docs skills --root <루트>       # 6) skills 축
 python <ai_agent_skills>/scripts/check_docs.py --all-roots --root <루트>                # 8) 다중 루트
@@ -677,6 +679,8 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-re
 | 4 | **생성물 대조** | 기계가 만든 파일이 **원본과 맞나** | 색인이 조용히 낡는다 |
 | 15 | **이행표 대조** | 규격버전 이행표의 **빈 칸과 끊김** | 밀린 저장소가 밟을 것을 못 찾는다 |
 | 16 | **완료 색인** | `Project_Task.md` «완료» 절이 **구간 파일과 맞나**(체계 `v8.246`) | 손으로 고친 수 · 기간이 조용히 어긋난다 |
+| 17 | **박제 지도 색인** | 지도마다 «읽은 시점 뒤로 바뀐 근거 파일 수» 가 **지금 코드와 맞나**([박제지도]<!--r519830492315-->) | 낡음의 표시 자체가 낡는다 |
+| 18 | **«미정» 목록** | `metrics.md` 의 «미정» 절이 **설계 문서의 표지와 맞나**([미정목록]<!--r708907531025-->) — 적힌 기준일로 견준다 | 정할 일이 쌓여도 수가 안 보인다 |
 | 5 | **Phase 색인** | 진입점 색인이 **Phase 파일과 맞나**([체계 §4.13.3]<!--r781179298565-->) | 색인을 안 돌린 채 지나간다 |
 | 6 | **`skills/` 축** | `documents/` **밖**이라 3 이 못 보는 자리 | 경고가 늘어도 아무도 모른다 |
 | 8 | **다중 루트** | **흡수된 하위 저장소**의 `documents/` | subtree 안 문서가 통째로 안 보인다 |

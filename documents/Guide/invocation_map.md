@@ -181,7 +181,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
 | 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) |
-| 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) — ⬜ **`doc-sdd` 의 지도 절차와 규범 확인 회차는 아직 없다** — [`sdd_normative_restructure`](../Works/sdd_normative_restructure/work_plan.md)<!--r599674560721--> Phase D 에서 선다(2026-11-04 · 규격 본문은 [박제지도]<!--r519830492315--> · [SDD미정]<!--r601549541654-->) |
+| 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | **`doc-sdd`** — [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) → `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) · `check_all` 17 · 18 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -454,6 +454,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 6) check_docs --docs skills                         8) check_docs --all-roots
 9) gen_module_task        10) gen_tags             11) gen_works_index
 12) gen_traceability      14) check_docs --docs profiles
+17) gen_code_map_index    18) gen_undecided
 13) pytest (조건부)
 ```
 

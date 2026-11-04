@@ -636,6 +636,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-04 (2차)** — [Phase 270](feature_task/phase_270.md)<!--r772474991138--> — `check_all` 17) 지도 색인 · 18) «미정» 목록 · 이 저장소의 첫 `metrics.md`. 경위: 조율형 `sdd_normative_restructure` Phase D(4.3절 4 를 C 에서 옮김).
+
 - **2026-11-04** — [Phase 269](feature_task/phase_269.md)<!--r476869953201--> — 박제 지도 색인 생성기 `gen_code_map_index.py` · «미정» 공용 함수(`gen_common.collect_undecided` · `undecided_section` · `undecided_basis_date`) · 공용 생성기 `gen_undecided.py` · `F3` 새 필드 둘 · type `code_map_index`. `check_all` 단계는 skill 목록과 함께 Phase D 에서 — 경위: 조율형 `sdd_normative_restructure` Phase C.
 
 - **2026-10-31 (3차)** — [Phase 268](feature_task/phase_268.md)<!--r913726548042--> — 주석 스윕 후보 추출기 `sweep_candidates.py` 의 갈래 1 이 «파일 닻»(그 파일의 제목들)과 번호 없는 소절(위의 첫 번호 제목)도 맞댄다 · 옛 «비교 · 건너뜀» 은 그대로 내고 «넓혀 맞댐 · 남은 건너뜀» 을 따로 센다. 4회차 건너뜀 16 → 넓혀 맞댐 16 · 남은 0. 판 올리지 않음. 대기열 `Q-298`

@@ -12,7 +12,7 @@ tag: t342398781583
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 도구 [Phase 269](phase_269.md)<!--r476869953201--> |
 | **이행** | 설계 [DD-DS-29]<!--r149924754519-->(찾는 몇 줄 · 공용 파일) · [DD-DS-33]<!--r441646677868-->(색인의 셈 · 표 앞뒤) · [DD-DS-34]<!--r852962784319-->(빈 줄 대조) — 요구 [SR-185]<!--r807655830860--> · [SR-186]<!--r223299247868--> |
-| **경위** | 조율형 [`sdd_pilot_feedback`](../../../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> Phase C — 대기열 [Q-359](../../../../Project_Task.md)<!--r755123338931--> · 계획서 9절 결정 4 · 5 · 6 |
+| **경위** | 조율형 [`sdd_pilot_feedback`](../../../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> Phase C — 대기열 [Q-359](../../../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> · 계획서 9절 결정 4 · 5 · 6 |
 | **변경 대상** | `scripts/gen_common.py`(`Undecided`) · `scripts/gen_undecided.py`(틀 · 대조) · `scripts/gen_code_map_index.py`(셈 · 표 앞뒤) · 시험 둘 · 이 저장소의 `metrics.md`(다시 지음) |
 | **상태** | **닫았다**(2026-11-04) — 판 올리지 않음(조율형 Phase E) · 사슬 문서 변경 없음(설계는 Phase B 가 먼저 썼다) |
 

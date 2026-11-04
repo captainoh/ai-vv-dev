@@ -13,7 +13,7 @@ tag: t238111859787
 | **대상** | [SDD본문]<!--r210782629101-->(«확인할 자리» 꼴) · [SDD칸갈래]<!--r215725026362-->(«(추정)» 표지) · [박제지도]<!--r519830492315-->(색인의 셈 · 씨앗) · `templates.md` 「SDD_sub」 · 용어집 · 설계 [DD-DS-29]<!--r149924754519--> · [DD-DS-33]<!--r441646677868--> · [DD-DS-34]<!--r852962784319--> · 도구 `gen_common.py` · `gen_undecided.py` · `gen_code_map_index.py` · skill `doc-sdd` · `doc-work` · `doc-coordinate` |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | 조율형 [`sdd_pilot_feedback`](../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> · 대기열 [Q-359](../../Project_Task.md)<!--r755123338931--> · `triangle_game` 시범(Config) 판정표 5절의 갈린 사례 · 사용자 결정(2026-11-04 *«권고대로 모두 승인 (Recommended)»* · *«036 머리글 한 구절을 빼고 승인 (Recommended)»*) |
+| **경위** | 조율형 [`sdd_pilot_feedback`](../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> · 대기열 [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> · `triangle_game` 시범(Config) 판정표 5절의 갈린 사례 · 사용자 결정(2026-11-04 *«권고대로 모두 승인 (Recommended)»* · *«036 머리글 한 구절을 빼고 승인 (Recommended)»*) |
 
 ## 왜 올리나
 

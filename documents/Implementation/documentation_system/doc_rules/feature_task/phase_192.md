@@ -12,7 +12,7 @@ tag: t395214550808
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 정본 문안을 세운 [Phase 191](phase_191.md)<!--r338963431554--> |
 | **변경 대상** | 새 변경로그 [`v8.280`](../../../../documentation_system/Changelog/change_log_2026-11-04_v8.280_sdd_pilot_feedback.md) · `.doccheck.json` · 본문 판 표기 · 생성물 둘(체계 변경이력 색인 · 이행표) · 이행표의 이 판 칸 |
-| **경위** | 조율형 [`sdd_pilot_feedback`](../../../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> Phase E — 대기열 [Q-359](../../../../Project_Task.md)<!--r755123338931--> · 사용자 결정 *«036 머리글 한 구절을 빼고 승인 (Recommended)»*(2026-11-04 · 조정자 AI 세션이 원문으로 전했다 — 선택지 설명에 «커밋 뒤 C(도구) → D → E(판 v8.280) → F → 멈춤 3») |
+| **경위** | 조율형 [`sdd_pilot_feedback`](../../../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> Phase E — 대기열 [Q-359](../../../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> · 사용자 결정 *«036 머리글 한 구절을 빼고 승인 (Recommended)»*(2026-11-04 · 조정자 AI 세션이 원문으로 전했다 — 선택지 설명에 «커밋 뒤 C(도구) → D → E(판 v8.280) → F → 멈춤 3») |
 | **닫힌 조건** | 판 표기 · 변경로그 · 이행표 칸이 한 커밋에 들고 `check_all` 이 통과했다 |
 
 > **이 문서가 쓰는 기호**: **끝남**은 ✅

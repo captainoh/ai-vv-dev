@@ -11,7 +11,7 @@ tag: t245250963586
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 회차 [Phase 236](phase_236.md)<!--r987560775214--> |
-| **경위** | 조율형 [`sdd_pilot_feedback`](../../../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> Phase D — 대기열 [Q-359](../../../../Project_Task.md)<!--r755123338931--> · 계획서 9절 결정 1 · 3 · 7 · 8 |
+| **경위** | 조율형 [`sdd_pilot_feedback`](../../../../Works/sdd_pilot_feedback/work_plan.md)<!--r105277513841--> Phase D — 대기열 [Q-359](../../../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> · 계획서 9절 결정 1 · 3 · 7 · 8 |
 | **관련 요구** | [SR-36]<!--r819939602229--> — 되풀이되는 절차를 skill 로 제공한다. 요구를 넓히지 않는다 — 정본(`doc_rules` Phase 191)과 설계(`DD-DS-29` · `33` · `34`)가 정한 것을 skill 의 차례로 받는다 |
 | **변경 대상** | `skills/doc-sdd/SKILL.md`(§11 여섯째 걸음 · «첫 옮김» 표 · §12 셋째 ~ 다섯째 걸음 · 다시 걸기 한 문단) · `skills/doc-sdd/references/normative_cases.md`(행 여섯) · `skills/doc-work/SKILL.md`(§2.7 모아 찍기) · `skills/doc-coordinate/SKILL.md`(«그 순간에 안 떠오르는 것» 13 · 14) · `Project_Task.md` 대기열 `Q-360` ~ `Q-365` |
 | **상태** | **닫았다**(2026-11-04) — 판 올리지 않음(조율형 Phase E) · 사슬 문서 변경 없음 |

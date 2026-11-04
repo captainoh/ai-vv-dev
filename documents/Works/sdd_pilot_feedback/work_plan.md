@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-04
-status: draft
+status: closed
 tag: t105277513841
 ---
 
@@ -11,13 +11,13 @@ tag: t105277513841
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 규격 — `041_chain.md` §4.4.3 의 칸 갈래 기준<!--r215725026362--> 판정 문단(«(추정)» 표지 · «확인할 자리» 꼴) · `042_non_chain.md` §4.11.1<!--r519830492315--> 색인 씨앗 문장 · `980_glossary.md`<!--r702221710856-->.<br>skill — `doc-sdd` §11<!--r150458838445--> · §12<!--r921271937714--> · 판정 사례집 · `doc-work` §2.7<!--r633340905776--> · `doc-coordinate` 의 «그 순간에 안 떠오르는 것» 절.<br>도구 — `scripts/gen_common.py` · `gen_undecided.py` · `gen_code_map_index.py` · 그 회귀 시험.<br>사슬 — `SDD` [DD-DS-29]<!--r149924754519--> · [DD-DS-33]<!--r441646677868--> · [DD-DS-34]<!--r852962784319--> |
-| **대기열** | [Q-359](../../Project_Task.md)<!--r755123338931--> |
+| **대기열** | [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> |
 | **결정 근거** | `triangle_game` 판정표 `documents/Works/sdd_normative_restructure/judgement.md` 5절(갈린 사례 C1 ~ C12) · 노트 폴더의 시범 보고 둘 · 로더 결함 보고 둘(2절) — 모두 이 저장소 밖이라 읽기만 했다 |
 | **조율** | 조율형([체계 §4.8.8]<!--r135776853986-->) — 조율표는 6절. 몫이 `doc_rules` · `doc_procedure` · `doc_checker` · 여기(사슬 · 판)로 갈린다. 선례 [`sdd_normative_restructure`](../sdd_normative_restructure/work_plan.md)<!--r599674560721--> |
 | **조정** | 조정자 AI 세션 하나 · 저장소별 작업자 AI 세션([다중세션운용]<!--r507203020869-->) — 조정 기록은 [진척](work_task.md)<!--r508884191195--> 이 갖는다 |
 | **진척** | [work_task.md](work_task.md)<!--r508884191195--> · 결과는 [walkthrough](walkthrough.md)<!--r303804235085--> |
 
-**최종 업데이트:** 2026-11-04(2차 · 결정 아홉) · **작성자:** Claude (Opus 5.5) — 규격 쪽 작업자 AI 세션
+**최종 업데이트:** 2026-11-04(3차 · 마감) · **작성자:** Claude (Opus 5.5) — 규격 쪽 작업자 AI 세션
 
 ---
 
@@ -209,7 +209,7 @@ tag: t105277513841
 | C | 도구 — 5.3절 1 ~ 5 ✅ | [doc_checker Phase 271](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_271.md)<!--r342398781583--> |
 | D | skill · 사례집 · 대기열 — 5.4절 1 ~ 7 ✅ — 대기열 `Q-360` ~ `Q-365` | [doc_procedure Phase 237](../../Implementation/skills/doc_procedure/feature_task/phase_237.md)<!--r245250963586--> |
 | E | 판 `v8.280` — 이행표 칸 ✅ | [doc_rules Phase 192](../../Implementation/documentation_system/doc_rules/feature_task/phase_192.md)<!--r395214550808--> |
-| F | 배포 · `check_all` · 마감(walkthrough · 완료 차수) · 대기열 `Q-359` 를 닫는다 | 여기 |
+| F | 배포 · `check_all` · 마감(walkthrough · 완료 차수) · 대기열 `Q-359` 를 닫는다 ✅ | 여기 · [결과 보고](walkthrough.md)<!--r303804235085--> |
 | — | **멈춤 3 — 판 올림 보고** — 조정자 AI 세션이 따라가기와 Match 를 정한다 | — |
 | G | 따르는 저장소의 판 따라가기 — `triangle_game`(루트 셋 · 짝 `supabase2` · `firebase_proj` 로 push-back) · `md_to_video` · `cloudflare_proj` | **그 저장소들** — 이 저장소는 쓰지 않는다 |
 | H | 시범 Match(그쪽 Phase 04) · 이 저장소의 개편 [Q-358](../../Project_Task.md)<!--r841236715084--> | 그 저장소 · 이 저장소의 다음 일 |
@@ -302,6 +302,8 @@ Match 는 `triangle_game` 이 따라간 뒤다(사람 *«Q-359 먼저»*).
 그래서 위 표의 «권고» 칸이 곧 정한 것이다. 다른 안은 버린 대안으로 남긴다.
 
 ## 변경이력
+
+- **2026-11-04 (3차)** — 마감 — 6절 조율표 A ~ F 를 끝남으로 · `status: closed`(Claude Opus 5.5). 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r303804235085--> 4절이 갖는다.
 
 - **2026-11-04 (2차)** — 9.1절 — 결정 아홉을 권고대로 정했다 · 6절 · 9절의 `cloudflare_proj` 문장을 바로잡았다(PR #52 는 사람이 합쳤다 — 조정자 AI 세션의 지적)(Claude Opus 5.5).
 

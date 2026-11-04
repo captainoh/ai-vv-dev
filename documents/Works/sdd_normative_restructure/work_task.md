@@ -90,7 +90,7 @@ tag: t405254801616
 
 - [x] `install/sync_all.ps1` → `check_all` 통과
 - [x] [결과 보고](walkthrough.md)<!--r370411939454--> · 완료 660차
-- [x] 대기열 [Q-359](../../Project_Task.md)<!--r755123338931--> — 시범의 되먹임 · `Q-358` 의 트리거를 그 뒤로
+- [x] 대기열 [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> — 시범의 되먹임 · `Q-358` 의 트리거를 그 뒤로
 - [x] 멈춤 6 — 조정자 AI 세션에 보고
 
 ## Phase G · H — 이 문서 밖 ⬜

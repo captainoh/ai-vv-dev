@@ -418,7 +418,7 @@ tag: t185390181258
 | MRS집계누락 | `588111326592` | MRS집계누락 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.3 결함 7 · 사슬 집계가 MRS 를 0 으로 센다 —… | 1 |
 | OC-0001 | `530278252764` | OC-0001 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0001 · 요구에서 산출물까지 | 5 |
 | OC-0002 | `797636100554` | OC-0002 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
-| OC-0003 | `502446059195` | OC-0003 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0003 · 그때 왜 그렇게 했나 | 3 |
+| OC-0003 | `502446059195` | OC-0003 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0003 · 그때 왜 그렇게 했나 | 2 |
 | OC-0004 | `301032638977` | OC-0004 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0004 · 내 요구가 어디까지 갔나 | 10 |
 | OC-0005 | `916435838900` | OC-0005 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0005 · 다중 Tag.md 파일 처리 | 27 |
 | OC-0006 | `604118372509` | OC-0006 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 23 |
@@ -2546,8 +2546,8 @@ tag: t185390181258
 | public_release_portability | `928698838273` |  |  | 수동 | [public_release_portability.md](../Analysis/public_release_portability.md) | (파일) | 8 |
 | queue_number_issuance_scope | `532204134775` |  |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | (파일) | 4 |
 | relation_check_directions | `751032185240` |  |  | 수동 | [relation_check_directions.md](../Analysis/relation_check_directions.md) | (파일) | 1 |
-| sdd_code_map_snapshot_design | `531468561613` |  |  | 수동 | [sdd_code_map_snapshot_design.md](../Analysis/sdd_code_map_snapshot_design.md) | (파일) | 6 |
-| sdd_normative_criteria | `232512841295` |  |  | 수동 | [sdd_normative_criteria.md](../Analysis/sdd_normative_criteria.md) | (파일) | 7 |
+| sdd_code_map_snapshot_design | `531468561613` |  |  | 수동 | [sdd_code_map_snapshot_design.md](../Analysis/sdd_code_map_snapshot_design.md) | (파일) | 7 |
+| sdd_normative_criteria | `232512841295` |  |  | 수동 | [sdd_normative_criteria.md](../Analysis/sdd_normative_criteria.md) | (파일) | 8 |
 | sdd_normative_restructure | `793968203108` |  |  | 수동 | [sdd_normative_restructure.md](../Analysis/sdd_normative_restructure.md) | (파일) | 7 |
 | sdd_rule_monitoring_split 계획서 §7 | `564994713743` | sdd_rule_monitoring_split 계획서 |  | 자동 | [work_plan.md](../Works/sdd_rule_monitoring_split/work_plan.md) | 7. 2단계 — 파일 분할 (2026-08-06 착수) | 1 |
 | sdd_vs_code_reading | `754080899884` |  |  | 수동 | [sdd_vs_code_reading.md](../Analysis/sdd_vs_code_reading.md) | (파일) | 17 |
@@ -3196,7 +3196,7 @@ tag: t185390181258
 | work_plan | `588503563539` |  |  | 수동 | [work_plan.md](../Works/concurrent_session_policy/work_plan.md) | (파일) | 0 |
 | work_plan | `597015872490` |  |  | 수동 | [work_plan.md](../Works/chain_skill_for_implementation/work_plan.md) | (파일) | 2 |
 | work_plan | `598669239247` |  |  | 수동 | [work_plan.md](../Works/rule_monitoring_introduction/work_plan.md) | (파일) | 7 |
-| work_plan | `599674560721` |  |  | 수동 | [work_plan.md](../Works/sdd_normative_restructure/work_plan.md) | (파일) | 2 |
+| work_plan | `599674560721` |  |  | 수동 | [work_plan.md](../Works/sdd_normative_restructure/work_plan.md) | (파일) | 4 |
 | work_plan | `602299773472` |  |  | 수동 | [work_plan.md](../Works/check_code_layer_map/work_plan.md) | (파일) | 6 |
 | work_plan | `602957998460` |  |  | 수동 | [work_plan.md](../Works/tag_alias_bulk/work_plan.md) | (파일) | 4 |
 | work_plan | `603044293875` |  |  | 수동 | [work_plan.md](../Works/chain_document_grammar/work_plan.md) | (파일) | 2 |
@@ -3916,7 +3916,7 @@ tag: t185390181258
 | 체계 §6.1 | `550035032975` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §6.2 | `311804512308` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 108 |
 | 체계 §6.2.1 | `827212297369` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 43 |
-| 체계 §6.3 | `667619027834` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 102 |
+| 체계 §6.3 | `667619027834` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 103 |
 | 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 198 |
 | 체계 §7 | `276227597986` | 체계 |  | 자동 | [070_traceability.md](070_traceability.md) | 7. 추적성 | 80 |
 | 체계 §8 | `498434978342` | 체계 |  | 자동 | [070_traceability.md](070_traceability.md) | 8. 이미 있던 규칙과 어떻게 공존하나 | 1 |

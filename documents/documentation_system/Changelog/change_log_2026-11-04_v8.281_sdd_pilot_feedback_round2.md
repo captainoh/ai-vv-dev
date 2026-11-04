@@ -13,7 +13,7 @@ tag: t440190593020
 | **대상** | [SDD본문]<!--r210782629101-->(«데이터 소유» · «주요 결정») · [SDD칸갈래]<!--r215725026362-->(«하지 않는 것» · 결정 기록 · 거름 1 · `(추정)`) · [SDD미정]<!--r601549541654-->(숨은 미정 · 판정 물음) · [박제지도]<!--r519830492315-->(첫 옮김) · [frontmatter]<!--r703342184161-->(`SDD` `source:`) · 용어집 · skill `doc-sdd` · `doc-work` · `doc-coordinate` |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | 조율형 [`sdd_pilot_feedback_round2`](../../Works/sdd_pilot_feedback_round2/work_plan.md)<!--r656661624585--> · 대기열 [Q-366]<!--r424640960253--> · [Q-361]<!--r980430883604--> · `triangle_game` 시범 전체(8 Unit) 판정표 5절과 `cloudflare_proj` 계획(물음 `R1` ~ `R3` · 사례 `P1` ~ `P4`)의 갈린 사례 · 사용자 결정(2026-11-04 *«권고대로 모두 승인 (Recommended)»* · *«승인 + 한 문장 더함 (Recommended)»*) |
+| **경위** | 조율형 [`sdd_pilot_feedback_round2`](../../Works/sdd_pilot_feedback_round2/work_plan.md)<!--r656661624585--> · 대기열 [Q-366](../../Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md)<!--r424640960253--> · [Q-361](../../Project_Task/completed_661_690/entry_2026-11-04_q361_gate1_place.md)<!--r980430883604--> · `triangle_game` 시범 전체(8 Unit) 판정표 5절과 `cloudflare_proj` 계획(물음 `R1` ~ `R3` · 사례 `P1` ~ `P4`)의 갈린 사례 · 사용자 결정(2026-11-04 *«권고대로 모두 승인 (Recommended)»* · *«승인 + 한 문장 더함 (Recommended)»*) |
 
 ## 왜 올리나
 

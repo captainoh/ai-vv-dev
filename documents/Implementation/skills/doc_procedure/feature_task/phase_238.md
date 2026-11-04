@@ -11,7 +11,7 @@ tag: t708802606224
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 회차 [Phase 237](phase_237.md)<!--r245250963586--> |
-| **경위** | 조율형 [`sdd_pilot_feedback_round2`](../../../../Works/sdd_pilot_feedback_round2/work_plan.md)<!--r656661624585--> Phase C — 대기열 [Q-366]<!--r424640960253--> · 계획서 10절 결정 1 · 2 · 3 · 5 · 7 · 12(사용자 결정 *«권고대로 모두 승인 (Recommended)»*) |
+| **경위** | 조율형 [`sdd_pilot_feedback_round2`](../../../../Works/sdd_pilot_feedback_round2/work_plan.md)<!--r656661624585--> Phase C — 대기열 [Q-366](../../../../Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md)<!--r424640960253--> · 계획서 10절 결정 1 · 2 · 3 · 5 · 7 · 12(사용자 결정 *«권고대로 모두 승인 (Recommended)»*) |
 | **관련 요구** | [SR-36]<!--r819939602229--> — 되풀이되는 절차를 skill 로 제공한다. 요구를 넓히지 않는다 — 정본(`doc_rules` Phase 193)이 정한 것을 skill 의 차례로 받는다 |
 | **변경 대상** | `skills/doc-sdd/SKILL.md`(§7 열하나째 행 · §11 «첫 옮김» 표 · §12 첫째 ~ 다섯째 걸음 · 다시 걸기 · «미정을 정하면») · `skills/doc-sdd/references/normative_cases.md`(행 열여덟 · `C1` 행) · `skills/doc-work/SKILL.md`(§1.8 한 칸 · 한 줄) · `skills/doc-coordinate/SKILL.md`(함정 15) · `documents/Project_Task.md`(대기열 `Q-355` · `Q-362` · `Q-365` 손질 · `Q-367` 신설) |
 | **상태** | **닫았다**(2026-11-04) — 판 올리지 않음(조율형 Phase D) · 사슬 문서 변경 없음 |

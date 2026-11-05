@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-04
+updated: 2026-11-05
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-05** — [Phase 195](feature_task/phase_195.md)<!--r426847738983--> 를 열고 닫았다 — 시범 되먹임 3차의 정본 문안(결정 기록의 경계 · 코드가 어기는 정한 규칙 · 설계 밖 규칙 · 표지째 승인 · 첫 옮김). 판은 조율형 [`sdd_pilot_feedback_round3`](../../../Works/sdd_pilot_feedback_round3/work_plan.md)<!--r581857844157--> 의 Phase D 에서 올린다(Claude Opus 5.5).
 
 - **2026-11-04 (6차)** — [Phase 194](feature_task/phase_194.md)<!--r723005799942--> 을 열고 닫았다 — 판 `v8.281`: 시범 되먹임 2차(꼴이 아니라 거름이 가른다 · «하지 않는 것» 과 결정 기록 · 거름 1 의 자리 · 숨은 미정 · 섞임의 몫 · 먼저 쓴 설계의 첫 옮김 · 설계 `source:`) · 이행표 «이행 있음 — 작다 · 안 하면 울 것은 없다».
 

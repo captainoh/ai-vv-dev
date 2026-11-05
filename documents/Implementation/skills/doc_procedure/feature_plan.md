@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-05
+updated: 2026-11-06
 status: draft
 tag: t682138365086
 source:
@@ -155,6 +155,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-06** — [Phase 241](feature_task/phase_241.md)<!--r677058652344--> 을 열고 닫았다 — 규격 재료 손질: 사례집 1.3절 · `doc-sdd` §12 두 곳 · `doc-coordinate` 함정 22 · 23 · `doc-edition` 걸음 7 한 줄. 규칙 문장은 되먹임 4차로 미뤘다. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
 
 - **2026-11-05 (2차)** — [Phase 240](feature_task/phase_240.md)<!--r546308282908--> 을 열고 닫았다 — 작업자 AI 세션의 이름 꼴을 `doc-coordinate` §4 에 · 약자 값은 `references/worker_names.md` 로(출처 목록에 더했다) · 함정 21. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
 

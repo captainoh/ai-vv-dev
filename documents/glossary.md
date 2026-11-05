@@ -1,6 +1,6 @@
 ---
 type: glossary
-updated: 2026-11-05
+updated: 2026-11-06
 status: reviewed
 tag: t181968203246
 ---
@@ -139,10 +139,13 @@ tag: t181968203246
 | **한 번 상한** | 읽기 도구가 한 번에 돌려주는 분량의 끝(25,000 토큰 · 2026-10-29 실측). 넘으면 나눠 읽게 되어 앞에서 읽은 것을 뒤에서 놓친다 | [배포 설계 나누기 결과 보고](Works/sdd_deploy_split/walkthrough.md)<!--r148344382419--> |
 | **결정 받기** | 사람이 정할 것을 파일을 옮기기 «전» 에 한 번에 묻는 단계 — 작업 뒤에는 예측 못 한 차이만 묻는다 | skill `doc-split` 차례 4 |
 | **분모 축소** | 파일이 작아져, 내용은 같은데 비율 경고(볼드 밀도 · 긴 줄)가 새로 뜨는 현상 | [SDD 둘 나누기](Works/sdd_ds_tt_split/walkthrough.md)<!--r671011575267--> |
+| **규격 재료 · 되먹임 판** | 따르는 저장소의 개편 회차가 규격에 돌려 보내는 사례와 물음 · 그중 규칙 문장을 받아 올리는 판 — 사례와 절차는 판 없이 사례집 · skill 로 먼저 받을 수 있다 | [doc_procedure Phase 241](Implementation/skills/doc_procedure/feature_task/phase_241.md)<!--r677058652344--> |
 
 ---
 
 ## 변경이력
+
+- **2026-11-06** — 판단 어휘 절에 한 행 — «규격 재료 · 되먹임 판». 경위: [doc_procedure Phase 241](Implementation/skills/doc_procedure/feature_task/phase_241.md)<!--r677058652344-->.
 
 - **2026-11-05** — 다중 CLI 운용 절에 한 행 — «저장소 약자 · 짧은 이름»(작업자 AI 세션의 이름 꼴). 경위: [doc_procedure Phase 240](Implementation/skills/doc_procedure/feature_task/phase_240.md)<!--r546308282908-->.
 

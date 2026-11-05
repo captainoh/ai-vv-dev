@@ -151,13 +151,13 @@
     "skills/doc-seed/SKILL.md": "bcfb6fa1a4729c7fe4dde8510c5d921b687833651381fdd3a4dde67172429388",
     "skills/doc-ocd/SKILL.md": "9e21ec7d4699cad9cf92c420e79b657dc6d7f711df38b23881972721c0b20561",
     "skills/doc-syrs/SKILL.md": "59ad8e678fd2a02cc6522d64162121f1d82a258af1ba77e52a4a0559cd87defe",
-    "skills/doc-sdd/SKILL.md": "c70a75f42c42ff1d83e1ae10fb075c6480b11c74a2ec591cd5827be8cec5aa1f",
+    "skills/doc-sdd/SKILL.md": "a4fba554a01712716ee34f4b172695aaf7d3f14e8cecb090e5605f5dacdbb494",
     "skills/doc-impl/SKILL.md": "822e979abe7d0ce4752d50f0998826f1fbfa38b79c5f269f733303c2f90c18e3",
-    "skills/doc-edition/SKILL.md": "a3955864f50559367aa5222c0c8644d5c93f9766df501e1bc4f63c2d6e672a99",
+    "skills/doc-edition/SKILL.md": "90f971eca27bf2c7da202386a27a3ee242243854da355e8e777cbd7a60838f8f",
     "skills/doc-adopt/SKILL.md": "5c3b284cedbb0ceeae584133f42aa9c878fa323ee7966ca12935caa90b0561eb",
     "skills/doc-language/SKILL.md": "345fdae33f996d4ddbcfd0619036eb8c993d2e0e519c60331113bd5263eb3aab",
     "skills/doc-split/": "784ca15cbc69ee32ae44093fe41c42e3f6324c042a53ebde1ecc913303bce5db",
-    "skills/doc-coordinate/SKILL.md": "22fde9091e6daf013d9a340bed69fe9e2f132aefc768b10cac7545dbb32f588c",
+    "skills/doc-coordinate/SKILL.md": "f53911987a47114a94a5904c521ac814c3cf14971678932e88bb6d1b23de89a9",
     "skills/doc-coordinate/references/handover.md": "e91f181d88dc105eb9ed77388fbba12a8f25d90727c5b254b482e5911d20ac6d",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381"
   },
@@ -284,7 +284,7 @@
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "641133706b974c3690122579b29fad97329c2100f69f5a09728196a374f87ba2",
+    "skills/": "cc3809f2007fbf0bb2c1b15ba38653f00e47d01c5a94d43721e3e916dc52cf6e",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "documents/Guide/workflow.md": "2eb25927f7766de99703feb5ba3479796712e097e3a1d4ce88134dce2ae4c95b",
     "documents/Analysis/skill_layer_survey.md": "ad990ed43233d247294ab4cabc6a49e0f798adb7082caa40f19005628288bdcb"

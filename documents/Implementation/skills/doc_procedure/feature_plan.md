@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-04
+updated: 2026-11-05
 status: draft
 tag: t682138365086
 source:
@@ -154,6 +154,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-05** — [Phase 239](feature_task/phase_239.md)<!--r876679045752--> 를 열고 닫았다 — 시범 되먹임 3차를 skill 에: `doc-sdd` 맞대기 · 설계 안 문장 · 어긋남 줄 · 판정 사례 스물다섯 · `doc-coordinate` 표면 결과를 읽는 법 · 함정 다섯 · `doc-work` 생성기 차례 · 대기열 셋(Claude Opus 5.5).
 
 - **2026-11-04 (3차)** — [Phase 238](feature_task/phase_238.md)<!--r708802606224--> 을 열고 닫았다 — 시범 되먹임 2차를 skill 에: `doc-sdd` 규범 확인 회차의 규칙 단위 판정 · 결정 기록을 찾는 자리 · 옮기기 전 뽑기 · 섞임의 정한 몫 · 미정 몫 · 첫 옮김 표 · 판정 사례 열여덟 · `doc-work` §1.8 두 줄 · `doc-coordinate` 함정 15 · 대기열 `Q-367` 신설. 설계 항목을 이행하지 않는다 — `implements` 그대로. 판은 조율형 `sdd_pilot_feedback_round2` Phase D 에서 올린다.
 

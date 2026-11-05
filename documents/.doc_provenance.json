@@ -309,8 +309,8 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "0cc987ac6962341221e5b8e35f9a8a0c843ea0eec44865cc78d6db20efaa81c4",
-    "documents/documentation_system/041_chain.md": "874fb7c8eccb2213987cbf86c02a161b09840f0dce8e88bee7a562578015ae3a",
-    "documents/documentation_system/042_non_chain.md": "2545d17ca2f1f5553db0afd5c76594f81034e936b533c77988573d1a3e3ba35f",
+    "documents/documentation_system/041_chain.md": "927f400eb542563955f8946d723207f07c6ca8135f0943c8920121108e7275cf",
+    "documents/documentation_system/042_non_chain.md": "9d63da561efeeafd2d8fd2c2ac4e3b6a6b10f6f2d93148d9949b0915424bc6e1",
     "documents/documentation_system/050_format.md": "347b10fff5718789256417985469daa127e8c4ebb6799ab35015b647bd309da7"
   },
   "documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md": {
@@ -358,7 +358,7 @@
     "scripts/seed_docs.py": "70a4e9e01be7a4467d1583d8dbb108b8e2b0db342af601e870a49d2838f45cb9"
   },
   "documents/SDD/040_SDD_documentation_system/033_absorb.md": {
-    "documents/documentation_system/042_non_chain.md": "2545d17ca2f1f5553db0afd5c76594f81034e936b533c77988573d1a3e3ba35f"
+    "documents/documentation_system/042_non_chain.md": "9d63da561efeeafd2d8fd2c2ac4e3b6a6b10f6f2d93148d9949b0915424bc6e1"
   },
   "documents/SDD/040_SDD_documentation_system/034_generated.md": {
     "scripts/gen_common.py": "9361b333b7a4baf524ee59be7b9a6ea3f93e26627794335e2cf62ff402ec0b5b"

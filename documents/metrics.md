@@ -1,6 +1,6 @@
 ---
 type: metrics
-updated: 2026-11-04
+updated: 2026-11-05
 status: reviewed
 tag: t936065561637
 generated_by: scripts/gen_undecided.py
@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 0건** (기준일 2026-11-04)
+**미정 0건** (기준일 2026-11-05)
 
 ## 용어 요약표
 

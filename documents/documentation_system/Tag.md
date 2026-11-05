@@ -2260,7 +2260,7 @@ tag: t185390181258
 | phase_194 | `238977784240` |  |  | 수동 | [phase_194.md](../Implementation/skills/doc_procedure/feature_task/phase_194.md) | (파일) | 3 |
 | phase_194 | `569324972220` |  |  | 수동 | [phase_194.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_194.md) | (파일) | 2 |
 | phase_194 | `723005799942` |  |  | 수동 | [phase_194.md](../Implementation/documentation_system/doc_rules/feature_task/phase_194.md) | (파일) | 5 |
-| phase_195 | `426847738983` |  |  | 수동 | [phase_195.md](../Implementation/documentation_system/doc_rules/feature_task/phase_195.md) | (파일) | 6 |
+| phase_195 | `426847738983` |  |  | 수동 | [phase_195.md](../Implementation/documentation_system/doc_rules/feature_task/phase_195.md) | (파일) | 7 |
 | phase_195 | `520607263602` |  |  | 수동 | [phase_195.md](../Implementation/skills/doc_procedure/feature_task/phase_195.md) | (파일) | 4 |
 | phase_195 | `900513797764` |  |  | 수동 | [phase_195.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md) | (파일) | 2 |
 | phase_196 | `590792666355` |  |  | 수동 | [phase_196.md](../Implementation/skills/doc_procedure/feature_task/phase_196.md) | (파일) | 2 |

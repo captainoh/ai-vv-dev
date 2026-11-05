@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 665 | 2026-11-05 | [작업자 AI 세션의 이름 꼴을 정해 `doc-coordinate` 에 적었다](completed_661_690/entry_2026-11-05_worker_session_names.md)<!--r492097092069--> | — |
 | 664 | 2026-11-05 | [시범 되먹임 3차(남은 개편 셋)를 규격 · skill 에 들이고 판 `v8.282` 로 올렸다](completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md)<!--r572030488985--> | — |
 | 663 | 2026-11-04 | [거름 1 의 자리를 정했다 — 코드 읽기에서 나온 그날의 값은 박제 지도 · 결정의 까닭인 실측은 «근거» 한 줄](completed_661_690/entry_2026-11-04_q361_gate1_place.md)<!--r980430883604--> | — |
 | 662 | 2026-11-04 | [시범 되먹임 2차(`triangle_game` 시범 전체 · `cloudflare_proj` 계획)를 규격 · skill 에 들이고 판 `v8.281` 로 올렸다](completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md)<!--r424640960253--> | — |

@@ -21,6 +21,7 @@ source:
   - skills/doc-split/
   - skills/doc-coordinate/SKILL.md
   - skills/doc-coordinate/references/handover.md
+  - skills/doc-coordinate/references/worker_names.md
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
              DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10]
 ---
@@ -154,6 +155,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-05 (2차)** — [Phase 240](feature_task/phase_240.md)<!--r546308282908--> 을 열고 닫았다 — 작업자 AI 세션의 이름 꼴을 `doc-coordinate` §4 에 · 약자 값은 `references/worker_names.md` 로(출처 목록에 더했다) · 함정 21. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
 
 - **2026-11-05** — [Phase 239](feature_task/phase_239.md)<!--r876679045752--> 를 열고 닫았다 — 시범 되먹임 3차를 skill 에: `doc-sdd` 맞대기 · 설계 안 문장 · 어긋남 줄 · 판정 사례 스물다섯 · `doc-coordinate` 표면 결과를 읽는 법 · 함정 다섯 · `doc-work` 생성기 차례 · 대기열 셋(Claude Opus 5.5).
 

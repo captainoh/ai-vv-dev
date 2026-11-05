@@ -13,7 +13,7 @@ tag: t507923697967
 | **대상** | [SDD칸갈래]<!--r215725026362-->(결정 기록 · `(추정)` · 어긋남 · 거름 1) · [SDD미정]<!--r601549541654-->(표지 두 벌 · 표지 밖 문장 · 판정 물음 1) · [박제지도]<!--r519830492315-->(폴더 이름 · 첫 옮김) · [frontmatter]<!--r703342184161-->(`SDD` `source:`) · 용어집 · skill `doc-sdd` · `doc-work` · `doc-coordinate` |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | 조율형 [`sdd_pilot_feedback_round3`](../../Works/sdd_pilot_feedback_round3/work_plan.md)<!--r581857844157--> · 대기열 [Q-368]<!--r572030488985--> · `cloudflare_proj` · `md_to_video` · `triangle_game` 의 2026-11-05 회차가 낸 갈린 사례 · 사용자 결정(2026-11-05 *«권고대로»* 두 번 — 계획 승인 · 정본 문안) |
+| **경위** | 조율형 [`sdd_pilot_feedback_round3`](../../Works/sdd_pilot_feedback_round3/work_plan.md)<!--r581857844157--> · 대기열 [Q-368](../../Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md)<!--r572030488985--> · `cloudflare_proj` · `md_to_video` · `triangle_game` 의 2026-11-05 회차가 낸 갈린 사례 · 사용자 결정(2026-11-05 *«권고대로»* 두 번 — 계획 승인 · 정본 문안) |
 
 ## 왜 올리나
 

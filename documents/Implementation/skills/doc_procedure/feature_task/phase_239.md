@@ -11,7 +11,7 @@ tag: t876679045752
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 회차 [Phase 238](phase_238.md)<!--r708802606224--> |
-| **경위** | 조율형 [`sdd_pilot_feedback_round3`](../../../../Works/sdd_pilot_feedback_round3/work_plan.md)<!--r581857844157--> Phase C — 대기열 [Q-368]<!--r572030488985--> · 계획서 10절 결정 2 · 3 · 4 · 5 · 6 · 7 · 8 · 12(사용자 결정 *«권고대로»* · 멈춤 2 의 손질까지 *«권고대로»*) |
+| **경위** | 조율형 [`sdd_pilot_feedback_round3`](../../../../Works/sdd_pilot_feedback_round3/work_plan.md)<!--r581857844157--> Phase C — 대기열 [Q-368](../../../../Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md)<!--r572030488985--> · 계획서 10절 결정 2 · 3 · 4 · 5 · 6 · 7 · 8 · 12(사용자 결정 *«권고대로»* · 멈춤 2 의 손질까지 *«권고대로»*) |
 | **관련 요구** | [SR-36]<!--r819939602229--> — 되풀이되는 절차를 skill 로 제공한다. 요구를 넓히지 않는다 — 정본(`doc_rules` Phase 195)이 정한 것을 skill 의 차례로 받는다 |
 | **변경 대상** | `skills/doc-sdd/SKILL.md`(§9 «사람만 잡는 자리» 두 줄 · 그 아래 두 줄 · §11 차례 5 · 7 · 첫 옮김 표 · §12 차례 1 ~ 6 · 맞대기 표 · «미정을 정하면») · `skills/doc-sdd/references/normative_cases.md`(1.2절) · `skills/doc-coordinate/SKILL.md`(§3 · §5 · §6 · §8 · 함정 16 ~ 20) · `skills/doc-coordinate/references/handover.md`(사람 점검표) · `skills/doc-work/SKILL.md`(§1.7 · §1.8 · §2.3) · `documents/Project_Task.md`(`Q-369` · `Q-370` · `Q-371` 신설 · `Q-363` · `Q-367` 칸) |
 | **상태** | **닫았다**(2026-11-05) — 판 올리지 않음(조율형 Phase D) · 사슬 문서 변경 없음 |

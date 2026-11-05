@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-05
-status: draft
+status: closed
 tag: t581857844157
 ---
 
@@ -11,7 +11,7 @@ tag: t581857844157
 | 항목 | 내용 |
 |------|------|
 | **변경 대상** | 규격 — `041_chain.md` 칸 갈래 기준<!--r215725026362--> · «미정» 자리<!--r601549541654--> · `042_non_chain.md` §4.11.1<!--r519830492315--> 첫 옮김 · `050_format.md` §5.2<!--r703342184161--> · `980_glossary.md`<!--r702221710856-->.<br>skill — `doc-sdd` §11<!--r150458838445--> · §12<!--r921271937714--> · 판정 사례집 · `doc-coordinate` §3<!--r685641054517--> · §6<!--r261081563959--> · 함정 표 · handover 점검표 · `doc-work` §1.7<!--r155400701074--> · §1.8<!--r408603174538--> · §2.3<!--r546520212205-->.<br>검사기 · 생성기 · 표면 물음 — **없다**(10절 결정 5 · 9).<br>사슬 — 판정은 Phase A(권고대로면 열지 않는다) |
-| **대기열** | [Q-368]<!--r572030488985--> |
+| **대기열** | [Q-368](../../Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md)<!--r572030488985--> |
 | **결정 근거** | `cloudflare_proj` · `md_to_video` · `triangle_game` 의 작업 문서(2절) — 이 저장소 밖이라 읽기만 했다 |
 | **조율** | 조율형([체계 §4.8.8]<!--r135776853986-->) — 조율표는 6절. 몫이 `doc_rules` · `doc_procedure` · 여기(사슬 판정 · 판)로 갈린다. 선례 [`sdd_pilot_feedback_round2`](../sdd_pilot_feedback_round2/work_plan.md)<!--r656661624585--> |
 | **조정** | 조정자 AI 세션 하나 · 저장소별 작업자 AI 세션([다중세션운용]<!--r507203020869-->) — 조정 기록은 [진척](work_task.md)<!--r637781731401--> 이 갖는다 |
@@ -47,7 +47,7 @@ tag: t581857844157
 | `cloudflare_proj` | 마감 보고 4절 · 판정표 6절 · `walkthrough` | 사례 `P5` ~ `P11` · 그 밖 아홉 |
 | `md_to_video` | 마감 보고 5절 · 판정표 5절 · 계획 11절 · `walkthrough` | 물음 `R1` ~ `R5` · 사례 `F1` ~ `F21` · 그 밖 `G1` ~ `G11` |
 | `triangle_game` | 마감 보고 5절 · `sdd_undecided_cleanup` 의 `walkthrough` 6절 · `bundles.md` | 재료 열아홉 |
-| 조정 쪽 | [Q-368]<!--r572030488985--> 칸 (가) ~ (아) · 조정자의 묶음 | 저장소 문서에 없는 판단 — 사람의 원문이 아니다 |
+| 조정 쪽 | 등록 때 칸의 (가) ~ (아)(닫으며 [664차](../../Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md)<!--r572030488985--> 로 옮겼다) · 조정자의 묶음 | 저장소 문서에 없는 판단 — 사람의 원문이 아니다 |
 
 사례 번호는 그 저장소의 것이다.
 `triangle_game` 의 열아홉은 이 문서에서 `T1` ~ `T19` 로 부른다(그쪽 표의 차례).
@@ -212,10 +212,10 @@ tag: t581857844157
 | — | **멈춤 1 — 계획 승인** · 10절의 결정 — 2026-11-05 풀렸다 ✅ | — |
 | A | 사슬 판정 — «열지 않는다» 로 닫았다 ✅ | 여기 |
 | B | 정본 문안 — 5.2절 ✅ | [`doc_rules` Phase 195](../../Implementation/documentation_system/doc_rules/feature_task/phase_195.md)<!--r426847738983--> |
-| — | **멈춤 2 — 정본 문안 검토**(결정 11) · 커밋 · push 한 채 멈춘다 | — |
-| C | skill · 사례집 · 대기열 — 5.3절 | `doc_procedure` Phase |
-| D | 판 `v8.282` — 이행표 칸 | `doc_rules` Phase |
-| E | 배포 · `check_all` · 마감 | 여기 · [결과 보고](walkthrough.md)<!--r123435224887--> |
+| — | **멈춤 2 — 정본 문안 검토**(결정 11) · 커밋 · push 한 채 멈춘다 — 2026-11-05 풀렸다(손질 여섯) ✅ | — |
+| C | skill · 사례집 · 대기열 — 5.3절 ✅ | [`doc_procedure` Phase 239](../../Implementation/skills/doc_procedure/feature_task/phase_239.md)<!--r876679045752--> |
+| D | 판 `v8.282` — 이행표 칸 ✅ | [`doc_rules` Phase 196](../../Implementation/documentation_system/doc_rules/feature_task/phase_196.md)<!--r894364036858--> |
+| E | 배포 · `check_all` · 마감 ✅ | 여기 · [결과 보고](walkthrough.md)<!--r123435224887--> |
 | — | **멈춤 3 — 판 올림 보고** — 조정자 AI 세션이 따라가기와 뒤의 둘을 정한다 | — |
 | F | 따르는 저장소의 판 따라가기 · `Q-379` · 이 저장소 [Q-358]<!--r841236715084--> | 그 저장소들 · 그 항목 |
 
@@ -368,6 +368,8 @@ tag: t581857844157
 손질 여섯의 맞대기는 [doc_rules Phase 195](../../Implementation/documentation_system/doc_rules/feature_task/phase_195.md)<!--r426847738983--> 가 갖는다.
 
 ## 변경이력
+
+- **2026-11-05 (4차)** — 마감 — 6절 조율표 C ~ E 를 끝남으로 · `status: closed`(Claude Opus 5.5). 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r123435224887--> 4절이 갖는다.
 
 - **2026-11-05 (3차)** — 멈춤 2 풀림 — 10.3절 · 7절 `triangle_game` 행 · 이행표 칸의 안 (마) · (바)(Claude Opus 5.5).
 

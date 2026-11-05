@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-04
+updated: 2026-11-05
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-05 | `v8.282` | [시범 되먹임 3차 — 결정 기록의 경계 · 코드가 어기는 정한 규칙 · 설계 밖 규칙 · 표지째 승인 · 맞대기 · 첫 옮김의 꼴](Changelog/change_log_2026-11-05_v8.282_sdd_pilot_feedback_round3.md)<!--r507923697967--> | [SDD칸갈래]<!--r215725026362-->(결정 기록 · `(추정)` · 어긋남 · 거름 1) · [SDD미정]<!--r601549541654-->(표지 두 벌 · 표지 밖 문장 · 판정 물음 1) · [박제지도]<!--r519830492315-->(폴더 이름 · 첫 옮김) · [frontmatter]<!--r703342184161-->(`SDD` `source:`) · 용어집 · skill `doc-sdd` · `doc-work` · `doc-coordinate` |
 | 2026-11-04 | `v8.281` | [시범 되먹임 2차 — 꼴이 아니라 거름이 가른다 · «하지 않는 것» 과 «결정 기록» · 거름 1 의 자리 · 숨은 미정 · 섞임의 몫 · 먼저 쓴 설계의 첫 옮김 · 설계 `source:`](Changelog/change_log_2026-11-04_v8.281_sdd_pilot_feedback_round2.md)<!--r440190593020--> | [SDD본문]<!--r210782629101-->(«데이터 소유» · «주요 결정») · [SDD칸갈래]<!--r215725026362-->(«하지 않는 것» · 결정 기록 · 거름 1 · `(추정)`) · [SDD미정]<!--r601549541654-->(숨은 미정 · 판정 물음) · [박제지도]<!--r519830492315-->(첫 옮김) · [frontmatter]<!--r703342184161-->(`SDD` `source:`) · 용어집 · skill `doc-sdd` · `doc-work` · `doc-coordinate` |
 | 2026-11-04 | `v8.280` | [시범 되먹임 — «(추정)» 표지 · «확인할 자리» 목록 · 확인표의 «섞임» · 지도 색인의 미커밋 셈 · 따라가기 전 저장소를 울리지 않는 대조](Changelog/change_log_2026-11-04_v8.280_sdd_pilot_feedback.md)<!--r238111859787--> | [SDD본문]<!--r210782629101-->(«확인할 자리» 꼴) · [SDD칸갈래]<!--r215725026362-->(«(추정)» 표지) · [박제지도]<!--r519830492315-->(색인의 셈 · 씨앗) · `templates.md` 「SDD_sub」 · 용어집 · 설계 [DD-DS-29]<!--r149924754519--> · [DD-DS-33]<!--r441646677868--> · [DD-DS-34]<!--r852962784319--> · 도구 `gen_common.py` · `gen_undecided.py` · `gen_code_map_index.py` · skill `doc-sdd` · `doc-work` · `doc-coordinate` |
 | 2026-11-04 | `v8.279` | [SDD 는 «규범» 만 담는다 — 서술은 박제 지도로, 정하지 않은 것은 «미정» 으로](Changelog/change_log_2026-11-04_v8.279_sdd_normative_only.md)<!--r830859075823--> | [SDD본문]<!--r210782629101-->(판정선 · 칸 · 판정 물음 · 개편 차례) · [SDD칸갈래]<!--r215725026362-->(기준) · [SDD미정]<!--r601549541654-->(신설) · [박제지도]<!--r519830492315-->(신설) · [제3자기술]<!--r724535839762--> SDD 행 · [frontmatter]<!--r703342184161-->(`source:` 의 뜻 · 새 필드 `basis_commit` · `covers` · 새 type `code_map_index`) · [미정목록]<!--r708907531025-->(신설) · `templates.md` 「SDD_Top」·「SDD_sub」·「Analysis」 · 용어집 · 검사기(`F3` · type) · 생성기 둘 · `check_all` 17 · 18 · skill `doc-sdd` · `doc-syrs` · `doc-place` · `doc-work` · `doc-verify` |

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import shutil
 import subprocess
 import sys
 import unittest
@@ -240,6 +241,153 @@ class Idempotent(Base):
             rc, out = self.run_gen(root, check=True)
             self.assertEqual(rc, 1)
             self.assertIn("어긋난다", out)
+
+
+class ModuleRoot(Base):
+    """2026-11-05 `triangle_game` 측정 — 수는 품은 쪽이 세어 커밋하고, 단독 저장소는 그 기준 커밋을 모른다."""
+
+    @contextlib.contextmanager
+    def both(self):
+        """`(품은 저장소의 module 루트, 단독 저장소)` — 같은 파일 · 이력은 따로(subtree split 처럼)."""
+        with TemporaryDirectory() as td:
+            parent, alone = Path(td) / "parent", Path(td) / "alone"
+            root = parent / "backend"
+            (root / "lib").mkdir(parents=True)
+            (root / "lib" / "a.dart").write_bytes(b"v1\n")
+            (root / "lib" / "b.dart").write_bytes(b"v1\n")
+            cm = root / "documents" / "Analysis" / "code_map"
+            (cm / "030_config").mkdir(parents=True)
+            (cm / "README.md").write_bytes(SEED.encode("utf-8"))
+            self._init(parent)
+            basis = _git(parent, "rev-parse", "HEAD")
+            self.write_map(root, "flow", "2026-11-02", basis, ["lib/a.dart"])
+            self.run_gen(root)
+            _git(parent, "add", "-A")
+            _git(parent, "commit", "-qm", "map and index")
+            shutil.copytree(root, alone)
+            self._init(alone)
+            yield root, alone, basis
+
+    def _init(self, repo: Path) -> None:
+        _git(repo, "init", "-q")
+        _git(repo, "config", "user.email", "t@t")
+        _git(repo, "config", "user.name", "t")
+        _git(repo, "add", "-A")
+        _git(repo, "commit", "-qm", "code")
+
+    def readme(self, root: Path) -> Path:
+        return root / "documents" / "Analysis" / "code_map" / "README.md"
+
+    def test_alone_check_passes_on_count_from_parent(self):
+        """고치기 전에는 여기서 exit 1 이었다 — 단독이 세면 «알 수 없음» 이라 품은 쪽의 0 과 어긋났다."""
+        with self.both() as (_, alone, basis):
+            self.assertIn(f"`{basis[:8]}` | 0 |", self.index(alone))
+            rc, out = self.run_gen(alone, check=True)
+            self.assertEqual(rc, 0, out)
+            self.assertIn("(keep)", out)
+            self.assertIn("030_config/flow_2026-11-02.md", out)
+
+    def test_alone_run_does_not_touch_the_file(self):
+        """`--check` 없이 돌려도 품은 쪽이 센 수를 덮어쓰지 않는다 — 생성기 차례가 단독에도 돈다."""
+        with self.both() as (_, alone, _basis):
+            before = self.readme(alone).read_bytes()
+            rc, _ = self.run_gen(alone)
+            self.assertEqual(rc, 0)
+            self.assertEqual(self.readme(alone).read_bytes(), before)
+            self.assertEqual(_git(alone, "status", "--short"), "")
+
+    def test_parent_still_rings_when_count_moves(self):
+        """음성 — 품은 쪽은 기준 커밋을 알아 다시 센다. 수가 달라지면 운다."""
+        with self.both() as (root, _, basis):
+            (root / "lib" / "a.dart").write_bytes(b"v2\n")
+            rc, out = self.run_gen(root, check=True)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("어긋난다", out)
+            self.run_gen(root)
+            self.assertIn(f"`{basis[:8]}` | 1 |", self.index(root))
+
+    def test_parent_rings_on_unknown_written_by_alone(self):
+        """옛 생성기가 단독에서 쓴 «알 수 없음» 이 돌아오면 품은 쪽이 울고 다시 센다."""
+        with self.both() as (root, _, basis):
+            p = self.readme(root)
+            p.write_bytes(p.read_bytes().replace(f"`{basis[:8]}` | 0 |".encode(),
+                                                 f"`{basis[:8]}` | {G.UNKNOWN} |".encode()))
+            rc, out = self.run_gen(root, check=True)
+            self.assertEqual(rc, 1, out)
+
+    def test_parent_rings_on_hand_edited_count(self):
+        """단독은 수를 재지 못한다 — 손댄 수는 품은 쪽으로 돌아왔을 때 운다."""
+        with self.both() as (root, _, basis):
+            p = self.readme(root)
+            p.write_bytes(p.read_bytes().replace(f"`{basis[:8]}` | 0 |".encode(),
+                                                 f"`{basis[:8]}` | 9 |".encode()))
+            rc, out = self.run_gen(root, check=True)
+            self.assertEqual(rc, 1, out)
+
+    def test_alone_new_row_is_unknown_not_zero(self):
+        """새 행에는 둘 수가 없다 — «알 수 없음» 이고, 그 행을 짓기 전의 대조는 운다."""
+        with self.both() as (_, alone, basis):
+            self.write_map(alone, "other", "2026-11-03", basis, ["lib/b.dart"])
+            rc, out = self.run_gen(alone, check=True)
+            self.assertEqual(rc, 1, out)
+            self.run_gen(alone)
+            idx = self.index(alone)
+            self.assertIn(f"[other](030_config/other_2026-11-03.md) | 2026-11-03 | 0 | `{basis[:8]}` | {G.UNKNOWN} |", idx)
+            self.assertIn(f"[flow](030_config/flow_2026-11-02.md) | 2026-11-02 | 0 | `{basis[:8]}` | 0 |", idx)
+
+    def test_alone_changed_basis_is_not_kept(self):
+        """기준 커밋 칸이 달라지면 다른 행이다 — 옛 수를 물려받지 않는다."""
+        with self.both() as (_, alone, _basis):
+            self.write_map(alone, "flow", "2026-11-02", "deadbeef", ["lib/a.dart"])
+            self.run_gen(alone)
+            self.assertIn(f"`deadbeef` | {G.UNKNOWN} |", self.index(alone))
+
+    def test_alone_empty_covers_is_not_kept(self):
+        """«세지 못한다» 의 까닭이 기준 커밋이 아니면 둘 근거가 없다 — `covers` 를 비우면 운다."""
+        with self.both() as (_, alone, basis):
+            self.write_map(alone, "flow", "2026-11-02", basis, [])
+            rc, out = self.run_gen(alone, check=True)
+            self.assertEqual(rc, 1, out)
+            self.run_gen(alone)
+            self.assertIn(f"`{basis[:8]}` | {G.UNKNOWN} |", self.index(alone))
+
+    def test_alone_known_row_in_same_table_still_rings(self):
+        """둘 수 있는 것은 모르는 행뿐이다 — 단독이 아는 기준 커밋의 행은 한 표 안에서도 운다."""
+        with self.both() as (_, alone, _basis):
+            head = _git(alone, "rev-parse", "HEAD")
+            self.write_map(alone, "own", "2026-11-03", head, ["lib/b.dart"])
+            self.run_gen(alone)
+            _git(alone, "add", "-A")
+            _git(alone, "commit", "-qm", "own map")
+            (alone / "lib" / "b.dart").write_bytes(b"v2\n")
+            rc, out = self.run_gen(alone, check=True)
+            self.assertEqual(rc, 1, out)
+            self.run_gen(alone)
+            idx = self.index(alone)
+            self.assertIn(f"`{head[:8]}` | 1 |", idx)
+            self.assertIn("[flow](030_config/flow_2026-11-02.md) | 2026-11-02 | 0 |", idx)
+
+    def test_written_unknown_stays_unknown_alone(self):
+        """적힌 «알 수 없음» 은 수가 아니다 — 그대로 «알 수 없음» 이고 표가 흔들리지 않는다."""
+        with self.both() as (_, alone, basis):
+            p = self.readme(alone)
+            p.write_bytes(p.read_bytes().replace(f"`{basis[:8]}` | 0 |".encode(),
+                                                 f"`{basis[:8]}` | {G.UNKNOWN} |".encode()))
+            rc, out = self.run_gen(alone, check=True)
+            self.assertEqual(rc, 0, out)
+            self.assertNotIn("(keep)", out)
+
+
+class WrittenCounts(unittest.TestCase):
+
+    def test_rows_and_cells(self):
+        cur = ("머리\n\n" + G.TABLE_HEAD
+               + "| `u` | [a](u/a.md) | 2026-11-02 | 0 | `aaaaaaaa` | 3 |\n"
+               + f"| `u` | [b](u/b.md) | 2026-11-02 | 0 | `bbbbbbbb` | {G.UNKNOWN} |\n"
+               + "\n| 다른 표 | 7 |\n")
+        self.assertEqual(G.written_counts(cur),
+                         {"| `u` | [a](u/a.md) | 2026-11-02 | 0 | `aaaaaaaa` | ": "3"})
+        self.assertEqual(G.written_counts("표 없음\n"), {})
 
 
 class FrontmatterValue(unittest.TestCase):

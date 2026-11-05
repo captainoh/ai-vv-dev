@@ -7,7 +7,11 @@
 무엇을 세나
   지도마다 «읽은 시점(`basis_commit`) 뒤로 그 지도가 읽은 코드 파일(`covers`) 가운데 몇 개가 바뀌었나».
   🔴 지도를 고치지 않는다 — 지도는 박제다. 낡음은 «짚는» 것이 아니라 «센다».
-  🔴 `basis_commit` 을 이력에서 못 찾으면 «알 수 없음» 이다 — 0 은 «지금 코드와 같다» 로 읽힌다.
+  🔴 `basis_commit` 을 이력에서 못 찾으면 이 저장소는 그 행을 세지 못한다 — 0 은 «지금 코드와 같다» 로 읽힌다.
+     표에 앞 칸이 글자까지 같은 행의 «수» 가 이미 있으면 그 수를 그대로 두고 알린다. 없으면 «알 수 없음» 이다.
+     지우지 않는 까닭 — 그 수는 기준 커밋을 아는 곳이 센 사실이다. module 의 단독 저장소는 품은 쪽 커밋을
+     모르는데, 지우면 생성기를 돌릴 때마다 표가 바뀌고 되돌려 받은 품은 쪽의 대조가 운다(2026-11-05 측정).
+     품은 쪽은 기준 커밋을 알아 다시 세므로 수가 달라지면 여전히 운다.
   `covers` 에 폴더가 적혔으면 그 아래 바뀐 파일을 센다(git 의 경로 지정이 그렇게 푼다).
   🔴 미커밋 변경도 센다 — `basis_commit` 과 «작업 트리» 를 견주고, 아직 추적하지 않는 새 파일도 든다.
      근거 파일을 고친 변경과 색인을 한 커밋에 담으려고. `basis..HEAD` 만 세면 근거 파일을 처음 고친
@@ -81,16 +85,19 @@ def frontmatter_value(fm: str, key: str) -> list[str]:
     return []
 
 
+def basis_known(repo: Path, basis: str) -> bool:
+    """이 저장소의 이력에 그 기준 커밋이 있나."""
+    ok = subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify", "--quiet",
+                         f"{basis}^{{commit}}"], capture_output=True, text=True)
+    return ok.returncode == 0
+
+
 def changed_count(repo: Path, basis: str, covers: list[str]) -> str:
     """`basis_commit` 뒤에 바뀐 `covers` 파일 수 — 작업 트리의 미커밋 변경 · 추적 전 새 파일도 든다.
 
-    기준 커밋을 못 찾으면 «알 수 없음».
+    세지 못하면(기준 커밋 · `covers` 가 없거나 이력에 없다) «알 수 없음».
     """
-    if not basis or not covers:
-        return UNKNOWN
-    ok = subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify", "--quiet",
-                         f"{basis}^{{commit}}"], capture_output=True, text=True)
-    if ok.returncode != 0:
+    if not basis or not covers or not basis_known(repo, basis):
         return UNKNOWN
     out = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", basis, "--", *covers],
                          capture_output=True, text=True, encoding="utf-8")
@@ -102,8 +109,22 @@ def changed_count(repo: Path, basis: str, covers: list[str]) -> str:
     return str(len(changed))
 
 
-def build(code_map: Path, repo: Path) -> tuple[str, list[str]]:
-    """`(표 본문, 건너뛴 파일)` — Unit · 주제 순. 지도 파일은 읽기만 한다."""
+def written_counts(cur: str) -> dict[str, str]:
+    """이미 적힌 표의 `{마지막 칸 앞까지: 수}` — 수가 아닌 칸(«알 수 없음» 등)은 담지 않는다."""
+    if TABLE_HEAD not in cur:
+        return {}
+    out: dict[str, str] = {}
+    for line in cur.split(TABLE_HEAD, 1)[1].split("\n"):
+        if not line.startswith("|"):
+            break
+        front, sep, count = line.rstrip(" |").rpartition(" | ")
+        if sep and count.isdigit():
+            out[front + sep] = count
+    return out
+
+
+def build(code_map: Path, repo: Path, written: dict[str, str]) -> tuple[str, list[str], list[str]]:
+    """`(표 본문, 건너뛴 파일, 적힌 수를 둔 파일)` — Unit · 주제 순. 지도 파일은 읽기만 한다."""
     groups: dict[tuple[str, str], list[tuple[str, Path]]] = {}
     skipped: list[str] = []
     for unit in sorted(p for p in code_map.iterdir() if p.is_dir()):
@@ -114,6 +135,7 @@ def build(code_map: Path, repo: Path) -> tuple[str, list[str]]:
                 continue
             groups.setdefault((unit.name, m.group("topic")), []).append((m.group("date"), f))
     rows = []
+    kept: list[str] = []
     for (unit, topic), versions in sorted(groups.items()):
         versions.sort()
         date, latest = versions[-1]
@@ -125,9 +147,14 @@ def build(code_map: Path, repo: Path) -> tuple[str, list[str]]:
         key = f"<!--r{t.group(1)}-->" if (t := FM_TAG.search(fm)) else ""
         rel = latest.relative_to(code_map).as_posix()
         shown = f"`{basis[:8]}`" if basis else UNKNOWN
-        rows.append(f"| `{unit}` | [{topic}]({rel}){key} | {date} | {len(versions) - 1} | "
-                    f"{shown} | {changed_count(repo, basis, covers)} |\n")
-    return TABLE_HEAD + "".join(rows), skipped
+        front = f"| `{unit}` | [{topic}]({rel}){key} | {date} | {len(versions) - 1} | {shown} | "
+        if basis and covers and not basis_known(repo, basis) and front in written:
+            count = written[front]
+            kept.append(rel)
+        else:
+            count = changed_count(repo, basis, covers)
+        rows.append(f"{front}{count} |\n")
+    return TABLE_HEAD + "".join(rows), skipped, kept
 
 
 def _doc_roots(root: Path) -> list[Path]:
@@ -169,10 +196,12 @@ def run_root(doc_root: Path, check: bool, top: Path) -> int:
     raw = idx.read_bytes()
     cur = raw.decode("utf-8").replace("\r\n", "\n")
     head, tail = split_seed(cur)
-    table, skipped = build(code_map, doc_root)
+    table, skipped, kept = build(code_map, doc_root, written_counts(cur))
     new = head + table + tail
     for name in skipped:
         print(f"  (skip) 지도 이름이 «<주제>_<YYYY-MM-DD>.md» 꼴이 아니다: {name}", file=sys.stderr)
+    for name in kept:
+        print(f"  (keep) 이 저장소가 기준 커밋을 모른다 — 세지 못해 적힌 수를 둔다: {name}", file=sys.stderr)
     rel = idx.relative_to(top).as_posix() if idx.is_relative_to(top) else idx.as_posix()
     n = table.count("\n") - 2
     if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):

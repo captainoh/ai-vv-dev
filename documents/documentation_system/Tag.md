@@ -2264,7 +2264,7 @@ tag: t185390181258
 | phase_194 | `238977784240` |  |  | 수동 | [phase_194.md](../Implementation/skills/doc_procedure/feature_task/phase_194.md) | (파일) | 3 |
 | phase_194 | `569324972220` |  |  | 수동 | [phase_194.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_194.md) | (파일) | 2 |
 | phase_194 | `723005799942` |  |  | 수동 | [phase_194.md](../Implementation/documentation_system/doc_rules/feature_task/phase_194.md) | (파일) | 5 |
-| phase_195 | `426847738983` |  |  | 수동 | [phase_195.md](../Implementation/documentation_system/doc_rules/feature_task/phase_195.md) | (파일) | 9 |
+| phase_195 | `426847738983` |  |  | 수동 | [phase_195.md](../Implementation/documentation_system/doc_rules/feature_task/phase_195.md) | (파일) | 10 |
 | phase_195 | `520607263602` |  |  | 수동 | [phase_195.md](../Implementation/skills/doc_procedure/feature_task/phase_195.md) | (파일) | 4 |
 | phase_195 | `900513797764` |  |  | 수동 | [phase_195.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_195.md) | (파일) | 2 |
 | phase_196 | `590792666355` |  |  | 수동 | [phase_196.md](../Implementation/skills/doc_procedure/feature_task/phase_196.md) | (파일) | 2 |
@@ -4004,7 +4004,7 @@ tag: t185390181258
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 14 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 163 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 164 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 5 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 8 |

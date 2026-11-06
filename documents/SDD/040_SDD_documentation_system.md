@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-04
+updated: 2026-11-06
 status: reviewed
 entrypoint: directory
 tag: t808011663892
@@ -23,9 +23,8 @@ source:
 | **상위** | [SyRS §1.2](../SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md)<!--r546921900298--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |
 | **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다([체계 §5.2.5]<!--r619387331328--> · [ADR-DS-0014](../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
 | **하위** | [doc_rules계획](../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**([체계 §5.3.1]<!--r813540782699-->) |
-| **산출물** | [`documents/documentation_system/`](../documentation_system/README.md)<!--r788597774391--> — **제자리에 둔다**([SDD_DS §4]<!--r326654873407-->) |
 | **이 파일** | **진입점이다** — `§3` 무리의 본문은 [`040_SDD_documentation_system/`](040_SDD_documentation_system/) 조각들이 갖는다([SDD_DS §6]<!--r835570820475--> 파일 지도) |
-| **작성자** | Claude (Opus 5.5) |
+| **서술 지도** | [`Analysis/code_map/040_documentation_system/`](../Analysis/code_map/040_documentation_system/) — 코드가 지금 하는 일을 그때 읽어 적은 것 · 규범은 이 설계가 정본이다 |
 | **진입점** | [`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |
 
 > [!IMPORTANT]
@@ -135,8 +134,7 @@ source:
 규칙서도 `documents/documentation_system/` 에 그대로 있고
 `Implementation/documentation_system/` 이 *"어떤 순서로 만들어 왔나"* 만 갖는다.
 
-**이유는 배포다** — 규칙서는 **다른 프로젝트가 참조하는 정본**이라,
-이 저장소의 구현 폴더 안으로 들어가면 참조 경로가 구현 세부에 묶인다.
+**이유는 배포다** — 규칙서는 **다른 프로젝트가 참조하는 정본**이므로(추정) — 어기면 참조 경로가 구현 세부에 묶인다(추정).
 
 ## 5. 여기 없는 것
 

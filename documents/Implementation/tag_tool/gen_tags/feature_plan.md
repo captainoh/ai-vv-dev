@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-04
+updated: 2026-11-06
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
@@ -54,14 +54,14 @@ source:
 
 ## 3. 다음에 할 것
 
-**조율형 [`tag_alias_model`](../../../Works/tag_alias_model/work_plan.md)<!--r466326868214--> Phase 11** 이 받는다 —
-표기 마이그레이션과 접두 제거.
-**Phase 7~9 는 끝났다** — 사전 왕복(13) · 별명 생성기(14) · ID 기계 제거와 모드 분리(15).
+**이 Feature 에 열린 Phase 가 없다**(2026-11-06 — 다 닫혔다). 다음 일은 대기열과 사람의 결정이 갖는다.
 
-> **아직 없는 것**: `--auto-anchor`(원문에 닻 심기) · 접두 제거(`PREFIX_REF`·`by_sec`).
-> 뒤엣것은 **표기를 옮긴 뒤**에 지운다 — 지금 지우면 참조 3,090건이 무주공산이 된다.
+**`--auto-anchor`(절 제목에 닻 심기)는 하지 않는 것이다** — 절 닻은 사람 · AI 가 심는다(사용자 2026-11-06 «Q-358 tag_tool 표 — 권고대로» · [DD-TT-04]<!--r525482671308-->).
+**접두 제거는 끝났다** — [Phase 19](feature_task/phase_19.md)<!--r811432933846-->(2026-08-22).
 
 ## 변경이력
+
+- **2026-11-06** — 3 절을 지금 사실로 고쳤다 — 옛 글은 조율형 `tag_alias_model` 의 «Phase 11» 을 다음 일로 · `--auto-anchor` 와 접두 제거를 «아직 없는 것» 으로 적었다. 그 조율형은 2026-08-21 에 닫혔고 접두 제거는 2026-08-22 에 끝났고 `--auto-anchor` 는 2026-11-06 사람의 답으로 하지 않는 것이 되었다(`Q-358` · 조정자 AI 세션의 지시).
 
 - **2026-11-04** — `GENERATED` 에 **`code_map_index`** 를 더했다 — 박제 지도 색인(`Analysis/code_map/README.md`)도 생성기가 통째로 표를 다시 쓰므로 손으로 붙인 열쇠가 다음 실행에 지워진다. 고친 자리는 [doc_checker Phase 269](../../rule_monitoring/doc_checker/feature_task/phase_269.md)<!--r476869953201--> — 조율형 `sdd_normative_restructure` Phase C.
 

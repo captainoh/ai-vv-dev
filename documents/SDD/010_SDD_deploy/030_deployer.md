@@ -118,7 +118,7 @@ source:
 
 ## 8. 전역 폴더 분리
 
-**Antigravity 자산은 CLI 가 관리하는 폴더와 분리된 `plugins/local-skills` 에 놓는다** — 업데이터가 덮지 않게.
+**Antigravity 자산은 CLI 가 관리하는 폴더와 분리된 `plugins/local-skills` 에 놓는다** — 업데이터가 덮지 않게(추정).
 
 ## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다 [범위밖]<!--t957727272078-->
 

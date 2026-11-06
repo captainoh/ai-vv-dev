@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-358]<!--t841236715084--> 이 저장소의 `SDD` 를 «규범» 만 담게 개편한다 | 묶음 3 `tag_tool` 을 반영했다 — 조정자 AI 세션의 확인을 기다린다 · 묶음 4 안 열림 · 범위는 `Q-358 RM 앞` 까지 | [진척](Works/spec_repo_sdd_normative/work_task.md)<!--r308020834862--> |
+| [Q-358]<!--t841236715084--> 이 저장소의 `SDD` 를 «규범» 만 담게 개편한다 | 묶음 4 `documentation_system` 표를 쓴다 — 묶음 3 을 반영했다 · 범위는 `Q-358 RM 앞` 까지 · 그 묶음의 `SDD` 안 고침 | [진척](Works/spec_repo_sdd_normative/work_task.md)<!--r308020834862--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

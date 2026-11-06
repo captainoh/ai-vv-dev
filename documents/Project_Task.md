@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-358]<!--t841236715084--> 이 저장소의 `SDD` 를 «규범» 만 담게 개편한다 | 묶음 2 `skills` 표를 쓴다 — 재계획의 답(범위는 `Q-358 RM 앞` 까지 · `skills` 먼저) · `deploy` 는 반영했다 · `SDD` 안 고침 | [진척](Works/spec_repo_sdd_normative/work_task.md)<!--r308020834862--> |
+| [Q-358]<!--t841236715084--> 이 저장소의 `SDD` 를 «규범» 만 담게 개편한다 | 표 멈춤 `Q-358 skills 표` — 묶음 2 표를 커밋했다 · 사람의 답을 기다린다 · 범위는 `Q-358 RM 앞` 까지 · `SDD` 안 고침 | [진척](Works/spec_repo_sdd_normative/work_task.md)<!--r308020834862--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

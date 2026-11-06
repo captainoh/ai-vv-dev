@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 668 | 2026-11-06 | [`Q-377` 을 닫았다 — 실행 자리는 `triangle_game` 의 `Q-229` 다](completed_661_690/entry_2026-11-06_q377_agents_tracked_overlap.md)<!--r431028354421--> | — |
 | 667 | 2026-11-06 | [규격 재료를 판 없이 사례집 · skill 에 넣고 규칙 문장은 되먹임 4차로 미뤘다](completed_661_690/entry_2026-11-06_spec_material_polish.md)<!--r169106124613--> | — |
 | 666 | 2026-11-05 | [지도 색인이 module 의 단독 저장소에서 울지 않게 했다 — 세지 못하는 행은 적힌 수를 둔다](completed_661_690/entry_2026-11-05_code_map_index_standalone.md)<!--r267690593306--> | — |
 | 665 | 2026-11-05 | [작업자 AI 세션의 이름 꼴을 정해 `doc-coordinate` 에 적었다](completed_661_690/entry_2026-11-05_worker_session_names.md)<!--r492097092069--> | — |

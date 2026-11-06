@@ -25,8 +25,12 @@ tag: t616108860493
 | `010_deploy` | [structure](010_deploy/structure_2026-11-06.md)<!--r962317193692--> | 2026-11-06 | 0 | `ecad7bd8` | 26 |
 | `030_skills` | [split_verify](030_skills/split_verify_2026-11-06.md)<!--r390479692027--> | 2026-11-06 | 0 | `c31ecede` | 1 |
 | `030_skills` | [structure](030_skills/structure_2026-11-06.md)<!--r319460195563--> | 2026-11-06 | 0 | `c2401b56` | 33 |
+| `050_tag_tool` | [interfaces](050_tag_tool/interfaces_2026-11-06.md)<!--r304801288591--> | 2026-11-06 | 0 | `584b10af` | 2 |
+| `050_tag_tool` | [structure](050_tag_tool/structure_2026-11-06.md)<!--r422382165913--> | 2026-11-06 | 0 | `03750f14` | 2 |
 
 ## 변경이력
+
+- **2026-11-06 (3차)** — Tag 도구 지도 둘(`050_tag_tool/`)이 색인에 들었다(`Q-358` · Claude Opus 5.5).
 
 - **2026-11-06 (2차)** — 스킬 지도 둘(`030_skills/`)이 색인에 들었다(`Q-358` · Claude Opus 5.5).
 

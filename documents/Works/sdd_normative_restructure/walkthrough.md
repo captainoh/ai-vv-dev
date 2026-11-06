@@ -13,7 +13,7 @@ tag: t370411939454
 | 무엇을 했나 | `SDD` 가 «규범» 만 담게 규격 · 사슬 · 도구 · skill 을 바꾸고 판 `v8.279` 로 한 번 올렸다 — 서술은 박제 지도(`Analysis/code_map/`)로, 정하지 않은 것은 «미정» 표지와 목록으로 보낸다. 이 저장소 몫(계획서 5절 0 ~ F)이다 |
 | 결과 | 기준안 `aba7be7e` · 계획 `539ebc4a` · 결정 반영 `b48fbd37` · 정본 `104609f3` · 운용 · 요구 `283dada8` · 설계 `07ed4024` · 도구 `a3cd08d7` · skill `28101c27` · 설계 머리글 `54e55c7b` · 판 `1aadfbcd` · 마감은 이 문서를 담은 커밋. 판 `v8.279` |
 | 계획 | [work_plan.md](work_plan.md)<!--r599674560721--> · 진척 [work_task.md](work_task.md)<!--r405254801616--> · 결정 기록 [ADR-DS-0031](../../documentation_system/Decisions/ADR-DS-0031_sdd_normative_only.md)<!--r119036294950--> |
-| 남은 것 | `triangle_game` 시범(그쪽 Phase 01) · 되먹임 [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> · 이 저장소의 `SDD` 개편 [Q-358](../../Project_Task.md)<!--r841236715084--> · 다른 저장소의 개편 |
+| 남은 것 | `triangle_game` 시범(그쪽 Phase 01) · 되먹임 [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> · 이 저장소의 `SDD` 개편 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> · 다른 저장소의 개편 |
 
 ## 1. 문제
 
@@ -69,7 +69,7 @@ tag: t370411939454
 |---|---|
 | `triangle_game` 시범 — 판 따라가기 → 첫 지도 → 서술 조각 걷기 → 규범 확인 회차 → metrics 생성기의 «미정» 절 | 그 저장소의 작업자 AI 세션 — 그쪽 Phase 01 |
 | 시범의 되먹임(갈린 사례 · «파일 셋» 문턱 · 검사 후보 셋) | 대기열 [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> |
-| 이 저장소의 `SDD` 개편 | 대기열 [Q-358](../../Project_Task.md)<!--r841236715084--> |
+| 이 저장소의 `SDD` 개편 | 대기열 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> |
 | 다른 저장소의 개편 · `gen_undecided.py` 한 번 · 공용 함수 싣기 | 조정자 AI 세션이 저장소별로 넘긴다 — 이 저장소는 쓰지 않는다 |
 
 ## 변경이력

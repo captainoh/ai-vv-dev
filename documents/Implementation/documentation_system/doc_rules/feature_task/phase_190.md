@@ -38,7 +38,7 @@ Phase A ~ D 는 각자 커밋하고 판을 올리지 않았다 — 판의 단위
 | 7 이행표 칸 | **«이행 있음» 셋** — (가) 기존 `SDD` 개편은 ADR-DS-0031 의 차례 · (나) 자기 metrics 생성기가 없는 저장소는 `gen_undecided.py` 한 번 · (다) 있는 저장소는 `gen_common.undecided_section` 을 싣는다 |
 | 8 대조 | `check_all` |
 
-**대기열 하나를 더했다** — [Q-358](../../../../Project_Task.md)<!--r841236715084-->: 이 저장소의 `SDD` 개편.
+**대기열 하나를 더했다** — [Q-358](../../../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084-->: 이 저장소의 `SDD` 개편.
 ADR-DS-0031 4절의 차례 3 이고, 트리거는 `triangle_game` 시범의 되먹임이 규격에 들어온 뒤다.
 다른 저장소의 대기열 항목은 그 저장소에 쓰지 않았다 — 조정자 AI 세션이 저장소별로 넘긴다.
 

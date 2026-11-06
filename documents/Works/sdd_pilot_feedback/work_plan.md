@@ -212,7 +212,7 @@ tag: t105277513841
 | F | 배포 · `check_all` · 마감(walkthrough · 완료 차수) · 대기열 `Q-359` 를 닫는다 ✅ | 여기 · [결과 보고](walkthrough.md)<!--r303804235085--> |
 | — | **멈춤 3 — 판 올림 보고** — 조정자 AI 세션이 따라가기와 Match 를 정한다 | — |
 | G | 따르는 저장소의 판 따라가기 — `triangle_game`(루트 셋 · 짝 `supabase2` · `firebase_proj` 로 push-back) · `md_to_video` · `cloudflare_proj` | **그 저장소들** — 이 저장소는 쓰지 않는다 |
-| H | 시범 Match(그쪽 Phase 04) · 이 저장소의 개편 [Q-358](../../Project_Task.md)<!--r841236715084--> | 그 저장소 · 이 저장소의 다음 일 |
+| H | 시범 Match(그쪽 Phase 04) · 이 저장소의 개편 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> | 그 저장소 · 이 저장소의 다음 일 |
 
 **A · C · D 는 각자 커밋하고, 판은 E 에서 한 번 올린다.**
 그 사이의 커밋마다 변경 계약이 «판을 올릴지» 를 물으면 답은 «E 에서 올린다» 다
@@ -288,7 +288,7 @@ tag: t105277513841
 - `cloudflare_proj` — 판 커밋은 PR 로(지난 판과 같다)
 
 Match 는 `triangle_game` 이 따라간 뒤다(사람 *«Q-359 먼저»*).
-**[Q-358](../../Project_Task.md)<!--r841236715084-->(이 저장소의 `SDD` 개편)은 이 일 뒤 그대로다**
+**[Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084-->(이 저장소의 `SDD` 개편)은 이 일 뒤 그대로다**
 — 트리거가 «Q-359 가 닫힌 뒤» 다.
 
 ### 9.1 정했다 — 2026-11-04

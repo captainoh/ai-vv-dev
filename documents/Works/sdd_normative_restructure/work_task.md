@@ -84,7 +84,7 @@ tag: t405254801616
 ## Phase E — 판 `v8.279` ✅ (2026-11-04)
 
 - [x] [doc_rules Phase 190](../../Implementation/documentation_system/doc_rules/feature_task/phase_190.md)<!--r382405135339--> — `doc-edition` §3 여덟 걸음 · 이행표 «이행 있음» 셋
-- [x] 대기열 [Q-358](../../Project_Task.md)<!--r841236715084--> — 이 저장소의 `SDD` 개편(ADR-DS-0031 4절 차례 3) · 다른 저장소의 항목은 쓰지 않고 멈춤 6 보고에 저장소별 목록으로 넘긴다
+- [x] 대기열 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> — 이 저장소의 `SDD` 개편(ADR-DS-0031 4절 차례 3) · 다른 저장소의 항목은 쓰지 않고 멈춤 6 보고에 저장소별 목록으로 넘긴다
 
 ## Phase F — 배포 · 마감 ✅ (2026-11-04)
 

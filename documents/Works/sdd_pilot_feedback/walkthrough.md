@@ -13,7 +13,7 @@ tag: t303804235085
 | 무엇을 했나 | 시범(`triangle_game` Config)이 돌려보낸 갈린 사례 열둘과 도구 결함을 규격 · 설계 · 도구 · skill 에 들이고 판 `v8.280` 으로 한 번 올렸다. 대기열 [Q-359](../../Project_Task/completed_661_690/entry_2026-11-04_q359_sdd_pilot_feedback.md)<!--r755123338931--> 를 닫는다 |
 | 결과 | 계획 `305e617a` · 정본 `9b9fc40a` · 설계 `1efa5b3f` · 도구 `130b8156` · skill `4e57b053` · 판 `bae82417` · 마감은 이 문서를 담은 커밋. 판 `v8.280` |
 | 계획 | [work_plan.md](work_plan.md)<!--r105277513841--> · 진척 [work_task.md](work_task.md)<!--r508884191195--> |
-| 남은 것 | 따르는 저장소의 판 따라가기 · 시범의 다음 Unit(Match) · 이 저장소의 `SDD` 개편 [Q-358](../../Project_Task.md)<!--r841236715084--> · 미룬 것 `Q-360` ~ `Q-365` |
+| 남은 것 | 따르는 저장소의 판 따라가기 · 시범의 다음 Unit(Match) · 이 저장소의 `SDD` 개편 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> · 미룬 것 `Q-360` ~ `Q-365` |
 
 ## 1. 문제
 
@@ -72,7 +72,7 @@ tag: t303804235085
 |---|---|
 | 판 `v8.280` 따라가기 — `triangle_game`(루트 셋 → 짝 `supabase2` · `firebase_proj`) · `md_to_video` · `cloudflare_proj`(판 커밋은 PR 로) | 조정자 AI 세션이 저장소별로 넘긴다 — 이 저장소는 쓰지 않는다 |
 | 시범의 다음 Unit(Match) | `triangle_game` 의 작업자 AI 세션 — 따라간 뒤 |
-| 이 저장소의 `SDD` 개편 | [Q-358](../../Project_Task.md)<!--r841236715084--> — 트리거(이 항목이 닫힌 뒤)가 찼다 |
+| 이 저장소의 `SDD` 개편 | [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> — 트리거(이 항목이 닫힌 뒤)가 찼다 |
 | 미룬 것 여섯 | 대기열 `Q-360` ~ `Q-365` |
 
 ## 변경이력

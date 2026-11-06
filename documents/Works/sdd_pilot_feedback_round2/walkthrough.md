@@ -69,7 +69,7 @@ tag: t218180954608
 | 판 `v8.281` 따라가기 — `triangle_game`(루트 셋 → 짝 `supabase2` · `firebase_proj`) · `md_to_video` · `cloudflare_proj`(판 커밋은 PR) | 조정자 AI 세션이 저장소별로 넘긴다 — 차례는 멈춤 3 뒤에 정한다 |
 | `cloudflare_proj` 의 잠정 결정 `Q3` · `Q5` | 이 판의 답(배너 둘째 꼴 · 먼저 쓴 서술 꼴 · `source:`)으로 그쪽이 확정한다 |
 | 이미 개편한 `triangle_game` 설계 | 그쪽 «미정» 정리 회차 — 결정 4 · 5 의 답을 조정자 AI 세션이 원문으로 전한다 |
-| 남은 개편 넷 | 판을 따라간 뒤 저장소마다 · 이 저장소는 [Q-358](../../Project_Task.md)<!--r841236715084--> |
+| 남은 개편 넷 | 판을 따라간 뒤 저장소마다 · 이 저장소는 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> |
 
 ## 변경이력
 

@@ -31,7 +31,7 @@ tag: t656661624585
 
 **이 일은 그 갈린 사례를 규격 · skill 에 들이고 판을 한 번 올린다.**
 들이지 않으면 남은 개편 넷이 같은 자리에서 또 갈린다.
-남은 넷은 이 저장소 [Q-358]<!--r841236715084--> · `cloudflare_proj` 의 Unit 바퀴(그쪽 `Q-16`) ·
+남은 넷은 이 저장소 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> · `cloudflare_proj` 의 Unit 바퀴(그쪽 `Q-16`) ·
 `triangle_game` module 루트 둘(그쪽 `Q-379`) · `md_to_video`(그쪽 `Q-208`)다.
 
 **사람이 정한 차례**(2026-11-04 · 조정자 AI 세션이 원문으로 전했다):
@@ -203,7 +203,7 @@ tag: t656661624585
 1. 배포(`install/sync_all.ps1` — skill 을 고치므로) · `check_all` · [결과 보고](walkthrough.md)<!--r218180954608--> · 진척 · 이 계획서 `closed`.
 2. 완료 차수 한 건 — [Q-366](../../Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md)<!--r424640960253--> 닻을 승계한다.
    [Q-361](../../Project_Task/completed_661_690/entry_2026-11-04_q361_gate1_place.md)<!--r980430883604--> 의 닻은 같은 완료 항목이 함께 받는다(닻 둘) — 승계 꼴은 [doc-work §2.3]<!--r546520212205--> 을 따른다.
-3. [Q-358]<!--r841236715084--> 트리거 칸 — «되먹임 2차 판이 올랐다» 로 갱신한다.
+3. [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> 트리거 칸 — «되먹임 2차 판이 올랐다» 로 갱신한다.
    *«시범의 다음 Unit(Match)과 차례를 맞춘다»* 를 함께 고친다 — 시범이 끝나 이제 맞지 않는 문장이다(조정 쪽 판단 · 지금은 고치지 않는다).
 
 ## 6. 조율표 — 차례와 멈출 자리
@@ -217,7 +217,7 @@ tag: t656661624585
 | — | **멈춤 2 — 정본 문안 검토**(결정 11) — 2026-11-04 풀렸다(한 문장 더함) ✅ | — |
 | C | skill · 사례집 · 대기열 — 5.3절 1 ~ 6 ✅ | `doc_procedure` Phase 238 |
 | D | 판 `v8.281` — 이행표 칸 ✅ | `doc_rules` Phase 194 |
-| E | 배포 · `check_all` · 마감 · [Q-366](../../Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md)<!--r424640960253--> · [Q-361](../../Project_Task/completed_661_690/entry_2026-11-04_q361_gate1_place.md)<!--r980430883604--> 를 닫는다 · [Q-358]<!--r841236715084--> 칸 ✅ | 여기 · [결과 보고](walkthrough.md)<!--r218180954608--> |
+| E | 배포 · `check_all` · 마감 · [Q-366](../../Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md)<!--r424640960253--> · [Q-361](../../Project_Task/completed_661_690/entry_2026-11-04_q361_gate1_place.md)<!--r980430883604--> 를 닫는다 · [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> 칸 ✅ | 여기 · [결과 보고](walkthrough.md)<!--r218180954608--> |
 | — | **멈춤 3 — 판 올림 보고** — 조정자 AI 세션이 따라가기와 남은 개편 넷의 차례를 정한다 | — |
 | F | 따르는 저장소의 판 따라가기 · 남은 개편 넷 | **그 저장소들** — 이 저장소는 쓰지 않는다 |
 
@@ -258,7 +258,7 @@ tag: t656661624585
 | `cloudflare_proj` | 결정 `Q3` · `Q5` 를 이 판의 답으로 확정한다 — 배너 둘째 꼴(`R1`) · 먼저 쓴 서술 꼴의 규칙(`R3`) · 설계 `source:` 의 `Decisions/` 37 · `Analysis/` 3 을 Unit 바퀴에서 걷는다(`R2` — 이 세션의 셈 40 · 그쪽 계획 `Q5` 는 46 · 세는 법 차이는 가르지 않았다) | 아니오 — 기계가 재지 않는다 |
 | `triangle_game`(루트 셋 · 짝 `supabase2` · `firebase_proj`) | 개편을 마친 설계 여덟 — 결정 10 에 따른다. `Q-379` 의 두 루트는 개편 때 새 기준 | 아니오 |
 | `md_to_video` | `Q-208` 개편 때 새 기준 | 아니오 |
-| 이 저장소 | [Q-358]<!--r841236715084--> 개편 때 새 기준 — `030_SDD_skills.md` 의 `source:` 에 `Guide/workflow.md` · `Analysis/skill_layer_survey.md` 가 든다(결정 8) | 아니오 |
+| 이 저장소 | [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> 개편 때 새 기준 — `030_SDD_skills.md` 의 `source:` 에 `Guide/workflow.md` · `Analysis/skill_layer_survey.md` 가 든다(결정 8) | 아니오 |
 
 **나란히 도는 `triangle_game` `Q-380`(«미정» 정리 회차)과 겹친다.**
 결정 4 · 5 는 «무엇이 미정인가» 의 경계를 옮긴다.

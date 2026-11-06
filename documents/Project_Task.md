@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-355]<!--t884046031192--> 조정자 AI 세션의 «본 줄» 캐시를 막는다 | 멈춤 `Q-355 계획` — 계획을 커밋했다 · 사람의 답을 기다린다 · 코드와 사슬 문서 안 고침 | [진척](Implementation/rule_monitoring/surface_checker/feature_task/phase_229.md)<!--r437021304403--> |
+| [Q-355]<!--t884046031192--> 조정자 AI 세션의 «본 줄» 캐시를 막는다 | 멈춤 `Q-355 시작 대기` — 계획의 답을 받았다 · `cloudflare_proj` 의 `Q-10` 닫힘 대기 · 코드와 사슬 문서 안 고침 | [진척](Implementation/rule_monitoring/surface_checker/feature_task/phase_229.md)<!--r437021304403--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

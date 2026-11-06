@@ -3923,7 +3923,7 @@ tag: t185390181258
 | 조용한실패셋 | `560182962547` | 조용한실패셋 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.2 «조용한 실패» 셋 — 이 harness 가 가… | 0 |
 | 조정skill하나 | `810991217424` | 조정skill하나 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | skill 은 하나다 — 작업자 AI 세션 몫은 `doc-w… | 1 |
 | 조정자handoff | `927502895537` | 조정자handoff |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 조정자 AI 세션은 handoff 를 저장소에 쓰지 않는다 | 0 |
-| 조정자작업폴더 | `296273030897` | 조정자작업폴더 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 조정자 AI 세션의 검토는 hook 이 아니라 작업 폴더로 … | 2 |
+| 조정자작업폴더 | `296273030897` | 조정자작업폴더 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 조정자 AI 세션의 검토는 hook 이 아니라 작업 폴더로 … | 3 |
 | 조정절차 | `451867470462` | 조정절차 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.5 여러 저장소의 일을 나눠 맡기는 절차도 부를 수 있어… | 9 |
 | 좁게시작 | `502275761147` | 좁게시작 |  | 수동 | [051_checks.md](051_checks.md) | 5.6.2 좁게 시작한다 — 장치를 언제 만들고 얼마나 넓히… | 22 |
 | 줄끝결과 | `696778859170` | 줄끝결과 |  | 수동 | [110_eol.md](../SDD/020_SDD_rule_monitoring/110_eol.md) | 11.4 결과 축 — 이행 (체계 v8.152) | 4 |

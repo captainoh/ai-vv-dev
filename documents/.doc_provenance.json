@@ -144,7 +144,7 @@
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "f85916f8550f40b7fc216ffda18b5ab72d54399646c4849c5cef90c82feb7df0",
     "skills/doc-work/SKILL.md": "90c84f2968694d02486b4856215529ba273c681dfceb3189c4a4548ee272fe79",
-    "skills/doc-verify/SKILL.md": "02ee8ba5d1081b0a8e89b19aa8d5c11f7f670b5fe7bf44e37a577a50470eeab5",
+    "skills/doc-verify/SKILL.md": "499f3db715cb0e8916b46c360409ed10a2dfe7124d1a0e8e2647f7dbf0923d80",
     "skills/doc-place/SKILL.md": "01e7edd82aead05723816ba48ae0bf905126b43051c7cb20a88e933804c6bc58",
     "skills/doc-trace/SKILL.md": "cc5a53a8c8c127733791ff55c810c23b3c8bb43c9c88f887bd81d064569dd354",
     "skills/doc-migrate/SKILL.md": "7c7c2a14e1a62e8601262d85682e42b70ace93137009d301f7098340134c5793",
@@ -285,7 +285,7 @@
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "49bf0e61b2d5463f79a4ccc5be8aff5dac1e833d6dbe9442f73b288f04fea4a3",
+    "skills/": "a23026d53cbea51f2b73e0c7f4d34d86046486bc62cb71fdb2f038a894e24bc4",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "documents/Guide/workflow.md": "2eb25927f7766de99703feb5ba3479796712e097e3a1d4ce88134dce2ae4c95b",
     "documents/Analysis/skill_layer_survey.md": "ad990ed43233d247294ab4cabc6a49e0f798adb7082caa40f19005628288bdcb"

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-05
+updated: 2026-11-07
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-07** — [Phase 197](feature_task/phase_197.md)<!--r593356583350--> 을 열었다 — 시범 되먹임 4차의 정본 문안 · 판은 아직이다.
 
 - **2026-11-05 (3차)** — `041_chain.md` 결정 기록 표 머리 문장의 «위 문장» 을 그 축으로 바꿨다 — 판을 올리지 않는다 · 경위는 [Phase 195](feature_task/phase_195.md)<!--r426847738983--> 끝 줄(Claude Opus 5.5).
 

@@ -29,9 +29,9 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-347]<!--t344795755576--> 신선도 해시가 줄바꿈 차이로 갈리지 않게 한다 | 멈춤 `Q-347 계획` — 계획을 커밋했다 · 코드 · 기준선 · 설계 안 고침 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
-| [Q-341]<!--t778828866228--> 신선도 기준선의 박제 · 지운 문서 항목을 걷는다 | `Q-347` 과 한 Phase · 멈춤 `Q-347 계획` | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
-| [Q-363]<!--t540316984132--> 신선도 기준선의 옛 경로 키를 걷는다 | `Q-347` 과 한 Phase · 멈춤 `Q-347 계획` | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
+| [Q-347]<!--t344795755576--> 신선도 해시가 줄바꿈 차이로 갈리지 않게 한다 | 코드 회차 — 설계 커밋 · 코드 · 기준선 · 판 남음 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
+| [Q-341]<!--t778828866228--> 신선도 기준선의 박제 · 지운 문서 항목을 걷는다 | `Q-347` 과 한 Phase · 코드 회차 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
+| [Q-363]<!--t540316984132--> 신선도 기준선의 옛 경로 키를 걷는다 | `Q-347` 과 한 Phase · 코드 회차 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

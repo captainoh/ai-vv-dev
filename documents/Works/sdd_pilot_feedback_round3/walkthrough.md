@@ -13,7 +13,7 @@ tag: t123435224887
 | 무엇을 했나 | `cloudflare_proj` · `md_to_video` · `triangle_game` 이 2026-11-05 에 닫은 회차의 갈린 사례를 규격 · skill 에 들이고 판 `v8.282` 로 한 번 올렸다. 대기열 [Q-368](../../Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md)<!--r572030488985--> 을 닫는다 |
 | 결과 | 첫 커밋 `2e236720` · 계획 `d3f81a05` · 정본 `7e44875e` · 손질 `e9169e4c` · skill `95751cc3` · 판 `64475e09` · 마감은 이 문서를 담은 커밋. 판 `v8.282` |
 | 계획 | [work_plan.md](work_plan.md)<!--r581857844157--> · 진척 [work_task.md](work_task.md)<!--r637781731401--> |
-| 남은 것 | 따르는 저장소의 판 따라가기 · `triangle_game` 의 `Q-379` · 이 저장소 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> · 대기열 [Q-369]<!--r245150034536--> · [Q-370]<!--r483873995512--> · [Q-371]<!--r547070973495--> |
+| 남은 것 | 따르는 저장소의 판 따라가기 · `triangle_game` 의 `Q-379` · 이 저장소 [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> · 대기열 [Q-369](../../Project_Task/completed_661_690/entry_2026-11-07_q369_surface_log_recheck.md)<!--r245150034536--> · [Q-370]<!--r483873995512--> · [Q-371]<!--r547070973495--> |
 
 ## 1. 문제
 

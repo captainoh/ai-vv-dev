@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-364]<!--t213559941443--> 판 거름 장치를 둔다 | `SyRS` 회차 — 계획 승인 · 멈춤 `Q-364 SyRS` 앞 | [진척](Implementation/rule_monitoring/doc_checker/feature_task/phase_274.md)<!--r481302516696--> |
+| [Q-364]<!--t213559941443--> 판 거름 장치를 둔다 | `SDD` 회차 — `SyRS` 승인 · 멈춤 `Q-364 SDD` 앞 | [진척](Implementation/rule_monitoring/doc_checker/feature_task/phase_274.md)<!--r481302516696--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

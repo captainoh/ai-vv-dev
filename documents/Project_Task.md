@@ -29,9 +29,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-347]<!--t344795755576--> 신선도 해시가 줄바꿈 차이로 갈리지 않게 한다 | 판 `v8.285` — 닫기 남음 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
-| [Q-341]<!--t778828866228--> 신선도 기준선의 박제 · 지운 문서 항목을 걷는다 | `Q-347` 과 한 Phase · 코드 회차 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
-| [Q-363]<!--t540316984132--> 신선도 기준선의 옛 경로 키를 걷는다 | `Q-347` 과 한 Phase · 코드 회차 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -92,7 +89,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **661~690차** | 2026-11-04 ~ | 14 | [completed_661_690](Project_Task/completed_661_690.md)<!--r897714356569--> |
+| **661~690차** | 2026-11-04 ~ | 15 | [completed_661_690](Project_Task/completed_661_690.md)<!--r897714356569--> |
 | 631~660차 | 2026-10-29 ~ 11-04 | 30 — 찼다 | [completed_631_660](Project_Task/completed_631_660.md)<!--r877124757733--> |
 | 601~630차 | 2026-10-14 ~ 10-29 | 30 — 찼다 | [completed_601_630](Project_Task/completed_601_630.md)<!--r630562673631--> |
 | 571~600차 | 2026-09-26 ~ 10-11 | 30 — 찼다 | [completed_571_600](Project_Task/completed_571_600.md)<!--r353869571629--> |

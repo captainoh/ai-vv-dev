@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from doc_scope import iter_docs  # noqa: E402
+from doc_scope import is_secret, iter_docs  # noqa: E402
 
 DEFAULT_SCAN = ["documents"]                          # 이 저장소는 문서 루트 하나다
 DEFAULT_BASELINE = "documents/.doc_provenance.json"   # 🔴 .doccheck.json 과 자리가 다르다([SDD_RM §4.2]<!--r317732756789-->)
@@ -349,6 +349,52 @@ def load_baseline(path: Path) -> dict:
         return {}
 
 
+def _orphan_doc(root: Path, doc: str, scan_dirs: list[str]) -> bool:
+    """이 문서 키가 고아인가 — 파일을 보고 정한다 (`Q-341` · `Q-363` · [DD-RM-06]<!--r317732756789-->).
+
+    🔴 «추적 목록에 없다» 로 정하지 않는다 — `--scan` 을 좁히면 그 밖의 산 키까지 지운다.
+    문서 파일이 없다 · 박제다 · `source:` 가 없다 · 비밀 등급이다.
+    """
+    p = root / doc
+    if not p.is_file():
+        return True
+    for d in scan_dirs:
+        head = d.replace("\\", "/").rstrip("/") + "/"
+        if doc.startswith(head) and is_secret(doc[len(head):]):
+            return True
+    try:
+        fm = frontmatter_lines(p.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, OSError):
+        return False                      # 못 읽으면 고아라고 단정하지 않는다
+    return not fm or is_immutable(fm) or not parse_source(fm)
+
+
+def prune_orphans(root: Path, baseline: dict, scan_dirs: list[str]) -> tuple[int, int]:
+    """기준선에서 추적하지 않는 키를 걷는다 — 걷은 (문서 키, 근거 키) 수를 낸다.
+
+    🔴 **걷기는 찍기가 아니다** — 어떤 쌍도 신선해지지 않는다. 남은 항목의 값은 건드리지 않는다.
+       다시 선언하면 `UNTRACKED` 로 뜨고 읽은 뒤 찍는다. 문서를 옮겨도 해시를 이어 주지 않는다.
+    🔴 근거 키는 «짝 폴더 덧붙임» 까지 넣어 견준다 — 선언에 없어도 산 근거다.
+    """
+    docs_gone = sources_gone = 0
+    for doc in list(baseline):
+        if _orphan_doc(root, doc, scan_dirs):
+            sources_gone += len(baseline.pop(doc) or {})
+            docs_gone += 1
+            continue
+        fm = frontmatter_lines((root / doc).read_text(encoding="utf-8", errors="replace")) or []
+        declared = set(with_sibling_folders(root, doc, parse_source(fm)))
+        entry = baseline[doc]
+        for src in [s for s in entry if s not in declared]:
+            del entry[src]
+            sources_gone += 1
+    return docs_gone, sources_gone
+
+
+def _pruned_note(docs_gone: int, sources_gone: int) -> str:
+    return f" · 걷음: 문서 키 {docs_gone} · 쌍 {sources_gone}" if docs_gone or sources_gone else ""
+
+
 def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool) -> int:
     """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 ([체계 §2.2]<!--r730113140384--> · 예정 42(b)).
 
@@ -460,6 +506,8 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
                 base[x] = sha256_of(root / x)
                 stamped.append((doc, x))
             snapshot[doc] = base
+        # 🔴 고아 키를 함께 걷는다 — 부분 갱신이 다른 문서의 «죽은 키» 만 지운다. 찍는 것은 그 문서뿐이다.
+        pruned = prune_orphans(root, snapshot, scan_dirs)
         baseline_path.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
         #    CRLF 로 기록한 기준선은 checkout 뒤 해시가 어긋나 «거짓 STALE» 이 된다.
@@ -470,7 +518,7 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         n_src = sum(len(v) for v in snapshot.values())
         head = "부분 갱신" if only else "기준선 기록"
         tail = f" (바꾼 것: {len(docs)})" if only else ""
-        print(f"[갱신] {head}: 문서 {n_docs}개 · 근거 {n_src}개{tail}"
+        print(f"[갱신] {head}: 문서 {n_docs}개 · 근거 {n_src}개{tail}{_pruned_note(*pruned)}"
               f" → {baseline_path.relative_to(root).as_posix()}")
         if only:
             _report_stamped(root, baseline, stamped, bool(only_sources))

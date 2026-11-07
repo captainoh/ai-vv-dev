@@ -4,7 +4,7 @@
     "scripts/check_all.py": "e62287a8047ab16b1a8ac51489c0165200f3e7c1776c508867ec2dee34bda3e2",
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8",
     "scripts/check_docs.py": "8e3808f5e45a26b75e4c359d35696497a5443689e2c502ba27bd3b1191e35dad",
-    "scripts/check_doc_staleness.py": "58dc3bee93556e950b5f7acd9f5ecaa8623ad240baba7dbd361ebdc191ce5d21",
+    "scripts/check_doc_staleness.py": "adf8ca4f6896543c6cd810ed295d0bb16c9e795e84e3a5b462106f5ab96659f6",
     "skills/change-contract/templates/change_contract.yaml": "cf4905aeabd612470f29a7fe8fe17059da04606b66075267a68969ab14515fed"
   },
   "documents/Guide/application_scope.md": {
@@ -50,7 +50,7 @@
     "scripts/check_all.py": "e62287a8047ab16b1a8ac51489c0165200f3e7c1776c508867ec2dee34bda3e2",
     "scripts/check_docs.py": "8e3808f5e45a26b75e4c359d35696497a5443689e2c502ba27bd3b1191e35dad",
     "scripts/check_change_contract.py": "1f2661bc050563e979cc2dcbb02edfa3e12dba4514f0904e8c1ee81f9e614f0a",
-    "scripts/check_doc_staleness.py": "58dc3bee93556e950b5f7acd9f5ecaa8623ad240baba7dbd361ebdc191ce5d21",
+    "scripts/check_doc_staleness.py": "adf8ca4f6896543c6cd810ed295d0bb16c9e795e84e3a5b462106f5ab96659f6",
     "scripts/check_answer.py": "8e46be8b1abdf8fb240e59521a50d107a6c3ea841c8b0a11d3ec8ea2a00b4dda",
     "scripts/gen_common.py": "9361b333b7a4baf524ee59be7b9a6ea3f93e26627794335e2cf62ff402ec0b5b",
     "scripts/gen_tags.py": "bdea8302386677b3c24b0537b742475865afad1c8a307b69291b0a9149930e38",
@@ -193,7 +193,7 @@
     "scripts/gen_tags.py": "bdea8302386677b3c24b0537b742475865afad1c8a307b69291b0a9149930e38"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "260353dc052d29c7789dc39e40ec287be7daf6cd3d5ab9efc94275faa87d8dd2"
+    "tests/": "8ca89972dbfb28fd13227df88a1a79483c30f20830a6a1b60da385f25aca647f"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "1f2661bc050563e979cc2dcbb02edfa3e12dba4514f0904e8c1ee81f9e614f0a",
@@ -250,7 +250,7 @@
   },
   "documents/SDD/020_SDD_rule_monitoring/040_relation.md": {
     "scripts/check_change_contract.py": "1f2661bc050563e979cc2dcbb02edfa3e12dba4514f0904e8c1ee81f9e614f0a",
-    "scripts/check_doc_staleness.py": "58dc3bee93556e950b5f7acd9f5ecaa8623ad240baba7dbd361ebdc191ce5d21",
+    "scripts/check_doc_staleness.py": "adf8ca4f6896543c6cd810ed295d0bb16c9e795e84e3a5b462106f5ab96659f6",
     "documents/change_contract.common.yaml": "48fe25fceac2585a85e024d96e39522456f9795c968b0483ba9121b41593f2ec",
     "scripts/check_docs.py": "8e3808f5e45a26b75e4c359d35696497a5443689e2c502ba27bd3b1191e35dad",
     "scripts/check_answer.py": "8e46be8b1abdf8fb240e59521a50d107a6c3ea841c8b0a11d3ec8ea2a00b4dda"
@@ -264,7 +264,7 @@
     "scripts/relink_docs.py": "14078f911eb4123d2c8b40aa9456d23e3379002e525804135136591e4f983290"
   },
   "documents/SDD/020_SDD_rule_monitoring/090_tests.md": {
-    "tests/": "260353dc052d29c7789dc39e40ec287be7daf6cd3d5ab9efc94275faa87d8dd2"
+    "tests/": "8ca89972dbfb28fd13227df88a1a79483c30f20830a6a1b60da385f25aca647f"
   },
   "documents/SDD/020_SDD_rule_monitoring/100_chain.md": {
     "scripts/check_docs.py": "8e3808f5e45a26b75e4c359d35696497a5443689e2c502ba27bd3b1191e35dad"

@@ -68,6 +68,157 @@ class Repo:
         return S.run(self.root, ["documents"], self.baseline, update=False, as_json=False)
 
 
+def _doc_with(*sources: str) -> bytes:
+    lines = "".join(f"  - {s}\n" for s in sources)
+    return ("---\ntype: sdd\nupdated: 2026-11-07\nstatus: reviewed\nsource:\n" + lines
+            + "---\n\n# 설계\n").encode("utf-8")
+
+
+class PruneOrphans(unittest.TestCase):
+    """기준선은 추적하지 않는 키를 남기지 않는다 — 걷기는 찍기가 아니다 (`Q-341` · `Q-363`)."""
+
+    def _setup(self, r: Repo) -> Path:
+        self.other = r.root / "documents" / "other.md"
+        self.other.write_bytes(_doc_with("scripts/engine.py", "scripts/second.py"))
+        (r.root / "scripts" / "second.py").write_bytes(b"y = 1\n")
+        r.snapshot()
+        return self.other
+
+    def _stamp(self, r: Repo, **kw) -> None:
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(0, S.run(r.root, kw.pop("scan", ["documents"]), r.baseline, True, False,
+                                      "documents/design.md", **kw))
+
+    def _base(self, r: Repo) -> dict:
+        return json.loads(r.baseline.read_bytes().decode("utf-8"))
+
+    def test_gone_doc_key_is_dropped(self):
+        """옛 경로 키 — 파일이 없다."""
+        with Repo() as r:
+            self._setup(r).unlink()
+            self._stamp(r)
+            self.assertNotIn("documents/other.md", self._base(r))
+
+    def test_immutable_doc_key_is_dropped(self):
+        """박제로 바뀐 문서."""
+        with Repo() as r:
+            other = self._setup(r)
+            other.write_bytes(other.read_bytes().replace(b"type: sdd", b"type: analysis"))
+            self._stamp(r)
+            self.assertNotIn("documents/other.md", self._base(r))
+
+    def test_doc_without_source_is_dropped(self):
+        with Repo() as r:
+            other = self._setup(r)
+            other.write_bytes(b"---\ntype: sdd\nstatus: reviewed\n---\n\n# x\n")
+            self._stamp(r)
+            self.assertNotIn("documents/other.md", self._base(r))
+
+    def test_secret_doc_key_is_dropped(self):
+        """기준선 파일은 커밋되어 공개본에 실린다 — 비밀 문서의 경로가 남으면 안 된다."""
+        with Repo() as r:
+            d = r.root / "documents" / "secret" / "level_1"
+            d.mkdir(parents=True)
+            (d / "x.md").write_bytes(_doc_with("scripts/engine.py"))
+            r.snapshot()
+            base = self._base(r)
+            base["documents/secret/level_1/x.md"] = {"scripts/engine.py": "abc"}
+            r.baseline.write_bytes(json.dumps(base).encode("utf-8"))
+            self._stamp(r)
+            self.assertNotIn("documents/secret/level_1/x.md", self._base(r))
+
+    def test_undeclared_source_key_is_dropped(self):
+        """문서는 살아 있고 선언에서 그 근거만 빠졌다 — 칸 둘에 없던 셋째 갈래다."""
+        with Repo() as r:
+            other = self._setup(r)
+            other.write_bytes(_doc_with("scripts/engine.py"))
+            self._stamp(r)
+            self.assertEqual(["scripts/engine.py"], list(self._base(r)["documents/other.md"]))
+
+    def test_other_docs_are_not_stamped(self):
+        """🔴 걷기는 찍기가 아니다 — 남의 STALE 은 그대로 STALE 이다."""
+        with Repo() as r:
+            self._setup(r)
+            before = self._base(r)["documents/other.md"]["scripts/second.py"]
+            (r.root / "scripts" / "second.py").write_bytes(b"y = 2\n")
+            self._stamp(r)
+            self.assertEqual(before, self._base(r)["documents/other.md"]["scripts/second.py"])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(1, r.check(), "다른 문서의 STALE 이 꺼졌다")
+
+    def test_source_scope_keeps_declared_unread_source(self):
+        """`--source` 로 좁혀도 선언에 있는 다른 근거는 안 지운다."""
+        with Repo() as r:
+            self._setup(r)
+            r.doc.write_bytes(_doc_with("scripts/engine.py", "scripts/second.py"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
+                S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md",
+                      ["scripts/engine.py"])
+            self.assertEqual({"scripts/engine.py", "scripts/second.py"},
+                             set(self._base(r)["documents/design.md"]))
+
+    def test_sibling_folder_source_is_kept(self):
+        """짝 폴더 덧붙임은 선언에 없어도 산 근거다."""
+        with Repo() as r:
+            entry = r.root / "documents" / "big.md"
+            entry.write_bytes(b"---\ntype: sdd\nentrypoint: directory\nstatus: reviewed\n---\n\n# x\n")
+            (r.root / "documents" / "big").mkdir()
+            (r.root / "documents" / "big" / "a.md").write_bytes(b"# a\n")
+            r.doc.write_bytes(_doc_with("documents/big.md"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                S.run(r.root, ["documents"], r.baseline, True, False)
+                self._stamp(r)
+            self.assertEqual({"documents/big.md", "documents/big/"},
+                             set(self._base(r)["documents/design.md"]))
+
+    def test_moved_doc_is_untracked_not_inherited(self):
+        """🔴 문서를 옮겨도 해시를 이어 주지 않는다 — 새 경로는 읽은 뒤 찍는다."""
+        with Repo() as r:
+            other = self._setup(r)
+            other.rename(r.root / "documents" / "moved.md")
+            self._stamp(r)
+            self.assertNotIn("documents/moved.md", self._base(r))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                r.check()
+            self.assertIn("UNTRACKED documents/moved.md", out.getvalue())
+
+    def test_narrow_scan_keeps_keys_outside_it(self):
+        """🔴 «추적 목록에 없다» 로 정하면 `--scan` 을 좁혔을 때 산 키까지 지운다."""
+        with Repo() as r:
+            self._setup(r)
+            sub = r.root / "documents" / "sub"
+            sub.mkdir()
+            (sub / "n.md").write_bytes(_doc_with("scripts/engine.py"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                S.run(r.root, ["documents"], r.baseline, True, False)
+                S.run(r.root, ["documents/sub"], r.baseline, True, False, "documents/sub/n.md")
+            self.assertIn("documents/other.md", self._base(r))
+
+    def test_full_update_keeps_its_old_behaviour(self):
+        with Repo() as r:
+            self._setup(r).unlink()
+            r.snapshot()
+            self.assertEqual(["documents/design.md"], list(self._base(r)))
+
+    def test_says_what_it_dropped(self):
+        with Repo() as r:
+            self._setup(r).unlink()
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
+            self.assertIn("걷음: 문서 키 1 · 쌍 2", out.getvalue())
+
+    def test_nothing_to_drop_says_nothing(self):
+        with Repo() as r:
+            self._setup(r)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
+            self.assertNotIn("걷음", out.getvalue())
+
+
 class SourceChanged(unittest.TestCase):
     """SR-34 — 「근거를 고치면 그 문서가 뜨는가 · 아니면 안 뜨는가」."""
 

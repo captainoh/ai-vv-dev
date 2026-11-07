@@ -25,6 +25,7 @@ TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 
 import helpers  # noqa: E402,F401 — scripts/ · hooks/ 를 sys.path 에 넣는다
+import check_doc_staleness as W  # noqa: E402
 import check_docs as C  # noqa: E402
 import check_surface as K  # noqa: E402
 import doc_check_notice as D  # noqa: E402
@@ -65,7 +66,7 @@ def main() -> int:
         🔴 먼저 «가진» 모듈을 고른다 — 셋 다 없으면 `AttributeError` 로 즉시 죽는다.
            조용히 넘기면 «뮤테이션을 걸었다고 믿는데 아무것도 안 바뀐» 상태가 된다.
         """
-        mod = next((m for m in (H, C, D, G, S, U, K) if hasattr(m, target)), None)
+        mod = next((m for m in (H, C, D, G, S, U, K, W) if hasattr(m, target)), None)
         if mod is None:
             raise AttributeError(f"어느 모듈에도 없다: {target}")
         orig = getattr(mod, target)
@@ -187,6 +188,12 @@ def main() -> int:
     mutate("표면 — 이번 편집을 안 본다", "edited_lines", lambda r, x: set(), recheck + "ChangedLines")
     mutate("표면 — 지적 낸 줄을 안 적는다", "answer_flagged", lambda t, a: set(), recheck + "FlaggedLines")
     mutate("표면 — 지운 줄을 안 센다", "deleted_count", lambda t, e, d="": 0, recheck + "DeletedLines")
+
+    # (31)~(32) 신선도 기준선의 고아 키(대기열 `Q-341` · `Q-363` · 2026-11-07).
+    #      첫째가 옛 결함이다 — 옛 경로 · 박제 · 선언에서 빠진 근거의 키가 쌓였다.
+    orphan = "test_doc_staleness.PruneOrphans"
+    mutate("신선도 — 고아 키를 안 걷는다", "_orphan_doc", lambda r, d, s: False, orphan)
+    mutate("신선도 — 산 키까지 걷는다", "_orphan_doc", lambda r, d, s: True, orphan)
 
     print()
     holes = [n for n, f in rows if not f]

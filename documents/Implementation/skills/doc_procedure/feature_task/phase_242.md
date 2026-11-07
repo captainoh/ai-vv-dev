@@ -11,7 +11,7 @@ tag: t420745180208
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 회차 [Phase 241](phase_241.md)<!--r677058652344--> |
-| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 차례 B — 대기열 [Q-374]<!--r774512895880--> · 조정 쪽 결정(사람 위임)은 [진척](../../../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
+| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 차례 B — 대기열 [Q-374](../../../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · 조정 쪽 결정(사람 위임)은 [진척](../../../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
 | **관련 요구** | [SR-36]<!--r819939602229--> — 되풀이되는 절차를 skill 로 제공한다 · [SR-51]<!--r596892647678--> — 사례는 규칙 본문에 섞지 않고 부록으로 가른다. 요구를 넓히지 않는다 |
 | **변경 대상** | `skills/doc-sdd/references/normative_cases.md` · `skills/doc-sdd/SKILL.md` · `skills/doc-coordinate/SKILL.md` |
 | **상태** | **닫았다**(2026-11-07) — 판은 다음 커밋이다 · 사슬 문서 변경 없음 |

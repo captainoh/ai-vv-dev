@@ -13,7 +13,7 @@ tag: t722246531819
 | **대상** | skill `doc-sdd` [doc-sdd §12]<!--r921271937714--> 차례 6 · 운용 [OC-0043]<!--r734894415590--> 흐름 5 — 규격 조각은 고치지 않았다 |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 물음 4 · 대기열 [Q-374]<!--r774512895880--> · 사용자 결정 *«Q-374 물음 4 — 넣음»*(조정자 AI 세션 전달) — 판 번호 · 문장의 세 조각 · 운용 문서 한 줄은 조정 쪽 결정(사람 위임 · 사람의 말이 아니다) · 원문은 그 [진척](../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
+| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 물음 4 · 대기열 [Q-374](../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · 사용자 결정 *«Q-374 물음 4 — 넣음»*(조정자 AI 세션 전달) — 판 번호 · 문장의 세 조각 · 운용 문서 한 줄은 조정 쪽 결정(사람 위임 · 사람의 말이 아니다) · 원문은 그 [진척](../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
 
 ## 왜 올리나
 

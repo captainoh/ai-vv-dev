@@ -13,7 +13,7 @@ tag: t453878902218
 | **대상** | [SDD칸갈래]<!--r215725026362-->(꼴별 표 · `(추정)`) · [박제지도]<!--r519830492315-->(흡수한 module 의 지도) · [frontmatter]<!--r703342184161-->(`source:`) · skill `doc-sdd` · `doc-coordinate` |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> · 대기열 [Q-374]<!--r774512895880--> · `triangle_game` 의 `Q-379` 와 이 저장소 `Q-358` 이 낸 재료 · 조정 쪽 결정(사람 위임 · 사람의 말이 아니다) — 원문은 그 [진척](../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
+| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> · 대기열 [Q-374](../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · `triangle_game` 의 `Q-379` 와 이 저장소 `Q-358` 이 낸 재료 · 조정 쪽 결정(사람 위임 · 사람의 말이 아니다) — 원문은 그 [진척](../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
 
 ## 왜 올리나
 

@@ -12,7 +12,7 @@ tag: t593356583350
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 정본 [Phase 195](phase_195.md)<!--r426847738983--> |
 | **변경 대상** | `041_chain.md` 칸 갈래 기준<!--r215725026362--> 꼴별 표 · 출처 줄 · `(추정)` 문단 · `042_non_chain.md` §4.11.1<!--r519830492315--> · `050_format.md` §5.2<!--r703342184161--> |
-| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 차례 A — 대기열 [Q-374]<!--r774512895880--> · 조정 쪽 결정(사람 위임)은 [진척](../../../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
+| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 차례 A — 대기열 [Q-374](../../../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · 조정 쪽 결정(사람 위임)은 [진척](../../../../Works/sdd_pilot_feedback_round4/work_task.md)<!--r858374804285--> 의 조정 기록이 갖는다 |
 | **상태** | 끝 — 멈춤 `Q-374 문안` 의 답(조정 쪽 결정 · 사람 위임)으로 맡긴 기록 행을 고쳤다 · 판은 다음 Phase 다 |
 
 ---

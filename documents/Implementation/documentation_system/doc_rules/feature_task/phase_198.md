@@ -12,7 +12,7 @@ tag: t225126868177
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 정본 문안을 세운 [Phase 197](phase_197.md)<!--r593356583350--> |
 | **변경 대상** | 새 변경로그 [`v8.283`](../../../../documentation_system/Changelog/change_log_2026-11-07_v8.283_sdd_pilot_feedback_round4.md) · `.doccheck.json` · 본문 판 표기 · 생성물 둘(`CHANGELOG.md` · `migration_table.md` 의 줄) · 이행표 칸 |
-| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 차례 C — 대기열 [Q-374]<!--r774512895880--> · 계획 7 절(판 판정) |
+| **경위** | 조율형 [`sdd_pilot_feedback_round4`](../../../../Works/sdd_pilot_feedback_round4/work_plan.md)<!--r812224051588--> 차례 C — 대기열 [Q-374](../../../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · 계획 7 절(판 판정) |
 | **닫힌 조건** | 판 `v8.283` 의 변경로그 · 설정 열쇠 · 본문 판 표기 · 이행표 칸이 맞고 `check_all` 4 · 15 단계가 통과한다 |
 
 > **이 문서가 쓰는 기호**: **끝남**은 ✅

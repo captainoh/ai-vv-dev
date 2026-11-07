@@ -2291,7 +2291,7 @@ tag: t299259570106
 | phase_196 | `894364036858` |  |  | 수동 | [phase_196.md](Implementation/documentation_system/doc_rules/feature_task/phase_196.md) | (파일) | 5 |
 | phase_196 | `972410997927` |  |  | 수동 | [phase_196.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_196.md) | (파일) | 2 |
 | phase_197 | `588429670126` |  |  | 수동 | [phase_197.md](Implementation/skills/doc_procedure/feature_task/phase_197.md) | (파일) | 2 |
-| phase_197 | `593356583350` |  |  | 수동 | [phase_197.md](Implementation/documentation_system/doc_rules/feature_task/phase_197.md) | (파일) | 4 |
+| phase_197 | `593356583350` |  |  | 수동 | [phase_197.md](Implementation/documentation_system/doc_rules/feature_task/phase_197.md) | (파일) | 5 |
 | phase_197 | `694482220054` |  |  | 수동 | [phase_197.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_197.md) | (파일) | 1 |
 | phase_198 | `964267401957` |  |  | 수동 | [phase_198.md](Implementation/skills/doc_procedure/feature_task/phase_198.md) | (파일) | 3 |
 | phase_198 | `989537452956` |  |  | 수동 | [phase_198.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_198.md) | (파일) | 2 |
@@ -3363,7 +3363,7 @@ tag: t299259570106
 | work_plan | `809232459814` |  |  | 수동 | [work_plan.md](Works/tag_design_code_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `809845313226` |  |  | 수동 | [work_plan.md](Works/skeleton_result_pointer/work_plan.md) | (파일) | 2 |
 | work_plan | `811537145680` |  |  | 수동 | [work_plan.md](Works/indented_zone_anchors/work_plan.md) | (파일) | 3 |
-| work_plan | `812224051588` |  |  | 수동 | [work_plan.md](Works/sdd_pilot_feedback_round4/work_plan.md) | (파일) | 4 |
+| work_plan | `812224051588` |  |  | 수동 | [work_plan.md](Works/sdd_pilot_feedback_round4/work_plan.md) | (파일) | 5 |
 | work_plan | `813886507332` |  |  | 수동 | [work_plan.md](Works/deploy_chain/work_plan.md) | (파일) | 5 |
 | work_plan | `814695142493` |  |  | 수동 | [work_plan.md](Works/stale_sweep_2026-09/work_plan.md) | (파일) | 3 |
 | work_plan | `818043910054` |  |  | 수동 | [work_plan.md](Works/test_runner_of_record/work_plan.md) | (파일) | 2 |
@@ -3766,7 +3766,7 @@ tag: t299259570106
 | work_task | `855168992643` |  |  | 수동 | [work_task.md](Works/profile_shape_exemption/work_task.md) | (파일) | 2 |
 | work_task | `856982139665` |  |  | 수동 | [work_task.md](Works/stale_sweep_2026-09/work_task.md) | (파일) | 0 |
 | work_task | `856989546564` |  |  | 수동 | [work_task.md](Works/version_entry_check/work_task.md) | (파일) | 1 |
-| work_task | `858374804285` |  |  | 수동 | [work_task.md](Works/sdd_pilot_feedback_round4/work_task.md) | (파일) | 7 |
+| work_task | `858374804285` |  |  | 수동 | [work_task.md](Works/sdd_pilot_feedback_round4/work_task.md) | (파일) | 8 |
 | work_task | `859755508445` |  |  | 수동 | [work_task.md](Works/spec_repo_link/work_task.md) | (파일) | 2 |
 | work_task | `865016484468` |  |  | 수동 | [work_task.md](Works/concurrent_session_policy/work_task.md) | (파일) | 1 |
 | work_task | `866239838981` |  |  | 수동 | [work_task.md](Works/doc_eol_check/work_task.md) | (파일) | 1 |
@@ -4001,7 +4001,7 @@ tag: t299259570106
 | 체계 §5.2.3 | `565838243793` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.2.3 `type` × `status` — 허용 조합 (… | 4 |
 | 체계 §5.2.4 | `105895485722` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.2.4 `type` × **최상위 구역** — 무엇이 필… | 36 |
 | 체계 §5.2.5 | `619387331328` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.2.5 `implements` 는 «바로 위» 를 가리킨… | 65 |
-| 체계 §5.3 | `578290112078` | 체계 |  | 자동 | [052_reference.md](documentation_system/052_reference.md) | 5.3 SSOT — 한 사실은 한 곳 | 100 |
+| 체계 §5.3 | `578290112078` | 체계 |  | 자동 | [052_reference.md](documentation_system/052_reference.md) | 5.3 SSOT — 한 사실은 한 곳 | 103 |
 | 체계 §5.3.1 | `813540782699` | 체계 |  | 자동 | [052_reference.md](documentation_system/052_reference.md) | 5.3.1 절과 파일에 «Tag» 를 붙인다 (이 문서 v8… | 236 |
 | 체계 §5.4 | `877926471159` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.4 신선도(staleness) 추적 | 31 |
 | 체계 §5.5 | `486376480671` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.5 수치는 손으로 적지 않는다 | 24 |

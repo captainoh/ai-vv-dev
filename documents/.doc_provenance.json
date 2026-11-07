@@ -91,12 +91,12 @@
     "documents/SDD/010_SDD_deploy/": "d6a2fafb5a74b1140b58ea33fd859a26358e9a324afe402df18b5a0ec7120d1a"
   },
   "documents/Implementation/documentation_system/doc_rules/feature_plan.md": {
-    "documents/SDD/040_SDD_documentation_system.md": "912df653106bf2d74c915832437b7edffba18f203ff53adab0d47181f27b3198",
+    "documents/SDD/040_SDD_documentation_system.md": "475bb441648476b36671c4ed102b99d2a099cbc4caae4bd3335a67fa47a5c613",
     "documents/SDD/040_SDD_documentation_system/030_traceability.md": "e528c3b07633b22db6d42f654f18c648f7b8e7453a392834667fb97bbe3ec21f",
     "documents/SDD/040_SDD_documentation_system/032_edition.md": "fc000fff3153a46663d397756ef338d985486c9c38dacbf8ec41bd88374e80ef",
     "documents/SDD/040_SDD_documentation_system/033_absorb.md": "8825ca95e3dde4b3458eb619635a987b62edddfa006c6212a5e48f593d115de1",
     "documents/SDD/040_SDD_documentation_system/034_generated.md": "7270fa994e8c96c5a6211f89bd57a548be4bee79e89e48bc2cd955ca0f36e334",
-    "documents/SDD/040_SDD_documentation_system/": "e4e07222c75621b94e7038b4df41994c04491720e59acfdb1a0b7194d81bc38a"
+    "documents/SDD/040_SDD_documentation_system/": "c6aa16b843d7eeebf229c55cdedebbae98fb92fc1916fc93a51910b9e48a1651"
   },
   "documents/Implementation/documentation_system/edition_migration/feature_plan.md": {
     "documents/SDD/040_SDD_documentation_system/032_edition.md": "fc000fff3153a46663d397756ef338d985486c9c38dacbf8ec41bd88374e80ef",
@@ -203,12 +203,12 @@
     "documents/SDD/010_SDD_deploy.md": "0f23154a9f49221dd893e650efc45b45fea24172cb260844419958b23bbb510e",
     "documents/SDD/020_SDD_rule_monitoring.md": "a8fc534fae9d3a5cc899c739369e2752017787fdf5beb8f858bbe4d68f76f7c5",
     "documents/SDD/030_SDD_skills.md": "f85916f8550f40b7fc216ffda18b5ab72d54399646c4849c5cef90c82feb7df0",
-    "documents/SDD/040_SDD_documentation_system.md": "912df653106bf2d74c915832437b7edffba18f203ff53adab0d47181f27b3198",
+    "documents/SDD/040_SDD_documentation_system.md": "475bb441648476b36671c4ed102b99d2a099cbc4caae4bd3335a67fa47a5c613",
     "documents/SDD/050_SDD_tag_tool.md": "cd0c62a00f7ec99e02fb4e26629df10390f27dcbe99fcc55653616610b55a595",
     "documents/SyRS/000_SyRS_ai_agent_skills.md": "6de037bef6175609b16f4f175c97075783601134653d3dcad245dbae8059a93a",
     "documents/SDD/010_SDD_deploy/": "d6a2fafb5a74b1140b58ea33fd859a26358e9a324afe402df18b5a0ec7120d1a",
     "documents/SDD/020_SDD_rule_monitoring/": "8f335856dd87e5514265ee06d8bf5407a0a37b98d3b2b3393b08e287fbf69988",
-    "documents/SDD/040_SDD_documentation_system/": "e4e07222c75621b94e7038b4df41994c04491720e59acfdb1a0b7194d81bc38a",
+    "documents/SDD/040_SDD_documentation_system/": "c6aa16b843d7eeebf229c55cdedebbae98fb92fc1916fc93a51910b9e48a1651",
     "documents/SDD/050_SDD_tag_tool/": "507c0344eae4a07ebabafe4ed43f2bab1170e80a1091956e9373b7167ee007a1",
     "documents/SyRS/000_SyRS_ai_agent_skills/": "da7d5e95d2f0458a889386c45fef8e675f4d1cf0fffe508c6472e8466108747b"
   },
@@ -311,7 +311,7 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "0cc987ac6962341221e5b8e35f9a8a0c843ea0eec44865cc78d6db20efaa81c4",
-    "documents/documentation_system/041_chain.md": "b52f2960dd6ab590977cba6105f3b596813c6b71727a45365580466fdf2743d0",
+    "documents/documentation_system/041_chain.md": "4c9490b8f0f27c05aa0a70fa98a89c4844965c926a2d3ba3b0599321b8e7751c",
     "documents/documentation_system/042_non_chain.md": "b489f1bfcfc321f4eb81c89d63f95c753f5eaec7b9982374f4eda4b11a717848",
     "documents/documentation_system/050_format.md": "15fbab1b34614cee92f204151bac39e3784550995def4fe944a5c3b141a098ab"
   },
@@ -428,7 +428,7 @@
     "install/install.sh": "6854af84e639e4b7058918a15c049f496301ae88500f214697ced03ed44767a1"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "9ccd0cfa341865cfeef463aed6af1b98b403569b2fad33c851a64253156b1092"
+    "documents/SDD/": "cb5536b8d97ebb1c1b09cdc9859108062cb51878d28d80e06620756fa91e37c3"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",

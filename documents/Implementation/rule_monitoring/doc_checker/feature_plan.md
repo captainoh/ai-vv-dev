@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-05
+updated: 2026-11-07
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29]
@@ -635,6 +635,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-07** — [Phase 273](feature_task/phase_273.md)<!--r789374873477--> — «미정» 목록 생성기: 품은 저장소에서 돌 때 표지가 그대로인 module 의 파일은 안 쓴다 · 부른 루트와 `--check` 는 그대로다(`Q-372`).
 
 - **2026-11-05** — [Phase 272](feature_task/phase_272.md)<!--r410067876089--> — 지도 색인: 기준 커밋을 이 저장소가 모르는 행은 표에 적힌 수를 둔다(`--check` 와 짓기가 같다) · 품은 저장소는 다시 세어 그대로 운다 · 설계 [DD-DS-33]<!--r441646677868--> 한 행 좁힘 · 한 행 신설. 경위: `triangle_game` 측정 · 조정자 AI 세션 지시.
 

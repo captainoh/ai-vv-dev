@@ -190,6 +190,66 @@ class Writer(unittest.TestCase):
             self.assertIn("tag: t333333333333", p.read_text(encoding="utf-8"))
 
 
+class HostRun(unittest.TestCase):
+    """품은 저장소에서 `--root .` 로 돌 때 — 표지가 그대로인 module 은 안 고친다(`Q-372`)."""
+
+    FILES = {"documents/SDD/a.md": SDD_B, "backend/documents/SDD/m.md": SDD_A}
+    DAY1, DAY2 = "2026-11-04", "2026-11-08"
+
+    def test_leaves_unchanged_module_alone(self):
+        with tree(self.FILES) as root:
+            run_gen(root, "--today", self.DAY1)
+            host, module = root / "documents/metrics.md", root / "backend/documents/metrics.md"
+            before = module.read_bytes()
+            rc, out = run_gen(root, "--today", self.DAY2)
+            self.assertEqual(rc, 0, out)
+            self.assertEqual(module.read_bytes(), before)
+            self.assertIn("이미 최신: backend/documents/metrics.md", out)
+            self.assertIn(f"(기준일 {self.DAY2})", host.read_text(encoding="utf-8"))
+
+    def test_writes_module_when_marks_changed(self):
+        """표지가 바뀌면 쓴다 — `--check` 가 잡는 것도 그대로다."""
+        with tree(self.FILES) as root:
+            run_gen(root, "--today", self.DAY1)
+            sdd, module = root / "backend/documents/SDD/m.md", root / "backend/documents/metrics.md"
+            before = module.read_text(encoding="utf-8")
+            sdd.write_bytes(SDD_A.replace("**미정**(2026-10-01)", "정했다", 1).encode("utf-8"))
+            rc, out = run_gen(root, "--check", "--today", self.DAY2)
+            self.assertEqual(rc, 1, out)
+            self.assertIn("backend/documents/metrics.md", out)
+            self.assertEqual(module.read_text(encoding="utf-8"), before)
+            rc, out = run_gen(root, "--today", self.DAY2)
+            self.assertEqual(rc, 0, out)
+            self.assertIn(f"(기준일 {self.DAY2})", module.read_text(encoding="utf-8"))
+            rc, out = run_gen(root, "--check", "--today", self.DAY2)
+            self.assertEqual(rc, 0, out)
+
+    def test_called_root_writes_today(self):
+        """그 루트를 직접 부르면 오늘로 쓴다 — module 의 원 저장소가 그렇게 돈다."""
+        with tree(self.FILES) as root:
+            run_gen(root, "--today", self.DAY1)
+            module = root / "backend/documents/metrics.md"
+            rc, out = run_gen(root / "backend", "--today", self.DAY2)
+            self.assertEqual(rc, 0, out)
+            self.assertIn(f"(기준일 {self.DAY2})", module.read_text(encoding="utf-8"))
+
+    def test_creates_missing_module_file(self):
+        with tree(self.FILES) as root:
+            run_gen(root, "--today", self.DAY2)
+            self.assertTrue((root / "backend/documents/metrics.md").is_file())
+
+    def test_leaves_module_that_differs_only_in_blank_lines(self):
+        """`--check` 가 «맞다» 로 보는 옛 틀도 품은 저장소에서는 안 고친다."""
+        with tree(self.FILES) as root:
+            run_gen(root, "--today", self.DAY1)
+            module = root / "backend/documents/metrics.md"
+            old = module.read_text(encoding="utf-8").replace("\n\n## 용어 요약표", "\n## 용어 요약표")
+            module.write_bytes(old.encode("utf-8"))
+            rc, out = run_gen(root, "--today", self.DAY2)
+            self.assertEqual(rc, 0, out)
+            self.assertEqual(module.read_text(encoding="utf-8"), old)
+
+
 class Layout(unittest.TestCase):
     """2026-11-04 시범 되먹임 — 두 제목 앞 빈 줄 · 옛 꼴을 울리지 않는 대조(`DD-DS-34`)."""
 

@@ -62,7 +62,7 @@ python scripts/gen_work_task_index.py --root <루트>      # Phase 색인
 python scripts/gen_changelog_index.py  --root <루트>      # 변경로그 색인
 python scripts/gen_completed_index.py  --root <루트>      # 완료 색인 — 구간 파일의 닻을 읽는다
 python scripts/gen_code_map_index.py   --root <루트>      # 지도 색인 — 씨앗이 있는 루트만
-python scripts/gen_undecided.py        --root <루트>      # «미정» 목록 — 자기 metrics 생성기가 있는 루트는 건드리지 않는다
+python scripts/gen_undecided.py        --root <루트>      # «미정» 목록 — 자기 metrics 생성기가 있는 루트 · 표지가 그대로인 흡수 module 은 건드리지 않는다
 python scripts/gen_works_index.py      --root <루트>      # Works 색인
 python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
 python scripts/gen_tags.py --root <루트> --fuse-anchors   # 접기 — 한 줄의 닻 여럿을 하나로

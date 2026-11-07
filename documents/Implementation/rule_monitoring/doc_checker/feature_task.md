@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-05
+updated: 2026-11-07
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -202,6 +202,7 @@ tag: t344324237103
 | 270 | [`check_all` 17 · 18 단계 · 이 저장소의 첫 `metrics.md` ✅ (2026-11-04)](feature_task/phase_270.md)<!--r772474991138--> | 🟢 |
 | 271 | [시범 되먹임을 도구에 — 경로 로더 · `metrics.md` 빈 줄과 너그러운 대조 · 지도 색인의 미커밋 셈과 표 뒤 ✅ (2026-11-04)](feature_task/phase_271.md)<!--r342398781583--> | 🟢 |
 | 272 | [지도 색인이 module 의 단독 저장소에서 울지 않게 — 세지 못하는 행은 적힌 수를 둔다 ✅ (2026-11-05)](feature_task/phase_272.md)<!--r410067876089--> | 🟢 |
+| 273 | [품은 저장소에서 «미정» 목록 생성기가 표지 그대로인 module 을 안 고치게 (2026-11-07)](feature_task/phase_273.md)<!--r789374873477--> | 🟡 |
 
 ## 변경이력
 

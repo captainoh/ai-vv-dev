@@ -17,6 +17,8 @@
 날짜
   «지난 날수» 는 날마다 바뀐다. `--check` 는 그 파일에 적힌 기준일로 다시 지어 견준다 —
   표지가 바뀌었을 때만 «낡았다» 로 운다([체계 §5.5.5]<!--r569348331303--> (6)).
+  쓸 때는 부른 루트만 오늘로 짓는다 — 품은 저장소에서 `--root .` 로 돌면 흡수한 module 은
+  표지가 그대로일 때 고치지 않는다(`_reads_recorded_date`).
 
 사용
   python scripts/gen_undecided.py --root <저장소 루트> [--today YYYY-MM-DD]
@@ -94,6 +96,17 @@ def _no_blank(text: str) -> str:
     return "\n".join(line for line in text.split("\n") if line.strip())
 
 
+def _reads_recorded_date(check: bool, doc_root: Path, top: Path) -> bool:
+    """그 파일에 적힌 기준일로 견주나 — 아니면 오늘로 짓나.
+
+    `--check` 는 늘 적힌 날로 견준다. 쓸 때는 부른 루트만 오늘로 짓는다.
+    🔴 품은 저장소에서 `--root .` 로 돌면 흡수한 module 은 표지가 그대로일 때 고치지 않는다 —
+       «지난 날수» 만 바뀐 파일을 쓰면 module 의 날짜가 움직여 되돌려야 했다(대기열 `Q-372` ·
+       `triangle_game` 2026-11-05 · 2026-11-07). 표지가 바뀌었으면 쓴다 — 안 쓰면 `--check` 가 운다.
+    """
+    return check or doc_root.resolve() != top
+
+
 def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
     target = doc_root / DOCS / TARGET
     rel = target.relative_to(top).as_posix() if target.is_relative_to(top) else target.as_posix()
@@ -108,21 +121,25 @@ def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
             return 0
     elif not _sdd_docs(doc_root / DOCS):
         return 0
+    recorded = bool(cur) and _reads_recorded_date(check, doc_root, top)
     day = today
-    if check and cur:
+    if recorded:
         day = undecided_basis_date(cur) or today
     new = render(doc_root, day, target)
     if cur and same_ignoring_updated(cur, new) and target.read_bytes() == cur.encode("utf-8"):
         print(f"[gen_undecided] 이미 최신: {rel}")
         return 0
-    if check and cur and same_ignoring_updated(_no_blank(cur), _no_blank(new)) \
+    if recorded and same_ignoring_updated(_no_blank(cur), _no_blank(new)) \
             and target.read_bytes() == cur.encode("utf-8"):
-        print(f"[gen_undecided] 이미 최신(빈 줄만 다르다 — --check 없이 돌리면 맞춰진다): {rel}")
+        print(f"[gen_undecided] 이미 최신(빈 줄만 다르다 — 그 루트에서 --check 없이 돌리면 맞춰진다): {rel}")
         return 0
     if check:
         print(f"[gen_undecided] 🔴 «미정» 목록이 설계 문서와 어긋난다: {rel}")
         print("  --check 없이 다시 실행할 것")
         return 1
+    if recorded:                       # 표지가 바뀐 module — 적힌 날이 아니라 오늘로 쓴다
+        day = today
+        new = render(doc_root, day, target)
     write_generated(target, new, today=day)
     print(f"[gen_undecided] 갱신: {rel}")
     return 0

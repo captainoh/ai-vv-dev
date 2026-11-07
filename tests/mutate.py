@@ -28,6 +28,7 @@ import helpers  # noqa: E402,F401 — scripts/ · hooks/ 를 sys.path 에 넣는
 import check_docs as C  # noqa: E402
 import doc_check_notice as D  # noqa: E402
 import gen_changelog_index as G  # noqa: E402
+import gen_undecided as U  # noqa: E402
 import session_close_notice as H  # noqa: E402
 import surface_check_notice as S  # noqa: E402
 
@@ -63,7 +64,7 @@ def main() -> int:
         🔴 먼저 «가진» 모듈을 고른다 — 셋 다 없으면 `AttributeError` 로 즉시 죽는다.
            조용히 넘기면 «뮤테이션을 걸었다고 믿는데 아무것도 안 바뀐» 상태가 된다.
         """
-        mod = next((m for m in (H, C, D, G, S) if hasattr(m, target)), None)
+        mod = next((m for m in (H, C, D, G, S, U) if hasattr(m, target)), None)
         if mod is None:
             raise AttributeError(f"어느 모듈에도 없다: {target}")
         orig = getattr(mod, target)
@@ -168,6 +169,14 @@ def main() -> int:
                for b in e.get("message", {}).get("content", [])), coord)
     mutate("H10 — 표지 줄이 샌다", "STATE_MARK", "[없는 표지]", coord)
     mutate("H10 — 늘 --defer-state", "coordinator_session", lambda p: True, coord)
+
+    # (23)~(25) 품은 저장소의 «미정» 목록(대기열 `Q-372` · 2026-11-07).
+    #      첫째가 옛 결함이다 — 날이 바뀌면 표지가 그대로인 module 의 파일까지 고쳤다.
+    host = "test_undecided.HostRun"
+    mutate("미정 — module 도 오늘로 쓴다", "_reads_recorded_date", lambda c, d, t: c, host)
+    mutate("미정 — 부른 루트도 적힌 날로", "_reads_recorded_date", lambda c, d, t: True, host)
+    mutate("미정 — --check 가 오늘로 견준다", "_reads_recorded_date",
+           lambda c, d, t: d.resolve() != t, "test_undecided.Writer")
 
     print()
     holes = [n for n, f in rows if not f]

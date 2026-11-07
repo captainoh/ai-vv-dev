@@ -152,7 +152,7 @@
     "skills/doc-syrs/SKILL.md": "59ad8e678fd2a02cc6522d64162121f1d82a258af1ba77e52a4a0559cd87defe",
     "skills/doc-sdd/SKILL.md": "d745ae04f19e987a104d8f1edd83d9aaaf3fb8515bc1f33d278ed4b128341e8e",
     "skills/doc-impl/SKILL.md": "822e979abe7d0ce4752d50f0998826f1fbfa38b79c5f269f733303c2f90c18e3",
-    "skills/doc-edition/SKILL.md": "90f971eca27bf2c7da202386a27a3ee242243854da355e8e777cbd7a60838f8f",
+    "skills/doc-edition/SKILL.md": "9b209f02563f050f336990619aada70337082c4749741aaa2810ab73cc875a39",
     "skills/doc-adopt/SKILL.md": "e233767455bf3ddf4c2b4d06357e6a5c6775790be75207a01f52d9cc620cff13",
     "skills/doc-language/SKILL.md": "345fdae33f996d4ddbcfd0619036eb8c993d2e0e519c60331113bd5263eb3aab",
     "skills/doc-split/": "7f8b05eb4c23b2a94b94ae163cd57ce0b50af0e178a635892ec4f6f0ffd9f2f2",
@@ -295,7 +295,7 @@
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "c56b6418d15c240041c99d9e6fd80c608f1a8b9d68a90189b66636e095ff5f94",
+    "skills/": "bcb949b9835e4e0bf36c2a23e7dbe76b3ddc7dc1bf81a25a24776f535196de7c",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/SDD/040_SDD_documentation_system.md": {

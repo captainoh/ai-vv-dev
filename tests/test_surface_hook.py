@@ -204,6 +204,33 @@ class TestSessionAttribution(unittest.TestCase):
             said = self._run(d, edited=["documents/SyRS/000_SyRS_ai_agent_skills.md"])
         self.assertIn("지적 1", said)
 
+    def test_skip_line_with_notes_does_not_block(self):
+        """🔴 «건너뛴다» 줄에 붙인 말은 Stop 을 막지 않는다 (`Q-369` · 2026-11-07).
+
+        따로 찍으면 파일이 미커밋인 동안 사람 턴마다 턴이 하나씩 는다.
+        """
+        import io
+        import json
+        import subprocess
+        import tempfile
+        from contextlib import redirect_stderr
+        from unittest import mock
+
+        line = (f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({self.REL})"
+                " · 앞서 지적한 줄 2 이 그대로다 · 지운 줄 1 은 표면 검토가 안 본다")
+        done = subprocess.CompletedProcess([], 0, line, "")
+        buf = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(H.sys, "stdin", io.StringIO(json.dumps({}))), \
+                mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
+                mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
+                mock.patch.object(H.subprocess, "run", return_value=done), \
+                redirect_stderr(buf):
+            with mock.patch.object(H, "find_root", return_value=Path(d)):
+                rc = H.main()
+        self.assertEqual(rc, 0)
+        self.assertEqual(buf.getvalue(), "")
+
 
 class TestShellEditsDefeatAttribution(unittest.TestCase):
     """🔴 «편집 도구» 만으로는 이 세션의 편집을 다 못 본다 (Phase 22 · 2026-09-01).

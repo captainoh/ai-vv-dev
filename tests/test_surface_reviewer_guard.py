@@ -268,7 +268,8 @@ class TestRunOneGuards(_Guarded):
         self.assertEqual(buf.getvalue().strip(), "", "되먹임을 내면 검토자 쪽 턴이 늘어난다")
         rows = self._rows(log)
         self.assertEqual(len(rows), 1)
-        self.assertIn("다른 검토가 도는 중", rows[0]["failure"])      # [SR-45] — 건너뛴 사실은 남는다
+        self.assertNotIn("failure", rows[0], "실패 줄에 섞이면 진짜 실패를 못 센다")
+        self.assertIn("다른 검토가 도는 중", rows[0]["skipped"])      # [SR-45] — 건너뛴 사실은 남는다
         self.assertIn("at", rows[0])
 
     def test_sweep_sibling_is_not_blocked(self):

@@ -184,14 +184,91 @@ def new_lines(root: Path, rel: str, state: dict, digest: str = "") -> list[tuple
     return [(n, l) for n, l in live_lines(text) if _norm(l) and _key(l) not in seen]
 
 
-def mark_seen(root: Path, rel: str, state: dict, digest: str = "") -> None:
+def mark_seen(root: Path, rel: str, state: dict, digest: str = "",
+              flagged: set[str] | None = None) -> None:
     text = (root / rel).read_text(encoding="utf-8", errors="replace")
+    left = still_flagged(text, _entry(state, rel), digest) | (flagged or set())
     state[rel] = {"digest": digest,
                   "lines": sorted({_key(l) for _, l in live_lines(text) if _norm(l)})}
+    # 🔴 없으면 키를 안 둔다 — 옛 꼴 그대로라 되돌릴 길을 막지 않는다 (`Q-369`).
+    if left:
+        state[rel]["flagged"] = sorted(left)
+
+
+def _same_questions(e: dict, digest: str) -> bool:
+    return not digest or e["digest"] == digest
+
+
+def still_flagged(text: str, e: dict, digest: str = "") -> set[str]:
+    """앞서 지적한 줄 가운데 지금도 그대로인 줄의 키 — 물음 집합이 바뀌었으면 없다.
+
+    🔴 다시 묻지 않고 «세어 적는다» (`Q-369` · 2026-11-07) — 다시 실으면 근거 상한 안에서
+       방금 고친 줄을 밀어낸다. 안 적으면 판단해 둔 줄과 잊은 줄이 안 갈린다.
+    """
+    if not _same_questions(e, digest):
+        return set()
+    return set(e.get("flagged", [])) & {_key(l) for _, l in live_lines(text) if _norm(l)}
+
+
+def answer_flagged(text: str, answer: str) -> set[str]:
+    """이번 답이 `Yes` 로 적은 근거 줄의 키 — 없는 줄 · 물을 수 없는 줄은 뺀다."""
+    lines = dict(live_lines(text))
+    out = set()
+    for m in BLOCK.finditer(answer):
+        if m.group(2) != "Yes":
+            continue
+        for n in re.findall(r"L(\d+)", m.group(3)):
+            line = lines.get(int(n), "")
+            if _norm(line):
+                out.add(_key(line))
+    return out
+
+
+def deleted_count(text: str, e: dict, digest: str = "") -> int:
+    """찍어 둔 줄 가운데 지금 없는 줄의 수 — git 없이 센다. 옮긴 줄은 그대로라 안 센다."""
+    if not _same_questions(e, digest):
+        return 0
+    return len(set(e["lines"]) - {_key(l) for _, l in live_lines(text) if _norm(l)})
+
+
+def left_note(text: str, e: dict, digest: str, deleted: bool = False) -> str:
+    """회차 줄 · «건너뛴다» 줄 끝에 붙일 말 (`Q-369` · 2026-11-07).
+
+    🔴 따로 찍지 않는다 — `hook H10` 은 «건너뛴다» 가 든 줄만 거르고 그 밖의 줄은 Stop 을 막는다.
+       따로 찍으면 파일이 미커밋인 동안 사람 턴마다 턴이 하나씩 는다.
+    """
+    parts = []
+    left = len(still_flagged(text, e, digest))
+    if left:
+        parts.append(f"앞서 지적한 줄 {left} 이 그대로다")
+    gone = deleted_count(text, e, digest) if deleted else 0
+    if gone:
+        parts.append(f"지운 줄 {gone} 은 표면 검토가 안 본다")
+    return "".join(f" · {p}" for p in parts)
+
+
+def edited_lines(root: Path, rel: str) -> set[int]:
+    """이번 편집이 더한 줄 — `git diff -U0 HEAD` 의 새 쪽. git 이 답하지 못하면 빈 집합."""
+    try:
+        r = subprocess.run(["git", "-C", str(root), "diff", "--no-color", "--no-ext-diff",
+                            "-U0", "HEAD", "--", rel],
+                           capture_output=True, text=True, timeout=20,
+                           encoding="utf-8", errors="replace")
+    except (OSError, subprocess.TimeoutExpired):
+        return set()
+    if r.returncode != 0:
+        return set()
+    out: set[int] = set()
+    for m in HUNK.finditer(r.stdout or ""):
+        start, count = int(m.group(1)), int(m.group(2) or 1)
+        out.update(range(start, start + count))
+    return out
 
 
 # ── 대조 ([SDD_RM §3.11]<!--r286005509756--> · [ADR-0021 §2.1]<!--r825763168345-->) ─────────────────────────
 BLOCK = re.compile(r"ITEM\s+(\S+)\s+JUDGE\s+(\S+)\s+LINES\s+([^\n]*)", re.S)
+HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", re.M)
+SPOT_MAX = 100         # 「바뀐 자리」 상한 — 값의 정본은 여기다 (`Q-369` · 2026-11-07)
 
 
 def verify(root: Path, doc_rel: str, layer: str, asked: list[str], answer: str) -> list[tuple]:
@@ -297,20 +374,49 @@ def fold_sections(answer: str, item: str, smap: dict) -> str:
     return ""
 
 # ── 지적 회차의 기록 (2026-08-26 · 두 층으로 2026-08-27) ──────────
-LOG_MAX = 200          # 회전 상한 — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
+LOG_MAX = 200          # 회전 상한(답 · 실패 행) — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
+LOG_SKIPPED_MAX = 50   # 회전 상한(건너뜀 행) — 값의 정본은 여기다 (`Q-369` · 2026-11-07)
 
 
 LOG_CHECK_BYTES = 512 * 1024   # 이보다 작으면 줄을 세지 않는다 — 싼 검사 먼저
 
+SKIPPED_KEY = "skipped"        # 건너뜀 행의 키 — 실패 행의 `failure` 와 «키로» 가른다
+REVIEWING_WHY = "다른 검토가 도는 중"
+
+
+def _is_skipped_row(line: str) -> bool:
+    """건너뜀 행인가 — 2026-11-07 전의 행은 `failure` 글로 안다(옛 행은 고치지 않는다)."""
+    try:
+        row = json.loads(line)
+    except ValueError:
+        return False
+    if not isinstance(row, dict):
+        return False
+    return SKIPPED_KEY in row or REVIEWING_WHY in str(row.get("failure", ""))
+
+
+def rows_to_keep(lines: list[str]) -> list[str]:
+    """회전이 남길 행 — 답 · 실패 행을 건너뜀 행보다 먼저 지킨다. 차례는 그대로다.
+
+    🔴 건너뜀 행이 96 % 라 뒤에서 자르면 답과 실패가 회전 한 번에 사라졌다(`Q-369` ·
+       2026-11-07 실측: 2026-11-05 의 실패 30 행이 하나도 안 남았다).
+    """
+    skipped = [i for i, line in enumerate(lines) if _is_skipped_row(line)]
+    gone = set(skipped)
+    others = [i for i in range(len(lines)) if i not in gone]
+    keep = set(others[-LOG_MAX:]) | set(skipped[-LOG_SKIPPED_MAX:])
+    return [line for i, line in enumerate(lines) if i in keep]
+
 
 def rotate_log(f: Path) -> None:
-    """상한을 넘으면 앞부분을 버린다 (Q-178 · 2026-09-01 · `check_answer` 선례).
+    """상한을 넘으면 건너뜀 행과 오래된 행을 버린다 (Q-178 · 2026-09-01 · `check_answer` 선례).
 
     🔴 **경합을 «없애는» 것이 아니라 «드물게» 만든다** — 이 자리는 여전히
        읽고-고쳐-쓰기다. 다만 상한을 넘을 때만 돌아 빈도가 `1/N` 로 줄고,
-       그때 잃는 것은 **가장 오래된 행** 이라 피해가 작다.
+       그때 잃는 것은 **건너뜀 행과 가장 오래된 행** 이라 피해가 작다.
     🔴 날짜별 파일로 나누지 «않는다» — 읽는 자리가 갈리면 「나중에 재는」 일이
        파일을 모으는 일부터 시작하게 된다.
+    🔴 버릴 것이 없으면 쓰지 않는다 — 전체 쓰기는 경합의 창이다.
     """
     try:
         if f.stat().st_size < LOG_CHECK_BYTES:
@@ -318,7 +424,10 @@ def rotate_log(f: Path) -> None:
         lines = f.read_text(encoding="utf-8").splitlines()
         if len(lines) <= LOG_MAX:
             return
-        f.write_bytes(("\n".join(lines[-LOG_MAX:]) + "\n").encode("utf-8"))
+        kept = rows_to_keep(lines)
+        if len(kept) == len(lines):
+            return
+        f.write_bytes(("\n".join(kept) + "\n").encode("utf-8"))
     except Exception:
         pass
 
@@ -373,7 +482,9 @@ def keep_answer(path: str | None, source: str, judged: str,
         # 🔴 «좌표» 를 요약층에 담는다 — 원문을 안 남겨도 되짚을 수 있어야 한다.
         #    `BLOCK` 을 재사용한다(사본을 두면 «묻는 형식» 과 «읽는 형식» 이 갈린다).
         coord = {m.group(1): m.group(3).strip() for m in BLOCK.finditer(answer)}
+        # 🔴 «시각» 을 남긴다 (`Q-369` · 2026-11-07) — 답 행에 없어 회차의 차례를 행 순서로만 알았다.
         row = json.dumps({"repo": repo, "judged": judged, "source": source,
+                          "at": datetime.now().isoformat(timespec="seconds"),
                           "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
                           "verdict": [{"item": i, "grade": g, "why": w,
                                        "lines": coord.get(i, "")} for i, g, w in result],
@@ -392,8 +503,11 @@ def keep_answer(path: str | None, source: str, judged: str,
 
 def keep_failure(path: str | None, source: str, judged: str,
                  reason: str, prompt_bytes: int, fresh: int,
-                 repo: str = "") -> None:
+                 repo: str = "", key: str = "failure") -> None:
     """검토가 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
+
+    🔴 «다른 검토가 도는 중» 은 `key=SKIPPED_KEY` 로 남긴다 (`Q-369` · 2026-11-07) —
+       상태를 안 찍어 다음에 다시 묻는 회차라 실패가 아니다. 실패 줄에 섞이면 진짜 실패를 못 센다.
 
     🔴 종전에는 화면에만 떴다. `keep_answer` 는 «지적 1 이상» 일 때만 남기는데
        실패 회차는 지적이 «없어서» 그 조건에 영영 안 걸린다.
@@ -414,7 +528,7 @@ def keep_failure(path: str | None, source: str, judged: str,
         # 🔴 «시각» 을 남긴다 (`Q-247` · 2026-09-13) — 실패율이 «언제부터» 올랐는지를
         #    이 로그로 못 쟀다. 검토자의 대화 저장소를 뒤져 겨우 맞췄다.
         row = json.dumps({"repo": repo, "judged": judged, "source": source,
-                          "failure": reason, "prompt_bytes": prompt_bytes,
+                          key: reason, "prompt_bytes": prompt_bytes,
                           "fresh": fresh,
                           "at": datetime.now().isoformat(timespec="seconds")},
                          ensure_ascii=False)
@@ -767,7 +881,9 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
         body = []
         for line in out.splitlines():
             if line.startswith(STATE_MARK):
-                asked.append(line[len(STATE_MARK):].strip())
+                # 지적 낸 줄의 키가 탭 뒤에 온다 (`Q-369`) — 자식은 상태를 안 쓴다
+                done, _, keys = line[len(STATE_MARK):].strip().partition("\t")
+                asked.append((done, set(keys.split())))
             else:
                 body.append(line)
         text = chr(10).join(body).rstrip()
@@ -777,10 +893,11 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
     # 🔴 상태는 «여기서 한 번» 쓴다 — 물은 것만 표시한다(건너뜀은 rc 로 갈리지 않는다).
     if asked:
         state = load_state(root)
-        for rel in asked:
+        for rel, flagged in asked:
             layer = resolve_layer(rel, root)
             if layer:
-                mark_seen(root, rel, state, item_digest(a.rules_root or rules_root(), layer))
+                mark_seen(root, rel, state, item_digest(a.rules_root or rules_root(), layer),
+                          flagged)
         save_state(root, state)
         print(f"[표면] 상태 갱신 {len(asked)}건")
 
@@ -821,8 +938,11 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     state = load_state(root)
     digest = item_digest(rules, layer)
     fresh = new_lines(root, rel, state, digest)
+    entry = _entry(state, rel)
     if not fresh:
-        print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})")
+        body = (root / rel).read_text(encoding="utf-8", errors="replace")
+        print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})"
+              + left_note(body, entry, digest, deleted=True))
         return 0
 
     # 🔴 「바뀐 자리」는 «좌표와 무관하게» 보낸다 (Phase 14 · 2026-08-28).
@@ -842,10 +962,17 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     text = (root / rel).read_text(encoding="utf-8", errors="replace")
     prompt = build_prompt(rules, layer, rel, body=text)
     # 🔴 전수 회차에서는 「바뀐 자리」를 보내지 «않는다» (2026-08-28).
-    #    상태를 비우고 돌면 «모든 줄» 이 fresh 라 앞머리 20줄만 실리는데,
+    #    상태를 비우고 돌면 «모든 줄» 이 fresh 라 앞머리만 실리는데,
     #    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
     #    증분 회차의 «최근 편집을 먼저» 가 전수에서는 «앞부분을 먼저» 로 뒤집힌다.
-    spot = [] if sweep else [n for n, _ in fresh][:20]
+    # 🔴 줄 목록은 «이번 편집» 을 먼저 싣는다 (`Q-369` · 2026-11-07) — 물음 집합이 바뀐 첫 회차처럼
+    #    새 줄이 편집보다 많으면 파일 순서로 자를 때 앞머리만 가리킨다(`031_hook_doc.md` 614 줄).
+    #    이번 편집이 없으면 파일 순서다 — 커밋한 뒤 직접 부른 회차 · git 이 답하지 못한 회차.
+    spot = []
+    if not sweep:
+        nums = [n for n, _ in fresh]
+        edited = edited_lines(root, rel)
+        spot = ([n for n in nums if n in edited] or nums)[:SPOT_MAX]
     if spot:
         head = f"{coord} — " if coord else ""
         prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{head}줄 {spot}\n"
@@ -867,8 +994,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    그래도 [SR-45] 대로 «건너뛰었다» 는 로그에 남긴다. 상태는 안 찍으니 다음에 다시 묻는다.
     #    🔴 전수 회차는 묻지 않는다 — 형제 프로세스가 각자 표지를 두므로 서로를 막게 된다.
     if not sweep and reviewing_now(root):
-        keep_failure(log, rel, rel, "다른 검토가 도는 중 — 검토자 안의 hook 일 수 있다",
-                     len(prompt), len(fresh), root.name)
+        keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
+                     len(prompt), len(fresh), root.name, key=SKIPPED_KEY)
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)
@@ -904,7 +1031,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    읽는 시점에 어느 파일인지 알 수 없었다. 회차가 여럿 이어지면 지적과 파일이 섞인다
     #    (실측 2026-09-05: 네 회차가 한 화면에 나와 좌표를 «판정 대상» 기준으로 오독했다).
     #    🔴 정보가 없던 것이 아니라 «늦게» 왔다 — 순서만 바꾼다.
-    print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}")
+    print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}"
+          + left_note(text, entry, digest))
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
@@ -914,9 +1042,10 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —
         #    각자 자기 시점에 읽은 것을 되쓰기 때문이다.
         #    표지로 알리고 저장은 넘긴다. 경위: `Works/check_parallelism` Phase D
-        print(f"{STATE_MARK} {rel}")
+        keys = " ".join(sorted(answer_flagged(text, out)))
+        print(f"{STATE_MARK} {rel}" + (f"\t{keys}" if keys else ""))
     else:
-        mark_seen(root, rel, state, digest)
+        mark_seen(root, rel, state, digest, answer_flagged(text, out))
         save_state(root, state)
     return 0
 

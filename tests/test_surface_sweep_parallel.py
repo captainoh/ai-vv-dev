@@ -76,10 +76,23 @@ class TestParentWritesOnce(unittest.TestCase):
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
                  mock.patch.object(S, "item_digest", return_value="d0"), \
                  mock.patch.object(S, "mark_seen",
-                                   side_effect=lambda r, rel, st, dg: saved.append(rel)), \
+                                   side_effect=lambda r, rel, st, dg, flagged=None:
+                                   (saved.append(rel), self.flagged.update({rel: flagged}))), \
                  mock.patch.object(S, "save_state") as save:
                 rc = S.sweep_parallel(root, FILES, args(**kw))
             return rc, saved, save.call_count
+
+    def setUp(self):
+        self.flagged = {}
+
+    def test_flagged_keys_reach_the_parent(self):
+        """🔴 자식은 상태를 안 쓴다 — 지적 낸 줄은 표지의 탭 뒤로 넘어온다 (`Q-369`)."""
+        outs = [f"{S.STATE_MARK} {FILES[0]}\tabc def",
+                f"{S.STATE_MARK} {FILES[1]}",
+                f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({FILES[2]})"]
+        _rc, saved, _calls = self._run(outs)
+        self.assertEqual(sorted(saved), sorted(FILES[:2]), "탭이 경로에 섞이면 없는 파일을 찍는다")
+        self.assertEqual(self.flagged, {FILES[0]: {"abc", "def"}, FILES[1]: set()})
 
     def test_only_asked_are_marked(self):
         """🔴 표지를 낸 둘만 표시된다 — 셋째는 건너뛴 것이다."""

@@ -157,8 +157,8 @@
     "skills/doc-adopt/SKILL.md": "5c3b284cedbb0ceeae584133f42aa9c878fa323ee7966ca12935caa90b0561eb",
     "skills/doc-language/SKILL.md": "345fdae33f996d4ddbcfd0619036eb8c993d2e0e519c60331113bd5263eb3aab",
     "skills/doc-split/": "784ca15cbc69ee32ae44093fe41c42e3f6324c042a53ebde1ecc913303bce5db",
-    "skills/doc-coordinate/SKILL.md": "49ccea109de74a3d75713141ceb6d87690f6d018eed626b3a9494ce00fa40a5f",
-    "skills/doc-coordinate/references/handover.md": "e91f181d88dc105eb9ed77388fbba12a8f25d90727c5b254b482e5911d20ac6d",
+    "skills/doc-coordinate/SKILL.md": "6613cd38dc91c1ec6dc37d51e1e5adb266fe87e58782b672f5a9685178573716",
+    "skills/doc-coordinate/references/handover.md": "7fc408a2dcefcd8a6f499939628018cbc0b8813969318d6ec48addf8b8edb549",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
@@ -285,7 +285,7 @@
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "128e09daee1d9738be672edd3c509c48b24fd71c5f5a52a978eaedcd15d113fc",
+    "skills/": "c931920735518b78972c54cd14236158b2992b78ea922272e7510ef793230d00",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "documents/Guide/workflow.md": "2eb25927f7766de99703feb5ba3479796712e097e3a1d4ce88134dce2ae4c95b",
     "documents/Analysis/skill_layer_survey.md": "ad990ed43233d247294ab4cabc6a49e0f798adb7082caa40f19005628288bdcb"

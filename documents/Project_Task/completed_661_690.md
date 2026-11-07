@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 673 | 2026-11-07 | [품은 저장소에서 «미정» 목록 생성기가 표지 그대로인 module 을 안 고치게 했다](completed_661_690/entry_2026-11-07_q372_undecided_host_run.md)<!--r597504220190--> | — |
 | 672 | 2026-11-07 | [큰 `SKILL.md` 셋을 곁 문서로 떼어 한 번에 읽히게 했다](completed_661_690/entry_2026-11-07_q379_skill_md_one_read.md)<!--r959363654909--> | — |
 | 671 | 2026-11-07 | [시범 되먹임 4차를 규격 · skill · 운용에 들이고 판 `v8.283` · `v8.284` 로 올렸다](completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> | — |
 | 670 | 2026-11-07 | [조정자 AI 세션의 검토는 거르지 않고 «본 줄» 만 막았다](completed_661_690/entry_2026-11-07_q355_coordinator_seen_lines.md)<!--r884046031192--> | — |

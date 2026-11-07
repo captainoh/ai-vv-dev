@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-11-06
+updated: 2026-11-07
 status: reviewed
 tag: t180225282494
 ---
@@ -188,6 +188,7 @@ tag: t180225282494
 | [SR-77]<!--r782320190186--> 저장소가 표지 사전을 넓힌다 | `020_SDD_rule_monitoring` | **[§5.6](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r957812193192-->** | `check_docs.py` · `check_answer.py` |
 | [SR-75]<!--r586499091243--> 검사 범위가 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.4](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r159520905471-->** | `.doccheck.json` 의 `src_dirs` + 「목록 밖」 알림(`DD-RM-25`) |
 | [SR-74]<!--r671060399648--> 누구의 편집인가 | `020_SDD_rule_monitoring` | **[§3.12](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057-->** | `hook H10` — **거르지 않고 표시**(`DD-RM-24`) |
+| [SR-44]<!--r587004512699--> 검토는 그 작업 안에서 | `020_SDD_rule_monitoring` | **[§3.12](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057-->** | `hook H10` — 조정자 AI 세션의 «본 줄» 을 남기지 않는다 |
 | [SR-73]<!--r198006157012--> 회귀가 «언제» 도나 | `020_SDD_rule_monitoring` | **[§2.5](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r933993586605-->** | `check_all` **13단계** — 조건부 |
 | [SR-72]<!--r126777639369--> 실효 설정을 드러낸다 | `020_SDD_rule_monitoring` | **[§5.3](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r882477268766-->** | `check_docs.py --print-config` — [Phase 177](Implementation/rule_monitoring/doc_checker/feature_task/phase_177.md)<!--r506826483713--> |
 | [SR-34]<!--r548586679669--> 관련 파일 짚기 | `020_SDD_rule_monitoring` | **[§4.2](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
@@ -379,6 +380,9 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-07** — **§4.2 에 [SR-44]<!--r587004512699--> → `020_SDD_rule_monitoring` `§3.12` 행을 더했다** — 그 절의 새 소절이 이 요구를 받는다(대기열 `Q-355` · 사용자 «Q-355 SDD — 승인 · 보완 둘 함께 · 801행 Q-357 칸» · 조정자 AI 세션 전달).
+  경위: [Phase 229](Implementation/rule_monitoring/surface_checker/feature_task/phase_229.md)<!--r437021304403-->
 
 - **2026-11-06 (2차)** — **§4.2 의 [SR-10]<!--r837442057675--> ~ [SR-12]<!--r581489737230--> 을 갈랐다** — `010_SDD_deploy` 의 «절이 없다» 는 `deploy` 반영 뒤 `§6` · `§13.2` 가 받는데 그때 빠뜨렸다 · [SR-11]<!--r314712644277--> 만 규범 문장이 없어 미충족으로 남겼다. `030_SDD_skills` 의 `SR-10` 행은 걷었다 — `§1.2` 에 그 문장이 없었다(`Q-358` 묶음 2).
 

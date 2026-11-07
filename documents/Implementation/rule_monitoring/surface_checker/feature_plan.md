@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-06
+updated: 2026-11-07
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
@@ -48,6 +48,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-07** — [Phase 229](feature_task/phase_229.md)<!--r437021304403--> — `OCD` · `SDD` 를 승인받아 사슬 문서를 커밋했다 · 범위 표와 코드는 코드 회차에 고친다.
 
 - **2026-11-06** — [Phase 229](feature_task/phase_229.md)<!--r437021304403--> — 조정자 AI 세션의 «본 줄» 캐시를 막는다 — 계획을 세워 멈췄다(멈춤 `Q-355 계획`) · 코드와 설계는 아직 안 고쳤다.
 

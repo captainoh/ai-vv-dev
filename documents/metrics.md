@@ -1,6 +1,6 @@
 ---
 type: metrics
-updated: 2026-11-06
+updated: 2026-11-07
 status: reviewed
 tag: t936065561637
 generated_by: scripts/gen_undecided.py
@@ -26,13 +26,13 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 3건 · 가장 오래된 것 146일** (기준일 2026-11-06)
+**미정 3건 · 가장 오래된 것 147일** (기준일 2026-11-07)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
-| [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 146 |
-| [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 78 |
-| [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 75 |
+| [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 147 |
+| [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 79 |
+| [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 76 |
 
 ## 용어 요약표
 

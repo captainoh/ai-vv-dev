@@ -6,7 +6,14 @@ tag: t682138365086
 source:
   - documents/SDD/030_SDD_skills.md
   - skills/doc-work/SKILL.md
+  - skills/doc-work/references/skeleton.md
+  - skills/doc-work/references/tag_generators.md
+  - skills/doc-work/references/worker_side.md
+  - skills/doc-work/references/queue_closing.md
+  - skills/doc-work/references/staleness_update.md
   - skills/doc-verify/SKILL.md
+  - skills/doc-verify/references/check_all_steps.md
+  - skills/doc-verify/references/audit_by_hand.md
   - skills/doc-place/SKILL.md
   - skills/doc-trace/SKILL.md
   - skills/doc-migrate/SKILL.md
@@ -14,6 +21,9 @@ source:
   - skills/doc-ocd/SKILL.md
   - skills/doc-syrs/SKILL.md
   - skills/doc-sdd/SKILL.md
+  - skills/doc-sdd/references/placement.md
+  - skills/doc-sdd/references/code_map.md
+  - skills/doc-sdd/references/normative_round.md
   - skills/doc-impl/SKILL.md
   - skills/doc-edition/SKILL.md
   - skills/doc-adopt/SKILL.md

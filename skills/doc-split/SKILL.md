@@ -47,6 +47,7 @@ description: "Split a document that has grown too large into an entry file and s
 | **박제다** — `Decisions/` · `Analysis/` · 변경로그 한 건 · 닫힌 Phase | **나누지 않는다** — 그때의 사실이다 |
 | **쌓이기만 한다** — 완료 이력 · 변경이력 | **이 skill 이 아니다** — [체계 §4.13.2]<!--r263143846134--> 로 보낸다 |
 | **고쳐 나간다**(갱신형) | 나눈다 — 아래 차례. **사람이 정하는 자리는 차례 4 «결정 받기» 다** |
+| **skill 의 `SKILL.md` 다** | 짝 폴더로 나누지 않는다 — 로더가 읽는 파일이라 frontmatter 에 키를 더하지 못한다. 어떤 때에만 쓰는 절의 본문을 `references/` 로 떼고 번호 · 닻 · «언제 여나» 한 줄을 남긴다(2026-11-07 · [doc_procedure Phase 244](../../documents/Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690-->). 아래 차례는 같다 · `split_verify.py` 는 그 폴더를 안 읽는다 |
 
 ---
 

@@ -303,13 +303,6 @@ def apply_dict(rows: list[dict], known: dict) -> None:
         r.setdefault("auto", auto or AUTO_OFF)
 
 
-def keep_numbers(base: Path, rows: list[dict]) -> None:
-    """옛 이름 — `read_dict` + `apply_dict` 로 흡수했다. 부르는 곳이 남아 있을 수 있다."""
-    for r in rows:
-        r["num"] = ""
-    apply_dict(rows, read_dict(base))
-
-
 def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
           ids: list[dict] | None = None, tag: str = "",
           base: Path | None = None) -> str:

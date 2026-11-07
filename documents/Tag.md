@@ -593,8 +593,8 @@ tag: t299259570106
 | Q-349 | `493773861089` | Q-349 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-350 | `974019432396` | Q-350 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-351 | `935327092121` | Q-351 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-352 | `946338990975` | Q-352 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-353 | `402793439151` | Q-353 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-352 | `946338990975` | Q-352 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 0 |
+| Q-353 | `402793439151` | Q-353 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 0 |
 | Q-354 | `734326958979` | Q-354 |  | 수동 | [entry_2026-10-31_q354_session_group_handover.md](Project_Task/completed_631_660/entry_2026-10-31_q354_session_group_handover.md) | (파일) | 1 |
 | Q-355 | `884046031192` | Q-355 |  | 수동 | [entry_2026-11-07_q355_coordinator_seen_lines.md](Project_Task/completed_661_690/entry_2026-11-07_q355_coordinator_seen_lines.md) | (파일) | 14 |
 | Q-356 | `360607046253` | Q-356 |  | 수동 | [entry_2026-10-31_q356_ai_session_terms.md](Project_Task/completed_631_660/entry_2026-10-31_q356_ai_session_terms.md) | (파일) | 1 |
@@ -621,9 +621,9 @@ tag: t299259570106
 | Q-377 | `431028354421` | Q-377 |  | 수동 | [entry_2026-11-06_q377_agents_tracked_overlap.md](Project_Task/completed_661_690/entry_2026-11-06_q377_agents_tracked_overlap.md) | (파일) | 1 |
 | Q-378 | `910556170591` | Q-378 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-379 | `959363654909` | Q-379 |  | 수동 | [entry_2026-11-07_q379_skill_md_one_read.md](Project_Task/completed_661_690/entry_2026-11-07_q379_skill_md_one_read.md) | (파일) | 6 |
-| Q-380 | `456957774837` | Q-380 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-380 | `456957774837` | Q-380 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 1 |
 | Q-381 | `124790145513` | Q-381 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 33 |
-| Q-382 | `289587181876` | Q-382 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
+| Q-382 | `289587181876` | Q-382 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 5 |
 | Q-383 | `213652404488` | Q-383 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
 | Q-384 | `107785621233` | Q-384 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
@@ -1851,7 +1851,7 @@ tag: t299259570106
 | feature_plan | `324600648514` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/spec_layer/feature_plan.md) | (파일) | 1 |
 | feature_plan | `391690730822` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/relation_checkers/feature_plan.md) | (파일) | 18 |
 | feature_plan | `395295832341` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 4 |
-| feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 20 |
+| feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 21 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 6 |
 | feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 10 |
 | feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 60 |
@@ -2522,8 +2522,9 @@ tag: t299259570106
 | phase_52 | `203090482504` |  |  | 수동 | [phase_52.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_52.md) | (파일) | 2 |
 | phase_53 | `239207831688` |  |  | 수동 | [phase_53.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_53.md) | (파일) | 1 |
 | phase_53 | `337023093334` |  |  | 수동 | [phase_53.md](Implementation/tag_tool/gen_tags/feature_task/phase_53.md) | (파일) | 7 |
-| phase_54 | `833860561351` |  |  | 수동 | [phase_54.md](Implementation/tag_tool/gen_tags/feature_task/phase_54.md) | (파일) | 4 |
+| phase_54 | `833860561351` |  |  | 수동 | [phase_54.md](Implementation/tag_tool/gen_tags/feature_task/phase_54.md) | (파일) | 5 |
 | phase_54 | `987847818020` |  |  | 수동 | [phase_54.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_54.md) | (파일) | 1 |
+| phase_55 | `565053883636` |  |  | 수동 | [phase_55.md](Implementation/tag_tool/gen_tags/feature_task/phase_55.md) | (파일) | 7 |
 | phase_55 | `866501709471` |  |  | 수동 | [phase_55.md](Implementation/rule_monitoring/hooks/feature_task/phase_55.md) | (파일) | 2 |
 | phase_56 | `335387806490` |  |  | 수동 | [phase_56.md](Implementation/rule_monitoring/hooks/feature_task/phase_56.md) | (파일) | 1 |
 | phase_57 | `995817962270` |  |  | 수동 | [phase_57.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_57.md) | (파일) | 1 |

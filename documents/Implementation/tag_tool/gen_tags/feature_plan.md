@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-06
+updated: 2026-11-07
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
@@ -60,6 +60,8 @@ source:
 **접두 제거는 끝났다** — [Phase 19](feature_task/phase_19.md)<!--r811432933846-->(2026-08-22).
 
 ## 변경이력
+
+- **2026-11-07** — [Phase 55](feature_task/phase_55.md)<!--r565053883636--> 을 열었다 — 닻 접기 막기 · `keep_numbers` 지움 · 작은 정리 셋.
 
 - **2026-11-06** — 3 절을 지금 사실로 고쳤다 — 옛 글은 조율형 `tag_alias_model` 의 «Phase 11» 을 다음 일로 · `--auto-anchor` 와 접두 제거를 «아직 없는 것» 으로 적었다. 그 조율형은 2026-08-21 에 닫혔고 접두 제거는 2026-08-22 에 끝났고 `--auto-anchor` 는 2026-11-06 사람의 답으로 하지 않는 것이 되었다(`Q-358` · 조정자 AI 세션의 지시).
 

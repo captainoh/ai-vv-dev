@@ -13,7 +13,7 @@ tag: t325695450048
 | 무엇을 했나 | 설계 네 묶음(`deploy` · `skills` · `tag_tool` · `documentation_system`)을 표 · 사람의 답 · 반영의 차례로 «규범» 만 담게 고쳤다. `RM` · `Top` 은 사람의 답대로 [Q-381]<!--r124790145513--> 로 옮겼다 |
 | 결과 | 5,589 → 4,565 줄(−18% · 그날 줄바꿈 수 · `CHANGELOG.md` 뺌) · 표 넷 · 지도 일곱 · 박제 둘 · «미정» 표지 셋. 반영 `eb945c03` · `cccc7aa5` · `d87f87ea` · `9d9f168e` · 마감은 이 문서를 담은 커밋 |
 | 계획 | [work_plan.md](work_plan.md)<!--r356886782143--> · 진척 [work_task.md](work_task.md)<!--r308020834862--> |
-| 남은 것 | [Q-381]<!--r124790145513--> · [Q-382]<!--r289587181876--> · [Q-383]<!--r213652404488--> · [Q-374](../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · [Q-355](../../Project_Task/completed_661_690/entry_2026-11-07_q355_coordinator_seen_lines.md)<!--r884046031192--> · «미정» 표지 셋(`metrics.md` 목록) |
+| 남은 것 | [Q-381]<!--r124790145513--> · [Q-382](../../Project_Task/completed_661_690/entry_2026-11-07_small_cleanups_fuse_guard.md)<!--r289587181876--> · [Q-383]<!--r213652404488--> · [Q-374](../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> · [Q-355](../../Project_Task/completed_661_690/entry_2026-11-07_q355_coordinator_seen_lines.md)<!--r884046031192--> · «미정» 표지 셋(`metrics.md` 목록) |
 
 ## 1. 문제
 
@@ -27,7 +27,7 @@ tag: t325695450048
 | 표 | 묶음마다 한 장 — [묶음 1](tables_01_deploy.md)<!--r981844309126--> · [묶음 2](tables_02_skills.md)<!--r895182181458--> · [묶음 3](tables_03_tag_tool.md)<!--r579298948699--> · [묶음 4](tables_04_documentation_system.md)<!--r456798761186--> · 행마다 문장 · 기록 · 뒤에 바뀐 것 · 권고 |
 | 설계 | 규범 문장만 남겼다 · 절과 닻은 남겼다 · `status: reviewed` · `source:` 는 규범을 구현하는 파일로 |
 | 지도 · 박제 | `Analysis/code_map/` 지도 일곱 · `Analysis/` 박제 둘 — 옮긴 칸 |
-| 대기열 | [Q-379](../../Project_Task/completed_661_690/entry_2026-11-07_q379_skill_md_one_read.md)<!--r959363654909--> · [Q-380]<!--r456957774837--> · [Q-381]<!--r124790145513--> · [Q-382]<!--r289587181876--> · [Q-383]<!--r213652404488--> |
+| 대기열 | [Q-379](../../Project_Task/completed_661_690/entry_2026-11-07_q379_skill_md_one_read.md)<!--r959363654909--> · [Q-380]<!--r456957774837--> · [Q-381]<!--r124790145513--> · [Q-382](../../Project_Task/completed_661_690/entry_2026-11-07_small_cleanups_fuse_guard.md)<!--r289587181876--> · [Q-383]<!--r213652404488--> |
 | 값 | 네 묶음 실측과 남은 어림 — [계획서](work_plan.md)<!--r356886782143--> 6.6 절 |
 
 ## 3. 설계 판단

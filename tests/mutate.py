@@ -29,6 +29,7 @@ import check_docs as C  # noqa: E402
 import doc_check_notice as D  # noqa: E402
 import gen_changelog_index as G  # noqa: E402
 import session_close_notice as H  # noqa: E402
+import surface_check_notice as S  # noqa: E402
 
 
 def failures(*names: str) -> int:
@@ -62,7 +63,7 @@ def main() -> int:
         🔴 먼저 «가진» 모듈을 고른다 — 셋 다 없으면 `AttributeError` 로 즉시 죽는다.
            조용히 넘기면 «뮤테이션을 걸었다고 믿는데 아무것도 안 바뀐» 상태가 된다.
         """
-        mod = next((m for m in (H, C, D, G) if hasattr(m, target)), None)
+        mod = next((m for m in (H, C, D, G, S) if hasattr(m, target)), None)
         if mod is None:
             raise AttributeError(f"어느 모듈에도 없다: {target}")
         orig = getattr(mod, target)
@@ -155,6 +156,18 @@ def main() -> int:
     #         안 쓰여 그 뮤테이션이 «아무것도 안 바꾸는» 것이 된다.
     mutate("CLI 규격 frontmatter 면제 해제", "_is_cli_spec", lambda doc: False,
            "test_check_docs.TestCliSpecExempt")
+
+    # (19)~(22) 조정자 AI 세션의 «본 줄» 막기(`DD-RM-24` · 2026-11-07).
+    #      슬래시 갈래가 없으면 슬래시 명령뿐인 세션이 빠지고, 이름 대신 문자열을 찾으면
+    #      `doc-place` 인자에 그 이름이 든 일하는 세션을 조정자로 읽는다(둘 다 2026-11-06 실측).
+    coord = "test_surface_hook.TestCoordinatorSeenLines"
+    mutate("H10 — 슬래시 호출을 못 본다", "_called_by_slash", lambda e: False, coord)
+    mutate("H10 — 이름 대신 문자열 찾기", "_called_by_name",
+           lambda e: e.get("type") == "assistant" and any(
+               isinstance(b, dict) and b.get("name") == "Skill" and S.COORD_SKILL in str(b.get("input"))
+               for b in e.get("message", {}).get("content", [])), coord)
+    mutate("H10 — 표지 줄이 샌다", "STATE_MARK", "[없는 표지]", coord)
+    mutate("H10 — 늘 --defer-state", "coordinator_session", lambda p: True, coord)
 
     print()
     holes = [n for n, f in rows if not f]

@@ -941,7 +941,8 @@ def main() -> int:
     ap.add_argument("--sweep", action="store_true",
                     help="전수 회차다 — 「바뀐 자리」를 보내지 않는다. 부모가 자식에게 준다")
     ap.add_argument("--defer-state", action="store_true",
-                    help="상태를 «쓰지 않고» 표지로 알린다. 전수 fan-out 의 자식이 쓴다")
+                    help="상태를 «쓰지 않고» 표지로 알린다. 전수 fan-out 의 자식과 "
+                         "조정자 AI 세션의 hook H10 이 쓴다")
     ap.add_argument("--log-file-arg",
                     help="검토자에게 로그 파일을 주는 인자(예: agy 의 `--log-file`). "
                          "주면 로그를 지켜보다 몫 소진에서 곧바로 끊는다 (`Q-247`)")

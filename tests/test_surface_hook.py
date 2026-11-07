@@ -245,6 +245,200 @@ class TestShellEditsDefeatAttribution(unittest.TestCase):
             self.assertEqual(H.session_edits({"transcript_path": str(tp)}), set())
 
 
+class TestCoordinatorSeenLines(unittest.TestCase):
+    """🔴 조정자 AI 세션이면 검토는 돌리고 «본 줄» 은 남기지 않는다 ([DD-RM-24] · [SR-44]).
+
+    2026-10-29 실측 — 저장소 안에 들어간 조정자 AI 세션이 찍은 줄을 작업자 AI 세션의 검토가 건너뛰었다.
+    🔴 **검토 대상은 줄지 않는다** — `--defer-state` 는 저장만 건너뛴다.
+    🔴 **호출을 못 찾으면 종전과 똑같다** — 그것이 이 기능이 해를 내지 않는 조건이다.
+    """
+
+    REL = "documents/SDD/000_SDD_ai_agent_skills.md"
+    FLAG = "--defer-state"
+    SLASH = ("<command-message>ai-vv-dev:doc-coordinate</command-message>\n"
+             "<command-name>/ai-vv-dev:doc-coordinate</command-name>\n"
+             "<command-args>지시</command-args>")
+    ASKED = "[표면] x — 물음 2 · 지적 0\n[표면:물었다] documents/SDD/000_SDD_ai_agent_skills.md\n"
+
+    @staticmethod
+    def _tool(name, **inp):
+        return {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": name, "input": inp}]}}
+
+    @staticmethod
+    def _user(text):
+        return {"type": "user", "message": {"content": text}}
+
+    def _run(self, tmp, rows, stdout=None):
+        """`rows` 가 `None` 이면 기록을 주지 않는다. 검사기에 준 인자와 되먹임 · 종료값을 돌려준다."""
+        import io
+        import json
+        from contextlib import redirect_stderr
+        from unittest import mock
+
+        root = Path(tmp)
+        payload = {}
+        if rows is not None:
+            tp = root / "t.jsonl"
+            tp.write_bytes(chr(10).join(json.dumps(r) for r in rows).encode("utf-8"))
+            payload = {"transcript_path": str(tp)}
+        done = subprocess.CompletedProcess([], 0, self.ASKED if stdout is None else stdout, "")
+        buf = io.StringIO()
+        with mock.patch.object(H.sys, "stdin", io.StringIO(json.dumps(payload))), \
+             mock.patch.object(H, "find_root", return_value=root), \
+             mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
+             mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
+             mock.patch.object(H.subprocess, "run", return_value=done) as run, \
+             redirect_stderr(buf):
+            rc = H.main()
+        return run.call_args.args[0], buf.getvalue(), rc
+
+    def _in_tmp(self, rows, **kw):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            return self._run(d, rows, **kw)
+
+    def assert_held(self, got):
+        args, said, rc = got
+        self.assertIn(self.FLAG, args)
+        self.assertIn(H.LEAVE_REPO, said)
+        self.assertEqual(said.count(H.LEAVE_REPO), 1)
+        self.assertIn("물음 2", said)              # 🔴 검토는 그대로 돌았고 결과도 간다
+        self.assertEqual(rc, 2)
+
+    def assert_as_before(self, got):
+        args, said, _ = got
+        self.assertNotIn(self.FLAG, args)
+        self.assertNotIn(H.LEAVE_REPO, said)
+
+    def test_skill_tool_call_holds(self):
+        for name in ("ai-vv-dev:doc-coordinate", "doc-coordinate"):
+            with self.subTest(name):
+                self.assert_held(self._in_tmp([self._tool("Skill", skill=name)]))
+
+    def test_slash_command_only_holds(self):
+        """🔴 슬래시 명령뿐인 세션 둘이 있다 — 저장소 안에서 끝난 턴의 29%(2026-11-06 실측)."""
+        self.assert_held(self._in_tmp([self._user(self.SLASH)]))
+
+    def test_other_skill_args_are_not_a_call(self):
+        """🔴 `doc-place` 인자에 그 이름이 든 일하는 세션이 실제로 있다(2026-11-06 실측)."""
+        rows = [self._tool("Skill", skill="ai-vv-dev:doc-place",
+                           args="skills/doc-coordinate/SKILL.md 를 어디에 두나")]
+        self.assert_as_before(self._in_tmp(rows))
+
+    def test_name_in_text_is_not_a_call(self):
+        """이 코드를 읽는 세션 — 그 이름이 도구 결과 · 답변 · 인용으로만 있다."""
+        cases = {
+            "도구 결과": {"type": "user", "message": {"content": [
+                {"type": "tool_result", "content": self.SLASH}]}},
+            "답변 본문": {"type": "assistant", "message": {"content": [
+                {"type": "text", "text": self.SLASH}]}},
+            "읽기 도구": self._tool("Read", file_path="skills/doc-coordinate/SKILL.md"),
+            "사람이 인용": self._user("이 표지를 보라: " + self.SLASH),
+        }
+        for label, row in cases.items():
+            with self.subTest(label):
+                self.assert_as_before(self._in_tmp([row]))
+
+    def test_own_edit_keeps_seen_lines(self):
+        """그 세션이 편집 도구로 고친 문서는 그대로 찍는다."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            own = str(Path(d) / self.REL)
+            got = self._run(d, [self._tool("Skill", skill="doc-coordinate"),
+                                self._tool("Edit", file_path=own)])
+        self.assert_as_before(got)
+
+    def test_shell_write_still_holds(self):
+        """🔴 표지 세션 여덟 모두 쉘 쓰기 꼴이 있다 — `session_edits()` 로는 이 기능이 안 돈다."""
+        rows = [self._tool("Skill", skill="doc-coordinate"),
+                self._tool("Bash", command="python - <<PYEOF")]
+        self.assert_held(self._in_tmp(rows))
+
+    def test_no_marker_is_as_before(self):
+        self.assert_as_before(self._in_tmp([self._tool("Read", file_path="a.md")]))
+
+    def test_no_transcript_is_as_before(self):
+        self.assert_as_before(self._in_tmp(None))
+
+    def test_marker_outside_tail_is_as_before(self):
+        """큰 기록은 뒤만 읽는다 — 호출을 놓치면 종전대로 찍는다."""
+        from unittest import mock
+        import session_close_notice as closer
+        rows = [self._tool("Skill", skill="doc-coordinate")]
+        rows += [self._tool("Read", file_path=f"{i}.md") for i in range(40)]
+        with mock.patch.object(closer, "MAX_BYTES", 600), mock.patch.object(closer, "TAIL_BYTES", 300):
+            self.assert_as_before(self._in_tmp(rows))
+
+    def test_skipped_round_stays_quiet(self):
+        """새로 볼 줄이 없으면 찍히는 것도 없다 — 되먹임도 없다."""
+        args, said, rc = self._in_tmp([self._tool("Skill", skill="doc-coordinate")],
+                                      stdout="[표면] 새로 볼 줄이 없다 — 건너뛴다 (x)\n")
+        self.assertIn(self.FLAG, args)
+        self.assertEqual((said, rc), ("", 0))
+
+    def test_state_mark_does_not_leak(self):
+        _, said, _ = self._in_tmp([self._tool("Skill", skill="doc-coordinate")])
+        self.assertNotIn("[표면:물었다]", said)    # 🔴 값을 박는다 — 상수를 바꿔도 잡히게
+
+    def test_state_mark_matches_checker(self):
+        """두 파일의 문자열 결합 — 갈리면 표지 줄이 사람에게 샌다."""
+        import check_surface
+        self.assertEqual(H.STATE_MARK, check_surface.STATE_MARK)
+
+
+class TestCoordinatorEndToEnd(unittest.TestCase):
+    """합성 인자 시험이 못 보는 연결 — 임시 저장소 · 가짜 검토자 · 실제 hook 프로세스."""
+
+    REL = "documents/OCD/000_OCD_x.md"
+    BODY = "---\ntype: ocd\nupdated: 2026-11-07\nstatus: draft\n---\n\n# 운용\n\n새 줄 하나.\n"
+
+    def _run_hook(self, d, rows):
+        import json
+        import os
+        import sys
+
+        tmp = Path(d)
+        root = tmp / "repo"
+        (root / "documents" / "OCD").mkdir(parents=True)
+        (root / self.REL).write_text(self.BODY, encoding="utf-8")
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", self.REL], check=True)
+        fake = tmp / "fake_reviewer.py"
+        fake.write_text("import sys\nsys.stdin.read()\nprint('O1: No')\n", encoding="utf-8")
+        if " " in sys.executable or " " in str(fake):   # 설정 값은 공백으로 나뉜다
+            self.skipTest("경로에 공백이 있다")
+        (root / H.CONFIG).write_text(json.dumps({"cmd": f"{sys.executable} {fake}"}), encoding="utf-8")
+        tp = tmp / "t.jsonl"
+        tp.write_bytes(chr(10).join(json.dumps(r) for r in rows).encode("utf-8"))
+        env = {**os.environ, "AGENT_HARNESS": "claude", "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+        env.pop("ANTIGRAVITY_CONVERSATION_ID", None)
+        r = subprocess.run([sys.executable, H.__file__], capture_output=True, text=True, encoding="utf-8",
+                           input=json.dumps({"cwd": str(root), "transcript_path": str(tp)}), env=env,
+                           timeout=60)
+        return r, (root / "documents" / ".surface_state.json").exists()
+
+    def test_coordinator_leaves_no_state(self):
+        import tempfile
+        rows = [{"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "ai-vv-dev:doc-coordinate"}}]}}]
+        with tempfile.TemporaryDirectory() as d:
+            r, state = self._run_hook(d, rows)
+        self.assertFalse(state)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn(H.LEAVE_REPO, r.stderr)
+        self.assertIn("[표면] ", r.stderr)
+        self.assertNotIn(H.STATE_MARK, r.stderr)
+
+    def test_other_session_leaves_state(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            r, state = self._run_hook(d, [{"type": "assistant", "message": {"content": []}}])
+        self.assertTrue(state)
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn(H.LEAVE_REPO, r.stderr)
+
+
 class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent

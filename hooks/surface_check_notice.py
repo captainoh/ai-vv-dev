@@ -29,6 +29,11 @@
    작업 트리는 세션끼리 공유라 `git status` 에 **다른 세션의 변경이 섞인다**.
    **거르지 «않는다»** — 거르면 남이 고친 사슬 문서가 검토를 안 받는다([ADR-0027]).
    **확실할 때만 말한다** — 기록이 없거나 잘렸으면 아무 표시도 붙이지 않는다.
+
+🔴 조정자 AI 세션이면 검토는 돌리고 «본 줄» 은 남기지 않는다 ([SR-44] · [DD-RM-24]<!--r249948547057-->).
+   그 세션이 편집 도구로 고치지 않은 문서에 `--defer-state` 를 더한다 — 검토 대상은 줄지 않는다.
+   저장소 안에 들어간 조정자 AI 세션이 찍은 줄을 작업자 AI 세션의 검토가 건너뛰었다(2026-10-29 실측).
+   호출을 못 찾거나 세션 기록을 못 읽으면 이 동작을 하지 않는다 — 그때는 종전대로 찍는다.
 """
 from __future__ import annotations
 
@@ -46,6 +51,16 @@ NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 
 
 CONFIG = ".surface_check.json"
 FOREIGN = "  ⚠ 위는 «이 세션이 고친 것이 아니다» — 다른 작업의 미커밋 변경이다 ([SR-74])"
+LEAVE_REPO = ("[표면] 이 세션은 조정자 AI 세션인데 작업 폴더가 저장소 안이다 — "
+              "이 세션이 고치지 않은 문서의 «본 줄» 을 남기지 않았다. "
+              "저장소 밖으로 나온다 — 읽을 때는 `git -C` · 절대경로 (DD-SK-09)")
+STATE_MARK = "[표면:물었다]"       # `check_surface.STATE_MARK` 와 같아야 한다 — 시험이 잰다
+COORD_SKILL = "doc-coordinate"
+# 🔴 슬래시 명령은 사용자 항목의 «머리» 에 온다 — 그 표지를 인용한 글을 호출로 읽지 않는다.
+SLASH_CALL = re.compile(
+    r"\s*(?:<command-message>[^<]*</command-message>\s*)?"
+    r"<command-name>/(?:[^<:/]*:)?" + COORD_SKILL + r"</command-name>"
+)
 
 # 🔴 «편집 도구» 만으로는 이 세션의 편집을 다 못 본다 (Phase 22 · 2026-09-01).
 #    `session_close_notice` 가 그 사각지대를 이미 적고 있다 — 실측 2026-08-04 에
@@ -124,6 +139,82 @@ def _shell_may_write(transcript: Path) -> bool:
             if SHELL_WRITE.search(str((b.get("input") or {}).get("command", ""))):
                 return True
     return False
+
+
+def _called_by_name(entry: dict) -> bool:
+    """`Skill` 도구로 불렀나 — 🔴 «이름이 같은지» 로 본다.
+
+    입력 전체에서 문자열을 찾으면 `doc-place` 호출의 인자에 든 이름을 호출로 읽는다
+    (2026-11-06 실측 · 일하는 세션 하나 · `_called_skill()` 의 수법을 쓰지 않는 까닭이다).
+    """
+    if entry.get("type") != "assistant":
+        return False
+    for b in entry.get("message", {}).get("content", []) or []:
+        if not isinstance(b, dict) or b.get("type") != "tool_use" or b.get("name") != "Skill":
+            continue
+        if str((b.get("input") or {}).get("skill", "")).rsplit(":", 1)[-1] == COORD_SKILL:
+            return True
+    return False
+
+
+def _called_by_slash(entry: dict) -> bool:
+    """사람이 슬래시 명령으로 불렀나 — 도구 호출이 없어 사용자 항목으로만 남는다."""
+    if entry.get("type") != "user":
+        return False
+    try:
+        from session_close_notice import is_real_user_turn
+    except Exception:                      # noqa: BLE001 — 못 부르면 «부르지 않았다» 로 떨어진다
+        return False
+    if not is_real_user_turn(entry):       # 도구 결과도 `type: user` 다
+        return False
+    c = entry.get("message", {}).get("content")
+    texts = [c] if isinstance(c, str) else [
+        b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text"]
+    return any(SLASH_CALL.match(str(t)) for t in texts)
+
+
+def coordinator_session(payload: dict) -> bool:
+    """이 세션이 `doc-coordinate` 를 불렀나 ([DD-RM-24]<!--r249948547057-->).
+
+    🔴 못 읽으면 `False` 다 — 종전 동작으로 떨어진다.
+       기록이 커서 뒤쪽만 읽으면 앞의 호출을 놓칠 수 있고, 그때도 같다.
+       Codex · Antigravity 전사에는 이 꼴이 없어 그쪽 조정자 AI 세션도 종전대로다.
+    """
+    tp = harness.transcript_path(payload)
+    if not tp:
+        return False
+    try:
+        from session_close_notice import _iter_lines
+        for line in _iter_lines(Path(tp)):
+            if COORD_SKILL not in line:    # 값싼 선별 — 그 이름이 없는 줄은 파싱하지 않는다
+                continue
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(d, dict) and (_called_by_name(d) or _called_by_slash(d)):
+                return True
+    except Exception:                      # noqa: BLE001 — 막지 않는다([SR-27])
+        return False
+    return False
+
+
+def tool_edits(payload: dict) -> set[str]:
+    """편집 도구로 고친 파일 — 🔴 `session_edits()` 와 쓰임이 다르다.
+
+    귀속 표시에서는 «없다» 가 근거가 못 되어 쉘 쓰기가 있으면 `None` 이다.
+    여기서는 틀려도 같은 줄을 다시 묻는 값만 들고 줄이 건너뛰는 일은 없다 —
+    그리고 표지 세션 여덟 모두 쉘 쓰기 꼴이 있어 `session_edits()` 로는 이 기능이 돌지 않는다
+    (2026-11-06 실측).
+    """
+    tp = harness.transcript_path(payload)
+    if not tp:
+        return set()
+    try:
+        from session_close_notice import edited_paths
+        return {_norm(x) for x in edited_paths(Path(tp))}
+    except Exception:                      # noqa: BLE001 — 못 읽으면 «안 고쳤다» 쪽이다 — 다시 묻는 값뿐이다
+        return set()
 
 
 def find_root(start: Path) -> Path | None:
@@ -209,6 +300,10 @@ def main() -> int:
 
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
     mine = session_edits(payload)          # `None` 이면 귀속을 판정하지 않는다([SR-74])
+    # 🔴 검토는 그대로 돌리고 «본 줄» 만 막는다 ([DD-RM-24]<!--r249948547057-->).
+    coord = coordinator_session(payload)
+    own = tool_edits(payload) if coord else set()
+    held = False                           # 이 회차에 «본 줄» 을 막은 문서가 있나
     said = []
     for rel in docs:
         before = len(said)
@@ -224,6 +319,9 @@ def main() -> int:
         #       argparse 가 «옵션» 으로 읽고 거절한다(2026-09-13 실호출에서 드러났다).
         if cfg.get("log_file_arg"):
             cmd += [f"--log-file-arg={cfg['log_file_arg']}"]
+        if coord and _norm(root / rel) not in own:
+            cmd.append("--defer-state")
+            held = True
         try:
             r = subprocess.run(cmd, capture_output=True, text=True,
                                timeout=cfg.get("timeout", 240),
@@ -233,8 +331,9 @@ def main() -> int:
             if mine is not None and _norm(root / rel) not in mine:
                 said.append(FOREIGN)
             continue
+        # `--defer-state` 의 표지는 전수 fan-out 부모가 읽는 줄이다 — 사람에게 보낼 말이 아니다.
         lines = [l for l in r.stdout.splitlines()
-                 if l.strip() and "건너뛴다" not in l]
+                 if l.strip() and "건너뛴다" not in l and not l.startswith(STATE_MARK)]
         # 🔴 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).
         #    종전에는 `stdout` 만 읽어, 검사기가 예외로 죽으면 **아무 말이 없었다** —
         #    설정을 둔 사용자에게는 「검토를 통과했다」와 구별되지 않는다([SR-45]).
@@ -252,6 +351,8 @@ def main() -> int:
             said.append(FOREIGN)
 
     if said:
+        if held:
+            said.append(LEAVE_REPO)
         # 🔴 되먹임 «꼴» 이 harness 마다 다르다([SDD_RM §18.3]<!--r684526218737-->) — 직접 찍지 않는다.
         return harness.feedback(NL.join(said), block=True, harness=h, payload=payload)
     return harness.silent(harness=h, payload=payload)

@@ -65,7 +65,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_surface_marker.py` | `<!--surface:-->` 마커가 폭·검사에서 빠지나 | `SR-43` |
 | `test_gen_surface_prompt.py` | `gen_surface_prompt.py` — 표면 항목만 · 가드 · 방향 · **근거 순서** | `SR-44` |
 | `test_check_surface.py` | `check_surface.py` — 층·문서·절 판정 · 증분 · 지문 · 등급 · **규칙 자리** | `SR-44` |
-| `test_surface_hook.py` | hook `H10` — **스위치가 아니라 `cmd` 가 문지기다** · 비정상 종료 | `SR-45` |
+| `test_surface_hook.py` | hook `H10` — **스위치가 아니라 `cmd` 가 문지기다** · 비정상 종료 · 조정자 AI 세션의 «본 줄» 막기 | `SR-45` · `SR-44` |
 | `test_surface_grammar.py` | 문법 셋이 후보를 «좁히나» — 체계 §4.2.1·§3.3.2·§3.3.3 | `SR-43` |
 | `test_queue_order.py` | `검사 W8` — `Project_Task` §2 예정이 번호순인가 | `SR-32` |
 | `test_changelog_index.py` | `scripts/gen_changelog_index.py` — 자동 발견·멱등성·줄끝 | — |

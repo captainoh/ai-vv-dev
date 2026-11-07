@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-379]<!--t959363654909--> 큰 `SKILL.md` 를 AI 가 한 번에 읽을 수 있는 분량으로 줄인다 | 파일마다 옮기는 중 — 다음 멈춤 `Q-379 설계` · 판을 안 올렸다 | [진척](Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690--> |
+| [Q-379]<!--t959363654909--> 큰 `SKILL.md` 를 AI 가 한 번에 읽을 수 있는 분량으로 줄인다 | 멈춤 `Q-379 설계` — 세 파일을 옮겼다 · 설계 어긋남 줄은 미커밋 · 판을 안 올렸다 | [진척](Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

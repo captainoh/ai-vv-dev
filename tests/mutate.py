@@ -195,6 +195,18 @@ def main() -> int:
     mutate("신선도 — 고아 키를 안 걷는다", "_orphan_doc", lambda r, d, s: False, orphan)
     mutate("신선도 — 산 키까지 걷는다", "_orphan_doc", lambda r, d, s: True, orphan)
 
+    # (33)~(39) 신선도 해시의 줄끝과 옮기기(대기열 `Q-347` · 2026-11-07).
+    #      첫째가 옛 결함이다 — 줄끝만 달라도 STALE 이 떴다. 나머지는 거짓 신선을 막는 대조군이다.
+    eol, old_value, move = ("test_doc_staleness." + x for x in
+                            ("EolFolding", "OldValueAccepted", "MigrateBaseline"))
+    mutate("신선도 — 줄끝을 안 접는다", "_fold_eol", lambda d: d, eol)
+    mutate("신선도 — 바이너리도 접는다", "_fold_eol", lambda d: d.replace(b"\r\n", b"\n"), eol)
+    mutate("신선도 — 옛 값을 안 받는다", "_is_current", lambda v, p: v == W.sha256_of(p), old_value)
+    mutate("신선도 — 무엇이든 맞다고 본다", "_is_current", lambda v, p: True, old_value)
+    mutate("신선도 — STALE 도 옮긴다", "_may_move", lambda v, p: True, move)
+    mutate("신선도 — 옮기기가 안 옮긴다", "_may_move", lambda v, p: False, move)
+    mutate("신선도 — 앞뒤 대조를 뺀다", "_stale_count", lambda r, d, b: 0, move)
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

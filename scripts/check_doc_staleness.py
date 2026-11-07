@@ -20,8 +20,9 @@
      경위·교훈: documents/Works/staleness_dedup/walkthrough.md
 
 동작:
-  --update : 현재 근거 해시를 기준선(<root>/documents/.doc_provenance.json)에 기록·갱신
+  --update : 현재 근거 해시를 기준선(<root>/documents/.doc_provenance.json)에 기록·갱신 · 고아 키를 걷는다
   (기본)   : 현재 해시를 기준선과 비교 → STALE/MISSING/UNTRACKED 보고. 둘 이상 있으면 exit 1
+  --migrate-baseline : 기준선을 줄끝을 접은 값으로 옮기고 고아 키를 걷는다 — 문서 루트마다 한 번
 
   🔴 --update 를 hook 이나 CI 에 «자동으로» 걸지 않는다. 그 순간 이 층은 아무것도 못 본다
      (「거짓 신선」 — 문서를 안 고치고 기준선만 갱신하면 최신으로 보인다).
@@ -136,11 +137,27 @@ def _dir_files(path: Path) -> list[Path]:
     return sorted((p for p in path.rglob("*") if p.is_file()), key=_hash_order(path))
 
 
-def _sha256_of_dir(path: Path) -> str:
+def _fold_eol(data: bytes) -> bytes:
+    """줄끝을 접은 바이트 — CRLF 를 LF 로. NUL 이 든 파일은 그대로다 (`Q-347` · 2026-11-07).
+
+    🔴 같은 커밋도 `core.autocrlf` 로 받으면 바이트가 달라진다 — 줄끝만 다른 근거는 바뀐 것이 아니다.
+       실측(2026-11-07): 같은 커밋의 새 clone 에서 거짓 STALE 67 · 42 쌍, 줄끝을 안 푸는 설정에서 195 · 55 쌍.
+    🔴 홀로 있는 CR 은 안 건드린다 — git 이 그 파일을 바이너리로 치는 표지다.
+    """
+    return data if b"\0" in data else data.replace(b"\r\n", b"\n")
+
+
+def _keep_bytes(data: bytes) -> bytes:
+    """바이트 그대로 — 옛 해시를 낼 때 쓴다."""
+    return data
+
+
+def _sha256_of_dir(path: Path, fold=_fold_eol) -> str:
     """디렉토리의 «하위 전체» 를 결정적으로 합산한다.
 
     🔴 경로순 정렬이 없으면 실행마다 값이 달라진다 — 파일시스템 나열 순서는 보장되지 않는다.
     🔴 «상대경로» 를 함께 넣는다 — 내용만 넣으면 **파일 이름 변경**을 놓친다.
+    🔴 `fold` 는 파일마다 건다 — 옛 해시를 낼 때만 바이트 그대로 준다.
     """
     h = hashlib.sha256()
     skip = {"__pycache__", ".git"}
@@ -155,7 +172,7 @@ def _sha256_of_dir(path: Path) -> str:
             continue
         h.update(f.relative_to(path).as_posix().encode("utf-8"))
         h.update(b"\0")
-        h.update(hashlib.sha256(f.read_bytes()).digest())
+        h.update(hashlib.sha256(fold(f.read_bytes())).digest())
         h.update(b"\n")
     return h.hexdigest()
 
@@ -186,7 +203,7 @@ def is_immutable(fm: list[str]) -> bool:
 
 
 def sha256_of(path: Path) -> str | None:
-    """파일이면 내용 해시, **디렉토리면** 하위 전체의 합산 해시.
+    """파일이면 내용 해시, **디렉토리면** 하위 전체의 합산 해시 — 줄끝을 접어 잰다.
 
     🔴 디렉토리를 지원하는 이유 — `skills/`·`profiles/` 처럼 **폴더 전체가 근거**인 경우가 흔하다.
        대표 파일 하나로 대신하면 **나머지가 바뀌어도 안 떠서** 「거짓 신선」과 구조가 같아진다.
@@ -195,9 +212,33 @@ def sha256_of(path: Path) -> str | None:
         return _sha256_of_dir(path)
     if not path.is_file():
         return None
-    h = hashlib.sha256()
-    h.update(path.read_bytes())
-    return h.hexdigest()
+    return hashlib.sha256(_fold_eol(path.read_bytes())).hexdigest()
+
+
+def byte_sha256_of(path: Path) -> str | None:
+    """옛 해시 — 바이트 그대로. 2026-11-07 전의 기준선 값이 이것이다."""
+    if path.is_dir():
+        return _sha256_of_dir(path, _keep_bytes)
+    if not path.is_file():
+        return None
+    return hashlib.sha256(_keep_bytes(path.read_bytes())).hexdigest()
+
+
+def _is_current(value: str | None, path: Path) -> bool:
+    """기준선 값이 지금 근거와 맞나 — 정규화 값이나 바이트 값 가운데 하나와 같으면 맞다.
+
+    🔴 옛 해시도 받는다 — 엔진은 따르는 저장소가 함께 쓴다. 안 받으면 코드가 들어가는 순간
+       옮기기 전의 저장소에 거짓 STALE 이 뜬다. 바이트 값이 맞는 것은 옛 규칙 그대로라 거짓 신선이 안 생긴다.
+    """
+    return value == sha256_of(path) or value == byte_sha256_of(path)
+
+
+def _may_move(value: str | None, path: Path) -> bool:
+    """옮겨도 되는 항목인가 — 바이트 해시가 기준선과 같은 항목뿐이다.
+
+    🔴 그 항목만 찍은 뒤 안 바뀐 것이 확인된다. 다른 것을 옮기면 STALE 이 꺼져 거짓 신선이 된다.
+    """
+    return value == byte_sha256_of(path)
 
 
 ENTRYPOINT_DIR = re.compile(r"^entrypoint:\s*directory\s*$")
@@ -395,7 +436,61 @@ def _pruned_note(docs_gone: int, sources_gone: int) -> str:
     return f" · 걷음: 문서 키 {docs_gone} · 쌍 {sources_gone}" if docs_gone or sources_gone else ""
 
 
-def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool) -> int:
+def _stale_count(root: Path, docs: dict[str, list[str]], baseline: dict) -> int:
+    """STALE 쌍의 수 — 옮기기 앞뒤를 견준다. 판정은 검사와 같다."""
+    n = 0
+    for doc, sources in docs.items():
+        entry = baseline.get(doc) or {}
+        for s in dict.fromkeys(sources):       # 선언이 겹쳐도 한 쌍이다
+            if s in entry and (root / s).exists() and not _is_current(entry[s], root / s):
+                n += 1
+    return n
+
+
+def migrate_baseline(root: Path, scan_dirs: list[str], baseline_path: Path) -> int:
+    """기준선을 줄끝을 접은 값으로 옮기고 고아 키를 걷는다 — 문서 루트마다 한 번 (`Q-347`).
+
+    🔴 찍기가 아니다 — 바이트 해시가 기준선과 같은 항목만 고쳐 적는다. STALE 은 그대로 STALE 이다.
+    🔴 앞뒤 STALE 수가 다르면 쓰지 않는다 — 거짓 신선을 커밋하지 않는다.
+    🔴 CRLF 로 받은 작업 사본에서 돌린다 — LF 사본에서는 바이트 값이 안 맞아 «못 옮김» 으로 남는다
+       (2026-07-25 위키 도구의 재발: Mac 에서 건너뛰어 Windows 에서 139 건).
+    """
+    docs = collect_source_docs(root, scan_dirs)
+    old = load_baseline(baseline_path)
+    new = {d: dict(v) for d, v in old.items()}
+    before = _stale_count(root, docs, old)
+    moved = same = stuck = 0
+    for doc, sources in docs.items():
+        entry = new.get(doc) or {}
+        for s in dict.fromkeys(sources):       # 선언이 겹쳐도 한 쌍이다
+            if s not in entry or not (root / s).exists():
+                continue
+            folded = sha256_of(root / s)
+            if entry[s] == folded:
+                same += 1
+            elif _may_move(entry[s], root / s):
+                entry[s] = folded
+                moved += 1
+            else:
+                stuck += 1
+    pruned = prune_orphans(root, new, scan_dirs)
+    after = _stale_count(root, docs, new)
+    print(f"[옮기기] 옮김 {moved} · 그대로 {same} · 못 옮김(STALE) {stuck}{_pruned_note(*pruned)}"
+          f" · STALE {before} → {after}")
+    if before != after:
+        print("  🔴 앞뒤 STALE 수가 다르다 — 기준선을 쓰지 않았다")
+        return 1
+    if new == old:
+        print("  옮길 것도 걷을 것도 없다 — 기준선을 안 고쳤다")
+        return 0
+    baseline_path.write_bytes(json.dumps(new, ensure_ascii=False, indent=2).encode("utf-8"))
+    where = baseline_path.relative_to(root).as_posix() if baseline_path.is_relative_to(root) else baseline_path
+    print(f"  → {where} — 기준선만 따로 커밋한다")
+    return 0
+
+
+def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool,
+                  migrate: bool = False) -> int:
     """흡수한 Unit 의 `documents/` 까지 «루트마다» 돈다 ([체계 §2.2]<!--r730113140384--> · 예정 42(b)).
 
     🔴 **기준선은 루트마다 갖는다.** `source:` 가 루트 상대이고, push-back 하면
@@ -416,7 +511,10 @@ def run_all_roots(root: Path, scan_dirs: list[str], update: bool, as_json: bool)
     for r in roots:
         if len(roots) > 1:
             print(f"\n---- {r.relative_to(root) if r != root else '.'} ----")
-        rc |= run(r, scan_dirs, r / DEFAULT_BASELINE, update, as_json)
+        if migrate:
+            rc |= migrate_baseline(r, scan_dirs, r / DEFAULT_BASELINE)
+        else:
+            rc |= run(r, scan_dirs, r / DEFAULT_BASELINE, update, as_json)
     return rc
 
 
@@ -533,7 +631,7 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
                 findings["missing"].append((doc, s))
             elif doc not in baseline or s not in base_doc:
                 findings["untracked"].append((doc, s))
-            elif base_doc.get(s) != cur:
+            elif base_doc.get(s) != cur and not _is_current(base_doc.get(s), root / s):
                 findings["stale"].append((doc, s))
             else:
                 findings["ok"].append((doc, s))
@@ -574,7 +672,7 @@ def _report_stamped(root: Path, baseline: dict, stamped: list[tuple[str, str]],
        늘 뜨는 줄(찍은 것)과 «물릴 때만» 뜨는 줄(함께 찍힘)을 갈라 둔다.
     """
     changed = [(d, x) for d, x in stamped
-               if (baseline.get(d) or {}).get(x) != sha256_of(root / x)]
+               if not _is_current((baseline.get(d) or {}).get(x), root / x)]
     for doc, src in stamped:
         mark = "*" if (doc, src) in changed else " "
         print(f"   {mark} {doc}  ←  {src}")
@@ -630,6 +728,9 @@ def main() -> int:
     ap.add_argument("--baseline", default=None, help=f"기준선 JSON 경로(기본: <root>/{DEFAULT_BASELINE})")
     ap.add_argument("--update", action="store_true",
                     help="현재 해시를 기준선에 기록·갱신 — 🔴 문서를 «고친 뒤에만» 돌린다")
+    ap.add_argument("--migrate-baseline", action="store_true",
+                    help="기준선을 줄끝을 접은 값으로 옮기고 고아 키를 걷는다 — 문서 루트마다 한 번 · "
+                         "CRLF 로 받은 작업 사본에서 돌린다 · STALE 수는 그대로다")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
     ap.add_argument("--source", metavar="경로", action="append",
                     help="그 문서의 «이 근거만» 찍는다 — `--file` 과 함께 쓴다 "
@@ -646,6 +747,10 @@ def main() -> int:
     root = Path(args.root).resolve()
     if args.who_uses:
         return who_uses(root, args.scan, args.who_uses)
+    # 🔴 섞지 않는다 — 옮기기는 찍기가 아니다. 찍기와 한 번에 돌리면 무엇을 찍었나를 못 읽는다.
+    if args.migrate_baseline and (args.update or args.file or args.source):
+        print("[신선도] --migrate-baseline 은 --update · --file · --source 와 함께 쓸 수 없다")
+        return 2
     if args.all_roots:
         # 🔴 `--baseline` 과 섞지 않는다 — 루트마다 갖는 것이 이 모드의 뜻이다.
         if args.baseline:
@@ -656,8 +761,10 @@ def main() -> int:
             # 🔴 섞지 않는다 — 부분 갱신은 «어느 기준선» 인지가 정해져야 한다.
             print("[신선도] --all-roots 는 --file 과 함께 쓸 수 없다 — 기준선이 루트마다 갈린다")
             return 2
-        return run_all_roots(root, args.scan, args.update, args.json)
+        return run_all_roots(root, args.scan, args.update, args.json, args.migrate_baseline)
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
+    if args.migrate_baseline:
+        return migrate_baseline(root, args.scan, baseline_path)
     if args.source and not args.file:
         print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다")
         return 2

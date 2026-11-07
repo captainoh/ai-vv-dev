@@ -15,7 +15,7 @@ tag: t500569820113
 | **요구** | [SR-34]<!--r548586679669--> — 검증 칸 *«안 고친 것은 안 뜬다»* 가 이 일의 기준이다. 요구를 넓히지 않는다 |
 | **설계** | [DD-RM-06]<!--r317732756789--> — 문장 후보는 9 절 |
 | **변경 대상** | 계획이 받으면: `scripts/check_doc_staleness.py` · 시험 · 뮤테이션 · 설계 · 규격 표 한 행 · 판 · `doc-work` 곁 문서 · `Guide`. 지금은 이 계획뿐이다 |
-| **상태** | 코드 회차 — 설계를 커밋했다 · 코드 · 기준선 · 판이 남았다 |
+| **상태** | 코드 회차 — 코드를 커밋했다 · 기준선 걷기 · 판이 남았다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -353,6 +353,63 @@ tag: t500569820113
 시험 `PruneOrphans` 열넷 · 뮤테이션 둘(안 걷는다 · 산 키까지 걷는다) 잡음.
 
 **이 저장소 기준선을 코드 회차 동안 옛 도구로 찍었다** — 조건 3 의 12 쌍 걷기를 전용 커밋으로 하려면 코드 커밋의 찍기가 걷으면 안 된다. 옛 도구는 커밋 `6ca02685` 의 파일을 임시 폴더에 꺼낸 것이다. 이 저장소는 전부 LF 라 해시 값이 같다.
+
+#### 14.2 해시 · 옛 값 · 옮기기
+
+| 무엇 | 값 |
+|---|---|
+| 해시 | `_fold_eol` — CRLF 를 LF 로 · NUL 이 든 파일은 그대로 · 폴더는 파일마다 |
+| 옛 값 | `_is_current` — 접은 값이나 `byte_sha256_of` 와 같으면 맞다 |
+| 옮기기 | `migrate_baseline` · `_may_move`(바이트 값 = 기준선) · `_stale_count` 로 앞뒤를 견주고 다르면 안 쓴다 · `--all-roots` 를 받는다 · `--update` · `--file` · `--source` 와 안 섞는다 |
+| 시험 | `test_doc_staleness.py` 에 `EolFolding` · `OldValueAccepted` · `MigrateBaseline` 스물아홉 |
+| 뮤테이션 | 일곱 더함 — 전부 잡음(전체 40 종) |
+
+**대조군(조건 1)** — 시험이 잰다.
+
+| 대조군 | 시험 | 잡는 뮤테이션 |
+|---|---|---|
+| 라 갈래 — 바이트 · 정규화 둘 다 ≠ 기준선 — 안 옮겨지고 STALE 로 남는다 | `test_stale_pair_is_not_moved_and_stays_stale` | *STALE 도 옮긴다* |
+| 내용이 바뀐 줄끝 파일이 뜬다 — 찍은 값 · 옛 값 · 옮긴 뒤 셋 다 | `test_content_change_in_crlf_flags` · `test_old_byte_value_with_changed_content_flags` · `test_after_moving_content_change_flags` | *무엇이든 맞다고 본다* |
+| NUL 파일 — 값이 그대로 · 줄끝처럼 보이는 바이트가 바뀌면 뜬다 | `test_nul_file_is_not_folded` · `test_nul_file_change_of_eol_flags` · `test_nul_file_keeps_its_value` | *바이너리도 접는다* |
+| 앞뒤 STALE 수가 같다 · 다르면 쓰지 않는다 | `test_stale_count_is_the_same_on_a_mix` · `test_guard_refuses_when_counts_differ` | *앞뒤 대조를 뺀다* |
+
+#### 14.2.1 함께 올린 문서와 신선도 판정
+
+`doc-work` 곁 문서 두 문단 · `Guide/system_internals.md` 세 자리를 코드와 함께 올렸다 — 지시의 차례로는 걷기 커밋 뒤이나, 코드를 말하는 문서라 코드 커밋에 함께 둔다. 전용 커밋은 기준선만 담는다.
+
+| 쌍 | 읽은 자리 | 판정 |
+|---|---|---|
+| `040_relation.md` ← 코드 | 이번 자리 전부 · 4.2 절 표 | 설계와 코드가 같다 — 위 재기 값이 문장대로다 |
+| `Guide/adopt_in_new_workspace.md` ← 코드 | 4-4 절 | 고칠 것 없다 — 첫 기준선 뒤에는 읽은 쌍만 찍는다는 말이 그대로 맞다 |
+| `Guide/system_internals.md` ← 코드 | 4.9 절 | 이번에 고쳤다 |
+| `090_tests.md` · `Integration_Test.md` ← `tests/` | 9.1 · 9.2 절 · `IT-16` 행 | 고칠 것 없다 — 개수를 안 적는다 · 뮤테이션 전부 잡힌다 |
+| `doc_procedure/feature_plan.md` · `030_SDD_skills.md` ← 곁 문서 | `source:` 목록 · 스킬 절의 신선도 문장 | 고칠 것 없다 — 곁 문서의 문장을 안 옮겨 적는다 |
+
+#### 14.3 재기 — 임시 clone 에서만 (2026-11-07)
+
+**따르는 저장소에서 옮기기를 돌리지 않았다**(조건 2) — 원본은 읽기만 했고 재기 뒤 다섯 저장소 모두 미커밋 0 이다.
+**작업 사본 상태** = clone 위에 작업 사본의 근거 바이트를 덮은 것(`md_to_video` 16 · `triangle_game` 107 파일). 진짜 도구로 옮기기를 돌렸고, 그 기준선을 새 clone 둘에 얹어 쟀다.
+
+값은 차례대로 **작업 사본 상태 · clone `autocrlf=true` · clone `autocrlf=false`** 다.
+
+| 길 | `triangle_game` | `md_to_video` | `cloudflare_proj` · `backend` · `hosting` |
+|---|---|---|---|
+| 옛 코드 | 0 · 67 · 195 | 0 · 42 · 55 | 0 · 0 · 0 |
+| 뜻만 바꿈 | 195 · 195 · 195 | 55 · 55 · 55 | 0 · 0 · 0 |
+| 옛 값도 받음(지금 코드 · 안 옮김) | 0 · 12 · 195 | 0 · 2 · 55 | 0 · 0 · 0 |
+| 옮긴 뒤 뜻 하나 | 0 · 0 · 0 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 옮긴 뒤 옛 값도 받음(지금 코드) | 0 · 0 · 0 | 0 · 0 · 0 | 0 · 0 · 0 |
+
+**계획 2.2 절과 같다.** 진짜 도구의 옮기기 보고 — 앞뒤 STALE 수가 어디서나 같다.
+
+| 어디서 돌렸나 | `triangle_game` | `md_to_video` |
+|---|---|---|
+| 작업 사본 상태 | 옮김 195 · 못 옮김 0 · STALE 0 → 0 | 옮김 55 · 못 옮김 0 · STALE 0 → 0 |
+| clone `autocrlf=true` | 옮김 183 · 못 옮김 12 · STALE 12 → 12 | 옮김 53 · 못 옮김 2 · STALE 2 → 2 |
+| clone `autocrlf=false` | 옮김 0 · 못 옮김 195 · STALE 195 → 195 | 옮김 0 · 못 옮김 55 · STALE 55 → 55 |
+
+**계획 11 절의 «재지 못한 것» 하나가 재졌다** — LF 사본에서 먼저 돌리면 하나도 못 옮기고 STALE 이 그대로 남는다. 이행표 칸의 *«CRLF 로 받은 작업 사본에서»* 가 그 까닭이다.
+걷기는 어디서든 같다 — `triangle_game` 문서 키 15 · 쌍 231 · `hosting` 1 · 3 · `md_to_video` 3 · 10 · `cloudflare_proj` 2 · 120.
 
 ### 옛 대기열 칸 — 그대로 옮겼다 (2026-11-07)
 

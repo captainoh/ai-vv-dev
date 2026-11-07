@@ -84,10 +84,19 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <
 
 **기계로 못 막는다** — *"충분히 고쳤나"* 는 읽어야 안다(요구 [SR-28]<!--r760533883870-->). 규격은 `SDD` §4.2.
 
+**`--update` 는 고아 키를 함께 걷는다**(2026-11-07 · `v8.285`) — 문서 파일이 없다 · 박제다 · `source:` 가 없다 · 비밀 등급이다 · 그 근거가 지금 선언에 없다.
+걷기는 찍기가 아니다 — 어떤 쌍도 신선해지지 않으니 읽기를 걸지 않는다. 보고 줄 끝의 *«걷음: 문서 키 N · 쌍 M»* 이 그 수다.
+문서를 옮겨도 해시를 이어 주지 않는다 — 새 경로는 `UNTRACKED` 로 뜨고 읽은 뒤 찍는다.
+
+**줄끝만 다른 근거는 뜨지 않는다**(2026-11-07 · `v8.285`) — 해시가 CRLF 를 접어 잰다.
+기준선을 옮기는 `--migrate-baseline` 은 이행표가 시킬 때 문서 루트마다 한 번이다 — 찍기가 아니라 읽기를 걸지 않고, 기준선만 따로 커밋한다.
+
 **결과를 읽는 법은 [`doc-verify`](../../doc-verify/SKILL.md) [doc-verify §3]<!--r210846598718--> 가 갖는다** —
 코드별로 무엇부터 손대나가 거기 전수로 있다. [doc-work §4]<!--r117155417855--> 는 그리로 보내기만 한다.
 
 ## 변경이력
+
+- **2026-11-07 (2차)** — 고아 키 걷기와 줄끝 접기 두 문단을 더했다(Claude Opus 5.5). 경위: [relation_checkers Phase 233](../../../documents/Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113-->.
 
 - **2026-11-07** — `SKILL.md` 에서 옮겼다 — 분량 상한 때문이다 · 문장은 그대로이고 표기만 맞췄다(Claude Opus 5.5). 경위: [doc_procedure Phase 244](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690-->.
 

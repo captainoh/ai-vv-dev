@@ -17,13 +17,16 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
 import check_doc_staleness as S
@@ -72,6 +75,323 @@ def _doc_with(*sources: str) -> bytes:
     lines = "".join(f"  - {s}\n" for s in sources)
     return ("---\ntype: sdd\nupdated: 2026-11-07\nstatus: reviewed\nsource:\n" + lines
             + "---\n\n# 설계\n").encode("utf-8")
+
+
+def _bytes_hash(data: bytes) -> str:
+    """옛 코드의 값 — 바이트 그대로."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def _set_baseline(r: Repo, value: str, doc: str = "documents/design.md",
+                  src: str = "scripts/engine.py") -> None:
+    base = json.loads(r.baseline.read_bytes().decode("utf-8")) if r.baseline.is_file() else {}
+    base.setdefault(doc, {})[src] = value
+    r.baseline.write_bytes(json.dumps(base, ensure_ascii=False, indent=2).encode("utf-8"))
+
+
+def _quiet_check(r: Repo) -> int:
+    with contextlib.redirect_stdout(io.StringIO()):
+        return r.check()
+
+
+def _migrate(r: Repo) -> tuple[int, str]:
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = S.migrate_baseline(r.root, ["documents"], r.baseline)
+    return rc, out.getvalue()
+
+
+class EolFolding(unittest.TestCase):
+    """줄끝만 다른 근거는 바뀐 것이 아니다 (`Q-347` · 2026-11-07)."""
+
+    def test_crlf_and_lf_hash_the_same(self):
+        with Repo() as r:
+            r.src.write_bytes(b"x = 1\ny = 2\n")
+            lf = S.sha256_of(r.src)
+            r.src.write_bytes(b"x = 1\r\ny = 2\r\n")
+            self.assertEqual(lf, S.sha256_of(r.src))
+
+    def test_lf_file_keeps_its_old_value(self):
+        """🔴 CR 이 없으면 옛 값과 같다 — LF 저장소의 기준선은 한 항목도 안 달라진다."""
+        with Repo() as r:
+            r.src.write_bytes(b"x = 1\ny = 2\n")
+            self.assertEqual(_bytes_hash(b"x = 1\ny = 2\n"), S.sha256_of(r.src))
+
+    def test_dir_folds_file_by_file(self):
+        with Repo() as r:
+            r.doc.write_bytes(_doc_with("scripts/"))
+            r.src.write_bytes(b"x = 1\n")
+            lf = S.sha256_of(r.root / "scripts")
+            r.src.write_bytes(b"x = 1\r\n")
+            self.assertEqual(lf, S.sha256_of(r.root / "scripts"))
+            self.assertNotEqual(lf, S.byte_sha256_of(r.root / "scripts"))
+
+    def test_nul_file_is_not_folded(self):
+        """🔴 대조군 — 바이너리는 줄끝을 접지 않는다. git 도 안 건드리므로 옛 값 그대로다."""
+        with Repo() as r:
+            data = b"\x00\x01\r\n\x02"
+            r.src.write_bytes(data)
+            self.assertEqual(_bytes_hash(data), S.sha256_of(r.src))
+            r.src.write_bytes(data.replace(b"\r\n", b"\n"))
+            self.assertNotEqual(_bytes_hash(data), S.sha256_of(r.src))
+
+    def test_lone_cr_is_not_folded(self):
+        with Repo() as r:
+            r.src.write_bytes(b"a\rb\n")
+            self.assertEqual(_bytes_hash(b"a\rb\n"), S.sha256_of(r.src))
+
+    def test_eol_only_change_is_silent(self):
+        """🔴 옛 결함 — 같은 커밋을 CRLF 로 받으면 거짓 STALE 이 떴다."""
+        with Repo() as r:
+            r.snapshot()
+            r.src.write_bytes(b"x = 1\r\n")
+            self.assertEqual(0, _quiet_check(r))
+
+    def test_content_change_in_crlf_flags(self):
+        """🔴 대조군 — 줄끝을 접어도 내용이 바뀌면 뜬다."""
+        with Repo() as r:
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\r\n")
+            self.assertEqual(1, _quiet_check(r))
+
+    def test_nul_file_change_of_eol_flags(self):
+        """바이너리는 그 바이트가 내용이다 — 줄끝처럼 보이는 바이트가 바뀌어도 뜬다."""
+        with Repo() as r:
+            r.src.write_bytes(b"\x00\r\n")
+            r.snapshot()
+            r.src.write_bytes(b"\x00\n")
+            self.assertEqual(1, _quiet_check(r))
+
+
+class OldValueAccepted(unittest.TestCase):
+    """옛 해시도 받는다 — 옮기기 전의 저장소에 아무것도 안 뜬다."""
+
+    def test_old_byte_value_is_ok(self):
+        """🔴 없으면 코드가 들어가는 순간 옮기기 전의 저장소에 거짓 STALE 이 뜬다."""
+        with Repo() as r:
+            r.src.write_bytes(b"x = 1\r\n")
+            r.snapshot()
+            _set_baseline(r, _bytes_hash(b"x = 1\r\n"))
+            self.assertEqual(0, _quiet_check(r))
+
+    def test_old_byte_value_with_changed_content_flags(self):
+        """🔴 대조군 — 옛 값을 받아도 내용이 바뀌면 뜬다."""
+        with Repo() as r:
+            r.src.write_bytes(b"x = 1\r\n")
+            r.snapshot()
+            _set_baseline(r, _bytes_hash(b"x = 1\r\n"))
+            r.src.write_bytes(b"x = 2\r\n")
+            self.assertEqual(1, _quiet_check(r))
+
+    def test_update_writes_the_folded_value(self):
+        with Repo() as r:
+            r.src.write_bytes(b"x = 1\r\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
+            base = json.loads(r.baseline.read_bytes().decode("utf-8"))
+            self.assertEqual(_bytes_hash(b"x = 1\n"), base["documents/design.md"]["scripts/engine.py"])
+
+    def test_stamp_report_does_not_mark_an_old_value_as_changed(self):
+        """옛 값이 맞는 쌍을 찍어도 «바뀌었다» 표시(`*`)가 안 붙는다."""
+        with Repo() as r:
+            r.src.write_bytes(b"x = 1\r\n")
+            r.snapshot()
+            _set_baseline(r, _bytes_hash(b"x = 1\r\n"))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
+            self.assertNotIn("* documents/design.md", out.getvalue())
+
+
+class MigrateBaseline(unittest.TestCase):
+    """옮기기는 바이트 해시가 기준선과 같은 항목만 바꾼다 — 거짓 신선을 만들지 않는다."""
+
+    def _crlf_old_value(self, r: Repo) -> None:
+        r.src.write_bytes(b"x = 1\r\n")
+        r.snapshot()
+        _set_baseline(r, _bytes_hash(b"x = 1\r\n"))
+
+    def _value(self, r: Repo) -> str:
+        return json.loads(r.baseline.read_bytes().decode("utf-8"))["documents/design.md"]["scripts/engine.py"]
+
+    def test_byte_match_moves_to_the_folded_value(self):
+        with Repo() as r:
+            self._crlf_old_value(r)
+            rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertEqual(_bytes_hash(b"x = 1\n"), self._value(r))
+            self.assertIn("옮김 1", out)
+
+    def test_stale_pair_is_not_moved_and_stays_stale(self):
+        """🔴 대조군(라 갈래) — 바이트 · 정규화 둘 다 기준선과 다르면 안 옮기고 STALE 로 남는다."""
+        with Repo() as r:
+            self._crlf_old_value(r)
+            r.src.write_bytes(b"x = 2\r\n")
+            old = self._value(r)
+            self.assertEqual(1, _quiet_check(r))
+            rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertEqual(old, self._value(r), "STALE 항목을 고쳐 적었다 — 거짓 신선이다")
+            self.assertEqual(1, _quiet_check(r), "STALE 이 꺼졌다")
+            self.assertIn("못 옮김(STALE) 1", out)
+            self.assertIn("STALE 1 → 1", out)
+
+    def test_stale_count_is_the_same_on_a_mix(self):
+        """🔴 대조군 — 옮길 것 · 그대로 · STALE 이 섞여도 앞뒤 수가 같다."""
+        with Repo() as r:
+            third = r.root / "scripts" / "third.py"
+            fourth = r.root / "scripts" / "fourth.py"
+            third.write_bytes(b"z = 1\n")
+            fourth.write_bytes(b"w = 1\r\n")
+            r.doc.write_bytes(_doc_with("scripts/engine.py", "scripts/third.py", "scripts/fourth.py"))
+            self._crlf_old_value(r)
+            _set_baseline(r, _bytes_hash(b"w = 0\r\n"), src="scripts/fourth.py")
+            self.assertEqual(1, _quiet_check(r))
+            rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertIn("옮김 1 · 그대로 1 · 못 옮김(STALE) 1", out)
+            self.assertIn("STALE 1 → 1", out)
+            self.assertEqual(1, _quiet_check(r))
+
+    def test_after_moving_lf_copy_is_silent(self):
+        """🔴 이 일의 값 — 옮긴 뒤에는 LF 로 받아도 안 뜬다."""
+        with Repo() as r:
+            self._crlf_old_value(r)
+            _migrate(r)
+            r.src.write_bytes(b"x = 1\n")
+            self.assertEqual(0, _quiet_check(r))
+
+    def test_without_moving_lf_copy_stays_false_stale(self):
+        """대조군 — 안 옮기면 LF 로 받은 곳에 거짓 STALE 이 남는다. 옮기기가 왜 있나의 값이다."""
+        with Repo() as r:
+            self._crlf_old_value(r)
+            r.src.write_bytes(b"x = 1\n")
+            self.assertEqual(1, _quiet_check(r))
+
+    def test_after_moving_content_change_flags(self):
+        """🔴 대조군 — 옮긴 뒤에도 내용이 바뀌면 뜬다."""
+        with Repo() as r:
+            self._crlf_old_value(r)
+            _migrate(r)
+            r.src.write_bytes(b"x = 2\r\n")
+            self.assertEqual(1, _quiet_check(r))
+
+    def test_nul_file_keeps_its_value(self):
+        """🔴 대조군 — 바이너리는 값이 그대로라 옮길 것이 없다."""
+        with Repo() as r:
+            data = b"\x00\r\n"
+            r.src.write_bytes(data)
+            r.snapshot()
+            _set_baseline(r, _bytes_hash(data))
+            rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertEqual(_bytes_hash(data), self._value(r))
+            self.assertIn("옮김 0 · 그대로 1", out)
+
+    def test_dir_source_moves(self):
+        with Repo() as r:
+            r.doc.write_bytes(_doc_with("scripts/"))
+            r.src.write_bytes(b"x = 1\r\n")
+            r.snapshot()
+            _set_baseline(r, S.byte_sha256_of(r.root / "scripts"), src="scripts/")
+            rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertIn("옮김 1", out)
+            r.src.write_bytes(b"x = 1\n")
+            self.assertEqual(0, _quiet_check(r))
+
+    def test_doubled_declaration_counts_once(self):
+        with Repo() as r:
+            r.doc.write_bytes(_doc_with("scripts/engine.py", "scripts/engine.py"))
+            self._crlf_old_value(r)
+            _rc, out = _migrate(r)
+            self.assertIn("옮김 1 · 그대로 0", out)
+
+    def test_baseline_outside_root_is_written(self):
+        with Repo() as r, tempfile.TemporaryDirectory() as d:
+            self._crlf_old_value(r)
+            outside = Path(d) / "b.json"
+            outside.write_bytes(r.baseline.read_bytes())
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(0, S.migrate_baseline(r.root, ["documents"], outside))
+            self.assertIn(_bytes_hash(b"x = 1\n"), outside.read_text(encoding="utf-8"))
+
+    def test_missing_source_keeps_its_value(self):
+        with Repo() as r:
+            self._crlf_old_value(r)
+            old = self._value(r)
+            r.src.unlink()
+            _migrate(r)
+            self.assertEqual(old, self._value(r))
+
+    def test_untracked_pair_is_not_stamped(self):
+        """옮기기는 찍기가 아니다 — 기준선에 없는 쌍을 새로 적지 않는다."""
+        with Repo() as r:
+            self._crlf_old_value(r)
+            (r.root / "scripts" / "new.py").write_bytes(b"n = 1\n")
+            r.doc.write_bytes(_doc_with("scripts/engine.py", "scripts/new.py"))
+            _migrate(r)
+            base = json.loads(r.baseline.read_bytes().decode("utf-8"))
+            self.assertEqual(["scripts/engine.py"], list(base["documents/design.md"]))
+
+    def test_nothing_to_do_does_not_write(self):
+        """🔴 옮길 것 없는 저장소의 판 커밋이 빈 diff 로 끝난다."""
+        with Repo() as r:
+            r.snapshot()
+            before = r.baseline.read_bytes()
+            with mock.patch.object(Path, "write_bytes", side_effect=AssertionError("썼다")):
+                rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertEqual(before, r.baseline.read_bytes())
+            self.assertIn("안 고쳤다", out)
+
+    def test_guard_refuses_when_counts_differ(self):
+        """🔴 앞뒤 STALE 수가 다르면 쓰지 않는다 — 규칙이 어긋나도 거짓 신선을 커밋하지 않는다."""
+        with Repo() as r:
+            self._crlf_old_value(r)
+            r.src.write_bytes(b"x = 2\r\n")
+            before = r.baseline.read_bytes()
+            with mock.patch.object(S, "_may_move", lambda v, p: True):
+                rc, out = _migrate(r)
+            self.assertEqual(1, rc)
+            self.assertEqual(before, r.baseline.read_bytes())
+            self.assertIn("쓰지 않았다", out)
+
+    def test_it_prunes_too(self):
+        with Repo() as r:
+            r.snapshot()
+            _set_baseline(r, "abc", doc="documents/gone.md")
+            rc, out = _migrate(r)
+            self.assertEqual(0, rc)
+            self.assertIn("걷음: 문서 키 1 · 쌍 1", out)
+            self.assertNotIn("documents/gone.md", json.loads(r.baseline.read_bytes().decode("utf-8")))
+
+    def test_refuses_to_mix_with_update(self):
+        with Repo() as r:
+            for extra in (["--update"], ["--file", "documents/design.md"],
+                          ["--source", "scripts/engine.py"]):
+                p = subprocess.run([sys.executable, str(Path(S.__file__)), "--root", str(r.root),
+                                    "--migrate-baseline", *extra],
+                                   capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(2, p.returncode, extra)
+
+    def test_all_roots_moves_each_root(self):
+        with Repo() as r:
+            sub = r.root / "unit"
+            (sub / "documents").mkdir(parents=True)
+            (sub / "scripts").mkdir()
+            (sub / "scripts" / "engine.py").write_bytes(b"u = 1\r\n")
+            (sub / "documents" / "d.md").write_bytes(_doc_with("scripts/engine.py"))
+            subbase = sub / "documents" / ".doc_provenance.json"
+            subbase.write_bytes(json.dumps({"documents/d.md": {"scripts/engine.py": _bytes_hash(b"u = 1\r\n")}}).encode("utf-8"))
+            self._crlf_old_value(r)
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch("check_docs.find_doc_roots", return_value=[r.root, sub]):
+                rc = S.run_all_roots(r.root, ["documents"], False, False, True)
+            self.assertEqual(0, rc)
+            self.assertEqual(_bytes_hash(b"x = 1\n"), self._value(r))
+            self.assertEqual(_bytes_hash(b"u = 1\n"),
+                             json.loads(subbase.read_bytes().decode("utf-8"))["documents/d.md"]["scripts/engine.py"])
 
 
 class PruneOrphans(unittest.TestCase):

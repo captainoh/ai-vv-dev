@@ -698,9 +698,10 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
   │                                 그 문서 하나만 남긴다 (대상이 아니면 exit 2) · --source 는 norm_source() 로 표기만 맞춘다
   ├─ --update 면
   │     ├─ --file 과 함께면          «기존 기준선을 읽어» 그 문서만 갈아 끼운다
-  │     └─ 아니면                    지금 해시를 통째로 기록한다     write_bytes 로 쓴다
+  │     ├─ 아니면                    지금 해시를 통째로 기록한다     write_bytes 로 쓴다
+  │     └─ 둘 다 prune_orphans()     고아 키를 걷는다 — 찍기가 아니다 (2026-11-07)
   └─ 아니면 기준선과 대조해 넷으로 가른다
-        OK        해시가 같다
+        OK        해시가 같다 — 줄끝을 접은 값이나 옛 바이트 값 (2026-11-07)
         STALE     해시가 다르다 — 근거가 그 뒤에 바뀌었다
         MISSING   근거 파일이 사라졌다
         UNTRACKED 새로 선언됐는데 기준선에 없다
@@ -721,6 +722,20 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
   그렇게 쓴 기준선은 checkout 뒤 해시가 어긋나 **「거짓 STALE」** 을 만든다(실사고 있음).
   **금지 대상은 `write_text(` 만이 아니다** — `newline=` 없는 텍스트 쓰기 `open` 도 같다.
   요구 `SR-18` 의 원인 축을 **형태**로 넓힌 2026-09-01 판단이 그것이다
+- **해시는 줄끝을 접어 잰다**(2026-11-07 · 체계 `v8.285`) — CRLF 를 LF 로 접은 바이트의 해시다(`_fold_eol`). NUL 이 든 파일은 그대로다.
+  기준선 값이 접은 값이나 옛 바이트 값 가운데 하나와 같으면 `OK` 다 — 엔진을 따르는 저장소가 함께 쓰기 때문이다. 설계는 [DD-RM-06]<!--r317732756789-->
+- **`--update` 는 고아 키를 함께 걷는다**(2026-11-07) — 문서 파일이 없다 · 박제다 · `source:` 가 없다 · 비밀 등급이다 · 그 근거가 지금 선언에 없다.
+  보고 줄 끝의 *«걷음: 문서 키 N · 쌍 M»* 이 그 수다. 문서를 옮겨도 해시를 이어 주지 않는다
+
+#### `--migrate-baseline` — 기준선을 옮긴다 (2026-11-07 · 체계 `v8.285`)
+
+```bash
+python scripts/check_doc_staleness.py --all-roots --root . --migrate-baseline
+```
+
+**문서 루트마다 한 번이다.** 바이트 해시가 기준선과 같은 항목만 접은 값으로 고쳐 적고 고아 키를 걷는다.
+**찍기가 아니다** — STALE 은 그대로 STALE 이다(*«못 옮김(STALE)»*). 앞뒤 STALE 수가 다르면 쓰지 않고 exit 1 이다.
+**CRLF 로 받은 작업 사본에서 돌린다** — LF 사본에서는 바이트 값이 안 맞아 못 옮긴다. `--update` · `--file` · `--source` 와 함께 쓸 수 없다.
 
 #### `--who-uses` — 역인덱스
 
@@ -1160,6 +1175,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-07 (2차)** — 신선도 절 — 해시가 줄끝을 접는다 · `--update` 가 고아 키를 걷는다 · `--migrate-baseline`. 경위: [relation_checkers Phase 233](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113-->.
 
 - **2026-11-07** — **«발화 조건» 표의 `H10` 행을 고쳤다** — 재는 대상은 이 세션의 편집이 아니라 미커밋 표면 검토 대상이다 · 조정자 AI 세션의 «본 줄» 막기를 더했다. 경위: [Phase 229](../Implementation/rule_monitoring/surface_checker/feature_task/phase_229.md)<!--r437021304403-->
 

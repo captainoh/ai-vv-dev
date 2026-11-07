@@ -736,6 +736,7 @@ python scripts/check_doc_staleness.py --all-roots --root . --migrate-baseline
 **문서 루트마다 한 번이다.** 바이트 해시가 기준선과 같은 항목만 접은 값으로 고쳐 적고 고아 키를 걷는다.
 **찍기가 아니다** — STALE 은 그대로 STALE 이다(*«못 옮김(STALE)»*). 앞뒤 STALE 수가 다르면 쓰지 않고 exit 1 이다.
 **CRLF 로 받은 작업 사본에서 돌린다** — LF 사본에서는 바이트 값이 안 맞아 못 옮긴다. `--update` · `--file` · `--source` 와 함께 쓸 수 없다.
+**기준선만 따로 커밋한다** — 변경 계약의 `provenance-baseline-updated` 경보가 뜨는 것이 정상이다. 찍기가 아니라 옮기기다.
 
 #### `--who-uses` — 역인덱스
 

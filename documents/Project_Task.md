@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-347]<!--t344795755576--> 신선도 해시가 줄바꿈 차이로 갈리지 않게 한다 | 코드 회차 — 코드 커밋 · 기준선 걷기 · 판 남음 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
+| [Q-347]<!--t344795755576--> 신선도 해시가 줄바꿈 차이로 갈리지 않게 한다 | 판 `v8.285` — 닫기 남음 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
 | [Q-341]<!--t778828866228--> 신선도 기준선의 박제 · 지운 문서 항목을 걷는다 | `Q-347` 과 한 Phase · 코드 회차 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
 | [Q-363]<!--t540316984132--> 신선도 기준선의 옛 경로 키를 걷는다 | `Q-347` 과 한 Phase · 코드 회차 | [진척](Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113--> |
 

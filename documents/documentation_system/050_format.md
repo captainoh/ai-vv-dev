@@ -862,12 +862,15 @@ SSOT · 절 참조 · Tag 세 가지가 그 파일에 있다.
 ```powershell
 python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root .            # STALE 목록(있으면 exit 1)
 python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --update   # 문서를 «고친 뒤» 기준선 재기록
+python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --migrate-baseline   # 이행표가 시킬 때 한 번 — 찍기가 아니다(이 문서 v8.285)
 ```
 
 기준선은 `<root>/documents/.doc_provenance.json` 이며 **문서 루트마다 하나**다([체계 §2.2]<!--r730113140384-->) — **커밋한다** — 그래야 문서 없이
 기준선만 바뀐 변경이 diff 에 드러난다.
 
 > ⚠ **문서를 안 고치고 `--update` 만 돌리면 "거짓 신선"이 된다.**
+
+**기준선은 추적하지 않는 키를 남기지 않는다**(이 문서 v8.285) — `--update` 가 함께 걷는다. 걷기는 찍기가 아니다.
 
 **`source:` 를 안 적은 문서는 이 층에 «보이지 않는다» — 침묵은 「신선함」이 아니다.**
 관계는 문맥이라 기계가 유도할 수 없어 **쓰는 사람이 선언**한다.
@@ -883,8 +886,8 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 
 | 무엇 | 되나 |
 |------|------|
-| 파일 경로 | 🟢 내용 해시 |
-| **디렉토리**(`skills/` · `profiles/`) | 🟢 **하위 전체를 합산**해 해시한다 — git 이 무시하는 파일은 세지 않는다(이 문서 v8.263) |
+| 파일 경로 | 🟢 내용 해시 — 줄끝(CRLF)을 접어 잰다(이 문서 v8.285) |
+| **디렉토리**(`skills/` · `profiles/`) | 🟢 **하위 전체를 합산**해 해시한다 — git 이 무시하는 파일은 세지 않는다(이 문서 v8.263) · 파일마다 줄끝을 접는다(이 문서 v8.285) |
 | 저장소 밖 경로 | **안 된다** — 추적할 수 없다. 재확인 방법은 **본문**에 적는다 |
 | 파일이 아닌 서술 | **안 된다** — `source:` 는 경로 목록이지 출처 설명이 아니다 |
 | **자기 작업의 진행 상태** | **안 된다** — 아래 |

@@ -473,7 +473,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 뽑기 | `--mint <개수>` | 새 닻 번호가 필요할 때 |
 | 심기 | `--plant-anchors` | 닻이 없는 문서에 |
 | 전환 | `--convert-links` | 열쇠 없는 링크에 |
-| 접기 | `--fuse-anchors` | 한 줄에 닻이 여럿일 때 |
+| 접기 | `--fuse-anchors` | 한 줄에 표시가 같은 닻이 여럿일 때 |
 | 물음 | `--check` | 어긋남을 재기만 한다 |
 | 맞추기 | `--sync-refs`(옛 이름 `--sync-skills`) | 별명·경로를 고친다 · 사전의 사람 칸(꼬리)을 참조에 민다 |
 | 조회 | `--context r<번호>` | 그 절에 무엇이 적혔나 — 본문과 이웃까지 한 번에(`--lines` · `--neighbors` 로 상한) |

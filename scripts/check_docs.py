@@ -4698,7 +4698,8 @@ def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
             out.append(Finding(
                 "D36", d.rel, i,
                 f"한 줄에 닻이 {len(hits)}개 있다 — 접히지 않은 «통과 상태» 다",
-                "`gen_tags.py --fuse-anchors` 로 접는다 — 참조도 함께 옮겨진다 "
+                "`gen_tags.py --fuse-anchors` 로 접는다 — 참조도 함께 옮겨진다 · "
+                "표시 글자가 다르면 안 접힌다 — 다른 것이면 줄을 나누고, 같은 것이면 표시를 맞춘다 "
                 "(체계 §5.3.1 「다중 닻」)"))
     return out
 
@@ -7969,7 +7970,7 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
     for i, nums in sorted(lost.items()):
         out.append(Finding("R3", rel, i,
                            "숨은번호 " + " · ".join(f"`{n}`" for n in list(dict.fromkeys(nums))[:4])
-                           + " 이 어디서도 안 풀린다 — 이 루트 · 규격 저장소 · 밖 캐시",
+                           + " 이 어디서도 안 풀린다 — 이 루트 · 형제 루트 · 규격 저장소 · 밖 캐시",
                            "잘못 친 번호면 사전에서 맞는 번호로(`gen_tags.py --resolve`) · "
                            "루트 문서처럼 닻 자리 밖 파일의 닻이면 그 파일을 `anchor_extra` 에 · "
                            "다른 저장소의 닻이면 `gen_tags.py --external`"))

@@ -916,7 +916,7 @@ def sibling_alias_index(root: Path, siblings: list[Path],
 def external_alias_index(root: Path, anchors: list[dict]) -> dict:
     """밖 번호 → 별명. **규격 저장소(2층)까지만** 담는다 ([SDD_tag_tool §11.7]<!--r756746961095-->).
 
-    조회는 세 층인데(`resolve_one`) **갱신은 2층에서 멈춘다.**
+    조회는 네 층인데 — 이 루트 · 형제 루트 · 규격 저장소 · 캐시(`resolve_one`) — **갱신은 2층에서 멈춘다.**
 
     🔴 «캐시»(3층)를 갱신 재료로 쓰지 않는다 — git 미추적이라 낡을 수 있고,
        낡은 값으로 고치면 «틀린 별명으로 조용히 고치는» 사고가 된다.
@@ -1631,10 +1631,23 @@ def _fuse_pick(nums: list, remote: set, used: dict) -> str:
     return sorted(cand, key=lambda n: (-used.get(n, 0), n))[0]
 
 
-def fuse_anchors(root: Path, refs: list, dry: bool = False) -> tuple:
-    """한 줄의 닻 여럿을 하나로 접고 그 번호의 참조를 옮긴다.
+def _fuse_groups(spans: list) -> dict:
+    """한 줄의 닻을 표시 글자로 묶는다 — 접을 수 있는 것은 같은 묶음 안뿐이다 ([SDD_tag_tool §10.3]<!--r791706744241-->).
+
+    🔴 합류의 잔재는 같은 제목에서 나와 표시가 같다. 표시가 다르면 다른 것을 가리키는 닻일 수 있다 —
+       한 줄의 대기열 번호 둘을 접어 옛 칸 글의 번호가 바뀌고 사전 행이 사라졌다(2026-11-07 · 검사가 안 울었다).
+    """
+    groups: dict = {}
+    for m in spans:
+        groups.setdefault(m["alias"].strip(), []).append(m)
+    return groups
+
+
+def fuse_anchors(root: Path, refs: list, dry: bool = False, held: list | None = None) -> tuple:
+    """한 줄의 닻 여럿을 표시가 같은 것끼리 접고 그 번호의 참조를 옮긴다.
 
     반환은 (접은 자리, 옮긴 참조 자리). **접을 것이 없으면 아무것도 안 한다.**
+    `held` 를 주면 표시가 다른 닻이 남은 줄을 거기 모은다 — 부르는 쪽이 찍는다.
     🔴 «번호만 버리지 않는다» — 참조를 데려가지 않는 접기는 «하나 죽이기» 다.
     """
     from collections import Counter
@@ -1659,21 +1672,31 @@ def fuse_anchors(root: Path, refs: list, dry: bool = False) -> tuple:
                     continue
                 if not remote:
                     remote = remote_nums(root, rel)
-                nums = [m["num"] for m in spans]
-                keep = _fuse_pick(nums, remote, used)
-                out, at = [], 0
-                for m in spans:
-                    if m["num"] == keep:
+                groups = _fuse_groups(spans)
+                drop = []
+                for members in groups.values():
+                    if len(members) < 2:
                         continue
-                    out.append(line[at:m.start()])
-                    at = m.end()
-                    moved[m["num"]] = keep
-                out.append(line[at:])
-                lines[i] = "".join(out)
-                fused.append(rel + ":" + str(i + 1) + " — " +
-                             " · ".join(n for n in nums if n != keep) +
-                             " → " + keep)
-                hit = True
+                    nums = [m["num"] for m in members]
+                    keep = _fuse_pick(nums, remote, used)
+                    for m in members:
+                        if m["num"] != keep:
+                            drop.append(m)
+                            moved[m["num"]] = keep
+                    fused.append(rel + ":" + str(i + 1) + " — " +
+                                 " · ".join(n for n in nums if n != keep) +
+                                 " → " + keep)
+                if drop:
+                    out, at = [], 0
+                    for m in sorted(drop, key=lambda x: x.start()):
+                        out.append(line[at:m.start()])
+                        at = m.end()
+                    out.append(line[at:])
+                    lines[i] = "".join(out)
+                    hit = True
+                if len(groups) > 1 and held is not None:
+                    held.append(rel + ":" + str(i + 1) + " — " +
+                                " · ".join(f"[{alias}]" for alias in groups))
             if hit and not dry:
                 f.write_bytes(NL.join(lines).encode("utf-8"))
     if not moved:
@@ -1747,7 +1770,7 @@ def main() -> int:
     ap.add_argument("--convert-links", action="store_true", dest="convert",
                     help="열쇠 없는 .md 링크에 열쇠를 붙인다(조회)")
     ap.add_argument("--fuse-anchors", action="store_true", dest="fuse",
-                    help="한 줄에 여럿인 닻을 하나로 접고 참조를 옮긴다"
+                    help="한 줄에 여럿인 닻을 표시 글자가 같은 것끼리 접고 참조를 옮긴다 · 다르면 알리고 둔다"
                          "(`--check` 와 함께 부르면 쓰지 않고 찍기만 한다)")
     ap.add_argument("--plant-anchors", action="store_true", dest="plant",
                     help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
@@ -1950,9 +1973,13 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     #    닻이 제자리에 있어야 접을 것이 정해지고, 접은 뒤라야 `--check` 가 남은 어긋남을 잰다.
     #    🔴 «대상이 없으면 아무것도 안 한다» — 그래서 차례에 늘 두어도 해가 없다.
     if a.fuse:
-        fused, carried = fuse_anchors(root, refs, dry=a.check)
+        held: list = []
+        fused, carried = fuse_anchors(root, refs, dry=a.check, held=held)
         for item in fused:
             print(f"[gen_tags] 접었다: {item}")
+        for item in held:
+            print(f"[gen_tags] 안 접었다: {item} — 표시가 다르다 · "
+                  "다른 것이면 줄을 나누고, 같은 것이면 표시를 맞추면 다음 차례에 접힌다")
         print(f"[gen_tags] 접기: {len(fused)}자리 · 참조를 옮긴 파일 {len(carried)}개"
               if fused else "[gen_tags] 접기: 접을 것이 없다")
         if fused and not a.check:

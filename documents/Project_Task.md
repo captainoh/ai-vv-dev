@@ -29,10 +29,10 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-382]<!--t289587181876--> 호출처 없는 `keep_numbers` 를 지운다 | 작은 정리 — 설계 커밋 · 코드 회차 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
-| [Q-352]<!--t946338990975--> `v8.250` 의 형제 루트 층을 설계 요약과 코드 사본에 싣는다 | 작은 정리 — 설계 커밋 · 코드 회차 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
-| [Q-353]<!--t402793439151--> `SDD_RM` 개요의 날짜 없는 문장에 «언제» 를 밝힌다 | 작은 정리 — 설계 커밋 · 코드 회차 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
-| [Q-380]<!--t456957774837--> `doc-adopt` 본문에 «언제 부르나» 를 둔다 | 작은 정리 — 설계 커밋 · 코드 회차 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
+| [Q-382]<!--t289587181876--> 호출처 없는 `keep_numbers` 를 지운다 | 작은 정리 — 코드 커밋 · 닫기 남음 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
+| [Q-352]<!--t946338990975--> `v8.250` 의 형제 루트 층을 설계 요약과 코드 사본에 싣는다 | 작은 정리 — 코드 커밋 · 닫기 남음 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
+| [Q-353]<!--t402793439151--> `SDD_RM` 개요의 날짜 없는 문장에 «언제» 를 밝힌다 | 작은 정리 — 코드 커밋 · 닫기 남음 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
+| [Q-380]<!--t456957774837--> `doc-adopt` 본문에 «언제 부르나» 를 둔다 | 작은 정리 — 코드 커밋 · 닫기 남음 | [진척](Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

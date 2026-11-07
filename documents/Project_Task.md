@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-369]<!--t245150034536--> 표면 검토기의 기록과 재검토를 손본다 | 멈춤 `Q-369 계획` — 계획을 커밋했다 · 코드 · 설계 안 고침 | [진척](Implementation/rule_monitoring/surface_checker/feature_task/phase_230.md)<!--r566758554844--> |
+| [Q-369]<!--t245150034536--> 표면 검토기의 기록과 재검토를 손본다 | 설계 커밋 · 코드 회차는 «코드 시작» 을 기다린다 | [진척](Implementation/rule_monitoring/surface_checker/feature_task/phase_230.md)<!--r566758554844--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

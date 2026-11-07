@@ -153,7 +153,7 @@ def warn_other_roots(root: Path) -> None:
     """다른 루트가 밀렸으면 한 줄 알린다 — 막지 «않는다»([SR-27])."""
     behind = _behind(other_roots(root))
     if behind:
-        print(f"  🔴 다른 문서 루트 {len(behind)}개가 밀렸다 — `--root` 로 «따로» 밟는다")
+        print(f"  🔴 다른 문서 루트 {len(behind)}개가 밀렸다 — `--root` 로 «따로» 밟는다 · module 을 먼저, 위 루트를 마지막에")
 
 def nxt(root: Path) -> int:
     cur = stored(root)
@@ -174,7 +174,7 @@ def nxt(root: Path) -> int:
     proc = procedure(v)
     print(f"  실행 절차: {proc}" if proc else
           "  🔴 실행 절차 칸이 비었다 — 이행표를 먼저 채운다")
-    print(f"  마치면:    edition_step.py --root {root} --done {v}")
+    print(f"  마치면:    edition_step.py --root {root} --done {v}   → 그 다음 check_all.py --root {root}")
     warn_other_roots(root)
     return 0
 
@@ -189,7 +189,10 @@ def done(root: Path, version: str) -> int:
     rest = remaining(root)
     print(f"  남은 판 {len(rest)}개" + (f" — 다음은 {rest[0]}" if rest else " (최신이다)"))
     warn_other_roots(root)
-    print("  🔴 지금이 커밋할 때다 — 절차·버전 기록·검사가 «한 커밋» 에 든다(SR-94)")
+    # 🔴 «지금이 커밋할 때다» 를 걷었다 — 판을 적은 «뒤» 라야 그 판의 검사가 선다([SDD_RM §5.9]<!--r731524318750-->).
+    print(f"  🔴 다음은 check_all.py --root {root} 다 — 이 판의 검사가 이제 선다. "
+          "그 뒤 --sync-refs · 절차·버전 기록·검사가 «한 커밋» 에 든다(SR-94)")
+    print("  «판 거름» 이 뜨면 통과가 아니다 — 아직 밟지 않은 판이나 낮은 루트의 지적이다")
     return 0
 
 

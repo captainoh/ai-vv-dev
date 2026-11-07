@@ -14,7 +14,7 @@ tag: t481302516696
 | **대기열** | [Q-364]<!--r213559941443--> — 옛 칸의 글은 이 문서 끝 절로 옮겼다 |
 | **이행** | 새 요구 · 새 설계 — 번호는 사슬 문서 회차에서 받는다. 곁: [SR-99]<!--r716963547236--> · [DD-RM-31]<!--r416328829223--> |
 | **변경 대상(계획)** | `scripts/check_all.py` · `scripts/check_docs.py` · `scripts/edition_step.py` · `hooks/doc_check_notice.py` · 시험 · 뮤테이션 · `SyRS` · `SDD` · 시험 계획 · 규격 13.2 절 · `doc-edition` |
-| **상태** | 코드 회차 — `SDD` 승인. 코드 · 판 · 닫기가 남았다 |
+| **상태** | 판 회차 — 코드를 올렸다. 판 · 닫기가 남았다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -318,15 +318,68 @@ tag: t481302516696
 
 **판 따라가기는 6 뒤에 사람이 부른다.** `Q-362` · `Q-378` 은 이 차례에 안 연다.
 
+### 4.1 코드 회차 — 차례 4 (2026-11-07)
+
+**이름** — 단계 표 `STEP_SINCE`(`check_all.py`) · 코드 표 `CODE_SINCE`(`check_docs.py`) · 판 읽기 `edition_num` · `root_edition`.
+**판 읽기를 새로 짓지 않았다** — `검사 D46` 도 `edition_num` 을 쓰게 고쳤고, 루트는 `doc_roots_or_self` · 열쇠는 `_config_data` 다.
+
+| 자리 | 한 일 |
+|---|---|
+| `check_all.py` | `STEP_SINCE` · `root_editions` · `step_held` · `crashed` · 표지 둘 · `low_roots` · 끝 블록 |
+| `check_docs.py` | `CODE_SINCE` · `split_held` · `report_held` · 기본 · `--all-roots` · `--file` · `--update-baseline` · `--json`(거른 지적에 `held_since`) |
+| `edition_step.py` | `--done` 이 다음을 `check_all` 로 안내 · `--next` 안내 · 밀린 루트 안내에 «module 을 먼저, 위 루트를 마지막에» |
+| hook | `doc_check_notice` · `session_close_notice` 둘 — `split_held` 를 거친다 |
+
+**시험** — `tests/test_edition_filter.py`. 3 절 표의 대조군을 다 옮겼다.
+**뮤테이션** — 열넷을 더해 전체 56 종을 잡았다. 첫째가 옛 결함(표가 없다)이다.
+
+**실물 재현 — 임시 clone**(작업 사본에 안 썼다). 네 저장소에서 `metrics.md` 를 지우고 판을 적었다. 18 단계 줄만 판정한다.
+
+| 저장소 | 옛 대조 · 판 `v8.278` | 새 코드 · 판 `v8.278` | 새 코드 · 모든 루트 `v8.279` |
+|---|---|---|---|
+| `cloudflare_proj` · `supabase2` · `firebase_proj` | 종료 1 | 판 거름 | 지적 있음 (exit 1) |
+| `triangle_game` | 종료 1 | 판 거름 + 낮은 루트 `backend` · `hosting` | 지적 있음 (exit 1) |
+
+- `triangle_game` 위 루트만 올렸을 때: 판 거름 · 표지의 판이 낮은 쪽 · *«낮은 루트: backend · hosting — 그 루트를 밟은 뒤 여기서 다시 돌린다»*.
+- 통과 대조 `md_to_video`(HEAD 그대로): 18 단계 통과 · 끝 블록 없음.
+- **묶음 종료 코드는 clone 에서 모두 1 이다** — 3 · 10 단계 등 다른 단계가 짚었다. 거름 때문이 아니다(거른 뒤에도, 올린 뒤에도 같은 단계다). 깨끗한 clone 의 처지는 차례 5.1 이 가른다.
+
+**hook 지연**(`triangle_game/backend` 문서 하나 · 스무 번 평균).
+
+| | `run_one` | `split_held` |
+|---|---|---|
+| 표가 빈 때 | 6.4ms | 0.0003ms |
+| 표에 값이 있을 때 | 1.5ms | 0.17ms |
+
+`root_editions` 는 `triangle_game` 에서 42ms 다 — 표에 든 단계가 실패했을 때만 읽는다. 확신도: 잰 값이다 · 표본 하나다.
+
+**설계와 코드의 맞대기** — 5.9 절의 표 · 규칙 · 표지 문구를 코드와 맞댔고 갈린 곳이 없다. «어기면» 칸은 뮤테이션이 잰다.
+
+**곁 문서** — `system_internals` 두 자리 · `doc-verify` 곁 문서 · `doc-work` 2.7 절 · 계획서 1 절에 판 거름을 적었다.
+
+**신선도 판정** — 근거 diff 는 새 함수(`edition_num` · `split_held` · `report_held` · `root_editions` 등) · `main` 의 거름 한 겹 · `--done` · `--next` 안내 · hook 세 줄 · 시험이다.
+
+| 문서 | 어디까지 읽었나 | 판정 |
+|---|---|---|
+| 감시 설계 5.9 · 5.2 절 | 전문 | 코드와 맞다 |
+| `system_internals` | 낱말에 걸린 줄 · 고친 자리 앞뒤 | 두 자리를 고쳤다 |
+| `doc_checker` 계획서 | 1 절 | 한 줄 더했다 |
+| 감시 설계 3.1 · 3.3 절의 hook 흐름 | 걸린 줄 | 그대로 맞다 — 거름은 그 뒤 한 겹이다 |
+| `adopt_in_new_workspace` · `invocation_map` | 걸린 줄 | 그대로 맞다 — 새 저장소는 최신 판으로 선다 · 진입점이 그대로다 |
+| `Integration_Test` · 감시 설계 9 절 ← `tests/` | 걸린 줄 | 그대로 맞다 |
+| 그 밖의 감시 설계 조각 열셋 안팎 ← `check_docs.py` · hook | **낱말로 검색만 했다 — 전문은 안 읽었다** | 걸린 줄이 없다. 새 함수와 `main` 한 겹이 그 문서들이 말하는 동작을 안 움직인다고 판단해 찍었다 |
+
+**판과 설계의 곁** — 변경 계약 `code-changed-edition` 은 판 회차가, 문서 체계 설계 3.18 절의 *«지금 커밋할 때다»* 문장은 따로 올린 멈춤이 받는다.
+
 ### 5. 재지 못한 것 (2026-11-07)
 
 | 무엇 | 어디까지 했나 |
 |---|---|
-| 재현이 그때의 코드인가 | 아니다 — 지금 코드의 `--check` 로, `metrics.md` 부재로 처지만 만들었다. 옛 보고의 표를 대조로 쓴다 |
+| 재현이 그때의 코드인가 | 아니다 — 지금 코드의 대조로, `metrics.md` 부재로 처지만 만들었다. 옛 보고의 표를 대조로 쓴다 |
 | `check_all` 전체를 clone 에서 | 안 돌렸다 — 18 단계만. 차례 5.1 에서 돈다 |
-| 통과 대조(`triangle_game` 위 루트 · `md_to_video`) | 보고로 읽었다 · 다시 안 쟀다 — 코드 회차에 잰다 |
+| 통과 대조 `triangle_game` 위 루트 | 다시 안 쟀다 — `md_to_video` 는 4.1 절에서 쟀다 |
 | 쌓인 판 중 새 단계 · 코드를 들인 판의 수 | 거친 셈뿐이다 — 낱말 검색이라 수를 적지 않는다 |
-| hook 에서의 표시와 지연 | 안 쟀다 — 코드 회차에 잰다 |
+| hook 이 실제 세션에서 내는 화면 | 안 쟀다 — 함수와 지연까지다 |
 | 차례가 왜 어긋났나 | 안 캤다 |
 
 ### 옛 대기열 칸 — 그대로 옮겼다 (2026-11-07)

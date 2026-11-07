@@ -46,7 +46,7 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한다(SR-40)
 
 try:
-    from check_docs import (LANG_EXTS, Thresholds, load, run_one,  # noqa: E402
+    from check_docs import (LANG_EXTS, Thresholds, load, run_one, split_held,  # noqa: E402
                             source_file_keys, source_file_refs, src_dirs, testing_dirs)
 except Exception as e:                                        # 검사기를 못 찾으면 관여하지 않는다
     print(f"[doc_check] 검사기를 불러오지 못했으나 넘어간다: {e}", file=sys.stderr)
@@ -469,6 +469,8 @@ def main() -> int:
 
     try:
         findings = run_one(root, target, Thresholds.load(root, {}), is_new=is_new)
+        # 🔴 안 밟은 판의 규칙을 편집마다 조르지 않는다([SDD_RM §5.9]<!--r731524318750-->). 표지는 `check_all` · `check_docs` 가 낸다.
+        findings = split_held(root, findings)[0]
     except Exception as e:
         print(f"[doc_check] 검사가 실패했으나 넘어간다: {e}", file=sys.stderr)
         findings = []                              # 🔴 환기는 검사와 «따로» 선다(SR-40)

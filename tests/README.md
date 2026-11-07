@@ -73,6 +73,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_check_d30.py` | `검사 D30` — 구간 색인의 항목 수 ↔ 구간 파일의 차수 개수 | — |
 | `test_hook_watched_trees.py` | `hooks/doc_check_notice.py` — **관문 트리**·되먹임 등급 | `SR-32` |
 | `test_check_all.py` | `scripts/check_all.py` — 단계 묶음 | — |
+| `test_edition_filter.py` | `scripts/check_all.py` · `scripts/check_docs.py` · `scripts/edition_step.py` — 판 거름 | DD-RM-65 |
 | `test_hook_h8_closing.py` | `hooks/session_close_notice.py` — **마감 되먹임** | `SR-32` |
 | `test_hook_handoff_units.py` | handoff 단위 함수 — `is_new`·`age_days` | `SR-37`·`SR-38` |
 | `test_check_answer.py` | `scripts/check_answer.py` — 측정·**로그**·등급 2층 | `SR-39` |

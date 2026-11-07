@@ -25,6 +25,7 @@ TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 
 import helpers  # noqa: E402,F401 — scripts/ · hooks/ 를 sys.path 에 넣는다
+import check_all as A  # noqa: E402
 import check_doc_staleness as W  # noqa: E402
 import check_docs as C  # noqa: E402
 import check_surface as K  # noqa: E402
@@ -67,7 +68,7 @@ def main() -> int:
         🔴 먼저 «가진» 모듈을 고른다 — 셋 다 없으면 `AttributeError` 로 즉시 죽는다.
            조용히 넘기면 «뮤테이션을 걸었다고 믿는데 아무것도 안 바뀐» 상태가 된다.
         """
-        mod = next((m for m in (H, C, D, G, S, U, K, W, T) if hasattr(m, target)), None)
+        mod = next((m for m in (H, C, D, G, S, U, K, W, T, A) if hasattr(m, target)), None)
         if mod is None:
             raise AttributeError(f"어느 모듈에도 없다: {target}")
         orig = getattr(mod, target)
@@ -215,6 +216,30 @@ def main() -> int:
            fuse + "TestFuseLeavesOtherDisplay")
     mutate("접기 — 아무것도 안 접는다", "_fuse_groups",
            lambda spans: {str(i): [m] for i, m in enumerate(spans)}, fuse + "TestFuseAnchors")
+
+    # (42)~ 판 거름(DD-RM-65 · 대기열 `Q-364` · 2026-11-07).
+    #      첫째가 옛 결함이다 — 안 밟은 판의 새 대조가 따르는 저장소를 실패시켰다.
+    #      나머지는 거짓 통과 · 가림 쪽이다 — 거름이 다 숨겨도 종료 코드는 초록이다.
+    held = "test_edition_filter."
+    step, roots, nums, code, mark = (held + x for x in ("TestStepHeld", "TestManyRoots", "TestEditionNumbers",
+                                                        "TestCodeHeld", "TestCodeMarkInSummary"))
+    real_split = C.split_held
+    mutate("판 거름 — 단계 표가 없다", "STEP_SINCE", {}, step)
+    mutate("판 거름 — 밟은 뒤에도 거른다", "step_held", lambda label, rc, out, rows: bool(rc), step)
+    mutate("판 거름 — 판을 글자로 견준다", "edition_num", lambda t: str(t or "").strip() or None, nums)
+    mutate("판 거름 — 규격 저장소도 거른다", "is_spec_repo", lambda r: False, step)
+    mutate("판 거름 — 규격 저장소 코드도", "_is_spec_root", lambda r: False, code)
+    mutate("판 거름 — 모름을 낮게 접는다", "root_edition", lambda r: (0, 0), step, code)
+    mutate("판 거름 — 깨짐도 거른다", "crashed", lambda out: False, step)
+    mutate("판 거름 — 단계 표지가 통과다", "step_mark", lambda label, rc, rows: "통과", step)
+    mutate("판 거름 — 코드 표지가 통과다", "code_mark", lambda c: "통과", mark)
+    mutate("판 거름 — 부른 루트만 읽는다", "doc_roots_or_self", lambda root, docs="documents": [root], roots)
+    mutate("판 거름 — 낮은 루트를 안 짚는다", "low_roots", lambda root, rows, sinces: [], roots)
+    mutate("판 거름 — 코드를 안 거른다", "split_held", lambda r, fs: (fs, []), code)
+    mutate("판 거름 — 거른 코드를 함께 센다", "split_held", lambda r, fs: (fs, real_split(r, fs)[1]), code)
+    mutate("판 거름 — 코드도 가장 낮은 판", "root_edition",
+           lambda r: min(n for n in (C.edition_num(C._config_data(p).get(C.EDITION_KEY, ""))
+                                     for p in C.doc_roots_or_self(r)) if n), code)
 
     print()
     holes = [n for n, f in rows if not f]

@@ -7754,6 +7754,15 @@ SPEC_VER = re.compile(r"_v(\d+)\.(\d+)_")
 EDITION_SHAPE = re.compile(r"v(\d+)\.(\d+)$")
 
 
+def edition_num(text) -> tuple[int, int] | None:
+    """판을 숫자 둘로 읽는다 — 꼴이 어긋나면 None(«모름»).
+
+    🔴 글자로 견주면 `v8.100` 이 `v8.99` 보다 낮아진다([SDD_RM §5.9]<!--r731524318750-->).
+    """
+    m = EDITION_SHAPE.match(str(text or "").strip())
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
 def spec_versions() -> list:
     """규격이 가진 판을 «차례대로» 낸다 — 변경로그 파일 이름이 재료다."""
     d = Path(__file__).resolve().parent.parent / SPEC_LOG_REL
@@ -7782,8 +7791,8 @@ def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
     cur = str(_config_data(root).get(EDITION_KEY, "")).strip()
     if not cur:
         return []                       # `D35` 의 자리다 — 겹쳐 울지 않는다
-    m = EDITION_SHAPE.match(cur)
-    if not m:
+    have = edition_num(cur)
+    if have is None:
         return [Finding("D46", CONFIG_NAME, 0,
                         f"규격버전 표기가 «vN.N» 꼴이 아니다 — `{cur}`",
                         "견줄 수 없으므로 밀렸는지도 모른다 (SR-99)")]
@@ -7792,7 +7801,6 @@ def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
         return [Finding("D46", CONFIG_NAME, 0,
                         "규격의 판을 읽지 못했다 — 견줄 대상이 없다",
                         "«최신이다» 가 아니라 «모른다» 다 (SR-91 과 같은 축)")]
-    have = (int(m.group(1)), int(m.group(2)))
     rest = [v for v in vs if v > have]
     if not rest:
         return []
@@ -8696,6 +8704,75 @@ BASELINE_NAME = ".doc_warnings.json"     # 🔴 «생성물» 이다. 사람이 
 #      그러면 [SR-99]<!--r716963547236--> 의 알림이 스스로 죽는다(2026-09-14 · 2026-09-17 실측 4/4).
 STATE_CODES = frozenset({"D46"})
 
+# ── 판 거름 — 아직 밟지 않은 판의 코드 ([SDD_RM §5.9]<!--r731524318750--> · DD-RM-65) ──
+#   열쇠는 코드 · 있는 코드의 새 항목이면 «코드:경로». 값은 그 지적이 서는 판이다.
+#   🔴 코드와 «같은 커밋» 에 적는다 — 코드가 바뀌는 순간 따르는 저장소에서 돈다.
+#      판올림판정 첫 갈래(«검사가 새로 울 수 있다») 가 예이면 여기 적고 그 판을 올린다.
+#   🔴 값은 변경로그에 있거나 바로 다음 판이다 — 오타가 거름을 끝없이 켜지 않게 시험이 잰다.
+CODE_SINCE: dict[str, str] = {}
+HELD_MARK = "[판 거름]"
+
+
+def root_edition(root: Path) -> tuple[int, int] | None:
+    """그 루트가 따라온 판 — 없거나 꼴이 어긋나면 None(«모름»). `검사 D46` 과 같은 읽기다."""
+    return edition_num(_config_data(root).get(EDITION_KEY, ""))
+
+
+def _is_spec_root(root: Path) -> bool:
+    """규격 저장소인가 — `check_all.is_spec_repo` 와 같은 판정이다. 그쪽을 부르면 이 모듈이 그 모듈을 끌고 온다."""
+    return (root / "documents" / "documentation_system").is_dir()
+
+
+def split_held(root: Path, findings: list[Finding]) -> tuple[list[Finding], list[tuple[Finding, str]]]:
+    """(세는 지적, 거른 지적과 그 판) — `root` 는 «그 지적이 든» 루트다.
+
+    🔴 낮은 module 이 위 루트의 지적을 가릴 까닭이 없다 — 지적은 한 루트의 문서에서 난다.
+    🔴 안 거르는 경우 — 규격 저장소(코드와 판 커밋 사이에 자기 열쇠가 한 판 낮다) ·
+       판을 모르는 루트([SR-91]<!--r920698034488--> — 모르는 것을 접지 않는다).
+    """
+    if not CODE_SINCE or _is_spec_root(root):
+        return findings, []
+    have = root_edition(root)
+    if have is None:
+        return findings, []
+    live: list[Finding] = []
+    held: list[tuple[Finding, str]] = []
+    for f in findings:
+        since = CODE_SINCE.get(f"{f.code}:{f.path}") or CODE_SINCE.get(f.code)
+        need = edition_num(since)
+        if need and have < need:
+            held.append((f, since))
+        else:
+            live.append(f)
+    return live, held
+
+
+def report_held(held: list[tuple[Finding, str]], root: Path) -> None:
+    """거른 지적을 따로 낸다 — 코드마다 그 판을 함께 ([SR-189]<!--r928319159156-->).
+
+    🔴 첫 줄의 꼴은 `check_all.HELD_LINE` 이 읽는다 — 바꾸면 함께 고친다.
+    """
+    if not held:
+        return
+    have = str(_config_data(root).get(EDITION_KEY, "")).strip()
+    early = min((s for _, s in held), key=edition_num)
+    print(f"\n  {HELD_MARK} 거른 지적 {len(held)}건 · 이 저장소 {have} · 가장 이른 판 {early} 부터")
+    groups: dict[tuple[str, str], list[Finding]] = {}
+    for f, since in held:
+        groups.setdefault((f.code, since), []).append(f)
+    for (code, since), items in sorted(groups.items()):
+        print(f"     [{code}] {CODE_DESC.get(code, code)} — {len(items)}건 · 이 코드 {since} 부터")
+        for f in items:
+            loc = f"{f.path}:{f.line}" if f.line else f.path
+            print(f"       {loc}")
+            print(f"         {f.message}" + (f"   ← {f.note}" if f.note else ""))
+
+
+def _json_rows(live: list[Finding], held: list[tuple[Finding, str]]) -> list[dict]:
+    """기계용 — 돌린 결과 그대로다. 거른 지적에만 `held_since` 가 붙는다."""
+    return ([f.__dict__ for f in live]
+            + [{**f.__dict__, "held_since": since} for f, since in held])
+
 
 def baseline_path(root: Path, docs: str) -> Path:
     return root / docs / BASELINE_NAME
@@ -8768,7 +8845,7 @@ def write_baseline(root: Path, docs: str, findings: list[Finding], stamp: str) -
     print(f"[기준선] 기록: 경고 {sum(payload['counts'].values())}건 → {p.parent.name}/{p.name}")
 
 
-def report(findings: list[Finding], root: Path, docs: str) -> None:
+def report(findings: list[Finding], root: Path, docs: str, held_n: int = 0) -> None:
     # 🔴 «검사한» 수를 적는다 — run() 이 거른 것을 세면 보고와 실제가 갈린다.
     total_docs = sum(
         1 for p in iter_docs(root / docs)
@@ -8780,7 +8857,8 @@ def report(findings: list[Finding], root: Path, docs: str) -> None:
 
     print(f"[check_docs] {root}/{docs} — 문서 {total_docs}개")
     if not findings:
-        print("  문제 없음")
+        # 🔴 거른 것이 있으면 «문제 없음» 만 내지 않는다 — 거짓 통과다([SR-189]<!--r928319159156-->).
+        print("  거른 지적 말고는 문제 없음" if held_n else "  문제 없음")
         return
     for code in CODE_ORDER:
         items = by_code.get(code)
@@ -8842,6 +8920,7 @@ def main() -> int:
     if args.print_config:
         return print_config(root, cli)
     th = Thresholds.load(root, cli)
+    held_root = root                                # 판 거름이 읽을 «그 지적이 든» 루트
     if args.metrics:
         report_metrics(root, args.docs, th)
         return 0
@@ -8859,23 +8938,27 @@ def main() -> int:
             print(f"[check_docs] --file 은 .md 만 본다: {rel}")
             return 2
         findings = run_one(root, root / rel, th)
+        parts = Path(rel).parts
+        if args.docs in parts:
+            held_root = root.joinpath(*parts[:parts.index(args.docs)])
     elif args.all_roots:
         # 🔴 루트마다 «그 루트를 root 로» 돌린다 — 상대 링크와 <root>/.doccheck.json 이
         #    그 저장소 기준으로 판정되어야 하기 때문이다(subtree 는 남의 저장소다).
         roots = find_doc_roots(root, args.docs)
         subtrees = subtree_prefixes(root)
-        rows = [(base, run(base, args.docs, Thresholds.load(base, {
+        rows = [(base, *split_held(base, run(base, args.docs, Thresholds.load(base, {
             k: getattr(args, k) for k in
-            ("bold_per10", "overflow_pct", "table_cols", "min_lines")}))) for base in roots]
-        findings = [f for _, fs in rows for f in fs]
+            ("bold_per10", "overflow_pct", "table_cols", "min_lines")})))) for base in roots]
+        findings = [f for _, fs, _ in rows for f in fs]
         if args.json:
             print(json.dumps({"roots": [
-                {"base": str(b), "findings": [f.__dict__ for f in fs]} for b, fs in rows]},
+                {"base": str(b), "findings": _json_rows(fs, hs)} for b, fs, hs in rows]},
                 ensure_ascii=False, indent=2))
         else:
-            report_roots(root, args.docs, rows, subtrees)
-            for base, fs in rows:
-                report(fs, base, args.docs)
+            report_roots(root, args.docs, [(b, fs) for b, fs, _ in rows], subtrees)
+            for base, fs, hs in rows:
+                report(fs, base, args.docs, len(hs))
+                report_held(hs, base)
         errors = [f for f in findings if f.is_error]
         return 1 if (errors or (args.strict and findings)) else 0
     else:
@@ -8883,10 +8966,14 @@ def main() -> int:
                        Path(args.deploy_root).resolve() if args.deploy_root else None,
                        tuple(args.axis_dirs))
 
+    # 🔴 이 아래는 «세는 지적» 만 본다 — 거른 코드는 실패에도 기준선에도 안 든다([SDD_RM §5.9]<!--r731524318750-->).
+    #    낮은 판에서 기준선에 굳으면 그 판을 밟을 때 «늘었다» 가 안 나 할 일이 사라진다.
+    findings, held = split_held(held_root, findings)
     if args.json:
-        print(json.dumps([f.__dict__ for f in findings], ensure_ascii=False, indent=2))
+        print(json.dumps(_json_rows(findings, held), ensure_ascii=False, indent=2))
     else:
-        report(findings, root, args.docs)
+        report(findings, root, args.docs, len(held))
+        report_held(held, held_root)
 
     # 경고 기준선 — 기본 모드에서만 본다 ([SDD_RM §5.2]<!--r571050023468-->).
     #   🔴 --file 은 한 파일만 보므로 저장소 총계를 판정할 수 없고,

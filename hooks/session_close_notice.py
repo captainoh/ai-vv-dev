@@ -644,7 +644,8 @@ def queue_regressions(root: Path) -> list[str]:
     if not docs.is_dir():
         return []
     try:
-        found = C.check_project_task(root, docs, C.Thresholds.load(root, {}))
+        # 🔴 안 밟은 판의 코드는 «늘었다» 로 세지 않는다([SDD_RM §5.9]<!--r731524318750-->).
+        found = C.split_held(root, C.check_project_task(root, docs, C.Thresholds.load(root, {})))[0]
         base = C.load_baseline(root, "documents")
     except Exception:
         return []
@@ -686,7 +687,7 @@ def repo_regressions(root: Path) -> list[str]:
     if not (root / "documents").is_dir():
         return []
     try:
-        found = C.check_source_refs(root)
+        found = C.split_held(root, C.check_source_refs(root))[0]
         base = C.load_baseline(root, "documents")
     except Exception:
         return []

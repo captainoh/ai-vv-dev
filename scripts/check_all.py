@@ -265,6 +265,18 @@ def config_gaps(format_out: str) -> list[str]:
 # 3 단계와 «같은 것을 두 번» 보게 된다 — 조용히 건너뛴다(2026-08-15 사용자 결정).
 SUBTREE_STEPS = {"8) 다중 루트", "9) module 발췌"}
 
+# ── 판 거름 — 아직 밟지 않은 판의 단계 ([SDD_RM §5.9]<!--r731524318750--> · DD-RM-65) ──
+#   값은 «이 단계가 지금 꼴로 서는 판» 하나다 — 새 단계와 생성물 꼴 변경을 한 값으로 받는다.
+#   🔴 코드와 «같은 커밋» 에 적는다. 값은 변경로그에 있거나 바로 다음 판이다.
+#   🔴 새 단계는 여기 적어야 들어온다 — 시험이 지금 단계 이름을 얼렸다.
+STEP_SINCE = {
+    "17) 지도 색인": "v8.279",
+    "18) «미정» 목록": "v8.279",
+}
+CRASH_MARK = "Traceback (most recent call last)"
+#   🔴 `check_docs.report_held` 의 첫 줄을 읽는다 — 꼴을 바꾸면 함께 고친다.
+HELD_LINE = re.compile(r"\[판 거름\] 거른 지적 (\d+)건 · 이 저장소 (v\d+\.\d+) · 가장 이른 판 (v\d+\.\d+) 부터")
+
 
 # 🔴 «없음» 은 저장소 역할에 따라 뜻이 갈린다 ([SR-97] · [SDD_RM §14.3]<!--r717259728628-->).
 #    배포받는 저장소에 그 축이 없는 것은 «정상» 이고, 규격 저장소에서 없는 것은
@@ -277,6 +289,86 @@ def is_spec_repo(root: Path) -> bool:
        `SKIP_IF_MISSING` 이 가리키는 것 대부분이 그 저장소의 것이다.
     """
     return (root / "documents" / "documentation_system").is_dir()
+
+
+def root_editions(root: Path) -> list[tuple[Path, tuple[int, int]]] | None:
+    """문서 루트마다 (경로, 판) — 거르지 않을 자리면 None ([SDD_RM §5.9]<!--r731524318750-->).
+
+    🔴 규격 저장소는 거르지 않는다 — 코드와 판 커밋 사이에 자기 열쇠가 한 판 낮다.
+    🔴 한 루트라도 판을 모르면 거르지 않는다([SR-91]<!--r920698034488-->).
+    🔴 루트 판정과 판 읽기를 새로 짓지 않는다 — `edition_step` · `검사 D46` 과 같은 읽기다.
+       «늦게» 부른다 — 지적 없는 묶음은 `check_docs` 를 읽을 일이 없다.
+    """
+    if is_spec_repo(root):
+        return None
+    from check_docs import doc_roots_or_self, root_edition  # noqa: PLC0415
+    rows = []
+    for r in doc_roots_or_self(root):
+        n = root_edition(r)
+        if n is None:
+            return None
+        rows.append((r, n))
+    return rows
+
+
+def crashed(out: str) -> bool:
+    """검사기 자체가 죽었나 — 판과 무관한 결함이라 거르지 않는다.
+
+    🔴 한계: 스스로 잡아 깔끔히 내는 깨짐은 못 가른다. 본문이 남으므로 사람이 본다.
+    """
+    return CRASH_MARK in (out or "")
+
+
+def step_held(label: str, rc: int, out: str, rows) -> bool:
+    """이 단계의 실패를 세지 않나 — 문서 루트 전부의 «가장 낮은» 판이 그 단계보다 낮을 때만.
+
+    🔴 단계는 여러 루트를 함께 잰다 — 지적이 어느 루트 것인지 모른다. 그래서 가장 낮은 판이다.
+    """
+    since = STEP_SINCE.get(label)
+    if not since or not rc or not rows or crashed(out):
+        return False
+    from check_docs import edition_num  # noqa: PLC0415
+    return min(n for _, n in rows) < edition_num(since)
+
+
+def _fmt_edition(n: tuple[int, int]) -> str:
+    return f"v{n[0]}.{n[1]}"
+
+
+def step_mark(label: str, rc: int, rows) -> str:
+    """거른 단계의 요약 표지 — 🔴 `통과` 가 들면 안 된다([SR-189]<!--r928319159156-->)."""
+    low = _fmt_edition(min(n for _, n in rows))
+    return f"판 거름 — 지적 있음 (exit {rc}) · 이 저장소 {low} · 이 대조 {STEP_SINCE[label]} 부터"
+
+
+def code_held(out: str) -> tuple[int, str, str] | None:
+    """`check_docs` 가 거른 지적 — (건수, 이 저장소, 가장 이른 판). `--all-roots` 면 루트마다 나와 합친다."""
+    hits = HELD_LINE.findall(out or "")
+    if not hits:
+        return None
+    from check_docs import edition_num  # noqa: PLC0415
+    return (sum(int(h[0]) for h in hits),
+            min((h[1] for h in hits), key=edition_num),
+            min((h[2] for h in hits), key=edition_num))
+
+
+def code_mark(held: tuple[int, str, str]) -> str:
+    """코드 층의 요약 표지 — 🔴 나머지가 통과여도 `통과` 를 쓰지 않는다([SR-189]<!--r928319159156-->)."""
+    n, have, early = held
+    return f"판 거름 — 거른 지적 {n}건 · 이 저장소 {have} · 가장 이른 판 {early} 부터 · 나머지는 지적 없음"
+
+
+def low_roots(root: Path, rows, sinces: list[str]) -> list[str]:
+    """부른 루트 말고 판이 낮은 루트 — «그 루트를 밟은 뒤 여기서 다시 돌린다» 의 재료.
+
+    🔴 module 회차는 위 루트를 안 본다 — 위 루트의 단계가 온전히 도는 때는 모든 루트를 밟은 뒤뿐이다.
+    """
+    from check_docs import edition_num  # noqa: PLC0415
+    top = max((edition_num(s) for s in sinces), default=None)
+    if top is None or not rows:
+        return []
+    return [f"{r.relative_to(root).as_posix()} ({_fmt_edition(n)})"
+            for r, n in rows if r.resolve() != root.resolve() and n < top]
 
 
 def has_subtree(root: Path) -> bool:
@@ -482,7 +574,15 @@ def main() -> int:
 
     print("\n[check_all] 요약")
     worst = 0
+    here = Path(args.root).resolve()
+    rows: list | None = None                 # 판 거름 — 지적이 난 단계가 있을 때만 읽는다
+    rows_read = False
+    held_rows: list[str] = []
+    held_sinces: list[str] = []
     for label, rc, out in results:
+        code = code_held(out) if rc is not None else None
+        if rc and label in STEP_SINCE and not rows_read:
+            rows, rows_read = root_editions(here), True
         if rc is None:
             # 🔴 «왜» 를 함께 낸다 (2026-08-29 · SR-68 · [SDD_DS §3.11]<!--r190707131827-->).
             #    이유 없는 건너뜀은 화면에서 통과와 구별되지 않는다 —
@@ -490,10 +590,18 @@ def main() -> int:
             why = (out or "").strip().splitlines()
             mark = "건너뜀" + (f" — {why[0]}" if why else "")
         elif rc == 0:
-            mark = "통과"
+            mark = code_mark(code) if code else "통과"
+            if code:
+                held_rows.append(f"{label} — {mark}")
+        elif step_held(label, rc, out, rows):
+            mark = step_mark(label, rc, rows)
+            held_rows.append(f"{label} — {mark}")
+            held_sinces.append(STEP_SINCE[label])
         else:
-            mark = f"지적 있음 (exit {rc})"
+            mark = f"지적 있음 (exit {rc})" + (f" · 판 거름 {code[0]}건 따로" if code else "")
             worst = max(worst, rc)
+            if code:
+                held_rows.append(f"{label} — {code_mark(code)}")
         print(f"  {label:<13} {mark}")
 
     # 🔴 경고로 숨은 «아직 안 갖췄다» 를 요약에 올린다 (`Q-250` · [SDD_DS §3.11]<!--r190707131827-->).
@@ -502,6 +610,16 @@ def main() -> int:
     if gaps:
         print(f"\n  ⚠ 갖춰야 할 것이 없다(검사 D35) {len(gaps)}건 — {' · '.join(gaps)}")
         print("     경고라 위 요약에는 «통과» 로 보인다 — 무엇을 어떻게 두나는 doc-seed §4")
+
+    # 🔴 끝 블록 — 거른 것을 통과로 읽지 않게 한다 ([SR-189]<!--r928319159156--> · [SDD_RM §5.9]<!--r731524318750-->).
+    if held_rows:
+        print(f"\n  ⚠ 판 거름 {len(held_rows)}건 — 통과가 아니다 · 아직 밟지 않은 판의 지적이라 실패로 세지 않았다")
+        for line in held_rows:
+            print(f"     {line}")
+        print(f"     그 판을 밟으면 실패로 선다 — edition_step.py --root {args.root} --next")
+        low = low_roots(here, rows, held_sinces)
+        if low:
+            print(f"     낮은 루트: {' · '.join(low)} — 그 루트를 밟은 뒤 여기서 다시 돌린다")
 
     print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
     # 🔴 전량 --update 를 권하지 않는다 (2026-09-26) — 읽은 쌍만 찍는 부분 갱신과 반대였다.

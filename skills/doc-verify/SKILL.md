@@ -50,6 +50,8 @@ python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # �
 
 **`check_all` 한 단계의 결과를 읽을 때 · 경고가 늘었을 때 · 흡수한 저장소에서 돌릴 때는 [`references/check_all_steps.md`](references/check_all_steps.md) 를 연다** — 단계마다 왜 붙었나 · 기준선 · `--all-roots` · 회귀 · 답변 재기가 거기 있다.
 
+**요약의 «판 거름» 은 통과가 아니다** — 아직 밟지 않은 판의 지적이다. 읽는 법은 같은 곁 문서가 갖는다.
+
 ```bash
 python <ai_agent_skills>/scripts/check_docs.py --root <프로젝트 루트>
 python <ai_agent_skills>/scripts/check_docs.py --root . --all-roots # 문서 루트 전수 (subtree 포함)

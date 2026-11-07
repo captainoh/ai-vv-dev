@@ -25,6 +25,19 @@ description: "Decide how to bring this documentation system into a project (seed
 
 ---
 
+## 언제 부르나
+
+| 시점 | 무엇을 하나 |
+|---|---|
+| project 에 이 문서 체계를 **처음 들일** 때 · 들일 길을 모를 때 | [doc-adopt §0]<!--r322428296055--> 의 게이트로 길을 가른다 |
+| **새 장치 · 새 작업공간** 에서 규격 저장소나 skill 이 안 잡힐 때 | 게이트 `G1` · `G2` 가 먼저다 |
+| 문서는 있는데 판이 없을 때 · 판이 밀렸는지 모를 때 | 게이트 `G3` 가 `doc-migrate` · `doc-edition` 으로 보낸다 |
+| 사람에게 **물을 값** 을 모을 때 | [doc-adopt §4]<!--r307686968480--> 다섯 |
+
+**부르지 않는다** — 길이 이미 정해졌으면 그 skill 을 바로 부른다. 일상 문서 작업은 `doc-work` 다.
+
+---
+
 ## 0. 게이트 셋 — case 를 세지 않고 «상태» 를 잰다 [doc-adopt §0]<!--t322428296055-->
 
 ```text

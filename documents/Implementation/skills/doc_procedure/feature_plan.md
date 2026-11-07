@@ -156,6 +156,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-07 (3차)** — [Phase 244](feature_task/phase_244.md)<!--r266770940690--> 을 열었다 — 큰 `SKILL.md` 셋의 분량 계획 · 멈춤 `Q-379 계획` · skill 은 아직 안 고쳤다. 설계 항목을 이행하지 않는다 — `implements` 그대로(Claude Opus 5.5).
+
 - **2026-11-07 (2차)** — [Phase 243](feature_task/phase_243.md)<!--r345094920903--> 을 열고 닫았다 — `doc-sdd` §12 차례 6: 표를 커밋하고 표에서 멈추는 꼴. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 `v8.284`(Claude Opus 5.5).
 
 - **2026-11-07** — [Phase 242](feature_task/phase_242.md)<!--r420745180208--> 을 열고 닫았다 — 시범 되먹임 4차의 skill 몫: 사례집 1.4절 · `doc-sdd` §12 두 곳 · `doc-coordinate` 함정 16 · 23. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판은 조율형 `sdd_pilot_feedback_round4` 차례 C 에서 올린다(Claude Opus 5.5).

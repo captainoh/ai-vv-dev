@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-31
+updated: 2026-11-07
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38, DD-RM-64]
@@ -288,6 +288,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-11-07** — [Phase 233](feature_task/phase_233.md)<!--r500569820113--> 을 열었다 — 줄끝 거짓 STALE · 고아 키의 계획 · 멈춤 `Q-347 계획` · 코드는 아직 안 고쳤다.
 
 - **2026-10-31** — [Phase 232](feature_task/phase_232.md)<!--r512120773332--> — 신선도 검사가 생성물(`generated_by:`)의 STALE 을 «다시 지어라» 로 따로 알린다(생성기를 짚고 «다시 지은 뒤 찍는다» · JSON `regenerate` · 검사기는 생성기를 돌리지 않는다). 폴더 해시는 생성물을 그대로 센다 — triangle_game 사본에서 고리가 한 바퀴에 멎었다. `doc-work` 마감과 규격 갱신 트리거 절에 한 줄씩. 판 `v8.276`. 대기열 `Q-343`
 

@@ -30,7 +30,9 @@ tag: t858374804285
 |:-:|---|---|
 | 0 | 계획 · 진척 · 골격 · 진행 행 | 끝 (2026-11-07) |
 | A | 정본 문안 — [doc_rules Phase 197](../../Implementation/documentation_system/doc_rules/feature_task/phase_197.md)<!--r593356583350--> | 끝 (2026-11-07) |
-| B ~ D | [계획](work_plan.md)<!--r812224051588--> 6 절 | 진행 중 |
+| B | skill · 사례집 — doc_procedure Phase 242 · `095945c3` | 끝 (2026-11-07) · 물음 4 는 뺐다 |
+| C | 판 `v8.283` — doc_rules Phase 198 | 끝 (2026-11-07) |
+| D | 배포 · `check_all` · 마감 | 진행 중 |
 | E | 따르는 저장소의 판 따라가기 | 위임 밖 — 하지 않는다 |
 
 ## 옛 대기열 칸 — 그대로 옮겼다 (2026-11-07)

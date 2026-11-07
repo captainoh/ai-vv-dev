@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-11-04
+updated: 2026-11-07
 status: reviewed
 tag: t667921356548
 ---
@@ -270,7 +270,7 @@ Part 2~. 본문
 > **왜 이 표를 frontmatter 로 합치지 않나 · 옮길 수 있는 것이 한 행뿐인 근거**
 > — [ADR-DS-0013](Decisions/ADR-DS-0013_header_table_not_frontmatter.md)<!--r222376063645-->
 
-### 5.2 frontmatter 규격 (이 문서 v8.282) [frontmatter]<!--t703342184161-->
+### 5.2 frontmatter 규격 (이 문서 v8.283) [frontmatter]<!--t703342184161-->
 
 | 필드 | 뜻 | 값 |
 |------|-----|-----|

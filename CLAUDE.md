@@ -107,7 +107,7 @@ python scripts/gen_work_task_index.py --root . --check   # Phase 색인(체계 �
    - **명령어 사용법** → 각 **스킬의 `SKILL.md`**
    - **설치·동기화·검증 절차** → **`documents/Guide/`**
      ([install](documents/Guide/install.md) · [workflow](documents/Guide/workflow.md) · [verify](documents/Guide/verify.md))
-   - **경계**(*"무엇은 하지 않는다"*) → [`documents/SyRS/SyRS.md`](documents/SyRS/SyRS.md) §3
+   - **경계**(*"무엇은 하지 않는다"*) → [`documents/SyRS/000_SyRS_ai_agent_skills.md`](documents/SyRS/000_SyRS_ai_agent_skills.md) §3
 
 ---
 
@@ -154,6 +154,8 @@ python scripts/gen_work_task_index.py --root . --check   # Phase 색인(체계 �
 ---
 
 ## 📝 변경 이력
+
+- **2026-11-07** — §1 불변식 5 의 `SyRS` 경로를 지금 파일 이름으로 고쳤다 — 옛 경로가 없는 파일을 가리켰다.
 
 - **2026-09-26** — §1 불변식 2 에 배포의 **때**를 적었다 — 생성기 «뒤» · `check_all` «앞».
   «편집 후» 만 적혀 있어 이틀 사이 두 번 물렸다(잊음 한 번 · 생성기보다 먼저 한 번).

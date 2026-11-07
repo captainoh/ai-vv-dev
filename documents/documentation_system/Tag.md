@@ -1446,7 +1446,7 @@ tag: t185390181258
 | doc-work §2.0.1 | `112445614290` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.0.1 판을 올릴지 정한다 — 「위층」에는 «규격 자신»… | 8 |
 | doc-work §2.3 | `546520212205` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.3 `Project_Task.md` — §1 진행 중 ·… | 24 |
 | doc-work §2.6 | `817155182176` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.6 손댄 문서에 기호 정의가 있나 () | 2 |
-| doc-work §2.7 | `633340905776` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.7 검사 실행 — **이 순서로** | 50 |
+| doc-work §2.7 | `633340905776` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.7 검사 실행 — **이 순서로** | 51 |
 | doc-work §4 | `117155417855` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 4. 검사 결과 읽는 법 | 6 |
 | doc_checker 계획서 §1 | `700161205315` | doc_checker 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 1. 지금 상태 | 2 |
 | doc_checker 계획서 §4.1.1 | `790267073926` | doc_checker 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | 4.1.1 기준선 — 작업공간 전체 (2026-08-07 ·… | 1 |
@@ -2422,7 +2422,7 @@ tag: t185390181258
 | phase_242 | `805997338926` |  |  | 수동 | [phase_242.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_242.md) | (파일) | 6 |
 | phase_243 | `345094920903` |  |  | 수동 | [phase_243.md](../Implementation/skills/doc_procedure/feature_task/phase_243.md) | (파일) | 4 |
 | phase_243 | `414428010192` |  |  | 수동 | [phase_243.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_243.md) | (파일) | 6 |
-| phase_244 | `266770940690` |  |  | 수동 | [phase_244.md](../Implementation/skills/doc_procedure/feature_task/phase_244.md) | (파일) | 8 |
+| phase_244 | `266770940690` |  |  | 수동 | [phase_244.md](../Implementation/skills/doc_procedure/feature_task/phase_244.md) | (파일) | 13 |
 | phase_244 | `738912917767` |  |  | 수동 | [phase_244.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_244.md) | (파일) | 5 |
 | phase_245 | `541195311373` |  |  | 수동 | [phase_245.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_245.md) | (파일) | 5 |
 | phase_246 | `910038178080` |  |  | 수동 | [phase_246.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_246.md) | (파일) | 3 |

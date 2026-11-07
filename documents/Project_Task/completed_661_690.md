@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 672 | 2026-11-07 | [큰 `SKILL.md` 셋을 곁 문서로 떼어 한 번에 읽히게 했다](completed_661_690/entry_2026-11-07_q379_skill_md_one_read.md)<!--r959363654909--> | — |
 | 671 | 2026-11-07 | [시범 되먹임 4차를 규격 · skill · 운용에 들이고 판 `v8.283` · `v8.284` 로 올렸다](completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> | — |
 | 670 | 2026-11-07 | [조정자 AI 세션의 검토는 거르지 않고 «본 줄» 만 막았다](completed_661_690/entry_2026-11-07_q355_coordinator_seen_lines.md)<!--r884046031192--> | — |
 | 669 | 2026-11-06 | [설계 네 묶음을 «규범» 만 담게 고쳤다 — `RM` · `Top` 은 `Q-381` 로 옮겼다](completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> | — |

@@ -638,6 +638,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-08 (4차)** — [Phase 276](feature_task/phase_276.md)<!--r840215526072--> 을 닫았다 — 시험 `TestSkipReason` 단언 둘 · `check_all.skip_mark` · 뮤테이션 한 종 · 완료 681차(Claude Opus 5.5).
+
+- **2026-11-08 (3차)** — [Phase 276](feature_task/phase_276.md)<!--r840215526072--> 을 열었다 — 대기열 `Q-385`: 요구 `SR-99` · `SR-68` 을 시험 계획 `IT-15` 가 받는다 · 추적표 `SR-68` 의 «미구현» 을 걷는다 · 시험에 «건너뛴 단계마다 이유 한 줄» 단언(Claude Opus 5.5).
+
 - **2026-11-08 (2차)** — [Phase 275](feature_task/phase_275.md)<!--r926955186223--> 를 닫았다 — 판 `v8.287` · 완료 679차(Claude Opus 5.5).
 
 - **2026-11-08** — [Phase 275](feature_task/phase_275.md)<!--r926955186223--> 을 열었다 — `검사 D60`(박제 지도를 가리키는 살아 있는 참조) · `implements` 에 `DD-RM-66` · `DD-RM-67` · 근거에 설계 §24. 조율: [code_map_checks 계획서](../../../Works/code_map_checks/work_plan.md)<!--r935587343634--> 차례 4(Claude Opus 5.5).

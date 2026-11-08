@@ -243,7 +243,7 @@ tag: t180225282494
 | [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `030_SDD_skills` | **[§3](SDD/030_SDD_skills.md)<!--r849380673696-->** — 상세는 [SDD_deploy](SDD/010_SDD_deploy.md)<!--r993724034032--> 이 갖는다 |  |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | `030_SDD_skills` | **[§4](SDD/030_SDD_skills.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 |  |
 | [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `040_SDD_documentation_system` | **[§3.10](SDD/040_SDD_documentation_system/031_seed.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
-| [SR-68]<!--r932290108020--> 건너뜀에 이유 | `040_SDD_documentation_system` | **[§3.11](SDD/040_SDD_documentation_system/031_seed.md)<!--r190707131827-->** | `check_all` — **미구현** |
+| [SR-68]<!--r932290108020--> 건너뜀에 이유 | `040_SDD_documentation_system` | **[§3.11](SDD/040_SDD_documentation_system/031_seed.md)<!--r190707131827-->** | `check_all` — 건너뜀 줄의 이유 |
 | [SR-69]<!--r422909862839--> 골격에 트리거 | `040_SDD_documentation_system` | **[§3.12](SDD/040_SDD_documentation_system/031_seed.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
 | [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system/033_absorb.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
 | [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system/033_absorb.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
@@ -383,6 +383,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-08 (3차)** — **§4.2 의 [SR-68]<!--r932290108020--> 이행물 칸에서 «미구현» 을 걷었다** — `check_all` 이 2026-08-29 부터 건너뛴 단계마다 이유를 낸다(2026-11-08 빈 저장소에서 확인). 경위: [doc_checker Phase 276](Implementation/rule_monitoring/doc_checker/feature_task/phase_276.md)<!--r840215526072-->.
 
 - **2026-11-08 (2차)** — **§4.2 에 [SR-190]<!--r341622775025--> · [SR-191]<!--r148402676937--> 을 `020_SDD_rule_monitoring` §24 · §24.3 으로 이었다** — 설계를 코드보다 먼저 썼다. 경위: [code_map_checks 계획서](Works/code_map_checks/work_plan.md)<!--r935587343634-->.
 

@@ -256,6 +256,10 @@ def main() -> int:
     mutate("지도 참조 — 소스 입구가 없다", "check_map_section_refs_src", lambda root, docs, targets: [], warn)
     mutate("지도 참조 — 판이 코드 표에 없다", "CODE_SINCE", {}, ed)
 
+    # (66) 건너뛴 단계의 이유(SR-68 · DD-DS-14 · 대기열 `Q-385` · 2026-11-08) — 옛 결함이다:
+    #      빈 저장소에서 12단계 중 7이 이유 없이 «건너뜀» 만 남겨 통과와 구별되지 않았다(2026-08-29).
+    mutate("건너뜀 — 이유를 안 낸다", "skip_mark", lambda out: "건너뜀", "test_check_all.TestSkipReason")
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

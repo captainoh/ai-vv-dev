@@ -7,9 +7,12 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import subprocess
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from helpers import REPO, TempRepo
@@ -158,6 +161,46 @@ class TestSkillsAxisSkip(unittest.TestCase):
             out = self._run(r.root)
             self.assertRegex(out, r"6\) skills 축\s+건너뜀")
             self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+
+
+class TestSkipReason(unittest.TestCase):
+    """건너뛴 단계마다 이유 한 줄 ([SR-68]<!--r932290108020--> · DD-DS-14) — «해당 없음» 과 «아직 안 갖췄다» 를 가른다.
+
+    🔴 `main()` 을 프로세스 «안» 에서 부른다 — 요약 줄을 짓는 `skip_mark` 에 뮤테이션이 닿게(`tests/mutate.py`).
+       단계들은 그대로 하위 프로세스로 돈다.
+    """
+
+    def _skips(self, root: Path) -> list[str]:
+        buf = io.StringIO()
+        with mock.patch.object(sys, "argv", ["check_all.py", "--root", str(root), "--quiet"]), \
+                contextlib.redirect_stdout(buf):
+            A.main()
+        tail = buf.getvalue().split("[check_all] 요약", 1)[1]
+        return [l for l in tail.splitlines() if "건너뜀" in l]
+
+    def test_every_skip_carries_a_reason(self):
+        """빈 저장소 — 건너뛴 단계마다 ` — <이유>` 가 붙고, 두 갈래가 함께 뜬다."""
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            skips = self._skips(r.root)
+            self.assertTrue(skips, "빈 저장소인데 건너뛴 단계가 없다")
+            for line in skips:
+                self.assertRegex(line, r"건너뜀 — \S", f"이유 없는 건너뜀: {line}")
+            joined = chr(10).join(skips)
+            self.assertIn("해당 없음", joined)
+            self.assertIn("seed 를 심으면", joined, "«아직 안 갖췄다» 갈래가 안 뜬다")
+
+    def test_equipped_repo_has_fewer_skip_lines(self):
+        """갖추면 그 줄이 사라진다 — 이유 줄이 늘지 않는다."""
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            bare = self._skips(r.root)
+            skill = r.root / "skills" / "doc-x" / "SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_bytes("---\nname: doc-x\ndescription: x\n---\n\n# doc-x\n\n절차.\n".encode("utf-8"))
+            equipped = self._skips(r.root)
+            self.assertLess(len(equipped), len(bare))
+            self.assertFalse(any("6) skills 축" in l for l in equipped))
 
 
 class TestWorkspaceDetection(unittest.TestCase):

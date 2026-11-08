@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 681 | 2026-11-08 | [시험 계획 `IT-15` 가 요구 `SR-99` · `SR-68` 을 받는다 · 건너뜀 이유를 시험이 잰다](completed_661_690/entry_2026-11-08_q385_test_plan_sr99_sr68.md)<!--r342915576474--> | — |
 | 680 | 2026-11-08 | [`doc-coordinate` 함정 24 — 사람이 작업자 창에서 직접 연 턴의 끝 알림을 기다리지 않는다](completed_661_690/entry_2026-11-08_coordinate_trap_turn_notice.md)<!--r673327706067--> | — |
 | 679 | 2026-11-08 | [살아 있는 문서가 박제 지도의 절을 가리키면 알린다 · 검사 D60 · 판 v8.287](completed_661_690/entry_2026-11-08_q362_code_map_checks.md)<!--r519925497007--> | — |
 | 678 | 2026-11-08 | [조정자 AI 세션의 이름 꼴을 `doc-coordinate` 에 적었다](completed_661_690/entry_2026-11-08_coordinator_session_names.md)<!--r429267722073--> | — |

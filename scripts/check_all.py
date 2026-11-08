@@ -358,6 +358,16 @@ def code_mark(held: tuple[int, str, str]) -> str:
     return f"판 거름 — 거른 지적 {n}건 · 이 저장소 {have} · 가장 이른 판 {early} 부터 · 나머지는 지적 없음"
 
 
+def skip_mark(out: str) -> str:
+    """건너뛴 단계의 요약 표지 — «왜» 를 함께 낸다 (2026-08-29 · SR-68 · [SDD_DS §3.11]<!--r190707131827-->).
+
+    🔴 이유 없는 건너뜀은 화면에서 통과와 구별되지 않는다 — 빈 저장소에서 12단계 중 7이 그렇게 사라졌다(실측).
+    이유는 건너뛴 단계가 남긴 출력의 첫 줄이다 — «해당 없음» 과 «seed 를 심으면 살아난다» 를 그 줄이 가른다.
+    """
+    why = (out or "").strip().splitlines()
+    return "건너뜀" + (f" — {why[0]}" if why else "")
+
+
 def low_roots(root: Path, rows, sinces: list[str]) -> list[str]:
     """부른 루트 말고 판이 낮은 루트 — «그 루트를 밟은 뒤 여기서 다시 돌린다» 의 재료.
 
@@ -584,11 +594,7 @@ def main() -> int:
         if rc and label in STEP_SINCE and not rows_read:
             rows, rows_read = root_editions(here), True
         if rc is None:
-            # 🔴 «왜» 를 함께 낸다 (2026-08-29 · SR-68 · [SDD_DS §3.11]<!--r190707131827-->).
-            #    이유 없는 건너뜀은 화면에서 통과와 구별되지 않는다 —
-            #    빈 저장소에서 12단계 중 7이 그렇게 사라졌다(실측).
-            why = (out or "").strip().splitlines()
-            mark = "건너뜀" + (f" — {why[0]}" if why else "")
+            mark = skip_mark(out)             # 🔴 «왜» 를 함께 낸다 — SR-68
         elif rc == 0:
             mark = code_mark(code) if code else "통과"
             if code:

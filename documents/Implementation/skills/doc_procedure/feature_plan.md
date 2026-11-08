@@ -166,6 +166,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-08 (2차)** — [Phase 246](feature_task/phase_246.md)<!--r397305279791--> 을 열고 닫았다 — `doc-coordinate` 함정 24(사람이 작업자 창에서 직접 연 턴의 끝 알림이 조정자 AI 세션을 깨우지 않았다 · 지시서에 «끝나면 `SendMessage` 로 보고»). 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
+
 - **2026-11-08** — [Phase 245](feature_task/phase_245.md)<!--r979990899859--> 를 열고 닫았다 — 조정자 AI 세션의 이름 꼴(제목 `조정자_<YYYY-MM-DD>` · 짧은 이름 `coordinator-<YYYYMMDD>` · «새» 를 쓰지 않는다)을 `doc-coordinate` §4 에. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
 
 - **2026-11-07 (4차)** — [Phase 244](feature_task/phase_244.md)<!--r266770940690--> 표의 `Q-364` 참조가 닫힌 자리로 옮겨 갔다(생성기 · 글은 그대로다 · 677차).

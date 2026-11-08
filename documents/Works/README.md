@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-07
+updated: 2026-11-08
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -289,6 +289,7 @@ tag: t489237488650
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
+| `code_map_checks` | [박제 지도의 새 검사 후보 셋](code_map_checks/walkthrough.md)<!--r129256786973--> | 2026-11-08 |
 | `codex_hook_port` | [감시 hook 을 Codex 로 넓힌다](codex_hook_port/walkthrough.md)<!--r299567057134--> | 2026-09-11 |
 | `codex_subagent_visibility` | [Codex 커스텀 에이전트 «목록 미표시»](codex_subagent_visibility/walkthrough.md)<!--r644703585724--> | 2026-09-16 |
 | `comment_code_consistency` | [주석 정합성 감사](comment_code_consistency/walkthrough.md)<!--r366312914997--> | 2026-08-30 |

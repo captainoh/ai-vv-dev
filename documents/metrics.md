@@ -26,13 +26,24 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 3건 · 가장 오래된 것 148일** (기준일 2026-11-08)
+**미정 14건 · 가장 오래된 것 148일** (기준일 2026-11-08)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 148 |
 | [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 80 |
+| [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · DD-RM-19 | 2026-08-22 | 78 |
 | [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 77 |
+| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.2 수단 셋 — 어디에 무엇을 쓰나 | 2026-09-08 | 61 |
+| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.4 검사 코드 배정 | 2026-09-08 | 61 |
+| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.6 열어 둔 갈래 — `SYNC_DIRS` 확장 | 2026-09-08 | 61 |
+| [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 56 |
+| [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 56 |
+| [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r156369407223--> · 20.8 여기서 정하지 않는 것 | 2026-09-14 | 55 |
+| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.4 여기서 «재지 않는» 것 | 2026-09-17 | 52 |
+| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.5 여기서 정하지 않는 것 | 2026-09-17 | 52 |
+| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · DD-RM-57 | 2026-09-17 | 52 |
+| [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 13 |
 
 ## 용어 요약표
 

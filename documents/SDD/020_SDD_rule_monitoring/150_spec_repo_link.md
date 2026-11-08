@@ -1,9 +1,9 @@
 ---
 type: sdd
-updated: 2026-09-08
-status: draft
+updated: 2026-11-08
+status: reviewed
 tag: t171282400865
-source: [hooks/hooks.json, hooks/session_handoff_notice.py, scripts/gen_tags.py, install/install.ps1]
+source: [hooks/hooks.json, hooks/session_handoff_notice.py, install/install.ps1]
 ---
 
 # §15 — 규격 저장소 링크
@@ -25,24 +25,10 @@ source: [hooks/hooks.json, hooks/session_handoff_notice.py, scripts/gen_tags.py,
 
 **고칠 코드가 없다.** 파일시스템이 이미 그렇게 준다 — 2026-09-08 실측이다.
 
-| 무엇 | 결과 |
-|---|:-:|
-| 작업공간 기준 경로로 파일 열기 | 🟢 열린다 |
-| `glob('*/documents/**/Tag.md')` 가 링크를 따라가나 | 🟢 따라간다 |
-| `Path.resolve()` | 🟢 **원본 자리**로 접힌다 |
-| `..` 가 링크를 물리로 통과하나 | 🟢 통과한다 |
-
 ### 15.1 그런데 «정체가 하나» 는 우연히 서 있다 🔴
 
-**2026-09-08 확인** — `workspace_dicts()` 가 `seen[p.resolve()]` 로 모아 링크로 온 사전과
-실물로 온 사전을 **하나로 접고**, `external_entries()` 가 그 결과를 `d.relative_to(ws)` 에 넣어
-**`ValueError` 로 걸러낸다.**
-
-**그래서 1층(규격 사전)과 2층(밖 캐시)이 겹치지 않는다 — 다만 «설계» 가 아니라 «결과» 다.**
+**1층(규격 사전)과 2층(밖 캐시)이 겹치지 않는다 — 다만 «설계» 가 아니라 «결과» 다.**
 `resolve()` 를 빼는 순간 겹친다.
-
-> **이 절은 «지금 그렇다» 를 적은 자리라 낡는다** — 위 두 함수가 바뀌면 근거가 사라진다.
-> 그래서 아래 시험이 **그 성질을 문장이 아니라 코드로** 붙든다.
 
 **대응: 시험으로 못 박는다.** 코드를 고치지 않고 **그 성질을 고정**한다 —
 링크를 건 임시 작업공간에서 사전이 **한 벌**로 잡히는지 잰다.
@@ -56,18 +42,13 @@ source: [hooks/hooks.json, hooks/session_handoff_notice.py, scripts/gen_tags.py,
 | 자리 | 링크가 죽으면 | 잴 수 있나 |
 |---|---|:-:|
 | `check_all` · `check_docs` | **도구가 링크 «뒤» 에 산다** — 부르는 길이 끊긴다 | 🔴 **못 잰다** |
-| 세션 시작 hook | `${CLAUDE_PLUGIN_ROOT}` 가 **원본 경로**를 준다 | 🟢 **잰다** |
+| 세션 시작 hook | Claude 는 `${CLAUDE_PLUGIN_ROOT}` 가 · Codex 는 어댑터가 박은 절대경로가 **원본 경로**를 준다 | 🟢 **잰다** |
 
 **이것이 이 절의 핵심이다.** 작업공간-B 에서 검사기를 부르는 길은 그 링크를 지난다.
 링크가 죽으면 **검사기 자체가 사라져** 「검사가 조용하다」가 아니라 **「검사가 없다」** 가 된다.
 hook 은 harness 가 채우는 경로로 불리므로 **링크와 무관하게 돈다.**
 
 ### 15.2.1 어떻게 재나 — reparse 비트
-
-```python
-st = os.lstat(p)
-st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
-```
 
 **`exists()`·`is_dir()`·`is_symlink()` 로는 못 가른다** — 셋 다 끊어진 junction 에서 `False` 다.
 `is_symlink()` 가 `False` 인 것이 특히 위험하다 — junction 은 symlink 가 아니다.
@@ -105,12 +86,8 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 
 ## 15.3 링크를 만드는 수단 — [SR-103]<!--r438116348378--> 이행 (DD-RM-34) [DD-RM-34]<!--t606918594742-->
 
-**`install.ps1` 이 링크를 만들고 댕글링을 점검한다** — **인자를 하나 여는 일이다.**
-링크의 종류는 플랫폼이 가른다 — **Windows 는 junction, macOS·Linux 는 symbolic link** 다(2026-09-18 · `install.ps1` 의 «0. 플랫폼 상수»).
-
-> **2026-09-26 확인** — `Invoke-CopyItemDir` 옆의 링크 배포와,
-> `LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)` 로 재는 점검이 있다.
-> **줄 번호를 적지 않는다** — 밀린다. 찾을 때는 그 조건식으로 검색한다.
+**`install.ps1` 은 배포 링크를 만들고 그 댕글링을 점검한다(`-Validate` · 2026-11-08 확인)** — 규격 저장소 링크는 **인자를 하나 여는 일이다.**
+링크의 종류는 플랫폼이 가른다 — **Windows 는 junction, macOS·Linux 는 symbolic link** 다.
 
 | 무엇 | 규격 |
 |---|---|
@@ -119,14 +96,15 @@ st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
 | 멱등 | 이미 있고 **같은 곳을 가리키면** 아무것도 안 한다 |
 | 지우기 | 🔴 **링크만 지운다** — `Remove-Item -Recurse` 는 **가리키던 원본까지** 지운다 |
 
-**마지막 줄이 가장 위험하다.** 2026-09-08 시험에서도 `[System.IO.Directory]::Delete()` 로
-링크만 떼어 냈다 — 그 한 줄을 도구가 갖는 것이 사람에게 맡기지 않는 값어치다.
+어긋남(2026-11-08 코드 대조): «막는 것» 셋 가운데 앞 둘(백업이 도는 폴더 · 저장소 추적)은 경고만 하고, 대상 실재만 오류로 막는다.
 
-### 15.3.1 여기서 정하지 않는 것 [SDD_RM §15.3.1]<!--t403815880246-->
+**마지막 줄이 가장 위험하다.** 링크만 떼는 그 한 줄을 도구가 갖는 것이 사람에게 맡기지 않는 값어치다.
 
-- **POSIX 는 재는 쪽과 만드는 쪽이 다 덮였다**(2026-09-18) — 재는 쪽은 reparse 비트가 없는 자리에서
-  표준 라이브러리 stat 의 S_ISLNK 로 떨어지고(2026-09-08), 만드는 쪽은 `install.ps1` 이 `SymbolicLink` 로 만든다.
-  종전에 사건 트리거로 남겼던 *«만드는 쪽은 그 장치를 쓸 때 정한다»* 가 macOS 적용으로 발동해 닫혔다.
+어긋남(2026-11-08 코드 대조): `install.ps1` 에 링크를 지우는 인자가 없다 — 링크를 만든 뒤 «링크만 뗀다» 는 안내 문자열만 낸다.
+
+### 15.3.1 POSIX 의 링크와 자동 탐지 [SDD_RM §15.3.1]<!--t403815880246-->
+
+- **POSIX 에서 만드는 쪽은 symbolic link 다.**
 - **자동 탐지**는 하지 않는다 — 규격 저장소를 «찾아서» 걸어 주지 않는다([SR-102]<!--r558065856281-->).
 
 ---

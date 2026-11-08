@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-04
+updated: 2026-11-08
 status: reviewed
 tag: t888072314972
 source:
@@ -265,9 +265,9 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |---|---|---|
 |`OC-0027` script 가 이름을 따라간다|`검사 D41`~`D43`|**돈다**(2026-09-07)|
 
-> **`D44`·`D45` 는 «만들지 않았다»** — `D44` 는 대상 셋이 다 사라졌고, `D45` 는
-> `check_change_contract.contract_health()` 가 **이미 하고 있었다**(2026-09-07 실측).
-> 판정은 [`SDD §14.4`](../SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> 가 갖는다.
+> **`D44`·`D45` 를 경로 판정으로는 «만들지 않았다»**(2026-09-07) — `D44` 의 대상 셋이 다 사라졌고, `D45` 는
+> `check_change_contract.contract_health()` 가 이미 하고 있었다.
+> `D44` 번호는 2026-09-09 부터 머리글 표 선언 검사가 쓴다 · 그때의 경위는 [감시 층 지도](../Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md)<!--r676488795941--> 가 갖는다.
 
 ### 묶음 10 · 작업공간 위상
 
@@ -537,6 +537,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-08** — 묶음 9 의 «`D44`·`D45`» 상자를 고쳤다 — `D44` 번호는 2026-09-09 부터 머리글 표 선언 검사가 쓰고, 그때의 경위는 설계에서 감시 층 지도로 옮겼다(`Q-381` 묶음 5). 경위: [묶음 5 표](../Works/spec_repo_sdd_normative_rm_top/tables_05_rm_checks.md)<!--r294869198135-->
 
 - **2026-10-31 (2차)** — «문서를 쓴다» 표에 *「AI 세션 무리를 바꾼다」* 행 — `doc-coordinate` §8 과 점검표 `references/handover.md` 로 간다. 경위: [doc_procedure Phase 235](../Implementation/skills/doc_procedure/feature_task/phase_235.md)<!--r779131523918-->.
 

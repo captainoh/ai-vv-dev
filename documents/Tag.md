@@ -462,7 +462,7 @@ tag: t299259570106
 | OC-0039 | `260389675752` | OC-0039 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 6 |
 | OC-0040 | `463676947236` | OC-0040 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 8 |
 | OC-0041 | `300445387112` | OC-0041 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0041 · 여러 저장소의 일을 조정자 AI 세션이 나… | 55 |
-| OC-0042 | `290439713508` | OC-0042 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0042 · 그때의 코드 읽기를 지도로 남긴다 — 사람… | 8 |
+| OC-0042 | `290439713508` | OC-0042 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0042 · 그때의 코드 읽기를 지도로 남긴다 — 사람… | 12 |
 | OC-0043 | `734894415590` | OC-0043 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0043 · 코드에서 읽어 적은 규칙을 사람이 «정했다… | 31 |
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](Project_Task.md) | (파일) | 44 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
@@ -830,12 +830,14 @@ tag: t299259570106
 | SR-182 | `416910691779` | SR-182 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-182 · 작업자 AI 세션의 보고는 조정자 AI 세션… | 7 |
 | SR-183 | `151729519947` | SR-183 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-183 · 조정자 AI 세션은 권한 창에 막힌 작업자 … | 12 |
 | SR-184 | `821945798631` | SR-184 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-184 · 공개본을 받는 쪽이 «뺀 문서의 닻» 을 기… | 14 |
-| SR-185 | `807655830860` | SR-185 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-185 · 박제 지도마다 «읽은 시점 뒤로 그 코드가 … | 23 |
+| SR-185 | `807655830860` | SR-185 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-185 · 박제 지도마다 «읽은 시점 뒤로 그 코드가 … | 25 |
 | SR-186 | `223299247868` | SR-186 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-186 · 설계 문서의 «미정» 이 한 목록에 모여 수… | 24 |
 | SR-187 | `830388623441` | SR-187 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-187 · 박제 지도를 저절로 그리거나 다시 그리는 것 | 8 |
 | SR-188 | `181395475361` | SR-188 |  | 수동 | [018_spec_link.md](SyRS/000_SyRS_ai_agent_skills/018_spec_link.md) | SR-188 · 아직 밟지 않은 판의 검사 때문에 그 저장소… | 16 |
 | SR-189 | `928319159156` | SR-189 |  | 수동 | [018_spec_link.md](SyRS/000_SyRS_ai_agent_skills/018_spec_link.md) | SR-189 · 실패로 세지 않은 지적은 통과로 보이지 않는다 | 16 |
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
+| SR-190 | `341622775025` | SR-190 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-190 · 살아 있는 문서가 박제 지도의 한 절을 가리… | 8 |
+| SR-191 | `148402676937` | SR-191 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-191 · 설계를 Unit 차례로 고치는 동안, 아직 … | 5 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
@@ -848,7 +850,7 @@ tag: t299259570106
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 12 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 100 |
-| SR-32 | `561898453301` | SR-32 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 165 |
+| SR-32 | `561898453301` | SR-32 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 167 |
 | SR-33 | `875951831942` | SR-33 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-33 · 작업 «순서» 를 관찰한다 | 86 |
 | SR-34 | `548586679669` | SR-34 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 133 |
 | SR-35 | `937137554419` | SR-35 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | ~~SR-35~~ · 문서와 코드 사이의 정합성을 검사한다 | 2 |
@@ -3441,7 +3443,7 @@ tag: t299259570106
 | work_plan | `927827001323` |  |  | 수동 | [work_plan.md](Works/ref_reader_misreads/work_plan.md) | (파일) | 10 |
 | work_plan | `929222792772` |  |  | 수동 | [work_plan.md](Works/narrow_start_spec/work_plan.md) | (파일) | 3 |
 | work_plan | `930429565626` |  |  | 수동 | [work_plan.md](Works/tracking_id_anchors/work_plan.md) | (파일) | 6 |
-| work_plan | `935587343634` |  |  | 수동 | [work_plan.md](Works/code_map_checks/work_plan.md) | (파일) | 1 |
+| work_plan | `935587343634` |  |  | 수동 | [work_plan.md](Works/code_map_checks/work_plan.md) | (파일) | 3 |
 | work_plan | `938464280657` |  |  | 수동 | [work_plan.md](Works/tag_check_axis/work_plan.md) | (파일) | 11 |
 | work_plan | `939321341941` |  |  | 수동 | [work_plan.md](Works/check_desc_from_code/work_plan.md) | (파일) | 8 |
 | work_plan | `945839126082` |  |  | 수동 | [work_plan.md](Works/test_feature_axis/work_plan.md) | (파일) | 1 |

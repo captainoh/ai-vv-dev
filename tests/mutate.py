@@ -241,6 +241,21 @@ def main() -> int:
            lambda r: min(n for n in (C.edition_num(C._config_data(p).get(C.EDITION_KEY, ""))
                                      for p in C.doc_roots_or_self(r)) if n), code)
 
+    # (57)~ 박제 지도를 가리키는 살아 있는 참조(`D60` · DD-RM-66 · DD-RM-67 · 대기열 `Q-362` · 2026-11-08).
+    #      거름마다 하나 — 끄면 그 씨앗이 울어야 한다. 앞 둘은 과녁, 나머지는 출처 · 과도기다.
+    d60 = "test_check_d60."
+    tg, warn, quiet, rnd, sib, ed = (d60 + x for x in ("TestTargets", "TestWarns", "TestQuiet",
+                                                       "TestRound", "TestSiblingRoots", "TestEditionTable"))
+    mutate("지도 참조 — 색인도 과녁", "CODE_MAP_INDEX", "", tg)
+    mutate("지도 참조 — 같은 번호 둘을 고른다", "_one_owner", lambda files: sorted(files)[0], sib)
+    mutate("지도 참조 — 형제 루트를 안 본다", "_map_roots", lambda root_str: (str(Path(root_str).resolve()),), sib)
+    mutate("지도 참조 — 박제 · 누적도 본다", "_map_ref_source", lambda doc: True, quiet)
+    mutate("지도 참조 — 이력 · 펜스도 본다", "_map_ref_skip_line", lambda doc, i: i <= doc.fm_end, quiet)
+    mutate("지도 참조 — 바퀴 전도 운다", "_round_done", lambda entry: True, rnd)
+    mutate("지도 참조 — 조각이 진입을 안 읽는다", "_design_entry", lambda path, docs_dir: path, rnd)
+    mutate("지도 참조 — 소스 입구가 없다", "check_map_section_refs_src", lambda root, docs, targets: [], warn)
+    mutate("지도 참조 — 판이 코드 표에 없다", "CODE_SINCE", {}, ed)
+
     print()
     holes = [n for n, f in rows if not f]
     for name, f in rows:

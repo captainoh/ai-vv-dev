@@ -2396,6 +2396,7 @@ UNIVERSAL_CODES = (
     "D52",                 # 소스를 본다 — 문서 계열과 무관하다
     "D54",                 # 인용은 어느 문서에나 산다 — 박제·누적도 본다
     "D55",                 # 대기열 번호는 «저장소» 의 것이다 — 문서 계열과 무관하다
+    "D60",                 # 출처는 «수명주기» 로 가른다 — 문서 계열로 답하지 않는다(DD-RM-66)
 )
 
 
@@ -7085,6 +7086,7 @@ def set_run_roots(roots) -> None:
     global _RUN_ROOTS
     _RUN_ROOTS = tuple(str(Path(r).resolve()) for r in roots)
     _sibling_numbers.cache_clear()
+    _code_map_targets.cache_clear()
 
 
 @lru_cache(maxsize=None)
@@ -7118,6 +7120,145 @@ def _resolvable_numbers(root_str: str) -> frozenset | None:
     if local is None:
         return None
     return local | _sibling_numbers(root_str) | _external_index(Path(root_str))
+
+
+# ── D60 박제 지도를 가리키는 살아 있는 참조 ([DD-RM-66]<!--r290967559566--> · [DD-RM-67]<!--r315570368058--> · SR-190 · SR-191) ──
+#   🔴 닻 훑기를 새로 두지 않는다 — `_anchor_files` 하나를 루트마다 부른다([SDD_RM §19.1]<!--r426441778768-->).
+#   🔴 범위는 형제 루트 풀이와 같은 자다 — 그 실행의 루트 목록(`_RUN_ROOTS`).
+CODE_MAP_PARTS = ("documents", "Analysis", "code_map")
+CODE_MAP_INDEX = "README.md"
+NARRATIVE_MAP_ROW = re.compile(r"^\|\s*\**\s*서술 지도\s*\**\s*\|")
+MAP_REF = re.compile(r"<!--r(\d{12,})-->")
+MAP_REF_FIX = ("지도 전체 · 색인 · 그 설계의 규범 항목으로 다시 건다 — "
+               "지도는 다시 그리면 옛 절이 옛 판에 남는다(DD-RM-66)")
+
+
+@lru_cache(maxsize=None)
+def _code_map_targets(root_str: str) -> dict:
+    """지도 본문 닻의 번호 → 그 지도 파일(풀린 경로) — 이 루트와 형제 루트 ([DD-RM-66]<!--r290967559566--> 과녁).
+
+    🔴 번호가 두 파일 이상에 있으면 뺀다 — 루트 안이든 형제 사이든 어느 쪽인지 정할 수 없다.
+    🔴 밖 이름 캐시는 보지 않는다 — 장치마다 결과가 갈린다.
+    🔴 색인(`README.md`)은 과녁이 아니다 — 생성물이라 다시 지어지면 그 줄이 바뀐다.
+    """
+    roots = _map_roots(root_str)
+    owners: dict = {}
+    for q in roots:
+        for num, files in _anchor_files(q).items():
+            owners.setdefault(num, set()).update(files)
+    map_dirs = [Path(q).joinpath(*CODE_MAP_PARTS).resolve() for q in roots]
+    out: dict = {}
+    for num, files in owners.items():
+        owner = _one_owner(files)
+        if owner is None:
+            continue
+        f = Path(owner)
+        if f.name != CODE_MAP_INDEX and any(d in f.parents for d in map_dirs):
+            out[num] = str(f)
+    return out
+
+
+def _map_roots(root_str: str) -> tuple:
+    """과녁을 찾는 루트 — 그 루트와 그 실행의 루트 목록(형제 루트 풀이와 같은 자)."""
+    here = str(Path(root_str).resolve())
+    roots = _RUN_ROOTS or tuple(str(p.resolve()) for p in doc_roots_or_self(Path(root_str)))
+    return roots if here in roots else (here, *roots)
+
+
+def _one_owner(files) -> str | None:
+    """번호의 주인 파일 — 둘 이상이면 «정할 수 없다» 로 None."""
+    return next(iter(files)) if len(files) == 1 else None
+
+
+def _map_ref_source(doc) -> bool:
+    """출처가 되는 문서인가 — 수명주기 «갱신» 만([DD-RM-66]<!--r290967559566--> 24.2)."""
+    return doc.lifecycle == UPDATE
+
+
+def _map_ref_skip_line(doc, i: int) -> bool:
+    """그 줄을 안 보나 — frontmatter · 코드 펜스 · 변경이력 구역."""
+    return i <= doc.fm_end or doc.in_fence[i] or doc.in_changelog[i]
+
+
+def _design_entry(path: Path, docs_dir: Path) -> Path:
+    """폴더가 된 설계의 조각이면 그 진입 파일 — 가장 바깥 «같은 이름의 `.md`» 다. 아니면 자기 자신."""
+    entry = path
+    p = path.parent
+    while p != docs_dir and docs_dir in p.parents:
+        cand = p.parent / (p.name + ".md")
+        if cand.is_file():
+            entry = cand
+        p = p.parent
+    return entry
+
+
+@lru_cache(maxsize=None)
+def _round_done(entry_str: str) -> bool:
+    """그 설계가 바퀴를 마쳤나 — 진입 파일 머리글에 «서술 지도» 행이 있나 ([DD-RM-67]<!--r315570368058-->).
+
+    🔴 `status` 로 가르지 않는다 — 바퀴가 생기기 전에 `reviewed` 가 된 설계가 있다.
+    🔴 행 값이 «없다» 여도 바퀴를 마친 것이다 — 지도가 없는 Unit 의 자리다.
+    """
+    try:
+        lines = Path(entry_str).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return False
+    span = head_table_span(lines, fence_mask(lines))
+    if span is None:
+        return False
+    a, b = span
+    return any(NARRATIVE_MAP_ROW.match(l) for l in lines[a:b + 1])
+
+
+def _map_shown(root: Path, target: str) -> str:
+    return os.path.relpath(target, str(root)).replace(chr(92), "/")
+
+
+def check_map_section_refs(doc, root: Path, docs: str, targets: dict) -> list[Finding]:
+    """D60 — 살아 있는 문서가 박제 지도의 절을 닻으로 가리킨다 ([DD-RM-66]<!--r290967559566--> 출처).
+
+    🔴 수명주기 «갱신» 만 본다 — 박제 · 누적은 쓴 때의 사실이다. 유도값을 그대로 쓴다([체계 §5.2.2]<!--r724679467044-->).
+    🔴 변경이력 구역 · 코드 펜스 · frontmatter 줄은 보지 않는다 — 이력 줄과 예시는 지금의 가리킴이 아니다.
+    🔴 바퀴 전 설계는 거른다 ([DD-RM-67]<!--r315570368058-->) — 예외는 `type: sdd` 에만 있다.
+    """
+    if not targets or not _map_ref_source(doc):
+        return []
+    if doc.frontmatter.get("type") == "sdd" and not _round_done(
+            str(_design_entry(doc.path.resolve(), (root / docs).resolve()))):
+        return []
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines):
+        if _map_ref_skip_line(doc, i):
+            continue
+        for m in MAP_REF.finditer(line):
+            t = targets.get(m.group(1))
+            if t and Path(t) != doc.path.resolve():
+                out.append(Finding("D60", doc.rel, i + 1,
+                                   f"박제 지도의 절을 닻으로 가리킨다 — {_map_shown(root, t)}", MAP_REF_FIX))
+    return out
+
+
+def check_map_section_refs_src(root: Path, docs: str, targets: dict) -> list[Finding]:
+    """D60 의 소스 입구 — 코드 주석의 숨은번호가 지도 절을 가리킨다 ([DD-RM-66]<!--r290967559566-->).
+
+    🔴 문서 축에서 한 번만 돈다 — 축마다 재면 같은 지적이 세 번 뜬다(`R3` 와 같은 선).
+    🔴 시험 폴더는 보지 않는다 — 시험 자료가 씨앗 번호를 품는다.
+    """
+    if docs != "documents" or not targets:
+        return []
+    out: list[Finding] = []
+    for f in source_files(root):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if "<!--r" not in text:
+            continue
+        rel = f.relative_to(root).as_posix()
+        for n, line in enumerate(text.splitlines(), 1):
+            for m in MAP_REF.finditer(line):
+                t = targets.get(m.group(1))
+                if t:
+                    out.append(Finding("D60", rel, n,
+                                       f"박제 지도의 절을 닻으로 가리킨다 — {_map_shown(root, t)}", MAP_REF_FIX))
+    return out
 
 
 @lru_cache(maxsize=None)
@@ -8348,6 +8489,7 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
     th = th or Thresholds()
     findings: list[Finding] = []
     anchors = _anchor_numbers(root)          # D17 — 마커의 번호가 닻에 있나
+    map_targets = _code_map_targets(str(root.resolve()))   # D60 — 지도 절 닻(형제 루트까지)
     for path in iter_docs(docs_dir):
         if HANDOFF_DIR in path.parts and CLOSED_HANDOFF_DIR in path.parts:
             continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거
@@ -8386,6 +8528,8 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_asset_doc_paths(doc, root, docs)
         findings += check_circle_emphasis(doc)
         findings += check_markers(doc, anchors)
+        findings += check_map_section_refs(doc, root, docs, map_targets)
+    findings += check_map_section_refs_src(root, docs, map_targets)
     findings += check_closed_issues(root, docs_dir)
     findings += check_entry_index(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
@@ -8513,7 +8657,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8579,6 +8723,7 @@ CODE_DESC = {
     "D57": "비밀 등급 정책이 «커밋 안 함» 과 «내보냄» 을 함께 갖는다",
     "D58": "«커밋 안 함» 등급 폴더의 파일이 추적 대상이다",
     "D59": "«커밋 안 함» 등급 폴더가 무시 규칙 밖이다",
+    "D60": "살아 있는 문서가 박제 지도의 절을 닻으로 가리킨다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -8709,7 +8854,9 @@ STATE_CODES = frozenset({"D46"})
 #   🔴 코드와 «같은 커밋» 에 적는다 — 코드가 바뀌는 순간 따르는 저장소에서 돈다.
 #      판올림판정 첫 갈래(«검사가 새로 울 수 있다») 가 예이면 여기 적고 그 판을 올린다.
 #   🔴 값은 변경로그에 있거나 바로 다음 판이다 — 오타가 거름을 끝없이 켜지 않게 시험이 잰다.
-CODE_SINCE: dict[str, str] = {}
+CODE_SINCE: dict[str, str] = {
+    "D60": "v8.287",       # 박제 지도를 가리키는 살아 있는 참조 ([DD-RM-66]<!--r290967559566-->)
+}
 HELD_MARK = "[판 거름]"
 
 

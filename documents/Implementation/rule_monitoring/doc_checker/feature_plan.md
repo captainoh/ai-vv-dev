@@ -1,12 +1,13 @@
 ---
 type: feature_plan
-updated: 2026-11-07
+updated: 2026-11-08
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
+  - documents/SDD/020_SDD_rule_monitoring/240_code_map_refs.md
   - scripts/check_all.py
   - scripts/check_docs.py
 ---
@@ -636,6 +637,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-08** — [Phase 275](feature_task/phase_275.md)<!--r926955186223--> 을 열었다 — `검사 D60`(박제 지도를 가리키는 살아 있는 참조) · `implements` 에 `DD-RM-66` · `DD-RM-67` · 근거에 설계 §24. 조율: [code_map_checks 계획서](../../../Works/code_map_checks/work_plan.md)<!--r935587343634--> 차례 4(Claude Opus 5.5).
 
 - **2026-11-07 (2차)** — [Phase 274](feature_task/phase_274.md)<!--r481302516696--> 을 열었다 — 판 거름 장치의 계획 · 승인과 보완 여섯 · 요구 · 설계 · 코드까지 — `STEP_SINCE` · `CODE_SINCE` · `split_held` · 시험 · 뮤테이션 · 문서 체계 설계 3.18 절 문장 · 판 `v8.286` — 닫았다(677차).
 

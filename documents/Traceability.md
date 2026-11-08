@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 43 | 43 | 0 |
-| SyRS | 183 | 183 | 0 |
-| SDD | 130 | 130 | 0 |
+| SyRS | 185 | 185 | 0 |
+| SDD | 132 | 130 | 2 |
 | Impl | 19 | 11 | 8 |
 | Test | 34 | — | — |
 
@@ -36,6 +36,8 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `DD-RM-66` | SDD — 아래가 받지 않았다 |
+| `DD-RM-67` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -304,6 +306,8 @@ tag: t180225282494
 | [SR-96]<!--r867273117757--> script 가 참조한 이름 · [SR-97]<!--r469274701523--> 「없음」 세 갈래 · [SR-98]<!--r544005793947--> 추측 금지 | `020_SDD_rule_monitoring` | **[§14](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545-->** | `검사 D41`~`D45`(예정) |
 | [SR-99]<!--r716963547236--> 밀린 판을 알린다 | `020_SDD_rule_monitoring` | **[§5.8](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r416328829223-->**·**[§5.2](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r557300615566-->** | `검사 D46` — Phase 208 · 기준선 밖 |
 | [SR-188]<!--r181395475361--> 안 밟은 판의 검사 · [SR-189]<!--r928319159156--> 세지 않은 지적의 표지 | `020_SDD_rule_monitoring` | **[§5.9](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r731524318750-->** | 판 거름 — 단계 표 · 코드 표 · 요약 표지 |
+| [SR-190]<!--r341622775025--> 지도 절을 가리키는 살아 있는 참조 | `020_SDD_rule_monitoring` | **[§24](SDD/020_SDD_rule_monitoring/240_code_map_refs.md)<!--r290967559566-->** | `검사 D60` |
+| [SR-191]<!--r148402676937--> 바퀴 전 설계는 거른다 | `020_SDD_rule_monitoring` | **[§24.3](SDD/020_SDD_rule_monitoring/240_code_map_refs.md)<!--r315570368058-->** | `검사 D60` 의 과도기 거름 |
 | [SR-122]<!--r747599549951--> 정의처의 닻을 알린다 · [SR-123]<!--r886363611705--> 인용의 참조 Tag 를 알린다 | `020_SDD_rule_monitoring` | **[§13.13](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r104840435013-->** | `DD-RM-54` |
 | [SR-100]<!--r405296724713--> 링크로 이어 쓴다 · [SR-101]<!--r158422894425--> 끊어짐을 가려 알린다 · [SR-103]<!--r438116348378--> 만드는 수단 | `020_SDD_rule_monitoring` | **[§15](SDD/020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865-->** | `DD-RM-32`·`DD-RM-33`·`DD-RM-34` |
 | [SR-105]<!--r554094902454--> skill 도 Tag 층에 든다 · [SR-106]<!--r149034712051--> 결손을 알린다 | `020_SDD_rule_monitoring` | **[§16](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515-->** | 닻 자리 · 사본 변환 · 검사 `D47` |
@@ -381,6 +385,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-08 (2차)** — **§4.2 에 [SR-190]<!--r341622775025--> · [SR-191]<!--r148402676937--> 을 `020_SDD_rule_monitoring` §24 · §24.3 으로 이었다** — 설계를 코드보다 먼저 썼다. 경위: [code_map_checks 계획서](Works/code_map_checks/work_plan.md)<!--r935587343634-->.
 
 - **2026-11-08** — **§4.1 의 [OC-0042]<!--r290439713508--> 에 [SR-190]<!--r341622775025--> · [SR-191]<!--r148402676937--> 을 이었다** — 흐름의 «어긋날 때» *«살아 있는 문서는 지도 전체나 목록만 가리킨다»* 를 기계가 알린다 · 개편 동안은 울지 않는다. §4.2 는 설계 층에서 잇는다. 경위: [code_map_checks 계획서](Works/code_map_checks/work_plan.md)<!--r935587343634-->.
 

@@ -35,7 +35,7 @@
   },
   "documents/Guide/invocation_map.md": {
     "documents/OCD/000_OCD_ai_agent_skills.md": "35bbce5b9610931da5f7b2ea12ae253146d8dc5538815de6be42ec587abd76d9",
-    "documents/Traceability.md": "1fc37a7c7f25493270536bd9f864247516ba1978ed422c37f1fc70c571a0a646",
+    "documents/Traceability.md": "66df3ea890bb9496b475544910ff653e6451375e2c0ebb7007cb750823100dcb",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "4de7cd9bfb1c26010ff857066a4ba6fca65e251bd47fcf44e24d888fdc5231f1",
     "scripts/edition_step.py": "4fc909e60de40cf5ba6803d0f566decf6ee7a6f85039cbaa227fafc7a7a5ca7c",
@@ -125,16 +125,16 @@
     "documents/SDD/020_SDD_rule_monitoring/034_hook_session.md": "3b862a305dc7cb14400259b3692d7fba742c029180dbbf179ff2b9e3f97a7cf6"
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "d0d3a959344f80d834aa0fff0f98d449624b1fd89774b68f16eaaf8393ec530d",
-    "documents/SDD/020_SDD_rule_monitoring/": "cd88668049a0f3e3ebda8e92ea20d1c8c2dc6cf2382f07a8955a2cdbd64257ed"
+    "documents/SDD/020_SDD_rule_monitoring.md": "3daa73ef56437920fb545cd03e46b86e4de312d7fd4a3f1a9b3f94e2ef3e76dc",
+    "documents/SDD/020_SDD_rule_monitoring/": "bb280e0c07693b2eaf1b3a9ca35254f7421edfdb62e7d1616a2e263a8a34cfbb"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "8e937534b1a6d6630e14ca043dc57983ceaca58a2645d1fe8e22dfdc44568722",
     "documents/change_contract.common.yaml": "48fe25fceac2585a85e024d96e39522456f9795c968b0483ba9121b41593f2ec"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "d0d3a959344f80d834aa0fff0f98d449624b1fd89774b68f16eaaf8393ec530d",
-    "documents/SDD/020_SDD_rule_monitoring/": "cd88668049a0f3e3ebda8e92ea20d1c8c2dc6cf2382f07a8955a2cdbd64257ed"
+    "documents/SDD/020_SDD_rule_monitoring.md": "3daa73ef56437920fb545cd03e46b86e4de312d7fd4a3f1a9b3f94e2ef3e76dc",
+    "documents/SDD/020_SDD_rule_monitoring/": "bb280e0c07693b2eaf1b3a9ca35254f7421edfdb62e7d1616a2e263a8a34cfbb"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "48030fe6c5e669fc26a57208c85a79b4e9bbc641ebad9a60c7a7cf2a8cb064b7",
@@ -210,16 +210,16 @@
   },
   "documents/SDD/000_SDD_ai_agent_skills.md": {
     "documents/SDD/010_SDD_deploy.md": "0f23154a9f49221dd893e650efc45b45fea24172cb260844419958b23bbb510e",
-    "documents/SDD/020_SDD_rule_monitoring.md": "d0d3a959344f80d834aa0fff0f98d449624b1fd89774b68f16eaaf8393ec530d",
+    "documents/SDD/020_SDD_rule_monitoring.md": "3daa73ef56437920fb545cd03e46b86e4de312d7fd4a3f1a9b3f94e2ef3e76dc",
     "documents/SDD/030_SDD_skills.md": "b630eb538c314c40c88b274bbee9ae66a6594e7fb79cd2aab70cb8ad2ee37c84",
     "documents/SDD/040_SDD_documentation_system.md": "475bb441648476b36671c4ed102b99d2a099cbc4caae4bd3335a67fa47a5c613",
     "documents/SDD/050_SDD_tag_tool.md": "cd0c62a00f7ec99e02fb4e26629df10390f27dcbe99fcc55653616610b55a595",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "fe9fa17308b71daf26bdee7dff1714b8585991118e9a5381dde8e02a4ba6a862",
+    "documents/SyRS/000_SyRS_ai_agent_skills.md": "1e7e7b611d413b4d82fce34a506c76097e69d1448811cff772634215bae1e89a",
     "documents/SDD/010_SDD_deploy/": "d6a2fafb5a74b1140b58ea33fd859a26358e9a324afe402df18b5a0ec7120d1a",
-    "documents/SDD/020_SDD_rule_monitoring/": "cd88668049a0f3e3ebda8e92ea20d1c8c2dc6cf2382f07a8955a2cdbd64257ed",
+    "documents/SDD/020_SDD_rule_monitoring/": "bb280e0c07693b2eaf1b3a9ca35254f7421edfdb62e7d1616a2e263a8a34cfbb",
     "documents/SDD/040_SDD_documentation_system/": "9dc245e71cd2e4ed4a74a65d7245f10233a1c6f5dd0c94a3d578502fadc884fe",
     "documents/SDD/050_SDD_tag_tool/": "d099844bfade0965c1970186a1d9495e6ae27819102a2a926b05b4105856b151",
-    "documents/SyRS/000_SyRS_ai_agent_skills/": "e9641d5a9cb6140aeddc39e3bdb9b7465f8f7c6b82aa80e20b584f8149d9dcb6"
+    "documents/SyRS/000_SyRS_ai_agent_skills/": "cc3c605fca658f9e8d8250cc7c1d0b7a44de5d8d2d97ed7c1a16995ec67ccb2c"
   },
   "documents/SDD/020_SDD_rule_monitoring/020_overview.md": {
     "scripts/check_docs.py": "c30bb8cd7ebca7f877fddfbd470a3cb0fe3347ec8de6fb8a7de12349c09a07a2",
@@ -427,7 +427,7 @@
     "install/install.sh": "6854af84e639e4b7058918a15c049f496301ae88500f214697ced03ed44767a1"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "360c0127085a385c45f64cef431103fed8e604aa015ace3aa97613cd4e780844"
+    "documents/SDD/": "26096b0060b6e4753a0a66d087c5b23fbcd0736cb83faf7000197da2ed7f9314"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",
@@ -440,5 +440,8 @@
   "documents/SDD/040_SDD_documentation_system/032_edition.md": {
     "scripts/edition_step.py": "4fc909e60de40cf5ba6803d0f566decf6ee7a6f85039cbaa227fafc7a7a5ca7c",
     "scripts/gen_migration_table.py": "b63d139cdacd3d12d64f20440c051a27e1a2aae2d185e92603c77edb3d690fe8"
+  },
+  "documents/SDD/020_SDD_rule_monitoring/240_code_map_refs.md": {
+    "scripts/check_docs.py": "c30bb8cd7ebca7f877fddfbd470a3cb0fe3347ec8de6fb8a7de12349c09a07a2"
   }
 }

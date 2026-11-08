@@ -972,7 +972,7 @@ tag: t299259570106
 | WP-31 | `820985017936` | WP-31 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 118 |
 | WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 28 |
 | WP-33 | `185317467834` | WP-33 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 13 |
-| WP-34 | `605497362601` | WP-34 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 17 |
+| WP-34 | `605497362601` | WP-34 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 18 |
 | Works색인 | `837563644203` | Works색인 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 9 |
 | absence_declaration_census | `611926000753` |  |  | 수동 | [absence_declaration_census.md](Analysis/absence_declaration_census.md) | (파일) | 4 |
 | adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | (파일) | 19 |
@@ -2710,7 +2710,7 @@ tag: t299259570106
 | tables_02_skills | `895182181458` |  |  | 수동 | [tables_02_skills.md](Works/spec_repo_sdd_normative/tables_02_skills.md) | (파일) | 6 |
 | tables_03_tag_tool | `579298948699` |  |  | 수동 | [tables_03_tag_tool.md](Works/spec_repo_sdd_normative/tables_03_tag_tool.md) | (파일) | 5 |
 | tables_04_documentation_system | `456798761186` |  |  | 수동 | [tables_04_documentation_system.md](Works/spec_repo_sdd_normative/tables_04_documentation_system.md) | (파일) | 5 |
-| tables_05_rm_checks | `294869198135` |  |  | 수동 | [tables_05_rm_checks.md](Works/spec_repo_sdd_normative_rm_top/tables_05_rm_checks.md) | (파일) | 4 |
+| tables_05_rm_checks | `294869198135` |  |  | 수동 | [tables_05_rm_checks.md](Works/spec_repo_sdd_normative_rm_top/tables_05_rm_checks.md) | (파일) | 5 |
 | tag_anchor_merge | `778221123997` |  |  | 수동 | [tag_anchor_merge.md](Analysis/tag_anchor_merge.md) | (파일) | 10 |
 | tag_anchor_merge_appendix | `656461586961` |  |  | 수동 | [tag_anchor_merge_appendix.md](Analysis/tag_anchor_merge_appendix.md) | (파일) | 4 |
 | tag_cross_repo_reference | `920694659742` |  |  | 수동 | [tag_cross_repo_reference.md](Analysis/tag_cross_repo_reference.md) | (파일) | 15 |

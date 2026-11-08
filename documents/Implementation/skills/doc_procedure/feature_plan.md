@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-07
+updated: 2026-11-08
 status: draft
 tag: t682138365086
 source:
@@ -165,6 +165,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-08** — [Phase 245](feature_task/phase_245.md)<!--r979990899859--> 를 열고 닫았다 — 조정자 AI 세션의 이름 꼴(제목 `조정자_<YYYY-MM-DD>` · 짧은 이름 `coordinator-<YYYYMMDD>` · «새» 를 쓰지 않는다)을 `doc-coordinate` §4 에. 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
 
 - **2026-11-07 (4차)** — [Phase 244](feature_task/phase_244.md)<!--r266770940690--> 표의 `Q-364` 참조가 닫힌 자리로 옮겨 갔다(생성기 · 글은 그대로다 · 677차).
 

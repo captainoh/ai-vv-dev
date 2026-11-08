@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-07
+updated: 2026-11-08
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -129,6 +129,7 @@ tag: t662879854391
 | 242 | [시범 되먹임 4차의 skill 몫 — 사례집 1.4절 · `doc-sdd` §12 두 곳 · `doc-coordinate` 함정 둘 ✅ (2026-11-07)](feature_task/phase_242.md)<!--r420745180208--> | 🟢 |
 | 243 | [`doc-sdd` §12 차례 6 · 운용 OC-0043 흐름 5 — 표를 커밋하고 표에서 멈추는 꼴 ✅ (2026-11-07)](feature_task/phase_243.md)<!--r345094920903--> | 🟢 |
 | 244 | [큰 `SKILL.md` 셋을 한 번에 읽히는 분량으로 줄인다 ✅ (2026-11-07)](feature_task/phase_244.md)<!--r266770940690--> | 🟢 |
+| 245 | [조정자 AI 세션의 이름 꼴 — 제목 `조정자_<YYYY-MM-DD>` · 짧은 이름 `coordinator-<YYYYMMDD>` · «새» 를 쓰지 않는다 ✅ (2026-11-08)](feature_task/phase_245.md)<!--r979990899859--> | 🟢 |
 
 ## 관찰 기록
 

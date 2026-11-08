@@ -156,7 +156,7 @@
     "skills/doc-adopt/SKILL.md": "e233767455bf3ddf4c2b4d06357e6a5c6775790be75207a01f52d9cc620cff13",
     "skills/doc-language/SKILL.md": "345fdae33f996d4ddbcfd0619036eb8c993d2e0e519c60331113bd5263eb3aab",
     "skills/doc-split/": "7f8b05eb4c23b2a94b94ae163cd57ce0b50af0e178a635892ec4f6f0ffd9f2f2",
-    "skills/doc-coordinate/SKILL.md": "5c9424bba50c4be8c286971fae1cbaf81bbb734c510724041b6f5c68dbb83fd8",
+    "skills/doc-coordinate/SKILL.md": "fd9716eb70b380c33e0c3a6bdbda883e6b57880b1b7bbc8848594ef0aa7cf896",
     "skills/doc-coordinate/references/handover.md": "7fc408a2dcefcd8a6f499939628018cbc0b8813969318d6ec48addf8b8edb549",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381",
     "skills/doc-work/references/skeleton.md": "893de9173dbae2691648d5c54de52421ba9d0536cf84db1caad64085b3bce2a5",
@@ -295,7 +295,7 @@
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "bcb949b9835e4e0bf36c2a23e7dbe76b3ddc7dc1bf81a25a24776f535196de7c",
+    "skills/": "c8b343b8637f4eeadc5d4c2210986ef4e25311de073b758687d4f38be7e85449",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/SDD/040_SDD_documentation_system.md": {

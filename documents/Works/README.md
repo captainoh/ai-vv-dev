@@ -522,6 +522,7 @@ tag: t489237488650
 | `spec_ref_drift_repair` | [규격 문서 안에서 흘러간 가리킴을 되돌린다](spec_ref_drift_repair/walkthrough.md)<!--r844627562513--> | 2026-09-19 |
 | `spec_repo_link` | [규격 저장소를 «링크로» 잇는다](spec_repo_link/walkthrough.md)<!--r623790629797--> | 2026-09-08 |
 | `spec_repo_sdd_normative` | [이 저장소의 설계를 «규범» 만 담게 고친다](spec_repo_sdd_normative/walkthrough.md)<!--r325695450048--> | 2026-11-06 |
+| `spec_repo_sdd_normative_rm_top` | [감시 층 · 최상위 설계를 «규범» 만 담게](spec_repo_sdd_normative_rm_top/walkthrough.md)<!--r140527429760--> | 2026-11-08 |
 | `src_dirs_per_repo` | [검사 범위를 저장소가 정하게 한다](src_dirs_per_repo/walkthrough.md)<!--r542894215594--> | 2026-09-02 |
 | `stage_drift_verdict` | [`Q-195` 판정](stage_drift_verdict/walkthrough.md)<!--r789877787728--> | 2026-09-02 |
 | `stale_banner_scope` | [노후 배너의 «범위» 를 한정한다](stale_banner_scope/walkthrough.md)<!--r643500208612--> | 2026-08-02 |

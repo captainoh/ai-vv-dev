@@ -638,6 +638,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-08 (2차)** — [Phase 275](feature_task/phase_275.md)<!--r926955186223--> 를 닫았다 — 판 `v8.287` · 완료 679차(Claude Opus 5.5).
+
 - **2026-11-08** — [Phase 275](feature_task/phase_275.md)<!--r926955186223--> 을 열었다 — `검사 D60`(박제 지도를 가리키는 살아 있는 참조) · `implements` 에 `DD-RM-66` · `DD-RM-67` · 근거에 설계 §24. 조율: [code_map_checks 계획서](../../../Works/code_map_checks/work_plan.md)<!--r935587343634--> 차례 4(Claude Opus 5.5).
 
 - **2026-11-07 (2차)** — [Phase 274](feature_task/phase_274.md)<!--r481302516696--> 을 열었다 — 판 거름 장치의 계획 · 승인과 보완 여섯 · 요구 · 설계 · 코드까지 — `STEP_SINCE` · `CODE_SINCE` · `split_held` · 시험 · 뮤테이션 · 문서 체계 설계 3.18 절 문장 · 판 `v8.286` — 닫았다(677차).

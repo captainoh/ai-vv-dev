@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 679 | 2026-11-08 | [살아 있는 문서가 박제 지도의 절을 가리키면 알린다 · 검사 D60 · 판 v8.287](completed_661_690/entry_2026-11-08_q362_code_map_checks.md)<!--r519925497007--> | — |
 | 678 | 2026-11-08 | [조정자 AI 세션의 이름 꼴을 `doc-coordinate` 에 적었다](completed_661_690/entry_2026-11-08_coordinator_session_names.md)<!--r429267722073--> | — |
 | 677 | 2026-11-07 | [아직 밟지 않은 판의 검사는 실패로 세지 않는다 · 판 거름](completed_661_690/entry_2026-11-07_q364_edition_filter.md)<!--r213559941443--> | — |
 | 676 | 2026-11-07 | [표시 글자가 다른 닻은 접지 않는다 · 작은 정리 넷](completed_661_690/entry_2026-11-07_small_cleanups_fuse_guard.md)<!--r289587181876--> | — |

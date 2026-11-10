@@ -612,7 +612,7 @@ tag: t185390181258
 | Q-364 | `213559941443` | Q-364 |  | 수동 | [entry_2026-11-07_q364_edition_filter.md](../Project_Task/completed_661_690/entry_2026-11-07_q364_edition_filter.md) | (파일) | 14 |
 | Q-365 | `661011227838` | Q-365 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-366 | `424640960253` | Q-366 |  | 수동 | [entry_2026-11-04_q366_sdd_pilot_feedback_round2.md](../Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md) | (파일) | 16 |
-| Q-367 | `443653904916` | Q-367 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 11 |
+| Q-367 | `443653904916` | Q-367 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 12 |
 | Q-368 | `572030488985` | Q-368 |  | 수동 | [entry_2026-11-05_q368_sdd_pilot_feedback_round3.md](../Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md) | (파일) | 10 |
 | Q-369 | `245150034536` | Q-369 |  | 수동 | [entry_2026-11-07_q369_surface_log_recheck.md](../Project_Task/completed_661_690/entry_2026-11-07_q369_surface_log_recheck.md) | (파일) | 5 |
 | Q-370 | `483873995512` | Q-370 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 10 |
@@ -626,12 +626,13 @@ tag: t185390181258
 | Q-378 | `910556170591` | Q-378 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-379 | `959363654909` | Q-379 |  | 수동 | [entry_2026-11-07_q379_skill_md_one_read.md](../Project_Task/completed_661_690/entry_2026-11-07_q379_skill_md_one_read.md) | (파일) | 6 |
 | Q-380 | `456957774837` | Q-380 |  | 수동 | [entry_2026-11-07_small_cleanups_fuse_guard.md](../Project_Task/completed_661_690/entry_2026-11-07_small_cleanups_fuse_guard.md) | 676차 · 2026-11-07 — 표시 글자가 다른 닻은 … | 1 |
-| Q-381 | `124790145513` | Q-381 |  | 수동 | [Project_Task.md](../Project_Task.md) | 1. 진행 중 | 35 |
+| Q-381 | `124790145513` | Q-381 |  | 수동 | [Project_Task.md](../Project_Task.md) | 1. 진행 중 | 36 |
 | Q-382 | `289587181876` | Q-382 |  | 수동 | [entry_2026-11-07_small_cleanups_fuse_guard.md](../Project_Task/completed_661_690/entry_2026-11-07_small_cleanups_fuse_guard.md) | (파일) | 8 |
 | Q-383 | `213652404488` | Q-383 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 5 |
 | Q-384 | `107785621233` | Q-384 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-385 | `342915576474` | Q-385 |  | 수동 | [entry_2026-11-08_q385_test_plan_sr99_sr68.md](../Project_Task/completed_661_690/entry_2026-11-08_q385_test_plan_sr99_sr68.md) | (파일) | 2 |
 | Q-386 | `910908945013` | Q-386 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-387 | `831340130596` | Q-387 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](../Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 46 |

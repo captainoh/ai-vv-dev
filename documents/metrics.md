@@ -26,12 +26,14 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 27건 · 가장 오래된 것 150일** (기준일 2026-11-10)
+**미정 34건 · 가장 오래된 것 150일** (기준일 2026-11-10)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 150 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · DD-RM-07 | 2026-07-31 | 102 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 자기 참조 규칙은 만들 수 없다 | 2026-08-01 | 101 |
+| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · 1.2 「검사기」와 「hook」은 마주 세울 수 없다 | 2026-08-02 | 100 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · «바뀐 줄» 만 보지 않는다 — 함수 문맥을 함께 읽는다 | 2026-08-03 | 99 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 볼 것이 둘이다 — 본문과 `source:` | 2026-08-06 | 96 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다 | 2026-08-07 | 95 |
@@ -42,8 +44,13 @@ source:
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · (1) 대상 — 시험 문서만 돈다 | 2026-08-21 | 81 |
 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · DD-RM-19 | 2026-08-22 | 80 |
 | [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 79 |
+| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 76 |
+| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 76 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-08-29 | 73 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 끊김이 침묵하는 자리 | 2026-09-01 | 70 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 방향을 갈라 적는다 | 2026-09-01 | 70 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-09-02 | 69 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 겹침 · 알림 · 등급 — 정본은 규격 | 2026-09-08 | 63 |
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.2 수단 셋 — 어디에 무엇을 쓰나 | 2026-09-08 | 63 |
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.4 검사 코드 배정 | 2026-09-08 | 63 |
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.6 열어 둔 갈래 — `SYNC_DIRS` 확장 | 2026-09-08 | 63 |

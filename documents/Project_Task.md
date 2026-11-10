@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-381]<!--t124790145513--> 감시 층 · 최상위 설계를 «규범» 만 담게 고친다 | 묶음 7 표 멈춤 — 사람의 답 기다림 | [진척](Works/spec_repo_sdd_normative_rm_top/work_task.md)<!--r931450257840--> |
+| [Q-381]<!--t124790145513--> 감시 층 · 최상위 설계를 «규범» 만 담게 고친다 | 묶음 7 반영 — 묶음 8 표 | [진척](Works/spec_repo_sdd_normative_rm_top/work_task.md)<!--r931450257840--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

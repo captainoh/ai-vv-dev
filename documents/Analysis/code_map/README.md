@@ -23,6 +23,7 @@ tag: t616108860493
 | Unit | 주제 | 최신 판 | 이전 판 | 기준 커밋 | 그 뒤 바뀐 근거 파일 |
 |---|---|---|---:|---|---:|
 | `010_deploy` | [structure](010_deploy/structure_2026-11-06.md)<!--r962317193692--> | 2026-11-06 | 0 | `ecad7bd8` | 26 |
+| `020_rule_monitoring` | [categories](020_rule_monitoring/categories_2026-11-10.md)<!--r121988316602--> | 2026-11-10 | 0 | `6694086a` | 14 |
 | `020_rule_monitoring` | [checks](020_rule_monitoring/checks_2026-11-08.md)<!--r676488795941--> | 2026-11-08 | 0 | `56b6b650` | 14 |
 | `020_rule_monitoring` | [relation](020_rule_monitoring/relation_2026-11-10.md)<!--r430338643583--> | 2026-11-10 | 0 | `e24b0b27` | 16 |
 | `030_skills` | [split_verify](030_skills/split_verify_2026-11-06.md)<!--r390479692027--> | 2026-11-06 | 0 | `c31ecede` | 1 |

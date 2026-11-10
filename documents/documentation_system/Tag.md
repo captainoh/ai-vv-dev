@@ -2713,9 +2713,10 @@ tag: t185390181258
 | tables_02_skills | `895182181458` |  |  | 수동 | [tables_02_skills.md](../Works/spec_repo_sdd_normative/tables_02_skills.md) | (파일) | 6 |
 | tables_03_tag_tool | `579298948699` |  |  | 수동 | [tables_03_tag_tool.md](../Works/spec_repo_sdd_normative/tables_03_tag_tool.md) | (파일) | 5 |
 | tables_04_documentation_system | `456798761186` |  |  | 수동 | [tables_04_documentation_system.md](../Works/spec_repo_sdd_normative/tables_04_documentation_system.md) | (파일) | 5 |
-| tables_05_rm_checks | `294869198135` |  |  | 수동 | [tables_05_rm_checks.md](../Works/spec_repo_sdd_normative_rm_top/tables_05_rm_checks.md) | (파일) | 6 |
+| tables_05_rm_checks | `294869198135` |  |  | 수동 | [tables_05_rm_checks.md](../Works/spec_repo_sdd_normative_rm_top/tables_05_rm_checks.md) | (파일) | 7 |
 | tables_06_rm_relation | `207196876580` |  |  | 수동 | [tables_06_rm_relation.md](../Works/spec_repo_sdd_normative_rm_top/tables_06_rm_relation.md) | (파일) | 3 |
 | tables_07_rm_categories | `313797293922` |  |  | 수동 | [tables_07_rm_categories.md](../Works/spec_repo_sdd_normative_rm_top/tables_07_rm_categories.md) | (파일) | 2 |
+| tables_08_rm_hooks | `761755043245` |  |  | 수동 | [tables_08_rm_hooks.md](../Works/spec_repo_sdd_normative_rm_top/tables_08_rm_hooks.md) | (파일) | 2 |
 | tag_anchor_merge | `778221123997` |  |  | 수동 | [tag_anchor_merge.md](../Analysis/tag_anchor_merge.md) | (파일) | 10 |
 | tag_anchor_merge_appendix | `656461586961` |  |  | 수동 | [tag_anchor_merge_appendix.md](../Analysis/tag_anchor_merge_appendix.md) | (파일) | 4 |
 | tag_cross_repo_reference | `920694659742` |  |  | 수동 | [tag_cross_repo_reference.md](../Analysis/tag_cross_repo_reference.md) | (파일) | 15 |

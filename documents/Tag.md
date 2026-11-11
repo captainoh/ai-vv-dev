@@ -398,7 +398,7 @@ tag: t299259570106
 | IT-08 | `275491372290` | IT-08 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-09 | `307612186347` | IT-09 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-10 | `101791949105` | IT-10 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
-| IT-11 | `648783144678` | IT-11 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
+| IT-11 | `648783144678` | IT-11 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-12 | `245597531679` | IT-12 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 16 |
 | IT-13 | `917223873912` | IT-13 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 15 |
 | IT-14 | `758968735371` | IT-14 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 17 |
@@ -422,6 +422,11 @@ tag: t299259570106
 | IT-32 | `837026628020` | IT-32 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
 | IT-33 | `197854145631` | IT-33 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-34 | `278135735977` | IT-34 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
+| IT-35 | `845338643959` | IT-35 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
+| IT-36 | `825091593323` | IT-36 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
+| IT-37 | `130829216129` | IT-37 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
+| IT-38 | `430466486122` | IT-38 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-39 | `626162069066` | IT-39 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | Integration_Test | `233517272191` |  |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | (파일) | 12 |
 | Integration_Test §1 | `174842774702` | Integration_Test |  | 자동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 1. 접점 지도 — 무엇이 무엇과 맞물리나 | 1 |
 | Integration_Test §2 | `716408385624` | Integration_Test |  | 자동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
@@ -750,11 +755,11 @@ tag: t299259570106
 | SDD칸갈래 | `215725026362` | SDD칸갈래 |  | 수동 | [041_chain.md](documentation_system/041_chain.md) | 무엇을 남기나 — 규범과 서술을 가르는 기준 (이 문서 v8… | 100 |
 | SR-01 | `510676956053` | SR-01 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-01 · 하나의 원본에서 여러 CLI 로 배포한다 | 28 |
 | SR-02 | `606710443839` | SR-02 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-02 · 한 자산을 CLI 마다 다른 방식으로 놓을 수… | 17 |
-| SR-03 | `252337437180` | SR-03 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-03 · 남의 전역 설정을 파괴하지 않는다 | 24 |
-| SR-04 | `203713749482` | SR-04 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-04 · 멱등이다 | 27 |
+| SR-03 | `252337437180` | SR-03 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-03 · 남의 전역 설정을 파괴하지 않는다 | 25 |
+| SR-04 | `203713749482` | SR-04 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-04 · 멱등이다 | 28 |
 | SR-05 | `936106556288` | SR-05 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-05 · 새 장치에서 규약·설정·MCP 를 재현 | 23 |
 | SR-06 | `522389881670` | SR-06 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-06 · 원본에서 사라진 배포물을 정리할 수 있다(st… | 5 |
-| SR-07 | `435962722164` | SR-07 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-07 · 실제로 바꾸기 전에 계획을 보여줄 수 있다 | 9 |
+| SR-07 | `435962722164` | SR-07 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-07 · 실제로 바꾸기 전에 계획을 보여줄 수 있다 | 10 |
 | SR-08 | `780487409877` | SR-08 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-08 · 일부 자산은 «배포» 가 아니라 «적용» 이다 | 23 |
 | SR-09 | `950549017240` | SR-09 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-09 · 같은 작업 원칙을 여러 CLI 의 로드 파일에… | 23 |
 | SR-10 | `837442057675` | SR-10 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-10 · 절대경로를 스크립트에 하드코딩하지 않는다 | 19 |
@@ -858,10 +863,10 @@ tag: t299259570106
 | SR-19 | `666153105159` | SR-19 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-19 · 검사는 대상 저장소의 프로그래밍 언어에 종속되… | 42 |
 | SR-190 | `341622775025` | SR-190 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-190 · 살아 있는 문서가 박제 지도의 한 절을 가리… | 18 |
 | SR-191 | `148402676937` | SR-191 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-191 · 설계를 Unit 차례로 고치는 동안, 아직 … | 14 |
-| SR-192 | `578098237985` | SR-192 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-192 · 체계의 꾸러미를 고른 저장소에만 — 저장소마… | 11 |
-| SR-193 | `999064840503` | SR-193 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-193 · 공개본을 들이는 안내는 꾸러미를 켤 범위를 … | 5 |
-| SR-194 | `990920398393` | SR-194 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-194 · 이 체계를 쓰지 않는 폴더에서 연 세션에서는… | 8 |
-| SR-195 | `995569114970` | SR-195 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-195 · 이 체계를 쓰는 저장소에 꾸러미가 꺼져 있으… | 11 |
+| SR-192 | `578098237985` | SR-192 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-192 · 체계의 꾸러미를 고른 저장소에만 — 저장소마… | 13 |
+| SR-193 | `999064840503` | SR-193 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-193 · 공개본을 들이는 안내는 꾸러미를 켤 범위를 … | 6 |
+| SR-194 | `990920398393` | SR-194 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-194 · 이 체계를 쓰지 않는 폴더에서 연 세션에서는… | 10 |
+| SR-195 | `995569114970` | SR-195 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-195 · 이 체계를 쓰는 저장소에 꾸러미가 꺼져 있으… | 12 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
@@ -886,7 +891,7 @@ tag: t299259570106
 | SR-41 | `659844952337` | SR-41 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 69 |
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 40 |
 | SR-43 | `150995637068` | SR-43 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 32 |
-| SR-44 | `587004512699` | SR-44 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 33 |
+| SR-44 | `587004512699` | SR-44 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 34 |
 | SR-45 | `779814695026` | SR-45 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 34 |
 | SR-46 | `278053714655` | SR-46 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 14 |
 | SR-47 | `978710856005` | SR-47 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-47 · 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는… | 18 |
@@ -1929,7 +1934,7 @@ tag: t299259570106
 | install §1 | `614660224842` | install |  | 자동 | [install.md](Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 5 |
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](Guide/install.md) | 1.3 PowerShell 버전 주의 | 1 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 1 |
-| install §3 | `927160511843` | install |  | 자동 | [install.md](Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 7 |
+| install §3 | `927160511843` | install |  | 자동 | [install.md](Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 8 |
 | install §4.2 | `434246425512` | install |  | 자동 | [install.md](Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 3 |
 | interfaces_2026-11-06 | `178715765211` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/040_documentation_system/interfaces_2026-11-06.md) | (파일) | 1 |
 | interfaces_2026-11-06 | `304801288591` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/050_tag_tool/interfaces_2026-11-06.md) | (파일) | 2 |
@@ -3498,7 +3503,7 @@ tag: t299259570106
 | work_plan | `946712176509` |  |  | 수동 | [work_plan.md](Works/tag_directive_scope_rule/work_plan.md) | (파일) | 3 |
 | work_plan | `947814046216` |  |  | 수동 | [work_plan.md](Works/warning_stock_cleanup/work_plan.md) | (파일) | 2 |
 | work_plan | `955849238197` |  |  | 수동 | [work_plan.md](Works/tag_cross_repo_reference/work_plan.md) | (파일) | 6 |
-| work_plan | `956446864673` |  |  | 수동 | [work_plan.md](Works/repo_session_plugin_scope/work_plan.md) | (파일) | 8 |
+| work_plan | `956446864673` |  |  | 수동 | [work_plan.md](Works/repo_session_plugin_scope/work_plan.md) | (파일) | 9 |
 | work_plan | `960048721898` |  |  | 수동 | [work_plan.md](Works/alias_length_cap/work_plan.md) | (파일) | 2 |
 | work_plan | `960102915022` |  |  | 수동 | [work_plan.md](Works/skill_spec_retrofit/work_plan.md) | (파일) | 1 |
 | work_plan | `960195363484` |  |  | 수동 | [work_plan.md](Works/mapping_table_parse/work_plan.md) | (파일) | 3 |

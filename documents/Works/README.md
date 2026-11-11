@@ -518,6 +518,7 @@ tag: t489237488650
 | `source_ref_guard` | [소스에는 마커를 쓰지 않기로 했다](source_ref_guard/walkthrough.md)<!--r867568268881--> | 2026-08-22 |
 | `source_ref_keys` | [소스 주석의 절 참조를 숨은번호로 지키게 한다 — 결과](source_ref_keys/walkthrough.md)<!--r852298860367--> | 2026-09-14 |
 | `source_ref_keys_migration` | [소스 주석에 쌓인 절 참조에 숨은번호를 붙인다 — 결과](source_ref_keys_migration/walkthrough.md)<!--r450333885865--> | 2026-09-14 |
+| `spec_check_table_stale_rows` | [규격 검사 표의 낡은 행](spec_check_table_stale_rows/walkthrough.md)<!--r136024624962--> | 2026-11-11 |
 | `spec_lag_in_code` | [규격 뒤에 기계가 안 따라온 자리 둘](spec_lag_in_code/walkthrough.md)<!--r802693320816--> | 2026-08-26 |
 | `spec_ref_drift_repair` | [규격 문서 안에서 흘러간 가리킴을 되돌린다](spec_ref_drift_repair/walkthrough.md)<!--r844627562513--> | 2026-09-19 |
 | `spec_repo_link` | [규격 저장소를 «링크로» 잇는다](spec_repo_link/walkthrough.md)<!--r623790629797--> | 2026-09-08 |

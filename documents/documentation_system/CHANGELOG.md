@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-08
+updated: 2026-11-11
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-11 | `v8.288` | [표면 물음에서 규범 문장을 뺐다 · 검토자를 Gemini 4 Argon 으로 · 검사 표의 낡은 행](Changelog/change_log_2026-11-11_v8.288_surface_refit_check_rows.md)<!--r239262646830--> | skill 셋(`doc-ocd` · `doc-syrs` · `doc-sdd`)의 표면 물음 `C1` · `C2` 와 «쓰지 않는 것» 절 · 검사 목록 열 행([검사목록]<!--r111260224460-->) · `050_format.md` 한 줄 · 시험 `IT-31` · 검토자 설정(장치별) |
 | 2026-11-08 | `v8.287` | [박제 지도를 가리키는 살아 있는 참조 · 검사 D60 · «서술 지도» 행의 «없다»](Changelog/change_log_2026-11-08_v8.287_code_map_refs.md)<!--r279018692295--> | 검사 목록 한 행([검사목록]<!--r111260224460-->) · [박제지도]<!--r519830492315--> 참조 규칙 두 행 · 용어 두 행 · 도구 `check_docs.py`(`D60` · 코드 표) |
 | 2026-11-07 | `v8.286` | [아직 밟지 않은 판의 검사는 실패로 세지 않는다 · 판을 밟는 차례](Changelog/change_log_2026-11-07_v8.286_edition_filter.md)<!--r753664478816--> | [판올림판정]<!--r822839541044--> 한 문장 · 용어 한 행 · `doc-edition` 4 · 7 · 10.1 절 · 도구 `check_all.py` · `check_docs.py` · `edition_step.py` · hook |
 | 2026-11-07 | `v8.285` | [신선도 해시가 줄끝을 접는다 · 기준선을 옮기는 옵션 · 고아 키를 걷는다](Changelog/change_log_2026-11-07_v8.285_staleness_eol_fold.md)<!--r163518685566--> | [신선도]<!--r877926471159--> 표 두 행 · 문장 하나 · 명령 한 줄 · 도구 `check_doc_staleness.py` |

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-10
+updated: 2026-11-11
 status: reviewed
 tag: t733520554416
 source: [scripts/check_docs.py, scripts/gen_traceability.py]
@@ -18,7 +18,7 @@ source: [scripts/check_docs.py, scripts/gen_traceability.py]
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳** · 🟢 **되고 있음** — 상태 표시 전용
 
-> **`§8` 은 재사용하지 않는다** — helper 가 하루 쓰고 `§helper` 로 옮겨 간 번호다(2026-08-09). `§9` 는 회귀 시험이다.
+> `§8` 을 다시 쓰지 않는 것은 [SDD_RM §7]<!--r765196615220--> 이 갖는다. `§9` 는 회귀 시험이다.
 
 ---
 
@@ -137,7 +137,7 @@ test.implements → Implementation/<Unit>/<Feature>
 | 본문 | **시험 항목 행**의 「요구」 칸 |
 
 **둘을 합집합으로 본다.** 한쪽에만 적힌 것도 «시험이 주장한 것» 이기 때문이다 —
-실제로 어긋남의 첫 사례가 **그 둘이 갈린 것**이었다(박제 지도 [SDD_RM §10.4]<!--r763078541426-->).
+실제로 어긋남의 첫 사례가 **그 둘이 갈린 것**이었다([박제 지도](../../Analysis/code_map/020_rule_monitoring/relation_2026-11-10.md)<!--r430338643583-->).
 
 > **여러 줄에 걸친 목록을 «이어 붙여» 읽는다.** frontmatter 파서는 「한 줄 = 한 값」이라
 > 목록이 접히면 **뒷줄을 잃는다**(추정). 목록을 보는 검사는 전용 helper 를 쓴다.

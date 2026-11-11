@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 50건 · 가장 오래된 것 151일** (기준일 2026-11-11)
+**미정 56건 · 가장 오래된 것 151일** (기준일 2026-11-11)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -36,6 +36,8 @@ source:
 | [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · 1.2 「검사기」와 「hook」은 마주 세울 수 없다 | 2026-08-02 | 101 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 도입 사다리 | 2026-08-02 | 101 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 이 층에만 있는 위험 — 대리 지표가 가장 얇다 | 2026-08-02 | 101 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 2.3 상태 검사기 — 경로마다 검사 «집합» 이 다르다 | 2026-08-03 | 100 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드 구조 — 진입점 하나, 실행 함수 둘 | 2026-08-03 | 100 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · «바뀐 줄» 만 보지 않는다 — 함수 문맥을 함께 읽는다 | 2026-08-03 | 100 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 무엇을 내주었나 — 「편집 직후」의 즉시성 | 2026-08-04 | 99 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 볼 것이 둘이다 — 본문과 `source:` | 2026-08-06 | 97 |
@@ -50,6 +52,7 @@ source:
 | [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 83 |
 | [090_tests.md](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> · 9.5 「조건이 성립하는가」 — fixture 를 쓰지 않는 축 | 2026-08-21 | 82 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · (1) 대상 — 시험 문서만 돈다 | 2026-08-21 | 82 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 공통 전처리 — 코드 펜스 마스크는 «한 벌» 이다 | 2026-08-22 | 81 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 넓힐 자리 | 2026-08-22 | 81 |
 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · DD-RM-19 | 2026-08-22 | 81 |
 | [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 80 |
@@ -58,11 +61,14 @@ source:
 | [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 77 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 재현성은 «항목» 에서만 선다 | 2026-08-28 | 75 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 재현성은 «항목» 에서만 선다 | 2026-08-28 | 75 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · `검사 D31` — 설계 지도에 없는 Unit (2026-08-29) | 2026-08-29 | 74 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 건너뛸 때는 «왜» 를 낸다 | 2026-08-29 | 74 |
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-08-29 | 74 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 끊김이 침묵하는 자리 | 2026-09-01 | 71 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 방향을 갈라 적는다 | 2026-09-01 | 71 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 무엇을 검사하는가 — 답변 한 턴의 «찾을 수 있음» | 2026-09-02 | 70 |
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-09-02 | 70 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-09-04 | 68 |
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 겹침 · 알림 · 등급 — 정본은 규격 | 2026-09-08 | 64 |
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.2 수단 셋 — 어디에 무엇을 쓰나 | 2026-09-08 | 64 |
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.4 검사 코드 배정 | 2026-09-08 | 64 |

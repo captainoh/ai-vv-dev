@@ -210,7 +210,7 @@ tag: t180225282494
 | [SR-64]<!--r640388215771--> Tag 판정의 범위 | `020_SDD_rule_monitoring` | **[§13.3](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r897430516228-->** | `검사 D15` — 닻이 사는 모든 자리 (2026-08-21) |
 | [SR-65]<!--r285730419664--> 닻을 못 거둘 때 | `020_SDD_rule_monitoring` | **[§13.4](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r352846170933-->** | `검사 D15` — 해소 판정을 유보한다 (2026-08-21) |
 | **요구 대응 없음 — 도구** | `020_SDD_rule_monitoring` | **§helper** | helper 도구 — 「고치는 쪽」. 목록은 §helper 이 갖는다 |
-| **요구 대응 없음 — 구성** | `020_SDD_rule_monitoring` | **[§12](SDD/020_SDD_rule_monitoring.md)<!--r554792231098-->** | Feature 일곱 · 옛 Phase 이관표 (2026-08-18 신설) |
+| **요구 대응 없음 — 구성** | `020_SDD_rule_monitoring` | **[§12](SDD/020_SDD_rule_monitoring.md)<!--r554792231098-->** | Feature · 옛 Phase 이관표 (2026-08-18 신설) |
 | [SR-01]<!--r510676956053--> 단일 원본 배포 | `010_SDD_deploy` | **[§3](SDD/010_SDD_deploy/030_deployer.md)<!--r662925089628-->**·**[§5](SDD/010_SDD_deploy/030_deployer.md)<!--r504749541962-->** | 배포의 규칙 · `install.ps1` |
 | [SR-02]<!--r606710443839--> 선언으로 배포 대상 정의 | `010_SDD_deploy` | **[§4](SDD/010_SDD_deploy/030_deployer.md)<!--r471504244070-->** | 타입형 `manifest.yaml` |
 | [SR-03]<!--r252337437180--> 남의 전역 설정을 깨지 않는다 | `010_SDD_deploy` | **[§13.4](SDD/010_SDD_deploy/130_applicator.md)<!--r949639983795-->**·**[§13.4.1](SDD/010_SDD_deploy/130_applicator.md)<!--r739298124456-->** | merge-block 마커 2종 · 마커 밖은 바이트 그대로 |

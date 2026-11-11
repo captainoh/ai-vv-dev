@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-10
+updated: 2026-11-11
 status: reviewed
 tag: t214130400267
 source:
@@ -636,7 +636,7 @@ hook 은 실패를 세는 자리가 아니므로 [SR-189]<!--r928319159156--> �
 | 무엇 | 어디에 |
 |---|---|
 | **착수 시점**의 대안·판단 | [ADR-0007](../../Decisions/0007_rule_monitoring_kickoff.md)<!--r878035809022--> — 2026-08-06 에 계획서 §3 에서 옮겼다 |
-| 언제 무엇을 했나 | [감시 층 설계](../020_SDD_rule_monitoring.md)<!--r141733652089--> |
+| 언제 무엇을 했나 | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> |
 | 측정 원본 | [answer_format_readability](../../Analysis/answer_format_readability.md)<!--r480605756650--> |
 | 검사 코드별 규격 | [문서 관리 체계](../../documentation_system/README.md)<!--r788597774391--> [체계 §5.6]<!--r111260224460--> |
 

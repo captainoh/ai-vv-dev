@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 56건 · 가장 오래된 것 151일** (기준일 2026-11-11)
+**미정 59건 · 가장 오래된 것 151일** (기준일 2026-11-11)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -44,6 +44,8 @@ source:
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다 | 2026-08-07 | 96 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 96 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 96 |
+| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 3. 설계 간 접점 | 2026-08-09 | 94 |
+| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 4. 분할된 설계 | 2026-08-09 | 94 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 동작 — 껍데기가 경로를 뽑아 상태 검사기에 넘긴다 | 2026-08-14 | 89 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 착수 동기는 이었고 이행 요구는 다 | 2026-08-14 | 89 |
 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 «않는다» — 목록만 띄운다 | 2026-08-14 | 89 |
@@ -55,6 +57,7 @@ source:
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 공통 전처리 — 코드 펜스 마스크는 «한 벌» 이다 | 2026-08-22 | 81 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 넓힐 자리 | 2026-08-22 | 81 |
 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · DD-RM-19 | 2026-08-22 | 81 |
+| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 2. 어느 설계가 어느 요구를 받나 — **여기가 세지 않는다** | 2026-08-23 | 80 |
 | [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 80 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 무엇을 넘기나 — 증분 | 2026-08-25 | 78 |
 | [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 77 |

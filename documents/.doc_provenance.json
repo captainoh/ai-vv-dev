@@ -209,19 +209,6 @@
     "directives/common.md": "1ad327847914a6419f1c828425ca96c0c5c32b72063882778ee55f78abfdddb1",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
-  "documents/SDD/000_SDD_ai_agent_skills.md": {
-    "documents/SDD/010_SDD_deploy.md": "0f23154a9f49221dd893e650efc45b45fea24172cb260844419958b23bbb510e",
-    "documents/SDD/020_SDD_rule_monitoring.md": "ac74e128d9ba90e36cd898ee4ed3d2d6f7fa3c2b596d2a4f3a06d515b94ea8b1",
-    "documents/SDD/030_SDD_skills.md": "b630eb538c314c40c88b274bbee9ae66a6594e7fb79cd2aab70cb8ad2ee37c84",
-    "documents/SDD/040_SDD_documentation_system.md": "475bb441648476b36671c4ed102b99d2a099cbc4caae4bd3335a67fa47a5c613",
-    "documents/SDD/050_SDD_tag_tool.md": "cd0c62a00f7ec99e02fb4e26629df10390f27dcbe99fcc55653616610b55a595",
-    "documents/SyRS/000_SyRS_ai_agent_skills.md": "1e7e7b611d413b4d82fce34a506c76097e69d1448811cff772634215bae1e89a",
-    "documents/SDD/010_SDD_deploy/": "d6a2fafb5a74b1140b58ea33fd859a26358e9a324afe402df18b5a0ec7120d1a",
-    "documents/SDD/020_SDD_rule_monitoring/": "ee8d2de4865eaaed670d2c4045b831b97dc65a8f0a5d801e058ee58f0618edd3",
-    "documents/SDD/040_SDD_documentation_system/": "9dc245e71cd2e4ed4a74a65d7245f10233a1c6f5dd0c94a3d578502fadc884fe",
-    "documents/SDD/050_SDD_tag_tool/": "d099844bfade0965c1970186a1d9495e6ae27819102a2a926b05b4105856b151",
-    "documents/SyRS/000_SyRS_ai_agent_skills/": "cc3c605fca658f9e8d8250cc7c1d0b7a44de5d8d2d97ed7c1a16995ec67ccb2c"
-  },
   "documents/SDD/020_SDD_rule_monitoring/020_overview.md": {
     "hooks/doc_check_notice.py": "fce3e6767bcf4748b2a2c451daa9f88b8f29fb7d36a48aba311768572dc3bd43",
     "hooks/harness.py": "06147b659aea11aadd0223ebf164e29a3711024bac5f779b718d8e94e83fb66c",
@@ -467,7 +454,7 @@
     "install/install.sh": "6854af84e639e4b7058918a15c049f496301ae88500f214697ced03ed44767a1"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "f5cbe739b668c0b66460ed523bf901d07f27dc25f7d6cdfadb7ab5531cacfa66"
+    "documents/SDD/": "9ea5a0f4b9a6f87cd26526e43f5bd34764d2c7f87fa64ec1369e01eab358365a"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",

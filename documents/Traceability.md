@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 45 | 45 | 0 |
-| SyRS | 190 | 189 | 1 |
-| SDD | 136 | 136 | 0 |
+| SyRS | 190 | 190 | 0 |
+| SDD | 137 | 137 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 39 | — | — |
 
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-196` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -313,6 +312,7 @@ tag: t180225282494
 | [SR-193]<!--r999064840503--> 들이는 안내가 켤 범위를 고르게 한다 | `010_SDD_deploy` | **[§13.8](SDD/010_SDD_deploy/130_applicator.md)<!--r106299657131-->** | 들이는 안내의 범위 고르기 |
 | [SR-194]<!--r990920398393--> 체계 밖에서는 감시가 아무것도 안 남긴다 | `020_SDD_rule_monitoring` | **[§3.15](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r529845604762-->** | hook 의 루트 문턱 |
 | [SR-195]<!--r995569114970--> 꺼진 꾸러미가 드러난다 | `020_SDD_rule_monitoring` | **[§3.15.1](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r701609159687-->** | 검사 묶음의 켜짐 단계 |
+| [SR-196]<!--r448373063024--> 표준 입력 python 명령은 돌기 전에 막힌다 | `020_SDD_rule_monitoring` | **[§3.16](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r883654895328-->** | 셸 명령 앞의 실행 안전 장치 `H12` |
 | [SR-44]<!--r587004512699--> 검토는 그 작업 안에서 | `030_SDD_skills` | **[§5.5.10](SDD/030_SDD_skills.md)<!--r341076145645-->** | 표면 검토를 누가 맡나 — 꾸러미가 켜졌나로 가른다 |
 | [SR-122]<!--r747599549951--> 정의처의 닻을 알린다 · [SR-123]<!--r886363611705--> 인용의 참조 Tag 를 알린다 | `020_SDD_rule_monitoring` | **[§13.13](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r104840435013-->** | `DD-RM-54` |
 | [SR-100]<!--r405296724713--> 링크로 이어 쓴다 · [SR-101]<!--r158422894425--> 끊어짐을 가려 알린다 · [SR-103]<!--r438116348378--> 만드는 수단 | `020_SDD_rule_monitoring` | **[§15](SDD/020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865-->** | `DD-RM-32`·`DD-RM-33`·`DD-RM-34` |
@@ -391,6 +391,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-12 (2차)** — **§4.2 에 [SR-196]<!--r448373063024--> → 감시 설계 §3.16([DD-RM-70]<!--r883654895328-->) 한 행을 이었다** — 경위: [hooks Phase 165](Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945-->
 
 - **2026-11-12** — **§4.1 에 [OC-0045]<!--r890061885889--> 를 세우고 [SR-196]<!--r448373063024--> 을 이었다** — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는 운용이 낳은 요구다. 경위: [hooks Phase 165](Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945-->
 

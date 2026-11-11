@@ -1,6 +1,6 @@
 ---
 type: metrics
-updated: 2026-11-11
+updated: 2026-11-12
 status: reviewed
 tag: t936065561637
 generated_by: scripts/gen_undecided.py
@@ -26,69 +26,70 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 59건 · 가장 오래된 것 151일** (기준일 2026-11-11)
+**미정 60건 · 가장 오래된 것 152일** (기준일 2026-11-12)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
-| [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 151 |
-| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · DD-RM-07 | 2026-07-31 | 103 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 자기 참조 규칙은 만들 수 없다 | 2026-08-01 | 102 |
-| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · 1.2 「검사기」와 「hook」은 마주 세울 수 없다 | 2026-08-02 | 101 |
-| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 도입 사다리 | 2026-08-02 | 101 |
-| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 이 층에만 있는 위험 — 대리 지표가 가장 얇다 | 2026-08-02 | 101 |
-| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 2.3 상태 검사기 — 경로마다 검사 «집합» 이 다르다 | 2026-08-03 | 100 |
-| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드 구조 — 진입점 하나, 실행 함수 둘 | 2026-08-03 | 100 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · «바뀐 줄» 만 보지 않는다 — 함수 문맥을 함께 읽는다 | 2026-08-03 | 100 |
-| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 무엇을 내주었나 — 「편집 직후」의 즉시성 | 2026-08-04 | 99 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 볼 것이 둘이다 — 본문과 `source:` | 2026-08-06 | 97 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다 | 2026-08-07 | 96 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 96 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 96 |
-| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 3. 설계 간 접점 | 2026-08-09 | 94 |
-| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 4. 분할된 설계 | 2026-08-09 | 94 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 동작 — 껍데기가 경로를 뽑아 상태 검사기에 넘긴다 | 2026-08-14 | 89 |
-| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 착수 동기는 이었고 이행 요구는 다 | 2026-08-14 | 89 |
-| [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 «않는다» — 목록만 띄운다 | 2026-08-14 | 89 |
-| [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 않는다 — 조건을 제시한다 | 2026-08-14 | 89 |
-| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 그러면 누가 보는가 — 기록으로 남긴다 (`--log`) | 2026-08-15 | 88 |
-| [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 83 |
-| [090_tests.md](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> · 9.5 「조건이 성립하는가」 — fixture 를 쓰지 않는 축 | 2026-08-21 | 82 |
-| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · (1) 대상 — 시험 문서만 돈다 | 2026-08-21 | 82 |
-| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 공통 전처리 — 코드 펜스 마스크는 «한 벌» 이다 | 2026-08-22 | 81 |
-| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 넓힐 자리 | 2026-08-22 | 81 |
-| [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · DD-RM-19 | 2026-08-22 | 81 |
-| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 2. 어느 설계가 어느 요구를 받나 — **여기가 세지 않는다** | 2026-08-23 | 80 |
-| [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 80 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 무엇을 넘기나 — 증분 | 2026-08-25 | 78 |
-| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 77 |
-| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 77 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 재현성은 «항목» 에서만 선다 | 2026-08-28 | 75 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 재현성은 «항목» 에서만 선다 | 2026-08-28 | 75 |
-| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · `검사 D31` — 설계 지도에 없는 Unit (2026-08-29) | 2026-08-29 | 74 |
-| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 건너뛸 때는 «왜» 를 낸다 | 2026-08-29 | 74 |
-| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-08-29 | 74 |
-| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 끊김이 침묵하는 자리 | 2026-09-01 | 71 |
-| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 방향을 갈라 적는다 | 2026-09-01 | 71 |
-| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 무엇을 검사하는가 — 답변 한 턴의 «찾을 수 있음» | 2026-09-02 | 70 |
-| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-09-02 | 70 |
-| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-09-04 | 68 |
-| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 겹침 · 알림 · 등급 — 정본은 규격 | 2026-09-08 | 64 |
-| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.2 수단 셋 — 어디에 무엇을 쓰나 | 2026-09-08 | 64 |
-| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.4 검사 코드 배정 | 2026-09-08 | 64 |
-| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.6 열어 둔 갈래 — `SYNC_DIRS` 확장 | 2026-09-08 | 64 |
-| [110_eol.md](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r684830691607--> · 축이 «언어» 를 못 건넜다 (2026-09-09 · `Q-233`) | 2026-09-09 | 63 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판 올림 환기를 여기 얹는다 () | 2026-09-10 | 62 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 도달 — `hook H2` 의 «마감 환기» 가 나른다(2026-11-08 코드 · 미정 · `SDD` §3.7.1) | 2026-09-10 | 62 |
-| [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-44 | 2026-09-11 | 61 |
-| [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 59 |
-| [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 59 |
-| [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r156369407223--> · 20.8 여기서 정하지 않는 것 | 2026-09-14 | 58 |
-| [090_tests.md](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> · 9.1 무엇을 시험하나 — 경계 | 2026-09-15 | 57 |
-| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.4 여기서 «재지 않는» 것 | 2026-09-17 | 55 |
-| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.5 여기서 정하지 않는 것 | 2026-09-17 | 55 |
-| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · DD-RM-57 | 2026-09-17 | 55 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판정 단위는 «바뀐 파일» 이다 | 2026-10-15 | 27 |
-| [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 16 |
+| [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 152 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · DD-RM-07 | 2026-07-31 | 104 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 자기 참조 규칙은 만들 수 없다 | 2026-08-01 | 103 |
+| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · 1.2 「검사기」와 「hook」은 마주 세울 수 없다 | 2026-08-02 | 102 |
+| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 도입 사다리 | 2026-08-02 | 102 |
+| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 이 층에만 있는 위험 — 대리 지표가 가장 얇다 | 2026-08-02 | 102 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 2.3 상태 검사기 — 경로마다 검사 «집합» 이 다르다 | 2026-08-03 | 101 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드 구조 — 진입점 하나, 실행 함수 둘 | 2026-08-03 | 101 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · «바뀐 줄» 만 보지 않는다 — 함수 문맥을 함께 읽는다 | 2026-08-03 | 101 |
+| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 무엇을 내주었나 — 「편집 직후」의 즉시성 | 2026-08-04 | 100 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 볼 것이 둘이다 — 본문과 `source:` | 2026-08-06 | 98 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 다층 문서를 규칙으로 덮을 때 — 진입점을 «형제 자리» 에 둔다 | 2026-08-07 | 97 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 97 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 97 |
+| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 3. 설계 간 접점 | 2026-08-09 | 95 |
+| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 4. 분할된 설계 | 2026-08-09 | 95 |
+| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 동작 — 껍데기가 경로를 뽑아 상태 검사기에 넘긴다 | 2026-08-14 | 90 |
+| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 착수 동기는 이었고 이행 요구는 다 | 2026-08-14 | 90 |
+| [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 «않는다» — 목록만 띄운다 | 2026-08-14 | 90 |
+| [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 않는다 — 조건을 제시한다 | 2026-08-14 | 90 |
+| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 그러면 누가 보는가 — 기록으로 남긴다 (`--log`) | 2026-08-15 | 89 |
+| [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 84 |
+| [090_tests.md](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> · 9.5 「조건이 성립하는가」 — fixture 를 쓰지 않는 축 | 2026-08-21 | 83 |
+| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · (1) 대상 — 시험 문서만 돈다 | 2026-08-21 | 83 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 공통 전처리 — 코드 펜스 마스크는 «한 벌» 이다 | 2026-08-22 | 82 |
+| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 넓힐 자리 | 2026-08-22 | 82 |
+| [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · DD-RM-19 | 2026-08-22 | 82 |
+| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 2. 어느 설계가 어느 요구를 받나 — **여기가 세지 않는다** | 2026-08-23 | 81 |
+| [010_core.md](SDD/050_SDD_tag_tool/010_core.md)<!--r301317863211--> · 별명 생성 | 2026-08-23 | 81 |
+| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 무엇을 넘기나 — 증분 | 2026-08-25 | 79 |
+| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 78 |
+| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-08-26 | 78 |
+| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 재현성은 «항목» 에서만 선다 | 2026-08-28 | 76 |
+| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 재현성은 «항목» 에서만 선다 | 2026-08-28 | 76 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · `검사 D31` — 설계 지도에 없는 Unit (2026-08-29) | 2026-08-29 | 75 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 건너뛸 때는 «왜» 를 낸다 | 2026-08-29 | 75 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-08-29 | 75 |
+| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 끊김이 침묵하는 자리 | 2026-09-01 | 72 |
+| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 방향을 갈라 적는다 | 2026-09-01 | 72 |
+| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 무엇을 검사하는가 — 답변 한 턴의 «찾을 수 있음» | 2026-09-02 | 71 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 범위 — 경계는 «같은 파일» 이다 (2026-09-02 정정) | 2026-09-02 | 71 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-09-04 | 69 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 겹침 · 알림 · 등급 — 정본은 규격 | 2026-09-08 | 65 |
+| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.2 수단 셋 — 어디에 무엇을 쓰나 | 2026-09-08 | 65 |
+| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.4 검사 코드 배정 | 2026-09-08 | 65 |
+| [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.6 열어 둔 갈래 — `SYNC_DIRS` 확장 | 2026-09-08 | 65 |
+| [110_eol.md](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r684830691607--> · 축이 «언어» 를 못 건넜다 (2026-09-09 · `Q-233`) | 2026-09-09 | 64 |
+| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판 올림 환기를 여기 얹는다 () | 2026-09-10 | 63 |
+| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 도달 — `hook H2` 의 «마감 환기» 가 나른다(2026-11-08 코드 · 미정 · `SDD` §3.7.1) | 2026-09-10 | 63 |
+| [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-44 | 2026-09-11 | 62 |
+| [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 60 |
+| [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 60 |
+| [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r156369407223--> · 20.8 여기서 정하지 않는 것 | 2026-09-14 | 59 |
+| [090_tests.md](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> · 9.1 무엇을 시험하나 — 경계 | 2026-09-15 | 58 |
+| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.4 여기서 «재지 않는» 것 | 2026-09-17 | 56 |
+| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.5 여기서 정하지 않는 것 | 2026-09-17 | 56 |
+| [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · DD-RM-57 | 2026-09-17 | 56 |
+| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판정 단위는 «바뀐 파일» 이다 | 2026-10-15 | 28 |
+| [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 17 |
+| [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> · 다른 harness | 2026-11-12 | 0 |
 
 ## 용어 요약표
 

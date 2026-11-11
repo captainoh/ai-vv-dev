@@ -3,14 +3,15 @@ type: feature_plan
 updated: 2026-11-12
 status: draft
 tag: t281039382772
-implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
   - documents/SDD/020_SDD_rule_monitoring/034_hook_session.md
+  - documents/SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md
 ---
 
-# hook 층 — `H1`~`H11` — 계획
+# hook 층 — `H1`~`H12` — 계획
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -239,6 +240,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-12 (3차)** — [Phase 165](feature_task/phase_165.md)<!--r809191628945--> 가 [DD-RM-70]<!--r883654895328-->(`hook H12` · 셸 명령 앞의 실행 안전 장치)을 받는다 — `implements` · `source` · 제목의 hook 범위를 맞췄다 · 코드는 구현 걸음 (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-11-12 (2차)** — [Phase 165](feature_task/phase_165.md)<!--r809191628945--> `SyRS` 층 — [SR-196]<!--r448373063024--> 을 세웠다(표준 입력 python 명령은 돌기 전에 막힌다) · 설계 항목은 다음 층 (Claude Opus 5.5 · 작업자 AI 세션)
 

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-11
+updated: 2026-11-12
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -13,7 +13,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-60, SR-118, SR-119, SR-122, SR-123, SR-125, SR-131,
              SR-140, SR-141,
              SR-154, SR-155, SR-156, SR-159, SR-163, SR-188, SR-189,
-             SR-190, SR-191, SR-194, SR-195]
+             SR-190, SR-191, SR-194, SR-195, SR-196]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -56,6 +56,7 @@ documents/SDD/
     ├─ 032_hook_answer.md    §3.2            hook H5 — 답변 검사기
     ├─ 033_hook_code.md      §3.3·§3.4·§3.8·§3.9·§3.10·§3.13·§3.14 hook H3·H7·H8·H9·H11 — Stop 시점의 판정
     ├─ 034_hook_session.md   §3.5 · §3.6     hook H4 · H1 — 세션 종료와 시작
+    ├─ 035_hook_exec_guard.md §3.16          hook H12 — 셸 명령이 돌기 전에 막는 실행 안전 장치
     ├─ 040_relation.md       §4              관계 검사기 — 변경 계약 · 신선도
     ├─ 050_thresholds.md     §5 · §6         임계값 · 경고 기준선 · 여기 없는 것
     ├─ 060_helper.md         §helper         helper 도구 — 고치는 쪽 (감시의 짝)
@@ -89,6 +90,7 @@ documents/SDD/
 | §3.2 | `hook H5` — 답변 가독성 | [032_hook_answer](020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> |
 | §3.3·§3.4·§3.8·§3.9·§3.10·§3.13·§3.14 | `hook H3`·`H7`·`H8`·`H9`·`H11` — `Stop` 시점의 판정 · **저장소 단위 검사**(`H9`) · **닫힌 시점 등재**(`H11`) · 어느 저장소를 보나 | [033_hook_code](020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> |
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [034_hook_session](020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> |
+| §3.16 | `hook H12` — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는다 · 감시가 아닌 실행 안전 장치 · 표지 문 밖 | [035_hook_exec_guard](020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> |
 | §4 | 변경 계약 · 신선도 추적 · **판 올림 환기**([DD-RM-38]<!--r983605047019-->) · 나뉜 문서의 옆 폴더([DD-RM-64]<!--r206470931883-->) | [040_relation](020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> |
 | §5·§6 | 임계값 · 경고 기준선 · 밀린 판 · **판 거름**([DD-RM-65]<!--r731524318750-->) · 만들지 않은 것 | [050_thresholds](020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> |
 | §helper | **helper 도구** — 요구인가 helper 인가 · 승격 · 공통 층 조건 | [060_helper](020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> |
@@ -134,7 +136,7 @@ documents/SDD/
 
 | Feature | 무엇 | 옛 Phase |
 |---|---|---|
-| [`hooks`](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093--> | `H1`~`H11`(`H10` 은 `surface_checker`) | 1·2·4·16·19·28·30·33·36·37·40·42 |
+| [`hooks`](../Implementation/rule_monitoring/hooks/feature_task.md)<!--r680742804093--> | `H1`~`H12`(`H10` 은 `surface_checker`) | 1·2·4·16·19·28·30·33·36·37·40·42 |
 | [`doc_checker`](../Implementation/rule_monitoring/doc_checker/feature_task.md)<!--r344324237103--> | `check_docs.py` | 6·13·38·43 |
 | [`relation_checkers`](../Implementation/rule_monitoring/relation_checkers/feature_task.md)<!--r766860068899--> | 변경 계약 · 신선도 | 10·12·14·20·21·22·27 |
 | [`answer_checker`](../Implementation/rule_monitoring/answer_checker/feature_task.md)<!--r717772834647--> | `check_answer.py` | 5·7·8 |

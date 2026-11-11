@@ -34,8 +34,8 @@
     "local.config.example.yaml": "42c0e257043e943644dbd693327e459cb9c3081d44b10c4721af0afb09804e42"
   },
   "documents/Guide/invocation_map.md": {
-    "documents/OCD/000_OCD_ai_agent_skills.md": "35bbce5b9610931da5f7b2ea12ae253146d8dc5538815de6be42ec587abd76d9",
-    "documents/Traceability.md": "c44c5a6379b48731d057b3b4429978ae9114ef153d5d928747773f04026e8c2f",
+    "documents/OCD/000_OCD_ai_agent_skills.md": "989f6f7ff37fc29ce110f7a2897d2150e851203319cf1f719f2f9405b9ca45dd",
+    "documents/Traceability.md": "35f4814bfd7b2bda837005730c0441c9568e34b0379507981dd0fbcb1f08da11",
     "hooks/hooks.json": "266965507ef7ee52d1a67c59beed72d45f133aa33c7d6cce0e4190551c4657e3",
     "scripts/check_all.py": "c244ed93bd1578cc57375425122dc829a24e9689416e0ec90afc027d5380343e",
     "scripts/edition_step.py": "4fc909e60de40cf5ba6803d0f566decf6ee7a6f85039cbaa227fafc7a7a5ca7c",

@@ -2704,7 +2704,7 @@ tag: t299259570106
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
 | subtree_split_death_2026-11-06 | `835895093201` |  |  | 수동 | [subtree_split_death_2026-11-06.md](Analysis/subtree_split_death_2026-11-06.md) | (파일) | 2 |
 | support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](Guide/support_and_limits.md) | (파일) | 10 |
-| surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](Analysis/surface_answer_recheck.md) | (파일) | 1 |
+| surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](Analysis/surface_answer_recheck.md) | (파일) | 2 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
 | surface_model_38_comparison | `614820397551` |  |  | 수동 | [surface_model_38_comparison.md](Analysis/surface_model_38_comparison.md) | (파일) | 6 |
@@ -3498,7 +3498,7 @@ tag: t299259570106
 | work_plan | `980524000560` |  |  | 수동 | [work_plan.md](Works/e3_outside_root_note/work_plan.md) | (파일) | 2 |
 | work_plan | `980864089618` |  |  | 수동 | [work_plan.md](Works/phase_number_issue/work_plan.md) | (파일) | 7 |
 | work_plan | `981320674449` |  |  | 수동 | [work_plan.md](Works/recall_gaps/work_plan.md) | (파일) | 2 |
-| work_plan | `985223781830` |  |  | 수동 | [work_plan.md](Works/surface_review_refit/work_plan.md) | (파일) | 1 |
+| work_plan | `985223781830` |  |  | 수동 | [work_plan.md](Works/surface_review_refit/work_plan.md) | (파일) | 2 |
 | work_plan | `985975293337` |  |  | 수동 | [work_plan.md](Works/doc_eol_check/work_plan.md) | (파일) | 5 |
 | work_plan | `987463404563` |  |  | 수동 | [work_plan.md](Works/task_item_length_metric/work_plan.md) | (파일) | 6 |
 | work_plan | `988204365348` |  |  | 수동 | [work_plan.md](Works/edition_table_backfill/work_plan.md) | (파일) | 2 |

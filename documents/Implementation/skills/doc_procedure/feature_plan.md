@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-08
+updated: 2026-11-11
 status: draft
 tag: t682138365086
 source:
@@ -165,6 +165,10 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-11** — `doc-ocd` · `doc-syrs` · `doc-sdd` 의 표면 물음 `C2` 끝에 «규칙을 말하는 문장은 대상 밖» 을, 같은 skill 의 «쓰지 않는 것» 절 표에 «규칙을 말한다 → 낡지 않는다» 한 행을 더했다(한쪽만 고치면 갈라진다 — 340차와 같다).
+  `doc-sdd` `C1` 에 «짝 Unit» 칸(`Q-367`)과 «이름으로 부른 것은 섞임이 아니다» · `doc-ocd` `C1` 에 «이름으로 부른 것» 을 더했다.
+  근거는 재측정 [surface_answer_recheck](../../../Analysis/surface_answer_recheck.md)<!--r977367766052--> — 오탐 12 의 과반이 규범 문장이었다. 경위는 [`surface_review_refit`](../../../Works/surface_review_refit/work_plan.md)<!--r985223781830-->. Phase 를 열지 않았다 — 그 작업이 `Works` 다(Claude Opus 5.5).
 
 - **2026-11-08 (2차)** — [Phase 246](feature_task/phase_246.md)<!--r397305279791--> 을 열고 닫았다 — `doc-coordinate` 함정 24(사람이 작업자 창에서 직접 연 턴의 끝 알림이 조정자 AI 세션을 깨우지 않았다 · 지시서에 «끝나면 `SendMessage` 로 보고»). 설계 항목을 이행하지 않는다 — `implements` 그대로 · 판 올리지 않음(Claude Opus 5.5).
 

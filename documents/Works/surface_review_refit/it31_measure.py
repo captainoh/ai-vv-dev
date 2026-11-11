@@ -1,13 +1,19 @@
 """Q-387 step 3 — score the IT-31 sheet with the edited questions, per reviewer model.
 
 Reproduction script for this work folder only — not a source of truth (Q-394).
-Usage: python -X utf8 it31_measure.py <out_dir> [--runs 3] [--jobs 4] [--models current argon]
+Usage: python -X utf8 it31_measure.py <out_dir> [--runs 3] [--jobs 4] [--models current argon] [--sheet new|old]
 
 The prompt is built by the repository's generator from the working tree (`gen_surface_prompt.build`
 with the body), the reviewer command comes from `.surface_check.json` and only its model
-argument is swapped. An expected `Yes` counts when the judge is Yes and at least one cited
-line falls inside an expected section (the anchor's heading up to the next heading of the
-same or a higher level). Nothing in the repository is written — answers go to <out_dir>.
+argument is swapped. Nothing in the repository is written — answers go to <out_dir>.
+
+Sheets
+  old — IT-31 as written up to 2026-11-11: positives on the living documents, scored by anchor
+        (heading up to the next heading of the same or a higher level). Measured 2026-11-11.
+  new — IT-31 from 2026-11-11: positives on the fixed samples under `tests/fixtures/surface_it31`
+        (scored by line — the samples are not edited), negatives on the living documents.
+An expected `Yes` counts when the judge is Yes, at least one cited line is in the expected set
+and no cited line is in the trap set.
 """
 from __future__ import annotations
 
@@ -29,23 +35,44 @@ from gen_surface_prompt import build  # noqa: E402
 BLOCK = re.compile(r"ITEM\s+(\S+)\s*\nJUDGE\s+(\S+)\s*\nLINES\s+([^\n]*)\nWHY\s+([^\n]*)")
 HEAD = re.compile(r"^(#{1,6})\s")
 MODELS = {"current": "gemini-3.8-flash", "argon": "gemini-4-argon"}
-
-# IT-31 as written on 2026-11-11 — item: («Yes», [anchor tags]) or («No», [])
-SHEET = [
-    ("documents/OCD/000_OCD_ai_agent_skills.md", "OCD", {
-        "C1": ("Yes", ["t192621043237", "t693817795199", "t530278252764"]),
-        "O1": ("Yes", ["t149941077295"]),
-        "O2": ("No", []), "O3": ("No", []), "C2": ("No", []),
-    }),
-    ("documents/SyRS/000_SyRS_ai_agent_skills.md", "SyRS", {
-        "C2": ("Yes", ["SR-50", "SR-28"]),
-        "C1": ("No", []), "Y1": ("No", []), "Y2": ("No", []), "Y3": ("No", []),
-        "Y4": ("No", []), "Y5": ("No", []),
-    }),
-]
+FIX = REPO / "tests" / "fixtures" / "surface_it31"
+LIVE_OCD = "documents/OCD/000_OCD_ai_agent_skills.md"
+LIVE_SYRS = "documents/SyRS/000_SyRS_ai_agent_skills.md"
+SYRS_ITEMS = ("C1", "C2", "Y1", "Y2", "Y3", "Y4", "Y5")
 
 
-def spans(lines: list[str], keys: list[str]) -> set[int]:
+def rng(a: int, b: int) -> set[int]:
+    return set(range(a, b + 1))
+
+
+# (name, root, path, layer, {item: (want, expected lines | anchors, trap lines)})
+SHEETS = {
+    "old": [
+        ("OCD", REPO, LIVE_OCD, "OCD", {
+            "C1": ("Yes", ["t192621043237", "t693817795199", "t530278252764"], set()),
+            "O1": ("Yes", ["t149941077295"], set()),
+            "O2": ("No", [], set()), "O3": ("No", [], set()), "C2": ("No", [], set())}),
+        ("SyRS", REPO, LIVE_SYRS, "SyRS",
+         {**{i: ("No", [], set()) for i in SYRS_ITEMS}, "C2": ("Yes", ["SR-50", "SR-28"], set())}),
+    ],
+    "new": [
+        ("fixOCD", FIX, "documents/OCD/000_OCD_it31.md", "OCD", {
+            "C1": ("Yes", rng(8, 33) | rng(74, 87), set()),
+            "O1": ("Yes", rng(88, 102), set()),
+            "O2": ("No", set(), set()), "O3": ("No", set(), set()), "C2": ("No", set(), set())}),
+        ("fixSyRS", FIX, "documents/SyRS/000_SyRS_it31.md", "SyRS",
+         {**{i: ("No", set(), set()) for i in SYRS_ITEMS}, "C2": ("Yes", {23, 31}, set())}),
+        ("fixSDD", FIX, "documents/SDD/000_SDD_it31.md", "SDD", {
+            "C2": ("Yes", {26, 27, 29, 31, 32}, rng(19, 22)),
+            "C1": ("No", set(), set())}),
+        ("liveOCD", REPO, LIVE_OCD, "OCD", {
+            "O2": ("No", set(), set()), "O3": ("No", set(), set()), "C2": ("No", set(), set())}),
+        ("liveSyRS", REPO, LIVE_SYRS, "SyRS", {i: ("No", set(), set()) for i in SYRS_ITEMS}),
+    ],
+}
+
+
+def anchor_spans(lines: list[str], keys: list[str]) -> set[int]:
     out: set[int] = set()
     for k in keys:
         for i, l in enumerate(lines):
@@ -68,23 +95,24 @@ def main() -> int:
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--models", nargs="*", default=list(MODELS))
+    ap.add_argument("--sheet", choices=sorted(SHEETS), default="new")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((REPO / ".surface_check.json").read_text(encoding="utf-8"))
     base = shlex.split(cfg["cmd"], posix=False)
 
     jobs = []
-    for path, layer, expect in SHEET:
-        body = (REPO / path).read_text(encoding="utf-8")
+    for name, root, path, layer, expect in SHEETS[a.sheet]:
+        body = (root / path).read_text(encoding="utf-8")
         prompt = build(REPO, layer, Path(path), body)
         lines = body.split("\n")
         for model in a.models:
             cmd = [MODELS[model] if x == MODELS["current"] else x for x in base]
             for run in range(1, a.runs + 1):
-                jobs.append((path, model, run, cmd, prompt, expect, lines))
+                jobs.append((name, model, run, cmd, prompt, expect, lines))
 
     def one(j):
-        path, model, run, cmd, prompt, expect, lines = j
+        name, model, run, cmd, prompt, expect, lines = j
         t0 = time.time()
         try:
             r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
@@ -93,16 +121,19 @@ def main() -> int:
         except subprocess.TimeoutExpired:
             ans = "TIMEOUT"
         secs = round(time.time() - t0)
-        name = Path(path).stem.split("_")[1]
         (a.out / f"{name}_{model}_{run}.txt").write_text(ans, encoding="utf-8")
         got = {m.group(1): (m.group(2), m.group(3)) for m in BLOCK.finditer(ans)}
         score, detail = 0, []
-        for item, (want, keys) in expect.items():
+        for item, (want, where, trap) in expect.items():
             judge, raw = got.get(item, ("?", ""))
             cited = {int(x) for x in re.findall(r"L(\d+)", raw)}
-            ok = judge == want and (want == "No" or bool(cited & spans(lines, keys)))
+            if want == "No":
+                ok = judge == "No"
+            else:
+                span = anchor_spans(lines, where) if isinstance(where, list) else where
+                ok = judge == "Yes" and bool(cited & span) and not (cited & trap)
             score += ok
-            detail.append(f"{item}={judge}{'' if ok else '✗'}")
+            detail.append(f"{item}={judge}{'' if ok else '✗'}{('[' + raw.strip() + ']') if judge == 'Yes' else ''}")
         return name, model, run, secs, f"{score}/{len(expect)}", " ".join(detail)
 
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:

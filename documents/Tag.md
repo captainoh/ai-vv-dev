@@ -615,7 +615,7 @@ tag: t299259570106
 | Q-367 | `443653904916` | Q-367 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 18 |
 | Q-368 | `572030488985` | Q-368 |  | 수동 | [entry_2026-11-05_q368_sdd_pilot_feedback_round3.md](Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md) | (파일) | 10 |
 | Q-369 | `245150034536` | Q-369 |  | 수동 | [entry_2026-11-07_q369_surface_log_recheck.md](Project_Task/completed_661_690/entry_2026-11-07_q369_surface_log_recheck.md) | (파일) | 5 |
-| Q-370 | `483873995512` | Q-370 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 11 |
+| Q-370 | `483873995512` | Q-370 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 12 |
 | Q-371 | `547070973495` | Q-371 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-372 | `597504220190` | Q-372 |  | 수동 | [entry_2026-11-07_q372_undecided_host_run.md](Project_Task/completed_661_690/entry_2026-11-07_q372_undecided_host_run.md) | (파일) | 2 |
 | Q-373 | `339687450590` | Q-373 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
@@ -632,7 +632,7 @@ tag: t299259570106
 | Q-384 | `107785621233` | Q-384 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-385 | `342915576474` | Q-385 |  | 수동 | [entry_2026-11-08_q385_test_plan_sr99_sr68.md](Project_Task/completed_661_690/entry_2026-11-08_q385_test_plan_sr99_sr68.md) | (파일) | 2 |
 | Q-386 | `910908945013` | Q-386 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-387 | `831340130596` | Q-387 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 7 |
+| Q-387 | `831340130596` | Q-387 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 8 |
 | Q-388 | `777944617326` | Q-388 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-389 | `689465381208` | Q-389 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |

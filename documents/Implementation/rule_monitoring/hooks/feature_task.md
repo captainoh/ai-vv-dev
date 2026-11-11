@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-11
+updated: 2026-11-12
 status: draft
 entrypoint: directory
 tag: t680742804093
@@ -75,6 +75,7 @@ tag: t680742804093
 | 162 | [공개본을 처음 받은 세션이 짚은 hook 셋 (2026-10-27)](feature_task/phase_162.md)<!--r238002749196--> | 🟢 |
 | 163 | [마감 환기의 억제를 «말했나» 로 센다 (2026-10-27)](feature_task/phase_163.md)<!--r244142134012--> | 🟢 |
 | 164 | [문서 체계 밖에서는 hook 이 아무것도 하지 않는다 (2026-11-11)](feature_task/phase_164.md)<!--r204796682053--> | 🟢 |
+| 165 | [표준 입력으로 코드를 받는 python 호출을 셸 명령이 돌기 전에 막는다 (2026-11-12 ~)](feature_task/phase_165.md)<!--r809191628945--> | 🟡 |
 
 ## 변경이력
 

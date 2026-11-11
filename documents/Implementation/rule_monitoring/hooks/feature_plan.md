@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-11
+updated: 2026-11-12
 status: draft
 tag: t281039382772
 implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68]
@@ -239,6 +239,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-12** — [Phase 165](feature_task/phase_165.md)<!--r809191628945--> 를 열었다 — 표준 입력으로 코드를 받는 python 호출을 셸 명령이 돌기 전에 막는 hook(대기열 `Q-395`) · 사슬을 `OCD` 부터 세우는 중이라 설계 항목은 아직 없다 (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-11-11** — [Phase 164](feature_task/phase_164.md)<!--r204796682053--> — `DD-RM-68` 문서 체계 표지 밖에서 hook 전부가 침묵한다. 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 

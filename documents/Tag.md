@@ -477,7 +477,7 @@ tag: t299259570106
 | OC-0042 | `290439713508` | OC-0042 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0042 · 그때의 코드 읽기를 지도로 남긴다 — 사람… | 12 |
 | OC-0043 | `734894415590` | OC-0043 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0043 · 코드에서 읽어 적은 규칙을 사람이 «정했다… | 31 |
 | OC-0044 | `242783410934` | OC-0044 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0044 · 저장소마다 plugin 을 골라 켠다 — … | 12 |
-| OC-0045 | `890061885889` | OC-0045 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0045 · AI 세션이 여러 줄 python 을 셸로… | 0 |
+| OC-0045 | `890061885889` | OC-0045 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | OC-0045 · AI 세션이 여러 줄 python 을 셸로… | 3 |
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](Project_Task.md) | (파일) | 44 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-114 | `456630641282` | Q-114 |  | 수동 | [entry_2026-09-12_metrics_exemption.md](Project_Task/completed_511_540/entry_2026-09-12_metrics_exemption.md) | (파일) | 1 |
@@ -780,7 +780,7 @@ tag: t299259570106
 | SR-11 | `314712644277` | SR-11 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-11 · 파괴적 동작 전에는 미리보기를 강제 | 4 |
 | SR-110 | `775485948922` | SR-110 |  | 수동 | [019_skill_layer.md](SyRS/000_SyRS_ai_agent_skills/019_skill_layer.md) | SR-110 · 규격을 고친 채 작업을 닫으면 «판을 올릴 … | 34 |
 | SR-111 | `581879800610` | SR-111 |  | 수동 | [019_skill_layer.md](SyRS/000_SyRS_ai_agent_skills/019_skill_layer.md) | SR-111 · 규격이 든 «예시» 가 그 규격의 판정을 통… | 9 |
-| SR-112 | `619101777141` | SR-112 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-112 · 감시는 «채택한 harness 전부» 에서 … | 24 |
+| SR-112 | `619101777141` | SR-112 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-112 · 감시는 «채택한 harness 전부» 에서 … | 27 |
 | SR-113 | `435547680294` | SR-113 |  | 수동 | [017_edition_roundtrip.md](SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-113 · 견줌은 «갈린 것» 과 «앞선 것» 을 가른다 | 24 |
 | SR-115 | `674483923313` | SR-115 |  | 수동 | [013_section_refs.md](SyRS/000_SyRS_ai_agent_skills/013_section_refs.md) | SR-115 · 절을 «숨은번호 없이» 가리키면 기계가 알린다 | 28 |
 | SR-116 | `331462395426` | SR-116 |  | 수동 | [013_section_refs.md](SyRS/000_SyRS_ai_agent_skills/013_section_refs.md) | SR-116 · 숨은번호 없는 절 참조는 «쓴 그 작업 안에… | 17 |
@@ -869,8 +869,9 @@ tag: t299259570106
 | SR-191 | `148402676937` | SR-191 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-191 · 설계를 Unit 차례로 고치는 동안, 아직 … | 14 |
 | SR-192 | `578098237985` | SR-192 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-192 · 체계의 꾸러미를 고른 저장소에만 — 저장소마… | 13 |
 | SR-193 | `999064840503` | SR-193 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-193 · 공개본을 들이는 안내는 꾸러미를 켤 범위를 … | 7 |
-| SR-194 | `990920398393` | SR-194 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-194 · 이 체계를 쓰지 않는 폴더에서 연 세션에서는… | 14 |
+| SR-194 | `990920398393` | SR-194 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-194 · 이 체계를 쓰지 않는 폴더에서 연 세션에서는… | 18 |
 | SR-195 | `995569114970` | SR-195 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-195 · 이 체계를 쓰는 저장소에 꾸러미가 꺼져 있으… | 12 |
+| SR-196 | `448373063024` | SR-196 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-196 · AI 세션이 표준 입력으로 python 에 … | 8 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
@@ -878,7 +879,7 @@ tag: t299259570106
 | SR-24 | `817421952459` | SR-24 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-24 · MCP 의 장치 종속 값 이식 | 5 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 13 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
-| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 73 |
+| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 76 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 222 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 12 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
@@ -2243,7 +2244,7 @@ tag: t299259570106
 | phase_164 | `758729908426` |  |  | 수동 | [phase_164.md](Implementation/documentation_system/doc_rules/feature_task/phase_164.md) | (파일) | 4 |
 | phase_165 | `375547496401` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md) | (파일) | 4 |
 | phase_165 | `650212635132` |  |  | 수동 | [phase_165.md](Implementation/documentation_system/doc_rules/feature_task/phase_165.md) | (파일) | 6 |
-| phase_165 | `809191628945` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/hooks/feature_task/phase_165.md) | (파일) | 4 |
+| phase_165 | `809191628945` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/hooks/feature_task/phase_165.md) | (파일) | 7 |
 | phase_166 | `292794355865` |  |  | 수동 | [phase_166.md](Implementation/skills/doc_procedure/feature_task/phase_166.md) | (파일) | 4 |
 | phase_166 | `979426055409` |  |  | 수동 | [phase_166.md](Implementation/documentation_system/doc_rules/feature_task/phase_166.md) | (파일) | 5 |
 | phase_167 | `119696266501` |  |  | 수동 | [phase_167.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_167.md) | (파일) | 2 |

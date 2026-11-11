@@ -12,7 +12,7 @@
     "install/bootstrap_profile.ps1": "5d3b2f7ceb52d202c9f6b7401f42bfc930d9abb865777d984ddb2184497c5214",
     "scripts/check_docs.py": "78808f7351e2bf50626af40ae8f017193594741fb0a7b7d34ba13799610361da",
     "documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md": "ef05477f70fd840632455c3c13a3b3fbfc746e63cadf692998023c4196dade7c",
-    "documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md": "446ffff97c9de3a072844a417fd3c45dd797dcd086c34bf455ec47236b7a5d3a"
+    "documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md": "0fcdd8fdd692d76174f1f6dada30d8643c79bedccc837b3693d79bda43e3bfce"
   },
   "documents/Guide/doc_migration.md": {
     "scripts/normalize_frontmatter.py": "214ca2874b14df596569c9ba0b3c86b2c2edc0671e48ec5cdca01dafa17df158",

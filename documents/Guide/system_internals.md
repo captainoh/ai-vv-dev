@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-07
+updated: 2026-11-11
 status: reviewed
 tag: t471284716543
 source:
@@ -112,6 +112,8 @@ ai_agent_skills/
 | **`H10`** | 미커밋 표면 검토 대상에 **새로 볼 줄**이 있다 — 조정자 AI 세션이면 그 세션이 고치지 않은 문서의 «본 줄» 을 남기지 않고 한 줄을 덧붙인다(2026-11-07) | 새 줄이 없다 · 검토자를 못 부른다 · **검토자 안에서 불렸다**(잠금 표지 — 로그에만 남긴다 · 2026-09-13) |
 | **`H11`** | 단위를 닫았는데 **완료 등재가 없다** | 등재했다 · 아직 안 닫혔다 · 상위 조율형이 진행 중이거나 **등재됐다**(2026-09-14) |
 
+**hook 전부는 문서 체계 표지(`.doccheck.json`) 밖에서 출력도 파일도 없이 끝난다**(2026-11-11 · [DD-RM-68]<!--r529845604762-->).
+
 **`H3` 의 문턱은 1이다.** 값의 근거가 코드 주석에 박혀 있다 — 43세션 1,698턴 실측에서
 문턱 1이면 **20.6%**, 2면 10.4%, 3이면 6.7% 의 턴에서 뜬다. 소음이 크면 2가 중간값이다.
 
@@ -164,6 +166,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 16 | `gen_completed_index.py --check` | **`Project_Task` «완료» 절이 구간 파일과 맞나**(2026-10-10 신설 · `v8.246` · `검사 D30` 을 대체) |
 | 17 | `gen_code_map_index.py --check` | **박제 지도 색인이 지도 · 코드와 맞나**(2026-11-04 신설) — 씨앗이 없으면 건너뛴다 |
 | 18 | `gen_undecided.py --check` | **«미정» 목록이 설계 문서의 표지와 맞나**(2026-11-04 신설) — `metrics.md` 를 자기 생성기가 쓰는 저장소는 건너뛴다 · 적힌 기준일로 견준다 |
+| 19 | `repo_plugin.py status` | **이 저장소 폴더로 연 세션에 꾸러미가 켜지나**(2026-11-11 신설) — 표지가 있는 저장소만 본다 · 꺼져 있으면 한 줄로 알리고 늘 통과한다(판 `v8.289` 부터) |
 | **13** | **`pytest tests`** | **시험이 아직 도나** — 🔴 **코드가 바뀐 때만**(2026-08-29 신설) |
 
 - **1·2 는 «더 고칠 것이 있나», 3 은 «고친 것이 규격에 맞나»** — 3을 먼저 돌리면 두 번 돌게 된다
@@ -322,6 +325,7 @@ run(root, docs, ...)         ← check_all 이 부른다. «문서 단위 + 저�
 ```text
 SessionStart ──▶ session_handoff_notice.py            (H1 · SR-37)
                  │
+                 ├─ 작업 폴더 위로 표지가 없으면 침묵 (DD-RM-68)
                  ├─ 작업공간 루트를 찾는다
                  ├─ documents/session_handoff/session_handoff.md 를 읽는다 (done/ 제외)
                  └─ status 가 열린 것만 목록으로 출력  ── 없으면 침묵
@@ -337,6 +341,7 @@ SessionStart ──▶ session_handoff_notice.py            (H1 · SR-37)
 Write/Edit ──▶ doc_check_notice.py                    (H2·SR-40 · H7 의 씨앗)
                │
                ├─ tool_name 이 감시 대상인가          아니면 exit 0
+               ├─ 고친 파일 위로 표지가 없으면        exit 0 (DD-RM-68)
                ├─ 대상이 .md 이고 실재하는가          아니면 exit 0
                ├─ git ls-files 로 «신설인가» 판정      (5초 timeout)
                ├─ check_docs.run_one() 호출           ← 문서 단위 검사만 · 그 뒤 split_held() — 안 밟은 판의 코드는 조르지 않는다
@@ -364,6 +369,7 @@ Stop ──▶ session_close_notice.py --mode stop
          │
          ├─ 대화 기록(.jsonl)을 읽는다                (60MB 넘으면 건너뛴다)
          ├─ edited_paths(since_last_user=True)        ← «이 턴» 범위
+         ├─ 표지 밖 편집 경로는 뺀다                  남은 것이 없고 작업 폴더도 밖이면 exit 0 (DD-RM-68)
          ├─ classify() 로 문서/문서 아닌 것 분류
          ├─ H3: 문서 아닌 편집 ≥ 1 → exit 2 로 «관련 문서를 검토하라»
          │      · 어느 문서인지 «지목하지 않는다» (SR-28) — 찾는 절차는 doc-trace 가 갖는다
@@ -415,6 +421,7 @@ main()
   ├─ --mode 를 읽는다                       stop | end (필수)
   ├─ stdin 의 JSON payload                  없으면 exit 0
   ├─ transcript_path 가 없으면              exit 0
+  ├─ 표지 밖 편집 경로는 뺀다                남은 것이 없고 작업 폴더도 밖이면 exit 0 (DD-RM-68)
   ├─ edited_paths(기록, since_last_user=?)  ← 범위가 여기서 갈린다
   │     stop → 마지막 «진짜» 사용자 발언 이후만
   │     end  → 세션 전체
@@ -507,6 +514,7 @@ main()                                            PostToolUse 마다
   ├─ tool_name 이 WATCHED_TOOLS 인가              Write·Edit·MultiEdit·NotebookEdit
   │     아니면 exit 0
   ├─ tool_input.file_path 를 꺼낸다               없으면 exit 0
+  ├─ 고친 파일 위로 표지가 없으면               exit 0 (DD-RM-68)
   ├─ 확장자가 .md 이고 실재하는가                  아니면 exit 0
   ├─ find_root(target)                           문서 루트를 거슬러 찾는다
   │     감시 트리(documents · skills) 밖이면 None → exit 0
@@ -777,6 +785,7 @@ python scripts/check_doc_staleness.py --root . --who-uses <경로> [경로…]
 main()                                     Stop hook 이 stdin 으로 부른다
   ├─ --transcript 또는 stdin JSON 의 transcript_path
   ├─ payload.stop_hook_active 면 exit 0     되풀이 방지
+  ├─ hook 으로 불렸고 표지 밖이면 exit 0      재지도 적지도 않는다(DD-RM-68)
   ├─ last_turn_text(기록)                   마지막 «assistant» 답변 본문
   ├─ measure(text)                          아래 넷을 센다
   ├─ judge(m, th)                           feedback / notice 두 통으로 가른다
@@ -1177,6 +1186,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-11** — hook 표(§2.1) 뒤에 «hook 전부는 표지 밖에서 출력도 파일도 없이 끝난다» · 흐름 그림 여섯 자리에 표지 문턱 줄 · 검사 묶음 표에 19 단계(DD-RM-68 · DD-RM-69). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-11-07 (2차)** — 신선도 절 — 해시가 줄끝을 접는다 · `--update` 가 고아 키를 걷는다 · `--migrate-baseline`. 경위: [relation_checkers Phase 233](../Implementation/rule_monitoring/relation_checkers/feature_task/phase_233.md)<!--r500569820113-->.
 

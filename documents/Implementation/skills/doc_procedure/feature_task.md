@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-08
+updated: 2026-11-11
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -131,6 +131,7 @@ tag: t662879854391
 | 244 | [큰 `SKILL.md` 셋을 한 번에 읽히는 분량으로 줄인다 ✅ (2026-11-07)](feature_task/phase_244.md)<!--r266770940690--> | 🟢 |
 | 245 | [조정자 AI 세션의 이름 꼴 — 제목 `조정자_<YYYY-MM-DD>` · 짧은 이름 `coordinator-<YYYYMMDD>` · «새» 를 쓰지 않는다 ✅ (2026-11-08)](feature_task/phase_245.md)<!--r979990899859--> | 🟢 |
 | 246 | [`doc-coordinate` 함정 24 — 사람이 작업자 창에서 직접 연 턴의 끝 알림을 기다렸다 ✅ (2026-11-08)](feature_task/phase_246.md)<!--r397305279791--> | 🟢 |
+| 247 | [표면 검토를 누가 맡나 · 들이기 끝의 «켤지» (2026-11-11)](feature_task/phase_247.md)<!--r572032170937--> | 🟡 |
 
 ## 관찰 기록
 

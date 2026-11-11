@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-11-11
 status: reviewed
 tag: t389222983588
 source:
@@ -39,10 +39,10 @@ source:
 | 층 | 무엇을 정하나 | 어디에 적히나 |
 |---|---|---|
 | **전역** | 어디서 가져오나 · **파일이 놓이는 자리** | `~/.claude/settings.json` · `~/.codex/` · `~/.gemini/` |
-| **작업공간** | **켤 것인가** | `<작업공간>/.claude/settings.json` |
-| **project** | — | **쓰이지 않는다** |
+| **작업공간** | 작업공간 루트로 연 세션에서 **켤 것인가** | `<작업공간>/.claude/settings.json` |
+| **project** | 그 저장소 폴더로 연 세션에서 **켤 것인가** — 권장하는 자리다 | `<project>/.claude/settings.local.json`(커밋 밖) — `install/enable_repo_plugin.ps1` 이 쓴다([DD-TM-11]<!--r106299657131-->) |
 
-실측이다(2026-09-09).
+아래는 2026-09-09 실측이다 — 그때는 project 칸이 비어 있었다.
 
 ```text
 ~/.claude/settings.json            extraKnownMarketplaces: [ai-vv-dev]   enabledPlugins: null
@@ -50,13 +50,14 @@ source:
 <project>/.claude/                 없다
 ```
 
-**등록은 전역인데 켜기는 작업공간이다** — 그래서 다른 작업공간에서는 안 뜬다.
+**그때는 등록이 전역이고 켜기가 작업공간이었다** — 그래서 다른 작업공간에서도, 저장소 폴더로 연 세션에서도 안 떴다(2026-11-07 세션 기록 실측).
+2026-11-11 부터 켜기는 저장소마다 고른다 — 이 체계를 쓰는 저장소에서만 켜고, 표지(`.doccheck.json`)가 없는 폴더에서는 켜진 세션이라도 검사가 아무것도 하지 않는다([DD-RM-68]<!--r529845604762-->).
 
 ### 1.2 CLI 셋의 기구
 
 | CLI | 놓이는 자리 | 방식 | 켜기 |
 |---|---|---|---|
-| Claude | `~/.claude` (marketplace `directory`) | **plugin — 저장소를 그대로 읽는다** | 작업공간별 |
+| Claude | `~/.claude` (marketplace `directory`) | **plugin — 저장소를 그대로 읽는다** | 저장소별(로컬 범위 · 권장) |
 | Codex | `~/.codex/skills/<이름>` | **junction — 저장소로 가는 링크** | 자리에 있으면 |
 | Antigravity | `~/.gemini/…/local-skills/skills/` | **copy — 실물 사본** | 자리에 있으면 |
 
@@ -278,6 +279,8 @@ project 는 이름도 개수도 그때그때 다르다.
 ---
 
 ## 변경이력
+
+- **2026-11-11** — §1.1 층 표의 project 칸에 «켤 것인가»(로컬 범위 · 권장)를 · §1.2 Claude 켜기 칸을 «저장소별» 로 — 2026-09-09 실측 블록은 그때의 사실로 남기고 날짜를 밝혔다(DD-TM-11 · DD-RM-68). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-10-27 (2차)** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 

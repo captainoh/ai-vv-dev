@@ -163,6 +163,7 @@ class TestSessionAttribution(unittest.TestCase):
         from unittest import mock
 
         root = Path(tmp)
+        (root / ".doccheck.json").write_text("{}\n", encoding="utf-8")   # 문서 체계 표지 — 없으면 hook 이 침묵한다(DD-RM-68)
         payload = {}
         if edited is not None:
             tp = root / "t.jsonl"
@@ -304,6 +305,7 @@ class TestCoordinatorSeenLines(unittest.TestCase):
         from unittest import mock
 
         root = Path(tmp)
+        (root / ".doccheck.json").write_text("{}\n", encoding="utf-8")   # 문서 체계 표지 — 없으면 hook 이 침묵한다(DD-RM-68)
         payload = {}
         if rows is not None:
             tp = root / "t.jsonl"
@@ -428,6 +430,7 @@ class TestCoordinatorEndToEnd(unittest.TestCase):
         tmp = Path(d)
         root = tmp / "repo"
         (root / "documents" / "OCD").mkdir(parents=True)
+        (root / ".doccheck.json").write_text("{}\n", encoding="utf-8")   # 문서 체계 표지(DD-RM-68)
         (root / self.REL).write_text(self.BODY, encoding="utf-8")
         subprocess.run(["git", "init", "-q", str(root)], check=True)
         subprocess.run(["git", "-C", str(root), "add", self.REL], check=True)

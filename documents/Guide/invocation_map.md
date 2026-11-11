@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-08
+updated: 2026-11-11
 status: reviewed
 tag: t888072314972
 source:
@@ -182,6 +182,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
 | 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) |
 | 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | **`doc-sdd`** — [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) → `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) · `check_all` 17 · 18 |
+| 저장소별 꾸러미 켜기 | `OC-0044` | `install/enable_repo_plugin.ps1` → `repo_plugin.py` · `check_all` 19 단계(켜짐 알림) · hook 의 표지 문턱 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -454,7 +455,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 6) check_docs --docs skills                         8) check_docs --all-roots
 9) gen_module_task        10) gen_tags             11) gen_works_index
 12) gen_traceability      14) check_docs --docs profiles
-17) gen_code_map_index    18) gen_undecided
+17) gen_code_map_index    18) gen_undecided    19) repo_plugin status
 13) pytest (조건부)
 ```
 
@@ -537,6 +538,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-11** — §1 요약 표에 `OC-0044` 행(저장소별 꾸러미 켜기 — 스크립트 · `check_all` 19 단계 · hook 의 표지 문턱). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-11-08** — 묶음 9 의 «`D44`·`D45`» 상자를 고쳤다 — `D44` 번호는 2026-09-09 부터 머리글 표 선언 검사가 쓰고, 그때의 경위는 설계에서 감시 층 지도로 옮겼다(`Q-381` 묶음 5). 경위: [묶음 5 표](../Works/spec_repo_sdd_normative_rm_top/tables_05_rm_checks.md)<!--r294869198135-->
 

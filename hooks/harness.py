@@ -78,6 +78,30 @@ def tool_use_id(payload: dict | None) -> str:
     return str(d.get("tool_use_id") or d.get("toolUseId") or "")
 
 
+MARKER = ".doccheck.json"      # 문서 체계 표지 — 이 파일이 있는 저장소만 체계 안이다
+
+
+def doc_system_root(start) -> Path | None:
+    """문서 체계 루트 — `start` 에서 위로 올라가며 처음 만나는 «표지를 가진» 폴더. 없으면 `None`.
+
+    설계: [DD-RM-68]<!--r529845604762--> — `None` 이면 hook 은 출력도 파일도 없이 끝난다([SR-194]).
+    🔴 **표지를 «위로» 찾는다** — 흡수한 module 은 자기 표지가 없어도 품은 저장소의 표지를 받는다.
+       가장 가까운 `documents/` 에서 멈추면 그 module 안의 편집이 조용해진다.
+    🔴 판정 로직이 아니다 — «이 hook 이 말해도 되는 자리인가» 만 묻는 문턱이다.
+    """
+    try:
+        p = Path(start).resolve()
+    except (OSError, ValueError, TypeError):
+        return None
+    for d in (p, *p.parents):
+        try:
+            if (d / MARKER).is_file():
+                return d
+        except OSError:
+            return None
+    return None
+
+
 def project_root(payload: dict | None) -> str:
     """작업 뿌리 — 없으면 빈 문자열.
 

@@ -210,6 +210,7 @@ python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
 - **요약 «끝 줄» 을 읽는다** — *「갖춰야 할 것이 없다(`검사 D35`)」* 가 거기 뜬다.
   경고라 단계 줄은 «통과» 로 보인다
 - 검토기가 `agy` 면 `"log_file_arg": "--log-file"` 도 둔다 — 없으면 몫 소진 때 Stop 마다 3분 넘게 막힌다
+- **꾸러미 켜기는 장치의 로컬 설정이라 따라오지 않는다** — 새 장치에서는 이 project 에서 다시 켤지 사람에게 묻는다([DD-SK-11]<!--r341076145645-->): `install/enable_repo_plugin.ps1 -Repo <저장소> -DryRun` → 허락 → `-DryRun` 없이
 
 ---
 

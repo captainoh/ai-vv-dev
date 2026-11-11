@@ -211,6 +211,7 @@ def test_root_를_안_주면_payload_의_cwd_를_쓴다(tmp_path, monkeypatch, c
                   encoding="utf-8")
     proj = tmp_path / "repo"
     proj.mkdir()
+    (proj / ".doccheck.json").write_text("{}\n", encoding="utf-8")   # 문서 체계 표지 — 없으면 침묵한다(DD-RM-68)
     payload = {"transcript_path": str(tr), "cwd": str(proj)}
     monkeypatch.setattr(sys, "argv", ["check_answer.py", "--quiet"])
     monkeypatch.setattr(sys.stdin, "isatty", lambda: False)

@@ -448,6 +448,7 @@ python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --check  
 python <ai_agent_skills>/scripts/gen_works_index.py --root <루트> --check            # 11) Works 색인
 python <ai_agent_skills>/scripts/gen_traceability.py --root <루트> --check           # 12) 사슬 집계
 python <ai_agent_skills>/scripts/check_docs.py --docs profiles --root <루트>             # 14) 배포 조각 축
+python <ai_agent_skills>/scripts/repo_plugin.py status --root <루트>                  # 19) 꾸러미 켜짐 — 알리기만 한다
 python -m pytest tests -q                                                        # 13) 회귀 시험 — 코드를 고쳤을 때만
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```

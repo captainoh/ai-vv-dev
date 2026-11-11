@@ -183,6 +183,10 @@ def main() -> int:
     start = Path(harness.project_root(payload)
                  or os.environ.get("CLAUDE_PROJECT_DIR") or ".").resolve()
 
+    # 🔴 문서 체계 밖이면 아무것도 하지 않는다([DD-RM-68]<!--r529845604762--> · [SR-194]) — 끊긴 링크 환기보다도 먼저다
+    if harness.doc_system_root(start) is None:
+        return harness.silent(payload=payload)
+
     # 🔴 Antigravity 에는 `SessionStart` 가 «없다» — `PreInvocation` 의 «첫 호출» 로 근사한다.
     #    안 거르면 모델을 부를 때마다 발화해 소음이 된다([SDD_RM §18.7]<!--r182485228233-->).
     if harness.which(payload) == harness.ANTIGRAVITY and payload.get("invocationNum"):

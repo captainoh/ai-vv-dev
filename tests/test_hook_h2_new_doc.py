@@ -162,7 +162,7 @@ class TestMain(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_document_speaks(self):
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             f = r.doc("documents/Guide/a.md", "본문\n")
             rc, err = self.run_hook({"tool_name": "Write", "cwd": str(r.root),
@@ -173,7 +173,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_tracked_document_is_silent(self):
         """🔴 기존 문서를 고친 턴에서 침묵하는가 — `SR-40` 검증의 둘째 항이다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             f = r.doc("documents/Guide/a.md", "본문\n")
             git(r.root, "add", "documents/Guide/a.md")
@@ -184,7 +184,7 @@ class TestMain(unittest.TestCase):
 
     def test_outside_git_is_silent(self):
         """git 이 없거나 저장소가 아니면 판정할 수 없다 — 관여하지 않는다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             f = r.doc("documents/Guide/a.md", "본문\n")
             rc, err = self.run_hook({"tool_name": "Write", "cwd": str(r.root),
                                      "tool_input": {"file_path": str(f)}})
@@ -192,7 +192,7 @@ class TestMain(unittest.TestCase):
             self.assertEqual(err, "")
 
     def test_non_markdown_is_silent(self):
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             p = r.root / "documents" / "x.png"
             p.write_bytes(b"\x89PNG")
             rc, err = self.run_hook({"tool_name": "Write", "cwd": str(r.root),
@@ -207,7 +207,7 @@ class TestMain(unittest.TestCase):
         갓 만든 `ADR-0008`(`type: decision`)이 「문제 없음」이었는데 원문자가 11건 있었다.
         면제 논리(*"고칠 수 없으니 소음"*)가 **신설에는 성립하지 않는다**(SDD §2.3).
         """
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             f = r.doc("documents/Decisions/0001_x.md", "① 첫 단계\n", type_="decision")
             rc, err = self.run_hook({"tool_name": "Write", "cwd": str(r.root),
@@ -218,7 +218,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_tracked_frozen_doc_stays_exempt(self):
         """🔴 면제를 «없앤» 것이 아니라 신설에만 끈 것이다 — 이 시험이 그 선을 지킨다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             f = r.doc("documents/Decisions/0001_x.md", "① 첫 단계\n", type_="decision")
             git(r.root, "add", "documents/Decisions/0001_x.md")
@@ -230,7 +230,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_doc_does_not_get_density_warnings(self):
         """`W5`~`W7`·`R1` 은 신설이어도 내지 않는다 — 좁게 시작한다(체계 §5.6.2)."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             body = "**아주** **강조가** **많은** **줄이다** — §4 를 본다\n" * 6
             f = r.doc("documents/Guide/dense.md", body)
@@ -243,7 +243,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_notice_and_findings_come_together(self):
         """🔴 같은 파일이다 — 두 번 말하지 않는다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             f = r.root / "documents" / "Guide" / "b.md"
             f.parent.mkdir(parents=True, exist_ok=True)

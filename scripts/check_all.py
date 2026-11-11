@@ -32,6 +32,7 @@
   12) gen_traceability      사슬 집계가 사슬과 맞나  documents/Traceability.md (--check)
   17) gen_code_map_index    박제 지도 색인이 지도·코드와 맞나  Analysis/code_map/README.md (--check)
   18) gen_undecided         «미정» 목록이 설계 문서와 맞나  documents/metrics.md (--check)
+  19) repo_plugin status    이 저장소 세션에 꾸러미가 켜지나  알리기만 한다 — 늘 통과(DD-RM-69)
 
 🔴 `--update` 는 묶지 «않는다» — 신선도 기준선은 **문서를 읽고 고친 뒤에만** 갱신한다.
    묶으면 「거짓 신선」이 자동이 된다. 보고만 하고 갱신은 사람이 따로 부른다.
@@ -80,6 +81,9 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    견주기는 그 파일에 적힌 기준일로 하므로 날이 바뀌어도 표지가 같으면 조용하다.
     ("17) 지도 색인", "gen_code_map_index.py", ["--check", "--root"]),
     ("18) «미정» 목록", "gen_undecided.py", ["--check", "--root"]),
+    # 🔴 19 는 «알리기만» 한다 — 표지가 있는 저장소에 꾸러미가 꺼져 있으면 한 줄을 내고 늘 통과로 끝난다
+    #    ([DD-RM-69]<!--r701609159687--> · [SR-195]). 경고 기준선에 묶으면 사람이 일부러 끈 저장소가 늘 실패한다.
+    ("19) 꾸러미 켜짐", "repo_plugin.py", ["status", "--root"]),
     # 🔴 5 는 «분할된 feature_task 가 있을 때만» 뜻이 있다 (v8.38 · [체계 §4.13.3]<!--r781179298565-->).
     #    아직 나뉘지 않았으면 대상 0 으로 조용히 통과한다 — 그래서 지금 넣어도 무해하다.
     #    빠뜨리면 Phase 파일을 고치고 색인을 안 돌린 상태가 «검사 없이» 지나간다.
@@ -272,6 +276,7 @@ SUBTREE_STEPS = {"8) 다중 루트", "9) module 발췌"}
 STEP_SINCE = {
     "17) 지도 색인": "v8.279",
     "18) «미정» 목록": "v8.279",
+    "19) 꾸러미 켜짐": "v8.289",
 }
 CRASH_MARK = "Traceback (most recent call last)"
 #   🔴 `check_docs.report_held` 의 첫 줄을 읽는다 — 꼴을 바꾸면 함께 고친다.

@@ -125,10 +125,16 @@ def write_doc(root: Path, rel: str, body: str,
 class TempRepo:
     """임시 저장소 — `with TempRepo() as r:` 로 쓴다."""
 
+    def __init__(self, marked: bool = False) -> None:
+        # 🔴 hook 을 «끝까지» 돌리는 시험은 표지를 둔다 — 없으면 hook 이 체계 밖으로 보고 침묵한다(DD-RM-68)
+        self.marked = marked
+
     def __enter__(self) -> "TempRepo":
         self._td = tempfile.TemporaryDirectory()
         self.root = Path(self._td.name)
         (self.root / "documents").mkdir()
+        if self.marked:
+            (self.root / ".doccheck.json").write_text("{}\n", encoding="utf-8")
         return self
 
     def __exit__(self, *exc) -> None:

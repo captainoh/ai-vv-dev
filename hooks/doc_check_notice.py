@@ -453,6 +453,10 @@ def main() -> int:
         target = Path(harness.project_root(payload) or os.getcwd()) / target
     target = target.resolve()
 
+    # 🔴 문서 체계 밖의 파일이면 아무것도 하지 않는다([DD-RM-68]<!--r529845604762--> · [SR-194]) — 소스 갈래도 같다
+    if harness.doc_system_root(target) is None:
+        return harness.silent(payload=payload)
+
     if target.suffix != ".md":
         return source_notice(payload, target)      # 소스 갈래 — 아니면 그 안에서 조용히 나간다
     if not target.is_file():

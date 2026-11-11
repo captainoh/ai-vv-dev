@@ -187,6 +187,19 @@ def _harness(payload: dict | None) -> str:
         return ""
 
 
+def _outside_doc_system(where: str) -> bool:
+    """hook 으로 불렸는데 문서 체계 밖이면 참 — 그때는 재지도 기록하지도 않는다([DD-RM-68]<!--r529845604762--> · [SR-194]).
+
+    🔴 **어댑터가 없으면 «밖이 아니다»** — 이 검사기는 `hooks/` 없이도 도는 도구라, 문턱을 못 물으면 종전대로 돈다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        return _h.doc_system_root(where) is None
+    except Exception:
+        return False
+
+
 def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
               harness: str = "") -> None:
     """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 ([SDD_RM §3.2]<!--r198367223677-->).
@@ -277,6 +290,10 @@ def _run() -> tuple[int, dict]:
     #    이 검사기의 사람용 출력은 그 자리에서 stderr 로 간다 — 모델에는 닿지 않는다([SDD_RM §3.2]<!--r198367223677-->).
     _OUT = sys.stderr if _H in ("codex", "antigravity") else sys.stdout
     if payload.get("stop_hook_active") or _reentered(payload, _H):
+        return 0, payload
+    # 🔴 hook 으로 불렸을 때만 문턱을 묻는다 — 손으로 부른 회차(`--transcript`)는 어디서든 잰다.
+    #    밖이면 기록도 남기지 않는다 — 모든 project 의 부모 폴더에 기록이 흩어지던 자리다(2026-11-11).
+    if payload and _outside_doc_system(args.root or payload.get("cwd") or "."):
         return 0, payload
 
     path = args.transcript or payload.get("transcript_path")

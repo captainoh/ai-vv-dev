@@ -134,6 +134,7 @@ git -C <project> commit -m "Docs: normalize line endings to LF"
    - 안 두면 `검사 D35` 가 알린다 — `check_all --quiet` 요약 **끝 줄**이다. 그때는 이미 옮기기가 끝나 있다
 4. `check_all.py` 를 돌린다 — 읽는 법은 `doc-verify` 가 갖는다
 5. **작업 기록은 `doc-work` 가 맡는다** — 이 skill 은 옮기는 절차만 갖는다
+6. **이 저장소에서 꾸러미를 켤지 사람에게 묻는다**([DD-SK-11]<!--r341076145645-->) — `install/enable_repo_plugin.ps1 -Repo <저장소> -DryRun` 으로 미리 보이고, 사람이 허락하면 `-DryRun` 없이 돌린다. 안 켜면 그 저장소 폴더로 연 세션에 skill 과 검사가 없다
 
 ## 6. `subtree-absorb` 와 가르는 선 [doc-migrate §6]<!--t336775625986-->
 

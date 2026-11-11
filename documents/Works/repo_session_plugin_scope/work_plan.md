@@ -13,7 +13,7 @@ tag: t956446864673
 | **변경 대상** | 층마다 그 멈춤에서 정한다 — 후보는 2.5 절. 사슬은 `OCD` 부터 연다(사람 결정) |
 | **대기열** | [Q-370]<!--r483873995512--> — 이 일 전체를 담도록 넓혔다(사람 결정 6 · 새 번호를 내지 않는다) |
 | **진척** | [work_task.md](work_task.md)<!--r201572661529--> · 결과는 [walkthrough](walkthrough.md)<!--r918747455517--> |
-| **지금 멈춘 자리** | 단계 5 구현 — 시험 계획은 승인됐다(2026-11-11 · 위임). `SDD` 는 승인됐다(2026-11-11 · 위임). `SyRS` 는 사람이 승인했다(2026-11-11). `OCD` 는 사람이 승인했다(2026-11-11). 계획은 승인됐다(2026-11-11 · 조정 쪽 결정 · 사람 위임) |
+| **지금 멈춘 자리** | 멈춤 «`Q-370` 구현»(미커밋 · 위임). 시험 계획은 승인됐다(2026-11-11 · 위임). `SDD` 는 승인됐다(2026-11-11 · 위임). `SyRS` 는 사람이 승인했다(2026-11-11). `OCD` 는 사람이 승인했다(2026-11-11). 계획은 승인됐다(2026-11-11 · 조정 쪽 결정 · 사람 위임) |
 
 ## 1. 배경·목적
 
@@ -93,6 +93,15 @@ plugin `ai-vv-dev` 가 작업공간 루트에만 켜져 있어, 작업 폴더가
 
 **그동안**(단계 7 까지): 작업자 AI 세션은 지금처럼 저장소 폴더로 열고, 표면 검토는 지시서대로 턴 안에서 커밋 전에 돌린다.
 - 확신도: 읽은 뜻이다 — 사람이 따로 답하지 않았고, 단계 차례에서 끌어냈다(전 계획서 물음 5 의 권고 ㄱ 과 같다).
+
+**단계 5 조율표 — 구현이 든 자리**(2026-11-11 · 짝 Phase 가 이 계획서를 «조율» 행으로 가리킨다)
+
+| Feature | Phase | 설계 항목 |
+|---|---|---|
+| `deploy/profile_bootstrap` | [Phase 16](../../Implementation/deploy/profile_bootstrap/feature_task/phase_16.md)<!--r771679230538--> | `DD-TM-11` — 켜기 스크립트 |
+| `rule_monitoring/hooks` | [Phase 164](../../Implementation/rule_monitoring/hooks/feature_task/phase_164.md)<!--r204796682053--> | `DD-RM-68` — hook 의 표지 문턱 |
+| `rule_monitoring/doc_checker` | [Phase 277](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_277.md)<!--r324124697650--> | `DD-RM-69` — 검사 묶음 19 단계 |
+| `skills/doc_procedure` | [Phase 247](../../Implementation/skills/doc_procedure/feature_task/phase_247.md)<!--r572032170937--> | `DD-SK-11` — 표면 검토 자리 · 들이기 끝 |
 
 ### 2.5 층별 변경 후보 — 그 층의 멈춤에서 정한다
 

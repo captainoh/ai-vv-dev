@@ -46,7 +46,7 @@ description: "Run the document integrity checks and read the results: tell real 
 python <ai_agent_skills>/scripts/check_all.py --root <프로젝트 루트>   # 🔴 아래를 한 번에 (권장)
 ```
 
-**단계 스크립트**: `check_change_contract.py` · `check_doc_staleness.py` · `check_docs.py` · `gen_changelog_index.py` · `gen_code_map_index.py` · `gen_completed_index.py` · `gen_migration_table.py` · `gen_module_task.py` · `gen_tags.py` · `gen_traceability.py` · `gen_undecided.py` · `gen_work_task_index.py` · `gen_works_index.py`.
+**단계 스크립트**: `check_change_contract.py` · `check_doc_staleness.py` · `check_docs.py` · `gen_changelog_index.py` · `gen_code_map_index.py` · `gen_completed_index.py` · `gen_migration_table.py` · `gen_module_task.py` · `gen_tags.py` · `gen_traceability.py` · `gen_undecided.py` · `gen_work_task_index.py` · `gen_works_index.py` · `repo_plugin.py`(19 단계 — 꾸러미 켜짐 · 알리기만 한다).
 
 **`check_all` 한 단계의 결과를 읽을 때 · 경고가 늘었을 때 · 흡수한 저장소에서 돌릴 때는 [`references/check_all_steps.md`](references/check_all_steps.md) 를 연다** — 단계마다 왜 붙었나 · 기준선 · `--all-roots` · 회귀 · 답변 재기가 거기 있다.
 

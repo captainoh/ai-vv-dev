@@ -281,7 +281,8 @@ def main() -> int:
         return harness.silent(harness=h, payload=payload)
     # 🔴 `cwd` 를 곧바로 쓰지 않는다 — Antigravity 는 hook 을 «hooks.json 이 있는 폴더» 에서 돌린다
     root = find_root(Path(harness.project_root(payload) or Path.cwd()))
-    if root is None:
+    # 🔴 `documents/` 이름만으로는 남의 project 를 체계 안으로 읽는다 — 표지를 함께 묻는다([DD-RM-68]<!--r529845604762-->)
+    if root is None or harness.doc_system_root(root) is None:
         return harness.silent(harness=h, payload=payload)
     try:
         cfg = load_config(root)

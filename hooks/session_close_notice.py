@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -856,8 +857,17 @@ def main() -> int:
     # 🔴 범위가 모드마다 다르다 — H3 발화는 «이 턴», H4 와 순서 판정은 «이 세션»
     #    ([SDD_RM §3.4]<!--r656240867854--> 「반복」 · [SDD_RM §3.3]<!--r164206202099--> 「보는 범위」)
     h = harness.which(payload)
+    # 🔴 문서 체계 밖이면 아무것도 하지 않는다([DD-RM-68]<!--r529845604762--> · [SR-194]).
+    #    판정할 루트는 «고친 파일» 에서 찾는다 — 한 세션이 체계 안팎을 함께 고칠 수 있어 파일마다 가른다.
+    here_marked = harness.doc_system_root(harness.project_root(payload) or os.getcwd()) is not None
+    marked = lambda ps: [p for p in ps if harness.doc_system_root(p) is not None]  # noqa: E731
     paths, state = harness.edits(Path(tp), harness=h, claude_reader=edited_paths,
                                  since_last_user=(args.mode == "stop"))
+    if state != harness.OK and not here_marked:
+        return 0
+    paths = marked(paths)
+    if state == harness.OK and not paths and not here_marked:
+        return 0
     if state != harness.OK:
         # 🔴 «못 읽었다» 를 «편집이 없었다» 로 삼키지 않는다([SDD_RM §18.4.1]<!--r309114811332-->).
         #    삼키면 그 harness 에서 감시가 «조용히» 꺼진다 — [SR-45] 가 막는 자리다.
@@ -867,7 +877,7 @@ def main() -> int:
     g = classify(paths)
     if args.mode == "stop":
         # 🔴 H7 은 기록을 «직접» 읽는다 — 편집 경로가 아니라 hook 출력과 skill 호출을 보기 때문이다
-        return mode_stop(g, payload, edited_paths(Path(tp)), Path(tp))   # 0(침묵) 또는 2(되먹임)
+        return mode_stop(g, payload, marked(edited_paths(Path(tp))), Path(tp))   # 0(침묵) 또는 2(되먹임)
     mode_end(g, truncated=is_truncated(Path(tp)))
     return 0                                       # H4 는 늘 알림형이다
 

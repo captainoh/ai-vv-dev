@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-28
+updated: 2026-11-11
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -198,6 +198,16 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 - `install.ps1` 은 Claude 에 대해 **`CLAUDE.md` merge-block 만** 수행한다
 - 이후 편집·신규 추가는 **`/reload-plugins`** 만으로 반영된다 → [workflow.md](workflow.md)<!--r812776368279-->
 
+**켤 범위를 고른다 — 저장소 하나에 켜는 길을 먼저 권한다**([SR-193]<!--r999064840503--> · [DD-TM-11]<!--r106299657131-->).
+
+| 길 | 어떻게 | 결과 |
+|---|---|---|
+| **저장소 하나**(권장) | `pwsh install/enable_repo_plugin.ps1 -Repo <저장소> -DryRun` 으로 미리 보고, 괜찮으면 `-DryRun` 없이 돌린다 | 그 저장소 폴더로 연 세션에만 skill 과 검사가 실린다 · 커밋되는 파일은 안 바뀐다 · 표지(`.doccheck.json`)가 있는 저장소만 받는다 |
+| 장치 전체 | `/plugin install` 에서 user 범위를 고른다 — `claude plugin install` 은 범위를 안 주면 user 다 | **이 체계를 쓰지 않는 폴더의 세션에도 skill 목록이 실린다** · 검사는 표지가 없는 폴더에서 아무것도 하지 않는다 |
+
+- **끄는 법** — 같은 스크립트에 `-Disable`(켤 때 넣은 열쇠를 지운다). 장치 전체로 켰는데 한 저장소에서만 끄려면 그 저장소의 `.claude/settings.local.json` 의 `enabledPlugins` 에 `false` 를 둔다.
+- **켜졌는지** — `python scripts/repo_plugin.py status --root <저장소>` · `check_all` 19 단계가 같은 것을 알린다(막지 않는다).
+
 ---
 
 ## 4. 작업방식 프로필 적용 (선택)
@@ -278,6 +288,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-11-11** — §3 에 «켤 범위를 고른다» — 저장소 하나에 켜는 길(`enable_repo_plugin.ps1`)을 먼저 · 장치 전체의 결과 · 끄는 법 · 켜졌는지 보는 법(SR-193 · DD-TM-11). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-10-28 (2차)** — §1.2 의 Python 을 «3.9 이상» 으로 — macOS 기본 `python3`(3.9.6)에서 전체 시험 · `check_all` 이 통과했다(공개 전 Mac 재측정). 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «차례 19» 의 6
 

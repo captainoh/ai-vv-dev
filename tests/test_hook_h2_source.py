@@ -97,7 +97,7 @@ class TestMain(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_keyless_comment_speaks_with_the_key(self):
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "scripts/tool.py", "# 옛 줄 — 체계 §4.3.1" + LF)
@@ -113,7 +113,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_untouched_old_comment_is_silent(self):
         """🔴 옛 줄만 있으면 조용하다 — 누적을 편집마다 쏟지 않는다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "scripts/tool.py", "# 옛 줄 — 체계 §4.3.1" + LF)
@@ -125,7 +125,7 @@ class TestMain(unittest.TestCase):
 
     def test_not_a_repository_is_silent(self):
         """git 이 답하지 못하면 되먹이지 않는다 — 줄 전부를 새것으로 치면 누적이 쏟아진다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             spec(r.root)
             f = put(r.root, "scripts/tool.py", "# 체계 §4.3.1" + LF)
             rc, err = self.run_hook(r.root, f)
@@ -134,7 +134,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_output_string_is_silent(self):
         """출력 문자열에는 숨은번호를 넣지 않는다 — 새로 써도 `D52` 는 조용하다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "scripts/tool.py", 'print("체계 §4.3.1")' + LF)
@@ -145,7 +145,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_dead_ref_in_test_comment_speaks(self):
         """재현 — 시험 파일에 새로 쓴 주석의 없는 절."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "tests/test_x.py", "# 규격은 체계 §4.3.9 가 갖는다" + LF)
@@ -156,7 +156,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_fixture_string_in_test_file_is_silent(self):
         """대조군 — 시험 자료 문자열은 새로 써도 조용하다."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "tests/test_x.py", 'SRC = "# 체계 §4.3.9"' + LF)
@@ -166,7 +166,7 @@ class TestMain(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git 이 없다")
     def test_new_keyless_comment_in_test_file_is_silent(self):
         """대조군 — 시험 주석에는 숨은번호를 요구하지 않는다(`D52` 조용 · SR-118)."""
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "tests/test_x.py", "# 규격은 체계 §4.3.1 이 갖는다" + LF)
@@ -179,7 +179,7 @@ class TestMain(unittest.TestCase):
 
         2026-09-15 에 새로 쓴 줄을 `§` 로만 골라 이 줄의 안 풀리는 숨은번호가 편집 순간에 조용했다.
         """
-        with TempRepo() as r:
+        with TempRepo(marked=True) as r:
             git(r.root, "init", "-q")
             spec(r.root)
             f = put(r.root, "scripts/tool.py", "# 설계: [DD-XX-01]<!--r999999999999-->" + LF)

@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-10-27
+updated: 2026-11-11
 status: draft
 tag: t281039382772
-implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
@@ -32,6 +32,7 @@ source:
   - 2026-09-08: `H1` 이 **끊긴 링크를 알린다**([SR-101]<!--r158422894425--> · [`SDD §15.2`](../../../SDD/020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865-->).
     재개 문서가 없는 프로젝트에서도 돌아야 해 이른 반환보다 «위» 에 있다 — 몫이 둘이 된 첫 hook 이다.
     **판정은 아니다** — 닫으라고 하지 않는다. 실물에서 31일·15일 둘을 짚었다
+  - 2026-11-11: hook 전부가 문서 체계 표지 밖에서 출력도 파일도 없이 끝난다([DD-RM-68]<!--r529845604762-->) — `H1` 의 끊긴 링크 알림도 그 문턱 아래다.
 - `H2` **신설 환기**([SR-40]<!--r260158705239--> · 2026-08-06) — **실전 확인 통과** · 합성 시험 16건
   - 2026-08-08: 폴더 신설이면 **당위형**으로 · `doc-verify` 지목은 **뺐다**(40발화 · 0호출)
 - `H3`(Stop) — 되먹임형 · 문턱 **1** · 발화율 실측 6.7% · **`doc-trace` 를 지목한다**(2026-08-08)

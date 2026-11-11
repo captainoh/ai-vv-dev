@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-08
+updated: 2026-11-11
 status: reviewed
 tag: t171282400865
 source: [hooks/hooks.json, hooks/session_handoff_notice.py, install/install.ps1]
@@ -80,6 +80,7 @@ hook 은 harness 가 채우는 경로로 불리므로 **링크와 무관하게 �
 
 `hooks/session_handoff_notice.py` 옆이다 — **`hook H1` 이 세션 시작에 돌고 작업공간을 훑는다**
 (2026-09-08 확인 · `hooks.json` 의 `SessionStart` 선언).
+표지가 있는 저장소 폴더로 연 세션에서만 돈다(2026-11-11 · [DD-RM-68]<!--r529845604762-->) — 작업공간 루트로 연 세션은 알리지 않는다.
 **새 hook 을 만들지 않는다** — 발화 집합이 부분집합이 된다.
 
 ---

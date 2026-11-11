@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-09-26
+updated: 2026-11-11
 status: draft
 entrypoint: directory
 tag: t444593284832
@@ -32,6 +32,7 @@ tag: t444593284832
 | 13 | [Phase 13 ✅ — Codex 가 작업공간 `AGENTS.md` 를 읽는 조건을 잰다 (2026-09-26)](feature_task/phase_13.md)<!--r532128199089--> | 🟢 |
 | 14 | [Phase 14 ✅ — Codex 경로의 사슬을 세운다 · 요구 → 설계 (2026-09-26)](feature_task/phase_14.md)<!--r897235524806--> | 🟢 |
 | 15 | [Phase 15 ✅ — 적용기가 작업 원칙을 저장소마다 `AGENTS.md` 에도 넣는다 (2026-09-26)](feature_task/phase_15.md)<!--r336902614866--> | 🟢 |
+| 16 | [저장소마다 꾸러미를 켜는 세 번째 실행 경로 (2026-11-11)](feature_task/phase_16.md)<!--r771679230538--> | 🟡 |
 
 ## 변경이력
 

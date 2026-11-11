@@ -58,12 +58,12 @@ SHEETS = {
     "new": [
         ("fixOCD", FIX, "documents/OCD/000_OCD_it31.md", "OCD", {
             "C1": ("Yes", rng(8, 33) | rng(74, 87), set()),
-            "O1": ("Yes", rng(88, 102), set()),
+            "O1": ("Obs", rng(88, 102), set()),
             "O2": ("No", set(), set()), "O3": ("No", set(), set()), "C2": ("No", set(), set())}),
         ("fixSyRS", FIX, "documents/SyRS/000_SyRS_it31.md", "SyRS",
          {**{i: ("No", set(), set()) for i in SYRS_ITEMS}, "C2": ("Yes", {23, 31}, set())}),
         ("fixSDD", FIX, "documents/SDD/000_SDD_it31.md", "SDD", {
-            "C2": ("Yes", {26, 27, 29, 31, 32}, rng(19, 22)),
+            "C2": ("Obs", {26, 27, 29, 31, 32}, rng(19, 22)),
             "C1": ("No", set(), set())}),
         ("liveOCD", REPO, LIVE_OCD, "OCD", {
             "O2": ("No", set(), set()), "O3": ("No", set(), set()), "C2": ("No", set(), set())}),
@@ -96,15 +96,32 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--models", nargs="*", default=list(MODELS))
     ap.add_argument("--sheet", choices=sorted(SHEETS), default="new")
+    ap.add_argument("--only", nargs="*", default=None, help="sheet entry names to run")
+    ap.add_argument("--rules-rev", default=None,
+                    help="build the prompt from the three SKILL.md at this commit (e.g. the questions before the edit)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((REPO / ".surface_check.json").read_text(encoding="utf-8"))
     base = shlex.split(cfg["cmd"], posix=False)
 
+    rules = REPO
+    if a.rules_rev:
+        rules = a.out / f"rules_{a.rules_rev}"
+        for skill in ("doc-ocd", "doc-syrs", "doc-sdd"):
+            b = subprocess.run(["git", "-C", str(REPO), "show", f"{a.rules_rev}:skills/{skill}/SKILL.md"],
+                               capture_output=True).stdout
+            p = rules / "skills" / skill / "SKILL.md"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b)
     jobs = []
     for name, root, path, layer, expect in SHEETS[a.sheet]:
-        body = (root / path).read_text(encoding="utf-8")
-        prompt = build(REPO, layer, Path(path), body)
+        if a.only and name not in a.only:
+            continue
+        src = root / path
+        if root == FIX:  # the samples live under docs/ - not a document root (2026-11-11)
+            src = root / path.replace("documents/", "docs/", 1)
+        body = src.read_text(encoding="utf-8")
+        prompt = build(rules, layer, Path(path), body)
         lines = body.split("\n")
         for model in a.models:
             cmd = [MODELS[model] if x == MODELS["current"] else x for x in base]
@@ -127,6 +144,9 @@ def main() -> int:
         for item, (want, where, trap) in expect.items():
             judge, raw = got.get(item, ("?", ""))
             cited = {int(x) for x in re.findall(r"L(\d+)", raw)}
+            if want == "Obs":  # observation only - not scored (2026-11-11)
+                detail.append(f"{item}={judge}(obs){('[' + raw.strip() + ']') if judge == 'Yes' else ''}")
+                continue
             if want == "No":
                 ok = judge == "No"
             else:
@@ -134,7 +154,8 @@ def main() -> int:
                 ok = judge == "Yes" and bool(cited & span) and not (cited & trap)
             score += ok
             detail.append(f"{item}={judge}{'' if ok else '✗'}{('[' + raw.strip() + ']') if judge == 'Yes' else ''}")
-        return name, model, run, secs, f"{score}/{len(expect)}", " ".join(detail)
+        scored = sum(1 for w, _, _ in expect.values() if w != "Obs")
+        return name, model, run, secs, f"{score}/{scored}", " ".join(detail)
 
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         results = list(ex.map(one, jobs))

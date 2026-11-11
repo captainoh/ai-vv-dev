@@ -612,7 +612,7 @@ tag: t299259570106
 | Q-364 | `213559941443` | Q-364 |  | 수동 | [entry_2026-11-07_q364_edition_filter.md](Project_Task/completed_661_690/entry_2026-11-07_q364_edition_filter.md) | (파일) | 14 |
 | Q-365 | `661011227838` | Q-365 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-366 | `424640960253` | Q-366 |  | 수동 | [entry_2026-11-04_q366_sdd_pilot_feedback_round2.md](Project_Task/completed_661_690/entry_2026-11-04_q366_sdd_pilot_feedback_round2.md) | (파일) | 16 |
-| Q-367 | `443653904916` | Q-367 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 18 |
+| Q-367 | `443653904916` | Q-367 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 19 |
 | Q-368 | `572030488985` | Q-368 |  | 수동 | [entry_2026-11-05_q368_sdd_pilot_feedback_round3.md](Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md) | (파일) | 10 |
 | Q-369 | `245150034536` | Q-369 |  | 수동 | [entry_2026-11-07_q369_surface_log_recheck.md](Project_Task/completed_661_690/entry_2026-11-07_q369_surface_log_recheck.md) | (파일) | 5 |
 | Q-370 | `483873995512` | Q-370 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 12 |
@@ -634,9 +634,9 @@ tag: t299259570106
 | Q-386 | `910908945013` | Q-386 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-387 | `831340130596` | Q-387 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 11 |
 | Q-388 | `777944617326` | Q-388 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
-| Q-389 | `689465381208` | Q-389 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
+| Q-389 | `689465381208` | Q-389 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
-| Q-390 | `612645069627` | Q-390 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 9 |
+| Q-390 | `612645069627` | Q-390 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 10 |
 | Q-391 | `886076121427` | Q-391 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-392 | `376888628459` | Q-392 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-393 | `562385988283` | Q-393 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
@@ -2705,7 +2705,7 @@ tag: t299259570106
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
 | subtree_split_death_2026-11-06 | `835895093201` |  |  | 수동 | [subtree_split_death_2026-11-06.md](Analysis/subtree_split_death_2026-11-06.md) | (파일) | 2 |
 | support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](Guide/support_and_limits.md) | (파일) | 10 |
-| surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](Analysis/surface_answer_recheck.md) | (파일) | 3 |
+| surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](Analysis/surface_answer_recheck.md) | (파일) | 4 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
 | surface_model_38_comparison | `614820397551` |  |  | 수동 | [surface_model_38_comparison.md](Analysis/surface_model_38_comparison.md) | (파일) | 6 |
@@ -3501,7 +3501,7 @@ tag: t299259570106
 | work_plan | `980524000560` |  |  | 수동 | [work_plan.md](Works/e3_outside_root_note/work_plan.md) | (파일) | 2 |
 | work_plan | `980864089618` |  |  | 수동 | [work_plan.md](Works/phase_number_issue/work_plan.md) | (파일) | 7 |
 | work_plan | `981320674449` |  |  | 수동 | [work_plan.md](Works/recall_gaps/work_plan.md) | (파일) | 2 |
-| work_plan | `985223781830` |  |  | 수동 | [work_plan.md](Works/surface_review_refit/work_plan.md) | (파일) | 6 |
+| work_plan | `985223781830` |  |  | 수동 | [work_plan.md](Works/surface_review_refit/work_plan.md) | (파일) | 7 |
 | work_plan | `985975293337` |  |  | 수동 | [work_plan.md](Works/doc_eol_check/work_plan.md) | (파일) | 5 |
 | work_plan | `987463404563` |  |  | 수동 | [work_plan.md](Works/task_item_length_metric/work_plan.md) | (파일) | 6 |
 | work_plan | `988204365348` |  |  | 수동 | [work_plan.md](Works/edition_table_backfill/work_plan.md) | (파일) | 2 |

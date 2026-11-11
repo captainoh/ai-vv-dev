@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-370]<!--t483873995512--> 저장소마다 plugin 을 켜는 운영 — `OCD` 부터 사슬 · 고정 스크립트 · 저장소 넷 설치 검증 | 단계 3 `SDD` — `SyRS` 승인(사람) | [진척](Works/repo_session_plugin_scope/work_task.md)<!--r201572661529--> |
+| [Q-370]<!--t483873995512--> 저장소마다 plugin 을 켜는 운영 — `OCD` 부터 사슬 · 고정 스크립트 · 저장소 넷 설치 검증 | 단계 4 시험 계획 — `SDD` 승인(위임) | [진척](Works/repo_session_plugin_scope/work_task.md)<!--r201572661529--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

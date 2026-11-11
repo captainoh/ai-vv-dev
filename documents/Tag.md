@@ -625,7 +625,7 @@ tag: t299259570106
 | Q-367 | `443653904916` | Q-367 |  | 수동 | [entry_2026-11-11_q387_surface_review_refit.md](Project_Task/completed_661_690/entry_2026-11-11_q387_surface_review_refit.md) | 684차 · 2026-11-11 — 표면 검토를 재정비했다 … | 19 |
 | Q-368 | `572030488985` | Q-368 |  | 수동 | [entry_2026-11-05_q368_sdd_pilot_feedback_round3.md](Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md) | (파일) | 10 |
 | Q-369 | `245150034536` | Q-369 |  | 수동 | [entry_2026-11-07_q369_surface_log_recheck.md](Project_Task/completed_661_690/entry_2026-11-07_q369_surface_log_recheck.md) | (파일) | 5 |
-| Q-370 | `483873995512` | Q-370 |  | 수동 | [entry_2026-11-11_q370_repo_plugin_scope.md](Project_Task/completed_661_690/entry_2026-11-11_q370_repo_plugin_scope.md) | (파일) | 21 |
+| Q-370 | `483873995512` | Q-370 |  | 수동 | [entry_2026-11-11_q370_repo_plugin_scope.md](Project_Task/completed_661_690/entry_2026-11-11_q370_repo_plugin_scope.md) | (파일) | 22 |
 | Q-371 | `547070973495` | Q-371 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-372 | `597504220190` | Q-372 |  | 수동 | [entry_2026-11-07_q372_undecided_host_run.md](Project_Task/completed_661_690/entry_2026-11-07_q372_undecided_host_run.md) | (파일) | 2 |
 | Q-373 | `339687450590` | Q-373 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
@@ -658,6 +658,7 @@ tag: t299259570106
 | Q-399 | `355336659615` | Q-399 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | Q-400 | `935192653801` | Q-400 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-401 | `723297815243` | Q-401 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 46 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

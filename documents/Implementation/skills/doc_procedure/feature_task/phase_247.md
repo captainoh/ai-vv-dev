@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-11
-status: draft
+status: closed
 tag: t572032170937
 ---
 
@@ -13,7 +13,7 @@ tag: t572032170937
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-SK-11]<!--r341076145645--> · 앞 Phase [246](phase_246.md)<!--r397305279791--> |
 | **조율** | [Q-370 진척](../../../../Works/repo_session_plugin_scope/work_task.md)<!--r201572661529--> «단계 5» |
 | **변경 대상** | `skills/doc-coordinate/SKILL.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-seed/SKILL.md` · `skills/doc-migrate/SKILL.md` · `skills/doc-adopt/SKILL.md` |
-| **상태** | 멈춤 «`Q-370` 구현» — 미커밋 · 위임 검토 |
+| **상태** | **닫았다**(2026-11-11) — 구현 승인(위임) · `2e12e8b2` · 판 `v8.289` |
 
 ---
 

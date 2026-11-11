@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-11
-status: draft
+status: closed
 tag: t771679230538
 ---
 
@@ -13,7 +13,7 @@ tag: t771679230538
 | **상위** | [계획서](../feature_plan.md)<!--r580529733832--> · 설계 [DD-TM-11]<!--r106299657131--> · 앞 Phase [15](phase_15.md)<!--r336902614866--> |
 | **조율** | [Q-370 진척](../../../../Works/repo_session_plugin_scope/work_task.md)<!--r201572661529--> «단계 5» |
 | **변경 대상** | `install/enable_repo_plugin.ps1`(신설 · 진입점) · `scripts/repo_plugin.py`(신설 · 로직) · 시험 `tests/test_repo_plugin.py` · 안내 [install §3]<!--r927160511843--> · `Guide/application_scope.md` §1 |
-| **상태** | 멈춤 «`Q-370` 구현» — 미커밋 · 위임 검토 |
+| **상태** | **닫았다**(2026-11-11) — 구현 승인(위임) · `2e12e8b2` · 판 `v8.289` |
 
 ---
 

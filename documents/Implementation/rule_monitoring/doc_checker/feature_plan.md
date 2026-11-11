@@ -638,6 +638,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-11** — [Phase 277](feature_task/phase_277.md)<!--r324124697650--> — `DD-RM-69` 검사 묶음 19 단계 «꾸러미 켜짐». 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
+
 - **2026-11-08 (4차)** — [Phase 276](feature_task/phase_276.md)<!--r840215526072--> 을 닫았다 — 시험 `TestSkipReason` 단언 둘 · `check_all.skip_mark` · 뮤테이션 한 종 · 완료 681차(Claude Opus 5.5).
 
 - **2026-11-08 (3차)** — [Phase 276](feature_task/phase_276.md)<!--r840215526072--> 을 열었다 — 대기열 `Q-385`: 요구 `SR-99` · `SR-68` 을 시험 계획 `IT-15` 가 받는다 · 추적표 `SR-68` 의 «미구현» 을 걷는다 · 시험에 «건너뛴 단계마다 이유 한 줄» 단언(Claude Opus 5.5).

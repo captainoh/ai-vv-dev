@@ -166,6 +166,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-11** — [Phase 247](feature_task/phase_247.md)<!--r572032170937--> — `DD-SK-11` 표면 검토를 누가 맡나 · 들이기 끝의 «켤지». 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
+
 - **2026-11-11** — `doc-ocd` · `doc-syrs` · `doc-sdd` 의 표면 물음 `C2` 끝에 «규칙을 말하는 문장은 대상 밖» 을, 같은 skill 의 «쓰지 않는 것» 절 표에 «규칙을 말한다 → 낡지 않는다» 한 행을 더했다(한쪽만 고치면 갈라진다 — 340차와 같다).
   `doc-sdd` `C1` 에 «짝 Unit» 칸(`Q-367`)과 «이름으로 부른 것은 섞임이 아니다» · `doc-ocd` `C1` 에 «이름으로 부른 것» 을 더했다.
   근거는 재측정 [surface_answer_recheck](../../../Analysis/surface_answer_recheck.md)<!--r977367766052--> — 오탐 12 의 과반이 규범 문장이었다. 경위는 [`surface_review_refit`](../../../Works/surface_review_refit/work_plan.md)<!--r985223781830-->. Phase 를 열지 않았다 — 그 작업이 `Works` 다(Claude Opus 5.5).

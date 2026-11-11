@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-11
-status: draft
+status: closed
 tag: t204796682053
 ---
 
@@ -13,7 +13,7 @@ tag: t204796682053
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 설계 [DD-RM-68]<!--r529845604762--> · 앞 Phase [163](phase_163.md)<!--r244142134012--> |
 | **조율** | [Q-370 진척](../../../../Works/repo_session_plugin_scope/work_task.md)<!--r201572661529--> «단계 5» |
 | **변경 대상** | `hooks/harness.py`(`doc_system_root`) · `hooks/session_handoff_notice.py` · `hooks/doc_check_notice.py` · `hooks/session_close_notice.py` · `hooks/surface_check_notice.py` · `scripts/check_answer.py` · 시험 넷 고침 · 시험 `tests/test_hook_marker_gate.py` 신설 |
-| **상태** | 멈춤 «`Q-370` 구현» — 미커밋 · 위임 검토 |
+| **상태** | **닫았다**(2026-11-11) — 구현 승인(위임) · `2e12e8b2` · 판 `v8.289` |
 
 ---
 

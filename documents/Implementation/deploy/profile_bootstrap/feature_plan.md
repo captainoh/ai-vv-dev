@@ -78,6 +78,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 
 ## 변경이력
 
+- **2026-11-11** — [Phase 16](feature_task/phase_16.md)<!--r771679230538--> — `DD-TM-11` 저장소마다 꾸러미를 켜는 세 번째 실행 경로(`install/enable_repo_plugin.ps1` · `scripts/repo_plugin.py`). 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
+
 - **2026-09-26 (3차)** — [Phase 15](feature_task/phase_15.md)<!--r336902614866--> — 적용기 3단계가 같은 구간을 작업공간 바로 아래 저장소마다 `AGENTS.md` 에 넣고 git 에서 뺀다 — 추적 중이면 건너뛰고 알린다. `-Validate` · 단위 시험 · `IT-33`. `implements` 에 `DD-TM-06` 을 더했다. 사용자 확인 뒤 적용했고 여섯 저장소에서 Codex 세션 기록으로 확인했다 — `triangle_game` 은 추적 파일이라 빠진다. `Q-263` 을 573차로 닫았다
 
 - **2026-09-26 (2차)** — [Phase 14](feature_task/phase_14.md)<!--r897235524806--> — **진행 중**. Codex 경로의 사슬을 위층부터 세운다 — `SyRS` 에 [SR-128]<!--r202652121437--> · [SR-129]<!--r736723529876--> 를 신설했고, `SDD_deploy` 에 §13.3.1([DD-TM-06]<!--r216361529123-->)을 세웠다 — 저장소마다 · **장치에만**(git 밖). 안과 추적 방식 모두 2026-09-26 사용자 결정이다([ADR-0040](../../../Decisions/0040_codex_principles_per_repo_local.md)<!--r495858475957-->). `implements` 에는 **구현 Phase 가 닫힐 때** 더한다

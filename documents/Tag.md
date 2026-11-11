@@ -625,7 +625,7 @@ tag: t299259570106
 | Q-367 | `443653904916` | Q-367 |  | 수동 | [entry_2026-11-11_q387_surface_review_refit.md](Project_Task/completed_661_690/entry_2026-11-11_q387_surface_review_refit.md) | 684차 · 2026-11-11 — 표면 검토를 재정비했다 … | 19 |
 | Q-368 | `572030488985` | Q-368 |  | 수동 | [entry_2026-11-05_q368_sdd_pilot_feedback_round3.md](Project_Task/completed_661_690/entry_2026-11-05_q368_sdd_pilot_feedback_round3.md) | (파일) | 10 |
 | Q-369 | `245150034536` | Q-369 |  | 수동 | [entry_2026-11-07_q369_surface_log_recheck.md](Project_Task/completed_661_690/entry_2026-11-07_q369_surface_log_recheck.md) | (파일) | 5 |
-| Q-370 | `483873995512` | Q-370 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 13 |
+| Q-370 | `483873995512` | Q-370 |  | 수동 | [Project_Task.md](Project_Task.md) | 1. 진행 중 | 14 |
 | Q-371 | `547070973495` | Q-371 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-372 | `597504220190` | Q-372 |  | 수동 | [entry_2026-11-07_q372_undecided_host_run.md](Project_Task/completed_661_690/entry_2026-11-07_q372_undecided_host_run.md) | (파일) | 2 |
 | Q-373 | `339687450590` | Q-373 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
@@ -651,9 +651,9 @@ tag: t299259570106
 | Q-392 | `376888628459` | Q-392 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-393 | `562385988283` | Q-393 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
 | Q-394 | `761175513940` | Q-394 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
-| Q-395 | `963684012020` | Q-395 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
+| Q-395 | `963684012020` | Q-395 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 6 |
 | Q-396 | `162561730296` | Q-396 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
-| Q-397 | `230303846817` | Q-397 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-397 | `230303846817` | Q-397 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-398 | `389533666243` | Q-398 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-4 | `808236116966` | Q-4 |  | 수동 | [entry_2026-09-15_merge_block_preservation.md](Project_Task/completed_511_540/entry_2026-09-15_merge_block_preservation.md) | (파일) | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 46 |
@@ -2219,7 +2219,7 @@ tag: t299259570106
 | phase_15_sweep_mode | `681737397718` |  |  | 수동 | [phase_15_sweep_mode.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_15_sweep_mode.md) | (파일) | 3 |
 | phase_16 | `103674767569` |  |  | 수동 | [phase_16.md](Implementation/skills/doc_procedure/feature_task/phase_16.md) | (파일) | 2 |
 | phase_16 | `273535257018` |  |  | 수동 | [phase_16.md](Implementation/rule_monitoring/hooks/feature_task/phase_16.md) | (파일) | 1 |
-| phase_16 | `771679230538` |  |  | 수동 | [phase_16.md](Implementation/deploy/profile_bootstrap/feature_task/phase_16.md) | (파일) | 2 |
+| phase_16 | `771679230538` |  |  | 수동 | [phase_16.md](Implementation/deploy/profile_bootstrap/feature_task/phase_16.md) | (파일) | 3 |
 | phase_16 | `913066566384` |  |  | 수동 | [phase_16.md](Implementation/tag_tool/gen_tags/feature_task/phase_16.md) | (파일) | 4 |
 | phase_160 | `198060582333` |  |  | 수동 | [phase_160.md](Implementation/documentation_system/doc_rules/feature_task/phase_160.md) | (파일) | 4 |
 | phase_160 | `510250168722` |  |  | 수동 | [phase_160.md](Implementation/rule_monitoring/hooks/feature_task/phase_160.md) | (파일) | 5 |
@@ -2235,7 +2235,7 @@ tag: t299259570106
 | phase_163 | `618180540241` |  |  | 수동 | [phase_163.md](Implementation/documentation_system/doc_rules/feature_task/phase_163.md) | (파일) | 5 |
 | phase_163 | `975053973170` |  |  | 수동 | [phase_163.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_163.md) | (파일) | 2 |
 | phase_164 | `149291250225` |  |  | 수동 | [phase_164.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_164.md) | (파일) | 4 |
-| phase_164 | `204796682053` |  |  | 수동 | [phase_164.md](Implementation/rule_monitoring/hooks/feature_task/phase_164.md) | (파일) | 2 |
+| phase_164 | `204796682053` |  |  | 수동 | [phase_164.md](Implementation/rule_monitoring/hooks/feature_task/phase_164.md) | (파일) | 3 |
 | phase_164 | `758729908426` |  |  | 수동 | [phase_164.md](Implementation/documentation_system/doc_rules/feature_task/phase_164.md) | (파일) | 4 |
 | phase_165 | `375547496401` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md) | (파일) | 4 |
 | phase_165 | `650212635132` |  |  | 수동 | [phase_165.md](Implementation/documentation_system/doc_rules/feature_task/phase_165.md) | (파일) | 6 |
@@ -2481,7 +2481,7 @@ tag: t299259570106
 | phase_246 | `397305279791` |  |  | 수동 | [phase_246.md](Implementation/skills/doc_procedure/feature_task/phase_246.md) | (파일) | 4 |
 | phase_246 | `910038178080` |  |  | 수동 | [phase_246.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_246.md) | (파일) | 3 |
 | phase_247 | `109324729036` |  |  | 수동 | [phase_247.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_247.md) | (파일) | 4 |
-| phase_247 | `572032170937` |  |  | 수동 | [phase_247.md](Implementation/skills/doc_procedure/feature_task/phase_247.md) | (파일) | 2 |
+| phase_247 | `572032170937` |  |  | 수동 | [phase_247.md](Implementation/skills/doc_procedure/feature_task/phase_247.md) | (파일) | 3 |
 | phase_248 | `698331149064` |  |  | 수동 | [phase_248.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_248.md) | (파일) | 4 |
 | phase_249 | `707232850766` |  |  | 수동 | [phase_249.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_249.md) | (파일) | 5 |
 | phase_24_log_names_repo | `681951951100` |  |  | 수동 | [phase_24_log_names_repo.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_24_log_names_repo.md) | (파일) | 4 |
@@ -2521,7 +2521,7 @@ tag: t299259570106
 | phase_274 | `481302516696` |  |  | 수동 | [phase_274.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_274.md) | (파일) | 12 |
 | phase_275 | `926955186223` |  |  | 수동 | [phase_275.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_275.md) | (파일) | 7 |
 | phase_276 | `840215526072` |  |  | 수동 | [phase_276.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_276.md) | (파일) | 7 |
-| phase_277 | `324124697650` |  |  | 수동 | [phase_277.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_277.md) | (파일) | 2 |
+| phase_277 | `324124697650` |  |  | 수동 | [phase_277.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_277.md) | (파일) | 3 |
 | phase_28 | `210739166150` |  |  | 수동 | [phase_28.md](Implementation/tag_tool/gen_tags/feature_task/phase_28.md) | (파일) | 2 |
 | phase_28 | `257991338307` |  |  | 수동 | [phase_28.md](Implementation/rule_monitoring/relation_checkers/feature_task/phase_28.md) | (파일) | 2 |
 | phase_28 | `458716948573` |  |  | 수동 | [phase_28.md](Implementation/rule_monitoring/hooks/feature_task/phase_28.md) | (파일) | 2 |
@@ -3508,7 +3508,7 @@ tag: t299259570106
 | work_plan | `946712176509` |  |  | 수동 | [work_plan.md](Works/tag_directive_scope_rule/work_plan.md) | (파일) | 3 |
 | work_plan | `947814046216` |  |  | 수동 | [work_plan.md](Works/warning_stock_cleanup/work_plan.md) | (파일) | 2 |
 | work_plan | `955849238197` |  |  | 수동 | [work_plan.md](Works/tag_cross_repo_reference/work_plan.md) | (파일) | 6 |
-| work_plan | `956446864673` |  |  | 수동 | [work_plan.md](Works/repo_session_plugin_scope/work_plan.md) | (파일) | 14 |
+| work_plan | `956446864673` |  |  | 수동 | [work_plan.md](Works/repo_session_plugin_scope/work_plan.md) | (파일) | 18 |
 | work_plan | `960048721898` |  |  | 수동 | [work_plan.md](Works/alias_length_cap/work_plan.md) | (파일) | 2 |
 | work_plan | `960102915022` |  |  | 수동 | [work_plan.md](Works/skill_spec_retrofit/work_plan.md) | (파일) | 1 |
 | work_plan | `960195363484` |  |  | 수동 | [work_plan.md](Works/mapping_table_parse/work_plan.md) | (파일) | 3 |
@@ -3579,7 +3579,7 @@ tag: t299259570106
 | work_task | `198882983157` |  |  | 수동 | [work_task.md](Works/skill_spec_retrofit/work_task.md) | (파일) | 1 |
 | work_task | `200855006888` |  |  | 수동 | [work_task.md](Works/comment_sweep_2026-09/work_task.md) | (파일) | 1 |
 | work_task | `201469444984` |  |  | 수동 | [work_task.md](Works/declaration_kind_split/work_task.md) | (파일) | 1 |
-| work_task | `201572661529` |  |  | 수동 | [work_task.md](Works/repo_session_plugin_scope/work_task.md) | (파일) | 6 |
+| work_task | `201572661529` |  |  | 수동 | [work_task.md](Works/repo_session_plugin_scope/work_task.md) | (파일) | 7 |
 | work_task | `202004087019` |  |  | 수동 | [work_task.md](Works/ocd_chain_checks/work_task.md) | (파일) | 2 |
 | work_task | `202778857925` |  |  | 수동 | [work_task.md](Works/walkthrough_status_unify/work_task.md) | (파일) | 0 |
 | work_task | `206765507259` |  |  | 수동 | [work_task.md](Works/rule_monitoring_plan_narrowing/work_task.md) | (파일) | 1 |

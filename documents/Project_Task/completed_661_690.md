@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 685 | 2026-11-11 | [저장소마다 plugin 을 켠다 — 문서 체계를 쓰는 저장소에서만 skill 과 검사가 돈다 · 체계 밖에서는 hook 이 침묵한다](completed_661_690/entry_2026-11-11_q370_repo_plugin_scope.md)<!--r483873995512--> | — |
 | 684 | 2026-11-11 | [표면 검토를 재정비했다 — 규범 문장을 물음에서 빼고 채점표를 고정 표본으로 · 검토자 Gemini 4 Argon](completed_661_690/entry_2026-11-11_q387_surface_review_refit.md)<!--r831340130596--> | — |
 | 683 | 2026-11-11 | [규격 검사 표의 낡은 행을 지금 코드에 맞췄다 · 판 v8.288](completed_661_690/entry_2026-11-11_q390_spec_check_table_stale_rows.md)<!--r612645069627--> | — |
 | 682 | 2026-11-11 | [감시 층 · 최상위 설계를 «규범» 만 담게 고쳤다 — 묶음 5 ~ 10](completed_661_690/entry_2026-11-11_q381_sdd_normative_rm_top.md)<!--r124790145513--> | — |

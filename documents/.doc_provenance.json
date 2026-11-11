@@ -310,7 +310,7 @@
     "scripts/check_docs.py": "78808f7351e2bf50626af40ae8f017193594741fb0a7b7d34ba13799610361da",
     "scripts/gen_tags.py": "2539846245414a16b03ed588a8d5de6546f3b007fb14dc7213c49037363dfe4c",
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8",
-    ".doccheck.json": "f9d233a2fc5060aa7e60553b6a23ace349138c9836946e189903372abff074d3"
+    ".doccheck.json": "680b7da9d1ac73b8b3fb6cf2371eff99aadc6997b2b7ab9ce8ca36c35200d9ac"
   },
   "documents/SDD/030_SDD_skills.md": {
     "skills/": "db6552a979df9082097afcc10e0f53f776ad79366b67526d5cf934378ede5d6c",

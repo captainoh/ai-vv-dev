@@ -34,7 +34,6 @@ source:
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · DD-RM-07 | 2026-07-31 | 104 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 자기 참조 규칙은 만들 수 없다 | 2026-08-01 | 103 |
 | [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · 1.2 「검사기」와 「hook」은 마주 세울 수 없다 | 2026-08-02 | 102 |
-| [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 도입 사다리 | 2026-08-02 | 102 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 이 층에만 있는 위험 — 대리 지표가 가장 얇다 | 2026-08-02 | 102 |
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 2.3 상태 검사기 — 경로마다 검사 «집합» 이 다르다 | 2026-08-03 | 101 |
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드 구조 — 진입점 하나, 실행 함수 둘 | 2026-08-03 | 101 |
@@ -48,7 +47,6 @@ source:
 | [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 4. 분할된 설계 | 2026-08-09 | 95 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 동작 — 껍데기가 경로를 뽑아 상태 검사기에 넘긴다 | 2026-08-14 | 90 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 착수 동기는 이었고 이행 요구는 다 | 2026-08-14 | 90 |
-| [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 «않는다» — 목록만 띄운다 | 2026-08-14 | 90 |
 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 않는다 — 조건을 제시한다 | 2026-08-14 | 90 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 그러면 누가 보는가 — 기록으로 남긴다 (`--log`) | 2026-08-15 | 89 |
 | [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 84 |
@@ -90,6 +88,8 @@ source:
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판정 단위는 «바뀐 파일» 이다 | 2026-10-15 | 28 |
 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 17 |
 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> · 다른 harness | 2026-11-12 | 0 |
+| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 등급 — 늘었을 때만 `exit 1` | 2026-11-12 | 0 |
+| [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> · 13.12 `검사 D36` — 접히지 않은 다중 닻 | 2026-11-12 | 0 |
 | [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 0 |
 
 ## 용어 요약표

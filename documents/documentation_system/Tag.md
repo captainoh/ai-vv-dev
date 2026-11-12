@@ -110,11 +110,11 @@ tag: t185390181258
 | 031_hook_doc | `578108176232` |  |  | 수동 | [031_hook_doc.md](../SDD/020_SDD_rule_monitoring/031_hook_doc.md) | (파일) | 10 |
 | 031_seed | `700056190012` |  |  | 수동 | [031_seed.md](../SDD/040_SDD_documentation_system/031_seed.md) | (파일) | 1 |
 | 032_edition | `447262392437` |  |  | 수동 | [032_edition.md](../SDD/040_SDD_documentation_system/032_edition.md) | (파일) | 1 |
-| 032_hook_answer | `686620836061` |  |  | 수동 | [032_hook_answer.md](../SDD/020_SDD_rule_monitoring/032_hook_answer.md) | (파일) | 5 |
+| 032_hook_answer | `686620836061` |  |  | 수동 | [032_hook_answer.md](../SDD/020_SDD_rule_monitoring/032_hook_answer.md) | (파일) | 4 |
 | 033_absorb | `477291135066` |  |  | 수동 | [033_absorb.md](../SDD/040_SDD_documentation_system/033_absorb.md) | (파일) | 1 |
 | 033_hook_code | `640646983620` |  |  | 수동 | [033_hook_code.md](../SDD/020_SDD_rule_monitoring/033_hook_code.md) | (파일) | 6 |
 | 034_generated | `706495815111` |  |  | 수동 | [034_generated.md](../SDD/040_SDD_documentation_system/034_generated.md) | (파일) | 1 |
-| 034_hook_session | `116360415916` |  |  | 수동 | [034_hook_session.md](../SDD/020_SDD_rule_monitoring/034_hook_session.md) | (파일) | 4 |
+| 034_hook_session | `116360415916` |  |  | 수동 | [034_hook_session.md](../SDD/020_SDD_rule_monitoring/034_hook_session.md) | (파일) | 3 |
 | 035_hook_exec_guard | `438441711682` |  |  | 수동 | [035_hook_exec_guard.md](../SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md) | (파일) | 2 |
 | 035_secret_grades | `647252225884` |  |  | 수동 | [035_secret_grades.md](../SDD/040_SDD_documentation_system/035_secret_grades.md) | (파일) | 1 |
 | 036_code_map_undecided | `580836860695` |  |  | 수동 | [036_code_map_undecided.md](../SDD/040_SDD_documentation_system/036_code_map_undecided.md) | (파일) | 1 |
@@ -125,7 +125,7 @@ tag: t185390181258
 | 042_non_chain | `150836452926` |  |  | 수동 | [042_non_chain.md](042_non_chain.md) | (파일) | 5 |
 | 050_SDD_tag_tool | `400381723350` |  |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | (파일) | 57 |
 | 050_format | `667921356548` |  |  | 수동 | [050_format.md](050_format.md) | (파일) | 8 |
-| 050_thresholds | `214130400267` |  |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | (파일) | 10 |
+| 050_thresholds | `214130400267` |  |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | (파일) | 11 |
 | 051_checks | `480613817871` |  |  | 수동 | [051_checks.md](051_checks.md) | (파일) | 5 |
 | 052_reference | `804344619145` |  |  | 수동 | [052_reference.md](052_reference.md) | (파일) | 3 |
 | 060_file_refs | `362881670323` |  |  | 수동 | [060_file_refs.md](../SDD/050_SDD_tag_tool/060_file_refs.md) | (파일) | 1 |
@@ -143,7 +143,7 @@ tag: t185390181258
 | 120_rollout | `363383863613` |  |  | 수동 | [120_rollout.md](../SDD/050_SDD_tag_tool/120_rollout.md) | (파일) | 1 |
 | 130_applicator | `265661258160` |  |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | (파일) | 1 |
 | 130_edition | `702702128390` |  |  | 수동 | [130_edition.md](130_edition.md) | (파일) | 2 |
-| 130_tag_integrity | `354559569485` |  |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | (파일) | 5 |
+| 130_tag_integrity | `354559569485` |  |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | (파일) | 6 |
 | 140_context | `168262308013` |  |  | 수동 | [140_context.md](../SDD/050_SDD_tag_tool/140_context.md) | (파일) | 1 |
 | 140_exporter | `722526924383` |  |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | (파일) | 1 |
 | 140_path_integrity | `236557190545` |  |  | 수동 | [140_path_integrity.md](../SDD/020_SDD_rule_monitoring/140_path_integrity.md) | (파일) | 11 |
@@ -338,7 +338,7 @@ tag: t185390181258
 | DD-RM-55 | `988452663054` | DD-RM-55 |  | 수동 | [033_hook_code.md](../SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.14 Stop 판정은 «어느 저장소» 를 보나 — 경로가… | 5 |
 | DD-RM-56 | `557300615566` | DD-RM-56 |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | 세지 않는 것 — 저장소 «상태» 는 기준선 밖이다 ( · … | 14 |
 | DD-RM-57 | `722696399683` | DD-RM-57 |  | 수동 | [210_queue_number.md](../SDD/020_SDD_rule_monitoring/210_queue_number.md) | 21. 발급 최대를 «닻» 으로 구한다 — 이행 (DD-RM… | 10 |
-| DD-RM-58 | `631566135488` | DD-RM-58 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.9 SyRS 는 «진입 파일 + 조각» 으로 읽는다 (… | 6 |
+| DD-RM-58 | `631566135488` | DD-RM-58 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.9 SyRS 는 «진입 파일 + 조각» 으로 읽는다 (… | 8 |
 | DD-RM-59 | `789832679673` | DD-RM-59 |  | 수동 | [220_structural_words.md](../SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22. 구조 낱말 — 병기를 떼고 견준다 — 이행 (DD-R… | 9 |
 | DD-RM-60 | `590342272312` | DD-RM-60 |  | 수동 | [220_structural_words.md](../SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.4 본문 언어와 무관하다 — 이행 (DD-RM-60) | 7 |
 | DD-RM-61 | `988001389307` | DD-RM-61 |  | 수동 | [230_secret_grades.md](../SDD/020_SDD_rule_monitoring/230_secret_grades.md) | 23. 문서 목록에서 비밀 등급 폴더를 뺀다 — 이행 (DD… | 8 |
@@ -902,7 +902,7 @@ tag: t185390181258
 | SR-24 | `817421952459` | SR-24 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-24 · MCP 의 장치 종속 값 이식 | 5 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 13 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
-| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 79 |
+| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 80 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 222 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 12 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
@@ -912,12 +912,12 @@ tag: t185390181258
 | SR-34 | `548586679669` | SR-34 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 134 |
 | SR-35 | `937137554419` | SR-35 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | ~~SR-35~~ · 문서와 코드 사이의 정합성을 검사한다 | 2 |
 | SR-36 | `819939602229` | SR-36 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-36 · 되풀이되는 절차를 skill 로 제공한다 | 137 |
-| SR-37 | `955597073367` | SR-37 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-37 · 세션 «시작» 절차를 harness 가 띄운다 | 60 |
+| SR-37 | `955597073367` | SR-37 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-37 · 세션 «시작» 절차를 harness 가 띄운다 | 62 |
 | SR-38 | `901241810152` | SR-38 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-38 · 세션 «종료» 시 handoff 필요 «판정 … | 47 |
-| SR-39 | `152053730242` | SR-39 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-39 · AI 답변의 가독성 규격 이탈을 기계가 «잰다» | 73 |
+| SR-39 | `152053730242` | SR-39 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-39 · AI 답변의 가독성 규격 이탈을 기계가 «잰다» | 76 |
 | SR-40 | `260158705239` | SR-40 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-40 · 문서가 «새로» 생기면 «배치와 양식을 검토하… | 57 |
 | SR-41 | `659844952337` | SR-41 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 71 |
-| SR-42 | `398065835275` | SR-42 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 44 |
+| SR-42 | `398065835275` | SR-42 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 47 |
 | SR-43 | `150995637068` | SR-43 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 32 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 39 |
 | SR-45 | `779814695026` | SR-45 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 56 |
@@ -942,7 +942,7 @@ tag: t185390181258
 | SR-65 | `285730419664` | SR-65 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-65 · 닻을 거둘 수 없는 자리에서는 «해소» 를 판… | 19 |
 | SR-66 | `822742061632` | SR-66 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-66 · 저장소의 문서 파일은 CR 바이트를 갖지 않는다 | 14 |
 | SR-67 | `367911559419` | SR-67 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-67 · 문서가 없는 project 에 «생성기가 돌 … | 7 |
-| SR-68 | `932290108020` | SR-68 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-68 · 건너뛴 검사는 «왜» 건너뛰었는지 밝힌다 | 28 |
+| SR-68 | `932290108020` | SR-68 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-68 · 건너뛴 검사는 «왜» 건너뛰었는지 밝힌다 | 29 |
 | SR-69 | `422909862839` | SR-69 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-69 · 사슬 골격을 심으면 그 자리에서 «채울 시점»… | 7 |
 | SR-70 | `192882004525` | SR-70 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | ~~SR-70~~ · 문서를 이미 가진 project 를 옮… | 8 |
 | SR-71 | `203299897369` | SR-71 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-71 · 본보기의 사본을 project 마다 만들기 | 9 |
@@ -965,7 +965,7 @@ tag: t185390181258
 | SR-88 | `621344577922` | SR-88 |  | 수동 | [016_anchor_resolve.md](../SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md) | SR-88 · 같은 작업 트리의 «형제 루트» 사전을 재료로… | 6 |
 | SR-89 | `482523507459` | SR-89 |  | 수동 | [016_anchor_resolve.md](../SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md) | SR-89 · 규격 저장소 사전을 재료로 쓴다 | 11 |
 | SR-90 | `285873312318` | SR-90 |  | 수동 | [016_anchor_resolve.md](../SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md) | SR-90 · 밖 이름 캐시는 «조회» 에만 쓴다 | 16 |
-| SR-91 | `920698034488` | SR-91 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-91 · 체계를 채택한 저장소는 자기가 따라온 규격버전… | 36 |
+| SR-91 | `920698034488` | SR-91 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-91 · 체계를 채택한 저장소는 자기가 따라온 규격버전… | 37 |
 | SR-92 | `928440498860` | SR-92 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-92 · 규격은 버전마다 한 줄을 갖고, 그 줄이 «이… | 7 |
 | SR-93 | `929525379669` | SR-93 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-93 · 규격버전 m 이 주어지면 m 다음부터 최신까지… | 15 |
 | SR-94 | `243804936609` | SR-94 |  | 수동 | [017_edition_roundtrip.md](../SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md) | SR-94 · 이행은 버전 하나를 단위로 밟고, 그 단위가 … | 20 |
@@ -3210,7 +3210,7 @@ tag: t185390181258
 | work_plan | `114496613023` |  |  | 수동 | [work_plan.md](../Works/completed_entry_checks/work_plan.md) | (파일) | 3 |
 | work_plan | `114497340530` |  |  | 수동 | [work_plan.md](../Works/declaration_still_true/work_plan.md) | (파일) | 4 |
 | work_plan | `119006272484` |  |  | 수동 | [work_plan.md](../Works/surface_c2_target/work_plan.md) | (파일) | 3 |
-| work_plan | `119784181029` |  |  | 수동 | [work_plan.md](../Works/rm_chain_cleanup/work_plan.md) | (파일) | 3 |
+| work_plan | `119784181029` |  |  | 수동 | [work_plan.md](../Works/rm_chain_cleanup/work_plan.md) | (파일) | 5 |
 | work_plan | `121481306136` |  |  | 수동 | [work_plan.md](../Works/syrs_flat_form_and_template_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `124300303612` |  |  | 수동 | [work_plan.md](../Works/edition_drift_alarm/work_plan.md) | (파일) | 6 |
 | work_plan | `125630853975` |  |  | 수동 | [work_plan.md](../Works/surface_s1_precision/work_plan.md) | (파일) | 8 |

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-10
+updated: 2026-11-12
 status: reviewed
 tag: t475985684991
 source:
@@ -141,7 +141,7 @@ source:
 
 **하위층 ID 도 재료다** (2026-08-26) — 요구·설계 ID · **검사 코드** · **`Phase N`** 같은 계열이다.
 **스크립트 파일명도 재료다** — **폴더 접두를 안 따진다**(2026-08-26).
-**SDD 층은 파일명 대신 하위층 «문서» 경로(`Implementation/` · `Integration_Test/`)를 본다**(사용자 결정 2026-10-28 · surface_checker Phase 228).
+**SDD 층은 파일명 대신 하위층 «문서» 경로(`Implementation/` · `Integration_Test/`)를 본다**(사용자 결정 2026-10-28).
 **접두 «목록» 은 계속 새는 자리다**(추정) — 목록을 늘리지 않고 조건 자체를 없앴다.
 **시점 낱말에는 조사 없는 「지금」이 든다.**
 시점 낱말의 값은 코드(`scripts/surface_candidates.py` 의 `TIME`)가 정본이다 — 여기는 넣는 까닭만 적는다.

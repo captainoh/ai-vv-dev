@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 묶음 W3 — 감시 층 개편의 사슬 뒷정리(`Q-357` · `Q-391` · `Q-388` · `Q-409`) | `SDD` 층 | [진척](Works/rm_chain_cleanup/work_task.md)<!--r170207577007--> |
+| 묶음 W3 — 감시 층 개편의 사슬 뒷정리(`Q-357` · `Q-391` · `Q-388` · `Q-409`) | 시험 계획 판정 | [진척](Works/rm_chain_cleanup/work_task.md)<!--r170207577007--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

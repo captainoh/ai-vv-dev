@@ -13,7 +13,7 @@ tag: t382887529695
 | **대기열** | `Q-397` · `Q-402` · `Q-408` · 덧(떼어 낸 작업 폴더의 준비를 누가 하나 — 대기열 항목 없음) |
 | **변경 대상** | 감시 설계 [SDD_RM]<!--r249948547057--> 의 기록 자리 문장([감시범주]<!--r199595199472--> · `031_hook_doc` · `032_hook_answer` · `180_harness_port`) · 문서 도구 설계 [DD-SK-12]<!--r510474408079--> — 층마다 확정은 5 절 |
 | **진척** | [work_task.md](work_task.md)<!--r274376867304--> · 결과는 [walkthrough](walkthrough.md)<!--r738410821912--> |
-| **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 고칠 자리가 감시 층 hook(`rule_monitoring/hooks`) · 답변 측정(`rule_monitoring/answer_checker`) · 문서 절차 skill(`skills/doc_procedure`) Feature 에 걸친다 |
+| **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 고칠 자리가 감시 층 hook(`rule_monitoring/hooks`) · 표면 검사기(`rule_monitoring/surface_checker`) · 답변 측정(`rule_monitoring/answer_checker`) · 문서 절차 skill(`skills/doc_procedure`) Feature 에 걸친다(2026-11-12 `SDD` 층에서 표면 검사기를 더했다 — `check_surface.py` 의 Feature 다) |
 | **작성** | 2026-11-12 · Claude Opus 5.5(`ai_agent_skills` 작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261112-5` · 바탕 `87755f66`) |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳**
@@ -150,9 +150,9 @@ hook 둘이 작업공간에 기록 파일을 남긴다.
 |---|---|---|
 | `hooks/harness.py` — 기록 자리 함수 신설 | 3.2 | `rule_monitoring/hooks` |
 | `hooks/surface_check_notice.py` — `--log` · `_keep_reentry_failure` 자리 | 3.2 | `rule_monitoring/hooks` |
-| `scripts/check_surface.py` — 회차 행 · 회전 몫 · `--log` 기본값 · `via` · `repo` | 3.1 · 3.2 | `rule_monitoring/hooks` |
+| `scripts/check_surface.py` — 회차 행 · 회전 몫 · `--log` 기본값 · `via` · `repo` | 3.1 · 3.2 | `rule_monitoring/surface_checker` |
 | `scripts/check_answer.py` — `_log_dir` 가 새 함수를 부른다 | 3.2 | `rule_monitoring/answer_checker` |
-| 시험 `tests/test_surface_log_*.py` · `test_surface_hook.py` · `test_check_answer.py` · `test_harness_adapter.py` | 3.1 · 3.2 | 위 둘 |
+| 시험 `tests/test_surface_log_*.py` · `test_surface_hook.py` · `test_check_answer.py` · `test_harness_adapter.py` | 3.1 · 3.2 | 위 셋 |
 | `skills/doc-coordinate/SKILL.md` §4 | 3.3 | `skills/doc_procedure` |
 
 - **`scripts/check_surface.py` 를 3.1 · 3.2 가 함께 고친다** — 구현 단위를 «자리(3.2) 먼저 → 내용(3.1)» 차례로 나눠 같은 커밋에 섞지 않는다.
@@ -201,7 +201,8 @@ Phase 파일은 구현 걸음에서 연다 — 그때 이 표에 번호 · 링�
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (구현 때) | 3.2 기록 자리 함수 · 표면 hook 자리 · 3.1 회차 행 · 회전 몫 · `via` · `repo` | `Implementation/rule_monitoring/hooks/` |
+| (구현 때) | 3.2 기록 자리 함수 · 표면 hook 자리 | `Implementation/rule_monitoring/hooks/` |
+| (구현 때) | 3.1 회차 행 · 회전 몫 · `via` · `--log` 기본값 · `repo` | `Implementation/rule_monitoring/surface_checker/` |
 | (구현 때) | 3.2 `_log_dir` 가 공용 함수를 부른다 | `Implementation/rule_monitoring/answer_checker/` |
 | (구현 때) | 3.3 [doc-coordinate §4]<!--r464488048096--> «누가 · 언제» | `Implementation/skills/doc_procedure/` |
 

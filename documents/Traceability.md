@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 45 | 45 | 0 |
 | SyRS | 192 | 192 | 0 |
-| SDD | 140 | 140 | 0 |
+| SDD | 141 | 140 | 1 |
 | Impl | 19 | 11 | 8 |
 | Test | 43 | — | — |
 
@@ -36,6 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `DD-RM-72` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -180,7 +181,7 @@ tag: t180225282494
 
 | 요구 | 어느 설계 | 절 | 이행물 |
 |---|---|---|---|
-| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `020_SDD_rule_monitoring` | **[§1](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756-->**·**[§3.11.1](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r507957193423-->**·**[§3.11.2](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r518019415053-->** | 외부 검토자 · hook · 층 판정 |
+| [SR-43] 문장 표면 · [SR-44] 그 자리에서 · [SR-45] 건너뜀이 남는다 | `020_SDD_rule_monitoring` | **[§1](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472-->**(범주 `D`) · **[§3.11](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r286005509756-->**·**[§3.11.1](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r507957193423-->**·**[§3.11.2](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r518019415053-->**·**[§3.15.2](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r405974970011-->** | 외부 검토자 · hook · 층 판정 |
 | [SR-30]<!--r880583194675--> 문서 사이의 연쇄 | `020_SDD_rule_monitoring` | **[§4](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r464105706355-->** (+[§1](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r199595199472--> 끝·[§2.1](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r627927397719-->) | 변경 계약 · 공통 규칙 |
 | [SR-31]<!--r987475076542--> 코드 변경 «환기» | `020_SDD_rule_monitoring` | **[§3.4](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r656240867854-->** | `hook H3` — **되먹임**(08-04) |
 | [SR-32]<!--r561898453301--> 문서 규격 이탈 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262-->** 검사기 · **[§5](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r297807378910-->** · **[§3.9](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r782887839036-->** | 문서 검사기 · **`hook H8`**(마감 시점 되먹임 · 2026-08-14) — 답변은 [SR-39]<!--r152053730242--> 가 갖는다 |
@@ -196,7 +197,7 @@ tag: t180225282494
 | [SR-34]<!--r548586679669--> 관련 파일 짚기 | `020_SDD_rule_monitoring` | **[§4.2](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
 | [SR-37]<!--r955597073367--> 세션 «시작» | `020_SDD_rule_monitoring` | **[§3.6](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r882574952911-->** | `hook H1` |
 | [SR-38]<!--r901241810152--> 세션 «종료» | `020_SDD_rule_monitoring` | **[§3.5](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r205802159187-->** | `hook H4` |
-| [SR-39]<!--r152053730242--> 답변 가독성 | `020_SDD_rule_monitoring` | **[§3.2](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r198367223677-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
+| [SR-39]<!--r152053730242--> 답변 가독성 | `020_SDD_rule_monitoring` | **[§3.2](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r198367223677-->** · **[§3.15.2](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r405974970011-->** | 답변 검사 — **1단(알림형)** · 로그는 option |
 | [SR-40]<!--r260158705239--> 문서 신설 «환기» | `020_SDD_rule_monitoring` | **[§3.7](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r624051512088-->** | `hook H2` 확장 |
 | [SR-41]<!--r659844952337--> 환기의 «이행» | `020_SDD_rule_monitoring` | **[§3.8](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r499634772542-->** | `hook H7`(`Stop` · `H3` 과 문턱 독립) |
 | [SR-47]<!--r978710856005--> 마감 «완결성» | `020_SDD_rule_monitoring` | **[§3.13](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r768867648912-->** | `hook H11`(`Stop` · `H8` 과 문턱 독립) |
@@ -395,6 +396,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-12 (5차)** — **§4.2 의 [SR-45]<!--r779814695026--> 행과 [SR-39]<!--r152053730242--> 행에 감시 설계 §3.15.2([DD-RM-72]<!--r405974970011-->)를 더했다** — hook 기록의 자리. 경위: [W2 계획서](Works/hook_log_home/work_plan.md)<!--r382887529695-->.
 
 - **2026-11-12 (4차)** — **§4.1 `OC-0004` 행에 [SR-198]<!--r550141757537--> · §4.2 에 두 행** — `SR-198` → 감시 설계 §10.11([DD-RM-71]<!--r407229113227-->) · `SR-197` → Tag 도구 설계 §11.13. 경위: [W1 계획서](Works/worktree_first_snags/work_plan.md)<!--r843744718730-->.
 

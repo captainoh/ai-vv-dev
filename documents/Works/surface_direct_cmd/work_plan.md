@@ -103,8 +103,8 @@ tag: t652660240169
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 0 ~ 3 · 5 | 계획 · 사슬 층 · 시험 계획 판정 · 마감 | 이 폴더 |
-| 4 | 검사기가 설정 파일에서 검토자 명령을 읽는다 | `Implementation/rule_monitoring/surface_checker/` Phase 232(그때 연다 · 이 계획서를 되가리킨다) |
-| 4b | 작업자 쪽 곁 문서에 명령 한 줄 | `Implementation/skills/doc_procedure/` Phase 251(그때 연다) |
+| 4 | 검사기가 설정 파일에서 검토자 명령을 읽는다 | [surface_checker Phase 232](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_232.md)<!--r784440014825--> |
+| 4b | 작업자 쪽 곁 문서에 명령 한 줄 | [doc_procedure Phase 251](../../Implementation/skills/doc_procedure/feature_task/phase_251.md)<!--r194745164885--> |
 
 - 물음 1 의 답이 (나)면 4 가 빠져 자리가 하나(`doc_procedure`)가 된다 — 그때 이 표를 걷고 조율형을 풀지 사람에게 묻는다.
 

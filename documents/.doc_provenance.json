@@ -164,7 +164,7 @@
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381",
     "skills/doc-work/references/skeleton.md": "893de9173dbae2691648d5c54de52421ba9d0536cf84db1caad64085b3bce2a5",
     "skills/doc-work/references/tag_generators.md": "b8aad72c4878aeb51e86d6fa0ffb117169c45c8785db7f4217a2eff1d587d045",
-    "skills/doc-work/references/worker_side.md": "82457587832a955c0682b553932bddd57471b9dfc6f6eac2119862c57c46e88e",
+    "skills/doc-work/references/worker_side.md": "5209448cfeed1fc496df73a593c3fe9f08972c432dbd94636de1f0f854efa34f",
     "skills/doc-work/references/queue_closing.md": "91b3219fc90e50e62a2991bfafb06e1a16d41e65835dc1ab7d3c1c0b5bbdc800",
     "skills/doc-work/references/staleness_update.md": "550f5de4aa17097721060c23a5947c340307f660e1710580aa11f1650834ff6d",
     "skills/doc-verify/references/check_all_steps.md": "a2bf1854f0d9cdc339adf64c62ae255c24e0054f29005f84d1247fb60c98b3e3",
@@ -316,7 +316,7 @@
     ".doccheck.json": "971584b929f37d1584a30c2b40a464e131cae0fce44cbe1959a9e9b1c5f4d139"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "87a599adb7ea93f80a785af1fc9d2a51de5ff32e1584f35252d6da66ee64b5b6",
+    "skills/": "6d127b4d8f79cc214193c4b94d5b786d3471bd30af1ccaa9f16281b5ebd083dc",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/SDD/040_SDD_documentation_system.md": {

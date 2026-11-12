@@ -8771,12 +8771,17 @@ def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
               f"{pct(key,0.9):>9.1f}{pct(key,1.0):>9.1f}")
 
 
+FIXTURE_PART = "fixtures"   # 시험 표본의 자리 — 그 아래 `documents` 는 루트가 아니다(`Q-396`)
+
+
 def find_doc_roots(root: Path, docs: str) -> list[Path]:
     """`<docs>/` 를 가진 «부모» 경로를 유도한다. subtree 를 흡수하면 여럿이 된다([체계 §2.2]<!--r730113140384-->).
 
     🔴 **목록을 선언하지 않는다** — 흡수·제거할 때마다 갈라진다(작업 원칙 WP-21).
     🔴 **git 이 아는 파일만** 본다 — `node_modules`·`vendor`·`.venv` 안의 `documents` 를
        루트로 잡으면 오탐이 쏟아진다. git 밖이면 재귀 탐색으로 물러선다.
+    🔴 **시험 표본은 루트가 아니다** — `fixtures` 마디 아래의 `documents` 는 거른다(두 갈래 다)
+       ([다중루트]<!--r679125401804--> · `Q-396`). 잡히면 생성기가 표본에 번호를 심고 사전을 만든다(2026-11-11).
     """
     out: set[Path] = set()
     # 🔴 `-z` + quotepath=false — 한글·공백 경로를 git 이 "..." 로 인용해 내보내면
@@ -8790,10 +8795,13 @@ def find_doc_roots(root: Path, docs: str) -> list[Path]:
             parts = line.split("/")
             if docs in parts:
                 i = parts.index(docs)          # 중첩이면 «가장 얕은» 것을 루트로 본다
+                if FIXTURE_PART in parts[:i]:
+                    continue
                 out.add(root.joinpath(*parts[:i]) if i else root)
     else:
         for d in root.rglob(docs):
-            if d.is_dir() and ".git" not in d.parts:
+            if d.is_dir() and ".git" not in d.parts \
+                    and FIXTURE_PART not in d.relative_to(root).parts:
                 out.add(d.parent)
     return sorted(out) or [root]
 

@@ -382,6 +382,7 @@ tag: t489237488650
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
 | `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |
 | `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
+| `hook_log_home` | [hook 기록의 자리와 내용 손질(묶음 W2)](hook_log_home/walkthrough.md)<!--r738410821912--> | 2026-11-12 |
 | `id_width_to_project` | [ID 자릿수를 프로젝트에 넘긴다](id_width_to_project/walkthrough.md)<!--r233464868342--> | 2026-08-09 |
 | `indented_definition_anchor` | [들여쓴 정의처를 예외로 받는다](indented_definition_anchor/walkthrough.md)<!--r737382640130--> | 2026-09-02 |
 | `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |

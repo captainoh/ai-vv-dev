@@ -627,3 +627,4 @@ tag: t489237488650
 | `works_index` | [`Works/` 색인을 생성기가 쓴다](works_index/walkthrough.md)<!--r469759654017--> | 2026-08-26 |
 | `works_placement_audit` | [`Works/` 배치 전수 판정](works_placement_audit/walkthrough.md)<!--r548337913971--> | 2026-08-14 |
 | `workspace_profile_portability` | [작업방식 프로필 이식 체계 구축](workspace_profile_portability/walkthrough.md)<!--r720299963524--> | 2026-07-27 |
+| `worktree_first_snags` | [worktree 운용의 첫 걸림과 검사기 손질(묶음 W1)](worktree_first_snags/walkthrough.md)<!--r809236803823--> | 2026-11-12 |

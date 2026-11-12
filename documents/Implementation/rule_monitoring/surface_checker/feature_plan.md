@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-07
+updated: 2026-11-12
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
@@ -50,6 +50,7 @@ source:
 
 ## 변경이력
 
+- **2026-11-12 (W1)** — [hooks Phase 167](../hooks/feature_task/phase_167.md)<!--r995033735305--> — [DD-RM-51]<!--r518019415053--> 5 손질 — 검사기 `--reentry` 가 기록 행에 재진입 표지를 적는다 · 구현 기록은 hooks Phase 167 · 판 `v8.290` · 완료 689차.
 - **2026-11-07 (7차)** — [Phase 230](feature_task/phase_230.md)<!--r566758554844--> 을 닫았다 — 판은 올리지 않았다 · 대기열 `Q-369` 는 674차다.
 
 - **2026-11-07 (6차)** — [Phase 230](feature_task/phase_230.md)<!--r566758554844--> 의 코드가 들어갔다 — 건너뜀 행 · 회전 · 이번 편집 먼저 · 세어 적는 말. 표면 물음과 지문은 그대로다.

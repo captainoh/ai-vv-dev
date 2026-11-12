@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t720285140289
 ---
@@ -22,6 +22,12 @@ tag: t720285140289
 > **분할과 같은 커밋에 섞지 않았다**(계획서 §7.6).
 
 ---
+
+## 2026-11-13 — `§3.2` · `§18.5.1` 다른 harness 의 루트 · 대화 기록은 공용 모듈에서
+
+- **`§3.2` 호출 형태에 «다른 harness» 규범을 더했다** — 답변 검사기는 루트 · 대화 기록 경로 · 마지막 턴을 공용 모듈에서 얻는다. 루트를 정하는 차례(`cwd` 먼저)는 «미정» — Antigravity 실세션 payload 를 재지 않았다(대기열 `Q-403`).
+- **`§18.5.1` `--root` 행을 «공용 함수가 payload 에서 고른 값» 으로 고치고 Antigravity 가 `cwd` 를 주지 않는다는 문단을 더했다** — 종전 «payload 가 `cwd` 를 준다(두 harness 모두)» 는 Claude · Codex 의 실측이었다.
+  경위: [W7 계획서](../../Works/antigravity_alignment/work_plan.md)<!--r577451697782--> · [Antigravity hook 정합](../../Analysis/antigravity_hook_alignment_2026-11-13.md)<!--r508622456950-->(Claude Opus 5.5).
 
 ## 2026-11-12 (12차) — `§11` 줄끝의 자리에 `skills/*/scripts/`
 

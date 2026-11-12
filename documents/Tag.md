@@ -110,7 +110,7 @@ tag: t299259570106
 | 031_hook_doc | `578108176232` |  |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | (파일) | 10 |
 | 031_seed | `700056190012` |  |  | 수동 | [031_seed.md](SDD/040_SDD_documentation_system/031_seed.md) | (파일) | 1 |
 | 032_edition | `447262392437` |  |  | 수동 | [032_edition.md](SDD/040_SDD_documentation_system/032_edition.md) | (파일) | 1 |
-| 032_hook_answer | `686620836061` |  |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | (파일) | 4 |
+| 032_hook_answer | `686620836061` |  |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | (파일) | 5 |
 | 033_absorb | `477291135066` |  |  | 수동 | [033_absorb.md](SDD/040_SDD_documentation_system/033_absorb.md) | (파일) | 1 |
 | 033_hook_code | `640646983620` |  |  | 수동 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md) | (파일) | 6 |
 | 034_generated | `706495815111` |  |  | 수동 | [034_generated.md](SDD/040_SDD_documentation_system/034_generated.md) | (파일) | 1 |
@@ -284,7 +284,7 @@ tag: t299259570106
 | DD-DS-34 | `852962784319` | DD-DS-34 |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | 3.31 «미정» 목록은 그 파일의 생성기가 한 절로 싣는다… | 24 |
 | DD-RM-01 | `711883871262` | DD-RM-01 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 26 |
 | DD-RM-02 | `725022693428` | DD-RM-02 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 5 |
-| DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 45 |
+| DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 46 |
 | DD-RM-04 | `782887839036` | DD-RM-04 |  | 수동 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 22 |
 | DD-RM-05 | `442485736559` | DD-RM-05 |  | 수동 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 16 |
 | DD-RM-06 | `317732756789` | DD-RM-06 |  | 수동 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md) | 4.2 신선도 추적 — 이행 (DD-RM-06) | 49 |
@@ -327,7 +327,7 @@ tag: t299259570106
 | DD-RM-44 | `836101048345` | DD-RM-44 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5 선언 배포와 «승인» (DD-RM-44) | 5 |
 | DD-RM-45 | `291712787125` | DD-RM-45 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.6 쓰기 자리 (DD-RM-45) | 1 |
 | DD-RM-46 | `182485228233` | DD-RM-46 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.7 차례 — 무게가 큰 것부터 (DD-RM-46) | 2 |
-| DD-RM-47 | `798789102530` | DD-RM-47 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.1 Antigravity 는 «말할 수 있는 자리»… | 2 |
+| DD-RM-47 | `798789102530` | DD-RM-47 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.1 Antigravity 는 «말할 수 있는 자리»… | 3 |
 | DD-RM-48 | `296132464827` | DD-RM-48 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5.7 어휘 축의 짝 — 「되풀이 앞말」을 후보로 낸다 — … | 3 |
 | DD-RM-49 | `960543003900` | DD-RM-49 |  | 수동 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19. 평문을 «한 판독기» 로 읽고 두 검사가 나눠 운다 … | 14 |
 | DD-RM-50 | `247489389278` | DD-RM-50 |  | 수동 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.7 쓴 그 작업 안에서 — 새로 쓴 줄만 — 이행 (D… | 16 |
@@ -683,7 +683,7 @@ tag: t299259570106
 | Q-410 | `226333674617` | Q-410 |  | 수동 | [entry_2026-11-12_w4_checker_alignment.md](Project_Task/completed_691_720/entry_2026-11-12_w4_checker_alignment.md) | (파일) | 3 |
 | Q-411 | `278462315697` | Q-411 |  | 수동 | [entry_2026-11-12_w4_0_surface_direct_cmd.md](Project_Task/completed_691_720/entry_2026-11-12_w4_0_surface_direct_cmd.md) | (파일) | 3 |
 | Q-412 | `202159255709` | Q-412 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
-| README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 47 |
+| README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 48 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
 | README | `788597774391` |  |  | 수동 | [README.md](documentation_system/README.md) | (파일) | 78 |
@@ -716,9 +716,9 @@ tag: t299259570106
 | SDD_RM §16.1 | `764761138990` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.1 라벨이 백틱 «안» 에 있다 | 1 |
 | SDD_RM §16.3.2 | `927843897583` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.3.2 배포 사본을 재는 «범위» | 1 |
 | SDD_RM §16.4.1 | `398201415710` | SDD_RM |  | 자동 | [160_skill_tag_layer.md](SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md) | 16.4.1 침묵해야 하는 자리 | 0 |
-| SDD_RM §18.1 | `401307888084` | SDD_RM |  | 자동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.1 무엇이 같고 무엇이 다른가 | 1 |
+| SDD_RM §18.1 | `401307888084` | SDD_RM |  | 자동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.1 무엇이 같고 무엇이 다른가 | 2 |
 | SDD_RM §18.4.1 | `309114811332` | SDD_RM |  | 자동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.4.1 Codex 의 편집은 «셸» 이 아니라 `app… | 0 |
-| SDD_RM §18.5.2 | `109758860175` | SDD_RM |  | 자동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5.2 선언은 «공통으로 못 쓴다» — 하나의 원본, … | 0 |
+| SDD_RM §18.5.2 | `109758860175` | SDD_RM |  | 자동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5.2 선언은 «공통으로 못 쓴다» — 하나의 원본, … | 1 |
 | SDD_RM §18.6.1 | `239110941611` | SDD_RM |  | 자동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.6.1 섞이는 것은 «필드» 로 가른다 (B′) | 1 |
 | SDD_RM §19.1 | `426441778768` | SDD_RM |  | 자동 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.1 읽는 꼴 — 여섯, 그리고 «못 풀면 침묵» | 6 |
 | SDD_RM §19.2 | `923014578080` | SDD_RM |  | 자동 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | 19.2 자기 번호 공간 | 5 |
@@ -1005,7 +1005,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 816 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 817 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1022,7 +1022,7 @@ tag: t299259570106
 | WP-3.4 | `925927900801` | WP-3.4 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 2 |
 | WP-3.5 | `287516671264` | WP-3.5 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-3.6 | `465709526470` | WP-3.6 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 14 |
-| WP-3.7 | `599264244146` | WP-3.7 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 19 |
+| WP-3.7 | `599264244146` | WP-3.7 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 20 |
 | WP-3.8 | `748051812498` | WP-3.8 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 3 |
 | WP-3.9 | `571252923330` | WP-3.9 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` | WP-30 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 46 |
@@ -1039,8 +1039,9 @@ tag: t299259570106
 | answer_format_readability | `480605756650` |  |  | 수동 | [answer_format_readability.md](Analysis/answer_format_readability.md) | (파일) | 5 |
 | answer_format_readability §7.3 | `735798423723` | answer_format_readability |  | 자동 | [answer_format_readability.md](Analysis/answer_format_readability.md) | 7.3 지칭어 표지 실태 (같은 날 추가 측정) | 1 |
 | antigravity_context_files | `183792140129` |  |  | 수동 | [antigravity_context_files.md](Analysis/antigravity_context_files.md) | (파일) | 4 |
-| antigravity_interactive_rules | `172305371175` |  |  | 수동 | [antigravity_interactive_rules.md](Analysis/antigravity_interactive_rules.md) | (파일) | 6 |
-| antigravity_structure | `314771297109` |  |  | 수동 | [antigravity_structure.md](Reference/antigravity_structure.md) | (파일) | 3 |
+| antigravity_hook_alignment_2026-11-13 | `508622456950` |  |  | 수동 | [antigravity_hook_alignment_2026-11-13.md](Analysis/antigravity_hook_alignment_2026-11-13.md) | (파일) | 5 |
+| antigravity_interactive_rules | `172305371175` |  |  | 수동 | [antigravity_interactive_rules.md](Analysis/antigravity_interactive_rules.md) | (파일) | 7 |
+| antigravity_structure | `314771297109` |  |  | 수동 | [antigravity_structure.md](Reference/antigravity_structure.md) | (파일) | 5 |
 | application_scope | `389222983588` |  |  | 수동 | [application_scope.md](Guide/application_scope.md) | (파일) | 6 |
 | arbitrary_repo_applicability | `129495919520` |  |  | 수동 | [arbitrary_repo_applicability.md](Analysis/arbitrary_repo_applicability.md) | (파일) | 1 |
 | asset_sync 계획서 §1 | `793076428541` | asset_sync 계획서 |  | 자동 | [feature_plan.md](Implementation/deploy/asset_sync/feature_plan.md) | 1. 왜 둘을 한 묶음으로 두나 | 1 |
@@ -3429,7 +3430,7 @@ tag: t299259570106
 | work_plan | `573670919035` |  |  | 수동 | [work_plan.md](Works/source_ref_false_positives/work_plan.md) | (파일) | 6 |
 | work_plan | `575743170288` |  |  | 수동 | [work_plan.md](Works/foldered_doc_spec_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `576159725764` |  |  | 수동 | [work_plan.md](Works/s1_candidate_verdict/work_plan.md) | (파일) | 3 |
-| work_plan | `577451697782` |  |  | 수동 | [work_plan.md](Works/antigravity_alignment/work_plan.md) | (파일) | 1 |
+| work_plan | `577451697782` |  |  | 수동 | [work_plan.md](Works/antigravity_alignment/work_plan.md) | (파일) | 4 |
 | work_plan | `578527865568` |  |  | 수동 | [work_plan.md](Works/design_entry_perishables/work_plan.md) | (파일) | 1 |
 | work_plan | `581297573198` |  |  | 수동 | [work_plan.md](Works/running_section_link_target/work_plan.md) | (파일) | 5 |
 | work_plan | `581857844157` |  |  | 수동 | [work_plan.md](Works/sdd_pilot_feedback_round3/work_plan.md) | (파일) | 13 |
@@ -4091,7 +4092,7 @@ tag: t299259570106
 | 제목없음증상 | `886221603032` | 제목없음증상 |  | 수동 | [verify.md](Guide/verify.md) | 4-1. 답변이 `[제목: 답변-N]` 으로 시작하지 않는다 | 1 |
 | 제외이력 | `433797975854` | 제외이력 |  | 수동 | [README.md](README.md) | 3.1 「제외」에서 풀린 것 — 채택 이력 | 1 |
 | 제외행 | `566664883570` | 제외행 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 「제외」 행 — «안 만들었다» 선언의 규격 (v8.164) | 8 |
-| 조용한실패셋 | `560182962547` | 조용한실패셋 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.2 «조용한 실패» 셋 — 이 harness 가 가… | 2 |
+| 조용한실패셋 | `560182962547` | 조용한실패셋 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.3.2 «조용한 실패» 셋 — 이 harness 가 가… | 4 |
 | 조정skill하나 | `810991217424` | 조정skill하나 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | skill 은 하나다 — 작업자 AI 세션 몫은 `doc-w… | 1 |
 | 조정자handoff | `927502895537` | 조정자handoff |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 조정자 AI 세션은 handoff 를 저장소에 쓰지 않는다 | 0 |
 | 조정자작업폴더 | `296273030897` | 조정자작업폴더 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 조정자 AI 세션의 검토는 거르지 않고 «본 줄» 만 막는다… | 7 |

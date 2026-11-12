@@ -129,7 +129,7 @@
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "c5ffd97d3b6d80ce3e1084991494fd195a82bc6e4b9d588b6f1532d00cf8c16f",
-    "documents/SDD/020_SDD_rule_monitoring/": "e4c80775d3d850bdbb43cd636168b1f52c6c5b36c329ba13e0e140094108ed6e"
+    "documents/SDD/020_SDD_rule_monitoring/": "3b40d47511fe0dbb031418ac0cd82a464150e011720906e1db42541018066412"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "226e9168e9f579e53bbafc105af83f410694337f2bbe4d91851753a660012557",
@@ -137,7 +137,7 @@
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "c5ffd97d3b6d80ce3e1084991494fd195a82bc6e4b9d588b6f1532d00cf8c16f",
-    "documents/SDD/020_SDD_rule_monitoring/": "e4c80775d3d850bdbb43cd636168b1f52c6c5b36c329ba13e0e140094108ed6e"
+    "documents/SDD/020_SDD_rule_monitoring/": "3b40d47511fe0dbb031418ac0cd82a464150e011720906e1db42541018066412"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "f1cccb20f6950f1b9e4a8a55be0c60c6b8a1122bb2df87a98a30f6b77b18d0da",
@@ -236,7 +236,8 @@
   "documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md": {
     "scripts/check_answer.py": "aaaa2d43b857210640a9af54636e50f3b016ea64c6824b8b87113901afc2c0f7",
     "hooks/hooks.json": "f6b9b7d8492064163c77ce7a4daa15cb370ec19fc5bc4b640c001a2ddada0354",
-    "scripts/check_docs.py": "a9efc6fd5ba96135de7153cc79cfec7b17dcc18dccd769144090f31ee42f06c1"
+    "scripts/check_docs.py": "a9efc6fd5ba96135de7153cc79cfec7b17dcc18dccd769144090f31ee42f06c1",
+    "hooks/harness.py": "b92947dae802a255e57800d5c71c54abb207b6fb4f340eb496276512d517d3bb"
   },
   "documents/SDD/020_SDD_rule_monitoring/033_hook_code.md": {
     "hooks/session_close_notice.py": "bc35f1d78f663d34838f3a3d8e101b9ab4ebb271802cc7d373c745cc30c8ed8b",
@@ -457,7 +458,7 @@
     "install/install.sh": "6854af84e639e4b7058918a15c049f496301ae88500f214697ced03ed44767a1"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "bb4183ef7772c39537a046be01a1910f676f0b81da759d97fc29b5c1bd49c8cd"
+    "documents/SDD/": "640863a958c78ed22c4aae43705584efe9c645b742252f861f1056c00d00969f"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t522656490288
 source:
@@ -147,8 +147,12 @@ Claude 와 Codex 의 전사를 견준 표(2026-09-11 실측)는 [박제 지도](
 
 | 무엇 | 종전 | 이 절이 정하는 것 |
 |---|---|---|
-| `--root` | `${CLAUDE_PROJECT_DIR}` | **안 주면 payload 의 `cwd`** |
+| `--root` | `${CLAUDE_PROJECT_DIR}` | **안 주면 공용 함수가 payload 에서 고른 값** — `cwd`, 없으면 `workspacePaths` 의 첫 값(2026-11-13 · 아래) |
 | `--log` | `${CLAUDE_PROJECT_DIR}/../…` | **안 주면 그 저장소의 원래 작업 폴더의 부모** — `cwd` 에서 위로 찾는다(2026-11-12 · [DD-RM-72]<!--r405974970011-->) |
+
+**Antigravity 의 payload 에는 `cwd` 키가 없었다** — 2026-09-11 `agy 1.2.1` 실측에서 `Stop` 을 포함한 다섯 이벤트의 공통 키와 `Stop` 고유 키 어디에도 없었고, hook 이 도는 폴더는 `hooks.json` 자리였다([Antigravity 구조](../../Reference/antigravity_structure.md)<!--r314771297109--> «stdin» · «실측» 행 · 그 뒤로 다시 재지 않았다) — 그래서 payload 를 읽는 자리는 harness 마다 직접 고르지 않고 공용 모듈의 함수로 얻어야 한다.
+- 왜: 키를 직접 읽은 검사기 하나(답변 측정)가 그 harness 에서 루트 · 대화 기록 경로를 둘 다 놓쳤다 — 공용 함수는 두 꼴을 받고 있었다(2026-11-13 · [Antigravity hook 정합](../../Analysis/antigravity_hook_alignment_2026-11-13.md)<!--r508622456950-->).
+- 어기면: 오류 없이 침묵한다 — [조용한실패셋]<!--r560182962547--> 과 같은 꼴이다. 검사기별 규범은 [DD-RM-03]<!--r198367223677--> 의 «다른 harness» 문단이 갖는다.
 
 **Codex 생성물에 남는 변수는 `${CLAUDE_PLUGIN_ROOT}` 하나뿐이고, 그것은 배포기가 박는다** —
 Claude 선언에는 `${CLAUDE_PROJECT_DIR}` 까지 둘이 남는다.

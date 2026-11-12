@@ -1,10 +1,11 @@
 ---
 type: sdd
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t686620836061
 source:
   - scripts/check_answer.py
+  - hooks/harness.py
   - hooks/hooks.json
   - scripts/check_docs.py
 ---
@@ -109,6 +110,14 @@ frontmatter 도 링크 구조도 없어 **가독성 넷만 남는다**(추정). 
 | **`--root`** | `${CLAUDE_PROJECT_DIR}` | hook 의 **cwd 는 보장되지 않는다** — `.doccheck.json` 을 놓친다 |
 | **`--quiet`** | **켠다** | **`H3` 와 발화 빈도가 정반대다** — 켜지 않으면 매 턴 「통과」가 뜬다 |
 | **기록** | **켠다**(2026-08-15) — 자리는 **작업공간** · hook 은 `--log` 를 넘기지 않고 검사기가 자리를 정한다(2026-11-12) | 아래 「기록」 |
+
+**다른 harness — 루트 · 대화 기록 경로 · 마지막 턴은 공용 모듈에서 얻어야 한다**(2026-11-13 · 조정 쪽 결정 «`W7` 계획 — 물음 1 · 2 · 3 · 4 · 5 모두 (가)» · 사람 위임 아래).
+- 왜: payload 의 키(`transcript_path` · `transcriptPath`) · 루트를 주는 자리(`cwd` · `workspacePaths`) · 전사의 꼴이 harness 마다 다르고, 그 차이는 공용 모듈 `hooks/harness.py` 가 이미 받는다 — 검사기가 제 사본을 두면 그 차이를 다시 놓친다(작업 원칙 [WP-3.7]<!--r599264244146-->).
+  `--root` 를 넘기는 변수는 Claude 에만 있어, 다른 harness 의 선언에서는 빠진다([SDD_RM §18.5.2]<!--r109758860175-->).
+- 어기면: 다른 harness 에서 오류 없이 침묵한다 — 2026-11-13 코드 읽기에서 Antigravity 의 답변 측정이 세 자리(표지 문 · 기록 경로 · 마지막 턴)에서 그랬다([Antigravity hook 정합](../../Analysis/antigravity_hook_alignment_2026-11-13.md)<!--r508622456950-->).
+- 확인할 자리: `check_answer._run` · `last_turn_text`.
+
+루트를 정하는 «차례» — **미정**(2026-11-13) — 지금 동작: 공용 함수가 payload 의 `cwd` 를 먼저 보고, 없으면 `workspacePaths` 의 첫 값을 본다 · 갈림: 2026-09-11 `agy 1.2.1` 실측에서는 Antigravity 의 `Stop` payload 에 `cwd` 가 없어 이 차례가 문제 되지 않는다(`§18.5.1` 의 Antigravity 문단) — 그 뒤 판에서 `cwd` 가 생겼고 그 값이 설정 파일 폴더라면 차례를 바꿔야 한다 · 그 뒤로 다시 재지 않았다.
 
 **`--quiet` 가 공존의 핵심이다.** 같은 `Stop` 에 걸린 `H3` 는 거의 침묵하는데
 `H5` 가 매 턴 말하면 **`H3` 의 한 줄이 그 속에 묻힌다.**

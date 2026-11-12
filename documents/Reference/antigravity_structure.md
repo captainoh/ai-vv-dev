@@ -16,6 +16,7 @@ tag: t314771297109
 > ⚠ **지침 파일 적재는 2026-09-15 에 실측으로 다시 쟀다** — 아래 (4)와 3절의 «활성 `GEMINI.md` + 루트 `AGENTS.md` 상시 주입» 은
 > 헤드리스 `agy 1.2.3` 에서 재현되지 않았다. 전역 `~/.gemini/GEMINI.md` 만 실렸다 → [실측](../Analysis/antigravity_context_files.md)<!--r183792140129-->
 > 대화형에서는 작업공간 `GEMINI.md` 가 실리되 앞 24,000 바이트에서 잘린다 → [대화형 실측](../Analysis/antigravity_interactive_rules.md)<!--r172305371175-->
+> **hook 이 그 harness 에서 침묵하는 자리는 2026-11-13 에 코드로 다시 쟀다** — 답변 측정이 세 자리에서 침묵하고 셸 명령 막기가 배포에서 빠진다 → [hook 정합](../Analysis/antigravity_hook_alignment_2026-11-13.md)<!--r508622456950-->
 
 - **작성일**: 2026-06-13
 - **작성자**: Claude Code (Opus 4.8)

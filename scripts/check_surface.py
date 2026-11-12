@@ -918,6 +918,24 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
     return rc
 
 
+def repo_name(root: Path) -> str:
+    """기록 행이 밝히는 저장소 이름 — 원래 작업 폴더의 이름이다([DD-RM-72]<!--r405974970011-->).
+
+    🔴 떼어 낸 작업 폴더의 이름이 아니다 — 그 이름이면 한 저장소의 회차가 두 이름으로 갈린다
+       (2026-11-12 측정: 표면 기록 6 행이 떼어 낸 폴더 이름을 적었다 · `Q-408`).
+    어댑터를 못 읽으면 종전대로 루트 이름이다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        orig = _h.original_folder(root)
+        if orig is not None:
+            return orig.name
+    except Exception:
+        pass
+    return root.name
+
+
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log: str | None = None, sweep: bool = False,
             rules: Path | None = None, defer_state: bool = False,
@@ -926,6 +944,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
         return 0
+    repo = repo_name(root) if log else root.name   # 기록하지 않으면 git 을 부르지 않는다
 
     # 🔴 «규칙» 은 엔진 위치에서 오고 «대상» 은 `--root` 다 (Phase 20 · 2026-09-01).
     #    종전에는 둘이 같아, `skills/` 가 없는 저장소에서 **예외로 죽었다**.
@@ -936,7 +955,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
         print(f"[표면] 판정 규칙을 찾지 못했다 — {skill} · "
               f"{rel} 이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, root.name)
+        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, repo)
         return 0
 
     state = load_state(root)
@@ -990,7 +1009,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
         print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         keep_failure(log, rel, rel, "검토자가 설정되지 않았다", len(prompt), len(fresh),
-                     root.name)
+                     repo)
         return 0
 
     # 🔴 검토자 «안» 의 hook 이면 부르지 않는다 (`Q-247` · 2026-09-13) — 사슬을 끊는다.
@@ -999,14 +1018,14 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    🔴 전수 회차는 묻지 않는다 — 형제 프로세스가 각자 표지를 두므로 서로를 막게 된다.
     if not sweep and reviewing_now(root):
         keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
-                     len(prompt), len(fresh), root.name, key=SKIPPED_KEY)
+                     len(prompt), len(fresh), repo, key=SKIPPED_KEY)
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)
     if until:
         why = f"몫 소진 중 — 초기화 {hhmm(until)} 까지 부르지 않는다"
         print(f"[표면] {why} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, rel, why, len(prompt), len(fresh), root.name)
+        keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo)
         return 0
 
     with reviewing(root):
@@ -1017,7 +1036,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         if hint:
             print(hint)
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
-        keep_failure(log, rel, rel, out, len(prompt), len(fresh), root.name)
+        keep_failure(log, rel, rel, out, len(prompt), len(fresh), repo)
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -1040,7 +1059,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, rel, result, out, text, root.name)
+    keep_answer(log, rel, rel, result, out, text, repo)
     if defer_state:
         # 🔴 전수 fan-off 회차에서는 «부모가» 한 번에 쓴다 (2026-09-10).
         #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —

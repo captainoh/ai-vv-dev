@@ -266,13 +266,26 @@ def changed_chain_docs(root: Path) -> list[str]:
 FINDING = re.compile(r"지적 [1-9]")
 
 
+LOG_NAME = ".surface_answers.jsonl"
+
+
+def log_file(root: Path) -> Path:
+    """표면 검토 기록 — 그 저장소 원래 작업 폴더의 부모에 둔다([DD-RM-72]<!--r405974970011-->).
+
+    🔴 `root.parent` 가 아니다 — module 루트면 품은 저장소 «안», 떼어 낸 작업 폴더면 그 모음 폴더였다
+       (2026-11-12 측정 · `Q-402` · `Q-408`). 답변 기록(`H5`)과 같은 함수가 자리를 정한다.
+    """
+    return (harness.log_home(root) or root.parent) / LOG_NAME
+
+
 def _keep_reentry_failure(root: Path, rel: str, why: str) -> None:
     """재진입 회차에서 검사기가 죽었다 — 말하지 않는 대신 기록에 남긴다([SR-45] · [DD-RM-51]<!--r518019415053--> 5)."""
     try:
-        row = json.dumps({"repo": root.name, "judged": rel, "source": rel, "failure": why,
-                          "reentry": True,
+        orig = harness.original_folder(root)
+        row = json.dumps({"repo": orig.name if orig else root.name, "judged": rel, "source": rel,
+                          "failure": why, "reentry": True,
                           "at": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False)
-        with (root.parent / ".surface_answers.jsonl").open("a", encoding="utf-8", newline="") as fh:
+        with log_file(root).open("a", encoding="utf-8", newline="") as fh:
             fh.write(row + NL)
     except OSError:                        # 막지 않는다([SR-27])
         pass
@@ -324,14 +337,15 @@ def main() -> int:
     own = tool_edits(payload) if coord else set()
     held = False                           # 이 회차에 «본 줄» 을 막은 문서가 있나
     said = []
+    log_path = log_file(root)              # 문서마다 git 을 다시 부르지 않는다
     for rel in docs:
         before = len(said)
         # 🔴 «어긋난 회차» 의 검토자 원문을 남길 자리를 여기서 계산해 넘긴다 (2026-08-26).
         #    검사기가 작업공간을 알 필요가 없다 — `H5` 의 `--log` 와 같은 방식이다.
-        #    저장소 «밖» 이라 커밋 소음이 없다. 그 자리가 아니면 그냥 거기 생길 뿐 무해하다.
+        #    저장소 «밖» 이라 커밋 소음이 없다. 자리는 `log_file` 이 정한다([DD-RM-72]<!--r405974970011-->).
         cmd = [sys.executable, str(here), "--root", str(root),
                "--file", rel, "--cmd", cfg["cmd"],
-               "--log", str(root.parent / ".surface_answers.jsonl")]
+               "--log", str(log_path)]
         # 🔴 로그 인자는 «설정» 이 준다 (`Q-247` · 2026-09-13) — 도구마다 달라 코드에 박지 않는다.
         #    주면 검사기가 검토자의 로그를 지켜보다 몫 소진(`429`)에서 곧바로 끊는다.
         #    🔴 `=` 로 붙인다 — 값이 `--log-file` 처럼 `--` 로 시작해 따로 넘기면

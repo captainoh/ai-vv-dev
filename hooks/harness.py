@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -100,6 +101,37 @@ def doc_system_root(start) -> Path | None:
         except OSError:
             return None
     return None
+
+
+def original_folder(start) -> Path | None:
+    """`start` 가 든 저장소의 «원래 작업 폴더» — 기록의 자리와 이름이 여기서 나온다([DD-RM-72]<!--r405974970011-->).
+
+    git 이 답하면 작업 트리의 맨 위다 — 떼어 낸 작업 폴더(worktree)이면 공통 `.git` 을 가진 폴더다.
+    git 이 답하지 못하면 표지 루트로 물러서고, 그것도 없으면 `None` 이다.
+    🔴 «형제 저장소가 있는 폴더» 를 찾는 `check_docs.workspace_of` 와 합치지 않는다 — 물음이 다르다.
+       module 루트에서 그쪽 답은 품은 저장소이고 이쪽은 품은 저장소의 «부모» 를 낸다.
+    """
+    try:
+        p = Path(start).resolve()
+    except (OSError, ValueError, TypeError):
+        return None
+    try:
+        r = subprocess.run(["git", "-C", str(p), "rev-parse", "--show-toplevel", "--git-common-dir"],
+                           capture_output=True, text=True, timeout=10, encoding="utf-8", errors="replace")
+        lines = r.stdout.splitlines() if r.returncode == 0 else []
+    except (OSError, ValueError, subprocess.SubprocessError):
+        lines = []
+    if len(lines) >= 2:
+        top, common = Path(lines[0]).resolve(), (p / lines[1]).resolve()
+        # 공통 `.git` 이 폴더 이름 `.git` 이면 그 부모가 원래 작업 폴더다 — 보통 저장소에서는 `top` 과 같다
+        return common.parent if common.name == ".git" else top
+    return doc_system_root(p)
+
+
+def log_home(start) -> Path | None:
+    """hook 기록을 쌓을 폴더 — 원래 작업 폴더의 부모다([DD-RM-72]<!--r405974970011-->). 모르면 `None`."""
+    orig = original_folder(start)
+    return orig.parent if orig is not None else None
 
 
 def project_root(payload: dict | None) -> str:

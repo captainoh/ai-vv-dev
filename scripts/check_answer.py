@@ -201,19 +201,20 @@ def _outside_doc_system(where: str) -> bool:
 
 
 def _log_dir(root: Path) -> Path:
-    """hook 으로 불렸을 때 기록을 쌓을 폴더 — 표지가 있는 루트의 부모다([SDD_RM §3.2]<!--r198367223677--> · [DD-RM-68]<!--r529845604762-->).
+    """hook 으로 불렸을 때 기록을 쌓을 폴더 — 그 저장소 원래 작업 폴더의 부모다([DD-RM-72]<!--r405974970011--> · [SDD_RM §3.2]<!--r198367223677-->).
 
     🔴 세션 폴더의 부모가 아니다 — 저장소 하위 폴더로 연 세션도 표지 문은 위로 올라가며 통과하므로,
        세션 폴더의 부모를 쓰면 기록이 저장소 «안» 에 생긴다(2026-11-12 · `Q-400`).
-    🔴 표지를 찾는 함수는 문이 쓰는 공용 하나다 — 작업공간을 찾는 사본을 만들지 않는다.
+    🔴 자리는 표면 검토 hook 과 같은 공용 함수(`harness.log_home`)가 정한다 — 사본을 만들지 않는다.
+       종전의 «표지 루트의 부모» 는 module 루트에서 저장소 안, 떼어 낸 작업 폴더에서 그 모음 폴더였다(`Q-402` · `Q-408`).
        어댑터가 없으면 종전대로 «그 폴더의 부모» 다(`_outside_doc_system` 과 같은 물러섬).
     """
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
         import harness as _h
-        marked = _h.doc_system_root(root)
-        if marked is not None:
-            return marked.parent
+        home = _h.log_home(root)
+        if home is not None:
+            return home
     except Exception:
         pass
     return root.parent

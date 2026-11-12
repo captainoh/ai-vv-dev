@@ -166,6 +166,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-12 (W2)** — [Phase 249](feature_task/phase_249.md)<!--r492990458351--> 을 열었다 — 떼어 낸 작업 폴더의 준비는 조정자 AI 세션이 작업자 AI 세션을 띄우기 직전에 돌린다(조정자 쓰기 금지의 예외 · [DD-SK-12]<!--r510474408079--> · 사람의 말 «W2 준비 — (가)»).
+
 - **2026-11-12** — [Phase 248](feature_task/phase_248.md)<!--r539770264965--> 을 열었다 — 규격 저장소의 작업자 AI 세션을 떼어 낸 작업 폴더에서 쓰게 한다(`doc-coordinate` §4 · 함정 13 · `worker_side.md`). 경위: [Q-404](../../../Works/spec_committed_read/work_plan.md)<!--r439236753753-->.
 
 - **2026-11-11** — [Phase 247](feature_task/phase_247.md)<!--r572032170937--> — `DD-SK-11` 표면 검토를 누가 맡나 · 들이기 끝의 «켤지». 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)

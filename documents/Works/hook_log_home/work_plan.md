@@ -204,7 +204,7 @@ Phase 파일은 구현 걸음에서 연다 — 그때 이 표에 번호 · 링�
 | [168](../../Implementation/rule_monitoring/hooks/feature_task/phase_168.md)<!--r622058660467--> | 3.2 기록 자리 함수 · 표면 hook 자리 | `Implementation/rule_monitoring/hooks/` |
 | [231](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_231.md)<!--r907822755941--> | 3.1 회차 행 · 회전 몫 · `via` · `--log` 기본값 · `repo` | `Implementation/rule_monitoring/surface_checker/` |
 | [83](../../Implementation/rule_monitoring/answer_checker/feature_task/phase_83.md)<!--r791215390264--> | 3.2 `_log_dir` 가 공용 함수를 부른다 | `Implementation/rule_monitoring/answer_checker/` |
-| (구현 때) | 3.3 [doc-coordinate §4]<!--r464488048096--> «누가 · 언제» | `Implementation/skills/doc_procedure/` |
+| [249](../../Implementation/skills/doc_procedure/feature_task/phase_249.md)<!--r492990458351--> | 3.3 [doc-coordinate §4]<!--r464488048096--> «누가 · 언제» | `Implementation/skills/doc_procedure/` |
 
 ## 10. 결정 대기
 

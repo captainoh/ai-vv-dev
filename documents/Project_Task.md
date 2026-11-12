@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 묶음 W2 — hook 기록의 자리와 내용 손질(`Q-397` · `Q-402` · `Q-408` · 준비는 누가) | 구현 | [진척](Works/hook_log_home/work_task.md)<!--r274376867304--> |
+| 묶음 W2 — hook 기록의 자리와 내용 손질(`Q-397` · `Q-402` · `Q-408` · 준비는 누가) | `sync_all` 앞 멈춤 | [진척](Works/hook_log_home/work_task.md)<!--r274376867304--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

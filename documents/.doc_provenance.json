@@ -144,7 +144,7 @@
     "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "704a188b425adbb1c402815c60e5ee162b81ea754c32dcfa68bc7be00db40533"
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "6c82abf9bb45e80836f79fdfaf7373f32df899a39bdefb77c1336fa81a1335c6",
+    "documents/SDD/030_SDD_skills.md": "e457e9b9dba557e00b9c5aa2c7fb34299bc2463655f4ddcf3d48c0a973465883",
     "skills/doc-work/SKILL.md": "a226f787f2e90cfadb931ef85fc9f783dcdada17e9eebe0bbc00dd02cdb3df92",
     "skills/doc-verify/SKILL.md": "49521b103d505cb94cbf1d43a4bd47b7b60e7b6d404cf66f81d98d4a2e8c2415",
     "skills/doc-place/SKILL.md": "01e7edd82aead05723816ba48ae0bf905126b43051c7cb20a88e933804c6bc58",
@@ -159,7 +159,7 @@
     "skills/doc-adopt/SKILL.md": "b6e060e929ad1bb67e0357818ce45969bea02c3c71db9ef68c3ad2e8bda994d7",
     "skills/doc-language/SKILL.md": "345fdae33f996d4ddbcfd0619036eb8c993d2e0e519c60331113bd5263eb3aab",
     "skills/doc-split/": "7f8b05eb4c23b2a94b94ae163cd57ce0b50af0e178a635892ec4f6f0ffd9f2f2",
-    "skills/doc-coordinate/SKILL.md": "476886167dda5b8ba33095efd2755bf99bb246a5a3b384e746c5c5a2c07143c6",
+    "skills/doc-coordinate/SKILL.md": "16a7b633030d25504ec65db79a8376a049f5141a5dedcbdf0521a325e3c21ee0",
     "skills/doc-coordinate/references/handover.md": "7fc408a2dcefcd8a6f499939628018cbc0b8813969318d6ec48addf8b8edb549",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381",
     "skills/doc-work/references/skeleton.md": "893de9173dbae2691648d5c54de52421ba9d0536cf84db1caad64085b3bce2a5",
@@ -316,7 +316,7 @@
     ".doccheck.json": "971584b929f37d1584a30c2b40a464e131cae0fce44cbe1959a9e9b1c5f4d139"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "d0b9fb3270425e133bb06d347da78dbe7648e9ca8e11a6167c5e57be005919f6",
+    "skills/": "f534dd9801074ec3cb35cbcdc86c19e5285807155fcc9cc0bc1386b227c68eb9",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/SDD/040_SDD_documentation_system.md": {

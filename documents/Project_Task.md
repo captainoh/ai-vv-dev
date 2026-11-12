@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 묶음 `W4` — 감시 층 검사기를 규범에 맞춘다(`Q-410` · `Q-399` · `Q-371`) | 계획 승인 · `SyRS` 층 | [진척](Works/checker_alignment/work_task.md)<!--r842486082505--> |
+| 묶음 `W4` — 감시 층 검사기를 규범에 맞춘다(`Q-410` · `Q-399` · `Q-371`) | `SDD` 층 | [진척](Works/checker_alignment/work_task.md)<!--r842486082505--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

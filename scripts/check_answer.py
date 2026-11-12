@@ -73,7 +73,18 @@ def last_turn_text(transcript: Path) -> str:
 
     한 턴은 텍스트 블록을 여러 개 낼 수 있다(도구 호출 앞뒤의 설명).
     마지막 블록만 보면 짧은 머리말만 재게 되므로 **턴 전체**를 모은다.
+
+    🔴 **다른 harness 의 전사는 공용 모듈이 읽는다**([DD-RM-03]<!--r198367223677--> «다른 harness») —
+       Antigravity 꼴이면 그쪽 답을 쓰고, 아니면(어댑터가 없을 때도) 아래 Claude 꼴로 읽는다.
     """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        agy = _h.agy_last_reply(transcript)
+        if agy is not None:
+            return agy
+    except Exception:
+        pass
     blocks: list[str] = []
     for line in transcript.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
@@ -190,6 +201,32 @@ def _harness(payload: dict | None) -> str:
         return ""
 
 
+def payload_root(payload: dict | None) -> str:
+    """hook payload 가 주는 작업 뿌리 — 공용 모듈이 harness 마다 고른다([DD-RM-03]<!--r198367223677--> «다른 harness»).
+
+    🔴 키를 여기서 직접 읽지 않는다 — Antigravity 는 `cwd` 를 주지 않고 `workspacePaths` 를 준다.
+       어댑터가 없으면 종전대로 `cwd` 다.
+    """
+    d = payload or {}
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        return _h.project_root(d)
+    except Exception:
+        return str(d.get("cwd") or "")
+
+
+def payload_transcript(payload: dict | None) -> str:
+    """hook payload 가 주는 대화 기록 경로 — `transcript_path` · `transcriptPath` 둘 다 받는다(공용 모듈)."""
+    d = payload or {}
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        return _h.transcript_path(d)
+    except Exception:
+        return str(d.get("transcript_path") or "")
+
+
 def _outside_doc_system(where: str) -> bool:
     """hook 으로 불렸는데 문서 체계 밖이면 참 — 그때는 재지도 기록하지도 않는다([DD-RM-68]<!--r529845604762--> · [SR-194]).
 
@@ -283,9 +320,9 @@ def rotate_log(f: Path) -> None:
 
 def _run() -> tuple[int, dict]:
     ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 WP-28·WP-29)")
-    ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path")
+    ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path · transcriptPath")
     ap.add_argument("--root", default="", help="임계값 설정(.doccheck.json)을 찾을 루트. "
-                    "안 주면 hook payload 의 `cwd`, 그것도 없으면 현재 폴더")
+                    "안 주면 hook payload 에서 공용 모듈이 고른 뿌리(`cwd` · `workspacePaths`), 그것도 없으면 현재 폴더")
     ap.add_argument("--strict", action="store_true",
                     help="상한을 넘으면 exit 2 — 🔴 Stop hook 에서 답변을 되돌린다")
     ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
@@ -317,10 +354,10 @@ def _run() -> tuple[int, dict]:
         return 0, payload
     # 🔴 hook 으로 불렸을 때만 문턱을 묻는다 — 손으로 부른 회차(`--transcript`)는 어디서든 잰다.
     #    밖이면 기록도 남기지 않는다 — 모든 project 의 부모 폴더에 기록이 흩어지던 자리다(2026-11-11).
-    if payload and _outside_doc_system(args.root or payload.get("cwd") or "."):
+    if payload and _outside_doc_system(args.root or payload_root(payload) or "."):
         return 0, payload
 
-    path = args.transcript or payload.get("transcript_path")
+    path = args.transcript or payload_transcript(payload)
     if not path:
         print("[check_answer] 대화 기록 경로가 없다 (--transcript 또는 stdin JSON)", file=sys.stderr)
         return 0, payload                          # 🔴 알 수 없으면 조용히 통과한다. 막지 않는다
@@ -334,10 +371,10 @@ def _run() -> tuple[int, dict]:
     if not text.strip():
         return 0, payload
 
-    # 🔴 harness 변수에 기대지 «않는다» ([SDD_RM §18.5]<!--r836101048345-->) — payload 가 `cwd` 를 준다.
+    # 🔴 harness 변수에 기대지 «않는다» ([SDD_RM §18.5]<!--r836101048345-->) — payload 가 뿌리를 준다(Claude · Codex 는 `cwd` · Antigravity 는 `workspacePaths` — 공용 모듈이 고른다).
     #    `${CLAUDE_PROJECT_DIR}` 의 짝이 Codex 에는 없고, 배포 «시점» 에는
     #    어느 저장소에서 돌지 알 수 없다. 그래서 그 값을 «받아서» 쓴다.
-    root = Path(args.root or payload.get("cwd") or ".").resolve()
+    root = Path(args.root or payload_root(payload) or ".").resolve()
     th = Thresholds.load(root, {})
     m = measure(text, root)
     feedback, notice = judge(m, th)

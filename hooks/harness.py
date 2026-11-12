@@ -390,6 +390,38 @@ def _agy_edits(transcript: Path, *, since_last_user: bool = False) -> list[str]:
     return out
 
 
+def agy_last_reply(transcript: Path) -> str | None:
+    """Antigravity 전사에서 «마지막 사용자 입력 뒤» 모델이 쓴 글을 잇는다 — 그 꼴이 아니면 `None`.
+
+    🔴 **글은 `PLANNER_RESPONSE` 의 `content` 에만 있다** — `GENERIC` 은 도구 결과다(2026-11-12 전사 실측).
+       도구만 부른 응답은 `content` 가 없다.
+    🔴 **`None` 과 빈 글을 가른다** — `None` 은 «이 꼴의 전사가 아니다» 라 부르는 쪽이 제 꼴로 읽는다.
+    """
+    blocks: list[str] = []
+    seen = False
+    try:
+        lines = transcript.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        return None
+    for line in lines:
+        if '"USER_INPUT"' not in line and '"PLANNER_RESPONSE"' not in line:
+            continue                       # 값싼 선별
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        t = d.get("type")
+        if t == "USER_INPUT" and d.get("source") == "USER_EXPLICIT":
+            seen = True
+            blocks.clear()                 # 새 턴이 시작됐다
+        elif t == "PLANNER_RESPONSE":
+            seen = True
+            c = d.get("content")
+            if isinstance(c, str) and c.strip():
+                blocks.append(c)
+    return "\n".join(blocks) if seen else None
+
+
 def tool_paths(payload: dict, *, harness: str | None = None) -> list[str]:
     """`PostToolUse` payload 에서 «건드린 경로» 를 뽑는다 — harness 마다 꼴이 다르다.
 

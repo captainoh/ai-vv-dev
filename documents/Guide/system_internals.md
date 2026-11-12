@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t471284716543
 source:
@@ -788,10 +788,10 @@ python scripts/check_doc_staleness.py --root . --who-uses <경로> [경로…]
 
 ```text
 main()                                     Stop hook 이 stdin 으로 부른다
-  ├─ --transcript 또는 stdin JSON 의 transcript_path
+  ├─ --transcript 또는 payload 의 기록 경로    transcript_path · transcriptPath — 공용 모듈이 고른다(2026-11-13)
   ├─ payload.stop_hook_active 면 exit 0     되풀이 방지
-  ├─ hook 으로 불렸고 표지 밖이면 exit 0      재지도 적지도 않는다(DD-RM-68)
-  ├─ last_turn_text(기록)                   마지막 «assistant» 답변 본문
+  ├─ hook 으로 불렸고 표지 밖이면 exit 0      재지도 적지도 않는다(DD-RM-68) · 뿌리는 cwd · workspacePaths
+  ├─ last_turn_text(기록)                   마지막 답변 본문 — Antigravity 전사는 공용 모듈이 읽는다
   ├─ measure(text)                          아래 넷을 센다
   ├─ judge(m, th)                           feedback / notice 두 통으로 가른다
   ├─ write_log(...) + rotate_log(...)       JSONL 누적 · 줄 수 상한을 넘으면 앞을 버린다

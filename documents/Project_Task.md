@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| Antigravity 쪽 정합을 실물로 다시 잰다(묶음 `W7` · `Q-403` · `Q-376` · 외부 문서의 물음) | 계획 — 멈춤 | [진척](Works/antigravity_alignment/work_task.md) |
+| Antigravity 쪽 정합을 실물로 다시 잰다(묶음 `W7` · `Q-403` · `Q-376` · 외부 문서의 물음) | 구현 끝 — 판 판정 전 멈춤 | [진척](Works/antigravity_alignment/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

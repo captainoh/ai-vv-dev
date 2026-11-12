@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-11-13
 status: draft
 tag: t768323328709
 implements: [DD-RM-03]
@@ -32,6 +32,7 @@ source:
   - 2026-11-12: 자리를 **검사기가 정한다** — `hooks.json` 은 `--log` 를 넘기지 않고, 손으로 준 `--log` 는 그대로 이긴다
     ([hooks Phase 166](../hooks/feature_task/phase_166.md)<!--r439638226189--> · `Q-400`)
   - 2026-11-12(`Q-402` · `Q-408`): 그 자리는 **그 저장소 원래 작업 폴더의 부모**다 — 표면 검토 기록과 같은 공용 함수(`harness.log_home`)가 정한다([DD-RM-72]<!--r405974970011--> · [Phase 83](feature_task/phase_83.md)<!--r791215390264-->)
+- **다른 harness 에서도 잰다**(2026-11-13 · `Q-403`) — 뿌리 · 대화 기록 경로 · 마지막 턴을 공용 모듈에서 얻는다([DD-RM-03]<!--r198367223677--> «다른 harness» · [Phase 85](feature_task/phase_85.md)<!--r895393496382-->). 그 전에는 Antigravity 에서 세 자리에서 침묵했다
 - **등급이 2층이다** — `--strict` 는 `feedback`(지칭어)만 막고 `notice`(밀도·폭·표)는 안 막는다.
   볼드 하나로 답변을 되돌리면 곧 우회 대상이 되기 때문이다(`SDD` §3.2)
 
@@ -42,6 +43,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-13 (`W7`)** — [Phase 85](feature_task/phase_85.md)<!--r895393496382--> 을 열었다 — 다른 harness(Antigravity)에서 답변 측정이 침묵하던 세 자리를 공용 모듈로(대기열 `Q-403`).
 
 - **2026-11-12 (`W4` 닫음)** — [Phase 84](feature_task/phase_84.md)<!--r643479392054--> 을 닫았다 — 판 v8.291 · 완료 693차.
 

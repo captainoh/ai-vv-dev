@@ -2407,6 +2407,7 @@ def _code_types() -> dict:
         "D10": frozenset(CHAIN_SERIES) | frozenset(IMPL_TABLE_TYPES),
         "D12": frozenset(HEADER_ROWS),
         "D13": frozenset({"test"}),
+        "D61": frozenset({"test"}),     # 한 시험 문서 안 두 선언 — `D13` 과 같은 대상(DD-RM-71)
         "D20": frozenset(PLAN_TYPES),
         "D21": frozenset(UPSTREAM_CHAIN_TYPES),
         "D25": frozenset({"ocd", "syrs"}),   # 지적이 찍히는 자리 — 고치는 자리는 `SDD` 다
@@ -3965,10 +3966,24 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         doc = load(f, root)
         if (doc.frontmatter.get("type") or "").strip() != "test":
             continue
-        declared = {x for x in fm_list(doc, "verifies") if REQ_ID.fullmatch(x)}
-        for m in (IT_ROW.match(l) for l in doc.lines):
+        header = {x for x in fm_list(doc, "verifies") if REQ_ID.fullmatch(x)}
+        declared = set(header)
+        first_row: dict[str, int] = {}               # 요구 → 처음 나온 행 (D61)
+        for i, line in enumerate(doc.lines, 1):
+            m = IT_ROW.match(line)
             if m:
-                declared |= set(REQ_ID.findall(m.group(2)))
+                for req in REQ_ID.findall(m.group(2)):
+                    declared.add(req)
+                    first_row.setdefault(req, i)
+        # 🔴 D61 — 항목 표에만 있고 머리글에 없는 요구 ([DD-RM-71]<!--r407229113227--> · `SR-198`).
+        #    판독기는 위 D13 것을 그대로 쓴다(두 벌로 읽지 않는다) · 머리글에만 있는 것은 «행이 아직 없다» 라 안 본다.
+        #    `D13` 의 «사슬이 없으면 건너뜀» 보다 «앞» 이다 — 이 판정은 사슬과 무관하다.
+        missing = sorted(set(first_row) - header, key=lambda r: (first_row[r], r))
+        if missing:
+            out.append(Finding("D61", doc.rel, first_row[missing[0]],
+                               "항목 표의 요구가 머리글 `verifies` 에 없다 — "
+                               + " · ".join(f"{r}(줄 {first_row[r]})" for r in missing[:MISMATCH_SHOW]),
+                               "머리글 `verifies` 에 더하거나 행의 «요구» 칸을 고친다 (SDD_RM §10.11)"))
         paths = fm_list(doc, "implements")
         computed: set = set()
         for p in paths:
@@ -8659,7 +8674,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8726,6 +8741,7 @@ CODE_DESC = {
     "D58": "«커밋 안 함» 등급 폴더의 파일이 추적 대상이다",
     "D59": "«커밋 안 함» 등급 폴더가 무시 규칙 밖이다",
     "D60": "살아 있는 문서가 박제 지도의 절을 닻으로 가리킨다",
+    "D61": "시험 항목 표의 요구가 머리글 verifies 에 없다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -8866,6 +8882,7 @@ STATE_CODES = frozenset({"D46"})
 #   🔴 값은 변경로그에 있거나 바로 다음 판이다 — 오타가 거름을 끝없이 켜지 않게 시험이 잰다.
 CODE_SINCE: dict[str, str] = {
     "D60": "v8.287",       # 박제 지도를 가리키는 살아 있는 참조 ([DD-RM-66]<!--r290967559566-->)
+    "D61": "v8.290",       # 시험 항목 표의 요구가 머리글 verifies 에 없다 ([DD-RM-71]<!--r407229113227-->)
 }
 HELD_MARK = "[판 거름]"
 

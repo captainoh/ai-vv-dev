@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| Antigravity 쪽 정합을 실물로 다시 잰다(묶음 `W7` · `Q-403` · `Q-376` · 외부 문서의 물음) | 계획 — 멈춤 | [진척](Works/antigravity_alignment/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -73,6 +74,7 @@ tag: t589388193006
 | [Q-398]<!--t389533666243--> | **누적 수명주기 규칙을 정리한다** — 누적 용어집의 낡은 정의를 바로잡는 꼴이 규격에 없고, `060_lifecycle.md` 가 `Project_Task.md` 를 한 곳은 «누적» 다른 곳은 «갱신» 으로 적는다 | **트리거: 사람이 정할 때** — 규칙의 뜻을 정하는 일이라 판을 묻게 된다.<br>**재료**(2026-11-11): [683차](Project_Task/completed_661_690/entry_2026-11-11_q390_spec_check_table_stale_rows.md)<!--r612645069627--> 계획서 3.4 절 17 · 18 — 정정 꼴의 후보는 «덮어쓰지 않고 정정 항목을 덧붙인다».<br>**경위**: [684차](Project_Task/completed_661_690/entry_2026-11-11_q387_surface_review_refit.md)<!--r831340130596--> 마감 후보 6 · 사람의 답 «권고대로»(원문은 684차 진척의 조정 기록)(2026-11-11) |
 | [Q-403]<!--t118394396619--> | **다른 harness(Antigravity)에서 답변 측정(`hook H5`)이 문서 체계 표지 문을 넘는지 재고, 못 넘으면 루트를 `harness.project_root` 로 잡게 한다** — `check_answer.py` 는 payload `cwd` 로 루트를 잡는데 Antigravity 의 `cwd` 는 `hooks.json` 이 있는 폴더라 늘 침묵할 수 있다 | **트리거: Antigravity 로 문서 체계 저장소를 열 때 · 또는 사람이 정할 때**.<br>**재료**(2026-11-12 · 코드 읽기 · 확신도: 추정 · 재지 않음): `hooks/harness.py` 의 `project_root` docstring(«Antigravity 의 `cwd` 는 쓸 수 없다 — `workspacePaths` 를 본다») · `scripts/check_answer.py` 의 `_run` 이 `payload.get("cwd")` 를 쓴다.<br>**경위**: [687차](Project_Task/completed_661_690/entry_2026-11-12_q389_q400_q401_hook_touchups.md)<!--r689465381208--> 마감 후보 4 · 같은 조정 쪽 결정(2026-11-12) |
 | [Q-406]<!--t971766839876--> | **규격 저장소의 «커밋된 판» 을 펼친 읽기 전용 사본을 따르는 저장소가 읽게 한다(대안)** — 2026-11-12 부터는 규격 작업자가 떼어 낸 작업 폴더에서 쓰는 규율로 막는다([688차](Project_Task/completed_661_690/entry_2026-11-12_q404_spec_worker_worktree.md)<!--r904035469098-->). 원래 폴더에 사람이나 다른 세션이 직접 쓰면 다시 막힌다 | **트리거: 원래 폴더에 직접 쓴 변경 때문에 따르는 저장소가 다시 막힐 때**.<br>**재료**: [그 작업의 계획서](Works/spec_committed_read/work_plan.md)<!--r439236753753--> 3 · 4 절(전수 · 방안 비교 · 판 올림과 따르는 쪽 할 일) · 깨끗한 펼침도 `check_all` 을 그대로는 통과하지 않는다(3.2 절 4) |
+| [Q-412]<!--t202159255709--> | **떼어 낸 작업 폴더에서 일하는 AI 세션에게도 작업공간 지침(작업 원칙 전문)이 실리게 한다** — 떼어 낸 폴더(`<data>\0.spec_worktrees\<가지>`)는 작업공간 밖이라 그 위 어디에도 작업공간 `CLAUDE.md` · `GEMINI.md` 가 없다. 그대로면 그 폴더의 작업자 AI 세션이 원칙 전문 없이 일한다 | **트리거: 지금 — 차례 높음**(2026-11-13 조정 쪽 결정 · 사람 위임 «aas 위임 — 다시 줌» 아래 · 사람에게도 올린다).<br>**본 사실**(2026-11-13 · `W7` 작업자 AI 세션 · Claude Code 데스크톱 · 떼어 낸 폴더 `aas-worker-20261113`): 실린 것 — 전역 `~/.claude/CLAUDE.md`(merge-block 의 공통 작업 · 문서 원칙 요약)와 저장소 `CLAUDE.md` 둘. 안 실린 것 — 작업공간 `<workspace>\CLAUDE.md`(23,400 바이트 · 작업 원칙 전문 · 출력 형식 `[28]`). 근거는 그 세션의 시스템 맥락이다 — 실린 파일 이름이 거기 적힌다. 전역 요약이 «전문은 작업 원칙 WP-3.11 이 갖는다» 처럼 가리키는 곳이 그 세션에는 없다.<br>**재지 않은 것**: Antigravity · Codex 세션(같을 것으로 추정 — 대화형 Antigravity 는 «활성 폴더» 의 `GEMINI.md` 를 싣는다) · 다른 날의 작업자 AI 세션.<br>**방안 후보**(정하지 않았다): 준비 스크립트(`install/prepare_spec_worktree.ps1`)가 떼어 낸 폴더의 부모에 지침 파일을 놓는다 · 지시서가 «작업 원칙 파일을 먼저 읽어라» 를 적는다 · 전역 merge-block 에 싣는다(상한).<br>**경위**: [W7 계획서](Works/antigravity_alignment/work_plan.md)<!--r577451697782--> 2.2 절 `E6` |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 

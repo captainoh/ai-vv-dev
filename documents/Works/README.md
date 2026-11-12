@@ -461,6 +461,7 @@ tag: t489237488650
 | `rename_mode_absorb` | [`gen_tags --rename` 을 `--sync-refs` 로 흡수해 사람 칸과 기록 행을 지키게 한다 — 결과](rename_mode_absorb/walkthrough.md)<!--r617690113714--> | 2026-09-14 |
 | `repo_session_plugin_scope` | [저장소마다 plugin 을 켜는 운영](repo_session_plugin_scope/walkthrough.md)<!--r918747455517--> | 2026-11-11 |
 | `requirement_origin_placement` | [신설 경위는 그 문서의 변경이력](requirement_origin_placement/walkthrough.md)<!--r871194615260--> | 2026-08-27 |
+| `rm_chain_cleanup` | [감시 층 개편의 사슬 뒷정리(묶음 W3)](rm_chain_cleanup/walkthrough.md)<!--r550003689170--> | 2026-11-12 |
 | `roundtrip_contained_divergence` | [왕복이 «이미 담긴 갈림» 을 가르고 기준점을 옮긴다](roundtrip_contained_divergence/walkthrough.md)<!--r973528283961--> | 2026-09-14 |
 | `roundtrip_guard_ahead` | [왕복 견줌이 «갈린 것» 과 «앞선 것» 을 가른다](roundtrip_guard_ahead/walkthrough.md)<!--r667580038982--> | 2026-09-11 |
 | `rule_monitoring_feature_split` | [감시 층 Feature 분할](rule_monitoring_feature_split/walkthrough.md)<!--r679945860448--> | 2026-08-06 |

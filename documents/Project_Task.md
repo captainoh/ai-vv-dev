@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| [Q-389]<!--r689465381208--> · [Q-400]<!--r935192653801--> · [Q-401]<!--r723297815243--> 감시 층 hook 코드 손질 묶음 A | `SDD` 층 — 계획 · 판정 (a)(b)(c) 정함(2026-11-12 · 위임) | [hooks Phase 166](Implementation/rule_monitoring/hooks/feature_task/phase_166.md)<!--r439638226189--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

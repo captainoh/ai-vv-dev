@@ -123,3 +123,14 @@ def test_한_계열을_선언해도_다른_계열은_잰다(tmp_path):
     out = _gap(_repo(tmp_path, body, {"검사 코드": ["난이도"]}))
     assert len(out) == 1
     assert "변종·표본" in out[0].message and "검사 코드" not in out[0].message
+
+
+# ── 자리를 메시지에 싣는다 (2026-11-12 `W4` · 감시 설계 §5.7) ─────────────
+
+def test_자리를_메시지에_싣는다(tmp_path):
+    """🔴 규격 · 설계 · ADR-0039 는 «후보와 그 자리» 를 낸다 — 종전 코드는 횟수만 냈다.
+    지적은 저장소마다 한 건으로 둔다(경고 기준선이 건수를 센다)."""
+    body = NL.join("난이도 E%d 를 올린다." % i for i in range(1, 5))
+    out = _gap(_repo(tmp_path, body))
+    assert len(out) == 1
+    assert "a.md:" in out[0].message

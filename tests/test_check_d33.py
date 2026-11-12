@@ -65,6 +65,33 @@ tag: t333333333333
 """
 
 
+SYRS = """---
+type: syrs
+entrypoint: file
+updated: 2026-11-12
+status: draft
+---
+
+# SyRS
+
+| 항목 | 내용 |
+|------|------|
+| **상위** | 없다 |
+
+## 1. 기능 요구
+
+| ID | 요구 | 검증 |
+|---|---|---|
+| **SR-01** | 무엇을 한다 | 관찰 조건 |
+
+## 3. `boundary` — 하지 않는 것
+
+| ID | 하지 않는 것 | 왜 |
+|---|---|---|
+| **SR-90** | 안 한다 | 범위 밖 |
+"""
+
+
 def _repo(tmp: Path, declared: str, table: list) -> tuple[Path, Path]:
     docs = tmp / "documents"
     (docs / "SDD").mkdir(parents=True, exist_ok=True)
@@ -104,6 +131,19 @@ class TestDeclarationMismatch(unittest.TestCase):
         """🔴 이행표를 아직 안 들인 저장소가 있다 — 거기서는 조용하다."""
         with helpers.TempRepo() as r:
             out = self._run(r.root, "SR-01", None)
+        self.assertEqual(out, [])
+
+    def test_boundary_requirement_is_left_out_both_ways(self):
+        """🔴 `boundary` 요구는 이행 선언에 안 오르는 것이 정상이다 — 어느 쪽에만 있어도 조용하다
+        (규격 `D33` 행 · 감시 설계 [선언대조] · 2026-11-12 `W4` — 종전 코드는 차집합에서 빼지 않았다)."""
+        with helpers.TempRepo() as r:
+            root, docs = _repo(r.root, "SR-01, SR-90", ["SR-01"])
+            (docs / "SyRS").mkdir(parents=True, exist_ok=True)
+            (docs / "SyRS" / "SyRS.md").write_bytes(SYRS.encode("utf-8"))
+            out = [f.message for f in C.check_declaration_mismatch(root, docs)]
+            self.assertEqual(out, [])
+            _repo(r.root, "SR-01", ["SR-01", "SR-90"])
+            out = [f.message for f in C.check_declaration_mismatch(root, docs)]
         self.assertEqual(out, [])
 
 

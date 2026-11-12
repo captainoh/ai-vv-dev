@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import datetime
 import io
+import sys
 import unittest
 from unittest import mock
 
@@ -1112,6 +1113,33 @@ class TestWarningBaseline(unittest.TestCase):
         with TempRepo() as r:
             C.baseline_path(r.root, "documents").write_text("{ 깨짐", encoding="utf-8")
             self.assertIsNone(C.load_baseline(r.root, "documents"))
+
+    def test_broken_baseline_is_told_apart_from_none(self):
+        """🔴 깨진 것과 없는 것을 화면에서 가른다 — 할 일이 다르다(2026-11-12 `W4` · SDD §5.2).
+        종료 코드는 같다 — 막지 않는다."""
+        with TempRepo() as r:
+            C.baseline_path(r.root, "documents").write_text("{ 깨짐", encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = C.report_delta(r.root, "documents", self.f("W9", 1))
+        self.assertEqual(rc, 0)
+        self.assertIn("깨졌다", buf.getvalue())
+
+    def test_update_request_in_all_roots_and_json_is_told(self):
+        """🔴 루트 전부 · `--json` 은 기준선을 재지 않는다 — 갱신 요청을 말없이 버리지 않는다
+        (2026-11-12 사람의 답 «3 (다)» · SDD §5.2). 종료 코드는 그대로 · 출력은 표준 오류."""
+        for mode in (["--all-roots"], ["--json"]):
+            with TempRepo() as r:
+                err = io.StringIO()
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                    old = sys.argv
+                    sys.argv = ["check_docs.py", "--root", str(r.root), "--update-baseline", *mode]
+                    try:
+                        C.main()
+                    finally:
+                        sys.argv = old
+                self.assertIn("기준선을 재지 않는다", err.getvalue(), mode)
+                self.assertFalse(C.baseline_path(r.root, "documents").exists(), mode)
 
     def test_roundtrip(self):
         with TempRepo() as r:

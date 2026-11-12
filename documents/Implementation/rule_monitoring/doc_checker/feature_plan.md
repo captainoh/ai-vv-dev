@@ -638,6 +638,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-12 (`W4`)** — [Phase 279](feature_task/phase_279.md)<!--r619000473426--> 을 열었다 — `D33` · `D51` · 기준선 · `D12` · `D36` · `W6` 을 감시 설계 · 규격에 맞췄다 · `W3` · `D19` 는 코드 그대로(대기열 `Q-410` · `Q-399` · `Q-371`).
 - **2026-11-12 (W1)** — [Phase 278](feature_task/phase_278.md)<!--r842925761002--> 을 닫았다 — `DD-RM-71` `검사 D61` · 시험 표본 루트 거름 · 떼어 낸 작업 폴더의 `D6`(작업공간 풀이) — implements 에 `DD-RM-71` · 판 `v8.290` · 완료 689차.
 - **2026-11-11** — [Phase 277](feature_task/phase_277.md)<!--r324124697650--> — `DD-RM-69` 검사 묶음 19 단계 «꾸러미 켜짐». 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 

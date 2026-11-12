@@ -1,5 +1,5 @@
 ---
-type: reference
+type: analysis
 updated: 2026-11-11
 status: draft
 tag: t103951491514

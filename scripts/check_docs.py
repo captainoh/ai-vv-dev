@@ -3927,9 +3927,13 @@ def check_declaration_mismatch(root: Path, docs_dir: Path) -> list[Finding]:
        이행표에만 있으면 «사슬이 준다», 선언에만 있으면 «자리를 안 적었다» 다.
 
     🔴 침묵해야 하는 자리 둘 — 이행표가 없는 저장소(그 절 미도입) ·
-       `boundary` 요구(이행표에 안 오르는 것이 정상이라 `mapping_of` 가 안 준다).
+       `boundary` 요구(이행표에 안 오르는 것이 정상이다).
+       종전에는 «`mapping_of` 가 안 준다» 를 믿었으나 `decl_mapping` 은 거르지 않아
+       `boundary` 요구가 한쪽에만 있으면 울었다 — 차집합에서 직접 뺀다
+       (2026-11-12 `W4` · 감시 설계 [선언대조]<!--r743178289787-->).
     """
     out: list[Finding] = []
+    boundary = _boundary_reqs(root, docs_dir)
     for f in sorted((docs_dir / "SDD").rglob("*.md")) if (docs_dir / "SDD").is_dir() else []:
         doc = load(f, root)
         if (doc.frontmatter.get("type") or "").strip() != "sdd":
@@ -3938,13 +3942,13 @@ def check_declaration_mismatch(root: Path, docs_dir: Path) -> list[Finding]:
         if not table:
             continue                     # 이행표가 그 설계를 안 적었다 — 이 검사 밖이다
         reqs = {x for x in fm_list(doc, "implements") if REQ_ID.fullmatch(x)}
-        gone = sorted(table - reqs)
+        gone = sorted(table - reqs - boundary)
         if gone:
             out.append(Finding("D33", doc.rel, doc.fm_end + 1,
                                f"이행표에만 있는 요구 {' · '.join(gone[:MISMATCH_SHOW])}",
                                "`implements` 에 없으면 사슬이 «조용히» 준다 — "
                                "그 손실은 시험 문서의 지적으로 나타난다 (체계 §4.4.2)"))
-        extra = sorted(reqs - table)
+        extra = sorted(reqs - table - boundary)
         if extra:
             out.append(Finding("D33", doc.rel, doc.fm_end + 1,
                                f"선언에만 있는 요구 {' · '.join(extra[:MISMATCH_SHOW])}",
@@ -4750,6 +4754,13 @@ def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
         for i, line in enumerate(d.lines, 1):
             if d.in_fence[i - 1]:
                 continue
+            # 🔴 `no_check` 와 인라인 코드 안은 세지 않는다 (2026-11-12 `W4` · 사람의 답 «4 (가)» ·
+            #    [SDD_RM §13.12]<!--r718614984227-->) — «예시 · 판정 밖» 을 밝힌 자리라 코드 펜스를 빼는 것과 같다.
+            #    보충 닻 자리는 보지 않는다 — `D15` 와 범위가 다르다.
+            quiet = directive_spans(line, "no_check")
+            if quiet is None:
+                continue
+            line = mask_spans(re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line), quiet)
             hits = MULTI_ANCHOR.findall(line)
             if len(hits) < 2:
                 continue
@@ -5588,7 +5599,11 @@ def metrics_of(doc: Doc) -> dict:
     bold = sum(len(BOLD.findall(l)) for l in body)
     # 🔴 분모와 «같은 집합» 에서 센다 (2026-09-16 · `Q-266`) — 종전에는 분자가 빈 줄까지
     #    포함한 live 였고 분모는 빈 줄을 뺀 본문이라, 비율이 실제보다 낮게 나왔다.
-    over = [l for l in body if visible_width(l) > TERM_WIDTH]
+    # 🔴 표 행은 «넘친 줄» 로 세지 않는다 — 센 줄(분모)에는 남긴다 (2026-11-12 `W4` · `Q-371` ·
+    #    규격 `W6` 행 · [DD-RM-07]<!--r297807378910-->) — 표 칸은 줄을 나눌 수 없어 넘쳐도 고칠 길이 없다.
+    #    분모에서까지 빼면 표가 많은 문서의 비율이 올라 오히려 새로 운다(이 저장소 실측 4 → 11).
+    over = [l for l in body if visible_width(l) > TERM_WIDTH
+            and not flat(strip_quote(l)).startswith("|")]
     cols = 0
     for _, l in live:
         s = flat(strip_quote(l))
@@ -6061,7 +6076,8 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
         if len(cells) >= 2 and not cells[1]:
             out.append(Finding("D12", doc.rel, doc.fm_end + 1,
                                f"머리글 표의 「{label}」 칸이 비었다",
-                               "해당 없음이면 `—` 로 밝힌다 (체계 §5.1.1)"))
+                               "해당 없음이면 `—` 로 밝힌다 (DD-RM-14 · 감시 설계 §2.4 — "
+                               "규격 §5.1.1 은 «무엇이 필수인가» 만 갖는다)"))
     missing = [w for w in need if not any(w in x for x in labels)]
     if missing:
         out.append(Finding("D12", doc.rel, doc.fm_end + 1,
@@ -6158,6 +6174,16 @@ CAND_MIN = 3            # 🔴 «되풀이» 의 문턱 — 2 는 우연이 흔�
 CAND_TOP = 4            # 계열마다 몇 개까지 보일까 — 줄이 길어지면 안 읽힌다
 
 
+D51_WHERE_SHOW = 3          # 후보 하나에 보일 자리 수 — 넘치면 «외 N»
+
+
+def _where_list(places: list) -> str:
+    """후보 하나의 자리 — 앞의 몇 곳만 보이고 나머지는 수로 줄인다."""
+    head = places[:D51_WHERE_SHOW]
+    rest = len(places) - len(head)
+    return ", ".join(head) + (f" 외 {rest}" if rest > 0 else "")
+
+
 def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
     """D51 표지 사전에 없는 «되풀이 앞말» 이 있다 (SR-80).
 
@@ -6170,12 +6196,16 @@ def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
     back = max([LOOKBACK] + [len(k) + 2 for k in sec]
                + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
     pre_of: dict = {}
+    # 🔴 자리를 함께 모은다 (2026-11-12 `W4` · [DD-RM-48]<!--r296132464827-->) — 규격 · 설계 · ADR-0039 는
+    #    «후보와 그 자리» 를 낸다. 종전에는 횟수만 모아 사람이 자리를 다시 찾았다.
+    #    지적은 저장소마다 «한 건» 으로 둔다 — 경고 기준선이 건수를 센다.
+    where_of: dict = {}
     for f in iter_docs(docs_dir):
         doc = load(f, root)
         if doc.frozen_lines:
             continue                              # `R1` 과 같다 — 박제는 안 본다
         mine, defined = own_sections(doc), own_identifiers(doc)
-        for _i, line in _live_lines(doc):
+        for i, line in _live_lines(doc):
             line, keyed = keyed_alias_view(line)  # `R1` 과 같다 — 열쇠 붙은 별명 안은 후보가 아니다
             quiet = directive_spans(line, "no_check")   # `R1` 과 같다 — 예시로 표시한 자리(Q-267)
             if quiet is None:
@@ -6199,12 +6229,14 @@ def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
                         continue                  # 앞말이 없다 — 되풀이를 셀 수 없다
                     pre_of.setdefault(name, {}).setdefault(m.group(1), 0)
                     pre_of[name][m.group(1)] += 1
+                    where_of.setdefault((name, m.group(1)), []).append(f"{doc.rel}:{i}")
     said = []
     for name in sorted(pre_of):
         top = sorted(pre_of[name].items(), key=lambda x: (-x[1], x[0]))
         rep = [(w, n) for w, n in top if n >= CAND_MIN][:CAND_TOP]
         if rep:
-            said.append(f"{name}: " + " · ".join(f"{w}({n}회)" for w, n in rep))
+            said.append(f"{name}: " + " · ".join(
+                f"{w}({n}회 — {_where_list(where_of.get((name, w), []))})" for w, n in rep))
     if not said:
         return []
     ent = entry_dirs(root, docs_dir).get(docs_dir)
@@ -9025,6 +9057,17 @@ def load_baseline(root: Path, docs: str) -> dict[str, int] | None:
         return None                                # 깨졌으면 없는 것으로 본다 — 막지 않는다
 
 
+def _baseline_not_here(mode: str) -> None:
+    """그 모드는 기준선을 재지 않는다 — 갱신 요청을 «말없이» 버리지 않는다.
+
+    🔴 (2026-11-12 `W4` · 사람의 답 «3 (다)» · [SDD_RM §5.2]<!--r571050023468-->) — 종전에는 아무것도
+       안 쓰고 아무 말도 안 해 굳혔다고 믿게 했다. 종료 코드는 그대로다.
+       표준 오류로 낸다 — `--json` 의 출력이 JSON 으로 남아야 한다.
+    """
+    print(f"[기준선] 이 모드({mode})는 기준선을 재지 않는다 — "
+          "--update-baseline 은 기본 모드에서 준다", file=sys.stderr)
+
+
 def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
     """기준선과 견준다. 늘었으면 1 ([SDD_RM §5.2]<!--r571050023468-->).
 
@@ -9032,8 +9075,14 @@ def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
     """
     now, base = count_warnings(findings), load_baseline(root, docs)
     if base is None:
-        print(f"\n  [기준선] 없다 — 지금 상태를 굳히려면 --update-baseline "
-              f"({docs}/{BASELINE_NAME})")
+        # 🔴 깨진 것과 없는 것을 화면에서 가른다 (2026-11-12 `W4` · [SDD_RM §5.2]<!--r571050023468-->) —
+        #    할 일이 다르다(다시 굳힌다 / 처음 굳힌다). 종료 코드는 같다 — 막지 않는다([SR-27]).
+        if baseline_path(root, docs).is_file():
+            print(f"\n  [기준선] 깨졌다 — 읽지 못했다 · 다시 굳히려면 --update-baseline "
+                  f"({docs}/{BASELINE_NAME})")
+        else:
+            print(f"\n  [기준선] 없다 — 지금 상태를 굳히려면 --update-baseline "
+                  f"({docs}/{BASELINE_NAME})")
         return 0
     up = {c: (base.get(c, 0), n) for c, n in now.items() if n > base.get(c, 0)}
     down = {c: (b, now.get(c, 0)) for c, b in base.items() if now.get(c, 0) < b}
@@ -9174,6 +9223,8 @@ def main() -> int:
             for base, fs, hs in rows:
                 report(fs, base, args.docs, len(hs))
                 report_held(hs, base)
+        if args.update_baseline:
+            _baseline_not_here("--all-roots")
         errors = [f for f in findings if f.is_error]
         return 1 if (errors or (args.strict and findings)) else 0
     else:
@@ -9194,6 +9245,8 @@ def main() -> int:
     #   🔴 --file 은 한 파일만 보므로 저장소 총계를 판정할 수 없고,
     #      --all-roots 는 루트마다 기준선이 갈린다. 좁게 시작한다.
     grew = 0
+    if args.json and args.update_baseline:
+        _baseline_not_here("--json")
     if not args.file and not args.all_roots and not args.json:
         if args.update_baseline:
             write_baseline(root, args.docs, findings,

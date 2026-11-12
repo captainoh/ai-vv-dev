@@ -327,27 +327,66 @@ class TestRunOneGuards(_Guarded):
 
 
 class TestHookReentry(unittest.TestCase):
-    """🔴 같은 Stop 흐름에 다시 들어오면 말하지 않는다 — 건너뛰기가 빨라지자 알림이 곧바로 되풀이됐다."""
+    """같은 Stop 흐름에 다시 들어와도 «안 본 줄» 은 검토하고, 말하는 것은 «지적» 뿐이다
+    ([DD-RM-51]<!--r518019415053--> 5 · 2026-11-12 고침).
 
-    def _main(self, payload: dict) -> tuple[int, list]:
+    🔴 종전(`Q-247`)에는 재진입이면 아무것도 안 봤다 — 되먹임으로 이어진 턴의 사슬 문서가 검토 없이 빠졌다.
+    🔴 되풀이 고리는 그대로 막힌다 — 건너뜀 · 실패 줄을 말하지 않는다(2026-09-13 실측의 고리).
+    """
+
+    def _main(self, payload: dict, stdout: str = "", rc: int = 0) -> tuple[int, list, list, str]:
         import io
+        import subprocess as sp
         sys.path.insert(0, str(ROOT / "hooks"))
         import surface_check_notice as H
-        called = []
+        looked, cmds = [], []
+
+        def fake_run(cmd, **k):
+            cmds.append(cmd)
+            return sp.CompletedProcess(cmd, rc, stdout, "boom" if rc else "")
+
+        out = io.StringIO()
         with mock.patch.object(sys, "stdin", io.StringIO(json.dumps(payload))), \
-             mock.patch.object(H, "changed_chain_docs", lambda root: called.append(root) or []):
-            rc = H.main()
-        return rc, called
+             mock.patch.object(H, "changed_chain_docs",
+                               lambda root: looked.append(root) or ["documents/SDD/x.md"]), \
+             mock.patch.object(H, "load_config", lambda root: {"cmd": "reviewer"}), \
+             mock.patch.object(H, "session_edits", lambda p: None), \
+             mock.patch.object(H, "coordinator_session", lambda p: False), \
+             mock.patch.object(H, "_keep_reentry_failure", lambda *a: cmds.append(["kept", *a])), \
+             mock.patch.object(H.subprocess, "run", fake_run), \
+             mock.patch.object(sys, "stdout", out), mock.patch.object(sys, "stderr", out):
+            code = H.main()
+        return code, looked, cmds, out.getvalue()
 
-    def test_reentered_is_silent_without_looking(self):
-        rc, called = self._main({"stop_hook_active": True, "cwd": str(ROOT)})
-        self.assertEqual(rc, 0)
-        self.assertEqual(called, [], "다시 들어왔는데 바뀐 문서를 찾았다")
+    def test_reentered_still_looks_and_marks_the_call(self):
+        _, looked, cmds, _ = self._main({"stop_hook_active": True, "cwd": str(ROOT)},
+                                        stdout="[표면] documents/SDD/x.md (SDD §1) — 물음 2 · 지적 0\n")
+        self.assertEqual(len(looked), 1, "다시 들어왔는데 바뀐 문서를 안 봤다")
+        self.assertIn("--reentry", cmds[0])
 
-    def test_first_stop_still_looks(self):
-        rc, called = self._main({"stop_hook_active": False, "cwd": str(ROOT)})
-        self.assertEqual(rc, 0)
-        self.assertEqual(len(called), 1)
+    def test_reentered_speaks_only_on_findings(self):
+        _, _, _, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)},
+                                   stdout="[표면] documents/SDD/x.md (SDD §1) — 물음 2 · 지적 1\n  [위반] C1 §1 — Yes\n")
+        self.assertIn("[위반] C1", said)
+
+    def test_reentered_skip_is_silent(self):
+        """🔴 고리를 막는 쪽 — 몫 소진 건너뜀을 다시 말하면 Stop 마다 되풀이된다."""
+        _, _, _, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)},
+                                   stdout="[표면] 몫 소진 중 — 초기화 20:00 까지 부르지 않는다 — x 의 3줄이 «검토 없이» 지나갔다\n")
+        self.assertNotIn("검토 없이", said)
+
+    def test_reentered_crash_is_kept_not_said(self):
+        _, _, cmds, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)}, rc=1)
+        self.assertNotIn("검사기가 실패했다", said)
+        self.assertTrue(any(c[0] == "kept" for c in cmds))
+
+    def test_first_stop_says_skips_as_before(self):
+        """대조군 — 첫 Stop 은 종전대로 건너뜀도 말한다."""
+        _, looked, cmds, said = self._main({"stop_hook_active": False, "cwd": str(ROOT)},
+                                           stdout="[표면] 몫 소진 중 — x 의 3줄이 «검토 없이» 지나갔다\n")
+        self.assertEqual(len(looked), 1)
+        self.assertNotIn("--reentry", cmds[0])
+        self.assertIn("검토 없이", said)
 
 
 class TestHookPassesLogArg(unittest.TestCase):
@@ -380,3 +419,18 @@ class TestHookPassesLogArg(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReentryMarkOnLogRows(unittest.TestCase):
+    """재진입 회차의 기록 행에는 표지가 선다 — 화면에 말하지 않으므로 기록이 유일한 흔적이다(A2)."""
+
+    def test_row_carries_reentry_mark_only_when_set(self):
+        with tempfile.TemporaryDirectory() as td:
+            log = Path(td) / "a.jsonl"
+            with mock.patch.object(S, "_REENTRY", True):
+                S.keep_failure(str(log), "x.md", "x.md", "몫 소진 중", 1, 1, "r")
+            with mock.patch.object(S, "_REENTRY", False):
+                S.keep_failure(str(log), "x.md", "x.md", "몫 소진 중", 1, 1, "r")
+            rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+        self.assertTrue(rows[0].get(S.REENTRY_KEY))
+        self.assertNotIn(S.REENTRY_KEY, rows[1])

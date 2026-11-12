@@ -61,8 +61,8 @@
     "scripts/sweep_candidates.py": "dac35016082e66bbfbac4023cdc11c1dfc4c9043ffba46a96b5e775a74e16782",
     "scripts/gen_works_index.py": "6bf20feaf6d83dc83c4e037ae2defaf1f07910af7f15dfac84d68010360d0d54",
     "scripts/gen_traceability.py": "155a816f6ced5227fc504c38f544e24353268d32246ee01875a9c73cc05a7307",
-    "scripts/check_surface.py": "8502669efc552e66cac798bb92d77cde8384ac7b14d942951e70f3b70ddd740e",
-    "hooks/surface_check_notice.py": "3bafe6c72a88f8a59f4c710ff881f6dff27667811f73650d48e1f8628d76fa17",
+    "scripts/check_surface.py": "00486fec2a618a0d4d5211c81530b6c0b297547ec2ce056e92294ab2dee1c14b",
+    "hooks/surface_check_notice.py": "0f47509d299a3a74a9d3abe522547d821c6f077379266719b006e27f4e49b927",
     "hooks/stdin_python_guard.py": "a13314fcad3add03ba0c34b6c27548a6e210779dc430b68f6b32092efad078c4"
   },
   "documents/Guide/verify.md": {
@@ -195,7 +195,7 @@
     "scripts/gen_tags.py": "2539846245414a16b03ed588a8d5de6546f3b007fb14dc7213c49037363dfe4c"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "eab948c9bc3503652aeb7d97fa12d45f0de1abd11156fac79cbd8fb3966db723"
+    "tests/": "d33e80b4616fec59c3ad7d9ff9ec90bd28a76bafea34a5bbc02ce09b4c98fad0"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "1f2661bc050563e979cc2dcbb02edfa3e12dba4514f0904e8c1ee81f9e614f0a",
@@ -225,10 +225,10 @@
     "hooks/harness.py": "3095ab8629abd7f33a4d5f88ac535f2004a01b46982d87b508c9655e2dbdb1ae",
     "hooks/hooks.json": "f6b9b7d8492064163c77ce7a4daa15cb370ec19fc5bc4b640c001a2ddada0354",
     "hooks/session_close_notice.py": "bc35f1d78f663d34838f3a3d8e101b9ab4ebb271802cc7d373c745cc30c8ed8b",
-    "hooks/surface_check_notice.py": "3bafe6c72a88f8a59f4c710ff881f6dff27667811f73650d48e1f8628d76fa17",
+    "hooks/surface_check_notice.py": "0f47509d299a3a74a9d3abe522547d821c6f077379266719b006e27f4e49b927",
     "scripts/check_change_contract.py": "1f2661bc050563e979cc2dcbb02edfa3e12dba4514f0904e8c1ee81f9e614f0a",
     "scripts/check_docs.py": "bed0eef08a9b319055b5df778319b881e9d44130bc2505a40f3c069d93952cd6",
-    "scripts/check_surface.py": "8502669efc552e66cac798bb92d77cde8384ac7b14d942951e70f3b70ddd740e",
+    "scripts/check_surface.py": "00486fec2a618a0d4d5211c81530b6c0b297547ec2ce056e92294ab2dee1c14b",
     "scripts/gen_surface_prompt.py": "50753479d9b5009c3e780132ffd20bc32ffa1841537d00779ccece1ad3b766cd",
     "scripts/surface_candidates.py": "faef4bede40d7b56e718683ed0560cb951f87f508f69da210359aec5f351e238"
   },
@@ -278,7 +278,7 @@
     "scripts/relink_docs.py": "14078f911eb4123d2c8b40aa9456d23e3379002e525804135136591e4f983290"
   },
   "documents/SDD/020_SDD_rule_monitoring/090_tests.md": {
-    "tests/": "eab948c9bc3503652aeb7d97fa12d45f0de1abd11156fac79cbd8fb3966db723"
+    "tests/": "d33e80b4616fec59c3ad7d9ff9ec90bd28a76bafea34a5bbc02ce09b4c98fad0"
   },
   "documents/SDD/020_SDD_rule_monitoring/100_chain.md": {
     "scripts/check_docs.py": "bed0eef08a9b319055b5df778319b881e9d44130bc2505a40f3c069d93952cd6",
@@ -425,7 +425,7 @@
   "documents/SDD/020_SDD_rule_monitoring/230_secret_grades.md": {
     "scripts/check_docs.py": "bed0eef08a9b319055b5df778319b881e9d44130bc2505a40f3c069d93952cd6",
     "scripts/doc_scope.py": "ba7236d2c9c2cc4e52e5463e80d1a16bd5a124a53dc19cf9d0de712bd5652afb",
-    "scripts/check_surface.py": "8502669efc552e66cac798bb92d77cde8384ac7b14d942951e70f3b70ddd740e"
+    "scripts/check_surface.py": "00486fec2a618a0d4d5211c81530b6c0b297547ec2ce056e92294ab2dee1c14b"
   },
   "documents/SDD/040_SDD_documentation_system/035_secret_grades.md": {
     ".gitignore": "85f5318f93474167f85b25ba9dcee336527028e6738538b2740a41f2fc11758d",
@@ -475,8 +475,8 @@
   },
   "documents/SDD/020_SDD_rule_monitoring/010_categories.md": {
     "scripts/surface_candidates.py": "faef4bede40d7b56e718683ed0560cb951f87f508f69da210359aec5f351e238",
-    "scripts/check_surface.py": "8502669efc552e66cac798bb92d77cde8384ac7b14d942951e70f3b70ddd740e",
-    "hooks/surface_check_notice.py": "3bafe6c72a88f8a59f4c710ff881f6dff27667811f73650d48e1f8628d76fa17",
+    "scripts/check_surface.py": "00486fec2a618a0d4d5211c81530b6c0b297547ec2ce056e92294ab2dee1c14b",
+    "hooks/surface_check_notice.py": "0f47509d299a3a74a9d3abe522547d821c6f077379266719b006e27f4e49b927",
     "hooks/doc_check_notice.py": "5eb6406ab0535b518ce7d9a2078ad0ae8b1885c09cdf21116b2add23f8ed3c32",
     "hooks/hooks.json": "f6b9b7d8492064163c77ce7a4daa15cb370ec19fc5bc4b640c001a2ddada0354"
   },

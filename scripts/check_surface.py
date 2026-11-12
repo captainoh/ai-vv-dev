@@ -382,6 +382,8 @@ LOG_CHECK_BYTES = 512 * 1024   # 이보다 작으면 줄을 세지 않는다 —
 
 SKIPPED_KEY = "skipped"        # 건너뜀 행의 키 — 실패 행의 `failure` 와 «키로» 가른다
 REVIEWING_WHY = "다른 검토가 도는 중"
+REENTRY_KEY = "reentry"        # 재진입 회차 표지 — hook H10 이 같은 Stop 흐름에 다시 들어와 부른 회차([DD-RM-51]<!--r518019415053--> 5)
+_REENTRY = False               # `--reentry` 가 켠다 — 기록 행에만 쓴다(판정은 바꾸지 않는다)
 
 
 def _is_skipped_row(line: str) -> bool:
@@ -527,11 +529,13 @@ def keep_failure(path: str | None, source: str, judged: str,
         f.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 «시각» 을 남긴다 (`Q-247` · 2026-09-13) — 실패율이 «언제부터» 올랐는지를
         #    이 로그로 못 쟀다. 검토자의 대화 저장소를 뒤져 겨우 맞췄다.
-        row = json.dumps({"repo": repo, "judged": judged, "source": source,
-                          key: reason, "prompt_bytes": prompt_bytes,
-                          "fresh": fresh,
-                          "at": datetime.now().isoformat(timespec="seconds")},
-                         ensure_ascii=False)
+        data = {"repo": repo, "judged": judged, "source": source,
+                key: reason, "prompt_bytes": prompt_bytes,
+                "fresh": fresh,
+                "at": datetime.now().isoformat(timespec="seconds")}
+        if _REENTRY:                       # 🔴 재진입 회차는 화면에 말하지 않으므로 기록이 유일한 흔적이다
+            data[REENTRY_KEY] = True
+        row = json.dumps(data, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
         #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
         # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어
@@ -1075,8 +1079,12 @@ def main() -> int:
     ap.add_argument("--log-file-arg",
                     help="검토자에게 로그 파일을 주는 인자(예: agy 의 `--log-file`). "
                          "주면 로그를 지켜보다 몫 소진에서 곧바로 끊는다 (`Q-247`)")
+    ap.add_argument("--reentry", action="store_true",
+                    help="같은 Stop 흐름에 다시 들어온 hook 의 회차다 — 기록 행에 표지를 적는다([DD-RM-51] 5)")
     a = ap.parse_args()
     root = a.root.resolve()
+    global _REENTRY
+    _REENTRY = a.reentry
 
     if a.all:
         # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라

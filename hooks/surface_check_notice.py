@@ -41,6 +41,7 @@ import json
 import os
 import re
 import subprocess
+from datetime import datetime
 import sys
 from pathlib import Path
 
@@ -261,6 +262,22 @@ def changed_chain_docs(root: Path) -> list[str]:
     return out
 
 
+# 지적이 있다는 표지 — 회차 줄의 «지적 N»(N ≥ 1). 건너뜀 · 실패 · 새 줄 없음 줄에는 없다.
+FINDING = re.compile(r"지적 [1-9]")
+
+
+def _keep_reentry_failure(root: Path, rel: str, why: str) -> None:
+    """재진입 회차에서 검사기가 죽었다 — 말하지 않는 대신 기록에 남긴다([SR-45] · [DD-RM-51]<!--r518019415053--> 5)."""
+    try:
+        row = json.dumps({"repo": root.name, "judged": rel, "source": rel, "failure": why,
+                          "reentry": True,
+                          "at": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False)
+        with (root.parent / ".surface_answers.jsonl").open("a", encoding="utf-8", newline="") as fh:
+            fh.write(row + NL)
+    except OSError:                        # 막지 않는다([SR-27])
+        pass
+
+
 def main() -> int:
     try:
         raw = sys.stdin.read()    # Stop hook 이 주는 JSON — `transcript_path` 가 여기 있다
@@ -272,13 +289,14 @@ def main() -> int:
         payload = {}
 
     h = harness.which(payload)
-    # 🔴 같은 Stop 흐름에 «다시» 들어왔으면 말하지 않는다 (`Q-247` · 2026-09-13).
-    #    첫 Stop 이 이미 말했고 건너뛴 사실도 로그에 남겼다. 다시 막으면 같은 되먹임이 되풀이된다.
-    #    종전에는 검토가 3분씩 걸려 느리게 돌았는데, 몫 소진 중 건너뛰기가 0.1초가 되자
-    #    «같은 알림 → 턴 → 같은 알림» 이 곧바로 되풀이됐다(실측 2026-09-13 19:33).
-    #    `session_close_notice` 가 같은 방어를 이미 갖는다(작업 원칙 WP-3.7).
-    if harness.reentered(payload, harness=h):
-        return harness.silent(harness=h, payload=payload)
+    # 🔴 같은 Stop 흐름에 «다시» 들어와도 «안 본 줄» 은 검토한다 — 말하는 것은 «지적» 뿐이다
+    #    ([DD-RM-51]<!--r518019415053--> 5 · 2026-11-12 고침).
+    #    종전(`Q-247` · 2026-09-13)에는 여기서 조용히 끝냈다 — 몫 소진 중 «검토 없이 지나갔다» 가
+    #    Stop 마다 되풀이됐기 때문이다. 그런데 되먹임으로 이어진 턴에서 사슬 문서를 고치면 그 턴의
+    #    검토가 «돌지도 기록되지도 않고» 빠졌다(2026-11-12 측정 — 설계 층 하나).
+    #    건너뜀 · 실패 · 새 줄 없음은 말하지 않고 기록만 남긴다 — 되풀이 고리는 그대로 막힌다.
+    #    지적으로 막는 것은 고리가 되지 않는다 — 검토가 돌면 그 줄의 상태가 찍힌다.
+    reentry = harness.reentered(payload, harness=h)
     # 🔴 `cwd` 를 곧바로 쓰지 않는다 — Antigravity 는 hook 을 «hooks.json 이 있는 폴더» 에서 돌린다
     root = find_root(Path(harness.project_root(payload) or Path.cwd()))
     # 🔴 `documents/` 이름만으로는 남의 project 를 체계 안으로 읽는다 — 표지를 함께 묻는다([DD-RM-68]<!--r529845604762-->)
@@ -320,6 +338,8 @@ def main() -> int:
         #       argparse 가 «옵션» 으로 읽고 거절한다(2026-09-13 실호출에서 드러났다).
         if cfg.get("log_file_arg"):
             cmd += [f"--log-file-arg={cfg['log_file_arg']}"]
+        if reentry:
+            cmd.append("--reentry")
         if coord and _norm(root / rel) not in own:
             cmd.append("--defer-state")
             held = True
@@ -341,11 +361,16 @@ def main() -> int:
         #    까닭은 `stderr` 끝줄이 갖는다. 막지는 않는다([SR-27]).
         if r.returncode != 0 and not lines:
             tail = (r.stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
+            if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5)
+                _keep_reentry_failure(root, rel, f"검사기가 실패했다(exit {r.returncode}) — {tail[0][:120]}")
+                continue
             said.append(f"[표면] {rel} — 검사기가 실패했다(exit {r.returncode}) "
                         f"— {tail[0][:120]}. 검토 없이 지나갔다")
             if mine is not None and _norm(root / rel) not in mine:
                 said.append(FOREIGN)
             continue
+        if reentry and not any(FINDING.search(l) for l in lines):
+            continue                       # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다)
         said.extend(lines)
         # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.
         if mine is not None and len(said) > before and _norm(root / rel) not in mine:

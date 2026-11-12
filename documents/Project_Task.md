@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-404]<!--r904035469098--> 따르는 저장소가 규격의 커밋된 판을 읽게 한다 | `OCD` 승인 · skill 문장 층(방안 (마) 먼저) | [work_task](Works/spec_committed_read/work_task.md)<!--r605974614960--> |
+| [Q-404]<!--r904035469098--> 따르는 저장소가 규격의 커밋된 판을 읽게 한다 | skill 문장 멈춤 — 미커밋 · `sync_all` 차례(방안 (마) 먼저) | [work_task](Works/spec_committed_read/work_task.md)<!--r605974614960--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

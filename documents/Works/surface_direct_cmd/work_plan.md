@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-12
-status: draft
+status: closed
 tag: t652660240169
 ---
 
@@ -12,7 +12,7 @@ tag: t652660240169
 |------|------|
 | **대기열** | `Q-411` |
 | **변경 대상** | 감시 층 설계 `031_hook_doc.md` [DD-RM-17]<!--r286005509756--> 의 «판정 규칙은 어디서 오나» · `scripts/check_surface.py` 와 시험 · (안에 따라) 작업자 쪽 곁 문서 — 요구는 그대로다(아래 4 절) |
-| **진척** | [work_task.md](work_task.md)<!--r401348631538--> · 결과는 [walkthrough](walkthrough.md)<!--r345365413333--> |
+| **진척** | [work_task.md](work_task.md)<!--r401348631538--> · 결과는 [walkthrough](walkthrough.md)<!--r345365413333--> — 닫았다(2026-11-12) · 완료 692차 · 판은 안 올림 |
 | **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 작업 문서가 `rule_monitoring/surface_checker`(검사기)와 `skills/doc_procedure`(작업자 쪽 곁 문서의 명령 한 줄) 두 Feature 의 Phase 에 놓인다 — 4.1 절 조율표 |
 | **작성** | 2026-11-12 · Claude Opus 5.5(`ai_agent_skills` 작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261112-6` · 바탕 `2a2494a0`) |
 
@@ -118,6 +118,7 @@ tag: t652660240169
 
 - **2026-11-12** — 작성 · 멈춤 «`W4-0` 계획»(Claude Opus 5.5 · 작업자 AI 세션).
 - **2026-11-12 (2차)** — 답(물음 1 (가) · 물음 2 권고대로) · 덤을 잼 — 무관(Claude Opus 5.5 · 작업자 AI 세션).
+- **2026-11-12 (닫음)** — 닫았다 — 완료 692차 · 판은 안 올림(Claude Opus 5.5 · 작업자 AI 세션).
 
 ## 용어 요약표
 

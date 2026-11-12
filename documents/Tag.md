@@ -143,7 +143,7 @@ tag: t299259570106
 | 120_rollout | `363383863613` |  |  | 수동 | [120_rollout.md](SDD/050_SDD_tag_tool/120_rollout.md) | (파일) | 1 |
 | 130_applicator | `265661258160` |  |  | 수동 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md) | (파일) | 1 |
 | 130_edition | `702702128390` |  |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | (파일) | 2 |
-| 130_tag_integrity | `354559569485` |  |  | 수동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | (파일) | 6 |
+| 130_tag_integrity | `354559569485` |  |  | 수동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | (파일) | 5 |
 | 140_context | `168262308013` |  |  | 수동 | [140_context.md](SDD/050_SDD_tag_tool/140_context.md) | (파일) | 1 |
 | 140_exporter | `722526924383` |  |  | 수동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | (파일) | 1 |
 | 140_path_integrity | `236557190545` |  |  | 수동 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md) | (파일) | 11 |
@@ -3289,7 +3289,7 @@ tag: t299259570106
 | work_plan | `267721784041` |  |  | 수동 | [work_plan.md](Works/skill_tag_layer/work_plan.md) | (파일) | 6 |
 | work_plan | `269553403061` |  |  | 수동 | [work_plan.md](Works/multi_session_coordination/work_plan.md) | (파일) | 13 |
 | work_plan | `272078336211` |  |  | 수동 | [work_plan.md](Works/surface_settled_sections/work_plan.md) | (파일) | 0 |
-| work_plan | `272097034433` |  |  | 수동 | [work_plan.md](Works/checker_alignment/work_plan.md) | (파일) | 2 |
+| work_plan | `272097034433` |  |  | 수동 | [work_plan.md](Works/checker_alignment/work_plan.md) | (파일) | 3 |
 | work_plan | `273973139951` |  |  | 수동 | [work_plan.md](Works/marker_rollout/work_plan.md) | (파일) | 3 |
 | work_plan | `275516188351` |  |  | 수동 | [work_plan.md](Works/scoring_sheet_rebase/work_plan.md) | (파일) | 0 |
 | work_plan | `285905532139` |  |  | 수동 | [work_plan.md](Works/question_check_overlap/work_plan.md) | (파일) | 0 |

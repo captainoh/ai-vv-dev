@@ -3320,7 +3320,7 @@ tag: t299259570106
 | work_plan | `436074584549` |  |  | 수동 | [work_plan.md](Works/indented_definition_anchor/work_plan.md) | (파일) | 3 |
 | work_plan | `438782385948` |  |  | 수동 | [work_plan.md](Works/skeleton_walkthrough_check/work_plan.md) | (파일) | 3 |
 | work_plan | `439171541243` |  |  | 수동 | [work_plan.md](Works/header_row_impl_family/work_plan.md) | (파일) | 6 |
-| work_plan | `439236753753` |  |  | 수동 | [work_plan.md](Works/spec_committed_read/work_plan.md) | (파일) | 2 |
+| work_plan | `439236753753` |  |  | 수동 | [work_plan.md](Works/spec_committed_read/work_plan.md) | (파일) | 3 |
 | work_plan | `443226902065` |  |  | 수동 | [work_plan.md](Works/git_ai_default/work_plan.md) | (파일) | 10 |
 | work_plan | `443507130947` |  |  | 수동 | [work_plan.md](Works/section_ref_recurrence/work_plan.md) | (파일) | 3 |
 | work_plan | `447219781817` |  |  | 수동 | [work_plan.md](Works/queue_ref_volatility/work_plan.md) | (파일) | 1 |

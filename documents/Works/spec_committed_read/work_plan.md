@@ -103,7 +103,7 @@ tag: t439236753753
 | # | 볼 것 | 결과 | 확신도 |
 |:-:|---|---|---|
 | 1 | plugin 은 `main` 작업 사본 경로에서 실린다 | worktree 에서 고친 hook · skill 은 fast-forward 뒤에야 산다 | 설정을 읽은 판단 |
-| 2 | 저장소별 plugin 켜기 | `.claude/settings.local.json` 이고 **전역 ignore** 다 — worktree 에는 그 파일이 없어 꺼진 채일 수 있다 → 턴 끝 표면 검토 · 문서 검사 hook 이 안 돈다 | ignore 는 확인함 · 데스크톱 앱 worktree 세션이 원 저장소의 설정을 물려받는지는 재지 않았다 |
+| 2 | 저장소별 plugin 켜기 | `.claude/settings.local.json` 이고 **전역 ignore** 다 — worktree 에는 그 파일이 없어 꺼진 채일 수 있다 → 턴 끝 표면 검토 · 문서 검사 hook 이 안 돈다 | ignore 는 확인함 · 데스크톱 앱 worktree 세션이 원 저장소의 설정을 물려받는지는 재지 않았다 · **2026-11-12 잰 것**: 저장소 밖 임시 worktree(`b274fe58`)에서 표면 검토기를 `--dry-run` 으로 직접 부르면 **돈다**(물음 프롬프트를 낸다 · 종료 0). 🔴 그러나 검토자 설정 `.surface_check.json` 도 **git 밖(ignore)** 이라 worktree 에 없다 — plugin 이 실려도 그 설정이 없으면 표면 검토 hook 은 검토자를 못 불러 «건너뛴다». **새 세션으로 잴 것**: worktree 를 작업 폴더로 한 새 세션에 plugin 이 실리는지 · 두 설정 파일(`.claude/settings.local.json` · `.surface_check.json`)을 worktree 에 두어야 하는지 — 복사는 사람의 허락 몫이다 |
 | 3 | 데스크톱 앱의 worktree 자리 `.claude/worktrees/` | 🔴 이 저장소의 ignore 에 **없다** — 저장소 안에 두면 `main` 의 `status --short` 에 미추적 폴더로 뜬다 · 문서 루트 찾기는 `git ls-files` 기반이라 잡히지 않고, 형제 사전 훑기(`*/documents/**/Tag.md`)도 둘째 마디가 `.claude` 라 안 잡힌다 | ignore 는 확인함 · 나머지는 코드를 읽은 판단 |
 | 4 | worktree 안에서 생성기 · `check_all` | 저장소 밖(scratchpad)에 `dc89c666` worktree 를 펼쳐 `check_all` 을 재 봤다: **돈다(62초)**. 그러나 깨끗한 `HEAD` 인데 **3단계 · 10단계가 지적**을 냈다 — 10단계: 커밋된 `Tag.md` 의 참조 수 한 칸이 실물과 어긋남(그 커밋이 생성기를 안 돌린 채 커밋됨) · 3단계: `검사 D6` 이 기준선 0 → 3 · 원인 미확인(git 밖 캐시 `Tag_external.md` 가 없는 차이로 추정 — `Q-373` 과 같은 꼴) · `sync_all` 은 재지 않았다 | 잰 것 · 원인은 추정 |
 | 5 | «커밋됨 ≠ 완결» | (나)와 같다 — 4 의 10단계가 바로 그 예다 | 잰 것 |

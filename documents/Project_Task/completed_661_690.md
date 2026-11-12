@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 687 | 2026-11-12 | [감시 층 hook 코드 손질 묶음 A — 낡은 주석 · `hook H5` 기록 자리 · `hook H7` 문구](completed_661_690/entry_2026-11-12_q389_q400_q401_hook_touchups.md)<!--r689465381208--> | — |
 | 686 | 2026-11-12 | [표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는다 · `hook H12`](completed_661_690/entry_2026-11-12_q395_stdin_python_guard.md)<!--r963684012020--> | — |
 | 685 | 2026-11-11 | [저장소마다 plugin 을 켠다 — 문서 체계를 쓰는 저장소에서만 skill 과 검사가 돈다 · 체계 밖에서는 hook 이 침묵한다](completed_661_690/entry_2026-11-11_q370_repo_plugin_scope.md)<!--r483873995512--> | — |
 | 684 | 2026-11-11 | [표면 검토를 재정비했다 — 규범 문장을 물음에서 빼고 채점표를 고정 표본으로 · 검토자 Gemini 4 Argon](completed_661_690/entry_2026-11-11_q387_surface_review_refit.md)<!--r831340130596--> | — |

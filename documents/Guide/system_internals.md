@@ -1093,7 +1093,7 @@ python scripts/check_docs.py --root <루트> --print-config
 
 - 우선순위 — 명령 인자 > 이 파일 > 코드 기본값
 - 닻 자리 둘은 **`check_docs` 와 `gen_tags` 가 함께** 읽는다. 한쪽만 읽으면 반쪽이 된다
-- **자리가 둘이다** — 문서 검사는 저장소 루트를, `H5` 는 `${CLAUDE_PROJECT_DIR}`(작업공간)를 본다.
+- **자리가 둘이다** — 문서 검사는 저장소 루트를, `H5` 는 `--root`(세션 폴더 · `${CLAUDE_PROJECT_DIR}`)의 `.doccheck.json` 을 본다.
   한쪽에만 두면 문서와 답변이 다른 잣대로 재진다([system_internals §4.10]<!--r348729244924-->)
 
 ### 6.2 도구가 쓰는 생성물 — 손으로 고치지 않는다
@@ -1192,6 +1192,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-12 (3차)** — `H5` 가 임계값을 읽는 자리를 «세션 폴더» 로 바로잡았다 — 저장소 폴더로 연 세션에서는 작업공간이 아니다(묶음 A 마감 후보 2) (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-11-12 (2차)** — `H5` 기록 자리를 «표지 루트의 부모 · 검사기가 정한다» 로 · `H7` 둘레의 «폴더 신설» 을 «폴더의 첫 문서» 로 — 묶음 A(`Q-400` · `Q-401` · [hooks Phase 166](../Implementation/rule_monitoring/hooks/feature_task/phase_166.md)<!--r439638226189-->) (Claude Opus 5.5 · 작업자 AI 세션)
 

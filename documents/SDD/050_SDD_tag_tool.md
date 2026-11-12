@@ -1,10 +1,10 @@
 ---
 type: sdd
-updated: 2026-11-06
+updated: 2026-11-12
 status: reviewed
 entrypoint: directory
 tag: t400381723350
-implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108, SR-117, SR-124, SR-131, SR-155, SR-157]
+implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108, SR-117, SR-124, SR-131, SR-155, SR-157, SR-197]
 source:
   - scripts/gen_tags.py
 ---

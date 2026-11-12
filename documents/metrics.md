@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 60건 · 가장 오래된 것 152일** (기준일 2026-11-12)
+**미정 63건 · 가장 오래된 것 152일** (기준일 2026-11-12)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -89,7 +89,10 @@ source:
 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · DD-RM-57 | 2026-09-17 | 56 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판정 단위는 «바뀐 파일» 이다 | 2026-10-15 | 28 |
 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 17 |
+| [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md)<!--r265661258160--> · 13.9 규격 저장소의 떼어 낸 작업 폴더를 준비한다 — 네 번째 실행 경로 ( · · DD-TM-12) | 2026-11-12 | 0 |
 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> · 다른 harness | 2026-11-12 | 0 |
+| [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 0 |
+| [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 0 |
 
 ## 용어 요약표
 

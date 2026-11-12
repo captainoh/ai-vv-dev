@@ -3210,7 +3210,7 @@ tag: t185390181258
 | work_plan | `114496613023` |  |  | 수동 | [work_plan.md](../Works/completed_entry_checks/work_plan.md) | (파일) | 3 |
 | work_plan | `114497340530` |  |  | 수동 | [work_plan.md](../Works/declaration_still_true/work_plan.md) | (파일) | 4 |
 | work_plan | `119006272484` |  |  | 수동 | [work_plan.md](../Works/surface_c2_target/work_plan.md) | (파일) | 3 |
-| work_plan | `119784181029` |  |  | 수동 | [work_plan.md](../Works/rm_chain_cleanup/work_plan.md) | (파일) | 1 |
+| work_plan | `119784181029` |  |  | 수동 | [work_plan.md](../Works/rm_chain_cleanup/work_plan.md) | (파일) | 2 |
 | work_plan | `121481306136` |  |  | 수동 | [work_plan.md](../Works/syrs_flat_form_and_template_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `124300303612` |  |  | 수동 | [work_plan.md](../Works/edition_drift_alarm/work_plan.md) | (파일) | 6 |
 | work_plan | `125630853975` |  |  | 수동 | [work_plan.md](../Works/surface_s1_precision/work_plan.md) | (파일) | 8 |

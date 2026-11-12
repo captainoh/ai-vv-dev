@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-395]<!--r963684012020--> 표준 입력으로 코드를 받는 python 호출을 막는 hook | «Q-395 SDD» 에서 멈춤 — `SDD` 층 미커밋 · 계획 · `OCD` · `SyRS` 승인(2026-11-12) | [hooks Phase 165](Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945--> |
+| [Q-395]<!--r963684012020--> 표준 입력으로 코드를 받는 python 호출을 막는 hook | «Q-395 시험 계획» 에서 멈춤 — 시험 계획 미커밋 · 계획 · `OCD` · `SyRS` · `SDD` 승인(2026-11-12) | [hooks Phase 165](Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

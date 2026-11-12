@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-12
-status: draft
+status: closed
 tag: t272097034433
 ---
 
@@ -12,7 +12,7 @@ tag: t272097034433
 |------|------|
 | **대기열** | `Q-410` · `Q-399` · `Q-371` |
 | **변경 대상** | `scripts/check_docs.py` · `scripts/check_doc_staleness.py` · `scripts/check_answer.py` · `skills/pandoc-slide-optimizer/scripts/optimize_slides.py` · 시험 · 감시 설계(어긋남 줄 · «미정» 둘) · 요구 `SR-18` 검증 칸 · 규격 `051_checks.md`(답에 따라) — 행별은 3 절 |
-| **진척** | [work_task.md](work_task.md)<!--r842486082505--> · 결과는 [walkthrough](walkthrough.md)<!--r578093245561--> |
+| **진척** | [work_task.md](work_task.md)<!--r842486082505--> · 결과는 [walkthrough](walkthrough.md)<!--r578093245561--> — 닫았다(2026-11-12) · 완료 693차 · 판 v8.291 |
 | **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 작업 문서가 `rule_monitoring` 의 `doc_checker` · `relation_checkers` · `answer_checker` · `regression_tests` 와 `skills/pandoc_slide` Feature 의 Phase 에 놓인다 — 5 절 조율표 |
 | **작성** | 2026-11-12 · Claude Opus 5.5(`ai_agent_skills` 작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261112-6` · 바탕 `4000010f`) |
 
@@ -155,6 +155,7 @@ n**답**(2026-11-12 · 조정 쪽 결정 · 사람 위임 — 사람의 말이 �
 - **2026-11-12 (2차)** — 4 절 답(물음 3 · 4 는 사람 답 대기)(Claude Opus 5.5 · 작업자 AI 세션).
 - **2026-11-12 (3차)** — 4 절에 물음 3 · 4 의 사람 답(Claude Opus 5.5 · 작업자 AI 세션).
 - **2026-11-12 (4차)** — 5.2 절 — 설계가 앞선 다섯 자리의 체크 표(조정자 지시)(Claude Opus 5.5 · 작업자 AI 세션).
+- **2026-11-12 (닫음)** — 닫았다 — 완료 693차 · 판 v8.291(Claude Opus 5.5 · 작업자 AI 세션).
 
 ## 용어 요약표
 

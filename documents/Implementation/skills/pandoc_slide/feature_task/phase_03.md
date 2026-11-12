@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-12
-status: draft
+status: closed
 tag: t603784418487
 ---
 
@@ -14,7 +14,7 @@ tag: t603784418487
 | **대기열** | `Q-410` |
 | **이행** | 요구 [SR-18]<!--r838906753666--> |
 | **변경 대상** | `skills/pandoc-slide-optimizer/scripts/optimize_slides.py` — 짝 Phase: [regression_tests 72](../../../rule_monitoring/regression_tests/feature_task/phase_72.md)<!--r352671906217--> |
-| **상태** | 열었다(2026-11-12) |
+| **상태** | 닫았다(2026-11-12) — 완료 693차 · 판 v8.291 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -28,4 +28,5 @@ tag: t603784418487
 
 ## 변경이력
 
+- **2026-11-12 (닫음)** — 닫았다 — 묶음 `W4` 마감 · 판 v8.291 · 완료 693차.
 - **2026-11-12** — 열었다 · 구현.

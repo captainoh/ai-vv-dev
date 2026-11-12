@@ -75,6 +75,8 @@ skills/pandoc-slide-optimizer/
 
 ## 변경이력
 
+- **2026-11-12 (`W4` 닫음)** — [Phase 3](feature_task/phase_03.md)<!--r603784418487--> 을 닫았다 — 판 v8.291 · 완료 693차.
+
 - **2026-11-12 (`W4`)** — [Phase 3](feature_task/phase_03.md)<!--r603784418487--> 을 열었다 — 슬라이드 최적화기의 출력 쓰기에 `newline=""`(요구 `SR-18` · 대기열 `Q-410`).
 
 - **2026-10-29** — `상위` 행에 묶음 이름 「변환」 을 더했다 — 스킬 층 설계가 «묶음 ↔ Feature» 표를 걷고 대응을 각 Feature 계획서의 `상위` 행으로 넘겼다(`Q-336`). Phase 는 세우지 않았다 — 경위는 [`doc_procedure` Phase 231](../doc_procedure/feature_task/phase_231.md)<!--r722108998039--> 이 갖는다.

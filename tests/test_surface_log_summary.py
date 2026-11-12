@@ -64,9 +64,15 @@ def test_bad_round_keeps_full_answer(tmp_path: Path) -> None:
     assert "L76" in row["verdict"][0]["lines"]
 
 
-def test_no_finding_round_is_not_kept(tmp_path: Path) -> None:
-    """지적 0 은 남지 않는다 — 실물에는 아직 없지만 규격이다."""
+def test_no_finding_round_is_one_grades_only_row(tmp_path: Path) -> None:
+    """지적 0 회차도 한 행 — 등급만 · 지적 수 0 · 부른 길(`Q-397` · 2026-11-12).
+
+    종전 규격은 «지적 0 은 남지 않는다» 였다 — 그래서 기록만으로 오탐률의 분모를 셀 수 없었다.
+    """
     log = tmp_path / "a.jsonl"
     S.keep_answer(str(log), "f.md", "e.md",
                   [("C1", "통과", "No"), ("C2", "통과", "No")], ANSWER, "본문")
-    assert not log.exists()
+    rows = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 1
+    assert rows[0]["findings"] == 0 and rows[0]["via"] in S.VIAS
+    assert all(set(v) == {"item", "grade"} for v in rows[0]["verdict"])

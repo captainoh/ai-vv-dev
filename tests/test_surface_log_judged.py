@@ -101,12 +101,18 @@ def test_log_records_judged_and_source(tmp_path: Path) -> None:
     assert row["digest"]                    # 「같은 문서였나」의 증거
 
 
-def test_passing_round_is_not_kept(tmp_path: Path) -> None:
-    """🔴 «어긋난 회차만» 이다 — 전량은 부피가 커 아무도 안 읽는다."""
+def test_passing_round_keeps_grades_only(tmp_path: Path) -> None:
+    """지적 0 회차는 «등급만» 남는다 — 분모다(`Q-397` · 2026-11-12). 원문 · 이유 · 좌표는 없다.
+
+    종전에는 이 회차가 남지 않았다(«어긋난 회차만»). 원문을 안 싣는 것은 그대로다.
+    """
     log = tmp_path / "a.jsonl"
     S.keep_answer(str(log), "frag.md", "frag.md",
                   [("C1", "통과", "No")], "ITEM C1 JUDGE No LINES -", "본문")
-    assert not log.exists()
+    row = json.loads(log.read_text(encoding="utf-8"))
+    assert row["findings"] == 0
+    assert row["verdict"] == [{"item": "C1", "grade": "통과"}]
+    assert row["answer"] == ""
 
 
 def test_digest_proves_same_document(tmp_path: Path) -> None:

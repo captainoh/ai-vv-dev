@@ -376,6 +376,7 @@ def fold_sections(answer: str, item: str, smap: dict) -> str:
 # ── 지적 회차의 기록 (2026-08-26 · 두 층으로 2026-08-27) ──────────
 LOG_MAX = 200          # 회전 상한(답 · 실패 행) — 한 회차가 여러 줄이라 answer 쪽보다 작게 잡는다
 LOG_SKIPPED_MAX = 50   # 회전 상한(건너뜀 행) — 값의 정본은 여기다 (`Q-369` · 2026-11-07)
+LOG_ZERO_MAX = 300     # 회전 상한(지적 0 회차 행) — 답 행을 밀지 않게 제 몫을 둔다 · 값의 정본은 여기다 (`Q-397` · 2026-11-12)
 
 
 LOG_CHECK_BYTES = 512 * 1024   # 이보다 작으면 줄을 세지 않는다 — 싼 검사 먼저
@@ -384,6 +385,23 @@ SKIPPED_KEY = "skipped"        # 건너뜀 행의 키 — 실패 행의 `failure
 REVIEWING_WHY = "다른 검토가 도는 중"
 REENTRY_KEY = "reentry"        # 재진입 회차 표지 — hook H10 이 같은 Stop 흐름에 다시 들어와 부른 회차([DD-RM-51]<!--r518019415053--> 5)
 _REENTRY = False               # `--reentry` 가 켠다 — 기록 행에만 쓴다(판정은 바꾸지 않는다)
+FINDINGS_KEY = "findings"      # 회차 행의 지적 수 — 0 이면 분모만 세는 행이다([감시범주]<!--r199595199472--> 회차 층 · `Q-397`)
+VIA_KEY = "via"                # 부른 길 — `hook` / `direct`. 손 검토도 회차다(`Q-397`)
+VIAS = ("hook", "direct")
+_VIA = "direct"                # `--via` 가 정한다 — 기록 행에만 쓴다
+
+
+def _row(line: str) -> dict:
+    try:
+        row = json.loads(line)
+    except ValueError:
+        return {}
+    return row if isinstance(row, dict) else {}
+
+
+def _is_zero_row(line: str) -> bool:
+    """지적 0 회차 행인가 — 2026-11-12 전의 행에는 그 열쇠가 없다(지적 1 이상만 남겼다)."""
+    return _row(line).get(FINDINGS_KEY) == 0
 
 
 def _is_skipped_row(line: str) -> bool:
@@ -402,11 +420,14 @@ def rows_to_keep(lines: list[str]) -> list[str]:
 
     🔴 건너뜀 행이 96 % 라 뒤에서 자르면 답과 실패가 회전 한 번에 사라졌다(`Q-369` ·
        2026-11-07 실측: 2026-11-05 의 실패 30 행이 하나도 안 남았다).
+    🔴 지적 0 회차 행도 제 몫을 따로 갖는다(`Q-397`) — 지적 회차보다 잦을 수 있어 같은 몫이면
+       되살릴 수 없는 답 원문이 분모 행에 밀려난다.
     """
     skipped = [i for i, line in enumerate(lines) if _is_skipped_row(line)]
-    gone = set(skipped)
+    zero = [i for i, line in enumerate(lines) if i not in set(skipped) and _is_zero_row(line)]
+    gone = set(skipped) | set(zero)
     others = [i for i in range(len(lines)) if i not in gone]
-    keep = set(others[-LOG_MAX:]) | set(skipped[-LOG_SKIPPED_MAX:])
+    keep = set(others[-LOG_MAX:]) | set(skipped[-LOG_SKIPPED_MAX:]) | set(zero[-LOG_ZERO_MAX:])
     return [line for i, line in enumerate(lines) if i in keep]
 
 
@@ -437,10 +458,11 @@ def rotate_log(f: Path) -> None:
 def keep_answer(path: str | None, source: str, judged: str,
                 result: list[tuple], answer: str, text: str = "",
                 repo: str = "") -> None:
-    """지적이 있는 회차를 «두 층» 으로 남긴다 (Q-143 · 2026-08-27).
+    """검토가 돈 회차를 남긴다 — 지적 0 은 등급만(`Q-397` · 2026-11-12) · 지적이 있으면 «두 층» (Q-143 · 2026-08-27).
 
     | 층 | 언제 | 무엇 |
     |---|---|---|
+    | 회차 | **지적 0** | 등급만 · `findings: 0` — 분모만 센다 |
     | 요약 | **지적 1 이상**(화면에 뜬 것) | 판정 · **근거 줄 좌표** |
     | 원문 | `bad` 가 있을 때 | 검토자 답 전문 |
 
@@ -476,20 +498,23 @@ def keep_answer(path: str | None, source: str, judged: str,
     #    실측(2026-08-27): 회차 32 중 로그에 남은 것이 21, **11회(34%)를 잃었다.**
     #    🔴 되살릴 수 없다 — 검토자가 비결정적이라 다시 물으면 다른 답이 온다(1 → 2 → 1).
     hard = any(g != "통과" for _, g, _ in result)
-    if not (hard or any(w.strip().startswith("Yes") for _, g, w in result if g == "통과")):
-        return
+    # 🔴 지적 0 회차도 «등급만» 한 행 남긴다 (`Q-397` · 2026-11-12) — 오탐률의 분모다.
+    #    종전에는 여기서 돌아가 «검토가 돈 회차» 를 기록만으로 셀 수 없었다(2026-11-12 측정: 690 행 중 0).
+    found = sum(1 for _, g, w in result if g != "통과" or w.strip().startswith("Yes"))
     try:
         f = Path(path)
         f.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 «좌표» 를 요약층에 담는다 — 원문을 안 남겨도 되짚을 수 있어야 한다.
         #    `BLOCK` 을 재사용한다(사본을 두면 «묻는 형식» 과 «읽는 형식» 이 갈린다).
-        coord = {m.group(1): m.group(3).strip() for m in BLOCK.finditer(answer)}
+        coord = {m.group(1): m.group(3).strip() for m in BLOCK.finditer(answer)} if found else {}
         # 🔴 «시각» 을 남긴다 (`Q-369` · 2026-11-07) — 답 행에 없어 회차의 차례를 행 순서로만 알았다.
+        verdict = ([{"item": i, "grade": g, "why": w, "lines": coord.get(i, "")} for i, g, w in result]
+                   if found else [{"item": i, "grade": g} for i, g, _ in result])   # 지적 0 — 등급만
         row = json.dumps({"repo": repo, "judged": judged, "source": source,
                           "at": datetime.now().isoformat(timespec="seconds"),
                           "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
-                          "verdict": [{"item": i, "grade": g, "why": w,
-                                       "lines": coord.get(i, "")} for i, g, w in result],
+                          FINDINGS_KEY: found, VIA_KEY: _VIA,
+                          "verdict": verdict,
                           # 🔴 원문은 «어긋난 회차» 에만 — 전량을 담으면 부피가 커 아무도 안 읽는다
                           "answer": answer if hard else ""}, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
@@ -531,7 +556,7 @@ def keep_failure(path: str | None, source: str, judged: str,
         #    이 로그로 못 쟀다. 검토자의 대화 저장소를 뒤져 겨우 맞췄다.
         data = {"repo": repo, "judged": judged, "source": source,
                 key: reason, "prompt_bytes": prompt_bytes,
-                "fresh": fresh,
+                "fresh": fresh, VIA_KEY: _VIA,
                 "at": datetime.now().isoformat(timespec="seconds")}
         if _REENTRY:                       # 🔴 재진입 회차는 화면에 말하지 않으므로 기록이 유일한 흔적이다
             data[REENTRY_KEY] = True
@@ -862,13 +887,14 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
     if getattr(a, "log_file_arg", None):
         # 🔴 `=` 로 붙인다 — 값이 `--` 로 시작하면 따로 넘길 때 argparse 가 거절한다
         base += [f"--log-file-arg={a.log_file_arg}"]
+    base += ["--via", getattr(a, "via", "direct")]
 
     def one(pair: tuple[int, str]) -> tuple[str, int, str, str | None]:
         i, rel = pair
         cmd = [*base, "--file", rel]
         part = f"{a.log}.part{i:03d}" if a.log else None
-        if part:
-            cmd += ["--log", part]
+        # 🔴 부모가 기록하지 않으면 자식도 안 한다 — 자식은 `--log` 가 없으면 기본 자리에 바로 쓴다(`Q-397`)
+        cmd += ["--log", part] if part else ["--no-log"]
         p = subprocess.run(cmd, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         return rel, p.returncode, (p.stdout or "") + (p.stderr or ""), part
@@ -916,6 +942,21 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
                     q.unlink()
         rotate_log(main_log)
     return rc
+
+
+def default_log(root: Path) -> Path:
+    """`--log` 를 안 준 호출의 기록 파일 — hook 과 같은 자리다([DD-RM-72]<!--r405974970011-->).
+
+    자리는 표면 hook · 답변 측정과 같은 공용 함수(`harness.log_home`)가 정한다 — 사본을 두지 않는다.
+    어댑터를 못 읽거나 답이 없으면 루트의 부모다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        home = _h.log_home(root)
+    except Exception:
+        home = None
+    return (home or root.parent) / ".surface_answers.jsonl"
 
 
 def repo_name(root: Path) -> str:
@@ -1084,7 +1125,11 @@ def main() -> int:
                     help="판정 규칙(`skills/doc-*/SKILL.md`)이 사는 저장소. "
                          "없으면 «엔진 위치» — 검사 대상과 다른 저장소여도 된다")
     ap.add_argument("--timeout", type=int, default=180)
-    ap.add_argument("--log", help="«어긋난» 회차의 검토자 원문을 남길 파일 (option)")
+    ap.add_argument("--log", help="회차 기록 파일. 안 주면 hook 과 같은 자리 — 그 저장소 원래 작업 폴더의 부모([DD-RM-72])")
+    ap.add_argument("--no-log", action="store_true",
+                    help="기록을 남기지 않는다 — 시험처럼 회차가 아닌 호출이 쓴다(`Q-397`)")
+    ap.add_argument("--via", choices=VIAS, default="direct",
+                    help="부른 길 — hook 이 `hook` 을 준다. 손으로 부르면 `direct`(기본)")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
     ap.add_argument("--jobs", type=int, default=SWEEP_JOBS,
                     help=f"전수에서 동시에 부를 검토자 수 (기본 {SWEEP_JOBS})")
@@ -1102,8 +1147,16 @@ def main() -> int:
                     help="같은 Stop 흐름에 다시 들어온 hook 의 회차다 — 기록 행에 표지를 적는다([DD-RM-51] 5)")
     a = ap.parse_args()
     root = a.root.resolve()
-    global _REENTRY
+    global _REENTRY, _VIA
     _REENTRY = a.reentry
+    _VIA = a.via
+    # 🔴 `--log` 를 안 주면 hook 과 «같은 자리» 에 쓴다 (`Q-397` · 2026-11-12) — 손 검토도 회차다.
+    #    종전에는 기록이 없어 사슬 멈춤 보고 전에 손으로 돌린 회차의 지적이 빠졌다.
+    #    프롬프트만 내는 `--dry-run` 은 회차가 아니라 쓰지 않는다.
+    if a.no_log or a.dry_run:
+        a.log = None
+    elif not a.log:
+        a.log = str(default_log(root))
 
     if a.all:
         # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라

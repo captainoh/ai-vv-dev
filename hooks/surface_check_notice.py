@@ -345,7 +345,7 @@ def main() -> int:
         #    저장소 «밖» 이라 커밋 소음이 없다. 자리는 `log_file` 이 정한다([DD-RM-72]<!--r405974970011-->).
         cmd = [sys.executable, str(here), "--root", str(root),
                "--file", rel, "--cmd", cfg["cmd"],
-               "--log", str(log_path)]
+               "--log", str(log_path), "--via", "hook"]
         # 🔴 로그 인자는 «설정» 이 준다 (`Q-247` · 2026-09-13) — 도구마다 달라 코드에 박지 않는다.
         #    주면 검사기가 검토자의 로그를 지켜보다 몫 소진(`429`)에서 곧바로 끊는다.
         #    🔴 `=` 로 붙인다 — 값이 `--log-file` 처럼 `--` 로 시작해 따로 넘기면

@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| [Q-404]<!--r904035469098--> 따르는 저장소가 규격의 커밋된 판을 읽게 한다 | 계획 승인(방안 (마) 먼저) · `OCD` 층 | [work_task](Works/spec_committed_read/work_task.md)<!--r605974614960--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -80,6 +81,7 @@ tag: t589388193006
 | [Q-399]<!--t355336659615--> | **`검사 D19` 가 닫힌 작업 폴더의 `reference` 문서를 박제로 보지 않는다** — 그때의 범위 인용이 새 설계 항목이 생길 때마다 «범위 끝이 낡았다» 로 운다 | **트리거: 사람이 정할 때 · 또는 새 설계 항목이 그 경고를 다시 울릴 때**.<br>**재료**(2026-11-11): `Works/spec_repo_sdd_normative_rm_top/tables_09_rm_overview.md` 의 두 줄이 `DD-RM-68` · `69` 로 울었다 · `check_docs.py` 의 `D19` 는 박제 `type` 만 빼고 `no_check` 를 안 본다(코드 확인) · 그때는 기준선에 찍었다.<br>**경위**: [685차](Project_Task/completed_661_690/entry_2026-11-11_q370_repo_plugin_scope.md)<!--r483873995512--> 마감 후보 1 · 사람의 답 «권고대로»(원문은 685차 진척의 조정 기록)(2026-11-11) |
 | [Q-402]<!--t606547647175--> | **표면 검토 hook 의 기록 자리를 답변 기록과 같은 규칙(«표지가 있는 루트의 부모»)으로 맞출지 정한다** — 표면 hook 은 «`documents/` 를 가진 가장 가까운 조상» 의 부모에 쓰고 답변 측정(`hook H5`)은 «표지 루트» 의 부모에 쓴다 · 흡수한 module(자기 `documents/` 만 있고 표지는 품은 저장소에)에서만 갈리고 그때 표면 로그가 저장소 «안» 에 생긴다 | **트리거: 흡수한 module 이 있는 저장소에서 표면 로그를 볼 때 · 또는 사람이 정할 때**.<br>**재료**(2026-11-12 · 코드 읽기 · 확신도: 추정 · 재지 않음): `hooks/surface_check_notice.py` 의 `find_root` · `root.parent / ".surface_answers.jsonl"` · 설계 `010_categories` 252 행 «`H5` 기록과 자리는 같다» · 바꾸면 설계 · 코드 · 시험이 함께 바뀐다.<br>**경위**: [687차](Project_Task/completed_661_690/entry_2026-11-12_q389_q400_q401_hook_touchups.md)<!--r689465381208--> 마감 후보 3 · 조정 쪽 결정 · 사람 위임 «묶음 A 마감 후보 — 권고대로(1 · 2 · 3 · 4 · 6 · 7) · 5 는 사람에게 올림»(2026-11-12) |
 | [Q-403]<!--t118394396619--> | **다른 harness(Antigravity)에서 답변 측정(`hook H5`)이 문서 체계 표지 문을 넘는지 재고, 못 넘으면 루트를 `harness.project_root` 로 잡게 한다** — `check_answer.py` 는 payload `cwd` 로 루트를 잡는데 Antigravity 의 `cwd` 는 `hooks.json` 이 있는 폴더라 늘 침묵할 수 있다 | **트리거: Antigravity 로 문서 체계 저장소를 열 때 · 또는 사람이 정할 때**.<br>**재료**(2026-11-12 · 코드 읽기 · 확신도: 추정 · 재지 않음): `hooks/harness.py` 의 `project_root` docstring(«Antigravity 의 `cwd` 는 쓸 수 없다 — `workspacePaths` 를 본다») · `scripts/check_answer.py` 의 `_run` 이 `payload.get("cwd")` 를 쓴다.<br>**경위**: [687차](Project_Task/completed_661_690/entry_2026-11-12_q389_q400_q401_hook_touchups.md)<!--r689465381208--> 마감 후보 4 · 같은 조정 쪽 결정(2026-11-12) |
+| [Q-404]<!--t904035469098--> | **따르는 저장소의 생성기 · `check_all` 이 규격 저장소의 «커밋된 판» 을 읽게 한다** — 지금은 도구가 규격을 «자기 자리»(작업 사본)에서 읽어, 규격 쪽 미커밋이 있으면 따르는 저장소가 생성기를 못 돌리거나 반쯤 고친 규격이 생성물에 섞인다(2026-11-12 `triangle_game` 이 몇 시간 기다렸다) | **차단 없음** — 진행 중(2026-11-12 · 사용자 결정 «속도 1 — 다음 aas 일로»): [계획서](Works/spec_committed_read/work_plan.md)<!--r439236753753--> — 방안 (마) «쓰는 쪽 격리» 먼저 · 사슬 층 차례 |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 

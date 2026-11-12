@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 떼어 낸 작업 폴더에서도 작업 원칙 전문이 실리게 한다(`Q-412`) | 계획 — 승인 · 실행 차례 대기 | [진척](Works/worktree_principles_loading/work_task.md)<!--r751971315981--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

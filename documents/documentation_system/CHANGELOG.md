@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-12 | `v8.291` | [검사기를 규범에 맞췄다 · 폭 검사는 표 행을 넘친 줄로 세지 않는다](Changelog/change_log_2026-11-12_v8.291_checker_alignment.md)<!--r763860499137--> | `check_docs.py`(`D33` · `D51` · `D12` · `D36` · `W6` · 경고 기준선 문구) · `check_doc_staleness.py`(`--source`) · `check_answer.py`(폭 초과) · 규격 조각 [체계 §5.6]<!--r111260224460--> 표의 `W3` · `W6` 행 |
 | 2026-11-12 | `v8.290` | [시험 계획 머리글 검사 D61 · 떼어 낸 작업 폴더의 걸림 다섯](Changelog/change_log_2026-11-12_v8.290_worktree_first_snags.md)<!--r874780267732--> | `check_docs.py`(`검사 D61` · 루트 찾기 · 작업공간 풀이) · `gen_tags.py`(사전 발견) · 표면 hook 과 검사기(재진입) · 준비 스크립트 · 규격 조각 [체계 §5.6]<!--r111260224460--> 표 한 행 · `doc-verify` §3 표 |
 | 2026-11-11 | `v8.289` | [저장소마다 꾸러미를 켠다 · 문서 체계 밖에서 hook 이 침묵한다](Changelog/change_log_2026-11-11_v8.289_repo_plugin_scope.md)<!--r116419700246--> | hook 전부 · 검사 묶음 19 단계 · 켜기 스크립트(`install/enable_repo_plugin.ps1`) · skill 다섯 · 안내 [install §3]<!--r927160511843--> — 규격 조각의 문장은 바꾸지 않았다 |
 | 2026-11-11 | `v8.288` | [표면 물음에서 규범 문장을 뺐다 · 검토자를 Gemini 4 Argon 으로 · 검사 표의 낡은 행](Changelog/change_log_2026-11-11_v8.288_surface_refit_check_rows.md)<!--r239262646830--> | skill 셋(`doc-ocd` · `doc-syrs` · `doc-sdd`)의 표면 물음 `C1` · `C2` 와 «쓰지 않는 것» 절 · 검사 목록 열 행([검사목록]<!--r111260224460-->) · `050_format.md` 한 줄 · 시험 `IT-31` · 검토자 설정(장치별) |

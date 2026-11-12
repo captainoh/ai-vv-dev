@@ -283,7 +283,7 @@ tag: t299259570106
 | DD-DS-34 | `852962784319` | DD-DS-34 |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | 3.31 «미정» 목록은 그 파일의 생성기가 한 절로 싣는다… | 24 |
 | DD-RM-01 | `711883871262` | DD-RM-01 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2. Overview : 세 층 구조 (DD-RM-01) | 26 |
 | DD-RM-02 | `725022693428` | DD-RM-02 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3. hook — 정해진 시점에 자동으로 돈다 (DD-RM-… | 5 |
-| DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 41 |
+| DD-RM-03 | `198367223677` | DD-RM-03 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2 hook `H5` — 답변 검사기를 `Stop` 에 … | 43 |
 | DD-RM-04 | `782887839036` | DD-RM-04 |  | 수동 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.9 hook `H8` — 마감 시점에 «결과가 남았나» … | 22 |
 | DD-RM-05 | `442485736559` | DD-RM-05 |  | 수동 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md) | 4.1 규칙이 어떻게 도나 — 그리고 왜 «두 파일 사이» … | 15 |
 | DD-RM-06 | `317732756789` | DD-RM-06 |  | 수동 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md) | 4.2 신선도 추적 — 이행 (DD-RM-06) | 48 |
@@ -347,7 +347,7 @@ tag: t299259570106
 | DD-RM-65 | `731524318750` | DD-RM-65 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5.9 아직 밟지 않은 판의 검사는 실패로 세지 않는다 — … | 29 |
 | DD-RM-66 | `290967559566` | DD-RM-66 |  | 수동 | [240_code_map_refs.md](SDD/020_SDD_rule_monitoring/240_code_map_refs.md) | 24. 살아 있는 문서가 지도의 절을 닻으로 가리키면 경고한… | 10 |
 | DD-RM-67 | `315570368058` | DD-RM-67 |  | 수동 | [240_code_map_refs.md](SDD/020_SDD_rule_monitoring/240_code_map_refs.md) | 24.3 과도기 예외 — 바퀴 전 설계는 거른다 — 이행 (… | 8 |
-| DD-RM-68 | `529845604762` | DD-RM-68 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.15 문서 체계 밖에서는 hook 이 아무것도 하지 않는… | 18 |
+| DD-RM-68 | `529845604762` | DD-RM-68 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.15 문서 체계 밖에서는 hook 이 아무것도 하지 않는… | 20 |
 | DD-RM-69 | `701609159687` | DD-RM-69 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.15.1 체계 저장소에 꾸러미가 꺼져 있으면 검사 묶음이… | 3 |
 | DD-RM-70 | `883654895328` | DD-RM-70 |  | 수동 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md) | 3.16 hook `H12` — 표준 입력으로 python … | 11 |
 | DD-SK-01 | `359949656133` | DD-SK-01 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.4.1 나눈 뒤 확인 도구 ( · · · DD-SK-01) | 15 |
@@ -387,10 +387,10 @@ tag: t299259570106
 | DD-TT-13 | `131723856081` | DD-TT-13 |  | 수동 | [030_scope_modes.md](SDD/050_SDD_tag_tool/030_scope_modes.md) | 3.7 비밀 등급 폴더 — 훑지 않고, 그리로 가는 참조는 … | 10 |
 | Feature구성 | `554792231098` | Feature구성 |  | 수동 | [020_SDD_rule_monitoring.md](SDD/020_SDD_rule_monitoring.md) | 12. Feature 구성 — 이 설계를 누가 이행하나 | 4 |
 | H1시작절차 | `882574952911` | H1시작절차 |  | 수동 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md) | 3.6 hook `H1` — 세션 시작 절차를 띄운다 () | 2 |
-| H2확장 | `624051512088` | H2확장 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.7 hook `H2` 확장 — 문서가 «새로» 생겼다고 … | 6 |
+| H2확장 | `624051512088` | H2확장 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.7 hook `H2` 확장 — 문서가 «새로» 생겼다고 … | 8 |
 | H3코드환기 | `656240867854` | H3코드환기 |  | 수동 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.4 hook `H3` — 코드를 고쳤으니 «검토할 때» … | 19 |
 | H4종료판정 | `205802159187` | H4종료판정 |  | 수동 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md) | 3.5 hook `H4` — handoff 가 필요한가 () | 6 |
-| H7이행되짚기 | `499634772542` | H7이행되짚기 |  | 수동 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.8 hook `H7` — 환기를 받고 «밟았는가» () | 8 |
+| H7이행되짚기 | `499634772542` | H7이행되짚기 |  | 수동 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md) | 3.8 hook `H7` — 환기를 받고 «밟았는가» () | 9 |
 | IT-01 | `509261811469` | IT-01 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
 | IT-02 | `431929233478` | IT-02 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 16 |
 | IT-03 | `126551296575` | IT-03 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
@@ -426,7 +426,7 @@ tag: t299259570106
 | IT-33 | `197854145631` | IT-33 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-34 | `278135735977` | IT-34 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-35 | `845338643959` | IT-35 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
-| IT-36 | `825091593323` | IT-36 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
+| IT-36 | `825091593323` | IT-36 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-37 | `130829216129` | IT-37 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-38 | `430466486122` | IT-38 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-39 | `626162069066` | IT-39 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
@@ -2251,7 +2251,7 @@ tag: t299259570106
 | phase_165 | `650212635132` |  |  | 수동 | [phase_165.md](Implementation/documentation_system/doc_rules/feature_task/phase_165.md) | (파일) | 6 |
 | phase_165 | `809191628945` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/hooks/feature_task/phase_165.md) | (파일) | 21 |
 | phase_166 | `292794355865` |  |  | 수동 | [phase_166.md](Implementation/skills/doc_procedure/feature_task/phase_166.md) | (파일) | 4 |
-| phase_166 | `439638226189` |  |  | 수동 | [phase_166.md](Implementation/rule_monitoring/hooks/feature_task/phase_166.md) | (파일) | 3 |
+| phase_166 | `439638226189` |  |  | 수동 | [phase_166.md](Implementation/rule_monitoring/hooks/feature_task/phase_166.md) | (파일) | 6 |
 | phase_166 | `979426055409` |  |  | 수동 | [phase_166.md](Implementation/documentation_system/doc_rules/feature_task/phase_166.md) | (파일) | 5 |
 | phase_167 | `119696266501` |  |  | 수동 | [phase_167.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_167.md) | (파일) | 2 |
 | phase_167 | `868151899366` |  |  | 수동 | [phase_167.md](Implementation/documentation_system/doc_rules/feature_task/phase_167.md) | (파일) | 6 |

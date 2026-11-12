@@ -375,7 +375,7 @@ tag: t185390181258
 | DD-TM-09 | `476096065390` | DD-TM-09 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.9 출력에만 남기지 않는다 — 보낸 기록 · 규칙 사본… | 21 |
 | DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 21 |
 | DD-TM-11 | `106299657131` | DD-TM-11 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.8 저장소마다 꾸러미를 켠다 — 세 번째 실행 경로 (… | 14 |
-| DD-TM-12 | `938986521241` | DD-TM-12 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.9 규격 저장소의 떼어 낸 작업 폴더를 준비한다 — 네… | 8 |
+| DD-TM-12 | `938986521241` | DD-TM-12 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.9 규격 저장소의 떼어 낸 작업 폴더를 준비한다 — 네… | 9 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 6 |
 | DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 21 |
 | DD-TT-03 | `660463774686` | DD-TT-03 |  | 수동 | [030_scope_modes.md](../SDD/050_SDD_tag_tool/030_scope_modes.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 6 |
@@ -436,7 +436,7 @@ tag: t185390181258
 | IT-39 | `626162069066` | IT-39 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-40 | `601364695439` | IT-40 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
 | IT-41 | `694529779644` | IT-41 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
-| IT-42 | `474137365623` | IT-42 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
+| IT-42 | `474137365623` | IT-42 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-43 | `973108798278` | IT-43 |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | Integration_Test | `233517272191` |  |  | 수동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | (파일) | 14 |
 | Integration_Test §1 | `174842774702` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 1. 접점 지도 — 무엇이 무엇과 맞물리나 | 1 |
@@ -3492,7 +3492,7 @@ tag: t185390181258
 | work_plan | `838293803200` |  |  | 수동 | [work_plan.md](../Works/changelog_generator_generalize/work_plan.md) | (파일) | 3 |
 | work_plan | `841278902834` |  |  | 수동 | [work_plan.md](../Works/generated_index_exemption/work_plan.md) | (파일) | 6 |
 | work_plan | `842253062457` |  |  | 수동 | [work_plan.md](../Works/stage_drift_verdict/work_plan.md) | (파일) | 3 |
-| work_plan | `843744718730` |  |  | 수동 | [work_plan.md](../Works/worktree_first_snags/work_plan.md) | (파일) | 7 |
+| work_plan | `843744718730` |  |  | 수동 | [work_plan.md](../Works/worktree_first_snags/work_plan.md) | (파일) | 8 |
 | work_plan | `848056311167` |  |  | 수동 | [work_plan.md](../Works/task_staleness_check/work_plan.md) | (파일) | 8 |
 | work_plan | `852400450545` |  |  | 수동 | [work_plan.md](../Works/profile_shape_exemption/work_plan.md) | (파일) | 2 |
 | work_plan | `853573408802` |  |  | 수동 | [work_plan.md](../Works/doc_system_migration/work_plan.md) | (파일) | 8 |

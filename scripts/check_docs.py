@@ -1898,16 +1898,57 @@ QUEUE_REF = re.compile(r"(?:예정 |\bQ-)(\d+)")
 CROSS_QUEUE_REF = re.compile(r"`?([A-Za-z0-9_.-]+)`?\s+의\s+`?Q-\d+`?")
 
 
+@lru_cache(maxsize=16)
+def _worktree_layout(root_s: str) -> tuple[Path, frozenset]:
+    """(작업공간, 같은 저장소의 worktree 들) — [SDD_tag_tool §11.13]<!--r311048614776--> · `Q-373`.
+
+    작업공간은 «루트의 부모» 다. 🔴 단, 루트가 딸린 worktree(떼어 낸 작업 폴더)이면
+    그 저장소 «원래 작업 폴더» 의 부모다 — 떼어 낸 폴더의 부모에는 형제 저장소가 없다.
+    같은 저장소의 worktree(원래 폴더 포함)는 형제가 아니다 — 같은 사전이 한 벌 더 잡힌다.
+    git 이 답하지 못하면 종전 그대로(루트의 부모 · 자기만).
+    """
+    here = Path(root_s).resolve()
+    same = {here}
+    try:
+        r = subprocess.run(["git", "-C", str(here), "rev-parse", "--git-dir", "--git-common-dir"],
+                           capture_output=True, text=True, timeout=10)
+        w = subprocess.run(["git", "-C", str(here), "worktree", "list", "--porcelain"],
+                           capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return here.parent, frozenset(same)
+    if r.returncode != 0:
+        return here.parent, frozenset(same)
+    for line in w.stdout.splitlines():
+        if line.startswith("worktree "):
+            same.add(Path(line[len("worktree "):].strip()).resolve())
+    git_dir, common = (here / p for p in r.stdout.split(chr(10))[:2])
+    git_dir, common = git_dir.resolve(), common.resolve()
+    if git_dir != common and common.name == ".git":      # 딸린 worktree — 원래 폴더는 공통 `.git` 의 부모
+        return common.parent.parent, frozenset(same)
+    return here.parent, frozenset(same)
+
+
+def workspace_of(root: Path) -> Path:
+    """작업공간 — 사전 발견과 `D6` 밖 이름이 함께 쓴다(두 벌로 구하지 않는다 · `Q-373`)."""
+    return _worktree_layout(str(root))[0]
+
+
+def same_repo_trees(root: Path) -> frozenset:
+    """같은 저장소의 worktree 경로들(자기 · 원래 폴더 · 다른 떼어 낸 폴더) — 형제가 아니다."""
+    return _worktree_layout(str(root))[1]
+
+
 def _sibling_repo_names(root: Path) -> set[str]:
-    """작업공간(루트의 부모 한 겹)에서 `documents/` 를 가진 다른 저장소 이름 — D6 밖 번호용.
+    """작업공간에서 `documents/` 를 가진 다른 저장소 이름 — D6 밖 번호용.
 
     🔴 목록을 선언하지 않는다 — `gen_tags.workspace_dicts` 와 같은 자리에서 «발견» 한다.
-    🔴 자기 이름은 넣지 않는다 — 자기 이름을 밝혀도 자기 번호다.
+    🔴 자기 이름은 넣지 않는다 — 자기 이름을 밝혀도 자기 번호다. 같은 저장소의 다른 worktree 도 뺀다.
+    🔴 작업공간은 `workspace_of()` 가 푼다 — 떼어 낸 작업 폴더이면 원래 폴더의 부모다(`Q-373`).
     """
-    here = root.resolve()
+    mine = same_repo_trees(root)
     try:
-        return {d.name for d in here.parent.iterdir()
-                if d.is_dir() and d.resolve() != here and (d / DOCS_HOME).is_dir()}
+        return {d.name for d in workspace_of(root).iterdir()
+                if d.is_dir() and d.resolve() not in mine and (d / DOCS_HOME).is_dir()}
     except OSError:
         return set()
 

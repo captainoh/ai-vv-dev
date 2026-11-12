@@ -36,6 +36,7 @@ from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spo
                         link_text_spans, mask_spans, strip_code_spans,
                         load as cd_load, _number_space as cd_number_space,
                         section_marks as cd_section_marks,
+                        workspace_of, same_repo_trees,
                         SECTION_NUM_PAT as cd_section_num_pat)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 # 비밀 등급 폴더는 훑지 않고, 그리로 가는 참조는 맞추지 않는다(DD-TT-13)
@@ -414,17 +415,21 @@ def workspace_dicts(root: Path) -> list[Path]:
     🔴 부모가 문서 루트(`documents/` 를 가진다)이면 그 사전도 훑는다 (2026-10-31 · gen_tags Phase 54) —
        흡수한 module 만 루트로 돌리면 부모는 «품은 저장소» 다. 폴더마다만 훑으면 형제 module 은 모으고
        품은 저장소 자신의 사전은 빠져, 설계가 «캐시로 내려간다» 고 적은 길이 비었다([SDD_tag_tool §11.5]<!--r877519856652-->).
+    🔴 작업공간은 `workspace_of()` 가 푼다 — 떼어 낸 작업 폴더이면 원래 폴더의 부모다([SDD_tag_tool §11.13]<!--r311048614776--> · `Q-373`).
+       같은 저장소의 다른 worktree(원래 폴더 포함)의 사전은 뺀다 — 같은 사전이 한 벌 더 잡혀 번호가 겹친다.
     """
-    ws = root.resolve().parent
+    mine = root.resolve()
+    ws = workspace_of(root)
     if not ws.is_dir():
         return []
+    others = [t for t in same_repo_trees(root) if t != mine]
     seen: dict = {}
     for p in ws.glob("*/" + DOCS + "/**/" + INDEX):
         seen[p.resolve()] = None
     if (ws / DOCS).is_dir():
         for p in ws.glob(DOCS + "/**/" + INDEX):
             seen[p.resolve()] = None
-    return sorted(seen)
+    return sorted(p for p in seen if not any(t == p or t in p.parents for t in others))
 
 
 def external_entries(root: Path) -> list[dict]:
@@ -435,7 +440,7 @@ def external_entries(root: Path) -> list[dict]:
        (2026-09-04 실측 — 그 경계로 잡으면 오탐 1,901건).
     """
     mine = root.resolve()
-    ws = mine.parent
+    ws = workspace_of(root)
     out: list[dict] = []
     seen: set = set()
     for d in workspace_dicts(root):

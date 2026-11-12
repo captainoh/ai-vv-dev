@@ -278,7 +278,7 @@ Phase 파일은 구현 걸음에서 연다 — 그때 이 표에 링크와 되�
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | [278](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_278.md)<!--r842925761002--> | `Q-396` 루트 거르기 · `Q-405` 새 검사 · `Q-373` `D6` 작업공간 풀이 | `Implementation/rule_monitoring/doc_checker/` |
-| (구현 때 연다) | `Q-373` `workspace_dicts` 작업공간 풀이 | `Implementation/tag_tool/gen_tags/` |
+| [56](../../Implementation/tag_tool/gen_tags/feature_task/phase_56.md)<!--r864253463762--> | `Q-373` `workspace_dicts` 작업공간 풀이 | `Implementation/tag_tool/gen_tags/` |
 | (구현 때 연다) | 위치 규칙 · 캐시 복사 · `Q-407` | `Implementation/deploy/profile_bootstrap/` |
 
 ## 용어 요약표

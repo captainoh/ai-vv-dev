@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-07
+updated: 2026-11-12
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38, DD-RM-64]
@@ -289,6 +289,8 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 ---
 
 ## 변경이력
+
+- **2026-11-12 (`W4`)** — [Phase 234](feature_task/phase_234.md)<!--r336724388657--> 을 열었다 — 신선도 `--source` 는 어느 모드든 `--file` 과 함께(대기열 `Q-410`).
 
 - **2026-11-07 (3차)** — [Phase 233](feature_task/phase_233.md)<!--r500569820113--> 을 닫았다 — 판 `v8.285` · 대기열 `Q-347` · `Q-341` · `Q-363` 은 675차다.
 

@@ -745,12 +745,18 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
-    if args.who_uses:
-        return who_uses(root, args.scan, args.who_uses)
     # 🔴 섞지 않는다 — 옮기기는 찍기가 아니다. 찍기와 한 번에 돌리면 무엇을 찍었나를 못 읽는다.
     if args.migrate_baseline and (args.update or args.file or args.source):
         print("[신선도] --migrate-baseline 은 --update · --file · --source 와 함께 쓸 수 없다")
         return 2
+    # 🔴 `--source` 는 어느 모드든 `--file` 과 함께다 (2026-11-12 `W4` · [DD-RM-06]<!--r317732756789-->) —
+    #    종전에는 이 거절이 `--who-uses` · `--all-roots` 갈래 «뒤» 에 있어 그 값을 버렸고,
+    #    `--all-roots --update` 와 섞이면 모든 루트를 찍었다(거짓 신선).
+    if args.source and not args.file:
+        print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다")
+        return 2
+    if args.who_uses:
+        return who_uses(root, args.scan, args.who_uses)
     if args.all_roots:
         # 🔴 `--baseline` 과 섞지 않는다 — 루트마다 갖는 것이 이 모드의 뜻이다.
         if args.baseline:
@@ -765,9 +771,6 @@ def main() -> int:
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
     if args.migrate_baseline:
         return migrate_baseline(root, args.scan, baseline_path)
-    if args.source and not args.file:
-        print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다")
-        return 2
     return run(root, args.scan, baseline_path, args.update, args.json,
                args.file, args.source)
 

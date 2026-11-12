@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-08-30
+updated: 2026-11-12
 status: draft
 entrypoint: directory
 tag: t639630780439
@@ -19,6 +19,7 @@ tag: t639630780439
 |--:|---|:--:|
 | 1 | [엔진이 어디 사는지가 뒤집혀 있었다 ✅ (2026-08-14)](feature_task/phase_01.md)<!--r204938216333--> | 🟢 |
 | 2 | [`pandoc-slide-optimizer` 에 「언제 부르나」와 용어표를 넣었다 (2026-08-29)](feature_task/phase_02.md)<!--r713997099606--> | 🟢 |
+| 3 | [슬라이드 최적화기의 출력이 줄끝을 바꾸지 않는다 (2026-11-12)](feature_task/phase_03.md)<!--r603784418487--> | 🟡 |
 
 ## 변경이력
 

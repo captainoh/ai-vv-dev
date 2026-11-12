@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-28
+updated: 2026-11-12
 status: draft
 tag: t395295832341
 implements: [DD-RM-08]
@@ -41,6 +41,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-12 (`W4`)** — [Phase 72](feature_task/phase_72.md)<!--r352671906217--> 을 열었다 — 줄끝 시험이 `skills/` 의 스크립트도 센다(요구 `SR-18` · 대기열 `Q-410`).
 
 - **2026-10-28** — [Phase 71](feature_task/phase_71.md)<!--r900073010774--> — 시험 둘을 macOS · Python 3.9 에 맞췄다(링크 시험의 junction 전제 · `from __future__` 빠짐) — Mac 회차.
 

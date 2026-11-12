@@ -28,7 +28,9 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SCAN = ("scripts", "hooks")
+# 🔴 `skills/` 도 센다 (2026-11-12 `W4` · 요구 `SR-18` 검증 칸) — skill 묶음의 스크립트가 밖에 있었다.
+#    작업 폴더(`documents/Works/`)의 박제 스크립트는 대상 밖이다 — `documents/` 를 훑지 않으므로 저절로 빠진다.
+SCAN = ("scripts", "hooks", "skills")
 BANNED = "write_text("
 
 

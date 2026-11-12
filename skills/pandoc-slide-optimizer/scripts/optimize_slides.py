@@ -430,7 +430,7 @@ def main():
             
     try:
         output_lines = insert_header_spacing(output_lines, args.slide_level)
-        with open(args.output, "w", encoding="utf-8") as f:
+        with open(args.output, "w", encoding="utf-8", newline="") as f:   # 줄끝을 바꾸지 않는다(SR-18)
             f.writelines(output_lines)
         print(f"Success! Optimized slides saved to: {args.output}")
         generate_pptx(args.output, args.reference_doc, args.slide_level)

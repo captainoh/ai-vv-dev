@@ -137,10 +137,10 @@ n**답**(2026-11-12 · 조정 쪽 결정 · 사람 위임 — 사람의 말이 �
 |---|---|---|---|---|
 | `D33` | `boundary` 요구는 차집합에서 뺀다 | `doc_checker` Phase 279 | `test_check_d33.py::test_boundary_requirement_is_left_out_both_ways` | ✅ |
 | `D51` | 자리는 지적 한 건의 메시지에 싣는다 | `doc_checker` Phase 279 | `test_check_d51_ref_mark_gap.py::test_자리를_메시지에_싣는다` | ✅ |
-| 신선도 `--source` | `--file` 없이 주면 어느 모드든 거절 | `relation_checkers` | (구현 때 적는다) | ⬜ |
+| 신선도 `--source` | `--file` 없이 주면 어느 모드든 거절 | `relation_checkers` Phase 234 | `test_doc_staleness.py::MigrateBaseline::test_source_without_file_is_refused_in_every_mode` | ✅ |
 | 깨진 기준선 | «없음» 과 따로 알린다 · 종료 코드 같다 | `doc_checker` Phase 279 | `test_check_docs.py::TestWarningBaseline::test_broken_baseline_is_told_apart_from_none` | ✅ |
 | `D12` 처방 | 근거는 설계 항목이다 | `doc_checker` Phase 279 | `test_w4_checker_alignment.py::test_d12_empty_cell_note_cites_the_design_item` | ✅ |
-| 규격 `W6` 행 | 표 행은 «넘친 줄» 로 세지 않는다 · 센 줄에는 남긴다(문서 · 답변) | `doc_checker` · `answer_checker` | (구현 때 적는다) | ⬜ |
+| 규격 `W6` 행 | 표 행은 «넘친 줄» 로 세지 않는다 · 센 줄에는 남긴다(문서 · 답변) | `doc_checker` Phase 279 · `answer_checker` Phase 84 | `test_w4_checker_alignment.py::test_w6_table_rows_do_not_overflow` · `test_check_answer.py::Measure::test_table_rows_do_not_count_as_overflow` | ✅ |
 | 규격 `W3` 행 | 작업 폴더 3종 · Phase 만 면제 · 그 밖의 골격은 알린다 | 코드가 이미 따른다 — `doc_checker` Phase 279 | `test_w4_checker_alignment.py::test_w3_reports_module_task_skeleton` · `::test_w3_exempts_work_folder_progress` | ✅ |
 
 > **이 표가 쓰는 기호**: ⬜ 아직 · ✅ 닫힘(시험 이름과 함께)

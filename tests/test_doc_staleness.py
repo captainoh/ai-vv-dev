@@ -375,6 +375,20 @@ class MigrateBaseline(unittest.TestCase):
                                    capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(2, p.returncode, extra)
 
+    def test_source_without_file_is_refused_in_every_mode(self):
+        """🔴 `--source` 를 `--file` 없이 주면 어느 모드든 거절한다 (2026-11-12 `W4` · 감시 설계 §4.2).
+        종전에는 `--all-roots` · `--who-uses` 가 먼저 돌아 `--source` 를 «버렸고»,
+        `--update` 까지 함께면 모든 루트를 찍었다(거짓 신선)."""
+        with Repo() as r:
+            r.snapshot()
+            before = r.baseline.read_bytes()
+            for extra in (["--all-roots", "--update"], ["--who-uses", "scripts/engine.py"]):
+                p = subprocess.run([sys.executable, str(Path(S.__file__)), "--root", str(r.root),
+                                    "--source", "scripts/engine.py", *extra],
+                                   capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(2, p.returncode, extra)
+            self.assertEqual(before, r.baseline.read_bytes())
+
     def test_all_roots_moves_each_root(self):
         with Repo() as r:
             sub = r.root / "unit"

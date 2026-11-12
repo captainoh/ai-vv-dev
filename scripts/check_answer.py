@@ -139,7 +139,10 @@ def measure(text: str, root: Path | None = None) -> dict:
     return {
         "lines": len(body),
         "bold_per10": sum(len(BOLD.findall(l)) for l in body) / n * 10,
-        "overflow_pct": sum(1 for l in body if display_width(strip_tags(l)) > TERM_WIDTH) / n * 100,
+        # 🔴 표 행은 «넘친 줄» 로 세지 않는다 · 센 줄에는 남긴다 (2026-11-12 `W4` · `Q-371` ·
+        #    [DD-RM-07]<!--r297807378910-->) — 문서 검사(`check_docs.metrics_of`)와 같은 규칙의 사본이다.
+        "overflow_pct": sum(1 for l in body if display_width(strip_tags(l)) > TERM_WIDTH
+                            and not l.lstrip().startswith("|")) / n * 100,
         "max_cols": cols,
         "bare_refs": list(dict.fromkeys(bare)),
     }

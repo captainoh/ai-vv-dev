@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-28
+updated: 2026-11-12
 status: draft
 entrypoint: directory
 tag: t782192031005
@@ -37,6 +37,7 @@ tag: t782192031005
 | 69 | [시험을 조각 여덟으로 나눠 함께 던진다 🟢 (2026-09-10)](feature_task/phase_69.md)<!--r989278214509--> | 🟢 |
 | 70 | [Phase 70 ✅ — 병합 구현 세 벌을 한 사례표로 시험한다 (2026-09-15)](feature_task/phase_70.md)<!--r243089433970--> | 🟢 |
 | 71 | [시험 둘을 macOS · Python 3.9 에 맞춘다 (2026-10-28)](feature_task/phase_71.md)<!--r900073010774--> | 🟢 |
+| 72 | [줄끝 시험이 `skills/` 의 스크립트도 센다 (2026-11-12)](feature_task/phase_72.md)<!--r352671906217--> | 🟡 |
 
 ## 변경이력
 

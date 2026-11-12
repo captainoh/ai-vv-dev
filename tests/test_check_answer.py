@@ -53,6 +53,15 @@ class Measure(unittest.TestCase):
         feedback, notice = self._judge(CLEAN)
         self.assertEqual([], feedback + notice, f"규격 안인데 걸렸다: {feedback + notice}")
 
+    def test_table_rows_do_not_count_as_overflow(self):
+        """🔴 표 행은 «넘친 줄» 로 세지 않는다 · 센 줄에는 남긴다 — 문서 검사와 같은 규칙이다
+        (2026-11-12 `W4` · 대기열 `Q-371` · 감시 설계 §3.2)."""
+        wide = "| " + "가" * 80 + " | " + "나" * 80 + " |"
+        text = "\n".join(["| 머리 | 칸 |", "|---|---|"] + [wide] * 8 + ["짧은 줄."] * 4)
+        m = C.measure(text)
+        self.assertEqual(0, m["overflow_pct"])
+        self.assertGreaterEqual(m["lines"], 14)
+
     def test_code_block_is_not_measured(self):
         """코드 블록은 산문 잣대를 대면 전부 걸린다 — 분모에서 뺀다(SDD §3.2)."""
         text = CLEAN + "\n\n```\n" + "\n".join("x = 1" for _ in range(40)) + "\n```\n"

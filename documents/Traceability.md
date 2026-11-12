@@ -27,7 +27,7 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 45 | 45 | 0 |
-| SyRS | 191 | 191 | 0 |
+| SyRS | 192 | 191 | 1 |
 | SDD | 139 | 139 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 43 | — | — |
@@ -36,6 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `SR-198` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |

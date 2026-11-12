@@ -42,8 +42,8 @@ class _Base(unittest.TestCase):
     def setUp(self):
         self._td = tempfile.TemporaryDirectory()
         base = Path(self._td.name)
-        self.repo = base / "ai_agent_skills"
-        self.repo.mkdir()
+        self.repo = base / "ws" / "ai_agent_skills"   # 작업공간(ws) 밖에 자리를 둔다 — W1 위치 규칙
+        self.repo.mkdir(parents=True)
         _git(self.repo, "init", "-q", "-b", "main")
         _git(self.repo, "config", "user.email", "t@example.invalid")
         _git(self.repo, "config", "user.name", "t")
@@ -180,6 +180,58 @@ class TestRemove(_Base):
         self.assertEqual(self.prepare(branch="b1")[0], 0)
         self.assertEqual(self.remove(dry_run=True)[0], 0)
         self.assertTrue(self.wt.is_dir())
+
+    def test_failed_remove_reports_leftover_folder_not_uncommitted(self):
+        """`Q-407` — 등록만 지워지고 폴더가 남으면 그 사실을 말한다(«미커밋» 이 까닭이 아니다)."""
+        from unittest import mock
+        self.assertEqual(self.prepare(branch="b1")[0], 0)
+        before = SW.worktrees(self.repo)          # 🔴 `_git` 를 막기 «전» 에 읽는다
+        fail = subprocess.CompletedProcess([], 1, "", "error: failed to delete: Permission denied")
+        with mock.patch.object(SW, "_git", return_value=fail), \
+             mock.patch.object(SW, "worktrees", side_effect=[before, {self.repo.resolve(): "main"}]):
+            rc, out = self.remove()
+        self.assertEqual(rc, 1, out)
+        self.assertIn("폴더가 남았다", out)
+        self.assertIn("Permission denied", out)
+        self.assertNotIn("미커밋", out)
+
+
+class TestPlacementW1(_Base):
+    """W1 덧 — 작업공간 안 거부 · 기본 자리 · 밖 캐시 복사([DD-TM-12]<!--r938986521241-->)."""
+
+    def _prepare_default(self, **kw) -> tuple[int, str]:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = SW.prepare(self.repo, None, user=self.user, names=self.names, **kw)
+        return rc, buf.getvalue()
+
+    def test_refuses_place_inside_workspace(self):
+        inside = self.repo.parent / "aas-wt"
+        rc, out = self.prepare(inside, branch="b1")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("작업공간", out)
+        self.assertFalse(inside.exists())
+
+    def test_default_place_is_spec_worktrees_beside_the_workspace(self):
+        rc, out = self._prepare_default(branch="b1")
+        self.assertEqual(rc, 0, out)
+        want = (self.repo.parent.parent / SW.WORKTREES_DIR / "b1").resolve()
+        self.assertIn(want, SW.worktrees(self.repo))
+        self.assertEqual(SW.default_path(self.repo, "b1"), want)
+
+    def test_external_cache_copied_when_present(self):
+        cache = self.repo / "documents" / "Tag_external.md"
+        cache.parent.mkdir()
+        cache.write_bytes(b"| a | `123456789012` | x | f | s |\r\n")
+        rc, out = self.prepare(branch="b1")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual((self.wt / "documents" / "Tag_external.md").read_bytes(), cache.read_bytes())
+
+    def test_missing_external_cache_is_not_a_failure(self):
+        rc, out = self.prepare(branch="b1")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Tag_external.md", out)
+        self.assertFalse((self.wt / "documents" / "Tag_external.md").exists())
 
 
 if __name__ == "__main__":

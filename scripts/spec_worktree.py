@@ -8,13 +8,17 @@
     python scripts/spec_worktree.py prepare --repo <원래 작업 폴더> --path <자리> [--branch <이름>] [--dry-run]
     python scripts/spec_worktree.py remove  --repo <원래 작업 폴더> --path <자리> [--dry-run]
 
-🔴 **자리는 사람이 준다** — 원래 작업 폴더 «안» 의 경로 · worktree 가 아닌 이미 있는 폴더는 거부한다.
+🔴 **자리는 사람이 주거나, 사람이 정한 꼴의 기본값이다** — `<작업공간의 부모>/0.spec_worktrees/<가지 이름>`
+   (작업공간 = 원래 작업 폴더의 부모 · 유도하고 절대 경로를 박지 않는다 · 2026-11-12 사용자 결정).
+   원래 작업 폴더 «안» · 작업공간 «안» 의 경로 · worktree 가 아닌 이미 있는 폴더는 거부한다.
 🔴 **git 밖 설정 둘을 바이트까지 같게 복사한다 · 고쳐 쓰지 않는다**([SR-03]) — 이미 있고 다르면 두고 알린다
-   (그 폴더의 세션이 허락을 더해 두었을 수 있다).
+   (그 폴더의 세션이 허락을 더해 두었을 수 있다). 밖 캐시(`documents/Tag_external.md`)는 있을 때만 복사한다 —
+   없으면 알리고 실패로 끝내지 않는다(`Q-373` · 확인 걸음의 대상이 아니다).
 🔴 **확인 걸음이 실패하면 0 이 아닌 종료다**([SR-45]) — 꾸러미가 꺼졌거나 검토자 설정이 없으면 그 폴더에서
    표면 검토가 소리 없이 건너뛴다.
 🔴 **가지는 지우지 않는다** — 그때마다 사람에게 묻는다(작업 원칙 WP-3.11). `remove` 는 worktree 하나만 지우고,
-   미커밋이 있으면 git 이 거부한다(`--force` 를 쓰지 않는다).
+   `--force` 를 쓰지 않는다 · 실패하면 git 이 낸 까닭을 그대로 보이고, 등록만 지워지고 폴더가 남았으면
+   그 사실을 따로 알린다(`Q-407` — 다른 세션이 그 폴더를 쓰고 있을 수 있다).
 🔴 **원래 작업 폴더 · 사용자 설정은 바꾸지 않는다.** 원래 폴더로 들이기(앞으로 감기)는 작업자의 절차가 갖는다.
 """
 from __future__ import annotations
@@ -32,6 +36,8 @@ import repo_plugin as RP  # noqa: E402  꾸러미 켜짐 판정 — SSOT
 ENGINE = Path(__file__).resolve().parent.parent
 COPIED = (Path(".claude") / "settings.local.json", Path(".surface_check.json"))
 SURFACE = Path(".surface_check.json")
+OPTIONAL = (Path("documents") / "Tag_external.md",)   # 있을 때만 복사 — 없어도 실패가 아니다(`Q-373`)
+WORKTREES_DIR = "0.spec_worktrees"                    # 기본 자리의 폴더 이름 — 2026-11-12 사용자 결정
 NAMES = ENGINE / "skills" / "doc-coordinate" / "references" / "worker_names.md"
 _NAME_ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([a-z0-9]+)`\s*\|\s*$")
 
@@ -113,14 +119,29 @@ def check(path: Path, *, user: Path | None = None, engine: Path = ENGINE) -> lis
     return bad
 
 
-def prepare(repo: Path, path: Path, *, branch: str = "", dry_run: bool = False,
+def default_path(repo: Path, branch: str) -> Path:
+    """기본 자리 — `<작업공간의 부모>/0.spec_worktrees/<가지 이름>` (작업공간 = 원래 폴더의 부모)."""
+    return repo.resolve().parent.parent / WORKTREES_DIR / branch
+
+
+def prepare(repo: Path, path: Path | None = None, *, branch: str = "", dry_run: bool = False,
             user: Path | None = None, engine: Path = ENGINE, names: Path = NAMES) -> int:
-    repo, path = repo.resolve(), path.resolve()
+    repo = repo.resolve()
     top = _git(repo, "rev-parse", "--show-toplevel")
     if top.returncode != 0 or not _same(Path(top.stdout.strip()), repo):
         return _refuse(f"원래 작업 폴더가 git 저장소의 루트가 아니다: {repo}")
+    if path is None:
+        branch = branch or default_branch(repo, names=names)
+        if not branch:
+            return _refuse("저장소 약자를 약자 표에서 못 찾았다 — `--branch` 나 `--path` 를 준다")
+        path = default_path(repo, branch)
+        print(f"[worktree] 자리를 안 줬다 — 기본 자리를 쓴다: {path}")
+    path = path.resolve()
     if _inside(path, repo):
         return _refuse(f"자리가 원래 작업 폴더 안이다 — 저장소 밖에 둔다: {path}")
+    if _inside(path, repo.parent):
+        return _refuse(f"자리가 작업공간({repo.parent}) 안이다 — 따르는 저장소가 형제 저장소로 센다 · "
+                       f"작업공간 밖에 둔다(기본: {default_path(repo, '<가지>')}): {path}")
     wts = worktrees(repo)
     for src in COPIED:
         if not (repo / src).is_file():
@@ -148,6 +169,16 @@ def prepare(repo: Path, path: Path, *, branch: str = "", dry_run: bool = False,
                 print(f"[worktree] `{rel.as_posix()}` — 같다 · 바꾸지 않는다")
             else:
                 print(f"[worktree] `{rel.as_posix()}` — 원래 폴더와 다르다 · 고쳐 쓰지 않고 둔다(SR-03)")
+        else:
+            print(f"[worktree] `{rel.as_posix()}` — 바이트 그대로 복사한다")
+            plans.append((src, dst))
+    for rel in OPTIONAL:
+        src, dst = repo / rel, path / rel
+        if not src.is_file():
+            print(f"[worktree] `{rel.as_posix()}` — 원래 폴더에 없다 · 복사하지 않는다(실패가 아니다 — 밖 참조는 캐시 없이 판정한다)")
+        elif dst.is_file():
+            same = dst.read_bytes() == src.read_bytes()
+            print(f"[worktree] `{rel.as_posix()}` — {'같다 · 바꾸지 않는다' if same else '원래 폴더와 다르다 · 고쳐 쓰지 않고 둔다'}")
         else:
             print(f"[worktree] `{rel.as_posix()}` — 바이트 그대로 복사한다")
             plans.append((src, dst))
@@ -188,7 +219,12 @@ def remove(repo: Path, path: Path, *, dry_run: bool = False) -> int:
         return 0
     r = _git(repo, "worktree", "remove", str(path))
     if r.returncode != 0:
-        return _refuse(f"지우지 못했다(미커밋이 있으면 git 이 거부한다) — {r.stderr.strip()}")
+        why = r.stderr.strip() or "까닭이 없다"
+        if path not in worktrees(repo) and path.exists():
+            # 🔴 `Q-407` — 등록은 지워졌는데 폴더가 남았다. «미커밋» 이 까닭이 아니다(2026-11-12 실측).
+            return _refuse(f"등록은 지웠으나 폴더가 남았다 — 다른 프로세스(세션)가 그 폴더를 쓰고 있을 수 있다 · "
+                           f"git: {why}")
+        return _refuse(f"지우지 못했다 — git: {why}")
     print("[worktree] 지웠다")
     return 0
 
@@ -197,15 +233,19 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="규격 저장소의 떼어 낸 작업 폴더(worktree)를 준비하고 지운다")
     ap.add_argument("action", choices=("prepare", "remove"))
     ap.add_argument("--repo", required=True, help="원래 작업 폴더(규격 저장소의 루트)")
-    ap.add_argument("--path", required=True, help="떼어 낸 작업 폴더의 자리 — 저장소 밖")
+    ap.add_argument("--path", help="떼어 낸 작업 폴더의 자리 — 작업공간 밖 · 없으면 `<작업공간의 부모>/0.spec_worktrees/<가지>`"
+                                   " (지우기에는 반드시 준다)")
     ap.add_argument("--branch", default="", help="새 가지 이름 — 없으면 `<약자>-worker-<YYYYMMDD>`")
     ap.add_argument("--dry-run", action="store_true", help="할 것만 보이고 쓰지 않는다")
     ap.add_argument("--user-settings", help="사용자 설정 파일 — 시험이 쓴다")
     a = ap.parse_args(argv)
     if a.action == "remove":
+        if not a.path:
+            return _refuse("지우기에는 `--path` 를 준다 — 기본 자리를 짐작해 지우지 않는다")
         return remove(Path(a.repo), Path(a.path), dry_run=a.dry_run)
     user = Path(a.user_settings) if a.user_settings else None
-    return prepare(Path(a.repo), Path(a.path), branch=a.branch, dry_run=a.dry_run, user=user)
+    return prepare(Path(a.repo), Path(a.path) if a.path else None, branch=a.branch,
+                   dry_run=a.dry_run, user=user)
 
 
 if __name__ == "__main__":

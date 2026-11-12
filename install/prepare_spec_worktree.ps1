@@ -8,13 +8,15 @@
   사람이 미리보기(-DryRun)를 보고 허락한 뒤에 돌린다. 원래 작업 폴더 · 사용자 설정은 바꾸지 않고, 가지는 지우지 않는다.
 
 .EXAMPLE
-  pwsh install/prepare_spec_worktree.ps1 -Repo C:\work\ai_agent_skills -Path C:\work\_wt\aas-worker -DryRun
-  pwsh install/prepare_spec_worktree.ps1 -Repo C:\work\ai_agent_skills -Path C:\work\_wt\aas-worker
-  pwsh install/prepare_spec_worktree.ps1 -Repo C:\work\ai_agent_skills -Path C:\work\_wt\aas-worker -Remove
+  pwsh install/prepare_spec_worktree.ps1 -Repo C:\work\ws\ai_agent_skills -DryRun
+  pwsh install/prepare_spec_worktree.ps1 -Repo C:\work\ws\ai_agent_skills
+  pwsh install/prepare_spec_worktree.ps1 -Repo C:\work\ws\ai_agent_skills -Path C:\work\0.spec_worktrees\aas-worker-20261112 -Remove
+  -Path 를 안 주면 <작업공간의 부모>/0.spec_worktrees/<가지 이름> 이다(작업공간 = -Repo 의 부모 · 그 안의 자리는 거부한다).
+  지우기에는 -Path 를 준다.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Repo,
-    [Parameter(Mandatory = $true)][string]$Path,
+    [string]$Path = '',
     [string]$Branch = '',
     [switch]$DryRun,
     [switch]$Remove
@@ -23,7 +25,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $engine = Join-Path (Split-Path -Parent $PSScriptRoot) 'scripts/spec_worktree.py'
 $action = if ($Remove) { 'remove' } else { 'prepare' }
-$pyArgs = @($engine, $action, '--repo', $Repo, '--path', $Path)
+$pyArgs = @($engine, $action, '--repo', $Repo)
+if ($Path) { $pyArgs += @('--path', $Path) }
 if ($Branch -and -not $Remove) { $pyArgs += @('--branch', $Branch) }
 if ($DryRun) { $pyArgs += '--dry-run' }
 & python @pyArgs

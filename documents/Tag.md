@@ -348,7 +348,7 @@ tag: t299259570106
 | DD-RM-67 | `315570368058` | DD-RM-67 |  | 수동 | [240_code_map_refs.md](SDD/020_SDD_rule_monitoring/240_code_map_refs.md) | 24.3 과도기 예외 — 바퀴 전 설계는 거른다 — 이행 (… | 8 |
 | DD-RM-68 | `529845604762` | DD-RM-68 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.15 문서 체계 밖에서는 hook 이 아무것도 하지 않는… | 16 |
 | DD-RM-69 | `701609159687` | DD-RM-69 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.15.1 체계 저장소에 꾸러미가 꺼져 있으면 검사 묶음이… | 3 |
-| DD-RM-70 | `883654895328` | DD-RM-70 |  | 수동 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md) | 3.16 hook `H12` — 표준 입력으로 python … | 7 |
+| DD-RM-70 | `883654895328` | DD-RM-70 |  | 수동 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md) | 3.16 hook `H12` — 표준 입력으로 python … | 11 |
 | DD-SK-01 | `359949656133` | DD-SK-01 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.4.1 나눈 뒤 확인 도구 ( · · · DD-SK-01) | 15 |
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 11 |
 | DD-SK-03 | `486446433449` | DD-SK-03 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.5.2 지시서 칸 ( · · · DD-SK-03) | 15 |
@@ -429,7 +429,7 @@ tag: t299259570106
 | IT-37 | `130829216129` | IT-37 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-38 | `430466486122` | IT-38 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-39 | `626162069066` | IT-39 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
-| IT-40 | `601364695439` | IT-40 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
+| IT-40 | `601364695439` | IT-40 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-41 | `694529779644` | IT-41 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | Integration_Test | `233517272191` |  |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | (파일) | 12 |
 | Integration_Test §1 | `174842774702` | Integration_Test |  | 자동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 1. 접점 지도 — 무엇이 무엇과 맞물리나 | 1 |
@@ -875,7 +875,7 @@ tag: t299259570106
 | SR-193 | `999064840503` | SR-193 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-193 · 공개본을 들이는 안내는 꾸러미를 켤 범위를 … | 7 |
 | SR-194 | `990920398393` | SR-194 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-194 · 이 체계를 쓰지 않는 폴더에서 연 세션에서는… | 19 |
 | SR-195 | `995569114970` | SR-195 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-195 · 이 체계를 쓰는 저장소에 꾸러미가 꺼져 있으… | 12 |
-| SR-196 | `448373063024` | SR-196 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-196 · AI 세션이 표준 입력으로 python 에 … | 20 |
+| SR-196 | `448373063024` | SR-196 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-196 · AI 세션이 표준 입력으로 python 에 … | 21 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
@@ -1948,7 +1948,7 @@ tag: t299259570106
 | install §4.2 | `434246425512` | install |  | 자동 | [install.md](Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 3 |
 | interfaces_2026-11-06 | `178715765211` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/040_documentation_system/interfaces_2026-11-06.md) | (파일) | 1 |
 | interfaces_2026-11-06 | `304801288591` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/050_tag_tool/interfaces_2026-11-06.md) | (파일) | 2 |
-| invocation_map | `888072314972` |  |  | 수동 | [invocation_map.md](Guide/invocation_map.md) | (파일) | 7 |
+| invocation_map | `888072314972` |  |  | 수동 | [invocation_map.md](Guide/invocation_map.md) | (파일) | 8 |
 | invocation_map §1 | `579303303886` | invocation_map |  | 자동 | [invocation_map.md](Guide/invocation_map.md) | 1. 네 경로 — 사람이 무엇을 하나 | 0 |
 | invocation_map §11 | `267838760493` | invocation_map |  | 자동 | [invocation_map.md](Guide/invocation_map.md) | 11. 재현 방법 — 수치를 손으로 세지 않는다 | 1 |
 | invocation_map §2.6 | `675270862593` | invocation_map |  | 자동 | [invocation_map.md](Guide/invocation_map.md) | 2.6 규격을 따라간다 | 1 |
@@ -2248,7 +2248,7 @@ tag: t299259570106
 | phase_164 | `758729908426` |  |  | 수동 | [phase_164.md](Implementation/documentation_system/doc_rules/feature_task/phase_164.md) | (파일) | 4 |
 | phase_165 | `375547496401` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_165.md) | (파일) | 4 |
 | phase_165 | `650212635132` |  |  | 수동 | [phase_165.md](Implementation/documentation_system/doc_rules/feature_task/phase_165.md) | (파일) | 6 |
-| phase_165 | `809191628945` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/hooks/feature_task/phase_165.md) | (파일) | 12 |
+| phase_165 | `809191628945` |  |  | 수동 | [phase_165.md](Implementation/rule_monitoring/hooks/feature_task/phase_165.md) | (파일) | 16 |
 | phase_166 | `292794355865` |  |  | 수동 | [phase_166.md](Implementation/skills/doc_procedure/feature_task/phase_166.md) | (파일) | 4 |
 | phase_166 | `979426055409` |  |  | 수동 | [phase_166.md](Implementation/documentation_system/doc_rules/feature_task/phase_166.md) | (파일) | 5 |
 | phase_167 | `119696266501` |  |  | 수동 | [phase_167.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_167.md) | (파일) | 2 |
@@ -2743,7 +2743,7 @@ tag: t299259570106
 | surface_model_38_comparison | `614820397551` |  |  | 수동 | [surface_model_38_comparison.md](Analysis/surface_model_38_comparison.md) | (파일) | 6 |
 | surface_s1_precision_census | `291205657676` |  |  | 수동 | [surface_s1_precision_census.md](Analysis/surface_s1_precision_census.md) | (파일) | 10 |
 | surface_sweep_denominator | `884107911408` |  |  | 수동 | [surface_sweep_denominator.md](Analysis/surface_sweep_denominator.md) | (파일) | 2 |
-| system_internals | `471284716543` |  |  | 수동 | [system_internals.md](Guide/system_internals.md) | (파일) | 16 |
+| system_internals | `471284716543` |  |  | 수동 | [system_internals.md](Guide/system_internals.md) | (파일) | 17 |
 | system_internals §1 | `950007325098` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 1. 전체 지도 — 어디에 무엇이 있나 | 2 |
 | system_internals §2 | `805596481912` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 2. 층 B (1) — `hooks/` · 자동으로 도는 것 | 1 |
 | system_internals §3 | `692619498322` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 3. 층 B (2) — `scripts/` · 사람이 부르는… | 1 |

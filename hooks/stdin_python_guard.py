@@ -1,0 +1,314 @@
+#!/usr/bin/env python
+"""hook H12 — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 «돌기 전에» 막는다.
+
+설계: [SDD_RM §3.16]<!--r883654895328--> — `documents/SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md` (DD-RM-70)
+요구: SR-196 · 시험: IT-40(합성) · IT-41(실제 세션)
+
+🔴 감시가 아니라 «실행 안전 장치» 다 — 문서 체계 표지의 문(DD-RM-68) 밖에 선다.
+🔴 판정(`judge`)은 껍데기(`main`)와 떼어 둔다 — 걸기 전에 지난 세션의 명령에 돌려
+   거짓 막힘을 잴 수 있어야 한다([체계 §5.5.4]<!--r179541641369--> «훅부터 걸지 않는다»).
+🔴 막지 않을 때는 아무것도 내지 않는다 · 판정 중 예외가 나면 막지 않는다.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+SHELL_TOOLS = frozenset({"Bash", "PowerShell"})
+
+# 감싸개는 셋뿐이다 — [SDD_RM §3.16]<!--r883654895328--> «감싸개» (닫힌 목록)
+ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+CONDA_VALUE_OPTS = frozenset({"-n", "--name", "-p", "--prefix", "--cwd"})
+
+PY_NAME = re.compile(r"^(python(\d+(\.\d+)*)?|py)$")
+PY_VALUE_OPTS = frozenset({"-W", "-X"})
+PY_PASS_LONG = frozenset({"--version", "--help", "--help-all", "--help-env", "--help-xoptions"})
+
+HEREDOC = re.compile(r"<<(-?)\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\2")
+PS_HERE_OPEN = re.compile(r"@(['\"])\s*$")
+
+HINT = ("여러 줄 코드는 `.py` 파일로 쓰고(스크래치 폴더 등) `python <그 파일>` 로 부른다 — "
+        "한 줄이면 `python -c \"…\"` 를 쓴다.")
+
+
+# ── 1. heredoc · here-string 본문을 뺀다 ─────────────────────────────
+
+def strip_bodies(cmd: str) -> str:
+    """본문 줄을 지운다 — 그것을 받는 명령 줄은 남긴다.
+
+    bash heredoc: `<<WORD` · `<<'WORD'` · `<<-WORD` 다음 줄부터 WORD 줄까지.
+    PowerShell here-string: 줄 끝 `@'`/`@"` 부터 줄 머리 `'@`/`"@` 까지 — 낱말 하나(`HERESTRING`)로 바꾼다.
+    """
+    lines = cmd.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = PS_HERE_OPEN.search(line)
+        if m:
+            close = m.group(1) + "@"
+            j = i + 1
+            while j < len(lines) and not lines[j].lstrip().startswith(close):
+                j += 1
+            rest = lines[j].lstrip()[len(close):] if j < len(lines) else ""
+            out.append(line[:m.start()] + "HERESTRING" + rest)
+            i = j + 1
+            continue
+        out.append(line)
+        # `<<<` 는 heredoc 이 아니다 — 지운 뒤 찾는다
+        delims = [(dash, word) for dash, _, word in HEREDOC.findall(line.replace("<<<", "\0\0\0"))]
+        i += 1
+        for dash, word in delims:
+            while i < len(lines):
+                body = lines[i].lstrip("\t") if dash else lines[i]
+                i += 1
+                if body.rstrip("\r") == word:
+                    break
+    return "\n".join(out)
+
+
+# ── 2. 토큰 ─────────────────────────────────────────────────────────
+#   ("w", 낱말) · ("op", 구분자) · ("r", 리다이렉션)
+
+SEPARATORS = ("&&", "||", ";", "|", "&", "\n")
+REDIR = re.compile(r"(\d*|&)(<<<|<<-|<<|<>|>>|>&|<&|>\||<|>)(\d+|-)?")
+
+
+def _dq_end(text: str, j: int) -> int:
+    """큰따옴표 문자열의 닫는 자리 — 안의 `$( … )` 는 짝을 맞춰 건너뛴다.
+
+    `"… $(git -C "$A" …) …"` 처럼 안쪽에 큰따옴표가 다시 나온다(2026-11-12 실측 놓침 1건).
+    """
+    n = len(text)
+    while j < n:
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        if text.startswith("$(", j):
+            j = _subst_end(text, j + 2)
+            continue
+        if c == '"':
+            return j
+        j += 1
+    return n
+
+
+def _subst_end(text: str, j: int) -> int:
+    """`$(` 다음 자리에서 짝이 맞는 `)` 의 다음 자리."""
+    n, depth = len(text), 1
+    while j < n:
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == "'":
+            k = text.find("'", j + 1)
+            j = n if k < 0 else k + 1
+            continue
+        if c == '"':
+            j = _dq_end(text, j + 1) + 1
+            continue
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return j + 1
+        j += 1
+    return n
+
+
+def tokenize(text: str) -> list[tuple[str, str]]:
+    toks: list[tuple[str, str]] = []
+    buf: list[str] = []
+    started = False
+    i, n = 0, len(text)
+
+    def flush() -> None:
+        nonlocal buf, started
+        if started:
+            toks.append(("w", "".join(buf)))
+        buf, started = [], False
+
+    while i < n:
+        c = text[i]
+        if c == "\\" and i + 1 < n and text[i + 1] == "\n":       # 줄 이음
+            i += 2
+            continue
+        # 따옴표 밖 `\'` · `\"` · `\ ` 은 낱자다 — 따옴표를 열지 않는다(2026-11-12 실측 놓침 1건).
+        # 그 밖의 `\` 는 그대로 둔다 — 윈도 경로(`C:\…\python.exe`)를 지키려는 것이다.
+        if c == "\\" and i + 1 < n and text[i + 1] in "'\" \t":
+            buf.append(text[i + 1])
+            started = True
+            i += 2
+            continue
+        if c in "'\"":
+            if c == "'":
+                j = text.find("'", i + 1)
+                j = n if j < 0 else j
+            else:
+                j = _dq_end(text, i + 1)
+            buf.append(text[i + 1:j])
+            started = True
+            i = j + 1
+            continue
+        if c == "#" and not started:                               # 주석
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if c in " \t\r":
+            flush()
+            i += 1
+            continue
+        m = REDIR.match(text, i)
+        if m and (not started or (buf and "".join(buf).isdigit())) and m.group(2):
+            if started and "".join(buf).isdigit():
+                buf, started = [], False
+            flush()
+            toks.append(("r", m.group(0)))
+            i = m.end()
+            continue
+        sep = next((s for s in SEPARATORS if text.startswith(s, i)), None)
+        if sep:
+            flush()
+            toks.append(("op", sep))
+            i += len(sep)
+            continue
+        buf.append(c)
+        started = True
+        i += 1
+    flush()
+    return toks
+
+
+def segments(cmd: str) -> list[list[str]]:
+    """구분자로 나눈 조각마다 «리다이렉션과 그 대상» 을 뺀 낱말 목록."""
+    out: list[list[str]] = []
+    cur: list[str] = []
+    skip_target = False
+    for kind, val in tokenize(strip_bodies(cmd)):
+        if kind == "op":
+            if cur:
+                out.append(cur)
+            cur, skip_target = [], False
+            continue
+        if kind == "r":
+            # `2>&1` · `>&2` 처럼 대상이 붙은 꼴은 다음 낱말을 먹지 않는다
+            skip_target = not re.search(r"[&<>](\d+|-)$", val) or val.endswith(("<<<", "<<", "<", ">", ">>"))
+            continue
+        if skip_target:
+            skip_target = False
+            continue
+        cur.append(val)
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ── 3. 판정 ─────────────────────────────────────────────────────────
+
+def _is_python(word: str) -> bool:
+    # 대입 낱말(`$py='…\python.exe'` · `PY=…/python`)은 명령이 아니다 — 2026-11-12 실측 거짓 막힘 3건
+    if "=" in word:
+        return False
+    base = re.split(r"[\\/]", word)[-1].lower()
+    if base.endswith(".exe"):
+        base = base[:-4]
+    return bool(PY_NAME.match(base))
+
+
+def _command_index(words: list[str]) -> int:
+    """감싸개를 지나 «명령 자리» 의 번호 — 감싸개는 셋뿐이다."""
+    i = 0
+    while i < len(words):
+        w = words[i]
+        if ASSIGN.match(w):
+            i += 1
+            continue
+        if w == "env":
+            i += 1
+            while i < len(words) and (ASSIGN.match(words[i]) or words[i].startswith("-")):
+                i += 1
+            continue
+        if w == "conda" and i + 1 < len(words) and words[i + 1] == "run":
+            i += 2
+            while i < len(words) and words[i].startswith("-"):
+                i += 2 if words[i] in CONDA_VALUE_OPTS else 1
+            continue
+        return i
+    return i
+
+
+def _script_slot(name: str, args: list[str]) -> str | None:
+    """`None` = 지나간다. 문자열 = 막는 까닭."""
+    launcher = re.split(r"[\\/]", name)[-1].lower().removesuffix(".exe") == "py"
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "-":
+            return f"`{name} -` — 스크립트 자리가 표준 입력이다"
+        if a == "--":
+            i += 1
+            break
+        if a.startswith("--"):
+            if a in PY_PASS_LONG or (launcher and a in ("--list", "--list-paths")):
+                return None
+            i += 1
+            continue
+        if a.startswith("-") and len(a) > 1:
+            if launcher and (re.match(r"^-\d", a) or a.startswith("-V:")):
+                i += 1
+                continue
+            flags = a[1:]
+            for k, f in enumerate(flags):
+                if f in "cm":
+                    return None
+                if f in "Vh?":
+                    return None
+                if f in "WX":
+                    if k == len(flags) - 1:
+                        i += 1                     # 값이 다음 낱말이다
+                    break
+            i += 1
+            continue
+        return None                                # 스크립트 파일
+    if i < len(args):
+        return None if args[i] != "-" else f"`{name} -` — 스크립트 자리가 표준 입력이다"
+    return f"`{name}` — 스크립트 자리가 비어 표준 입력에서 코드를 읽는다"
+
+
+def judge(cmd: str) -> str | None:
+    """명령 문자열 → 막는 까닭(`None` 이면 지나간다). 셸 상태도 파일도 읽지 않는다."""
+    for words in segments(cmd):
+        k = _command_index(words)
+        if k < len(words) and _is_python(words[k]):
+            why = _script_slot(words[k], words[k + 1:])
+            if why:
+                return why
+    return None
+
+
+# ── 4. 껍데기 ───────────────────────────────────────────────────────
+
+def main() -> int:
+    try:
+        payload = json.loads(sys.stdin.read() or "{}")
+        if payload.get("tool_name") not in SHELL_TOOLS:
+            return 0
+        cmd = (payload.get("tool_input") or {}).get("command") or ""
+        why = judge(str(cmd))
+    except Exception:                              # 🔴 판정기의 결함이 셸을 막지 않는다
+        return 0
+    if not why:
+        return 0
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import harness  # noqa: E402  막기의 꼴은 harness 마다 다르다([SDD_RM §18]<!--r522656490288-->)
+    text = f"[H12] 막았다 — 표준 입력으로 python 에 코드를 넘기는 명령이다: {why}. 아무것도 돌지 않았다. {HINT}"
+    return harness.feedback(text, block=True, payload=payload)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

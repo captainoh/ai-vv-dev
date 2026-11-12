@@ -6,6 +6,7 @@ tag: t438441711682
 source:
   - hooks/harness.py
   - hooks/hooks.json
+  - hooks/stdin_python_guard.py
 ---
 
 # §3.16 — hook H12 · 셸 명령이 돌기 전에 막는 실행 안전 장치
@@ -91,7 +92,7 @@ source:
 
 #### 다른 harness
 
-- Codex · Antigravity 에서 이 hook 을 세울지 — **미정**(2026-11-12) — 지금 동작: 선언이 Claude 의 plugin `hooks.json` 에만 있어 Claude 에서만 돈다 · 갈림: 두 harness 의 셸 도구 이름과 «돌기 전에 막기» 꼴을 재지 않았다 — 막을 수 있으면 세우고, 자리가 없으면 [SyRS §4 미작성]<!--r467753448781--> 의 «못 하는 것» 에 적는다.
+- Codex · Antigravity 에서 이 hook 을 세울지 — **미정**(2026-11-12) — 지금 동작: Claude 에서만 막힌다 — Codex 변환(`adapters/claude_hooks_to_codex`)은 이 항목을 옮기지만 매처 `Bash|PowerShell` 이 그 harness 의 셸 도구 이름과 맞지 않아 걸리지 않고, Antigravity 변환(`adapters/claude_hooks_to_antigravity`)은 `PreToolUse` 를 모르는 이벤트로 버린다 · 갈림: 두 harness 의 셸 도구 이름과 «돌기 전에 막기» 꼴을 재지 않았다 — 막을 수 있으면 세우고, 자리가 없으면 [SyRS §4 미작성]<!--r467753448781--> 의 «못 하는 것» 에 적는다.
 
 #### 이름 대응
 

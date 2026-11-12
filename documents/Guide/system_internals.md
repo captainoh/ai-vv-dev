@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-11
+updated: 2026-11-12
 status: reviewed
 tag: t471284716543
 source:
@@ -8,6 +8,7 @@ source:
   - hooks/doc_check_notice.py
   - hooks/session_close_notice.py
   - hooks/session_handoff_notice.py
+  - hooks/stdin_python_guard.py
   - scripts/check_all.py
   - scripts/check_docs.py
   - scripts/check_change_contract.py
@@ -95,6 +96,7 @@ ai_agent_skills/
 | `H5` | `Stop` | `check_answer.py --quiet` |
 | **`H10`** | `Stop` | `surface_check_notice.py` — 고친 «문장» 을 외부 검토자에게 보낸다 |
 | `H4` | `SessionEnd` | `session_close_notice.py --mode end` |
+| **`H12`** | `PreToolUse` · `Bash\|PowerShell` | `stdin_python_guard.py` — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는다 |
 
 ### 2.1 발화 조건 — 무엇이 있어야 뜨나
 
@@ -111,8 +113,10 @@ ai_agent_skills/
 | `H5` | 답변이 가독성 상한을 넘었다 | 넘지 않으면 침묵 |
 | **`H10`** | 미커밋 표면 검토 대상에 **새로 볼 줄**이 있다 — 조정자 AI 세션이면 그 세션이 고치지 않은 문서의 «본 줄» 을 남기지 않고 한 줄을 덧붙인다(2026-11-07) | 새 줄이 없다 · 검토자를 못 부른다 · **검토자 안에서 불렸다**(잠금 표지 — 로그에만 남긴다 · 2026-09-13) |
 | **`H11`** | 단위를 닫았는데 **완료 등재가 없다** | 등재했다 · 아직 안 닫혔다 · 상위 조율형이 진행 중이거나 **등재됐다**(2026-09-14) |
+| **`H12`** | 셸 명령의 python 이 스크립트 대신 **표준 입력에서 코드를 읽는다** — `python -` · heredoc · 파이프 · `<` 파일 · 맨 `python`(2026-11-12) | `-c` · `-m` · 스크립트 파일 · 판 확인 · 글자로만 나온 것 · 판정 중 예외 |
 
 **hook 전부는 문서 체계 표지(`.doccheck.json`) 밖에서 출력도 파일도 없이 끝난다**(2026-11-11 · [DD-RM-68]<!--r529845604762-->).
+**`H12` 만 예외다** — 감시가 아닌 실행 안전 장치라 표지 밖에서도 돈다(2026-11-12 · [DD-RM-70]<!--r883654895328-->).
 
 **`H3` 의 문턱은 1이다.** 값의 근거가 코드 주석에 박혀 있다 — 43세션 1,698턴 실측에서
 문턱 1이면 **20.6%**, 2면 10.4%, 3이면 6.7% 의 턴에서 뜬다. 소음이 크면 2가 중간값이다.
@@ -124,6 +128,7 @@ ai_agent_skills/
 | `PostToolUse`(`H2`) | 편집은 그대로 두고 **stderr 를 AI 에게 되먹인다** |
 | `Stop`(`H3`·`H7`·`H8`·`H9`·`H10`·`H11`) | 턴을 끝내지 못하게 하고 **이어서 판단하게 한다** — 되돌리지 않는다 |
 | `SessionEnd`(`H4`) | 되먹여도 **이어서 할 턴이 없다** — 그래서 알림형이다 |
+| `PreToolUse`(`H12`) | 그 도구 호출을 **막는다** — 명령은 돌지 않고 stderr 가 AI 에게 간다 · 감시가 아닌 실행 안전 장치라 이것 하나다 |
 
 **세 hook 모두 스스로 죽을 때는 `exit 0` 이다.** 감시 장치가 작업을 막으면 안 된다는 규율이다.
 
@@ -1186,6 +1191,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-12** — `hook H12` 를 표 셋(실행 파일 · 발화 조건 · `exit 2` 의 뜻)에 넣고 «표지 밖 침묵» 에 예외 한 줄을 붙였다 — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는다([SR-196]<!--r448373063024--> · 경위 [hooks Phase 165](../Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945-->) (Claude Opus 5.5)
 
 - **2026-11-11** — hook 표(§2.1) 뒤에 «hook 전부는 표지 밖에서 출력도 파일도 없이 끝난다» · 흐름 그림 여섯 자리에 표지 문턱 줄 · 검사 묶음 표에 19 단계(DD-RM-68 · DD-RM-69). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 

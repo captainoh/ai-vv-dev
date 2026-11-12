@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-11
+updated: 2026-11-12
 status: reviewed
 tag: t888072314972
 source:
@@ -183,6 +183,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) |
 | 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | **`doc-sdd`** — [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) → `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) · `check_all` 17 · 18 |
 | 저장소별 꾸러미 켜기 | `OC-0044` | `install/enable_repo_plugin.ps1` → `repo_plugin.py` · `check_all` 19 단계(켜짐 알림) · hook 의 표지 문턱 |
+| 표준 입력 python 막기 | `OC-0045` | `hook H12`(`stdin_python_guard.py`) — 부르지 않는다 · 셸 명령마다 그 앞에 돈다 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -538,6 +539,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-12** — 시나리오 표에 `OC-0045` 행(표준 입력 python 막기 — `hook H12` · 부르지 않고 셸 명령마다 돈다). 경위: [hooks Phase 165](../Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945--> (Claude Opus 5.5)
 
 - **2026-11-11** — §1 요약 표에 `OC-0044` 행(저장소별 꾸러미 켜기 — 스크립트 · `check_all` 19 단계 · hook 의 표지 문턱). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 

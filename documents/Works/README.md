@@ -286,6 +286,7 @@ tag: t489237488650
 | `check_code_registry_source` | [`검사 D3` 의 정본을 소스로](check_code_registry_source/walkthrough.md)<!--r796292089324--> | 2026-08-27 |
 | `check_desc_from_code` | [검사 설명을 코드에서 다시 쓴다](check_desc_from_code/walkthrough.md)<!--r921902869894--> | 2026-08-21 |
 | `check_parallelism` | [검사 실행을 순차에서 병렬로](check_parallelism/walkthrough.md)<!--r936186881824--> | 2026-09-10 |
+| `checker_alignment` | [감시 층 검사기를 규범에 맞춘다(묶음 `W4`)](checker_alignment/walkthrough.md)<!--r578093245561--> | 2026-11-12 |
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |

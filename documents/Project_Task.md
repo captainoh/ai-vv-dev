@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 묶음 W1 — worktree 운용의 첫 걸림과 검사기 손질(`Q-373` · `Q-405` · `Q-396` · 준비 스크립트 위치 규칙) | 시험 계획 멈춤 | [진척](Works/worktree_first_snags/work_task.md)<!--r789460736314--> |
+| 묶음 W1 — worktree 운용의 첫 걸림과 검사기 손질(`Q-373` · `Q-405` · `Q-396` · 준비 스크립트 위치 규칙) | 범위 더함 (5)(6) 결정 · 표면 hook `SDD` 층 | [진척](Works/worktree_first_snags/work_task.md)<!--r789460736314--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

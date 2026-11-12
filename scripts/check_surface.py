@@ -1114,13 +1114,33 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     return 0
 
 
+CONFIG = ".surface_check.json"
+
+
+def reviewer_config(root: Path) -> dict:
+    """그 저장소의 검토자 설정 — hook 이 읽는 것과 같은 파일이다([DD-RM-17] 설정 절).
+
+    🔴 깨진 설정을 «없음» 과 같게 다루지 않는다 — hook 의 `load_config` 와 같은 선이다.
+       삼키면 «켰다» 고 믿는데 검토가 안 돈다.
+    """
+    p = root / CONFIG
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{CONFIG} 를 읽지 못했다 — {e}. "
+                         "Windows 경로는 «정슬래시» 로 적거나 역슬래시를 두 번 쓴다") from e
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--file", help="바뀐 파일 (저장소 상대경로)")
     ap.add_argument("--all", action="store_true",
                     help="사슬 문서 «전수». 🔴 문서마다 수십 초가 든다")
-    ap.add_argument("--cmd", help="검토자 명령. 없으면 «건너뛴다»")
+    ap.add_argument("--cmd", help="검토자 명령. 없으면 그 저장소의 `.surface_check.json` 의 `cmd` — "
+                                  "그것도 없으면 «건너뛴다»")
     ap.add_argument("--rules-root", type=Path, default=None,
                     help="판정 규칙(`skills/doc-*/SKILL.md`)이 사는 저장소. "
                          "없으면 «엔진 위치» — 검사 대상과 다른 저장소여도 된다")
@@ -1157,6 +1177,19 @@ def main() -> int:
         a.log = None
     elif not a.log:
         a.log = str(default_log(root))
+    # 🔴 손으로 부른 검사기도 hook 과 «같은 설정» 을 읽는다 (`Q-411` · 2026-11-12 · [DD-RM-17] 설정 절).
+    #    종전에는 설정을 hook 만 읽어 `--cmd` 없는 손 호출이 늘 «검토자가 설정되지 않았다» 로 건너뛰었다 —
+    #    같은 턴에 커밋하는 걸음은 턴 끝 hook 이 못 보므로 그 걸음의 검토가 통째로 빠졌다.
+    #    `--cmd` 를 주면 그것이 이긴다 · 프롬프트만 내는 `--dry-run` 은 검토자가 필요 없다.
+    if not a.cmd and not a.dry_run:
+        try:
+            cfg = reviewer_config(root)
+        except ValueError as e:
+            print(f"[표면] {e}")
+            return 2
+        a.cmd = cfg.get("cmd") or None
+        if not a.log_file_arg and cfg.get("log_file_arg"):
+            a.log_file_arg = cfg["log_file_arg"]
 
     if a.all:
         # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라

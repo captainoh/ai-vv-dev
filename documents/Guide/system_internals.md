@@ -1049,7 +1049,7 @@ Implementation/**/feature_task/ 를 찾는다
 | `change_contract.yaml` | `documents/` | 그 저장소 **고유** 연쇄 규칙 — seed 가 빈 껍데기를 심는다(2026-09-14) |
 | `.gitattributes` | 저장소 루트 | 줄끝 LF 고정 |
 | `.markdownlint.jsonc` | 저장소 루트 | 편집기 축 — `MD060` 을 끈다 · **이 저장소 고유**(표 실측이 근거) — seed 대상이 아니다 |
-| `.surface_check.json` | 저장소 루트 | 표면 검사 명령 — **장치별**(git 제외) · 선택으로 `log_file_arg`(몫 소진을 곧바로 알아챈다 · 2026-09-13 · 없이 시간 초과로 끝나면 검사기가 이 열쇠를 안내한다) |
+| `.surface_check.json` | 저장소 루트 | 표면 검사 명령 — **장치별**(git 제외) · hook 과 손으로 부른 검사기(`--cmd` 없이 · 2026-11-12)가 함께 읽는다 · 선택으로 `log_file_arg`(몫 소진을 곧바로 알아챈다 · 2026-09-13 · 없이 시간 초과로 끝나면 검사기가 이 열쇠를 안내한다) |
 
 셋째가 값싸고 크다. 없으면 Windows 에서 체크아웃이 CRLF 로 떨어져 **`검사 E5` 가 대량으로 뜨고**,
 오류 등급이라 진짜 오류가 그 속에 묻힌다. 실측(2026-08-29)은 [system_internals §9]<!--r328813998982--> 가 갖는다.
@@ -1193,6 +1193,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-12 (6차)** — `.surface_check.json` 행에 «hook 과 손으로 부른 검사기가 함께 읽는다» 를 더했다(감시 설계 [DD-RM-17]<!--r286005509756--> 의 설정 절 · 대기열 `Q-411`).
 
 - **2026-11-12 (5차)** — `H5` 기록 자리를 «그 저장소 원래 작업 폴더의 부모 · 표면 검토 기록과 같은 공용 함수» 로 — 묶음 W2(`Q-402` · `Q-408` · [hooks Phase 168](../Implementation/rule_monitoring/hooks/feature_task/phase_168.md)<!--r622058660467-->) (Claude Opus 5.5 · 작업자 AI 세션)
 

@@ -29,7 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 묶음 `W4-0` — 턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(`Q-411`) | 구현 | [진척](Works/surface_direct_cmd/work_task.md)<!--r401348631538--> |
+| 묶음 `W4-0` — 턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(`Q-411`) | 시험 계획 승인 · 구현 | [진척](Works/surface_direct_cmd/work_task.md)<!--r401348631538--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

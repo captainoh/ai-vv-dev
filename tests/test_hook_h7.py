@@ -219,6 +219,18 @@ class TestNoRefire(_Base):
         with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
+    def test_head_says_first_document_and_still_clears(self):
+        """머리는 «폴더의 첫 문서» 로 말하고, 바꾼 머리로도 자기 출력으로 알아본다 (Q-401 · 2026-11-12).
+
+        🔴 새 폴더가 없는 자리(하위 폴더만 있던 `Works/` 바로 아래 파일)에서도 이 판정이 선다 —
+           «폴더를 새로 만들었다» 로 말하면 없는 폴더를 찾게 된다.
+        """
+        err = self._fire(new_dir_notice_turn(REL))
+        self.assertIn("폴더의 첫 문서", err)
+        self.assertNotIn("폴더를 새로 만들고", err)
+        with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
     def test_notice_after_own_output_fires_again(self):
         """이미 말한 «뒤» 새 폴더를 또 만들면 다시 말한다."""
         err = self._fire(new_dir_notice_turn(REL))

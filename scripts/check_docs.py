@@ -706,7 +706,7 @@ def check_line_endings(path: Path, rel: str) -> list[Finding]:
 
     🔴 `load()` 를 «못 쓴다» — `read_text()` 는 universal newlines 라
        CRLF 를 조용히 LF 로 접어 준다. 이 검사만 바이트를 그대로 본다.
-    🔴 요구 SR-18 의 «결과» 축이다 — 원인 축(`write_text` 호출 금지)은 저장소 «소스» 만 덮고,
+    🔴 요구 SR-66 (문서 파일에 CR 바이트가 없다 — «결과» 축)을 잰다 — 원인 축(요구 SR-18 · `write_text` 호출 금지)은 저장소 «소스» 만 덮고,
        세션이 즉석에서 돌린 코드는 소스로 남지 않아 그 그물에 안 걸린다.
     🔴 «혼합» 도 잡는다 — 실물이 125줄 중 2줄만 CRLF 였다(2026-08-27 실사고).
     """
@@ -716,7 +716,7 @@ def check_line_endings(path: Path, rel: str) -> list[Finding]:
     n = raw.count(CR_BYTE)
     line = raw[:raw.index(CR_BYTE)].count(b"\n") + 1
     return [Finding("E5", rel, line, f"CR 바이트 {n}개 — 줄끝은 LF 다",
-                    "write_bytes 로 되쓴다 (체계 §5.6 · 요구 SR-18)."
+                    "write_bytes 로 되쓴다 (체계 §5.6 · 요구 SR-66)."
                     " 손 확인은 od -c 나 파이썬 바이트 세기로 한다")]
 
 
@@ -1387,7 +1387,7 @@ def in_completed_archive(path: Path) -> bool:
 #      이 자리가 `plan`·`log` 에 묶인 채 남아 **검사가 조용히 죽어 있었다**
 #      (2026-08-21 확인 · 대상 문서 0건 · 보고 0건 · 예정 97).
 #      시험도 같은 «화석 fixture» 를 써서 초록이었다 — 그래서 아래 불변식을 시험이 단언한다:
-#      CLOSURE_TYPES ⊆ VALID_TYPE (tests: TestClosureTypesAreValid).
+#      CLOSURE_TYPES ⊆ VALID_TYPE (tests: TestTypeSetsAreWithinSpec).
 #   🔴 `walkthrough` 는 넣지 «않는다» — type 만으로 박제가 확정되어 W2 오탐이 원리적으로 없다.
 #      실측(2026-08-21): 넣으면 22건이 뜨고 그중 **9건이 골격** 이라 「종료로 바꿔라」가 답이 아니다
 #      (그 9건은 별도 항목이 갖는다). `work_task` 는 넣어도 0건이라 좁게 둔다([체계 §5.6.2]<!--r502275761147-->).
@@ -3450,7 +3450,7 @@ def _chain_up(root: Path, docs_dir: Path) -> dict:
 # ── D25 요구가 사슬에서 «멎는다» (SR-52 · [SDD_RM §10.5]<!--r786231764031-->) ──────────────
 #   🔴 `D13` 과 «방향이 반대» 다 — 저쪽은 「시험이 주장하는데 안 닿는다」,
 #      이쪽은 「요구가 섰는데 받는 설계가 없다」. 그래서 한 검사로 묶지 않았다.
-#   🔴 침묵해야 하는 자리 셋([SDD_RM §10.5]<!--r786231764031-->) — `boundary` · 철회 · **`DD-` 미부여**.
+#   🔴 침묵해야 하는 자리([SDD_RM §10.5]<!--r786231764031-->) — `boundary` · 철회 · **`DD-` 미부여** · `implements` 를 안 가진 저장소.
 #      셋째를 결함으로 내면 `ADR-DS-0014`(전수 부여 기각)와 부딪힌다.
 SYRS_REQ_SEC = re.compile(r"^##\s+([0-9]+)")
 
@@ -3545,7 +3545,8 @@ def _market_reqs(root: Path, docs_dir: Path) -> list:
 def check_chain_gap(root: Path, docs_dir: Path) -> list:
     """D25 상위 항목이 사슬에서 «멎는다» (SR-52 · 2026-08-26 · 축 둘은 v8.145).
 
-    두 축을 한 코드로 본다 — 둘 다 «상위가 섰는데 받는 아래가 없다» 는 한 사실이다.
+    축 셋을 한 코드로 본다 — 셋 다 «상위가 섰는데 받는 아래가 없다» 는 한 사실이다([SDD_RM §10.5]<!--r786231764031-->).
+    여기서는 앞 둘을 보고, 셋째(`DD` → `feature_plan` 의 `implements`)는 `_design_gap` 이 본다.
       (1) `SR` → `SDD` 이행표
       (2) `OC` → `SyRS` 이행표
     🔴 침묵해야 하는 자리 — `boundary` · 철회 · `DD-` 미부여 · **상위 문서가 아예 없을 때**.
@@ -3991,7 +3992,7 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         if not computed:
             continue                             # 사슬이 아직 없다 — `SR-52` 의 몫이다
         only_declared = sorted(declared - computed - boundary)
-        # 🔴 «사슬에만 있는 요구» 는 보지 않는다 ([SDD_RM §10.2]<!--r819891945824-->) — 그것은 «시험이 아직 안 덮은 것»,
+        # 🔴 «사슬에만 있는 요구» 는 보지 않는다 ([SDD_RM §10.2.1]<!--r936442499336-->) — 그것은 «시험이 아직 안 덮은 것»,
         #    곧 커버리지이고 `SR-52`(끊김)의 몫이다. 실측(2026-08-17)에서 그 방향이 3건 떴고
         #    셋 다 「시험 미작성」이었다 — 어긋남이 아니다.
         if only_declared:
@@ -4708,7 +4709,7 @@ def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
 # ── D32 폴더가 된 문서 안에서 절 번호가 겹쳤다 (체계 §4.15 · v8.161) ─────────
 #   🔴 «폴더 하나 = 절 번호 공간 하나» 다. 조각을 열면 그 파일의 번호만 보여
 #      다른 조각과 겹쳤는지는 «구조적으로» 안 보인다 — 열네 파일을 함께 펼쳐야 안다.
-#   🔴 대상을 `rule_file` 로 «좁히는 것» 이 이 검사의 전부다. 문서마다 독립인
+#   🔴 대상을 진입점이 «절 노드» 로 선언한 폴더의 조각으로 «좁히는 것» 이 이 검사의 전부다(v8.181 · `type` 을 보지 않는다). 문서마다 독립인
 #      `Analysis/`·`Decisions/` 를 함께 세면 각 문서의 `§1`~`§7` 이 전부 걸려
 #      실측 3건이 **1,248건**이 된다(2026-08-30).
 #   🔴 코드 펜스 안은 «예시» 라 세지 않는다 — `검사 D14` 와 같은 규율이다.
@@ -5064,7 +5065,7 @@ def anchor_spot_files(spot: Path) -> list[Path]:
     🔴 **세 읽는 쪽이 이 하나를 쓴다** (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->) —
        Tag 판정 · 판독기의 닻 수집 · `gen_tags` 훑기. 각자 가르면 칸 모양을 더할 때 두 벌이 갈린다.
     🔴 파일 칸은 «파일 하나짜리 폴더» 다 — 루트 `README.md` 처럼 닻을 가진 파일만 밝힌다.
-    🔴 비밀 등급 폴더의 닻은 거두지 않는다 ([SDD_RM §23.1]<!--r718766043922--> · DD-TT-13) — 세 읽는 쪽이 함께 빠진다.
+    🔴 비밀 등급 폴더의 닻은 거두지 않는다 ([SDD_RM §23]<!--r988001389307--> · DD-TT-13) — 세 읽는 쪽이 함께 빠진다.
        `skills/`·`profiles/` 칸에는 `secret/<등급>/` 이 없어 걸러지는 것이 없다.
     🔴 밖 이름 캐시(`Tag_external.md`)도 뺀다 ([SDD_tag_tool §11.7]<!--r756746961095--> · 2026-10-27) — git 밖이라 새 clone 에 없다.
        그 닻을 거두면 사전이 clone 마다 갈려 새 clone 이 «사전이 실물과 어긋난다» 로 울었다.
@@ -6453,7 +6454,8 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
        (`검사 D13` 이 방향을 하나로 둔 것과 같은 규율).
 
     🔴 이름으로 못 맞춘다 — 저장소마다 갈릴 수 있다(이 저장소는 `v8.168` 에 `SDD_<Unit>` 으로 맞췄다).
-       그래서 «지도 표» 가 곧 선언이고, 그 표가 없는 저장소에서는 침묵한다.
+       그래서 «지도 표» 가 곧 선언이다. 선언된 `SDD` 진입점이 없거나 Unit 이 없는 저장소에서는 침묵한다 —
+       진입점은 있는데 지도 표가 없으면 Unit 마다 «지도에 없다» 로 운다.
     """
     # 🔴 파일 «이름» 을 박지 않는다 (v8.181 · ADR-DS-0028) — 진입점은 선언이 정한다.
     #    종전에는 `SDD/SDD_Top.md` 를 박아 두어, 이름을 바꾸면 이 검사가
@@ -7858,7 +7860,7 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
        이 저장소는 전체이고 `md_to_video` 는 `documents/**` 뿐이다.
        내용을 판정하면 [SR-28] 을 넘는다.
     🔴 «셋의 실패 양상이 다르다» — 그래서 메시지를 하나로 묶지 않고 자리마다 적는다.
-       `.gitattributes` 는 «지금 결함이 아니라 예방» 이라 시점을 함께 밝힌다.
+       `.gitattributes` 는 «예방이 아니라 지금 결함» 이다 — 메시지에 실측(2026-09-01)을 함께 적는다.
     🔴 `.doccheck.json` 의 «파일» 은 안 본다 — 선택 사항이라 없어도 오류가 아니고,
        `check_src_coverage`([SR-75]) 가 그 자리를 갖는다.
     🔴 그러나 «열쇠» `doc_system_version` 은 «본다» (v8.189 · [SR-91]).

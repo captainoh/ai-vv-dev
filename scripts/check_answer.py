@@ -200,6 +200,25 @@ def _outside_doc_system(where: str) -> bool:
         return False
 
 
+def _log_dir(root: Path) -> Path:
+    """hook 으로 불렸을 때 기록을 쌓을 폴더 — 표지가 있는 루트의 부모다([SDD_RM §3.2]<!--r198367223677--> · [DD-RM-68]<!--r529845604762-->).
+
+    🔴 세션 폴더의 부모가 아니다 — 저장소 하위 폴더로 연 세션도 표지 문은 위로 올라가며 통과하므로,
+       세션 폴더의 부모를 쓰면 기록이 저장소 «안» 에 생긴다(2026-11-12 · `Q-400`).
+    🔴 표지를 찾는 함수는 문이 쓰는 공용 하나다 — 작업공간을 찾는 사본을 만들지 않는다.
+       어댑터가 없으면 종전대로 «그 폴더의 부모» 다(`_outside_doc_system` 과 같은 물러섬).
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        marked = _h.doc_system_root(root)
+        if marked is not None:
+            return marked.parent
+    except Exception:
+        pass
+    return root.parent
+
+
 def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
               harness: str = "") -> None:
     """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 ([SDD_RM §3.2]<!--r198367223677-->).
@@ -267,7 +286,8 @@ def _run() -> tuple[int, dict]:
                     help="상한을 넘으면 exit 2 — 🔴 Stop hook 에서 답변을 되돌린다")
     ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
     ap.add_argument("--log", metavar="경로",
-                    help="측정값을 JSONL 로 누적한다 (option · 기본은 남기지 않는다)")
+                    help="측정값을 JSONL 로 누적할 경로 (option · hook 으로 불리면 안 줘도 "
+                         "표지 루트의 부모에 남긴다 · 손으로 부른 회차는 줄 때만 남긴다)")
     args = ap.parse_args()
 
     # 🔴 --transcript 가 주어지면 stdin 을 «읽지 않는다».
@@ -320,10 +340,12 @@ def _run() -> tuple[int, dict]:
 
     if args.log:
         # 🔴 통과·미통과를 가리지 않고 남긴다. harness 는 «필드» 로 가른다([SDD_RM §18.6]<!--r291712787125-->)
+        #    손으로 준 `--log` 는 그 경로가 이긴다 — 사람이 고른 자리다([SDD_RM §3.2]<!--r198367223677-->).
         write_log(args.log, m, feedback, notice, harness=_harness(payload))
-    elif payload.get("cwd"):
-        # 🔴 `--log` 도 harness 변수 없이 선다 — 작업공간은 «cwd 의 부모» 다(종전 가정 그대로).
-        write_log(str(root.parent / ".answer_metrics.jsonl"), m, feedback, notice,
+    elif payload:
+        # 🔴 hook 은 경로를 넘기지 않는다 — 검사기가 «표지 루트의 부모» 로 정한다([SDD_RM §3.2]<!--r198367223677-->).
+        #    harness 변수에 기대지 않아 harness 마다 같은 규칙 하나다.
+        write_log(str(_log_dir(root) / ".answer_metrics.jsonl"), m, feedback, notice,
                   harness=_harness(payload))
 
     if not feedback and not notice:

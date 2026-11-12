@@ -57,7 +57,9 @@ NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.n
 #    싼 선별은 위 문자열로 하고, 판정은 아래 정규식이 «줄 머리» 로 확인한다.
 NEW_DIR_LINE = re.compile(r"^\s*🔴 " + NEW_DIR_MARK, re.M)
 SKILL_MARK = "ai-vv-dev:doc-place"        # ← Skill 도구 호출
-H7_HEAD = "[H7] 폴더를 새로 만들고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
+H7_HEAD = "[H7] 폴더의 첫 문서를 두고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
+#   ↑ 🔴 «폴더를 새로 만들었다» 로 말하지 않는다 — 판정이 «첫 `.md`» 라 하위 폴더만 있던 자리도 든다
+#     (2026-11-12 · `Q-401` · [H7이행되짚기]<!--r499634772542-->). 이 문자열을 글자로 다시 적지 않는다 — 재발화 방지가 이 상수로 찾는다
 H11_HEAD = "[H11] 작업을 닫았는데 완료 등재가 없다"        # ← 우리 자신의 출력 (SR-47)
 CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
 #   ↑ 🔴 `check_docs.CLOSING_UNIT` 과 «같은 것» 이다. import 하지 않은 이유는 그 모듈이
@@ -72,7 +74,7 @@ NOTICE_RE = re.compile(r"\[doc_check\] (\S+?\.md) — 새 문서다")
 #    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
 #    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
 #    해석하면 판정이 되어 SR-28 을 넘는다. 그 자리는 «커밋 전 수동 검사» 가 맡는다.
-MAX_BYTES = 60 * 1024 * 1024        # 지나치게 큰 기록은 건너뛴다 — 세션 종료를 늦추지 않는다
+MAX_BYTES = 60 * 1024 * 1024        # 이보다 큰 기록은 뒤에서 TAIL_BYTES 만 읽는다 — 세션 종료를 늦추지 않는다
 MIN_NONDOC_EDITS = 1                # 문서 아닌 파일을 «하나라도» 고치면 발화한다
                                     # 🔴 「코드」라 부르지 않는다 — .yaml·.json 등 Source Code
                                     #    아닌 것이 섞인다([SDD_RM §3.4]<!--r656240867854--> · 작업 원칙 WP-30)
@@ -623,7 +625,7 @@ def rel_in(root: Path, path: str) -> str:
 
 
 def queue_regressions(root: Path) -> list[str]:
-    """H8 — `Project_Task` 검사가 «기준선보다 늘었나» (SR-41 · 2026-08-14).
+    """H8 — `Project_Task` 검사가 «기준선보다 늘었나» (SR-32 · 착수 동기는 SR-41 · 2026-08-14).
 
     🔴 이 검사들(`W8`·`W11`·`D5`·`D6`)은 **저장소 단위** 라 `H2` 경로에서 안 돈다.
        `Project_Task.md` 를 고쳐도 그 양식 검사는 **편집 순간에 뜨지 않고**,
@@ -711,7 +713,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
        H8(마감 규격) · H9(저장소 단위) · H11(닫힌 시점 등재).
 
     🔴 문턱이 «저마다 다르다». H3 은 문서 아닌 편집이 있어야 돌지만, H7 은 문서만 고친
-       턴에도 돌아야 한다 — 폴더 신설은 문서 작업이라 H3 의 문턱을 영영 넘지 않는다.
+       턴에도 돌아야 한다 — 폴더의 첫 문서는 문서 작업이라 H3 의 문턱을 영영 넘지 않는다.
        실제로 2026-08-08 세션이 그랬다: 문서만 고쳐 H3 은 한 번도 안 떴고,
        그 사이 환기를 건너뛴 것을 아무도 짚지 않았다. 그래서 «독립» 으로 둔다.
     """
@@ -741,14 +743,14 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             # 🔴 「시작했다」로 쓰지 않는다 — 순서를 버렸으므로 그 낱말은 이제 사실이 아니다
             say("  · 이 세션에 «앞 문서화» 가 하나도 없다 — 작업 원칙 WP-27 (1).")
 
-    # H7 — 폴더 신설 환기를 받고 skill 을 부르지 않았나 (« 세션 전체»)
+    # H7 — 폴더의 첫 문서 환기를 받고 skill 을 부르지 않았나 (« 세션 전체»)
     if transcript is not None:
         left = unfollowed_placement(transcript)
         if left:
             said = True
             head = ", ".join(left[:3]) + (" 외" if len(left) > 3 else "")
             say(f"{H7_HEAD} — {head}")
-            say("  체계 §2.1 이 «그 폴더가 있어도 되는 것인지» 를 정한다. 그 판정이 아직 없다.")
+            say("  체계 §2.1 이 «그 자리에 둬도 되는지» 를 정한다 — 새 폴더든 하위 폴더만 있던 자리든. 그 판정이 아직 없다.")
             say("  🔴 「제자리였다」로 끝나도 정상이다 — 묻는 것은 결론이 아니라 «밟았는가» 다.")
 
     # H8 — 마감 규격이 «기준선보다 늘었나» (« 세션 전체»)
@@ -767,7 +769,7 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say("     지나가면 커밋되고, 완료 아카이브는 박제라 되돌릴 수 없다.")
             say("  · 마감 절차는 `doc-work` §2 가 갖는다 — 양식·이동·상태 전환.")
     # H9 — 저장소 단위 검사가 «기준선보다 늘었나» ([SDD_RM §3.10]<!--r376157824924-->)
-    #    🔴 문턱은 «이 세션에 .md 를 고쳤나» 다. 소스 참조가 죽는 계기가 절 이동이기 때문이다.
+    #    🔴 문턱은 «이 턴에 .md 를 고쳤나» 다. 소스 참조가 죽는 계기가 절 이동이기 때문이다.
     for root in (by_root if g["docs"] else {}):
         grew_repo = repo_regressions(root)
         if grew_repo:

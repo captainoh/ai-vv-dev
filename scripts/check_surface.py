@@ -80,7 +80,7 @@ def resolve_layer(rel: str, root: Path | None = None) -> str | None:
     parts = Path(rel).as_posix().split("/")
     if len(parts) < 2 or parts[0] != "documents":
         return None
-    # 🔴 비밀 등급 폴더는 층이 없다 — 이 도구는 글을 밖 모델에 보낸다([SDD_RM §23.1]<!--r718766043922-->).
+    # 🔴 비밀 등급 폴더는 층이 없다 — 이 도구는 글을 밖 모델에 보낸다([SDD_RM §23]<!--r988001389307-->).
     #    지금은 층 표가 `secret` 을 안 받아 저절로 막히나, 표가 바뀌어도 막히게 먼저 거른다.
     if is_secret("/".join(parts[1:])):
         return None
@@ -265,7 +265,7 @@ def edited_lines(root: Path, rel: str) -> set[int]:
     return out
 
 
-# ── 대조 ([SDD_RM §3.11]<!--r286005509756--> · [ADR-0021 §2.1]<!--r825763168345-->) ─────────────────────────
+# ── 대조 ([SDD_RM §3.11.1]<!--r507957193423--> · [ADR-0021 §2.1]<!--r825763168345-->) ─────────────────────────
 BLOCK = re.compile(r"ITEM\s+(\S+)\s+JUDGE\s+(\S+)\s+LINES\s+([^\n]*)", re.S)
 HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", re.M)
 SPOT_MAX = 100         # 「바뀐 자리」 상한 — 값의 정본은 여기다 (`Q-369` · 2026-11-07)
@@ -966,7 +966,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    프롬프트가 「바뀐 자리 먼저」를 말하므로 검토자가 그쪽으로 쏠린다.
     #    증분 회차의 «최근 편집을 먼저» 가 전수에서는 «앞부분을 먼저» 로 뒤집힌다.
     # 🔴 줄 목록은 «이번 편집» 이 있으면 그 줄을 싣는다 (`Q-369` · 2026-11-07) — 물음 집합이 바뀐 첫 회차처럼
-    #    새 줄이 편집보다 많으면 파일 순서로 자를 때 앞머리만 가리킨다(`031_hook_doc.md` 614 줄).
+    #    새 줄이 편집보다 많으면 파일 순서로 자를 때 앞머리만 가리킨다([SDD_RM §3.11.1]<!--r507957193423--> «규칙이 바뀌면 전부 다시 본다»).
     #    이번 편집이 없으면 파일 순서다 — 커밋한 뒤 직접 부른 회차 · git 이 답하지 못한 회차.
     spot = []
     if not sweep:

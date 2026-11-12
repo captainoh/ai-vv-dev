@@ -21,7 +21,7 @@
 
 동작:
   --update : 현재 근거 해시를 기준선(<root>/documents/.doc_provenance.json)에 기록·갱신 · 고아 키를 걷는다
-  (기본)   : 현재 해시를 기준선과 비교 → STALE/MISSING/UNTRACKED 보고. 둘 이상 있으면 exit 1
+  (기본)   : 현재 해시를 기준선과 비교 → STALE/MISSING/UNTRACKED 보고. STALE 이나 MISSING 이 하나라도 있으면 exit 1 (UNTRACKED 만이면 0)
   --migrate-baseline : 기준선을 줄끝을 접은 값으로 옮기고 고아 키를 걷는다 — 문서 루트마다 한 번
 
   🔴 --update 를 hook 이나 CI 에 «자동으로» 걸지 않는다. 그 순간 이 층은 아무것도 못 본다

@@ -78,8 +78,8 @@ def _hooks(ws: _Workspace) -> list[tuple[str, str, dict, tuple]]:
         ("H3", "hooks/session_close_notice.py", stop, ("--mode", "stop")),
         ("H4", "hooks/session_close_notice.py",
          {**stop, "hook_event_name": "SessionEnd"}, ("--mode", "end")),
-        ("H5", "scripts/check_answer.py", stop,
-         ("--quiet", "--root", str(ws.proj), "--log", str(ws.base / ".answer_metrics.jsonl"))),
+        # 🔴 `--log` 를 넘기지 않는다 — `hooks.json` 이 더는 넘기지 않는다(2026-11-12 · Q-400 · DD-RM-03)
+        ("H5", "scripts/check_answer.py", stop, ("--quiet", "--root", str(ws.proj))),
         ("H10", "hooks/surface_check_notice.py", stop, ()),
     ]
 
@@ -127,6 +127,30 @@ class TestInsideStillSpeaks(unittest.TestCase):
 
     def test_h10_speaks_without_a_reviewer(self):
         self.assertIn("[표면]", self._speaks("H10"))
+
+
+@unittest.skipUnless(HAS_GIT, "git 이 없다")
+class TestAnswerLogPlace(unittest.TestCase):
+    """답변 기록은 «표지 루트의 부모» 에 쌓인다 — 세션 폴더의 부모가 아니다 (IT-36 · DD-RM-03 · Q-400).
+
+    🔴 저장소의 하위 폴더로 연 세션도 표지 문은 위로 올라가며 통과한다 —
+       세션 폴더의 부모를 쓰면 기록이 저장소 «안» 에 생긴다.
+    """
+
+    def test_sub_folder_session_logs_beside_the_repository(self):
+        ws = _Workspace(marked=True)
+        try:
+            sub = ws.proj / "documents"
+            tp = write_transcript(ws.base, user_turn(), {
+                "type": "assistant",
+                "message": {"content": [{"type": "text", "text": "답이다."}]}}, name="a.jsonl")
+            payload = {"hook_event_name": "Stop", "transcript_path": str(tp), "cwd": str(sub)}
+            r = ws.run("scripts/check_answer.py", payload, "--quiet", "--root", str(sub))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((ws.base / ".answer_metrics.jsonl").is_file(), "표지 루트의 부모에 없다")
+            self.assertFalse((ws.proj / ".answer_metrics.jsonl").exists(), "저장소 안에 생겼다")
+        finally:
+            ws.close()
 
 
 if __name__ == "__main__":

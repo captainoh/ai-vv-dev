@@ -84,7 +84,7 @@ tag: t119784181029
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 0 ~ 4 · 6 · 7 | 계획 · 사슬 문서 층 · 시험 계획 판정 · `sync_all` · 마감 | 이 폴더 |
-| 5 | `doc-ocd` 4.4 절 한 문장 | `Implementation/skills/doc_procedure/` 의 새 Phase — 번호는 그때 `gen_work_task_index.py --next` 로 · 그 Phase 가 이 계획서를 되가리킨다 |
+| 5 | `doc-ocd` 4.4 절 한 문장 | [doc_procedure Phase 250](../../Implementation/skills/doc_procedure/feature_task/phase_250.md)<!--r161037786860--> — 그 Phase 가 이 계획서를 되가리킨다 |
 
 - 5 층이 «고칠 것 없음» 으로 바뀌면(예: `OCD` 층 답이 그 줄을 걷지 않음) 자리가 하나가 되어 조율형이 아니다 — 그때 이 표를 걷는다.
 

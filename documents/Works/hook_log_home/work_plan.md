@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-12
-status: draft
+status: closed
 tag: t382887529695
 ---
 
@@ -11,7 +11,7 @@ tag: t382887529695
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-397` · `Q-402` · `Q-408` · 덧(떼어 낸 작업 폴더의 준비를 누가 하나 — 대기열 항목 없음) |
-| **변경 대상** | 감시 설계 [SDD_RM]<!--r249948547057--> 의 기록 자리 문장([감시범주]<!--r199595199472--> · `031_hook_doc` · `032_hook_answer` · `180_harness_port`) · 문서 도구 설계 [DD-SK-12]<!--r510474408079--> — 층마다 확정은 5 절 |
+| **변경 대상** | 닫았다(2026-11-12) — 결과는 [walkthrough](walkthrough.md)<!--r738410821912--> · 완료 690차 |
 | **진척** | [work_task.md](work_task.md)<!--r274376867304--> · 결과는 [walkthrough](walkthrough.md)<!--r738410821912--> |
 | **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 고칠 자리가 감시 층 hook(`rule_monitoring/hooks`) · 표면 검사기(`rule_monitoring/surface_checker`) · 답변 측정(`rule_monitoring/answer_checker`) · 문서 절차 skill(`skills/doc_procedure`) Feature 에 걸친다(2026-11-12 `SDD` 층에서 표면 검사기를 더했다 — `check_surface.py` 의 Feature 다) |
 | **작성** | 2026-11-12 · Claude Opus 5.5(`ai_agent_skills` 작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261112-5` · 바탕 `87755f66`) |
@@ -223,6 +223,7 @@ Phase 파일은 구현 걸음에서 연다 — 그때 이 표에 번호 · 링�
 
 ## 변경이력
 
+- **2026-11-12 (닫음)** — 닫았다 — 판은 안 올림 · `Q-409` 등록 · 완료 690차.
 - **2026-11-12** — 착수 · 측정 · 항목별 방안과 권고(Claude Opus 5.5).
   같은 날 10 절에 답을 적었다(권고대로 · 3 의 문장).
 

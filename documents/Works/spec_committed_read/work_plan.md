@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-12
-status: draft
+status: closed
 tag: t439236753753
 ---
 
@@ -10,7 +10,7 @@ tag: t439236753753
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-404]<!--r904035469098--> |
+| **대기열** | [Q-404](../../Project_Task/completed_661_690/entry_2026-11-12_q404_spec_worker_worktree.md)<!--r904035469098--> |
 | **변경 대상** | 계획 멈춤 — 사슬 층은 아직 안 열었다. 열릴 층의 추정은 6 절 |
 | **진척** | [work_task.md](work_task.md)<!--r605974614960--> · 결과는 [walkthrough](walkthrough.md)<!--r893056375369--> |
 | **성격** | **조율형**([체계 §4.8.8]<!--r135776853986-->) — 고칠 도구가 여러 Feature(감시 층 · Tag 도구 · 판 이행 · 배포)에 걸친다 |

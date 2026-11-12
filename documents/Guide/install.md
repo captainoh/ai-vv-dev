@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-11
+updated: 2026-11-12
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -208,6 +208,13 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 - **끄는 법** — 같은 스크립트에 `-Disable`(켤 때 넣은 열쇠를 지운다). 장치 전체로 켰는데 한 저장소에서만 끄려면 그 저장소의 `.claude/settings.local.json` 의 `enabledPlugins` 에 `false` 를 둔다.
 - **켜졌는지** — `python scripts/repo_plugin.py status --root <저장소>` · `check_all` 19 단계가 같은 것을 알린다(막지 않는다).
 
+**규격 저장소의 떼어 낸 작업 폴더를 준비한다**([SR-197]<!--r828456343667--> · [DD-TM-12]<!--r938986521241-->) — 규격 저장소의 작업자 AI 세션이 일할 worktree 다([DD-SK-12]<!--r510474408079-->).
+
+- **준비** — `pwsh install/prepare_spec_worktree.ps1 -Repo <규격 저장소> -Path <저장소 밖 자리> -DryRun` 으로 미리 보고, 괜찮으면 `-DryRun` 없이 돌린다.
+  자기 가지를 만들고(기본 이름 `<약자>-worker-<YYYYMMDD>` · `-Branch` 로 바꾼다) git 밖 설정 둘(`.claude/settings.local.json` · `.surface_check.json`)을 바이트 그대로 복사한다.
+  꾸러미 켜짐과 검토자 설정을 확인하고, 하나라도 없으면 **실패로 끝난다** — 그 폴더에서 일을 시작하지 않는다.
+- **지우기** — 같은 스크립트에 `-Remove`. 그 worktree 하나만 지우고 가지는 남긴다(가지 삭제는 그때마다 사람에게 묻는다). 미커밋이 있으면 git 이 거부한다.
+
 ---
 
 ## 4. 작업방식 프로필 적용 (선택)
@@ -288,6 +295,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-11-12** — §3 에 «규격 저장소의 떼어 낸 작업 폴더를 준비한다» — `prepare_spec_worktree.ps1` 의 준비 · 지우기(Claude Opus 5.5). 경위: [Q-404](../Works/spec_committed_read/work_plan.md)<!--r439236753753-->.
 
 - **2026-11-11** — §3 에 «켤 범위를 고른다» — 저장소 하나에 켜는 길(`enable_repo_plugin.ps1`)을 먼저 · 장치 전체의 결과 · 끄는 법 · 켜졌는지 보는 법(SR-193 · DD-TM-11). 경위: [Q-370](../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 

@@ -1,0 +1,212 @@
+#!/usr/bin/env python
+"""규격 저장소의 떼어 낸 작업 폴더(worktree)를 준비하고, 일을 마치면 그 폴더 하나만 지운다.
+
+설계: [DD-TM-12]<!--r938986521241--> — `documents/SDD/010_SDD_deploy/130_applicator.md`
+      [DD-SK-12]<!--r510474408079--> — `documents/SDD/030_SDD_skills.md` (그 폴더에서 일하는 규칙)
+요구: [SR-197] · [SR-44] · [SR-45] · [SR-03] · [SR-04] · [SR-07]
+
+    python scripts/spec_worktree.py prepare --repo <원래 작업 폴더> --path <자리> [--branch <이름>] [--dry-run]
+    python scripts/spec_worktree.py remove  --repo <원래 작업 폴더> --path <자리> [--dry-run]
+
+🔴 **자리는 사람이 준다** — 원래 작업 폴더 «안» 의 경로 · worktree 가 아닌 이미 있는 폴더는 거부한다.
+🔴 **git 밖 설정 둘을 바이트까지 같게 복사한다 · 고쳐 쓰지 않는다**([SR-03]) — 이미 있고 다르면 두고 알린다
+   (그 폴더의 세션이 허락을 더해 두었을 수 있다).
+🔴 **확인 걸음이 실패하면 0 이 아닌 종료다**([SR-45]) — 꾸러미가 꺼졌거나 검토자 설정이 없으면 그 폴더에서
+   표면 검토가 소리 없이 건너뛴다.
+🔴 **가지는 지우지 않는다** — 그때마다 사람에게 묻는다(작업 원칙 WP-3.11). `remove` 는 worktree 하나만 지우고,
+   미커밋이 있으면 git 이 거부한다(`--force` 를 쓰지 않는다).
+🔴 **원래 작업 폴더 · 사용자 설정은 바꾸지 않는다.** 원래 폴더로 들이기(앞으로 감기)는 작업자의 절차가 갖는다.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import repo_plugin as RP  # noqa: E402  꾸러미 켜짐 판정 — SSOT
+
+ENGINE = Path(__file__).resolve().parent.parent
+COPIED = (Path(".claude") / "settings.local.json", Path(".surface_check.json"))
+SURFACE = Path(".surface_check.json")
+NAMES = ENGINE / "skills" / "doc-coordinate" / "references" / "worker_names.md"
+_NAME_ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([a-z0-9]+)`\s*\|\s*$")
+
+
+def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+
+
+def _refuse(msg: str) -> int:
+    print(f"[worktree] 🔴 {msg}")
+    return 1
+
+
+def _same(a: Path, b: Path) -> bool:
+    return a.resolve() == b.resolve()
+
+
+def _inside(child: Path, parent: Path) -> bool:
+    c, p = child.resolve(), parent.resolve()
+    return c == p or p in c.parents
+
+
+def worktrees(repo: Path) -> dict[Path, str]:
+    """이 저장소의 worktree → 꺼낸 가지(없으면 빈 글자). 원래 작업 폴더도 든다."""
+    r = _git(repo, "worktree", "list", "--porcelain")
+    out: dict[Path, str] = {}
+    cur: Path | None = None
+    for line in r.stdout.splitlines():
+        if line.startswith("worktree "):
+            cur = Path(line[len("worktree "):]).resolve()
+            out[cur] = ""
+        elif line.startswith("branch ") and cur is not None:
+            out[cur] = line[len("branch "):].removeprefix("refs/heads/")
+    return out
+
+
+def abbr_of(repo: Path, names: Path = NAMES) -> str:
+    """저장소 약자 — 이름 꼴의 정본(`doc-coordinate` 곁 문서의 약자 표)에서 읽는다. 없으면 빈 글자."""
+    try:
+        text = names.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    for line in text.splitlines():
+        m = _NAME_ROW.match(line.strip())
+        if m and m.group(1) == repo.resolve().name:
+            return m.group(2)
+    return ""
+
+
+def default_branch(repo: Path, today: dt.date | None = None, names: Path = NAMES) -> str:
+    """작업자 AI 세션의 짧은 이름 꼴 — `<약자>-worker-<YYYYMMDD>` · 이미 있으면 `-2` · `-3` …"""
+    ab = abbr_of(repo, names)
+    if not ab:
+        return ""
+    base = f"{ab}-worker-{(today or dt.date.today()):%Y%m%d}"
+    name, n = base, 1
+    while _git(repo, "rev-parse", "--verify", "--quiet", f"refs/heads/{name}").returncode == 0:
+        n += 1
+        name = f"{base}-{n}"
+    return name
+
+
+def check(path: Path, *, user: Path | None = None, engine: Path = ENGINE) -> list[str]:
+    """확인 걸음 — 그 폴더에서 꾸러미가 켜지나 · 검토자 설정이 있나. 빈 목록이면 통과다."""
+    user = user or RP.user_settings_path()
+    bad: list[str] = []
+    try:
+        pid = RP.plugin_id(engine)
+    except (OSError, ValueError, KeyError):
+        bad.append("꾸러미 선언을 못 읽었다")
+    else:
+        on, where = RP.layered(path, pid, user)
+        if not on:
+            bad.append(f"꾸러미가 꺼져 있다 — {where + ' 층이 끈다' if where else '어느 층에도 켜짐이 없다'}")
+    cfg = RP._read_json(path / SURFACE)  # noqa: SLF001 — 같은 읽기 규칙을 쓴다
+    if not cfg or not cfg.get("cmd"):
+        bad.append(f"표면 검토자 설정(`{SURFACE}` 의 `cmd`)이 없다")
+    return bad
+
+
+def prepare(repo: Path, path: Path, *, branch: str = "", dry_run: bool = False,
+            user: Path | None = None, engine: Path = ENGINE, names: Path = NAMES) -> int:
+    repo, path = repo.resolve(), path.resolve()
+    top = _git(repo, "rev-parse", "--show-toplevel")
+    if top.returncode != 0 or not _same(Path(top.stdout.strip()), repo):
+        return _refuse(f"원래 작업 폴더가 git 저장소의 루트가 아니다: {repo}")
+    if _inside(path, repo):
+        return _refuse(f"자리가 원래 작업 폴더 안이다 — 저장소 밖에 둔다: {path}")
+    wts = worktrees(repo)
+    for src in COPIED:
+        if not (repo / src).is_file():
+            return _refuse(f"원래 작업 폴더에 `{src.as_posix()}` 이 없다 — 복사할 것이 없어 확인 걸음이 실패한다")
+
+    exists = path in wts
+    if exists:
+        branch = wts[path]
+        print(f"[worktree] 이미 이 저장소의 worktree 다 — 가지 `{branch or '(떨어진 HEAD)'}` · 만들지 않는다")
+    elif path.exists():
+        return _refuse(f"이미 있는 폴더이고 이 저장소의 worktree 가 아니다: {path}")
+    else:
+        branch = branch or default_branch(repo, names=names)
+        if not branch:
+            return _refuse("저장소 약자를 약자 표에서 못 찾았다 — `--branch` 로 가지 이름을 준다")
+        if _git(repo, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}").returncode == 0:
+            return _refuse(f"가지 `{branch}` 가 이미 있다 — 다른 이름을 준다")
+        print(f"[worktree] 만든다 — {path} · 새 가지 `{branch}`(지금 HEAD 에서)")
+
+    plans: list[tuple[Path, Path]] = []
+    for rel in COPIED:
+        src, dst = repo / rel, path / rel
+        if dst.is_file():
+            if dst.read_bytes() == src.read_bytes():
+                print(f"[worktree] `{rel.as_posix()}` — 같다 · 바꾸지 않는다")
+            else:
+                print(f"[worktree] `{rel.as_posix()}` — 원래 폴더와 다르다 · 고쳐 쓰지 않고 둔다(SR-03)")
+        else:
+            print(f"[worktree] `{rel.as_posix()}` — 바이트 그대로 복사한다")
+            plans.append((src, dst))
+
+    if dry_run:
+        print("[worktree] 미리보기 — 아무것도 쓰지 않았다")
+        return 0
+
+    if not exists:
+        r = _git(repo, "worktree", "add", "-b", branch, str(path), "HEAD")
+        if r.returncode != 0:
+            return _refuse(f"worktree 를 만들지 못했다 — {r.stderr.strip()}")
+    for src, dst in plans:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(src.read_bytes())
+
+    bad = check(path, user=user, engine=engine)
+    if bad:
+        for b in bad:
+            print(f"[worktree] 🔴 확인 실패 — {b}")
+        print("[worktree] 🔴 이 폴더에서 일을 시작하지 않는다 — 표면 검토가 소리 없이 건너뛴다(SR-45)")
+        return 1
+    print(f"[worktree] 준비됐다 — {path} · 꾸러미 켜짐 · 검토자 설정 확인")
+    return 0
+
+
+def remove(repo: Path, path: Path, *, dry_run: bool = False) -> int:
+    repo, path = repo.resolve(), path.resolve()
+    if _same(path, repo):
+        return _refuse("원래 작업 폴더는 지우지 않는다")
+    wts = worktrees(repo)
+    if path not in wts:
+        return _refuse(f"`git worktree list` 에 없는 경로다 — 지우지 않는다: {path}")
+    branch = wts[path]
+    print(f"[worktree] 지운다 — {path} · 가지 `{branch or '(떨어진 HEAD)'}` 는 남긴다(지우기는 사람에게 묻는다)")
+    if dry_run:
+        print("[worktree] 미리보기 — 아무것도 지우지 않았다")
+        return 0
+    r = _git(repo, "worktree", "remove", str(path))
+    if r.returncode != 0:
+        return _refuse(f"지우지 못했다(미커밋이 있으면 git 이 거부한다) — {r.stderr.strip()}")
+    print("[worktree] 지웠다")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="규격 저장소의 떼어 낸 작업 폴더(worktree)를 준비하고 지운다")
+    ap.add_argument("action", choices=("prepare", "remove"))
+    ap.add_argument("--repo", required=True, help="원래 작업 폴더(규격 저장소의 루트)")
+    ap.add_argument("--path", required=True, help="떼어 낸 작업 폴더의 자리 — 저장소 밖")
+    ap.add_argument("--branch", default="", help="새 가지 이름 — 없으면 `<약자>-worker-<YYYYMMDD>`")
+    ap.add_argument("--dry-run", action="store_true", help="할 것만 보이고 쓰지 않는다")
+    ap.add_argument("--user-settings", help="사용자 설정 파일 — 시험이 쓴다")
+    a = ap.parse_args(argv)
+    if a.action == "remove":
+        return remove(Path(a.repo), Path(a.path), dry_run=a.dry_run)
+    user = Path(a.user_settings) if a.user_settings else None
+    return prepare(Path(a.repo), Path(a.path), branch=a.branch, dry_run=a.dry_run, user=user)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

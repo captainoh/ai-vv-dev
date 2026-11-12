@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-11-11
+updated: 2026-11-12
 status: draft
 tag: t580529733832
-implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11]
+implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/bootstrap_profile.ps1
@@ -77,6 +77,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-11-12** — [Phase 17](feature_task/phase_17.md)<!--r943518440388--> — `DD-TM-12` 규격 저장소의 떼어 낸 작업 폴더를 준비하는 네 번째 실행 경로(`install/prepare_spec_worktree.ps1` · `scripts/spec_worktree.py`). 경위: [Q-404](../../../Works/spec_committed_read/work_plan.md)<!--r439236753753--> (Claude Opus 5.5 · 작업자 AI 세션)
 
 - **2026-11-11** — [Phase 16](feature_task/phase_16.md)<!--r771679230538--> — `DD-TM-11` 저장소마다 꾸러미를 켜는 세 번째 실행 경로(`install/enable_repo_plugin.ps1` · `scripts/repo_plugin.py`). 경위: [Q-370](../../../Works/repo_session_plugin_scope/work_plan.md)<!--r956446864673--> (Claude Opus 5.5 · 작업자 AI 세션)
 

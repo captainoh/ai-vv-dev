@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-13
 status: closed
+tag: t287811273287
 ---
 
 ## Phase 235 — 위반만 찾은 회차에도 검토자 원문을 남긴다 (2026-11-13)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [234](phase_234.md)<!--r767449092184--> · 경위: 조율형 Phase B — 묶음 [`W13` 계획서](../../../../Works/surface_answer_keep_w13/work_plan.md) 조율표 |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [234](phase_234.md)<!--r767449092184--> · 경위: 조율형 Phase B — 묶음 [`W13` 계획서](../../../../Works/surface_answer_keep_w13/work_plan.md)<!--r503756320593--> 조율표 |
 | **대기열** | `Q-421` |
 | **변경 대상** | `scripts/check_surface.py` `keep_answer`(원문 조건 · 주석) · 시험 `tests/test_surface_log_summary.py` 한 개 |
 | **상태** | 닫았다(2026-11-13) — 완료 702차 · 판 그대로 |
@@ -17,7 +18,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 묶음의 [진척](../../../../Works/surface_answer_keep_w13/work_task.md) 이 갖는다.
+조정 기록은 묶음의 [진척](../../../../Works/surface_answer_keep_w13/work_task.md)<!--r944371713268--> 이 갖는다.
 
 ### 1. 무엇이 문제였나
 

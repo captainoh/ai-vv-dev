@@ -555,7 +555,7 @@ class Doc:
         #          밀도는 비율이라 분모가 줄면 값이 오른다(Project_Task 볼드 42.4 → 64.7).
         #      (3) 🔴 «「구역」의 규격이 하나뿐이다» — project_task 만 [체계 §4.13.1]<!--r498091526149--> 이 절마다
         #          정한다. 나머지 다섯에는 구역 경계를 정한 곳이 «없다».
-        #    세는 규칙: documents/Works/append_region_exemption/count_append_exempt.py
+        #    세는 규칙: scripts/measure/count_append_exempt.py
         #    🔴 절대값이 아니라 «전후 차이» 로 잰다 — 절대값은 남의 작업으로도 움직인다.
         if self.is_new:
             return False
@@ -5469,7 +5469,7 @@ TAG_HIDDEN = re.compile(r"<!--(?:[tr]\d{12,}|surface:[^>]*)-->")
 #    🔴 이 상수는 «양방향» 이다 — `검사 D16` 은 켜고(열쇠를 요구), `gen_tags` 의
 #       `--sync-refs`·`--convert-links` 는 끈다(자동 유지에서 뺀다). 넓히기의 비용이
 #       한 축으로 계산되지 않는다. 항목이 「끄는 쪽」만 적고 있었다.
-#    세는 규칙: `documents/Works/record_table_column/count_record_tables.py`
+#    세는 규칙: `scripts/measure/count_record_tables.py`
 RECORD_ROW = re.compile(r"^\|\s*\*{0,2}(대상|변경 대상|바뀐 곳|적용 대상)\*{0,2}\s*\|")
 RECORD_HEAD = RECORD_ROW          # 옛 이름 — 부르는 곳이 남아 있다
 # 별명에 `[` 를 허용하지 않는다([체계 §5.3.1]<!--r813540782699--> · v8.106) — 바깥 대괄호를 삼킨다

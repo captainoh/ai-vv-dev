@@ -30,7 +30,7 @@ import re
 #    *"종전에는 …"* 은 대상이 바뀌어도 참이라 물을 자리가 아니다.
 #    남겨 두면 **규칙과 기계가 다른 말을 한다.**
 #    실측(2026-08-28 · 박은 자): C2 후보 **740 → 728** · 상한까지 여유 **18 → 31줄**.
-#    세는 규칙은 `documents/Works/candidate_volume_ruler/count_c2_volume.py` 가 갖는다.
+#    세는 규칙은 `scripts/measure/count_c2_volume.py` 가 갖는다.
 #    🔴 값은 부피가 아니라 «같은 말을 하는 것» 에 있다.
 # 🔴 «여전히» 를 넣었다 (2026-08-28 · `Q-160`) — 검토자가 `000_SyRS_ai_agent_skills.md` L17 을 「후보 밖」으로 짚었다.
 #    census 에서 때 부사 열여섯을 전수로 셌고 **표본을 읽어 하나만 남겼다** —
@@ -91,7 +91,7 @@ MEASURE_NUM = re.compile(r"[0-9][0-9,]*\s*(건|개|곳|줄|자|%|배|초|분|ms)
 #    🔴 상한을 올리지 «않은» 근거 — 이 항목 자신이 「후보 밖」 신호의 산물이다(여섯 번째).
 #       부피를 키우면 그 신호가 죽고, 그러면 «다음 빈자리를 찾을 길» 이 사라진다.
 #    🔴 「N 대 M」 은 «안 넣었다» — 실물이 0줄이다. 상상으로 미리 넣지 않는다.
-#    세는 규칙: `documents/Works/unitless_numeral/count_unitless.py`
+#    세는 규칙: `scripts/measure/count_unitless.py`
 #    🔴 그 계측기가 `\b` 를 «안» 쓴다 — 한글에는 낱말 경계가 서지 않아 절반만 세어진다.
 FRACTION = re.compile(r"\d+\s*/\s*\d+")
 
@@ -110,7 +110,7 @@ FRACTION = re.compile(r"\d+\s*/\s*\d+")
 #    실측(2026-09-11): C2 후보 **+22** → 9.07%(상한 10% 안) · 재현 3/4 · 오탐 0/4.
 #       놓치는 하나는 「부르는 쪽이 «둘»」 — 「쪽」은 재고가 아니다. 넓히면 상한을 넘는다.
 #    🔴 상한은 **그대로 둔다** — 올리면 「후보 밖」 신호가 죽는다(위 Q-132 주석과 같은 근거).
-#    세는 규칙: `documents/Works/unitless_numeral/count_unitless.py`
+#    세는 규칙: `scripts/measure/count_unitless.py`
 HANGUL_COUNT = re.compile(
     r"(hook|검사 코드|검사기|요구|시험|생성기|skill|단계|규칙)"
     r"\s*(?:은|는|이|가)?\s*"

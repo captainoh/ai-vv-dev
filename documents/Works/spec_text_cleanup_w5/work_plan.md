@@ -129,7 +129,7 @@ tag: t289076389237
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (실행 때 연다) | 세는 규칙 다섯을 `scripts/measure/` 로 — 같은 수를 내는지 맞댄다 | `rule_monitoring/surface_checker` |
+| [233](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_233.md)<!--r214337793143--> | 세는 규칙 다섯을 `scripts/measure/` 로 — 같은 수를 내는지 맞댄다 | `rule_monitoring/surface_checker` |
 
 **`SyRS` · `OCD` 는 열지 않는다(예측)** — 낡은 문장을 지금 규범에 맞추는 일과 자리 옮기기이고, 시스템이 «하는 일» 은 그대로다.
 마감의 [doc-work §2.0]<!--r279194350569--> 에서 다시 묻는다.

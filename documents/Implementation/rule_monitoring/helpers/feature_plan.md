@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-08-19
+updated: 2026-11-13
 status: draft
 tag: t287958951528
 implements: [DD-RM-10]
@@ -14,10 +14,10 @@ source:
 | 항목 | 내용 |
 |------|------|
 | **무엇인가** | 감시 층이 **보고만** 하는 자리 밖에서 **문서를 맞추는** 도구들 |
-| **상위** | [`SDD §helper/normalize_frontmatter`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> · [`SDD §helper/normalize_frontmatter`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> — 도구마다 갈린다([체계 §4.4]<!--r426141148480-->) |
+| **상위** | [`SDD §helper`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> |
 | **진척** | [feature_task.md](feature_task.md)<!--r250673670320--> |
 
-> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper/normalize_frontmatter`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> 다.
+> **세부 설계는 여기 두지 않는다** — 정본은 [`SDD §helper`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> 다.
 > 여기 옮겨 적으면 두 벌이 되어 갈라진다([체계 §5.3]<!--r578290112078-->).
 
 > **`implements` 와 `상위` 가 가리키는 것이 다르다** (2026-08-17).
@@ -26,8 +26,8 @@ source:
 > **두 도구가 그 규칙을 지킨다** — `normalize_frontmatter`·`relink_docs` 가 `write_bytes` 로 쓴다
 > (실사고 3회 뒤 고쳤다). 입도가 다르므로 둘을 함께 둔다([체계 §5.2.5]<!--r619387331328-->).
 
-> **이 Feature 는 요구(`SR`)를 이행하지 않는다.** 그래서 `implements:` 가 없다 —
-> 결함이 아니라 helper 의 정의다(`SDD §helper` 「검사기와 무엇으로 가르나」).
+> **이 Feature 는 요구(`SR`)를 직접 이행하지 않는다.** 그래서 `implements:` 는 설계 항목 [DD-RM-10]<!--r962239496057--> 하나뿐이다 —
+> 요구 대응이 없는 것은 결함이 아니라 helper 의 정의다(`SDD §helper` 「검사기와 무엇으로 가르나」).
 
 ---
 
@@ -74,6 +74,9 @@ source:
 > 거기서 **`01`~`12`** 가 됐다(`06`→`01` … `17`→`12`).
 > **본문은 고치지 않는다** — 기록이므로 이 줄이 대조표 노릇을 한다(작업 원칙 `WP-21`).
 > 옮긴 이유: `gen_tags` 는 **helper 가 아니다**([`SDD §helper/normalize_frontmatter`](../../../SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776-->).
+
+- **2026-11-13** — 머리글 «상위» 칸의 같은 링크 둘을 `SDD §helper` 하나로 줄이고 «도구마다 갈린다» 를 걷었다 — 둘 다 같은 파일을 가리켰다.
+  «`implements:` 가 없다» 를 frontmatter 와 맞게 «설계 항목 하나뿐이다» 로 고쳤다(`Q-393` 4 · 묶음 `W5`).
 
 - **2026-09-14** — **정규화가 회수된 `session` 키를 남기지 않는다**([Phase 06](feature_task/phase_06.md)<!--r526401009672-->).
   검사기의 허용 키와 같은 날 함께 걷었다 — 한쪽만 걷으면 서로를 되돌린다.

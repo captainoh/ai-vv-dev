@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-11-13
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
@@ -49,6 +49,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-13** — [Phase 233](feature_task/phase_233.md)<!--r214337793143--> 을 열었다 — 세는 규칙 다섯을 박제 작업 폴더에서 `scripts/measure/` 로 옮겼다(`Q-394` · 묶음 `W5`). 새 설계 항목은 없다 — `implements` 는 그대로다.
 
 - **2026-11-12 (`W4-0` 닫음)** — [Phase 232](feature_task/phase_232.md)<!--r784440014825--> 을 닫았다 — 판은 안 올림 · 완료 692차.
 

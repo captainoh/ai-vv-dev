@@ -10,7 +10,7 @@
    **한 번도 「아니오」를 내지 않았다**(실측: `Analysis/surface_c2_target.md`).
    이 저장소가 그렇게 쓰기로 정했기 때문이다 — 물음이 규약과 어긋나 있었다.
 
-세는 규칙은 `documents/Works/surface_c2_target/count_c2_target.py` 가 갖는다.
+세는 규칙은 `scripts/measure/count_c2_target.py` 가 갖는다.
 """
 
 from __future__ import annotations

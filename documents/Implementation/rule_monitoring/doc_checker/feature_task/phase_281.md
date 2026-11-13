@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-13
-status: draft
+status: closed
 tag: t153694871979
 ---
 
@@ -14,7 +14,7 @@ tag: t153694871979
 | **대기열** | `Q-392` · `Q-384` |
 | **이행** | 감시 설계 판정 절차([DD-RM-14]<!--r566646774720-->) 아래의 [DD-RM-73]<!--r429803589467--> · [DD-RM-74]<!--r607084416161--> · [DD-RM-75]<!--r499009739818--> · 설정 열쇠 [설정파일]<!--r284756006030--> 의 `skill_read_bytes` |
 | **변경 대상** | `scripts/check_docs.py`(`check_entry_maps` · `check_feature_tables` · `check_skill_size` · `Thresholds.skill_read_bytes` · 코드 등재 넷) · 새 시험 `tests/test_check_d62_d64.py` · skill `doc-verify` §3<!--r210846598718--> · `doc-sdd` 자기검사 표 · `Guide/system_internals.md` 코드 표 |
-| **상태** | 진행 중 — 구현 끝 · 판 걸음 · 마감은 묶음 `W10` 이 밟는다 |
+| **상태** | 닫았다(2026-11-13) — 완료 700차 · 판 v8.294 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261113_4` |
 
 ### 조정 기록

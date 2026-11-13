@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-13
-status: draft
+status: closed
 tag: t525235130077
 ---
 
@@ -10,7 +10,7 @@ tag: t525235130077
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-378]<!--r910556170591--> |
+| **대기열** | [Q-378](../../Project_Task/completed_691_720/entry_2026-11-13_q378_repo_session_entry.md)<!--r910556170591--> |
 | **변경 대상(예정)** | 물음 7 의 답에 따라 갈린다 — 권고안이면 `OCD` 시나리오 하나 · `SyRS` 요구 하나 · 감시 설계(`020_SDD_rule_monitoring`) 검사 항목 하나 · `check_docs.py` 새 검사 · 규격 [체계 §4.12]<!--r782348426187--> 새 절 · [체계 §2.4]<!--r531007037728--> 승격 표 · `templates.md` handoff 3 절 · skill `doc-seed` |
 | **상위** | 권고안이면 사슬을 연다(물음 7) — 상위는 새로 세울 `OCD` 시나리오 · `SyRS` 요구다 |
 | **성격** | `Works` 하나 — 권고안은 검사기 고침이 있어 실행 때 `rule_monitoring` 의 `doc_checker` Feature 에 Phase 가 선다(조율형). 자리 판정(`doc-place` · 2026-11-13): 끝나면 종료되므로 `Works/` · 작업 문서가 놓일 자리가 둘(이 폴더 · `doc_checker` Phase)이 되면 실행 때 조율표와 양방향 링크를 둔다 |
@@ -170,9 +170,13 @@ tag: t525235130077
 
 ## 8. 결과
 
-(마감 때 채운다)
+사슬 셋을 층마다 멈추며 열고 `검사 D65` · 규격 절 · 승격 표 · `doc-seed` 를 더했다 — 판 `v8.296` · 완료 [705차](../../Project_Task/completed_691_720/entry_2026-11-13_q378_repo_session_entry.md)<!--r910556170591-->.
+조율 — 검사기 몫은 [doc_checker Phase 282](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_282.md)<!--r529426810359--> 가 갖는다(조율형 · 자리 둘).
+계획과 달라진 것 · 재지 않은 것 · 남긴 것은 [walkthrough](walkthrough.md)<!--r748284230420--> 가 갖는다.
 
 ## 변경이력
+
+- **2026-11-13 (3차)** — 마감 — 8절 결과 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-13 (2차)** — 물음 여덟의 답(모두 (가))을 §4 머리에 적었다(Claude Opus 5.5).
 

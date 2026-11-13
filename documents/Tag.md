@@ -3220,7 +3220,7 @@ tag: t299259570106
 | walkthrough | `974648776067` |  |  | 수동 | [walkthrough.md](Works/gen_tags_multi_root/walkthrough.md) | (파일) | 6 |
 | walkthrough | `974993383114` |  |  | 수동 | [walkthrough.md](Works/doc_system_edition_upgrade/walkthrough.md) | (파일) | 3 |
 | walkthrough | `975642759539` |  |  | 수동 | [walkthrough.md](Works/work_closure_checks/walkthrough.md) | (파일) | 2 |
-| walkthrough | `986123312801` |  |  | 수동 | [walkthrough.md](Works/check_speed_w8/walkthrough.md) | (파일) | 1 |
+| walkthrough | `986123312801` |  |  | 수동 | [walkthrough.md](Works/check_speed_w8/walkthrough.md) | (파일) | 2 |
 | walkthrough | `988797882420` |  |  | 수동 | [walkthrough.md](Works/doc_system_refactor/walkthrough.md) | (파일) | 4 |
 | walkthrough | `995021007360` |  |  | 수동 | [walkthrough.md](Works/edition_bump_skill/walkthrough.md) | (파일) | 5 |
 | walkthrough | `995146790173` |  |  | 수동 | [walkthrough.md](Works/pilot_agent_verification/walkthrough.md) | (파일) | 6 |
@@ -3642,7 +3642,7 @@ tag: t299259570106
 | work_task | `135002986260` |  |  | 수동 | [work_task.md](Works/chain_skills_alignment/work_task.md) | (파일) | 1 |
 | work_task | `135623930439` |  |  | 수동 | [work_task.md](Works/e3_outside_root_note/work_task.md) | (파일) | 2 |
 | work_task | `137345564367` |  |  | 수동 | [work_task.md](Works/invocation_map_resync/work_task.md) | (파일) | 1 |
-| work_task | `141685104172` |  |  | 수동 | [work_task.md](Works/check_speed_w8/work_task.md) | (파일) | 1 |
+| work_task | `141685104172` |  |  | 수동 | [work_task.md](Works/check_speed_w8/work_task.md) | (파일) | 2 |
 | work_task | `147296332669` |  |  | 수동 | [work_task.md](Works/rules_first_and_ref_sync/work_task.md) | (파일) | 2 |
 | work_task | `149096786223` |  |  | 수동 | [work_task.md](Works/mapping_table_parse/work_task.md) | (파일) | 1 |
 | work_task | `155639500928` |  |  | 수동 | [work_task.md](Works/source_ref_false_positives/work_task.md) | (파일) | 3 |

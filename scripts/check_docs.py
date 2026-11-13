@@ -2486,6 +2486,7 @@ UNIVERSAL_CODES = (
     "D54",                 # 인용은 어느 문서에나 산다 — 박제·누적도 본다
     "D55",                 # 대기열 번호는 «저장소» 의 것이다 — 문서 계열과 무관하다
     "D60",                 # 출처는 «수명주기» 로 가른다 — 문서 계열로 답하지 않는다(DD-RM-66)
+    "D64",                 # `skills/<이름>/SKILL.md` 라는 «자리» 로 거른다 — 문서 계열이 아니다(DD-RM-75)
 )
 
 
@@ -2522,6 +2523,8 @@ def _code_types() -> dict:
         "D38": frozenset(),
         "D39": frozenset(),
         "D40": frozenset(),
+        "D62": frozenset(),          # 지도는 어느 종류의 진입 파일에나 선다 — D38 ~ D40 과 같다(DD-RM-73)
+        "D63": frozenset({"sdd"}),   # 표를 둔 설계에 찍고 고치는 자리도 거기다(DD-RM-74)
         "D33": frozenset({"sdd"}),  # 선언이 있는 자리에 찍는다
         # 🔴 지적은 `Traceability.md` 에 찍히나 그 표의 쓰는 법은 `doc-sdd` 가 갖는다 — `D33` 과 같은 층이다
         "D56": frozenset({"sdd"}),
@@ -5121,6 +5124,7 @@ MIN_LINES_FOR_METRIC = 20        # 이보다 짧은 문서는 밀도가 요동�
 MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 ([체계 §4.13.1]<!--r498091526149--> · 목표 200 · 1차 래칫)
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
 HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H1` (Q-227)
+MAX_SKILL_READ_BYTES = 51500     # D64 SKILL.md 한 번 읽기 상한 25,000 토큰의 바이트 어림 (Q-384 · DD-RM-75 · 추정)
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
                                  #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
                                  #      값은 그대로 300 이다 — 고친 것은 «재는 방식» 이다.
@@ -5243,6 +5247,7 @@ class Thresholds:
     # 🔴 `task_stale_days` 와 «축이 다르다» — 저쪽은 진행 중 «항목», 이쪽은 «재개 문서» 다.
     #    재는 대상이 다르므로 값이 갈려도 된다. 쓰는 쪽은 검사기가 아니라 hook 이다.
     handoff_stale_days: int = HANDOFF_STALE_DAYS    # 재개 문서의 나이 (Q-227 · [SDD_RM §5.1]<!--r284756006030-->)
+    skill_read_bytes: int = MAX_SKILL_READ_BYTES    # D64 — SKILL.md 한 번 읽기 상한의 바이트 ([SDD_RM §5.1]<!--r284756006030-->)
     # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
     origin: dict = field(default_factory=dict, compare=False, repr=False)
@@ -6585,6 +6590,107 @@ def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
                            "`entrypoint: directory` 를 적는다 (체계 §5.2) — "
                            "짝이 아니면 폴더 이름을 바꾼다"))
     return out
+
+
+def _name_in(name: str, text: str) -> bool:
+    """이름이 낱말 경계로 나오나 — `020_b` 가 `020_bb` 안에서 잡히지 않게 한다."""
+    return re.search(r"(?<![\w\-])" + re.escape(name) + r"(?![\w\-])", text) is not None
+
+
+def check_entry_maps(root: Path, docs_dir: Path) -> list[Finding]:
+    """D62 짝 폴더의 조각이 진입 파일의 지도에 없다 ([DD-RM-73]<!--r429803589467--> · SR-200 · 2026-11-13).
+
+    🔴 이름이 «나오기만» 하면 된다 — 링크만 세면 트리 글로 지도를 둔 꼴이 통째로 운다
+       (2026-11-13 실측: 따르는 저장소 하나에서 22건). 펜스 안도 센다 — 트리가 거기 있다.
+    🔴 변경이력 구역은 세지 않는다 — «더했다» 는 기록이 지도는 아니다.
+    🔴 `entrypoint: file` 폴더 진입점은 보지 않는다 — 나뉜 문서가 아니라 지도 의무가 없다
+       (넓히면 2026-11-13 실측 44건 — `D38` 이 «폴더에 진입점이 없다» 를 버린 것과 같은 자리).
+    🔴 방향은 하나다 — 지도에 있는데 조각이 없는 링크는 `E3` 가 받는다.
+    """
+    out: list[Finding] = []
+    for f in iter_docs(docs_dir):
+        if CACHE_DIR in f.parts:
+            continue
+        try:
+            doc = load(f, root)
+        except Exception:
+            continue
+        if (doc.frontmatter.get("entrypoint") or "").strip() != "directory":
+            continue
+        pair = f.parent / f.name[:-3]
+        if not pair.is_dir():
+            continue                         # 짝 폴더가 없는 것은 `D39` 다
+        text = chr(10).join(line for i, line in enumerate(doc.lines)
+                            if i > doc.fm_end and not doc.in_changelog[i])
+        for k in sorted(pair.glob("*.md")):
+            if k.is_file() and not (_name_in(k.name, text) or _name_in(k.stem, text)):
+                out.append(Finding("D62", doc.rel, 1,
+                                   f"짝 폴더의 조각이 지도에 없다 — {pair.name}/{k.name}",
+                                   "진입 파일의 파일 지도(트리 · 절 → 파일 대응표)에 그 조각 이름을 "
+                                   "적는다 (체계 §4.15 · DD-RM-73)"))
+    return out
+
+
+FEATURE_TASK_LINK = re.compile(r"\]\([^)#\s]*?Implementation/([^/)\s]+)/([^/)\s]+)/feature_task\.md\)")
+
+
+def check_feature_tables(root: Path, docs_dir: Path) -> list[Finding]:
+    """D63 설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다 ([DD-RM-74]<!--r607084416161--> · SR-201 · 2026-11-13).
+
+    🔴 표를 «두라» 는 검사가 아니다 — `feature_task.md` 를 하나도 안 가리키는 설계는 침묵한다.
+       설계가 하위 문서의 목록을 담지 않는 것이 기본이다([체계 §5.9]<!--r333758366061--> (1)).
+    🔴 Unit 은 링크 경로가 정한다 — `D31` 의 지도 표를 읽지 않는다. Unit 마다 따로 맞댄다.
+    """
+    impl = docs_dir / "Implementation"
+    if not impl.is_dir():
+        return []
+    out: list[Finding] = []
+    for f in iter_docs(docs_dir):
+        if CACHE_DIR in f.parts:
+            continue
+        try:
+            doc = load(f, root)
+        except Exception:
+            continue
+        if (doc.frontmatter.get("type") or "").strip() != "sdd":
+            continue
+        linked: dict[str, set] = {}
+        for i, line in enumerate(doc.lines):
+            if doc.in_fence[i] or doc.in_changelog[i]:
+                continue
+            for m in FEATURE_TASK_LINK.finditer(line):
+                linked.setdefault(m.group(1), set()).add(m.group(2))
+        for unit, feats in sorted(linked.items()):
+            ud = impl / unit
+            if not ud.is_dir():
+                continue
+            real = {p.parent.name for p in ud.glob("*/feature_task.md")}
+            miss = sorted(real - feats)
+            if miss:
+                out.append(Finding("D63", doc.rel, 1,
+                                   f"Feature 표에 없는 `{unit}` 의 Feature {len(miss)}종: {' · '.join(miss)}",
+                                   "그 Feature 를 표에 한 행으로 더한다 — 표를 둔 설계만 본다 (DD-RM-74)"))
+    return out
+
+
+# ── D64 `SKILL.md` 가 한 번 읽기 상한을 넘었다 ([DD-RM-75]<!--r499009739818--> · SR-202 · 2026-11-13) ──
+#   🔴 바이트로 잰다 — 검사기에 토크나이저를 들이지 않는다. 어림 토큰은 알림에만 쓴다.
+#   🔴 문서 단위다 — `run` 과 `run_one` 둘 다 부른다. hook `H2` 가 `skills/` 편집을 본다.
+SKILL_BODY = re.compile(r"^skills/[^/]+/SKILL\.md$")
+SKILL_TOKENS_PER_BYTE = 0.4849   # 알림의 어림 토큰에만 — 2026-11-07 읽기 도구 실측 0.482 ~ 0.489(추정)
+
+
+def check_skill_size(doc: Doc, th: "Thresholds") -> list[Finding]:
+    """D64 skill 본문이 상한(`skill_read_bytes`)을 넘었다 — 곁 문서 · 다른 문서는 보지 않는다."""
+    if not SKILL_BODY.match(doc.rel):
+        return []
+    n = doc.path.stat().st_size
+    if n <= th.skill_read_bytes:
+        return []
+    return [Finding("D64", doc.rel, 1,
+                    f"SKILL.md 가 한 번 읽기 상한을 넘었다 — {n:,} 바이트"
+                    f"(어림 {int(n * SKILL_TOKENS_PER_BYTE):,} 토큰) · 상한 {th.skill_read_bytes:,}",
+                    "어떤 때에만 쓰는 절을 references/ 로 뗀다 (DD-RM-75 · doc-split)")]
 
 
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
@@ -8619,6 +8725,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_req_table_form(doc)
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
+    out += check_skill_size(doc, th)        # D64 — 편집 순간과 일괄 검사가 같은 답 (DD-RM-75)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
     # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
@@ -8681,6 +8788,7 @@ def _run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_req_table_form(doc)
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
+        findings += check_skill_size(doc, th)
         findings += check_references(doc, root)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
@@ -8709,6 +8817,8 @@ def _run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_closed_queue_rows(root, docs_dir)
     findings += check_unit_design(root, docs_dir)
     findings += check_entrypoint_integrity(root, docs_dir)
+    findings += check_entry_maps(root, docs_dir)          # D62 (DD-RM-73)
+    findings += check_feature_tables(root, docs_dir)      # D63 (DD-RM-74)
     findings += check_version_entries(root, docs_dir)
     findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
     findings += check_secret_policy(root, docs_dir)
@@ -8818,7 +8928,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8886,6 +8996,9 @@ CODE_DESC = {
     "D59": "«커밋 안 함» 등급 폴더가 무시 규칙 밖이다",
     "D60": "살아 있는 문서가 박제 지도의 절을 닻으로 가리킨다",
     "D61": "시험 항목 표의 요구가 머리글 verifies 에 없다",
+    "D62": "짝 폴더의 조각이 진입 파일의 지도에 없다",
+    "D63": "설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다",
+    "D64": "SKILL.md 가 한 번 읽기 상한을 넘었다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -9027,6 +9140,9 @@ STATE_CODES = frozenset({"D46"})
 CODE_SINCE: dict[str, str] = {
     "D60": "v8.287",       # 박제 지도를 가리키는 살아 있는 참조 ([DD-RM-66]<!--r290967559566-->)
     "D61": "v8.290",       # 시험 항목 표의 요구가 머리글 verifies 에 없다 ([DD-RM-71]<!--r407229113227-->)
+    "D62": "v8.294",       # 짝 폴더의 조각이 진입 파일의 지도에 없다 ([DD-RM-73]<!--r429803589467-->)
+    "D63": "v8.294",       # 설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다 ([DD-RM-74]<!--r607084416161-->)
+    "D64": "v8.294",       # SKILL.md 가 한 번 읽기 상한을 넘었다 ([DD-RM-75]<!--r499009739818-->)
 }
 HELD_MARK = "[판 거름]"
 

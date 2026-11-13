@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 떼어 낸 작업 폴더의 작업 원칙 실측을 닫는다(`Q-413` · `Q-414`) | 실행 단계 — 계획 승인 · 설계 · 시험 계획 차례 | [진척](Works/worktree_principles_followup/work_task.md)<!--r314846918067--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

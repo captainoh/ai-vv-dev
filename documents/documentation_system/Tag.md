@@ -682,7 +682,7 @@ tag: t185390181258
 | Q-409 | `845378228489` | Q-409 |  | 수동 | [entry_2026-11-12_w3_rm_chain_cleanup.md](../Project_Task/completed_691_720/entry_2026-11-12_w3_rm_chain_cleanup.md) | 691차 · 2026-11-12 — 감시 층 개편의 사슬 뒷… | 1 |
 | Q-410 | `226333674617` | Q-410 |  | 수동 | [entry_2026-11-12_w4_checker_alignment.md](../Project_Task/completed_691_720/entry_2026-11-12_w4_checker_alignment.md) | (파일) | 3 |
 | Q-411 | `278462315697` | Q-411 |  | 수동 | [entry_2026-11-12_w4_0_surface_direct_cmd.md](../Project_Task/completed_691_720/entry_2026-11-12_w4_0_surface_direct_cmd.md) | (파일) | 3 |
-| Q-412 | `202159255709` | Q-412 |  | 수동 | [entry_2026-11-13_q412_worktree_principles.md](../Project_Task/completed_691_720/entry_2026-11-13_q412_worktree_principles.md) | (파일) | 12 |
+| Q-412 | `202159255709` | Q-412 |  | 수동 | [entry_2026-11-13_q412_worktree_principles.md](../Project_Task/completed_691_720/entry_2026-11-13_q412_worktree_principles.md) | (파일) | 13 |
 | Q-413 | `609851980719` | Q-413 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 10 |
 | Q-414 | `814957271982` | Q-414 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 8 |
 | Q-415 | `675598314084` | Q-415 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
@@ -1926,7 +1926,7 @@ tag: t185390181258
 | entry_2026-11-08_coordinate_trap_turn_notice | `673327706067` |  |  | 수동 | [entry_2026-11-08_coordinate_trap_turn_notice.md](../Project_Task/completed_661_690/entry_2026-11-08_coordinate_trap_turn_notice.md) | (파일) | 1 |
 | entry_2026-11-08_coordinator_session_names | `429267722073` |  |  | 수동 | [entry_2026-11-08_coordinator_session_names.md](../Project_Task/completed_661_690/entry_2026-11-08_coordinator_session_names.md) | (파일) | 1 |
 | entry_2026-11-13_w5_spec_text_cleanup | `175593750560` |  |  | 수동 | [entry_2026-11-13_w5_spec_text_cleanup.md](../Project_Task/completed_691_720/entry_2026-11-13_w5_spec_text_cleanup.md) | (파일) | 3 |
-| entry_2026-11-13_w8_check_speed | `940582703108` |  |  | 수동 | [entry_2026-11-13_w8_check_speed.md](../Project_Task/completed_691_720/entry_2026-11-13_w8_check_speed.md) | (파일) | 4 |
+| entry_2026-11-13_w8_check_speed | `940582703108` |  |  | 수동 | [entry_2026-11-13_w8_check_speed.md](../Project_Task/completed_691_720/entry_2026-11-13_w8_check_speed.md) | (파일) | 5 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 10 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -3204,6 +3204,7 @@ tag: t185390181258
 | walkthrough | `934678701839` |  |  | 수동 | [walkthrough.md](../Works/foldered_doc_spec/walkthrough.md) | (파일) | 8 |
 | walkthrough | `935111442651` |  |  | 수동 | [walkthrough.md](../Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 4 |
 | walkthrough | `936186881824` |  |  | 수동 | [walkthrough.md](../Works/check_parallelism/walkthrough.md) | (파일) | 6 |
+| walkthrough | `939975754516` |  |  | 수동 | [walkthrough.md](../Works/worktree_principles_followup/walkthrough.md) | (파일) | 2 |
 | walkthrough | `949890548543` |  |  | 수동 | [walkthrough.md](../Works/chain_doc_scope/walkthrough.md) | (파일) | 7 |
 | walkthrough | `950149107789` |  |  | 수동 | [walkthrough.md](../Works/declaration_kind_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `952925789406` |  |  | 수동 | [walkthrough.md](../Works/absence_declaration_spec/walkthrough.md) | (파일) | 5 |
@@ -3315,6 +3316,7 @@ tag: t185390181258
 | work_plan | `269553403061` |  |  | 수동 | [work_plan.md](../Works/multi_session_coordination/work_plan.md) | (파일) | 13 |
 | work_plan | `272078336211` |  |  | 수동 | [work_plan.md](../Works/surface_settled_sections/work_plan.md) | (파일) | 0 |
 | work_plan | `272097034433` |  |  | 수동 | [work_plan.md](../Works/checker_alignment/work_plan.md) | (파일) | 12 |
+| work_plan | `273023374227` |  |  | 수동 | [work_plan.md](../Works/worktree_principles_followup/work_plan.md) | (파일) | 0 |
 | work_plan | `273973139951` |  |  | 수동 | [work_plan.md](../Works/marker_rollout/work_plan.md) | (파일) | 3 |
 | work_plan | `275516188351` |  |  | 수동 | [work_plan.md](../Works/scoring_sheet_rebase/work_plan.md) | (파일) | 0 |
 | work_plan | `285905532139` |  |  | 수동 | [work_plan.md](../Works/question_check_overlap/work_plan.md) | (파일) | 0 |
@@ -3715,6 +3717,7 @@ tag: t185390181258
 | work_task | `308020834862` |  |  | 수동 | [work_task.md](../Works/spec_repo_sdd_normative/work_task.md) | (파일) | 7 |
 | work_task | `312564280266` |  |  | 수동 | [work_task.md](../Works/alias_target_mismatch/work_task.md) | (파일) | 2 |
 | work_task | `312617203084` |  |  | 수동 | [work_task.md](../Works/codex_hook_port/work_task.md) | (파일) | 7 |
+| work_task | `314846918067` |  |  | 수동 | [work_task.md](../Works/worktree_principles_followup/work_task.md) | (파일) | 2 |
 | work_task | `316175510814` |  |  | 수동 | [work_task.md](../Works/doc_system_requirement/work_task.md) | (파일) | 2 |
 | work_task | `317538346207` |  |  | 수동 | [work_task.md](../Works/narrow_start_spec/work_task.md) | (파일) | 2 |
 | work_task | `318820485411` |  |  | 수동 | [work_task.md](../Works/tag_id_index/work_task.md) | (파일) | 2 |

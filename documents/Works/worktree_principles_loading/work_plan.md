@@ -113,6 +113,12 @@ Claude · Antigravity 쪽의 [SR-09]<!--r950549017240--> 는 «로드 파일들�
 **`bootstrap_profile.ps1` 은 고치지 않는다(예측)** — 작업공간 파일을 쓰는 쪽이 사본까지 챙기면 두 경로가 같은 파일을 쓴다. 낡음은 준비 경로가 맡는다.
 **배포(`sync_all`) 는 닿지 않는다** — 바뀌는 것은 `scripts/` · `install/` 의 저장소 안 도구다.
 
+**조율표**(2026-11-13 · Phase 를 열 때 더했다)
+
+| Phase | 무엇 | 자리 |
+|---|---|---|
+| [profile_bootstrap Phase 19](../../Implementation/deploy/profile_bootstrap/feature_task/phase_19.md)<!--r668584535558--> | 작업 원칙의 git 밖 사본 셋 — 시험 먼저 | `deploy/profile_bootstrap` |
+
 ## 7. 판 올림 예측
 
 **예측: 안 올린다.** 문서 규격(`documentation_system/`) · 검사기의 판정이 그대로다 —

@@ -3,7 +3,7 @@
 
 설계: [DD-TM-12]<!--r938986521241--> — `documents/SDD/010_SDD_deploy/130_applicator.md`
       [DD-SK-12]<!--r510474408079--> — `documents/SDD/030_SDD_skills.md` (그 폴더에서 일하는 규칙)
-요구: [SR-197] · [SR-44] · [SR-45] · [SR-03] · [SR-04] · [SR-07]
+요구: [SR-197] · [SR-44] · [SR-45] · [SR-03] · [SR-04] · [SR-07] · [SR-199]
 
     python scripts/spec_worktree.py prepare --repo <원래 작업 폴더> --path <자리> [--branch <이름>] [--dry-run]
     python scripts/spec_worktree.py remove  --repo <원래 작업 폴더> --path <자리> [--dry-run]
@@ -19,6 +19,8 @@
 🔴 **가지는 지우지 않는다** — 그때마다 사람에게 묻는다(작업 원칙 WP-3.11). `remove` 는 worktree 하나만 지우고,
    `--force` 를 쓰지 않는다 · 실패하면 git 이 낸 까닭을 그대로 보이고, 등록만 지워지고 폴더가 남았으면
    그 사실을 따로 알린다(`Q-407` — 다른 세션이 그 폴더를 쓰고 있을 수 있다).
+🔴 **작업 원칙의 git 밖 사본 셋을 놓는다**([SR-199] · `Q-412`) — 작업공간 `CLAUDE.md` · `GEMINI.md` 는 떼어 낸 폴더의 부모에,
+   원래 폴더의 `AGENTS.md` 는 떼어 낸 폴더 안에. 다르면 새로 쓰고 알린다 · 원본이 없으면 알리고 지나간다 · `remove` 는 부모 사본을 남긴다.
 🔴 **원래 작업 폴더 · 사용자 설정은 바꾸지 않는다.** 원래 폴더로 들이기(앞으로 감기)는 작업자의 절차가 갖는다.
 """
 from __future__ import annotations
@@ -38,6 +40,9 @@ COPIED = (Path(".claude") / "settings.local.json", Path(".surface_check.json"))
 SURFACE = Path(".surface_check.json")
 OPTIONAL = (Path("documents") / "Tag_external.md",)   # 있을 때만 복사 — 없어도 실패가 아니다(`Q-373`)
 WORKTREES_DIR = "0.spec_worktrees"                    # 기본 자리의 폴더 이름 — 2026-11-12 사용자 결정
+# 작업 원칙의 git 밖 사본(`Q-412` · SR-199) — 원본과 다르면 새로 쓴다 · 원본이 없으면 알리고 지나간다
+PRINCIPLES_TO_PARENT = (Path("CLAUDE.md"), Path("GEMINI.md"))   # 작업공간 → 떼어 낸 폴더의 «부모»
+PRINCIPLES_INSIDE = (Path("AGENTS.md"),)                         # 원래 폴더 → 떼어 낸 폴더 «안»
 NAMES = ENGINE / "skills" / "doc-coordinate" / "references" / "worker_names.md"
 _NAME_ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([a-z0-9]+)`\s*\|\s*$")
 
@@ -119,6 +124,31 @@ def check(path: Path, *, user: Path | None = None, engine: Path = ENGINE) -> lis
     return bad
 
 
+def principle_copies(repo: Path, path: Path) -> list[tuple[Path, Path]]:
+    """작업 원칙의 git 밖 사본 — 쓸 (원본, 자리) 목록을 돌려주고 판정을 한 줄씩 알린다.
+
+    떼어 낸 폴더는 작업공간 밖이라 CLI 가 지침을 찾는 자리(세션을 연 폴더와 그 조상 · 저장소 루트)에
+    작업 원칙이 없다(`Q-412`). 사본은 적용기가 주입한 파일의 거울이라 다르면 새로 쓴다 — 사람의 설정을
+    담은 `COPIED` 와 다르다. 원본이 없으면 알리고 지나간다 — 확인 걸음의 대상이 아니다.
+    🔴 준비할 때만 맞춘다 — 그 사이 작업공간 파일이 바뀌면 다음 준비 전까지는 알지 못한다.
+    """
+    pairs = [(repo.parent / rel, path.parent / rel) for rel in PRINCIPLES_TO_PARENT]
+    pairs += [(repo / rel, path / rel) for rel in PRINCIPLES_INSIDE]
+    out: list[tuple[Path, Path]] = []
+    for src, dst in pairs:
+        if not src.is_file():
+            print(f"[worktree] 작업 원칙 `{src.name}` — 원본이 없다({src.parent}) · 놓지 않는다(실패가 아니다)")
+        elif not dst.is_file():
+            print(f"[worktree] 작업 원칙 `{src.name}` — 바이트 그대로 놓는다: {dst}")
+            out.append((src, dst))
+        elif dst.read_bytes() == src.read_bytes():
+            print(f"[worktree] 작업 원칙 `{src.name}` — 같다 · 바꾸지 않는다")
+        else:
+            print(f"[worktree] 작업 원칙 `{src.name}` — 원본과 다르다 · 새로 쓴다: {dst}")
+            out.append((src, dst))
+    return out
+
+
 def default_path(repo: Path, branch: str) -> Path:
     """기본 자리 — `<작업공간의 부모>/0.spec_worktrees/<가지 이름>` (작업공간 = 원래 폴더의 부모)."""
     return repo.resolve().parent.parent / WORKTREES_DIR / branch
@@ -183,6 +213,8 @@ def prepare(repo: Path, path: Path | None = None, *, branch: str = "", dry_run: 
             print(f"[worktree] `{rel.as_posix()}` — 바이트 그대로 복사한다")
             plans.append((src, dst))
 
+    principles = principle_copies(repo, path)
+
     if dry_run:
         print("[worktree] 미리보기 — 아무것도 쓰지 않았다")
         return 0
@@ -191,7 +223,7 @@ def prepare(repo: Path, path: Path | None = None, *, branch: str = "", dry_run: 
         r = _git(repo, "worktree", "add", "-b", branch, str(path), "HEAD")
         if r.returncode != 0:
             return _refuse(f"worktree 를 만들지 못했다 — {r.stderr.strip()}")
-    for src, dst in plans:
+    for src, dst in plans + principles:
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
 

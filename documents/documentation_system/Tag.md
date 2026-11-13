@@ -364,7 +364,7 @@ tag: t185390181258
 | DD-SK-09 | `451184201345` | DD-SK-09 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.5.8 조정자 AI 세션의 작업 폴더 ( · DD-SK-… | 24 |
 | DD-SK-10 | `247360954822` | DD-SK-10 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.5.9 막힌 작업자 AI 세션 알아보기 ( · DD-SK… | 10 |
 | DD-SK-11 | `341076145645` | DD-SK-11 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.5.10 표면 검토를 누가 맡나 — 그 저장소에 꾸러미가… | 14 |
-| DD-SK-12 | `510474408079` | DD-SK-12 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( … | 22 |
+| DD-SK-12 | `510474408079` | DD-SK-12 |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( … | 23 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 16 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13. 프로필 «적용기» 아키텍처 — 두 번째 실행 경로 (… | 16 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 8 |
@@ -376,7 +376,7 @@ tag: t185390181258
 | DD-TM-09 | `476096065390` | DD-TM-09 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.9 출력에만 남기지 않는다 — 보낸 기록 · 규칙 사본… | 21 |
 | DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 21 |
 | DD-TM-11 | `106299657131` | DD-TM-11 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.8 저장소마다 꾸러미를 켠다 — 세 번째 실행 경로 (… | 14 |
-| DD-TM-12 | `938986521241` | DD-TM-12 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.9 규격 저장소의 떼어 낸 작업 폴더를 준비한다 — 네… | 16 |
+| DD-TM-12 | `938986521241` | DD-TM-12 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.9 규격 저장소의 떼어 낸 작업 폴더를 준비한다 — 네… | 17 |
 | DD-TT-01 | `725539448784` | DD-TT-01 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 1. 자료구조 — 사전 하나와 색인 하나 (DD-TT-01) | 6 |
 | DD-TT-02 | `153229120598` | DD-TT-02 |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | 2. 처리 파이프라인 — 읽고 · 맞추고 · 쓴다 (DD-T… | 21 |
 | DD-TT-03 | `660463774686` | DD-TT-03 |  | 수동 | [030_scope_modes.md](../SDD/050_SDD_tag_tool/030_scope_modes.md) | 3. 대상과 제외 — 어디를 훑고 어디를 건너뛰나 (DD-T… | 6 |
@@ -899,7 +899,7 @@ tag: t185390181258
 | SR-196 | `448373063024` | SR-196 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-196 · AI 세션이 표준 입력으로 python 에 … | 22 |
 | SR-197 | `828456343667` | SR-197 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-197 · 규격 저장소의 작업이 따르는 저장소의 생성기… | 21 |
 | SR-198 | `550141757537` | SR-198 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-198 · 시험 계획의 항목 표가 받는 요구가 머리글 … | 10 |
-| SR-199 | `672352014415` | SR-199 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-199 · 떼어 낸 작업 폴더의 세션도 원래 작업 폴더… | 14 |
+| SR-199 | `672352014415` | SR-199 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-199 · 떼어 낸 작업 폴더의 세션도 원래 작업 폴더… | 16 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
@@ -1934,7 +1934,7 @@ tag: t185390181258
 | feature_plan | `395295832341` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/regression_tests/feature_plan.md) | (파일) | 5 |
 | feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](../Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 22 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 6 |
-| feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 13 |
+| feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 14 |
 | feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 67 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 9 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 5 |
@@ -1972,7 +1972,7 @@ tag: t185390181258
 | install §1 | `614660224842` | install |  | 자동 | [install.md](../Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 5 |
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](../Guide/install.md) | 1.3 PowerShell 버전 주의 | 1 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](../Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 1 |
-| install §3 | `927160511843` | install |  | 자동 | [install.md](../Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 17 |
+| install §3 | `927160511843` | install |  | 자동 | [install.md](../Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 20 |
 | install §4.2 | `434246425512` | install |  | 자동 | [install.md](../Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 3 |
 | interfaces_2026-11-06 | `178715765211` |  |  | 수동 | [interfaces_2026-11-06.md](../Analysis/code_map/040_documentation_system/interfaces_2026-11-06.md) | (파일) | 1 |
 | interfaces_2026-11-06 | `304801288591` |  |  | 수동 | [interfaces_2026-11-06.md](../Analysis/code_map/050_tag_tool/interfaces_2026-11-06.md) | (파일) | 2 |
@@ -2330,7 +2330,7 @@ tag: t185390181258
 | phase_179 | `452703887078` |  |  | 수동 | [phase_179.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_179.md) | (파일) | 6 |
 | phase_179 | `835006645050` |  |  | 수동 | [phase_179.md](../Implementation/skills/doc_procedure/feature_task/phase_179.md) | (파일) | 2 |
 | phase_17_screen_label | `432134893698` |  |  | 수동 | [phase_17_screen_label.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_17_screen_label.md) | (파일) | 2 |
-| phase_18 | `485377822639` |  |  | 수동 | [phase_18.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_18.md) | (파일) | 3 |
+| phase_18 | `485377822639` |  |  | 수동 | [phase_18.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_18.md) | (파일) | 4 |
 | phase_18 | `660720307950` |  |  | 수동 | [phase_18.md](../Implementation/tag_tool/gen_tags/feature_task/phase_18.md) | (파일) | 3 |
 | phase_180 | `469879916833` |  |  | 수동 | [phase_180.md](../Implementation/documentation_system/doc_rules/feature_task/phase_180.md) | (파일) | 6 |
 | phase_180 | `692319533087` |  |  | 수동 | [phase_180.md](../Implementation/skills/doc_procedure/feature_task/phase_180.md) | (파일) | 2 |
@@ -2364,6 +2364,7 @@ tag: t185390181258
 | phase_189 | `929239144855` |  |  | 수동 | [phase_189.md](../Implementation/skills/doc_procedure/feature_task/phase_189.md) | (파일) | 4 |
 | phase_18_c2_question | `333382572703` |  |  | 수동 | [phase_18_c2_question.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_18_c2_question.md) | (파일) | 3 |
 | phase_19 | `666835438597` |  |  | 수동 | [phase_19.md](../Implementation/rule_monitoring/hooks/feature_task/phase_19.md) | (파일) | 2 |
+| phase_19 | `668584535558` |  |  | 수동 | [phase_19.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_19.md) | (파일) | 4 |
 | phase_19 | `811432933846` |  |  | 수동 | [phase_19.md](../Implementation/tag_tool/gen_tags/feature_task/phase_19.md) | (파일) | 5 |
 | phase_190 | `324421767317` |  |  | 수동 | [phase_190.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_190.md) | (파일) | 3 |
 | phase_190 | `382405135339` |  |  | 수동 | [phase_190.md](../Implementation/documentation_system/doc_rules/feature_task/phase_190.md) | (파일) | 4 |
@@ -3494,7 +3495,7 @@ tag: t185390181258
 | work_plan | `719701584173` |  |  | 수동 | [work_plan.md](../Works/ai_session_terms/work_plan.md) | (파일) | 16 |
 | work_plan | `721613735486` |  |  | 수동 | [work_plan.md](../Works/config_spec_alignment/work_plan.md) | (파일) | 7 |
 | work_plan | `721810943940` |  |  | 수동 | [work_plan.md](../Works/typed_manifest_changelog_split/work_plan.md) | (파일) | 2 |
-| work_plan | `724457907688` |  |  | 수동 | [work_plan.md](../Works/worktree_principles_loading/work_plan.md) | (파일) | 4 |
+| work_plan | `724457907688` |  |  | 수동 | [work_plan.md](../Works/worktree_principles_loading/work_plan.md) | (파일) | 6 |
 | work_plan | `724553390691` |  |  | 수동 | [work_plan.md](../Works/staleness_backlog_sweep/work_plan.md) | (파일) | 0 |
 | work_plan | `728214094819` |  |  | 수동 | [work_plan.md](../Works/output_style_tool_recall/work_plan.md) | (파일) | 2 |
 | work_plan | `731681303802` |  |  | 수동 | [work_plan.md](../Works/subtree_split_fallback/work_plan.md) | (파일) | 4 |
@@ -3896,7 +3897,7 @@ tag: t185390181258
 | work_task | `747775987945` |  |  | 수동 | [work_task.md](../Works/source_ref_keys/work_task.md) | (파일) | 2 |
 | work_task | `748453924100` |  |  | 수동 | [work_task.md](../Works/status_impl_retire/work_task.md) | (파일) | 1 |
 | work_task | `749919907727` |  |  | 수동 | [work_task.md](../Works/output_style_tool_recall/work_task.md) | (파일) | 0 |
-| work_task | `751971315981` |  |  | 수동 | [work_task.md](../Works/worktree_principles_loading/work_task.md) | (파일) | 2 |
+| work_task | `751971315981` |  |  | 수동 | [work_task.md](../Works/worktree_principles_loading/work_task.md) | (파일) | 3 |
 | work_task | `752824551674` |  |  | 수동 | [work_task.md](../Works/doc_system_split/work_task.md) | (파일) | 2 |
 | work_task | `761455471639` |  |  | 수동 | [work_task.md](../Works/tag_notation_by_position/work_task.md) | (파일) | 3 |
 | work_task | `764064246879` |  |  | 수동 | [work_task.md](../Works/header_row_impl_family/work_task.md) | (파일) | 2 |

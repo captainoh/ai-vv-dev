@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -214,8 +214,10 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
   `-Path` 를 안 주면 자리는 `<작업공간의 부모>/0.spec_worktrees/<가지 이름>` 이다(작업공간 = 규격 저장소의 부모). 작업공간 «안» 의 자리는 거부한다 — 따르는 저장소가 형제 저장소로 센다.
   자기 가지를 만들고(기본 이름 `<약자>-worker-<YYYYMMDD>` · `-Branch` 로 바꾼다) git 밖 설정 둘(`.claude/settings.local.json` · `.surface_check.json`)을 바이트 그대로 복사한다.
   밖 캐시(`documents/Tag_external.md`)는 원래 폴더에 있으면 함께 복사한다 — 없어도 실패가 아니다.
+  작업 원칙의 사본 셋도 놓는다([SR-199]<!--r672352014415-->) — 작업공간 `CLAUDE.md` · `GEMINI.md` 는 떼어 낸 폴더의 부모(`0.spec_worktrees/`)에, 원래 폴더의 `AGENTS.md` 는 떼어 낸 폴더 안에. 다르면 새로 쓰고, 원본이 없으면 알리고 지나간다.
+  사본은 준비할 때만 맞춘다 — 그 사이 작업공간 원칙을 고쳤으면 준비를 다시 돌린다(멱등이라 사본만 바뀐다).
   꾸러미 켜짐과 검토자 설정을 확인하고, 하나라도 없으면 **실패로 끝난다** — 그 폴더에서 일을 시작하지 않는다.
-- **지우기** — 같은 스크립트에 `-Remove -Path <그 자리>`. 그 worktree 하나만 지우고 가지는 남긴다(가지 삭제는 그때마다 사람에게 묻는다). 실패하면 git 이 낸 까닭을 그대로 보이고, 등록만 지워지고 폴더가 남았으면 그렇다고 알린다(다른 세션이 그 폴더를 쓰고 있을 수 있다).
+- **지우기** — 같은 스크립트에 `-Remove -Path <그 자리>`. 그 worktree 하나만 지우고 가지와 부모의 작업 원칙 사본은 남긴다(가지 삭제는 그때마다 사람에게 묻는다). 실패하면 git 이 낸 까닭을 그대로 보이고, 등록만 지워지고 폴더가 남았으면 그렇다고 알린다(다른 세션이 그 폴더를 쓰고 있을 수 있다).
 
 ---
 
@@ -297,6 +299,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-11-13** — §3 떼어 낸 작업 폴더 — 작업 원칙의 사본 셋(부모의 `CLAUDE.md` · `GEMINI.md` · 폴더 안 `AGENTS.md`) · 준비할 때만 맞춘다 · 지우기는 부모 사본을 남긴다(Claude Opus 5.5). 경위: [Q-412 계획서](../Works/worktree_principles_loading/work_plan.md)<!--r724457907688-->.
 
 - **2026-11-12 (2차)** — §3 떼어 낸 작업 폴더 — `-Path` 를 안 주면 `<작업공간의 부모>/0.spec_worktrees/<가지 이름>` · 작업공간 안 거부 · 밖 캐시 복사 · 지우기 실패 글(Claude Opus 5.5). 경위: [W1 계획서](../Works/worktree_first_snags/work_plan.md)<!--r843744718730-->.
 

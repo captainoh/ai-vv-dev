@@ -234,5 +234,78 @@ class TestPlacementW1(_Base):
         self.assertFalse((self.wt / "documents" / "Tag_external.md").exists())
 
 
+class TestPrinciplesCopies(_Base):
+    """`Q-412` — 작업 원칙의 git 밖 사본 셋([DD-TM-12]<!--r938986521241--> · [SR-199]<!--r672352014415-->).
+
+    작업공간 `CLAUDE.md` · `GEMINI.md` → 떼어 낸 폴더의 «부모» · 원래 폴더 `AGENTS.md` → 떼어 낸 폴더 «안».
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.ws = self.repo.parent
+        (self.ws / "CLAUDE.md").write_bytes("<!-- >>> ai_agent_skills profile >>> -->\n원칙\r\n".encode("utf-8"))
+        (self.ws / "GEMINI.md").write_bytes("<!-- >>> ai_agent_skills profile >>> -->\n원칙 G\n".encode("utf-8"))
+        # 적용기가 하듯 — `AGENTS.md` 는 git 밖(`.git/info/exclude`)이다
+        with (self.repo / ".git" / "info" / "exclude").open("a", encoding="utf-8") as f:
+            f.write("/AGENTS.md\n")
+        (self.repo / "AGENTS.md").write_bytes("<!-- >>> ai_agent_skills profile >>> -->\n원칙 A\n".encode("utf-8"))
+
+    def _pairs(self):
+        return [(self.ws / "CLAUDE.md", self.wt.parent / "CLAUDE.md"),
+                (self.ws / "GEMINI.md", self.wt.parent / "GEMINI.md"),
+                (self.repo / "AGENTS.md", self.wt / "AGENTS.md")]
+
+    def test_three_copies_placed_byte_for_byte(self):
+        rc, out = self.prepare(branch="b1")
+        self.assertEqual(rc, 0, out)
+        for src, dst in self._pairs():
+            self.assertEqual(dst.read_bytes(), src.read_bytes(), dst)
+        # 떼어 낸 폴더에 새 미추적이 없다 — `AGENTS.md` 는 공용 exclude 가 무시한다
+        self.assertEqual(_git(self.wt, "status", "--porcelain"), "")
+        self.assertEqual(_git(self.repo, "status", "--porcelain"), "")
+
+    def test_dry_run_places_no_copies(self):
+        rc, out = self.prepare(branch="b1", dry_run=True)
+        self.assertEqual(rc, 0, out)
+        for _, dst in self._pairs():
+            self.assertFalse(dst.exists(), dst)
+
+    def test_differing_copy_is_rewritten_and_reported(self):
+        self.assertEqual(self.prepare(branch="b1")[0], 0)
+        (self.wt.parent / "CLAUDE.md").write_bytes(b"old principles\n")
+        (self.wt / "AGENTS.md").write_bytes(b"old agents\n")
+        rc, out = self.prepare()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("새로 쓴다", out)
+        for src, dst in self._pairs():
+            self.assertEqual(dst.read_bytes(), src.read_bytes(), dst)
+
+    def test_rerun_with_same_copies_changes_nothing(self):
+        self.assertEqual(self.prepare(branch="b1")[0], 0)
+        stamps = {dst: dst.stat().st_mtime_ns for _, dst in self._pairs()}
+        rc, out = self.prepare()
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("새로 쓴다", out)
+        self.assertEqual({dst: dst.stat().st_mtime_ns for _, dst in self._pairs()}, stamps)
+
+    def test_missing_sources_are_notices_not_failure(self):
+        for src, _ in self._pairs():
+            src.unlink()
+        rc, out = self.prepare(branch="b1")
+        self.assertEqual(rc, 0, out)
+        for name in ("CLAUDE.md", "GEMINI.md", "AGENTS.md"):
+            self.assertIn(name, out)
+        for _, dst in self._pairs():
+            self.assertFalse(dst.exists(), dst)
+
+    def test_remove_keeps_parent_copies(self):
+        self.assertEqual(self.prepare(branch="b1")[0], 0)
+        rc, out = self.remove()
+        self.assertEqual(rc, 0, out)
+        self.assertFalse(self.wt.exists())
+        self.assertTrue((self.wt.parent / "CLAUDE.md").is_file())
+        self.assertTrue((self.wt.parent / "GEMINI.md").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()

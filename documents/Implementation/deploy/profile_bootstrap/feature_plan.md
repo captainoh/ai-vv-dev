@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-11-13
 status: draft
 tag: t580529733832
 implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12]
@@ -77,6 +77,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-11-13** — [Phase 19](feature_task/phase_19.md)<!--r668584535558--> — `DD-TM-12` 작업 원칙의 git 밖 사본 셋(`SR-199` · `Q-412`) — 부모의 `CLAUDE.md` · `GEMINI.md` · 폴더 안 `AGENTS.md` · 다르면 새로 쓴다 · 낡음은 준비할 때만 알린다.
 
 - **2026-11-12 (W1)** — [Phase 18](feature_task/phase_18.md)<!--r485377822639--> 을 닫았다 — `DD-TM-12` 손질 — 기본 자리 · 작업공간 안 거부 · 밖 캐시 복사 · 지우기 실패 글 · 판 `v8.290` · 완료 689차.
 - **2026-11-12** — [Phase 17](feature_task/phase_17.md)<!--r943518440388--> — `DD-TM-12` 규격 저장소의 떼어 낸 작업 폴더를 준비하는 네 번째 실행 경로(`install/prepare_spec_worktree.ps1` · `scripts/spec_worktree.py`). 경위: [Q-404](../../../Works/spec_committed_read/work_plan.md)<!--r439236753753--> (Claude Opus 5.5 · 작업자 AI 세션)

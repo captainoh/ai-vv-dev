@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-13
-status: draft
+status: closed
 tag: t214337793143
 ---
 
@@ -13,7 +13,7 @@ tag: t214337793143
 | **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [232](phase_232.md)<!--r784440014825--> · 묶음 [`W5` 계획서](../../../../Works/spec_text_cleanup_w5/work_plan.md)<!--r289076389237--> 5 절 조율표 |
 | **대기열** | `Q-394` |
 | **변경 대상** | 새 폴더 `scripts/measure/`(스크립트 다섯) · `scripts/check_docs.py` 주석 둘 · `scripts/surface_candidates.py` 주석 셋 · `tests/test_surface_c2_criterion.py` docstring 하나 |
-| **상태** | 구현 끝 — 묶음 `W5` 마감에서 닫는다 |
+| **상태** | 닫았다(2026-11-13) — 완료 696차 · 판 `v8.292`(이 Phase 와는 무관 — 규격 층) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261113` |
 
 ### 조정 기록
@@ -55,4 +55,5 @@ tag: t214337793143
 
 ## 변경이력
 
+- **2026-11-13 (닫음)** — 닫았다 — 묶음 `W5` 마감 · 완료 696차.
 - **2026-11-13** — 열었다 · 구현(묶음 `W5` 층 3).

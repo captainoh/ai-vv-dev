@@ -444,7 +444,7 @@ class PhaseToFeaturePlan(unittest.TestCase):
     """`phase-to-feature-plan` — Phase 를 더하면 그 Feature 계획서를 보라 (2026-08-15).
 
     🔴 **침묵 쪽이 판정선이다.** `Works/*/work_task.md` 에서 발화하면
-       그쪽에는 Feature 계획서가 없어 지적이 전부 노이즈가 되고, 곧 무시된다(체계 §7).
+       그쪽에는 Feature 계획서가 없어 지적이 전부 노이즈가 되고, 곧 무시된다(체계 §5.6.3).
 
     계기: `doc_checker` 의 Phase 17개 중 계획서가 아는 것이 **7개**였다
           (`documents/Analysis/feature_plan_coverage.md`).

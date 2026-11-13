@@ -77,7 +77,7 @@ class TestUnfollowedPlacement(_Base):
             self.assertEqual(H.unfollowed_placement(tp), [REL])
 
     def test_plain_new_doc_notice_is_ignored(self):
-        """폴더 신설이 «아닌» 신설 문서는 대상이 아니다 — 넓히면 곧 무시된다(체계 §7)."""
+        """폴더 신설이 «아닌» 신설 문서는 대상이 아니다 — 넓히면 곧 무시된다(체계 §5.6.3)."""
         plain = tool_result_turn(f"[doc_check] {REL} — 새 문서다. **배치와 양식을 확인하라.**")
         with self.transcript(plain) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])

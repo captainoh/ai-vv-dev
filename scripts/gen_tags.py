@@ -1178,7 +1178,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
     🔴 숨은 번호가 «아직 없는» 참조는 절 번호로 한 번 찾아 붙인다(마이그레이션).
        그 뒤로는 절 번호가 바뀌어도 숨은 번호가 자리를 지킨다.
     🔴 코드 펜스 안은 손대지 않는다 — `_live_text()` 는 «줄 수» 만 유지하므로 줄 단위로 쓴다.
-    🔴 대상 폴더가 없으면 조용히 건너뛴다 — 없는 저장소를 울리면 체계 §7 의 경보 피로다.
+    🔴 대상 폴더가 없으면 조용히 건너뛴다 — 없는 저장소를 울리면 [체계 §5.6.3]<!--r384691331686--> 의 경보 피로다.
     """
     targets = [d for d in (root / n for n in SYNC_DIRS) if d.is_dir()]
     if not targets:
@@ -1276,7 +1276,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       #    기본에서는 «후보로만» 모으고 붙이지 않는다.
                       pair = by_sec.get(sec)
                       # 닻이 없는 절은 대상이 아니다 — 폐기 번호가 53건 있고 고칠 수 없다.
-                      #   울리면 매 실행이 실패하고 체계 §7 의 경보 피로가 된다.
+                      #   울리면 매 실행이 실패하고 [체계 §5.6.3]<!--r384691331686--> 의 경보 피로가 된다.
                       if not pair:
                           continue
                       # 🔴 제안은 «새 표기» 다(체계 v8.105) — 접두는 별명 «안» 으로 들어간다.
@@ -2085,7 +2085,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     dicts = find_dicts(base)
     # 🔴 Tag 를 아직 안 쓰는 저장소에 사전을 «만들어 주지» 않는다.
     #    닻이 0 이고 사전 파일도 없으면 «정상» 이다 — 없는 것을 만들라고 매번 울면
-    #    체계 §7 이 경고한 «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
+    #    [체계 §5.6.3]<!--r384691331686--> (2) 가 막는 «해당 없는 것에 우는 경보» 가 되어 곧 무시된다.
     if not anchors and not ids and not any(d.exists() for d in dicts):
         print("[gen_tags] Tag 를 쓰지 않는 저장소다 — 사전을 만들지 않는다")
         return 0

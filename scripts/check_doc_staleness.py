@@ -165,7 +165,7 @@ def _sha256_of_dir(path: Path, fold=_fold_eol) -> str:
     #    기준선을 `documents/` 안에 쓰므로, `source: documents/` 인 문서는
     #    쓰는 순간 폴더 해시가 바뀌어 **방금 만든 기준선이 무효**가 된다 —
     #    --update 를 몇 번 돌려도 STALE 이 안 꺼진다(실측 triangle_game 4건).
-    #    꺼지지 않는 경보는 곧 무시된다(체계 §7).
+    #    꺼지지 않는 경보는 곧 무시된다([체계 §5.6.3]<!--r384691331686-->).
     skip_names = {".doc_provenance.json", ".doc_warnings.json"}
     for f in _dir_files(path):
         if skip & set(f.parts) or f.name in skip_names:
@@ -714,7 +714,7 @@ def _print_report(f: dict) -> None:
     for doc, s in f["untracked"]:
         print(f"  · UNTRACKED {doc} ← {s}{why(doc, s)} (기준선에 없음: --update 로 등록)")
     if f["stale"]:
-        # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다(체계 §7).
+        # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다([체계 §5.6.3]<!--r384691331686-->).
         # 개별 줄마다가 아니라 블록 한 번인 이유도 같다.
         print("\n  🔴 볼 것이 둘이다 — «본문» 과 «source:».")
         print("     같은 문서가 되풀이 뜨면 근거가 잘못 걸렸을 수 있다.")

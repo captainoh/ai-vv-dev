@@ -78,7 +78,7 @@ def test_규격_이름이면_조용하다(tmp_path: Path) -> None:
 
 
 def test_사슬_밖은_느슨하게_둔다(tmp_path: Path) -> None:
-    """🔴 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §7)."""
+    """🔴 옛 표기를 가진 다른 계열까지 깨우면 경보 피로다(체계 §5.6.3)."""
     d = tmp_path / "documents" / "Analysis"
     d.mkdir(parents=True)
     f = d / "g.md"

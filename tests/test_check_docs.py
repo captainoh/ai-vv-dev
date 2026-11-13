@@ -717,8 +717,8 @@ class TestSectionRefs(Base):
     def test_unmapped_number_is_not_judged(self):
         """지도에 없는 최상위 번호는 판정하지 않는다.
 
-        체계 문서가 없는 저장소에서 전량 경고를 내면 체계 §7 이 경고한
-        «경보만 쌓이고 아무도 안 본다» 가 그대로 일어난다.
+        체계 문서가 없는 저장소에서 전량 경고를 내면 체계 §5.6.3 (2) 가 막는
+        «해당 없는 것에 우는 경보» 가 되어 곧 무시된다.
         """
         self.assertNotIn("R2", self.probe("체계 §99.1 을 보라.\n"))
 
@@ -1412,7 +1412,7 @@ class TestSectionRefsAxis(unittest.TestCase):
         self.assertNotIn("R2", self.probe("규격은 체계 §5.6 이 갖는다.\n"))
 
     def test_repo_without_the_system_stays_quiet(self):
-        """🔴 체계를 «안 쓰는» 저장소는 조용해야 한다 — 여기서 울면 경보 피로다(체계 §7).
+        """🔴 체계를 «안 쓰는» 저장소는 조용해야 한다 — 여기서 울면 경보 피로다(체계 §5.6.3).
 
         이 시험이 없으면 fallback 을 무조건 켜는 수정도 통과한다.
         """

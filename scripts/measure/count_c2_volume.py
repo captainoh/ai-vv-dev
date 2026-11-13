@@ -9,10 +9,14 @@
    하나는 상한 안이고 하나는 밖이다. **판정이 뒤집힌다.**
 
 세는 규칙 — 이것이 «박은 자» 다
-  (1) 대상은 `documents/{OCD,SyRS,SDD}` 아래의 **모든** `.md` 다.
-      🔴 `type` 으로 «거르지 않는다» — 변경이력·용어집도 분모에 든다.
-         걸러야 옳아 보이지만, 293차의 수치가 그렇게 재어졌고
-         **자를 바꾸면 그때 세운 상한과 견줄 수 없다**(작업 원칙 WP-21).
+  (1) 대상은 `documents/{OCD,SyRS,SDD}` 아래 `.md` 가운데 **표면 검토가 받는 문서만** 이다(2026-11-13 · Q-416).
+      거르는 것은 표면 검토의 `resolve_layer` 하나다 — `EXCLUDE_TYPE`(변경이력 · 용어집 · 지도 …)을
+      그쪽에서 가져다 쓴다. 두 벌을 두면 둘이 갈린다(작업 원칙 WP-3.7).
+      🔴 종전 자(2026-08-28 ~ 2026-11-12)는 **모든** `.md` 를 셌다 — 293차의 수치가 그렇게 재어졌기 때문이다.
+         그 자로는 검토가 받지 않는 변경이력의 누적이 부피를 밀어 올려, 재료를 그대로 두고도
+         상한을 넘었다(2026-11-13 · 10.04% — 넘은 몫이 전부 변경이력이었다).
+         그래서 자를 바꾸고 상한을 «같은 날 두 자의 비» 로 옮겼다 — 아래 `CAP`.
+         옛 자는 `--both` 의 비교 갈래로 남는다.
   (2) 분모는 `live_lines` 의 길이다 — **빈 줄을 뺀다고 하지 않는다.**
       빈 줄은 후보가 될 수 없으므로 빼는 쪽이 뜻이 통하나, 그러면 분모가 **31% 줄어**
       같은 저장소가 9.8% → 11.8% 가 된다.
@@ -21,6 +25,7 @@
 
 🔴 «맞는 자» 를 고른 것이 아니라 «같은 자» 를 고른 것이다.
    더 나은 정의가 있으면 상한을 함께 다시 세워야 한다. 둘은 짝이다.
+   2026-11-13 에 실제로 그렇게 했다 — 자 (1) 을 좁히고 상한을 함께 옮겼다.
 
 사용
   python count_c2_volume.py --root <저장소> [--add 낱말 낱말 …] [--both]
@@ -33,7 +38,11 @@ import sys
 from pathlib import Path
 
 CHAIN_DIRS = ("documents/OCD", "documents/SyRS", "documents/SDD")
-CAP = 0.10          # 283차가 세운 상한
+CAP_OLD = 0.10      # 283차가 세운 상한 — 옛 자(모든 `.md`)의 짝
+# 🔴 새 자의 짝 (2026-11-13 · Q-416) — 283차 무렵(2026-08-27) 같은 문서를 두 자로 잰 비로 옮겼다:
+#    옛 자 9.81% ↔ 새 자 8.74% → 10% × 8.74 / 9.81 ≈ 8.9%. 엄격함을 그대로 두려는 것이다 —
+#    10% 를 두면 자를 좁힌 만큼 느슨해진다. 잰 자리: `Works/alarm_volume_w9/work_plan.md` 2.2.
+CAP = 0.089
 
 # ── 빈자리 census (`--census`) ───────────────────────────────────
 # 🔴 «지어낸 목록» 이 아니라 «국어의 때 부사» 다 — 실물이 몇 건인지는 이 census 가 답한다.
@@ -60,8 +69,13 @@ def _standalone(line: str, word: str) -> int:
         start = i + 1
 
 
+ENGINE = Path(__file__).resolve().parents[1]   # 이 저장소의 `scripts/`
+
+
 def _imports(root: Path):
-    sys.path.insert(0, str(root / "scripts"))
+    # 🔴 «엔진 위치» 에서 가져온다 (2026-11-13) — 종전에는 `root/scripts` 라
+    #    `scripts/` 가 없는 저장소(따르는 저장소 · 시험의 임시 폴더)를 잴 수 없었다.
+    sys.path.insert(0, str(ENGINE))
     from check_surface import resolve_layer            # noqa: E402
     from surface_candidates import candidates, live_lines  # noqa: E402
     return resolve_layer, candidates, live_lines
@@ -73,7 +87,9 @@ def _layer(rel: str, resolve, root: Path) -> str:
         "SDD" if "/SDD/" in rel else "SyRS" if "/SyRS/" in rel else "OCD")
 
 
-def measure(root: Path, drop_blank: bool = False, add: tuple[str, ...] = ()) -> dict:
+def measure(root: Path, drop_blank: bool = False, add: tuple[str, ...] = (),
+            reviewed: bool = True) -> dict:
+    """`reviewed` — 세는 규칙 (1). 거짓이면 옛 자(모든 `.md`)다."""
     resolve, candidates, live_lines = _imports(root)
     den = num = files = 0
     extra = 0
@@ -83,6 +99,8 @@ def measure(root: Path, drop_blank: bool = False, add: tuple[str, ...] = ()) -> 
             continue
         for p in sorted(base.rglob("*.md")):
             rel = p.relative_to(root).as_posix()
+            if reviewed and resolve(rel, root) is None:
+                continue                      # 표면 검토가 받지 않는 문서 — 세는 규칙 (1)
             t = p.read_text(encoding="utf-8", errors="replace")
             lines = live_lines(t)
             cand = candidates(t, _layer(rel, resolve, root)).get("C2", [])  # 후보가 없으면 키가 없다(빈 항목은 빠진다)
@@ -98,14 +116,14 @@ def measure(root: Path, drop_blank: bool = False, add: tuple[str, ...] = ()) -> 
     return {"files": files, "den": den, "num": num, "extra": extra}
 
 
-def show(label: str, m: dict, add: tuple[str, ...]) -> None:
+def show(label: str, m: dict, add: tuple[str, ...], cap: float = CAP) -> None:
     den, num = m["den"], m["num"]
     print(f"{label}")
     print(f"  파일 {m['files']} · 분모 {den} · C2 후보 {num} ({num * 100 / den:.2f}%)")
-    print(f"  상한 {CAP:.0%} 까지 여유 — {int(den * CAP) - num}줄")
+    print(f"  상한 {cap:.1%} 까지 여유 — {int(den * cap) - num}줄")
     if add:
         tot = num + m["extra"]
-        ok = "안" if tot <= den * CAP else "밖"
+        ok = "안" if tot <= den * cap else "밖"
         print(f"  {'·'.join(add)} 을 더하면 +{m['extra']} → {tot * 100 / den:.2f}%  (상한 {ok})")
 
 
@@ -123,6 +141,8 @@ def census(root: Path) -> dict:
             continue
         for p in sorted(base.rglob("*.md")):
             rel = p.relative_to(root).as_posix()
+            if resolve(rel, root) is None:
+                continue                      # 세는 규칙 (1) — measure 와 같은 자
             t = p.read_text(encoding="utf-8", errors="replace")
             cand = candidates(t, _layer(rel, resolve, root)).get("C2", [])  # 후보가 없으면 키가 없다(빈 항목은 빠진다)
             for n, l in live_lines(t):
@@ -148,13 +168,16 @@ def main() -> int:
     root = a.root.resolve()
     add = tuple(a.add)
 
-    show("[박은 자] 빈 줄을 «분모에 넣는다» — 293차와 같은 자", measure(root, False, add), add)
+    show("[박은 자] 표면 검토가 받는 문서만 · 빈 줄을 «분모에 넣는다»", measure(root, False, add), add)
     if a.both:
+        print()
+        show("[옛 자] 모든 `.md` — 2026-11-12 까지의 자 · 짝은 상한 10%",
+             measure(root, False, add, reviewed=False), add, CAP_OLD)
         print()
         show("[다른 자] 빈 줄을 «뺀다» — 뜻은 통하나 상한과 짝이 아니다",
              measure(root, True, add), add)
         print()
-        print("🔴 둘이 2%p 넘게 갈린다 — 상한을 어느 자로 세웠는지가 판정을 가른다.")
+        print("🔴 자마다 값이 갈린다 — 상한을 어느 자로 세웠는지가 판정을 가른다.")
 
     if a.census:
         m = measure(root, False)

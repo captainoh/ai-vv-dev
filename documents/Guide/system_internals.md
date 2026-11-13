@@ -162,7 +162,7 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 | 5 | `gen_work_task_index.py --check` | Phase 색인이 Phase 파일과 맞나 |
 | 6 | `check_docs.py --docs skills` | `documents/` **밖**(2026-08-13 신설) |
 | ~~7~~ | ~~`check_docs.py --docs session_handoff`~~ | 🔴 **`v8.169` 회수** — 3단계가 받는다 |
-| 8 | `check_docs.py --all-roots` | **흡수된 하위 저장소**(2026-08-15 신설) |
+| 8 | `check_docs.py --all-roots --subroots-only` | **흡수된 하위 저장소**(2026-08-15 신설) — 주 루트는 빼고(2026-11-13) |
 | 9 | `gen_module_task.py --check` | **module 발췌가 최신인가**(2026-08-16 신설) |
 | 10 | `gen_tags.py --check` | **Tag 사전이 실물과 맞나**(2026-08-18 신설) |
 | 11 | `gen_works_index.py --check` | **`Works/` 색인이 issue 와 맞나**(2026-08-26 신설) |
@@ -199,6 +199,8 @@ NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 - **8 은 「기준선이 없는 단계」다** — `--all-roots` 는 루트마다 기준선이 갈려 `check_docs` 가
   대조를 끈다. 그래서 **3 을 이것으로 «바꾸지» 않았다** — 바꾸면 「경고가 늘었나」를 통째로 잃는다.
   흡수된 하위 저장소가 없으면 `SUBTREE_STEPS` 판정으로 **건너뛴다**(문서 루트가 하나다)
+- **8 은 주 루트를 «빼고» 본다**(2026-11-13 · `--subroots-only` · `Q-240`) — 주 루트는 3 이 기준선 대조와 함께 이미 본다.
+  `triangle_game` 사본 실측: 8 의 27초 중 하위 루트 몫이 3.7초였다. 손으로 부르는 `--all-roots` 는 그대로 주 루트까지 본다
 - **건너뛸 때는 «왜» 를 함께 낸다**(2026-08-29 · `SR-68`) — 이유 없는 건너뜀은 화면에서
   통과와 구별되지 않는다. `SEEDABLE` 이 「seed 를 심으면 살아난다」와 「해당 없음」을 가른다.
 - **2 도 `--all-roots` 를 쓰지만 8 과 대가가 다르다**(2026-08-15) — 신선도의 기준선은
@@ -1193,6 +1195,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-13** — `check_all` 8단계가 `--subroots-only` 로 주 루트를 빼고 본다([Phase 280](../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md)<!--r546307982661--> · `Q-240` · 묶음 `W8`).
 
 - **2026-11-12 (7차)** — `W6` 행에 «표 행은 «넘친 줄» 로 세지 않는다» 를 더했다(대기열 `Q-371` · 감시 설계 [DD-RM-07]<!--r297807378910-->).
 

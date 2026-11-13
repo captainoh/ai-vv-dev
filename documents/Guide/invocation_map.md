@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t888072314972
 source:
@@ -453,7 +453,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 1) check_change_contract   2) check_doc_staleness   3) check_docs
 4) gen_changelog_index    15) gen_migration_table   16) gen_completed_index
 5) gen_work_task_index
-6) check_docs --docs skills                         8) check_docs --all-roots
+6) check_docs --docs skills                         8) check_docs --all-roots --subroots-only
 9) gen_module_task        10) gen_tags             11) gen_works_index
 12) gen_traceability      14) check_docs --docs profiles
 17) gen_code_map_index    18) gen_undecided    19) repo_plugin status
@@ -539,6 +539,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-13** — `check_all` 8단계가 `--subroots-only` 로 주 루트를 빼고 본다([Phase 280](../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md)<!--r546307982661--> · `Q-240` · 묶음 `W8`).
 
 - **2026-11-12 (2차)** — `OC-0041` 칸에 규격 저장소 작업자의 떼어 낸 작업 폴더 준비(`prepare_spec_worktree.ps1` → `spec_worktree.py`)를 더했다(Q-404).
 

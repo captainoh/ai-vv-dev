@@ -99,8 +99,7 @@ tag: t613056297340
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (실행 때 연다) | 캐시 셋 · 8단계 루트 고르기 | `rule_monitoring/doc_checker` |
-| (물음 4 에 따라) | 같은 출력 · 캐시 수명 시험 | `rule_monitoring/regression_tests` 또는 위 Phase 안 |
+| [280](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md)<!--r546307982661--> | 캐시 · 8단계 루트 고르기 · 시험(물음 4 (가) — 이 Phase 안) | `rule_monitoring/doc_checker` |
 
 ## 6. 판 올림 예측
 

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-11-13
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71]
@@ -32,6 +32,7 @@ source:
 - `--all-roots` — subtree 흡수 저장소의 문서까지([체계 §2.2]<!--r730113140384-->)
   - 2026-08-15: **`check_all` 8단계가 부른다**(종전에는 손으로) — subtree 가 없으면 건너뛴다.
     **3단계를 바꾸지 않았다** — 이 모드는 **기준선 대조를 끈다**(루트마다 갈린다)
+  - 2026-11-13: **8단계는 하위 저장소 루트만 본다**(`--subroots-only` · [Phase 280](feature_task/phase_280.md)<!--r546307982661-->) — 주 루트는 3단계가 본다 · 손으로 부르는 `--all-roots` 는 그대로다.
 - **`Project_Task` 를 «폴더로» 읽는다**(2026-08-08 · `project_task_files()`) —
   `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
   **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
@@ -637,6 +638,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-13** — [Phase 280](feature_task/phase_280.md)<!--r546307982661--> 을 열었다 — 한 실행 안의 캐시 · 8단계는 하위 저장소 루트만(`Q-240` · 묶음 `W8`).
 
 - **2026-11-12 (`W4` 닫음)** — [Phase 279](feature_task/phase_279.md)<!--r619000473426--> 을 닫았다 — 판 v8.291 · 완료 693차.
 

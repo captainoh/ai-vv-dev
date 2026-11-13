@@ -63,7 +63,8 @@ import re
 import subprocess
 import sys
 import unicodedata
-from dataclasses import dataclass, field
+import contextlib
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -562,7 +563,54 @@ class Doc:
         return self.lifecycle in (FROZEN, APPEND)
 
 
+# ── 한 실행 안의 캐시 — 수명은 «한 실행» 이다([SDD_RM §2.3]<!--r132571989905--> «한 실행 안의 캐시») ──
+#   🔴 켜는 자리는 `run_scope()` 하나다 — `run` · `run_one` 이 입구에서 켜고 나갈 때 끈다. 켜고 끌 때 비운다.
+#      실행 밖에서 부르는 `load`(생성기 · hook)는 매번 새로 읽는다 — 그쪽은 읽은 뒤 파일을 고쳐 쓴다.
+#   🔴 `load` 는 «사본» 을 돌려준다 — `run_one` 이 `is_new` 를, 배포 자리 검사가 `rel` 을 고쳐 쓴다.
+#      줄 · 마스크 · frontmatter 는 나눠 쓴다 — 고쳐 쓰는 검사가 없다(2026-11-13 grep).
+#   실측(2026-11-13 프로파일): `load` 56,477회 · `section_node_dirs` 6,477회 — 둘이 시간의 약 58% 였다.
+_LOAD_CACHE: dict = {}
+_SECTION_NODE_CACHE: dict = {}
+_CACHE_ON = False
+
+
+def _reset_run_caches(on: bool) -> None:
+    global _CACHE_ON
+    _LOAD_CACHE.clear()
+    _ENTRY_CACHE.clear()
+    _SECTION_NODE_CACHE.clear()
+    # 🔴 이 모듈의 `lru_cache` 도 함께 비운다 — 그 기억도 문서 내용에서 나온다(`_node_folders` 는
+    #    `section_node_dirs` 의 결과를 다시 기억한다). 셋만 비우면 다음 실행이 여전히 낡은 판정을 받는다.
+    for v in list(globals().values()):
+        if callable(getattr(v, "cache_clear", None)) and getattr(v, "__module__", None) == __name__:
+            v.cache_clear()
+    _CACHE_ON = on
+
+
+@contextlib.contextmanager
+def run_scope():
+    """한 실행의 캐시를 켠다 — 들어갈 때와 나갈 때 비운다(겹쳐 부르면 바깥 것이 이긴다)."""
+    if _CACHE_ON:
+        yield
+        return
+    _reset_run_caches(True)
+    try:
+        yield
+    finally:
+        _reset_run_caches(False)
+
+
 def load(path: Path, root: Path) -> Doc:
+    if not _CACHE_ON:
+        return _load(path, root)
+    key = (str(path), str(root))
+    doc = _LOAD_CACHE.get(key)
+    if doc is None:
+        doc = _LOAD_CACHE[key] = _load(path, root)
+    return replace(doc)
+
+
+def _load(path: Path, root: Path) -> Doc:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
     doc = Doc(path=path, rel=str(path.relative_to(root)).replace("\\", "/"), lines=lines)
@@ -2802,7 +2850,7 @@ def entry_dirs(root: Path, docs_dir: Path) -> dict:
        둘일 수 있어 「옆 폴더 하나」로 좁힐 수 없다.
     """
     key = str(docs_dir)
-    if key in _ENTRY_CACHE:
+    if _CACHE_ON and key in _ENTRY_CACHE:      # 🔴 한 실행 안에서만 — 종전에는 비우는 자리가 없었다(Q-240)
         return _ENTRY_CACHE[key]
     out: dict = {}
     for f in iter_docs(docs_dir):
@@ -2819,7 +2867,8 @@ def entry_dirs(root: Path, docs_dir: Path) -> dict:
             pair = f.parent / f.name[:-3]
             if pair.is_dir():
                 out[pair] = doc
-    _ENTRY_CACHE[key] = out
+    if _CACHE_ON:
+        _ENTRY_CACHE[key] = out
     return out
 
 
@@ -2829,9 +2878,16 @@ def section_node_dirs(root: Path, docs_dir: Path) -> set:
     🔴 «목록 노드» 와 가른다 — `Project_Task/` 는 독립 항목의 모음이라
        저마다 `§1` 을 갖는다. 가르는 열쇠는 진입점 대응표의 «첫 칸» 이다
        (체계 §4.15 · ADR-DS-0028 판단 6) — `§N` 꼴이면 절 노드다.
+    🔴 한 실행 안에서는 폴더마다 한 번만 센다 — 진입점 문서의 모든 줄에 정규식을 다시 맞추던 자리다.
     """
-    return {d for d, doc in entry_dirs(root, docs_dir).items()
-            if any(SECTION_ROW.match(l) for l in doc.lines)}
+    key = str(docs_dir)
+    if _CACHE_ON and key in _SECTION_NODE_CACHE:
+        return _SECTION_NODE_CACHE[key]
+    out = {d for d, doc in entry_dirs(root, docs_dir).items()
+           if any(SECTION_ROW.match(l) for l in doc.lines)}
+    if _CACHE_ON:
+        _SECTION_NODE_CACHE[key] = out
+    return out
 
 
 def in_section_node(root: Path, docs_dir: Path, doc: Doc) -> bool:
@@ -8519,6 +8575,13 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
 
 def run_one(root: Path, target: Path, th: Thresholds | None = None,
             is_new: bool = False) -> list[Finding]:
+    """실행 입구 — 한 실행의 캐시를 켠다([SDD_RM §2.3]<!--r132571989905--> «한 실행 안의 캐시»). 본체는 `_run_one`."""
+    with run_scope():
+        return _run_one(root, target, th, is_new)
+
+
+def _run_one(root: Path, target: Path, th: Thresholds | None = None,
+             is_new: bool = False) -> list[Finding]:
     """파일 하나만 검사한다 — `PostToolUse` hook 이 방금 고친 문서를 즉시 보기 위한 것.
 
     🔴 저장소 단위 검사(W4 closed 누락 · D1 빈 폴더)는 **뺀다.**
@@ -8572,6 +8635,14 @@ def run_one(root: Path, target: Path, th: Thresholds | None = None,
 def run(root: Path, docs: str, th: Thresholds | None = None,
         deploy_root: Path | None = None,
         axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+    """실행 입구 — 한 실행의 캐시를 켠다([SDD_RM §2.3]<!--r132571989905--> «한 실행 안의 캐시»). 본체는 `_run`."""
+    with run_scope():
+        return _run(root, docs, th, deploy_root, axis_dirs)
+
+
+def _run(root: Path, docs: str, th: Thresholds | None = None,
+         deploy_root: Path | None = None,
+         axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
     docs_dir = root / docs
     if not docs_dir.is_dir():
         print(f"[check_docs] 문서 디렉토리가 없다: {docs_dir}", file=sys.stderr)
@@ -9161,6 +9232,9 @@ def main() -> int:
     ap.add_argument("--all-roots", action="store_true",
                     help="문서 루트를 «전수»로 돈다 — subtree 를 흡수하면 여럿이다(체계 §2.2). "
                          "루트마다 임계값과 상대 링크를 따로 판정하고 결과를 나눠 낸다")
+    ap.add_argument("--subroots-only", action="store_true",
+                    help="--all-roots 에서 주 루트(--root 자신)를 뺀다 — check_all 8단계가 넘긴다. "
+                         "주 루트는 3단계가 기준선 대조와 함께 본다(SDD §2.3 · Q-240)")
     g = ap.add_argument_group(
         "가독성 임계값",
         f"기본값은 2026-07-31 측정에서 나온 값이다. 저장소마다 분포가 다르므로 "
@@ -9209,6 +9283,10 @@ def main() -> int:
         # 🔴 루트마다 «그 루트를 root 로» 돌린다 — 상대 링크와 <root>/.doccheck.json 이
         #    그 저장소 기준으로 판정되어야 하기 때문이다(subtree 는 남의 저장소다).
         roots = find_doc_roots(root, args.docs)
+        if args.subroots_only:
+            # 🔴 주 루트는 3단계가 «기준선 대조와 함께» 본다 — 여기서 또 돌면 결과는 같고 시간만 든다
+            #    (2026-11-13 `triangle_game` 사본 실측: 8단계 27초 중 하위 루트 몫 3.7초 · [SDD_RM §2.3]<!--r132571989905-->).
+            roots = [b for b in roots if b.resolve() != root]
         subtrees = subtree_prefixes(root)
         rows = [(base, *split_held(base, run(base, args.docs, Thresholds.load(base, {
             k: getattr(args, k) for k in

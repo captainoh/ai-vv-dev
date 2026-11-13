@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 61건 · 가장 오래된 것 153일** (기준일 2026-11-13)
+**미정 60건 · 가장 오래된 것 153일** (기준일 2026-11-13)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -89,7 +89,6 @@ source:
 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> · 다른 harness | 2026-11-12 | 1 |
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 등급 — 늘었을 때만 `exit 1` | 2026-11-12 | 1 |
 | [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 1 |
-| [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · DD-RM-16 | 2026-11-13 | 0 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 호출 형태 — 넷을 정해 둔다 | 2026-11-13 | 0 |
 
 ## 용어 요약표

@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 위반만 찾은 회차의 원문 · Tag 도구 설계 `110` 의 «언제 없는 현재» 한 줄(묶음 `W13` · `Q-419` · `Q-421`) | 실행 — 설계 층 | [진척](Works/surface_answer_keep_w13/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

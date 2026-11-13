@@ -12,7 +12,7 @@ tag: t153267367083
 |------|------|
 | **구간** | [691~720차](../completed_691_720.md)<!--r262125054962--> — 색인은 그 문서가 갖는다 |
 | **새 칸** | [Q-425]<!--r741545896573--> · [Q-426]<!--r143267112239--> · [Q-427]<!--r590449371864--> |
-| **경위** | [follower_feedback_w14 계획서](../../Works/follower_feedback_w14/work_plan.md) · [진척](../../Works/follower_feedback_w14/work_task.md) · [결과 보고](../../Works/follower_feedback_w14/walkthrough.md) |
+| **경위** | [follower_feedback_w14 계획서](../../Works/follower_feedback_w14/work_plan.md)<!--r761324172036--> · [진척](../../Works/follower_feedback_w14/work_task.md)<!--r946433783496--> · [결과 보고](../../Works/follower_feedback_w14/walkthrough.md)<!--r490084668483--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

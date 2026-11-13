@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-13
 status: closed
+tag: t761324172036
 ---
 
 # 따르는 저장소 되먹임 넷의 대기열 등록안(묶음 `W14`) — 계획

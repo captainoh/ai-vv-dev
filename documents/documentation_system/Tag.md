@@ -242,7 +242,7 @@ tag: t185390181258
 | ADR-DS-0031_sdd_normative_only | `119036294950` |  |  | 수동 | [ADR-DS-0031_sdd_normative_only.md](Decisions/ADR-DS-0031_sdd_normative_only.md) | (파일) | 22 |
 | CHANGELOG | `553425725805` |  |  | 수동 | [CHANGELOG.md](../SyRS/CHANGELOG.md) | (파일) | 36 |
 | CHANGELOG | `556267168023` |  |  | 수동 | [CHANGELOG.md](../SDD/040_SDD_documentation_system/CHANGELOG.md) | (파일) | 16 |
-| CHANGELOG | `562333878984` |  |  | 수동 | [CHANGELOG.md](CHANGELOG.md) | (파일) | 374 |
+| CHANGELOG | `562333878984` |  |  | 수동 | [CHANGELOG.md](CHANGELOG.md) | (파일) | 375 |
 | CHANGELOG | `652601066923` |  |  | 수동 | [CHANGELOG.md](../SDD/010_SDD_deploy/CHANGELOG.md) | (파일) | 9 |
 | CHANGELOG | `720285140289` |  |  | 수동 | [CHANGELOG.md](../SDD/020_SDD_rule_monitoring/CHANGELOG.md) | (파일) | 57 |
 | CHANGELOG | `768947096275` |  |  | 수동 | [CHANGELOG.md](../Project_Task/CHANGELOG.md) | (파일) | 2 |
@@ -1403,6 +1403,7 @@ tag: t185390181258
 | change_log_2026-11-12_v8.291_checker_alignment | `763860499137` |  |  | 수동 | [change_log_2026-11-12_v8.291_checker_alignment.md](Changelog/change_log_2026-11-12_v8.291_checker_alignment.md) | (파일) | 1 |
 | change_log_2026-11-13_v8.292_accumulating_correction | `871168384575` |  |  | 수동 | [change_log_2026-11-13_v8.292_accumulating_correction.md](Changelog/change_log_2026-11-13_v8.292_accumulating_correction.md) | (파일) | 1 |
 | change_log_2026-11-13_v8.293_alarm_volume | `951271988685` |  |  | 수동 | [change_log_2026-11-13_v8.293_alarm_volume.md](Changelog/change_log_2026-11-13_v8.293_alarm_volume.md) | (파일) | 1 |
+| change_log_2026-11-13_v8.294_new_alarm_checks | `267004828383` |  |  | 수동 | [change_log_2026-11-13_v8.294_new_alarm_checks.md](Changelog/change_log_2026-11-13_v8.294_new_alarm_checks.md) | (파일) | 1 |
 | check_docs_repeat_cost | `411637033967` |  |  | 수동 | [check_docs_repeat_cost.md](../Analysis/check_docs_repeat_cost.md) | (파일) | 4 |
 | checks_2026-11-08 | `676488795941` |  |  | 수동 | [checks_2026-11-08.md](../Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md) | (파일) | 4 |
 | claude_memory_system | `827585985672` |  |  | 수동 | [claude_memory_system.md](../Reference/claude_memory_system.md) | (파일) | 8 |
@@ -2601,7 +2602,7 @@ tag: t185390181258
 | phase_28 | `458716948573` |  |  | 수동 | [phase_28.md](../Implementation/rule_monitoring/hooks/feature_task/phase_28.md) | (파일) | 2 |
 | phase_28 | `615416755022` |  |  | 수동 | [phase_28.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_28.md) | (파일) | 3 |
 | phase_280 | `546307982661` |  |  | 수동 | [phase_280.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md) | (파일) | 10 |
-| phase_281 | `153694871979` |  |  | 수동 | [phase_281.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_281.md) | (파일) | 1 |
+| phase_281 | `153694871979` |  |  | 수동 | [phase_281.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_281.md) | (파일) | 2 |
 | phase_29 | `897615282132` |  |  | 수동 | [phase_29.md](../Implementation/rule_monitoring/surface_checker/feature_task/phase_29.md) | (파일) | 4 |
 | phase_29 | `962060401758` |  |  | 수동 | [phase_29.md](../Implementation/tag_tool/gen_tags/feature_task/phase_29.md) | (파일) | 3 |
 | phase_29 | `965189578427` |  |  | 수동 | [phase_29.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_29.md) | (파일) | 2 |
@@ -3560,7 +3561,7 @@ tag: t185390181258
 | work_plan | `830837857809` |  |  | 수동 | [work_plan.md](../Works/answer_log_eol/work_plan.md) | (파일) | 1 |
 | work_plan | `830973502748` |  |  | 수동 | [work_plan.md](../Works/tag_alias_derivation/work_plan.md) | (파일) | 7 |
 | work_plan | `832048319157` |  |  | 수동 | [work_plan.md](../Works/doc_system_refactor/work_plan.md) | (파일) | 4 |
-| work_plan | `833033239155` |  |  | 수동 | [work_plan.md](../Works/new_alarm_checks_w10/work_plan.md) | (파일) | 3 |
+| work_plan | `833033239155` |  |  | 수동 | [work_plan.md](../Works/new_alarm_checks_w10/work_plan.md) | (파일) | 4 |
 | work_plan | `836940419171` |  |  | 수동 | [work_plan.md](../Works/doc_code_consistency_sweep/work_plan.md) | (파일) | 6 |
 | work_plan | `838293803200` |  |  | 수동 | [work_plan.md](../Works/changelog_generator_generalize/work_plan.md) | (파일) | 3 |
 | work_plan | `841278902834` |  |  | 수동 | [work_plan.md](../Works/generated_index_exemption/work_plan.md) | (파일) | 6 |
@@ -4222,7 +4223,7 @@ tag: t185390181258
 | 체계 §5.5.3 | `378925760456` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.5.3 갱신 트리거 — 정본도 낡는다 | 11 |
 | 체계 §5.5.4 | `179541641369` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 31 |
 | 체계 §5.5.5 | `569348331303` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.5.5 생성기를 만들 때 — 지켜야 할 것 | 64 |
-| 체계 §5.6 | `111260224460` | 체계 |  | 자동 | [051_checks.md](051_checks.md) | 5.6 서식 검사 | 225 |
+| 체계 §5.6 | `111260224460` | 체계 |  | 자동 | [051_checks.md](051_checks.md) | 5.6 서식 검사 | 227 |
 | 체계 §5.6.1 | `337233200915` | 체계 |  | 자동 | [051_checks.md](051_checks.md) | 5.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 63 |
 | 체계 §5.7 | `329403770371` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7 네이밍 | 10 |
 | 체계 §5.7.1 | `674405830696` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.1 파일명은 영문으로 쓴다 (v8.1) | 26 |
@@ -4261,7 +4262,7 @@ tag: t185390181258
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 13 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 0 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 210 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 211 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 4 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 8 |

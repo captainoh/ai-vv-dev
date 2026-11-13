@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 46 | 46 | 0 |
-| SyRS | 197 | 196 | 1 |
-| SDD | 144 | 143 | 1 |
+| SyRS | 197 | 197 | 0 |
+| SDD | 145 | 143 | 2 |
 | Impl | 19 | 11 | 8 |
 | Test | 43 | — | — |
 
@@ -36,8 +36,8 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-203` | SyRS — 아래가 받지 않았다 |
 | `DD-RM-72` | SDD — 아래가 받지 않았다 |
+| `DD-RM-76` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -210,6 +210,7 @@ tag: t180225282494
 | [SR-200]<!--r590622385998--> 나뉜 문서의 지도 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r429803589467-->** | `검사 D62` — 짝 폴더의 조각 ↔ 진입 파일 (2026-11-13 신설) |
 | [SR-201]<!--r764669897629--> 설계의 Feature 표 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r607084416161-->** | `검사 D63` — 둔 표만 본다 (2026-11-13 신설) |
 | [SR-202]<!--r483518776005--> skill 본문의 분량 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r499009739818-->** | `검사 D64` — 문서 단위 · 편집 순간과 같은 답 (2026-11-13 신설) |
+| [SR-203]<!--r263556561443--> 세션이 저절로 읽는 파일 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r718028165068-->** | `검사 D65` — 저장소 단위 · 루트 `CLAUDE.md` 의 존재와 길 (2026-11-13 신설) |
 | [SR-18]<!--r838906753666--> 줄끝 — 원인 | `020_SDD_rule_monitoring` | **[§11](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r962239496057-->** | `write_bytes` 규칙 |
 | [SR-66]<!--r822742061632--> 줄끝 — 결과 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262--> · [§11.4](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r696778859170-->** | `검사 E5` — 문서의 CR 바이트 |
 | [SR-46]<!--r278053714655--> 문서 → 코드 심볼 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262-->** | `검사 R4` — `검사 R3` 의 거울상 |
@@ -402,6 +403,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-13 (6차)** — **§4.2 에 [SR-203]<!--r263556561443--> 행** — 감시 설계 §2.4 의 [DD-RM-76]<!--r718028165068-->(`검사 D65`)가 받는다(대기열 `Q-378` Phase A3).
 
 - **2026-11-13 (5차)** — **§4.1 에 [OC-0046]<!--r881055387316--> → [SR-203]<!--r263556561443--> 행**(대기열 `Q-378` Phase A2). §4.2 의 행은 감시 설계 층(A3)에서 더한다.
 

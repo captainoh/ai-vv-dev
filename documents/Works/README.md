@@ -362,7 +362,7 @@ tag: t489237488650
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
 | `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |
 | `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §4 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |
-| `follower_feedback_w14` | [따르는 저장소 되먹임 넷의 대기열 등록안(묶음 `W14`)](follower_feedback_w14/walkthrough.md) | 2026-11-13 |
+| `follower_feedback_w14` | [따르는 저장소 되먹임 넷의 대기열 등록안(묶음 `W14`)](follower_feedback_w14/walkthrough.md)<!--r490084668483--> | 2026-11-13 |
 | `format_section_split` | [체계 §5 분할](format_section_split/walkthrough.md)<!--r815210540462--> | 2026-08-14 |
 | `frontmatter_file_anchor` | [파일 닻을 frontmatter 로 옮긴다](frontmatter_file_anchor/walkthrough.md)<!--r207916803877--> | 2026-08-23 |
 | `frontmatter_updated_drift` | [frontmatter 한 줄이 파생 문서 여섯을 흔들었다](frontmatter_updated_drift/walkthrough.md)<!--r375492110798--> | 2026-08-31 |
@@ -466,6 +466,7 @@ tag: t489237488650
 | `removed_trace_id_citation` | [설계에서 걷힌 추적 ID 를 인용한 제목이 번호를 받게 한다 — 결과](removed_trace_id_citation/walkthrough.md)<!--r833107935191--> | 2026-09-15 |
 | `rename_by_document_kind` | [문서 종류에 맞춘 개명](rename_by_document_kind/walkthrough.md)<!--r185468830616--> | 2026-08-16 |
 | `rename_mode_absorb` | [`gen_tags --rename` 을 `--sync-refs` 로 흡수해 사람 칸과 기록 행을 지키게 한다 — 결과](rename_mode_absorb/walkthrough.md)<!--r617690113714--> | 2026-09-14 |
+| `repo_session_entry_q378` | [새 AI 세션이 저장소의 절차와 함정을 만나는 자리(`Q-378`)](repo_session_entry_q378/walkthrough.md)<!--r748284230420--> | 2026-11-13 |
 | `repo_session_plugin_scope` | [저장소마다 plugin 을 켜는 운영](repo_session_plugin_scope/walkthrough.md)<!--r918747455517--> | 2026-11-11 |
 | `requirement_origin_placement` | [신설 경위는 그 문서의 변경이력](requirement_origin_placement/walkthrough.md)<!--r871194615260--> | 2026-08-27 |
 | `rm_chain_cleanup` | [감시 층 개편의 사슬 뒷정리(묶음 W3)](rm_chain_cleanup/walkthrough.md)<!--r550003689170--> | 2026-11-12 |

@@ -184,6 +184,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | **`doc-sdd`** — [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) → `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) · `check_all` 17 · 18 |
 | 저장소별 꾸러미 켜기 | `OC-0044` | `install/enable_repo_plugin.ps1` → `repo_plugin.py` · `check_all` 19 단계(켜짐 알림) · hook 의 표지 문턱 |
 | 표준 입력 python 막기 | `OC-0045` | `hook H12`(`stdin_python_guard.py`) — 부르지 않는다 · 셸 명령마다 그 앞에 돈다 |
+| 새 세션이 저장소를 처음 연다 | `OC-0046` | 저장소 루트 `CLAUDE.md`(CLI 가 저절로 읽는다) · `검사 D65`(있나 · 그 안의 길) — 부르지 않는다 · 함정은 handoff 를 닫을 때 승격 표로 옮긴다 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
 
@@ -543,6 +544,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 - **2026-11-13** — `check_all` 8단계가 `--subroots-only` 로 주 루트를 빼고 본다([Phase 280](../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md)<!--r546307982661--> · `Q-240` · 묶음 `W8`).
 
 - **2026-11-12 (2차)** — `OC-0041` 칸에 규격 저장소 작업자의 떼어 낸 작업 폴더 준비(`prepare_spec_worktree.ps1` → `spec_worktree.py`)를 더했다(Q-404).
+
+- **2026-11-13** — 시나리오 표에 `OC-0046` 행(새 세션이 저장소를 처음 연다 — 루트 `CLAUDE.md` · `검사 D65`). 경위: [Q-378 계획서](../Works/repo_session_entry_q378/work_plan.md)<!--r525235130077-->(Claude Opus 5.5).
 
 - **2026-11-12** — 시나리오 표에 `OC-0045` 행(표준 입력 python 막기 — `hook H12` · 부르지 않고 셸 명령마다 돈다). 경위: [hooks Phase 165](../Implementation/rule_monitoring/hooks/feature_task/phase_165.md)<!--r809191628945--> (Claude Opus 5.5)
 

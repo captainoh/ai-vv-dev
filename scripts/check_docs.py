@@ -2487,6 +2487,7 @@ UNIVERSAL_CODES = (
     "D55",                 # 대기열 번호는 «저장소» 의 것이다 — 문서 계열과 무관하다
     "D60",                 # 출처는 «수명주기» 로 가른다 — 문서 계열로 답하지 않는다(DD-RM-66)
     "D64",                 # `skills/<이름>/SKILL.md` 라는 «자리» 로 거른다 — 문서 계열이 아니다(DD-RM-75)
+    "D65",                 # 저장소 루트 파일 하나 — 문서 계열과 무관하다(DD-RM-76)
 )
 
 
@@ -8139,6 +8140,51 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
     return out
 
 
+# ── D65 세션이 저절로 읽는 파일 ([DD-RM-76]<!--r718028165068--> · SR-203 · 2026-11-13) ──────────
+#   🔴 인정하는 이름은 `CLAUDE.md` 하나다 — `AGENTS.md` 는 git 밖이라 clone 마다 다르다.
+ROOT_INSTRUCTION = "CLAUDE.md"
+
+
+def check_root_instruction(root: Path, docs: str = "documents") -> list[Finding]:
+    """D65 저장소 루트의 자동 로드 파일이 없거나 그 안의 길이 끊겼나 ([DD-RM-76]<!--r718028165068-->).
+
+    🔴 무엇을 적었나는 재지 않는다([SR-28]) — 있나 · 링크와 열쇠가 풀리나만 본다.
+    🔴 링크는 `check_links`(E3)와 같은 풀이 · 열쇠는 닻 사전과 밖 이름 캐시로 푼다 —
+       그 파일만 다른 잣대로 재면 같은 링크가 자리에 따라 다르게 판정된다.
+    """
+    if docs != "documents":
+        return []                       # 축마다 재면 같은 지적이 세 번 뜬다(D35 와 같다)
+    if not (root / CONFIG_NAME).is_file():
+        return []                       # 체계를 채택하지 않은 저장소 — 이 검사 밖이다(SR-203)
+    path = root / ROOT_INSTRUCTION
+    if not path.is_file():
+        return [Finding("D65", ROOT_INSTRUCTION, 0,
+                        "저장소 루트에 세션이 저절로 읽는 파일이 없다",
+                        "새 세션이 그 저장소의 절차와 함정의 자리를 모르고 시작한다 — "
+                        "`doc-seed` 가 두는 꼴을 갖는다 ([SR-203])")]
+    doc = load(path, root)
+    known = None
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines, 1):
+        if doc.in_fence[i - 1]:
+            continue
+        bare = re.sub(r"`[^`]*`", "", line)
+        for target in LINK.findall(bare):
+            t = target.partition("#")[0].strip()
+            if not t or re.match(r"^(https?|mailto|file):", t):
+                continue                # 같은 파일 안 · 바깥 주소 — 이 검사 밖이다
+            if not (path.parent / t).resolve().exists():
+                out.append(Finding("D65", doc.rel, i, f"가리키는 파일이 없다: {t}",
+                                   "새 세션이 끊긴 길을 믿는다 ([SR-203])"))
+        for m in re.finditer(r"<!--r(\d{12,})-->", bare):
+            if known is None:
+                known = set(_anchor_numbers(root)) | _external_index(root)
+            if m.group(1) not in known:
+                out.append(Finding("D65", doc.rel, i, f"절 참조의 열쇠가 풀리지 않는다: r{m.group(1)}",
+                                   "가리키던 절이 없어졌거나 다른 가지에만 있다 ([SR-203])"))
+    return out
+
+
 # ── D46 규격버전이 «밀렸나» (SR-99 · [SDD_RM §5.8]<!--r416328829223--> · DD-RM-31 · 2026-09-08) ────────
 #   🔴 설정을 두지 않는다 — 이 검사기가 규격 저장소 «안» 에 살고 `scripts/` 는
 #      배포되지 않으므로, 그 저장소가 없으면 이 검사 자체가 없다(SR-84 와 같은 방식).
@@ -8828,6 +8874,7 @@ def _run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_lang_coverage(root, docs)
     findings += check_src_coverage(root, docs)
     findings += check_config_presence(root, docs)
+    findings += check_root_instruction(root, docs)   # D65 (DD-RM-76)
     findings += check_edition_drift(root, docs)
     findings += check_doc_symbols(root, docs_dir, docs)
     findings += check_code_registry(root)
@@ -8928,7 +8975,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -8999,6 +9046,7 @@ CODE_DESC = {
     "D62": "짝 폴더의 조각이 진입 파일의 지도에 없다",
     "D63": "설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다",
     "D64": "SKILL.md 가 한 번 읽기 상한을 넘었다",
+    "D65": "저장소에 세션이 저절로 읽는 파일이 없거나 그 안의 길이 끊겼다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -9143,6 +9191,7 @@ CODE_SINCE: dict[str, str] = {
     "D62": "v8.294",       # 짝 폴더의 조각이 진입 파일의 지도에 없다 ([DD-RM-73]<!--r429803589467-->)
     "D63": "v8.294",       # 설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다 ([DD-RM-74]<!--r607084416161-->)
     "D64": "v8.294",       # SKILL.md 가 한 번 읽기 상한을 넘었다 ([DD-RM-75]<!--r499009739818-->)
+    "D65": "v8.296",       # 세션이 저절로 읽는 파일 ([DD-RM-76]<!--r718028165068-->)
 }
 HELD_MARK = "[판 거름]"
 

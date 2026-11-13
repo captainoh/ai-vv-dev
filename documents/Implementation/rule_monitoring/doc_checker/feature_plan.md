@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-11-13
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -638,6 +638,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-13 (`Q-378` 닫음)** — [Phase 282](feature_task/phase_282.md)<!--r529426810359--> 을 열고 닫았다(완료 705차 · 판 v8.296) — `검사 D65`(`DD-RM-76`) — implements 에 하나(대기열 `Q-378`).
 
 - **2026-11-13 (`W10` 닫음)** — [Phase 281](feature_task/phase_281.md)<!--r153694871979--> 을 열고 닫았다(완료 700차 · 판 v8.294) — `검사 D62` · `D63` · `D64`(`DD-RM-73` ~ `75`) · 설정 열쇠 `skill_read_bytes` — implements 에 셋(대기열 `Q-392` · `Q-384` · 묶음 `W10`).
 

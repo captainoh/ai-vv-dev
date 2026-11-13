@@ -406,6 +406,7 @@ tag: t489237488650
 | `module_task_dual_ownership` | [module 이 «자기» `Project_Task` 를 가질 때의 운영 규칙](module_task_dual_ownership/walkthrough.md)<!--r169439783479--> | 2026-09-02 |
 | `module_task_head_table` | [생성물 머리글 표 선언](module_task_head_table/walkthrough.md)<!--r955087399316--> | 2026-09-10 |
 | `monitoring_category_d` | [감시 층 설계의 범주 표에 범주 `D` 를 올린다](monitoring_category_d/walkthrough.md)<!--r933884974013--> | 2026-10-15 |
+| `monitoring_small_three_w12` | [감시 설계 작은 셋(묶음 `W12`)](monitoring_small_three_w12/walkthrough.md)<!--r358881823189--> | 2026-11-13 |
 | `multi_anchor_rule` | [다중 닻과 접기](multi_anchor_rule/walkthrough.md)<!--r308167603464--> | 2026-09-04 |
 | `multi_session_coordination` | [사람 · 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |

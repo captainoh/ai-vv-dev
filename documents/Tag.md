@@ -692,9 +692,10 @@ tag: t299259570106
 | Q-415 | `675598314084` | Q-415 |  | 수동 | [entry_2026-11-13_w9_alarm_volume.md](Project_Task/completed_691_720/entry_2026-11-13_w9_alarm_volume.md) | 699차 · 2026-11-13 — «잦은 경보는 무시된다»… | 4 |
 | Q-416 | `238091321524` | Q-416 |  | 수동 | [entry_2026-11-13_w9_alarm_volume.md](Project_Task/completed_691_720/entry_2026-11-13_w9_alarm_volume.md) | 699차 · 2026-11-13 — «잦은 경보는 무시된다»… | 5 |
 | Q-417 | `397811570585` | Q-417 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
-| Q-418 | `768788254213` | Q-418 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
-| Q-419 | `992679149096` | Q-419 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
-| Q-420 | `129500397703` | Q-420 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
+| Q-418 | `768788254213` | Q-418 |  | 수동 | [entry_2026-11-13_w12_monitoring_small_three.md](Project_Task/completed_691_720/entry_2026-11-13_w12_monitoring_small_three.md) | (파일) | 7 |
+| Q-419 | `992679149096` | Q-419 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 6 |
+| Q-420 | `129500397703` | Q-420 |  | 수동 | [entry_2026-11-13_w12_monitoring_small_three.md](Project_Task/completed_691_720/entry_2026-11-13_w12_monitoring_small_three.md) | 701차 · 2026-11-13 — 표면 검토 기록 `gra… | 3 |
+| Q-421 | `763560591787` | Q-421 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 48 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -1021,7 +1022,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 833 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 834 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1452,7 +1453,7 @@ tag: t299259570106
 | completed_601_630 | `630562673631` |  |  | 수동 | [completed_601_630.md](Project_Task/completed_601_630.md) | (파일) | 31 |
 | completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](Project_Task/completed_631_660.md) | (파일) | 31 |
 | completed_661_690 | `897714356569` |  |  | 수동 | [completed_661_690.md](Project_Task/completed_661_690.md) | (파일) | 31 |
-| completed_691_720 | `262125054962` |  |  | 수동 | [completed_691_720.md](Project_Task/completed_691_720.md) | (파일) | 11 |
+| completed_691_720 | `262125054962` |  |  | 수동 | [completed_691_720.md](Project_Task/completed_691_720.md) | (파일) | 12 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -2965,7 +2966,7 @@ tag: t299259570106
 | walkthrough | `355356423816` |  |  | 수동 | [walkthrough.md](Works/comment_sweep_2026-09/walkthrough.md) | (파일) | 6 |
 | walkthrough | `357143241819` |  |  | 수동 | [walkthrough.md](Works/doc_code_consistency_sweep/walkthrough.md) | (파일) | 3 |
 | walkthrough | `358531957687` |  |  | 수동 | [walkthrough.md](Works/merge_block_preservation/walkthrough.md) | (파일) | 6 |
-| walkthrough | `358881823189` |  |  | 수동 | [walkthrough.md](Works/monitoring_small_three_w12/walkthrough.md) | (파일) | 2 |
+| walkthrough | `358881823189` |  |  | 수동 | [walkthrough.md](Works/monitoring_small_three_w12/walkthrough.md) | (파일) | 7 |
 | walkthrough | `360176528247` |  |  | 수동 | [walkthrough.md](Works/update_manual/walkthrough.md) | (파일) | 2 |
 | walkthrough | `363056982653` |  |  | 수동 | [walkthrough.md](Works/anchor_lookup_timing/walkthrough.md) | (파일) | 5 |
 | walkthrough | `366312914997` |  |  | 수동 | [walkthrough.md](Works/comment_code_consistency/walkthrough.md) | (파일) | 4 |
@@ -3520,7 +3521,7 @@ tag: t299259570106
 | work_plan | `694055303357` |  |  | 수동 | [work_plan.md](Works/surface_section_grain/work_plan.md) | (파일) | 0 |
 | work_plan | `695039837631` |  |  | 수동 | [work_plan.md](Works/generated_metrics_exemption/work_plan.md) | (파일) | 5 |
 | work_plan | `699690265776` |  |  | 수동 | [work_plan.md](Works/chain_surface_sweep/work_plan.md) | (파일) | 2 |
-| work_plan | `706535768071` |  |  | 수동 | [work_plan.md](Works/monitoring_small_three_w12/work_plan.md) | (파일) | 1 |
+| work_plan | `706535768071` |  |  | 수동 | [work_plan.md](Works/monitoring_small_three_w12/work_plan.md) | (파일) | 3 |
 | work_plan | `715989698184` |  |  | 수동 | [work_plan.md](Works/chain_one_step_up/work_plan.md) | (파일) | 3 |
 | work_plan | `716535836411` |  |  | 수동 | [work_plan.md](Works/staleness_dedup/work_plan.md) | (파일) | 2 |
 | work_plan | `717379246255` |  |  | 수동 | [work_plan.md](Works/section_number_uniqueness/work_plan.md) | (파일) | 4 |
@@ -3806,7 +3807,7 @@ tag: t299259570106
 | work_task | `471176198946` |  |  | 수동 | [work_task.md](Works/chain_entry_rename/work_task.md) | (파일) | 2 |
 | work_task | `471435258500` |  |  | 수동 | [work_task.md](Works/doc_consistency_audit/work_task.md) | (파일) | 0 |
 | work_task | `475362006162` |  |  | 수동 | [work_task.md](Works/deploy_anchor_demotion/work_task.md) | (파일) | 2 |
-| work_task | `476394957073` |  |  | 수동 | [work_task.md](Works/monitoring_small_three_w12/work_task.md) | (파일) | 2 |
+| work_task | `476394957073` |  |  | 수동 | [work_task.md](Works/monitoring_small_three_w12/work_task.md) | (파일) | 3 |
 | work_task | `476718515953` |  |  | 수동 | [work_task.md](Works/entry_prefix_unification/work_task.md) | (파일) | 2 |
 | work_task | `479601272565` |  |  | 수동 | [work_task.md](Works/monitoring_category_d/work_task.md) | (파일) | 2 |
 | work_task | `480650159579` |  |  | 수동 | [work_task.md](Works/ocd_scenario_form/work_task.md) | (파일) | 1 |

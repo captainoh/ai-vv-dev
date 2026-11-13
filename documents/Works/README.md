@@ -410,6 +410,7 @@ tag: t489237488650
 | `multi_session_coordination` | [사람 · 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |
 | `narrow_start_spec` | [규격이 없어 42자리가 같은 곳을 잘못 가리켰다](narrow_start_spec/walkthrough.md)<!--r907149699243--> | 2026-08-30 |
+| `new_alarm_checks_w10` | [새로 알리는 검사 둘(묶음 `W10`)](new_alarm_checks_w10/walkthrough.md)<!--r918697266726--> | 2026-11-13 |
 | `new_feature_phase_layout` | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법](new_feature_phase_layout/walkthrough.md)<!--r849286827581--> | 2026-09-25 |
 | `new_repo_settings` | [새 장치·새 project 의 설정과 Tag](new_repo_settings/walkthrough.md)<!--r923299276981--> | 2026-09-14 |
 | `oc0016_requirements` | [[OC-0016] 이 받을 요구를 세운다](oc0016_requirements/walkthrough.md)<!--r737412044563--> | 2026-09-02 |

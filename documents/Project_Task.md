@@ -29,6 +29,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 새로 알리는 검사 둘 — 진입점 지도 맞대기 · `SKILL.md` 한 번 읽기 상한(묶음 `W10` · `Q-392` · `Q-384`) | 실행 단계 — 층 1 규격 | [진척](Works/new_alarm_checks_w10/work_task.md)<!--r829776718306--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

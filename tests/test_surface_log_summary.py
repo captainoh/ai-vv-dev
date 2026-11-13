@@ -46,12 +46,16 @@ def test_summary_carries_line_coordinates(tmp_path: Path) -> None:
     assert got["C1"] == "-"
 
 
-def test_pass_only_round_keeps_no_full_answer(tmp_path: Path) -> None:
-    """원문은 «어긋난 회차» 에만 — 전량을 담으면 부피가 커 아무도 안 읽는다."""
+def test_violation_only_round_keeps_full_answer(tmp_path: Path) -> None:
+    """원문은 «지적 1 이상» 회차에 — 위반만 찾은 회차(«통과» + `Yes`)도 싣는다(`Q-421` · 2026-11-13).
+
+    종전에는 «어긋난 회차» 에만 실어, 화면에 «위반» 으로 뜬 이 회차는 검토자의 이유 문장이
+    기록에 없었다(실측 29 회차) — 통과 항목의 `why` 는 `Yes` · `No` 뿐이다.
+    """
     log = tmp_path / "a.jsonl"
     S.keep_answer(str(log), "f.md", "e.md",
                   [("C2", "통과", "Yes")], ANSWER, "본문")
-    assert _row(log)["answer"] == ""
+    assert _row(log)["answer"] == ANSWER
 
 
 def test_bad_round_keeps_full_answer(tmp_path: Path) -> None:

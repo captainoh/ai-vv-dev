@@ -497,7 +497,6 @@ def keep_answer(path: str | None, source: str, judged: str,
     #    등급이 모두 「통과」이고 답만 `Yes` 인 회차는 «화면에만 뜨고 사라졌다» —
     #    실측(2026-08-27): 회차 32 중 로그에 남은 것이 21, **11회(34%)를 잃었다.**
     #    🔴 되살릴 수 없다 — 검토자가 비결정적이라 다시 물으면 다른 답이 온다(1 → 2 → 1).
-    hard = any(g != "통과" for _, g, _ in result)
     # 🔴 지적 0 회차도 «등급만» 한 행 남긴다 (`Q-397` · 2026-11-12) — 오탐률의 분모다.
     #    종전에는 여기서 돌아가 «검토가 돈 회차» 를 기록만으로 셀 수 없었다(2026-11-12 측정: 690 행 중 0).
     found = sum(1 for _, g, w in result if g != "통과" or w.strip().startswith("Yes"))
@@ -515,8 +514,10 @@ def keep_answer(path: str | None, source: str, judged: str,
                           "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
                           FINDINGS_KEY: found, VIA_KEY: _VIA,
                           "verdict": verdict,
-                          # 🔴 원문은 «어긋난 회차» 에만 — 전량을 담으면 부피가 커 아무도 안 읽는다
-                          "answer": answer if hard else ""}, ensure_ascii=False)
+                          # 🔴 원문은 «지적 1 이상» 회차에 — 위반만 찾은 회차(«통과» + `Yes`)도 싣는다
+                          #    (`Q-421` · 2026-11-13). 통과 항목의 `why` 는 `Yes` · `No` 뿐이라
+                          #    검토자의 이유 문장이 원문에만 있다. 지적 0 행은 분모라 싣지 않는다.
+                          "answer": answer if found else ""}, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
         #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
         # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어

@@ -1392,7 +1392,7 @@ tag: t299259570106
 | change_log_2026-11-12_v8.290_worktree_first_snags | `874780267732` |  |  | 수동 | [change_log_2026-11-12_v8.290_worktree_first_snags.md](documentation_system/Changelog/change_log_2026-11-12_v8.290_worktree_first_snags.md) | (파일) | 2 |
 | change_log_2026-11-12_v8.291_checker_alignment | `763860499137` |  |  | 수동 | [change_log_2026-11-12_v8.291_checker_alignment.md](documentation_system/Changelog/change_log_2026-11-12_v8.291_checker_alignment.md) | (파일) | 1 |
 | change_log_2026-11-13_v8.292_accumulating_correction | `871168384575` |  |  | 수동 | [change_log_2026-11-13_v8.292_accumulating_correction.md](documentation_system/Changelog/change_log_2026-11-13_v8.292_accumulating_correction.md) | (파일) | 1 |
-| check_docs_repeat_cost | `411637033967` |  |  | 수동 | [check_docs_repeat_cost.md](Analysis/check_docs_repeat_cost.md) | (파일) | 4 |
+| check_docs_repeat_cost | `411637033967` |  |  | 수동 | [check_docs_repeat_cost.md](Analysis/check_docs_repeat_cost.md) | (파일) | 5 |
 | checks_2026-11-08 | `676488795941` |  |  | 수동 | [checks_2026-11-08.md](Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md) | (파일) | 4 |
 | claude_memory_system | `827585985672` |  |  | 수동 | [claude_memory_system.md](Reference/claude_memory_system.md) | (파일) | 8 |
 | claude_memory_system §1 | `866107789794` | claude_memory_system |  | 자동 | [claude_memory_system.md](Reference/claude_memory_system.md) | 1. `MEMORY.md` 는 저장소가 아니라 색인이다 | 1 |

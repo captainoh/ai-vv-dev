@@ -530,6 +530,7 @@ tag: t489237488650
 | `spec_repo_link` | [규격 저장소를 «링크로» 잇는다](spec_repo_link/walkthrough.md)<!--r623790629797--> | 2026-09-08 |
 | `spec_repo_sdd_normative` | [이 저장소의 설계를 «규범» 만 담게 고친다](spec_repo_sdd_normative/walkthrough.md)<!--r325695450048--> | 2026-11-06 |
 | `spec_repo_sdd_normative_rm_top` | [감시 층 · 최상위 설계를 «규범» 만 담게](spec_repo_sdd_normative_rm_top/walkthrough.md)<!--r140527429760--> | 2026-11-11 |
+| `spec_text_cleanup_w5` | [흩어진 낡은 문장 · 박제 폴더 스크립트의 정본 자리 · 누적 수명주기 규칙(묶음 `W5`)](spec_text_cleanup_w5/walkthrough.md)<!--r862432306597--> | 2026-11-13 |
 | `src_dirs_per_repo` | [검사 범위를 저장소가 정하게 한다](src_dirs_per_repo/walkthrough.md)<!--r542894215594--> | 2026-09-02 |
 | `stage_drift_verdict` | [`Q-195` 판정](stage_drift_verdict/walkthrough.md)<!--r789877787728--> | 2026-09-02 |
 | `stale_banner_scope` | [노후 배너의 «범위» 를 한정한다](stale_banner_scope/walkthrough.md)<!--r643500208612--> | 2026-08-02 |

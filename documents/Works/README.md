@@ -249,6 +249,7 @@ tag: t489237488650
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
 | `ai_session_terms` | [조정 구성의 용어 변경](ai_session_terms/walkthrough.md)<!--r569414602713--> | 2026-10-31 |
+| `alarm_volume_w9` | [경보의 양(묶음 `W9`)](alarm_volume_w9/walkthrough.md)<!--r539703719915--> | 2026-11-13 |
 | `alias_length_cap` | [별명 길이 상한](alias_length_cap/walkthrough.md)<!--r408270040566--> | 2026-08-28 |
 | `alias_section_number_loss` | [별명에서 사라진 번호 복원 (303차)](alias_section_number_loss/walkthrough.md)<!--r907330261368--> | 2026-08-26 |
 | `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md)<!--r204320549825--> | 2026-08-26 |

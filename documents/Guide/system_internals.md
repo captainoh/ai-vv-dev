@@ -746,12 +746,16 @@ run(root, scan_dirs, baseline_path, update, as_json, only=None)
 #### `--migrate-baseline` — 기준선을 옮긴다 (2026-11-07 · 체계 `v8.285`)
 
 ```bash
-python scripts/check_doc_staleness.py --all-roots --root . --migrate-baseline
+python scripts/check_doc_staleness.py --root <문서 루트> --migrate-baseline
 ```
 
-**문서 루트마다 한 번이다.** 바이트 해시가 기준선과 같은 항목만 접은 값으로 고쳐 적고 고아 키를 걷는다.
+**문서 루트마다 한 번이다 — 루트마다 `--root` 로 따로 돌리고 루트마다 기준선만 커밋한다.**
+`--all-roots` 로 한 번에 돌려도 값은 같지만, 루트 여럿의 기준선이 한 커밋에 들어 «루트마다 한 커밋» 이 깨진다(2026-11-13 · `Q-386`).
+바이트 해시가 기준선과 같은 항목만 접은 값으로 고쳐 적고 고아 키를 걷는다.
 **찍기가 아니다** — STALE 은 그대로 STALE 이다(*«못 옮김(STALE)»*). 앞뒤 STALE 수가 다르면 쓰지 않고 exit 1 이다.
-**CRLF 로 받은 작업 사본에서 돌린다** — LF 사본에서는 바이트 값이 안 맞아 못 옮긴다. `--update` · `--file` · `--source` 와 함께 쓸 수 없다.
+**기준선을 찍은 때와 같은 줄끝의 작업 사본에서 돌린다** — CRLF 로 찍은 기준선은 CRLF 사본에서만 바이트 값이 맞는다.
+`.gitattributes` 가 `eol=lf` 인 저장소는 작업 사본이 늘 LF 라 받은 그대로 돌린다 — 바이트 값이 곧 접은 값이라 «옮김 0» 이 맞다.
+`--update` · `--file` · `--source` 와 함께 쓸 수 없다.
 **기준선만 따로 커밋한다** — 변경 계약의 `provenance-baseline-updated` 경보가 뜨는 것이 정상이다. 찍기가 아니라 옮기기다.
 
 #### `--who-uses` — 역인덱스
@@ -1195,6 +1199,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-13** — `--migrate-baseline` 절 — 루트마다 `--root` 로 돌리고 루트마다 커밋한다 · «CRLF 로 받은 사본» 을 «기준선을 찍은 때와 같은 줄끝의 사본 — `eol=lf` 저장소는 받은 그대로» 로 고쳤다(Claude Opus 5.5). 경위: [W11 계획](../Works/sdd_spec_questions_w11/work_plan.md)<!--r991593496697--> 물음 4.
 
 - **2026-11-13 (2차)** — 코드 표 `D` 행을 `D64` 까지 — 나뉜 문서의 지도(`D62`) · 설계의 Feature 표(`D63`) · `SKILL.md` 분량(`D64`)(대기열 `Q-392` · `Q-384` · 묶음 `W10` · Claude Opus 5.5 · 작업자 AI 세션).
 

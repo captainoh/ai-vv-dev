@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-13
 status: closed
+tag: t583292119395
 ---
 
 # 결과 보고 — 위반만 찾은 회차의 원문 · «언제 없는 현재» 한 줄(묶음 `W13`)
@@ -10,7 +11,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | 표면 검토 기록이 «지적 1 이상» 회차에 검토자 원문을 남기게 했다(설계 `010` `§1` · `check_surface.py`) · Tag 도구 설계 `110` 의 시점 없는 한 줄 |
-| 결과 | `Q-421` · `Q-419` 닫음 · 판 그대로 — 완료 [702차](../../Project_Task/completed_691_720/entry_2026-11-13_w13_surface_answer_keep.md) · 구현은 [surface_checker Phase 235](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_235.md) |
+| 결과 | `Q-421` · `Q-419` 닫음 · 판 그대로 — 완료 [702차](../../Project_Task/completed_691_720/entry_2026-11-13_w13_surface_answer_keep.md)<!--r763560591787--> · 구현은 [surface_checker Phase 235](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_235.md)<!--r287811273287--> |
 
 ## 1. 계획대로 되지 않은 것
 

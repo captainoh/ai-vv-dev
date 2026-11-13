@@ -13,7 +13,7 @@ tag: t763560591787
 | **구간** | [691~720차](../completed_691_720.md)<!--r262125054962--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-421`(이 파일의 닻) |
 | **닫은 칸** | [Q-419]<!--t992679149096--> — 남은 `110` 몫(`010` 몫은 [701차](entry_2026-11-13_w12_monitoring_small_three.md)<!--r768788254213--> 가 닫았다) |
-| **경위** | [surface_answer_keep_w13 계획서](../../Works/surface_answer_keep_w13/work_plan.md) · [진척](../../Works/surface_answer_keep_w13/work_task.md) · [결과 보고](../../Works/surface_answer_keep_w13/walkthrough.md) · [surface_checker Phase 235](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_235.md) |
+| **경위** | [surface_answer_keep_w13 계획서](../../Works/surface_answer_keep_w13/work_plan.md)<!--r503756320593--> · [진척](../../Works/surface_answer_keep_w13/work_task.md)<!--r944371713268--> · [결과 보고](../../Works/surface_answer_keep_w13/walkthrough.md)<!--r583292119395--> · [surface_checker Phase 235](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_235.md)<!--r287811273287--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

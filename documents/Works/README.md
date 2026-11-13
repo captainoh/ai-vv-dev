@@ -498,6 +498,7 @@ tag: t489237488650
 | `sdd_pilot_feedback_round4` | [시범 되먹임 4차를 규격에 들인다](sdd_pilot_feedback_round4/walkthrough.md)<!--r636715843072--> | 2026-11-07 |
 | `sdd_readability_cells` | [SDD 규격에 «해당할 때만 쓰는 칸» 셋을 더한다](sdd_readability_cells/walkthrough.md)<!--r503404852705--> | 2026-10-14 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
+| `sdd_spec_questions_w11` | [설계 규격 물음 넷(묶음 `W11`)](sdd_spec_questions_w11/walkthrough.md)<!--r277770916302--> | 2026-11-13 |
 | `sdd_unit_placement` | [`SDD` 층 기준을 «`Unit`» 으로 옮겼다](sdd_unit_placement/walkthrough.md)<!--r889375625898--> | 2026-09-02 |
 | `section3_followup` | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264--> | 2026-08-19 |
 | `section3_renumber` | [체계 §4 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |
@@ -550,7 +551,7 @@ tag: t489237488650
 | `subtree_split_fallback` | [계획대로 되지 않은 것 — `subtree split` 대체 경로](subtree_split_fallback/walkthrough.md)<!--r611514891188--> | 2026-09-17 |
 | `subtree_split_skip` | [subtree 를 둘 이상 품은 저장소에서 split 을 부르지 않는다](subtree_split_skip/walkthrough.md)<!--r757766502670--> | 2026-10-30 |
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
-| `surface_answer_keep_w13` | [위반만 찾은 회차의 원문 · «언제 없는 현재» 한 줄(묶음 `W13`)](surface_answer_keep_w13/walkthrough.md) | 2026-11-13 |
+| `surface_answer_keep_w13` | [위반만 찾은 회차의 원문 · «언제 없는 현재» 한 줄(묶음 `W13`)](surface_answer_keep_w13/walkthrough.md)<!--r583292119395--> | 2026-11-13 |
 | `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
 | `surface_direct_cmd` | [턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(묶음 `W4-0`)](surface_direct_cmd/walkthrough.md)<!--r345365413333--> | 2026-11-12 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |

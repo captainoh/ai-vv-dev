@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-13
 status: closed
+tag: t503756320593
 ---
 
 # 위반만 찾은 회차의 원문 · Tag 도구 설계의 «언제 없는 현재» 한 줄(묶음 `W13`) — 계획
@@ -12,8 +13,8 @@ status: closed
 | **대기열** | [Q-419]<!--r992679149096--> 의 남은 몫(`110` 줄) · [Q-421](../../Project_Task/completed_691_720/entry_2026-11-13_w13_surface_answer_keep.md)<!--r763560591787--> |
 | **변경 대상(예정)** | Tag 도구 설계 조각 `050_SDD_tag_tool/110_external.md` [SDD_tag_tool §11.13]<!--r311048614776--> 한 줄(`Q-419`) · 감시 설계 조각 `020_SDD_rule_monitoring/010_categories.md` `§1` 기록 단락(`Q-421`) — 물음 2 의 답이 (나)이면 `scripts/check_surface.py` `keep_answer` · 시험이 더해진다 |
 | **성격** | `Works` 하나 — 이 묶음은 끝나면 종료된다. 물음 2 를 (나)로 골라 `rule_monitoring` 의 `surface_checker` Feature 에 Phase 가 서서 자리가 둘이 됐다 — **조율형**이다. 조율표는 «설계 판단» 절 끝에 있다([체계 §4.8.8]<!--r135776853986-->) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
-| **상태** | 닫혔다(2026-11-13) — 결과는 [walkthrough](walkthrough.md) · 완료 702차 — 물음 1 (가) · 물음 2 (나) · 물음 3 권고대로 · 판 안 올림(조정 쪽 결정 · 사람 위임 «(3) aas 위임.») |
+| **진척** | [work_task.md](work_task.md)<!--r944371713268--> · 결과는 [walkthrough](walkthrough.md)<!--r583292119395--> |
+| **상태** | 닫혔다(2026-11-13) — 결과는 [walkthrough](walkthrough.md)<!--r583292119395--> · 완료 702차 — 물음 1 (가) · 물음 2 (나) · 물음 3 권고대로 · 판 안 올림(조정 쪽 결정 · 사람 위임 «(3) aas 위임.») |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261113_7` |
 
 ---
@@ -145,7 +146,7 @@ status: closed
 | Phase | 무엇 | 자리 |
 |-------|------|------|
 | A | 설계 층 — `110` 293 · `010` `§1` 원문 조건 · 두 변경이력 | 여기(이 폴더) |
-| B | 구현 층 — `keep_answer` 원문 조건 · 주석 · 시험 | [surface_checker Phase 235](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_235.md) |
+| B | 구현 층 — `keep_answer` 원문 조건 · 주석 · 시험 | [surface_checker Phase 235](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_235.md)<!--r287811273287--> |
 | C | 마감 — 대기열 · 완료 이력 · `walkthrough` | 여기(이 폴더) |
 
 ## 5. 영향 범위
@@ -175,7 +176,7 @@ status: closed
 
 물음 1 (가) · 물음 2 (나) · 물음 3 권고대로 · 판 안 올림 — 조정 쪽 결정 · 사람 위임(근거 원문 «(3) aas 위임.»).
 구현 층에서 조정자 지적으로 코드 주석을 새 규범에 맞추고 `hard` 를 걷었다 — 계획에 없던 몫이다.
-계획대로 되지 않은 것은 [walkthrough](walkthrough.md) 가 갖는다.
+계획대로 되지 않은 것은 [walkthrough](walkthrough.md)<!--r583292119395--> 가 갖는다.
 
 ## 변경이력
 

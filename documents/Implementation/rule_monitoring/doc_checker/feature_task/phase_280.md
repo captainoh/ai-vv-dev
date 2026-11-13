@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-13
-status: draft
+status: closed
 tag: t546307982661
 ---
 
@@ -14,7 +14,7 @@ tag: t546307982661
 | **대기열** | `Q-240` |
 | **이행** | 설계 [상태검사집합]<!--r132571989905--> 의 두 규범 — «한 실행 안의 캐시» · «8단계는 하위 저장소 루트만 본다»([DD-RM-01]<!--r711883871262--> 의 절) |
 | **변경 대상** | `scripts/check_docs.py`(`run_scope` · `load` · `entry_dirs` · `section_node_dirs` · `run` · `run_one` · `--subroots-only`) · `scripts/check_all.py`(8단계 인자) · 새 시험 `tests/test_check_docs_run_cache.py` |
-| **상태** | 구현 · 측정 끝 — 묶음 `W8` 마감에서 닫는다 |
+| **상태** | 닫았다(2026-11-13) — 완료 697차 · 판은 안 올림 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261113` |
 
 ### 조정 기록
@@ -30,7 +30,7 @@ tag: t546307982661
 - **`entry_dirs` · `section_node_dirs`** — 실행 안에서만 기억한다. 종전 `_ENTRY_CACHE` 는 비우는 자리가 없어, 한 프로세스의 둘째 실행이 첫 실행의 진입점 판정을 그대로 읽었다(시험이 재현).
 - **`--subroots-only`** — `--all-roots` 에서 주 루트를 뺀다. `check_all` 8단계가 넘긴다 · 손으로 부르는 `--all-roots` 는 그대로다.
 
-### 2. 계획에서 넓힌 것 — `lru_cache` 도 비운다
+### 2. 계획에서 넓혔다 — `lru_cache` 도 비운다(조정 쪽이 받았다 · «W8 판 — 안 올림 · lru_cache 넓힘 받음»)
 
 계획서 물음 1 의 답은 캐시 셋(`load` · `section_node_dirs` · `_ENTRY_CACHE`)이었다.
 구현에서 보니 `_node_folders` 가 `section_node_dirs` 의 결과를 `lru_cache` 로 다시 기억한다 — 셋만 비우면 다음 실행이 여전히 낡은 판정을 받는다.
@@ -65,4 +65,5 @@ tag: t546307982661
 
 ## 변경이력
 
+- **2026-11-13 (닫음)** — 닫았다 — 묶음 `W8` 마감 · 판은 안 올림 · 완료 697차.
 - **2026-11-13** — 열었다 · 시험 먼저 · 구현(묶음 `W8` 층 2 · 3).

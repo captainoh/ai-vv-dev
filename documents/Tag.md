@@ -47,7 +47,7 @@ tag: t299259570106
 | 0008_false_positive_layers | `905988907648` |  |  | 수동 | [0008_false_positive_layers.md](Decisions/0008_false_positive_layers.md) | (파일) | 13 |
 | 0009_vv_process_as_collaboration_model | `379897924270` |  |  | 수동 | [0009_vv_process_as_collaboration_model.md](Decisions/0009_vv_process_as_collaboration_model.md) | (파일) | 8 |
 | 000_OCD_ai_agent_skills | `268616193816` |  |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | (파일) | 27 |
-| 000_SDD_ai_agent_skills | `480729162539` |  |  | 수동 | [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md) | (파일) | 23 |
+| 000_SDD_ai_agent_skills | `480729162539` |  |  | 수동 | [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md) | (파일) | 22 |
 | 000_SyRS_ai_agent_skills | `689615740742` |  |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 73 |
 | 0010_pilot_hello_spec_exemption | `340398109046` |  |  | 수동 | [0010_pilot_hello_spec_exemption.md](Decisions/0010_pilot_hello_spec_exemption.md) | (파일) | 6 |
 | 0011_drop_applied_system_version | `762869056553` |  |  | 수동 | [0011_drop_applied_system_version.md](Decisions/0011_drop_applied_system_version.md) | (파일) | 2 |
@@ -354,6 +354,9 @@ tag: t299259570106
 | DD-RM-70 | `883654895328` | DD-RM-70 |  | 수동 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md) | 3.16 hook `H12` — 표준 입력으로 python … | 11 |
 | DD-RM-71 | `407229113227` | DD-RM-71 |  | 수동 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md) | 10.11 시험 항목 표의 요구가 머리글 `verifies`… | 8 |
 | DD-RM-72 | `405974970011` | DD-RM-72 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.15.2 hook 이 남기는 기록은 그 저장소의 원래 작… | 25 |
+| DD-RM-73 | `429803589467` | DD-RM-73 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D62` — 짝 폴더의 조각이 진입 파일의 지도에 없… | 4 |
+| DD-RM-74 | `607084416161` | DD-RM-74 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D63` — 설계의 Feature 표에 그 Unit … | 3 |
+| DD-RM-75 | `499009739818` | DD-RM-75 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D64` — `SKILL.md` 가 한 번 읽기 상한… | 6 |
 | DD-SK-01 | `359949656133` | DD-SK-01 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.4.1 나눈 뒤 확인 도구 ( · · · DD-SK-01) | 15 |
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 11 |
 | DD-SK-03 | `486446433449` | DD-SK-03 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.5.2 지시서 칸 ( · · · DD-SK-03) | 15 |
@@ -908,9 +911,9 @@ tag: t299259570106
 | SR-198 | `550141757537` | SR-198 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-198 · 시험 계획의 항목 표가 받는 요구가 머리글 … | 10 |
 | SR-199 | `672352014415` | SR-199 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-199 · 떼어 낸 작업 폴더의 세션도 원래 작업 폴더… | 18 |
 | SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
-| SR-200 | `590622385998` | SR-200 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-200 · 나뉜 문서의 조각이 진입 파일의 지도에 없으… | 3 |
-| SR-201 | `764669897629` | SR-201 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-201 · 설계가 둔 Feature 표에 그 Unit … | 3 |
-| SR-202 | `483518776005` | SR-202 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-202 · skill 의 본문이 AI 가 한 번에 읽는… | 3 |
+| SR-200 | `590622385998` | SR-200 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-200 · 나뉜 문서의 조각이 진입 파일의 지도에 없으… | 7 |
+| SR-201 | `764669897629` | SR-201 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-201 · 설계가 둔 Feature 표에 그 Unit … | 7 |
+| SR-202 | `483518776005` | SR-202 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-202 · skill 의 본문이 AI 가 한 번에 읽는… | 8 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
 | SR-23 | `696691495862` | SR-23 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-23 · 개인 대화 이력·자동 메모리 내용 이식 | 6 |
@@ -3556,7 +3559,7 @@ tag: t299259570106
 | work_plan | `830837857809` |  |  | 수동 | [work_plan.md](Works/answer_log_eol/work_plan.md) | (파일) | 1 |
 | work_plan | `830973502748` |  |  | 수동 | [work_plan.md](Works/tag_alias_derivation/work_plan.md) | (파일) | 7 |
 | work_plan | `832048319157` |  |  | 수동 | [work_plan.md](Works/doc_system_refactor/work_plan.md) | (파일) | 4 |
-| work_plan | `833033239155` |  |  | 수동 | [work_plan.md](Works/new_alarm_checks_w10/work_plan.md) | (파일) | 0 |
+| work_plan | `833033239155` |  |  | 수동 | [work_plan.md](Works/new_alarm_checks_w10/work_plan.md) | (파일) | 2 |
 | work_plan | `836940419171` |  |  | 수동 | [work_plan.md](Works/doc_code_consistency_sweep/work_plan.md) | (파일) | 6 |
 | work_plan | `838293803200` |  |  | 수동 | [work_plan.md](Works/changelog_generator_generalize/work_plan.md) | (파일) | 3 |
 | work_plan | `841278902834` |  |  | 수동 | [work_plan.md](Works/generated_index_exemption/work_plan.md) | (파일) | 6 |
@@ -4095,10 +4098,10 @@ tag: t299259570106
 | 상태검사집합 | `132571989905` | 상태검사집합 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 2.3 상태 검사기 — 경로마다 검사 «집합» 이 다르다 | 20 |
 | 선언대조 | `743178289787` | 선언대조 |  | 수동 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md) | 10.7 두 벌이 갈리는 것을 «그 자리에서» 잡는다 — `… | 5 |
 | 설계결정 | `296870413911` | 설계결정 |  | 수동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 2. 설계 결정과 근거 — `Decisions/` 가 정본이다 | 1 |
-| 설정파일 | `284756006030` | 설정파일 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5.1 `.doccheck.json` — 무엇을 담고 어디에… | 13 |
+| 설정파일 | `284756006030` | 설정파일 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 5.1 `.doccheck.json` — 무엇을 담고 어디에… | 14 |
 | 셋째축정본 | `528858501608` | 셋째축정본 |  | 수동 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md) | 셋째 축이 «이행표» 가 아니라 frontmatter 를 보… | 0 |
 | 소스열쇠 | `614536483048` | 소스열쇠 |  | 수동 | [052_reference.md](documentation_system/052_reference.md) | 소스 주석의 절 참조도 열쇠를 갖는다 — 기계는 붙이지 않는… | 24 |
-| 스킬감시 | `224911059522` | 스킬감시 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 4. 이 층은 어떻게 감시되나 | 3 |
+| 스킬감시 | `224911059522` | 스킬감시 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 4. 이 층은 어떻게 감시되나 | 4 |
 | 스킬구성 | `375666842708` | 스킬구성 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 1.1 한 스킬은 무엇으로 이루어지나 | 5 |
 | 스킬묶음 | `794295322084` | 스킬묶음 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 2. 묶음 — 함께 움직이는 것끼리 | 13 |
 | 스킬배포 | `849380673696` | 스킬배포 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 3. 배포 — 여기서 정하지 않는다 | 1 |
@@ -4177,7 +4180,7 @@ tag: t299259570106
 | 체계 §4.14 | `358220900784` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.14 `task` 문서의 3층 구조 | 49 |
 | 체계 §4.14.1 | `402119987912` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.14.1 세 층을 오갈 때 | 14 |
 | 체계 §4.14.2 | `183608548257` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.14.2 흡수된 module 이 있을 때 — `modul… | 53 |
-| 체계 §4.15 | `684398677296` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 128 |
+| 체계 §4.15 | `684398677296` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 129 |
 | 체계 §4.2 | `567375572245` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.2 OCD — Operation Concept Descr… | 30 |
 | 체계 §4.3 | `792946692768` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.3 SyRS — System Requirement Spe… | 35 |
 | 체계 §4.3.1 | `153137256415` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.3.1 요구를 «넓히지» 않고 신설한다 (v8.75 · … | 29 |
@@ -4185,7 +4188,7 @@ tag: t299259570106
 | 체계 §4.3.3 겹침대역 | `489388981619` | 체계 | 겹침대역 | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.3.3 겹침은 «같은 대역 안» 에서 본다 (2026-0… | 2 |
 | 체계 §4.4 | `426141148480` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4 SDD — System Design Descripti… | 55 |
 | 체계 §4.4.0 | `606469517216` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.0 helper — 요구가 없는 기능의 자리 (v7.… | 22 |
-| 체계 §4.4.1 | `750361799249` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.1 `SDD_Top` / `SDD_sub` 분리 | 46 |
+| 체계 §4.4.1 | `750361799249` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.1 `SDD_Top` / `SDD_sub` 분리 | 45 |
 | 체계 §4.4.2 | `399211200371` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.4.2 이행표 — 기계도 읽는다 (이 문서 v8.79) | 44 |
 | 체계 §4.5 | `942332757555` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.5 Implementation — 계획 (박제 해제) | 26 |
 | 체계 §4.6 | `707445536403` | 체계 |  | 자동 | [041_chain.md](documentation_system/041_chain.md) | 4.6 Implementation — 진척 (`feature… | 3 |
@@ -4224,7 +4227,7 @@ tag: t299259570106
 | 체계 §5.7.1 | `674405830696` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.7.1 파일명은 영문으로 쓴다 (v8.1) | 26 |
 | 체계 §5.7.2 | `443776816272` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 20 |
 | 체계 §5.8 | `441713911741` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.8 가독성 | 0 |
-| 체계 §5.9 | `333758366061` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 161 |
+| 체계 §5.9 | `333758366061` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 162 |
 | 체계 §6 | `694602488538` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6. 수명주기 — 3분류로 단순화 | 74 |
 | 체계 §6.1 | `550035032975` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.1 왜 3분류인가 — 더 잘게 나누면 왜 나쁜가 | 2 |
 | 체계 §6.2 | `311804512308` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 113 |

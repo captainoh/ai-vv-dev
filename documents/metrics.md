@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 61건 · 가장 오래된 것 153일** (기준일 2026-11-13)
+**미정 60건 · 가장 오래된 것 153일** (기준일 2026-11-13)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -44,7 +44,6 @@ source:
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 98 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 체계 문서는 이 규칙의 대상이 아니다 | 2026-08-07 | 98 |
 | [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 3. 설계 간 접점 | 2026-08-09 | 96 |
-| [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md)<!--r480729162539--> · 4. 분할된 설계 | 2026-08-09 | 96 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 동작 — 껍데기가 경로를 뽑아 상태 검사기에 넘긴다 | 2026-08-14 | 91 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 착수 동기는 이었고 이행 요구는 다 | 2026-08-14 | 91 |
 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 않는다 — 조건을 제시한다 | 2026-08-14 | 91 |

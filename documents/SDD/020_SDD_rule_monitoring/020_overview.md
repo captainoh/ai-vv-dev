@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t341432359681
 source:
@@ -295,7 +295,7 @@ hook 만의 것이 아니라 `§4` 의 변경 계약·신선도도 이 축 위�
 `feature_task`·`completed`)에는 **구역 경계를 정한 곳이 없다.**
 좁히려면 **먼저 규격을 세워야** 하고, 그 순간 이 항목은 다른 크기의 작업이 된다(추정).
 
-**세는(count) 규칙은 `Works/append_region_exemption/count_append_exempt.py` 가 갖는다** —
+**세는(count) 규칙은 `scripts/measure/count_append_exempt.py` 가 갖는다** — 처음 쓴 것은 박제 폴더 `Works/append_region_exemption/` 에 그때의 것으로 남는다 ·
 **절대값이 아니라 «전후 차이» 로 잰다.** 절대값은 남의 작업으로도 움직인다(추정).
 
 #### 신설 시점에는 「고칠 수 없는 문서」가 아니다

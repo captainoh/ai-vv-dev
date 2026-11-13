@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-12
+updated: 2026-11-13
 status: reviewed
 tag: t475985684991
 source:
@@ -157,7 +157,7 @@ source:
 재료를 넓히는 값은 무한하지 않다.
 
 **부피를 «어떻게 재는가» 는 계측기가 갖는다** 🔴 (2026-08-28 · `Q-160`) —
-`documents/Works/candidate_volume_ruler/count_c2_volume.py` 의 「세는(count) 규칙」이 정본이다.
+`scripts/measure/count_c2_volume.py` 의 「세는(count) 규칙」이 정본이다 — 처음 쓴 것은 박제 폴더 `Works/candidate_volume_ruler/` 에 그때의 것으로 남는다.
 **수치는 여기 옮겨 적지 않는다**(작업 원칙 [WP-21]<!--r476959438020-->) — `--both` 로 돌린다.
 
 **자를 안 밝히면 정직한 측정 둘이 반대로 답한다** 🔴. 빈 줄을 분모에 넣으면 상한 «안»,

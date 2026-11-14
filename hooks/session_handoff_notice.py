@@ -184,8 +184,27 @@ def ledger_lines(start: Path) -> list[str]:
                                       if par else "병렬 가지가 아니다")]
         if mine:
             out.append(f"  이 가지 몫 번호: {', '.join(mine)}")
+        # 🔴 함께 열 수 상한 · 물결 · 들이기 순서도 여기서 알린다 — 새 AI 세션 무리가 사람 없이 알아차린다(DD-RM-79 25.5 · W21)
+        n_open = len(L.open_branches(orig))
+        lim = L.read_limit(orig)
+        out.append(f"  열린 가지 {n_open} · " + (
+            f"이 장치의 함께 열 수 상한 {lim['value']}(정함 {lim.get('at')} · «{lim.get('by')}») — "
+            f"저장 자리 {L.config_path(orig)} · 바꾸려면 사람의 결정을 받아 limit --set"
+            if lim else f"함께 열 수 상한을 정하지 않았다 — {L.limit_hint(orig)}"))
         if par:
-            out.append("  들이기 때: number_ledger.py land → «Ledger: …» 커밋 → check_all 20단계")
+            d = L.read_json(L.pend(orig) / L.BRANCHES / f"{L.safe_branch(b)}.json")
+            sched = L.read_json(L.pend(orig) / L.SCHEDULE)
+            order = sched.get("merge_order", [])
+            if d.get("wave"):
+                pos = order.index(d["plan"]) + 1 if d.get("plan") in order else "?"
+                out.append(f"  마지막 스케줄: 이 가지는 물결 {d['wave']} · 들이기 순서 {pos}/{len(order)} — "
+                           f"차례는 조정자의 «들이기 단계 시작» 으로만 넘어온다")
+            else:
+                out.append(f"  이 가지는 스케줄 밖에서 열렸다 — 사유: {d.get('allow_unscheduled') or '없음'}")
+            out.append("  작업 중: 계획서 «변경 대상» 밖 파일을 고치게 되면 먼저 멈추고 조정자에게 알린다 · "
+                       "앞 묶음이 들어가면 제 가지에 main 을 합쳐 회귀를 돈다")
+            out.append("  들이기 때: 커밋 직전에 한 번 number_ledger.py land → «Ledger: …» 커밋 → check_all 20단계 · "
+                       "부딪힘은 등급(L0 ~ L4)대로 풀고 진척 «부딪힘 풀이» 에 남긴다")
         return out
     except Exception:                               # 🔴 알림이 세션 시작을 막지 않는다
         return []

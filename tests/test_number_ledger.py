@@ -56,7 +56,10 @@ class Repo:
         git(self.orig, "config", "user.email", "t@t")
         git(self.orig, "config", "user.name", "t")
         git(self.orig, "config", "core.autocrlf", "false")
-        (self.orig / ".gitignore").write_text(".ledger/pending/\n", encoding="utf-8")
+        (self.orig / ".gitignore").write_text(".ledger/pending/\n.surface_check.json\n", encoding="utf-8")
+        # 🔴 함께 열 수 상한은 장치 설정에 사람이 정한다(DD-RM-81) — 앞선 시험은 넉넉한 값으로 갈음한다
+        L.write_json(self.orig / ".surface_check.json",
+                     {L.LIMIT_KEY: {"value": 9, "by": "시험", "at": "2026-11-14"}})
         d = self.orig / "documents"
         (d / "Implementation" / "U" / "F" / "feature_task").mkdir(parents=True)
         (d / "Implementation" / "U" / "F" / "feature_task" / "phase_01.md").write_text("x\n", encoding="utf-8")
@@ -114,7 +117,7 @@ class CallerAndOwner(Base):
 
     def test_other_session_refused_with_takeover_hint(self):
         run("--root", self.root(), "claim")
-        run("--root", self.root(), "open-branch", "w1")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
         with mock.patch.dict(os.environ, {L.SESSION_ENV: "local_new"}):
             rc, out = run("--root", self.root(), "reserve", "Q", "--branch", "w1")
             self.assertEqual(rc, L.EXIT_REFUSE)
@@ -132,7 +135,7 @@ class Reserve(Base):
     def setUp(self):
         super().setUp()
         run("--root", self.root(), "claim")
-        run("--root", self.root(), "open-branch", "w1")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
 
     def test_unregistered_branch_refused(self):
         rc, out = run("--root", self.root(), "reserve", "SR", "--branch", "nope")
@@ -186,7 +189,7 @@ class Landing(Base):
         super().setUp()
         self.wt = self.repo.worktree("w1")
         run("--root", self.root(), "claim")
-        run("--root", self.root(), "open-branch", "w1")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
 
     def write_number(self, alias: str, num: str):
         tag = self.wt / "documents" / "Tag.md"
@@ -201,7 +204,7 @@ class Landing(Base):
         self.assertIn("SR-209 는 장부에 이 가지(w1) 몫으로 없다", out)
 
     def test_other_branch_number_blocked(self):
-        run("--root", self.root(), "open-branch", "w2")
+        run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험")
         alias = run("--root", self.root(), "reserve", "SR", "--branch", "w2")[1].strip()
         self.write_number(alias, "100000000209")
         rc, out = run("--root", str(self.wt), "check")
@@ -256,21 +259,21 @@ class Candidates(Base):
             (wt / "CHANGELOG.md").write_text(b + "\n", encoding="utf-8")
             git(wt, "add", "-A")
             git(wt, "commit", "-qm", b)
-        run("--root", self.root(), "open-branch", "w1")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
 
     def test_overlap_refused_then_recorded(self):
-        rc, out = run("--root", self.root(), "open-branch", "w2")
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험")
         self.assertEqual(rc, L.EXIT_REFUSE)
         self.assertIn("shared.md", out)
         self.assertNotIn("CHANGELOG.md", out)                  # 사슬 층 변경이력은 겹침이 아니다
-        rc, _ = run("--root", self.root(), "open-branch", "w2", "--allow-overlap", "사람 결정")
+        rc, _ = run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험", "--allow-overlap", "사람 결정")
         self.assertEqual(rc, 0)
         self.assertIn("사유: 사람 결정", run("--root", self.root(), "list")[1])
         wt2 = self.tmp / "w2"
         self.assertIn("사유: 사람 결정", run("--root", str(wt2), "check")[1])
 
     def test_candidates_report_overlap_with_confidence(self):
-        run("--root", self.root(), "open-branch", "w2", "--allow-overlap", "x")
+        run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험", "--allow-overlap", "x")
         out = run("--root", self.root(), "candidates")[1]
         self.assertIn("w1 · w2: 겹침: shared.md (확신도 높음)", out)
 
@@ -278,7 +281,7 @@ class Candidates(Base):
 class D55AndHook(Base):
     def test_ledger_queue_numbers(self):
         run("--root", self.root(), "claim")
-        run("--root", self.root(), "open-branch", "w1")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
         run("--root", self.root(), "reserve", "Q", "--branch", "w1")
         self.assertEqual(L.ledger_queue_numbers(self.repo.orig), {436})
 
@@ -286,10 +289,229 @@ class D55AndHook(Base):
         import session_handoff_notice as H
         self.assertEqual(H.ledger_lines(self.repo.orig), [])
         run("--root", self.root(), "claim")
-        run("--root", self.root(), "open-branch", "main")
+        run("--root", self.root(), "open-branch", "main", "--allow-unscheduled", "시험")
         lines = H.ledger_lines(self.repo.orig)
         self.assertIn("주인 조정자 local_coord", lines[0])
         self.assertIn("병렬 가지다", lines[1])
+
+
+PLAN = """---
+type: work_plan
+---
+
+# 계획
+
+| 항목 | 내용 |
+|------|------|
+| **변경 대상** | {targets} |
+| **제공 · 필요** | {deps} |
+| **사슬 항목** | {chain} |
+| **판 올림 예측** | {edition} |
+"""
+
+
+class W21Base(Base):
+    """묶음 `W21` — 스케줄 · 상한 · 계획 밖 · 들인 가지 내리기([DD-RM-81] · [DD-RM-82] · [SR-212] · [SR-213])."""
+
+    def plan(self, name: str, targets: str, deps: str = "없다", chain: str = "없다",
+             edition: str = "안 올린다", where: Path | None = None) -> str:
+        rel = f"documents/Works/{name}/work_plan.md"
+        p = (where or self.repo.orig) / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(PLAN.format(targets=targets, deps=deps, chain=chain, edition=edition), encoding="utf-8")
+        return rel
+
+    def commit_orig(self, msg: str = "plans"):
+        git(self.repo.orig, "add", "-A")
+        git(self.repo.orig, "commit", "-qm", msg)
+
+
+class Limit(W21Base):
+    """함께 열 수 상한 — 사람이 장치마다 정하고 AI 가 추천한다(SR-212 · H4 (가))."""
+
+    def setUp(self):
+        super().setUp()
+        (self.repo.orig / ".surface_check.json").unlink()
+        run("--root", self.root(), "claim")
+
+    def test_unset_device_refuses_with_recommendation(self):
+        with mock.patch.object(L, "recommend", return_value=(4, "코어 32 · 메모리 64 GB")):
+            rc, out = run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "t")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn("정하지 않았다", out)
+        self.assertIn("추천 4", out)
+        self.assertIn("limit --set", out)
+        self.assertIn(".surface_check.json", out)
+
+    def test_set_value_is_kept_and_enforced(self):
+        rc, out = run("--root", self.root(), "limit", "--set", "1", "--by", "사람의 말")
+        self.assertEqual(rc, 0, out)
+        cfg = L.read_json(self.repo.orig / ".surface_check.json")[L.LIMIT_KEY]
+        self.assertEqual((cfg["value"], cfg["by"]), (1, "사람의 말"))
+        self.assertIn("recommended", cfg)
+        self.assertEqual(run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "t")[0], 0)
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "t")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn("상한 1", out)
+        self.assertIn("사람의 말", run("--root", self.root(), "limit")[1])
+
+    def test_recommend_formula(self):
+        with mock.patch.object(L, "cores", return_value=32), mock.patch.object(L, "memory_gb", return_value=64):
+            self.assertEqual(L.recommend()[0], 4)
+        with mock.patch.object(L, "cores", return_value=32), mock.patch.object(L, "memory_gb", return_value=16):
+            self.assertEqual(L.recommend()[0], 1)
+        with mock.patch.object(L, "cores", return_value=4), mock.patch.object(L, "memory_gb", return_value=None):
+            self.assertEqual(L.recommend()[0], 1)
+
+
+class Schedule(W21Base):
+    """스케줄 — 의존으로 물결과 들이기 순서를 짜고, 스케줄에 없는 묶음은 사유로만 연다(SR-212 · E7)."""
+
+    def setUp(self):
+        super().setUp()
+        run("--root", self.root(), "claim")
+        self.a = self.plan("a", "`shared.md`")
+        self.b = self.plan("b", "`shared.md`")
+        self.c = self.plan("c", "`c.md`", deps="제공: `newcmd`")
+        self.d = self.plan("d", "`d.md`", deps="필요: `newcmd`")
+        self.e = self.plan("e", "`e.md`")
+        self.commit_orig()
+
+    def test_waves_and_order(self):
+        rc, out = run("--root", self.root(), "schedule", "--plan", self.a, self.b, self.c, self.d, self.e)
+        self.assertEqual(rc, 0, out)
+        s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
+        wave = {p: i for i, w in enumerate(s["waves"]) for p in w}
+        self.assertNotEqual(wave[self.a], wave[self.b])          # 같은 파일 — 다른 물결
+        self.assertLess(wave[self.c], wave[self.d])              # 제공이 앞
+        self.assertLess(s["merge_order"].index(self.c), s["merge_order"].index(self.d))
+        self.assertEqual(wave[self.e], 0)
+        self.assertIn("여는 것은 사람이다", out)
+
+    def test_unscheduled_refused_then_reason_recorded(self):
+        run("--root", self.root(), "schedule", "--plan", self.a, self.e)
+        self.assertEqual(run("--root", self.root(), "open-branch", "wa", "--plan", self.a)[0], 0)
+        rc, out = run("--root", self.root(), "open-branch", "wc", "--plan", self.c)
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn("schedule", out)
+        rc, _ = run("--root", self.root(), "open-branch", "wc", "--plan", self.c, "--allow-unscheduled", "사람 결정")
+        self.assertEqual(rc, 0)
+        self.assertIn("스케줄을 넘김 — 사유: 사람 결정", run("--root", self.root(), "list")[1])
+
+    def test_wave_size_cut_by_limit(self):
+        run("--root", self.root(), "limit", "--set", "1", "--by", "t")
+        s_out = run("--root", self.root(), "schedule", "--plan", self.c, self.e)[1]
+        s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
+        self.assertTrue(all(len(w) <= 1 for w in s["waves"]), s_out)
+
+
+class FeatureAndClose(W21Base):
+    """없는 Feature 거부(E4) · 들인 가지 내리기와 다시 쓰는 가지 이름(E3 · 관찰 7)."""
+
+    def setUp(self):
+        super().setUp()
+        self.wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "t")
+
+    def test_missing_feature_refused(self):
+        rc, out = run("--root", self.root(), "reserve", "Phase", "--branch", "w1",
+                      "--feature", "documents/Implementation/U/F")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn("U/F", out)                                  # 있는 Feature 를 찍는다
+        self.assertEqual(L.entries(self.repo.orig, committed=False), [])
+
+    def land_and_merge(self, alias: str, num: str):
+        tag = self.wt / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a=alias, n=num), encoding="utf-8")
+        run("--root", str(self.wt), "land")
+        git(self.wt, "add", "-A")
+        git(self.wt, "commit", "-qm", f"use {alias}")
+        git(self.repo.orig, "merge", "--ff-only", "w1")
+
+    def test_close_refuses_unlanded_then_records(self):
+        run("--root", self.root(), "reserve", "Q", "--branch", "w1")
+        rc, out = run("--root", self.root(), "close-branch", "w1")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn("land", out)
+        self.land_and_merge("Q-436", "100000000436")
+        rc, out = run("--root", self.root(), "close-branch", "w1")
+        self.assertEqual(rc, 0, out)
+        self.assertFalse((L.pend(self.repo.orig) / L.BRANCHES / "w1.json").exists())
+        closed = list((L.pend(self.repo.orig) / L.CLOSED).glob("w1-*.json"))
+        self.assertEqual(len(closed), 1)
+        self.assertEqual(L.read_json(closed[0])["numbers"], ["Q-436"])
+        self.assertEqual(L.entries(self.repo.orig, committed=False), [])
+
+    def test_reused_branch_does_not_ask_to_release_landed_number(self):
+        run("--root", self.root(), "reserve", "Q", "--branch", "w1")
+        self.land_and_merge("Q-436", "100000000436")
+        (self.wt / "next.md").write_text("다음 일\n", encoding="utf-8")   # 닫지 않고 같은 가지로 다음 일
+        git(self.wt, "add", "-A")
+        git(self.wt, "commit", "-qm", "next")
+        rc, out = run("--root", str(self.wt), "check")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("Q-436 는 이 가지 몫으로 나갔는데", out)
+
+    def test_land_hint_says_once_before_merge_commit(self):
+        alias = run("--root", self.root(), "reserve", "SR", "--branch", "w1")[1].strip()
+        tag = self.wt / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a=alias, n="100000000209"), encoding="utf-8")
+        git(self.wt, "add", "-A")
+        git(self.wt, "commit", "-qm", "use")
+        self.assertIn("들이기 커밋 직전에 한 번", run("--root", str(self.wt), "check")[1])
+
+
+class OutsidePlan(W21Base):
+    """계획 밖 파일 — 알리되 막지 않는다 · 작업 중에도 같다(SR-213 · E1)."""
+
+    def setUp(self):
+        super().setUp()
+        rel = self.plan("p", "`a.md`")
+        self.commit_orig()
+        self.wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--plan", rel, "--allow-unscheduled", "t")
+
+    def test_outside_file_warned_not_blocked(self):
+        for f in ("a.md", "b.md", "CHANGELOG.md"):
+            (self.wt / f).write_text("x\n", encoding="utf-8")
+        rc, out = run("--root", str(self.wt), "check")             # 작업 중(미커밋)에도 본다
+        self.assertEqual(rc, 0, out)
+        self.assertIn("계획 밖: b.md", out)
+        self.assertNotIn("계획 밖: a.md", out)
+        self.assertNotIn("계획 밖: CHANGELOG.md", out)              # 사슬 층 변경이력은 세지 않는다
+        git(self.wt, "add", "-A")
+        git(self.wt, "commit", "-qm", "w")
+        self.assertIn("계획 밖: b.md", run("--root", str(self.wt), "check")[1])
+
+
+class CandidatesQuiet(W21Base):
+    """추정 겹은 겹침이 있을 때만 · 아직 없는 파일은 «새로 만듦»(DD-RM-80)."""
+
+    def test_quiet_estimates_and_created_files(self):
+        task = self.repo.orig / "documents" / "Project_Task.md"
+        task.write_text("| [Q-1]<!--t100000000001--> | 아무 일 | 없다 |\n", encoding="utf-8")
+        rel = self.plan("p", "`documents/new_file.md` · `shared.md`")
+        self.commit_orig()
+        out = run("--root", self.root(), "candidates", "--plan", rel)[1]
+        self.assertNotIn("Q-1:", out)
+        self.assertIn("새로 만듦: documents/new_file.md", out)
+        self.assertNotIn("못 푼 것", out)
+
+
+class HookW21(W21Base):
+    def test_hook_shows_limit_and_wave(self):
+        import session_handoff_notice as H
+        run("--root", self.root(), "claim")
+        rel = self.plan("p", "`a.md`")
+        self.commit_orig()
+        run("--root", self.root(), "schedule", "--plan", rel)
+        run("--root", self.root(), "open-branch", "main", "--plan", rel)
+        text = "\n".join(H.ledger_lines(self.repo.orig))
+        self.assertIn("상한 9", text)
+        self.assertIn("limit --set", text)
+        self.assertIn("물결 1", text)
 
 
 class RealIssued(unittest.TestCase):

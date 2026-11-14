@@ -164,7 +164,7 @@ def main() -> int:
 
     # (19)~(22) 조정자 AI 세션의 «본 줄» 막기(`DD-RM-24` · 2026-11-07).
     #      슬래시 갈래가 없으면 슬래시 명령뿐인 세션이 빠지고, 이름 대신 문자열을 찾으면
-    #      `doc-place` 인자에 그 이름이 든 일하는 세션을 조정자로 읽는다(둘 다 2026-11-06 실측).
+    #      `doc-place` 인자에 그 이름이 든 일하는 세션을 조정자 AI 세션으로 읽는다(둘 다 2026-11-06 실측).
     coord = "test_surface_hook.TestCoordinatorSeenLines"
     mutate("H10 — 슬래시 호출을 못 본다", "_called_by_slash", lambda e: False, coord)
     mutate("H10 — 이름 대신 문자열 찾기", "_called_by_name",

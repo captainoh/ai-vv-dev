@@ -708,6 +708,8 @@ then 의 각 항목에 대해
 
 #### 호출 순서
 
+`--source <근거> --all-users` 는 `run()` 을 지나지 않고 `stamp_all_users()` 로 간다 — 그 근거를 둔 문서 전부의 쌍을 모으고, `--update` 가 없으면 미리보기(다른 근거도 바뀐 문서 표시)만, 있으면 그 근거의 쌍만 기준선에 갈아 끼운다(2026-11-14 · `Q-365`).
+
 ```text
 run(root, scan_dirs, baseline_path, update, as_json, only=None)
   ├─ collect_source_docs(...)      scan 대상의 .md 에서 source: 를 모은다
@@ -1202,6 +1204,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-14 (3차)** — §4.9 호출 순서 앞에 «`--source <근거> --all-users` 는 `stamp_all_users()` 로 간다» 한 줄(`Q-365`). 경위: [Q-365 계획서](../Works/staleness_bulk_stamp_q365/work_plan.md)
 
 - **2026-11-14 (2차)** — 검사 묶음 표에 20 단계 «장부 대조»(병렬 가지만 · 판 `v8.299`) · `H1` 흐름 그림에 장부 알림 한 줄. 경위: [W20 계획서](../Works/number_ledger_w20/work_plan.md)<!--r273612796532-->
 

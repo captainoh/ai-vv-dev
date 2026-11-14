@@ -664,6 +664,72 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
     return 1 if (findings["stale"] or findings["missing"]) else 0
 
 
+def stamp_all_users(root: Path, scan_dirs: list[str], baseline_path: Path,
+                    sources: list[str], update: bool) -> int:
+    """근거 하나로 모아 찍기 — 그 근거를 둔 문서 «전부» 의 (문서 · 그 근거) 쌍 ([SDD_RM §4.2]<!--r317732756789--> · Q-365).
+
+    🔴 `--update` 없이는 찍지 않는다 — 찍을 쌍과 문서마다 «다른 근거도 바뀌었나» 를 보이기만 한다.
+       읽었는지는 기계가 알 수 없다 — 대상을 보이는 데까지가 기계의 몫이다.
+    🔴 그 근거 «하나» 의 쌍만 찍는다 — 같은 문서에서 함께 바뀐 다른 근거는 STALE 로 남는다([SR-34]).
+    🔴 상한을 두지 않는다 — 실제 사례가 49쌍 · 72쌍이었다. 찍은 쌍은 다 나열한다.
+    🔴 생성물은 찍지 않는다 — «다시 지어라» 로 거른다. «주석만의 변경» 을 스스로 거르지 않는다.
+    """
+    generators: dict[str, str] = {}
+    docs = collect_source_docs(root, scan_dirs, set(), generators)
+    baseline = load_baseline(baseline_path)
+    pairs: list[tuple[str, str]] = []
+    regen: list[tuple[str, str]] = []
+    unmatched: list[str] = []
+    for want in sources:
+        hit = False
+        for doc, srcs in sorted(docs.items()):
+            key = norm_source(want, set(srcs))
+            if key not in srcs:
+                continue
+            hit = True
+            (regen if doc in generators else pairs).append((doc, key))
+        if not hit:
+            unmatched.append(want)
+    if unmatched:
+        # 🔴 조용히 넘기지 않는다 — 빈 채로 지나가면 「찍었다」고 읽힌다(Q-219 와 같은 까닭).
+        print(f"[신선도] 그 근거를 `source:` 로 둔 문서가 없다: {', '.join(unmatched)}")
+        print("  --who-uses 로 선언을 확인한다 — 폴더 근거면 선언된 그 폴더 경로를 준다")
+        return 2
+    if not update:
+        print(f"[모아 찍기 · 미리보기] 쌍 {len(pairs)}개 — 근거 diff 를 읽은 뒤 --update 를 붙여 찍는다")
+        for doc, key in pairs:
+            others = [s for s in docs[doc] if s != key and _stale_pair(root, baseline, doc, s)]
+            tail = f"   · 다른 근거도 바뀜(찍지 않는다): {', '.join(others)}" if others else ""
+            print(f"  {doc} ← {key}{tail}")
+        for doc, gen in sorted({(d, generators[d]) for d, _ in regen}):
+            print(f"  (생성물 — 찍지 않는다 · 먼저 다시 짓는다: {gen}) {doc}")
+        return 0
+    snapshot: dict[str, dict[str, str | None]] = dict(load_baseline(baseline_path))
+    for doc, key in pairs:
+        base = dict(snapshot.get(doc) or {})
+        base[key] = sha256_of(root / key)
+        snapshot[doc] = base
+    pruned = prune_orphans(root, snapshot, scan_dirs)
+    baseline_path.parent.mkdir(parents=True, exist_ok=True)
+    # 🔴 write_bytes 다 — `run` 과 같은 까닭(CRLF 로 쓰면 거짓 STALE).
+    baseline_path.write_bytes(json.dumps(snapshot, ensure_ascii=False, indent=2).encode("utf-8"))
+    print(f"[갱신] 모아 찍기: 쌍 {len(pairs)}개{_pruned_note(*pruned)}"
+          f" → {baseline_path.relative_to(root).as_posix()}")
+    _report_stamped(root, baseline, pairs, True)
+    for doc, gen in sorted({(d, generators[d]) for d, _ in regen}):
+        print(f"  (생성물 — 찍지 않았다 · 먼저 다시 짓는다: {gen}) {doc}")
+    return 0
+
+
+def _stale_pair(root: Path, baseline: dict, doc: str, src: str) -> bool:
+    """그 쌍이 지금 STALE 인가 — 검사 본체와 같은 판정이다."""
+    base_doc = baseline.get(doc, {})
+    if src not in base_doc:
+        return False
+    cur = sha256_of(root / src)
+    return cur is not None and base_doc.get(src) != cur and not _is_current(base_doc.get(src), root / src)
+
+
 def _report_stamped(root: Path, baseline: dict, stamped: list[tuple[str, str]],
                     narrowed: bool) -> None:
     """무엇을 «실제로» 찍었는지 밝힌다 — 안 밝히면 되돌릴 것을 못 고른다 (Q-219).
@@ -734,7 +800,9 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="JSON 출력")
     ap.add_argument("--source", metavar="경로", action="append",
                     help="그 문서의 «이 근거만» 찍는다 — `--file` 과 함께 쓴다 "
-                         "(여러 번 줄 수 있다 · Q-219)")
+                         "(여러 번 줄 수 있다 · Q-219) · `--all-users` 와 함께면 그 근거를 둔 문서 전부")
+    ap.add_argument("--all-users", action="store_true", dest="all_users",
+                    help="`--source` 의 근거를 둔 문서 «전부» 의 쌍 — `--update` 없이는 미리보기만 (Q-365)")
     ap.add_argument("--file", metavar="경로",
                     help="이 문서 하나만 본다 — `--update` 와 함께면 «부분 갱신» 이다 "
                          "(Q-126 · 읽은 것만 찍는다)")
@@ -752,8 +820,16 @@ def main() -> int:
     # 🔴 `--source` 는 어느 모드든 `--file` 과 함께다 (2026-11-12 `W4` · [DD-RM-06]<!--r317732756789-->) —
     #    종전에는 이 거절이 `--who-uses` · `--all-roots` 갈래 «뒤» 에 있어 그 값을 버렸고,
     #    `--all-roots --update` 와 섞이면 모든 루트를 찍었다(거짓 신선).
+    # 🔴 모아 찍기는 `--source` 와만 — `--file` · `--all-roots` · 옮기기와 섞지 않는다 (Q-365 · [DD-RM-06]<!--r317732756789-->).
+    if args.all_users:
+        if not args.source or args.file or args.all_roots or args.who_uses:
+            print("[신선도] --all-users 는 --source 와만 쓴다 — --file · --all-roots · --who-uses 와 섞지 않는다")
+            return 2
+        baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
+        return stamp_all_users(root, args.scan, baseline_path, args.source, args.update)
     if args.source and not args.file:
-        print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다")
+        print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다 "
+              "(근거를 둔 문서 전부를 모아 찍으려면 --all-users)")
         return 2
     if args.who_uses:
         return who_uses(root, args.scan, args.who_uses)

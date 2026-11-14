@@ -725,9 +725,10 @@ tag: t299259570106
 | Q-436 | `162516707565` | Q-436 |  | 수동 | [entry_2026-11-14_q436_merge_device_close.md](Project_Task/completed_691_720/entry_2026-11-14_q436_merge_device_close.md) | (파일) | 8 |
 | Q-437 | `251062217729` | Q-437 |  | 수동 | [entry_2026-11-14_w20_number_ledger.md](Project_Task/completed_691_720/entry_2026-11-14_w20_number_ledger.md) | 713차 · 2026-11-14 — 사슬 안 번호를 조정자가… | 0 |
 | Q-438 | `945800743632` | Q-438 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
-| Q-439 | `852617197828` | Q-439 |  | 수동 | [entry_2026-11-14_q439_030_000_sdd_conformance.md](Project_Task/completed_721_750/entry_2026-11-14_q439_030_000_sdd_conformance.md) | (파일) | 9 |
+| Q-439 | `852617197828` | Q-439 |  | 수동 | [entry_2026-11-14_q439_030_000_sdd_conformance.md](Project_Task/completed_721_750/entry_2026-11-14_q439_030_000_sdd_conformance.md) | (파일) | 11 |
 | Q-440 | `357579126622` | Q-440 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
-| Q-441 | `528402755106` | Q-441 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-441 | `528402755106` | Q-441 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 5 |
+| Q-442 | `129595206081` | Q-442 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 50 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

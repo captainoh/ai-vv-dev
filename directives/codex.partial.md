@@ -2,7 +2,7 @@
 
 ## Codex 전용
 
-- (필요 시 Codex 특화 지침을 여기에 추가)
+- **저장소 길** — 세션을 열면 그 저장소 루트의 `CLAUDE.md` 를 먼저 연다. 그 저장소의 진입 문서 · 할 일별 안내 · 멈출 자리 · 자주 틀리는 지점이 거기 있다 — Claude 는 그 파일을 저절로 읽지만 이 CLI 는 읽지 않는다.
 
 ### 다중 CLI 공존 — junction 주의 (동시사용 충돌분석 §2)
 - Codex의 스킬·프롬프트는 ai_agent_skills repo로의 **junction(라이브 링크)** 이다. `~/.codex/skills/...`·`~/.codex/prompts/...` 또는 그 경유 파일을 고치면 **repo 원본(SoT)이 직접 수정**된다.

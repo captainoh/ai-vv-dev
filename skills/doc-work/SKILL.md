@@ -58,6 +58,7 @@ description: "Walk the document steps at the start and end of a task: three work
 | **다른 세션**이 남긴 대기열 항목 | 그 항목의 **「방안」 칸** — [doc-work §1.6]<!--r960668980829--> |
 | **처음 여는 층**의 문서 | 그 층의 skill — [doc-work §1.3]<!--r194771593753--> |
 | 합류가 **`CONFLICT` 로 멈췄다** | `subtree-absorb` 함정 9 — **절 닻 둘을 나란히 남긴다** |
+| handoff 가 없는데 **`main` 보다 앞선 로컬 가지**가 있다 | 그 가지의 커밋과 열린 PR — `main` 의 대기열은 그만큼 낡았다([체계 §2.4]<!--r531007037728--> (1)) |
 
 **「모든 작업 앞에 규정을 훑어라」로 넓히지 않는다** 🔴 — 늘 붙는 규칙은 늘 안 지켜진다
 ([SR-41]<!--r659844952337--> · [경보양]<!--r384691331686--> (1)). 좁히는 축은 **«누가 만들었나»** 다.
@@ -371,6 +372,8 @@ description: "Walk the document steps at the start and end of a task: three work
 ### 2.2 진척서 마감
 
 마지막 줄에 완료를 적는다. **기존 줄은 고치지 않는다**(누적).
+
+**일이 `main` 밖 가지에 머문 채 세션을 닫으면 handoff 를 쓴다** — 커밋까지 끝나도 `main` 에 들어가기 전이면 다음 세션은 낡은 대기열을 믿는다([체계 §2.4]<!--r531007037728--> (2)).
 
 **`Implementation/` 은 새 Phase 파일을 만들고 색인을 다시 만든다** —
 `feature_task/phase_NN.md` 를 더한 뒤 `gen_work_task_index.py` 를 돌린다.

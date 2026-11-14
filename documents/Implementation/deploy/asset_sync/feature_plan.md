@@ -1,15 +1,16 @@
 ---
 type: feature_plan
-updated: 2026-09-26
+updated: 2026-11-14
 status: draft
 tag: t709545326309
-implements: [DD-TM-01, DD-TM-03, DD-TM-05, DD-RM-34, DD-RM-36]
+implements: [DD-TM-01, DD-TM-03, DD-TM-05, DD-TM-13, DD-RM-34, DD-RM-36]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/install.ps1
   - install/sync_all.ps1
   - install/lib/
   - manifest.yaml
+  - directives/
 ---
 
 # 자산 배포·동기화 — 계획
@@ -102,6 +103,8 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 ---
 
 ## 변경이력
+
+- **2026-11-14** — [Phase 08](feature_task/phase_08.md)<!--r478134968074--> — Claude 가 아닌 CLI 의 전역 지침 조각에 «저장소 루트의 `CLAUDE.md` 를 먼저 연다» 한 줄 · `implements` 에 [DD-TM-13]<!--r820958177023--> · `source:` 에 `directives/`(묶음 `W16` · `Q-430`).
 
 - **2026-09-26 (소급)** — **계획서가 가리키지 않던 Phase 4건을 보충한다**(`Q-280`) — 그 Phase 들이 변경 때 이 목록에 오지 않았다.
   **Phase 는 세우지 않았다** — 기록 보충이다. 날짜는 각 Phase 제목의 것이고, 제목에 없으면 그 파일이 처음 커밋된 날이다. 경위: [`phase_plan_link`](../../../Works/phase_plan_link/work_plan.md)<!--r751056622628-->

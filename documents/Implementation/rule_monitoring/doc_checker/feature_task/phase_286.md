@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t188212261231
 ---
 
-## Phase 286 — 명령줄 검사를 프로세스 둘로 흩는다 (2026-11-14)
+## Phase 286 ✅ — 명령줄 검사를 프로세스 둘로 흩는다 (2026-11-14)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [285](phase_285.md)<!--r836713512156--> · 경위: 조율형 — [`Q-434` 계획서](../../../../Works/check_scatter_q434/work_plan.md) 5 절 |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [285](phase_285.md)<!--r836713512156--> · 경위: 조율형 — [`Q-434` 계획서](../../../../Works/check_scatter_q434/work_plan.md)<!--r763404352244--> 5 절 |
 | **대기열** | `Q-434` |
 | **이행** | 설계 [상태검사집합]<!--r132571989905--> 의 규범 «한 실행을 프로세스 둘로 흩는다»([DD-RM-01]<!--r711883871262--> 의 절) |
 | **변경 대상** | `scripts/check_docs.py`(`_run` 을 `_run_docs` · `_run_repo` 로 · `run_scattered` · `_repo_piece` · 명령줄 입구 두 자리) · 새 시험 `tests/test_check_docs_scatter.py` · 시험 `tests/test_edition_filter.py`(지적을 넣는 자리) |
-| **상태** | 작업 단계 — 들이기를 기다린다 |
+| **상태** | 닫았다(2026-11-14) — 완료 715차 · 판은 안 올림 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-6` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/check_scatter_q434/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/check_scatter_q434/work_task.md)<!--r291025709976--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -49,7 +50,7 @@ status: draft
 ### 3. 같은 출력 · 시간
 
 세 저장소에서 `check_docs` 기본 · `--all-roots` · `check_all` 단계 요약 줄이 고치기 전 · 뒤 글자까지 같다.
-이 저장소 `check_docs` 약 20 → 14.5초 — 표와 방법은 [결과 보고](../../../../Works/check_scatter_q434/walkthrough.md) 가 갖는다.
+이 저장소 `check_docs` 약 20 → 14.5초 — 표와 방법은 [결과 보고](../../../../Works/check_scatter_q434/walkthrough.md)<!--r217659323012--> 가 갖는다.
 
 ### 4. 판
 
@@ -58,4 +59,5 @@ status: draft
 
 ## 변경이력
 
+- **2026-11-14 (닫음)** — 닫았다 — 같은 출력 · 판은 안 올림 · 완료 715차.
 - **2026-11-14** — 열었다 · 시험 먼저 · 구현(`Q-434` 층 2 · 3 · 번호는 장부 발급).

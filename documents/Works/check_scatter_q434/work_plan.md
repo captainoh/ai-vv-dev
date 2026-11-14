@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t763404352244
 ---
 
 # 문서 검사를 프로세스 둘로 흩는다(`Q-434`) — 계획
@@ -9,13 +10,14 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-434]<!--r685311469308--> — 완료 710차가 넘긴 방안 (3) 흩기 |
+| **대기열** | [Q-434](../../Project_Task/completed_691_720/entry_2026-11-14_q434_check_scatter.md)<!--r685311469308--> — 완료 710차가 넘긴 방안 (3) 흩기 · 완료 715차 |
+| **넘긴 칸** | [Q-438]<!--r945800743632--> — 저장소 전체 검사를 다시 가르기 |
 | **발원** | [완료 710차](../../Project_Task/completed_691_720/entry_2026-11-14_q417_check_resolve.md)<!--r397811570585--> · 그 [계획서](../check_resolve_q417/work_plan.md)<!--r299986484763--> 5 절 · [doc_checker Phase 284](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_284.md)<!--r908029004590--> |
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_docs_scatter.py`(새) · `tests/test_edition_filter.py`(작업 단계에서 더함 — 회귀) · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_286.md`(새 · 장부 발급) · `documents/Guide/system_internals.md`(작업 단계에서 더함 — `doc-trace`) · `documents/Works/check_scatter_q434/work_plan.md` · `documents/Works/check_scatter_q434/work_task.md` · `documents/Works/check_scatter_q434/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Project_Task/completed_691_720.md` · 새 완료 항목 파일 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` — 들이기 단계는 한 번에 하나라 겹침 판정에 넣지 않는다(물음 7) |
 | **필요한 번호** | `doc_checker` Phase 하나 · 완료 차수 하나(장부 갈래 밖 — 물음 7) · 새 `SR` · `DD` · `OC` 없음(예측 — 물음 4) · 새 `Q` 는 물음 6 의 답에 따라 0 또는 1 |
 | **성격** | 조율형 `Works` — 고침이 `rule_monitoring` 의 `doc_checker` Feature 에 Phase 로 선다. 자리 판정(`doc-place` · 2026-11-14): 앞선 [`check_resolve_q417`](../check_resolve_q417/work_plan.md)<!--r299986484763--> 와 같은 꼴 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r291025709976--> · 결과는 [walkthrough](walkthrough.md)<!--r217659323012--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-6`(계획 단계 · 첫 병렬 시범 — 짝 `Q-365` 는 `aas_worker_20261113_7` 이 같은 때 계획한다) |
 
 ---
@@ -30,7 +32,7 @@ status: draft
 `check_all` 은 단계를 병렬로 돌리므로 가장 긴 단계(3단계 `check_docs`)가 하한을 정한다.
 
 **이번 묶음은 시범이기도 하다** — 장부 · 병렬 후보 안내를 처음 쓴다.
-계획 시작 · 끝 시각은 [진척](work_task.md)이 갖는다.
+계획 시작 · 끝 시각은 [진척](work_task.md)<!--r291025709976-->이 갖는다.
 
 ## 2. 지금 시간을 갈라 쟀다(2026-11-14 · `7c18f9d4` · 이 작업 폴더)
 

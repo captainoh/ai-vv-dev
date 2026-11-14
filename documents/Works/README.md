@@ -289,6 +289,7 @@ tag: t489237488650
 | `check_desc_from_code` | [검사 설명을 코드에서 다시 쓴다](check_desc_from_code/walkthrough.md)<!--r921902869894--> | 2026-08-21 |
 | `check_parallelism` | [검사 실행을 순차에서 병렬로](check_parallelism/walkthrough.md)<!--r936186881824--> | 2026-09-10 |
 | `check_resolve_q417` | [문서 검사의 경로 풀기 · 문서 훑기(`Q-417`)](check_resolve_q417/walkthrough.md)<!--r733850722466--> | 2026-11-14 |
+| `check_scatter_q434` | [문서 검사를 프로세스 둘로 흩는다(`Q-434`)](check_scatter_q434/walkthrough.md)<!--r217659323012--> | 2026-11-14 |
 | `check_speed_w8` | [검사기 속도(묶음 `W8`)](check_speed_w8/walkthrough.md)<!--r986123312801--> | 2026-11-13 |
 | `checker_alignment` | [감시 층 검사기를 규범에 맞춘다(묶음 `W4`)](checker_alignment/walkthrough.md)<!--r578093245561--> | 2026-11-12 |
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |

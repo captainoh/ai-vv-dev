@@ -1,7 +1,8 @@
 ---
 type: walkthrough
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t217659323012
 ---
 
 # 결과 보고 — 문서 검사를 프로세스 둘로 흩는다(`Q-434`)
@@ -9,8 +10,8 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| 무엇을 했나 | 명령줄 `check_docs` 가 문서 고리를 부모에서 · 저장소 전체 검사를 자식 하나에서 함께 돈다 — [doc_checker Phase 286](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_286.md) · 감시 설계 [상태검사집합]<!--r132571989905--> 새 소절 · 안내서 한 자리 |
-| 결과 | 세 저장소에서 출력이 글자까지 같다 · 이 저장소 `check_docs` 약 20 → 14.5초 · `triangle_game` 약 10.5 → 7.7초 · 계획은 [work_plan.md](work_plan.md) |
+| 무엇을 했나 | 명령줄 `check_docs` 가 문서 고리를 부모에서 · 저장소 전체 검사를 자식 하나에서 함께 돈다 — [doc_checker Phase 286](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_286.md)<!--r188212261231--> · 감시 설계 [상태검사집합]<!--r132571989905--> 새 소절 · 안내서 한 자리 |
+| 결과 | 세 저장소에서 출력이 글자까지 같다 · 이 저장소 `check_docs` 약 20 → 14.5초 · `triangle_game` 약 10.5 → 7.7초 · 계획은 [work_plan.md](work_plan.md)<!--r763404352244--> |
 
 ## 1. 같은 출력 · 시간(2026-11-14)
 

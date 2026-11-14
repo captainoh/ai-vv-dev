@@ -1210,7 +1210,7 @@ python scripts/check_docs.py --root <루트> --print-config
 
 ## 변경이력
 
-- **2026-11-14 (5차)** — 검사 묶음 표 20 단계에 «계획 밖 파일 warning»(감시 설계 `DD-RM-82`). 경위: [W21 계획서](../Works/parallel_scheduling_w21/work_plan.md)<!--r763404352244-->(Claude Opus 5.5).
+- **2026-11-14 (5차)** — 검사 묶음 표 20 단계에 «계획 밖 파일 warning»(감시 설계 `DD-RM-82`). 경위: [W21 계획서](../Works/parallel_scheduling_w21/work_plan.md)<!--r549450785206-->(Claude Opus 5.5).
 
 - **2026-11-14 (4차)** — `§3.3` 두 진입점에 명령줄 입구 `run_scattered`(프로세스 둘로 흩기 · 결과는 `run` 과 같다) 한 줄과 설명. 경위: [`Q-434` 계획서](../Works/check_scatter_q434/work_plan.md)<!--r763404352244-->(Claude Opus 5.5).
 

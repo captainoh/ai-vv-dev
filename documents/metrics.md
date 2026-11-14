@@ -91,7 +91,7 @@ source:
 | [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 2 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 호출 형태 — 넷을 정해 둔다 | 2026-11-13 | 1 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · 25.5 알리기 — 새 AI 세션 무리가 사람 없이 알아차린다 | 2026-11-14 | 0 |
-| [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · DD-RM-80 | 2026-11-14 | 0 |
+| [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · DD-RM-81 | 2026-11-14 | 0 |
 
 ## 용어 요약표
 

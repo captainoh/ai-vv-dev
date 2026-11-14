@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t804725362381
 ---
 
-## Phase 255 — skill 이 스케줄 · 계획 밖 멈춤 · 부딪힘 등급을 잇는다 (2026-11-14)
+## Phase 255 ✅ — skill 이 스케줄 · 계획 밖 멈춤 · 부딪힘 등급을 잇는다 (2026-11-14)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [254](phase_254.md)<!--r617859748803--> · 경위: 조율형 — [`W21` 계획서](../../../../Works/parallel_scheduling_w21/work_plan.md)<!--r763404352244--> 7 절 층 C |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [254](phase_254.md)<!--r617859748803--> · 경위: 조율형 — [`W21` 계획서](../../../../Works/parallel_scheduling_w21/work_plan.md)<!--r549450785206--> 7 절 층 C |
 | **대기열** | 없다 — 사람의 지시로 연 묶음 `W21` |
 | **이행** | skill 설계 [DD-SK-05]<!--r682768128807--> · [DD-SK-03]<!--r486446433449--> 의 새 규범 — 요구 [SR-212]<!--r254033739609--> · [SR-214]<!--r217327201802--> |
 | **변경 대상** | `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/SKILL.md` · `skills/doc-work/references/worker_side.md` · `documents/Guide/system_internals.md` |
-| **상태** | 작업 단계 — 들이기를 기다린다 |
+| **상태** | 닫았다(2026-11-14) — 완료 718차 · 판은 안 올림 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-6` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/parallel_scheduling_w21/work_task.md)<!--r291025709976--> 이 갖는다.
+조정 기록은 [진척](../../../../Works/parallel_scheduling_w21/work_task.md)<!--r545324859375--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -34,6 +35,7 @@ status: draft
 - **`doc-work` 작업자 쪽(`worker_side.md`)** — «병렬 가지에서 일한다» 행에 작업 중과 들이기 때의 걸음을 더했다.
   작업 중: 계획 밖이면 먼저 멈춤 · 앞 묶음이 들어가면 `main` 합치기와 회귀.
   들이기 때: `land` 는 커밋 직전 한 번 · 부딪힘은 등급대로 · `L3` 은 승인 전에 멈춤 · `L4` 는 작업 단계로 · «부딪힘 풀이» 표.
+- **c4 한정 걷기(들이기에서)** — `doc-coordinate` 장부 단락 끝의 «첫 병렬 시범이 끝날 때까지 함께 여는 것은 그 시범 하나다» 를 지웠다 — 설계 `DD-SK-05` 의 같은 줄과 함께, 재현 검증 E1 ~ E7 통과 뒤(사람 «(1) W21 — E 재현 검증 추가 · c4 는 E 통과 뒤.»).
 - **안내서 `system_internals`** — 검사 묶음 표 20 단계에 «계획 밖 파일 warning».
 - **`doc-verify` 는 고치지 않았다** — 단계 스크립트 목록에 `number_ledger.py` 가 이미 있고, 20 단계의 뜻은 안내서가 갖는다.
 
@@ -41,4 +43,5 @@ status: draft
 
 ## 변경이력
 
+- **2026-11-14 (닫음)** — 닫았다 — 재현 검증 E1 ~ E7 통과 · 판은 안 올림 · 완료 718차.
 - **2026-11-14** — 열었다 · skill 넷과 안내서 하나(`W21` 층 C · 번호는 장부 발급).

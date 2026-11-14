@@ -430,6 +430,7 @@ tag: t489237488650
 | `ocd_scope_and_mapping` | [`OCD` 범위 절 이동과 요구 20건 잇기](ocd_scope_and_mapping/walkthrough.md)<!--r296950231815--> | 2026-08-23 |
 | `output_style_tool_recall` | [계획대로 되지 않은 것 — 도구 환기를 매 턴 자리로](output_style_tool_recall/walkthrough.md)<!--r432331322910--> | 2026-09-18 |
 | `parallel_bundles_w19` | [예정 항목의 병렬 실행(묶음 `W19`)](parallel_bundles_w19/walkthrough.md)<!--r156112405095--> | 2026-11-14 |
+| `parallel_scheduling_w21` | [여러 묶음을 의존으로 짜서 함께 돌리고, 부딪힘은 등급으로 푼다(묶음 `W21`)](parallel_scheduling_w21/walkthrough.md)<!--r108288449855--> | 2026-11-14 |
 | `partial_freshness` | [「부분 신선」에 이름을 세운다](partial_freshness/walkthrough.md)<!--r167491509705--> | 2026-08-14 |
 | `phase_number_issue` | [새 Phase 번호를 도구가 답하게 한다](phase_number_issue/walkthrough.md)<!--r378669120914--> | 2026-09-25 |
 | `phase_plan_link` | [계획대로 되지 않은 것 — Phase 를 그 Feature 계획서가 가리키게 한다](phase_plan_link/walkthrough.md)<!--r461447569420--> | 2026-09-26 |

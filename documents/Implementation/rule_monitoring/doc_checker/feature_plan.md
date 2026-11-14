@@ -640,7 +640,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-11-14 (`W21` 작업 단계)** — [Phase 287](feature_task/phase_287.md) 을 열었다 — 번호 장부에 `schedule` · `limit` · `close-branch` · 계획 밖 warning · 없는 Feature 거부 · 들인 번호를 «안 쓰인 번호» 로 읽지 않기(감시 설계 [DD-RM-81]<!--r429800395921--> · [DD-RM-82]<!--r185256378122-->). `implements` 에 `DD-RM-79` ~ `82` — 79 · 80 은 묶음 `W20` 이 이 Feature 로 구현하고 빠뜨린 것이다. 닫기와 완료 차수는 들이기 단계에서 적는다(Claude Opus 5.5).
+- **2026-11-14 (`W21` 닫음)** — [Phase 287](feature_task/phase_287.md)<!--r496895251348--> 을 열고 닫았다(완료 718차 · 판 안 올림) — 번호 장부에 `schedule` · `limit` · `close-branch` · 계획 밖 warning · 없는 Feature 거부 · 들인 번호를 «안 쓰인 번호» 로 읽지 않기(감시 설계 [DD-RM-81]<!--r429800395921--> · [DD-RM-82]<!--r185256378122-->). `implements` 에 `DD-RM-79` ~ `82` — 79 · 80 은 묶음 `W20` 이 이 Feature 로 구현하고 빠뜨린 것이다.(Claude Opus 5.5).
 
 - **2026-11-14 (`Q-434` 닫음)** — [Phase 286](feature_task/phase_286.md)<!--r188212261231--> 을 열고 닫았다(완료 715차 · 판 안 올림) — 명령줄 `check_docs` 가 문서 고리와 저장소 전체 검사를 프로세스 둘로 함께 돈다 · 결과는 `run` 과 같다 · 모듈 입구는 흩지 않는다(감시 설계 [상태검사집합]<!--r132571989905-->)(Claude Opus 5.5).
 

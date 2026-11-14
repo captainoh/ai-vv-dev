@@ -166,7 +166,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-14 (`W21` 작업 단계)** — [Phase 255](feature_task/phase_255.md) 을 열었다 — `doc-coordinate` 장부 단락의 차례(`schedule` · `limit` · `close-branch` · `check`) · 교대 점검 · `doc-work` 의 병렬 계획서 머리글 행과 계획 점검 물음 둘 · 작업자 쪽 작업 중 · 들이기 걸음(부딪힘 등급은 설계 [DD-SK-05]<!--r682768128807--> 가 정본). 닫기와 완료 차수는 들이기 단계에서 적는다(Claude Opus 5.5).
+- **2026-11-14 (`W21` 닫음)** — [Phase 255](feature_task/phase_255.md)<!--r804725362381--> 을 열고 닫았다(완료 718차 · 판 안 올림) — `doc-coordinate` 장부 단락의 차례(`schedule` · `limit` · `close-branch` · `check`) · 교대 점검 · `doc-work` 의 병렬 계획서 머리글 행과 계획 점검 물음 둘 · 작업자 쪽 작업 중 · 들이기 걸음(부딪힘 등급은 설계 [DD-SK-05]<!--r682768128807--> 가 정본).(Claude Opus 5.5).
 
 - **2026-11-14 (`W20` 닫음)** — [Phase 254](feature_task/phase_254.md)<!--r617859748803--> 을 열고 닫았다(완료 713차 · 판 `v8.299`) — `doc-coordinate` · `doc-work` · 작업 원칙 `WP-33` 이 번호 장부를 안다 — 지시서 번호 칸 · 장부 스크립트 줄 · 교대 점검 · 작업자 쪽 들이기(`Q-437`)(Claude Opus 5.5).
 

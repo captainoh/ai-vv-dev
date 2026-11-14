@@ -418,6 +418,7 @@ tag: t489237488650
 | `new_alarm_checks_w10` | [새로 알리는 검사 둘(묶음 `W10`)](new_alarm_checks_w10/walkthrough.md)<!--r918697266726--> | 2026-11-13 |
 | `new_feature_phase_layout` | [신규 기능의 «사슬을 세우는 Phase» 를 짜는 법](new_feature_phase_layout/walkthrough.md)<!--r849286827581--> | 2026-09-25 |
 | `new_repo_settings` | [새 장치·새 project 의 설정과 Tag](new_repo_settings/walkthrough.md)<!--r923299276981--> | 2026-09-14 |
+| `number_ledger_w20` | [사슬 안 번호의 발급 장부(묶음 `W20`)](number_ledger_w20/walkthrough.md)<!--r460047190069--> | 2026-11-14 |
 | `oc0016_requirements` | [[OC-0016] 이 받을 요구를 세운다](oc0016_requirements/walkthrough.md)<!--r737412044563--> | 2026-09-02 |
 | `ocd_and_id_scheme` | [ID 체계 정비와 `OCD` 보강](ocd_and_id_scheme/walkthrough.md)<!--r742006396062--> | 2026-08-09 |
 | `ocd_answer_readability` | [OC-0010 신설](ocd_answer_readability/walkthrough.md)<!--r688802114715--> | 2026-08-23 |

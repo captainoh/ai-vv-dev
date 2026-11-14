@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 46 | 46 | 0 |
-| SyRS | 200 | 200 | 0 |
-| SDD | 148 | 147 | 1 |
+| SyRS | 203 | 203 | 0 |
+| SDD | 150 | 147 | 3 |
 | Impl | 19 | 11 | 8 |
 | Test | 43 | — | — |
 
@@ -37,6 +37,8 @@ tag: t180225282494
 | 항목 | 어디서 멎나 |
 |---|---|
 | `DD-RM-72` | SDD — 아래가 받지 않았다 |
+| `DD-RM-79` | SDD — 아래가 받지 않았다 |
+| `DD-RM-80` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -339,9 +341,9 @@ tag: t180225282494
 | [SR-112]<!--r619101777141--> 감시는 채택한 harness 전부에서 돈다 | `020_SDD_rule_monitoring` | **[§18](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288-->** | 어댑터 셋 · 못 하는 것은 `SyRS §4.1` |
 | [SR-80]<!--r346598904280--> 표지 사전이 실물과 어긋나면 드러난다 | `020_SDD_rule_monitoring` | **[§5.7](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267-->** | 검사 `D51` — 후보 제안형 |
 | [SR-125]<!--r749227337056--> 새 대기열 번호는 발급한 것 다음이다 | `020_SDD_rule_monitoring` | **[§21](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397-->** | 닻으로 «발급 최대» 를 구하는 한 벌 · 조회 모드 · 검사 `D55` |
-| [SR-209]<!--r810789761507--> 병렬로 연 작업이 들이는 번호는 장부에 있는 것뿐이다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)** | 번호 장부 스크립트 · 들이기 검사 |
-| [SR-210]<!--r216233988305--> 장부의 호출자 확인은 인증이 아니다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)** | 호출자 확인 |
-| [SR-211]<!--r268627642010--> 병렬 후보를 확신도와 함께 알린다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)** | 병렬 후보 · 겹침 거부 |
+| [SR-209]<!--r810789761507--> 병렬로 연 작업이 들이는 번호는 장부에 있는 것뿐이다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 번호 장부 스크립트 · 들이기 검사 |
+| [SR-210]<!--r216233988305--> 장부의 호출자 확인은 인증이 아니다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 호출자 확인 |
+| [SR-211]<!--r268627642010--> 병렬 후보를 확신도와 함께 알린다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 병렬 후보 · 겹침 거부 |
 | [SR-132]<!--r197321930535--> 공개본은 커밋된 상태만 | `010_SDD_deploy` | **[§14.1](SDD/010_SDD_deploy/140_exporter.md)<!--r505962367531-->** | 내보내기 도구의 사본 뜨기 |
 | [SR-133]<!--r705258598120--> 비밀값이 나오면 멈춘다 | `010_SDD_deploy` | **[§14.5](SDD/010_SDD_deploy/140_exporter.md)<!--r278285981390-->** | 비밀값 관문 · 예외 목록 |
 | [SR-134]<!--r557604691700--> 개인 정보를 바꾼다 | `010_SDD_deploy` | **[§14.2](SDD/010_SDD_deploy/140_exporter.md)<!--r142470163266-->**·**[§14.5](SDD/010_SDD_deploy/140_exporter.md)<!--r278285981390-->** | 정리 규칙 · 개인 정보 관문 |

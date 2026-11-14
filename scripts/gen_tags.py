@@ -620,13 +620,22 @@ def queue_issued(root: Path, anchors: list[dict]) -> list[tuple[int, dict]]:
        사전은 사람 칸을 얹어 그것을 `Q-n` 으로 되돌리고, 예정 표의 절 닻은 양쪽에 다 있다.
        **최대가 뒤로 물러나면 번호를 다시 발급한다** — 그래서 합집합을 쓴다.
     """
+    return alias_issued(root, anchors, QUEUE_ALIAS)
+
+
+def alias_issued(root: Path, anchors: list[dict], pattern: "re.Pattern") -> list[tuple[int, dict]]:
+    """별명이 `pattern` 인 «발급한» 번호 — 닻 ∪ 사전 ([SDD_RM §25]<!--r220421373998--> · DD-RM-79).
+
+    `queue_issued` 의 읽기를 접두만 바꿔 쓴다 — 요구(`SR-`) · 시나리오(`OC-`) · 설계 항목(`DD-XX-`).
+    🔴 재료 둘의 합집합은 그대로다 — 한쪽만 보면 최대가 뒤로 물러난다(위 함수의 까닭).
+    """
     seen: dict[int, dict] = {}
     for a in anchors:
-        m = QUEUE_ALIAS.match((a.get("alias") or "").strip())
+        m = pattern.match((a.get("alias") or "").strip())
         if m:
             seen[int(m.group(1))] = {"file": a.get("file", ""), "section": a.get("section", "")}
     for r in dict_rows(root / DOCS / INDEX):
-        m = QUEUE_ALIAS.match(r["alias"])
+        m = pattern.match(r["alias"])
         if m:
             seen.setdefault(int(m.group(1)),
                             {"file": r["path"], "section": r["section"]})

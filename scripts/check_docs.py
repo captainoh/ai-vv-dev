@@ -1896,9 +1896,17 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     #    «+ 1 하나» 만 받으면 도구가 차례로 답한 둘째 번호가 «건너뛰었다» 로 읽혔다(2026-09-22 실물).
     # 🔴 되돌아간 번호(≤ 발급 최대)는 이어짐 판정에서 뗀다 — 정렬하면 맨 앞에 와서 뒤를 다 막는다.
     # 🔴 닫은 번호도 함께 든다 — 이어지면 그 뒤에 낸 번호의 빈틈을 메운다.
+    # 🔴 번호 장부가 발급한 번호는 «발급됨» 이다 ([SDD_RM §25]<!--r220421373998--> · DD-RM-79).
+    #    병렬 가지 B 가 A 보다 먼저 들이면 A 몫 번호가 빈틈으로 보인다 — 장부가 그 빈틈을 메운다.
+    #    장부가 없는 자리에서는 빈 집합이라 종전 판정 그대로다.
+    try:
+        from number_ledger import ledger_queue_numbers  # noqa: PLC0415
+        issued_elsewhere = {n for n in ledger_queue_numbers(root) if n > top}
+    except Exception:                              # noqa: BLE001 — 못 읽으면 종전 판정
+        issued_elsewhere = set()
     ok: set[int] = set()
     nxt = top + 1
-    for n in sorted({n for _, n in fresh + closed if n > top}):
+    for n in sorted({n for _, n in fresh + closed if n > top} | issued_elsewhere):
         if n != nxt:
             break                                  # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
         ok.add(n)

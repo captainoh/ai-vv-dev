@@ -162,6 +162,35 @@ def read_frontmatter(path: Path) -> dict[str, str]:
     return fm
 
 
+def ledger_lines(start: Path) -> list[str]:
+    """번호 장부가 있으면 한 덩어리로 알린다 — 없으면 빈 목록([SDD_RM §25]<!--r220421373998--> 25.5).
+
+    🔴 한 번 실리는 지침은 빠진다 — 이 hook 이 선 까닭과 같다. 새 AI 세션 무리가 사람 없이 알아차리게 한다.
+    🔴 판정하지 않는다 · 막지 않는다 — 막는 것은 들이기 검사다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import number_ledger as L  # noqa: PLC0415
+        orig = L.original_root(start)
+        if orig is None or not (orig / L.LEDGER).is_dir():
+            return []
+        own = L.read_json(L.pend(orig) / L.OWNER).get("owner", "없다")
+        pend_n = len(L.entries(orig, committed=False))
+        b = L.current_branch(start)
+        par = (L.pend(orig) / L.BRANCHES / f"{L.safe_branch(b)}.json").is_file()
+        mine = [f.stem for f, d in L.entries(orig, committed=False) if d.get("branch") == b]
+        out = [f"[ledger] 이 저장소에 번호 장부가 있다 — 주인 조정자 {own} · 커밋 전 발급 {pend_n}건",
+               f"  이 가지({b})는 " + ("병렬 가지다 — 사슬 안 번호(Q · SR · OC · DD · Phase)를 손으로 고르지 않는다"
+                                      if par else "병렬 가지가 아니다")]
+        if mine:
+            out.append(f"  이 가지 몫 번호: {', '.join(mine)}")
+        if par:
+            out.append("  들이기 때: number_ledger.py land → «Ledger: …» 커밋 → check_all 20단계")
+        return out
+    except Exception:                               # 🔴 알림이 세션 시작을 막지 않는다
+        return []
+
+
 def _emit(payload: dict) -> int:
     """모은 것을 그 harness 의 꼴로 낸다 — 알림형이라 막지 않는다."""
     return harness.feedback(NL.join(_lines), block=False, payload=payload)
@@ -200,6 +229,9 @@ def main() -> int:
         say("  규격 저장소로 가는 링크라면 검사기·사전이 이 작업공간에서 «없는 것» 이 된다.")
         say("  새 자리로 다시 걸거나, 안 쓰는 것이면 링크만 지운다 —")
         say("    🔴 지울 때 -Recurse 를 쓰지 않는다. 가리키던 원본까지 지운다.")
+
+    for line in ledger_lines(start):
+        say(line)
 
     proj = find_project(start)
     if proj is None:

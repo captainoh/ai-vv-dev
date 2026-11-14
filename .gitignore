@@ -41,3 +41,7 @@ Tag_external.md
 
 # 비밀 등급 «커밋 안 함» — 정책 문서 documents/secret/policy.md 가 정한다 (체계 §2.5 · 검사 D58 · D59)
 documents/secret/level_1/
+
+# 번호 장부의 «커밋하지 않는 자리» — 주인 · 병렬 가지 · 커밋 전 발급 (SDD_RM §25 · DD-RM-79)
+#   🔴 pending/ 만이다 — 커밋본 자리(.ledger/<공간>/)를 덮으면 git 이 같은 경로를 묻지 않고 덮어쓴다(2026-11-14 실측).
+.ledger/pending/

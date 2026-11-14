@@ -124,7 +124,11 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     #    박제 ADR-0026 §과 Guide 변경이력이 이미 「13단계」로 인용한다(WP-21).
     #    그래서 10·11 과 같은 근거로 «뒤에» 붙이되, 실행은 무거운 13 앞에 둔다.
     ("14) 배포 조각 축", "check_docs.py", ["--docs", "profiles", "--root"]),
+    # 🔴 20 은 «등록된 병렬 가지» 에서만 강제한다([SDD_RM §25]<!--r220421373998--> · DD-RM-79 · [SR-209]).
+    #    장부가 없거나 병렬 가지가 아니면 «건너뜀» 이유와 함께 빠진다 — 통과와 구별된다(아래 LEDGER_STEP).
+    ("20) 장부 대조", "number_ledger.py", ["check", "--root"]),
 )
+LEDGER_STEP = "20) 장부 대조"
 
 # 🔴 작업공간을 «배포 산출물» 로 찾는다 (v8.169).
 #    종전 표지는 `session_handoff/` 였으나 그 폴더가 저장소 안으로 들어가 사라졌다.
@@ -280,6 +284,7 @@ STEP_SINCE = {
     "17) 지도 색인": "v8.279",
     "18) «미정» 목록": "v8.279",
     "19) 꾸러미 켜짐": "v8.289",
+    "20) 장부 대조": "v8.299",
 }
 CRASH_MARK = "Traceback (most recent call last)"
 #   🔴 `check_docs.report_held` 의 첫 줄을 읽는다 — 꼴을 바꾸면 함께 고친다.
@@ -579,6 +584,17 @@ def main() -> int:
                 slots[idx] = (label, None, f"{need} 이 없다 — {tail}")
                 continue
             # 🔴 그 모양이 다른 자리에 있으면 «돈다» — 생성기가 찾는 대상이 곧 이 단계의 대상이다
+        if label == LEDGER_STEP:
+            # 🔴 장부를 안 쓰거나 병렬 가지가 아니면 «건너뜀» 이다 — 통과로 읽히지 않게 이유를 남긴다
+            #    ([SDD_RM §25]<!--r220421373998--> 25.4 · 못 보면 통과로 세지 않는다).
+            try:
+                from number_ledger import skip_reason  # noqa: PLC0415
+                why = skip_reason(Path(root).resolve())
+            except Exception as e:                 # noqa: BLE001 — 판정을 못 하면 이유와 함께 건너뛴다
+                why = f"건너뜀 — 장부 판정 실패: {e}"
+            if why:
+                slots[idx] = (label, None, why)
+                continue
         if label in SUBTREE_STEPS and not has_subtree(Path(root)):
             slots[idx] = (label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다")
             continue

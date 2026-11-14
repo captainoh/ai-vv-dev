@@ -180,7 +180,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 규격이 든 예시 | `OC-0033` | `검사 D49` |
 | 다른 언어로 채택 | `OC-0038` | `doc-language` → `check_docs.py`(옮기기 전후) |
 | 커진 문서를 나눈다 | `OC-0040` | `doc-split` → `split_verify.py`(문장 · 검사의 답 · 근거 이음) · 신선도 검사기가 짝 폴더를 근거에 덧붙인다 |
-| 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) · 규격 저장소 작업자 AI 세션의 떼어 낸 작업 폴더는 `install/prepare_spec_worktree.ps1` → `spec_worktree.py` |
+| 다중 세션 조정 | `OC-0041` | `doc-coordinate`(조정자 AI 세션) · `doc-work` 의 [doc-work §1.8]<!--r408603174538-->(작업자 AI 세션) · 규격 저장소 작업자 AI 세션의 떼어 낸 작업 폴더는 `install/prepare_spec_worktree.ps1` → `spec_worktree.py` · 작업 단계를 함께 열 때의 번호 · 병렬 후보는 `number_ledger.py`(조정자 AI 세션 · 들이는 작업자의 `land` · `check_all` 20단계) |
 | 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | **`doc-sdd`** — [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) → `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) · `check_all` 17 · 18 |
 | 저장소별 꾸러미 켜기 | `OC-0044` | `install/enable_repo_plugin.ps1` → `repo_plugin.py` · `check_all` 19 단계(켜짐 알림) · hook 의 표지 문턱 |
 | 표준 입력 python 막기 | `OC-0045` | `hook H12`(`stdin_python_guard.py`) — 부르지 않는다 · 셸 명령마다 그 앞에 돈다 |
@@ -458,6 +458,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 9) gen_module_task        10) gen_tags             11) gen_works_index
 12) gen_traceability      14) check_docs --docs profiles
 17) gen_code_map_index    18) gen_undecided    19) repo_plugin status
+20) number_ledger check (병렬 가지만)
 13) pytest (조건부)
 ```
 
@@ -540,6 +541,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-14** — 검사 묶음 차례에 20) `number_ledger check`(병렬 가지만) · `OC-0041` 칸에 `number_ledger.py`. 경위: [W20 계획서](../Works/number_ledger_w20/work_plan.md)<!--r273612796532-->
 
 - **2026-11-13** — `check_all` 8단계가 `--subroots-only` 로 주 루트를 빼고 본다([Phase 280](../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md)<!--r546307982661--> · `Q-240` · 묶음 `W8`).
 

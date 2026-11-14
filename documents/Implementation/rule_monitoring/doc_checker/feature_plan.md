@@ -640,6 +640,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-14 (`Q-417` 닫음)** — [Phase 284](feature_task/phase_284.md)<!--r908029004590--> 을 열고 닫았다(완료 710차 · 판 안 올림) — 한 실행 안에서 경로 풀기 · 문서 훑기를 한 번으로 · 검사 함수 안 맨 `.resolve()` 를 시험이 막는다.
+
 - **2026-11-14 (`W15` 닫음)** — [Phase 283](feature_task/phase_283.md)<!--r838440161251--> 을 열고 닫았다(완료 706차 · 판 v8.297) — 장치 설정 물려받기 · `검사 D66`(`DD-RM-77`) · 회귀 시험의 실행 환경(`DD-RM-78`) — implements 에 `DD-RM-77` · `DD-RM-78`.
 
 - **2026-11-13 (`Q-378` 닫음)** — [Phase 282](feature_task/phase_282.md)<!--r529426810359--> 을 열고 닫았다(완료 705차 · 판 v8.296) — `검사 D65`(`DD-RM-76`) — implements 에 하나(대기열 `Q-378`).

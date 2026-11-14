@@ -1,0 +1,9 @@
+{
+  "alias": "Q-438",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261113-6",
+  "issued_at": "2026-11-14T20:06:49",
+  "by": "local_957d82fd-92e6-488c-94dc-8f1f743f6406",
+  "purpose": "Q-434 follow-up: split repo-wide check (B) again"
+}

@@ -1124,8 +1124,11 @@ def reviewer_config(root: Path) -> dict:
     🔴 깨진 설정을 «없음» 과 같게 다루지 않는다 — hook 의 `load_config` 와 같은 선이다.
        삼키면 «켰다» 고 믿는데 검토가 안 돈다.
     """
-    p = root / CONFIG
-    if not p.exists():
+    # 🔴 흡수한 module 루트에 없으면 품은 저장소의 것을 쓴다 ([DD-RM-77]<!--r170893669089--> · 2026-11-14) —
+    #    hook · `검사 D35` 와 같은 함수다.
+    import device_config
+    p = device_config.find(root, CONFIG)
+    if p is None:
         return {}
     try:
         return json.loads(p.read_text(encoding="utf-8"))

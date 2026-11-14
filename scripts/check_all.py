@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import json
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -446,6 +447,44 @@ def test_files(root: str) -> list[str]:
                   for f in d.glob("test_*.py"))
 
 
+TEST_PYTHON_KEY = "test_python"     # `.doccheck.json` 의 열쇠 — 회귀 시험의 실행 환경([DD-RM-78]<!--r116480448600-->)
+RESOLVE_PY = "import sys; print(sys.executable)"
+
+
+def test_python(root: Path) -> tuple[str | None, str]:
+    """회귀 시험을 돌릴 python 실행 파일 — (경로, 못 풀었으면 그 이유) ([DD-RM-78]<!--r116480448600--> · SR-205).
+
+    `.doccheck.json` 에 `test_python`(명령의 앞부분 목록)이 없으면 이 묶음을 띄운 python 이다.
+    있으면 그 명령으로 «한 번» 실행 파일을 풀고 조각은 그 실행 파일로 띄운다.
+
+    🔴 감싸개 명령(`conda run` 꼴)을 조각마다 부르지 «않는다» — 동시에 여럿 띄우면 같은 이름의
+       임시 파일을 두고 부딪쳐 한 조각만 산다(2026-11-14 측정 — 2 · 4 · 8 조각 모두).
+    🔴 알려진 한계(2026-11-14): 풀어 둔 실행 파일로 직접 띄우면 환경을 활성화하지 않는다 —
+       활성화가 넣던 실행 경로(`Library\\bin` 꼴)가 빠진다.
+    """
+    try:
+        cfg = json.loads((root / ".doccheck.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cfg = {}
+    head = cfg.get(TEST_PYTHON_KEY) if isinstance(cfg, dict) else None
+    if not head:
+        return sys.executable, ""
+    if not (isinstance(head, list) and all(isinstance(x, str) and x for x in head)):
+        return None, f"`.doccheck.json` 의 `{TEST_PYTHON_KEY}` 는 명령의 앞부분 «목록» 이어야 한다 — 회귀를 돌리지 않았다"
+    try:
+        p = subprocess.run([*head, "-c", RESOLVE_PY], cwd=root, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return None, f"`{TEST_PYTHON_KEY}` 의 실행 환경을 이 장치에서 풀지 못했다({e.__class__.__name__}) — 회귀를 돌리지 않았다"
+    lines = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]
+    exe = lines[-1] if lines else ""
+    if p.returncode != 0 or not exe or not Path(exe).is_file():
+        err = ((p.stderr or "").strip().splitlines() or [""])[-1][:160]
+        return None, (f"`{TEST_PYTHON_KEY}` 의 실행 환경을 이 장치에서 풀지 못했다(종료 {p.returncode}"
+                      + (f" · {err}" if err else "") + ") — 회귀를 돌리지 않았다")
+    return exe, ""
+
+
 def run_tests(root: str) -> tuple[str, int, str]:
     """`pytest` — 시험 파일을 «조각으로 나눠 동시에» 돌린다 (2026-09-10).
 
@@ -459,9 +498,14 @@ def run_tests(root: str) -> tuple[str, int, str]:
 
     경위: `Works/check_parallelism` Phase C
     """
+    py, why = test_python(Path(root))
+    if py is None:
+        # 🔴 «실패» 로 세지 않고 이유를 낸다 — 장치에 환경이 없는 것은 받는 쪽이 고칠 회귀가 아니다
+        #    ([DD-RM-78]<!--r116480448600--> · SR-205 · 경보양 (2)).
+        return TEST_STEP, None, why
     files = test_files(root)
     if len(files) < 2:                      # 조각을 나눌 것이 없다 — 종전대로
-        p = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q"],
+        p = subprocess.run([py, "-m", "pytest", "tests", "-q"],
                            cwd=root, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         return TEST_STEP, p.returncode, (p.stdout or "") + (p.stderr or "")
@@ -471,7 +515,7 @@ def run_tests(root: str) -> tuple[str, int, str]:
     shards = [files[i::n] for i in range(n)]
 
     def one(shard: list[str]) -> tuple[int, str]:
-        p = subprocess.run([sys.executable, "-m", "pytest", *shard, "-q",
+        p = subprocess.run([py, "-m", "pytest", *shard, "-q",
                             "-p", "no:cacheprovider"],
                            cwd=root, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")

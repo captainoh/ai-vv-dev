@@ -72,6 +72,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from struct_words import GLOSS, strip_gloss  # noqa: E402 — 구조 낱말의 병기를 떼고 견준다(DD-RM-59)
 # 문서 루트를 훑는 자리는 비밀 등급 폴더를 빼고 훑는다(DD-RM-61) — 자리마다 거르지 않는다
 from doc_scope import is_secret, iter_docs, read_policy, secret_link_target  # noqa: E402
+import device_config  # noqa: E402 — 장치 설정을 찾는 함수 «하나»(DD-RM-77)
 
 # ── [체계 §5.2.1]<!--r497268568364--> status 전체 목록 ───────────────────────────────
 VALID_STATUS = {
@@ -2488,6 +2489,7 @@ UNIVERSAL_CODES = (
     "D60",                 # 출처는 «수명주기» 로 가른다 — 문서 계열로 답하지 않는다(DD-RM-66)
     "D64",                 # `skills/<이름>/SKILL.md` 라는 «자리» 로 거른다 — 문서 계열이 아니다(DD-RM-75)
     "D65",                 # 저장소 루트 파일 하나 — 문서 계열과 무관하다(DD-RM-76)
+    "D66",                 # 장치 설정 두 벌 — 문서 계열과 무관하다(DD-RM-77)
 )
 
 
@@ -5316,7 +5318,7 @@ def _seclist(root: Path) -> list:
 ABBR_KEY = "names.abbr"
 CONFIG_EXTRA_KEYS = ("anchor_home", "anchor_extra",
                      "src_dirs", "test_dirs", "ref_marks", "section_marks",
-                     ABBR_KEY, EDITION_KEY)
+                     ABBR_KEY, EDITION_KEY, "test_python")
 
 
 def config_keys() -> tuple:
@@ -5358,6 +5360,7 @@ def print_config(root: Path, cli: dict) -> int:
     origin.update(src_dir_origins(root))
     origin.update(abbr_origins(root))
     origin.update(edition_origin(root))
+    origin["test_python"] = ORIGIN_FILE if "test_python" in _config_data(root) else ORIGIN_DEFAULT
     cfg = root / CONFIG_NAME
     found = cfg.is_file()
 
@@ -5384,6 +5387,10 @@ def print_config(root: Path, cli: dict) -> int:
         ABBR_KEY: " · ".join(sorted(abbr_names(root))) or "(없다)",
         # 🔴 «저장소 상태» 축 — 기본값이 아예 없다 (2026-09-07 · SR-91 · Phase 204).
         EDITION_KEY: str(data.get(EDITION_KEY, "")).strip() or "(없다)",
+        # 🔴 회귀 시험의 실행 환경 — 없으면 `check_all` 을 띄운 python 이다([DD-RM-78]<!--r116480448600--> · 2026-11-14).
+        "test_python": (" ".join(str(x) for x in data["test_python"])
+                        if isinstance(data.get("test_python"), list) and data.get("test_python")
+                        else "(없다 — check_all 을 띄운 python)"),
     }
     rows = [(k, shown[k] if k in shown else _fmt_value(getattr(th, k)))
             for k in config_keys()]
@@ -8128,6 +8135,10 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
             continue                    # 표면 검토 대상이 없으면 표면 검토가 설 자리도 없다
         if (root / rel).exists():
             continue
+        # 🔴 장치 설정은 품은 저장소에서 물려받은 것도 «있음» 이다 ([DD-RM-77]<!--r170893669089--> · 2026-11-14) —
+        #    hook · 표면 검사기와 같은 함수로 찾는다. 안 그러면 사본을 지운 module 루트에서 늘 운다.
+        if device and device_config.find(root, rel) is not None:
+            continue
         out.append(Finding(
             "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}"
             + (" · 장치마다 두는 git 밖 설정이라 새 clone 이면 정상이다" if device else ""),
@@ -8137,6 +8148,36 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
             "D35", CONFIG_NAME, 0,
             f"갖춰야 할 것이 없다 — `{EDITION_KEY}` 가 없어 «어디까지 따라왔나» 를 모른다",
             "이행 구간을 뽑을 수 없다 — 없는 것은 «최신» 이 아니라 «모름» 이다 ([SR-91])"))
+    return out
+
+
+# ── D66 module 루트와 품은 저장소의 장치 설정이 다르다 ([DD-RM-77]<!--r170893669089--> · SR-204 · 2026-11-14) ──
+def check_device_config_split(root: Path, docs: str = "documents") -> list[Finding]:
+    """D66 흡수한 module 루트와 품은 저장소에 장치 설정이 «둘 다» 있고 값이 다르다.
+
+    🔴 알리기만 한다 — 어느 쪽이 맞는지는 사람이 안다([SR-28]). 기계가 하나를 고르면 맞는 쪽을 지울 수 있다.
+    🔴 값은 JSON 으로 견준다 — 공백 · 열쇠 차례만 다른 것은 같다.
+    🔴 장치 설정이라 경고 기준선의 «늘었나» 에 세지 않는다(`count_warnings`) — 새 clone 이면 늘 다르게 생긴다.
+    """
+    if docs != "documents":
+        return []                       # 축마다 재면 같은 지적이 세 번 뜬다(D35 와 같다)
+    out: list[Finding] = []
+    for rel in sorted(DEVICE_CONFIGS):
+        pair = device_config.both(root, rel)
+        if pair is None:
+            continue                    # 한쪽만 있다 · 둘 다 없다 · 그 루트가 git 최상위다
+        own, up = pair
+        try:
+            same = (json.loads(own.read_text(encoding="utf-8"))
+                    == json.loads(up.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            same = own.read_bytes() == up.read_bytes()   # 못 읽는 JSON 은 바이트로 견준다
+        if not same:
+            out.append(Finding(
+                "D66", rel, 0,
+                f"품은 저장소의 장치 설정과 값이 다르다 — {up.as_posix()}",
+                "한 장치에 값이 둘이면 한쪽만 고친 날 옛 값이 불린다 — "
+                "어느 쪽이 맞는지 정해 module 루트의 사본을 지운다 ([SR-204])"))
     return out
 
 
@@ -8875,6 +8916,7 @@ def _run(root: Path, docs: str, th: Thresholds | None = None,
     findings += check_src_coverage(root, docs)
     findings += check_config_presence(root, docs)
     findings += check_root_instruction(root, docs)   # D65 (DD-RM-76)
+    findings += check_device_config_split(root, docs)   # D66 (DD-RM-77)
     findings += check_edition_drift(root, docs)
     findings += check_doc_symbols(root, docs_dir, docs)
     findings += check_code_registry(root)
@@ -8975,7 +9017,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -9047,6 +9089,7 @@ CODE_DESC = {
     "D63": "설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다",
     "D64": "SKILL.md 가 한 번 읽기 상한을 넘었다",
     "D65": "저장소에 세션이 저절로 읽는 파일이 없거나 그 안의 길이 끊겼다",
+    "D66": "흡수한 module 루트와 품은 저장소의 장치 설정이 다르다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -9192,6 +9235,7 @@ CODE_SINCE: dict[str, str] = {
     "D63": "v8.294",       # 설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다 ([DD-RM-74]<!--r607084416161-->)
     "D64": "v8.294",       # SKILL.md 가 한 번 읽기 상한을 넘었다 ([DD-RM-75]<!--r499009739818-->)
     "D65": "v8.296",       # 세션이 저절로 읽는 파일 ([DD-RM-76]<!--r718028165068-->)
+    "D66": "v8.297",       # module 루트와 품은 저장소의 장치 설정이 다르다 ([DD-RM-77]<!--r170893669089-->)
 }
 HELD_MARK = "[판 거름]"
 
@@ -9266,10 +9310,13 @@ def count_warnings(findings: list[Finding]) -> dict[str, int]:
 
     🔴 «상태» 코드도 뺀다 — 「늘었나」를 물을 수 있는 것만 계산한다(`STATE_CODES`).
     🔴 장치 설정의 «빠짐» 도 뺀다(`DEVICE_CONFIGS`) — 새 clone 이면 늘 빠져 있다. 알림은 그대로 낸다.
+    🔴 장치 설정의 «두 벌» (`D66`)도 뺀다 — 같은 까닭이다([DD-RM-77]<!--r170893669089-->).
     """
     out: dict[str, int] = {}
     for f in findings:
         if f.code == "D35" and f.path in DEVICE_CONFIGS:
+            continue
+        if f.code == "D66":           # 장치 설정 두 벌 — 새 clone 이면 늘 다르게 생긴다(DD-RM-77)
             continue
         if not f.is_error and f.code not in STATE_CODES:
             out[f.code] = out.get(f.code, 0) + 1

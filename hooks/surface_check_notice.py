@@ -232,8 +232,12 @@ def load_config(root: Path) -> dict:
     바로 그 «조용한 실패» 다. Windows 경로의 역슬래시가 잘못된 escape 가 되어
     실제로 그 경로를 지나갔다.
     """
-    p = root / CONFIG
-    if not p.exists():
+    # 🔴 흡수한 module 루트에 없으면 품은 저장소의 것을 쓴다 ([DD-RM-77]<!--r170893669089--> · 2026-11-14) —
+    #    찾는 함수는 검사기 · `검사 D35` 와 «하나» 다(`scripts/device_config.py`).
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import device_config  # noqa: E402
+    p = device_config.find(root, CONFIG)
+    if p is None:
         return {}
     try:
         return json.loads(p.read_text(encoding="utf-8"))

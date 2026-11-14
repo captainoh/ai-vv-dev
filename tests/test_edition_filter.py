@@ -229,11 +229,15 @@ class TestEditionNumbers(unittest.TestCase):
 
 
 def _docs_main(root: Path, *flags: str, findings=None) -> tuple[int, str]:
-    """`check_docs.main` 을 돌린다 — 지적은 넣어 주고 나머지 코드는 그대로다."""
+    """`check_docs.main` 을 돌린다 — 지적은 넣어 주고 나머지 코드는 그대로다.
+
+    🔴 명령줄 입구는 `run_scattered` 를 부른다(`Q-434` · 감시 설계 `§2.3`) — 지적을 넣는 자리가 거기다.
+    """
     found = findings if findings is not None else []
     buf = io.StringIO()
     argv = ["check_docs.py", "--root", str(root), *flags]
-    with mock.patch.object(C, "run", side_effect=lambda r, *a, **k: list(found(r) if callable(found) else found)), \
+    with mock.patch.object(C, "run_scattered",
+                           side_effect=lambda r, *a, **k: list(found(r) if callable(found) else found)), \
             mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(buf):
         rc = C.main()
     return rc, buf.getvalue()

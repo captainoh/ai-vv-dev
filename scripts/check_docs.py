@@ -64,6 +64,7 @@ import subprocess
 import sys
 import unicodedata
 import contextlib
+from concurrent.futures import ProcessPoolExecutor   # 명령줄 입구의 흩기(`run_scattered`) — 시험이 바꿔 끼운다
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
@@ -8879,14 +8880,77 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
         return _run(root, docs, th, deploy_root, axis_dirs)
 
 
-def _run(root: Path, docs: str, th: Thresholds | None = None,
-         deploy_root: Path | None = None,
-         axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+def run_scattered(root: Path, docs: str, th: Thresholds | None = None,
+                  deploy_root: Path | None = None,
+                  axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+    """명령줄 입구 전용 — 부모가 (A) 문서 고리를 도는 동안 자식 하나가 (B) 저장소 전체 검사를 돈다.
+
+    🔴 결과는 `run` 과 같아야 한다 — 지적의 차례까지([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 둘로 흩는다»).
+       부모가 (A) 다음 (B) 로 이어 붙이고, 기준선은 부르는 쪽이 합친 목록으로 «한 번» 잰다.
+    🔴 모듈로 부르는 `run` · `run_one` 은 흩지 않는다 — 시험과 hook 이 수십 번 부른다.
+    🔴 자식이 실패하면 부모가 그 몫을 돌린다 — 장치 문제를 검사 실패로 보이게 하지 않는다.
+       (B) 의 검사 자체가 예외를 던지면 부모에서도 같은 예외가 나 그대로 드러난다.
+    """
+    _docs_dir_or_exit(root, docs)
+    th = th or Thresholds()
+    args = (str(root), docs, th, str(deploy_root) if deploy_root else None,
+            tuple(axis_dirs), _RUN_ROOTS)
+    pool = fut = why = None
+    try:
+        pool = ProcessPoolExecutor(max_workers=1)
+        fut = pool.submit(_repo_piece, *args)
+    except Exception as e:  # noqa: BLE001 — 띄우지 못한 까닭이 무엇이든 부모가 받는다
+        why = e
+    with run_scope():
+        a = _run_docs(root, docs, th)
+    try:
+        if fut is None:
+            raise RuntimeError(why)
+        b = fut.result()
+    except Exception as e:  # noqa: BLE001
+        print(f"[check_docs] 흩기 실패 — 저장소 전체 검사를 이 프로세스에서 돈다({type(e).__name__}: {e})",
+              file=sys.stderr)
+        with run_scope():
+            b = _run_repo(root, docs, th, deploy_root, axis_dirs)
+    finally:
+        if pool is not None:
+            pool.shutdown()
+    return a + b
+
+
+def _repo_piece(root: str, docs: str, th: Thresholds, deploy_root: str | None,
+                axis_dirs: tuple[str, ...], run_roots: tuple[str, ...]) -> list[Finding]:
+    """자식 프로세스의 몫 — 모듈 전역(이 실행의 루트 목록)을 물려받지 않으므로 받아서 세운다.
+
+    🔴 파일을 쓰지 않는다 — 검사만 돌고 지적을 돌려준다.
+    """
+    if run_roots:
+        set_run_roots(run_roots)
+    with run_scope():
+        return _run_repo(Path(root), docs, th,
+                         Path(deploy_root) if deploy_root else None, axis_dirs)
+
+
+def _docs_dir_or_exit(root: Path, docs: str) -> Path:
     docs_dir = root / docs
     if not docs_dir.is_dir():
         print(f"[check_docs] 문서 디렉토리가 없다: {docs_dir}", file=sys.stderr)
         sys.exit(2)
+    return docs_dir
+
+
+def _run(root: Path, docs: str, th: Thresholds | None = None,
+         deploy_root: Path | None = None,
+         axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+    """한 덩이 = 문서 고리 «다음» 저장소 전체 검사 — 흩은 실행이 이 차례로 이어 붙인다([SDD_RM §2.3]<!--r132571989905-->)."""
+    _docs_dir_or_exit(root, docs)
     th = th or Thresholds()
+    return _run_docs(root, docs, th) + _run_repo(root, docs, th, deploy_root, axis_dirs)
+
+
+def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
+    """(A) 문서마다 도는 검사 고리 — 문서 하나씩 그 문서를 본다."""
+    docs_dir = root / docs
     findings: list[Finding] = []
     anchors = _anchor_numbers(root)          # D17 — 마커의 번호가 닻에 있나
     map_targets = _code_map_targets(str(resolved(root)))   # D60 — 지도 절 닻(형제 루트까지)
@@ -8930,6 +8994,16 @@ def _run(root: Path, docs: str, th: Thresholds | None = None,
         findings += check_circle_emphasis(doc)
         findings += check_markers(doc, anchors)
         findings += check_map_section_refs(doc, root, docs, map_targets)
+    return findings
+
+
+def _run_repo(root: Path, docs: str, th: Thresholds,
+              deploy_root: Path | None = None,
+              axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+    """(B) 저장소 전체 검사 — 문서 여럿을 함께 봐야 판정된다."""
+    docs_dir = root / docs
+    findings: list[Finding] = []
+    map_targets = _code_map_targets(str(resolved(root)))   # D60 — (A) 와 같은 값(그쪽 실행 캐시는 따로다)
     findings += check_map_section_refs_src(root, docs, map_targets)
     findings += check_closed_issues(root, docs_dir)
     findings += check_entry_index(root, docs_dir)
@@ -9545,7 +9619,7 @@ def main() -> int:
             #    (2026-11-13 `triangle_game` 사본 실측: 8단계 27초 중 하위 루트 몫 3.7초 · [SDD_RM §2.3]<!--r132571989905-->).
             roots = [b for b in roots if b.resolve() != root]
         subtrees = subtree_prefixes(root)
-        rows = [(base, *split_held(base, run(base, args.docs, Thresholds.load(base, {
+        rows = [(base, *split_held(base, run_scattered(base, args.docs, Thresholds.load(base, {
             k: getattr(args, k) for k in
             ("bold_per10", "overflow_pct", "table_cols", "min_lines")})))) for base in roots]
         findings = [f for _, fs, _ in rows for f in fs]
@@ -9563,9 +9637,10 @@ def main() -> int:
         errors = [f for f in findings if f.is_error]
         return 1 if (errors or (args.strict and findings)) else 0
     else:
-        findings = run(root, args.docs, th,
-                       Path(args.deploy_root).resolve() if args.deploy_root else None,
-                       tuple(args.axis_dirs))
+        # 🔴 명령줄만 흩는다 — 결과는 `run` 과 같다([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 둘로 흩는다»)
+        findings = run_scattered(root, args.docs, th,
+                                 Path(args.deploy_root).resolve() if args.deploy_root else None,
+                                 tuple(args.axis_dirs))
 
     # 🔴 이 아래는 «세는 지적» 만 본다 — 거른 코드는 실패에도 기준선에도 안 든다([SDD_RM §5.9]<!--r731524318750-->).
     #    낮은 판에서 기준선에 굳으면 그 판을 밟을 때 «늘었다» 가 안 나 할 일이 사라진다.

@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t591592108381
 ---
 
 # 셋 시범 Q-439 — `tag_tool` · `deploy` 설계의 규정 부합 — 계획
@@ -9,13 +10,13 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **변경 대상** | 아래 4 절의 목록 — 2걸음(고침)에서 고칠 파일. 1걸음(이 분석)은 이 폴더의 세 문서만 쓴다 |
-| **기준** | 규격 [SDD설명]<!--r426141148480--> · [SDD본문]<!--r210782629101--> · [SDD칸갈래]<!--r215725026362--> · [SDD미정]<!--r601549541654--> · [이행표]<!--r399211200371--> · skill `doc-sdd`(`SKILL.md` 와 `references/` 넷) — 규칙 판 `v8.299` |
-| **분석 보고서** | [analysis.md](analysis.md) |
-| **진척** | [work_task.md](work_task.md) |
-| **대기열** | [Q-439]<!--r852617197828--> — 셋 시범 · 분석 먼저 두 걸음 |
+| **변경 대상** | 2걸음에서 고친 파일 — `documents/SDD/010_SDD_deploy.md` · `documents/SDD/010_SDD_deploy/030_deployer.md` · `documents/SDD/010_SDD_deploy/130_applicator.md` · `documents/SDD/010_SDD_deploy/140_exporter.md` · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool/070_notation.md` · `documents/SDD/050_SDD_tag_tool/100_anchor_alias.md` · `documents/SDD/050_SDD_tag_tool/110_external.md` · `documents/SDD/050_SDD_tag_tool/140_context.md` · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · 이 폴더 — 줄마다의 어긋남 번호는 4 절 |
+| **기준** | 규격 [체계 §4.4]<!--r426141148480--> · [SDD본문]<!--r210782629101--> · [SDD칸갈래]<!--r215725026362--> · [SDD미정]<!--r601549541654--> · [체계 §4.4.2]<!--r399211200371--> · skill `doc-sdd`(`SKILL.md` 와 `references/` 넷) — 규칙 판 `v8.299` |
+| **분석 보고서** | [analysis.md](analysis.md)<!--r626164026375--> |
+| **진척** | [work_task.md](work_task.md)<!--r307393441574--> |
+| **대기열** | `Q-439` 의 일부 — 셋째 병렬 시범(SDD unit 별 규정 부합 · 분석 먼저 두 걸음) 가운데 unit 050 · 010 · 항목은 네 unit 이 다 들어간 뒤 마지막 묶음이 닫는다 |
 | **조정** | 조정자 AI 세션(`local_957d82fd`)의 지시로 쓴다 — 지시와 결과는 진척의 «조정 기록» |
-| **지금 상태** | **1걸음 끝 — 분석 보고서를 커밋하고 멈춘다**(2026-11-14). 고칠 범위는 조정자 AI 세션이 정한다 |
+| **지금 상태** | **닫았다**(2026-11-14) — 분석 · 고침 · 들이기 · 완료 720차 · 결과는 [walkthrough](walkthrough.md)<!--r980311864617--> |
 
 **최종 업데이트:** 2026-11-14 · **작성자:** Claude (Opus 5.5) — 작업자 AI 세션 `aas-worker-20261114-3`
 
@@ -85,9 +86,9 @@ Unit 별로 나눠 작업자 넷이 함께 분석하고 고치게 했다 — 검
 
 | 파일 | 왜 |
 |---|---|
-| `documents/Traceability.md` | D10 을 절 이동으로 고치면 `SR-10` 행의 «절» 칸이 바뀐다 |
-| `skills/doc-sdd/SKILL.md` | 규정 의견 R2 · R6 · R9 — 짝 `_4`(030 skills) 몫이거나 규정 회차 몫 |
-| `documents/documentation_system/041_chain.md` | 규정 의견 R1 · R3 · R4 · R5 · R7 · R8 — 규정 회차 몫 |
+| 이행 선언(`Traceability`) | D10 을 절 이동으로 고치면 `SR-10` 행의 «절» 칸이 바뀐다 |
+| skill `doc-sdd` | 규정 의견 R2 · R6 · R9 — 짝 `_4`(030 skills) 몫이거나 규정 회차 몫 |
+| 체계 사슬 문서 규정(`041_chain`) | 규정 의견 R1 · R3 · R4 · R5 · R7 · R8 — 규정 회차 몫 |
 
 ## 5. 번호 — 갈래와 개수(고르지 않는다)
 
@@ -104,6 +105,8 @@ Unit 별로 나눠 작업자 넷이 함께 분석하고 고치게 했다 — 검
 1걸음은 이 폴더의 새 문서 셋만 더한다 — 그 커밋 하나를 되돌리면 끝이다.
 
 ## 변경이력
+
+- **2026-11-14 (2차)** — 닫았다 — 대기열 칸을 «Q-439 의 일부» 로 · 범위 밖 표를 경로 없이 이름으로(장부 겹침 판정에 안 들게) · 결과는 walkthrough(Claude Opus 5.5).
 
 - **2026-11-14** — 새로 썼다 — 1걸음(분석) 계획 · 변경 대상 · 번호 갈래(Claude Opus 5.5).
 

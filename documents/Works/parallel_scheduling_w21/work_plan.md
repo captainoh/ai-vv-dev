@@ -11,7 +11,7 @@ status: draft
 |------|------|
 | **대기열** | 없다 — 사람의 지시로 연다 |
 | **발원** | 첫 병렬 시범 — [완료 714차](../../Project_Task/completed_691_720/entry_2026-11-14_q365_bulk_stamp.md)<!--r661011227838--> · [715차](../../Project_Task/completed_691_720/entry_2026-11-14_q434_check_scatter.md)<!--r685311469308--> · 716차(`Q-436` 닫음) |
-| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md` · `documents/glossary.md` · `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `skills/doc-coordinate/SKILL.md` · `skills/doc-work/SKILL.md` · `skills/doc-verify/SKILL.md` · `documents/Guide/system_internals.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_NNN.md`(새 · 장부) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 · 장부) · `documents/Works/parallel_scheduling_w21/work_plan.md` · `documents/Works/parallel_scheduling_w21/work_task.md` · `documents/Works/parallel_scheduling_w21/walkthrough.md` |
+| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md` · `documents/glossary.md` · `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/SKILL.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-verify/SKILL.md` · `hooks/session_handoff_notice.py` · `documents/Guide/system_internals.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_NNN.md`(새 · 장부) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 · 장부) · `documents/Works/parallel_scheduling_w21/work_plan.md` · `documents/Works/parallel_scheduling_w21/work_task.md` · `documents/Works/parallel_scheduling_w21/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Project_Task/completed_691_720.md` · 새 완료 항목 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · 두 Feature 의 `feature_task.md`(생성물) — 판을 올리면 판 걸음의 파일(판 변경로그 · 설정 · 이행표)도 이 단계다(물음 C7) |
 | **필요한 번호** | 요구 `SR` 둘 또는 셋(물음 H2) · 감시 설계 `DD-RM` 둘(물음 C2) · `OC` 없음(기존 `OC-0041` 에 case · 어긋날 때를 더한다) · Phase 둘(`doc_checker` · `doc_procedure`) · 새 `Q` 는 «풀 것과 대안» 의 미룬 몫만큼 0 ~ 3 · 완료 차수 하나(들이기에서) |
 | **성격** | 조율형 `Works` — 고침이 `rule_monitoring` 의 `doc_checker`(장부 스크립트)와 `skills` 의 `doc_procedure`(skill 둘)에 Phase 로 선다. 자리 판정(`doc-place` · 2026-11-14): 앞선 [`W19`](../parallel_bundles_w19/work_plan.md)<!--r120207964480--> · [`W20`](../number_ledger_w20/work_plan.md)<!--r273612796532--> 와 같은 꼴 |
@@ -31,7 +31,7 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 
 **목적** — 둘 넘는 묶음을 함께 열 수 있게 한다. 조정자 AI 세션이 의존으로 순서를 미리 짜고, 계획 밖으로 번지는 것을 작업 중에 알아차리고, 들이기의 부딪힘을 등급으로 갈라 누가 어떻게 푸는지 정해 둔다.
 
-**재료** — 조정자 AI 세션의 구상(저장소 밖 공유 노트 · 2026-11-14 · 같은 내용의 `Analysis/` 박제는 작업자 `aas_worker_20261113_7` 이 들인다). 구상은 정답이 아니다 — 아래에서 다시 쟀다.
+**재료** — 조정자 AI 세션의 구상 · 박제 [첫 병렬 시범 · 다중 묶음 스케줄링](../../Analysis/parallel_pilot_scheduling_2026-11-14.md)<!--r523112591714-->(완료 717차). 구상은 정답이 아니다 — 아래에서 다시 쟀다.
 
 ## 2. 시범에서 직접 겪은 것(이 세션이 `Q-434` 를 맡았다)
 
@@ -68,6 +68,12 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 | D9 | **지시서 꼴** — 금지선에 «계획 밖 파일을 고치게 되면 먼저 멈춘다» 고정 · 한 묶음이 들어가면 남은 묶음에 «제 가지에 `main` 합치기» 알림 | skill `doc-coordinate` | 1 |
 | D10 | **c4 한정 걷기** — `DD-SK-05` 465행 «첫 병렬 시범 하나로 한정» 과 닫힌 `Q-436` 을 가리키는 구절 | 설계 `DD-SK-05` | 사람 (1) |
 | D11 | **번호는 계획에서 미리 · `land` 는 커밋 직전 한 번** — 절차 문장 | skill `doc-coordinate` · `doc-work` | 5 |
+| D12 | **들인 번호를 «안 쓰인 번호» 로 읽지 않는다** — `main` 에 커밋본이 있는 번호는 쓰인 것으로 센다 · 같은 가지 이름을 다음 묶음에 다시 쓰면 앞 묶음의 발급을 그 묶음 몫에서 뺀다(`close-branch` 가 그 경계를 남긴다 — D6 과 짝) | `number_ledger.py check` | 7 |
+| D13 | **자동 인지 · 준수** — 스케줄 · 부딪힘 등급을 앞 절차(세 단계 · 번호 장부) 안에 넣어 새 AI 세션 무리가 사람 없이 알아차리고 따른다 — 5.1 절 | 앞 절차의 정본 자리들 | 사람 요구 |
+
+**관찰 7**(2026-11-14 · 조정자 AI 세션 전달 · `main` `fd4cb4d7` · 완료 717차) — 가지 `aas-worker-20261113-7` 이 장부에 병렬 가지로 남은 채 다음 일에 다시 쓰이자, 20단계가 «`Phase-rule_monitoring.relation_checkers-235` 는 이 가지 몫으로 나갔는데 문서에 안 쓰였다 — 쓰지 않으면 조정자가 release» 를 냈다.
+그 번호는 이미 714차로 `main` 에 든 것이다 — 분기점이 뒤로 옮겨 가 «안 쓰인 번호» 로 잘못 읽혔다.
+**release 하면 안 되는 번호를 release 하라고 안내한 것이 위험이다** — 관찰 4(`close-branch` 없음)와 뿌리가 같다.
 
 ## 5. 풀 것과 대안(사람 지시)
 
@@ -82,6 +88,33 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 | R7 | 기능 의존(B 가 A 의 새 함수를 씀)의 처리 | (가) 스케줄이 순차로 · (나) 함께 열고 A 들인 뒤 B 가 `main` 합치기 | (가) — (나)는 B 가 A 의 미완 인터페이스를 짐작하게 된다 |
 | R8 | 의미 충돌(L4)을 언제 잡나 | (가) 들이기의 `check_all` · 회귀 · (나) 앞 묶음이 들어가면 남은 묶음이 `main` 합치기 뒤 회귀 · (다) 둘 다 | (다) — 일찍 볼수록 맥락을 쥔 작업자가 싸게 푼다 |
 | R9 | c4 한정을 걷는 때 | (가) 이 묶음이 들어가는 들이기 커밋에서 · (나) 이 묶음 뒤 한 번 더 시범(셋)을 치른 뒤 | (가) — 사람 결정 c4 (가) 의 글자대로 |
+| R10 | 들인 가지 · 다시 쓰는 가지 이름(관찰 7) | (가) `close-branch` + «`main` 에 커밋본 있는 번호는 쓰인 것» 둘 다 · (나) `close-branch` 만 — 닫는 걸음을 잊으면 같은 잘못 안내 · (다) 가지 이름을 묶음마다 새로 — 작업 폴더도 새로 떼야 한다 | (가) — 닫기를 잊어도 검사가 틀린 안내를 내지 않는다 |
+| R11 | 자동 인지 · 준수(사람 요구) — 5.1 절 | (가) 막기 셋 · 알리기 다섯 · 오류 문구(5.1 절 ★) · (나) 알리기만 · (다) 작업 원칙 `WP-33` 에도 한 줄 | (가) — `WP-33` 는 더하지 않는다(5.1 절 끝) |
+
+### 5.1 자동 인지 · 준수 — 앞 절차 안에 넣는다(사람 요구 · 2026-11-14)
+
+사람의 원문(조정자 AI 세션 전달): «이 충돌해결 방식과 묶음 scheduling 절차도 앞의 작업 묶음의 병렬처리 절차에 포함되어, 새 AI session group 이 자동으로 인식하고 그 절차를 따르도록 할 필요가 있음».
+
+**앞의 절차** — 묶음 `W19` 가 세운 세 단계(요구 [SR-208]<!--r747468997534--> · 설계 [DD-SK-05]<!--r682768128807--> 규범 여섯)와 묶음 `W20` 이 세운 번호 장부(감시 설계 [DD-RM-79]<!--r220421373998--> · [DD-RM-80]<!--r507461917199-->)와 그 자동 인지 장치(`W20` 계획서 L14 — 막기 둘 · 알리기 다섯 · 오류 문구).
+**스케줄과 부딪힘 등급을 따로 세우지 않는다** — 그 절차의 정본 자리에 한 줄씩 넣고, 다른 자리는 가리키기만 한다(같은 문장을 두 곳에 쓰지 않는다).
+**메모리에 기대지 않는다** — 작업자 AI 세션에는 실리지 않는다(2026-11-13 관측).
+
+`W20` L14 와 같이 «막기» 와 «알리기» 로 가른다 — 막기는 기계가 하고, 알리기는 막힘에 닿기 전에 다음 걸음을 보이게 한다.
+
+| 갈래 | 후보 | 누가 · 언제 | 판정 |
+|---|---|---|---|
+| 막기 | `open-branch` 가 동시 수 상한을 넘으면 거부 · 겹침 거부(이미 있다) | 조정자 · 열 때 | ★ 둔다(D5) — 문구가 «`schedule` 로 물결을 다시 짠다» 를 가리킨다 |
+| 막기 | `open-branch` 가 `schedule` 에 없던 묶음을 열면 거부 — 사유(`--allow-unscheduled`)로만 | 조정자 · 열 때 | ★ 둔다 — 스케줄을 건너뛰지 못하게 하는 마지막 문이다. 사유는 장부에 남는다 |
+| 막기 | 들이기 검사(20단계)가 계획 밖 파일 · 부딪힘 기록 없음을 오류로 | 들이는 작업자 | 두지 않는다 — warning 으로(R3 · R5). 계획 밖이 늘 잘못은 아니다 |
+| 막기 | `reserve --feature` 가 없는 폴더면 거부 | 조정자 · 발급 | ★ 둔다(D7) |
+| 알리기 | 세션 시작 hook(`hook H1` 의 장부 알림)에 «열린 가지 수 · 이 가지의 물결 · 지금 들이기 차례인 가지» | 작업자 · 세션 시작 | ★ 둔다 — 작업자는 저장소 안에서 시작해 이 알림을 받는다 |
+| 알리기 | `doc-coordinate` 의 묶음 기획 차례에 `schedule` 걸음 · 한 묶음이 들어가면 남은 묶음에 «제 가지에 `main` 합치기» 알림 걸음 · 교대 점검표에 «열린 가지 · 물결» | 새 조정자 · 기획 · 교대 | ★ 둔다 — 조정자는 저장소 밖에서 일해 세션 시작 hook 을 못 받는다. 정본은 설계 `DD-SK-05`, skill 은 걸음만 |
+| 알리기 | `doc-work` 의 들이기 절차에 부딪힘 등급 표 · «부딪힘 풀이» 기록 꼴 | 들이는 작업자 · 들이기 | ★ 둔다 — 등급의 정본은 설계 `DD-SK-05`, `worker_side.md` 는 걸음과 기록 꼴만 |
+| 알리기 | 지시서 «금지선» 에 «계획 밖 파일을 고치게 되면 먼저 멈춘다» · «번호» 칸에 물결 | 작업자 · 일을 받을 때 | ★ 둔다(D9) — 지시서 꼴의 정본은 설계 `DD-SK-03` |
+| 알리기 | 스크립트 · 검사의 오류 · warning 문구가 다음 걸음 명령을 찍는다(`schedule` · `close-branch` · `main` 합치기) | 막힌 세션 · 막힌 순간 | ★ 둔다 — 막기의 짝이다 |
+| 알리기 | 작업 원칙 `WP-33` 에 한 줄 | 모든 세션 · 세션 시작 | 두지 않는다 — 작업공간 `GEMINI.md` 가 24,000 바이트 상한에 붙어 있다(묶음 `W20` 에서 22,285 바이트로 줄였다). 막기 셋 · 알리기 다섯이 이미 두 무리(조정자 · 작업자)에 닿는다 |
+
+**확신도: 중** — 알리기의 효과는 재지 않았다. 막기 셋이 열기 · 발급 자리를 지켜 알리기가 새도 스케줄 없이 열린 가지는 사유를 남긴다.
 
 ## 6. 사슬 층 판정 — 사람이 층마다 검토한다
 
@@ -109,7 +142,7 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 
 | # | 물음 | 권고 | 다른 안 |
 |:-:|---|---|---|
-| H1 | 5 절 «풀 것과 대안» 의 권고 아홉 | **(가) 권고대로** | 칸마다 고른다 |
+| H1 | 5 절 «풀 것과 대안» 의 권고 열하나 | **(가) 권고대로** | 칸마다 고른다 |
 | H2 | 요구 신설 수 | **(가) 셋** — 스케줄 · 계획 밖 알림 · 부딪힘 등급과 기록. 하나씩 판정이 서고 시험이 붙는다 | (나) 둘 — 부딪힘 등급은 설계 규범으로만(요구가 아니라 수단) |
 | H3 | 동시 수 상한의 처음 값 | **(가) 3** | (나) 2 — 시범과 같다 · (다) 4 |
 
@@ -123,6 +156,8 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 | C4 | 계획 밖 감시의 재료 | **(가) `open-branch --plan` 으로 등록한 계획서의 «변경 대상» 칸** — 지금도 장부에 계획서 경로가 있다 | (나) 들이기 때 계획서를 다시 찾는다 |
 | C5 | 이 계획서 «변경 대상» 에 판 걸음 파일을 넣나 | **(가) 들이기 행으로** — 판 걸음은 들이기 단계에서 한다 | (나) 변경 대상 칸에 |
 | C6 | 시범 박제(`Analysis/`)와의 관계 | **(가) 박제는 짝이 들이고, 이 계획은 링크만** — 들어간 뒤 계획서에 열쇠 링크를 단다 | — |
+| C8 | 5.1 절의 판정(막기 셋 · 알리기 다섯 · 오류 문구 · `WP-33` 은 더하지 않음) | **(가) ★ 대로** | (나) `WP-33` 한 줄도 — 적재 상한 여유를 다시 잰 뒤 |
+| C9 | 스케줄을 건너뛴 `open-branch` 를 막나 | **(가) 막는다 — 사유로만 넘긴다** | (나) 알리기만 — 사람이 스케줄 없이 하나만 열 때도 사유가 든다 |
 | C7 | 판 | **(가) 올린다(예측) · 하나** — `check_all` 20단계가 새 warning 을 내고 장부 명령이 는다 · 따르는 저장소는 장부가 없으면 «건너뜀» 이라 할 일이 없다(이행 «없음» 예측). 마감에서 `doc-edition` §A 로 다시 판다 | (나) 안 올린다 — 20단계의 새 warning 이 장부 있는 저장소에만 난다는 이유 |
 
 ## 9. 되돌리기
@@ -132,6 +167,8 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 c4 한정을 걷은 줄은 들이기 커밋에 있어 그 줄만 되살리면 다시 «시범 하나로 한정» 이다.
 
 ## 변경이력
+
+- **2026-11-14 (2차)** — 사람 요구 «자동 인지 · 준수» → 장치 D13 · 대안 R11 · 5.1 절(막기 셋 · 알리기 다섯 · 오류 문구) · 관찰 7(들인 번호를 «안 쓰인 번호» 로 안내) → 장치 D12 · 대안 R10 · 조정자 몫 물음 C8 · C9 · 변경 대상에 hook `H1` 과 skill 참조 둘 · `main` 받음(`fd4cb4d7`)(Claude Opus 5.5 · `aas-worker-20261113-6` · 계획 단계).
 
 - **2026-11-14** — 최초 작성 · `main` 받음(`f5c10420`) · 예측 판정 · 장치 열하나 · 풀 것과 대안 아홉 · 사슬 층 판정 · 물음 사람 셋 · 조정자 일곱(Claude Opus 5.5 · `aas-worker-20261113-6` · 계획 단계).
 

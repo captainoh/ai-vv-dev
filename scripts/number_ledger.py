@@ -374,6 +374,19 @@ def num_paths(repo: Path) -> dict:
     return out
 
 
+def plan_at(orig: Path, p: str) -> tuple[Path, Path]:
+    """계획서 자리 — 상대경로면 원래 작업 폴더 기준, 절대경로면 그 파일을 품은 작업 폴더가 기준이다.
+
+    🔴 계획 단계의 계획서는 `main` 이 아니라 작업자의 가지에 있다 — 조정자는 그 작업 폴더의 절대경로를 넘긴다
+       (2026-11-14 `W21` 재현 검증에서 찾음). 원래 작업 폴더 기준으로 풀면 링크가 «못 푼 것» 이 된다.
+    """
+    pp = Path(p)
+    if not pp.is_absolute():
+        return orig, orig / p
+    rc, top = git(pp.parent, "rev-parse", "--show-toplevel") if pp.parent.is_dir() else (1, "")
+    return (Path(top.strip()) if rc == 0 and top.strip() else orig), pp
+
+
 def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], set[str]]:
     """계획서 머리글 «변경 대상» 칸 — 계획 겹(중)."""
     if not plan.is_file():
@@ -415,7 +428,7 @@ def open_set(orig: Path, num_to_path: dict, skip: str = "") -> list[tuple[str, s
         files = branch_files(orig, b) or set()
         layer = "실제"
         if d.get("plan"):
-            pf, _ = plan_targets(orig, orig / d["plan"], num_to_path)
+            pf, _ = plan_targets(*plan_at(orig, d["plan"]), num_to_path)
             if pf - files:
                 layer = "실제+계획"
             files |= pf
@@ -451,7 +464,7 @@ def cmd_open_branch(orig: Path, a) -> int:
     n2p = num_paths(orig)
     mine = branch_files(orig, a.branch) or set()
     if a.plan:
-        pf, loose = plan_targets(orig, (orig / a.plan), n2p)
+        pf, loose = plan_targets(*plan_at(orig, a.plan), n2p)
         mine |= pf
         if loose:
             print(f"[장부] 계획 겹에서 못 푼 것: {', '.join(sorted(loose))}")
@@ -535,11 +548,11 @@ def cmd_schedule(orig: Path, a) -> int:
     n2p = num_paths(orig)
     items: dict[str, dict] = {}
     for p in a.plan:
-        pp = orig / p
+        prepo, pp = plan_at(orig, p)
         if not pp.is_file():
             print(f"[장부] 계획서가 없다: {p}")
             return 2
-        files, _ = plan_targets(orig, pp, n2p)
+        files, _ = plan_targets(prepo, pp, n2p)
         rows = plan_rows(pp)
         prov, need = plan_deps(rows)
         items[p] = {"files": files, "prov": prov, "need": need, "chain": plan_chain(rows), "bump": plan_bumps(rows)}
@@ -735,7 +748,7 @@ def cmd_candidates(orig: Path, a) -> int:
     opened = open_set(orig, n2p)
     plans = []
     for p in a.plan or []:
-        pf, loose = plan_targets(orig, orig / p, n2p)
+        pf, loose = plan_targets(*plan_at(orig, p), n2p)
         plans.append((p, pf, "계획", loose))
     groups = [(b, f, layer, set()) for b, f, layer in opened] + plans
     rank = {"실제": 3, "실제+계획": 2, "계획": 2, "추정": 1}
@@ -879,6 +892,11 @@ def outside_plan(root: Path, branch: str) -> list[str]:
     """계획서 «변경 대상» 밖 파일 — 알리기만 한다([SDD_RM §25.8]<!--r185256378122-->)."""
     orig = original_root(root) or root
     plan = read_json(pend(orig) / BRANCHES / f"{safe_branch(branch)}.json").get("plan", "")
+    if plan and Path(plan).is_absolute():           # 작업 폴더의 절대경로로 등록했으면 이 작업 폴더 기준으로
+        try:
+            plan = Path(plan).resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            pass                                    # 다른 작업 폴더의 계획서 — 그 경로 그대로 읽는다
     if not plan or not (root / plan).is_file():
         return []
     targets, _ = plan_targets(root, root / plan, num_paths(root))

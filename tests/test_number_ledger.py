@@ -486,6 +486,30 @@ class OutsidePlan(W21Base):
         self.assertIn("계획 밖: b.md", run("--root", str(self.wt), "check")[1])
 
 
+class PlanInWorktree(W21Base):
+    """계획서가 작업자의 가지에만 있다 — 조정자는 그 작업 폴더의 절대경로를 넘긴다(W21 재현 검증에서 찾음)."""
+
+    def test_absolute_plan_resolves_in_its_worktree(self):
+        wt = self.repo.worktree("w1")
+        (wt / "docs_x.md").write_text("x\n", encoding="utf-8")
+        (wt / "a.md").write_text("old\n", encoding="utf-8")
+        rel = self.plan("p", "[x](../../../docs_x.md) · `a.md`", where=wt)
+        abs_plan = str(wt / rel)
+        run("--root", self.root(), "claim")
+        rc, out = run("--root", self.root(), "schedule", "--plan", abs_plan)
+        self.assertEqual(rc, 0, out)
+        rc, out = run("--root", self.root(), "open-branch", "w1", "--plan", abs_plan)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("못 푼 것", out)                          # 링크가 그 작업 폴더 기준으로 풀린다
+        (wt / "a.md").write_text("a\n", encoding="utf-8")
+        (wt / "b.md").write_text("b\n", encoding="utf-8")
+        out = run("--root", str(wt), "check")[1]
+        self.assertIn("계획 밖: b.md", out)
+        self.assertNotIn("계획 밖: a.md", out)
+        self.assertNotIn("계획 밖: docs_x.md", out)
+        self.assertNotIn("parallel_scheduling", out)
+
+
 class CandidatesQuiet(W21Base):
     """추정 겹은 겹침이 있을 때만 · 아직 없는 파일은 «새로 만듦»(DD-RM-80)."""
 

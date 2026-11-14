@@ -12,10 +12,10 @@ status: draft
 | **대기열** | `Q-439` — 셋 시범 · SDD unit 별 규정 부합 검토 · 분석 먼저 두 걸음 |
 | **범위** | `documents/SDD/030_SDD_skills.md` · 진입 파일 `documents/SDD/000_SDD_ai_agent_skills.md` |
 | **짝** | 같은 때 다른 작업자 AI 세션 셋 — 020 rule_monitoring · 040 documentation_system · 050 tag_tool + 010 deploy |
-| **변경 대상** | `documents/SDD/030_SDD_skills.md` · `documents/SDD/000_SDD_ai_agent_skills.md` · `documents/Traceability.md`(§4.2 의 `030_SDD_skills` 행과 그 아래 노트 한 줄만 — 짝 묶음과 같은 파일이다 · 분석 보고서 §4) · `documents/Works/sdd_conformance_q439_030_000/work_plan.md` · `documents/Works/sdd_conformance_q439_030_000/work_task.md` · `documents/Works/sdd_conformance_q439_030_000/analysis_report.md` · `documents/Works/sdd_conformance_q439_030_000/walkthrough.md` |
+| **변경 대상** | `documents/SDD/030_SDD_skills.md` · `documents/SDD/000_SDD_ai_agent_skills.md` · `documents/Traceability.md`(§4.2 의 `030_SDD_skills` 행과 그 아래 노트 한 줄만 — 짝 묶음과 같은 파일이다 · 분석 보고서 §4) · `documents/glossary.md`(«묶음» 한 행 — 작업 단계에서 더함 · 조정자 허락) · **들이기 차례에서 `main` 을 합친 뒤 반영할 짝 묶음의 안**(조정자 AI 세션이 모아 보낸다): `documents/Traceability.md` 197행 `SR-72` 행(020) · 040 의 T1 ~ T3 · 050+010 의 `D10` · `000` 접점 · `documents/Works/sdd_conformance_q439_030_000/work_plan.md` · `documents/Works/sdd_conformance_q439_030_000/work_task.md` · `documents/Works/sdd_conformance_q439_030_000/analysis_report.md` · `documents/Works/sdd_conformance_q439_030_000/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Works/README.md`(생성물) · `documents/Tag.md`(새 문서의 닻) · `documents/Project_Task.md` · 완료 이력과 새 완료 항목 · `documents/.doc_provenance.json`(신선도 기준선) |
 | **필요한 번호** | 갈래와 개수만 적는다 — 번호는 조정자 AI 세션이 장부로 준다. 요구 · 시나리오 · 설계 항목 0 · Phase 0 · 대기열 0 ~ 2(규정 의견을 대기열로 넘길 때) · 완료 차수 1(들이기에서) |
-| **성격** | `Works` — 설계 두 파일의 규정 부합 검토와 손질이라 Feature 가 없다. 자리 판정(`doc-place` · 2026-11-14): 앞선 규범 확인 회차 [`spec_repo_sdd_normative`](../spec_repo_sdd_normative/work_plan.md) 와 같은 꼴 — 되풀이되는 시험이 아니라 한 번의 일이다 |
+| **성격** | `Works` — 설계 두 파일의 규정 부합 검토와 손질이라 Feature 가 없다. 자리 판정(`doc-place` · 2026-11-14): 앞선 규범 확인 회차 [`spec_repo_sdd_normative`](../spec_repo_sdd_normative/work_plan.md)<!--r356886782143--> 와 같은 꼴 — 되풀이되는 시험이 아니라 한 번의 일이다 |
 | **진척** | [work_task.md](work_task.md) · 분석은 [analysis_report.md](analysis_report.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261114-4` |
 

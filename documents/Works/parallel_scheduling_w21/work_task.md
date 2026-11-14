@@ -37,7 +37,7 @@ status: draft
 - [x] A2 요구 `SR-212` ~ `SR-214` — 사람 승인 · `0077a1a1` · `SR-213` 검증 한 줄 `b356c0fa`
 - [x] A3 설계 `DD-RM-81` · `DD-RM-82` · `DD-RM-79` · `DD-RM-80` · `DD-SK-05` · `DD-SK-03` · 이행 선언 — 사람 승인 · `22a4e1a5`(계획 밖 진입 파일 하나 — 고치기 전에 멈춤 · 조정자 허락)
 - [x] B 장부 스크립트 · hook 알림 · 시험 먼저(고치기 전 다 실패) — Phase 287 · `implements` `DD-RM-79` ~ `82` · 장부 시험 32 · 관련 시험 묶음 850 통과
-- [ ] C skill `doc-coordinate` · `doc-work` · `doc-verify` · 안내서 — Phase 255
+- [x] C skill `doc-coordinate`(본문 · 교대 점검) · `doc-work`(본문 · 작업자 쪽) · 안내서 `system_internals` — Phase 255 · `doc-verify` 는 고칠 것 없음 · 등급 이름은 코드 표기로(검사 `R1`)
 - [ ] E 시범 재현 검증 E1 ~ E7
 - 들이기 몫: Phase 색인 둘(`검사 D62`) · Tag 사전 · Works 색인 · 대기열(`Q-439`) · 완료 이력 · 신선도 · c4 한정 줄 지우기(E 통과 뒤)
 

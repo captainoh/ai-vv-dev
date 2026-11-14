@@ -256,6 +256,13 @@ description: "Walk the document steps at the start and end of a task: three work
 > 그 번호는 **그때의 사실**이라 고치지 않으므로, 열쇠가 없으면 절이 이사한 뒤 **잃는다**.
 > **별명 대괄호는 두지 않는다.** 검사 `D16` 이 빠진 것을 알린다.
 
+> **작업 단계를 함께 열 묶음의 계획서**(묶음 `W21` · 감시 설계 [DD-RM-81]<!--r429800395921--> · [DD-RM-82]<!--r185256378122-->) —
+> 장부의 `schedule` 과 계획 밖 감시가 머리글을 읽는다. 그래서 넷을 더 지킨다.
+> - **«변경 대상»** 은 작업 단계에서 고칠 파일을 **경로(백틱)로 빠짐없이** — 들이기 단계의 공유 파일은 따로 한 행에 둔다(겹침에 넣지 않는다).
+> - 머리글 행 넷 — **«제공 · 필요»**(이 묶음이 만드는 명령 · 함수 · 낱말과 남의 것을 쓰는 것, 백틱) · **«사슬 항목»**(고치는 `SR` · `OC` · `DD`) · **«판 올림 예측»** · **«검사 무게»**.
+> - 계획 점검 물음 둘 — **바꾸는 진입점 · 명령을 설명하는 안내서가 있나** · **바꾸는 함수를 바꿔 끼우는(mock) 시험이 있나**. 첫 병렬 시범에서 둘 다 계획 밖 파일이 되었다(2026-11-14).
+> - 작업 중 계획 밖 파일을 고치게 되면 먼저 멈춘다 — 작업자 쪽 차례는 [`worker_side.md`](references/worker_side.md) 가 갖는다.
+
 > **왜 «답 셋» 만으로는 새는가** (2026-09-01 · 399차) — 🔴 **셋이 전부 «이미 있는 것» 을 전제한다.**
 > 요구를 **신설해야 하는** 작업은 「변경 대상」에 흡수되고, 아예 안 쓰기로 하면 셋째에서 닫힌다.
 > **닫히면 그 뒤에 아무 문서도 안 열린다** — 위 차례의 **2 번이 그 자리를 막는다.**
@@ -452,7 +459,7 @@ python <ai_agent_skills>/scripts/gen_works_index.py --root <루트> --check     
 python <ai_agent_skills>/scripts/gen_traceability.py --root <루트> --check           # 12) 사슬 집계
 python <ai_agent_skills>/scripts/check_docs.py --docs profiles --root <루트>             # 14) 배포 조각 축
 python <ai_agent_skills>/scripts/repo_plugin.py status --root <루트>                  # 19) 꾸러미 켜짐 — 알리기만 한다
-python <ai_agent_skills>/scripts/number_ledger.py check --root <루트>                 # 20) 장부 대조 — 병렬 가지만 · 그 밖은 건너뜀
+python <ai_agent_skills>/scripts/number_ledger.py check --root <루트>                 # 20) 장부 대조 · 계획 밖 warning — 병렬 가지만 · 그 밖은 건너뜀
 python -m pytest tests -q                                                        # 13) 회귀 시험 — 코드를 고쳤을 때만
 python <ai_agent_skills>/scripts/gen_tags.py           --root <루트> --sync-refs        # 참조 절 이름·번호 맞추기
 ```

@@ -14,7 +14,7 @@ tag: t299986484763
 | **발원** | [완료 697차](../../Project_Task/completed_691_720/entry_2026-11-13_w8_check_speed.md)<!--r940582703108-->(묶음 `W8`) · [Phase 280](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_280.md)<!--r546307982661--> |
 | **변경 대상(예정)** | 물음의 답에 따라 — `scripts/check_docs.py`(실행 캐시 둘) · 새 시험 · 감시 설계 [상태검사집합]<!--r132571989905--> «한 실행 안의 캐시» 소절 한 줄(물음 6) · `doc_checker` 새 Phase |
 | **성격** | 조율형 `Works` — 고침이 `rule_monitoring` 의 `doc_checker` Feature 에 Phase 로 선다. 자리 판정(`doc-place` · 2026-11-14): 앞선 묶음 `W8` 의 [`check_speed_w8`](../check_speed_w8/work_plan.md)<!--r613056297340--> 와 같은 꼴 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r256125307798--> · 결과는 [walkthrough](walkthrough.md)<!--r733850722466--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-6`(계획 단계 — 실행 단계는 묶음 `W17` 이 같은 저장소의 다른 작업 폴더에서 돈다) |
 
 ---

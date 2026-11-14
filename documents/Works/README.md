@@ -569,6 +569,7 @@ tag: t489237488650
 | `surface_log_judged_doc` | [로그가 «판정한 문서» 를 적게 했다](surface_log_judged_doc/walkthrough.md)<!--r422745128954--> | 2026-08-26 |
 | `surface_material_gaps` | [후보 재료 둘을 넓혔다](surface_material_gaps/walkthrough.md)<!--r931493436298--> | 2026-08-26 |
 | `surface_measure_material` | [표면 후보 재료의 빈자리 둘](surface_measure_material/walkthrough.md)<!--r996240543481--> | 2026-08-26 |
+| `surface_parallel_w18` | [표면 검토를 흩어 빠르게 · 기본 제한(묶음 `W18`)](surface_parallel_w18/walkthrough.md)<!--r467366051385--> | 2026-11-14 |
 | `surface_repeat_verdict` | [되풀이 「후보 밖·Yes」를 어떻게 할까](surface_repeat_verdict/walkthrough.md)<!--r539641987866--> | 2026-08-26 |
 | `surface_reproducibility` | [표면 검사의 흔들림은 «외부 모델» 이다](surface_reproducibility/walkthrough.md)<!--r665588908215--> | 2026-08-28 |
 | `surface_review_refit` | [표면 검토를 재정비한다](surface_review_refit/walkthrough.md)<!--r368499344729--> | 2026-11-11 |

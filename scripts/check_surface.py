@@ -48,6 +48,12 @@ STATE = "documents/.surface_state.json"
 # 🔴 전수 fan-out 에서 자식이 «물었다» 를 부모에게 알리는 표지 (2026-09-10).
 #    rc 로는 갈리지 않는다 — 건너뜀도 0 을 낸다.
 STATE_MARK = "[표면:물었다]"
+# 🔴 hook 이 여러 문서를 «한 번에» 넘긴 회차의 문서 경계 표지 (W18 · [DD-RM-17]<!--r286005509756-->) —
+#    문서마다 «남이 고쳤나» · 재진입 · 실패를 따로 가르려면 출력을 문서별로 나눠야 한다. 사람에게 내지 않는다.
+DOC_MARK = "[표면:문서끝]"
+# 🔴 검토자 제한의 기본값 (W18 · 2026-11-14) — 끝난 검토의 최대가 순차 260초 · 동시 4 에서 277초였다.
+#    hook 의 문서별 제한은 이것에 30초를 더한 값이다(hook 쪽 `DOC_SLACK`).
+REVIEW_TIMEOUT = 360
 # 🔴 받는 층은 «표면 검토 대상» 넷이다 — `MRS` 는 체계 v8.264(2026-10-28)에 더했다.
 #    시험 문서는 받지 않는다 — «어떻게 재나» 가 본업이라 하위층 혼입 물음이 오탐을 낸다([SR-43]).
 LAYER_DIR = {"MRS": "MRS", "OCD": "OCD", "SyRS": "SyRS", "SDD": "SDD"}
@@ -149,20 +155,94 @@ def item_digest(rules: Path, layer: str) -> str:
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
+class StateReadError(Exception):
+    """상태 파일이 있는데 읽지 못했다 — «빈 상태» 가 아니다 (W18 · [DD-RM-17]<!--r286005509756-->)."""
+
+
 def load_state(root: Path) -> dict:
+    """증분 상태. 파일이 «없으면» 빈 상태 · 있는데 못 읽으면 `StateReadError`.
+
+    🔴 깨진 것을 빈 상태로 받지 «않는다» (W18 · 2026-11-14) — 그 위에 쓰면 기록 전체가 사라진다.
+       쓰는 중인 파일을 남이 읽으면 깨진 상태가 된다. 종전에는 빈 dict 를 돌려주었다.
+    """
     p = root / STATE
     if not p.exists():
         return {}
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {}
+        got = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as e:
+        raise StateReadError(f"상태를 읽지 못했다 — {type(e).__name__}") from e
+    if not isinstance(got, dict):
+        raise StateReadError("상태를 읽지 못했다 — 꼴이 다르다")
+    return got
 
 
 def save_state(root: Path, state: dict) -> None:
-    (root / STATE).write_bytes(
+    """🔴 임시 파일에 다 쓴 뒤 «바꿔치기» 한다 (W18) — 반쯤 쓴 파일을 남이 읽지 않게."""
+    target = root / STATE
+    tmp = target.with_name(f"{target.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(
         (json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
         .encode("utf-8"))
+    os.replace(tmp, target)
+
+
+STATE_LOCK_WAIT = 15        # 잠금을 기다리는 최대 초 — 넘으면 쓰기를 건너뛰고 남긴다
+STATE_LOCK_STALE = 120      # 이보다 오래된 잠금은 끊긴 회차가 남긴 것으로 본다
+
+
+def _state_lock(root: Path) -> Path:
+    return GUARD_DIR / "state" / f"{_root_key(root)}.lock"
+
+
+def update_state(root: Path, marks: list) -> str | None:
+    """«잠금 아래에서 다시 읽어 합쳐» 쓴다 (W18 · [DD-RM-17]<!--r286005509756-->) — 실패하면 까닭을, 아니면 `None`.
+
+    `marks` 는 `(rel, digest, flagged)` 의 목록이다.
+    🔴 두 회차가 겹치면 각자 처음 읽은 상태를 되써 앞 회차의 행을 지운다 —
+       2026-11-14 에 두 프로세스가 200번씩 겨루자 400행 중 7행만 남았다.
+    🔴 잠금은 «없을 때만 만드는» 파일 하나다 — OS 의 파일 잠금은 Windows/POSIX 가 갈린다.
+       저장소 밖(`GUARD_DIR`)에 둔다 — 작업 트리에 흔적을 남기지 않는다.
+    """
+    if not marks:
+        return None
+    lock = _state_lock(root)
+    try:
+        lock.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    deadline = time.time() + STATE_LOCK_WAIT
+    fd = None
+    while fd is None:
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                if time.time() - lock.stat().st_mtime > STATE_LOCK_STALE:
+                    lock.unlink()
+                    continue
+            except OSError:
+                pass
+            if time.time() > deadline:
+                return "상태 잠금을 잡지 못했다"
+            time.sleep(0.02)
+        except OSError as e:
+            return f"상태 잠금을 만들지 못했다 — {type(e).__name__}"
+    try:
+        os.close(fd)
+        try:
+            state = load_state(root)
+        except StateReadError as e:
+            return str(e)
+        for rel, digest, flagged in marks:
+            mark_seen(root, rel, state, digest, flagged)
+        save_state(root, state)
+        return None
+    finally:
+        try:
+            lock.unlink()
+        except OSError:
+            pass
 
 
 def _entry(state: dict, rel: str) -> dict:
@@ -866,7 +946,16 @@ SWEEP_JOBS = 6
 
 
 def sweep_parallel(root: Path, files: list[str], a) -> int:
-    """전수를 «문서별 별 프로세스» 로 동시에 돌린다 (2026-09-10).
+    """전수의 흩기 — `fan_out` 의 한 갈래다(2026-09-10 · W18 에 넓혔다)."""
+    return fan_out(root, files, a, sweep=True)
+
+
+def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
+    """여러 문서를 «문서별 별 프로세스» 로 동시에 돌린다 (2026-09-10 · W18 2026-11-14).
+
+    전수(`sweep`) · `--file` 여럿 · hook 이 이 한 함수를 쓴다([DD-RM-17]<!--r286005509756--> «여러 문서는 흩는다»).
+    🔴 형제는 «다른 검토가 도는 중» 물음을 건너뛴다 — 전수는 `--sweep`(「바뀐 자리」도 안 보낸다),
+       나머지는 `--sibling`(「바뀐 자리」는 보낸다).
 
     🔴 스레드가 아니라 «프로세스» 다 — 셋이 걸려 있다.
        (1) 출력이 섞이지 않는다 — 자식마다 자기 stdout 을 갖는다.
@@ -880,7 +969,9 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
     """
     me = str(Path(__file__).resolve())
     base = [sys.executable, me, "--root", str(root),
-            "--timeout", str(a.timeout), "--defer-state", "--sweep"]
+            "--timeout", str(a.timeout), "--defer-state", "--sweep" if sweep else "--sibling"]
+    if getattr(a, "reentry", False):
+        base += ["--reentry"]
     if a.cmd:
         base += ["--cmd", a.cmd]
     if a.rules_root:
@@ -889,9 +980,23 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
         # 🔴 `=` 로 붙인다 — 값이 `--` 로 시작하면 따로 넘길 때 argparse 가 거절한다
         base += [f"--log-file-arg={a.log_file_arg}"]
     base += ["--via", getattr(a, "via", "direct")]
+    held = set(getattr(a, "held", None) or [])
+    budget = getattr(a, "budget", None)
+    start = time.time()
 
     def one(pair: tuple[int, str]) -> tuple[str, int, str, str | None]:
         i, rel = pair
+        # 🔴 띄우기 «전» 에 두 가지를 본다 (W18) — 둘 다 «검토 없이 지나갔다» 로 남긴다([SR-45]).
+        #    시간 예산: 도구가 hook 을 끊기 전에 새 물결을 멈춘다. 몫 소진: 남은 형제가 저마다 실패하지 않게.
+        if budget is not None and time.time() - start > budget:
+            why = f"시간 예산 {budget}초를 넘었다 — 새 검토를 띄우지 않는다"
+        elif a.cmd and quota_until(a.cmd):
+            why = f"몫 소진 중 — 초기화 {hhmm(quota_until(a.cmd) or 0)} 까지 부르지 않는다"
+        else:
+            why = None
+        if why:
+            keep_failure(a.log, rel, rel, why, 0, 0, repo_name(root) if a.log else root.name)
+            return rel, 0, f"[표면] {why} — {rel} 이 «검토 없이» 지나갔다", None
         cmd = [*base, "--file", rel]
         part = f"{a.log}.part{i:03d}" if a.log else None
         # 🔴 부모가 기록하지 않으면 자식도 안 한다 — 자식은 `--log` 가 없으면 기본 자리에 바로 쓴다(`Q-397`)
@@ -907,6 +1012,7 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
 
     rc = 0
     asked = []
+    marks = getattr(a, "via", "direct") == "hook"
     for rel, code, out, _part in got:
         rc |= code
         body = []
@@ -920,17 +1026,21 @@ def sweep_parallel(root: Path, files: list[str], a) -> int:
         text = chr(10).join(body).rstrip()
         if text:
             print(text)
+        if marks:
+            print(f"{DOC_MARK}\t{rel}\t{code}")
 
     # 🔴 상태는 «여기서 한 번» 쓴다 — 물은 것만 표시한다(건너뜀은 rc 로 갈리지 않는다).
-    if asked:
-        state = load_state(root)
-        for rel, flagged in asked:
-            layer = resolve_layer(rel, root)
-            if layer:
-                mark_seen(root, rel, state, item_digest(a.rules_root or rules_root(), layer),
-                          flagged)
-        save_state(root, state)
-        print(f"[표면] 상태 갱신 {len(asked)}건")
+    #    hook 이 «미룬» 문서(`--held`)는 쓰지 않는다 — 조정자 AI 세션이 고친 것이 아닌 문서다.
+    #    잠금 아래에서 다시 읽어 합친다(W18) — 다른 회차와 겹쳐도 행을 잃지 않는다.
+    todo = []
+    for rel, flagged in asked:
+        layer = None if rel in held else resolve_layer(rel, root)
+        if layer:
+            todo.append((rel, item_digest(a.rules_root or rules_root(), layer), flagged))
+    if todo:
+        why = update_state(root, todo)
+        print(f"[표면] {why} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다" if why
+              else f"[표면] 상태 갱신 {len(todo)}건")
 
     # 🔴 로그 조각을 «차례대로» 이어 붙인다 — 조각을 남기면 다음 회차가 헷갈린다.
     if a.log:
@@ -981,7 +1091,7 @@ def repo_name(root: Path) -> str:
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log: str | None = None, sweep: bool = False,
             rules: Path | None = None, defer_state: bool = False,
-            log_arg: str | None = None) -> int:
+            log_arg: str | None = None, sibling: bool = False) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
@@ -1000,7 +1110,12 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, repo)
         return 0
 
-    state = load_state(root)
+    # 🔴 읽기 실패는 «빈 상태» 가 아니다 (W18) — 이 회차는 전부 새것으로 묻되 상태를 쓰지 않는다.
+    try:
+        state, unreadable = load_state(root), None
+    except StateReadError as e:
+        state, unreadable = {}, str(e)
+        print(f"[표면] {e} — {rel} 은 전부 새것으로 묻고 상태는 쓰지 않는다")
     digest = item_digest(rules, layer)
     fresh = new_lines(root, rel, state, digest)
     entry = _entry(state, rel)
@@ -1057,8 +1172,9 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     # 🔴 검토자 «안» 의 hook 이면 부르지 않는다 (`Q-247` · 2026-09-13) — 사슬을 끊는다.
     #    «조용히» 끝낸다 — 되먹임을 내면 검토자 쪽 Stop hook 이 턴을 늘려 몫을 더 쓴다.
     #    그래도 [SR-45] 대로 «건너뛰었다» 는 로그에 남긴다. 상태는 안 찍으니 다음에 다시 묻는다.
-    #    🔴 전수 회차는 묻지 않는다 — 형제 프로세스가 각자 표지를 두므로 서로를 막게 된다.
-    if not sweep and reviewing_now(root):
+    #    🔴 흩은 형제는 묻지 않는다 — 전수 · `--file` 여럿 · hook 모두(W18 · [DD-RM-51]<!--r518019415053-->).
+    #       형제 프로세스가 각자 표지를 두므로 서로를 막게 된다. 겹침은 상태 쓰기 보호가 받는다.
+    if not (sweep or sibling) and reviewing_now(root):
         keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
                      len(prompt), len(fresh), repo, key=SKIPPED_KEY)
         return 0
@@ -1109,9 +1225,13 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         #    표지로 알리고 저장은 넘긴다. 경위: `Works/check_parallelism` Phase D
         keys = " ".join(sorted(answer_flagged(text, out)))
         print(f"{STATE_MARK} {rel}" + (f"\t{keys}" if keys else ""))
+    elif unreadable:
+        print(f"[표면] {unreadable} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
     else:
-        mark_seen(root, rel, state, digest, answer_flagged(text, out))
-        save_state(root, state)
+        why = update_state(root, [(rel, digest, answer_flagged(text, out))])
+        if why:
+            print(f"[표면] {why} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
+            keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo)
     return 0
 
 
@@ -1140,7 +1260,8 @@ def reviewer_config(root: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", required=True, type=Path)
-    ap.add_argument("--file", help="바뀐 파일 (저장소 상대경로)")
+    ap.add_argument("--file", action="append",
+                    help="바뀐 파일 (저장소 상대경로) — 여러 번 주면 흩어 돈다(W18)")
     ap.add_argument("--all", action="store_true",
                     help="사슬 문서 «전수». 🔴 문서마다 수십 초가 든다")
     ap.add_argument("--cmd", help="검토자 명령. 없으면 그 저장소의 `.surface_check.json` 의 `cmd` — "
@@ -1148,7 +1269,8 @@ def main() -> int:
     ap.add_argument("--rules-root", type=Path, default=None,
                     help="판정 규칙(`skills/doc-*/SKILL.md`)이 사는 저장소. "
                          "없으면 «엔진 위치» — 검사 대상과 다른 저장소여도 된다")
-    ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--timeout", type=int, default=REVIEW_TIMEOUT,
+                    help=f"검토자 제한 초 (기본 {REVIEW_TIMEOUT})")
     ap.add_argument("--log", help="회차 기록 파일. 안 주면 hook 과 같은 자리 — 그 저장소 원래 작업 폴더의 부모([DD-RM-72])")
     ap.add_argument("--no-log", action="store_true",
                     help="기록을 남기지 않는다 — 시험처럼 회차가 아닌 호출이 쓴다(`Q-397`)")
@@ -1159,6 +1281,12 @@ def main() -> int:
                     help=f"전수에서 동시에 부를 검토자 수 (기본 {SWEEP_JOBS})")
     ap.add_argument("--serial", action="store_true",
                     help="전수를 한 건씩 — 병렬과 맞대 볼 때만 쓴다")
+    ap.add_argument("--sibling", action="store_true",
+                    help="흩은 회차의 형제다 — «다른 검토가 도는 중» 을 묻지 않는다. 부모가 자식에게 준다")
+    ap.add_argument("--held", action="append", default=[],
+                    help="상태를 쓰지 않을 문서 — hook 이 조정자 AI 세션이 고치지 않은 문서에 준다")
+    ap.add_argument("--budget", type=int, default=None,
+                    help="여러 문서를 흩을 때 새 검토를 띄울 수 있는 초 — hook 이 준다")
     ap.add_argument("--sweep", action="store_true",
                     help="전수 회차다 — 「바뀐 자리」를 보내지 않는다. 부모가 자식에게 준다")
     ap.add_argument("--defer-state", action="store_true",
@@ -1218,9 +1346,21 @@ def main() -> int:
     if not a.file:
         print("--file 또는 --all 이 필요하다")
         return 2
-    return run_one(root, a.file, a.cmd, a.timeout, a.dry_run, a.log,
-                   sweep=a.sweep, rules=a.rules_root, defer_state=a.defer_state,
-                   log_arg=a.log_file_arg)
+    # 🔴 문서가 둘 이상이면 흩는다 (W18 · [DD-RM-17]<!--r286005509756-->) — 전수와 한 장치다.
+    #    프롬프트만 내는 `--dry-run` 과 대조용 `--serial` 은 차례로 돈다.
+    files = list(dict.fromkeys(a.file))
+    if len(files) > 1 and not (a.dry_run or a.serial):
+        return fan_out(root, files, a)
+    rc = 0
+    for rel in files:
+        code = run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
+                       sweep=a.sweep, rules=a.rules_root,
+                       defer_state=a.defer_state or rel in a.held,
+                       log_arg=a.log_file_arg, sibling=a.sibling)
+        rc |= code
+        if a.via == "hook":
+            print(f"{DOC_MARK}\t{rel}\t{code}")
+    return rc
 
 
 if __name__ == "__main__":

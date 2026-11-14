@@ -13,7 +13,7 @@ tag: t397811570585
 | **구간** | [691~720차](../completed_691_720.md)<!--r262125054962--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-417`(이 파일의 닻) |
 | **새 칸** | [Q-434]<!--r685311469308--> — 흩기(방안 (3)) |
-| **경위** | [계획서](../../Works/check_resolve_q417/work_plan.md) · [진척](../../Works/check_resolve_q417/work_task.md) · [결과 보고](../../Works/check_resolve_q417/walkthrough.md) · [doc_checker Phase 284](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_284.md) · 앞선 [697차](entry_2026-11-13_w8_check_speed.md)<!--r940582703108--> |
+| **경위** | [계획서](../../Works/check_resolve_q417/work_plan.md)<!--r299986484763--> · [진척](../../Works/check_resolve_q417/work_task.md)<!--r256125307798--> · [결과 보고](../../Works/check_resolve_q417/walkthrough.md)<!--r733850722466--> · [doc_checker Phase 284](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_284.md)<!--r908029004590--> · 앞선 [697차](entry_2026-11-13_w8_check_speed.md)<!--r940582703108--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -26,7 +26,7 @@ tag: t397811570585
 | 감시 설계 | [상태검사집합]<!--r132571989905--> «한 실행 안의 캐시» 에 경로 풀기 · 문서 훑기와 전제 «한 실행 안에서 검사기는 파일을 쓰지 않는다» |
 | 구현 | 도우미 `resolved()` · `iter_docs` 감싸개 · 검사 함수 안 맨 `.resolve()` 46 자리 — 시험이 맨 호출을 막는다 |
 | 같은 출력 | 세 저장소(`ai_agent_skills` · `triangle_game` · `cloudflare_proj`)의 `check_docs` 기본 · `--all-roots` · `check_all` 요약이 고치기 전 · 뒤 글자까지 같다 |
-| 시간 | 이 저장소 `check_docs` 29.9 · 28.1 → 18.8 · 17.5초 · `triangle_game` 14.9 · 14.5 → 9.9 · 10.4초 — 표는 [결과 보고](../../Works/check_resolve_q417/walkthrough.md) |
+| 시간 | 이 저장소 `check_docs` 29.9 · 28.1 → 18.8 · 17.5초 · `triangle_game` 14.9 · 14.5 → 9.9 · 10.4초 — 표는 [결과 보고](../../Works/check_resolve_q417/walkthrough.md)<!--r733850722466--> |
 
 계획 물음 일곱은 다 권고대로이고, 조정 쪽 결정 · 사람 위임이다(근거 원문 «(3) aas 위임.» · 사람의 말 «Q-417 계획부터»).
 

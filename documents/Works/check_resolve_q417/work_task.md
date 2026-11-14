@@ -10,10 +10,10 @@ tag: t256125307798
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | **닫았다**(2026-11-14) — 결과는 [walkthrough](walkthrough.md) · 완료 [710차](../../Project_Task/completed_691_720/entry_2026-11-14_q417_check_resolve.md) |
+| **현재 단계** | **닫았다**(2026-11-14) — 결과는 [walkthrough](walkthrough.md)<!--r733850722466--> · 완료 [710차](../../Project_Task/completed_691_720/entry_2026-11-14_q417_check_resolve.md)<!--r397811570585--> |
 | **다음 작업** | 없다 |
 | **차단 요소** | 없다 |
-| **계획** | [work_plan.md](work_plan.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r299986484763--> |
 
 ## 조정 기록
 
@@ -42,7 +42,7 @@ tag: t256125307798
 |:-:|---|---|
 | 1 | `SDD` — 감시 설계 한 줄 | 끝 — `b4fcaa2e` |
 | 2 | 시험 먼저 | 끝 — 다섯 · 고치기 전 넷 실패 |
-| 3 | 구현 — [Phase 284](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_284.md) | 끝 |
+| 3 | 구현 — [Phase 284](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_284.md)<!--r908029004590--> | 끝 |
 | 4 | 측정 — 세 저장소 · 시간 | 끝 — 같은 출력 |
 | 5 | 판 판정 · 마감 | 판 안 올림 · 마감 끝 |
 

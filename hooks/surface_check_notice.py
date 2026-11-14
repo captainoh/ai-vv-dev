@@ -56,6 +56,13 @@ LEAVE_REPO = ("[표면] 이 세션은 조정자 AI 세션인데 작업 폴더가
               "이 세션이 고치지 않은 문서의 «본 줄» 을 남기지 않았다. "
               "저장소 밖으로 나온다 — 읽을 때는 `git -C` · 절대경로 (DD-SK-09)")
 STATE_MARK = "[표면:물었다]"       # `check_surface.STATE_MARK` 와 같아야 한다 — 시험이 잰다
+DOC_MARK = "[표면:문서끝]"         # `check_surface.DOC_MARK` 와 같아야 한다 — 여러 문서 회차의 경계
+# 🔴 도구가 명령 hook 을 끊는 초 (W18 · 2026-11-14 도구 문서 «Defaults: 600 for command») —
+#    `hooks.json` 의 이 hook 줄에 `timeout` 을 두지 않아 도구 기본값을 쓴다. 기본값이 바뀌면 여기를 함께 바꾼다.
+HOOK_LIMIT = 600
+HOOK_MARGIN = 10                  # 도구보다 먼저 끝내 «검토 없이 지나갔다» 를 말할 틈
+DOC_LIMIT = 390                   # 문서별 제한 기본값 — 설정 `timeout` 이 이긴다
+DOC_SLACK = 30                    # 검토자 제한 = 문서별 제한 − 이것 (검사기를 띄우고 거두는 몫)
 COORD_SKILL = "doc-coordinate"
 # 🔴 슬래시 명령은 사용자 항목의 «머리» 에 온다 — 그 표지를 인용한 글을 호출로 읽지 않는다.
 SLASH_CALL = re.compile(
@@ -295,6 +302,29 @@ def _keep_reentry_failure(root: Path, rel: str, why: str) -> None:
         pass
 
 
+def budget_for(doc_limit: int) -> int:
+    """새 물결을 띄울 수 있는 초 — 마지막 물결이 끝날 자리(문서별 제한 하나)를 남긴다 ([DD-RM-17]<!--r286005509756-->)."""
+    return max(HOOK_LIMIT - HOOK_MARGIN - doc_limit, 0)
+
+
+def split_blocks(out: str) -> dict:
+    """여러 문서 회차의 출력을 문서별로 — `{rel: (rc, 그 문서의 출력)}`. 표지 뒤에 오는 줄은 다음 문서의 것이다."""
+    got, cur = {}, []
+    for line in out.splitlines():
+        if line.startswith(DOC_MARK):
+            parts = line.split("\t")
+            if len(parts) >= 3:
+                try:
+                    code = int(parts[2])
+                except ValueError:
+                    code = 1
+                got[parts[1]] = (code, NL.join(cur))
+            cur = []
+        else:
+            cur.append(line)
+    return got
+
+
 def main() -> int:
     try:
         raw = sys.stdin.read()    # Stop hook 이 주는 JSON — `transcript_path` 가 여기 있다
@@ -339,60 +369,96 @@ def main() -> int:
     # 🔴 검토는 그대로 돌리고 «본 줄» 만 막는다 ([DD-RM-24]<!--r249948547057-->).
     coord = coordinator_session(payload)
     own = tool_edits(payload) if coord else set()
-    held = False                           # 이 회차에 «본 줄» 을 막은 문서가 있나
     said = []
     log_path = log_file(root)              # 문서마다 git 을 다시 부르지 않는다
-    for rel in docs:
+    # 🔴 문서별 제한과 검토자 제한은 «한 값에서» 나온다 (W18 · [DD-RM-17]<!--r286005509756-->) —
+    #    종전에는 검사기에 제한을 넘기지 않아 검토자 180 · hook 240 이 따로 놀았다.
+    doc_limit = int(cfg.get("timeout", DOC_LIMIT))
+    base = [sys.executable, str(here), "--root", str(root), "--cmd", cfg["cmd"],
+            "--log", str(log_path), "--via", "hook",
+            "--timeout", str(max(doc_limit - DOC_SLACK, 30))]
+    # 🔴 «어긋난 회차» 의 검토자 원문을 남길 자리를 여기서 계산해 넘긴다 (2026-08-26).
+    #    검사기가 작업공간을 알 필요가 없다 — `H5` 의 `--log` 와 같은 방식이다.
+    #    저장소 «밖» 이라 커밋 소음이 없다. 자리는 `log_file` 이 정한다([DD-RM-72]<!--r405974970011-->).
+    # 🔴 로그 인자는 «설정» 이 준다 (`Q-247` · 2026-09-13) — 도구마다 달라 코드에 박지 않는다.
+    #    주면 검사기가 검토자의 로그를 지켜보다 몫 소진(`429`)에서 곧바로 끊는다.
+    #    🔴 `=` 로 붙인다 — 값이 `--log-file` 처럼 `--` 로 시작해 따로 넘기면
+    #       argparse 가 «옵션» 으로 읽고 거절한다(2026-09-13 실호출에서 드러났다).
+    if cfg.get("log_file_arg"):
+        base += [f"--log-file-arg={cfg['log_file_arg']}"]
+    if reentry:
+        base.append("--reentry")
+    held_docs = [rel for rel in docs if coord and _norm(root / rel) not in own]
+    held = bool(held_docs)
+
+    def judge(rel: str, code: int, out: str, err: str) -> None:
+        """한 문서의 결과를 사람에게 낼 말로 — 문서 하나로 부르든 여럿을 흩든 같다."""
         before = len(said)
-        # 🔴 «어긋난 회차» 의 검토자 원문을 남길 자리를 여기서 계산해 넘긴다 (2026-08-26).
-        #    검사기가 작업공간을 알 필요가 없다 — `H5` 의 `--log` 와 같은 방식이다.
-        #    저장소 «밖» 이라 커밋 소음이 없다. 자리는 `log_file` 이 정한다([DD-RM-72]<!--r405974970011-->).
-        cmd = [sys.executable, str(here), "--root", str(root),
-               "--file", rel, "--cmd", cfg["cmd"],
-               "--log", str(log_path), "--via", "hook"]
-        # 🔴 로그 인자는 «설정» 이 준다 (`Q-247` · 2026-09-13) — 도구마다 달라 코드에 박지 않는다.
-        #    주면 검사기가 검토자의 로그를 지켜보다 몫 소진(`429`)에서 곧바로 끊는다.
-        #    🔴 `=` 로 붙인다 — 값이 `--log-file` 처럼 `--` 로 시작해 따로 넘기면
-        #       argparse 가 «옵션» 으로 읽고 거절한다(2026-09-13 실호출에서 드러났다).
-        if cfg.get("log_file_arg"):
-            cmd += [f"--log-file-arg={cfg['log_file_arg']}"]
-        if reentry:
-            cmd.append("--reentry")
-        if coord and _norm(root / rel) not in own:
-            cmd.append("--defer-state")
-            held = True
+        # `--defer-state` 의 표지는 전수 fan-out 부모가 읽는 줄이다 — 사람에게 보낼 말이 아니다.
+        lines = [l for l in out.splitlines()
+                 if l.strip() and "건너뛴다" not in l and not l.startswith(STATE_MARK)
+                 and not l.startswith(DOC_MARK)]
+        # 🔴 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).
+        #    종전에는 `stdout` 만 읽어, 검사기가 예외로 죽으면 **아무 말이 없었다** —
+        #    설정을 둔 사용자에게는 「검토를 통과했다」와 구별되지 않는다([SR-45]).
+        #    까닭은 `stderr` 끝줄이 갖는다. 막지는 않는다([SR-27]).
+        if code != 0 and not lines:
+            tail = (err or "").strip().splitlines()[-1:] or ["까닭이 없다"]
+            if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5)
+                _keep_reentry_failure(root, rel, f"검사기가 실패했다(exit {code}) — {tail[0][:120]}")
+                return
+            said.append(f"[표면] {rel} — 검사기가 실패했다(exit {code}) "
+                        f"— {tail[0][:120]}. 검토 없이 지나갔다")
+            if mine is not None and _norm(root / rel) not in mine:
+                said.append(FOREIGN)
+            return
+        if reentry and not any(FINDING.search(l) for l in lines):
+            return                         # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다)
+        said.extend(lines)
+        # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.
+        if mine is not None and len(said) > before and _norm(root / rel) not in mine:
+            said.append(FOREIGN)
+
+    if len(docs) == 1:
+        rel = docs[0]
+        cmd = [*base, "--file", rel] + (["--defer-state"] if held_docs else [])
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True,
-                               timeout=cfg.get("timeout", 240),
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=doc_limit,
                                encoding="utf-8", errors="replace")
         except (OSError, subprocess.TimeoutExpired):
             said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
             if mine is not None and _norm(root / rel) not in mine:
                 said.append(FOREIGN)
-            continue
-        # `--defer-state` 의 표지는 전수 fan-out 부모가 읽는 줄이다 — 사람에게 보낼 말이 아니다.
-        lines = [l for l in r.stdout.splitlines()
-                 if l.strip() and "건너뛴다" not in l and not l.startswith(STATE_MARK)]
-        # 🔴 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).
-        #    종전에는 `stdout` 만 읽어, 검사기가 예외로 죽으면 **아무 말이 없었다** —
-        #    설정을 둔 사용자에게는 「검토를 통과했다」와 구별되지 않는다([SR-45]).
-        #    까닭은 `stderr` 끝줄이 갖는다. 막지는 않는다([SR-27]).
-        if r.returncode != 0 and not lines:
-            tail = (r.stderr or "").strip().splitlines()[-1:] or ["까닭이 없다"]
-            if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5)
-                _keep_reentry_failure(root, rel, f"검사기가 실패했다(exit {r.returncode}) — {tail[0][:120]}")
-                continue
-            said.append(f"[표면] {rel} — 검사기가 실패했다(exit {r.returncode}) "
-                        f"— {tail[0][:120]}. 검토 없이 지나갔다")
-            if mine is not None and _norm(root / rel) not in mine:
-                said.append(FOREIGN)
-            continue
-        if reentry and not any(FINDING.search(l) for l in lines):
-            continue                       # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다)
-        said.extend(lines)
-        # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.
-        if mine is not None and len(said) > before and _norm(root / rel) not in mine:
-            said.append(FOREIGN)
+        else:
+            judge(rel, r.returncode, r.stdout, r.stderr)
+    else:
+        # 🔴 문서가 둘 이상이면 «한 번에» 넘겨 검사기가 흩는다 (W18 · [DD-RM-17]<!--r286005509756-->).
+        #    도구는 명령 hook 을 `HOOK_LIMIT` 초에 끊는다 — 그 안에서 새 물결을 멈추게 예산을 준다.
+        #    결과는 문서 경계 표지(`DOC_MARK`)로 나눠 문서마다 위와 같이 다룬다.
+        cmd = list(base)
+        for rel in docs:
+            cmd += ["--file", rel]
+        for rel in held_docs:
+            cmd += ["--held", rel]
+        cmd += ["--budget", str(budget_for(doc_limit))]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True,
+                               timeout=HOOK_LIMIT - HOOK_MARGIN,
+                               encoding="utf-8", errors="replace")
+        except (OSError, subprocess.TimeoutExpired):
+            for rel in docs:
+                said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
+                if mine is not None and _norm(root / rel) not in mine:
+                    said.append(FOREIGN)
+        else:
+            blocks = split_blocks(r.stdout)
+            for rel in docs:
+                got = blocks.get(rel)
+                if got is None:            # 표지가 없다 — 검사기가 그 문서 전에 죽었다
+                    judge(rel, r.returncode or 1, "", r.stderr)
+                else:
+                    judge(rel, got[0], got[1], r.stderr)
+
 
     if said:
         if held:

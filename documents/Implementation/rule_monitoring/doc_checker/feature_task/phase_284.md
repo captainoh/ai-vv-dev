@@ -10,7 +10,7 @@ tag: t908029004590
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [283](phase_283.md)<!--r838440161251--> · 경위: 조율형 — [`Q-417` 계획서](../../../../Works/check_resolve_q417/work_plan.md) 7 절 |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [283](phase_283.md)<!--r838440161251--> · 경위: 조율형 — [`Q-417` 계획서](../../../../Works/check_resolve_q417/work_plan.md)<!--r299986484763--> 7 절 |
 | **대기열** | `Q-417` |
 | **이행** | 설계 [상태검사집합]<!--r132571989905--> 의 규범 «한 실행 안의 캐시»([DD-RM-01]<!--r711883871262--> 의 절) |
 | **변경 대상** | `scripts/check_docs.py`(`resolved` · `iter_docs` 감싸개 · `_reset_run_caches` · 검사 함수 안 맨 `.resolve()` 46 자리) · 새 시험 `tests/test_check_docs_path_cache.py` |
@@ -19,7 +19,7 @@ tag: t908029004590
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/check_resolve_q417/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/check_resolve_q417/work_task.md)<!--r256125307798--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -46,7 +46,7 @@ tag: t908029004590
 ### 3. 같은 출력 · 시간
 
 세 저장소에서 `check_docs` 기본 · `--all-roots` · `check_all` 요약이 고치기 전 · 뒤 글자까지 같다.
-이 저장소 `check_docs` 약 29 → 18초 — 표와 방법은 [결과 보고](../../../../Works/check_resolve_q417/walkthrough.md) 가 갖는다.
+이 저장소 `check_docs` 약 29 → 18초 — 표와 방법은 [결과 보고](../../../../Works/check_resolve_q417/walkthrough.md)<!--r733850722466--> 가 갖는다.
 
 ## 변경이력
 

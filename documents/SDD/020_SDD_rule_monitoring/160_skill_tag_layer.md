@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-08
+updated: 2026-11-14
 status: reviewed
 tag: t561040502515
 source: [scripts/check_docs.py, scripts/gen_tags.py, install/install.ps1, .doccheck.json]
@@ -70,7 +70,7 @@ source: [scripts/check_docs.py, scripts/gen_tags.py, install/install.ps1, .docch
 **`skill_fm` 옆이 아니다** — 저쪽은 **frontmatter** 를 다루고 여기는 **본문**이다.
 사본을 만드는 그 자리에서 본문의 `<!--t번호-->` 를 `<!--r번호-->` 로 바꾼다.
 
-**지형별 설정이 이미 갈려 있다** — 그 축을 그대로 쓴다. 새 축을 만들지 않는다.
+**지형별 설정이 이미 갈려 있다**(2026-09-09) — 그 축을 그대로 쓴다. 새 축을 만들지 않는다.
 
 ### 16.3.2 배포 사본을 재는 «범위» [SDD_RM §16.3.2]<!--t927843897583-->
 
@@ -132,10 +132,4 @@ source: [scripts/check_docs.py, scripts/gen_tags.py, install/install.ps1, .docch
 
 ## 용어 요약표
 
-| 용어 | 쉬운 설명 |
-|------|-----------|
-| 절 닻 | 제목 줄의 `<!--t번호-->` — **그 절**의 원본 번호 |
-| 라벨 | `체계 §4.6` 의 **「체계」** — 어느 문서의 절인지 말하는 말 |
-| 닻 자리 | 도구가 **닻을 심어도 되는** 폴더 |
-| 코드 스팬 | 백틱으로 감싼 글자. 검사가 **공백으로 지우고** 본다 |
-| 사본을 뜨는 지형 | 배포가 **별도 물리 파일**을 만드는 방식 |
+**정본은 [980_glossary](980_glossary.md)<!--r161695956710--> 다** — 이 절의 낱말도 거기 모았다(2026-11-14).

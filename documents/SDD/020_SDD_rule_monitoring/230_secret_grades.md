@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-08
+updated: 2026-11-14
 status: reviewed
 tag: t426489581873
 source: [scripts/check_docs.py, scripts/doc_scope.py, scripts/check_surface.py]
@@ -39,7 +39,7 @@ source: [scripts/check_docs.py, scripts/doc_scope.py, scripts/check_surface.py]
 
 ### 23.1 공용 함수 — `doc_scope` [SDD_RM §23.1]<!--t718766043922-->
 
-**코드 자리**: 새 모듈 `scripts/doc_scope.py` — 표준 라이브러리만 쓴다.
+확인할 자리: `scripts/doc_scope.py` — 표준 라이브러리만 쓴다.
 `struct_words.py` 와 같은 자리에 두는 까닭도 같다 — `check_docs.py` 는 생성기 전용 `gen_common` 을 가져오지 않는다(2026-10-26 코드).
 
 | 들어온 값(`is_secret`) | 돌려주는 값 |
@@ -74,8 +74,6 @@ source: [scripts/check_docs.py, scripts/doc_scope.py, scripts/check_surface.py]
 ### 23.4 관문 시험 — 심어도 결과가 같다 [SDD_RM §23.4]<!--t341480316276-->
 
 **시험 하나가 이 절의 계약을 지킨다** — `tests/test_secret_grades.py`.
-
-- 이 시험은 «고치기 전에는 실패» 해야 한다 — 2026-10-25 코드 읽기에서 도구가 폴더를 그대로 훑는 것을 보았다.
 
 ## 변경이력
 

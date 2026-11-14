@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-11
+updated: 2026-11-14
 status: reviewed
 tag: t171282400865
 source: [hooks/hooks.json, hooks/session_handoff_notice.py, install/install.ps1]
@@ -32,6 +32,7 @@ source: [hooks/hooks.json, hooks/session_handoff_notice.py, install/install.ps1]
 
 **대응: 시험으로 못 박는다.** 코드를 고치지 않고 **그 성질을 고정**한다 —
 링크를 건 임시 작업공간에서 사전이 **한 벌**로 잡히는지 잰다.
+확인할 자리: `tests/test_hook_link_state.py`.
 
 ---
 
@@ -119,9 +120,4 @@ hook 은 harness 가 채우는 경로로 불리므로 **링크와 무관하게 �
 
 ## 용어 요약표
 
-| 용어 | 쉬운 설명 |
-|------|-----------|
-| reparse point | 링크임을 나타내는 파일 속성. `os.lstat` 으로 읽는다 |
-| 댕글링(dangling) | 링크는 남았는데 **가리키던 곳이 사라진** 상태 |
-| 링크 뒤에 산다 | 그 도구를 부르는 길이 **링크를 지난다** — 링크가 죽으면 도구도 사라진다 |
-| 멱등 | 여러 번 돌려도 **결과가 같은** 성질 |
+**정본은 [980_glossary](980_glossary.md)<!--r161695956710--> 다** — 이 절의 낱말도 거기 모았다(2026-11-14).

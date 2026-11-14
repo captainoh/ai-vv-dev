@@ -37,8 +37,10 @@ class TestConfigGate(unittest.TestCase):
         self.assertIn('get("cmd")', src)
 
     def test_no_config_has_no_cmd(self):
-        root = Path(__file__).resolve().parent.parent
-        self.assertIsNone(H.load_config(root / "nonexistent-root-for-test").get("cmd"))
+        # 🔴 저장소 «밖» 의 빈 자리로 잰다 — 저장소 안이면 품은 저장소의 설정을 물려받는다(DD-RM-77 · 2026-11-14).
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(H.load_config(Path(d) / "nonexistent-root-for-test").get("cmd"))
 
     def test_broken_config_raises(self):
         """🔴 깨진 설정을 «없음» 과 같게 다루지 않는다 (2026-08-25).
